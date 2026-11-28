@@ -41,7 +41,8 @@ function args() {
     n: parseInt(opt('n', '40'), 10),
     orgs: parseInt(opt('orgs', '30'), 10),
     tweak: opt('tweak', null) ? path.resolve(opt('tweak')) : null,
-    dump: opt('dump', null)
+    dump: opt('dump', null),
+    only: opt('only', null) // Session 36: --only=pit runs only the pitchers' rows of --part=worth (the pace tables, C3)
   };
 }
 
@@ -101,13 +102,14 @@ function worth(o, next) {
   const add = (cond) => { jobs.push({ id: id, cond: cond, samples: o.samples, seed: o.seed }); return id++; };
   const base = add(null);
   const plan = { hit: {}, speed: {}, pit: {}, fld: {}, framing: {}, pos: {} };
-  for (const k of HIT.concat(['baserunning'])) plan.hit[k] = LV.map((L) => add({ kind: 'hitter', k: k, L: L }));
-  plan.speed = LV.map((L) => add({ kind: 'hitter', k: 'speed', L: L, away: true }));
+  const pitOnly = o.only === 'pit';
+  for (const k of pitOnly ? [] : HIT.concat(['baserunning'])) plan.hit[k] = LV.map((L) => add({ kind: 'hitter', k: k, L: L }));
+  plan.speed = pitOnly ? null : LV.map((L) => add({ kind: 'hitter', k: 'speed', L: L, away: true }));
   for (const k of PIT) plan.pit[k] = LV.map((L) => add({ kind: 'pitcher', k: k, L: L }));
   plan.pit.grade = LV.map((L) => add({ kind: 'pitcher', grades: true, L: L }));
-  for (const k of FLD) plan.fld[k] = LV.map((L) => add({ kind: 'hitter', k: k, L: L }));
-  plan.framing = LV.map((L) => add({ kind: 'hitter', pos: 'C', k: 'framing', L: L }));
-  for (const k of FLD.concat(['speed'])) {
+  for (const k of pitOnly ? [] : FLD) plan.fld[k] = LV.map((L) => add({ kind: 'hitter', k: k, L: L }));
+  plan.framing = pitOnly ? null : LV.map((L) => add({ kind: 'hitter', pos: 'C', k: 'framing', L: L }));
+  for (const k of pitOnly ? [] : FLD.concat(['speed'])) {
     plan.pos[k] = {};
     for (const pos of POSF) plan.pos[k][pos] = PL.map((L) => add(Object.assign({ kind: 'hitter', pos: pos, k: k, L: L }, k === 'speed' ? { away: true } : {})));
   }
@@ -126,28 +128,43 @@ function worth(o, next) {
       show(k + ' (one hitter)', d.map((x) => x.v / 9), d.map((x) => x.se / 9));
       T.hit[k] = table(k, d.map((x) => x.v / 9));
     }
-    const run0 = plan.speed.map((i) => side(i, 0)), fld1 = plan.speed.map((i) => side(i, 1));
-    show('speed running (one)', run0.map((x) => x.v / 9), run0.map((x) => x.se / 9));
-    show('speed fielding (team)', fld1.map((x) => -x.v), fld1.map((x) => x.se));
-    T.hit.speed = table('speed', run0.map((x) => x.v / 9));
-    T.fld.speed = table('speed', fld1.map((x) => -x.v));
+    const run0 = pitOnly ? [] : plan.speed.map((i) => side(i, 0)), fld1 = pitOnly ? [] : plan.speed.map((i) => side(i, 1));
+    if (!pitOnly) {
+      show('speed running (one)', run0.map((x) => x.v / 9), run0.map((x) => x.se / 9));
+      show('speed fielding (team)', fld1.map((x) => -x.v), fld1.map((x) => x.se));
+      T.hit.speed = table('speed', run0.map((x) => x.v / 9));
+      T.fld.speed = table('speed', fld1.map((x) => -x.v));
+    }
     for (const k in plan.pit) {
       const d = plan.pit[k].map(all);
       show(k + ' (staff)', d.map((x) => -x.v), d.map((x) => x.se));
       T.pit[k] = table(k, d.map((x) => -x.v));
     }
-    for (const k of FLD) {
+    // The pace (Session 36, step 2.1g item 6, C3): pitches a batter and outs a batter for a whole staff at each level, from the
+    // same replays' counts (outs: plate appearances that end without a hit, walk or error, a double play's second out and
+    // caught stealing), as changes against everyone at 60, for B3.overall's PACE.
+    const paceOf = (c) => ({ ppa: c.pitches / c.pa, opa: (c.pa - c.H - c.BB - c.E + c.DP + c.cs) / c.pa });
+    const p0 = paceOf(B.counts), PC = { ppa: r4(p0.ppa), opa: r4(p0.opa), dppa: {}, dopa: {} };
+    for (const k in plan.pit) {
+      const ps = plan.pit[k].map((i) => paceOf(res[i].counts));
+      PC.dppa[k] = table(k, ps.map((x) => x.ppa - p0.ppa));
+      PC.dopa[k] = table(k, ps.map((x) => x.opa - p0.opa));
+      out.push('  ' + (k + ' pace').padEnd(22) + LV.map((L, i) => L + ':' + ps[i].ppa.toFixed(3) + '/' + ps[i].opa.toFixed(3)).join(' ') + '   (pitches / outs a batter; at 60 ' + p0.ppa.toFixed(3) + '/' + p0.opa.toFixed(3) + ')');
+    }
+    for (const k of pitOnly ? [] : FLD) {
       const d = plan.fld[k].map(all);
       show(k + ' (every fielder)', d.map((x) => -x.v), d.map((x) => x.se));
       T.fld[k] = table(k, d.map((x) => -x.v));
     }
-    const fr = plan.framing.map(all);
-    show('framing (catcher)', fr.map((x) => -x.v), fr.map((x) => x.se));
-    T.framing = table('framing', fr.map((x) => -x.v));
+    if (!pitOnly) {
+      const fr = plan.framing.map(all);
+      show('framing (catcher)', fr.map((x) => -x.v), fr.map((x) => x.se));
+      T.framing = table('framing', fr.map((x) => -x.v));
+    }
     out.push('');
     out.push('Each position\'s share of a fielding rating: one fielder 40 -> 80 over every fielder 40 -> 80 (Speed: fielding only).');
     const i40 = LV.indexOf(40), i80 = LV.indexOf(80);
-    for (const k of FLD.concat(['speed'])) {
+    for (const k of pitOnly ? [] : FLD.concat(['speed'])) {
       const team = k === 'speed' ? -(fld1[i80].v - fld1[i40].v) : -(all(plan.fld[k][i80]).v - all(plan.fld[k][i40]).v);
       T.pos[k] = {};
       const cells = [];
@@ -163,7 +180,9 @@ function worth(o, next) {
     }
     out.push('');
     out.push('  // From node tools/overall.js --part=worth (' + new Date().toISOString().slice(0, 10) + ', ' + o.samples + ' games of plate appearances, seed ' + o.seed + ')');
-    out.push('  const WORTH = ' + JSON.stringify(T, null, 0).replace(/\],\[/g, '], [').replace(/,"/g, ', "') + ';');
+    if (!pitOnly) out.push('  const WORTH = ' + JSON.stringify(T, null, 0).replace(/\],\[/g, '], [').replace(/,"/g, ', "') + ';');
+    out.push('  // PACE (Session 36, C3): pitches and outs a batter at 60, and each pitching rating\'s changes (add pitchesPerStart from --part=stamina)');
+    out.push('  ppa: ' + PC.ppa + ', opa: ' + PC.opa + ',\n  dppa: ' + JSON.stringify(PC.dppa).replace(/\],\[/g, '], [').replace(/,"/g, ', "') + ',\n  dopa: ' + JSON.stringify(PC.dopa).replace(/\],\[/g, '], [').replace(/,"/g, ', "'));
     console.log(out.join('\n'));
     next();
   });
@@ -177,7 +196,7 @@ function stamina(o, next) {
   const { averagePair } = require('./lib/testteams');
   const games = Math.max(200, Math.round(o.samples / 3));
   const out = ['Stamina: the home starter at each level, ' + games + ' games each (average teams): innings and pitches a start'];
-  const rows = [];
+  const rows = [], pps = [];
   for (const L of [20, 25, 30, 40, 50, 60, 70, 80, 90, 99]) {
     let outs = 0, pitches = 0;
     for (let n = 0; n < games; n++) {
@@ -194,11 +213,56 @@ function stamina(o, next) {
     }
     const eff = B3.ratings.effective({ ratings: { stamina: L } }).stamina;
     rows.push([r3(eff), r3(outs / 3 / games)]);
+    pps.push([r3(eff), r3(pitches / games)]);
     out.push('  ' + String(L).padStart(2) + ' (' + eff.toFixed(1) + ' after the curve): ' + (outs / 3 / games).toFixed(2) + ' innings, ' + (pitches / games).toFixed(1) + ' pitches');
   }
   out.push('  inningsPerStart: ' + JSON.stringify(rows).replace(/\],\[/g, '], [') + ',');
+  out.push('  pitchesPerStart (PACE, Session 36): ' + JSON.stringify(pps).replace(/\],\[/g, '], [') + ',');
   console.log(out.join('\n'));
   next();
+}
+
+// ---- pace ----
+// Session 36 (step 2.1g item 6, C3): the overall's innings a start against games. --n generated starters (each with the
+// league's other players replaced by average teams' 60s), each the home starter of --games/--n... starts; measured innings a
+// start against B3.overall's (his Stamina's pitches over his own pace) and against Stamina alone (inningsPerStart).
+function paceCheck(o, next) {
+  const B3 = loadCore();
+  if (o.tweak) require(o.tweak)(B3);
+  const { averagePair } = require('./lib/testteams');
+  const O = B3.overall, S = O.SEASON;
+  const rng = B3.rng.create('pace:' + o.seed), ctx = B3.players.context();
+  const sps = [];
+  while (sps.length < o.n) sps.push(...B3.players.squad(rng, ctx).starters);
+  const list = sps.slice(0, o.n), starts = 30;
+  const meas = [], pred = [], old = [];
+  for (let i = 0; i < list.length; i++) {
+    const q = list[i];
+    let outs = 0;
+    for (let n = 0; n < starts; n++) {
+      const t = averagePair(), p = t.home.players['HOM-SP'];
+      p.ratings = Object.assign({}, q.ratings); p.pitches = q.pitches.slice(); p.arsenal = JSON.parse(JSON.stringify(q.arsenal)); p.tendencies = Object.assign({}, q.tendencies);
+      const g = B3.game.sim(Object.assign(t, { type: 'regular', rng: B3.rng.create('pace game:' + o.seed + ':' + i + ':' + n) }));
+      const sp = g.teams[1].used[0];
+      for (const e of g.log) if (e.p === sp) { if (e.e === 'pa') outs += e.out; else if (e.e === 'cs') outs++; }
+    }
+    meas.push(outs / 3 / starts);
+    pred.push(O.detail(q).innings / S.starts);
+    old.push(at(S.inningsPerStart, B3.ratings.effective(q).stamina));
+  }
+  const res = (f) => Math.sqrt(mean(f.map((y, i) => (meas[i] - y) * (meas[i] - y))));
+  console.log('Pace: ' + list.length + ' generated starters, ' + starts + ' starts each against average teams: innings a start, measured against the overall\'s');
+  console.log('  with his pace: r ' + corr(pred, meas).toFixed(3) + ', rms ' + res(pred).toFixed(3) + '; Stamina alone: r ' + corr(old, meas).toFixed(3) + ', rms ' + res(old).toFixed(3) +
+    '   (measured mean ' + mean(meas).toFixed(2) + ', sd ' + sd(meas).toFixed(2) + '; noise of ' + starts + ' starts about ' + (0.9 / Math.sqrt(starts)).toFixed(2) + ')');
+  const resid = meas.map((m, i) => m - old[i]);
+  console.log('  what Stamina alone misses (measured minus it), r with: ' + PIT.map((k) => k + ' ' + corr(resid, list.map((p) => p.ratings[k])).toFixed(2)).join('  ') +
+    '  arsenal ' + corr(resid, list.map((p) => O.arsenal(p).arsenal)).toFixed(2));
+  next();
+}
+function at(table, x) {
+  if (x <= table[0][0]) return table[0][1];
+  for (let i = 1; i < table.length; i++) if (x <= table[i][0]) { const [a, b] = [table[i - 1], table[i]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); }
+  return table[table.length - 1][1];
 }
 
 // ---- arsenal ----
@@ -416,6 +480,10 @@ function league(o, next) {
   out.push('  ' + HIT.concat(['speed', 'range', 'hands', 'arm', 'baserunning']).map((k) => k + ' ' + corr(tiers.regulars.map((p) => O.of(p)), tiers.regulars.map((p) => p.ratings[k])).toFixed(2)).join('  '));
   out.push('  starters: ' + PIT.concat(['stamina']).map((k) => k + ' ' + corr(sp.map((p) => O.of(p)), sp.map((p) => p.ratings[k])).toFixed(2)).join('  ') +
     '  arsenal ' + corr(sp.map((p) => O.of(p)), sp.map((p) => O.arsenal(p).arsenal)).toFixed(2));
+  // Session 36 (C3): the starters' innings a start in the overall (his Stamina's pitches over his own pace), and what drives it.
+  const ips = sp.map((p) => O.detail(p).innings / O.SEASON.starts);
+  out.push('  starters\' innings a start in the overall: p5 / median / p95 ' + [0.05, 0.5, 0.95].map((x) => q(ips, x).toFixed(2)).join(' / ') + ', sd ' + sd(ips).toFixed(2) +
+    '; r with ' + PIT.concat(['stamina']).map((k) => k + ' ' + corr(ips, sp.map((p) => p.ratings[k])).toFixed(2)).join('  '));
   out.push('');
   out.push('Potential on the overall\'s scale (shown), by age:');
   const allp = [].concat(...Object.values(tiers));
@@ -438,7 +506,7 @@ function league(o, next) {
 
 function main() {
   const o = args();
-  const parts = { worth: worth, stamina: stamina, arsenal: arsenal, base: base, check: check, league: league };
+  const parts = { worth: worth, stamina: stamina, arsenal: arsenal, base: base, check: check, league: league, pace: paceCheck };
   const todo = o.parts.filter((p) => parts[p]);
   const step = () => { const p = todo.shift(); if (p) parts[p](o, () => { console.log(''); step(); }); };
   step();

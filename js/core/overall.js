@@ -93,7 +93,15 @@
   // (the grades: each pitch's by the Arsenal's weights), from the same replays (tools/overall.js --part=worth, a whole staff
   // at each level). So a sharp pitcher (fewer pitches a batter, fewer baserunners) goes deeper on the same pitch count, a
   // strikeout pitcher's longer at-bats cost him some. null: the old way (inningsPerStart and bfPerInning).
-  const PACE = null;
+  // Measured in Session 36 (tools/overall.js --part=worth --only=pit, 1,500 games of plate appearances, seed 1; --part=stamina, 500
+  // games a level): an average starter 86.9 pitches a start, 3.907 pitches and 0.686 outs a batter (5.69 pitches an out); at Command
+  // 80 / 99 5.31 / 4.92 pitches an out, Velocity 80 5.75, Deception 80 5.52, every grade 80 5.38.
+  const PACE = {
+    pitchesPerStart: [[20, 22.71], [25, 43.388], [30, 62.896], [40, 75.422], [50, 82.882], [60, 86.888], [70, 90.37], [80, 94.114], [91.25, 97.078], [108.8, 99.158]],
+    ppa: 3.9072, opa: 0.6864,
+    dppa: {velocity: [[20,-0.4621], [30,-0.2848], [40,-0.1668], [50,-0.0672], [60,0], [70,0.074], [80,0.1778], [91.25,0.249], [108.8,0.3469]], command: [[20,0.1656], [30,0.1131], [40,0.0657], [50,0.03], [60,0], [70,-0.0591], [80,-0.1248], [91.25,-0.186], [108.8,-0.2668]], deception: [[20,-0.0287], [30,-0.0251], [40,-0.0172], [50,-0.0097], [60,0], [70,0.0071], [80,0.0146], [91.25,0.0241], [108.8,0.0372]], grade: [[20,-0.1905], [30,-0.163], [40,-0.1001], [50,-0.0399], [60,0], [70,0.0137], [80,0.0281], [90.75,0.034], [101.4,0.0532]]},
+    dopa: {velocity: [[20,-0.0542], [30,-0.034], [40,-0.0197], [50,-0.0095], [60,0], [70,0.0095], [80,0.0246], [91.25,0.0359], [108.8,0.0531]], command: [[20,-0.0503], [30,-0.0317], [40,-0.0173], [50,-0.0081], [60,0], [70,0.0149], [80,0.0254], [91.25,0.0365], [108.8,0.0539]], deception: [[20,-0.05], [30,-0.0403], [40,-0.0274], [50,-0.0129], [60,0], [70,0.0124], [80,0.0246], [91.25,0.038], [108.8,0.0596]], grade: [[20,-0.0435], [30,-0.0392], [40,-0.0282], [50,-0.0136], [60,0], [70,0.0189], [80,0.0461], [90.75,0.0663], [101.4,0.0907]]}
+  };
 
   // The Arsenal: each pitch weighted by how often he throws it, as the CPU picks pitches (B3.tune.CPU.pitch: its type's
   // usual share, more for a better grade, fastballs two balls behind, the put-away pitch with two strikes), with two-strike
@@ -302,9 +310,10 @@
     // Wins above replacement: his batters times his runs saved a batter, plus his innings at replacement's gap
     // (an average starter's season is regularWins). From Session 36 (C3) a starter's batters are his Stamina's pitches over his
     // pitches a batter, and his innings those batters' outs (his pace); ipAvg is the same Stamina at the league's pace.
-    let ip0, ip, ipAvg, bf, pc = null;
+    let ip0, bf0, ip, ipAvg, bf, pc = null;
     if (P) {
-      ip0 = S.starts * at(P.pitchesPerStart, 60) * P.opa / (3 * P.ppa);
+      bf0 = S.starts * at(P.pitchesPerStart, 60) / P.ppa;
+      ip0 = bf0 * P.opa / 3;
       if (role === 'SP') {
         pc = pace(p, e);
         bf = S.starts * at(P.pitchesPerStart, e.stamina) / pc.ppa;
@@ -313,6 +322,7 @@
       }
     } else {
       ip0 = S.starts * at(S.inningsPerStart, 60);
+      bf0 = ip0 * S.bfPerInning;
       if (role === 'SP') { ip = ipAvg = S.starts * at(S.inningsPerStart, e.stamina); bf = ip * S.bfPerInning; }
     }
     if (role !== 'SP') { ip = ipAvg = S.reliefInnings; bf = ip * S.bfPerInning; }
@@ -328,7 +338,7 @@
     // average reliever, over an average starter's batters, at the starters' points a win. So a reliever's 70 pitches like a
     // starter's 70 a batter, and the league's average reliever is 50; his real wins (war) stay for team strength.
     const overall = role === 'SP' ? 50 + S.points * (war - S.regularWins)
-      : 50 + S.points * ip0 * S.bfPerInning * (staffRuns - base().rel) / T.pa / S.runsPerWin;
+      : 50 + S.points * bf0 * (staffRuns - base().rel) / T.pa / S.runsPerWin;
     return { overall: clip(overall), war: war, runs: S.runsPerWin * (war - S.regularWins), staffRuns: staffRuns,
       perBF: perBF, innings: ip, batters: bf, pace: pc, parts: seasonParts, role: role, scale: role === 'SP' ? 'wins' : 'relief' };
   }
