@@ -601,7 +601,9 @@ const POP_CORR = {
   // Hitters: Savant's custom leaderboard 2024-2026, 250+ PA (951 player-seasons). Chasing doesn't add strikeouts (chasers
   // swing at strikes too and end at-bats early) but costs walks.
   hitter: [['chase', 'zSwing', 0.53], ['chase', 'k', -0.03], ['chase', 'bb', -0.71], ['zSwing', 'k', 0.12], ['zSwing', 'bb', -0.41],
-    ['zMinusO', 'k', 0.15], ['zMinusO', 'bb', 0.33], ['swing', 'bb', -0.70], ['chase', 'oContact', 0.09], ['oContact', 'zContact', 0.71]],
+    ['zMinusO', 'k', 0.15], ['zMinusO', 'bb', 0.33], ['swing', 'bb', -0.70], ['chase', 'oContact', 0.09], ['oContact', 'zContact', 0.71],
+    // Session 37: zone contact against wOBA and exit speed (Savant 2024-2026, 951 hitter-seasons): contact hitters are about as good
+    ['zContact', 'woba', -0.04], ['zContact', 'ev', -0.43], ['zContact', 'batSpeed', -0.52]],
   pitcher: [['edge', 'bb', -0.35], ['meatball', 'bb', -0.29], ['zone', 'bb', -0.52], ['meatball', 'zone', 0.71], ['edge', 'zone', 0.34], ['edge', 'meatball', -0.07],
     ['zone', 'chase', -0.22], ['chase', 'bb', -0.28]]
 };
