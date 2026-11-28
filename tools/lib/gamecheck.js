@@ -58,6 +58,8 @@ function check(g) {
         if (e.r === 'B') balls++;
         else if (e.r === 'C' || e.r === 'S') strikes++;
         else if (e.r === 'F') { if (strikes < 2) strikes++; }
+        else if (e.r === 'H') { if (e.tm !== undefined) bad('a batter hit by a pitch he swung at'); } // Session 37
+        else if (e.r !== 'X') bad('unknown pitch result ' + e.r);
         if (balls > 4 || strikes > 3) bad('count went past 4 balls or 3 strikes');
         break;
       }
@@ -70,8 +72,17 @@ function check(g) {
         else {
           if (e.res === 'BB' && !(last.r === 'B' && balls === 4)) bad('a walk without ball four');
           if (e.res === 'K' && !((last.r === 'C' || last.r === 'S') && strikes === 3)) bad('a strikeout without strike three');
-          if (e.res !== 'BB' && e.res !== 'K' && last.r !== 'X') bad('a ball-in-play result after a pitch not in play');
+          if ((e.res === 'HBP') !== (last.r === 'H')) bad('a hit batter and the pitch that hit him disagree');
+          if (e.res !== 'BB' && e.res !== 'K' && e.res !== 'HBP' && last.r !== 'X') bad('a ball-in-play result after a pitch not in play');
           if ((e.res === 'BB') !== (balls === 4) || (e.res === 'K') !== (strikes === 3)) bad('count and result disagree');
+        }
+        // A walk or a hit batter (Session 37): the batter on first, only forced runners move up, no outs, a run only with the
+        // bases loaded (the runners before it: the last base state the log shows, after any steals since).
+        if (e.res === 'BB' || e.res === 'HBP') {
+          if (e.out !== 0) bad('a ' + e.res + ' with an out');
+          if (e.bs[0] !== e.b) bad('a ' + e.res + ' without the batter on first');
+          if (e.res === 'HBP') saw('hit by pitch');
+          if (e.res === 'HBP' && e.sc.length) saw('hit by pitch with the bases loaded');
         }
         spot[bt] = (spot[bt] + 1) % 9;
         balls = 0; strikes = 0;
@@ -178,6 +189,7 @@ function check(g) {
     saw('walk-off');
     if (lastPA.res === 'HR') saw('walk-off home run');
     if (lastPA.res === 'BB') saw('walk-off walk');
+    if (lastPA.res === 'HBP') saw('walk-off hit by pitch');
   }
   if (res.reason === 'tie') {
     if (R.type !== 'quick') bad('a tie in a ' + R.type + ' game');

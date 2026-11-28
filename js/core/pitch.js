@@ -4,7 +4,7 @@
 //                                      (Command's scatter around the target; all three wear down with his fade)
 //   B3.pitch.fade(p, live)             a pitcher's fade this game, in rating points (B3.tune.PITCH.fade)
 //   B3.pitch.call(g, pitch)            a taken pitch: 'C' called strike or 'B' ball (Framing at the edges)
-//   B3.pitch.resolve(g, pitch, swing)  { r, ... }: B or C on a take; on a swing S (whiff), F (foul) or
+//   B3.pitch.resolve(g, pitch, swing)  { r, ... }: B or C on a take (H: it hit the batter, from Session 37); on a swing S (whiff), F (foul) or
 //                                      X (in play, with contact { ev, la, sp, pull }), and the swing's bat speed (bat)
 //   B3.pitch.cpuTiming(g, pitch)       a CPU hitter's *when* error in ms (Timing, Velocity, Recognition)
 //   B3.pitch.expect(g, pitch)          the *where* error's mean and spread, in inches (for tests and tools)
@@ -199,8 +199,19 @@
     return { mean: mean, sd: sd, rec: read.rec, bats: w.bats };
   }
 
+  // Does a taken pitch hit the batter (Session 37, step 2.1h item 1, owner's choice C-b)? Only one crossing more than the zone's
+  // half-width inside, by how far inside and how high (PITCH.hbp, MLB's chance from Statcast). Draws from g.rng only then.
+  function hits(g, pitch) {
+    const H = T().PITCH.hbp;
+    if (!H) return false;
+    const inside = (who(g).bats === 'R' ? -pitch.x : pitch.x) - B3.data.ZONE.halfWidth;
+    if (inside <= 0) return false;
+    const s = H.base + H.perFt * (inside + B3.data.ZONE.halfWidth) + (pitch.z < H.lowZ ? H.low : 0) + (pitch.z >= H.highZ ? H.high : 0);
+    return g.rng.chance(1 / (1 + Math.exp(-s)));
+  }
+
   function resolve(g, pitch, swing) {
-    if (!swing.swing) return { r: call(g, pitch) };
+    if (!swing.swing) return { r: hits(g, pitch) ? 'H' : call(g, pitch) };
     const r = g.rng, S = T().SWING, w = who(g);
     const tm = swing.timing;
     const e = expect(g, pitch);
@@ -350,7 +361,13 @@
       sd *= Math.exp(C.rush.sd * v);
       rush = C.rush.lean * v;
     }
-    return { x: x, z: z, edge: B3.data.zoneEdge(x, z) + lay - w.b.bat.judgeLean - rush + g.rng.normal(0, sd) };
+    // Off the plate across, inside and away aren't alike (Session 37, step 2.1h item 1; Claude's default): a pitch off the inside
+    // edge looks side.inside feet nearer a strike (he protects his body's side of the plate), one off the outside edge side.away
+    // feet farther (MLB 12 Statcast days, at the zone's heights: swing % 0.83-1.0 / 1.0-1.2 / 1.2-1.4 ft from the middle 55 / 43
+    // / 30 inside, 44 / 32 / 22 away; the engine had them alike, 49 / 36 / 24 and 48 / 36 / 23).
+    let side = 0;
+    if (C.side && Math.abs(pitch.x) > B3.data.ZONE.halfWidth) side = ((w.bats === 'R' ? -pitch.x : pitch.x) > 0 ? C.side.inside : -C.side.away);
+    return { x: x, z: z, edge: B3.data.zoneEdge(x, z) + lay - w.b.bat.judgeLean - rush - side + g.rng.normal(0, sd) };
   }
 
   B3.pitch = {

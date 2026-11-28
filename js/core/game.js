@@ -330,8 +330,11 @@
       case 'X': // in play (runners who were stealing got their jump in B3.ball)
         inPlay(g, out.play);
         break;
+      case 'H': // hit by the pitch (Session 37): the ball is dead, so runners who were stealing go back unless forced
+        award(g, 'HBP');
+        break;
       default:
-        fail('the pitch result must be B, C, S, F or X, not ' + out.r);
+        fail('the pitch result must be B, C, S, F, X or H, not ' + out.r);
     }
   }
 
@@ -377,7 +380,13 @@
   }
 
   function walk(g, steal, pitch) {
-    const pa = newPA(g, 'BB');
+    award(g, 'BB');
+    runSteal(g, steal, pitch); // a runner who wasn't forced can still be thrown out
+  }
+
+  // A walk (BB) or a hit batter (HBP, Session 37): the batter takes first and forced runners move up.
+  function award(g, res) {
+    const pa = newPA(g, res);
     const b = g.bases;
     if (b[0]) {
       if (b[1]) {
@@ -388,7 +397,6 @@
     }
     b[0] = { id: pa.b, resp: pa.p, earned: true };
     finishPA(g, pa);
-    runSteal(g, steal, pitch); // a runner who wasn't forced can still be thrown out
   }
 
   // Steals of the runners still on the base they left. In a double steal the catcher throws to the lead

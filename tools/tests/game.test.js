@@ -7,7 +7,7 @@ const { check } = require('../lib/gamecheck');
 const gametest = require('../gametest');
 
 // Replaces the pitch outcome with a script: plan['inning.half'] lists one step per plate
-// appearance in that half: 'K' (strikes until out), 'BB' (balls until a walk) or (g) => play.
+// appearance in that half: 'K' (strikes until out), 'BB' (balls until a walk), 'HBP' (the first pitch hits him) or (g) => play.
 // Anything unlisted is a strikeout.
 function scripted(plan, stubs) {
   const B3 = loadCore();
@@ -19,7 +19,7 @@ function scripted(plan, stubs) {
   };
   B3.pitch.resolve = function (g) {
     const s = step(g);
-    return s === 'K' ? { r: 'S' } : s === 'BB' ? { r: 'B' } : { r: 'X', contact: { ev: 90, la: 10, sp: 0 } };
+    return s === 'K' ? { r: 'S' } : s === 'BB' ? { r: 'B' } : s === 'HBP' ? { r: 'H' } : { r: 'X', contact: { ev: 90, la: 10, sp: 0 } };
   };
   B3.ball.inPlay = (g) => step(g)(g);
   Object.assign(B3.ball, stubs || {});
@@ -59,7 +59,7 @@ module.exports = function (t) {
     for (const k of ['walk-off', 'walk-off home run', 'tie', 'mercy rule', 'extra innings, runner on second',
       'extra innings, no runner on second', 'home skips the last bottom half', 'caught stealing ends the inning',
       'double play', 'inning-ending double play', 'sac fly', 'tag-up out', "fielder's choice", 'reached on error',
-      'stolen base', 'pitching change']) {
+      'stolen base', 'pitching change', 'hit by pitch', 'hit by pitch with the bases loaded']) {
       assert.ok(r.seen[k] > 0, 'never saw: ' + k);
     }
   });
@@ -120,6 +120,28 @@ module.exports = function (t) {
     assert.strictEqual(g.result.reason, 'final');
     assert.strictEqual(g.line[0].length, 9);
     assert.strictEqual(g.line[1].length, 8);
+  });
+
+  t.test('a hit batter (Session 37) takes first; only forced runners move up, and a runner stealing on the pitch goes back', () => {
+    // The runner on second steals on the pitch that hits the next batter: the ball is dead, so he stays on second.
+    // (the batters take every pitch: a pitch he swings at never hits him)
+    const steal = Object.assign({}, quiet, { steal: (d) => (d.runners.indexOf(2) >= 0 ? { runners: [2] } : null), swing: () => ({ swing: false }) });
+    const B3 = scripted({ '1.0': [double, 'HBP', 'HBP', 'HBP', 'K', 'K', 'K'] });
+    const g = playGame(B3, { type: 'regular' }, [steal, quiet]);
+    const p = pas(g, 1, 0);
+    const r2 = p[0].b, b1 = p[1].b, b2 = p[2].b, b3 = p[3].b;
+    assert.strictEqual(p[1].res, 'HBP');
+    eq(p[1].bs, [b1, r2, null]); // not forced: he stays on second, and there was no steal
+    assert.ok(!g.log.some((e) => e.e === 'sb' || e.e === 'cs'));
+    eq(p[2].bs, [b2, b1, r2]);
+    eq(p[3].bs, [b3, b2, b1]); // bases loaded: the runner from third is forced home
+    assert.strictEqual(p[3].sc.length, 1);
+    assert.strictEqual(p[3].rbi, 1);
+    const box = B3.box.build(g);
+    assert.strictEqual(box.teams[0].batting.reduce((t, x) => t + x.HBP, 0), 3);
+    assert.strictEqual(box.teams[1].pitching.reduce((t, x) => t + x.HBP, 0), 3);
+    assert.ok(B3.box.plays(g).some((l) => / is hit by a pitch\./.test(l)));
+    assert.strictEqual(g.log.filter((e) => e.e === 'pitch' && e.r === 'H').length, 3);
   });
 
   t.test('earned runs: unearned when the runner reached on an error or scored on an error play', () => {

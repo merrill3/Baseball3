@@ -162,7 +162,7 @@ function pool(jobs, n, tweak, onDone) {
 // ---- Targets: league-wide rates from rated teams ----
 function targets(B3, from, to, seed, kind) {
   const { ratedPair, generatedPair } = require('./lib/testteams');
-  const c = { games: 0, runs: 0, pa: 0, ab: 0, h: 0, tb: 0, bb: 0, k: 0, sf: 0, d2: 0, d3: 0, hr: 0, e: 0, pitches: 0,
+  const c = { games: 0, runs: 0, pa: 0, ab: 0, h: 0, tb: 0, bb: 0, hbp: 0, k: 0, sf: 0, d2: 0, d3: 0, hr: 0, e: 0, pitches: 0,
     out: 0, swOut: 0, sw: 0, whiff: 0, sb: 0, cs: 0, spOuts: 0, spPitches: 0, starts: 0, ms: 0,
     plat: { opp: [0, 0, 0, 0], same: [0, 0, 0, 0] } }; // [pa, ab, h + bb, tb] by matchup
   const t0 = Date.now();
@@ -195,6 +195,7 @@ function targets(B3, from, to, seed, kind) {
       pl[0]++;
       if (e.res === 'E') c.e++;
       if (e.res === 'BB') { c.bb++; pl[2]++; continue; }
+      if (e.res === 'HBP') { c.hbp++; pl[2]++; continue; } // Session 37
       if (e.res === 'SF') { c.sf++; continue; }
       c.ab++; pl[1]++;
       if (e.res === 'K') { c.k++; continue; }
@@ -225,19 +226,21 @@ function targetReport(c) {
   const tg = c.games * 2;
   const att = c.sb + c.cs;
   // Session 21 (step 1.5 task 6): the new league baseline (DESIGN.md section 7, the owner's choice of Session 8: in between real
-  // 2024-2026 MLB and the older targets; OBP compared without hit-by-pitches, which the game leaves out until after the release:
-  // the owner's choice of Session 21, the band .318-.325 less about 1.1% of PA). The rows the owner kept and asked to re-check
+  // 2024-2026 MLB and the older targets). From Session 37 (step 2.1h item 1, owner's choice C-b: hit batters) OBP counts them and
+  // is judged against the band itself, .318-.325 (Session 21 compared it without them against .310-.317), and hit batters get a
+  // row of their own around MLB's 1.05-1.15% of plate appearances in 2024-2026 (Baseball-Reference; Claude's default). The rows the owner kept and asked to re-check
   // against real 2024-2026 (chase, whiffs, pitches per PA, starters' workloads, errors) now carry bands around the real numbers
   // in tools/lib/real.js (Claude's default): contact 74.7-74.9% of swings, 3.87-3.88 pitches per PA, 5.0-5.2 innings and 83-85
   // pitches a start, 0.50-0.53 errors a team-game; chase 28.5% (Statcast 2024, the zone padded by the ball).
   const rows = [
     ['Runs per team-game', c.runs / tg, 4.6, 4.7, 2],
     ['League AVG', c.h / c.ab, 0.25, 0.255, 3],
-    ['League OBP (no HBP)', (c.h + c.bb) / (c.ab + c.bb + c.sf), 0.31, 0.317, 3],
+    ['League OBP', (c.h + c.bb + c.hbp) / (c.ab + c.bb + c.hbp + c.sf), 0.318, 0.325, 3],
     ['League SLG', c.tb / c.ab, 0.415, 0.425, 3],
     ['Home runs per team-game', c.hr / tg, 1.25, 1.35, 2],
     ['Strikeout rate %', 100 * c.k / c.pa, 21.5, 23, 1],
     ['Walks % of PA', 100 * c.bb / c.pa, 8, 9, 1],
+    ['Hit batters % of PA', 100 * c.hbp / c.pa, 1.0, 1.2, 2],
     ['Doubles per team-game', c.d2 / tg, 1.5, 1.8, 2],
     ['Triples per team-game', c.d3 / tg, 0.1, 0.2, 2],
     ['Steal attempts a team-game', att / tg, 0.8, 1.0, 2],

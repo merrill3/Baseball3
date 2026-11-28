@@ -33,13 +33,13 @@ function checkBox(B3, g) {
       want(p.outs === live.outs && p.P === live.pitches && p.BF === live.bf && p.R === live.runs, side + ': pitcher ' + p.id + ' vs the game\'s counters');
       want(p.IP === B3.box.ip(p.outs) && p.ER <= p.R && p.S <= p.P, side + ': pitcher ' + p.id + ' IP, ER or strikes');
     }
-    // Plate appearances: as the sum of their outcomes, and as AB + BB + SF.
+    // Plate appearances: as the sum of their outcomes, and as AB + BB + HBP + SF (HBP from Session 37).
     want(t.PA === mine.length && sum(t.batting, 'PA') === mine.length && sum(opp.pitching, 'BF') === mine.length, side + ': PA count');
     for (const b of t.batting) {
       const singles = b.H - b['2B'] - b['3B'] - b.HR;
-      const outcomes = singles + b['2B'] + b['3B'] + b.HR + b.BB + b.K + b.OUT + b.GIDP + b.FC + b.ROE + b.SF;
+      const outcomes = singles + b['2B'] + b['3B'] + b.HR + b.BB + b.HBP + b.K + b.OUT + b.GIDP + b.FC + b.ROE + b.SF;
       want(b.PA === outcomes, b.id + ': PA ' + b.PA + ' vs outcomes ' + outcomes);
-      want(b.PA === b.AB + b.BB + b.SF, b.id + ': PA vs AB + BB + SF');
+      want(b.PA === b.AB + b.BB + b.HBP + b.SF, b.id + ': PA vs AB + BB + HBP + SF');
       want(b.AB === b.H + b.K + b.OUT + b.GIDP + b.FC + b.ROE, b.id + ': AB vs its outcomes');
       want(singles >= 0, b.id + ': negative singles');
     }

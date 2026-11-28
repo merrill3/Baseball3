@@ -307,6 +307,12 @@
     // fade counts): about 6% of a 20's pitches, 1.5% of a 40's, 0.3% of a 50's. The sizes are Claude's defaults, with Command's
     // table below 60 x 0.7 (RATE.steps.command), so a 20 walks as MLB's worst and the league's high walk tail stays MLB's.
     wild: { share: 1.5, size: 2.5, power: 2, max: 0.25 }, // max: the chance's cap (a worn-out wild pitcher)
+    // Hit by pitch (Session 37, step 2.1h item 1, owner's choice C-b: a new rule of play and a Command job; the sizes Claude's
+    // defaults): a taken pitch crossing more than ZONE.halfWidth inside (feet toward the batter) hits him with chance
+    // 1 / (1 + exp(-(base + perFt x feet inside + low if it crosses under lowZ + high if over highZ))), MLB's (a logistic fit to the
+    // 3,878 taken pitches 0.83+ ft inside of 12 Statcast days 2024-2025, 132 hit batters: about 1% at 1.3 ft, 10% at 1.9, 40% at
+    // 2.4 at the hips; up and in, near his hands and shoulders, and at his feet more often than at his hips). A swing is not checked.
+    hbp: { base: -10.0, perFt: 3.52, low: 1.0, lowZ: 1.0, high: 2.44, highZ: 3.0 },
     // The fade (Session 17, the owner's Session 16 choice: a gradual fade paced by Stamina, wearing down velocity, command and
     // stuff together; replaces Session 16's fatigue, none until his Stamina's pitches and then 1.2 mph and 30% more scatter
     // every 20). With x = his pitches / his Stamina's pitches (B3.ratings.stamina), he plays as if his Velocity, Command and
@@ -567,11 +573,14 @@
     drag: 0.00158,     // air drag per foot for 2024's ball (step 1.5: 0.00165; before that 0.0018; Session 21: 0.00161; Session 23: refitted
                        // with the hook spin below, on the same air balls from 6 degrees: the distance gap by launch angle x direction
                        // 18.7 -> 5.4 ft, home runs 369 [369])
-    live: 0.95,        // the league's ball: its drag is drag x live (owner's choice, Session 22: a livelier ball, near 2019's, so the
+    live: 0.960,       // the league's ball: its drag is drag x live (owner's choice, Session 22: a livelier ball, near 2019's, so the
                        // league scores 4.6-4.7 runs with more home runs and SLG than the bands; 1 is the 2024 ball the flight was
                        // fitted on, which tools/replay.js uses for real balls). Rated teams at 1 / 0.981 / 0.969 / 0.95 / 0.932:
                        // runs 3.89 / 4.15 / 4.35 / 4.67 / 5.00, AVG .234 / .239 / .242 / .248 / .254, home runs 1.14 / 1.29 / 1.43 /
-                       // 1.62 / 1.81 a team-game
+                       // 1.62 / 1.81 a team-game. Session 37 (step 2.1h item 1): 0.95 -> 0.960, so the league keeps the owner's runs band with
+                       // hit batters on base (about 1% of plate appearances, +0.12 runs a team-game, and walks +0.3 points from the pitches
+                       // inside): on generated teams at 0.958 / 0.962 runs 4.77 / 4.71 (two seeds), SLG .426 / .423, home runs 1.50 / 1.47
+                       // (they were 4.85, .434, 1.58 at 0.95 with hit batters); 0.960 with the zone table's +0.008
     dragRef: 140,      // ft/s (95 mph) at which the first flight's drag is `drag` ...
     dragPow: 0.77,     // ... and it grows as (dragRef / speed) to this power below it, falls above it (step 1.5: 0.3): the drag
                        // crisis, so a high fly ball slows and dies near its peak
@@ -748,6 +757,7 @@
       // +0.69 [+0.70], zone swing +0.24 [+0.22], swing +0.42 [+0.48], exit speed -0.11 [-0.16] (were +0.15, +0.24, +0.17,
       // -0.09); walks +0.02 [-0.27] (were +0.24: the engine's at-bats still lengthen +0.048 pitches a mph [MLB +0.007]).
       rush: { sd: 0.021, lean: 0.0077 },
+      side: { inside: 0.1, away: 0.06 }, // Session 37: feet nearer a strike off the inside edge, farther off the outside one (B3.pitch.look)
       lookShare: 1,        // share of the movement he doesn't read that misleads where he thinks it crosses
       lookCloser: true     // a misread draws his eye toward the zone, never away from it, on each axis (step 1.5 task 4)
     },
@@ -781,7 +791,9 @@
       // walks 7.8% [8-9]).
       // Session 34 (step 2.1e item 3): 0-0 +0.013 (was 0.588), so the first pitch is in the zone as MLB's (54.7% on 13,646 0-0
       // pitches of the attack days; the engine 53.4).
-      zone: [[0.601, 0.425, 0.254], [0.622, 0.517, 0.343], [0.668, 0.649, 0.492], [0.718, 0.678, 0.676]],
+      // Session 37 (step 2.1h item 1): every count +0.008 (was [[0.601, 0.425, 0.254], [0.622, 0.517, 0.343], [0.668, 0.649, 0.492], [0.718, 0.678, 0.676]]), taking back the walks the pitches
+      // inside added (league BB 8.5 -> 8.2-8.3% on generated teams).
+      zone: [[0.609, 0.433, 0.262], [0.630, 0.525, 0.351], [0.676, 0.657, 0.500], [0.726, 0.686, 0.684]],
       // Targets in the zone added by Aim, by balls and strikes, per step (Attacker +1, Nibbler -1; none with three balls).
       // Session 16 (was one number per style, all 0): fitted so Attacker and Nibbler sit as far from Balanced, count by count, as
       // MLB's top and bottom thirds of pitchers by the zone % their walks don't explain (2024-2025, 566 pitcher-seasons with 250+
@@ -834,6 +846,17 @@
       // against Balanced at Command 40 / 60 / 80 (was +0.12 / +0.09 / -0.01), Attacker -0.09 / -0.01 / +0.09. Stopped at 1 by the
       // league's edge % (95th 46.3 [MLB 45.7]; at 1.5 on the targets in the zone it was 49.1).
       nibble: 1,
+      // Inside off the plate (Session 37, step 2.1h item 1, hit batters; Claude's defaults): this share of the targets off the plate
+      // that aren't buried, x (his scatter / the average's)^-insideCommand x insideCount [not ahead, ahead in the count], insideOff
+      // feet off the inside edge, insideZ feet high. The engine's pitches inside are then MLB's (12 Statcast days; % of pitches
+      // 1.2-1.6 / 1.6-2.0 / 2.0-2.4 / 2.4+ ft inside about 2.3 / 0.95 / 0.3 / 0.08 [MLB 2.89 / 1.02 / 0.29 / 0.08]; was 0.86 / 0.11 /
+      // 0.02 / 0.01) and hit batters about 1.05% of batters faced [MLB 1.10]. insideCommand 1 with insideCount (Command's sweep, 400
+      // games a level): hit batters at 40-99 1.45 / 1.11 / 1.04 / 0.93 / 0.85 / 0.90 / 0.91% [MLB at those walk rates 1.21 / 1.15 /
+      // 1.12 / 1.02 / 0.99 / 0.94 / 0.86]; with the share flat in Command they fell to 0.45 at 99 (pitcher-seasons by thirds of BB%:
+      // 0.061 a walk point [MLB 0.031]), at power 2 they were flat (0.016). The count keeps the walks they add (about 0.4 points at
+      // every level, inside pitches being farther off than the other targets) a level shift the zone table takes back, not a change
+      // in Command's walk ladder.
+      inside: 0.11, insideCommand: 1, insideCount: [0.4, 2.0], insideOff: [0.1, 0.8], insideZ: [1.0, 3.8],
       low: { FF: 0.4, SI: 0.75, FC: 0.55, SL: 0.7, CU: 0.8, CH: 0.8, FS: 0.85 } // share of targets kept low, by type
     },
     pull: {

@@ -155,6 +155,20 @@ module.exports = function (t) {
     }
   });
 
+  t.test('hit by pitch (Session 37): a taken pitch far inside hits the batter by MLB\'s chance; one away or swung at never does', () => {
+    const env = setup({ bats: 'R' }); // a right-handed batter: inside is toward third base (x below 0)
+    const H = env.B3.tune.PITCH.hbp;
+    const want = (ft, z) => 1 / (1 + Math.exp(-(H.base + H.perFt * ft + (z < H.lowZ ? H.low : 0) + (z >= H.highZ ? H.high : 0))));
+    const at = (x, z, n) => { const g = env.g, out = []; for (let i = 0; i < n; i++) out.push(env.B3.pitch.resolve(g, { type: 'FF', speed: 94, x: x, z: z, zone: false, ms: 400, read: true }, { swing: false }).r); return out; };
+    near(rate(at(-2.4, 2.5, 4000).map((r) => ({ r })), (x) => x.r === 'H'), want(2.4, 2.5), 0.03, 'hips, 2.4 ft inside');
+    near(rate(at(-2.0, 3.6, 4000).map((r) => ({ r })), (x) => x.r === 'H'), want(2.0, 3.6), 0.03, 'up and in, 2 ft inside');
+    assert.ok(want(2.0, 3.6) > 3 * want(2.0, 2.5), 'up and in hits more often than at the hips');
+    assert.ok(at(2.4, 2.5, 500).every((r) => r === 'B'), 'a pitch far away never hits him');
+    assert.ok(at(-0.5, 2.5, 500).every((r) => r === 'B' || r === 'C'), 'a strike never hits him');
+    const sw = trial(env, { type: 'FF', x: -2.2, z: 3.0 }, 0, 500);
+    assert.ok(sw.every((x) => x.r.r !== 'H'), 'a swing is never a hit batter');
+  });
+
   t.test('the umpire: strikes down the middle, balls well outside, either way at the edge; Framing moves the edge', () => {
     const call = (env, x, z) => { let c = 0; for (let i = 0; i < 2000; i++) if (env.B3.pitch.call(env.g, { type: 'FF', x, z }) === 'C') c++; return c / 2000; };
     const env = setup({ fld: { framing: 0 } });
@@ -170,7 +184,7 @@ module.exports = function (t) {
     const framer = setup({ fld: { framing: 0.06 } });
     assert.ok(call(framer, edge, 2.55) > 0.62 && call(framer, edge + 0.08, 2.55) > 0.38, 'a good framer gets the edge');
     const takes = trial(env, { type: 'SL', x: 1.6, z: 1.0 }, null).map((x) => x.r.r);
-    assert.ok(takes.every((r) => r === 'B' || r === 'C'));
+    assert.ok(takes.every((r) => r === 'B' || r === 'C' || r === 'H')); // H: far inside it can hit the batter (Session 37)
   });
 
   t.test('the *where* error: Contact sets whiffs; over the ball is a ground ball, under it a fly ball', () => {

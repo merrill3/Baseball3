@@ -14,6 +14,9 @@
 //                                            speed gap, pop-ups by height; tools/lib/realbuild.js pitchingOnly); the rest kept
 //   node tools/realdata.js --worth DIR       only step 2.1g's tables (Session 36: more same-pitcher per-mph stats from the pit_*
 //                                            downloads; tools/lib/realbuild.js worthOnly); the rest kept
+//   node tools/realdata.js --hbp-urls DIR    prints "file<TAB>url" lines for step 2.1h's tables (Session 37; with the attack days)
+//   node tools/realdata.js --hbp DIR         only step 2.1h's tables (hit batters and wild pitches by pitcher, Baseball-Reference's
+//                                            standard pitching, and where hit batters cross; tools/lib/realbuild.js hbpOnly); the rest kept
 // Sources: Baseball Savant (Statcast leaderboards and grouped searches) and Baseball-Reference, seasons
 // 2024-2026 (Claude's default, confirmed by the owner in Session 8). The downloads are third-party data:
 // they stay outside the repo (keep DIR in a scratch folder); only the summary in tools/lib/real.js is kept.
@@ -148,7 +151,13 @@ function main() {
   }
   if (mode === '--pitching' && dir) return require('./lib/realbuild').pitchingOnly(dir, YEARS, attackSources(dir).map((x) => x[0]));
   if (mode === '--worth' && dir) return require('./lib/realbuild').worthOnly(dir, YEARS);
-  process.stderr.write('usage: node tools/realdata.js --urls DIR | --build DIR | --batted DIR | --attack-urls DIR | --attack DIR | --pitching-urls DIR | --pitching DIR | --worth DIR\n');
+  if (mode === '--hbp-urls' && dir) {
+    for (const y of YEARS) process.stdout.write(path.join(dir, `bref_stdpit_${y}.html`) + '\t' + `${BREF}/leagues/majors/${y}-standard-pitching.shtml` + '\n');
+    for (const [f, u] of attackSources(dir)) process.stdout.write(f + '\t' + u + '\n');
+    return;
+  }
+  if (mode === '--hbp' && dir) return require('./lib/realbuild').hbpOnly(dir, YEARS, attackSources(dir).map((x) => x[0]));
+  process.stderr.write('usage: node tools/realdata.js --urls DIR | --build DIR | --batted DIR | --attack-urls DIR | --attack DIR | --pitching-urls DIR | --pitching DIR | --worth DIR | --hbp-urls DIR | --hbp DIR\n');
   process.exit(1);
 }
 

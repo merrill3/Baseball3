@@ -623,6 +623,108 @@ function worthOnly(dir, years) {
   console.log('wrote tools/lib/real.js: dvelo ' + Object.keys(stats).map((k) => k + ' ' + out.slope['dvelo.' + k].per + ' +- ' + out.slope['dvelo.' + k].se).join(', '));
 }
 
+// Step 2.1h (Session 37): hit batters and wild pitches. Pitchers from Baseball-Reference's standard pitching (2024-2026, the
+// first row per pitcher a season, the combined one for a traded pitcher; 250+ batters faced): HBP and WP per batter faced, their
+// spreads, links with walks (across pitchers, by thirds of BB%, and year to year for the same pitcher), each skill's sd once the
+// sampling noise is taken out, and the league's rates. From the Statcast days (the attack days' files): where hit-by-pitches
+// cross (feet inside, toward the batter; a logistic fit by how far inside and how high, on taken pitches), the share of pitches
+// in the dirt (under 0.5 ft) and Statcast's blocked balls by height. No names.
+function brefPitchers(html) {
+  html = html.replace(/<!--|-->/g, '');
+  const i = html.indexOf('id="players_standard_pitching"');
+  if (i < 0) return [];
+  const body = html.slice(i, html.indexOf('</table>', i));
+  const out = [], seen = {};
+  const re = /<tr[^>]*>([\s\S]*?)<\/tr>/g;
+  let m;
+  while ((m = re.exec(body))) {
+    const id = /data-append-csv="([^"]+)"/.exec(m[1]);
+    if (!id || seen[id[1]]) continue;
+    seen[id[1]] = 1;
+    const o = { id: id[1] };
+    const cre = /<t[hd][^>]*data-stat="([^"]+)"[^>]*>([\s\S]*?)<\/t[hd]>/g;
+    let c;
+    while ((c = cre.exec(m[1]))) o[c[1]] = c[2].replace(/<[^>]+>/g, '').trim();
+    out.push(o);
+  }
+  return out;
+}
+
+function hbpOnly(dir, years, files) {
+  const out = Object.assign({}, previous());
+  out.pct = Object.assign({}, out.pct);
+  const seasons = {}, all = [], league = {};
+  for (const y of years) {
+    const L = league[y] = { bf: 0, hbp: 0, wp: 0, bb: 0, games: 0 };
+    seasons[y] = {};
+    for (const r of brefPitchers(fs.readFileSync(path.join(dir, 'bref_stdpit_' + y + '.html'), 'utf8'))) {
+      const bf = num(r.p_bfp), hbp = num(r.p_hbp), wp = num(r.p_wp), bb = num(r.p_bb), gs = num(r.p_gs) || 0;
+      if (!Number.isFinite(bf)) continue;
+      L.bf += bf; L.hbp += hbp; L.wp += wp; L.bb += bb; L.games += gs; // a game's two starts: the team-games
+      if (bf >= 250) all.push(seasons[y][r.id] = { y: y, bf: bf, hbp: 100 * hbp / bf, wp: 100 * wp / bf, bb: 100 * bb / bf });
+    }
+  }
+  const thirds = (key) => {
+    const v = all.slice().sort((a, b) => a.bb - b.bb), t = Math.floor(v.length / 3);
+    return [v.slice(0, t), v.slice(t, 2 * t), v.slice(2 * t)].map((xs) => {
+      let bf = 0, x = 0, b = 0; for (const s of xs) { bf += s.bf; x += s[key] * s.bf; b += s.bb * s.bf; }
+      return { bb: r3(b / bf), rate: r3(x / bf) };
+    });
+  };
+  // The skill's sd: the spread across pitchers less the binomial noise of each one's batters faced.
+  const skill = (key) => {
+    const m = all.reduce((t, s) => t + s[key], 0) / all.length;
+    const obs = all.reduce((t, s) => t + (s[key] - m) * (s[key] - m), 0) / all.length;
+    const noise = all.reduce((t, s) => t + 100 * m * (1 - m / 100) / s.bf, 0) / all.length;
+    return { sd: r3(Math.sqrt(obs)), noise: r3(Math.sqrt(noise)), skill: r3(Math.sqrt(Math.max(0, obs - noise))), varBB: r3(obs) };
+  };
+  const pairs = [];
+  for (const y of years) if (seasons[y - 1]) for (const id in seasons[y]) if (seasons[y - 1][id]) pairs.push([seasons[y - 1][id], seasons[y][id]]);
+  const bbSkill = skill('bb');
+  const link = (key) => {
+    const f = fit(all.map((s) => [s.bb, s[key]]));
+    // per walk point of true walk skill: the slope over the walk rate's variance less its sampling noise
+    f.perSkill = r3(f.per * bbSkill.sd * bbSkill.sd / (bbSkill.skill * bbSkill.skill));
+    return Object.assign(f, { thirds: thirds(key), spread: skill(key), yy: fit(pairs.map(([a, b]) => [a[key], b[key]])),
+      dd: fit(pairs.map(([a, b]) => [b.bb - a.bb, b[key] - a[key]])) });
+  };
+  const tot = { bf: 0, hbp: 0, wp: 0, bb: 0, games: 0 };
+  for (const y in league) for (const k in tot) tot[k] += league[y][k];
+  out.pct['pit.hbp_percent'] = spread(all.map((s) => s.hbp));
+  out.pct['pit.wp_percent'] = spread(all.map((s) => s.wp));
+  out.hbp = Object.assign(link('hbp'), { league: r3(100 * tot.hbp / tot.bf), perTeamGame: r3(tot.hbp / tot.games), seasons: all.length, bb: bbSkill });
+  out.wp = Object.assign(link('wp'), { league: r3(100 * tot.wp / tot.bf), perTeamGame: r3(tot.wp / tot.games), seasons: all.length });
+  // Where hit batters cross, from the Statcast days: taken pitches 0.83+ ft inside (the zone's half-width with the ball).
+  const swing = { swinging_strike: 1, swinging_strike_blocked: 1, foul: 1, foul_tip: 1, hit_into_play: 1, foul_bunt: 1, missed_bunt: 1, bunt_foul_tip: 1 };
+  const bins = [0.83, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.5, 3.0];
+  const loc = bins.map(() => [0, 0]), all2 = bins.map(() => 0);
+  let n = 0, dirt = 0, blockedDirt = 0, hits = 0, pa = 0;
+  for (const f of files) {
+    if (!fs.existsSync(f)) continue;
+    for (const r of parseCSV(fs.readFileSync(f, 'utf8'))) {
+      if (r.game_type !== 'R' || r.plate_x === '' || r.plate_z === '') continue;
+      n++;
+      if (r.events) pa++;
+      const d = r.stand === 'R' ? -num(r.plate_x) : num(r.plate_x), z = num(r.plate_z);
+      if (z < 0.5) { dirt++; if (/blocked/.test(r.description)) blockedDirt++; }
+      let k = -1; for (let j = 0; j < bins.length; j++) if (d >= bins[j]) k = j;
+      if (k >= 0) all2[k]++;
+      if (k < 0 || swing[r.description]) continue;
+      loc[k][0]++;
+      if (r.description === 'hit_by_pitch') { loc[k][1]++; hits++; }
+    }
+  }
+  out.hbp.location = { pitches: n, pa: pa, hit: hits, bins: bins, share: all2.map((x) => r3(100 * x / n)), taken: loc.map((x) => x[0]), hbp: loc.map((x) => x[1]),
+    dirt: r3(100 * dirt / n), blockedDirt: r3(100 * blockedDirt / Math.max(1, dirt)) };
+  write(out);
+  const H = out.hbp, W = out.wp;
+  console.log('wrote tools/lib/real.js: hbp (league ' + H.league + '% of BF; pitchers p5/p50/p95 ' + out.pct['pit.hbp_percent'].p5 + ' / ' + out.pct['pit.hbp_percent'].p50 + ' / ' + out.pct['pit.hbp_percent'].p95 +
+    '; with BB% r ' + H.r + ', per walk point ' + H.per + ' (skill ' + H.perSkill + '); thirds ' + H.thirds.map((t) => t.rate).join(' / ') + '; year to year r ' + H.yy.r + ')');
+  console.log('wrote tools/lib/real.js: wp (league ' + W.league + '% of BF, ' + W.perTeamGame + ' a team-game; with BB% r ' + W.r + ', per walk point ' + W.per + ' (skill ' + W.perSkill + '); thirds ' + W.thirds.map((t) => t.rate).join(' / ') + '; year to year r ' + W.yy.r + ')');
+  console.log('  hit-by-pitch location: ' + bins.map((b, j) => b + ': ' + H.location.hbp[j] + '/' + H.location.taken[j]).join(', ') + '; dirt ' + H.location.dirt + '% of pitches, ' + H.location.blockedDirt + '% of them blocked');
+}
+
+module.exports.hbpOnly = hbpOnly;
 module.exports.pitchingOnly = pitchingOnly;
 module.exports.worthOnly = worthOnly;
 module.exports.parseCSV = parseCSV;

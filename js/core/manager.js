@@ -124,6 +124,14 @@
       // From Session 36 (step 2.1g item 5, C2, owner's choice) the buried pitch's distance follows his Command, x (his scatter / the
       // average's) to P.buryCommand: a sharp pitcher buries it in the chase band, a wild one far off (or, by his scatter, back over).
       const off = buried ? r.range(P.buryOff[0], P.buryOff[1]) * (P.buryCommand ? Math.pow(sdr, P.buryCommand) : 1) : r.range(P.chase[0], P.chase[1]) * co;
+      // Inside, off the batter's side of the plate (Session 37, step 2.1h item 1, owner's choice C-b, hit batters; the sizes Claude's
+      // defaults): a share of the targets off the plate that aren't buried, at any height, so MLB's spread of pitches inside reaches
+      // the batter (12 Statcast days: 1.4% of pitches cross 1.6+ ft inside; the engine had 0.14%, all from scatter, so every hit
+      // batter came from wildness). The share x (his scatter / the average's)^-insideCommand (a sharp pitcher pitches inside more
+      // often, a wild one less, so hit batters follow walks only as weakly as MLB's do, r 0.10) x insideCount[ahead in the count ? 1 :
+      // 0] (he comes inside mostly when ahead, where a ball seldom becomes a walk).
+      const inside = P.inside ? P.inside * Math.pow(sdr, -(P.insideCommand || 0)) * (P.insideCount ? P.insideCount[d.strikes > d.balls ? 1 : 0] : 1) : 0;
+      if (!buried && inside > 0 && r.chance(inside)) return { type: type, x: -away * (Z.halfWidth + r.range(P.insideOff[0], P.insideOff[1])), z: r.range(P.insideZ[0], P.insideZ[1]) };
       if (low) return { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off };
       if (r.chance(0.5)) return { type: type, x: r.range(-0.5, 0.5), z: Z.top + off };
       return { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) };

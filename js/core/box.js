@@ -1,8 +1,8 @@
 // Box score and play-by-play, built from a game's log alone. Logic file: no DOM.
 //   B3.box.build(g)   { line, teams: [away, home], result }; each team has R, H, E, LOB, PA, errors
 //                     (ids of the fielders charged), batting (one line per lineup player: PA AB R H 2B
-//                     3B HR RBI BB K SB CS SF GIDP FC ROE OUT, where OUT is outs in play) and pitching
-//                     (in order of appearance: outs IP BF P S H R ER BB K HR)
+//                     3B HR RBI BB HBP K SB CS SF GIDP FC ROE OUT, where OUT is outs in play) and pitching
+//                     (in order of appearance: outs IP BF P S H R ER BB HBP K HR; HBP from Session 37)
 //   B3.box.text(g)    a printable box score
 //   B3.box.plays(g)   the play-by-play, one line per event
 //   B3.box.ip(outs)   innings pitched as text: 20 outs is "6.2"
@@ -12,8 +12,8 @@
 
   const HIT = { '1B': 1, '2B': 2, '3B': 3, HR: 4 };
   const OUT_IN_PLAY = { GO: 1, FO: 1, LO: 1, PO: 1 };
-  const BAT_KEYS = ['PA', 'AB', 'R', 'H', '2B', '3B', 'HR', 'RBI', 'BB', 'K', 'SB', 'CS', 'SF', 'GIDP', 'FC', 'ROE', 'OUT'];
-  const PIT_KEYS = ['outs', 'BF', 'P', 'S', 'H', 'R', 'ER', 'BB', 'K', 'HR'];
+  const BAT_KEYS = ['PA', 'AB', 'R', 'H', '2B', '3B', 'HR', 'RBI', 'BB', 'HBP', 'K', 'SB', 'CS', 'SF', 'GIDP', 'FC', 'ROE', 'OUT'];
+  const PIT_KEYS = ['outs', 'BF', 'P', 'S', 'H', 'R', 'ER', 'BB', 'HBP', 'K', 'HR'];
 
   function ip(outs) { return Math.floor(outs / 3) + '.' + (outs % 3); }
 
@@ -47,7 +47,7 @@
         case 'pitch': {
           const p = pit[e.p];
           p.P++;
-          if (e.r !== 'B') p.S++;
+          if (e.r !== 'B' && e.r !== 'H') p.S++; // a pitch that hits the batter counts as a ball (Session 37)
           break;
         }
         case 'pa': {
@@ -60,6 +60,7 @@
             if (e.res !== '1B') b[e.res]++;
             if (e.res === 'HR') p.HR++;
           } else if (e.res === 'BB') { b.BB++; p.BB++; }
+          else if (e.res === 'HBP') { b.HBP++; p.HBP++; }
           else if (e.res === 'K') { b.AB++; b.K++; p.K++; }
           else if (OUT_IN_PLAY[e.res]) { b.AB++; b.OUT++; }
           else if (e.res === 'DP') { b.AB++; b.GIDP++; }
@@ -159,6 +160,7 @@
       case '3B': s = 'triples to ' + dir; break;
       case 'HR': s = 'homers to ' + dir + (e.sc.length === 4 ? ' (grand slam)' : ''); break;
       case 'BB': s = 'walks'; break;
+      case 'HBP': s = 'is hit by a pitch'; break;
       case 'K': s = 'strikes out ' + (lastPitch && lastPitch.r === 'C' ? 'looking' : 'swinging'); break;
       case 'GO': s = 'grounds out to ' + pos; break;
       case 'FO': s = 'flies out to ' + pos; break;

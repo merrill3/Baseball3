@@ -87,7 +87,7 @@ function args() {
 
 // ---- Measuring one condition (in a worker) ----
 function newAcc() {
-  return { games: 0, runs: 0, pa: 0, ab: 0, k: 0, bb: 0, h1: 0, h2: 0, h3: 0, hr: 0, sf: 0,
+  return { games: 0, runs: 0, pa: 0, ab: 0, k: 0, bb: 0, hbp: 0, wp: 0, h1: 0, h2: 0, h3: 0, hr: 0, sf: 0,
     n: 0, zone: 0, sw: 0, zsw: 0, osw: 0, out: 0, contact: 0, zcontact: 0, ocontact: 0, whiff: 0, foul: 0,
     heart: 0, shadow: 0, chaseZ: 0, waste: 0, chase2: 0, waste2: 0, meat: 0, shTake: 0, shCalled: 0, fp: 0, fs: 0,
     fbN: 0, fbV: 0, offSw: 0, offWhiff: 0, offOut: 0, offOutSw: 0, fbOut: 0, fbOutSw: 0, sw95: 0, whiff95: 0,
@@ -131,9 +131,9 @@ function addGame(B3, g, side, accFor) {
       if (last) a.paBy[last] = (a.paBy[last] || 0) + 1;
       last = null;
       const r = e.res;
-      if (r === 'K') a.k++; else if (r === 'BB') a.bb++; else if (r === 'SF') a.sf++;
+      if (r === 'K') a.k++; else if (r === 'BB') a.bb++; else if (r === 'SF') a.sf++; else if (r === 'HBP') a.hbp++; // HBP from Session 37
       if (r === '1B') a.h1++; else if (r === '2B') a.h2++; else if (r === '3B') a.h3++; else if (r === 'HR') a.hr++;
-      if (r !== 'BB' && r !== 'SF') a.ab++;
+      if (r !== 'BB' && r !== 'SF' && r !== 'HBP') a.ab++;
       if (lastAz) a.azc['w' + lastAz] = (a.azc['w' + lastAz] || 0) + (WOBA[r] || 0);
       lastAz = null;
       continue;
@@ -409,7 +409,7 @@ function stats(a) {
   const laMean = a.laSum / a.bip;
   const out = {
     runs: a.runs / a.games, pa: a.pa,
-    k: pc(a.k, a.pa), bb: pc(a.bb, a.pa), avg: h / a.ab, obp: (h + a.bb) / (a.pa), slg: (a.h1 + 2 * a.h2 + 3 * a.h3 + 4 * a.hr) / a.ab,
+    k: pc(a.k, a.pa), bb: pc(a.bb, a.pa), hbp: pc(a.hbp, a.pa), wp: pc(a.wp, a.pa), avg: h / a.ab, obp: (h + a.bb + a.hbp) / (a.pa), slg: (a.h1 + 2 * a.h2 + 3 * a.h3 + 4 * a.hr) / a.ab,
     iso: (a.h2 + 2 * a.h3 + 3 * a.hr) / a.ab,
     hrPa: pc(a.hr, a.pa), babip: (h - a.hr) / (a.ab - a.k - a.hr + a.sf),
     swing: pc(a.sw, a.n), zone: pc(a.zone, a.n), zSwing: pc(a.zsw, a.zone), chase: pc(a.osw, a.out),
@@ -585,6 +585,8 @@ const POP_STATS = {
     ['ground-ball %', 'gb', 'pit.groundballs_percent', 1], ['whiff %', 'whiff', 'pit.whiff_percent', 1], ['chase % against', 'chase', 'pit.oz_swing_percent', 1],
     ['edge %', 'edge', 'pit.edge_percent', 1], ['meatball %', 'meatball', 'pit.meatball_percent', 1], ['zone %', 'zone', 'pit.in_zone_percent', 1],
     ['first-pitch strike %', 'fstrike', 'pit.f_strike_percent', 1],
+    // Session 37 (step 2.1h): hit batters per batter faced (real: Baseball-Reference 2024-2026, 250+ batters faced)
+    ['hit-batter %', 'hbp', 'pit.hbp_percent', 2],
     // Starters only (Session 16): Stamina about 60 +- 12.2; real Baseball-Reference 2024-2026, 10+ starts.
     ['pitches per start', 'pps', 'sp.pitches_per_start', 1], ['innings per start', 'ipps', 'sp.innings_per_start', 2],
     // Whiff % by pitch type (Session 13: the pitch grades' spread; real: Savant's arsenal table, 50+ PA ending on the pitch)
@@ -663,8 +665,8 @@ function popReport(res, real) {
       // inning, no hit-by-pitches in either; its constant is set below so the population's pooled FIP is its pooled ERA, as
       // MLB's is set to the league's).
       st.kbb = 100 * (x.acc.k - x.acc.bb) / x.acc.pa;
-      // Session 27: wOBA (2024's weights; no hit-by-pitches) and his ratings, for the stars' check.
-      st.woba = (0.69 * x.acc.bb + 0.88 * x.acc.h1 + 1.25 * x.acc.h2 + 1.59 * x.acc.h3 + 2.05 * x.acc.hr) / x.acc.pa;
+      // Session 27: wOBA (2024's weights; hit-by-pitches from Session 37) and his ratings, for the stars' check.
+      st.woba = (0.69 * x.acc.bb + 0.72 * x.acc.hbp + 0.88 * x.acc.h1 + 1.25 * x.acc.h2 + 1.59 * x.acc.h3 + 2.05 * x.acc.hr) / x.acc.pa;
       st.ratings = x.ratings;
       st.fipRaw = x.acc.outs ? 3 * (13 * x.acc.hr + 3 * x.acc.bb - 2 * x.acc.k) / x.acc.outs : NaN;
       st.acc = x.acc;
@@ -900,6 +902,19 @@ function aimReport(seasons) {
   console.log('  waste share of pitches beyond the shadow by thirds of BB% (BB%: waste %; per walk point), engine [MLB]:');
   console.log('    all counts   ' + out.bury.all.thirds.map((x) => fmt(x[0], 1) + ': ' + fmt(x[1], 1)).join(', ') + '; ' + fmt(out.bury.all.per, 2) + rr(RB && RB.all));
   console.log('    two strikes  ' + out.bury.two.thirds.map((x) => fmt(x[0], 1) + ': ' + fmt(x[1], 1)).join(', ') + '; ' + fmt(out.bury.two.per, 2) + rr(RB && RB.two));
+  // Session 37 (step 2.1h items 1-2): hit batters and wild pitches per batter faced by thirds of BB%, with the slope per walk point,
+  // against MLB's (real.js hbp and wp: Baseball-Reference 2024-2026, 250+ batters faced, the thirds pooled by batters faced).
+  const RL = require('./lib/real');
+  for (const [key, lab, R] of [['hbp', 'hit batters', RL.hbp], ['wp', 'wild pitches', RL.wp]]) {
+    const l = ok.filter((x) => Number.isFinite(x[key])).sort((a, b) => a.bb - b.bb), t = Math.floor(l.length / 3);
+    if (!l.length || !l.some((x) => x[key] > 0)) continue;
+    const pool = (xs) => { let n = 0, b = 0, h = 0; for (const x of xs) { n += x.pa; b += x.bb * x.pa; h += x[key] * x.pa; } return [b / n, h / n]; };
+    const th = [l.slice(0, t), l.slice(t, 2 * t), l.slice(2 * t)].map(pool);
+    const ft = fitLine(l.map((x) => x[key]), l.map((x) => [x.bb]));
+    out[key] = { thirds: th, per: ft.beta[0] };
+    console.log('  ' + lab + ' % of batters faced by thirds of BB% (BB%: rate; per walk point), engine [MLB]: ' + th.map((x) => fmt(x[0], 1) + ': ' + fmt(x[1], 2)).join(', ') + '; ' + fmt(ft.beta[0], 3) +
+      (R ? ' [' + R.thirds.map((x) => fmt(x.bb, 1) + ': ' + fmt(x.rate, 2)).join(', ') + '; ' + fmt(R.per, 3) + ', skill ' + fmt(R.perSkill, 3) + ']' : ''));
+  }
   return out;
 }
 
@@ -954,6 +969,17 @@ function main() {
       if (jobs.some((j) => j.cond && j.cond.k === k)) {
         for (const [lab, key, d] of [['whiff%', 'whiff', 1], ['whiff 95+', 'whiff95', 1], ['squared-up%', 'squared', 1], ['K%', 'k', 1], ['BB%', 'bb', 1], ['AVG', 'avg', 3], ['SLG', 'slg', 3], ['EV', 'ev', 1], ['hard%', 'hard', 1], ['runs', 'runs', 2]]) {
           console.log('  ' + lab.padEnd(16) + LEVELS.map((L) => fmt(rows[L][key], d).padStart(7)).join(''));
+        }
+        // Session 37 (step 2.1h): Command's hit batters and wild pitches by level, against MLB's at the same walk rates (the mean
+        // plus MLB's slope per point of walk skill, real.js hbp and wp: across pitchers they follow walks only weakly).
+        if (k === 'command') {
+          const RL = require('./lib/real');
+          for (const [lab, key, R2] of [['HBP%', 'hbp', RL.hbp], ['WP% of BF', 'wp', RL.wp]]) {
+            if (!R2 || !LEVELS.some((L) => rows[L][key] > 0)) continue;
+            const mlb = LEVELS.map((L) => R2.mean + R2.perSkill * (rows[L].bb - R2.at));
+            out.ratings[k][key + 'Mlb'] = mlb;
+            console.log('  ' + lab.padEnd(16) + LEVELS.map((L) => fmt(rows[L][key], 2).padStart(7)).join('') + '   [MLB at these walk rates ' + mlb.map((x) => fmt(x, 2)).join(' / ') + ']');
+          }
         }
         for (const [lab, key, d, rk] of R.extra || []) {
           const [zn, st] = rk.split('.'), rv = real.attack && real.attack.zones[zn] ? real.attack.zones[zn][st] : NaN;
