@@ -150,7 +150,7 @@
     bat: {
       contactSd: ['contact', 'mul', 0.88],
       timingSd: ['timing', 'mul', 0.85],
-      square: ['timing', 'mul', 0.9],
+      square: ['timing', 'mul', 0.87], // Session 37 (step 2.1h item 3): was 0.9 (SWING.contactLoss)
       timingTop: ['timing', 'add', 1.0, 'timingTop'], // Session 33: Timing's (Contact's from Session 11), on its own table below
       launchK: ['launch', 'mul', 0.87],
       launchSd: ['launch', 'mul', 0.87],
@@ -449,6 +449,13 @@
     offLoss: 0.37,     // exit speed lost at the glancing edge (scales with the *where* error to offPow; step 1.5, was 0.42
                        // with a square; Session 22, was 0.45: with foulBack's wider fair core; Session 23, was 0.485: with SWING.bar)
     offPow: 2.5,       // the power: a near-center hit loses little, a mishit near the edge a lot (step 1.5)
+    // Contact quality from Contact to Timing (Session 37, step 2.1h item 3, H-a; the size Claude's default): offLoss x (his Contact's
+    // spread / the average's)^-(contactLoss x offPow) (B3.pitch.resolve), with Timing's square table wider (RATE.bat.square 0.9 ->
+    // 0.87 a step). Generated hitters, at the same bat speed, per point of zone contact (Savant 2024-2026, 951 hitter-seasons):
+    // squared-up % 0.508 -> 0.261 [0.226], exit speed +0.085 -> -0.031 [-0.041], hard-hit % +0.285 -> +0.026 [-0.175]; at 0.5 squared-up
+    // fell to 0.113. Timing's squared-up ladder 20 -> 99 23.1 points wide [MLB 26.7; about 0.7x before]; Contact's zone contact and
+    // whiffs unchanged; the hitters' wOBA spread .264-.392 [.265-.373] (was .269-.398).
+    contactLoss: 0.35,
     offUnder: 0.855,   // share of that loss when the bat passes under the ball (step 1.5: Statcast's fly balls come off
                        // harder than its ground balls)
     timeLoss: 0.245,   // exit speed lost at missMs (scales with the square of the *when* error; step 1.5, was 0.45)

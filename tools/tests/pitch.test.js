@@ -169,6 +169,18 @@ module.exports = function (t) {
     assert.ok(sw.every((x) => x.r.r !== 'H'), 'a swing is never a hit batter');
   });
 
+  t.test('contact quality from Contact to Timing (Session 37): Contact sets whiffs, hardly exit speed; Timing\'s square sets exit speed', () => {
+    const ev = (env) => avg(inPlay(trial(env, MID, 0, 3000)).map((x) => x.r.contact.ev));
+    const whiff = (env) => rate(trial(env, MID, 0, 3000), (x) => x.r.r === 'S');
+    // about Contact 70 against 45, and Timing 75 against 45 (a pitch down the middle, perfect timing)
+    const good = setup({ bat: { contactSd: 1.0 } }), poor = setup({ bat: { contactSd: 1.4 } });
+    assert.ok(whiff(good) < whiff(poor) - 0.05, 'Contact still sets whiffs');
+    const dContact = ev(good) - ev(poor);
+    assert.ok(Math.abs(dContact) < 1.5, 'Contact hardly moves exit speed on contact: ' + dContact.toFixed(2));
+    const dTiming = ev(setup({ bat: { square: 0.8 } })) - ev(setup({ bat: { square: 1.2 } }));
+    assert.ok(dTiming > 3 * Math.max(1, Math.abs(dContact)), 'Timing squares him up: ' + dTiming.toFixed(2));
+  });
+
   t.test('the umpire: strikes down the middle, balls well outside, either way at the edge; Framing moves the edge', () => {
     const call = (env, x, z) => { let c = 0; for (let i = 0; i < 2000; i++) if (env.B3.pitch.call(env.g, { type: 'FF', x, z }) === 'C') c++; return c / 2000; };
     const env = setup({ fld: { framing: 0 } });

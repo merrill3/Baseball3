@@ -255,7 +255,13 @@
     // mostly met weakly while a squared-up one still comes off hard (Statcast 2024: 0.4-0.7 ft off, 74.3 mph on average and
     // 11% hit 95+).
     const outside = Math.max(0, B3.data.zoneEdge(pitch.x, pitch.z));
-    const lossOff = Math.min(0.9, sq * S.offLoss * (1 + S.chaseOff * outside) * Math.pow(Math.abs(u), S.offPow) * (u < 0 ? S.offUnder : 1));
+    // Contact quality from Contact to Timing (Session 37, step 2.1h item 3, H-a, the owner's idea): the loss per inch off center x
+    // (his Contact's spread / an average hitter's)^-(contactLoss x offPow), so a good-contact hitter's smaller misses buy him less exit
+    // speed than before (his whiffs and fouls, which only ask whether the bat reaches the ball, are unchanged) and Timing's
+    // square (bat.square, a wider table) carries more of it. MLB 2024-2026: squared-up % per zone-contact point at the same bat speed
+    // 0.226 (the engine had 0.508).
+    const cl = S.contactLoss ? Math.pow(w.b.bat.contactSd / T().BAT.contactSd, -S.contactLoss * S.offPow) : 1;
+    const lossOff = Math.min(0.9, cl * sq * S.offLoss * (1 + S.chaseOff * outside) * Math.pow(Math.abs(u), S.offPow) * (u < 0 ? S.offUnder : 1));
     // Along the bat (Session 23, owner's choice: a new kind of weak contact): where on the barrel he meets the ball, inches from its
     // sweet spot toward the handle (above 0: jammed) or the end (below 0). A pitch inside and a late swing jam him, a pitch away and
     // an early swing catch the end; the rest is noise. It costs exit speed but not launch angle, so it makes soft line drives and

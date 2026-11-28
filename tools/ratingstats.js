@@ -579,7 +579,9 @@ const POP_STATS = {
     ['squared-up %', 'squared', 'track.squared_up_per_bat_contact', 1], ['blasts %', 'blast', 'track.blast_per_bat_contact', 1],
     // Plate discipline by pitch group (step 1.5 task 4: the owner's ladder rule, Session 10, matches these spreads first)
     // (whiff against 95+ mph is left out: the test pitchers are average, so few of their pitches reach 95)
-    ['off-speed whiff %', 'offWhiff', 'off.whiff_per_swing', 1], ['off-speed chase - FB', 'offChaseMinusFb', 'off.chase_minus_fb', 1]],
+    ['off-speed whiff %', 'offWhiff', 'off.whiff_per_swing', 1], ['off-speed chase - FB', 'offChaseMinusFb', 'off.chase_minus_fb', 1],
+    // Session 37: wOBA (2024's weights, with hit-by-pitches; Savant's) for the hitters' spread
+    ['wOBA', 'woba', 'bat.woba', 3]],
   pitcher: [['K%', 'k', 'pit.k_percent', 1], ['BB%', 'bb', 'pit.bb_percent', 1], ['ERA', 'era', 'pit.p_era', 2], ['AVG against', 'avg', 'pit.batting_avg', 3],
     ['SLG against', 'slg', 'pit.slg_percent', 3], ['exit speed against', 'ev', 'pit.exit_velocity_avg', 1], ['hard-hit % against', 'hard', 'pit.hard_hit_percent', 1],
     ['ground-ball %', 'gb', 'pit.groundballs_percent', 1], ['whiff %', 'whiff', 'pit.whiff_percent', 1], ['chase % against', 'chase', 'pit.oz_swing_percent', 1],
@@ -608,7 +610,13 @@ const POP_CORR = {
 const POP_FIT = {
   hitter: [['k', ['chase', 'zSwing', 'zContact'], [0.076, -0.213, -1.057], 0.74],
     ['k', ['chase', 'zSwing', 'zContact', 'oContact'], [0.162, -0.279, -0.670, -0.295], 0.85], // Session 15: with chase contact %
-    ['bb', ['chase', 'zSwing', 'zContact'], [-0.321, -0.067, -0.128], 0.56]]
+    ['bb', ['chase', 'zSwing', 'zContact'], [-0.321, -0.067, -0.128], 0.56],
+    // Session 37 (step 2.1h item 3, H-a): squared-up % per bat contact against zone contact % (Contact's stat) and bat speed (Raw
+    // Power's), Savant 2024-2026 (951 hitter-seasons with 250+ PA and the bat-tracking minimum): what they leave (sd 3.4 of 4.2)
+    // repeats year to year (r 0.55): Timing's part.
+    ['squared', ['zContact', 'batSpeed'], [0.226, -0.596], 0.34],
+    // and exit speed and hard-hit % against the same two (the same seasons): a contact hitter puts slightly weaker balls in play
+    ['ev', ['zContact', 'batSpeed'], [-0.041, 0.536], null], ['hard', ['zContact', 'batSpeed'], [-0.175, 2.02], null]]
 };
 function fitLine(ys, X) {
   const ok = ys.map((y, i) => [y, X[i]]).filter(([y, x]) => Number.isFinite(y) && x.every(Number.isFinite));
@@ -695,7 +703,7 @@ function popReport(res, real) {
     if (cs.length) console.log('  correlations (engine [real]): ' + cs.map((c) => c.a + '-' + c.b + ' ' + fmt(c.engine, 2) + ' [' + fmt(c.real, 2) + ']').join(', '));
     for (const [y, xs, rb, rr2] of POP_FIT[kind] || []) {
       const f = fitLine(seasons.map((s2) => s2[y]), seasons.map((s2) => xs.map((x) => s2[x])));
-      console.log('  ' + y + ' per point of ' + xs.map((x, i) => x + ' ' + fmt(f.beta[i], 3) + ' [' + fmt(rb[i], 3) + ']').join(', ') + '; R2 ' + fmt(f.r2, 2) + ' [' + fmt(rr2, 2) + ']');
+      console.log('  ' + y + ' per point of ' + xs.map((x, i) => x + ' ' + fmt(f.beta[i], 3) + ' [' + fmt(rb[i], 3) + ']').join(', ') + '; R2 ' + fmt(f.r2, 2) + ' [' + fmt(rr2 === null ? NaN : rr2, 2) + ']');
     }
     rep.stars = Object.assign(rep.stars || {}, starsReport(kind, seasons, real, q));
     rep.joint = Object.assign(rep.joint || {}, { [kind]: jointReport(kind === 'hitter' ? 'hitter' : 'starter', kind === 'hitter' ? seasons : seasons.filter((s2) => Number.isFinite(s2.pps))) });
