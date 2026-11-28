@@ -81,13 +81,22 @@ function chart(own) {
   return parts.join('');
 }
 
+// Session 36 (step 2.1g item 4, G2): a 'skill:' key is MLB's skill ladder, the season ladder shrunk about its median by the
+// square root of the stat's year-to-year r (real.skill).
+let REAL_DATA = null;
+function realLabel(key) {
+  if (!key.startsWith('skill:')) return 'Real: <code>' + esc(key) + '</code>';
+  const k = key.slice(6), sk = REAL_DATA && REAL_DATA.skill ? REAL_DATA.skill[k] : null;
+  return 'Real: <code>' + esc(k) + '</code>, MLB\'s skill ladder (the season ladder × √r about its median' + (sk ? ', year-to-year r ' + f(sk.r, 2) + ', × ' + f(sk.shrink, 2) : '') + ')';
+}
+
 function card(k, own, games) {
   const c = closeness(own.values, own.target), [cls, word] = verdict(c);
   const d = digits(Math.min.apply(null, own.values.filter(Number.isFinite)), Math.max.apply(null, own.values.filter(Number.isFinite)));
   const row = (lab, vals) => `<tr><th scope="row">${lab}</th>${vals.map((v) => `<td>${f(v, d)}</td>`).join('')}</tr>`;
   return `<article class="card">
   <header><h4>${esc(STAT[own.engine] || own.engine)}</h4><span class="pill ${cls}">${word}</span></header>
-  <p class="src">${own.target ? 'Real: <code>' + esc(own.real) + '</code>' + (own.sign < 0 ? ' · mirrored (a higher rating means a lower value)' : '') : 'No real stat yet'}</p>
+  <p class="src">${own.target ? realLabel(own.real) + (own.sign < 0 ? ' · mirrored (a higher rating means a lower value)' : '') : 'No real stat yet'}</p>
   <div class="chartbox">${chart(own)}</div>
   <div class="tablebox"><table class="nums"><thead><tr><th scope="col">Rating</th>${LEVELS.map((l) => `<th scope="col">${l}</th>`).join('')}</tr></thead>
   <tbody>${row('Engine', own.values)}${own.target ? row('Real', LEVELS.map((l) => own.target[l])) : ''}</tbody></table></div>
@@ -145,6 +154,7 @@ function valueTable(value, kind, title) {
 }
 
 function page(data, value, info) {
+  REAL_DATA = info.real || null;
   const groups = GROUPS.map(([title, keys]) => {
     const cards = [];
     for (const k of keys) {
