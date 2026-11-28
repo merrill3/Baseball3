@@ -199,6 +199,22 @@ module.exports = function (t) {
     assert.strictEqual(at(1, 1), 0, 'none before two strikes');
   });
 
+  t.test('the buried pitch follows Command (Session 36, C2): with two strikes a sharp pitcher buries fewer a foot or more off the plate, a wild one as many', () => {
+    const P = setup().B3.tune.CPU.pitch;
+    const at = (command) => picks(setup({ pit: { command } }), 0, 2, 8000).far;
+    assert.ok(P.buryCommand > 0, 'the rule is on');
+    assert.ok(at(90) < 0.5 * at(60), 'sharp ' + at(90) + ' against average ' + at(60));
+    assert.ok(at(30) >= at(60) - 0.015, 'wild ' + at(30) + ' against average ' + at(60));
+  });
+
+  t.test('a harder thrower rushes the hitter (Session 36, V1): he chases a pitch just off the plate more against more Velocity', () => {
+    const off = { type: 'FF', x: 1.1, z: 2.5 };
+    const at = (velocity) => swings(setup({ pit: { command: 99, velocity } }), off, 1, 1, 8000);
+    const lo = at(35), mid = at(60), hi = at(85);
+    assert.ok(setup().B3.tune.CPU.swing.rush.lean > 0, 'the rush is on');
+    assert.ok(hi > mid + 0.01 && mid > lo + 0.01, 'chase ' + [lo, mid, hi]);
+  });
+
   t.test('first-pitch strikes (Session 34): on 0-0 a sharp pitcher aims in the zone more often, a wild one less; later counts alike', () => {
     const P = setup().B3.tune.CPU.pitch;
     const at = (command, b, s) => picks(setup({ pit: { command } }), b, s, 8000).zone;

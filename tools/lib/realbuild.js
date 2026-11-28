@@ -582,7 +582,43 @@ function worthOnly(dir, years) {
     for (const a of ['min', 'p1', 'p5', 'p25', 'p50', 'p75', 'p95', 'p99', 'max']) sk[a] = r3(base.p50 + (base[a] - base.p50) * sk.shrink);
     out.skill['type.' + t + '.whiff'] = sk;
   }
+  // (3) Where a pitcher's balls go by his walks (step 2.1g item 5, C2): the waste band's share of his pitches beyond the shadow
+  // (Savant's attack zones as attackOnly reads them), all counts and with two strikes, by thirds of his walk rate (each pitcher
+  // pooled over the attack days' pitches, 25+ beyond the shadow, 10+ of them with two strikes; his BB% from the custom
+  // leaderboards, 250+ batters faced, weighted over 2024-2025), with the slope in waste points per walk point.
+  const pf = fs.readdirSync(dir).filter((f) => /^pitches_\d{4}-\d\d-\d\d\.csv$/.test(f));
+  if (pf.length) {
+    const R = 1.45 / 12, P = {};
+    for (const f of pf) for (const c of rows(path.join(dir, f))) {
+      if (c.game_type !== 'R') continue;
+      const x = num(c.plate_x), z = num(c.plate_z), top = num(c.sz_top), bot = num(c.sz_bot);
+      if (![x, z, top, bot].every(Number.isFinite)) continue;
+      const hw = 17 / 24 + R, zt = top + R, zb = bot - R, hh = (zt - zb) / 2;
+      const u = Math.max(Math.abs(x) / hw, Math.abs(z - (zt + zb) / 2) / hh);
+      if (u <= 1.33) continue;
+      const a = P[c.pitcher] || (P[c.pitcher] = [0, 0, 0, 0]);
+      a[0]++; if (u > 2) a[1]++;
+      if (c.strikes === '2') { a[2]++; if (u > 2) a[3]++; }
+    }
+    const bb = {};
+    for (const r of pit) if (r.__year <= 2025) { const b = bb[r.player_id] || (bb[r.player_id] = [0, 0]); b[0] += num(r.bb_percent) * num(r.pa); b[1] += num(r.pa); }
+    const thirds = (list) => {
+      const v = list.slice().sort((a, b) => a[0] - b[0]), t = Math.floor(v.length / 3), m = (xs, i) => r3(xs.reduce((q, x) => q + x[i], 0) / xs.length);
+      return [v.slice(0, t), v.slice(t, 2 * t), v.slice(2 * t)].map((xs) => ({ bb: m(xs, 0), waste: m(xs, 1) }));
+    };
+    const all = [], two = [];
+    let n = 0, w = 0, n2 = 0, w2 = 0;
+    for (const id in P) {
+      const a = P[id]; n += a[0]; w += a[1]; n2 += a[2]; w2 += a[3];
+      if (!bb[id]) continue;
+      const b = bb[id][0] / bb[id][1];
+      if (a[0] >= 25) all.push([b, 100 * a[1] / a[0]]);
+      if (a[2] >= 10) two.push([b, 100 * a[3] / a[2]]);
+    }
+    out.bury = { days: pf.length, waste: r3(100 * w / n), waste2: r3(100 * w2 / n2), all: Object.assign(fit(all), { thirds: thirds(all) }), two: Object.assign(fit(two), { thirds: thirds(two) }) };
+  }
   write(out);
+  if (out.bury) console.log('wrote tools/lib/real.js: bury (waste share beyond the shadow by thirds of BB%) all ' + out.bury.all.thirds.map((t) => t.waste).join(' / ') + ', two strikes ' + out.bury.two.thirds.map((t) => t.waste).join(' / ') + '; per walk point ' + out.bury.all.per + ', ' + out.bury.two.per);
   console.log('wrote tools/lib/real.js: skill ladders (whiff year to year r) ' + Object.keys(out.skill).map((k) => k.split('.')[1] + ' ' + out.skill[k].r + ' (' + out.skill[k].n + ')').join(', '));
   console.log('wrote tools/lib/real.js: dvelo ' + Object.keys(stats).map((k) => k + ' ' + out.slope['dvelo.' + k].per + ' +- ' + out.slope['dvelo.' + k].se).join(', '));
 }

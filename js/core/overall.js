@@ -17,7 +17,8 @@
 //                                        weights(player) each pitch's weight (tools/overall.js fits and checks them)
 //   B3.overall.potential(player, which)  the overall his potential leads to: every rating moved by his potential points
 //                                        (which: 'shown', the default, or 'hidden')
-//   B3.overall.WORTH, BASE, SEASON, ARSENAL   the tables and numbers below
+//   B3.overall.pace(player, e)           { ppa, opa }: a pitcher's pitches and outs a batter (Session 36, C3; needs PACE)
+//   B3.overall.WORTH, BASE, SEASON, ARSENAL, PACE   the tables and numbers below
 //
 // How: each rating's worth is measured in the game's own replays (tools/overall.js --part=worth, as the equal-value check:
 // one rating moved from 20 to 99, everyone else at 60) and read here at his rating after the top-end curve, the pair
@@ -84,6 +85,15 @@
     regularWins: 2,         // an average regular's (or starter's) wins above replacement: the overall's 50
     reliefShare: 0.25       // a reliever's replacement level a inning, as a share of a starter's (FanGraphs: .470 against .380)
   };
+
+  // A starter's pace (Session 36, M2 step 2.1g item 6, C3, owner's choice: Command pays in innings; every number Claude's
+  // default): his innings are his Stamina's pitches a start over his own pitches an inning, not 4.3 batters an inning for
+  // everyone. pitchesPerStart by Stamina (after the curve) from tools/overall.js --part=stamina (average teams); his pitches a
+  // batter (ppa) and outs a batter (opa) are the league's at 60 plus each rating's change, read at his ratings as WORTH is
+  // (the grades: each pitch's by the Arsenal's weights), from the same replays (tools/overall.js --part=worth, a whole staff
+  // at each level). So a sharp pitcher (fewer pitches a batter, fewer baserunners) goes deeper on the same pitch count, a
+  // strikeout pitcher's longer at-bats cost him some. null: the old way (inningsPerStart and bfPerInning).
+  const PACE = null;
 
   // The Arsenal: each pitch weighted by how often he throws it, as the CPU picks pitches (B3.tune.CPU.pitch: its type's
   // usual share, more for a better grade, fastballs two balls behind, the put-away pitch with two strikes), with two-strike
@@ -272,31 +282,55 @@
     return p.ratings && p.ratings.stamina >= 40 ? 'SP' : 'RP';
   }
 
+  // His pace (Session 36, C3): { ppa, opa } his pitches and outs a batter faced (PACE above).
+  function pace(p, e) {
+    const P = B3.overall.PACE;
+    let ppa = P.ppa, opa = P.opa;
+    for (const k of PIT) { ppa += at(P.dppa[k], e[k]); opa += at(P.dopa[k], e[k]); }
+    const w = weights(p, undefined, e);
+    let wp = 0, wo = 0, ws = 0;
+    for (const t of p.pitches) { wp += w[t] * at(P.dppa.grade, e.grades[t]); wo += w[t] * at(P.dopa.grade, e.grades[t]); ws += w[t]; }
+    return { ppa: ppa + wp / ws, opa: opa + wo / ws };
+  }
+
   function pitcher(p, opts) {
-    const T = W(), S = SEASON, e = B3.ratings.effective(p), role = roleOf(p, opts);
+    const T = W(), S = SEASON, e = B3.ratings.effective(p), role = roleOf(p, opts), P = B3.overall.PACE;
     const parts = {};
     for (const k of PIT) parts[k] = at(T.pit[k], e[k]);
     parts.arsenal = arsenalRuns(p);
     const staffRuns = sum(parts), perBF = (staffRuns - base().pit) / T.pa;
     // Wins above replacement: his batters times his runs saved a batter, plus his innings at replacement's gap
-    // (an average starter's season is regularWins).
-    const ip0 = S.starts * at(S.inningsPerStart, 60);
+    // (an average starter's season is regularWins). From Session 36 (C3) a starter's batters are his Stamina's pitches over his
+    // pitches a batter, and his innings those batters' outs (his pace); ipAvg is the same Stamina at the league's pace.
+    let ip0, ip, ipAvg, bf, pc = null;
+    if (P) {
+      ip0 = S.starts * at(P.pitchesPerStart, 60) * P.opa / (3 * P.ppa);
+      if (role === 'SP') {
+        pc = pace(p, e);
+        bf = S.starts * at(P.pitchesPerStart, e.stamina) / pc.ppa;
+        ip = bf * pc.opa / 3;
+        ipAvg = S.starts * at(P.pitchesPerStart, e.stamina) * P.opa / (3 * P.ppa);
+      }
+    } else {
+      ip0 = S.starts * at(S.inningsPerStart, 60);
+      if (role === 'SP') { ip = ipAvg = S.starts * at(S.inningsPerStart, e.stamina); bf = ip * S.bfPerInning; }
+    }
+    if (role !== 'SP') { ip = ipAvg = S.reliefInnings; bf = ip * S.bfPerInning; }
     const repSP = S.regularWins * S.runsPerWin / ip0;
-    const ip = role === 'SP' ? S.starts * at(S.inningsPerStart, e.stamina) : S.reliefInnings;
-    const bf = ip * S.bfPerInning;
     const rep = role === 'SP' ? repSP * ip : repSP * S.reliefShare * ip;
     const war = (bf * perBF + rep) / S.runsPerWin;
     const seasonParts = {};
     for (const k in parts) seasonParts[k] = bf * parts[k] / T.pa;
     seasonParts.league = -bf * base().pit / T.pa; // the league's average starter's runs, taken off so he is 50
-    seasonParts.stamina = role === 'SP' ? repSP * (ip - ip0) : 0;
+    seasonParts.stamina = role === 'SP' ? repSP * (ipAvg - ip0) : 0;
+    seasonParts.pace = role === 'SP' ? repSP * (ip - ipAvg) : 0; // Session 36 (C3): his own pace's innings at replacement's gap
     // A reliever's overall is on a scale of his own (owner's choice, Session 31): his runs saved a batter against the league's
     // average reliever, over an average starter's batters, at the starters' points a win. So a reliever's 70 pitches like a
     // starter's 70 a batter, and the league's average reliever is 50; his real wins (war) stay for team strength.
     const overall = role === 'SP' ? 50 + S.points * (war - S.regularWins)
       : 50 + S.points * ip0 * S.bfPerInning * (staffRuns - base().rel) / T.pa / S.runsPerWin;
     return { overall: clip(overall), war: war, runs: S.runsPerWin * (war - S.regularWins), staffRuns: staffRuns,
-      perBF: perBF, innings: ip, parts: seasonParts, role: role, scale: role === 'SP' ? 'wins' : 'relief' };
+      perBF: perBF, innings: ip, batters: bf, pace: pc, parts: seasonParts, role: role, scale: role === 'SP' ? 'wins' : 'relief' };
   }
 
   function detail(p, opts) {
@@ -332,5 +366,5 @@
   }
 
   B3.overall = { of: of, detail: detail, arsenal: arsenal, arsenalRuns: arsenalRuns, gradeRuns: gradeRuns, weights: weights, raw: raw,
-    potential: potential, WORTH: WORTH, BASE: BASE, SEASON: SEASON, ARSENAL: ARSENAL };
+    potential: potential, pace: pace, WORTH: WORTH, BASE: BASE, SEASON: SEASON, ARSENAL: ARSENAL, PACE: PACE };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

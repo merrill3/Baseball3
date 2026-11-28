@@ -813,6 +813,12 @@
       // every count, so it threw too many two-strike pitches near the edges (too many called strikes, too few chased whiffs).
       bury: [0.15, 0.12, 0.065, 0.05],
       buryOff: [1.1, 1.7],
+      // The buried pitch follows his Command (Session 36, step 2.1g item 5, C2, owner's choice; the size Claude's default): buryOff x
+      // (his scatter / the average's) to this power. MLB (12 Statcast days 2024-2025, real.js bury): the waste band's share of a
+      // pitcher's two-strike pitches beyond the shadow rises about 2 points a walk point (28.6 / 32.0 / 37.4% by thirds of BB%).
+      // At 3 (120 generated teams): 22.7 / 28.2 / 31.3%, 1.76 a walk point [1.95 +- 0.46] (at 0: 28.4 / 29.6 / 31.0, 0.55; at 4
+      // 2.00, but the sharp third 21.3). A wild pitcher's buried pitch is already in the waste band, so only a sharp one's moves.
+      buryCommand: 3,
       commandAim: [0.5, 0.4, 1.5], // targets in the zone (insets) x (his scatter / the average's) to this
                            // power, between these limits: sharper command aims nearer the edges (step 1.4)
       commandOff: [0.5, 0.4, 1], // the same for targets off the plate (feet off the edge), but a wild pitcher doesn't aim

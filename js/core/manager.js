@@ -121,7 +121,9 @@
       }
       // With two strikes he sometimes buries the put-away pitch well off the plate (Session 18, bury and buryOff).
       const buried = d.strikes === 2 && r.chance(P.bury[d.balls]);
-      const off = buried ? r.range(P.buryOff[0], P.buryOff[1]) : r.range(P.chase[0], P.chase[1]) * co;
+      // From Session 36 (step 2.1g item 5, C2, owner's choice) the buried pitch's distance follows his Command, x (his scatter / the
+      // average's) to P.buryCommand: a sharp pitcher buries it in the chase band, a wild one far off (or, by his scatter, back over).
+      const off = buried ? r.range(P.buryOff[0], P.buryOff[1]) * (P.buryCommand ? Math.pow(sdr, P.buryCommand) : 1) : r.range(P.chase[0], P.chase[1]) * co;
       if (low) return { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off };
       if (r.chance(0.5)) return { type: type, x: r.range(-0.5, 0.5), z: Z.top + off };
       return { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) };

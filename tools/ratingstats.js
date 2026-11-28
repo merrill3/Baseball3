@@ -89,7 +89,7 @@ function args() {
 function newAcc() {
   return { games: 0, runs: 0, pa: 0, ab: 0, k: 0, bb: 0, h1: 0, h2: 0, h3: 0, hr: 0, sf: 0,
     n: 0, zone: 0, sw: 0, zsw: 0, osw: 0, out: 0, contact: 0, zcontact: 0, ocontact: 0, whiff: 0, foul: 0,
-    heart: 0, shadow: 0, chaseZ: 0, waste: 0, meat: 0, shTake: 0, shCalled: 0, fp: 0, fs: 0,
+    heart: 0, shadow: 0, chaseZ: 0, waste: 0, chase2: 0, waste2: 0, meat: 0, shTake: 0, shCalled: 0, fp: 0, fs: 0,
     fbN: 0, fbV: 0, offSw: 0, offWhiff: 0, offOut: 0, offOutSw: 0, fbOut: 0, fbOutSw: 0, sw95: 0, whiff95: 0,
     bySw: {}, byWhiff: {}, paBy: {}, nBy: {}, vBy: {}, curve: {}, zc: {}, azc: {},
     bip: 0, evSum: 0, evs: [], laSum: 0, laSq: 0, hard: 0, barrel: 0, sweet: 0, gb: 0, ld: 0, fb: 0, pu: 0, starts: 0, spPitches: 0, spOuts: 0,
@@ -144,6 +144,7 @@ function addGame(B3, g, side, accFor) {
     const swung = e.r === 'S' || e.r === 'F' || e.r === 'X';
     const az = attack(B3, e.x, e.z);
     a[az.zone === 'chase' ? 'chaseZ' : az.zone]++;
+    if (e.c.endsWith('-2') && (az.zone === 'chase' || az.zone === 'waste')) a[az.zone === 'chase' ? 'chase2' : 'waste2']++; // Session 36 (C2)
     if (az.meat) a.meat++;
     if (az.zone === 'shadow' && !swung) { a.shTake++; if (e.r === 'C') a.shCalled++; }
     if (FB[e.t]) { a.fbN++; a.fbV += e.v; }
@@ -416,6 +417,8 @@ function stats(a) {
     whiff: pc(a.whiff, a.sw), zContact: pc(a.zcontact, a.zsw), oContact: pc(a.ocontact, a.osw), contactPct: pc(a.contact, a.sw),
     edge: pc(a.shadow, a.n), meatball: pc(a.meat, a.n), heart: pc(a.heart, a.n), framingStrike: pc(a.shCalled, a.shTake),
     fstrike: pc(a.fs, a.fp),
+    // Session 36 (step 2.1g item 5, C2): the waste band's share of his pitches beyond the shadow, all counts and two strikes
+    wasteShare: pc(a.waste, a.waste + a.chaseZ), wasteShare2: pc(a.waste2, a.waste2 + a.chase2),
     fbSpeed: a.fbV / a.fbN,
     offWhiff: pc(a.offWhiff, a.offSw), offChase: pc(a.offOutSw, a.offOut), fbChase: pc(a.fbOutSw, a.fbOut),
     offChaseMinusFb: pc(a.offOutSw, a.offOut) - pc(a.fbOutSw, a.fbOut), whiff95: pc(a.whiff95, a.sw95),
@@ -883,6 +886,20 @@ function aimReport(seasons) {
   ['low', 'middle', 'high'].forEach((lab, i) => row(lab, out.thirds[i], REAL_AIM.thirds[i]));
   console.log('  thirds: zone % / BB% / K% / chase % / meatball % / edge %, engine [MLB]');
   console.log('  ' + out.stats.map((t, i) => t.map((x) => fmt(x, 1)).join('/') + ' [' + REAL_AIM.stats[i].join('/') + ']').join('  '));
+  // Session 36 (step 2.1g item 5, C2): the waste band's share of his pitches beyond the shadow by thirds of BB%, all counts and
+  // with two strikes, with the slope in waste points per walk point, against MLB's (real.js bury: the attack days, pooled).
+  const RB = (require('./lib/real').bury) || null;
+  const wb = (key) => {
+    const l = ok.filter((x) => Number.isFinite(x[key])).sort((a, b) => a.bb - b.bb), t = Math.floor(l.length / 3);
+    const th = [l.slice(0, t), l.slice(t, 2 * t), l.slice(2 * t)].map((xs) => [avg(xs, 'bb'), avg(xs, key)]);
+    const ft = fitLine(l.map((x) => x[key]), l.map((x) => [x.bb]));
+    return { thirds: th, per: ft.beta[0] };
+  };
+  out.bury = { all: wb('wasteShare'), two: wb('wasteShare2') };
+  const rr = (r) => (r ? ' [' + r.thirds.map((x) => fmt(x.bb, 1) + ': ' + fmt(x.waste, 1)).join(', ') + '; ' + fmt(r.per, 2) + ']' : '');
+  console.log('  waste share of pitches beyond the shadow by thirds of BB% (BB%: waste %; per walk point), engine [MLB]:');
+  console.log('    all counts   ' + out.bury.all.thirds.map((x) => fmt(x[0], 1) + ': ' + fmt(x[1], 1)).join(', ') + '; ' + fmt(out.bury.all.per, 2) + rr(RB && RB.all));
+  console.log('    two strikes  ' + out.bury.two.thirds.map((x) => fmt(x[0], 1) + ': ' + fmt(x[1], 1)).join(', ') + '; ' + fmt(out.bury.two.per, 2) + rr(RB && RB.two));
   return out;
 }
 
