@@ -84,7 +84,7 @@ module.exports = function (t) {
     // Session 31: the grades lean against Velocity (GEN.veloGrades), so Command's lean shows against the grades.
     const grades = (p) => p.pitches.reduce((a, ty) => a + p.arsenal[ty].grade, 0) / p.pitches.length;
     assert.ok(corr(big.map((p) => p.ratings.command), big.map(grades)) < -0.1, 'Command leans against the stuff');
-    near(corr(big.map((p) => p.ratings.velocity), big.map((p) => p.arsenal[p.pitches[0]].grade)), -0.3, 0.08, 'grades against Velocity');
+    near(corr(big.map((p) => p.ratings.velocity), big.map((p) => p.arsenal[p.pitches[0]].grade)), loadCore().players.GEN.veloGrades, 0.08, 'grades against Velocity');
     // Bench players and reserves are weaker hitters.
     const hit = (list) => mean(list.filter((p) => !p.pitches).map((p) => p.ratings.contact + p.ratings.rawPower + p.ratings.discipline));
     assert.ok(hit(bench) < hit(regulars) - 6 && hit(reserves) < hit(bench), 'tiers');

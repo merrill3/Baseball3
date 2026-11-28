@@ -54,7 +54,8 @@ const RATINGS = {
     extra: [['heart EV', 'heartEV', 1, 'heart.ev'], ['edge EV', 'edgeEV', 1, 'shadow.ev'], ['heart hard%', 'heartHard', 1, 'heart.hard'], ['edge hard%', 'edgeHard', 1, 'shadow.hard'],
       ['heart wOBAcon', 'heartWcon', 3, 'heart.wobacon'], ['edge wOBAcon', 'edgeWcon', 3, 'shadow.wobacon']] },
   deception: { kind: 'pitcher', own: [['chase', 'pit.oz_swing_percent', 1]] },
-  grades: { kind: 'pitcher', own: [['whiffSL', 'type.SL.whiff', 1], ['whiffCH', 'type.CH.whiff', 1], ['whiffCU', 'type.CU.whiff', 1]] },
+  // Session 36 (step 2.1g item 4, G2, owner's choice): against MLB's skill ladders (real.skill), not the season ladders.
+  grades: { kind: 'pitcher', own: [['whiffSL', 'skill:type.SL.whiff', 1], ['whiffCH', 'skill:type.CH.whiff', 1], ['whiffCU', 'skill:type.CU.whiff', 1]] },
   speed: { kind: 'hitter', own: [['sprint', 'run.sprint_speed', 1], ['hpTo1b', 'run.hp_to_1b', -1]] },
   arm: { kind: 'hitter', own: [['armRF', 'arm.rf', 1], ['armSS', 'arm.ss', 1]] },
   // Stamina (Session 16): only the starter moves; his pitches and innings per start against real starters' (Baseball-Reference
@@ -548,8 +549,10 @@ function merge(list) {
 }
 
 // ---- The ladder ----
+// A key 'skill:K' reads real.skill[K] (Session 36, step 2.1g item 4, G2, owner's choice: the grades judged against MLB's skill
+// ladders, each type's season ladder shrunk to its year-to-year part), else real.pct[K] (MLB's season ladders).
 function ladder(real, key, sign) {
-  const s = real.pct[key];
+  const s = key.startsWith('skill:') ? (real.skill || {})[key.slice(6)] : real.pct[key];
   if (!s) return null;
   const t = {};
   for (const L of LEVELS) {

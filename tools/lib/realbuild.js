@@ -561,7 +561,29 @@ function worthOnly(dir, years) {
     for (const r of pit) { const prev = by[r.player_id + ':' + (r.__year - 1)]; if (prev) d.push([fbv(r) - fbv(prev), ppa(r) - ppa(prev)]); }
     out.slope['dvelo.pitches_per_pa'] = fit(d);
   }
+  // (2) The grades' skill ladders (step 2.1g item 4, G2, owner's choice): how much each pitch type's whiff % repeats from one
+  // season to the next (the same pitcher's same pitch, 50+ PA ending on it in both seasons: Pearson r over the pairs
+  // 2024-2025 and 2025-2026), and each type's ladder shrunk to its repeating part: every anchor's distance from the median
+  // x sqrt(r) (Claude's default), as `skill['type.T.whiff']` beside `pct['type.T.whiff']`.
+  out.skill = {};
+  const arsBy = {};
+  for (const y of years) for (const r of rows(path.join(dir, 'arsenal_' + y + '.csv'))) if (num(r.pa) >= 50) arsBy[r.player_id + ':' + r.pitch_type + ':' + y] = num(r.whiff_percent);
+  for (const t of ['FF', 'SI', 'FC', 'SL', 'ST', 'CU', 'KC', 'CH', 'FS']) {
+    const pr = [];
+    for (const y of years.slice(1)) for (const k in arsBy) {
+      const [id, ty, yy] = k.split(':');
+      if (ty !== t || +yy !== y) continue;
+      const prev = arsBy[id + ':' + t + ':' + (y - 1)];
+      if (prev !== undefined) pr.push([prev, arsBy[k]]);
+    }
+    const f = fit(pr), base = out.pct['type.' + t + '.whiff'];
+    if (!f || !base) continue;
+    const sk = { n: f.n, r: f.r, shrink: r3(Math.sqrt(Math.max(0, f.r))), mean: base.mean };
+    for (const a of ['min', 'p1', 'p5', 'p25', 'p50', 'p75', 'p95', 'p99', 'max']) sk[a] = r3(base.p50 + (base[a] - base.p50) * sk.shrink);
+    out.skill['type.' + t + '.whiff'] = sk;
+  }
   write(out);
+  console.log('wrote tools/lib/real.js: skill ladders (whiff year to year r) ' + Object.keys(out.skill).map((k) => k.split('.')[1] + ' ' + out.skill[k].r + ' (' + out.skill[k].n + ')').join(', '));
   console.log('wrote tools/lib/real.js: dvelo ' + Object.keys(stats).map((k) => k + ' ' + out.slope['dvelo.' + k].per + ' +- ' + out.slope['dvelo.' + k].se).join(', '));
 }
 

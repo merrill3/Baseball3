@@ -47,7 +47,11 @@
     // His grades against his Velocity (Session 31, Claude's default under the owner's Session 19 rule, pitchers' traits linked as
     // MLB's go together): a soft-tosser sticks in the majors only with better pitches, which is why MLB's strikeouts rise
     // +0.99 per mph across pitchers but +1.69 for the same pitcher year to year (the engine's per-mph effect since Session 31).
-    veloGrades: -0.3,  // sized on the generated starters (160 teams): K% 14.1-30.5 [MLB 15.3-30.0], K% stars 5.8% [5]; at 0, 13.1-32.2 and 9.1%
+    // Session 36 (step 2.1g item 4, G2, owner's choice: the lean eased so the league's whiff spreads by type stay MLB's with the
+    // grades on the skill ladders): -0.15 (was -0.3). 120 teams: the width p5-p95 of whiff by type, slider 27.6 [MLB 27.5], curve
+    // 23.8 [24.0], change-up 30.7 [28.3]; the starters' K% 13.6-29.9 [15.3-30.0], K% stars 6.4% [5]; at 0 the stars 8.5%, at -0.3
+    // the slider 25.7 and K% 95th 28.8.
+    veloGrades: -0.15, // Session 31: -0.3, sized on the generated starters (160 teams): K% 14.1-30.5 [MLB 15.3-30.0], K% stars 5.8% [5]
     aimLean: 0.4,        // chase-getters (Deception and grades) lean Nibbler (Session 19)
     // Good Command leans Nibbler (Session 34, step 2.1e item 1b, owner's choice; the size Claude's default): Nibbler / Balanced /
     // Attacker 9 / 43 / 48% at Command under 45, 23 / 52 / 25% at 55-64, 46 / 45 / 10% at 75 and up (at 0: 29 / 49 / 22%, 25 / 50 / 26%,

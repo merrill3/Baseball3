@@ -256,7 +256,12 @@
       // 2.934 / 4.037 / 5.14): whiff at 80 / 90 / 99, slider 43.6 / 48.4 / 55.4 -> 45.3 / 52.1 / 60.6 [MLB 47.5 / 54.0 / 60.2], change-up
       // 39.0 / 45.4 / 54.6 -> 42.2 / 51.2 / 60.7 [46.4 / 50.2 / 59.8], curve 44.0 / 47.4 / 53.2 -> 44.9 / 50.8 / 56.9 [44.6 / 51.2 / 55.6];
       // the starters' K% stars 4.6% [5]; the league's slider and change-up tops on MLB's (95th 47.6 [47.5], 45.7 [46.4]).
-      grade: [[20, -2.892], [30, -2.541], [40, -1.733], [50, -0.901], [60, 0], [70, 1.147], [80, 2.5], [90, 3.6], [100, 5.0], [110, 6.4]],
+      // Session 36 (step 2.1g item 4, G2, owner's choice: the grades' ladders on MLB's skill spread, each type's season ladder x the
+      // square root of its year-to-year r, slider 0.72, change-up 0.68, curve 0.68; real.js skill): the rows 50 and 70-110 x about
+      // 0.8 (were -0.901 / 1.147 / 2.5 / 3.6 / 5.0 / 6.4; 20-40 already on it). Whiff at 50 / 80 / 99 against the sweep's 60, slider
+      // -5.5 / +11.0 / +23.1 [skill -5.5 / +11.5 / +22.3] (was -6.5 / +14.3 / +30.0), change-up -4.5 / +12.0 / +24.1 [-4.8 / +12.4 /
+      // +23.5], curve -4.7 / +8.9 / +19.7 [-5.1 / +9.8 / +18.9].
+      grade: [[20, -2.892], [30, -2.541], [40, -1.733], [50, -0.775], [60, 0], [70, 0.918], [80, 2.025], [90, 2.84], [100, 3.85], [110, 4.93]],
       range: [[20, -2.101], [30, -1.611], [40, -1.099], [50, -0.563], [60, 0], [70, 0.593], [80, 1.22], [90, 1.884], [100, 2.591], [110, 3.347]],
       hands: [[20, -2.765], [30, -2.158], [40, -1.507], [50, -0.793], [60, 0], [70, 0.896], [80, 1.931], [90, 3.165], [100, 4.703], [110, 6.513]],
       // Arm (Session 20, the ladder rule): mph from his position's arm (POS), on the real ladder (Savant 2024-2026 arm strength,
