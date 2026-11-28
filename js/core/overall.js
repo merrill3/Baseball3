@@ -127,8 +127,11 @@
     // Session 34, after step 2.1e (40 generated arsenals, 81 replayed conditions; the pitches by count kind 63.4 / 7.2 / 29.4%): whole
     // arsenals r 0.978, rms 0.135 (the old formula r 0.972; grades alone r 0.81); was scale 0.975, types FF -1.126, SI -0.337, FC
     // 0.249, SL 0.853, CU 1.383, CH 0.863, FS 1.043 (the curve's and the change-up's lower now: MLB's mix and the change-up's gap).
-    scale: 1.017,
-    types: { FF: -1.209, SI: -0.107, FC: 0.117, SL: 0.941, CU: 0.834, CH: 0.725, FS: 0.819 },
+    // Session 36, after step 2.1g (the same 40 arsenals, 81 conditions; 63.5 / 7.1 / 29.4%): whole arsenals r 0.968, rms 0.137 (the
+    // old formula r 0.962; grades alone r 0.74, the grades' spread narrower on the skill ladders); was scale 1.017, types FF -1.209,
+    // SI -0.107, FC 0.117, SL 0.941, CU 0.834, CH 0.725, FS 0.819.
+    scale: 0.884,
+    types: { FF: -1.261, SI: -0.02, FC: 0.318, SL: 0.901, CU: 0.671, CH: 0.632, FS: 1.013 },
     groups: { fastball: ['FF', 'SI', 'FC'], breaking: ['SL', 'CU'], offspeed: ['CH', 'FS'] }
   };
 
@@ -151,8 +154,10 @@
   // Session 34, after step 2.1e's pitching changes, the level and the new WORTH and ARSENAL (the same 4,000 organizations): the
   // starter's +0.42, the average reliever's +0.47 (were +0.47 and +0.48 in Session 33; +0.36 / +0.40 in this session's interim run
   // after item 5); the regulars within 0.01 runs.
-  const BASE = { hit: { C: -0.0502, '1B': -0.015, '2B': -0.0249, '3B': -0.0132, SS: -0.0097, LF: -0.0087, CF: 0.0341, RF: 0.0016, DH: -0.0186 }, pit: 0.4158,
-    rel: 0.4743, arsenal: { arsenal: 2.87, fastball: 1.00, breaking: 0.69, offspeed: 0.40 } };
+  // Session 36, after step 2.1g and the new WORTH and ARSENAL (the same 4,000 organizations): the starter's +0.33, the average
+  // reliever's +0.42 (were +0.42 / +0.47: the grades' narrower ladders and the eased lean against Velocity); the regulars within 0.01.
+  const BASE = { hit: { C: -0.0556, '1B': -0.0133, '2B': -0.0225, '3B': -0.013, SS: -0.01, LF: -0.0054, CF: 0.0424, RF: 0.0047, DH: -0.0171 }, pit: 0.3327,
+    rel: 0.4195, arsenal: { arsenal: 2.76, fastball: 0.99, breaking: 0.69, offspeed: 0.42 } };
 
   const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
   const PIT = ['velocity', 'command', 'deception'];
