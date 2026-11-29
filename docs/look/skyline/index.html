@@ -18,9 +18,11 @@
   figcaption { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; max-width: 390px; }
   figcaption b { color: var(--ink); }
   .ph { width: 390px; height: 844px; border: 0; border-radius: 22px; box-shadow: 0 0 0 5px #000, 0 12px 30px rgba(0,0,0,.45); display: block; background: #0b0d14; }
-  .dk { width: 640px; height: 400px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 4px #000, 0 12px 30px rgba(0,0,0,.45); background: #0b0d14; }
-  .dk iframe { width: 1280px; height: 800px; border: 0; transform: scale(.5); transform-origin: 0 0; display: block; }
-  .dk + figcaption { max-width: 640px; }
+  .dk { width: 845px; height: 528px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 4px #000, 0 12px 30px rgba(0,0,0,.45); background: #0b0d14; }
+  .dk iframe { width: 1280px; height: 800px; border: 0; transform: scale(.66); transform-origin: 0 0; display: block; }
+  .dk + figcaption { max-width: 845px; }
+  .icons { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 14px; color: var(--ink); }
+  .icons figure { text-align: center; } .icons svg { width: 48px; height: 48px; }
   .stack { display: flex; flex-direction: column; gap: 22px; }
   ul { margin: 8px 0 0; padding-left: 20px; color: var(--ink-2); max-width: 78rem; }
   li { margin: 3px 0; }
@@ -34,7 +36,7 @@
   <p>Session 42a's design proposal for idea 3 from Session 41 (<code>docs/look/session41/seis5.html</code>). The top of Home is the sky over your ballpark at the hour of today's first pitch. The season's seismograph is the upper deck's skyline: one column a game, a win rises above the deck as tall as the run margin, and a loss hangs below it as deep as the margin. Light towers stand at the start of each month, and a crane over today's column lifts the next piece into place. Below the deck, inside the ballpark, Home is plain: Today with the sims, your alerts, the league's news and your division. Every frame here is the same page, <a href="home.html">home.html</a>, which you can click: point at or tap the skyline, hover a sim to see how far it goes, press a sim to watch it run. The decisions, each labeled, are in <code>notes.md</code>.</p>
 
   <h2>1 · Home</h2>
-  <p>The Bodegas at game 96: a 7:05 game in July starts in golden light (sunset comes about 8:20). Phone (390 × 844) with the tabs at the bottom; desktop (1280 × 800, shown at half size) with the tabs in the top bar and the race large in the sky's open side.</p>
+  <p>The Bodegas at game 96: a 7:05 game in July starts in golden light (sunset comes about 8:20). Phone (390 × 844) with the tabs at the bottom; desktop (1280 × 800, shown at two-thirds size) with the tabs in the top bar and the race large in the sky's open side.</p>
   <div class="row">
     <figure><iframe class="ph" src="home.html?s=nyb-mid" title="Home on a phone"></iframe><figcaption><b>Phone.</b> The caption under the deck is the last game; tap any column for that game.</figcaption></figure>
     <div class="stack">
@@ -42,6 +44,15 @@
       <figure><div class="dk"><iframe src="home.html?s=nyb-mid&amp;preview=month&amp;pick=60" title="Home with a sim previewed"></iframe></div><figcaption><b>Hovering "A month"</b> lights the scaffolding the sim would build (23 games, through August 8). A game picked on the skyline (game 61) turns your color, and the caption names it.</figcaption></figure>
     </div>
   </div>
+
+  <h2>1b · Behind the deck: three layers, and the tab icons</h2>
+  <p>Added after the first version (the owner's note: more than lamps, a stadium silhouette behind). The sky now holds three layers, each hazier the farther it is: <b>your home city's horizon</b> (one motif a team: downtown towers, mountains, plains with a water tower and a grain elevator, the Strip in neon), <b>the far side of your ballpark</b> (a grandstand under a roof canopy on struts, its seats lit at dusk, the park's own quirk: the Corner Lot's apartments with rooftop water towers over its tall right-field wall) with <b>your division's standings flags</b> on its roof (one pole a team in its colors, the leader's tallest), and <b>the deck</b> (the seismograph) in front. Soft clouds take the sky's light, and the moon shows its real phase for the game's date. On the left, the same Home without the layers, as Session 42a first drew it.</p>
+  <div class="row">
+    <figure><div class="dk"><iframe src="home.html?s=nyb-mid&amp;layers=0" title="Home without the layers"></iframe></div><figcaption><b>Before:</b> lamps, crane and deck only.</figcaption></figure>
+    <figure><div class="dk"><iframe src="home.html?s=nyb-mid" title="Home with the layers"></iframe></div><figcaption><b>After:</b> the city, the grandstand with the flags, the Corner Lot's water towers, the clouds.</figcaption></figure>
+  </div>
+  <div class="icons" id="icons"></div>
+  <p>The five tabs' icons (phones show them over the short names; desktops show the full names only): home plate, a lineup card, the crane that builds the deck, a ticket stub, an open scorebook. Thin lines, the text's color, no baseballs.</p>
 
   <h2>2 · Other teams, other hours, other moments</h2>
   <p>The team's two colors are the deck's fascia, and one of them fills the buttons and the crane's load: the primary when it stands out on the night, otherwise the secondary, otherwise the primary lightened. The sky never takes the team's color; it follows the clock. The same rules give every one of the 30 teams a working page.</p>
@@ -79,5 +90,7 @@
     <li><b>For a customizable Home</b>, a style would be three things: a token set, a seismograph-drawing function and a header (the sky here). Home's content, the tabs, the popups and the dense pages stay shared; notes.md lists what that needs.</li>
   </ul>
 </main>
+<script src="skyline.js"></script>
+<script>document.getElementById('icons').innerHTML = SK.iconSet();</script>
 </body>
 </html>

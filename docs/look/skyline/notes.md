@@ -7,7 +7,9 @@ Idea 3 from Session 41 (`docs/look/session41/seis5.html`), developed into a full
 - `home.html`: the page itself, one responsive page (phone layout below 900 px wide, desktop above). Frames are chosen by the address: `?s=nyb-mid | slc-day | ind-losing | lv-open | nyb-over`, plus `&page=leaders`, `&popup=date`, `&freeze=sim`, `&preview=week|month|end`, `&pick=<game index>`.
 - `skyline.css`: the tokens and components. `skyline.js`: the sky, the skyline's drawing, the pages, the popup and the sim's motion, with sample data.
 - `shoot.js`: `node docs/look/skyline/shoot.js` loads all 20 frames (10 views at 390 × 844 and 1280 × 800) from `file://`, checks for console errors and sideways scroll, and writes `screens.jpg`. Last run: all pass.
-- `screens.jpg`: the whole proposal in one picture.
+- `screens.jpg`: the whole proposal in one picture, at twice the pixels (3520 px wide).
+- `shots/`: each frame on its own at twice the pixels (phones 780 × 1688, desktops 2560 × 1600), 22 pictures named by what they show (`home-phone.jpg`, `season-over-desktop.jpg`…).
+- `home.html?…&layers=0` shows Home without the layers behind the deck (the first version), for comparison.
 
 ## The concept in one paragraph
 The top of Home is the sky over your ballpark **at the hour of today's first pitch**. The ballpark is one dark mass under that sky. Its upper deck's roofline is the season's seismograph: one column a game, a win rising above the deck as tall as the run margin and a loss hanging under it as deep. Light towers stand at the start of each month, and a crane over today's column lifts the next piece of the deck into place. Everything below the deck is "inside the ballpark": a plain, quiet page with Today and the sims, your alerts, the league's news and your division. The seismograph is one band across Home, not its center; the center is today (the sky and the game in it).
@@ -66,12 +68,31 @@ The top of Home is the sky over your ballpark **at the hour of today's first pit
 ### Sample data (only for the proposal)
 34. The calendar uses Session 41's default, Opening Day on Thursday, March 25, 2027, with the All-Star break on days 109–112 as in the game, but its off days (every ninth day) are the sample's own; the real Home will read `B3.schedule`'s days. Records, scores and standings are invented; player names come from the game's own name generator (`B3.names.pick`, which never returns a real MLB player's name).
 
+### Behind the deck: the layers and the icons (added at the owner's request, Session 42a's second part)
+The owner asked for more than lamps (a stadium silhouette behind the skyline), a brainstorm of other elements, themes and icons, and a higher resolution. The brainstorm (the first idea in each group, a plain stadium bowl, set aside as the obvious one):
+- **Behind the deck:** (a) a generic bowl (set aside); (b) a far-side grandstand with a floating roof canopy and lit seats, hazier than the deck; (c) the park's own quirk (the odd five: the Corner Lot's apartments and water towers, Loop Field's elevated tracks and a passing train, Incline Field's hillside, the Prairie's grain elevator, the Ravine's trees); (d) the home city's horizon as the farthest layer, one motif a team.
+- **Information:** (e) the division's standings flags on the grandstand's roof; (f) championship banners on the facade as seasons pass (needs franchise history); (g) the crowd's lights by attendance (needs Finances).
+- **The sky:** (h) the moon's real phase; (i) soft clouds lit by the sky; (j) gulls around the lamps at waterfront parks, a plane blinking across during a sim, fog rolling into Fogline Park; (k) fireworks after a Friday-night home win.
+- **Icons:** (l) five tab icons drawn in the style.
+- **Themes inside the skyline:** (m) park eras (classic brick arches, modern cantilever); (n) event dressing (team-color bunting on Opening Day and in a September race); (o) city weather (Seattle drizzle, San Francisco fog, Phoenix heat shimmer).
+
+35. **Built: b, c (the Corner Lot only), d, e, h, i, l.** Not built yet, kept as ideas: c for the other four odd parks, f, g, j, k, m, n, o. Why: these make the page a place (depth, your city, your park) and add one piece of real information (the flags), without new data or heavy motion.
+36. **Three layers, hazier with distance:** the city's horizon is the sky's colors mixed (`--far`), the grandstand halfway from the sky's lower color to the night (`--mid`), the deck the night. Every color comes from the sky, so the layers follow the hour (bright blue-gray at a day game, brown at golden hour, navy at night).
+37. **The city's horizon is a motif chosen per team** (`towers`, `mountains`, `plains`, `neon` drawn here; `mesas`, `hills`, `water` to come for the rest of the 30). It stands on a line 16 px above the deck's roof so it shows over the grandstand. Neon tops take the team's primary color at night. Shapes are generated, never a real skyline's landmarks.
+38. **The grandstand** is a shallow bowl (24 px tall at the middle, 46 at the ends, times the scale), with a roof canopy floating on struts every 24 px and two rows of seat lights when the lamps are on.
+39. **The standings flags** fly at the grandstand's left end: one pole a division team, in standings order, the leader's pole the tallest, each flag in the team's two colors. They change as a sim runs.
+40. **Clouds:** four soft ellipses, blurred, placed by the game's date, colored by the sky (fainter at night).
+41. **The moon** shows its real phase for the game's date (from a known new moon and the 29.53-day month); still only after sunset.
+42. **Tab icons** on phones only, over the short names; desktops keep the full names without icons. Home plate (Home), a lineup card (Manage Team), the crane (Improve Team: building your team, the same crane that builds the deck), a ticket stub (Finances), an open scorebook (Library). 24-unit grid, 1.6 lines, the text's color. Set aside: a baseball, a bat, a glove (clichés the owner ruled out), a dollar sign (Finances isn't only money).
+43. **Resolution:** the frames are now shot at twice the pixels (`shots/` and `screens.jpg`), and the proposal page shows the desktop frames at two-thirds size instead of half. The drawing itself is vector (SVG), so it is sharp at any pixel density on a real screen.
+
 ## What a customizable Home would need (if the owner wants one)
 - **A style = three parts:** a token set (the `:root` block in `skyline.css`), a seismograph-drawing function (`drawSkyline(svg, season, options)`) and a header (here the sky, `skyAt(minutes from sunset)`). The style's own extras (the crane, the towers, the flag) live inside its drawing function.
 - **Shared by every style:** Home's content and its order, the view model it reads (today's game, the season's games with their margins and dates, the record and place, the alert count, the news, the division), the tabs, the popups, the router and the dense pages' structure. A style changes only tokens and drawings, never what Home shows.
 - **Team tokens computed once** (`teamTokens(color 1, color 2)`): every style needs the same accent rule, so it belongs to the shared layer, with each style free to use the colors differently.
 - **The dense pages:** each style supplies a slim header for them (here the sky band); the tables stay the same component in every style.
 - **Light and dark:** if one style is dark only (this one) and another light only, a "light or dark" setting would belong to the style, not the app. That is a product decision for the owner.
+- **Each team needs two small facts for the backgrounds:** its city's horizon motif and its park's quirk (if any). They belong in `B3.teams` beside the colors, so every style can use them.
 - **Motion:** each style supplies its own "a game finished" animation, called by the same sim loop.
 
 ## Not verified

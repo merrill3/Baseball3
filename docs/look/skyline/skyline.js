@@ -28,11 +28,16 @@
 
   // ---------------------------------------------------------------- sample league
   var TEAMS = {
-    NYB: ['New York', 'Bodegas', '#1F6F43', '#D9822B', 'The Corner Lot', 'UL East'],
-    SLC: ['Salt Lake', 'Powder', '#EEEDE8', '#3E5C8A', 'Wasatch Field', 'DL West'],
-    IND: ['Indianapolis', 'Pit Crew', '#232323', '#E8682A', 'Pit Lane Park', 'UL Central'],
-    LV: ['Las Vegas', 'Locals', '#FF3EA5', '#1A1A2E', 'Off-Strip Park', 'DL West']
+    // city, nickname, colors, park, division, the home city's horizon, the park's quirk
+    NYB: ['New York', 'Bodegas', '#1F6F43', '#D9822B', 'The Corner Lot', 'UL East', 'towers', 'cornerlot'],
+    SLC: ['Salt Lake', 'Powder', '#EEEDE8', '#3E5C8A', 'Wasatch Field', 'DL West', 'mountains', ''],
+    IND: ['Indianapolis', 'Pit Crew', '#232323', '#E8682A', 'Pit Lane Park', 'UL Central', 'plains', ''],
+    LV: ['Las Vegas', 'Locals', '#FF3EA5', '#1A1A2E', 'Off-Strip Park', 'DL West', 'neon', '']
   };
+  var COLORS = { Bodegas: ['#1F6F43', '#D9822B'], Swans: ['#2E7F86', '#E8752C'], Peaches: ['#F4A261', '#A0442B'], Jawns: ['#8A5A2B', '#D9A520'],
+    Pickers: ['#C1661C', '#2E4A6B'], 'Taco Trucks': ['#B83A2B', '#7DB84A'], 'Sea Lions': ['#1B7BAA', '#3B5323'], Powder: ['#EEEDE8', '#3E5C8A'],
+    Locals: ['#FF3EA5', '#1A1A2E'], Chiles: ['#4C7A2C', '#30A3A0'], Els: ['#9EA3A8', '#1E5C8C'], Mittens: ['#5A6470', '#A8322D'],
+    'Pit Crew': ['#232323', '#E8682A'], Cherries: ['#9E1B32', '#2E5339'], Curds: ['#E89B2F', '#3D6FA5'] };
   var DIVS = {
     'UL East': ['Swans', 'Peaches', 'Jawns', 'Pickers', 'Bodegas'],
     'DL West': ['Taco Trucks', 'Sea Lions', 'Powder', 'Locals', 'Chiles'],
@@ -142,12 +147,100 @@
     R.setProperty('--loss', rgba(mix(st[3], '#ffffff', 0.15), dt > 60 ? 0.42 : 0.36));
     R.setProperty('--stars', String(Math.max(0, Math.min(1, (dt - 10) / 90))));
     R.setProperty('--moon', String(Math.max(0, Math.min(1, (dt - 50) / 60))));
+    // depth: the city's horizon is hazy (close to the sky), the far grandstand halfway to the night, the deck the night
+    var far = mix(mix(st[3], st[1], 0.35), NIGHT, 0.3);
+    R.setProperty('--far', far); R.setProperty('--far-2', mix(far, st[3], 0.4));
+    R.setProperty('--mid', mix(st[2], NIGHT, 0.64));
+    R.setProperty('--cloud', mix(st[dt > 60 ? 1 : 3], '#ffffff', dt > 60 ? 0.05 : 0.3));
+    R.setProperty('--cloud-a', String(dt > 60 ? 0.22 : dt > -60 ? 0.5 : 0.6));
     return dt > -90; // the light towers are lit from 90 minutes before sunset
   }
-  function starsSVG() {
-    var r = rng(77), s = '<svg class="stars" aria-hidden="true" width="100%" height="100%" style="opacity:var(--stars)">';
+  // The moon's real phase on the game's date (0 new, 0.5 full), from a known new moon and the synodic month.
+  function moonPhase(day) { var p = ((DAY0 + day * 86400000 + 2 * 3600000 - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % 29.530588; return p / 29.530588; }
+  function starsSVG(day) {
+    var r = rng(77), s = '<svg class="stars" aria-hidden="true" width="100%" height="100%">';
+    // clouds, lit by the sky, placed by the date
+    var rc = rng(1000 + (day || 0) * 7);
+    s += '<defs><filter id="cblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs><g filter="url(#cblur)" style="opacity:var(--cloud-a)">';
+    for (var c = 0; c < 4; c++) s += '<ellipse cx="' + (5 + rc() * 90).toFixed(1) + '%" cy="' + (14 + rc() * 34).toFixed(1) + '%" rx="' + (40 + rc() * 90).toFixed(0) + '" ry="' + (5 + rc() * 7).toFixed(1) + '" style="fill:var(--cloud)"/>';
+    s += '</g><g style="opacity:var(--stars)">';
     for (var i = 0; i < 46; i++) s += '<circle cx="' + (r() * 100).toFixed(1) + '%" cy="' + (r() * 62).toFixed(1) + '%" r="' + (0.5 + r() * 0.9).toFixed(2) + '" fill="#fff" opacity="' + (0.4 + r() * 0.6).toFixed(2) + '"/>';
-    return s + '<svg x="88%" y="37%" overflow="visible" style="opacity:var(--moon)"><circle r="10" fill="#f3efe0"/><circle cx="-4" cy="-3" r="9" style="fill:var(--sky-0)" opacity=".92"/></svg></svg>';
+    var ph = moonPhase(day || 0), off = 20 * (1 - Math.abs(ph - 0.5) * 2), dx = ph < 0.5 ? -off : off;
+    return s + '</g><svg x="88%" y="37%" overflow="visible" style="opacity:var(--moon)"><defs><clipPath id="mclip"><circle r="10"/></clipPath></defs><circle r="10" fill="#f3efe0"/>' +
+      '<circle cx="' + dx.toFixed(1) + '" r="10.4" style="fill:var(--sky-0)" opacity=".93" clip-path="url(#mclip)"/></svg></svg>';
+  }
+
+  // ---------------------------------------------------------------- the layers behind the deck
+  // Far: the home city's horizon (one motif a team). Middle: the far side of your ballpark, a grandstand under a roof
+  // canopy on struts, its seats lit at dusk, the division's standings flags on the roof and the park's own quirk.
+  function farLayer(W, base, sc, motif, lit) {
+    var r = rng(motif.length * 97 + 13), s = '', d, x = 0, y, h, w, k;
+    if (motif === 'mountains') {
+      [[0.95, 'var(--far-2)', 0], [0.62, 'var(--far)', 0.5]].forEach(function (L) {
+        x = -10; d = 'M-10,' + base;
+        while (x < W + 10) { y = base - (14 + r() * 58) * sc * L[0]; d += ' L' + x.toFixed(1) + ',' + y.toFixed(1); x += (9 + r() * 26) * sc; }
+        s += '<path d="' + d + ' L' + (W + 10) + ',' + base + ' Z" fill="' + L[1] + '"/>';
+      });
+      return s;
+    }
+    if (motif === 'plains') {
+      d = 'M0,' + base;
+      for (x = 0; x <= W; x += 6) d += ' L' + x + ',' + (base - (7 + Math.sin(x / 23) * 1.5 + (r() < 0.25 ? 3 + r() * 3 : 0)) * sc).toFixed(1);
+      s += '<path d="' + d + ' L' + W + ',' + base + ' Z" fill="var(--far)"/>';
+      var wt = W * 0.18, ge = W * 0.66; // a water tower and a grain elevator
+      s += '<rect x="' + (wt - 7 * sc) + '" y="' + (base - 34 * sc) + '" width="' + 14 * sc + '" height="' + 9 * sc + '" rx="' + 4 * sc + '" fill="var(--far)"/>';
+      s += '<path d="M' + (wt - 5 * sc) + ',' + (base - 26 * sc) + ' L' + (wt - 7 * sc) + ',' + base + ' M' + (wt + 5 * sc) + ',' + (base - 26 * sc) + ' L' + (wt + 7 * sc) + ',' + base + '" stroke="var(--far)" stroke-width="1.4"/>';
+      for (k = 0; k < 4; k++) s += '<rect x="' + (ge + k * 6 * sc) + '" y="' + (base - 30 * sc) + '" width="' + 5.4 * sc + '" height="' + 30 * sc + '" rx="2" fill="var(--far)"/>';
+      s += '<rect x="' + (ge + 22 * sc) + '" y="' + (base - 40 * sc) + '" width="' + 8 * sc + '" height="' + 40 * sc + '" fill="var(--far)"/>';
+      return s;
+    }
+    // towers and neon: a downtown, tallest around a third of the way across
+    while (x < W) {
+      w = (5 + r() * 12) * sc; var core = Math.exp(-Math.pow((x / W - 0.3) / 0.15, 2)) + 0.5 * Math.exp(-Math.pow((x / W - 0.8) / 0.08, 2));
+      h = Math.min(74, (6 + r() * 14 + core * (18 + r() * 38))) * sc;
+      s += '<rect x="' + x.toFixed(1) + '" y="' + (base - h).toFixed(1) + '" width="' + (w - 0.8).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="var(--far)"/>';
+      if (h > 46 * sc && r() < 0.5) s += '<rect x="' + (x + w / 2 - 0.6).toFixed(1) + '" y="' + (base - h - 8 * sc).toFixed(1) + '" width="1.2" height="' + 8 * sc + '" fill="var(--far)"/>';
+      if (motif === 'neon' && lit && r() < 0.45) s += '<rect x="' + x.toFixed(1) + '" y="' + (base - h).toFixed(1) + '" width="' + (w - 0.8).toFixed(1) + '" height="2" fill="' + (r() < 0.6 ? 'var(--team-1)' : 'var(--lamp)') + '" opacity=".85"/>';
+      else if (lit && h > 20 * sc) for (k = 0; k < 3; k++) if (r() < 0.6) s += '<rect x="' + (x + 1 + r() * (w - 4)).toFixed(1) + '" y="' + (base - h + 4 + r() * (h - 8)).toFixed(1) + '" width="1.2" height="1.2" fill="var(--lamp)" opacity=".45"/>';
+      x += w;
+    }
+    return s;
+  }
+  function midLayer(W, base, sc, o) {
+    var s = '', N = 64, i, x, d, d2 = '', d3 = '';
+    function topAt(x) { var u = Math.abs(x / W - 0.5) * 2; return base - (24 + 22 * u * u) * sc; }
+    d = 'M0,' + base; for (i = 0; i <= N; i++) { x = W * i / N; d += ' L' + x.toFixed(1) + ',' + topAt(x).toFixed(1); }
+    s += '<path d="' + d + ' L' + W + ',' + base + ' Z" fill="var(--mid)"/>';
+    // the roof canopy, floating on struts above the last row
+    for (i = 0; i <= N; i++) { x = W * i / N; d2 += (i ? ' L' : 'M') + x.toFixed(1) + ',' + (topAt(x) - 8 * sc).toFixed(1); d3 = ' L' + x.toFixed(1) + ',' + (topAt(x) - 5.5 * sc).toFixed(1) + d3; }
+    s += '<path d="' + d2 + d3 + ' Z" fill="var(--mid)"/>';
+    for (x = 4; x < W; x += 24 * sc) s += '<rect x="' + x.toFixed(1) + '" y="' + (topAt(x) - 6).toFixed(1) + '" width="1.2" height="7" fill="var(--mid)"/>';
+    // the seats' lights at dusk
+    if (o.lit) for (var row = 0; row < 2; row++) for (x = 2 + row * 3; x < W; x += 6) s += '<rect x="' + x + '" y="' + (topAt(x) + (5 + row * 6) * sc).toFixed(1) + '" width="1.6" height="1" fill="var(--lamp)" opacity="' + (0.3 - row * 0.1) + '"/>';
+    // the park's quirk: the Corner Lot's block of apartments over the tall right-field wall, with rooftop water towers
+    if (o.park === 'cornerlot') {
+      var bx = W * 0.8, rb = rng(5);
+      while (bx < W) {
+        var bw = (12 + rb() * 14) * sc, bh = (44 + rb() * 20) * sc, by = base - bh;
+        s += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + (bw - 1).toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="var(--mid)"/>';
+        if (o.lit) for (var wy = by + 4; wy < topAt(bx) - 2; wy += 5 * sc) for (var wx = bx + 2; wx < bx + bw - 3; wx += 4 * sc) if (rb() < 0.4) s += '<rect x="' + wx.toFixed(1) + '" y="' + wy.toFixed(1) + '" width="1.5" height="1.6" fill="var(--lamp)" opacity=".5"/>';
+        if (rb() < 0.7) { var tx = bx + bw * 0.5, ty = by - 12 * sc; // a water tower: legs, tank, cone
+          s += '<path d="M' + (tx - 3.5 * sc) + ',' + by + ' L' + (tx - 3 * sc) + ',' + (ty + 7 * sc) + ' M' + (tx + 3.5 * sc) + ',' + by + ' L' + (tx + 3 * sc) + ',' + (ty + 7 * sc) + '" stroke="var(--mid)" stroke-width="1.2"/>';
+          s += '<rect x="' + (tx - 4.5 * sc) + '" y="' + ty + '" width="' + 9 * sc + '" height="' + 7.5 * sc + '" fill="var(--mid)"/><path d="M' + (tx - 5 * sc) + ',' + ty + ' L' + tx + ',' + (ty - 4.5 * sc) + ' L' + (tx + 5 * sc) + ',' + ty + ' Z" fill="var(--mid)"/>'; }
+        bx += bw;
+      }
+    }
+    // the division's standings flags on the roof: one pole a team, the leader's tallest
+    if (o.flags) {
+      var fx0 = W * 0.06, step = 11 * sc;
+      o.flags.forEach(function (f, k) {
+        var fx = fx0 + k * step, ft = topAt(fx) - 8 * sc, ph = (25 - k * 3.2) * sc, py = ft - ph;
+        s += '<rect x="' + (fx - 0.5) + '" y="' + py.toFixed(1) + '" width="1" height="' + ph.toFixed(1) + '" fill="var(--mid)"/>';
+        s += '<path d="M' + (fx + 0.5) + ',' + py.toFixed(1) + ' l' + 9 * sc + ',' + 2.6 * sc + ' l-' + 9 * sc + ',' + 2.6 * sc + ' Z" fill="' + f[0] + '"/>';
+        s += '<rect x="' + (fx + 0.5) + '" y="' + (py + 4.2 * sc).toFixed(1) + '" width="' + 3 * sc + '" height="' + 1 * sc + '" fill="' + f[1] + '"/>';
+      });
+    }
+    return s;
   }
 
   // ---------------------------------------------------------------- the skyline (the seismograph as the upper deck)
@@ -170,6 +263,8 @@
     var towers = [0];
     for (var i = 1; i < 162; i++) if (month(games[i].day) !== month(games[i - 1].day)) towers.push(i);
     towers.push(162);
+    // the horizon stands on a line above the deck's roof so it shows over the grandstand
+    if (o.layers) s += farLayer(W, roof - 16 * sc, sc, o.motif, o.lit) + '<rect x="0" y="' + (roof - 16 * sc) + '" width="' + W + '" height="' + 16 * sc + '" fill="var(--far)"/>' + midLayer(W, roof, sc, o);
     var TH = o.towerH, lamp = o.lit ? 'var(--lamp)' : '#2a2e3a';
     towers.forEach(function (t, k) {
       var x = Math.min(W - 3, Math.max(3, t * cw)), th = (k === 0 || k === towers.length - 1) ? TH * 1.12 : TH, top = deck - th, lw = Math.max(6, TH * 0.11);
@@ -247,9 +342,20 @@
   }
   function pitchOf(i) { var d = dayDate(state.games[i].day).getUTCDay(); return i === sc.played ? sc.pitch : d === 0 ? '1:35 PM' : sc.pitch; }
   function dtNow() { return state.over || state.played >= 162 ? 180 : mins(pitchOf(state.played)) - sunset(state.games[state.played].day); }
+  // The five tabs' icons, thin lines in the style (no baseball clichés): home plate, a lineup card, a crane (the one
+  // that builds the deck), a ticket stub, an open scorebook. 24-unit grid, drawn with the text's color.
+  var ICON = {
+    'Home': '<path d="M5 4h14v8l-7 8-7-8z"/>',
+    'Manage Team': '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 8h7M9 12h7M9 16h5"/><path d="M7 8h.01M7 12h.01M7 16h.01" stroke-width="2.4"/>',
+    'Improve Team': '<path d="M8 21V4M3 4h17M8 4l-4 4M8 4l4 4M17 4v7"/><rect x="15" y="11" width="4" height="3" rx=".5"/><path d="M5 21h6"/>',
+    'Finances': '<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v10" stroke-dasharray="1.6 1.8"/>',
+    'Library': '<path d="M12 6c-2-1.6-5-2-8-1.5V19c3-.5 6-.1 8 1.5 2-1.6 5-2 8-1.5V4.5C17 4 14 4.4 12 6zM12 6v14.5"/>'
+  };
+  SK.iconSet = function () { return Object.keys(ICON).map(function (k) { return '<figure>' + icon(k).replace('width="22" height="22"', 'width="48" height="48"') + '<figcaption>' + k + '</figcaption></figure>'; }).join(''); };
+  function icon(t) { return '<svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[t] + '</svg>'; }
   function tabs(on) {
     return '<nav class="tabs" aria-label="Main">' + ['Home', 'Manage Team', 'Improve Team', 'Finances', 'Library'].map(function (t) {
-      return '<a href="#" class="' + (t === on ? 'on' : '') + '">' + (desk() ? t : t.split(' ')[0]) + '</a>';
+      return '<a href="#" class="' + (t === on ? 'on' : '') + '">' + (desk() ? t : icon(t) + '<span>' + t.split(' ')[0] + '</span>') + '</a>';
     }).join('') + '</nav>';
   }
   function bar(on) {
@@ -271,8 +377,9 @@
   // Desktops have room in the sky's right side: the race, large (on phones the top bar carries the record).
   function raceInner() { return '<div class="big num">' + rec() + '</div><div>' + sc.race + '</div>'; }
   function raceHTML() { return state.played >= 162 ? '' : '<div class="race" id="race">' + raceInner() + '</div>'; }
+  function sortedStand() { return state.stand.slice().sort(function (a, b) { return (b[1] - b[2]) - (a[1] - a[2]) || a[0].localeCompare(b[0]); }); }
   function standHTML() {
-    var rows = state.stand.slice().sort(function (a, b) { return (b[1] - b[2]) - (a[1] - a[2]) || a[0].localeCompare(b[0]); });
+    var rows = sortedStand();
     var lw = rows[0][1], ll = rows[0][2];
     return '<div class="lab"><span>' + me()[5] + '</span><a href="#">Standings ›</a></div><table><tr><th>Team</th><th>W</th><th>L</th><th>GB</th></tr>' + rows.map(function (r) {
       var gb = ((lw - r[1]) + (r[2] - ll)) / 2;
@@ -304,6 +411,7 @@
   function redraw(extra) {
     var svg = el('skyline'); if (!svg) return;
     var o = skyOpts(); o.lit = state.lit; o.pick = state.pick; o.preview = state.preview; o.rising = state.rising; o.flag = true;
+    if (state.layers) { o.layers = true; o.motif = me()[6]; o.park = me()[7]; o.flags = sortedStand().map(function (r) { return COLORS[r[0]]; }); }
     o.craneLabel = state.played < 162 ? (state.running ? 'game ' + (state.played + 1) : state.played === 0 ? 'Opening Day' : (mins(pitchOf(state.played)) >= 17 * 60 ? 'tonight' : 'today')) : '';
     for (var k in extra) o[k] = extra[k];
     drawSkyline(svg, state, o);
@@ -319,7 +427,7 @@
   function renderHome() {
     var app = el('app');
     app.className = 'home';
-    app.innerHTML = '<div class="sky" id="sky">' + starsSVG() + bar('Home') + '<div class="hero" id="hero">' + heroHTML() + '</div>' + raceHTML() + '<svg class="skyline" id="skyline" role="img" aria-label="The season so far: one column a game"></svg></div>' +
+    app.innerHTML = '<div class="sky" id="sky">' + starsSVG(state.games[Math.min(state.played, 161)].day) + bar('Home') + '<div class="hero" id="hero">' + heroHTML() + '</div>' + raceHTML() + '<svg class="skyline" id="skyline" role="img" aria-label="The season so far: one column a game"></svg></div>' +
       '<div class="cap" id="cap"></div>' +
       '<div class="inside"><div class="col"><div class="sec" id="today">' + leftHTML() + '</div></div>' +
       '<div class="col"><div class="sec">' + alertsHTML() + '</div><div class="sec"><div class="lab"><span>Around the league</span><a href="#">News ›</a></div><ul class="news">' + sc.news.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul></div></div>' +
@@ -467,7 +575,7 @@
   function fmt(v, d) { return d === 3 ? v.toFixed(3).replace(/^0/, '') : d === 1 ? v.toFixed(1) : String(v); }
   function renderLeaders() {
     var app = el('app'); app.className = 'leaders';
-    app.innerHTML = '<div class="band sky" id="sky">' + starsSVG() + bar('Library') + '<div class="crumb"><a href="#" style="color:inherit;font-weight:600">Library</a> › Leaders</div><h1>Batting leaders</h1><svg id="mini" class="mini"></svg></div>' +
+    app.innerHTML = '<div class="band sky" id="sky">' + starsSVG(state.games[Math.min(state.played, 161)].day) + bar('Library') + '<div class="crumb"><a href="#" style="color:inherit;font-weight:600">Library</a> › Leaders</div><h1>Batting leaders</h1><svg id="mini" class="mini"></svg></div>' +
       '<div class="page"><div class="chips"><button class="on">Batting</button><button>Pitching</button><span class="gap"></span><button>UL</button><button>DL</button><button class="on">All</button></div>' +
       '<div class="scroller"><table class="lead" id="lead"></table></div><div class="foot">Hitters with 3.1 plate appearances per team game (295 after 95 games). Tap a column to sort it; tap a hitter for his page.</div></div>';
     state.lit = applySky(dtNow());
@@ -491,7 +599,7 @@
     var t = TEAMS[sc.team], tok = SK.teamTokens(t[2], t[3]);
     for (var k in tok) document.documentElement.style.setProperty(k, tok[k]);
     state = { games: makeSeason(sc), played: sc.played, W: sc.W, L: sc.L, over: !!sc.over, place: sc.place, pick: null,
-      stand: sc.stand.map(function (r) { return r.slice(); }) };
+      stand: sc.stand.map(function (r) { return r.slice(); }), layers: q.layers !== '0' };
     document.title = 'The skyline: ' + t[1];
     var render = q.page === 'leaders' ? renderLeaders : renderHome;
     render();
