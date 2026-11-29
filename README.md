@@ -7,7 +7,7 @@ A browser baseball game for friends to play on a phone or computer: bat and pitc
 ## Open it
 Open `index.html` in a browser. There's no build step and nothing to install, and it works straight from disk (`file://`). Later it will be published on GitHub Pages.
 
-Saves (from M2) stay in your browser under Baseball3's own names, separate from Baseball1's.
+Saves stay in your browser under Baseball3's own names, separate from Baseball1's. Until the real screens come (M3), the title page has a small temporary box for trying them: start a test franchise, sim a day, a week or to the end, Export (a compressed file), Import, Delete and Restore backup. The game keeps one franchise and one backup copy.
 
 ## Tests
 - `node tools/test.js`: every Node test (Node 18 or newer). Prints `all tests passed`.
@@ -26,6 +26,7 @@ Saves (from M2) stay in your browser under Baseball3's own names, separate from 
 - `node tools/runningdefense.js`: running and defense against real players (Speed's and Baserunning's running by level, Range's outs above average, Framing's strike rate); about 150 s. `node tools/running.js` prints extra bases taken against 2024's rates.
 - `node tools/replay.js DIR`: real 2024 batted balls (Statcast days downloaded into `DIR`, the curl line is at the top of the file) through the engine's flight and fielding (with 2024's ball; the league's is livelier), and the engine's own balls with real directions; about 20 s. It checks nothing.
 - `node tools/calibrate.js`: the calibration report: the target table (DESIGN.md section 7), the equal-value check for every rating, defense and running at their key spots, the tendencies, the pitch shape and the rating pairs' payoffs. About 10 minutes; `--part=targets` (about a minute) or `--part=speed` run one part.
+- `node tools/e2e/save-check.js`: drives the saving box in Chromium from disk at desktop and phone sizes (start, sim, reload, Export, Import, Delete, Restore backup, refused files) and sims a whole season for the save's size. Add `--quick` to skip the season. Needs Playwright.
 - `node tools/e2e/boot-check.js`: opens the page from disk in Chromium at desktop and phone sizes and checks for errors. Needs Playwright.
 
 ## Code layout
@@ -50,11 +51,16 @@ js/core/              game logic, no DOM (Node-testable)
   manager.js          the CPU's choices: swing or take, the pitch, pitching changes
   game.js             game state, rules and decision points
   box.js              box score, play-by-play, pitching decisions and fielding lines
+  injury.js           injuries: the chances, named injuries, the injured lists
+  staff.js            rosters, the day's lineup and pitchers, rest, the CPU's roster moves
   season.js           the season: days, records, standings, season stats, tiebreaker games
   stats.js            rate and modern stats (OPS+, wOBA, wRC+, ERA+, FIP), park factors, leaders
+  war.js              FanGraphs-style WAR
+  save.js             the save: pack, checks, upgrade steps
 js/view/              canvas drawing (from M4)
 js/ui/                screens and startup
-  boot.js             title screen
+  store.js            browser storage: the slot, the backup, Export and Import files
+  boot.js             title screen and the temporary franchise box
 tools/test.js         runs tools/tests/*.test.js
 tools/gametest.js     plays and checks many seeded games
 tools/contact.js      prints pitch and contact distributions

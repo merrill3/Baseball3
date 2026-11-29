@@ -1,4 +1,4 @@
-**Docs version: 130** (2026-11-29): Session 40, step 2.4 planned (the plan check, the owner's three choices: a temporary franchise box on the title page, one backup copy, a compressed Export file; the confirmed summary); docs/plan.md, DESIGN.md section 5. Before that, 129: Session 39, step 2.3 done.
+**Docs version: 131** (2026-11-29): Session 40, step 2.4 tasks 2-4 (B3.save, B3.store, the title page's box) in ARCHITECTURE.md and README.md; the overall's WORTH and PACE re-measured on the 0.980 ball. Before that, 130: Session 40, step 2.4 planned (the plan check, the owner's three choices: a temporary franchise box on the title page, one backup copy, a compressed Export file; the confirmed summary); docs/plan.md, DESIGN.md section 5. Before that, 129: Session 39, step 2.3 done.
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan
