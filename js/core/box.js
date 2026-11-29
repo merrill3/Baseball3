@@ -3,6 +3,10 @@
 //                     (ids of the fielders charged), batting (one line per lineup player: PA AB R H 2B
 //                     3B HR RBI BB HBP K SB CS SF GIDP FC ROE OUT, where OUT is outs in play) and pitching
 //                     (in order of appearance: outs IP BF P S H R ER BB HBP K HR; HBP from Session 37)
+//                     Session 38 (M2 step 2.2): each pitching line also has the decisions W L SV HLD BS and GS GF CG SHO
+//                     QS (0 or 1; below), and each team has fielding (one line per player who took the field: id, pos,
+//                     outs in the field, PO, A, E; the DH has none)
+//   B3.box.decisions(g)  { W, L, SV, HLD: [ids], BS: [ids] } by MLB's scoring rules (below); W, L, SV are ids or null
 //   B3.box.text(g)    a printable box score
 //   B3.box.plays(g)   the play-by-play, one line per event
 //   B3.box.ip(outs)   innings pitched as text: 20 outs is "6.2"
@@ -81,7 +85,135 @@
       }
     }
     for (const t of teams) for (const p of t.pitching) p.IP = ip(p.outs);
+    // Decisions and the starters' marks (Session 38).
+    const d = decisions(g);
+    teams.forEach((t, side) => {
+      const used = g.teams[side].used, allowed = teams[1 - side].R;
+      t.pitching.forEach((p, i) => {
+        for (const k of DEC_KEYS) p[k] = 0;
+        if (d.W === p.id) p.W = 1;
+        if (d.L === p.id) p.L = 1;
+        if (d.SV === p.id) p.SV = 1;
+        if (d.HLD.indexOf(p.id) >= 0) p.HLD = 1;
+        if (d.BS.indexOf(p.id) >= 0) p.BS = 1;
+        if (i === 0) {
+          p.GS = 1;
+          if (used.length === 1) { p.CG = 1; if (allowed === 0) p.SHO = 1; }
+          if (p.outs >= 18 && p.ER <= 3) p.QS = 1;
+        } else if (i === used.length - 1) p.GF = 1;
+      });
+      t.fielding = fielding(g, side, t);
+    });
     return { line: line, teams: teams, result: g.result };
+  }
+
+  // ---- Fielding (Session 38) ----
+  // A line for each fielder (lineup players but the DH, and each pitcher): outs he was in the field for, putouts, assists,
+  // errors. Credits come from each ball in play's pa.po and pa.a (B3.game, from the play script); a strikeout is the
+  // catcher's putout; caught stealing is the catcher's assist and the putout of the cover man (B3.ball's: second base
+  // SS, third base 3B, home the pitcher); a pitcher's credits go to the one on the mound.
+  const CS_COVER = { 1: 'SS', 2: '3B', 3: 'P' }; // by the base the runner left
+  function fielding(g, side, box) {
+    const t = g.teams[side], rows = {}, list = [];
+    const row = (id, pos) => { if (!rows[id]) { rows[id] = { id: id, pos: pos, outs: 0, PO: 0, A: 0, E: 0 }; list.push(rows[id]); } return rows[id]; };
+    for (const id of t.lineup) if (t.pos[id] !== 'DH') row(id, t.pos[id]);
+    for (const p of box.pitching) row(p.id, 'P').outs = p.outs;
+    let total = 0;
+    for (const p of box.pitching) total += p.outs;
+    for (const id of t.lineup) if (rows[id]) rows[id].outs = total;
+    let cur = t.used[0];
+    const who = (pos) => (pos === 'P' ? cur : t.byPos[pos]);
+    for (const e of g.log) {
+      if (e.e === 'sub' && e.side === side) { cur = e.in; continue; }
+      if (e.h === side) continue; // his team batting
+      if (e.e === 'pa') {
+        if (e.res === 'K') rows[who('C')].PO++;
+        if (e.po) for (const pos of e.po) rows[who(pos)].PO++;
+        if (e.a) for (const pos of e.a) rows[who(pos)].A++;
+        if (e.res === 'E') rows[who(e.fl)].E++;
+      } else if (e.e === 'cs') {
+        rows[who('C')].A++;
+        rows[who(CS_COVER[e.from])].PO++;
+      }
+    }
+    return list;
+  }
+
+  // ---- Decisions (Session 38; MLB's scoring rules 9.17-9.19, with the scorer's judgment as Claude's defaults) ----
+  // Win: the pitcher of record of the winning team when it took the lead for the last time (the lead it never gave up);
+  //   a starter needs 5 innings (4 in a game shorter than 6), else the win goes to the winning team's reliever with the
+  //   most outs (the first of them on a tie).
+  // Loss: the pitcher charged with the run that gave the winners that lead.
+  // Save: the winning team's last pitcher, not the winner, with an out, who entered with a lead he never gave up and
+  //   either entered with a lead of 3 or less and pitched an inning, or with the tying run on base, at bat or on deck,
+  //   or pitched 3 innings.
+  // Save situation (for holds and blown saves): a reliever enters with a lead of 3 or less, or with the tying run on
+  //   base, at bat or on deck. Blown save: in one, the tying run scores while he pitches. Hold: in one, he gets an out
+  //   and leaves with the lead, without a blown save, and doesn't finish the game.
+  // A tie (Quick Game) has no decisions.
+  const DEC_KEYS = ['W', 'L', 'SV', 'HLD', 'BS', 'GS', 'GF', 'CG', 'SHO', 'QS'];
+  function decisions(g) {
+    const out = { W: null, L: null, SV: null, HLD: [], BS: [] };
+    if (!g.result || g.result.reason === 'tie' || g.score[0] === g.score[1]) return out;
+    const win = g.score[0] > g.score[1] ? 0 : 1;
+    const cur = [g.teams[0].used[0], g.teams[1].used[0]];
+    const score = [0, 0];
+    let bases = [null, null, null];
+    const entry = {}; // reliever id: { lead, sit, blown, outs }
+    const outs = {};
+    const take = [null, null]; // [side]: { rec, charged } at the last time that side took the lead
+    for (const e of g.log) {
+      switch (e.e) {
+        case 'sub': {
+          const s = e.side, lead = score[s] - score[1 - s];
+          const on = bases.filter((x) => x).length;
+          entry[e.in] = { side: s, lead: lead, sit: lead > 0 && (lead <= 3 || lead <= on + 2), small: lead > 0 && lead <= 3, tying: lead > 0 && lead <= on + 2, blown: false };
+          cur[s] = e.in;
+          break;
+        }
+        case 'pa': {
+          const def = 1 - e.h;
+          outs[e.p] = (outs[e.p] || 0) + e.out;
+          for (const r of e.sc) {
+            score[e.h]++;
+            const d = score[e.h] - score[def];
+            if (d === 1) take[e.h] = { rec: cur[e.h], charged: r.p };
+            if (d === 0) { const en = entry[cur[def]]; if (en && en.sit && !en.blown) { en.blown = true; out.BS.push(cur[def]); } }
+          }
+          bases = e.bs.slice();
+          break;
+        }
+        case 'sb': bases[e.from] = bases[e.from - 1]; bases[e.from - 1] = null; break;
+        case 'cs': outs[e.p] = (outs[e.p] || 0) + 1; bases[e.from - 1] = null; break;
+        case 'adv': bases[e.to - 1] = bases[e.from - 1]; bases[e.from - 1] = null; break;
+        case 'placed': bases[1] = e.r; break;
+        case 'half': bases = [null, null, null]; break;
+        default: break;
+      }
+    }
+    const used = g.teams[win].used, lose = g.teams[1 - win];
+    const tk = take[win];
+    let W = tk.rec;
+    const need = g.rules.innings >= 6 ? 15 : 12;
+    if (W === used[0] && (outs[W] || 0) < need && used.length > 1) {
+      W = used.slice(1).reduce((best, id) => ((outs[id] || 0) > (outs[best] || 0) ? id : best), used[1]);
+    }
+    out.W = W;
+    out.L = tk.charged;
+    if (lose.used.indexOf(out.L) < 0) out.L = lose.used[lose.used.length - 1]; // cannot happen; a guard
+    const last = used[used.length - 1], en = entry[last];
+    if (last !== W && en && !en.blown && en.lead > 0 && (outs[last] || 0) >= 1 &&
+        ((en.small && outs[last] >= 3) || en.tying || outs[last] >= 9)) out.SV = last;
+    for (const id of used.slice(1)) {
+      const x = entry[id];
+      if (id !== last && id !== W && x && x.sit && !x.blown && (outs[id] || 0) >= 1) out.HLD.push(id);
+    }
+    // Holds go to the losing team's relievers too (MLB's rule): no blown save means he left with the lead.
+    for (const id of lose.used.slice(1)) {
+      const x = entry[id];
+      if (id !== lose.used[lose.used.length - 1] && x && x.sit && !x.blown && (outs[id] || 0) >= 1) out.HLD.push(id);
+    }
+    return out;
   }
 
   // ---- Text ----
@@ -216,5 +348,5 @@
     return out;
   }
 
-  B3.box = { build: build, text: text, plays: plays, ip: ip };
+  B3.box = { build: build, text: text, plays: plays, ip: ip, decisions: decisions };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

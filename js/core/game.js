@@ -535,8 +535,31 @@
       for (let i = 0; i < 3; i++) if (before[i] && dest[i] >= 1 && dest[i] <= 3) g.bases[dest[i] - 1] = before[i];
       if (br && play.batter <= 3) g.bases[play.batter - 1] = br;
     }
+    credit(pa, play);
     finishPA(g, pa);
     g.lastPlay = { i: pa.i, h: pa.h, b: pa.b, res: pa.res, script: play.script || null };
+  }
+
+  // Fielding credits (Session 38, for the season's fielding lines), from the play script's events in time order: a catch
+  // in the air is the catcher's putout; an out at a base is the putout of the fielder who makes it (its event's `by`) and
+  // an assist for each other fielder who threw on the play since the last out. pa.po and pa.a list positions; only set
+  // when the play makes an out or has an assist.
+  function credit(pa, play) {
+    const S = play.script;
+    if (!S || !S.events) return;
+    const po = [], as = [];
+    let throwers = [];
+    for (const ev of S.events) {
+      if (ev.e === 'throw') { if (throwers.indexOf(ev.pos) < 0) throwers.push(ev.pos); }
+      else if (ev.e === 'catch') { po.push(ev.pos); throwers = []; }
+      else if (ev.e === 'out' && ev.by) {
+        po.push(ev.by);
+        for (const t of throwers) if (t !== ev.by) as.push(t);
+        throwers = [];
+      }
+    }
+    if (po.length) pa.po = po;
+    if (as.length) pa.a = as;
   }
 
   // ---- Innings and the end of the game ----

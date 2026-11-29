@@ -2,7 +2,7 @@
 // counters). Returns { problems: [text], seen: {scenario: count} }. Node only.
 'use strict';
 
-function check(g) {
+function check(g, B3) {
   const problems = [];
   const seen = {};
   const bad = (msg) => problems.push(msg);
@@ -239,7 +239,41 @@ function check(g) {
       if (a.pitches !== b.pitches || a.outs !== b.outs || a.runs !== b.runs) bad('pitcher ' + id + ': live counters differ from the log');
     }
   }
+  if (B3) decisionChecks(B3, g, bad, saw);
   return { problems: problems, seen: seen };
+}
+
+// Session 38 (M2 step 2.2): the box score's decisions and fielding lines. A decided game has one win on the winners and
+// one loss on the losers; a save, holds and blown saves only on relievers; the winner never also saves; a tie has
+// none. Each team's putouts equal the outs it made in the field; assists and errors only on the fielding side.
+function decisionChecks(B3, g, bad, saw) {
+  if (!g.result) return;
+  const b = B3.box.build(g);
+  const tie = g.score[0] === g.score[1];
+  const count = (k) => b.teams.map((t) => t.pitching.reduce((s, p) => s + p[k], 0));
+  const W = count('W'), L = count('L'), SV = count('SV');
+  if (tie) {
+    if (W[0] + W[1] + L[0] + L[1] + SV[0] + SV[1]) bad('a tie with decisions');
+  } else {
+    const win = g.score[0] > g.score[1] ? 0 : 1;
+    if (W[win] !== 1 || W[1 - win] !== 0) bad('wins ' + W.join('/') + ' for a game won by side ' + win);
+    if (L[1 - win] !== 1 || L[win] !== 0) bad('losses ' + L.join('/') + ' for a game won by side ' + win);
+    if (SV[1 - win] || SV[win] > 1) bad('saves ' + SV.join('/'));
+    if (SV[win]) saw('a save');
+  }
+  b.teams.forEach((t, side) => {
+    t.pitching.forEach((p, i) => {
+      if (p.W && p.SV) bad('pitcher ' + p.id + ' has the win and the save');
+      if (i === 0 && (p.SV || p.HLD || p.BS)) bad('the starter ' + p.id + ' has a save, hold or blown save');
+      if (p.HLD && p.GF) bad('pitcher ' + p.id + ' holds and finishes');
+      if (p.BS) saw('a blown save');
+      if (p.HLD) saw('a hold');
+    });
+    let outs = 0, po = 0;
+    for (const p of t.pitching) outs += p.outs;
+    for (const f of t.fielding) po += f.PO;
+    if (po !== outs) bad('team ' + side + ': ' + po + ' putouts for ' + outs + ' outs');
+  });
 }
 
 module.exports = { check };

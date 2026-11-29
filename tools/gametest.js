@@ -32,7 +32,7 @@ function run(games, seed, B3) {
     const opts = Object.assign(ratedPair(B3.rng.create('teams:' + seed + ':' + n)), m, { rng: B3.rng.create(seed + ':' + n) });
     const g = B3.game.sim(opts);
     if (!out.first) out.first = g;
-    const c = check(g);
+    const c = check(g, B3);
     for (const p of c.problems) out.problems.push('game ' + n + ' (' + label(m) + ', seed ' + seed + ':' + n + '): ' + p);
     for (const k in c.seen) out.seen[k] = (out.seen[k] || 0) + c.seen[k];
     const t = out.byType[label(m)] = out.byType[label(m)] || { games: 0, runs: 0, innings: 0, final: 0, walkoff: 0, mercy: 0, tie: 0, extras: 0 };

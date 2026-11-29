@@ -1,9 +1,9 @@
-**Docs version: 120** (2026-11-29): Session 38, step 2.2 planned (the plan check, the owner's four choices and the confirmed summary); docs/plan.md (the Stopped at line, step 2.2), DESIGN.md section 5. Before that, 119: Session 37, step 2.1h done.
+**Docs version: 121** (2026-11-29): Session 38, step 2.2 task 2 done (pitching decisions and fielding credits); docs/plan.md (the Stopped at line, the task). Before that, 120: step 2.2 planned (the owner's four choices).
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan
 
-**Stopped at:** Session 38 on branch `claude/baseball3-session-38-08xvnf` (from `main`, after Session 37's branch was fast-forwarded into `main` with the owner's OK in the prompt): step 2.2 (the season, standings, stats, leaders) is planned (the plan check, the owner's four choices, the summary confirmed; "Step 2.2" below); building task 2 next. Tests 128 pass; `gametest.js 1000 7` checksum `ec5f4677`.
+**Stopped at:** Session 38 on branch `claude/baseball3-session-38-08xvnf` (from `main`, after Session 37's branch was fast-forwarded into `main` with the owner's OK in the prompt): step 2.2 (the season, standings, stats, leaders) planned ("Step 2.2" below), tasks 1–2 done (pitching decisions and fielding credits); task 3 (`js/core/season.js`) next. Tests 134 pass; `gametest.js 1000 7` checksum `05139086` (the log gained the fielding credits; the games are the same: with those fields left out the checksum is Session 37's `ec5f4677`).
 
 This file is the hand-off between the owner's planning chats and the coding sessions. It holds the roadmap and detailed plans for only the next 1–2 milestones (owner's choice).
 
@@ -493,8 +493,8 @@ Tasks (commit and push after each):
   - **Lineups** stay fixed (the rotation in turn, the bench unused) until step 2.3's rest and roster moves.
   - **Checks:** `tools/seasontest.js` (a full season: standings add up, the season's lines equal the sum of the box scores, decisions one win and one loss a game, saves only for the winner, tiebreakers, plain data, a season under 1 minute) and the season's realism against DESIGN.md section 7 (batting champions, .300 hitters, standouts, leaders against MLB's).
 - **Tasks:**
-  1. [ ] The plan and the owner's choices in the docs.
-  2. [ ] `B3.box`: pitching decisions and fielding credits; the rule checks in `tools/lib/gamecheck.js`; tests.
+  1. [x] The plan and the owner's choices in the docs.
+  2. [x] `B3.box`: pitching decisions and fielding credits; the rule checks in `tools/lib/gamecheck.js`; tests. **Done in Session 38:** `B3.box.decisions(g)` and each pitching line's W L SV HLD BS GS GF CG SHO QS; each team's `fielding` lines (outs in the field, PO, A, E); the play script's out events name who makes the out (`by`), and each ball in play's log entry lists its putouts and assists (`po`, `a`), so the games are unchanged (the 1,000-game checksum with those fields left out is `ec5f4677`, as before) and the new checksum is `05139086`. Over 2,000 rated games: putouts equal outs on every team, 0.50 saves a game [MLB 2024 about 0.51], holds 0.92 [about 0.8], blown saves 0.38 [about 0.25], quality starts 31% of starts, starters 55% of the wins, assists 8.0 a team-game. `gamecheck.js` checks one win and one loss a decided game, saves only for the winners, no starter's save, hold or blown save, putouts equal outs; `tools/tests/decisions-scoring.test.js` (6 tests: the rules on hand-built logs, the fielding lines).
   3. [ ] `js/core/season.js`: the season's state, days, results, standings, season lines, the diagnostics' counts, recent box scores, tiebreaker games; tests.
   4. [ ] `js/core/stats.js` (`B3.stats`): the rate and modern stats, the league's constants, park factors, leaders by league and overall with qualifying; tests.
   5. [ ] `tools/seasontest.js`: a full season's checks and realism report; the season's time.

@@ -585,7 +585,7 @@
           S.event(tRel, 'throw', { pos: thrower.pos, base: rn.from });
           S.throwTo(tBall, base(rn.from));
           coverAt(S, cv, rn.from, tBall + B.tag);
-          S.event(tBall + B.tag, 'out', { id: rn.id, base: rn.from });
+          S.event(tBall + B.tag, 'out', { id: rn.id, base: rn.from, by: cv.fd.pos });
           free = { t: tBall + B.tag, at: base(rn.from), pos: cv.fd.pos };
           continue;
         }
@@ -760,7 +760,9 @@
       S.throwTo(relay.t, base(1));
       coverAt(S, relay.cv1, 1, relay.t);
     }
-    for (const o of outsList) S.event(o.t, 'out', { id: o.who < 0 ? bt.id : R[o.who].id, base: o.b });
+    // Who makes each out (Session 38, for the putouts): the fielder who carried the ball there, or the cover man.
+    const byAt = (o) => (o.who === -1 && relay ? relay.cv1.fd.pos : carries(choice.b) ? fd.pos : cover(D, choice.b, [fd.pos]).fd.pos);
+    for (const o of outsList) S.event(o.t, 'out', { id: o.who < 0 ? bt.id : R[o.who].id, base: o.b, by: byAt(o) });
     for (let i = 2; i >= 0; i--) {
       const rn = R[i];
       if (!rn) continue;
@@ -897,7 +899,7 @@
       runners[i] = i === outIdx ? 0 : pl.to;
       if (i === outIdx) {
         runTrack(S, pl.rn, pl.st.t, pl.at, pl.to - 1, { base: pl.to, t: outT }, pl.st.s, pl.st.v);
-        S.event(outT, 'out', { id: pl.rn.id, base: pl.to });
+        S.event(outT, 'out', { id: pl.rn.id, base: pl.to, by: cover(D, target.pl.to, [fd.pos]).fd.pos });
       } else {
         runTrack(S, pl.rn, pl.st.t, pl.at, pl.to, null, pl.st.s, pl.st.v);
       }
@@ -1068,7 +1070,9 @@
       push(ft, cv.t, base(from + 1));
       push(ft, tBall + B.tag, base(from + 1));
       S.events.push({ t: r2(tRel), e: 'throw', pos: fd.pos, base: from + 1 });
-      S.events.push({ t: r2(end), e: safe ? (from + 1 === 4 ? 'score' : 'safe') : 'out', id: rn.id, base: from + 1 });
+      const ev = { t: r2(end), e: safe ? (from + 1 === 4 ? 'score' : 'safe') : 'out', id: rn.id, base: from + 1 };
+      if (!safe) ev.by = cv.fd.pos;
+      S.events.push(ev);
       S.events.sort((a, b) => a.t - b.t);
       S.t = r2(Math.max(S.t, end, tBall + B.tag));
     }
