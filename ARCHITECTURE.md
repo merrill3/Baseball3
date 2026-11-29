@@ -166,7 +166,21 @@ How the code is organized and the rules every file follows. Decisions about what
 | `tools/overall.js` | (extended) `--part=base` also prints `BASE.rel` (the league's average reliever) and `BASE.arsenal` (the raw Arsenal numbers' means minus 60) |
 | `tools/tests/league.test.js`, `schedule.test.js` | the teams, parks and the engine with a park; a new league's organizations, balance, team overall and roles; the schedule's counts, series, calendar, break and stretches (seeds 1-20) |
 
-- Still planned for M2, in `js/core/`: `season.js`, `stats.js`, `staff.js` (rotation, bullpen rest, injuries), `war.js`, `save.js` (save format, version, upgrade steps). In `js/ui/`: `storage.js` (IndexedDB). Tools: `tools/seasontest.js`.
+**Built (M2 step 2.2: the season, standings, stats, leaders, Session 38)**, loaded after `box.js`: `season.js`, then `stats.js`
+
+| File | Purpose |
+|---|---|
+| `js/core/season.js` | `B3.season` (DESIGN.md section 5; docs/plan.md "Step 2.2"): `create(L, opts)` (a season as plain data: `{ v, seed, day, days, phase: regular / tiebreak / done, user, results: { game id: [away, home, innings] }, extra: [tiebreaker games], teams: { id: { W, L, RS, RA, home, away, last, streak, games, vs } }, bat, pit, fld (season lines by player; fld by player and position), diag: { bat, pit } (the diagnostics' counts), boxes (the last `keepDays` days, 7), userBoxes (your team's), post }`; `opts.user`, `opts.keepDays`), `gamesOn(L, S, day)`, `playDay(L, S)`, `sim(L, S, { days | to | stop })` (no options: to the end, tiebreakers included), `standings(L, S)` (divisions and the wild card with GB), `rank(L, S, ids)` (the tiebreak order: head to head, division, league, a seeded coin flip), `RV` (count run values and linear weights for the swing-decision diagnostic), `KEYS`. Tiebreaker games (the owner's Game 163): division ties first, then the last wild card, on the records before them; ladders and MLB's old A / B / C formats; one round a day |
+| `js/core/stats.js` | `B3.stats`: `constants(L, S)` (the league's OBP, SLG, ERA, FIP constant, wOBA weights and scale, R/PA, each team's games), `bat(line, C, pf)`, `pit(line, C, pf)`, `fld(line)` (the rates: AVG OBP SLG OPS ISO BABIP K% BB% wOBA wRC+ OPS+; IP ERA WHIP K% BB% K-BB% FIP ERA+ K/9 BB/9 HR/9 BABIP; FPCT), `parkFactor(id)` (from `PARK_RUNS`, tools/parks.js's measured runs, half of it), `players(L, S, kind)`, `teams(L, S)`, `leaders(L, S, { n })` (each league and all teams; rates need MLB's 3.1 PA or 1 inning a team game), `CATS`, `WOBA` |
+| `js/core/box.js` | (extended) `decisions(g)` (W, L, SV, HLD, BS by MLB's rules) and, on each pitching line, W L SV HLD BS GS GF CG SHO QS; each team's `fielding` lines (outs in the field, PO, A, E) |
+| `js/core/ball.js`, `game.js` | (extended) each `out` event in the play script names who makes it (`by`); each ball in play's `pa` log entry lists its putouts and assists by position (`po`, `a`). The games are unchanged (the 1,000-game checksum without those fields is Session 37's) |
+| `tools/lib/gamecheck.js` | (extended) `check(g, B3)`: with `B3`, the decisions (one win and one loss a decided game, saves only for the winners, none for a starter, none in a tie) and putouts equal to outs |
+| `tools/seasontest.js` | `node tools/seasontest.js [--seed=1] [--user=ID] [--save=file.json]`: one full season with checks (every game once, records, the lines against the records both ways, putouts, the diagnostics' pitches, the postseason teams, plain data, under 1 minute) and the realism rows; prints `all checks passed` (about 40 s) |
+| `tools/lib/seasonreal.js` | `rows(B3, L, S)`: the season's realism rows (DESIGN.md section 7's per-league targets, section 8's workloads, MLB's leader ranges), each in / near / off, for `seasontest.js` and `seasonpage.js` |
+| `tools/seasonpage.js` | `node tools/seasonpage.js [--seed=1] [--load=save.json] [--out=DIR]`: writes the season page (`tools/lib/seasonpage.html`) and its `season.json` (standings, leaders, player and team tables with standard, modern and diagnostic columns, the realism rows) |
+| `tools/tests/decisions-scoring.test.js`, `season.test.js`, `stats.test.js` | the scoring rules on hand-built logs and the fielding lines; a season's days, records, lines, JSON copies, stop and to, standings and tiebreaker games; the rates on known lines, the league's constants, leaders |
+
+- Still planned for M2, in `js/core/`: `staff.js` (rotation by rest, bullpen rest, regulars' days off, injuries), `war.js`, `save.js` (save format, version, upgrade steps). In `js/ui/`: `storage.js` (IndexedDB).
 
 ## The engine (M1; step 1.1 built the rules and the loop)
 - **One engine for every game.** Simulated games, games you play, Quick Game, spring, All-Star and postseason games all run through the same code and the same physics.
@@ -195,8 +209,9 @@ How the code is organized and the rules every file follows. Decisions about what
 - **Size:** full box scores are kept only for your games and recent days. The save's size is measured at the end of every milestone.
 
 ## Testing
-- `node tools/test.js`: every Node test (104 tests, about 130 s). It must print `all tests passed` after every change. The Node loader (`tools/lib/load.js`) makes `Math.random` throw, so any stray call in `js/core/` fails while tests and tools run.
-- `node tools/gametest.js 1000 7`: 1,000 seeded games of all six types, each checked by `tools/lib/gamecheck.js`; prints `all checks passed` and a checksum that repeats from run to run (about 6 s with the full physics).
+- `node tools/test.js`: every Node test (143 tests at Session 38, about 2 minutes). It must print `all tests passed` after every change. The Node loader (`tools/lib/load.js`) makes `Math.random` throw, so any stray call in `js/core/` fails while tests and tools run.
+- `node tools/seasontest.js`: one full season of a new league with its checks (M2 step 2.2); prints `all checks passed`.
+- `node tools/gametest.js 1000 7`: 1,000 seeded games of all six types, each checked by `tools/lib/gamecheck.js` (with the decisions from Session 38); prints `all checks passed` and a checksum that repeats from run to run (about 6 s with the full physics).
 - `node tools/e2e/boot-check.js [outDir]`: browser check from `file://` at both sizes; screenshots go to `outDir` (default `tools/e2e/out/`, not committed). Needs Playwright (`require('playwright')`).
 - `node tools/contact.js 300`: pitch and contact distributions to read (step 1.2); it checks nothing.
 - `node tools/plate.js 400`: plate discipline by pitch group, zone and count against MLB 2024 (step 1.5 task 4); it checks nothing.

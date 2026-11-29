@@ -2,7 +2,7 @@
 
 A browser baseball game for friends to play on a phone or computer: bat and pitch against a CPU team, or run one of 30 teams through 162-game seasons, a postseason and an offseason. "Diamond Dash" is the working title. The repo is Baseball3, a fresh build that takes its plans (not its code) from the earlier Baseball1.
 
-**Status:** the headless game engine (M1) is built and calibrated: the rules and the game loop work in Node, with real pitches, swings, fielding and running, every rating (hitting, pitching, defense and running), and CPU choices built on them. M2 (the league) has begun: generated players with names, ages and potential, and an overall rating and Arsenal numbers for each. There is nothing to play on screen yet, and opening the page shows a title screen only. The roadmap is in `docs/plan.md`.
+**Status:** the headless game engine (M1) is built and calibrated: the rules and the game loop work in Node, with real pitches, swings, fielding and running, every rating (hitting, pitching, defense and running), and CPU choices built on them. M2 (the league) is under way: 30 teams of generated players with names, ages, potential and an overall rating, ballparks, a 162-game schedule, and a full season with standings, tiebreaker games, season stats (standard and modern), pitching decisions and leaders. There is nothing to play on screen yet, and opening the page shows a title screen only. The roadmap is in `docs/plan.md`.
 
 ## Open it
 Open `index.html` in a browser. There's no build step and nothing to install, and it works straight from disk (`file://`). Later it will be published on GitHub Pages.
@@ -12,6 +12,8 @@ Saves (from M2) stay in your browser under Baseball3's own names, separate from 
 ## Tests
 - `node tools/test.js`: every Node test (Node 18 or newer). Prints `all tests passed`.
 - `node tools/gametest.js 1000 7`: plays 1,000 seeded games and checks every rule on each. Prints `all checks passed`. Add `--show` to see the first game's box score and play-by-play.
+- `node tools/seasontest.js`: plays one full season of a new league and checks that it adds up (records, stats, the postseason teams), then prints how realistic its leaders and workloads are. About 40 s. Prints `all checks passed`.
+- `node tools/seasonpage.js --out=DIR`: writes a web page of a simmed season (standings, leaders, sortable player and team tables) into `DIR`; open it through a local web server (`python3 -m http.server`), since it loads its data file.
 - `node tools/contact.js 300`: prints pitch and contact numbers (whiffs, fouls, exit speed, launch angle, spray) by pitch type, speed, timing and matchup. It checks nothing.
 - `node tools/hits.js 300`: prints hit types, where hits land, steals, tag-ups and the league batting line. It checks nothing.
 - `node tools/worth.js 1000`: "10 points are worth": what +10 points of each rating does to runs and to its own stats (add `--styles` for the tendencies, `--pairs` for pairs of ratings). It checks nothing and takes a few minutes.
@@ -47,7 +49,9 @@ js/core/              game logic, no DOM (Node-testable)
   ball.js             balls in play: flight, fielders, throws, runners, steals, tag-ups, the play script
   manager.js          the CPU's choices: swing or take, the pitch, pitching changes
   game.js             game state, rules and decision points
-  box.js              box score and play-by-play
+  box.js              box score, play-by-play, pitching decisions and fielding lines
+  season.js           the season: days, records, standings, season stats, tiebreaker games
+  stats.js            rate and modern stats (OPS+, wOBA, wRC+, ERA+, FIP), park factors, leaders
 js/view/              canvas drawing (from M4)
 js/ui/                screens and startup
   boot.js             title screen
@@ -63,6 +67,8 @@ tools/genleague.js    prints a generated league's make-up
 tools/overall.js      measures what each rating is worth, checks the overall, prints a league's overalls
 tools/parks.js        measures each ballpark's runs and home runs against the standard park
 tools/leaguecheck.js  plays a new league's seasons: wins against expected, park runs, a season's time
+tools/seasontest.js   plays and checks a full season, prints its realism
+tools/seasonpage.js   writes a web page of a simmed season
 tools/realnames.js    builds js/core/realnames.js (real MLB names, as hashes) from the Chadwick Bureau register
 tools/lib/value.js    paired plate-appearance replays (the precise value measure)
 tools/lib/load.js     loads js/core/ into Node in index.html order
