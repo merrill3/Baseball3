@@ -106,6 +106,19 @@ const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
       if ((await status()) !== afterWeek) bad('import ' + name + ' changed the franchise');
     }
 
+    if (!size.full) {
+      // A save in the slot that this version refuses (a newer one): a plain message on load; a new franchise keeps it as the backup.
+      await page.evaluate((x) => B3.store.write(x), Object.assign({}, save, { saveVersion: 99 }));
+      await page.reload();
+      await page.waitForSelector('[data-act="start"]');
+      await page.waitForFunction(() => document.querySelector('.franchise-box .msg.bad'), null, { timeout: 10000 }).catch(() => {});
+      if (!/newer version.*untouched/.test(await msg())) bad('a newer save in the slot: message "' + (await msg()) + '"');
+      await page.click('[data-act="start"]');
+      await idle();
+      const kept = await page.evaluate(() => B3.store.hasBackup());
+      if (!kept || kept.day !== 7) bad('a new franchise did not keep the refused save as the backup');
+    }
+
     if (size.full) {
       // A whole season, then the save's size.
       const t0 = Date.now();

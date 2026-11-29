@@ -43,7 +43,7 @@
   }
 
   function place(L, S) {
-    if (!S.user) return '';
+    if (!S.user || !S.teams[S.user].games) return '';
     const st = B3.season.standings(L, S);
     for (const lg of st.leagues) for (const d of lg.divisions) {
       const i = d.teams.findIndex((r) => r.id === S.user);
@@ -95,7 +95,8 @@
         const L = B3.league.create(seed);
         const S = B3.season.create(L, { user: teamId });
         F = { league: L, season: S };
-        saveNow().then(() => { busy = false; say('New franchise started and saved.'); render(); }, fail);
+        // A save still in the slot (one that couldn't be loaded) is kept as the backup first.
+        B3.store.keepBackup().then(saveNow).then(() => { busy = false; say('New franchise started and saved.'); render(); }, fail);
       } catch (e) { fail(e); }
     }, 20);
   }
@@ -148,7 +149,8 @@
     const L = F.league, S = F.season;
     const t = L.byId(S.user);
     const r = S.teams[S.user];
-    statusEl.textContent = (t ? t.full : 'No team') + (r ? ': ' + r.W + '-' + r.L : '') + '. ' + place(L, S) + (place(L, S) ? '. ' : '') + dayText(S);
+    const where = place(L, S);
+    statusEl.textContent = (t ? t.full : 'No team') + (r ? ': ' + r.W + '-' + r.L : '') + '. ' + (where ? where + '. ' : '') + dayText(S);
   }
 
   function render() {
