@@ -1297,3 +1297,43 @@ Branch `ccr-e584ecaf-2v6xjp`, committed and pushed, **not merged to `main`** (th
 5. Still open from Sessions 37–38 (sections 67 and 69): their small decisions, wild pitches and Blocking, the new ideas (a)–(e), the season's size.
 
 **Prompt for the next session:** "Start Session 40 of Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (merge Session 39's branch `ccr-e584ecaf-2v6xjp` first if I haven't). Read CLAUDE.md, then `state.md` sections 70–71, the "Stopped at:" line, the M2 roadmap row and "Step 2.3" (with its notes for step 2.4's plan check) in docs/plan.md, and DESIGN.md sections 5, 7 and 8 and the "Saving" part of ARCHITECTURE.md. Step 2.3 is done. First re-measure the overall's tables and the park factors on the new ball (state.md section 71, item 3) if I said yes, then start step 2.4 (saving: version, upgrade step, Export/Import): the plan check against the code, then interview me on step 2.4's big decisions (one question at a time, then a summary), then plan and build it. Commit and push after each task. Baseball1 is reference only; never change it."
+
+## 72. Session 40 (Nov 29, 2026; branch `claude/baseball3-session-40-step-24-clus99`, started from `main`): the re-measure on the 0.980 ball, step 2.4, saving
+**Merge first:** `main` didn't hold Session 39's branch yet, so, as the prompt said, `ccr-e584ecaf-2v6xjp` was fast-forwarded into `main` (46c87ca) and pushed; this branch started there. **The owner's yes** (one question) to re-measuring the overall's tables and the park factors first; they ran in the background during the interview and the build.
+
+**The re-measure** (docs/plan.md "Step 2.4", task 0): WORTH, PACE, ARSENAL (60 arsenals), BASE and the park factors re-measured on the 0.980 ball and pasted; the check: hitters r 0.959, pitchers r 0.959 (Session 37 0.959 / 0.971). Velocity's worth at 20 shrank most (−2.13 → −1.76 runs a staff), Contact's top a little (+0.197 → +0.174 one hitter); the parks moved at most 0.7 points. The new tables change how a new league is balanced, so league 1 is a different league (runs 4.73, the team-wins spread 10.2, was 7.5). **A bug fixed:** the wild-flamethrower rule in `B3.league.create` ran only before the balance shift (Nashville kept a starter shifted to Command 40 with a reserve 15 points better behind him; a test caught it).
+
+**Plan check** (reported after the first question by mistake; it should have come before it): docs version 129, no "Based on"; sections 70–71 matched the code; no saving code yet (only `B3.SAVE`); the title page only; the league rebuilt from its seed (0.6 s; its teams 484 KB and schedule 225 KB as JSON); the season at day 30 1.6 MB. **Flagged:** a save of the seed alone would change under later generation changes, so the save holds the league itself.
+
+**The interview** (three questions and a summary, confirmed "yes, build it"; DESIGN.md section 5, docs/plan.md "Step 2.4"): saving shows up in a **small, plain, temporary box on the title page** until M3; **one backup copy** (before an import overwrites or an upgrade changes the save, with Restore backup); a **compressed Export file**.
+
+**Built** (every detail Claude's default; docs/plan.md "Step 2.4"):
+1. **`B3.save`** (`js/core/save.js`): the save `{ app, kind, saveVersion 1, gameVersion, savedAt, league: { seed, teams, schedule }, season }`; checks with plain refusals (not a save, Baseball1, newer, damaged); the upgrade steps in order; a stored version-1 save as a test fixture.
+2. **`B3.store`** (`js/ui/store.js`): IndexedDB slot and backup, gzip Export by the browser's own compression, Import of gzip or JSON.
+3. **The title page's box** (`js/ui/boot.js`): start, sim a day / a week / to the end (responsive, with Stop), autosave, Export, Import, Delete, Restore backup.
+4. **`tools/e2e/save-check.js`**: from `file://` at both sizes; a whole season in Chromium 12 s; **the save 3.59 MB as JSON, the Export file 557 KB**.
+
+**Tests:** 155 pass (new: `save.test.js` 4); `gametest.js 1000 7` checksum `66a684d6` (unchanged); `seasontest.js` all checks pass; `save-check.js` and the boot check pass.
+
+**Small decisions Claude made (all labeled Claude's default in the docs):**
+- **The save holds the league itself** (teams, players, schedule: about 0.7 MB), not only the seed, so later generation changes can't alter an old save (flagged in the plan check).
+- Version 1 is the first save version; the upgrade mechanism is tested with test-only steps and a stored version-1 save (`tools/tests/fixtures/save-v1.json.gz`, 190 KB) that must keep loading through future upgrade steps.
+- Refusals: four plain messages; a Baseball1 save is recognized by its league object (`userTeamId`, `version`); a missing upgrade step counts as damaged.
+- Autosave at the end of each sim, every 4 s during a long sim, and when the page is hidden.
+- The backup: Delete also moves the save to the backup; Restore swaps the two (so it can be undone); a new franchise keeps a save the game couldn't load as the backup first.
+- Stored as JSON text in IndexedDB; memory only (with a note) where IndexedDB is missing; plain JSON Export where the browser can't compress.
+- The box's look and words (a plain card under the title; the export file's name `diamond-dash-<team>-day-<n>.json.gz`; a new league from a random seed).
+- The ARSENAL fit on 60 arsenals (as Session 37) rather than the default 40 (its first 40-arsenal run swung the types more).
+- The league bug fix (the rule re-run after the shift, the team re-balanced).
+
+## 73. Hand-off for Session 41
+Branch `claude/baseball3-session-40-step-24-clus99`, committed and pushed, **not merged to `main`** (the owner's OK is needed). Docs version 132. Tests: 155 pass; `gametest.js 1000 7` checksum `66a684d6`; `seasontest.js` all checks pass; `save-check.js` and the boot check pass. **Step 2.4 is done, so M2's steps are done.**
+
+**Waiting on the owner:**
+1. The OK to merge this branch to `main`.
+2. A try of the box: open `index.html` (from disk, or on a phone once published), start a test franchise, sim, close and reopen the page, Export, Import the file, Delete, Restore backup. Keep or change Claude's small decisions (section 72).
+3. The gaps carried from section 71 item 4 (relievers' innings, days lost, qualified hitters, relievers' WAR without leverage), now with the team-wins spread at 10.2 [about 12]; one pre-fix run of league 1 had a best hitter at 14.4 WAR [nobody much past 11] (after the fix 7.3 / 9.2): worth a watch over more seasons.
+4. M2 spans many sessions, so CLAUDE.md's rule calls for **one independent review agent** at its end (Session 41, before M3), then **M3's design interview** (the look, five tabs, new franchise, Home with Sim).
+5. Still open from Sessions 37–39 (sections 67, 69, 71).
+
+**Prompt for the next session:** "Start Session 41 of Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (merge Session 40's branch `claude/baseball3-session-40-step-24-clus99` first if I haven't). Read CLAUDE.md, then `state.md` sections 72–73, the "Stopped at:" line, the M2 and M3 roadmap rows and "Step 2.4" in docs/plan.md, DESIGN.md sections 5 and 9, and ARCHITECTURE.md. M2's steps are done. First run M2's independent review agent (one agent over M2's code and docs: correctness bugs, broken rules, doc drift), fix what it finds that is small and report the rest; then start M3 with its plan check and the design interview (one question at a time, then a summary). Commit and push after each task. Baseball1 is reference only; never change it."

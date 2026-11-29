@@ -234,13 +234,13 @@ How the code is organized and the rules every file follows. Decisions about what
 - **Adding a version:** raise `B3.save.VERSION`, add `STEPS[old]` that changes only what changed, and keep `tools/tests/fixtures/save-v1.json.gz` (a stored version-1 save) loading and playing on in `save.test.js`; add a new fixture for each version.
 - **Export** downloads the save as a gzip file (`diamond-dash-<team>-day-<n>.json.gz`, the browser's `CompressionStream`; plain JSON where it's missing) and **Import** reads gzip or JSON back (asking before it overwrites; the old save becomes the backup). Both work from `file://`.
 - **Autosave** (the title page's temporary box, `js/ui/boot.js`): after every sim (at most every 4 s during a long one) and when the page is hidden. Delete keeps the deleted save as the backup; Restore backup swaps the backup and the slot; a new franchise keeps a save that couldn't be loaded as the backup first.
-- **Size:** full box scores are kept only for your games and the last 7 days (DESIGN.md section 5). (A full season's size: measured at task 5.) The save's size is measured at the end of every milestone.
+- **Size:** full box scores are kept only for your games and the last 7 days (DESIGN.md section 5). A whole season's save (Session 40): 3.59 MB as JSON (the league 0.7 MB, your team's 162 box scores about 1.0 MB, the last 7 days' 0.55 MB), the Export file 557 KB. The save's size is measured at the end of every milestone.
 
 ## Testing
 - `node tools/test.js`: every Node test (155 tests at Session 40, about 3 minutes). It must print `all tests passed` after every change. The Node loader (`tools/lib/load.js`) makes `Math.random` throw, so any stray call in `js/core/` fails while tests and tools run.
 - `node tools/seasontest.js`: one full season of a new league with its checks (M2 steps 2.2–2.3: records, lines, the postseason teams, the daily rosters, rest, injuries, the option clock, WAR); prints `all checks passed` (about 45 s).
 - `node tools/gametest.js 1000 7`: 1,000 seeded games of all six types, each checked by `tools/lib/gamecheck.js` (with the decisions from Session 38); prints `all checks passed` and a checksum that repeats from run to run (about 6 s with the full physics).
-- `node tools/e2e/save-check.js [--quick] [outDir]`: the saving check in the browser (step 2.4); `--quick` skips the whole season (about 30 s); without it a whole season more.
+- `node tools/e2e/save-check.js [--quick] [outDir]`: the saving check in the browser (step 2.4); `--quick` skips the whole season (about 30 s); without it a whole season more (12 s in Chromium).
 - `node tools/e2e/boot-check.js [outDir]`: browser check from `file://` at both sizes; screenshots go to `outDir` (default `tools/e2e/out/`, not committed). Needs Playwright (`require('playwright')`).
 - `node tools/contact.js 300`: pitch and contact distributions to read (step 1.2); it checks nothing.
 - `node tools/plate.js 400`: plate discipline by pitch group, zone and count against MLB 2024 (step 1.5 task 4); it checks nothing.
