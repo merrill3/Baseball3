@@ -29,11 +29,12 @@
   const B3 = root.B3 = root.B3 || {};
 
   const WOBA = { BB: 0.689, HBP: 0.720, '1B': 0.882, '2B': 1.254, '3B': 1.590, HR: 2.050, scale: 1.242 };
-  // Runs % against the standard park, tools/parks.js, Session 38 (seed 1, 1,500 games of plate appearances).
+  // Runs % against the standard park, tools/parks.js, Session 40 on the 0.980 ball (seed 1, 1,500 games of plate appearances;
+  // Session 38's on the 0.960 ball were within 0.7 points of these).
   const PARK_RUNS = {
-    NM: 10.6, SLC: 7.6, TOR: 6.7, WI: 2.4, LV: 2.4, PHI: 1.6, LAT: 1.1, NYC: 1.1, OH: -0.1, CHD: -0.4, PHX: -0.4, OKC: -0.6,
-    ORL: -0.9, LA4: -1.1, IND: -1.1, NSH: -1.1, DET: -1.4, MI: -1.4, VA: -1.4, MTL: -1.5, SD: -1.6, ATL: -1.7, SF: -1.8,
-    AUS: -1.8, BOS: -1.9, SEA: -2.0, NYB: -2.3, PA: -4.2, CHE: -4.9, DAK: -4.9
+    NM: 10.2, TOR: 7.4, SLC: 7.3, WI: 2.3, LV: 1.8, PHI: 1.1, NYC: 1, LAT: 0.8, OH: -0.1, PHX: -0.6, CHD: -0.7, ORL: -1,
+    OKC: -1, NSH: -1.2, IND: -1.3, LA4: -1.5, MI: -1.6, DET: -1.7, VA: -1.7, MTL: -1.8, SD: -1.9, NYB: -2.1, ATL: -2.1,
+    BOS: -2.1, SF: -2.2, AUS: -2.2, SEA: -2.5, PA: -4.1, DAK: -4.8, CHE: -5.1
   };
 
   const CATS = {
