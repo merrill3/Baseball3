@@ -74,6 +74,7 @@ Baseball1 (merrill3/Baseball1, also called "Diamond Dash") is the reference. Its
 - 30 teams in 2 leagues of 3 divisions, a 162-game season [33]. Teams are listed in section 6.
 - Each game: Play it, Quick play only its key moments, or Sim it. You can also sim a day, a week, a month, to a date, or to the end [34].
 - Standings, leaders, awards and an All-Star Game (M5) [35].
+- **The season's stats, standings and leaders** (owner's choices, Session 38, Nov 29, 2026; M2 step 2.2 builds them; the details are Claude's defaults in docs/plan.md, "Step 2.2"): standard plus modern stats (batting AVG / OBP / SLG / OPS, OPS+, wOBA, wRC+ and the counts; pitching W-L, SV, HLD, ERA, ERA+, WHIP, K%, BB%, K−BB%, FIP and quality starts, the owner's note 5; fielding putouts, assists and errors); a tie for a division title or the last wild-card spot is settled by a tiebreaker game ("Game 163") that counts in the regular-season stats; leaders for each league plus all 30 teams together, qualifying by MLB's rules (3.1 plate appearances or 1 inning a team game). Before M3's screens the owner looks at a simmed season on a private web page.
 - Injuries and rest, and a 5-man rotation. Basic injuries in M2; deeper injuries after the release [36].
 - Trades, free agency and a draft, in Improve Team (M7) [37].
 - Spring training: about 15 games with separate stats, small breakouts and slumps, then you set your 26-man Opening Day roster (M6) [38].
