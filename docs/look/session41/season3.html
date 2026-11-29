@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diamond Dash: the long season, three ways</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #c9cbcf; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1b1d21; }
+  .intro { max-width: 1240px; margin: 0 auto; padding: 18px 16px 0; }
+  .intro h1 { margin: 0 0 4px; font-size: 1.25rem; }
+  .intro p { margin: 0; font-size: .92rem; color: #33363c; }
+  .row { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; padding: 16px 16px 40px; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 360px; }
+  .label { font-weight: 800; font-size: 1rem; text-align: center; }
+  .label small { display: block; font-weight: 400; color: #3b3f46; font-size: .83rem; margin-top: 2px; }
+  .phone { width: 360px; height: 760px; border-radius: 34px; overflow: hidden; border: 6px solid #111; box-shadow: 0 10px 28px rgba(0,0,0,.28); display: flex; flex-direction: column; }
+  .body { flex: 1; overflow: hidden; position: relative; }
+  .num { font-variant-numeric: tabular-nums; }
+  button { font: inherit; cursor: pointer; }
+  .top { display: flex; align-items: center; gap: 10px; padding: 16px 16px 4px; font-size: 14px; }
+  .top .r { margin-left: auto; }
+  .tabs { display: flex; justify-content: space-around; padding: 8px 0 14px; font-size: 11px; }
+  .tabs span { position: relative; padding-top: 10px; }
+  .tabs .on { font-weight: 700; }
+  .tabs .on::before { content: ""; position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin-left: -4px; border-radius: 2px; background: #D9822B; }
+  .sims { display: flex; gap: 6px; margin: 10px 16px 0; }
+  .sims button { flex: 1; background: transparent; border: 1px solid; border-radius: 7px; padding: 6px 0; font-size: 12px; }
+  .sims button em { display: block; font-style: normal; font-size: 10px; opacity: .7; }
+  .alert { display: block; margin: 10px 16px 0; color: #D9822B; font-weight: 700; font-size: 13px; }
+  .news { margin: 8px 16px 0; font-size: 12.5px; }
+  .news div { padding: 5px 0; border-top: 1px solid; }
+
+  /* ===== A · The seismograph ===== */
+  .A { background: #101315; color: #e6ebe8; }
+  .A .top { color: #93a09a; } .A .top b { color: #e6ebe8; }
+  .A .big { padding: 0 16px; font-weight: 900; font-size: 44px; letter-spacing: -.02em; line-height: 1; }
+  .A .big span { color: #D9822B; }
+  .A .sub { padding: 3px 16px 0; font-size: 12.5px; color: #93a09a; }
+  .A svg { display: block; margin-top: 8px; }
+  .A .today { display: flex; align-items: center; margin: 4px 16px 0; gap: 10px; }
+  .A .today .m { font-weight: 800; font-size: 16px; } .A .today .m small { display: block; font-weight: 400; font-size: 12px; color: #93a09a; }
+  .A .go { margin-left: auto; background: #D9822B; color: #111; border: 0; border-radius: 8px; padding: 10px 14px; font-weight: 800; }
+  .A .sims button { color: #cfd6d3; border-color: #2c3336; }
+  .A .sims button:hover { border-color: #D9822B; }
+  .A .news { color: #b5beba; } .A .news div { border-color: #22282b; }
+  .A .tabs { border-top: 1px solid #22282b; color: #7d8984; } .A .tabs .on { color: #e6ebe8; }
+
+  /* ===== B · Over .500 ===== */
+  .B { background: #17120f; color: #f1e9e1; }
+  .B .top { color: #a8988a; } .B .top b { color: #f1e9e1; }
+  .B .head { display: flex; align-items: baseline; gap: 10px; padding: 0 16px; }
+  .B .head .n { font-weight: 900; font-size: 56px; line-height: 1; color: #3fb071; letter-spacing: -.03em; }
+  .B .head .t { font-size: 13px; color: #a8988a; line-height: 1.3; }
+  .B .head .t b { color: #f1e9e1; }
+  .B .today { margin: 6px 16px 0; padding: 10px 12px; border-radius: 10px; background: #231c17; display: flex; align-items: center; gap: 10px; }
+  .B .today .m { font-weight: 800; font-size: 15px; } .B .today .m small { display: block; font-weight: 400; font-size: 12px; color: #a8988a; }
+  .B .go { margin-left: auto; background: #3fb071; color: #0e1a13; border: 0; border-radius: 8px; padding: 9px 13px; font-weight: 800; }
+  .B .sims button { color: #e5d9cd; border-color: #3a2f27; }
+  .B .sims button:hover { border-color: #3fb071; }
+  .B .alert { color: #e8955a; }
+  .B .news { color: #cdbfb2; } .B .news div { border-color: #2b231d; }
+  .B .tabs { border-top: 1px solid #2b231d; color: #8d7e71; } .B .tabs .on { color: #f1e9e1; }
+  .B .tabs .on::before { background: #3fb071; }
+
+  /* ===== C · Homestands and road trips ===== */
+  .C { background: #0f1218; color: #e8ebf2; }
+  .C .top { color: #8e97a8; } .C .top b { color: #e8ebf2; }
+  .C .trip { margin: 6px 16px 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8e97a8; font-weight: 700; display: flex; justify-content: space-between; }
+  .C .now { margin: 6px 16px 0; padding: 12px; border-radius: 12px; background: #1F6F43; color: #fff; }
+  .C .now .s { font-size: 12px; opacity: .85; }
+  .C .now .m { font-size: 22px; font-weight: 900; margin: 2px 0 8px; }
+  .C .now .games { display: flex; gap: 6px; margin-bottom: 10px; }
+  .C .now .games i { flex: 1; height: 26px; border-radius: 5px; font-style: normal; font-size: 11px; display: grid; place-items: center; font-weight: 700; }
+  .C .now .games .w { background: rgba(255,255,255,.95); color: #1F6F43; }
+  .C .now .games .t { border: 2px solid #D9822B; background: rgba(217,130,43,.25); }
+  .C .now .games .f { border: 1px dashed rgba(255,255,255,.5); }
+  .C .go { width: 100%; background: #D9822B; color: #111; border: 0; border-radius: 8px; padding: 10px; font-weight: 800; }
+  .C .strip { display: flex; flex-wrap: wrap; gap: 4px 3px; margin: 12px 16px 0; }
+  .C .ser { display: flex; flex-direction: column; gap: 2px; }
+  .C .ser .code { font-size: 8.5px; color: #8e97a8; text-align: center; letter-spacing: .02em; }
+  .C .ser .cells { display: flex; gap: 1px; padding: 2px; border-radius: 3px; }
+  .C .ser.home .cells { background: #1c2a24; }
+  .C .ser.away .cells { box-shadow: inset 0 0 0 1px #2b3342; }
+  .C .ser.cur .cells { box-shadow: 0 0 0 2px #D9822B; }
+  .C .ser.lit .cells { box-shadow: inset 0 0 0 1px #D9822B; background: rgba(217,130,43,.15); }
+  .C .cells i { width: 6px; height: 12px; border-radius: 1px; }
+  .C .cells .w { background: #3fb071; } .C .cells .l { background: #4a5263; } .C .cells .f { background: #252b37; } .C .cells .t { background: #D9822B; }
+  .C .legend { margin: 6px 16px 0; font-size: 10.5px; color: #8e97a8; }
+  .C .sims button { color: #d5dbe6; border-color: #2b3342; }
+  .C .sims button:hover { border-color: #D9822B; }
+  .C .news { color: #b9c1cf; } .C .news div { border-color: #20262f; }
+  .C .tabs { border-top: 1px solid #20262f; color: #7a8394; } .C .tabs .on { color: #e8ebf2; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>The long season, three ways</h1>
+  <p>Each one grows from idea 3: Home shows your whole season and where today sits in it, and every sim button shows how far it moves you (in the HTML file, point at a sim button to see it). Same content as before; phone size; system fonts only.</p>
+</div>
+<div class="row">
+
+  <div class="col">
+    <div class="label">A · The seismograph<small>Every game is a bar from a center line: up for a win, down for a loss, its height the run margin, gaps for off days. A strip of the whole season sits on top, with today's stretch shown large below it. Future games are ticks with the opponent's code.</small></div>
+    <div class="phone A"><div class="body">
+      <div class="top"><span>☰</span><b>New York Bodegas</b><span class="r num">54-41 · 1st</span></div>
+      <div class="big num">Game <span>96</span></div>
+      <div class="sub">Thursday, July 1 · +68 run differential · won 5 of the last 7</div>
+      <svg id="seis" width="360" height="236"></svg>
+      <div class="today"><div class="m">Swans at Bodegas<small>7:05 PM · game 1 of 3</small></div><button class="go">Sim today</button></div>
+      <div class="sims" data-v="A"><button data-n="7">A week<em>→ game 102</em></button><button data-n="26">A month<em>→ game 122</em></button><button data-n="0">To a date<em>pick a day</em></button><button data-n="67">The end<em>→ game 162</em></button></div>
+      <a class="alert">3 alerts for your team · Manage Team ›</a>
+      <div class="news"><div>Toronto's ace Tristan Rawlings to the 60-day IL</div><div>Malik Jordan (SEA) hits in his 20th straight game</div></div>
+    </div><div class="tabs"><span class="on">Home</span><span>Manage</span><span>Improve</span><span>Finances</span><span>Library</span></div></div>
+  </div>
+
+  <div class="col">
+    <div class="label">B · Over .500<small>One big chart: games over .500 from Opening Day to game 162, a step up for each win and down for each loss. Your rivals' lines run behind yours, so the chart is also the division's standings. The future is an empty runway that the sims draw into.</small></div>
+    <div class="phone B"><div class="body">
+      <div class="top"><span>☰</span><b>New York Bodegas</b><span class="r num">54-41</span></div>
+      <div class="head"><span class="n num">+13</span><span class="t"><b>1st in the UL East</b>, 3 games up<br>Game 96 · Thursday, July 1</span></div>
+      <svg id="race" width="360" height="270"></svg>
+      <div class="today"><div class="m">Swans at Bodegas<small>7:05 PM · The Corner Lot</small></div><button class="go">Sim today</button></div>
+      <div class="sims" data-v="B"><button data-n="7">A week<em>→ game 102</em></button><button data-n="26">A month<em>→ game 122</em></button><button data-n="0">To a date<em>pick a day</em></button><button data-n="67">The end<em>→ game 162</em></button></div>
+      <a class="alert">3 alerts for your team · Manage Team ›</a>
+      <div class="news"><div>Toronto's ace Tristan Rawlings to the 60-day IL</div></div>
+    </div><div class="tabs"><span class="on">Home</span><span>Manage</span><span>Improve</span><span>Finances</span><span>Library</span></div></div>
+  </div>
+
+  <div class="col">
+    <div class="label">C · Homestands and road trips<small>The season as it's really scheduled: 52 series of 2 to 4 games, home stands filled and road trips outlined. Today's series opens up big at the top. Each sim lights the series it would cover.</small></div>
+    <div class="phone C"><div class="body">
+      <div class="top"><span>☰</span><b>New York Bodegas</b><span class="r num">54-41 · 1st</span></div>
+      <div class="trip"><span>Homestand · day 2 of 9</span><span>Thu, July 1</span></div>
+      <div class="now">
+        <div class="s">Series 32 · vs Orlando Swans · The Corner Lot</div>
+        <div class="m">Swans at Bodegas</div>
+        <div class="games"><i class="t">Today 7:05</i><i class="f">Fri</i><i class="f">Sat</i></div>
+        <button class="go">Sim today</button>
+      </div>
+      <div class="strip" id="strip"></div>
+      <div class="legend">Filled: at home · outlined: on the road · green: win · gray: loss</div>
+      <div class="sims" data-v="C"><button data-n="7">A week<em>→ game 102</em></button><button data-n="26">A month<em>→ game 122</em></button><button data-n="0">To a date<em>pick a day</em></button><button data-n="67">The end<em>→ game 162</em></button></div>
+      <a class="alert">3 alerts for your team · Manage Team ›</a>
+      <div class="news"><div>Toronto's ace Tristan Rawlings to the 60-day IL</div></div>
+    </div><div class="tabs"><span class="on">Home</span><span>Manage</span><span>Improve</span><span>Finances</span><span>Library</span></div></div>
+  </div>
+
+</div>
+<script>
+(function () {
+  var s = 11; function r() { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }
+  // 95 played games: 54 wins, 41 losses; margins 1-8.
+  var g = [], w = 54, l = 41;
+  for (var i = 0; i < 95; i++) { var win = r() < w / (w + l); if (win) w--; else l--; g.push({ win: win, m: 1 + Math.floor(Math.pow(r(), 2) * 8) }); }
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(svg, t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
+  var OPP = ['ORL','ORL','ORL','BOS','BOS','BOS','DET','DET','DET','DET','PHI','PHI','PHI','ATL','ATL','ATL','NSH','NSH','NSH','TOR','TOR','TOR','SEA','SEA','SEA','CHE','CHE','CHE'];
+
+  // A: overview strip of all 162 + a zoom on games 70-110.
+  var A = document.getElementById('seis');
+  el(A, 'line', { x1: 16, x2: 344, y1: 22, y2: 22, stroke: '#2a3034' });
+  for (var k = 0; k < 162; k++) {
+    var x = 16 + k * (328 / 162);
+    if (k < 95) { var h = 3 + g[k].m * 2; el(A, 'rect', { x: x, width: 1.4, y: g[k].win ? 22 - h : 22, height: h, fill: g[k].win ? '#2f9a5f' : '#596169' }); }
+    else el(A, 'rect', { x: x, width: 1.2, y: 21, height: 2, fill: k === 95 ? '#D9822B' : '#30373b', 'class': 'fut', 'data-k': k });
+  }
+  el(A, 'rect', { x: 16 + 70 * 328 / 162, y: 2, width: 40 * 328 / 162, height: 40, fill: 'none', stroke: '#D9822B', 'stroke-width': 1, rx: 2 });
+  var cy = 132; el(A, 'line', { x1: 16, x2: 344, y1: cy, y2: cy, stroke: '#2f373b' });
+  for (var j = 70; j < 110; j++) {
+    var X = 16 + (j - 70) * 8.2;
+    if (j < 95) { var H = 8 + g[j].m * 10; el(A, 'rect', { x: X, width: 5.5, y: g[j].win ? cy - H : cy, height: H, rx: 1.5, fill: g[j].win ? '#2f9a5f' : '#596169' }); }
+    else if (j === 95) { el(A, 'rect', { x: X - 1, width: 7.5, y: cy - 30, height: 60, rx: 2, fill: 'none', stroke: '#D9822B', 'stroke-width': 2 }); el(A, 'text', { x: X + 2.7, y: cy + 46, fill: '#D9822B', 'font-size': 9, 'text-anchor': 'middle', 'font-weight': 700 }).textContent = 'ORL'; }
+    else { el(A, 'rect', { x: X + 1.5, width: 2.5, y: cy - 6, height: 12, rx: 1, fill: '#3a4247', 'class': 'fut', 'data-k': j }); if (j % 3 === 0 && j > 97) el(A, 'text', { x: X + 2.7, y: cy + 46, fill: '#6c7772', 'font-size': 8, 'text-anchor': 'middle' }).textContent = OPP[(j - 96) % OPP.length]; }
+  }
+  el(A, 'text', { x: 344, y: 64, fill: '#6c7772', 'font-size': 10, 'text-anchor': 'end' }).textContent = 'wins ↑';
+  el(A, 'text', { x: 16, y: 210, fill: '#6c7772', 'font-size': 10 }).textContent = 'losses ↓';
+  el(A, 'text', { x: 344, y: 210, fill: '#6c7772', 'font-size': 10, 'text-anchor': 'end' }).textContent = 'games 70–109';
+
+  // B: games over .500 for five teams.
+  var B = document.getElementById('race');
+  var X0 = 22, X1 = 322, Y0 = 135, sc = 4.2, xs = function (k) { return X0 + k * (X1 - X0) / 162; };
+  el(B, 'line', { x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: '#3a2f27', 'stroke-dasharray': '2 3' });
+  el(B, 'text', { x: X1 + 4, y: Y0 + 3, fill: '#7d6e61', 'font-size': 9 }).textContent = '.500';
+  [[-20, 'Jawns', 7], [-20, 'Pickers', 2], [-20, 'Swans', -5], [-20, 'Peaches', -15]].forEach(function (t, ti) {
+    var v = 0, pts = [[xs(0), Y0]];
+    for (var k = 1; k <= 95; k++) { var need = t[2] - v, left = 95 - k + 1; var p = 0.5 + need / (2 * left) + (r() - 0.5) * 0.35; v += r() < p ? 1 : -1; pts.push([xs(k), Y0 - v * sc]); }
+    el(B, 'polyline', { points: pts.map(function (q) { return q.join(','); }).join(' '), fill: 'none', stroke: '#5e5047', 'stroke-width': 1.3 });
+    el(B, 'text', { x: xs(95) + 5, y: Y0 - t[2] * sc + 3 + (ti === 0 ? -2 : ti === 1 ? 2 : 0), fill: '#9c8b7d', 'font-size': 9.5 }).textContent = t[1] + ' ' + (t[2] > 0 ? '+' : '') + t[2];
+  });
+  var v2 = 0, me = [[xs(0), Y0]];
+  for (var k2 = 0; k2 < 95; k2++) { v2 += g[k2].win ? 1 : -1; me.push([xs(k2 + 1), Y0 - v2 * sc]); }
+  el(B, 'polyline', { points: me.map(function (q) { return q.join(','); }).join(' '), fill: 'none', stroke: '#3fb071', 'stroke-width': 2.6, 'stroke-linejoin': 'round' });
+  el(B, 'circle', { cx: xs(95), cy: Y0 - v2 * sc, r: 5, fill: '#D9822B', stroke: '#17120f', 'stroke-width': 2 });
+  el(B, 'text', { x: xs(95) + 8, y: Y0 - v2 * sc - 6, fill: '#f1e9e1', 'font-size': 11, 'font-weight': 800 }).textContent = 'Bodegas +' + v2;
+  el(B, 'rect', { x: xs(95), y: 14, width: xs(162) - xs(95), height: 240, fill: 'rgba(255,255,255,.025)' });
+  var run = el(B, 'rect', { x: xs(95), y: 14, width: 0, height: 240, fill: 'rgba(63,176,113,.16)', id: 'runway' });
+  el(B, 'line', { x1: xs(162), x2: xs(162), y1: 14, y2: 254, stroke: '#3a2f27' });
+  el(B, 'text', { x: xs(162), y: 266, fill: '#7d6e61', 'font-size': 9, 'text-anchor': 'end' }).textContent = 'game 162';
+  el(B, 'text', { x: X0, y: 266, fill: '#7d6e61', 'font-size': 9 }).textContent = 'Opening Day';
+
+  // C: 52 series (the first 31 played), today's in series 32.
+  var C = document.getElementById('strip'), lens = [], tot = 0, si = 0;
+  while (tot < 162) { var L = [3, 3, 3, 4, 2, 3][Math.floor(r() * 6)]; if (tot + L > 162) L = 162 - tot; lens.push(L); tot += L; }
+  var gi = 0, home = true, run2 = 0;
+  lens.forEach(function (L, n) {
+    if (run2 <= 0) { home = !home; run2 = 2 + Math.floor(r() * 2); } run2--;
+    var d = document.createElement('div'); d.className = 'ser ' + (home ? 'home' : 'away'); d.dataset.first = gi;
+    var c = document.createElement('div'); c.className = 'code'; c.textContent = OPP[(n * 3) % OPP.length]; d.appendChild(c);
+    var cs = document.createElement('div'); cs.className = 'cells';
+    var cur = false;
+    for (var q = 0; q < L; q++, gi++) { var i2 = document.createElement('i'); i2.className = gi < 95 ? (g[gi].win ? 'w' : 'l') : gi === 95 ? 't' : 'f'; if (gi === 95) cur = true; cs.appendChild(i2); }
+    if (cur) { d.classList.add('cur'); c.textContent = 'ORL'; }
+    d.appendChild(cs); C.appendChild(d);
+  });
+
+  document.querySelectorAll('.sims button').forEach(function (b) {
+    var v = b.parentNode.dataset.v, n = +b.dataset.n;
+    b.addEventListener('mouseenter', function () {
+      if (v === 'A') document.querySelectorAll('#seis .fut').forEach(function (e) { if (+e.getAttribute('data-k') <= 95 + n) e.setAttribute('fill', '#D9822B'); });
+      if (v === 'B') document.getElementById('runway').setAttribute('width', n * (X1 - X0) / 162);
+      if (v === 'C') document.querySelectorAll('#strip .ser').forEach(function (e) { var f = +e.dataset.first; if (f > 95 - 3 && f <= 95 + n && !e.classList.contains('cur')) e.classList.add('lit'); });
+    });
+    b.addEventListener('mouseleave', function () {
+      document.querySelectorAll('#seis .fut').forEach(function (e) { e.setAttribute('fill', '#3a4247'); });
+      document.getElementById('runway').setAttribute('width', 0);
+      document.querySelectorAll('#strip .lit').forEach(function (e) { e.classList.remove('lit'); });
+    });
+  });
+})();
+</script>
+</body>
+</html>

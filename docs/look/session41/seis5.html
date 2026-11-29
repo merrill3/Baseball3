@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diamond Dash: five homes with the seismograph</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #c9cbcf; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1b1d21; }
+  .intro { max-width: 1960px; margin: 0 auto; padding: 18px 16px 0; }
+  .intro h1 { margin: 0 0 4px; font-size: 1.25rem; }
+  .intro p { margin: 0; font-size: .92rem; color: #33363c; max-width: 80rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 26px; justify-content: center; padding: 16px 16px 40px; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 360px; }
+  .label { font-weight: 800; font-size: 1rem; text-align: center; }
+  .label small { display: block; font-weight: 400; color: #3b3f46; font-size: .83rem; margin-top: 2px; }
+  .phone { width: 360px; height: 760px; border-radius: 34px; overflow: hidden; border: 6px solid #111; box-shadow: 0 10px 28px rgba(0,0,0,.28); display: flex; flex-direction: column; position: relative; }
+  .body { flex: 1; overflow: hidden; position: relative; }
+  .num { font-variant-numeric: tabular-nums; }
+  button { font: inherit; cursor: pointer; }
+  svg { display: block; }
+  .tabs { display: flex; justify-content: space-around; padding: 9px 0 14px; font-size: 11px; position: relative; }
+  .tabs .on { font-weight: 800; }
+  .sims { display: flex; gap: 5px; flex-wrap: wrap; }
+  .sims button { border-radius: 6px; padding: 6px 9px; font-size: 12px; background: transparent; border: 1px solid currentColor; color: inherit; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  td { padding: 3px 0; text-align: right; } td:first-child { text-align: left; }
+
+  /* ===== 2 · Ribbon board ===== */
+  .RB { background: #1b1f26; color: #e6e9ef; }
+  .RB .top { display: flex; align-items: center; gap: 10px; padding: 16px 16px 10px; font-size: 14px; }
+  .RB .top .r { margin-left: auto; font-weight: 800; }
+  .RB .lvl { margin: 0 16px; font-size: 10px; letter-spacing: .2em; color: #7f8899; font-weight: 700; border-top: 1px solid #2b313b; padding-top: 6px; display: flex; justify-content: space-between; }
+  .RB .lvl b { color: #D9822B; }
+  .RB .field { padding: 6px 16px 12px; }
+  .RB .field .m { font-size: 26px; font-weight: 900; line-height: 1.05; }
+  .RB .field .m small { display: block; font-size: 12px; font-weight: 500; color: #9aa3b2; margin-top: 3px; }
+  .RB .go { margin: 10px 0 8px; display: block; width: 100%; padding: 11px; border: 0; border-radius: 4px; background: #D9822B; color: #14161a; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+  .RB .sims button { color: #c9cfda; border-color: #39414e; }
+  .RB .ribbon { margin: 4px 0 12px; background: #07080a; border-top: 2px solid #3a414c; border-bottom: 2px solid #3a414c; }
+  .RB .club { padding: 4px 16px 10px; font-size: 12.5px; color: #c4cad6; }
+  .RB .club a { display: block; color: #D9822B; font-weight: 800; margin-bottom: 6px; font-size: 13px; }
+  .RB .club div { padding: 4px 0; }
+  .RB .deck { padding: 2px 16px; font-size: 12.5px; }
+  .RB .deck td { border-top: 1px solid #2b313b; color: #c4cad6; } .RB .deck .me td { color: #fff; font-weight: 800; }
+  .RB .tabs { border-top: 2px solid #3a414c; color: #7f8899; background: #15181e; } .RB .tabs .on { color: #D9822B; }
+
+  /* ===== 3 · The skyline ===== */
+  .SK { background: #0d0f16; color: #eef0f6; }
+  .SK .sky { position: relative; height: 300px; background: linear-gradient(180deg, #24376e 0%, #6b4a7a 46%, #d9822b 86%, #f0b36a 100%); }
+  .SK .top { position: relative; display: flex; align-items: center; gap: 10px; padding: 16px 16px 0; font-size: 14px; color: #fff; }
+  .SK .top .r { margin-left: auto; font-weight: 700; }
+  .SK .hero { position: relative; padding: 14px 16px 0; color: #fff; }
+  .SK .hero .t { font-size: 13px; opacity: .9; }
+  .SK .hero .m { font-size: 30px; font-weight: 900; line-height: 1.02; letter-spacing: -.01em; text-shadow: 0 2px 12px rgba(20,10,40,.35); }
+  .SK svg.line { position: absolute; left: 0; bottom: 0; }
+  .SK .below { padding: 12px 16px 0; }
+  .SK .go { border: 0; border-radius: 999px; padding: 10px 20px; background: #f0b36a; color: #1a1220; font-weight: 900; margin-right: 6px; }
+  .SK .sims { margin-top: 10px; color: #c8cee0; } .SK .sims button { border-color: #39405a; border-radius: 999px; }
+  .SK a { display: block; margin-top: 12px; color: #f0b36a; font-weight: 800; font-size: 13px; }
+  .SK .news { margin-top: 6px; font-size: 12.5px; color: #b8bfd2; line-height: 1.5; }
+  .SK table { margin-top: 8px; font-size: 12.5px; } .SK td { border-top: 1px solid #232838; color: #b8bfd2; } .SK .me td { color: #fff; font-weight: 800; }
+  .SK .tabs { border-top: 1px solid #232838; color: #7d849a; } .SK .tabs .on { color: #f0b36a; }
+
+  /* ===== 4 · The seam ===== */
+  .SE { background: #D9822B; color: #1d1206; }
+  .SE .upper { background: #1F6F43; color: #fff; padding: 16px 16px 0; position: relative; }
+  .SE .top { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .SE .top .r { margin-left: auto; }
+  .SE .rec { font-size: 88px; font-weight: 900; letter-spacing: -.05em; line-height: .85; margin-top: 12px; }
+  .SE .rec small { font-size: 14px; letter-spacing: 0; font-weight: 600; display: block; margin-top: 8px; }
+  .SE .today { margin-top: 12px; font-size: 18px; font-weight: 800; }
+  .SE .today small { display: block; font-size: 12px; font-weight: 500; opacity: .85; }
+  .SE .go { margin: 10px 0 16px; border: 0; padding: 10px 18px; border-radius: 2px; background: #fff; color: #1F6F43; font-weight: 900; }
+  .SE .upper .sims { display: inline-flex; vertical-align: middle; margin-left: 6px; }
+  .SE .upper .sims button { padding: 5px 7px; font-size: 11.5px; border-color: rgba(255,255,255,.6); }
+  .SE svg.seam { display: block; margin-top: -1px; }
+  .SE .lower { padding: 6px 16px 0; }
+  .SE a { display: block; font-weight: 900; font-size: 14px; color: #1d1206; text-decoration: underline 2px; text-underline-offset: 3px; }
+  .SE .news { margin-top: 8px; font-size: 12.5px; line-height: 1.45; }
+  .SE table { margin-top: 8px; font-size: 13px; } .SE td { border-top: 1px solid rgba(29,18,6,.25); } .SE .me td { font-weight: 900; }
+  .SE .tabs { background: #1d1206; color: #c9a67f; } .SE .tabs .on { color: #fff; }
+
+  /* ===== 5 · The pennant ===== */
+  .PN { background: #13261c; color: #ecf3ee; }
+  .PN .top { display: flex; align-items: center; gap: 10px; padding: 16px 16px 4px; font-size: 14px; }
+  .PN .top .r { margin-left: auto; }
+  .PN .flag { position: relative; margin: 8px 0 0; height: 150px; }
+  .PN .flag .felt { position: absolute; left: 0; top: 0; width: 340px; height: 150px; clip-path: polygon(0 0, 100% 50%, 0 100%); background:
+      repeating-linear-gradient(37deg, rgba(0,0,0,.05) 0 1px, transparent 1px 3px), #D9822B; }
+  .PN .flag .pole { position: absolute; left: 0; top: -10px; width: 12px; height: 172px; background: #e9e2d6; border-radius: 3px; box-shadow: 2px 0 4px rgba(0,0,0,.3); }
+  .PN .flag .word { position: absolute; left: 26px; top: 46px; font-size: 38px; font-weight: 900; letter-spacing: .02em; color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.15); transform: rotate(-2deg); }
+  .PN .flag svg { position: absolute; left: 18px; top: 96px; }
+  .PN .race { padding: 10px 16px 0; font-size: 12px; color: #9fb7a8; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+  .PN .card { margin: 8px 16px 0; padding: 12px; border-radius: 10px; background: #1b3427; }
+  .PN .card .m { font-size: 18px; font-weight: 800; } .PN .card .m small { display: block; font-size: 12px; font-weight: 400; color: #9fb7a8; }
+  .PN .go { margin: 10px 0 8px; width: 100%; padding: 10px; border: 0; border-radius: 6px; background: #ecf3ee; color: #13261c; font-weight: 900; }
+  .PN .sims { color: #cfe0d5; } .PN .sims button { border-color: #35594a; }
+  .PN a { display: block; margin: 10px 16px 0; color: #f0a75d; font-weight: 800; font-size: 13px; }
+  .PN .news { margin: 6px 16px 0; font-size: 12.5px; color: #b9cdc0; line-height: 1.5; }
+  .PN table { margin: 6px 16px 0; width: calc(100% - 32px); font-size: 12.5px; } .PN td { border-top: 1px solid #24402f; color: #b9cdc0; } .PN .me td { color: #fff; font-weight: 800; }
+  .PN .tabs { border-top: 1px solid #24402f; color: #7f9a8a; } .PN .tabs .on { color: #f0a75d; }
+
+  /* ===== 6 · The jersey ===== */
+  .JE { background: repeating-linear-gradient(90deg, transparent 0 21px, rgba(31,111,67,.16) 21px 22px), #fbfcfb; color: #0f2a1b; }
+  .JE .top { display: flex; align-items: center; gap: 10px; padding: 16px 16px 6px 40px; font-size: 14px; font-weight: 600; }
+  .JE .top .r { margin-left: auto; }
+  .JE svg.piping { position: absolute; left: 0; top: 0; }
+  .JE .in { padding: 0 16px 0 44px; }
+  .JE .script { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 46px; color: #1F6F43; transform: rotate(-6deg); margin: 8px 0 0 -4px; text-shadow: 2px 2px 0 #D9822B; }
+  .JE .rec { font-size: 70px; font-weight: 900; line-height: .9; color: #1F6F43; letter-spacing: -.02em; -webkit-text-stroke: 2px #0f2a1b; text-shadow: 4px 4px 0 #D9822B; margin-top: 4px; }
+  .JE .tod { margin-top: 12px; font-size: 16px; font-weight: 800; } .JE .tod small { display: block; font-size: 12px; font-weight: 500; color: #4b6355; }
+  .JE .go { margin: 10px 0 8px; padding: 10px 18px; border: 2px solid #0f2a1b; border-radius: 4px; background: #1F6F43; color: #fff; font-weight: 900; box-shadow: 3px 3px 0 #D9822B; }
+  .JE .sims { color: #0f2a1b; } .JE .sims button { background: #fff; }
+  .JE a { display: block; margin-top: 10px; color: #b4561a; font-weight: 800; font-size: 13px; }
+  .JE .news { margin-top: 6px; font-size: 12.5px; line-height: 1.45; background: rgba(251,252,251,.85); }
+  .JE table { margin-top: 6px; font-size: 12.5px; background: rgba(251,252,251,.85); } .JE td { border-top: 1px solid #cfe0d5; } .JE .me td { font-weight: 900; color: #1F6F43; }
+  .JE .tabs { border-top: 2px solid #0f2a1b; background: #fbfcfb; color: #4b6355; } .JE .tabs .on { color: #1F6F43; text-decoration: underline 3px #D9822B; text-underline-offset: 4px; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Five homes with the seismograph inside</h1>
+  <p>The seismograph is the same everywhere: one bar per game, up for a win and down for a loss, as tall as the run margin, with future games as small ticks. Here it is one part of each design, not the center. Two ideas come from the stadium, two from your team's colors and uniform, and one from the pennant race. The numbering follows my brainstorm; idea 1 (the seismograph as a banner over ordinary cards) was dropped. Same content as before; phone size; system fonts only.</p>
+</div>
+<div class="row">
+
+  <div class="col">
+    <div class="label">2 · Ribbon board<small>Home is a stadium, level by level: Field Level is today's game, the Club holds alerts and news, the Upper Deck has the standings. The seismograph runs between them as the LED ribbon board on the deck's front, in lit dots.</small></div>
+    <div class="phone RB"><div class="body">
+      <div class="top"><span>☰</span><span>New York Bodegas</span><span class="r num">54-41</span></div>
+      <div class="lvl"><span>FIELD LEVEL</span><b>GAME 96 · THU JUL 1</b></div>
+      <div class="field"><div class="m">Swans at Bodegas<small>7:05 PM · The Corner Lot · game 1 of 3</small></div>
+        <button class="go">Sim today</button>
+        <div class="sims"><button>A week</button><button>A month</button><button>To a date</button><button>To the end</button></div></div>
+      <div class="ribbon"><svg id="rb" width="348" height="54"></svg></div>
+      <div class="lvl"><span>CLUB LEVEL</span><span></span></div>
+      <div class="club"><a>3 alerts for your team · Manage Team ›</a><div>Toronto's ace Tristan Rawlings to the 60-day IL</div><div>Malik Jordan (SEA) hits in his 20th straight game</div></div>
+      <div class="lvl"><span>UPPER DECK · UL EAST</span><span></span></div>
+      <div class="deck"><table>
+        <tr class="me"><td>Bodegas</td><td>54-41</td><td>–</td></tr><tr><td>Jawns</td><td>51-44</td><td>3.0</td></tr><tr><td>Pickers</td><td>48-46</td><td>5.5</td></tr><tr><td>Swans</td><td>45-50</td><td>9.0</td></tr></table></div>
+    </div><div class="tabs"><span class="on">Home</span><span>Manage</span><span>Improve</span><span>Finances</span><span>Library</span></div></div>
+  </div>
+
+  <div class="col">
+    <div class="label">3 · The skyline<small>The top of Home is your ballpark at dusk. The seismograph's wins stand up as the upper deck's skyline, with the light towers at the ends; losses hang below like the deck's shadow. A good season builds a taller ballpark.</small></div>
+    <div class="phone SK"><div class="body">
+      <div class="sky">
+        <div class="top"><span>☰</span><span>New York Bodegas</span><span class="r num">54-41 · 1st</span></div>
+        <div class="hero"><div class="t">Tonight, 7:05 · game 96 · Thursday, July 1</div><div class="m">Swans at<br>Bodegas</div></div>
+        <svg class="line" id="sk" width="348" height="150"></svg>
+      </div>
+      <div class="below">
+        <button class="go">Sim tonight</button>
+        <div class="sims"><button>A week</button><button>A month</button><button>To a date</button><button>To the end</button></div>
+        <a>3 alerts for your team · Manage Team ›</a>
+        <div class="news">Toronto's ace Tristan Rawlings to the 60-day IL · Malik Jordan (SEA) hits in his 20th straight</div>
+        <table><tr class="me"><td>Bodegas</td><td>54-41</td><td>–</td></tr><tr><td>Jawns</td><td>51-44</td><td>3.0</td></tr><tr><td>Pickers</td><td>48-46</td><td>5.5</td></tr></table>
+      </div>
+    </div><div class="tabs"><span class="on">Home</span><span>Manage</span><span>Improve</span><span>Finances</span><span>Library</span></div></div>
+  </div>
+
+  <div class="col">
+    <div class="label">4 · The seam<small>The page is your two team colors, poster-size, and the seismograph is the edge where they meet. Your record is huge in the top color; the league and the standings sit in the bottom one. Change teams and the whole page changes with you.</small></div>
+    <div class="phone SE"><div class="body">
+      <div class="upper">
+        <div class="top"><span>☰</span><span>New York Bodegas</span><span class="r">1st · UL East</span></div>
+        <div class="rec num">54-41<small>Game 96 · Thursday, July 1</small></div>
+        <div class="today">Swans at Bodegas, 7:05<small>The Corner Lot · game 1 of 3</small></div>
+        <button class="go">Sim today</button><span class="sims"><button>Week</button><button>Month</button><button>Date</button><button>End</button></span>
+      </div>
+      <svg class="seam" id="se" width="348" height="70"></svg>
+      <div class="lower">
+        <a>3 alerts for your team · Manage Team ›</a>
+        <div class="news">Toronto's ace Tristan Rawlings to the 60-day IL. Malik Jordan (SEA) has hit in 20 straight. Detroit has won eight in a row.</div>
+        <table><tr class="me"><td>Bodegas</td><td>54-41</td><td>–</td></tr><tr><td>Jawns</td><td>51-44</td><td>3.0</td></tr><tr><td>Pickers</td><td>48-46</td><td>5.5</td></tr><tr><td>Swans</td><td>45-50</td><td>9.0</td></tr></table>
+      </div>
+    </div><div class="tabs"><span class="on">Home</span><span>Manage</span><span>Improve</span><span>Finances</span><span>Library</span></div></div>
+  </div>
+
+  <div class="col">
+    <div class="label">5 · The pennant<small>The pennant race, literally: a felt pennant in your team's color hangs at the top, with your season stitched along it in white thread. The rest of Home is plain and quiet underneath it.</small></div>
+    <div class="phone PN"><div class="body">
+      <div class="top"><span>☰</span><span>New York Bodegas</span><span class="r num">54-41</span></div>
+      <div class="flag"><div class="felt"></div><div class="pole"></div><div class="word">BODEGAS</div><svg id="pn" width="270" height="44"></svg></div>
+      <div class="race">The race · 1st in the UL East, 3 up</div>
+      <div class="card"><div class="m">Swans at Bodegas<small>Thursday, July 1 · 7:05 PM · game 96</small></div>
+        <button class="go">Sim today</button>
+        <div class="sims"><button>A week</button><button>A month</button><button>To a date</button><button>To the end</button></div></div>
+      <a>3 alerts for your team · Manage Team ›</a>
+      <div class="news">Toronto's ace Tristan Rawlings to the 60-day IL · Malik Jordan (SEA) hits in his 20th straight</div>
+      <table><tr class="me"><td>Bodegas</td><td>54-41</td><td>–</td></tr><tr><td>Jawns</td><td>51-44</td><td>3.0</td></tr><tr><td>Pickers</td><td>48-46</td><td>5.5</td></tr></table>
+    </div><div class="tabs"><span class="on">Home</span><span>Manage</span><span>Improve</span><span>Finances</span><span>Library</span></div></div>
+  </div>
+
+  <div class="col">
+    <div class="label">6 · The jersey<small>Home wears your home uniform: white with thin pinstripes in your color, the team name in script, and the record in raised jersey numbers. The seismograph is the piping down the side seam, game 1 at the top and today at the bottom.</small></div>
+    <div class="phone JE"><div class="body">
+      <svg class="piping" id="je" width="34" height="700"></svg>
+      <div class="top"><span>☰</span><span>New York</span><span class="r">1st · UL East</span></div>
+      <div class="in">
+        <div class="script">Bodegas</div>
+        <div class="rec num">54-41</div>
+        <div class="tod">Swans at Bodegas · 7:05<small>Thursday, July 1 · game 96 · The Corner Lot</small></div>
+        <button class="go">Sim today</button>
+        <div class="sims"><button>A week</button><button>A month</button><button>To a date</button><button>To the end</button></div>
+        <a>3 alerts for your team · Manage Team ›</a>
+        <div class="news">Toronto's ace Tristan Rawlings to the 60-day IL · Malik Jordan (SEA) hits in his 20th straight</div>
+        <table><tr class="me"><td>Bodegas</td><td>54-41</td><td>–</td></tr><tr><td>Jawns</td><td>51-44</td><td>3.0</td></tr><tr><td>Pickers</td><td>48-46</td><td>5.5</td></tr></table>
+      </div>
+    </div><div class="tabs"><span class="on">Home</span><span>Manage</span><span>Improve</span><span>Finances</span><span>Library</span></div></div>
+  </div>
+
+</div>
+<script>
+(function () {
+  var s = 11; function r() { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }
+  var g = [], w = 54, l = 41;
+  for (var i = 0; i < 95; i++) { var win = r() < w / (w + l); if (win) w--; else l--; g.push({ win: win, m: 1 + Math.floor(Math.pow(r(), 2) * 8) }); }
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(svg, t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
+
+  // 2 Ribbon: LED dots, 162 columns of dots across 348 px.
+  var RB = document.getElementById('rb'), cols = 116, step = 3, mid = 27, perGame = 162 / cols;
+  for (var c = 0; c < cols; c++) {
+    var k = Math.floor(c * perGame), x = 1.5 + c * step;
+    for (var y = 3; y < 54; y += 3) {
+      var on = false, col = '#1a1d22';
+      if (k < 95) { var h = 4 + g[k].m * 2.6; if (g[k].win && y <= mid && y >= mid - h) { on = true; col = '#3fd07f'; } if (!g[k].win && y >= mid && y <= mid + h) { on = true; col = '#e0893a'; } }
+      else if (k === 95 && Math.abs(y - mid) <= 15) { on = true; col = '#ffffff'; }
+      else if (Math.abs(y - mid) < 2) { on = true; col = '#4a515c'; }
+      el(RB, 'circle', { cx: x, cy: y, r: 1.1, fill: col, opacity: on ? 1 : .55 });
+    }
+  }
+
+  // 3 Skyline: wins rise from a deck line, losses hang below it; light towers at the ends.
+  var SK = document.getElementById('sk'), base = 112;
+  var sky = 'M0,' + base;
+  for (var k2 = 0; k2 < 162; k2++) {
+    var x2 = k2 * 348 / 162, wdt = 348 / 162;
+    var hh = k2 < 95 ? (g[k2].win ? 6 + g[k2].m * 5 : 2) : 3;
+    sky += ' L' + x2.toFixed(1) + ',' + (base - hh) + ' L' + (x2 + wdt).toFixed(1) + ',' + (base - hh);
+  }
+  sky += ' L348,150 L0,150 Z';
+  el(SK, 'path', { d: sky, fill: '#0d0f16' });
+  for (var k3 = 0; k3 < 95; k3++) if (!g[k3].win) el(SK, 'rect', { x: k3 * 348 / 162, y: base + 2, width: 348 / 162 - .3, height: 3 + g[k3].m * 3, fill: '#2a2440' });
+  el(SK, 'rect', { x: 95 * 348 / 162, y: base - 70, width: 2.5, height: 70, fill: '#f0b36a' });
+  el(SK, 'circle', { cx: 95 * 348 / 162 + 1.2, cy: base - 72, r: 4, fill: '#fff4d0' });
+  [[10, 60], [334, 60]].forEach(function (t) { el(SK, 'rect', { x: t[0], y: base - 96, width: 3, height: 96, fill: '#0d0f16' }); el(SK, 'rect', { x: t[0] - 8, y: base - 104, width: 19, height: 9, fill: '#fff6dc', rx: 1 }); el(SK, 'ellipse', { cx: t[0] + 1.5, cy: base - 99, rx: 26, ry: 14, fill: 'rgba(255,246,220,.25)' }); });
+  el(SK, 'text', { x: 95 * 348 / 162 + 7, y: base - 62, fill: '#fff', 'font-size': 10, 'font-weight': 700 }).textContent = 'today';
+
+  // 4 Seam: the edge between the two colors.
+  var SE = document.getElementById('se'), y0 = 30, d = 'M0,0 L0,' + y0;
+  for (var k4 = 0; k4 < 162; k4++) {
+    var x4 = k4 * 348 / 162, w4 = 348 / 162, off = k4 < 95 ? (g[k4].win ? g[k4].m * 3.4 : -g[k4].m * 3.4) : 0;
+    d += ' L' + x4.toFixed(1) + ',' + (y0 + off) + ' L' + (x4 + w4).toFixed(1) + ',' + (y0 + off);
+  }
+  d += ' L348,0 Z';
+  el(SE, 'path', { d: d, fill: '#1F6F43' });
+  el(SE, 'line', { x1: 95 * 348 / 162, x2: 95 * 348 / 162, y1: 4, y2: 66, stroke: '#fff', 'stroke-width': 2 });
+  el(SE, 'text', { x: 95 * 348 / 162 + 5, y: 66, fill: '#1d1206', 'font-size': 10, 'font-weight': 800 }).textContent = 'game 96';
+
+  // 5 Pennant: the season stitched in white thread, tapering with the felt.
+  var PN = document.getElementById('pn'), pd = '', mid5 = 22;
+  for (var k5 = 0; k5 < 162; k5++) {
+    var x5 = k5 * 268 / 162, taper = 1 - k5 / 200, v5 = k5 < 95 ? (g[k5].win ? -1 : 1) * g[k5].m * 2.1 * taper : 0;
+    pd += (k5 ? ' L' : 'M') + x5.toFixed(1) + ',' + (mid5 + v5).toFixed(1);
+  }
+  el(PN, 'path', { d: pd, fill: 'none', stroke: '#fff', 'stroke-width': 1.6, 'stroke-dasharray': '3 2', 'stroke-linecap': 'round' });
+  el(PN, 'circle', { cx: 95 * 268 / 162, cy: mid5, r: 3.5, fill: '#13261c', stroke: '#fff', 'stroke-width': 1.5 });
+
+  // 6 Jersey: vertical piping, game 1 at the top.
+  var JE = document.getElementById('je'), cx = 17;
+  el(JE, 'rect', { x: cx - .5, y: 10, width: 1, height: 680, fill: '#0f2a1b', opacity: .25 });
+  for (var k6 = 0; k6 < 162; k6++) {
+    var y6 = 10 + k6 * 680 / 162, h6 = 680 / 162 - .6;
+    if (k6 < 95) { var L6 = 3 + g[k6].m * 1.6; el(JE, 'rect', { x: g[k6].win ? cx : cx - L6, y: y6, width: L6, height: h6, fill: g[k6].win ? '#1F6F43' : '#D9822B' }); }
+    else if (k6 === 95) el(JE, 'rect', { x: cx - 12, y: y6 - 1, width: 24, height: 4, fill: '#0f2a1b' });
+    else el(JE, 'rect', { x: cx - 1.5, y: y6, width: 3, height: h6 * .5, fill: '#9cb5a6' });
+  }
+})();
+</script>
+</body>
+</html>

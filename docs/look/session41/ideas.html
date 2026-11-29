@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diamond Dash: four Home ideas</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #c9cbcf; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1b1d21; }
+  .intro { max-width: 1500px; margin: 0 auto; padding: 18px 16px 0; }
+  .intro h1 { margin: 0 0 4px; font-size: 1.25rem; }
+  .intro p { margin: 0; font-size: .92rem; color: #33363c; max-width: 70rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 26px; justify-content: center; padding: 16px 16px 40px; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 360px; }
+  .label { font-weight: 800; font-size: 1rem; text-align: center; }
+  .label small { display: block; font-weight: 400; color: #3b3f46; font-size: .83rem; margin-top: 2px; }
+  .phone { width: 360px; height: 760px; border-radius: 34px; overflow: hidden; border: 6px solid #111; box-shadow: 0 10px 28px rgba(0,0,0,.28); display: flex; flex-direction: column; position: relative; }
+  .body { flex: 1; overflow: hidden; position: relative; }
+  .num { font-variant-numeric: tabular-nums; }
+  .cond { font-family: "Roboto Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif; font-stretch: condensed; }
+  button { font: inherit; cursor: pointer; }
+
+  /* ===== 3 · The long season (recommended) ===== */
+  .L { background: #111416; color: #e7ebe9; }
+  .L .top { display: flex; align-items: center; gap: 10px; padding: 16px 16px 6px; font-size: 14px; color: #9aa5a0; }
+  .L .top b { color: #e7ebe9; }
+  .L .top .menu { font-size: 19px; }
+  .L .big { padding: 2px 16px 0; font-weight: 900; font-size: 50px; line-height: .95; letter-spacing: -.02em; }
+  .L .big span { color: #D9822B; }
+  .L .of { padding: 2px 16px 10px; font-size: 13px; color: #9aa5a0; }
+  .L .grid { display: grid; grid-template-columns: repeat(18, 15px); gap: 3px; padding: 0 16px; }
+  .L .c { height: 15px; border-radius: 2px; }
+  .L .w { background: #2f9a5f; }
+  .L .l { background: #3a3f44; }
+  .L .f { border: 1px solid #2a2f33; }
+  .L .f.h { border-color: #3d4a44; }
+  .L .t { background: #D9822B; box-shadow: 0 0 0 2px #111416, 0 0 0 4px #D9822B; }
+  .L .f.lit { background: rgba(217,130,43,.35); border-color: #D9822B; }
+  .L .key { display: flex; gap: 12px; padding: 8px 16px 0; font-size: 11px; color: #9aa5a0; }
+  .L .key i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .L .today { margin: 12px 16px 0; display: flex; align-items: center; gap: 10px; }
+  .L .today .m { font-weight: 800; font-size: 17px; }
+  .L .today .m small { display: block; font-weight: 400; font-size: 12px; color: #9aa5a0; }
+  .L .go { margin-left: auto; background: #D9822B; color: #111; border: 0; border-radius: 8px; padding: 10px 14px; font-weight: 800; }
+  .L .push { display: flex; gap: 6px; margin: 8px 16px 0; }
+  .L .push button { flex: 1; background: transparent; color: #cfd6d3; border: 1px solid #2f363a; border-radius: 7px; padding: 7px 0; font-size: 12px; }
+  .L .push button em { display: block; font-style: normal; font-size: 10px; color: #7f8a85; }
+  .L .push button:hover { border-color: #D9822B; }
+  .L .alert { display: block; margin: 12px 16px 0; color: #D9822B; font-weight: 700; font-size: 13px; }
+  .L .news { margin: 10px 16px 0; font-size: 12.5px; color: #b9c2be; border-top: 1px solid #23282b; }
+  .L .news div { padding: 6px 0; border-bottom: 1px solid #23282b; }
+  .L .lanes { margin: 10px 16px 0; font-size: 12px; }
+  .L .lane { display: grid; grid-template-columns: 70px 1fr 34px; align-items: center; gap: 6px; padding: 2px 0; color: #b9c2be; }
+  .L .lane .bar { height: 6px; background: #23282b; border-radius: 3px; position: relative; }
+  .L .lane .bar i { position: absolute; top: -3px; width: 12px; height: 12px; border-radius: 50%; background: #5c6763; }
+  .L .lane.me { color: #fff; font-weight: 700; } .L .lane.me .bar i { background: #2f9a5f; box-shadow: 0 0 0 2px #111416, 0 0 0 3px #2f9a5f; }
+  .L .tabs { display: flex; justify-content: space-around; padding: 8px 0 14px; border-top: 1px solid #23282b; font-size: 11px; color: #7f8a85; }
+  .L .tabs span { position: relative; padding-top: 10px; }
+  .L .tabs .on { color: #e7ebe9; font-weight: 700; }
+  .L .tabs .on::before { content: ""; position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin-left: -4px; border-radius: 2px; background: #D9822B; }
+
+  /* ===== 2 · Infield dirt ===== */
+  .D { color: #fbf6ee; background:
+      radial-gradient(circle at 20% 30%, rgba(0,0,0,.10) 0 1px, transparent 1.5px) 0 0/7px 9px,
+      radial-gradient(circle at 70% 60%, rgba(255,230,200,.08) 0 1px, transparent 1.5px) 0 0/11px 8px,
+      #9a5233; }
+  .D .top { display: flex; align-items: center; gap: 10px; padding: 16px 16px 10px; border-bottom: 3px solid rgba(251,246,238,.9); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; }
+  .D .top .rec { margin-left: auto; font-size: 22px; letter-spacing: 0; }
+  .D .h { margin: 14px 16px 0; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 800; opacity: .85; }
+  .D .match { margin: 2px 16px 0; font-size: 34px; font-weight: 900; line-height: 1; text-transform: uppercase; letter-spacing: -.01em; }
+  .D .match small { display: block; font-size: 13px; letter-spacing: .04em; font-weight: 600; text-transform: none; opacity: .85; margin-top: 4px; }
+  .D .plate { margin: 14px 16px 0; display: flex; align-items: center; gap: 12px; }
+  .D .plate button { width: 120px; height: 64px; border: 0; background: #fbf6ee; color: #6e3420; font-weight: 900; font-size: 15px; letter-spacing: .06em; clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); padding-bottom: 14px; text-transform: uppercase; }
+  .D .bases { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; }
+  .D .bases span { display: inline-flex; align-items: center; gap: 6px; }
+  .D .bases span::before { content: ""; width: 9px; height: 9px; background: #fbf6ee; transform: rotate(45deg); }
+  .D .line { margin: 14px 16px 0; height: 0; border-top: 2px dashed rgba(251,246,238,.75); }
+  .D .alert { margin: 12px 16px 0; font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; }
+  .D .news { margin: 6px 16px 0; font-size: 13px; line-height: 1.45; opacity: .95; }
+  .D table { width: calc(100% - 32px); margin: 6px 16px 0; border-collapse: collapse; font-size: 13px; }
+  .D td { padding: 4px 0; border-bottom: 1px solid rgba(251,246,238,.25); text-align: right; }
+  .D td:first-child { text-align: left; }
+  .D tr.me td { font-weight: 900; font-size: 14px; }
+  .D .tabs { display: flex; justify-content: space-around; padding: 10px 0 14px; border-top: 3px solid rgba(251,246,238,.9); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: rgba(60,25,12,.25); }
+  .D .tabs .on { border-bottom: 3px solid #fbf6ee; padding-bottom: 2px; }
+
+  /* ===== 4 · Under the lights (two states) ===== */
+  .N { background: #0c1430; color: #eef0ff; }
+  .N::before { content: ""; position: absolute; inset: 0; pointer-events: none; background:
+      radial-gradient(ellipse 120px 80px at 12% -2%, rgba(255,244,214,.55), transparent 70%),
+      radial-gradient(ellipse 120px 80px at 88% -2%, rgba(255,244,214,.55), transparent 70%),
+      radial-gradient(ellipse 260px 200px at 50% 0%, rgba(120,150,255,.18), transparent 70%); }
+  .Y { background: #f7fbff; color: #0b1a2c; }
+  .Y::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 330px; pointer-events: none; background: linear-gradient(160deg, #ffe58a 0 18%, #fff5c6 18% 40%, transparent 40%); opacity: .55; }
+  .LT .top { position: relative; display: flex; align-items: center; gap: 10px; padding: 16px 16px 0; font-size: 14px; font-weight: 600; }
+  .LT .top .rec { margin-left: auto; }
+  .LT .time { position: relative; padding: 18px 16px 0; font-weight: 200; font-size: 92px; line-height: .9; letter-spacing: -.04em; }
+  .LT .time small { font-size: 22px; font-weight: 600; letter-spacing: 0; margin-left: 4px; }
+  .LT .vs { position: relative; padding: 6px 16px 0; font-size: 18px; font-weight: 700; }
+  .LT .vs span { font-weight: 400; opacity: .75; font-size: 13px; display: block; }
+  .LT .sim { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 16px 0; }
+  .LT .sim button { border-radius: 999px; padding: 8px 12px; font-size: 12.5px; border: 1px solid currentColor; background: transparent; color: inherit; }
+  .LT .sim button.main { font-weight: 800; padding: 10px 18px; font-size: 14px; }
+  .N .sim button.main { background: #fff1c9; color: #0c1430; border-color: #fff1c9; box-shadow: 0 0 22px rgba(255,241,201,.45); }
+  .Y .sim button.main { background: #0b1a2c; color: #fff; border-color: #0b1a2c; box-shadow: 6px 6px 0 rgba(11,26,44,.18); }
+  .LT .alert { position: relative; margin: 14px 16px 0; font-size: 13px; font-weight: 700; }
+  .N .alert { color: #ffd27a; } .Y .alert { color: #b0461c; }
+  .LT .news { position: relative; margin: 10px 16px 0; font-size: 12.5px; line-height: 1.5; opacity: .9; }
+  .LT table { position: relative; width: calc(100% - 32px); margin: 8px 16px 0; border-collapse: collapse; font-size: 12.5px; }
+  .LT td { padding: 3px 0; text-align: right; border-top: 1px solid rgba(128,140,170,.25); }
+  .LT td:first-child { text-align: left; }
+  .LT tr.me td { font-weight: 800; }
+  .LT .tabs { position: relative; display: flex; justify-content: space-around; padding: 10px 0 14px; font-size: 11px; border-top: 1px solid rgba(128,140,170,.3); }
+  .LT .tabs .on { font-weight: 800; }
+  .N .tabs .on { color: #fff1c9; text-shadow: 0 0 10px rgba(255,241,201,.8); }
+  .Y .tabs .on { text-decoration: underline 2px; text-underline-offset: 4px; }
+
+  /* ===== 5 · On the radio ===== */
+  .R { background: #15100a; color: #ffb547; }
+  .R .top { display: flex; align-items: center; gap: 10px; padding: 16px 16px 6px; font-size: 13px; color: #b07a2c; letter-spacing: .04em; }
+  .R .top .rec { margin-left: auto; color: #ffb547; }
+  .R .call { padding: 14px 16px 0; font-size: 31px; line-height: 1.08; font-weight: 700; text-shadow: 0 0 14px rgba(255,170,60,.35); }
+  .R .call em { font-style: normal; color: #fff0d6; }
+  .R .skip { padding: 16px 16px 0; font-size: 14px; color: #d99a3c; line-height: 1.9; }
+  .R .skip button { background: transparent; border: 0; color: #ffb547; padding: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,181,71,.45); }
+  .R .skip button.main { display: inline-block; margin-bottom: 4px; padding: 9px 16px; border: 1px solid #ffb547; border-radius: 4px; text-decoration: none; font-weight: 800; color: #15100a; background: #ffb547; }
+  .R .p { padding: 14px 16px 0; font-size: 14.5px; line-height: 1.5; color: #e9a646; }
+  .R .p b { color: #fff0d6; font-weight: 700; }
+  .R .p a { color: #ffb547; font-weight: 700; }
+  .R .dial { display: flex; justify-content: space-between; padding: 12px 18px 16px; border-top: 1px solid #3a2a14; font-size: 11px; color: #8a6125; position: relative; letter-spacing: .05em; }
+  .R .dial .on { color: #fff0d6; }
+  .R .dial .on::after { content: ""; position: absolute; top: -1px; width: 2px; height: 14px; background: #ff5a2a; margin-left: -14px; box-shadow: 0 0 6px #ff5a2a; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Four ideas for Home</h1>
+  <p>The same Home in each: your team and record, ☰ for New franchise, Quick Game and saves, today's game with the sim controls, the alert count that links to Manage Team, the league's news, your division, and the five tabs. Each idea runs on one concept, and every part of the page comes from it. Phone size, system fonts only (the game has to work offline). The numbering follows my brainstorm; idea 1, a stadium scoreboard, was dropped.</p>
+</div>
+<div class="row">
+
+  <!-- 3 -->
+  <div class="col">
+    <div class="label">3 · The long season (my pick)<small>Home shows where you are in 162 games. Every game is a cell: played ones in your colors, wins bright, losses dim, today marked. The sim buttons say how far they'll move you, and the cells they'd cover light up when you point at a button.</small></div>
+    <div class="phone L">
+      <div class="body">
+        <div class="top"><span class="menu">☰</span><b>New York Bodegas</b><span style="margin-left:auto" class="num">54-41</span></div>
+        <div class="big num">Game <span>96</span></div>
+        <div class="of">of 162 · Thursday, July 1 · 1st in the UL East</div>
+        <div class="grid" id="grid"></div>
+        <div class="key"><span><i style="background:#2f9a5f"></i>win</span><span><i style="background:#3a3f44"></i>loss</span><span><i style="border:1px solid #3d4a44"></i>home</span><span><i style="border:1px solid #2a2f33"></i>away</span></div>
+        <div class="today"><div class="m">Swans at Bodegas<small>7:05 PM · The Corner Lot</small></div><button class="go">Sim today</button></div>
+        <div class="push">
+          <button data-n="7">A week<em>→ game 102</em></button>
+          <button data-n="26">A month<em>→ game 122</em></button>
+          <button data-n="0">To a date<em>pick a day</em></button>
+          <button data-n="67">The end<em>→ game 162</em></button>
+        </div>
+        <a class="alert">3 alerts for your team · Manage Team ›</a>
+        <div class="news"><div>Toronto's ace Tristan Rawlings to the 60-day IL</div><div>Malik Jordan (SEA) hits in his 20th straight game</div></div>
+        <div class="lanes">
+          <div class="lane me"><span>Bodegas</span><span class="bar"><i style="left:92%"></i></span><span class="num">–</span></div>
+          <div class="lane"><span>Jawns</span><span class="bar"><i style="left:80%"></i></span><span class="num">3.0</span></div>
+          <div class="lane"><span>Pickers</span><span class="bar"><i style="left:70%"></i></span><span class="num">5.5</span></div>
+          <div class="lane"><span>Swans</span><span class="bar"><i style="left:56%"></i></span><span class="num">9.0</span></div>
+          <div class="lane"><span>Peaches</span><span class="bar"><i style="left:36%"></i></span><span class="num">14.0</span></div>
+        </div>
+      </div>
+      <div class="tabs"><span class="on">Home</span><span>Manage</span><span>Improve</span><span>Finances</span><span>Library</span></div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="col">
+    <div class="label">2 · Infield dirt<small>The colors come from the infield itself: warm clay, white chalk for the lines, the bases as the buttons. Sim today is home plate, and the other sims are first, second and third.</small></div>
+    <div class="phone D">
+      <div class="body">
+        <div class="top"><span>☰</span><span>Bodegas</span><span class="rec num">54-41</span></div>
+        <div class="h">Today · Thu, July 1</div>
+        <div class="match">Swans at Bodegas<small>Game 96 · 7:05 PM · The Corner Lot</small></div>
+        <div class="plate"><button>Sim today</button>
+          <div class="bases"><span>A week</span><span>A month</span><span>To a date</span><span>To the end</span></div></div>
+        <div class="line"></div>
+        <div class="alert"><span>3 alerts for your team</span><span>Manage Team ›</span></div>
+        <div class="line"></div>
+        <div class="h">Around the league</div>
+        <div class="news">Toronto's Tristan Rawlings goes to the 60-day IL. Malik Jordan has hit in 20 straight for Seattle. Detroit has won eight in a row.</div>
+        <div class="h">UL East</div>
+        <table class="num">
+          <tr class="me"><td>Bodegas</td><td>54-41</td><td>–</td></tr>
+          <tr><td>Jawns</td><td>51-44</td><td>3</td></tr>
+          <tr><td>Pickers</td><td>48-46</td><td>5½</td></tr>
+          <tr><td>Swans</td><td>45-50</td><td>9</td></tr>
+          <tr><td>Peaches</td><td>40-55</td><td>14</td></tr>
+        </table>
+      </div>
+      <div class="tabs"><span class="on">Home</span><span>Manage</span><span>Improve</span><span>Finances</span><span>Library</span></div>
+    </div>
+  </div>
+
+  <!-- 4 night -->
+  <div class="col">
+    <div class="label">4 · Under the lights (a night game)<small>The page takes the light of today's game. A night game is dark blue under the light towers, and the first-pitch time is the biggest thing on the page.</small></div>
+    <div class="phone LT N">
+      <div class="body">
+        <div class="top"><span>☰</span><span>Bodegas</span><span class="rec num">54-41 · 1st</span></div>
+        <div class="time num">7:05<small>PM</small></div>
+        <div class="vs">Swans at Bodegas<span>Thursday, July 1 · game 96 · The Corner Lot</span></div>
+        <div class="sim"><button class="main">Sim today</button><button>A week</button><button>A month</button><button>To a date</button><button>To the end</button></div>
+        <div class="alert">3 alerts for your team · Manage Team ›</div>
+        <div class="news">Toronto's ace Tristan Rawlings to the 60-day IL · Malik Jordan (SEA) hits in his 20th straight · Detroit wins its 8th in a row</div>
+        <table class="num">
+          <tr class="me"><td>Bodegas</td><td>54</td><td>41</td><td>–</td></tr>
+          <tr><td>Jawns</td><td>51</td><td>44</td><td>3.0</td></tr>
+          <tr><td>Pickers</td><td>48</td><td>46</td><td>5.5</td></tr>
+          <tr><td>Swans</td><td>45</td><td>50</td><td>9.0</td></tr>
+          <tr><td>Peaches</td><td>40</td><td>55</td><td>14.0</td></tr>
+        </table>
+      </div>
+      <div class="tabs"><span class="on">Home</span><span>Manage</span><span>Improve</span><span>Finances</span><span>Library</span></div>
+    </div>
+  </div>
+
+  <!-- 4 day -->
+  <div class="col">
+    <div class="label">4 · Under the lights (a day game)<small>The same page on a day-game date: hard noon light and sharp shadows. When the sim moves to a new day, the page fades from one light to the next.</small></div>
+    <div class="phone LT Y">
+      <div class="body">
+        <div class="top"><span>☰</span><span>Bodegas</span><span class="rec num">55-41 · 1st</span></div>
+        <div class="time num">1:10<small>PM</small></div>
+        <div class="vs">Swans at Bodegas<span>Sunday, July 4 · game 97 · The Corner Lot</span></div>
+        <div class="sim"><button class="main">Sim today</button><button>A week</button><button>A month</button><button>To a date</button><button>To the end</button></div>
+        <div class="alert">1 alert for your team · Manage Team ›</div>
+        <div class="news">Detroit's streak ends at 8 · Malik Jordan's reaches 21 games</div>
+        <table class="num">
+          <tr class="me"><td>Bodegas</td><td>55</td><td>41</td><td>–</td></tr>
+          <tr><td>Jawns</td><td>51</td><td>45</td><td>4.0</td></tr>
+          <tr><td>Pickers</td><td>49</td><td>46</td><td>5.5</td></tr>
+          <tr><td>Swans</td><td>45</td><td>51</td><td>10.0</td></tr>
+          <tr><td>Peaches</td><td>41</td><td>55</td><td>14.0</td></tr>
+        </table>
+      </div>
+      <div class="tabs"><span class="on">Home</span><span>Manage</span><span>Improve</span><span>Finances</span><span>Library</span></div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="col">
+    <div class="label">5 · On the radio<small>Home reads like the radio call of the day: the day in big sentences, the standings and the news read out as the announcer would say them, amber like an old radio dial. The tabs are stations on the dial.</small></div>
+    <div class="phone R">
+      <div class="body">
+        <div class="top"><span>☰</span><span>Bodegas</span><span class="rec num">54-41</span></div>
+        <div class="call">Thursday night, game 96. The <em>Swans</em> are in town, and first pitch at the Corner Lot is <em>7:05</em>.</div>
+        <div class="skip"><button class="main">Sim today</button><br>or skip ahead <button>a week</button>, <button>a month</button>, <button>to a date</button> or <button>to the end</button>.</div>
+        <div class="p">The Bodegas lead the East by <b>three</b> over Philadelphia; Nashville is <b>five and a half</b> back. You have <a>3 alerts in Manage Team</a>.</div>
+        <div class="p">Around the league: Toronto puts its ace <b>Tristan Rawlings</b> on the 60-day list, Seattle's <b>Malik Jordan</b> has hit in 20 straight, and Detroit has won eight in a row.</div>
+      </div>
+      <div class="dial"><span class="on">HOME</span><span>MANAGE</span><span>IMPROVE</span><span>FINANCES</span><span>LIBRARY</span></div>
+    </div>
+  </div>
+
+</div>
+<script>
+  // The long season: 162 cells (95 played: 54 W, 41 L in a plausible order), today, the future by home and away.
+  (function () {
+    var g = document.getElementById('grid'), seq = '', w = 54, l = 41, s = 7;
+    for (var i = 0; i < 95; i++) { s = (s * 1103515245 + 12345) % 2147483648; var pw = w / (w + l); if ((s % 1000) / 1000 < pw && w) { seq += 'w'; w--; } else if (l) { seq += 'l'; l--; } else { seq += 'w'; w--; } }
+    for (var k = 0; k < 162; k++) {
+      var c = document.createElement('div');
+      c.className = 'c ' + (k < 95 ? seq[k] : k === 95 ? 't' : 'f' + ((Math.floor(k / 3) % 2) ? ' h' : ''));
+      c.dataset.k = k; g.appendChild(c);
+    }
+    document.querySelectorAll('.L .push button').forEach(function (b) {
+      b.addEventListener('mouseenter', function () { var n = +b.dataset.n; g.querySelectorAll('.f').forEach(function (c) { c.classList.toggle('lit', +c.dataset.k <= 95 + n); }); });
+      b.addEventListener('mouseleave', function () { g.querySelectorAll('.lit').forEach(function (c) { c.classList.remove('lit'); }); });
+    });
+  })();
+</script>
+</body>
+</html>

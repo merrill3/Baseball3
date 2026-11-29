@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diamond Dash: three looks</title>
+<style>
+  /* Style samples for M3's design interview (Session 41). Throwaway: system fonts only, as the game will use. */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d8d6d0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #222; }
+  .intro { max-width: 1240px; margin: 0 auto; padding: 20px 16px 4px; }
+  .intro h1 { margin: 0 0 4px; font-size: 1.3rem; }
+  .intro p { margin: 0; color: #444; font-size: .95rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; padding: 18px 16px 40px; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .label { font-weight: 700; font-size: 1rem; }
+  .label small { display: block; font-weight: 400; color: #555; font-size: .85rem; max-width: 360px; text-align: center; }
+  .phone { width: 360px; height: 760px; border-radius: 34px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.25); display: flex; flex-direction: column; position: relative; border: 6px solid #111; }
+  .scroll { flex: 1; overflow: hidden; }
+  .tabs { display: flex; justify-content: space-around; padding: 8px 4px 14px; font-size: 11px; }
+  .tabs span { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 60px; }
+  .tabs i { width: 22px; height: 22px; border-radius: 6px; display: block; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  td, th { padding: 5px 4px; text-align: right; }
+  td:first-child, th:first-child { text-align: left; }
+
+  /* ---------- A: Night game (dark broadcast) ---------- */
+  .A { background: #0b0f14; color: #e9edf2; }
+  .A .top { display: flex; align-items: center; gap: 10px; padding: 16px 16px 12px; background: #0b0f14; border-bottom: 1px solid #1c2530; }
+  .A .burger { font-size: 20px; color: #8fa0b3; }
+  .A .team { font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 15px; }
+  .A .rec { margin-left: auto; font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .A .rec em { font-style: normal; font-size: 11px; color: #8fa0b3; margin-left: 6px; letter-spacing: .08em; }
+  .A .stripe { height: 4px; background: linear-gradient(90deg, #1F6F43 0 70%, #D9822B 70%); }
+  .A .card { margin: 12px 12px 0; background: #131a22; border-radius: 10px; padding: 12px; border-left: 4px solid #1F6F43; }
+  .A .kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8fa0b3; font-weight: 700; }
+  .A .match { display: flex; align-items: center; justify-content: space-between; margin: 10px 0; font-weight: 800; font-size: 18px; }
+  .A .match .vs { color: #8fa0b3; font-size: 12px; font-weight: 600; }
+  .A .match .side { display: flex; align-items: center; gap: 8px; }
+  .A .chip { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 900; color: #fff; }
+  .A .btn { display: block; width: 100%; text-align: center; padding: 11px; border-radius: 8px; background: #D9822B; color: #111; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; }
+  .A .mini { display: flex; gap: 6px; margin-top: 8px; }
+  .A .mini span { flex: 1; text-align: center; padding: 7px 0; border: 1px solid #2a3644; border-radius: 7px; font-size: 12px; color: #c9d3de; font-weight: 600; }
+  .A .alert { margin: 12px 12px 0; padding: 10px 12px; border-radius: 10px; background: #2a1d10; color: #f3c08a; font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; }
+  .A ul { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; }
+  .A li { padding: 6px 0; border-top: 1px solid #1c2530; color: #c9d3de; }
+  .A li b { color: #fff; }
+  .A table { font-size: 13px; margin-top: 6px; }
+  .A th { color: #8fa0b3; font-weight: 600; font-size: 11px; }
+  .A tr.me td { color: #fff; font-weight: 800; }
+  .A tr.me td:first-child { box-shadow: inset 3px 0 #D9822B; padding-left: 8px; }
+  .A td { border-top: 1px solid #1c2530; color: #c9d3de; }
+  .A .tabs { background: #0b0f14; border-top: 1px solid #1c2530; color: #8fa0b3; }
+  .A .tabs i { background: #1c2530; }
+  .A .tabs .on { color: #D9822B; font-weight: 700; } .A .tabs .on i { background: #D9822B; }
+
+  /* ---------- B: Scorebook (light paper) ---------- */
+  .B { background: #f6f1e4; color: #1e2a3a; font-family: Georgia, "Times New Roman", serif; }
+  .B .top { display: flex; align-items: baseline; gap: 10px; padding: 16px 16px 10px; border-bottom: 2px solid #1e2a3a; }
+  .B .burger { font-family: system-ui, sans-serif; font-size: 18px; color: #1e2a3a; }
+  .B .team { font-size: 19px; font-weight: 700; }
+  .B .rec { margin-left: auto; font-size: 17px; font-variant-numeric: tabular-nums; }
+  .B .sec { margin: 14px 16px 0; }
+  .B h3 { margin: 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #a3312a; font-family: system-ui, sans-serif; font-weight: 700; border-bottom: 1px solid #1e2a3a; padding-bottom: 4px; }
+  .B .match { font-size: 21px; margin: 10px 0 4px; }
+  .B .match small { display: block; font-size: 13px; color: #5b6676; font-style: italic; }
+  .B .btn { display: inline-block; margin-top: 8px; padding: 8px 18px; border: 2px solid #1e2a3a; font-family: system-ui, sans-serif; font-weight: 700; font-size: 14px; background: #1e2a3a; color: #f6f1e4; }
+  .B .links { font-family: system-ui, sans-serif; font-size: 13px; margin-top: 8px; color: #1e2a3a; }
+  .B .links u { text-decoration-color: #a3312a; text-underline-offset: 3px; margin-right: 12px; }
+  .B .alert { margin: 14px 16px 0; padding: 8px 10px; border: 1px dashed #a3312a; color: #a3312a; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 600; }
+  .B ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.45; }
+  .B table { font-size: 14px; margin-top: 4px; }
+  .B td, .B th { border-bottom: 1px solid #cdbf9c; }
+  .B th { font-family: system-ui, sans-serif; font-size: 11px; color: #5b6676; font-weight: 600; }
+  .B tr.me td { font-weight: 700; background: #ebe0c4; }
+  .B .tabs { border-top: 2px solid #1e2a3a; font-family: system-ui, sans-serif; color: #5b6676; background: #f6f1e4; }
+  .B .tabs i { border: 1.5px solid #5b6676; border-radius: 3px; }
+  .B .tabs .on { color: #a3312a; font-weight: 700; } .B .tabs .on i { border-color: #a3312a; background: #a3312a; }
+
+  /* ---------- C: Clubhouse (modern app, your team's colors) ---------- */
+  .C { background: #eef1f4; color: #17202b; }
+  .C .top { background: #1F6F43; color: #fff; padding: 16px 16px 16px; }
+  .C .bar { display: flex; align-items: center; gap: 10px; }
+  .C .burger { font-size: 19px; opacity: .9; }
+  .C .team { font-weight: 700; font-size: 16px; }
+  .C .rec { margin-left: auto; background: rgba(255,255,255,.18); padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .C .sub { margin-top: 6px; font-size: 13px; opacity: .85; }
+  .C .card { margin: 0 12px 12px; background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 1px 3px rgba(20,30,40,.08); }
+  .C .first { margin-top: 12px; }
+  .C .kicker { font-size: 12px; color: #5d6877; font-weight: 600; }
+  .C .match { display: flex; align-items: center; gap: 10px; margin: 10px 0 12px; font-weight: 700; font-size: 16px; }
+  .C .logo { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 800; }
+  .C .at { color: #5d6877; font-weight: 500; font-size: 13px; }
+  .C .btn { display: block; text-align: center; padding: 11px; border-radius: 12px; background: #1F6F43; color: #fff; font-weight: 700; font-size: 15px; }
+  .C .mini { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .C .mini span { padding: 6px 12px; border-radius: 999px; background: #eef1f4; font-size: 12px; font-weight: 600; color: #2b3644; }
+  .C .alert { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+  .C .alert .dot { background: #D9822B; color: #fff; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; }
+  .C .alert .go { margin-left: auto; color: #1F6F43; }
+  .C h3 { margin: 0 0 6px; font-size: 14px; }
+  .C ul { margin: 0; padding: 0; list-style: none; font-size: 13px; }
+  .C li { padding: 7px 0; border-top: 1px solid #eef1f4; color: #2b3644; }
+  .C table { font-size: 13px; }
+  .C th { color: #5d6877; font-weight: 600; font-size: 11px; }
+  .C td { border-top: 1px solid #eef1f4; }
+  .C tr.me td { font-weight: 700; color: #1F6F43; }
+  .C .tabs { background: #fff; border-top: 1px solid #dde2e8; color: #5d6877; }
+  .C .tabs i { background: #dde2e8; border-radius: 8px; }
+  .C .tabs .on { color: #1F6F43; font-weight: 700; } .C .tabs .on i { background: #1F6F43; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Diamond Dash: three looks for the same Home page</h1>
+  <p>The same Home page in three styles, as your choices so far make it: the page opens on Home, ☰ holds New franchise, Quick Game and the saves, the sim controls are on Home, and alerts link to Manage Team. Phone size. Only the style differs; the content and layout details come in the build.</p>
+</div>
+<div class="row">
+
+  <!-- A -->
+  <div class="col">
+    <div class="label">A · Night game<small>Dark broadcast look: near-black panels, bold condensed numbers, your team's colors as trim</small></div>
+    <div class="phone A">
+      <div class="top"><span class="burger">☰</span><span class="team">NY Bodegas</span><span class="rec">54-41<em>1ST EAST</em></span></div>
+      <div class="stripe"></div>
+      <div class="scroll">
+        <div class="card">
+          <div class="kicker">Today · Thu, Jul 1 · Game 96</div>
+          <div class="match">
+            <span class="side"><span class="chip" style="background:#1F6F43">NYB</span>Bodegas</span>
+            <span class="vs">VS</span>
+            <span class="side">Swans<span class="chip" style="background:#2E7F86">ORL</span></span>
+          </div>
+          <div class="btn">Sim today</div>
+          <div class="mini"><span>Week</span><span>Month</span><span>To a date</span><span>To the end</span></div>
+        </div>
+        <div class="alert"><span>⚠ 3 alerts for your team</span><span>Manage Team ›</span></div>
+        <div class="card">
+          <div class="kicker">Around the league</div>
+          <ul>
+            <li><b>Tristan Rawlings</b> (TOR ace) to the 60-day IL</li>
+            <li><b>Malik Jordan</b> (SEA) hits in his 20th straight game</li>
+            <li>Detroit wins its 8th in a row</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="kicker">United League East</div>
+          <table>
+            <tr><th>Team</th><th>W</th><th>L</th><th>GB</th></tr>
+            <tr class="me"><td>Bodegas</td><td>54</td><td>41</td><td>–</td></tr>
+            <tr><td>Jawns</td><td>51</td><td>44</td><td>3.0</td></tr>
+            <tr><td>Pickers</td><td>48</td><td>46</td><td>5.5</td></tr>
+            <tr><td>Swans</td><td>45</td><td>50</td><td>9.0</td></tr>
+            <tr><td>Peaches</td><td>40</td><td>55</td><td>14.0</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="tabs"><span class="on"><i></i>Home</span><span><i></i>Manage</span><span><i></i>Improve</span><span><i></i>Finances</span><span><i></i>Library</span></div>
+    </div>
+  </div>
+
+  <!-- B -->
+  <div class="col">
+    <div class="label">B · Scorebook<small>Light paper look: cream pages, ink lines, serif headings, like a printed scorecard or the sports pages</small></div>
+    <div class="phone B">
+      <div class="top"><span class="burger">☰</span><span class="team">New York Bodegas</span><span class="rec">54–41</span></div>
+      <div class="scroll">
+        <div class="sec">
+          <h3>Today · Thursday, July 1</h3>
+          <div class="match">Orlando Swans at New York<small>Game 96 · The Corner Lot</small></div>
+          <span class="btn">Sim today</span>
+          <div class="links"><u>a week</u><u>a month</u><u>to a date</u><u>to the end</u></div>
+        </div>
+        <div class="alert">3 alerts for your team · see Manage Team →</div>
+        <div class="sec">
+          <h3>Around the league</h3>
+          <ul>
+            <li>Toronto's Tristan Rawlings to the 60-day list.</li>
+            <li>Seattle's Malik Jordan hits in his 20th straight game.</li>
+            <li>Detroit wins its eighth in a row.</li>
+          </ul>
+        </div>
+        <div class="sec">
+          <h3>United League East</h3>
+          <table>
+            <tr><th>Team</th><th>W</th><th>L</th><th>GB</th></tr>
+            <tr class="me"><td>New York</td><td>54</td><td>41</td><td>—</td></tr>
+            <tr><td>Philadelphia</td><td>51</td><td>44</td><td>3</td></tr>
+            <tr><td>Nashville</td><td>48</td><td>46</td><td>5½</td></tr>
+            <tr><td>Orlando</td><td>45</td><td>50</td><td>9</td></tr>
+            <tr><td>Atlanta</td><td>40</td><td>55</td><td>14</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="tabs"><span class="on"><i></i>Home</span><span><i></i>Manage</span><span><i></i>Improve</span><span><i></i>Finances</span><span><i></i>Library</span></div>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="col">
+    <div class="label">C · Clubhouse<small>Modern app look: soft cards on gray, your team's color across the top and buttons; it would follow the device's light or dark mode</small></div>
+    <div class="phone C">
+      <div class="top">
+        <div class="bar"><span class="burger">☰</span><span class="team">New York Bodegas</span><span class="rec">54-41</span></div>
+        <div class="sub">1st in the UL East · 3 games ahead</div>
+      </div>
+      <div class="scroll">
+        <div class="card first">
+          <div class="kicker">Today · Thu, Jul 1</div>
+          <div class="match"><span class="logo" style="background:#2E7F86">ORL</span><span>Swans <span class="at">at</span> Bodegas</span><span class="logo" style="background:#1F6F43;margin-left:auto">NYB</span></div>
+          <div class="btn">Sim today</div>
+          <div class="mini"><span>A week</span><span>A month</span><span>To a date</span><span>To the end</span></div>
+        </div>
+        <div class="card"><div class="alert"><span class="dot">3</span>Alerts for your team<span class="go">Manage Team ›</span></div></div>
+        <div class="card">
+          <h3>Around the league</h3>
+          <ul>
+            <li>Tristan Rawlings (TOR) to the 60-day IL</li>
+            <li>Malik Jordan (SEA) hits in his 20th straight game</li>
+            <li>Detroit wins its 8th in a row</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>UL East</h3>
+          <table>
+            <tr><th>Team</th><th>W</th><th>L</th><th>GB</th></tr>
+            <tr class="me"><td>Bodegas</td><td>54</td><td>41</td><td>–</td></tr>
+            <tr><td>Jawns</td><td>51</td><td>44</td><td>3.0</td></tr>
+            <tr><td>Pickers</td><td>48</td><td>46</td><td>5.5</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="tabs"><span class="on"><i></i>Home</span><span><i></i>Manage</span><span><i></i>Improve</span><span><i></i>Finances</span><span><i></i>Library</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
