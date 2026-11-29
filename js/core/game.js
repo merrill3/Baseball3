@@ -80,7 +80,8 @@
   // A team as the engine keeps it. Input: { id, name, players: {id: {name, bats?, throws?, pitches?,
   // role?, ratings?, arsenal?, tendencies?, sim?}} (bats R, L or S and throws R or L, both R if missing;
   // ratings, arsenal and tendencies as in B3.ratings; sim overrides the rating hooks),
-  // lineup: [{ id, pos }] x 9 in batting order, pitcher: id (the starter), bullpen: [id] }.
+  // lineup: [{ id, pos }] x 9 in batting order, pitcher: id (the starter), bullpen: [id], roles?: { id: role } (the day's
+  // bullpen roles, B3.staff, Session 39; else each player's own role) }.
   function makeSide(t, label) {
     if (!t || typeof t !== 'object' || !t.players || !Array.isArray(t.lineup)) fail(label + ': a team needs players and a lineup');
     if (t.lineup.length !== 9) fail(label + ': the lineup needs 9 players');
@@ -114,7 +115,7 @@
       players: t.players,
       lineup: lineup, pos: pos, byPos: byPos,
       spot: 0, // index in lineup of the batter due up
-      pitcher: t.pitcher, used: [t.pitcher], bullpen: bullpen,
+      pitcher: t.pitcher, used: [t.pitcher], bullpen: bullpen, roles: t.roles || null,
       live: live, // per pitcher this game: { pitches, outs, runs, bf, seen: { batter id: times faced } }, for in-game choices
       inp: inp // per player: B3.ratings.inputs (bats, throws, bat, pit, fld, run)
     };

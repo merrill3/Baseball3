@@ -7,15 +7,17 @@
   'use strict';
   const B3 = root.B3 = root.B3 || {};
 
-  function role(team, id) { return team.players[id].role || ''; }
+  // A pitcher's role this game: the day's (B3.staff's roles from the rested arms, Session 39) or his own.
+  function role(team, id) { return (team.roles && team.roles[id]) || team.players[id].role || ''; }
   function C() { return B3.tune.CPU; }
 
-  // The reliever to bring in: the closer for a save spot, setup men late in close games, else middle relief.
+  // The reliever to bring in: the closer in the 9th or later with a lead of 0-3 (DESIGN.md section 8, owner's choice; built
+  // in Session 39, the code had 1-3), setup men late in close games, else middle relief.
   function pickReliever(g, team, lead) {
     const pen = team.bullpen;
     const find = (roles) => pen.find((id) => roles.indexOf(role(team, id)) >= 0);
     let id;
-    if (g.inning >= 9 && lead >= 1 && lead <= 3) id = find(['CL']);
+    if (g.inning >= 9 && lead >= 0 && lead <= 3) id = find(['CL']);
     if (!id && g.inning >= 7 && lead >= 0 && lead <= 3) id = find(['SU']);
     if (!id) id = find(['MR', 'LR']);
     return id || pen.find((x) => role(team, x) !== 'CL') || pen[0];
@@ -56,7 +58,7 @@
       if (g.balls || g.strikes || !d.bullpen.length) return null;
       const team = g.teams[d.side];
       const lead = g.score[d.side] - g.score[1 - d.side];
-      const saveSpot = g.inning >= 9 && lead >= 1 && lead <= 3 && !g.halfPitches;
+      const saveSpot = g.inning >= 9 && lead >= 0 && lead <= 3 && !g.halfPitches; // the closer's spot (section 8: a lead of 0-3)
       let out = team.used[0] === d.pitcher ? g.rng.chance(hook(g, team, d.pitcher)) : done(g, team, d.pitcher);
       if (saveSpot && role(team, d.pitcher) !== 'CL' && team.bullpen.some((id) => role(team, id) === 'CL')) out = true;
       if (!out) return null;

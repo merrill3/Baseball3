@@ -18,8 +18,9 @@
 //   B3.season.RV                    the count run values the swing-decision diagnostic uses
 //
 // Every rule here is Claude's default unless marked (the owner's choices are in DESIGN.md section 5):
-// - A game's random numbers come from the season's seed and the game's id; each team's starters go in turn (its n-th game
-//   gets the n-th starter); the home team's park. Lineups stay fixed until step 2.3's rest and roster moves.
+// - A game's random numbers come from the season's seed and the game's id; the home team's park. From step 2.3 (Session 39)
+//   each team's game comes from B3.staff (the day's lineup with days off and substitutes, the starter in turn by rest, the
+//   rested bullpen with the day's roles), which also keeps the rosters (S.org) and workloads.
 // - Season lines (S.bat, S.pit by player id; S.fld by player id and position) add up the box scores (B3.box.build), with
 //   G (and GS for pitchers) and the team he played for. Team lines are the sums of their players' (B3.stats).
 // - Box scores: every game's for the last opts.keepDays days, and all of your team's (DESIGN.md section 5: full box
@@ -71,7 +72,7 @@
     for (const t of L.teams) {
       teams[t.id] = { W: 0, L: 0, RS: 0, RA: 0, home: [0, 0], away: [0, 0], last: '', streak: 0, games: 0, vs: {} };
     }
-    return {
+    const S = {
       v: 1, seed: String(L.seed), day: 0, days: L.schedule.days, phase: 'regular', user: opts.user || null,
       keepDays: opts.keepDays === undefined ? KEEP_DAYS : opts.keepDays,
       results: {},   // game id: [away runs, home runs, innings]
@@ -80,8 +81,11 @@
       teams: teams, bat: {}, pit: {}, fld: {}, diag: { bat: {}, pit: {} },
       boxes: [],     // [{ day, games: [{ id, box }] }], the last keepDays days
       userBoxes: [], // your team's games: [{ id, day, box }]
-      post: null     // after the tiebreakers: { leagues: { id: { division: [ids by division], wild: [ids] } } }
+      post: null,    // after the tiebreakers: { leagues: { id: { division: [ids by division], wild: [ids] } } }
+      notes: { spot: 0, emergency: 0, subs: 0, sat: 0 } // the staff's counts (step 2.3): bullpen games, short-rest arms, ...
     };
+    B3.staff.init(L, S); // the rosters and workloads (step 2.3: S.org, S.use, S.start, S.debt, S.inj)
+    return S;
   }
 
   function gamesOn(L, S, day) {
@@ -118,8 +122,12 @@
   function playGame(L, S, gm, boxes) {
     const a = L.byId(gm.away), h = L.byId(gm.home);
     const ta = S.teams[a.id], th = S.teams[h.id];
-    const g = B3.game.sim({ away: B3.league.gameTeam(a, ta.games), home: B3.league.gameTeam(h, th.games), type: 'regular',
-      park: h.park, rng: B3.rng.create('season:' + S.seed + ':' + gm.id) });
+    const day = gm.day, A = B3.staff.gameTeam(L, S, a.id, day), H = B3.staff.gameTeam(L, S, h.id, day);
+    for (const x of [A.info, H.info]) {
+      S.notes.spot += x.spot ? 1 : 0; S.notes.emergency += x.emergency; S.notes.subs += x.subs.length; S.notes.sat += x.sat.length;
+    }
+    const g = B3.game.sim({ away: A, home: H, type: 'regular', park: h.park, rng: B3.rng.create('season:' + S.seed + ':' + gm.id) });
+    B3.staff.afterGame(L, S, g, day);
     ta.games++; th.games++;
     const box = B3.box.build(g);
     const s = g.score;
