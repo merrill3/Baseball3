@@ -122,7 +122,7 @@
   // generated arsenals (tools/overall.js --part=arsenal), since the pitch type stays the main driver (DESIGN.md section 10).
   const ARSENAL = {
     twoStrike: 1.5,
-    kinds: [0.637, 0.070, 0.293],
+    kinds: [0.637, 0.072, 0.291],
     // Session 29's fit (60 generated arsenals, 121 replayed conditions): whole arsenals r 0.991, rms 0.105 runs (grades alone
     // r 0.79: the types alone spread 0.34 runs, the grades 0.72); was scale 0.937, types FF -1.136, SI -0.141, FC 0.028,
     // SL 0.967, CU 1.445, CH 0.71, FS 1.155. Session 30's, after the pitching balance (the same 60 arsenals): r 0.981, rms
@@ -138,8 +138,11 @@
     // SI -0.107, FC 0.117, SL 0.941, CU 0.834, CH 0.725, FS 0.819.
     // Session 37, after step 2.1h (the same 60 arsenals): r 0.974, rms 0.126 (the old formula 0.965; grades alone r 0.77); was kinds
     // [0.631, 0.070, 0.299], scale 0.884, types FF -1.261, SI -0.02, FC 0.318, SL 0.901, CU 0.671, CH 0.632, FS 1.013.
-    scale: 0.93,
-    types: { FF: -1.18, SI: -0.184, FC: 0.386, SL: 0.834, CU: 0.784, CH: 0.686, FS: 0.79 },
+    // Session 40, on the 0.980 ball (the same 60 arsenals; 63.7 / 7.2 / 29.1%): r 0.963, rms 0.135 (the old formula 0.953; grades
+    // alone r 0.79); was kinds [0.637, 0.070, 0.293], scale 0.93, types FF -1.18, SI -0.184, FC 0.386, SL 0.834, CU 0.784, CH 0.686,
+    // FS 0.79.
+    scale: 0.904,
+    types: { FF: -0.983, SI: -0.299, FC: 0.45, SL: 0.781, CU: 0.67, CH: 0.612, FS: 0.445 },
     groups: { fastball: ['FF', 'SI', 'FC'], breaking: ['SL', 'CU'], offspeed: ['CH', 'FS'] }
   };
 
@@ -164,8 +167,10 @@
   // after item 5); the regulars within 0.01 runs.
   // Session 36, after step 2.1g and the new WORTH and ARSENAL (the same 4,000 organizations): the starter's +0.33, the average
   // reliever's +0.42 (were +0.42 / +0.47: the grades' narrower ladders and the eased lean against Velocity); the regulars within 0.01.
-  const BASE = { hit: { C: -0.0615, '1B': -0.0146, '2B': -0.0265, '3B': -0.0165, SS: -0.0167, LF: -0.0095, CF: 0.032, RF: -0.0013, DH: -0.0147 }, pit: 0.323,
-    rel: 0.3995, arsenal: { arsenal: 2.85, fastball: 1.02, breaking: 0.70, offspeed: 0.42 } };
+  // Session 40, on the 0.980 ball with the new WORTH and ARSENAL (the same 4,000 organizations): the starter's +0.357, the average
+  // reliever's +0.433 (were +0.323 / +0.400); the regulars 0.003-0.012 runs lower (each run a little cheaper on the livelier ball).
+  const BASE = { hit: { C: -0.0656, '1B': -0.0245, '2B': -0.0313, '3B': -0.024, SS: -0.0196, LF: -0.016, CF: 0.0293, RF: -0.0083, DH: -0.0271 }, pit: 0.3574,
+    rel: 0.4327, arsenal: { arsenal: 2.75, fastball: 0.99, breaking: 0.69, offspeed: 0.42 } };
 
   const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
   const PIT = ['velocity', 'command', 'deception'];
