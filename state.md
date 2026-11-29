@@ -1351,3 +1351,6 @@ Branch `claude/baseball3-session-40-step-24-clus99`, committed and pushed, **not
 - Restore of an older backup upgrades it on the way in, so the current franchise stays the backup.
 - The day a save summary shows is the status line's ("Day N" is the next day to play), the Export file's name too.
 - M2 marked done in docs/plan.md, with its detail kept under "Current milestones" until M3's plan is written.
+
+**M3's design interview** (answers as they come; the summary follows):
+1. **Opening the page** (owner's choice): with a franchise saved, the page opens **straight to Home**; New franchise, Quick Game (M4) and the saves sit in a menu (☰) in the top bar; only a first visit with no save shows a welcome page.
