@@ -48,3 +48,35 @@ body {
   border-radius: var(--radius);
 }
 .title-screen .version { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+/* The temporary franchise box (M2 step 2.4, Session 40; M3's screens replace it). */
+.franchise-box {
+  width: 100%;
+  max-width: 28rem;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.franchise-box h2 { margin: 0; font-size: 1.1rem; }
+.franchise-box p { margin: 0; }
+.franchise-box .note { color: var(--muted); font-size: 0.85rem; }
+.franchise-box .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+.franchise-box .btn, .franchise-box select {
+  font: inherit;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  max-width: 100%;
+}
+.franchise-box .btn { cursor: pointer; }
+.franchise-box .btn:hover { border-color: var(--accent); }
+.franchise-box .msg { min-height: 1.4em; font-size: 0.9rem; }
+.franchise-box .msg.bad { color: #b3261e; }
+@media (prefers-color-scheme: dark) { .franchise-box .msg.bad { color: #f2b8b5; } }
