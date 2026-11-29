@@ -104,9 +104,11 @@
       up.role = 'SP';
       org.reserves = org.reserves.filter((x) => x !== up);
       if (lr) { org.relievers[org.relievers.indexOf(lr)] = p; org.reserves.push(lr); } else org.relievers.push(p);
-      break; // one swap at most: the bullpen has one long man
+      org.starters = rot;
+      return true; // one swap at most: the bullpen has one long man
     }
     org.starters = rot;
+    return false;
   }
 
   const PEN = ['CL', 'SU', 'SU', 'MR', 'MR', 'MR', 'MR'];
@@ -126,26 +128,32 @@
     const rng = B3.rng.create('league:' + seed), ctx = B3.players.context();
     const list = B3.teams.list;
     const teams = list.map((t) => Object.assign({}, t, { org: B3.players.squad(rng, ctx) }));
-    for (const t of teams) roles(t.org);
+    const swapped = teams.map((t) => roles(t.org));
     // The balance: targets by drawn rank, then shift each organization to its target.
     const w0 = teams.map((t) => war(t.org)), mean0 = w0.reduce((a, b) => a + b, 0) / w0.length;
     const order = teams.map((t, i) => i).sort((a, b) => w0[b] - w0[a] || a - b);
     const n = teams.length;
     order.forEach((i, rank) => { teams[i].target = 81 + BALANCE.spread * qnorm(1 - (rank + 0.5) / n); teams[i].level = 0; });
     // Points of rating a win (measured on the league itself: shift everyone by one point and read the change).
-    for (let pass = 0; pass < BALANCE.rounds; pass++) {
-      for (const t of teams) {
-        const now = 81 + war(t.org) - mean0;
-        const probe = JSON.parse(JSON.stringify(t.org));
-        shiftOrg(probe, 2);
-        const per = (war(probe) - war(t.org)) / 2; // wins a point for this organization
-        const d = Math.max(-15, Math.min(15, (t.target - now) / Math.max(0.5, per)));
-        if (Math.abs(d) < 0.05) continue;
-        shiftOrg(t.org, d);
-        t.level += d;
+    const balance = (list) => {
+      for (let pass = 0; pass < BALANCE.rounds; pass++) {
+        for (const t of list) {
+          const now = 81 + war(t.org) - mean0;
+          const probe = JSON.parse(JSON.stringify(t.org));
+          shiftOrg(probe, 2);
+          const per = (war(probe) - war(t.org)) / 2; // wins a point for this organization
+          const d = Math.max(-15, Math.min(15, (t.target - now) / Math.max(0.5, per)));
+          if (Math.abs(d) < 0.05) continue;
+          shiftOrg(t.org, d);
+          t.level += d;
+        }
       }
-    }
-    // The shift can reorder them: the rotation ace first again, and the short relievers' roles by overall (as B3.players).
+    };
+    balance(teams);
+    // The shift can make a starter wild (Session 40: Command 41 shifted to 40), so the rule runs again where no swap was made,
+    // and a team that swaps now is balanced again; then the rotation ace first again, and the short relievers' roles by
+    // overall (as B3.players).
+    balance(teams.filter((t, i) => !swapped[i] && roles(t.org)));
     for (const t of teams) order2(t.org);
     const wars = teams.map((t) => war(t.org)), mean = wars.reduce((a, b) => a + b, 0) / n;
     teams.forEach((t, i) => {
