@@ -1356,3 +1356,4 @@ Branch `claude/baseball3-session-40-step-24-clus99`, committed and pushed, **not
 1. **Opening the page** (owner's choice): with a franchise saved, the page opens **straight to Home**; New franchise, Quick Game (M4) and the saves sit in a menu (☰) in the top bar; only a first visit with no save shows a welcome page.
 2. **New franchise** (owner's choice): it asks only for the team (one of the 30); **renaming and recoloring wait** for a later step (3.3 or after M4), which keeps step 3.1 smaller.
 3. **Sim controls** (owner's choice): **on Home only**, in its "Today" card (sim today, a week, a month, to a date, to the end); other pages stay clean.
+4. **Alerts and news** (owner's choice): **your team's alerts live in Manage Team's overview** (an agenda of what needs your attention: injuries, the staff's moves, roster trouble); Home shows a count that links there, plus the league's news ("Around the league").
