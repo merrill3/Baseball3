@@ -151,9 +151,12 @@
       var tw = r() < 0.25 ? '<animate attributeName="opacity" values="1;.25;1" dur="' + (2 + r() * 3).toFixed(1) + 's" repeatCount="indefinite"/>' : '';
       s += '<circle cx="' + (r() * 100).toFixed(1) + '%" cy="' + (r() * 62).toFixed(1) + '%" r="' + (0.5 + r() * 0.9).toFixed(2) + '" fill="#fff" opacity="' + (0.4 + r() * 0.6).toFixed(2) + '">' + tw + '</circle>';
     }
-    var ph = SKS.moonPhase(env.day), off = 20 * (1 - Math.abs(ph - 0.5) * 2), dx = ph < 0.5 ? -off : off;
-    return s + '</g><svg x="88%" y="37%" overflow="visible" style="opacity:var(--moon)"><defs><clipPath id="mc' + id + '"><circle r="10"/></clipPath><radialGradient id="mg' + id + '"><stop offset=".4" stop-color="#f3efe0" stop-opacity=".35"/><stop offset="1" stop-color="#f3efe0" stop-opacity="0"/></radialGradient></defs>' +
-      '<circle r="26" fill="url(#mg' + id + ')"/><circle r="10" fill="#f3efe0"/><circle cx="' + f1(dx) + '" r="10.4" style="fill:var(--sky-0)" opacity=".93" clip-path="url(#mc' + id + ')"/></svg></svg>';
+    // the moon: only its lit part is drawn (the bright limb plus the terminator's half-ellipse), so the dark side is
+    // the night itself; waxing lit on the right, waning on the left
+    var ph = SKS.moonPhase(env.day), illum = (1 - Math.cos(2 * Math.PI * ph)) / 2, mr = 10, rx = Math.abs(Math.cos(2 * Math.PI * ph)) * mr, cres = ph < 0.25 || ph > 0.75;
+    var lit = 'M0,' + -mr + ' A' + mr + ',' + mr + ' 0 0 1 0,' + mr + ' A' + f1(rx) + ',' + mr + ' 0 0 ' + (cres ? 0 : 1) + ' 0,' + -mr + ' Z';
+    return s + '</g><svg x="88%" y="37%" overflow="visible" style="opacity:var(--moon)"><defs><radialGradient id="mg' + id + '"><stop offset=".4" stop-color="#f3efe0" stop-opacity="' + (0.12 + 0.24 * illum).toFixed(2) + '"/><stop offset="1" stop-color="#f3efe0" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle cx="' + f1((ph < 0.5 ? 1 : -1) * (1 - illum) * 7) + '" r="' + f1(12 + 14 * illum) + '" fill="url(#mg' + id + ')"/><path d="' + lit + '" fill="#f3efe0"' + (ph >= 0.5 ? ' transform="scale(-1,1)"' : '') + '/></svg></svg>';
   };
 
   // ---------------------------------------------------------------- the scene behind the deck (static)
