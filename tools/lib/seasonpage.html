@@ -1,0 +1,306 @@
+<title>Diamond Dash Season Sim</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: a scorebook ledger. One sticky bar with the season's line and six views; each view is a stack of ruled tables. */
+:root {
+  --bg: #F2F5F4; --surface: #FFFFFF; --ink: #15212A; --muted: #586773; --line: #D5DDDF; --rule: #E7ECED;
+  --grass: #2B7A4B; --grass-soft: #DDEEE3; --clay: #B4502C; --clay-soft: #F6E3DA;
+  --ok: #2B7A4B; --near: #9A6A00; --near-soft: #F7EDCF; --off: #B23A2E; --off-soft: #F7DEDA;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1417; --surface: #151D21; --ink: #E2E9EC; --muted: #93A2AB; --line: #2A363C; --rule: #1E292E;
+  --grass: #5DBE88; --grass-soft: #173226; --clay: #E2805B; --clay-soft: #3A2219;
+  --ok: #5DBE88; --near: #E2B64F; --near-soft: #352B12; --off: #EE7A6C; --off-soft: #3B1E1A; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E1417; --surface: #151D21; --ink: #E2E9EC; --muted: #93A2AB; --line: #2A363C; --rule: #1E292E;
+  --grass: #5DBE88; --grass-soft: #173226; --clay: #E2805B; --clay-soft: #3A2219;
+  --ok: #5DBE88; --near: #E2B64F; --near-soft: #352B12; --off: #EE7A6C; --off-soft: #3B1E1A; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1240px; margin: 0 auto; }
+header.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-block: 10px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 1.55rem; letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
+h1 span { color: var(--grass); }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a { font-family: var(--display); font-weight: 600; font-size: 1.02rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+  text-decoration: none; padding: 4px 10px; border-radius: 4px; }
+nav a:hover { color: var(--ink); background: var(--rule); }
+nav a[aria-current="page"] { color: var(--surface); background: var(--ink); }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--grass); outline-offset: 2px; }
+main .wrap { padding-block: 20px 48px; display: grid; gap: 22px; }
+.lede { color: var(--muted); max-width: 72ch; margin: 0; }
+.lede b { color: var(--ink); font-weight: 600; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 8px; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 1.1rem; letter-spacing: 0.03em; margin: 0 0 6px; color: var(--muted); text-transform: uppercase; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 22px; }
+.two > * { min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 14px 10px; min-width: 0; }
+.stack { display: grid; gap: 16px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+th, td { padding: 4px 7px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--display); font-weight: 600; font-size: 0.86rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);
+  border-bottom: 1px solid var(--line); }
+th.l, td.l { text-align: left; }
+th.sort { cursor: pointer; user-select: none; }
+th.sort:hover { color: var(--ink); }
+th.on { color: var(--grass); }
+th.on::after { content: " \25BE"; }
+th.on.up::after { content: " \25B4"; }
+tbody tr:hover td { background: var(--rule); }
+tr.line td { border-bottom: 2px solid var(--clay); }
+.team { display: inline-flex; align-items: center; gap: 7px; }
+.chip { width: 14px; height: 14px; border-radius: 3px; flex: none; box-shadow: inset 0 0 0 1px rgba(127,127,127,0.25); }
+.mark { font-family: var(--display); font-weight: 700; font-size: 0.78rem; color: var(--grass); margin-left: 4px; }
+.mark.w { color: var(--clay); }
+.muted { color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 10px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.seg button { font: 600 0.88rem var(--display); letter-spacing: 0.05em; text-transform: uppercase; background: var(--surface); color: var(--muted);
+  border: 0; padding: 5px 11px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+select, input[type="search"] { font: inherit; font-size: 0.9rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 5px; padding: 4px 8px; }
+label.check { display: inline-flex; gap: 6px; align-items: center; font-size: 0.9rem; color: var(--muted); }
+.leaders { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.leaders .panel { padding: 10px 12px 6px; }
+.leaders ol { list-style: none; margin: 0; padding: 0; }
+.leaders li { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--rule); font-size: 0.9rem; }
+.leaders li:last-child { border-bottom: 0; }
+.leaders li:first-child { font-weight: 600; }
+.leaders .v { font-variant-numeric: tabular-nums; }
+.leaders .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill { display: inline-block; font: 700 0.76rem var(--display); letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 7px; border-radius: 10px; }
+.pill.in { color: var(--ok); background: var(--grass-soft); }
+.pill.near { color: var(--near); background: var(--near-soft); }
+.pill.off { color: var(--off); background: var(--off-soft); }
+.pill.info { color: var(--muted); background: var(--rule); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; font-size: 0.92rem; color: var(--muted); }
+.facts b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.note { font-size: 0.88rem; color: var(--muted); max-width: 80ch; margin: 6px 0 0; }
+#loading { padding: 40px 0; color: var(--muted); }
+@media (max-width: 560px) { h1 { font-size: 1.3rem; } nav a { font-size: 0.92rem; padding: 3px 7px; } th, td { padding: 4px 5px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="bar"><div class="wrap">
+  <h1>Diamond Dash <span>Season Sim</span></h1>
+  <nav id="nav" aria-label="Views">
+    <a href="#standings">Standings</a><a href="#leaders">Leaders</a><a href="#hitters">Hitters</a><a href="#pitchers">Pitchers</a><a href="#teams">Teams</a><a href="#checks">Checks</a>
+  </nav>
+</div></header>
+<main><div class="wrap" id="app"><p id="loading">Loading the season&hellip;</p></div></main>
+
+<script>
+(function () {
+  'use strict';
+  var app = document.getElementById('app');
+  var D = null, TEAM = {};
+  var VIEWS = ['standings', 'leaders', 'hitters', 'pitchers', 'teams', 'checks'];
+  var state = { leaders: 'UL', hit: { lg: 'all', team: 'all', q: true, set: 'std', sort: 'OPS', up: false, find: '' },
+    pit: { lg: 'all', team: 'all', q: false, set: 'std', sort: 'ip', up: false, find: '', role: 'all' } };
+  try { var saved = JSON.parse(localStorage.getItem('b3-season-page') || 'null'); if (saved && saved.leaders) state.leaders = saved.leaders; } catch (e) { /* no storage */ }
+  function remember() { try { localStorage.setItem('b3-season-page', JSON.stringify({ leaders: state.leaders })); } catch (e) { /* no storage */ } }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function f3(x) { return x === null || x === undefined ? '' : (x < 1 && x >= 0 ? x.toFixed(3).slice(1) : x.toFixed(3)); }
+  function fx(x, d) { return x === null || x === undefined ? '' : Number(x).toFixed(d); }
+  function chip(id) { var t = TEAM[id]; return '<span class="chip" style="background:linear-gradient(135deg,' + t.colors[0] + ' 55%,' + t.colors[1] + ' 55%)"></span>'; }
+  function teamCell(id, full) { var t = TEAM[id]; return '<span class="team">' + chip(id) + esc(full ? t.full : t.id) + '</span>'; }
+  function pct(r) { return f3(r.pct); }
+  function rec(a) { return a[0] + '-' + a[1]; }
+  function streak(s) { return s > 0 ? 'W' + s : 'L' + (-s); }
+  function gb(x) { return x === 0 ? '\u2014' : (x % 1 ? x.toFixed(1) : String(x)); }
+
+  function route() {
+    var v = (location.hash || '').slice(1);
+    if (VIEWS.indexOf(v) < 0) v = 'standings';
+    var links = document.querySelectorAll('#nav a');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('aria-current', links[i].getAttribute('href') === '#' + v ? 'page' : 'false');
+    if (!D) return;
+    ({ standings: standings, leaders: leaders, hitters: hitters, pitchers: pitchers, teams: teams, checks: checks })[v]();
+  }
+
+  function intro() {
+    var tb = D.extra.map(function (x) {
+      var w = x.score[0] > x.score[1] ? x.away : x.home, l = w === x.away ? x.home : x.away;
+      return TEAM[w].full + ' beat ' + TEAM[l].full + ' ' + Math.max(x.score[0], x.score[1]) + '-' + Math.min(x.score[0], x.score[1]) + ' (' + (x['for'] === 'division' ? 'division title' : 'wild card') + ')';
+    });
+    return '<p class="lede">One simulated 162-game season of a new league (seed <b>' + esc(D.seed) + '</b>), played by the engine as it stands after M2 step 2.2: <b>' +
+      D.games.toLocaleString() + '</b> games' + (D.seconds ? ' in <b>' + D.seconds + ' s</b>' : '') + '. ' +
+      (tb.length ? 'Tiebreaker game' + (tb.length > 1 ? 's' : '') + ' (they count in the season\'s stats): ' + esc(tb.join('; ')) + '. ' : 'No tiebreaker games were needed. ') +
+      'Lineups are fixed and relievers have no rest yet (step 2.3), so the regulars play every game and a few middle relievers pitch almost daily.</p>';
+  }
+
+  // ---- Standings ----
+  function standings() {
+    var html = intro() + '<div class="two">';
+    D.standings.leagues.forEach(function (lg) {
+      var post = D.post ? D.post.leagues[lg.id] : null;
+      var mark = function (id) { if (!post) return ''; if (post.division.indexOf(id) >= 0) return '<span class="mark" title="Division winner">y</span>'; if (post.wild.indexOf(id) >= 0) return '<span class="mark w" title="Wild card">w</span>'; return ''; };
+      html += '<section class="stack"><h2>' + esc(lg.name) + '</h2>';
+      lg.divisions.forEach(function (d) {
+        html += '<div class="panel"><h3>' + esc(d.name) + '</h3><div class="scroll"><table><thead><tr><th class="l">Team</th><th>W</th><th>L</th><th>Pct</th><th>GB</th><th>Diff</th><th>Home</th><th>Away</th><th>L10</th><th>Strk</th></tr></thead><tbody>';
+        d.teams.forEach(function (r) {
+          var l10 = r.last10.split('').filter(function (c) { return c === 'W'; }).length;
+          html += '<tr><td class="l">' + teamCell(r.id, true) + mark(r.id) + '</td><td>' + r.W + '</td><td>' + r.L + '</td><td>' + pct(r) + '</td><td>' + gb(r.GB) +
+            '</td><td>' + (r.diff > 0 ? '+' : '') + r.diff + '</td><td>' + rec(r.home) + '</td><td>' + rec(r.away) + '</td><td>' + l10 + '-' + (r.last10.length - l10) + '</td><td>' + streak(r.streak) + '</td></tr>';
+        });
+        html += '</tbody></table></div></div>';
+      });
+      html += '<div class="panel"><h3>Wild card</h3><div class="scroll"><table><thead><tr><th class="l">Team</th><th>W</th><th>L</th><th>Pct</th><th title="Games ahead of (+) or behind the third wild card">WCGB</th><th>Diff</th></tr></thead><tbody>';
+      lg.wild.forEach(function (r, i) {
+        html += '<tr' + (i === 2 ? ' class="line"' : '') + '><td class="l">' + teamCell(r.id, true) + mark(r.id) + '</td><td>' + r.W + '</td><td>' + r.L + '</td><td>' + pct(r) + '</td><td>' +
+          (i < 3 ? (r.GB ? '+' + gb(r.GB) : '\u2014') : gb(r.GB)) + '</td><td>' + (r.diff > 0 ? '+' : '') + r.diff + '</td></tr>';
+      });
+      html += '</tbody></table></div><p class="note">The line under the third team is the last postseason spot: 3 division winners (y) and 3 wild cards (w) a league.</p></div></section>';
+    });
+    app.innerHTML = html + '</div>';
+  }
+
+  // ---- Leaders ----
+  function leaders() {
+    var scopes = [['UL', 'United League'], ['DL', 'Diamond League'], ['all', 'All 30 teams']];
+    var html = '<div class="controls"><div class="seg" role="group" aria-label="League">' + scopes.map(function (s) {
+      return '<button type="button" data-scope="' + s[0] + '" aria-pressed="' + (state.leaders === s[0]) + '">' + s[1] + '</button>';
+    }).join('') + '</div><span class="muted">Rate stats need 3.1 plate appearances or 1 inning a team game (MLB\'s rules).</span></div>';
+    var L = D.leaders[state.leaders];
+    ['bat', 'pit'].forEach(function (kind) {
+      html += '<h2>' + (kind === 'bat' ? 'Batting' : 'Pitching') + '</h2><div class="leaders">';
+      D.cats[kind].forEach(function (c) {
+        var rows = L[c.k] || [];
+        var dec = c.dec === undefined ? 0 : c.dec;
+        html += '<div class="panel"><h3>' + esc(c.name || c.k) + '</h3><ol>' + rows.map(function (r) {
+          var v = dec === 3 ? f3(r.value) : c.k === 'ip' ? ipText(r.value) : fx(r.value, dec);
+          return '<li><span class="who">' + teamCell(r.team) + ' ' + esc(r.name) + '</span><span class="v">' + v + '</span></li>';
+        }).join('') + '</ol></div>';
+      });
+      html += '</div>';
+    });
+    app.innerHTML = html;
+    var bs = app.querySelectorAll('[data-scope]');
+    for (var i = 0; i < bs.length; i++) bs[i].addEventListener('click', function () { state.leaders = this.getAttribute('data-scope'); remember(); leaders(); });
+  }
+  function ipText(ip) { var o = Math.round(ip * 3); return Math.floor(o / 3) + '.' + (o % 3); }
+
+  // ---- Player tables ----
+  var HIT_COLS = {
+    std: [['G'], ['PA'], ['AB'], ['R'], ['H'], ['2B'], ['3B'], ['HR'], ['RBI'], ['BB'], ['HBP'], ['K'], ['SB'], ['CS'], ['AVG', 3], ['OBP', 3], ['SLG', 3], ['OPS', 3]],
+    mod: [['PA'], ['AVG', 3], ['OBP', 3], ['SLG', 3], ['OPS', 3], ['OPSp', 0, 'OPS+'], ['wOBA', 3], ['wRCp', 0, 'wRC+'], ['BABIP', 3], ['Kp', 1, 'K%'], ['BBp', 1, 'BB%'], ['ovr', 0, 'Ovr']],
+    dia: [['PA'], ['chase', 1, 'Chase%'], ['slChase', 1, 'Chase near%', 'Swings at pitches just outside the zone (Savant\'s shadow band): the strike-looking ones'], ['whiff', 1, 'Whiff%'],
+      ['sq', 1, 'Sq-up%', 'Squared-up % per contact (Savant\'s: 80% of the most that swing could give)'], ['ev', 1, 'EV'], ['hard', 1, 'Hard%'], ['brl', 1, 'Barrel%'],
+      ['laSd', 1, 'LA sd', 'Launch-angle spread (degrees)'], ['rvSw', 1, 'Swing runs', 'Run value of his swings (count run values)'], ['rvTk', 1, 'Take runs', 'Run value of his takes']]
+  };
+  var PIT_COLS = {
+    std: [['G'], ['GS'], ['W'], ['L'], ['SV'], ['HLD'], ['BS'], ['IP', -1], ['H'], ['ER'], ['HR'], ['BB'], ['HBP'], ['K'], ['ERA', 2], ['WHIP', 2]],
+    mod: [['IP', -1], ['QS'], ['ERA', 2], ['ERAp', 0, 'ERA+'], ['FIP', 2], ['WHIP', 2], ['Kp', 1, 'K%'], ['BBp', 1, 'BB%'], ['KBBp', 1, 'K-BB%'], ['ovr', 0, 'Ovr']],
+    dia: [['IP', -1], ['zone', 1, 'Zone%'], ['chase', 1, 'Chase%'], ['whiff', 1, 'Whiff%'], ['ev', 1, 'EV against'], ['hard', 1, 'Hard%'], ['brl', 1, 'Barrel%'], ['rv', 1, 'Pitch runs', 'Runs saved on his pitches (count run values)']]
+  };
+  var LOW = { ERA: 1, FIP: 1, WHIP: 1, BBp: 1, BB: 0 };
+
+  function playerTable(kind) {
+    var st = state[kind === 'hit' ? 'hit' : 'pit'], rows = kind === 'hit' ? D.hitters : D.pitchers, COLS = kind === 'hit' ? HIT_COLS : PIT_COLS;
+    var cols = COLS[st.set];
+    var lead = kind === 'hit' ? [['pos', null, 'Pos'], ['age', null, 'Age']] : [['role', null, 'Role'], ['age', null, 'Age']];
+    var teams = D.teams.slice().sort(function (a, b) { return a.full < b.full ? -1 : 1; });
+    var html = '<div class="controls">' +
+      '<div class="seg" role="group" aria-label="Columns">' + [['std', 'Standard'], ['mod', 'Modern'], ['dia', 'Diagnostics']].map(function (s) {
+        return '<button type="button" data-set="' + s[0] + '" aria-pressed="' + (st.set === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div>' +
+      '<select id="' + kind + '-lg" aria-label="League"><option value="all">Both leagues</option>' + D.leagues.map(function (l) { return '<option value="' + l.id + '"' + (st.lg === l.id ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join('') + '</select>' +
+      '<select id="' + kind + '-team" aria-label="Team"><option value="all">Every team</option>' + teams.map(function (t) { return '<option value="' + t.id + '"' + (st.team === t.id ? ' selected' : '') + '>' + esc(t.full) + '</option>'; }).join('') + '</select>' +
+      (kind === 'pit' ? '<select id="pit-role" aria-label="Role"><option value="all">Every role</option><option value="SP"' + (st.role === 'SP' ? ' selected' : '') + '>Starters</option><option value="RP"' + (st.role === 'RP' ? ' selected' : '') + '>Relievers</option></select>' : '') +
+      '<label class="check"><input type="checkbox" id="' + kind + '-q"' + (st.q ? ' checked' : '') + '> ' + (kind === 'hit' ? 'Qualified only' : 'Qualified starters only') + '</label>' +
+      '<input type="search" id="' + kind + '-find" placeholder="Find a player" value="' + esc(st.find) + '" aria-label="Find a player"></div>';
+    var list = rows.filter(function (r) {
+      if (st.lg !== 'all' && r.lg !== st.lg) return false;
+      if (st.team !== 'all' && r.team !== st.team) return false;
+      if (st.q && !r.q) return false;
+      if (kind === 'pit' && st.role === 'SP' && r.role !== 'SP') return false;
+      if (kind === 'pit' && st.role === 'RP' && r.role === 'SP') return false;
+      if (st.find && r.name.toLowerCase().indexOf(st.find.toLowerCase()) < 0) return false;
+      return true;
+    });
+    var key = st.sort === 'IP' ? 'ip' : st.sort;
+    list.sort(function (a, b) {
+      var x = a[key], y = b[key];
+      if (typeof x === 'string' || typeof y === 'string') return (st.up ? 1 : -1) * String(y).localeCompare(String(x));
+      x = x === null || x === undefined ? -1e9 : x; y = y === null || y === undefined ? -1e9 : y;
+      return st.up ? x - y : y - x;
+    });
+    var head = '<tr><th class="l sort' + (st.sort === 'name' ? ' on' + (st.up ? ' up' : '') : '') + '" data-k="name">Player</th><th class="l">Team</th>' +
+      lead.concat(cols).map(function (c) {
+        var k = c[0], on = st.sort === k || (k === 'IP' && st.sort === 'ip');
+        return '<th class="sort' + (c[1] === null ? ' l' : '') + (on ? ' on' + (st.up ? ' up' : '') : '') + '" data-k="' + k + '"' + (c[3] ? ' title="' + esc(c[3]) + '"' : '') + '>' + esc(c[2] || k) + '</th>';
+      }).join('') + '</tr>';
+    var body = list.map(function (r) {
+      return '<tr><td class="l">' + esc(r.name) + '</td><td class="l">' + teamCell(r.team) + '</td>' + lead.concat(cols).map(function (c) {
+        var v = r[c[0]], d = c[1];
+        var s = d === null || d === undefined ? (v === null || v === undefined ? '' : esc(v)) : d === -1 ? esc(v) : d === 3 ? f3(v) : fx(v, d);
+        return '<td' + (d === null ? ' class="l"' : '') + '>' + s + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    html += '<div class="panel"><div class="scroll"><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+      '<p class="note">' + list.length + ' players. Click a column to sort. ' + (kind === 'hit' ? 'OPS+ and wRC+ adjust for each park (100 is the league average).' :
+        'ERA+ adjusts for each park (100 is average); FIP\'s constant makes the league\'s FIP its ERA (' + D.constants.FIP + ').') +
+      (st.set === 'dia' ? ' Diagnostics are the Archive\'s advanced view (DESIGN.md section 10); the game stores their counts from this step on.' : '') + '</p></div>';
+    app.innerHTML = '<h2>' + (kind === 'hit' ? 'Hitters' : 'Pitchers') + '</h2>' + html;
+    var view = kind === 'hit' ? hitters : pitchers;
+    app.querySelectorAll('[data-set]').forEach(function (b) { b.addEventListener('click', function () { st.set = this.getAttribute('data-set'); view(); }); });
+    app.querySelectorAll('th.sort').forEach(function (th) { th.addEventListener('click', function () {
+      var k = this.getAttribute('data-k'); if (k === 'IP') k = 'ip';
+      if (st.sort === k) st.up = !st.up; else { st.sort = k; st.up = !!LOW[k] || k === 'name' || k === 'pos' || k === 'role'; }
+      view(); }); });
+    document.getElementById(kind + '-lg').addEventListener('change', function () { st.lg = this.value; view(); });
+    document.getElementById(kind + '-team').addEventListener('change', function () { st.team = this.value; view(); });
+    document.getElementById(kind + '-q').addEventListener('change', function () { st.q = this.checked; view(); });
+    if (kind === 'pit') document.getElementById('pit-role').addEventListener('change', function () { st.role = this.value; view(); });
+    var find = document.getElementById(kind + '-find');
+    find.addEventListener('input', function () { st.find = this.value; var pos = this.selectionStart; view(); var f = document.getElementById(kind + '-find'); f.focus(); f.setSelectionRange(pos, pos); });
+  }
+  function hitters() { playerTable('hit'); }
+  function pitchers() { playerTable('pit'); }
+
+  // ---- Teams ----
+  var tsort = { k: 'W', up: false };
+  function teams() {
+    var cols = [['W'], ['L'], ['expected', 0, 'Exp W', 'Wins expected from its players before the season'], ['ovr', 0, 'Ovr'], ['RS'], ['RA'], ['AVG', 3], ['OBP', 3], ['SLG', 3], ['OPSp', 0, 'OPS+'], ['HR'], ['SB'],
+      ['ERA', 2], ['FIP', 2], ['Kp', 1, 'K%'], ['BBp', 1, 'BB%'], ['SV'], ['E'], ['FPCT', 3], ['pf', 3, 'Park', 'Park factor for a season\'s stats (half the park\'s effect on runs)']];
+    var list = D.teams.slice().sort(function (a, b) { var x = a[tsort.k], y = b[tsort.k]; if (typeof x === 'string') return (tsort.up ? 1 : -1) * y.localeCompare(x); return tsort.up ? x - y : y - x; });
+    var html = '<h2>Teams</h2><div class="panel"><div class="scroll"><table><thead><tr><th class="l sort' + (tsort.k === 'full' ? ' on' + (tsort.up ? ' up' : '') : '') + '" data-k="full">Team</th>' +
+      cols.map(function (c) { return '<th class="sort' + (tsort.k === c[0] ? ' on' + (tsort.up ? ' up' : '') : '') + '" data-k="' + c[0] + '"' + (c[3] ? ' title="' + esc(c[3]) + '"' : '') + '>' + esc(c[2] || c[0]) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + list.map(function (t) {
+        return '<tr><td class="l">' + teamCell(t.id, true) + '</td>' + cols.map(function (c) { var v = t[c[0]]; return '<td>' + (c[1] === 3 ? f3(v) : c[1] !== undefined ? fx(v, c[1]) : v) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div><p class="note">League: OBP ' + f3(D.constants.OBP) + ', SLG ' + f3(D.constants.SLG) + ', ERA ' + D.constants.ERA +
+      '; wOBA weights (MLB 2024\'s, scaled so the league\'s wOBA is its OBP): ' + Object.keys(D.constants.w).map(function (k) { return k + ' ' + D.constants.w[k]; }).join(', ') + '.</p></div>';
+    app.innerHTML = html;
+    app.querySelectorAll('th.sort').forEach(function (th) { th.addEventListener('click', function () { var k = this.getAttribute('data-k');
+      if (tsort.k === k) tsort.up = !tsort.up; else { tsort.k = k; tsort.up = k === 'full' || k === 'RA' || k === 'ERA' || k === 'FIP' || k === 'E' || k === 'BBp' || k === 'L'; } teams(); }); });
+  }
+
+  // ---- Checks ----
+  function checks() {
+    var counts = { in: 0, near: 0, off: 0 };
+    D.real.forEach(function (r) { if (counts[r.status] !== undefined) counts[r.status]++; });
+    var html = '<h2>Checks</h2><p class="lede">The season against DESIGN.md\'s targets (section 7\'s per-league table and section 8\'s workloads) and MLB\'s leaders (Claude\'s rough reading of 2021&ndash;2025, not research). <b>' +
+      counts['in'] + '</b> inside, <b>' + counts.near + '</b> near, <b>' + counts.off + '</b> off. Most misses come from what step 2.3 adds: regulars\' days off and bullpen rest.</p><div class="panel"><div class="scroll"><table><thead><tr><th class="l">League</th><th class="l">Group</th><th class="l">Measure</th><th>Value</th><th class="l">Target</th><th class="l">Result</th></tr></thead><tbody>' +
+      D.real.map(function (r) { return '<tr><td class="l">' + (r.league === 'both' ? 'Both' : r.league) + '</td><td class="l">' + esc(r.group) + '</td><td class="l">' + esc(r.measure) + '</td><td>' + esc(r.text) +
+        '</td><td class="l muted">' + esc(r.target) + '</td><td class="l"><span class="pill ' + r.status + '">' + r.status + '</span></td></tr>'; }).join('') + '</tbody></table></div></div>';
+    app.innerHTML = html;
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+  fetch('season.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    D = d;
+    D.teams.forEach(function (t) { TEAM[t.id] = t; });
+    route();
+  }).catch(function (e) { app.innerHTML = '<p class="lede">The season\'s data (season.json) could not be loaded: ' + esc(e.message) + '. Rebuild the page with node tools/seasonpage.js.</p>'; });
+})();
+</script>

@@ -112,7 +112,6 @@ function main() {
 // the MLB leader ranges are Claude's rough reading of 2021-2025 seasons (general knowledge, not research).
 function report(B3, L, S, ms, tBuild, bytes, played) {
   const C = B3.stats.constants(L, S);
-  const hit = B3.stats.players(L, S, 'bat', C), pit = B3.stats.players(L, S, 'pit', C);
   const f3 = (x) => x.toFixed(3).replace(/^0/, ''), f2 = (x) => x.toFixed(2), f1 = (x) => x.toFixed(1);
   console.log('Season of league ' + S.seed + ': ' + played + ' games (' + S.extra.length + ' tiebreaker' + (S.extra.length === 1 ? '' : 's') + '), ' +
     (ms / 1000).toFixed(1) + ' s in one process (the league built in ' + tBuild + ' ms); the season as JSON ' + (bytes / 1e6).toFixed(2) + ' MB');
@@ -128,24 +127,12 @@ function report(B3, L, S, ms, tBuild, bytes, played) {
   const mean = wins.reduce((a, b) => a + b, 0) / wins.length;
   console.log('  wins: most ' + Math.max.apply(null, wins) + ', fewest ' + Math.min.apply(null, wins) + ', sd ' +
     f1(Math.sqrt(wins.reduce((a, b) => a + (b - mean) * (b - mean), 0) / wins.length)) + ' [MLB about 12]; postseason ' + JSON.stringify(S.post && S.post.leagues));
-  console.log('Per league (DESIGN.md section 7, the older targets; MLB 2021-2025 leaders, Claude\'s rough reading):');
-  for (const lg of ['UL', 'DL']) {
-    const q = hit.filter((r) => r.league === lg && r.qualified), qp = pit.filter((r) => r.league === lg && r.qualified);
-    const all = hit.filter((r) => r.league === lg), allp = pit.filter((r) => r.league === lg);
-    const top = (rows, f, low) => rows.slice().sort((a, b) => (low ? f(a) - f(b) : f(b) - f(a)))[0];
-    const champ = top(q, (r) => r.rate.AVG);
-    console.log('  ' + lg + ': qualified hitters ' + q.length + ' [MLB about 65 a league], starters ' + qp.length + ' [about 20-25]');
-    console.log('    batting champion ' + f3(champ.rate.AVG) + ' [.330-.350; MLB .310-.350]; .300 hitters ' + q.filter((r) => r.rate.AVG >= 0.2995).length +
-      ' [5-10]; under .240 ' + q.filter((r) => r.rate.AVG < 0.2395).length + ' (more than at .300); .600 SLG ' + q.filter((r) => r.rate.SLG >= 0.5995).length + ' [1-2, maybe 3-4]');
-    console.log('    starters with K% 28+ ' + qp.filter((r) => r.rate.Kp >= 28).length + ' [1-2, maybe 3-4]; ERA leader ' + f2(top(qp, (r) => r.rate.ERA, true).rate.ERA) +
-      ' [MLB 2.0-2.8]; FIP leader ' + f2(top(qp, (r) => r.rate.FIP, true).rate.FIP) + '; K-BB% leader ' + f1(top(qp, (r) => r.rate.KBBp).rate.KBBp) + ' [about 22-28]');
-    const best = (rows, k) => Math.max.apply(null, rows.map((r) => r.line[k]));
-    console.log('    leaders: HR ' + best(all, 'HR') + ' [45-60], RBI ' + best(all, 'RBI') + ' [120-145], R ' + best(all, 'R') + ' [115-135], H ' + best(all, 'H') +
-      ' [190-215], SB ' + best(all, 'SB') + ' [45-70]; W ' + best(allp, 'W') + ' [16-20], K ' + best(allp, 'K') + ' [230-290], SV ' + best(allp, 'SV') +
-      ' [38-50], HLD ' + best(allp, 'HLD') + ' [30-40], QS ' + best(allp, 'QS') + ' [20-25]');
-    const sp = allp.filter((r) => r.line.GS > 0), rp = allp.filter((r) => r.line.GS === 0);
-    const maxIp = Math.max.apply(null, sp.map((r) => r.rate.ip)), relIp = Math.max.apply(null, rp.map((r) => r.rate.ip)), relG = Math.max.apply(null, rp.map((r) => r.line.G));
-    console.log('    workload (DESIGN.md section 8): top starter ' + f1(maxIp) + ' innings [under about 210]; busiest reliever ' + f1(relIp) + ' innings [60-80], most games ' + relG + ' [at most about 75]');
+  console.log('Realism (DESIGN.md sections 7 and 8; MLB leader ranges are Claude\'s rough reading of 2021-2025; checks nothing):');
+  let last = '';
+  for (const r of require('./lib/seasonreal').rows(B3, L, S)) {
+    const head = r.league === 'both' ? 'League' : r.league + ' ' + r.group;
+    if (head !== last) { console.log('  ' + head + ':'); last = head; }
+    console.log('    ' + r.measure.padEnd(46) + r.text.padStart(7) + '  [' + r.target + ']' + (r.status === 'in' ? '' : r.status === 'info' ? '' : '  ' + r.status));
   }
 }
 
