@@ -54,7 +54,7 @@ module.exports = function (reg) {
         if (o[i][0] <= o[i - 1][0] + need) emergency++;
       }
     }
-    assert.ok(emergency <= S.notes.emergency, 'short rest only in the noted emergencies (' + emergency + ' > ' + S.notes.emergency + ')');
+    assert.ok(emergency <= S.notes.shortRest, 'short rest only in the noted emergencies (' + emergency + ' > ' + S.notes.shortRest + ')');
     for (const id in starts) {
       const s = starts[id];
       for (let i = 1; i < s.length; i++) assert.ok(s[i] - s[i - 1] >= R.starter, id + ' started on ' + (s[i] - s[i - 1] - 1) + ' days\' rest');
@@ -69,7 +69,7 @@ module.exports = function (reg) {
     const gt = B3.staff.gameTeam(L, S, tid, S.day);
     const cl = Object.keys(gt.roles).filter((id) => gt.roles[id] === 'CL');
     assert.ok(cl.length <= 1, 'one closer a day');
-    for (const id of gt.bullpen) assert.ok(B3.staff.ready(S, id, S.day) || gt.info.emergency > 0, id + ' is rested');
+    for (const id of gt.bullpen) assert.ok(B3.staff.ready(S, id, S.day) || gt.info.shortRest > 0, id + ' is rested');
     if (cl.length) {
       const first = o.pen.find((id) => gt.bullpen.indexOf(id) >= 0 && B3.staff.player(L, id).role !== 'LR');
       assert.strictEqual(cl[0], first, 'the closer is the first rested arm in the bullpen\'s order');
