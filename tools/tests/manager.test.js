@@ -371,7 +371,9 @@ module.exports = function (t) {
       const mid = (rate(230, 250) + rate(250, 270) + rate(270, 290)) / 3;
       return { deep: rate(300, 999), mid: mid, shallow: rate(0, 180) };
     };
-    const avg = run(27, 250), fast = run(30, 250);
+    // Session 39: 400 games (was 250): the medium bins hold only 10-25 catches each, and the less lively ball (BALL.live 0.98)
+    // moved a 250-game run's gap to 0.03 while 600 games read 0.12.
+    const avg = run(27, 400), fast = run(30, 400);
     assert.ok(avg.deep > 0.85, 'deep catches: ' + avg.deep); // Session 34: was > 0.9; about 35 deep catches in 250 games (sd about 0.045; 0.93 over 600 games)
     assert.ok(avg.shallow < 0.1, 'shallow catches: ' + avg.shallow);
     assert.ok(fast.mid > avg.mid + 0.05, 'faster runners tag more on medium catches: ' + fast.mid + ' vs ' + avg.mid);

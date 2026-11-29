@@ -215,7 +215,7 @@
     const o = S.org[tid];
     if (!o) fail('unknown team ' + tid);
     const t = L.byId(tid), P = (id) => player(L, id);
-    const info = { sat: [], subs: [], spot: null, shortRest: 0, outOfPos: 0 };
+    const info = { sat: [], subs: [], spot: null, shortRest: 0, outOfPos: 0, shortStart: 0 };
     const hitters = o.active.filter((id) => !P(id).pitches);
     const healthy = (id) => !out(S, id, day);
     // Planned days off: who owes a full game sits (at most one non-catcher; the catcher may sit too).
@@ -275,8 +275,18 @@
     if (!sp) {
       const lr = penAll.find((id) => P(id).role === 'LR' && startRest(S, id, day)) || penAll.find((id) => startRest(S, id, day));
       sp = lr || penAll.slice().sort((a, b) => readyDay(S, a) - readyDay(S, b))[0];
+      // Nobody in the bullpen: a starter on short rest, then a sore pitcher (day-to-day) on the roster, then any healthy
+      // reserve (an emergency recall past the option clock), the most rested first.
+      const most = (ids) => ids.slice().sort((a, b) => readyDay(S, a) - readyDay(S, b) || (a < b ? -1 : 1))[0];
+      if (!sp) sp = most(o.active.filter((id) => P(id).pitches && o.il.indexOf(id) < 0 && healthy(id)));
+      if (!sp) sp = most(o.active.filter((id) => P(id).pitches && o.il.indexOf(id) < 0));
+      if (!sp) {
+        sp = most(o.reserves.filter((id) => P(id).pitches && !S.inj[id]));
+        if (sp) { o.reserves.splice(o.reserves.indexOf(sp), 1); o.active.push(sp); log(S, day, tid, 'recall', sp, { emergency: true }); }
+      }
       if (!sp) fail(tid + ' has no pitcher on day ' + day);
       info.spot = sp;
+      if (!startRest(S, sp, day)) info.shortStart = 1; // a start on short rest (an emergency), for the checks
     }
     let pen = penAll.filter((id) => id !== sp && ready(S, id, day));
     if (pen.length < REST.minPen) {
@@ -412,6 +422,22 @@
           if (o.rot.indexOf(a) >= 0) o.rot[o.rot.indexOf(a)] = r;
           log(S, day, t.id, 'option', a);
           log(S, day, t.id, 'recall', r, { better: a });
+          changed = true;
+        }
+      }
+      // No more than 13 of a kind on hand (an emergency recall can leave one over): the weakest extra goes down (a pitcher
+      // outside the rotation; a hitter, keeping two catchers).
+      for (const pit of [true, false]) {
+        for (;;) {
+          const here = o.active.filter((id) => o.il.indexOf(id) < 0 && isP(L, id) === pit);
+          if (here.length <= 13) break;
+          const cand = here.filter((id) => (pit ? o.rot.indexOf(id) < 0 : !(player(L, id).pos === 'C' && catchers(L, here) <= MOVES.catchers)))
+            .sort((a, b) => value(L, a) - value(L, b) || (a < b ? -1 : 1));
+          const x = cand[0];
+          if (!x) break;
+          o.active.splice(o.active.indexOf(x), 1); o.reserves.push(x); o.down[x] = day; delete o.fill[x];
+          for (const pos in o.reg) if (o.reg[pos] === x) delete o.reg[pos];
+          log(S, day, t.id, 'option', x);
           changed = true;
         }
       }

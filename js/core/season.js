@@ -82,7 +82,7 @@
       boxes: [],     // [{ day, games: [{ id, box }] }], the last keepDays days
       userBoxes: [], // your team's games: [{ id, day, box }]
       post: null,    // after the tiebreakers: { leagues: { id: { division: [ids by division], wild: [ids] } } }
-      notes: { spot: 0, shortRest: 0, outOfPos: 0, subs: 0, sat: 0 } // the staff's counts (step 2.3): bullpen games, relievers on
+      notes: { spot: 0, shortRest: 0, outOfPos: 0, shortStart: 0, subs: 0, sat: 0 } // the staff's counts (step 2.3): bullpen games, relievers on
       // short rest (an emergency), hitters out of position in an emergency, substitutes, regulars' days off
     };
     B3.staff.init(L, S); // the rosters and workloads (step 2.3: S.org, S.use, S.start, S.debt, S.inj)
@@ -128,6 +128,7 @@
     const day = gm.day, A = B3.staff.gameTeam(L, S, a.id, day), H = B3.staff.gameTeam(L, S, h.id, day);
     for (const x of [A.info, H.info]) {
       S.notes.spot += x.spot ? 1 : 0; S.notes.shortRest += x.shortRest; S.notes.outOfPos += x.outOfPos;
+      S.notes.shortStart += x.shortStart;
       S.notes.subs += x.subs.length; S.notes.sat += x.sat.length;
     }
     const g = B3.game.sim({ away: A, home: H, type: 'regular', park: h.park, rng: B3.rng.create('season:' + S.seed + ':' + gm.id) });

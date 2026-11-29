@@ -8,7 +8,10 @@
 // batters both ways, one win and one loss a game, saves only on winning teams' pitchers); putouts equal outs; the
 // diagnostics' pitches equal pitches thrown; the six postseason teams a league (division winners lead their divisions,
 // the wild cards are the best of the rest, ties only through tiebreaker games); the season survives a copy through JSON;
-// a season's sim under 1 minute (the owner's cap, Session 31).
+// a season's sim under 1 minute (the owner's cap, Session 31). From step 2.3 (Session 39): every day's rosters (at most 13
+// hitters and 13 pitchers on hand, the organization 40), nobody plays while hurt, no reliever 3 days in a row and section
+// 8's rest after long outings (short rest only in the noted emergencies), starters on 4 days' rest (short only in the noted
+// emergencies), the injured lists' least days, MLB's option clock, WAR's totals (570 / 430 wins a 2,430 games).
 'use strict';
 const fs = require('fs');
 const { loadCore } = require('./lib/load');
@@ -26,11 +29,29 @@ function main() {
   const L = B3.league.create(o.seed);
   const tBuild = Date.now() - t0;
   const S = B3.season.create(L, { user: o.user });
+  const problems = [];
+  const bad = (m) => problems.push(m);
+  // Step 2.3's daily checks: watch each game's players and each morning's rosters.
+  const games = [], startDay = B3.staff.startDay, afterGame = B3.staff.afterGame;
+  B3.staff.afterGame = function (L0, S0, g, day) {
+    for (const side of g.teams) games.push({ day: day, team: side.id, lineup: side.lineup.slice(), used: side.used.map((id) => [id, side.live[id].pitches]) });
+    return afterGame(L0, S0, g, day);
+  };
+  B3.staff.startDay = function (L0, S0, day) {
+    const r = startDay(L0, S0, day);
+    for (const t of L0.teams) {
+      const og = S0.org[t.id], here = og.active.filter((id) => og.il.indexOf(id) < 0);
+      const np = here.filter((id) => !!B3.staff.player(L0, id).pitches).length;
+      if (np > 13 || here.length - np > 13) bad(t.id + ' day ' + day + ': ' + (here.length - np) + ' hitters, ' + np + ' pitchers on hand');
+      if (new Set(og.active.concat(og.reserves)).size !== 40 || og.active.length + og.reserves.length !== 40) bad(t.id + ' day ' + day + ': the organization is not 40');
+    }
+    return r;
+  };
   const t1 = Date.now();
   B3.season.sim(L, S);
   const ms = Date.now() - t1;
-  const problems = [];
-  const bad = (m) => problems.push(m);
+  B3.staff.afterGame = afterGame; B3.staff.startDay = startDay;
+  staffChecks(B3, L, S, games, bad);
   const K = B3.season.KEYS;
 
   // Games.
@@ -106,6 +127,55 @@ function main() {
     process.exit(1);
   }
   console.log('all checks passed');
+}
+
+// Step 2.3's rules over the season's games (see the header).
+function staffChecks(B3, L, S, games, bad) {
+  const hurt = {};
+  for (const x of S.injLog) (hurt[x.id] = hurt[x.id] || []).push(x);
+  const R = B3.staff.REST, LI = B3.injury.LIST, clock = B3.staff.MOVES.clock;
+  const outings = {}, starts = {};
+  let shortRest = 0, shortStart = 0;
+  for (const gm of games) {
+    for (const id of gm.lineup.concat(gm.used.map((u) => u[0]))) {
+      for (const x of hurt[id] || []) if (gm.day > x.day && gm.day < x.back) bad(id + ' played on day ' + gm.day + ' while hurt (' + x.name + ')');
+    }
+    gm.used.forEach((u, i) => {
+      if (i === 0) (starts[u[0]] = starts[u[0]] || []).push(gm.day);
+      (outings[u[0]] = outings[u[0]] || []).push([gm.day, u[1], i === 0]);
+    });
+  }
+  for (const id in outings) {
+    const o = outings[id];
+    for (let i = 0; i < o.length; i++) {
+      if (o[i][2]) continue; // rest before a start is the start's rule
+      if (i >= 2 && o[i][0] === o[i - 1][0] + 1 && o[i - 1][0] === o[i - 2][0] + 1) bad(id + ' pitched 3 days in a row (day ' + o[i][0] + ')');
+      for (let j = i - 1; j >= 0 && o[j][0] >= o[i][0] - R.keep; j--) {
+        let need = 0;
+        for (const r of R.pen) if (o[j][1] > r[0]) { need = r[1]; break; }
+        if (o[i][0] <= o[j][0] + need) { shortRest++; break; }
+      }
+    }
+  }
+  for (const id in starts) for (let i = 1; i < starts[id].length; i++) if (starts[id][i] - starts[id][i - 1] < R.starter) shortStart++;
+  if (shortRest > S.notes.shortRest) bad('relievers on short rest ' + shortRest + ', noted emergencies ' + S.notes.shortRest);
+  if (shortStart > S.notes.shortStart + S.notes.spot) bad('starts on short rest ' + shortStart + ', noted ' + S.notes.shortStart);
+  for (const x of S.injLog) {
+    const least = x.list === 'DTD' ? 1 : x.list === 'IL60' ? LI.long : x.list === 'IL15' ? LI.pit : LI.hit;
+    if (x.back - x.day - 1 < least) bad(x.id + ': ' + x.list + ' for ' + (x.back - x.day - 1) + ' days');
+    if (x.list === 'DTD' && x.days > LI.knockMax) bad(x.id + ': a day-to-day knock of ' + x.days + ' days');
+  }
+  const down = {};
+  for (const m of S.moves) {
+    const key = m.team + ':' + m.id;
+    if (m.kind === 'option') down[key] = m.day;
+    if (m.kind === 'recall' && !m.for && !m.emergency && down[key] !== undefined) {
+      const need = B3.staff.player(L, m.id).pitches ? clock.pit : clock.hit;
+      if (m.day - down[key] < need) bad(m.id + ' recalled ' + (m.day - down[key]) + ' days after he was sent down');
+    }
+  }
+  const W = B3.war.season(L, S), f = Object.keys(S.results).length / B3.war.K.games;
+  if (Math.abs(W.total.bat - B3.war.K.hitWins * f) > 0.01 || Math.abs(W.total.pit - B3.war.K.pitWins * f) > 0.01) bad('WAR totals ' + W.total.bat.toFixed(1) + ' / ' + W.total.pit.toFixed(1));
 }
 
 // The season's realism (prints; checks nothing). DESIGN.md section 7's per-league targets and section 8's workloads;

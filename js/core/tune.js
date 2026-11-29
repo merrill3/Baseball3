@@ -580,14 +580,20 @@
     drag: 0.00158,     // air drag per foot for 2024's ball (step 1.5: 0.00165; before that 0.0018; Session 21: 0.00161; Session 23: refitted
                        // with the hook spin below, on the same air balls from 6 degrees: the distance gap by launch angle x direction
                        // 18.7 -> 5.4 ft, home runs 369 [369])
-    live: 0.960,       // the league's ball: its drag is drag x live (owner's choice, Session 22: a livelier ball, near 2019's, so the
+    live: 0.980,       // the league's ball: its drag is drag x live (owner's choice, Session 22: a livelier ball, near 2019's, so the
                        // league scores 4.6-4.7 runs with more home runs and SLG than the bands; 1 is the 2024 ball the flight was
                        // fitted on, which tools/replay.js uses for real balls). Rated teams at 1 / 0.981 / 0.969 / 0.95 / 0.932:
                        // runs 3.89 / 4.15 / 4.35 / 4.67 / 5.00, AVG .234 / .239 / .242 / .248 / .254, home runs 1.14 / 1.29 / 1.43 /
                        // 1.62 / 1.81 a team-game. Session 37 (step 2.1h item 1): 0.95 -> 0.960, so the league keeps the owner's runs band with
                        // hit batters on base (about 1% of plate appearances, +0.12 runs a team-game, and walks +0.3 points from the pitches
                        // inside): on generated teams at 0.958 / 0.962 runs 4.77 / 4.71 (two seeds), SLG .426 / .423, home runs 1.50 / 1.47
-                       // (they were 4.85, .434, 1.58 at 0.95 with hit batters); 0.960 with the zone table's +0.008
+                       // (they were 4.85, .434, 1.58 at 0.95 with hit batters); 0.960 with the zone table's +0.008. Session 39 (M2 step
+                       // 2.3, Claude's default): 0.960 -> 0.980, the level re-measured on the league as played (rest, injuries, the
+                       // reserves and the bullpen shuttle: reserve pitchers throw about a third of the innings at an ERA about 1 run
+                       // higher, as MLB's depth arms do, so the league at 0.960 scored 5.00-5.10): leagues 1 / 2 at 0.98 runs 4.72 /
+                       // 4.57, AVG .251 / .245, OBP .322 / .319, SLG .418 / .408, home runs 1.36 / 1.34. Rated teams (everyone 60,
+                       // the calibration's context) now play below the band: the league's 60 is the active players' average, and
+                       // the depth that also plays is below it.
     dragRef: 140,      // ft/s (95 mph) at which the first flight's drag is `drag` ...
     dragPow: 0.77,     // ... and it grows as (dragRef / speed) to this power below it, falls above it (step 1.5: 0.3): the drag
                        // crisis, so a high fly ball slows and dies near its peak
