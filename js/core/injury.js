@@ -21,7 +21,8 @@
 // - The chance: hitters by each game played, pitchers by each pitch (so a starter's outing carries more than a reliever's).
 //   Age: + RATE.age a year past 30 (hitters) or past 29 (pitchers), - RATE.young a year under 26; catchers x RATE.catcher.
 //   Workload (pitchers): x (1 + RATE.over x (his pitches over his Stamina's - 1)) past his Stamina, x RATE.backToBack when he
-//   pitched the day before, x RATE.shortRest when he pitched on less rest than DESIGN.md section 8 asks (an emergency).
+//   pitched the day before, x RATE.shortRest when a reliever pitches on less rest than DESIGN.md section 8 asks (an emergency; a starter on short
+//   rest is counted as the bullpen game's starter, not here).
 // - Proneness: e^(sd z - sd^2 / 2) (mean 1; sd RATE.proneSd 0.55: the most prone tenth of players about 4 times the chance of
 //   the least prone tenth), drawn from the league's seed and his id (not stored on the player, so the league is unchanged).
 // - Each injury from a table of named injuries (body part, kind, weight, median days and spread; hitters and pitchers apart,

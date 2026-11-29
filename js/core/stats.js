@@ -134,7 +134,7 @@
       const rate = kind === 'pit' ? pit(line, C, pf) : bat(line, C, pf);
       out.push({ id: id, name: p ? p.name : id, team: line.team, league: team ? team.league : null,
         pos: p ? p.pos : null, role: p ? p.role || null : null, line: line, rate: rate,
-        qualified: kind === 'pit' ? line.outs >= 3 * g : line.PA >= 3.1 * g });
+        qualified: kind === 'pit' ? line.outs >= 3 * g : line.PA >= Math.round(3.1 * g) }); // 502 at 162 games, as MLB
     }
     return out;
   }

@@ -332,8 +332,34 @@
       home: t.home.slice(), away: t.away.slice(), last10: t.last, streak: t.streak };
   }
 
+  // The leagues and divisions of the league's own (saved) teams, so an old save keeps its groups whatever B3.teams says later
+  // (review fix, Session 41); the names come from B3.teams where the ids match.
+  const groupsMemo = new WeakMap();
+  function leaguesOf(L) {
+    if (groupsMemo.has(L)) return groupsMemo.get(L);
+    const out = [];
+    for (const t of L.teams) {
+      let lg = out.find((x) => x.id === t.league);
+      if (!lg) {
+        const known = B3.teams.LEAGUES.find((x) => x.id === t.league);
+        lg = { id: t.league, name: known ? known.name : t.league, divisions: [], known: known };
+        out.push(lg);
+      }
+      let d = lg.divisions.find((x) => x.id === t.division);
+      if (!d) {
+        const kd = lg.known && lg.known.divisions.find((x) => x.id === t.division);
+        d = { id: t.division, name: kd ? kd.name : t.division, teams: [] };
+        lg.divisions.push(d);
+      }
+      d.teams.push(t.id);
+    }
+    for (const lg of out) delete lg.known;
+    groupsMemo.set(L, out);
+    return out;
+  }
+
   function standings(L, S) {
-    const leagues = B3.teams.LEAGUES.map((lg) => {
+    const leagues = leaguesOf(L).map((lg) => {
       const divs = lg.divisions.map((d) => {
         let ids = order(L, S, d.teams);
         const won = S.post && S.post.leagues[lg.id] ? S.post.leagues[lg.id].division : null;
@@ -365,7 +391,7 @@
   function startTiebreaks(L, S) {
     S.phase = 'tiebreak';
     S.tb = { stage: 'division', groups: [], won: {} };
-    for (const lg of B3.teams.LEAGUES) {
+    for (const lg of leaguesOf(L)) {
       for (const d of lg.divisions) {
         const rp = (id) => { const r = regRecord(S, id); return pct(r[0], r[1]); };
         const best = Math.max.apply(null, d.teams.map(rp));
@@ -401,7 +427,7 @@
         for (const gp of S.tb.groups) won[gp.league] = (won[gp.league] || []).concat(gp.in);
         S.tb.division = won;
         S.tb.groups = [];
-        for (const lg of B3.teams.LEAGUES) {
+        for (const lg of leaguesOf(L)) {
           const all = lg.divisions.reduce((a, d) => a.concat(d.teams), []).filter((id) => won[lg.id].indexOf(id) < 0);
           const rp = (id) => { const r = regRecord(S, id); return pct(r[0], r[1]); };
           const sorted = all.slice().sort((a, b) => rp(b) - rp(a));
@@ -415,7 +441,7 @@
       }
       // Done: the qualified teams.
       const leagues = {};
-      for (const lg of B3.teams.LEAGUES) {
+      for (const lg of leaguesOf(L)) {
         const division = lg.divisions.map((d) => S.tb.division[lg.id].find((id) => d.teams.indexOf(id) >= 0));
         const gp = S.tb.groups.find((x) => x.league === lg.id);
         const wild = order(L, S, gp.above.concat(gp.in));
@@ -459,9 +485,8 @@
       } else {
         gp.in.push(winner);
         gp.spots--;
-        gp.pool = gp.pool.filter((id) => id !== winner);
-        // The loser keeps his place in the order; the rest play for the spots left.
-        void loser;
+        // The loser goes behind the rest (MLB's old format: three teams for two spots, A hosts B and the loser plays at C).
+        gp.pool = gp.pool.filter((id) => id !== winner && id !== loser).concat([loser]);
       }
     }
   }

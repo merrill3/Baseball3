@@ -10,7 +10,7 @@
 //                                    rival, park }
 //   B3.teams.byId(id)                one team
 //   B3.teams.park(id)                its park: { name, fence: [[spray, ft], ...], wall: ft or [[spray, ft], ...],
-//                                    elevation (ft), odd (its shape, for the odd five), note }
+//                                    elevation (ft), odd (its shape, for the odd five) }
 // Spray is degrees from center field, plus toward right field (B3.data's convention): -45 is the left-field line.
 // metro: the home city's metro population in millions (about 2023; census areas for Montreal and Toronto); the two
 // teams in New York, Chicago and Los Angeles share theirs (used from M7, budgets).

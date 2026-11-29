@@ -6,7 +6,8 @@
 //   B3.store.write(save)     Promise: saves into the slot
 //   B3.store.hasBackup()     Promise of the backup's summary (B3.save.summary) or null
 //   B3.store.keepBackup()    Promise: copies the slot to the backup (before an import overwrites it)
-//   B3.store.restore()       Promise: the backup and the slot swap places (so a restore can be undone the same way)
+//   B3.store.restore()       Promise: the backup and the slot swap places (so a restore can be undone the same way); a
+//                            backup that can't be loaded is refused and left in place
 //   B3.store.remove()        Promise: empties the slot; the save becomes the backup
 //   B3.store.exportBlob(save) Promise of { blob, name }: the save as a gzip file (plain JSON where the browser can't compress)
 //   B3.store.download(blob, name)  hands the file to the browser (works from file://)
@@ -94,7 +95,10 @@
   store.restore = function () {
     return Promise.all([get(N.franchiseKey), get(BACKUP)]).then(([cur, bak]) => {
       if (bak === null) throw new Error('There is no backup to restore.');
-      return put({ [N.franchiseKey]: bak, [BACKUP]: cur });
+      // Checked first, so a backup the game can't load stays where it is and the franchise is untouched; an older one goes
+      // into the slot upgraded, so the current save stays the backup (review fix, Session 41).
+      const got = B3.save.unpack(B3.save.parse(bak));
+      return put({ [N.franchiseKey]: got.upgraded.length ? B3.save.text(got.save) : bak, [BACKUP]: cur });
     });
   };
 
@@ -108,7 +112,7 @@
   function fileName(save, ext) {
     const s = B3.save.summary(save);
     const team = (s.team || 'franchise').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    return 'diamond-dash-' + team + '-day-' + s.day + ext;
+    return 'diamond-dash-' + team + '-day-' + Math.min(s.day + 1, s.days) + ext; // the day shown on the page
   }
 
   store.exportBlob = function (save) {

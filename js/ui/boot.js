@@ -24,6 +24,7 @@
   // The franchise in memory: { league, season } or null.
   let F = null;
   let busy = false;
+  let simming = false;
   let stopSim = false;
   let lastSave = 0;
   let dirty = false;
@@ -33,14 +34,16 @@
     msgEl.textContent = text || '';
     msgEl.classList.toggle('bad', !!bad);
   }
-  function fail(e) { busy = false; say(e && e.message ? e.message : String(e), true); render(); }
+  function fail(e) { busy = false; simming = false; say(e && e.message ? e.message : String(e), true); render(); }
 
   function saveNow() {
     if (!F) return Promise.resolve();
     dirty = false;
     lastSave = Date.now();
-    return B3.store.write(B3.save.pack(F.league, F.season));
+    // A failed write leaves the franchise unsaved, so the next chance (the page hidden) tries again.
+    return B3.store.write(B3.save.pack(F.league, F.season)).catch((e) => { dirty = true; throw e; });
   }
+  function dayOf(s) { return Math.min(s.day + 1, s.days); } // a save summary's day, as the status line counts it
 
   function place(L, S) {
     if (!S.user || !S.teams[S.user].games) return '';
@@ -62,6 +65,7 @@
   function sim(days) {
     if (!F || busy) return;
     busy = true;
+    simming = true;
     stopSim = false;
     render();
     const L = F.league, S = F.season;
@@ -78,7 +82,7 @@
         const timeToSave = Date.now() - lastSave > AUTOSAVE_MS;
         say(done ? '' : 'Simulating… ' + dayText(S));
         (done || timeToSave ? saveNow() : Promise.resolve()).then(() => {
-          if (done) { busy = false; say(stopSim ? 'Stopped. Saved.' : 'Saved.'); render(); } else { renderStatus(); setTimeout(step, 0); }
+          if (done) { busy = false; simming = false; say(stopSim ? 'Stopped. Saved.' : 'Saved.'); render(); } else { renderStatus(); setTimeout(step, 0); }
         }, fail);
       } catch (e) { fail(e); }
     };
@@ -109,11 +113,14 @@
     }, fail);
   }
 
+  // Busy from the start (review fix, Session 41), so no sim can run on the old franchise while the import writes.
   function doImport(file) {
     if (!file || busy) return;
+    busy = true;
+    render();
     B3.store.readFile(file).then((save) => {
       const s = B3.save.summary(save);
-      const what = (s.team || 'a franchise') + ', ' + (s.record ? s.record + ', ' : '') + 'day ' + s.day;
+      const what = (s.team || 'a franchise') + ', ' + (s.record ? s.record + ', ' : '') + 'day ' + dayOf(s);
       if (F && !root.confirm('Replace your franchise with the imported one (' + what + ')? Your current save is kept as the backup.')) {
         say('Import cancelled.');
         return null;
@@ -121,10 +128,10 @@
       const got = B3.save.unpack(save);
       return B3.store.keepBackup().then(() => B3.store.write(got.save)).then(() => {
         F = { league: got.league, season: got.season };
+        dirty = false;
         say('Imported ' + what + '.' + (got.upgraded.length ? ' It was upgraded from an older version.' : ''));
-        render();
       });
-    }).catch(fail);
+    }).then(() => { busy = false; render(); }, fail);
   }
 
   function doDelete() {
@@ -136,11 +143,14 @@
   function doRestore() {
     if (busy) return;
     if (F && !root.confirm('Restore the backup? Your current franchise becomes the backup.')) return;
+    busy = true;
     B3.store.restore().then(() => B3.store.load()).then((got) => {
       F = got ? { league: got.league, season: got.season } : null;
+      dirty = false;
+      busy = false;
       say('Backup restored.');
       render();
-    }, fail);
+    }, (e) => fail(new Error('The backup can\'t be restored: ' + (e && e.message ? e.message : String(e)) + ' Nothing was changed.')));
   }
 
   let statusEl = null;
@@ -164,7 +174,7 @@
       const row = el('div', 'row');
       const over = F.season.phase === 'done';
       if (busy) {
-        row.append(button('Stop', 'stop', () => { stopSim = true; }));
+        if (simming) row.append(button('Stop', 'stop', () => { stopSim = true; }));
       } else {
         if (!over) row.append(button('Sim a day', 'day', () => sim(1)), button('Sim a week', 'week', () => sim(7)), button('Sim to the end', 'end', () => sim(1e6)));
         row.append(button('Export', 'export', doExport));
@@ -194,7 +204,7 @@
         if (!b || busy) return;
         const r = el('div', 'row');
         r.append(button('Restore backup', 'restore', doRestore));
-        r.append(el('span', 'note', b.broken ? 'damaged' : (b.team || 'franchise') + (b.record ? ', ' + b.record : '') + ', day ' + b.day));
+        r.append(el('span', 'note', b.broken ? 'damaged' : (b.team || 'franchise') + (b.record ? ', ' + b.record : '') + ', day ' + dayOf(b)));
         box.append(r);
       }, () => {});
     }
