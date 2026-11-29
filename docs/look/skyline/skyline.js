@@ -147,7 +147,7 @@
   function starsSVG() {
     var r = rng(77), s = '<svg class="stars" aria-hidden="true" width="100%" height="100%" style="opacity:var(--stars)">';
     for (var i = 0; i < 46; i++) s += '<circle cx="' + (r() * 100).toFixed(1) + '%" cy="' + (r() * 62).toFixed(1) + '%" r="' + (0.5 + r() * 0.9).toFixed(2) + '" fill="#fff" opacity="' + (0.4 + r() * 0.6).toFixed(2) + '"/>';
-    return s + '<svg x="66%" y="20%" overflow="visible" style="opacity:var(--moon)"><circle r="10" fill="#f3efe0"/><circle cx="-4" cy="-3" r="9" style="fill:var(--sky-0)" opacity=".92"/></svg></svg>';
+    return s + '<svg x="88%" y="37%" overflow="visible" style="opacity:var(--moon)"><circle r="10" fill="#f3efe0"/><circle cx="-4" cy="-3" r="9" style="fill:var(--sky-0)" opacity=".92"/></svg></svg>';
   }
 
   // ---------------------------------------------------------------- the skyline (the seismograph as the upper deck)
@@ -256,8 +256,12 @@
     var t = me();
     return '<div class="bar"><button class="menu" aria-label="Menu">☰</button><span class="team">' + t[0] + ' ' + t[1] + '</span><span class="rec num" id="rec">' + rec() + (state.place ? ' · ' + state.place : '') + '</span>' + tabs(on) + '</div>';
   }
-  function heroHTML() {
+  function heroHTML(playing) {
     var t = me();
+    if (playing != null) { // during a sim the hero follows the game being played
+      var q = state.games[playing];
+      return '<div class="when">Simming · ' + fmtDate(q.day) + ' · game ' + (playing + 1) + '</div><div class="match">' + (q.home ? q.opp : t[1]) + ' at<br>' + (q.home ? t[1] : q.opp) + '</div><div class="where">' + (q.win ? 'W' : 'L') + ' ' + q.us + '-' + q.them + '</div>';
+    }
     if (state.played >= 162) return '<div class="when">Season over · ' + fmtDate(state.games[161].day) + '</div><div class="match num">' + rec() + '</div><div class="where">' + sc.race + '</div>';
     var g = state.games[state.played], p = pitchOf(state.played), night = mins(p) >= 17 * 60;
     var home = g.home ? t[1] : g.opp, away = g.home ? g.opp : t[1];
@@ -393,6 +397,7 @@
     el('stand').innerHTML = standHTML();
     var left = el('left'); if (left) left.textContent = (162 - state.played) + ' games left';
     el('cap').innerHTML = '<span>' + capFor(i) + '</span>';
+    el('hero').innerHTML = heroHTML(i);
     (function f(now) {
       var p = dur ? Math.max(0, Math.min(1, (now - t0) / dur)) : 1;
       state.rising = { i: i, p: 1 - Math.pow(1 - p, 3) }; redraw();
@@ -493,8 +498,8 @@
     if (q.pick) { state.pick = +q.pick; redraw(); caption(); }
     if (q.preview) { state.preview = [state.played, reach(q.preview)]; redraw(); simline(state.preview[1]); var b = document.querySelector('[data-sim="' + q.preview + '"]'); if (b) b.classList.add('on'); }
     if (q.popup === 'date') openDate();
-    if (q.freeze === 'sim') { // a still of a running sim, for the screenshots: 4 games into "A week", the 5th rising
-      var last = reach('week'), n0 = state.played; STEP = 1e9;
+    if (q.freeze === 'sim') { // a still of a running sim, for the screenshots: "A month", the 5th game's column rising
+      var last = reach('month'), n0 = state.played; STEP = 1e9;
       state.games[state.played + 4].win = true; state.games[state.played + 4].us = 6; state.games[state.played + 4].them = 2; state.games[state.played + 4].m = 4;
       for (var j = 0; j < 5; j++) { var g = state.games[state.played++]; if (g.win) state.W++; else state.L++; }
       state.stand.forEach(function (r) { if (r[0] === me()[1]) { r[1] = state.W; r[2] = state.L; } });
@@ -503,7 +508,7 @@
       el('left').textContent = (162 - state.played) + ' games left';
       var b1 = el('sim1'); b1.textContent = 'Stop'; b1.classList.add('stop');
       el('simline').textContent = 'Simming: 5 of ' + (last - n0 + 1) + ' games';
-      el('cap').innerHTML = '<span>' + capFor(state.played - 1) + '</span>';
+      el('cap').innerHTML = '<span>' + capFor(state.played - 1) + '</span>'; el('hero').innerHTML = heroHTML(state.played - 1);
       state.rising = { i: state.played - 1, p: 0.55 }; redraw();
     }
     var w = window.innerWidth;
