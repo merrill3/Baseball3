@@ -93,7 +93,7 @@ label.check { display: inline-flex; gap: 6px; align-items: center; font-size: 0.
 <header class="bar"><div class="wrap">
   <h1>Diamond Dash <span>Season Sim</span></h1>
   <nav id="nav" aria-label="Views">
-    <a href="#standings">Standings</a><a href="#leaders">Leaders</a><a href="#hitters">Hitters</a><a href="#pitchers">Pitchers</a><a href="#teams">Teams</a><a href="#checks">Checks</a>
+    <a href="#standings">Standings</a><a href="#leaders">Leaders</a><a href="#hitters">Hitters</a><a href="#pitchers">Pitchers</a><a href="#teams">Teams</a><a href="#injuries">Injuries</a><a href="#moves">Moves</a><a href="#checks">Checks</a>
   </nav>
 </div></header>
 <main><div class="wrap" id="app"><p id="loading">Loading the season&hellip;</p></div></main>
@@ -103,7 +103,7 @@ label.check { display: inline-flex; gap: 6px; align-items: center; font-size: 0.
   'use strict';
   var app = document.getElementById('app');
   var D = null, TEAM = {};
-  var VIEWS = ['standings', 'leaders', 'hitters', 'pitchers', 'teams', 'checks'];
+  var VIEWS = ['standings', 'leaders', 'hitters', 'pitchers', 'teams', 'injuries', 'moves', 'checks'];
   var state = { leaders: 'UL', hit: { lg: 'all', team: 'all', q: true, set: 'std', sort: 'OPS', up: false, find: '' },
     pit: { lg: 'all', team: 'all', q: false, set: 'std', sort: 'ip', up: false, find: '', role: 'all' } };
   try { var saved = JSON.parse(localStorage.getItem('b3-season-page') || 'null'); if (saved && saved.leaders) state.leaders = saved.leaders; } catch (e) { /* no storage */ }
@@ -125,7 +125,7 @@ label.check { display: inline-flex; gap: 6px; align-items: center; font-size: 0.
     var links = document.querySelectorAll('#nav a');
     for (var i = 0; i < links.length; i++) links[i].setAttribute('aria-current', links[i].getAttribute('href') === '#' + v ? 'page' : 'false');
     if (!D) return;
-    ({ standings: standings, leaders: leaders, hitters: hitters, pitchers: pitchers, teams: teams, checks: checks })[v]();
+    ({ standings: standings, leaders: leaders, hitters: hitters, pitchers: pitchers, teams: teams, injuries: injuries, moves: moves, checks: checks })[v]();
   }
 
   function intro() {
@@ -133,10 +133,11 @@ label.check { display: inline-flex; gap: 6px; align-items: center; font-size: 0.
       var w = x.score[0] > x.score[1] ? x.away : x.home, l = w === x.away ? x.home : x.away;
       return TEAM[w].full + ' beat ' + TEAM[l].full + ' ' + Math.max(x.score[0], x.score[1]) + '-' + Math.min(x.score[0], x.score[1]) + ' (' + (x['for'] === 'division' ? 'division title' : 'wild card') + ')';
     });
-    return '<p class="lede">One simulated 162-game season of a new league (seed <b>' + esc(D.seed) + '</b>), played by the engine as it stands after M2 step 2.2: <b>' +
+    return '<p class="lede">One simulated 162-game season of a new league (seed <b>' + esc(D.seed) + '</b>), played by the engine as it stands after M2 step 2.3: <b>' +
       D.games.toLocaleString() + '</b> games' + (D.seconds ? ' in <b>' + D.seconds + ' s</b>' : '') + '. ' +
       (tb.length ? 'Tiebreaker game' + (tb.length > 1 ? 's' : '') + ' (they count in the season\'s stats): ' + esc(tb.join('; ')) + '. ' : 'No tiebreaker games were needed. ') +
-      'Lineups are fixed and relievers have no rest yet (step 2.3), so the regulars play every game and a few middle relievers pitch almost daily.</p>';
+      'Step 2.3 added regulars\' days off, bullpen rest, injuries, the CPU\'s roster moves (fill-ins, better reserves, the bullpen shuttle) and FanGraphs-style WAR: <b>' +
+      D.injuries.filter(function (x) { return x.list !== 'DTD'; }).length + '</b> injured-list stints and <b>' + D.moves.length.toLocaleString() + '</b> transactions this season.</p>';
   }
 
   // ---- Standings ----
@@ -193,14 +194,16 @@ label.check { display: inline-flex; gap: 6px; align-items: center; font-size: 0.
   // ---- Player tables ----
   var HIT_COLS = {
     std: [['G'], ['PA'], ['AB'], ['R'], ['H'], ['2B'], ['3B'], ['HR'], ['RBI'], ['BB'], ['HBP'], ['K'], ['SB'], ['CS'], ['AVG', 3], ['OBP', 3], ['SLG', 3], ['OPS', 3]],
-    mod: [['PA'], ['AVG', 3], ['OBP', 3], ['SLG', 3], ['OPS', 3], ['OPSp', 0, 'OPS+'], ['wOBA', 3], ['wRCp', 0, 'wRC+'], ['BABIP', 3], ['Kp', 1, 'K%'], ['BBp', 1, 'BB%'], ['ovr', 0, 'Ovr']],
+    mod: [['PA'], ['AVG', 3], ['OBP', 3], ['SLG', 3], ['OPS', 3], ['OPSp', 0, 'OPS+'], ['wOBA', 3], ['wRCp', 0, 'wRC+'], ['BABIP', 3], ['Kp', 1, 'K%'], ['BBp', 1, 'BB%'], ['WAR', 1, 'WAR'], ['ovr', 0, 'Ovr']],
+    war: [['PA'], ['WAR', 1, 'WAR', 'FanGraphs-style wins above replacement'], ['wbat', 1, 'Bat', 'Batting runs (wRAA with the park)'], ['wbsr', 1, 'BsR', 'Base-running runs (steals only so far)'],
+      ['wfld', 1, 'Fld', 'Fielding runs from the plays (outs above the expected, by position)'], ['wfrm', 1, 'Frame', 'Catcher framing runs'], ['wpos', 1, 'Pos', 'Position adjustment'], ['ovr', 0, 'Ovr']],
     dia: [['PA'], ['chase', 1, 'Chase%'], ['slChase', 1, 'Chase near%', 'Swings at pitches just outside the zone (Savant\'s shadow band): the strike-looking ones'], ['whiff', 1, 'Whiff%'],
       ['sq', 1, 'Sq-up%', 'Squared-up % per contact (Savant\'s: 80% of the most that swing could give)'], ['ev', 1, 'EV'], ['hard', 1, 'Hard%'], ['brl', 1, 'Barrel%'],
       ['laSd', 1, 'LA sd', 'Launch-angle spread (degrees)'], ['rvSw', 1, 'Swing runs', 'Run value of his swings (count run values)'], ['rvTk', 1, 'Take runs', 'Run value of his takes']]
   };
   var PIT_COLS = {
     std: [['G'], ['GS'], ['W'], ['L'], ['SV'], ['HLD'], ['BS'], ['IP', -1], ['H'], ['ER'], ['HR'], ['BB'], ['HBP'], ['K'], ['ERA', 2], ['WHIP', 2]],
-    mod: [['IP', -1], ['QS'], ['ERA', 2], ['ERAp', 0, 'ERA+'], ['FIP', 2], ['WHIP', 2], ['Kp', 1, 'K%'], ['BBp', 1, 'BB%'], ['KBBp', 1, 'K-BB%'], ['ovr', 0, 'Ovr']],
+    mod: [['IP', -1], ['QS'], ['ERA', 2], ['ERAp', 0, 'ERA+'], ['FIP', 2], ['WHIP', 2], ['Kp', 1, 'K%'], ['BBp', 1, 'BB%'], ['KBBp', 1, 'K-BB%'], ['WAR', 1, 'WAR', 'FanGraphs-style: by FIP'], ['ovr', 0, 'Ovr']],
     dia: [['IP', -1], ['zone', 1, 'Zone%'], ['chase', 1, 'Chase%'], ['whiff', 1, 'Whiff%'], ['ev', 1, 'EV against'], ['hard', 1, 'Hard%'], ['brl', 1, 'Barrel%'], ['rv', 1, 'Pitch runs', 'Runs saved on his pitches (count run values)']]
   };
   var LOW = { ERA: 1, FIP: 1, WHIP: 1, BBp: 1, BB: 0 };
@@ -211,7 +214,7 @@ label.check { display: inline-flex; gap: 6px; align-items: center; font-size: 0.
     var lead = kind === 'hit' ? [['pos', null, 'Pos'], ['age', null, 'Age']] : [['role', null, 'Role'], ['age', null, 'Age']];
     var teams = D.teams.slice().sort(function (a, b) { return a.full < b.full ? -1 : 1; });
     var html = '<div class="controls">' +
-      '<div class="seg" role="group" aria-label="Columns">' + [['std', 'Standard'], ['mod', 'Modern'], ['dia', 'Diagnostics']].map(function (s) {
+      '<div class="seg" role="group" aria-label="Columns">' + (kind === 'hit' ? [['std', 'Standard'], ['mod', 'Modern'], ['war', 'WAR'], ['dia', 'Diagnostics']] : [['std', 'Standard'], ['mod', 'Modern'], ['dia', 'Diagnostics']]).map(function (s) {
         return '<button type="button" data-set="' + s[0] + '" aria-pressed="' + (st.set === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div>' +
       '<select id="' + kind + '-lg" aria-label="League"><option value="all">Both leagues</option>' + D.leagues.map(function (l) { return '<option value="' + l.id + '"' + (st.lg === l.id ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join('') + '</select>' +
       '<select id="' + kind + '-team" aria-label="Team"><option value="all">Every team</option>' + teams.map(function (t) { return '<option value="' + t.id + '"' + (st.team === t.id ? ' selected' : '') + '>' + esc(t.full) + '</option>'; }).join('') + '</select>' +
@@ -284,12 +287,48 @@ label.check { display: inline-flex; gap: 6px; align-items: center; font-size: 0.
       if (tsort.k === k) tsort.up = !tsort.up; else { tsort.k = k; tsort.up = k === 'full' || k === 'RA' || k === 'ERA' || k === 'FIP' || k === 'E' || k === 'BBp' || k === 'L'; } teams(); }); });
   }
 
+  // ---- Injuries and moves (step 2.3) ----
+  var istate = { team: 'all', list: 'all' }, mstate = { team: 'all', kind: 'all' };
+  function dayName(d) { return 'Day ' + (d + 1) + ' (' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][(d + 3) % 7] + ')'; }
+  function teamSelect(id, cur) {
+    return '<select id="' + id + '" aria-label="Team"><option value="all">All teams</option>' + D.teams.slice().sort(function (a, b) { return a.full < b.full ? -1 : 1; })
+      .map(function (t) { return '<option value="' + t.id + '"' + (cur === t.id ? ' selected' : '') + '>' + esc(t.full) + '</option>'; }).join('') + '</select>';
+  }
+  function injuries() {
+    var LISTS = { DTD: 'Day-to-day', IL10: '10-day IL', IL15: '15-day IL', IL60: '60-day IL' };
+    var rows = D.injuries.filter(function (x) { return (istate.team === 'all' || x.team === istate.team) && (istate.list === 'all' || x.list === istate.list); });
+    var html = '<h2>Injuries</h2><p class="lede">Every injury this season, newest first. A day-to-day knock keeps the player on the roster (he sits); the injured lists hold him at least 10 days (15 for a pitcher) or 60. Out for the season means he can\'t return before it ends (the offseason heals him).</p>' +
+      '<div class="controls">' + teamSelect('inj-team', istate.team) + '<select id="inj-list" aria-label="List"><option value="all">Every list</option>' +
+      Object.keys(LISTS).map(function (k) { return '<option value="' + k + '"' + (istate.list === k ? ' selected' : '') + '>' + LISTS[k] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="panel"><div class="scroll"><table><thead><tr><th class="l">Day</th><th class="l">Team</th><th class="l">Player</th><th class="l">Pos</th><th class="l">Injury</th><th class="l">List</th><th>Out</th></tr></thead><tbody>' +
+      rows.slice().reverse().map(function (x) { return '<tr><td class="l">' + dayName(x.day) + '</td><td class="l">' + teamCell(x.team) + '</td><td class="l">' + esc(x.name) + '</td><td class="l">' + esc(x.pos) +
+        '</td><td class="l">' + esc(x.injury) + '</td><td class="l">' + LISTS[x.list] + '</td><td>' + (x.season ? 'season' : x.days + ' d') + '</td></tr>'; }).join('') +
+      '</tbody></table></div><p class="note">' + rows.length + ' shown.</p></div>';
+    app.innerHTML = html;
+    document.getElementById('inj-team').addEventListener('change', function () { istate.team = this.value; injuries(); });
+    document.getElementById('inj-list').addEventListener('change', function () { istate.list = this.value; injuries(); });
+  }
+  function moves() {
+    var KINDS = { IL: 'To the injured list', activate: 'Off the injured list', recall: 'Called up', option: 'Sent down' };
+    var rows = D.moves.filter(function (m) { return (mstate.team === 'all' || m.team === mstate.team) && (mstate.kind === 'all' || m.kind === mstate.kind); });
+    var shown = rows.slice(-600).reverse();
+    var html = '<h2>Transactions</h2><p class="lede">The CPU\'s roster moves, newest first: injured-list placements and fill-ins, returns (the fill-in goes down), clearly better reserves called up, and the bullpen shuttle (a worn-down reliever down, a rested one up; MLB\'s 15-day rule for pitchers sent down, 10 for hitters).</p>' +
+      '<div class="controls">' + teamSelect('mv-team', mstate.team) + '<select id="mv-kind" aria-label="Kind"><option value="all">Every move</option>' +
+      Object.keys(KINDS).map(function (k) { return '<option value="' + k + '"' + (mstate.kind === k ? ' selected' : '') + '>' + KINDS[k] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="panel"><div class="scroll"><table><thead><tr><th class="l">Day</th><th class="l">Team</th><th class="l">Move</th><th class="l">Player</th><th class="l">Note</th></tr></thead><tbody>' +
+      shown.map(function (m) { return '<tr><td class="l">' + dayName(m.day) + '</td><td class="l">' + teamCell(m.team) + '</td><td class="l">' + KINDS[m.kind] + '</td><td class="l">' + esc(m.name) + '</td><td class="l muted">' + esc(m.note || '') + '</td></tr>'; }).join('') +
+      '</tbody></table></div><p class="note">' + rows.length.toLocaleString() + ' moves' + (rows.length > shown.length ? ' (the latest ' + shown.length + ' shown; pick a team for all of its)' : '') + '.</p></div>';
+    app.innerHTML = html;
+    document.getElementById('mv-team').addEventListener('change', function () { mstate.team = this.value; moves(); });
+    document.getElementById('mv-kind').addEventListener('change', function () { mstate.kind = this.value; moves(); });
+  }
+
   // ---- Checks ----
   function checks() {
     var counts = { in: 0, near: 0, off: 0 };
     D.real.forEach(function (r) { if (counts[r.status] !== undefined) counts[r.status]++; });
     var html = '<h2>Checks</h2><p class="lede">The season against DESIGN.md\'s targets (section 7\'s per-league table and section 8\'s workloads) and MLB\'s leaders (Claude\'s rough reading of 2021&ndash;2025, not research). <b>' +
-      counts['in'] + '</b> inside, <b>' + counts.near + '</b> near, <b>' + counts.off + '</b> off. Most misses come from what step 2.3 adds: regulars\' days off and bullpen rest.</p><div class="panel"><div class="scroll"><table><thead><tr><th class="l">League</th><th class="l">Group</th><th class="l">Measure</th><th>Value</th><th class="l">Target</th><th class="l">Result</th></tr></thead><tbody>' +
+      counts['in'] + '</b> inside, <b>' + counts.near + '</b> near, <b>' + counts.off + '</b> off. Injury targets are Claude\'s estimate for the 26 active players (MLB\'s totals also count the Opening Day list and depth players).</p><div class="panel"><div class="scroll"><table><thead><tr><th class="l">League</th><th class="l">Group</th><th class="l">Measure</th><th>Value</th><th class="l">Target</th><th class="l">Result</th></tr></thead><tbody>' +
       D.real.map(function (r) { return '<tr><td class="l">' + (r.league === 'both' ? 'Both' : r.league) + '</td><td class="l">' + esc(r.group) + '</td><td class="l">' + esc(r.measure) + '</td><td>' + esc(r.text) +
         '</td><td class="l muted">' + esc(r.target) + '</td><td class="l"><span class="pill ' + r.status + '">' + r.status + '</span></td></tr>'; }).join('') + '</tbody></table></div></div>';
     app.innerHTML = html;

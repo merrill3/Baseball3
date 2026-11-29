@@ -12,8 +12,8 @@ Saves (from M2) stay in your browser under Baseball3's own names, separate from 
 ## Tests
 - `node tools/test.js`: every Node test (Node 18 or newer). Prints `all tests passed`.
 - `node tools/gametest.js 1000 7`: plays 1,000 seeded games and checks every rule on each. Prints `all checks passed`. Add `--show` to see the first game's box score and play-by-play.
-- `node tools/seasontest.js`: plays one full season of a new league and checks that it adds up (records, stats, the postseason teams), then prints how realistic its leaders and workloads are. About 40 s. Prints `all checks passed`.
-- `node tools/seasonpage.js --out=DIR`: writes a web page of a simmed season (standings, leaders, sortable player and team tables) into `DIR`; open it through a local web server (`python3 -m http.server`), since it loads its data file.
+- `node tools/seasontest.js`: plays one full season of a new league and checks that it adds up (records, stats, the postseason teams, rosters, rest, injuries, WAR), then prints how realistic its leaders, workloads, injuries and WAR are. About 40 s. Prints `all checks passed`.
+- `node tools/seasonpage.js --out=DIR`: writes a web page of a simmed season (standings, leaders, sortable player and team tables with WAR, injuries, transactions) into `DIR`; open it through a local web server (`python3 -m http.server`), since it loads its data file.
 - `node tools/contact.js 300`: prints pitch and contact numbers (whiffs, fouls, exit speed, launch angle, spray) by pitch type, speed, timing and matchup. It checks nothing.
 - `node tools/hits.js 300`: prints hit types, where hits land, steals, tag-ups and the league batting line. It checks nothing.
 - `node tools/worth.js 1000`: "10 points are worth": what +10 points of each rating does to runs and to its own stats (add `--styles` for the tendencies, `--pairs` for pairs of ratings). It checks nothing and takes a few minutes.
@@ -69,6 +69,7 @@ tools/parks.js        measures each ballpark's runs and home runs against the st
 tools/leaguecheck.js  plays a new league's seasons: wins against expected, park runs, a season's time
 tools/seasontest.js   plays and checks a full season, prints its realism
 tools/seasonpage.js   writes a web page of a simmed season
+tools/fielding.js     measures the fielding table WAR's fielding runs read
 tools/realnames.js    builds js/core/realnames.js (real MLB names, as hashes) from the Chadwick Bureau register
 tools/lib/value.js    paired plate-appearance replays (the precise value measure)
 tools/lib/load.js     loads js/core/ into Node in index.html order

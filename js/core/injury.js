@@ -28,8 +28,8 @@
 //   from the body regions MLB's injured lists show: pitchers mostly shoulder and elbow, hitters mostly legs, the core and the
 //   hands), its length drawn log-normally around the median; the list by its length: day-to-day knocks from their own table
 //   (1-5 days); otherwise the 10-day list for hitters and the 15-day list for pitchers (he stays at least that long), the
-//   60-day list from 60 days. "Out for the season" when he can't come back before the regular season ends; the days left
-//   stay with him (the offseason, M6, heals them). He finishes the game he was hurt in (no in-game substitutions yet).
+//   60-day list from 60 days. "Out for the season" for the season-ending kinds, or when 30 or more of his days run past the
+//   regular season's end; the days left stay with him (the offseason, M6, heals them). He finishes the game he was hurt in (no in-game substitutions yet).
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
@@ -45,7 +45,8 @@
     proneSd: 0.55,
     // The lengths' calibration (Session 39: the tables' medians from general knowledge, then x these and a wider spread so a
     // team's in-season days lost come near the target above).
-    days: { hit: 1.3, pit: 1.5 }, spread: 0.1
+    days: { hit: 1.3, pit: 1.5 }, spread: 0.1,
+    seasonPast: 30     // days past the regular season's end that make an injury "out for the season"
   };
   // The injured lists: the least days on each, and where the 60-day list starts.
   const LIST = { hit: 10, pit: 15, long: 60, knockMax: 5 };
@@ -167,7 +168,8 @@
         if (!kind) return;
         const x = make(rng, p, day, kind);
         x.team = side.id;
-        if (x.back > S.days && x.list !== 'DTD') x.season = true;
+        // Out for the season: a season-ending kind, or one that runs RATE.seasonPast days or more past the regular season's end.
+        if (x.list !== 'DTD' && x.back - S.days >= RATE.seasonPast) x.season = true;
         S.inj[id] = x;
         S.injLog.push(Object.assign({ id: id }, x));
         out.push(Object.assign({ id: id }, x));

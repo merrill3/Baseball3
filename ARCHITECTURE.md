@@ -180,7 +180,22 @@ How the code is organized and the rules every file follows. Decisions about what
 | `tools/seasonpage.js` | `node tools/seasonpage.js [--seed=1] [--load=save.json] [--out=DIR]`: writes the season page (`tools/lib/seasonpage.html`) and its `season.json` (standings, leaders, player and team tables with standard, modern and diagnostic columns, the realism rows) |
 | `tools/tests/decisions-scoring.test.js`, `season.test.js`, `stats.test.js` | the scoring rules on hand-built logs and the fielding lines; a season's days, records, lines, JSON copies, stop and to, standings and tiebreaker games; the rates on known lines, the league's constants, leaders |
 
-- Still planned for M2, in `js/core/`: `staff.js` (rotation by rest, bullpen rest, regulars' days off, injuries), `war.js`, `save.js` (save format, version, upgrade steps). In `js/ui/`: `storage.js` (IndexedDB).
+**Built (M2 step 2.3: bullpen rest, injuries, CPU roster moves, WAR, season checks, Session 39)**, loaded in this order: `injury.js` and `staff.js` after `box.js` (before `season.js`), `war.js` after `stats.js`
+
+| File | Purpose |
+|---|---|
+| `js/core/staff.js` | `B3.staff` (DESIGN.md sections 5 and 8; docs/plan.md "Step 2.3"): `init(L, S)` (S.org: each team's `{ active (the 26 plus the injured), reserves, il, fill, home, down, reg (the regular at each position), bench, rot, pen, next }`; S.use, S.start, S.debt, S.moves), `startDay(L, S, day)` (the morning's moves: injured-list placements and fill-ins, returns, the bullpen shuttle, the weekly check, the 13 / 13 trim, the depth chart), `gameTeam(L, S, id, day)` (B3.game's team with the day's `roles` and `info`), `afterGame(L, S, g, day)`, `ready(S, id, day)`, `out(S, id, day)`, `player(L, id)`, `moveCost(p, pos)`, `value(L, id, as)`, `REST`, `MOVE`, `MOVES` |
+| `js/core/injury.js` | `B3.injury`: `roll(L, S, g, gm)` (after a game, before `afterGame`; its own random numbers), `make(rng, p, day, kind)`, `heal(S, day)`, `text(x)`, `prone(seed, id)` (the hidden proneness), `RATE`, `LIST`, `HIT`, `PIT`, `KNOCK`; S.inj (by player) and S.injLog |
+| `js/core/war.js` | `B3.war`: `addGame(S, g)` (fielding and framing counts in S.war), `season(L, S)` (`{ bat, pit, total, rpw, C }`, each row's WAR and parts), `balls(g)`, `bin(ev, la, sp)`, `FIELD` (the fielding table), `POS`, `K` |
+| `js/core/season.js` | (extended) each game from `B3.staff.gameTeam`; the morning's `B3.injury.heal` and `B3.staff.startDay`; after a game `B3.war.addGame`, `B3.injury.roll`, `B3.staff.afterGame`; S.notes (bullpen games, short-rest arms and starts, hitters out of position, substitutes, days off) |
+| `js/core/game.js`, `manager.js` | (extended) a team's `roles` (the day's bullpen roles) read by `B3.manager`'s role(); the closer from the 9th with a lead of 0–3 (section 8) |
+| `js/core/tune.js` | (extended) `BALL.live` 0.960 → 0.980 (the level on the league as played) |
+| `tools/fielding.js` | `node tools/fielding.js [--seed=1] [--days=120]`: measures `B3.war.FIELD` (each bin's out share, run value and positions' shares of its outs) from a season's games; paste its table into `war.js` after a physics change (about 30 s) |
+| `tools/seasontest.js` | (extended) the daily rosters, nobody playing hurt, bullpen and starters' rest, the injured lists' least days, MLB's option clock, WAR's totals |
+| `tools/lib/seasonreal.js`, `tools/seasonpage.js`, `tools/lib/seasonpage.html` | (extended) rows for WAR, injuries and relievers used; the page's WAR columns and its Injuries and Moves views |
+| `tools/tests/staff.test.js`, `injury.test.js`, `war.test.js` | position moves, the rest rules and roles over 30 days, days off; the lists, proneness, rosters, nobody playing hurt, the option clock, the shuttle, plain data; WAR's bins, totals and centering |
+
+- Still planned for M2, in `js/core/`: `save.js` (save format, version, upgrade steps). In `js/ui/`: `storage.js` (IndexedDB). The league (`B3.league`) is still rebuilt from its seed; the season holds every roster change (S.org), the injuries and the transactions.
 
 ## The engine (M1; step 1.1 built the rules and the loop)
 - **One engine for every game.** Simulated games, games you play, Quick Game, spring, All-Star and postseason games all run through the same code and the same physics.
@@ -209,8 +224,8 @@ How the code is organized and the rules every file follows. Decisions about what
 - **Size:** full box scores are kept only for your games and recent days. The save's size is measured at the end of every milestone.
 
 ## Testing
-- `node tools/test.js`: every Node test (143 tests at Session 38, about 2 minutes). It must print `all tests passed` after every change. The Node loader (`tools/lib/load.js`) makes `Math.random` throw, so any stray call in `js/core/` fails while tests and tools run.
-- `node tools/seasontest.js`: one full season of a new league with its checks (M2 step 2.2); prints `all checks passed`.
+- `node tools/test.js`: every Node test (151 tests at Session 39, about 3 minutes). It must print `all tests passed` after every change. The Node loader (`tools/lib/load.js`) makes `Math.random` throw, so any stray call in `js/core/` fails while tests and tools run.
+- `node tools/seasontest.js`: one full season of a new league with its checks (M2 steps 2.2–2.3: records, lines, the postseason teams, the daily rosters, rest, injuries, the option clock, WAR); prints `all checks passed` (about 45 s).
 - `node tools/gametest.js 1000 7`: 1,000 seeded games of all six types, each checked by `tools/lib/gamecheck.js` (with the decisions from Session 38); prints `all checks passed` and a checksum that repeats from run to run (about 6 s with the full physics).
 - `node tools/e2e/boot-check.js [outDir]`: browser check from `file://` at both sizes; screenshots go to `outDir` (default `tools/e2e/out/`, not committed). Needs Playwright (`require('playwright')`).
 - `node tools/contact.js 300`: pitch and contact distributions to read (step 1.2); it checks nothing.
