@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The skyline proposal</title>
+<link rel="stylesheet" href="skyline.css">
 <style>
   :root { --bg: #15171d; --ink: #eceef3; --ink-2: #a9afbd; --rail: #2a2e38; }
   * { box-sizing: border-box; }
@@ -28,6 +29,12 @@
   li { margin: 3px 0; }
   code { font-size: 12.5px; color: var(--ink); }
   @media (max-width: 440px) { .ph { width: 100%; } }
+  body { font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+  .tsw { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .tsw button { background: #20232c; color: var(--ink); border: 1px solid var(--rail); border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 13px; font-weight: 600; }
+  .tsw button.on { background: #f0b36a; color: #1a1220; border-color: #f0b36a; }
+  .day6 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
 </style>
 </head>
 <body>
@@ -53,6 +60,13 @@
   </div>
   <div class="icons" id="icons"></div>
   <p>The five tabs' icons (phones show them over the short names; desktops show the full names only): home plate, a lineup card, the crane that builds the deck, a ticket stub, an open scorebook. Thin lines, the text's color, no baseballs.</p>
+
+  <h2>1c · Every park its own scene, and a day clock</h2>
+  <p>Each of the 30 parks is built from a few ingredients: the city's horizon (downtown towers, snowy mountains, mesas, hills, plains, desert ridges, the Blue Ridge's layers, evergreen forest), its landmark-type elements (a suspension bridge, a truss bridge, smokestacks, a roller coaster, a freeway interchange, a harbor, rowhouses, silos, a timing tower…), the far grandstand's style (a classic arcade, a modern cantilever roof, open stands, a retractable roof, bleachers), its trees (palms, pines, saguaros, an orchard that blossoms in spring and fruits in summer), and for the odd five their quirk (the Corner Lot's block, the El and its train, the incline railway, the Ravine's trees, the Prairie's grain elevator). Everything follows a <b>day clock</b>, and each city has its own sun: sunrise, sunset and the sun's height come from the city's latitude and its place in its time zone (so at 8:50 PM in late June Phoenix, on standard time all year, is already night, Orlando is at dusk and Seattle and Detroit still glow), the sun itself rises on the left and sets on the right, catching the top of every column in its last light, the dawn cooler and pinker than the dusk, the stadium dark outside its game's hours, the city's windows lighting up after sunset and thinning out after midnight. Switch the hour for all 30 (June 25):</p>
+  <div class="tsw" id="tsw"></div>
+  <div class="grid" id="grid"></div>
+  <p style="margin-top:22px">A day at one park, Austin's Congress Bridge Field on June 25 (a 7:05 game). Things that move are only in the live pages: the bats pour out from under the bridge at dusk; elsewhere birds and gulls by day, fireflies on summer nights, a plane's lights and a shooting star at night, fog rolling in at Fogline Park, lightning in Oklahoma City's storm, balloons over the mesas at dawn, the El's train, the coaster's train, the incline's car, freeway lights, petals in Grand Rapids in spring, smoke from Detroit's stacks, a raccoon's eyes in the Ravine. <a href="explore.html">Open the park explorer</a>: any park, any date, drag the time, or play the whole day.</p>
+  <div class="day6" id="day6"></div>
 
   <h2>2 · Other teams, other hours, other moments</h2>
   <p>The team's two colors are the deck's fascia, and one of them fills the buttons and the crane's load: the primary when it stands out on the night, otherwise the secondary, otherwise the primary lightened. The sky never takes the team's color; it follows the clock. The same rules give every one of the 30 teams a working page.</p>
@@ -90,7 +104,25 @@
     <li><b>For a customizable Home</b>, a style would be three things: a token set, a seismograph-drawing function and a header (the sky here). Home's content, the tabs, the popups and the dense pages stay shared; notes.md lists what that needs.</li>
   </ul>
 </main>
+<script src="scene.js"></script>
 <script src="skyline.js"></script>
-<script>document.getElementById('icons').innerHTML = SK.iconSet();</script>
+<script>
+document.getElementById('icons').innerHTML = SK.iconSet();
+(function () {
+  var T = [['Dawn', 345], ['Morning', 600], ['Afternoon', 900], ['Golden hour', 1170], ['Dusk', 1250], ['Game night', 1320], ['After midnight', 75]], day = 92;
+  var tsw = document.getElementById('tsw'), grid = document.getElementById('grid');
+  function draw(min) {
+    grid.innerHTML = SK.ids().map(function (id) { return '<div class="card" id="k' + id + '"></div>'; }).join('');
+    SK.ids().forEach(function (id) { SK.card(document.getElementById('k' + id), id, min, day); });
+    [].forEach.call(tsw.children, function (b) { b.classList.toggle('on', +b.getAttribute('data-m') === min); });
+  }
+  tsw.innerHTML = T.map(function (t) { return '<button data-m="' + t[1] + '">' + t[0] + '</button>'; }).join('');
+  [].forEach.call(tsw.children, function (b) { b.onclick = function () { draw(+b.getAttribute('data-m')); }; });
+  draw(+(new URLSearchParams(location.search).get('m') || 1250));
+  var D = [[375, '6:15 AM, dawn'], [750, '12:30 PM, midday'], [1185, '7:45 PM, golden hour'], [1255, '8:55 PM, dusk, the bats'], [1320, '10:00 PM, the game under the lights'], [70, '1:10 AM, the lights off']];
+  document.getElementById('day6').innerHTML = D.map(function (d, i) { return '<div><div class="card" id="d' + i + '"></div><div style="font-size:12.5px;color:var(--ink-2);margin-top:5px">' + d[1] + '</div></div>'; }).join('');
+  D.forEach(function (d, i) { var b = document.getElementById('d' + i); SK.card(b, 'AUS', d[0], day); b.querySelector('svg.skyline').id = 'dd' + i; });
+})();
+</script>
 </body>
 </html>
