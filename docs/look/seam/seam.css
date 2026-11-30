@@ -1,0 +1,218 @@
+/* The seam (Session 42b): a design proposal for Home and the pages around it. Not the game's code.
+   Every color comes from a token below; seam.js sets them from the team's two colors (SEAM.theme), so a theme
+   (or a customizable Home's other choices) swaps the look by swapping tokens, not rules. */
+
+/* Registered so the two colors can cross-fade when the poster flips between home and road (Chromium, Safari 16.4+;
+   elsewhere they switch at once). */
+@property --top { syntax: '<color>'; inherits: true; initial-value: #1F6F43; }
+@property --bottom { syntax: '<color>'; inherits: true; initial-value: #D9822B; }
+@property --top-ink { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --bottom-ink { syntax: '<color>'; inherits: true; initial-value: #1d1206; }
+
+:root {
+  /* The poster: the two team colors (each adjusted only as far as its text needs) and their inks. */
+  --top: #1F6F43; --top-ink: #ffffff; --top-soft: rgba(255,255,255,.78); --top-line: rgba(255,255,255,.28);
+  --bottom: #D9822B; --bottom-ink: #1d1206; --bottom-soft: rgba(29,18,6,.74); --bottom-line: rgba(29,18,6,.22);
+  --go: #D9822B; --go-ink: #1d1206; --go-ring: transparent;   /* Sim today: a piece of the bottom color */
+  --edge: transparent;                                         /* a hairline on the seam when the colors are close */
+  /* The chrome (the phone's tab bar): a near-black tinted by the team's first color. */
+  --ink: #0d1a12; --ink-text: rgba(255,255,255,.72); --ink-on: #ffffff;
+  /* Paper: the dense pages and popups. Follows the device's light or dark setting. */
+  --paper: #f5f3ee; --paper-2: #ebe8e0; --paper-ink: #191b1f; --paper-soft: #5b5f68; --paper-line: #dcd8ce;
+  --accent: #1F6F43; --accent-ink: #ffffff;                   /* the team color most readable on paper */
+  --head: #1F6F43; --head-ink: #ffffff; --head-soft: rgba(255,255,255,.78); /* dense pages' header band: first color */
+  --scrim: rgba(8,10,12,.52);
+  /* The seismograph's drawing (read by seam.js): px per run, the runs cap, the band's height. */
+  --seam-run: 3.2; --seam-cap: 9; --seam-ticks: 5;
+  /* Type: system fonts only. */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --record-size: 108px;
+  --radius: 3px;          /* poster corners: nearly square */
+  --pad: 16px;
+  transition: --top .5s ease, --bottom .5s ease, --top-ink .5s ease, --bottom-ink .5s ease;
+}
+@media (prefers-reduced-motion: reduce) { :root { transition: none; } }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); background: var(--paper); color: var(--paper-ink); -webkit-text-size-adjust: 100%; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.caps { text-transform: uppercase; letter-spacing: .09em; font-size: 11.5px; font-weight: 800; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* ---------- The app frame ---------- */
+.app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: hidden; }
+.bar { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 var(--pad) 0 6px; background: var(--top); color: var(--top-ink); position: relative; z-index: 2; }
+.app.dense .bar { background: var(--head); color: var(--head-ink); }
+.bar .menu { width: 44px; height: 44px; border: 0; background: none; font-size: 20px; border-radius: var(--radius); }
+.bar .who { font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar .r { margin-left: auto; font-size: 13.5px; font-weight: 700; white-space: nowrap; opacity: .9; }
+.tabs-top { display: none; }
+.tabs { display: flex; background: var(--ink); color: var(--ink-text); position: sticky; bottom: 0; z-index: 3; padding-bottom: env(safe-area-inset-bottom); }
+.tabs a { flex: 1; text-align: center; text-decoration: none; font-size: 11.5px; font-weight: 650; padding: 11px 0 15px; position: relative; }
+.tabs a.on { color: var(--ink-on); font-weight: 850; }
+.tabs a.on::before { content: ''; position: absolute; left: 50%; top: 0; width: 34px; margin-left: -17px; height: 4px;
+  background: linear-gradient(90deg, var(--team0) 50%, var(--team1) 50%); }
+main { flex: 1; }
+
+/* ---------- Home: the poster ---------- */
+.home { display: flex; flex-direction: column; background: var(--bottom); }
+.upper { background: var(--top); color: var(--top-ink); padding: 6px var(--pad) 0; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; }
+.lower { background: var(--bottom); color: var(--bottom-ink); padding: 0 var(--pad) 22px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: start; }
+.today { grid-column: 1 / -1; }
+.eyebrow { color: var(--top-soft); }
+.match { font-size: 25px; font-weight: 850; letter-spacing: -.01em; line-height: 1.12; margin-top: 5px; }
+.meta { font-size: 13.5px; color: var(--top-soft); margin-top: 3px; }
+.chip { display: inline-block; width: 13px; height: 13px; border-radius: 2px; vertical-align: -1px; margin-right: 6px;
+  box-shadow: inset 0 0 0 1px rgba(127,127,127,.35); }
+.sims { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.sims button { height: 40px; padding: 0 13px; border-radius: var(--radius); background: transparent; color: var(--top-ink);
+  border: 1.5px solid var(--top-line); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+.sims button small { font-weight: 500; color: var(--top-soft); font-size: 12px; display: none; }
+.sims button:hover, .sims button.lit { border-color: var(--top-ink); }
+.sims .go { background: var(--go); color: var(--go-ink); border-color: var(--go-ring); font-weight: 900; padding: 0 18px; }
+.sims .go:hover { border-color: var(--go-ring); filter: brightness(1.06); }
+.sims .stop { background: var(--top-ink); color: var(--top); border-color: var(--top-ink); }
+.sims[aria-busy="true"] button:not(.stop) { opacity: .45; pointer-events: none; }
+.verdict { font-size: 15px; margin-top: 8px; color: var(--top-soft); max-width: 34em; }
+
+/* The record, split by the seam: wins sit on it, losses hang from it. */
+.big { display: flex; align-items: baseline; gap: 8px; line-height: .74; font-weight: 900; letter-spacing: -.055em; }
+.big .n { font-size: var(--record-size); font-variant-numeric: tabular-nums; }
+.big .lab { letter-spacing: .09em; }
+.W { align-self: end; padding-top: 10px; margin-bottom: -1px; }
+.W .lab { color: var(--top-soft); }
+.L { padding-top: 14px; }
+.L .lab { color: var(--bottom-soft); }
+.side { align-self: end; text-align: right; font-size: 13px; color: var(--top-soft); padding-bottom: 8px; line-height: 1.35; }
+.side b { color: var(--top-ink); font-size: 15px; }
+.alerts { display: block; align-self: center; justify-self: end; text-align: right; text-decoration: none; padding: 12px 0 0; font-size: 13px; color: var(--bottom-soft); }
+.alerts b { display: block; font-size: 17px; color: var(--bottom-ink); text-decoration: underline 2px; text-underline-offset: 4px; }
+.lower h2 { margin: 22px 0 6px; color: var(--bottom-soft); }
+.news, .stand { grid-column: 1 / -1; }
+.news ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.42; }
+.news li { padding: 7px 0; border-top: 1px solid var(--bottom-line); }
+.news li:first-child { border-top: 0; }
+.news li.fresh { animation: fresh .6s ease both; }
+@keyframes fresh { from { opacity: 0; transform: translateY(4px); } }
+.stand table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.stand th { text-align: right; font-weight: 700; font-size: 11px; color: var(--bottom-soft); padding: 0 0 4px; letter-spacing: .05em; }
+.stand th:first-child { text-align: left; }
+.stand td { padding: 7px 0; border-top: 1px solid var(--bottom-line); text-align: right; white-space: nowrap; }
+.stand td:first-child { text-align: left; }
+.stand tr.me td { font-weight: 850; }
+.stand .l10 { width: 46px; padding-left: 10px; }
+.stand .l10 svg { display: block; margin-left: auto; }
+.more { display: inline-block; margin-top: 10px; font-weight: 800; font-size: 13.5px; text-decoration: none; color: var(--bottom-ink); }
+
+/* The seam itself: drawn by SEAM.drawSeam into this box, full bleed. */
+.seam { position: relative; line-height: 0; background: linear-gradient(var(--top) 50%, var(--bottom) 50%); }
+.seam svg { display: block; width: 100%; overflow: visible; }
+.seam .w { fill: var(--bottom); }
+.seam .l { fill: var(--top); }
+.seam .grow { transform-box: fill-box; animation: grow .18s ease-out both; }
+.seam .w.grow { transform-origin: 50% 100%; }
+.seam .l.grow { transform-origin: 50% 0%; }
+@keyframes grow { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .seam .grow, .news li.fresh { animation: none; } }
+.seam .tick-t { stroke: var(--top-ink); opacity: .38; }
+.seam .tick-b { stroke: var(--bottom-ink); opacity: .38; }
+.seam .ahead .tick-t, .seam .ahead .tick-b { opacity: 1; }
+.seam .band-t { fill: var(--top-ink); opacity: .2; }
+.seam .band-b { fill: var(--bottom-ink); opacity: .2; }
+.seam .needle-t { stroke: var(--top-ink); }
+.seam .needle-b { stroke: var(--bottom-ink); }
+.seam .edge { fill: none; stroke: var(--edge); stroke-width: 1.25; }
+.seam .tag { fill: var(--top-ink); font: 800 10.5px var(--font); }
+.seam .month { fill: var(--bottom-soft); font: 700 10px var(--font); letter-spacing: .06em; }
+.seam .cap { fill: var(--top-ink); }
+
+/* ---------- Dense pages: paper, with the seam as the header's edge ---------- */
+.pagehead { background: var(--head); color: var(--head-ink); padding: 4px var(--pad) 0; }
+.crumb { font-size: 13px; color: var(--head-soft); }
+.crumb a { text-decoration: none; font-weight: 700; color: var(--head-ink); }
+.pagehead h1 { margin: 4px 0 12px; font-size: 30px; font-weight: 900; letter-spacing: -.02em; }
+.pills { display: flex; gap: 6px; flex-wrap: wrap; padding-bottom: 14px; }
+.pills button { height: 34px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--head-soft); background: transparent; color: var(--head-ink); font-size: 13px; font-weight: 700; }
+.pills button.on { background: var(--head-ink); color: var(--head); border-color: var(--head-ink); }
+.headseam { line-height: 0; background: var(--head); }
+.headseam svg { display: block; width: 100%; }
+.headseam .w { fill: var(--paper); }
+.headseam .l { fill: var(--head); }
+.paperpage { background: var(--paper); padding: 6px 0 24px; }
+.paperpage .note { font-size: 13px; color: var(--paper-soft); padding: 4px var(--pad) 10px; }
+.scroller { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.lead { border-collapse: separate; border-spacing: 0; font-size: 14px; font-variant-numeric: tabular-nums; min-width: 100%; }
+.lead th, .lead td { padding: 9px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--paper-line); }
+.lead th { font-size: 11.5px; font-weight: 800; color: var(--paper-soft); letter-spacing: .04em; position: sticky; top: 0; background: var(--paper); }
+.lead th.sorted { color: var(--paper-ink); box-shadow: inset 0 -3px 0 var(--accent); }
+.lead td.sorted { font-weight: 800; }
+.lead .rk { width: 34px; text-align: right; color: var(--paper-soft); padding-left: var(--pad); }
+.lead .nm { text-align: left; position: sticky; left: 0; background: var(--paper); font-weight: 650; }
+.lead th.nm { z-index: 1; }
+.lead .tm { text-align: left; }
+.lead tr.mine td { background: var(--paper-2); }
+.lead tr.mine .nm { background: var(--paper-2); box-shadow: inset 4px 0 0 var(--accent); font-weight: 850; }
+.lead td:last-child, .lead th:last-child { padding-right: var(--pad); }
+
+/* ---------- Popups: one stack ---------- */
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 10; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-height: 92vh; overflow: auto; background: var(--paper); color: var(--paper-ink); border-radius: 14px 14px 0 0; }
+.sheet .sh { background: var(--top); color: var(--top-ink); padding: 16px var(--pad) 12px; display: flex; align-items: center; gap: 10px; }
+.sheet .sh h2 { margin: 0; font-size: 20px; font-weight: 900; }
+.sheet .sh .x { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--top-line); background: transparent; color: var(--top-ink); font-size: 18px; }
+.sheet .seam { background: linear-gradient(var(--top) 50%, var(--paper) 50%); }
+.sheet .seam .w { fill: var(--paper); }
+.sheet .seam .tick-b, .sheet .seam .needle-b, .sheet .seam .band-b { stroke: var(--paper-ink); fill: var(--paper-ink); }
+.sheet .seam .month { fill: var(--paper-soft); }
+.sheet .bd { padding: 6px var(--pad) 18px; }
+.sheet .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px; }
+.sheet .opts button { text-align: left; padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--paper-line); background: var(--paper); font-weight: 750; font-size: 14px; }
+.sheet .opts button small { display: block; font-weight: 500; color: var(--paper-soft); font-size: 12.5px; margin-top: 2px; }
+.sheet .opts button.on { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.sheet label { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 14px; padding: 10px 0; border-top: 1px solid var(--paper-line); }
+.sheet input[type=date] { height: 40px; padding: 0 10px; border-radius: 8px; border: 1.5px solid var(--paper-line); background: var(--paper-2); }
+.sheet .sum { font-size: 14px; color: var(--paper-soft); margin: 6px 0 14px; line-height: 1.45; }
+.sheet .sum b { color: var(--paper-ink); }
+.sheet .acts { display: flex; gap: 10px; justify-content: flex-end; }
+.sheet .acts button { height: 44px; padding: 0 18px; border-radius: var(--radius); font-weight: 850; border: 1.5px solid var(--paper-line); background: transparent; }
+.sheet .acts .ok { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* ---------- Desktop: the same poster, wider ---------- */
+@media (min-width: 900px) {
+  :root { --pad: 32px; --record-size: 188px; --seam-run: 5; --seam-cap: 10; }
+  .bar { height: 60px; padding: 0 var(--pad) 0 18px; }
+  .bar .who { font-size: 17px; }
+  .tabs { display: none; }
+  .tabs-top { display: flex; gap: 2px; margin-left: 28px; }
+  .tabs-top a { text-decoration: none; font-size: 14px; font-weight: 650; padding: 8px 12px; opacity: .78; position: relative; }
+  .tabs-top a.on { opacity: 1; font-weight: 850; }
+  .tabs-top a.on::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: -2px; height: 3px; background: currentColor; }
+  .upper { grid-template-columns: minmax(330px, auto) 1fr 330px; column-gap: 40px; padding-top: 18px; }
+  .lower { grid-template-columns: minmax(330px, auto) 1fr 360px; column-gap: 40px; padding-bottom: 28px; }
+  .W { grid-column: 1; grid-row: 1 / 3; }
+  .today { grid-column: 2; grid-row: 1; align-self: start; padding-top: 6px; }
+  .match { font-size: 34px; }
+  .sims { grid-column: 3; grid-row: 1 / 3; flex-direction: column; align-self: end; margin: 0 0 18px; gap: 6px; }
+  .sims button { justify-content: space-between; height: 38px; }
+  .sims button small { display: inline; }
+  .sims .go { height: 48px; font-size: 16px; }
+  .side { grid-column: 2; grid-row: 2; text-align: left; }
+  .L { grid-column: 1; grid-row: 1 / 4; }
+  .alerts { grid-column: 2; grid-row: 1; justify-self: start; text-align: left; padding-top: 16px; }
+  .news { grid-column: 2; grid-row: 2; }
+  .stand { grid-column: 3; grid-row: 1 / 4; padding-top: 6px; }
+  .stand h2 { margin-top: 10px; }
+  .pagehead { padding: 18px var(--pad) 0; }
+  .pagehead h1 { font-size: 40px; }
+  .paperpage { max-width: 1280px; }
+  .scrim { align-items: center; }
+  .sheet { width: 560px; border-radius: 12px; }
+  .sheet .bd { padding: 8px 24px 22px; }
+  .sheet .sh { padding: 18px 24px 14px; }
+}
+.bar .wd { display: none; }
+@media (min-width: 900px) { .bar .wd { display: inline; } }
