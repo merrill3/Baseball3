@@ -103,7 +103,7 @@
     // letters shrink toward the point, as on old felt pennants
     var name = T[ME].name.toUpperCase(), lx = x + sl + 12;
     for (var i = 0; i < name.length; i++) {
-      var hgt = h * (1 - (lx - x - sl) / (w - sl)), fs = Math.max(8, hgt * 0.3), wide = 'EFLTSIJPRZ'.indexOf(name[i]) < 0 ? 0.8 : 0.66;
+      var hgt = h * (1 - (lx - x - sl) / (w - sl)), fs = Math.max(8, hgt * 0.3), wide = 'BEFLTSIJPRZ'.indexOf(name[i]) < 0 ? 0.8 : 0.66;
       s += '<text x="' + lx.toFixed(1) + '" y="' + (y + h * 0.5 - hgt * 0.04).toFixed(1) + '" font-size="' + fs.toFixed(1) + '" class="felt" fill="' + o.colors[1] + '" stroke="' + th + '">' + name[i] + '</text>';
       lx += fs * wide + 2;
     }

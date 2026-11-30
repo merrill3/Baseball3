@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The jersey · three more ideas</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d6d4cf; color: #1b1a17; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { padding: 28px 28px 50px; max-width: 1420px; }
+  h1 { margin: 0; font-size: 28px; }
+  .lede { max-width: 76rem; font-size: 15.5px; line-height: 1.5; color: #45423c; margin: 8px 0 0; }
+  .lede s { color: #6d6960; }
+  .row { display: flex; gap: 34px; margin-top: 22px; align-items: flex-start; }
+  figure { margin: 0; width: 390px; }
+  figure h2 { font-size: 19px; margin: 0 0 4px; }
+  figure p { font-size: 13.5px; line-height: 1.42; color: #45423c; margin: 0 0 12px; height: 118px; }
+  .phone { width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 28px; box-shadow: 0 0 0 7px #121212, 0 16px 32px rgba(0,0,0,.28); }
+  .scr { position: absolute; inset: 0 0 56px 0; overflow: hidden; }
+  .phone button { font: inherit; cursor: pointer; }
+  .tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; display: flex; justify-content: space-around; align-items: center; font-size: 12.5px; }
+  .tabs b { font-weight: 700; }
+  .top { height: 46px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-size: 15px; position: relative; }
+  .top .r { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .chip { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+  .news { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.38; }
+  .news li { margin: 0 0 5px; }
+  table.div { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  table.div td { padding: 3px 0; }
+  table.div td:nth-child(2), table.div td:nth-child(3) { text-align: right; width: 58px; }
+  table.div tr.me td { font-weight: 700; }
+  .sims { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+  /* ---------- A · the back ---------- */
+  .back { background: #f7f5ef; background-image: repeating-linear-gradient(90deg, rgba(31,111,67,.28) 0 1px, transparent 1px 15px); color: #1c2a22; }
+  .back .pipe { position: absolute; left: 0; top: 0; }
+  .back .top { padding-left: 30px; background: linear-gradient(#f7f5ef 70%, rgba(247,245,239,0)); }
+  .back .tabs { background: #1F6F43; color: #cfe3d6; }
+  .back .tabs b { color: #fff; box-shadow: inset 0 -2px 0 #D9822B; padding-bottom: 3px; }
+  .back .body { padding: 0 14px 0 32px; }
+  .back .nob { display: block; margin: 0 auto -4px; }
+  .back .nobt { font-size: 34px; font-weight: 900; letter-spacing: .14em; stroke-width: 2.4; paint-order: stroke; }
+  .back .num { display: block; margin: -8px auto 0; }
+  .back .numt { font-size: 228px; font-weight: 900; text-anchor: middle; letter-spacing: -.02em; stroke-width: 9; paint-order: stroke; stroke-linejoin: round; }
+  .back .stitch { fill: none; stroke: rgba(255,255,255,.8); stroke-width: 1; stroke-dasharray: 3 2.4; }
+  .back .cap { text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #5c6b62; margin-top: -2px; }
+  .back h2 { text-align: center; margin: 2px 0 1px; font-size: 22px; }
+  .back .sub { text-align: center; font-size: 12.5px; color: #4f5d55; }
+  .back .sims { justify-content: center; }
+  .back .sims button { background: #f7f5ef; border: 1.5px solid #1F6F43; color: #1F6F43; border-radius: 4px; padding: 5px 9px; font-size: 13px; font-weight: 600; }
+  .back .sims .go { background: #1F6F43; color: #fff; border: 3px solid #D9822B; font-weight: 800; font-size: 15px; padding: 7px 18px; outline: 1px dashed rgba(255,255,255,.8); outline-offset: -6px; }
+  .back .alerts { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 13.5px; color: #1F6F43; font-weight: 700; }
+  .back .patch { width: 28px; height: 28px; border-radius: 50%; background: #D9822B; color: #fff; display: grid; place-items: center; font-weight: 900; box-shadow: 0 0 0 2px #1F6F43; outline: 1px dashed rgba(255,255,255,.85); outline-offset: -4px; }
+  .back h3 { margin: 10px 0 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #5c6b62; }
+  .back .news, .back table.div { background: rgba(247,245,239,.85); }
+  .back table.div td { border-top: 1px solid #ddd8cb; }
+
+  /* ---------- B · the fabric is the season ---------- */
+  .fabric { background: #fff; color: #17221b; }
+  .fabric .cloth { position: absolute; left: 0; top: 0; }
+  .fabric .mon { font-size: 9.5px; font-weight: 700; letter-spacing: .06em; fill: #6c7a71; }
+  .fabric .tl { font-size: 10px; font-weight: 700; fill: #b8661c; }
+  .fabric .tl2 { font-size: 10px; fill: #b8661c; }
+  .fabric .top { background: rgba(255,255,255,.88); }
+  .fabric .tabs { background: #fff; border-top: 1px solid #e3e6e3; color: #6c7a71; }
+  .fabric .tabs b { color: #1F6F43; }
+  .fabric .script { display: block; margin-top: -4px; }
+  .fabric .scr-t { font-size: 70px; font-weight: 900; font-style: italic; text-anchor: middle; letter-spacing: -.02em; stroke-width: 3; paint-order: stroke; filter: drop-shadow(2px 2px 0 #D9822B); }
+  .fabric .gap { height: 196px; }
+  .fabric .card { margin: 8px 12px 0; padding: 10px 14px; background: rgba(255,255,255,.86); border: 1px solid rgba(31,111,67,.25); border-radius: 4px; }
+  .fabric .k { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #6c7a71; }
+  .fabric h2 { margin: 2px 0 1px; font-size: 21px; }
+  .fabric .sub { font-size: 12.5px; color: #4f5d55; }
+  .fabric .sims button { background: #fff; border: 1px solid #1F6F43; color: #1F6F43; border-radius: 3px; padding: 5px 9px; font-size: 13px; font-weight: 600; }
+  .fabric .sims .go { background: #1F6F43; color: #fff; border: 0; font-weight: 800; font-size: 15px; padding: 7px 16px; box-shadow: 2px 2px 0 #D9822B; }
+  .fabric .alerts { display: block; font-size: 13.5px; color: #1F6F43; font-weight: 700; margin-bottom: 6px; }
+  .fabric h3 { margin: 0 0 3px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #6c7a71; }
+  .fabric table.div td { border-top: 1px solid #e3e6e3; padding: 2px 0; }
+
+  /* ---------- C · the labels inside ---------- */
+  .labels { color: #efeae0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.6px) !important; background-size: 5px 5px !important; }
+  .labels .ghost { position: absolute; left: 0; top: 330px; }
+  .labels .gh { font-size: 132px; font-weight: 900; font-style: italic; text-anchor: middle; fill: none; stroke: rgba(255,255,255,.22); stroke-width: 1.4; stroke-dasharray: 4 3; }
+  .labels .top { color: #efeae0; }
+  .labels .tabs { background: rgba(0,0,0,.35); color: #a7b3ab; }
+  .labels .tabs b { color: #fff; }
+  .labels .collar { margin: 2px auto 0; width: 300px; background: #151517; color: #e2cf96; text-align: center; padding: 9px 22px 8px; border-radius: 1px;
+    box-shadow: 0 2px 4px rgba(0,0,0,.35); position: relative; background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 2px); }
+  .labels .collar::before, .labels .collar::after { content: ""; position: absolute; top: 4px; bottom: 4px; border-left: 1.2px dashed rgba(226,207,150,.55); }
+  .labels .collar::before { left: 8px; } .labels .collar::after { right: 8px; }
+  .labels .cl1 { font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; }
+  .labels .cl2 { font-size: 46px; font-weight: 900; line-height: 1; margin: 3px 0 2px; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .labels .cl2 small { font-size: 9.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; vertical-align: 26px; margin-right: 6px; }
+  .labels .cl3 { font-size: 11px; color: #bfae7c; }
+  .labels .ribbon { margin: 12px 14px 0; }
+  .labels .jq { display: block; box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+  .labels .rl { font-size: 10.5px; color: #c6cfc8; margin-top: 4px; }
+  .labels .care { margin: 10px 14px 0; background: #f3f2ee; color: #333; text-align: center; padding: 10px 14px 18px; text-transform: uppercase;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), 95% 100%, 90% calc(100% - 6px), 85% 100%, 80% calc(100% - 6px), 75% 100%, 70% calc(100% - 6px), 65% 100%, 60% calc(100% - 6px), 55% 100%, 50% calc(100% - 6px), 45% 100%, 40% calc(100% - 6px), 35% 100%, 30% calc(100% - 6px), 25% 100%, 20% calc(100% - 6px), 15% 100%, 10% calc(100% - 6px), 5% 100%, 0 calc(100% - 6px)); }
+  .labels .ch { font-size: 10px; letter-spacing: .16em; color: #777; }
+  .labels .care h2 { margin: 2px 0; font-size: 19px; letter-spacing: .04em; }
+  .labels .care .sub { font-size: 11px; letter-spacing: .06em; color: #555; }
+  .labels .care .go { margin-top: 8px; width: 100%; background: #222; color: #fff; border: 0; padding: 9px; font-size: 15px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .labels .carerow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px; }
+  .labels .carerow button { background: transparent; border: 1px solid #999; padding: 4px 2px; font-size: 11px; font-weight: 700; color: #333; text-transform: uppercase; letter-spacing: .03em; }
+  .labels .carerow i { display: block; font-style: normal; font-weight: 400; font-size: 9.5px; color: #777; text-transform: none; }
+  .labels .fine { font-size: 8.5px; letter-spacing: .1em; color: #888; margin-top: 7px; }
+  .labels .slip { display: flex; gap: 12px; align-items: center; margin: 10px 14px 0; background: #f6eebf; color: #3b3518; padding: 7px 12px; font-size: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  .labels .slip span { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; border-right: 1px solid #b8ad72; padding-right: 12px; }
+  .labels .slip b { font-size: 16px; letter-spacing: 0; }
+  .labels .slip em { font-style: normal; font-weight: 700; }
+  .labels .size { margin: 10px 14px 0; }
+  .labels .sh { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #a9b6ad; margin: 8px 0 4px; }
+  .labels table.div td { border-top: 1px solid rgba(255,255,255,.12); padding: 2px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The jersey: three more ideas</h1>
+  <p class="lede">Grown from Session 41's idea 6 (the home uniform with the seismograph as the side-seam piping). As the rule says,
+  the first idea that came to mind was set aside: <s>home whites on home days and road grays on the road, with the jersey framed in a
+  shadow box when the season ends</s> (a costume change, close to the seam's home-and-road swap). Each idea is a phone Home with the
+  same content as before (Today with the five sims, the alert count, the league's news, the division), drawn from a real simmed
+  season: the Bodegas before game 96, Saturday, July 10, at the Los Angeles 405s. The seismograph is in every one, in a different
+  form each time. Session 42c; every choice is Claude's default.</p>
+  <div class="row">
+    <figure><h2>A · The back</h2><p>Home is the back of your jersey: the team name arched across the shoulders and, as the number,
+      today's game. It reads 1 on Opening Day and 162 on the last day, so the jersey counts the season for you. The seismograph is the
+      piping down the side seam, game 1 at the top; the little arrow marks tonight.</p>
+      <div class="phone back" id="a"></div></figure>
+    <figure><h2>B · The fabric is the season</h2><p>The pinstripes are the games: 162 stripes across the page. A played game's stripe is
+      woven bold, up in green for a win and down in orange for a loss, as long as the run margin. Games to come stay plain pinstripe.
+      Tonight's stripe runs bright from the top of the page to the bottom, behind everything.</p>
+      <div class="phone fabric" id="b"></div></figure>
+    <figure><h2>C · The labels inside</h2><p>Home is the inside of the jersey: the chest script shows through backwards as stitching, and
+      what you need is sewn in as labels. The collar label gives your size (the record), a woven ribbon carries the seismograph (heights in
+      whole threads), the care label holds today's instructions (the sims) and the inspector's slip has your alerts.</p>
+      <div class="phone labels" id="c"></div></figure>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="ideas.js"></script>
+<script>
+  JERSEY_IDEAS.back(document.getElementById('a'));
+  JERSEY_IDEAS.fabric(document.getElementById('b'));
+  JERSEY_IDEAS.labels(document.getElementById('c'));
+</script>
+</body>
+</html>
