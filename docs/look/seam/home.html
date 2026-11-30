@@ -100,7 +100,7 @@
         (st.busy ? '<button class="go stop" data-stop="1">Stop</button>' : '<button class="go" data-sim="today">Sim today</button>') +
         b('week', 'A week') + b('month', 'A month') + '<button data-sim="date">To a date<small>pick a day ›</small></button>' + b('end', 'To the end') + '</div>';
     }
-    var side = done ? '<b>Final</b><br>162 games' : playedN === 0 ? '<b>162 to play</b><br>' + SEAM.fmt(day, 'md') : '<b>Game ' + (playedN + 1) + ' of 162</b><br>' + left + ' to play';
+    var side = done ? '' : playedN === 0 ? '<b>162 to play</b><br>' + SEAM.fmt(day, 'md') : '<b>Game ' + (playedN + 1) + ' of 162</b><br>' + left + ' to play';
     var al = se.alerts(me, day);
     var alerts = '<a class="alerts" href="#manage"><b>' + (al.length ? al.length + (al.length === 1 ? ' alert' : ' alerts') : 'No alerts') + '</b>' +
       (al.length ? al.length + ' on the injured list' : 'All clear') + ' · Manage Team ›</a>';
@@ -194,7 +194,7 @@
         '<div class="sh"><h2 id="dh">Sim to a date</h2><button class="x" aria-label="Close">✕</button></div><div class="seam" id="ps"></div>' +
         '<div class="bd"><div class="opts">' + opts.map(function (x) { return '<button data-d="' + x[0] + '" class="' + (x[0] === pick ? 'on' : '') + '">' + x[1] + '<small>' + SEAM.fmt(x[0], 'short') + '</small></button>'; }).join('') + '</div>' +
         '<label>Or pick a day <input type="date" id="dd" min="' + SEAM.iso(day) + '" max="' + SEAM.iso(last) + '" value="' + SEAM.iso(pick) + '"></label>' +
-        '<div class="sum">Through <b>' + SEAM.fmt(pick) + '</b>: <b>' + c.n + (c.n === 1 ? ' game' : ' games') + '</b> (' + c.home + ' at home, ' + (c.n - c.home) + ' on the road)' + (off > 0 ? ' and ' + off + (off === 1 ? ' off day' : ' off days') : '') + '.' + after + ' The sim stops early if one of your players is hurt.</div>' +
+        '<div class="sum">Through <b>' + SEAM.fmt(pick) + '</b>: <b>' + c.n + (c.n === 1 ? ' game' : ' games') + '</b> (' + c.home + ' at home, ' + (c.n - c.home) + ' on the road)' + (off > 0 ? ' and ' + off + (off === 1 ? ' off day' : ' off days') : '') + '.' + after + '</div>' +
         '<div class="acts"><button class="no">Cancel</button><button class="ok">Sim ' + c.n + (c.n === 1 ? ' game' : ' games') + '</button></div></div></div></div>';
       var ps = document.getElementById('ps');
       SEAM.drawSeam(ps, se.games(me), { day: day, width: ps.clientWidth, run: wide() ? 2.6 : 2, cap: 8, ticks: 5, months: true, ahead: [day, pick], tag: 'Today' });
