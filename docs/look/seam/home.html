@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diamond Dash · the seam</title>
+<link rel="stylesheet" href="seam.css">
+</head>
+<body>
+<!-- The seam (Session 42b): a working mockup of Home, a Library page and a popup, from real simmed data.
+     Opens from disk. Address options (all optional): ?team=NYB&seed=1&at=95|open|end&page=home|leaders&popup=date
+     &scheme=auto|light|dark&ahead=week|month|end. The sim buttons work: they replay the season's real results. -->
+<div class="app" id="app"></div>
+<div id="pop"></div>
+<script src="data.js"></script>
+<script src="seam.js"></script>
+<script>
+(function () {
+  'use strict';
+  var Q = {}; location.search.slice(1).split('&').forEach(function (p) { if (p) { var kv = p.split('='); Q[kv[0]] = decodeURIComponent(kv[1] || ''); } });
+  var me = Q.team || 'NYB', seed = Q.seed || '1', se = SEAM.season(seed), T = SEAM.TEAMS[me], LG = SEAM.LG, DIV = T.division.replace('-', ' ');
+  var scheme = Q.scheme && Q.scheme !== 'auto' ? Q.scheme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  var st = { day: Q.at === 'open' ? 0 : Q.at === 'end' ? se.S.days + 2 : SEAM.dayAtGame(se, me, Q.at ? +Q.at : 91), page: Q.page || 'home', ahead: null, busy: false };
+  var app = document.getElementById('app'), pop = document.getElementById('pop');
+  var wide = function () { return matchMedia('(min-width: 900px)').matches; };
+  var num = function (n) { return n.toFixed(1).replace('.0', '.0'); };
+  var ord = function (n) { return n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'); };
+  var cssNum = function (k) { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(k)); };
+
+  function nextGame(day) { var g = se.games(me); for (var i = 0; i < g.length; i++) if (g[i].day >= day) return g[i]; return null; }
+  function over(day) { return !nextGame(day); }
+  function lastBefore(day, n) { var g = se.games(me).filter(function (x) { return x.day >= day; }); return g; }
+  function reach(kind, day) {
+    var last = se.lastDay();
+    if (kind === 'today') return day;
+    if (kind === 'week') return Math.min(day + 6, last);
+    if (kind === 'month') { var d = SEAM.dateOf(day), e = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()) - 864e5; return Math.min(SEAM.dayOfIso(new Date(e).toISOString().slice(0, 10)), last); }
+    if (kind === 'end') return last;
+    return +kind;
+  }
+  function count(day, to) { var g = se.games(me).filter(function (x) { return x.day >= day && x.day <= to; }); return { n: g.length, home: g.filter(function (x) { return x.home; }).length }; }
+  function standing(day) {
+    var rows = se.division(me, day), i = rows.findIndex(function (r) { return r.id === me; }), r = rows[i];
+    var gb = i === 0 ? (rows[1] ? (rows[1].W === r.W && rows[1].L === r.L ? 'tied' : num(rows[1].GB) + ' up') : '') : num(r.GB) + ' back';
+    return { rank: i + 1, text: ord(i + 1) + ' in the ' + DIV, gb: gb, rows: rows };
+  }
+  // The postseason line at the end: division winners and three wild cards a league (DESIGN.md section 5).
+  function verdict(day) {
+    var lg = SEAM.D.teams.filter(function (t) { return t.league === T.league; });
+    var divs = {}; lg.forEach(function (t) { divs[t.division] = 1; });
+    var leaders = Object.keys(divs).map(function (d) { return se.division(lg.find(function (t) { return t.division === d; }).id, day)[0].id; });
+    if (leaders.indexOf(me) >= 0) return 'Won the ' + DIV;
+    var rest = lg.filter(function (t) { return leaders.indexOf(t.id) < 0; }).map(function (t) { var r = se.record(t.id, day); return { id: t.id, W: r[0], L: r[1] }; });
+    rest.sort(function (a, b) { return b.W - a.W; });
+    var i = rest.findIndex(function (r) { return r.id === me; });
+    if (i < 3) return 'In the postseason: the ' + ord(i + 1) + ' wild card';
+    return 'Missed the postseason by ' + (rest[2].W - rest[i].W) + (rest[2].W - rest[i].W === 1 ? ' game' : ' games');
+  }
+
+  function bar(rightText) {
+    var tabs = ['Home', 'Manage Team', 'Improve Team', 'Finances', 'Library'];
+    var on = st.page === 'home' ? 0 : 4;
+    return '<header class="bar"><button class="menu" aria-label="Menu">☰</button><div class="who">' + T.city + ' ' + T.name + '</div>' +
+      '<nav class="tabs-top">' + tabs.map(function (t, i) { return '<a href="#" class="' + (i === on ? 'on' : '') + '">' + t + '</a>'; }).join('') + '</nav>' +
+      '<div class="r num">' + rightText + '</div></header>';
+  }
+  function tabsBottom() {
+    var on = st.page === 'home' ? 0 : 4;
+    return '<nav class="tabs">' + ['Home', 'Manage', 'Improve', 'Finances', 'Library'].map(function (t, i) { return '<a href="#" class="' + (i === on ? 'on' : '') + '">' + t + '</a>'; }).join('') + '</nav>';
+  }
+
+  // ---------- Home ----------
+  function home(o) {
+    o = o || {};
+    var day = st.day, rec = se.record(me, day), g = nextGame(day), done = !g, sd = standing(day);
+    var road = g ? !g.home : false;
+    SEAM.apply(SEAM.theme(me, { road: road, scheme: scheme }));
+    var playedN = rec[0] + rec[1], left = 162 - playedN;
+    var today = '', sims = '';
+    if (done) {
+      var last = se.games(me)[161];
+      today = '<div class="today"><div class="eyebrow caps">Final · ' + SEAM.fmt(last.day) + '</div><div class="match">' + verdict(day) + '</div>' +
+        '<div class="meta">' + sd.text + (sd.gb ? ', ' + sd.gb : '') + '. The postseason is still to come (M5).</div></div>';
+      sims = '<div class="sims"><button class="go">Final standings ›</button><button>Season leaders ›</button></div>';
+    } else {
+      var isToday = g.day === day, opp = SEAM.TEAMS[g.opp];
+      var match = g.home ? opp.name + ' at ' + T.name : T.name + ' at ' + opp.name;
+      var park = (g.home ? T : opp).park;
+      today = '<div class="today"><div class="eyebrow caps">' + (isToday ? (day === 0 ? 'Opening Day · ' : 'Today · ') + SEAM.timeOf(g.day) + ' · ' + park : 'Off today · next ' + SEAM.fmt(g.day, 'short') + ', ' + SEAM.timeOf(g.day)) + '</div>' +
+        '<div class="match">' + SEAM.chip(g.opp) + match + '</div>' +
+        '<div class="meta">' + (g.home ? 'Home' : 'On the road') + ' · game ' + g.sIdx + ' of ' + g.sLen + ' · ' + SEAM.fmt(day) + '</div></div>';
+      var b = function (k, label) {
+        var to = reach(k, day), c = count(day, to);
+        return '<button data-sim="' + k + '"' + (st.ahead === k ? ' class="lit"' : '') + '>' + label + '<small>' + (k === 'date' ? 'pick a day' : 'through ' + SEAM.fmt(to, 'short') + ' · ' + c.n + (c.n === 1 ? ' game' : ' games')) + '</small></button>';
+      };
+      sims = '<div class="sims"' + (st.busy ? ' aria-busy="true"' : '') + '>' +
+        (st.busy ? '<button class="go stop" data-stop="1">Stop</button>' : '<button class="go" data-sim="today">Sim today</button>') +
+        b('week', 'A week') + b('month', 'A month') + '<button data-sim="date">To a date<small>pick a day ›</small></button>' + b('end', 'To the end') + '</div>';
+    }
+    var side = done ? '<b>Final</b><br>162 games' : playedN === 0 ? '<b>162 to play</b><br>' + SEAM.fmt(day, 'md') : '<b>Game ' + (playedN + 1) + ' of 162</b><br>' + left + ' to play';
+    var al = se.alerts(me, day);
+    var alerts = '<a class="alerts" href="#manage"><b>' + (al.length ? al.length + (al.length === 1 ? ' alert' : ' alerts') : 'No alerts') + '</b>' +
+      (al.length ? al.length + ' on the injured list' : 'All clear') + ' · Manage Team ›</a>';
+    var news = se.news(day, me);
+    var newsHtml = '<div class="news"><h2 class="caps">Around the league</h2><ul>' + news.map(function (n) { return '<li' + (o.fresh ? ' class="fresh"' : '') + '>' + n + '</li>'; }).join('') + '</ul></div>';
+    var rows = sd.rows.map(function (r) {
+      return '<tr class="' + (r.id === me ? 'me' : '') + '"><td>' + SEAM.chip(r.id) + SEAM.TEAMS[r.id].name + '</td><td>' + r.W + '-' + r.L + '</td><td>' + (r.GB ? num(r.GB) : '–') + '</td><td class="l10">' + SEAM.mini(r.id, r.last) + '</td></tr>';
+    }).join('');
+    var stand = '<div class="stand"><h2 class="caps">' + DIV + '</h2><table><tr><th>Team</th><th>W-L</th><th>GB</th><th>Last 10</th></tr>' + rows + '</table><a class="more" href="#library/standings">Full standings ›</a></div>';
+    app.className = 'app';
+    app.innerHTML = bar(done ? 'Final · ' + ord(sd.rank) + ' · ' + DIV : ord(sd.rank) + '<span class="wd"> in the ' + DIV + '</span>' + (sd.gb ? ' · ' + sd.gb.replace(' back', ' GB') : '')) +
+      '<main class="home"><section class="upper">' + today + sims +
+      '<div class="big W"><span class="n">' + rec[0] + '</span><span class="lab caps">' + (rec[0] === 1 ? 'win' : 'wins') + '</span></div><div class="side">' + side + '</div></section>' +
+      '<div class="seam" id="seam"></div>' +
+      '<section class="lower"><div class="big L"><span class="n">' + rec[1] + '</span><span class="lab caps">' + (rec[1] === 1 ? 'loss' : 'losses') + '</span></div>' + alerts + newsHtml + stand + '</section></main>' + tabsBottom();
+    seam(o);
+  }
+  function seam(o) {
+    o = o || {};
+    var box = document.getElementById('seam'); if (!box) return;
+    var playedN = se.played(me, st.day).length, g = nextGame(st.day);
+    var ahead = st.ahead && g ? [st.day, reach(st.ahead, st.day)] : null;
+    SEAM.drawSeam(box, se.games(me), { day: st.day, width: box.clientWidth, run: cssNum('--seam-run'), cap: cssNum('--seam-cap'), ticks: cssNum('--seam-ticks'),
+      months: true, ahead: ahead, grow: o.grow, stagger: o.stagger,
+      tag: !g ? 'Game 162 · final' : (playedN === 0 ? 'Opening Day' : 'Today · game ' + (playedN + 1)) });
+  }
+
+  // ---------- Sims (the mockup replays the season's real results) ----------
+  var timer = null;
+  function sim(kind) {
+    if (kind === 'date') return datePopup();
+    var to = reach(kind, st.day), from = st.day;
+    var n = to - from + 1, delay = n <= 1 ? 0 : n <= 7 ? 110 : n <= 31 ? 45 : 18;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) delay = 0;
+    st.busy = n > 1; st.ahead = null;
+    var step = function () {
+      var before = se.played(me, st.day).length;
+      st.day++;
+      if (st.day > to || over(st.day)) { st.busy = false; }
+      home({ grow: before, fresh: !st.busy });
+      if (st.busy) timer = setTimeout(step, delay); else timer = null;
+    };
+    step();
+  }
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) { if (e.target.closest('a')) e.preventDefault(); return; }
+    if (b.dataset.stop) { clearTimeout(timer); st.busy = false; home(); return; }
+    if (b.dataset.sim) sim(b.dataset.sim);
+  });
+  ['mouseover', 'focusin'].forEach(function (ev) {
+    app.addEventListener(ev, function (e) {
+      var b = e.target.closest && e.target.closest('button[data-sim]'); var k = b ? b.dataset.sim : null;
+      if (k === 'date' || st.busy) k = null;
+      if (k !== st.ahead && st.page === 'home') { st.ahead = k; seam(); }
+    });
+  });
+  app.addEventListener('mouseleave', function () { if (st.ahead && !Q.ahead) { st.ahead = null; seam(); } });
+
+  // ---------- A dense page: the Library's batting leaders ----------
+  function leaders() {
+    SEAM.apply(SEAM.theme(me, { scheme: scheme }));
+    var rec = se.record(me, st.day), snap = se.S.snap && se.S.snap.day === st.day ? se.S.snap.bat : se.S.endBat;
+    var cols = [['G', 'G'], ['PA', 'PA'], ['AVG', 'AVG', 3], ['OBP', 'OBP', 3], ['SLG', 'SLG', 3], ['HR', 'HR'], ['RBI', 'RBI'], ['SB', 'SB'], ['wRCp', 'wRC+'], ['WAR', 'WAR', 1]];
+    var f = function (v, d) { return d === 3 ? v.toFixed(3).replace(/^0/, '') : d === 1 ? v.toFixed(1) : v; };
+    var rows = snap.slice(0, 25).map(function (r, i) {
+      return '<tr class="' + (r.team === me ? 'mine' : '') + '"><td class="rk">' + (i + 1) + '</td><td class="nm">' + r.name + '</td><td class="tm">' + SEAM.chip(r.team) + r.team + '</td><td>' + r.pos + '</td>' +
+        cols.map(function (c) { return '<td class="' + (c[0] === 'WAR' ? 'sorted' : '') + '">' + f(r[c[0]], c[2]) + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    app.className = 'app dense';
+    app.innerHTML = bar(rec[0] + '-' + rec[1]) +
+      '<main><div class="pagehead"><div class="crumb"><a href="#">Library</a> › Stats › Leaders</div><h1>Batting leaders</h1>' +
+      '<div class="pills"><button class="on">Batting</button><button>Pitching</button><span style="width:8px"></span><button class="on">Both leagues</button><button>UL</button><button>DL</button></div></div>' +
+      '<div class="headseam" id="hs"></div>' +
+      '<div class="paperpage"><div class="note">Qualified hitters through ' + SEAM.fmt(st.day - 1) + ', by WAR. Tap a column to sort; tap a name for the player page.</div>' +
+      '<div class="scroller"><table class="lead"><thead><tr><th class="rk">#</th><th class="nm">Player</th><th class="tm">Team</th><th>Pos</th>' +
+      cols.map(function (c) { return '<th class="' + (c[0] === 'WAR' ? 'sorted' : '') + '">' + c[1] + (c[0] === 'WAR' ? ' ▾' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div></div></main>' + tabsBottom();
+    var hs = document.getElementById('hs');
+    SEAM.drawSeam(hs, se.games(me), { day: st.day, width: hs.clientWidth, run: wide() ? 1.4 : 1, cap: 8, ticks: 0, needle: false, label: 'Your season so far' });
+  }
+
+  // ---------- The popup: sim to a date ----------
+  function datePopup() {
+    var day = st.day, last = se.lastDay(), d0 = SEAM.dateOf(day);
+    var eom = function (m) { return SEAM.dayOfIso(new Date(Date.UTC(2027, m + 1, 0)).toISOString().slice(0, 10)); };
+    var opts = [[108, 'The All-Star break'], [eom(6), 'End of July'], [eom(7), 'End of August'], [last, 'The last day']].filter(function (x) { return x[0] >= day && x[0] <= last; });
+    var pick = opts.length ? opts[0][0] : last;
+    function draw() {
+      var c = count(day, pick), off = (pick - day + 1) - c.n;
+      var after = pick === 108 ? ' Then the All-Star break (four days).' : pick === last ? ' That is the end of the regular season.' : '';
+      pop.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dh">' +
+        '<div class="sh"><h2 id="dh">Sim to a date</h2><button class="x" aria-label="Close">✕</button></div><div class="seam" id="ps"></div>' +
+        '<div class="bd"><div class="opts">' + opts.map(function (x) { return '<button data-d="' + x[0] + '" class="' + (x[0] === pick ? 'on' : '') + '">' + x[1] + '<small>' + SEAM.fmt(x[0], 'short') + '</small></button>'; }).join('') + '</div>' +
+        '<label>Or pick a day <input type="date" id="dd" min="' + SEAM.iso(day) + '" max="' + SEAM.iso(last) + '" value="' + SEAM.iso(pick) + '"></label>' +
+        '<div class="sum">Through <b>' + SEAM.fmt(pick) + '</b>: <b>' + c.n + (c.n === 1 ? ' game' : ' games') + '</b> (' + c.home + ' at home, ' + (c.n - c.home) + ' on the road)' + (off > 0 ? ' and ' + off + (off === 1 ? ' off day' : ' off days') : '') + '.' + after + ' The sim stops early if one of your players is hurt.</div>' +
+        '<div class="acts"><button class="no">Cancel</button><button class="ok">Sim ' + c.n + (c.n === 1 ? ' game' : ' games') + '</button></div></div></div></div>';
+      var ps = document.getElementById('ps');
+      SEAM.drawSeam(ps, se.games(me), { day: day, width: ps.clientWidth, run: wide() ? 2.6 : 2, cap: 8, ticks: 5, months: true, ahead: [day, pick], tag: 'Today' });
+    }
+    draw();
+    pop.onclick = function (e) {
+      var b = e.target.closest('button');
+      if (e.target.id === 'scrim' || (b && (b.classList.contains('x') || b.classList.contains('no')))) return close();
+      if (b && b.dataset.d) { pick = +b.dataset.d; draw(); }
+      if (b && b.classList.contains('ok')) { close(); sim(String(pick)); }
+    };
+    pop.onchange = function (e) { if (e.target.id === 'dd') { var v = SEAM.dayOfIso(e.target.value); if (v >= day && v <= last) { pick = v; draw(); } } };
+    function close() { pop.innerHTML = ''; pop.onclick = null; }
+    document.onkeydown = function (e) { if (e.key === 'Escape') close(); };
+  }
+
+  function render() { if (st.page === 'leaders') leaders(); else home(); }
+  if (Q.ahead) st.ahead = Q.ahead;
+  render();
+  if (Q.popup === 'date') datePopup();
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (st.page === 'leaders') leaders(); else seam(); }, 80); });
+})();
+</script>
+</body>
+</html>
