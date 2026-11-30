@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The seam · Home proposal</title>
+<style>
+  :root { --bg: #d4d5d8; --ink: #17191d; --soft: #43474f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 2000px; margin: 0 auto; padding: 28px 28px 60px; }
+  h1 { margin: 0; font-size: 30px; letter-spacing: -.01em; }
+  .lede { max-width: 82rem; font-size: 16px; line-height: 1.5; color: var(--soft); margin: 8px 0 0; }
+  h2 { margin: 44px 0 4px; font-size: 21px; }
+  h2 small { font-weight: 500; color: var(--soft); font-size: 15px; margin-left: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; margin-top: 14px; }
+  figure { margin: 0; }
+  figcaption { font-size: 13.5px; line-height: 1.4; color: var(--soft); margin-top: 8px; max-width: 390px; }
+  figcaption b { color: var(--ink); }
+  .phone { width: 390px; height: 844px; border: 0; display: block; border-radius: 26px; box-shadow: 0 0 0 7px #111, 0 14px 30px rgba(0,0,0,.25); background: #fff; }
+  .desk { width: 960px; height: 600px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px #888, 0 14px 30px rgba(0,0,0,.22); background: #fff; }
+  .desk iframe { width: 1280px; height: 800px; border: 0; transform: scale(.75); transform-origin: 0 0; }
+  .desk + figcaption { max-width: 960px; }
+  .thumbs { display: grid; grid-template-columns: repeat(15, 117px); gap: 12px 10px; margin-top: 14px; }
+  .thumb { width: 117px; height: 190px; overflow: hidden; border-radius: 9px; box-shadow: 0 0 0 3px #111; }
+  .thumb iframe { width: 390px; height: 634px; border: 0; transform: scale(.3); transform-origin: 0 0; }
+  .thumbs span { display: block; font-size: 11px; text-align: center; color: var(--soft); margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The seam: Home as your two team colors, meeting at the seismograph</h1>
+  <p class="lede">Home is a poster in your team's two colors. The seismograph is the edge where they meet: every win lifts the
+  edge into the top color, every loss drops it into the bottom one, as far as the run margin; games still to play are ticks, tall for
+  home and short for road. Your record is split across the edge: the wins sit on it, the losses hang from it. On a road day the poster
+  wears the other color on top, the way a team changes uniforms. Everything here is drawn by the mockup <code>home.html</code> from a
+  real simmed season (the game's own code, seed 1), opens from disk, and its sim buttons work. Session 42b; every decision is
+  Claude's default (<code>notes.md</code>).</p>
+
+  <h2>1 · Home <small>390×844 and 1280×800, the same content</small></h2>
+  <div class="row">
+    <figure><iframe class="phone" src="home.html?at=91"></iframe>
+      <figcaption><b>Phone.</b> Today with Sim today and the four longer sims; 48 wins sitting on the seam, 43 losses under it;
+      the alert count linking to Manage Team; the league's news; the division with each team's last ten as a tiny seam.</figcaption></figure>
+    <figure><div class="desk"><iframe src="home.html?at=91"></iframe></div>
+      <figcaption><b>Desktop.</b> The same poster, wider: the tabs move into the top bar, each sim says how far it reaches,
+      and the seam spans the screen (about 8 px a game, the months under it).</figcaption></figure>
+  </div>
+
+  <h2>2 · Every team <small>the colors set the whole page; text and edges adjust only where they must</small></h2>
+  <div class="row">
+    <figure><iframe class="phone" src="home.html?at=95"></iframe>
+      <figcaption><b>A road day (Bodegas).</b> Four games later they are on the road, so the orange goes on top. After a sim the two
+      colors cross-fade.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?team=DET&at=91"></iframe>
+      <figcaption><b>Detroit (steel and red, the same brightness).</b> When the colors are this close the edge gets a hairline and
+      Sim today a ring, so it still reads in grayscale.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?team=SLC&at=91"></iframe>
+      <figcaption><b>Salt Lake (a white color).</b> Dark ink on the salt white; the blue below.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?team=IND&at=91"></iframe>
+      <figcaption><b>Indianapolis (a near-black color).</b> White ink on the asphalt; pace-car orange below.</figcaption></figure>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+
+  <h2>3 · The season's moments</h2>
+  <div class="row">
+    <figure><iframe class="phone" src="home.html?at=open"></iframe>
+      <figcaption><b>Opening Day.</b> 0 and 0, the edge flat, 162 ticks ahead. (Opening Day is a road game, so orange on top.)</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?seed=12&at=120"></iframe>
+      <figcaption><b>A losing season</b> (the Bodegas of seed 12, 45-75 after 120). The green hangs deep into the orange; the
+      losses number grows to match.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?at=end"></iframe>
+      <figcaption><b>The season over.</b> The seam complete; Today becomes the verdict (here the first wild card); the sims give
+      way to the final standings and leaders. The postseason itself is M5.</figcaption></figure>
+    <figure><div class="desk" style="width:390px;height:844px;border-radius:26px;box-shadow:0 0 0 7px #111"><iframe src="home.html?seed=12&at=end" style="width:390px;height:844px;transform:none"></iframe></div>
+      <figcaption><b>A losing season, over</b> (66-96): missed the postseason, said plainly.</figcaption></figure>
+  </div>
+
+  <h2>4 · How it carries <small>a dense page and a popup</small></h2>
+  <div class="row">
+    <figure><iframe class="phone" src="home.html?at=91&page=leaders"></iframe>
+      <figcaption><b>Library: batting leaders.</b> Dense pages are paper; the header band is your first color and its bottom
+      edge is your season so far, small. Wide tables scroll inside their box with the name column pinned.</figcaption></figure>
+    <figure><div class="desk"><iframe src="home.html?at=91&page=leaders"></iframe></div>
+      <figcaption><b>The same page on a desktop.</b> Your players' rows (none in this top 25) would carry a stripe in the team color.</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure><iframe class="phone" src="home.html?at=91&popup=date"></iframe>
+      <figcaption><b>Popup: sim to a date.</b> A bottom sheet on phones. Its own little seam lights the games the sim would
+      cover, and the button says how many.</figcaption></figure>
+    <figure><div class="desk"><iframe src="home.html?at=91&popup=date"></iframe></div>
+      <figcaption><b>The same popup on a desktop</b>, centered.</figcaption></figure>
+  </div>
+
+  <h2>5 · Dark and motion</h2>
+  <div class="row">
+    <figure><iframe class="phone" src="home.html?team=SLC&at=91&scheme=dark"></iframe>
+      <figcaption><b>Dark (Salt Lake).</b> The page follows the device. Home keeps the team colors, but a very light color is
+      dimmed a little at night.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?at=91&page=leaders&scheme=dark"></iframe>
+      <figcaption><b>Dark paper.</b> The dense pages and popups switch to dark paper.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?at=91&ahead=week"></iframe>
+      <figcaption><b>Before a sim.</b> Hovering or focusing A week lights its reach on the seam (here 6 games).</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?at=91&play=month&freeze=700"></iframe>
+      <figcaption><b>During a sim.</b> The seam is the progress bar: each finished game's bar grows out of the edge, the needle
+      walks right, the numbers count, and Sim today turns into Stop.</figcaption></figure>
+  </div>
+</div>
+<script src="data.js"></script>
+<script>
+  // Every team's Home, small: the same page in all 30 color pairs.
+  var box = document.getElementById('thumbs');
+  window.SEAM_DATA.teams.forEach(function (t) {
+    var d = document.createElement('div');
+    d.innerHTML = '<div class="thumb"><iframe loading="eager" src="home.html?team=' + t.id + '&at=91" tabindex="-1"></iframe></div><span>' + t.city + ' ' + t.name + '</span>';
+    box.appendChild(d);
+  });
+</script>
+</body>
+</html>

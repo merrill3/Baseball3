@@ -138,10 +138,10 @@ var SEAM = (function () {
       inj.slice(-3).reverse().forEach(function (x) {
         if (out.length >= 4) return;
         var t = TEAMS[x.team];
-        out.push(t.city + (x.pos === 'SP' ? ' starter ' : x.pos === 'RP' ? ' reliever ' : ' ' + x.pos + ' ') + x.who + (x.season ? ' is out for the season' : ' goes to the ' + x.list.replace('IL', '') + '-day injured list') + ' (' + x.what + ').');
+        out.push(t.city + (x.pos === 'SP' ? ' starter ' : x.pos === 'RP' ? ' reliever ' : ' ' + x.pos + ' ') + x.who + (x.season ? ' is out for the season' : ' goes to the ' + x.list.replace('IL', '') + '-day injured list') + ': ' + x.what + '.');
       });
       if (day === 0) S.inj.filter(function (x) { return x.day === 0 && x.team !== me; }).slice(0, 2).forEach(function (x) {
-        out.push(TEAMS[x.team].city + "'s " + (x.pos === 'SP' ? 'starter ' : x.pos + ' ') + x.who + ' opens the season on the injured list (' + x.what + ').');
+        out.push(TEAMS[x.team].city + (x.pos === 'SP' ? ' starter ' : x.pos === 'RP' ? ' reliever ' : ' ' + x.pos + ' ') + x.who + ' opens the season on the injured list: ' + x.what + '.');
       });
       return out.slice(0, 4);
     }
@@ -194,7 +194,7 @@ var SEAM = (function () {
         el(grp, 'title', {}, fmt(g.day, 'short') + (g.home ? ' vs ' : ' at ') + TEAMS[g.opp].name);
       }
     });
-    el(svg, 'path', { d: edge, class: 'edge' });
+    el(svg, 'path', { d: edge, class: 'edge', fill: 'none' });
     if (o.ahead && next >= 0) { // the sim's reach, a band from today to its last game
       var last = next; games.forEach(function (g, i) { if (g.day <= o.ahead[1] && i >= next) last = i; });
       var x0 = next * gw, x1 = (last + 1) * gw;

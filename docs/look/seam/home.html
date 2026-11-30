@@ -9,7 +9,8 @@
 <body>
 <!-- The seam (Session 42b): a working mockup of Home, a Library page and a popup, from real simmed data.
      Opens from disk. Address options (all optional): ?team=NYB&seed=1&at=95|open|end&page=home|leaders&popup=date
-     &scheme=auto|light|dark&ahead=week|month|end. The sim buttons work: they replay the season's real results. -->
+     &scheme=auto|light|dark&ahead=week|month|end
+     &play=week&freeze=ms (a sim frozen partway, for the screenshots). The sim buttons work: they replay the season's real results. -->
 <div class="app" id="app"></div>
 <div id="pop"></div>
 <script src="data.js"></script>
@@ -74,6 +75,8 @@
     o = o || {};
     var day = st.day, rec = se.record(me, day), g = nextGame(day), done = !g, sd = standing(day);
     var road = g ? !g.home : false;
+    // During a sim the poster keeps its colors; it flips (cross-fading) once the sim ends, not at every series.
+    if (st.busy && st.road !== undefined) road = st.road; else st.road = road;
     SEAM.apply(SEAM.theme(me, { road: road, scheme: scheme }));
     var playedN = rec[0] + rec[1], left = 162 - playedN;
     var today = '', sims = '';
@@ -169,7 +172,7 @@
     app.className = 'app dense';
     app.innerHTML = bar(rec[0] + '-' + rec[1]) +
       '<main><div class="pagehead"><div class="crumb"><a href="#">Library</a> › Stats › Leaders</div><h1>Batting leaders</h1>' +
-      '<div class="pills"><button class="on">Batting</button><button>Pitching</button><span style="width:8px"></span><button class="on">Both leagues</button><button>UL</button><button>DL</button></div></div>' +
+      '<div class="pills"><button class="on">Batting</button><button>Pitching</button><span style="width:8px"></span><button class="on">Both</button><button>UL</button><button>DL</button></div></div>' +
       '<div class="headseam" id="hs"></div>' +
       '<div class="paperpage"><div class="note">Qualified hitters through ' + SEAM.fmt(st.day - 1) + ', by WAR. Tap a column to sort; tap a name for the player page.</div>' +
       '<div class="scroller"><table class="lead"><thead><tr><th class="rk">#</th><th class="nm">Player</th><th class="tm">Team</th><th>Pos</th>' +
@@ -212,6 +215,8 @@
   if (Q.ahead) st.ahead = Q.ahead;
   render();
   if (Q.popup === 'date') datePopup();
+  // For the screenshots of motion: start a sim and freeze it partway (play=week&freeze=ms).
+  if (Q.play) { sim(Q.play); if (Q.freeze) setTimeout(function () { clearTimeout(timer); }, +Q.freeze); }
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (st.page === 'leaders') leaders(); else seam(); }, 80); });
 })();
 </script>

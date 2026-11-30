@@ -11,7 +11,7 @@ const SET = process.argv.slice(3).length ? process.argv.slice(3) : [
   const b = await chromium.launch();
   let bad = 0;
   for (const s of SET) {
-    const [name, rest] = s.split('='); const [q, size] = rest.split('@'); const [w, h] = size.split('x').map(Number);
+    const name = s.slice(0, s.indexOf('=')), rest = s.slice(s.indexOf('=') + 1); const [q, size] = rest.split('@'); const [w, h] = size.split('x').map(Number);
     const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
     const errs = [];
     p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });

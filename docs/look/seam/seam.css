@@ -121,8 +121,8 @@ main { flex: 1; }
 .seam .tick-t { stroke: var(--top-ink); opacity: .38; }
 .seam .tick-b { stroke: var(--bottom-ink); opacity: .38; }
 .seam .ahead .tick-t, .seam .ahead .tick-b { opacity: 1; }
-.seam .band-t { fill: var(--top-ink); opacity: .13; }
-.seam .band-b { fill: var(--bottom-ink); opacity: .13; }
+.seam .band-t { fill: var(--top-ink); opacity: .2; }
+.seam .band-b { fill: var(--bottom-ink); opacity: .2; }
 .seam .needle-t { stroke: var(--top-ink); }
 .seam .needle-b { stroke: var(--bottom-ink); }
 .seam .edge { fill: none; stroke: var(--edge); stroke-width: 1.25; }

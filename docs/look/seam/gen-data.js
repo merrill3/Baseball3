@@ -2,7 +2,7 @@
 // It only reads the game's code (js/core/ through tools/lib/load.js); it changes nothing in the game.
 // Usage: node docs/look/seam/gen-data.js [--seeds=1,2,3,4]
 // Each seed plays one whole season and keeps its schedule, results, injuries and the batting leaders at the snapshot
-// (the Bodegas' game 96) and at the end. Seed 1 (the Bodegas 87-75) is the main one; seed 12 (66-96) gives the
+// (the Bodegas' game 92, a home game) and at the end. Seed 1 (the Bodegas 87-75) is the main one; seed 12 (66-96) gives the
 // "losing season" moment the same team in a season where it lost. (Seed 4 stops on day 169, "CHE has no pitcher":
 // the known pitching-depth gap from M2's review, reported in notes.md.)
 'use strict';
@@ -12,7 +12,7 @@ const { loadCore } = require('../../../tools/lib/load');
 
 const arg = (k, d) => { const x = process.argv.find((s) => s.startsWith('--' + k + '=')); return x ? x.slice(k.length + 3) : d; };
 const seeds = arg('seeds', '1,12').split(',');
-const ME = 'NYB', SNAP_GAMES = 95;
+const ME = 'NYB', SNAP_GAMES = 91;
 const r3 = (x) => Math.round(x * 1000) / 1000, r1 = (x) => Math.round(x * 10) / 10;
 
 function batRows(B3, L, S) {
