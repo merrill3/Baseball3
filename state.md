@@ -1401,7 +1401,7 @@ Branch `ccr-5d20d2fe-na0t5e`, committed and pushed, **not merged to `main`** (th
 - The first ideas set aside, and the others weighed, are named in each `notes.md`.
 
 ## 78. Hand-off for Session 44
-Branch `ccr-d83d3729-me4i7i`, committed and pushed. `main` holds 42a and 42b; 42c is on this branch (merging it is the owner's call; the prompt's OK named a 42c branch, so this session merged it too if the report says so). Docs version 137.
+Branch `ccr-d83d3729-me4i7i`, committed and pushed, **not merged into `main`** (this session's attempt to merge it was blocked by the session's permission check, so it waits for the owner). `main` holds 42a and 42b. Docs version 137.
 
 **Waiting on the owner:**
 1. **The look:** compare the skyline, the seam and the six new ideas (`docs/look/pennant/screens.jpg`, `docs/look/jersey/screens.jpg`); pick one, or several as choices of a customizable Home (a new feature: its scope is the owner's call). The pick then gets the full deliverables (desktop, other teams, moments, a dense page, a popup, light or dark, motion) if it is one of the six.
