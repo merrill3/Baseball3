@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jersey A · the back · Home proposal</title>
+<style>
+  :root { --bg: #d7d6d1; --ink: #1a1a18; --soft: #4a4843; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1760px; margin: 0 auto; padding: 26px 28px 50px; }
+  h1 { margin: 0; font-size: 30px; letter-spacing: -.01em; }
+  .lede { max-width: 88rem; font-size: 15.5px; line-height: 1.5; color: var(--soft); margin: 8px 0 0; }
+  h2 { margin: 34px 0 2px; font-size: 21px; }
+  h2 small { font-weight: 500; color: var(--soft); font-size: 14.5px; margin-left: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-top: 12px; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; line-height: 1.38; color: var(--soft); margin-top: 8px; }
+  figcaption b { color: var(--ink); }
+  /* phones at 3/4 size, desktops at 0.6 */
+  .ph { width: 292px; height: 633px; overflow: hidden; border-radius: 22px; box-shadow: 0 0 0 6px #111, 0 12px 26px rgba(0,0,0,.25); background: #fff; }
+  .ph iframe { width: 390px; height: 844px; border: 0; transform: scale(.75); transform-origin: 0 0; display: block; }
+  .ph + figcaption { width: 292px; }
+  .dk { width: 768px; height: 480px; overflow: hidden; border-radius: 7px; box-shadow: 0 0 0 1px #888, 0 12px 26px rgba(0,0,0,.22); background: #fff; }
+  .dk iframe { width: 1280px; height: 800px; border: 0; transform: scale(.6); transform-origin: 0 0; display: block; }
+  .dk + figcaption { width: 768px; }
+  .thumbs { display: grid; grid-template-columns: repeat(15, 100px); gap: 10px 12px; margin-top: 12px; }
+  .thumb { width: 100px; height: 190px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 3px #111; }
+  .thumb iframe { width: 390px; height: 741px; border: 0; transform: scale(.2564); transform-origin: 0 0; display: block; }
+  .thumbs span { display: block; font-size: 10.5px; text-align: center; color: var(--soft); margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub { font-size: 14px; color: var(--soft); margin: 14px 0 0; font-weight: 600; }
+  table.c { border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; background: #f7f6f2; border-radius: 6px; overflow: hidden; margin-top: 12px; }
+  table.c th, table.c td { padding: 4px 9px; text-align: left; border-bottom: 1px solid #e2e0da; white-space: nowrap; }
+  table.c th { background: #ebe9e3; font-size: 11.5px; }
+  table.c td.n { text-align: right; }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -3px; margin-right: 2px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+  .ok { color: #1c6b37; font-weight: 700; } .bad { color: #b3261e; font-weight: 700; }
+  .cols { display: flex; gap: 30px; align-items: flex-start; flex-wrap: wrap; }
+  .tok { font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; background: #f7f6f2; padding: 12px 16px; border-radius: 6px; max-width: 640px; margin-top: 12px; color: #333; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Jersey A · the back: Home is the back of your team's jersey</h1>
+  <p class="lede">The team name is arched across the shoulders, and the number is <b>today's game</b>: 1 on Opening Day, 162 on the last
+  day. It is twill, drawn as block numerals (no font), with an outline in the second color and stitched edges. Under it are the date and
+  time, the matchup and the sims; Sim today is a twill patch. The alert count is the round patch on the sleeve. The seismograph is the
+  <b>piping down the left side seam</b>: one stitch a game, game 1 at the top. A win reaches into the jersey and a loss out of it, as long
+  as the run margin. Dots are games to come, and an arrow marks tonight. In light mode it's home whites; in dark mode it's the team's dark
+  alternate, following the device. Every frame is drawn by <code>home.html</code> from real simmed seasons (the game's own code,
+  seeds 1, 12 and 3), opens from disk, and its sims work, with Stop. Session 44; every decision is Claude's default (<code>notes.md</code>).</p>
+
+  <h2>1 · Home <small>390×844 and 1280×800, the same content</small></h2>
+  <div class="row">
+    <figure><div class="ph"><iframe src="home.html?at=95"></iframe></div>
+      <figcaption><b>Phone.</b> The Bodegas before game 96. The top bar has the record and place. Today and the sims are under the number;
+      the sleeve patch shows the alert count and links to Manage Team; then come the news and the division, with each team's last ten as a tiny piping.</figcaption></figure>
+    <figure><div class="dk"><iframe src="home.html?at=95"></iframe></div>
+      <figcaption><b>Desktop.</b> The jersey hangs on the clubhouse wall, and the standings and news sit beside it. The tabs move into the top bar.
+      The piping runs down the side seam with the months beside it. Each sim says how far it reaches, and the patch sits on the right sleeve.</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?at=95&scheme=dark"></iframe></div>
+      <figcaption><b>Dark, following the device:</b> the team's dark alternate. The darker team color is taken down to night,
+      and the number changes to whichever color stands out on it.</figcaption></figure>
+  </div>
+
+  <h2>2 · Every team <small>the colors set the jersey; outlines and text adjust only where they must</small></h2>
+  <div class="row">
+    <figure><div class="ph"><iframe src="home.html?team=DET&at=95"></iframe></div>
+      <figcaption><b>Detroit</b> (steel and red, one brightness, 1.2:1). A ring of fabric is sewn between the fill and the outline, so the number reads in grayscale.</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?team=SLC&at=95"></iframe></div>
+      <figcaption><b>Salt Lake</b> (a white color). White can't outline a number on whites, so it stays as a white band with a keyline of blue around it, as real jerseys do it.</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?team=IND&at=95"></iframe></div>
+      <figcaption><b>Indianapolis</b> (a near-black). Asphalt numbers with an orange outline. In dark mode (below) the orange takes over the number.</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?team=LV&at=95"></iframe></div>
+      <figcaption><b>Las Vegas</b> (neon pink, 2.9:1 on white, under 3). The fill goes to the navy and the neon becomes the outline.</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?team=LV&at=95&scheme=dark"></iframe></div>
+      <figcaption><b>Las Vegas, dark.</b> On the navy alternate the neon fills the number. The navy outline gets a pink keyline.</figcaption></figure>
+  </div>
+  <p class="sub">All 30 teams, home whites (before their game 96, seed 1)</p>
+  <div class="thumbs" id="thumbsL"></div>
+  <p class="sub">All 30 teams, dark alternates</p>
+  <div class="thumbs" id="thumbsD"></div>
+
+  <h2>3 · The season's moments</h2>
+  <div class="row">
+    <figure><div class="ph"><iframe src="home.html?at=open"></iframe></div>
+      <figcaption><b>Opening Day.</b> A single 1, the piping all dots, the arrow at the top, no alerts (a ✓ patch).</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?seed=12&at=100"></iframe></div>
+      <figcaption><b>A losing season</b> (seed 12: 38-62, 4th, 28.5 back). The left side of the seam is crowded with losses.</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?at=last"></iframe></div>
+      <figcaption><b>The last day.</b> Number 162, "The last day", every sim covers one game, and one dot is left on the seam.</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?at=end"></iframe></div>
+      <figcaption><b>After 162.</b> The number stays 162 and its stitching closes; the season gets a patch (here the first wild card) and the verdict.
+      The sims give way to the final standings and leaders.</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?seed=12&at=end"></iframe></div>
+      <figcaption><b>A losing season, over</b> (66-96). No patch to earn: a plain woven label with the year and the record, and the verdict said plainly.</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure><div class="ph"><iframe src="home.html?team=DET&at=end"></iframe></div>
+      <figcaption><b>A division title</b> (Detroit, 103-59, seed 1): the champions' shield.</figcaption></figure>
+    <figure><div class="dk"><iframe src="home.html?at=end"></iframe></div>
+      <figcaption><b>The season over, desktop.</b> The whole seam is sewn and the patch sits under the number.</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?seed=3&at=open&team=NYB&scheme=dark"></iframe></div>
+      <figcaption><b>Opening Day, dark</b> (seed 3).</figcaption></figure>
+  </div>
+
+  <h2>4 · How it carries <small>a dense page and a popup</small></h2>
+  <div class="row">
+    <figure><div class="ph"><iframe src="home.html?at=95&page=leaders"></iframe></div>
+      <figcaption><b>Library: batting leaders.</b> Dense pages are plain paper. This style adds only the slim header band: the team color
+      with the piping cord sewn along its bottom edge, and today's number as a small twill tag (tapping it goes Home). Wide tables scroll inside their box, and the name stays pinned.</figcaption></figure>
+    <figure><div class="dk"><iframe src="home.html?at=95&page=leaders"></iframe></div>
+      <figcaption><b>The same page on a desktop.</b> The bar carries the tabs; the band and the number tag are the same.</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?at=95&page=leaders&scheme=dark"></iframe></div>
+      <figcaption><b>Dark paper.</b> The paper is neutral (shared by every style); the band darkens with the alternate.</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure><div class="ph"><iframe src="home.html?at=95&popup=date"></iframe></div>
+      <figcaption><b>Popup: sim to a date</b>, a bottom sheet with a stitched hem. It shows the number you wear today and the one you'll wear after the sim.
+      Quick picks (end of this series, the All-Star break, the next off day, month ends, the last day) and a list of every date; the button says how many games.</figcaption></figure>
+    <figure><div class="dk"><iframe src="home.html?at=95&popup=date"></iframe></div>
+      <figcaption><b>The same popup on a desktop</b>, centered. Escape, ✕, Cancel or a tap outside closes it.</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?team=SLC&at=60&popup=date&scheme=dark"></iframe></div>
+      <figcaption><b>The popup, dark</b> (Salt Lake, game 61).</figcaption></figure>
+  </div>
+
+  <h2>5 · Motion <small>the number counts the games; the piping stitches in</small></h2>
+  <div class="row">
+    <figure><div class="dk"><iframe src="home.html?at=95&ahead=month"></iframe></div>
+      <figcaption><b>Before a sim.</b> Hovering or focusing a sim lights its games on the seam with a bracket, and the line under the matchup
+      says which number you'd wear after it ("then you wear 118").</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?at=95&play=month&freeze=1100"></iframe></div>
+      <figcaption><b>During a sim</b> (a month, stopped partway for the picture). Each finished game changes the number with a small press. Its stitch
+      grows out of the cord, and the arrow walks down. Sim today turns into Stop, which answers on press.</figcaption></figure>
+    <figure><div class="ph"><iframe src="home.html?team=IND&at=95&scheme=dark&play=week&freeze=500"></iframe></div>
+      <figcaption><b>During a sim, dark</b> (Indianapolis, here crossing the All-Star break: the number shows the next game). When a sim ends, the stitches run once around the new number ("sewn on"), and the news fades in.
+      With reduced motion the page just updates.</figcaption></figure>
+  </div>
+
+  <h2>6 · The color rules, checked for all 30 teams in both schemes</h2>
+  <div class="cols">
+    <div id="table"></div>
+    <div>
+      <div class="tok"><b>The tokens</b> (set by <code>JB.theme(team, scheme)</code>, read by <code>back.css</code>; the full list is in notes.md):<br>
+      fabric: --fabric --stripe --ink --soft --line --accent<br>
+      number: --num-fill --num-trim --num-key --num-gap --num-fill-st --num-trim-st --num-twill-a/b<br>
+      name: --name-fill --name-trim<br>
+      Sim today: --go --go-ink --go-st --go-edge --go-gap<br>
+      sleeve patch: --patch --patch-ink --patch-edge --patch-st<br>
+      bands (tabs, page header): --band --band-ink --band-soft --band-accent<br>
+      piping: --pipe-cord --pipe-cord-st --pipe-win --pipe-loss --pipe-dot --pipe-lit --pipe-arrow --pipe-run --pipe-cap<br>
+      shared paper: --paper --paper-2 --paper-ink --paper-soft --paper-line --paper-accent --wall --scrim<br>
+      shape: --font --bar-h --tabs-h --lane --num-h --radius --stitch</div>
+      <p class="tok" style="font-family:inherit"><b>Reading the table.</b> "Text" is the lowest of the text checks (body, soft, team-colored text,
+      Sim today's label, the tab and band labels, paper text), which need 4.5:1. "Large" is the lowest of the number, the win stitches and the sleeve patch's count, which need 3:1.
+      "Key" marks an outline that needed a keyline; "ring" marks a fill and outline of one brightness that needed a fabric ring. "Losses" is the loss stitches alone: lighter than the wins where the color allows, never under 3:1.</p>
+    </div>
+  </div>
+</div>
+<script src="../data.js"></script>
+<script src="../model.js"></script>
+<script src="back.js"></script>
+<script>
+  ['L', 'D'].forEach(function (k) {
+    var box = document.getElementById('thumbs' + k);
+    LOOK.D.teams.forEach(function (t) {
+      var d = document.createElement('div');
+      d.innerHTML = '<div class="thumb"><iframe loading="eager" tabindex="-1" src="home.html?team=' + t.id + '&at=95' + (k === 'D' ? '&scheme=dark' : '') + '"></iframe></div><span>' + t.city + ' ' + t.name + '</span>';
+      box.appendChild(d);
+    });
+  });
+  // The contrast table, computed from the same theme function the pages use.
+  var html = '<table class="c"><tr><th>Team</th><th>Colors</th><th colspan="5">Home whites (light)</th><th colspan="5">Dark alternate</th></tr>' +
+    '<tr><th></th><th></th><th>Number</th><th>Text</th><th>Large</th><th>Losses</th><th></th><th>Number</th><th>Text</th><th>Large</th><th>Losses</th><th></th></tr>';
+  var fails = 0;
+  LOOK.D.teams.forEach(function (t) {
+    html += '<tr><td>' + t.city + ' ' + t.name + '</td><td><span class="sw" style="background:' + t.colors[0] + '"></span><span class="sw" style="background:' + t.colors[1] + '"></span></td>';
+    ['light', 'dark'].forEach(function (s) {
+      var k = JB.theme(t.id, s), c = k.info.checks, text = Math.min.apply(null, c.filter(function (x) { return x[2] === 4.5; }).map(function (x) { return x[1]; })),
+        large = Math.min.apply(null, c.filter(function (x) { return x[2] === 3; }).map(function (x) { return x[1]; }));
+      fails += k.info.minFail.length;
+      html += '<td><span class="sw" style="background:' + k['--fabric'] + ';box-shadow:inset 0 0 0 4px ' + k['--num-fill'] + ', inset 0 0 0 1px ' + k['--num-trim'] + '"></span></td>' +
+        '<td class="n ' + (text >= 4.5 ? 'ok' : 'bad') + '">' + text.toFixed(2) + '</td><td class="n ' + (large >= 3 ? 'ok' : 'bad') + '">' + large.toFixed(2) + '</td>' +
+        '<td class="n">' + k.info.lossContrast.toFixed(2) + '</td><td>' + [k.info.key ? 'key' : '', k.info.gap ? 'ring' : ''].filter(Boolean).join(', ') + '</td>';
+    });
+    html += '</tr>';
+  });
+  html += '</table><p class="' + (fails ? 'bad' : 'ok') + '" style="font-size:13px">' + (fails ? fails + ' checks under their minimum' : 'All 60 team-and-scheme pairs pass every check.') + '</p>';
+  document.getElementById('table').innerHTML = html;
+</script>
+</body>
+</html>

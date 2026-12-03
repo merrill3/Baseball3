@@ -54,7 +54,8 @@ var JB = (function () {
     var band = dark ? readable(mix(F, BLACK, 0.45)) : readable(fill);    // the hem band (phone tabs) and the pages' header band
     var bandAccent = dark ? accent : (con(trim, band.bg) >= 3 ? trim : band.ink);
     var cord = trimOk ? trim : mix(fill, F, 0.45);
-    var loss = mix(fill, F, 0.36);
+    var lt = 0.36, loss = mix(fill, F, lt);                       // losses: lighter than wins, but kept at 3:1 (the side says win or loss)
+    while (con(loss, F) < 3 && lt > 0) { lt = Math.max(0, lt - 0.02); loss = mix(fill, F, lt); }
     var paper = dark ? [24, 25, 28] : [251, 250, 247], paperInk = dark ? [232, 231, 227] : [28, 29, 31];
     var paperSoft = mix(paperInk, paper, 0.36), paperAccent = L.against(con(c0, paper) >= con(c1, paper) ? c0 : c1, paper, 4.6);
     var wall = dark ? mix(F, BLACK, 0.5) : [222, 221, 216];
@@ -80,7 +81,7 @@ var JB = (function () {
       ['body text on the fabric', con(ink, F), 4.5], ['soft text on the fabric', con(soft, F), 4.5],
       ['team-colored text on the fabric', con(accent, F), 4.5], ['Sim today label', con(go.ink, go.bg), 4.5],
       ['tab and band labels', con(band.ink, band.bg), 4.5], ['sleeve patch count (large)', con(patch.ink, patch.bg), 3],
-      ['the number on the fabric (large)', con(fill, F), 3], ['win marks on the fabric (graphic)', con(fill, F), 3],
+      ['the number on the fabric (large)', con(fill, F), 3], ['win marks on the fabric (graphic)', con(fill, F), 3], ['loss marks on the fabric (graphic)', con(loss, F), 3],
       ['paper text', con(paperInk, paper), 4.5], ['paper soft text', con(paperSoft, paper), 4.5], ['paper accent text', con(paperAccent, paper), 4.5]
     ];
     tok.info = { key: !!key, gap: !!gap, fillIsFirst: fillRaw === c0, lossContrast: con(loss, F), cordContrast: con(cord, F),
