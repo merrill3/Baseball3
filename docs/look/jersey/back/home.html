@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diamond Dash · the back</title>
+<link rel="stylesheet" href="back.css">
+</head>
+<body>
+<!-- Jersey A, "the back" (Session 44): a working mockup of Home, a Library page and a popup, from real simmed seasons.
+     Opens from disk. Address options (all optional):
+       ?team=NYB  &seed=1|12|3  &at=95 (games played) | open | last (game 162 today) | end (the season over)
+       &page=home|leaders  &popup=date  &scheme=auto|light|dark  &ahead=week|month|end (a sim's reach lit)
+       &play=today|week|month|end  &freeze=ms (a sim stopped partway, for the screenshots)
+     The sim buttons work: they replay the season's real results, game by game, with Stop. -->
+<div class="app" id="app"></div>
+<div id="pop"></div>
+<script src="../data.js"></script>
+<script src="../model.js"></script>
+<script src="back.js"></script>
+<script>
+(function () {
+  'use strict';
+  var Q = {}; location.search.slice(1).split('&').forEach(function (p) { if (p) { var kv = p.split('='); Q[kv[0]] = decodeURIComponent(kv[1] || ''); } });
+  var me = Q.team || 'NYB', seed = Q.seed || '1', se = LOOK.season(seed), T = LOOK.TEAMS[me], DIV = LOOK.divName(T);
+  var G = se.games(me), LAST_DAY = se.S.days - 1, END = se.S.days + 2;
+  var mq = matchMedia('(prefers-color-scheme: dark)'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var scheme = function () { return Q.scheme && Q.scheme !== 'auto' ? Q.scheme : (mq.matches ? 'dark' : 'light'); };
+  var at = Q.at || '95';
+  var st = { day: at === 'open' ? 0 : at === 'end' ? END : at === 'last' ? G[161].day : LOOK.dayAtGame(se, me, +at),
+    page: Q.page || 'home', ahead: Q.ahead || null, busy: false, num: null };
+  var app = document.getElementById('app'), pop = document.getElementById('pop');
+  var wide = function () { return innerWidth >= 900; };
+  var ord = function (n) { return n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'); };
+  var plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
+  var chip = function (id) { var c = LOOK.TEAMS[id].colors; return '<i class="chip" style="background:' + c[0] + ';box-shadow:inset 0 -3px 0 ' + c[1] + '"></i>'; };
+  var gbText = function (x) { return x === 0 ? '–' : String(x); };
+
+  function theme() {
+    var s = scheme();
+    document.documentElement.classList.toggle('dark', s === 'dark');
+    document.documentElement.style.colorScheme = s;
+    JB.apply(JB.theme(me, s));
+  }
+  // What Home shows on a day (the shared content model would give this in 3.1).
+  function info(day) {
+    var played = G.filter(function (g) { return g.day < day; }).length, next = null;
+    for (var i = 0; i < G.length; i++) if (G[i].day >= day) { next = G[i]; break; }
+    var rows = se.division(me, day), idx = rows.map(function (r) { return r.id; }).indexOf(me), mine = rows[idx];
+    var gb = idx === 0 ? (rows[1] && rows[1].GB === 0 ? 'tied for first' : (rows[1] ? rows[1].GB + ' up' : '')) : mine.GB + ' back';
+    return { played: played, next: next, today: next && next.day === day, over: !next, num: next ? next.n : 162,
+      rec: se.record(me, day), rows: rows, place: ord(idx + 1), gb: gb, gbShort: idx === 0 ? (gb === 'tied for first' ? 'tied' : gb) : mine.GB + ' GB' };
+  }
+  // How far each sim reaches: its last day, its games (as indices in G) and how many.
+  function reach(kind, day) {
+    var to = kind === 'today' ? day : kind === 'week' ? day + 6 : kind === 'month' ? day + 29 : kind === 'end' ? LAST_DAY : +kind;
+    to = Math.min(to, LAST_DAY);
+    var gs = G.filter(function (g) { return g.day >= day && g.day <= to; });
+    return { to: to, n: gs.length, home: gs.filter(function (g) { return g.home; }).length, first: gs.length ? gs[0].n - 1 : null, last: gs.length ? gs[gs.length - 1].n - 1 : null };
+  }
+
+  function bar(right) {
+    var on = st.page === 'home' ? 0 : 4;
+    return '<header class="bar"><button class="menu" aria-label="Menu">☰</button><div class="who">' + (wide() ? chip(me) : '') + T.city + ' ' + T.name + '</div>' +
+      '<nav class="tabs-top">' + ['Home', 'Manage Team', 'Improve Team', 'Finances', 'Library'].map(function (t, i) { return '<a href="#" class="' + (i === on ? 'on' : '') + '">' + t + '</a>'; }).join('') + '</nav>' +
+      '<div class="r num">' + right + '</div></header>';
+  }
+  function tabs() {
+    var on = st.page === 'home' ? 0 : 4;
+    return '<nav class="tabs">' + ['Home', 'Manage', 'Improve', 'Finances', 'Library'].map(function (t, i) { return '<a href="#" class="' + (i === on ? 'on' : '') + '">' + t + '</a>'; }).join('') + '</nav>';
+  }
+
+  // ---------------------------------------------------------------- Home
+  function home(o) {
+    o = o || {};
+    var day = st.day, I = info(day), W = wide(), g = I.next;
+    var numChanged = st.num !== null && st.num !== I.num; st.num = I.num;
+    var right = I.over ? I.rec.join('-') + ' · final' : I.rec.join('-') + ' · ' + I.place + '<span class="wd"> in the ' + DIV + ' · ' + I.gbShort + '</span>';
+    var num = JB.number(I.num, { h: W ? 300 : 212, w: W ? 440 : 318, done: I.over, label: I.over ? 'Game 162 of 162: the season is over' : 'Game ' + I.num + ' of 162',
+      cls: (o.sew ? 'sewing' : '') + (numChanged && st.busy ? ' press' : '') });
+    var nm = JB.name(T.name, W ? { w: 400, h: 76, lift: 26, size: 44 } : { w: 232, h: 58, lift: 17, size: 31 });
+    var al = se.alerts(me, day);
+    var patch = '<a class="sleeve" href="#manage" aria-label="' + (al.length ? plural(al.length, 'alert') : 'No alerts') + ' · Manage Team">' + JB.alertPatch(al.length, W ? 96 : 54) +
+      (W ? '' : '<span class="lbl">' + (al.length ? plural(al.length, 'alert') : 'No alerts') + ' ›</span>') + '</a>';
+    var today, sims;
+    if (I.over) {
+      var v = se.verdict(me), last = G[161];
+      today = '<div class="capline">Final · game 162 was ' + LOOK.fmt(last.day, 'short') + '</div>' +
+        '<div class="final"><div class="final-row">' + JB.seasonPatch(v, I.rec, I.place + ' in the ' + DIV, W ? 104 : 84) +
+        '<div style="text-align:left;max-width:' + (W ? 300 : 210) + 'px"><div class="verdict">' + v.line + '</div><div class="sub">' + I.rec.join('–') + ', ' + I.place + ' in the ' + DIV +
+        (I.gb && I.place !== '1st' ? ', ' + I.gb : '') + '. The postseason comes in M5.</div></div></div></div>';
+      sims = '<div class="sims over"><button class="s">Final standings ›</button><button class="s">Season leaders ›</button></div>';
+    } else {
+      var opp = LOOK.TEAMS[g.opp], match = g.home ? chip(g.opp) + opp.name + ' at ' + chip(me) + T.name : chip(me) + T.name + ' at ' + chip(g.opp) + opp.name;
+      var park = (g.home ? T : opp).park, brk = day >= 109 && day <= 112;
+      var cap = I.today ? (day === 0 ? 'Opening Day · ' : g.n === 162 ? 'The last day · ' : '') + 'Game ' + g.n + (W || (day !== 0 && g.n !== 162) ? ' of 162 · ' + LOOK.fmt(day) : ' · ' + LOOK.fmt(day, 'short')) + ' · ' + LOOK.timeOf(day)
+        : (brk ? 'All-Star break' : 'Off today') + ' · game ' + g.n + ' is ' + LOOK.fmt(g.day, 'short') + ', ' + LOOK.timeOf(g.day);
+      today = '<div class="capline">' + cap + '</div><h1 class="match">' + match + '</h1>' +
+        '<div class="sub">' + park + ' · game ' + g.sIdx + ' of ' + g.sLen + (W ? '' : ' · ' + I.gb) + '</div><div class="reach" id="reach"></div>';
+      var b = function (k, label) {
+        var r = reach(k, day);
+        return '<button class="s' + (st.ahead === k ? ' lit' : '') + '" data-sim="' + k + '">' + label + '<small>' + (W ? 'through ' + LOOK.fmt(r.to, 'short') + ' · ' : '') + plural(r.n, 'game') + '</small></button>';
+      };
+      sims = '<div class="sims"' + (st.busy ? ' aria-busy="true"' : '') + '>' +
+        (st.busy ? '<button class="go stop" data-stop="1">Stop<small>after this day</small></button>'
+          : '<button class="go" data-sim="today">Sim today<small>' + (I.today ? 'game ' + g.n : 'an off day') + '</small></button>') +
+        b('week', 'A week') + b('month', 'A month') + '<button class="s" data-sim="date">To a date<small>pick a day ›</small></button>' + b('end', 'To the end') + '</div>';
+    }
+    var news = se.news(day, me);
+    var newsHtml = '<section class="panel news"><h2>Around the league</h2><ul>' + news.slice(0, W ? 4 : 3).map(function (n) {
+      return '<li' + (o.fresh ? ' class="fresh"' : '') + '>' + (n.t ? chip(n.t) : '<i class="chip" style="background:var(--line)"></i>') + '<span>' + n.s + '</span></li>'; }).join('') + '</ul></section>';
+    var stand = '<section class="panel"><h2>' + DIV + '<a href="#library/standings">Full standings ›</a></h2><table class="stand"><tr><th>Team</th><th>W-L</th><th>GB</th><th>Last 10</th></tr>' +
+      I.rows.map(function (r) { return '<tr class="' + (r.id === me ? 'me' : '') + '"><td>' + chip(r.id) + LOOK.TEAMS[r.id].name + '</td><td>' + r.W + '-' + r.L + '</td><td>' + gbText(r.GB) + '</td><td class="l10">' + JB.last10(r.last) + '</td></tr>'; }).join('') +
+      '</table></section>';
+    var back = '<div class="back">' + (W ? '' : '<div class="collar">' + collar(150) + '</div>') + '<div class="shoulders">' + nm + (W ? '' : patch) + '</div>' +
+      '<div class="numwrap">' + num + '</div>' + today + sims + '</div>';
+    app.className = 'app home';
+    if (W) {
+      app.innerHTML = bar(right) + '<main class="stage" id="stage"><div class="jersey">' + cut() + '<div class="lane" id="lane"></div>' + back + patch + '</div>' +
+        '<div class="side">' + stand + newsHtml + legend(I) + '</div></main>';
+    } else {
+      app.innerHTML = bar(right) + '<div class="lane" id="lane"></div><main class="stage" id="stage">' + back + '<div class="side">' + newsHtml + stand + '</div></main>' + tabs();
+    }
+    lane(o);
+    reachLine();
+  }
+  // Desktop only: how to read the side seam (a key to the drawing, not more content).
+  function legend(I) {
+    var key = '<svg width="80" height="60" viewBox="4 -2 52 44" aria-hidden="true" style="flex:none"><line class="pp-cord" x1="26" y1="0" x2="26" y2="40"/><line class="pp-cord-st" x1="26" y1="0" x2="26" y2="40"/>' +
+      '<line class="pp-w" x1="27.4" y1="7" x2="45" y2="7"/><line class="pp-w" x1="27.4" y1="12" x2="33" y2="12"/><line class="pp-l" x1="24.6" y1="17" x2="12" y2="17"/>' +
+      '<line class="pp-w" x1="27.4" y1="22" x2="38" y2="22"/><path class="pp-arrow" d="M29 28 l8 -5 v10 z"/><circle class="pp-dot" cx="29" cy="33" r="1"/><circle class="pp-dot" cx="29" cy="37.5" r="1"/></svg>';
+    return '<section class="panel legend"><h2>The side seam</h2><div style="display:flex;gap:14px;align-items:center">' + key +
+      '<p style="margin:0;font-size:13.5px;line-height:1.42">One stitch a game, game 1 at the top. A win reaches into the jersey, a loss out of it, as long as the run margin. ' +
+      (I.over ? 'All 162 are sewn.' : I.played + ' sewn, ' + (162 - I.played) + ' to come; the arrow is ' + (I.today ? 'tonight' : 'the next game') + '.') + '</p></div></section>';
+  }
+  function collar(w) {
+    return '<svg width="' + w + '" height="16" viewBox="0 0 ' + w + ' 16" aria-hidden="true"><path d="M3 2 Q' + w / 2 + ' 20 ' + (w - 3) + ' 2" fill="none" stroke="var(--pipe-cord)" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M3 2 Q' + w / 2 + ' 20 ' + (w - 3) + ' 2" fill="none" stroke="var(--pipe-cord-st)" stroke-width=".9" stroke-dasharray="2 2.2"/></svg>';
+  }
+  // The desktop's jersey: the back of a short-sleeved jersey hanging on the clubhouse wall (760 x 744).
+  function cut() {
+    var body = 'M300 14 Q380 40 460 14 L640 44 L748 122 L690 210 L644 186 V712 Q380 742 116 712 V186 L70 210 L12 122 L120 44 Z';
+    return '<svg class="cut" width="760" height="744" viewBox="0 0 760 744" aria-hidden="true"><defs>' +
+      '<pattern id="pin" width="15" height="15" patternUnits="userSpaceOnUse"><rect class="pin" x="7" width="1" height="15"/></pattern>' +
+      '<pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><circle class="pin" cx="2.5" cy="2.5" r="1"/></pattern></defs>' +
+      '<path class="body" d="' + body + '"/><path d="' + body + '" fill="url(#' + (scheme() === 'dark' ? 'mesh' : 'pin') + ')"/>' +
+      '<path class="trimband" d="M300 14 Q380 40 460 14"/><path class="trimst" d="M300 14 Q380 40 460 14"/>' +
+      '<path class="seam" d="M640 44 Q628 116 644 186"/><path class="seam" d="M120 44 Q132 116 116 186"/>' +
+      '<path class="trimband" d="M748 122 L690 210" style="stroke-width:9"/><path class="trimst" d="M745 128 L692 206"/>' +
+      '<path class="trimband" d="M12 122 L70 210" style="stroke-width:9"/><path class="trimst" d="M15 128 L68 206"/>' +
+      '<line class="trimband" x1="644" y1="186" x2="644" y2="712" style="stroke-width:3.2"/><line class="trimst" x1="644" y1="186" x2="644" y2="712"/>' +
+      '<path class="seam" d="M120 700 Q380 730 640 700"/></svg>';
+  }
+  function cssNum(k) { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(k)); }
+  function lane(o) {
+    o = o || {};
+    var box = document.getElementById('lane'); if (!box) return;
+    var I = info(st.day), W = wide(), r = st.ahead && !I.over && st.ahead !== 'date' ? reach(st.ahead, st.day) : null;
+    var opts = { n: I.played, ahead: r && r.n ? [r.first, r.last] : null, grow: o.grow, done: I.over, title: true, cap: cssNum('--pipe-cap') };
+    if (W) {
+      box.style.left = (116 - 26 - 34) + 'px'; box.style.top = '186px';
+      box.innerHTML = JB.piping(G, Object.assign(opts, { len: 712 - 186 - 4, lane: 52, cord: 26, labelX: 34, run: 2, months: 'label', pad: 7 }));
+    } else {
+      box.innerHTML = JB.piping(G, Object.assign(opts, { len: box.clientHeight, lane: 40, cord: 19, run: cssNum('--pipe-run'), months: true, pad: 8 }));
+    }
+  }
+  function reachLine() {
+    var el = document.getElementById('reach'); if (!el) return;
+    var k = st.ahead;
+    // Phones show each sim's reach on its button; the line (desktop) has its room reserved, so nothing moves on hover.
+    el.style.display = wide() ? '' : 'none';
+    if (!k || k === 'date' || st.busy) { el.textContent = ''; return; }
+    var r = reach(k, st.day), after = G[r.last + 1];
+    el.textContent = ({ today: 'Sim today', week: 'A week', month: 'A month', end: 'To the end' })[k] + ': ' + (r.n ? 'games ' + (r.first + 1) + (r.n > 1 ? '–' + (r.last + 1) : '') : 'no games') +
+      ', through ' + LOOK.fmt(r.to, 'short') + ' · then you wear ' + (after ? after.n : '162, final');
+  }
+
+  // ---------------------------------------------------------------- the sims (the mockup replays the season's real results)
+  var timer = null;
+  function sim(kind) {
+    if (kind === 'date') return datePopup();
+    var to = kind === 'today' ? st.day : reach(kind, st.day).to;
+    var n = to - st.day + 1, delay = n <= 1 ? 0 : n <= 7 ? 120 : n <= 31 ? 55 : 22;
+    if (reduce.matches) delay = 0;
+    st.busy = n > 1; st.ahead = null;
+    var step = function () {
+      var before = info(st.day).played;
+      st.day++;
+      var done = st.day > to || info(st.day).over;
+      if (done) st.busy = false;
+      home({ grow: reduce.matches ? undefined : before, fresh: done, sew: done && !reduce.matches });
+      if (!done) timer = setTimeout(step, delay); else timer = null;
+    };
+    if (delay === 0 && n > 1) { // reduced motion: no steps to watch, the page just updates
+      st.busy = false; st.day = to + 1; home({ fresh: false }); return;
+    }
+    step();
+  }
+  // Stop answers on press, not on click: the page redraws every day during a sim, which can swallow a click.
+  function stop() { if (!st.busy) return; clearTimeout(timer); timer = null; st.busy = false; home({ fresh: true, sew: !reduce.matches }); }
+  app.addEventListener('pointerdown', function (e) { if (e.target.closest('[data-stop]')) { e.preventDefault(); stop(); } });
+  app.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-stop]')) { e.preventDefault(); stop(); } });
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) { if (e.target.closest('a')) e.preventDefault(); return; }
+    if (b.dataset.stop) { stop(); return; }
+    if (b.dataset.sim && !st.busy) sim(b.dataset.sim);
+  });
+  ['mouseover', 'focusin'].forEach(function (ev) {
+    app.addEventListener(ev, function (e) {
+      var b = e.target.closest && e.target.closest('button[data-sim]'), k = b ? b.dataset.sim : null;
+      if (k === 'date' || st.busy || st.page !== 'home') k = null;
+      if (k !== st.ahead && (k || !Q.ahead)) {
+        st.ahead = k;
+        document.querySelectorAll('.sims .s').forEach(function (x) { x.classList.toggle('lit', x.dataset.sim === k); });
+        lane(); reachLine();
+      }
+    });
+  });
+
+  // ---------------------------------------------------------------- a dense page: the Library's batting leaders
+  function leaders() {
+    var I = info(st.day), W = wide(), snap = se.S.snap && se.S.snap.day === st.day ? se.S.snap.bat : se.S.endBat;
+    var cols = [['G', 'G'], ['PA', 'PA'], ['H', 'H'], ['HR', 'HR'], ['RBI', 'RBI'], ['SB', 'SB'], ['AVG', 'AVG', 3], ['OBP', 'OBP', 3], ['SLG', 'SLG', 3], ['OPS', 'OPS', 3], ['wRCp', 'wRC+'], ['WAR', 'WAR', 1]];
+    var f = function (v, d) { return d === 3 ? v.toFixed(3).replace(/^0/, '') : d === 1 ? v.toFixed(1) : v; };
+    var rows = snap.slice(0, 30).map(function (r, i) {
+      return '<tr class="' + (r.team === me ? 'mine' : '') + '"><td class="rk">' + (i + 1) + '</td><td class="nm">' + r.name + '</td><td class="tm">' + chip(r.team) + r.team + '</td><td>' + r.pos + '</td>' +
+        cols.map(function (c) { return '<td class="' + (c[0] === 'WAR' ? 'sorted' : '') + '">' + f(r[c[0]], c[2]) + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    var tag = '<a class="today" href="#home" aria-label="Home: ' + (I.over ? 'the season is over' : 'game ' + I.num + ' today') + '"><span class="tag">' + JB.number(I.num, { h: W ? 40 : 32, done: I.over }) + '</span>' + (I.over ? 'final' : I.today ? 'today' : 'next') + '</a>';
+    app.className = 'app dense';
+    app.innerHTML = bar(I.rec.join('-') + (W ? ' · ' + I.place + ' in the ' + DIV : '')) +
+      '<div class="hband"><div class="t"><div class="crumb">Library › Stats › Leaders</div><h1>Batting leaders</h1></div>' + tag + '</div>' +
+      '<main class="paperpage"><div class="pills"><button class="on">Batting</button><button>Pitching</button><span style="width:8px"></span><button class="on">Both</button><button>UL</button><button>DL</button></div>' +
+      '<p class="note">Qualified hitters through ' + LOOK.fmt(Math.min(st.day, END) - 1, 'md') + ', by WAR. Tap a column to sort; tap a name for the player page. Your players carry a stripe.</p>' +
+      '<div class="scroller"><table class="lead"><thead><tr><th class="rk">#</th><th class="nm">Player</th><th class="tm">Team</th><th>Pos</th>' +
+      cols.map(function (c) { return '<th class="' + (c[0] === 'WAR' ? 'sorted' : '') + '">' + c[1] + (c[0] === 'WAR' ? ' ▾' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div></main>' + tabs();
+  }
+
+  // ---------------------------------------------------------------- the popup: sim to a date
+  function datePopup() {
+    var day = st.day, I = info(day); if (I.over) return;
+    var eom = function (m) { return LOOK.dayOfIso(new Date(Date.UTC(2027, m + 1, 0)).toISOString().slice(0, 10)); };
+    var m0 = LOOK.dateOf(day).getUTCMonth(), g = I.next;
+    var seriesEnd = G[g.n - 1 + (g.sLen - g.sIdx)].day, off = null;
+    for (var d = day + 1; d <= LAST_DAY; d++) if ((d < 109 || d > 112) && !G.some(function (x) { return x.day === d; })) { off = d; break; }
+    var opts = [[seriesEnd, 'End of this series'], [108, 'The All-Star break'], off !== null ? [off, 'The next off day'] : null,
+      [eom(m0), 'End of ' + LOOK.fmt(eom(m0), 'md').split(' ')[0]], [eom(m0 + 1), 'End of ' + LOOK.fmt(eom(m0 + 1), 'md').split(' ')[0]], [LAST_DAY, 'The last day']]
+      .filter(function (x, i, a) { return x && x[0] >= day && x[0] <= LAST_DAY && a.findIndex(function (y) { return y && y[0] === x[0]; }) === i; });
+    var pick = opts[0][0], W = wide();
+    function draw() {
+      var r = reach(pick, day), off2 = (pick - day + 1) - r.n, after = G[r.last === null ? I.num - 1 : r.last + 1];
+      var list = ''; for (var d = day; d <= LAST_DAY; d++) {
+        var gg = G.filter(function (x) { return x.day === d; })[0];
+        list += '<option value="' + d + '"' + (d === pick ? ' selected' : '') + '>' + LOOK.fmt(d, 'short') + (gg ? ' · game ' + gg.n + (gg.home ? ' vs ' : ' at ') + LOOK.TEAMS[gg.opp].name : ' · off') + '</option>';
+      }
+      pop.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dh"><div class="hem"></div>' +
+        '<div class="sh"><h2 id="dh">Sim to a date</h2><button class="x" aria-label="Close">✕</button></div><div class="bd">' +
+        '<div class="wear"><figure>' + JB.number(I.num, { h: W ? 70 : 58 }) + '<figcaption>' + (I.today ? 'today' : 'next') + '</figcaption></figure><span class="arrow">→</span>' +
+        '<figure>' + JB.number(after ? after.n : 162, { h: W ? 70 : 58, done: !after }) + '<figcaption>' + (after ? 'you\'ll wear' : 'final') + '</figcaption></figure></div>' +
+        '<div class="opts">' + opts.map(function (x) { return '<button data-d="' + x[0] + '" class="' + (x[0] === pick ? 'on' : '') + '">' + x[1] + '<small>' + LOOK.fmt(x[0], 'short') + '</small></button>'; }).join('') + '</div>' +
+        '<label>Or pick a day<select id="dd">' + list + '</select></label>' +
+        '<p class="sum">Through <b>' + LOOK.fmt(pick) + '</b>: <b>' + plural(r.n, 'game') + '</b>' + (r.n ? ' (' + r.home + ' at home, ' + (r.n - r.home) + ' on the road)' : '') +
+        (off2 > 0 ? ' and ' + plural(off2, 'off day') : '') + '.' + (pick === 108 ? ' Then the All-Star break, four days.' : pick === LAST_DAY ? ' That is the end of the regular season.' : '') + '</p>' +
+        '<div class="acts"><button class="no">Cancel</button><button class="ok"' + (r.n ? '' : ' disabled') + '>Sim ' + plural(r.n, 'game') + '</button></div></div></div></div>';
+      var ok = pop.querySelector('.ok'); if (ok && !Q.popup) ok.focus();
+    }
+    draw();
+    pop.onclick = function (e) {
+      var b = e.target.closest('button');
+      if (e.target.id === 'scrim' || (b && (b.classList.contains('x') || b.classList.contains('no')))) return close();
+      if (b && b.dataset.d) { pick = +b.dataset.d; draw(); }
+      if (b && b.classList.contains('ok')) { close(); sim(String(pick)); }
+    };
+    pop.onchange = function (e) { if (e.target.id === 'dd') { pick = +e.target.value; draw(); } };
+    function close() { pop.innerHTML = ''; pop.onclick = null; document.onkeydown = null; }
+    document.onkeydown = function (e) { if (e.key === 'Escape') close(); };
+  }
+
+  function render() { theme(); if (st.page === 'leaders') leaders(); else home(); }
+  render();
+  if (Q.popup === 'date') datePopup();
+  if (Q.play) { sim(Q.play); if (Q.freeze) setTimeout(function () { clearTimeout(timer); }, +Q.freeze); }
+  mq.addEventListener && mq.addEventListener('change', render);
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (!st.busy) render(); }, 80); });
+})();
+</script>
+</body>
+</html>
