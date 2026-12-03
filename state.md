@@ -1475,8 +1475,8 @@ Branch `ccr-41e50405-9j89zb`; merged into `main` with the owner's OK at d69d593 
 - Improve Team and Finances placeholder text names M6 and M7 (the roadmap) and step 3.3 (their placeholder pages).
 
 ## 83. Hand-off for Session 46
-Branch `claude/baseball3-session-45-czl9jf`, not merged into `main`.
+Branch `claude/baseball3-session-45-czl9jf`, merged into `main` with the owner's OK (397aead).
 
-**Waiting on the owner:** OK to merge this branch into `main`; a look at the shell (open `index.html`, start a franchise, click around: the tabs, ☰, Back, the sims).
+**Waiting on the owner:** a look at the shell (open `index.html`, start a franchise, click around: the tabs, ☰, Back, the sims).
 
 **Prompt for the next session:** "Start Session 46 of Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (merge Session 45's branch `claude/baseball3-session-45-czl9jf` first if I haven't). Read CLAUDE.md, `state.md` sections 81–83, docs/plan.md's "Stopped at:" line and "Step 3.1" under M3. Build step 3.1 tasks 5–7. No interviews. Commit and push as you go. Baseball1 is reference only; never change it."
