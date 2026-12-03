@@ -1,7 +1,8 @@
-// Browser check of saving (M2 step 2.4, Session 40): opens index.html from file:// at desktop and phone sizes and drives the
-// title page's temporary franchise box: start a franchise, sim, reload (the autosave), Export (a gzip file that reads back),
-// Delete and Restore backup, Import (with the overwrite question), the refusals' plain messages, no console errors, no
-// sideways scroll. At desktop size it also sims to the end of the season and reports the save's size.
+// Browser check of saving (M2 step 2.4, Session 40; moved to M3's pages in step 3.1 task 4, Session 45): opens index.html from
+// file:// at desktop and phone sizes: a new franchise from the welcome page, sims from Home, reload (the autosave), Export
+// from ☰ (a gzip file that reads back), Delete and Restore backup, Import (with the overwrite question in a popup), the
+// refusals' plain messages, no console errors, no sideways scroll. At desktop size it also sims to the end of the season
+// and reports the save's size.
 // Usage: node tools/e2e/save-check.js [--quick] [outDir]   (--quick skips the full season)
 'use strict';
 const path = require('path');
@@ -26,29 +27,38 @@ const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
     const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, acceptDownloads: true });
     const page = await ctx.newPage();
     const errors = [];
-    const dialogs = [];
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', (e) => errors.push(String(e)));
-    page.on('dialog', (d) => { dialogs.push(d.message()); d.accept(); });
+    page.on('dialog', (d) => { errors.push('a browser dialog opened: ' + d.message()); d.accept(); });
     const bad = (m) => problems.push(size.name + ': ' + m);
-    const status = () => page.textContent('.fr-status').catch(() => null);
-    const msg = () => page.textContent('.franchise-box .msg');
-    const idle = () => page.waitForSelector('[data-act="export"]', { timeout: 300000 });
+    // Home's status: the top bar (team and record) and Home's date.
+    const status = () => page.evaluate(() => {
+      const d = document.querySelector('.home-date');
+      return d ? document.querySelector('.brand-team').textContent + ' ' + document.querySelector('.brand-rec').textContent + ' | ' + d.textContent : null;
+    });
+    const msg = () => page.evaluate(() => { const m = document.querySelector('.msg'); return m && !m.hidden ? m.textContent : ''; });
+    const day = () => page.evaluate(() => { const h = document.querySelector('.home'); return h ? +h.dataset.day : null; });
+    const idle = (timeout) => page.waitForFunction(() => !B3.franchise.busy() && document.querySelector('.home') && B3.popup.depth() === 0, null, { timeout: timeout || 300000 });
+    const welcome = () => page.waitForSelector('.welcome', { timeout: 30000 });
     const overflow = () => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    const menu = async (act) => { await page.click('[data-act="menu"]'); await page.click('.popup [data-act="' + act + '"]'); };
+    const yes = () => page.click('.popup [data-act="yes"]');
 
     await page.goto(URL);
-    await page.waitForSelector('[data-act="start"]');
+    await welcome();
     if (await page.evaluate(() => B3.store.kind) !== 'indexeddb') bad('IndexedDB is not used from file://');
-    await page.selectOption('.team-pick', { index: 4 });
-    const team = await page.evaluate(() => document.querySelector('.team-pick').selectedOptions[0].textContent);
+    await page.click('[data-act="start-new"]');
+    await page.click('.team-btn >> nth=4');
+    const team = (await page.getAttribute('.team-btn >> nth=4', 'data-team'));
+    const full = await page.evaluate((id) => B3.teams.byId(id).full, team);
     await page.click('[data-act="start"]');
     await idle();
     if (!/started and saved/.test(await msg())) bad('start: message "' + (await msg()) + '"');
-    if (!(await status()).startsWith(team)) bad('start: status "' + (await status()) + '"');
-    await page.click('[data-act="week"]');
+    if (!(await status()).startsWith(full)) bad('start: status "' + (await status()) + '"');
+    await page.click('[data-act="sim-week"]');
     await idle();
     const afterWeek = await status();
-    if (!/Day 8 of/.test(afterWeek)) bad('sim a week: status "' + afterWeek + '"');
+    if ((await day()) !== 7) bad('sim a week: on day ' + (await day()) + ', status "' + afterWeek + '"');
     await page.screenshot({ path: path.join(outDir, 'save-' + size.name + '.png') });
     if (await overflow()) bad('page scrolls sideways');
 
@@ -57,35 +67,51 @@ const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
     await idle();
     if ((await status()) !== afterWeek) bad('reload: status "' + (await status()) + '", was "' + afterWeek + '"');
 
-    // Export: a gzip file that reads back as this save.
-    let [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="export"]')]);
+    // Export from ☰: a gzip file that reads back as this save.
+    let [dl] = await Promise.all([page.waitForEvent('download'), menu('export')]);
     let file = path.join(outDir, 'save-' + size.name + '-' + dl.suggestedFilename());
     await dl.saveAs(file);
+    await idle(30000);
+    if (!/^Exported/.test(await msg())) bad('export: message "' + (await msg()) + '"');
     const raw = fs.readFileSync(file);
     if (!(raw[0] === 0x1f && raw[1] === 0x8b)) bad('export is not gzip (' + dl.suggestedFilename() + ')');
     const save = JSON.parse(zlib.gunzipSync(raw).toString('utf8'));
     if (save.app !== 'baseball3' || save.saveVersion !== 1 || save.season.day !== 7) bad('export: wrong contents');
 
-    // Sim a day, then Delete and Restore backup bring it back.
-    await page.click('[data-act="day"]');
+    // Sim today, then Delete (the welcome page) and Restore backup bring it back.
+    await page.click('[data-act="sim-today"]');
     await idle();
     const afterDay = await status();
-    await page.click('[data-act="delete"]');
-    await page.waitForSelector('[data-act="start"]');
-    await page.waitForSelector('[data-act="restore"]');
-    await page.click('[data-act="restore"]');
+    if (!((await day()) > 7)) bad('sim today did not move the day on');
+    await menu('delete');
+    await yes();
+    await welcome();
+    if (!/Restore backup/.test(await msg())) bad('delete: message "' + (await msg()) + '"');
+    await page.click('[data-act="menu"]');
+    await page.click('.popup [data-act="restore"]');
     await idle();
     if ((await status()) !== afterDay) bad('restore after delete: status "' + (await status()) + '", was "' + afterDay + '"');
 
-    // Import the day-7 export: asks first, then replaces it; the day-8 save becomes the backup.
-    const asked = dialogs.length;
-    await page.setInputFiles('input[type=file]', file);
-    await page.waitForFunction(() => /^Imported/.test(document.querySelector('.franchise-box .msg').textContent), null, { timeout: 30000 });
-    if (dialogs.length !== asked + 1 || !/Replace your franchise/.test(dialogs[dialogs.length - 1] || '')) bad('import did not ask before overwriting');
+    // Import the day-7 export: asks first in a popup, then replaces it; the later save becomes the backup.
+    await page.setInputFiles('input[data-act="import-file"]', file);
+    await page.waitForSelector('.popup [data-act="yes"]', { timeout: 30000 });
+    const asked = await page.textContent('.popup .popup-text');
+    if (!/Replace your franchise/.test(asked)) bad('import asked "' + asked + '"');
+    await yes();
+    await page.waitForFunction(() => /^Imported/.test(document.querySelector('.msg').textContent), null, { timeout: 30000 });
+    await idle();
     if ((await status()) !== afterWeek) bad('import: status "' + (await status()) + '", was "' + afterWeek + '"');
+    const kept = await page.evaluate(() => B3.store.hasBackup());
+    if (!kept || kept.day <= 7) bad('import did not keep the later save as the backup');
     await page.reload();
     await idle();
     if ((await status()) !== afterWeek) bad('import then reload: status "' + (await status()) + '"');
+    // Cancel keeps the franchise.
+    await page.setInputFiles('input[data-act="import-file"]', file);
+    await page.waitForSelector('.popup [data-act="no"]', { timeout: 30000 });
+    await page.click('.popup [data-act="no"]');
+    await idle(10000);
+    if (!/cancelled/.test(await msg())) bad('import cancel: message "' + (await msg()) + '"');
 
     // Refusals: plain messages, the save untouched.
     const tries = [
@@ -98,46 +124,49 @@ const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
     for (const [name, body, re] of tries) {
       const f = path.join(outDir, 'bad-' + name);
       fs.writeFileSync(f, body);
-      await page.evaluate(() => { const m = document.querySelector('.franchise-box .msg'); m.textContent = ''; m.classList.remove('bad'); });
-      await page.setInputFiles('input[type=file]', f);
-      await page.waitForFunction(() => document.querySelector('.franchise-box .msg.bad'), null, { timeout: 10000 }).catch(() => {});
+      await page.evaluate(() => B3.shell.say(''));
+      await page.setInputFiles('input[data-act="import-file"]', f);
+      await page.waitForFunction(() => document.querySelector('.msg.bad:not([hidden])'), null, { timeout: 10000 }).catch(() => {});
       const m = await msg();
       if (!re.test(m)) bad('import ' + name + ': message "' + m + '"');
       if ((await status()) !== afterWeek) bad('import ' + name + ' changed the franchise');
     }
 
     if (!size.full) {
-      // A save in the slot that this version refuses (a newer one): a plain message on load; a new franchise keeps it as the backup.
+      // A save in the slot that this version refuses (a newer one): a plain message on the welcome page; a new franchise
+      // keeps it as the backup.
       await page.evaluate((x) => B3.store.write(x), Object.assign({}, save, { saveVersion: 99 }));
       await page.reload();
-      await page.waitForSelector('[data-act="start"]');
-      await page.waitForFunction(() => document.querySelector('.franchise-box .msg.bad'), null, { timeout: 10000 }).catch(() => {});
-      if (!/newer version.*untouched/.test(await msg())) bad('a newer save in the slot: message "' + (await msg()) + '"');
+      await welcome();
+      const note = await page.textContent('.welcome');
+      if (!/newer version.*untouched/.test(note)) bad('a newer save in the slot: the welcome page says "' + note + '"');
+      await page.click('[data-act="start-new"]');
+      await page.click('.team-btn >> nth=2');
       await page.click('[data-act="start"]');
       await idle();
-      const kept = await page.evaluate(() => B3.store.hasBackup());
-      if (!kept || kept.day !== 7) bad('a new franchise did not keep the refused save as the backup');
-    }
-
-    if (size.full) {
+      const k = await page.evaluate(() => B3.store.hasBackup());
+      if (!k || k.day !== 7) bad('a new franchise did not keep the refused save as the backup');
+      sizes[size.name] = fs.statSync(file).size;
+    } else {
       // A whole season, then the save's size.
       const t0 = Date.now();
-      await page.click('[data-act="end"]');
-      await page.waitForFunction(() => /regular season is over/.test((document.querySelector('.fr-status') || {}).textContent || ''), null, { timeout: 600000 });
+      await page.click('[data-act="sim-end"]');
+      await page.waitForFunction(() => B3.franchise.get().season.phase === 'done' && !B3.franchise.busy(), null, { timeout: 900000 });
       await idle();
       const secs = (Date.now() - t0) / 1000;
-      [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="export"]')]);
+      if (!(await page.$('[data-act="sim-today"]')) === false) bad('sim buttons still show after the season');
+      await page.screenshot({ path: path.join(outDir, 'save-season-' + size.name + '.png') });
+      [dl] = await Promise.all([page.waitForEvent('download'), menu('export')]);
       file = path.join(outDir, 'save-season-' + dl.suggestedFilename());
       await dl.saveAs(file);
       const gz = fs.statSync(file).size;
       const json = zlib.gunzipSync(fs.readFileSync(file)).length;
       sizes.season = { secs: secs, json: json, gz: gz };
+      const before = await status();
       await page.reload();
       await idle();
-      if (!/regular season is over/.test(await status())) bad('full season then reload: status "' + (await status()) + '"');
+      if ((await status()) !== before || !(await page.evaluate(() => B3.franchise.get().season.phase === 'done'))) bad('full season then reload: status "' + (await status()) + '"');
       console.log(size.name + ': a whole season simmed in ' + secs.toFixed(0) + ' s; the save ' + (json / 1048576).toFixed(2) + ' MB as JSON, the Export file ' + (gz / 1024).toFixed(0) + ' KB');
-    } else {
-      sizes[size.name] = fs.statSync(file).size;
     }
     if (await overflow()) bad('page scrolls sideways at the end');
     for (const e of errors) bad('console error: ' + e);

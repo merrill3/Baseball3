@@ -32,8 +32,7 @@
       if (opts.replace) {
         const url = root.location.href.replace(/#.*$/, '') + path;
         root.location.replace(url);
-      } else if (root.location.hash === path) render();
-      else root.location.hash = path;
+      } else if (root.location.hash !== path) root.location.hash = path;
     };
     if (B3.popup && B3.popup.depth()) B3.popup.closeAllThen(nav); else nav();
   }

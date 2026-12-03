@@ -3,8 +3,9 @@
 // Export, Import, Delete, Restore backup; owner's choice, Session 41: the saves live in ☰).
 //
 //   B3.shell.mount(app)        builds the frame in #app and returns the view (the <main> the pages draw into)
-//   B3.shell.say(text, bad)    the message line (role=status); '' clears it. Kept across one page change, so a message
-//                              said just before going to a page shows on it
+//   B3.shell.say(text, bad, page)  the message line (role=status); '' clears it. It belongs to `page` (a page name; the
+//                              current page if left out) and clears when another page shows, so a message said just before
+//                              a choice goes to a page shows on that page
 //   B3.shell.menu()            opens the ☰ menu
 //   B3.shell.importPick()      asks for an Import file (the hidden file input)
 //   B3.shell.TABS              [[name, label], ...]
@@ -17,13 +18,13 @@
   const TABS = [['home', 'Home'], ['manage', 'Manage Team'], ['improve', 'Improve Team'], ['finances', 'Finances'], ['library', 'Library']];
 
   let top, teamEl, recEl, tabsEl, msgEl, fileEl, view;
-  let msgKeep = 0;
+  let msgOn = null; // the page the message belongs to
 
-  function say(text, bad) {
+  function say(text, bad, page) {
     msgEl.textContent = text || '';
     msgEl.classList.toggle('bad', !!bad);
     msgEl.hidden = !text;
-    msgKeep = text ? 1 : 0;
+    msgOn = text ? page || (B3.router.route() ? B3.router.route().name : null) : null;
   }
   function failSay(e) { say(e && e.message ? e.message : String(e), true); }
 
@@ -47,8 +48,8 @@
     for (const a of tabsEl.querySelectorAll('a')) {
       if (a.dataset.tab === def.tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
-    // A message survives the page change it was said just before, then clears on the next.
-    if (msgKeep > 0) msgKeep--; else say('');
+    // A message stays on the page it belongs to (the page it was said on, or the one a choice goes to next).
+    if (msgOn !== route.name) say('');
     updateBar();
     // Move the focus to the page (for keyboards and screen readers), without scrolling the bar away.
     const h = view.querySelector('h1');
@@ -76,7 +77,7 @@
     }).then((save) => {
       if (!save) { say('Import cancelled.'); return; }
       return B3.franchise.useImport(save).then((got) => {
-        say('Imported ' + what + '.' + (got.upgraded.length ? ' It was upgraded from an older version.' : ''));
+        say('Imported ' + what + '.' + (got.upgraded.length ? ' It was upgraded from an older version.' : ''), false, 'home');
         B3.router.go('#/home');
       });
     }).catch(failSay);
@@ -86,14 +87,14 @@
     B3.popup.confirm('Delete this franchise? It is kept as the backup until another backup replaces it.', { yes: 'Delete', danger: true }).then((ok) => {
       if (!ok) return;
       return B3.franchise.remove().then(() => {
-        say('Deleted. "Restore backup" in ☰ brings it back.');
+        say('Deleted. "Restore backup" in ☰ brings it back.', false, 'welcome');
         B3.router.go('#/welcome');
       });
     }).catch(failSay);
   }
 
   function doRestore() {
-    const go = () => B3.franchise.restore().then(() => { say('Backup restored.'); B3.router.go('#/home'); }, failSay);
+    const go = () => B3.franchise.restore().then(() => { say('Backup restored.', false, 'home'); B3.router.go('#/home'); }, failSay);
     if (!B3.franchise.get()) { go(); return; }
     B3.popup.confirm('Restore the backup? Your current franchise becomes the backup.', { yes: 'Restore' }).then((ok) => { if (ok) go(); });
   }

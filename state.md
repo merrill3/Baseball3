@@ -1448,3 +1448,35 @@ Branch `ccr-41e50405-9j89zb`; merged into `main` with the owner's OK at d69d593 
 
 **Prompt for the next session:** "Start Session 45 of Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (merge Session 44's branch `ccr-41e50405-9j89zb` first if I haven't). Read CLAUDE.md, `state.md` sections 79–81, docs/plan.md's "Stopped at:" line and "Step 3.1" under M3. Build step 3.1 tasks 1–4. No interviews. Commit and push as you go. Baseball1 is reference only; never change it."
 
+
+## 82. Session 45 (Dec 3, 2026; branch `claude/baseball3-session-45-czl9jf`): step 3.1 tasks 1–4
+- **Merge first:** with the owner's OK in the prompt, Session 44's branch `ccr-41e50405-9j89zb` (one commit ahead of `main`, 5b845f5: the jerseys join Home's choices) was fast-forwarded into `main` and pushed; this branch starts there. Docs version 144 at the start; the prompt named sections 79–81, which match.
+- **Task 1, `B3.calendar` and Home's content** (`js/core/calendar.js`, `js/core/home.js`, `tools/tests/home.test.js`): Opening Day Thursday, March 25, 2027; the break Monday July 12 to Thursday July 15; the last day Sunday, September 26 (all checked against `B3.schedule.weekday`). `B3.home.content(L, S, id)` gives every Home style the same morning: team, record, place, today (game, off day, the break, waiting, tiebreaker, over), today's game number, the 162 games, your tiebreaker games, each sim's reach, the alert count, the news, the division, the verdict. Tested on Opening Day, the first off day, mid-season, the break, the last day and after the last game for all 30 teams (one season, about 45 s), and the news on planted box lines.
+- **Task 2, the router and the shell** (`js/ui/router.js`, `shell.js`, `pages.js`, `dom.js`): hash addresses with send-ons (no franchise: the welcome page; with one: Home), the top bar (☰, your team, your record, a team-colored rule), five tabs (a bottom bar under 760 px, in the top bar from 760 px), a message line, the welcome page, placeholder pages for Improve Team, Finances and the Library, Manage Team showing the alert list (Session 41's default).
+- **Task 3, the popup stack** (`js/ui/popup.js`): one stack; each popup adds a history entry, so Back closes the top popup and stays on the page; Escape, ×, the scrim or a choice take the entry off again; a page change closes everything; a choice that changes the page closes the popups first, so Back from the new page goes to the old one. Confirmations are popups (no browser dialogs). `tools/e2e/nav-check.js` (new) checks all of it from `file://` at both sizes.
+- **Task 4, New franchise and the saves in ☰:** `#/new` lists the 30 teams by division (owner's choice: it asks only for the team); the title page and its box are gone, their logic moved to `js/ui/franchise.js`; ☰ has New franchise, Quick Game (marked "Coming in M4"), Export, Import, Delete and Restore backup. Home carries the box's sims meanwhile (today, a week, a month, to the end, Stop on press) in a plain layout until the styles. `save-check.js` and `boot-check.js` rewritten for the new pages.
+- **Measured:** a whole season simmed from Home's "To the end" in 12 s in desktop Chromium; the season's save 3.65 MB as JSON, the Export file 565 KB (Session 40: 3.59 MB, 557 KB; the emergency signings and moves add a little).
+- **Tests:** `node tools/test.js` 161 pass (5 new in `home.test.js`); `node tools/gametest.js 1000 7` all checks passed; `node tools/seasontest.js` all checks passed; `node tools/e2e/boot-check.js`, `nav-check.js` and `save-check.js` (with the whole season) pass at both sizes with no console errors. `tools/calibrate.js` not rerun (no physics change).
+
+**Decisions Claude made in Session 45 (all Claude's defaults):**
+- Merged Session 44's last commit into `main` first (the prompt's OK).
+- A month is the calendar month: "A month" plays every day before the same date next month (Session 44's note, now built); "A week" and "A month" stop at the regular season's last day, so only "To the end" runs into tiebreakers.
+- On an off day or the break, "Sim today" plays through your next game day; once your games are done, it plays one day.
+- Alerts: your injured players (every list, day-to-day included) plus your team's moves of the last 3 days.
+- League news: at most 6 items from the last 3 days: the season's moments (Opening Day, the break, the last day, tiebreakers, the season over with your verdict), no-hitters, 3-homer games, cycles, 14-strikeout games, milestones (20/30/40/50/60 HR, 100/150/200 hits, 100/125 RBI, 30/40/50 SB, 150–300 K, 15/20 W, 30/40/50 SV), streaks of 6 or more, at most 2 injured-list trips (regulars, the rotation, the closer only), emergency signings.
+- The place line: "2nd in the Diamond League East, 3 back", "1st …, ½ up", "tied for 1st …"; games behind with ½.
+- The tabs move from the bottom bar to the top bar at 760 px; the top bar's rule is the team's first color.
+- Every confirmation is a popup on the stack (Delete, Restore backup, Import's overwrite, a new franchise over a current one); a choice opened from ☰ asks on top of the menu.
+- Each popup adds a history entry (Back closes it); a choice that changes the page closes popups through the history first.
+- Messages belong to a page and clear when another page shows.
+- Home carries the box's sims (today, a week, a month, to the end) until task 7; Stop acts on press.
+- New franchise: the teams grouped by league and division with a two-color swatch; Start asks first when a franchise exists.
+- Placeholder pages say which step or milestone fills them.
+- Improve Team and Finances placeholder text names M6 and M7 (the roadmap) and step 3.3 (their placeholder pages).
+
+## 83. Hand-off for Session 46
+Branch `claude/baseball3-session-45-czl9jf`, not merged into `main`.
+
+**Waiting on the owner:** OK to merge this branch into `main`; a look at the shell (open `index.html`, start a franchise, click around: the tabs, ☰, Back, the sims).
+
+**Prompt for the next session:** "Start Session 46 of Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (merge Session 45's branch `claude/baseball3-session-45-czl9jf` first if I haven't). Read CLAUDE.md, `state.md` sections 81–83, docs/plan.md's "Stopped at:" line and "Step 3.1" under M3. Build step 3.1 tasks 5–7. No interviews. Commit and push as you go. Baseball1 is reference only; never change it."

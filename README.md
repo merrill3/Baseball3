@@ -2,12 +2,12 @@
 
 A browser baseball game for friends to play on a phone or computer: bat and pitch against a CPU team, or run one of 30 teams through 162-game seasons, a postseason and an offseason. "Diamond Dash" is the working title. The repo is Baseball3, a fresh build that takes its plans (not its code) from the earlier Baseball1.
 
-**Status:** the headless game engine (M1) is built and calibrated: the rules and the game loop work in Node, with real pitches, swings, fielding and running, every rating (hitting, pitching, defense and running), and CPU choices built on them. M2 (the league and season) is built: 30 teams of generated players with names, ages, potential and an overall rating, ballparks, a 162-game schedule, and a full season with standings, tiebreaker games, season stats (standard and modern), pitching decisions, leaders, bullpen rest, injuries, the CPU's roster moves, WAR and saving. There is nothing to play on screen yet: opening the page shows the title and a temporary box for trying saves (M3 builds the screens). The roadmap is in `docs/plan.md`.
+**Status:** the headless game engine (M1) is built and calibrated: the rules and the game loop work in Node, with real pitches, swings, fielding and running, every rating (hitting, pitching, defense and running), and CPU choices built on them. M2 (the league and season) is built: 30 teams of generated players with names, ages, potential and an overall rating, ballparks, a 162-game schedule, and a full season with standings, tiebreaker games, season stats (standard and modern), pitching decisions, leaders, bullpen rest, injuries, the CPU's roster moves, WAR and saving. M3 (the screens) has begun: opening the page goes straight to your franchise's Home (a first visit shows a welcome page), with the five tabs, the ☰ menu for a new franchise and the saves, and Home's sims (today, a week, a month, to the end). Home is still plain; its four styles come next, and the other tabs are placeholders until steps 3.2 and 3.3. There is no game to play by hand yet (M4). The roadmap is in `docs/plan.md`.
 
 ## Open it
 Open `index.html` in a browser. There's no build step and nothing to install, and it works straight from disk (`file://`). Later it will be published on GitHub Pages.
 
-Saves stay in your browser under Baseball3's own names, separate from Baseball1's. Until the real screens come (M3), the title page has a small temporary box for trying them: start a test franchise, sim a day, a week or to the end, Export (a compressed file), Import, Delete and Restore backup. The game keeps one franchise and one backup copy.
+Saves stay in your browser under Baseball3's own names, separate from Baseball1's. The game keeps one franchise and one backup copy; the ☰ menu has New franchise, Export (a compressed file), Import, Delete and Restore backup. The game saves itself after every sim and when you leave the page.
 
 ## Tests
 - `node tools/test.js`: every Node test (Node 18 or newer). Prints `all tests passed`.
@@ -26,7 +26,8 @@ Saves stay in your browser under Baseball3's own names, separate from Baseball1'
 - `node tools/runningdefense.js`: running and defense against real players (Speed's and Baserunning's running by level, Range's outs above average, Framing's strike rate); about 150 s. `node tools/running.js` prints extra bases taken against 2024's rates.
 - `node tools/replay.js DIR`: real 2024 batted balls (Statcast days downloaded into `DIR`, the curl line is at the top of the file) through the engine's flight and fielding (with 2024's ball; the league's is livelier), and the engine's own balls with real directions; about 20 s. It checks nothing.
 - `node tools/calibrate.js`: the calibration report: the target table (DESIGN.md section 7), the equal-value check for every rating, defense and running at their key spots, the tendencies, the pitch shape and the rating pairs' payoffs. About 10 minutes; `--part=targets` (about a minute) or `--part=speed` run one part.
-- `node tools/e2e/save-check.js`: drives the saving box in Chromium from disk at desktop and phone sizes (start, sim, reload, Export, Import, Delete, Restore backup, refused files) and sims a whole season for the save's size. Add `--quick` to skip the season. Needs Playwright.
+- `node tools/e2e/save-check.js`: drives the saves in Chromium from disk at desktop and phone sizes (a new franchise, Home's sims, reload, and from ☰ Export, Import, Delete, Restore backup, refused files) and sims a whole season for the save's size. Add `--quick` to skip the season. Needs Playwright.
+- `node tools/e2e/nav-check.js`: drives the pages in Chromium from disk at both sizes: every address, the tabs, Back, and the popups (Escape and Back close the top one only; a page change closes them all). Needs Playwright.
 - `node tools/e2e/boot-check.js`: opens the page from disk in Chromium at desktop and phone sizes and checks for errors. Needs Playwright.
 
 ## Code layout

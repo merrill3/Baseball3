@@ -6,7 +6,7 @@
   'use strict';
   const B3 = root.B3 = root.B3 || {};
   const { el, button, link, h } = B3.dom;
-  const say = (t, bad) => B3.shell.say(t, bad);
+  const say = (t, bad, pg) => B3.shell.say(t, bad, pg);
   const failSay = (e) => say(e && e.message ? e.message : String(e), true);
 
   function title(text, sub) {
@@ -86,7 +86,7 @@
         if (!pick) return;
         go.disabled = true;
         say('Making a new league…');
-        B3.franchise.start(pick).then(() => { say('New franchise started and saved.'); B3.router.go('#/home', { replace: true }); },
+        B3.franchise.start(pick).then(() => { say('New franchise started and saved.', false, 'home'); B3.router.go('#/home', { replace: true }); },
           (e) => { go.disabled = false; failSay(e); });
       };
       go.addEventListener('click', () => {
