@@ -1,82 +1,270 @@
-/* Base styles. Placeholder look until the design interview before M3. */
+/* Diamond Dash's shared styles (M3 step 3.1 tasks 2-4, Session 45): the shell (top bar, tabs, message line), the popup stack,
+   the welcome and New franchise pages, and a plain Home until the Home styles (tasks 5-11) give it its look. Light or dark
+   follows the device (Claude's default, Session 44). Every value here is Claude's default; task 5 sets the shared look. */
 :root {
   --bg: #f4f1ea;
   --surface: #ffffff;
+  --surface-2: #faf8f3;
   --text: #1d2430;
   --muted: #5d6675;
   --accent: #1f6f43;
+  --accent-text: #ffffff;
+  --danger: #b3261e;
   --line: #d9d4c7;
+  --scrim: rgba(20, 24, 31, 0.45);
   --radius: 12px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bar-h: 56px;
+  --tabs-h: 60px;
+  --team1: #1f6f43;
+  --team2: #d9822b;
+  color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #12161d;
     --surface: #1b212b;
+    --surface-2: #161b23;
     --text: #e8e6e1;
     --muted: #9aa3b2;
     --accent: #4fb07a;
+    --accent-text: #0e1a12;
+    --danger: #f2b8b5;
     --line: #2c3442;
+    --scrim: rgba(0, 0, 0, 0.6);
   }
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
 body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
   line-height: 1.4;
-}
-.title-screen {
   min-height: 100vh;
   min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.note { color: var(--muted); font-size: 0.9rem; }
+.bad { color: var(--danger); }
+.loading { padding: 24px 16px; color: var(--muted); }
+h1:focus, h2:focus { outline: none; }
+
+/* ---- Buttons ---- */
+.btn {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 24px 16px;
-  text-align: center;
-}
-.title-screen h1 { margin: 0; font-size: clamp(2rem, 8vw, 3.5rem); letter-spacing: 0.02em; }
-.title-screen .status {
-  margin: 0;
-  padding: 12px 16px;
-  max-width: 28rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-.title-screen .version { margin: 0; color: var(--muted); font-size: 0.9rem; }
-
-/* The temporary franchise box (M2 step 2.4, Session 40; M3's screens replace it). */
-.franchise-box {
-  width: 100%;
-  max-width: 28rem;
-  padding: 12px 16px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.franchise-box h2 { margin: 0; font-size: 1.1rem; }
-.franchise-box p { margin: 0; }
-.franchise-box .note { color: var(--muted); font-size: 0.85rem; }
-.franchise-box .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
-.franchise-box .btn, .franchise-box select {
-  font: inherit;
-  min-height: 40px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--text);
+  gap: 6px;
   max-width: 100%;
 }
-.franchise-box .btn { cursor: pointer; }
-.franchise-box .btn:hover { border-color: var(--accent); }
-.franchise-box .msg { min-height: 1.4em; font-size: 0.9rem; }
-.franchise-box .msg.bad { color: #b3261e; }
-@media (prefers-color-scheme: dark) { .franchise-box .msg.bad { color: #f2b8b5; } }
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:focus-visible, .tab:focus-visible, .brand:focus-visible, .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+.btn.danger { background: var(--danger); border-color: var(--danger); color: var(--surface); font-weight: 600; }
+.btn.big { min-height: 52px; padding: 10px 20px; font-size: 1.05rem; }
+
+/* ---- The top bar and the tabs ---- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--bar-h);
+  padding: 0 8px;
+  padding-top: env(safe-area-inset-top);
+  background: var(--surface);
+  border-bottom: 3px solid var(--team1);
+}
+.menu-btn { min-width: 44px; padding: 0 10px; font-size: 1.35rem; border: none; background: transparent; }
+.brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; text-decoration: none; font-weight: 700; }
+.brand-team { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-rec { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; }
+.tabs { display: flex; }
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+.tab[aria-current="page"] { color: var(--text); }
+
+/* Phones: the tabs are a bar at the bottom. */
+@media (max-width: 759px) {
+  .tabs {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 50;
+    height: calc(var(--tabs-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+  .tab { flex: 1 1 0; min-width: 0; padding: 4px 2px; font-size: 0.74rem; line-height: 1.15; border-top: 3px solid transparent; }
+  .tab[aria-current="page"] { border-top-color: var(--team1); }
+  body:not(.no-franchise) .view { padding-bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom) + 16px); }
+}
+/* Desktops: the tabs sit in the top bar. */
+@media (min-width: 760px) {
+  .topbar { padding: 0 16px; gap: 16px; }
+  .tabs { margin-left: auto; height: 100%; gap: 4px; }
+  .tab { padding: 0 14px; border-bottom: 3px solid transparent; margin-bottom: -3px; }
+  .tab[aria-current="page"] { border-bottom-color: var(--team2); }
+  .tab:hover { color: var(--text); }
+}
+
+/* ---- The message line ---- */
+.msg {
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+.msg.bad { color: var(--danger); }
+
+/* ---- Pages ---- */
+.view { display: block; max-width: 1100px; margin: 0 auto; padding: 16px; }
+.page-head { margin: 4px 0 16px; }
+.page-title { margin: 0; font-size: 1.6rem; }
+.page-sub { margin: 4px 0 0; color: var(--muted); }
+.card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.card-title { margin: 0 0 8px; font-size: 1rem; }
+.card p { margin: 0 0 4px; }
+
+/* ---- Welcome ---- */
+.welcome { max-width: 32rem; margin: 6vh auto 0; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.welcome-title { margin: 0; font-size: clamp(2.2rem, 9vw, 3.5rem); letter-spacing: 0.02em; }
+.welcome-line { margin: 0; color: var(--muted); }
+.welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.welcome .version { color: var(--muted); font-size: 0.85rem; margin: 12px 0 0; }
+
+/* ---- New franchise ---- */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.team-group { display: flex; flex-direction: column; gap: 6px; }
+.team-group .card-title { font-size: 0.85rem; color: var(--muted); margin: 4px 0 2px; }
+.team-btn { justify-content: flex-start; text-align: left; min-height: 48px; }
+.team-btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.swatch { width: 22px; height: 22px; border-radius: 50%; flex: 0 0 auto; border: 1px solid var(--line); }
+.team-city { font-weight: 600; }
+.team-nick { color: var(--muted); }
+.pick-foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 0;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.pick-line { margin: 0; }
+@media (max-width: 759px) { body.no-franchise .pick-foot { bottom: 0; } body:not(.no-franchise) .pick-foot { bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom)); } }
+
+/* ---- Home (plain until the Home styles) ---- */
+.home { display: grid; gap: 0 12px; grid-template-columns: 1fr; }
+@media (min-width: 760px) {
+  .home { grid-template-columns: 1fr 1fr; align-items: start; }
+  .home .today { grid-column: 1 / -1; }
+}
+.home-date { font-weight: 700; font-size: 1.1rem; }
+.today-line { font-size: 1.15rem; }
+.today-meta { font-size: 0.9rem; }
+.sims { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.sim-btn { flex-direction: column; gap: 0; align-items: flex-start; min-width: 120px; }
+.sim-label { font-weight: 700; }
+.sim-sub { font-size: 0.78rem; color: var(--muted); }
+.sim-btn.stop { background: var(--danger); border-color: var(--danger); color: var(--surface); font-weight: 700; align-items: center; }
+.sim-progress { margin: 0; color: var(--muted); }
+@media (max-width: 759px) { .sim-btn { flex: 1 1 40%; } }
+.rec-big { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rec-pct { font-size: 1rem; font-weight: 600; }
+.rec-place { font-weight: 600; }
+.alerts-link { text-decoration: none; display: flex; align-items: center; gap: 4px; }
+.alerts-n { font-weight: 800; font-size: 1.3rem; }
+.alerts-link .go { margin-left: auto; font-size: 1.4rem; color: var(--muted); }
+.news-list, .alert-list { margin: 0; padding: 0; list-style: none; }
+.news-list li, .alert-list li { padding: 6px 0; border-top: 1px solid var(--line); }
+.news-list li:first-child, .alert-list li:first-child { border-top: none; }
+.news-date { font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+
+/* ---- Tables ---- */
+.standings { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.standings th, .standings td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.standings th.l { white-space: normal; }
+.standings .l { text-align: left; font-weight: 600; }
+.standings thead th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+.standings tr.me th, .standings tr.me td { background: color-mix(in srgb, var(--team1) 14%, transparent); }
+@media (max-width: 380px) { .standings .wide { display: none; } }
+
+/* ---- Popups ---- */
+body.has-popup { overflow: hidden; }
+.scrim { position: fixed; inset: 0; background: var(--scrim); }
+.popup {
+  position: fixed;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  max-height: 88vh;
+  max-height: 88dvh;
+}
+.popup-head { display: flex; align-items: center; gap: 8px; padding: 8px 8px 0 16px; }
+.popup-title { margin: 0; font-size: 1.1rem; flex: 1; }
+.popup-x { margin-left: auto; border: none; background: transparent; font-size: 1.5rem; min-width: 44px; padding: 0; }
+.popup-body { padding: 4px 16px 16px; overflow-y: auto; }
+.popup-text { margin: 8px 0 16px; }
+.popup-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+/* A dialog: a bottom sheet on phones, centered on desktops. */
+.popup-dialog { left: 0; right: 0; bottom: 0; border-radius: 16px 16px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+@media (min-width: 760px) {
+  .popup-dialog { left: 50%; right: auto; bottom: auto; top: 50%; transform: translate(-50%, -50%); width: min(460px, calc(100vw - 32px)); border-radius: var(--radius); }
+}
+/* The ☰ menu: a panel from the left. */
+.popup-menu { top: 0; bottom: 0; left: 0; width: min(320px, 86vw); max-height: none; border-radius: 0 16px 16px 0; padding-top: env(safe-area-inset-top); }
+.popup-menu .popup-body { display: flex; flex-direction: column; gap: 4px; }
+.menu-item { justify-content: flex-start; flex-direction: column; align-items: flex-start; gap: 0; border-color: transparent; background: transparent; width: 100%; text-align: left; }
+.menu-item:hover:not(:disabled) { background: var(--surface-2); }
+.menu-note { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+.menu-head { margin: 12px 0 2px 14px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.menu-restore { display: contents; }
+.menu-foot { margin: 12px 14px 0; font-size: 0.8rem; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .popup-dialog { animation: rise 160ms ease-out; }
+  .popup-menu { animation: slide 160ms ease-out; }
+  @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+  @keyframes slide { from { transform: translateX(-24px); opacity: 0; } }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 760px) {
+  .popup-dialog { animation: none; }
+}

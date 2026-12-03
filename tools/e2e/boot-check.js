@@ -1,5 +1,5 @@
 // Browser check: opens index.html from file:// at desktop and phone sizes.
-// Checks the title shows, no console errors, no sideways scroll. Usage: node tools/e2e/boot-check.js [outDir]
+// Checks the title shows (the welcome page, a first visit with no save: M3 step 3.1), no console errors, no sideways scroll. Usage: node tools/e2e/boot-check.js [outDir]
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -20,9 +20,9 @@ const SIZES = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'phone', w
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto(pathToFileURL(path.join(ROOT, 'index.html')).href);
-    await page.waitForSelector('.title-screen h1');
+    await page.waitForSelector('.welcome-title');
     const info = await page.evaluate(() => ({
-      title: document.querySelector('.title-screen h1').textContent,
+      title: document.querySelector('.welcome-title').textContent,
       name: window.B3 && window.B3.NAME,
       overflow: document.documentElement.scrollWidth > window.innerWidth
     }));
