@@ -1,6 +1,7 @@
 // The shell (M3 step 3.1 tasks 2-4, Session 45; DESIGN.md section 9): the top bar (☰, your team and record), the five tabs (a
 // bottom bar on phones, in the top bar on desktops), the message line and the ☰ menu (New franchise, Quick Game, the saves:
-// Export, Import, Delete, Restore backup; owner's choice, Session 41: the saves live in ☰).
+// Export, Import, Delete, Restore backup; owner's choice, Session 41: the saves live in ☰; owner's choice, Session 45: ☰ became
+// the Settings gear ⚙).
 //
 //   B3.shell.mount(app)        builds the frame in #app and returns the view (the <main> the pages draw into)
 //   B3.shell.say(text, bad, page)  the message line (role=status); '' clears it. It belongs to `page` (a page name; the
@@ -87,7 +88,7 @@
     B3.popup.confirm('Delete this franchise? It is kept as the backup until another backup replaces it.', { yes: 'Delete', danger: true }).then((ok) => {
       if (!ok) return;
       return B3.franchise.remove().then(() => {
-        say('Deleted. "Restore backup" in ☰ brings it back.', false, 'welcome');
+        say('Deleted. "Restore backup" in Settings (⚙) brings it back.', false, 'welcome');
         B3.router.go('#/welcome');
       });
     }).catch(failSay);
@@ -103,7 +104,7 @@
     const { el, button, h } = B3.dom;
     const F = B3.franchise.get(), busy = B3.franchise.busy();
     B3.popup.open({
-      kind: 'menu', title: 'Menu',
+      kind: 'menu', title: 'Settings',
       build: (body) => {
         const item = (text, act, fn, note, off) => {
           const b = button(text, act, fn, 'menu-item');
@@ -136,8 +137,8 @@
   function mount(app) {
     const { el, button, link } = B3.dom;
     top = el('header', 'topbar');
-    const menuBtn = button('☰', 'menu', menu, 'menu-btn');
-    menuBtn.setAttribute('aria-label', 'Menu');
+    const menuBtn = button('⚙\uFE0E', 'menu', menu, 'menu-btn');
+    menuBtn.setAttribute('aria-label', 'Settings');
     const brand = link('', '#/home', 'brand');
     teamEl = el('span', 'brand-team');
     recEl = el('span', 'brand-rec');

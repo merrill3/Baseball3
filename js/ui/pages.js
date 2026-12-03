@@ -41,7 +41,7 @@
         const what = b.broken ? 'damaged' : (b.team || 'franchise') + (b.record ? ', ' + b.record : '') + ', day ' + B3.franchise.dayOf(b);
         slot.append(el('span', 'note', 'A backup is kept: ' + what + '. Restore it from ☰.'));
       }, () => {});
-      if (B3.store.kind === 'memory') wrap.append(el('p', 'note', 'This browser window can\'t keep saves: they last until the page closes. Use Export in ☰.'));
+      if (B3.store.kind === 'memory') wrap.append(el('p', 'note', 'This browser window can\'t keep saves: they last until the page closes. Use Export in Settings (⚙).'));
       wrap.append(el('p', 'version', 'Baseball3 · version ' + B3.VERSION));
       view.append(wrap);
     }
