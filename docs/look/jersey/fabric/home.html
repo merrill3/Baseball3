@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diamond Dash · the fabric</title>
+<link rel="stylesheet" href="fabric.css">
+</head>
+<body>
+<!-- Jersey B, the fabric (Session 44): a working mockup of Home, a Library page and a popup, from real simmed data.
+     Opens from disk. Address options (all optional):
+     ?team=NYB &seed=1|3|12 &at=95 (games played) | open | end &page=home|leaders &popup=date &pick=DAY
+     &scheme=auto|light|dark &ahead=today|week|month|end (light a sim's reach) &play=week|month|end &freeze=MS (a sim stopped partway)
+     The sim buttons work: they replay the season's real results, game by game, with Stop. -->
+<div class="app" id="app"></div>
+<div id="pop"></div>
+<script src="../data.js"></script>
+<script src="../model.js"></script>
+<script src="content.js"></script>
+<script src="fabric.js"></script>
+<script>
+(function () {
+  'use strict';
+  var Q = {}; location.search.slice(1).split('&').forEach(function (p) { if (p) { var kv = p.split('='); Q[kv[0]] = decodeURIComponent(kv[1] || ''); } });
+  var T = LOOK.TEAMS, me = T[Q.team] ? Q.team : 'NYB', seed = Q.seed || '1', se = LOOK.season(seed), team = T[me];
+  var dq = matchMedia('(prefers-color-scheme: dark)'), rq = matchMedia('(prefers-reduced-motion: reduce)');
+  var scheme = Q.scheme === 'light' || Q.scheme === 'dark' ? Q.scheme : (dq.matches ? 'dark' : 'light');
+  var st = { day: Q.at === 'open' ? 0 : Q.at === 'end' ? se.S.days + 2 : LOOK.dayAtGame(se, me, Q.at ? +Q.at : 95),
+    page: Q.page || 'home', ahead: Q.ahead || null, busy: false, stop: null };
+  var app = document.getElementById('app'), pop = document.getElementById('pop');
+  var $ = function (id) { return document.getElementById(id); };
+  var wide = function () { return matchMedia('(min-width: 900px)').matches; };
+  var px = function (k) { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(k)); };
+  var plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
+  function cur() { return HOME.content(se, me, st.day); }
+  function theme() { FABRIC.apply(FABRIC.theme(me, scheme)); document.documentElement.style.colorScheme = scheme; }
+
+  // ---------- the shell: the top bar and the tabs ----------
+  function bar(c) {
+    var on = st.page === 'home' ? 0 : 4;
+    return '<header class="bar"><button class="menu" aria-label="Menu">☰</button><div class="who">' + team.city + ' ' + team.name + '</div>' +
+      '<nav class="tabs-top">' + ['Home', 'Manage Team', 'Improve Team', 'Finances', 'Library'].map(function (t, i) { return '<a href="#" class="' + (i === on ? 'on' : '') + '">' + t + '</a>'; }).join('') + '</nav>' +
+      '<div class="r num" id="rec">' + recText(c) + '</div></header>';
+  }
+  function recText(c) {
+    if (c.played === 0) return '0-0 · Opening Day';
+    return c.over ? c.rec.join('-') + ' · final' : c.rec.join('-') + ' · ' + c.place + '<span class="wd"> in the ' + c.divName + ' · ' + c.gbShort + '</span>';
+  }
+  function tabs() {
+    var on = st.page === 'home' ? 0 : 4;
+    return '<nav class="tabs">' + ['Home', 'Manage', 'Improve', 'Finances', 'Library'].map(function (t, i) { return '<a href="#" class="' + (i === on ? 'on' : '') + '">' + t + '</a>'; }).join('') + '</nav>';
+  }
+
+  // ---------- Home ----------
+  function todayCard(c) {
+    if (c.over) {
+      var lg = c.games[161];
+      return '<div class="kick">Final · ' + LOOK.fmt(lg.day) + '</div><div class="match">' + c.verdict.line + '</div>' +
+        '<div class="sub">' + c.rec.join('-') + ', ' + c.place + ' in the ' + c.divName + (c.rank > 1 ? ', ' + c.gb : '') + '. The postseason is still to come (M5).</div>' +
+        '<div class="sims over" style="grid-template-columns:1fr 1fr"><button class="go" style="grid-column:auto">Final standings ›</button><button>Season leaders ›</button></div>';
+    }
+    var g = c.next, R = c.reach;
+    var kick = c.isToday ? (c.played === 0 ? 'Opening Day' : 'Today') + ' · Game ' + (c.played + 1) + ' · ' + LOOK.timeOf(g.day)
+      : 'Off today · game ' + (c.played + 1) + ' is ' + LOOK.fmt(g.day, 'short') + ', ' + LOOK.timeOf(g.day);
+    var btn = function (k, label) {
+      var r = R[k];
+      return '<button data-sim="' + k + '"' + (st.ahead === k ? ' class="lit"' : '') + '>' + label + '<small>' + plural(r.games, 'game') +
+        '<span class="wd"><br>' + (r.to ? 'through ' + LOOK.fmt(r.to.day, 'short').slice(5) : '') + '</span></small></button>';
+    };
+    return '<div class="kick">' + kick + '</div><div class="match">' + FABRIC.chip(g.opp) + HOME.matchup(c) + '</div>' +
+      '<div class="sub">' + LOOK.fmt(c.day) + ' · ' + HOME.park(c) + ' · game ' + g.sIdx + ' of ' + g.sLen + '</div>' +
+      '<div class="sims"' + (st.busy ? ' aria-busy="true"' : '') + '>' +
+      (st.busy ? '<button class="go" data-stop="1">Stop<small>' + c.played + ' woven so far</small></button>'
+        : '<button class="go" data-sim="today">' + (c.isToday ? 'Sim today' : 'Sim to the next game') + '</button>') +
+      btn('week', 'A week') + btn('month', 'A month') + '<button data-sim="date">To a date<small>pick a day<span class="wd"><br>from a list</span></small></button>' + btn('end', 'To the end') + '</div>';
+  }
+  function newsCard(c, fresh) {
+    var a = c.alerts, n = a.length, first = a[0];
+    var al = '<a class="alerts" href="#manage"><span class="patch' + (n ? '' : ' zero') + '">' + n + '</span><span>' +
+      (n ? plural(n, 'alert') + ' for your team' : 'No alerts') + '<small>' + (n ? first.who + ' (' + first.pos + ') is on the ' + first.list.replace('IL', '') + '-day injured list' + (n > 1 ? ', and ' + (n - 1) + ' more' : '') : 'All clear') + ' · Manage Team ›</small></span></a>';
+    return al + '<h2 class="caps">Around the league</h2><ul>' + c.news.map(function (x) { return '<li' + (fresh ? ' class="fresh"' : '') + '>' + (x.t ? FABRIC.chip(x.t) : '') + x.s + '</li>'; }).join('') + '</ul>';
+  }
+  function standCard(c) {
+    return '<h2 class="caps">' + c.divName + '</h2><table><tr><th>Team</th><th>W-L</th><th>GB</th><th>Last 10</th></tr>' + c.div.map(function (r) {
+      return '<tr' + (r.id === me ? ' class="me"' : '') + '><td>' + FABRIC.chip(r.id) + T[r.id].name + '</td><td>' + r.W + '-' + r.L + '</td><td>' + HOME.gbNum(r.GB) + '</td><td class="l10">' + FABRIC.swatch(r.id, r.last, scheme) + '</td></tr>';
+    }).join('') + '</table><a class="more" href="#library/standings">Full standings ›</a>';
+  }
+  function home() {
+    var c = cur();
+    app.className = 'app';
+    app.innerHTML = bar(c) + '<main id="main"><div class="loom" id="loom"><svg class="cloth" id="cloth" aria-hidden="true"></svg>' +
+      '<div class="chest" id="chest"><svg id="script" role="img" aria-label="' + team.name + '"></svg></div>' +
+      '<section class="card today" id="today">' + todayCard(c) + '</section>' +
+      '<div class="band" id="band" role="img" aria-label="The season: ' + c.rec[0] + ' wins and ' + c.rec[1] + ' losses in ' + c.played + ' games; ' + c.left + ' to play">' +
+      '<div class="legend">Each pinstripe is one game: <b>up for a win, down for a loss</b>, as long as the run margin (10 or more drawn as 10). Games to come stay plain. Hover a stripe for its score.</div></div>' +
+      '<section class="card news" id="news">' + newsCard(c) + '</section>' +
+      '<section class="card standing" id="stand">' + standCard(c) + '</section></div></main>' + tabs();
+    scriptNow();
+    cloth(c);
+  }
+  function scriptNow() {
+    var chest = $('chest'), w = wide();
+    FABRIC.script($('script'), team.name, { W: chest.clientWidth, H: px('--script-h'), size: px('--script-size'), pad: w ? px('--pad-x') : 14, align: w ? 'left' : 'center', base: px('--script-h') * (w ? 0.6 : 0.66) });
+  }
+  // Lay the cloth over the whole loom: the band sits in its slot; everything else is plain pinstripe.
+  function cloth(c, o) {
+    o = o || {};
+    var loom = $('loom'), band = $('band'); if (!loom) return;
+    var run = px('--run'), cap = px('--cap'), base = px('--base'), mh = px('--months-h'), ext = base + cap * run;
+    band.style.height = (18 + 2 * ext + mh) + 'px';
+    var mid = band.offsetTop + 18 + ext, lit = null, stop = null, to = null;
+    if (c.next) {
+      if (st.stop !== null) to = st.stop; else if (st.ahead && c.reach[st.ahead]) to = c.reach[st.ahead].last;
+      if (to !== null) { stop = HOME.lastIndex(c, to); if (stop >= c.played) lit = [c.played, stop]; else stop = null; }
+    }
+    FABRIC.draw($('cloth'), c.games, { W: loom.clientWidth, H: loom.offsetHeight, pad: px('--pad-x'), mid: mid, run: run, cap: cap, base: base,
+      weft: px('--weft-gap'), months: mid + ext + 17, lit: lit, stop: stop, grow: o.grow, busy: st.busy, label: true, titles: wide(), offday: !c.isToday });
+  }
+  // During a sim only the parts that change are redrawn, so the stripes weave in and tonight's stripe slides.
+  function update(o) {
+    o = o || {};
+    var c = cur();
+    $('rec').innerHTML = recText(c);
+    $('today').innerHTML = todayCard(c);
+    if (!st.busy) { $('news').innerHTML = newsCard(c, o.fresh); $('stand').innerHTML = standCard(c); }
+    $('band').setAttribute('aria-label', 'The season: ' + c.rec[0] + ' wins and ' + c.rec[1] + ' losses in ' + c.played + ' games; ' + c.left + ' to play');
+    if (c.over && !o.keep) { home(); return; }
+    cloth(c, o);
+  }
+
+  // ---------- the sims (the mockup replays the season's real results) ----------
+  var timer = null;
+  function sim(kind) {
+    var c = cur(); if (c.over) return;
+    if (kind === 'date') return datePopup();
+    var to = c.reach[kind] ? c.reach[kind].last : +kind, n = to - st.day + 1;
+    var delay = n <= 1 ? 0 : n <= 7 ? 120 : n <= 31 ? 50 : 20;
+    if (rq.matches) delay = 0;
+    st.busy = n > 1; st.ahead = null; st.stop = null;
+    (function step() {
+      var before = cur().played;
+      st.day++;
+      if (st.day > to || cur().over) st.busy = false;
+      update({ grow: rq.matches ? null : before, fresh: !st.busy && !rq.matches });
+      if (st.busy) timer = setTimeout(step, delay); else timer = null;
+    })();
+  }
+  function stop() { clearTimeout(timer); timer = null; st.busy = false; update({ fresh: !rq.matches }); }
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) { if (e.target.closest('a')) e.preventDefault(); return; }
+    if (b.dataset.stop) return stop();
+    if (b.dataset.sim) sim(b.dataset.sim);
+  });
+  ['mouseover', 'focusin'].forEach(function (ev) {
+    app.addEventListener(ev, function (e) {
+      if (st.page !== 'home' || st.busy || pop.firstChild) return;
+      var b = e.target.closest && e.target.closest('button[data-sim]'), k = b ? b.dataset.sim : null;
+      if (k === 'date') k = null;
+      if (k !== st.ahead) { st.ahead = k; [].forEach.call(document.querySelectorAll('.sims button[data-sim]'), function (x) { x.classList.toggle('lit', x.dataset.sim === k); }); cloth(cur()); }
+    });
+  });
+
+  // ---------- a dense page: the Library's batting leaders, with the season's fabric as the slim header band ----------
+  function leaders() {
+    var c = cur(), end = st.day >= se.S.days, rows = end ? se.S.endBat : se.S.snap.bat, thru = end ? c.lastDay : se.S.snap.day - 1;
+    var cols = [['G', 'G'], ['PA', 'PA'], ['AVG', 'AVG', 3], ['OBP', 'OBP', 3], ['SLG', 'SLG', 3], ['HR', 'HR'], ['RBI', 'RBI'], ['SB', 'SB'], ['wRCp', 'wRC+'], ['WAR', 'WAR', 1]];
+    var f = function (v, d) { return d === 3 ? v.toFixed(3).replace(/^0/, '') : d === 1 ? v.toFixed(1) : v; };
+    app.className = 'app dense';
+    app.innerHTML = bar(c) + '<main><div class="strip" id="strip"><svg class="cloth" aria-hidden="true"></svg><span class="cap">Your season · ' + c.rec.join('-') + '</span></div>' +
+      '<div class="pagehead"><div class="crumb"><a href="#">Library</a> › Stats › Leaders</div><h1>Batting leaders</h1>' +
+      '<div class="pills"><button class="on">Batting</button><button>Pitching</button><span style="width:6px"></span><button class="on">Both</button><button>UL</button><button>DL</button></div></div>' +
+      '<div class="paperpage"><div class="note">Qualified hitters through ' + LOOK.fmt(thru) + ', by WAR. Tap a column to sort; tap a name for the player page.</div>' +
+      '<div class="scroller"><table class="lead"><thead><tr><th class="rk">#</th><th class="nm">Player</th><th class="tm">Team</th><th class="ps">Pos</th>' +
+      cols.map(function (x) { return '<th class="' + (x[0] === 'WAR' ? 'sorted' : '') + '">' + x[1] + (x[0] === 'WAR' ? ' ▾' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.slice(0, 30).map(function (r, i) {
+        return '<tr class="' + (r.team === me ? 'mine' : '') + '"><td class="rk">' + (i + 1) + '</td><td class="nm">' + r.name + '</td><td class="tm">' + FABRIC.chip(r.team) + r.team + '</td><td class="ps">' + r.pos + '</td>' +
+          cols.map(function (x) { return '<td class="' + (x[0] === 'WAR' ? 'sorted' : '') + '">' + f(r[x[0]], x[2]) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div></div></main>' + tabs();
+    strip();
+  }
+  function strip() {
+    var s = $('strip'); if (!s) return;
+    var H = s.clientHeight, w = wide();
+    FABRIC.draw(s.querySelector('svg'), cur().games, { W: s.clientWidth, H: H, pad: px('--pad-x'), mid: H / 2, run: w ? 2.6 : 1.9, cap: 8, base: 2, weft: 3, label: false });
+  }
+
+  // ---------- the popup: Sim to a date ----------
+  function datePopup() {
+    var c = cur(); if (c.over) return;
+    var opts = HOME.picks(c);
+    var far = opts.filter(function (x) { return x.day >= c.day + 7; });
+    var pick = Q.pick && +Q.pick >= c.day ? +Q.pick : (far[0] || opts[opts.length - 1]).day;
+    function draw() {
+      var n = HOME.count(c, pick), off = (pick - c.day + 1) - n.n;
+      var after = pick === 108 ? ' Then the All-Star break (four days off).' : pick === c.lastDay ? ' That is the end of the regular season.' : '';
+      pop.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dh">' +
+        '<div class="sh"><h2 id="dh">Sim to a date</h2><button class="x" aria-label="Close">✕</button></div>' +
+        '<div class="pstrip" id="ps"><svg class="cloth" aria-hidden="true"></svg></div><div class="bd"><div class="opts">' +
+        opts.map(function (x) { return '<button data-d="' + x.day + '" class="' + (x.day === pick ? 'on' : '') + '">' + x.label + '<small>' + LOOK.fmt(x.day, 'short') + ' · ' + plural(HOME.count(c, x.day).n, 'game') + (x.also ? '<br>also ' + x.also.map(function (l) { return l.replace('Up to the next', 'the next').replace(/^The /, 'the ').replace(/^End/, 'the end'); }).join(' and ') : '') + '</small></button>'; }).join('') + '</div>' +
+        '<label>Or pick a day <input type="date" id="dd" min="' + LOOK.iso(c.day) + '" max="' + LOOK.iso(c.lastDay) + '" value="' + LOOK.iso(pick) + '"></label>' +
+        '<div class="sum">Through <b>' + LOOK.fmt(pick) + '</b>: <b>' + plural(n.n, 'game') + '</b> (' + n.home + ' at home, ' + (n.n - n.home) + ' on the road)' +
+        (off > 0 ? ' and ' + plural(off, 'off day') : '') + '.' + after + ' The dashed stripe marks where it stops.</div>' +
+        '<div class="acts"><button class="no">Cancel</button><button class="ok">Sim ' + plural(n.n, 'game') + '</button></div></div></div></div>';
+      var ps = $('ps'), last = HOME.lastIndex(c, pick);
+      FABRIC.draw(ps.querySelector('svg'), c.games, { W: ps.clientWidth, H: 92, pad: 16, mid: 44, run: wide() ? 2.6 : 2.3, cap: 9, base: 2, weft: 3, months: 84,
+        lit: last >= c.played ? [c.played, last] : null, stop: last >= c.played ? last : null, label: false });
+      st.stop = pick; cloth(c); // the stripe it stops at lights on Home's own cloth too, behind the popup
+    }
+    draw();
+    pop.onclick = function (e) {
+      var b = e.target.closest('button');
+      if (e.target.id === 'scrim' || (b && (b.classList.contains('x') || b.classList.contains('no')))) return close();
+      if (b && b.dataset.d) { pick = +b.dataset.d; draw(); }
+      if (b && b.classList.contains('ok')) { close(); sim(String(pick)); }
+    };
+    pop.onchange = function (e) { if (e.target.id === 'dd') { var v = LOOK.dayOfIso(e.target.value); if (v >= c.day && v <= c.lastDay) { pick = v; draw(); } } };
+    function close() { pop.innerHTML = ''; pop.onclick = null; st.stop = null; cloth(cur()); }
+    document.onkeydown = function (e) { if (e.key === 'Escape' && pop.firstChild) close(); };
+  }
+
+  function render() { theme(); if (st.page === 'leaders') leaders(); else home(); }
+  render();
+  if (Q.popup === 'date') datePopup();
+  if (Q.play) { sim(Q.play); if (Q.freeze) setTimeout(function () { clearTimeout(timer); timer = null; }, +Q.freeze); }
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (st.page === 'leaders') strip(); else { scriptNow(); cloth(cur()); } }, 80); });
+  dq.addEventListener && dq.addEventListener('change', function (e) { if (!Q.scheme || Q.scheme === 'auto') { scheme = e.matches ? 'dark' : 'light'; render(); } });
+})();
+</script>
+</body>
+</html>

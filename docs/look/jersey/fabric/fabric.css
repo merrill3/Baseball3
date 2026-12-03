@@ -1,0 +1,220 @@
+/* Session 44, jersey B (the fabric): the style. It reads only custom properties. The colors come from FABRIC.theme
+   (set on :root by FABRIC.apply); the geometry and type tokens below are the style's own. Mockup only. */
+:root {
+  /* color tokens (defaults: the Bodegas by day; FABRIC.apply overwrites them for the team and scheme) */
+  --fabric: #faf9f5; --card: rgba(255,255,255,.9); --card-solid: #fff; --ink: #0c1a12; --soft: #4d5a52; --accent: #1f6f43;
+  --line: rgba(31,111,67,.2); --pin: rgba(31,111,67,.16); --weft: rgba(31,111,67,.055); --mid: rgba(31,111,67,.45);
+  --win: #1f6f43; --loss: #b86c22; --tonight: #b86c22; --tonight-halo: rgba(184,108,34,.2); --tonight-text: #9a5a1c; --lit: rgba(184,108,34,.85);
+  --go: #1f6f43; --go-ink: #fff; --go-shadow: #d9822b; --go-ring: transparent;
+  --script-fill: #fff; --script-line: #1f6f43; --script-shadow: #d9822b; --swash: #1f6f43;
+  --team0: #1f6f43; --team1: #d9822b; --mine-row: rgba(31,111,67,.08); --scrim: rgba(10,30,20,.42);
+  /* the fabric's drawing */
+  --pad-x: 14px;        /* side margin of the 162 stripes */
+  --run: 6.4px;         /* a woven bar's length per run of margin */
+  --cap: 10;            /* runs: longer margins are drawn as 10 */
+  --base: 4px;          /* the length every played game gets (a 1-run game is base + 1 run) */
+  --weft-gap: 4px;      /* the faint horizontal threads across the band */
+  --months-h: 22px;
+  /* type and shape */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --script-size: 68px; --script-h: 92px;
+  --bar-h: 48px; --tabs-h: 58px; --radius: 4px; --gap: 10px;
+}
+@media (min-width: 900px) {
+  :root { --pad-x: 40px; --run: 9px; --base: 5px; --script-size: 118px; --script-h: 168px; --bar-h: 56px; --months-h: 40px; --gap: 16px; }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--font); background: var(--fabric); color: var(--ink); -webkit-text-size-adjust: 100%; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; }
+.num, table { font-variant-numeric: tabular-nums; }
+.caps { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--soft); }
+
+.app { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--fabric); color: var(--ink); }
+
+/* ---------- the top bar: the placket, piped in the two colors ---------- */
+.bar { flex: none; height: var(--bar-h); display: flex; align-items: center; gap: 12px; padding: 0 14px; position: relative; z-index: 3;
+  background: var(--fabric); box-shadow: 0 2px 0 var(--script-line), 0 3.5px 0 var(--go-shadow); }
+.bar .menu { background: none; border: 0; color: var(--ink); font-size: 21px; padding: 4px 2px; }
+.bar .who { font-weight: 700; font-size: 16px; white-space: nowrap; }
+.bar .r { margin-left: auto; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.bar .r .wd { display: none; color: var(--soft); font-weight: 600; }
+.tabs-top { display: none; }
+.tabs { flex: none; height: var(--tabs-h); display: flex; justify-content: space-around; align-items: stretch; background: var(--fabric); position: relative; z-index: 3;
+  box-shadow: 0 -2px 0 var(--script-line), 0 -3.5px 0 var(--go-shadow); padding-bottom: env(safe-area-inset-bottom); }
+.tabs a { display: flex; align-items: center; text-decoration: none; color: var(--soft); font-size: 13px; font-weight: 600; padding: 0 4px; position: relative; }
+.tabs a.on { color: var(--accent); font-weight: 800; }
+.tabs a.on::after { content: ""; position: absolute; left: 4px; right: 4px; top: 8px; height: 3px; background: var(--tonight); border-radius: 2px; }
+
+/* ---------- Home: the cloth behind everything ---------- */
+main { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; }
+.loom { position: relative; min-height: 100%; padding: 0 0 18px; display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "chest" "band" "today" "news" "div"; align-content: start; }
+.cloth { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; overflow: visible; }
+.cloth .pins line { stroke: var(--pin); stroke-width: 1px; }
+.cloth .weft line { stroke: var(--weft); stroke-width: 1px; }
+.cloth .mid { stroke: var(--mid); stroke-width: 1px; }
+.cloth .bars line { stroke-linecap: butt; pointer-events: stroke; }
+.cloth .bars .w { stroke: var(--win); }
+.cloth .bars .l { stroke: var(--loss); }
+.cloth .months text { font-size: 10px; font-weight: 700; letter-spacing: .08em; fill: var(--soft); paint-order: stroke; stroke: var(--fabric); stroke-width: 4px; }
+.cloth .tonight { transition: transform .14s linear; }
+.cloth .tonight .halo { stroke: var(--tonight-halo); stroke-width: 7px; }
+.cloth .tonight .thread { stroke: var(--tonight); stroke-width: 1.8px; }
+.cloth .tonight .shuttle { fill: var(--tonight); stroke: var(--fabric); stroke-width: 1.5px; }
+.cloth .tl, .cloth .endl { font-size: 11px; font-weight: 800; fill: var(--tonight-text); paint-order: stroke; stroke: var(--fabric); stroke-width: 4px; letter-spacing: .02em; }
+.cloth .lit line { stroke: var(--lit); stroke-dasharray: 3 2; }
+.cloth .stop line { stroke: var(--tonight); stroke-width: 1.4px; stroke-dasharray: 5 3; }
+.cloth .stop .sl { font-size: 10.5px; font-weight: 700; fill: var(--tonight-text); paint-order: stroke; stroke: var(--fabric); stroke-width: 4px; }
+.cloth .grow { animation: weave .22s ease-out both; transform-box: fill-box; }
+.cloth .grow.w { transform-origin: 50% 100%; }
+.cloth .grow.l { transform-origin: 50% 0; }
+@keyframes weave { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+.chest { grid-area: chest; position: relative; z-index: 1; height: var(--script-h); }
+.chest svg { display: block; overflow: visible; filter: drop-shadow(2px 2.5px 0 var(--script-shadow)); }
+.script-t { font-family: var(--font); font-style: italic; font-weight: 900; letter-spacing: -.025em; fill: var(--script-fill); stroke: var(--script-line); paint-order: stroke; stroke-linejoin: round; }
+.swash { fill: var(--swash); }
+.band { grid-area: band; position: relative; z-index: 1; pointer-events: none; }
+.legend { display: none; }
+
+/* ---------- the cards: white panels over the cloth (the stripes stay faint behind them) ---------- */
+.card { position: relative; z-index: 1; margin: var(--gap) 12px 0; padding: 11px 14px 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.today { grid-area: today; }
+.kick { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.match { margin: 3px 0 1px; font-size: 22px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+.match .chip { width: 14px; height: 14px; vertical-align: 0; }
+.sub { font-size: 13px; color: var(--soft); line-height: 1.35; }
+.sims { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 11px; }
+.sims button { background: var(--card-solid); border: 1.5px solid var(--accent); color: var(--accent); border-radius: 3px; padding: 6px 2px 5px; font-size: 13.5px; font-weight: 700; line-height: 1.15; min-height: 44px; }
+.sims button small { display: block; font-size: 11px; font-weight: 500; color: var(--soft); margin-top: 1px; }
+.sims button.lit { background: var(--tonight-halo); }
+.sims .go { grid-column: 1 / -1; background: var(--go); color: var(--go-ink); border: 0; font-size: 17px; font-weight: 800; padding: 10px; min-height: 46px;
+  box-shadow: 3px 3px 0 var(--go-shadow), 0 0 0 2px var(--go-ring); letter-spacing: .01em; }
+.sims .go small { color: inherit; opacity: .85; font-weight: 600; }
+.sims[aria-busy="true"] button:not(.go) { opacity: .38; pointer-events: none; }
+.sims .wd { display: none; }
+
+.news { grid-area: news; }
+.alerts { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--accent); font-weight: 700; font-size: 14px; padding-bottom: 10px; margin-bottom: 9px; border-bottom: 1px solid var(--line); }
+.alerts .patch { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--go); color: var(--go-ink); font-weight: 900; font-size: 15px;
+  box-shadow: 0 0 0 2px var(--card-solid), 0 0 0 3.5px var(--go-shadow); }
+.alerts .patch.zero { background: transparent; color: var(--soft); box-shadow: inset 0 0 0 1.5px var(--line); }
+.alerts small { display: block; font-weight: 500; color: var(--soft); font-size: 12px; }
+.news h2, .standing h2 { margin: 0 0 6px; }
+.news ul { list-style: none; margin: 0; padding: 0; font-size: 13.5px; line-height: 1.38; }
+.news li { margin: 0 0 6px; padding-left: 19px; text-indent: -19px; }
+.news li.fresh { animation: fadein .5s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.chip { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 7px; text-indent: 0;
+  background: linear-gradient(90deg, transparent 3px, var(--b) 3px 4.6px, transparent 4.6px 7.4px, var(--b) 7.4px 9px, transparent 9px), var(--a);
+  box-shadow: inset 0 0 0 .5px rgba(0,0,0,.28); }
+
+.standing { grid-area: div; }
+.standing table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.standing th { text-align: right; padding-left: 10px !important; white-space: nowrap; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); font-weight: 700; padding: 0 0 3px; }
+.standing th:first-child { text-align: left; }
+.standing td { padding: 4px 0; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.standing td:first-child { text-align: left; }
+.standing td.l10 { width: 50px; padding-left: 8px; }
+.standing tr.me td { font-weight: 800; }
+.standing tr.me td:first-child { box-shadow: inset 3px 0 0 var(--tonight); padding-left: 7px; }
+.sw { display: block; margin-left: auto; }
+.swm { stroke: var(--soft); stroke-width: .6; opacity: .6; }
+.more { display: inline-block; margin-top: 7px; font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; }
+
+/* ---------- desktop: a real layout, the cloth gets 7 px a game ---------- */
+@media (min-width: 900px) {
+  .bar { padding: 0 24px; gap: 22px; }
+  .bar .who { font-size: 17px; }
+  .bar .r .wd { display: inline; }
+  .tabs { display: none; }
+  .tabs-top { display: flex; gap: 4px; height: 100%; }
+  .tabs-top a { display: flex; align-items: center; padding: 0 12px; text-decoration: none; color: var(--soft); font-weight: 600; font-size: 14.5px; position: relative; }
+  .tabs-top a.on { color: var(--accent); font-weight: 800; }
+  .tabs-top a.on::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 9px; height: 3px; background: var(--tonight); border-radius: 2px; }
+  .loom { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "chest today" "band band" "news div"; padding: 0 var(--pad-x) 20px; column-gap: 22px; }
+  .chest { height: auto; min-height: var(--script-h); align-self: center; margin-left: calc(-1 * var(--pad-x)); }
+  .card { margin: var(--gap) 0 0; padding: 14px 18px 15px; }
+  .today { align-self: start; margin-top: 14px; }
+  .match { font-size: 28px; }
+  .sims { grid-template-columns: 1.25fr repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .sims .go { grid-column: auto; font-size: 17px; }
+  .sims button small { font-size: 11px; }
+  .sims .wd { display: inline; }
+  .legend { display: block; position: absolute; left: 0; bottom: 0; font-size: 12px; color: var(--soft); }
+  .legend b { color: var(--ink); }
+  .news, .standing { margin-top: 6px; }
+  .news ul { font-size: 14px; columns: 1; }
+}
+
+/* ---------- dense pages: plain paper, with the season's fabric as the slim header band ---------- */
+.dense main { background: var(--fabric); }
+.strip { position: relative; height: 46px; border-bottom: 1px solid var(--line); overflow: hidden; }
+.strip svg, .sheet .pstrip svg { position: absolute; left: 0; top: 0; }
+.strip .cap { position: absolute; right: 12px; bottom: 3px; font-size: 10.5px; font-weight: 700; color: var(--soft); background: var(--fabric); padding: 0 4px; border-radius: 2px; }
+.pagehead { padding: 12px 14px 4px; }
+.crumb { font-size: 12.5px; color: var(--soft); }
+.crumb a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.pagehead h1 { margin: 2px 0 8px; font-size: 24px; font-style: italic; font-weight: 900; letter-spacing: -.02em; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pills button { border: 1.5px solid var(--line); background: var(--card-solid); color: var(--ink); border-radius: 99px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+.pills button.on { background: var(--go); color: var(--go-ink); border-color: var(--go); }
+.paperpage { padding: 4px 14px 20px; }
+.paperpage .note { font-size: 12.5px; color: var(--soft); margin: 6px 0 8px; }
+.scroller { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card-solid); }
+table.lead { border-collapse: collapse; font-size: 13.5px; width: 100%; white-space: nowrap; }
+table.lead th, table.lead td { padding: 6px 9px; text-align: right; }
+table.lead th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); border-bottom: 1.5px solid var(--script-line); position: sticky; top: 0; background: var(--card-solid); }
+table.lead td { border-top: 1px solid var(--line); }
+table.lead .rk { color: var(--soft); text-align: right; padding-right: 2px; }
+table.lead .nm { text-align: left; position: sticky; left: 0; background: var(--card-solid); font-weight: 700; z-index: 1; box-shadow: 1px 0 0 var(--line); }
+table.lead .tm, table.lead .ps { text-align: left; }
+table.lead th.sorted { color: var(--accent); box-shadow: inset 0 -3px 0 var(--tonight); }
+table.lead td.sorted { font-weight: 800; }
+table.lead tr.mine td { background: var(--mine-row); }
+table.lead tr.mine .nm { background: linear-gradient(var(--mine-row), var(--mine-row)), var(--card-solid); }
+@media (min-width: 900px) {
+  .strip { height: 60px; }
+  .pagehead, .paperpage { padding-left: 40px; padding-right: 40px; }
+  .pagehead { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "crumb crumb" "h1 pills"; align-items: end; padding-top: 16px; }
+  .pagehead .crumb { grid-area: crumb; }
+  .pagehead h1 { grid-area: h1; font-size: 34px; margin: 0; }
+  .pagehead .pills { grid-area: pills; }
+}
+
+/* ---------- the popup: Sim to a date (a bottom sheet on phones, centered on desktops) ---------- */
+.scrim { position: fixed; inset: 0; z-index: 10; background: var(--scrim); animation: fadein .18s ease-out; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; overflow-y: auto; background: var(--fabric); color: var(--ink);
+  border-radius: 16px 16px 0 0; box-shadow: 0 -2px 0 var(--script-line), 0 -10px 30px rgba(0,0,0,.25); animation: up .22s ease-out; }
+@keyframes up { from { transform: translateY(40px); opacity: .4; } }
+.sheet .sh { display: flex; align-items: center; padding: 14px 16px 4px; }
+.sheet h2 { margin: 0; font-size: 21px; font-style: italic; font-weight: 900; letter-spacing: -.02em; }
+.sheet .x { margin-left: auto; width: 40px; height: 40px; border: 0; background: none; color: var(--ink); font-size: 18px; }
+.sheet .pstrip { position: relative; height: 92px; margin: 0 0 4px; }
+.sheet .pstrip svg { position: absolute; left: 0; top: 0; }
+.sheet .bd { padding: 0 16px 18px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.opts button { text-align: left; background: var(--card-solid); border: 1.5px solid var(--line); color: var(--ink); border-radius: 4px; padding: 7px 10px; font-weight: 700; font-size: 13.5px; min-height: 44px; }
+.opts button small { display: block; font-weight: 500; color: var(--soft); font-size: 12px; }
+.opts button.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), 3px 3px 0 var(--tonight-halo); }
+.sheet label { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 14px; font-weight: 600; }
+.sheet input[type=date] { font: inherit; font-size: 15px; padding: 7px 8px; border: 1.5px solid var(--line); border-radius: 4px; background: var(--card-solid); color: var(--ink); color-scheme: light dark; }
+.sheet .sum { margin-top: 12px; font-size: 14px; line-height: 1.45; }
+.sheet .acts { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+.sheet .acts button { min-height: 46px; padding: 0 18px; border-radius: 3px; font-weight: 800; font-size: 15px; }
+.sheet .no { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
+.sheet .ok { background: var(--go); color: var(--go-ink); border: 0; box-shadow: 3px 3px 0 var(--go-shadow), 0 0 0 2px var(--go-ring); }
+@media (min-width: 900px) {
+  .sheet { left: 50%; top: 50%; bottom: auto; right: auto; width: 600px; transform: translate(-50%, -50%); border-radius: 8px; max-height: 90%;
+    box-shadow: 0 0 0 1px var(--line), 0 -3px 0 var(--script-line), 0 24px 60px rgba(0,0,0,.35); animation: fadein .18s ease-out; }
+  .opts { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* ---------- reduced motion: nothing weaves, slides or fades; the page just updates ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cloth .grow, .news li.fresh, .scrim, .sheet { animation: none !important; }
+  .cloth .tonight { transition: none; }
+}
