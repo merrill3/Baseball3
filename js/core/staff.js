@@ -16,7 +16,7 @@
 //   B3.staff.out(S, id, day)              true if he can't play that day (injured; B3.injury from task 3)
 //   B3.staff.player(L, id)                a player of the league by id
 //   B3.staff.moveCost(p, pos)             the fielding points a hitter gives up at pos (null if he can't play it)
-//   B3.staff.REST, B3.staff.MOVE          the numbers below
+//   B3.staff.REST, B3.staff.MOVE          the numbers below (and MOVES)
 //
 // S.org[team] = { active: [26 ids], reserves: [ids], il: [ids on an injured list], fill: { call-up id: the injured player he
 // came up for }, reg: { C: id, ..., DH: id } (the regulars), bench: [ids], rot: [5 ids,
@@ -68,6 +68,17 @@
 //   its healthy starters (an open spot to the best other starter on hand), so a starter up as a long man stays in the
 //   bullpen. MLB's option clock for every optioned player: he stays down 15 days (a
 //   pitcher) or 10 (a hitter) unless he comes up to replace an injured player.
+// - Emergency signings (Session 44, Claude's default; the fix for seed 4's season stopping on day 169 when one team had 20 of
+//   its 21 pitchers hurt): MLB's 40-man roster leaves out players on the 60-day list, and a team short of healthy players
+//   signs a replacement. Each morning, when a team's healthy pitchers (on hand and in the reserves; day-to-day knocks count
+//   as healthy) are fewer than MOVES.sign.min, or its healthy hitters are, or its healthy catchers fewer than MOVES.catchers,
+//   it signs a reserve-level player (B3.players' reserve tier, age MOVES.sign.age; a starter while it has fewer than five
+//   healthy starters, else a middle reliever; a hitter at the position fewest of its healthy hitters can play) into the
+//   reserves, while the 40-man roster has room; with no room, the weakest healthy reserve of the other kind is released
+//   (designated for assignment) when that kind has more than MOVES.sign.spare healthy. An injured player still without a
+//   fill-in then gets one when his kind is short on hand. When a player back from the 60-day list puts the 40-man roster over
+//   40, the weakest signed player is released. A signed player joins the league (his team's org.reserves, with signed: day);
+//   a released one keeps his season's line and is marked released: day (B3.staff.init leaves him out of a new season).
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
@@ -88,7 +99,8 @@
   // Roster moves: the weekly check, its margin, catchers kept; the shuttle (a worn-down reliever down, a rested one up: worn
   // when he can't pitch for `worn` days from today), at most `shuttles` a team a day; MLB's option clock (an optioned
   // player stays down 15 days if a pitcher, 10 a hitter, unless he comes up for an injured player).
-  const MOVES = { every: 7, margin: 4, catchers: 2, worn: 1, shuttles: 1, clock: { pit: 15, hit: 10 }, keepTop: 3 };
+  const MOVES = { every: 7, margin: 4, catchers: 2, worn: 1, shuttles: 1, clock: { pit: 15, hit: 10 }, keepTop: 3,
+    sign: { min: 13, age: [27, 33], spare: 15 } }; // emergency signings (Session 44; see the header)
   const INF = ['SS', '2B', '3B', '1B'];
   const OF = ['LF', 'CF', 'RF'];
   const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
@@ -159,12 +171,12 @@
   // ---- The season's staff data ----
   function init(L, S) {
     S.org = {}; S.use = {}; S.start = {}; S.debt = {};
-    S.moves = [];  // the transactions: { day, team, kind: 'IL' | 'activate' | 'recall' | 'option', id, list?, for? }
+    S.moves = [];  // the transactions: { day, team, kind: 'IL' | 'activate' | 'recall' | 'option' | 'sign' | 'release', id, list?, for? }
     S.inj = S.inj || {}; S.injLog = S.injLog || []; // the injuries now (by player) and every injury this season (B3.injury)
     for (const t of L.teams) {
       const o = t.org, reg = {};
       for (const p of o.regulars) reg[p.pos] = p.id;
-      const ids = (a) => a.map((p) => p.id);
+      const ids = (a) => a.filter((p) => !p.released).map((p) => p.id);
       S.org[t.id] = {
         active: ids(o.regulars).concat(ids(o.bench), ids(o.starters), ids(o.relievers)),
         reserves: ids(o.reserves),
@@ -356,6 +368,97 @@
     return by(pool.filter((id) => canFill(L, id, a))) || by(pool) || null;
   }
 
+  // ---- Emergency signings (Session 44; see the header) ----
+  function hurt(S, id) { return !!S.inj[id] && S.inj[id].list !== 'DTD'; }
+  // The 40-man roster: the organization less those on the 60-day list (MLB's rule).
+  function forty(S, o) { return o.active.length + o.reserves.length - o.il.filter((id) => S.inj[id] && S.inj[id].list === 'IL60').length; }
+  function healthyOf(L, S, o, pit) { return o.active.concat(o.reserves).filter((id) => o.il.indexOf(id) < 0 && !hurt(S, id) && isP(L, id) === pit); }
+  function drop(L, S, tid, o, id, day, why) {
+    for (const k of ['active', 'reserves', 'bench', 'rot', 'pen']) { const i = o[k].indexOf(id); if (i >= 0) o[k].splice(i, 1); }
+    for (const pos in o.reg) if (o.reg[pos] === id) delete o.reg[pos];
+    delete o.fill[id]; delete o.down[id]; delete o.home[id];
+    if (o.next >= o.rot.length) o.next = 0;
+    player(L, id).released = day;
+    log(S, day, tid, 'release', id, why);
+  }
+  function release(L, S, tid, o, day) {
+    let n = 0;
+    while (forty(S, o) > 40) {
+      const cand = o.reserves.concat(o.active).filter((id) => player(L, id).signed !== undefined && o.il.indexOf(id) < 0 && !o.fill[id]);
+      const pool = cand.length ? cand : o.reserves.concat(o.active).filter((id) => player(L, id).signed !== undefined && o.il.indexOf(id) < 0);
+      const x = pool.sort((a, b) => (o.reserves.indexOf(b) >= 0) - (o.reserves.indexOf(a) >= 0) || value(L, a) - value(L, b) || (a < b ? -1 : 1))[0];
+      if (!x) break;
+      drop(L, S, tid, o, x, day, { roster: true });
+      n++;
+    }
+    return n;
+  }
+  function signOne(L, S, t, day, pit, what) {
+    const m = memo(L);
+    if (m.seq === undefined) {
+      m.seq = 0; m.used = {};
+      for (const id in m.by) {
+        m.seq = Math.max(m.seq, +id.slice(1) || 0);
+        m.used[B3.names.key(m.by[id].first, m.by[id].last)] = 1;
+      }
+    }
+    const rng = B3.rng.create('sign:' + S.seed + ':' + t.id + ':' + day + ':' + m.seq), ctx = { seq: m.seq, used: m.used };
+    const age = MOVES.sign.age[0] + rng.int(MOVES.sign.age[1] - MOVES.sign.age[0] + 1);
+    const p = pit ? B3.players.pitcher(rng, ctx, { role: what, tier: 'reserve', age: age })
+      : B3.players.hitter(rng, ctx, { pos: what, tier: 'reserve', age: age });
+    m.seq = ctx.seq;
+    p.signed = day;
+    t.org.reserves.push(p);
+    m.by[p.id] = p;
+    if (L._index) L._index[p.id] = p; // B3.stats' index of the league's players
+    return p;
+  }
+  function signings(L, S, t, o, day) {
+    let n = 0;
+    for (const pit of [true, false]) {
+      for (;;) {
+        const have = healthyOf(L, S, o, pit);
+        let what = null;
+        if (pit) { if (have.length < MOVES.sign.min) what = have.filter((id) => isSP(L, id)).length < 5 ? 'SP' : 'MR'; }
+        else if (catchers(L, have) < MOVES.catchers) what = 'C';
+        else if (have.length < MOVES.sign.min) {
+          const can = (pos) => have.filter((id) => moveCost(player(L, id), pos) !== null).length;
+          what = FILL.slice(0, -1).reduce((a, pos) => (can(pos) < can(a) ? pos : a), FILL[0]);
+        }
+        if (!what) break;
+        if (forty(S, o) >= 40) {
+          // No room: the weakest healthy reserve of the other kind goes (designated for assignment) if that kind can spare him.
+          const other = healthyOf(L, S, o, !pit);
+          const cut = other.length > MOVES.sign.spare && o.reserves.filter((id) => other.indexOf(id) >= 0 && !(player(L, id).pos === 'C' && catchers(L, other) <= MOVES.catchers + 1))
+            .sort((a, b) => value(L, a) - value(L, b) || (a < b ? -1 : 1))[0];
+          if (!cut) break;
+          drop(L, S, t.id, o, cut, day, { room: true });
+        }
+        const p = signOne(L, S, t, day, pit, what);
+        o.reserves.push(p.id);
+        log(S, day, t.id, 'sign', p.id);
+        n++;
+      }
+    }
+    return n;
+  }
+  // An injured player without a fill-in gets one when his kind has fewer than 13 on hand (after signings, or a reserve back).
+  function topUp(L, S, tid, o, day) {
+    let n = 0;
+    for (const id of o.il) {
+      const pit = isP(L, id);
+      if (Object.keys(o.fill).some((f) => o.fill[f] === id)) continue;
+      if (o.active.filter((x) => o.il.indexOf(x) < 0 && isP(L, x) === pit).length >= 13) continue;
+      const up = bestFor(L, S, o, id);
+      if (!up) continue;
+      o.reserves.splice(o.reserves.indexOf(up), 1); o.active.push(up);
+      o.fill[up] = id;
+      log(S, day, tid, 'recall', up, { for: id });
+      n++;
+    }
+    return n;
+  }
+
   function startDay(L, S, day) {
     for (const t of L.teams) {
       const o = S.org[t.id];
@@ -378,6 +481,8 @@
         } // else the roster was short (or nobody fits): he simply rejoins
         changed = true;
       }
+      // Back from the 60-day list past the 40-man roster's 40: the weakest signed players are released.
+      if (release(L, S, t.id, o, day)) changed = true;
       // The newly hurt go on the injured list and a reserve comes up for each.
       for (const id of o.active.slice()) {
         const x = S.inj[id];
@@ -393,6 +498,9 @@
         }
         changed = true;
       }
+      // Emergency signings, then a fill-in for each injured player still without one while his kind is short on hand.
+      if (signings(L, S, t, o, day)) changed = true;
+      if (topUp(L, S, t.id, o, day)) changed = true;
       // The bullpen shuttle (the owner's choice, Session 39): a worn-down middle reliever or long man (he can't pitch for the
       // next MOVES.worn days) goes down and the best rested reserve reliever off the option clock comes up; the closer and the
       // setup men (the bullpen's best MOVES.keepTop) stay.

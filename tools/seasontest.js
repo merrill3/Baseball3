@@ -43,7 +43,9 @@ function main() {
       const og = S0.org[t.id], here = og.active.filter((id) => og.il.indexOf(id) < 0);
       const np = here.filter((id) => !!B3.staff.player(L0, id).pitches).length;
       if (np > 13 || here.length - np > 13) bad(t.id + ' day ' + day + ': ' + (here.length - np) + ' hitters, ' + np + ' pitchers on hand');
-      if (new Set(og.active.concat(og.reserves)).size !== 40 || og.active.length + og.reserves.length !== 40) bad(t.id + ' day ' + day + ': the organization is not 40');
+      // The 40-man roster (Session 44: those on the 60-day list don't count, and emergency signings fill their places).
+      const n = og.active.length + og.reserves.length, n60 = og.il.filter((id) => S0.inj[id] && S0.inj[id].list === 'IL60').length;
+      if (new Set(og.active.concat(og.reserves)).size !== n || n < 40 || n - n60 > 40) bad(t.id + ' day ' + day + ': the 40-man roster is not 40');
     }
     return r;
   };
