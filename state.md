@@ -1444,7 +1444,7 @@ Branch `ccr-41e50405-9j89zb`; merged into `main` with the owner's OK at d69d593 
 
 **Decisions Claude made in this part (Claude's defaults):** parallel agents for the two ideas (they split cleanly); the brief's deliverables the same as the skyline's and the seam's; the calendar month as the rule for "a month" in step 3.1 (noted above, not yet in the plan's text).
 
-**Merged into `main`** with the owner's OK (53a661a). **Waiting on the owner:** whether jersey A or B (or both) joins Home's choices; whether M3 may run to about 5 sessions.
+**Merged into `main`** with the owner's OK (53a661a). **The owner's answers:** both jerseys join Home's choices (four styles); M3 may run to about 5 sessions. Claude's default: step 3.1 gains tasks 10–11 (jersey B, then jersey A) as a fourth session, so M3 is about 6 (flagged).
 
-**Prompt for the next session:** "Start Session 45 of Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (merge Session 44's branch `ccr-41e50405-9j89zb` first if I haven't). Read CLAUDE.md, `state.md` sections 79–81, docs/plan.md's "Stopped at:" line and "Step 3.1" under M3. Home's choices: the skyline, the seam [and jersey A / jersey B / neither]. Build step 3.1 tasks 1–4. No interviews. Commit and push as you go. Baseball1 is reference only; never change it."
+**Prompt for the next session:** "Start Session 45 of Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (merge Session 44's branch `ccr-41e50405-9j89zb` first if I haven't). Read CLAUDE.md, `state.md` sections 79–81, docs/plan.md's "Stopped at:" line and "Step 3.1" under M3. Build step 3.1 tasks 1–4. No interviews. Commit and push as you go. Baseball1 is reference only; never change it."
 
