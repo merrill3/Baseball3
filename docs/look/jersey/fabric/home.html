@@ -67,10 +67,10 @@
       return '<button data-sim="' + k + '"' + (st.ahead === k ? ' class="lit"' : '') + '>' + label + '<small>' + plural(r.games, 'game') +
         '<span class="wd"><br>' + (r.to ? 'through ' + LOOK.fmt(r.to.day, 'short').slice(5) : '') + '</span></small></button>';
     };
-    return '<div class="kick">' + kick + '</div><div class="match">' + FABRIC.chip(g.opp) + HOME.matchup(c) + '</div>' +
-      '<div class="sub">' + LOOK.fmt(c.day) + ' · ' + HOME.park(c) + ' · game ' + g.sIdx + ' of ' + g.sLen + '</div>' +
-      '<div class="sims"' + (st.busy ? ' aria-busy="true"' : '') + '>' +
-      (st.busy ? '<button class="go" data-stop="1">Stop<small>' + c.played + ' woven so far</small></button>'
+    return '<div id="thead"><div class="kick">' + kick + '</div><div class="match">' + FABRIC.chip(g.opp) + HOME.matchup(c) + '</div>' +
+      '<div class="sub">' + LOOK.fmt(c.day) + ' · ' + HOME.park(c) + ' · game ' + g.sIdx + ' of ' + g.sLen + '</div></div>' +
+      '<div class="sims" id="sims"' + (st.busy ? ' aria-busy="true"' : '') + '>' +
+      (st.busy ? '<button class="go" data-stop="1">Stop<small id="woven">' + c.played + ' woven so far</small></button>'
         : '<button class="go" data-sim="today">' + (c.isToday ? 'Sim today' : 'Sim to the next game') + '</button>') +
       btn('week', 'A week') + btn('month', 'A month') + '<button data-sim="date">To a date<small>pick a day<span class="wd"><br>from a list</span></small></button>' + btn('end', 'To the end') + '</div>';
   }
@@ -121,7 +121,12 @@
     o = o || {};
     var c = cur();
     $('rec').innerHTML = recText(c);
-    $('today').innerHTML = todayCard(c);
+    // While a sim runs, the sims row (with Stop) stays the same element, so a tap on Stop never lands on a replaced button.
+    if (st.busy && st.shown === 'busy' && !c.over) {
+      var tmp = document.createElement('div'); tmp.innerHTML = todayCard(c);
+      $('thead').innerHTML = tmp.querySelector('#thead').innerHTML; $('woven').textContent = c.played + ' woven so far';
+    } else $('today').innerHTML = todayCard(c);
+    st.shown = st.busy ? 'busy' : 'idle';
     if (!st.busy) { $('news').innerHTML = newsCard(c, o.fresh); $('stand').innerHTML = standCard(c); }
     $('band').setAttribute('aria-label', 'The season: ' + c.rec[0] + ' wins and ' + c.rec[1] + ' losses in ' + c.played + ' games; ' + c.left + ' to play');
     if (c.over && !o.keep) { home(); return; }
@@ -154,7 +159,7 @@
   });
   ['mouseover', 'focusin'].forEach(function (ev) {
     app.addEventListener(ev, function (e) {
-      if (st.page !== 'home' || st.busy || pop.firstChild) return;
+      if (st.page !== 'home' || st.busy || pop.firstChild || Q.ahead) return;
       var b = e.target.closest && e.target.closest('button[data-sim]'), k = b ? b.dataset.sim : null;
       if (k === 'date') k = null;
       if (k !== st.ahead) { st.ahead = k; [].forEach.call(document.querySelectorAll('.sims button[data-sim]'), function (x) { x.classList.toggle('lit', x.dataset.sim === k); }); cloth(cur()); }

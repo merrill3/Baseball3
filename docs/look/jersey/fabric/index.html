@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jersey B · the fabric · Home proposal</title>
+<style>
+  :root { --bg: #d8d6d0; --ink: #1a1917; --soft: #47443e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1840px; margin: 0 auto; padding: 28px 28px 50px; }
+  h1 { margin: 0; font-size: 30px; letter-spacing: -.01em; }
+  h1 i { font-weight: 900; }
+  .lede { max-width: 86rem; font-size: 15.5px; line-height: 1.5; color: var(--soft); margin: 8px 0 0; }
+  .lede s { color: #77736a; }
+  h2 { margin: 40px 0 2px; font-size: 21px; }
+  h2 small { font-weight: 500; color: var(--soft); font-size: 15px; margin-left: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; margin-top: 14px; }
+  figure { margin: 0; }
+  figcaption { font-size: 13.5px; line-height: 1.4; color: var(--soft); margin-top: 9px; max-width: 390px; }
+  figcaption b { color: var(--ink); }
+  .phone { width: 390px; height: 844px; border: 0; display: block; border-radius: 26px; box-shadow: 0 0 0 7px #121212, 0 14px 30px rgba(0,0,0,.25); background: #fff; }
+  .desk { overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px #8a877f, 0 14px 30px rgba(0,0,0,.22); background: #fff; position: relative; }
+  .desk iframe { width: 1280px; height: 800px; border: 0; transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+  .s75 { width: 960px; height: 600px; } .s75 iframe { transform: scale(.75); }
+  .s68 { width: 870px; height: 544px; } .s68 iframe { transform: scale(.68); }
+  .s55 { width: 704px; height: 440px; } .s55 iframe { transform: scale(.55); }
+  .s75 + figcaption { max-width: 960px; } .s68 + figcaption { max-width: 870px; } .s55 + figcaption { max-width: 704px; }
+  .side { max-width: 380px; font-size: 14px; line-height: 1.5; color: var(--soft); }
+  .side h3 { font-size: 15px; color: var(--ink); margin: 0 0 6px; }
+  .side p { margin: 0 0 10px; }
+  .side b { color: var(--ink); }
+  .thumbs { display: grid; grid-template-columns: repeat(10, 98px); gap: 10px 10px; }
+  .thumb { width: 98px; height: 211px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 3px #121212; position: relative; }
+  .thumb iframe { width: 390px; height: 844px; border: 0; transform: scale(.25); transform-origin: 0 0; position: absolute; }
+  .thumbs span { display: block; font-size: 10.5px; text-align: center; color: var(--soft); margin-top: 6px; line-height: 1.2; }
+  table.con { border-collapse: collapse; font-size: 13px; background: #f4f3ef; border-radius: 6px; overflow: hidden; }
+  table.con th, table.con td { padding: 5px 10px; text-align: left; border-bottom: 1px solid #dddad2; }
+  table.con th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); background: #e9e7e1; }
+  table.con td.n { font-variant-numeric: tabular-nums; text-align: right; }
+  .ok { color: #1d6b3a; font-weight: 700; } .bad { color: #b3261e; font-weight: 700; }
+  .tok { display: grid; grid-template-columns: 240px 64px 64px 1fr; gap: 3px 10px; font-size: 12.5px; align-items: center; }
+  .tok code { font-size: 12px; }
+  .tok i { display: block; height: 18px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+  .tok .h { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); font-weight: 700; }
+  pre { background: #f4f3ef; padding: 12px 14px; border-radius: 6px; font-size: 12.5px; line-height: 1.45; margin: 0; white-space: pre-wrap; max-width: 720px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Jersey B · <i>the fabric is the season</i>: a Home proposal</h1>
+  <p class="lede">Home is the pinstriped home white, and <b>each pinstripe is one game</b>: 162 across the page. A played game's stripe is
+  woven bold where it crosses the band, up in the team's first color for a win and down in the second for a loss, as long as the run
+  margin; games to come stay plain pinstripe; tonight's stripe runs bright from the top of the page to the bottom, behind the cards. The
+  chest script sits above the band. Everything here is drawn live by <code>home.html</code> from real simmed seasons (the game's own code,
+  seeds 1 and 12), opens from disk, and its sims work (with Stop). Set aside on the way: <s>pinstripes as a plain background with the
+  seismograph drawn on top</s> (the stripes would mean nothing), <s>one stripe a day</s> (off days would leave gaps and the count would
+  not be 162), <s>a road-gray Home on road days</s> (a costume change, set aside in 42c). Session 44; every decision is Claude's default
+  (<code>notes.md</code>).</p>
+
+  <h2>1 · Home <small>390×844 and 1280×800, the same content</small></h2>
+  <div class="row">
+    <figure><iframe class="phone" src="home.html"></iframe>
+      <figcaption><b>Phone</b> (the Bodegas, 51-44, before game 96). The script, the band (2.2 px a game), then Today with Sim today
+      and the four longer sims (each with its game count), the alert patch, the league's news and the division (scroll).</figcaption></figure>
+    <figure><div class="desk s75"><iframe src="home.html"></iframe></div>
+      <figcaption><b>Desktop.</b> Not a stretched phone: the script and Today share the chest, the band spans the page at 7.4 px a game
+      (wide enough for each game's score on hover), the news and the division sit side by side, and each sim says how far it reaches.
+      The tabs move into the top bar.</figcaption></figure>
+    <div class="side"><h3>How to read the cloth</h3>
+      <p><b>Each pinstripe is a game</b>, in schedule order, left to right: Opening Day at the left edge, game 162 at the right.</p>
+      <p><b>Woven up</b> (the first color): a win. <b>Woven down</b> (the second): a loss. The longer the bar, the bigger the margin
+      (10 runs or more look the same).</p>
+      <p><b>Plain stripes</b> are games to come. <b>Tonight's stripe</b> is the one bright thread that runs the whole height of the
+      page; on an off day it marks the next game.</p>
+      <p>The cards sit on top as white panels, so the stripes behind the text stay faint (every text color is checked against a card
+      with tonight's stripe under it).</p></div>
+  </div>
+
+  <h2>2 · Every team <small>the two colors set the cloth; inks move only as far as contrast needs</small></h2>
+  <div class="row">
+    <figure><iframe class="phone" src="home.html?team=DET"></iframe>
+      <figcaption><b>Detroit</b> (steel and red, the same brightness). Up and down already say win and loss, so the two close colors still
+      read, even in grayscale.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?team=SLC"></iframe>
+      <figcaption><b>Salt Lake</b> (a white color). White can't be woven on white, so the colors swap: wins in the blue, losses in a
+      silver (the white darkened to 3:1). The script keeps its white with a blue outline.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?team=IND"></iframe>
+      <figcaption><b>Indianapolis</b> (a near-black color). Asphalt wins and lettering, pace-car orange losses and tonight's
+      stripe.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?team=LV"></iframe>
+      <figcaption><b>Las Vegas</b> (neon). The pink is the lettering, the wins and tonight's thread; the pinstripes are kept as faint as
+      every other team's (mixed to 1.22:1, not a fixed opacity).</figcaption></figure>
+  </div>
+  <div class="row">
+    <div><div class="thumbs" id="thumbs"></div></div>
+    <div><table class="con" id="con"></table>
+      <p class="side" style="max-width:640px;margin-top:8px">Computed live from <code>FABRIC.theme</code> for all 30 teams by day and by night:
+      the worst team for each rule. Text on a card is checked with tonight's stripe under the card (the worst spot). <span id="swaps"></span></p></div>
+  </div>
+
+  <h2>3 · The season's moments</h2>
+  <div class="row">
+    <figure><iframe class="phone" src="home.html?at=open"></iframe>
+      <figcaption><b>Opening Day.</b> All plain pinstripe: 162 games to weave, tonight's thread at the left edge.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?seed=12&at=120"></iframe>
+      <figcaption><b>A losing season, mid-year</b> (seed 12, 45-75 after 120): the band hangs low, the second color heavy.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?at=end"></iframe>
+      <figcaption><b>The season over</b> (87-75): the cloth is finished ("All 162 woven"), tonight's thread is gone, Today becomes
+      the verdict, and the sims give way to the final standings and the leaders. The postseason is M5.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?seed=12&at=end"></iframe>
+      <figcaption><b>A losing season, over</b> (66-96): missed the postseason by 19, said plainly.</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure><div class="desk s68"><iframe src="home.html?at=open"></iframe></div>
+      <figcaption><b>Opening Day on a desktop:</b> the bare cloth.</figcaption></figure>
+    <figure><div class="desk s68"><iframe src="home.html?at=end"></iframe></div>
+      <figcaption><b>The same cloth, finished:</b> a whole season in one piece of fabric. Hover any stripe for that game's score.</figcaption></figure>
+  </div>
+
+  <h2>4 · How it carries <small>a dense page and a popup</small></h2>
+  <div class="row">
+    <figure><iframe class="phone" src="home.html?page=leaders"></iframe>
+      <figcaption><b>Library: batting leaders.</b> Dense pages are plain paper; the slim header band is a strip of the season's fabric
+      (no labels), with tonight's thread. The table scrolls inside its box with the name pinned.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?popup=date"></iframe>
+      <figcaption><b>Sim to a date</b>, a bottom sheet. Picking a date bastes the games it covers across the band and lights the stripe
+      it stops at, in the sheet and on Home's own cloth behind it ("→ stops after 111").</figcaption></figure>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <figure><div class="desk s55"><iframe src="home.html?page=leaders"></iframe></div>
+        <figcaption><b>Leaders on a desktop.</b></figcaption></figure>
+      <figure><div class="desk s55"><iframe src="home.html?popup=date"></iframe></div>
+        <figcaption><b>The popup on a desktop</b>, centered; Escape, ✕, Cancel or a click outside closes it.</figcaption></figure>
+    </div>
+  </div>
+
+  <h2>5 · Light or dark, and motion <small>home whites by day, the dark alternate by night: following the device</small></h2>
+  <div class="row">
+    <figure><iframe class="phone" src="home.html?scheme=dark"></iframe>
+      <figcaption><b>The dark alternate</b> (the device is in dark mode): a near-black cloth tinted by the first color, light-thread
+      pinstripes, the inks lifted to 3:1.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?team=LV&scheme=dark"></iframe>
+      <figcaption><b>Las Vegas at night.</b> The neon finally has a dark cloth to glow on; the near-black losses are lifted to a
+      lavender gray.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?page=leaders&scheme=dark"></iframe>
+      <figcaption><b>Dark paper</b> for the dense pages and popups.</figcaption></figure>
+    <figure><iframe class="phone" src="home.html?play=month&freeze=900"></iframe>
+      <figcaption><b>During a sim</b> (A month, caught partway). Each game's stripe weaves in from the band (0.22 s), tonight's thread
+      slides one game right carrying a small shuttle, the record counts in the top bar, and Sim today becomes Stop. With reduced motion,
+      nothing weaves or slides: the page just updates.</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure><div class="desk s68"><iframe src="home.html?team=IND&scheme=dark"></iframe></div>
+      <figcaption><b>Indianapolis's dark alternate</b> on a desktop: the asphalt can't be woven on a near-black cloth, so the colors
+      swap (orange wins, gray losses).</figcaption></figure>
+    <figure><div class="desk s68"><iframe src="home.html?ahead=week"></iframe></div>
+      <figcaption><b>Before a sim.</b> Hovering or focusing a sim bastes its reach across the band and dashes the stripe it stops at
+      (here A week: 3 games, then the All-Star break).</figcaption></figure>
+  </div>
+
+  <h2>6 · The style as tokens <small>what a theme swaps, and the one drawing function</small></h2>
+  <div class="row">
+    <div class="tok" id="tok"></div>
+    <div><pre>FABRIC.theme(team, 'light' | 'dark')   → { vars, checks }   // tokens from the two colors
+FABRIC.apply(theme)                      // sets the vars on :root
+FABRIC.draw(svg, games, {
+  W, H, pad,          // size, side margin (--pad-x)
+  mid, run, cap, base,// the band: y, px a run (--run), runs (--cap), px any game (--base)
+  weft, months,       // the weft spacing, the months' y (0 = none)
+  lit, stop,          // a sim's reach [first, last] and the game it stops after
+  grow, busy,         // weave in from this game; show the shuttle
+  label, titles, offday })
+// games: the 162-game list from Home's content,
+//   { n, day, home, opp, rs, ra } with rs = ra = null to come.
+// The same call draws Home's cloth, the header strip and the popup's strip.
+// Colors come only from classes (.w .l .pins .weft .mid .tonight .lit .stop),
+// so a recolor or a dark switch needs no redraw.
+
+FABRIC.script(svg, name, { W, H, size, pad, align, base })
+  // the chest script, fitted to the width, with its swash</pre></div>
+  </div>
+</div>
+<script src="../data.js"></script>
+<script src="../model.js"></script>
+<script src="fabric.js"></script>
+<script>
+  // Every team's Home, small.
+  var box = document.getElementById('thumbs');
+  LOOK.D.teams.forEach(function (t) {
+    var d = document.createElement('div');
+    d.innerHTML = '<div class="thumb"><iframe loading="eager" src="home.html?team=' + t.id + '" tabindex="-1"></iframe></div><span>' + t.city + '<br>' + t.name + '</span>';
+    box.appendChild(d);
+  });
+  // The contrast rules: the worst team for each, by day and by night.
+  var rules = FABRIC.theme('NYB', 'light').checks.map(function (c) { return c.k; }), worst = {};
+  ['light', 'dark'].forEach(function (sc) { LOOK.D.teams.forEach(function (t) { FABRIC.theme(t.id, sc).checks.forEach(function (c) {
+    var k = sc + c.k; if (!worst[k] || c.ratio < worst[k].ratio) worst[k] = { ratio: c.ratio, t: t.id, need: c.need };
+  }); }); });
+  var cell = function (w) { return '<td class="n ' + (w.ratio >= w.need ? 'ok' : 'bad') + '">' + w.ratio.toFixed(2) + '</td><td>' + LOOK.TEAMS[w.t].city + '</td>'; };
+  document.getElementById('con').innerHTML = '<tr><th>Rule</th><th>Needs</th><th colspan="2">By day: worst</th><th colspan="2">By night: worst</th></tr>' +
+    rules.map(function (k) { var a = worst['light' + k], b = worst['dark' + k]; return '<tr><td>' + k + '</td><td class="n">' + a.need + ':1</td>' + cell(a) + cell(b) + '</tr>'; }).join('');
+  var sw = function (sc) { return LOOK.D.teams.filter(function (t) { return FABRIC.theme(t.id, sc).swap; }).map(function (t) { return t.city; }).join(', ') || 'none'; };
+  document.getElementById('swaps').textContent = 'Colors swap (wins in the second color) by day: ' + sw('light') + '; by night: ' + sw('dark') + '.';
+  // The tokens, by day and by night, for the Bodegas.
+  var L = FABRIC.theme('NYB', 'light').vars, N = FABRIC.theme('NYB', 'dark').vars;
+  var what = { '--fabric': 'the cloth', '--card': 'a card (90% over the cloth)', '--card-solid': 'buttons, tables', '--ink': 'body text', '--soft': 'small text', '--accent': 'links, current tab, outlined sims',
+    '--line': 'card edges, rules', '--pin': 'a game to come (pinstripe)', '--weft': 'the band\'s cross threads', '--mid': 'the band\'s center line', '--win': 'a win\'s stripe', '--loss': 'a loss\'s stripe',
+    '--tonight': 'tonight\'s thread', '--tonight-halo': 'its glow, lit buttons', '--tonight-text': 'its label', '--lit': 'a sim\'s reach (basting)', '--go': 'Sim today', '--go-ink': 'its label',
+    '--go-shadow': 'its drop shadow, the piping', '--go-ring': 'a ring when it fades into the cloth', '--script-fill': 'the chest script', '--script-line': 'its outline, the piping', '--script-shadow': 'its drop shadow',
+    '--swash': 'the swash', '--team0': 'raw first color', '--team1': 'raw second color', '--mine-row': 'your rows in tables', '--scrim': 'behind a popup' };
+  document.getElementById('tok').innerHTML = '<span class="h">Token</span><span class="h">Day</span><span class="h">Night</span><span class="h">Used for</span>' +
+    Object.keys(L).map(function (k) { return '<code>' + k + '</code><i style="background:' + L[k] + '"></i><i style="background:' + N[k] + '"></i><span>' + (what[k] || '') + '</span>'; }).join('') +
+    '<code>--pad-x --run --cap --base</code><span>14 / 6.4</span><span>40 / 9</span><span>the drawing: phone / desktop (px; cap 10 runs)</span>' +
+    '<code>--script-size --script-h</code><span>68 / 92</span><span>118 / 168</span><span>the chest script, phone / desktop</span>' +
+    '<code>--font --radius --gap</code><span colspan="2">system-ui · 4 px</span><span></span><span>type and shape</span>';
+</script>
+</body>
+</html>

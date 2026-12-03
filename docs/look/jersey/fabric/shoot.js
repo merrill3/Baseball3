@@ -92,12 +92,27 @@ async function frame(b, spec, out, opts) {
   if (errs.length) { bad++; console.log('FAIL errors during the interaction checks: ' + errs.join(' | ')); } else console.log('ok   no console errors during the interaction checks');
   await rp.close(); await p.close();
 
-  // The board, at 2x.
-  const bp = await b.newPage({ viewport: { width: 1840, height: 1000 }, deviceScaleFactor: 2 });
+  // The board, at 2x. A single giant capture drops tiles, so it is shot in viewport-sized chunks (each scrolled into view,
+  // so its iframes paint) and stitched on a canvas in the browser (no image library needed).
+  const VW = 1840, VH = 1400;
+  const bp = await b.newPage({ viewport: { width: VW, height: VH }, deviceScaleFactor: 2 });
   const berr = []; bp.on('pageerror', (e) => berr.push(e.message)); bp.on('console', (m) => { if (m.type() === 'error') berr.push(m.text()); });
-  await bp.goto(BOARD); await bp.waitForTimeout(7000);
-  await bp.screenshot({ path: path.join(__dirname, 'screens.jpg'), fullPage: true, type: 'jpeg', quality: 62 });
-  console.log((berr.length ? 'FAIL ' : 'ok   ') + 'board → screens.jpg' + (berr.length ? ' errors: ' + berr.join(' | ') : ''));
+  await bp.goto(BOARD); await bp.waitForTimeout(3000);
+  const total = await bp.evaluate(() => document.documentElement.scrollHeight), parts = [];
+  for (let y = 0; y < total; y += VH) {
+    const top = Math.min(y, total - VH);
+    await bp.evaluate((t) => window.scrollTo(0, t), top); await bp.waitForTimeout(2500);
+    parts.push({ y: top, src: 'data:image/png;base64,' + (await bp.screenshot()).toString('base64') });
+  }
+  const sp = await b.newPage();
+  const jpg = await sp.evaluate(async ({ parts, W, H }) => {
+    const c = document.createElement('canvas'); c.width = W * 2; c.height = H * 2; const g = c.getContext('2d');
+    for (const p of parts) { const im = new Image(); im.src = p.src; await im.decode(); g.drawImage(im, 0, p.y * 2); }
+    return c.toDataURL('image/jpeg', 0.62);
+  }, { parts, W: VW, H: total });
+  fs.writeFileSync(path.join(__dirname, 'screens.jpg'), Buffer.from(jpg.split(',')[1], 'base64'));
+  await sp.close();
+  console.log((berr.length ? 'FAIL ' : 'ok   ') + 'board → screens.jpg (' + VW * 2 + '×' + total * 2 + ')' + (berr.length ? ' errors: ' + berr.join(' | ') : ''));
   if (berr.length) bad++;
   await b.close();
   console.log(bad ? bad + ' problem(s)' : 'all checks passed');

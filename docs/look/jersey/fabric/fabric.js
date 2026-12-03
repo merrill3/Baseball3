@@ -92,19 +92,20 @@ var FABRIC = (function () {
       s += '</g><g class="weft">';
       for (var y = o.mid - ext; y <= o.mid + ext; y += o.weft || 4) if (Math.abs(y - o.mid) > 1) s += '<line x1="' + o.pad + '" y1="' + y.toFixed(1) + '" x2="' + (o.W - o.pad) + '" y2="' + y.toFixed(1) + '"/>';
       s += '</g><line class="mid" x1="' + (o.pad - 4) + '" y1="' + o.mid + '" x2="' + (o.W - o.pad + 4) + '" y2="' + o.mid + '"/>';
+      var mo = '';
       if (o.months) {
-        s += '<g class="months">'; var seen = {}, prevX = -99;
+        mo += '<g class="months">'; var seen = {}, prevX = -99;
         games.forEach(function (g, i) {
           var m = LOOK.fmt(g.day, 'mon'); if (seen[m]) return; seen[m] = 1;
           var cnt = games.filter(function (x) { return LOOK.fmt(x.day, 'mon') === m; }).length;
           if (cnt * dx < 24 || X(i) - prevX < 28) return; prevX = X(i);
-          s += '<text x="' + (X(i) - dx / 2).toFixed(1) + '" y="' + o.months + '">' + m.toUpperCase() + '</text>';
+          mo += '<text x="' + (X(i) - dx / 2).toFixed(1) + '" y="' + o.months + '">' + m.toUpperCase() + '</text>';
         });
-        s += '</g>';
+        mo += '</g>';
       }
       s += '<g class="lit"></g><g class="bars"></g><g class="stop"></g><g class="tonight"><line class="halo" y1="0" y2="' + o.H + '" x1="0" x2="0"/>' +
         '<line class="thread" y1="0" y2="' + o.H + '" x1="0" x2="0"/><path class="shuttle" d=""/><text class="tl" y="' + (o.mid - ext - 6) + '"></text></g>' +
-        '<text class="endl" y="' + (o.mid - ext - 6) + '"></text>';
+        '<text class="endl" y="' + (o.mid - ext - 6) + '"></text>' + mo;
       svg.innerHTML = s;
       st = svg._fab = { W: o.W, H: o.H, mid: o.mid };
     }
