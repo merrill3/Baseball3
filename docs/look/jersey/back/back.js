@@ -169,7 +169,7 @@ var JB = (function () {
       var m = L.fmt(g.day, 'mon');
       if (m !== last) {
         if (i > 0) s += '<line class="pp-mt" x1="' + (cx - 5) + '" y1="' + y(i - 0.5) + '" x2="' + (cx + 5) + '" y2="' + y(i - 0.5) + '"/>';
-        if (o.months === 'label' && m !== 'Mar') s += '<text class="pp-ml" x="' + (-6) + '" y="' + (Math.max(y(i), 8) + 4) + '">' + m + '</text>';
+        if (o.months === 'label' && m !== 'Mar') s += '<text class="pp-ml" x="' + (-6) + '" y="' + (Math.max(y(i), 24) + 4) + '">' + m + '</text>';
         last = m;
       }
     });
