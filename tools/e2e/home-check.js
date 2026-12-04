@@ -5,7 +5,7 @@
 // --full). Checks: no console errors, no sideways scroll, the record and the date on Home match the season, and the text on
 // solid colors reads (4.5:1, measured from the drawn colors; text on a gradient, as on the skyline's sky, is left to the
 // Node tests of its colors). The skyline's clock is fixed (--clock, 7:30 PM by default) so its pictures repeat.
-// Usage: node tools/e2e/home-check.js [--full] [--styles=skyline,seam] [--teams=NYB,SLC] [--scheme=light|dark] [--clock=HH:MM] [outDir]
+// Usage: node tools/e2e/home-check.js [--full] [--styles=skyline,seam,pinstripes,jersey] [--teams=NYB,SLC] [--scheme=light|dark] [--clock=HH:MM] [outDir]
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -18,12 +18,14 @@ const opt = (k, d) => { const a = argv.find((x) => x.startsWith('--' + k + '='))
 const full = argv.includes('--full');
 const TEAMS = opt('teams', 'NYB,SLC').split(',');
 const SCHEMES = opt('scheme', 'light,dark').split(',');
-const STYLES = opt('styles', 'skyline,seam').split(',');
+const STYLES = opt('styles', 'skyline,seam,pinstripes,jersey').split(',');
 const CLOCK = opt('clock', '19:30').split(':').reduce((a, x) => a * 60 + +x, 0);
 // Each style's marks: its record on Home, the reach a sim would play, how long its drawing takes to settle after a sim.
 const MARKS = {
   skyline: { record: '.sk-race .big, .sk-hero .match.num', lit: '.sk-deck .sk-scaf.on', settle: 2000 },
-  seam: { record: '.big.W .n, .big.L .n', lit: '.seam .ahead', settle: 800 }
+  seam: { record: '.big.W .n, .big.L .n', lit: '.seam .ahead', settle: 800 },
+  pinstripes: { record: '.ps-rec', lit: '.ps-cloth .lit', settle: 800 },
+  jersey: { record: '.jy-rec', lit: '.jy-piping .pp-lit', settle: 1200 }
 };
 const outDir = path.resolve(argv.find((a) => !a.startsWith('--')) || path.join(__dirname, 'out'));
 const SIZES = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'phone', width: 390, height: 844 }];
