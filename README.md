@@ -2,7 +2,7 @@
 
 A browser baseball game for friends to play on a phone or computer: bat and pitch against a CPU team, or run one of 30 teams through 162-game seasons, a postseason and an offseason. "Diamond Dash" is the working title. The repo is Baseball3, a fresh build that takes its plans (not its code) from the earlier Baseball1.
 
-**Status:** the headless game engine (M1) is built and calibrated: the rules and the game loop work in Node, with real pitches, swings, fielding and running, every rating (hitting, pitching, defense and running), and CPU choices built on them. M2 (the league and season) is built: 30 teams of generated players with names, ages, potential and an overall rating, ballparks, a 162-game schedule, and a full season with standings, tiebreaker games, season stats (standard and modern), pitching decisions, leaders, bullpen rest, injuries, the CPU's roster moves, WAR and saving. M3 (the screens) is under way: opening the page goes straight to your franchise's Home (a first visit shows a welcome page), with the five tabs, Settings (⚙) for a new franchise and the saves, and the shared look in your team's colors (light or dark, as your device is set). Home has two styles, chosen in Settings under Home style: the skyline (the default: your ballpark under the sky at your own time of day, with each city's real sunset, the season drawn as the upper deck's roofline) and the seam (a poster in your two team colors, your season drawn as the edge where they meet); and its sims: today, a week, a month, to a date and to the end, with progress and Stop. The two jersey styles come next; the other tabs are placeholders until steps 3.2 and 3.3. There is no game to play by hand yet (M4). The roadmap is in `docs/plan.md`.
+**Status:** the headless game engine (M1) is built and calibrated: the rules and the game loop work in Node, with real pitches, swings, fielding and running, every rating (hitting, pitching, defense and running), and CPU choices built on them. M2 (the league and season) is built: 30 teams of generated players with names, ages, potential and an overall rating, ballparks, a 162-game schedule, and a full season with standings, tiebreaker games, season stats (standard and modern), pitching decisions, leaders, bullpen rest, injuries, the CPU's roster moves, WAR and saving. M3 (the screens) is under way: opening the page goes straight to your franchise's Home (a first visit shows a welcome page), with the five tabs, Settings (⚙) for a new franchise and the saves, and the shared look in your team's colors (light or dark, as your device is set). Home has four styles, chosen in Settings under Home style: the skyline (the default: your ballpark under the sky at your own time of day, with each city's real sunset, the season drawn as the upper deck's roofline), the seam (a poster in your two team colors, your season drawn as the edge where they meet), the pinstripes (your home whites, each pinstripe one game, woven up for a win and down for a loss) and the jersey (the back of your jersey, today's game as the number, the season as the piping down the side seam); and its sims: today, a week, a month, to a date and to the end, with progress and Stop. The other tabs are placeholders until steps 3.2 and 3.3. There is no game to play by hand yet (M4). The roadmap is in `docs/plan.md`.
 
 ## Open it
 Open `index.html` in a browser. There's no build step and nothing to install, and it works straight from disk (`file://`). Later it will be published on GitHub Pages.
@@ -28,7 +28,8 @@ Saves stay in your browser under Baseball3's own names, separate from Baseball1'
 - `node tools/calibrate.js`: the calibration report: the target table (DESIGN.md section 7), the equal-value check for every rating, defense and running at their key spots, the tendencies, the pitch shape and the rating pairs' payoffs. About 10 minutes; `--part=targets` (about a minute) or `--part=speed` run one part.
 - `node tools/e2e/save-check.js`: drives the saves in Chromium from disk at desktop and phone sizes (a new franchise, Home's sims, reload, and from Settings Export, Import, Delete, Restore backup, refused files) and sims a whole season for the save's size. Add `--quick` to skip the season. Needs Playwright.
 - `node tools/e2e/nav-check.js`: drives the pages in Chromium from disk at both sizes: every address, the tabs, Back, the popups (Escape and Back close the top one only; a page change closes them all) and switching the Home style in Settings (the page stays, no reload). Needs Playwright.
-- `node tools/e2e/home-check.js`: Home in Chromium from disk in each style for two teams at both sizes in light and dark: screenshots of Opening Day, mid-season, Sim to a date, a paper page and (with `--full`) the season over, and every text's contrast as drawn. About 4 minutes (`--styles=skyline`, `--teams=DET,LV`, `--scheme=dark` to narrow it; `--clock=21:00` sets the skyline's clock). Needs Playwright.
+- `node tools/e2e/home-check.js`: Home in Chromium from disk in each of the four styles for two teams at both sizes in light and dark: screenshots of Opening Day, mid-season, Sim to a date, a paper page and (with `--full`) the season over, and every text's contrast as drawn. About 8 minutes (`--styles=jersey`, `--teams=DET,LV`, `--scheme=dark` to narrow it; `--clock=21:00` sets the skyline's clock). Needs Playwright.
+- `node tools/e2e/teams-check.js`: every Home style for all 30 teams at both sizes in light and dark, mid-season and the season over: every text's contrast, the record, no sideways scroll; it writes a board of the 30 Homes for each into `tools/e2e/out/teams/`. About 4 minutes. Needs Playwright.
 - `node tools/e2e/sim-check.js`: drives Home's sims in Chromium from disk (today, a week, to a date, a month stopped partway, a reload, to the end) and checks the finished season against the same season played straight through in Node. About 2 minutes. Needs Playwright.
 - `node tools/e2e/boot-check.js`: opens the page from disk in Chromium at desktop and phone sizes and checks for errors. Needs Playwright.
 
@@ -38,6 +39,8 @@ index.html            the page; loads every script in a fixed order
 css/style.css         the shared look: paper pages, cards, tables, buttons, the top bar and tabs, popups
 css/home-skyline.css  Home in the skyline style
 css/home-seam.css     Home in the seam style
+css/home-pinstripes.css  Home in the pinstripes style (jersey B)
+css/home-jersey.css   Home in the jersey style (jersey A, the back)
 js/core/              game logic, no DOM (Node-testable)
   b3.js               the B3 namespace, version, save names
   rng.js              seeded random numbers
@@ -50,6 +53,8 @@ js/core/              game logic, no DOM (Node-testable)
   color.js            colors: contrast, readable fills, a team's color tokens
   calendar.js         the season's days as dates, first pitches
   sky.js              each city's sun and sky at any moment, the skyline's colors
+  pinstripes.js       the pinstripes style's colors
+  jersey.js           the jersey style's colors and its drawn numerals
   schedule.js         the 162-game schedule
   players.js          player generation: ratings, positions, hands, arsenals, tendencies, ages, potential
   overall.js          the overall rating and the Arsenal numbers (each rating by its measured worth)
@@ -79,6 +84,8 @@ js/ui/                screens and startup
   skyline-scene.js    the skyline's scene: the sky, each city's horizon and park, what moves, fireworks
   home-skyline.js     Home in the skyline style: the sky's clock, the upper deck, the header band
   home-seam.js        Home in the seam style: the poster, the seismograph, the header band
+  home-pinstripes.js  Home in the pinstripes style: the cloth (a pinstripe a game), the chest script, the header band
+  home-jersey.js      Home in the jersey style: today's game as the number, the piping, the patches, the header band
   pages.js            the pages: welcome, New franchise, Home, Manage Team's alerts, the placeholders
   boot.js             starts the page
 tools/test.js         runs tools/tests/*.test.js
