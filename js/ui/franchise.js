@@ -9,7 +9,8 @@
 //   B3.franchise.on(fn)            fn(kind) after a change: 'load', 'change' (a new, imported, deleted or restored franchise),
 //                                  'busy', 'day' (a slice of a sim played), 'simEnd'
 //   B3.franchise.load()            Promise: the slot's save (an upgrade keeps the old one as the backup)
-//   B3.franchise.start(teamId)     Promise: a new league and season with your team; the old save becomes the backup
+//   B3.franchise.start(teamId, opts)  Promise: a new league and season with your team; the old save becomes the backup.
+//                                  opts.seed: the league's seed (the browser checks use it; by default a fresh one)
 //   B3.franchise.sim(to)           Promise of { stopped }: plays every day before day `to` (Infinity: to the end), in slices
 //   B3.franchise.stop()            ends the sim after the current day
 //   B3.franchise.saveNow()         Promise: saves into the slot
@@ -69,11 +70,11 @@
     });
   };
 
-  fr.start = function (teamId) {
+  fr.start = function (teamId, opts) {
     if (busy) return Promise.reject(new Error('Busy: wait for the current task to finish.'));
     setBusy(true);
     return new Promise((resolve) => setTimeout(resolve, 20)).then(() => {
-      const seed = String(Date.now() % 1e9) + '-' + Math.floor(Math.random() * 1e6);
+      const seed = opts && opts.seed !== undefined ? String(opts.seed) : String(Date.now() % 1e9) + '-' + Math.floor(Math.random() * 1e6);
       const L = B3.league.create(seed);
       const S = B3.season.create(L, { user: teamId });
       // The save in the slot (also one that couldn't be loaded) becomes the backup first.

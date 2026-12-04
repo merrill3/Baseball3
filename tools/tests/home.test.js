@@ -50,6 +50,13 @@ module.exports = function (reg) {
     assert.throws(() => C.date(1.5), /whole number/);
   });
 
+  t('calendar: first pitches are 7:05 PM on weeknights, 4:05 PM on Saturdays and 1:35 PM on Sundays', () => {
+    same(C.firstPitch(0), { min: 19 * 60 + 5, label: '7:05 PM' });
+    same(C.firstPitch(2), { min: 16 * 60 + 5, label: '4:05 PM' });
+    same(C.firstPitch(3), { min: 13 * 60 + 35, label: '1:35 PM' });
+    for (let d = 0; d < 186; d++) assert.ok(/^\d{1,2}:\d\d (AM|PM)$/.test(C.firstPitch(d).label));
+  });
+
   // Checks that hold on any morning.
   function always(L, S, c, id) {
     assert.strictEqual(c.team.id, id);
@@ -74,6 +81,16 @@ module.exports = function (reg) {
     assert.ok(c.news.length <= B3.home.NEWS_MAX);
     for (const n of c.news) assert.ok(typeof n.text === 'string' && n.text.length && typeof n.day === 'number', JSON.stringify(n));
     assert.strictEqual(c.alerts, B3.home.alerts(L, S, id).length);
+    assert.strictEqual(c.alertParts.injured + c.alertParts.moves, c.alerts);
+    for (const r of c.division) {
+      assert.ok(r.recent.length <= 10);
+      // Before any tiebreaker game, the last ten are the standings' last ten.
+      if (S.phase === 'regular') {
+        assert.strictEqual(r.recent.length, Math.min(10, S.teams[r.id].W + S.teams[r.id].L), 'the last ten games of ' + r.id);
+        assert.strictEqual(r.recent.filter((g) => g.rs > g.ra).length + '-' + r.recent.filter((g) => g.rs < g.ra).length, r.last10);
+      }
+    }
+    if (c.today.game) assert.strictEqual(c.today.game.time, C.firstPitch(c.today.game.day).label);
     for (const k of ['today', 'week', 'month']) {
       const r = c.reach[k];
       if (!r) continue;
@@ -160,6 +177,7 @@ module.exports = function (reg) {
     const post = S.post.leagues[L.byId(id).league];
     const kind = post.division.indexOf(id) >= 0 ? 'division' : post.wild.indexOf(id) >= 0 ? 'wild' : 'missed';
     assert.strictEqual(c.verdict.kind, kind);
+    if (kind === 'missed') assert.ok(/^Missed the postseason (by \d+½? games?|in a tiebreaker)$/.test(c.verdict.text), c.verdict.text);
     assert.ok(/regular season is over/.test(c.news[0].text));
     // Every team's Home works on the season's last morning.
     for (const tm of L.teams) always(L, S, B3.home.content(L, S, tm.id), tm.id);

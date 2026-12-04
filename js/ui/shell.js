@@ -9,17 +9,22 @@
 //                              a choice goes to a page shows on that page
 //   B3.shell.menu()            opens the ☰ menu
 //   B3.shell.importPick()      asks for an Import file (the hidden file input)
-//   B3.shell.TABS              [[name, label], ...]
+//   B3.shell.note(text, wide)  the top bar's right side for the current page (Home shows your place there, since its poster is
+//                              the record); wide is the longer form shown on desktops; cleared when the page changes, when
+//                              it shows your record
+//   B3.shell.TABS              [[name, label, short label], ...]
 //
 // Claude's defaults: Quick Game is listed and marked "Coming in M4"; Home style joins the menu in step 3.1 task 9; a choice that
 // replaces or deletes the franchise asks first in a popup on top of the menu (Import, Delete, Restore backup, New franchise).
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
-  const TABS = [['home', 'Home'], ['manage', 'Manage Team'], ['improve', 'Improve Team'], ['finances', 'Finances'], ['library', 'Library']];
+  // The short labels are the phone's tab bar (Claude's default, Session 46, from the look proposals).
+  const TABS = [['home', 'Home', 'Home'], ['manage', 'Manage Team', 'Manage'], ['improve', 'Improve Team', 'Improve'], ['finances', 'Finances', 'Finances'], ['library', 'Library', 'Library']];
 
-  let top, teamEl, recEl, tabsEl, msgEl, fileEl, view;
+  let top, teamEl, recEl, noteEl, tabsEl, msgEl, fileEl, view;
   let msgOn = null; // the page the message belongs to
+  let noteText = null, noteOn = null; // the page's own note for the bar (B3.shell.note) and the page it belongs to
 
   function say(text, bad, page) {
     msgEl.textContent = text || '';
@@ -35,14 +40,29 @@
       const t = F.league.byId(F.season.user), r = F.season.teams[F.season.user];
       teamEl.textContent = t.full;
       recEl.textContent = r.W + '-' + r.L;
-      top.style.setProperty('--team1', t.colors[0]);
-      top.style.setProperty('--team2', t.colors[1]);
+      B3.look.apply(t.colors);
     } else {
       teamEl.textContent = B3.NAME;
       recEl.textContent = '';
+      B3.look.apply(null);
     }
+    showNote();
     tabsEl.hidden = !F;
     root.document.body.classList.toggle('no-franchise', !F);
+  }
+  function showNote() {
+    const { el } = B3.dom;
+    if (noteText) {
+      noteEl.replaceChildren(noteText[0]);
+      if (noteText[1]) noteEl.append(el('span', 'wd', noteText[1]));
+      noteEl.append(noteText[2] || '');
+    } else noteEl.replaceChildren(recEl);
+  }
+  // text: the note; wide: words shown only on desktops after it; tail: words after those.
+  function note(text, wide, tail) {
+    noteText = text ? [text, wide || '', tail || ''] : null;
+    noteOn = B3.router.route() ? B3.router.route().name : null;
+    showNote();
   }
 
   function onPage(route, def) {
@@ -51,6 +71,8 @@
     }
     // A message stays on the page it belongs to (the page it was said on, or the one a choice goes to next).
     if (msgOn !== route.name) say('');
+    root.document.body.dataset.page = route.name;
+    if (noteOn !== route.name) noteText = null;
     updateBar();
     // Move the focus to the page (for keyboards and screen readers), without scrolling the bar away.
     const h = view.querySelector('h1');
@@ -141,17 +163,19 @@
     menuBtn.setAttribute('aria-label', 'Settings');
     const brand = link('', '#/home', 'brand');
     teamEl = el('span', 'brand-team');
+    brand.append(teamEl);
     recEl = el('span', 'brand-rec');
-    brand.append(teamEl, recEl);
+    noteEl = el('span', 'bar-note');
     tabsEl = el('nav', 'tabs');
     tabsEl.setAttribute('aria-label', 'Main');
-    for (const [name, label] of TABS) {
+    for (const [name, label, short] of TABS) {
       const a = link('', '#/' + name, 'tab');
       a.dataset.tab = name;
-      a.append(el('span', 'tab-label', label));
+      a.setAttribute('aria-label', label);
+      a.append(el('span', 'full', label), el('span', 'short', short));
       tabsEl.append(a);
     }
-    top.append(menuBtn, brand, tabsEl);
+    top.append(menuBtn, brand, tabsEl, noteEl);
     msgEl = el('p', 'msg');
     msgEl.setAttribute('role', 'status');
     msgEl.hidden = true;
@@ -171,5 +195,5 @@
     return view;
   }
 
-  B3.shell = { mount: mount, say: say, menu: menu, importPick: () => fileEl.click(), onPage: onPage, TABS: TABS };
+  B3.shell = { mount: mount, say: say, note: note, menu: menu, importPick: () => fileEl.click(), onPage: onPage, TABS: TABS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

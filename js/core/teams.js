@@ -14,6 +14,15 @@
 // Spray is degrees from center field, plus toward right field (B3.data's convention): -45 is the left-field line.
 // metro: the home city's metro population in millions (about 2023; census areas for Montreal and Toronto); the two
 // teams in New York, Chicago and Los Angeles share theirs (used from M7, budgets).
+//   t.geo                            the home city: { lat (degrees north), lon (degrees east, so negative in North America),
+//                                    utc (the standard time's offset in hours), dst (false where clocks never change: Phoenix) }
+//                                    (M3 step 3.1 task 5, Session 46: for the Home styles' skies and first pitches)
+//   t.scene                          the skyline style's ingredients for the park's scene (docs/look/skyline/notes.md
+//                                    decision 44): h the horizon ('towers', 'hills', 'plains', 'desert', 'forest',
+//                                    'mountains', 'mesas', 'ridges'), k the towers' height, k2 a second horizon, stand the
+//                                    far grandstand ('classic', 'modern', 'open', 'roof', 'bleachers'), trees, fruit, bloom,
+//                                    x the landmark-type elements and life, quirk the odd five's shape. Shapes are generated,
+//                                    never a real building's likeness.
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
@@ -81,6 +90,52 @@
     }
   };
 
+  // Each home city's latitude and longitude, and its time zone (Session 46: moved here from the skyline's proposal,
+  // docs/look/skyline/scene.js, as docs/plan.md "Step 3.1" asks). [lat, lon, utc, dst]
+  const GEO = {
+    NYB: [40.7, -74.0, -5], NYC: [40.7, -74.0, -5], ORL: [28.5, -81.4, -5], ATL: [33.7, -84.4, -5], PHI: [39.95, -75.2, -5],
+    NSH: [36.2, -86.8, -6], CHE: [41.9, -87.6, -6], CHD: [41.9, -87.6, -6], DET: [42.3, -83.0, -5], IND: [39.8, -86.2, -5],
+    MI: [43.0, -85.7, -5], WI: [43.0, -87.9, -6], LA4: [34.05, -118.2, -8], LAT: [34.05, -118.2, -8], SF: [37.8, -122.4, -8],
+    PHX: [33.45, -112.1, -7, false], SEA: [47.6, -122.3, -8], MTL: [45.5, -73.6, -5], TOR: [43.65, -79.4, -5],
+    BOS: [42.35, -71.1, -5], VA: [37.5, -77.4, -5], PA: [40.44, -80.0, -5], AUS: [30.27, -97.7, -6], OH: [39.96, -83.0, -5],
+    OKC: [35.47, -97.5, -6], DAK: [43.55, -96.7, -6], SD: [32.7, -117.2, -8], SLC: [40.76, -111.9, -7], LV: [36.17, -115.1, -8],
+    NM: [35.08, -106.65, -7]
+  };
+  // The skyline's scene ingredients (Session 42a's design, moved here in Session 46; the skyline style reads them, step 3.1
+  // task 8).
+  const SCENES = {
+    NYB: { h: 'towers', k: 1.1, stand: 'classic', trees: '', x: ['watertowers'], quirk: 'cornerlot' },
+    ORL: { h: 'plains', stand: 'open', trees: 'palms', x: ['lake', 'herons'] },
+    ATL: { h: 'hills', k2: 'towers', k: 0.6, stand: 'modern', trees: 'orchard', fruit: '#f4a261', x: ['fireflies'] },
+    PHI: { h: 'towers', k: 0.75, stand: 'classic', trees: '', x: ['rowhouses', 'fireflies'] },
+    NSH: { h: 'hills', k2: 'towers', k: 0.55, stand: 'modern', trees: 'leafy', x: ['signs', 'fireflies'] },
+    CHE: { h: 'towers', k: 1.05, stand: 'classic', trees: '', x: ['lake'], quirk: 'elevated' },
+    DET: { h: 'towers', k: 0.7, stand: 'classic', trees: '', x: ['stacks', 'river'] },
+    IND: { h: 'plains', stand: 'modern', trees: 'leafy', x: ['pagoda', 'watertower'] },
+    MI: { h: 'hills', stand: 'open', trees: 'orchard', fruit: '#9e1b32', bloom: true, x: ['fireflies', 'petals'] },
+    WI: { h: 'plains', stand: 'roof', trees: 'leafy', x: ['silos'] },
+    LA4: { h: 'hills', k2: 'towers', k: 0.7, stand: 'modern', trees: 'palms', x: ['freeway'] },
+    SF: { h: 'hills', k2: 'towers', k: 0.65, stand: 'modern', trees: '', x: ['bridge', 'fog', 'gulls'] },
+    PHX: { h: 'desert', stand: 'roof', trees: 'saguaro', x: ['shimmer'] },
+    SEA: { h: 'forest', stand: 'roof', trees: 'pines', x: ['volcano', 'mist', 'gulls'] },
+    MTL: { h: 'hills', k2: 'towers', k: 0.6, stand: 'classic', trees: 'leafy', x: ['harbor'] },
+    NYC: { h: 'towers', k: 1.35, stand: 'modern', trees: '', x: ['cabs'] },
+    TOR: { h: 'towers', k: 0.9, stand: 'modern', trees: 'pines', x: ['lake'], quirk: 'ravine' },
+    BOS: { h: 'towers', k: 0.65, stand: 'classic', trees: '', x: ['rowhouses', 'harbor'] },
+    VA: { h: 'ridges', stand: 'classic', trees: 'leafy', x: ['smokehouse', 'fireflies'] },
+    PA: { h: 'hills', k2: 'towers', k: 0.7, stand: 'modern', trees: '', x: ['truss', 'river'], quirk: 'incline' },
+    CHD: { h: 'towers', k: 1.0, stand: 'classic', trees: '', x: ['lake', 'oven'] },
+    AUS: { h: 'hills', k2: 'towers', k: 0.6, stand: 'modern', trees: 'leafy', x: ['archbridge', 'bats'] },
+    OH: { h: 'plains', stand: 'modern', trees: 'leafy', x: ['coaster'] },
+    OKC: { h: 'plains', stand: 'modern', trees: '', x: ['storm', 'turbines'] },
+    DAK: { h: 'plains', stand: 'bleachers', trees: '', x: ['turbines', 'pheasants'], quirk: 'prairie' },
+    LAT: { h: 'hills', stand: 'open', trees: 'palms', x: ['stringlights'] },
+    SD: { h: 'hills', stand: 'modern', trees: 'palms', x: ['harbor', 'gulls'] },
+    SLC: { h: 'mountains', stand: 'modern', trees: 'pines', x: [] },
+    LV: { h: 'desert', k2: 'neon', k: 0.9, stand: 'modern', trees: 'palms', x: [] },
+    NM: { h: 'mesas', stand: 'open', trees: '', x: ['balloons'] }
+  };
+
   const LEAGUES = [], list = [], by = {};
   for (const lname in ROWS) {
     const lid = lname === 'United League' ? 'UL' : 'DL';
@@ -90,7 +145,9 @@
       for (const r of ROWS[lname][dname]) {
         const park = Object.assign({ elevation: r[5] }, r[8]);
         const t = { id: r[0], city: r[1], name: r[2], full: r[1] + ' ' + r[2], league: lid, division: D.id, home: r[3], metro: r[4],
-          colors: r[6], rival: r[7], park: park };
+          colors: r[6], rival: r[7], park: park, geo: null, scene: SCENES[r[0]] || null };
+        const g = GEO[r[0]];
+        if (g) t.geo = { lat: g[0], lon: g[1], utc: g[2], dst: g[3] !== false };
         list.push(t); by[t.id] = t; D.teams.push(t.id);
       }
       L.divisions.push(D);

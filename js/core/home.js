@@ -14,11 +14,14 @@
 //       games: the 162 [{ n, day, date (iso), home, opp, rs, ra }] (rs and ra null until played),
 //       extra: your tiebreaker games [{ day, date, home, opp, rs, ra }],
 //       reach: { today, week, month, end }: each { to, games, last, lastLabel } or null when it can't run (below),
-//       alerts: B3.home.alerts(...).length,
+//       alerts: B3.home.alerts(...).length, alertParts: { injured, moves } (the count split),
 //       news: B3.home.news(L, S),
-//       division: [{ id, city, name, W, L, pct, GB, gb ('–' for the leader), streak, last10, me }],
-//       verdict: once the season is over { kind: 'division' | 'wild' | 'missed', seed, text } else null }
-//     A game is { n, day, date, dateLabel, home (bool), opp, oppName, oppRecord ('40-38'), park, series: { game, of } }.
+//       division: [{ id, city, name, W, L, pct, GB, gb ('–' for the leader), streak, last10, recent (the last ten games,
+//                  oldest first: [{ rs, ra }]), me }],
+//       verdict: once the season is over { kind: 'division' | 'wild' | 'missed', seed, behind (games behind the last wild
+//                card when missed; 0 after a tiebreaker), text } else null }
+//     A game is { n, day, date, dateLabel, time ('7:05 PM', B3.calendar.firstPitch), home (bool), opp, oppName, oppRecord
+//     ('40-38'), park, series: { game, of } }.
 //   B3.home.reach(L, S, id, to)  the sim that plays every day before day `to`: { to, games (your games in it), last (the last day
 //                                it plays), lastLabel }
 //   B3.home.alerts(L, S, id)     your team's alerts, for Manage Team's list: the injured now ({ kind: 'injury', id, name, text,
@@ -87,7 +90,7 @@
 
   function gameInfo(L, S, id, gm, n) {
     const home = gm.home === id, opp = home ? gm.away : gm.home, s = sched(L).series[gm.series];
-    return { n: n, day: gm.day, date: B3.calendar.iso(gm.day), dateLabel: B3.calendar.label(gm.day), home: home, opp: opp,
+    return { n: n, day: gm.day, date: B3.calendar.iso(gm.day), dateLabel: B3.calendar.label(gm.day), time: B3.calendar.firstPitch(gm.day).label, home: home, opp: opp,
       oppName: team(L, opp).full, oppRecord: recText(S, opp), park: team(L, gm.home).park.name,
       series: { game: gm.game, of: s ? s.games : gm.game } };
   }
@@ -245,10 +248,13 @@
     if (!lg) return null;
     const st = B3.season.standings(L, S).leagues.find((x) => x.id === t.league);
     const d = st.divisions.find((x) => x.id === t.division);
-    if (lg.division.indexOf(id) >= 0) return { kind: 'division', seed: null, text: 'Won the ' + st.name + ' ' + d.name };
+    if (lg.division.indexOf(id) >= 0) return { kind: 'division', seed: null, behind: 0, text: 'Won the ' + st.name + ' ' + d.name };
     const w = lg.wild.indexOf(id);
-    if (w >= 0) return { kind: 'wild', seed: w + 1, text: 'Won the ' + ord(w + 1) + ' wild card' };
-    return { kind: 'missed', seed: null, text: 'Missed the postseason' };
+    if (w >= 0) return { kind: 'wild', seed: w + 1, behind: 0, text: 'Won the ' + ord(w + 1) + ' wild card' };
+    const row = st.wild.find((x) => x.id === id);
+    const behind = row ? Math.max(0, row.GB) : 0;
+    return { kind: 'missed', seed: null, behind: behind,
+      text: 'Missed the postseason' + (behind ? ' by ' + half(behind) + (behind === 1 ? ' game' : ' games') : ' in a tiebreaker') };
   }
 
   // ---- Home ----
@@ -280,10 +286,20 @@
     const dv = lg.divisions.find((x) => x.id === t.division);
     const rank = dv.teams.findIndex((x) => x.id === id) + 1;
     const lead = dv.teams[0], second = dv.teams[1];
+    const recent = (tid) => {
+      const out = [];
+      for (const gm of m.mine[tid] || []) {
+        const res = S.results[gm.id];
+        if (!res) continue;
+        const h = gm.home === tid;
+        out.push({ rs: res[h ? 1 : 0], ra: res[h ? 0 : 1] });
+      }
+      return out.slice(-10);
+    };
     const division = dv.teams.map((row) => {
       const tm = team(L, row.id);
       return { id: row.id, city: tm.city, name: tm.name, W: row.W, L: row.L, pct: pctText(row.W, row.L), GB: row.GB,
-        gb: row.GB ? half(row.GB) : '–', streak: streakText(row.streak), last10: last10(row.last10), me: row.id === id };
+        gb: row.GB ? half(row.GB) : '–', streak: streakText(row.streak), last10: last10(row.last10), recent: recent(row.id), me: row.id === id };
     });
     const divName = lg.name + ' ' + dv.name;
     const myRow = dv.teams[rank - 1];
@@ -319,6 +335,7 @@
     };
 
     const dshow = S.day; // the morning's date (tiebreaker days follow on)
+    const al = alerts(L, S, id);
     return {
       team: { id: t.id, city: t.city, name: t.name, full: t.full, colors: t.colors.slice() },
       phase: S.phase, day: S.day, date: B3.calendar.label(dshow, 'long'), dateShort: B3.calendar.label(dshow),
@@ -329,7 +346,8 @@
       played: played, left: games.length - played,
       games: games, extra: extra,
       reach: reaches,
-      alerts: alerts(L, S, id).length,
+      alerts: al.length,
+      alertParts: { injured: al.filter((a) => a.kind === 'injury').length, moves: al.filter((a) => a.kind === 'move').length },
       news: news(L, S),
       division: division,
       verdict: verdict(L, S, id)

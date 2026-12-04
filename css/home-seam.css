@@ -1,0 +1,143 @@
+/* Home in the seam style (M3 step 3.1 task 6, Session 46; the design: docs/look/seam/, Session 42b). Scoped by the class
+   home-seam on <body> (B3.look). Every color is a token: the shared team tokens (css/style.css) and the poster's
+   (--top ... --go-ring, set by B3.seam.tokens on home and road days). Claude's defaults, from the proposal. */
+
+/* Registered so the poster cross-fades when it changes between home and road (Chromium, Safari 16.4+; elsewhere it switches
+   at once). */
+@property --top { syntax: '<color>'; inherits: true; initial-value: #22344f; }
+@property --bottom { syntax: '<color>'; inherits: true; initial-value: #c8643b; }
+@property --top-ink { syntax: '<color>'; inherits: true; initial-value: #f2f3f4; }
+@property --bottom-ink { syntax: '<color>'; inherits: true; initial-value: #1c0e08; }
+
+:root {
+  --top: #22344f; --top-ink: #f2f3f4; --top-soft: #b4bac3; --top-line: rgba(242,243,244,0.3);
+  --bottom: #c8643b; --bottom-ink: #1c0e08; --bottom-soft: #26130b; --bottom-line: rgba(28,14,8,0.3);
+  --go: #c8643b; --go-ink: #1c0e08; --go-ring: #c8643b; --seam-edge: transparent;
+  /* The seismograph's drawing (read by B3.seam.draw): px a run, the runs cap, the ticks' length. */
+  --seam-run: 3.2; --seam-cap: 9; --seam-ticks: 5;
+  --record-size: 108px;
+  transition: --top 0.5s ease, --bottom 0.5s ease, --top-ink 0.5s ease, --bottom-ink 0.5s ease;
+}
+@media (prefers-reduced-motion: reduce) { :root { transition: none; } }
+
+/* The top bar on Home sits on the poster's top color. */
+body.home-seam[data-page="home"] { background: var(--bottom); }
+body.home-seam[data-page="home"] .topbar { --bar-bg: var(--top); --bar-ink: var(--top-ink); --bar-soft: var(--top-soft); }
+
+/* ---- The poster ---- */
+.home-seam .poster { display: flex; flex-direction: column; background: var(--bottom); min-height: calc(100vh - var(--bar-h)); min-height: calc(100dvh - var(--bar-h)); }
+.home-seam .poster .upper { background: var(--top); color: var(--top-ink); padding: 6px var(--pad) 0; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; }
+.home-seam .poster .lower { flex: 1; background: var(--bottom); color: var(--bottom-ink); padding: 0 var(--pad) 24px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: start; align-content: start; }
+.home-seam .poster .today { grid-column: 1 / -1; min-width: 0; }
+.home-seam .poster .eyebrow { color: var(--top-soft); }
+.home-seam .poster .match { font-size: 25px; font-weight: 850; letter-spacing: -0.01em; line-height: 1.12; margin-top: 5px; }
+.home-seam .poster .meta { font-size: 13.5px; color: var(--top-soft); margin-top: 3px; }
+.home-seam .poster .label { color: inherit; }
+
+/* The sims: Sim today is a piece of the bottom color set into the top; the others are outlined. */
+.home-seam .poster .sims { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.home-seam .poster .sims .btn { min-height: 42px; padding: 0 13px; border-radius: 3px; background: transparent; color: var(--top-ink);
+  border: 1.5px solid var(--top-line); font-weight: 700; font-size: 14px; }
+.home-seam .poster .sims .btn small { font-weight: 500; color: var(--top-soft); font-size: 12px; display: none; }
+.home-seam .poster .sims .btn:hover:not(:disabled), .home-seam .poster .sims .btn.lit { border-color: var(--top-ink); }
+.home-seam .poster .sims .go { background: var(--go); color: var(--go-ink); border-color: var(--go-ring); font-weight: 900; padding: 0 18px; }
+.home-seam .poster .sims .go:hover:not(:disabled) { border-color: var(--go-ring); filter: brightness(1.06); }
+.home-seam .poster .sims .go small { color: var(--go-ink); opacity: 0.8; }
+.home-seam .poster .sims .stop { background: var(--top-ink); color: var(--top); border-color: var(--top-ink); font-weight: 900; padding: 0 22px; }
+.home-seam .poster .sims[aria-busy="true"] .btn:not(.stop) { opacity: 0.45; }
+.home-seam .poster .sims .after { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* The record, split by the seam: the wins sit on it, the losses hang from it. */
+.home-seam .poster .big { display: flex; align-items: baseline; gap: 8px; line-height: 0.74; font-weight: 900; letter-spacing: -0.055em; }
+.home-seam .poster .big .n { font-size: var(--record-size); font-variant-numeric: tabular-nums; }
+.home-seam .poster .big .lab { letter-spacing: 0.09em; }
+.home-seam .poster .W { align-self: end; padding-top: 10px; margin-bottom: -1px; }
+.home-seam .poster .W .lab { color: var(--top-soft); }
+.home-seam .poster .L { padding-top: 14px; }
+.home-seam .poster .L .lab { color: var(--bottom-soft); }
+.home-seam .poster .side { align-self: end; text-align: right; font-size: 13px; color: var(--top-soft); padding-bottom: 8px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.home-seam .poster .side b { color: var(--top-ink); font-size: 15px; }
+.home-seam .poster .alerts { display: block; align-self: center; justify-self: end; text-align: right; text-decoration: none; padding: 12px 0 0; font-size: 13px; color: var(--bottom-soft); }
+.home-seam .poster .alerts b { display: block; font-size: 17px; color: var(--bottom-ink); text-decoration: underline 2px; text-underline-offset: 4px; }
+.home-seam .poster .lower h2 { margin: 22px 0 6px; color: var(--bottom-soft); }
+.home-seam .poster .news, .home-seam .poster .stand { grid-column: 1 / -1; min-width: 0; }
+.home-seam .poster .news ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.42; }
+.home-seam .poster .news li { padding: 7px 0; border-top: 1px solid var(--bottom-line); }
+.home-seam .poster .news li:first-child { border-top: 0; }
+.home-seam .poster .news .when { font-size: 12px; font-weight: 700; color: var(--bottom-soft); font-variant-numeric: tabular-nums; }
+.home-seam .poster .news li.fresh { animation: seam-fresh 0.6s ease both; }
+.home-seam .poster .quiet { margin: 0; font-size: 14px; color: var(--bottom-soft); }
+@keyframes seam-fresh { from { opacity: 0; transform: translateY(4px); } }
+.home-seam .poster .stand table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.home-seam .poster .stand th { text-align: right; font-weight: 700; font-size: 11px; color: var(--bottom-soft); padding: 0 0 4px; letter-spacing: 0.05em; }
+.home-seam .poster .stand th:first-child, .home-seam .poster .stand tbody th { text-align: left; }
+.home-seam .poster .stand tbody th { font-size: 14px; color: inherit; letter-spacing: 0; font-weight: 650; }
+.home-seam .poster .stand td, .home-seam .poster .stand tbody th { padding: 7px 0; border-top: 1px solid var(--bottom-line); text-align: right; white-space: nowrap; }
+.home-seam .poster .stand tbody th { text-align: left; }
+.home-seam .poster .stand tr.me td, .home-seam .poster .stand tr.me th { font-weight: 850; }
+.home-seam .poster .stand .l10 { width: 50px; padding-left: 10px; }
+.home-seam .poster .stand .l10 svg { display: block; margin-left: auto; }
+.home-seam .poster .more { color: var(--bottom-ink); }
+
+/* ---- The seam itself, full bleed ---- */
+.home-seam .poster .seam { position: relative; line-height: 0; background: linear-gradient(var(--top) 50%, var(--bottom) 50%); }
+.home-seam .poster .seam svg { display: block; width: 100%; overflow: visible; }
+.home-seam .poster .seam .w { fill: var(--bottom); }
+.home-seam .poster .seam .l { fill: var(--top); }
+.home-seam .poster .seam .grow { transform-box: fill-box; animation: seam-grow 0.18s ease-out both; }
+.home-seam .poster .seam .w.grow { transform-origin: 50% 100%; }
+.home-seam .poster .seam .l.grow { transform-origin: 50% 0%; }
+@keyframes seam-grow { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .home-seam .poster .seam .grow, .home-seam .poster .news li.fresh { animation: none; } }
+.home-seam .poster .seam .tick-t { stroke: var(--top-ink); opacity: 0.38; }
+.home-seam .poster .seam .tick-b { stroke: var(--bottom-ink); opacity: 0.38; }
+.home-seam .poster .seam .ahead .tick-t, .home-seam .poster .seam .ahead .tick-b { opacity: 1; }
+.home-seam .poster .seam .band-t { fill: var(--top-ink); opacity: 0.2; }
+.home-seam .poster .seam .band-b { fill: var(--bottom-ink); opacity: 0.2; }
+.home-seam .poster .seam .needle-t { stroke: var(--top-ink); }
+.home-seam .poster .seam .needle-b { stroke: var(--bottom-ink); }
+.home-seam .poster .seam .edge { fill: none; stroke: var(--seam-edge); stroke-width: 1.25; }
+.home-seam .poster .seam .tag { fill: var(--top-ink); font: 800 10.5px var(--font); }
+.home-seam .poster .seam .month { fill: var(--bottom-soft); font: 700 10px var(--font); letter-spacing: 0.06em; }
+
+/* ---- The header band on the other pages: the first color, its bottom edge your season so far ---- */
+.home-seam .band { background: linear-gradient(var(--head) 50%, var(--paper) 50%); }
+.home-seam .band .w { fill: var(--paper); }
+.home-seam .band .l { fill: var(--head); }
+.home-seam .band .edge { fill: none; stroke: none; }
+.home-seam .page-head { padding-bottom: 10px; }
+
+/* ---- Sim to a date's picture ---- */
+.home-seam .date-band { background: linear-gradient(var(--top) 50%, var(--card) 50%); }
+.home-seam .date-band .l { fill: var(--top); }
+.home-seam .date-band .w { fill: var(--card); }
+.home-seam .date-band .tick-t, .home-seam .date-band .needle-t { stroke: var(--top-ink); }
+.home-seam .date-band .tick-b, .home-seam .date-band .needle-b { stroke: var(--paper-ink); }
+.home-seam .date-band .tick-t, .home-seam .date-band .tick-b { opacity: 0.35; }
+.home-seam .date-band .ahead .tick-t, .home-seam .date-band .ahead .tick-b { opacity: 1; }
+.home-seam .date-band .band-t { fill: var(--top-ink); opacity: 0.22; }
+.home-seam .date-band .band-b { fill: var(--paper-ink); opacity: 0.12; }
+.home-seam .date-band .tag { fill: var(--top-ink); font: 800 10.5px var(--font); }
+.home-seam .date-band .month { fill: var(--paper-soft); font: 700 10px var(--font); letter-spacing: 0.06em; }
+.home-seam .date-band .edge { fill: none; stroke: none; }
+
+/* ---- Desktop: the same poster, wider ---- */
+@media (min-width: 900px) {
+  :root { --record-size: 188px; --seam-run: 5; --seam-cap: 10; }
+  .home-seam .poster .upper { grid-template-columns: minmax(330px, auto) 1fr 330px; column-gap: 40px; padding-top: 18px; }
+  .home-seam .poster .lower { grid-template-columns: minmax(330px, auto) 1fr 360px; column-gap: 40px; padding-bottom: 28px; }
+  .home-seam .poster .W { grid-column: 1; grid-row: 1 / 3; }
+  .home-seam .poster .today { grid-column: 2; grid-row: 1; align-self: start; padding-top: 6px; }
+  .home-seam .poster .match { font-size: 34px; }
+  .home-seam .poster .sims { grid-column: 3; grid-row: 1 / 3; flex-direction: column; align-self: end; margin: 0 0 18px; gap: 6px; }
+  .home-seam .poster .sims .btn { justify-content: space-between; min-height: 38px; }
+  .home-seam .poster .sims .btn small { display: inline; }
+  .home-seam .poster .sims .go { min-height: 48px; font-size: 16px; }
+  .home-seam .poster .sims .after { flex-direction: column; gap: 6px; }
+  .home-seam .poster .side { grid-column: 2; grid-row: 2; text-align: left; }
+  .home-seam .poster .L { grid-column: 1; grid-row: 1 / 4; }
+  .home-seam .poster .alerts { grid-column: 2; grid-row: 1; justify-self: start; text-align: left; padding-top: 16px; }
+  .home-seam .poster .news { grid-column: 2; grid-row: 2; }
+  .home-seam .poster .stand { grid-column: 3; grid-row: 1 / 4; padding-top: 6px; }
+  .home-seam .poster .stand h2 { margin-top: 10px; }
+}

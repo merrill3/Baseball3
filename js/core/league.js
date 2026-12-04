@@ -127,7 +127,8 @@
     if (!B3.overall || !B3.overall.WORTH) fail('B3.overall is needed');
     const rng = B3.rng.create('league:' + seed), ctx = B3.players.context();
     const list = B3.teams.list;
-    const teams = list.map((t) => Object.assign({}, t, { org: B3.players.squad(rng, ctx) }));
+    // A team's city facts (geo, scene) stay in B3.teams: they are the same in every league, so the save doesn't carry them.
+    const teams = list.map((t) => { const x = Object.assign({}, t, { org: B3.players.squad(rng, ctx) }); delete x.geo; delete x.scene; return x; });
     const swapped = teams.map((t) => roles(t.org));
     // The balance: targets by drawn rank, then shift each organization to its target.
     const w0 = teams.map((t) => war(t.org)), mean0 = w0.reduce((a, b) => a + b, 0) / w0.length;

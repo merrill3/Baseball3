@@ -31,10 +31,10 @@ const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('dialog', (d) => { errors.push('a browser dialog opened: ' + d.message()); d.accept(); });
     const bad = (m) => problems.push(size.name + ': ' + m);
-    // Home's status: the top bar (team and record) and Home's date.
+    // Home's status: the top bar's team, and the record and date Home shows (every Home style's .home carries them).
     const status = () => page.evaluate(() => {
-      const d = document.querySelector('.home-date');
-      return d ? document.querySelector('.brand-team').textContent + ' ' + document.querySelector('.brand-rec').textContent + ' | ' + d.textContent : null;
+      const h = document.querySelector('.home');
+      return h && h.dataset.date ? document.querySelector('.brand-team').textContent + ' ' + h.dataset.record + ' | ' + h.dataset.date : null;
     });
     const msg = () => page.evaluate(() => { const m = document.querySelector('.msg'); return m && !m.hidden ? m.textContent : ''; });
     const day = () => page.evaluate(() => { const h = document.querySelector('.home'); return h ? +h.dataset.day : null; });

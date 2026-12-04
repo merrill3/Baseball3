@@ -12,6 +12,10 @@
 //   B3.calendar.monthLater(day)   the season day of the same date a month later (Jan 31 -> Feb 28); "Sim a month" plays every
 //                                 day before it (Session 44's note: a month is the calendar month, through the same date next
 //                                 month, rather than 30 days)
+//   B3.calendar.firstPitch(day)   the local time of a game's first pitch that day: { min (minutes after midnight), label
+//                                 ('7:05 PM') }: 7:05 PM on weeknights, 4:05 PM on Saturdays, 1:35 PM on Sundays (Claude's
+//                                 default, Session 46, from the look proposals; every game of a day starts at its park's
+//                                 local time)
 //   B3.calendar.MONTHS, B3.calendar.WEEKDAYS
 //
 // Opening Day is Thursday, March 25, 2027 (Claude's default, Session 41; docs/plan.md "Step 3.1"); day n is March 25 + n. The
@@ -71,6 +75,12 @@
     return dayOf({ y: y, m: m, d: Math.min(x.d, lastOfMonth(y, m)) });
   }
 
+  const PITCH = { 5: 16 * 60 + 5, 6: 13 * 60 + 35 }; // Saturday, Sunday; other days 7:05 PM
+  function firstPitch(day) {
+    const min = PITCH[date(day).wd] || 19 * 60 + 5, h = Math.floor(min / 60), m = min % 60;
+    return { min: min, label: ((h + 11) % 12 + 1) + ':' + pad(m) + (h < 12 ? ' AM' : ' PM') };
+  }
+
   B3.calendar = { OPENING: OPENING, MONTHS: MONTHS, WEEKDAYS: WEEKDAYS, date: date, iso: iso, label: label, dayOf: dayOf,
-    monthEnd: monthEnd, monthLater: monthLater };
+    monthEnd: monthEnd, monthLater: monthLater, firstPitch: firstPitch };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
