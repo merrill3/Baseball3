@@ -505,5 +505,6 @@
 
   B3.skyline = { draw: draw, mode: () => mode, setMode: setMode, moment: moment,
     at: (min) => { fixed = min === null || min === undefined ? null : min; refresh(true); } };
-  B3.look.addStyle('skyline', { label: 'The skyline', note: 'Your ballpark under the sky, the season as its upper deck', home: home, band: band, preview: preview, leave: stopAll });
+  B3.look.addStyle('skyline', { label: 'The skyline', note: 'Your ballpark under the sky, the season as its upper deck', home: home, band: band, preview: preview, leave: stopAll,
+    setting: { label: 'The sky follows', choices: [['clock', 'Your clock'], ['pitch', 'First pitch']], get: () => mode, set: setMode } });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

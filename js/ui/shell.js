@@ -14,7 +14,7 @@
 //                              it shows your record
 //   B3.shell.TABS              [[name, label, short label], ...]
 //
-// Claude's defaults: Quick Game is listed and marked "Coming in M4"; Home style joins the menu in step 3.1 task 9; a choice that
+// Claude's defaults: Quick Game is listed and marked "Coming in M4"; Home style lists the styles (task 9); a choice that
 // replaces or deletes the franchise asks first in a popup on top of the menu (Import, Delete, Restore backup, New franchise).
 (function (root) {
   'use strict';
@@ -137,8 +137,39 @@
         body.append(
           item('New franchise', 'new', () => B3.router.go('#/new'), null, busy),
           item('Quick Game', 'quick', null, 'Coming in M4', true),
-          el('h3', 'menu-head', 'Saves')
+          el('h3', 'menu-head', 'Home style')
         );
+        // Home style (step 3.1 task 9): each style, the current one marked; a pick applies at once, the page stays and the
+        // menu stays open (Claude's default), and the current style's own choice (the skyline's sky) shows under it.
+        const looks = el('div', 'menu-looks');
+        const drawLooks = () => {
+          const cur = B3.look.style();
+          looks.replaceChildren();
+          for (const st of B3.look.styles()) {
+            const b = item(st.label, 'style-' + st.name, () => { B3.look.setStyle(st.name); redo('style-' + st.name); }, st.note);
+            b.classList.add('menu-pick');
+            b.setAttribute('aria-pressed', String(st === cur));
+            looks.append(b);
+            const set = st === cur && st.setting;
+            if (!set) continue;
+            const row = el('div', 'menu-choice');
+            row.setAttribute('role', 'group');
+            row.setAttribute('aria-label', set.label);
+            row.append(el('span', 'menu-choice-label', set.label));
+            const seg = el('div', 'menu-seg');
+            for (const [v, label] of set.choices) {
+              const b = button(label, 'setting-' + v, () => { set.set(v); redo('setting-' + v); }, 'menu-seg-b');
+              b.setAttribute('aria-pressed', String(set.get() === v));
+              seg.append(b);
+            }
+            row.append(seg);
+            looks.append(row);
+          }
+        };
+        // Drawn again after a pick, with the focus kept on the control that was pressed.
+        const redo = (act) => { drawLooks(); const b = looks.querySelector('[data-act="' + act + '"]'); if (b) b.focus(); };
+        drawLooks();
+        body.append(looks, el('h3', 'menu-head', 'Saves'));
         if (F) body.append(item('Export', 'export', doExport, 'Save a copy as a file', busy));
         body.append(item('Import', 'import', () => fileEl.click(), 'Open a save file', busy));
         if (F) body.append(item('Delete', 'delete', doDelete, 'Kept as the backup', busy));

@@ -1,9 +1,11 @@
-// Browser check of Home in each style (M3 step 3.1 task 6, Session 46): opens index.html from file:// at 1280x800 and 390x844
-// for two teams (by default New York Bodegas and Salt Lake Powder, whose first color is a white) and takes screenshots of
-// Opening Day, mid-season with a sim's reach lit, Sim to a date, a paper page with the header band, and the season over (the
-// last with --full). Checks: no console errors, no sideways scroll, the record and the date on Home match the season, and
-// the text on the poster and the paper pages reads (4.5:1, measured from the drawn colors).
-// Usage: node tools/e2e/home-check.js [--full] [--teams=NYB,SLC] [--scheme=light|dark] [outDir]
+// Browser check of Home in each style (M3 step 3.1 task 6, Session 46; every style from task 8, Session 47): opens
+// index.html from file:// at 1280x800 and 390x844 for each Home style (chosen as Settings stores it) and two teams (by
+// default New York Bodegas and Salt Lake Powder, whose first color is a white) and takes screenshots of Opening Day,
+// mid-season with a sim's reach lit, Sim to a date, a paper page with the header band, and the season over (the last with
+// --full). Checks: no console errors, no sideways scroll, the record and the date on Home match the season, and the text on
+// solid colors reads (4.5:1, measured from the drawn colors; text on a gradient, as on the skyline's sky, is left to the
+// Node tests of its colors). The skyline's clock is fixed (--clock, 7:30 PM by default) so its pictures repeat.
+// Usage: node tools/e2e/home-check.js [--full] [--styles=skyline,seam] [--teams=NYB,SLC] [--scheme=light|dark] [--clock=HH:MM] [outDir]
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -16,6 +18,13 @@ const opt = (k, d) => { const a = argv.find((x) => x.startsWith('--' + k + '='))
 const full = argv.includes('--full');
 const TEAMS = opt('teams', 'NYB,SLC').split(',');
 const SCHEMES = opt('scheme', 'light,dark').split(',');
+const STYLES = opt('styles', 'skyline,seam').split(',');
+const CLOCK = opt('clock', '19:30').split(':').reduce((a, x) => a * 60 + +x, 0);
+// Each style's marks: its record on Home, the reach a sim would play, how long its drawing takes to settle after a sim.
+const MARKS = {
+  skyline: { record: '.sk-race .big, .sk-hero .match.num', lit: '.sk-deck .sk-scaf.on', settle: 2000 },
+  seam: { record: '.big.W .n, .big.L .n', lit: '.seam .ahead', settle: 800 }
+};
 const outDir = path.resolve(argv.find((a) => !a.startsWith('--')) || path.join(__dirname, 'out'));
 const SIZES = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'phone', width: 390, height: 844 }];
 const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
@@ -59,15 +68,20 @@ const MEASURE = (sel) => {
   const browser = await chromium.launch();
   const problems = [];
   let lowest = null;
+  for (const style of STYLES) {
+  const mk = MARKS[style];
+  if (!mk) { problems.push('no marks for the style ' + style); continue; }
   for (const scheme of SCHEMES) {
     for (const size of SIZES) {
       for (const team of TEAMS) {
         const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, colorScheme: scheme, deviceScaleFactor: 1 });
+        // The style as Settings stores it, before the page's scripts run.
+        await ctx.addInitScript((st) => { try { localStorage.setItem('baseball3.homeStyle', st); } catch (e) { /* none */ } }, style);
         const page = await ctx.newPage();
         const errors = [];
         page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
         page.on('pageerror', (e) => errors.push(String(e)));
-        const tag = scheme + '-' + size.name + '-' + team;
+        const tag = style + '-' + scheme + '-' + size.name + '-' + team;
         const bad = (m) => problems.push(tag + ': ' + m);
         const shot = (name) => page.screenshot({ path: path.join(outDir, 'home-' + tag + '-' + name + '.png') });
         const idle = () => page.waitForFunction(() => !B3.franchise.busy() && document.querySelector('.home') && B3.popup.depth() === 0, null, { timeout: 300000 });
@@ -81,12 +95,14 @@ const MEASURE = (sel) => {
           }
         };
         const sameAsSeason = async (what) => {
-          const got = await page.evaluate(() => {
+          const got = await page.evaluate((sel) => {
             const F = B3.franchise.get(), r = F.season.teams[F.season.user], h = document.querySelector('.home');
-            return { shown: h.dataset.record, real: r.W + '-' + r.L, W: (document.querySelector('.big.W .n') || {}).textContent, L: (document.querySelector('.big.L .n') || {}).textContent,
+            const drawn = Array.prototype.map.call(document.querySelectorAll(sel), (e) => e.textContent.trim()).join('-').replace(/\s+/g, '');
+            return { shown: h.dataset.record, real: r.W + '-' + r.L, drawn: drawn, style: B3.look.style().name,
               date: h.dataset.date, real2: B3.calendar.label(F.season.day, 'long') };
-          });
-          if (got.shown !== got.real || got.W + '-' + got.L !== got.real) bad(what + ': Home shows ' + got.W + '-' + got.L + ', the season is ' + got.real);
+          }, mk.record);
+          if (got.style !== style) bad(what + ': the style is ' + got.style);
+          if (got.shown !== got.real || got.drawn !== got.real) bad(what + ': Home shows ' + got.drawn + ', the season is ' + got.real);
           if (got.date !== got.real2) bad(what + ': Home\'s date ' + got.date + ', the season\'s ' + got.real2);
         };
 
@@ -96,7 +112,8 @@ const MEASURE = (sel) => {
         await shot('welcome');
         await page.evaluate((x) => B3.franchise.start(x.team, { seed: x.seed }).then(() => B3.router.go('#/home', { replace: true })), { team, seed: SEED });
         await idle();
-        await page.waitForTimeout(800); // the poster's colors cross-fade (0.5 s)
+        if (style === 'skyline') await page.evaluate((m) => B3.skyline.at(m), CLOCK);
+        await page.waitForTimeout(mk.settle); // the seam's colors cross-fade (0.5 s); the skyline's time-lapse (1.8 s)
         await sameAsSeason('Opening Day');
         await check('Opening Day');
         await shot('opening');
@@ -104,14 +121,14 @@ const MEASURE = (sel) => {
         // Mid-season: about game 95.
         await page.evaluate(() => B3.franchise.sim(100));
         await idle();
-        await page.waitForTimeout(800);
+        await page.waitForTimeout(mk.settle);
         await sameAsSeason('mid-season');
         await check('mid-season');
         if (size.name === 'desktop') await page.hover('[data-sim="month"]');
         else await page.focus('[data-sim="month"]');
         await page.waitForTimeout(150);
-        const lit = await page.evaluate(() => document.querySelectorAll('.seam .ahead').length);
-        if (!lit) bad('a month\'s reach is not lit on the seam');
+        const lit = await page.evaluate((sel) => document.querySelectorAll(sel).length, mk.lit);
+        if (!lit) bad('a month\'s reach is not lit on Home');
         await shot('mid');
 
         // Sim to a date.
@@ -136,7 +153,7 @@ const MEASURE = (sel) => {
         if (full) {
           await page.evaluate(() => B3.franchise.sim(Infinity));
           await idle();
-          await page.waitForTimeout(800);
+          await page.waitForTimeout(mk.settle);
           await sameAsSeason('the season over');
           await check('the season over');
           await shot('over');
@@ -146,6 +163,7 @@ const MEASURE = (sel) => {
         await ctx.close();
       }
     }
+  }
   }
   await browser.close();
   if (lowest) console.log('lowest contrast: ' + lowest.r + ':1 (needs ' + lowest.need + ') "' + lowest.text + '" in ' + lowest.where);

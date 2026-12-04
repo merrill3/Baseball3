@@ -241,5 +241,5 @@
   }
 
   B3.seam = { tokens: tokens, draw: draw, mini: mini };
-  B3.look.addStyle('seam', { label: 'The seam', home: home, band: band, preview: preview });
+  B3.look.addStyle('seam', { label: 'The seam', note: 'A poster in your colors, the season as a seismograph', home: home, band: band, preview: preview });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

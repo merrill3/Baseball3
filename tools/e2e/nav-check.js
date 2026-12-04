@@ -2,7 +2,9 @@
 // checks the shell: a first visit lands on the welcome page; a new franchise lands on Home; every address opens its page
 // (and the ones that can't open send you on); the tabs; Back returns to the page before; the popup stack (Escape and Back
 // close the top popup only and stay on the page, a page change closes every popup, a choice that changes the page leaves no
-// popup behind in the history); no console errors and no sideways scroll on any page.
+// popup behind in the history); the Home style in Settings (step 3.1 task 9, Session 47: each style applied on a paper page
+// and on Home without a reload, the page kept, the choice stored and kept after a reload, the skyline's sky choice); no
+// console errors and no sideways scroll on any page.
 // Usage: node tools/e2e/nav-check.js [outDir]
 'use strict';
 const path = require('path');
@@ -134,6 +136,55 @@ const PAGES = ['home', 'manage', 'improve', 'finances', 'library', 'new'];
     await expect('New franchise from ☰', 'new', 0);
     await page.goBack();
     await expect('Back from New franchise', 'finances', 0);
+
+    // Home style (step 3.1 task 9): a pick in Settings restyles the page on screen without a reload, keeps the page and is
+    // stored; the skyline is the default and its sky has a choice of its own.
+    const styleNow = () => page.evaluate(() => ({ name: B3.look.style().name, body: document.body.className, stored: localStorage.getItem('baseball3.homeStyle'),
+      mark: window.__navMark === 1 }));
+    await page.evaluate(() => { window.__navMark = 1; }); // a reload would drop it
+    const names = await page.evaluate(() => B3.look.styles().map((x) => x.name));
+    if (names[0] !== 'skyline' || (await styleNow()).name !== 'skyline') bad('the skyline is not the default Home style');
+    if (names.length < 2) bad('only ' + names.length + ' Home style registered');
+    for (const where of ['finances', 'home']) {
+      await page.click('nav.tabs a[data-tab="' + where + '"]');
+      await expect('tab ' + where, where, 0);
+      for (const n of names.slice(1).concat(names[0])) { // to each other style, then back to the default
+        await page.click('[data-act="menu"]');
+        await page.click('.popup [data-act="style-' + n + '"]');
+        await settle();
+        const st = await styleNow();
+        if (st.name !== n || !st.body.split(' ').includes('home-' + n) || st.stored !== n) bad('Home style ' + n + ' on ' + where + ': ' + JSON.stringify(st));
+        if (!st.mark) bad('Home style ' + n + ' reloaded the page');
+        if (!(await page.$('.popup [data-act="style-' + n + '"][aria-pressed="true"]'))) bad('Settings does not mark ' + n + ' as the Home style');
+        if (n === 'skyline') {
+          // The sky's own choice, shown only under the skyline: first pitch, then your clock again.
+          for (const m of ['pitch', 'clock']) {
+            await page.click('.popup [data-act="setting-' + m + '"]');
+            const got = await page.evaluate(() => [B3.skyline.mode(), localStorage.getItem('baseball3.skylineSky')]);
+            if (got[0] !== m || got[1] !== m) bad('the sky follows ' + m + ': got ' + got.join(', '));
+          }
+        } else if (await page.$('.popup [data-act="setting-pitch"]')) bad('the sky\'s choice shows under ' + n);
+        await page.keyboard.press('Escape');
+        await expect('Home style ' + n + ' on ' + where, where, 0);
+        const drawn = await page.evaluate((x) => x.home ? !!document.querySelector(x.n === 'skyline' ? '.home .sk-home' : '.home .poster')
+          : !!document.querySelector('.band:not([hidden]) svg' + (x.n === 'skyline' ? '.sk-mini' : ':not(.sk-mini)')), { n: n, home: where === 'home' });
+        if (!drawn) bad('Home style ' + n + ': ' + where + ' is not drawn in it');
+        if (await overflow()) bad('Home style ' + n + ': ' + where + ' scrolls sideways');
+        await page.screenshot({ path: path.join(outDir, 'nav-' + size.name + '-style-' + n + '-' + where + '.png') });
+      }
+    }
+    // The choice outlives a reload.
+    await page.click('[data-act="menu"]');
+    await page.click('.popup [data-act="style-' + names[1] + '"]');
+    await page.keyboard.press('Escape');
+    await page.reload();
+    await expect('reload', 'home', 0);
+    const kept = await styleNow();
+    if (kept.name !== names[1] || !(await page.$('.home .poster'))) bad('after a reload the Home style is ' + kept.name);
+    await page.click('[data-act="menu"]');
+    await page.click('.popup [data-act="style-' + names[0] + '"]');
+    await page.keyboard.press('Escape');
+    await expect('back to ' + names[0], 'home', 0);
 
     if (await overflow()) bad('page scrolls sideways at the end');
     for (const e of errors) bad('console error: ' + e);

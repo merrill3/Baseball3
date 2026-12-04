@@ -5,7 +5,8 @@
 // B3.sky.team), so the sky's colors change without a redraw. Shapes are generated, never a real building's likeness.
 //
 //   B3.skylineScene.sky(env, uid, id, o)     the whole sky's layer: clouds placed by the date and the city, stars, the moon's
-//                                            real phase (an <svg> string for an absolutely placed layer)
+//                                            real phase (an <svg> string for an absolutely placed layer); o (optional) =
+//                                            { w, h, avoid } keeps the clouds clear of the words' boxes
 //   B3.skylineScene.back(G, team, env, o)    what stands behind the deck: the sun, the lights' glow, the city's horizon and its
 //                                            landmarks, the far grandstand, trees, the park's quirk. G is the deck's geometry
 //                                            { W, H, roof, deck, sc }; it gains topAt (the grandstand's roofline), elY (the El)

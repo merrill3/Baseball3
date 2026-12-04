@@ -20,10 +20,16 @@
     const band = el('div', 'band');
     const body = el('div', 'page-body');
     view.append(head, band, body);
-    const F = B3.franchise.get(), style = B3.look.style();
+    const F = B3.franchise.get();
     redrawBand = null;
-    if (F && style && style.band) {
-      redrawBand = () => { if (band.isConnected) style.band(band, B3.home.content(F.league, F.season)); };
+    // The band follows the current style (it can change in Settings while the page is open).
+    if (F && B3.look.style()) {
+      redrawBand = () => {
+        const style = B3.look.style();
+        if (!band.isConnected) return;
+        band.hidden = !style.band;
+        if (style.band) style.band(band, B3.home.content(F.league, F.season));
+      };
       redrawBand();
     } else band.hidden = true;
     return body;
