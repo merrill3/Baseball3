@@ -35,6 +35,39 @@
   const spring = (v) => v.m === 4 || (v.m === 5 && v.d < 20);
   const summer = (v) => v.m >= 6 && v.m <= 8;
   const seedOf = (id) => (id || 'X').split('').reduce((a, ch, i) => a + ch.charCodeAt(0) * (i + 13), 0);
+  // A rectangle as a sub-path, so a whole layer of shapes is one <path> (cheap to build and to draw).
+  const rp = (x, y, w, h) => 'M' + f1(x) + ',' + f1(y) + 'h' + f1(Math.max(0, w)) + 'v' + f1(Math.max(0, h)) + 'h' + f1(-Math.max(0, w)) + 'Z';
+  // How strongly the low sun catches edges (the same rule as the deck's rim light).
+  const rimOf = (v) => (v.e > -3 && v.e < 26 ? Math.max(0, 0.85 - Math.abs(v.e - 5) / 24) : 0);
+  // Buildings with depth (Session 48, the owner's note "more natural"): each block gets a shaded face away from the sun (the
+  // right one in the morning, the left in the evening), a lit edge toward it at the low sun, a grid of dark glass by day and
+  // lit windows (warm and a few cool) once the city's lights are on. The windows draw from their own generator, so the
+  // shapes stay the same from day to night. Claude's defaults.
+  function blocks(v, sc, seed, fill, o) {
+    const rw = rng(seed), A = { b: '', s: '', l: '', w: '', c: '' }, sunL = !!v.morning, wins = (o && o.wins) || 1;
+    return {
+      add(x, y, w, h) {
+        if (w <= 0 || h <= 0) return;
+        A.b += rp(x, y, w, h);
+        const fw = Math.max(1, w * 0.3);
+        A.s += rp(sunL ? x + w - fw : x, y, fw, h);
+        A.l += rp(sunL ? x : x + w - 0.9, y, 0.9, h);
+        if (v.city && h > 9 * sc && w > 3) {
+          const p = (v.late ? 0.1 : 0.32) * wins;
+          for (let yy = y + 2.5 * sc; yy < y + h - 2; yy += 3.2 * sc) for (let xx = x + 0.9 * sc; xx < x + w - 1.6 * sc; xx += 2.6 * sc) {
+            const q = rw();
+            if (q < p) { if (q < p * 0.85) A.w += rp(xx, yy, 1.2 * sc, 1.4 * sc); else A.c += rp(xx, yy, 1.2 * sc, 1.4 * sc); }
+          }
+        }
+      },
+      out(glass, shadeA) {
+        const rim = rimOf(v);
+        return P(A.b, fill) + (glass ? P(A.b, glass) : '') + P(A.s, 'var(--night)', ' opacity="' + (shadeA || 0.22) + '"') +
+          (rim > 0.05 ? P(A.l, 'var(--rim)', ' opacity="' + (rim * 0.7).toFixed(2) + '"') : '') +
+          (A.w ? P(A.w, 'var(--lamp)', ' opacity=".62"') : '') + (A.c ? P(A.c, '#cfe0ff', ' opacity=".42"') : '');
+      }
+    };
+  }
 
   // ---- The whole sky: clouds, stars, the moon ----
   // o (optional) = { w, h, avoid: [[x0, y0, x1, y1], ...] } in pixels: the sky's size and the words' boxes, so a bright cloud
@@ -99,13 +132,33 @@
   // The far grandstand's height at its middle and its ends (px at scale 1); the city's horizon starts at the middle's roof.
   const STANDH = { classic: [22, 30], modern: [20, 34], open: [12, 18], roof: [20, 30], bleachers: [10, 14] };
 
+  // The crowd: two tiles of specks (shirts and faces, a share in the team's color) of different sizes laid over each other, so
+  // the repeat doesn't show. Claude's default.
+  function crowd(uid, sc) {
+    const cols = ['#d9cbb8', '#8d97aa', 'var(--sk-c0)', '#b49d86', '#eee8dc', 'var(--sk-c1)'];
+    let out = '';
+    for (const [id, w, h, n, seed] of [['c1', 23, 7, 16, 3], ['c2', 17, 5, 10, 8]]) {
+      const r = rng(seed), hh = h * sc;
+      out += '<pattern id="' + id + uid + '" width="' + w + '" height="' + f1(hh) + '" patternUnits="userSpaceOnUse">';
+      for (let i = 0; i < n; i++) out += '<rect x="' + f1(r() * (w - 1)) + '" y="' + f1(r() * (hh - 1)) + '" width="1.1" height="1.2" fill="' + cols[Math.floor(r() * cols.length)] + '" opacity=".6"/>';
+      out += '</pattern>';
+    }
+    return out;
+  }
+
   function back(G, team, v, o) {
     const sp = sceneOf(team), sc = G.sc, W = G.W, uid = o.uid || 'x';
+    G.uid = uid;
     const fb = G.roof - (STANDH[sp.stand || 'modern'][0] - 3) * sc;
     const r = rng(seedOf(team.id) * 31);
     let s = '<defs><radialGradient id="sun' + uid + '"><stop offset=".25" stop-color="var(--sun)" stop-opacity=".9"/><stop offset=".6" stop-color="var(--sun)" stop-opacity=".25"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="dome' + uid + '"><stop offset="0" stop-color="var(--lamp)" stop-opacity=".32"/><stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="wat' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--water-2)"/><stop offset="1" stop-color="var(--water)"/></linearGradient></defs>';
+      '<linearGradient id="wat' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--water-2)"/><stop offset="1" stop-color="var(--water)"/></linearGradient>' +
+      // The haze at the horizon (the air between here and the city), the stand's shade toward its foot, dark glass by day.
+      '<linearGradient id="hz' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky-3)" stop-opacity="0"/><stop offset="1" stop-color="var(--sky-3)" stop-opacity="' + (v.e > -6 ? 0.5 : 0.3) + '"/></linearGradient>' +
+      '<linearGradient id="sd' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--night)" stop-opacity="0"/><stop offset="1" stop-color="var(--night)" stop-opacity=".5"/></linearGradient>' +
+      '<pattern id="wg' + uid + '" width="' + f1(2.6 * sc) + '" height="' + f1(3.2 * sc) + '" patternUnits="userSpaceOnUse"><rect x="' + f1(0.6 * sc) + '" y="' + f1(0.8 * sc) + '" width="' + f1(1.3 * sc) + '" height="' + f1(1.6 * sc) + '" fill="var(--night)" opacity=".2"/></pattern>' +
+      crowd(uid, sc) + '</defs>';
     // The sun, low over the horizon: rising on the left (east), setting on the right.
     if (v.sunUp) {
       const fr = clamp((v.min - v.rise) / (v.set - v.rise), 0, 1), sx = W * (0.5 - 0.44 * Math.cos(Math.PI * fr)), sy = fb - v.e * (fb - 14) / 30, rr = 13 * sc;
@@ -122,18 +175,26 @@
   function far(G, sp, v, r, fb, uid) {
     const W = G.W, sc = G.sc;
     let s = '';
-    function towers(k, neon) {
-      let out = '', x = 0;
+    // The city: a hazier row of towers behind (bluer, fewer lights) and the main row in front, each block with its faces and
+    // windows (blocks()); some tall ones step back at the top or carry a mast; the Strip's tops glow in neon.
+    function towers(k, neon, behind) {
+      const B = blocks(v, sc, seedOf(sp.h + k) + (behind ? 7 : 0), behind ? 'var(--far-2)' : 'var(--far)', { wins: behind ? 0.45 : 1 });
+      const rn = rng(seedOf(sp.h) + (behind ? 91 : 5));
+      let x = behind ? -4 * sc : 0, extra = '';
       while (x < W) {
-        const w = (5 + r() * 12) * sc, core = Math.exp(-Math.pow((x / W - 0.32) / 0.15, 2)) + 0.5 * Math.exp(-Math.pow((x / W - 0.78) / 0.08, 2));
-        const h = Math.min(80, 6 + r() * 14 + core * (18 + r() * 40)) * sc * k;
-        out += R(x, fb - h, w - 0.8, h, 'var(--far)');
-        if (h > 46 * sc && r() < 0.5) out += R(x + w / 2 - 0.6, fb - h - 8 * sc, 1.2, 8 * sc, 'var(--far)');
-        if (neon && v.city && r() < 0.5) out += R(x, fb - h, w - 0.8, 2, r() < 0.6 ? 'var(--sk-c0)' : 'var(--lamp)', ' opacity=".9"');
-        else if (v.city && h > 18 * sc) for (let q = 0; q < 4; q++) if (r() < (v.late ? 0.2 : 0.65)) out += R(x + 1 + r() * (w - 4), fb - h + 4 + r() * (h - 8), 1.2, 1.2, 'var(--lamp)', ' opacity=".5"');
+        const w = (5 + r() * 12) * sc * (behind ? 0.85 : 1), core = Math.exp(-Math.pow((x / W - 0.32) / 0.15, 2)) + 0.5 * Math.exp(-Math.pow((x / W - 0.78) / 0.08, 2));
+        const h = Math.min(80, 6 + r() * 14 + core * (18 + r() * 40)) * sc * k * (behind ? 1.12 : 1), bw = w - 0.8, top = fb - h;
+        B.add(x, top, bw, h);
+        const crown = r();
+        if (h > 34 * sc && crown < 0.4) { // a setback, sometimes with a mast on it
+          const cwid = bw * (0.45 + r() * 0.25), ch = (4 + r() * 8) * sc;
+          B.add(x + (bw - cwid) / 2, top - ch, cwid, ch);
+          if (r() < 0.5) extra += rp(x + bw / 2 - 0.5, top - ch - 7 * sc, 1, 7 * sc);
+        } else if (h > 46 * sc && crown < 0.7) extra += rp(x + bw / 2 - 0.6, top - 8 * sc, 1.2, 8 * sc);
+        if (neon && v.city && rn() < 0.6) B.neon = (B.neon || '') + '<rect x="' + f1(x) + '" y="' + f1(top) + '" width="' + f1(bw) + '" height="2" fill="' + (rn() < 0.6 ? 'var(--sk-c0)' : 'var(--lamp)') + '" opacity=".85"/>';
         x += w;
       }
-      return out;
+      return B.out(behind ? null : 'url(#wg' + uid + ')', behind ? 0.12 : 0.24) + (extra ? P(extra, behind ? 'var(--far-2)' : 'var(--far)') : '') + (B.neon || '');
     }
     function ridge(lo, hi, stepLo, stepHi, smooth) {
       let x = -10, d = 'M-10,' + f1(fb);
@@ -147,13 +208,22 @@
       } else for (const p of pts) d += ' L' + f1(p[0]) + ',' + f1(p[1]);
       return { d: d + ' L' + f1(W + 10) + ',' + f1(fb) + ' Z', pts: pts };
     }
+    // The slopes turned from the sun in shade (facing east in the evening, west in the morning).
+    function facets(pts, a) {
+      let d = '';
+      for (let i = 1; i < pts.length; i++) {
+        const p = pts[i - 1], q = pts[i], rising = q[1] < p[1];
+        if (rising !== !!v.morning) d += 'M' + f1(p[0]) + ',' + f1(p[1]) + 'L' + f1(q[0]) + ',' + f1(q[1]) + 'L' + f1(q[0]) + ',' + f1(fb) + 'L' + f1(p[0]) + ',' + f1(fb) + 'Z';
+      }
+      return d ? P(d, 'var(--night)', ' opacity="' + a + '"') : '';
+    }
     const h = sp.h;
     if (has(sp, 'volcano')) s += X.volcano(G, v, r, fb);
     if (h === 'mountains' || h === 'desert') {
       const hi = h === 'mountains' ? 1 : 0.55, b = ridge(20 * hi, 74 * hi, 10, 34), f = ridge(10 * hi, 46 * hi, 9, 26);
-      s += P(b.d, 'var(--far-2)');
+      s += P(b.d, 'var(--far-2)') + facets(b.pts, 0.16);
       if (h === 'mountains') for (const p of b.pts) if (fb - p[1] > 52 * sc) s += P('M' + f1(p[0] - 7 * sc) + ',' + f1(p[1] + 7 * sc) + ' L' + f1(p[0]) + ',' + f1(p[1]) + ' L' + f1(p[0] + 7 * sc) + ',' + f1(p[1] + 7 * sc) + ' l-3,-1.5 l-2.5,2 l-2,-1.6 Z', 'var(--snow)');
-      s += P(f.d, 'var(--far)');
+      s += P(f.d, 'var(--far)') + facets(f.pts, 0.2);
     } else if (h === 'mesas') {
       for (const [k, fill] of [[0.9, 'var(--far-2)'], [0.6, 'var(--far)']]) {
         let x = -20;
@@ -174,9 +244,10 @@
       for (let x = 0; x <= W; x += 6) d += ' L' + x + ',' + f1(fb - (5 + Math.sin(x / 23) * 1.5 + (r() < 0.25 ? 3 + r() * 3 : 0)) * sc);
       s += P(d + ' L' + f1(W) + ',' + f1(fb) + ' Z', 'var(--far)');
     }
-    if (h === 'towers') s += towers(sp.k || 1, false);
+    if (h === 'towers') s += towers((sp.k || 1) * 0.92, false, true) + towers(sp.k || 1, false);
     if (sp.k2 === 'towers') s += towers(sp.k || 0.6, false);
     if (sp.k2 === 'neon') s += towers(sp.k || 0.9, true);
+    s += R(0, fb - 70 * sc, W, 70 * sc + 1, 'url(#hz' + uid + ')');
     s += R(0, fb, W, G.roof - fb, 'var(--far)');
     for (const k of sp.x || []) if (k !== 'volcano' && X[k]) s += X[k](G, v, r, fb, uid);
     if (sp.quirk && Q[sp.quirk] && Q[sp.quirk].far) s += Q[sp.quirk].far(G, v, r, fb);
@@ -218,14 +289,15 @@
     },
     rowhouses: (G, v, r, fb) => { // a row of narrow houses with chimneys
       const sc = G.sc;
+      const B = blocks(v, sc, 21, 'var(--far)', { wins: 1.4 });
       let s = '', x = G.W * 0.02;
       while (x < G.W * 0.3) {
         const w = 9 * sc, h = (16 + r() * 4) * sc;
-        s += R(x, fb - h, w - 0.6, h, 'var(--far)') + R(x + w * 0.6, fb - h - 4 * sc, 2 * sc, 4 * sc, 'var(--far)');
-        if (v.city && r() < 0.6) s += R(x + 2 * sc, fb - h + 4 * sc, 2 * sc, 2.5 * sc, 'var(--lamp)', ' opacity=".55"');
+        B.add(x, fb - h, w - 0.6, h);
+        s += R(x + w * 0.6, fb - h - 4 * sc, 2 * sc, 4 * sc, 'var(--far)');
         x += w;
       }
-      return s;
+      return B.out(null, 0.26) + s;
     },
     signs: (G, v, r, fb) => { // honky-tonk signs, glowing at night
       const sc = G.sc, cols = ['#ff5a5a', '#ffd34d', '#5ad1ff', '#ff7ad9', '#7dff8a'];
@@ -326,46 +398,87 @@
   }
 
   // ---- The far grandstand, by style ----
+  // Session 48 (the owner's note, "more natural"): a stand with its parts, not one flat shape: the seats in the team's color,
+  // the crowd (full in the stadium's hours, a scattering otherwise), rows following the stand's line, aisles, the concourse
+  // between the tiers with its railing (lit at night), shade toward the foot, the canopy's shadow on the top rows. Claude's
+  // defaults.
   function stand(G, sp, v, o) {
-    const W = G.W, sc = G.sc, base = G.roof, st = STANDH[sp.stand] ? sp.stand : 'modern', N = 64, q = sp.quirk;
+    const W = G.W, sc = G.sc, base = G.roof, st = STANDH[sp.stand] ? sp.stand : 'modern', N = 64, q = sp.quirk, uid = o.uid || 'x';
     const lo = STANDH[st][0], hi = STANDH[st][1];
     const topAt = (x) => {
       const u = Math.abs(x / W - 0.5) * 2;
       return base - (lo + (hi - lo) * (q === 'ravine' ? u : u * u)) * sc;
     };
     const line = (dy) => { let d = ''; for (let i = 0; i <= N; i++) { const x = W * i / N; d += (i ? ' L' : 'M') + f1(x) + ',' + f1(topAt(x) - dy); } return d; };
+    // The seats start under the arcade or the canopy; f (0 .. 1) runs from there to the stand's foot.
+    const seatTop = (st === 'classic' ? 14 : st === 'modern' || st === 'roof' ? 2.5 : 1.2) * sc;
+    const seatAt = (x, f) => { const y0 = topAt(x) + seatTop; return y0 + f * (base - y0); };
+    const row = (f, dy) => { let d = ''; for (let i = 0; i <= 24; i++) { const x = W * i / 24; d += (i ? 'L' : 'M') + f1(x) + ',' + f1(seatAt(x, f) + (dy || 0)); } return d; };
+    const rim = rimOf(v), tiers = st !== 'bleachers' && st !== 'open';
     let s = '', d = 'M0,' + f1(base);
     if (st === 'bleachers') for (let x = 0; x <= W; x += 8 * sc) d += ' L' + f1(x) + ',' + f1(topAt(x)) + ' L' + f1(x + 8 * sc) + ',' + f1(topAt(x));
     else for (let i = 0; i <= N; i++) { const x = W * i / N; d += ' L' + f1(x) + ',' + f1(topAt(x)); }
     d += ' L' + f1(W) + ',' + f1(base) + ' Z';
     s += P(d, 'var(--mid)');
-    s += P(d, 'var(--sk-c0)', ' opacity="' + (v.lit ? 0.22 : 0.14) + '"'); // the seats, in the team's first color
+    s += P(d, 'var(--sk-c0)', ' opacity="' + (v.lit ? 0.2 : 0.13) + '"'); // the seats, in the team's (softened) first color
+    const full = v.game ? 0.95 : 0.22;
+    s += P(d, 'url(#c1' + uid + ')', ' opacity="' + full + '"') + P(d, 'url(#c2' + uid + ')', ' opacity="' + full * 0.8 + '"');
+    // Rows and aisles.
+    const nRows = Math.max(3, Math.round((lo * sc - seatTop) / (2.6 * sc)));
+    let rows = '';
+    for (let k = 1; k < nRows; k++) rows += row(k / nRows);
+    s += P(rows, 'none', ' stroke="var(--night)" stroke-width=".6" opacity=".3"');
+    let aisles = '';
+    for (let x = 13 * sc; x < W; x += 26 * sc) aisles += 'M' + f1(x) + ',' + f1(seatAt(x, 0)) + 'V' + f1(base);
+    s += P(aisles, 'none', ' stroke="var(--night)" stroke-width="' + f1(0.9 * sc) + '" opacity=".28"');
+    // The concourse between the tiers, its railing in front, and the light from its openings after dark.
+    if (tiers) {
+      s += P(row(0.48), 'none', ' stroke="var(--night)" stroke-width="' + f1(2.4 * sc) + '" opacity=".5"');
+      if (v.lit || v.city) s += P(row(0.48), 'none', ' stroke="var(--lamp)" stroke-width="' + f1(1.1 * sc) + '" stroke-dasharray="' + f1(2.5 * sc) + ' ' + f1(3.5 * sc) + '" opacity="' + (v.lit ? 0.6 : 0.3) + '"');
+      s += P(row(0.48, -1.6 * sc), 'none', ' stroke="' + (rim > 0.05 ? 'var(--rim)' : '#ffffff') + '" stroke-width=".6" opacity="' + (rim > 0.05 ? (0.3 + rim * 0.4).toFixed(2) : 0.14) + '"');
+    }
+    // The rail along the front of the top rows.
+    s += P(row(0, -0.6), 'none', ' stroke="' + (rim > 0.05 ? 'var(--rim)' : '#ffffff') + '" stroke-width=".5" stroke-dasharray="' + f1(0.6) + ' ' + f1(1.8 * sc) + '" opacity="' + (rim > 0.05 ? (0.25 + rim * 0.4).toFixed(2) : 0.12) + '"');
+    s += P(d, 'url(#sd' + uid + ')');
     if (st === 'classic') { // an arcade of arches along the top, glowing from the concourse at night
+      let arch = '';
       for (let x = 6; x < W - 6; x += 11 * sc) {
         const ty = topAt(x) + 4 * sc;
-        s += P('M' + f1(x) + ',' + f1(ty + 9 * sc) + ' v' + f1(-6 * sc) + ' a' + f1(3 * sc) + ',' + f1(3 * sc) + ' 0 0 1 ' + f1(6 * sc) + ',0 v' + f1(6 * sc) + ' Z', v.lit ? 'var(--lamp)' : 'var(--mid-2)', v.lit ? ' opacity=".42"' : '');
+        arch += 'M' + f1(x) + ',' + f1(ty + 9 * sc) + ' v' + f1(-6 * sc) + ' a' + f1(3 * sc) + ',' + f1(3 * sc) + ' 0 0 1 ' + f1(6 * sc) + ',0 v' + f1(6 * sc) + ' Z';
       }
+      s += P(arch, v.lit ? 'var(--lamp)' : 'var(--mid-2)', v.lit ? ' opacity=".42"' : '');
+      if (!v.lit) s += P(arch, 'var(--night)', ' opacity=".35" transform="translate(' + f1(v.morning ? 1.2 * sc : -1.2 * sc) + ' 0)"'); // the arches' depth
       s += P(line(1.5 * sc), 'none', ' stroke="var(--mid)" stroke-width="' + f1(3 * sc) + '"');
+      s += P(line(3 * sc), 'none', ' stroke="' + (rim > 0.05 ? 'var(--rim)' : 'var(--mid-2)') + '" stroke-width=".8" opacity="' + (rim > 0.05 ? (0.4 + rim * 0.5).toFixed(2) : 0.8) + '"'); // the cornice
     } else if (st === 'modern' || st === 'roof') { // a roof canopy floating on struts
-      let top = '', under = '';
+      let top = '', under = '', edge = '';
       for (let i = 0; i <= N; i++) {
         const x = W * i / N, swell = st === 'modern' ? 1 + 0.6 * Math.sin(Math.PI * i / N) : 1;
         top += (i ? ' L' : 'M') + f1(x) + ',' + f1(topAt(x) - 8 * sc * swell);
         under = ' L' + f1(x) + ',' + f1(topAt(x) - 5.5 * sc) + under;
+        edge += (i ? ' L' : 'M') + f1(x) + ',' + f1(topAt(x) - 5.5 * sc);
       }
+      s += P(line(-2.5 * sc), 'none', ' stroke="var(--night)" stroke-width="' + f1(4 * sc) + '" opacity=".3"'); // its shadow on the top rows
+      let struts = '';
+      for (let x = 4; x < W; x += 24 * sc) struts += 'M' + f1(x) + ',' + f1(topAt(x) + 1) + 'V' + f1(topAt(x) - 6) + 'M' + f1(x) + ',' + f1(topAt(x) - 1) + 'L' + f1(x + 8 * sc) + ',' + f1(topAt(x + 8 * sc) - 6.5 * sc);
+      s += P(struts, 'none', ' stroke="var(--mid)" stroke-width="1.2"');
       s += P(top + under + ' Z', 'var(--mid)');
-      for (let x = 4; x < W; x += 24 * sc) s += R(x, topAt(x) - 6, 1.2, 7, 'var(--mid)');
-      if (v.lit) s += P(line(5 * sc), 'none', ' stroke="var(--lamp)" stroke-width="1" opacity=".55"');
+      s += P(edge, 'none', ' stroke="' + (v.lit ? 'var(--lamp)' : 'var(--mid-2)') + '" stroke-width="1" opacity="' + (v.lit ? 0.55 : 0.7) + '"'); // the canopy's underside
+      if (rim > 0.05) s += P(top, 'none', ' stroke="var(--rim)" stroke-width=".8" opacity="' + (0.35 + rim * 0.5).toFixed(2) + '"');
       if (st === 'roof') { // the retractable roof's arch, its panels open
         const ax0 = W * 0.08, ax1 = W * 0.92, ay = base - (hi + 34) * sc - 30 * sc, y0 = topAt(ax0) - 8 * sc, y1 = topAt(ax1) - 8 * sc;
         s += P('M' + f1(ax0) + ',' + f1(y0) + ' Q' + f1(W / 2) + ',' + f1(ay) + ' ' + f1(ax1) + ',' + f1(y1), 'none', ' stroke="var(--mid)" stroke-width="' + f1(4 * sc) + '"');
+        if (rim > 0.05) s += P('M' + f1(ax0) + ',' + f1(y0 - 2 * sc) + ' Q' + f1(W / 2) + ',' + f1(ay - 2 * sc) + ' ' + f1(ax1) + ',' + f1(y1 - 2 * sc), 'none', ' stroke="var(--rim)" stroke-width=".7" opacity="' + (0.3 + rim * 0.4).toFixed(2) + '"');
+        let ribs = '';
         for (let k = 1; k < 8; k++) {
           const t = k / 8, bx = (1 - t) * (1 - t) * ax0 + 2 * (1 - t) * t * W / 2 + t * t * ax1, by = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * ay + t * t * y1;
-          s += R(bx - 0.6, by, 1.2, topAt(bx) - by - 6 * sc, 'var(--mid)', ' opacity=".7"');
+          ribs += rp(bx - 0.6, by, 1.2, topAt(bx) - by - 6 * sc);
         }
+        s += P(ribs, 'var(--mid)', ' opacity=".7"');
       }
-    }
-    if (v.lit) for (let row = 0; row < 2; row++) for (let x = 2 + row * 3; x < W; x += 6) s += R(x, topAt(x) + (st === 'classic' ? 15 + row * 5 : 5 + row * 6) * sc, 1.6, 1, 'var(--lamp)', ' opacity="' + (0.3 - row * 0.1) + '"');
+    } else if (rim > 0.05) s += P(line(0.3), 'none', ' stroke="var(--rim)" stroke-width=".7" opacity="' + (0.3 + rim * 0.4).toFixed(2) + '"');
+    // The lights under the overhang, along the upper rows, when the stadium is lit.
+    if (v.lit) for (let k = 0; k < 2; k++) s += P(row(0.12 + k * 0.62), 'none', ' stroke="var(--lamp)" stroke-width="1" stroke-dasharray="1.6 4.4" opacity="' + (0.32 - k * 0.1) + '"');
     // Dressing for Opening Day and the Fourth of July: bunting in the team's colors along the grandstand's front.
     if (o.bunting) for (let x = 6; x < W - 10; x += 16 * sc) {
       const by = topAt(x) + 2 * sc;
@@ -401,8 +514,12 @@
           const ang = -Math.PI * (0.1 + a * 0.13), len = 11 * sc;
           s += P('M' + f1(tx) + ',' + f1(ty) + ' q' + f1(Math.cos(ang) * len * 0.6) + ',' + f1(Math.sin(ang) * len * 0.6 - 3) + ' ' + f1(Math.cos(ang) * len) + ',' + f1(Math.sin(ang) * len * 0.5 + 4), 'none', ' stroke="var(--mid)" stroke-width="' + f1(1.6 * sc) + '" stroke-linecap="round"');
         }
-      } else if (t === 'pines') {
-        for (let l = 0; l < 4; l++) { const w = (9 - l * 1.8) * sc, y = base - l * h * 0.24; s += P('M' + f1(x - w) + ',' + f1(y) + ' L' + f1(x) + ',' + f1(y - h * 0.42) + ' L' + f1(x + w) + ',' + f1(y) + ' Z', 'var(--mid)'); }
+      } else if (t === 'pines') { // tiers of boughs, the side toward the sun a shade lighter
+        for (let l = 0; l < 4; l++) {
+          const w = (9 - l * 1.8) * sc, y = base - l * h * 0.24, sx = v.morning ? -w : w;
+          s += P('M' + f1(x - w) + ',' + f1(y) + ' L' + f1(x) + ',' + f1(y - h * 0.42) + ' L' + f1(x + w) + ',' + f1(y) + ' Z', 'var(--mid)');
+          s += P('M' + f1(x) + ',' + f1(y - h * 0.42) + ' L' + f1(x + sx) + ',' + f1(y) + ' L' + f1(x) + ',' + f1(y) + ' Z', 'var(--mid-2)', ' opacity=".55"');
+        }
       } else if (t === 'saguaro') {
         const cw = 3.4 * sc, arm = ' stroke="var(--mid)" stroke-width="' + f1(cw * 0.85) + '" stroke-linecap="round" stroke-linejoin="round"';
         s += R(x - cw / 2, base - h * 1.2, cw, h * 1.2, 'var(--mid)', ' rx="' + f1(cw / 2) + '"');
@@ -412,6 +529,9 @@
         const cr = (7 + r() * 5) * sc, cy = base - h * 0.55 - cr * 0.6;
         s += R(x - 0.8, base - h * 0.55, 1.6, h * 0.55, 'var(--mid)');
         s += '<circle cx="' + f1(x) + '" cy="' + f1(cy) + '" r="' + f1(cr) + '" fill="var(--mid)"/><circle cx="' + f1(x - cr * 0.6) + '" cy="' + f1(base - h * 0.5) + '" r="' + f1(cr * 0.7) + '" fill="var(--mid)"/><circle cx="' + f1(x + cr * 0.6) + '" cy="' + f1(base - h * 0.5) + '" r="' + f1(cr * 0.7) + '" fill="var(--mid)"/>';
+        // The crown lit from the sun's side, shaded underneath.
+        const lx = x + (v.morning ? -1 : 1) * cr * 0.3;
+        s += '<circle cx="' + f1(lx) + '" cy="' + f1(cy - cr * 0.3) + '" r="' + f1(cr * 0.62) + '" fill="var(--mid-2)" opacity=".6"/><ellipse cx="' + f1(x) + '" cy="' + f1(base - h * 0.42) + '" rx="' + f1(cr * 1.3) + '" ry="' + f1(cr * 0.35) + '" fill="var(--night)" opacity=".25"/>';
         const bloom = sp.bloom && blossom;
         if (t === 'orchard' && (bloom || fruit)) for (let b = 0; b < 9; b++) {
           s += '<circle cx="' + f1(x + (r() - 0.5) * cr * 2) + '" cy="' + f1(cy + (r() - 0.5) * cr * 1.4) + '" r="' + (bloom ? 1.3 : 1.1) + '" fill="' + (bloom ? '#ffc4d6' : sp.fruit) + '" opacity="' + (v.e > -4 ? 0.9 : 0.35) + '"/>';
@@ -424,12 +544,12 @@
   // ---- The odd five parks' quirks ----
   const Q = {
     cornerlot: { mid: (G, v, topAt) => { // the city block over the tall right-field wall, rooftop water towers
-      const W = G.W, sc = G.sc, base = G.roof, rb = rng(5);
+      const W = G.W, sc = G.sc, base = G.roof, rb = rng(5), B = blocks(v, sc, 55, 'var(--mid)', { wins: 1.1 });
       let s = '', bx = W * 0.8;
       while (bx < W) {
         const bw = (12 + rb() * 14) * sc, bh = (44 + rb() * 20) * sc, by = base - bh;
-        s += R(bx, by, bw - 1, bh, 'var(--mid)');
-        if (v.city) for (let wy = by + 4; wy < topAt(bx) - 2; wy += 5 * sc) for (let wx = bx + 2; wx < bx + bw - 3; wx += 4 * sc) if (rb() < (v.late ? 0.15 : 0.4)) s += R(wx, wy, 1.5, 1.6, 'var(--lamp)', ' opacity=".5"');
+        B.add(bx, by, bw - 1, bh);
+        s += R(bx - 0.5, by, bw, 1.6 * sc, 'var(--mid)'); // the cornice
         if (rb() < 0.7) {
           const tx = bx + bw * 0.5, ty = by - 12 * sc;
           s += P('M' + f1(tx - 3.5 * sc) + ',' + f1(by) + ' L' + f1(tx - 3 * sc) + ',' + f1(ty + 7 * sc) + ' M' + f1(tx + 3.5 * sc) + ',' + f1(by) + ' L' + f1(tx + 3 * sc) + ',' + f1(ty + 7 * sc), 'none', ' stroke="var(--mid)" stroke-width="1.2"');
@@ -437,7 +557,7 @@
         }
         bx += bw;
       }
-      return s;
+      return B.out('url(#wg' + (G.uid || 'x') + ')', 0.3) + s;
     } },
     elevated: { mid: (G) => { // the El's girder track across right-center, on steel legs
       const W = G.W, sc = G.sc, y = G.roof - 50 * sc;
