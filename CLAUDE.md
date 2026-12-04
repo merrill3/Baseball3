@@ -4,10 +4,15 @@ Diamond Dash (working title, owner's choice) is a browser baseball game built fr
 
 ## Read first
 1. `docs/plan.md`: the **Stopped at:** line, the roadmap and the current milestone. Do only the current milestone or step.
-2. `DESIGN.md`: every product decision, labeled by who made it.
-3. `ARCHITECTURE.md`: folders, load order, the engine and saving designs, testing.
-4. `README.md`: how to open the game and run the tests.
-5. `docs/proposal.md`: the Session 1 proposal the owner confirmed (history; the reasons behind DESIGN.md).
+2. `state.md`: the session log for the current step (sections 82 on); read the last hand-off.
+3. `DESIGN.md`: every product decision, labeled by who made it. Section 10 (ratings) is long: it has subheadings 10.1–10.11, so read only the part you need.
+4. `ARCHITECTURE.md`: folders, load order, the engine and saving designs, testing.
+5. `README.md`: how to open the game and run the tests.
+6. `docs/proposal.md`: the Session 1 proposal the owner confirmed (history; the reasons behind DESIGN.md).
+
+`node tools/docs-index.js` prints every doc's headings with line numbers (`--grep=word`, `--depth=N`, or name files), so you can read one part with an offset instead of a whole file.
+
+**History lives in `docs/archive/`** (moved there unchanged in the docs-restructure session, Dec 4): the detailed plans of the done milestones M1 and M2 (`plan-M1-M2.md`), `state.md` sections 1–81 with their numbers kept (`state-sections-1-81.md`), and the older Docs version notes (`docs-versions.md`). Read them only when you need the reason behind a past decision; search them first.
 
 ## Hard rules (carried from Baseball1 as Claude's defaults; the owner chose to keep them, Session 3)
 - No build step and no dependencies. Plain scripts on one global namespace, **`B3`**, loaded by `index.html` in a fixed order. It must work opened straight from disk (`file://`): no ES modules, no web workers, no fetching local files.

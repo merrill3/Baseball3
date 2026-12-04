@@ -48,6 +48,7 @@ How the code is organized and the rules every file follows. Decisions about what
 | `tools/tests/rules.test.js` | the hard-rule checks above |
 | `tools/tests/core.test.js` | the core scripts load in Node and define `B3` |
 | `tools/e2e/boot-check.js` | Playwright: opens `index.html` from `file://` at 1280×800 and 390×844; checks the title shows, no console errors, no sideways scroll |
+| `tools/docs-index.js` | `node tools/docs-index.js [files] [--depth=3] [--grep=word]`: prints the docs' headings with line numbers, `docs/archive/` included (checks nothing; the docs-restructure session) |
 
 **Built (M1 step 1.1: rules and game loop)**, loaded in this order after `b3.js`
 
