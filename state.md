@@ -1560,9 +1560,9 @@ Branch `ccr-d9d0d48d-fgvvh1` (pushed), merged into `main` with the owner's OK.
 - After the owner's note (the crane didn't read as a crane): the crane is redrawn as a tower crane (a lattice mast, the cab, a lattice jib and counter-jib with the counterweight, the peak and its pendant lines, the trolley, cable, hook and two slings holding the piece in your color; the red light at the peak and the cab's window lit after dark), set further from the hook (24 px times the scale) so the jib reads. Why: the owner offered "more artistic or replace it"; the crane keeps the proposal's idea (the season builds the ballpark), so Claude made it read first. Replacing it is still open if it doesn't work for the owner.
 
 ## 88. Hand-off for Session 48
-Branch `ccr-ecc0dc8e-j3s651` (pushed). Not merged into `main`: that needs the owner's OK.
+Branch `ccr-ecc0dc8e-j3s651` (pushed), merged into `main` with the owner's OK.
 
-**Waiting on the owner:** the OK to merge; a look at the skyline (open `index.html`, start a franchise, watch the sky at different times of day, sim a week, open Settings ⚙ → Home style to switch to the seam and back, try "The sky follows: First pitch"); whether the sky should follow your clock (the default now) or first pitch.
+**Waiting on the owner:** a look at the skyline (open `index.html`, start a franchise, watch the sky at different times of day, sim a week, open Settings ⚙ → Home style to switch to the seam and back, try "The sky follows: First pitch"); whether the sky should follow your clock (the default now) or first pitch.
 
 **Before you start:** set `/effort ultracode` at high (docs/plan.md, "M3's effort levels").
 
