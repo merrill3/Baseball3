@@ -1,9 +1,9 @@
-**Docs version: 157** (2026-12-04): Session 48: step 3.1 tasks 10-12 (the pinstripes and the jersey as Home styles, teams-check, the narrow top bar, the docs). Older notes: `docs/archive/docs-versions.md`.
+**Docs version: 158** (2026-12-04): Session 48 merged into `main` with the owner's OK; the color-scheme tag for Samsung Internet's dark mode. Older notes: `docs/archive/docs-versions.md`.
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan
 
-**Stopped at:** Session 48 (branch `ccr-66be1a94-o76jgn`, from `main`, not merged): step 3.1 tasks 10–12 done, so **step 3.1 is done**: Home has four styles (the skyline, the seam, the pinstripes, the jersey); every check passes, `teams-check` included (all four styles for all 30 teams). Waiting on the owner: Home feedback (the owner has played and has notes on Home's graphics), then the OK to merge into `main`. Next: the owner's Home notes, then M3's planning session (a), the Library ("M3's planning sessions"), at high. See `state.md` sections 89–90.
+**Stopped at:** Session 48 (branch `ccr-66be1a94-o76jgn`) **merged into `main` with the owner's OK**: step 3.1 is done (Home has four styles; every check passes). After the merge: the owner's phone (Samsung Internet) recolored Home with its own dark mode; `index.html` now declares the page's own light and dark (`<meta name="color-scheme">`, Samsung's documented opt-out). Waiting on the owner: test with Samsung's dark mode back on (if it still recolors, a note in Settings pointing to Labs → "Use website dark theme" is the fallback), and say whether the designs still need to look "more natural" (Session 48's question). Next: those notes, then M3's planning session (a), the Library, at high. See `state.md` sections 89–90.
 
 This file is the hand-off between the owner's planning chats and the coding sessions. It holds the roadmap and detailed plans for only the next 1–2 milestones (owner's choice).
 

@@ -144,9 +144,11 @@ Branch `ccr-ecc0dc8e-j3s651` (pushed), merged into `main` with the owner's OK.
 - `teams-check` makes each team the season's user in one simmed season instead of playing 30 seasons, with reduced motion so colors are measured settled. Why: 960 Homes in about 3 minutes.
 
 ## 90. Hand-off for Session 49
-Branch `ccr-66be1a94-o76jgn` (pushed), not merged: step 3.1 is done.
+Branch `ccr-66be1a94-o76jgn` (pushed), **merged into `main` with the owner's OK**: step 3.1 is done.
 
-**Waiting on the owner:** the owner has played and has notes on Home's graphics (said in Session 48); then the OK to merge into `main`. Also still open: whether the skyline's sky should follow your clock (the default) or first pitch.
+**After the report:** the owner's phone (Samsung Internet) showed Home recolored: its dark mode repaints pages (the seam's orange as maroon, the skyline's sky navy and its ballpark pale gray). With it off, the colors are right (the owner). Claude's default: `index.html` declares `<meta name="color-scheme" content="light dark">` (Samsung says version 24+ then leaves the page alone; developers report it doesn't always work). The page can't detect or undo the repaint reliably, so if it still happens, the fallback is a note in Settings.
+
+**Waiting on the owner:** a test on the phone with Samsung's dark mode on (now that the tag is on `main`); whether the designs still need to look "more natural" once seen in their real colors (Claude asked: blend the seam's two colors, softer colors, more realistic drawings, or something else). Also still open: whether the skyline's sky should follow your clock (the default) or first pitch.
 
 **Before you start:** the owner's Home notes come first (a fix session at xhigh if they are about drawings, Claude's suggestion); then M3's planning session (a), the Library, at high (docs/plan.md, "M3's effort levels").
 
