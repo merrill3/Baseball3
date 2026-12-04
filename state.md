@@ -1524,9 +1524,9 @@ Branch `claude/baseball3-session-45-czl9jf`, merged into `main` with the owner's
 - Manage Team's alert list doesn't repeat "out for the season".
 
 ## 86. Hand-off for Session 47
-Branch `ccr-d9d0d48d-fgvvh1` (pushed), not merged into `main`.
+Branch `ccr-d9d0d48d-fgvvh1` (pushed), merged into `main` with the owner's OK.
 
-**Waiting on the owner:** the OK to merge this branch into `main`; a look at Home (open `index.html`, start a franchise, try the sims, Sim to a date and Stop, the other tabs, the device's dark mode).
+**Waiting on the owner:** a look at Home (open `index.html`, start a franchise, try the sims, Sim to a date and Stop, the other tabs, the device's dark mode).
 
 **Before you start:** set `/effort xhigh` (docs/plan.md, "M3's effort levels").
 
