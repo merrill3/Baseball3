@@ -1,1 +1,147 @@
-/* Stub (Session 48): filled in by step 3.1 task 10. */
+/* Home in the pinstripes style (M3 step 3.1 task 10, Session 48; the design: docs/look/jersey/fabric/, jersey B, Session 44).
+   Scoped by the class home-pinstripes on <body> (B3.look). Every color is a token (--ps-*, set by B3.pinstripes.theme for the
+   team and the device's light or dark setting); the shared top bar and tab bar are dressed only through their own tokens.
+   Every value is Claude's default, from the proposal (its numbers kept). */
+
+/* ---- The shell on the cloth: the top bar is the placket (two lines of piping under it), the phone's tab bar the same
+   cloth with the piping over it; the paper pages' header sits on the cloth, its title in the script's italic black ---- */
+body.home-pinstripes:not(.no-franchise) .topbar { --bar-bg: var(--ps-bar, var(--head)); --bar-ink: var(--ps-ink, var(--head-ink)); --bar-soft: var(--ps-soft, var(--head-soft)); }
+@media (max-width: 759px) {
+  body.home-pinstripes:not(.no-franchise) .tabs { --ink: var(--ps-tabs); --ink-text: var(--ps-soft); --ink-on: var(--ps-accent); --team0: var(--ps-tonight); --team1: var(--ps-tonight); }
+}
+body.home-pinstripes:not(.no-franchise) .page-head { --band-bg: var(--ps-cloth); --band-ink: var(--ps-ink); --band-soft: var(--ps-soft); }
+body.home-pinstripes:not(.no-franchise) .page-title { font-style: italic; letter-spacing: -0.025em; }
+body.home-pinstripes[data-page="home"] { background: var(--ps-cloth); }
+
+/* ---- Home: the cloth behind everything ---- */
+.home-pinstripes .ps-home { position: relative; overflow: hidden; background: var(--ps-cloth); color: var(--ps-ink);
+  min-height: calc(100vh - var(--bar-h) - var(--tabs-h)); min-height: calc(100dvh - var(--bar-h) - var(--tabs-h) - env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "chest" "woven" "today" "news" "stand"; align-content: start; padding: 0 0 18px; }
+@media (min-width: 760px) { .home-pinstripes .ps-home { min-height: calc(100vh - var(--bar-h)); min-height: calc(100dvh - var(--bar-h)); } }
+.home-pinstripes .ps-cloth { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+/* The threads (Home's cloth, the paper pages' strip and Sim to a date's picture share them). */
+.home-pinstripes .ps-bg { fill: var(--ps-cloth); }
+.home-pinstripes .ps-pins { fill: none; stroke: var(--ps-pin); stroke-width: 1px; }
+.home-pinstripes .ps-weft { fill: none; stroke: var(--ps-weft); stroke-width: 1px; }
+.home-pinstripes .ps-mid { stroke: var(--ps-mid); stroke-width: 1px; }
+.home-pinstripes .ps-bars line { stroke-linecap: butt; pointer-events: stroke; }
+.home-pinstripes .ps-bars .w { stroke: var(--ps-win); }
+.home-pinstripes .ps-bars .l { stroke: var(--ps-loss); }
+.home-pinstripes .ps-months text { font: 700 10px var(--font); letter-spacing: 0.08em; fill: var(--ps-soft); paint-order: stroke; stroke: var(--ps-cloth); stroke-width: 4px; }
+.home-pinstripes .ps-thread { transition: transform 0.14s linear; }
+.home-pinstripes .ps-halo { stroke: var(--ps-halo); stroke-width: 7px; }
+.home-pinstripes .ps-tl { stroke: var(--ps-tonight); stroke-width: 1.8px; }
+.home-pinstripes .ps-shuttle { fill: var(--ps-tonight); stroke: var(--ps-cloth); stroke-width: 1.5px; }
+.home-pinstripes .ps-tlabel, .home-pinstripes .ps-endl, .home-pinstripes .ps-stopt { font: 800 11px var(--font); letter-spacing: 0.02em; fill: var(--ps-tonight-text);
+  paint-order: stroke; stroke: var(--ps-cloth); stroke-width: 4px; stroke-linejoin: round; }
+.home-pinstripes .ps-stopt { font-weight: 700; font-size: 10.5px; }
+.home-pinstripes .ps-lits .lit { stroke: var(--ps-lit); stroke-dasharray: 3 2; }
+.home-pinstripes .ps-stop .lit { stroke: var(--ps-tonight); stroke-width: 1.4px; stroke-dasharray: 5 3; }
+.home-pinstripes .ps-bars .grow { animation: ps-weave 0.22s ease-out both; transform-box: fill-box; }
+.home-pinstripes .ps-bars .grow.w { transform-origin: 50% 100%; }
+.home-pinstripes .ps-bars .grow.l { transform-origin: 50% 0; }
+@keyframes ps-weave { from { transform: scaleY(0); } }
+
+/* The chest: the script (white, outlined in the lettering color, its shadow in the trim, over a swash) and the record. */
+.home-pinstripes .ps-chest { grid-area: chest; position: relative; z-index: 1; text-align: center; padding-top: 4px; }
+.home-pinstripes .ps-script { display: block; overflow: visible; filter: drop-shadow(2px 2.5px 0 var(--ps-script-shadow)); }
+.home-pinstripes .ps-script-t { font-family: var(--font); font-style: italic; font-weight: 900; letter-spacing: -0.025em; fill: var(--ps-script-fill);
+  stroke: var(--ps-script-line); paint-order: stroke; stroke-linejoin: round; }
+.home-pinstripes .ps-swash { fill: var(--ps-script-line); }
+.home-pinstripes .ps-recline { display: table; margin: 2px auto 0; padding: 1px 8px; background: var(--ps-cloth); color: var(--ps-soft); border-radius: 3px;
+  font-size: 13px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.home-pinstripes .ps-rec { color: var(--ps-ink); font-weight: 850; font-size: 17px; letter-spacing: 0.01em; }
+.home-pinstripes .ps-woven { grid-area: woven; position: relative; z-index: 1; pointer-events: none; }
+.home-pinstripes .ps-legend { display: none; }
+
+/* ---- The cards: panels at 90% over the cloth (the stripes stay faint behind them) ---- */
+.home-pinstripes .ps-card { position: relative; z-index: 1; margin: 10px 12px 0; padding: 11px 14px 12px; background: var(--ps-card); border: 1px solid var(--ps-line);
+  border-radius: 4px; color: var(--ps-ink); min-width: 0; }
+.home-pinstripes .ps-today { grid-area: today; }
+.home-pinstripes .ps-news { grid-area: news; }
+.home-pinstripes .ps-stand { grid-area: stand; }
+.home-pinstripes .ps-kick { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 750; color: var(--ps-accent); }
+.home-pinstripes .ps-match { margin: 3px 0 1px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+.home-pinstripes .ps-match .ps-chip { width: 14px; height: 14px; vertical-align: 0; }
+.home-pinstripes .ps-sub { font-size: 13px; color: var(--ps-soft); line-height: 1.35; }
+
+/* The sims: Sim today spans the card on phones (the biggest target), the four others under it with their game counts. */
+.home-pinstripes .ps-sims { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 11px; }
+.home-pinstripes .ps-sims .btn { flex-direction: column; gap: 1px; background: var(--ps-card-solid); border: 1.5px solid var(--ps-accent); color: var(--ps-accent);
+  border-radius: 3px; padding: 6px 2px 5px; font-size: 13.5px; font-weight: 750; line-height: 1.15; min-height: 44px; text-decoration: none; min-width: 0; }
+.home-pinstripes .ps-sims .btn small { display: block; font-size: 11px; font-weight: 500; color: var(--ps-soft); }
+.home-pinstripes .ps-sims .btn:hover:not(:disabled), .home-pinstripes .ps-sims .btn.lit { box-shadow: inset 0 -3px 0 var(--ps-tonight); }
+.home-pinstripes .ps-sims .ps-wd { display: none; }
+.home-pinstripes .ps-sims .go { grid-column: 1 / -1; background: var(--ps-go); color: var(--ps-go-ink); border: 0; font-size: 17px; font-weight: 800; padding: 10px;
+  min-height: 46px; box-shadow: 3px 3px 0 var(--ps-go-shadow), 0 0 0 2px var(--ps-go-ring); }
+.home-pinstripes .ps-sims .go:hover:not(:disabled), .home-pinstripes .ps-sims .go.lit { box-shadow: 3px 3px 0 var(--ps-go-shadow), 0 0 0 2px var(--ps-go-ring), inset 0 -3px 0 var(--ps-tonight); filter: brightness(1.05); }
+.home-pinstripes .ps-sims .go small { color: var(--ps-go-ink); font-weight: 600; }
+.home-pinstripes .ps-sims[aria-busy="true"] .btn:not(.stop) { opacity: 0.38; }
+.home-pinstripes .ps-sims .after { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.home-pinstripes .ps-sims .after .go { grid-column: auto; font-size: 15px; }
+
+/* The alert patch (round, in Sim today's colors), the news, the division. */
+.home-pinstripes .ps-alerts { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ps-accent); font-weight: 750; font-size: 14px;
+  padding-bottom: 10px; margin-bottom: 9px; border-bottom: 1px solid var(--ps-line); }
+.home-pinstripes .ps-patch { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--ps-go); color: var(--ps-go-ink);
+  font-weight: 900; font-size: 15px; box-shadow: 0 0 0 2px var(--ps-card-solid), 0 0 0 3.5px var(--ps-go-shadow); }
+.home-pinstripes .ps-patch.zero { background: var(--ps-card-solid); color: var(--ps-soft); box-shadow: inset 0 0 0 1.5px var(--ps-line); }
+.home-pinstripes .ps-al small { display: block; font-weight: 500; color: var(--ps-soft); font-size: 12px; line-height: 1.35; margin-top: 1px; }
+.home-pinstripes .ps-caps { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 750; color: var(--ps-soft); }
+.home-pinstripes .ps-news ul { list-style: none; margin: 0; padding: 0; font-size: 13.5px; line-height: 1.38; }
+.home-pinstripes .ps-news li { margin: 0 0 6px; padding-left: 19px; text-indent: -19px; }
+.home-pinstripes .ps-news li:last-child { margin-bottom: 0; }
+.home-pinstripes .ps-news li.fresh { animation: ps-fade 0.5s ease-out both; }
+@keyframes ps-fade { from { opacity: 0; } }
+.home-pinstripes .ps-quiet { margin: 0; font-size: 13.5px; color: var(--ps-soft); }
+.home-pinstripes .ps-chip { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 7px; text-indent: 0;
+  background: linear-gradient(90deg, transparent 3px, var(--ps-b) 3px 4.6px, transparent 4.6px 7.4px, var(--ps-b) 7.4px 9px, transparent 9px), var(--ps-a);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.28); }
+.home-pinstripes .ps-stand table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.home-pinstripes .ps-stand thead th { text-align: right; white-space: nowrap; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ps-soft);
+  font-weight: 750; padding: 0 0 3px 10px; }
+.home-pinstripes .ps-stand thead th:first-child { text-align: left; padding-left: 0; }
+.home-pinstripes .ps-stand td, .home-pinstripes .ps-stand tbody th { padding: 4px 0 4px 10px; border-top: 1px solid var(--ps-line); text-align: right; white-space: nowrap; font-weight: 500; }
+.home-pinstripes .ps-stand tbody th { text-align: left; padding-left: 0; font-weight: 600; }
+.home-pinstripes .ps-stand tr.me td, .home-pinstripes .ps-stand tr.me th { font-weight: 850; }
+.home-pinstripes .ps-stand tr.me th { box-shadow: inset 3px 0 0 var(--ps-tonight); padding-left: 7px; }
+.home-pinstripes .ps-stand .ps-l10 { width: 50px; padding-left: 8px; }
+.home-pinstripes .ps-sw { display: block; margin-left: auto; }
+.home-pinstripes .ps-swm { stroke: var(--ps-soft); stroke-width: 0.6; opacity: 0.6; }
+.home-pinstripes .ps-more { display: inline-block; margin-top: 7px; font-size: 13px; font-weight: 750; color: var(--ps-accent); text-decoration: none; }
+
+/* ---- Desktops: the chest holds the script and Today, the band runs the full width, the news and the division under it ---- */
+@media (min-width: 900px) {
+  .home-pinstripes .ps-home { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "chest today" "woven woven" "news stand";
+    padding: 0 40px 20px; column-gap: 22px; }
+  .home-pinstripes .ps-chest { align-self: center; text-align: left; padding-top: 6px; }
+  .home-pinstripes .ps-recline { margin: 0 0 0 4px; font-size: 14px; }
+  .home-pinstripes .ps-rec { font-size: 19px; }
+  .home-pinstripes .ps-card { margin: 14px 0 0; padding: 14px 18px 15px; }
+  .home-pinstripes .ps-today { align-self: start; }
+  .home-pinstripes .ps-match { font-size: 28px; }
+  .home-pinstripes .ps-sub { font-size: 13.5px; }
+  .home-pinstripes .ps-sims { grid-template-columns: 1.25fr repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .home-pinstripes .ps-sims .go { grid-column: auto; }
+  .home-pinstripes .ps-sims .ps-wd { display: block; }
+  .home-pinstripes .ps-sims .ps-dot { display: none; }
+  .home-pinstripes .ps-legend { display: block; position: absolute; left: 0; bottom: 0; margin: 0; font-size: 12px; line-height: 1.4; color: var(--ps-soft);
+    text-shadow: 0 0 3px var(--ps-cloth), 0 0 3px var(--ps-cloth), 0 0 2px var(--ps-cloth); }
+  .home-pinstripes .ps-legend b { color: var(--ps-ink); }
+  .home-pinstripes .ps-news ul { font-size: 14px; }
+}
+
+/* ---- The header band on the paper pages: a strip of the season's fabric with your record in its corner ---- */
+body.home-pinstripes .band { position: relative; background: var(--ps-cloth); border-bottom: 1px solid var(--ps-line); }
+body.home-pinstripes .band .ps-band-cap { position: absolute; right: max(12px, var(--pad)); bottom: 3px; padding: 0 5px; border-radius: 2px; background: var(--ps-cloth);
+  color: var(--ps-soft); font-size: 11px; font-weight: 750; line-height: 1.5; font-variant-numeric: tabular-nums; }
+
+/* ---- Sim to a date's picture: a strip of the cloth, the chosen stretch basted ---- */
+body.home-pinstripes .date-band { background: var(--ps-cloth); border-top: 1px solid var(--ps-line); border-bottom: 1px solid var(--ps-line); }
+
+/* ---- Reduced motion: nothing weaves, slides or fades; the page just updates ---- */
+@media (prefers-reduced-motion: reduce) {
+  .home-pinstripes .ps-bars .grow, .home-pinstripes .ps-news li.fresh { animation: none; }
+  .home-pinstripes .ps-thread { transition: none; }
+}
