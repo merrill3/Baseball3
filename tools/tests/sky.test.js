@@ -73,8 +73,13 @@ module.exports = function (reg) {
     const fails = [];
     for (const tm of B3.teams.list) for (const c of S.checks(tm.colors)) if (c.ratio < c.need) fails.push(tm.id + ': ' + c.what + ' ' + c.ratio.toFixed(2));
     assert.deepStrictEqual(fails, []);
-    // The proposal's rule: the primary fills when it stands 3:1 on the night (New York's green), else the secondary.
-    assert.strictEqual(S.team(B3.teams.byId('NYB').colors)['--sk-c0'], '#1f6f43');
+    // The proposal's rule: the primary fills when it stands 3:1 on the night (New York's green), else the secondary; Session 48:
+    // both worn softened (B3.color.soft; a very light one dimmed), so New York's green is a little grayer, Salt Lake's white
+    // no flashlight.
+    const ny = S.team(B3.teams.byId('NYB').colors), slc = S.team(B3.teams.byId('SLC').colors);
+    assert.strictEqual(ny['--sk-c0'], B3.color.hex(B3.color.soft('#1f6f43')));
+    assert.strictEqual(ny['--sk-fill'], ny['--sk-c0']);
+    assert.ok(B3.color.lum(slc['--sk-c0']) < B3.color.lum('#eeede8') - 0.15, 'Salt Lake\'s white dimmed: ' + slc['--sk-c0']);
     assert.throws(() => S.team(['#000000']), /two colors/);
   });
 };

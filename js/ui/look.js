@@ -19,6 +19,9 @@
 //                             so the page on screen redraws in the new style without a reload and stays where it is.
 //                             False for a name not registered.
 //   B3.look.STYLES            the registered styles by name
+//   B3.look.graph() / setGraph(v)  the season graph: 'runs' (each game's run margin) or 'wl' (every win and loss the same
+//                             size); stored in baseball3.graph; a change tells every on(fn)
+//   B3.look.runs(g), margin(g)  a played game's size on the graph (runs, or WL) and its signed value (+ win, - loss)
 //
 // A style's home(view, ctx) draws Home into view; ctx = { content (B3.home.content), sim (the sim state: B3.homeSim.state()),
 // grow (the first game index to animate, or undefined) }. Claude's defaults (Session 46): the welcome and New franchise pages
@@ -72,7 +75,26 @@
     if (mq.addEventListener) mq.addEventListener('change', changed); else if (mq.addListener) mq.addListener(changed);
   }
 
+  // The season graph (the owner's request, Session 48): every style's seismograph shows each game's run margin ('runs', the
+  // default) or the same size for every win and every loss ('wl'), stored in localStorage (baseball3.graph). Claude's
+  // default: a win or a loss counts as WL runs, so the graph sits at about the middle of the runs' scale.
+  const GKEY = 'baseball3.graph', WL = 4;
+  let graph = 'runs';
+  try { if (root.localStorage.getItem(GKEY) === 'wl') graph = 'wl'; } catch (e) { /* the default */ }
+  function setGraph(v) {
+    v = v === 'wl' ? 'wl' : 'runs';
+    try { root.localStorage.setItem(GKEY, v); } catch (e) { /* kept for this visit */ }
+    if (v === graph) return;
+    graph = v;
+    tell();
+  }
+  const runs = (g) => graph === 'wl' ? WL : Math.abs(g.rs - g.ra);
+
   B3.look = {
+    graph: () => graph,
+    setGraph: setGraph,
+    runs: runs,
+    margin: (g) => (g.rs > g.ra ? 1 : -1) * runs(g),
     scheme: scheme,
     apply: apply,
     team: () => colors,

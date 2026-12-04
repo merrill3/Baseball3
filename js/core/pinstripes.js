@@ -56,6 +56,7 @@
     scheme = scheme === 'dark' ? 'dark' : 'light';
     const key = colors[0] + colors[1] + scheme;
     if (cache[key]) return cache[key];
+    colors = colors.map((c) => B3.color.hex(B3.color.soft(c))); // softer colors (the owner's note, Session 48)
     const B = C(), con = B.contrast, hex = B.hex, rgba = B.rgba, mix = B.mix;
     const dark = scheme === 'dark';
     const c0 = round(colors[0]), c1 = round(colors[1]);
@@ -119,7 +120,7 @@
     const th = theme(colors, scheme);
     return (recent || []).map((g) => {
       const win = g.rs > g.ra;
-      return { win: win, len: Math.min(6, Math.abs(g.rs - g.ra)), color: win ? th.win : th.loss };
+      return { win: win, len: Math.min(6, B3.look && B3.look.runs ? B3.look.runs(g) : Math.abs(g.rs - g.ra)), color: win ? th.win : th.loss };
     });
   }
 

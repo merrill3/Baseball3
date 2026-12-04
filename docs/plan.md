@@ -1,9 +1,9 @@
-**Docs version: 158** (2026-12-04): Session 48 merged into `main` with the owner's OK; the color-scheme tag for Samsung Internet's dark mode. Older notes: `docs/archive/docs-versions.md`.
+**Docs version: 160** (2026-12-04): Session 48's notes merged into `main` with the owner's OK; Samsung Internet still recolors, so the owner uses Chrome.
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan
 
-**Stopped at:** Session 48 (branch `ccr-66be1a94-o76jgn`) **merged into `main` with the owner's OK**: step 3.1 is done (Home has four styles; every check passes). After the merge: the owner's phone (Samsung Internet) recolored Home with its own dark mode; `index.html` now declares the page's own light and dark (`<meta name="color-scheme">`, Samsung's documented opt-out). Waiting on the owner: test with Samsung's dark mode back on (if it still recolors, a note in Settings pointing to Labs → "Use website dark theme" is the fallback), and say whether the designs still need to look "more natural" (Session 48's question). Next: those notes, then M3's planning session (a), the Library, at high. See `state.md` sections 89–90.
+**Stopped at:** Session 48 merged into `main` with the owner's OK (step 3.1 done), then the owner's notes after playing, on the same branch `ccr-66be1a94-o76jgn`, **merged into `main` with the owner's OK**: softer team colors in every style, a more realistic skyline (shaded buildings, lit windows, a crowded stand), the season graph as a flowing curve in the skyline and the seam, a Settings choice "The season graph shows: Run margin / Wins and losses", the sky's choice shown only after the skyline is pressed, and the color-scheme tag for Samsung Internet's dark mode (merged). Every check passes. Samsung Internet still recolors the page with its dark mode on (the tag didn't help); the owner uses Chrome instead (owner's choice). Next: M3's planning session (a), the Library, at high. See `state.md` sections 89–90.
 
 This file is the hand-off between the owner's planning chats and the coding sessions. It holds the roadmap and detailed plans for only the next 1–2 milestones (owner's choice).
 

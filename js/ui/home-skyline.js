@@ -1,8 +1,8 @@
 // Home in the skyline style (M3 step 3.1 task 8, Session 47; the design: docs/look/skyline/, Session 42a, rewritten for the
 // game). The top of Home is the sky over your ballpark at this moment; the ballpark is one dark mass under it, and its upper
-// deck's roofline is the season's seismograph: one column a game, a win rising as tall as the run margin, a loss hanging
-// under the deck as deep; light towers at each month's start, a crane over the next game, scaffolding for the games to
-// come. Inside the ballpark (the night below): Today and the sims, the alerts, the league's news, your division. The style
+// deck's roofline is the season's seismograph: a flowing roof, one step a game, swelling over the winning stretches (by the
+// run margin, or every game alike: Settings, B3.look.graph) and sinking under the deck in the losing ones (Session 48);
+// light towers at each month's start, a crane over the next game, scaffolding for the games to come. Inside the ballpark (the night below): Today and the sims, the alerts, the league's news, your division. The style
 // changes only tokens and drawings; Home's content is B3.home.content's and the sims are B3.homeSim's.
 //
 //   B3.skyline.draw(svg, games, o)   the deck: games = content.games; o = { H, lossZ, labels, scale (sc), towerH, band (the
@@ -19,6 +19,15 @@
 // is a time-lapse: the clock runs on to 9:30 PM (0.7 s) and the games are played under the lights, then on to the moment Home
 // shows (1.1 s); with reduced motion everything jumps. The life layers (SMIL) pause when the page is hidden and go with Home
 // when another page shows; the clock ticks once a minute only while the page is visible.
+//
+// Session 48 (the owner's notes, "more natural"; Claude's defaults): the season's columns became a smooth roofline: each
+// game's signed size (1 + its runs on the graph, B3.look.runs) through a bell-curve moving average (spread 1.25 games, at
+// least 6 px on the screen, so a phone's 2.4-px games don't spike), drawn as one curve (quadratics through the points), 6.5 px
+// a unit above the roof and 3.4 below the fascia (the hanging stretches fade downward); the games since the last drawing
+// rise as their own piece; the roof's edge catches the low sun, the stadium's lights, or the horizon's glow; faint rows of
+// seats inside the deck; the light towers are tapering lattice masts with banks of fifteen lamps; the game pointed at
+// shows its own margin as a bar against the curve; each game keeps its score as a <title> on a slice (not during a sim;
+// cached per game). Shapes are built as single <path>s where they can be, so a day's redraw stays cheap.
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
@@ -67,35 +76,78 @@
     for (const k in attrs) e.setAttribute(k, attrs[k]);
     return e;
   }
+  // A smooth line through points (each the control point of a quadratic from one midpoint to the next): ' L' ... segments.
+  function smooth(pts) {
+    let d = ' L' + f1(pts[0][0]) + ',' + f1(pts[0][1]);
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      d += ' Q' + f1(a[0]) + ',' + f1(a[1]) + ' ' + f1((a[0] + b[0]) / 2) + ',' + f1((a[1] + b[1]) / 2);
+    }
+    const z = pts[pts.length - 1];
+    return d + ' L' + f1(z[0]) + ',' + f1(z[1]);
+  }
+  // The season's flowing roofline (Session 48, the owner's note "more natural"): each game's size on the graph (B3.look.runs:
+  // its run margin, or the same for every game when Settings says wins and losses; a win counts 1 + it, a loss -(1 + it))
+  // through a light moving average (a bell curve over the played neighbors, its spread one game and a quarter, or 6 px on the
+  // screen where the games stand closer, as on a phone), so a hot stretch swells the roof, a cold one sinks under the deck,
+  // and a game still moves the line one step. Claude's default.
+  const kernels = {};
+  function smoothed(games, done, cw) {
+    const sig = Math.max(1.25, 6 / cw), key = sig.toFixed(2);
+    let K = kernels[key];
+    if (!K) { K = []; const n = Math.ceil(sig * 2.2); for (let k = -n; k <= n; k++) K.push(Math.exp(-k * k / (2 * sig * sig))); kernels[key] = K; }
+    const n = (K.length - 1) / 2, u = new Array(done), out = new Array(done);
+    for (let i = 0; i < done; i++) { const g = games[i], m = B3.look.runs(g); u[i] = g.rs > g.ra ? 1 + m : -(1 + m); }
+    for (let i = 0; i < done; i++) {
+      let a = 0, w = 0;
+      for (let k = -n; k <= n; k++) { const j = i + k; if (j >= 0 && j < done) { a += u[j] * K[k + n]; w += K[k + n]; } }
+      out[i] = a / w;
+    }
+    return out;
+  }
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   function draw(svg, games, o) {
     const W = Math.max(200, o.width || svg.clientWidth || (svg.parentNode && svg.parentNode.clientWidth) || 390), H = o.H, N = games.length;
     svg.setAttribute('width', f1(W)); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + f1(W) + ' ' + H);
     const labZ = o.labels ? 15 : 0, lossZ = o.lossZ, deck = H - labZ - lossZ, sc = o.scale || 1, cw = W / N, band = o.band || 0, roof = deck - band;
     const v = o.env || { e: 10, lit: !!o.lit }, lit = o.lit !== undefined ? o.lit : v.lit, uid = o.uid || 'd', fasc = o.fascia || 3;
     const played = (g) => g.rs !== null && g.rs !== undefined;
-    const win = (g) => g.rs > g.ra, marg = (g) => Math.abs(g.rs - g.ra);
+    const win = (g) => g.rs > g.ra, marg = (g) => B3.look.runs(g); // the run margin, or every game the same size (Settings)
     const up = (g) => Math.min(roof - 8, (4 + marg(g) * 4.2) * sc), down = (g) => Math.min(lossZ - 3, (2 + marg(g) * 2.4) * sc);
-    const growing = (i) => o.grow !== undefined && o.grow !== null && i >= o.grow;
     let next = -1;
     for (let i = 0; i < N; i++) if (!played(games[i])) { next = i; break; }
     const done = next < 0 ? N : next;
+    const grow = o.grow !== undefined && o.grow !== null && o.grow < done ? Math.max(0, o.grow) : done;
+    const sm = smoothed(games, done, cw);
+    const upS = (i) => Math.max(0, Math.min(roof - 8, sm[i] * 6.5 * sc)), dnS = (i) => Math.max(0, Math.min(lossZ - 3, -sm[i] * 3.4 * sc));
+    const below = deck + fasc + 2, X = (i) => (i + 0.5) * cw;
     let s = '<defs><radialGradient id="gl' + uid + '"><stop offset="0" stop-color="var(--lamp)" stop-opacity=".55"/><stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="bm' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lamp)" stop-opacity=".1"/><stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/></linearGradient></defs>';
-    // Light towers at each month's first game, and at both ends.
+      '<linearGradient id="bm' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lamp)" stop-opacity=".1"/><stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/></linearGradient>' +
+      '<pattern id="rw' + uid + '" width="7" height="' + f1(Math.max(2, 2.6 * sc)) + '" patternUnits="userSpaceOnUse"><rect width="7" height=".7" fill="#fff" opacity=".06"/></pattern>' +
+      '<linearGradient id="ls' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--loss)"/><stop offset="1" stop-color="var(--loss)" stop-opacity=".25"/></linearGradient></defs>';
+    // Light towers at each month's first game, and at both ends: a tapering lattice mast, a bank of lamps (five by three) on
+    // a frame with a catwalk.
     const towers = [0];
     for (let i = 1; i < N; i++) if (B3.calendar.date(games[i].day).m !== B3.calendar.date(games[i - 1].day).m) towers.push(i);
     towers.push(N);
-    const TH = o.towerH, lamp = lit ? 'var(--lamp)' : '#2a2e3a';
+    const TH = o.towerH;
+    let mast = '', frame = '', lamps = '';
     towers.forEach((t, k) => {
-      const x = Math.min(W - 3, Math.max(3, t * cw)), th = k === 0 || k === towers.length - 1 ? TH * 1.12 : TH, top = deck - th, lw = Math.max(6, TH * 0.11);
+      const x = Math.min(W - 4, Math.max(4, t * cw)), th = k === 0 || k === towers.length - 1 ? TH * 1.12 : TH, top = deck - th, lw = Math.max(6, TH * 0.11);
       if (lit && v.e < -6) s += '<path d="M' + f1(x - lw / 2) + ',' + f1(top) + ' L' + f1(x - lw * 2.6) + ',' + f1(roof) + ' L' + f1(x + lw * 2.6) + ',' + f1(roof) + ' L' + f1(x + lw / 2) + ',' + f1(top) + ' Z" fill="url(#bm' + uid + ')"/>';
       if (lit) s += '<ellipse cx="' + f1(x) + '" cy="' + f1(top - lw * 0.25) + '" rx="' + f1(lw * 2.2) + '" ry="' + f1(lw * 1.3) + '" fill="url(#gl' + uid + ')"/>';
-      s += '<rect x="' + f1(x - 1) + '" y="' + f1(top) + '" width="2" height="' + f1(th) + '" fill="var(--night)"/>';
-      // A bank of lamps, four by two, on a frame with a catwalk.
-      const bh = lw * 0.6, cell = lw / 4;
-      s += '<rect x="' + f1(x - lw / 2 - 1) + '" y="' + f1(top - bh - 1) + '" width="' + f1(lw + 2) + '" height="' + f1(bh + 2) + '" fill="var(--night)"/><rect x="' + f1(x - lw / 2 - 2) + '" y="' + f1(top + 0.6) + '" width="' + f1(lw + 4) + '" height="0.8" fill="var(--night)"/>';
-      for (let a = 0; a < 4; a++) for (let b = 0; b < 2; b++) s += '<rect x="' + f2(x - lw / 2 + a * cell + 0.3) + '" y="' + f2(top - bh + b * bh / 2 + 0.3) + '" width="' + f2(cell - 0.6) + '" height="' + f2(bh / 2 - 0.6) + '" fill="' + lamp + '"/>';
+      const b0 = Math.max(1.4, 2.6 * sc), b1 = Math.max(0.7, 0.9 * sc), st = Math.max(3, 5 * sc);
+      mast += 'M' + f1(x - b0) + ',' + f1(deck) + 'L' + f1(x - b1) + ',' + f1(top) + 'M' + f1(x + b0) + ',' + f1(deck) + 'L' + f1(x + b1) + ',' + f1(top);
+      if (th > 20) for (let y = deck, j = 0; y - st > top; y -= st, j++) {
+        const wa = b1 + (b0 - b1) * (y - top) / th, wb = b1 + (b0 - b1) * (y - st - top) / th;
+        mast += 'M' + f1(j % 2 ? x + wa : x - wa) + ',' + f1(y) + 'L' + f1(j % 2 ? x - wb : x + wb) + ',' + f1(y - st);
+      }
+      const bh = lw * 0.66, cx = lw / 5, cy = bh / 3;
+      frame += 'M' + f1(x - lw / 2 - 1) + ',' + f1(top - bh - 1) + 'h' + f1(lw + 2) + 'v' + f1(bh + 2) + 'h' + f1(-lw - 2) + 'Z' + 'M' + f1(x - lw / 2 - 2) + ',' + f1(top + 1.2) + 'h' + f1(lw + 4) + 'v.8h' + f1(-lw - 4) + 'Z';
+      for (let a = 0; a < 5; a++) for (let b = 0; b < 3; b++) lamps += 'M' + f2(x - lw / 2 + a * cx + 0.25) + ',' + f2(top - bh + b * cy + 0.25) + 'h' + f2(cx - 0.5) + 'v' + f2(cy - 0.5) + 'h' + f2(0.5 - cx) + 'Z';
     });
+    s += '<path d="' + mast + '" fill="none" stroke="var(--night)" stroke-width="' + f2(Math.max(0.7, 0.8 * sc)) + '"/><path d="' + frame + '" fill="var(--night)"/>' +
+      '<path d="' + lamps + '" fill="' + (lit ? 'var(--lamp)' : '#2a2e3a') + '"/>';
     // The scaffolding (games to come), lit along a sim's reach.
     for (let i = 0; i < N; i++) {
       const g = games[i];
@@ -103,41 +155,43 @@
       const on = o.preview && g.day >= o.preview[0] && g.day <= o.preview[1];
       s += '<rect class="sk-scaf' + (on ? ' on' : '') + '" x="' + f2(i * cw + cw * 0.25) + '" y="' + f1(roof - (on ? 8 : 5)) + '" width="' + f2(Math.max(0.8, cw * 0.5)) + '" height="' + (on ? 8 : 5) + '"/>';
     }
-    // The silhouette: the deck's skyline, one step a game, and the dark mass below it (rising columns drawn apart).
-    const hOf = (i) => { const g = games[i]; return played(g) && win(g) && !growing(i) ? up(g) : 0; };
-    let d = 'M0,' + H + ' L0,' + f1(roof);
-    for (let i = 0; i < N; i++) { const y = f1(roof - hOf(i)); d += ' L' + f2(i * cw) + ',' + y + ' L' + f2((i + 1) * cw) + ',' + y; }
-    s += '<path d="' + d + ' L' + f1(W) + ',' + f1(roof) + ' L' + f1(W) + ',' + H + ' Z" fill="var(--night)"/>';
-    for (let i = 0; i < N; i++) {
-      const g = games[i];
-      if (growing(i) && played(g) && win(g)) s += '<rect class="sk-grow up" style="animation-delay:' + ((i - o.grow) * 30) + 'ms" x="' + f2(i * cw) + '" y="' + f1(roof - up(g)) + '" width="' + f2(cw + 0.4) + '" height="' + f1(up(g) + 1) + '" fill="var(--night)"/>';
-    }
-    // The low sun catches the top of every column; after dark the tall ones' suites are lit.
+    // The silhouette: the upper deck's roof flowing over the season (the games since the last drawing rise as their own
+    // piece), and the dark mass below it.
+    const top = (a, b) => { const p = [[a <= 0 ? 0 : X(a - 1), roof]]; for (let i = a; i < b; i++) p.push([X(i), roof - upS(i)]); p.push([b >= N ? W : X(b), roof]); return p; };
+    const roofLine = smooth(top(0, grow));
+    s += '<path d="M0,' + H + roofLine + ' L' + f1(W) + ',' + f1(roof) + ' L' + f1(W) + ',' + H + ' Z" fill="var(--night)"/>';
+    const growUp = grow < done ? smooth(top(grow, done)) : '';
+    if (growUp) s += '<path class="sk-grow up" d="M' + f1(grow ? X(grow - 1) : 0) + ',' + f1(roof) + growUp + ' Z" fill="var(--night)"/>';
+    // The seats' rows inside the deck, and the low sun catching the roof's edge.
+    s += '<path d="M0,' + f1(deck) + roofLine + ' L' + f1(W) + ',' + f1(roof) + ' L' + f1(W) + ',' + f1(deck) + ' Z" fill="url(#rw' + uid + ')"/>';
     const rimA = v.e > -3 && v.e < 26 ? Math.max(0, 0.85 - Math.abs(v.e - 5) / 24) : 0;
-    for (let i = 0; i < done; i++) {
-      const hc = hOf(i);
-      if (!hc) continue;
-      if (rimA > 0.05) s += '<rect x="' + f2(i * cw) + '" y="' + f1(roof - hc) + '" width="' + f2(cw) + '" height="1" fill="var(--rim)" opacity="' + f2(rimA) + '"/>';
-      if (lit && hc > 24 * sc && i % 2 === 0) s += '<rect x="' + f2(i * cw + cw / 2 - 0.6) + '" y="' + f1(roof - hc + 5 * sc) + '" width="1.2" height="1.4" fill="var(--lamp)" opacity=".7"/>';
+    // (After dark the stadium's own lights catch it, or, with them off, the city's glow at the horizon, so the roof still reads.)
+    const edge = rimA > 0.05 ? ['var(--rim)', rimA] : lit ? ['var(--lamp)', 0.3] : ['var(--sky-3)', 0.5];
+    s += '<path d="M0,' + f1(roof) + roofLine + ' L' + f1(W) + ',' + f1(roof) + '" fill="none" stroke="' + edge[0] + '" stroke-width="1" opacity="' + f2(edge[1]) + '"/>';
+    // After dark the suites under the high roof are lit.
+    if (lit) {
+      let win2 = '';
+      for (let i = 0; i < done; i += 2) { const hc = upS(i); if (hc > 20 * sc) win2 += 'M' + f2(X(i) - 0.6) + ',' + f1(roof - hc + 5 * sc) + 'h1.2v1.4h-1.2Z'; }
+      if (win2) s += '<path d="' + win2 + '" fill="var(--lamp)" opacity=".7"/>';
     }
-    if (rimA > 0.05) s += '<rect x="0" y="' + f1(roof) + '" width="' + f1(W) + '" height="1" fill="var(--rim)" opacity="' + f2(rimA * 0.6) + '"/>';
     // The concourse lights along the deck's body, lit with the towers.
-    if (lit && band >= 6) for (let x = 3; x < W; x += 7) s += '<rect x="' + x + '" y="' + f1(deck - band / 2 - 0.75) + '" width="2.5" height="1.5" fill="var(--lamp)" opacity=".38"/>';
+    if (lit && band >= 6) s += '<path d="M3,' + f1(deck - band / 2) + 'H' + f1(W) + '" stroke="var(--lamp)" stroke-width="1.5" stroke-dasharray="2.5 4.5" opacity=".38"/>';
     // The fascia: your two colors along the deck's front.
     s += '<rect x="0" y="' + f1(deck) + '" width="' + f1(W) + '" height="' + fasc + '" fill="var(--sk-c0)"/><rect x="0" y="' + f1(deck + fasc) + '" width="' + f1(W) + '" height="1" fill="var(--sk-c1)"/>';
-    const below = deck + fasc + 2;
-    // The losses hang under the deck, in the sky's reflected color.
-    for (let i = 0; i < done; i++) {
-      const g = games[i];
-      if (!played(g) || win(g)) continue;
-      s += '<rect' + (growing(i) ? ' class="sk-grow dn" style="animation-delay:' + ((i - o.grow) * 30) + 'ms"' : '') + ' x="' + f2(i * cw + 0.15) + '" y="' + f1(below) + '" width="' + f2(Math.max(0.6, cw - 0.3)) + '" height="' + f1(down(g)) + '" fill="var(--loss)"/>';
+    // The cold stretches hang under the deck as its shadow, in the sky's reflected color, flowing the same way.
+    const hang = (a, b) => { const p = [[a <= 0 ? 0 : X(a - 1), below]]; for (let i = a; i < b; i++) p.push([X(i), below + dnS(i)]); p.push([b >= N ? W : X(b), below]); return p; };
+    if (done) {
+      s += '<path d="M0,' + f1(below) + smooth(hang(0, grow)) + ' Z" fill="url(#ls' + uid + ')"/>';
+      if (grow < done) s += '<path class="sk-grow dn" d="M' + f1(grow ? X(grow - 1) : 0) + ',' + f1(below) + smooth(hang(grow, done)) + ' Z" fill="url(#ls' + uid + ')"/>';
     }
-    // The game pointed at or tapped.
+    // The game pointed at or tapped: its own margin, drawn as it was.
     if (o.pick !== null && o.pick !== undefined && games[o.pick] && played(games[o.pick])) {
-      const g = games[o.pick], x = f2(o.pick * cw), w = f2(Math.max(1.6, cw));
-      s += win(g) ? '<rect x="' + x + '" y="' + f1(roof - up(g)) + '" width="' + w + '" height="' + f1(up(g)) + '" fill="var(--sk-accent-ink)"/>'
-        : '<rect x="' + x + '" y="' + f1(below) + '" width="' + w + '" height="' + f1(down(g)) + '" fill="var(--sk-accent-ink)"/>';
+      const g = games[o.pick], x = f2(o.pick * cw + cw / 2 - Math.max(1.6, cw * 0.7) / 2), w = f2(Math.max(1.6, cw * 0.7));
+      s += win(g) ? '<rect x="' + x + '" y="' + f1(roof - up(g)) + '" width="' + w + '" height="' + f1(up(g)) + '" rx=".8" fill="var(--sk-accent-ink)"/>'
+        : '<rect x="' + x + '" y="' + f1(below) + '" width="' + w + '" height="' + f1(down(g)) + '" rx=".8" fill="var(--sk-accent-ink)"/>';
     }
+    // Each game's score as a title on its own slice (for a pointer's tooltip and screen readers' exploring).
+    if (o.titles) for (let i = 0; i < done; i++) s += '<rect class="sk-hit" x="' + f2(i * cw) + '" y="0" width="' + f2(cw) + '" height="' + H + '" fill="transparent"><title>' + esc(o.titles(i)) + '</title></rect>';
     // The months' names on the concourse.
     if (o.labels) towers.forEach((t, k) => {
       if (k === towers.length - 1) return;
@@ -194,7 +248,7 @@
       let best = -1;
       for (let i = 0; i < N; i++) if (played(games[i]) && win(games[i]) && (best < 0 || marg(games[i]) > marg(games[best]))) best = i;
       if (best >= 0) {
-        const fx = (best + 0.5) * cw, fy = roof - up(games[best]);
+        const fx = (best + 0.5) * cw, fy = roof - upS(best);
         s += '<rect x="' + f1(fx - 0.6) + '" y="' + f1(fy - 16) + '" width="1.2" height="16" fill="var(--night)"/><path d="M' + f1(fx) + ',' + f1(fy - 16) + ' l11,3.5 l-11,3.5 Z" fill="var(--sk-fill)"/>';
       }
     }
@@ -225,7 +279,7 @@
     const race = el('div', 'sk-race');
     const stage = el('div', 'sk-stage');
     const mk = (cls, label) => { const s = svgEl('svg', { class: cls }); if (label) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); } else s.setAttribute('aria-hidden', 'true'); return s; };
-    const lifeB = mk('sk-life'), back = mk('sk-back'), deck = mk('sk-deck', 'Your season so far, one column a game: a win rises above the deck, a loss hangs below it'), lifeF = mk('sk-life sk-front');
+    const lifeB = mk('sk-life'), back = mk('sk-back'), deck = mk('sk-deck', 'Your season so far, one step a game: winning stretches raise the roof, losing ones hang below the deck'), lifeF = mk('sk-life sk-front');
     deck.dataset.act = 'skyline';
     stage.append(lifeB, back, deck, lifeF);
     sky.append(skyl, hero, race, stage);
@@ -299,9 +353,19 @@
     if (c.today.game) return 'next · ' + B3.calendar.label(c.today.game.day, 'md');
     return '';
   }
+  // A game's score in words, for its slice's title (kept while the score stands, so a redraw costs nothing).
+  const titleCache = [];
+  function titleOf(i) {
+    const g = H.c.games[i], key = H.c.team.id + g.day + ':' + g.rs + '-' + g.ra;
+    if (titleCache[i] && titleCache[i][0] === key) return titleCache[i][1];
+    const t = 'Game ' + (i + 1) + ' · ' + B3.calendar.label(g.day) + ' · ' + (g.rs > g.ra ? 'W ' : 'L ') + g.rs + '-' + g.ra + (g.home ? ' vs ' : ' at ') + ((H.L.byId(g.opp) || {}).name || '');
+    titleCache[i] = [key, t];
+    return t;
+  }
   function drawDeck() {
     const o = geom(), c = H.c;
-    Object.assign(o, { env: H.env, crane: true, craneLabel: craneLabel(c), flag: true, preview: H.preview, grow: H.grow, pick: H.pick, uid: 'h', calm: calm() });
+    Object.assign(o, { env: H.env, crane: true, craneLabel: craneLabel(c), flag: true, preview: H.preview, grow: H.grow, pick: H.pick, uid: 'h', calm: calm(),
+      titles: H.running ? null : titleOf });
     H.G2 = draw(H.deck, c.games, o);
   }
 

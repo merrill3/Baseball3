@@ -79,16 +79,19 @@ body.home-seam[data-page="home"] .topbar { --bar-bg: var(--top); --bar-ink: var(
 .home-seam .poster .stand .l10 svg { display: block; margin-left: auto; }
 .home-seam .poster .more { color: var(--bottom-ink); }
 
+/* A faint grain over the poster's colors, like printed paper (the owner's note, Session 48: softer, more natural; Claude's
+   default: an SVG noise at 7% opacity, over the background color so the text's contrast is unchanged). */
+.home-seam .poster .upper, .home-seam .poster .lower {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 /* ---- The seam itself, full bleed ---- */
 .home-seam .poster .seam { position: relative; line-height: 0; background: linear-gradient(var(--top) 50%, var(--bottom) 50%); }
 .home-seam .poster .seam svg { display: block; width: 100%; overflow: visible; }
 .home-seam .poster .seam .w { fill: var(--bottom); }
 .home-seam .poster .seam .l { fill: var(--top); }
-.home-seam .poster .seam .grow { transform-box: fill-box; animation: seam-grow 0.18s ease-out both; }
-.home-seam .poster .seam .w.grow { transform-origin: 50% 100%; }
-.home-seam .poster .seam .l.grow { transform-origin: 50% 0%; }
-@keyframes seam-grow { from { transform: scaleY(0); } }
-@media (prefers-reduced-motion: reduce) { .home-seam .poster .seam .grow, .home-seam .poster .news li.fresh { animation: none; } }
+.home-seam .poster .seam .hit, .home-seam .date-band .hit, .home-seam .band .hit { fill: transparent; }
+@media (prefers-reduced-motion: reduce) { .home-seam .poster .news li.fresh { animation: none; } }
 .home-seam .poster .seam .tick-t { stroke: var(--top-ink); opacity: 0.38; }
 .home-seam .poster .seam .tick-b { stroke: var(--bottom-ink); opacity: 0.38; }
 .home-seam .poster .seam .ahead .tick-t, .home-seam .poster .seam .ahead .tick-b { opacity: 1; }
@@ -96,7 +99,7 @@ body.home-seam[data-page="home"] .topbar { --bar-bg: var(--top); --bar-ink: var(
 .home-seam .poster .seam .band-b { fill: var(--bottom-ink); opacity: 0.2; }
 .home-seam .poster .seam .needle-t { stroke: var(--top-ink); }
 .home-seam .poster .seam .needle-b { stroke: var(--bottom-ink); }
-.home-seam .poster .seam .edge { fill: none; stroke: var(--seam-edge); stroke-width: 1.25; }
+.home-seam .poster .seam .edge { fill: none; stroke: var(--seam-edge); stroke-width: 1.25; stroke-linejoin: round; }
 .home-seam .poster .seam .tag { fill: var(--top-ink); font: 800 10.5px var(--font); }
 .home-seam .poster .seam .month { fill: var(--bottom-soft); font: 700 10px var(--font); letter-spacing: 0.06em; }
 
