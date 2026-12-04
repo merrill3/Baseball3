@@ -65,14 +65,19 @@
     let next = -1;
     for (let i = 0; i < n; i++) if (!played(games[i])) { next = i; break; }
     const ext = o.base + o.cap * o.run, barW = Math.max(1.1, Math.min(4.6, dx * 0.6));
-    const key = [o.W, o.H, o.mid, o.pad, ext, o.months || 0, o.weft, o.cloth ? 1 : 0, o.titles ? 1 : 0].join(',');
+    // The threads run a little past the bottom (in steps of 400 px), so a page that grows a line keeps them.
+    const HK = o.cloth ? o.H : Math.ceil((o.H + 1) / 400) * 400;
+    const key = [o.W, HK, o.mid, o.pad, ext, o.months || 0, o.weft, o.cloth ? 1 : 0, o.titles ? 1 : 0].join(',');
     let st = svg._ps;
-    if (!st || st.key !== key) {
+    if (!st || st.H !== o.H) {
       svg.setAttribute('width', f2(o.W));
       svg.setAttribute('height', f2(o.H));
       svg.setAttribute('viewBox', '0 0 ' + f2(o.W) + ' ' + f2(o.H));
+      if (st) st.H = o.H;
+    }
+    if (!st || st.key !== key) {
       let pins = '', weft = '', months = '';
-      for (let i = 0; i < n; i++) pins += 'M' + f2(X(i)) + ' 0V' + f2(o.H);
+      for (let i = 0; i < n; i++) pins += 'M' + f2(X(i)) + ' 0V' + HK;
       for (let y = o.mid - ext; y <= o.mid + ext + 0.01; y += o.weft) if (Math.abs(y - o.mid) > 1) weft += 'M' + f2(o.pad) + ' ' + f2(y) + 'H' + f2(o.W - o.pad);
       if (o.months) {
         let prevX = -99, prevM = 0;
@@ -92,10 +97,10 @@
         '<path class="ps-pins" d="' + pins + '"/><path class="ps-weft" d="' + weft + '"/>' +
         '<line class="ps-mid" x1="' + f2(o.pad - 4) + '" x2="' + f2(o.W - o.pad + 4) + '" y1="' + f2(o.mid) + '" y2="' + f2(o.mid) + '"/>' +
         '<g class="ps-lits"></g><g class="ps-bars"></g><g class="ps-stop"></g>' +
-        '<g class="ps-thread"><line class="ps-halo" x1="0" x2="0" y1="0" y2="' + f2(o.H) + '"/><line class="ps-tl" x1="0" x2="0" y1="0" y2="' + f2(o.H) + '"/>' +
+        '<g class="ps-thread"><line class="ps-halo" x1="0" x2="0" y1="0" y2="' + HK + '"/><line class="ps-tl" x1="0" x2="0" y1="0" y2="' + HK + '"/>' +
         '<path class="ps-shuttle" d=""/><text class="ps-tlabel" y="' + ty + '"></text></g>' +
         '<text class="ps-endl" y="' + ty + '"></text>' + (months ? '<g class="ps-months">' + months + '</g>' : '');
-      st = svg._ps = { key: key, bars: svg.querySelector('.ps-bars'), lits: svg.querySelector('.ps-lits'), stop: svg.querySelector('.ps-stop'),
+      st = svg._ps = { key: key, H: o.H, bars: svg.querySelector('.ps-bars'), lits: svg.querySelector('.ps-lits'), stop: svg.querySelector('.ps-stop'),
         thread: svg.querySelector('.ps-thread'), tlabel: svg.querySelector('.ps-tlabel'), endl: svg.querySelector('.ps-endl'),
         shuttle: svg.querySelector('.ps-shuttle'), drawn: 0, sig: '', ty: ty };
     }
@@ -131,24 +136,32 @@
           '" stroke-width="' + f2(Math.max(1.2, barW * 0.8)) + '"/>';
       }
     }
+    // Tonight's label (joined by the stop when they are close and the two fit on one side of the thread).
+    const xt = next >= 0 ? X(next) : 0, est = (t) => t.length * 6.3 + 4;
+    const fits = (t) => xt + 5 + est(t) <= o.W - 2 || xt - 5 - est(t) >= 2;
+    let label = '';
+    if (o.label && next >= 0) label = next === 0 ? 'Opening Day · game 1' : (o.offday ? 'Next · game ' : 'Tonight · game ') + games[next].n;
     let join = false;
     if (stop >= 0) {
-      const xs = X(stop), right = xs < o.W - 150;
-      join = !!o.label && xs - X(next) < 170;
-      sp = '<line class="lit ps-stopl" x1="' + f2(xs) + '" x2="' + f2(xs) + '" y1="0" y2="' + f2(o.H) + '"/>' + (join ? '' :
-        '<text class="ps-stopt" x="' + f2(xs + (right ? 5 : -5)) + '" y="' + st.ty + '" text-anchor="' + (right ? 'start' : 'end') + '">stops after game ' + games[stop].n + '</text>');
+      const xs = X(stop), right = xs + 5 + est('stops after game 162') <= o.W - 2;
+      const both = label + ' → stops after ' + games[stop].n;
+      const near = !!label && Math.abs(xs - xt) < 170;
+      join = near && fits(both);
+      if (join) label = both;
+      const y = near && !join ? f2(+st.ty + 13) : st.ty;
+      sp = '<line class="lit ps-stopl" x1="' + f2(xs) + '" x2="' + f2(xs) + '" y1="0" y2="' + HK + '"/>' + (join ? '' :
+        '<text class="ps-stopt" x="' + f2(xs + (right ? 5 : -5)) + '" y="' + y + '" text-anchor="' + (right ? 'start' : 'end') + '">stops after game ' + games[stop].n + '</text>');
     }
     st.lits.innerHTML = l;
     st.stop.innerHTML = sp;
     // Tonight's thread: the first game to come, the full height; it slides (a CSS transition) as a sim moves it.
     if (next >= 0) {
-      const xt = X(next), room = xt < o.W - (join ? 240 : 140);
+      const room = xt + 5 + est(label) <= o.W - 2;
       st.thread.style.display = '';
       st.thread.style.transform = 'translateX(' + f2(xt) + 'px)';
       st.tlabel.setAttribute('x', room ? 5 : -5);
       st.tlabel.setAttribute('text-anchor', room ? 'start' : 'end');
-      const nn = games[next].n;
-      st.tlabel.textContent = o.label ? (next === 0 ? 'Opening Day · game 1' : (o.offday ? 'Next · game ' : 'Tonight · game ') + nn) + (join ? ' → stops after ' + games[stop].n : '') : '';
+      st.tlabel.textContent = label;
       st.shuttle.setAttribute('d', o.busy ? 'M0 ' + f2(o.mid - 11) + 'C4 ' + f2(o.mid - 5) + ' 4 ' + f2(o.mid + 5) + ' 0 ' + f2(o.mid + 11) + 'C-4 ' + f2(o.mid + 5) + ' -4 ' + f2(o.mid - 5) + ' 0 ' + f2(o.mid - 11) + 'Z' : '');
       st.endl.textContent = '';
     } else {

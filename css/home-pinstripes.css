@@ -122,7 +122,9 @@ body.home-pinstripes[data-page="home"] { background: var(--ps-cloth); }
   .home-pinstripes .ps-today { align-self: start; }
   .home-pinstripes .ps-match { font-size: 28px; }
   .home-pinstripes .ps-sub { font-size: 13.5px; }
-  .home-pinstripes .ps-sims { grid-template-columns: 1.25fr repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .home-pinstripes .ps-sims { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+  .home-pinstripes .ps-sims .btn { padding: 6px 3px 5px; }
+  .home-pinstripes .ps-sims .btn small { font-size: 10.5px; }
   .home-pinstripes .ps-sims .go { grid-column: auto; }
   .home-pinstripes .ps-sims .ps-wd { display: block; }
   .home-pinstripes .ps-sims .ps-dot { display: none; }
