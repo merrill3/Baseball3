@@ -145,20 +145,48 @@
       if (x1 - x0 < 20) return;
       s += '<text class="sk-month" x="' + f1((x0 + x1) / 2) + '" y="' + (H - 3) + '" text-anchor="middle">' + B3.calendar.MONTHS[B3.calendar.date(games[t].day).m - 1].slice(0, 3).toUpperCase() + '</text>';
     });
-    // The crane over the next game, lifting a piece of the deck in your color.
+    // The crane over the next game, lifting a piece of the deck in your color: a tower crane drawn as one, so it reads at a
+    // glance (Session 47, the owner's note): a lattice mast, the operator's cab, a lattice jib with its counter-jib and
+    // counterweight, the peak with its pendant lines, the trolley, the cable and hook, and the load hung from two slings.
     if (o.crane && next >= 0) {
-      const cx = (next + 0.5) * cw, mast = o.craneH, mx = cx - 16 * sc > 8 ? cx - 16 * sc : cx + 16 * sc, top = roof - mast;
-      const jl = Math.min(mx, cx) - 10 * sc, jr = Math.max(mx, cx) + 6 * sc;
-      s += '<rect x="' + f1(mx - 1.5) + '" y="' + f1(top) + '" width="3" height="' + f1(mast) + '" fill="var(--night)"/>';
-      s += '<rect x="' + f1(jl) + '" y="' + f1(top - 1) + '" width="' + f1(jr - jl) + '" height="2.5" fill="var(--night)"/>';
-      s += '<rect x="' + f1(mx - 3.5) + '" y="' + f1(top + 2) + '" width="7" height="6" fill="var(--night)"/>';
-      s += '<line x1="' + f1(cx) + '" y1="' + f1(top + 1) + '" x2="' + f1(cx) + '" y2="' + f1(roof - 18 * sc) + '" stroke="var(--night)" stroke-width="1"/>';
-      s += '<rect x="' + f1(cx - Math.max(3, cw * 1.5)) + '" y="' + f1(roof - 18 * sc) + '" width="' + f1(Math.max(6, cw * 3)) + '" height="' + f1(5 * sc) + '" rx="1" fill="var(--sk-fill)"/>';
-      s += '<circle cx="' + f1(jr) + '" cy="' + f1(top) + '" r="2.2" fill="var(--sk-fill)"/>';
-      if (v.e < 0) s += '<circle cx="' + f1(mx) + '" cy="' + f1(top - 3) + '" r="1.6" fill="#ff4d4d">' + (o.calm ? '' : '<animate attributeName="opacity" values="1;.1;1" dur="1.6s" repeatCount="indefinite"/>') + '</circle>';
+      const cx = (next + 0.5) * cw, mast = o.craneH, k = sc;
+      let dir = 1, mx = cx - 24 * k;            // the mast stands behind the hook; the jib reaches over it
+      if (mx < 12) { dir = -1; mx = cx + 24 * k; }
+      const mw = 5 * k, jd = 3.6 * k, jy = roof - mast, jt = jy - jd, peak = jt - 13 * k;
+      const tip = cx + dir * 11 * k, back = mx - dir * 19 * k, sw = f2(Math.max(0.8, 0.85 * k));
+      const L = mx - mw / 2, R = mx + mw / 2;
+      let d = 'M' + f1(L) + ',' + f1(roof) + 'V' + f1(jy) + 'M' + f1(R) + ',' + f1(roof) + 'V' + f1(jy);
+      for (let y = roof, i = 0; y - mw > jy; y -= mw, i++) d += 'M' + f1(i % 2 ? R : L) + ',' + f1(y) + 'L' + f1(i % 2 ? L : R) + ',' + f1(y - mw);
+      // The jib and the counter-jib: two chords with a zigzag between.
+      const chords = (x0, x1) => {
+        let q = 'M' + f1(x0) + ',' + f1(jy) + 'H' + f1(x1) + 'M' + f1(x0) + ',' + f1(jt) + 'H' + f1(x1) + 'M' + f1(x1) + ',' + f1(jy) + 'V' + f1(jt);
+        const n = Math.max(2, Math.round(Math.abs(x1 - x0) / (jd * 1.15)));
+        for (let i = 0; i < n; i++) { const xa = x0 + (x1 - x0) * i / n, xb = x0 + (x1 - x0) * (i + 1) / n; q += 'M' + f1(xa) + ',' + f1(i % 2 ? jt : jy) + 'L' + f1(xb) + ',' + f1(i % 2 ? jy : jt); }
+        return q;
+      };
+      d += chords(mx, tip) + chords(mx, back);
+      // The peak and its pendant lines to the jib's tip and the counter-jib's end.
+      d += 'M' + f1(L) + ',' + f1(jt) + 'L' + f1(mx) + ',' + f1(peak) + 'L' + f1(R) + ',' + f1(jt);
+      d += 'M' + f1(mx) + ',' + f1(peak) + 'L' + f1(tip) + ',' + f1(jt) + 'M' + f1(mx) + ',' + f1(peak) + 'L' + f1(back) + ',' + f1(jt);
+      s += '<path d="' + d + '" fill="none" stroke="var(--night)" stroke-width="' + sw + '" stroke-linecap="round"/>';
+      // The cab under the jib beside the mast (its window lit after dark), the counterweight under the counter-jib's end.
+      const cabX = dir > 0 ? R : L - 6 * k;
+      s += '<rect x="' + f1(cabX) + '" y="' + f1(jy) + '" width="' + f1(6 * k) + '" height="' + f1(5 * k) + '" rx="' + f1(0.8 * k) + '" fill="var(--night)"/>';
+      if (v.e < 2) s += '<rect x="' + f1(cabX + (dir > 0 ? 3 : 1) * k) + '" y="' + f1(jy + 1.2 * k) + '" width="' + f1(2 * k) + '" height="' + f1(1.8 * k) + '" fill="var(--lamp)"/>';
+      const cwX = dir > 0 ? back : back - 7 * k;
+      s += '<rect x="' + f1(cwX) + '" y="' + f1(jy) + '" width="' + f1(7 * k) + '" height="' + f1(6 * k) + '" fill="var(--night)"/>';
+      // The trolley at the hook, the cable, the hook block, the slings and the load.
+      const loadY = roof - 18 * k, lw = Math.max(8, cw * 3), hookY = loadY - 7 * k;
+      s += '<rect x="' + f1(cx - 2.2 * k) + '" y="' + f1(jy) + '" width="' + f1(4.4 * k) + '" height="' + f1(1.8 * k) + '" fill="var(--night)"/>';
+      s += '<path d="M' + f1(cx) + ',' + f1(jy + 1.8 * k) + 'V' + f1(hookY) + 'M' + f1(cx) + ',' + f1(hookY) + 'L' + f1(cx - lw / 2 + 1) + ',' + f1(loadY) + 'M' + f1(cx) + ',' + f1(hookY) + 'L' + f1(cx + lw / 2 - 1) + ',' + f1(loadY) +
+        '" fill="none" stroke="var(--night)" stroke-width="' + f2(Math.max(0.7, 0.7 * k)) + '"/>';
+      s += '<rect x="' + f1(cx - 1.6 * k) + '" y="' + f1(hookY - 2.6 * k) + '" width="' + f1(3.2 * k) + '" height="' + f1(2.6 * k) + '" rx="' + f1(0.6 * k) + '" fill="var(--night)"/>';
+      s += '<rect x="' + f1(cx - lw / 2) + '" y="' + f1(loadY) + '" width="' + f1(lw) + '" height="' + f1(5 * k) + '" rx="1" fill="var(--sk-fill)"/>';
+      if (v.e < 0) s += '<circle cx="' + f1(mx) + '" cy="' + f1(peak - 1.5) + '" r="1.6" fill="#ff4d4d">' + (o.calm ? '' : '<animate attributeName="opacity" values="1;.1;1" dur="1.6s" repeatCount="indefinite"/>') + '</circle>';
       if (o.craneLabel) {
-        const right = cx < W - 90;
-        s += '<text class="sk-crane" x="' + f1(right ? jr + 6 : jl - 6) + '" y="' + f1(top + 4) + '" text-anchor="' + (right ? 'start' : 'end') + '">' + o.craneLabel + '</text>';
+        // The label right of the crane, or left of it near the right edge.
+        const xr = Math.max(tip, back), xl = Math.min(tip, back), right = W - xr > 90;
+        s += '<text class="sk-crane" x="' + f1(right ? xr + 6 : xl - 6) + '" y="' + f1(jt + 3) + '" text-anchor="' + (right ? 'start' : 'end') + '">' + o.craneLabel + '</text>';
       }
     }
     // The season over: its biggest win flies a flag in your color.

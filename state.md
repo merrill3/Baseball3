@@ -1557,6 +1557,7 @@ Branch `ccr-d9d0d48d-fgvvh1` (pushed), merged into `main` with the owner's OK.
 - Settings: the styles are listed inline, each with a line ("Your ballpark under the sky, the season as its upper deck"; "A poster in your colors, the season as a seismograph"); Settings stays open after a pick so you can compare; the keyboard's focus stays on the pressed control. The sky choice is stored in `baseball3.skylineSky`.
 - A bug fix in Sim to a date: on an off day, "Next off day" no longer offers today (which simmed nothing).
 - `home-check` leaves text on the sky's gradient to the Node test of the sky's colors (it measures text on solid colors only).
+- After the owner's note (the crane didn't read as a crane): the crane is redrawn as a tower crane (a lattice mast, the cab, a lattice jib and counter-jib with the counterweight, the peak and its pendant lines, the trolley, cable, hook and two slings holding the piece in your color; the red light at the peak and the cab's window lit after dark), set further from the hook (24 px times the scale) so the jib reads. Why: the owner offered "more artistic or replace it"; the crane keeps the proposal's idea (the season builds the ballpark), so Claude made it read first. Replacing it is still open if it doesn't work for the owner.
 
 ## 88. Hand-off for Session 48
 Branch `ccr-ecc0dc8e-j3s651` (pushed). Not merged into `main`: that needs the owner's OK.
