@@ -321,6 +321,12 @@ Chase rate, whiffs, pitches per plate appearance, starters' workloads and errors
   - **Reference:** ratings, stats and rules. This is the glossary: M8 writes its text, and the help links here (one home).
   - **Archive:** the subjects, history and the advanced diagnostics (section 10). A player's diagnostics are on his player page.
   - Each subject is its own page. *Suggested subjects:* players, teams, standings and schedule (with the bracket), leaders, stats and records, transaction history. The look is settled at the design interview before M3.
+- **The site map** (Session 45: Claude's map of what was planned, with the owner's answers; the detail of each area is settled in its planning session, docs/plan.md "M3's planning sessions"):
+  - Before a franchise: the welcome page (Start a new franchise, Import a save, and **Quick Game**, owner's choice, Session 45, so friends can play a single game at once) and New franchise.
+  - **Settings** (⚙): New franchise, Quick Game, Home style, the saves, and **the difficulty** (Easy, Medium, Hard: one setting for every game you play, owner's choice, Session 45).
+  - The five tabs: Home (the Offseason calendar in its place from the final out to Opening Day), Manage Team, Improve Team, Finances, Library.
+  - **The game view is full screen** (owner's choice, Session 45): the behind-the-batter and field views take the whole screen with the tabs hidden, then the box score.
+  - Still open, for the planning sessions: where Quick Game's records and personal bests live; box scores as Library pages; where renaming and recoloring your team live; where How to play lives; awards and the All-Star Game; the tabs' names and whether Finances stays a tab.
 - **Rules** (confirmed Nov 20, 2026):
   - Every piece of information has one home. Other places link to it or reuse the same component. Home's standings card is a snapshot that links to Library, never a second standings screen.
   - *Suggested* (adopted): information can be reached from wherever it's needed. A player's contract is one block on his player page, reachable from Manage Team, Improve Team and Finances.
