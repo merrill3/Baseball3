@@ -1,0 +1,150 @@
+/* The Library's main page, a sample (planning session (a), Session 49). It reads only the shared tokens of css/style.css, so
+   it is one design for every Home style and follows the device's light or dark (DESIGN.md section 9, "The look as built").
+   Every value here is Claude's default. */
+
+/* ---- Search ---- */
+.lib-search { position: relative; margin: 2px 0 18px; }
+.lib-search input {
+  width: 100%; min-height: 50px; padding: 0 16px 0 44px; font-size: 1.02rem;
+  border: 1.5px solid var(--paper-line); border-radius: 12px; background: var(--card);
+  background-image: radial-gradient(circle at 21px 23px, transparent 6.5px, var(--paper-soft) 7px, var(--paper-soft) 8.6px, transparent 9px),
+    linear-gradient(45deg, transparent 47%, var(--paper-soft) 47%, var(--paper-soft) 57%, transparent 57%);
+  background-size: auto, 8px 8px; background-position: 0 0, 25px 27px; background-repeat: no-repeat;
+}
+.lib-search input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.lib-found { position: absolute; z-index: 20; left: 0; right: 0; top: 54px; margin: 0; padding: 6px; list-style: none;
+  background: var(--card); border: 1px solid var(--paper-line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); }
+.lib-found a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+.lib-found a:hover, .lib-found a:focus { background: var(--paper-2); }
+.lib-found .muted { font-weight: 500; margin-left: 4px; }
+.lib-none { padding: 10px; }
+
+/* ---- The two parts ---- */
+.lib-part { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 10px; padding-bottom: 6px;
+  border-bottom: 2px solid var(--paper-ink); font-size: 24px; font-weight: 900; letter-spacing: -0.01em; }
+.lib-part-note { font-size: 13.5px; font-weight: 600; color: var(--paper-soft); letter-spacing: 0; }
+.lib-shelf + .lib-shelf { margin-top: 22px; }
+.lib-later { margin: 4px 2px 0; }
+
+/* ---- The index's entries: the subject, dot leaders, its key figure, then a live peek ---- */
+.lib-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+.lib-entry { background: var(--card); border: 1px solid var(--paper-line); border-radius: var(--radius-card); padding: 12px 14px 14px; min-width: 0; }
+.lib-head { display: flex; align-items: baseline; gap: 6px; text-decoration: none; margin-bottom: 8px; min-height: 30px; }
+.lib-name { font-size: 20px; font-weight: 850; letter-spacing: -0.01em; color: var(--paper-ink); }
+.lib-head .lib-name::after { content: ' ›'; color: var(--accent); }
+.lib-head:hover .lib-name { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.lib-dots { flex: 1 1 auto; min-width: 12px; border-bottom: 2px dotted var(--paper-line); transform: translateY(-5px); }
+.lib-fig { font-size: 14px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lib-line { margin: -4px 0 8px; color: var(--paper-soft); font-size: 0.9rem; }
+.lib-entry .more { margin-top: 8px; }
+
+/* Small tables in a peek. */
+.table.lib-mini { font-size: 13.5px; }
+.table.lib-mini th, .table.lib-mini td { padding: 5px 6px; }
+.table.lib-mini th:first-child, .table.lib-mini td:first-child { padding-left: 4px; }
+.table.lib-mini thead th { font-size: 10.5px; }
+.table.lib-mini tr.lib-sub th { padding-top: 10px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--paper-soft); border-bottom: none; }
+.table.lib-mini tr.mine th, .table.lib-mini tr.mine td { background: var(--paper-2); font-weight: 850; }
+.table.lib-mini tr.mine > :first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.table.lib-mini tbody tr:last-child > * { border-bottom: none; }
+.lib-team { text-decoration: none; display: inline-flex; align-items: center; color: var(--paper-ink); }
+.lib-team:hover { text-decoration: underline; }
+.lib-you { margin: 8px 0 0; font-size: 0.9rem; font-weight: 650; }
+.lib-you-k { display: inline-block; padding: 1px 7px; border-radius: 4px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 850; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Scores: each final as a small ticket, the winner in bold, yours outlined. */
+.lib-scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.lib-score { position: relative; display: grid; gap: 1px; padding: 6px 9px; border-radius: 8px; background: var(--paper-2); text-decoration: none; font-variant-numeric: tabular-nums; font-size: 14px; }
+.lib-score:hover { box-shadow: inset 0 0 0 1.5px var(--paper-soft); }
+.lib-score.mine { box-shadow: inset 0 0 0 2px var(--accent); }
+.lib-sl { display: flex; align-items: center; color: var(--paper-soft); }
+.lib-sl.won { color: var(--paper-ink); font-weight: 850; }
+.lib-code { font-weight: inherit; }
+.lib-r { margin-left: auto; }
+.lib-inn { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); font-size: 10.5px; color: var(--paper-soft); }
+
+/* Leaders: the leader's number large, the next two under it. */
+.lib-leaders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lib-lead { display: flex; flex-direction: column; padding: 8px 10px 10px; border-radius: 8px; background: var(--paper-2); text-decoration: none; min-width: 0; }
+.lib-lead:hover { box-shadow: inset 0 0 0 1.5px var(--paper-soft); }
+.lib-big { font-size: 34px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.lib-who { display: flex; align-items: center; font-weight: 750; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-next { margin: 6px 0 0; padding: 6px 0 0; list-style: none; border-top: 1px solid var(--paper-line); font-size: 12.5px; color: var(--paper-soft); }
+.lib-next li { display: flex; justify-content: space-between; gap: 6px; white-space: nowrap; }
+.lib-next li span { overflow: hidden; text-overflow: ellipsis; }
+.lib-next b { color: var(--paper-ink); font-variant-numeric: tabular-nums; }
+
+/* Teams: the 30 as their two-color chips, six columns (one a division). */
+.lib-crest { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px 6px; }
+.lib-lg-name { grid-column: span 3; font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--paper-soft);
+  padding: 0 3px 3px; margin-bottom: 2px; border-bottom: 1px solid var(--paper-line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lib-div-name { font-size: 12px; font-weight: 650; color: var(--paper-soft); margin: 0 0 1px 3px; white-space: nowrap; }
+.lib-tm { display: flex; align-items: center; min-height: 32px; padding: 0 2px; border-radius: 6px; text-decoration: none; font-weight: 750; font-size: 12.5px; letter-spacing: -0.01em; white-space: nowrap; }
+.lib-tm:hover { background: var(--paper-2); }
+.lib-tm.mine { background: var(--paper-2); box-shadow: inset 0 -2px 0 var(--accent); }
+.chip.big { width: 15px; height: 15px; border-radius: 3px; margin-right: 4px; }
+
+/* Transactions. */
+.lib-moves li { display: flex; align-items: baseline; gap: 2px; font-size: 14px; padding: 7px 0; }
+.lib-moves .when { flex: 0 0 auto; min-width: 46px; }
+.lib-moves .chip { align-self: center; }
+
+/* ---- Reference: one shelf, then the terms to look up ---- */
+.lib-ref { background: var(--paper-2); border-radius: var(--radius-card); padding: 14px 14px 12px; }
+.lib-ref .lib-part { border-bottom-color: var(--paper-line); }
+.lib-ref-grid { display: grid; grid-template-columns: 1fr; gap: 2px; }
+.lib-ref-item { display: flex; flex-direction: column; gap: 2px; padding: 10px 10px; border-radius: 8px; text-decoration: none; }
+.lib-ref-item:hover { background: var(--card); }
+.lib-ref-item .lib-name { font-size: 17px; }
+.lib-ref-item .lib-name::after { content: ' ›'; color: var(--accent); }
+.lib-ref-item .lib-line { margin: 0; }
+.lib-terms { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0; }
+.lib-terms .label { margin-right: 4px; }
+.lib-term { display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px; border-radius: 16px; border: 1px solid var(--paper-line);
+  background: var(--card); text-decoration: none; font-size: 13.5px; font-weight: 650; }
+.lib-term:hover { border-color: var(--accent); }
+
+/* ---- A subject page's bar (every Library page but the main one) ---- */
+.lib-bar { display: flex; gap: 6px; overflow-x: auto; margin: 0 calc(-1 * var(--pad)) 14px; padding: 0 var(--pad) 4px; scrollbar-width: none; }
+.lib-bar-a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid var(--paper-line);
+  text-decoration: none; font-weight: 700; font-size: 14px; background: var(--card); }
+.lib-bar-a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* ---- Phones: the index, one line a subject (the peeks are the subject pages' first screens) ---- */
+.lib-brief { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: 14.5px; }
+.lib-brief .lib-bit b, .lib-brief b { font-variant-numeric: tabular-nums; }
+.lib-brief .lib-bit + .lib-bit::before { content: '·'; margin-right: 10px; color: var(--paper-soft); }
+.lib-brief .lib-scores { display: flex; }
+.lib-brief .lib-score { display: flex; gap: 14px; padding: 4px 10px; }
+.lib-brief .lib-inn { display: none; }
+.lib-brief .lib-r { margin-left: 6px; }
+.lib-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.lib-figure { display: flex; flex-direction: column; min-width: 0; padding: 4px 8px 5px; border-radius: 8px; background: var(--paper-2); }
+.lib-figure b { font-size: 19px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.15; }
+.lib-figure small { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--paper-soft); }
+.lib-figure span { font-size: 12.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-brief-note { color: var(--paper-soft); font-size: 13.5px; }
+.lib-brief .when { color: var(--paper-soft); font-size: 0.8rem; }
+@media (max-width: 759px) {
+  .lib-brief + .lib-peek { display: none; }
+  .lib-grid { gap: 8px; }
+  .lib-entry { padding: 8px 12px 10px; }
+  .lib-head { margin-bottom: 2px; min-height: 36px; }
+  .lib-name { font-size: 19px; }
+  .lib-ref-item { padding: 8px 6px; }
+  .lib-ref .lib-line { font-size: 0.85rem; }
+}
+
+/* ---- Wider screens ---- */
+@media (min-width: 760px) {
+  .lib-brief { display: none; }
+  .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lib-ref-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .lib-grid { grid-template-columns: 1.05fr 1fr 1fr; }
+  .lib-ref { padding: 16px 18px 14px; }
+  .lib-ref-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lib-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
