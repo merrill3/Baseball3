@@ -17,7 +17,7 @@
 //                                     the night until the sky's text reads 4.5:1 on them: the hero and the header bands sit
 //                                     there), --sky-bar (the top bar), and the layers' colors from the sky (--far, --mid, ...)
 //   B3.sky.moonPhase(day)             0 (new) .. 0.5 (full) .. 1
-//   B3.sky.team(colors)               the team's tokens on the night: --sk-c0, --sk-c1 (the fascia, as they are), --sk-fill
+//   B3.sky.team(colors)               the team's tokens on the night: --sk-c0, --sk-c1 (the fascia; softened, Session 48), --sk-fill
 //                                     (the Sim button, the crane's load, the active lamp: the first color that stands 3:1 on the
 //                                     night, else the second, else the first lightened; moved as far as its text needs),
 //                                     --sk-fill-ink, --sk-fill-ring (a ring when the fill sinks under 3:1), --sk-accent-ink
@@ -137,9 +137,12 @@
   }
 
   // ---- The team on the night ----
+  // Session 48 (the owner's note, "more natural"): the team's colors are worn softened (B3.color.soft: less saturated, their
+  // lightness nearer the middle; a very light one dimmed as on the paper pages at night, B3.color.dim), like painted steel and
+  // dyed cloth at dusk, everywhere on the skyline: the fascia, the seats, the bunting, the fill. Claude's default.
   function team(colors) {
     if (!colors || colors.length < 2) fail('a team needs two colors');
-    const K = C(), c0 = hex(colors[0]), c1 = hex(colors[1]);
+    const K = C(), c0 = hex(K.dim(K.soft(colors[0]), 'dark')), c1 = hex(K.dim(K.soft(colors[1]), 'dark'));
     const accent = K.contrast(c0, NIGHT) >= K.NEED_UI ? c0 : K.contrast(c1, NIGHT) >= K.NEED_UI ? c1 : hex(K.toward(c0, '#ffffff', [NIGHT], K.NEED_UI).c);
     const F = K.readable(accent);
     const ink = hex(K.toward(accent, '#ffffff', [NIGHT, NIGHT2], K.NEED_TEXT).c);
