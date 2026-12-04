@@ -173,13 +173,13 @@
         // Drawn again after a pick, with the focus kept on the control that was pressed.
         const redo = (act) => { drawLooks(); const b = looks.querySelector('[data-act="' + act + '"]'); if (b) b.focus(); };
         drawLooks();
-        // The season graph (the owner's request, Session 48): run margin or wins and losses, for every style.
+        // The season graph (the owner's request, Session 48; games over .500 from Session 48b), for every style.
         const graph = el('div', 'menu-choice menu-graph');
         graph.setAttribute('role', 'group');
         graph.setAttribute('aria-label', 'Season graph');
         const drawGraph = () => {
           const seg = el('div', 'menu-seg');
-          for (const [v, label] of [['runs', 'Run margin'], ['wl', 'Wins and losses']]) {
+          for (const [v, label] of [['over', 'Games over .500'], ['runs', 'Run margin'], ['wl', 'Wins and losses']]) {
             const b = button(label, 'graph-' + v, () => { B3.look.setGraph(v); drawGraph(); const x = graph.querySelector('[data-act="graph-' + v + '"]'); if (x) x.focus(); }, 'menu-seg-b');
             b.setAttribute('aria-pressed', String(B3.look.graph() === v));
             seg.append(b);

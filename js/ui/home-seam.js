@@ -46,7 +46,8 @@
     const W = Math.max(160, o.width || box.clientWidth || 390), run = o.run, cap = o.cap, half = run * cap + 4;
     const monthsH = o.months ? 18 : 0, H = half * 2 + monthsH, base = half, gw = W / games.length;
     const svg = svgEl(null, 'svg', { viewBox: '0 0 ' + f1(W) + ' ' + f1(H), width: f1(W), height: f1(H), role: 'img',
-      'aria-label': o.label || 'Your season, one bar a game: up for a win, down for a loss, as tall as the run margin' });
+      'aria-label': o.label || (B3.look.graph() === 'over' ? 'Your season: the line is your games over or under .500 after each game'
+        : 'Your season, one bar a game: up for a win, down for a loss, as tall as the run margin') });
     svgEl(svg, 'rect', { x: 0, y: 0, width: f1(W), height: f1(H), class: 'l' });
     // The season as one flowing edge (the owner's note, Session 48: a smoother graph): each game's margin, eased with its
     // neighbors (weights 1-2-4-2-1 over the played games), is a point; a smooth curve runs through the points, the bottom
@@ -56,8 +57,9 @@
     const played = [];
     games.forEach((g, i) => { if (g.rs !== null && g.rs !== undefined) played.push(i); else if (next < 0) next = i; });
     const val = played.map((i) => { const g = games[i]; return Math.max(-cap, Math.min(cap, B3.look.margin(g))); });
-    const W5 = [1, 2, 4, 2, 1];
-    const sm = val.map((_, k) => { let a = 0, w = 0; for (let j = -2; j <= 2; j++) { const v = val[k + j]; if (v === undefined) continue; a += v * W5[j + 2]; w += W5[j + 2]; } return a / w; });
+    const W5 = [1, 2, 4, 2, 1], lv = B3.look.graph() === 'over' ? B3.look.level(games) : null;
+    // Games over .500 (Session 48b): the record itself, unsmoothed, its farthest point at the band's edge.
+    const sm = lv ? played.map((i) => lv.v[i] / lv.top * (half - 6) / (run * 1.6)) : val.map((_, k) => { let a = 0, w = 0; for (let j = -2; j <= 2; j++) { const v = val[k + j]; if (v === undefined) continue; a += v * W5[j + 2]; w += W5[j + 2]; } return a / w; });
     const pts = played.map((i, k) => [i * gw + gw / 2, base - sm[k] * run * 1.6]);
     let edge = 'M0,' + f1(base);
     if (pts.length) {

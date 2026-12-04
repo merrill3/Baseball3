@@ -79,6 +79,7 @@
   // ---- The piping: the seismograph as the side seam ----
   function piping(games, o) {
     const N = games.length, len = o.len, pad = o.pad || 6, run = o.run || 1.5, cap = o.cap || 10, cx = o.cord, across = !!o.across;
+    const lv = B3.look.graph() === 'over' ? B3.look.level(games) : null;
     const step = (len - 2 * pad) / Math.max(1, N - 1), at = (i) => pad + i * step;
     const xy = (a, b) => across ? [r1(a), r1(cx - b)] : [r1(cx + b), r1(a)];
     const line = (cls, a1, b1, a2, b2, extra, inner) => {
@@ -109,10 +110,11 @@
     for (let i = 0; i < N; i++) {
       const g = games[i], a = at(i);
       if (g.rs !== null && g.rs !== undefined) {
-        const win = g.rs > g.ra, reach = 1.6 + Math.min(cap, B3.look.runs(g)) * run, sg = win ? 1 : -1;
+        const win = g.rs > g.ra, d = lv ? lv.v[i] : 0; // games over .500 (Session 48b): the stitch is the record after it
+        const reach = 1.6 + (lv ? Math.abs(d) / lv.top * cap : Math.min(cap, B3.look.runs(g))) * run, sg = (lv ? d > 0 || (d === 0 && win) : win) ? 1 : -1;
         const nw = o.grow !== undefined && o.grow !== null && i >= o.grow;
         const tip = o.titles ? '<title>Game ' + g.n + ', ' + B3.calendar.label(g.day) + ': ' + (win ? 'won ' : 'lost ') + g.rs + '-' + g.ra + (g.home ? ' vs ' : ' at ') + esc(o.name ? o.name(g.opp) : g.opp) + '</title>' : '';
-        s += line((win ? 'pp-w' : 'pp-l') + (nw ? ' pp-new' : ''), a, sg * 1.4, a, sg * (1.4 + reach), '', tip);
+        s += line((sg > 0 ? 'pp-w' : 'pp-l') + (nw ? ' pp-new' : ''), a, sg * 1.4, a, sg * (1.4 + reach), '', tip);
       } else {
         const lit = ah && g.day >= ah[0] && g.day <= ah[1];
         if (lit) { if (litA < 0) litA = i; litB = i; }

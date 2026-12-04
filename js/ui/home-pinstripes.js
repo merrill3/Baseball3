@@ -108,19 +108,22 @@
     const sig = (g) => g.day + ':' + g.rs + ':' + g.ra;
     let upto = 0;
     for (let i = 0; i < n; i++) if (played(games[i])) upto = i + 1;
-    const keep = st.drawn <= upto && (st.drawn === 0 || sig(games[st.drawn - 1]) === st.sig) && st.graph === B3.look.graph();
-    st.graph = B3.look.graph();
+    const lv = B3.look.graph() === 'over' ? B3.look.level(games) : null, gk = B3.look.graph() + (lv ? ':' + lv.top : '');
+    const keep = st.drawn <= upto && (st.drawn === 0 || sig(games[st.drawn - 1]) === st.sig) && st.graph === gk;
+    st.graph = gk;
     const from = keep ? st.drawn : 0;
     let b = '';
     const name = o.name || ((id) => id);
     for (let k = from; k < upto; k++) {
       const g = games[k];
       if (!played(g)) continue;
-      const w = g.rs > g.ra, a = o.base + Math.min(o.cap, B3.look.runs(g)) * o.run, x = f2(X(k));
+      // Games over .500 (Session 48b): each bar is the record after that game, above the middle when over .500.
+      const won = g.rs > g.ra, d = lv ? lv.v[k] : 0, w = lv ? d > 0 || (d === 0 && won) : won;
+      const a = o.base + (lv ? Math.abs(d) / lv.top * o.cap : Math.min(o.cap, B3.look.runs(g))) * o.run, x = f2(X(k));
       const grow = o.grow !== undefined && o.grow !== null && k >= o.grow;
       b += '<line class="' + (w ? 'w' : 'l') + (grow ? ' grow' : '') + '" x1="' + x + '" x2="' + x + '" y1="' + f2(w ? o.mid - a : o.mid) +
         '" y2="' + f2(w ? o.mid : o.mid + a) + '" stroke-width="' + f2(barW) + '">' +
-        (o.titles ? '<title>Game ' + g.n + ' · ' + B3.calendar.label(g.day) + ' · ' + (w ? 'W ' : 'L ') + Math.max(g.rs, g.ra) + '-' + Math.min(g.rs, g.ra) +
+        (o.titles ? '<title>Game ' + g.n + ' · ' + B3.calendar.label(g.day) + ' · ' + (won ? 'W ' : 'L ') + Math.max(g.rs, g.ra) + '-' + Math.min(g.rs, g.ra) +
           (g.home ? ' vs ' : ' at ') + esc(name(g.opp)) + '</title>' : '') + '</line>';
     }
     if (keep) { if (b) st.bars.insertAdjacentHTML('beforeend', b); } else st.bars.innerHTML = b;
