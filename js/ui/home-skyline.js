@@ -1,0 +1,509 @@
+// Home in the skyline style (M3 step 3.1 task 8, Session 47; the design: docs/look/skyline/, Session 42a, rewritten for the
+// game). The top of Home is the sky over your ballpark at this moment; the ballpark is one dark mass under it, and its upper
+// deck's roofline is the season's seismograph: one column a game, a win rising as tall as the run margin, a loss hanging
+// under the deck as deep; light towers at each month's start, a crane over the next game, scaffolding for the games to
+// come. Inside the ballpark (the night below): Today and the sims, the alerts, the league's news, your division. The style
+// changes only tokens and drawings; Home's content is B3.home.content's and the sims are B3.homeSim's.
+//
+//   B3.skyline.draw(svg, games, o)   the deck: games = content.games; o = { H, lossZ, labels, scale (sc), towerH, band (the
+//                                    deck body's height), fascia, crane, craneH, craneLabel, flag, lit, env, preview: [fromDay,
+//                                    toDay], grow (the first game index to rise), pick (a game index) }; returns its geometry
+//                                    { W, H, roof, deck, sc, cw }
+//   B3.skyline.mode() / setMode(m)   the sky's clock: 'clock' (your own time of day, moving every minute) or 'pitch' (the light
+//                                    at today's first pitch); stored in localStorage (baseball3.skylineSky)
+//   B3.skyline.at(min)               fixes the clock at a minute of the day (the browser checks; null: the real clock again)
+//   B3.skyline.moment(c)             the moment Home shows for content c (B3.sky.env's form)
+//
+// Claude's defaults (Session 47; the proposal's numbers kept unless said): the sky follows your clock (the proposal's
+// decision 58, flagged for the owner; the first pitch's light is the other choice, in Settings under Home style); a sim
+// is a time-lapse: the clock runs on to 9:30 PM (0.7 s) and the games are played under the lights, then on to the moment Home
+// shows (1.1 s); with reduced motion everything jumps. The life layers (SMIL) pause when the page is hidden and go with Home
+// when another page shows; the clock ticks once a minute only while the page is visible.
+(function (root) {
+  'use strict';
+  const B3 = root.B3 = root.B3 || {};
+  const NS = 'http://www.w3.org/2000/svg';
+  const { el, h } = B3.dom;
+  const SC = () => B3.skylineScene;
+  const f1 = (v) => (+v).toFixed(1), f2 = (v) => (+v).toFixed(2);
+  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many || one + 's');
+  const MODE_KEY = 'baseball3.skylineSky';
+  const NIGHT_GAMES = 21 * 60 + 30; // a sim's games are played at 9:30 PM
+  const desk = () => !!(root.matchMedia && root.matchMedia('(min-width: 900px)').matches);
+  const calm = () => !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // ---- The sky's clock ----
+  let mode = 'clock', fixed = null;
+  try { const m = root.localStorage.getItem(MODE_KEY); if (m === 'pitch' || m === 'clock') mode = m; } catch (e) { /* no storage: the default */ }
+  function setMode(m) {
+    mode = m === 'pitch' ? 'pitch' : 'clock';
+    try { root.localStorage.setItem(MODE_KEY, mode); } catch (e) { /* kept for this visit */ }
+    refresh(true);
+  }
+  function clockNow() {
+    if (fixed !== null) return fixed;
+    const d = new Date();
+    return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+  }
+  const geoOf = (c) => (B3.teams.byId(c.team.id) || {}).geo || { lat: 40, lon: -75, utc: -5, dst: true };
+  const sceneTeam = (c) => B3.teams.byId(c.team.id) || { id: c.team.id, scene: null };
+  const pitchOf = (c) => (c.today.kind === 'game' ? B3.calendar.firstPitch(c.day).min : null);
+  function baseMin(c) {
+    if (mode === 'clock') return clockNow();
+    if (c.today.kind === 'over') return 22 * 60 + 30;
+    return c.today.kind === 'game' ? pitchOf(c) : 19 * 60 + 5; // an off day: the evening, the park dark
+  }
+  function envAt(c, min, running) {
+    const v = B3.sky.env(min, c.day, pitchOf(c), geoOf(c));
+    if (running) { v.lit = true; v.game = true; } // a sim's games are played under the lights
+    else if (c.today.kind === 'over' && v.min > 19 * 60) v.lit = v.e < 25 && v.min < 23 * 60; // the last night's lights
+    return v;
+  }
+  function moment(c) { return envAt(c, baseMin(c), false); }
+
+  // ---- The deck: the seismograph as the upper deck ----
+  function svgEl(tag, attrs) {
+    const e = root.document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function draw(svg, games, o) {
+    const W = Math.max(200, o.width || svg.clientWidth || (svg.parentNode && svg.parentNode.clientWidth) || 390), H = o.H, N = games.length;
+    svg.setAttribute('width', f1(W)); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + f1(W) + ' ' + H);
+    const labZ = o.labels ? 15 : 0, lossZ = o.lossZ, deck = H - labZ - lossZ, sc = o.scale || 1, cw = W / N, band = o.band || 0, roof = deck - band;
+    const v = o.env || { e: 10, lit: !!o.lit }, lit = o.lit !== undefined ? o.lit : v.lit, uid = o.uid || 'd', fasc = o.fascia || 3;
+    const played = (g) => g.rs !== null && g.rs !== undefined;
+    const win = (g) => g.rs > g.ra, marg = (g) => Math.abs(g.rs - g.ra);
+    const up = (g) => Math.min(roof - 8, (4 + marg(g) * 4.2) * sc), down = (g) => Math.min(lossZ - 3, (2 + marg(g) * 2.4) * sc);
+    const growing = (i) => o.grow !== undefined && o.grow !== null && i >= o.grow;
+    let next = -1;
+    for (let i = 0; i < N; i++) if (!played(games[i])) { next = i; break; }
+    const done = next < 0 ? N : next;
+    let s = '<defs><radialGradient id="gl' + uid + '"><stop offset="0" stop-color="var(--lamp)" stop-opacity=".55"/><stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="bm' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lamp)" stop-opacity=".1"/><stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/></linearGradient></defs>';
+    // Light towers at each month's first game, and at both ends.
+    const towers = [0];
+    for (let i = 1; i < N; i++) if (B3.calendar.date(games[i].day).m !== B3.calendar.date(games[i - 1].day).m) towers.push(i);
+    towers.push(N);
+    const TH = o.towerH, lamp = lit ? 'var(--lamp)' : '#2a2e3a';
+    towers.forEach((t, k) => {
+      const x = Math.min(W - 3, Math.max(3, t * cw)), th = k === 0 || k === towers.length - 1 ? TH * 1.12 : TH, top = deck - th, lw = Math.max(6, TH * 0.11);
+      if (lit && v.e < -6) s += '<path d="M' + f1(x - lw / 2) + ',' + f1(top) + ' L' + f1(x - lw * 2.6) + ',' + f1(roof) + ' L' + f1(x + lw * 2.6) + ',' + f1(roof) + ' L' + f1(x + lw / 2) + ',' + f1(top) + ' Z" fill="url(#bm' + uid + ')"/>';
+      if (lit) s += '<ellipse cx="' + f1(x) + '" cy="' + f1(top - lw * 0.25) + '" rx="' + f1(lw * 2.2) + '" ry="' + f1(lw * 1.3) + '" fill="url(#gl' + uid + ')"/>';
+      s += '<rect x="' + f1(x - 1) + '" y="' + f1(top) + '" width="2" height="' + f1(th) + '" fill="var(--night)"/>';
+      // A bank of lamps, four by two, on a frame with a catwalk.
+      const bh = lw * 0.6, cell = lw / 4;
+      s += '<rect x="' + f1(x - lw / 2 - 1) + '" y="' + f1(top - bh - 1) + '" width="' + f1(lw + 2) + '" height="' + f1(bh + 2) + '" fill="var(--night)"/><rect x="' + f1(x - lw / 2 - 2) + '" y="' + f1(top + 0.6) + '" width="' + f1(lw + 4) + '" height="0.8" fill="var(--night)"/>';
+      for (let a = 0; a < 4; a++) for (let b = 0; b < 2; b++) s += '<rect x="' + f2(x - lw / 2 + a * cell + 0.3) + '" y="' + f2(top - bh + b * bh / 2 + 0.3) + '" width="' + f2(cell - 0.6) + '" height="' + f2(bh / 2 - 0.6) + '" fill="' + lamp + '"/>';
+    });
+    // The scaffolding (games to come), lit along a sim's reach.
+    for (let i = 0; i < N; i++) {
+      const g = games[i];
+      if (played(g)) continue;
+      const on = o.preview && g.day >= o.preview[0] && g.day <= o.preview[1];
+      s += '<rect class="sk-scaf' + (on ? ' on' : '') + '" x="' + f2(i * cw + cw * 0.25) + '" y="' + f1(roof - (on ? 8 : 5)) + '" width="' + f2(Math.max(0.8, cw * 0.5)) + '" height="' + (on ? 8 : 5) + '"/>';
+    }
+    // The silhouette: the deck's skyline, one step a game, and the dark mass below it (rising columns drawn apart).
+    const hOf = (i) => { const g = games[i]; return played(g) && win(g) && !growing(i) ? up(g) : 0; };
+    let d = 'M0,' + H + ' L0,' + f1(roof);
+    for (let i = 0; i < N; i++) { const y = f1(roof - hOf(i)); d += ' L' + f2(i * cw) + ',' + y + ' L' + f2((i + 1) * cw) + ',' + y; }
+    s += '<path d="' + d + ' L' + f1(W) + ',' + f1(roof) + ' L' + f1(W) + ',' + H + ' Z" fill="var(--night)"/>';
+    for (let i = 0; i < N; i++) {
+      const g = games[i];
+      if (growing(i) && played(g) && win(g)) s += '<rect class="sk-grow up" style="animation-delay:' + ((i - o.grow) * 30) + 'ms" x="' + f2(i * cw) + '" y="' + f1(roof - up(g)) + '" width="' + f2(cw + 0.4) + '" height="' + f1(up(g) + 1) + '" fill="var(--night)"/>';
+    }
+    // The low sun catches the top of every column; after dark the tall ones' suites are lit.
+    const rimA = v.e > -3 && v.e < 26 ? Math.max(0, 0.85 - Math.abs(v.e - 5) / 24) : 0;
+    for (let i = 0; i < done; i++) {
+      const hc = hOf(i);
+      if (!hc) continue;
+      if (rimA > 0.05) s += '<rect x="' + f2(i * cw) + '" y="' + f1(roof - hc) + '" width="' + f2(cw) + '" height="1" fill="var(--rim)" opacity="' + f2(rimA) + '"/>';
+      if (lit && hc > 24 * sc && i % 2 === 0) s += '<rect x="' + f2(i * cw + cw / 2 - 0.6) + '" y="' + f1(roof - hc + 5 * sc) + '" width="1.2" height="1.4" fill="var(--lamp)" opacity=".7"/>';
+    }
+    if (rimA > 0.05) s += '<rect x="0" y="' + f1(roof) + '" width="' + f1(W) + '" height="1" fill="var(--rim)" opacity="' + f2(rimA * 0.6) + '"/>';
+    // The concourse lights along the deck's body, lit with the towers.
+    if (lit && band >= 6) for (let x = 3; x < W; x += 7) s += '<rect x="' + x + '" y="' + f1(deck - band / 2 - 0.75) + '" width="2.5" height="1.5" fill="var(--lamp)" opacity=".38"/>';
+    // The fascia: your two colors along the deck's front.
+    s += '<rect x="0" y="' + f1(deck) + '" width="' + f1(W) + '" height="' + fasc + '" fill="var(--sk-c0)"/><rect x="0" y="' + f1(deck + fasc) + '" width="' + f1(W) + '" height="1" fill="var(--sk-c1)"/>';
+    const below = deck + fasc + 2;
+    // The losses hang under the deck, in the sky's reflected color.
+    for (let i = 0; i < done; i++) {
+      const g = games[i];
+      if (!played(g) || win(g)) continue;
+      s += '<rect' + (growing(i) ? ' class="sk-grow dn" style="animation-delay:' + ((i - o.grow) * 30) + 'ms"' : '') + ' x="' + f2(i * cw + 0.15) + '" y="' + f1(below) + '" width="' + f2(Math.max(0.6, cw - 0.3)) + '" height="' + f1(down(g)) + '" fill="var(--loss)"/>';
+    }
+    // The game pointed at or tapped.
+    if (o.pick !== null && o.pick !== undefined && games[o.pick] && played(games[o.pick])) {
+      const g = games[o.pick], x = f2(o.pick * cw), w = f2(Math.max(1.6, cw));
+      s += win(g) ? '<rect x="' + x + '" y="' + f1(roof - up(g)) + '" width="' + w + '" height="' + f1(up(g)) + '" fill="var(--sk-accent-ink)"/>'
+        : '<rect x="' + x + '" y="' + f1(below) + '" width="' + w + '" height="' + f1(down(g)) + '" fill="var(--sk-accent-ink)"/>';
+    }
+    // The months' names on the concourse.
+    if (o.labels) towers.forEach((t, k) => {
+      if (k === towers.length - 1) return;
+      const x0 = t * cw, x1 = towers[k + 1] * cw;
+      if (x1 - x0 < 20) return;
+      s += '<text class="sk-month" x="' + f1((x0 + x1) / 2) + '" y="' + (H - 3) + '" text-anchor="middle">' + B3.calendar.MONTHS[B3.calendar.date(games[t].day).m - 1].slice(0, 3).toUpperCase() + '</text>';
+    });
+    // The crane over the next game, lifting a piece of the deck in your color.
+    if (o.crane && next >= 0) {
+      const cx = (next + 0.5) * cw, mast = o.craneH, mx = cx - 16 * sc > 8 ? cx - 16 * sc : cx + 16 * sc, top = roof - mast;
+      const jl = Math.min(mx, cx) - 10 * sc, jr = Math.max(mx, cx) + 6 * sc;
+      s += '<rect x="' + f1(mx - 1.5) + '" y="' + f1(top) + '" width="3" height="' + f1(mast) + '" fill="var(--night)"/>';
+      s += '<rect x="' + f1(jl) + '" y="' + f1(top - 1) + '" width="' + f1(jr - jl) + '" height="2.5" fill="var(--night)"/>';
+      s += '<rect x="' + f1(mx - 3.5) + '" y="' + f1(top + 2) + '" width="7" height="6" fill="var(--night)"/>';
+      s += '<line x1="' + f1(cx) + '" y1="' + f1(top + 1) + '" x2="' + f1(cx) + '" y2="' + f1(roof - 18 * sc) + '" stroke="var(--night)" stroke-width="1"/>';
+      s += '<rect x="' + f1(cx - Math.max(3, cw * 1.5)) + '" y="' + f1(roof - 18 * sc) + '" width="' + f1(Math.max(6, cw * 3)) + '" height="' + f1(5 * sc) + '" rx="1" fill="var(--sk-fill)"/>';
+      s += '<circle cx="' + f1(jr) + '" cy="' + f1(top) + '" r="2.2" fill="var(--sk-fill)"/>';
+      if (v.e < 0) s += '<circle cx="' + f1(mx) + '" cy="' + f1(top - 3) + '" r="1.6" fill="#ff4d4d">' + (o.calm ? '' : '<animate attributeName="opacity" values="1;.1;1" dur="1.6s" repeatCount="indefinite"/>') + '</circle>';
+      if (o.craneLabel) {
+        const right = cx < W - 90;
+        s += '<text class="sk-crane" x="' + f1(right ? jr + 6 : jl - 6) + '" y="' + f1(top + 4) + '" text-anchor="' + (right ? 'start' : 'end') + '">' + o.craneLabel + '</text>';
+      }
+    }
+    // The season over: its biggest win flies a flag in your color.
+    if (o.flag && next < 0 && N) {
+      let best = -1;
+      for (let i = 0; i < N; i++) if (played(games[i]) && win(games[i]) && (best < 0 || marg(games[i]) > marg(games[best]))) best = i;
+      if (best >= 0) {
+        const fx = (best + 0.5) * cw, fy = roof - up(games[best]);
+        s += '<rect x="' + f1(fx - 0.6) + '" y="' + f1(fy - 16) + '" width="1.2" height="16" fill="var(--night)"/><path d="M' + f1(fx) + ',' + f1(fy - 16) + ' l11,3.5 l-11,3.5 Z" fill="var(--sk-fill)"/>';
+      }
+    }
+    if (o.marker !== undefined && o.marker !== null) { // Sim to a date: where the sim stops
+      const x = o.marker * cw;
+      s += '<rect x="' + f1(x - 0.75) + '" y="6" width="1.5" height="' + f1(roof - 6) + '" fill="var(--sky-ink)"/><path d="M' + f1(x) + ',6 l10,4 l-10,4 Z" fill="var(--sk-accent-ink)"/>';
+    }
+    svg.innerHTML = s;
+    return { W: W, H: H, roof: roof, deck: deck, sc: sc, cw: cw, lossZ: lossZ, next: next };
+  }
+
+  // ---- Home ----
+  const GEOM = () => (desk() ? { H: 246, lossZ: 46, labels: true, scale: 1.3, towerH: 146, craneH: 100, band: 11 }
+    : { H: 190, lossZ: 38, labels: true, scale: 1, towerH: 110, craneH: 80, band: 9 });
+  let H = null;         // the Home on the page: its elements and state
+  let lastBand = null;  // the paper page's band: { box, c }
+
+  function setSky(v) { B3.look.setTokens(B3.sky.tokens(v)); }
+  function setTeam(c) { B3.look.setTokens(B3.sky.team(c.team.colors)); }
+
+  function build(view) {
+    const root2 = el('div', 'sk-home');
+    const sky = el('div', 'sk-sky');
+    const skyl = el('div', 'sk-skyl');
+    const hero = el('div', 'sk-hero');
+    const eyebrow = el('div', 'eyebrow'), match = el('div', 'match'), meta = el('div', 'meta');
+    hero.append(eyebrow, match, meta);
+    const race = el('div', 'sk-race');
+    const stage = el('div', 'sk-stage');
+    const mk = (cls, label) => { const s = svgEl('svg', { class: cls }); if (label) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); } else s.setAttribute('aria-hidden', 'true'); return s; };
+    const lifeB = mk('sk-life'), back = mk('sk-back'), deck = mk('sk-deck', 'Your season so far, one column a game: a win rises above the deck, a loss hangs below it'), lifeF = mk('sk-life sk-front');
+    deck.dataset.act = 'skyline';
+    stage.append(lifeB, back, deck, lifeF);
+    sky.append(skyl, hero, race, stage);
+    const cap = el('div', 'sk-cap');
+    const inside = el('div', 'sk-inside');
+    const col1 = el('div', 'sk-col'), col2 = el('div', 'sk-col'), col3 = el('div', 'sk-col');
+    const today = el('section', 'sk-sec sk-today'), alerts = el('section', 'sk-sec'), news = el('section', 'sk-sec'), stand = el('section', 'sk-sec sk-stand');
+    col1.append(today); col2.append(alerts, news); col3.append(stand);
+    inside.append(col1, col2, col3);
+    root2.append(sky, cap, inside);
+    view.replaceChildren(root2);
+    H = { view: view, root: root2, sky: sky, skyl: skyl, eyebrow: eyebrow, match: match, meta: meta, race: race, stage: stage, lifeB: lifeB, back: back,
+      deck: deck, lifeF: lifeF, cap: cap, today: today, alerts: alerts, news: news, stand: stand, simline: null,
+      c: null, min: null, running: false, tween: null, sceneKey: '', lifeKey: '', G: null, pick: null, preview: null, grow: undefined, startPlayed: 0 };
+    // Point at (desktops) or tap (phones) a column: the caption names that game.
+    const pickAt = (ev) => {
+      if (!H || !H.c || H.running) return;
+      const r = deck.getBoundingClientRect(), i = Math.floor((ev.clientX - r.left) / (r.width / H.c.games.length));
+      const g = H.c.games[i], p = g && g.rs !== null ? i : null;
+      if (p !== H.pick) { H.pick = p; drawDeck(); caption(); }
+    };
+    deck.addEventListener('pointermove', (ev) => { if (ev.pointerType === 'mouse') pickAt(ev); });
+    deck.addEventListener('pointerdown', pickAt);
+    deck.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse' && H && H.pick !== null) { H.pick = null; drawDeck(); caption(); } });
+  }
+
+  // The scene behind the deck and the sky's layer: drawn again when the moment changes enough to show.
+  function sceneKey(v, W, words) {
+    return [W, H.c.team.id, v.day, v.lit, v.city, v.late, v.sunUp, v.e > 14, v.e < -6, Math.round(v.e / 2), H.flags, words].join('|');
+  }
+  // The boxes of the words over the sky (the hero's lines and the race), relative to the sky: the clouds keep clear of them.
+  function wordBoxes() {
+    const sb = H.sky.getBoundingClientRect(), out = [];
+    for (const n of [H.eyebrow, H.match, H.meta, H.race]) {
+      const rg = root.document.createRange();
+      rg.selectNodeContents(n);
+      const r = rg.getBoundingClientRect();
+      if (r.width) out.push([r.left - sb.left, r.top - sb.top, r.right - sb.left, r.bottom - sb.top].map(Math.round));
+    }
+    return { w: sb.width, h: sb.height, avoid: out };
+  }
+  function geom() {
+    const o = GEOM(), W = H.stage.clientWidth || H.view.clientWidth || 390;
+    o.width = W;
+    return o;
+  }
+  function drawScene(force) {
+    const v = H.env, o = geom(), words = wordBoxes(), key = sceneKey(v, o.width, words.avoid.join(';') + '/' + Math.round(words.h));
+    if (!force && key === H.sceneKey) return false;
+    H.sceneKey = key;
+    const G = { W: o.width, H: o.H, roof: o.H - 15 - o.lossZ - o.band, deck: o.H - 15 - o.lossZ, sc: o.scale };
+    for (const s of [H.back, H.lifeB, H.lifeF]) { s.setAttribute('width', f1(G.W)); s.setAttribute('height', G.H); s.setAttribute('viewBox', '0 0 ' + f1(G.W) + ' ' + G.H); }
+    const bunting = H.c.day === 0 || (v.m === 7 && v.d === 4);
+    H.back.innerHTML = SC().back(G, sceneTeam(H.c), v, { uid: 'h', bunting: bunting, flags: H.c.division.map((r) => (H.L.byId(r.id) || {}).colors || ['#888888', '#444444']), calm: calm() });
+    H.skyl.innerHTML = SC().sky(v, 'h', H.c.team.id, words);
+    H.G = G;
+    return true;
+  }
+  function drawLife(force) {
+    const v = H.env, key = [H.G && H.G.W, H.c.team.id, v.day, Math.floor(v.min / 20), v.lit, v.city, calm()].join('|');
+    if (!force && key === H.lifeKey) return;
+    H.lifeKey = key;
+    const L = SC().life(H.G, sceneTeam(H.c), v, { uid: 'h', calm: calm() });
+    H.lifeB.innerHTML = L.back;
+    H.lifeF.innerHTML = L.front;
+    if (root.document.hidden) pauseLife(true);
+  }
+  function craneLabel(c) {
+    if (H.running) return c.number ? 'game ' + c.number : '';
+    if (c.today.kind === 'game') return c.day === 0 ? 'Opening Day' : (pitchOf(c) >= 17 * 60 ? 'tonight' : 'today');
+    if (c.today.game) return 'next · ' + B3.calendar.label(c.today.game.day, 'md');
+    return '';
+  }
+  function drawDeck() {
+    const o = geom(), c = H.c;
+    Object.assign(o, { env: H.env, crane: true, craneLabel: craneLabel(c), flag: true, preview: H.preview, grow: H.grow, pick: H.pick, uid: 'h', calm: calm() });
+    H.G2 = draw(H.deck, c.games, o);
+  }
+
+  // The words: the hero, the race, the caption, inside the ballpark.
+  function gameLine(g, me, L) {
+    const opp = L.byId(g.opp), home = g.home ? me.name : opp.name, away = g.home ? opp.name : me.name;
+    return [away + ' at', home];
+  }
+  function hero(ctx) {
+    const c = H.c, L = ctx.league, me = L.byId(c.team.id), sim = ctx.sim, g = c.today.game;
+    const set = (lines) => { H.match.replaceChildren(); lines.forEach((t, i) => { if (i) H.match.append(el('br')); H.match.append(t); }); };
+    if (sim.running) {
+      H.eyebrow.textContent = 'Simulating · ' + c.dateShort + (g ? ' · game ' + c.number : '');
+      if (g) set(gameLine(g, me, L)); else set([c.today.text]);
+      H.meta.textContent = sim.done + ' of ' + plural(sim.total, 'game') + (sim.stopping ? ' · stopping after this day' : '');
+    } else if (c.today.kind === 'over') {
+      H.eyebrow.textContent = 'Season over · ' + B3.calendar.label(c.games[c.games.length - 1].day, 'long');
+      set([c.record.W + '-' + c.record.L]);
+      // First place says it all (the proposal's line); otherwise the verdict (a wild card, or how far it fell short) and the place.
+      H.meta.textContent = (c.verdict && c.place.rank > 1 ? c.verdict.text + ' · ' : '') + c.place.text;
+    } else if (g) {
+      const on = c.today.kind === 'game', p = B3.calendar.firstPitch(g.day);
+      H.eyebrow.textContent = on ? (c.day === 0 ? 'Opening Day' : p.min >= 17 * 60 ? 'Tonight' : 'Today') + ' · ' + g.time + ' · ' + c.date + ' · game ' + c.number
+        : (c.today.kind === 'break' ? 'The All-Star break' : 'Off today') + ' · ' + c.date;
+      set(gameLine(g, me, L));
+      H.meta.textContent = on ? g.park + ' · game ' + g.series.game + ' of ' + g.series.of + ' · ' + L.byId(g.opp).name + ' ' + g.oppRecord
+        : 'Next: ' + g.dateLabel + ' · ' + g.time + ' · ' + g.park;
+    } else {
+      H.eyebrow.textContent = (c.today.kind === 'tiebreak' ? 'Tiebreaker · ' : '') + c.date;
+      set([c.today.text]);
+      H.meta.textContent = c.place.text;
+    }
+    H.match.classList.toggle('num', c.today.kind === 'over' && !sim.running);
+    H.race.replaceChildren();
+    if (c.today.kind !== 'over' || sim.running) H.race.append(el('div', 'big num', c.record.W + '-' + c.record.L), el('div', null, c.played ? c.place.text : 'Opening Day: 162 games to play'));
+  }
+  function capFor(i, lead) {
+    const g = H.c.games[i], L = H.L, w = g.rs > g.ra;
+    return [(lead ? lead + ' · ' : 'Game ' + (i + 1) + ' · ') + B3.calendar.label(g.day) + ' · ', el('span', w ? 'w' : 'l', (w ? 'W ' : 'L ') + g.rs + '-' + g.ra), (g.home ? ' vs ' : ' at '), el('b', null, L.byId(g.opp).name)];
+  }
+  function caption() {
+    const c = H.c, last = c.played - 1, out = el('span');
+    if (H.pick !== null) out.append.apply(out, capFor(H.pick));
+    else if (!c.played) out.append(el('b', null, '162 games to build.'), ' Each win raises the deck; each loss hangs below it.');
+    else out.append.apply(out, capFor(last, c.played >= c.games.length ? 'Final game' : 'Last game'));
+    H.cap.replaceChildren(out);
+    if (desk()) H.cap.append(el('span', 'hint', 'point at the skyline for any game'));
+  }
+  function inside(ctx) {
+    const c = H.c, L = ctx.league, over = c.today.kind === 'over';
+    // Today and the sims (B3.homeSim's buttons, restyled).
+    const lab = el('div', 'sk-lab');
+    lab.append(el('span', null, over ? 'The season' : 'Today'), el('span', 'num', over ? c.record.W + '-' + c.record.L : plural(c.left, 'game') + ' left'));
+    const sims = ctx.sims('sk-sims');
+    const first = sims.querySelector('[data-sim="today"] .sim-label');
+    if (first && c.today.kind === 'game' && pitchOf(c) >= 17 * 60) first.textContent = 'Sim tonight';
+    H.simline = el('div', 'sk-simline');
+    if (over) H.simline.textContent = 'The postseason comes with M5; until then Home rests here.';
+    H.today.replaceChildren(lab, sims, H.simline);
+    if (ctx.sim.running) H.simline.textContent = 'Simulating: ' + ctx.sim.done + ' of ' + plural(ctx.sim.total, 'game');
+    // The alerts: a count that links to Manage Team.
+    const al = B3.dom.link('', '#/manage', 'sk-alerts');
+    al.dataset.act = 'alerts';
+    const parts = [];
+    if (c.alertParts.injured) parts.push(c.alertParts.injured + ' hurt');
+    if (c.alertParts.moves) parts.push(plural(c.alertParts.moves, 'move'));
+    const words = el('span', 'what');
+    words.append(el('b', null, c.alerts ? plural(c.alerts, 'alert') + ' for your team' : 'Nothing needs you'), el('small', null, parts.length ? parts.join(' · ') : 'All clear'));
+    al.append(el('span', 'n', c.alerts ? String(c.alerts) : '✓'), words, el('span', 'go', 'Manage Team ›'));
+    H.alerts.replaceChildren(al);
+    // Around the league.
+    const nl = el('div', 'sk-lab');
+    nl.append(el('h2', null, 'Around the league'));
+    H.news.replaceChildren(nl);
+    if (!c.news.length) H.news.append(el('p', 'sk-quiet', 'Quiet around the league.'));
+    else {
+      const ul = el('ul', 'sk-news');
+      for (const n of c.news) ul.append(h('li', { class: ctx.fresh ? 'fresh' : null }, el('span', 'when', B3.calendar.label(Math.min(n.day, ctx.season.days - 1), 'md')), ' ', n.text));
+      H.news.append(ul);
+    }
+    // The division.
+    const sl = el('div', 'sk-lab');
+    const more = B3.dom.link('Standings ›', '#/library', 'more');
+    sl.append(el('h2', null, c.place.division), more);
+    const tb = el('table', 'sk-table');
+    tb.append(h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Team'), h('th', { scope: 'col' }, 'W'), h('th', { scope: 'col' }, 'L'), h('th', { scope: 'col' }, 'GB'))));
+    const body = el('tbody');
+    for (const r of c.division) {
+      const t = L.byId(r.id), chip = el('span', 'chip');
+      chip.style.setProperty('--c0', t.colors[0]);
+      chip.style.setProperty('--c1', t.colors[1]);
+      body.append(h('tr', { class: r.me ? 'me' : null }, h('th', { scope: 'row' }, chip, r.name), h('td', null, String(r.W)), h('td', null, String(r.L)), h('td', null, r.gb)));
+    }
+    tb.append(body);
+    H.stand.replaceChildren(sl, tb);
+  }
+  function simline(range) {
+    if (!H || !H.simline || H.running) return;
+    if (!range) { H.simline.textContent = H.c.today.kind === 'over' ? 'The postseason comes with M5; until then Home rests here.' : ''; return; }
+    const mine = H.c.games.filter((g) => g.rs === null && g.day >= range[0] && g.day <= range[1]);
+    if (!mine.length) { H.simline.textContent = ''; return; }
+    H.simline.textContent = 'Plays ' + plural(mine.length, 'game') + ', through ' + B3.calendar.label(mine[mine.length - 1].day, 'long') + '.';
+  }
+
+  // ---- The clock: a moment, a time-lapse, the minute's tick ----
+  function frame() {
+    H.env = envAt(H.c, H.min, H.running);
+    setSky(H.env);
+    if (drawScene(false)) drawDeck();
+  }
+  function tweenTo(to, ms, done) {
+    if (H.tween) root.cancelAnimationFrame(H.tween.raf);
+    const from = H.min;
+    while (to < from) to += 1440;
+    const end = () => { H.tween = null; H.min = to % 1440; frame(); drawLife(false); if (done) done(); };
+    if (calm() || !ms || Math.abs(to - from) < 1 || root.document.hidden) { end(); return; }
+    const t0 = root.performance.now(), tw = { raf: 0 };
+    H.tween = tw;
+    const step = (now) => {
+      if (H === null || H.tween !== tw) return;
+      const p = Math.max(0, Math.min(1, (now - t0) / ms)), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      H.min = from + (to - from) * e;
+      if (p < 1) { frame(); tw.raf = root.requestAnimationFrame(step); } else end();
+    };
+    tw.raf = root.requestAnimationFrame(step);
+  }
+  function pauseLife(pause) {
+    if (!H) return;
+    for (const s of [H.lifeB, H.lifeF, H.back, H.deck, H.skyl.querySelector('svg')]) {
+      if (s && s.pauseAnimations) { try { if (pause) s.pauseAnimations(); else s.unpauseAnimations(); } catch (e) { /* not an SVG root yet */ } }
+    }
+  }
+  // Fireworks after a sim that ends with a home win on a Friday night or the Fourth of July, or a season won in first place.
+  function maybeFireworks(c, before) {
+    if (c.played <= before) return;
+    const g = c.games[c.played - 1], x = B3.calendar.date(g.day);
+    const fw = (g.rs > g.ra && g.home && (x.wd === 4 || (x.m === 7 && x.d === 4))) || (c.today.kind === 'over' && c.place.rank === 1);
+    if (!fw || !H.G) return;
+    const t = B3.sky.team(c.team.colors);
+    setTimeout(() => { if (H && H.G) SC().fireworks(H.lifeF, H.G.W, H.G.H, 7, [t['--sk-c0'], t['--sk-c1'], '#fff4d0', t['--sk-accent-ink']]); }, calm() ? 0 : 900);
+  }
+
+  function home(view, ctx) {
+    const c = ctx.content, sim = ctx.sim;
+    if (!H || H.view !== view || !view.contains(H.root)) { leave(); build(view); }
+    const wasRunning = H.running, prevC = H.c;
+    H.c = c; H.L = ctx.league;
+    setTeam(c);
+    const p = c.place;
+    B3.shell.note(c.record.W + '-' + c.record.L + ' · ' + (p.gb === 0 && p.rank > 1 ? 'tied for 1st' : p.ord));
+    if (sim.running && !wasRunning) { H.startPlayed = prevC ? prevC.played : c.played; H.pick = null; H.preview = null; }
+    H.running = !!sim.running;
+    H.grow = ctx.grow;
+    H.flags = c.division.map((r) => r.id).join(',');
+    if (H.min === null) H.min = sim.running ? NIGHT_GAMES : baseMin(c);
+    hero(ctx);
+    inside(ctx);
+    H.env = envAt(c, H.min, H.running);
+    setSky(H.env);
+    drawScene(false);
+    drawDeck();
+    caption();
+    if (!H.lifeKey) drawLife(true);
+    if (H.running && !wasRunning) {
+      // The sim's time-lapse: on to 9:30 PM, the games under the lights.
+      const m = ((H.min % 1440) + 1440) % 1440;
+      tweenTo(m > NIGHT_GAMES || m < 5 * 60 ? m : NIGHT_GAMES, 700);
+    } else if (!H.running && wasRunning) {
+      tweenTo(baseMin(c), 1100);
+      maybeFireworks(c, H.startPlayed);
+    }
+    ensureTimer();
+    return { preview: (range) => { if (!H || H.running) return; H.preview = range; drawDeck(); simline(range); } };
+  }
+
+  // The minute's tick: your clock moves Home's sky (and the paper pages' band) on.
+  let timer = null;
+  function tick() {
+    if (root.document.hidden || B3.look.style() !== B3.look.STYLES.skyline) return;
+    if (H && H.root.isConnected && H.c && !H.running && !H.tween) {
+      const m = baseMin(H.c);
+      if (Math.abs(m - H.min) >= 0.5) { H.min = m; frame(); drawLife(false); }
+    } else if (lastBand && lastBand.box.isConnected) band(lastBand.box, lastBand.c);
+  }
+  function ensureTimer() { if (!timer) timer = setInterval(tick, 30000); }
+  function refresh(full) {
+    if (H && H.root.isConnected && H.c) {
+      H.min = H.running ? H.min : baseMin(H.c);
+      if (full) { H.sceneKey = ''; H.lifeKey = ''; }
+      frame(); drawDeck(); drawLife(true);
+    } else if (lastBand && lastBand.box.isConnected) band(lastBand.box, lastBand.c);
+  }
+  function leave() {
+    if (H && H.tween) root.cancelAnimationFrame(H.tween.raf);
+    H = null;
+  }
+  function stopAll() { leave(); lastBand = null; if (timer) { clearInterval(timer); timer = null; } }
+  root.document.addEventListener('visibilitychange', () => {
+    if (!H) return;
+    pauseLife(root.document.hidden);
+    if (!root.document.hidden) tick();
+  });
+
+  // ---- The header band on the other pages: a slice of the same sky, the skyline in miniature at its foot ----
+  function band(box, c) {
+    const v = H && H.root.isConnected && H.c ? H.env : moment(c);
+    setTeam(c);
+    setSky(v);
+    lastBand = { box: box, c: c };
+    ensureTimer();
+    const wide = desk();
+    let svg = box.querySelector('svg.sk-mini');
+    if (!svg) { svg = svgEl('svg', { class: 'sk-mini', role: 'img', 'aria-label': 'Your season so far' }); box.replaceChildren(svg); }
+    draw(svg, c.games, { width: box.clientWidth, H: wide ? 40 : 32, lossZ: wide ? 10 : 8, labels: false, scale: wide ? 0.42 : 0.3, towerH: wide ? 30 : 24,
+      env: v, fascia: 2, band: 3, uid: 'b' });
+  }
+
+  // ---- Sim to a date's picture: the same skyline with the chosen stretch lit and a marker where it stops ----
+  function preview(box, c, from, to) {
+    const v = H && H.root.isConnected && H.c ? H.env : moment(c), wide = root.matchMedia && root.matchMedia('(min-width: 760px)').matches;
+    let svg = box.querySelector('svg.sk-pick');
+    if (!svg) { svg = svgEl('svg', { class: 'sk-pick', role: 'img', 'aria-label': 'Your season, with the games this sim plays lit' }); box.replaceChildren(svg); }
+    let last = null;
+    c.games.forEach((g, i) => { if (g.rs === null && g.day >= from && g.day <= to) last = i; });
+    const th = wide ? 70 : 60;
+    draw(svg, c.games, { width: box.clientWidth, H: wide ? 124 : 108, lossZ: wide ? 24 : 20, labels: true, scale: wide ? 0.6 : 0.5, towerH: th, band: wide ? 5 : 4,
+      crane: true, craneH: th * 0.8, env: v, preview: [from, to], marker: last === null ? null : last + 1, uid: 'p', calm: true });
+  }
+
+  B3.skyline = { draw: draw, mode: () => mode, setMode: setMode, moment: moment,
+    at: (min) => { fixed = min === null || min === undefined ? null : min; refresh(true); } };
+  B3.look.addStyle('skyline', { label: 'The skyline', note: 'Your ballpark under the sky, the season as its upper deck', home: home, band: band, preview: preview, leave: stopAll });
+})(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -197,7 +197,12 @@
         if ((kind === 'day' || kind === 'simEnd' || kind === 'busy') && B3.franchise.get()) { lit = null; draw(kind); }
       });
       const offL = B3.look.on(() => draw());
-      return () => { offF(); offL(); root.removeEventListener('resize', onResize); clearTimeout(rt); };
+      // Leaving Home: the style stops its clock and its motion (the skyline's sky; a style with nothing running has no leave).
+      return () => {
+        offF(); offL(); root.removeEventListener('resize', onResize); clearTimeout(rt);
+        const st = B3.look.style();
+        if (st && st.leave) st.leave();
+      };
     }
   });
 

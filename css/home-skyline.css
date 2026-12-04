@@ -1,0 +1,145 @@
+/* Home in the skyline style (M3 step 3.1 task 8, Session 47; the design: docs/look/skyline/, Session 42a). Scoped by the class
+   home-skyline on <body> (B3.look). The sky's colors (--sky-0 ... --far, --mid ...) come from B3.sky.tokens at the moment Home
+   shows; the team's on the night (--sk-c0 ... --sk-accent-ink) from B3.sky.team. Home is dark in both schemes (the
+   proposal's decision 27); the paper pages keep the shared look and wear a slice of the same sky as their header band.
+   Every value is Claude's default, from the proposal. */
+.home-skyline {
+  /* The ballpark: the dark mass under the sky; content lives inside it (B3.sky.NIGHT ...). */
+  --night: #0b0d14;
+  --night-2: #131722;
+  --rail: #232838;
+  --sk-ink: #eef0f6;
+  --sk-ink-2: #b4bbcd;
+  --sk-ink-3: #80879d;
+  --lamp: #fff4d0;
+  --future: rgba(255, 255, 255, 0.2);
+  /* Text in the sky (B3.sky.SKY_INK, SKY_SOFT; the sky's top colors are moved until they read 4.5:1). */
+  --sky-ink: #ffffff;
+  --sky-soft: #e3e6ee;
+  --sky-shadow: 0 1px 10px rgba(10, 8, 30, 0.35);
+  /* The stage's height: the sky's lower colors sit behind it (phones; desktops below). */
+  --stage-h: 190px;
+}
+@media (min-width: 900px) { .home-skyline { --stage-h: 246px; } }
+/* First paint, before B3.sky sets the moment's colors on the root (B3.look.setTokens): here, so the root's values win. */
+:root {
+  --sky-0: #24376e; --sky-1: #6b4a7a; --sky-2: #d9822b; --sky-3: #f0b36a; --sky-0t: #24376e; --sky-1t: #5a3f68; --sky-bar: #24376e;
+  --loss: rgba(240, 179, 106, 0.34);
+  --sk-c0: #22344f; --sk-c1: #c8643b; --sk-fill: #c8643b; --sk-fill-ink: #1c0e08; --sk-fill-ring: transparent; --sk-accent-ink: #d98a66;
+}
+
+/* The top bar sits in the sky, on every page of a franchise. */
+body.home-skyline:not(.no-franchise) .topbar { --bar-bg: var(--sky-bar); --bar-ink: var(--sky-ink); --bar-soft: var(--sky-soft); }
+body.home-skyline[data-page="home"] { background: var(--night); }
+
+/* ---- The sky ---- */
+.sk-home { color: var(--sk-ink); background: var(--night); }
+.sk-sky {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-0t) 0, var(--sky-1t) calc(100% - var(--stage-h)), var(--sky-2) calc(100% - var(--stage-h) * 0.58), var(--sky-3) calc(100% - var(--stage-h) * 0.34));
+}
+.sk-skyl { position: absolute; inset: 0; pointer-events: none; }
+.sk-skyl svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sk-hero { position: relative; z-index: 2; padding: 8px var(--pad) 0; color: var(--sky-ink); text-shadow: var(--sky-shadow); }
+.sk-hero .eyebrow { font-size: 13px; font-weight: 650; }
+.sk-hero .match { font-size: 34px; font-weight: 900; line-height: 1.02; letter-spacing: -0.015em; margin-top: 2px; }
+.sk-hero .match.num { font-variant-numeric: tabular-nums; font-size: 52px; }
+.sk-hero .meta { font-size: 12.5px; margin-top: 4px; color: var(--sky-soft); }
+.sk-race { display: none; }
+.sk-stage { position: relative; z-index: 1; }
+.sk-life, .sk-back { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.sk-front { z-index: 2; }
+.sk-deck { position: relative; z-index: 1; display: block; width: 100%; touch-action: pan-y; cursor: crosshair; }
+.sk-deck .sk-scaf { fill: var(--future); }
+.sk-deck .sk-scaf.on, .date-band .sk-scaf.on { fill: var(--sk-accent-ink); }
+.sk-month { fill: var(--sk-ink-3); font: 700 9px var(--font); letter-spacing: 1px; }
+.sk-crane { fill: var(--sky-ink); font: 800 10.5px var(--font); paint-order: stroke; stroke: rgba(11, 13, 20, 0.6); stroke-width: 3px; stroke-linejoin: round; }
+.sk-grow { transform-box: fill-box; animation: sk-rise 0.24s ease-out both; }
+.sk-grow.up { transform-origin: 50% 100%; }
+.sk-grow.dn { transform-origin: 50% 0%; }
+@keyframes sk-rise { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .sk-grow, .sk-news li.fresh { animation: none; } }
+
+/* The caption under the deck: the last game, or the one pointed at. */
+.sk-cap { display: flex; gap: 10px; align-items: baseline; padding: 8px var(--pad) 0; font-size: 12.5px; color: var(--sk-ink-2); min-height: 28px; font-variant-numeric: tabular-nums; }
+.sk-cap b { color: var(--sk-ink); font-weight: 700; }
+.sk-cap .w { color: var(--sk-accent-ink); font-weight: 800; }
+.sk-cap .l { color: var(--sk-ink-3); font-weight: 800; }
+.sk-cap .hint { margin-left: auto; color: var(--sk-ink-3); font-size: 11px; white-space: nowrap; }
+
+/* ---- Inside the ballpark ---- */
+.sk-inside { padding: 4px var(--pad) 28px; }
+.sk-sec { padding: 14px 0; border-top: 1px solid var(--rail); }
+.sk-col:first-child .sk-sec:first-child { border-top: 0; }
+.sk-lab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sk-ink-3); }
+.sk-lab h2 { margin: 0; font: inherit; letter-spacing: inherit; }
+.sk-lab .more { margin: 0; letter-spacing: 0; text-transform: none; font-size: 12px; color: var(--sk-accent-ink); }
+.sk-lab .num { letter-spacing: 0.12em; }
+
+/* The sims: Sim today (or tonight) full width in the team's fill, then a row of four. */
+.sk-sims { display: flex; flex-wrap: wrap; }
+.sk-sims .btn { font-weight: 650; color: var(--sk-ink-2); background: transparent; border: 1px solid var(--rail); border-left-width: 0; border-radius: 0; min-height: 42px; padding: 6px 2px; font-size: 13px; flex: 1 1 0; min-width: 0; }
+.sk-sims .btn small { display: none; }
+.sk-sims .btn:hover:not(:disabled), .sk-sims .btn.lit { background: var(--night-2); color: var(--sk-ink); border-color: var(--rail); }
+.sk-sims .btn.go, .sk-sims .btn.stop { flex: 1 0 100%; margin-bottom: 8px; border: 0; border-radius: 10px; min-height: 50px; font-size: 16px; font-weight: 900; letter-spacing: 0.01em; }
+.sk-sims .btn.go { background: var(--sk-fill); color: var(--sk-fill-ink); box-shadow: 0 0 0 1px var(--sk-fill-ring), 0 6px 22px -8px var(--sk-fill); }
+.sk-sims .btn.go:hover:not(:disabled), .sk-sims .btn.go.lit { background: var(--sk-fill); color: var(--sk-fill-ink); filter: brightness(1.07); }
+.sk-sims .btn.stop { background: var(--night-2); color: var(--sk-ink); box-shadow: inset 0 0 0 1px var(--rail); }
+.sk-sims .btn.go + .btn, .sk-sims .btn.stop + .btn { border-left-width: 1px; border-radius: 10px 0 0 10px; }
+.sk-sims .btn:not(.go):not(.stop):last-child { border-radius: 0 10px 10px 0; }
+.sk-sims[aria-busy="true"] .btn:not(.stop) { opacity: 0.45; }
+.sk-sims .after { flex: 1 0 100%; display: flex; gap: 8px; flex-wrap: wrap; }
+.sk-sims .after .btn { border-left-width: 1px; border-radius: 10px; flex: 1 1 auto; padding: 8px 14px; color: var(--sk-ink); }
+.sk-sims .after .btn.go { margin: 0; flex: 1 1 auto; min-height: 44px; font-size: 15px; }
+.sk-simline { margin-top: 8px; font-size: 12.5px; color: var(--sk-ink-3); min-height: 18px; }
+
+/* The alerts: a count in a ring of your color that links to Manage Team. */
+.sk-alerts { display: flex; align-items: center; gap: 12px; color: var(--sk-ink); text-decoration: none; }
+.sk-alerts .n { flex: 0 0 auto; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 16px; display: grid; place-items: center; background: var(--night-2); box-shadow: inset 0 0 0 2px var(--sk-fill), 0 0 0 1px var(--sk-fill-ring); font-weight: 900; }
+.sk-alerts .what { min-width: 0; }
+.sk-alerts .what b { display: block; font-weight: 700; }
+.sk-alerts .what small { display: block; color: var(--sk-ink-2); font-size: 12.5px; }
+.sk-alerts .go { margin-left: auto; color: var(--sk-accent-ink); font-weight: 700; font-size: 13px; white-space: nowrap; }
+.sk-alerts:hover .go { text-decoration: underline; }
+.sk-news { margin: 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--sk-ink-2); }
+.sk-news li { padding: 4px 0 4px 14px; position: relative; }
+.sk-news li::before { content: ""; position: absolute; left: 0; top: 11px; width: 5px; height: 5px; border-radius: 1px; background: var(--sk-ink-3); }
+.sk-news .when { font-size: 12px; font-weight: 700; color: var(--sk-ink-3); font-variant-numeric: tabular-nums; }
+.sk-news li.fresh { animation: sk-fresh 0.6s ease both; }
+@keyframes sk-fresh { from { opacity: 0; transform: translateY(4px); } }
+.sk-quiet { margin: 0; font-size: 13.5px; color: var(--sk-ink-2); }
+
+/* The division's standings. */
+.sk-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
+.sk-table th, .sk-table td { padding: 7px 0 7px 10px; text-align: right; white-space: nowrap; }
+.sk-table th:first-child { text-align: left; padding-left: 0; }
+.sk-table thead th { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sk-ink-3); font-weight: 800; border-bottom: 1px solid var(--rail); }
+.sk-table tbody th { font-weight: 600; color: var(--sk-ink-2); }
+.sk-table td { border-top: 1px solid var(--rail); color: var(--sk-ink-2); }
+.sk-table tbody th { border-top: 1px solid var(--rail); }
+.sk-table tr.me th, .sk-table tr.me td { color: var(--sk-ink); font-weight: 800; }
+.sk-table tr.me th { box-shadow: inset 3px 0 0 var(--sk-fill); padding-left: 9px; }
+
+/* ---- Desktop: the race in the sky's open right side; inside, three columns ---- */
+@media (min-width: 900px) {
+  .sk-hero { padding: 20px 28px 0; max-width: 760px; }
+  .sk-hero .match { font-size: 52px; }
+  .sk-hero .match.num { font-size: 72px; }
+  .sk-race { display: block; position: absolute; z-index: 2; right: 28px; top: 20px; text-align: right; color: var(--sky-ink); font-size: 14px; font-weight: 650; text-shadow: var(--sky-shadow); max-width: 40%; }
+  .sk-race .big { font-size: 52px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+  .sk-cap { padding: 10px 28px 0; }
+  .sk-inside { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 0 36px; padding: 6px 28px 40px; }
+  .sk-inside .sk-sec { border-top: 0; padding-top: 16px; }
+  .sk-col + .sk-col { border-left: 1px solid var(--rail); padding-left: 36px; }
+  .sk-col .sk-sec + .sk-sec { border-top: 1px solid var(--rail); }
+}
+
+/* ---- The header band on the other pages: a slice of the same sky, the skyline in miniature at its foot ---- */
+body.home-skyline:not(.no-franchise) .page-head { background: linear-gradient(180deg, var(--sky-0t), var(--sky-1t)); --band-ink: var(--sky-ink); --band-soft: var(--sky-soft); text-shadow: var(--sky-shadow); padding-bottom: 8px; }
+body.home-skyline:not(.no-franchise) .band { background: linear-gradient(180deg, var(--sky-1t) 0%, var(--sky-2) 42%, var(--sky-3) 68%, var(--night) 68%); }
+.band .sk-mini { display: block; width: 100%; }
+
+/* ---- Sim to a date's picture ---- */
+.home-skyline .date-band { background: linear-gradient(180deg, var(--sky-0t) 0%, var(--sky-1t) 22%, var(--sky-2) 52%, var(--sky-3) 70%); }
+.date-band .sk-pick { display: block; width: 100%; }

@@ -95,10 +95,11 @@
       let end = g.day;
       for (let i = 1; i < mine.length && i < g.series.of - g.series.game + 1; i++) end = mine[i].day;
       add('series', 'End of this series', end);
-      // The next off day: the first day from today with no game of yours.
+      // The next off day: the first day with no game of yours after your next game (on an off day, not today itself,
+      // which would sim nothing).
       const busy = {};
       for (const x of c.games) busy[x.day] = true;
-      let off = today;
+      let off = g.day;
       while (off <= last && busy[off]) off++;
       add('off', 'Next off day', off <= last ? off : null);
     }

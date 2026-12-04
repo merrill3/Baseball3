@@ -112,12 +112,13 @@ const SUMMARY = `(S) => ({ day: S.day, phase: S.phase, results: S.results,
     const prog = await page.evaluate(() => ({ stop: !!document.querySelector('[data-act="stop"]'), meta: (document.querySelector('.meta') || {}).textContent || '', eyebrow: (document.querySelector('.eyebrow') || {}).textContent || '' }));
     if (!prog.stop) bad('no Stop while a month sims');
     if (!/ of \d+ games?/.test(prog.meta) || !/^Simulating/.test(prog.eyebrow)) bad('no progress while a month sims ("' + prog.eyebrow + '" / "' + prog.meta + '")');
-    await page.screenshot({ path: path.join(outDir, 'sim-' + size.name + '-running.png') });
     const atPress = await page.evaluate(() => {
       const s = document.querySelector('[data-act="stop"]');
       s.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
       return B3.franchise.get().season.day;
     });
+    // The picture after the press (a picture of a drawn sky can take longer than the month's last days).
+    await page.screenshot({ path: path.join(outDir, 'sim-' + size.name + '-running.png') });
     await idle();
     const atEnd = await day();
     if (atEnd - atPress > 1 || atEnd < atPress) bad('Stop pressed on day ' + atPress + ', the sim ended on day ' + atEnd);
