@@ -137,8 +137,8 @@ html[data-scheme="dark"] .home-jersey .jy-phone, html[data-scheme="dark"] .home-
 .home-jersey .tn-fill-cv { fill: none; stroke: var(--jy-num-fill); }
 .home-jersey .jy-sewing .tn-st { animation: jy-sew 0.9s linear; }
 @keyframes jy-sew { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
-.home-jersey .jy-press { animation: jy-press 0.16s ease-out; transform-origin: 50% 100%; }
-@keyframes jy-press { from { transform: translateY(-5px) scale(1.015); opacity: 0.6; } }
+.home-jersey .jy-press { animation: jy-press 0.14s ease-out; transform-origin: 50% 100%; }
+@keyframes jy-press { from { transform: translateY(-4px) scale(1.012); } }
 
 /* ---- The piping ---- */
 .home-jersey .pp-cord { stroke: var(--jy-cord); stroke-width: 3.2; }
