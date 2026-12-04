@@ -56,6 +56,7 @@
     scheme = scheme === 'dark' ? 'dark' : 'light';
     const key = colors[0] + colors[1] + scheme;
     if (cache[key]) return cache[key];
+    colors = colors.map((c) => B3.color.hex(B3.color.soft(c))); // softer colors (the owner's note, Session 48)
     const B = C(), con = B.contrast, hex = B.hex, rgba = B.rgba, mix = B.mix;
     const dark = scheme === 'dark';
     const c0 = round(colors[0]), c1 = round(colors[1]);

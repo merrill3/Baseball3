@@ -41,7 +41,7 @@ module.exports = function (reg) {
     const byId = (id) => B3.teams.byId(id).colors;
     assert.ok(J.theme(byId('SLC'), 'light').info.key, 'Salt Lake: a keyline');
     assert.ok(J.theme(byId('DET'), 'light').info.gap, 'Detroit: a ring of fabric');
-    assert.strictEqual(J.theme(byId('NYB'), 'light').tokens['--jy-num-fill'], '#1f6f43', 'the Bodegas wear their green');
+    assert.strictEqual(J.theme(byId('NYB'), 'light').tokens['--jy-num-fill'], B3.color.hex(B3.color.soft('#1F6F43')), 'the Bodegas wear their green, softened');
     assert.ok(J.theme(byId('NYB'), 'light').info.fillIsFirst);
   });
 

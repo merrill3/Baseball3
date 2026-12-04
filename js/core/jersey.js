@@ -88,6 +88,7 @@
   function theme(colors, scheme) {
     const K = B3.color;
     if (!colors || colors.length < 2) throw new Error('B3.jersey: a team needs two colors');
+    colors = colors.map((c) => B3.color.hex(B3.color.soft(c))); // softer colors (the owner's note, Session 48)
     const dark = scheme === 'dark';
     const P = K.PAPER[dark ? 'dark' : 'light'];
     const r = (c) => K.rgb(K.hex(c)); // whole channels: what is measured is what is drawn
