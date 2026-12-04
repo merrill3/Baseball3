@@ -17,6 +17,13 @@ const outDir = path.resolve(process.argv[2] || path.join(__dirname, 'out'));
 const SIZES = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'phone', width: 390, height: 844 }];
 const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
 const PAGES = ['home', 'manage', 'improve', 'finances', 'library', 'new'];
+// Each Home style's marks: its Home's root, and its header band's drawing on the paper pages.
+const DRAWN = {
+  skyline: { home: '.home .sk-home', band: 'svg.sk-mini' },
+  seam: { home: '.home .poster', band: 'svg:not([class])' },
+  pinstripes: { home: '.home .ps-home', band: 'svg.ps-band' },
+  jersey: { home: '.home .jy-home', band: 'svg.jy-band' }
+};
 
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
@@ -166,8 +173,8 @@ const PAGES = ['home', 'manage', 'improve', 'finances', 'library', 'new'];
         } else if (await page.$('.popup [data-act="setting-pitch"]')) bad('the sky\'s choice shows under ' + n);
         await page.keyboard.press('Escape');
         await expect('Home style ' + n + ' on ' + where, where, 0);
-        const drawn = await page.evaluate((x) => x.home ? !!document.querySelector(x.n === 'skyline' ? '.home .sk-home' : '.home .poster')
-          : !!document.querySelector('.band:not([hidden]) svg' + (x.n === 'skyline' ? '.sk-mini' : ':not(.sk-mini)')), { n: n, home: where === 'home' });
+        const drawn = await page.evaluate((x) => !!document.querySelector(x.home ? x.m.home : '.band:not([hidden]) ' + x.m.band),
+          { m: DRAWN[n] || { home: '#none', band: '#none' }, home: where === 'home' });
         if (!drawn) bad('Home style ' + n + ': ' + where + ' is not drawn in it');
         if (await overflow()) bad('Home style ' + n + ': ' + where + ' scrolls sideways');
         await page.screenshot({ path: path.join(outDir, 'nav-' + size.name + '-style-' + n + '-' + where + '.png') });

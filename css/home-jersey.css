@@ -1,0 +1,251 @@
+/* Home in jersey A's style, "the back" (M3 step 3.1 task 11, Session 48; the design: docs/look/jersey/back/, Session 44).
+   Scoped by the class home-jersey on <body> (B3.look). Every color is a token (--jy-*, set by B3.jersey.theme from the
+   team's two colors; the shared paper and team tokens for the desktop's side panels and the paper pages). The values below
+   are only the Bodegas' first paint. Every value here is Claude's default (most from the proposal's back.css). */
+:root {
+  --jy-fabric: #f6f4ee; --jy-stripe: rgba(31,111,67,0.13); --jy-ink: #222120; --jy-soft: #5b5a57; --jy-line: #d9d7d0; --jy-accent: #1f6f43;
+  --jy-wall: #dedcd8; --jy-wall-soft: #5f5e5b;
+  --jy-num-fill: #1f6f43; --jy-num-fill-st: #8fb7a1; --jy-num-trim: #d9822b; --jy-num-trim-st: #6d4116; --jy-num-key: transparent; --jy-num-gap: transparent;
+  --jy-twill-a: rgba(255,255,255,0.06); --jy-twill-b: rgba(0,0,0,0.06);
+  --jy-name-fill: #1f6f43; --jy-name-trim: #d9822b;
+  --jy-go: #1f6f43; --jy-go-ink: #f2f7f4; --jy-go-st: rgba(242,247,244,0.7); --jy-go-edge: #d9822b; --jy-go-gap: #d9822b;
+  --jy-patch: #d9822b; --jy-patch-ink: #1e120a; --jy-patch-edge: #1f6f43; --jy-patch-st: rgba(30,18,10,0.7);
+  --jy-band: #1f6f43; --jy-band-ink: #f2f7f4; --jy-band-soft: #c4d8cc; --jy-band-accent: #d9822b;
+  --jy-cord: #d9822b; --jy-cord-st: rgba(109,65,22,0.9); --jy-win: #1f6f43; --jy-loss: #6f9a82; --jy-dot: #8d8c88; --jy-lit: #1f6f43; --jy-arrow: #1f6f43;
+  --jy-lane: 40px;
+}
+
+/* ---- The shell on Home: the top bar is the jersey's fabric (phones) or the band with the cord (desktops); the phone's tab
+   bar is the hem: the band with the cord sewn along its top (only through the shell's tokens) ---- */
+body.home-jersey[data-page="home"] { background: var(--jy-fabric); }
+body.home-jersey[data-page="home"] .topbar {
+  --bar-bg: linear-gradient(0deg, var(--jy-line) 0 1px, transparent 1px), var(--jy-fabric);
+  --bar-ink: var(--jy-ink); --bar-soft: var(--jy-soft);
+}
+body.home-jersey[data-page="home"] .tabs {
+  --ink: linear-gradient(180deg, var(--jy-cord) 0 4px, transparent 4px),
+    repeating-linear-gradient(90deg, var(--jy-band-soft) 0 3px, transparent 3px 6px) left 0 top 7px / 100% 1px no-repeat, var(--jy-band);
+  --ink-text: var(--jy-band-soft); --ink-on: var(--jy-band-ink); --team0: var(--jy-band-ink); --team1: var(--jy-band-ink);
+}
+
+/* ---- Home, phones: the whole screen is the back of the jersey, the piping fixed down the left edge ---- */
+.home-jersey .jy-home { color: var(--jy-ink); }
+.home-jersey .jy-phone {
+  position: relative; padding: 0 12px 22px calc(var(--jy-lane) + 6px); background-color: var(--jy-fabric);
+  background-image: repeating-linear-gradient(90deg, var(--jy-stripe) 0 1px, transparent 1px 15px);
+  min-height: calc(100vh - var(--bar-h) - var(--tabs-h)); min-height: calc(100dvh - var(--bar-h) - var(--tabs-h));
+}
+html[data-scheme="dark"] .home-jersey .jy-phone, html[data-scheme="dark"] .home-jersey .jy-cloth {
+  background-image: radial-gradient(var(--jy-stripe) 1px, transparent 1.4px); background-size: 5px 5px;
+}
+.home-jersey .jy-phone .jy-lane {
+  position: fixed; left: 0; top: calc(var(--bar-h) + env(safe-area-inset-top)); bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom));
+  width: var(--jy-lane); z-index: 5; background: var(--jy-fabric); line-height: 0;
+}
+@media (min-width: 760px) { .home-jersey .jy-phone .jy-lane { bottom: 0; } }
+.home-jersey .jy-lane svg { display: block; overflow: visible; }
+.home-jersey .jy-back { position: relative; text-align: center; }
+.home-jersey .jy-collar { display: block; margin: 0 auto; overflow: visible; }
+.home-jersey .jy-trimband { fill: none; stroke: var(--jy-cord); stroke-width: 7; stroke-linecap: round; }
+.home-jersey .jy-trimst { fill: none; stroke: var(--jy-cord-st); stroke-width: 0.9; stroke-dasharray: 2 2.2; }
+.home-jersey .jy-shoulders { position: relative; height: 58px; }
+.home-jersey .jy-name { position: absolute; left: 50%; top: 0; transform: translateX(-50%); overflow: visible; }
+.home-jersey .jy-name-t { font-family: var(--font); font-weight: 900; letter-spacing: 0.1em; fill: var(--jy-name-fill); stroke: var(--jy-name-trim);
+  stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }
+.home-jersey .jy-sleeve { position: absolute; right: -6px; top: -10px; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  text-decoration: none; color: var(--jy-accent); font-size: 11.5px; font-weight: 800; border-radius: 50%; }
+.home-jersey .jy-sleeve svg { display: block; }
+.home-jersey .jy-sleeve-lbl { white-space: nowrap; }
+.home-jersey .jy-tag { position: absolute; left: -2px; top: 0; display: flex; flex-direction: column; align-items: center; padding: 4px 7px 3px;
+  background: var(--jy-fabric); border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--jy-accent); outline: 1px dashed var(--jy-line); outline-offset: -4px; line-height: 1.1; }
+.home-jersey .jy-tag-k { font-size: 9px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--jy-soft); }
+.home-jersey .jy-rec { font-size: 16px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--jy-ink); letter-spacing: 0.01em; }
+.home-jersey .jy-num { display: flex; justify-content: center; align-items: flex-end; height: 212px; margin-top: -2px; }
+.home-jersey .jy-num svg { display: block; overflow: visible; }
+.home-jersey .jy-cap { margin: 6px 0 0; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--jy-soft); font-weight: 700; }
+.home-jersey .jy-match { margin: 3px 0 1px; font-size: 22px; line-height: 1.15; letter-spacing: -0.01em; font-weight: 800; }
+.home-jersey .jy-sub { margin: 0; font-size: 12.5px; color: var(--jy-soft); }
+.home-jersey .jy-reach { margin: 4px 0 0; min-height: 17px; font-size: 12.5px; font-weight: 700; color: var(--jy-accent); }
+.home-jersey .jy-chip { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; flex: none;
+  background: var(--c0); box-shadow: inset 0 -3px 0 var(--c1); }
+.home-jersey .jy-match .jy-chip { width: 14px; height: 14px; vertical-align: 0; }
+.home-jersey .jy-chip-none { background: var(--jy-line); box-shadow: none; }
+
+/* The sims: Sim today is a twill patch with a merrowed edge; the others are chain-stitched onto the fabric. */
+.home-jersey .jy-sims { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.home-jersey .jy-sims .btn { flex-direction: column; gap: 1px; min-height: 48px; padding: 7px 2px 6px; border: 0; border-radius: 6px; background: var(--jy-fabric);
+  color: var(--jy-accent); font-weight: 800; font-size: 13px; line-height: 1.15; outline: 1.5px dashed var(--jy-accent); outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px var(--jy-line); text-decoration: none; }
+.home-jersey .jy-sims .btn small { display: block; font-weight: 500; font-size: 11px; color: var(--jy-soft); }
+.home-jersey .jy-sims .btn:hover:not(:disabled), .home-jersey .jy-sims .btn.lit { background: var(--jy-accent); color: var(--jy-fabric); outline-color: var(--jy-fabric); }
+.home-jersey .jy-sims .btn:hover:not(:disabled) small, .home-jersey .jy-sims .btn.lit small { color: var(--jy-fabric); }
+.home-jersey .jy-sims .btn.go { grid-column: 1 / -1; justify-self: center; min-width: 212px; padding: 10px 26px 9px; margin: 4px 0 8px; border-radius: 9px;
+  background: var(--jy-go); color: var(--jy-go-ink); font-weight: 900; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; outline: 0; position: relative;
+  box-shadow: 0 0 0 2px var(--jy-go-gap), 0 0 0 5px var(--jy-go-edge), 0 2px 0 5px rgba(0,0,0,0.18); }
+.home-jersey .jy-sims .btn.go::after { content: ''; position: absolute; inset: 4px; border: 1.2px dashed var(--jy-go-st); border-radius: 6px; pointer-events: none; }
+.home-jersey .jy-sims .btn.go small { color: var(--jy-go-ink); font-size: 11px; letter-spacing: 0.04em; text-transform: none; font-weight: 600; }
+.home-jersey .jy-sims .btn.go:hover:not(:disabled), .home-jersey .jy-sims .btn.go.lit { background: var(--jy-go); color: var(--jy-go-ink); filter: brightness(1.06); }
+.home-jersey .jy-sims .btn.go:hover:not(:disabled) small, .home-jersey .jy-sims .btn.go.lit small { color: var(--jy-go-ink); }
+.home-jersey .jy-sims .btn.stop { background: var(--jy-patch); color: var(--jy-patch-ink); box-shadow: 0 0 0 2px var(--jy-fabric), 0 0 0 5px var(--jy-patch-edge); }
+.home-jersey .jy-sims .btn.stop::after { border-color: var(--jy-patch-st); }
+.home-jersey .jy-sims .btn.stop:hover:not(:disabled) { background: var(--jy-patch); color: var(--jy-patch-ink); }
+.home-jersey .jy-sims .btn:disabled { opacity: 0.45; }
+.home-jersey .jy-sims .after { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 2px; }
+.home-jersey .jy-sims .after .btn, .home-jersey .jy-sims .after .btn.go { grid-column: auto; justify-self: stretch; min-width: 0; margin: 0; padding: 12px 4px; border-radius: 6px; font-size: 14.5px;
+  letter-spacing: 0; text-transform: none; font-weight: 800; background: var(--jy-fabric); color: var(--jy-accent); outline: 1.5px dashed var(--jy-accent); outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px var(--jy-line); filter: none; }
+.home-jersey .jy-sims .after .btn::after { content: none; }
+.home-jersey .jy-sims .after .btn:hover { background: var(--jy-accent); color: var(--jy-fabric); }
+
+/* The season over: the patch beside the verdict. */
+.home-jersey .jy-final { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 6px; text-align: left; }
+.home-jersey .jy-final svg { display: block; flex: none; }
+.home-jersey .jy-final-t { max-width: 230px; }
+.home-jersey .jy-verdict { margin: 0 0 2px; font-size: 20px; line-height: 1.15; font-weight: 850; }
+
+/* News and the division: panels of fabric over the pinstripes. */
+.home-jersey .jy-panel { background: var(--jy-fabric); margin-top: 16px; text-align: left; }
+.home-jersey .jy-h { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--jy-soft); font-weight: 800;
+  display: flex; align-items: baseline; gap: 8px; }
+.home-jersey .jy-h::after { content: ''; flex: 1; order: 1; border-top: 1.5px dashed var(--jy-line); transform: translateY(-3px); min-width: 12px; }
+.home-jersey .jy-more { order: 2; font-size: 11.5px; color: var(--jy-accent); letter-spacing: 0.02em; text-transform: none; font-weight: 800; text-decoration: none; }
+.home-jersey .jy-news ul { list-style: none; margin: 0; padding: 0; font-size: 13.5px; line-height: 1.38; }
+.home-jersey .jy-news li { margin: 0 0 6px; display: flex; }
+.home-jersey .jy-news li .jy-chip { margin-top: 3px; }
+.home-jersey .jy-news li.fresh { animation: jy-fresh 0.5s ease-out both; }
+.home-jersey .jy-quiet { margin: 0; font-size: 13.5px; color: var(--jy-soft); }
+@keyframes jy-fresh { from { opacity: 0; transform: translateY(4px); } }
+.home-jersey .jy-stand table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.home-jersey .jy-stand thead th { font-size: 10.5px; font-weight: 800; color: var(--jy-soft); text-align: right; padding: 0 0 3px; letter-spacing: 0.06em; }
+.home-jersey .jy-stand thead th:first-child { text-align: left; }
+.home-jersey .jy-stand td, .home-jersey .jy-stand tbody th { padding: 5px 0; border-top: 1px solid var(--jy-line); text-align: right; white-space: nowrap; font-weight: 500; }
+.home-jersey .jy-stand tbody th { text-align: left; }
+.home-jersey .jy-stand td.l10 { width: 60px; padding-left: 8px; }
+.home-jersey .jy-stand .l10 svg { display: block; margin-left: auto; }
+.home-jersey .jy-stand tr.me td, .home-jersey .jy-stand tr.me th { font-weight: 850; }
+.home-jersey .jy-stand tr.me th { box-shadow: inset 3px 0 0 var(--jy-accent); padding-left: 7px; }
+
+/* ---- The twill number ---- */
+.home-jersey .tn-key { fill: var(--jy-num-key); stroke: var(--jy-num-key); stroke-linejoin: round; }
+.home-jersey .tn-trim { fill: var(--jy-num-trim); stroke: var(--jy-num-trim); stroke-linejoin: round; }
+.home-jersey .tn-trim-st { fill: none; stroke: var(--jy-num-trim-st); stroke-linejoin: round; }
+.home-jersey .tn-gap { fill: var(--jy-num-gap); stroke: var(--jy-num-gap); stroke-linejoin: round; }
+.home-jersey .tn-fill { fill: var(--jy-num-fill); }
+.home-jersey .tn-twa { fill: var(--jy-twill-a); }
+.home-jersey .tn-twb { fill: var(--jy-twill-b); }
+.home-jersey .tn-fill-st { fill: none; stroke: var(--jy-num-fill-st); }
+.home-jersey .tn-fill-cv { fill: none; stroke: var(--jy-num-fill); }
+.home-jersey .jy-sewing .tn-st { animation: jy-sew 0.9s linear; }
+@keyframes jy-sew { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+.home-jersey .jy-press { animation: jy-press 0.14s ease-out; transform-origin: 50% 100%; }
+@keyframes jy-press { from { transform: translateY(-4px) scale(1.012); } }
+
+/* ---- The piping ---- */
+.home-jersey .pp-cord { stroke: var(--jy-cord); stroke-width: 3.2; }
+.home-jersey .pp-cord-st { stroke: var(--jy-cord-st); stroke-width: 0.9; stroke-dasharray: 2 2.2; }
+.home-jersey .pp-mt { stroke: var(--jy-cord); stroke-width: 1.2; }
+.home-jersey .pp-ml { fill: var(--jy-wall-soft); font: 700 11px var(--font); text-anchor: end; letter-spacing: 0.04em; }
+.home-jersey .pp-w { stroke: var(--jy-win); stroke-width: 2; }
+.home-jersey .pp-l { stroke: var(--jy-loss); stroke-width: 2; }
+.home-jersey .pp-dot { fill: var(--jy-dot); }
+.home-jersey .pp-lit { fill: var(--jy-lit); }
+.home-jersey .pp-band { stroke: var(--jy-lit); stroke-width: 1.6; }
+.home-jersey .pp-arrow { fill: var(--jy-arrow); }
+.home-jersey .pp-end { stroke: var(--jy-arrow); stroke-width: 2.4; }
+.home-jersey .pp-new { animation: jy-stitch 0.22s ease-out both; transform-box: fill-box; }
+.home-jersey .pp-v .pp-w.pp-new { transform-origin: 0 50%; }
+.home-jersey .pp-v .pp-l.pp-new { transform-origin: 100% 50%; }
+@keyframes jy-stitch { from { transform: scaleX(0); } }
+.home-jersey .jy-l10 .pp-w, .home-jersey .jy-l10 .pp-l { stroke-width: 2; }
+
+/* ---- Patches ---- */
+.home-jersey .ap-edge { fill: var(--jy-patch-edge); }
+.home-jersey .ap-body { fill: var(--jy-patch); }
+.home-jersey .ap-st { fill: none; stroke: var(--jy-patch-st); stroke-width: 1.1; stroke-dasharray: 2.4 1.8; }
+.home-jersey .ap-n { fill: var(--jy-patch-ink); font-family: var(--font); font-weight: 900; text-anchor: middle; }
+.home-jersey .ap-rim { fill: var(--jy-patch-ink); font-family: var(--font); font-weight: 800; letter-spacing: 0.14em; }
+.home-jersey .jy-apatch.clear .ap-edge { fill: var(--jy-line); }
+.home-jersey .jy-apatch.clear .ap-body { fill: var(--jy-fabric); }
+.home-jersey .jy-apatch.clear .ap-n, .home-jersey .jy-apatch.clear .ap-rim { fill: var(--jy-accent); }
+.home-jersey .jy-apatch.clear .ap-st { stroke: var(--jy-soft); }
+.home-jersey .sp-edge { fill: var(--jy-go-edge); }
+.home-jersey .sp-body { fill: var(--jy-go); }
+.home-jersey .sp-st { fill: none; stroke: var(--jy-go-st); stroke-width: 1.1; stroke-dasharray: 2.6 1.8; }
+.home-jersey .sp-t { fill: var(--jy-go-ink); font-family: var(--font); font-weight: 800; text-anchor: middle; letter-spacing: 0.1em; }
+.home-jersey .sp-t.big { font-weight: 900; }
+.home-jersey .k-missed .sp-edge { fill: var(--jy-line); }
+.home-jersey .k-missed .sp-body { fill: var(--jy-fabric); }
+.home-jersey .k-missed .sp-t { fill: var(--jy-ink); }
+.home-jersey .k-missed .sp-st { stroke: var(--jy-soft); }
+
+/* ---- Home, desktops: the jersey hangs on the clubhouse wall ---- */
+@media (min-width: 900px) {
+  body.home-jersey[data-page="home"] { background: var(--jy-wall); }
+  body.home-jersey[data-page="home"] .topbar {
+    --bar-bg: linear-gradient(0deg, var(--jy-cord) 0 4px, transparent 4px),
+      repeating-linear-gradient(90deg, var(--jy-band-soft) 0 3px, transparent 3px 6px) left 0 bottom 7px / 100% 1px no-repeat, var(--jy-band);
+    --bar-ink: var(--jy-band-ink); --bar-soft: var(--jy-band-soft);
+  }
+  .home-jersey .jy-desk { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; padding: 6px 24px 12px; background: var(--jy-wall);
+    min-height: calc(100vh - var(--bar-h)); }
+  .home-jersey .jy-jersey { position: relative; flex: none; width: 740px; height: 716px; }
+  .home-jersey .jy-cut { position: absolute; left: 0; top: 0; fill: var(--jy-fabric); filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2)); }
+  .home-jersey .jy-cloth { position: absolute; inset: 0; background-color: var(--jy-fabric);
+    background-image: repeating-linear-gradient(90deg, var(--jy-stripe) 0 1px, transparent 1px 15px); }
+  .home-jersey .jy-trim { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .home-jersey .jy-seam { fill: none; stroke: var(--jy-line); stroke-width: 1.2; stroke-dasharray: 3 2.5; }
+  .home-jersey .jy-desk .jy-lane { position: absolute; left: 52px; top: 176px; }
+  .home-jersey .jy-desk .jy-back { position: absolute; left: 136px; width: 468px; top: 22px; }
+  .home-jersey .jy-desk .jy-shoulders { height: 74px; }
+  .home-jersey .jy-desk .jy-num { height: 290px; margin-top: 2px; }
+  .home-jersey .jy-desk .jy-sleeve { right: auto; left: 617px; top: 86px; transform: rotate(14deg); }
+  .home-jersey .jy-desk .jy-tag { left: 42px; top: 112px; transform: rotate(-14deg); padding: 6px 10px 5px; }
+  .home-jersey .jy-desk .jy-rec { font-size: 20px; }
+  .home-jersey .jy-desk .jy-tag-k { font-size: 10px; }
+  .home-jersey .jy-desk .jy-cap { font-size: 12px; margin-top: 8px; }
+  .home-jersey .jy-desk .jy-match { font-size: 26px; }
+  .home-jersey .jy-desk .jy-sub { font-size: 13.5px; }
+  .home-jersey .jy-desk .jy-sims { gap: 8px; margin-top: 8px; }
+  .home-jersey .jy-desk .jy-sims .btn { font-size: 14px; padding: 8px 4px 7px; }
+  .home-jersey .jy-desk .jy-sims .btn small { font-size: 11.5px; }
+  .home-jersey .jy-desk .jy-sims .btn.go { min-width: 250px; font-size: 17px; }
+  .home-jersey .jy-desk .jy-final-t { max-width: 300px; }
+  .home-jersey .jy-desk .jy-sims .after .btn { font-size: 15px; padding: 12px 4px; }
+  .home-jersey .jy-desk .jy-verdict { font-size: 22px; }
+  .home-jersey .jy-side { flex: 1 1 380px; max-width: 520px; min-width: 0; padding-top: 20px; }
+  .home-jersey .jy-side .jy-panel { position: relative; margin: 0 0 16px; padding: 16px 18px 14px; border-radius: 6px; background: var(--card); color: var(--paper-ink);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.14);
+    --jy-ink: var(--paper-ink); --jy-soft: var(--paper-soft); --jy-line: var(--paper-line); --jy-accent: var(--accent); }
+  .home-jersey .jy-side .jy-panel::before { content: ''; position: absolute; inset: 5px; border: 1.2px dashed var(--paper-line); border-radius: 3px; pointer-events: none; }
+  .home-jersey .jy-side .jy-h { font-size: 12px; }
+  .home-jersey .jy-side .jy-news ul { font-size: 14.5px; }
+  .home-jersey .jy-side .jy-stand table { font-size: 14.5px; }
+  .home-jersey .jy-side .jy-stand thead th { font-size: 11px; }
+  .home-jersey .jy-side .jy-stand td, .home-jersey .jy-side .jy-stand tbody th { padding: 6px 0; }
+  .home-jersey .jy-key-row { display: flex; gap: 14px; align-items: center; }
+  .home-jersey .jy-key-row svg { flex: none; }
+  .home-jersey .jy-key-row p { margin: 0; font-size: 13.5px; line-height: 1.42; }
+}
+
+/* ---- The header band on the paper pages: the team color, the piping cord along its bottom, today's number as a tag ---- */
+.home-jersey .band { background: var(--paper); }
+.home-jersey .jy-band .jb-bg { fill: var(--head); }
+.home-jersey .jy-band .jb-cord { fill: var(--jy-cord); }
+.home-jersey .jy-band .jb-st { stroke: var(--head-soft); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.6; }
+.home-jersey .jy-band .jb-tag { fill: var(--jy-fabric); stroke: var(--head-soft); stroke-width: 1.5; }
+.home-jersey .jy-band .jb-word { fill: var(--head-soft); font: 800 10.5px var(--font); letter-spacing: 0.12em; text-transform: uppercase; text-anchor: end; }
+.home-jersey:not(.no-franchise) .page-head { padding-bottom: 8px; }
+
+/* ---- Sim to a date's picture: a strip of the jersey's fabric ---- */
+.home-jersey .jy-pick { line-height: 1.3; background: var(--jy-fabric); color: var(--jy-ink); padding: 10px 16px 6px; box-shadow: inset 0 -1px 0 var(--paper-line); }
+.home-jersey .jy-wear { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.home-jersey .jy-wear figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.home-jersey .jy-wear svg { display: block; overflow: visible; }
+.home-jersey .jy-wear figcaption { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--jy-soft); }
+.home-jersey .jy-arrow { font-size: 24px; font-weight: 800; color: var(--jy-accent); }
+.home-jersey .jy-pick-pp { margin-top: 6px; line-height: 0; }
+.home-jersey .jy-pick-pp svg { display: block; width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-jersey .pp-new, .home-jersey .jy-press, .home-jersey .jy-sewing .tn-st, .home-jersey .jy-news li.fresh { animation: none; }
+}

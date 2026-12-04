@@ -5,7 +5,7 @@
 // --full). Checks: no console errors, no sideways scroll, the record and the date on Home match the season, and the text on
 // solid colors reads (4.5:1, measured from the drawn colors; text on a gradient, as on the skyline's sky, is left to the
 // Node tests of its colors). The skyline's clock is fixed (--clock, 7:30 PM by default) so its pictures repeat.
-// Usage: node tools/e2e/home-check.js [--full] [--styles=skyline,seam] [--teams=NYB,SLC] [--scheme=light|dark] [--clock=HH:MM] [outDir]
+// Usage: node tools/e2e/home-check.js [--full] [--styles=skyline,seam,pinstripes,jersey] [--teams=NYB,SLC] [--scheme=light|dark] [--clock=HH:MM] [outDir]
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -18,50 +18,21 @@ const opt = (k, d) => { const a = argv.find((x) => x.startsWith('--' + k + '='))
 const full = argv.includes('--full');
 const TEAMS = opt('teams', 'NYB,SLC').split(',');
 const SCHEMES = opt('scheme', 'light,dark').split(',');
-const STYLES = opt('styles', 'skyline,seam').split(',');
+const STYLES = opt('styles', 'skyline,seam,pinstripes,jersey').split(',');
 const CLOCK = opt('clock', '19:30').split(':').reduce((a, x) => a * 60 + +x, 0);
 // Each style's marks: its record on Home, the reach a sim would play, how long its drawing takes to settle after a sim.
 const MARKS = {
   skyline: { record: '.sk-race .big, .sk-hero .match.num', lit: '.sk-deck .sk-scaf.on', settle: 2000 },
-  seam: { record: '.big.W .n, .big.L .n', lit: '.seam .ahead', settle: 800 }
+  seam: { record: '.big.W .n, .big.L .n', lit: '.seam .ahead', settle: 800 },
+  pinstripes: { record: '.ps-rec', lit: '.ps-cloth .lit', settle: 800 },
+  jersey: { record: '.jy-rec', lit: '.jy-piping .pp-lit', settle: 1200 }
 };
 const outDir = path.resolve(argv.find((a) => !a.startsWith('--')) || path.join(__dirname, 'out'));
 const SIZES = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'phone', width: 390, height: 844 }];
 const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
 const SEED = 'home-check';
 
-// The contrast of every text element under `sel` against the color drawn behind it (the nearest ancestor with a solid
-// background; SVG text against its fill's box is skipped).
-const MEASURE = (sel) => {
-  const rgb = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s); if (!m) return null; const v = m[1].split(',').map(parseFloat); return { c: v.slice(0, 3), a: v.length > 3 ? v[3] : 1 }; };
-  const lum = (c) => { const v = c.map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
-  const ratio = (a, b) => { const A = lum(a), B = lum(b); return (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); };
-  const bgOf = (e) => {
-    for (let x = e; x; x = x.parentElement) {
-      const s = getComputedStyle(x);
-      const b = rgb(s.backgroundColor);
-      if (b && b.a > 0.99) return b.c;
-      if (s.backgroundImage && s.backgroundImage !== 'none') return null; // a gradient: not measured here
-    }
-    return [255, 255, 255];
-  };
-  const out = [];
-  for (const root of document.querySelectorAll(sel)) {
-    for (const e of root.querySelectorAll('*')) {
-      if (e.closest('svg') || e.closest('.sr-only')) continue; // SVG text, and text only screen readers get (never drawn)
-      const own = Array.prototype.some.call(e.childNodes, (n) => n.nodeType === 3 && n.textContent.trim());
-      if (!own || !e.offsetParent) continue;
-      const s = getComputedStyle(e);
-      if (parseFloat(s.opacity) < 1 || e.closest('[disabled]') || e.closest('[aria-busy="true"]')) continue;
-      const fg = rgb(s.color), bg = bgOf(e);
-      if (!fg || !bg) continue;
-      const big = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && +s.fontWeight >= 700);
-      const r = ratio(fg.c, bg);
-      out.push({ text: e.textContent.trim().slice(0, 40), r: Math.round(r * 100) / 100, need: big ? 3 : 4.5 });
-    }
-  }
-  return out;
-};
+const MEASURE = require('./measure');
 
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
