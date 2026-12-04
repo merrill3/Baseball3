@@ -17,7 +17,6 @@
     { k: 'moves', name: 'Transactions', line: 'Injured-list moves, call-ups, signings and releases, league-wide.' }
   ];
   const REF = [
-    { k: 'how-to-play', name: 'How to play', line: 'The controls, a first game and a first season (its text comes in M8).' },
     { k: 'ratings', name: 'Ratings', line: 'Every rating on the 20–99 scale: what it does and what 60 means.' },
     { k: 'stats', name: 'Stats', line: 'Every stat in the tables: what it measures, how it\'s figured, what\'s good.' },
     { k: 'rules', name: 'Rules', line: 'The season, tiebreakers, the postseason, rosters and injuries.' }
