@@ -181,12 +181,12 @@ const DRAWN = {
       }
     }
     // The skyline's own choice shows only after the skyline is pressed (the owner's request, Session 48); the season graph's
-    // choice (run margin or wins and losses) is stored and kept.
+    // choice (games over .500, run margin or wins and losses) is stored and kept.
     await page.click('[data-act="menu"]');
     if (await page.$('.popup [data-act="setting-pitch"]')) bad('the sky\'s choice shows before the skyline is pressed');
     await page.click('.popup [data-act="style-skyline"]');
     if (!(await page.$('.popup [data-act="setting-pitch"]'))) bad('the sky\'s choice does not show after the skyline is pressed');
-    for (const g of ['wl', 'runs']) {
+    for (const g of ['wl', 'runs', 'over']) {
       await page.click('.popup [data-act="graph-' + g + '"]');
       const got = await page.evaluate(() => [B3.look.graph(), localStorage.getItem('baseball3.graph')]);
       if (got[0] !== g || got[1] !== g) bad('the season graph ' + g + ': got ' + got.join(', '));

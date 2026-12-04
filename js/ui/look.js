@@ -19,9 +19,12 @@
 //                             so the page on screen redraws in the new style without a reload and stays where it is.
 //                             False for a name not registered.
 //   B3.look.STYLES            the registered styles by name
-//   B3.look.graph() / setGraph(v)  the season graph: 'runs' (each game's run margin) or 'wl' (every win and loss the same
-//                             size); stored in baseball3.graph; a change tells every on(fn)
-//   B3.look.runs(g), margin(g)  a played game's size on the graph (runs, or WL) and its signed value (+ win, - loss)
+//   B3.look.graph() / setGraph(v)  the season graph: 'over' (games over .500 after each game: the line's height is the
+//                             record), 'runs' (each game's run margin) or 'wl' (every win and loss the same size); stored in
+//                             baseball3.graph; a change tells every on(fn)
+//   B3.look.runs(g), margin(g)  a played game's size on a per-game graph (runs, or WL; WL in 'over') and its signed value
+//   B3.look.level(games)      { v: wins minus losses after each game (null for one not played), top: the scale's reach,
+//                             at least 10 games, else the season's farthest point from .500 }
 //
 // A style's home(view, ctx) draws Home into view; ctx = { content (B3.home.content), sim (the sim state: B3.homeSim.state()),
 // grow (the first game index to animate, or undefined) }. Claude's defaults (Session 46): the welcome and New franchise pages
@@ -75,25 +78,39 @@
     if (mq.addEventListener) mq.addEventListener('change', changed); else if (mq.addListener) mq.addListener(changed);
   }
 
-  // The season graph (the owner's request, Session 48): every style's seismograph shows each game's run margin ('runs', the
-  // default) or the same size for every win and every loss ('wl'), stored in localStorage (baseball3.graph). Claude's
-  // default: a win or a loss counts as WL runs, so the graph sits at about the middle of the runs' scale.
-  const GKEY = 'baseball3.graph', WL = 4;
-  let graph = 'runs';
-  try { if (root.localStorage.getItem(GKEY) === 'wl') graph = 'wl'; } catch (e) { /* the default */ }
+  // The season graph (the owner's request, Session 48): every style's seismograph shows each game's run margin ('runs') or
+  // the same size for every win and every loss ('wl'), stored in localStorage (baseball3.graph). Claude's default: a win or
+  // a loss counts as WL runs, so the graph sits at about the middle of the runs' scale. Session 48b (the owner's request:
+  // the graph placed by wins above or below .500): 'over', the line's height after each game is the record's wins minus
+  // losses, scaled so the season's farthest point (at least 10 games) reaches the style's full height; the default
+  // (Claude's default), the other two kept as choices. The small last-ten graphs stay per game (each game the same size).
+  const GKEY = 'baseball3.graph', WL = 4, GRAPHS = ['over', 'runs', 'wl'];
+  let graph = 'over';
+  try { const v = root.localStorage.getItem(GKEY); if (GRAPHS.indexOf(v) >= 0) graph = v; } catch (e) { /* the default */ }
   function setGraph(v) {
-    v = v === 'wl' ? 'wl' : 'runs';
+    v = GRAPHS.indexOf(v) >= 0 ? v : 'over';
     try { root.localStorage.setItem(GKEY, v); } catch (e) { /* kept for this visit */ }
     if (v === graph) return;
     graph = v;
     tell();
   }
-  const runs = (g) => graph === 'wl' ? WL : Math.abs(g.rs - g.ra);
+  const runs = (g) => graph !== 'runs' ? WL : Math.abs(g.rs - g.ra);
+  function level(games) {
+    let d = 0, top = 10;
+    const v = games.map((g) => {
+      if (g.rs === null || g.rs === undefined) return null;
+      d += g.rs > g.ra ? 1 : -1;
+      top = Math.max(top, Math.abs(d));
+      return d;
+    });
+    return { v: v, top: top };
+  }
 
   B3.look = {
     graph: () => graph,
     setGraph: setGraph,
     runs: runs,
+    level: level,
     margin: (g) => (g.rs > g.ra ? 1 : -1) * runs(g),
     scheme: scheme,
     apply: apply,

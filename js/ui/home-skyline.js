@@ -118,7 +118,10 @@
     for (let i = 0; i < N; i++) if (!played(games[i])) { next = i; break; }
     const done = next < 0 ? N : next;
     const grow = o.grow !== undefined && o.grow !== null && o.grow < done ? Math.max(0, o.grow) : done;
-    const sm = smoothed(games, done, cw);
+    // Games over .500 (Session 48b): the roof's height is the record after each game, its farthest point at full height.
+    const lv = B3.look.graph() === 'over' ? B3.look.level(games) : null;
+    const sm = lv ? lv.v.slice(0, done).map((d) => d >= 0 ? d / lv.top * (roof - 8) / (6.5 * sc) : d / lv.top * (lossZ - 3) / (3.4 * sc))
+      : smoothed(games, done, cw);
     const upS = (i) => Math.max(0, Math.min(roof - 8, sm[i] * 6.5 * sc)), dnS = (i) => Math.max(0, Math.min(lossZ - 3, -sm[i] * 3.4 * sc));
     const below = deck + fasc + 2, X = (i) => (i + 0.5) * cw;
     let s = '<defs><radialGradient id="gl' + uid + '"><stop offset="0" stop-color="var(--lamp)" stop-opacity=".55"/><stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/></radialGradient>' +
