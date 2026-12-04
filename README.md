@@ -2,12 +2,12 @@
 
 A browser baseball game for friends to play on a phone or computer: bat and pitch against a CPU team, or run one of 30 teams through 162-game seasons, a postseason and an offseason. "Diamond Dash" is the working title. The repo is Baseball3, a fresh build that takes its plans (not its code) from the earlier Baseball1.
 
-**Status:** the headless game engine (M1) is built and calibrated: the rules and the game loop work in Node, with real pitches, swings, fielding and running, every rating (hitting, pitching, defense and running), and CPU choices built on them. M2 (the league and season) is built: 30 teams of generated players with names, ages, potential and an overall rating, ballparks, a 162-game schedule, and a full season with standings, tiebreaker games, season stats (standard and modern), pitching decisions, leaders, bullpen rest, injuries, the CPU's roster moves, WAR and saving. M3 (the screens) has begun: opening the page goes straight to your franchise's Home (a first visit shows a welcome page), with the five tabs, the ☰ menu for a new franchise and the saves, and Home's sims (today, a week, a month, to the end). Home is still plain; its four styles come next, and the other tabs are placeholders until steps 3.2 and 3.3. There is no game to play by hand yet (M4). The roadmap is in `docs/plan.md`.
+**Status:** the headless game engine (M1) is built and calibrated: the rules and the game loop work in Node, with real pitches, swings, fielding and running, every rating (hitting, pitching, defense and running), and CPU choices built on them. M2 (the league and season) is built: 30 teams of generated players with names, ages, potential and an overall rating, ballparks, a 162-game schedule, and a full season with standings, tiebreaker games, season stats (standard and modern), pitching decisions, leaders, bullpen rest, injuries, the CPU's roster moves, WAR and saving. M3 (the screens) is under way: opening the page goes straight to your franchise's Home (a first visit shows a welcome page), with the five tabs, Settings (⚙) for a new franchise and the saves, and the shared look in your team's colors (light or dark, as your device is set). Home has its first style, the seam (a poster in your two team colors, your season drawn as the edge where they meet), and its sims: today, a week, a month, to a date and to the end, with progress and Stop. Home's other three styles come next; the other tabs are placeholders until steps 3.2 and 3.3. There is no game to play by hand yet (M4). The roadmap is in `docs/plan.md`.
 
 ## Open it
 Open `index.html` in a browser. There's no build step and nothing to install, and it works straight from disk (`file://`). Later it will be published on GitHub Pages.
 
-Saves stay in your browser under Baseball3's own names, separate from Baseball1's. The game keeps one franchise and one backup copy; the ☰ menu has New franchise, Export (a compressed file), Import, Delete and Restore backup. The game saves itself after every sim and when you leave the page.
+Saves stay in your browser under Baseball3's own names, separate from Baseball1's. The game keeps one franchise and one backup copy; Settings (⚙) has New franchise, Export (a compressed file), Import, Delete and Restore backup. The game saves itself after every sim and when you leave the page.
 
 ## Tests
 - `node tools/test.js`: every Node test (Node 18 or newer). Prints `all tests passed`.
@@ -26,14 +26,17 @@ Saves stay in your browser under Baseball3's own names, separate from Baseball1'
 - `node tools/runningdefense.js`: running and defense against real players (Speed's and Baserunning's running by level, Range's outs above average, Framing's strike rate); about 150 s. `node tools/running.js` prints extra bases taken against 2024's rates.
 - `node tools/replay.js DIR`: real 2024 batted balls (Statcast days downloaded into `DIR`, the curl line is at the top of the file) through the engine's flight and fielding (with 2024's ball; the league's is livelier), and the engine's own balls with real directions; about 20 s. It checks nothing.
 - `node tools/calibrate.js`: the calibration report: the target table (DESIGN.md section 7), the equal-value check for every rating, defense and running at their key spots, the tendencies, the pitch shape and the rating pairs' payoffs. About 10 minutes; `--part=targets` (about a minute) or `--part=speed` run one part.
-- `node tools/e2e/save-check.js`: drives the saves in Chromium from disk at desktop and phone sizes (a new franchise, Home's sims, reload, and from ☰ Export, Import, Delete, Restore backup, refused files) and sims a whole season for the save's size. Add `--quick` to skip the season. Needs Playwright.
+- `node tools/e2e/save-check.js`: drives the saves in Chromium from disk at desktop and phone sizes (a new franchise, Home's sims, reload, and from Settings Export, Import, Delete, Restore backup, refused files) and sims a whole season for the save's size. Add `--quick` to skip the season. Needs Playwright.
 - `node tools/e2e/nav-check.js`: drives the pages in Chromium from disk at both sizes: every address, the tabs, Back, and the popups (Escape and Back close the top one only; a page change closes them all). Needs Playwright.
+- `node tools/e2e/home-check.js`: Home in Chromium from disk for two teams at both sizes in light and dark: screenshots of Opening Day, mid-season, Sim to a date, a paper page and (with `--full`) the season over, and every text's contrast as drawn. About 2 minutes (`--teams=DET,LV`, `--scheme=dark` to narrow it). Needs Playwright.
+- `node tools/e2e/sim-check.js`: drives Home's sims in Chromium from disk (today, a week, to a date, a month stopped partway, a reload, to the end) and checks the finished season against the same season played straight through in Node. About 2 minutes. Needs Playwright.
 - `node tools/e2e/boot-check.js`: opens the page from disk in Chromium at desktop and phone sizes and checks for errors. Needs Playwright.
 
 ## Code layout
 ```
 index.html            the page; loads every script in a fixed order
-css/style.css         base styles
+css/style.css         the shared look: paper pages, cards, tables, buttons, the top bar and tabs, popups
+css/home-seam.css     Home in the seam style
 js/core/              game logic, no DOM (Node-testable)
   b3.js               the B3 namespace, version, save names
   rng.js              seeded random numbers
@@ -42,7 +45,9 @@ js/core/              game logic, no DOM (Node-testable)
   ratings.js          ratings into the physics' inputs (the steep curve, the pair synergies, the cap, Stamina, the arsenal, tendencies)
   names.js            invented player names (never a real MLB player's)
   realnames.js        real MLB names the lists could build, as hashes (generated)
-  teams.js            the 30 teams: leagues, divisions, names, colors, markets, rivals, ballparks
+  teams.js            the 30 teams: leagues, divisions, names, colors, markets, rivals, ballparks, cities' places and scenes
+  color.js            colors: contrast, readable fills, a team's color tokens
+  calendar.js         the season's days as dates, first pitches
   schedule.js         the 162-game schedule
   players.js          player generation: ratings, positions, hands, arsenals, tendencies, ages, potential
   overall.js          the overall rating and the Arsenal numbers (each rating by its measured worth)
@@ -57,11 +62,21 @@ js/core/              game logic, no DOM (Node-testable)
   season.js           the season: days, records, standings, season stats, tiebreaker games
   stats.js            rate and modern stats (OPS+, wOBA, wRC+, ERA+, FIP), park factors, leaders
   war.js              FanGraphs-style WAR
+  home.js             everything Home shows on a morning (shared by every Home style)
   save.js             the save: pack, checks, upgrade steps
 js/view/              canvas drawing (from M4)
 js/ui/                screens and startup
   store.js            browser storage: the slot, the backup, Export and Import files
-  boot.js             title screen and the temporary franchise box
+  dom.js              small DOM helpers
+  look.js             the team's color tokens on the page, light or dark, the Home styles
+  franchise.js        the franchise in the browser: load, save, the sim in slices, Export, Import
+  popup.js            the popup stack
+  router.js           page addresses and Back
+  shell.js            the top bar, the tabs, Settings, the message line
+  homesim.js          Home's sim controls and Sim to a date
+  home-seam.js        Home in the seam style: the poster, the seismograph, the header band
+  pages.js            the pages: welcome, New franchise, Home, Manage Team's alerts, the placeholders
+  boot.js             starts the page
 tools/test.js         runs tools/tests/*.test.js
 tools/gametest.js     plays and checks many seeded games
 tools/contact.js      prints pitch and contact distributions

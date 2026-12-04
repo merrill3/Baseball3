@@ -1493,3 +1493,40 @@ Branch `claude/baseball3-session-45-czl9jf`, merged into `main` with the owner's
 **Before you start:** set `/effort xhigh` (docs/plan.md, "M3's effort levels").
 
 **Prompt for the next session** (unchanged from section 83, apart from the sections): "(Effort: xhigh.) Start Session 46 of Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (merge Session 45's branch `claude/baseball3-session-45-czl9jf` first if I haven't). Read CLAUDE.md, `state.md` sections 82–84, docs/plan.md's "Stopped at:" line, "Step 3.1", "M3's planning sessions" and "M3's effort levels" under M3. Build step 3.1 tasks 5–7. In your hand-off, start the next session's prompt with its effort level from that table. No interviews. Commit and push as you go. Baseball1 is reference only; never change it."
+
+## 85. Session 46 (Dec 4, 2026; branch `ccr-d9d0d48d-fgvvh1`, started from `main`): step 3.1 tasks 5–7
+- **Start:** Session 45's branch was already in `main` (bd0bd7b), so this branch starts there. Docs version 149; the prompt named sections 82–84, which match.
+- **Task 5, the shared look:** `js/core/color.js` (`B3.color`: WCAG contrast, readable fills, a team's tokens in each scheme, the checks), `js/ui/look.js` (the tokens on the page, set again when the device switches light or dark; the Home styles' registry), `css/style.css` rewritten (the paper's tokens; the top bar in the team's first color; paper pages: a header band with the title and the style's band, then cards, lists and tables on paper; the ink tab bar on phones with short labels; popups). `B3.teams` gains each city's `geo` (latitude, longitude, time zone) and the skyline's `scene` (static facts, left out of the league, so saves don't change); `B3.calendar.firstPitch`. `tools/tests/color.test.js`: all 30 teams pass every pair in both schemes.
+- **Task 6, Home in the seam style:** `js/ui/home-seam.js`, `css/home-seam.css`, from the proposal (`docs/look/seam/`, rewritten for the game): the poster in the two colors (home and road, held during a sim, cross-faded at its end), the wins on the seam and the losses under it, the reach lit when a sim is pointed at or focused, the alert count (hurt and moves), the news, the division with each team's last ten as a tiny seam; the header band (the season drawn small) on the paper pages; the picture in Sim to a date. Home's content gains game times, the alert split, the last ten games' scores, and how far a missed season fell short.
+- **Task 7, the sim controls:** `js/ui/homesim.js`: the buttons every style uses (Sim today, a week, a month, to a date, to the end), the progress ("Simulating · Sat, Jul 31" and "78 of 129 games"), Stop, and Sim to a date (six quick picks and a date field; it plays through the chosen day). The autosave is `B3.franchise`'s (after every sim, every 4 s in a long one, when the page is hidden).
+- **Checks built:** `tools/e2e/home-check.js` (two teams, both sizes, light and dark: screenshots, Home's record and date against the season, every text's contrast as drawn) and `tools/e2e/sim-check.js` (every sim from Home, Stop, a reload, then to the end against `B3.season.sim` in Node for the same seed: all 2,430 results, the records and the postseason's teams match).
+- **Tests:** `node tools/test.js` 167 pass (6 new: 5 in `color.test.js`, 1 in `home.test.js`); `node tools/gametest.js 1000 7` and `node tools/seasontest.js` all checks passed; `boot-check`, `nav-check`, `save-check` (with the whole season), `home-check --full` and `sim-check` pass at both sizes with no console errors. `tools/calibrate.js` not rerun (no physics change).
+- **Not verified:** a real phone (iOS Safari, Android Chrome); the home and road cross-fade outside Chromium (it switches at once where `@property` is missing); screen readers (the seam has a label and each game a title, but no keyboard walk through the games).
+
+**Decisions Claude made in Session 46 (all Claude's defaults):**
+- The seam's color rules serve every style (`B3.color`): text on a team color reads 4.5:1, the fill moving only as far as that needs; a color brighter than luminance 0.4 is dimmed 16% at night; a hairline where two fills are within 1.5:1. Why: one helper, one check, so all four styles pass the same test.
+- The accent on paper reads 4.5:1 on every paper surface (the seam's proposal had 3:1), so it can be text (links, the sorted column). Why: one accent for fills and words.
+- The paper's colors (light: warm off-white; dark: near-black) and the welcome page's house colors (navy and clay, not any team's). Why: the welcome page comes before a team is picked.
+- Paper pages: the top bar and a header band in the team's first color with the page's title, then the style's band, then the body on paper. Why: the proposals all put the title in the band.
+- The phone's tab bar is "ink" (a near-black tinted by the team's first color) with the current tab marked in both colors; short labels Home, Manage, Improve, Finances, Library. Why: it works under every style (the seam's decision 10).
+- The cities' facts (`geo`, `scene`) stay in `B3.teams` and out of the league, so saves don't carry them. Why: they are the same in every league.
+- First pitches: 7:05 PM on weeknights, 4:05 PM on Saturdays, 1:35 PM on Sundays. Why: the three proposals' own times.
+- Home's top bar shows your place ("3rd · 11½ GB"; desktops add "in the United League East") instead of the record, which is the poster. Why: the seam's decision 9.
+- The seam's numbers kept (3.2 px a run capped at 9 on phones, 5 px and 10 on desktops; ticks tall for home, short for road); once the season is over, Final standings and Season leaders link to the Library's placeholder.
+- A missed season says by how much ("Missed the postseason by 4 games"; "in a tiebreaker" when level).
+- Sim to a date: quick picks are the end of this series, the next off day, the All-Star break (through the day before it), the end of this month, the end of next month and the last day (only those still ahead, no repeats), plus a date field; it plays through the chosen day and its button names the games.
+- While a sim runs, Today shows "Simulating" with the date and "N of M games"; the other sims dim; the poster keeps its colors until the end.
+- Stop is marked, not disabled, once pressed (a disabled button drops the keyboard's focus); Home puts the keyboard's focus back after each redraw (only when it came from the keyboard, so a mouse click leaves no preview lit).
+- Pointing at or focusing a sim lights its reach on the seam (desktops and keyboards; phones tap straight through).
+- The seam is the only style until the skyline (task 8); the plan's default style for a new franchise, the skyline, applies once it is built.
+- `B3.franchise.start(team, { seed })` takes a seed, for the browser checks.
+- Manage Team's alert list doesn't repeat "out for the season".
+
+## 86. Hand-off for Session 47
+Branch `ccr-d9d0d48d-fgvvh1` (pushed), not merged into `main`.
+
+**Waiting on the owner:** the OK to merge this branch into `main`; a look at Home (open `index.html`, start a franchise, try the sims, Sim to a date and Stop, the other tabs, the device's dark mode).
+
+**Before you start:** set `/effort xhigh` (docs/plan.md, "M3's effort levels").
+
+**Prompt for the next session:** "(Effort: xhigh.) Start Session 47 of Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (merge Session 46's branch `ccr-d9d0d48d-fgvvh1` first if I haven't). Read CLAUDE.md, `state.md` sections 85–86, docs/plan.md's "Stopped at:" line, "Step 3.1" and "M3's effort levels" under M3. Build step 3.1 tasks 8–9. In your hand-off, start the next session's prompt with its effort level from that table. No interviews. Commit and push as you go. Baseball1 is reference only; never change it."

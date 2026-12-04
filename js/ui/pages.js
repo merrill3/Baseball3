@@ -93,7 +93,7 @@
             const sw = el('span', 'swatch');
             sw.setAttribute('aria-hidden', 'true');
             sw.style.background = 'linear-gradient(135deg, ' + t.colors[0] + ' 50%, ' + t.colors[1] + ' 50%)';
-            b.append(sw, el('span', 'team-city', t.city), el('span', 'team-nick', t.name));
+            b.append(sw, h('span', { class: 'team-name' }, el('span', 'team-city', t.city), ' ', el('span', 'team-nick', t.name)));
             b.addEventListener('click', () => sel(id, b));
             box.append(b);
           }
