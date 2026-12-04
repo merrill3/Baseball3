@@ -228,7 +228,7 @@
     } else if (g) {
       const opp = teamOf(g.opp);
       const cap = running ? 'Simulating · ' + c.dateShort
-        : kind === 'game' ? (c.day === 0 ? 'Opening Day · ' : g.n === 162 ? 'The last day · ' : '') + 'Game ' + g.n + ' of 162 · ' + (wide ? c.date : c.dateShort) + ' · ' + g.time
+        : kind === 'game' ? (c.day === 0 ? 'Opening Day · ' : g.n === 162 ? 'The last day · ' : '') + 'Game ' + g.n + (wide || (c.day !== 0 && g.n !== 162) ? ' of 162' : '') + ' · ' + (wide ? c.date : c.dateShort) + ' · ' + g.time
           : (kind === 'break' ? 'All-Star break' : 'Off today') + ' · game ' + g.n + ' is ' + g.dateLabel + ', ' + g.time;
       const match = g.home ? chip(opp.colors) + esc(opp.name) + ' at ' + chip(me.colors) + esc(me.name) : chip(me.colors) + esc(me.name) + ' at ' + chip(opp.colors) + esc(opp.name);
       const sub = running ? sim.done + ' of ' + plural(sim.total || 0, 'game') + (sim.stopping ? ' · stopping after this day' : '')
@@ -318,7 +318,8 @@
   function band(box, c) {
     setTheme(c.team.colors);
     const wide = mm('(min-width: 760px)');
-    const W = Math.max(200, Math.round(box.clientWidth || 390)), Hh = wide ? 42 : 36, pad = wide ? 32 : 16;
+    const W = Math.max(200, Math.round(box.clientWidth || 390)), Hh = wide ? 46 : 38;
+    const pad = Math.max(wide ? 24 : 16, (W - 1120) / 2 + (W >= 1100 ? 32 : 24)); // lined up with the page's body (--measure)
     const word = c.today.kind === 'over' ? 'final' : c.today.kind === 'game' ? 'today' : 'next';
     const nh = Hh - 16, lay = J.layout(c.number), nw = Math.round((lay.w + 17.6) / 117.6 * nh);
     const tx = W - pad - nw - 10;
