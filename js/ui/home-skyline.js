@@ -1,8 +1,8 @@
 // Home in the skyline style (M3 step 3.1 task 8, Session 47; the design: docs/look/skyline/, Session 42a, rewritten for the
 // game). The top of Home is the sky over your ballpark at this moment; the ballpark is one dark mass under it, and its upper
-// deck's roofline is the season's seismograph: one column a game, a win rising as tall as the run margin, a loss hanging
-// under the deck as deep; light towers at each month's start, a crane over the next game, scaffolding for the games to
-// come. Inside the ballpark (the night below): Today and the sims, the alerts, the league's news, your division. The style
+// deck's roofline is the season's seismograph: a flowing roof, one step a game, swelling over the winning stretches (by the
+// run margin, or every game alike: Settings, B3.look.graph) and sinking under the deck in the losing ones (Session 48);
+// light towers at each month's start, a crane over the next game, scaffolding for the games to come. Inside the ballpark (the night below): Today and the sims, the alerts, the league's news, your division. The style
 // changes only tokens and drawings; Home's content is B3.home.content's and the sims are B3.homeSim's.
 //
 //   B3.skyline.draw(svg, games, o)   the deck: games = content.games; o = { H, lossZ, labels, scale (sc), towerH, band (the
@@ -19,6 +19,15 @@
 // is a time-lapse: the clock runs on to 9:30 PM (0.7 s) and the games are played under the lights, then on to the moment Home
 // shows (1.1 s); with reduced motion everything jumps. The life layers (SMIL) pause when the page is hidden and go with Home
 // when another page shows; the clock ticks once a minute only while the page is visible.
+//
+// Session 48 (the owner's notes, "more natural"; Claude's defaults): the season's columns became a smooth roofline: each
+// game's signed size (1 + its runs on the graph, B3.look.runs) through a bell-curve moving average (spread 1.25 games, at
+// least 6 px on the screen, so a phone's 2.4-px games don't spike), drawn as one curve (quadratics through the points), 6.5 px
+// a unit above the roof and 3.4 below the fascia (the hanging stretches fade downward); the games since the last drawing
+// rise as their own piece; the roof's edge catches the low sun, the stadium's lights, or the horizon's glow; faint rows of
+// seats inside the deck; the light towers are tapering lattice masts with banks of fifteen lamps; the game pointed at
+// shows its own margin as a bar against the curve; each game keeps its score as a <title> on a slice (not during a sim;
+// cached per game). Shapes are built as single <path>s where they can be, so a day's redraw stays cheap.
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
@@ -156,8 +165,9 @@
     // The seats' rows inside the deck, and the low sun catching the roof's edge.
     s += '<path d="M0,' + f1(deck) + roofLine + ' L' + f1(W) + ',' + f1(roof) + ' L' + f1(W) + ',' + f1(deck) + ' Z" fill="url(#rw' + uid + ')"/>';
     const rimA = v.e > -3 && v.e < 26 ? Math.max(0, 0.85 - Math.abs(v.e - 5) / 24) : 0;
-    // (After dark, the stadium's own lights catch it instead.)
-    if (rimA > 0.05 || lit) s += '<path d="M0,' + f1(roof) + roofLine + ' L' + f1(W) + ',' + f1(roof) + '" fill="none" stroke="' + (rimA > 0.05 ? 'var(--rim)' : 'var(--lamp)') + '" stroke-width="1" opacity="' + f2(rimA > 0.05 ? rimA : 0.28) + '"/>';
+    // (After dark the stadium's own lights catch it, or, with them off, the city's glow at the horizon, so the roof still reads.)
+    const edge = rimA > 0.05 ? ['var(--rim)', rimA] : lit ? ['var(--lamp)', 0.3] : ['var(--sky-3)', 0.5];
+    s += '<path d="M0,' + f1(roof) + roofLine + ' L' + f1(W) + ',' + f1(roof) + '" fill="none" stroke="' + edge[0] + '" stroke-width="1" opacity="' + f2(edge[1]) + '"/>';
     // After dark the suites under the high roof are lit.
     if (lit) {
       let win2 = '';
@@ -269,7 +279,7 @@
     const race = el('div', 'sk-race');
     const stage = el('div', 'sk-stage');
     const mk = (cls, label) => { const s = svgEl('svg', { class: cls }); if (label) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); } else s.setAttribute('aria-hidden', 'true'); return s; };
-    const lifeB = mk('sk-life'), back = mk('sk-back'), deck = mk('sk-deck', 'Your season so far, one column a game: a win rises above the deck, a loss hangs below it'), lifeF = mk('sk-life sk-front');
+    const lifeB = mk('sk-life'), back = mk('sk-back'), deck = mk('sk-deck', 'Your season so far, one step a game: winning stretches raise the roof, losing ones hang below the deck'), lifeF = mk('sk-life sk-front');
     deck.dataset.act = 'skyline';
     stage.append(lifeB, back, deck, lifeF);
     sky.append(skyl, hero, race, stage);

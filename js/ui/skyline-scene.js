@@ -18,7 +18,14 @@
 //   B3.skylineScene.words(team)              the scene in words ("downtown towers · a classic arcade · ...")
 //
 // Every choice is Claude's default, the proposal's (Session 42a); Session 47 changed only how it is wired (B3.teams' facts, the
-// tokens, month numbers 1-12).
+// tokens, month numbers 1-12). Session 48 (the owner's note, "more natural"; Claude's defaults): depth and detail instead of
+// flat blocks. Buildings (the towers, the corner lot's block, rowhouses) get a shaded face away from the sun, a lit edge at
+// the low sun, dark glass by day and lit windows at night (warm, a few cool; their own generator, so the shapes don't change
+// at dusk); a downtown has a hazier row behind the main one, setbacks and masts; a haze rises from the horizon over the far
+// layers; mountains' slopes turned from the sun are shaded; the far grandstand has a crowd (two speck tiles; full in the
+// stadium's hours), rows along its line, aisles, the concourse between tiers with its railing and openings lit at night,
+// shade toward the foot, the canopy's shadow and lit underside, a sunlit cornice or roof edge, the arches' depth; tree
+// crowns are lit from the sun's side. Layers are built as single <path>s, so a redraw costs about what it did.
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
