@@ -47,32 +47,51 @@
     const monthsH = o.months ? 18 : 0, H = half * 2 + monthsH, base = half, gw = W / games.length;
     const svg = svgEl(null, 'svg', { viewBox: '0 0 ' + f1(W) + ' ' + f1(H), width: f1(W), height: f1(H), role: 'img',
       'aria-label': o.label || 'Your season, one bar a game: up for a win, down for a loss, as tall as the run margin' });
-    svgEl(svg, 'rect', { x: 0, y: 0, width: f1(W), height: f1(base), class: 'l' });
-    svgEl(svg, 'rect', { x: 0, y: f1(base), width: f1(W), height: f1(H - base), class: 'w' });
-    let next = -1, edge = 'M0,' + f1(base);
+    svgEl(svg, 'rect', { x: 0, y: 0, width: f1(W), height: f1(H), class: 'l' });
+    // The season as one flowing edge (the owner's note, Session 48: a smoother graph): each game's margin, eased with its
+    // neighbors (weights 1-2-4-2-1 over the played games), is a point; a smooth curve runs through the points, the bottom
+    // color filling under it. Each played game keeps an invisible strip with its score. Games to come stay ticks.
+    let next = -1;
     const name = o.name || ((id) => id);
-    games.forEach((g, i) => {
-      const x = i * gw, done = g.rs !== null && g.rs !== undefined;
-      if (done) {
-        const win = g.rs > g.ra, hh = Math.min(Math.abs(g.rs - g.ra), cap) * run;
-        const grow = o.grow !== undefined && i >= o.grow;
-        const r = svgEl(svg, 'rect', { x: f1(x), y: f1(win ? base - hh : base), width: f1(gw + 0.6), height: f1(hh), class: (win ? 'w' : 'l') + (grow ? ' grow' : '') });
-        if (grow && o.stagger) r.style.animationDelay = ((i - o.grow) * o.stagger) + 'ms';
-        if (o.titles !== false) svgEl(r, 'title', {}, B3.calendar.label(g.day) + ' · ' + (win ? 'W ' : 'L ') + g.rs + '-' + g.ra + (g.home ? ' vs ' : ' at ') + name(g.opp));
-        const y = win ? base - hh : base + hh;
-        edge += ' L' + f1(x) + ',' + f1(y) + ' L' + f1(x + gw) + ',' + f1(y);
-      } else {
-        if (next < 0) next = i;
-        edge += ' L' + f1(x + gw) + ',' + f1(base);
-        if (!o.ticks) return;
-        const cx = x + gw / 2, len = g.home ? o.ticks : o.ticks * 0.5;
-        const ahead = o.ahead && g.day >= o.ahead[0] && g.day <= o.ahead[1];
-        const grp = svgEl(svg, 'g', ahead ? { class: 'ahead' } : {});
-        const sw = f1(Math.min(1.2, gw * 0.55));
-        svgEl(grp, 'line', { x1: f1(cx), x2: f1(cx), y1: f1(base - len), y2: f1(base), class: 'tick-t', 'stroke-width': sw });
-        svgEl(grp, 'line', { x1: f1(cx), x2: f1(cx), y1: f1(base), y2: f1(base + len), class: 'tick-b', 'stroke-width': sw });
-        if (o.titles !== false) svgEl(grp, 'title', {}, B3.calendar.label(g.day) + (g.home ? ' vs ' : ' at ') + name(g.opp));
+    const played = [];
+    games.forEach((g, i) => { if (g.rs !== null && g.rs !== undefined) played.push(i); else if (next < 0) next = i; });
+    const val = played.map((i) => { const g = games[i]; return Math.max(-cap, Math.min(cap, g.rs - g.ra)); });
+    const W5 = [1, 2, 4, 2, 1];
+    const sm = val.map((_, k) => { let a = 0, w = 0; for (let j = -2; j <= 2; j++) { const v = val[k + j]; if (v === undefined) continue; a += v * W5[j + 2]; w += W5[j + 2]; } return a / w; });
+    const pts = played.map((i, k) => [i * gw + gw / 2, base - sm[k] * run * 1.6]);
+    let edge = 'M0,' + f1(base);
+    if (pts.length) {
+      edge += ' L' + f1(pts[0][0] - gw / 2) + ',' + f1(base) + ' L' + f1(pts[0][0]) + ',' + f1(pts[0][1]);
+      for (let k = 1; k < pts.length; k++) { // a Catmull-Rom curve through the points, as cubic Beziers
+        const p0 = pts[k - 2] || pts[k - 1], p1 = pts[k - 1], p2 = pts[k], p3 = pts[k + 1] || p2;
+        edge += ' C' + f1(p1[0] + (p2[0] - p0[0]) / 6) + ',' + f1(p1[1] + (p2[1] - p0[1]) / 6) + ' ' + f1(p2[0] - (p3[0] - p1[0]) / 6) + ',' +
+          f1(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + f1(p2[0]) + ',' + f1(p2[1]);
       }
+      const lx = pts[pts.length - 1][0] + gw / 2;
+      edge += ' L' + f1(lx) + ',' + f1(base);
+    }
+    const doneX = pts.length ? pts[pts.length - 1][0] + gw / 2 : 0;
+    // The bottom color under the curve (over the top half's color), so wins lift it and losses let the top color down.
+    if (pts.length) {
+      svgEl(svg, 'path', { d: edge + ' L' + f1(doneX) + ',' + f1(H) + ' L0,' + f1(H) + ' Z', class: 'w' });
+      svgEl(svg, 'rect', { x: f1(doneX), y: f1(base), width: f1(W - doneX), height: f1(H - base), class: 'w' });
+    } else svgEl(svg, 'rect', { x: 0, y: f1(base), width: f1(W), height: f1(H - base), class: 'w' });
+    if (o.titles !== false) {
+      for (const i of played) {
+        const g = games[i], win = g.rs > g.ra;
+        const r = svgEl(svg, 'rect', { x: f1(i * gw), y: 0, width: f1(gw), height: f1(half * 2), class: 'hit' });
+        svgEl(r, 'title', {}, B3.calendar.label(g.day) + ' · ' + (win ? 'W ' : 'L ') + g.rs + '-' + g.ra + (g.home ? ' vs ' : ' at ') + name(g.opp));
+      }
+    }
+    games.forEach((g, i) => {
+      if (g.rs !== null && g.rs !== undefined || !o.ticks) return;
+      const x = i * gw, cx = x + gw / 2, len = g.home ? o.ticks : o.ticks * 0.5;
+      const ahead = o.ahead && g.day >= o.ahead[0] && g.day <= o.ahead[1];
+      const grp = svgEl(svg, 'g', ahead ? { class: 'ahead' } : {});
+      const sw = f1(Math.min(1.2, gw * 0.55));
+      svgEl(grp, 'line', { x1: f1(cx), x2: f1(cx), y1: f1(base - len), y2: f1(base), class: 'tick-t', 'stroke-width': sw });
+      svgEl(grp, 'line', { x1: f1(cx), x2: f1(cx), y1: f1(base), y2: f1(base + len), class: 'tick-b', 'stroke-width': sw });
+      if (o.titles !== false) svgEl(grp, 'title', {}, B3.calendar.label(g.day) + (g.home ? ' vs ' : ' at ') + name(g.opp));
     });
     svgEl(svg, 'path', { d: edge, class: 'edge' });
     if (o.ahead && next >= 0) {
@@ -111,12 +130,18 @@
   function mini(recent, colors) {
     const w = 4.4, run = 1.15, cap = 6, hf = run * cap + 1, W = 10 * w;
     const svg = svgEl(null, 'svg', { width: f1(W), height: f1(hf * 2), viewBox: '0 0 ' + f1(W) + ' ' + f1(hf * 2), 'aria-hidden': 'true' });
-    svgEl(svg, 'rect', { width: f1(W), height: f1(hf), fill: colors[0] });
-    svgEl(svg, 'rect', { y: f1(hf), width: f1(W), height: f1(hf), fill: colors[1] });
-    recent.forEach((g, i) => {
-      const win = g.rs > g.ra, hh = Math.max(1.5, Math.min(Math.abs(g.rs - g.ra), cap) * run);
-      svgEl(svg, 'rect', { x: f1((i + 10 - recent.length) * w), y: f1(win ? hf - hh : hf), width: f1(w + 0.3), height: f1(hh), fill: win ? colors[1] : colors[0] });
-    });
+    svgEl(svg, 'rect', { width: f1(W), height: f1(hf * 2), fill: colors[0] });
+    svgEl(svg, 'rect', { x: 0, y: f1(hf), width: f1((10 - recent.length) * w), height: f1(hf), fill: colors[1] });
+    const pts = recent.map((g, i) => [((i + 10 - recent.length) + 0.5) * w, hf - Math.max(-cap, Math.min(cap, g.rs - g.ra)) * run]);
+    if (pts.length) {
+      let d = 'M' + f1(pts[0][0] - w / 2) + ',' + f1(hf) + ' L' + f1(pts[0][0]) + ',' + f1(pts[0][1]);
+      for (let k = 1; k < pts.length; k++) {
+        const p0 = pts[k - 2] || pts[k - 1], p1 = pts[k - 1], p2 = pts[k], p3 = pts[k + 1] || p2;
+        d += ' C' + f1(p1[0] + (p2[0] - p0[0]) / 6) + ',' + f1(p1[1] + (p2[1] - p0[1]) / 6) + ' ' + f1(p2[0] - (p3[0] - p1[0]) / 6) + ',' + f1(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + f1(p2[0]) + ',' + f1(p2[1]);
+      }
+      const lx = pts[pts.length - 1][0] + w / 2;
+      svgEl(svg, 'path', { d: d + ' L' + f1(lx) + ',' + f1(hf) + ' L' + f1(lx) + ',' + f1(hf * 2) + ' L' + f1(pts[0][0] - w / 2) + ',' + f1(hf * 2) + ' Z', fill: colors[1] });
+    }
     return svg;
   }
 
