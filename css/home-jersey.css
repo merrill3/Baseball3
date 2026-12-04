@@ -90,8 +90,8 @@ html[data-scheme="dark"] .home-jersey .jy-phone, html[data-scheme="dark"] .home-
 .home-jersey .jy-sims .btn.stop::after { border-color: var(--jy-patch-st); }
 .home-jersey .jy-sims .btn.stop:hover:not(:disabled) { background: var(--jy-patch); color: var(--jy-patch-ink); }
 .home-jersey .jy-sims .btn:disabled { opacity: 0.45; }
-.home-jersey .jy-sims .after { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
-.home-jersey .jy-sims .after .btn, .home-jersey .jy-sims .after .btn.go { grid-column: auto; min-width: 0; margin: 0; padding: 12px 4px; border-radius: 6px; font-size: 14.5px;
+.home-jersey .jy-sims .after { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 2px; }
+.home-jersey .jy-sims .after .btn, .home-jersey .jy-sims .after .btn.go { grid-column: auto; justify-self: stretch; min-width: 0; margin: 0; padding: 12px 4px; border-radius: 6px; font-size: 14.5px;
   letter-spacing: 0; text-transform: none; font-weight: 800; background: var(--jy-fabric); color: var(--jy-accent); outline: 1.5px dashed var(--jy-accent); outline-offset: -3px;
   box-shadow: inset 0 0 0 1px var(--jy-line); filter: none; }
 .home-jersey .jy-sims .after .btn::after { content: none; }
