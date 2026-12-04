@@ -55,7 +55,7 @@
     const name = o.name || ((id) => id);
     const played = [];
     games.forEach((g, i) => { if (g.rs !== null && g.rs !== undefined) played.push(i); else if (next < 0) next = i; });
-    const val = played.map((i) => { const g = games[i]; return Math.max(-cap, Math.min(cap, g.rs - g.ra)); });
+    const val = played.map((i) => { const g = games[i]; return Math.max(-cap, Math.min(cap, B3.look.margin(g))); });
     const W5 = [1, 2, 4, 2, 1];
     const sm = val.map((_, k) => { let a = 0, w = 0; for (let j = -2; j <= 2; j++) { const v = val[k + j]; if (v === undefined) continue; a += v * W5[j + 2]; w += W5[j + 2]; } return a / w; });
     const pts = played.map((i, k) => [i * gw + gw / 2, base - sm[k] * run * 1.6]);
@@ -132,7 +132,7 @@
     const svg = svgEl(null, 'svg', { width: f1(W), height: f1(hf * 2), viewBox: '0 0 ' + f1(W) + ' ' + f1(hf * 2), 'aria-hidden': 'true' });
     svgEl(svg, 'rect', { width: f1(W), height: f1(hf * 2), fill: colors[0] });
     svgEl(svg, 'rect', { x: 0, y: f1(hf), width: f1((10 - recent.length) * w), height: f1(hf), fill: colors[1] });
-    const pts = recent.map((g, i) => [((i + 10 - recent.length) + 0.5) * w, hf - Math.max(-cap, Math.min(cap, g.rs - g.ra)) * run]);
+    const pts = recent.map((g, i) => [((i + 10 - recent.length) + 0.5) * w, hf - Math.max(-cap, Math.min(cap, B3.look.margin(g))) * run]);
     if (pts.length) {
       let d = 'M' + f1(pts[0][0] - w / 2) + ',' + f1(hf) + ' L' + f1(pts[0][0]) + ',' + f1(pts[0][1]);
       for (let k = 1; k < pts.length; k++) {

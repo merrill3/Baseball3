@@ -109,7 +109,7 @@
     for (let i = 0; i < N; i++) {
       const g = games[i], a = at(i);
       if (g.rs !== null && g.rs !== undefined) {
-        const win = g.rs > g.ra, reach = 1.6 + Math.min(cap, Math.abs(g.rs - g.ra)) * run, sg = win ? 1 : -1;
+        const win = g.rs > g.ra, reach = 1.6 + Math.min(cap, B3.look.runs(g)) * run, sg = win ? 1 : -1;
         const nw = o.grow !== undefined && o.grow !== null && i >= o.grow;
         const tip = o.titles ? '<title>Game ' + g.n + ', ' + B3.calendar.label(g.day) + ': ' + (win ? 'won ' : 'lost ') + g.rs + '-' + g.ra + (g.home ? ' vs ' : ' at ') + esc(o.name ? o.name(g.opp) : g.opp) + '</title>' : '';
         s += line((win ? 'pp-w' : 'pp-l') + (nw ? ' pp-new' : ''), a, sg * 1.4, a, sg * (1.4 + reach), '', tip);
@@ -134,7 +134,7 @@
   function last10(recent) {
     let s = '<svg class="jy-l10" viewBox="0 0 52 18" width="52" height="18" aria-hidden="true"><line class="pp-cord" x1="0" y1="9" x2="52" y2="9" style="stroke-width:1.4"/>';
     recent.forEach((g, i) => {
-      const win = g.rs > g.ra, a = 2 + Math.min(6, Math.abs(g.rs - g.ra)) * 0.95, x = r1(3 + (i + 10 - recent.length) * 5.1);
+      const win = g.rs > g.ra, a = 2 + Math.min(6, B3.look.runs(g)) * 0.95, x = r1(3 + (i + 10 - recent.length) * 5.1);
       s += '<line class="' + (win ? 'pp-w' : 'pp-l') + '" x1="' + x + '" y1="' + (win ? 8 : 10) + '" x2="' + x + '" y2="' + r1(win ? 8 - a : 10 + a) + '"/>';
     });
     return s + '</svg>';

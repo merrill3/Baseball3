@@ -120,7 +120,7 @@
     const th = theme(colors, scheme);
     return (recent || []).map((g) => {
       const win = g.rs > g.ra;
-      return { win: win, len: Math.min(6, Math.abs(g.rs - g.ra)), color: win ? th.win : th.loss };
+      return { win: win, len: Math.min(6, B3.look && B3.look.runs ? B3.look.runs(g) : Math.abs(g.rs - g.ra)), color: win ? th.win : th.loss };
     });
   }
 

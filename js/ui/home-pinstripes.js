@@ -108,14 +108,15 @@
     const sig = (g) => g.day + ':' + g.rs + ':' + g.ra;
     let upto = 0;
     for (let i = 0; i < n; i++) if (played(games[i])) upto = i + 1;
-    const keep = st.drawn <= upto && (st.drawn === 0 || sig(games[st.drawn - 1]) === st.sig);
+    const keep = st.drawn <= upto && (st.drawn === 0 || sig(games[st.drawn - 1]) === st.sig) && st.graph === B3.look.graph();
+    st.graph = B3.look.graph();
     const from = keep ? st.drawn : 0;
     let b = '';
     const name = o.name || ((id) => id);
     for (let k = from; k < upto; k++) {
       const g = games[k];
       if (!played(g)) continue;
-      const w = g.rs > g.ra, a = o.base + Math.min(o.cap, Math.abs(g.rs - g.ra)) * o.run, x = f2(X(k));
+      const w = g.rs > g.ra, a = o.base + Math.min(o.cap, B3.look.runs(g)) * o.run, x = f2(X(k));
       const grow = o.grow !== undefined && o.grow !== null && k >= o.grow;
       b += '<line class="' + (w ? 'w' : 'l') + (grow ? ' grow' : '') + '" x1="' + x + '" x2="' + x + '" y1="' + f2(w ? o.mid - a : o.mid) +
         '" y2="' + f2(w ? o.mid : o.mid + a) + '" stroke-width="' + f2(barW) + '">' +

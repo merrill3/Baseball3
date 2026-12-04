@@ -141,16 +141,20 @@
         );
         // Home style (step 3.1 task 9): each style, the current one marked; a pick applies at once, the page stays and the
         // menu stays open (Claude's default), and the current style's own choice (the skyline's sky) shows under it.
+        // A style's own choice (the skyline's sky) shows only after its style is pressed (the owner's request, Session 48);
+        // pressing it again folds the choice away.
+        let opened = null;
         const looks = el('div', 'menu-looks');
         const drawLooks = () => {
           const cur = B3.look.style();
           looks.replaceChildren();
           for (const st of B3.look.styles()) {
-            const b = item(st.label, 'style-' + st.name, () => { B3.look.setStyle(st.name); redo('style-' + st.name); }, st.note);
+            const b = item(st.label, 'style-' + st.name, () => { opened = opened === st && st === B3.look.style() ? null : st; B3.look.setStyle(st.name); redo('style-' + st.name); }, st.note);
+            if (st.setting) b.setAttribute('aria-expanded', String(st === cur && st === opened));
             b.classList.add('menu-pick');
             b.setAttribute('aria-pressed', String(st === cur));
             looks.append(b);
-            const set = st === cur && st.setting;
+            const set = st === cur && st === opened && st.setting;
             if (!set) continue;
             const row = el('div', 'menu-choice');
             row.setAttribute('role', 'group');
@@ -169,7 +173,21 @@
         // Drawn again after a pick, with the focus kept on the control that was pressed.
         const redo = (act) => { drawLooks(); const b = looks.querySelector('[data-act="' + act + '"]'); if (b) b.focus(); };
         drawLooks();
-        body.append(looks, el('h3', 'menu-head', 'Saves'));
+        // The season graph (the owner's request, Session 48): run margin or wins and losses, for every style.
+        const graph = el('div', 'menu-choice menu-graph');
+        graph.setAttribute('role', 'group');
+        graph.setAttribute('aria-label', 'Season graph');
+        const drawGraph = () => {
+          const seg = el('div', 'menu-seg');
+          for (const [v, label] of [['runs', 'Run margin'], ['wl', 'Wins and losses']]) {
+            const b = button(label, 'graph-' + v, () => { B3.look.setGraph(v); drawGraph(); const x = graph.querySelector('[data-act="graph-' + v + '"]'); if (x) x.focus(); }, 'menu-seg-b');
+            b.setAttribute('aria-pressed', String(B3.look.graph() === v));
+            seg.append(b);
+          }
+          graph.replaceChildren(el('span', 'menu-choice-label', 'The season graph shows'), seg);
+        };
+        drawGraph();
+        body.append(looks, graph, el('h3', 'menu-head', 'Saves'));
         if (F) body.append(item('Export', 'export', doExport, 'Save a copy as a file', busy));
         body.append(item('Import', 'import', () => fileEl.click(), 'Open a save file', busy));
         if (F) body.append(item('Delete', 'delete', doDelete, 'Kept as the backup', busy));

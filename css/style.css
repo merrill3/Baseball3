@@ -316,6 +316,7 @@ body.has-popup { overflow: hidden; }
 .menu-pick[aria-pressed="true"]::after { content: '✓'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-weight: 800; color: var(--accent); }
 .menu-pick[aria-pressed="true"] { background: var(--paper-2); }
 .menu-choice { display: flex; flex-direction: column; gap: 6px; margin: 2px 16px 6px 32px; }
+.menu-graph { margin: 10px 16px 6px; }
 .menu-choice-label { font-size: 0.8rem; color: var(--paper-soft); }
 .menu-seg { display: flex; border: 1px solid var(--paper-line); border-radius: 10px; overflow: hidden; }
 .menu-seg-b { flex: 1; border: none; border-radius: 0; background: transparent; min-height: 40px; font-weight: 600; }
