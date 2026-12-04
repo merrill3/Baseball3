@@ -39,7 +39,7 @@ const MEASURE = (sel) => {
   const out = [];
   for (const root of document.querySelectorAll(sel)) {
     for (const e of root.querySelectorAll('*')) {
-      if (e.closest('svg')) continue;
+      if (e.closest('svg') || e.closest('.sr-only')) continue; // SVG text, and text only screen readers get (never drawn)
       const own = Array.prototype.some.call(e.childNodes, (n) => n.nodeType === 3 && n.textContent.trim());
       if (!own || !e.offsetParent) continue;
       const s = getComputedStyle(e);

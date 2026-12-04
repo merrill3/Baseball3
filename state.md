@@ -1520,6 +1520,7 @@ Branch `claude/baseball3-session-45-czl9jf`, merged into `main` with the owner's
 - Pointing at or focusing a sim lights its reach on the seam (desktops and keyboards; phones tap straight through).
 - The seam is the only style until the skyline (task 8); the plan's default style for a new franchise, the skyline, applies once it is built.
 - `B3.franchise.start(team, { seed })` takes a seed, for the browser checks.
+- `home-check.js`'s contrast measure skips text only screen readers get (`.sr-only`, never drawn), such as Home's hidden "Home" heading. Why: the full run had counted it.
 - Manage Team's alert list doesn't repeat "out for the season".
 
 ## 86. Hand-off for Session 47
