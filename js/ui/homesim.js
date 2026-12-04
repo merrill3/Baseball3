@@ -62,9 +62,10 @@
     if (st.running) {
       box.setAttribute('aria-busy', 'true');
       const s = button(st.stopping ? 'Stopping…' : 'Stop', 'stop', null, 'go stop');
-      if (st.stopping) s.disabled = true;
+      // Marked, not disabled, once pressed: a disabled button would drop the keyboard's focus.
+      if (st.stopping) s.setAttribute('aria-disabled', 'true');
       // On press, since the page redraws as each day is played (Session 44's note).
-      const doStop = (e) => { e.preventDefault(); stop(); s.disabled = true; s.textContent = 'Stopping…'; };
+      const doStop = (e) => { e.preventDefault(); stop(); s.setAttribute('aria-disabled', 'true'); s.textContent = 'Stopping…'; };
       s.addEventListener('pointerdown', doStop);
       s.addEventListener('click', doStop);
       box.append(s);

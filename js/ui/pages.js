@@ -144,10 +144,20 @@
         const p = c.place;
         const gbText = p.rank === 1 ? (c.division[1] && c.division[1].GB ? ' · +' + c.division[1].gb : '') : p.gb ? ' · ' + c.division[p.rank - 1].gb + ' GB' : '';
         B3.shell.note((p.gb === 0 && p.rank > 1 ? 'Tied for 1st' : p.ord), ' in the ' + p.division, gbText);
+        // Keep the keyboard's place across the redraw: the same control, or Stop once a sim has started from it.
+        // (Only for the keyboard: a mouse's click leaves no lit preview behind.)
+        const ae = root.document.activeElement;
+        let had = null;
+        try { had = wrap.contains(ae) && ae.matches(':focus-visible') ? ae.dataset.act : null; } catch (e) { had = null; }
         const style = B3.look.style();
         const out = style.home(wrap, { content: c, sim: sim, league: L, season: S, grow: grow, fresh: kind === 'simEnd',
           sims: (cls) => B3.homeSim.buttons(c, cls) });
         preview = out && out.preview ? out.preview : null;
+        if (had) {
+          const again = wrap.querySelector('[data-act="' + had + '"]:not([disabled])') || (sim.running ? wrap.querySelector('[data-act="stop"]') : null) ||
+            wrap.querySelector('[data-sim]:not([disabled])');
+          if (again) again.focus({ preventScroll: true });
+        }
       };
       draw();
       // The sims (one handler for every style's buttons).

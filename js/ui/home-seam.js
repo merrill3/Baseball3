@@ -173,8 +173,7 @@
     const W = el('div', 'big W');
     W.append(el('span', 'n', String(c.record.W)), el('span', 'lab label', c.record.W === 1 ? 'win' : 'wins'));
     const side = el('div', 'side');
-    if (c.today.kind === 'over') side.append(el('b', null, 'Final'), el('br'), plural(c.played, 'game'));
-    else if (!c.played) side.append(el('b', null, '162 to play'), el('br'), B3.calendar.label(c.day, 'md'));
+    if (!c.played) side.append(el('b', null, '162 to play'), el('br'), B3.calendar.label(c.day, 'md'));
     else if (c.left) side.append(el('b', null, (c.today.kind === 'game' ? 'Game ' : 'Next: game ') + c.number + ' of 162'), el('br'), c.left + ' to play');
     else side.append(el('b', null, 'All 162 played'), el('br'), c.place.ord + ' · ' + c.record.pct);
     upper.append(W, side);
