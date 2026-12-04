@@ -52,11 +52,11 @@
         ['WI', 'Wisconsin', 'Curds', 'Milwaukee', 1.6, 620, ['#E89B2F', '#3D6FA5'], 'DAK', { name: 'Creamery Park', fence: five(327, 372, 400, 372, 327), wall: 8 }]
       ],
       West: [
-        ['LA4', 'Los Angeles', '405s', 'Los Angeles', 12.8, 300, ['#006B3F', '#8E4F8C'], 'LAT', { name: 'Cloverleaf Park', fence: five(330, 375, 400, 375, 330), wall: 8 }],
+        ['LA4', 'Los Angeles', '405s', 'Los Angeles', 12.8, 300, ['#006B3F', '#EEF0EA'], 'LAT', { name: 'Cloverleaf Park', fence: five(330, 375, 400, 375, 330), wall: 8 }],
         ['SF', 'San Francisco', 'Sourdoughs', 'San Francisco', 4.6, 50, ['#C0362C', '#B8BEC2'], 'SD', { name: 'Fogline Park', fence: five(330, 376, 400, 374, 325), wall: 9 }],
         ['PHX', 'Phoenix', 'Gilas', 'Phoenix', 5.1, 1090, ['#E07B39', '#231F20'], 'NM', { name: 'Saguaro Field', fence: five(330, 376, 402, 376, 330), wall: 8 }],
-        ['SEA', 'Seattle', 'Freeze', 'Seattle', 4.0, 50, ['#5E6A71', '#1D4D3A'], 'SLC', { name: 'Drizzle Field', fence: five(330, 376, 401, 376, 327), wall: 8 }],
-        ['MTL', 'Montreal', 'Poutine', 'Montreal', 4.3, 100, ['#1F4E9C', '#7A4A23'], 'BOS', { name: 'Parc du Vieux-Port', fence: five(330, 375, 400, 375, 330), wall: 8 }]
+        ['SEA', 'Seattle', 'Freeze', 'Seattle', 4.0, 50, ['#1D4D3A', '#9FC3D6'], 'SLC', { name: 'Drizzle Field', fence: five(330, 376, 401, 376, 327), wall: 8 }],
+        ['MTL', 'Montreal', 'Poutine', 'Montreal', 4.3, 100, ['#1F4E9C', '#E0B13A'], 'BOS', { name: 'Parc du Vieux-Port', fence: five(330, 375, 400, 375, 330), wall: 8 }]
       ]
     },
     'Diamond League': {
@@ -82,10 +82,10 @@
       ],
       West: [
         ['LAT', 'Los Angeles', 'Taco Trucks', 'Los Angeles', 12.8, 300, ['#B83A2B', '#7DB84A'], 'LA4', { name: 'Sunset Lot', fence: five(328, 372, 398, 372, 328), wall: 9 }],
-        ['SD', 'San Diego', 'Sea Lions', 'San Diego', 3.3, 60, ['#1B7BAA', '#3B5323'], 'SF', { name: 'Harbor Cove Park', fence: five(330, 375, 400, 375, 330), wall: 8 }],
+        ['SD', 'San Diego', 'Sea Lions', 'San Diego', 3.3, 60, ['#1B7BAA', '#E5CB97'], 'SF', { name: 'Harbor Cove Park', fence: five(330, 375, 400, 375, 330), wall: 8 }],
         ['SLC', 'Salt Lake', 'Powder', 'Salt Lake City', 1.3, 4230, ['#EEEDE8', '#3E5C8A'], 'SEA', { name: 'Wasatch Field', fence: five(330, 375, 400, 375, 330), wall: 9 }],
         ['LV', 'Las Vegas', 'Locals', 'Las Vegas', 2.3, 2030, ['#FF3EA5', '#1A1A2E'], 'ORL', { name: 'Off-Strip Park', fence: five(330, 375, 400, 375, 330), wall: 9 }],
-        ['NM', 'New Mexico', 'Chiles', 'Albuquerque', 0.9, 5310, ['#4C7A2C', '#30A3A0'], 'PHX', { name: 'Mesa Field', fence: five(330, 375, 402, 375, 330), wall: 8 }]
+        ['NM', 'New Mexico', 'Chiles', 'Albuquerque', 0.9, 5310, ['#A82F2A', '#30A3A0'], 'PHX', { name: 'Mesa Field', fence: five(330, 375, 402, 375, 330), wall: 8 }]
       ]
     }
   };

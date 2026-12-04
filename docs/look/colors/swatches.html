@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Team colors: before and after (Session 48c)</title>
+<style>body{font:15px system-ui;margin:20px;background:#f4f2ec;color:#222}h1{font-size:20px}.row{display:flex;align-items:center;gap:14px;margin:10px 0}
+.t{width:190px;font-weight:600}.c{display:flex;width:150px;height:46px;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px #0003}
+.c div{flex:1}.c div:first-child{flex:1.6}.a{font-size:22px;color:#888}.n{font-size:13px;color:#555;max-width:340px}</style></head><body>
+<h1>Team colors: before → after</h1>
+<script>
+const R=[['Montreal Poutine','#1F4E9C','#7A4A23','#1F4E9C','#E0B13A','fleur-de-lis blue / fry gold (was gravy brown)'],
+['Los Angeles 405s','#006B3F','#8E4F8C','#006B3F','#EEF0EA','freeway-sign green / sign white (was sunset violet)'],
+['Seattle Freeze','#5E6A71','#1D4D3A','#1D4D3A','#9FC3D6','evergreen / frost blue (was drizzle gray / evergreen)'],
+['San Diego Sea Lions','#1B7BAA','#3B5323','#1B7BAA','#E5CB97','cove blue / beach sand (was kelp)'],
+['New Mexico Chiles','#4C7A2C','#30A3A0','#A82F2A','#30A3A0','red chile / turquoise (was chile green)']];
+for(const r of R)document.write(`<div class=row><div class=t>${r[0]}</div><div class=c><div style="background:${r[1]}"></div><div style="background:${r[2]}"></div></div><span class=a>→</span><div class=c><div style="background:${r[3]}"></div><div style="background:${r[4]}"></div></div><div class=n>${r[5]}</div></div>`);
+</script></body></html>
