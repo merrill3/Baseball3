@@ -116,7 +116,56 @@ const ADDRS = ['#/manage', '#/manage/roster', '#/manage/roster/reserves', '#/man
         await page.goBack();
         await page.waitForTimeout(200);
         if (await page.evaluate(() => location.hash) !== '#/manage') bad('Back from Pitching: ' + await page.evaluate(() => location.hash));
-        // SWAPS
+        // A swap on each page: it makes that part yours, is saved, and shows where it should.
+        const st = () => page.evaluate(() => { const F = B3.franchise.get(), S = F.season, o = S.org[S.user];
+          return { mine: B3.staff.mine(S, S.user), card: (o.cards ? o.cards.R : B3.staff.staffCard(F.league, o)).map((x) => x.id), rot: o.rot.slice(),
+            today: B3.manage.today(F.league, S).me.lineup.map((x) => x.id), pitcher: B3.manage.today(F.league, S).me.pitcher }; });
+        await open('#/manage/lineup');
+        const s0 = await st();
+        await page.click('[data-act="lu-0"]'); await page.click('[data-act="lu-1"]');
+        await page.waitForTimeout(250);
+        const s1 = await st();
+        if (!s1.mine.lineup) bad('a lineup swap did not make the lineup yours');
+        else if (s1.card[0] !== s0.card[1] || s1.card[1] !== s0.card[0]) bad('the lineup swap: ' + JSON.stringify([s0.card.slice(0, 2), s1.card.slice(0, 2)]));
+        // A refused change says why: a position swap that puts a non-catcher behind the plate.
+        const ci = await page.evaluate(() => { const F = B3.franchise.get(), o = F.season.org[F.season.user]; return o.cards.R.findIndex((x) => x.pos === 'C'); });
+        const oi = ci === 0 ? 1 : 0;
+        await page.click('[data-act="lu-pos-' + ci + '"]'); await page.click('[data-act="lu-pos-' + oi + '"]');
+        await page.waitForTimeout(250);
+        const toast = await page.$eval('.mt-toast', (e) => e.classList.contains('on') ? e.textContent : '').catch(() => '');
+        if (!/can't play C|can.t play/.test(toast)) bad('no reason for a refused lineup change (toast: "' + toast + '")');
+        await open('#/manage');
+        const ov = await page.$$eval('.mt-today .mt-card li a', (as) => as.map((a) => a.getAttribute('href').split('/').pop()));
+        const s2 = await st();
+        if (ov.join() !== s2.today.join()) bad('the overview\'s card is not today\'s lineup');
+        await open('#/manage/lineup');
+        await page.click('[data-act="staff-lineup"]');
+        await page.waitForTimeout(250);
+        if ((await st()).mine.lineup) bad('"Let the staff set it" left the lineup yours');
+        await open('#/manage/pitching');
+        await page.click('[data-act="rot-0"]'); await page.click('[data-act="rot-1"]');
+        await page.waitForTimeout(250);
+        const s3 = await st();
+        if (!s3.mine.pitching || s3.rot[0] !== s0.rot[1] || s3.rot[1] !== s0.rot[0]) bad('the rotation swap: ' + JSON.stringify([s0.rot.slice(0, 2), s3.rot.slice(0, 2)]));
+        await open('#/manage/roster');
+        const pair = await page.evaluate(() => {
+          const F = B3.franchise.get(), L = F.league, S = F.season, o = S.org[S.user];
+          for (const d of o.bench) for (const u of o.reserves) if (!B3.staff.canMove(L, S, S.user, 'swap', u, d, S.day)) return [u, d];
+          return null;
+        });
+        if (!pair) bad('no legal roster swap to try');
+        else {
+          await page.click('[data-act="move-' + pair[1] + '"]'); await page.click('[data-act="swap-' + pair[0] + '"]');
+          await page.waitForTimeout(300);
+          const r = await page.evaluate((p) => { const F = B3.franchise.get(), S = F.season, o = S.org[S.user];
+            return { mine: B3.staff.mine(S, S.user).roster, up: o.active.indexOf(p[0]) >= 0, down: o.reserves.indexOf(p[1]) >= 0 }; }, pair);
+          if (!r.mine || !r.up || !r.down) bad('the roster swap: ' + JSON.stringify(r));
+          // Saved: a reload keeps it.
+          await page.reload();
+          await page.waitForFunction(() => window.B3 && B3.franchise.get());
+          const kept = await page.evaluate((p) => { const S = B3.franchise.get().season; return S.org[S.user].active.indexOf(p[0]) >= 0 && B3.staff.mine(S, S.user).roster; }, pair);
+          if (!kept) bad('the roster swap was not saved');
+        }
         // The links in: Home's alert count, the Library's page for your team, a player page of yours.
         await page.evaluate(() => { location.hash = '#/library/teams/NYB'; });
         await page.waitForTimeout(300);
