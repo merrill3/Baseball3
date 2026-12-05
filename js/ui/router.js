@@ -2,7 +2,9 @@
 // picks the page, and the page draws itself into the shell's view.
 //
 //   B3.router.page(name, def)  registers a page: def { title, tab (the tab it lights: 'home', 'manage', 'improve', 'finances',
-//                              'library' or none), needs ('franchise' | 'none' | 'any': which state it opens in),
+//                              'library' or none), needs ('franchise' | 'none' | 'any': which state it opens in; or a
+//                              function(route) giving one of them, so the Library's Reference opens without a franchise:
+//                              step 3.2, Session 57),
 //                              render(view, route) (may return a function to run when the page is left) }
 //   B3.router.go(path, opts)   goes to '#/home' etc.; opts.replace replaces the history entry. Open popups close first,
 //                              as if the user had closed them (B3.popup.closeAllThen)
@@ -43,8 +45,9 @@
     let name = r.name;
     if (!pages[name]) name = has ? 'home' : 'welcome';
     const def = pages[name];
-    if (def.needs === 'franchise' && !has) name = 'welcome';
-    else if (def.needs === 'none' && has) name = 'home';
+    const needs = typeof def.needs === 'function' ? def.needs(r) : def.needs;
+    if (needs === 'franchise' && !has) name = 'welcome';
+    else if (needs === 'none' && has) name = 'home';
     if (name !== r.name) {
       // Send the address on without leaving an entry behind (this fires hashchange, which draws the page).
       root.location.replace(root.location.href.replace(/#.*$/, '') + '#/' + name);

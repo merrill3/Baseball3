@@ -1,0 +1,142 @@
+/* The Library's Archive pages and the Reference (M3 step 3.2 tasks 2 and 5, Session 57; js/ui/library-archive.js): Standings,
+   Scores, the box score, Transactions and the Reference. Only the shared tokens of css/style.css, so one design for every
+   Home style, light and dark. Every value here is Claude's default. */
+
+.arc-h2 { margin: 18px 0 8px; font-size: 21px; font-weight: 900; letter-spacing: -0.01em; padding-bottom: 5px; border-bottom: 2px solid var(--paper-ink); }
+.lib-switch + .arc-league .arc-h2, .lib-filters + .arc-league .arc-h2 { margin-top: 6px; }
+.arc-h3 { margin: 12px 0 6px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper-soft); }
+.arc-none p { margin: 0; }
+.arc-foot { margin: 14px 2px 0; }
+.tbl-scroll { margin-bottom: 4px; }
+.page-body .tbl-scroll + .tbl-scroll { margin-top: 10px; }
+
+/* A team in a table: chip and name (the nickname on phones). */
+.arc-team { display: inline-flex; align-items: center; min-height: 30px; text-decoration: none; font-weight: 750; color: var(--paper-ink); }
+.arc-team:hover .arc-full, .arc-team:hover .arc-short { text-decoration: underline; text-decoration-color: var(--accent); }
+.arc-short { display: none; }
+@media (max-width: 759px) { .arc-full { display: none; } .arc-short { display: inline; } }
+
+/* Links inside cards stay ink (style.css colors a card's links with the accent). */
+.card a.tlink, .card a.plink, .card a.arc-team, .card a.lib-score, .card a.lib-term, .card a.arc-mteam { color: var(--paper-ink); }
+.card a.plink { font-weight: 650; }
+.card a.lib-term { font-weight: 650; text-decoration: none; }
+
+/* ---- Standings ---- */
+.table.arc-st th, .table.arc-st td { padding: 6px 9px; }
+.table.arc-st thead th { padding-top: 8px; padding-bottom: 8px; vertical-align: bottom; }
+.table.arc-st tbody tr:last-child > * { border-bottom: none; }
+.table.arc-st tr.cut > * { border-bottom: 2px solid var(--accent); }
+.arc-plus { color: var(--paper-ink); }
+.arc-minus { color: var(--paper-soft); }
+.arc-tb { margin-left: 6px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--accent); color: var(--accent); font-size: 10.5px; font-weight: 850;
+  text-decoration: none; cursor: help; }
+.arc-seam { display: inline-flex; align-items: center; gap: 2px; height: 16px; }
+.arc-seam i { display: inline-block; width: 4px; border-radius: 2px; }
+.arc-seam i.w { height: 14px; background: var(--paper-ink); }
+.arc-seam i.l { height: 4px; background: var(--paper-soft); opacity: 0.7; align-self: center; }
+.arc-seam-t { margin-left: 6px; font-size: 12.5px; color: var(--paper-soft); min-width: 26px; }
+.arc-cut-note { margin: 6px 2px 0; }
+.arc-tbs { margin-top: 16px; }
+.arc-tbs .list a { font-weight: 750; }
+
+/* ---- Scores ---- */
+.arc-strip { display: flex; align-items: stretch; gap: 6px; margin: 0 0 14px; }
+.arc-step { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; min-height: 48px; border-radius: 10px;
+  border: 1px solid var(--paper-line); background: var(--card); text-decoration: none; font-size: 22px; font-weight: 800; }
+.arc-step.off { color: var(--paper-line); }
+.arc-days { flex: 1 1 auto; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.arc-day { flex: 1 0 auto; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 58px; min-height: 48px;
+  padding: 2px 8px; border-radius: 10px; border: 1px solid var(--paper-line); background: var(--card); text-decoration: none; line-height: 1.15; }
+.arc-day small { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper-soft); }
+.arc-day b { font-size: 14px; }
+.arc-day[aria-current] { background: var(--paper-ink); border-color: var(--paper-ink); color: var(--paper); }
+.arc-day[aria-current] small { color: var(--paper); opacity: 0.75; }
+@media (max-width: 759px) { .arc-day:nth-child(1), .arc-day:nth-child(7) { display: none; } .arc-day { min-width: 0; padding: 2px 4px; } }
+
+.arc-cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); align-items: start; }
+.arc-card { margin: 0; padding: 10px 12px 10px; }
+.arc-card.mine { box-shadow: inset 0 0 0 2px var(--accent); }
+.arc-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.arc-card .more { margin-top: 4px; min-height: 30px; display: inline-flex; align-items: center; }
+.arc-line-box.tbl-scroll { border: none; background: transparent; border-radius: 0; }
+.table.arc-line { font-size: 14px; width: 100%; }
+.table.arc-line th, .table.arc-line td { padding: 5px 4px; }
+.table.arc-line th:first-child, .table.arc-line td:first-child { padding-left: 0; }
+.table.arc-line .pin { background: var(--card); }
+.table.arc-line td.inn, .table.arc-line th.inn { text-align: center; min-width: 18px; color: var(--paper-soft); }
+.table.arc-line .rhe { min-width: 22px; font-weight: 650; }
+.table.arc-line .rhe.first { border-left: 1px solid var(--paper-line); padding-left: 8px; }
+.table.arc-line td.r { font-size: 15px; }
+.table.arc-line tr.won th, .table.arc-line tr.won td.r { font-weight: 900; color: var(--paper-ink); }
+.card .table.arc-line tr:not(.won) a.tlink, .table.arc-line tr:not(.won) a.tlink { color: var(--paper-soft); }
+.table.arc-line tr.me > :first-child { box-shadow: none; }
+.table.arc-line tbody tr:last-child > * { border-bottom: none; }
+.arc-dec { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 6px 0 0; font-size: 13.5px; }
+.arc-dec b { color: var(--paper-soft); font-size: 11.5px; letter-spacing: 0.05em; }
+.arc-dec .plink, .arc-notes .plink, .arc-move .plink { color: var(--paper-ink); text-decoration: none; font-weight: 650; }
+.arc-dec .plink:hover, .arc-notes .plink:hover, .arc-move .plink:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+
+/* ---- The box score ---- */
+.arc-final { margin-bottom: 12px; }
+.arc-final .table.arc-line { font-size: 15px; width: auto; min-width: min(100%, 520px); }
+.arc-final .table.arc-line td.inn, .arc-final .table.arc-line th.inn { min-width: 26px; }
+.arc-unkept { margin: 10px 0 0; }
+.arc-teams { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 1000px) { .arc-teams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.arc-side { margin: 0; min-width: 0; }
+.arc-side-h { display: flex; align-items: center; margin: 0 0 8px; font-size: 18px; font-weight: 850; }
+.arc-side-h .arc-team { font-weight: 850; }
+.arc-side .tbl-scroll { border-radius: 8px; }
+.table.arc-box { font-size: 13.5px; }
+.table.arc-box th, .table.arc-box td { padding: 5px 7px; }
+.table.arc-box thead th:first-child { text-transform: none; letter-spacing: 0; font-size: 12.5px; color: var(--paper-ink); }
+.table.arc-box tr.tot > * { font-weight: 850; border-bottom: none; border-top: 1.5px solid var(--paper-line); }
+.arc-decs { font-weight: 800; color: var(--accent); font-size: 12px; }
+.arc-notes { margin: 8px 2px 12px; font-size: 13.5px; line-height: 1.5; }
+.arc-notes b { font-weight: 800; }
+.arc-others { margin-top: 12px; }
+.arc-others .lib-scores { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+
+/* ---- Transactions ---- */
+.arc-shuttle { cursor: pointer; }
+.arc-what { font-size: 14px; font-weight: 700; min-height: 38px; display: inline-flex; align-items: center; }
+.arc-mday { margin-top: 16px; }
+.arc-moves .arc-mday:first-child { margin-top: 0; }
+.arc-mlist { background: var(--card); border: 1px solid var(--paper-line); border-radius: var(--radius-card); padding: 0 12px; }
+.arc-move { display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; padding: 8px 0; }
+.arc-move.me { font-weight: 700; }
+.arc-mteam { flex: 0 0 52px; display: inline-flex; align-items: center; text-decoration: none; font-weight: 800; font-size: 13px; color: var(--paper-soft); align-self: center; }
+.arc-mtext { min-width: 0; }
+
+/* ---- The Reference ---- */
+.arc-ref .lib-ref { margin-bottom: 20px; }
+.arc-az .lib-part { margin-bottom: 8px; }
+.arc-letters { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
+.arc-letter { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; min-height: 38px; border-radius: 8px;
+  border: 1px solid var(--paper-line); background: var(--card); text-decoration: none; font-weight: 800; }
+.arc-az-cols { columns: 3 280px; column-gap: 24px; }
+.arc-az-g { break-inside: avoid-column; margin-bottom: 10px; }
+.arc-az-k { margin: 0 0 2px; padding-bottom: 2px; border-bottom: 1px solid var(--paper-line); font-size: 15px; font-weight: 900; scroll-margin-top: 70px; }
+.arc-entry { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 7px 4px; min-height: 38px; border-radius: 6px; text-decoration: none; }
+.arc-entry:hover { background: var(--paper-2); }
+.arc-entry-n { font-weight: 750; color: var(--paper-ink); }
+.arc-entry-s { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper-soft); }
+.arc-entry-l { flex: 1 0 100%; font-size: 13.5px; color: var(--paper-soft); }
+.arc-shelf-list { display: grid; gap: 2px 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  background: var(--card); border: 1px solid var(--paper-line); border-radius: var(--radius-card); padding: 8px 10px; }
+.arc-ref-entry { max-width: 760px; }
+.arc-ref-text { font-size: 1.02rem; line-height: 1.55; margin: 0 0 12px !important; }
+.arc-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 12px; padding: 10px 0 0; border-top: 1px solid var(--paper-line); }
+.arc-facts dt { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper-soft); padding-top: 2px; }
+.arc-facts dd { margin: 0; }
+@media (max-width: 520px) { .arc-facts { grid-template-columns: 1fr; gap: 2px; } .arc-facts dd { margin-bottom: 8px; } }
+.arc-ladder-box { margin: 4px 0 12px; padding-top: 10px; border-top: 1px solid var(--paper-line); }
+.arc-ladder-box .tbl-scroll { border-radius: 8px; }
+.table.arc-ladder { width: auto; min-width: min(100%, 300px); }
+.table.arc-ladder th, .table.arc-ladder td { padding: 6px 14px; }
+.table.arc-ladder thead th { white-space: normal; }
+.table.arc-ladder tbody tr:last-child > * { border-bottom: none; }
+.table.arc-ladder tr.avg > * { background: var(--paper-2); font-weight: 850; }
+.arc-ladder-box .tbl-scroll { display: inline-block; max-width: 100%; }
+.arc-ladder-box .note { margin: 6px 0 0; }
+.arc-see { margin: 8px 0 0; }

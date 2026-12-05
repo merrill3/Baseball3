@@ -225,7 +225,7 @@
     else {
       const ul = el('ul');
       const fresh = ctx.fresh;
-      for (const n of c.news) ul.append(h('li', { class: fresh ? 'fresh' : null }, el('span', 'when', B3.calendar.label(Math.min(n.day, ctx.season.days - 1), 'md')), ' ', n.text));
+      for (const n of c.news) ul.append(h('li', { class: fresh ? 'fresh' : null }, el('span', 'when', B3.calendar.label(Math.min(n.day, ctx.season.days - 1), 'md')), ' ', B3.lib.newsText(n)));
       news.append(ul);
     }
     const stand = el('div', 'stand');
@@ -239,7 +239,7 @@
         h('td', null, r.W + '-' + r.L), h('td', null, r.gb), h('td', { class: 'l10', title: r.last10 }, mini(r.recent, t.colors))));
     }
     tb.append(body);
-    const more = B3.dom.link('Full standings ›', '#/library', 'more');
+    const more = B3.dom.link('Full standings ›', '#/library/standings', 'more');
     stand.append(tb, more);
     lower.append(Lb, al, news, stand);
 

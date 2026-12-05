@@ -251,9 +251,9 @@
     const news = c.news.slice(0, wide ? 4 : 3);
     const newsHtml = '<section class="jy-panel jy-news"><h2 class="jy-h">Around the league</h2>' + (news.length ? '<ul>' + news.map((n) => {
       const t = n.team && teamOf(n.team);
-      return '<li' + (ctx.fresh ? ' class="fresh"' : '') + '>' + (t ? chip(t.colors) : '<i class="jy-chip jy-chip-none" aria-hidden="true"></i>') + '<span>' + esc(n.text) + '</span></li>';
+      return '<li' + (ctx.fresh ? ' class="fresh"' : '') + '>' + (t ? chip(t.colors) : '<i class="jy-chip jy-chip-none" aria-hidden="true"></i>') + '<span>' + (B3.lib.newsHref(n) ? '<a class="news-a" href="' + esc(B3.lib.newsHref(n)) + '">' + esc(n.text) + '</a>' : esc(n.text)) + '</span></li>';
     }).join('') + '</ul>' : '<p class="jy-quiet">Quiet around the league.</p>') + '</section>';
-    const standHtml = '<section class="jy-panel jy-stand"><h2 class="jy-h">' + esc(c.place.division) + '<a class="jy-more" href="#/library">Full standings ›</a></h2>' +
+    const standHtml = '<section class="jy-panel jy-stand"><h2 class="jy-h">' + esc(c.place.division) + '<a class="jy-more" href="#/library/standings">Full standings ›</a></h2>' +
       '<table><thead><tr><th scope="col">Team</th><th scope="col">W-L</th><th scope="col">GB</th><th scope="col" class="l10">Last 10</th></tr></thead><tbody>' +
       c.division.map((r) => '<tr' + (r.me ? ' class="me"' : '') + '><th scope="row">' + chip(teamOf(r.id).colors) + esc(r.name) + '</th><td>' + r.W + '-' + r.L + '</td><td>' + r.gb +
         '</td><td class="l10" title="' + r.last10 + '">' + last10(r.recent) + '</td></tr>').join('') + '</tbody></table></section>';

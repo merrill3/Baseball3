@@ -1,6 +1,6 @@
 // The pages of step 3.1 (M3, Sessions 45-46): the welcome page (a first visit with no save), New franchise (owner's choice,
 // Session 41: it asks only for the team), Home (drawn by the current Home style, B3.look.style(), with B3.homeSim's sims) and
-// the other tabs' placeholder pages until steps 3.2 and 3.3 (Manage Team shows your alerts meanwhile, Session 41's default,
+// the other tabs' placeholder pages until step 3.3 (the Library is library.js', step 3.2) (Manage Team shows your alerts meanwhile, Session 41's default,
 // so Home's count links somewhere). A paper page is a header band in the team's color (the title, then the Home style's
 // band: B3.look.style().band) and the page's body on paper. Every wording and layout here is Claude's default.
 (function (root) {
@@ -10,39 +10,9 @@
   const say = (t, bad, pg) => B3.shell.say(t, bad, pg);
   const failSay = (e) => say(e && e.message ? e.message : String(e), true);
 
-  // A paper page: the header band (crumb, title, a line under it, then the style's band) and the body it returns.
-  let redrawBand = null;
-  function paperPage(view, text, sub, crumb) {
-    const head = el('header', 'page-head');
-    if (crumb) head.append(el('div', 'crumb', crumb));
-    head.append(el('h1', 'page-title', text));
-    if (sub) head.append(el('p', 'page-sub', sub));
-    const band = el('div', 'band');
-    const body = el('div', 'page-body');
-    view.append(head, band, body);
-    const F = B3.franchise.get();
-    redrawBand = null;
-    // The band follows the current style (it can change in Settings while the page is open).
-    if (F && B3.look.style()) {
-      redrawBand = () => {
-        const style = B3.look.style();
-        if (!band.isConnected) return;
-        band.hidden = !style.band;
-        if (style.band) style.band(band, B3.home.content(F.league, F.season));
-      };
-      redrawBand();
-    } else band.hidden = true;
-    return body;
-  }
-  let rt = null;
-  root.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (redrawBand) redrawBand(); }, 120); });
-  B3.look.on(() => { if (redrawBand) redrawBand(); });
-
-  function card(cls, heading) {
-    const c = el('section', 'card' + (cls ? ' ' + cls : ''));
-    if (heading) c.append(el('h2', 'card-title', heading));
-    return c;
-  }
+  // The paper page and its cards are B3.paper's (shared with the Library from step 3.2).
+  const paperPage = (view, text, sub, crumb) => B3.paper.page(view, text, sub, crumb);
+  const card = B3.paper.card;
 
   // ---- Welcome ----
   B3.router.page('welcome', {
@@ -224,8 +194,8 @@
       else {
         const ul = el('ul', 'list alert-list');
         for (const a of list) {
-          if (a.kind === 'injury') ul.append(h('li', { class: 'alert-injury' }, el('strong', null, a.name), ': ' + a.text + (/out for the season/.test(a.text) ? '' : ' · ' + a.backLabel)));
-          else ul.append(h('li', { class: 'alert-move' }, el('span', 'when', B3.calendar.label(a.day, 'md')), ' ', a.text));
+          if (a.kind === 'injury') ul.append(h('li', { class: 'alert-injury' }, h('strong', null, link(a.name, '#/library/players/' + a.id)), ': ' + a.text + (/out for the season/.test(a.text) ? '' : ' · ' + a.backLabel)));
+          else ul.append(h('li', { class: 'alert-move' }, el('span', 'when', B3.calendar.label(a.day, 'md')), ' ', link(a.text, '#/library/players/' + a.id, 'news-a')));
         }
         c.append(ul);
       }
@@ -236,8 +206,7 @@
   // ---- The placeholder tabs ----
   const later = [
     ['improve', 'Improve Team', 'Trades, free agency and the draft live here (M7), with the offseason calendar (M6). A placeholder page comes in step 3.3.'],
-    ['finances', 'Finances', 'Budget, payroll and contracts live here, kept light. They come in M7; a placeholder page comes in step 3.3.'],
-    ['library', 'Library', 'Players, teams, standings, leaders and the reference pages live here. The Library comes in step 3.2.']
+    ['finances', 'Finances', 'Budget, payroll and contracts live here, kept light. They come in M7; a placeholder page comes in step 3.3.']
   ];
   for (const [name, label, text] of later) {
     B3.router.page(name, {

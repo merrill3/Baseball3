@@ -446,12 +446,12 @@
     if (!c.news.length) H.news.append(el('p', 'sk-quiet', 'Quiet around the league.'));
     else {
       const ul = el('ul', 'sk-news');
-      for (const n of c.news) ul.append(h('li', { class: ctx.fresh ? 'fresh' : null }, el('span', 'when', B3.calendar.label(Math.min(n.day, ctx.season.days - 1), 'md')), ' ', n.text));
+      for (const n of c.news) ul.append(h('li', { class: ctx.fresh ? 'fresh' : null }, el('span', 'when', B3.calendar.label(Math.min(n.day, ctx.season.days - 1), 'md')), ' ', B3.lib.newsText(n)));
       H.news.append(ul);
     }
     // The division.
     const sl = el('div', 'sk-lab');
-    const more = B3.dom.link('Standings ›', '#/library', 'more');
+    const more = B3.dom.link('Standings ›', '#/library/standings', 'more');
     sl.append(el('h2', null, c.place.division), more);
     const tb = el('table', 'sk-table');
     tb.append(h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Team'), h('th', { scope: 'col' }, 'W'), h('th', { scope: 'col' }, 'L'), h('th', { scope: 'col' }, 'GB'))));

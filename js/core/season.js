@@ -16,6 +16,7 @@
 //                                   wild card (WCGB)
 //   B3.season.rank(L, S, ids)       the tiebreak order of tied teams (below)
 //   B3.season.RV                    the count run values the swing-decision diagnostic uses
+//   B3.season.zoneCell(x, z)        a pitch's cell in a pitcher's 5 x 5 location grid (S.loc, from Session 57)
 //
 // Every rule here is Claude's default unless marked (the owner's choices are in DESIGN.md section 5):
 // - A game's random numbers come from the season's seed and the game's id; the home team's park. From step 2.3 (Session 39)
@@ -79,6 +80,7 @@
       extra: [],     // tiebreaker games: { id, day, away, home, kind: 'tiebreak', league, for: 'division' | 'wild' }
       tb: null,      // the tiebreak state (below) once the regular season is over
       teams: teams, bat: {}, pit: {}, fld: {}, diag: { bat: {}, pit: {} },
+      loc: {},       // where each pitcher's pitches went (step 3.2, Session 57): { id: { pitch type: 25 counts } } (zoneCell)
       boxes: [],     // [{ day, games: [{ id, box }] }], the last keepDays days
       userBoxes: [], // your team's games: [{ id, day, box }]
       post: null,    // after the tiebreakers: { leagues: { id: { division: [ids by division], wild: [ids] } } }
@@ -226,12 +228,24 @@
       default: return 0;
     }
   }
+  // A pitch's cell in the 5 x 5 location grid (the owner's choice, Session 57: a pitcher's pitches on a strike zone): the zone's
+  // 3 x 3 in the middle and a ring of misses around it, seen from the catcher (column 0 the third-base side, row 0 the lowest);
+  // index row x 5 + column.
+  function zoneCell(x, z) {
+    const Z = B3.data.ZONE, mid = (Z.top + Z.bottom) / 2, hh = (Z.top - Z.bottom) / 2;
+    const c = Math.max(0, Math.min(4, Math.floor((x / Z.halfWidth + 1) * 1.5) + 1));
+    const r = Math.max(0, Math.min(4, Math.floor(((z - mid) / hh + 1) * 1.5) + 1));
+    return r * 5 + c;
+  }
   function addDiag(S, g) {
     const SW = B3.tune.SWING, log = g.log;
+    const loc = S.loc = S.loc || {}; // a save from before Session 57 starts its grids now
     for (let i = 0; i < log.length; i++) {
       const e = log[i];
       if (e.e !== 'pitch') continue;
       const hb = diagLine(S.diag.bat, e.b), hp = diagLine(S.diag.pit, e.p);
+      const pl = loc[e.p] = loc[e.p] || {};
+      (pl[e.t] = pl[e.t] || [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])[zoneCell(e.x, e.z)]++;
       const inZ = B3.data.inZone(e.x, e.z), az = attack(e.x, e.z);
       const swung = e.r === 'S' || e.r === 'F' || e.r === 'X';
       let next = null;
@@ -376,7 +390,9 @@
       const wild = rest.map((id, i) => {
         const r = row(S, id, third);
         r.div = L.byId(id).division;
-        if (i < 3) r.GB = r.GB ? -r.GB : 0; // ahead of the line by that many: shown as + (MLB's WCGB)
+        // Ahead of the line: GB is already negative (shown as +, MLB's WCGB). Session 57: it was flipped here, so the teams
+        // above the line read as behind it.
+        if (i < 3 && !r.GB) r.GB = 0;
         return r;
       });
       return { id: lg.id, name: lg.name, divisions: divs, wild: wild };
@@ -491,6 +507,6 @@
     }
   }
 
-  B3.season = { create: create, gamesOn: gamesOn, playDay: playDay, sim: sim, standings: standings, rank: rank, RV: RV,
+  B3.season = { zoneCell: zoneCell, create: create, gamesOn: gamesOn, playDay: playDay, sim: sim, standings: standings, rank: rank, RV: RV,
     KEYS: { bat: BAT, pit: PIT, fld: FLD, diag: DIAG } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

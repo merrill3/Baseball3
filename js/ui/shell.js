@@ -12,6 +12,8 @@
 //   B3.shell.note(text, wide)  the top bar's right side for the current page (Home shows your place there, since its poster is
 //                              the record); wide is the longer form shown on desktops; cleared when the page changes, when
 //                              it shows your record
+//   B3.shell.keepScroll()      the next page drawn opens at the current scroll (a page redrawn in place); otherwise Back and
+//                              Forward open a page where it was left, and a new page at the top
 //   B3.shell.TABS              [[name, label, short label], ...]
 //
 // Claude's defaults: Quick Game is listed and marked "Coming in M4"; Home style lists the styles (task 9); a choice that
@@ -77,8 +79,25 @@
     // Move the focus to the page (for keyboards and screen readers), without scrolling the bar away.
     const h = view.querySelector('h1');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-    root.scrollTo(0, 0);
+    // Where the page opens (Session 57, Claude's default): a page you come back to (Back, Forward) where you left it; a page
+    // redrawn in place (a sort or a filter: keepScroll) where it was; any other at the top.
+    const st = root.history.state;
+    const y = keep !== null ? keep : st && typeof st.y === 'number' && !st.b3popup ? st.y : 0;
+    keep = null;
+    root.scrollTo(0, y);
   }
+  // Each history entry remembers how far down its page was scrolled (in history.state, written a moment after scrolling stops;
+  // a popup's entry is left alone).
+  let keep = null, scrollT = null;
+  function keepScroll() { keep = root.scrollY; }
+  root.addEventListener('scroll', () => {
+    clearTimeout(scrollT);
+    scrollT = setTimeout(() => {
+      const st = root.history.state;
+      if (st && st.b3popup) return;
+      try { root.history.replaceState(Object.assign({}, st, { y: root.scrollY }), ''); } catch (e) { /* rate-limited: skip */ }
+    }, 200);
+  }, { passive: true });
 
   // ---- The saves ----
   function doExport() {
@@ -244,5 +263,5 @@
     return view;
   }
 
-  B3.shell = { mount: mount, say: say, note: note, menu: menu, importPick: () => fileEl.click(), onPage: onPage, TABS: TABS };
+  B3.shell = { mount: mount, say: say, note: note, menu: menu, importPick: () => fileEl.click(), onPage: onPage, keepScroll: keepScroll, TABS: TABS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

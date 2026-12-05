@@ -1,0 +1,262 @@
+// The Library's Reference (M3 step 3.2 task 5, Session 57; the page map in docs/look/library/notes.md): every rating, stat and
+// rule the game shows, each with an address ('stats/woba'), in short plain text drawn from DESIGN.md (M8 finishes the text).
+// It opens without a franchise, so nothing here needs a league; league(addr, C) adds this season's league value when one is
+// loaded. Logic file: no DOM.
+//
+//   B3.reference.get(addr)        an entry or null. An entry: { addr, shelf ('ratings' | 'stats' | 'rules'), id, name,
+//                                 short (one line), text (a short paragraph), how (stats: how it's figured), good (what's good),
+//                                 ladder (ratings: { stat, unit, at: [values at 20, 40, 60, 80, 99] } when DESIGN.md section 10
+//                                 gives the rating's own stat there), pairs ([addrs] of ratings it pairs with), see ([addrs]) }
+//   B3.reference.shelf(name)      a shelf's entries, A to Z
+//   B3.reference.all()            every entry, A to Z by name
+//   B3.reference.SHELVES          [{ k, name, line }] in the Library's order
+//   B3.reference.league(addr, C)  this season's league value as text ('.247', '4.12') from B3.stats.constants' C, or null
+//   B3.reference.LADDER           the rating levels a ladder lists: [20, 40, 60, 80, 99]
+//
+// Every wording and choice here is Claude's default (Session 57) unless it quotes an owner's choice from DESIGN.md.
+(function (root) {
+  'use strict';
+  const B3 = root.B3 = root.B3 || {};
+
+  const SHELVES = [
+    { k: 'ratings', name: 'Ratings', line: 'Every rating on the 20–99 scale: what it does and what 60 means.' },
+    { k: 'stats', name: 'Stats', line: 'Every stat in the tables: what it measures, how it\'s figured, what\'s good.' },
+    { k: 'rules', name: 'Rules', line: 'The season, tiebreakers, the postseason, rosters, injuries and positions.' }
+  ];
+  const LADDER = [20, 40, 60, 80, 99];
+  const by = {};
+  const list = [];
+  function add(shelf, id, name, o) {
+    const e = Object.assign({ addr: shelf + '/' + id, shelf: shelf, id: id, name: name, short: '', text: '', how: null, good: null,
+      ladder: null, pairs: [], see: [] }, o);
+    if (by[e.addr]) throw new Error('two Reference entries at ' + e.addr);
+    by[e.addr] = e;
+    list.push(e);
+  }
+  // A stat: [id, name, short, text, how, good, see]
+  function stat(id, name, short, text, how, good, see) { add('stats', id, name, { short: short, text: text, how: how || null, good: good || null, see: see || [] }); }
+  // A rating: [id, name, short, text, ladder, pairs, see]
+  function rating(id, name, short, text, ladder, pairs, see) { add('ratings', id, name, { short: short, text: text, ladder: ladder || null, pairs: pairs || [], see: see || [] }); }
+  function rule(id, name, short, text, see) { add('rules', id, name, { short: short, text: text, see: see || [] }); }
+  const lad = (stat, unit, at) => ({ stat: stat, unit: unit, at: at });
+
+  // ---- Ratings (DESIGN.md section 10) ----
+  rating('scale', 'The 20–99 scale', 'How every rating reads: 60 is an average big-leaguer.',
+    'Every rating runs from 20 to 99, and 60 is an average big-leaguer. Each rating\'s own stat follows real players: 50 and 70 are the bottom and top quarter, 40 and 80 the bottom and top 5%, 20 the worst big-leaguer and 99 the best real player in that skill. A point of each rating is worth about the same, except where realism says otherwise (Arm and Baserunning count about half).',
+    null, [], ['stats/overall', 'ratings/tendencies']);
+  rating('contact', 'Contact', 'Bat-to-ball accuracy: whether a swing misses, fouls or puts the ball in play.',
+    'A swing can miss in two ways: when and where. Contact is the where: how close the bat comes to the ball\'s height and line. Good Contact means fewer whiffs and strikeouts, and better bat control on the edges and on a fastball\'s late life.',
+    null, ['ratings/timing', 'ratings/rawpower'], ['stats/whiff', 'stats/k-pct']);
+  rating('timing', 'Timing', 'The when of a swing: squaring the ball up on the barrel, and handling velocity.',
+    'Timing is the when of a swing: where on the barrel he meets the ball, so how hard it comes off and where a squared-up ball goes, pulled or the other way. Being late on a hard fastball is a timing miss too, so good Timing handles velocity.',
+    null, ['ratings/contact', 'ratings/rawpower'], ['stats/squared-up', 'stats/exit-velocity']);
+  rating('launch', 'Launch', 'A tight launch-angle band: fewer popups and topped grounders.',
+    'Launch keeps his batted balls in a tight band of launch angles, with good spray control: fewer popups and fewer balls beaten into the ground. Where that band sits is his swing path (a tendency), not Launch.',
+    null, ['ratings/tendencies'], ['stats/launch-angle-spread']);
+  rating('rawpower', 'Raw Power', 'Bat speed: how hard he can hit the ball at best.',
+    'Raw Power is bat speed and the top exit speed it allows, nothing else. It is a ceiling: Contact and Timing decide how much of it he gets on each swing. Power hitters tend to whiff a little more, and a faster bat costs a little accuracy.',
+    lad('Average bat speed', 'mph', [62.4, 67.3, 71.7, 76.1, 81.2]), ['ratings/contact', 'ratings/timing', 'ratings/tendencies'], ['stats/iso', 'stats/hr', 'stats/barrel']);
+  rating('recognition', 'Recognition', 'Reading the pitch early: fooled less by breaking and off-speed pitches.',
+    'Recognition is reading the pitch out of the hand: he is fooled less by break and changes of speed, chases fewer pitches that look like strikes, and tracks an off-speed pitch\'s late break. It is the mirror of a pitcher\'s Deception.',
+    lad('Off-speed chase minus fastball chase', 'points', [21.4, 12.0, 3.3, -3.0, -9.0]), ['ratings/discipline', 'ratings/deception'], ['stats/strike-looking-chase', 'stats/chase']);
+  rating('discipline', 'Discipline', 'Swing-or-take judgment in and near the zone, by the count.',
+    'Discipline is judgment: swinging at the right pitches for the count and taking the rest. It shows in walks and in the run value of his swing decisions. With good Discipline, an Aggressive approach pays off; with poor Discipline, Patient is safer.',
+    null, ['ratings/recognition', 'ratings/tendencies'], ['stats/bb-pct', 'stats/swing-decision-run-value']);
+  rating('speed', 'Speed', 'Raw sprint speed: infield hits, extra bases, steals and range.',
+    'Speed is his raw sprint speed. Each foot per second does what it does in real baseball: more infield hits, more extra bases and steals, and more range in the field. It is worth most in center field and least at DH, where it only runs.',
+    lad('Sprint speed', 'ft/s', [22.1, 25.0, 27.5, 29.4, 30.5]), ['ratings/baserunning', 'ratings/range'], ['stats/sb', 'stats/baserunning-runs']);
+  rating('baserunning', 'Baserunning', 'Reads, jumps and judgment on the bases.',
+    'Baserunning is the runner\'s reads and jumps: extra bases taken, steal success and fewer outs on the bases. How bold a runner is about taking a base is the same for everyone; Baserunning is how well he does it. A point is worth about half a point of a hitting rating.',
+    null, ['ratings/speed'], ['stats/baserunning-runs', 'stats/sb', 'stats/cs']);
+  rating('range', 'Range', 'A fielder\'s first step and route: the balls he gets to.',
+    'Range is a fielder\'s first step and route, so how many balls he turns into outs. It is worth most at shortstop and in center field. Speed helps it too.',
+    lad('Outs above average a season at shortstop', 'outs', [-14, -8, 0, 9, 22]), ['ratings/speed', 'ratings/hands'], ['stats/fielding-runs', 'rules/positions']);
+  rating('hands', 'Hands', 'Clean catches, transfers and a quick release: errors and double plays.',
+    'Hands is catching the ball cleanly and getting rid of it: fewer errors, more double plays turned, and a catcher\'s quick release on a steal. Its key spot is shortstop; second, third and catcher count a little less.',
+    null, ['ratings/range', 'ratings/arm'], ['stats/e', 'stats/fpct']);
+  rating('arm', 'Arm', 'Throwing strength, from the mph of his position\'s average arm.',
+    'Arm is how hard he throws, measured against his position\'s average arm. It matters most in right field and at catcher, where with Hands\' quick release it throws out base stealers. A point is worth about half a point of a hitting rating.',
+    lad('Throw speed against his position\'s average', 'mph', [-9.9, -5.6, 0, 6.3, 10.4]), ['ratings/hands'], ['stats/fielding-runs']);
+  rating('framing', 'Framing', 'A catcher\'s knack for getting borderline pitches called strikes.',
+    'Framing is the catcher\'s skill at presenting borderline pitches so they are called strikes. Only catchers have it, and it counts in their WAR as framing runs.',
+    null, [], ['stats/framing-runs']);
+  rating('velocity', 'Velocity', 'Fastball speed: late swings, weak contact and strikeouts.',
+    'Velocity is fastball speed in real miles per hour. It attacks the hitter\'s timing: more late swings, weaker and opposite-field contact, and strikeouts as real velocity gives them. Good stuff rewards an Attacker\'s approach.',
+    lad('Fastball speed', 'mph', [81.4, 89.8, 93.5, 97.0, 100.5]), ['ratings/command', 'ratings/arsenal'], ['stats/k-pct-pitching', 'stats/whiff']);
+  rating('command', 'Command', 'How close his pitches land to the target: walks, corners, first-pitch strikes.',
+    'Command is the scatter around his target: fewer walks, more corners hit and more first-pitch strikes. At the low end it brings real wildness, an occasional bad miss. Good Command rewards a Nibbler\'s approach; poor Command is safer attacking the zone.',
+    lad('First-pitch strike %', '%', [52.9, 57.3, 60.3, 66.5, 73.6]), ['ratings/velocity', 'ratings/tendencies'], ['stats/bb-pct-pitching', 'stats/bb-9']);
+  rating('deception', 'Deception', 'Hiding the pitch: more chases, and squared up less.',
+    'Deception hides a pitch\'s type and speed, the mirror of a hitter\'s Recognition: more chases and more whiffs on off-speed pitches. It is also the pitcher\'s side of contact: a deceptive pitcher is squared up less, the mirror of Timing.',
+    null, ['ratings/recognition', 'ratings/arsenal'], ['stats/chase', 'stats/squared-up']);
+  rating('stamina', 'Stamina', 'Pitches per outing: how deep a starter goes.',
+    'Stamina is how many pitches he can throw before he tires. It counts for starters and barely for relievers, so it sits outside the equal-value rule.',
+    lad('Pitches per start (real starters)', 'pitches', [17, 76, 87, 95, 100]), [], ['stats/ip', 'stats/qs']);
+  rating('arsenal', 'Arsenal', 'His pitches: each one\'s type, grade and shape.',
+    'Each pitch has a grade (movement and quality, on the 20–99 scale) and a shape (a ground-ball or fly-ball tilt, a style that is neither better nor worse). The pitch type stays the main driver and grades carry moderate weight. His best-graded pitch is his put-away pitch, with a steep curve past 85. For the overall, the arsenal counts as one usage-weighted composite.',
+    lad('Slider whiff % (MLB\'s)', '%', [13.7, 20.0, 33.9, 47.5, 60.2]), ['ratings/velocity', 'ratings/deception'], ['stats/pitch-types', 'stats/whiff']);
+  rating('tendencies', 'Tendencies', 'Aggressiveness, swing path and aim: styles, not ratings.',
+    'Three styles are not on the 20–99 scale and not in the overall; each is about even on its own. Aggressiveness (Patient, Balanced, Aggressive) pays off with good Discipline. Swing path (Ground-ball, Level, Lift) sets launch angle and pull: Lift pays off with Raw Power, Ground-ball with Speed. A pitcher\'s Aim (Nibbler, Balanced, Attacker): good Command rewards Nibbler, good stuff rewards Attacker.',
+    null, ['ratings/discipline', 'ratings/rawpower', 'ratings/command'], []);
+
+  // ---- Stats ----
+  // Counting stats (batting).
+  stat('g', 'Games (G)', 'Games he played in.', 'The games he appeared in, as a batter or a fielder (pitchers: games pitched).', null, null);
+  stat('pa', 'Plate appearances (PA)', 'Times he came to bat, every way.', 'Every trip to the plate: at-bats plus walks, hit-by-pitches and sacrifice flies. Qualifying for a rate leader takes 3.1 plate appearances a team game.', null, null, ['stats/ab']);
+  stat('ab', 'At-bats (AB)', 'Plate appearances that count for batting average.', 'Plate appearances less walks, hit-by-pitches and sacrifice flies.', null, null, ['stats/pa', 'stats/avg']);
+  stat('r', 'Runs (R)', 'Times he scored.', 'Runs he scored himself.', null, null);
+  stat('h', 'Hits (H)', 'Singles, doubles, triples and home runs.', 'Times he reached on a hit.', null, null);
+  stat('2b', 'Doubles (2B)', 'Hits for two bases.', 'Hits on which he reached second.', null, null);
+  stat('3b', 'Triples (3B)', 'Hits for three bases.', 'Hits on which he reached third: rare, and mostly for fast runners in big parks.', null, null);
+  stat('hr', 'Home runs (HR)', 'Hits out of the park.', 'Balls hit over the fence (or, rarely, around the bases in the park).', null, null, ['stats/iso', 'stats/barrel']);
+  stat('rbi', 'Runs batted in (RBI)', 'Runners who scored on his plate appearance.', 'Runs that scored because of his plate appearance (a hit, a sacrifice fly, a walk with the bases full), not on an error or a double play.', null, null);
+  stat('bb', 'Walks (BB)', 'Times he took four balls.', 'Bases on balls: four pitches out of the zone that he didn\'t swing at.', null, null, ['stats/bb-pct']);
+  stat('k', 'Strikeouts (K)', 'Times he struck out.', 'Plate appearances that ended in a third strike.', null, 'Fewer is better.', ['stats/k-pct']);
+  stat('sb', 'Stolen bases (SB)', 'Bases he stole.', 'Bases taken on a steal attempt.', null, null, ['stats/cs', 'ratings/speed']);
+  stat('cs', 'Caught stealing (CS)', 'Steal attempts that ended in an out.', 'Times he was thrown out trying to steal.', null, 'Fewer is better.', ['stats/sb']);
+  // Rates (batting).
+  stat('avg', 'Batting average (AVG)', 'Hits per at-bat.', 'The oldest rate in baseball: how often an at-bat ends in a hit.', 'H ÷ AB.', 'About .300 is very good; under .220 is weak.', ['stats/obp', 'stats/babip']);
+  stat('obp', 'On-base percentage (OBP)', 'How often he reaches base.', 'How often a plate appearance ends with him on base: hits, walks and hit-by-pitches.', '(H + BB + HBP) ÷ (AB + BB + HBP + SF).', 'About .370 is very good; under .290 is weak.', ['stats/slg', 'stats/ops', 'stats/woba']);
+  stat('slg', 'Slugging percentage (SLG)', 'Total bases per at-bat.', 'How many bases his hits are worth per at-bat: a single 1, a double 2, a triple 3, a home run 4.', 'Total bases ÷ AB.', 'About .500 is very good; under .350 is weak.', ['stats/iso', 'stats/ops']);
+  stat('ops', 'On-base plus slugging (OPS)', 'OBP and SLG added: a quick all-round number.', 'A quick measure of a hitter: getting on base plus hitting for power.', 'OBP + SLG.', 'About .850 is very good; under .650 is weak.', ['stats/ops-plus', 'stats/woba']);
+  stat('ops-plus', 'OPS+', 'OPS against the league, with the park: 100 is average.', 'OPS scaled to the league and his home park, so seasons and parks compare: 100 is average, 120 is 20% better.', '100 × (OBP ÷ league OBP + SLG ÷ league SLG − 1), with the park factor.', '100 is average; 130 and up is excellent.', ['stats/ops', 'stats/wrc-plus']);
+  stat('woba', 'Weighted on-base average (wOBA)', 'Every way of reaching base, each weighted by the runs it\'s worth.', 'Like OBP, but a walk, a single, a double and a home run each count for the runs they are worth on average this season. It is scaled to read like OBP.', 'Each event × its run weight, summed, ÷ (AB + BB + HBP + SF), scaled to the league\'s OBP.', 'About .370 is very good; under .290 is weak.', ['stats/wrc-plus', 'stats/war']);
+  stat('wrc-plus', 'wRC+', 'Runs created against the league, with the park: 100 is average.', 'The runs his hitting creates (from wOBA) per plate appearance, against the league\'s average and adjusted for his park: 100 is average, 150 is 50% better.', 'From wOBA: (wOBA − league wOBA) ÷ scale + league runs per PA, against the league\'s, with the park.', '100 is average; 140 and up is a star.', ['stats/woba', 'stats/ops-plus']);
+  stat('iso', 'Isolated power (ISO)', 'Extra bases per at-bat: raw power.', 'Slugging with the singles taken out: how many extra bases his hits bring.', 'SLG − AVG.', 'About .220 is a power hitter; under .110 is little power.', ['stats/slg', 'ratings/rawpower']);
+  stat('babip', 'Batting average on balls in play (BABIP)', 'How often a ball he puts in play falls for a hit.', 'Batting average on balls in play, leaving out home runs and strikeouts. It swings with luck over a short time, but fast runners and hard hitters keep it higher.', '(H − HR) ÷ (AB − K − HR + SF).', 'About .300 is usual.', ['stats/avg']);
+  stat('k-pct', 'Strikeout rate (K%)', 'Strikeouts per plate appearance.', 'The share of his plate appearances that end in a strikeout.', 'K ÷ PA.', 'Lower is better for a hitter: under 15% is excellent, over 28% is high.', ['stats/k', 'ratings/contact']);
+  stat('bb-pct', 'Walk rate (BB%)', 'Walks per plate appearance.', 'The share of his plate appearances that end in a walk.', 'BB ÷ PA.', 'About 12% is very good; under 6% is low.', ['stats/bb', 'ratings/discipline']);
+  stat('baserunning-runs', 'Baserunning runs (BsR)', 'Runs gained or lost on the bases, against an average runner.', 'Runs his baserunning adds or costs against an average runner. For now it counts steals and caught stealing (extra bases taken and double plays are not in it yet).', 'Steals and caught stealing weighted by their run values, against the league\'s rate.', '0 is average; +3 a season is very good.', ['stats/war', 'ratings/baserunning']);
+  stat('war', 'Wins above replacement (WAR)', 'All his value in one number: wins over a fill-in from the reserves.', 'How many wins he adds over a replacement player, the kind any team can find. Hitters: batting runs from wOBA, baserunning, fielding runs measured from the plays, a position adjustment and replacement level. Pitchers: from FIP, on the runs-allowed scale. The league\'s total is about 1,000 a season.', 'FanGraphs\' method: runs above average plus position and replacement runs, ÷ the runs a win costs this season.', '2 a season is a regular, 5 an all-star, 8 and up an MVP season.', ['stats/woba', 'stats/fip', 'stats/fielding-runs']);
+  // The diagnostics (DESIGN.md section 10).
+  stat('pitches', 'Pitches', 'Pitches he saw (or, for a pitcher, threw).', 'The pitches in the diagnostics\' sample: the more there are, the more the percentages mean.', null, null);
+  stat('squared-up', 'Squared-up %', 'Contact that got most of the swing\'s possible exit speed.', 'The share of his contact (fouls included) that came off the bat at 80% or more of the most that swing could give: the barrel found. It is Timing\'s own stat. For pitchers, against.', 'Squared-up contact ÷ all contact with a measured exit speed.', 'Higher is better for a hitter, lower for a pitcher.', ['ratings/timing', 'stats/exit-velocity']);
+  stat('strike-looking-chase', 'Strike-looking chase %', 'Swings at pitches just off the edge that look like strikes.', 'How often he swings at pitches just outside the zone (within a third of the zone\'s size of its edge, Savant\'s shadow band). Reading the pitch early keeps it down: Recognition\'s stat.', 'Swings at shadow-band balls ÷ shadow-band balls.', 'Lower is better for a hitter, higher for a pitcher.', ['ratings/recognition', 'stats/chase']);
+  stat('chase', 'Chase %', 'Swings at pitches out of the zone.', 'How often he swings at a pitch outside the strike zone. For pitchers, how often hitters chase his pitches: Deception\'s stat.', 'Swings at pitches out of the zone ÷ pitches out of the zone.', 'Lower is better for a hitter, higher for a pitcher.', ['ratings/discipline', 'ratings/deception']);
+  stat('whiff', 'Whiff %', 'Swings that miss.', 'The share of his swings that miss the ball entirely.', 'Misses ÷ swings.', 'Lower is better for a hitter, higher for a pitcher.', ['ratings/contact', 'ratings/arsenal']);
+  stat('exit-velocity', 'Exit velocity (EV)', 'How fast the ball leaves the bat, on average.', 'The average speed of his balls in play off the bat, in miles per hour.', 'Sum of exit speeds ÷ balls in play.', 'About 92 mph is very hard; under 86 is soft. Lower is better for a pitcher.', ['stats/hard-hit', 'ratings/rawpower']);
+  stat('hard-hit', 'Hard-hit %', 'Balls in play at 95 mph or more.', 'The share of his balls in play hit 95 mph or harder.', 'Balls in play at 95+ mph ÷ balls in play.', 'Higher is better for a hitter, lower for a pitcher.', ['stats/exit-velocity', 'stats/barrel']);
+  stat('barrel', 'Barrel %', 'Balls hit hard at the best angles: the likeliest extra-base hits.', 'A barrel is a ball hit hard enough at a good enough launch angle that it usually goes for extra bases (Savant\'s definition, from 98 mph up with a range of angles that widens as it gets faster).', 'Barrels ÷ balls in play.', 'Above 10% is a slugger. Lower is better for a pitcher.', ['stats/hard-hit', 'stats/hr']);
+  stat('launch-angle-spread', 'Launch-angle spread (LA SD)', 'How scattered his batted balls\' launch angles are.', 'The standard deviation of his batted balls\' launch angles, in degrees. A tight band means fewer popups and topped grounders: Launch\'s stat.', 'The standard deviation of launch angle over his balls in play.', 'Lower is better.', ['ratings/launch']);
+  stat('swing-decision-run-value', 'Swing-decision run value', 'Runs his swings and takes are worth, from the count.', 'Every swing and every take changes the count or ends the plate appearance; this adds up the runs those decisions were worth. Positive means good choices: Discipline\'s stat.', 'The run value of each pitch\'s result, by the count, for his swings plus his takes.', 'Higher is better for a hitter, lower for a pitcher.', ['ratings/discipline']);
+  // Pitching.
+  stat('gs', 'Games started (GS)', 'Games he started.', 'Games in which he was the starting pitcher.', null, null);
+  stat('w', 'Wins (W)', 'Decisions won.', 'The pitcher of record when his team took the lead for good. A starter must go 5 innings to get the win (MLB\'s scoring rules).', null, null, ['stats/l']);
+  stat('l', 'Losses (L)', 'Decisions lost.', 'The pitcher who gave up the run that put the other team ahead for good.', null, 'Fewer is better.', ['stats/w']);
+  stat('sv', 'Saves (SV)', 'Games he finished to protect a close lead.', 'A reliever finishes a win he entered with a lead of 3 runs or fewer, or with the tying run on base, at bat or on deck (MLB\'s rule).', null, null, ['stats/hld']);
+  stat('hld', 'Holds (HLD)', 'Leads a reliever handed on before the end.', 'A reliever enters in a save situation, keeps the lead and leaves before the game ends. A blown save (BS) is a save chance where he gave up the lead.', null, null, ['stats/sv']);
+  stat('qs', 'Quality starts (QS)', 'Starts of 6 or more innings with 3 or fewer earned runs.', 'A start of at least 6 innings with no more than 3 earned runs.', null, null, ['ratings/stamina']);
+  stat('ip', 'Innings pitched (IP)', 'Outs he recorded, as innings.', 'Outs ÷ 3, written as innings and thirds: 6.2 means 6 innings and 2 outs. Qualifying for a rate leader takes 1 inning a team game.', null, null);
+  stat('h-allowed', 'Hits allowed (H)', 'Hits off him.', 'Hits the batters he faced got.', null, 'Fewer is better.');
+  stat('r-allowed', 'Runs allowed (R)', 'Runs that scored while he was responsible.', 'Every run charged to him, earned or not.', null, 'Fewer is better.', ['stats/er']);
+  stat('er', 'Earned runs (ER)', 'Runs charged to him that weren\'t caused by errors.', 'Runs charged to him less those that scored because of an error.', null, 'Fewer is better.', ['stats/era']);
+  stat('hr-allowed', 'Home runs allowed (HR)', 'Home runs off him.', 'Home runs hit off him.', null, 'Fewer is better.', ['stats/hr-9']);
+  stat('bb-allowed', 'Walks allowed (BB)', 'Walks he issued.', 'Batters he walked.', null, 'Fewer is better.', ['stats/bb-9']);
+  stat('k-pitching', 'Strikeouts (K)', 'Batters he struck out.', 'Batters he struck out.', null, null, ['stats/k-pct-pitching']);
+  stat('era', 'Earned run average (ERA)', 'Earned runs per nine innings.', 'How many earned runs he allows in a nine-inning game.', '9 × ER ÷ IP.', 'Under 3.00 is excellent; over 5.00 is poor.', ['stats/era-plus', 'stats/fip']);
+  stat('era-plus', 'ERA+', 'ERA against the league, with the park: 100 is average.', 'His ERA against the league\'s, adjusted for his park. Higher is better: 120 means 20% better than average.', '100 × league ERA ÷ his ERA, with the park factor.', '100 is average; 130 and up is excellent.', ['stats/era']);
+  stat('whip', 'Walks and hits per inning (WHIP)', 'Base runners he allows per inning.', 'How many runners reach on a walk or a hit per inning.', '(BB + H) ÷ IP.', 'Under 1.10 is excellent; over 1.45 is poor.', ['stats/era']);
+  stat('fip', 'Fielding-independent pitching (FIP)', 'What his ERA would be from strikeouts, walks and home runs alone.', 'The things a pitcher controls without his fielders: strikeouts, walks, hit batters and home runs, put on the ERA scale. Pitchers\' WAR is built on it.', '(13 × HR + 3 × (BB + HBP) − 2 × K) ÷ IP + a constant that makes the league\'s FIP equal its ERA.', 'Like ERA: under 3.00 is excellent.', ['stats/era', 'stats/war']);
+  stat('k-pct-pitching', 'Strikeout rate (K%)', 'Strikeouts per batter faced.', 'The share of the batters he faces that he strikes out.', 'K ÷ batters faced.', 'Above 28% is excellent; under 17% is low.', ['stats/k-bb-pct', 'ratings/velocity']);
+  stat('bb-pct-pitching', 'Walk rate (BB%)', 'Walks per batter faced.', 'The share of the batters he faces that he walks.', 'BB ÷ batters faced.', 'Lower is better: under 6% is excellent, over 10% is wild.', ['stats/k-bb-pct', 'ratings/command']);
+  stat('k-bb-pct', 'K−BB%', 'Strikeout rate less walk rate.', 'One of the best quick reads of a pitcher: strikeouts he gets less walks he gives, per batter faced.', 'K% − BB%.', 'Above 20% is excellent; under 8% is poor.', ['stats/k-pct-pitching', 'stats/bb-pct-pitching']);
+  stat('k-9', 'Strikeouts per nine (K/9)', 'Strikeouts per nine innings.', 'His strikeouts over a nine-inning game.', '9 × K ÷ IP.', 'Above 10 is a strikeout pitcher.', ['stats/k-pct-pitching']);
+  stat('bb-9', 'Walks per nine (BB/9)', 'Walks per nine innings.', 'His walks over a nine-inning game.', '9 × BB ÷ IP.', 'Lower is better: under 2.5 is excellent.', ['stats/bb-pct-pitching']);
+  stat('hr-9', 'Home runs per nine (HR/9)', 'Home runs allowed per nine innings.', 'The home runs he allows over a nine-inning game.', '9 × HR ÷ IP.', 'Lower is better: under 0.9 is good.', ['stats/fip']);
+  stat('babip-pitching', 'BABIP against', 'How often balls in play off him fall for hits.', 'Batting average on balls in play against him. It leans on his fielders and on luck, so a high one often comes down.', '(H − HR) ÷ (batters faced − K − HR − BB − HBP).', 'About .300 is usual; lower is better.', ['stats/babip']);
+  stat('pitch-types', 'Pitch types', 'How many kinds of pitches he throws.', 'The number of pitch types in his arsenal. Starters usually throw three or more; many relievers get by on two.', null, null, ['ratings/arsenal']);
+  // Fielding.
+  stat('g-fielding', 'Games in the field (G)', 'Games he played in the field.', 'Games he played at any position in the field (DH games don\'t count).', null, null);
+  stat('innings-fielded', 'Innings in the field (Inn)', 'Innings he played in the field.', 'Outs recorded while he was in the field, ÷ 3.', null, null);
+  stat('po', 'Putouts (PO)', 'Outs he recorded himself.', 'Outs he made with the ball: catching a fly, tagging a runner, stepping on a base. A catcher gets one for every strikeout.', null, null);
+  stat('a', 'Assists (A)', 'Throws that led to an out.', 'Throws or deflections that helped make an out someone else recorded.', null, null);
+  stat('e', 'Errors (E)', 'Misplays that let a batter or runner reach or advance.', 'A fielding mistake on a ball an ordinary fielder would have handled.', null, 'Fewer is better.', ['ratings/hands', 'stats/fpct']);
+  stat('fpct', 'Fielding percentage (FPCT)', 'Chances handled without an error.', 'The share of his chances (putouts, assists and errors) handled cleanly. It says nothing about balls he never reached.', '(PO + A) ÷ (PO + A + E).', 'Near .985 is usual; it varies by position.', ['stats/fielding-runs']);
+  stat('fielding-runs', 'Fielding runs (Fld runs)', 'Runs his fielding saved against an average fielder, from the plays.', 'Each ball hit near him has an expected chance of becoming an out at his position; fielding runs add up the outs he made above (or below) that, as runs. They count in his WAR.', 'Outs above each ball\'s expectation, by position, × the runs an out is worth.', '0 is average; +10 a season is excellent.', ['stats/war', 'ratings/range']);
+  stat('framing-runs', 'Framing runs', 'Runs a catcher saved by getting borderline strikes.', 'The extra called strikes on borderline pitches he caught, against an average catcher, as runs. They count in his WAR.', 'Extra called strikes × the runs a ball turned to a strike is worth.', '0 is average; more is better.', ['ratings/framing', 'stats/war']);
+  // The player's measures.
+  stat('overall', 'Overall (Ovr)', 'One number for a player\'s value, on the 20–99 scale.', 'Each rating counted by its measured worth, as wins above replacement over a season at his position, 6 points a win: about 50 is an average regular, 70 and up an all-star, 80 and up an MVP type. Relievers are on a scale of their own (the median reliever about 50, an elite closer 75–80).', null, null, ['stats/potential', 'ratings/scale']);
+  stat('potential', 'Potential (Pot)', 'The overall he could reach.', 'The scouts\' read of the best overall he could grow to. It comes from a hidden potential, so it can be off, more for young players.', null, null, ['stats/overall']);
+  stat('age', 'Age', 'His age this season.', 'Players are about 21 to 40. Young players can still grow; older ones fade (growth comes in M6).', null, null);
+  // The standings.
+  stat('pct', 'Winning percentage (PCT)', 'Wins per game played.', 'The share of its games a team has won. The standings are ordered by it.', 'W ÷ (W + L).', '.500 is even; .600 is a 97-win pace.', ['stats/gb', 'rules/tiebreakers']);
+  stat('gb', 'Games behind (GB)', 'How far a team trails the leader.', 'The leader\'s lead over a team, in games: a win by the trailing team and a loss by the leader each close it by half a game. In the wild-card view it is counted from the third wild card, and a team inside the line shows how far ahead it is (+).', '((leader\'s W − W) + (L − leader\'s L)) ÷ 2.', 'A dash: in the lead (or on the line).', ['stats/pct']);
+  stat('last-10', 'Last 10', 'The team\'s record in its last ten games.', 'Its last ten results, oldest first: a filled mark a win, an open one a loss.', null, null, ['stats/streak']);
+  stat('streak', 'Streak (Strk)', 'Games won or lost in a row.', 'W3 means three wins in a row; L2 two losses.', null, null, ['stats/last-10']);
+  stat('run-diff', 'Runs scored and allowed (RS, RA, Diff)', 'Runs for, runs against, and the difference.', 'RS is the runs a team has scored and RA the runs it has allowed; Diff is RS − RA. Over a season, run difference tracks a team\'s strength better than its record: about 10 runs is a win.', 'RS − RA.', 'Plus is good; +100 over a season is a contender.', ['stats/pct']);
+
+  // ---- Rules (DESIGN.md section 5) ----
+  rule('season', 'The season', '30 teams, 2 leagues of 3 divisions, 162 games each.',
+    'The league has 30 teams in two leagues, the United League and the Diamond League, each with three divisions of five. Every team plays 162 games: about 52 in its division (13 against each rival), 64 against the other 10 teams in its league and 46 interleague, including its natural rival. Every game keeps full stats; full box scores are kept for your team\'s games and the last 7 days.',
+    ['rules/tiebreakers', 'rules/postseason']);
+  rule('tiebreakers', 'Tiebreakers and Game 163', 'A tie for a division or the last wild-card spot is played off.',
+    'When the regular season ends with teams tied for a division title or the last wild-card spot, they play it off in a tiebreaker game, Game 163, which counts in the regular-season stats. Division ties come first, then the wild card. With three or more teams for one spot, they play a ladder: the top-ranked team hosts the second, and the winner hosts the third. The ranking goes by head-to-head record, then the record inside the division, then inside the league. A tie for spots every tied team gets is not played.',
+    ['rules/season', 'rules/postseason']);
+  rule('postseason', 'The postseason', '12 teams: 3 division winners and 3 wild cards a league.',
+    'Six teams a league go on: the three division winners and three wild cards. The top two seeds in each league get a bye. The Wild Card Series is best of 3, the Division Series best of 5, the League Championship Series best of 7 and the Diamond Series best of 7. The postseason comes in M5.',
+    ['rules/season', 'rules/tiebreakers']);
+  rule('rosters', 'Rosters', '26 active plus about 14 reserves: 40 in all.',
+    'Each team has 26 active players (13 position players, 5 starters and 8 relievers including a closer) plus a reserve squad of about 14, 40 in all. Injured players are filled from the reserves. A player sent down stays down at least 15 days for a pitcher (10 for a hitter) unless he replaces an injured player. A team short of healthy players can make an emergency signing.',
+    ['rules/injuries', 'rules/bullpen']);
+  rule('injuries', 'Injuries and rest', 'Day-to-day knocks, the 10-, 15- and 60-day injured lists.',
+    'Injuries come by a small chance in each game, a little higher for older players, catchers and pitchers with heavy workloads. Short knocks are day-to-day: the player stays on the roster and sits a few days. Longer ones go on the 10-day injured list (15 days for pitchers) or the 60-day list, and some end the season. Regulars also rest on planned days off, catchers most; there is no fatigue meter.',
+    ['rules/rosters']);
+  rule('bullpen', 'Bullpen rest and the shuttle', 'No reliever pitches three days in a row; worn-down relievers swap with the reserves.',
+    'No reliever pitches three days in a row, and a long outing needs rest: over 20 pitches 1 day off, over 35 two, over 50 three. Starters go every fifth day. When a reliever is worn down, his team can send him to the reserves and bring up a rested one: the bullpen shuttle. Those routine trips are hidden in Transactions unless you ask for them.',
+    ['rules/rosters']);
+  rule('positions', 'Positions', 'The infield ladder: SS, then 2B or 3B, then 1B.',
+    'Each player has a main position. In the infield, a player can move only down the ladder (shortstop, then second or third, then first), never back up, at a cost of a few fielding points a step; second and third swap at the same small cost. Outfielders swap among left, center and right at a very small cost. Moves between the infield and outfield are rare and cost more. Only catchers catch, and a catcher can move to first. Anyone can DH at no cost.',
+    ['ratings/range', 'ratings/arm']);
+
+  // ---- Lookups ----
+  const byName = (a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+  const sorted = list.slice().sort(byName);
+  function get(addr) { return by[String(addr || '').toLowerCase()] || null; }
+  function shelf(name) { return sorted.filter((e) => e.shelf === name); }
+  function all() { return sorted.slice(); }
+
+  // This season's league value: from the league's totals in C (B3.stats.constants).
+  const r3 = (x) => { const s = x.toFixed(3); return x < 1 ? s.replace(/^0/, '') : s; };
+  const r2 = (x) => x.toFixed(2), r1 = (x) => x.toFixed(1), pc = (x) => (100 * x).toFixed(1) + '%';
+  const LEAGUE = {
+    avg: (b) => [r3, b.H / b.AB],
+    obp: (b, p, C) => [r3, C.OBP],
+    slg: (b, p, C) => [r3, C.SLG],
+    ops: (b, p, C) => [r3, C.OBP + C.SLG],
+    woba: (b, p, C) => [r3, C.wOBA],
+    iso: (b, p, C) => [r3, C.SLG - b.H / b.AB],
+    babip: (b) => [r3, (b.H - b.HR) / (b.AB - b.K - b.HR + (b.SF || 0))],
+    'babip-pitching': (b) => [r3, (b.H - b.HR) / (b.AB - b.K - b.HR + (b.SF || 0))],
+    'k-pct': (b) => [pc, b.K / b.PA],
+    'bb-pct': (b) => [pc, b.BB / b.PA],
+    'k-pct-pitching': (b, p) => [pc, p.K / p.BF],
+    'bb-pct-pitching': (b, p) => [pc, p.BB / p.BF],
+    'k-bb-pct': (b, p) => [pc, (p.K - p.BB) / p.BF],
+    era: (b, p, C) => [r2, C.ERA],
+    fip: (b, p, C) => [r2, C.FIP],
+    whip: (b, p) => [r2, (p.BB + p.H) / (p.outs / 3)],
+    'k-9': (b, p) => [r1, 27 * p.K / p.outs],
+    'bb-9': (b, p) => [r1, 27 * p.BB / p.outs],
+    'hr-9': (b, p) => [r1, 27 * p.HR / p.outs],
+    'ops-plus': () => [String, 100], 'wrc-plus': () => [String, 100], 'era-plus': () => [String, 100],
+    // Per team game (each team game has one starter).
+    r: (b, p) => [r2, b.R / p.GS, ' runs a team game'],
+    hr: (b, p) => [r2, b.HR / p.GS, ' home runs a team game'],
+    k: (b, p) => [r2, b.K / p.GS, ' strikeouts a team game'],
+    bb: (b, p) => [r2, b.BB / p.GS, ' walks a team game'],
+    sb: (b, p) => [r2, b.SB / p.GS, ' steals a team game']
+  };
+  function league(addr, C) {
+    const e = get(addr);
+    if (!e || e.shelf !== 'stats' || !C || !C.bat || !C.pit) return null;
+    const f = LEAGUE[e.id];
+    if (!f) return null;
+    const b = C.bat, p = C.pit;
+    if (!b.PA || !p.outs || !p.GS) return null;
+    const [form, v, unit] = f(b, p, C);
+    if (typeof v !== 'number' || !isFinite(v)) return null;
+    return form(v) + (unit || '');
+  }
+
+  B3.reference = { get: get, shelf: shelf, all: all, league: league, SHELVES: SHELVES, LADDER: LADDER };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
