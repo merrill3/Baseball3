@@ -1,0 +1,57 @@
+/* Manage Team's Lineup and Pitching pages (M3 step 3.3 task 5, Session 58): the lineup card, the bench, the days off, the
+   rotation and the bullpen, each a list of tap-to-swap rows. Shared tokens only (css/style.css), so it follows every Home
+   style and light or dark. Every value here is Claude's default. */
+
+.ml-grid { display: grid; gap: 12px; grid-template-columns: 1fr; align-items: start; }
+.ml-side { display: grid; gap: 12px; min-width: 0; }
+.ml .lib-switch { margin-bottom: 12px; }
+.ml-today { display: inline; margin: 0 6px 0 0 !important; }
+.ml-today.on { color: var(--paper-ink); font-weight: 650; }
+.ml-hint { margin: 8px 0 6px !important; font-size: 13.5px; color: var(--paper-soft); min-height: 1.3em; }
+
+/* A row: the tap button (order or role), the position, the man, his overall, his line. */
+.ml .card { container-type: inline-size; }
+.ml-list { margin: 0; padding: 0; list-style: none; }
+.ml-list > li { display: grid; grid-template-columns: 40px 40px minmax(0, 1fr) 34px 200px; align-items: center; gap: 0 8px;
+  min-height: 46px; padding: 3px 4px; border-bottom: 1px dashed var(--paper-line); border-radius: 6px; cursor: pointer; }
+.ml-list > li.muted { display: block; cursor: default; }
+.ml-list > li:hover { background: color-mix(in srgb, var(--paper-ink) 4%, transparent); }
+.ml-list > li.picked { background: color-mix(in srgb, var(--accent) 16%, var(--card)); box-shadow: inset 0 0 0 2px var(--accent); }
+.ml-num { min-height: 38px; min-width: 38px; padding: 0; border: 1px solid var(--paper-line); border-radius: 8px; background: var(--card);
+  color: var(--paper-ink); font: inherit; font-weight: 850; font-size: 15px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.ml-num[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.ml-role { font-size: 10.5px; letter-spacing: 0.03em; text-transform: uppercase; }
+.ml-pos { justify-self: start; min-height: 32px; min-width: 38px; padding: 0 4px; border: 1px dashed var(--paper-line); border-radius: 6px;
+  background: none; color: var(--accent); font: inherit; font-size: 12.5px; font-weight: 850; cursor: pointer; }
+.ml-pos[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-style: solid; border-color: var(--accent); }
+.ml-pos.ro { display: inline-grid; place-items: center; border: 0; cursor: inherit; color: var(--paper-soft); }
+.ml-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; min-width: 0; }
+.ml-who .mt-p { overflow-wrap: anywhere; }
+.ml-who .mt-tag { margin-left: 0; }
+.mt-tag.bad { background: color-mix(in srgb, var(--danger) 14%, var(--card)); color: var(--danger); }
+.ml-sub { display: block; width: 100%; font-size: 12px; color: var(--paper-soft); }
+.ml-ovr { justify-self: end; font-size: 16px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.ml-line { justify-self: end; text-align: right; font-size: 12.5px; color: var(--paper-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ml-line .ml-sub { white-space: nowrap; }
+.ml-when { font-size: 13px; font-weight: 800; color: var(--paper-ink); }
+.ml-when.now, .ml-when.ok { color: var(--accent); }
+.ml-when.tired { color: var(--paper-soft); }
+.ml-list > li.tired .mt-p { color: var(--paper-soft); }
+.ml-foot { margin: 8px 0 0 !important; }
+
+.ml-offlist li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 36px; }
+.ml-offlist li.muted { display: block; }
+.ml-rules { margin: 10px 0 0 !important; padding-top: 8px; border-top: 1px solid var(--paper-line); font-size: 13.5px; }
+
+/* Narrow cards (phones, and the side column): the line goes under the name. */
+@container (max-width: 520px) {
+  .ml-list > li { grid-template-columns: 40px 40px minmax(0, 1fr) 30px; grid-template-rows: auto auto; padding: 4px 2px; }
+  .ml-list > li > .ml-num, .ml-list > li > .ml-pos { grid-row: 1 / span 2; }
+  .ml-list > li > .ml-ovr { grid-row: 1 / span 2; grid-column: 4; }
+  .ml-list > li > .ml-line { grid-row: 2; grid-column: 3; justify-self: start; text-align: left; white-space: normal; }
+  .ml-line .ml-sub { display: inline; margin-left: 6px; white-space: normal; }
+}
+@media (min-width: 1100px) {
+  .ml-grid { grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); }
+  .ml-grid.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
