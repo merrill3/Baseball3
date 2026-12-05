@@ -165,7 +165,7 @@
     const days = Lb().scoreDays(L, S);
     const nav = el('nav', 'arc-strip');
     nav.setAttribute('aria-label', 'Days');
-    const step = (d, text, cls) => (d === null ? el('span', 'arc-step off ' + cls, text) : link(text, '#/library/scores/' + iso(d), 'arc-step ' + cls));
+    const step = (d, text, cls) => (d === null ? B3.dom.h('span', { class: 'arc-step off ' + cls, 'aria-disabled': 'true' }, text) : link(text, '#/library/scores/' + iso(d), 'arc-step ' + cls));
     nav.append(step(sc.prev, '‹', 'prev'));
     const near = el('div', 'arc-days');
     let i = days.indexOf(sc.day);

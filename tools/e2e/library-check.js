@@ -88,7 +88,7 @@ const ADDRS = ['#/library', '#/library/standings', '#/library/standings/wildcard
           const r = e.getBoundingClientRect();
           if (!r.width || !r.height) continue;
           const cs = getComputedStyle(e);
-          if (cs.visibility === 'hidden' || +cs.opacity < 0.9 || e.closest('[disabled]')) continue;
+          if (cs.visibility === 'hidden' || +cs.opacity < 0.9 || e.closest('[disabled], [aria-disabled="true"]')) continue; // inactive controls are exempt (WCAG 1.4.3)
           const fg = rgb(cs.color), bg = bgOf(e);
           if (!fg || !bg) continue;
           const mix = { r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a) };
