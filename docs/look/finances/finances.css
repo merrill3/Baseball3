@@ -1,0 +1,124 @@
+/* Finances, a sample (planning session (e), Session 56). It reads only the shared tokens of css/style.css (and the Library
+   sample's page-bar style, which every area's page bar shares), so it is one design for every Home style and follows the
+   device's light or dark (DESIGN.md section 9, "The look as built"). Every value here is Claude's default. */
+
+.fi .card { margin: 0; }
+.fi-p { font-weight: 700; }
+.fi-grid { display: grid; gap: 12px; grid-template-columns: 1fr; align-items: start; }
+.fi-main, .fi-side { display: grid; gap: 12px; min-width: 0; }
+.fi-say { margin: 10px 0 4px !important; font-size: 15px; font-weight: 600; max-width: 42em; }
+
+/* ---- The contract's one look: a tag, then a box a season to free agency ---- */
+.cl { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.cl-tag { display: inline-block; min-width: 5.6em; padding: 2px 7px; border-radius: 6px; font-size: 11.5px; font-weight: 800; text-align: center;
+  background: var(--paper-2); color: var(--paper-ink); }
+.cl-tag.cl-pre { background: transparent; box-shadow: inset 0 0 0 1.5px var(--paper-line); color: var(--paper-soft); }
+.cl-tag.cl-arb { background: color-mix(in srgb, var(--accent) 16%, var(--card)); }
+.cl-tag.cl-signed { background: var(--accent); color: var(--accent-ink); }
+.cl-tag.cl-last { background: color-mix(in srgb, var(--danger) 16%, var(--card)); color: var(--danger); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--danger) 45%, transparent); }
+.cl-tag.cl-rel { background: transparent; color: var(--danger); box-shadow: inset 0 0 0 1.5px var(--danger); }
+.cl-strip { display: inline-flex; align-items: center; gap: 2px; }
+.cl-y { display: inline-block; width: 12px; height: 12px; border-radius: 3px; box-sizing: border-box; }
+.cl-signed { background: var(--accent); }
+.cl-arb { background: repeating-linear-gradient(135deg, var(--accent) 0 2px, color-mix(in srgb, var(--accent) 25%, var(--card)) 2px 5px); }
+.cl-pre { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--paper-soft); }
+.cl-fa { font-size: 9.5px; font-weight: 850; color: var(--paper-soft); margin-left: 3px; letter-spacing: 0.04em; }
+/* The full form (the contract block): each box a season with its year and amount. */
+.cl-full { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 6px 0 12px; white-space: normal; }
+.cl-full .cl-strip { gap: 4px; flex-wrap: wrap; }
+.cl-full .cl-y { width: auto; height: auto; min-width: 70px; padding: 6px 8px; border-radius: 8px; display: flex; flex-direction: column; }
+.cl-full .cl-signed { color: var(--accent-ink); }
+.cl-full .cl-arb { color: var(--paper-ink); }
+.cl-full .cl-arb .cl-amt, .cl-full .cl-arb .cl-yy { background: var(--card); border-radius: 4px; padding: 0 3px; align-self: flex-start; }
+.cl-full .cl-pre { color: var(--paper-ink); }
+.cl-yy { font-size: 11px; font-weight: 750; opacity: 0.85; }
+.cl-amt { font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.cl-full .cl-fa { font-size: 13px; padding: 0 6px; }
+
+/* ---- This season's money ---- */
+.fi-big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 2px 0 12px; }
+.fi-fig { display: flex; flex-direction: column; }
+.fi-fig-k { font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--paper-soft); }
+.fi-fig-v { font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: -0.02em; }
+.fi-fig.room .fi-fig-v { color: var(--accent); }
+.fi-fig.over .fi-fig-v { color: var(--danger); }
+.fi-meter { position: relative; display: flex; height: 26px; border-radius: 8px; background: var(--paper-2); overflow: visible; }
+.fi-seg { height: 100%; }
+.fi-seg:first-child { border-radius: 8px 0 0 8px; }
+.fi-active { background: var(--accent); }
+.fi-il { background: color-mix(in srgb, var(--danger) 70%, var(--card)); }
+.fi-reserves { background: color-mix(in srgb, var(--accent) 45%, var(--card)); }
+.fi-released { background: repeating-linear-gradient(135deg, var(--danger) 0 2px, transparent 2px 5px); }
+.fi-budline { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; background: var(--paper-ink); border-radius: 2px; }
+.fi-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--paper-soft); font-weight: 600; }
+.fi-key b { color: var(--paper-ink); font-variant-numeric: tabular-nums; }
+.fi-dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; box-sizing: border-box; }
+.fi-dot.fi-bud { width: 3px; background: var(--paper-ink); }
+
+/* ---- The years ahead: a column a season, the budget's line across ---- */
+.fi-chart { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; height: 200px; margin: 26px 0 8px; padding: 0 4px; border-bottom: 1px solid var(--paper-line); }
+.fi-col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.fi-stack { display: flex; flex-direction: column; width: 100%; max-width: 64px; border-radius: 6px 6px 0 0; overflow: hidden; }
+.fi-st { display: block; min-height: 2px; }
+.fi-col-v { font-size: 12.5px; font-weight: 850; font-variant-numeric: tabular-nums; margin-bottom: 3px; }
+.fi-col-y { position: absolute; bottom: -22px; font-size: 12px; font-weight: 750; color: var(--paper-soft); }
+.fi-chart-bud { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed var(--paper-ink); z-index: 1; pointer-events: none; }
+.fi-chart-bud-t { position: absolute; right: 0; top: -19px; font-size: 11.5px; font-weight: 800; background: var(--card); padding: 0 4px; }
+.fi-years .fi-key { margin-top: 30px; }
+
+/* ---- Rows: the biggest contracts ---- */
+.fi-rows li { display: grid; grid-template-columns: 62px 1fr auto; gap: 0 10px; align-items: center; padding: 8px 0; }
+.fi-row-v { font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.fi-row-who { display: flex; flex-direction: column; min-width: 0; }
+.fi-row-line { font-size: 12.5px; font-weight: 600; color: var(--paper-soft); }
+.fi-val { font-size: 14px !important; }
+
+/* ---- The league: a bar a team ---- */
+.fi-lg { margin: 0; padding: 0; list-style: none; }
+.fi-lg li { display: grid; grid-template-columns: 58px 1fr 52px 50px; gap: 8px; align-items: center; min-height: 22px; font-size: 12.5px; }
+.fi-lg li.me { background: var(--paper-2); border-radius: 6px; box-shadow: inset 3px 0 0 var(--accent); font-weight: 850; }
+.fi-lg-t { display: inline-flex; align-items: center; gap: 5px; padding-left: 6px; text-decoration: none; font-weight: 750; color: var(--paper-ink) !important; }
+.chip.fi-lg-chip { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+.fi-lg-track { position: relative; height: 9px; }
+.fi-lg-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--accent) 60%, var(--card)); }
+.fi-lg li.me .fi-lg-fill { background: var(--accent); }
+.fi-lg-fill.over { background: var(--danger); }
+.fi-lg-tick { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--paper-ink); }
+.fi-lg-v, .fi-lg-w { text-align: right; font-variant-numeric: tabular-nums; }
+.fi-lg-w { color: var(--paper-soft); padding-right: 6px; }
+
+/* ---- The tables (Contracts, League) ---- */
+.fi-filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.fi-filter { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid var(--paper-line); font-size: 13.5px; font-weight: 700; }
+.fi-filter.on { border-color: var(--paper-ink); background: var(--paper-2); }
+.fi-tablecard { padding-left: 0; padding-right: 0; }
+.fi-tablecard > .note { padding: 0 14px; margin-top: 10px; }
+.fi-table td.fi-arb { font-style: italic; color: var(--paper-soft); }
+.fi-table td.fi-pre { color: var(--paper-soft); }
+.fi-table td.fi-none { color: var(--paper-line); }
+.fi-table tr.fi-sub th { padding-top: 14px; font-size: 11px; font-weight: 850; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper-soft); }
+.fi-table tr.fi-sub td { border-bottom: 1px solid var(--paper-line); }
+.fi-table tfoot th, .fi-table tfoot td { font-weight: 900; border-bottom: none; border-top: 2px solid var(--paper-ink); }
+.fi-table .cl-tag { min-width: 5.2em; }
+
+/* ---- The contract block ---- */
+.fi-block { max-width: 640px; }
+.fi-block-head { font-size: 15px; font-weight: 600; }
+.fi-block-sal { font-size: 26px; font-weight: 900; margin-right: 2px; }
+.fi-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0 0 12px; font-size: 14.5px; }
+.fi-dl dt { color: var(--paper-soft); font-weight: 700; }
+.fi-dl dd { margin: 0; font-weight: 650; }
+.fi-acts { display: flex; gap: 8px; margin-bottom: 8px; }
+.fi-block-note { margin-top: 10px; }
+
+/* ---- Desktops: the money and its years at the left, the league at the right ---- */
+@media (min-width: 1100px) {
+  .fi-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
+@media (max-width: 759px) {
+  .fi-fig-v { font-size: 23px; }
+  .fi-chart { gap: 6px; height: 170px; }
+  .fi-rows li { grid-template-columns: 66px 1fr; }
+  .fi-row-v { font-size: 15.5px; }
+  .fi-rows li .cl { grid-column: 2; margin-top: 3px; }
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Finances · Diamond Dash (sample)</title>
+  <!-- Finances, a sample for M3's planning session (e) (Session 56). It runs the game's own shell and code on the Library
+       sample's real season (../library/data.js) without touching your saves: the franchise lives in memory only, and the
+       settings it reads are kept for this visit only. Address options: ?style=skyline|seam|pinstripes|jersey (the Home style's
+       header band), then #/finances (the overview), #/finances/contracts, #/finances/league or #/finances/block/<player id>
+       (a contract block, as on the player page). Open it from disk. -->
+  <script>
+    // Settings for this visit only (never the game's own localStorage): ?style=... picks the Home style.
+    (function () {
+      var mem = {}, q = /[?&]style=([a-z]+)/.exec(location.search);
+      if (q) mem['baseball3.homeStyle'] = q[1];
+      var shim = { getItem: function (k) { return k in mem ? mem[k] : null; }, setItem: function (k, v) { mem[k] = String(v); },
+        removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; }, key: function () { return null; }, length: 0 };
+      try { Object.defineProperty(window, 'localStorage', { value: shim, configurable: true }); } catch (e) { /* the real one */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="../../../css/home-skyline.css">
+  <link rel="stylesheet" href="../../../css/home-seam.css">
+  <link rel="stylesheet" href="../../../css/home-pinstripes.css">
+  <link rel="stylesheet" href="../../../css/home-jersey.css">
+  <link rel="stylesheet" href="../library/library.css">
+  <link rel="stylesheet" href="finances.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="../../../js/core/b3.js"></script>
+  <script src="../../../js/core/rng.js"></script>
+  <script src="../../../js/core/data.js"></script>
+  <script src="../../../js/core/tune.js"></script>
+  <script src="../../../js/core/ratings.js"></script>
+  <script src="../../../js/core/names.js"></script>
+  <script src="../../../js/core/realnames.js"></script>
+  <script src="../../../js/core/teams.js"></script>
+  <script src="../../../js/core/color.js"></script>
+  <script src="../../../js/core/schedule.js"></script>
+  <script src="../../../js/core/calendar.js"></script>
+  <script src="../../../js/core/sky.js"></script>
+  <script src="../../../js/core/pinstripes.js"></script>
+  <script src="../../../js/core/jersey.js"></script>
+  <script src="../../../js/core/players.js"></script>
+  <script src="../../../js/core/overall.js"></script>
+  <script src="../../../js/core/league.js"></script>
+  <script src="../../../js/core/pitch.js"></script>
+  <script src="../../../js/core/ball.js"></script>
+  <script src="../../../js/core/manager.js"></script>
+  <script src="../../../js/core/game.js"></script>
+  <script src="../../../js/core/box.js"></script>
+  <script src="../../../js/core/injury.js"></script>
+  <script src="../../../js/core/staff.js"></script>
+  <script src="../../../js/core/season.js"></script>
+  <script src="../../../js/core/stats.js"></script>
+  <script src="../../../js/core/war.js"></script>
+  <script src="../../../js/core/home.js"></script>
+  <script src="../../../js/core/save.js"></script>
+  <script src="../../../js/ui/store.js"></script>
+  <script src="../../../js/ui/dom.js"></script>
+  <script src="../../../js/ui/look.js"></script>
+  <script src="../../../js/ui/franchise.js"></script>
+  <script src="../../../js/ui/popup.js"></script>
+  <script src="../../../js/ui/router.js"></script>
+  <script src="../../../js/ui/shell.js"></script>
+  <script src="../../../js/ui/homesim.js"></script>
+  <script src="../../../js/ui/skyline-scene.js"></script>
+  <script src="../../../js/ui/home-skyline.js"></script>
+  <script src="../../../js/ui/home-seam.js"></script>
+  <script src="../../../js/ui/home-pinstripes.js"></script>
+  <script src="../../../js/ui/home-jersey.js"></script>
+  <script src="../../../js/ui/pages.js"></script>
+  <script src="../library/data.js"></script>
+  <script src="../improve/improve.js"></script>
+  <script src="finances.js"></script>
+  <script>
+    // The sample's start: the store in memory (never the game's IndexedDB slot), the season imported from data.js, then the
+    // shell. The paper page is pages.js's own (a header band with the title, then the Home style's band).
+    (function () {
+      var B3 = window.B3, el = B3.dom.el;
+      B3.store.kind = 'memory';
+      B3.fiSample.paperPage = function (view, text, sub, crumb) {
+        var head = el('header', 'page-head');
+        if (crumb) { var c = el('div', 'crumb'); c.append(B3.dom.link('Finances ›', '#/finances')); head.append(c); }
+        head.append(el('h1', 'page-title', text));
+        if (sub) head.append(el('p', 'page-sub', sub));
+        var band = el('div', 'band'), body = el('div', 'page-body');
+        view.append(head, band, body);
+        var F = B3.franchise.get(), style = B3.look.style();
+        band.hidden = !style.band;
+        if (style.band) style.band(band, B3.home.content(F.league, F.season));
+        return body;
+      };
+      B3.router.page('finances', {
+        title: 'Finances', tab: 'finances',
+        render: function (view, route) {
+          var F = B3.franchise.get(), k = route.parts[0];
+          if (!k) B3.fiSample.overview(view, F);
+          else if (k === 'contracts') B3.fiSample.contracts(view, F);
+          else if (k === 'league') B3.fiSample.league(view, F);
+          else B3.fiSample.block(view, F, route.parts[1]);
+        }
+      });
+      var bytes = Uint8Array.from(atob(window.LIB_SAMPLE.gz), function (ch) { return ch.charCodeAt(0); });
+      var app = document.getElementById('app');
+      var view = B3.shell.mount(app);
+      view.append(el('p', 'loading', 'Loading the sample season…'));
+      B3.franchise.load()
+        .then(function () { return B3.franchise.readImport(new Blob([bytes])); })
+        .then(function (x) { return B3.franchise.useImport(x.save); })
+        .then(function () {
+          if (!/^#\/finances/.test(location.hash)) location.replace(location.href.replace(/#.*$/, '') + '#/finances');
+          B3.router.start(view, B3.shell.onPage);
+          document.documentElement.dataset.ready = '1';
+        })
+        .catch(function (e) { view.replaceChildren(el('p', 'loading bad', 'The sample could not load: ' + (e && e.message || e))); });
+    })();
+  </script>
+</body>
+</html>

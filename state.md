@@ -357,3 +357,25 @@ Branch `claude/m3-roster-player-development-drzg26` (pushed), **merged into `mai
 
 **Prompt for the next session:** "(Effort: medium.) Start M3's planning session (e), Finances, for Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (if Session 55's branch `claude/m3-roster-player-development-drzg26` isn't merged yet, merge it into `main` first with my OK). Read CLAUDE.md, `state.md` sections 104–105, docs/plan.md's "Stopped at:" line and "More planning sessions" under M3, DESIGN.md section 5 ("Contracts and money", "Releasing a player", "Team control"), section 9's Finances and Front Office bullets, and `docs/look/improve/notes.md`; use node tools/docs-index.js to find other parts. Bring a page map for Finances (payroll, budget, contracts' one look, what links there), the open questions and phone and desktop samples. Commit and push as you go. Baseball1 is reference only; never change it."
 
+
+## 106. Session 56 (Dec 5, 2026; branch `claude/m3-finances-planning-l69uxq`, started from `main`): M3's planning session (e), Finances
+- **Start:** Session 55's branch was already merged into `main` (docs version 175); this branch from `main`. Plan check against the code: done (`docs/look/finances/notes.md`, "What the code has for it"): markets stored since 2.1b; no contracts, money, budgets or releases; the Finances tab and its placeholder line exist.
+- **Delivered** (`docs/look/finances/`): `notes.md` (the page map, the 10 decisions, the questions and answers, the plan check, the build plan), `sample.html` with `finances.js` and `finances.css` (the overview, Contracts, League and a contract block live in the real shell on the Library sample's season; contracts reuse the Front Office sample's stand-ins; never touches a save), `shoot.js` (11 shots) and `screens.jpg`.
+- **The owner's answers:** **Finances folds into the Front Office** (Claude had recommended keeping the tab): four tabs; **the budget rule depends on the market**: "Big market teams 3, small market teams 1, and middle market teams somewhere in between" (**what the numbers count needs the owner** before M7.1); **the pages and the contract's one look as sampled**. The owner asked to wrap up there (usage limits).
+- **Docs:** DESIGN.md section 5 (budgets and the rule) and section 9 (Finances, the four tabs, the site map); docs/plan.md ("(e) done", step 3.3's Finances part in task 10, Stopped at; Docs version 176).
+- **Checks:** `node docs/look/finances/shoot.js`: all 11 shots clean (390×844 and 1280×800, light and dark, from `file://`). The game's code is unchanged, so the test suites were not re-run.
+- **Not verified:** a real phone; the samples' money is invented (the other teams' salaries scaled to their budgets).
+
+**Decisions Claude made in Session 56 (all Claude's defaults):**
+- **Budgets from the market, fixed each year** (150 + 30 × ln(metro ÷ 3) $M, $85–215M). Why: "lightweight"; revenue budgets are after the release; a fixed budget can't snowball.
+- **Finances as a Front Office page at `#/office/finances`, with Overview · Contracts · League** (after the owner's fold). Why: the pages as sampled keep their jobs; one page bar.
+- **The contract's one look** (a tag and a box a season to free agency). Why: section 9's rule that contract status is drawn by one function; the strip shows length and kind at a glance.
+- **The years ahead as five columns against the budget's line; value per $M; the league's bars with budget ticks.** Why: what you owe later and where you stand, without new systems.
+- **Decisions on players stay the Front Office's** (extend, tender, release on the contract block). Why: one home; Finances is the books.
+
+## 107. Hand-off for Session 57
+Branch `claude/m3-finances-planning-l69uxq` (pushed), **not merged** (needs the owner's OK). Only docs and `docs/look/finances/` changed. **Open for the owner:** what "big market 3, small market 1" counts in the budget rule (before M7.1).
+
+**Next:** merge with the owner's OK, then step 3.2, the Library (docs/plan.md, "Step 3.2"; the effort table gives its level).
+
+**Prompt for the next session:** "Start step 3.2, the Library, for Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (if Session 56's branch `claude/m3-finances-planning-l69uxq` isn't merged yet, merge it into `main` first with my OK). Read CLAUDE.md, `state.md` sections 106–107, docs/plan.md's "Stopped at:" line and "Step 3.2", and `docs/look/library/notes.md`; use node tools/docs-index.js to find other parts. Commit and push as you go. Baseball1 is reference only; never change it."
