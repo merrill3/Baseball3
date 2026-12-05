@@ -1,0 +1,78 @@
+/* Prospect development, a sample (planning session (d3), Session 54). It reads only the shared tokens of css/style.css and
+   the (d2) and Front Office samples' styles (../develop/develop.css, ../improve/improve.css), so it is one design for every
+   Home style and follows light and dark. Every value here is Claude's default. */
+
+/* ---- Development's own switch: Your 40 · Prospects · League top 100 ---- */
+.pr-sub { display: inline-flex; gap: 2px; padding: 3px; margin: 0 0 12px; border-radius: 10px; background: var(--paper-2); max-width: 100%; overflow-x: auto; }
+.pr-sub-a { padding: 7px 14px; border-radius: 8px; font-weight: 750; font-size: 14px; color: var(--paper-soft); text-decoration: none; white-space: nowrap; }
+.pr-sub-a[aria-current="page"] { background: var(--card); color: var(--paper-ink); box-shadow: 0 1px 2px rgba(0,0,0,0.18); }
+
+.pr-p { font-weight: 750; }
+.pr-p2 { font-weight: 650; }
+.pr-rank { font-size: 13px; font-weight: 850; color: var(--paper-soft); font-variant-numeric: tabular-nums; }
+
+/* ---- Top prospects: rank, who, the bar, the stock, the ETA ---- */
+.pr-row { display: grid; grid-template-columns: 34px minmax(0, 1.35fr) minmax(0, 1.5fr) 38px 92px; gap: 4px 12px; align-items: center; padding: 10px 0; }
+.pr-stock { font-size: 13px; font-weight: 850; font-variant-numeric: tabular-nums; text-align: center; }
+.pr-stock.up { color: var(--accent); }
+.pr-stock.down { color: var(--danger); }
+.pr-stock.flat { color: var(--paper-soft); }
+.pr-eta { display: inline-block; justify-self: end; padding: 3px 8px; border-radius: 7px; font-size: 12.5px; font-weight: 800; white-space: nowrap; background: var(--paper-2); color: var(--paper-ink); }
+.pr-eta.now { background: var(--accent); color: var(--accent-ink); }
+.pr-eta.long { color: var(--paper-soft); background: transparent; border: 1px dashed var(--paper-line); }
+
+/* ---- Coming up, protection ---- */
+.pr-todo li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 8px 0; font-size: 14px; }
+.pr-todo .it-act { margin: 0; text-align: right; }
+.pr-room { margin: 10px 0 0 !important; padding: 9px 11px; border-radius: 9px; background: var(--paper-2); font-size: 13.5px; font-weight: 600; }
+.pr-draftline { font-size: 14px; }
+
+/* ---- The Development page's card ---- */
+.pr-mini li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 7px 0; font-size: 14px; }
+.pr-mini-who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- The league's top 100 ---- */
+.pr-t-box { overflow-x: auto; }
+.pr-t { width: 100%; font-size: 14px; }
+.pr-t th, .pr-t td { padding: 6px 8px; white-space: nowrap; }
+.pr-t tbody th { text-align: left; }
+.pr-t tr.mine { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* ---- A prospect's block: facts and the scouting report ---- */
+.pr-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; margin: 4px 0 14px; }
+.pr-facts dt { font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.05em; color: var(--paper-soft); }
+.pr-facts dd { margin: 1px 0 0; font-size: 14.5px; font-weight: 700; }
+.pr-opts { letter-spacing: 0.1em; color: var(--accent); }
+.pr-report { display: grid; gap: 7px; padding: 12px; border-radius: 10px; background: var(--paper-2); }
+.pr-rep-h { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--paper-soft); }
+.pr-key { text-transform: none; letter-spacing: 0; font-weight: 650; display: inline-flex; align-items: center; gap: 4px; }
+.pr-key i { display: inline-block; width: 14px; height: 8px; border-radius: 3px; }
+.pr-key .k-now { background: var(--paper-ink); opacity: 0.78; }
+.pr-key .k-fut { background: color-mix(in srgb, var(--accent) 45%, transparent); border: 1px dashed var(--accent); box-sizing: border-box; }
+.pr-tool { display: grid; grid-template-columns: 84px minmax(0, 1fr) 70px; gap: 10px; align-items: center; font-size: 14px; }
+.pr-tn { font-weight: 750; }
+.pr-tool.plus .pr-tn { color: var(--accent); }
+.pr-tt { position: relative; height: 10px; border-radius: 5px; background: var(--card); }
+.pr-tt-now { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--paper-ink); opacity: 0.78; }
+.pr-tt-fut { position: absolute; top: 0; bottom: 0; border-radius: 0 5px 5px 0; background: color-mix(in srgb, var(--accent) 45%, transparent); border: 1px dashed var(--accent); box-sizing: border-box; }
+.pr-tt-avg { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--paper-soft); }
+.pr-tv { font-variant-numeric: tabular-nums; text-align: right; color: var(--paper-soft); font-size: 13px; }
+.pr-tv b { color: var(--paper-ink); }
+.pr-tv .pr-tf { color: var(--accent); }
+.pr-say { margin: 10px 0 6px !important; font-size: 15px; font-weight: 600; }
+
+/* ---- Phones ---- */
+@media (max-width: 759px) {
+  .pr-row { grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-areas: 'rank who eta' 'rank bar stock'; }
+  .pr-row > .pr-rank { grid-area: rank; align-self: start; padding-top: 2px; }
+  .pr-row > .dv-who { grid-area: who; }
+  .pr-row > .pl-look { grid-area: bar; }
+  .pr-row > .pr-stock { grid-area: stock; }
+  .pr-row > .pr-eta { grid-area: eta; }
+  .pr-todo li { grid-template-columns: 1fr; }
+  .pr-todo .it-act { text-align: left; }
+  .pr-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pr-tool { grid-template-columns: 70px minmax(0, 1fr) 62px; gap: 8px; }
+  .pr-mini li { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .pr-mini li > .pr-eta { display: none; }
+}

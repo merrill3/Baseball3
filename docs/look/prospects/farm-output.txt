@@ -1,0 +1,104 @@
+### node docs/look/prospects/farm.js --years=20 --seed=1
+year  1 | regulars p50 50 70+ 4% | 40s: mean age 27.4, drafted in this run 12% | farms: 24.6 a team, mean age 22.1 | a year: promoted 4.0, veterans signed 1.7 a team; protected 43, exposed 280, claimed 0.0, minor-league FA 0, cut at the cap 120 (league)
+year  5 | regulars p50 48 70+ 9% | 40s: mean age 28.3, drafted in this run 35% | farms: 27.1 a team, mean age 22.6 | a year: promoted 2.6, veterans signed 2.3 a team; protected 29, exposed 281, claimed 3.2, minor-league FA 52, cut at the cap 129 (league)
+year 10 | regulars p50 49 70+ 13% | 40s: mean age 28.4, drafted in this run 63% | farms: 26.5 a team, mean age 22.9 | a year: promoted 2.5, veterans signed 3.0 a team; protected 28, exposed 274, claimed 6.1, minor-league FA 53, cut at the cap 137 (league)
+year 15 | regulars p50 49 70+ 13% | 40s: mean age 28.3, drafted in this run 73% | farms: 26.3 a team, mean age 22.9 | a year: promoted 2.5, veterans signed 3.3 a team; protected 27, exposed 273, claimed 7.1, minor-league FA 57, cut at the cap 135 (league)
+year 20 | regulars p50 49 70+ 19% | 40s: mean age 28.4, drafted in this run 76% | farms: 26.3 a team, mean age 22.8 | a year: promoted 2.5, veterans signed 3.4 a team; protected 26, exposed 268, claimed 7.9, minor-league FA 58, cut at the cap 135 (league)
+
+Draftees of years 1-12, by round (reached within the run): the 40 · the 26 · a regular · 70+ overall · median years to the 40
+  round 1: 360 drafted · 93% · 81% · 77% · 26% · 2 years
+  round 2: 360 drafted · 71% · 56% · 43% · 7% · 3 years
+  round 3-5: 1080 drafted · 47% · 30% · 22% · 2% · 3 years
+  round 6-10: 1800 drafted · 10% · 6% · 5% · 0% · 3 years
+  drafted at 18: 1443 · the 40 36% · median years to the 40 4
+  drafted at 21-22: 1733 · the 40 34% · median years to the 40 2
+  the potential at the draft against the best overall reached:
+    potential 20-39: 2532, potential 25.6, best reached 26.7
+    potential 40-49: 630, potential 43.9, best reached 40.4
+    potential 50-59: 278, potential 53.5, best reached 51.9
+    potential 60-69: 97, potential 63.5, best reached 55.8
+    potential 70-99: 63, potential 75.4, best reached 70.5
+
+### node docs/look/prospects/farm.js --years=20 --seed=2
+year  1 | regulars p50 53 70+ 5% | 40s: mean age 27.4, drafted in this run 12% | farms: 24.8 a team, mean age 22.0 | a year: promoted 3.8, veterans signed 2.4 a team; protected 40, exposed 261, claimed 0.0, minor-league FA 0, cut at the cap 120 (league)
+year  5 | regulars p50 51 70+ 11% | 40s: mean age 28.2, drafted in this run 37% | farms: 25.9 a team, mean age 22.4 | a year: promoted 2.6, veterans signed 2.2 a team; protected 31, exposed 258, claimed 6.2, minor-league FA 42, cut at the cap 137 (league)
+year 10 | regulars p50 50 70+ 15% | 40s: mean age 28.3, drafted in this run 65% | farms: 26.5 a team, mean age 22.8 | a year: promoted 2.6, veterans signed 2.7 a team; protected 30, exposed 254, claimed 8.0, minor-league FA 47, cut at the cap 137 (league)
+year 15 | regulars p50 50 70+ 19% | 40s: mean age 28.3, drafted in this run 76% | farms: 26.1 a team, mean age 22.8 | a year: promoted 2.5, veterans signed 3.0 a team; protected 28, exposed 256, claimed 9.4, minor-league FA 51, cut at the cap 137 (league)
+year 20 | regulars p50 50 70+ 20% | 40s: mean age 28.4, drafted in this run 78% | farms: 26.9 a team, mean age 22.8 | a year: promoted 2.5, veterans signed 3.1 a team; protected 27, exposed 258, claimed 9.3, minor-league FA 54, cut at the cap 136 (league)
+
+Draftees of years 1-12, by round (reached within the run): the 40 · the 26 · a regular · 70+ overall · median years to the 40
+  round 1: 360 drafted · 92% · 80% · 74% · 27% · 2 years
+  round 2: 360 drafted · 77% · 59% · 48% · 11% · 2 years
+  round 3-5: 1080 drafted · 47% · 34% · 23% · 3% · 3 years
+  round 6-10: 1800 drafted · 11% · 7% · 4% · 0% · 4 years
+  drafted at 18: 1473 · the 40 37% · median years to the 40 4
+  drafted at 21-22: 1697 · the 40 35% · median years to the 40 2
+  the potential at the draft against the best overall reached:
+    potential 20-39: 2509, potential 26.2, best reached 26.6
+    potential 40-49: 646, potential 43.9, best reached 41.8
+    potential 50-59: 266, potential 53.7, best reached 49.4
+    potential 60-69: 115, potential 63.6, best reached 61.6
+    potential 70-99: 64, potential 76.7, best reached 67.6
+
+### node docs/look/prospects/farm.js --years=20 --seed=3
+year  1 | regulars p50 51 70+ 4% | 40s: mean age 27.5, drafted in this run 11% | farms: 24.8 a team, mean age 21.9 | a year: promoted 3.5, veterans signed 2.2 a team; protected 49, exposed 263, claimed 1.0, minor-league FA 0, cut at the cap 120 (league)
+year  5 | regulars p50 48 70+ 11% | 40s: mean age 28.3, drafted in this run 35% | farms: 26.4 a team, mean age 22.7 | a year: promoted 2.5, veterans signed 2.3 a team; protected 31, exposed 272, claimed 4.6, minor-league FA 43, cut at the cap 140 (league)
+year 10 | regulars p50 48 70+ 13% | 40s: mean age 28.3, drafted in this run 63% | farms: 26.2 a team, mean age 22.9 | a year: promoted 2.5, veterans signed 2.9 a team; protected 28, exposed 272, claimed 6.8, minor-league FA 49, cut at the cap 141 (league)
+year 15 | regulars p50 49 70+ 16% | 40s: mean age 28.3, drafted in this run 75% | farms: 26.2 a team, mean age 22.8 | a year: promoted 2.5, veterans signed 3.1 a team; protected 28, exposed 267, claimed 8.2, minor-league FA 54, cut at the cap 138 (league)
+year 20 | regulars p50 50 70+ 14% | 40s: mean age 28.3, drafted in this run 77% | farms: 26.4 a team, mean age 22.9 | a year: promoted 2.5, veterans signed 3.2 a team; protected 28, exposed 265, claimed 9.2, minor-league FA 55, cut at the cap 137 (league)
+
+Draftees of years 1-12, by round (reached within the run): the 40 · the 26 · a regular · 70+ overall · median years to the 40
+  round 1: 360 drafted · 92% · 82% · 74% · 24% · 1 years
+  round 2: 360 drafted · 82% · 65% · 54% · 9% · 3 years
+  round 3-5: 1080 drafted · 46% · 31% · 22% · 1% · 3 years
+  round 6-10: 1800 drafted · 9% · 6% · 4% · 1% · 3 years
+  drafted at 18: 1452 · the 40 36% · median years to the 40 4
+  drafted at 21-22: 1739 · the 40 35% · median years to the 40 2
+  the potential at the draft against the best overall reached:
+    potential 20-39: 2536, potential 25.7, best reached 26.6
+    potential 40-49: 623, potential 44.1, best reached 41.7
+    potential 50-59: 263, potential 53.7, best reached 49.1
+    potential 60-69: 115, potential 63.6, best reached 59.1
+    potential 70-99: 63, potential 76.1, best reached 69.7
+
+### node docs/look/prospects/farm.js --years=20 --seed=1 --rule5=0 (no protection rule)
+year  1 | regulars p50 50 70+ 4% | 40s: mean age 27.6, drafted in this run 8% | farms: 26.0 a team, mean age 22.1 | a year: promoted 4.0, veterans signed 1.7 a team; protected 0, exposed 0, claimed 0.0, minor-league FA 0, cut at the cap 120 (league)
+year  5 | regulars p50 48 70+ 10% | 40s: mean age 28.5, drafted in this run 33% | farms: 26.8 a team, mean age 22.6 | a year: promoted 3.0, veterans signed 2.5 a team; protected 0, exposed 0, claimed 0.0, minor-league FA 49, cut at the cap 146 (league)
+year 10 | regulars p50 49 70+ 11% | 40s: mean age 28.6, drafted in this run 60% | farms: 26.9 a team, mean age 23.0 | a year: promoted 3.1, veterans signed 3.2 a team; protected 0, exposed 0, claimed 0.0, minor-league FA 52, cut at the cap 148 (league)
+year 15 | regulars p50 48 70+ 14% | 40s: mean age 28.6, drafted in this run 71% | farms: 27.1 a team, mean age 23.0 | a year: promoted 3.1, veterans signed 3.4 a team; protected 0, exposed 0, claimed 0.0, minor-league FA 57, cut at the cap 146 (league)
+year 20 | regulars p50 51 70+ 16% | 40s: mean age 28.7, drafted in this run 74% | farms: 27.1 a team, mean age 22.9 | a year: promoted 3.0, veterans signed 3.6 a team; protected 0, exposed 0, claimed 0.0, minor-league FA 61, cut at the cap 144 (league)
+
+Draftees of years 1-12, by round (reached within the run): the 40 · the 26 · a regular · 70+ overall · median years to the 40
+  round 1: 360 drafted · 91% · 85% · 78% · 25% · 2 years
+  round 2: 360 drafted · 68% · 58% · 48% · 11% · 2 years
+  round 3-5: 1080 drafted · 42% · 31% · 23% · 3% · 3 years
+  round 6-10: 1800 drafted · 7% · 5% · 4% · 0% · 3 years
+  drafted at 18: 1474 · the 40 32% · median years to the 40 4
+  drafted at 21-22: 1704 · the 40 32% · median years to the 40 2
+  the potential at the draft against the best overall reached:
+    potential 20-39: 2488, potential 25.7, best reached 26.5
+    potential 40-49: 664, potential 44.0, best reached 42.3
+    potential 50-59: 283, potential 53.6, best reached 51.1
+    potential 60-69: 105, potential 63.5, best reached 58.9
+    potential 70-99: 60, potential 75.4, best reached 69.7
+
+### node docs/look/prospects/farm.js --years=20 --seed=1 --minors=0 (the Prospects group grows at the reserve's (d2) rate)
+year  1 | regulars p50 50 70+ 4% | 40s: mean age 27.5, drafted in this run 12% | farms: 24.8 a team, mean age 22.1 | a year: promoted 3.8, veterans signed 1.9 a team; protected 42, exposed 282, claimed 0.0, minor-league FA 0, cut at the cap 120 (league)
+year  5 | regulars p50 48 70+ 9% | 40s: mean age 28.3, drafted in this run 35% | farms: 26.6 a team, mean age 22.6 | a year: promoted 2.5, veterans signed 2.7 a team; protected 33, exposed 279, claimed 6.0, minor-league FA 50, cut at the cap 131 (league)
+year 10 | regulars p50 50 70+ 14% | 40s: mean age 28.5, drafted in this run 63% | farms: 26.5 a team, mean age 22.8 | a year: promoted 2.5, veterans signed 3.0 a team; protected 29, exposed 267, claimed 8.5, minor-league FA 49, cut at the cap 139 (league)
+year 15 | regulars p50 50 70+ 16% | 40s: mean age 28.5, drafted in this run 74% | farms: 26.5 a team, mean age 22.8 | a year: promoted 2.4, veterans signed 3.3 a team; protected 28, exposed 271, claimed 10.2, minor-league FA 54, cut at the cap 138 (league)
+year 20 | regulars p50 48 70+ 17% | 40s: mean age 28.4, drafted in this run 75% | farms: 26.5 a team, mean age 22.9 | a year: promoted 2.4, veterans signed 3.4 a team; protected 28, exposed 271, claimed 10.4, minor-league FA 56, cut at the cap 137 (league)
+
+Draftees of years 1-12, by round (reached within the run): the 40 · the 26 · a regular · 70+ overall · median years to the 40
+  round 1: 360 drafted · 91% · 82% · 77% · 24% · 1 years
+  round 2: 360 drafted · 73% · 52% · 43% · 8% · 2 years
+  round 3-5: 1080 drafted · 43% · 29% · 21% · 2% · 3 years
+  round 6-10: 1800 drafted · 10% · 6% · 4% · 0% · 3 years
+  drafted at 18: 1427 · the 40 36% · median years to the 40 4
+  drafted at 21-22: 1740 · the 40 33% · median years to the 40 2
+  the potential at the draft against the best overall reached:
+    potential 20-39: 2548, potential 26.0, best reached 26.4
+    potential 40-49: 619, potential 44.1, best reached 40.1
+    potential 50-59: 251, potential 53.3, best reached 50.6
+    potential 60-69: 113, potential 63.9, best reached 57.0
+    potential 70-99: 69, potential 76.3, best reached 67.3
