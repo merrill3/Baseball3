@@ -175,9 +175,11 @@ module.exports = function (t) {
     // The owner's note (Session 27): at least about 500 last names, the Latin American and Asian lists varied too.
     assert.ok(N.LAST.us.length >= 500 && N.LAST.latin.length >= 250 && N.LAST.jp.length >= 80 && N.FIRST.latin.length >= 120, 'list sizes');
     // European-rooted last names among the American players (the owner's request, Session 62): about 15%.
-    const us = all.filter((p) => p.group === 'us'), eu = new Set(N.LAST.eu);
+    const draws = [], drawRng = B3.rng.create('eu names'), drawUsed = {}, eu = new Set(N.LAST.eu);
+    for (let i = 0; i < 3000; i++) draws.push(N.pick(drawRng, drawUsed));
+    const us = draws.filter((n) => n.group === 'us');
     assert.ok(N.LAST.eu.length >= 150, 'the European-rooted list');
-    near(us.filter((p) => eu.has(p.last)).length / us.length, 0.15, 0.03, 'European-rooted share');
+    near(us.filter((n) => eu.has(n.last)).length / us.length, 0.15, 0.03, 'European-rooted share');
     assert.ok(new Set(all.map((p) => p.last)).size > 900, 'a league of 4,800 has 900+ last names');
     assert.ok(B3.realNames.count > 1000 && B3.realNames.hashes.split(',').length === B3.realNames.count, 'the real-name hashes');
     assert.ok(B3.realNames.hashes.split(',').every((h) => /^[0-9a-z]{1,7}$/.test(h)));
