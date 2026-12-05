@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Roster player development · Diamond Dash (sample)</title>
+  <!-- Roster player development, a sample for planning session (d4) (Session 55). It runs the game's own shell and code on the Library sample's real season
+       (../library/data.js) with the (d2) Development and (d3) Prospects samples, without touching your saves: the franchise lives in memory only, and the settings it
+       reads are kept for this visit only. Address options: ?style=skyline|seam|pinstripes|jersey (the Home style's header band), ?phase=winter (a made-up November
+       day: this winter's retirements), then #/office/development (the Development page with this session's parts) or #/library/players/<id> (a big-leaguer's
+       Development block with this session's parts). Open it from disk. -->
+  <script>
+    // Settings for this visit only (never the game's own localStorage): ?style=... picks the Home style.
+    (function () {
+      var mem = {}, q = /[?&]style=([a-z]+)/.exec(location.search);
+      if (q) mem['baseball3.homeStyle'] = q[1];
+      var shim = { getItem: function (k) { return k in mem ? mem[k] : null; }, setItem: function (k, v) { mem[k] = String(v); },
+        removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; }, key: function () { return null; }, length: 0 };
+      try { Object.defineProperty(window, 'localStorage', { value: shim, configurable: true }); } catch (e) { /* the real one */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="../../../css/home-skyline.css">
+  <link rel="stylesheet" href="../../../css/home-seam.css">
+  <link rel="stylesheet" href="../../../css/home-pinstripes.css">
+  <link rel="stylesheet" href="../../../css/home-jersey.css">
+  <link rel="stylesheet" href="../library/library.css">
+  <link rel="stylesheet" href="../improve/improve.css">
+  <link rel="stylesheet" href="../develop/develop.css">
+  <link rel="stylesheet" href="../prospects/prospects.css">
+  <link rel="stylesheet" href="roster.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="../../../js/core/b3.js"></script>
+  <script src="../../../js/core/rng.js"></script>
+  <script src="../../../js/core/data.js"></script>
+  <script src="../../../js/core/tune.js"></script>
+  <script src="../../../js/core/ratings.js"></script>
+  <script src="../../../js/core/names.js"></script>
+  <script src="../../../js/core/realnames.js"></script>
+  <script src="../../../js/core/teams.js"></script>
+  <script src="../../../js/core/color.js"></script>
+  <script src="../../../js/core/schedule.js"></script>
+  <script src="../../../js/core/calendar.js"></script>
+  <script src="../../../js/core/sky.js"></script>
+  <script src="../../../js/core/pinstripes.js"></script>
+  <script src="../../../js/core/jersey.js"></script>
+  <script src="../../../js/core/players.js"></script>
+  <script src="../../../js/core/overall.js"></script>
+  <script src="../../../js/core/league.js"></script>
+  <script src="../../../js/core/pitch.js"></script>
+  <script src="../../../js/core/ball.js"></script>
+  <script src="../../../js/core/manager.js"></script>
+  <script src="../../../js/core/game.js"></script>
+  <script src="../../../js/core/box.js"></script>
+  <script src="../../../js/core/injury.js"></script>
+  <script src="../../../js/core/staff.js"></script>
+  <script src="../../../js/core/season.js"></script>
+  <script src="../../../js/core/stats.js"></script>
+  <script src="../../../js/core/war.js"></script>
+  <script src="../../../js/core/home.js"></script>
+  <script src="../../../js/core/save.js"></script>
+  <script src="../../../js/ui/store.js"></script>
+  <script src="../../../js/ui/dom.js"></script>
+  <script src="../../../js/ui/look.js"></script>
+  <script src="../../../js/ui/franchise.js"></script>
+  <script src="../../../js/ui/popup.js"></script>
+  <script src="../../../js/ui/router.js"></script>
+  <script src="../../../js/ui/shell.js"></script>
+  <script src="../../../js/ui/homesim.js"></script>
+  <script src="../../../js/ui/skyline-scene.js"></script>
+  <script src="../../../js/ui/home-skyline.js"></script>
+  <script src="../../../js/ui/home-seam.js"></script>
+  <script src="../../../js/ui/home-pinstripes.js"></script>
+  <script src="../../../js/ui/home-jersey.js"></script>
+  <script src="../../../js/ui/pages.js"></script>
+  <script src="../library/data.js"></script>
+  <script src="../develop/growth.js"></script>
+  <script src="../develop/develop.js"></script>
+  <script src="../prospects/prospects-core.js"></script>
+  <script src="../prospects/prospects.js"></script>
+  <script src="roster-core.js"></script>
+  <script src="roster.js"></script>
+  <script>
+    // The sample's start: the store in memory (never the game's IndexedDB slot), the season imported from data.js, then the
+    // shell. The paper page is pages.js's own (a header band with the title, then the Home style's band).
+    (function () {
+      var B3 = window.B3, el = B3.dom.el;
+      B3.store.kind = 'memory';
+      B3.dvSample.paperPage = function (view, text, sub, crumb) {
+        var head = el('header', 'page-head');
+        if (crumb) { var c = el('div', 'crumb'); c.append(crumb === 'Library ›' ? B3.dom.link('Library ›', '#/library') : B3.dom.link('Front Office ›', '#/office')); head.append(c); }
+        head.append(el('h1', 'page-title', text));
+        if (sub) head.append(el('p', 'page-sub', sub));
+        var band = el('div', 'band'), body = el('div', 'page-body');
+        view.append(head, band, body);
+        var F = B3.franchise.get(), style = B3.look.style();
+        band.hidden = !style.band;
+        if (style.band) style.band(band, B3.home.content(F.league, F.season));
+        return body;
+      };
+      B3.router.page('office', {
+        title: 'Front Office', tab: 'improve',
+        render: function (view, route) {
+          var F = B3.franchise.get();
+          var P = B3.prSample;
+          if (route.parts[0] === 'development' && route.parts[1] === 'prospects') { if (route.parts[2] === 'top-100') P.top100Page(view, F); else P.prospectsPage(view, F); }
+          else if (route.parts[0] === 'development') B3.rsSample.devPage(view, F);
+          else B3.dvSample.mapPage(view, route);
+        }
+      });
+      B3.router.page('library', {
+        title: 'Library', tab: 'library',
+        render: function (view, route) {
+          var F = B3.franchise.get();
+          if (route.parts[0] === 'players' && route.parts[1]) B3.rsSample.playerPage(view, F, route.parts[1]);
+          else B3.dvSample.mapPage(view, { parts: ['library'], path: route.path });
+        }
+      });
+      // The tab's new name (owner's choice, Session 52): the shell's tab still says Improve Team until step 3.3, so the sample
+      // relabels it and points it at #/office.
+      new MutationObserver(function () {
+        document.querySelectorAll('a[href="#/improve"]').forEach(function (a) {
+          a.setAttribute('href', '#/office');
+          a.childNodes.forEach(function (n) { if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace('Improve Team', 'Front Office').replace(/^Improve$/, 'Office'); });
+          a.querySelectorAll('span').forEach(function (n) { n.textContent = n.textContent.replace('Improve Team', 'Front Office').replace(/^Improve$/, 'Office'); });
+        });
+      }).observe(document.body, { childList: true, subtree: true });
+      var bytes = Uint8Array.from(atob(window.LIB_SAMPLE.gz), function (ch) { return ch.charCodeAt(0); });
+      var app = document.getElementById('app');
+      var view = B3.shell.mount(app);
+      view.append(el('p', 'loading', 'Loading the sample season…'));
+      B3.franchise.load()
+        .then(function () { return B3.franchise.readImport(new Blob([bytes])); })
+        .then(function (x) { return B3.franchise.useImport(x.save); })
+        .then(function () {
+          if (!/^#\/(office|library)/.test(location.hash)) location.replace(location.href.replace(/#.*$/, '') + '#/office/development');
+          B3.router.start(view, B3.shell.onPage);
+          document.documentElement.dataset.ready = '1';
+        })
+        .catch(function (e) { view.replaceChildren(el('p', 'loading bad', 'The sample could not load: ' + (e && e.message || e))); });
+    })();
+  </script>
+</body>
+</html>

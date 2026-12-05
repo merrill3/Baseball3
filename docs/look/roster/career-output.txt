@@ -1,0 +1,92 @@
+The career check: seed 1, 20 years; retirements: the (d4) draft, veterans' changes: yes, asks: yes, injuries' lasting costs: yes
+year  0 | 40s: mean age 27.2, 24-: 27.3%, 33+: 9.6%, 35+: 4.2%, 38+: 7, 40+: 1, oldest 40 | regulars and rotations 33+: 11.0% | regulars p50 52, 70+ 5.2%
+year  1 | 40s: mean age 27.7, 24-: 21.2%, 33+: 11.7%, 35+: 5.0%, 38+: 9, 40+: 1, oldest 40 | regulars and rotations 33+: 12.4% | regulars p50 52, 70+ 5.9%
+         a year: retired 30 (0 unsigned; final seasons announced 3.0), retirement age mean 34.9 (5+ seasons: mean 34.9, median 35) | cliffs 3.0, steps forward 2.0, back 9.0, breakouts 10.0, busts 16.0 | moved for good 38.0 (1B 37, LF 1), to the bullpen 3.0, refused 0.0 | signed from the pool 0, new veterans 34, promoted 115
+year  5 | 40s: mean age 28.5, 24-: 16.5%, 33+: 14.8%, 35+: 4.5%, 38+: 5, 40+: 1, oldest 41 | regulars and rotations 33+: 7.1% | regulars p50 51, 70+ 14.1%
+         a year: retired 84 (43 unsigned; final seasons announced 3.8), retirement age mean 34.1 (5+ seasons: mean 34.4, median 34) | cliffs 6.4, steps forward 4.4, back 12.6, breakouts 10.0, busts 12.4 | moved for good 18.6 (1B 91, LF 2), to the bullpen 1.2, refused 0.0 | signed from the pool 1, new veterans 30, promoted 91
+year 10 | 40s: mean age 28.5, 24-: 16.2%, 33+: 18.0%, 35+: 5.3%, 38+: 2, 40+: 0, oldest 38 | regulars and rotations 33+: 9.3% | regulars p50 51, 70+ 18.9%
+         a year: retired 108 (62 unsigned; final seasons announced 2.5), retirement age mean 34.1 (5+ seasons: mean 34.4, median 34) | cliffs 7.0, steps forward 6.1, back 13.1, breakouts 10.2, busts 11.2 | moved for good 16.2 (1B 160, LF 2), to the bullpen 1.4, refused 0.1 | signed from the pool 3, new veterans 31, promoted 96
+year 15 | 40s: mean age 28.7, 24-: 14.8%, 33+: 14.9%, 35+: 5.0%, 38+: 5, 40+: 0, oldest 38 | regulars and rotations 33+: 9.5% | regulars p50 52, 70+ 18.9%
+         a year: retired 117 (69 unsigned; final seasons announced 2.0), retirement age mean 34.2 (5+ seasons: mean 34.5, median 35) | cliffs 8.2, steps forward 6.3, back 13.1, breakouts 10.2, busts 11.0 | moved for good 16.0 (1B 236, LF 4), to the bullpen 1.3, refused 0.1 | signed from the pool 3, new veterans 33, promoted 95
+year 20 | 40s: mean age 28.9, 24-: 15.5%, 33+: 20.0%, 35+: 7.9%, 38+: 4, 40+: 0, oldest 39 | regulars and rotations 33+: 11.9% | regulars p50 52, 70+ 17.4%
+         a year: retired 120 (72 unsigned; final seasons announced 2.1), retirement age mean 34.2 (5+ seasons: mean 34.5, median 35) | cliffs 8.3, steps forward 6.3, back 13.6, breakouts 10.0, busts 10.7 | moved for good 15.6 (1B 301, LF 10), to the bullpen 1.4, refused 0.1 | signed from the pool 3, new veterans 32, promoted 95
+
+The 40s by age at the end (players, regulars and rotations, their mean overall): 21-22: 43 (6 regulars, 47) · 23-24: 137 (49 regulars, 54) · 25-26: 181 (91 regulars, 60) · 27-28: 174 (92 regulars, 60) · 29-30: 212 (75 regulars, 57) · 31-32: 209 (57 regulars, 57) · 33-34: 145 (29 regulars, 55) · 35-36: 80 (20 regulars, 54) · 37-38: 14 (1 regulars, 51) · 39-40: 1 (0 regulars, –)
+Retirements by age (all 20 years): 30: 188, 31: 169, 32: 255, 33: 282, 34: 379, 35: 360, 36: 318, 37: 242, 38: 128, 39: 56, 40: 11, 41: 7, 42: 2
+Injuries' lasting costs: UCL tear (Tommy John surgery) 24.4 a year, torn labrum 5.3 a year, torn Achilles tendon 0.8 a year, torn ACL 1.8 a year; rating points lost each: mean 3.8
+
+"Next year about N" (players 30+ at year 10, 558 still in the league a year later):
+  read -4 or worse: 72 players, read -5.9, happened -6.1
+  read -3 or -2: 225 players, read -3.4, happened -3.9
+  read -1 to 0: 261 players, read -1.4, happened -1.8
+  (53 of 611 retired or left in between)
+The three-year range (lo-hi, 40 runs each; 160 players 30+ at year 10): 272 of 339 seasons inside it (80.2%; aimed at 80%)
+The career check: seed 2, 20 years; retirements: the (d4) draft, veterans' changes: yes, asks: yes, injuries' lasting costs: yes
+year  0 | 40s: mean age 27.3, 24-: 27.0%, 33+: 9.8%, 35+: 3.6%, 38+: 4, 40+: 1, oldest 40 | regulars and rotations 33+: 11.0% | regulars p50 51, 70+ 6.3%
+year  1 | 40s: mean age 27.7, 24-: 22.7%, 33+: 12.9%, 35+: 5.1%, 38+: 10, 40+: 1, oldest 40 | regulars and rotations 33+: 14.5% | regulars p50 51, 70+ 6.3%
+         a year: retired 22 (0 unsigned; final seasons announced 4.0), retirement age mean 35.0 (5+ seasons: mean 35.0, median 35) | cliffs 7.0, steps forward 5.0, back 10.0, breakouts 12.0, busts 17.0 | moved for good 39.0 (1B 37, LF 2), to the bullpen 4.0, refused 0.0 | signed from the pool 0, new veterans 31, promoted 116
+year  5 | 40s: mean age 28.5, 24-: 16.0%, 33+: 15.2%, 35+: 5.5%, 38+: 6, 40+: 1, oldest 40 | regulars and rotations 33+: 10.5% | regulars p50 49, 70+ 11.1%
+         a year: retired 85 (44 unsigned; final seasons announced 3.4), retirement age mean 34.1 (5+ seasons: mean 34.4, median 34) | cliffs 5.8, steps forward 5.8, back 10.2, breakouts 10.6, busts 12.0 | moved for good 19.4 (1B 95, LF 2), to the bullpen 2.6, refused 0.0 | signed from the pool 3, new veterans 28, promoted 91
+year 10 | 40s: mean age 28.7, 24-: 14.1%, 33+: 16.4%, 35+: 4.8%, 38+: 4, 40+: 1, oldest 40 | regulars and rotations 33+: 7.1% | regulars p50 50, 70+ 16.7%
+         a year: retired 108 (62 unsigned; final seasons announced 3.1), retirement age mean 34.1 (5+ seasons: mean 34.5, median 34) | cliffs 7.1, steps forward 6.0, back 12.1, breakouts 9.8, busts 10.4 | moved for good 18.0 (1B 176, LF 4), to the bullpen 3.7, refused 0.0 | signed from the pool 4, new veterans 29, promoted 95
+year 15 | 40s: mean age 28.6, 24-: 17.1%, 33+: 14.8%, 35+: 4.9%, 38+: 4, 40+: 1, oldest 40 | regulars and rotations 33+: 9.3% | regulars p50 50, 70+ 14.1%
+         a year: retired 119 (69 unsigned; final seasons announced 2.4), retirement age mean 34.2 (5+ seasons: mean 34.5, median 35) | cliffs 7.3, steps forward 6.1, back 12.9, breakouts 9.3, busts 10.5 | moved for good 16.7 (1B 245, LF 6), to the bullpen 3.3, refused 0.0 | signed from the pool 5, new veterans 33, promoted 95
+year 20 | 40s: mean age 28.6, 24-: 14.5%, 33+: 16.0%, 35+: 6.2%, 38+: 8, 40+: 1, oldest 41 | regulars and rotations 33+: 11.4% | regulars p50 51, 70+ 17.0%
+         a year: retired 122 (71 unsigned; final seasons announced 2.4), retirement age mean 34.3 (5+ seasons: mean 34.6, median 35) | cliffs 7.6, steps forward 6.3, back 13.1, breakouts 9.3, busts 10.2 | moved for good 16.6 (1B 325, LF 8), to the bullpen 3.0, refused 0.1 | signed from the pool 5, new veterans 34, promoted 95
+
+The 40s by age at the end (players, regulars and rotations, their mean overall): 21-22: 42 (8 regulars, 53) · 23-24: 120 (43 regulars, 56) · 25-26: 183 (76 regulars, 61) · 27-28: 243 (112 regulars, 59) · 29-30: 208 (77 regulars, 54) · 31-32: 201 (55 regulars, 54) · 33-34: 118 (27 regulars, 56) · 35-36: 56 (16 regulars, 50) · 37-38: 16 (4 regulars, 54) · 39-40: 1 (0 regulars, –) · 41-42: 1 (1 regulars, 52)
+Retirements by age (all 20 years): 30: 189, 31: 174, 32: 252, 33: 312, 34: 362, 35: 368, 36: 321, 37: 249, 38: 128, 39: 65, 40: 18, 41: 9
+Injuries' lasting costs: UCL tear (Tommy John surgery) 23.6 a year, torn ACL 1.8 a year, torn labrum 5.5 a year, torn Achilles tendon 0.4 a year; rating points lost each: mean 4.0
+
+"Next year about N" (players 30+ at year 10, 569 still in the league a year later):
+  read -4 or worse: 56 players, read -5.9, happened -5.9
+  read -3 or -2: 238 players, read -3.3, happened -3.5
+  read -1 to 0: 275 players, read -1.4, happened -1.8
+  (50 of 619 retired or left in between)
+The three-year range (lo-hi, 40 runs each; 160 players 30+ at year 10): 274 of 344 seasons inside it (79.7%; aimed at 80%)
+The career check: seed 3, 20 years; retirements: the (d4) draft, veterans' changes: yes, asks: yes, injuries' lasting costs: yes
+year  0 | 40s: mean age 27.2, 24-: 26.0%, 33+: 9.6%, 35+: 4.1%, 38+: 8, 40+: 0, oldest 39 | regulars and rotations 33+: 10.7% | regulars p50 51, 70+ 5.2%
+year  1 | 40s: mean age 27.6, 24-: 22.5%, 33+: 10.9%, 35+: 4.5%, 38+: 7, 40+: 1, oldest 40 | regulars and rotations 33+: 10.5% | regulars p50 51, 70+ 4.8%
+         a year: retired 29 (0 unsigned; final seasons announced 5.0), retirement age mean 35.2 (5+ seasons: mean 35.2, median 35) | cliffs 5.0, steps forward 7.0, back 8.0, breakouts 9.0, busts 8.0 | moved for good 31.0 (1B 31), to the bullpen 6.0, refused 0.0 | signed from the pool 1, new veterans 24, promoted 124
+year  5 | 40s: mean age 28.6, 24-: 15.2%, 33+: 15.0%, 35+: 6.4%, 38+: 7, 40+: 0, oldest 39 | regulars and rotations 33+: 7.4% | regulars p50 49, 70+ 11.1%
+         a year: retired 83 (44 unsigned; final seasons announced 3.4), retirement age mean 33.9 (5+ seasons: mean 34.2, median 34) | cliffs 8.0, steps forward 5.6, back 13.0, breakouts 10.4, busts 8.0 | moved for good 18.2 (1B 90, LF 1), to the bullpen 4.4, refused 0.0 | signed from the pool 3, new veterans 27, promoted 90
+year 10 | 40s: mean age 28.6, 24-: 16.3%, 33+: 17.0%, 35+: 5.7%, 38+: 1, 40+: 0, oldest 38 | regulars and rotations 33+: 5.2% | regulars p50 52, 70+ 20.4%
+         a year: retired 109 (62 unsigned; final seasons announced 2.8), retirement age mean 34.1 (5+ seasons: mean 34.4, median 34) | cliffs 9.3, steps forward 7.0, back 14.2, breakouts 10.4, busts 8.5 | moved for good 17.8 (1B 176, LF 2), to the bullpen 3.7, refused 0.0 | signed from the pool 4, new veterans 32, promoted 95
+year 15 | 40s: mean age 28.6, 24-: 15.5%, 33+: 16.9%, 35+: 4.7%, 38+: 3, 40+: 0, oldest 38 | regulars and rotations 33+: 9.0% | regulars p50 50, 70+ 18.5%
+         a year: retired 116 (67 unsigned; final seasons announced 2.9), retirement age mean 34.3 (5+ seasons: mean 34.5, median 35) | cliffs 9.1, steps forward 6.9, back 13.8, breakouts 11.3, busts 9.5 | moved for good 17.9 (1B 263, LF 5), to the bullpen 3.6, refused 0.0 | signed from the pool 4, new veterans 33, promoted 96
+year 20 | 40s: mean age 28.7, 24-: 15.5%, 33+: 17.0%, 35+: 4.4%, 38+: 3, 40+: 0, oldest 38 | regulars and rotations 33+: 11.0% | regulars p50 54, 70+ 19.3%
+         a year: retired 121 (70 unsigned; final seasons announced 2.5), retirement age mean 34.3 (5+ seasons: mean 34.6, median 35) | cliffs 9.1, steps forward 7.2, back 15.0, breakouts 10.7, busts 9.6 | moved for good 17.4 (1B 341, LF 6), to the bullpen 3.5, refused 0.0 | signed from the pool 4, new veterans 35, promoted 95
+
+The 40s by age at the end (players, regulars and rotations, their mean overall): 21-22: 39 (12 regulars, 52) · 23-24: 135 (45 regulars, 57) · 25-26: 161 (83 regulars, 59) · 27-28: 224 (107 regulars, 61) · 29-30: 235 (80 regulars, 58) · 31-32: 193 (44 regulars, 58) · 33-34: 151 (36 regulars, 55) · 35-36: 39 (9 regulars, 56) · 37-38: 14 (1 regulars, 57)
+Retirements by age (all 20 years): 30: 196, 31: 169, 32: 255, 33: 293, 34: 361, 35: 354, 36: 310, 37: 249, 38: 139, 39: 69, 40: 21, 41: 2, 42: 1
+Injuries' lasting costs: torn labrum 6.0 a year, UCL tear (Tommy John surgery) 26.9 a year, torn ACL 1.9 a year, torn Achilles tendon 0.7 a year; rating points lost each: mean 3.9
+
+"Next year about N" (players 30+ at year 10, 544 still in the league a year later):
+  read -4 or worse: 70 players, read -5.9, happened -6.1
+  read -3 or -2: 243 players, read -3.4, happened -3.6
+  read -1 to 0: 231 players, read -1.4, happened -1.6
+  (51 of 595 retired or left in between)
+The three-year range (lo-hi, 40 runs each; 160 players 30+ at year 10): 271 of 339 seasons inside it (79.9%; aimed at 80%)
+The career check: seed 1, 20 years; retirements: (d2)'s stand-in, veterans' changes: yes, asks: yes, injuries' lasting costs: yes
+year  0 | 40s: mean age 27.2, 24-: 27.3%, 33+: 9.6%, 35+: 4.2%, 38+: 7, 40+: 1, oldest 40 | regulars and rotations 33+: 11.0% | regulars p50 52, 70+ 5.2%
+year  1 | 40s: mean age 27.6, 24-: 21.1%, 33+: 10.8%, 35+: 4.5%, 38+: 5, 40+: 0, oldest 39 | regulars and rotations 33+: 11.4% | regulars p50 52, 70+ 5.9%
+         a year: retired 69 (0 unsigned; final seasons announced 0.0), retirement age mean 33.7 (5+ seasons: mean 33.7, median 33) | cliffs 3.0, steps forward 2.0, back 9.0, breakouts 10.0, busts 16.0 | moved for good 29.0 (1B 28, LF 1), to the bullpen 3.0, refused 0.0 | signed from the pool 0, new veterans 62, promoted 109
+year  5 | 40s: mean age 28.6, 24-: 14.0%, 33+: 13.3%, 35+: 4.7%, 38+: 6, 40+: 1, oldest 40 | regulars and rotations 33+: 6.9% | regulars p50 50, 70+ 14.1%
+         a year: retired 123 (33 unsigned; final seasons announced 0.0), retirement age mean 32.9 (5+ seasons: mean 33.2, median 33) | cliffs 6.0, steps forward 4.6, back 10.4, breakouts 10.0, busts 14.0 | moved for good 17.8 (1B 86, LF 3), to the bullpen 1.2, refused 0.0 | signed from the pool 1, new veterans 76, promoted 84
+year 10 | 40s: mean age 28.7, 24-: 13.3%, 33+: 17.4%, 35+: 5.1%, 38+: 3, 40+: 0, oldest 38 | regulars and rotations 33+: 10.5% | regulars p50 49, 70+ 13.0%
+         a year: retired 159 (52 unsigned; final seasons announced 0.0), retirement age mean 32.8 (5+ seasons: mean 33.1, median 33) | cliffs 6.8, steps forward 6.3, back 11.8, breakouts 10.2, busts 11.5 | moved for good 16.5 (1B 160, LF 5), to the bullpen 1.4, refused 0.0 | signed from the pool 2, new veterans 89, promoted 91
+year 15 | 40s: mean age 28.4, 24-: 14.8%, 33+: 11.6%, 35+: 3.7%, 38+: 2, 40+: 0, oldest 38 | regulars and rotations 33+: 8.1% | regulars p50 50, 70+ 15.6%
+         a year: retired 176 (58 unsigned; final seasons announced 0.0), retirement age mean 32.8 (5+ seasons: mean 33.2, median 33) | cliffs 7.1, steps forward 7.0, back 13.1, breakouts 10.7, busts 10.1 | moved for good 16.3 (1B 237, LF 7), to the bullpen 1.5, refused 0.1 | signed from the pool 2, new veterans 98, promoted 93
+year 20 | 40s: mean age 28.5, 24-: 12.9%, 33+: 13.1%, 35+: 4.9%, 38+: 1, 40+: 0, oldest 38 | regulars and rotations 33+: 12.6% | regulars p50 48, 70+ 18.9%
+         a year: retired 182 (61 unsigned; final seasons announced 0.0), retirement age mean 32.7 (5+ seasons: mean 33.2, median 33) | cliffs 7.2, steps forward 6.5, back 14.3, breakouts 10.9, busts 9.9 | moved for good 16.2 (1B 316, LF 8), to the bullpen 1.3, refused 0.1 | signed from the pool 2, new veterans 102, promoted 93
+
+The 40s by age at the end (players, regulars and rotations, their mean overall): 21-22: 48 (13 regulars, 54) · 23-24: 102 (24 regulars, 56) · 25-26: 198 (93 regulars, 61) · 27-28: 236 (92 regulars, 55) · 29-30: 271 (89 regulars, 55) · 31-32: 186 (55 regulars, 52) · 33-34: 98 (40 regulars, 50) · 35-36: 50 (12 regulars, 55) · 37-38: 9 (1 regulars, 54)
+Retirements by age (all 20 years): 30: 878, 31: 599, 32: 557, 33: 378, 34: 318, 35: 246, 36: 280, 37: 204, 38: 124, 39: 43, 40: 12, 41: 4
+Injuries' lasting costs: UCL tear (Tommy John surgery) 22.1 a year, torn labrum 5.7 a year, torn Achilles tendon 0.9 a year, torn ACL 2.8 a year; rating points lost each: mean 4.4
+
+"Next year about N" (players 30+ at year 10, 511 still in the league a year later):
+  read -4 or worse: 65 players, read -5.8, happened -5.6
+  read -3 or -2: 237 players, read -3.3, happened -3.7
+  read -1 to 0: 209 players, read -1.6, happened -2.1
+  (125 of 636 retired or left in between)
+The three-year range (lo-hi, 40 runs each; 160 players 30+ at year 10): 240 of 298 seasons inside it (80.5%; aimed at 80%)
