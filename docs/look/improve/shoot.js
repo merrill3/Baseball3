@@ -18,7 +18,7 @@ const SHOTS = [
   { name: 'desktop-light-full', w: 1280, h: 800, scheme: 'light', style: 'seam', full: true },
   { name: 'desktop-dark', w: 1280, h: 800, scheme: 'dark', style: 'skyline' },
   { name: 'desktop-winter', w: 1280, h: 800, scheme: 'dark', style: 'jersey', q: '&phase=winter', full: true },
-  { name: 'desktop-subject', w: 1280, h: 800, scheme: 'light', style: 'jersey', hash: '#/improve/trades' }
+  { name: 'desktop-subject', w: 1280, h: 800, scheme: 'light', style: 'jersey', hash: '#/office/trades' }
 ];
 
 (async () => {
@@ -31,7 +31,7 @@ const SHOTS = [
     const errors = [];
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', (e) => errors.push(String(e)));
-    await page.goto(URL + '?style=' + s.style + (s.q || '') + (s.hash || '#/improve'));
+    await page.goto(URL + '?style=' + s.style + (s.q || '') + (s.hash || '#/office'));
     await page.waitForSelector('html[data-ready="1"]', { timeout: 30000 });
     await page.waitForTimeout(400);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>Improve Team · Diamond Dash (sample)</title>
-  <!-- Improve Team's main page (the overview), a sample for planning session (d) (Session 52). It runs the game's own shell and
+  <title>Front Office · Diamond Dash (sample)</title>
+  <!-- The Front Office's main page (named Improve Team until the owner's choice in Session 52) (the overview), a sample for planning session (d) (Session 52). It runs the game's own shell and
        code on the Library sample's real season (../library/data.js) without touching your saves: the franchise lives in memory only, and the settings it reads are kept
        for this visit only. Address options: ?style=skyline|seam|pinstripes|jersey (the Home style's header band), then
-       ?phase=winter (the same page on a made-up offseason day), then #/improve (the overview) or any Improve Team address
+       ?phase=winter (the same page on a made-up offseason day), then #/office (the overview) or any Front Office address
        from notes.md's page map. Open it from disk. -->
   <script>
     // Settings for this visit only (never the game's own localStorage): ?style=... picks the Home style.
@@ -83,7 +83,7 @@
       B3.store.kind = 'memory';
       B3.itSample.paperPage = function (view, text, sub, crumb) {
         var head = el('header', 'page-head');
-        if (crumb) { var c = el('div', 'crumb'); c.append(B3.dom.link('Improve Team ›', '#/improve')); head.append(c); }
+        if (crumb) { var c = el('div', 'crumb'); c.append(B3.dom.link('Front Office ›', '#/office')); head.append(c); }
         head.append(el('h1', 'page-title', text));
         if (sub) head.append(el('p', 'page-sub', sub));
         var band = el('div', 'band'), body = el('div', 'page-body');
@@ -93,8 +93,8 @@
         if (style.band) style.band(band, B3.home.content(F.league, F.season));
         return body;
       };
-      B3.router.page('improve', {
-        title: 'Improve Team', tab: 'improve',
+      B3.router.page('office', {
+        title: 'Front Office', tab: 'improve',
         render: function (view, route) {
           var F = B3.franchise.get();
           if (!route.parts.length) B3.itSample.mainPage(view, F); else B3.itSample.mapPage(view, route);
@@ -104,6 +104,15 @@
         title: 'Offseason', tab: 'home',
         render: function (view, route) { B3.itSample.mapPage(view, { parts: ['offseason'], path: route.path }); }
       });
+      // The tab's new name (owner's choice, Session 52): the shell's tab still says Improve Team until step 3.3, so the sample
+      // relabels it and points it at #/office.
+      new MutationObserver(function () {
+        document.querySelectorAll('a[href="#/improve"]').forEach(function (a) {
+          a.setAttribute('href', '#/office');
+          a.childNodes.forEach(function (n) { if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace('Improve Team', 'Front Office').replace(/^Improve$/, 'Office'); });
+          a.querySelectorAll('span').forEach(function (n) { n.textContent = n.textContent.replace('Improve Team', 'Front Office').replace(/^Improve$/, 'Office'); });
+        });
+      }).observe(document.body, { childList: true, subtree: true });
       var bytes = Uint8Array.from(atob(window.LIB_SAMPLE.gz), function (ch) { return ch.charCodeAt(0); });
       var app = document.getElementById('app');
       var view = B3.shell.mount(app);
@@ -112,7 +121,7 @@
         .then(function () { return B3.franchise.readImport(new Blob([bytes])); })
         .then(function (x) { return B3.franchise.useImport(x.save); })
         .then(function () {
-          if (!/^#\/improve/.test(location.hash)) location.replace(location.href.replace(/#.*$/, '') + '#/improve');
+          if (!/^#\/office/.test(location.hash)) location.replace(location.href.replace(/#.*$/, '') + '#/office');
           B3.router.start(view, B3.shell.onPage);
           document.documentElement.dataset.ready = '1';
         })

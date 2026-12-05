@@ -1,6 +1,6 @@
-// Improve Team's main page (the overview): a sample for M3's planning session (d) (Session 52). It runs inside the real shell
+// The Front Office's main page (the overview; the area was named Improve Team until the owner renamed it in Session 52): a sample for M3's planning session (d) (Session 52). It runs inside the real shell
 // (the top bar, the tabs, Settings, each Home style's header band) on the Library sample's real season (../library/data.js:
-// seed 1, the New York Bodegas on Sunday, July 4, 2027) and draws only the overview; every other Improve Team address shows
+// seed 1, the New York Bodegas on Sunday, July 4, 2027) and draws only the overview; every other Front Office address shows
 // its entry in the page map (notes.md). Nothing in the game's code changes. Every wording, number and layout here is
 // Claude's default, for the owner to keep or change.
 //
@@ -221,9 +221,9 @@
     c.append(h('p', { class: 'it-now' }, el('b', null, 'Free agency, day 15'), el('span', 'muted', ' · Monday, November 22 · the offseason calendar\'s step')));
     const o = S.org[S.user], arb = o.active.concat(o.reserves).filter((id) => contract(pl(id)).kind === 'arb');
     const ul = el('ul', 'list it-todo');
-    ul.append(h('li', null, el('b', null, 'Tender or non-tender ' + arb.length + ' arbitration players'), el('span', 'muted', 'By Thursday, December 2.'), link('Your contracts ›', '#/improve', 'it-act')));
-    ul.append(h('li', null, el('b', null, 'One offer out'), el('span', 'muted', 'He answers in 2 days; 3 other teams are in.'), link('Free agency ›', '#/improve/free-agency', 'it-act')));
-    ul.append(h('li', null, el('b', null, 'Two teams asked about your players'), el('span', 'muted', 'Their offers wait 3 days.'), link('Trades ›', '#/improve/trades', 'it-act')));
+    ul.append(h('li', null, el('b', null, 'Tender or non-tender ' + arb.length + ' arbitration players'), el('span', 'muted', 'By Thursday, December 2.'), link('Your contracts ›', '#/office', 'it-act')));
+    ul.append(h('li', null, el('b', null, 'One offer out'), el('span', 'muted', 'He answers in 2 days; 3 other teams are in.'), link('Free agency ›', '#/office/free-agency', 'it-act')));
+    ul.append(h('li', null, el('b', null, 'Two teams asked about your players'), el('span', 'muted', 'Their offers wait 3 days.'), link('Trades ›', '#/office/trades', 'it-act')));
     c.append(ul);
     c.append(el('p', 'note', 'A sample of the winter page: the day and these items are made up; the rosters are July\'s.'));
     return c;
@@ -254,7 +254,7 @@
       const who = n.r.id ? [plink(n.r.id), ' (' + n.r.v + ' there)'] : [(n.k === 'SP' ? 'Your five average ' : 'Your best four average ') + n.r.v];
       li.append(el('strong', 'it-item-head', POS_NAME[n.k] + ': ' + ord(n.r.rank) + ' of 30'));
       const p = el('p', 'it-item-body'); p.append.apply(p, who); p.append('.');
-      li.append(p, link((WINTER ? 'Sign ' : 'Find ') + POS_ONE[n.k] + ' ›', '#/improve/' + (WINTER ? 'free-agency' : 'trades') + '/find/' + n.k.toLowerCase(), 'it-act'));
+      li.append(p, link((WINTER ? 'Sign ' : 'Find ') + POS_ONE[n.k] + ' ›', '#/office/' + (WINTER ? 'free-agency' : 'trades') + '/find/' + n.k.toLowerCase(), 'it-act'));
       ul.append(li);
     }
     if (!N.out.length) ul.append(h('li', { class: 'muted' }, 'Every spot ranks in the top third: nothing pressing.'));
@@ -287,7 +287,7 @@
       c.append(ul);
     }
     if (!any) c.append(el('p', 'muted', 'Nobody out there beats what you have at your needs.'));
-    c.append(link((WINTER ? 'Free agency' : 'The trade desk') + ' ›', '#/improve/' + (WINTER ? 'free-agency' : 'trades'), 'more'));
+    c.append(link((WINTER ? 'Free agency' : 'The trade desk') + ' ›', '#/office/' + (WINTER ? 'free-agency' : 'trades'), 'more'));
     return c;
   }
 
@@ -299,7 +299,7 @@
     for (const x of year(L)) {
       if (x.now) past = false;
       const li = h('li', { class: (x.now ? 'now' : past ? 'past' : '') + (x.key ? ' key' : '') }, el('span', 'it-when', x.when),
-        x.page !== undefined && !x.now ? link(x.what + ' ›', '#/improve' + (x.page ? '/' + x.page : ''), 'it-what') : el('span', 'it-what', x.what));
+        x.page !== undefined && !x.now ? link(x.what + ' ›', '#/office' + (x.page ? '/' + x.page : ''), 'it-what') : el('span', 'it-what', x.what));
       ol.append(li);
     }
     c.append(ol, link('The offseason calendar ›', '#/offseason', 'more'));
@@ -330,13 +330,13 @@
     return c;
   }
 
-  // The page bar (every Improve Team page) and the calendar's link beside it.
+  // The page bar (every Front Office page) and the calendar's link beside it.
   function bar(cur) {
     const wrap = el('div', 'it-top');
     const nav = el('nav', 'lib-bar it-bar');
-    nav.setAttribute('aria-label', 'Improve Team');
+    nav.setAttribute('aria-label', 'Front Office');
     for (const p of PAGES) {
-      const a = link(p.name, '#/improve' + (p.k ? '/' + p.k : ''), 'lib-bar-a' + (p.k === 'development' ? ' later' : ''));
+      const a = link(p.name, '#/office' + (p.k ? '/' + p.k : ''), 'lib-bar-a' + (p.k === 'development' ? ' later' : ''));
       if (p.k === cur) a.setAttribute('aria-current', 'page');
       nav.append(a);
     }
@@ -352,7 +352,7 @@
     const L = Fr.league, S = Fr.season;
     index(L, S);
     const C = B3.home.content(L, S);
-    const body = B3.itSample.paperPage(view, 'Improve Team', WINTER ? 'The ' + C.team.full + ' in the offseason: free agents, trades and your contracts.'
+    const body = B3.itSample.paperPage(view, 'Front Office', WINTER ? 'The ' + C.team.full + ' in the offseason: free agents, trades and your contracts.'
       : 'The ' + C.team.full + ': which way to go, what you need, and who could fill it.');
     body.classList.add('it');
     body.append(bar(''));
@@ -368,7 +368,7 @@
   // Any other address: its entry in the page map, so the sample can be clicked through.
   function mapPage(view, route) {
     const k = route.parts[0];
-    const p = PAGES.find((x) => x.k === k) || (k === 'offseason' ? { name: 'The offseason calendar', line: 'The winter day by day (M6): each step opens its Improve Team page. From the final out to Opening Day it takes Home\'s place.' } : { name: k, line: '' });
+    const p = PAGES.find((x) => x.k === k) || (k === 'offseason' ? { name: 'The offseason calendar', line: 'The winter day by day (M6): each step opens its Front Office page. From the final out to Opening Day it takes Home\'s place.' } : { name: k, line: '' });
     const body = B3.itSample.paperPage(view, p.name, p.line, true);
     body.classList.add('it');
     body.append(bar(k));
