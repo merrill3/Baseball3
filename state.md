@@ -467,3 +467,13 @@ The owner saw a third baseman with a game at catcher. Two bugs in `B3.staff.game
 The owner's request: "European branched last names, like Buehler or Scherzer or Kershaw". Built in `js/core/names.js`: a new list, `LAST.eu`, of 190 European-rooted American last names (German, Swiss and Austrian; Polish, Czech, Hungarian and Ukrainian; Scandinavian; northern English), none already in the other lists; American ('us') players draw from it about 15% of the time (`GROUPS.us.euroLast`), with an American first name. `js/core/realnames.js` rebuilt from the Chadwick Bureau register (5,222 real names now blocked, was 5,111). A test checks the list and the share. The new names shift the random stream, so a seeded test (`overall.test.js`, the average regular is 50 at each position) drew a 2B mean of 44.9 by chance; its league is now 120 organizations (was 60) to cut that noise. DESIGN.md section 6 updated.
 Claude's defaults: the list and the 15% share; the owner's three examples and other very distinctive famous-player names (e.g. Verlander, Mauer, Schilling, Sandberg) left out, so no player reads as a copy of a real one. New leagues get the new names; saved leagues keep their players' names.
 **Merged** into `main` with the owner's OK (a merge commit; `main` had sections 118–120 from the two other Session 62s, so this one is numbered 121). Next: as in section 119.
+
+## 122. Session 63 (Dec 5, 2026; branch `ccr-9e5f5e3f-nu48hp`, started from `main`): the shading's colors
+- **Bug (owner's note): a hitter's low whiff % shaded red.** The batting diagnostics shared the pitching columns without their "lower is better" flags. A hitter's Whiff%, Chase%, SL chase% and LA SD are now lower-is-better (as the Reference says), which fixes the shading on the Library's tables and a player's page and sorts those columns best-first. The pitching side was already right.
+- **No beige, one even spectrum** (owner's request): the eleven hues now climb evenly, deep red → red → red-orange → orange → amber → pale yellow (the middle 20%) → yellow-green → lime → green → deeper green → deep green; the middle mixed thinner (22%, was beige at 30%). Steps and cutoffs unchanged. Claude's defaults: the hues and the middle's strength.
+- **Tests:** test.js (207), boot-check and library-check pass (gametest not needed: no engine change).
+
+- **Merged** into `main` with the owner's OK (a merge commit; `main` had sections 120–121 from the parallel Session 62s, so this one is numbered 122).
+
+## 123. Hand-off for Session 64
+Branch `ccr-9e5f5e3f-nu48hp`, merged into `main`. Then as section 119: the owner clicks around (M3's gate), then M4's plan check and short interview.

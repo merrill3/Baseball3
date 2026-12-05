@@ -251,7 +251,9 @@
         col('wRCplus', 'wRC+', 'wrc-plus', C0), col('ISO', 'ISO', 'iso', C3), col('BABIP', 'BABIP', 'babip', C3),
         col('Kp', 'K%', 'k-pct', Object.assign({ low: true }, C1)), col('BBp', 'BB%', 'bb-pct', C1), col('bsr', 'BsR', 'baserunning-runs', SG),
         col('WAR', 'WAR', 'war', C1)],
-      diagnostics: [NAME, TEAM, POS].concat(DIAG_COLS)
+      // Lower is better for a hitter: fewer chases and whiffs, a tighter launch-angle band (the Reference's entries; the flags were
+      // missing, so a low whiff % was shaded red: a bug the owner found, Session 63).
+      diagnostics: [NAME, TEAM, POS].concat(DIAG_COLS.map((c) => Object.assign({}, c, { low: ['slch', 'chase', 'whiff', 'lasd'].indexOf(c.k) >= 0 })))
     },
     pitching: {
       standard: [NAME, TEAM, POS, col('G', 'G', 'g'), col('GS', 'GS', 'gs'), col('W', 'W', 'w'), col('L', 'L', 'l', { low: true }),
@@ -438,8 +440,8 @@
       return out;
     });
   }
-  // A cell's shade (owner's requests, Session 61: more colors, the middle beige; the steps Claude's default): 5 to 1 better than
-  // the league (the top 4%, 10%, 20%, 30%, 40%), -1 to -5 worse (the bottom 40%, 30%, 20%, 10%, 4%), 0 the middle 20% (beige);
+  // A cell's shade (owner's requests, Session 61: more colors; the steps Claude's default): 5 to 1 better than
+  // the league (the top 4%, 10%, 20%, 30%, 40%), -1 to -5 worse (the bottom 40%, 30%, 20%, 10%, 4%), 0 the middle 20% (yellow);
   // null when the cell isn't shaded.
   const CUTS = [0.04, 0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.9, 0.96];
   function shade(c, s, v) {
