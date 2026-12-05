@@ -42,7 +42,9 @@
 // - Planned days off: each regular owes rest at (1 - his share of starts) a team game and sits when he owes a full game,
 //   catchers at REST.share.C (about 126 of 162), the rest at REST.share.any (about 155), REST.old.less less from age
 //   REST.old.age, each a little apart (REST.jitter, fixed by his id). At most one non-catcher sits a game; the catcher may sit
-//   with him. Who owes most sits first.
+//   with him, but only with another healthy catcher on hand (Session 62's bug fix). Who owes most sits first.
+// - The catcher out or resting with no free catcher on hand: a catcher starting elsewhere (a regular at first or DH) moves
+//   behind the plate and his spot is filled as any other (Session 62's bug fix: a non-catcher had caught instead).
 // - Substitutes: the best bench player at the open position by his overall there, after the position-move cost below; the
 //   designated hitter's spot to the best bat left. With nobody able, anyone left (a resting regular too) at his usual cost
 //   where he can play the position, else at MOVE.emergency (MOVE.catcher behind the plate). A regular moved off his own
@@ -284,6 +286,8 @@
     let others = 0;
     for (const x of owe) {
       if (x.pos !== 'C') { if (others >= REST.maxSit) continue; others++; }
+      // The catcher rests only with another healthy catcher on hand (else a non-catcher would catch).
+      else if (!hitters.some((id) => id !== x.id && P(id).pos === 'C' && healthy(id))) continue;
       info.sat.push(x.id);
     }
     // The lineup: each position's starter unless he is out, resting or gone, else the best substitute there (with your card,
@@ -292,6 +296,13 @@
     for (const x of starters) {
       const id = x.id, cost = hitters.indexOf(id) >= 0 ? moveCost(P(id), x.pos) : null; // a regular off his position pays its cost (Session 41)
       if (cost !== null && healthy(id) && info.sat.indexOf(id) < 0 && !used[id]) { slot[x.pos] = { id: id, cost: cost }; used[id] = true; }
+    }
+    // The catcher out or resting and no free catcher on hand, but a catcher starting elsewhere (a regular at first or DH):
+    // he moves behind the plate and his spot is filled below, so nobody catches out of position while a catcher plays.
+    const freeC = (id) => !used[id] && hitters.indexOf(id) >= 0 && P(id).pos === 'C' && healthy(id) && info.sat.indexOf(id) < 0;
+    if (!slot.C && !hitters.some(freeC)) {
+      const pos = Object.keys(slot).find((k) => P(slot[k].id).pos === 'C');
+      if (pos) { slot.C = { id: slot[pos].id, cost: 0 }; delete slot[pos]; }
     }
     const order = card ? (o.bench || []).concat(hitters.filter((id) => (o.bench || []).indexOf(id) < 0)) : null;
     for (const pos of FILL) {
