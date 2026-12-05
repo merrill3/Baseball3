@@ -126,19 +126,8 @@
     return out;
   }
 
-  function moveText(L, m) {
-    const who = pname(L, m.id), other = m.for || m.better;
-    const lists = { DTD: 'day-to-day', IL10: 'the 10-day IL', IL15: 'the 15-day IL', IL60: 'the 60-day IL' };
-    switch (m.kind) {
-      case 'IL': return who + ' to ' + (lists[m.list] || 'the injured list');
-      case 'activate': return who + ' back from the injured list';
-      case 'recall': return who + ' called up' + (m.for ? ' in place of ' + pname(L, m.for) : m.better ? ' to replace ' + pname(L, m.better) : m.emergency ? ' (an emergency)' : '');
-      case 'option': return who + ' sent down';
-      case 'sign': return who + ' signed (an emergency signing)';
-      case 'release': return who + ' released';
-      default: return who + ': ' + m.kind + (other ? ' (' + pname(L, other) + ')' : '');
-    }
-  }
+  // A move in words: B3.library's (step 3.2 moved it there, so the Library and Manage Team's alerts share it).
+  function moveText(L, m) { return B3.library.moveText(L, m); }
 
   // ---- News ----
   function notable(S, tid) {
