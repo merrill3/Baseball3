@@ -194,8 +194,8 @@
       else {
         const ul = el('ul', 'list alert-list');
         for (const a of list) {
-          if (a.kind === 'injury') ul.append(h('li', { class: 'alert-injury' }, el('strong', null, a.name), ': ' + a.text + (/out for the season/.test(a.text) ? '' : ' · ' + a.backLabel)));
-          else ul.append(h('li', { class: 'alert-move' }, el('span', 'when', B3.calendar.label(a.day, 'md')), ' ', a.text));
+          if (a.kind === 'injury') ul.append(h('li', { class: 'alert-injury' }, h('strong', null, link(a.name, '#/library/players/' + a.id)), ': ' + a.text + (/out for the season/.test(a.text) ? '' : ' · ' + a.backLabel)));
+          else ul.append(h('li', { class: 'alert-move' }, el('span', 'when', B3.calendar.label(a.day, 'md')), ' ', link(a.text, '#/library/players/' + a.id, 'news-a')));
         }
         c.append(ul);
       }

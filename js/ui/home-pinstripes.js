@@ -324,7 +324,7 @@
       const ul = el('ul');
       for (const x of c.news) {
         const t = x.team ? L.byId(x.team) : null;
-        ul.append(h('li', { class: fresh ? 'fresh' : null }, t ? chip(t.colors) : null, x.text));
+        ul.append(h('li', { class: fresh ? 'fresh' : null }, t ? chip(t.colors) : null, B3.lib.newsText(x)));
       }
       kids.push(ul);
     }
@@ -342,7 +342,7 @@
         h('td', null, r.W + '-' + r.L), h('td', null, r.gb), h('td', { class: 'ps-l10' }, swatch(r.recent, t.colors, r.last10))));
     }
     tb.append(body);
-    box.replaceChildren(el('h2', 'ps-caps', c.place.division), tb, B3.dom.link('Full standings ›', '#/library', 'ps-more'));
+    box.replaceChildren(el('h2', 'ps-caps', c.place.division), tb, B3.dom.link('Full standings ›', '#/library/standings', 'ps-more'));
   }
 
   function recLine(box, c) {

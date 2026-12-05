@@ -27,7 +27,8 @@
 //   B3.home.alerts(L, S, id)     your team's alerts, for Manage Team's list: the injured now ({ kind: 'injury', id, name, text,
 //                                list, back, backLabel }) and the staff's moves of the last ALERT_DAYS days ({ kind: 'move', day,
 //                                id, text }), injuries first
-//   B3.home.news(L, S, opts)     the league's news, newest first, at most opts.max (NEWS_MAX): [{ day, kind, text, team }]
+//   B3.home.news(L, S, opts)     the league's news, newest first, at most opts.max (NEWS_MAX): [{ day, kind, text, team, player,
+//                                game }] (player and game: the ids an item is about, or null; the Library links them, step 3.2)
 //   B3.home.ord(n)               '1st', '2nd', ...
 //
 // Every rule here is Claude's default (Session 45) unless marked:
@@ -144,7 +145,7 @@
     opts = opts || {};
     const max = opts.max === undefined ? NEWS_MAX : opts.max;
     const out = [];
-    const add = (day, kind, text, tm, w) => out.push({ day: day, kind: kind, text: text, team: tm || null, w: w || 0 });
+    const add = (day, kind, text, tm, w, more) => out.push(Object.assign({ day: day, kind: kind, text: text, team: tm || null, w: w || 0, player: null, game: null }, more || {}));
     const brk = L.schedule.breakDays || [];
     const regEnd = S.days - 1;
 
@@ -171,27 +172,27 @@
           const code = bt.code || bt.id, opp = teams[1 - side];
           if (recent && bt.H === 0 && opp.pitching.reduce((a, p) => a + p.outs, 0) >= 27) {
             const ps = opp.pitching;
-            add(dayBox.day, 'feat', (ps.length === 1 ? ps[0].name + ' (' + (opp.code || opp.id) + ') threw a no-hitter' : 'A combined no-hitter by ' + team(L, opp.id).full) + ' against ' + team(L, bt.id).full + '.', opp.id, 80);
+            add(dayBox.day, 'feat', (ps.length === 1 ? ps[0].name + ' (' + (opp.code || opp.id) + ') threw a no-hitter' : 'A combined no-hitter by ' + team(L, opp.id).full) + ' against ' + team(L, bt.id).full + '.', opp.id, 80, { game: gm.id, player: ps.length === 1 ? ps[0].id : null });
           }
           for (const l of bt.batting) {
             if (recent) {
               const singles = l.H - l['2B'] - l['3B'] - l.HR;
-              if (l.HR >= 3) add(dayBox.day, 'feat', l.name + ' (' + code + ') hit ' + l.HR + ' home runs in a game.', bt.id, 60);
-              else if (singles > 0 && l['2B'] > 0 && l['3B'] > 0 && l.HR > 0) add(dayBox.day, 'feat', l.name + ' (' + code + ') hit for the cycle.', bt.id, 70);
+              if (l.HR >= 3) add(dayBox.day, 'feat', l.name + ' (' + code + ') hit ' + l.HR + ' home runs in a game.', bt.id, 60, { player: l.id, game: gm.id });
+              else if (singles > 0 && l['2B'] > 0 && l['3B'] > 0 && l.HR > 0) add(dayBox.day, 'feat', l.name + ' (' + code + ') hit for the cycle.', bt.id, 70, { player: l.id, game: gm.id });
             }
             const t = tot('bat', l.id, 'bat');
             for (const k in MILESTONES.bat) {
               const now = t[k] || 0, before = now - (l[k] || 0);
-              if (recent) for (const m of MILESTONES.bat[k]) if (before < m && now >= m) add(dayBox.day, 'milestone', l.name + ' (' + code + ') reached ' + m + ' ' + WORDS[k] + (WORDS[k] === 'RBI' ? '' : 's') + '.', bt.id, 40 + m / 10);
+              if (recent) for (const m of MILESTONES.bat[k]) if (before < m && now >= m) add(dayBox.day, 'milestone', l.name + ' (' + code + ') reached ' + m + ' ' + WORDS[k] + (WORDS[k] === 'RBI' ? '' : 's') + '.', bt.id, 40 + m / 10, { player: l.id, game: gm.id });
               t[k] = before;
             }
           }
           for (const l of bt.pitching) {
-            if (recent && l.K >= 14) add(dayBox.day, 'feat', l.name + ' (' + code + ') struck out ' + l.K + '.', bt.id, 55);
+            if (recent && l.K >= 14) add(dayBox.day, 'feat', l.name + ' (' + code + ') struck out ' + l.K + '.', bt.id, 55, { player: l.id, game: gm.id });
             const t = tot('pit', l.id);
             for (const k in MILESTONES.pit) {
               const now = t[k] || 0, before = now - (l[k] || 0);
-              if (recent) for (const m of MILESTONES.pit[k]) if (before < m && now >= m) add(dayBox.day, 'milestone', l.name + ' (' + code + ') reached ' + m + ' ' + WORDS[k] + 's.', bt.id, 40 + m / 10);
+              if (recent) for (const m of MILESTONES.pit[k]) if (before < m && now >= m) add(dayBox.day, 'milestone', l.name + ' (' + code + ') reached ' + m + ' ' + WORDS[k] + 's.', bt.id, 40 + m / 10, { player: l.id, game: gm.id });
               t[k] = before;
             }
           }
@@ -212,17 +213,17 @@
     for (const x of S.injLog || []) {
       if (x.day < from || x.list === 'DTD' || !notable(S, x.team)[x.id]) continue;
       const big = x.list === 'IL60' || x.season;
-      hurt.push({ day: x.day, text: pname(L, x.id) + ' (' + x.team + '): ' + B3.injury.text(x).replace(/^./, (c) => c.toLowerCase()) + '.', team: x.team, w: big ? 35 : 20 });
+      hurt.push({ day: x.day, text: pname(L, x.id) + ' (' + x.team + '): ' + B3.injury.text(x).replace(/^./, (c) => c.toLowerCase()) + '.', team: x.team, w: big ? 35 : 20, id: x.id });
     }
     hurt.sort((a, b) => b.day - a.day || b.w - a.w);
-    for (const x of hurt.slice(0, NEWS_INJURIES)) add(x.day, 'injury', x.text, x.team, x.w);
+    for (const x of hurt.slice(0, NEWS_INJURIES)) add(x.day, 'injury', x.text, x.team, x.w, { player: x.id });
     for (const m of S.moves || []) {
       if (m.day < from || m.kind !== 'sign') continue;
-      add(m.day, 'move', 'The ' + team(L, m.team).full + ' signed ' + pname(L, m.id) + ' (an emergency signing).', m.team, 15);
+      add(m.day, 'move', 'The ' + team(L, m.team).full + ' signed ' + pname(L, m.id) + ' (an emergency signing).', m.team, 15, { player: m.id });
     }
 
     out.sort((a, b) => b.day - a.day || b.w - a.w);
-    return out.slice(0, max).map((x) => ({ day: x.day, kind: x.kind, text: x.text, team: x.team }));
+    return out.slice(0, max).map((x) => ({ day: x.day, kind: x.kind, text: x.text, team: x.team, player: x.player, game: x.game }));
   }
 
   function postText(L, S) {

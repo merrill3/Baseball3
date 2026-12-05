@@ -44,7 +44,7 @@
     const F = B3.franchise.get();
     if (c.today.kind === 'over') {
       const a = el('div', 'after');
-      a.append(B3.dom.link('Final standings ›', '#/library', 'btn go'), B3.dom.link('Season leaders ›', '#/library', 'btn'));
+      a.append(B3.dom.link('Final standings ›', '#/library/standings', 'btn go'), B3.dom.link('Season leaders ›', '#/library/leaders', 'btn'));
       box.append(a);
       return box;
     }

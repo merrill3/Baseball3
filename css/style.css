@@ -70,6 +70,10 @@ body {
 button, input, select { font: inherit; color: inherit; }
 a { color: inherit; }
 a.link, .card a:not(.btn), .note a { color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
+/* A news line linked to its Library page (step 3.2): the words keep their color, a quiet underline says it's a link. */
+a.news-a, .card a.news-a { color: inherit; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+a.news-a:hover, .card a.news-a:hover { text-decoration-color: currentColor; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .num, .tnum { font-variant-numeric: tabular-nums; }
 .label { text-transform: uppercase; letter-spacing: 0.09em; font-size: 11.5px; font-weight: 800; color: var(--paper-soft); }

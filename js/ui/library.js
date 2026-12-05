@@ -12,6 +12,7 @@
 //   B3.lib.SUBJECTS, B3.lib.REF         the Archive's subjects and the Reference's shelves
 //   B3.lib.go(href)                    goes to a Library address, replacing the current entry (a sort or a filter: Back then
 //                                      leaves the page rather than stepping through every sort)
+//   B3.lib.newsHref(n), newsText(n)    a Home news item's Library page, and its words linked there
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
@@ -328,6 +329,13 @@
     }
   });
 
-  B3.lib = { register: (k, fn) => { renders[k] = fn; }, page: page, views: views, playerLink: playerLink, go: go, refShelf: refShelf,
+  // A news item's page (Home's news, step 3.2 task 6): the player it is about, else its game, else its team.
+  function newsHref(n) {
+    return n.player ? '#/library/players/' + n.player : n.game !== null && n.game !== undefined ? '#/library/games/' + n.game : n.team ? '#/library/teams/' + n.team : null;
+  }
+  // The item's words as a link to it (or plain words).
+  function newsText(n) { const href = newsHref(n); return href ? link(n.text, href, 'news-a') : n.text; }
+
+  B3.lib = { newsHref: newsHref, newsText: newsText, register: (k, fn) => { renders[k] = fn; }, page: page, views: views, playerLink: playerLink, go: go, refShelf: refShelf,
     SUBJECTS: SUBJECTS, REF: REF, TERMS: TERMS, abbr: abbr, short: short };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
