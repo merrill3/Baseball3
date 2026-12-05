@@ -184,6 +184,7 @@ module.exports = function (reg) {
       const p = Lb.player(L, S, x.p.id);
       assert.ok(p && p.name && p.overall >= 20 && p.overall <= 99 && p.groups.length, x.p.id);
       assert.ok(p.pos === 'SP' || p.pos === 'RP' ? p.arsenal && p.arsenal.pitches.length : !p.arsenal);
+      assert.ok(p.potential === null || p.potential > p.overall, 'potential shown only above the overall, the same everywhere');
       if (p.batting || p.pitching) n++;
     }
     assert.ok(n > 300);

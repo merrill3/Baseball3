@@ -35,6 +35,13 @@
     const F = B3.franchise.get(), L = F ? F.league : null;
     const fmt = B3.library.fmt;
     const box = el('div', 'tbl');
+    if (data.scale && Object.keys(data.scale).length) {
+      const key = el('p', 'tbl-key');
+      key.append(el('span', null, 'Against the league\'s qualified players:'),
+        h('span', null, h('i', { class: 'k-sh2' }), 'top tenth'), h('span', null, h('i', { class: 'k-sh1' }), 'top quarter'),
+        h('span', null, h('i', { class: 'k-shm1' }), 'bottom quarter'), h('span', null, h('i', { class: 'k-shm2' }), 'bottom tenth'));
+      box.append(key);
+    }
     const sc = el('div', 'scroller tbl-scroll');
     sc.tabIndex = 0; // a wide table scrolls by keyboard too
     const tb = el('table', 'table sortable');
@@ -73,7 +80,10 @@
             row.append(h('th', { scope: 'row', class: 'l pin' + sorted }, href ? link(r.name, href, 'plink') : r.name));
           } else if (c.k === 'team' && L) {
             row.append(h('td', { class: 'l' + sorted }, teamLink(L, v)));
-          } else row.append(h('td', { class: (c.text ? 'l' : '') + sorted }, fmt(c, v)));
+          } else {
+            const sh = data.scale ? B3.library.shade(c, data.scale[c.k], v) : 0;
+            row.append(h('td', { class: (c.text ? 'l' : '') + sorted + (sh ? ' sh' + (sh > 0 ? '+' : '') + sh : '') }, fmt(c, v)));
+          }
         }
         body.append(row);
       }

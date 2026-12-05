@@ -31,6 +31,7 @@ Saves stay in your browser under Baseball3's own names, separate from Baseball1'
 - `node tools/e2e/home-check.js`: Home in Chromium from disk in each of the four styles for two teams at both sizes in light and dark: screenshots of Opening Day, mid-season, Sim to a date, a paper page and (with `--full`) the season over, and every text's contrast as drawn. About 8 minutes (`--styles=jersey`, `--teams=DET,LV`, `--scheme=dark` to narrow it; `--clock=21:00` sets the skyline's clock). Needs Playwright.
 - `node tools/e2e/teams-check.js`: every Home style for all 30 teams at both sizes in light and dark, mid-season and the season over: every text's contrast, the record, no sideways scroll; it writes a board of the 30 Homes for each into `tools/e2e/out/teams/`. About 4 minutes. Needs Playwright.
 - `node tools/e2e/sim-check.js`: drives Home's sims in Chromium from disk (today, a week, to a date, a month stopped partway, a reload, to the end) and checks the finished season against the same season played straight through in Node. About 2 minutes. Needs Playwright.
+- `node tools/e2e/library-check.js`: every Library address in Chromium from disk with a mid-season (the Library sample's) at both sizes in light and dark: no errors, no sideways scroll, contrast as drawn; then every header's "?" against the Reference, sorting and flipping, a filter, search, Back, Home's links into the Library and the Reference with no franchise. About 4 minutes (`--quick`: light only). `node tools/e2e/look.js '#/library/...'` screenshots any addresses on the same season. Needs Playwright.
 - `node tools/e2e/boot-check.js`: opens the page from disk in Chromium at desktop and phone sizes and checks for errors. Needs Playwright.
 
 ## Code layout
@@ -69,6 +70,8 @@ js/core/              game logic, no DOM (Node-testable)
   season.js           the season: days, records, standings, season stats, tiebreaker games
   stats.js            rate and modern stats (OPS+, wOBA, wRC+, ERA+, FIP), park factors, leaders
   war.js              FanGraphs-style WAR
+  library.js          the Library's data: tables, standings, scores, leaders, player and team pages (step 3.2)
+  reference.js        the Library's Reference: every rating, stat and rule (short text; M8 finishes it)
   home.js             everything Home shows on a morning (shared by every Home style)
   save.js             the save: pack, checks, upgrade steps
 js/view/              canvas drawing (from M4)
@@ -86,7 +89,13 @@ js/ui/                screens and startup
   home-seam.js        Home in the seam style: the poster, the seismograph, the header band
   home-pinstripes.js  Home in the pinstripes style: the cloth (a pinstripe a game), the chest script, the header band
   home-jersey.js      Home in the jersey style: today's game as the number, the piping, the patches, the header band
+  paper.js            the paper page (header band, the style's band, the body), shared
+  table.js            the sortable table every Library table uses
   pages.js            the pages: welcome, New franchise, Home, Manage Team's alerts, the placeholders
+  library.js          the Library: its addresses, the main page, search, the subject bar
+  library-archive.js  Standings, Scores, box scores, Transactions, the Reference
+  library-players.js  Leaders and Players (the tables)
+  library-pages.js    the player page, the team page, Teams
   boot.js             starts the page
 tools/test.js         runs tools/tests/*.test.js
 tools/gametest.js     plays and checks many seeded games

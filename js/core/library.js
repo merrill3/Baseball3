@@ -32,6 +32,8 @@
 //   B3.library.tableParts(opts) / parseTable(parts)  a table's address parts after #/library/players (or /teams) and back
 //                                        (batting and pitching show the qualified unless the parts say 'all')
 //   B3.library.teamTable(L, S, opts)     one row a team: opts.kind 'batting' | 'pitching', set as above
+//   B3.library.shade(col, scale, v)      a cell's shade against the league: 2, 1, 0, -1, -2 (better is positive); a table's
+//                                        scale (advanced and diagnostics only) holds each column's quartiles and tenths
 //   B3.library.fmt(col, v)               a cell as text ('.312', '3.45', '12.5', '–' for a missing value)
 //   B3.library.player(L, S, id)          a player's page: { id, name, pos, team, status, age, bats, throws, country, overall,
 //                                        potential, groups (ratings), arsenal, batting, pitching, fielding, war, diag, injury,
@@ -121,7 +123,10 @@
     const m = once(L, S, 'ovr', () => ({}));
     if (!(id in m)) {
       const x = who(L, S, id);
-      m[id] = x ? { ovr: B3.overall.of(x.p), pot: B3.overall.potential(x.p) } : null;
+      // One rule for potential everywhere in the Library (Session 57, after the owner's Baseball1 note: its pages disagreed): the
+      // shown potential on the overall's scale when it is above his overall, else none (he is at or past his best).
+      if (!x) m[id] = null;
+      else { const ovr = B3.overall.of(x.p), pot = B3.overall.potential(x.p); m[id] = { ovr: ovr, pot: pot > ovr ? pot : null }; }
     }
     return m[id];
   }
@@ -371,8 +376,40 @@
     }
     for (const r of rows) r.v.name = r.name, r.v.team = r.team, r.v.pos = r.pos;
     sortRows(rows, cols, opts.sort || DEFAULT_SORT[kind][set], opts.asc);
-    return { kind: kind, set: set, cols: cols, rows: rows, sort: cols.some((c) => c.k === opts.sort) ? opts.sort : DEFAULT_SORT[kind][set], asc: !!opts.asc };
+    return { kind: kind, set: set, cols: cols, rows: rows, scale: scaleOf(L, S, kind, set, cols), sort: cols.some((c) => c.k === opts.sort) ? opts.sort : DEFAULT_SORT[kind][set], asc: !!opts.asc };
   }
+  // The league's middle for shading (the owner OK'd Claude's default, Session 57): on the advanced and diagnostics tables, each
+  // rate column's quartiles among the qualified players of the whole league (whatever the filters), so a cell can say "well
+  // above" or "well below" the league. Counts (PA, IP, pitches) and WAR's runs aren't shaded.
+  const NO_SHADE = { PA: 1, ip: 1, pitches: 1, WAR: 1, bsr: 1 };
+  function scaleOf(L, S, kind, set, cols) {
+    if ((kind !== 'batting' && kind !== 'pitching') || (set !== 'advanced' && set !== 'diagnostics')) return null;
+    return once(L, S, 'scale:' + kind + ':' + set, () => {
+      const D = day(L, S), map = kind === 'batting' ? D.bat : D.pit, dg = kind === 'batting' ? S.diag.bat : S.diag.pit;
+      const vals = {};
+      for (const id in map) {
+        const r = map[id];
+        if (!r.qualified) continue;
+        const v = set === 'diagnostics' ? diagCells(dg[id]) : Object.assign({}, r.line, r.rate);
+        for (const c of cols) if (!c.name && !c.text && !NO_SHADE[c.k] && typeof v[c.k] === 'number' && isFinite(v[c.k])) (vals[c.k] = vals[c.k] || []).push(v[c.k]);
+      }
+      const out = {};
+      for (const k in vals) {
+        const a = vals[k].sort((x, y) => x - y);
+        if (a.length < 8) continue;
+        const q = (p) => a[Math.min(a.length - 1, Math.floor(p * (a.length - 1)))];
+        out[k] = { lo: q(0.1), q1: q(0.25), mid: q(0.5), q3: q(0.75), hi: q(0.9) };
+      }
+      return out;
+    });
+  }
+  // A cell's shade: 2 or 1 better than the league (top tenth, top quarter), -1 or -2 worse, 0 in the middle half.
+  function shade(c, s, v) {
+    if (!s || typeof v !== 'number' || !isFinite(v)) return 0;
+    const up = v >= s.hi ? 2 : v >= s.q3 ? 1 : v <= s.lo ? -2 : v <= s.q1 ? -1 : 0;
+    return c.low ? -up : up;
+  }
+
   function sortRows(rows, cols, k, asc) {
     const c = cols.find((x) => x.k === k) || cols[0];
     const text = c.name || c.text;
@@ -454,7 +491,7 @@
     if (typeof v !== 'number') return String(v);
     if (c.k === 'ip') return B3.box.ip(Math.round(v * 3));
     if (c.dec === 3) { const s = v.toFixed(3); return Math.abs(v) < 1 ? s.replace(/^(-?)0\./, '$1.') : s; }
-    if (c.dec !== null && c.dec !== undefined) return v.toFixed(c.dec);
+    if (c.dec !== null && c.dec !== undefined) return v.toFixed(c.dec).replace(/^-(0\.?0*)$/, '$1'); // never "-0.0"
     return String(Math.round(v));
   }
 
@@ -673,6 +710,6 @@
 
   B3.library = { day: day, who: who, all: all, posOf: posOf, standings: standings, scoreDays: scoreDays, scores: scores, game: game,
     leaders: leaders, COLS: COLS, SETS: SETS, DEFAULT_SORT: DEFAULT_SORT, table: table, teamTable: teamTable, tableParts: tableParts,
-    parseTable: parseTable, fmt: fmt, player: player, team: team, moves: moves, injured: injured, moveText: moveText, search: search,
+    parseTable: parseTable, fmt: fmt, shade: shade, player: player, team: team, moves: moves, injured: injured, moveText: moveText, search: search,
     gbText: gbText, REFS: REFS, RATING_GROUPS: RATING_GROUPS, tname: tname };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -183,3 +183,16 @@
 .lib-filters label { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; font-size: 14px; font-weight: 650; }
 .lib-filters input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
 .lib-note { margin: 0 0 10px; }
+
+/* Shading against the league (advanced and diagnostics tables): better than the league's middle half in the accent, worse in a
+   muted red; the top or bottom tenth stronger. Faint, so the numbers keep their contrast. */
+.table td.sh\+1 { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.table td.sh\+2 { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.table td.sh-1 { background: color-mix(in srgb, var(--danger) 8%, transparent); }
+.table td.sh-2 { background: color-mix(in srgb, var(--danger) 17%, transparent); }
+.tbl-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 8px; font-size: 13px; color: var(--paper-soft); }
+.tbl-key i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid var(--paper-line); }
+.tbl-key .k-sh1 { background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+.tbl-key .k-sh2 { background: color-mix(in srgb, var(--accent) 22%, var(--card)); }
+.tbl-key .k-shm1 { background: color-mix(in srgb, var(--danger) 8%, var(--card)); }
+.tbl-key .k-shm2 { background: color-mix(in srgb, var(--danger) 17%, var(--card)); }
