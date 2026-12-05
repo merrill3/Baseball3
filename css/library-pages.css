@@ -136,3 +136,15 @@ a.lp-q:hover { border-color: var(--accent); color: var(--accent); }
   .lp-big { font-size: 30px; }
 }
 .card a.lib-tm { color: var(--paper-ink); }
+
+/* Where a pitcher's pitches went (step 3.2, Session 57; Claude's default look) */
+.lp-zsw button { min-height: 38px; padding: 0 12px; border: none; border-right: 1px solid var(--paper-line); background: none; color: inherit; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.lp-zsw button:last-child { border-right: none; }
+.lp-zsw button[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); }
+.lp-zfig { max-width: 300px; }
+.lp-zone-svg { display: block; width: 100%; height: auto; }
+.lp-zc { fill: var(--accent); }
+.lp-zt { font-size: 12px; font-weight: 750; text-anchor: middle; fill: var(--paper-ink); font-variant-numeric: tabular-nums; }
+.lp-zt.dark { fill: var(--accent-ink); }
+.lp-zbox { fill: none; stroke: var(--paper-ink); stroke-width: 2; }
+.lp-zplate { fill: var(--paper-2); stroke: var(--paper-soft); stroke-width: 1; }

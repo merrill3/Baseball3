@@ -228,6 +228,29 @@ module.exports = function (reg) {
     assert.strictEqual(Lb.search(L, S, '  ', 8).length, 0);
   });
 
+  t('a pitcher\'s location grid counts every pitch, and a hitter has none', () => {
+    setup();
+    for (const id in S.pit) {
+      const g = S.loc[id], n = Object.keys(g).reduce((a, k) => a + g[k].reduce((x, y) => x + y, 0), 0);
+      assert.strictEqual(n, S.pit[id].P, 'pitches of ' + id);
+    }
+    const ace = Object.keys(S.pit).sort((a, b) => S.pit[b].P - S.pit[a].P)[0];
+    const z = Lb.player(L, S, ace).zone;
+    assert.strictEqual(z.n, S.pit[ace].P);
+    assert.ok(Math.abs(z.types.reduce((a, t) => a + t.share, 0) - 1) < 1e-9);
+    for (let i = 1; i < z.types.length; i++) assert.ok(z.types[i - 1].n >= z.types[i].n);
+    assert.ok(z.zonePct > 30 && z.zonePct < 70, 'in the zone ' + z.zonePct);
+    const hitter = L.teams[0].org.regulars[0];
+    assert.strictEqual(Lb.player(L, S, hitter.id).zone, null);
+    // the grid's cells: the middle of the plate at the zone's middle height is the middle cell; far outside is the corners
+    const Zd = B3.data.ZONE, mid = (Zd.top + Zd.bottom) / 2;
+    assert.strictEqual(B3.season.zoneCell(0, mid), 12);
+    assert.strictEqual(B3.season.zoneCell(-5, 0), 0);
+    assert.strictEqual(B3.season.zoneCell(5, 9), 24);
+    assert.strictEqual(B3.season.zoneCell(Zd.halfWidth - 0.01, mid), 13);
+    assert.strictEqual(B3.season.zoneCell(Zd.halfWidth + 0.01, mid), 14);
+  });
+
   t('every column and rating names a Reference address', () => {
     const refs = Lb.REFS();
     assert.ok(refs.length > 60);

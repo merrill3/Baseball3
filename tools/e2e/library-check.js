@@ -2,8 +2,8 @@
 // (docs/look/library/data.js: seed 1, the New York Bodegas 45-45 on July 4, 2027) at 1280x800 and 390x844, in light and dark, and
 // checks every Library address: it opens (no "Not found"), no console errors, no sideways scroll, text contrast as drawn (WCAG
 // AA: 4.5 for text, 3 for large text); then every header's "?" lands on a Reference entry; sorting by a header and flipping it;
-// a filter; search (Enter opens the first result); Back; a news line on Home and Home's "Full standings"; and the Reference
-// with no franchise.
+// a filter; search (Enter opens the first result); Back; a news line on Home and Home's "Full standings"; a pitcher's
+// locations card after a day is played (its switch and contrast); and the Reference with no franchise.
 // Usage: node tools/e2e/library-check.js [outDir] [--quick] (--quick: light at both sizes only)
 'use strict';
 const path = require('path');
@@ -190,6 +190,29 @@ const ADDRS = ['#/library', '#/library/standings', '#/library/standings/wildcard
           if (r.hash !== href || /not found|no such/i.test(r.h1 || '')) bad('Home news: ' + href + ' -> ' + r.hash + ' "' + r.h1 + '"');
         }
         if (errors.length) { bad('interactions: console errors: ' + errors.join(' | ')); errors.length = 0; }
+      }
+      // A pitcher's locations (from Session 57; the sample save is older, so play a day first): the card, its switch, contrast.
+      const pid = await page.evaluate(() => {
+        const F = B3.franchise.get(), S = F.season;
+        B3.season.sim(F.league, S, { days: 1 });
+        return Object.keys(S.loc || {}).sort((a, b) => S.pit[b].P - S.pit[a].P)[0] || null;
+      });
+      if (!pid) bad('locations: no grid after a day');
+      else {
+        await open('#/library/players/' + pid);
+        const n = await page.$$eval('#view .lp-zone .lp-zsw button', (bs) => bs.length);
+        if (n < 2) bad('locations: ' + n + ' switch buttons');
+        else {
+          await page.click('#view .lp-zone .lp-zsw button:nth-child(2)');
+          const st = await page.evaluate(() => ({ on: document.querySelector('#view .lp-zone button[aria-pressed="true"]').dataset.code,
+            cells: document.querySelectorAll('#view .lp-zone .lp-zc').length }));
+          if (st.on === 'all' || st.cells !== 25) bad('locations: switch ' + JSON.stringify(st));
+        }
+        const r = await look();
+        if (r.over) bad('locations: sideways scroll');
+        if (r.low.length) bad('locations: low contrast: ' + r.low.slice(0, 4).join('; '));
+        if (errors.length) { bad('locations: console errors: ' + errors.join(' | ')); errors.length = 0; }
+        await page.screenshot({ path: path.join(outDir, 'library-' + tag + '-zone.png'), fullPage: true });
       }
       await ctx.close();
     }

@@ -37,7 +37,7 @@
 //   B3.library.fmt(col, v)               a cell as text ('.312', '3.45', '12.5', '–' for a missing value)
 //   B3.library.player(L, S, id)          a player's page: { id, name, pos, team, status, age, bats, throws, country, overall,
 //                                        potential, groups (ratings), arsenal, batting, pitching, fielding, war, diag, injury,
-//                                        injuries, moves }
+//                                        injuries, moves, zone (a pitcher's 5 x 5 location grid by pitch type, or null) }
 //   B3.library.team(L, S, id)            a team's page: { id, city, name, full, colors, league, mine, record, place, ranks,
 //                                        leaders, park, roster, games (B3.home.content's 162, each with its game id), extra }
 //   B3.library.moves(L, S, opts)         the moves, newest first: [{ day, team, kind, id, name, text, shuttle }]; opts: team,
@@ -602,10 +602,32 @@
       fielding: fieldingOf(S, id),
       war: { bat: wb, pit: wp, total: (wb ? wb.war : 0) + (wp ? wp.war : 0) },
       diag: { bat: S.diag.bat[id] ? diagCells(S.diag.bat[id]) : null, pit: S.diag.pit[id] ? diagCells(S.diag.pit[id]) : null },
+      zone: zoneOf(S, id, p),
       injury: now ? { text: B3.injury.text(now), back: now.back, season: !!now.season } : null,
       injuries: injuries,
       moves: moves(L, S, { id: id, shuttle: true })
     };
+  }
+
+  // A pitcher's locations (S.loc): every pitch type he threw this season with its 25 counts and its share of his pitches, the
+  // most used first, plus all of them together. Null for a hitter or a pitcher with no grid (none thrown, or an older save's
+  // games before the grids).
+  function zoneOf(S, id, p) {
+    const m = S.loc && S.loc[id];
+    if (!m) return null;
+    const all = new Array(25).fill(0);
+    let n = 0;
+    const types = Object.keys(m).map((code) => {
+      const cells = m[code], k = cells.reduce((a, b) => a + b, 0);
+      cells.forEach((v, i) => { all[i] += v; });
+      n += k;
+      const d = B3.data.PITCHES.find((q) => q.code === code);
+      return { code: code, name: d ? d.name : code, n: k, cells: cells.slice() };
+    }).filter((t) => t.n > 0).sort((a, b) => b.n - a.n);
+    if (!n) return null;
+    for (const t of types) t.share = t.n / n;
+    const inZone = [6, 7, 8, 11, 12, 13, 16, 17, 18].reduce((a, i) => a + all[i], 0);
+    return { n: n, cells: all, types: types, zonePct: 100 * inZone / n, hand: p.throws };
   }
 
   // ---- A team's page ----

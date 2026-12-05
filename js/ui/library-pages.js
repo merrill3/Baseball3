@@ -226,6 +226,7 @@
       }
       body.append(dc);
     }
+    if (P.zone) body.append(zoneCard(P.zone));
 
     // Injuries and moves.
     const two = el('div', 'cards');
@@ -318,6 +319,56 @@
     else if (v === 'roster') roster(body, T.roster);
     else if (v === 'schedule') schedule(body, L, S, T);
     else teamStats(body, L, S, T, route.parts.slice(3));
+  }
+
+  // Where a pitcher's pitches went (the owner's choice, Session 57): the strike zone from behind the plate, its 3 x 3 and a ring
+  // of misses around it (B3.season.zoneCell), each cell shaded by its share of the pitches shown and labeled with it; a switch
+  // for all his pitches or one type, each with its share of his mix. Sizes and wording are Claude's defaults.
+  function zoneCard(Z) {
+    const c = card('lp-zone', 'Where his pitches went ');
+    c.querySelector('.card-title').append(qMark('stats/pitch-types', 'a pitch type'));
+    c.append(el('p', 'note', 'Seen from behind the plate, as the catcher sees it: the box is the strike zone, the outer ring misses it. ' +
+      Z.n.toLocaleString('en-US') + ' pitches; ' + Z.zonePct.toFixed(0) + '% in the zone.'));
+    const sw = el('div', 'lib-switch lp-zsw');
+    sw.setAttribute('role', 'group');
+    sw.setAttribute('aria-label', 'Pitch type');
+    const fig = el('div', 'lp-zfig');
+    c.append(sw, fig);
+    const opts = [{ code: 'all', label: 'All', cells: Z.cells, n: Z.n }].concat(Z.types.map((t) => ({ code: t.code, label: cap(t.name) + ' ' + Math.round(t.share * 100) + '%', cells: t.cells, n: t.n, name: t.name })));
+    const show = (o) => {
+      for (const b of sw.children) b.setAttribute('aria-pressed', String(b.dataset.code === o.code));
+      fig.replaceChildren(zoneSvg(o));
+    };
+    for (const o of opts) {
+      const b = B3.dom.button(o.label, 'zone-' + o.code, () => show(o));
+      b.dataset.code = o.code;
+      sw.append(b);
+    }
+    show(opts[0]);
+    return c;
+  }
+  function zoneSvg(o) {
+    const ns = 'http://www.w3.org/2000/svg', IN = 44, OUT = 30, W = 2 * OUT + 3 * IN, PL = 22;
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (W + PL));
+    svg.setAttribute('class', 'lp-zone-svg');
+    svg.setAttribute('role', 'img');
+    const share = o.cells.map((v) => (o.n ? v / o.n : 0)), top = Math.max.apply(null, share) || 1;
+    const inZone = [6, 7, 8, 11, 12, 13, 16, 17, 18].reduce((a, i) => a + share[i], 0);
+    svg.setAttribute('aria-label', (o.name ? cap(o.name) : 'All pitches') + ': ' + o.n + ' thrown, ' + Math.round(inZone * 100) + '% in the strike zone');
+    const mk = (tag, attrs, text) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; svg.append(e); return e; };
+    const edge = [0, OUT, OUT + IN, OUT + 2 * IN, OUT + 3 * IN, W];
+    for (let r = 0; r < 5; r++) for (let col = 0; col < 5; col++) {
+      const i = r * 5 + col, x = edge[col], y = edge[4 - r], w = edge[col + 1] - x, hh = edge[5 - r] - y; // row 0 is the lowest
+      const t = share[i] / top;
+      const cell = mk('rect', { x: x + 0.5, y: y + 0.5, width: w - 1, height: hh - 1, rx: 3, class: 'lp-zc' });
+      cell.style.fillOpacity = (0.06 + 0.84 * t).toFixed(2);
+      if (share[i] >= 0.005) mk('text', { x: x + w / 2, y: y + hh / 2 + 4, class: 'lp-zt' + (t > 0.7 ? ' dark' : '') }, Math.round(share[i] * 100) + '%');
+    }
+    mk('rect', { x: OUT, y: OUT, width: 3 * IN, height: 3 * IN, class: 'lp-zbox' });
+    const px = W / 2, py = W + 4;
+    mk('path', { d: 'M' + (px - 26) + ' ' + py + 'h52v7l-26 9l-26 -9z', class: 'lp-zplate' }); // home plate, the catcher's view of its point
+    return svg;
   }
 
   // The season, game by game: wins minus losses after each (B3.look.level), small.
