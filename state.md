@@ -373,8 +373,10 @@ Branch `claude/m3-roster-player-development-drzg26` (pushed), **merged into `mai
 - **The years ahead as five columns against the budget's line; value per $M; the league's bars with budget ticks.** Why: what you owe later and where you stand, without new systems.
 - **Decisions on players stay the Front Office's** (extend, tender, release on the contract block). Why: one home; Finances is the books.
 
+**After the merge (the owner's clarification):** "3" and "1" meant the options shown: **small markets a hard budget, big markets a soft one with a luxury tax** that narrows their lead, middle between; **a league salary cap parked for after the release** (owner's choices). Claude's defaults for the light version (M7.1 calibrates): tiers by budget, 10 each; middle markets up to 5% over with new money; the tax 25% past the $190M line and past the team's own budget (40% a second year in a row), taken off next season's budget. Why: the owner's shape with no cash or revenue system. Docs version 178; merged with the owner's standing OK.
+
 ## 107. Hand-off for Session 57
-Branch `claude/m3-finances-planning-l69uxq` (pushed), **merged into `main` with the owner's OK** (docs version 177). Only docs and `docs/look/finances/` changed. **Open for the owner:** what "big market 3, small market 1" counts in the budget rule (before M7.1).
+Branch `claude/m3-finances-planning-l69uxq` (pushed), **merged into `main` with the owner's OK** (docs version 177). Only docs and `docs/look/finances/` changed.
 
 **Next:** step 3.2, the Library (docs/plan.md, "Step 3.2"; the effort table gives its level).
 

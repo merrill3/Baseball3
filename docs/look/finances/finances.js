@@ -194,7 +194,7 @@
     c.append(key);
     c.append(el('p', 'fi-say', 'Your payroll is the ' + ord(me.payRank) + ' highest of the 30; your budget the ' + ord(me.budRank) +
       ', from the ' + t.city + ' market (' + t.metro + ' million people). ' + (room >= 0 ? 'You have ' + money(room) + ' to add this season.' : 'You can\'t add salary until you are under it.')));
-    c.append(el('p', 'note', 'The rule: a signing, a trade or an extension can\'t take your payroll past the budget. Raises you already owe (arbitration, a player back from the injured list) can. The CPU teams follow the same rule.'));
+    c.append(el('p', 'note', 'The rule for a big market (owner\'s choice): you may spend past the budget, but a luxury tax on the payroll past it comes off next season\'s budget. Small markets can\'t go past theirs at all; middle markets only a little. The CPU teams follow the same rules.'));
     return c;
   }
 
