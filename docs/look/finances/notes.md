@@ -41,8 +41,13 @@ Decisions (Claude's defaults):
 9. **Phones:** one column (money, years, biggest, league); desktops (from 1100 px) the money, years and biggest at the left and the league at the right.
 10. **Paper, as every dense page:** one design for every Home style, light and dark; team colors only in the chips and the accent.
 
-## The open questions (for the owner)
-Claude brings each with a recommendation:
+## The open questions (answered by the owner in Session 56)
+**The owner's answers:**
+1. **Finances folds into the Front Office** (owner's choice; Claude had recommended keeping the tab). The tab bar has four tabs. Claude's defaults that follow: a **Finances** page in the Front Office's page bar (Overview · Trades · Free agency · Draft · Development · Finances), at `#/office/finances` with its own switch (Overview · Contracts · League: `#/office/finances/contracts`, `#/office/finances/league`); `#/finances` redirects there for old links; the pages as sampled.
+2. **The budget rule depends on the market** (owner's choice, in the owner's words: "Big market teams 3, small market teams 1, and middle market teams somewhere in between"). **Needs the owner** (to settle before M7.1): what the 3 and the 1 count. Claude's reading, to confirm: a market factor from 1 (smallest) to 3 (biggest) that sets how far past its budget a team may go with new money (for example 1 = not at all, 3 = the most), on top of the budget that already grows with the market. Until then the sample's line on the rule stands as a placeholder.
+3. **The pages and the contract's one look as sampled** (owner's choice), open for change in M7.1.
+
+Claude's recommendations as brought:
 1. **Does Finances stay a tab while it is light?** *Recommended: keep it a tab* (Overview · Contracts · League as sampled): the owner chose five tabs always in the same place; the pages are light but each answers a real question; the tab grows when revenue budgets come. The other way: Finances becomes a Front Office page (`#/office/payroll`) and the bar has four tabs.
 2. **The budget rule.** *Recommended: a hard budget for new money* (no signing, trade or extension past it; owed raises may push you over). Others: a soft budget (you may go over and the owner's patience or a tax pays for it: needs the luxury tax, after the release), or no limit for you (the budget only guides the CPU).
 3. **The pages and the contract's one look as sampled**, open for change in M7.1. *Recommended: yes.*
@@ -53,7 +58,7 @@ Claude brings each with a recommendation:
 - Stale or to fix: `pages.js`' placeholder says "A placeholder page comes in step 3.3" (3.3 replaces it). The Front Office sample's stand-in contracts give a $157M payroll for the Bodegas, fine for a $205M budget, but their salaries ignore the market; M7.1's real salaries must be fitted to the budgets (the league's payrolls about 75–100% of budget).
 
 ## The plan for the builds
-- **Step 3.3, task 11 (new):** the Finances placeholder: the page bar (Overview · Contracts · League), a line a page saying what it holds and that it comes in M7.1, at `#/finances`, `#/finances/contracts`, `#/finances/league`; How to play's chapter "Money" as a line. If the owner moves Finances into the Front Office, this becomes a dashed "Payroll" in the Front Office's page bar and the tab goes.
+- **Step 3.3, task 10 (grown):** with the Front Office's placeholder, **the Finances tab goes** (owner's choice: four tabs) and the Front Office's page bar gains **Finances** (`#/office/finances`, its switch Overview · Contracts · League, a line each saying it comes in M7.1); `#/finances` redirects there; How to play's chapter "The front office" mentions money.
 - **M7.1** (contracts, budgets, payroll, releases, Finances page): contracts on every player (salary, years, service), the minimum salary, budgets by the rule, payroll by group and by year, the budget rule in every signing and trade check, releases (paid to the end; the draft and thin-roster blocks), the contract's one look as one shared function, the three pages and the contract block; a 10-season check of payrolls against budgets.
 - **M7.2:** arbitration raises, tender day, extensions (the block's Extend), option years. M7.3–7.5 use the budget rule.
 
