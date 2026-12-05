@@ -20,7 +20,7 @@
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
-  const G = B3.growthDraft;
+  const G = B3.growthDraft, RAW = G.outlook;
 
   const RULES = {
     cap: 30,          // the Prospects group's size an organization (MLB's farms hold about 150-200; this is the top of it)
@@ -110,13 +110,14 @@
   const SHRINK = { to: 40, k: { 18: 0.7, 19: 0.7, 20: 0.72, 21: 0.75, 22: 0.8, 23: 0.88, 24: 0.94 } };
   const RANGE = { 18: 8, 19: 8, 20: 7, 21: 7, 22: 6, 23: 5, 24: 5, 25: 3, 26: 3 };
   function outlook(p) {
-    const o = Object.assign({}, G.outlook(p)), k = SHRINK.k[p.age] || 1;
+    const o = Object.assign({}, RAW(p)), k = SHRINK.k[p.age] || 1;
+    if (p.age <= 24) o.phase = 'rising';
     if (o.phase === 'rising') {
       const pot = Math.round(o.potential > SHRINK.to ? SHRINK.to + (o.potential - SHRINK.to) * k : o.potential);
       const r = RANGE[p.age] || 0;
       o.potential = Math.max(o.now, pot);
       o.low = Math.max(o.now, o.potential - r); o.high = Math.min(99, o.potential + r);
-      if (o.potential < o.now + 3) o.phase = 'peak';
+      // Still young: rising, even when the careful read leaves little room (a long shot, not a player at his peak).
     }
     return o;
   }
@@ -192,6 +193,10 @@
     return need - (year - p.home.year + 1);
   }
   function due(p, year) { const w = winters(p, year); return w !== null && w <= 0; }
+
+  // One look everywhere (DESIGN.md section 9): the draft replaces (d2)'s outlook with this one, so the Development page, the
+  // Prospects page and every player page read the same numbers.
+  G.outlook = outlook;
 
   B3.prospectsDraft = { RULES: RULES, CLASS: CLASS, outlook: outlook, SHRINK: SHRINK, RANGE: RANGE, draftClass: draftClass, setupAmateur: setupAmateur, walk: walk, startFarm: startFarm, score: score, tools: tools, eta: eta,
     due: due, winters: winters, aheadAt: aheadAt };
