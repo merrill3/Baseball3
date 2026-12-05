@@ -1,0 +1,126 @@
+/* Manage Team's overview, a sample (planning session (b), Session 50). It reads only the shared tokens of css/style.css (and the
+   Library sample's subject-bar style, which every area's page bar shares), so it is one design for every Home style and follows
+   the device's light or dark (DESIGN.md section 9, "The look as built"). Every value here is Claude's default. */
+
+/* ---- The page bar and Auto-manage ---- */
+.mt-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.mt-top .mt-bar { flex: 1 1 auto; margin-bottom: 0; min-width: 0; }
+.mt-auto { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 20px;
+  border: 1px solid var(--paper-line); background: var(--card); color: var(--paper-ink); font: inherit; font-size: 14px; cursor: pointer; }
+.mt-auto:hover { border-color: var(--paper-soft); }
+.mt-auto-k { font-weight: 650; color: var(--paper-soft); }
+.mt-auto-v { font-weight: 850; }
+.mt-switch { position: relative; width: 34px; height: 20px; border-radius: 10px; background: var(--paper-line); }
+.mt-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+.mt-switch.on { background: var(--accent); }
+.mt-switch.on::after { left: 16px; }
+.mt-switch.part { background: color-mix(in srgb, var(--accent) 45%, var(--paper-line)); }
+.mt-switch.part::after { left: 9px; }
+
+/* Auto-manage's popup: each part, the staff's or yours. */
+.mt-parts li { padding: 12px 0; }
+.mt-part-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.mt-seg { display: inline-flex; border: 1px solid var(--paper-line); border-radius: 8px; overflow: hidden; }
+.mt-seg button { min-height: 36px; min-width: 64px; padding: 0 12px; border: 0; background: var(--card); color: var(--paper-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.mt-seg button + button { border-left: 1px solid var(--paper-line); }
+.mt-seg button.on { background: var(--accent); color: var(--accent-ink); }
+
+/* ---- The layout: the assessment, then today (desktops: today beside it) ---- */
+.mt-grid { display: grid; gap: 12px; grid-template-columns: 1fr; align-items: start; }
+.mt-main, .mt-side { display: grid; gap: 12px; min-width: 0; }
+.mt .card { margin: 0; }
+
+/* ---- Where you stand: three figures, the staff's sentence, the five ladders ---- */
+.mt-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mt-fig { display: flex; flex-direction: column; min-width: 0; }
+.mt-fig b { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.mt-fig span { font-size: 12.5px; font-weight: 650; color: var(--paper-soft); line-height: 1.25; }
+.mt-say { margin: 10px 0 4px !important; font-size: 15px; font-weight: 600; max-width: 40em; }
+
+.mt-ladders { margin-top: 12px; display: grid; gap: 2px; }
+.mt-ladder-key { display: grid; grid-template-columns: 104px 1fr 92px; align-items: center; font-size: 11px; font-weight: 750; color: var(--paper-soft); }
+.mt-ladder-key > span { grid-row: 1; }
+.mt-ladder-key > span:first-child { grid-column: 2; margin-left: 8px; }
+.mt-ladder-key > span:last-child { grid-column: 2; justify-self: end; margin-right: 8px; }
+.mt-key { display: none; }
+.mt-area { display: grid; grid-template-columns: 104px 1fr 92px; align-items: center; gap: 0 10px; min-height: 40px; }
+.mt-area-name { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; text-decoration: none; font-weight: 800; font-size: 15px; color: var(--paper-ink); }
+.mt-area-name:hover span { text-decoration: underline; text-decoration-color: var(--accent); }
+.mt-area-rank { font-size: 13px; font-weight: 850; color: var(--accent); font-variant-numeric: tabular-nums; }
+.mt-area-val { font-size: 13px; font-weight: 700; color: var(--paper-soft); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* The track: 30 places as ticks, the top third and the bottom third shaded faintly (strength and need). */
+.mt-track { position: relative; height: 22px; margin: 0 8px;
+  background: repeating-linear-gradient(90deg, var(--paper-line) 0 1px, transparent 1px calc(100% / 29)) 0 50% / calc(100% + 1px) 8px no-repeat; }
+.mt-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--paper-line); }
+.mt-zone { position: absolute; top: 3px; bottom: 3px; border-radius: 3px; }
+.mt-zone.top { left: -4px; width: calc(100% * 7.5 / 29 + 4px); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.mt-zone.low { right: -4px; width: calc(100% * 9.5 / 29 + 4px); background: color-mix(in srgb, var(--danger) 8%, transparent); }
+.mt-gap { position: absolute; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--paper-soft); opacity: 0.55; }
+.mt-ring { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--paper-soft); background: var(--card); }
+.chip.mt-dot { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; box-shadow: 0 0 0 2px var(--card), 0 1px 3px rgba(0,0,0,0.35); }
+.mt-key .chip.mt-dot.k, .mt-key .mt-ring.k { position: static; display: inline-block; margin: 0 4px 0 8px; vertical-align: -3px; width: 12px; height: 12px; }
+.mt-key .mt-ring.k { border-width: 2px; }
+
+/* ---- Strengths and needs ---- */
+.mt-cols { display: grid; gap: 14px; grid-template-columns: 1fr; }
+.mt-col .card-title { display: flex; align-items: center; gap: 6px; }
+.mt-col.strong .card-title::before, .mt-col.need .card-title::before { content: ''; width: 8px; height: 8px; border-radius: 50%; }
+.mt-col.strong .card-title::before { background: var(--accent); }
+.mt-col.need .card-title::before { background: var(--danger); }
+.mt-item { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: baseline; }
+.mt-item-head { font-size: 15px; font-weight: 800; }
+.mt-item-body { grid-column: 1; margin: 0 !important; font-size: 14px; color: var(--paper-soft); }
+.mt-item .mt-act { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.mt-act { display: inline-flex; align-items: center; min-height: 36px; padding: 0 2px; font-weight: 800; font-size: 13.5px; text-decoration: none; color: var(--accent); white-space: nowrap; }
+.mt-act:hover { text-decoration: underline; }
+.mt-p { color: var(--paper-ink); font-weight: 700; text-decoration: none; }
+.mt-p:hover { text-decoration: underline; }
+.mt-item-body .mt-p { color: inherit; }
+.mt-foot { margin: 10px 0 0 !important; }
+
+/* ---- Today's game ---- */
+.mt-game { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; font-size: 16px; }
+.mt-game .chip { margin-right: 0; }
+.mt-duel { font-size: 14px; margin-top: 4px !important; }
+.mt-card-head { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; border-bottom: 1px solid var(--paper-line); }
+.mt-card { margin: 0; padding: 0; list-style: none; counter-reset: bat; font-size: 14.5px; }
+.mt-card li { counter-increment: bat; display: flex; align-items: center; gap: 8px; min-height: 30px; border-bottom: 1px dashed var(--paper-line); }
+.mt-card li::before { content: counter(bat); width: 16px; text-align: right; font-weight: 850; color: var(--paper-soft); font-variant-numeric: tabular-nums; }
+.mt-pos { width: 26px; font-size: 12px; font-weight: 850; color: var(--accent); }
+.mt-bt { font-size: 12px; color: var(--paper-soft); }
+.mt-tag { margin-left: auto; font-size: 11.5px; font-weight: 750; padding: 1px 7px; border-radius: 4px; background: var(--paper-2); color: var(--paper-soft); }
+.mt-rest { margin: 6px 0 0 !important; }
+.mt-pen { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.mt-pen li { display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 6px; min-height: 30px; border-bottom: 1px dashed var(--paper-line); }
+.mt-role { font-size: 11px; font-weight: 850; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); }
+.mt-last { font-size: 12px; color: var(--paper-soft); white-space: nowrap; }
+.mt-pen li.tired .mt-role { color: var(--paper-soft); }
+.mt-pen li.tired .mt-p { color: var(--paper-soft); font-weight: 600; }
+
+/* ---- Alerts ---- */
+.mt-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 6px; border-radius: 10px; background: var(--danger); color: var(--danger-ink); font-size: 11px; letter-spacing: 0; }
+
+/* ---- Phones ---- */
+@media (max-width: 759px) {
+  .mt-top { flex-direction: column; align-items: stretch; gap: 8px; }
+  .mt-auto { justify-content: space-between; border-radius: 10px; }
+  .mt-auto-k { margin-right: auto; }
+  .mt-fig b { font-size: 25px; }
+  .mt-area { grid-template-columns: 86px 1fr; grid-template-rows: auto auto; min-height: 0; padding: 4px 0; }
+  .mt-area-val { grid-column: 1; grid-row: 2; text-align: left; font-size: 12px; }
+  .mt-area .mt-track { grid-row: 1 / span 2; grid-column: 2; }
+  .mt-ladder-key { grid-template-columns: 86px 1fr; gap: 0 10px; }
+  .mt-ladder-key > span:first-child, .mt-ladder-key > span:last-child { margin: 0 8px; }
+  .mt-track { margin: 0 10px; }
+}
+/* ---- Wider screens ---- */
+@media (min-width: 760px) {
+  .mt-key { display: inline; justify-self: center; grid-column: 2; }
+  .mt-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .mt-fig b { font-size: 34px; }
+}
+@media (min-width: 1100px) {
+  .mt-grid { grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); }
+  .mt-area { grid-template-columns: 120px 1fr 96px; }
+  .mt-ladder-key { grid-template-columns: 120px 1fr 96px; }
+}
