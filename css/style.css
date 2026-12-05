@@ -329,6 +329,24 @@ body.has-popup { overflow: hidden; }
   .popup-dialog.wide { width: min(560px, calc(100vw - 32px)); }
 }
 .popup-menu { top: 0; bottom: 0; left: 0; width: min(320px, 86vw); max-height: none; border-radius: 0 14px 14px 0; padding-top: env(safe-area-inset-top); }
+.popup-menu .popup-body { display: flex; flex-direction: column; gap: 2px; }
+.menu-item { justify-content: flex-start; flex-direction: column; align-items: flex-start; gap: 0; border-color: transparent; background: transparent; width: 100%; text-align: left; }
+.menu-item:hover:not(:disabled) { background: var(--paper-2); border-color: transparent; }
+.menu-note { font-size: 0.8rem; color: var(--paper-soft); font-weight: 400; }
+.menu-head { margin: 14px 0 2px 16px; text-transform: uppercase; letter-spacing: 0.09em; font-size: 11.5px; font-weight: 800; color: var(--paper-soft); }
+.menu-restore { display: contents; }
+.menu-looks { display: contents; }
+.menu-pick { position: relative; padding-right: 40px; }
+.menu-pick[aria-pressed="true"]::after { content: '✓'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-weight: 800; color: var(--accent); }
+.menu-pick[aria-pressed="true"] { background: var(--paper-2); }
+.menu-choice { display: flex; flex-direction: column; gap: 6px; margin: 2px 16px 6px 32px; }
+.menu-graph { margin: 10px 16px 6px; }
+.menu-choice-label { font-size: 0.8rem; color: var(--paper-soft); }
+.menu-seg { display: flex; border: 1px solid var(--paper-line); border-radius: 10px; overflow: hidden; }
+.menu-seg-b { flex: 1; border: none; border-radius: 0; background: transparent; min-height: 40px; font-weight: 600; }
+.menu-seg-b + .menu-seg-b { border-left: 1px solid var(--paper-line); }
+.menu-seg-b[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.menu-foot { margin: 12px 16px 0; font-size: 0.8rem; color: var(--paper-soft); }
 @media (prefers-reduced-motion: no-preference) {
   .popup-dialog { animation: rise 160ms ease-out; }
   .popup-menu { animation: slide 160ms ease-out; }
