@@ -642,7 +642,10 @@
     let place = null;
     for (const lg of D.standings.leagues) for (const d of lg.divisions) {
       const i = d.teams.findIndex((x) => x.id === id);
-      if (i >= 0) place = { rank: i + 1, ord: B3.home.ord(i + 1), division: lg.name + ' ' + d.name, GB: d.teams[i].GB, gb: gbText(d.teams[i].GB) };
+      if (i >= 0) {
+        const w = B3.home.placeWords(d.teams, i + 1, lg.name + ' ' + d.name);
+        place = { rank: i + 1, ord: B3.home.ord(i + 1), division: lg.name + ' ' + d.name, GB: d.teams[i].GB, gb: gbText(d.teams[i].GB), text: w.text, short: w.short };
+      }
     }
     // The team's ranks among the 30 (1 the best): runs scored, wRC+, runs allowed, FIP, fielding runs.
     const all30 = L.teams.map((x) => x.id);

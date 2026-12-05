@@ -26,7 +26,7 @@
 
   function parse(hash) {
     const path = (hash || '').replace(/^#\/?/, '');
-    const parts = path.split('/').filter((x) => x).map(decodeURIComponent);
+    const parts = path.split('/').filter((x) => x).map((x) => { try { return decodeURIComponent(x); } catch (e) { return x; } }); // a malformed % stays as typed
     return { name: parts[0] || '', parts: parts.slice(1), path: '#/' + parts.join('/') };
   }
 

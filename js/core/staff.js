@@ -17,7 +17,7 @@
 //   B3.staff.player(L, id)                a player of the league by id
 //   B3.staff.moveCost(p, pos)             the fielding points a hitter gives up at pos (null if he can't play it)
 //   B3.staff.REST, B3.staff.MOVE          the numbers below (and MOVES)
-//   Your hand on the team (step 3.3, Session 58): mine, setMine, setCard, setBench, setRotation, setPen, callUp, sendDown,
+//   Your hand on the team (step 3.3, Session 58): mine, setMine, setCard, setBench, setRotation, setPen, swapJobs, callUp, sendDown,
 //   swap, canMove, staffCard, starterHand (see "Your hand on the team" below; ARCHITECTURE.md lists them). gameTeam's opts:
 //   { vs, hand, preview }. S.org[team] may also hold mine ({ lineup, pitching, roster }), cards ({ R, L }) and plan
 //   ({ bench, rot, pen }); missing means the staff's.
@@ -483,12 +483,15 @@
     return n;
   }
   // An injured player without a fill-in gets one when his kind has fewer than 13 on hand (after signings, or a reserve back).
+  // With Roster moves yours it also stops at 26 on hand (your 14th hitter keeps his place; the M3 review, Session 60).
   function topUp(L, S, tid, o, day) {
     let n = 0;
+    const yours = !!(o.mine && o.mine.roster);
     for (const id of o.il) {
       const pit = isP(L, id);
       if (Object.keys(o.fill).some((f) => o.fill[f] === id)) continue;
       if (o.active.filter((x) => o.il.indexOf(x) < 0 && isP(L, x) === pit).length >= 13) continue;
+      if (yours && onHand(o).length >= 26) continue;
       const up = bestFor(L, S, o, id);
       if (!up) continue;
       o.reserves.splice(o.reserves.indexOf(up), 1); o.active.push(up);
@@ -580,11 +583,12 @@
         }
       }
       // No more than 13 of a kind on hand (an emergency recall can leave one over): the weakest extra goes down (a pitcher
-      // outside the rotation; a hitter, keeping two catchers).
+      // outside the rotation; a hitter, keeping two catchers). With Roster moves yours, more than 13 hitters stay while the
+      // roster is at most 26 (the M3 review, Session 60: before, an injured man's fill-in could make it 27).
       for (const pit of [true, false]) {
         for (;;) {
           const here = o.active.filter((id) => o.il.indexOf(id) < 0 && isP(L, id) === pit);
-          if (here.length <= 13 || (!pit && mine.roster)) break; // MLB's rule is 13 pitchers; 14 hitters only by your hand
+          if (here.length <= 13 || (!pit && mine.roster && onHand(o).length <= 26)) break; // MLB's rule is 13 pitchers; 14 hitters only by your hand
           const cand = here.filter((id) => (pit ? o.rot.indexOf(id) < 0 : !(player(L, id).pos === 'C' && catchers(L, here) <= MOVES.catchers)))
             .sort((a, b) => value(L, a) - value(L, b) || (a < b ? -1 : 1));
           const x = cand[0];
@@ -673,7 +677,7 @@
     const k = o.rot.indexOf(next);
     o.next = k >= 0 ? k : Math.min(o.next, Math.max(0, o.rot.length - 1));
     const rest = pit.filter((id) => o.rot.indexOf(id) < 0), plan = o.plan.pen || [];
-    o.pen = plan.filter((id) => rest.indexOf(id) >= 0).concat(rest.filter((id) => plan.indexOf(id) < 0)
+    o.pen = plan.filter((id, i) => rest.indexOf(id) >= 0 && plan.indexOf(id) === i).concat(rest.filter((id) => plan.indexOf(id) < 0)
       .sort((a, b) => value(L, b, 'RP') - value(L, a, 'RP') || (a < b ? -1 : 1)));
   }
   function staffLineup(L, S, o, hit) {
@@ -755,14 +759,17 @@
     depth(L, S, tid);
     return { ok: true };
   }
-  // A lineup card against right- ('R') or left-handed ('L') starters: nine { id, pos }, in batting order.
+  // A lineup card against right- ('R') or left-handed ('L') starters: nine { id, pos }, in batting order. A man already on
+  // that card who is hurt or sent down keeps his place (the game fills it while he's away), so the card can still be
+  // changed around him (the M3 review, Session 60: before, one man away blocked every change to his card).
   const NINE = ['C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF', 'DH'];
-  function checkCard(L, o, card) {
+  function checkCard(L, o, card, hand) {
     if (!Array.isArray(card) || card.length !== 9) return 'A lineup has nine players.';
-    const ids = {}, pos = {};
+    const ids = {}, pos = {}, was = {};
     const hit = onHand(o).filter((id) => !isP(L, id));
+    if (o.cards && o.cards[hand]) for (const x of o.cards[hand]) was[x.id] = true;
     for (const x of card) {
-      if (!x || hit.indexOf(x.id) < 0) return nm(L, x && x.id) + ' is not on the active roster.';
+      if (!x || (hit.indexOf(x.id) < 0 && !was[x.id])) return nm(L, x && x.id) + ' is not on the active roster.';
       if (ids[x.id]) return nm(L, x.id) + ' is in the lineup twice.';
       if (NINE.indexOf(x.pos) < 0 || pos[x.pos]) return 'Each position once: ' + x.pos + ' twice.';
       if (moveCost(player(L, x.id), x.pos) === null) return nm(L, x.id) + ' can\'t play ' + x.pos + '.';
@@ -773,7 +780,7 @@
   function setCard(L, S, tid, hand, card) {
     const o = S.org[tid];
     if (hand !== 'R' && hand !== 'L') fail('hand ' + hand);
-    const why = checkCard(L, o, card);
+    const why = checkCard(L, o, card, hand);
     if (why) return no(why);
     setMine(L, S, tid, 'lineup', true);
     o.cards[hand] = card.map((x) => ({ id: x.id, pos: x.pos }));
@@ -789,18 +796,42 @@
     depth(L, S, tid);
     return { ok: true };
   }
-  // The rotation in order: five different pitchers on hand (a reliever may start: your call).
+  // The rotation in order: five different pitchers on hand (a reliever may start: your call); a rotation the staff could
+  // fill only short (fewer than five starters on hand) may be reordered at its length.
+  function checkRotation(L, o, ids) {
+    const pit = onHand(o).filter((id) => isP(L, id));
+    if (!Array.isArray(ids) || !(ids.length === 5 || (ids.length && ids.length === o.rot.length))) return 'A rotation has five starters.';
+    for (const id of ids) if (pit.indexOf(id) < 0) return nm(L, id) + ' is not a pitcher on the active roster.';
+    if (new Set(ids).size !== ids.length) return 'Each starter once.';
+    return null;
+  }
+  const once = (ids) => ids.filter((id, i) => ids.indexOf(id) === i);
   function setRotation(L, S, tid, ids) {
-    const o = S.org[tid], pit = onHand(o).filter((id) => isP(L, id));
-    if (!Array.isArray(ids) || ids.length !== 5) return no('A rotation has five starters.');
-    for (const id of ids) if (pit.indexOf(id) < 0) return no(nm(L, id) + ' is not a pitcher on the active roster.');
-    if (new Set(ids).size !== 5) return no('Each starter once.');
+    const o = S.org[tid], why = checkRotation(L, o, ids);
+    if (why) return no(why);
     setMine(L, S, tid, 'pitching', true);
     const next = o.rot[o.next];
     o.plan.rot = ids.slice();
-    o.plan.pen = (o.plan.pen || o.pen).filter((id) => ids.indexOf(id) < 0).concat(o.rot.filter((id) => ids.indexOf(id) < 0));
+    o.plan.pen = once((o.plan.pen || o.pen).concat(o.rot)).filter((id) => ids.indexOf(id) < 0);
     depth(L, S, tid);
     if (o.rot.indexOf(next) < 0) o.next = 0; // the next start goes to the top of your rotation
+    return { ok: true };
+  }
+  // A starter and a reliever trade jobs in one step (the M3 review, Session 60: before, the page made two calls and the
+  // first could stand when the second was refused): the reliever takes the starter's place and turn in the rotation, the
+  // starter the reliever's place in the bullpen.
+  function swapJobs(L, S, tid, sp, rp) {
+    const o = S.org[tid], ri = o.rot.indexOf(sp), pi = o.pen.indexOf(rp);
+    if (ri < 0) return no(nm(L, sp) + ' is not in the rotation.');
+    if (pi < 0) return no(nm(L, rp) + ' is not in the bullpen.');
+    const rot = o.rot.slice(), pen = o.pen.slice();
+    rot[ri] = rp; pen[pi] = sp;
+    const why = checkRotation(L, o, rot);
+    if (why) return no(why);
+    setMine(L, S, tid, 'pitching', true);
+    o.plan.rot = rot;
+    o.plan.pen = pen;
+    depth(L, S, tid); // myPitching keeps the turn's index, so the reliever takes the starter's turn
     return { ok: true };
   }
   // The bullpen's order: the closer first, two setup men, middle relief (the long man keeps his role wherever he is).
@@ -912,7 +943,7 @@
 
   B3.staff = { init: init, startDay: startDay, depth: depth, gameTeam: gameTeam, afterGame: afterGame, ready: ready, out: out, player: player,
     moveCost: moveCost, share: share, value: value, overallAt: overallAt, hitValue: hitValue, readyDay: readyDay, starterHand: starterHand,
-    mine: mineOf, setMine: setMine, setCard: setCard, setBench: setBench, setRotation: setRotation, setPen: setPen,
+    mine: mineOf, setMine: setMine, setCard: setCard, setBench: setBench, setRotation: setRotation, setPen: setPen, swapJobs: swapJobs,
     callUp: callUp, sendDown: sendDown, swap: swap, canMove: canMove, staffCard: staffCard,
     REST: REST, MOVE: MOVE, MOVES: MOVES, PARTS: PARTS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

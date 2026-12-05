@@ -39,7 +39,7 @@
   const { el, h } = B3.dom;
 
   const f2 = (v) => (Math.round(v * 100) / 100).toString();
-  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many || one + 's');
   const mq = (q) => !!(root.matchMedia && root.matchMedia(q).matches);
   const isWide = () => mq('(min-width: 900px)');

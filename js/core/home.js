@@ -6,7 +6,8 @@
 //       phase, day, date ('Thursday, March 25'), dateShort ('Thu, Mar 25'),
 //       record: { W, L, pct ('.512'), streak ('W3', 'L2' or ''), last10 ('6-4'), RS, RA, diff },
 //       place: { rank, ord ('2nd'), division ('United League East'), gb (games behind, 0 for the leader), text
-//                ('2nd in the United League East, 3 back' / '1st ..., 2 up' / 'tied for 1st ...'),
+//                ('2nd in the United League East, 3 back' / '1st ..., 2 up' / 'tied for 1st ...'), short (text without
+//                the division: '2nd, 3 back'; B3.home.placeWords),
 //                wild: { rank, gb (+ ahead of the line) } or null for a division leader },
 //       today: { kind: 'game' | 'off' | 'break' | 'waiting' | 'tiebreak' | 'over', text, game (today's or the next: below) },
 //       number (today's game number, the next one's on an off day, the last one's when no game is left: jersey A's number),
@@ -70,6 +71,16 @@
   function streakText(s) { return s > 0 ? 'W' + s : s < 0 ? 'L' + (-s) : ''; }
   function last10(s) { let w = 0; for (const c of s) if (c === 'W') w++; return w + '-' + (s.length - w); }
   function half(x) { return x === Math.floor(x) ? String(x) : (Math.floor(x) ? Math.floor(x) : '') + '½'; }
+  // A team's place in its division in words, the one way every page says it (the M3 review, Session 60: Manage Team and the
+  // Library had their own, which called a team tied for first "3rd"): text 'tied for 1st in the United League East',
+  // '1st in the …, 2½ up', '3rd in the …, 4 back'; short the same without the division. rows: the division's standings rows
+  // in order (each with GB); rank 1-based. Before any game every team is tied for 1st.
+  function placeWords(rows, rank, division) {
+    const up = rank === 1 && rows[1] ? rows[1].GB : 0, gb = rows[rank - 1].GB;
+    const short = (rank === 1 ? !up : !gb) ? 'tied for 1st' : rank === 1 ? '1st, ' + half(up) + ' up' : ord(rank) + ', ' + half(gb) + ' back';
+    const k = short.indexOf(',');
+    return { short: short, text: k < 0 ? short + ' in the ' + division : short.slice(0, k) + ' in the ' + division + short.slice(k) };
+  }
 
   // A team's 162 games and the schedule's series by id, kept per league.
   const memo = new WeakMap();
@@ -119,7 +130,8 @@
       out.push({ kind: 'injury', id: pid, name: pname(L, pid), text: B3.injury.text(x), list: x.list, back: x.back,
         backLabel: x.season ? 'out for the season' : last < S.days ? 'back ' + B3.calendar.label(x.back, 'md') : 'out past the season' });
     }
-    const moves = (S.moves || []).filter((m) => m.team === id && m.day >= S.day - ALERT_DAYS && m.day < S.day + 1);
+    // The staff's moves only: your own (hand: true) are not news to you (the M3 review, Session 60).
+    const moves = (S.moves || []).filter((m) => m.team === id && !m.hand && m.day >= S.day - ALERT_DAYS && m.day < S.day + 1);
     for (let i = moves.length - 1; i >= 0; i--) {
       const m = moves[i];
       out.push({ kind: 'move', day: m.day, id: m.id, text: moveText(L, m) });
@@ -275,7 +287,6 @@
     const lg = st.leagues.find((x) => x.id === t.league);
     const dv = lg.divisions.find((x) => x.id === t.division);
     const rank = dv.teams.findIndex((x) => x.id === id) + 1;
-    const lead = dv.teams[0], second = dv.teams[1];
     const recent = (tid) => {
       const out = [];
       for (const gm of m.mine[tid] || []) {
@@ -293,13 +304,7 @@
     });
     const divName = lg.name + ' ' + dv.name;
     const myRow = dv.teams[rank - 1];
-    let placeText;
-    if (rank === 1) {
-      const up = second ? second.GB : 0;
-      placeText = up ? '1st in the ' + divName + ', ' + half(up) + ' up' : (r.W + r.L ? 'tied for 1st in the ' : '1st in the ') + divName;
-    } else {
-      placeText = (myRow.GB ? ord(rank) : 'tied for 1st') + ' in the ' + divName + (myRow.GB ? ', ' + half(myRow.GB) + ' back' : '');
-    }
+    const words = placeWords(dv.teams, rank, divName);
     const wrow = lg.wild.findIndex((x) => x.id === id);
     const wild = wrow >= 0 ? { rank: wrow + 1, gb: -lg.wild[wrow].GB } : null; // + ahead of the third wild card
 
@@ -330,7 +335,7 @@
       team: { id: t.id, city: t.city, name: t.name, full: t.full, colors: t.colors.slice() },
       phase: S.phase, day: S.day, date: B3.calendar.label(dshow, 'long'), dateShort: B3.calendar.label(dshow),
       record: { W: r.W, L: r.L, pct: pctText(r.W, r.L), streak: streakText(r.streak), last10: last10(r.last), RS: r.RS, RA: r.RA, diff: r.RS - r.RA },
-      place: { rank: rank, ord: ord(rank), division: divName, gb: myRow.GB, text: placeText, wild: rank === 1 ? null : wild },
+      place: { rank: rank, ord: ord(rank), division: divName, gb: myRow.GB, text: words.text, short: words.short, wild: rank === 1 ? null : wild },
       today: today,
       number: next ? next.n : played,
       played: played, left: games.length - played,
@@ -344,6 +349,6 @@
     };
   }
 
-  B3.home = { content: content, reach: reach, alerts: alerts, news: news, verdict: verdict, ord: ord,
+  B3.home = { content: content, reach: reach, alerts: alerts, news: news, verdict: verdict, ord: ord, placeWords: placeWords,
     ALERT_DAYS: ALERT_DAYS, NEWS_DAYS: NEWS_DAYS, NEWS_MAX: NEWS_MAX, MILESTONES: MILESTONES };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

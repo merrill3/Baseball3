@@ -175,7 +175,7 @@
     const V = B3.manage.record(L, S), R = B3.manage.ranks(L, S), F = B3.manage.figures(L, S);
     const big = el('div', 'mt-big');
     big.append(
-      h('div', { class: 'mt-fig' }, el('b', null, V.W + '-' + V.L), el('span', null, C.place.ord + ', ' + (C.place.gb ? C.place.gb + ' back' : V.W + V.L ? 'in first' : 'Opening Day'))),
+      h('div', { class: 'mt-fig' }, el('b', null, V.W + '-' + V.L), el('span', null, C.place.short)),
       h('div', { class: 'mt-fig' }, el('b', null, V.W + V.L ? sign(V.diff) : '0'), el('span', null, 'run difference (' + V.RS + '–' + V.RA + ')')),
       h('div', { class: 'mt-fig' }, el('b', null, V.xw + '-' + V.xl), el('span', null, 'what the runs are worth')));
     c.append(big);
@@ -272,15 +272,6 @@
     b.append(grid);
   }
 
-  // A page not built yet (the parallel agents' pages register over it).
-  function later(view, route) {
-    const k = route.parts[0];
-    const b = page(view, PAGES.some((x) => x.k === k) ? k : '');
-    const c = B3.paper.card('placeholder');
-    c.append(el('p', null, 'This page comes later in step 3.3. Address: ' + route.path));
-    b.append(c);
-  }
-
   // The toast belongs to the page it was raised on.
   root.addEventListener('hashchange', () => { const t = document.querySelector('.mt-toast'); if (t) t.classList.remove('on'); });
 
@@ -291,7 +282,7 @@
       const k = route.parts[0];
       if (!k) { overview(view, F); return; }
       if (renders[k]) return renders[k](view, route, F);
-      later(view, route);
+      B3.router.go('#/manage', { replace: true }); // an address with no page sends you on to the overview (the M3 review, Session 60)
     }
   });
 

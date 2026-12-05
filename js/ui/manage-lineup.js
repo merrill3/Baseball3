@@ -23,7 +23,7 @@
     CF: 'center field', RF: 'right field', DH: 'designated hitter' };
   const ROLE = { CL: 'Closer', SU: 'Setup', MR: 'Middle', LR: 'Long' };
 
-  // ---- The tap-to-swap selection (one page at a time; a redraw after a change clears it) ----
+  // ---- The tap-to-swap selection (one page at a time; every drawing of the page clears it) ----
   let sel = null; // { page, key, kind, id, i, row }
   let hint = null;
   function clearSel() {
@@ -32,7 +32,7 @@
     sel = null;
     if (hint) hint.textContent = hint.dataset.rest || '';
   }
-  root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sel) clearSel(); });
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sel && !e.defaultPrevented) clearSel(); }); // a popup's Escape is the popup's
   root.addEventListener('hashchange', () => { sel = null; });
 
   // A row's tap target: the whole row (but its links) and a button inside it for the keyboard.
@@ -115,6 +115,7 @@
   }
 
   function lineup(view, route, F) {
+    sel = null; // every drawing starts with no pick (the M3 review, Session 60: a pick made before a redraw swapped on one tap)
     const L = F.league, S = F.season, o = S.org[S.user];
     const hand = route.parts[1] === 'vs-left' ? 'L' : 'R';
     const b = B3.mt.page(view, 'lineup');
@@ -186,7 +187,8 @@
       pos.setAttribute('aria-pressed', 'false');
       pos.addEventListener('click', (e) => { e.stopPropagation(); pick({ kind: 'card', i: i, part: 'pos' }, li, pos); });
       const tags = [];
-      if (hurt(S, x.id) || o.active.indexOf(x.id) < 0 || o.il.indexOf(x.id) >= 0) tags.push(el('span', 'mt-tag bad', 'hurt: put someone in'));
+      if (hurt(S, x.id) || o.il.indexOf(x.id) >= 0) tags.push(el('span', 'mt-tag bad', 'hurt: put someone in'));
+      else if (o.active.indexOf(x.id) < 0) tags.push(el('span', 'mt-tag bad', 'sent down: put someone in'));
       else if (sat.indexOf(x.id) >= 0) tags.push(el('span', 'mt-tag', 'rests today'));
       if (cost === null) tags.push(el('span', 'mt-tag bad', 'can\'t play ' + x.pos));
       const v = cost === null ? null : B3.staff.overallAt(L, p, x.pos, cost);
@@ -270,6 +272,7 @@
   }
 
   function pitching(view, route, F) {
+    sel = null;
     const L = F.league, S = F.season, o = S.org[S.user];
     const b = B3.mt.page(view, 'pitching');
     b.classList.add('ml');
@@ -287,13 +290,7 @@
         B3.mt.changed(B3.staff.setPen(L, S, S.user, r));
       } else {
         const ri = a.kind === 'rot' ? a.i : z.i, pi = a.kind === 'pen' ? a.i : z.i;
-        const sp = rot[ri], rp = pen[pi];
-        const r = rot.slice(); r[ri] = rp;
-        const res = B3.staff.setRotation(L, S, S.user, r);
-        if (!res.ok) { B3.mt.changed(res); return; }
-        const want = pen.slice(); want[pi] = sp; // the starter takes the reliever's place in the bullpen
-        const ids = want.filter((id) => o.pen.indexOf(id) >= 0).concat(o.pen.filter((id) => want.indexOf(id) < 0));
-        B3.mt.changed(B3.staff.setPen(L, S, S.user, ids));
+        B3.mt.changed(B3.staff.swapJobs(L, S, S.user, rot[ri], pen[pi])); // one step: the reliever takes the turn, the starter his place
       }
     });
 

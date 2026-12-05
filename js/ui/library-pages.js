@@ -295,7 +295,7 @@
   // ---- A team's page ----
   function placeText(T) {
     if (!T.place) return '';
-    return T.place.ord + ' in the ' + T.place.division + (T.place.GB ? ', ' + T.place.gb + ' back' : '');
+    return T.place.text;
   }
   function teamPage(view, route, F) {
     const L = F.league, S = F.season, id = route.parts[1];

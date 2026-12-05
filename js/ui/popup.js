@@ -102,6 +102,9 @@
   // Closes every popup as the user would (their history entries go too), then runs fn: how a popup's choice changes the
   // page, so no stale popup entries stay behind the new page.
   function closeAllThen(fn) {
+    // A history step still under way (a popup that just closed, e.g. a confirm): wait for it, so two steps never race (the
+    // M3 review, Session 60).
+    if (skipPops > 0) { const prev = after; after = () => { if (prev) prev(); closeAllThen(fn); }; return; }
     if (!stack.length) { fn(); return; }
     const before = skipPops;
     close(stack[0], undefined, true);

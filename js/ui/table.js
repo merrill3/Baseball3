@@ -50,7 +50,7 @@
     for (const c of data.cols) {
       const sorted = c.k === data.sort;
       const th = h('th', { scope: 'col', class: (c.name || c.text ? 'l' : '') + (c.name ? ' pin' : '') + (sorted ? ' sorted' : ''),
-        'aria-sort': sorted ? ((c.low || c.name || c.text) !== !!data.asc ? 'ascending' : 'descending') : null });
+        'aria-sort': sorted ? (!!(c.low || c.name || c.text) !== !!data.asc ? 'ascending' : 'descending') : null }); // as B3.library's sortRows
       th.dataset.col = c.k;
       if (opts.onSort) {
         const b = button(c.label, 'sort-' + c.k, () => opts.onSort(c.k, sorted ? !data.asc : false), 'th-sort');

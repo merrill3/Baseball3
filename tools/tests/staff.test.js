@@ -219,7 +219,8 @@ module.exports = function (reg) {
     const here = () => o.active.filter((id) => o.il.indexOf(id) < 0);
     const res = o.reserves.filter((id) => !S.inj[id]);
     // 26 on hand: a call-up alone is refused, a send-down alone too.
-    if (here().length === 26) {
+    assert.strictEqual(here().length, 26, 'the test needs 26 on hand');
+    {
       const r = B3.staff.callUp(L3, S, tid, res[0], day);
       assert.ok(!r.ok && /26/.test(r.why), r.why);
       const d = B3.staff.sendDown(L3, S, tid, here().find((id) => !isP(id) && P(id).pos !== 'C'), day);
@@ -236,14 +237,21 @@ module.exports = function (reg) {
     const back = B3.staff.swap(L3, S, tid, downH, other, day);
     assert.ok(!back.ok && /option clock/.test(back.why), back.why);
     // Two catchers kept.
+    // Two catchers kept (a third goes down first, for a reserve hitter).
+    for (const c of here().filter((id) => P(id).pos === 'C').slice(2)) {
+      const upC = o.reserves.find((id) => !isP(id) && P(id).pos !== 'C' && !S.inj[id] && o.down[id] === undefined);
+      assert.ok(B3.staff.swap(L3, S, tid, upC, c, day).ok, 'a third catcher goes down');
+    }
     const cs = here().filter((id) => P(id).pos === 'C');
-    if (cs.length <= 2) {
+    assert.strictEqual(cs.length, 2, 'the test needs two catchers on hand');
+    {
       const upX = res.find((id) => !isP(id) && P(id).pos !== 'C' && id !== upH && o.reserves.indexOf(id) >= 0);
       const c = B3.staff.swap(L3, S, tid, upX, cs[0], day);
       assert.ok(!c.ok && /two catchers/.test(c.why), c.why);
     }
     // 13 pitchers at most: a pitcher up for a hitter is refused when there are 13.
-    if (here().filter(isP).length === 13) {
+    assert.strictEqual(here().filter(isP).length, 13, 'the test needs 13 pitchers on hand');
+    {
       const upP = o.reserves.find((id) => isP(id) && !S.inj[id] && o.down[id] === undefined);
       const c = B3.staff.swap(L3, S, tid, upP, other, day);
       assert.ok(!c.ok && /13 pitchers/.test(c.why), c.why);
@@ -254,5 +262,63 @@ module.exports = function (reg) {
     B3.season.sim(L3, S, { days: 30 });
     const mineMoves = S.moves.slice(n0).filter((m) => m.team === tid);
     assert.ok(!mineMoves.some((m) => m.shuttle || m.better), 'no optional moves: ' + JSON.stringify(mineMoves.filter((m) => m.shuttle || m.better)));
+  });
+
+  // The M3 review (Session 60): a starter and a reliever trading jobs after the staff's cover listed a pitcher twice in the
+  // bullpen (no game could be played after it), and a fill-in could take a roster of 14 hitters to 27. Every part yours, a
+  // month of random hand moves (the pages' calls) with a starter hurt now and then; each move and each day keeps the rules,
+  // every day plays, and the save keeps your team as it is.
+  t('staff: a month of random hand moves with every part yours plays on and keeps the rules (each man once, 26, 13 pitchers)', () => {
+    const L3 = B3.league.create('staff-fuzz'), S = B3.season.create(L3), tid = L3.teams[4].id, o = S.org[tid];
+    const P = (id) => B3.staff.player(L3, id), isP = (id) => !!P(id).pitches;
+    let seed = 12345;
+    const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return seed / 4294967296; };
+    const pick = (a) => a[Math.floor(rnd() * a.length)];
+    const here = () => o.active.filter((id) => o.il.indexOf(id) < 0);
+    const ok = {};
+    function rules(tag) {
+      const h = here(), all = o.active.concat(o.reserves);
+      assert.ok(h.length <= 26, tag + ': ' + h.length + ' on hand');
+      assert.ok(h.filter(isP).length <= 13, tag + ': more than 13 pitchers');
+      assert.strictEqual(new Set(all).size, all.length, tag + ': a player twice in the organization');
+      assert.strictEqual(new Set(o.rot.concat(o.pen)).size, o.rot.length + o.pen.length, tag + ': a pitcher twice in the rotation and bullpen');
+      for (const id of o.rot.concat(o.pen)) assert.ok(h.indexOf(id) >= 0 && isP(id), tag + ': ' + id + ' pitching but not a pitcher on hand');
+      assert.deepStrictEqual(o.rot.concat(o.pen).slice().sort(), h.filter(isP).sort(), tag + ': every pitcher on hand has one job');
+    }
+    for (const part of B3.staff.PARTS) B3.staff.setMine(L3, S, tid, part, true);
+    for (let d = 0; d < 30; d++) {
+      if (d % 8 === 3) { // a starter is hurt: the staff's cover takes his turn
+        const sp = pick(o.rot);
+        S.inj[sp] = { name: 'test', list: 'IL15', days: 15, day: S.day, back: S.day + 15, team: tid };
+      }
+      for (let k = 0; k < 6; k++) {
+        const kind = pick(['jobs', 'jobs', 'rot', 'pen', 'card', 'bench', 'swap', 'swap', 'up', 'down']);
+        const h = here(), pit = h.filter(isP);
+        let r;
+        if (kind === 'jobs') r = o.rot.length && o.pen.length ? B3.staff.swapJobs(L3, S, tid, pick(o.rot), pick(o.pen)) : null;
+        else if (kind === 'rot') { const x = o.rot.slice(); x[Math.floor(rnd() * x.length)] = pick(pit); r = B3.staff.setRotation(L3, S, tid, x); }
+        else if (kind === 'pen') { const x = o.pen.slice(), i = Math.floor(rnd() * x.length), j = Math.floor(rnd() * x.length); [x[i], x[j]] = [x[j], x[i]]; r = B3.staff.setPen(L3, S, tid, x); }
+        else if (kind === 'card') {
+          const hand = pick(['R', 'L']), x = o.cards[hand].map((c) => Object.assign({}, c)), i = Math.floor(rnd() * 9), j = Math.floor(rnd() * 9);
+          [x[i], x[j]] = [x[j], x[i]];
+          r = B3.staff.setCard(L3, S, tid, hand, x);
+        } else if (kind === 'bench') r = B3.staff.setBench(L3, S, tid, o.bench.slice().reverse());
+        else if (kind === 'swap') {
+          const up = pick(o.reserves), down = pick(h), why = B3.staff.canMove(L3, S, tid, 'swap', up, down, S.day);
+          r = B3.staff.swap(L3, S, tid, up, down, S.day);
+          assert.strictEqual(r.ok, !why, 'canMove agrees with the swap: ' + why + ' / ' + r.why);
+        } else if (kind === 'up') r = B3.staff.callUp(L3, S, tid, pick(o.reserves), S.day);
+        else r = B3.staff.sendDown(L3, S, tid, pick(h), S.day);
+        if (r && r.ok) ok[kind] = (ok[kind] || 0) + 1;
+        rules('day ' + S.day + ' after ' + kind);
+      }
+      B3.season.playDay(L3, S);
+      rules('day ' + S.day + ' after the games');
+      if (d % 10 === 9) {
+        const back = B3.save.unpack(JSON.parse(B3.save.text(B3.save.pack(L3, S))));
+        assert.strictEqual(JSON.stringify(back.season.org[tid]), JSON.stringify(o), 'saved as played');
+      }
+    }
+    for (const k of ['jobs', 'rot', 'pen', 'card', 'bench', 'swap']) assert.ok(ok[k] > 3, 'the month made ' + k + ' moves: ' + JSON.stringify(ok));
   });
 };

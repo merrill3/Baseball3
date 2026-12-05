@@ -105,7 +105,7 @@
     }
     return out;
   }
-  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   function draw(svg, games, o) {
     const W = Math.max(200, o.width || svg.clientWidth || (svg.parentNode && svg.parentNode.clientWidth) || 390), H = o.H, N = games.length;
     svg.setAttribute('width', f1(W)); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + f1(W) + ' ' + H);

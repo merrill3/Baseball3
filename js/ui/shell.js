@@ -101,6 +101,9 @@
   }, { passive: true });
 
   // ---- The saves ----
+  // Import, Delete and Restore close Settings as the user would before the franchise changes, so its history entries go
+  // with it (the M3 review, Session 60: before, they stayed behind as Back presses that did nothing).
+  const closed = () => new Promise((done) => B3.popup.closeAllThen(done));
   function doExport() {
     B3.franchise.exportFile().then((x) => {
       say('Exported ' + x.name + ' (' + Math.round(x.size / 1024) + ' KB).');
@@ -119,7 +122,7 @@
         { yes: 'Replace', danger: true }).then((ok) => (ok ? x.save : null));
     }).then((save) => {
       if (!save) { say('Import cancelled.'); return; }
-      return B3.franchise.useImport(save).then((got) => {
+      return closed().then(() => B3.franchise.useImport(save)).then((got) => {
         say('Imported ' + what + '.' + (got.upgraded.length ? ' It was upgraded from an older version.' : ''), false, 'home');
         B3.router.go('#/home');
       });
@@ -129,7 +132,7 @@
   function doDelete() {
     B3.popup.confirm('Delete this franchise? It is kept as the backup until another backup replaces it.', { yes: 'Delete', danger: true }).then((ok) => {
       if (!ok) return;
-      return B3.franchise.remove().then(() => {
+      return closed().then(() => B3.franchise.remove()).then(() => {
         say('Deleted. "Restore backup" in Settings (⚙) brings it back.', false, 'welcome');
         B3.router.go('#/welcome');
       });
@@ -137,7 +140,7 @@
   }
 
   function doRestore() {
-    const go = () => B3.franchise.restore().then(() => { say('Backup restored.', false, 'home'); B3.router.go('#/home'); }, failSay);
+    const go = () => closed().then(() => B3.franchise.restore()).then(() => { say('Backup restored.', false, 'home'); B3.router.go('#/home'); }, failSay);
     if (!B3.franchise.get()) { go(); return; }
     B3.popup.confirm('Restore the backup? Your current franchise becomes the backup.', { yes: 'Restore' }).then((ok) => { if (ok) go(); });
   }

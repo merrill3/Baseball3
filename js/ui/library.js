@@ -149,8 +149,7 @@
     const box = el('div');
     const sc = el('div', 'scroller');
     sc.append(tb);
-    box.append(sc, h('p', { class: 'lib-you' }, el('span', 'lib-you-k', 'You'), ' ' + you.ord + ' in the ' + abbr(you.division) + ', ' +
-      (you.gb ? B3.library.gbText(you.gb) + ' back' : 'in first')));
+    box.append(sc, h('p', { class: 'lib-you' }, el('span', 'lib-you-k', 'You'), ' ' + abbr(you.text)));
     return box;
   }
   const abbr = (d) => d.replace('United League', 'UL').replace('Diamond League', 'DL');
@@ -247,9 +246,9 @@
     return { box: ul, week: week, brief: list[0] ? line(list[0]) : null };
   }
 
-  // "/" goes to the search on any Library page (as on many sites), unless you are typing.
+  // "/" goes to the search on any Library page (as on many sites), unless you are typing or a popup is open.
   root.document.addEventListener('keydown', (e) => {
-    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || root.document.body.dataset.page !== 'library') return;
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || root.document.body.dataset.page !== 'library' || B3.popup.depth()) return;
     const t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     const q = root.document.getElementById('lib-q'), f = root.document.querySelector('#view .lib-find');
@@ -303,9 +302,8 @@
     const grid = el('div', 'lib-grid');
 
     const pill = () => el('span', 'lib-you-k', 'You');
-    const you = C.place.ord + (C.place.gb ? ', ' + B3.library.gbText(C.place.gb) + ' back' : ', in first');
-    const st = entry('standings', 'Standings', C.place.ord + (C.place.gb ? ' · ' + B3.library.gbText(C.place.gb) + ' GB' : ''),
-      [pill(), ' ' + you + ' in the ' + abbr(C.place.division)], standingsPeek(L, S, C), 'e-standings');
+    const st = entry('standings', 'Standings', C.place.short.replace(/^./, (x) => x.toUpperCase()),
+      [pill(), ' ' + abbr(C.place.text)], standingsPeek(L, S, C), 'e-standings');
     const sc = scoresPeek(L, S, 10), mineSc = scoresPeek(L, S, 1);
     const scE = sc.any
       ? entry('scores', 'Scores', B3.calendar.label(sc.day, 'md') + ' · ' + sc.count + ' games',

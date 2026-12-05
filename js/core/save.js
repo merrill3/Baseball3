@@ -71,6 +71,10 @@
     const ids = {};
     for (const t of L.teams) {
       if (!isObj(t) || typeof t.id !== 'string' || !isObj(t.org)) throw refuse('broken', 'a team');
+      // What the pages draw from a team (the M3 review, Session 60): a code of letters and digits, its names as text and
+      // its colors as #rrggbb, so a damaged or crafted file can't put markup into a page or break a Home style.
+      if (!/^[A-Za-z0-9]{1,8}$/.test(t.id) || ['city', 'name', 'full'].some((k) => typeof t[k] !== 'string')) throw refuse('broken', 'a team');
+      if (!Array.isArray(t.colors) || t.colors.length < 2 || t.colors.some((c) => typeof c !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(c))) throw refuse('broken', 'a team\'s colors');
       ids[t.id] = true;
     }
     for (const g of L.schedule.games) if (!ids[g.away] || !ids[g.home]) throw refuse('broken', 'a game of the schedule');
