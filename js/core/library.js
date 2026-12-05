@@ -32,7 +32,7 @@
 //   B3.library.tableParts(opts) / parseTable(parts)  a table's address parts after #/library/players (or /teams) and back
 //                                        (batting and pitching show the qualified unless the parts say 'all')
 //   B3.library.teamTable(L, S, opts)     one row a team: opts.kind 'batting' | 'pitching', set as above
-//   B3.library.shade(col, scale, v)      a cell's shade against the league: 4 to -4 (better is positive); a table's
+//   B3.library.shade(col, scale, v)      a cell's shade against the league: 5 to -5 (better is positive), null unshaded; a table's
 //                                        scale (advanced and diagnostics only) holds each column's quartiles and tenths
 //   B3.library.fmt(col, v)               a cell as text ('.312', '3.45', '12.5', '–' for a missing value)
 //   B3.library.player(L, S, id)          a player's page: { id, name, pos, team, status, age, bats, throws, country, overall,
@@ -380,8 +380,8 @@
   }
   // The league's middle for shading (the owner OK'd Claude's default, Session 57): on the advanced and diagnostics tables, each
   // rate column's quartiles among the qualified players of the whole league (whatever the filters), so a cell can say "well
-  // above" or "well below" the league. Counts (PA, IP, pitches) and WAR's runs aren't shaded.
-  const NO_SHADE = { PA: 1, ip: 1, pitches: 1, WAR: 1, bsr: 1 };
+  // above" or "well below" the league. Counts (PA, IP, pitches) aren't shaded.
+  const NO_SHADE = { PA: 1, ip: 1, pitches: 1 }; // WAR and BsR shaded too (owner's request, Session 61)
   function scaleOf(L, S, kind, set, cols) {
     if ((kind !== 'batting' && kind !== 'pitching') || (set !== 'advanced' && set !== 'diagnostics')) return null;
     return once(L, S, 'scale:' + kind + ':' + set, () => {
@@ -391,6 +391,10 @@
         const r = map[id];
         if (!r.qualified) continue;
         const v = set === 'diagnostics' ? diagCells(dg[id]) : Object.assign({}, r.line, r.rate);
+        if (set !== 'diagnostics') {
+          const w = (kind === 'batting' ? D.war.bat : D.war.pit)[id];
+          if (w) v.WAR = w.war, v.bsr = w.bsr;
+        }
         for (const c of cols) if (!c.name && !c.text && !NO_SHADE[c.k] && typeof v[c.k] === 'number' && isFinite(v[c.k])) (vals[c.k] = vals[c.k] || []).push(v[c.k]);
       }
       const out = {};
@@ -403,15 +407,17 @@
       return out;
     });
   }
-  // A cell's shade (owner's request, Session 61: more colors; the steps Claude's default): 4 to 1 better than the league (the
-  // top 5%, 10%, 20%, 35%), -1 to -4 worse (the bottom 35%, 20%, 10%, 5%), 0 in the middle 30%.
-  const CUTS = [0.05, 0.1, 0.2, 0.35, 0.65, 0.8, 0.9, 0.95];
+  // A cell's shade (owner's requests, Session 61: more colors, the middle beige; the steps Claude's default): 5 to 1 better than
+  // the league (the top 4%, 10%, 20%, 30%, 40%), -1 to -5 worse (the bottom 40%, 30%, 20%, 10%, 4%), 0 the middle 20% (beige);
+  // null when the cell isn't shaded.
+  const CUTS = [0.04, 0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.9, 0.96];
   function shade(c, s, v) {
-    if (!s || !s.cut || typeof v !== 'number' || !isFinite(v)) return 0;
+    if (!s || !s.cut || typeof v !== 'number' || !isFinite(v)) return null;
     const t = s.cut;
-    const up = v >= t[7] ? 4 : v >= t[6] ? 3 : v >= t[5] ? 2 : v >= t[4] ? 1 :
-      v <= t[0] ? -4 : v <= t[1] ? -3 : v <= t[2] ? -2 : v <= t[3] ? -1 : 0;
-    return c.low ? -up : up;
+    let up = 0;
+    for (let i = 5; i < 10; i++) if (v >= t[i]) up = i - 4;
+    for (let i = 4; i >= 0; i--) if (v <= t[i]) up = i - 5;
+    return c.low ? -up || 0 : up;
   }
 
   function sortRows(rows, cols, k, asc) {

@@ -38,9 +38,10 @@
     if (data.scale && Object.keys(data.scale).length) {
       const key = el('p', 'tbl-key');
       key.append(el('span', null, 'Against the league\'s qualified players:'),
-        h('span', { class: 'k-scale' }, 'bottom 5%',
-          ...[['m4', 'bottom 5%'], ['m3', 'bottom 10%'], ['m2', 'bottom 20%'], ['m1', 'bottom 35%'], ['1', 'top 35%'], ['2', 'top 20%'], ['3', 'top 10%'], ['4', 'top 5%']]
-            .map((x) => h('i', { class: 'k-sh' + x[0], title: x[1] })), 'top 5%'), h('span', null, 'middle 30% plain'));
+        h('span', { class: 'k-scale' }, 'bottom 4%',
+          ...[['m5', 'bottom 4%'], ['m4', 'bottom 10%'], ['m3', 'bottom 20%'], ['m2', 'bottom 30%'], ['m1', 'bottom 40%'], ['0', 'middle 20%'],
+            ['1', 'top 40%'], ['2', 'top 30%'], ['3', 'top 20%'], ['4', 'top 10%'], ['5', 'top 4%']]
+            .map((x) => h('i', { class: 'k-sh' + x[0], title: x[1] })), 'top 4%'));
       box.append(key);
     }
     const sc = el('div', 'scroller tbl-scroll');
@@ -84,8 +85,8 @@
           } else if (c.k === 'team' && L) {
             row.append(h('td', { class: 'l' + sorted }, teamLink(L, v)));
           } else {
-            const sh = data.scale ? B3.library.shade(c, data.scale[c.k], v) : 0;
-            row.append(h('td', { class: (c.text ? 'l' : '') + sorted + (sh ? ' sh' + (sh > 0 ? '+' : '') + sh : '') }, fmt(c, v)));
+            const sh = data.scale ? B3.library.shade(c, data.scale[c.k], v) : null;
+            row.append(h('td', { class: (c.text ? 'l' : '') + sorted + (sh !== null ? ' sh' + (sh > 0 ? '+' : '') + sh : '') }, fmt(c, v)));
           }
         }
         body.append(row);
