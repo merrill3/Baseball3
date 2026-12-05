@@ -1,9 +1,9 @@
-**Docs version: 166** (2026-12-05): Session 51, M3's planning session (c), Settings: DESIGN.md section 9 (Settings' plan, the owner's four answers), Step 3.3's Settings tasks, the effort table, Stopped at.
+**Docs version: 167** (2026-12-05): Session 51 merged into `main` with the owner's OK. Before that, docs version 166: Session 51, M3's planning session (c), Settings: DESIGN.md section 9 (Settings' plan, the owner's four answers), Step 3.3's Settings tasks, the effort table, Stopped at.
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan
 
-**Stopped at:** Session 51, M3's planning session (c), **Settings: done** (branch `ccr-6dbf229a-jgui3b`, not merged into `main` yet: needs the owner's OK): the page map and samples at both sizes (`docs/look/settings/`: `screens.jpg`, `sample.html`, `notes.md`), the owner's four answers (the form as sampled: grouped rows, each sliding its panel in; Light and dark added; How to play as numbered chapters; sound and pace in M4) and step 3.3's Settings tasks (below, "Step 3.3", tasks 7–9). Next: planning session (d), Improve Team, at high. See `state.md` sections 96–97.
+**Stopped at:** Session 51, M3's planning session (c), **Settings: done** (branch `ccr-6dbf229a-jgui3b`, **merged into `main` with the owner's OK**): the page map and samples at both sizes (`docs/look/settings/`: `screens.jpg`, `sample.html`, `notes.md`), the owner's four answers (the form as sampled: grouped rows, each sliding its panel in; Light and dark added; How to play as numbered chapters; sound and pace in M4) and step 3.3's Settings tasks (below, "Step 3.3", tasks 7–9). Next: planning session (d), Improve Team, at high. See `state.md` sections 96–97.
 
 This file is the hand-off between the owner's planning chats and the coding sessions. It holds the roadmap and detailed plans for only the next 1–2 milestones (owner's choice).
 

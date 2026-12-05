@@ -237,8 +237,8 @@ Branch `claude/m3-planning-manage-team-vnm6mp` (pushed), **merged into `main` wi
 - Step 3.3 gets three Settings tasks (7–9); they are their own files, so a third parallel agent or the second session can take them.
 
 ## 97. Hand-off for Session 52
-Branch `ccr-6dbf229a-jgui3b` (pushed), **not merged into `main`**: merging needs the owner's OK. Only docs and `docs/look/settings/` changed.
+Branch `ccr-6dbf229a-jgui3b` (pushed), **merged into `main` with the owner's OK** (docs version 167). Only docs and `docs/look/settings/` changed.
 
 **Next:** M3's planning session (d), Improve Team, at high (docs/plan.md, "M3's planning sessions"). Its open questions: its name, the offseason calendar's link, trades, free agency and the draft.
 
-**Prompt for the next session:** "(Effort: high.) Start M3's planning session (d), Improve Team, for Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (merge Session 51's branch `ccr-6dbf229a-jgui3b` first if I haven't). Read CLAUDE.md, `state.md` sections 96–97, docs/plan.md's "Stopped at:" line and "M3's planning sessions" under M3, DESIGN.md section 9, and `docs/look/manage/notes.md` and `docs/look/settings/notes.md` (for the borders); use node tools/docs-index.js to find other parts. Bring a page map, the open questions and phone and desktop samples of Improve Team, as that section says. Commit and push as you go. Baseball1 is reference only; never change it."
+**Prompt for the next session:** "(Effort: high.) Start M3's planning session (d), Improve Team, for Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main`. Read CLAUDE.md, `state.md` sections 96–97, docs/plan.md's "Stopped at:" line and "M3's planning sessions" under M3, DESIGN.md section 9, and `docs/look/manage/notes.md` and `docs/look/settings/notes.md` (for the borders); use node tools/docs-index.js to find other parts. Bring a page map, the open questions and phone and desktop samples of Improve Team, as that section says. Commit and push as you go. Baseball1 is reference only; never change it."
