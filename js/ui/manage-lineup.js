@@ -109,7 +109,7 @@
       if (sat.indexOf(x.id) >= 0) { out.push({ id: x.id, pos: x.pos, n: 0 }); continue; }
       const sh = B3.staff.share(L, p), owed = S.debt[x.id] || 0;
       if (sh >= 1) continue;
-      out.push({ id: x.id, pos: x.pos, n: Math.max(1, Math.ceil((1 - owed) / (1 - sh) - 1e-9)) });
+      out.push({ id: x.id, pos: x.pos, n: owed >= 1 ? -1 : Math.max(1, Math.ceil((1 - owed) / (1 - sh) - 1e-9)) });
     }
     return out.sort((a, b) => a.n - b.n || (a.id < b.id ? -1 : 1)).slice(0, 4);
   }
@@ -220,7 +220,7 @@
     const ul = el('ul', 'list ml-offlist');
     for (const x of offs) {
       ul.append(h('li', null, el('span', 'ml-pos ro', x.pos), B3.mt.plink(L, x.id),
-        el('span', 'ml-when', x.n === 0 ? 'today' : x.n === 1 ? 'next game' : 'in about ' + x.n + ' games')));
+        el('span', 'ml-when', x.n === 0 ? 'today' : x.n < 0 ? 'due now' : x.n === 1 ? 'next game' : 'in about ' + x.n + ' games')));
     }
     if (!offs.length) ul.append(el('li', 'muted', 'Nobody is due a day off soon.'));
     dc.append(ul, el('p', 'note', 'Approximate: regulars rest on planned days off, catchers about one game in five and the others about one in twenty, more from age 34; at most one besides the catcher sits a game. Your bench order picks who plays.'));
@@ -233,26 +233,31 @@
   }
 
   // ======================= Pitching =======================
-  // The rotation's next starts (Claude's default, approximate): your upcoming games in turn from the next man, each start
-  // no sooner than 4 days' rest after his last; today's starter as the preview has him.
+  // The rotation's next starts (Claude's default, approximate): your upcoming games played out by the game's turn rule
+  // (B3.staff: the next man in turn who has had 4 days' rest and is healthy starts; nobody: a bullpen game), relief rest
+  // left out; today's starter as the preview has him.
   function nextStarts(L, S, o, T) {
-    const id = S.user;
-    const games = L.schedule.games.filter((g) => g.day >= S.day && (g.home === id || g.away === id) && !S.results[g.id]).map((g) => g.day);
-    const at = {}, n = o.rot.length;
+    const id = S.user, n = o.rot.length, at = {};
     if (!n) return at;
+    const games = L.schedule.games.filter((g) => g.day >= S.day && (g.home === id || g.away === id) && !S.results[g.id]).map((g) => g.day);
     const last = {};
     for (const pid of o.rot) last[pid] = S.start[pid] === undefined ? -Infinity : S.start[pid];
     let k = o.next, gi = 0;
-    if (T.game && T.me && o.rot.indexOf(T.me.pitcher) >= 0 && games[0] === S.day) {
-      at[T.me.pitcher] = S.day; last[T.me.pitcher] = S.day; k = (o.rot.indexOf(T.me.pitcher) + 1) % n; gi = 1;
-    } else if (T.game && games[0] === S.day) gi = 1; // a bullpen game today
-    for (let c = 0; c < n * 3 && Object.keys(at).length < n && gi < games.length; c++) {
-      const pid = o.rot[k];
-      if (at[pid] === undefined) {
-        while (gi < games.length && games[gi] - last[pid] < B3.staff.REST.starter) gi++;
-        if (gi < games.length) { at[pid] = games[gi]; gi++; }
+    if (T.game && games[0] === S.day) {
+      const sp = T.me.pitcher, i = o.rot.indexOf(sp);
+      if (i >= 0) { at[sp] = S.day; last[sp] = S.day; k = (i + 1) % n; }
+      gi = 1;
+    }
+    for (; gi < games.length && gi < 60 && Object.keys(at).length < n; gi++) {
+      const d = games[gi];
+      for (let j = 0; j < n; j++) {
+        const pid = o.rot[(k + j) % n];
+        if (d - last[pid] >= B3.staff.REST.starter && !B3.staff.out(S, pid, d)) {
+          if (at[pid] === undefined) at[pid] = d;
+          last[pid] = d; k = (k + j + 1) % n;
+          break;
+        }
       }
-      k = (k + 1) % n;
     }
     return at;
   }
