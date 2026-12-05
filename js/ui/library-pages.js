@@ -136,6 +136,14 @@
       for (const r of g.ratings) rc.append(bar(RATING_NAME[r.k] || r.k, r.value, r.ref));
     }
     rc.append(el('p', 'note lp-scale-note', 'The 20–99 scale: 60 is the league\'s average (the mark on each bar).'));
+    // Tendencies: styles, not ratings.
+    const tk = Object.keys(P.tendencies || {});
+    if (tk.length) {
+      rc.append(el('h3', 'lp-h3', 'Tendencies'));
+      const dl = el('dl', 'lp-kv');
+      for (const k of tk) dl.append(el('dt', null, TENDENCY[k] || cap(k)), el('dd', null, String(P.tendencies[k])));
+      rc.append(dl);
+    }
     grid.append(rc);
     // The Arsenal numbers and each pitch.
     if (P.arsenal) {
@@ -147,15 +155,6 @@
       ac.append(hh);
       for (const pc of A.pitches) ac.append(bar(cap(pc.name), pc.grade, null));
       grid.append(ac);
-    }
-    // Tendencies.
-    const tk = Object.keys(P.tendencies || {});
-    if (tk.length) {
-      const tc = card('lp-t', 'Tendencies');
-      const dl = el('dl', 'lp-kv');
-      for (const k of tk) dl.append(el('dt', null, TENDENCY[k] || cap(k)), el('dd', null, String(P.tendencies[k])));
-      tc.append(dl);
-      grid.append(tc);
     }
     // WAR and its parts.
     const wc = card('lp-w');
@@ -230,7 +229,7 @@
 
     // Injuries and moves.
     const two = el('div', 'cards');
-    const ic = card('lp-inj', 'Injuries this season');
+    const ic = card('lp-injuries', 'Injuries this season');
     if (P.injuries.length) {
       const ul = el('ul', 'list');
       for (const x of P.injuries.slice().reverse()) ul.append(h('li', null, el('span', 'when', B3.calendar.label(x.day, 'md')), x.text));
@@ -369,6 +368,18 @@
     gc.append(dl);
     gc.append(link('Standings ›', '#/library/standings', 'more'));
     grid.append(gc);
+    // The leaders.
+    const lc = card('lp-leaders', 'Team leaders');
+    const ll = el('ul', 'list lp-rank');
+    for (const x of T.leaders) {
+      const li = el('li');
+      li.append(el('span', 'lp-rk-n muted', x.label));
+      if (x.who) li.append(pLink(x.who.id, x.who.name), el('b', 'lp-rk-r', B3.library.fmt({ k: x.k, dec: x.dec }, x.who.value)));
+      else li.append(el('span', 'muted', 'Nobody yet'));
+      ll.append(li);
+    }
+    lc.append(ll, link('Every player\'s line ›', '#/library/teams/' + T.id + '/stats', 'more'));
+    grid.append(lc);
     // The five ranks.
     const rc = card('lp-ranks', 'Among the 30');
     const rk = T.ranks;
@@ -401,18 +412,6 @@
     pc.append(ft, el('p', 'note', 'Fences in feet from home plate.'));
     if (P.odd) pc.append(el('p', 'lp-odd', cap(P.odd) + '.'));
     grid.append(pc);
-    // The leaders.
-    const lc = card('lp-leaders', 'Team leaders');
-    const ll = el('ul', 'list lp-rank');
-    for (const x of T.leaders) {
-      const li = el('li');
-      li.append(el('span', 'lp-rk-n muted', x.label));
-      if (x.who) li.append(pLink(x.who.id, x.who.name), el('b', 'lp-rk-r', B3.library.fmt({ k: x.k, dec: x.dec }, x.who.value)));
-      else li.append(el('span', 'muted', 'Nobody yet'));
-      ll.append(li);
-    }
-    lc.append(ll, link('Every player\'s line ›', '#/library/teams/' + T.id + '/stats', 'more'));
-    grid.append(lc);
     body.append(grid);
   }
 
@@ -428,8 +427,10 @@
     const row = (g, n) => {
       const played = g.rs !== null && g.rs !== undefined;
       if (played) { if (g.rs > g.ra) w++; else l++; }
-      const opp = el('td', 'l lp-opp');
-      opp.append(el('span', 'lp-at', g.home ? 'vs' : 'at'), teamA(L, g.opp, false));
+      const opp = el('td', 'l');
+      const ob = el('span', 'lp-opp');
+      ob.append(el('span', 'lp-at', g.home ? 'vs' : 'at'), teamA(L, g.opp, false));
+      opp.append(ob);
       let res;
       if (played) {
         const txt = (g.rs > g.ra ? 'W ' : 'L ') + g.rs + '-' + g.ra;
