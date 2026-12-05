@@ -99,7 +99,7 @@
   // Roster moves: the weekly check, its margin, catchers kept; the shuttle (a worn-down reliever down, a rested one up: worn
   // when he can't pitch for `worn` days from today), at most `shuttles` a team a day; MLB's option clock (an optioned
   // player stays down 15 days if a pitcher, 10 a hitter, unless he comes up for an injured player).
-  const MOVES = { every: 7, margin: 4, catchers: 2, worn: 1, shuttles: 1, clock: { pit: 15, hit: 10 }, keepTop: 3,
+  const MOVES = { every: 7, margin: 4, catchers: 2, worn: 1, shuttles: 1, clock: { pit: 15, hit: 10 }, keepTop: 3, job: 8,
     sign: { min: 13, age: [27, 33], spare: 15 } }; // emergency signings (Session 44; see the header)
   const INF = ['SS', '2B', '3B', '1B'];
   const OF = ['LF', 'CF', 'RF'];
@@ -226,18 +226,54 @@
   }
 
   // ---- A game's team ----
-  function gameTeam(L, S, tid, day) {
+  // The day's starter (no changes to the season): the next in turn who can go (rested and healthy), else a bullpen game: the
+  // long man, then the most rested reliever, a starter on short rest, a sore pitcher, then a reserve (recall: true, an
+  // emergency recall past the option clock that gameTeam makes).
+  function pickStarter(L, S, o, day) {
+    const P = (id) => player(L, id), healthy = (id) => !out(S, id, day);
+    for (let i = 0; i < o.rot.length; i++) {
+      const k = (o.next + i) % o.rot.length, id = o.rot[k];
+      if (healthy(id) && startRest(S, id, day)) return { sp: id, spot: false };
+    }
+    const penAll = o.pen.filter(healthy);
+    const most = (ids) => ids.slice().sort((a, b) => readyDay(S, a) - readyDay(S, b) || (a < b ? -1 : 1))[0];
+    let sp = penAll.find((id) => P(id).role === 'LR' && startRest(S, id, day)) || penAll.find((id) => startRest(S, id, day)) ||
+      penAll.slice().sort((a, b) => readyDay(S, a) - readyDay(S, b))[0];
+    if (!sp) sp = most(o.active.filter((id) => P(id).pitches && o.il.indexOf(id) < 0 && healthy(id)));
+    if (!sp) sp = most(o.active.filter((id) => P(id).pitches && o.il.indexOf(id) < 0));
+    if (!sp) { sp = most(o.reserves.filter((id) => P(id).pitches && !S.inj[id])); if (sp) return { sp: sp, spot: true, recall: true }; }
+    return { sp: sp || null, spot: true };
+  }
+  // The hand of a team's starter that day ('L' or 'R'), for the other team's lineup card.
+  function starterHand(L, S, tid, day) {
+    const pk = pickStarter(L, S, S.org[tid], day);
+    return pk.sp && player(L, pk.sp).throws === 'L' ? 'L' : 'R';
+  }
+
+  // opts: { vs: the other team's id (its starter's hand picks your lineup card), hand: 'L' | 'R' (instead of vs), preview:
+  // true (change nothing: no emergency recall; B3.manage's preview of today) }.
+  function gameTeam(L, S, tid, day, opts) {
+    opts = opts || {};
     const o = S.org[tid];
     if (!o) fail('unknown team ' + tid);
     const t = L.byId(tid), P = (id) => player(L, id);
     const info = { sat: [], subs: [], spot: null, shortRest: 0, outOfPos: 0, shortStart: 0 };
-    const hitters = o.active.filter((id) => !P(id).pitches);
+    const hitters = o.active.filter((id) => !P(id).pitches && o.il.indexOf(id) < 0);
     const healthy = (id) => !out(S, id, day);
-    // Planned days off: who owes a full game sits (at most one non-catcher; the catcher may sit too).
+    const mine = o.mine || {};
+    // Your lineup card against the starter's hand (Auto-manage's Lineup part is yours: step 3.3, owner's choice, Session 50).
+    let card = null;
+    if (mine.lineup && o.cards) {
+      const hand = opts.hand || (opts.vs && S.org[opts.vs] ? starterHand(L, S, opts.vs, day) : 'R');
+      card = o.cards[hand] || o.cards.R;
+      info.hand = hand;
+    }
+    // Planned days off: who owes a full game sits (at most one non-catcher; the catcher may sit too). With your card, its
+    // nine owe the rest (the staff's planned days off still happen: owner's choice, Session 50).
     const owe = [];
-    for (const pos in o.reg) {
-      const id = o.reg[pos];
-      if (healthy(id) && (S.debt[id] || 0) >= 1) owe.push({ id: id, pos: pos, d: S.debt[id] });
+    const starters = card ? card.map((x) => ({ id: x.id, pos: x.pos })) : Object.keys(o.reg).map((pos) => ({ id: o.reg[pos], pos: pos }));
+    for (const x of starters) {
+      if (hitters.indexOf(x.id) >= 0 && healthy(x.id) && (S.debt[x.id] || 0) >= 1) owe.push({ id: x.id, pos: x.pos, d: S.debt[x.id] });
     }
     owe.sort((a, b) => b.d - a.d || (a.id < b.id ? -1 : 1));
     let others = 0;
@@ -245,22 +281,32 @@
       if (x.pos !== 'C') { if (others >= REST.maxSit) continue; others++; }
       info.sat.push(x.id);
     }
-    // The lineup: each position's regular unless he is out or resting, else the best substitute there.
+    // The lineup: each position's starter unless he is out, resting or gone, else the best substitute there (with your card,
+    // the first on your bench who can play it).
     const used = {}, slot = {};
-    for (const pos in o.reg) {
-      const id = o.reg[pos];
-      const cost = moveCost(P(id), pos); // a regular moved off his own position pays its cost (review fix, Session 41)
-      if (healthy(id) && info.sat.indexOf(id) < 0 && cost !== null) { slot[pos] = { id: id, cost: cost }; used[id] = true; }
+    for (const x of starters) {
+      const id = x.id, cost = hitters.indexOf(id) >= 0 ? moveCost(P(id), x.pos) : null; // a regular off his position pays its cost (Session 41)
+      if (cost !== null && healthy(id) && info.sat.indexOf(id) < 0 && !used[id]) { slot[x.pos] = { id: id, cost: cost }; used[id] = true; }
     }
+    const order = card ? (o.bench || []).concat(hitters.filter((id) => (o.bench || []).indexOf(id) < 0)) : null;
     for (const pos of FILL) {
       if (slot[pos]) continue;
       let best = null;
-      for (const id of hitters) {
-        if (used[id] || !healthy(id) || info.sat.indexOf(id) >= 0) continue;
-        const p = P(id), cost = moveCost(p, pos);
-        if (cost === null) continue;
-        const v = pos === 'DH' ? hitValue(L, p) : overallAt(L, p, pos, cost);
-        if (!best || v > best.v) best = { id: id, cost: cost, v: v };
+      if (order) {
+        for (const id of order) {
+          if (used[id] || hitters.indexOf(id) < 0 || !healthy(id) || info.sat.indexOf(id) >= 0) continue;
+          const cost = moveCost(P(id), pos);
+          if (cost !== null) { best = { id: id, cost: cost }; break; }
+        }
+      }
+      if (!best) {
+        for (const id of hitters) {
+          if (used[id] || !healthy(id) || info.sat.indexOf(id) >= 0) continue;
+          const p = P(id), cost = moveCost(p, pos);
+          if (cost === null) continue;
+          const v = pos === 'DH' ? hitValue(L, p) : overallAt(L, p, pos, cost);
+          if (!best || v > best.v) best = { id: id, cost: cost, v: v };
+        }
       }
       if (!best) {
         // An emergency: anyone left (a resting regular too), at his usual cost where he can play the position, else the
@@ -276,39 +322,28 @@
       }
       if (!best) fail(tid + ' has nobody to play ' + pos + ' on day ' + day);
       slot[pos] = { id: best.id, cost: best.cost }; used[best.id] = true;
-      info.subs.push({ id: best.id, pos: pos, cost: best.cost });
+      const was = starters.find((x) => x.pos === pos);
+      info.subs.push({ id: best.id, pos: pos, cost: best.cost, for: was ? was.id : null });
     }
     const players = {}, lineup = [];
-    const nine = Object.keys(slot).map((pos) => ({ pos: pos, id: slot[pos].id, cost: slot[pos].cost }));
-    nine.sort((a, b) => hitValue(L, P(b.id)) - hitValue(L, P(a.id)) || (a.id < b.id ? -1 : 1));
+    let nine = Object.keys(slot).map((pos) => ({ pos: pos, id: slot[pos].id, cost: slot[pos].cost }));
+    if (card) nine.sort((a, b) => card.findIndex((x) => x.pos === a.pos) - card.findIndex((x) => x.pos === b.pos)); // your batting order
+    else nine.sort((a, b) => hitValue(L, P(b.id)) - hitValue(L, P(a.id)) || (a.id < b.id ? -1 : 1));
     for (const x of nine) { players[x.id] = at(P(x.id), x.pos, x.cost); lineup.push({ id: x.id, pos: x.pos }); }
-    // The starter: the next in turn who can go (rested and healthy), else a bullpen game.
-    let sp = null;
-    for (let i = 0; i < o.rot.length && !sp; i++) {
-      const k = (o.next + i) % o.rot.length, id = o.rot[k];
-      if (healthy(id) && startRest(S, id, day)) sp = id;
-    }
-    // The bullpen: the rested relievers in order (with fewer than REST.minPen, the soonest-ready join).
-    const penAll = o.pen.filter((id) => healthy(id) && id !== sp);
-    if (!sp) {
-      const lr = penAll.find((id) => P(id).role === 'LR' && startRest(S, id, day)) || penAll.find((id) => startRest(S, id, day));
-      sp = lr || penAll.slice().sort((a, b) => readyDay(S, a) - readyDay(S, b))[0];
-      // Nobody in the bullpen: a starter on short rest, then a sore pitcher (day-to-day) on the roster, then any healthy
-      // reserve (an emergency recall past the option clock), the most rested first.
-      const most = (ids) => ids.slice().sort((a, b) => readyDay(S, a) - readyDay(S, b) || (a < b ? -1 : 1))[0];
-      if (!sp) sp = most(o.active.filter((id) => P(id).pitches && o.il.indexOf(id) < 0 && healthy(id)));
-      if (!sp) sp = most(o.active.filter((id) => P(id).pitches && o.il.indexOf(id) < 0));
-      if (!sp) {
-        sp = most(o.reserves.filter((id) => P(id).pitches && !S.inj[id]));
-        if (sp) { o.reserves.splice(o.reserves.indexOf(sp), 1); o.active.push(sp); log(S, day, tid, 'recall', sp, { emergency: true }); }
-      }
-      if (!sp) fail(tid + ' has no pitcher on day ' + day);
+    // The starter: the next in turn who can go, else a bullpen game (pickStarter).
+    const pk = pickStarter(L, S, o, day);
+    let sp = pk.sp;
+    if (!sp) fail(tid + ' has no pitcher on day ' + day);
+    if (pk.recall && !opts.preview) { o.reserves.splice(o.reserves.indexOf(sp), 1); o.active.push(sp); log(S, day, tid, 'recall', sp, { emergency: true }); }
+    if (pk.spot) {
       info.spot = sp;
       if (!startRest(S, sp, day)) info.shortStart = 1; // a start on short rest (an emergency), for the checks
     }
-    let pen = penAll.filter((id) => id !== sp && ready(S, id, day));
+    // The bullpen: the rested relievers in order (with fewer than REST.minPen, the soonest-ready join).
+    const penAll = o.pen.filter((id) => healthy(id) && id !== sp);
+    let pen = penAll.filter((id) => ready(S, id, day));
     if (pen.length < REST.minPen) {
-      const more = penAll.filter((id) => id !== sp && pen.indexOf(id) < 0 && !third(S, id, day))
+      const more = penAll.filter((id) => pen.indexOf(id) < 0 && !third(S, id, day))
         .sort((a, b) => readyDay(S, a) - readyDay(S, b));
       while (pen.length < REST.minPen && more.length) { pen.push(more.shift()); info.shortRest++; }
       pen = o.pen.filter((id) => pen.indexOf(id) >= 0); // back in the bullpen's order
@@ -461,7 +496,7 @@
 
   function startDay(L, S, day) {
     for (const t of L.teams) {
-      const o = S.org[t.id];
+      const o = S.org[t.id], mine = o.mine || {};
       let changed = false;
       // The healed come back; their fill-ins (else the weakest of their kind they can replace) go down.
       for (const id of o.il.slice()) {
@@ -504,7 +539,7 @@
       // The bullpen shuttle (the owner's choice, Session 39): a worn-down middle reliever or long man (he can't pitch for the
       // next MOVES.worn days) goes down and the best rested reserve reliever off the option clock comes up; the closer and the
       // setup men (the bullpen's best MOVES.keepTop) stay.
-      let shuttles = 0;
+      let shuttles = mine.roster ? MOVES.shuttles : 0; // your roster moves: no optional moves (owner's choice, Session 50)
       const top = o.pen.filter((id) => o.il.indexOf(id) < 0).slice(0, MOVES.keepTop);
       const worn = o.active.filter((id) => isP(L, id) && o.rot.indexOf(id) < 0 && o.il.indexOf(id) < 0 && top.indexOf(id) < 0 && !S.inj[id] &&
         readyDay(S, id) > day + MOVES.worn - 1).sort((a, b) => readyDay(S, b) - readyDay(S, a) || (a < b ? -1 : 1));
@@ -522,7 +557,7 @@
         shuttles++; changed = true;
       }
       // Every MOVES.every days: a clearly better reserve comes up for an active player he can replace.
-      if (day % MOVES.every === 0) {
+      if (day % MOVES.every === 0 && !mine.roster) {
         for (const r of o.reserves.slice().sort((x, y) => value(L, y) - value(L, x) || (x < y ? -1 : 1))) {
           if (!clockOk(L, o, r, day) || S.inj[r]) continue;
           const cand = o.active.filter((a) => o.il.indexOf(a) < 0 && !S.inj[a] && !o.fill[a] && canFill(L, r, a) && value(L, r) >= value(L, a) + MOVES.margin)
@@ -544,7 +579,7 @@
       for (const pit of [true, false]) {
         for (;;) {
           const here = o.active.filter((id) => o.il.indexOf(id) < 0 && isP(L, id) === pit);
-          if (here.length <= 13) break;
+          if (here.length <= 13 || (!pit && mine.roster)) break; // MLB's rule is 13 pitchers; 14 hitters only by your hand
           const cand = here.filter((id) => (pit ? o.rot.indexOf(id) < 0 : !(player(L, id).pos === 'C' && catchers(L, here) <= MOVES.catchers)))
             .sort((a, b) => value(L, a) - value(L, b) || (a < b ? -1 : 1));
           const x = cand[0];
@@ -555,8 +590,42 @@
           changed = true;
         }
       }
+      // The staff's weekly job check (step 3.3, Claude's default): a bench player MOVES.job overall points better at a
+      // regular's position takes the job.
+      if (day % MOVES.every === 0 && !mine.lineup && jobCheck(L, S, t.id, o, day)) changed = true;
       if (changed || day === 0) depth(L, S, t.id);
     }
+  }
+
+  // The weekly job check (see startDay): each position but DH, the hardest first; the regular goes to the bench. Up to three
+  // passes, since a regular who loses his job may be the better man at another position.
+  function jobCheck(L, S, tid, o, day) {
+    let n = 0;
+    for (let pass = 0; pass < 3; pass++) { const n0 = n; // a regular who loses his job may be the better man elsewhere
+    for (const pos of FILL) {
+      if (pos === 'DH') continue;
+      const r = o.reg[pos];
+      if (!r || o.il.indexOf(r) >= 0) continue;
+      const cr = moveCost(player(L, r), pos), vr = cr === null ? -Infinity : overallAt(L, player(L, r), pos, cr);
+      let best = null;
+      const regs = Object.keys(o.reg).map((k) => o.reg[k]);
+      for (const b of onHand(o)) { // the bench as it stands this morning (a call-up joins it before depth runs)
+        if (isP(L, b) || regs.indexOf(b) >= 0 || S.inj[b]) continue;
+        const pb = player(L, b), cb = moveCost(pb, pos);
+        if (cb === null) continue;
+        const vb = overallAt(L, pb, pos, cb);
+        if (vb >= vr + MOVES.job && (!best || vb > best.v || (vb === best.v && b < best.id))) best = { id: b, v: vb };
+      }
+      if (!best) continue;
+      o.reg[pos] = best.id;
+      const bi = o.bench.indexOf(best.id);
+      if (bi >= 0) o.bench[bi] = r; else o.bench.push(r);
+      S.debt[best.id] = S.debt[best.id] || 0;
+      log(S, day, tid, 'job', best.id, { pos: pos, over: r });
+      n++;
+    }
+    if (n === n0) break; }
+    return n;
   }
 
   // The depth chart from the active players not on an injured list (see the header).
@@ -567,8 +636,42 @@
     return n;
   }
   function depth(L, S, tid) {
-    const o = S.org[tid], here = o.active.filter((id) => o.il.indexOf(id) < 0);
+    const o = S.org[tid], here = o.active.filter((id) => o.il.indexOf(id) < 0), mine = o.mine || {};
     const hit = here.filter((id) => !isP(L, id)), pit = here.filter((id) => isP(L, id));
+    if (mine.lineup && o.cards) myLineup(L, S, o, hit);
+    else staffLineup(L, S, o, hit);
+    if (mine.pitching && o.plan && o.plan.rot) myPitching(L, S, o, pit);
+    else staffPitching(L, S, o, pit);
+  }
+  // Your lineup: the regulars are your card against right-handers (those on hand); the bench in your order, newcomers last
+  // by ability. Missing men are the game's to fill (gameTeam).
+  function myLineup(L, S, o, hit) {
+    const reg = {}, taken = {};
+    for (const x of o.cards.R) if (hit.indexOf(x.id) >= 0 && !taken[x.id]) { reg[x.pos] = x.id; taken[x.id] = true; }
+    for (const id in o.home) delete o.home[id];
+    o.reg = reg;
+    for (const pos in reg) if (S.debt[reg[pos]] === undefined) S.debt[reg[pos]] = 0;
+    for (const c of ['R', 'L']) for (const x of o.cards[c]) if (S.debt[x.id] === undefined) S.debt[x.id] = 0;
+    const plan = (o.plan && o.plan.bench) || o.bench || [];
+    const rest = hit.filter((id) => !taken[id]);
+    o.bench = plan.filter((id) => rest.indexOf(id) >= 0).concat(rest.filter((id) => plan.indexOf(id) < 0)
+      .sort((a, b) => value(L, b) - value(L, a) || (a < b ? -1 : 1)));
+  }
+  // Your pitching: your rotation (an open spot to the best other starter on hand, the staff's cover) and your bullpen order
+  // (newcomers last by ability, the long man with them).
+  function myPitching(L, S, o, pit) {
+    const next = o.rot[o.next];
+    const rot = o.plan.rot.filter((id) => pit.indexOf(id) >= 0);
+    const sps = pit.filter((id) => isSP(L, id) && rot.indexOf(id) < 0).sort((a, b) => value(L, b, 'SP') - value(L, a, 'SP') || (a < b ? -1 : 1));
+    while (rot.length < 5 && sps.length) rot.push(sps.shift());
+    o.rot = rot;
+    const k = o.rot.indexOf(next);
+    o.next = k >= 0 ? k : Math.min(o.next, Math.max(0, o.rot.length - 1));
+    const rest = pit.filter((id) => o.rot.indexOf(id) < 0), plan = o.plan.pen || [];
+    o.pen = plan.filter((id) => rest.indexOf(id) >= 0).concat(rest.filter((id) => plan.indexOf(id) < 0)
+      .sort((a, b) => value(L, b, 'RP') - value(L, a, 'RP') || (a < b ? -1 : 1)));
+  }
+  function staffLineup(L, S, o, hit) {
     // Hitters keep their spots; a healed regular takes his back; an open spot goes to the best player there who leaves the
     // bench covered (else the best).
     const reg = {}, taken = {};
@@ -596,6 +699,8 @@
     o.reg = reg;
     for (const pos in reg) if (S.debt[reg[pos]] === undefined) S.debt[reg[pos]] = 0;
     o.bench = hit.filter((id) => !taken[id]);
+  }
+  function staffPitching(L, S, o, pit) {
     // Pitchers by ability: the rotation keeps its healthy starters, an open spot goes to the best other starter on hand, and
     // it goes ace first; the bullpen by its overall as relievers.
     const next = o.rot[o.next];
@@ -608,6 +713,171 @@
     const rest = pit.filter((id) => o.rot.indexOf(id) < 0);
     const lr = rest.filter((id) => player(L, id).role === 'LR');
     o.pen = rest.filter((id) => player(L, id).role !== 'LR').sort((a, b) => value(L, b, 'RP') - value(L, a, 'RP') || (a < b ? -1 : 1)).concat(lr);
+  }
+
+  // ---- Your hand on the team (step 3.3; owner's choices, Session 50: Auto-manage's three parts, each the staff's or yours;
+  // a hand change makes that part yours; the staff always covers injuries) ----
+  // Each call returns { ok: true } or { ok: false, why: a plain reason }. Every rule here is Claude's default unless marked.
+  const PARTS = ['lineup', 'pitching', 'roster'];
+  const no = (why) => ({ ok: false, why: why });
+  const nm = (L, id) => { const p = player(L, id); return p ? p.name : id; };
+  function onHand(o) { return o.active.filter((id) => o.il.indexOf(id) < 0); }
+  function mineOf(S, tid) { const o = S.org[tid]; return { lineup: !!(o.mine && o.mine.lineup), pitching: !!(o.mine && o.mine.pitching), roster: !!(o.mine && o.mine.roster) }; }
+  // The staff's lineup as a card (the nine by hitting value, best first), from the depth chart.
+  function staffCard(L, o) {
+    return Object.keys(o.reg).map((pos) => ({ id: o.reg[pos], pos: pos }))
+      .sort((a, b) => hitValue(L, player(L, b.id)) - hitValue(L, player(L, a.id)) || (a.id < b.id ? -1 : 1));
+  }
+  // Make a part yours (taking over the staff's plan as it stands) or hand it back to the staff (on: false).
+  function setMine(L, S, tid, part, on) {
+    const o = S.org[tid];
+    if (!o) fail('unknown team ' + tid);
+    if (PARTS.indexOf(part) < 0) fail('unknown part ' + part);
+    o.mine = o.mine || {};
+    o.plan = o.plan || {};
+    if (on) {
+      if (o.mine[part]) return { ok: true };
+      o.mine[part] = true;
+      if (part === 'lineup') { const c = staffCard(L, o); o.cards = { R: c, L: c.map((x) => Object.assign({}, x)) }; o.plan.bench = o.bench.slice(); }
+      if (part === 'pitching') { o.plan.rot = o.rot.slice(); o.plan.pen = o.pen.slice(); }
+    } else {
+      delete o.mine[part];
+      if (part === 'lineup') { delete o.cards; delete o.plan.bench; }
+      if (part === 'pitching') { delete o.plan.rot; delete o.plan.pen; }
+    }
+    if (!Object.keys(o.mine).length) delete o.mine;
+    if (!Object.keys(o.plan).length) delete o.plan;
+    depth(L, S, tid);
+    return { ok: true };
+  }
+  // A lineup card against right- ('R') or left-handed ('L') starters: nine { id, pos }, in batting order.
+  const NINE = ['C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF', 'DH'];
+  function checkCard(L, o, card) {
+    if (!Array.isArray(card) || card.length !== 9) return 'A lineup has nine players.';
+    const ids = {}, pos = {};
+    const hit = onHand(o).filter((id) => !isP(L, id));
+    for (const x of card) {
+      if (!x || hit.indexOf(x.id) < 0) return nm(L, x && x.id) + ' is not on the active roster.';
+      if (ids[x.id]) return nm(L, x.id) + ' is in the lineup twice.';
+      if (NINE.indexOf(x.pos) < 0 || pos[x.pos]) return 'Each position once: ' + x.pos + ' twice.';
+      if (moveCost(player(L, x.id), x.pos) === null) return nm(L, x.id) + ' can\'t play ' + x.pos + '.';
+      ids[x.id] = pos[x.pos] = true;
+    }
+    return null;
+  }
+  function setCard(L, S, tid, hand, card) {
+    const o = S.org[tid];
+    if (hand !== 'R' && hand !== 'L') fail('hand ' + hand);
+    const why = checkCard(L, o, card);
+    if (why) return no(why);
+    setMine(L, S, tid, 'lineup', true);
+    o.cards[hand] = card.map((x) => ({ id: x.id, pos: x.pos }));
+    depth(L, S, tid);
+    return { ok: true };
+  }
+  // The bench's order (who subs first): every bench player once.
+  function setBench(L, S, tid, ids) {
+    const o = S.org[tid];
+    if (!Array.isArray(ids) || ids.length !== o.bench.length || o.bench.some((id) => ids.indexOf(id) < 0)) return no('The bench order lists each bench player once.');
+    setMine(L, S, tid, 'lineup', true);
+    o.plan.bench = ids.slice();
+    depth(L, S, tid);
+    return { ok: true };
+  }
+  // The rotation in order: five different pitchers on hand (a reliever may start: your call).
+  function setRotation(L, S, tid, ids) {
+    const o = S.org[tid], pit = onHand(o).filter((id) => isP(L, id));
+    if (!Array.isArray(ids) || ids.length !== 5) return no('A rotation has five starters.');
+    for (const id of ids) if (pit.indexOf(id) < 0) return no(nm(L, id) + ' is not a pitcher on the active roster.');
+    if (new Set(ids).size !== 5) return no('Each starter once.');
+    setMine(L, S, tid, 'pitching', true);
+    const next = o.rot[o.next];
+    o.plan.rot = ids.slice();
+    o.plan.pen = (o.plan.pen || o.pen).filter((id) => ids.indexOf(id) < 0).concat(o.rot.filter((id) => ids.indexOf(id) < 0));
+    depth(L, S, tid);
+    if (o.rot.indexOf(next) < 0) o.next = 0; // the next start goes to the top of your rotation
+    return { ok: true };
+  }
+  // The bullpen's order: the closer first, two setup men, middle relief (the long man keeps his role wherever he is).
+  function setPen(L, S, tid, ids) {
+    const o = S.org[tid];
+    if (!Array.isArray(ids) || ids.length !== o.pen.length || o.pen.some((id) => ids.indexOf(id) < 0)) return no('The bullpen order lists each reliever once.');
+    setMine(L, S, tid, 'pitching', true);
+    o.plan.rot = o.rot.slice();
+    o.plan.pen = ids.slice();
+    depth(L, S, tid);
+    return { ok: true };
+  }
+  // Moves by hand (Roster moves becomes yours): the rules are MLB's 26 on hand, at most 13 pitchers, its option clock (a
+  // player sent down stays down 15 days if a pitcher, 10 a hitter, unless he comes up for an injured player), and two
+  // catchers kept (the staff's rule).
+  function clockText(L, o, id) {
+    const back = o.down[id] + (isP(L, id) ? MOVES.clock.pit : MOVES.clock.hit);
+    return nm(L, id) + ' was sent down on ' + B3.calendar.label(o.down[id], 'md') + ' and can come back on ' + B3.calendar.label(back, 'md') +
+      ' (MLB\'s option clock: ' + (isP(L, id) ? MOVES.clock.pit : MOVES.clock.hit) + ' days), unless he replaces an injured player.';
+  }
+  function openInjured(L, o, pit) { // an injured player of that kind without a fill-in
+    const filled = {};
+    for (const f in o.fill) filled[o.fill[f]] = true;
+    return o.il.find((x) => isP(L, x) === pit && !filled[x]) || null;
+  }
+  function checkUp(L, S, o, id, day, room, fillFor) {
+    if (o.reserves.indexOf(id) < 0) return nm(L, id) + ' is not in the reserves.';
+    if (S.inj[id]) return nm(L, id) + ' is hurt.';
+    const here = onHand(o).filter((x) => x !== room.down);
+    if (here.length >= 26) return 'The roster has 26: send someone down in his place (Swap).';
+    if (isP(L, id) && here.filter((x) => isP(L, x)).length >= 13) return 'At most 13 pitchers on the active roster.';
+    if (!fillFor && !clockOk(L, o, id, day)) return clockText(L, o, id);
+    return null;
+  }
+  function checkDown(L, S, o, id, upId) {
+    if (o.active.indexOf(id) < 0 || o.il.indexOf(id) >= 0) return nm(L, id) + ' is not on the active roster.';
+    const here = onHand(o);
+    if (player(L, id).pos === 'C' && !(upId && player(L, upId).pos === 'C') && catchers(L, here) <= MOVES.catchers) return 'Keep two catchers on the active roster.';
+    return null;
+  }
+  function moved(L, S, tid, o) { o.mine = o.mine || {}; o.mine.roster = true; depth(L, S, tid); }
+  function callUp(L, S, tid, id, day) {
+    const o = S.org[tid], fillFor = openInjured(L, o, isP(L, id));
+    const why = checkUp(L, S, o, id, day, {}, fillFor);
+    if (why) return no(why);
+    o.reserves.splice(o.reserves.indexOf(id), 1); o.active.push(id);
+    if (fillFor) o.fill[id] = fillFor;
+    log(S, day, tid, 'recall', id, fillFor ? { for: fillFor, hand: true } : { hand: true });
+    moved(L, S, tid, o);
+    return { ok: true };
+  }
+  function sendDown(L, S, tid, id, day) {
+    const o = S.org[tid];
+    const why = checkDown(L, S, o, id, null) || (onHand(o).length <= 26 ? 'That leaves fewer than 26: call someone up in his place (Swap).' : null);
+    if (why) return no(why);
+    o.active.splice(o.active.indexOf(id), 1); o.reserves.push(id); o.down[id] = day; delete o.fill[id];
+    log(S, day, tid, 'option', id, { hand: true });
+    moved(L, S, tid, o);
+    return { ok: true };
+  }
+  // One up, one down: up comes from the reserves for down (a fill-in's place stays a fill-in's, so the clock gives way).
+  function swap(L, S, tid, upId, downId, day) {
+    const o = S.org[tid];
+    const fillFor = o.fill[downId] || openInjured(L, o, isP(L, upId));
+    const why = checkDown(L, S, o, downId, upId) || checkUp(L, S, o, upId, day, { down: downId }, fillFor);
+    if (why) return no(why);
+    o.active.splice(o.active.indexOf(downId), 1); o.reserves.push(downId); o.down[downId] = day; delete o.fill[downId];
+    o.reserves.splice(o.reserves.indexOf(upId), 1); o.active.push(upId);
+    if (fillFor) o.fill[upId] = fillFor;
+    for (const pos in o.reg) if (o.reg[pos] === downId) o.reg[pos] = upId; // he takes the spot when he can play it (depth checks)
+    log(S, day, tid, 'option', downId, { hand: true });
+    log(S, day, tid, 'recall', upId, { hand: true, better: downId });
+    moved(L, S, tid, o);
+    return { ok: true };
+  }
+  // What a move would say (the Roster page's buttons): null if allowed, else the reason.
+  function canMove(L, S, tid, kind, a, b, day) {
+    const o = S.org[tid];
+    if (kind === 'up') return checkUp(L, S, o, a, day, {}, openInjured(L, o, isP(L, a)));
+    if (kind === 'down') return checkDown(L, S, o, a, null) || (onHand(o).length <= 26 ? 'That leaves fewer than 26: call someone up in his place (Swap).' : null);
+    if (kind === 'swap') return checkDown(L, S, o, b, a) || checkUp(L, S, o, a, day, { down: b }, o.fill[b] || openInjured(L, o, isP(L, a)));
+    fail('kind ' + kind);
   }
 
   // ---- After a game ----
@@ -623,9 +893,11 @@
       if (k >= 0) o.next = (k + 1) % o.rot.length;
       const played = {};
       for (const id of side.lineup) played[id] = true;
-      for (const pos in o.reg) {
-        const id = o.reg[pos];
-        if (out(S, id, day)) continue;
+      const regs = {};
+      for (const pos in o.reg) regs[o.reg[pos]] = true;
+      if (o.mine && o.mine.lineup && o.cards) for (const c of ['R', 'L']) for (const x of o.cards[c]) regs[x.id] = true;
+      for (const id in regs) {
+        if (out(S, id, day) || o.active.indexOf(id) < 0) continue;
         const p = player(L, id);
         if (played[id]) S.debt[id] = (S.debt[id] || 0) + (1 - share(L, p));
         else S.debt[id] = Math.max(0, (S.debt[id] || 0) - 1);
@@ -634,5 +906,8 @@
   }
 
   B3.staff = { init: init, startDay: startDay, depth: depth, gameTeam: gameTeam, afterGame: afterGame, ready: ready, out: out, player: player,
-    moveCost: moveCost, share: share, value: value, REST: REST, MOVE: MOVE, MOVES: MOVES };
+    moveCost: moveCost, share: share, value: value, overallAt: overallAt, hitValue: hitValue, readyDay: readyDay, starterHand: starterHand,
+    mine: mineOf, setMine: setMine, setCard: setCard, setBench: setBench, setRotation: setRotation, setPen: setPen,
+    callUp: callUp, sendDown: sendDown, swap: swap, canMove: canMove, staffCard: staffCard,
+    REST: REST, MOVE: MOVE, MOVES: MOVES, PARTS: PARTS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

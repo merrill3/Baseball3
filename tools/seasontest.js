@@ -2,6 +2,8 @@
 // league with B3.season and checks that everything adds up, then prints its realism against DESIGN.md sections 7 and 8.
 // Prints "all checks passed" or the problems (exit 1).
 // Usage: node tools/seasontest.js [--seed=1] [--user=NYB] [--save=file.json] (writes { league seed, season } for tools)
+//        [--mine] (step 3.3: your team, the first if no --user, has all three Auto-manage parts yours from Opening Day, with
+//        its card against left-handers in another order)
 //
 // Checks: every scheduled game played once, 162 a team plus tiebreakers; wins equal losses and runs scored equal runs
 // allowed; the players' season lines add up to the teams' records (runs, hits, home runs, walks, strikeouts and hit
@@ -19,7 +21,7 @@ const { loadCore } = require('./lib/load');
 function args() {
   const a = process.argv.slice(2);
   const opt = (k, d) => { const x = a.find((s) => s.startsWith('--' + k + '=')); return x ? x.slice(k.length + 3) : d; };
-  return { seed: opt('seed', '1'), user: opt('user', null), save: opt('save', null) };
+  return { seed: opt('seed', '1'), user: opt('user', null), save: opt('save', null), mine: a.indexOf('--mine') >= 0 };
 }
 
 function main() {
@@ -29,6 +31,13 @@ function main() {
   const L = B3.league.create(o.seed);
   const tBuild = Date.now() - t0;
   const S = B3.season.create(L, { user: o.user });
+  if (o.mine) {
+    const tid = o.user || L.teams[0].id;
+    for (const part of B3.staff.PARTS) B3.staff.setMine(L, S, tid, part, true);
+    const c = S.org[tid].cards.R.slice(), k = c.splice(0, 3);
+    B3.staff.setCard(L, S, tid, 'L', c.concat(k)); // the top three bat 7th-9th against left-handers
+    console.log('All three parts yours for ' + tid);
+  }
   const problems = [];
   const bad = (m) => problems.push(m);
   // Step 2.3's daily checks: watch each game's players and each morning's rosters.
