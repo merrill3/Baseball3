@@ -459,3 +459,11 @@ Branch `ccr-1725900b-w3wdoj`, all of it merged into `main` with the owner's OK. 
 
 ## 119. Hand-off for Session 63
 As section 117: the owner clicks around (M3's gate), then M4's plan check and short interview, starting from `main` (this branch is merged). Step 4.3's plan should include the per-pitch arsenal stats.
+
+## 120. Session 63 (Dec 5, 2026; branch `ccr-9e5f5e3f-nu48hp`, started from `main`): the shading's colors
+- **Bug (owner's note): a hitter's low whiff % shaded red.** The batting diagnostics shared the pitching columns without their "lower is better" flags. A hitter's Whiff%, Chase%, SL chase% and LA SD are now lower-is-better (as the Reference says), which fixes the shading on the Library's tables and a player's page and sorts those columns best-first. The pitching side was already right.
+- **No beige, one even spectrum** (owner's request): the eleven hues now climb evenly, deep red → red → red-orange → orange → amber → pale yellow (the middle 20%) → yellow-green → lime → green → deeper green → deep green; the middle mixed thinner (22%, was beige at 30%). Steps and cutoffs unchanged. Claude's defaults: the hues and the middle's strength.
+- **Tests:** test.js (207), boot-check and library-check pass (gametest not needed: no engine change).
+
+## 121. Hand-off for Session 64
+Branch `ccr-9e5f5e3f-nu48hp`, not merged (needs the owner's OK). Then as section 119: the owner clicks around (M3's gate), then M4's plan check and short interview.

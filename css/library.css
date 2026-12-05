@@ -186,17 +186,18 @@
 
 /* (Your own rows keep their shading: the selectors outrank style.css's tr.me background; a bug the owner found, Session 61.)
    Shading against the league (advanced and diagnostics tables; the owner's choice, Session 57: red -> yellow -> green; Session
-   61, the owner's requests: more colors reaching further, the middle beige, WAR and BsR shaded too; the steps and hues are
-   Claude's default): eleven steps, deep red (the bottom 4%) through orange and yellow, beige for the middle 20%, then
-   yellow-green to deep green (the top 4%). Fixed hues (not the team's) so they mean the same on every team's pages; mixed thin
-   over the card (deeper at the ends) so the numbers keep their contrast in light and dark. */
-:root { --shm5: #a8282a; --shm4: #d9443a; --shm3: #e8692f; --shm2: #ef9330; --shm1: #ecbf37; --sh0: #d9c7a0; --sh1: #c9d43d; --sh2: #a2c948; --sh3: #6cb755; --sh4: #3a9e58; --sh5: #1b7f46; }
+   61, the owner's requests: more colors reaching further, WAR and BsR shaded too; Session 63, the owner's request: no beige,
+   one even spectrum; the steps and hues are Claude's default): eleven steps whose hue climbs evenly from deep red (the bottom
+   4%) through red-orange, orange and amber to yellow (the middle 20%), then yellow-green, lime and green to deep green (the
+   top 4%). Fixed hues (not the team's) so they mean the same on every team's pages; mixed thin over the card (deeper at the
+   ends) so the numbers keep their contrast in light and dark. */
+:root { --shm5: #b3261e; --shm4: #df4a2b; --shm3: #ec6b2c; --shm2: #f28f2c; --shm1: #f2b530; --sh0: #ecd23a; --sh1: #c6d63b; --sh2: #98cb45; --sh3: #63b852; --sh4: #35a05a; --sh5: #187f48; }
 .table tbody tr td.sh-5, .table tbody tr.me td.sh-5 { background: color-mix(in srgb, var(--shm5) 46%, transparent); }
 .table tbody tr td.sh-4, .table tbody tr.me td.sh-4 { background: color-mix(in srgb, var(--shm4) 38%, transparent); }
 .table tbody tr td.sh-3, .table tbody tr.me td.sh-3 { background: color-mix(in srgb, var(--shm3) 32%, transparent); }
 .table tbody tr td.sh-2, .table tbody tr.me td.sh-2 { background: color-mix(in srgb, var(--shm2) 27%, transparent); }
 .table tbody tr td.sh-1, .table tbody tr.me td.sh-1 { background: color-mix(in srgb, var(--shm1) 24%, transparent); }
-.table tbody tr td.sh0, .table tbody tr.me td.sh0 { background: color-mix(in srgb, var(--sh0) 30%, transparent); }
+.table tbody tr td.sh0, .table tbody tr.me td.sh0 { background: color-mix(in srgb, var(--sh0) 22%, transparent); }
 .table tbody tr td.sh\+1, .table tbody tr.me td.sh\+1 { background: color-mix(in srgb, var(--sh1) 24%, transparent); }
 .table tbody tr td.sh\+2, .table tbody tr.me td.sh\+2 { background: color-mix(in srgb, var(--sh2) 27%, transparent); }
 .table tbody tr td.sh\+3, .table tbody tr.me td.sh\+3 { background: color-mix(in srgb, var(--sh3) 32%, transparent); }
@@ -211,7 +212,7 @@
 .tbl-key .k-shm3 { background: color-mix(in srgb, var(--shm3) 32%, var(--card)); }
 .tbl-key .k-shm2 { background: color-mix(in srgb, var(--shm2) 27%, var(--card)); }
 .tbl-key .k-shm1 { background: color-mix(in srgb, var(--shm1) 24%, var(--card)); }
-.tbl-key .k-sh0 { background: color-mix(in srgb, var(--sh0) 30%, var(--card)); }
+.tbl-key .k-sh0 { background: color-mix(in srgb, var(--sh0) 22%, var(--card)); }
 .tbl-key .k-sh1 { background: color-mix(in srgb, var(--sh1) 24%, var(--card)); }
 .tbl-key .k-sh2 { background: color-mix(in srgb, var(--sh2) 27%, var(--card)); }
 .tbl-key .k-sh3 { background: color-mix(in srgb, var(--sh3) 32%, var(--card)); }
