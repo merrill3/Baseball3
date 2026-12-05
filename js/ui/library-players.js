@@ -153,7 +153,7 @@
     let s = n.toLocaleString('en-US') + ' ' + ((o.kind === 'batting' || o.kind === 'pitching') && o.qualified ? 'qualified ' : '') + noun[n === 1 ? 0 : 1];
     if (o.pos) s += o.kind === 'fielding' ? ' who played ' + o.pos : ' at ' + o.pos;
     if (t) s += ' on the ' + t.full; else if (o.league) s += ' in the ' + (o.league === 'UL' ? 'United' : 'Diamond') + ' League';
-    if (o.kind === 'ratings') s += o.reserves ? ', reserves included' : ' on 26-man rosters and injured lists';
+    if (o.kind === 'ratings') s += o.reserves ? ', reserves included' : ' (active and injured)';
     const c = data.cols.find((x) => x.k === data.sort) || data.cols[0];
     const up = !!(c.low || c.name || c.text) !== !!data.asc;
     const dir = c.name || c.text ? (up ? 'A to Z' : 'Z to A') : (up ? 'lowest first' : 'highest first');

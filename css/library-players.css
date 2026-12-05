@@ -39,7 +39,11 @@
 
 @media (max-width: 759px) {
   .lp-grid { grid-template-columns: 1fr; gap: 8px; }
-  .lp-big { font-size: 30px; }
+  .lp-top { flex-direction: row; align-items: center; gap: 12px; }
+  .lp-big { font-size: 30px; flex: 0 0 auto; }
+  .lp-who { flex: 1 1 auto; min-height: 38px; }
+  .lp-next li { min-height: 38px; }
+  .lp-full { min-height: 40px; }
   .lp-filters { gap: 6px 10px; }
   .lp-sel { flex: 1 1 150px; }
   .lp-sel select { flex: 1 1 auto; min-width: 0; max-width: none; }
