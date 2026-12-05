@@ -448,6 +448,6 @@ Branch `ccr-201a1bc4-omedt5` (pushed), **not merged**: merging into `main` needs
   - **Tests:** test.js (207), gametest 1000 7, boot-check, library-check and manage-check pass.
 
 ## 117. Hand-off for Session 62
-Branch `ccr-1725900b-w3wdoj`: its first part merged into `main` with the owner's OK; the owner's later notes (your rows' shading, one "?" a table, SIERA, a player's page shaded) pushed, not merged (the owner's OK needed). Then as in section 115: the owner clicks around (M3's gate), then M4's plan check and short interview.
+Branch `ccr-1725900b-w3wdoj`, all of it merged into `main` with the owner's OK. Then as in section 115: the owner clicks around (M3's gate), then M4's plan check and short interview.
 
 **Prompt for the next session:** "Start M4 for Baseball3 (merrill3/Baseball3): its plan check against the code and the short interview (big questions only), then write step 4.1's plan in docs/plan.md. Use the branch the session environment gives you, starting from `main`. Read CLAUDE.md, `state.md` sections 114–117, docs/plan.md's "Stopped at:" line, the roadmap's M4 row and "M3's independent review"'s reported items; use node tools/docs-index.js to find other parts (DESIGN.md sections 2–4 for the game). Commit and push as you go. Baseball1 is reference only; never change it."
