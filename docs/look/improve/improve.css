@@ -1,0 +1,81 @@
+/* Improve Team's overview, a sample (planning session (d), Session 52). It reads only the shared tokens of css/style.css (and
+   the Library sample's subject-bar style, which every area's page bar shares), so it is one design for every Home style and
+   follows the device's light or dark (DESIGN.md section 9, "The look as built"). Every value here is Claude's default. */
+
+/* ---- The page bar and the calendar's link ---- */
+.it-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.it-top .it-bar { flex: 1 1 auto; margin-bottom: 0; min-width: 0; }
+.lib-bar-a.later { border-style: dashed; }
+.it-cal { flex: 0 0 auto; display: inline-flex; flex-direction: column; justify-content: center; min-height: 40px; padding: 0 14px; border-radius: 10px;
+  border: 1px solid var(--paper-line); background: var(--card); color: var(--paper-ink); text-decoration: none; line-height: 1.15; }
+.it-cal:hover { border-color: var(--paper-soft); }
+.it-cal-k { font-size: 11px; font-weight: 750; color: var(--paper-soft); text-transform: uppercase; letter-spacing: 0.06em; }
+.it-cal-v { font-size: 14px; font-weight: 850; }
+
+/* ---- The layout ---- */
+.it-grid { display: grid; gap: 12px; grid-template-columns: 1fr; align-items: start; }
+.it-main, .it-side { display: grid; gap: 12px; min-width: 0; }
+.it .card { margin: 0; }
+.it-p { font-weight: 700; }
+.it-act { display: inline-block; margin-top: 4px; font-weight: 750; font-size: 14px; }
+.it-sub { margin: 12px 0 2px; font-size: 13px; font-weight: 800; color: var(--paper-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ---- Your direction: Sell, Hold, Buy ---- */
+.it-scale { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--paper-2); margin: 4px 0 10px; }
+.it-stop { text-align: center; padding: 8px 0; border-radius: 9px; font-weight: 800; font-size: 15px; color: var(--paper-soft); }
+.it-stop.on { background: var(--accent); color: var(--accent-ink); font-size: 22px; font-weight: 900; padding: 6px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+.it-say { margin: 0 0 10px; font-size: 15.5px; font-weight: 600; max-width: 40em; }
+.it-dead { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--paper-line); font-size: 13.5px; color: var(--paper-soft); }
+.it-dead b { color: var(--paper-ink); font-size: 14.5px; }
+.it-dead-n { font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; min-width: 1.4em; text-align: center; }
+.it-now { margin: 0 0 6px; font-size: 16px; }
+.it-todo li { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; align-items: baseline; padding: 9px 0; }
+.it-todo li > b, .it-todo li > .muted { grid-column: 1; }
+.it-todo .it-act { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+
+/* ---- What you need: the strip of eleven spots, then the three weakest ---- */
+.it-strip { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; margin: 2px 0 6px; }
+.it-tile { display: flex; flex-direction: column; align-items: center; padding: 6px 0 5px; border-radius: 7px; background: var(--paper-2); min-width: 0; }
+.it-tile.top { background: color-mix(in srgb, var(--accent) 22%, var(--card)); }
+.it-tile.low { background: color-mix(in srgb, var(--danger) 16%, var(--card)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--danger) 55%, transparent); }
+.it-tile-k { font-size: 11px; font-weight: 800; color: var(--paper-soft); }
+.it-tile-v { font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.it-tile-r { font-size: 10.5px; font-weight: 750; color: var(--paper-soft); font-variant-numeric: tabular-nums; }
+.it-strip-key { margin-top: 0 !important; }
+.it-items li { padding: 10px 0; }
+.it-item-head { display: block; font-size: 15px; }
+.it-item-body { margin: 2px 0 0; font-size: 14.5px; }
+
+/* ---- Who's out there, and your contracts: a row per player ---- */
+.it-mk li { display: grid; grid-template-columns: 34px 1fr auto; gap: 0 10px; align-items: center; padding: 8px 0; }
+.it-mk-v { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; text-align: center; }
+.it-mk-who { display: flex; flex-direction: column; min-width: 0; }
+.it-mk-line { font-size: 12.5px; font-weight: 600; color: var(--paper-soft); }
+.chip.it-mk-chip { width: 14px; height: 14px; border-radius: 50%; }
+.it-con .it-mk li { grid-template-columns: 34px 1fr; }
+.it-pay { margin-top: 10px !important; }
+
+/* ---- The year ahead: a line of dates, today marked ---- */
+.it-dates { list-style: none; margin: 4px 0 8px; padding: 0 0 0 4px; }
+.it-dates li { position: relative; display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 6px 0 6px 18px; font-size: 14.5px; }
+.it-dates li::before { content: ''; position: absolute; left: 3px; top: 0; bottom: 0; width: 2px; background: var(--paper-line); }
+.it-dates li::after { content: ''; position: absolute; left: 0; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--card); border: 2px solid var(--paper-soft); box-sizing: border-box; }
+.it-dates li.past { color: var(--paper-soft); }
+.it-dates li.past::after { background: var(--paper-line); border-color: var(--paper-line); }
+.it-dates li.key .it-what { font-weight: 800; }
+.it-dates li.now { font-weight: 900; }
+.it-dates li.now::after { left: -3px; top: 9px; width: 14px; height: 14px; background: var(--accent); border-color: var(--card); box-shadow: 0 0 0 2px var(--accent); }
+.it-when { font-weight: 750; font-variant-numeric: tabular-nums; color: var(--paper-soft); }
+.it-dates li.now .it-when { color: var(--accent); }
+
+/* ---- Desktops: the read and the needs at the left, the dates and contracts at the right ---- */
+@media (min-width: 1100px) {
+  .it-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+}
+@media (max-width: 759px) {
+  .it-top { flex-direction: column; align-items: stretch; }
+  .it-cal { flex-direction: row; justify-content: space-between; align-items: center; }
+  .it-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.it-fix { margin: 6px 0 2px; padding: 8px 10px; border-radius: 8px; background: var(--paper-2); font-size: 14px; }
+.it-fix .it-act { margin: 0 0 0 4px; }

@@ -242,3 +242,32 @@ Branch `ccr-6dbf229a-jgui3b` (pushed), **merged into `main` with the owner's OK*
 **Next:** M3's planning session (d), Improve Team, at high (docs/plan.md, "M3's planning sessions"). Its open questions: its name, the offseason calendar's link, trades, free agency and the draft.
 
 **Prompt for the next session:** "(Effort: high.) Start M3's planning session (d), Improve Team, for Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main`. Read CLAUDE.md, `state.md` sections 96–97, docs/plan.md's "Stopped at:" line and "M3's planning sessions" under M3, DESIGN.md section 9, and `docs/look/manage/notes.md` and `docs/look/settings/notes.md` (for the borders); use node tools/docs-index.js to find other parts. Bring a page map, the open questions and phone and desktop samples of Improve Team, as that section says. Commit and push as you go. Baseball1 is reference only; never change it."
+
+## 98. Session 52 (Dec 5, 2026; branch `ccr-57b8465d-1yaef8`, started from `main`): M3's planning session (d), Improve Team
+- **Start:** `main` had Session 51 merged (Docs version 167). The prompt was Session 51's, plus the owner's brief: split Improve Team's planning over sessions (this one for what was already planned; one each for the player development system, prospect development and roster player development; a later brainstorm on changing mechanics and adding pitches). Plan check against the code: done (`docs/look/improve/notes.md`, "What the code has for it"): no contracts, money, free-agent pool, draft class, trade values or offseason; the shell's tab is named Improve Team.
+- **Delivered** (`docs/look/improve/`): `notes.md` (the page map, the overview's 10 decisions, the answers, the plan check, the builds), `sample.html` with `improve.js` and `improve.css` (the overview live in the game's shell on the Library sample's season; `?phase=winter` the same page on a made-up November day; contracts invented; never touches a save), `shoot.js` (9 shots, console errors and sideways scroll checked) and `screens.jpg`.
+- **The owner's answers:** rename the area **the Front Office** (Claude had recommended keeping Improve Team; the overview as sampled); trades on a trade desk with CPU offers and a trade block, **and CPU teams trading with each other** (Claude had recommended without); free agency day by day with rival bids (the recommendation); the draft at the All-Star break with a Prospects group outside the 40 (the recommendation).
+- **Docs:** DESIGN.md sections 5 and 9 (the new name, the Front Office's plan, the site map's answered line), docs/plan.md ("(d) done", the new planning sessions (d2)–(d5), step 3.3's task 10, the effort table, the M3 status, Stopped at; Docs version 168).
+- **Checks:** `node docs/look/improve/shoot.js`: all 9 shots clean (390×844 and 1280×800, light and dark). The game's code is unchanged, so the test suites were not re-run.
+- **Not verified:** a real phone; the sample relabels the shell's tab by script (the game's code still says Improve Team until 3.3).
+
+**Decisions Claude made in Session 52 (all Claude's defaults):**
+- **The overview is the GM's desk, direction first** (Sell · Hold · Buy from the race and the runs, with the deadline countdown). Why: a buyer and a seller want opposite moves, so the page says which you are before showing anyone.
+- **The direction's rule:** Buy within 3 games of a postseason spot with runs worth .490+; Sell 9+ games out, or 6+ out with runs under .480; Hold between. Why: simple, and the CPU teams can use the same read.
+- **Fixes on your bench are Manage Team's:** one line linked there; each bench player fixes one spot. Why: one home for each job; the Front Office shows only what needs outside players.
+- **Eleven spots** (nine lineup spots, the rotation's five, the bullpen's best four) ranked 1–30, the top 8 and bottom 10 tinted. Why: the whole team's shape in one glance.
+- **Who's out there:** teams 9+ games out, players 6+ points better at a need, three a need. Why: those teams would sell.
+- **The year ahead and a Calendar chip** link the offseason calendar (`#/offseason`). Why: the calendar's link the site map asked for, with no second calendar.
+- **In winter, "On your desk"** replaces the direction.
+- **The new name's details:** "Office" on phones, addresses `#/office/...` (`#/improve` redirects), How to play's chapter "The front office".
+- **About 10 draft rounds**, reverse order of the records until M7 decides a lottery; trade values from WAR, contract and age.
+- **The new planning sessions' order:** (d2) system, (d3) prospects, (d4) roster players, then (e) Finances; (d5) the brainstorm later. Flagged: DESIGN.md section 11 had development with training and coaches after the release; (d2) proposes what is built when.
+- **Step 3.3 gets task 10** (the renamed tab and the placeholder page).
+
+## 99. Hand-off for Session 53
+Branch `ccr-57b8465d-1yaef8` (pushed), **merged into `main` with the owner's OK** (docs version 169). Only docs and `docs/look/improve/` changed.
+
+**Next:** M3's planning session (d2), the player development system, at high (docs/plan.md, "More planning sessions").
+
+**Prompt for the next session:** "(Effort: high.) Start M3's planning session (d2), the player development system, for Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main`. Read CLAUDE.md, `state.md` sections 98–99, docs/plan.md's "Stopped at:" line and "More planning sessions" under M3, DESIGN.md section 5 ("Ages and potential", "Growth"), section 9's Front Office bullet, section 10.4 and section 11, and `docs/look/improve/notes.md`; use node tools/docs-index.js to find other parts. Bring a draft of the system, the open questions and, where there is a screen, phone and desktop samples. Commit and push as you go. Baseball1 is reference only; never change it."
+
