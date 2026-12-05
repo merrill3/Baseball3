@@ -67,13 +67,14 @@ js/core/              game logic, no DOM (Node-testable)
   game.js             game state, rules and decision points
   box.js              box score, play-by-play, pitching decisions and fielding lines
   injury.js           injuries: the chances, named injuries, the injured lists
-  staff.js            rosters, the day's lineup and pitchers, rest, the CPU's roster moves
+  staff.js            rosters, the day's lineup and pitchers, rest, the CPU's roster moves, your hand (Auto-manage's parts)
   season.js           the season: days, records, standings, season stats, tiebreaker games
   stats.js            rate and modern stats (OPS+, wOBA, wRC+, ERA+, FIP), park factors, leaders
   war.js              FanGraphs-style WAR
   library.js          the Library's data: tables, standings, scores, leaders, player and team pages (step 3.2)
   reference.js        the Library's Reference: every rating, stat and rule (short text; M8 finishes it)
   home.js             everything Home shows on a morning (shared by every Home style)
+  manage.js           Manage Team's figures: the areas ranked, the record against the runs, strengths and needs, today
   save.js             the save: pack, checks, upgrade steps
 js/view/              canvas drawing (from M4)
 js/ui/                screens and startup
@@ -93,11 +94,14 @@ js/ui/                screens and startup
   home-jersey.js      Home in the jersey style: today's game as the number, the piping, the patches, the header band
   paper.js            the paper page (header band, the style's band, the body), shared
   table.js            the sortable table every Library table uses
-  pages.js            the pages: welcome, New franchise, Home, Manage Team's alerts, the placeholders
+  pages.js            the pages: welcome, New franchise, Home, the placeholders
   library.js          the Library: its addresses, the main page, search, the subject bar
   library-archive.js  Standings, Scores, box scores, Transactions, the Reference
   library-players.js  Leaders and Players (the tables)
   library-pages.js    the player page, the team page, Teams
+  manage.js           Manage Team: its addresses, the page bar, Auto-manage, the overview
+  manage-roster.js    Roster (the shared roster component) and Injuries
+  manage-lineup.js    Lineup and Pitching (tap-to-swap)
   boot.js             starts the page
 tools/test.js         runs tools/tests/*.test.js
 tools/gametest.js     plays and checks many seeded games

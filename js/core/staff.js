@@ -17,6 +17,10 @@
 //   B3.staff.player(L, id)                a player of the league by id
 //   B3.staff.moveCost(p, pos)             the fielding points a hitter gives up at pos (null if he can't play it)
 //   B3.staff.REST, B3.staff.MOVE          the numbers below (and MOVES)
+//   Your hand on the team (step 3.3, Session 58): mine, setMine, setCard, setBench, setRotation, setPen, callUp, sendDown,
+//   swap, canMove, staffCard, starterHand (see "Your hand on the team" below; ARCHITECTURE.md lists them). gameTeam's opts:
+//   { vs, hand, preview }. S.org[team] may also hold mine ({ lineup, pitching, roster }), cards ({ R, L }) and plan
+//   ({ bench, rot, pen }); missing means the staff's.
 //
 // S.org[team] = { active: [26 ids], reserves: [ids], il: [ids on an injured list], fill: { call-up id: the injured player he
 // came up for }, reg: { C: id, ..., DH: id } (the regulars), bench: [ids], rot: [5 ids,
@@ -56,8 +60,9 @@
 //   on the roster, and nobody hurt is sent down or called up (Session 41's review fix). When the injured player is healthy he comes back and his fill-in goes down (else the weakest active player
 //   of his kind he can replace). Every MOVES.every days (from Opening Day) a reserve at least MOVES.margin overall points
 //   better than an active player he can replace (a hitter who can play that man's position; a starter for the fifth starter;
-//   a reliever for a reliever) comes up and that one goes down. After any move the depth chart is re-set by ability: the
-//   regular at each position by his overall there (the hardest spots first, the position-move costs counted), the best bat
+//   a reliever for a reliever) comes up and that one goes down. After any move the depth chart is re-set: hitters keep their
+//   spots (Session 39) and an open spot goes to the best man there; on the weekly check a bench player MOVES.job points
+//   better at a regular's position takes the job (step 3.3); the open spots: the regular at each position by his overall there (the hardest spots first, the position-move costs counted), the best bat
 //   left the designated hitter, the bench the rest; the rotation the five best starters by their overall as starters (ace
 //   first; the next turn stays with the same man if he is still in it), the bullpen by its overall as relievers (the long
 //   man last), so the closer and setup men are the best relievers.
