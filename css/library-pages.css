@@ -1,1 +1,136 @@
-/* The Library's subject pages: a stub for step 3.2's parallel work (Session 57). */
+/* The Library's player page, team pages and Teams (M3 step 3.2 task 4, Session 57; js/ui/library-pages.js). Shared tokens
+   only (css/style.css), so one design for every Home style, light and dark; a team's own colors only in its chips, its
+   header (B3.paper.page) and its season graph. Every value here is Claude's default. */
+
+/* ---- The header's line ---- */
+.lp-line { display: flex; flex-wrap: wrap; align-items: center; row-gap: 2px; }
+.lp-line .lp-dot { white-space: pre; }
+.page-head .lp-team { display: inline-flex; align-items: center; color: var(--band-ink, var(--head-ink)); font-weight: 750; text-decoration: none; }
+.page-head .lp-team:hover { text-decoration: underline; }
+.page-head .lp-team .chip { box-shadow: 0 0 0 1px var(--head-line); }
+.lp-status { margin-top: 4px; font-weight: 750; color: var(--band-ink, var(--head-ink)); }
+
+/* ---- Cards and their parts ---- */
+.lp-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 10px; }
+.lp-links .more, .lp-manage { margin-top: 0; min-height: 38px; display: inline-flex; align-items: center; }
+.lp-manage { margin: 0 0 10px 4px; vertical-align: top; }
+.lp-cards { margin-bottom: 12px; }
+.lp .card { min-width: 0; }
+.lp-h3 { margin: 12px 0 6px; font-size: 14px; font-weight: 850; color: var(--paper-ink); }
+.lp-card > .lp-h3:first-of-type, .lp-card .card-title + .lp-h3 { margin-top: 2px; }
+.lp-big { font-size: 34px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.card a.lp-ref, a.lp-ref { color: var(--paper-ink); font-weight: 650; text-decoration: underline; text-decoration-color: var(--paper-line); text-underline-offset: 3px; }
+a.lp-ref:hover { text-decoration-color: var(--accent); }
+.card a.lp-q, a.lp-q { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%;
+  border: 1px solid var(--paper-line); font-size: 10.5px; font-weight: 700; text-decoration: none; color: var(--paper-soft); vertical-align: 1px; letter-spacing: 0; text-transform: none; }
+a.lp-q:hover { border-color: var(--accent); color: var(--accent); }
+.lp-later { margin: 14px 2px 0; }
+
+/* Key and value lists. */
+.lp-kv { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; margin: 0; font-size: 14.5px; }
+.lp-kv dt, .lp-kv dd { margin: 0; padding: 6px 0; border-top: 1px solid var(--paper-line); }
+.lp-kv dt:first-of-type, .lp-kv dt:first-of-type + dd { border-top: none; }
+.lp-kv dd { font-weight: 750; text-align: right; }
+.lp-num dd { font-variant-numeric: tabular-nums; }
+.lp-kv .lp-sub { font-weight: 850; padding-top: 10px; }
+
+/* ---- The overall and potential ---- */
+.lp-ovr { display: grid; grid-template-columns: auto auto 1fr; align-items: end; gap: 6px 22px; }
+.lp-ovr-n { display: flex; flex-direction: column; }
+.lp-ovr-n .lp-ref { font-size: 13px; color: var(--paper-soft); }
+.lp-pot .lp-big { color: var(--accent); }
+.lp-pot-w { font-size: 15px; font-weight: 750; line-height: 36px; }
+.lp-scale-w { grid-column: 1 / -1; margin-top: 6px; }
+.lp-scale { position: relative; height: 12px; border-radius: 6px; background: var(--paper-2); }
+.lp-scale-f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--paper-ink); }
+.lp-scale-pot { position: absolute; top: -4px; bottom: -4px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--accent); }
+.lp-scale-m { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--card); opacity: 0.8; }
+.lp-scale-k { position: relative; height: 16px; margin-top: 4px; font-size: 11px; color: var(--paper-soft); font-variant-numeric: tabular-nums; }
+.lp-scale-k span { position: absolute; top: 0; white-space: nowrap; }
+.lp-scale-k span:first-child { left: 0; }
+.lp-scale-k span:last-child { right: 0; }
+.lp-scale-k .lp-k50, .lp-scale-k .lp-k70 { transform: translateX(-50%); }
+.lp-ovc { font-variant-numeric: tabular-nums; font-weight: 750; white-space: nowrap; }
+
+/* ---- Rating bars: 20-99, 60 marked ---- */
+.lp-bar { display: grid; grid-template-columns: minmax(92px, 9.5em) 1fr 2.2em; align-items: center; gap: 10px; min-height: 30px; font-size: 14.5px; }
+.lp-bar .lp-ref, .lp-bar-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lp-track { position: relative; height: 10px; border-radius: 5px; background: var(--paper-2); }
+.lp-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--paper-soft); }
+.lp-fill.up { background: var(--accent); }
+.lp-avg { position: absolute; left: calc(40 / 79 * 100%); top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--paper-ink); opacity: 0.55; }
+.lp-bar-v { text-align: right; font-variant-numeric: tabular-nums; }
+.lp-scale-note { margin-top: 8px; }
+
+/* ---- One-row tables (the season's line, the diagnostics) ---- */
+.lp-mini { margin-bottom: 8px; }
+.lp-mini .tbl-scroll { border-radius: 8px; }
+.lp-mini .table.sortable thead th { padding: 6px 4px 6px 8px; }
+
+/* ---- The roster ---- */
+.lp-roster { align-items: start; }
+.lp-rg { padding: 12px 12px 6px; }
+.lp-count { color: var(--paper-soft); font-weight: 700; }
+.table.lp-rt { font-size: 14px; }
+.table.lp-rt th, .table.lp-rt td { padding: 7px 6px; vertical-align: top; }
+.table.lp-rt th:first-child, .table.lp-rt td:first-child { padding-left: 2px; }
+.table.lp-rt tbody tr:last-child > * { border-bottom: none; }
+.lp-role { font-weight: 800; color: var(--paper-soft); width: 2.6em; }
+.lp-who { white-space: normal !important; min-width: 9em; }
+.lp-who .plink { color: var(--paper-ink); font-weight: 750; text-decoration: none; }
+.lp-who .plink:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.lp-pos { font-weight: 600; font-size: 12.5px; }
+.lp-inj { display: block; font-size: 12.5px; font-weight: 600; color: var(--danger); }
+
+/* ---- A team's overview ---- */
+.lp-rec { margin: 0 0 8px; }
+.lp-graph-box { display: grid; grid-template-columns: auto 1fr; gap: 6px; margin: 4px 0 8px; }
+.lp-graph-y { display: flex; flex-direction: column; justify-content: space-between; font-size: 10.5px; color: var(--paper-soft); text-align: right; height: 80px; font-variant-numeric: tabular-nums; }
+.lp-graph-f { min-width: 0; }
+.lp-graph { display: block; width: 100%; height: 80px; background: var(--paper-2); border-radius: 6px; }
+.lp-g0 { stroke: var(--paper-soft); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 3 3; }
+.lp-gu { fill: var(--accent); }
+.lp-gd { fill: var(--paper-soft); opacity: 0.75; }
+.lp-graph-x { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--paper-soft); margin-top: 2px; }
+.lp-rank li { display: flex; align-items: baseline; gap: 8px; min-height: 38px; padding: 8px 0; }
+.lp-rk-n { flex: 0 0 auto; min-width: 7.5em; font-weight: 700; }
+.lp-rk-v { flex: 1 1 auto; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.lp-rank .plink { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lp-rk-r { flex: 0 0 auto; margin-left: auto; font-variant-numeric: tabular-nums; }
+.lp-rk-r.good { color: var(--accent); }
+.lp-park-n { font-size: 19px; font-weight: 850; margin: 0 0 2px !important; }
+.table.lp-fence { margin-top: 10px; }
+.table.lp-fence th, .table.lp-fence td { text-align: center; padding: 6px 4px; }
+.table.lp-fence th:first-child, .table.lp-fence td:first-child { padding-left: 4px; }
+.table.lp-fence tbody td { border-bottom: none; font-weight: 750; font-size: 15px; }
+.lp-odd { margin-top: 8px !important; font-style: italic; }
+
+/* ---- The schedule ---- */
+.lp-note { margin: 0 0 10px; }
+.lp-sched { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; }
+.lp-sched .card { margin: 0; padding: 12px 10px 4px; }
+.table.lp-st { font-size: 14px; }
+.table.lp-st th, .table.lp-st td { padding: 6px 6px; }
+.table.lp-st th:first-child, .table.lp-st td:first-child { padding-left: 2px; width: 2em; }
+.table.lp-st tbody tr:last-child > * { border-bottom: none; }
+.lp-opp { display: flex; align-items: center; gap: 6px; }
+.lp-at { display: inline-block; width: 1.5em; color: var(--paper-soft); font-size: 12.5px; }
+.lp-team { display: inline-flex; align-items: center; text-decoration: none; font-weight: 700; color: var(--paper-ink); }
+.card a.lp-team { color: var(--paper-ink); }
+.lp-team:hover { text-decoration: underline; }
+.lp-res { font-weight: 800; }
+.lp-res.lost, .lp-res.lost a { color: var(--paper-soft); }
+.card .lp-res a.lp-glink { display: inline-flex; align-items: center; min-height: 30px; text-decoration: none; color: inherit; }
+.card .lp-res.won a.lp-glink { color: var(--paper-ink); }
+.lp-res a.lp-glink:hover { text-decoration: underline; }
+.lp-up td { color: var(--paper-soft); }
+
+/* ---- Teams: the chips ---- */
+.lp-crest-card .lib-tm { min-height: 38px; }
+@media (max-width: 759px) {
+  .lp-crest { gap: 2px 3px; }
+  .lp-crest .lib-tm { font-size: 11.5px; padding: 0 1px; }
+  .lp-crest .chip.big { width: 12px; height: 12px; margin-right: 3px; }
+  .lp-bar { grid-template-columns: minmax(84px, 7.5em) 1fr 2em; gap: 8px; }
+  .lp-big { font-size: 30px; }
+}
