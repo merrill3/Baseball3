@@ -188,7 +188,7 @@
       pos.addEventListener('click', (e) => { e.stopPropagation(); pick({ kind: 'card', i: i, part: 'pos' }, li, pos); });
       const tags = [];
       if (hurt(S, x.id) || o.il.indexOf(x.id) >= 0) tags.push(el('span', 'mt-tag bad', 'hurt: put someone in'));
-      else if (o.active.indexOf(x.id) < 0) tags.push(el('span', 'mt-tag bad', 'sent down: put someone in'));
+      else if (o.active.indexOf(x.id) < 0) tags.push(el('span', 'mt-tag bad', (p.released !== undefined ? 'released' : 'sent down') + ': put someone in'));
       else if (sat.indexOf(x.id) >= 0) tags.push(el('span', 'mt-tag', 'rests today'));
       if (cost === null) tags.push(el('span', 'mt-tag bad', 'can\'t play ' + x.pos));
       const v = cost === null ? null : B3.staff.overallAt(L, p, x.pos, cost);
