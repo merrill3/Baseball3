@@ -265,9 +265,9 @@ Branch `ccr-6dbf229a-jgui3b` (pushed), **merged into `main` with the owner's OK*
 - **Step 3.3 gets task 10** (the renamed tab and the placeholder page).
 
 ## 99. Hand-off for Session 53
-Branch `ccr-57b8465d-1yaef8` (pushed), **not merged into `main`**: merging needs the owner's OK. Only docs and `docs/look/improve/` changed.
+Branch `ccr-57b8465d-1yaef8` (pushed), **merged into `main` with the owner's OK** (docs version 169). Only docs and `docs/look/improve/` changed.
 
 **Next:** M3's planning session (d2), the player development system, at high (docs/plan.md, "More planning sessions").
 
-**Prompt for the next session:** "(Effort: high.) Start M3's planning session (d2), the player development system, for Baseball3 (merrill3/Baseball3). First merge branch `ccr-57b8465d-1yaef8` into `main` if it isn't merged (the owner OK'd it), then use the branch the session environment gives you, starting from `main`. Read CLAUDE.md, `state.md` sections 98–99, docs/plan.md's "Stopped at:" line and "More planning sessions" under M3, DESIGN.md section 5 ("Ages and potential", "Growth"), section 9's Front Office bullet, section 10.4 and section 11, and `docs/look/improve/notes.md`; use node tools/docs-index.js to find other parts. Bring a draft of the system, the open questions and, where there is a screen, phone and desktop samples. Commit and push as you go. Baseball1 is reference only; never change it."
+**Prompt for the next session:** "(Effort: high.) Start M3's planning session (d2), the player development system, for Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main`. Read CLAUDE.md, `state.md` sections 98–99, docs/plan.md's "Stopped at:" line and "More planning sessions" under M3, DESIGN.md section 5 ("Ages and potential", "Growth"), section 9's Front Office bullet, section 10.4 and section 11, and `docs/look/improve/notes.md`; use node tools/docs-index.js to find other parts. Bring a draft of the system, the open questions and, where there is a screen, phone and desktop samples. Commit and push as you go. Baseball1 is reference only; never change it."
 
