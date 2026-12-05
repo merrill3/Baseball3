@@ -32,7 +32,7 @@
 //   B3.library.tableParts(opts) / parseTable(parts)  a table's address parts after #/library/players (or /teams) and back
 //                                        (batting and pitching show the qualified unless the parts say 'all')
 //   B3.library.teamTable(L, S, opts)     one row a team: opts.kind 'batting' | 'pitching', set as above
-//   B3.library.shade(col, scale, v)      a cell's shade against the league: 2, 1, 0, -1, -2 (better is positive); a table's
+//   B3.library.shade(col, scale, v)      a cell's shade against the league: 4 to -4 (better is positive); a table's
 //                                        scale (advanced and diagnostics only) holds each column's quartiles and tenths
 //   B3.library.fmt(col, v)               a cell as text ('.312', '3.45', '12.5', '–' for a missing value)
 //   B3.library.player(L, S, id)          a player's page: { id, name, pos, team, status, age, bats, throws, country, overall,
@@ -398,15 +398,19 @@
         const a = vals[k].sort((x, y) => x - y);
         if (a.length < 8) continue;
         const q = (p) => a[Math.min(a.length - 1, Math.floor(p * (a.length - 1)))];
-        out[k] = { lo: q(0.1), q1: q(0.25), mid: q(0.5), q3: q(0.75), hi: q(0.9) };
+        out[k] = { cut: CUTS.map(q), lo: q(0.1), q1: q(0.25), mid: q(0.5), q3: q(0.75), hi: q(0.9) };
       }
       return out;
     });
   }
-  // A cell's shade: 2 or 1 better than the league (top tenth, top quarter), -1 or -2 worse, 0 in the middle half.
+  // A cell's shade (owner's request, Session 61: more colors; the steps Claude's default): 4 to 1 better than the league (the
+  // top 5%, 10%, 20%, 35%), -1 to -4 worse (the bottom 35%, 20%, 10%, 5%), 0 in the middle 30%.
+  const CUTS = [0.05, 0.1, 0.2, 0.35, 0.65, 0.8, 0.9, 0.95];
   function shade(c, s, v) {
-    if (!s || typeof v !== 'number' || !isFinite(v)) return 0;
-    const up = v >= s.hi ? 2 : v >= s.q3 ? 1 : v <= s.lo ? -2 : v <= s.q1 ? -1 : 0;
+    if (!s || !s.cut || typeof v !== 'number' || !isFinite(v)) return 0;
+    const t = s.cut;
+    const up = v >= t[7] ? 4 : v >= t[6] ? 3 : v >= t[5] ? 2 : v >= t[4] ? 1 :
+      v <= t[0] ? -4 : v <= t[1] ? -3 : v <= t[2] ? -2 : v <= t[3] ? -1 : 0;
     return c.low ? -up : up;
   }
 

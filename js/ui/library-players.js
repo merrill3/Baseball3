@@ -75,7 +75,7 @@
     ctl.append(B3.lib.views(KINDS.map(([k, t]) => [k, t, leadersHref(k, scope)]), kind, 'Batting or pitching'),
       B3.lib.views(SCOPES.map(([k, t]) => [k, t, leadersHref(kind, k)]), scope, 'League'));
     body.append(ctl);
-    body.append(h('p', { class: 'note lib-note' }, 'Rate stats (averages, ERA and the like) count only the qualified, MLB\'s rule: 3.1 plate appearances or 1 inning pitched for each game his team has played. Your players are marked.'));
+    body.append(h('p', { class: 'note lib-note' }, 'Rate stats (averages, ERA and the like) count only the qualified, MLB\'s rule: 3.1 plate appearances or 1 inning pitched for each game the player\'s team has played. Your players are marked.'));
     const ld = B3.library.leaders(L, S, scope, 5);
     for (const k of kind === 'both' ? ['batting', 'pitching'] : [kind]) {
       const sec = el('section', 'lp-group');
@@ -162,13 +162,13 @@
     const q = (text, ref) => { const a = link(text, '#/library/reference/stats/' + ref, 'lp-ref'); return a; };
     const p = el('p', 'note lib-note lp-diag');
     if (kind === 'pitching') {
-      p.append('What batters did against him, pitch by pitch: how often they ', q('squared the ball up', 'squared-up'), ', how often they ',
+      p.append('What batters did against each pitcher, pitch by pitch: how often they ', q('squared the ball up', 'squared-up'), ', how often they ',
         q('chased pitches that looked like strikes', 'strike-looking-chase'), ', and the ', q('run value of their swing decisions', 'swing-decision-run-value'),
-        '. These show a pitcher\'s stuff more directly than his season line.');
+        '. These show a pitcher\'s stuff more directly than a season line does.');
     } else {
-      p.append('How he hits, pitch by pitch: how often he ', q('squares the ball up', 'squared-up'), ', how often he ',
-        q('chases pitches that look like strikes', 'strike-looking-chase'), ', the ', q('spread of his launch angles', 'launch-angle-spread'),
-        ' and the ', q('run value of his swing decisions', 'swing-decision-run-value'), '. These show his ratings more directly than his season line.');
+      p.append('How each batter hits, pitch by pitch: how often the ball is ', q('squared up', 'squared-up'), ', how often the batter ',
+        q('chases pitches that look like strikes', 'strike-looking-chase'), ', the ', q('spread of launch angles', 'launch-angle-spread'),
+        ' and the ', q('run value of the swing decisions', 'swing-decision-run-value'), '. These show the ratings more directly than a season line does.');
     }
     return p;
   }
@@ -200,7 +200,7 @@
     body.append(ctl, filters(L, S, o));
     const data = B3.library.table(L, S, o);
     if (o.set === 'diagnostics') body.append(diagNote(o.kind));
-    if (o.kind === 'fielding') body.append(h('p', { class: 'note lib-note' }, 'Each line is his total at every position he played, most innings first. Fielding runs come from WAR; framing is for catchers.'));
+    if (o.kind === 'fielding') body.append(h('p', { class: 'note lib-note' }, 'Each line is a player\'s total at every position played, most innings first. Fielding runs come from WAR; framing is for catchers.'));
     body.append(h('p', { class: 'lp-count', 'aria-live': 'polite' }, countLine(L, data, o)));
     const what = (o.kind === 'ratings' ? 'Ratings, ' + data.set : o.kind[0].toUpperCase() + o.kind.slice(1) + ', ' + data.set);
     body.append(B3.table.draw(data, {

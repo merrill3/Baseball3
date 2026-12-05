@@ -52,7 +52,7 @@
         sel = Object.assign({ page: page, row: row, btn: btn }, what);
         row.classList.add('picked');
         btn.setAttribute('aria-pressed', 'true');
-        if (hint) hint.textContent = 'Now tap the ' + (what.part === 'pos' ? 'position' : 'man') + ' to swap with ' + name(what) + '. (Escape cancels.)';
+        if (hint) hint.textContent = 'Now tap the ' + (what.part === 'pos' ? 'position' : 'player') + ' to swap with ' + name(what) + '. (Escape cancels.)';
         return;
       }
       const a = sel;
@@ -174,7 +174,7 @@
         B3.mt.plink(L, sp.id), ' (' + sp.throws + ') starts for the ' + T.game.oppName + ' today. '),
         today ? '' : link('See the card vs ' + (T.hand === 'L' ? 'left' : 'right') + '-handers ›', '#/manage/lineup' + (T.hand === 'L' ? '/vs-left' : ''), 'mt-act'));
     }
-    cc.append(hintLine('Tap a man, then another, to swap their places in the order; tap two positions to swap positions; tap a bench man and a starter to put him in.'));
+    cc.append(hintLine('Tap a player, then another, to swap their places in the order; tap two positions to swap positions; tap a bench player and a starter to put the bench player in.'));
     const ol = el('ol', 'ml-list ml-nine');
     card.forEach((x, i) => {
       const p = P(L, x.id), cost = B3.staff.moveCost(p, x.pos);
@@ -197,7 +197,7 @@
       ol.append(li);
     });
     cc.append(ol);
-    cc.append(el('p', 'note ml-foot', 'The number is his overall at that position (a move off his own position costs fielding points). The line is his season\'s (AVG/OBP/SLG); lines by the pitcher\'s hand are not kept yet.'));
+    cc.append(el('p', 'note ml-foot', 'The number is the player\'s overall at that position (a move off the main position costs fielding points). The line is the player\'s season (AVG/OBP/SLG); lines by the pitcher\'s hand are not kept yet.'));
 
     // The bench.
     const bc = B3.paper.card('ml-bench', 'The bench');
@@ -312,7 +312,7 @@
         el('span', 'ml-sub', rest)), ovr(B3.staff.value(L, id, 'SP'), 'Overall as a starter'), h('span', { class: 'ml-line' }, next, el('span', 'ml-sub', pitLine(S, id, C))));
       ol.append(li);
     });
-    rc.append(ol, el('p', 'note ml-foot', 'Next starts are approximate: each man in turn takes your next game after 4 days\' rest. The number is his overall as a starter.'));
+    rc.append(ol, el('p', 'note ml-foot', 'Next starts are approximate: each starter in turn takes your next game after 4 days\' rest. The number is the pitcher\'s overall as a starter.'));
 
     // The bullpen by role: the order's first is the closer, the next two the setup men, then middle relief; the long man keeps
     // his role wherever he is (B3.staff.gameTeam). Today's roles move past a tired arm.
@@ -336,7 +336,7 @@
         el('span', 'ml-sub', last)), ovr(B3.staff.value(L, id, 'RP'), 'Overall as a reliever'), h('span', { class: 'ml-line' }, today, el('span', 'ml-sub', pitLine(S, id, C))));
       bl.append(li);
     });
-    pc.append(bl, el('p', 'note ml-foot', 'Today the roles go to the rested arms in this order: a tired closer\'s job goes to the next man for the day.'));
+    pc.append(bl, el('p', 'note ml-foot', 'Today the roles go to the rested arms in this order: a tired closer\'s job goes to the next reliever for the day.'));
     const rules = el('p', 'ml-rules');
     rules.append('The rest rules: no reliever pitches three days in a row; over 20 pitches needs a day off, over 35 two, over 50 three; a starter needs 4 days\' rest. ',
       link('Bullpen rest ›', '#/library/reference/rules/bullpen', 'mt-act'));

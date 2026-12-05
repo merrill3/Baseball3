@@ -94,7 +94,7 @@
       lineup.push(slot.id); pos[slot.id] = slot.pos; byPos[slot.pos] = slot.id;
     }
     checkPitcher(t.players, t.pitcher, label);
-    if (has(pos, t.pitcher)) fail(label + ': the pitcher is in the lineup (the designated hitter bats for him)');
+    if (has(pos, t.pitcher)) fail(label + ': the pitcher is in the lineup (the designated hitter bats for the pitcher)');
     const bullpen = Array.isArray(t.bullpen) ? t.bullpen.slice() : [];
     const seen = {};
     for (const id of bullpen) {
@@ -457,7 +457,7 @@
     // Runners keep their order: one behind another ends behind him, unless both score.
     for (const a of safe) {
       for (const b of safe) {
-        if (a.from < b.from && !(a.to === 4 && b.to === 4) && a.to >= b.to) fail('a runner passes or meets the runner ahead of him');
+        if (a.from < b.from && !(a.to === 4 && b.to === 4) && a.to >= b.to) fail('a runner passes or meets the runner ahead');
       }
     }
     if (g.outs + outs > 3) fail('the play makes more than 3 outs');

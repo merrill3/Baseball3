@@ -262,7 +262,7 @@
     // 0.226 (the engine had 0.508).
     const cl = S.contactLoss ? Math.pow(w.b.bat.contactSd / T().BAT.contactSd, -S.contactLoss * S.offPow) : 1;
     const lossOff = Math.min(0.9, cl * sq * S.offLoss * (1 + S.chaseOff * outside) * Math.pow(Math.abs(u), S.offPow) * (u < 0 ? S.offUnder : 1));
-    // Along the bat (Session 23, owner's choice: a new kind of weak contact): where on the barrel he meets the ball, inches from its
+    // Along the bat (Session 23, owner's choice: a new kind of weak contact): where on the barrel the bat meets the ball, inches from its
     // sweet spot toward the handle (above 0: jammed) or the end (below 0). A pitch inside and a late swing jam him, a pitch away and
     // an early swing catch the end; the rest is noise. It costs exit speed but not launch angle, so it makes soft line drives and
     // bloopers as well as soft grounders and fly balls; Timing squares it up and Deception makes it worse (sq), as for the other

@@ -184,21 +184,31 @@
 .lib-filters input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
 .lib-note { margin: 0 0 10px; }
 
-/* Shading against the league (advanced and diagnostics tables; the owner's choice, Session 57: red -> yellow -> green; the
-   steps are Claude's default): the bottom tenth red, the bottom quarter amber, the middle half plain, the top quarter
-   yellow-green, the top tenth green. Fixed hues (not the team's) so they mean the same on every team's pages; mixed thin over
-   the card so the numbers keep their contrast in light and dark. */
-:root { --sh-2: #d64541; --sh-1: #e8a317; --sh1: #a3c43a; --sh2: #2f9e57; }
-.table td.sh-2 { background: color-mix(in srgb, var(--sh-2) 24%, transparent); }
-.table td.sh-1 { background: color-mix(in srgb, var(--sh-1) 24%, transparent); }
-.table td.sh\+1 { background: color-mix(in srgb, var(--sh1) 26%, transparent); }
-.table td.sh\+2 { background: color-mix(in srgb, var(--sh2) 26%, transparent); }
+/* Shading against the league (advanced and diagnostics tables; the owner's choice, Session 57: red -> yellow -> green; more
+   colors, the owner's request, Session 61; the steps are Claude's default): eight steps, from deep red (the bottom 5%) through
+   orange and yellow to deep green (the top 5%), the middle 30% plain. Fixed hues (not the team's) so they mean the same on every
+   team's pages; mixed thin over the card so the numbers keep their contrast in light and dark. */
+:root { --shm4: #b02e2b; --shm3: #de4b3c; --shm2: #ec7f2c; --shm1: #e9bb2a; --sh1: #c4d23a; --sh2: #8dc24a; --sh3: #43a65a; --sh4: #1d8549; }
+.table td.sh-4 { background: color-mix(in srgb, var(--shm4) 46%, transparent); }
+.table td.sh-3 { background: color-mix(in srgb, var(--shm3) 36%, transparent); }
+.table td.sh-2 { background: color-mix(in srgb, var(--shm2) 28%, transparent); }
+.table td.sh-1 { background: color-mix(in srgb, var(--shm1) 22%, transparent); }
+.table td.sh\+1 { background: color-mix(in srgb, var(--sh1) 22%, transparent); }
+.table td.sh\+2 { background: color-mix(in srgb, var(--sh2) 28%, transparent); }
+.table td.sh\+3 { background: color-mix(in srgb, var(--sh3) 36%, transparent); }
+.table td.sh\+4 { background: color-mix(in srgb, var(--sh4) 46%, transparent); }
 .tbl-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 8px; font-size: 13px; color: var(--paper-soft); }
+.tbl-key .k-scale { display: inline-flex; align-items: center; gap: 4px; }
+.tbl-key .k-scale i { margin-right: 0; border-radius: 2px; }
 .tbl-key i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid var(--paper-line); }
-.tbl-key .k-shm2 { background: color-mix(in srgb, var(--sh-2) 24%, var(--card)); }
-.tbl-key .k-shm1 { background: color-mix(in srgb, var(--sh-1) 24%, var(--card)); }
-.tbl-key .k-sh1 { background: color-mix(in srgb, var(--sh1) 26%, var(--card)); }
-.tbl-key .k-sh2 { background: color-mix(in srgb, var(--sh2) 26%, var(--card)); }
+.tbl-key .k-shm4 { background: color-mix(in srgb, var(--shm4) 46%, var(--card)); }
+.tbl-key .k-shm3 { background: color-mix(in srgb, var(--shm3) 36%, var(--card)); }
+.tbl-key .k-shm2 { background: color-mix(in srgb, var(--shm2) 28%, var(--card)); }
+.tbl-key .k-shm1 { background: color-mix(in srgb, var(--shm1) 22%, var(--card)); }
+.tbl-key .k-sh1 { background: color-mix(in srgb, var(--sh1) 22%, var(--card)); }
+.tbl-key .k-sh2 { background: color-mix(in srgb, var(--sh2) 28%, var(--card)); }
+.tbl-key .k-sh3 { background: color-mix(in srgb, var(--sh3) 36%, var(--card)); }
+.tbl-key .k-sh4 { background: color-mix(in srgb, var(--sh4) 46%, var(--card)); }
 
 /* Find on a subject page (Session 57; Claude's default): a chip at the bar's end, the search under the bar */
 .lib-find { margin-left: auto; background: var(--card); color: inherit; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }

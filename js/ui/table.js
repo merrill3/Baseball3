@@ -38,8 +38,9 @@
     if (data.scale && Object.keys(data.scale).length) {
       const key = el('p', 'tbl-key');
       key.append(el('span', null, 'Against the league\'s qualified players:'),
-        h('span', null, h('i', { class: 'k-shm2' }), 'bottom tenth'), h('span', null, h('i', { class: 'k-shm1' }), 'bottom quarter'),
-        h('span', null, h('i', { class: 'k-sh1' }), 'top quarter'), h('span', null, h('i', { class: 'k-sh2' }), 'top tenth'));
+        h('span', { class: 'k-scale' }, 'bottom 5%',
+          ...[['m4', 'bottom 5%'], ['m3', 'bottom 10%'], ['m2', 'bottom 20%'], ['m1', 'bottom 35%'], ['1', 'top 35%'], ['2', 'top 20%'], ['3', 'top 10%'], ['4', 'top 5%']]
+            .map((x) => h('i', { class: 'k-sh' + x[0], title: x[1] })), 'top 5%'), h('span', null, 'middle 30% plain'));
       box.append(key);
     }
     const sc = el('div', 'scroller tbl-scroll');

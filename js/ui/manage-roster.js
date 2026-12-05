@@ -50,11 +50,11 @@
     }
     if (where !== 'res' && o.fill[id]) {
       const f = P(L, o.fill[id]);
-      out.push({ cls: 'fill', text: 'in for ' + (f ? f.last : o.fill[id]), title: 'Up while ' + (f ? f.name : o.fill[id]) + ' is hurt; he goes back down when ' + (f ? f.last : 'he') + ' returns.' });
+      out.push({ cls: 'fill', text: 'in for ' + (f ? f.last : o.fill[id]), title: 'Up while ' + (f ? f.name : o.fill[id]) + ' is hurt; goes back down when ' + (f ? f.last : 'the injured player') + ' returns.' });
     }
     if (where === 'res' && o.down[id] !== undefined && !inj) {
       const back = o.down[id] + (P(L, id).pitches ? B3.staff.MOVES.clock.pit : B3.staff.MOVES.clock.hit);
-      if (back > S.day) out.push({ cls: 'clock', text: 'down until ' + md(back), title: 'MLB\'s option clock: sent down ' + md(o.down[id]) + '; he can come up sooner only for an injured player.' });
+      if (back > S.day) out.push({ cls: 'clock', text: 'down until ' + md(back), title: 'MLB\'s option clock: sent down ' + md(o.down[id]) + '; can come up sooner only for an injured player.' });
     }
     if (T && T.game && !inj && where === 'on') {
       if (T.me.pitcher === id) out.push({ cls: 'today', text: 'starts today' });
@@ -196,7 +196,7 @@
     const kind = sel.up ? 'up' : 'down';
     const why = B3.staff.canMove(L, S, tid, kind, sel.id, null, S.day);
     const txt = el('p', 'mr-bar-t');
-    txt.append(el('strong', null, name + ' picked. '), sel.up ? 'Tap Swap on a player on the active roster to send him down in ' + P(L, sel.id).last + '\'s place.' : 'Tap Swap on a reserve to call him up in ' + P(L, sel.id).last + '\'s place.');
+    txt.append(el('strong', null, name + ' picked. '), sel.up ? 'Tap Swap on a player on the active roster to send that player down in ' + P(L, sel.id).last + '\'s place.' : 'Tap Swap on a reserve to call that player up in ' + P(L, sel.id).last + '\'s place.');
     const acts = el('div', 'mr-bar-a');
     const one = button(sel.up ? 'Call up' : 'Send down', sel.up ? 'call-up' : 'send-down', () => {
       const res = sel.up ? B3.staff.callUp(L, S, tid, sel.id, S.day) : B3.staff.sendDown(L, S, tid, sel.id, S.day);
@@ -261,7 +261,7 @@
     const cols = [{ k: 'name', label: 'Player', name: true }, { k: 'pos', label: 'Pos', text: true },
       { k: 'what', label: 'Injury', text: true }, { k: 'back', label: 'Back', text: true }, { k: 'fill', label: 'Filling in', text: true },
       { k: 'list', label: 'List', text: true, ref: 'rules/injuries' }, { k: 'since', label: 'Since', text: true }];
-    c1.append(el('p', 'note', now.length ? now.length + (now.length === 1 ? ' player' : ' players') + ' hurt now. Day-to-day players stay on the roster and sit a few days; the staff calls up a fill-in for each player on an injured list and sends him back down when the player returns.' : 'Nobody is hurt.'));
+    c1.append(el('p', 'note', now.length ? now.length + (now.length === 1 ? ' player' : ' players') + ' hurt now. Day-to-day players stay on the roster and sit a few days; the staff calls up a fill-in for each player on an injured list and sends the fill-in back down when the injured player returns.' : 'Nobody is hurt.'));
     if (now.length) {
       const tb = B3.table.draw({ cols: cols, rows: rows, sort: null }, { limit: 0, label: 'Your injured list' });
       // The fill-in's name, linked to his page.

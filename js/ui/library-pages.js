@@ -59,7 +59,7 @@
       box.append(a);
       const b = el('div', 'lp-ovr-n lp-pot');
       if (up) b.append(el('span', 'lp-big', String(potential)), refLink('Potential', 'stats/potential'));
-      else b.append(el('span', 'lp-pot-w', 'At or past his best'), refLink('Potential', 'stats/potential'));
+      else b.append(el('span', 'lp-pot-w', 'At or past peak'), refLink('Potential', 'stats/potential'));
       box.append(b);
       box.append(scale(overall, up ? potential : null));
       return box;
@@ -150,7 +150,7 @@
       const ac = card('lp-a', 'Arsenal');
       const A = P.arsenal;
       for (const [k, n] of [['arsenal', 'Arsenal'], ['fastball', 'Fastball'], ['breaking', 'Breaking'], ['offspeed', 'Off-speed']]) ac.append(bar(n, A[k], 'ratings/arsenal'));
-      const hh = el('h3', 'lp-h3', 'His pitches ');
+      const hh = el('h3', 'lp-h3', 'Pitches ');
       hh.append(qMark('stats/pitch-types', 'a pitch type'));
       ac.append(hh);
       for (const pc of A.pitches) ac.append(bar(cap(pc.name), pc.grade, null));
@@ -184,14 +184,14 @@
       }
       wc.append(dl);
       wc.append(el('p', 'note', wb && !wp ? 'Each part in runs against an average player; about ten runs make a win.' : 'Pitchers\' WAR is figured from FIP and innings.'));
-    } else wc.append(el('p', 'muted', 'No WAR yet: he hasn\'t played this season.'));
+    } else wc.append(el('p', 'muted', 'No WAR yet: no games played this season.'));
     grid.append(wc);
     body.append(grid);
 
     // This season's line.
     const yr = String(B3.calendar.date(0).y);
     const sc = card('lp-season', 'This season');
-    if (!P.batting && !P.pitching) sc.append(el('p', 'muted', 'He hasn\'t played this season.'));
+    if (!P.batting && !P.pitching) sc.append(el('p', 'muted', 'No games played this season.'));
     if (P.batting) {
       const v = Object.assign({}, P.batting.line, P.batting.rate, { WAR: P.war.bat ? P.war.bat.war : null, bsr: P.war.bat ? P.war.bat.bsr : null });
       sc.append(el('h3', 'lp-h3', 'Batting' + (P.batting.qualified ? '' : ' (not qualified)')));
@@ -215,13 +215,13 @@
     // The diagnostics.
     if (P.diag.bat || P.diag.pit) {
       const dc = card('lp-diag', 'Diagnostics');
-      dc.append(el('p', 'note', 'How his swings and his contact went, pitch by pitch' + (P.diag.pit ? '; as a pitcher, what batters did against him.' : '.')));
+      dc.append(el('p', 'note', 'How the swings and the contact went, pitch by pitch' + (P.diag.pit ? '; as a pitcher, what batters did.' : '.')));
       if (P.diag.bat) {
         if (P.diag.pit) dc.append(el('h3', 'lp-h3', 'As a hitter'));
         dc.append(mini([nameCol('Year')].concat(colsOf('batting', 'diagnostics')), [{ id: id, name: yr, v: P.diag.bat }], 'Diagnostics'));
       }
       if (P.diag.pit) {
-        dc.append(el('h3', 'lp-h3', 'Against him'));
+        dc.append(el('h3', 'lp-h3', 'Batters against'));
         dc.append(mini([nameCol('Year')].concat(colsOf('pitching', 'diagnostics')), [{ id: id, name: yr, v: P.diag.pit }], 'Diagnostics against'));
       }
       body.append(dc);
@@ -325,7 +325,7 @@
   // of misses around it (B3.season.zoneCell), each cell shaded by its share of the pitches shown and labeled with it; a switch
   // for all his pitches or one type, each with its share of his mix. Sizes and wording are Claude's defaults.
   function zoneCard(Z) {
-    const c = card('lp-zone', 'Where his pitches went ');
+    const c = card('lp-zone', 'Where the pitches went ');
     c.querySelector('.card-title').append(qMark('stats/pitch-types', 'a pitch type'));
     c.append(el('p', 'note', 'Seen from behind the plate, as the catcher sees it: the box is the strike zone, the outer ring misses it. ' +
       Z.n.toLocaleString('en-US') + ' pitches; ' + Z.zonePct.toFixed(0) + '% in the zone.'));

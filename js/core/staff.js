@@ -850,7 +850,7 @@
   function clockText(L, o, id) {
     const back = o.down[id] + (isP(L, id) ? MOVES.clock.pit : MOVES.clock.hit);
     return nm(L, id) + ' was sent down on ' + B3.calendar.label(o.down[id], 'md') + ' and can come back on ' + B3.calendar.label(back, 'md') +
-      ' (MLB\'s option clock: ' + (isP(L, id) ? MOVES.clock.pit : MOVES.clock.hit) + ' days), unless he replaces an injured player.';
+      ' (MLB\'s option clock: ' + (isP(L, id) ? MOVES.clock.pit : MOVES.clock.hit) + ' days), unless replacing an injured player.';
   }
   function openInjured(L, o, pit) { // an injured player of that kind without a fill-in
     const filled = {};
@@ -861,7 +861,7 @@
     if (o.reserves.indexOf(id) < 0) return nm(L, id) + ' is not in the reserves.';
     if (S.inj[id]) return nm(L, id) + ' is hurt.';
     const here = onHand(o).filter((x) => x !== room.down);
-    if (here.length >= 26) return 'The roster has 26: send someone down in his place (Swap).';
+    if (here.length >= 26) return 'The roster has 26: send someone down to make room (Swap).';
     if (isP(L, id) && here.filter((x) => isP(L, x)).length >= 13) return 'At most 13 pitchers on the active roster.';
     if (!fillFor && !clockOk(L, o, id, day)) return clockText(L, o, id);
     return null;
@@ -885,7 +885,7 @@
   }
   function sendDown(L, S, tid, id, day) {
     const o = S.org[tid];
-    const why = checkDown(L, S, o, id, null) || (onHand(o).length <= 26 ? 'That leaves fewer than 26: call someone up in his place (Swap).' : null);
+    const why = checkDown(L, S, o, id, null) || (onHand(o).length <= 26 ? 'That leaves fewer than 26: call someone up to fill the spot (Swap).' : null);
     if (why) return no(why);
     o.active.splice(o.active.indexOf(id), 1); o.reserves.push(id); o.down[id] = day; delete o.fill[id];
     log(S, day, tid, 'option', id, { hand: true });
@@ -911,7 +911,7 @@
   function canMove(L, S, tid, kind, a, b, day) {
     const o = S.org[tid];
     if (kind === 'up') return checkUp(L, S, o, a, day, {}, openInjured(L, o, isP(L, a)));
-    if (kind === 'down') return checkDown(L, S, o, a, null) || (onHand(o).length <= 26 ? 'That leaves fewer than 26: call someone up in his place (Swap).' : null);
+    if (kind === 'down') return checkDown(L, S, o, a, null) || (onHand(o).length <= 26 ? 'That leaves fewer than 26: call someone up to fill the spot (Swap).' : null);
     if (kind === 'swap') return checkDown(L, S, o, b, a) || checkUp(L, S, o, a, day, { down: b }, o.fill[b] || openInjured(L, o, isP(L, a)));
     fail('kind ' + kind);
   }

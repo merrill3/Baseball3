@@ -16,7 +16,7 @@
   const PAGES = [
     { k: '', name: 'Overview', when: 'M7', line: 'Which way to go this season (sell, hold or buy), what you can\'t fix from inside, who could fix it, the year\'s key dates and your contracts.' },
     { k: 'trades', name: 'Trades', when: 'M7', line: 'The trade desk: pick a team, put players on both sides, see each side\'s value and their answer with a reason. Offers from CPU teams, your trade block, and CPU teams trading with each other. The deadline is July 31.' },
-    { k: 'free-agency', name: 'Free agency', when: 'M7', line: 'The market, day by day on the offseason calendar (M6): every free agent with his asking price and how many teams are in, your offers, and the day\'s signings.' },
+    { k: 'free-agency', name: 'Free agency', when: 'M7', line: 'The market, day by day on the offseason calendar (M6): every free agent with an asking price and how many teams are in, your offers, and the day\'s signings.' },
     { k: 'draft', name: 'Draft', when: 'M7', line: 'The draft at the All-Star break: the class with your scouts\' ranking, your picks and the draft room. Draftees join your Prospects.' },
     { k: 'development', name: 'Development', when: 'M6', line: 'How your players grow: your prospects, your big-leaguers\' outlook and what you can ask of them, retirements and farewell seasons.' },
     { k: 'finances', name: 'Finances', when: 'M7.1', line: 'The books: payroll against your budget, what you owe in the years ahead, every contract, and the league\'s payrolls.' }
