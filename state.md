@@ -351,7 +351,7 @@ Branch `claude/m3-prospect-development-2tkxv7` (pushed), **merged into `main` wi
 - **Catchers aging faster left out** for M6's multi-season test to decide. Why: the check plays no games, so it couldn't measure it.
 
 ## 105. Hand-off for Session 56
-Branch `claude/m3-roster-player-development-drzg26` (pushed), **not yet merged into `main`**: it needs the owner's OK. Only docs and `docs/look/roster/` changed.
+Branch `claude/m3-roster-player-development-drzg26` (pushed), **merged into `main` with the owner's OK** (docs version 175). Only docs and `docs/look/roster/` changed.
 
 **Next:** M3's planning session (e), Finances, at medium (docs/plan.md, "More planning sessions").
 

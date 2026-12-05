@@ -1,9 +1,9 @@
-**Docs version: 174** (2026-12-05): Session 55, M3's planning session (d4), roster player development: the owner's four answers (farewell seasons; a light version of injuries' lasting costs in M6; players may refuse an ask; all in M6, the page as sampled), DESIGN.md sections 5, 9 and 11, the roadmap's M6 row, "(d4) done", Stopped at. Before that, docs version 173: Session 54 merged into `main` with the owner's OK.
+**Docs version: 175** (2026-12-05): Session 55 merged into `main` with the owner's OK. Before that, docs version 174: Session 55, M3's planning session (d4), roster player development: the owner's four answers (farewell seasons; a light version of injuries' lasting costs in M6; players may refuse an ask; all in M6, the page as sampled), DESIGN.md sections 5, 9 and 11, the roadmap's M6 row, "(d4) done", Stopped at.
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan
 
-**Stopped at:** Session 55, M3's planning session (d4), **roster player development: done** (branch `claude/m3-roster-player-development-drzg26`, **not yet merged into `main`**: waiting for the owner's OK): the draft, the career check and the samples at both sizes (`docs/look/roster/`), the owner's answers (farewell seasons; a light version of injuries' lasting costs in M6; players may refuse an ask; all in M6, the page as sampled). Next: merge with the owner's OK, then **(e) Finances**. See `state.md` sections 104–105.
+**Stopped at:** Session 55, M3's planning session (d4), **roster player development: done** (branch `claude/m3-roster-player-development-drzg26`, **merged into `main` with the owner's OK**): the draft, the career check and the samples at both sizes (`docs/look/roster/`), the owner's answers (farewell seasons; a light version of injuries' lasting costs in M6; players may refuse an ask; all in M6, the page as sampled). Next: **(e) Finances**. See `state.md` sections 104–105.
 
 This file is the hand-off between the owner's planning chats and the coding sessions. It holds the roadmap and detailed plans for only the next 1–2 milestones (owner's choice).
 
