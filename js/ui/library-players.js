@@ -37,10 +37,7 @@
     const col = { k: c.k, dec: c.dec };
     const f = (v) => B3.library.fmt(col, v);
     card.append(h('h3', { class: 'lp-cat-name' }, el('span', null, NAMES[c.kind][c.k] || c.name), el('span', 'lp-cat-k', c.name)));
-    // Ties in the table's order (by name), so "Full table ›" opens with the same player on top.
-    const at = new Map();
-    c.rows.forEach((r, i) => { if (!at.has(r.value)) at.set(r.value, i); });
-    c.rows = c.rows.slice().sort((a, b) => at.get(a.value) - at.get(b.value) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    // Ties: B3.stats.leaders and the tables break them the same way (by id), so "Full table ›" opens with the same player on top.
     const first = c.rows[0];
     if (!first) card.append(el('p', 'muted lp-none', c.rate ? 'Nobody qualifies yet.' : 'Nobody yet.'));
     else {

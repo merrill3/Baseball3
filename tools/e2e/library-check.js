@@ -175,6 +175,26 @@ const ADDRS = ['#/library', '#/library/standings', '#/library/standings/wildcard
         await page.waitForTimeout(300);
         h = await page.evaluate(() => location.hash);
         if (h !== '#/library') bad('Back after search: ' + h);
+        // Find on a subject page: "/" opens it; a subject remembers its view; Back returns to where the page was scrolled.
+        await open('#/library/standings');
+        await page.keyboard.press('/');
+        await page.waitForTimeout(150);
+        if (!(await page.evaluate(() => document.activeElement && document.activeElement.id === 'lib-q'))) bad('"/" did not open Find');
+        await open('#/library/players/pitching/advanced');
+        await open('#/library/standings');
+        const pl = await page.$eval('#view .lib-bar a[data-subject="players"]', (a) => a.getAttribute('href'));
+        if (pl !== '#/library/players/pitching/advanced') bad('the subject bar forgot Players\' view: ' + pl);
+        await page.evaluate(() => { location.hash = '#/library/players/batting/standard/all'; });
+        await page.waitForTimeout(400);
+        await page.evaluate(() => window.scrollTo(0, 900));
+        await page.waitForTimeout(400);
+        const y0 = await page.evaluate(() => window.scrollY);
+        await page.click('#view tbody tr:nth-child(12) .plink');
+        await page.waitForTimeout(400);
+        await page.goBack();
+        await page.waitForTimeout(500);
+        const y1 = await page.evaluate(() => window.scrollY);
+        if (Math.abs(y1 - y0) > 40) bad('Back: scrolled to ' + y1 + ', was ' + y0);
         // Home: "Full standings" (or "Standings") and a news line.
         await page.evaluate(() => { location.hash = '#/home'; });
         await page.waitForTimeout(500);

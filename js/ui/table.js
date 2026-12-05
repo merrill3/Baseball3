@@ -54,7 +54,9 @@
       th.dataset.col = c.k;
       if (opts.onSort) {
         const b = button(c.label, 'sort-' + c.k, () => opts.onSort(c.k, sorted ? !data.asc : false), 'th-sort');
-        b.title = 'Sort by ' + c.label + (sorted ? ' (press again to flip)' : '');
+        // The header's full name (its Reference entry's: "Weighted on-base average (wOBA)") on hover and long-press.
+        const e = c.ref && B3.reference ? B3.reference.get(c.ref) : null;
+        b.title = (e ? e.name + '. ' : '') + 'Sort by ' + c.label + (sorted ? ' (press again to flip)' : '');
         th.append(b);
       } else th.append(el('span', null, c.label));
       if (c.ref && opts.ref !== false) {

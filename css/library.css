@@ -199,3 +199,14 @@
 .tbl-key .k-shm1 { background: color-mix(in srgb, var(--sh-1) 24%, var(--card)); }
 .tbl-key .k-sh1 { background: color-mix(in srgb, var(--sh1) 26%, var(--card)); }
 .tbl-key .k-sh2 { background: color-mix(in srgb, var(--sh2) 26%, var(--card)); }
+
+/* Find on a subject page (Session 57; Claude's default): a chip at the bar's end, the search under the bar */
+.lib-find { margin-left: auto; background: var(--card); color: inherit; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.lib-find::before { content: '⌕ '; font-size: 16px; margin-right: 3px; }
+.lib-search-sm { margin: -6px 0 14px; max-width: 520px; }
+/* Phones: the subject bar stays under the top bar while the page scrolls, Find first in it (Session 57; Claude's default) */
+@media (max-width: 759px) {
+  .lib-bar { position: sticky; top: calc(var(--bar-h) + env(safe-area-inset-top)); z-index: 30; padding-top: 6px; padding-bottom: 6px; margin-top: -6px;
+    background: var(--paper); box-shadow: 0 1px 0 var(--paper-line); }
+  .lib-find { order: -1; margin-left: 0; position: sticky; left: 0; z-index: 1; box-shadow: calc(-1 * var(--pad)) 0 0 8px var(--paper), 8px 0 8px -2px var(--paper); }
+}

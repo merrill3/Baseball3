@@ -229,7 +229,7 @@
   }
 
   // ---- The tables ----
-  const C3 = { dec: 3 }, C2 = { dec: 2 }, C1 = { dec: 1 }, C0 = { dec: 0 };
+  const C3 = { dec: 3 }, C2 = { dec: 2 }, C1 = { dec: 1 }, C0 = { dec: 0 }, SG = { dec: 1, signed: true }; // SG: runs, with a + sign
   const col = (k, label, ref, o) => Object.assign({ k: k, label: label, ref: ref ? 'stats/' + ref : null, dec: null, low: false }, o || {});
   const rcol = (k, label) => ({ k: k, label: label, ref: 'ratings/' + k.toLowerCase(), dec: null, low: false });
   const NAME = { k: 'name', label: 'Player', name: true, ref: null };
@@ -238,7 +238,7 @@
   const DIAG_COLS = [col('pitches', 'Pitches', 'pitches'), col('sqp', 'Sq-up%', 'squared-up', C1), col('slch', 'SL chase%', 'strike-looking-chase', C1),
     col('chase', 'Chase%', 'chase', C1), col('whiff', 'Whiff%', 'whiff', C1), col('ev', 'EV', 'exit-velocity', C1),
     col('hard', 'Hard%', 'hard-hit', C1), col('brl', 'Barrel%', 'barrel', C1), col('lasd', 'LA SD', 'launch-angle-spread', C1),
-    col('sdrv', 'Decision RV', 'swing-decision-run-value', C1)];
+    col('sdrv', 'Decision RV', 'swing-decision-run-value', SG)];
   const COLS = {
     batting: {
       standard: [NAME, TEAM, POS, col('G', 'G', 'g'), col('PA', 'PA', 'pa'), col('AB', 'AB', 'ab'), col('R', 'R', 'r'), col('H', 'H', 'h'),
@@ -247,7 +247,7 @@
         col('OBP', 'OBP', 'obp', C3), col('SLG', 'SLG', 'slg', C3), col('OPS', 'OPS', 'ops', C3)],
       advanced: [NAME, TEAM, POS, col('PA', 'PA', 'pa'), col('OPSplus', 'OPS+', 'ops-plus', C0), col('wOBA', 'wOBA', 'woba', C3),
         col('wRCplus', 'wRC+', 'wrc-plus', C0), col('ISO', 'ISO', 'iso', C3), col('BABIP', 'BABIP', 'babip', C3),
-        col('Kp', 'K%', 'k-pct', Object.assign({ low: true }, C1)), col('BBp', 'BB%', 'bb-pct', C1), col('bsr', 'BsR', 'baserunning-runs', C1),
+        col('Kp', 'K%', 'k-pct', Object.assign({ low: true }, C1)), col('BBp', 'BB%', 'bb-pct', C1), col('bsr', 'BsR', 'baserunning-runs', SG),
         col('WAR', 'WAR', 'war', C1)],
       diagnostics: [NAME, TEAM, POS].concat(DIAG_COLS)
     },
@@ -268,7 +268,7 @@
     fielding: {
       standard: [NAME, TEAM, col('positions', 'Pos', null, { text: true }), col('G', 'G', 'g-fielding'), col('inn', 'Inn', 'innings-fielded', C1),
         col('PO', 'PO', 'po'), col('A', 'A', 'a'), col('E', 'E', 'e', { low: true }), col('FPCT', 'FPCT', 'fpct', C3),
-        col('fld', 'Fld runs', 'fielding-runs', C1), col('frame', 'Framing', 'framing-runs', C1)]
+        col('fld', 'Fld runs', 'fielding-runs', SG), col('frame', 'Framing', 'framing-runs', SG)]
     },
     ratings: {
       hitters: [NAME, TEAM, POS, col('ovr', 'Ovr', 'overall'), col('pot', 'Pot', 'potential'), col('age', 'Age', 'age', { low: true }),
@@ -419,7 +419,7 @@
       const nx = x === null || x === undefined, ny = y === null || y === undefined;
       if (nx || ny) return nx === ny ? (a.id < b.id ? -1 : 1) : nx ? 1 : -1; // missing values always last
       if (text) return dir * String(x).localeCompare(String(y)) || (a.id < b.id ? -1 : 1);
-      return dir * (x - y) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      return dir * (x - y) || (a.id < b.id ? -1 : 1); // ties as B3.stats.leaders breaks them, so a leader's table agrees
     });
     return rows;
   }
@@ -491,7 +491,10 @@
     if (typeof v !== 'number') return String(v);
     if (c.k === 'ip') return B3.box.ip(Math.round(v * 3));
     if (c.dec === 3) { const s = v.toFixed(3); return Math.abs(v) < 1 ? s.replace(/^(-?)0\./, '$1.') : s; }
-    if (c.dec !== null && c.dec !== undefined) return v.toFixed(c.dec).replace(/^-(0\.?0*)$/, '$1'); // never "-0.0"
+    if (c.dec !== null && c.dec !== undefined) {
+      const s = v.toFixed(c.dec).replace(/^-(0\.?0*)$/, '$1'); // never "-0.0"
+      return c.signed && Number(s) > 0 ? '+' + s : s; // runs above average read with their sign
+    }
     return String(Math.round(v));
   }
 

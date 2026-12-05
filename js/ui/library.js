@@ -46,7 +46,7 @@
     const w = B3.library.who(L, S, id);
     return link(text || (w ? w.p.name : id), '#/library/players/' + id, 'plink');
   }
-  function go(href) { B3.router.go(href, { replace: true }); }
+  function go(href) { if (B3.shell.keepScroll) B3.shell.keepScroll(); B3.router.go(href, { replace: true }); }
 
   function views(items, current, label) {
     const nav = el('nav', 'lib-switch');
@@ -65,7 +65,7 @@
     nav.setAttribute('aria-label', 'Library subjects');
     const has = !!B3.franchise.get();
     for (const s of (has ? SUBJECTS : []).concat([{ k: 'reference', name: 'Reference' }])) {
-      const a = link(s.name, '#/library/' + s.k, 'lib-bar-a');
+      const a = link(s.name, s.k !== current && lastView[s.k] || '#/library/' + s.k, 'lib-bar-a');
       a.dataset.subject = s.k;
       if (s.k === current) a.setAttribute('aria-current', 'page');
       nav.append(a);
@@ -73,13 +73,43 @@
     return nav;
   }
 
+  // Each subject's last view (Session 57, Claude's default): the subject bar goes back to it, so a Players table set to pitching
+  // advanced is still there after a look at Standings; the current subject's own name goes to its first view. A player's or a
+  // team's page is not a view. Kept while the page is open.
+  const lastView = {};
+  function remember(route) {
+    const k = route.parts[0], p1 = route.parts[1] || '';
+    if (/^p\d+$/.test(p1) || (k === 'teams' && /^[A-Z]{2,3}$/.test(p1))) return;
+    lastView[k] = '#/library/' + route.parts.join('/');
+  }
   function page(view, route, title, sub, opts) {
+    remember(route);
     const body = B3.paper.page(view, title, sub, Object.assign({ crumb: ['Library ›', '#/library'] }, opts || {}));
     body.classList.add('lib');
-    body.append(bar(route.parts[0]));
-    // Keep the current subject in view in the bar (phones scroll it sideways).
-    const cur = body.querySelector('.lib-bar [aria-current]');
-    if (cur && cur.scrollIntoView) setTimeout(() => { if (cur.isConnected) cur.parentNode.scrollLeft = Math.max(0, cur.offsetLeft - 24); }, 0);
+    const nav = bar(route.parts[0]);
+    body.append(nav);
+    // Find on every subject page (Session 57, Claude's default): the bar's last chip opens the main page's search under it.
+    const F = B3.franchise.get();
+    if (F) {
+      const find = B3.dom.button('Find', 'lib-find', () => {
+        let s = body.querySelector('.lib-search');
+        if (!s) { s = search(F.league, F.season); s.classList.add('lib-search-sm'); nav.after(s); }
+        find.setAttribute('aria-expanded', 'true');
+        s.querySelector('input').focus();
+      }, 'lib-bar-a lib-find');
+      find.setAttribute('aria-expanded', 'false');
+      find.setAttribute('aria-keyshortcuts', '/');
+      find.title = 'Find a player or team (/)';
+      nav.append(find);
+    }
+    // Keep the current subject in view in the bar (phones scroll it sideways), clear of Find, which stays pinned at its left.
+    const cur = nav.querySelector('[aria-current]');
+    if (cur) setTimeout(() => {
+      if (!cur.isConnected) return;
+      const f = nav.querySelector('.lib-find'), pinned = f && getComputedStyle(f).position === 'sticky' ? f.offsetWidth + 12 : 0;
+      nav.scrollLeft = Math.max(0, nav.scrollLeft + cur.getBoundingClientRect().left - nav.getBoundingClientRect().left - pinned - 24);
+    }, 0);
+
     return body;
   }
 
@@ -216,6 +246,16 @@
     if (!list.length) ul.append(h('li', { class: 'muted' }, 'No moves yet.'));
     return { box: ul, week: week, brief: list[0] ? line(list[0]) : null };
   }
+
+  // "/" goes to the search on any Library page (as on many sites), unless you are typing.
+  root.document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || root.document.body.dataset.page !== 'library') return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    const q = root.document.getElementById('lib-q'), f = root.document.querySelector('#view .lib-find');
+    if (q) q.focus(); else if (f) f.click(); else return;
+    e.preventDefault();
+  });
 
   // ---- Search ----
   function search(L, S) {
