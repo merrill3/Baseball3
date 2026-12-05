@@ -220,7 +220,7 @@
     if (!g) return null;
     const ln = line(L, S, g), box = ix.boxes[id] || null;
     return Object.assign(ln, { played: !!S.results[id], box: box, decisions: decisionOf(box),
-      others: (ix.days[g.day] || []).filter((x) => x.id !== id).map((x) => line(L, S, x)) });
+      others: (ix.days[g.day] || []).filter((x) => String(x.id) !== String(id)).map((x) => line(L, S, x)) });
   }
 
   // ---- The tables ----

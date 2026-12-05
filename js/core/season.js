@@ -376,7 +376,9 @@
       const wild = rest.map((id, i) => {
         const r = row(S, id, third);
         r.div = L.byId(id).division;
-        if (i < 3) r.GB = r.GB ? -r.GB : 0; // ahead of the line by that many: shown as + (MLB's WCGB)
+        // Ahead of the line: GB is already negative (shown as +, MLB's WCGB). Session 57: it was flipped here, so the teams
+        // above the line read as behind it.
+        if (i < 3 && !r.GB) r.GB = 0;
         return r;
       });
       return { id: lg.id, name: lg.name, divisions: divs, wild: wild };

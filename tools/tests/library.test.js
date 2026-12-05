@@ -117,6 +117,9 @@ module.exports = function (reg) {
       assert.strictEqual(lg.groups[0].rows.length, 3);
       assert.strictEqual(lg.groups[1].rows.length, 12);
       assert.strictEqual(lg.groups[1].cut, 3);
+      const wc = lg.groups[1].rows;
+      assert.ok(wc[0].GB <= 0 && wc[1].GB <= 0 && wc[2].GB === 0, 'above the line: ahead (GB 0 or less)');
+      for (const r of wc.slice(3)) assert.ok(r.GB >= 0, 'below the line: behind');
     }
     const all = Lb.standings(L, S, 'league');
     for (const lg of all.leagues) {
@@ -150,6 +153,7 @@ module.exports = function (reg) {
     assert.ok(g.box && g.box.teams.length === 2 && g.played);
     assert.ok(g.decisions.W && g.decisions.L, 'a decision for each side');
     assert.strictEqual(g.others.length, sc.games.length - 1);
+    assert.strictEqual(Lb.game(L, S, String(sc.games[0].id)).others.length, sc.games.length - 1, 'an id from the address (a string)');
     assert.strictEqual(Lb.game(L, S, 'nope'), null);
     const future = L.schedule.games.find((x) => x.day > S.day);
     const fg = Lb.game(L, S, future.id);
