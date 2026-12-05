@@ -85,6 +85,9 @@ const FOCI = { hitter: Object.keys(G.FOCUS.hitter), pitcher: Object.keys(G.FOCUS
 console.log('The growth draft on a generated league: seed ' + SEED + ', ' + YEARS + ' offseasons, the league keeps its level: ' + (ANCHOR ? (SPREAD ? 'mean and spread' : 'mean') : 'no') + ', random focuses: ' + (FOCUS ? 'yes' : 'no'));
 report(0);
 byAge();
+// The outlook's check: every player 24 or younger now, his shown potential against his best overall in the next 10 years.
+const OUTLOOK = [];
+for (const p of all()) if (p.age <= 24) { const o = G.outlook(p); OUTLOOK.push({ p: p, pot: o.potential, now: o.now, best: o.now }); }
 let events = { breakout: 0, bust: 0, pitch: 0 }, retired = 0, shiftSum = 0;
 for (let y = 1; y <= YEARS; y++) {
   for (const org of orgs) {
@@ -124,7 +127,17 @@ for (let y = 1; y <= YEARS; y++) {
       }
     }
   }
+  const alive = new Set(all());
+  for (const x of OUTLOOK) if (y <= 10 && alive.has(x.p)) x.best = Math.max(x.best, ovr(x.p));
   if (y % 5 === 0 || y === 1) report(y, ' | so far: ' + retired + ' retired, breakouts ' + events.breakout + ', busts ' + events.bust + ', new pitches ' + events.pitch +
     (ANCHOR ? ', mean shift a rating ' + (shiftSum / y / Object.keys(BASE).length).toFixed(2) + ' a year' : ''));
 }
 byAge();
+{
+  const bins = [[20, 45], [45, 55], [55, 65], [65, 75], [75, 100]];
+  console.log('  the outlook against the next 10 years (players 24 or younger at year 0; best overall reached while still in the league):');
+  for (const [lo, hi] of bins) {
+    const g = OUTLOOK.filter((x) => x.pot >= lo && x.pot < hi);
+    if (g.length) console.log('    potential ' + lo + '-' + (hi - 1) + ': ' + g.length + ' players, now ' + mean(g.map((x) => x.now)).toFixed(1) + ', potential ' + mean(g.map((x) => x.pot)).toFixed(1) + ', best reached ' + mean(g.map((x) => x.best)).toFixed(1));
+  }
+}

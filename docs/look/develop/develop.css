@@ -1,0 +1,111 @@
+/* The Development page and the player page's Development block, a sample (planning session (d2), Session 53). It reads only
+   the shared tokens of css/style.css and the Front Office sample's layout (../improve/improve.css), so it is one design for
+   every Home style and follows light and dark. Every value here is Claude's default. */
+
+/* ---- The one look of potential: cell, bar, full ---- */
+.pl-cell { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl-cell .pl-arrow { color: var(--paper-soft); font-weight: 700; }
+.pl-cell.rising .pl-pot { color: var(--accent); font-weight: 900; }
+.pl-cell.fading .pl-pot { color: var(--danger); font-weight: 800; }
+.pl-look { min-width: 0; }
+.pl-track { position: relative; height: 10px; border-radius: 5px; background: var(--paper-2); }
+.pl-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--paper-ink); opacity: 0.78; }
+.pl-band { position: absolute; top: -2px; bottom: -2px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 28%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--accent) 70%, transparent); box-sizing: border-box; }
+.pl-tick { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--accent); }
+.pl-loss { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, var(--danger) 0 3px, transparent 3px 6px); border-radius: 0 5px 5px 0; }
+.pl-nums { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 4px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.pl-nums b { font-size: 15px; font-weight: 900; }
+.pl-nums small { color: var(--paper-soft); font-weight: 650; font-size: 11.5px; }
+.pl-look.rising .pl-to b { color: var(--accent); }
+.pl-to.peak { color: var(--paper-soft); font-weight: 700; }
+.pl-to.fading { color: var(--danger); font-weight: 750; }
+/* full: the numbers above, the track taller, the scale's marks named under it */
+.pl-full .pl-nums { margin: 0 0 8px; font-size: 14px; }
+.pl-full .pl-nums b { font-size: 30px; line-height: 1; }
+.pl-full .pl-track { height: 16px; border-radius: 8px; margin-bottom: 44px; }
+.pl-full .pl-fill { border-radius: 8px; }
+.pl-full .pl-tick { top: -6px; bottom: -6px; width: 5px; }
+.pl-mark:nth-child(even) { bottom: -17px; }
+.pl-mark { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--paper-soft); opacity: 0.6; }
+.pl-mark:nth-child(even)::after { top: 36px; }
+.pl-mark::after { content: attr(data-name); position: absolute; top: 22px; left: 0; transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-weight: 650; color: var(--paper-soft); }
+
+/* ---- The Development page ---- */
+.dv-p { font-weight: 750; }
+.dv-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 0 8px; }
+.dv-sum-x { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 9px; background: var(--paper-2); min-width: 0; }
+.dv-sum-x b { font-size: 24px; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.dv-sum-x span { font-size: 12px; font-weight: 650; color: var(--paper-soft); }
+.dv-sum-x.rising b, .dv-sum-x.gain b { color: var(--accent); }
+.dv-sum-x.fading b { color: var(--danger); }
+.dv-chart { display: block; width: 100%; height: auto; }
+.dv-grid { stroke: var(--paper-line); stroke-width: 1; stroke-dasharray: 3 4; }
+.dv-gl { fill: var(--paper-soft); font-size: 11px; font-weight: 650; font-family: var(--font); }
+.dv-peakband { fill: var(--paper-2); }
+.dv-reach { stroke: var(--accent); stroke-width: 2; opacity: 0.55; }
+.dv-dot { stroke: var(--card); stroke-width: 1.5; }
+.dv-dot.rising { fill: var(--accent); }
+.dv-dot.peak { fill: var(--paper-ink); opacity: 0.7; }
+.dv-dot.fading { fill: var(--danger); }
+.dv-potdot { fill: var(--card); stroke: var(--accent); stroke-width: 1.5; }
+
+/* rows: who, the bar, the season's change, the focus (or the action) */
+.dv-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.6fr) 42px minmax(0, 0.95fr); gap: 4px 12px; align-items: center; padding: 10px 0; }
+.dv-who { display: flex; flex-direction: column; min-width: 0; }
+.dv-line { font-size: 12.5px; font-weight: 600; color: var(--paper-soft); }
+.dv-d { font-size: 13px; font-weight: 850; font-variant-numeric: tabular-nums; text-align: center; }
+.dv-d.up { color: var(--accent); }
+.dv-d.down { color: var(--danger); }
+.dv-d.flat { color: var(--paper-soft); }
+.dv-focus { display: flex; flex-direction: column; align-items: flex-start; min-height: 40px; padding: 3px 10px; border-radius: 9px; border: 1px solid var(--paper-line);
+  background: var(--card); color: var(--paper-ink); font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+.dv-focus:hover { border-color: var(--paper-soft); }
+.dv-focus.mine { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.dv-focus-k { font-size: 10.5px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.05em; color: var(--paper-soft); }
+.dv-focus-v { font-size: 14px; font-weight: 800; white-space: nowrap; }
+.dv-act { font-weight: 750; font-size: 13.5px; }
+.dv-peak { margin: 10px 0 0 !important; font-size: 14px; }
+.dv-pick { display: grid; gap: 6px; margin: 8px 0; }
+.dv-pick-b { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; }
+.dv-staff { margin-top: 6px; }
+
+/* the season's notes */
+.dv-notes li { display: grid; grid-template-columns: 48px 1fr auto; gap: 8px; align-items: baseline; font-size: 14px; }
+.dv-when { font-weight: 750; color: var(--paper-soft); font-variant-numeric: tabular-nums; font-size: 13px; }
+.dv-kind { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 6px; border-radius: 5px; background: var(--paper-2); color: var(--paper-soft); }
+.dv-notes li.breakout .dv-kind, .dv-notes li.step .dv-kind, .dv-notes li.pitch .dv-kind { background: color-mix(in srgb, var(--accent) 20%, var(--card)); color: var(--paper-ink); }
+.dv-notes li.bust .dv-kind, .dv-notes li.back .dv-kind { background: color-mix(in srgb, var(--danger) 16%, var(--card)); color: var(--paper-ink); }
+.dv-moved { margin: 8px 0 0 !important; font-size: 14px; }
+.dv-how-l { margin: 0; padding-left: 18px; font-size: 14px; }
+.dv-how-l li { margin: 0 0 6px; }
+
+/* ---- The player page's block ---- */
+.dv-block { max-width: 760px; }
+.dv-phase { font-size: 17px; margin: 0 0 10px !important; }
+.dv-phase.rising b { color: var(--accent); }
+.dv-phase.fading b { color: var(--danger); }
+.dv-block-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 12px; font-size: 14px; }
+.dv-k { display: block; font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.05em; color: var(--paper-soft); }
+.dv-rt-box { overflow-x: auto; }
+.dv-rt { width: 100%; }
+.dv-rt th, .dv-rt td { padding: 5px 8px; }
+.dv-rt tbody th { text-align: left; font-weight: 700; }
+.dv-rt tr.focus th { color: var(--accent); }
+.dv-fmark { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+.dv-stage { font-size: 13px; font-weight: 700; }
+.dv-stage.rising { color: var(--accent); }
+.dv-stage.fading { color: var(--danger); }
+.dv-stage.steady { color: var(--paper-soft); }
+
+/* ---- Phones: a row in two lines (who and the focus above, the bar and the change below) ---- */
+@media (max-width: 759px) {
+  .dv-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dv-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'who act' 'bar d'; }
+  .dv-row > .dv-who { grid-area: who; }
+  .dv-row > .pl-look { grid-area: bar; }
+  .dv-row > .dv-d { grid-area: d; }
+  .dv-row > .dv-focus, .dv-row > .dv-act { grid-area: act; }
+  .dv-gl { font-size: 15px; }
+}
+.dv-more { margin-top: 8px; }

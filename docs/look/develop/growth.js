@@ -69,6 +69,9 @@
       pitch: { name: 'One pitch', r: ['*best'] }
     }
   };
+  // The league's yearly level shift (proto.js: keeping the league at its level takes about 0.5 a rating a year off everyone,
+  // since the young grow faster than the old fade). Growth is relative to the league, so what a player can expect counts it.
+  const DRIFT = 0.5;
   const LEVER = { focusUp: 1.5, otherUp: 0.85, focusDown: 0.6, otherDown: 1.1, reps: 0.15, repsAge: 26 };
 
   // ---- Luck and the lasting changes (sizes for a whole year; a step takes its share) ----
@@ -135,6 +138,9 @@
 
   // One rating's mean change over a share of a year at an age, with the levers.
   function meanChange(p, k, age, share, o) {
+    return change(p, k, age, share, o) - (o.drift ? share * DRIFT : 0);
+  }
+  function change(p, k, age, share, o) {
     const base = at(groupOf(k), age), d = p.dev, f = o.fset || {};
     const any = Object.keys(f).length > 0;
     if (base > 0) {
@@ -145,7 +151,7 @@
   }
 
   function expected(p, years, opts) {
-    const o = Object.assign({ reps: 0.5 }, opts || {});
+    const o = Object.assign({ reps: 0.5, drift: true }, opts || {});
     o.fset = focusSet(p, o.focus || (p.dev && p.dev.focus));
     const out = {};
     for (const k of keys(p)) {
@@ -215,8 +221,8 @@
 
   // ---- What people see: the outlook on the overall's scale (the one shared look) ----
   // potential: his overall if his ratings reach their expected best (the curves to the peak, his growth number as the scouts
-  // read it); low and high: the scouts' range (wider for the young); phase: rising (potential 2+ above now), peak, fading
-  // (next year's expected change -1 or worse); next: next year's expected change of his overall.
+  // read it); low and high: the scouts' range (wider for the young); phase: rising (potential 3+ above now), peak, fading
+  // (next year's expected change -3 or worse); next: next year's expected change of his overall.
   function overallWith(p, delta) {
     const q = Object.assign({}, p, { ratings: Object.assign({}, p.ratings) });
     if (isPitcher(p)) { q.arsenal = {}; for (const t of p.pitches) q.arsenal[t] = Object.assign({}, p.arsenal[t]); }
@@ -231,17 +237,17 @@
     const peakDelta = {}, one = expected(p, 1);
     for (const k of keys(p)) {
       let t = 0;
-      for (let a = p.age; a < 40; a++) { const m = meanChange(p, k, a, 1, { fset: {}, reps: 0.5 }); if (meanCurve(p, a) <= 0) break; t += m; }
+      for (let a = p.age; a < 40; a++) { if (meanCurve(p, a) - DRIFT <= 0) break; t += meanChange(p, k, a, 1, { fset: {}, reps: 0.5, drift: true }); }
       peakDelta[k] = t;
     }
     const pot = Math.max(now, overallWith(p, peakDelta));
     d.grow = save;
     const next = overallWith(p, one) - now;
     const spread = p.age <= 22 ? 6 : p.age <= 24 ? 5 : p.age <= 26 ? 3 : 0;
-    const phase = pot >= now + 2 ? 'rising' : next <= -1 ? 'fading' : 'peak';
-    return { now: now, potential: phase === 'rising' ? pot : now, low: Math.max(now, pot - spread), high: pot + spread, phase: phase, next: next };
+    const phase = pot >= now + 3 ? 'rising' : next <= -3 ? 'fading' : 'peak';
+    return { now: now, potential: phase === 'rising' ? Math.min(99, pot) : now, low: Math.max(now, Math.min(99, pot) - spread), high: Math.min(99, pot + spread), phase: phase, next: next };
   }
 
-  B3.growthDraft = { CURVES: CURVES, GROUP: GROUP, FOCUS: FOCUS, LEVER: LEVER, LUCK: LUCK, EVENTS: EVENTS,
+  B3.growthDraft = { DRIFT: DRIFT, CURVES: CURVES, GROUP: GROUP, FOCUS: FOCUS, LEVER: LEVER, LUCK: LUCK, EVENTS: EVENTS,
     setup: setup, expected: expected, step: step, outlook: outlook, keys: keys, label: label, riseAhead: riseAhead, meanCurve: meanCurve };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
