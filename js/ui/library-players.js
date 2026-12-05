@@ -23,9 +23,9 @@
       WHIP: 'Walks and hits per inning', Kp: 'Strikeout rate', KBBp: 'Strikeouts minus walks', W: 'Wins', K: 'Strikeouts',
       ip: 'Innings pitched', QS: 'Quality starts', SV: 'Saves', HLD: 'Holds', WAR: 'Wins above replacement' }
   };
-  const QUAL = { batting: 'Qualified: 3.1 plate appearances a team game', pitching: 'Qualified: 1 inning a team game' };
-  const SCOPES = [['all', 'All 30 teams'], ['UL', 'United League'], ['DL', 'Diamond League']];
-  const KINDS = [['both', 'Batting and pitching'], ['batting', 'Batting'], ['pitching', 'Pitching']];
+  const QUAL = { batting: 'Qualified: 3.1 PA a team game', pitching: 'Qualified: 1 IP a team game' };
+  const SCOPES = [['all', 'All'], ['UL', 'United League'], ['DL', 'Diamond League']];
+  const KINDS = [['both', 'Both'], ['batting', 'Batting'], ['pitching', 'Pitching']];
 
   function leadersHref(kind, scope) {
     return '#/library/leaders' + (kind !== 'both' ? '/' + kind : '') + (scope !== 'all' ? '/' + scope : '');
@@ -37,6 +37,10 @@
     const col = { k: c.k, dec: c.dec };
     const f = (v) => B3.library.fmt(col, v);
     card.append(h('h3', { class: 'lp-cat-name' }, el('span', null, NAMES[c.kind][c.k] || c.name), el('span', 'lp-cat-k', c.name)));
+    // Ties in the table's order (by name), so "Full table ›" opens with the same player on top.
+    const at = new Map();
+    c.rows.forEach((r, i) => { if (!at.has(r.value)) at.set(r.value, i); });
+    c.rows = c.rows.slice().sort((a, b) => at.get(a.value) - at.get(b.value) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     const first = c.rows[0];
     if (!first) card.append(el('p', 'muted lp-none', c.rate ? 'Nobody qualifies yet.' : 'Nobody yet.'));
     else {
@@ -149,7 +153,7 @@
     let s = n.toLocaleString('en-US') + ' ' + ((o.kind === 'batting' || o.kind === 'pitching') && o.qualified ? 'qualified ' : '') + noun[n === 1 ? 0 : 1];
     if (o.pos) s += o.kind === 'fielding' ? ' who played ' + o.pos : ' at ' + o.pos;
     if (t) s += ' on the ' + t.full; else if (o.league) s += ' in the ' + (o.league === 'UL' ? 'United' : 'Diamond') + ' League';
-    if (o.kind === 'ratings') s += o.reserves ? ', reserves included' : ' on the 26 and the injured lists';
+    if (o.kind === 'ratings') s += o.reserves ? ', reserves included' : ' on 26-man rosters and injured lists';
     const c = data.cols.find((x) => x.k === data.sort) || data.cols[0];
     const up = !!(c.low || c.name || c.text) !== !!data.asc;
     const dir = c.name || c.text ? (up ? 'A to Z' : 'Z to A') : (up ? 'lowest first' : 'highest first');
