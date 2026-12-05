@@ -214,3 +214,31 @@ Branch `claude/m3-planning-manage-team-vnm6mp` (pushed), **merged into `main` wi
 **Next:** M3's planning session (c), Settings, at medium (docs/plan.md, "M3's planning sessions" and "M3's effort levels"). Its open questions: what else Settings holds (sim speed, sound, light or dark, Home style, the difficulty), **How to play**'s place and form (owner's choice, Session 49: it lives in Settings), and **your team's name and colors** (owner's choice, Session 50: they live in Settings under "Your team"; built later).
 
 **Prompt for the next session:** "(Effort: medium.) Start M3's planning session (c), Settings, for Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (merge Session 50's branch `claude/m3-planning-manage-team-vnm6mp` first if I haven't). Read CLAUDE.md, `state.md` sections 93–95, docs/plan.md's "Stopped at:" line and "M3's planning sessions" under M3, DESIGN.md section 9, and `docs/look/library/notes.md` and `docs/look/manage/notes.md` (for the borders); use node tools/docs-index.js to find other parts. Bring a page map, the open questions and phone and desktop samples of Settings, as that section says. Commit and push as you go. Baseball1 is reference only; never change it."
+
+## 96. Session 51 (Dec 5, 2026; branch `ccr-6dbf229a-jgui3b`, started from `main`): M3's planning session (c), Settings
+- **Start:** `main` already had Session 50 merged (Docs version 165). Plan check against the code: done (`docs/look/settings/notes.md`, "What the code has for it"): today's Settings is one popup in `shell.js`' `menu()`; the popup stack has no panel kind or slide-out; `look.js` and the CSS follow the device's light or dark only; `nav-check` and `save-check` press the popup's buttons by `data-act`; there is no difficulty, sound, pace or How to play yet.
+- **The owner's brief** (in the prompt, with two screenshots of a phone's Settings app): follow its mechanics, not its design: a row slides a new panel in with its details; related settings grouped under one header.
+- **Delivered** (`docs/look/settings/`): `notes.md` (the mechanics, the page map, How to play's form, what is not in Settings, the four answers, the plan check), `sample.html` with `settings.js` and `settings.css` (Settings live in the game's own shell on the Library sample's season; Home style and Season graph really restyle the page; never touches a save), `shoot.js` (13 shots, console errors and sideways scroll checked) and `screens.jpg` (the board).
+- **The owner's answers** (all four of Claude's recommendations): the form as sampled; add Light and dark (and Less motion); How to play as numbered chapters with addresses; sound and the game view's pace in M4 under Playing, sound off until turned on.
+- **Docs:** DESIGN.md section 9 (the Settings bullet; the site map's answered line), docs/plan.md ("(c) Settings: done", Step 3.3's Settings tasks 7–9, the effort table, Stopped at; Docs version 166).
+- **Checks:** `node docs/look/settings/shoot.js`: all 13 shots clean (390×844 and 1280×800, light and dark). The game's code is unchanged, so the test suites were not re-run.
+- **Not verified:** a real phone; Safari and Firefox (the sample's slide uses CSS `:has()`, Safari 15.4+, Firefox 121+; 3.3 should set a class instead).
+
+**Decisions Claude made in Session 51 (all Claude's defaults):**
+- **A panel is one more popup on the one stack**, laid inside the Settings drawer. Why: Back, Escape and the focus rules already work; no new history rules.
+- **The drawer is the whole screen on phones and 420 px beside the page on desktops.** Why: the reference is a phone; on a desktop you can watch a Home style change as you pick.
+- **The four groups and their rows** (Your franchise, Playing, Look, Help), each row with its **current value** and › for a panel or ↗ for a page. Why: you know your settings without opening them; you know when you'll leave Settings.
+- **Pictures in the choices:** each Home style as a small drawing in your colors from your season (the real header bands only draw inside their own style's CSS), each season graph drawn from your season.
+- **Rows of later features hidden until built** (shown tagged in the sample only). Why: no dead rows.
+- **No sim speed setting.** Why: the sims already run as fast as they can, with Stop.
+- **Your team's panel** (built later): a live preview, the nickname (18) and short name (3), the city kept, two colors from a palette of 20 with the contrast checks, a reset.
+- **Difficulty's three levels** described as a draft for M4 (Easy: a bigger sweet spot, slower pitches, the pitch type shown; Hard: full speed, nothing shown); sims and CPU games never change with it.
+- **"Words and numbers"** as the Help row's name for the Library's Reference.
+- Step 3.3 gets three Settings tasks (7–9); they are their own files, so a third parallel agent or the second session can take them.
+
+## 97. Hand-off for Session 52
+Branch `ccr-6dbf229a-jgui3b` (pushed), **not merged into `main`**: merging needs the owner's OK. Only docs and `docs/look/settings/` changed.
+
+**Next:** M3's planning session (d), Improve Team, at high (docs/plan.md, "M3's planning sessions"). Its open questions: its name, the offseason calendar's link, trades, free agency and the draft.
+
+**Prompt for the next session:** "(Effort: high.) Start M3's planning session (d), Improve Team, for Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (merge Session 51's branch `ccr-6dbf229a-jgui3b` first if I haven't). Read CLAUDE.md, `state.md` sections 96–97, docs/plan.md's "Stopped at:" line and "M3's planning sessions" under M3, DESIGN.md section 9, and `docs/look/manage/notes.md` and `docs/look/settings/notes.md` (for the borders); use node tools/docs-index.js to find other parts. Bring a page map, the open questions and phone and desktop samples of Improve Team, as that section says. Commit and push as you go. Baseball1 is reference only; never change it."

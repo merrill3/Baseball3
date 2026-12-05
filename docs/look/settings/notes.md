@@ -32,7 +32,7 @@ The gear (⚙) at the left of the top bar opens it (Session 45). It holds New fr
 | | Quick Game | page ↗ (M4's Quick Game page) | — | M4 |
 | **Look** | Home style ("The skyline") | panel | The four styles, each a card with its miniature and its line; the current one checked; the skyline's "The sky follows" under it once chosen (as today) | 3.3 (moves the popup's list) |
 | | Season graph ("Games over .500") | panel | The three choices, each drawn from your season so far | 3.3 (moves the popup's choice) |
-| | Light and dark ("Follow the device") | panel | Light or dark: Follow the device, Light, Dark; Motion: Follow the device, Less motion; a line on Samsung Internet's own setting | 3.3 (new; see question 2) |
+| | Light and dark ("Follow the device") | panel | Light or dark: Follow the device, Light, Dark; Motion: Follow the device, Less motion; a line on Samsung Internet's own setting | 3.3 (new: owner's choice, question 2) |
 | **Help** | How to play | page ↗ `#/how-to-play` | Below | 3.3 (the page and chapter list; M8 writes the text) |
 | | Words and numbers | page ↗ `#/library/reference` | The Library's Reference (a link; its home stays the Library) | 3.2 |
 | | About ("Version 0.0.1") | panel | The name and version; every nickname, player and logo is invented; your franchise and settings stay in this browser and nothing is sent anywhere | 3.3 |
@@ -43,11 +43,11 @@ The gear (⚙) at the left of the top bar opens it (Session 45). It holds New fr
 
 **Without a franchise** (the welcome page's gear): Saves (Import, Restore backup), New franchise, the Look group (it applies to the welcome page's next franchise), Help. Your team is hidden.
 
-## The open questions (answered by the owner in the session: below)
-1. **The form**: the grouped list with sliding panels as sampled (four groups: Your franchise, Playing, Look, Help), a full-screen sheet on phones and a 420 px drawer beside the page on desktops. *Recommended.*
-2. **Light and dark**: a new choice (Follow the device, Light, Dark; and Less motion). Today the game only follows the device. *Recommended*: friends on phones set to dark may want the paper look, and the reverse.
-3. **How to play's form**: a page of short numbered chapters, each with its own address, opened from Settings' Help group. *Recommended.*
-4. **Sound and the game view's pace** are planned for M4 under Playing (sound off until turned on). *Recommended.*
+## The open questions (all four answered by the owner in the session, each with Claude's recommendation)
+1. **The form**: the grouped list with sliding panels as sampled (four groups: Your franchise, Playing, Look, Help), a full-screen sheet on phones and a 420 px drawer beside the page on desktops. **Owner's choice: as sampled.**
+2. **Light and dark**: a new choice (Follow the device, Light, Dark; and Less motion). Today the game only follows the device. *Recommended*: friends on phones set to dark may want the paper look, and the reverse. **Owner's choice: add it** (Follow the device stays the default).
+3. **How to play's form**: a page of short numbered chapters, each with its own address, opened from Settings' Help group. **Owner's choice: as sampled.**
+4. **Sound and the game view's pace** are planned for M4 under Playing (sound off until turned on). **Owner's choice: yes.**
 
 ## What the code has for it (the plan check)
 - `js/ui/shell.js`' `menu()` draws today's Settings in one popup (`kind: 'menu'`) with the saves' actions (`doExport`, `doImport`, `doDelete`, `doRestore`), the Home style list (`B3.look.styles()`, a style's `setting`) and the season graph (`B3.look.graph/setGraph`). All of it moves into the panels; the actions stay as they are.
