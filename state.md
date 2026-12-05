@@ -374,8 +374,8 @@ Branch `claude/m3-roster-player-development-drzg26` (pushed), **merged into `mai
 - **Decisions on players stay the Front Office's** (extend, tender, release on the contract block). Why: one home; Finances is the books.
 
 ## 107. Hand-off for Session 57
-Branch `claude/m3-finances-planning-l69uxq` (pushed), **not merged** (needs the owner's OK). Only docs and `docs/look/finances/` changed. **Open for the owner:** what "big market 3, small market 1" counts in the budget rule (before M7.1).
+Branch `claude/m3-finances-planning-l69uxq` (pushed), **merged into `main` with the owner's OK** (docs version 177). Only docs and `docs/look/finances/` changed. **Open for the owner:** what "big market 3, small market 1" counts in the budget rule (before M7.1).
 
-**Next:** merge with the owner's OK, then step 3.2, the Library (docs/plan.md, "Step 3.2"; the effort table gives its level).
+**Next:** step 3.2, the Library (docs/plan.md, "Step 3.2"; the effort table gives its level).
 
 **Prompt for the next session:** "Start step 3.2, the Library, for Baseball3 (merrill3/Baseball3). Use the branch the session environment gives you, starting from `main` (if Session 56's branch `claude/m3-finances-planning-l69uxq` isn't merged yet, merge it into `main` first with my OK). Read CLAUDE.md, `state.md` sections 106–107, docs/plan.md's "Stopped at:" line and "Step 3.2", and `docs/look/library/notes.md`; use node tools/docs-index.js to find other parts. Commit and push as you go. Baseball1 is reference only; never change it."
