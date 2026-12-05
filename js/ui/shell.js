@@ -1,4 +1,4 @@
-// The shell (M3 step 3.1 tasks 2-4, Session 45; DESIGN.md section 9): the top bar (☰, your team and record), the five tabs (a
+// The shell (M3 step 3.1 tasks 2-4, Session 45; DESIGN.md section 9): the top bar (☰, your team and record), the four tabs (a
 // bottom bar on phones, in the top bar on desktops), the message line and the ☰ menu (New franchise, Quick Game, the saves:
 // Export, Import, Delete, Restore backup; owner's choice, Session 41: the saves live in ☰; owner's choice, Session 45: ☰ became
 // the Settings gear ⚙).
@@ -23,7 +23,7 @@
   'use strict';
   const B3 = root.B3 = root.B3 || {};
   // The short labels are the phone's tab bar (Claude's default, Session 46, from the look proposals).
-  const TABS = [['home', 'Home', 'Home'], ['manage', 'Manage Team', 'Manage'], ['improve', 'Improve Team', 'Improve'], ['finances', 'Finances', 'Finances'], ['library', 'Library', 'Library']];
+  const TABS = [['home', 'Home', 'Home'], ['manage', 'Manage Team', 'Manage'], ['office', 'Front Office', 'Office'], ['library', 'Library', 'Library']];
 
   let top, teamEl, recEl, noteEl, tabsEl, msgEl, fileEl, view;
   let msgOn = null; // the page the message belongs to

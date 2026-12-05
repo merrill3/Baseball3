@@ -1,17 +1,18 @@
 // The router (M3 step 3.1 task 2, Session 45; DESIGN.md section 9: pages have addresses, so Back works): the hash address
 // picks the page, and the page draws itself into the shell's view.
 //
-//   B3.router.page(name, def)  registers a page: def { title, tab (the tab it lights: 'home', 'manage', 'improve', 'finances',
-//                              'library' or none), needs ('franchise' | 'none' | 'any': which state it opens in; or a
+//   B3.router.page(name, def)  registers a page: def { title, tab (the tab it lights: 'home', 'manage', 'office' or
+//                              'library', or none), needs ('franchise' | 'none' | 'any': which state it opens in; or a
 //                              function(route) giving one of them, so the Library's Reference opens without a franchise:
-//                              step 3.2, Session 57),
+//                              step 3.2, Session 57), to (optional: function(route) giving the address an old one is sent
+//                              on to, replacing the history entry: #/improve and #/finances, step 3.3 task 10),
 //                              render(view, route) (may return a function to run when the page is left) }
 //   B3.router.go(path, opts)   goes to '#/home' etc.; opts.replace replaces the history entry. Open popups close first,
 //                              as if the user had closed them (B3.popup.closeAllThen)
 //   B3.router.route()          the current { name, parts, path }
 //   B3.router.refresh()        draws the current page again (after a new, imported, deleted or restored franchise)
 //   B3.router.start(view, onPage)  starts listening; onPage(route, def) runs after each page is drawn
-//   B3.router.ADDRESSES        the step's addresses: #/home, #/manage, #/improve, #/finances, #/library, #/welcome, #/new,
+//   B3.router.ADDRESSES        the step's addresses: #/home, #/manage, #/office, #/library, #/welcome, #/new,
 //                              #/how-to-play (step 3.3 task 9: settings.js; with or without a franchise)
 //
 // Claude's defaults: an empty or unknown address goes to Home (to the welcome page when there is no franchise); a page that
@@ -46,6 +47,7 @@
     let name = r.name;
     if (!pages[name]) name = has ? 'home' : 'welcome';
     const def = pages[name];
+    if (def.to) { root.location.replace(root.location.href.replace(/#.*$/, '') + def.to(r)); return; }
     const needs = typeof def.needs === 'function' ? def.needs(r) : def.needs;
     if (needs === 'franchise' && !has) name = 'welcome';
     else if (needs === 'none' && has) name = 'home';
@@ -67,7 +69,7 @@
   }
 
   B3.router = {
-    ADDRESSES: ['#/home', '#/manage', '#/improve', '#/finances', '#/library', '#/welcome', '#/new', '#/how-to-play'],
+    ADDRESSES: ['#/home', '#/manage', '#/office', '#/office/finances', '#/library', '#/welcome', '#/new', '#/how-to-play'],
     page: (name, def) => { pages[name] = Object.assign({ needs: 'franchise' }, def); },
     go: go,
     route: () => cur,

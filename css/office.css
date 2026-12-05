@@ -1,0 +1,33 @@
+/* The Front Office's placeholder (M3 step 3.3 task 10, Session 59; from the overview's sample, planning session (d), Session 52,
+   and Finances', (e), Session 56): the page bar and the Calendar chip, the pages' lines, Finances' switch. It reads only the
+   shared tokens of css/style.css (and the Library's subject-bar style, which every area's page bar shares), so it is one design
+   for every Home style and follows light or dark. Every value here is Claude's default. */
+
+/* ---- The page bar and the Calendar chip ---- */
+.fo-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.fo-top .fo-bar { flex: 1 1 auto; margin-bottom: 0; min-width: 0; }
+.fo-cal { flex: 0 0 auto; display: inline-flex; flex-direction: column; justify-content: center; min-height: 40px; padding: 0 14px; border-radius: 10px;
+  border: 1px solid var(--paper-line); background: var(--card); color: var(--paper-ink); line-height: 1.15; }
+.fo-cal-k { font-size: 11px; font-weight: 750; color: var(--paper-soft); text-transform: uppercase; letter-spacing: 0.06em; }
+.fo-cal-v { font-size: 14px; font-weight: 850; }
+
+/* ---- The pages' lines ---- */
+.fo .card { max-width: 760px; }
+.fo-list li { padding: 10px 0; }
+.fo-list p, .fo-plan p { margin: 4px 0 0; }
+.fo-li-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; }
+.fo-li-name { font-weight: 750; font-size: 16px; }
+.fo-when { flex: 0 0 auto; padding: 2px 9px; border-radius: 10px; border: 1px dashed var(--paper-line); color: var(--paper-soft); font-size: 12px; font-weight: 750; }
+
+/* ---- Finances' switch (Overview · Contracts · League) ---- */
+.fo-switch { display: inline-flex; border: 1px solid var(--paper-line); border-radius: 8px; overflow: hidden; margin-bottom: 12px; max-width: 100%; }
+.fo-switch a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; background: var(--card); color: var(--paper-ink);
+  text-decoration: none; font-weight: 700; font-size: 14px; }
+.fo-switch a + a { border-left: 1px solid var(--paper-line); }
+.fo-switch a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+
+/* ---- Phones ---- */
+@media (max-width: 759px) {
+  .fo-top { flex-direction: column; align-items: stretch; gap: 8px; }
+  .fo-cal { flex-direction: row; align-items: center; justify-content: space-between; }
+}

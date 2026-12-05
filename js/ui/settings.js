@@ -357,9 +357,8 @@
     ['manage', 'Managing your team', 'The overview, the lineup cards, the rotation and bullpen, call-ups, and what the staff does for you.', ''],
     ['play', 'Playing a game', 'Batting, pitching and fielding from behind the batter; the field view.', 'M4'],
     ['season', 'The season and the postseason', 'The schedule, the wild cards, the bracket and the awards.', 'M5'],
-    ['improve', 'Improving your team', 'Trades, free agency, the draft and the offseason calendar.', 'M6–M7'],
-    ['money', 'Money', 'Payroll and contracts, kept light.', 'M7'],
-    ['library', 'Finding things', 'The Library: standings, leaders, players, teams and the Reference.', '']
+    ['office', 'The front office', 'Trades, free agency, the draft, development, the offseason calendar, and the money: payroll, budgets and contracts.', 'M6–M7'],
+        ['library', 'Finding things', 'The Library: standings, leaders, players, teams and the Reference.', '']
   ];
   B3.router.page('how-to-play', {
     title: 'How to play', needs: 'any',
