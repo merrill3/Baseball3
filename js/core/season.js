@@ -50,7 +50,7 @@
   //   bip balls in play with ev, ev, la, la2 sums, hard (95+ mph), brl barrels; rvs / rvt the run value of his swings and
   //   takes, and by attack zone (rv + zone + s or t: rvhs, rvht, rvss, rvst, rvcs, rvct, rvws, rvwt) with counts (ns +
   //   zone: nhs, nht, ...).
-  const DIAG = ['n', 'sw', 'wh', 'z', 'zsw', 'o', 'osw', 'sl', 'slsw', 'c', 'sq', 'bip', 'ev', 'la', 'la2', 'hard', 'brl', 'rvs', 'rvt'];
+  const DIAG = ['n', 'sw', 'wh', 'z', 'zsw', 'o', 'osw', 'sl', 'slsw', 'c', 'sq', 'bip', 'ev', 'la', 'la2', 'hard', 'brl', 'rvs', 'rvt', 'gb', 'ld', 'fb', 'pu'];
   const ZK = ['h', 's', 'c', 'w'];
 
   // Run values of the counts against 0-0 for the batting side (Claude's default: MLB-like values from published count
@@ -267,6 +267,9 @@
         if (bat > 0 && e.ev / (SW.collision * e.v * SW.plateShare + (1 + SW.collision) * bat) >= 0.8) d.sq++;
         if (e.r === 'X' && e.la !== undefined) {
           d.bip++; d.ev += e.ev; d.la += e.la; d.la2 += e.la * e.la;
+          // Batted-ball types by launch angle, Statcast's bands, for SIERA (Session 61): a save from before starts them now.
+          const bt = e.la < 10 ? 'gb' : e.la < 25 ? 'ld' : e.la <= 50 ? 'fb' : 'pu';
+          d[bt] = (d[bt] || 0) + 1;
           if (e.ev >= 95) d.hard++;
           if (barrel(e.ev, e.la)) d.brl++;
         }

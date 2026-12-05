@@ -1,12 +1,13 @@
 // The sortable table, one component for every Library table (M3 step 3.2 task 1, Session 57; docs/plan.md "Step 3.2": the name
-// pinned, your rows striped, the sorted column underlined, wide tables scroll in their box, each header's "?" to its Reference
-// entry). It draws what B3.library.table (or teamTable) returns; sorting is the page's (the Library's tables keep their sort in
+// pinned, your rows striped, the sorted column underlined, wide tables scroll in their box, one "?" a table to the Reference's
+// stats, Session 61). It draws what B3.library.table (or teamTable) returns; sorting is the page's (the Library's tables keep their sort in
 // the address, so Back and links work). Every detail is Claude's default.
 //
 //   B3.table.draw(data, opts)  returns the table's box. data: { cols, rows, sort, asc } (B3.library.table's shape). opts:
 //                              onSort(k, asc) (a header pressed: the column, and true to flip its order when it is already
 //                              the sorted one), rowHref(row) (the name's link: a player page by default), limit (rows shown
-//                              before "Show all", 50; 0 for all), label (the table's accessible name), ref (false: no "?")
+//                              before "Show all", 50; 0 for all), label (the table's accessible name), ref (false: no "?"),
+//                              refHref (the one "?"'s address: the Reference's stats by default)
 //   B3.table.chip(colors)      a team's two-color chip
 //   B3.table.teamLink(L, id, cls)  a team's chip and code, linked to its page
 (function (root) {
@@ -61,9 +62,12 @@
         b.title = (e ? e.name + '. ' : '') + 'Sort by ' + c.label + (sorted ? ' (press again to flip)' : '');
         th.append(b);
       } else th.append(el('span', null, c.label));
-      if (c.ref && opts.ref !== false) {
-        const q = link('?', '#/library/reference/' + c.ref, 'th-ref');
-        q.setAttribute('aria-label', 'What is ' + c.label + '?');
+      // One "?" a table (owner's request, Session 61: not one a column), in the name's header, to the Reference's stats;
+      // each header's full name still shows on hover and long-press.
+      if (c === data.cols[0] && opts.ref !== false && data.cols.some((x) => x.ref)) {
+        const q = link('?', opts.refHref || '#/library/reference/stats', 'th-ref');
+        q.setAttribute('aria-label', 'What the columns mean');
+        q.title = 'What the columns mean (the Reference)';
         th.append(q);
       }
       tr.append(th);

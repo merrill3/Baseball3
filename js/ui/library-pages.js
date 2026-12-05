@@ -164,7 +164,7 @@
     if (P.war.bat || P.war.pit) {
       wc.append(h('p', { class: 'lp-war' }, el('span', 'lp-big', signed(P.war.total, 1)), el('span', 'muted', ' WAR this season')));
       const dl = el('dl', 'lp-kv lp-num');
-      const row = (label, v, dec, ref) => { const dt = el('dt', null, label + ' '); if (ref) dt.append(qMark(ref, label)); dl.append(dt, el('dd', null, v)); };
+      const row = (label, v) => dl.append(el('dt', null, label), el('dd', null, v)); // one "?" a card, in its title (Session 61)
       const wb = P.war.bat;
       if (wb) {
         if (P.war.pit) dl.append(el('dt', 'lp-sub', 'As a hitter, in runs'), el('dd', 'lp-sub', signed(wb.war, 1) + ' WAR'));
@@ -433,6 +433,7 @@
     grid.append(lc);
     // The five ranks.
     const rc = card('lp-ranks', 'Among the 30');
+    rc.querySelector('.card-title').append(' ', qMark('stats', 'these measures'));
     const rk = T.ranks;
     const rows = [['Hitting', rk.hitting, 'wRC+ ' + Math.round(rk.hitting.value), 'stats/wrc-plus'],
       ['Runs scored', rk.runs, String(rk.runs.value), 'stats/r'],
@@ -442,8 +443,9 @@
     const ul = el('ul', 'list lp-rank');
     for (const [name, r, val, ref] of rows) {
       const li = el('li');
-      const n = el('span', 'lp-rk-n', name + ' ');
-      n.append(qMark(ref, name));
+      const n = el('span', 'lp-rk-n', name);
+      const e = B3.reference.get(ref);
+      if (e) n.title = e.name;
       li.append(n, el('span', 'muted lp-rk-v', val), el('b', 'lp-rk-r' + (r.rank <= 10 ? ' good' : r.rank > 20 ? ' poor' : ''), B3.home.ord(r.rank) + ' of 30'));
       ul.append(li);
     }

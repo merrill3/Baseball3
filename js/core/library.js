@@ -263,7 +263,8 @@
         col('HR9', 'HR/9', 'hr-9', Object.assign({ low: true }, C1)), col('BABIP', 'BABIP', 'babip-pitching', Object.assign({ low: true }, C3)),
         col('WAR', 'WAR', 'war', C1)],
       // Against: fewer squared up, softer and fewer barrels, more chases and whiffs, a lower decision value for the batters.
-      diagnostics: [NAME, TEAM, POS].concat(DIAG_COLS.map((c) => Object.assign({}, c, { low: ['sqp', 'ev', 'hard', 'brl', 'sdrv'].indexOf(c.k) >= 0 })))
+      diagnostics: [NAME, TEAM, POS].concat(DIAG_COLS.map((c) => Object.assign({}, c, { low: ['sqp', 'ev', 'hard', 'brl', 'sdrv'].indexOf(c.k) >= 0 })),
+        [col('siera', 'SIERA', 'siera', Object.assign({ low: true }, C2))])
     },
     fielding: {
       standard: [NAME, TEAM, col('positions', 'Pos', null, { text: true }), col('G', 'G', 'g-fielding'), col('inn', 'Inn', 'innings-fielded', C1),
@@ -287,11 +288,37 @@
   const DEFAULT_SORT = { batting: { standard: 'OPS', advanced: 'WAR', diagnostics: 'sqp' }, pitching: { standard: 'ERA', advanced: 'WAR', diagnostics: 'whiff' },
     fielding: { standard: 'fld' }, ratings: { hitters: 'ovr', pitchers: 'ovr' } };
 
-  function diagCells(d) {
+  function diagCells(d, line) {
     if (!d) return {};
     const lasd = d.bip > 1 ? Math.sqrt(Math.max(0, d.la2 / d.bip - Math.pow(d.la / d.bip, 2))) : null;
-    return { pitches: d.n, sqp: pct(d.sq, d.c), slch: pct(d.slsw, d.sl), chase: pct(d.osw, d.o), whiff: pct(d.wh, d.sw),
+    const out = { pitches: d.n, sqp: pct(d.sq, d.c), slch: pct(d.slsw, d.sl), chase: pct(d.osw, d.o), whiff: pct(d.wh, d.sw),
       ev: div(d.ev, d.bip), hard: pct(d.hard, d.bip), brl: pct(d.brl, d.bip), lasd: lasd, sdrv: d.rvs + d.rvt };
+    if (line) out.siera = siera(line, d, sieraShift);
+    return out;
+  }
+  // SIERA (owner's request, Session 61): FanGraphs' published formula, from strikeouts, walks and the batted-ball mix per batter
+  // faced. GB, FB and PU are the diagnostics' launch-angle bands (Statcast's: under 10°, 25–50°, over 50°); their shares of the
+  // typed balls are put on the season's balls in play, so a save whose typing started late still reads right (Claude's default).
+  // Plus a constant that makes the league's SIERA (by batters faced) its ERA, as FIP's does (Claude's default: the published
+  // constant reads about a quarter-run low in this league). sieraShift is set by sieraOn before a table is built.
+  let sieraShift = 0;
+  function sieraOn(L, S) {
+    sieraShift = once(L, S, 'sieraShift', () => {
+      let w = 0, sum = 0;
+      for (const id in S.pit) {
+        const v = siera(S.pit[id], S.diag.pit[id] || {}, 0);
+        if (v !== null) { w += S.pit[id].BF; sum += v * S.pit[id].BF; }
+      }
+      const C = day(L, S).C;
+      return w ? C.ERA - sum / w : 0;
+    });
+  }
+  function siera(l, d, shift) {
+    const typed = (d.gb || 0) + (d.ld || 0) + (d.fb || 0) + (d.pu || 0);
+    const pa = l.BF, bip = l.BF - l.K - l.BB - (l.HBP || 0);
+    if (!pa || typed < 10 || bip <= 0) return null;
+    const k = l.K / pa, bb = l.BB / pa, net = ((d.gb || 0) - (d.fb || 0) - (d.pu || 0)) / typed * bip / pa;
+    return shift + 6.145 - 16.986 * k + 11.434 * bb - 1.858 * net + 7.653 * k * k - 6.664 * net * Math.abs(net) + 10.130 * k * net - 5.195 * bb * net;
   }
   function fieldingOf(S, id) {
     const f = S.fld[id];
@@ -325,6 +352,7 @@
     const set = COLS[kind][opts.set] ? opts.set : SETS[kind][0];
     const cols = COLS[kind][set];
     const D = day(L, S), rows = [];
+    if (kind === 'pitching' && set === 'diagnostics') sieraOn(L, S);
     const base = (x, team) => ({ id: x.p.id, name: x.p.name, team: team, pos: posOf(x.p), mine: team === S.user, status: x.status, v: {} });
     if (kind === 'batting' || kind === 'pitching') {
       const map = kind === 'batting' ? D.bat : D.pit, dg = kind === 'batting' ? S.diag.bat : S.diag.pit;
@@ -335,7 +363,7 @@
         if (!filterOk(L, S, Object.assign({}, opts, { kind: kind }), x, r.team, r.qualified)) continue;
         const row = base(x, r.team);
         row.qualified = r.qualified;
-        if (set === 'diagnostics') Object.assign(row.v, diagCells(dg[id]));
+        if (set === 'diagnostics') Object.assign(row.v, diagCells(dg[id], kind === 'pitching' ? r.line : null));
         else {
           Object.assign(row.v, r.line, r.rate);
           if (kind === 'pitching') row.v.ip = r.rate.ip;
@@ -386,11 +414,12 @@
     if ((kind !== 'batting' && kind !== 'pitching') || (set !== 'advanced' && set !== 'diagnostics')) return null;
     return once(L, S, 'scale:' + kind + ':' + set, () => {
       const D = day(L, S), map = kind === 'batting' ? D.bat : D.pit, dg = kind === 'batting' ? S.diag.bat : S.diag.pit;
+      if (kind === 'pitching' && set === 'diagnostics') sieraOn(L, S);
       const vals = {};
       for (const id in map) {
         const r = map[id];
         if (!r.qualified) continue;
-        const v = set === 'diagnostics' ? diagCells(dg[id]) : Object.assign({}, r.line, r.rate);
+        const v = set === 'diagnostics' ? diagCells(dg[id], kind === 'pitching' ? r.line : null) : Object.assign({}, r.line, r.rate);
         if (set !== 'diagnostics') {
           const w = (kind === 'batting' ? D.war.bat : D.war.pit)[id];
           if (w) v.WAR = w.war, v.bsr = w.bsr;

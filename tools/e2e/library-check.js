@@ -122,7 +122,7 @@ const ADDRS = ['#/library', '#/library/standings', '#/library/standings/wildcard
           for (const h of await page.$$eval('#view a[href^="#/library/reference/"]', (as) => as.map((x) => x.getAttribute('href')))) refs.add(h);
         }
         for (const h of refs) {
-          const ok = await page.evaluate((h) => !!(B3.reference && B3.reference.get(h.replace('#/library/reference/', ''))), h);
+          const ok = await page.evaluate((h) => { const a = h.replace('#/library/reference/', ''); return !!(B3.reference && (B3.reference.get(a) || B3.reference.SHELVES.some((s) => s.k === a))); }, h); // an entry or a shelf (the tables' one "?", Session 61)
           if (!ok) bad('"?" ' + h + ' has no Reference entry');
         }
         if (size.name === 'desktop') {

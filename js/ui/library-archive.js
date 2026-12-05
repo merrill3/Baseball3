@@ -20,10 +20,19 @@
     q.setAttribute('aria-label', 'What is ' + label + '?');
     return q;
   }
-  // A header cell: its label and, when the Reference has it, its "?".
+  // A header cell: its label, and its Reference entry's full name on hover (one "?" a table, owner's request, Session 61:
+  // thQ puts it in the first header).
   function th(label, addr, cls) {
     const c = h('th', { scope: 'col', class: cls || null }, el('span', null, label));
-    if (addr && B3.reference && B3.reference.get(addr)) c.append(refQ(addr, label));
+    const e = addr && B3.reference ? B3.reference.get(addr) : null;
+    if (e) c.title = e.name;
+    return c;
+  }
+  function thQ(label, cls) {
+    const c = th(label, null, cls);
+    const q = refQ('stats', 'the columns');
+    q.setAttribute('aria-label', 'What the columns mean');
+    c.append(q);
     return c;
   }
   function boxed(table, cls) {
@@ -57,7 +66,7 @@
   function standingsTable(L, g, view) {
     const tb = el('table', 'table arc-st');
     tb.setAttribute('aria-label', g.name);
-    tb.append(h('thead', null, h('tr', null, th('Team', null, 'l pin'), th('W', null), th('L', null), th('PCT', 'stats/pct'),
+    tb.append(h('thead', null, h('tr', null, thQ('Team', 'l pin'), th('W', null), th('L', null), th('PCT', 'stats/pct'),
       th(view === 'wildcard' && g.cut ? 'WCGB' : 'GB', 'stats/gb'), th('Home', null), th('Road', null), th('Last 10', 'stats/last-10', 'l'),
       th('Strk', 'stats/streak'), th('RS', 'stats/run-diff'), th('RA', null), th('Diff', null))));
     const body = el('tbody');
