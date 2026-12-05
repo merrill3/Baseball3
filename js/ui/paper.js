@@ -41,7 +41,7 @@
       redrawBand = () => {
         const style = B3.look.style();
         if (!band.isConnected) return;
-        if (team) { tokens(head, team.colors); tokens(band, team.colors); }
+        if (team) { head.classList.add('team-head'); tokens(head, team.colors); tokens(band, team.colors); }
         band.hidden = !style.band;
         band.replaceChildren();
         if (style.band) style.band(band, B3.home.content(F.league, F.season, team ? team.id : undefined));

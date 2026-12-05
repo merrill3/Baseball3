@@ -202,6 +202,9 @@ h1:focus, h2:focus { outline: none; }
   /* Lined up with the page's body below. */
   padding: 6px max(var(--pad), calc((100% - var(--measure)) / 2 + var(--pad))) 16px;
 }
+/* A Library team page's header wears that team's colors in every Home style (B3.paper.page with opts.team sets the team's
+   tokens on it; step 3.2): this beats each style's own header colors. */
+:root body .page-head.team-head.team-head { background: var(--head); --band-bg: var(--head); --band-ink: var(--head-ink); --band-soft: var(--head-soft); text-shadow: none; }
 .crumb { font-size: 13px; color: var(--band-soft, var(--head-soft)); margin-bottom: 2px; }
 .crumb a { font-weight: 700; text-decoration: none; color: var(--band-ink, var(--head-ink)); }
 .page-title { margin: 0; font-size: 30px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
