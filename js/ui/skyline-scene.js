@@ -706,7 +706,7 @@
 
   // ---- Fireworks: bursts in the team's colors and the lamps' gold, over the grandstand ----
   function fireworks(svg, W, H, n, colors) {
-    if (!svg || (root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    if (!svg || (B3.look ? B3.look.calm() : root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     const NS = 'http://www.w3.org/2000/svg', r = rng(Date.now() % 1000003);
     for (let b = 0; b < n; b++) {
       setTimeout(() => {

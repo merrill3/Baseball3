@@ -39,7 +39,7 @@
   const MODE_KEY = 'baseball3.skylineSky';
   const NIGHT_GAMES = 21 * 60 + 30; // a sim's games are played at 9:30 PM
   const desk = () => !!(root.matchMedia && root.matchMedia('(min-width: 900px)').matches);
-  const calm = () => !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const calm = () => B3.look.calm(); // reduced motion or Less motion (step 3.3 task 8)
 
   // ---- The sky's clock ----
   let mode = 'clock', fixed = null;

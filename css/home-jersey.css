@@ -249,3 +249,5 @@ html[data-scheme="dark"] .home-jersey .jy-phone, html[data-scheme="dark"] .home-
 @media (prefers-reduced-motion: reduce) {
   .home-jersey .pp-new, .home-jersey .jy-press, .home-jersey .jy-sewing .tn-st, .home-jersey .jy-news li.fresh { animation: none; }
 }
+:root.motion-less .home-jersey .pp-new, :root.motion-less .home-jersey .jy-press, :root.motion-less .home-jersey .jy-sewing .tn-st,
+:root.motion-less .home-jersey .jy-news li.fresh { animation: none; } /* Less motion (Settings) */

@@ -147,3 +147,5 @@ body.home-pinstripes .date-band { background: var(--ps-cloth); border-top: 1px s
   .home-pinstripes .ps-bars .grow, .home-pinstripes .ps-news li.fresh { animation: none; }
   .home-pinstripes .ps-thread { transition: none; }
 }
+:root.motion-less .home-pinstripes .ps-bars .grow, :root.motion-less .home-pinstripes .ps-news li.fresh { animation: none; }
+:root.motion-less .home-pinstripes .ps-thread { transition: none; }

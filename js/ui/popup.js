@@ -3,8 +3,10 @@
 //
 //   B3.popup.open(opts)        opens a popup on top of the stack and returns it: { el (the popup), body, close(value) }.
 //                              opts: { title, kind: 'dialog' (default; a bottom sheet on phones, centered on desktops) |
-//                              'menu' (the ☰ menu: a panel from the left), build(body, popup) fills it, onClose(value),
-//                              label (for screen readers when there is no title) }
+//                              'menu' (Settings' drawer: from the left) | 'panel' (one of Settings' panels: laid inside
+//                              opts.into, sliding in from the right and out on close; step 3.3 task 7), build(body, popup)
+//                              fills it, onClose(value), label (for screen readers when there is no title), into (the
+//                              element a panel is laid in; it has no scrim of its own) }
 //   B3.popup.confirm(text, opts)  Promise of true or false: a short question with opts.yes (the action's label) and opts.no
 //                              ('Cancel'); opts.danger marks the action as destructive
 //   B3.popup.closeTop()        closes the top popup (as Escape)
@@ -49,7 +51,7 @@
       head.append(h);
     } else box.setAttribute('aria-label', opts.label || 'Popup');
     const body = el('div', 'popup-body');
-    const p = { el: box, body: body, opener: document.activeElement, onClose: opts.onClose, closed: false };
+    const p = { el: box, body: body, opener: document.activeElement, onClose: opts.onClose, closed: false, into: opts.into || null };
     const x = button('×', 'close-popup', () => close(p, undefined, true), 'popup-x');
     x.setAttribute('aria-label', 'Close');
     head.append(x);
@@ -59,7 +61,7 @@
     p.close = (value) => close(p, value, true);
     stack.push(p);
     if (opts.build) opts.build(body, p);
-    document.body.append(scrim, box);
+    if (p.into) p.into.append(box); else document.body.append(scrim, box);
     document.body.classList.add('has-popup');
     if (histOk) {
       try { root.history.pushState({ b3popup: stack.length }, ''); } catch (e) { histOk = false; }
@@ -74,11 +76,18 @@
     const i = stack.indexOf(p);
     if (i < 0) return;
     const gone = stack.splice(i);
+    for (const q of gone) q.closed = true;
     for (let k = gone.length - 1; k >= 0; k--) {
       const q = gone[k];
-      q.closed = true;
       q.scrim.remove();
-      q.el.remove();
+      // A panel whose drawer stays open slides out (step 3.3 task 7); anything else goes at once.
+      if (q.into && q.into.isConnected && !gone.some((x) => x.el === q.into) && !(B3.look && B3.look.calm())) {
+        const node = q.el;
+        node.classList.add('popup-out');
+        node.setAttribute('aria-hidden', 'true');
+        node.inert = true;
+        setTimeout(() => node.remove(), 200);
+      } else q.el.remove();
       if (q.onClose) { try { q.onClose(k === 0 ? value : undefined); } catch (e) { setTimeout(() => { throw e; }); } }
     }
     if (!stack.length) document.body.classList.remove('has-popup');

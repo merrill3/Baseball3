@@ -7,7 +7,8 @@
 //   B3.shell.say(text, bad, page)  the message line (role=status); '' clears it. It belongs to `page` (a page name; the
 //                              current page if left out) and clears when another page shows, so a message said just before
 //                              a choice goes to a page shows on that page
-//   B3.shell.menu()            opens the ☰ menu
+//   B3.shell.menu()            opens Settings (B3.settings.open: the drawer of panels, step 3.3 task 7)
+//   B3.shell.saves             the saves' actions for Settings' Saves panel: { exportIt(), importPick(), remove(), restore() }
 //   B3.shell.importPick()      asks for an Import file (the hidden file input)
 //   B3.shell.note(text, wide)  the top bar's right side for the current page (Home shows your place there, since its poster is
 //                              the record); wide is the longer form shown on desktops; cleared when the page changes, when
@@ -16,8 +17,8 @@
 //                              Forward open a page where it was left, and a new page at the top
 //   B3.shell.TABS              [[name, label, short label], ...]
 //
-// Claude's defaults: Quick Game is listed and marked "Coming in M4"; Home style lists the styles (task 9); a choice that
-// replaces or deletes the franchise asks first in a popup on top of the menu (Import, Delete, Restore backup, New franchise).
+// Claude's defaults: a choice that replaces or deletes the franchise asks first in a popup on top of Settings (Import, Delete,
+// Restore backup, New franchise).
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
@@ -141,88 +142,9 @@
     B3.popup.confirm('Restore the backup? Your current franchise becomes the backup.', { yes: 'Restore' }).then((ok) => { if (ok) go(); });
   }
 
-  function menu() {
-    const { el, button, h } = B3.dom;
-    const F = B3.franchise.get(), busy = B3.franchise.busy();
-    B3.popup.open({
-      kind: 'menu', title: 'Settings',
-      build: (body) => {
-        const item = (text, act, fn, note, off) => {
-          const b = button(text, act, fn, 'menu-item');
-          if (note) b.append(el('span', 'menu-note', note));
-          if (off) b.disabled = true;
-          return b;
-        };
-        body.append(
-          item('New franchise', 'new', () => B3.router.go('#/new'), null, busy),
-          item('Quick Game', 'quick', null, 'Coming in M4', true),
-          el('h3', 'menu-head', 'Home style')
-        );
-        // Home style (step 3.1 task 9): each style, the current one marked; a pick applies at once, the page stays and the
-        // menu stays open (Claude's default), and the current style's own choice (the skyline's sky) shows under it.
-        // A style's own choice (the skyline's sky) shows only after its style is pressed (the owner's request, Session 48);
-        // pressing it again folds the choice away.
-        let opened = null;
-        const looks = el('div', 'menu-looks');
-        const drawLooks = () => {
-          const cur = B3.look.style();
-          looks.replaceChildren();
-          for (const st of B3.look.styles()) {
-            const b = item(st.label, 'style-' + st.name, () => { opened = opened === st && st === B3.look.style() ? null : st; B3.look.setStyle(st.name); redo('style-' + st.name); }, st.note);
-            if (st.setting) b.setAttribute('aria-expanded', String(st === cur && st === opened));
-            b.classList.add('menu-pick');
-            b.setAttribute('aria-pressed', String(st === cur));
-            looks.append(b);
-            const set = st === cur && st === opened && st.setting;
-            if (!set) continue;
-            const row = el('div', 'menu-choice');
-            row.setAttribute('role', 'group');
-            row.setAttribute('aria-label', set.label);
-            row.append(el('span', 'menu-choice-label', set.label));
-            const seg = el('div', 'menu-seg');
-            for (const [v, label] of set.choices) {
-              const b = button(label, 'setting-' + v, () => { set.set(v); redo('setting-' + v); }, 'menu-seg-b');
-              b.setAttribute('aria-pressed', String(set.get() === v));
-              seg.append(b);
-            }
-            row.append(seg);
-            looks.append(row);
-          }
-        };
-        // Drawn again after a pick, with the focus kept on the control that was pressed.
-        const redo = (act) => { drawLooks(); const b = looks.querySelector('[data-act="' + act + '"]'); if (b) b.focus(); };
-        drawLooks();
-        // The season graph (the owner's request, Session 48; games over .500 from Session 48b), for every style.
-        const graph = el('div', 'menu-choice menu-graph');
-        graph.setAttribute('role', 'group');
-        graph.setAttribute('aria-label', 'Season graph');
-        const drawGraph = () => {
-          const seg = el('div', 'menu-seg');
-          for (const [v, label] of [['over', 'Games over .500'], ['runs', 'Run margin'], ['wl', 'Wins and losses']]) {
-            const b = button(label, 'graph-' + v, () => { B3.look.setGraph(v); drawGraph(); const x = graph.querySelector('[data-act="graph-' + v + '"]'); if (x) x.focus(); }, 'menu-seg-b');
-            b.setAttribute('aria-pressed', String(B3.look.graph() === v));
-            seg.append(b);
-          }
-          graph.replaceChildren(el('span', 'menu-choice-label', 'The season graph shows'), seg);
-        };
-        drawGraph();
-        body.append(looks, graph, el('h3', 'menu-head', 'Saves'));
-        if (F) body.append(item('Export', 'export', doExport, 'Save a copy as a file', busy));
-        body.append(item('Import', 'import', () => fileEl.click(), 'Open a save file', busy));
-        if (F) body.append(item('Delete', 'delete', doDelete, 'Kept as the backup', busy));
-        const slot = el('div', 'menu-restore');
-        body.append(slot);
-        B3.franchise.backup().then((b) => {
-          if (!b) return;
-          const what = b.broken ? 'damaged' : (b.team || 'franchise') + (b.record ? ', ' + b.record : '') + ', day ' + B3.franchise.dayOf(b);
-          slot.append(item('Restore backup', 'restore', doRestore, what, busy));
-        }, () => {});
-        if (busy) body.append(el('p', 'menu-foot', 'A sim is running: Stop it to use the saves.'));
-        if (B3.store.kind === 'memory') body.append(el('p', 'menu-foot', 'This browser window can\'t keep saves: they last until the page closes. Use Export.'));
-        body.append(h('p', { class: 'menu-foot' }, 'Baseball3 · version ' + B3.VERSION));
-      }
-    });
-  }
+  // Settings (step 3.3 task 7): a drawer of sliding panels, js/ui/settings.js. The saves' actions above stay here; its Saves
+  // panel calls them (B3.shell.saves).
+  function menu() { B3.settings.open(); }
 
   function mount(app) {
     const { el, button, link } = B3.dom;
@@ -263,5 +185,6 @@
     return view;
   }
 
-  B3.shell = { mount: mount, say: say, note: note, menu: menu, importPick: () => fileEl.click(), onPage: onPage, keepScroll: keepScroll, TABS: TABS };
+  B3.shell = { mount: mount, say: say, note: note, menu: menu, importPick: () => fileEl.click(), onPage: onPage, keepScroll: keepScroll, TABS: TABS,
+    saves: { exportIt: doExport, importPick: () => fileEl.click(), remove: doDelete, restore: doRestore } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

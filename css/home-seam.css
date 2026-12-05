@@ -19,6 +19,7 @@
   transition: --top 0.5s ease, --bottom 0.5s ease, --top-ink 0.5s ease, --bottom-ink 0.5s ease;
 }
 @media (prefers-reduced-motion: reduce) { :root { transition: none; } }
+:root.motion-less { transition: none; } /* Less motion (Settings) */
 
 /* The top bar on Home sits on the poster's top color. */
 body.home-seam[data-page="home"] { background: var(--bottom); }
@@ -92,6 +93,7 @@ body.home-seam[data-page="home"] .topbar { --bar-bg: var(--top); --bar-ink: var(
 .home-seam .poster .seam .l { fill: var(--top); }
 .home-seam .poster .seam .hit, .home-seam .date-band .hit, .home-seam .band .hit { fill: transparent; }
 @media (prefers-reduced-motion: reduce) { .home-seam .poster .news li.fresh { animation: none; } }
+:root.motion-less .home-seam .poster .news li.fresh { animation: none; }
 .home-seam .poster .seam .tick-t { stroke: var(--top-ink); opacity: 0.38; }
 .home-seam .poster .seam .tick-b { stroke: var(--bottom-ink); opacity: 0.38; }
 .home-seam .poster .seam .ahead .tick-t, .home-seam .poster .seam .ahead .tick-b { opacity: 1; }
