@@ -43,7 +43,7 @@
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many || one + 's');
   const mq = (q) => !!(root.matchMedia && root.matchMedia(q).matches);
   const isWide = () => mq('(min-width: 900px)');
-  const reduced = () => mq('(prefers-reduced-motion: reduce)');
+  const reduced = () => B3.look.calm(); // reduced motion or Less motion (step 3.3 task 8)
   const played = (g) => g.rs !== null && g.rs !== undefined;
 
   // The drawing's geometry on phones and desktops.

@@ -50,9 +50,11 @@ module.exports = function (reg) {
   t('css/style.css carries B3.color.PAPER\'s values in both schemes', () => {
     const css = fs.readFileSync(path.join(__dirname, '..', '..', 'css', 'style.css'), 'utf8');
     const light = /:root\s*\{([^}]*)\}/.exec(css)[1];
-    const dark = /@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{([^}]*)\}/.exec(css)[1];
+    // The dark tokens sit twice (step 3.3 task 8): in the media query (unless Light is chosen) and under the scheme-dark class.
+    const dark = /@media \(prefers-color-scheme: dark\)\s*\{\s*:root:not\(\.scheme-light\)\s*\{([^}]*)\}/.exec(css)[1];
+    const forced = /:root\.scheme-dark\s*\{([^}]*)\}/.exec(css)[1];
     const names = { paper: '--paper', paper2: '--paper-2', card: '--card', ink: '--paper-ink', soft: '--paper-soft', line: '--paper-line', danger: '--danger', dangerInk: '--danger-ink' };
-    for (const [scheme, block] of [['light', light], ['dark', dark]]) {
+    for (const [scheme, block] of [['light', light], ['dark', dark], ['dark', forced]]) {
       for (const k in names) {
         const m = new RegExp(names[k] + ':\\s*(#[0-9a-fA-F]{6})').exec(block);
         assert.ok(m, scheme + ': ' + names[k] + ' is missing from css/style.css');
