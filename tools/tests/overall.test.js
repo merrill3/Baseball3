@@ -23,7 +23,7 @@ function league() {
   const B3 = loadCore();
   const rng = B3.rng.create('overall test'), ctx = B3.players.context();
   const orgs = [];
-  for (let i = 0; i < 60; i++) orgs.push(B3.players.squad(rng, ctx));
+  for (let i = 0; i < 120; i++) orgs.push(B3.players.squad(rng, ctx)); // 120 (was 60, Session 62): 60 second basemen alone drew a mean 5 points off
   const tier = (k) => [].concat(...orgs.map((o) => o[k]));
   LEAGUE = { B3: B3, orgs: orgs, regulars: tier('regulars'), starters: tier('starters'), relievers: tier('relievers'), reserves: tier('reserves'), bench: tier('bench') };
   return LEAGUE;
