@@ -48,7 +48,7 @@
   function stamp(S) {
     let n = 0;
     for (const k in S.results) n++; // eslint-disable-line no-unused-vars
-    return S.day + '|' + n + '|' + (S.moves ? S.moves.length : 0) + '|' + JSON.stringify(S.org[S.user] ? [S.org[S.user].mine, S.org[S.user].rot, S.org[S.user].reg] : 0);
+    return S.day + '|' + n + '|' + (S.moves ? S.moves.length : 0) + '|' + JSON.stringify(S.org[S.user] ? [S.org[S.user].mine, S.org[S.user].rot, S.org[S.user].pen, S.org[S.user].reg, S.org[S.user].bench, S.org[S.user].cards, S.org[S.user].plan] : 0);
   }
   function memo(S) {
     const st = stamp(S);
