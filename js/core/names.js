@@ -22,11 +22,12 @@
   // Name groups: their share of players, where they are born, and their lists. 'us' covers the United States, Canada and
   // Australia; U.S.-born players with roots elsewhere are mixed in (the owner's note, Session 27: Spanish and Asian names
   // integrated too): about one 'us' player in eight has a Latin American last name (a third of those a Latin American
-  // first name too), and about one in thirty an Asian last name (Japanese, Korean or Taiwanese) with an American first
-  // name. MLB's mix is about 72% U.S.-born, 26% Latin American, 1.5% Asian; this mix gives Asia and the others a little more
+  // first name too), about one in thirty an Asian last name (Japanese, Korean or Taiwanese) with an American first name,
+  // and about one in seven a European-rooted one (LAST.eu; the owner's request, Session 62) with an American first name.
+  // MLB's mix is about 72% U.S.-born, 26% Latin American, 1.5% Asian; this mix gives Asia and the others a little more
   // for variety (the owner's "lots of variety").
   const GROUPS = {
-    us: { share: 63, born: [['USA', 95], ['CAN', 3.5], ['AUS', 1.5]], latinLast: 0.12, latinFirst: 0.33, asianLast: 0.035 },
+    us: { share: 63, born: [['USA', 95], ['CAN', 3.5], ['AUS', 1.5]], latinLast: 0.12, latinFirst: 0.33, asianLast: 0.035, euroLast: 0.15 },
     latin: { share: 27, born: [['DOM', 40], ['VEN', 27], ['CUB', 10], ['PRI', 9], ['MEX', 8], ['COL', 3], ['PAN', 2], ['NIC', 1]] },
     jp: { share: 2.2, born: [['JPN', 1]] },
     kr: { share: 1.4, born: [['KOR', 1]] },
@@ -170,6 +171,26 @@
       Ricci, Rinaldi, Romano, Rossi, Russo, Villa`),
     de: s(`Bauer, Becker, Fischer, Hartmann, Hoffmann, Koch, Krause, Lange, Meyer, Richter, Schmitt, Schneider, Schulz, Wagner,
       Weber, Wolf`),
+    // European-rooted American last names (the owner's request, Session 62: "European branched last names, like Buehler or
+    // Scherzer or Kershaw"): German, Swiss and Austrian; Polish, Czech, Hungarian and Ukrainian; Scandinavian; and northern
+    // English. Only 'us' players draw them (GROUPS.us.euroLast). The list and its share are Claude's defaults; the very
+    // distinctive names of famous real players (the owner's three examples among them) are left out, so no player reads
+    // as a copy of a real one.
+    eu: s(`Albrecht, Altman, Amsler, Amstutz, Arndt, Bachman, Baumann, Baumgartner, Behrens, Beiler, Berger, Bergman, Biehl,
+      Bittner, Blessing, Bock, Boehm, Bohler, Borchardt, Brandt, Brenner, Brinkman, Brunner, Bucher, Buchholz, Burkhardt,
+      Diehl, Dietrich, Dreher, Eberhardt, Eberle, Ebert, Egli, Eichhorn, Engel, Ernst, Esch, Feldman, Fiedler, Fink, Frey,
+      Friedrich, Fuchs, Gebhardt, Geiger, Gerber, Gerhardt, Glaser, Goetz, Graf, Grossman, Haas, Hahn, Haller, Hauser,
+      Heck, Heinz, Heller, Herzog, Hirsch, Hofer, Holtz, Hummel, Hunziker, Jaeger, Kastner, Kehler, Kemper, Kiefer,
+      Kirchner, Kleinschmidt, Koenig, Kohler, Kranz, Kraus, Kuhn, Kunkel, Kuenzli, Lehman, Leitner, Lindner, Loewen,
+      Luethi, Lutz, Messner, Metz, Moser, Mueller, Nagel, Neumann, Nussbaum, Oberholtzer, Pfeiffer, Probst, Rademacher,
+      Reinhardt, Reiter, Ressler, Rohrbach, Roth, Ruegg, Sauer, Schaller, Schaub, Scheffler, Schenk, Schindler, Schlegel,
+      Schmid, Schott, Schuler, Schwab, Schwartz, Seidel, Sommer, Stahl, Stauffer, Steiner, Stoltz, Strauss, Stuber, Sturm,
+      Thiel, Ulrich, Vogel, Vogt, Wachter, Walther, Weiss, Wendt, Wenger, Werner, Winkler, Wirth, Zeller, Ziegler, Zimmer,
+      Zoller, Adamczyk, Banaszak, Bielski, Dombrowski, Dudek, Gorski, Jablonski, Kaminski, Kowalczyk, Kozlowski, Krol,
+      Kubiak, Malinowski, Nowicki, Pawlak, Sobczak, Wojcik, Zielinski, Cerny, Dvorak, Hajek, Horvath, Kovacs, Nagy,
+      Petrak, Svoboda, Toth, Kovalenko, Shevchuk, Bergstrom, Dahlberg, Ekstrom, Halvorsen, Lindqvist, Lund, Nyberg,
+      Sorensen, Thorsen, Ashworth, Birtwistle, Brierley, Cawthorne, Greenhalgh, Hargreaves, Haworth, Holroyd, Ormerod,
+      Pickering, Rawcliffe, Sowerby, Thwaite, Whitworth`),
     br: s(`Almeida, Araujo, Barbosa, Carvalho, Costa, Ferreira, Gomes, Lima, Oliveira, Pereira, Ribeiro, Rocha, Santos, Silva,
       Souza`)
   };
@@ -208,6 +229,7 @@
       const mix = rng.next();
       if (G.latinLast && mix < G.latinLast) { ll = LAST.latin; if (rng.next() < G.latinFirst) fl = FIRST.latin; }
       else if (G.asianLast && mix < G.latinLast + G.asianLast) ll = LAST[ASIAN[Math.floor(rng.next() * ASIAN.length)]];
+      else if (G.euroLast && mix < G.latinLast + G.asianLast + G.euroLast) ll = LAST.eu;
       const first = fl[Math.floor(rng.next() * fl.length)], last = ll[Math.floor(rng.next() * ll.length)];
       const k = key(first, last);
       if (isReal(first, last) || (used && Object.prototype.hasOwnProperty.call(used, k))) continue;

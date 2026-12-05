@@ -451,3 +451,9 @@ Branch `ccr-201a1bc4-omedt5` (pushed), **not merged**: merging into `main` needs
 Branch `ccr-1725900b-w3wdoj`, all of it merged into `main` with the owner's OK. Then as in section 115: the owner clicks around (M3's gate), then M4's plan check and short interview.
 
 **Prompt for the next session:** "Start M4 for Baseball3 (merrill3/Baseball3): its plan check against the code and the short interview (big questions only), then write step 4.1's plan in docs/plan.md. Use the branch the session environment gives you, starting from `main`. Read CLAUDE.md, `state.md` sections 114–117, docs/plan.md's "Stopped at:" line, the roadmap's M4 row and "M3's independent review"'s reported items; use node tools/docs-index.js to find other parts (DESIGN.md sections 2–4 for the game). Commit and push as you go. Baseball1 is reference only; never change it."
+
+## 118. Session 62 (Dec 5, 2026; branch `ccr-9ac8885d-yoe7im`, started from `main`): European-rooted last names
+The owner's request: "European branched last names, like Buehler or Scherzer or Kershaw". Built in `js/core/names.js`: a new list, `LAST.eu`, of 190 European-rooted American last names (German, Swiss and Austrian; Polish, Czech, Hungarian and Ukrainian; Scandinavian; northern English), none already in the other lists; American ('us') players draw from it about 15% of the time (`GROUPS.us.euroLast`), with an American first name. `js/core/realnames.js` rebuilt from the Chadwick Bureau register (5,222 real names now blocked, was 5,111). A test checks the list and the share. DESIGN.md section 6 updated.
+Claude's defaults: the list and the 15% share; the owner's three examples and other very distinctive famous-player names (e.g. Verlander, Mauer, Schilling, Sandberg) left out, so no player reads as a copy of a real one. New leagues get the new names; saved leagues keep their players' names.
+Next: as in section 117 (the owner clicks around, then M4's plan check and short interview).
+
