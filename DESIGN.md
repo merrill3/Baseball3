@@ -117,11 +117,11 @@ Baseball1 (merrill3/Baseball1, also called "Diamond Dash") is the reference. Its
 | Central | Indianapolis Pit Crew | IND | asphalt #232323 / pace-car orange #E8682A | Indianapolis |
 | Central | Michigan Cherries | MI | cherry red #9E1B32 / pine green #2E5339 | Grand Rapids |
 | Central | Wisconsin Curds | WI | cheddar #E89B2F / dairy blue #3D6FA5 | Milwaukee |
-| West | Los Angeles 405s | LA4 | freeway green #006B3F / sunset violet #8E4F8C | Los Angeles |
+| West | Los Angeles 405s | LA4 | freeway green #006B3F / sign white #EEF0EA | Los Angeles |
 | West | San Francisco Sourdoughs | SF | bridge orange #C0362C / fog #B8BEC2 | San Francisco |
 | West | Phoenix Gilas | PHX | gila orange #E07B39 / gila black #231F20 | Phoenix |
-| West | Seattle Freeze | SEA | drizzle gray #5E6A71 / evergreen #1D4D3A | Seattle |
-| West | Montreal Poutine | MTL | fleur-de-lis blue #1F4E9C / gravy brown #7A4A23 | Montreal |
+| West | Seattle Freeze | SEA | evergreen #1D4D3A / frost blue #9FC3D6 | Seattle |
+| West | Montreal Poutine | MTL | fleur-de-lis blue #1F4E9C / fry gold #E0B13A | Montreal |
 
 **Diamond League**
 
@@ -138,10 +138,12 @@ Baseball1 (merrill3/Baseball1, also called "Diamond Dash") is the reference. Its
 | Central | Oklahoma City Twisters | OKC | storm gray #5B6470 / red dirt #A4472C | Oklahoma City |
 | Central | Dakota Pheasants | DAK | pheasant copper #A45A2A / prairie gold #D6B65A | Sioux Falls |
 | West | Los Angeles Taco Trucks | LAT | salsa red #B83A2B / lime #7DB84A | Los Angeles |
-| West | San Diego Sea Lions | SD | cove blue #1B7BAA / kelp #3B5323 | San Diego |
+| West | San Diego Sea Lions | SD | cove blue #1B7BAA / beach sand #E5CB97 | San Diego |
 | West | Salt Lake Powder | SLC | salt white #EEEDE8 / Wasatch blue #3E5C8A | Salt Lake City |
 | West | Las Vegas Locals | LV | neon pink #FF3EA5 / desert night #1A1A2E | Las Vegas |
-| West | New Mexico Chiles | NM | chile green #4C7A2C / turquoise #30A3A0 | Albuquerque |
+| West | New Mexico Chiles | NM | red chile #A82F2A / turquoise #30A3A0 | Albuquerque |
+
+**New colors for five teams** (the owner's note, Session 48c: some teams' two colors don't go together, "like brown/blue"; which teams and the new colors are Claude's defaults): Montreal's gravy brown becomes fry gold, the 405s' sunset violet becomes sign white, Seattle drops drizzle gray for evergreen and frost blue, San Diego's kelp becomes beach sand, New Mexico's chile green becomes red chile (beside turquoise). The old colors are in git history (docs version 162); a before-and-after sheet is `docs/look/colors/swatches.png`.
 
 The Pennsylvania Yinzers take the dropped Pittsburgh team's nickname and colors (their home is Pittsburgh); the Salt Lake Powder keep the old colors. Codes: two-team cities add the nickname's first letter (the 405s' is the 4); state teams use the state's postal code (Dakota DAK). Claude's defaults inside the confirmed drafts.
 

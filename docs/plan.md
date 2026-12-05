@@ -1,9 +1,9 @@
-**Docs version: 163** (2026-12-04): Session 49's branch (the Library's planning session (a)) merged into `main` with the owner's OK (on top of Session 48b, docs version 162).
+**Docs version: 164** (2026-12-04): Session 48c (a fix session beside Session 49): new colors for five teams whose two colors clashed (Montreal, the 405s, Seattle, San Diego, New Mexico), merged into `main` with the owner's OK (on top of Session 49, docs version 163).
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan
 
-**Stopped at:** Session 49 (M3's planning session (a), the Library: the page map, the main page's samples in `docs/look/library/`, the owner's four answers and step 3.2's tasks) **merged into `main` with the owner's OK**, on top of Session 48b (the season graph's "Games over .500", merged). Next: planning session (b), Manage Team, at high. See `state.md` sections 89–92.
+**Stopped at:** Session 49 (M3's planning session (a), the Library: the page map, the main page's samples in `docs/look/library/`, the owner's four answers and step 3.2's tasks) **merged into `main` with the owner's OK**, on top of Session 48b (the season graph's "Games over .500", merged). Next: planning session (b), Manage Team, at high. **Session 48c** (a fix session beside Session 49, branch `ccr-28c965f9-jh8ivj`, **merged into `main` with the owner's OK**): new colors for five teams whose two colors clashed. See `state.md` sections 89–93.
 
 This file is the hand-off between the owner's planning chats and the coding sessions. It holds the roadmap and detailed plans for only the next 1–2 milestones (owner's choice).
 
