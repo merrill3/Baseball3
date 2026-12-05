@@ -33,8 +33,11 @@
 //                                        (batting and pitching show the qualified unless the parts say 'all')
 //   B3.library.teamTable(L, S, opts)     one row a team: opts.kind 'batting' | 'pitching', set as above
 //   B3.library.fmt(col, v)               a cell as text ('.312', '3.45', '12.5', '–' for a missing value)
-//   B3.library.player(L, S, id)          a player's page: below ("player page")
-//   B3.library.team(L, S, id)            a team's page: below ("team page")
+//   B3.library.player(L, S, id)          a player's page: { id, name, pos, team, status, age, bats, throws, country, overall,
+//                                        potential, groups (ratings), arsenal, batting, pitching, fielding, war, diag, injury,
+//                                        injuries, moves }
+//   B3.library.team(L, S, id)            a team's page: { id, city, name, full, colors, league, mine, record, place, ranks,
+//                                        leaders, park, roster, games (B3.home.content's 162, each with its game id), extra }
 //   B3.library.moves(L, S, opts)         the moves, newest first: [{ day, team, kind, id, name, text, shuttle }]; opts: team,
 //                                        kind ('all' | 'injuries' | 'roster' | 'signings'), shuttle (true keeps the bullpen
 //                                        shuttle's routine trips: left out by default)
@@ -637,7 +640,9 @@
       place: place, ranks: ranks, leaders: leadersT,
       park: { name: park.name || t.city + ' park', elevation: park.elevation || 0, odd: park.odd || null,
         fences: { LF: fence(-45), LC: fence(-22.5), CF: fence(0), RC: fence(22.5), RF: fence(45) }, runs: pf },
-      roster: roster, games: home.games, extra: home.extra
+      roster: roster, extra: home.extra,
+      // Each game with its id (for its box score's address).
+      games: home.games.map((g) => { const gm = (L.schedule.games.find((x) => x.day === g.day && (g.home ? x.home === id : x.away === id))); return Object.assign({ id: gm ? gm.id : null }, g); })
     };
   }
 
