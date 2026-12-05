@@ -32,6 +32,8 @@
 //   B3.library.tableParts(opts) / parseTable(parts)  a table's address parts after #/library/players (or /teams) and back
 //                                        (batting and pitching show the qualified unless the parts say 'all')
 //   B3.library.teamTable(L, S, opts)     one row a team: opts.kind 'batting' | 'pitching', set as above
+//   B3.library.scale(L, S, kind, set)   the league's scale for shading a table's columns (advanced and diagnostics; null
+//                                        for the rest), as a table's own: for the player page's lines (Session 61)
 //   B3.library.shade(col, scale, v)      a cell's shade against the league: 5 to -5 (better is positive), null unshaded; a table's
 //                                        scale (advanced and diagnostics only) holds each column's quartiles and tenths
 //   B3.library.fmt(col, v)               a cell as text ('.312', '3.45', '12.5', '–' for a missing value)
@@ -644,7 +646,7 @@
       pitching: pit ? { line: pit.line, rate: pit.rate, qualified: pit.qualified } : null,
       fielding: fieldingOf(S, id),
       war: { bat: wb, pit: wp, total: (wb ? wb.war : 0) + (wp ? wp.war : 0) },
-      diag: { bat: S.diag.bat[id] ? diagCells(S.diag.bat[id]) : null, pit: S.diag.pit[id] ? diagCells(S.diag.pit[id]) : null },
+      diag: { bat: S.diag.bat[id] ? diagCells(S.diag.bat[id]) : null, pit: S.diag.pit[id] ? (sieraOn(L, S), diagCells(S.diag.pit[id], S.pit[id] || null)) : null },
       zone: zoneOf(S, id, p),
       injury: now ? { text: B3.injury.text(now), back: now.back, season: !!now.season } : null,
       injuries: injuries,
@@ -778,6 +780,6 @@
 
   B3.library = { day: day, who: who, all: all, posOf: posOf, standings: standings, scoreDays: scoreDays, scores: scores, game: game,
     leaders: leaders, COLS: COLS, SETS: SETS, DEFAULT_SORT: DEFAULT_SORT, table: table, teamTable: teamTable, tableParts: tableParts,
-    parseTable: parseTable, fmt: fmt, shade: shade, player: player, team: team, moves: moves, injured: injured, moveText: moveText, search: search,
+    parseTable: parseTable, fmt: fmt, shade: shade, scale: (L, S, kind, set) => scaleOf(L, S, kind, set, COLS[kind][set]), player: player, team: team, moves: moves, injured: injured, moveText: moveText, search: search,
     gbText: gbText, REFS: REFS, RATING_GROUPS: RATING_GROUPS, tname: tname };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

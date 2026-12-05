@@ -6,7 +6,7 @@
 //   B3.table.draw(data, opts)  returns the table's box. data: { cols, rows, sort, asc } (B3.library.table's shape). opts:
 //                              onSort(k, asc) (a header pressed: the column, and true to flip its order when it is already
 //                              the sorted one), rowHref(row) (the name's link: a player page by default), limit (rows shown
-//                              before "Show all", 50; 0 for all), label (the table's accessible name), ref (false: no "?"),
+//                              before "Show all", 50; 0 for all), key (false: no shading key above it), label (the table's accessible name), ref (false: no "?"),
 //                              refHref (the one "?"'s address: the Reference's stats by default)
 //   B3.table.chip(colors)      a team's two-color chip
 //   B3.table.teamLink(L, id, cls)  a team's chip and code, linked to its page
@@ -31,20 +31,23 @@
     return a;
   }
 
+  // The shading's key: one strip of swatches, bottom to top (also drawn once a card on the player page, Session 61).
+  function key() {
+    const k = el('p', 'tbl-key');
+    k.append(el('span', null, 'Against the league\'s qualified players:'),
+      h('span', { class: 'k-scale' }, 'bottom 4%',
+        ...[['m5', 'bottom 4%'], ['m4', 'bottom 10%'], ['m3', 'bottom 20%'], ['m2', 'bottom 30%'], ['m1', 'bottom 40%'], ['0', 'middle 20%'],
+        ['1', 'top 40%'], ['2', 'top 30%'], ['3', 'top 20%'], ['4', 'top 10%'], ['5', 'top 4%']]
+        .map((x) => h('i', { class: 'k-sh' + x[0], title: x[1] })), 'top 4%'));
+    return k;
+  }
+
   function draw(data, opts) {
     opts = opts || {};
     const F = B3.franchise.get(), L = F ? F.league : null;
     const fmt = B3.library.fmt;
     const box = el('div', 'tbl');
-    if (data.scale && Object.keys(data.scale).length) {
-      const key = el('p', 'tbl-key');
-      key.append(el('span', null, 'Against the league\'s qualified players:'),
-        h('span', { class: 'k-scale' }, 'bottom 4%',
-          ...[['m5', 'bottom 4%'], ['m4', 'bottom 10%'], ['m3', 'bottom 20%'], ['m2', 'bottom 30%'], ['m1', 'bottom 40%'], ['0', 'middle 20%'],
-            ['1', 'top 40%'], ['2', 'top 30%'], ['3', 'top 20%'], ['4', 'top 10%'], ['5', 'top 4%']]
-            .map((x) => h('i', { class: 'k-sh' + x[0], title: x[1] })), 'top 4%'));
-      box.append(key);
-    }
+    if (data.scale && Object.keys(data.scale).length && opts.key !== false) box.append(key());
     const sc = el('div', 'scroller tbl-scroll');
     sc.tabIndex = 0; // a wide table scrolls by keyboard too
     const tb = el('table', 'table sortable');
@@ -108,5 +111,5 @@
     return box;
   }
 
-  B3.table = { draw: draw, chip: chip, teamLink: teamLink, LIMIT: LIMIT };
+  B3.table = { key: key, draw: draw, chip: chip, teamLink: teamLink, LIMIT: LIMIT };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

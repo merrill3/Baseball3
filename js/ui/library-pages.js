@@ -39,8 +39,12 @@
     return a;
   }
   // A one-row (or few-row) table drawn by the shared table, so its formats and "?" links match the Library's tables.
-  function mini(cols, rows, label) {
-    const box = B3.table.draw({ cols: cols, rows: rows, sort: null }, { rowHref: () => null, limit: 0, label: label });
+  // A one-line table; with kind and set (advanced, diagnostics) shaded against the league as the Library's tables are (owner's
+  // request, Session 61), its key drawn once a card by the caller.
+  function mini(cols, rows, label, kind, set) {
+    const F = B3.franchise.get();
+    const scale = kind && F ? B3.library.scale(F.league, F.season, kind, set) : null;
+    const box = B3.table.draw({ cols: cols, rows: rows, sort: null, scale: scale }, { rowHref: () => null, limit: 0, label: label, key: false, ref: false }); // the card's title has the one "?"
     box.classList.add('lp-mini');
     return box;
   }
@@ -191,18 +195,20 @@
     // This season's line.
     const yr = String(B3.calendar.date(0).y);
     const sc = card('lp-season', 'This season');
+    sc.querySelector('.card-title').append(' ', qMark('stats', 'these stats'));
     if (!P.batting && !P.pitching) sc.append(el('p', 'muted', 'No games played this season.'));
+    else sc.append(B3.table.key()); // the advanced lines are shaded (Session 61)
     if (P.batting) {
       const v = Object.assign({}, P.batting.line, P.batting.rate, { WAR: P.war.bat ? P.war.bat.war : null, bsr: P.war.bat ? P.war.bat.bsr : null });
       sc.append(el('h3', 'lp-h3', 'Batting' + (P.batting.qualified ? '' : ' (not qualified)')));
       sc.append(mini([nameCol('Year')].concat(colsOf('batting', 'standard')), [{ id: id, name: yr, v: v }], 'Batting, standard'));
-      sc.append(mini([nameCol('Year')].concat(colsOf('batting', 'advanced')), [{ id: id, name: yr, v: v }], 'Batting, advanced'));
+      sc.append(mini([nameCol('Year')].concat(colsOf('batting', 'advanced')), [{ id: id, name: yr, v: v }], 'Batting, advanced', 'batting', 'advanced'));
     }
     if (P.pitching) {
       const v = Object.assign({}, P.pitching.line, P.pitching.rate, { ip: P.pitching.rate.ip, WAR: P.war.pit ? P.war.pit.war : null });
       sc.append(el('h3', 'lp-h3', 'Pitching' + (P.pitching.qualified ? '' : ' (not qualified)')));
       sc.append(mini([nameCol('Year')].concat(colsOf('pitching', 'standard')), [{ id: id, name: yr, v: v }], 'Pitching, standard'));
-      sc.append(mini([nameCol('Year')].concat(colsOf('pitching', 'advanced')), [{ id: id, name: yr, v: v }], 'Pitching, advanced'));
+      sc.append(mini([nameCol('Year')].concat(colsOf('pitching', 'advanced')), [{ id: id, name: yr, v: v }], 'Pitching, advanced', 'pitching', 'advanced'));
     }
     if (P.fielding && P.fielding.byPos.length) {
       sc.append(el('h3', 'lp-h3', 'Fielding'));
@@ -215,14 +221,15 @@
     // The diagnostics.
     if (P.diag.bat || P.diag.pit) {
       const dc = card('lp-diag', 'Diagnostics');
-      dc.append(el('p', 'note', 'How the swings and the contact went, pitch by pitch' + (P.diag.pit ? '; as a pitcher, what batters did.' : '.')));
+      dc.querySelector('.card-title').append(' ', qMark('stats', 'these stats'));
+      dc.append(el('p', 'note', 'How the swings and the contact went, pitch by pitch' + (P.diag.pit ? '; as a pitcher, what batters did.' : '.')), B3.table.key());
       if (P.diag.bat) {
         if (P.diag.pit) dc.append(el('h3', 'lp-h3', 'As a hitter'));
-        dc.append(mini([nameCol('Year')].concat(colsOf('batting', 'diagnostics')), [{ id: id, name: yr, v: P.diag.bat }], 'Diagnostics'));
+        dc.append(mini([nameCol('Year')].concat(colsOf('batting', 'diagnostics')), [{ id: id, name: yr, v: P.diag.bat }], 'Diagnostics', 'batting', 'diagnostics'));
       }
       if (P.diag.pit) {
         dc.append(el('h3', 'lp-h3', 'Batters against'));
-        dc.append(mini([nameCol('Year')].concat(colsOf('pitching', 'diagnostics')), [{ id: id, name: yr, v: P.diag.pit }], 'Diagnostics against'));
+        dc.append(mini([nameCol('Year')].concat(colsOf('pitching', 'diagnostics')), [{ id: id, name: yr, v: P.diag.pit }], 'Diagnostics against', 'pitching', 'diagnostics'));
       }
       body.append(dc);
     }
