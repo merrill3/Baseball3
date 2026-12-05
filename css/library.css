@@ -184,15 +184,18 @@
 .lib-filters input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
 .lib-note { margin: 0 0 10px; }
 
-/* Shading against the league (advanced and diagnostics tables): better than the league's middle half in the accent, worse in a
-   muted red; the top or bottom tenth stronger. Faint, so the numbers keep their contrast. */
-.table td.sh\+1 { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.table td.sh\+2 { background: color-mix(in srgb, var(--accent) 22%, transparent); }
-.table td.sh-1 { background: color-mix(in srgb, var(--danger) 8%, transparent); }
-.table td.sh-2 { background: color-mix(in srgb, var(--danger) 17%, transparent); }
+/* Shading against the league (advanced and diagnostics tables; the owner's choice, Session 57: red -> yellow -> green; the
+   steps are Claude's default): the bottom tenth red, the bottom quarter amber, the middle half plain, the top quarter
+   yellow-green, the top tenth green. Fixed hues (not the team's) so they mean the same on every team's pages; mixed thin over
+   the card so the numbers keep their contrast in light and dark. */
+:root { --sh-2: #d64541; --sh-1: #e8a317; --sh1: #a3c43a; --sh2: #2f9e57; }
+.table td.sh-2 { background: color-mix(in srgb, var(--sh-2) 24%, transparent); }
+.table td.sh-1 { background: color-mix(in srgb, var(--sh-1) 24%, transparent); }
+.table td.sh\+1 { background: color-mix(in srgb, var(--sh1) 26%, transparent); }
+.table td.sh\+2 { background: color-mix(in srgb, var(--sh2) 26%, transparent); }
 .tbl-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 8px; font-size: 13px; color: var(--paper-soft); }
 .tbl-key i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid var(--paper-line); }
-.tbl-key .k-sh1 { background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
-.tbl-key .k-sh2 { background: color-mix(in srgb, var(--accent) 22%, var(--card)); }
-.tbl-key .k-shm1 { background: color-mix(in srgb, var(--danger) 8%, var(--card)); }
-.tbl-key .k-shm2 { background: color-mix(in srgb, var(--danger) 17%, var(--card)); }
+.tbl-key .k-shm2 { background: color-mix(in srgb, var(--sh-2) 24%, var(--card)); }
+.tbl-key .k-shm1 { background: color-mix(in srgb, var(--sh-1) 24%, var(--card)); }
+.tbl-key .k-sh1 { background: color-mix(in srgb, var(--sh1) 26%, var(--card)); }
+.tbl-key .k-sh2 { background: color-mix(in srgb, var(--sh2) 26%, var(--card)); }
