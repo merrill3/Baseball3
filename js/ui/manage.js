@@ -128,10 +128,11 @@
   function yours(part, what) {
     const F = B3.franchise.get(), S = F.season, mine = B3.staff.mine(S, S.user);
     const p = el('p', 'mt-mine' + (mine[part] ? ' on' : ''));
+    const are = /s$/.test(what || '') ? ' are ' : ' is ';
     if (mine[part]) {
-      p.append(el('span', null, (what || 'This') + ' is yours: it stays as you set it. '),
+      p.append(el('span', null, (what || 'This') + are + 'yours: ' + (are === ' are ' ? 'they stay' : 'it stays') + ' as you set ' + (are === ' are ' ? 'them' : 'it') + '. '),
         button('Let the staff set it', 'staff-' + part, () => { B3.staff.setMine(F.league, S, S.user, part, false); changed({ ok: true }); }, 'mt-linkbtn'));
-    } else p.append(el('span', null, (what || 'This') + ' is the staff\'s. Change it by hand and it becomes yours.'));
+    } else p.append(el('span', null, (what || 'This') + are + 'the staff\'s. Change ' + (are === ' are ' ? 'them' : 'it') + ' by hand and ' + (are === ' are ' ? 'they become' : 'it becomes') + ' yours.'));
     return p;
   }
 
@@ -279,6 +280,9 @@
     c.append(el('p', null, 'This page comes later in step 3.3. Address: ' + route.path));
     b.append(c);
   }
+
+  // The toast belongs to the page it was raised on.
+  root.addEventListener('hashchange', () => { const t = document.querySelector('.mt-toast'); if (t) t.classList.remove('on'); });
 
   B3.router.page('manage', {
     title: 'Manage Team', tab: 'manage',

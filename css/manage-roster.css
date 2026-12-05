@@ -1,0 +1,89 @@
+/* Manage Team's Roster and Injuries (M3 step 3.3 task 4, Session 58): the roster component (shared with the Library's team
+   page, read-only there), its moves (tap-to-swap and the bar while a player is picked) and the Injuries page. It reads only the
+   shared tokens of css/style.css, so it follows every Home style and light or dark. Every value here is Claude's default. */
+
+.mr { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.mr > .mr-count, .mr > .mr-how, .mr > .mr-bar { grid-column: 1 / -1; }
+.mr-count { margin: 0 !important; font-size: 14px; font-weight: 700; color: var(--paper-soft); }
+.mr-how { margin: 0 !important; }
+.mr-how:empty { display: none; }
+.mr .card { margin: 0; min-width: 0; }
+.mr-group .card-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.mr-n { font-weight: 850; color: var(--paper-ink); }
+.mr-sub { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--paper-soft); }
+
+/* A row: position, the player (name, status, this season's line), B/T, age, overall, the move button. */
+.mr-head, .mr-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px 34px 64px; gap: 0 8px; align-items: center; }
+.mr:not(.mr-ro) .mr-head, .mr:not(.mr-ro) .mr-row { grid-template-columns: 40px minmax(0, 1fr) 40px 34px 64px 88px; }
+.mr-head { font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--paper-soft);
+  padding-bottom: 4px; border-bottom: 1px solid var(--paper-line); }
+.mr-list { margin: 0; padding: 0; list-style: none; }
+.mr-row { min-height: 52px; padding: 6px 0; border-bottom: 1px dashed var(--paper-line); }
+.mr-row:last-child { border-bottom: 0; }
+.mr-row.picked { background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: -8px 0 0 color-mix(in srgb, var(--accent) 12%, transparent), 8px 0 0 color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 4px; }
+.mr-pos { font-size: 12px; font-weight: 850; color: var(--accent); }
+.mr-who { min-width: 0; }
+.mr-name { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 15px; }
+.mr-name .mt-p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mr-alt { font-size: 11.5px; font-weight: 700; color: var(--paper-soft); }
+.mr-line { font-size: 12.5px; color: var(--paper-soft); font-variant-numeric: tabular-nums; }
+.mr-meta { display: none; font-size: 12px; color: var(--paper-soft); }
+.mr-status { display: flex; flex-wrap: wrap; gap: 3px; margin: 2px 0; }
+.mr-tag { font-size: 11.5px; font-weight: 750; padding: 1px 7px; border-radius: 4px; background: var(--paper-2); color: var(--paper-soft); white-space: nowrap; }
+.mr-tag.hurt { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
+.mr-tag.fill, .mr-tag.today { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--paper-ink); }
+.mr-bt, .mr-age { font-size: 13px; color: var(--paper-soft); text-align: center; font-variant-numeric: tabular-nums; }
+.mr-ovr { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mr-head .mr-bt, .mr-head .mr-age { font-size: 11px; }
+
+/* The move button: Move, Picked, Swap, or Can't (with why, in a word or two; tapping it says the whole reason). */
+.mr-move { width: 100%; min-height: 40px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--paper-line); background: var(--card);
+  color: var(--paper-ink); font: inherit; font-size: 13.5px; font-weight: 750; cursor: pointer; }
+.mr-move:hover { border-color: var(--paper-soft); }
+.mr-move.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.mr-move.dim { color: var(--paper-soft); font-weight: 650; }
+.mr-move.swap:not(.no) { border-color: var(--accent); color: var(--accent); border-width: 2px; }
+.mr-move.no { color: var(--paper-soft); border-style: dashed; }
+.mr-swapwrap { display: flex; flex-direction: column; align-items: stretch; gap: 1px; }
+.mr-why { font-size: 10.5px; font-weight: 700; color: var(--paper-soft); text-align: center; line-height: 1.15; }
+.mr-act-none { display: block; }
+
+/* The bar while a player is picked: it stays in view at the bottom (above the phones' tab bar). */
+.mr-bar { position: sticky; bottom: 10px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 14px;
+  border-radius: 12px; background: var(--paper-ink); color: var(--paper); box-shadow: 0 6px 24px rgba(0,0,0,0.28); }
+.mr-bar-t { flex: 1 1 260px; margin: 0 !important; font-size: 14px; }
+.mr-bar-a { display: flex; gap: 8px; }
+.mr-bar button { min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--paper); background: transparent; color: var(--paper);
+  font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.mr-bar .mr-one:not(.no) { background: var(--paper); color: var(--paper-ink); }
+.mr-bar .mr-one.no { opacity: 0.7; border-style: dashed; }
+.mr-bar-why { flex: 1 1 100%; margin: 0 !important; font-size: 12.5px; opacity: 0.85; }
+
+.mr-page .lib-switch { margin-bottom: 12px; }
+.mr-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 14px !important; }
+.mr-page > .card { margin: 0 0 12px; }
+.mr-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 8px 0 0 !important; }
+.mr-group:target, #mr-reserves { scroll-margin-top: 12px; }
+
+/* The Library's team page: the same component, read-only. */
+.lp .mr { margin-top: 4px; }
+
+/* ---- Phones: B/T and age go under the name ---- */
+@media (max-width: 759px) {
+  .mr-head, .mr-row { grid-template-columns: 32px minmax(0, 1fr) 58px; }
+  .mr:not(.mr-ro) .mr-head, .mr:not(.mr-ro) .mr-row { grid-template-columns: 32px minmax(0, 1fr) 54px 72px; }
+  .mr-row > .mr-bt, .mr-row > .mr-age, .mr-head > .mr-bt, .mr-head > .mr-age { display: none; }
+  .mr-meta { display: block; }
+  .mr-move { font-size: 13px; padding: 0 4px; }
+  .mr-bar { bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom) + 8px); }
+  .mr-bar-a { flex: 1 1 100%; }
+  .mr-bar-a button { flex: 1 1 0; }
+}
+/* ---- Wide screens: two columns of groups ---- */
+@media (min-width: 1100px) {
+  .mr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* The toast (B3.mt.toast) clears the move bar while a player is picked. */
+body:has(.mr-bar) .mt-toast { bottom: calc(110px + env(safe-area-inset-bottom)); }
+@media (max-width: 759px) { body:has(.mr-bar) .mt-toast { bottom: calc(var(--tabs-h) + 170px + env(safe-area-inset-bottom)); } }
