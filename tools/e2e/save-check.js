@@ -1,8 +1,8 @@
 // Browser check of saving (M2 step 2.4, Session 40; moved to M3's pages in step 3.1 task 4, Session 45): opens index.html from
 // file:// at desktop and phone sizes: a new franchise from the welcome page, sims from Home, reload (the autosave), Export
 // from ☰ (a gzip file that reads back), Delete and Restore backup, Import (with the overwrite question in a popup), the
-// refusals' plain messages, no console errors, no sideways scroll. At desktop size it also sims to the end of the season
-// and reports the save's size.
+// refusals' plain messages (a team's color with markup among them), Back after Restore from Settings (the M3 review), no
+// console errors, no sideways scroll. At desktop size it also sims to the end of the season and reports the save's size.
 // Usage: node tools/e2e/save-check.js [--quick] [outDir]   (--quick skips the full season)
 'use strict';
 const path = require('path');
@@ -123,7 +123,10 @@ const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
       ['old.json', JSON.stringify({ version: 1, seed: 5, userTeamId: 'X', teams: [] }), /older Diamond Dash \(Baseball1\)/],
       ['newer.json', JSON.stringify(Object.assign({}, save, { saveVersion: 99 })), /newer version/],
       ['cut.json', JSON.stringify(save).slice(0, 5000), /damaged/],
-      ['cut.json.gz', zlib.gzipSync(Buffer.from(JSON.stringify(save))).subarray(0, 3000), /damaged/]
+      ['cut.json.gz', zlib.gzipSync(Buffer.from(JSON.stringify(save))).subarray(0, 3000), /damaged/],
+      // A team's color that would put markup into Home (the M3 review, Session 60): refused, nothing runs.
+      ['colors.json', JSON.stringify(Object.assign({}, save, { league: Object.assign({}, save.league, { teams: save.league.teams.map((t, i) =>
+        (i === 1 ? Object.assign({}, t, { colors: ['#123456"><img src=x onerror="window.__b3x=1">', t.colors[1]] }) : t)) }) })), /damaged/]
     ];
     for (const [name, body, re] of tries) {
       const f = path.join(outDir, 'bad-' + name);
@@ -135,6 +138,24 @@ const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
       if (!re.test(m)) bad('import ' + name + ': message "' + m + '"');
       if ((await status()) !== afterWeek) bad('import ' + name + ' changed the franchise');
     }
+    if (await page.evaluate(() => window.__b3x)) bad('a save\'s team color ran a script');
+
+    // Restore from Settings leaves no popup entries behind: Back goes to the page before (the M3 review, Session 60).
+    await page.evaluate(() => { location.hash = '#/library'; });
+    await page.waitForSelector('#view[data-page="library"]');
+    await page.evaluate(() => { location.hash = '#/home'; });
+    await idle();
+    await menu('restore');
+    await yes();
+    await page.waitForFunction(() => /Backup restored/.test(document.querySelector('.msg').textContent), null, { timeout: 30000 });
+    await idle();
+    const there = () => page.evaluate(() => ({ hash: location.hash, state: history.state, depth: B3.popup.depth() }));
+    const st = await there();
+    if (st.hash !== '#/home' || st.state || st.depth) bad('restore from Settings: ' + JSON.stringify(st));
+    await page.goBack();
+    if (!(await page.waitForFunction(() => location.hash === '#/library' && document.querySelector('#view[data-page="library"]'), null, { timeout: 15000 }).then(() => true, () => false))) bad('Back after Restore: at ' + JSON.stringify(await there()));
+    await page.evaluate(() => { location.hash = '#/home'; });
+    await idle();
 
     if (!size.full) {
       // A save in the slot that this version refuses (a newer one): a plain message on the welcome page; a new franchise

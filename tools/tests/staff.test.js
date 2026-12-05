@@ -264,6 +264,48 @@ module.exports = function (reg) {
     assert.ok(!mineMoves.some((m) => m.shuttle || m.better), 'no optional moves: ' + JSON.stringify(mineMoves.filter((m) => m.shuttle || m.better)));
   });
 
+  t('staff: a starter back in the rotation as the staff\'s cover can trade jobs again (each man once; the games play on)', () => {
+    // The M3 review's case (Session 60): A goes to the bullpen; a starter goes down, so the staff's cover puts A back in the
+    // rotation; A trading jobs again listed him twice in the bullpen, and no game could be played after it.
+    const L3 = B3.league.create('dup2'), S = B3.season.create(L3), tid = 'NYB', o = S.org[tid], P = (id) => B3.staff.player(L3, id);
+    B3.season.sim(L3, S, { days: 5 });
+    const A = o.rot[4];
+    assert.ok(B3.staff.swapJobs(L3, S, tid, A, o.pen[5]).ok);
+    assert.ok(o.pen.indexOf(A) >= 0 && o.rot.indexOf(A) < 0);
+    const B = o.rot[2], up = o.reserves.find((id) => P(id).role !== 'SP' && B3.staff.canMove(L3, S, tid, 'swap', id, B, S.day) === null);
+    assert.ok(B3.staff.swap(L3, S, tid, up, B, S.day).ok);
+    assert.ok(o.rot.indexOf(A) >= 0, 'the staff\'s cover');
+    const once = () => { const both = o.rot.concat(o.pen); assert.strictEqual(new Set(both).size, both.length, 'each pitcher once: ' + both.join(',')); };
+    const rot = o.rot.slice(); rot[rot.indexOf(A)] = o.pen[0];
+    assert.ok(B3.staff.setRotation(L3, S, tid, rot).ok);
+    once();
+    B3.season.sim(L3, S, { days: 2 });
+    assert.ok(B3.staff.swapJobs(L3, S, tid, o.rot[0], o.pen[1]).ok);
+    once();
+    B3.season.sim(L3, S, { days: 2 });
+  });
+
+  t('staff: with Roster moves yours, a fill-in for the injured never takes the roster past 26 (14 hitters stay)', () => {
+    // The M3 review's case (Session 60): 14 hitters by your hand and an injured pitcher without a fill-in; the morning's
+    // top-up called a pitcher up, making 27.
+    const L3 = B3.league.create('staff-27'), S = B3.season.create(L3), tid = L3.teams[6].id, o = S.org[tid];
+    const P = (id) => B3.staff.player(L3, id), isP = (id) => !!P(id).pitches, here = () => o.active.filter((id) => o.il.indexOf(id) < 0);
+    B3.season.sim(L3, S, { days: 2 });
+    const X = o.pen[o.pen.length - 1];
+    S.inj[X] = { name: 'test', list: 'IL15', days: 15, day: S.day, back: S.day + 15, team: tid };
+    B3.staff.startDay(L3, S, S.day);
+    const F = Object.keys(o.fill).find((f) => o.fill[f] === X);
+    assert.ok(F, 'a fill-in came up');
+    delete o.fill[F]; // as when his fill-in was himself hurt: the injured man has none
+    const up = o.reserves.find((id) => !isP(id) && !S.inj[id] && o.down[id] === undefined);
+    assert.ok(B3.staff.swap(L3, S, tid, up, F, S.day).ok);
+    assert.strictEqual(here().length, 26);
+    assert.strictEqual(here().filter(isP).length, 12);
+    B3.staff.startDay(L3, S, S.day + 1);
+    assert.strictEqual(here().length, 26, '26 on hand');
+    assert.strictEqual(here().filter((id) => !isP(id)).length, 14, 'your 14 hitters stay');
+  });
+
   // The M3 review (Session 60): a starter and a reliever trading jobs after the staff's cover listed a pitcher twice in the
   // bullpen (no game could be played after it), and a fill-in could take a roster of 14 hitters to 27. Every part yours, a
   // month of random hand moves (the pages' calls) with a starter hurt now and then; each move and each day keeps the rules,
@@ -287,9 +329,9 @@ module.exports = function (reg) {
     }
     for (const part of B3.staff.PARTS) B3.staff.setMine(L3, S, tid, part, true);
     for (let d = 0; d < 30; d++) {
-      if (d % 8 === 3) { // a starter is hurt: the staff's cover takes his turn
-        const sp = pick(o.rot);
-        S.inj[sp] = { name: 'test', list: 'IL15', days: 15, day: S.day, back: S.day + 15, team: tid };
+      if (d % 4 === 1) { // a starter (or a hitter on the card) is hurt: the staff covers him
+        const id = d % 8 === 1 ? pick(o.rot) : pick(o.cards.R).id;
+        if (!S.inj[id]) S.inj[id] = { name: 'test', list: 'IL15', days: 10, day: S.day, back: S.day + 10, team: tid };
       }
       for (let k = 0; k < 6; k++) {
         const kind = pick(['jobs', 'jobs', 'rot', 'pen', 'card', 'bench', 'swap', 'swap', 'up', 'down']);
