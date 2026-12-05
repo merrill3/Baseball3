@@ -11,7 +11,8 @@
 //   B3.router.route()          the current { name, parts, path }
 //   B3.router.refresh()        draws the current page again (after a new, imported, deleted or restored franchise)
 //   B3.router.start(view, onPage)  starts listening; onPage(route, def) runs after each page is drawn
-//   B3.router.ADDRESSES        the step's addresses: #/home, #/manage, #/improve, #/finances, #/library, #/welcome, #/new
+//   B3.router.ADDRESSES        the step's addresses: #/home, #/manage, #/improve, #/finances, #/library, #/welcome, #/new,
+//                              #/how-to-play (step 3.3 task 9: settings.js; with or without a franchise)
 //
 // Claude's defaults: an empty or unknown address goes to Home (to the welcome page when there is no franchise); a page that
 // needs a franchise goes to the welcome page without one; the welcome page goes to Home when there is one. Those fixes
@@ -66,7 +67,7 @@
   }
 
   B3.router = {
-    ADDRESSES: ['#/home', '#/manage', '#/improve', '#/finances', '#/library', '#/welcome', '#/new'],
+    ADDRESSES: ['#/home', '#/manage', '#/improve', '#/finances', '#/library', '#/welcome', '#/new', '#/how-to-play'],
     page: (name, def) => { pages[name] = Object.assign({ needs: 'franchise' }, def); },
     go: go,
     route: () => cur,

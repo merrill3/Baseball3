@@ -127,4 +127,132 @@ module.exports = function (reg) {
     const S2 = B3.season.create(L2);
     for (const id of gone) assert.ok(S2.org[tid].reserves.indexOf(id) < 0 && S2.org[tid].active.indexOf(id) < 0, id + ' not in a new season');
   });
+
+  // ---- Step 3.3: Auto-manage's parts, your lineup cards and order, moves by hand, the weekly job check ----
+  t('staff: the preview of a game team changes nothing in the season', () => {
+    const L3 = B3.league.create('staff-mine'), S = B3.season.create(L3, { user: L3.teams[0].id });
+    B3.season.sim(L3, S, { days: 12 });
+    const before = JSON.stringify(S);
+    for (const tm of L3.teams) for (const h of ['R', 'L']) B3.staff.gameTeam(L3, S, tm.id, S.day, { preview: true, hand: h });
+    assert.strictEqual(JSON.stringify(S), before);
+  });
+
+  t('staff: the weekly job check leaves no bench player 8+ points better at a regular\'s position', () => {
+    const L3 = B3.league.create('staff-job'), S = B3.season.create(L3);
+    B3.staff.startDay(L3, S, 0);
+    const M = B3.staff.MOVES.job;
+    for (const tm of L3.teams) {
+      const o = S.org[tm.id];
+      for (const pos in o.reg) {
+        if (pos === 'DH') continue;
+        const P = (id) => B3.staff.player(L3, id), r = o.reg[pos], cr = B3.staff.moveCost(P(r), pos);
+        const vr = B3.staff.overallAt(L3, P(r), pos, cr);
+        for (const b of o.bench) {
+          const cb = B3.staff.moveCost(P(b), pos);
+          if (cb !== null && !S.inj[b]) assert.ok(B3.staff.overallAt(L3, P(b), pos, cb) < vr + M, tm.id + ' ' + pos + ': ' + b + ' should start');
+        }
+      }
+    }
+    for (const m of S.moves.filter((x) => x.kind === 'job')) assert.ok(S.org[m.team].reg[m.pos] === m.id || S.moves.some((y) => y.kind === 'job' && y.over === m.id), 'job move kept');
+  });
+
+  t('staff: your lineup cards by the starter\'s hand, your bench order for a sub, and the staff\'s cover when a man is hurt', () => {
+    const L3 = B3.league.create('staff-cards'), S = B3.season.create(L3), tid = L3.teams[0].id, o = S.org[tid];
+    B3.season.sim(L3, S, { days: 3 });
+    assert.ok(B3.staff.setMine(L3, S, tid, 'lineup', true).ok);
+    const R = o.cards.R.slice(), Lc = R.slice().reverse();
+    assert.ok(B3.staff.setCard(L3, S, tid, 'L', Lc).ok);
+    for (const x of R) S.debt[x.id] = 0; // nobody owes rest today
+    const day = S.day;
+    const gR = B3.staff.gameTeam(L3, S, tid, day, { hand: 'R', preview: true }), gL = B3.staff.gameTeam(L3, S, tid, day, { hand: 'L', preview: true });
+    const healthy = R.every((x) => !B3.staff.out(S, x.id, day));
+    if (healthy) {
+      assert.deepStrictEqual(gR.lineup.map((x) => x.id), R.map((x) => x.id), 'card R in order');
+      assert.deepStrictEqual(gL.lineup.map((x) => x.id), Lc.map((x) => x.id), 'card L in order');
+    }
+    // A bad card is refused with a reason.
+    const bad = R.slice(); bad[1] = { id: R[0].id, pos: R[1].pos };
+    const res = B3.staff.setCard(L3, S, tid, 'R', bad);
+    assert.ok(!res.ok && /twice/.test(res.why), res.why);
+    // Hurt the first man: the first on your bench who can play his position takes his spot in the batting order.
+    const x0 = R.find((x) => x.pos !== 'DH' && x.pos !== 'C');
+    S.inj[x0.id] = { name: 'test', list: 'DTD', days: 3, day: day, back: day + 3, team: tid };
+    const benchFirst = o.bench.find((id) => !B3.staff.out(S, id, day) && B3.staff.moveCost(B3.staff.player(L3, id), x0.pos) !== null);
+    const g2 = B3.staff.gameTeam(L3, S, tid, day, { hand: 'R', preview: true });
+    const k = R.indexOf(x0);
+    if (benchFirst) assert.strictEqual(g2.lineup[k].id, benchFirst, 'the first on the bench who can play ' + x0.pos);
+    assert.strictEqual(g2.lineup[k].pos, x0.pos);
+    delete S.inj[x0.id];
+    // The bench order is yours too.
+    const rev = o.bench.slice().reverse();
+    assert.ok(B3.staff.setBench(L3, S, tid, rev).ok);
+    assert.deepStrictEqual(o.bench, rev);
+    // Handing it back: the staff's lineup again.
+    assert.ok(B3.staff.setMine(L3, S, tid, 'lineup', false).ok);
+    assert.ok(!o.cards && !B3.staff.mine(S, tid).lineup);
+  });
+
+  t('staff: your rotation and bullpen order stay yours; an injured starter\'s turn is covered and his spot kept', () => {
+    const L3 = B3.league.create('staff-pitching'), S = B3.season.create(L3), tid = L3.teams[1].id, o = S.org[tid];
+    B3.season.sim(L3, S, { days: 2 });
+    const rot = o.rot.slice().reverse(), pen = o.pen.slice().reverse();
+    assert.ok(B3.staff.setRotation(L3, S, tid, rot).ok);
+    assert.ok(B3.staff.setPen(L3, S, tid, pen).ok);
+    assert.deepStrictEqual(o.rot, rot); assert.deepStrictEqual(o.pen, pen);
+    assert.ok(!B3.staff.setRotation(L3, S, tid, rot.slice(0, 4)).ok, 'five starters');
+    // He goes on the injured list: the staff covers his spot; when he's back, he has it again.
+    const hurt = rot[2], day = S.day;
+    S.inj[hurt] = { name: 'test', list: 'IL15', days: 15, day: day, back: day + 15, team: tid };
+    B3.staff.startDay(L3, S, day);
+    assert.strictEqual(o.rot.length, 5, 'five starters');
+    assert.ok(o.rot.indexOf(hurt) < 0);
+    assert.deepStrictEqual(o.rot.filter((id) => rot.indexOf(id) >= 0), rot.filter((id) => id !== hurt), 'your order kept');
+    delete S.inj[hurt];
+    B3.staff.startDay(L3, S, day + 1);
+    assert.deepStrictEqual(o.rot, rot, 'back in his spot');
+  });
+
+  t('staff: moves by hand keep the rules (26, 13 pitchers, the option clock, two catchers) and make Roster moves yours', () => {
+    const L3 = B3.league.create('staff-hand'), S = B3.season.create(L3), tid = L3.teams[2].id, o = S.org[tid];
+    B3.season.sim(L3, S, { days: 2 });
+    const day = S.day, P = (id) => B3.staff.player(L3, id), isP = (id) => !!P(id).pitches;
+    const here = () => o.active.filter((id) => o.il.indexOf(id) < 0);
+    const res = o.reserves.filter((id) => !S.inj[id]);
+    // 26 on hand: a call-up alone is refused, a send-down alone too.
+    if (here().length === 26) {
+      const r = B3.staff.callUp(L3, S, tid, res[0], day);
+      assert.ok(!r.ok && /26/.test(r.why), r.why);
+      const d = B3.staff.sendDown(L3, S, tid, here().find((id) => !isP(id) && P(id).pos !== 'C'), day);
+      assert.ok(!d.ok && /fewer than 26/.test(d.why), d.why);
+    }
+    // A swap: a reserve hitter for an active one.
+    const upH = res.find((id) => !isP(id) && o.down[id] === undefined), downH = here().find((id) => !isP(id) && P(id).pos !== 'C' && o.bench.indexOf(id) >= 0);
+    const ok = B3.staff.swap(L3, S, tid, upH, downH, day);
+    assert.ok(ok.ok, ok.why);
+    assert.ok(here().indexOf(upH) >= 0 && o.reserves.indexOf(downH) >= 0 && o.down[downH] === day);
+    assert.ok(B3.staff.mine(S, tid).roster, 'Roster moves are yours now');
+    // The option clock: he can't come straight back.
+    const other = here().find((id) => !isP(id) && P(id).pos !== 'C' && id !== upH && o.bench.indexOf(id) >= 0);
+    const back = B3.staff.swap(L3, S, tid, downH, other, day);
+    assert.ok(!back.ok && /option clock/.test(back.why), back.why);
+    // Two catchers kept.
+    const cs = here().filter((id) => P(id).pos === 'C');
+    if (cs.length <= 2) {
+      const upX = res.find((id) => !isP(id) && P(id).pos !== 'C' && id !== upH && o.reserves.indexOf(id) >= 0);
+      const c = B3.staff.swap(L3, S, tid, upX, cs[0], day);
+      assert.ok(!c.ok && /two catchers/.test(c.why), c.why);
+    }
+    // 13 pitchers at most: a pitcher up for a hitter is refused when there are 13.
+    if (here().filter(isP).length === 13) {
+      const upP = o.reserves.find((id) => isP(id) && !S.inj[id] && o.down[id] === undefined);
+      const c = B3.staff.swap(L3, S, tid, upP, other, day);
+      assert.ok(!c.ok && /13 pitchers/.test(c.why), c.why);
+      assert.strictEqual(B3.staff.canMove(L3, S, tid, 'swap', upP, other, day), c.why);
+    }
+    // With Roster moves yours, the staff makes no optional moves (no shuttle, no weekly better reserve) for 30 days.
+    const n0 = S.moves.length;
+    B3.season.sim(L3, S, { days: 30 });
+    const mineMoves = S.moves.slice(n0).filter((m) => m.team === tid);
+    assert.ok(!mineMoves.some((m) => m.shuttle || m.better), 'no optional moves: ' + JSON.stringify(mineMoves.filter((m) => m.shuttle || m.better)));
+  });
 };

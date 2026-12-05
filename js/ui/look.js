@@ -2,7 +2,14 @@
 // device's light or dark setting, follows that setting when it changes, and keeps the Home styles (docs/plan.md "Step 3.1":
 // a style changes only tokens and drawings, never what Home shows).
 //
-//   B3.look.scheme()          'light' | 'dark': the device's setting
+//   B3.look.scheme()          'light' | 'dark': the scheme in use: the choice in Settings' Light and dark (baseball3.scheme:
+//                             'light' or 'dark'), else the device's setting (step 3.3 task 8)
+//   B3.look.schemeChoice() / setScheme(v)  the stored choice: 'device' (the default), 'light' or 'dark'; a change sets the
+//                             classes on <html> (scheme-light, scheme-dark: the CSS's dark tokens follow them as well as the
+//                             media query), the tokens again and tells every on(fn), so every Home style redraws
+//   B3.look.motion() / setMotion(v)  'device' (the default) or 'less' (baseball3.motion): Less motion is the class
+//                             motion-less on <html>, which the motion rules check beside prefers-reduced-motion
+//   B3.look.calm()            true when motion should be cut: Less motion, or the device asks for reduced motion
 //   B3.look.apply(colors)     sets the shared team tokens for a team's two colors (the house colors with none) and the
 //                             current Home style's class on <body> (home-<name>)
 //   B3.look.team()            the colors last applied
@@ -41,7 +48,41 @@
   let chosen = null;
   try { chosen = root.localStorage.getItem(KEY); } catch (e) { /* no storage: the default style */ }
 
-  function scheme() { return mq && mq.matches ? 'dark' : 'light'; }
+  // Light and dark, and Less motion (step 3.3 task 8, owner's choice, Session 51; Follow the device is the default).
+  const SKEY = 'baseball3.scheme', MKEY = 'baseball3.motion';
+  let schemeChosen = 'device', motionChosen = 'device';
+  try {
+    const v = root.localStorage.getItem(SKEY); if (v === 'light' || v === 'dark') schemeChosen = v;
+    if (root.localStorage.getItem(MKEY) === 'less') motionChosen = 'less';
+  } catch (e) { /* the defaults */ }
+  const rmq = root.matchMedia ? root.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function scheme() { return schemeChosen !== 'device' ? schemeChosen : mq && mq.matches ? 'dark' : 'light'; }
+  function calm() { return motionChosen === 'less' || !!(rmq && rmq.matches); }
+  function marks() {
+    const c = root.document && root.document.documentElement;
+    if (!c) return;
+    c.classList.toggle('scheme-light', schemeChosen === 'light');
+    c.classList.toggle('scheme-dark', schemeChosen === 'dark');
+    c.classList.toggle('motion-less', motionChosen === 'less');
+  }
+  marks(); // before the first paint
+  function setScheme(v) {
+    v = v === 'light' || v === 'dark' ? v : 'device';
+    try { root.localStorage.setItem(SKEY, v); } catch (e) { /* kept for this visit */ }
+    if (v === schemeChosen) return;
+    schemeChosen = v;
+    marks();
+    apply(colors);
+    tell();
+  }
+  function setMotion(v) {
+    v = v === 'less' ? 'less' : 'device';
+    try { root.localStorage.setItem(MKEY, v); } catch (e) { /* kept for this visit */ }
+    if (v === motionChosen) return;
+    motionChosen = v;
+    marks();
+    tell();
+  }
   function tell() { for (const fn of subs.slice()) { try { fn(); } catch (e) { setTimeout(() => { throw e; }); } } }
 
   function setTokens(tokens, node) {
@@ -74,7 +115,7 @@
   }
 
   if (mq) {
-    const changed = () => { apply(colors); tell(); };
+    const changed = () => { if (schemeChosen !== 'device') return; apply(colors); tell(); };
     if (mq.addEventListener) mq.addEventListener('change', changed); else if (mq.addListener) mq.addListener(changed);
   }
 
@@ -113,6 +154,11 @@
     level: level,
     margin: (g) => (g.rs > g.ra ? 1 : -1) * runs(g),
     scheme: scheme,
+    schemeChoice: () => schemeChosen,
+    setScheme: setScheme,
+    motion: () => motionChosen,
+    setMotion: setMotion,
+    calm: calm,
     apply: apply,
     team: () => colors,
     setTokens: setTokens,

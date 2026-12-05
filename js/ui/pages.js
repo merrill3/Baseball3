@@ -1,7 +1,6 @@
 // The pages of step 3.1 (M3, Sessions 45-46): the welcome page (a first visit with no save), New franchise (owner's choice,
 // Session 41: it asks only for the team), Home (drawn by the current Home style, B3.look.style(), with B3.homeSim's sims) and
-// the other tabs' placeholder pages until step 3.3 (the Library is library.js', step 3.2) (Manage Team shows your alerts meanwhile, Session 41's default,
-// so Home's count links somewhere). A paper page is a header band in the team's color (the title, then the Home style's
+// the other tabs' placeholder pages (the Library is library.js', step 3.2; Manage Team is manage.js', step 3.3). A paper page is a header band in the team's color (the title, then the Home style's
 // band: B3.look.style().band) and the page's body on paper. Every wording and layout here is Claude's default.
 (function (root) {
   'use strict';
@@ -32,7 +31,7 @@
       B3.franchise.backup().then((b) => {
         if (!b || !slot.isConnected) return;
         const what = b.broken ? 'damaged' : (b.team || 'franchise') + (b.record ? ', ' + b.record : '') + ', day ' + B3.franchise.dayOf(b);
-        slot.append(el('span', 'note', 'A backup is kept: ' + what + '. Restore it from ☰.'));
+        slot.append(el('span', 'note', 'A backup is kept: ' + what + '. Restore it from Settings (⚙), under Saves.'));
       }, () => {});
       if (B3.store.kind === 'memory') wrap.append(el('p', 'note', 'This browser window can\'t keep saves: they last until the page closes. Use Export in Settings (⚙).'));
       wrap.append(el('p', 'version', 'Baseball3 · version ' + B3.VERSION));
@@ -179,27 +178,6 @@
         const st = B3.look.style();
         if (st && st.leave) st.leave();
       };
-    }
-  });
-
-  // ---- Manage Team (the alerts until step 3.3) ----
-  B3.router.page('manage', {
-    title: 'Manage Team', tab: 'manage',
-    render: (view) => {
-      const F = B3.franchise.get();
-      const page = paperPage(view, 'Manage Team', 'The overview, roster, lineup and pitching pages come in step 3.3. Until then, here are your team\'s alerts.');
-      const list = B3.home.alerts(F.league, F.season);
-      const c = card('alerts', 'Alerts');
-      if (!list.length) c.append(el('p', 'muted', 'Nothing needs your attention.'));
-      else {
-        const ul = el('ul', 'list alert-list');
-        for (const a of list) {
-          if (a.kind === 'injury') ul.append(h('li', { class: 'alert-injury' }, h('strong', null, link(a.name, '#/library/players/' + a.id)), ': ' + a.text + (/out for the season/.test(a.text) ? '' : ' · ' + a.backLabel)));
-          else ul.append(h('li', { class: 'alert-move' }, el('span', 'when', B3.calendar.label(a.day, 'md')), ' ', link(a.text, '#/library/players/' + a.id, 'news-a')));
-        }
-        c.append(ul);
-      }
-      page.append(c);
     }
   });
 

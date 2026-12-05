@@ -316,7 +316,7 @@
       ['stats', 'Stats', base + '/stats']], v, 'Team page views'));
     if (T.mine) { const m = link('Manage your team ›', '#/manage', 'more lp-manage'); body.append(m); }
     if (v === 'overview') overview(body, L, S, T);
-    else if (v === 'roster') roster(body, T.roster);
+    else if (v === 'roster') { if (T.mine && B3.mt && B3.mt.roster) body.append(B3.mt.roster(L, S, id, { readOnly: true })); else roster(body, T.roster); } // your team: Manage Team's roster, read-only
     else if (v === 'schedule') schedule(body, L, S, T);
     else teamStats(body, L, S, T, route.parts.slice(3));
   }

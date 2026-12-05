@@ -127,7 +127,7 @@
   function playGame(L, S, gm, boxes) {
     const a = L.byId(gm.away), h = L.byId(gm.home);
     const ta = S.teams[a.id], th = S.teams[h.id];
-    const day = gm.day, A = B3.staff.gameTeam(L, S, a.id, day), H = B3.staff.gameTeam(L, S, h.id, day);
+    const day = gm.day, A = B3.staff.gameTeam(L, S, a.id, day, { vs: h.id }), H = B3.staff.gameTeam(L, S, h.id, day, { vs: a.id });
     for (const x of [A.info, H.info]) {
       S.notes.spot += x.spot ? 1 : 0; S.notes.shortRest += x.shortRest; S.notes.outOfPos += x.outOfPos;
       S.notes.shortStart += x.shortStart;

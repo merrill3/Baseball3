@@ -534,10 +534,11 @@
       case 'option': return who + ' sent down';
       case 'sign': return who + ' signed (an emergency signing)';
       case 'release': return who + ' released';
+      case 'job': return who + ' takes over at ' + m.pos + ' from ' + nm(m.over);
       default: return who + ': ' + m.kind + (other ? ' (' + nm(other) + ')' : '');
     }
   }
-  const KINDS = { injuries: ['IL', 'activate'], roster: ['recall', 'option'], signings: ['sign', 'release'] };
+  const KINDS = { injuries: ['IL', 'activate'], roster: ['recall', 'option', 'job'], signings: ['sign', 'release'] };
   function moves(L, S, opts) {
     opts = opts || {};
     const out = [];

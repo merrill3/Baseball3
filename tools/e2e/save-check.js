@@ -41,7 +41,12 @@ const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
     const idle = (timeout) => page.waitForFunction(() => !B3.franchise.busy() && document.querySelector('.home') && B3.popup.depth() === 0, null, { timeout: timeout || 300000 });
     const welcome = () => page.waitForSelector('.welcome', { timeout: 30000 });
     const overflow = () => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    const menu = async (act) => { await page.click('[data-act="menu"]'); await page.click('.popup [data-act="' + act + '"]'); };
+    // A save action: Settings (⚙), its Saves panel (step 3.3 task 7), then the action.
+    const menu = async (act) => {
+      await page.click('[data-act="menu"]');
+      await page.click('.settings [data-act="saves"]');
+      await page.click('.popup-panel [data-act="' + act + '"]');
+    };
     const yes = () => page.click('.popup [data-act="yes"]');
 
     await page.goto(URL);
@@ -87,8 +92,7 @@ const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
     await yes();
     await welcome();
     if (!/Restore backup/.test(await msg())) bad('delete: message "' + (await msg()) + '"');
-    await page.click('[data-act="menu"]');
-    await page.click('.popup [data-act="restore"]');
+    await menu('restore');
     await idle();
     if ((await status()) !== afterDay) bad('restore after delete: status "' + (await status()) + '", was "' + afterDay + '"');
 
