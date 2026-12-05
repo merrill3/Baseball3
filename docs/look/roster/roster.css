@@ -29,6 +29,8 @@
 .rs-cmp th, .rs-cmp td { padding: 6px 8px; }
 .rs-cmp tbody th { text-align: left; font-weight: 700; }
 .rs-cmp .rs-then { font-weight: 850; color: var(--accent); }
+.rs-proud { margin: 2px 0 0 !important; font-weight: 750; color: var(--danger); }
+.rs-no { font-size: 16px; font-weight: 750; }
 .rs-pop-b { display: flex; gap: 8px; margin: 12px 0 6px; }
 
 /* ---- A big-leaguer's block: the next three years, how he is aging, the asks ---- */

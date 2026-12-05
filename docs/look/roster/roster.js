@@ -21,6 +21,7 @@
     CF: 'a center fielder', RF: 'a right fielder', DH: 'a hitter', SP: 'a starter', RP: 'a reliever' };
 
   let BY = null, TEAM = null, NOTES = null, RETIRED = null, ASKED = {};
+  const ANS_RNG = B3.rng.create('roster-answers:1');
   const posOf = (p) => (p.pos === 'P' ? (p.role === 'SP' ? 'SP' : 'RP') : p.pos);
   const plink = (id, cls) => link(BY[id].name, '#/library/players/' + id, cls || 'dv-p');
   const ovr = (p) => B3.overall.of(p);
@@ -136,12 +137,23 @@
         } else {
           body.append(el('p', null, 'He sits about one start in 8 instead of one in 22. His chance of getting hurt from age is halved; it doesn\'t slow his aging.'));
         }
+        const x = RD.refuseChance(p, a);
+        if (x >= 0.2) body.append(el('p', 'rs-proud', x >= 0.45 ? 'A proud veteran: he may well say no.' : 'He may say no.'));
         const row = el('div', 'rs-pop-b');
         const yes = h('button', { type: 'button', class: 'btn primary' }, 'Ask him'), no = h('button', { type: 'button', class: 'btn' }, 'Not now');
-        yes.addEventListener('click', () => { RD.apply(p, a); ASKED[id] = askLabel(a, p); pop.close('yes'); done(); });
+        yes.addEventListener('click', () => {
+          const ans = RD.answer(p, a, ANS_RNG, 2027);
+          if (ans === 'yes') { ASKED[id] = askLabel(a, p); pop.close('yes'); done(); return; }
+          ASKED[id] = 'Said no to ' + askLabel(a, p).toLowerCase();
+          body.replaceChildren(el('p', 'rs-no', p.name + ' said no: ' + (a.kind === 'move' ? 'he wants to stay at ' + POS_NAME[p.pos] : a.kind === 'pen' ? 'he wants to keep starting' : a.kind === 'rest' ? 'he wants to play every day' : 'he wants to stay in the bullpen') + '.'),
+            el('p', 'note', 'You can ask again next season. Until then he plays where he is; his staff\'s suggestion stays on the page.'));
+          const ok = h('button', { type: 'button', class: 'btn' }, 'OK');
+          ok.addEventListener('click', () => { pop.close('no'); done(); });
+          body.append(ok);
+        });
         no.addEventListener('click', () => pop.close('no'));
         row.append(yes, no);
-        body.append(row, el('p', 'note', 'Players always agree (the game has no morale). Your staff asks these itself at the season\'s end while Auto-manage\'s Roster is the staff\'s.'));
+        body.append(row, el('p', 'note', 'A veteran who still plays well may refuse; a refusal stands until next season. Your staff asks these itself at the season\'s end while Auto-manage\'s Roster is the staff\'s.'));
       }
     });
   }
@@ -252,7 +264,7 @@
       ['Some age faster.', 'A few lose a step all at once in their 30s, and age faster after it. A few find something and take a step forward.'],
       ['Injuries leave marks.', 'After Tommy John surgery, a torn labrum, ACL or Achilles a player can come back a little less, more so past 32.'],
       ['Retirement.', 'Players decide at the season\'s end: the old, the fading and the badly hurt go first; stars play on longer.'],
-      ['What you can ask.', 'A new position for good, a move to the bullpen, more rest, and his focus.']
+      ['What you can ask.', 'A new position for good, a move to the bullpen, more rest, and his focus. A proud veteran may say no until next season.']
     ]) ul.append(h('li', null, el('b', null, b), ' ' + t));
     c.append(ul, link('How to play: Aging ›', '#/how-to-play', 'more'));
     return c;
@@ -346,7 +358,7 @@
       }
       if (ASKED[id]) ul.prepend(h('li', { class: 'muted' }, 'Asked today: ' + ASKED[id].toLowerCase() + '.'));
       if (!ul.children.length) ul.append(el('li', 'muted', 'Nothing beyond his focus.'));
-      ak.append(ul, el('p', 'note', 'His development focus is above. Players always agree; a move goes only down the ladder.'));
+      ak.append(ul, el('p', 'note', 'His development focus is above. A veteran who still plays well may say no; a move goes only down the ladder.'));
     } else ak.append(el('p', 'muted', 'His team\'s staff decides his position, role and rest.'));
     box.append(ak);
     // This season's veteran notes join (d2)'s notes.

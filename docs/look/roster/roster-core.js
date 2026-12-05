@@ -163,7 +163,7 @@
   }
 
   // ---- What you can ask of a player (beside the (d2) focus). Each is permanent until you ask again; the CPU's staffs ask the
-  // same things by the same rule ('staff': true when the staff would ask it now). No player refuses: the game has no morale.
+  // same things by the same rule ('staff': true when the staff would ask it now). A proud veteran may refuse (below).
   //   move: his main position for good, along the built ladder (SS -> 2B or 3B -> 1B, 2B <-> 3B, outfield spots, C -> 1B,
   //         anyone -> DH; never back up). He pays the move's cost in Range, Hands and Arm at once (as he would playing there a
   //         day), and learns half of it back over about 100 games at the new spot. The staff asks when his glove no longer
@@ -234,6 +234,25 @@
     }
     return out;
   }
+  // ---- Players may refuse (owner's choice, Session 55; the rule is Claude's default, with no morale system: that stays after
+  // the release). Only veterans 30+ say no, the likelier the better he still is at what he does now (an established star
+  // won't leave shortstop or the rotation lightly): (overall - 55) / 30, at most 0.8; less when his decline is plain (the staff
+  // would ask it: x0.6), half for more rest. A refusal stands until the next season: the same ask can't be made again before
+  // the rollover (his decline usually makes the case by then). The CPU's staffs get the same answers.
+  const REFUSE = { age: 30, from: 55, span: 30, max: 0.8, plain: 0.6, rest: 0.5 };
+  function refuseChance(p, a) {
+    if (p.age < REFUSE.age) return 0;
+    let x = Math.max(0, Math.min(REFUSE.max, (a.now - REFUSE.from) / REFUSE.span));
+    if (a.staff) x *= REFUSE.plain;
+    if (a.kind === 'rest') x *= REFUSE.rest;
+    return x;
+  }
+  function answer(p, a, rng, year) {
+    if (p.refused && p.refused[a.kind + (a.pos || '')] === year) return 'no';
+    if (rng.chance(refuseChance(p, a))) { p.refused = p.refused || {}; p.refused[a.kind + (a.pos || '')] = year; return 'no'; }
+    apply(p, a);
+    return 'yes';
+  }
   function apply(p, a) {
     if (a.kind === 'move') {
       for (const k of ['range', 'hands', 'arm']) if (p.ratings[k] !== undefined) p.ratings[k] = clip(p.ratings[k] - a.cost);
@@ -295,5 +314,5 @@
   }
 
   B3.rosterDraft = { VET: VET, vetEvent: vetEvent, RETIRE: RETIRE, retireChance: retireChance, decide: decide, retireWord: retireWord,
-    LASTING: LASTING, injuryCost: injuryCost, ASK: ASK, HARD: HARD, asks: asks, fielding: fielding, apply: apply, learn: learn, project: project, groups: groups, LADDER: LADDER };
+    LASTING: LASTING, injuryCost: injuryCost, REFUSE: REFUSE, refuseChance: refuseChance, answer: answer, ASK: ASK, HARD: HARD, asks: asks, fielding: fielding, apply: apply, learn: learn, project: project, groups: groups, LADDER: LADDER };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

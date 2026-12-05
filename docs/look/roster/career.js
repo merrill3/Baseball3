@@ -84,7 +84,7 @@ function newVeteran(g) {
 // stints a pitcher-season and 0.5 a hitter-season, times each kind's weight share), and for the rest of the 40 a third of it.
 const HURT = { P: [['UCL tear (Tommy John surgery)', 0.052], ['torn labrum', 0.010]], H: [['torn ACL', 0.0037], ['torn Achilles tendon', 0.0018], ['torn labrum', 0.0031]] };
 
-const T = { retired: 0, final: 0, unsigned: 0, standIn: 0, ages: [], agesReg: [], cliff: 0, step: 0, back: 0, breakout: 0, bust: 0, inj: {}, injLoss: [], moves: 0, movesTo: {}, pen: 0, rest: 0, signedPool: 0, newVets: 0, promoted: 0 };
+const T = { retired: 0, final: 0, unsigned: 0, standIn: 0, ages: [], agesReg: [], cliff: 0, step: 0, back: 0, breakout: 0, bust: 0, inj: {}, injLoss: [], moves: 0, movesTo: {}, refused: 0, pen: 0, rest: 0, signedPool: 0, newVets: 0, promoted: 0 };
 const NEXT = [], PROJ = [];
 console.log('The career check: seed ' + SEED + ', ' + YEARS + ' years; retirements: ' + (RETIRE ? 'the (d4) draft' : '(d2)\'s stand-in') + ', veterans\' changes: ' + (VETS ? 'yes' : 'no') +
   ', asks: ' + (ASKS ? 'yes' : 'no') + ', injuries\' lasting costs: ' + (LASTING ? 'yes' : 'no'));
@@ -164,7 +164,7 @@ for (let y = 1; y <= YEARS; y++) {
     if (p.pos === 'P' && p.role !== 'SP') continue;
     const a = RD.asks(p, null).filter((x) => x.staff && x.kind !== 'rest').sort((u, v) => (v.kind === 'move' ? 1 : 0) - (u.kind === 'move' ? 1 : 0))[0];
     if (!a) continue;
-    RD.apply(p, a);
+    if (RD.answer(p, a, rng, y) === 'no') { T.refused++; continue; }
     if (a.kind === 'move') { T.moves++; T.movesTo[a.pos] = (T.movesTo[a.pos] || 0) + 1; } else if (a.kind === 'pen') T.pen++;
   }
   TICK++;
@@ -196,7 +196,7 @@ for (let y = 1; y <= YEARS; y++) {
     console.log('         a year: retired ' + (T.retired / y).toFixed(0) + ' (' + (T.unsigned / y).toFixed(0) + ' unsigned; final seasons announced ' + (T.final / y).toFixed(1) + ')' +
       ', retirement age mean ' + mean(T.ages).toFixed(1) + ' (5+ seasons: mean ' + mean(T.agesReg).toFixed(1) + ', median ' + q(T.agesReg, 0.5) + ')' +
       ' | cliffs ' + (T.cliff / y).toFixed(1) + ', steps forward ' + (T.step / y).toFixed(1) + ', back ' + (T.back / y).toFixed(1) + ', breakouts ' + (T.breakout / y).toFixed(1) + ', busts ' + (T.bust / y).toFixed(1) +
-      ' | moved for good ' + (T.moves / y).toFixed(1) + ' (' + Object.keys(T.movesTo).map((k) => k + ' ' + T.movesTo[k]).join(', ') + '), to the bullpen ' + (T.pen / y).toFixed(1) +
+      ' | moved for good ' + (T.moves / y).toFixed(1) + ' (' + Object.keys(T.movesTo).map((k) => k + ' ' + T.movesTo[k]).join(', ') + '), to the bullpen ' + (T.pen / y).toFixed(1) + ', refused ' + (T.refused / y).toFixed(1) +
       ' | signed from the pool ' + (T.signedPool / y).toFixed(0) + ', new veterans ' + (T.newVets / y).toFixed(0) + ', promoted ' + (T.promoted / y).toFixed(0));
   }
 }
