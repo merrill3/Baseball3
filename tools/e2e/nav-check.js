@@ -231,6 +231,8 @@ const DRAWN = {
     await page.click('.popup [data-act="style-' + names[1] + '"]');
     await page.keyboard.press('Escape');
     await page.keyboard.press('Escape');
+    // The popups' history steps finish first: a reload while one is under way can be aborted (Session 60, seen once).
+    await page.waitForFunction(() => B3.popup.depth() === 0 && !(history.state && history.state.b3popup), null, { timeout: 15000 });
     await page.reload();
     await expect('reload', 'home', 0);
     const kept = await styleNow();
