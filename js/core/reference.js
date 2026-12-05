@@ -178,6 +178,12 @@
   stat('overall', 'Overall (Ovr)', 'One number for a player\'s value, on the 20–99 scale.', 'Each rating counted by its measured worth, as wins above replacement over a season at his position, 6 points a win: about 50 is an average regular, 70 and up an all-star, 80 and up an MVP type. Relievers are on a scale of their own (the median reliever about 50, an elite closer 75–80).', null, null, ['stats/potential', 'ratings/scale']);
   stat('potential', 'Potential (Pot)', 'The overall he could reach.', 'The scouts\' read of the best overall he could grow to. It comes from a hidden potential, so it can be off, more for young players.', null, null, ['stats/overall']);
   stat('age', 'Age', 'His age this season.', 'Players are about 21 to 40. Young players can still grow; older ones fade (growth comes in M6).', null, null);
+  // The standings.
+  stat('pct', 'Winning percentage (PCT)', 'Wins per game played.', 'The share of its games a team has won. The standings are ordered by it.', 'W ÷ (W + L).', '.500 is even; .600 is a 97-win pace.', ['stats/gb', 'rules/tiebreakers']);
+  stat('gb', 'Games behind (GB)', 'How far a team trails the leader.', 'The leader\'s lead over a team, in games: a win by the trailing team and a loss by the leader each close it by half a game. In the wild-card view it is counted from the third wild card, and a team inside the line shows how far ahead it is (+).', '((leader\'s W − W) + (L − leader\'s L)) ÷ 2.', 'A dash: in the lead (or on the line).', ['stats/pct']);
+  stat('last-10', 'Last 10', 'The team\'s record in its last ten games.', 'Its last ten results, oldest first: a filled mark a win, an open one a loss.', null, null, ['stats/streak']);
+  stat('streak', 'Streak (Strk)', 'Games won or lost in a row.', 'W3 means three wins in a row; L2 two losses.', null, null, ['stats/last-10']);
+  stat('run-diff', 'Runs scored and allowed (RS, RA, Diff)', 'Runs for, runs against, and the difference.', 'RS is the runs a team has scored and RA the runs it has allowed; Diff is RS − RA. Over a season, run difference tracks a team\'s strength better than its record: about 10 runs is a win.', 'RS − RA.', 'Plus is good; +100 over a season is a contender.', ['stats/pct']);
 
   // ---- Rules (DESIGN.md section 5) ----
   rule('season', 'The season', '30 teams, 2 leagues of 3 divisions, 162 games each.',
