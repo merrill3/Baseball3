@@ -455,7 +455,7 @@ Branch `ccr-1725900b-w3wdoj`, all of it merged into `main` with the owner's OK. 
 ## 118. Session 62 (Dec 5, 2026; branch `ccr-c4f5772a-lzy98x`, started from `main`): the arsenal question
 - The owner asked how the arsenal works and whether pitchers need a Movement rating. Answer: each pitch's grade already is its movement (a multiplier on the type's base movement in `B3.data.PITCH`) and its quality (fooling, bite, being hard to square up), Session 13; a shape tilts launch angle and is value-neutral; a change-up has a speed gap. No separate Movement rating (Claude's default).
 - **Owner's choice:** deeper per-pitch arsenal stats go in M4. **Claude's default:** step 4.3 (4.1 and 4.2 are the heavy steps; by 4.3 the game view's pitch readouts give the same mph and movement numbers). What it shows: each pitch's mph, movement in inches, usage, whiff %, chase % and run value; no rpm or spin efficiency (the engine has no pitch spin; parked with "deeper pitching" after the release). Written into the roadmap's M4 row and the backlog's note 2.
-- Docs only; no code changed, no tests needed. Not merged.
+- Docs only; no code changed, no tests needed. **Merged** into `main` with the owner's OK (fast-forward).
 
 ## 119. Hand-off for Session 63
-As section 117: the owner clicks around (M3's gate), then M4's plan check and short interview, starting from `main` once this branch is merged with the owner's OK (it carries only the plan note). Step 4.3's plan should include the per-pitch arsenal stats.
+As section 117: the owner clicks around (M3's gate), then M4's plan check and short interview, starting from `main` (this branch is merged). Step 4.3's plan should include the per-pitch arsenal stats.
