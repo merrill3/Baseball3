@@ -13,7 +13,7 @@ const { pathToFileURL } = require('url');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const outDir = path.resolve(process.argv[2] || path.join(ROOT, 'docs', 'look', 'settings', 'built'));
+const outDir = path.resolve(process.argv[2] || path.join(__dirname, 'out', 'settings'));
 const SIZES = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'phone', width: 390, height: 844 }];
 const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
 const PANELS = ['saves', 'style', 'graph', 'screen', 'about'];
@@ -39,7 +39,7 @@ const CLOSERS = ['back-button', 'escape', 'history'];
       const overflow = () => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       const view = () => page.evaluate(() => ({ page: document.getElementById('view').dataset.page, hash: location.hash }));
       const settle = (ms) => page.waitForTimeout(ms || 300);
-      const shot = (name) => page.screenshot({ path: path.join(outDir, tag + '-' + name + '.png') });
+      const shot = (name) => page.screenshot({ path: path.join(outDir, tag + '-' + name + '.jpg'), type: 'jpeg', quality: 78 });
 
       const openList = async () => {
         await page.click('[data-act="menu"]');
