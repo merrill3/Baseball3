@@ -2,7 +2,7 @@
 // checks the shell: a first visit lands on the welcome page; a new franchise lands on Home; every address opens its page
 // (and the ones that can't open send you on); the tabs; Back returns to the page before; the popup stack (Escape and Back
 // close the top popup only and stay on the page, a page change closes every popup, a choice that changes the page leaves no
-// popup behind in the history); the Home style in Settings (step 3.1 task 9, Session 47: each style applied on a paper page
+// popup behind in the history); Settings' panels on the same stack (step 3.3 task 7); the Home style in Settings (step 3.1 task 9, Session 47: each style applied on a paper page
 // and on Home without a reload, the page kept, the choice stored and kept after a reload, the skyline's sky choice); no
 // console errors and no sideways scroll on any page.
 // Usage: node tools/e2e/nav-check.js [outDir]
@@ -42,6 +42,9 @@ const DRAWN = {
       .then(() => true, () => false);
     const overflow = () => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     const settle = () => page.waitForTimeout(250);
+    // Settings (step 3.3 task 7): the gear opens the list; a row opens its panel on top.
+    const saves = async () => { await page.click('[data-act="menu"]'); await page.click('.settings [data-act="saves"]'); };
+    const panel = async (act) => { await page.click('[data-act="menu"]'); await page.click('.settings [data-act="' + act + '"]'); };
     const expect = async (what, name, depth) => {
       if (!(await onPage(name))) { bad(what + ': expected #/' + name + ', at ' + JSON.stringify(await at())); return; }
       await settle();
@@ -107,21 +110,26 @@ const DRAWN = {
     await settle();
     await page.goBack();
     await expect('Back with the menu open', 'home', 0);
-    // A confirmation on top of the menu: Escape closes it only, Back then the menu; Cancel closes only the confirmation.
-    await page.click('[data-act="menu"]');
-    await page.click('.popup [data-act="delete"]');
+    // A confirmation on top of Settings' Saves panel: Escape closes it only, Back then the panel, then the list; Cancel closes
+    // only the confirmation.
+    await saves();
+    await page.click('.popup-panel [data-act="delete"]');
     await settle();
-    if ((await at()).depth !== 2) bad('Delete did not open a confirmation on top of the menu');
+    if ((await at()).depth !== 3) bad('Delete did not open a confirmation on top of the Saves panel');
     await page.screenshot({ path: path.join(outDir, 'nav-' + size.name + '-confirm.png') });
     await page.keyboard.press('Escape');
-    await expect('Escape on the confirmation', 'home', 1);
+    await expect('Escape on the confirmation', 'home', 2);
     await page.goBack();
-    await expect('Back after the confirmation', 'home', 0);
-    await page.click('[data-act="menu"]');
-    await page.click('.popup [data-act="delete"]');
+    await expect('Back after the confirmation', 'home', 1);
+    await page.goBack();
+    await expect('Back after the panel', 'home', 0);
+    await saves();
+    await page.click('.popup-panel [data-act="delete"]');
     await settle();
     await page.click('.popup [data-act="no"]');
-    await expect('Cancel on the confirmation', 'home', 1);
+    await expect('Cancel on the confirmation', 'home', 2);
+    await page.click('.popup-panel [data-act="back"]');
+    await expect('‹ on the panel', 'home', 1);
     await page.click('.popup [data-act="close-popup"]');
     await expect('× on the menu', 'home', 0);
     // The popups left no history behind: Back goes to the page before Home (the library, from the tabs above).
@@ -131,11 +139,11 @@ const DRAWN = {
     await expect('tab home', 'home');
 
     // A page change closes every popup.
-    await page.click('[data-act="menu"]');
-    await page.click('.popup [data-act="delete"]');
+    await saves();
+    await page.click('.popup-panel [data-act="delete"]');
     await settle();
     await page.evaluate(() => { location.hash = '#/finances'; });
-    await expect('a page change with two popups open', 'finances', 0);
+    await expect('a page change with three popups open', 'finances', 0);
     if (await page.$('.popup, .scrim')) bad('a popup is still in the page after the page changed');
     // A choice that changes the page: New franchise from ☰ lands on New with no popup, and Back returns to Finances.
     await page.click('[data-act="menu"]');
@@ -156,13 +164,13 @@ const DRAWN = {
       await page.click('nav.tabs a[data-tab="' + where + '"]');
       await expect('tab ' + where, where, 0);
       for (const n of names.slice(1).concat(names[0])) { // to each other style, then back to the default
-        await page.click('[data-act="menu"]');
-        await page.click('.popup [data-act="style-' + n + '"]');
+        await panel('style');
+        await page.click('.popup-panel [data-act="style-' + n + '"]');
         await settle();
         const st = await styleNow();
         if (st.name !== n || !st.body.split(' ').includes('home-' + n) || st.stored !== n) bad('Home style ' + n + ' on ' + where + ': ' + JSON.stringify(st));
         if (!st.mark) bad('Home style ' + n + ' reloaded the page');
-        if (!(await page.$('.popup [data-act="style-' + n + '"][aria-pressed="true"]'))) bad('Settings does not mark ' + n + ' as the Home style');
+        if (!(await page.$('.popup [data-act="style-' + n + '"][aria-checked="true"]'))) bad('Settings does not mark ' + n + ' as the Home style');
         if (n === 'skyline') {
           // The sky's own choice, shown only under the skyline: first pitch, then your clock again.
           for (const m of ['pitch', 'clock']) {
@@ -171,6 +179,7 @@ const DRAWN = {
             if (got[0] !== m || got[1] !== m) bad('the sky follows ' + m + ': got ' + got.join(', '));
           }
         } else if (await page.$('.popup [data-act="setting-pitch"]')) bad('the sky\'s choice shows under ' + n);
+        await page.keyboard.press('Escape');
         await page.keyboard.press('Escape');
         await expect('Home style ' + n + ' on ' + where, where, 0);
         const drawn = await page.evaluate((x) => !!document.querySelector(x.home ? x.m.home : '.band:not([hidden]) ' + x.m.band),
@@ -182,26 +191,31 @@ const DRAWN = {
     }
     // The skyline's own choice shows only after the skyline is pressed (the owner's request, Session 48); the season graph's
     // choice (games over .500, run margin or wins and losses) is stored and kept.
-    await page.click('[data-act="menu"]');
+    await panel('style');
     if (await page.$('.popup [data-act="setting-pitch"]')) bad('the sky\'s choice shows before the skyline is pressed');
     await page.click('.popup [data-act="style-skyline"]');
     if (!(await page.$('.popup [data-act="setting-pitch"]'))) bad('the sky\'s choice does not show after the skyline is pressed');
+    await page.click('.popup-panel [data-act="back"]');
+    await page.click('.settings [data-act="graph"]');
     for (const g of ['wl', 'runs', 'over']) {
       await page.click('.popup [data-act="graph-' + g + '"]');
       const got = await page.evaluate(() => [B3.look.graph(), localStorage.getItem('baseball3.graph')]);
       if (got[0] !== g || got[1] !== g) bad('the season graph ' + g + ': got ' + got.join(', '));
     }
     await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape');
     // The choice outlives a reload.
-    await page.click('[data-act="menu"]');
+    await panel('style');
     await page.click('.popup [data-act="style-' + names[1] + '"]');
+    await page.keyboard.press('Escape');
     await page.keyboard.press('Escape');
     await page.reload();
     await expect('reload', 'home', 0);
     const kept = await styleNow();
     if (kept.name !== names[1] || !(await page.$('.home .poster'))) bad('after a reload the Home style is ' + kept.name);
-    await page.click('[data-act="menu"]');
+    await panel('style');
     await page.click('.popup [data-act="style-' + names[0] + '"]');
+    await page.keyboard.press('Escape');
     await page.keyboard.press('Escape');
     await expect('back to ' + names[0], 'home', 0);
 

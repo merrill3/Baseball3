@@ -5,7 +5,9 @@
 // takes a JPEG of each Home and puts the 30 of each style, moment, size and scheme on one board (board-*.png).
 // Animations are off (reduced motion) so the colors are measured settled; the skyline's clock is fixed (--clock).
 // Usage: node tools/e2e/teams-check.js [--styles=skyline,seam,pinstripes,jersey] [--teams=NYB,SLC] [--scheme=light|dark]
-//        [--size=desktop|phone] [--moments=mid,over] [--clock=HH:MM] [--no-shots] [outDir]   (about 10 minutes for all)
+//        [--size=desktop|phone] [--moments=mid,over] [--clock=HH:MM] [--no-shots] [--forced] [outDir]   (about 10 minutes for all)
+// --forced (step 3.3 task 8): each scheme is chosen in Settings' Light and dark (baseball3.scheme) while the device is set to
+// the other one, so forced light and forced dark are checked.
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -23,6 +25,7 @@ const SIZES = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'phone', w
 const MOMENTS = list('moments') || ['mid', 'over'];
 const CLOCK = opt('clock', '19:30').split(':').reduce((a, x) => a * 60 + +x, 0);
 const SHOTS = !argv.includes('--no-shots');
+const FORCED = argv.includes('--forced');
 const outDir = path.resolve(argv.find((a) => !a.startsWith('--')) || path.join(__dirname, 'out', 'teams'));
 const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
 const SEED = 'teams-check';
@@ -36,7 +39,9 @@ const SEED = 'teams-check';
   const t0 = Date.now();
   for (const scheme of SCHEMES) {
     for (const size of SIZES) {
-      const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, colorScheme: scheme, reducedMotion: 'reduce', deviceScaleFactor: 1 });
+      const device = FORCED ? (scheme === 'dark' ? 'light' : 'dark') : scheme;
+      const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, colorScheme: device, reducedMotion: 'reduce', deviceScaleFactor: 1 });
+      if (FORCED) await ctx.addInitScript((sc) => { try { localStorage.setItem('baseball3.scheme', sc); } catch (e) { /* none */ } }, scheme);
       const page = await ctx.newPage();
       const errors = [];
       page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
@@ -46,6 +51,8 @@ const SEED = 'teams-check';
       await page.waitForSelector('.welcome');
       await page.evaluate((seed) => B3.franchise.start('NYB', { seed: seed }).then(() => B3.router.go('#/home', { replace: true })), SEED);
       await idle();
+      const sc = await page.evaluate(() => [B3.look.scheme(), getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()]);
+      if (sc[0] !== scheme || sc[1] !== (scheme === 'dark' ? '#131518' : '#f5f3ee')) problems.push(scheme + ' ' + size.name + ': the page is in ' + sc.join(' ') + (FORCED ? ' (forced)' : ''));
       const styles = list('styles') || await page.evaluate(() => B3.look.styles().map((x) => x.name));
       const teams = list('teams') || await page.evaluate(() => B3.teams.list.map((t) => t.id));
       for (const moment of MOMENTS) {
