@@ -1,0 +1,68 @@
+/* Roster player development, a sample (planning session (d4), Session 55). It reads only the shared tokens of css/style.css
+   and the (d2), (d3) and Front Office samples' styles, so it is one design for every Home style and follows light and dark.
+   Every value here is Claude's default. */
+
+/* ---- The Fading rows: who, the bar, Ask; then how he is aging, his retirement word, this season's note; Find a ... ---- */
+.rs-row { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.6fr) minmax(0, 1.15fr); grid-template-areas: 'who bar ask' 'line line find'; }
+.rs-row > .dv-who { grid-area: who; }
+.rs-row > .pl-look { grid-area: bar; }
+.rs-row > .rs-ask { grid-area: ask; }
+.rs-row > .rs-line { grid-area: line; }
+.rs-row > .rs-find { grid-area: find; justify-self: end; }
+.rs-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; font-weight: 600; color: var(--paper-soft); }
+.rs-note { color: var(--danger); font-weight: 700; }
+.rs-ask .dv-focus-v { white-space: normal; font-size: 13.5px; }
+.rs-ret { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11.5px; font-weight: 800; white-space: nowrap; background: var(--paper-2); color: var(--paper-ink); }
+.rs-ret.final { background: color-mix(in srgb, var(--accent) 22%, var(--card)); }
+.rs-ret.maybe { border: 1px dashed var(--paper-soft); background: transparent; }
+.rs-ret.gone { background: var(--paper-ink); color: var(--card); }
+
+/* ---- The staff's asks, the retirement watch, the winter ---- */
+.rs-asks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 9px 0; font-size: 14px; }
+.rs-why { margin: 2px 0 0 !important; font-size: 13px; color: var(--paper-soft); font-weight: 600; }
+.rs-sug { margin-left: 8px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+.rs-askb { white-space: nowrap; }
+.rs-wl li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; }
+
+/* ---- The ask popup ---- */
+.rs-cmp { width: 100%; font-size: 14px; margin: 4px 0 8px; }
+.rs-cmp th, .rs-cmp td { padding: 6px 8px; }
+.rs-cmp tbody th { text-align: left; font-weight: 700; }
+.rs-cmp .rs-then { font-weight: 850; color: var(--accent); }
+.rs-pop-b { display: flex; gap: 8px; margin: 12px 0 6px; }
+
+/* ---- A big-leaguer's block: the next three years, how he is aging, the asks ---- */
+.rs-vet { margin: 6px 0 14px; }
+.rs-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.rs-chart { display: block; width: 100%; height: auto; max-width: 420px; }
+.rs-band { fill: color-mix(in srgb, var(--danger) 16%, transparent); stroke: color-mix(in srgb, var(--danger) 45%, transparent); stroke-dasharray: 3 3; }
+.rs-mid { fill: none; stroke: var(--paper-ink); stroke-width: 2.5; stroke-linejoin: round; }
+.rs-now { fill: var(--paper-ink); stroke: var(--card); stroke-width: 2; }
+.rs-lab { fill: var(--paper-ink); font-size: 12.5px; font-weight: 850; font-family: var(--font); }
+.rs-g { display: grid; grid-template-columns: 128px minmax(0, 1fr) 84px; gap: 10px; align-items: center; padding: 6px 0; font-size: 14px; }
+.rs-gn { font-weight: 700; }
+.rs-gbar { position: relative; height: 10px; border-radius: 5px; background: var(--paper-2); }
+.rs-gfill { position: absolute; top: 0; bottom: 0; border-radius: 5px; }
+.rs-gfill.down { background: var(--danger); }
+.rs-gfill.up { background: var(--accent); }
+.rs-gfill.flat { background: var(--paper-soft); }
+.rs-gmid { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--paper-soft); }
+.rs-gv { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 13px; }
+.rs-gv.down { color: var(--danger); }
+.rs-gv.up { color: var(--accent); }
+.rs-gv.flat { color: var(--paper-soft); }
+.rs-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 12px 0 8px; }
+.rs-facts dt { font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.05em; color: var(--paper-soft); }
+.rs-facts dd { margin: 2px 0 0; font-size: 14.5px; font-weight: 650; }
+.rs-askbox { margin-top: 6px; }
+
+/* ---- Phones ---- */
+@media (max-width: 759px) {
+  .rs-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'who ask' 'bar bar' 'line line' 'find find'; }
+  .rs-row > .rs-find { justify-self: start; }
+  .rs-two { grid-template-columns: 1fr; gap: 6px; }
+  .rs-g { grid-template-columns: 104px minmax(0, 1fr) 76px; gap: 8px; font-size: 13.5px; }
+  .rs-asks li { grid-template-columns: 1fr; }
+  .rs-asks .rs-askb { justify-self: start; }
+  .rs-ask { max-width: 150px; }
+}

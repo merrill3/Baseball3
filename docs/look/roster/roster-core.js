@@ -170,7 +170,7 @@
   //         plays where he is (fielding about 8+ runs a season worse than an average big-leaguer's there: aging legs at
   //         shortstop), moving him to the hardest spot where he would be within 3 runs of average after the cost (the
   //         difficulty order is FanGraphs' position adjustments, as WAR uses them), or else where he saves the most if that
-  //         is 5+ runs; a catcher only from 30. Never DH for good by the staff (the lineup's DH is Manage Team's daily choice;
+  //         is 5+ runs; only from 27 (a young player's glove may still grow), a catcher from 30. Never DH for good by the staff (the lineup's DH is Manage Team's daily choice;
   //         you may ask it). The overall isn't compared across positions: it is measured against each
   //         position's own average, so a center fielder reads higher in left without being worth more.
   //   pen: a starter to the bullpen for good: short outings add 2 Velocity (MLB: about 1-2 mph in relief), his Stamina no
@@ -181,7 +181,7 @@
   //   rest: more planned days off (about one start in 8 instead of one in 22) for a regular 31 or older: his injury chance's
   //         age part is halved; it doesn't slow his aging.
   const ASK = { floor: -8, fits: -3, save: 5, learn: 0.5, learnGames: 100, pen: { age: 30, stamina: 40, gain: 6, velo: 2 }, rot: { age: 27, stamina: 40, velo: -2 },
-    rest: { age: 31, starts: 0.875, injury: 0.5 }, catcherAge: 30 };
+    rest: { age: 31, starts: 0.875, injury: 0.5 }, moveAge: 27, catcherAge: 30 };
   const HARD = { C: 12.5, SS: 7.5, '2B': 2.5, '3B': 2.5, CF: 2.5, RF: -7.5, LF: -7.5, '1B': -12.5, DH: -17.5 };
   const LADDER = ['SS', '2B', '3B', '1B'];
   function places(p) {
@@ -215,7 +215,7 @@
         const q = asOther(p, x.pos, x.cost), ql = asOther(p, x.pos, Math.round(x.cost * (1 - ASK.learn)));
         return { kind: 'move', pos: x.pos, cost: x.cost, now: now, then: ovr(q), learned: ovr(ql), here: here, there: fielding(q, x.pos), thereLearned: fielding(ql, x.pos) };
       });
-      const weak = p.pos !== 'DH' && here <= ASK.floor && (p.pos !== 'C' || p.age >= ASK.catcherAge);
+      const weak = p.pos !== 'DH' && here <= ASK.floor && p.age >= (p.pos === 'C' ? ASK.catcherAge : ASK.moveAge);
       const need = team && team.need;
       let pick = null;
       for (const o of opts) if (o.pos !== 'DH' && o.there >= ASK.fits && HARD[o.pos] < HARD[p.pos] && (!pick || HARD[o.pos] > HARD[pick.pos])) pick = o;
