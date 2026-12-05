@@ -16,7 +16,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const outDir = path.resolve(process.argv[2] || path.join(__dirname, 'out'));
 const SIZES = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'phone', width: 390, height: 844 }];
 const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
-const PAGES = ['home', 'manage', 'improve', 'finances', 'library', 'new'];
+const PAGES = ['home', 'manage', 'office', 'library', 'new'];
 // Each Home style's marks: its Home's root, and its header band's drawing on the paper pages.
 const DRAWN = {
   skyline: { home: '.home .sk-home', band: 'svg.sk-mini' },
@@ -79,19 +79,41 @@ const DRAWN = {
       if (await overflow()) bad('#/' + p + ' scrolls sideways');
       await page.screenshot({ path: path.join(outDir, 'nav-' + size.name + '-' + p + '.png') });
     }
+    // The Front Office's addresses (step 3.3 task 10) and the old Improve Team and Finances addresses sent on to them.
+    const subs = ['#/office/trades', '#/office/free-agency', '#/office/draft', '#/office/development', '#/office/finances',
+      '#/office/finances/contracts', '#/office/finances/league'];
+    const old = [['#/improve', '#/office'], ['#/finances', '#/office/finances'], ['#/finances/league', '#/office/finances/league']];
+    for (const [from, to] of subs.map((x) => [x, x]).concat(old)) {
+      await page.evaluate((h) => { location.hash = h; }, from);
+      const ok = await page.waitForFunction((t) => location.hash === t && document.getElementById('view').dataset.page === 'office', to, { timeout: 15000 }).then(() => true, () => false);
+      if (!ok) { bad(from + ': expected ' + to + ', at ' + JSON.stringify(await at())); continue; }
+      await settle();
+      if (!(await page.$('#view h1'))) bad(from + ' has no heading');
+      if (await overflow()) bad(from + ' scrolls sideways');
+      const lit = await page.evaluate(() => [(document.querySelector('nav.tabs a[aria-current="page"]') || {}).dataset, (document.querySelector('.fo-bar [aria-current="page"]') || {}).textContent]);
+      if (!lit[0] || lit[0].tab !== 'office') bad(from + ': the Front Office tab is not lit');
+      if (!lit[1]) bad(from + ': no page lit in the Front Office\'s bar');
+      if (to.startsWith('#/office/finances') && !(await page.$('.fo-switch [aria-current="page"]'))) bad(from + ': Finances\' switch has no view lit');
+      await page.screenshot({ path: path.join(outDir, 'nav-' + size.name + '-' + to.slice(2).replace(/\//g, '-') + '.png') });
+    }
+    const tabs = await page.evaluate(() => [...document.querySelectorAll('nav.tabs a')].map((a) => a.dataset.tab + ':' + a.textContent.trim()));
+    if (tabs.length !== 4 || !tabs.some((x) => x.startsWith('office:') && /Office/.test(x))) bad('the tabs are ' + tabs.join(', '));
+    // Back goes past an old address (it was replaced): from #/office/finances/league (sent on from #/finances/league) to the page before.
+    await page.goBack();
+    if (!(await page.waitForFunction(() => location.hash === '#/office/finances', null, { timeout: 15000 }).then(() => true, () => false))) bad('Back after an old address: at ' + JSON.stringify(await at()));
     for (const [from, to] of [['#/welcome', 'home'], ['#/nowhere', 'home'], ['#/', 'home']]) {
       await page.evaluate((h) => { location.hash = h; }, from);
       await expect(from, to);
     }
 
     // The tabs, and Back returns to the page before.
-    for (const p of ['manage', 'library', 'finances', 'improve', 'home']) {
+    for (const p of ['manage', 'library', 'office', 'home']) {
       await page.click('nav.tabs a[data-tab="' + p + '"]');
       await expect('tab ' + p, p);
       const cur = await page.getAttribute('nav.tabs a[aria-current="page"]', 'data-tab');
       if (cur !== p) bad('tab ' + p + ': the lit tab is ' + cur);
     }
-    for (const p of ['improve', 'finances', 'library']) {
+    for (const p of ['office', 'library']) {
       await page.goBack();
       await expect('Back to ' + p, p);
     }
@@ -142,15 +164,15 @@ const DRAWN = {
     await saves();
     await page.click('.popup-panel [data-act="delete"]');
     await settle();
-    await page.evaluate(() => { location.hash = '#/finances'; });
-    await expect('a page change with three popups open', 'finances', 0);
+    await page.evaluate(() => { location.hash = '#/office'; });
+    await expect('a page change with three popups open', 'office', 0);
     if (await page.$('.popup, .scrim')) bad('a popup is still in the page after the page changed');
-    // A choice that changes the page: New franchise from ☰ lands on New with no popup, and Back returns to Finances.
+    // A choice that changes the page: New franchise from ☰ lands on New with no popup, and Back returns to the Front Office.
     await page.click('[data-act="menu"]');
     await page.click('.popup [data-act="new"]');
     await expect('New franchise from ☰', 'new', 0);
     await page.goBack();
-    await expect('Back from New franchise', 'finances', 0);
+    await expect('Back from New franchise', 'office', 0);
 
     // Home style (step 3.1 task 9): a pick in Settings restyles the page on screen without a reload, keeps the page and is
     // stored; the skyline is the default and its sky has a choice of its own.
@@ -160,7 +182,7 @@ const DRAWN = {
     const names = await page.evaluate(() => B3.look.styles().map((x) => x.name));
     if (names[0] !== 'skyline' || (await styleNow()).name !== 'skyline') bad('the skyline is not the default Home style');
     if (names.length < 2) bad('only ' + names.length + ' Home style registered');
-    for (const where of ['finances', 'home']) {
+    for (const where of ['office', 'home']) {
       await page.click('nav.tabs a[data-tab="' + where + '"]');
       await expect('tab ' + where, where, 0);
       for (const n of names.slice(1).concat(names[0])) { // to each other style, then back to the default

@@ -181,20 +181,5 @@
     }
   });
 
-  // ---- The placeholder tabs ----
-  const later = [
-    ['improve', 'Improve Team', 'Trades, free agency and the draft live here (M7), with the offseason calendar (M6). A placeholder page comes in step 3.3.'],
-    ['finances', 'Finances', 'Budget, payroll and contracts live here, kept light. They come in M7; a placeholder page comes in step 3.3.']
-  ];
-  for (const [name, label, text] of later) {
-    B3.router.page(name, {
-      title: label, tab: name,
-      render: (view) => {
-        const page = paperPage(view, label);
-        const c = card('placeholder');
-        c.append(el('p', null, text));
-        page.append(c);
-      }
-    });
-  }
+  // The placeholder tabs (Improve Team and Finances) became the Front Office's placeholder in step 3.3 task 10: js/ui/office.js.
 })(typeof globalThis !== 'undefined' ? globalThis : this);
