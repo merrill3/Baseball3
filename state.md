@@ -526,3 +526,6 @@ Branch `ccr-6b3e63a7-r3yvkz` (not merged). The owner: OK to merge; the run level
 
 ## 131. Hand-off for Session 67
 Branch `ccr-6b3e63a7-r3yvkz` (not merged). The owner: OK to merge; the cruising leash, yes or no. Then as section 119: M3's gate (the owner clicks around), M4's plan check and short interview. Not scheduled (the backlog): roster churn (item 5), a spray refit (item 4's leftover).
+
+## 132. Session 66, merged
+- **Merged** into `main` with the owner's OK (a merge commit). The cruising leash stays off (not answered). Next as section 131: M3's gate, M4's plan check and short interview.
