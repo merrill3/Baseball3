@@ -56,7 +56,8 @@ function one(seed) {
   const ER = sum((t) => t.pit.ER), RA = sum((t) => t.pit.R), BF = sum((t) => t.pit.BF), OUTS = sum((t) => t.pit.outs), NP = sum((t) => t.pit.P);
   const rows = B3.stats.players(L, S, 'pit', C).map((r) => ({ id: r.id, ip: r.line.outs / 3, g: r.line.G, gs: r.line.GS, era: r.rate.ERA, plus: r.rate.ERAplus,
     q: r.qualified, sIp: (startOuts[r.id] || 0) / 3, sP: startP[r.id] || 0, er: r.line.ER }));
-  return { seed: seed, games: G, runs: bat.R / G, avg: bat.H / bat.AB, obp: C.OBP, slg: C.SLG, hr: bat.HR / G, doubles: bat.D / G, triples: bat.Tr / G,
+  const hit = B3.stats.players(L, S, 'bat', C).map((r) => ({ q: r.qualified, pa: r.line.PA, avg: r.rate.AVG, slg: r.rate.SLG, hr: r.line.HR, sb: r.line.SB }));
+  return { seed: seed, games: G, hit: hit, runs: bat.R / G, avg: bat.H / bat.AB, obp: C.OBP, slg: C.SLG, hr: bat.HR / G, doubles: bat.D / G, triples: bat.Tr / G,
     kPct: 100 * bat.K / bat.PA, bbPct: 100 * bat.BB / bat.PA, hbpPct: 100 * bat.HBP / bat.PA, sbAtt: (bat.SB + bat.CS) / G, sbPct: 100 * bat.SB / Math.max(1, bat.SB + bat.CS),
     era: C.ERA, earnedShare: ER / RA, paPerInning: 3 * BF / OUTS, pitchesPerPa: NP / BF, startersEra: 27 * role.s.ER / role.s.outs, relieversEra: 27 * role.r.ER / role.r.outs,
     startersIpShare: role.s.outs / (role.s.outs + role.r.outs), ipPerStart: role.s.outs / 3 / starts, pitchesPerStart: startPitches / starts,
@@ -101,6 +102,27 @@ function summary(seasons) {
   line('innings a start', (s) => s.ipPerStart, Lg('ipPerStart'), f2); line('pitches a start', (s) => s.pitchesPerStart, Lg('pitchesPerStart'), f1);
   console.log('  starts by pitchers outside the opening rotations: ' + f1(100 * mean(seasons.map((s) => s.startsOutside))) + '%');
 
+  console.log('Qualified hitters (3.1 plate appearances a team game)');
+  const H = (s) => s.hit.filter((r) => r.q), Hk = (k) => (y) => R.hitters[y][k];
+  const top = (xs, k) => xs.slice().sort((a, b) => b - a)[k - 1];
+  line('qualified hitters', (s) => H(s).length, Hk('n'), f0);
+  line('best AVG', (s) => top(H(s).map((r) => r.avg), 1), Hk('avgBest'), f3);
+  line('AVG 90th pct', (s) => pct(H(s).map((r) => r.avg), 0.9), (y) => R.hitters[y].avg.p90, f3);
+  line('AVG median', (s) => pct(H(s).map((r) => r.avg), 0.5), (y) => R.hitters[y].avg.p50, f3);
+  line('.300 hitters', (s) => H(s).filter((r) => r.avg >= 0.2995).length, Hk('avg300'), f0);
+  line('best SLG', (s) => top(H(s).map((r) => r.slg), 1), Hk('slgBest'), f3);
+  line('SLG 90th pct', (s) => pct(H(s).map((r) => r.slg), 0.9), (y) => R.hitters[y].slg.p90, f3);
+  line('SLG 75th pct', (s) => pct(H(s).map((r) => r.slg), 0.75), (y) => R.hitters[y].slg.p75, f3);
+  line('SLG median', (s) => pct(H(s).map((r) => r.slg), 0.5), (y) => R.hitters[y].slg.p50, f3);
+  line('.600 SLG', (s) => H(s).filter((r) => r.slg >= 0.5995).length, Hk('slg600'), f0);
+  line('.550 SLG', (s) => H(s).filter((r) => r.slg >= 0.5495).length, Hk('slg550'), f0);
+  line('.500 SLG', (s) => H(s).filter((r) => r.slg >= 0.4995).length, Hk('slg500'), f0);
+  line('home-run leader', (s) => top(s.hit.map((r) => r.hr), 1), Hk('hrBest'), f0);
+  line('5th most home runs', (s) => top(s.hit.map((r) => r.hr), 5), Hk('hr5th'), f0);
+  line('40+ home runs', (s) => s.hit.filter((r) => r.hr >= 40).length, Hk('hr40'), f0);
+  line('30+ home runs', (s) => s.hit.filter((r) => r.hr >= 30).length, Hk('hr30'), f0);
+  line('steals leader', (s) => top(s.hit.map((r) => r.sb), 1), Hk('sbBest'), f0);
+  line('30+ steals', (s) => s.hit.filter((r) => r.sb >= 30).length, Hk('sb30'), f0);
   console.log('Qualified starters (162+ innings)');
   const Q = (s) => s.rows.filter((r) => r.q);
   line('qualified a season', (s) => Q(s).length, (y) => R.qualified[y].n, f0);
