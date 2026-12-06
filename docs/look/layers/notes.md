@@ -1,5 +1,7 @@
 # Layers brainstorm (Session 68)
 
+Page (private): https://claude.ai/artifact/Q4H3kGyg1qrJF7QGqpqodf (the cut and the package, for the phone; source `page.html`).
+
 Based on: docs version 207. Run from `docs/look/layers/prompt.md`, docs only. The owner's notes for this session: the tendencies can be decided case by case (Claude's call); managing and player development should matter a lot; players should be unique in ways other than ratings.
 
 Everything here is a proposal. Nothing is built, and DESIGN.md and the roadmap are unchanged until the owner picks. Every choice in this file is Claude's default unless it says "owner's choice".
