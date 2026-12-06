@@ -57,9 +57,9 @@ function rows(B3, L, S) {
     add(lg, 'Pitchers', 'Starters with K% 28+ (qualified, 10+ starts)', qsp.filter((r) => r.rate.Kp >= 28).length, f0, '1-2, maybe 3-4 (section 7)', 1, 4);
     add(lg, 'Pitchers', 'ERA leader (qualified starters)', minBy(qsp, (r) => r.rate.ERA), f2, 'MLB 2.0-2.8', 2.0, 2.8);
     // Session 64 (Claude's defaults): MLB 2022-2026's qualified pitchers (tools/lib/realera.js), halved for a league of 15 teams.
-    add(lg, 'Pitchers', 'Qualified pitchers', qp.length, f0, 'MLB 2022-2026 44-58 for 30 teams', 22, 29);
-    add(lg, 'Pitchers', 'Qualified, ERA under 3.00', qp.filter((r) => r.rate.ERA < 3).length, f0, 'MLB 5-19 for 30 teams', 2, 10);
-    add(lg, 'Pitchers', 'Qualified, ERA 5.00 or more', qp.filter((r) => r.rate.ERA >= 5).length, f0, 'MLB 1-5 for 30 teams', 0, 3);
+    add(lg, 'Pitchers', 'Qualified pitchers', qp.length, f0, '22-29 a league (MLB 2022-2026 44-58)', 22, 29);
+    add(lg, 'Pitchers', 'Qualified, ERA under 3.00', qp.filter((r) => r.rate.ERA < 3).length, f0, '2-10 a league (MLB 5-19)', 2, 10);
+    add(lg, 'Pitchers', 'Qualified, ERA 5.00 or more', qp.filter((r) => r.rate.ERA >= 5).length, f0, '0-3 a league (MLB 1-5)', 0, 3);
     add(lg, 'Pitchers', 'K-BB% leader (qualified starters)', maxBy(qsp, (r) => r.rate.KBBp), f1, 'MLB about 22-28', 22, 28);
     add(lg, 'Pitchers', 'Wins leader', maxBy(allp, (r) => r.line.W), f0, 'MLB 16-20', 16, 20);
     add(lg, 'Pitchers', 'Strikeout leader', maxBy(allp, (r) => r.line.K), f0, 'MLB 230-290', 230, 290);
