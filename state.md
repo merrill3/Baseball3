@@ -495,3 +495,21 @@ Branch `ccr-6b3e63a7-r3yvkz` (not merged). The owner: OK to merge; the cruising 
 
 ## 126. Session 64, merged
 - **Merged** into `main` with the owner's OK (a merge commit). The cruising leash stays off (the owner has not answered). **The owner's next request:** calibrate four of the remaining gaps (not the one-season ERA outlier): the qualifiers, bad starters' share of innings, strikeouts / doubles / steals, and .600-SLG hitters.
+
+## 127. Session 65 (Dec 6, 2026; branch `ccr-6b3e63a7-r3yvkz`, after Session 64's merge): four calibration gaps
+- **The request** (the owner): "calibrate all four of the gaps except the ERA outlier": the qualifiers (42 [44–58]), bad starters' innings (ERA+ under 85: .23 of starters' innings [.12–.16]), strikeouts / doubles / steals (21.2% [22.1–22.7], 1.34 [1.54–1.69], 1.10 [0.68–0.94]), the .600-SLG hitters.
+- **Measure:** `tools/eraspread.js` gained the qualified hitters' rows (AVG and SLG ladders, .300 / .500 / .550 / .600 counts, home-run and steal leaders; MLB's from `tools/lib/realera.js`). 8 seasons, seeds 1–8.
+- **Changed** (Claude's defaults): `SWING.twoStrike` 0.75 → 0.80 (K 22.2%); `CPU.steal.rate` × 0.8 (0.89 attempts at 80%); generation by role, starters +7 Command and −3 grades, relievers −4 and +1 (`GEN.roleCommand`, `GEN.roleGrades`; walks 8.1 / 9.3% [7.5–8.3 / 9.0–9.7]; qualifiers 43, 47 on another seed set). The starters' grades offset settled at −3 (−4 was tried first).
+- **Tried and removed:** a CPU rotation leash by results (a bad recent ERA loses the rotation spot to the best healthy reserve starter, then to any starter on hand): no one to promote (0.8 reserve starters a team by midseason), no effect. Bad starters' innings .196 [.119–.158]. The cause: rotations barely churn (others' share of starters' innings .088 [.235–.284]).
+- **Diagnosed, not fixed:** doubles (`tools/doubles.js`, new, with 12 Statcast days): MLB's balls through the engine's fielding give MLB's hits but half its doubles down the lines and too many in the gaps; the engine's own balls bunch toward the middle; a wider spray alone sends more balls foul. A physics refit, its own session (the backlog's item 4). Corner fielders not moved.
+- **Reported:** the power tail (0 .600-SLG hitters a season [1–3]; the SLG ladder .02–.03 low with MLB's home runs; 200 qualified hitters [129–145], the churn again; MLB's best speed and launch angle are uncorrelated, so no power–launch link was added). The run level fell to 4.29 [4.28–4.62; band 4.35–4.55], ERA 3.93 [3.96–4.33], starters minus relievers 0.01 [0.13–0.28]: the owner's choice (a livelier ball, or the doubles session first).
+- **Fixed in a test:** the injury test's JSON copy shared the league with the original, so an emergency signing in the 3 compared days gave the copy the next player id; it now goes through `B3.save.pack` / `unpack` (the league with the season), as a real save does.
+- **Calibration** (`tools/calibrate.js`): runs 3.98, K 23.4% [21.5–23], BB 7.9% [8–9] (generated teams' active players; the league as played is the measure since Session 39); equal value as Session 64's (10–20% under 0.45), not re-fit.
+- **Tests:** test.js (208) passes; gametest 1000 7 `all checks passed`; seasontest `all checks passed` (league 1: runs 4.41, .245 / .315 / .395, WAR 1,000, 57% hitters); boot-check passes at both sizes.
+- **Not merged:** waiting for the owner's OK.
+
+## 128. Hand-off for Session 66
+Branch `ccr-6b3e63a7-r3yvkz` (not merged). The owner: OK to merge; the run level (a livelier ball, or the doubles physics session first, Claude's recommendation); the cruising leash, yes or no. Then the doubles session if chosen (the backlog's item 4), or as section 119: M3's gate, M4's plan check and short interview.
+
+## 129. Session 65, merged
+- **Merged** into `main` with the owner's OK (a merge commit). **The owner's choice:** the doubles physics session for the run level, not a livelier ball ("Merge, and yes. Let's do it here"): Session 66 on the same branch. The cruising leash stays off (not answered).

@@ -88,6 +88,16 @@
     // fastball speed fade from about 30); everyone gets back the league's average loss, so the mean stays 60.
     fade: { from: 30, speed: 1, velocity: 1 },
     relieverVelocity: 5, // relievers throw harder (MLB's relievers about 1 mph above starters; 10 points are 1.5 mph)
+    // Command by role (Session 65, Claude's default, the owner's ERA-gap list): starters throw more strikes than relievers, as MLB's
+    // do (Baseball-Reference 2022-2026: starters walk 7.5-8.3% of batters, relievers 9.0-9.7%; a pitcher who can't throw strikes
+    // doesn't last as a starter). Points added to his Command at birth by role (SP; every reliever role). Before, the league's
+    // starters walked 8.9% and its relievers 9.0%. His Aim leans on his Command's draw without this (so Aim's mix is the same
+    // in both roles).
+    roleCommand: { SP: 7, RP: -4 },
+    // ... and relievers have the better pitches (stuff over command; starters the reverse), so starters stay a little worse per
+    // inning than relievers, as MLB's (ERA 0.13-0.28 higher, K% 21.6-22.1 against 22.4-23.6): points added to each pitch's grade
+    // at birth by role. His Aim leans on the grades' draws without this.
+    roleGrades: { SP: -3, RP: 1 },
     // Stamina (Session 17's scale): starters as the test population; relievers about 25-40 pitches, a long man 45-55.
     stamina: { SP: [60, 12.2, 20, 99], LR: [28, 1.5, 25, 32], RP: [23.5, 1.5, 20, 28] },
     // Arsenal sizes (owner's choice, Session 2: starters 3-6, mostly 4, 6 very rarely; relievers 2-4, mostly 2, 4 very rarely).
@@ -299,8 +309,11 @@
     z.command = GEN.stuffCommand * zs + Math.sqrt(1 - GEN.stuffCommand * GEN.stuffCommand) * z.command;
     const rp = role !== 'SP';
     const v = {};
-    for (const k of keys) v[k] = clip(60 + level + GEN.sd * (k.startsWith('g:') ? GEN.gradeSd[k.slice(2)] || 1 : 1) * z[k]);
+    const gOff = GEN.roleGrades ? GEN.roleGrades[rp ? 'RP' : 'SP'] : 0;
+    for (const k of keys) v[k] = clip(60 + level + (k.startsWith('g:') ? gOff : 0) + GEN.sd * (k.startsWith('g:') ? GEN.gradeSd[k.slice(2)] || 1 : 1) * z[k]);
     v.velocity = clip(60 + level + (rp ? GEN.relieverVelocity : 0) + GEN.fade.velocity * (meanFade() - fadeOf(p.age)) + GEN.sd * z.velocity);
+    const cOff = GEN.roleCommand ? GEN.roleCommand[rp ? 'RP' : 'SP'] : 0;
+    v.command = clip(60 + level + cOff + GEN.sd * z.command);
     const st = GEN.stamina[role === 'SP' ? 'SP' : role === 'LR' ? 'LR' : 'RP'];
     p.ratings = { velocity: v.velocity, command: v.command, deception: v.deception,
       stamina: Math.round(Math.max(st[2], Math.min(st[3], rng.normal(st[0], st[1])))) };
@@ -314,12 +327,12 @@
     // Aim: pitchers whose stuff gets chases (Deception and grades) lean Nibbler, and from Session 34 (step 2.1e item 1b, owner's
     // choice) so do pitchers with good Command; cut at the quartiles (1 : 2 : 1). The noise's share allows for Command leaning
     // against the grades (stuffCommand), so the lean stays a standard normal.
-    const zc = [(v.deception - 60 - level) / GEN.sd].concat(p.pitches.map((t) => (v['g:' + t] - 60 - level) / GEN.sd));
+    const zc = [(v.deception - 60 - level) / GEN.sd].concat(p.pitches.map((t) => (v['g:' + t] - 60 - level - gOff) / GEN.sd));
     const chase = zc.reduce((a, b) => a + b, 0) / Math.sqrt(zc.length);
     const la = GEN.aimLean, lc = GEN.commandLean || 0;
     // rho: the chase-getters' lean with his Command's draw (each grade's with his stuff, x stuffCommand, over the chase sum's size).
     const rho = m * GEN.stuffCommand * (1 + vg + (m - 1) * vg * vg) / (Math.sqrt(1 + m + 2 * m * vg + m * (m - 1) * vg * vg) * Math.sqrt(m + 1));
-    const lean = la * chase + lc * (v.command - 60 - level) / GEN.sd;
+    const lean = la * chase + lc * (v.command - 60 - level - cOff) / GEN.sd;
     const za = -lean + Math.sqrt(Math.max(0, 1 - la * la - lc * lc - 2 * la * lc * rho)) * rng.normal(0, 1);
     p.tendencies = { aim: za < -0.674 ? 'Nibbler' : za > 0.674 ? 'Attacker' : 'Balanced' };
     p.potential = potentialOf(rng, p.age);

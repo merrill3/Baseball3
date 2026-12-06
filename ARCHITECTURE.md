@@ -347,7 +347,8 @@ How the code is organized and the rules every file follows. Decisions about what
 | `js/core/manager.js` | `hook`: the cruising lean (`hook.cruise` × (the league's runs for his outs − his runs), within ±`cruiseMax`) shifts both pull points; 0 while `cruise` is 0 |
 | `tools/realera.js` | `node tools/realera.js DIR` writes `tools/lib/realera.js` from saved Baseball-Reference (standard pitching, standard batting, starter pitching) and FanGraphs (starters, relievers) pages of 2022–2026 (the URLs are at the top of the file; the downloads stay outside the repo) |
 | `tools/lib/realera.js` | generated, numbers only: per season the league's level, starters' and relievers' ERA, K%, BB%, efficiency and share of innings; qualified pitchers' ERA and ERA+ spreads and bands; starters' (10+ starts) spreads; the selection by ERA+ band; workloads |
-| `tools/eraspread.js` | `node tools/eraspread.js [--seeds=1,...,6] [--jobs=4] [--set=PATH=VALUE] [--json=file]`: seeded seasons in parallel, every row of `realera.js` beside MLB's range (lowest–highest season); checks nothing |
+| `tools/eraspread.js` | `node tools/eraspread.js [--seeds=1,...,6] [--jobs=4] [--set=PATH=VALUE] [--json=file]`: seeded seasons in parallel, every row of `realera.js` (from Session 65 also the qualified hitters' AVG and SLG ladders, home runs and steals) beside MLB's range (lowest–highest season); checks nothing |
+| `tools/doubles.js` | `node tools/doubles.js DIR [--games=400] [--of=ANGLE,FEET] [--if=ANGLE,FEET] [--part=real,spray,cells]` (Session 65): where doubles come from, against saved Statcast balls in play in `DIR`: MLB's balls through the engine's fielding (doubles down the lines and in the gaps, who fields what), the spray near the lines, and doubles by exit speed and launch angle split into the mix and the rates; `--of`/`--if` try other corner fielders' spots; checks nothing |
 | `tools/lib/seasonreal.js` | the level rows at the new bands; per league: qualified pitchers, those under 3.00 and those at 5.00 or more |
 | `tools/calibrate.js` | the runs, AVG, OBP, SLG and home-run bands at MLB 2022–2026's |
 | `tools/tests/game.test.js` | the earned-run rule after the errors |
@@ -412,4 +413,5 @@ How the code is organized and the rules every file follows. Decisions about what
 - `node tools/genleague.js`: a generated league's make-up (M2 step 2.1a task 2); it checks nothing.
 - `node tools/overall.js` (M2 step 2.1a task 3): a generated league's overall spread; `--part=worth` re-measures the worth table `js/core/overall.js` reads (rerun it after a physics or tune change, then `--part=check`); it checks nothing.
 - From M2: `node tools/seasontest.js`, with its target.
-- `node tools/eraspread.js` (Session 64): the starters' ERA spread, workloads and the league's level over 6 seeded seasons (`--seeds=` for more) against MLB 2022–2026 (`tools/lib/realera.js`); about 80 s for 8 seasons on 4 processes; it checks nothing.
+- `node tools/eraspread.js` (Session 64): the starters' ERA spread, workloads, the qualified hitters (Session 65) and the league's level over 6 seeded seasons (`--seeds=` for more) against MLB 2022–2026 (`tools/lib/realera.js`); about 80 s for 8 seasons on 4 processes; it checks nothing.
+- `node tools/doubles.js DIR` (Session 65): where the engine's doubles fall short of MLB's, from saved Statcast balls in play; it checks nothing.

@@ -50,7 +50,7 @@ function perPlayer(rows, teamKey) {
 function pct(xs, p) { const s = xs.slice().sort((a, b) => a - b), i = (s.length - 1) * p, lo = Math.floor(i); return s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (i - lo); }
 const r2 = (x) => Math.round(x * 100) / 100, r1 = (x) => Math.round(x * 10) / 10, r3 = (x) => Math.round(x * 1000) / 1000;
 function spread(xs, dec) {
-  const f = dec === 0 ? Math.round : r2;
+  const f = dec === 0 ? Math.round : dec === 3 ? (x) => Math.round(x * 1000) / 1000 : r2;
   return { n: xs.length, best: null, p10: f(pct(xs, 0.1)), p25: f(pct(xs, 0.25)), p50: f(pct(xs, 0.5)), p75: f(pct(xs, 0.75)), p90: f(pct(xs, 0.9)),
     min: f(Math.min.apply(null, xs)), max: f(Math.max.apply(null, xs)), mean: f(xs.reduce((a, b) => a + b, 0) / xs.length) };
 }
@@ -61,7 +61,7 @@ function bands(xs, B) { const o = {}; for (const [k, f] of B) o[k] = xs.filter(f
 const out = { built: new Date().toISOString().slice(0, 10), seasons: SEASONS,
   sources: 'Baseball-Reference (www.baseball-reference.com) league standard pitching, standard batting and starter pitching pages; FanGraphs (www.fangraphs.com) league starters and relievers. Usage of tools/realera.js lists the URLs.',
   note: 'Qualified: 162+ innings. Starters: 10+ starts and at least half their games starts. ERA+ is Baseball-Reference\'s (park-adjusted). A traded pitcher counts once (his combined line). Percentiles are within each season; "pooled" pools the five seasons.',
-  league: {}, qualified: {}, starters: {}, selection: {}, workload: {} };
+  league: {}, qualified: {}, starters: {}, selection: {}, workload: {}, hitters: {} };
 const pool = { qE: [], qP: [], sE: [], sP: [] };
 for (const y of SEASONS) {
   const P = page('p' + y + '.html'), Bt = page('b' + y + '.html'), St = page('s' + y + '.html');
@@ -77,6 +77,17 @@ for (const y of SEASONS) {
     startersKPct: r1(100 * sta.SO / sta.TBF), relieversKPct: r1(100 * rel.SO / rel.TBF), startersBbPct: r1(100 * sta.BB / sta.TBF),
     relieversBbPct: r1(100 * rel.BB / rel.TBF), startersPaPerInning: r3(sta.TBF / ip(sta.IP.toFixed(1))), startersPitchesPerPa: r2(sta.Pitches / sta.TBF),
     ipPerStart: +sf.innings_per_start, pitchesPerStart: +sf.pitches_per_start };
+  // Qualified hitters (3.1 plate appearances a team game: 502): the tails of AVG and SLG, and the home-run leaders.
+  const hr = perPlayer(body(table(Bt, 'players_standard_batting')), 'team_name_abbr').map((r) => ({ pa: +r.b_pa, avg: +r.b_batting_avg,
+    slg: +r.b_slugging_perc, hr: +r.b_hr, sb: +r.b_sb }));
+  const qh = hr.filter((r) => r.pa >= 502), top = (xs, k) => xs.slice().sort((a, b) => b - a)[k - 1];
+  const hrs = hr.map((r) => r.hr), sbs = hr.map((r) => r.sb);
+  out.hitters[y] = { n: qh.length, avg: spread(qh.map((r) => r.avg), 3), slg: spread(qh.map((r) => r.slg), 3),
+    avgBest: r3(top(qh.map((r) => r.avg), 1)), avg300: qh.filter((r) => r.avg >= 0.2995).length, avgUnder240: qh.filter((r) => r.avg < 0.2395).length,
+    slgBest: r3(top(qh.map((r) => r.slg), 1)), slg600: qh.filter((r) => r.slg >= 0.5995).length, slg550: qh.filter((r) => r.slg >= 0.5495).length,
+    slg500: qh.filter((r) => r.slg >= 0.4995).length, hrBest: top(hrs, 1), hr5th: top(hrs, 5), hr40: hrs.filter((x) => x >= 40).length,
+    hr30: hrs.filter((x) => x >= 30).length, sbBest: top(sbs, 1), sb30: sbs.filter((x) => x >= 30).length };
+  for (const k of ['avg', 'slg']) delete out.hitters[y][k].best;
   // Starters' innings as starters (the starter page), for the selection.
   const sIp = {};
   const sP = {};
@@ -124,4 +135,5 @@ for (const y of SEASONS) {
   console.log('  starters ' + S.n + ': ERA median ' + S.era.p50 + ', mean ' + S.era.mean + ', innings-weighted ' + S.eraIpWeighted + '; ERA+ median ' + S.eraPlus.p50 +
     '; selection ' + JSON.stringify(out.selection[y]));
   console.log('  workload ' + JSON.stringify(out.workload[y]));
+  console.log('  hitters ' + JSON.stringify(out.hitters[y]));
 }
