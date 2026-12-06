@@ -97,7 +97,7 @@
     // ... and relievers have the better pitches (stuff over command; starters the reverse), so starters stay a little worse per
     // inning than relievers, as MLB's (ERA 0.13-0.28 higher, K% 21.6-22.1 against 22.4-23.6): points added to each pitch's grade
     // at birth by role. His Aim leans on the grades' draws without this.
-    roleGrades: { SP: -4, RP: 1 },
+    roleGrades: { SP: -3, RP: 1 },
     // Stamina (Session 17's scale): starters as the test population; relievers about 25-40 pitches, a long man 45-55.
     stamina: { SP: [60, 12.2, 20, 99], LR: [28, 1.5, 25, 32], RP: [23.5, 1.5, 20, 28] },
     // Arsenal sizes (owner's choice, Session 2: starters 3-6, mostly 4, 6 very rarely; relievers 2-4, mostly 2, 4 very rarely).
