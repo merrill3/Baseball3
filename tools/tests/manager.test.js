@@ -231,7 +231,7 @@ module.exports = function (t) {
     near(wild.zone, avg.zone, 0.03, 'Command does not move how often he aims in the zone');
   });
 
-  t.test('the starter\'s hook (Session 17): his pitch count against his Stamina, rarely a fourth time through, trouble this inning, not total runs', () => {
+  t.test('the starter\'s hook (Session 17): his pitch count against his Stamina, rarely a fourth time through, trouble this inning, total runs only a little (Session 67)', () => {
     const { B3, g } = setup({ pit: { stamina: 60 } });
     const cpu = B3.manager.cpu, team = g.teams[1], H = B3.tune.CPU.pull.hook;
     const d = () => ({ kind: 'change', side: 1, pitcher: team.pitcher, bullpen: team.bullpen.slice() });
@@ -251,9 +251,11 @@ module.exports = function (t) {
     const s75 = setup({ pit: { stamina: 75 } }), t75 = s75.g.teams[1];
     t75.live['HOM-SP'].pitches = S;
     assert.ok(s75.B3.manager.hook(s75.g, t75, 'HOM-SP') < 0.2, 'Stamina 75 at a 60\'s Stamina pitches');
-    // Total runs alone don't take him out; trouble this inning does, more readily as he tires.
+    // Total runs alone don't take him out early (Session 67: the cruising leash shortens it a little); trouble this inning
+    // does, more readily as he tires.
     live.pitches = Math.round(0.6 * S); live.runs = 6;
     assert.ok(hook() < 0.001, 'six runs over the game, a new inning: ' + hook());
+    live.runs = 0;
     g.halfPitches = 10; g.halfRuns = 0; g.bases = [null, null, null];
     live.pitches = S;
     assert.ok(hook() < 0.05, 'mid-inning at his Stamina, nobody on, no runs this inning: ' + hook());
@@ -283,6 +285,23 @@ module.exports = function (t) {
     // The count: never during a plate appearance.
     live.pitches = 200; team.pitcher = 'HOM-SP'; g.balls = 1;
     assert.strictEqual(cpu.change(d(), g), null, 'not in the middle of a plate appearance');
+  });
+
+  t.test('the cruising leash (Session 67, the owner\'s choice): fewer runs than the league\'s rate keep a starter longer, more pull him sooner; a veteran\'s longer leash is longer still', () => {
+    const { B3, g } = setup({ pit: { stamina: 60 } });
+    const team = g.teams[1], H = B3.tune.CPU.pull.hook, p = team.players['HOM-SP'];
+    const live = team.live['HOM-SP'], S = team.inp['HOM-SP'].pit.stamina;
+    const hook = () => B3.manager.hook(g, team, 'HOM-SP');
+    live.pitches = H.at * S; live.outs = 18;
+    p.age = 26; live.runs = 2; const par = hook(); // 4.4 a 27 outs: 2.9 for 18 outs, so 2 runs is a little under
+    live.runs = 0; const cruising = hook();
+    live.runs = 6; const hit = hook();
+    p.age = 34; live.runs = 0; const vet = hook();
+    live.runs = 6; const vetHit = hook();
+    assert.ok(cruising < par && par < hit, 'by runs: ' + [cruising, par, hit].map((x) => x.toFixed(3)));
+    assert.ok(cruising < 0.4 && hit > 0.6, 'a clear lean either way: ' + [cruising, hit].map((x) => x.toFixed(3)));
+    assert.ok(vet < cruising, 'a veteran cruising stays longer: ' + vet.toFixed(3) + ' against ' + cruising.toFixed(3));
+    near(vetHit, hit, 1e-9, 'a veteran hit hard goes as soon as anyone');
   });
 
   t.test('starters deeper in games (Session 17): the fade and the hook against MLB 2024, measured as tools/realstarters.js does', () => {

@@ -46,7 +46,9 @@ module.exports = function (reg) {
           if (n < 13) assert.ok(!o.reserves.some((id) => !!B3.staff.player(L, id).pitches === pit && !S.inj[id]), tm.id + ' day ' + S.day + ': a reserve could fill the 26');
         }
         for (const id of o.il) assert.ok(o.active.indexOf(id) >= 0, 'the injured list is part of the organization\'s active spots');
-        assert.strictEqual(new Set(o.active.concat(o.reserves)).size, 40, 'the organization stays 40');
+        // MLB's 40-man roster leaves out the 60-day list (B3.staff's emergency signings, Session 44; Session 67 fixed the test)
+        assert.strictEqual([...new Set(o.active.concat(o.reserves))].filter((id) => !(S.inj[id] && S.inj[id].list === 'IL60')).length <= 40, true, 'the 40-man roster stays 40 or under');
+        assert.ok(new Set(o.active.concat(o.reserves)).size >= 40, 'the organization keeps at least 40');
       }
     }
     assert.ok(S.injLog.length > 0 && S.moves.some((m) => m.kind === 'IL') && S.moves.some((m) => m.kind === 'activate'), 'injuries, placements and returns happen');

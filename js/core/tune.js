@@ -897,7 +897,12 @@
       // Stamina for each run under the league's rate, par runs a 27 outs, for his outs so far, and shrinks as much for each run
       // over, at most cruiseMax) would give MLB's spread by quality (ERA+ 140+ 90-93 pitches, under 85 84-86; 0.03 measured it),
       // but it counts total runs, which the owner's Session 16 hook leaves out: off (0) until the owner decides.
-      hook: { at: 1.04, width: 0.05, midAt: 1.25, midWidth: 0.04, trouble: 2.4, onBase: 0.3, fourth: 3, cruise: 0, par: 4.4, cruiseMax: 0.15 },
+      // Session 67 (the owner's choice: on, "especially if they're veterans"): cruise 0.01 within +-0.05 (Claude's default; 0.03
+      // within 0.15 made starts too dependent on runs: 94 pitches at 0 runs, 78 at 5+, MLB 2024 86.6 and 82.5; 0.01 gives 90.3
+      // and 83.1, as close to MLB's runs table as off); a veteran's longer leash (not the shorter one) and its cap x (1 + vet)
+      // at vetFull years old and over, rising from vetFrom (Claude's defaults).
+      hook: { at: 1.04, width: 0.05, midAt: 1.25, midWidth: 0.04, trouble: 2.4, onBase: 0.3, fourth: 3, cruise: 0.01, par: 4.4, cruiseMax: 0.05,
+        vet: 0.5, vetFrom: 29, vetFull: 33 },
       reliever: 1,         // a reliever comes out at this share of his Stamina's pitches
       relieverRuns: 3,
       oneInning: ['CL', 'SU'], // roles that pitch one inning: out when a new inning starts after 3 outs
