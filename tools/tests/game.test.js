@@ -158,6 +158,20 @@ module.exports = function (t) {
     assert.strictEqual(pas(g, 2, 0)[2].rbi, 0, 'no RBI on an error');
   });
 
+  t.test('earned runs: unearned once the inning would have ended without the errors (Session 64, rule 9.16)', () => {
+    const err = (g) => ({ code: 'E', bb: 'ground', fielder: 'SS', caught: false, batter: 1, runners: up(1)(g) });
+    const hr = (g) => ({ code: 'HR', bb: 'fly', fielder: 'LF', caught: false, batter: 4, runners: up(4)(g) });
+    const g = playGame(scripted({
+      // Two out, an error keeps the inning going, then a home run: both runs unearned (the error was the third out).
+      '1.0': ['K', 'K', err, hr, 'K'],
+      // One out, an error, then a two-run home run: the batter's run is earned, the runner's (on by the error) is not.
+      '2.0': ['K', err, hr, 'K', 'K']
+    }), { type: 'regular' });
+    const runs = (i) => pas(g, i, 0).flatMap((e) => e.sc);
+    eq(runs(1).map((x) => x.er), [0, 0]);
+    eq(runs(2).map((x) => x.er).sort(), [0, 1]);
+  });
+
   t.test('runs do not count on a double play that makes the third out', () => {
     const dp = (g) => ({ code: 'DP', bb: 'ground', fielder: 'SS', caught: false, batter: 0, runners: [0, null, 4] });
     // Top 1st: runners on first and third, one out, double play: no run. Top 2nd: the same with none out: the run counts, no RBI.

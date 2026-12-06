@@ -232,12 +232,15 @@ function targetReport(c) {
   // against real 2024-2026 (chase, whiffs, pitches per PA, starters' workloads, errors) now carry bands around the real numbers
   // in tools/lib/real.js (Claude's default): contact 74.7-74.9% of swings, 3.87-3.88 pitches per PA, 5.0-5.2 innings and 83-85
   // pitches a start, 0.50-0.53 errors a team-game; chase 28.5% (Statcast 2024, the zone padded by the ball).
+  // Session 64 (owner's choice: MLB 2022-2026's run level, reversing Session 22's livelier ball; the bands Claude's default, from
+  // tools/lib/realera.js): runs 4.35-4.55 [MLB's five seasons 4.28-4.62, mean 4.44], AVG, OBP, SLG and home runs the five seasons'
+  // range. These games are between generated teams' active players; the league as played (tools/eraspread.js) is the target.
   const rows = [
-    ['Runs per team-game', c.runs / tg, 4.6, 4.7, 2],
-    ['League AVG', c.h / c.ab, 0.25, 0.255, 3],
-    ['League OBP', (c.h + c.bb + c.hbp) / (c.ab + c.bb + c.hbp + c.sf), 0.318, 0.325, 3],
-    ['League SLG', c.tb / c.ab, 0.415, 0.425, 3],
-    ['Home runs per team-game', c.hr / tg, 1.25, 1.35, 2],
+    ['Runs per team-game', c.runs / tg, 4.35, 4.55, 2],
+    ['League AVG', c.h / c.ab, 0.243, 0.248, 3],
+    ['League OBP', (c.h + c.bb + c.hbp) / (c.ab + c.bb + c.hbp + c.sf), 0.312, 0.32, 3],
+    ['League SLG', c.tb / c.ab, 0.395, 0.414, 3],
+    ['Home runs per team-game', c.hr / tg, 1.07, 1.21, 2],
     ['Strikeout rate %', 100 * c.k / c.pa, 21.5, 23, 1],
     ['Walks % of PA', 100 * c.bb / c.pa, 8, 9, 1],
     ['Hit batters % of PA', 100 * c.hbp / c.pa, 1.0, 1.2, 2],

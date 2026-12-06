@@ -167,6 +167,7 @@
 
   function startHalf(g) {
     g.outs = 0; g.balls = 0; g.strikes = 0; g.halfRuns = 0; g.halfPitches = 0;
+    g.eOuts = 0; g.eIn = {}; // the earned-run rule's outs lost to errors this half, and each reliever's count on entering
     g.bases = [null, null, null];
     if (g.rules.placedRunner && g.inning > g.rules.innings) {
       // The runner on second is the batter before this inning's leadoff hitter. His run is unearned.
@@ -293,6 +294,7 @@
     f.pitcher = id;
     f.used.push(id);
     f.live[id] = newLive();
+    if (g.eIn) g.eIn[id] = g.eOuts || 0; // a reliever gets no benefit from the errors before he came in (MLB rule 9.16(i))
     // A pitcher who comes in before the half's first pitch takes over the placed runner (review fix, step 1.4).
     if (g.halfPitches === 0) for (const r of g.bases) if (r && r.placed) r.resp = id;
   }
@@ -364,11 +366,15 @@
   }
 
   // A run is earned unless its runner reached on an error, was the placed runner, or scored on an error
-  // play (unearned: true). The full rule (replaying the inning without the errors) waits for M2.
+  // play (unearned: true), or it scored after the inning would have ended without the errors (MLB's rule 9.16(a),
+  // Session 64): a batter who reached on an error counts as an out for this, so once the half's outs plus those
+  // reach three, every later run is unearned. For a run charged to a reliever only the errors since he came in
+  // count (rule 9.16(i)); the pitcher charged with a runner who scores after he left keeps every error of the half.
   function scoreRun(g, pa, runner, unearned) {
     g.score[g.half]++;
     g.halfRuns++;
-    pa.sc.push({ r: runner.id, p: runner.resp, er: runner.earned && !unearned ? 1 : 0 });
+    const lost = (g.eOuts || 0) - ((g.eIn && g.eIn[runner.resp]) || 0); // a game saved before Session 64 has neither
+    pa.sc.push({ r: runner.id, p: runner.resp, er: runner.earned && !unearned && g.outs + lost < 3 ? 1 : 0 });
     fld(g).live[runner.resp].runs++;
     if (g.half === 1 && g.inning >= g.rules.innings && g.score[1] > g.score[0]) g.walkoff = true;
   }
@@ -503,6 +509,7 @@
     let br = null;
     if (play.batter > 0) {
       br = { id: pa.b, resp: pa.p, earned: play.code !== 'E' };
+      if (play.code === 'E') g.eOuts = (g.eOuts || 0) + 1; // an out the error took away (the earned-run rule)
       if (play.code === 'FC') {
         for (let i = 0; i < 3; i++) if (before[i] && dest[i] === 0) { br.resp = before[i].resp; break; }
       }
