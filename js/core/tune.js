@@ -527,9 +527,12 @@
                        // 99: a pop-up drifts the other way no further than a high fly ball, so fewer slice foul)
     sprayAng: 0,       // degrees toward the opposite field per degree of launch angle above sprayMid (toward the pull side below it,
     sprayMid: 15,      // within 30 degrees either way; Session 21 hook, at no effect: the Session 22 fit found 0.04)
-    twoStrike: [0.75, 2], // with two strikes a hitter shortens up (step 1.4; Session 12, was 0.64: MLB 2024 whiffs 25.9% of
+    twoStrike: [0.80, 2], // with two strikes a hitter shortens up (step 1.4; Session 12, was 0.64: MLB 2024 whiffs 25.9% of
                        // swings before two strikes and 24.5% with two): [share of his *where* spread, mph of bat
-                       // speed he gives up (step 1.5; it was 4% of exit speed)]
+                       // speed he gives up (step 1.5; it was 4% of exit speed)]. Session 65 (Claude's default): 0.80, was 0.75,
+                       // for the league's strikeouts: K 21.2% [MLB 2022-2026 22.1-22.7], now 22.5 (starters 22.0 [21.6-22.1],
+                       // relievers 23.1 [22.4-23.6]); two-strike whiffs were 21.8% of swings [24.5]. The bat speed stays 2: at 1
+                       // the runs came back through home runs (1.28 a team-game [1.07-1.21]), as with a livelier ball
     shapeSd: [0.12, 0], // the shape's counterweight (step 1.4, owner's choice: value-neutral): share of the
                        // *where* spread taken off per unit of ground-ball shape (easier to square up), and
                        // added per unit of fly-ball shape (harder). Session 19, with the 8-degree shape: refitted (was
@@ -734,7 +737,10 @@
     // 2.3; attempts 2.0% of times on first under 25.5 ft/s, 12.8% at 27.5-28.5, 26.3% past 29.5].
     // Session 28: rate x 0.93 (was 0.09 / 0.05): the generated league's Speed leans by position sent more runners (1.04 attempts
     // a team-game [0.8-1]).
-    steal: { min: [0.68, 0.78], full: [0.85, 0.92], rate: [0.084, 0.047], twoOut: 0.6, judge: 0.8, green: 0.42 },
+    // Session 65 (Claude's default): rate x 0.8 (was 0.084 / 0.047): the league as played tried 1.10 steals a team-game [MLB
+    // 2022-2026 0.68-0.94; 0.88-0.94 since the 2023 rules], now 0.92 at 80-81% safe [75.4-80.2]; the leader 64 [41-73] (was 73),
+    // 19 players with 30+ [6-24] (was 29).
+    steal: { min: [0.68, 0.78], full: [0.85, 0.92], rate: [0.067, 0.038], twoOut: 0.6, judge: 0.8, green: 0.42 },
     // Tag-ups (step 1.4): the lead runner goes when he judges his chance (B3.ball.tagupOdds, plus his own
     // Baserunning error) is at least this, from second or from third.
     tagup: { need: { 2: 0.8, 3: 0.6 } },
