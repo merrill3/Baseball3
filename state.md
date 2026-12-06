@@ -529,3 +529,16 @@ Branch `ccr-6b3e63a7-r3yvkz` (not merged). The owner: OK to merge; the cruising 
 
 ## 132. Session 66, merged
 - **Merged** into `main` with the owner's OK (a merge commit). The cruising leash stays off (not answered). Next as section 131: M3's gate, M4's plan check and short interview.
+
+## 133. Session 67 (Dec 6, 2026; branch `ccr-491e5621-bj1hot`, started from `main`): the cruising leash, M4's plan check
+- **The owner's answer:** the cruising leash, "Yes! Especially if they're veterans." Then M3's gate and M4's plan check as section 119.
+- **Found first:** Session 66's merge commit named docs version 206 and a new Stopped at, but only state.md changed; plan.md still said 205 and "not merged yet". Fixed here (version 207).
+- **The leash** (Claude's defaults for the sizes): on, `hook.cruise` 0.01 within ±0.05; a veteran's longer leash (and its cap) × 1 at 29 to × 1.5 at 33+, the shorter leash the same at every age. 0.03 (Session 64's measure) failed the Session 17 test against MLB 2024's exits by runs (94 pitches at 0 runs, 78 at 5+ [86.6, 82.5]); 0.01 gives 90.3 and 83.1. 8 seasons: runs 4.37, ERA 4.00, qualified 45 [44–58], the qualified ERA bands inside MLB's; details in DESIGN.md section 7.
+- **Tests:** the hook test's wording (total runs count a little now) and a new cruising test (by runs and by age); the injury test's "organization stays 40" was wrong when a player is on the 60-day list (MLB's 40-man rule, Session 44's signings): the new path met it on day 43; the test now counts the 40-man roster without the 60-day list. test.js (209) passes; gametest 1000 7 and seasontest `all checks passed`; boot-check passes at both sizes.
+- **M4's plan check and plan** written in docs/plan.md ("M4: Playable game view"): the engine's decisions are ready for a person; missing are difficulty, a franchise game played by hand (`playDay` plays the whole day), Quick Game's page, Settings' Playing group, the figures' look. Doc drift: sound in M8 (DESIGN.md section 2) against M4 (the roadmap, Session 51). Two questions for the owner: the figures' look, sound in M4 or M8.
+- **M3's gate:** open (the owner clicks around).
+- **Not merged:** waiting for the owner's OK.
+
+## 134. Hand-off for Session 68
+Branch `ccr-491e5621-bj1hot` (not merged). The owner: OK to merge; M4's two questions (docs/plan.md, "M4: Playable game view", Open questions); M3's gate. Then step 4.1.
+
