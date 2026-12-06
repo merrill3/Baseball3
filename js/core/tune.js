@@ -580,7 +580,10 @@
     drag: 0.00158,     // air drag per foot for 2024's ball (step 1.5: 0.00165; before that 0.0018; Session 21: 0.00161; Session 23: refitted
                        // with the hook spin below, on the same air balls from 6 degrees: the distance gap by launch angle x direction
                        // 18.7 -> 5.4 ft, home runs 369 [369])
-    live: 0.980,       // the league's ball: its drag is drag x live (owner's choice, Session 22: a livelier ball, near 2019's, so the
+    live: 1.0,         // the league's ball: its drag is drag x live. Session 64 (owner's choice: the run level of MLB 2022-2026, reversing
+                       // Session 22's livelier ball): 1, MLB 2024's own ball. The league as played (tools/eraspread.js, 8 seasons) scores
+                       // about 4.4 runs a team-game [MLB 2022-2026 4.28-4.62], .243 / .317 / .394, 1.2 home runs. Before:
+                       // (owner's choice, Session 22: a livelier ball, near 2019's, so the
                        // league scores 4.6-4.7 runs with more home runs and SLG than the bands; 1 is the 2024 ball the flight was
                        // fitted on, which tools/replay.js uses for real balls). Rated teams at 1 / 0.981 / 0.969 / 0.95 / 0.932:
                        // runs 3.89 / 4.15 / 4.35 / 4.67 / 5.00, AVG .234 / .239 / .242 / .248 / .254, home runs 1.14 / 1.29 / 1.43 /
@@ -879,7 +882,11 @@
       // middle of one z = (x - midAt) / midWidth + trouble x (runs this inning + onBase x runners on); + fourth when the batter
       // due up would face him a fourth time. Claude's defaults, fitted with tools/starters.js to MLB 2024's exits (DESIGN.md
       // section 10).
-      hook: { at: 1, width: 0.05, midAt: 1.25, midWidth: 0.04, trouble: 2.4, onBase: 0.3, fourth: 3 },
+      // Session 64 (Claude's defaults, the owner's ERA recalibration): at 1 -> 1.04 and cruise 0.03 (the leash grows 0.03 of his
+      // Stamina for each run under the league's rate, par runs a 27 outs, for his outs so far, and shrinks as much for each run over,
+      // at most cruiseMax), so rotation regulars throw MLB's 90-92 pitches a start and the best starters go deepest (MLB 2022-2026 by
+      // ERA+: 140+ 90-93 pitches and 5.7-6.0 innings, under 85 84-86 and 5.3-5.4).
+      hook: { at: 1.04, width: 0.05, midAt: 1.25, midWidth: 0.04, trouble: 2.4, onBase: 0.3, fourth: 3, cruise: 0.03, par: 4.4, cruiseMax: 0.15 },
       reliever: 1,         // a reliever comes out at this share of his Stamina's pitches
       relieverRuns: 3,
       oneInning: ['CL', 'SU'], // roles that pitch one inning: out when a new inning starts after 3 outs
