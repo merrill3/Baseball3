@@ -542,3 +542,6 @@ Branch `ccr-6b3e63a7-r3yvkz` (not merged). The owner: OK to merge; the cruising 
 ## 134. Hand-off for Session 68
 Branch `ccr-491e5621-bj1hot` (not merged). The owner: OK to merge; M4's two questions (docs/plan.md, "M4: Playable game view", Open questions); M3's gate. Then step 4.1.
 
+## 135. Session 67, merged
+- **Merged** into `main` with the owner's OK (a merge commit). **The owner's request** for next week (not now, because of the calibration): a Bat Control rating for hitters (hitting toward the gaps) and creative pitcher ratings. Claude's suggestions are in docs/plan.md's backlog ("New ratings, next week"): Bat Control (taking Launch's spray control), and for pitchers Tunnel, Reinvention, Stretch, Rubber Arm, Poker Face, Extension, Thin Air. M4's two questions and M3's gate still open.
+
