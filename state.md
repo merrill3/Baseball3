@@ -545,3 +545,7 @@ Branch `ccr-491e5621-bj1hot` (not merged). The owner: OK to merge; M4's two ques
 ## 135. Session 67, merged
 - **Merged** into `main` with the owner's OK (a merge commit). **The owner's request** for next week (not now, because of the calibration): a Bat Control rating for hitters (hitting toward the gaps) and creative pitcher ratings. Claude's suggestions are in docs/plan.md's backlog ("New ratings, next week"): Bat Control (taking Launch's spray control), and for pitchers Tunnel, Reinvention, Stretch, Rubber Arm, Poker Face, Extension, Thin Air. M4's two questions and M3's gate still open.
 
+
+## 136. Session 67, later (Dec 6, 2026): value-neutral rule dropped
+
+The owner dropped the rule that tendencies (Aggressiveness, Swing path, Aim) and pitch shapes must be value-neutral: different combinations of ratings, and later systems (spin rate, mechanics, strategy), may make them worth something, as an extra layer. Docs only: DESIGN.md section 10 notes (Aggressiveness, Swing path, Aim, Arsenal shape, the overall's "left out" line) and a backlog entry in docs/plan.md; Docs version 209. No code changed; the built counterweights stay until a calibration session revisits them. Owner to click Sync now.
