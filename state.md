@@ -513,3 +513,19 @@ Branch `ccr-6b3e63a7-r3yvkz` (not merged). The owner: OK to merge; the run level
 
 ## 129. Session 65, merged
 - **Merged** into `main` with the owner's OK (a merge commit). **The owner's choice:** the doubles physics session for the run level, not a livelier ball ("Merge, and yes. Let's do it here"): Session 66 on the same branch. The cruising leash stays off (not answered).
+
+## 130. Session 66 (Dec 6, 2026; branch `ccr-6b3e63a7-r3yvkz`, after Session 65's merge): the doubles session
+- **The request** (the owner): "Merge, and yes. Let's do it here": Session 65 merged, then the doubles session (the backlog's item 4) for the run level, not a livelier ball.
+- **Found:** per ball of each type, the engine's own balls made MLB's hits but not its doubles (grounders 1.3% [2.87], fly balls 2.6% [4.7], line drives 16.6% [18.3]); the corner infielders took everything but balls right on the lines (a 100-mph grounder 38–42° off center was always an out) and the outfielders caught too many fly balls and cut off gap balls. MLB's own balls replayed (`tools/doubles.js`) can't settle the lines (Statcast records grounders where fielded).
+- **Changed** (Claude's defaults, fitted with a scratch probe on generated teams, 2,000–4,000 games a trial): the corner infielders 4° farther from the lines (first base 33°, third base −32°; `B3.data.FIELD.pos`), the outfielders' read 0.1 s longer (LF/RF 0.52, CF 0.46; `B3.tune.POS`). Tried and not kept: deeper or wider corner outfielders, a wider spray, more pull, shade 0, a slower roll; corner outfielders at 270 ft (as good, but shallower than MLB's).
+- **Results** (8 seasons): runs 4.42 [4.28–4.62], .242 / .314 / .401, doubles 1.59 [1.54–1.69], triples 0.15 [0.13–0.15], ERA 4.04, starters 4.07, relievers 4.00; .600 SLG 1 a season [1–3], best SLG .606; qualified starters' ERA inside MLB's range throughout.
+- **Reported:** fly balls' singles half MLB's; the engine's own spray bunches toward the middle (air balls to center 45.0% [39.0]), so MLB's own air balls now fall in a little more than MLB's (.345 to center [.317]): a spray refit later. Starters minus relievers 0.07 [0.13–0.28]; 198 qualified hitters [129–145].
+- **Also:** WAR's fielding table re-measured; the calibration (runs 4.14, doubles 1.56, equal value as Session 65, step tables not re-fit).
+- **Tests:** test.js (208) passes; gametest 1000 7 and seasontest `all checks passed`; boot-check passes at both sizes.
+- **Not merged:** waiting for the owner's OK.
+
+## 131. Hand-off for Session 67
+Branch `ccr-6b3e63a7-r3yvkz` (not merged). The owner: OK to merge; the cruising leash, yes or no. Then as section 119: M3's gate (the owner clicks around), M4's plan check and short interview. Not scheduled (the backlog): roster churn (item 5), a spray refit (item 4's leftover).
+
+## 132. Session 66, merged
+- **Merged** into `main` with the owner's OK (a merge commit). The cruising leash stays off (not answered). Next as section 131: M3's gate, M4's plan check and short interview.

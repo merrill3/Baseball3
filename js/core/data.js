@@ -48,7 +48,7 @@
     // Where fielders stand for an average batter (spray in degrees, plus toward right field; feet from home).
     pos: {
       P: [0, 56], C: [0, -3],
-      '1B': polar(104, 37), '2B': polar(148, 14), SS: polar(148, -13), '3B': polar(104, -36),
+      '1B': polar(104, 33), '2B': polar(148, 14), SS: polar(148, -13), '3B': polar(104, -32),
       LF: polar(282, -31), CF: polar(325, 0), RF: polar(282, 31)
     },
     // Degrees fielders shift toward a batter's pull side. Session 23 (Claude's default): the outfield refitted on Statcast 2024's
@@ -57,6 +57,10 @@
     // 282 ft and center field at 325 (were 27 at 290 and 318), shaded 2 degrees the other way (was 4 toward the pull side). Before,
     // the opposite-field corner stood too near center (he fielded 35.6% of MLB's air balls against 28.3%) and left the line open.
     // The infield keeps 3 (owner's choice, Session 23).
+    // Session 66 (Claude's default, the doubles session): the corner infielders 4 degrees farther from the lines (were 37 and -36),
+    // fitted on the engine's own balls by type (singles and doubles per ground ball, line drive and fly ball against Statcast 2024's
+    // 12 Wednesdays) with the outfielders' read (B3.tune.POS): grounders down the lines get by for doubles, as MLB's (2.4% of
+    // grounders [2.87], were 1.3), and the pull-side corner fields 23.7% of grounders [26.8], was 20.5.
     shade: { infield: 3, outfield: -2 }
   };
   // The fence's distance at a spray angle: the standard park's (symmetric), or a park's own (M2 step 2.1b, Session 31:
