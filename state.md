@@ -492,3 +492,6 @@ Branch `ccr-9e5f5e3f-nu48hp`, merged into `main`. Then as section 119: the owner
 
 ## 125. Hand-off for Session 65
 Branch `ccr-6b3e63a7-r3yvkz` (not merged). The owner: OK to merge; the cruising leash, yes or no (DESIGN.md section 7, "Starters' ERA spread"). Then as section 119: M3's gate, M4's plan check and short interview. The backlog's "After the ERA recalibration" lists the next steps for the starters (Command by role; a rotation leash by results).
+
+## 126. Session 64, merged
+- **Merged** into `main` with the owner's OK (a merge commit). The cruising leash stays off (the owner has not answered). **The owner's next request:** calibrate four of the remaining gaps (not the one-season ERA outlier): the qualifiers, bad starters' share of innings, strikeouts / doubles / steals, and .600-SLG hitters.
