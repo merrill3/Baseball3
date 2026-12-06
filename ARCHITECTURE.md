@@ -338,6 +338,20 @@ How the code is organized and the rules every file follows. Decisions about what
 | `tools/tests/staff.test.js` | the starter back in the rotation as the cover trading jobs again; 27 on hand with 14 hitters; a month of random hand moves with every part yours, each move and day checked (each pitcher once, 26, 13 pitchers, saved as played); the hand-moves test's conditions are now checked, not skipped |
 | `tools/e2e/save-check.js` | a team color with markup is refused (nothing runs); Back after Restore from Settings returns to the page before |
 
+**Changed by the ERA recalibration (Session 64, the owner's request before M4; DESIGN.md section 7, "MLB 2022-2026's level" and "Starters' ERA spread")**
+
+| File | What changed |
+|---|---|
+| `js/core/tune.js` | `BALL.live` 0.980 → 1 (MLB 2024's own ball; owner's choice); `CPU.pull.hook.at` 1 → 1.04; new `hook.cruise` (0: off), `par`, `cruiseMax` |
+| `js/core/game.js` | the full earned-run rule (MLB rule 9.16): `g.eOuts` counts the half's batters who reached on an error, `g.eIn[id]` its count when a reliever came in; `scoreRun` makes a run unearned once `g.outs` plus the errors that count for its pitcher reach 3 (a game saved without them counts none) |
+| `js/core/manager.js` | `hook`: the cruising lean (`hook.cruise` × (the league's runs for his outs − his runs), within ±`cruiseMax`) shifts both pull points; 0 while `cruise` is 0 |
+| `tools/realera.js` | `node tools/realera.js DIR` writes `tools/lib/realera.js` from saved Baseball-Reference (standard pitching, standard batting, starter pitching) and FanGraphs (starters, relievers) pages of 2022–2026 (the URLs are at the top of the file; the downloads stay outside the repo) |
+| `tools/lib/realera.js` | generated, numbers only: per season the league's level, starters' and relievers' ERA, K%, BB%, efficiency and share of innings; qualified pitchers' ERA and ERA+ spreads and bands; starters' (10+ starts) spreads; the selection by ERA+ band; workloads |
+| `tools/eraspread.js` | `node tools/eraspread.js [--seeds=1,...,6] [--jobs=4] [--set=PATH=VALUE] [--json=file]`: seeded seasons in parallel, every row of `realera.js` beside MLB's range (lowest–highest season); checks nothing |
+| `tools/lib/seasonreal.js` | the level rows at the new bands; per league: qualified pitchers, those under 3.00 and those at 5.00 or more |
+| `tools/calibrate.js` | the runs, AVG, OBP, SLG and home-run bands at MLB 2022–2026's |
+| `tools/tests/game.test.js` | the earned-run rule after the errors |
+
 ## The engine (M1; step 1.1 built the rules and the loop)
 - **One engine for every game.** Simulated games, games you play, Quick Game, spring, All-Star and postseason games all run through the same code and the same physics.
 - **Decision points.** The engine stops at each choice: the pitch (type and target), the swing (take, or swing with a timing offset), a steal, a tag-up, a pitching change. In a simulated game the CPU answers every one. In a game you play, your side's choices come from your input, and the rest is unchanged.
@@ -398,3 +412,4 @@ How the code is organized and the rules every file follows. Decisions about what
 - `node tools/genleague.js`: a generated league's make-up (M2 step 2.1a task 2); it checks nothing.
 - `node tools/overall.js` (M2 step 2.1a task 3): a generated league's overall spread; `--part=worth` re-measures the worth table `js/core/overall.js` reads (rerun it after a physics or tune change, then `--part=check`); it checks nothing.
 - From M2: `node tools/seasontest.js`, with its target.
+- `node tools/eraspread.js` (Session 64): the starters' ERA spread, workloads and the league's level over 6 seeded seasons (`--seeds=` for more) against MLB 2022–2026 (`tools/lib/realera.js`); about 80 s for 8 seasons on 4 processes; it checks nothing.

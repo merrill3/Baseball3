@@ -882,11 +882,12 @@
       // middle of one z = (x - midAt) / midWidth + trouble x (runs this inning + onBase x runners on); + fourth when the batter
       // due up would face him a fourth time. Claude's defaults, fitted with tools/starters.js to MLB 2024's exits (DESIGN.md
       // section 10).
-      // Session 64 (Claude's defaults, the owner's ERA recalibration): at 1 -> 1.04 and cruise 0.03 (the leash grows 0.03 of his
-      // Stamina for each run under the league's rate, par runs a 27 outs, for his outs so far, and shrinks as much for each run over,
-      // at most cruiseMax), so rotation regulars throw MLB's 90-92 pitches a start and the best starters go deepest (MLB 2022-2026 by
-      // ERA+: 140+ 90-93 pitches and 5.7-6.0 innings, under 85 84-86 and 5.3-5.4).
-      hook: { at: 1.04, width: 0.05, midAt: 1.25, midWidth: 0.04, trouble: 2.4, onBase: 0.3, fourth: 3, cruise: 0.03, par: 4.4, cruiseMax: 0.15 },
+      // Session 64 (Claude's default, the owner's ERA recalibration): at 1 -> 1.04, so rotation regulars throw nearer MLB 2022-2026's
+      // 90-92 pitches a start (28+ starts) and more of them reach 162 innings. Cruising (cruise > 0: the leash grows cruise x his
+      // Stamina for each run under the league's rate, par runs a 27 outs, for his outs so far, and shrinks as much for each run
+      // over, at most cruiseMax) would give MLB's spread by quality (ERA+ 140+ 90-93 pitches, under 85 84-86; 0.03 measured it),
+      // but it counts total runs, which the owner's Session 16 hook leaves out: off (0) until the owner decides.
+      hook: { at: 1.04, width: 0.05, midAt: 1.25, midWidth: 0.04, trouble: 2.4, onBase: 0.3, fourth: 3, cruise: 0, par: 4.4, cruiseMax: 0.15 },
       reliever: 1,         // a reliever comes out at this share of his Stamina's pitches
       relieverRuns: 3,
       oneInning: ['CL', 'SU'], // roles that pitch one inning: out when a new inning starts after 3 outs

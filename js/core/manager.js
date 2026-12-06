@@ -34,9 +34,9 @@
     const H = C().pull.hook, live = team.live[id];
     const next = g.teams[1 - g.teams.indexOf(team)], due = next.lineup[next.spot];
     const x = load(team, id), on = g.bases.filter((b) => b).length;
-    // Cruising (Session 64): a starter who has allowed fewer runs than the league's rate for his outs gets a longer leash,
-    // one who has allowed more a shorter one, as MLB's managers do (MLB 2022-2026: starters with an ERA+ of 140+ throw
-    // 90-93 pitches a start, those under 85 throw 84-86).
+    // Cruising (Session 64; off while H.cruise is 0, the owner's Session 16 hook counts no total runs): a starter who has
+    // allowed fewer runs than the league's rate for his outs would get a longer leash, one who has allowed more a shorter one,
+    // as MLB's managers do (MLB 2022-2026: starters with an ERA+ of 140+ throw 90-93 pitches a start, under 85 84-86).
     const lean = Math.max(-H.cruiseMax, Math.min(H.cruiseMax, H.cruise * (H.par * live.outs / 27 - live.runs)));
     let z = g.halfPitches ? (x - H.midAt - lean) / H.midWidth + H.trouble * (g.halfRuns + H.onBase * on) : (x - H.at - lean) / H.width;
     if (live.seen && (live.seen[due] || 0) >= 3) z += H.fourth;

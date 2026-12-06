@@ -74,6 +74,8 @@ for (const y of SEASONS) {
     kPct: r1(100 * +bf.SO / PA), bbPct: r1(100 * +bf.BB / PA), hbpPct: r2(100 * +bf.HBP / PA),
     era: +pf.earned_run_avg, fip: +pf.fip, paPerInning: r3(+pf.batters_faced / ip(pf.IP)), earnedShare: r3(+pf.ER / +pf.R),
     startersEra: r2(sta.ERA), relieversEra: r2(rel.ERA), startersIpShare: r3(sta.IP / (sta.IP + rel.IP)),
+    startersKPct: r1(100 * sta.SO / sta.TBF), relieversKPct: r1(100 * rel.SO / rel.TBF), startersBbPct: r1(100 * sta.BB / sta.TBF),
+    relieversBbPct: r1(100 * rel.BB / rel.TBF), startersPaPerInning: r3(sta.TBF / ip(sta.IP.toFixed(1))), startersPitchesPerPa: r2(sta.Pitches / sta.TBF),
     ipPerStart: +sf.innings_per_start, pitchesPerStart: +sf.pitches_per_start };
   // Starters' innings as starters (the starter page), for the selection.
   const sIp = {};

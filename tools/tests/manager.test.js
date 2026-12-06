@@ -241,8 +241,10 @@ module.exports = function (t) {
     live.pitches = Math.round(0.6 * S);
     assert.ok(hook() < 0.001, 'a fresh starter stays: ' + hook());
     assert.strictEqual(cpu.change(d(), g), null, 'and the CPU keeps him');
+    live.pitches = H.at * S; // Session 64: the pull point at 1.04 x his Stamina's pitches (was 1)
+    near(hook(), 0.5, 0.01, 'at the pull point, half the time');
     live.pitches = S;
-    near(hook(), 0.5, 0.01, 'at his Stamina\'s pitches, half the time');
+    assert.ok(hook() > 0.2 && hook() < 0.5, 'at his Stamina\'s pitches, less often: ' + hook());
     live.pitches = Math.round(1.3 * S);
     assert.ok(hook() > 0.99 && cpu.change(d(), g), 'well past them he comes out');
     // A higher Stamina keeps him in longer at the same pitch count.

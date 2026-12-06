@@ -77,9 +77,10 @@ module.exports = function (t) {
     const fl = (la, pull) => B3.ball.flight({ ev: 95, la: la, sp: -pull, pull: pull }).land.r;
     assert.ok(fl(14, 30) < fl(14, -20) - 25, 'a pulled 14-degree liner dives: ' + fl(14, 30).toFixed(0) + ' against ' + fl(14, -20).toFixed(0));
     assert.ok(Math.abs(fl(32, 30) - fl(32, 0)) < 3, 'no hook at 32 degrees');
-    const L = loadCore(); // the league's livelier ball (owner's choice, Session 22) carries it farther
-    // Session 39: BALL.live 0.98 (was 0.96): 391.0 ft against 387.2 (it was 395.9).
-    assert.ok(L.ball.flight({ ev: 100, la: 28, sp: 0 }).land.r > B3.ball.flight({ ev: 100, la: 28, sp: 0 }).land.r + 3, 'the league ball carries farther');
+    // Session 64 (owner's choice, reversing Session 22's livelier ball): the league's ball is 2024's, so it carries the same.
+    const L = loadCore();
+    assert.strictEqual(L.tune.BALL.live, 1, 'the league plays 2024\'s ball');
+    assert.strictEqual(L.ball.flight({ ev: 100, la: 28, sp: 0 }).land.r, B3.ball.flight({ ev: 100, la: 28, sp: 0 }).land.r, 'the league ball carries as 2024\'s');
     let last = 0;
     for (let ev = 70; ev <= 110; ev += 5) {
       const r = B3.ball.flight({ ev: ev, la: 28, sp: 20 }).land.r;

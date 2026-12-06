@@ -33,14 +33,14 @@ function one(seed) {
   const L = B3.league.create(seed), S = B3.season.create(L, {});
   const opening = {};
   for (const t of L.teams) for (const id of S.org[t.id].rot) opening[id] = 1;
-  const role = { s: { outs: 0, ER: 0, R: 0 }, r: { outs: 0, ER: 0, R: 0 } }, startOuts = {}, startP = {};
+  const role = { s: { outs: 0, ER: 0, R: 0, BF: 0, BB: 0, K: 0, P: 0 }, r: { outs: 0, ER: 0, R: 0, BF: 0, BB: 0, K: 0, P: 0 } }, startOuts = {}, startP = {};
   let starts = 0, startsOutside = 0, startPitches = 0;
   const build = B3.box.build;
   B3.box.build = function (g) {
     const b = build(g);
     for (const t of b.teams) for (const p of t.pitching) {
       const k = p.GS ? 's' : 'r';
-      role[k].outs += p.outs; role[k].ER += p.ER; role[k].R += p.R;
+      role[k].outs += p.outs; role[k].ER += p.ER; role[k].R += p.R; role[k].BF += p.BF; role[k].BB += p.BB; role[k].K += p.K; role[k].P += p.P;
       if (p.GS) { startOuts[p.id] = (startOuts[p.id] || 0) + p.outs; startP[p.id] = (startP[p.id] || 0) + p.P; starts++; startPitches += p.P; if (!opening[p.id]) startsOutside++; }
     }
     return b;
@@ -60,6 +60,8 @@ function one(seed) {
     kPct: 100 * bat.K / bat.PA, bbPct: 100 * bat.BB / bat.PA, hbpPct: 100 * bat.HBP / bat.PA, sbAtt: (bat.SB + bat.CS) / G, sbPct: 100 * bat.SB / Math.max(1, bat.SB + bat.CS),
     era: C.ERA, earnedShare: ER / RA, paPerInning: 3 * BF / OUTS, pitchesPerPa: NP / BF, startersEra: 27 * role.s.ER / role.s.outs, relieversEra: 27 * role.r.ER / role.r.outs,
     startersIpShare: role.s.outs / (role.s.outs + role.r.outs), ipPerStart: role.s.outs / 3 / starts, pitchesPerStart: startPitches / starts,
+    startersKPct: 100 * role.s.K / role.s.BF, relieversKPct: 100 * role.r.K / role.r.BF, startersBbPct: 100 * role.s.BB / role.s.BF,
+    relieversBbPct: 100 * role.r.BB / role.r.BF, startersPaPerInning: 3 * role.s.BF / role.s.outs, startersPitchesPerPa: role.s.P / role.s.BF,
     startsOutside: startsOutside / starts, rows: rows };
 }
 
@@ -92,6 +94,10 @@ function summary(seasons) {
   line('starters\' ERA', (s) => s.startersEra, Lg('startersEra'), f2); line('relievers\' ERA', (s) => s.relieversEra, Lg('relieversEra'), f2);
   line('starters minus relievers', (s) => s.startersEra - s.relieversEra, (y) => R.league[y].startersEra - R.league[y].relieversEra, f2);
   line('starters\' share of innings', (s) => s.startersIpShare, Lg('startersIpShare'), f3);
+  line('starters\' K %', (s) => s.startersKPct, Lg('startersKPct'), f1); line('relievers\' K %', (s) => s.relieversKPct, Lg('relieversKPct'), f1);
+  line('starters\' BB %', (s) => s.startersBbPct, Lg('startersBbPct'), f1); line('relievers\' BB %', (s) => s.relieversBbPct, Lg('relieversBbPct'), f1);
+  line('starters\' batters an inning', (s) => s.startersPaPerInning, Lg('startersPaPerInning'), f3);
+  line('starters\' pitches a batter', (s) => s.startersPitchesPerPa, Lg('startersPitchesPerPa'), f2);
   line('innings a start', (s) => s.ipPerStart, Lg('ipPerStart'), f2); line('pitches a start', (s) => s.pitchesPerStart, Lg('pitchesPerStart'), f1);
   console.log('  starts by pitchers outside the opening rotations: ' + f1(100 * mean(seasons.map((s) => s.startsOutside))) + '%');
 
