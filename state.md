@@ -510,3 +510,6 @@ Branch `ccr-6b3e63a7-r3yvkz` (not merged). The owner: OK to merge; the cruising 
 
 ## 128. Hand-off for Session 66
 Branch `ccr-6b3e63a7-r3yvkz` (not merged). The owner: OK to merge; the run level (a livelier ball, or the doubles physics session first, Claude's recommendation); the cruising leash, yes or no. Then the doubles session if chosen (the backlog's item 4), or as section 119: M3's gate, M4's plan check and short interview.
+
+## 129. Session 65, merged
+- **Merged** into `main` with the owner's OK (a merge commit). **The owner's choice:** the doubles physics session for the run level, not a livelier ball ("Merge, and yes. Let's do it here"): Session 66 on the same branch. The cruising leash stays off (not answered).
