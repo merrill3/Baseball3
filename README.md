@@ -13,7 +13,8 @@ Saves stay in your browser under Baseball3's own names, separate from Baseball1'
 - `node tools/test.js`: every Node test (Node 18 or newer). Prints `all tests passed`.
 - `node tools/gametest.js 1000 7`: plays 1,000 seeded games and checks every rule on each. Prints `all checks passed`. Add `--show` to see the first game's box score and play-by-play.
 - `node tools/seasontest.js`: plays one full season of a new league and checks that it adds up (records, stats, the postseason teams, rosters, rest, injuries, WAR), then prints how realistic its leaders, workloads, injuries and WAR are. About 40 s. Prints `all checks passed`.
-- `node tools/eraspread.js`: plays 6 seeded seasons (`--seeds=1,2,...` for others) and prints the starters' ERA and ERA+ spread, their workloads and the league's level beside MLB 2022-2026's range. About 80 s for 8 seasons. It checks nothing.
+- `node tools/eraspread.js`: plays 6 seeded seasons (`--seeds=1,2,...` for others) and prints the starters' ERA and ERA+ spread, their workloads, the qualified hitters' ladders and the league's level beside MLB 2022-2026's range. About 80 s for 8 seasons. It checks nothing.
+- `node tools/doubles.js DIR`: compares the engine's doubles with MLB's, using Statcast balls in play saved in `DIR` (CSV downloads from Baseball Savant's search): MLB's balls through the engine's fielding, the spray near the lines, and doubles by exit speed and launch angle. It checks nothing.
 - `node tools/seasonpage.js --out=DIR`: writes a web page of a simmed season (standings, leaders, sortable player and team tables with WAR, injuries, transactions) into `DIR`; open it through a local web server (`python3 -m http.server`), since it loads its data file.
 - `node tools/contact.js 300`: prints pitch and contact numbers (whiffs, fouls, exit speed, launch angle, spray) by pitch type, speed, timing and matchup. It checks nothing.
 - `node tools/hits.js 300`: prints hit types, where hits land, steals, tag-ups and the league batting line. It checks nothing.
@@ -120,6 +121,7 @@ tools/parks.js        measures each ballpark's runs and home runs against the st
 tools/leaguecheck.js  plays a new league's seasons: wins against expected, park runs, a season's time
 tools/seasontest.js   plays and checks a full season, prints its realism
 tools/eraspread.js    starters' ERA spread and the league's level over seeded seasons, against MLB 2022-2026
+tools/doubles.js      where doubles come from, against Statcast balls in play
 tools/seasonpage.js   writes a web page of a simmed season
 tools/fielding.js     measures the fielding table WAR's fielding runs read
 tools/realnames.js    builds js/core/realnames.js (real MLB names, as hashes) from the Chadwick Bureau register

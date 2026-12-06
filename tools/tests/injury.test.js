@@ -68,10 +68,12 @@ module.exports = function (reg) {
       }
     }
     assert.ok(S.moves.some((m) => m.shuttle), 'the bullpen shuttle runs');
-    // Plain data: a copy through JSON plays on identically.
-    const C = JSON.parse(JSON.stringify(S));
+    // Plain data: a copy through a save plays on identically. The league goes with the season, as in a real save: an
+    // emergency signing adds a player to the league (Session 65: with one shared league the copy signed the next id).
+    const U = B3.save.unpack(JSON.parse(JSON.stringify(B3.save.pack(L, S))));
     B3.season.sim(L, S, { days: 3 });
-    B3.season.sim(L, C, { days: 3 });
-    assert.strictEqual(JSON.stringify(C), JSON.stringify(S));
+    B3.season.sim(U.league, U.season, { days: 3 });
+    assert.strictEqual(JSON.stringify(U.season), JSON.stringify(S));
+    assert.strictEqual(JSON.stringify(U.league.teams), JSON.stringify(L.teams));
   });
 };
