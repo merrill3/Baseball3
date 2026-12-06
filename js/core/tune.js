@@ -96,9 +96,13 @@
   // about as often as Statcast's: slow rollers beat more throws, and fewer runs come from hard grounders). Session 20: 0.05 s
   // slower than step 1.4's; the rest of that work now comes from fielding on the run (BALL.onRun), so slow rollers he
   // charges still beat throws while a ball hit at him is turned two (with Speed's real range and home to first).
+  // Session 66 (Claude's default, the doubles session): outfielders read a ball 0.1 s longer (LF and RF 0.52, were 0.42; CF 0.46,
+  // was 0.36), fitted with the corner infielders' spots (B3.data.FIELD) on the engine's own balls by type: they caught too many
+  // fly balls and cut off too many balls in the gaps (doubles 1.24 a team-game between generated teams, now 1.51; fly balls'
+  // doubles 2.6% [MLB 2024 4.7], now 3.2; line drives' 16.6% [18.3], now 18.5).
   const POS = {
     P: [0.55, 80, 0.75], C: [0.45, 80, 0.72], '1B': [0.32, 74.7, 0.65], '2B': [0.28, 78, 0.6],
-    '3B': [0.28, 84, 0.75], SS: [0.26, 83.5, 0.67], LF: [0.42, 86.6, 0.95], CF: [0.36, 87, 0.9], RF: [0.42, 89, 0.95],
+    '3B': [0.28, 84, 0.75], SS: [0.26, 83.5, 0.67], LF: [0.52, 86.6, 0.95], CF: [0.46, 87, 0.9], RF: [0.52, 89, 0.95],
     DH: [0.4, 80, 0.8]
   };
 
