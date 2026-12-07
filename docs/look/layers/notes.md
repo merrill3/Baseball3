@@ -274,6 +274,8 @@ The rule Claude picked: **neutral across the league, never neutral in a matchup*
 
 ## 6. The big decisions for the owner
 
+**On hold** (owner's choice, Dec 7: "put questions on hold for now"). Nothing here is decided; the brainstorm is merged into `main` as a reference only.
+
 1. **The package:** build the Guess, the Book, delivery and setup, and remakes? *Recommendation: yes; the era and park fit later.*
 2. **When:** a 3-session "Layers" milestone right after M4 (decided at the re-plan checkpoint), with remakes inside M6, moving the release about 4 sessions later? *Recommendation: yes. The alternative is after the release, which costs a recalibration and a save upgrade later.*
 3. **Your own batting:** once the Guess exists, should the batter's view let you guess before the pitch (one tap: fastball, breaking, off-speed, or none)? *Recommendation: yes, optional, with "none" as the default.*
