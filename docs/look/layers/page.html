@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diamond Dash Layers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a planning document for one reader, the owner, read on a phone
+   IDEA a manager's scouting card: the four layers sit on the bases, the loop runs around them
+   PICTURE the diamond, each base a layer, the path home to home is the development loop
+   COLOUR clay infield band, grass green support, one sharp blue for measured numbers; white ground
+   TYPE Saira Condensed (scoreboard lettering) + Source Sans 3
+   LAYOUT clay title band, diamond full width under it; then sections in one column of cards and tables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101412);--ink:light-dark(#15191b,#e9ece8);--soft:light-dark(#5a6266,#a4aca8);--clay:light-dark(#b9542c,#c8653c);--clayInk:#fff8f3;--grass:light-dark(#1f6b3a,#3f9a5e);--grassBg:light-dark(#e7f1ea,#16241b);--blue:light-dark(#1450e6,#6f9bff);--line:light-dark(#d9dedb,#2b332f);--card:light-dark(#f5f7f5,#171d1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:clamp(28px,4vw,36px);font-weight:800;margin-bottom:12px}
+h3{font-size:24px;font-weight:800}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--clay);color:var(--clayInk)}
+.top p{font-size:18px;max-width:62ch}
+.top .meta{font-size:14px;opacity:.85;margin-top:14px}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+.nav a{flex:none;color:var(--grass);font-weight:700;text-decoration:none}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+.fig{position:relative;min-height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:"Source Sans 3",sans-serif}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px 24px;margin-top:8px}
+.legend div{font-size:15px}
+.legend b{color:var(--clay)}
+.bars{display:grid;gap:8px;margin:14px 0}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.track{position:relative;height:18px;background:var(--card);border-radius:2px}
+.track i{position:absolute;top:0;bottom:0;background:var(--blue)}
+.track i.neg{background:var(--clay)}
+.track:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--soft)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.note{font-size:14px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.card .base{font:800 15px "Saira Condensed",sans-serif;color:var(--clay)}
+.card dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;margin:12px 0 0;font-size:15.5px}
+.card dt{font-weight:700;color:var(--grass)}
+.card dd{margin:0}
+.sizes{color:var(--blue);font-weight:700}
+.green{background:var(--grassBg)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+.qs{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.qs li{border-left:4px solid var(--clay);padding:4px 0 4px 14px}
+.qs .rec{color:var(--grass);font-weight:700}
+@media(max-width:600px){
+.bar{grid-template-columns:minmax(0,1fr) 4.5em}
+.bar .lab{grid-column:1/-1}
+.bar .track{grid-column:1}
+.card dl{grid-template-columns:minmax(0,1fr)}
+.card dt{margin-top:6px}
+table{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:block;border:0;padding:3px 0}
+.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--soft)}
+}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Four layers that make players differ in kind, not just in level</h1>
+<p>Build the Guess, the Book, delivery and setup, and remakes as one package. Together they give pitch mix a real cost, let the league attack each hitter's hole, make two players with the same overall play nothing alike, and turn development into choosing how a player changes.</p>
+<p class="meta">Layers brainstorm, Session 68 · docs only, nothing built · a proposal for the owner to pick from · the full notes are in docs/look/layers/notes.md</p>
+</div></header>
+<nav class="nav" aria-label="Sections"><a href="#loop">The loop</a><a href="#measured">Measured</a><a href="#package">The package</a><a href="#more">More from the cut</a><a href="#tendencies">Tendencies</a><a href="#kill">Kill list</a><a href="#questions">Your questions</a><a href="#defaults">Claude's defaults</a></nav>
+
+<section class="band" id="loop"><div class="wrap">
+<h2>Around the bases: how the package works as one loop</h2>
+<div class="fig" id="dia"><svg id="s" role="img" aria-label="A baseball diamond with a layer on each base and arrows running from home around to home"></svg></div>
+<div class="legend">
+<div><b>Home: Delivery and setup.</b> Who the player is: arm angle, height, extension, stride, spot in the box.</div>
+<div><b>First: the Guess.</b> Every pitch: the hitter expects a family; an unread pitch fools against the guess, not against "fastball".</div>
+<div><b>Second: the Book.</b> The league finds each hitter's weak pitch family and attacks it; the Guess stops it piling on.</div>
+<div><b>Third: Remakes.</b> You choose a project (new slot, leg kick, learn spin); it works, half works, or fails. The player comes home a new kind.</div>
+</div>
+</div></section>
+
+<section class="band green" id="measured"><div class="wrap">
+<h2>Reading pitches is the big lever; pitch mix has no cost yet</h2>
+<p>Engine replays, 600 games (45,991 plate appearances), both lineups changed, every rating 60. Runs per team-game against the league as it is; ×162 for a season, 10 runs a win.</p>
+<div class="bars" id="bars"></div>
+<p class="note">Differences under about 0.1 aren't reliable at this size: the stride rows read +0.053 and −0.079 at 150 games. The two-strike rows flag a calibration question (the engine's shortening may sit off real hitters' trade-off), reported, not fixed. Rerun with node docs/look/layers/size.js 600 and mix.js 600 1.3.</p>
+</div></section>
+
+<section class="band" id="package"><div class="wrap">
+<h2>The package: four layers, each tested for size, reach, a decision and visibility</h2>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band green" id="more"><div class="wrap">
+<h2>Also in the cut, for later or riding along</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Layer</th><th>What it does</th><th>Size (estimated)</th><th>When</th></tr></thead><tbody id="more-rows"></tbody></table></div>
+</div></section>
+
+<section class="band" id="tendencies"><div class="wrap">
+<h2>Tendencies: neutral across the league, never neutral in a matchup</h2>
+<p>Claude's call, case by case, as you allowed. The one exception is a style that misfits the player's own ratings, which is plainly worse for that player (as Aggressiveness already pays with Discipline).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tendency</th><th>Across the league</th><th>In a matchup</th></tr></thead><tbody id="tend-rows"></tbody></table></div>
+</div></section>
+
+<section class="band green" id="kill"><div class="wrap">
+<h2>The kill list: cut, with the reason, so any can come back</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Idea</th><th>Why it was cut</th></tr></thead><tbody id="kill-rows"></tbody></table></div>
+</div></section>
+
+<section class="band" id="questions"><div class="wrap">
+<h2>Four questions for you</h2>
+<ul class="qs" id="qs"></ul>
+</div></section>
+
+<section class="band green" id="defaults"><div class="wrap">
+<h2>Claude's defaults from this session</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Default</th><th>Why</th></tr></thead><tbody id="def-rows"></tbody></table></div>
+</div></section>
+
+<script>
+{
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const BARS = [
+  ['Hitters read every pitch', 0.545], ['Read share 0.9 (average 0.8)', 0.345], ['Read share 0.7', -0.337],
+  ['Two strikes: shorten more', 0.127], ['Two strikes: no shortening', -0.130],
+  ['Leg kick (+1.5 mph, timing x1.25)', -0.068], ['No stride (-1.5 mph, timing x0.8)', -0.118],
+  ['Breaking balls x1.6, average hitters', -0.074], ['... weak against breaking', -0.088], ['... strong against breaking', -0.062]
+];
+const max = 0.6;
+document.getElementById('bars').innerHTML = BARS.map(([l, v]) => {
+  const w = Math.abs(v) / max * 50, left = v >= 0 ? 50 : 50 - w;
+  return `<div class="bar"><span class="lab">${esc(l)}</span><span class="track"><i class="${v < 0 ? 'neg' : ''}" style="left:${left}%;width:${w}%"></i></span><span class="v">${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(3)}</span></div>`;
+}).join('');
+
+const CARDS = [
+  { base: 'Home · C3 and C4', t: 'Delivery and setup', how: 'Physical attributes from Savant\'s real spreads, not 20–99 ratings. Pitchers: arm angle, height, extension set the release point, so flight time, the fastball\'s approach angle against the swing\'s plane, the platoon split\'s width, and which pitch shapes fit the slot. Hitters: height sets the strike zone, a stride trades bat speed for timing, the spot in the box trades the outer edge for jams; switch hitters get a better side.', size: 'Bullpen use by slot about 1–2 wins a team; a well-used sidearm reliever 0.5–1; a hitter\'s setup about 0.5 through matchups (stride alone is near zero).', dec: 'Bullpen matchups by slot and plane; sitting the leg-kick hitter against a change-up ace; whether a pitcher\'s slot fits the arsenal when signing.', see: 'The arm angle drawn on the card, height and extension, each pitch\'s approach angle; the stance and release point in the batter\'s view.' },
+  { base: 'First · C1', t: 'The Guess', how: 'Each pitch the hitter guesses a family from the count, this pitcher\'s mix seen so far and the plan. Recognition still decides whether the pitch is read; an unread one is fooled against the guess, so sitting on spin makes a fastball late. The CPU throws less of what a hitter is sitting on, so pitch choice settles where each pitch pays the same. The order penalty folds in at its same size.', size: 'Perfect reading is +0.55 runs a team-game; good plans against bad about 1–2 wins a team; an overused pitch loses about a third of its edge.', dec: 'Each game, your staff\'s plan and your lineup\'s plan; in your own at-bats, a one-tap guess if you want it.', see: 'A "sat on" line in the box score, a pitcher\'s mix by count and a predictability number, the guess as an icon in the batter\'s view.' },
+  { base: 'Second · C2', t: 'The Book', how: 'Each hitter has three hidden numbers against fastballs, breaking balls and off-speed (summing to zero, about 5 points). Staffs see only the observed splits, shrunk toward the league, and tilt the mix toward the hole; the Guess pushes back. A hot rookie sees fewer fastballs next month, and sometimes the league guesses wrong.', size: 'A hitter with a real hole loses 0.5–1 WAR until it\'s fixed; a staff that attacks well about 1 win.', dec: 'Your plan; which holes to fix; whether to trust a hot start; trading for a hitter whose hole your division doesn\'t throw.', see: '"How pitchers attack them" on a hitter\'s page: mix faced against the league\'s, results by family; the opponent\'s holes on a pregame card.' },
+  { base: 'Third · C6', t: 'Remakes', how: 'A project on one player: a new arm slot, a new or reshaped pitch, a pitch-mix overhaul; a new swing path, stride or box spot, two-strike approach, learning spin. Chosen in the offseason (or mid-season with a few weeks of worse play). It succeeds, half succeeds or fails and can be reverted; age and the change\'s size set the odds, coaches later. Spring shows early signs. A player may refuse, as you chose in Session 55. CPU teams remake too, with news items.', size: 'A success moves a player 1–3 WAR; choosing well across a 40-man roster 1–3 wins a season, more over years.', dec: 'Every winter, for every player: which project, who, whether to push a veteran who might refuse.', see: 'Projects on the Development page; a history on the player page ("2027: added a leg kick, +6 HR, +4 K%"); spring reports.' }
+];
+document.getElementById('cards').innerHTML = CARDS.map((c) => `<article class="card"><div class="base">${esc(c.base)}</div><h3>${esc(c.t)}</h3><dl><dt>How</dt><dd>${esc(c.how)}</dd><dt>Size</dt><dd class="sizes">${esc(c.size)}</dd><dt>Your decision</dt><dd>${esc(c.dec)}</dd><dt>You see it</dt><dd>${esc(c.see)}</dd></dl></article>`).join('');
+
+const MORE = [
+  ['C5 Two-strike approach', 'A fourth hitter tendency: Shorten up (pays with Contact) or Stay big (pays with Raw Power), replacing the one engine-wide setting.', 'About 0.5 win for a misfit regular', 'With setup, after the two-strike calibration'],
+  ['C7 The era', 'Each winter the league\'s mix and its hitters\' strengths drift toward what worked; the run level stays anchored. Buy what the era undervalues.', '1–2 wins a season for a long franchise', 'After the release'],
+  ['C8 Park fit', 'The parks\' physics already exists; show each player\'s expected runs in a park and have the CPU sign by it.', 'About 1 win in a quirky park', 'After the release (or in M7)']
+];
+document.getElementById('more-rows').innerHTML = MORE.map((r) => '<tr>' + r.map((x) => `<td>${esc(x)}</td>`).join('') + '</tr>').join('');
+
+const TEND = [
+  ['Aggressiveness', 'Neutral; still pays with Discipline', 'Aggressive punishes a predictable first pitch; Patient runs up a short-Stamina starter\'s count into the bullpen; the team plan can lean a lineup'],
+  ['Aim', 'Neutral; still pays with Command', 'Attackers against patient lineups, Nibblers against aggressive ones'],
+  ['Swing path', 'Neutral; still pays with Raw Power', 'Through the approach angle: Lift handles low, steep pitches and loses to flat high four-seamers; plus the home park'],
+  ['Two-strike approach (new)', 'Pays with a partner rating; a misfit is worse', 'Against strikeout aces and contact pitchers'],
+  ['Stride and box spot (new)', 'Neutral attributes', 'Against change-up specialists, velocity, inside or away pitchers'],
+  ['Arm angle (new)', 'Neutral attribute; a slot that misfits the arsenal is worse', 'Platoon width and planes; the opening for a remake']
+];
+document.getElementById('tend-rows').innerHTML = TEND.map((r) => '<tr>' + r.map((x) => `<td>${esc(x)}</td>`).join('') + '</tr>').join('');
+
+const KILL = [
+  ['Pitch tipping', 'Affects only a few pitchers; good as a news event inside remakes'],
+  ['Tunneling as its own layer', 'Weak public evidence, overlaps Deception; its physics comes in through the approach angle'],
+  ['Umpire zones', 'Every game, but no decision'],
+  ['Foul-off skill', 'Splits Contact\'s job'],
+  ['Defensive positioning', 'Generic; small value since MLB\'s 2023 shift rules'],
+  ['Personal catcher, game-calling rating', 'Unproven; the plan gives you that choice instead'],
+  ['Lineup order effects', 'Tiny real value, generic'],
+  ['Advance scouting as a resource', 'Belongs with hidden information, after the release'],
+  ['Batter-against-pitcher history', 'Real head-to-head records are mostly noise'],
+  ['Season-long fatigue', 'Generic; plain fatigue was ruled out'],
+  ['Learning speed', 'No evidence it is a separate skill; could be one hidden number inside a remake\'s odds'],
+  ['Rule-change eras', 'A fun mode, parked'],
+  ['New 20–99 ratings', 'None found a job the current ratings don\'t cover that passes Session 11\'s real-skill test; attributes, profiles and styles give the uniqueness instead']
+];
+document.getElementById('kill-rows').innerHTML = KILL.map((r) => '<tr>' + r.map((x) => `<td>${esc(x)}</td>`).join('') + '</tr>').join('');
+
+const QS = [
+  ['Build the package: the Guess, the Book, delivery and setup, and remakes?', 'Yes; the era and park fit later.'],
+  ['When: a 3-session "Layers" milestone right after M4 (set at the re-plan checkpoint), with remakes inside M6, moving the release about 4 sessions later?', 'Yes. After the release costs a recalibration and a save upgrade later.'],
+  ['Your own batting: once the Guess exists, a one-tap guess before the pitch (fastball, breaking, off-speed, or none)?', 'Yes, optional, "none" by default.'],
+  ['What shows: arm angle, height, extension, stride and box spot visible on cards; a hitter\'s pitch-family profile only as observed stats?', 'Yes to both.']
+];
+document.getElementById('qs').innerHTML = QS.map(([q, r]) => `<li>${esc(q)} <span class="rec">Recommendation: ${esc(r)}</span></li>`).join('');
+
+const DEF = [
+  ['The four tests\' sizes: 1 win for a player, 2–3 for a team', 'Your "actually matter", made checkable'],
+  ['No new 20–99 ratings', 'None passed the real-skill test; attributes give the uniqueness without touching the overall\'s scale'],
+  ['The order penalty folds into the Guess at the same size', 'One mechanism for getting used to a pitcher; your Session 18 size kept'],
+  ['The tendencies rule above', 'Keeps your earlier partner-rating choices and adds the matchup edge'],
+  ['The two-strike flag reported, not fixed', 'A docs-only session; it\'s calibration for the build'],
+  ['Profiles sum to zero, about 5 points', 'So the overall and the ratings\' meaning hold'],
+  ['The era and park fit after the release', 'They need the package first and are cheap later']
+];
+document.getElementById('def-rows').innerHTML = DEF.map((r) => '<tr>' + r.map((x) => `<td>${esc(x)}</td>`).join('') + '</tr>').join('');
+
+const s = document.getElementById('s');
+const draw = () => {
+  const W = s.clientWidth, H = s.clientHeight, narrow = W < 520;
+  const cx = W / 2, r = Math.min(W * (narrow ? 0.27 : 0.22), H * 0.33), cy = H / 2 + 6;
+  const P = [[cx, cy + r], [cx + r, cy], [cx, cy - r], [cx - r, cy]];
+  const names = narrow ? ['Delivery & setup', 'The Guess', 'The Book', 'Remakes'] : ['Home · Delivery and setup', 'First · The Guess', 'Second · The Book', 'Third · Remakes'];
+  const subs = narrow ? ['who they are', 'each pitch', 'the league attacks', 'you change them'] : ['who the player is', 'what each pitch does', 'how the league attacks', 'how the player changes'];
+  const grass = `<rect x="0" y="0" width="${W}" height="${H}" fill="var(--grassBg)"/>`;
+  const dirt = `<path d="M${cx} ${cy + r * 1.18} L${cx + r * 1.18} ${cy} L${cx} ${cy - r * 1.18} L${cx - r * 1.18} ${cy} Z" fill="var(--clay)" opacity=".22"/>`;
+  const turf = `<path d="M${cx} ${cy + r * 0.82} L${cx + r * 0.82} ${cy} L${cx} ${cy - r * 0.82} L${cx - r * 0.82} ${cy} Z" fill="var(--grass)" opacity=".18"/>`;
+  let paths = '';
+  for (let i = 0; i < 4; i++) {
+    const a = P[i], b = P[(i + 1) % 4], k = 0.16;
+    const x1 = a[0] + (b[0] - a[0]) * k, y1 = a[1] + (b[1] - a[1]) * k, x2 = a[0] + (b[0] - a[0]) * (1 - k), y2 = a[1] + (b[1] - a[1]) * (1 - k);
+    paths += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="3" marker-end="url(#ar)"/>`;
+  }
+  const bases = P.map(([x, y], i) => i === 0
+    ? `<path d="M${x - 13} ${y - 9} h26 v9 l-13 12 l-13 -12 Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`
+    : `<rect x="${x - 11}" y="${y - 11}" width="22" height="22" transform="rotate(45 ${x} ${y})" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`).join('');
+  const off = narrow ? 24 : 30;
+  const lab = P.map(([x, y], i) => {
+    const pos = narrow ? [[x, y + off + 14, 'middle'], [x, y + off + 16, 'middle'], [x, y - off - 18, 'middle'], [x, y + off + 16, 'middle']][i] : [[x, y + off + 14, 'middle'], [x + off, y + 5, 'start'], [x, y - off - 18, 'middle'], [x - off, y + 5, 'end']][i];
+    const tx = pos[0];
+    return `<text x="${tx}" y="${pos[1]}" text-anchor="${pos[2]}" font-size="${narrow ? 14 : 17}" font-weight="700" fill="var(--ink)">${esc(names[i])}</text><text x="${tx}" y="${pos[1] + (narrow ? 17 : 20)}" text-anchor="${pos[2]}" font-size="14" fill="var(--soft)">${esc(subs[i])}</text>`;
+  }).join('');
+  const mid = `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="${narrow ? 14 : 16}" font-weight="700" fill="var(--clay)">a new kind of player</text>`;
+  s.innerHTML = `<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>${grass}${dirt}${turf}${paths}${bases}${lab}${mid}`;
+};
+const ro = new ResizeObserver(draw);
+ro.observe(s);
+}
+</script>
+</body>
+</html>
