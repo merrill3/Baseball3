@@ -542,3 +542,13 @@ Branch `ccr-6b3e63a7-r3yvkz` (not merged). The owner: OK to merge; the cruising 
 ## 134. Hand-off for Session 68
 Branch `ccr-491e5621-bj1hot` (not merged). The owner: OK to merge; M4's two questions (docs/plan.md, "M4: Playable game view", Open questions); M3's gate. Then step 4.1.
 
+## 135. The ratings overhaul's architect session (Dec 10, 2026; branch `claude/optimistic-fermi-83vup0`, started from `main` at docs version 224): Phase 1's plan
+- **The ask:** the owner's planning chat sent four Parts (charter, ratings spec, pitch-value pipeline and horizons, the brief and workflow) and asked for a 3-phase roadmap and a Phase 1 empirical audit, packaged as small Neon task packets, answering five questions (metrics, sources, horizons, pipeline, output format). Pushback welcome.
+- **Done (docs only):** the Parts copied verbatim to `docs/overhaul/`; `docs/overhaul/phase1-plan.md` (the plan check against the code, 11 pushback items, the roadmap, the five answers, the gates with pre-registered thresholds, the JSON and brief formats); `docs/overhaul/phase1-packets.md` (25 packets: A1–A5 plumbing, B1/P1/B2/B3/E2, P2/P3/P4/X2/B4, P5/P6/X1/X3/X4, H1–H3, H4/L1).
+- **Checked live (one day of each season, Savant, Dec 10):** the pitch-level files of 2024, 2025 and 2026 all carry `miss_distance` (whiffs only), the contact point (`intercept_ball_minus_batter_pos_x/y_inches`, every swing), `attack_angle`, `swing_path_tilt`, `bat_speed`, `arm_angle`, `release_extension`, `n_thruorder_pitcher`, rest days and `delta_run_exp`; about 4,200–4,600 pitches and 3 MB a day; the arm-angle leaderboard's columns. Nothing downloaded was kept.
+- **Plan check's main findings:** the engine already is the 3-gate funnel (read, look, when/where); Deception has a second job (`pit.soft`, contact suppression) the Parts don't re-home; Session 11's squared-up residual (r 0.55) means a residual skill is the prior for LOUD FLAG #1; Session 68's layers C1–C3 overlap the overhaul.
+- **Tests:** none needed (docs only); `node tools/seasontest.js` was run once while reading the code (all checks passed).
+- **For the owner:** the plan's section 9 (milestone R before M4; Session 68's C1–C3 superseded; the knuckleball parked; synergy pairs and Aim's hidden replacement at the spec sign-off).
+
+## 136. Hand-off for the next session
+Branch `claude/optimistic-fermi-83vup0` (not merged; docs only). The owner: OK to merge; the plan's section 9. Then Phase 1's packet A1 (`docs/overhaul/phase1-packets.md`), one packet per chat, in order.
