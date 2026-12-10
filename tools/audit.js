@@ -5,6 +5,11 @@
 //         [ -s "$f" ] || { curl -s -A Mozilla/5.0 -o "$f" "$u"; sleep 3; }; done
 //   node tools/audit.js smoke D [--note=KIND=TEXT ...]  reads the smoke files in D and writes docs/overhaul/briefs/A2-smoke.md: per source,
 //                                              its rows, the columns found, and the required columns present or missing.
+// Packet A3 adds:
+//   node tools/audit.js reduce RAW CACHE [--years=2024,2025] [--report]   raw day files -> CACHE/pitches-YYYY-MM.tsv.gz and
+//                                              CACHE/manifest.json (tools/lib/audit/reduce.js); --report writes A3's JSON and
+//                                              brief (tools/lib/audit/out/A3.json, docs/overhaul/briefs/A3-reduce.md)
+//   node tools/audit.js check                  validates every tools/lib/audit/out/*.json (tools/lib/audit/report.js)
 // Node needs no network (curl fetches). The downloads stay outside the repo; the brief keeps only column names and counts.
 'use strict';
 const fs = require('fs');
@@ -18,7 +23,9 @@ const BRIEF = path.join(ROOT, 'docs', 'overhaul', 'briefs', 'A2-smoke.md');
 
 function usage() {
   process.stderr.write('usage: node tools/audit.js urls --set=' + Object.keys(SETS).join('|') + ' --dir=DIR\n' +
-    '       node tools/audit.js smoke DIR [--note=KIND=TEXT ...]\n');
+    '       node tools/audit.js smoke DIR [--note=KIND=TEXT ...]\n' +
+    '       node tools/audit.js reduce RAW CACHE [--years=Y,Y] [--report]\n' +
+    '       node tools/audit.js check\n');
   process.exit(1);
 }
 
@@ -149,8 +156,124 @@ function main() {
     return;
   }
   if (cmd === 'smoke' && o._[0]) return smoke(o._[0], o.note);
+  if (cmd === 'reduce' && o._[1]) {
+    const t0 = Date.now();
+    const years = o.years ? o.years.split(',').map(Number) : null;
+    return require('./lib/audit/reduce').reduce(o._[0], o._[1], { years }).then((sum) => {
+      const per = (b) => (sum.pitches ? Math.round(b / sum.pitches) : 0);
+      console.log(`reduced ${sum.days} days, ${sum.pitches} pitches (${sum.dropped} dropped) into ${sum.months.length} month files; ` +
+        `bytes per pitch: raw ${per(sum.rawBytes)}, cache ${per(sum.tsvBytes)} as TSV, ${per(sum.gzBytes)} gzipped`);
+      if (o._.includes('--report')) return a3Report(o._[1], sum, Date.now() - t0);
+    });
+  }
+  if (cmd === 'check') {
+    const res = require('./lib/audit/report').checkAll();
+    const files = Object.keys(res);
+    for (const f of files) console.log((res[f].length ? 'FAIL  ' : 'ok    ') + f + res[f].map((x) => '\n      ' + x).join(''));
+    const bad = files.filter((f) => res[f].length).length;
+    console.log(files.length ? `${files.length - bad} of ${files.length} outputs pass` : 'no outputs in tools/lib/audit/out/');
+    if (bad) process.exitCode = 1;
+    return;
+  }
   usage();
 }
+
+// A3's output: bytes per pitch raw against the cache, the cache read back (hashes, row counts), and the derived columns'
+// sanity numbers against real.attack (tools/lib/real.js) and a four-seamer's known shape. Nameless: shares and means only.
+async function a3Report(dir, sum, ms) {
+  const cache = require('./lib/audit/cache');
+  const S = require('./lib/stats');
+  const man = cache.manifest(dir);
+  const z = {}, ff = { vaa: [], ivb: [], hb: [] };
+  let n = 0, nz = 0, sw = 0, wh = 0, pcMax = 0;
+  const read = await cache.each(dir, (r) => {
+    n++; if (r.pc > pcMax) pcMax = r.pc;
+    if (r.zone && !r.bunt) { z[r.zone] = (z[r.zone] || 0) + 1; nz++; }
+    if (r.swing && !r.bunt) { sw++; wh += r.whiff; }
+    if (r.pitch_type === 'FF') for (const k in ff) if (r[k] !== null) ff[k].push(r[k]);
+  }, { verify: true, cols: ['zone', 'bunt', 'swing', 'whiff', 'pc', 'pitch_type', 'vaa', 'ivb', 'hb'] });
+  const rows = Object.values(man.months).reduce((s, m) => s + m.rows, 0);
+  if (read !== rows) throw new Error(`read ${read} rows, the manifest says ${rows}`);
+  const r1 = (x) => Math.round(x * 10) / 10, r2 = (x) => Math.round(x * 100) / 100, per = (b) => Math.round(b / sum.pitches);
+  const realZ = require('./lib/real').attack.zones;
+  const ZONES = ['heart', 'shadowIn', 'shadowOut', 'chase', 'waste'];
+  const share = Object.fromEntries(ZONES.map((k) => [k, r1(100 * (z[k] || 0) / nz)]));
+  const days = Object.keys(man.days);
+  const blank = (c) => r1(100 * Object.values(man.months).reduce((s, m) => s + m.blanks[c], 0) / rows);
+  const fsum = (k) => ({ n: ff[k].length, mean: r2(S.mean(ff[k])), sd: r2(S.sd(ff[k])) });
+  const obj = {
+    schema: 'b3-audit/1', packet: 'A3', title: 'The reducer, the cache, and the report writer', built: man.built,
+    code: { commit: man.code.commit, command: 'node tools/audit.js reduce $RAW $CACHE --report' },
+    inputs: { sets: ['smoke (pitch level)'], days, manifest: cache.manifestHash(dir), seed: null },
+    populations: [{ id: 'smoke', unit: 'pitch', filter: 'every regular-season pitch of the smoke days (' + days.join(', ') + ')', n: rows },
+      { id: 'smokez', unit: 'pitch', filter: 'the smoke days\' pitches with a location, bunts left out (as attackOnly)', n: nz }],
+    metrics: {
+      bytes_raw: { def: 'raw Savant CSV bytes per pitch', unit: 'bytes', pop: 'smoke', mean: per(sum.rawBytes) },
+      bytes_tsv: { def: 'cache bytes per pitch, uncompressed TSV', unit: 'bytes', pop: 'smoke', mean: per(sum.tsvBytes) },
+      bytes_gz: { def: 'cache bytes per pitch, gzipped (as stored)', unit: 'bytes', pop: 'smoke', mean: per(sum.gzBytes) },
+      ff_vaa: Object.assign({ def: 'four-seam vertical approach angle at the front of the plate', unit: 'deg' }, fsum('vaa')),
+      ff_ivb: Object.assign({ def: 'four-seam induced vertical break (12 x pfx_z)', unit: 'in' }, fsum('ivb')),
+      ff_hb: Object.assign({ def: 'four-seam arm-side break (12 x pfx_x, arm side positive)', unit: 'in' }, fsum('hb')),
+      whiff: { def: 'whiffs per swing, bunts left out', unit: '%', n: sw, mean: r1(100 * wh / sw) },
+    },
+    relations: [],
+    tables: [{ id: 'zone_share', cell: '% of located pitches by Savant attack zone', pop: 'smokez', rows: { label: 'zone', keys: ZONES },
+      cols: { label: 'source', keys: ['smoke days (cache)', 'real.attack (12 days, 2024-2025)'] },
+      values: ZONES.map((k) => [share[k], realZ[k].share]), n: ZONES.map((k) => [z[k] || 0, null]) }],
+    targets: [], gates: [],
+    notes: ['Plumbing packet: no gates. The cache read back matches the manifest (rows and SHA-256 per file).',
+      `Blank shares (all pitches): arm_angle ${blank('arm_angle')} %, release_spin_rate ${blank('release_spin_rate')} %, vaa ${blank('vaa')} %, zone ${blank('zone')} %, bat_speed ${blank('bat_speed')} % (blank on takes).`,
+      `The highest pitch count before a pitch: ${pcMax}.`],
+  };
+  const m = obj.metrics;
+  const brief = `# A3 · The reducer, the cache, and the report writer
+Packet A3 · built ${man.built} · commit ${man.code.commit} · manifest ${obj.inputs.manifest.slice(0, 19)}… · no seed · runtime ${Math.max(1, Math.round(ms / 1000))} s (${days.length} smoke days)
+
+**Answer.** Done. \`node tools/audit.js reduce RAW CACHE\` turns raw Statcast days into monthly \`pitches-YYYY-MM.tsv.gz\` files and a \`manifest.json\`; \`tools/lib/audit/cache.js\` reads them back typed; \`report.write\` and \`node tools/audit.js check\` write and police every packet's outputs. The smoke days (${days.join(', ')}; ${rows} pitches) reduce from **${m.bytes_raw.mean} bytes a pitch raw to ${m.bytes_tsv.mean} as TSV and ${m.bytes_gz.mean} gzipped** (${r1(m.bytes_raw.mean / m.bytes_gz.mean)}× smaller). No gates in this packet.
+
+| Key number | Smoke days (cache) | Reference | Note |
+|---|---|---|---|
+${ZONES.map((k) => `| ${k} share | ${share[k]} % | ${realZ[k].share} % | real.attack, 12 days |`).join('\n')}
+| four-seam VAA | ${m.ff_vaa.mean}° (sd ${m.ff_vaa.sd}, n ${m.ff_vaa.n}) | about −4.5 to −5° | approximate public figure, not checked here |
+| four-seam IVB | ${m.ff_ivb.mean} in (sd ${m.ff_ivb.sd}) | about 15–16 in | approximate public figure, not checked here |
+| four-seam arm-side break | ${m.ff_hb.mean} in (sd ${m.ff_hb.sd}) | about 6–8 in | approximate public figure; both hands positive |
+| whiffs per swing | ${m.whiff.mean} % (n ${m.whiff.n}) | about 24–25 % | approximate public figure, not checked here |
+
+**The cache.** ${reduceCols().length} columns: the ${require('./lib/audit/sources').PITCH_REQUIRED.length} required pitch-level columns of A2 (numeric IDs and categorical codes; every name and free-text field dropped), then ${require('./lib/audit/reduce').DERIVED.join(', ')}. The manifest holds rows, raw bytes and dropped rows per day, rows, bytes, SHA-256 and blanks per column per month file, each column's type, and the commit. ${obj.notes[1]}
+
+**Tests** (\`tools/tests/audit.test.js\`, on \`tools/tests/fixtures/audit/\`: 3 invented games over two days and an empty day, every ID made up): the rows come out sorted with the text fields dropped; IVB, arm-side break, VAA and HAA match a hand calculation; every attack zone and the blank one; pitch counts per pitcher and game, through a pitching change; the swing flags and count code; the manifest's rows per day (the empty day as 0), blanks and SHA-256; the reader's round trip; \`check\` passing a good output and refusing each kind of bad one.
+
+**What it changes in Phase 2.** Nothing directly: every later packet reads this cache through \`cache.each\` and writes through \`report.write\`.
+
+**Claude's defaults (A3).**
+- Arm-side break is positive on the arm side for both hands: −12 × pfx_x for right-handers, +12 × pfx_x for left-handers (Savant's pfx_x is the catcher's view; this matches Savant's \`api_break_x_arm\`). The packet's "mirrored for left-handers" read as "arm side positive".
+- VAA and HAA at the front of the plate (y = 17/12 ft) from the fit at y = 50 ft: vy_f = −√(vy0² − 2·ay·(50 − 17/12)), t = (vy_f − vy0)/ay, VAA = −atan(vz_f/vy_f), HAA = −atan(vx_f/vy_f), in degrees; HAA in the catcher's view (positive toward first base), not mirrored by hand.
+- The swing flags keep attackOnly's description rules (swing: swinging_strike, foul or hit_into_play; whiff: swinging_strike or foul_tip), plus foul (any foul but the tip), contact (a swing but not a whiff), inplay and bunt (any bunt description; attackOnly drops those). Zones are stored for every located pitch, bunts included; readers drop bunts as attackOnly does.
+- Raw values are stored as Savant writes them (no rounding); derived ones rounded (breaks 0.01 in, angles 0.001°). Rows with another game type or no game, at-bat or pitch number are dropped and counted. The categorical codes (pitch type, description, events, bb_type, home team, hands, half-inning) are kept; they are codes, not names.
+- \`pc\` counts the pitcher's pitches in the game before this one, in sorted order, carried across months within one run (a game resumed the next month keeps counting). The count code is "balls-strikes".
+- \`check\`'s rules where the plan leaves room: keys named like name, player or mlbam are refused; any array over 100 items is refused; a gate needs an id, a rule and a verdict of pass, fail or inconclusive; an estimate (an object with r, sb, b, mean, lift, r2, value or p) needs n of its own, an enclosing object's, or its population's (through \`pop\`).
+
+**Caveats.**
+- The plan's example JSON (section 8.1) gives a gate and a ladder target no n; under the rule "every estimate has n" they need one (an \`n\` or a \`pop\`), so later packets should add it.
+- The smoke days are one day a season; A4's full reduce is the real test of memory and time (a month is held in memory as joined lines, about 130,000 rows).
+- \`pc\` relies on Savant listing every pitch; a pitch missing from the file would undercount the rest of that pitcher's game. It carries across months only within one \`reduce\` run, so reduce a season in one run.
+- Size: the four library files are 295 lines; \`tools/audit.js\` grew by about 120, most of it this brief's text. That is past the packets' "about 300 lines" budget by the brief's prose, not by logic.
+- This packet's branch starts from A2's (\`claude/wizardly-babbage-knxvu4\`), which lacks main's later docs-only commit (backlog item 9, docs version 227); nothing here touches those docs.
+- The smoke files and the cache lived in this session's scratch folder (gone when the session ends); A4 builds the real cache.
+
+**Reproduce.**
+\`\`\`
+RAW=/some/scratch/folder; CACHE=/another/folder   # both outside the repo
+node tools/audit.js urls --set=smoke --dir=$RAW | grep '/sc_' | while IFS=$'\\t' read f u; do
+  [ -s "$f" ] || { curl -s -A Mozilla/5.0 -o "$f" "$u"; sleep 3; }; done
+node tools/audit.js reduce $RAW $CACHE --report
+node tools/audit.js check
+node tools/test.js audit
+\`\`\``;
+  const w = require('./lib/audit/report').write('A3', obj, brief, 'A3-reduce');
+  console.log('wrote ' + path.relative(ROOT, w.json) + ' and ' + path.relative(ROOT, w.brief));
+}
+const reduceCols = () => require('./lib/audit/reduce').COLUMNS;
 
 if (require.main === module) main();
 module.exports = { inspect };
