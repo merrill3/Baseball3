@@ -1,0 +1,79 @@
+# Part 1: Charter, Guardrails & Decision Ledger
+
+*Status: **ALL CATEGORIES LOCKED (1–7) — FINALIZED FOR OPUS***
+
+This document is the anti-drift anchor for the `Baseball3` (Diamond Dash) rating, sabermetric, and game-mechanics overhaul. Every future planning or coding session should read this file first so locked decisions stay locked and parked ideas do not creep back into active scope.
+
+---
+
+## 1. Core Architectural Philosophy (Locked — Category 1)
+
+1. **Clean Inputs, Web Outcomes (No 1:1 Silos):**
+   * Diagnostic sabermetrics (K%, BB%, Chase%, xwOBA, ERA, etc.) must emerge from two or more ratings interacting through the pitch, swing, and batted-ball physics—never from one rating directly controlling one stat.
+   * At the *physics-input* layer, keep `Baseball3`'s existing contract (`ratings.test.js`): each rating moves only its own clean physical hooks, avoiding overlapping fudge factors.
+2. **Six System Foundations to Establish:**
+   * Clear goals, variables, and the value of each factor over each time period.
+   * What each rating actually does.
+   * Complex, multi-related graphs between diagnostics and ratings.
+   * Synergies and relationships between ratings.
+   * Subcomponents of each rating.
+   * Mechanical mirroring between batting and pitching ratings.
+3. **Sub-Rating Data Rule:**
+   * Stored sub-ratings are the sole physics inputs.
+   * Parent ratings (`Movement`, `Bat Control`) are strictly **derived display rollups**—never read directly by the physics and never double-counted in `B3.overall`.
+   * *Scope cap for now:* Stop at `Movement` and `Bat Control`; park the possibility of breaking additional ratings into sub-ratings for later.
+4. **Tiered Value Floors (Retiring Strict Equal-Value Parity):**
+   * Retire `Baseball3`'s strict equal-value rule (~0.45 runs per team-game per +10 points) so core physical drivers like `Velocity` can carry realistic MLB weight.
+   * Replace it with **explicit value tiers and a minimum floor** so secondary skills (e.g., `Craftiness`, `Stamina`, defense, baserunning) still matter meaningfully in roster building and never become dump stats.
+   * Keep `B3.overall` anchored around 50 for league-average regulars, starters, and relievers.
+5. **Layered Calibration Architecture (Not One Monolithic Fit):**
+   * Fit the system in layers so coupled parameters remain identifiable:
+     * **Layer 1 (Physical / Statcast Ladders):** Anchor physical measurables and individual pitch/swing mechanics.
+     * **Layer 2 (Single-Pitch & PA Interactions):** Calibrate isolated plate-appearance interactions using `tools/lib/value.js` paired replays.
+     * **Layer 3 (Game, Month & Season Dynamics):** Measure stateful and longitudinal effects (fatigue, condition, adaptation, aging) via full-game and multi-season batch tools (e.g., `tools/starters.js`, `tools/eraspread.js`), since isolated PA replays cannot capture multi-PA or multi-game state.
+6. **Performance & Save-Size Guardrails:**
+   * Keep a full 162-game season simulation under 60 seconds in Node (`tools/seasontest.js`) and responsive in 100 ms browser slices.
+   * Keep full-season JSON saves near their current ~3.6 MB footprint (never persist raw pitch-by-pitch history or rolling 14-day telemetry tables).
+7. **Save-Schema & Test-Migration Policy (Clean Pre-M4 Schema Reset):**
+   * Treat this overhaul as a clean pre-M4 schema reset rather than writing a legacy `B3.save.STEPS` v1-to-v2 converter for `Deception`. Regenerate `tools/tests/fixtures/save-v1.json.gz` and update legacy `Deception` assertions in `ratings.test.js`, `pitch.test.js`, and `players.test.js`.
+
+---
+
+## 2. Hard `Baseball3` Repo Guardrails (Non-Negotiable)
+
+* **Zero dependencies, no build step:** Plain scripts loaded in fixed order by `index.html`, attached to one global namespace (`B3`).
+* **Works from `file://`:** No ES modules, no web workers, no `fetch()` of local files.
+* **No DOM in `js/core/`:** All logic files run cleanly in Node.
+* **Deterministic randomness:** All randomness goes through `B3.rng` (no `Math.random`).
+* **Names & saves:** Real North American cities/states with invented nicknames; invented player/coach names (no real MLB player or team names); save keys prefixed with `baseball3`.
+
+---
+
+## 3. Existing Engine Systems to Audit & Extend (Do Not Reinvent)
+
+Before designing from scratch, audit and extend what already exists in the repo:
+* Continuous command scatter (`commandSd`) + heavy-tail wildness (`PITCH.wild`).
+* Savant attack-zone extraction (`tools/realdata.js --attack`: heart, shadowIn, shadowOut, chase, waste).
+* Count-based aiming and two-strike buried pitches (`CPU.pitch.bury`, `buryCommand`).
+* Pitch-count fatigue fade (`B3.pitch.fade`) and times-through-the-order familiarity (`PITCH.familiar`).
+* Changeup speed-gap tracking (`chGap`).
+* **Three legacy rating hooks to audit alongside `Deception`:**
+  1. **All 5 existing synergy pairs (`B3.tune.RATE.synergy`)**—especially `velocity+putAway`, `velocity+command`, and `recognition+discipline`—so explicit point bonuses do not double-count mechanics that now emerge from derived `Arsenal`, 3-Gate physics, and `layOff`.
+  2. **Top-end curve & combination cap (`RATE.top.cap`)**—define how the `>85` steep curve and pitching group cap apply once `Movement` splits into 3 stored sub-ratings and `Mastery` sits underneath derived `Arsenal`.
+  3. **Legacy per-pitch `shape` (`-1` to `1`)**—decide whether `shape` is retired (replaced by `Ride / Break / Gyro` + `Arm Slot`) or repurposed as each pitch's movement-mix weight.
+* Skill repeatability/independence script (`tools/realskills.js`).
+* Calibration and diagnostics suite (`tools/calibrate.js`, `tools/ratingstats.js`, `tools/overall.js`, `tools/velo.js`, `tools/eraspread.js`).
+
+---
+
+## 4. Final Decision Ledger
+
+| Status | Items |
+| :--- | :--- |
+| **Locked (Category 1)** | All 7 architectural & calibration guardrails above; clean pre-M4 schema reset; sub-ratings capped at `Movement` & `Bat Control` for now; 3 legacy `js/core/` hooks flagged for audit. |
+| **Locked (Category 2)** | Retire `Deception`; `Velocity` + `Extension` add-on (in `OVR`, owns `flightMs` with 4 natural ripples); `Movement` parent rollup with 3 sub-ratings (`Ride`, `Break`, `Gyro` [unified with SSW drop/run]) covering all 7 pitch types; `Knuckleball` (`KN`) as rare 8th pitch archetype in `B3.data` with custom flight physics; `Arm Slot` as value-loaded tendency **priced by role (`SP` vs. `RP`) in `B3.overall`** with 3 compensating trade-offs (platoon polarization, physical ceilings in `players.js`, within-game novelty decay via `PITCH.familiar` in Phase 2); `Arsenal` purely derived from `Velocity` (+ `Extension`), `Movement` sub-ratings, and `Mastery` (no double-counting); continuous `Command` scatter (`brk > off > fb` verified in Phase 1) + shape consistency; retire rigid `Aim` in favor of an **adaptive pitch-calling & locating layer**; `Craftiness` strictly pitchability & reduced general deception (all clutch/RISP deleted), with Catcher `Craftiness` as an asymmetric floor/stabilizer carrying a small positional run value in `B3.overall`; `Stamina` keeps smooth continuous quadratic fade (`B3.pitch.fade`) with no binary tired system and no visible percentage gauge. |
+| **Locked (Category 3)** | `Bat Control` as derived spatial barrel-control rollup (`Contact` + `Launch`); move `sprayNoise` from `Launch` to `Timing`; `Launch` owns vertical plane, order precision, and gradual multi-season `Swing Path` adaptability; `Timing` owns adaptive temporal control (`timingSd`, `timingTop`, horizontal spray, intentional early/late shifts with BABIP guardrail); `Vision / Recognition` and `Discipline` kept strictly separate (`layOff` moved to their interaction); **LOUD FLAG #1:** `Squared-Up %` (`bat.square`) to emerge from two-error swing geometry + mandatory Phase 1 Statcast audit; **LOUD FLAG #2:** `Raw Power` anti-prompt restraint (strictly physical Bat Speed); retain `Aggressiveness` and `Swing Path` as **continuous internal spectra** (`-1.0` to `+1.0`) with **5 readable UI tier labels**; full 6-row Pitcher ↔ Batter Mirroring Matrix locked. |
+| **Locked (Category 4)** | Keep `"quality of pitch thrown"` strictly as an offline diagnostic lens (`Stuff+ / Location+ / Pitching+`), while `js/core/pitch.js` passes a structured physical vector through a **3-Gate Sequential Funnel**; de-overlap the 5 variance layers; 3-layer sequencing rules (no fake repeat penalty on elite stuff, earned `Craftiness` tunneling/setup upside, soft predictability read edge on predictable/weak stuff); all **4 missing real-world factors** locked for Opus; **7-horizon evidence gate**; signal-to-noise gradient framing for `Luck` vs. `Condition`. |
+| **Locked (Category 5)** | Merge `Condition` and `Form` into one hidden, zero-mean, toggleable `B3.rng` state (only split `Form` if Phase 1 proves distinct multi-week drift; no new rolling 14-day telemetry tables); evidence-gate in-season `Opposition Adaptation` in Phase 1 (only build in Phase 3 if effect size is meaningful, bounded as a lightweight per-pitcher scalar countered by `Craftiness`); shared per-rating aging curves applied to **player generation now** (`js/core/players.js`), deferring full multi-season progression and `B3.overall.potential` rewrite to M6; enforce M4 Manual vs. CPU symmetry. |
+| **Locked (Category 6)** | Parked backlog preserved verbatim with `B3.game` decision-loop extensibility note and M4/M5 vs. M6/M7+ timeline split. |
+| **Locked (Category 7)** | Savant-first data strategy (reuse `tools/realdata.js` & `tools/realskills.js`); multi-year (2024–2026) pool for year-to-year repeatabilities ($r$) + 2025 single-season base for pitch-level/attack-zone/7-horizon sweeps; small verifiable Neon task packets; clean 3-Phase Roadmap. |
