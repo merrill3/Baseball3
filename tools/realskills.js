@@ -7,48 +7,17 @@
 //   node tools/realskills.js DIR
 // It runs no game code and needs no network itself.
 'use strict';
-const fs = require('fs');
 const path = require('path');
 
 const dir = process.argv[2];
 if (!dir) { console.log('usage: node tools/realskills.js DIR (see the top of this file)'); process.exit(1); }
 
-function rows(f) {
-  const t = fs.readFileSync(path.join(dir, f), 'utf8').replace(/^﻿/, '').trim().split('\n');
-  const split = (l) => {
-    const o = []; let c = ''; let q = false;
-    for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { o.push(c); c = ''; } else c += ch; }
-    o.push(c); return o;
-  };
-  const h = split(t[0]);
-  return t.slice(1).map((l) => { const v = split(l); const r = {}; h.forEach((k, i) => { r[k] = v[i]; }); return r; });
-}
+const csv = require('./lib/csv');
+const { mean, sd, corr, ols } = require('./lib/stats');
+
+const rows = (f) => csv.rows(path.join(dir, f));
 const byId = (f, key) => { const m = {}; for (const r of rows(f)) m[r[key]] = r; return m; };
 const n = (x) => (x === '' || x == null ? NaN : +x);
-const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
-const sd = (a) => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); };
-function corr(a, b) {
-  const ma = mean(a); const mb = mean(b); let s = 0; let sa = 0; let sb = 0;
-  for (let i = 0; i < a.length; i++) { s += (a[i] - ma) * (b[i] - mb); sa += (a[i] - ma) ** 2; sb += (b[i] - mb) ** 2; }
-  return s / Math.sqrt(sa * sb);
-}
-// Least squares y ~ 1 + X (normal equations, Gauss-Jordan with pivoting).
-function ols(y, X) {
-  const p = X[0].length + 1; const A = Array.from({ length: p }, () => new Array(p).fill(0)); const v = new Array(p).fill(0);
-  for (let i = 0; i < y.length; i++) {
-    const r = [1, ...X[i]];
-    for (let a = 0; a < p; a++) { v[a] += r[a] * y[i]; for (let b = 0; b < p; b++) A[a][b] += r[a] * r[b]; }
-  }
-  for (let c = 0; c < p; c++) {
-    let m = c; for (let r = c + 1; r < p; r++) if (Math.abs(A[r][c]) > Math.abs(A[m][c])) m = r;
-    [A[c], A[m]] = [A[m], A[c]]; [v[c], v[m]] = [v[m], v[c]];
-    for (let r = 0; r < p; r++) {
-      if (r === c) continue;
-      const f = A[r][c] / A[c][c]; for (let b = c; b < p; b++) A[r][b] -= f * A[c][b]; v[r] -= f * v[c];
-    }
-  }
-  return v.map((x, i) => x / A[i][i]);
-}
 
 function hitters(y) {
   const all = byId(`s_all_${y}.csv`, 'player_id'); const v95 = byId(`s_95_${y}.csv`, 'player_id');
