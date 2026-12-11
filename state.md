@@ -574,3 +574,15 @@ Branch `claude/relaxed-darwin-dtdjr0` (not merged). Finish the season runs (sc20
 
 ## 140. Hand-off for the next session
 Branch `claude/relaxed-darwin-dtdjr0` (not merged). Wave 4a (H1 Opus high; H2, H3 Sonnet medium) is started by the previous architect session after the owner's usage reset (15:25 UTC, Dec 11). Next: review and merge H1–H3, run H4 (Opus high), L1, then draft the rating math from the ledger; the owner signs off.
+
+## 141. The overhaul's second architect session, Phase 1 Waves 4–5 and the spec draft (Dec 11, 2026; branch `claude/relaxed-darwin-dtdjr0`, not merged)
+- **H1–H3** (started by the first architect at 14:08 UTC, resumed at 15:25 after the usage limit) and **H4, L1** (started here; H4 Opus high, L1 Sonnet medium) reviewed and merged. Each brief carries an "Architect's ruling" paragraph; L1's ledger reads them through a hand-kept table in `tools/lib/audit/ledger.js`.
+- **Rulings:** H2's n ≥ 150 floor belonged to the skill gate, so G-FORM reads fail and G-COND fails on its part (b); H1's G-HZN.short was provisional and H4 shows it fails in 2026 (p 0.030, n 4,192 pitcher-games); G-HZN.inning and G-ADAPT are consistent fails; G-KN reads fail as frozen (no sample; the knuckleball parked); H3's strikeout mix by order goes to R2.5 as a target.
+- **Key findings:** Command's "about 0" (X4) was survivorship (H1, 100+ BF: walks +0.11 [0.01, 0.21] runs per 9 per SD, n 231); Timing is worth about 0 and has no edge against velocity (H1); no Form, no inning or 2–3-inning layer, no opposition adaptation; a real but results-free fastball-speed state (H2).
+- **The ledger:** `node tools/audit.js ledger` → `docs/overhaul/ledger.md`, `tools/lib/audit/ledger.json` (60 gates: 21 pass, 36 fail, 3 inconclusive; 331 targets). `audit check` 22 of 22; `test.js` 228.
+- **The spec draft:** `docs/overhaul/spec.md` (the rating math; Claude's draft, nothing decided). Its section 6 lists six owner's decisions, two of them flagged here for the first time because the data reverse locked Part 2 items (Movement's Ride / Break / Gyro as pitcher-level sub-ratings; Arm Slot priced by role) and one changes a Session 31 choice (the generation's rating links).
+- **Scheduled:** a check at 20:25 UTC (after the owner's usage reset) to resume any stopped packet; now moot unless something was started after this.
+
+## 142. Hand-off for the next session
+Branch `claude/relaxed-darwin-dtdjr0` (not merged). Phase 1 is done. Next: the owner answers spec section 6 (six decisions), the architect folds the answers into `spec.md` and marks it signed off, then the merge into `main` with the owner's OK, then Phase 2's R2.0.
+
