@@ -1,0 +1,3429 @@
+{
+ "schema": "b3-ledger/1",
+ "counts": {
+  "pass": 21,
+  "fail": 35,
+  "inconclusive": 4
+ },
+ "gates": [
+  {
+   "packet": "A5",
+   "id": "A5-parity",
+   "rule": "games, runs, PA, K and BB totals equal; the printed runs a team-game equal",
+   "y2025": "1 (n 183943)",
+   "y2026": "none: an engine check with no MLB season; its own replicate is the second engine season (2028, …",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: the engine cache is the engine (tooling only)"
+  },
+  {
+   "packet": "B1",
+   "id": "B1-parity",
+   "rule": "each of the nine residual r (2024 -> 2025; 250+ PA, 300+ competitive swings, 30+ swings at 95+ mph) within +-0.03 of 0.71, 0.65, 0.64, 0.84…",
+   "y2025": "0.019 (n 225)",
+   "y2026": "none: a pipeline check against Session 11's fixed 2024 -> 2025 table; there is no 2025 -> 2026 …",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "tooling only (cache and tables trusted)"
+  },
+  {
+   "packet": "B2",
+   "id": "B2-def",
+   "rule": "r >= 0.98 per batter, every season (batters with 30+ competitive contacts)",
+   "y2025": "0.999 (n 366)",
+   "y2026": "true",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.2: count Sq-up Savant's way"
+  },
+  {
+   "packet": "B2",
+   "id": "G-SQ",
+   "rule": "residual split-half SB >= 0.25 with its interval's lower end > 0.10, and +-1 SD of the residual worth >= 2 runs per 600 PA (next season's r…",
+   "y2025": "0.509 [0.397, 0.603] (n 362)",
+   "y2026": "worth_2026 {\"from\":2025,\"to\":2026,\"unit\":\"runs per 600 PA per 1 SD of the residual\",\"est\"…",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.2: bat.square stays, owned by Contact (owner's choice)"
+  },
+  {
+   "packet": "B3",
+   "id": "G-RP",
+   "rule": "all four of G-RP-effort, -speedCost, -barrelCost, -twoStrike pass",
+   "y2025": "0 (n 4)",
+   "y2026": "true",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.2: refit SWING.effort, speedCost, barrelCost, twoStrike (Layer 1)"
+  },
+  {
+   "packet": "B3",
+   "id": "G-RP-effort",
+   "rule": "the engine's within-batter slope of P(whiff | swing) per SD of the swing's own bat speed (adjusted: same batter, attack zone, pitch class, …",
+   "y2025": "11.598 (n 362)",
+   "y2026": "verdict2026 \"fail\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.2: refit SWING.effort, speedCost, barrelCost, twoStrike (Layer 1)"
+  },
+  {
+   "packet": "B3",
+   "id": "G-RP-speedCost",
+   "rule": "the engine's across-batter slope of whiffs per swing on mean bat speed (points of % per mph) inside MLB 2025's 95% interval (batter-seasons…",
+   "y2025": "1.684 (n 362)",
+   "y2026": "verdict2026 \"fail\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.2: refit SWING.effort, speedCost, barrelCost, twoStrike (Layer 1)"
+  },
+  {
+   "packet": "B3",
+   "id": "G-RP-barrelCost",
+   "rule": "the engine's across-batter slope of mean exit speed (balls in play) on mean bat speed (mph per mph) inside MLB 2025's 95% interval",
+   "y2025": "0.744 (n 362)",
+   "y2026": "verdict2026 \"pass\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.2: barrelCost, with speedCost"
+  },
+  {
+   "packet": "B3",
+   "id": "G-RP-twoStrike",
+   "rule": "both the engine's adjusted two-strike bat-speed change (mph, every swing) and whiff change (points of %) inside MLB 2025's 95% intervals (s…",
+   "y2025": "[-2.011,-5.613] (n 362)",
+   "y2026": "verdict2026 \"fail\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.2: refit SWING.effort, speedCost, barrelCost, twoStrike (Layer 1)"
+  },
+  {
+   "packet": "B4",
+   "id": "G-LAY",
+   "rule": "on a corner cell of the 3 x 3: the 2025 lift's 95% interval excludes 1, |lift - 1| >= 0.05, and 2026's lift is on the same side of 1; 1,000…",
+   "y2025": "0.054 (n 69458)",
+   "y2026": "true",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: layOff stays a function of Recognition, log5 with Discipline"
+  },
+  {
+   "packet": "B4",
+   "id": "G-AGG",
+   "rule": "MLB corr(zone swing %, chase %) in 2025 has its 95% interval's lower end above 0.30 and above the engine's upper end, and the same in 2026;…",
+   "y2025": "0.532 [0.451, 0.606] (n 362)",
+   "y2026": "true",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.2: GEN.aggLean > 0"
+  },
+  {
+   "packet": "B4",
+   "id": "B4-SWPATH",
+   "rule": "runs per 600 PA per SD of launch angle, pooled 2024-26, player-clustered bootstrap: C1 middle terciles |slope| < 2; C2 high minus low bat s…",
+   "y2025": "-1.69 [-4.73, 1.21] (n 1107)",
+   "y2026": "not in the JSON",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.2: Swing path payoffs (the owner's call)"
+  },
+  {
+   "packet": "E2",
+   "id": "G-E2-CONTACT",
+   "rule": "A stage is flagged when: physics weak if the rating's partial r (other five held) with its main own-stat is below 0.5 in absolute value; va…",
+   "y2025": "0.317 [0.317, 0.317] (n 1881)",
+   "y2026": "none: engine-only gate (pooled engine leagues): physics and generation have no MLB season; MLB …",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.4: generation links GEN.hitLinks (not Contact's physics)"
+  },
+  {
+   "packet": "E2",
+   "id": "G-E2-LAUNCH",
+   "rule": "A stage is flagged when: physics weak if the rating's partial r (other five held) with its main own-stat is below 0.5 in absolute value; va…",
+   "y2025": "0.013 [0.013, 0.013] (n 1881)",
+   "y2026": "none: engine-only gate; its one MLB input (la_sd with wOBA, bat speed held) comes from the 2025…",
+   "frozen": "inconclusive",
+   "ledger": "inconclusive",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.2: Launch (no stage flagged; la_sd value is a target)"
+  },
+  {
+   "packet": "H1",
+   "id": "G-HZN.inning",
+   "rule": "primary unit CSW % (pitchers, 250+ batters faced); excess share = 1 - expected / observed within-game variance of the half-inning chunks (e…",
+   "y2025": "-0.002545 [-0.034616, 0.029068] (n 289)",
+   "y2026": "0.016 [-0.012, 0.044] (n 277) → fail",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "a consistent fail in both seasons (its 2026 \"no\" comes only from a failing estimate's sign flipping)",
+   "source": "briefs/H4.md",
+   "consumer": "R2.5: horizon ladder target; no new mechanism"
+  },
+  {
+   "packet": "H1",
+   "id": "G-HZN.short",
+   "rule": "primary unit CSW % (pitchers, 250+ batters faced); excess share = 1 - expected / observed within-game variance of the 2-3 innings chunks (e…",
+   "y2025": "0.033803 [-0.029744, 0.10009] (n 289)",
+   "y2026": "0.029 [-0.028, 0.092] (n 277) → fail",
+   "frozen": "pass",
+   "ledger": "fail",
+   "reason": "provisional pass by the rule (H1); H4 did not replicate it in 2026 (autocorrelation p 0.030, n 4,192 pitcher-games); no 2-3-innings layer",
+   "source": "briefs/H1.md and H4.md, architect's rulings",
+   "consumer": "R2.5: horizon ladder target; no new mechanism"
+  },
+  {
+   "packet": "H2",
+   "id": "G-COND",
+   "rule": "G-COND passes if (a) the lag-1 excess autocorrelation (observed minus the shuffle-null mean) of the starters' primary-fastball speed residu…",
+   "y2025": "0.33171 [0.29429, 0.37856] (n 3164)",
+   "y2026": "not in the JSON",
+   "frozen": "inconclusive",
+   "ledger": "fail",
+   "reason": "fails on part (b): a speed state exists (lag-1 excess 0.33 / 0.31) but early speed does not predict later run value (-0.05 [-0.21, 0.11], n 102 pitcher-seasons); Condition only as an optional cosmetic speed state",
+   "source": "briefs/H2.md",
+   "consumer": "Phase 3: optional cosmetic speed state"
+  },
+  {
+   "packet": "H2",
+   "id": "G-FORM",
+   "rule": "G-FORM passes if, for one primary measure (starters' fastball speed or hitters' bat speed), in both 2025 and 2026 two exponentials beat one…",
+   "y2025": "-6.2429 [-6.2429, -6.2429] (n 138)",
+   "y2026": "not in the JSON",
+   "frozen": "inconclusive",
+   "ledger": "fail",
+   "reason": "H2 applied the n >= 150 floor to its horizon gates; bat speed meets it (n 282 / 277) and delta-BIC is negative in both seasons (starters too): no Form layer",
+   "source": "briefs/H2.md",
+   "consumer": "none (no Form layer)"
+  },
+  {
+   "packet": "H2",
+   "id": "G-HZN-adj",
+   "rule": "G-HZN-adj (H2's piece of G-HZN) passes if, for one measure of the set (fastball speed, zone %, whiff per swing, exit speed), adjacent innin…",
+   "y2025": "0.12504 [0.10142, 0.14659] (n 9635)",
+   "y2026": "true",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "passes on fastball speed only (the same speed state); no inning-momentum hook",
+   "source": "briefs/H2.md",
+   "consumer": "Phase 3: optional speed state only; no inning-momentum hook"
+  },
+  {
+   "packet": "H3",
+   "id": "G-TTO",
+   "rule": "for BOTH quantities the engine's first season lies inside MLB 2025's 95% interval and the engine's second season and MLB 2026's point estim…",
+   "y2025": "0.016139 [-0.0015112, 0.034761] (n 181724)",
+   "y2026": "0.023 [0.006, 0.042] (n 182539) → inconclusive",
+   "frozen": "inconclusive",
+   "ledger": "inconclusive",
+   "reason": "stays inconclusive: order and pitch count are nearly collinear, so wOBA cannot size them; no refit of PITCH.familiar or fade; the K mix and xwOBA by order become R2.5 targets",
+   "source": "briefs/H3.md",
+   "consumer": "R2.5: K-mix and xwOBA by order targets; no refit"
+  },
+  {
+   "packet": "H3",
+   "id": "G-ADAPT",
+   "rule": "a meeting-tier slope (xwOBA per tier, tiers 0 / 1-2 / 3+ earlier PAs this season, after the order, pitch-count and log5 controls) or the ro…",
+   "y2025": "-0.00037798 [-0.0035612, 0.002338] (n 181724)",
+   "y2026": "0 [-0.002, 0.003] (n 182539) → fail",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "a consistent fail in both seasons; no opposition-adaptation layer",
+   "source": "briefs/H3.md, H4.md",
+   "consumer": "none (no League Exposure scalar)"
+  },
+  {
+   "packet": "P1",
+   "id": "P1-parity",
+   "rule": "each of the seven residual r (2024 -> 2025, Session 11's sample: pit_ 250+ PA and arsenal non-fastball pitches > 200 in both seasons) withi…",
+   "y2025": "0.092 (n 144)",
+   "y2026": "none: a pipeline check against Session 11's fixed 2024 -> 2025 table; there is no 2025 -> 2026 …",
+   "frozen": "fail",
+   "ledger": "pass",
+   "reason": "accepted: the meatball 0.29 is stale (Savant's data moved)",
+   "source": "state.md section 139",
+   "consumer": "tooling only"
+  },
+  {
+   "packet": "P1",
+   "id": "G-KN",
+   "rule": "Claude's default (set after seeing the counts; the plan gives no number): pass if 2024-26 together hold at least 3 pitcher-seasons with 10%…",
+   "y2025": "1506 (n 1506)",
+   "y2026": "none: the rule pools 2024-26, so 2026 is already inside the verdict",
+   "frozen": "fail",
+   "ledger": "inconclusive",
+   "reason": "too thin to calibrate on (2026: 313 pitches, 2 pitchers at 10 %); the knuckleball is parked. The label \"inconclusive\" is Claude's reading of \"too thin\"",
+   "source": "state.md section 139",
+   "consumer": "R2.4: knuckleball left out of generation (parked)"
+  },
+  {
+   "packet": "P1",
+   "id": "G-READ",
+   "rule": "Claude's default: pass if its split-half SB >= 0.25 with the interval's lower end > 0.10 (more than chance); the target is its ladder",
+   "y2025": "0.756 [0.689, 0.815] (n 288)",
+   "y2026": "0.711 [0.619, 0.784] (n 276) → pass",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: Gate 1 reproduces the pitcher spread (target)"
+  },
+  {
+   "packet": "P2",
+   "id": "G-MOV",
+   "rule": "structure A if, in 2025 (pitcher-seasons with 100+ pitches of each type), BOTH (1) the median |r| over every cross-type pair of variables i…",
+   "y2025": "0.242 [0.174, 0.351] (n 873)",
+   "y2026": "{\"y2024\":\"B\",\"y2026\":\"B\",\"robust_all_variants\":false}",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.1: spin capacity plus per-pitch Mastery (structure B)"
+  },
+  {
+   "packet": "P3",
+   "id": "G-SLOT",
+   "rule": "rarity (pitcher-season -log density of the arm angle within hand, standardized) in a pitch-level run-value model (pitcher view, per pitch, …",
+   "y2025": "0.076 [-0.073, 0.22] (n 485452)",
+   "y2026": "{\"y2026\":{\"value\":0.129,\"ci\":[-0.023,0.253],\"n\":486792,\"same_sign\":true}}",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.4: no rarity term in the overall; slot joint distributions"
+  },
+  {
+   "packet": "P4",
+   "id": "G-SCAT",
+   "rule": "location spread = pooled within-cell SD per axis (cells: pitch type x batter side; plate_x, and plate_z from the zone middle; feet) in the …",
+   "y2025": "0.993 [0.955, 1.029] (n 77)",
+   "y2026": "value_2026 {\"brk/fb\":{\"value\":1.09,\"ci\":[1.071,1.109],\"median\":1.094,\"n\":257},\"off/fb\":{\"…",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: one Command scatter, not three steps"
+  },
+  {
+   "packet": "P4",
+   "id": "G-AIM",
+   "rule": "zone % adjusted for mix and count (observed minus the league's rate by pitch type x count, points) per pitcher-season (250+ batters faced),…",
+   "y2025": "0.769 [0.715, 0.818] (n 289)",
+   "y2026": "0.74 [0.666, 0.798] (n 277) → pass",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: hidden zone-intent scalar"
+  },
+  {
+   "packet": "P5",
+   "id": "G-SOFT",
+   "rule": "the full model's (D) residual per pitcher-season (250+ batters faced, 30+ balls in play in each half): split-half SB >= 0.25 and its interv…",
+   "y2025": "0.269 [0.044, 0.432] (n 289)",
+   "y2026": "true",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "same verdict; Deception itself is retired by Part 1, so no part of pit.soft stays",
+   "source": "state.md section 139; briefs/P5.md",
+   "consumer": "R2.3: pit.soft removed; exit speed emerges"
+  },
+  {
+   "packet": "P5",
+   "id": "G-SOFT-xw",
+   "rule": "the full model's (D) residual per pitcher-season (250+ batters faced, 30+ balls in play in each half): split-half SB >= 0.25 and its interv…",
+   "y2025": "-0.046 [-0.295, 0.164] (n 289)",
+   "y2026": "true",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: pit.soft removed; exit speed emerges"
+  },
+  {
+   "packet": "P5",
+   "id": "G-SHAPE",
+   "rule": "the full model's (D) residual per pitcher-season (250+ batters faced, 30+ balls in play in each half): split-half SB >= 0.25 and its interv…",
+   "y2025": "0.477 [0.331, 0.59] (n 289)",
+   "y2026": "true",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.1: shape (the owner kept it as a hidden tilt)"
+  },
+  {
+   "packet": "P6",
+   "id": "G-VELO",
+   "rule": "G-VELO (measurement and sign): in 2025 the primary fastball's speed has a positive slope on whiff per swing whose 95% interval lies above 0…",
+   "y2025": "1.6434 [1.0325, 2.2182] (n 162)",
+   "y2026": "{\"across_2026\":0.9736,\"y2y_2025_2026\":1.6752,\"game_2026\":1.6734,\"same_sign\":true}",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.1: size Velocity to targets P6.*"
+  },
+  {
+   "packet": "P6",
+   "id": "G-VELO-engine",
+   "rule": "G-VELO-engine (is the engine's mph the size of MLB's?): the engine's across-pitcher whiff-per-swing slope per mph, in each of its seasons, …",
+   "y2025": "1.071 [0.6747, 1.0549] (n 249)",
+   "y2026": "[{\"y\":2027,\"b\":1.071,\"n\":249,\"inside\":false},{\"y\":2028,\"b\":1.0926,\"n\":265,\"inside\":false}]",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.1: re-size Velocity's whiff effect"
+  },
+  {
+   "packet": "P6",
+   "id": "G-SEP",
+   "rule": "G-SEP (a real interaction, plan 4.4): secondary pitches (SL, ST, CU, CH, FS) swung at; whiff per swing on own speed, break (induced vertica…",
+   "y2025": "1.1293 [1.0972, 1.1632] (n 288)",
+   "y2026": "{\"lift_2026\":1.1245,\"ci_2026\":[1.0923,1.1532],\"n_2026\":276,\"excl_1\":true,\"big\":true,\"same…",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: fastball-speed term for secondaries"
+  },
+  {
+   "packet": "X1",
+   "id": "G-MIRROR.velocity-timing",
+   "rule": "per cell, the oriented corner double ratio L* of its primary outcome: lift over log5 (observed / expected on even dates) of top-tercile pit…",
+   "y2025": "0.985 [0.89, 1.096] (n 6988)",
+   "y2026": "value_2026 0.988; ci_2026 [0.881,1.112]; class \"additive only\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: no interaction hook; targets L2.mirror.*"
+  },
+  {
+   "packet": "X1",
+   "id": "G-MIRROR.velocity-discipline",
+   "rule": "per cell, the oriented corner double ratio L* of its primary outcome: lift over log5 (observed / expected on even dates) of top-tercile pit…",
+   "y2025": "1.026 [0.923, 1.129] (n 10206)",
+   "y2026": "value_2026 0.964; ci_2026 [0.877,1.07]; class \"additive only\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: no interaction hook; targets L2.mirror.*"
+  },
+  {
+   "packet": "X1",
+   "id": "G-MIRROR.velocity-contact",
+   "rule": "per cell, the oriented corner double ratio L* of its primary outcome: lift over log5 (observed / expected on even dates) of top-tercile pit…",
+   "y2025": "1 [0.883, 1.118] (n 10568)",
+   "y2026": "value_2026 0.992; ci_2026 [0.877,1.118]; class \"additive only\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: no interaction hook; targets L2.mirror.*"
+  },
+  {
+   "packet": "X1",
+   "id": "G-MIRROR.movement-contact",
+   "rule": "per cell, the oriented corner double ratio L* of its primary outcome: lift over log5 (observed / expected on even dates) of top-tercile pit…",
+   "y2025": "0.951 [0.83, 1.077] (n 9879)",
+   "y2026": "value_2026 1.025; ci_2026 [0.91,1.151]; class \"additive only\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: no interaction hook; targets L2.mirror.*"
+  },
+  {
+   "packet": "X1",
+   "id": "G-MIRROR.movement-vision",
+   "rule": "per cell, the oriented corner double ratio L* of its primary outcome: lift over log5 (observed / expected on even dates) of top-tercile pit…",
+   "y2025": "1.004 [0.887, 1.147] (n 5423)",
+   "y2026": "value_2026 1.012; ci_2026 [0.892,1.14]; class \"additive only\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: no interaction hook; targets L2.mirror.*"
+  },
+  {
+   "packet": "X1",
+   "id": "G-MIRROR.movement-launch",
+   "rule": "per cell, the oriented corner double ratio L* of its primary outcome: lift over log5 (observed / expected on even dates) of top-tercile pit…",
+   "y2025": "0.976 [0.88, 1.099] (n 6262)",
+   "y2026": "value_2026 1.052; ci_2026 [0.938,1.171]; class \"additive only\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: no interaction hook; targets L2.mirror.*"
+  },
+  {
+   "packet": "X1",
+   "id": "G-MIRROR.slot-vision",
+   "rule": "per cell, the oriented corner double ratio L* of its primary outcome: lift over log5 (observed / expected on even dates) of top-tercile pit…",
+   "y2025": "0.954 [0.825, 1.074] (n 5629)",
+   "y2026": "value_2026 0.993; ci_2026 [0.884,1.12]; class \"additive only\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: no interaction hook; targets L2.mirror.*"
+  },
+  {
+   "packet": "X1",
+   "id": "G-MIRROR.slot-timing",
+   "rule": "per cell, the oriented corner double ratio L* of its primary outcome: lift over log5 (observed / expected on even dates) of top-tercile pit…",
+   "y2025": "1.01 [0.901, 1.126] (n 7286)",
+   "y2026": "value_2026 0.98; ci_2026 [0.887,1.088]; class \"additive only\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: no interaction hook; targets L2.mirror.*"
+  },
+  {
+   "packet": "X1",
+   "id": "G-MIRROR.command-discipline",
+   "rule": "per cell, the oriented corner double ratio L* of its primary outcome: lift over log5 (observed / expected on even dates) of top-tercile pit…",
+   "y2025": "0.989 [0.894, 1.1] (n 9913)",
+   "y2026": "value_2026 1.002; ci_2026 [0.911,1.097]; class \"additive only\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: no interaction hook; targets L2.mirror.*"
+  },
+  {
+   "packet": "X1",
+   "id": "G-MIRROR.command-contact",
+   "rule": "per cell, the oriented corner double ratio L* of its primary outcome: lift over log5 (observed / expected on even dates) of top-tercile pit…",
+   "y2025": "1.042 [0.921, 1.173] (n 10028)",
+   "y2026": "value_2026 0.968; ci_2026 [0.845,1.093]; class \"additive only\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: no interaction hook; targets L2.mirror.*"
+  },
+  {
+   "packet": "X1",
+   "id": "G-MIRROR.command-launch",
+   "rule": "per cell, the oriented corner double ratio L* of its primary outcome: lift over log5 (observed / expected on even dates) of top-tercile pit…",
+   "y2025": "0.966 [0.862, 1.077] (n 6250)",
+   "y2026": "value_2026 1.007; ci_2026 [0.897,1.129]; class \"additive only\"",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: no interaction hook; targets L2.mirror.*"
+  },
+  {
+   "packet": "X1",
+   "id": "X1-placebo",
+   "rule": "the placebo cell (velocity x batter terciles drawn at random, whiff) must have a 95% interval of L* that contains 1 in 2025 and in 2026; ot…",
+   "y2025": "0.965 [0.854, 1.086] (n 10837)",
+   "y2026": "0.958 [0.856, 1.074] (n 11997) → pass",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "method check (X1)"
+  },
+  {
+   "packet": "X2",
+   "id": "X2-sane",
+   "rule": "stop rule: each model's out-of-sample R2 on 2025's even dates > 0 (its own target)",
+   "y2025": "0.0023 (n 343526)",
+   "y2026": "true",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "method check (X2)"
+  },
+  {
+   "packet": "X2",
+   "id": "G-STUFF",
+   "rule": "records MLB's r(Stuff, Location) and each one's split-half and year-to-year r as Phase 2 targets; pass = every one measured on n >= 150 pit…",
+   "y2025": "-0.089 [-0.194, 0.011] (n 289)",
+   "y2026": "-0.131 [-0.243, -0.018] (n 277) → pass",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "same verdict; the target becomes a small negative Stuff-Location r (2026 -0.13 [-0.24, -0.02], n 277)",
+   "source": "briefs/H4.md",
+   "consumer": "R2.5: Stuff/Location engine check"
+  },
+  {
+   "packet": "X2",
+   "id": "G-STUFF-ortho",
+   "rule": "Part 3's \"nearly orthogonal\" (r about 0.12-0.14): pass if the 2025 95% interval of r(Stuff, Location) lies inside [-0.30, 0.30]; fail if it…",
+   "y2025": "-0.089 [-0.194, 0.011] (n 289)",
+   "y2026": "true",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: Stuff/Location engine check"
+  },
+  {
+   "packet": "X2",
+   "id": "G-STUFF-rep",
+   "rule": "Part 3's \"Stuff repeats much more strongly than Location\": y2y r(Stuff) - y2y r(Location) on the same pitchers, 2024 -> 2025, paired bootst…",
+   "y2025": "0.201 [0.103, 0.289] (n 163)",
+   "y2026": "true",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.5: Stuff/Location engine check"
+  },
+  {
+   "packet": "X3",
+   "id": "G-VAA",
+   "rule": "either named cell meets lift_rule (2025, replicated in 2026) (real interaction (plan 4.4): the 95% interval of lift (cluster bootstrap over…",
+   "y2025": "1.0281 [0.9904, 1.066] (n 1753)",
+   "y2026": "1.016 [0.986, 1.049] (n 2271) → fail",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: additive effects, no interaction"
+  },
+  {
+   "packet": "X3",
+   "id": "G-PLAT",
+   "rule": "any one type meets lift_rule (2025, replicated in 2026); the number of types passing is reported against the 8 x 5% chance rate (real inter…",
+   "y2025": "0.8837 [0.85658, 0.91153] (n 8208)",
+   "y2026": "true",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: platoon from break side"
+  },
+  {
+   "packet": "X3",
+   "id": "G-AIR",
+   "rule": "pooled break-magnitude ratio (Coors / the same pitchers elsewhere) has its point estimate inside the interval and its 95% interval (cluster…",
+   "y2025": "0.80408 [0.79661, 0.81297] (n 14120)",
+   "y2026": "true",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.1: air density on pitch movement"
+  },
+  {
+   "packet": "X3",
+   "id": "G-STRETCH",
+   "rule": "any one change (runners on or fast runner on first, against bases empty; FF speed after the pitch-count adjustment, FF extension, or fastba…",
+   "y2025": "-2.27 [-2.8204, -1.7215] (n 289)",
+   "y2026": "true",
+   "frozen": "pass",
+   "ledger": "pass",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: runners-in-scoring-position fastball share rule"
+  },
+  {
+   "packet": "X4",
+   "id": "G-SYN.contact_power",
+   "rule": "the ladder model plus the product z_a x z_b; share = b_ab / (b_a + b_b) at +1 SD both (lift = 1 + share). Pass (keep, resize to MLB's share…",
+   "y2025": "-0.06167 [-0.191, 0.05005] (n 273)",
+   "y2026": "{\"b_ab\":-1.077,\"ci\":[-2.424,0.3649],\"share\":-0.06596,\"n\":273,\"same_sign\":true}",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: synergy pairs retired"
+  },
+  {
+   "packet": "X4",
+   "id": "G-SYN.recognition_discipline",
+   "rule": "the ladder model plus the product z_a x z_b; share = b_ab / (b_a + b_b) at +1 SD both (lift = 1 + share). Pass (keep, resize to MLB's share…",
+   "y2025": "-0.06875 [-0.5929, 0.2551] (n 273)",
+   "y2026": "{\"b_ab\":0.4514,\"ci\":[-1.521,2.42],\"share\":0.66,\"n\":273,\"same_sign\":false}",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: synergy pairs retired"
+  },
+  {
+   "packet": "X4",
+   "id": "G-SYN.velocity_putaway",
+   "rule": "the ladder model plus the product z_a x z_b; share = b_ab / (b_a + b_b) at +1 SD both (lift = 1 + share). Pass (keep, resize to MLB's share…",
+   "y2025": "0.3573 [-0.1694, 1.141] (n 163)",
+   "y2026": "{\"b_ab\":-0.01164,\"ci\":[-0.1959,0.1651],\"share\":-0.0352,\"n\":172,\"same_sign\":false}",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: synergy pairs retired"
+  },
+  {
+   "packet": "X4",
+   "id": "G-SYN.velocity_command",
+   "rule": "the ladder model plus the product z_a x z_b; share = b_ab / (b_a + b_b) at +1 SD both (lift = 1 + share). Pass (keep, resize to MLB's share…",
+   "y2025": "0.2892 [-0.8909, 4.925] (n 165)",
+   "y2026": "{\"b_ab\":0.1249,\"ci\":[-0.04187,0.3073],\"share\":0.7706,\"n\":172,\"same_sign\":true}",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: synergy pairs retired"
+  },
+  {
+   "packet": "X4",
+   "id": "G-SYN.speed_baserunning",
+   "rule": "the ladder model plus the product z_a x z_b; share = b_ab / (b_a + b_b) at +1 SD both (lift = 1 + share). Pass (keep, resize to MLB's share…",
+   "y2025": "0.1909 [-0.02464, 0.4008] (n 273)",
+   "y2026": "{\"b_ab\":0.1639,\"ci\":[-0.08672,0.4169],\"share\":0.1269,\"n\":273,\"same_sign\":true}",
+   "frozen": "fail",
+   "ledger": "fail",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.3: synergy pairs retired"
+  },
+  {
+   "packet": "X4",
+   "id": "X4-SWPATH",
+   "rule": "not a ledger gate: ratio = within-hitter slope / cross-section slope per degree of attack angle (bat speed held, noise removed), pooled pai…",
+   "y2025": "1.152 [-0.4573, 4.307] (n 546)",
+   "y2026": "0.136 [-1.776, 1.82] (n 273) → inconclusive",
+   "frozen": "inconclusive",
+   "ledger": "inconclusive",
+   "reason": "",
+   "source": "",
+   "consumer": "R2.4: Swing path (Lift) sizing"
+  }
+ ],
+ "targets": [
+  {
+   "id": "L1.contact.zone_contact",
+   "layer": 1,
+   "stat": "contact per swing at in-zone pitches (heart + shadowIn), bunts out, %",
+   "value": "{\"5\":74.33,\"25\":79.8,\"50\":83.41,\"75\":86.86,\"95\":91.28}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.contact.whiff",
+   "layer": 1,
+   "stat": "whiffs per swing, %",
+   "value": "{\"5\":14.67,\"25\":20.8,\"50\":25,\"75\":29.47,\"95\":34.65}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.contact.fb_whiff",
+   "layer": 1,
+   "stat": "whiffs per swing at everything but off-speed, %",
+   "value": "{\"5\":9.57,\"25\":15.29,\"50\":19.55,\"75\":23.43,\"95\":29.83}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.vision.off_whiff",
+   "layer": 1,
+   "stat": "whiffs per swing at off-speed (SL ST SV CU KC CS CH FS FO SC), %",
+   "value": "{\"5\":19.31,\"25\":26.61,\"50\":32.07,\"75\":37.37,\"95\":43.82}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.vision.brk_whiff",
+   "layer": 1,
+   "stat": "whiffs per swing at breaking balls (SL ST SV CU KC CS), %",
+   "value": "{\"5\":19.01,\"25\":26.83,\"50\":32.16,\"75\":37.25,\"95\":43.91}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.contact.miss_dist",
+   "layer": 1,
+   "stat": "mean miss distance on whiffs, in",
+   "value": "{\"5\":1.92,\"25\":2.61,\"50\":3.05,\"75\":3.52,\"95\":4.28}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.timing.depth_mean",
+   "layer": 1,
+   "stat": "mean contact depth (intercept y, ball minus batter), in",
+   "value": "{\"5\":23.83,\"25\":27.03,\"50\":29.2,\"75\":31.31,\"95\":34.76}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.timing.timing_sd",
+   "layer": 1,
+   "stat": "SD of contact depth after location, speed and type (timing consistency), in",
+   "value": "{\"5\":6.33,\"25\":6.79,\"50\":7.11,\"75\":7.5,\"95\":8.14}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.contact.lateral_sd",
+   "layer": 1,
+   "stat": "SD of lateral contact point (intercept x) on contact, in",
+   "value": "{\"5\":5.68,\"25\":6.05,\"50\":6.35,\"75\":6.64,\"95\":7.06}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.raw_power.bat_speed",
+   "layer": 1,
+   "stat": "mean bat speed, competitive swings, mph",
+   "value": "{\"5\":67.3,\"25\":69.98,\"50\":71.73,\"75\":73.46,\"95\":76.07}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.raw_power.bat_speed_p90",
+   "layer": 1,
+   "stat": "90th-percentile bat speed, competitive swings, mph",
+   "value": "{\"5\":72,\"25\":74.5,\"50\":76.5,\"75\":78,\"95\":81}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.swing_path.attack_angle",
+   "layer": 1,
+   "stat": "mean attack angle, competitive swings, deg",
+   "value": "{\"5\":4.26,\"25\":7.77,\"50\":9.84,\"75\":12.22,\"95\":15.76}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.launch.aa_sd",
+   "layer": 1,
+   "stat": "SD of attack angle, deg",
+   "value": "{\"5\":7.67,\"25\":8.8,\"50\":9.67,\"75\":10.62,\"95\":11.89}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.launch.ideal_aa",
+   "layer": 1,
+   "stat": "share of swings with attack angle 5-20 deg, %",
+   "value": "{\"5\":38.16,\"25\":45.82,\"50\":50.84,\"75\":56.26,\"95\":63.79}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.swing_path.tilt",
+   "layer": 1,
+   "stat": "mean swing-path tilt, deg",
+   "value": "{\"5\":25.85,\"25\":29.43,\"50\":32.27,\"75\":34.6,\"95\":38.51}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.swing_path.attack_dir",
+   "layer": 1,
+   "stat": "mean attack direction, pull side positive, deg",
+   "value": "{\"5\":-5.29,\"25\":-0.85,\"50\":1.85,\"75\":4.98,\"95\":8.32}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.timing.sq_contact",
+   "layer": 1,
+   "stat": "squared-up per contact: EV >= 0.8 x (1.23 bat speed + 0.23 pitch speed), %",
+   "value": "{\"5\":33.82,\"25\":38.85,\"50\":42.62,\"75\":46.32,\"95\":52.25}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.timing.sq_swing",
+   "layer": 1,
+   "stat": "squared-up contacts per competitive swing, %",
+   "value": "{\"5\":21.9,\"25\":26.25,\"50\":30.08,\"75\":34.12,\"95\":41.34}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.raw_power.blast",
+   "layer": 1,
+   "stat": "blasts per contact (squared-up x 100 + bat speed >= 164), %",
+   "value": "{\"5\":5.86,\"25\":10.2,\"50\":13.13,\"75\":16.57,\"95\":21.41}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.raw_power.ev",
+   "layer": 1,
+   "stat": "mean exit speed, balls in play, mph",
+   "value": "{\"5\":83.62,\"25\":86.75,\"50\":88.59,\"75\":90.28,\"95\":92.63}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.raw_power.ev_p90",
+   "layer": 1,
+   "stat": "90th-percentile exit speed, balls in play, mph",
+   "value": "{\"5\":100,\"25\":103,\"50\":104,\"75\":106,\"95\":109}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.raw_power.maxev",
+   "layer": 1,
+   "stat": "adjusted exit speed: mean of max(EV, 88), mph",
+   "value": "{\"5\":91.88,\"25\":93.11,\"50\":94.07,\"75\":95.06,\"95\":96.64}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.swing_path.la",
+   "layer": 1,
+   "stat": "mean launch angle, balls in play, deg",
+   "value": "{\"5\":5.56,\"25\":10.44,\"50\":13.38,\"75\":16.49,\"95\":20.99}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.launch.la_sd",
+   "layer": 1,
+   "stat": "SD of launch angle, balls in play, deg",
+   "value": "{\"5\":24.91,\"25\":27.04,\"50\":28.45,\"75\":29.86,\"95\":32.09}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.launch.vwe_sd",
+   "layer": 1,
+   "stat": "SD of launch angle minus attack angle, balls in play (vertical where-error), deg",
+   "value": "{\"5\":23.79,\"25\":26.11,\"50\":27.63,\"75\":29.02,\"95\":31.52}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.launch.popup",
+   "layer": 1,
+   "stat": "popup share, balls in play, %",
+   "value": "{\"5\":2.98,\"25\":5.07,\"50\":6.94,\"75\":9.08,\"95\":12.5}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.swing_path.pull",
+   "layer": 1,
+   "stat": "pull share (spray > 15 deg to the pull side), balls in play, %",
+   "value": "{\"5\":29.93,\"25\":35.82,\"50\":39.74,\"75\":44.11,\"95\":50}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.discipline.chase",
+   "layer": 1,
+   "stat": "swings per pitch outside the zone (shadowOut, chase, waste), %",
+   "value": "{\"5\":19.98,\"25\":24.98,\"50\":29,\"75\":33.03,\"95\":39.56}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.aggressiveness.zone_swing",
+   "layer": 1,
+   "stat": "swings per in-zone pitch, %",
+   "value": "{\"5\":57.86,\"25\":63.79,\"50\":67.38,\"75\":71.08,\"95\":76.52}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.vision.gap",
+   "layer": 1,
+   "stat": "off-speed chase minus fastball (FF SI FC) chase, out of zone, pts",
+   "value": "{\"5\":-3.19,\"25\":2.58,\"50\":6.94,\"75\":11.13,\"95\":16.82}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.discipline.swing_take",
+   "layer": 1,
+   "stat": "swing/take run value: delta_run_exp per 100 pitches, runs",
+   "value": "{\"5\":-1.41,\"25\":-0.58,\"50\":-0.06,\"75\":0.48,\"95\":1.14}",
+   "n": 1107,
+   "packet": "B1"
+  },
+  {
+   "id": "L1.contact.sq_contact",
+   "layer": 1,
+   "stat": "squared-up per contact (Savant's rule), %",
+   "value": "{\"5\":25.989,\"25\":29.896,\"50\":32.631,\"75\":35.417,\"95\":39.742}",
+   "n": 1107,
+   "packet": "B2"
+  },
+  {
+   "id": "L1.sq.per_bat_speed",
+   "layer": 1,
+   "stat": "squared-up % per mph of mean bat speed, zone contact held",
+   "value": "-0.523 [-0.678, -0.368]",
+   "n": 362,
+   "packet": "B2"
+  },
+  {
+   "id": "L1.sq.per_zone_contact",
+   "layer": 1,
+   "stat": "squared-up % per point of zone contact, bat speed held",
+   "value": "0.285 [0.203, 0.367]",
+   "n": 362,
+   "packet": "B2"
+  },
+  {
+   "id": "L1.sq.errors_grid",
+   "layer": 1,
+   "stat": "P(squared up | ball in play) on |depth error| x |LA - AA| (tables: sq_by_errors…",
+   "value": "(table)",
+   "n": 113328,
+   "packet": "B2"
+  },
+  {
+   "id": "L1.raw_power.batSd",
+   "layer": 1,
+   "stat": "within-batter SD of competitive-swing bat speed, mph",
+   "value": "{\"5\":3.15,\"25\":3.55,\"50\":3.83,\"75\":4.13,\"95\":4.59}",
+   "n": 362,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.batCap",
+   "layer": 1,
+   "stat": "competitive swing bat-speed z (own SD): its upper tail",
+   "value": "{\"1\":-2.12,\"5\":-1.7,\"50\":0.04,\"95\":1.56,\"99\":2.45}",
+   "n": 261715,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.effort.whiff",
+   "layer": 1,
+   "stat": "within-batter P(whiff | swing), adjusted",
+   "value": "{\"per\":\"SD of the swing's bat speed\",\"value\":0.48,\"ci\":[0.197,0.762],…",
+   "n": null,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.effort.sq_timed",
+   "layer": 1,
+   "stat": "within-batter P(squared up | contact), adjusted and contact depth held fixed (p…",
+   "value": "{\"per\":\"SD\",\"value\":-0.784,\"ci\":[-1.108,-0.458],\"n\":362}",
+   "n": null,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.effort.ev",
+   "layer": 1,
+   "stat": "within-batter exit speed on balls in play, adjusted (collision: how much of a h…",
+   "value": "{\"per\":\"mph of the swing's bat speed\",\"value\":0.616,\"ci\":[0.588,0.645…",
+   "n": null,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.speedCost.whiff",
+   "layer": 1,
+   "stat": "across batters, whiffs per swing (%)",
+   "value": "{\"per\":\"mph of mean bat speed\",\"value\":1.369,\"ci\":[1.183,1.566],\"n\":3…",
+   "n": null,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.speedCost.zone_contact",
+   "layer": 1,
+   "stat": "across batters, zone contact (%)",
+   "value": "{\"per\":\"mph\",\"value\":-0.997,\"ci\":[-1.151,-0.834],\"n\":362}",
+   "n": null,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.speedCost.miss_dist",
+   "layer": 1,
+   "stat": "across batters, miss distance on whiffs (in)",
+   "value": "{\"per\":\"mph\",\"value\":0.072,\"ci\":[0.049,0.096],\"n\":362}",
+   "n": null,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.speedCost.sq_contact",
+   "layer": 1,
+   "stat": "across batters, squared-up per contact (%; provisional)",
+   "value": "{\"per\":\"mph\",\"value\":-1.561,\"ci\":[-1.715,-1.376],\"n\":362}",
+   "n": null,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.speedCost.la_sd",
+   "layer": 1,
+   "stat": "across batters, launch-angle SD (deg), attack angle held fixed",
+   "value": "{\"per\":\"mph\",\"value\":0.089,\"ci\":[0.007,0.165],\"n\":362}",
+   "n": null,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.barrelCost.ev",
+   "layer": 1,
+   "stat": "across batters, mean exit speed in play (mph)",
+   "value": "{\"per\":\"mph\",\"value\":0.645,\"ci\":[0.581,0.719],\"n\":362}",
+   "n": null,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.barrelCost.ev_p90",
+   "layer": 1,
+   "stat": "across batters, 90th-percentile exit speed (mph)",
+   "value": "{\"per\":\"mph\",\"value\":0.854,\"ci\":[0.804,0.899],\"n\":362}",
+   "n": null,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.twoStrike.bat",
+   "layer": 1,
+   "stat": "two-strike bat-speed change, adjusted, every swing",
+   "value": "{\"per\":\"two strikes\",\"value\":-1.026,\"ci\":[-1.13,-0.923],\"n\":362}",
+   "n": null,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.twoStrike.whiff",
+   "layer": 1,
+   "stat": "two-strike whiff change (points of %), adjusted",
+   "value": "{\"per\":\"two strikes\",\"value\":-5.921,\"ci\":[-6.346,-5.524],\"n\":362}",
+   "n": null,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.raw_power.twoStrike.ev",
+   "layer": 1,
+   "stat": "two-strike exit-speed change in play, adjusted",
+   "value": "{\"per\":\"two strikes\",\"value\":0.604,\"ci\":[0.372,0.821],\"n\":362}",
+   "n": null,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.two_strike.league",
+   "layer": 1,
+   "stat": "K % of PAs reaching two strikes, ISO before / after reaching two strikes",
+   "value": "42.11",
+   "n": 96513,
+   "packet": "B3"
+  },
+  {
+   "id": "L1.aggressiveness.zone_swing.tiers",
+   "layer": 1,
+   "stat": "swings per in-zone pitch (heart + shadowIn), bunts out, %: the 10th / 30th / 70…",
+   "value": "{\"10\":59.85,\"30\":64.71,\"70\":70.16,\"90\":74.53}",
+   "n": 1107,
+   "packet": "B4"
+  },
+  {
+   "id": "L1.aggressiveness.fp_swing.tiers",
+   "layer": 1,
+   "stat": "swings per first pitch (0-0 count), bunts out, %: the 10th / 30th / 70th / 90th…",
+   "value": "{\"10\":20.82,\"30\":27.2,\"70\":36.47,\"90\":42.25}",
+   "n": 1107,
+   "packet": "B4"
+  },
+  {
+   "id": "L1.aggressiveness.agg_index.tiers",
+   "layer": 1,
+   "stat": "mean of z(zone swing %) and z(first-pitch swing %) within season, z: the 10th /…",
+   "value": "{\"10\":-1.31,\"30\":-0.5,\"70\":0.56,\"90\":1.2}",
+   "n": 1107,
+   "packet": "B4"
+  },
+  {
+   "id": "L1.swing_path.attack_angle.tiers",
+   "layer": 1,
+   "stat": "mean attack angle, competitive swings, deg: the 10th / 30th / 70th / 90th perce…",
+   "value": "{\"10\":5.76,\"30\":8.21,\"70\":11.66,\"90\":14.53}",
+   "n": 1107,
+   "packet": "B4"
+  },
+  {
+   "id": "L1.swing_path.la.tiers",
+   "layer": 1,
+   "stat": "mean launch angle, balls in play, deg: the 10th / 30th / 70th / 90th percentiles",
+   "value": "{\"10\":7.46,\"30\":11.2,\"70\":15.76,\"90\":19.2}",
+   "n": 1107,
+   "packet": "B4"
+  },
+  {
+   "id": "L1.swing_path.pull.tiers",
+   "layer": 1,
+   "stat": "pull share (spray 15+ deg to the pull side), balls in play, %: the 10th / 30th …",
+   "value": "{\"10\":32.46,\"30\":36.72,\"70\":43.12,\"90\":47.86}",
+   "n": 1107,
+   "packet": "B4"
+  },
+  {
+   "id": "L2.discipline_x_vision.vision_odds_ratio",
+   "layer": 2,
+   "stat": "odds ratio of chasing an off-speed pitch off the plate, gap tercile V3 over V1,…",
+   "value": "[1.4,1.346,1.382]",
+   "n": 158802,
+   "packet": "B4"
+  },
+  {
+   "id": "L1.aggressiveness.zone_swing_chase_r",
+   "layer": 1,
+   "stat": "corr(zone swing %, chase %), batter-seasons (the lean's target; engine in the m…",
+   "value": "0.532 [0.451, 0.606]",
+   "n": 362,
+   "packet": "B4"
+  },
+  {
+   "id": "L1.contact.zone_contact_x_bat_speed",
+   "layer": 1,
+   "stat": "r of zone contact with bat speed, MLB 2024 / 2025 / 2026",
+   "value": "[-0.433,-0.588,-0.573]",
+   "n": [
+    324,
+    309,
+    318
+   ],
+   "packet": "E2"
+  },
+  {
+   "id": "L1.contact.zone_contact_woba_given_bat_speed",
+   "layer": 1,
+   "stat": "partial r of zone contact with wOBA holding bat speed, MLB 2024 / 2025 / 2026",
+   "value": "[0.211,0.083,0.133]",
+   "n": [
+    324,
+    309,
+    318
+   ],
+   "packet": "E2"
+  },
+  {
+   "id": "L1.launch.la_sd_value",
+   "layer": 1,
+   "stat": "wOBA points per degree of LA SD with popup %, sweet-spot % and bat speed held, …",
+   "value": "-4.79 [-7.541, -2.04]",
+   "n": 309,
+   "packet": "E2"
+  },
+  {
+   "id": "L3.half_inning.runs",
+   "layer": 3,
+   "stat": "runs per half-inning P(0), P(1), P(2), P(3+), variance, MLB 2025",
+   "value": "{\"0\":0.72781,\"1\":0.14732,\"2\":0.06888,\"3\":0.055993}",
+   "n": 43220,
+   "packet": "H1"
+  },
+  {
+   "id": "L3.excess.game",
+   "layer": 3,
+   "stat": "excess share at the game horizon, MLB 2025: CSW %, whiff %, xwOBA against; batt…",
+   "value": "{\"csw\":-0.021573,\"whiff\":0.1665,\"xwoba\":0.011533,\"bat_xwoba\":0.01074,…",
+   "n": 11429,
+   "packet": "H1"
+  },
+  {
+   "id": "L3.condition.pit_fb_speed",
+   "layer": 3,
+   "stat": "AR(1)-plus-noise fit to the starters' fastball-speed residual ACF, 2025: decay …",
+   "value": "0.6 [0.54, 0.64]",
+   "n": 138,
+   "packet": "H2"
+  },
+  {
+   "id": "L3.condition.hit_bat_speed",
+   "layer": 3,
+   "stat": "AR(1)-plus-noise fit to the hitters' bat-speed residual ACF, 2025: decay factor…",
+   "value": "0.88 [0.82, 0.92]",
+   "n": 282,
+   "packet": "H2"
+  },
+  {
+   "id": "L3.order.tto3_wOBA",
+   "layer": 3,
+   "stat": "wOBA points above log5 at the batter's 3rd-or-later time through, same model (a…",
+   "value": "16.139 [-1.5112, 34.761]",
+   "n": 181724,
+   "packet": "H3"
+  },
+  {
+   "id": "L3.order.tto3_K",
+   "layer": 3,
+   "stat": "strikeout percentage points at the 3rd-or-later time through, 2025",
+   "value": "-3.4026 [-4.911, -2.0154]",
+   "n": 181724,
+   "packet": "H3"
+  },
+  {
+   "id": "L3.fatigue.75_wOBA",
+   "layer": 3,
+   "stat": "wOBA points at 75 pitches (order held), 2025",
+   "value": "-11.383 [-28.335, 4.8992]",
+   "n": 181724,
+   "packet": "H3"
+  },
+  {
+   "id": "L1.velocity.fb_velo",
+   "layer": 1,
+   "stat": "mean release speed of fastballs (FF, SI, FC); Session 11 \"fastball speed\", mph",
+   "value": "{\"5\":89.62,\"25\":92.14,\"50\":93.78,\"75\":95.42,\"95\":97.81}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.velocity.ff_velo",
+   "layer": 1,
+   "stat": "mean release speed of four-seamers, mph",
+   "value": "{\"5\":90.82,\"25\":92.86,\"50\":94.39,\"75\":95.92,\"95\":97.88}",
+   "n": 749,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.extension.extension",
+   "layer": 1,
+   "stat": "mean release extension of fastballs, ft",
+   "value": "{\"5\":5.77,\"25\":6.2,\"50\":6.48,\"75\":6.72,\"95\":7.16}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.arm_slot.arm_angle",
+   "layer": 1,
+   "stat": "mean arm angle, every pitch, deg",
+   "value": "{\"5\":16.86,\"25\":31.31,\"50\":38.78,\"75\":45.45,\"95\":55.23}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.arm_slot.release_z",
+   "layer": 1,
+   "stat": "mean release height of fastballs, ft",
+   "value": "{\"5\":5.02,\"25\":5.52,\"50\":5.81,\"75\":6.05,\"95\":6.48}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.arm_slot.release_x",
+   "layer": 1,
+   "stat": "mean release side of fastballs (sign: positive = toward the pitcher's throwing …",
+   "value": "{\"5\":0.78,\"25\":1.4,\"50\":1.88,\"75\":2.32,\"95\":3.09}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.arsenal.fb_share",
+   "layer": 1,
+   "stat": "fastballs (FF, SI, FC) per pitch, %",
+   "value": "{\"5\":37.66,\"25\":47.7,\"50\":54.71,\"75\":61.76,\"95\":73.69}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.command.meat",
+   "layer": 1,
+   "stat": "meatball %: share of pitches in a box 0.4 of the plate half-width and 0.4 of th…",
+   "value": "{\"5\":6.38,\"25\":7.28,\"50\":8.03,\"75\":8.82,\"95\":10.06}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.command.edge",
+   "layer": 1,
+   "stat": "share of pitches in the shadow, in and out (edge %), %",
+   "value": "{\"5\":39.05,\"25\":41.07,\"50\":42.37,\"75\":43.57,\"95\":45.4}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.command.waste_z",
+   "layer": 1,
+   "stat": "share of pitches in the waste zone, %",
+   "value": "{\"5\":5.52,\"25\":7.08,\"50\":8.38,\"75\":9.77,\"95\":12.22}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.aim.zone",
+   "layer": 1,
+   "stat": "share of pitches in the zone (heart + shadowIn; zone %), %",
+   "value": "{\"5\":44.33,\"25\":47.25,\"50\":49.54,\"75\":51.81,\"95\":55}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.command.bb",
+   "layer": 1,
+   "stat": "walks (and intentional) per plate appearance, %",
+   "value": "{\"5\":4.82,\"25\":6.53,\"50\":7.95,\"75\":9.65,\"95\":12.31}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.stuff.k",
+   "layer": 1,
+   "stat": "strikeouts per plate appearance, %",
+   "value": "{\"5\":15.57,\"25\":19.12,\"50\":22.32,\"75\":25.93,\"95\":31.68}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.stuff.whiff",
+   "layer": 1,
+   "stat": "whiffs per swing, %",
+   "value": "{\"5\":18.27,\"25\":22.03,\"50\":24.92,\"75\":28.58,\"95\":33.14}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.stuff.csw",
+   "layer": 1,
+   "stat": "called strikes plus whiffs per pitch, %",
+   "value": "{\"5\":24.8,\"25\":26.72,\"50\":28.19,\"75\":29.81,\"95\":32.8}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.velocity.fb_whiff",
+   "layer": 1,
+   "stat": "whiffs per swing at fastballs (FF, SI, FC), %",
+   "value": "{\"5\":11.88,\"25\":15.63,\"50\":18.92,\"75\":22.58,\"95\":28.36}",
+   "n": 842,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.off_whiff",
+   "layer": 1,
+   "stat": "whiff % of the non-fastball types, weighted by pitches (Session 11's arsenal ve…",
+   "value": "{\"5\":21.73,\"25\":27.63,\"50\":32.09,\"75\":37.29,\"95\":44.33}",
+   "n": 817,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.deception_retired_.chase",
+   "layer": 1,
+   "stat": "swings per out-of-zone pitch against (chase against), %",
+   "value": "{\"5\":24.14,\"25\":26.96,\"50\":29.07,\"75\":31.24,\"95\":34.8}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.deception_retired_.gap",
+   "layer": 1,
+   "stat": "off-speed chase minus fastball chase against, out of zone (G-READ), pts",
+   "value": "{\"5\":-4.44,\"25\":2.95,\"50\":7.4,\"75\":11.43,\"95\":17.71}",
+   "n": 838,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.contact_suppression.ev",
+   "layer": 1,
+   "stat": "mean exit speed against, balls in play, mph",
+   "value": "{\"5\":85.61,\"25\":87.29,\"50\":88.45,\"75\":89.33,\"95\":90.56}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.shape.gb",
+   "layer": 1,
+   "stat": "ground balls per batted ball against (GB %), %",
+   "value": "{\"5\":32.22,\"25\":37.85,\"50\":41.97,\"75\":46.9,\"95\":56.27}",
+   "n": 843,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spd_FF",
+   "layer": 1,
+   "stat": "mean speed of FF (100+ pitches of the type), mph",
+   "value": "{\"5\":90.82,\"25\":92.86,\"50\":94.39,\"75\":95.92,\"95\":97.88}",
+   "n": 749,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spin_FF",
+   "layer": 1,
+   "stat": "mean spin rate of FF (100+ pitches of the type), rpm",
+   "value": "{\"5\":2055.13,\"25\":2210.9,\"50\":2293.74,\"75\":2386.42,\"95\":2535.71}",
+   "n": 749,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.ivb_FF",
+   "layer": 1,
+   "stat": "mean induced vertical break of FF (100+ pitches of the type), in",
+   "value": "{\"5\":10.8,\"25\":14.11,\"50\":15.76,\"75\":16.98,\"95\":18.65}",
+   "n": 749,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.hb_FF",
+   "layer": 1,
+   "stat": "mean arm-side horizontal break of FF (100+ pitches of the type), in",
+   "value": "{\"5\":2.47,\"25\":5.8,\"50\":7.77,\"75\":10.02,\"95\":13.55}",
+   "n": 749,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.vaa_FF",
+   "layer": 1,
+   "stat": "mean vertical approach angle of FF (100+ pitches of the type), deg",
+   "value": "{\"5\":-5.48,\"25\":-5,\"50\":-4.72,\"75\":-4.43,\"95\":-3.99}",
+   "n": 749,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.haa_FF",
+   "layer": 1,
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of FF (100+ pitc…",
+   "value": "{\"5\":0.12,\"25\":0.81,\"50\":1.23,\"75\":1.69,\"95\":2.42}",
+   "n": 749,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spd_SI",
+   "layer": 1,
+   "stat": "mean speed of SI (100+ pitches of the type), mph",
+   "value": "{\"5\":89.94,\"25\":92.28,\"50\":93.76,\"75\":95.46,\"95\":97.61}",
+   "n": 551,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spin_SI",
+   "layer": 1,
+   "stat": "mean spin rate of SI (100+ pitches of the type), rpm",
+   "value": "{\"5\":1959.29,\"25\":2094.39,\"50\":2192.56,\"75\":2292.06,\"95\":2424.3}",
+   "n": 551,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.ivb_SI",
+   "layer": 1,
+   "stat": "mean induced vertical break of SI (100+ pitches of the type), in",
+   "value": "{\"5\":2,\"25\":6.1,\"50\":8.58,\"75\":11.05,\"95\":14.24}",
+   "n": 551,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.hb_SI",
+   "layer": 1,
+   "stat": "mean arm-side horizontal break of SI (100+ pitches of the type), in",
+   "value": "{\"5\":10.9,\"25\":13.87,\"50\":15.23,\"75\":16.39,\"95\":17.81}",
+   "n": 551,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.vaa_SI",
+   "layer": 1,
+   "stat": "mean vertical approach angle of SI (100+ pitches of the type), deg",
+   "value": "{\"5\":-6.68,\"25\":-6.11,\"50\":-5.78,\"75\":-5.49,\"95\":-5.04}",
+   "n": 551,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.haa_SI",
+   "layer": 1,
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of SI (100+ pitc…",
+   "value": "{\"5\":-0.69,\"25\":-0.04,\"50\":0.39,\"75\":0.83,\"95\":1.64}",
+   "n": 551,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spd_FC",
+   "layer": 1,
+   "stat": "mean speed of FC (100+ pitches of the type), mph",
+   "value": "{\"5\":85.14,\"25\":87.84,\"50\":89.65,\"75\":91.03,\"95\":93.31}",
+   "n": 335,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spin_FC",
+   "layer": 1,
+   "stat": "mean spin rate of FC (100+ pitches of the type), rpm",
+   "value": "{\"5\":2096.5,\"25\":2259.88,\"50\":2369.39,\"75\":2494.97,\"95\":2680.54}",
+   "n": 334,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.ivb_FC",
+   "layer": 1,
+   "stat": "mean induced vertical break of FC (100+ pitches of the type), in",
+   "value": "{\"5\":3.71,\"25\":6.56,\"50\":8.19,\"75\":9.83,\"95\":12.18}",
+   "n": 335,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.hb_FC",
+   "layer": 1,
+   "stat": "mean arm-side horizontal break of FC (100+ pitches of the type), in",
+   "value": "{\"5\":-5.07,\"25\":-3.33,\"50\":-1.72,\"75\":-0.53,\"95\":1.56}",
+   "n": 335,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.vaa_FC",
+   "layer": 1,
+   "stat": "mean vertical approach angle of FC (100+ pitches of the type), deg",
+   "value": "{\"5\":-7.42,\"25\":-6.62,\"50\":-6.04,\"75\":-5.53,\"95\":-4.89}",
+   "n": 335,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.haa_FC",
+   "layer": 1,
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of FC (100+ pitc…",
+   "value": "{\"5\":1.51,\"25\":2.13,\"50\":2.56,\"75\":3.02,\"95\":3.67}",
+   "n": 335,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spd_SL",
+   "layer": 1,
+   "stat": "mean speed of SL (100+ pitches of the type), mph",
+   "value": "{\"5\":81.41,\"25\":84.97,\"50\":86.39,\"75\":87.83,\"95\":89.84}",
+   "n": 516,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spin_SL",
+   "layer": 1,
+   "stat": "mean spin rate of SL (100+ pitches of the type), rpm",
+   "value": "{\"5\":2081.85,\"25\":2293.59,\"50\":2428.88,\"75\":2570.89,\"95\":2781.99}",
+   "n": 516,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.ivb_SL",
+   "layer": 1,
+   "stat": "mean induced vertical break of SL (100+ pitches of the type), in",
+   "value": "{\"5\":-3.62,\"25\":-0.38,\"50\":1.92,\"75\":4.1,\"95\":7.09}",
+   "n": 516,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.hb_SL",
+   "layer": 1,
+   "stat": "mean arm-side horizontal break of SL (100+ pitches of the type), in",
+   "value": "{\"5\":-9.22,\"25\":-5.57,\"50\":-3.82,\"75\":-2.36,\"95\":-0.64}",
+   "n": 516,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.vaa_SL",
+   "layer": 1,
+   "stat": "mean vertical approach angle of SL (100+ pitches of the type), deg",
+   "value": "{\"5\":-8.76,\"25\":-8.13,\"50\":-7.64,\"75\":-7.24,\"95\":-6.4}",
+   "n": 516,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.haa_SL",
+   "layer": 1,
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of SL (100+ pitc…",
+   "value": "{\"5\":1.59,\"25\":2.4,\"50\":2.92,\"75\":3.45,\"95\":4.43}",
+   "n": 516,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spd_ST",
+   "layer": 1,
+   "stat": "mean speed of ST (100+ pitches of the type), mph",
+   "value": "{\"5\":77.66,\"25\":80.73,\"50\":82.46,\"75\":84.21,\"95\":86.76}",
+   "n": 313,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spin_ST",
+   "layer": 1,
+   "stat": "mean spin rate of ST (100+ pitches of the type), rpm",
+   "value": "{\"5\":2179.94,\"25\":2424.73,\"50\":2566.78,\"75\":2733.12,\"95\":3000.09}",
+   "n": 313,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.ivb_ST",
+   "layer": 1,
+   "stat": "mean induced vertical break of ST (100+ pitches of the type), in",
+   "value": "{\"5\":-4.56,\"25\":-1.32,\"50\":0.82,\"75\":3.1,\"95\":6.38}",
+   "n": 313,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.hb_ST",
+   "layer": 1,
+   "stat": "mean arm-side horizontal break of ST (100+ pitches of the type), in",
+   "value": "{\"5\":-17.42,\"25\":-15.21,\"50\":-13.58,\"75\":-11.94,\"95\":-8.58}",
+   "n": 313,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.vaa_ST",
+   "layer": 1,
+   "stat": "mean vertical approach angle of ST (100+ pitches of the type), deg",
+   "value": "{\"5\":-9.02,\"25\":-8.29,\"50\":-7.76,\"75\":-7.33,\"95\":-6.68}",
+   "n": 313,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.haa_ST",
+   "layer": 1,
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of ST (100+ pitc…",
+   "value": "{\"5\":2.96,\"25\":3.52,\"50\":4.11,\"75\":4.6,\"95\":5.49}",
+   "n": 313,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spd_CU",
+   "layer": 1,
+   "stat": "mean speed of CU (100+ pitches of the type), mph",
+   "value": "{\"5\":73.66,\"25\":77.7,\"50\":79.82,\"75\":81.67,\"95\":84.77}",
+   "n": 336,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spin_CU",
+   "layer": 1,
+   "stat": "mean spin rate of CU (100+ pitches of the type), rpm",
+   "value": "{\"5\":2182.5,\"25\":2430.16,\"50\":2582.02,\"75\":2742,\"95\":3059.74}",
+   "n": 336,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.ivb_CU",
+   "layer": 1,
+   "stat": "mean induced vertical break of CU (100+ pitches of the type), in",
+   "value": "{\"5\":-16.71,\"25\":-13.22,\"50\":-10.19,\"75\":-7.51,\"95\":-3.38}",
+   "n": 336,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.hb_CU",
+   "layer": 1,
+   "stat": "mean arm-side horizontal break of CU (100+ pitches of the type), in",
+   "value": "{\"5\":-15.4,\"25\":-11.45,\"50\":-8.8,\"75\":-6.46,\"95\":-2.85}",
+   "n": 336,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.vaa_CU",
+   "layer": 1,
+   "stat": "mean vertical approach angle of CU (100+ pitches of the type), deg",
+   "value": "{\"5\":-11.01,\"25\":-10.35,\"50\":-9.76,\"75\":-9.17,\"95\":-8.43}",
+   "n": 336,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.haa_CU",
+   "layer": 1,
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of CU (100+ pitc…",
+   "value": "{\"5\":1.56,\"25\":2.21,\"50\":2.79,\"75\":3.41,\"95\":4.5}",
+   "n": 336,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spd_CH",
+   "layer": 1,
+   "stat": "mean speed of CH (100+ pitches of the type), mph",
+   "value": "{\"5\":80.03,\"25\":84.48,\"50\":86.26,\"75\":88.26,\"95\":90.84}",
+   "n": 506,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.spin_CH",
+   "layer": 1,
+   "stat": "mean spin rate of CH (100+ pitches of the type), rpm",
+   "value": "{\"5\":1306.89,\"25\":1581.66,\"50\":1755.88,\"75\":1977.65,\"95\":2213.81}",
+   "n": 505,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.ivb_CH",
+   "layer": 1,
+   "stat": "mean induced vertical break of CH (100+ pitches of the type), in",
+   "value": "{\"5\":-1.38,\"25\":2.07,\"50\":4.51,\"75\":7.39,\"95\":11.43}",
+   "n": 506,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.hb_CH",
+   "layer": 1,
+   "stat": "mean arm-side horizontal break of CH (100+ pitches of the type), in",
+   "value": "{\"5\":10.1,\"25\":12.69,\"50\":14.49,\"75\":15.87,\"95\":17.66}",
+   "n": 506,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.vaa_CH",
+   "layer": 1,
+   "stat": "mean vertical approach angle of CH (100+ pitches of the type), deg",
+   "value": "{\"5\":-8.3,\"25\":-7.72,\"50\":-7.34,\"75\":-7.02,\"95\":-6.54}",
+   "n": 506,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.movement.haa_CH",
+   "layer": 1,
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of CH (100+ pitc…",
+   "value": "{\"5\":-0.81,\"25\":-0.13,\"50\":0.32,\"75\":0.82,\"95\":1.6}",
+   "n": 506,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.arsenal.size",
+   "layer": 1,
+   "stat": "starters' types thrown 5%+, 2025",
+   "value": "4.725 [4.579, 4.877]",
+   "n": 171,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.arsenal.top_share",
+   "layer": 1,
+   "stat": "starters' top pitch share, %, 2025",
+   "value": "{\"5\":23.46,\"25\":31.97,\"50\":39.92,\"75\":45.79,\"95\":54.59}",
+   "n": 171,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.arsenal.fb_share",
+   "layer": 1,
+   "stat": "starters' fastball share (FF+SI+FC), %, 2025",
+   "value": "{\"5\":39.02,\"25\":49.18,\"50\":55.1,\"75\":59.83,\"95\":70.53}",
+   "n": 171,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.arsenal.top_not_fb",
+   "layer": 1,
+   "stat": "share of starters whose top pitch is not a fastball, 2025",
+   "value": "0.094 [0.052, 0.14]",
+   "n": 171,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.arsenal.ff_share_per_fb_velo",
+   "layer": 1,
+   "stat": "four-seam share (points) per mph, starters 2025, both on",
+   "value": "1.696 [0.824, 2.509]",
+   "n": 161,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.arsenal.ff_share_per_ivb_FF",
+   "layer": 1,
+   "stat": "four-seam share (points) per in, starters 2025, both on",
+   "value": "1.864 [0.95, 2.864]",
+   "n": 161,
+   "packet": "P1"
+  },
+  {
+   "id": "G-READ.gap_sd",
+   "layer": 1,
+   "stat": "off-speed chase minus fastball chase against, pts, 2025 (SD 6.658)",
+   "value": "{\"5\":-3.48,\"25\":3.83,\"50\":7.65,\"75\":12.19,\"95\":18.15}",
+   "n": 288,
+   "packet": "P1"
+  },
+  {
+   "id": "L1.mastery.FF_v_sd",
+   "layer": 1,
+   "stat": "FF vertical (induced vertical break) residual SD, in, 2025 (the per-pitch sprea…",
+   "value": "1.641",
+   "n": 499,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.FF_h_sd",
+   "layer": 1,
+   "stat": "FF arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the …",
+   "value": "2.666",
+   "n": 499,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.SI_v_sd",
+   "layer": 1,
+   "stat": "SI vertical (induced vertical break) residual SD, in, 2025 (the per-pitch sprea…",
+   "value": "2.532",
+   "n": 296,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.SI_h_sd",
+   "layer": 1,
+   "stat": "SI arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the …",
+   "value": "1.683",
+   "n": 296,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.FC_v_sd",
+   "layer": 1,
+   "stat": "FC vertical (induced vertical break) residual SD, in, 2025 (the per-pitch sprea…",
+   "value": "2.851",
+   "n": 169,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.FC_h_sd",
+   "layer": 1,
+   "stat": "FC arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the …",
+   "value": "1.828",
+   "n": 169,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.SL_v_sd",
+   "layer": 1,
+   "stat": "SL vertical (induced vertical break) residual SD, in, 2025 (the per-pitch sprea…",
+   "value": "3.07",
+   "n": 299,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.SL_h_sd",
+   "layer": 1,
+   "stat": "SL arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the …",
+   "value": "2.567",
+   "n": 299,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.ST_v_sd",
+   "layer": 1,
+   "stat": "ST vertical (induced vertical break) residual SD, in, 2025 (the per-pitch sprea…",
+   "value": "2.899",
+   "n": 174,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.ST_h_sd",
+   "layer": 1,
+   "stat": "ST arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the …",
+   "value": "2.482",
+   "n": 174,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.CU_v_sd",
+   "layer": 1,
+   "stat": "CU vertical (induced vertical break) residual SD, in, 2025 (the per-pitch sprea…",
+   "value": "3.578",
+   "n": 190,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.CU_h_sd",
+   "layer": 1,
+   "stat": "CU arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the …",
+   "value": "2.968",
+   "n": 190,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.CH_v_sd",
+   "layer": 1,
+   "stat": "CH vertical (induced vertical break) residual SD, in, 2025 (the per-pitch sprea…",
+   "value": "2.933",
+   "n": 226,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.CH_h_sd",
+   "layer": 1,
+   "stat": "CH arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the …",
+   "value": "2.088",
+   "n": 226,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.FS_v_sd",
+   "layer": 1,
+   "stat": "FS vertical (induced vertical break) residual SD, in, 2025 (the per-pitch sprea…",
+   "value": "2.568",
+   "n": 75,
+   "packet": "P2"
+  },
+  {
+   "id": "L1.mastery.FS_h_sd",
+   "layer": 1,
+   "stat": "FS arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the …",
+   "value": "2.377",
+   "n": 75,
+   "packet": "P2"
+  },
+  {
+   "id": "L2.command.zone_share.fb.heart",
+   "layer": 2,
+   "stat": "fastball share in the heart, %, 2025",
+   "value": "31.897 [31.592, 32.206]",
+   "n": 124260,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.command.zone_share.fb.shadow",
+   "layer": 2,
+   "stat": "fastball share in the shadow, %, 2025",
+   "value": "44.474 [44.281, 44.682]",
+   "n": 173256,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.command.zone_share.fb.chase",
+   "layer": 2,
+   "stat": "fastball share in the chase, %, 2025",
+   "value": "18.772 [18.562, 18.991]",
+   "n": 73128,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.command.zone_share.fb.waste",
+   "layer": 2,
+   "stat": "fastball share in the waste, %, 2025",
+   "value": "4.858 [4.716, 5.002]",
+   "n": 18925,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.command.zone_share.brk.heart",
+   "layer": 2,
+   "stat": "breaking share in the heart, %, 2025",
+   "value": "24.712 [24.325, 25.107]",
+   "n": 54630,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.command.zone_share.brk.shadow",
+   "layer": 2,
+   "stat": "breaking share in the shadow, %, 2025",
+   "value": "39.757 [39.456, 40.065]",
+   "n": 87891,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.command.zone_share.brk.chase",
+   "layer": 2,
+   "stat": "breaking share in the chase, %, 2025",
+   "value": "23.961 [23.652, 24.277]",
+   "n": 52971,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.command.zone_share.brk.waste",
+   "layer": 2,
+   "stat": "breaking share in the waste, %, 2025",
+   "value": "11.57 [11.207, 11.93]",
+   "n": 25578,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.command.zone_share.off.heart",
+   "layer": 2,
+   "stat": "off-speed share in the heart, %, 2025",
+   "value": "18.708 [18.074, 19.357]",
+   "n": 18190,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.command.zone_share.off.shadow",
+   "layer": 2,
+   "stat": "off-speed share in the shadow, %, 2025",
+   "value": "41.791 [41.257, 42.259]",
+   "n": 40633,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.command.zone_share.off.chase",
+   "layer": 2,
+   "stat": "off-speed share in the chase, %, 2025",
+   "value": "28.317 [27.783, 28.844]",
+   "n": 27532,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.command.zone_share.off.waste",
+   "layer": 2,
+   "stat": "off-speed share in the waste, %, 2025",
+   "value": "11.184 [10.7, 11.675]",
+   "n": 10874,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.locating.zone_by_count.0-0",
+   "layer": 2,
+   "stat": "zone % at 0-0, 2025",
+   "value": "55.092 [54.716, 55.474]",
+   "n": 182662,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.locating.zone_by_count.0-1",
+   "layer": 2,
+   "stat": "zone % at 0-1, 2025",
+   "value": "46.108 [45.642, 46.568]",
+   "n": 92234,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.locating.zone_by_count.0-2",
+   "layer": 2,
+   "stat": "zone % at 0-2, 2025",
+   "value": "32.461 [31.785, 33.19]",
+   "n": 47866,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.locating.zone_by_count.1-0",
+   "layer": 2,
+   "stat": "zone % at 1-0, 2025",
+   "value": "56.311 [55.863, 56.786]",
+   "n": 68976,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.locating.zone_by_count.1-1",
+   "layer": 2,
+   "stat": "zone % at 1-1, 2025",
+   "value": "51.237 [50.695, 51.761]",
+   "n": 71386,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.locating.zone_by_count.1-2",
+   "layer": 2,
+   "stat": "zone % at 1-2, 2025",
+   "value": "38.524 [37.953, 39.112]",
+   "n": 69621,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.locating.zone_by_count.2-0",
+   "layer": 2,
+   "stat": "zone % at 2-0, 2025",
+   "value": "60.136 [59.404, 60.906]",
+   "n": 23219,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.locating.zone_by_count.2-1",
+   "layer": 2,
+   "stat": "zone % at 2-1, 2025",
+   "value": "57.917 [57.352, 58.452]",
+   "n": 36654,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.locating.zone_by_count.2-2",
+   "layer": 2,
+   "stat": "zone % at 2-2, 2025",
+   "value": "47.635 [47.062, 48.162]",
+   "n": 59416,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.locating.zone_by_count.3-0",
+   "layer": 2,
+   "stat": "zone % at 3-0, 2025",
+   "value": "62.957 [61.84, 64.069]",
+   "n": 7143,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.locating.zone_by_count.3-1",
+   "layer": 2,
+   "stat": "zone % at 3-1, 2025",
+   "value": "62.739 [61.897, 63.629]",
+   "n": 14930,
+   "packet": "P4"
+  },
+  {
+   "id": "L2.locating.zone_by_count.3-2",
+   "layer": 2,
+   "stat": "zone % at 3-2, 2025",
+   "value": "59.888 [59.255, 60.508]",
+   "n": 35802,
+   "packet": "P4"
+  },
+  {
+   "id": "L1.locating.adj_zone_sd",
+   "layer": 1,
+   "stat": "zone % adjusted for mix and count, pts, 2025 (SD 3.159)",
+   "value": "{\"5\":-4.515,\"50\":0.311,\"95\":5.389}",
+   "n": 289,
+   "packet": "P4"
+  },
+  {
+   "id": "L1.command.scatter_ratio.brk_fb",
+   "layer": 1,
+   "stat": "location spread brk/fb, strike-intent counts, 2025",
+   "value": "1.073 [1.056, 1.09]",
+   "n": 253,
+   "packet": "P4"
+  },
+  {
+   "id": "L1.command.scatter_ratio.off_fb",
+   "layer": 1,
+   "stat": "location spread off/fb, strike-intent counts, 2025",
+   "value": "1.074 [1.049, 1.099]",
+   "n": 124,
+   "packet": "P4"
+  },
+  {
+   "id": "L1.command.scatter_ratio.brk_off",
+   "layer": 1,
+   "stat": "location spread brk/off, strike-intent counts, 2025",
+   "value": "0.993 [0.955, 1.029]",
+   "n": 77,
+   "packet": "P4"
+  },
+  {
+   "id": "L1.command.spread.fb",
+   "layer": 1,
+   "stat": "fastball location spread per axis, ft, strike-intent counts, 2025 (scatter + in…",
+   "value": "{\"5\":0.601,\"25\":0.659,\"50\":0.7,\"75\":0.748,\"95\":0.836}",
+   "n": 586,
+   "packet": "P4"
+  },
+  {
+   "id": "L1.command.spread.brk",
+   "layer": 1,
+   "stat": "breaking location spread per axis, ft, strike-intent counts, 2025 (scatter + in…",
+   "value": "{\"5\":0.615,\"25\":0.692,\"50\":0.751,\"75\":0.817,\"95\":0.912}",
+   "n": 262,
+   "packet": "P4"
+  },
+  {
+   "id": "L1.command.spread.off",
+   "layer": 1,
+   "stat": "off-speed location spread per axis, ft, strike-intent counts, 2025 (scatter + i…",
+   "value": "{\"5\":0.575,\"25\":0.674,\"50\":0.733,\"75\":0.796,\"95\":0.907}",
+   "n": 126,
+   "packet": "P4"
+  },
+  {
+   "id": "P5.ev_D.half",
+   "layer": 3,
+   "stat": "exit-speed residual after the full model, split-half 2025",
+   "value": "0.269 [0.044, 0.432]",
+   "n": 289,
+   "packet": "P5"
+  },
+  {
+   "id": "P5.ev_D.sd_true",
+   "layer": 3,
+   "stat": "true SD of the exit-speed residual after the full model, mph (2024 / 2025 / 202…",
+   "value": "0.5101",
+   "n": 289,
+   "packet": "P5"
+  },
+  {
+   "id": "P5.ev_R.half",
+   "layer": 3,
+   "stat": "exit-speed residual after the reduced model (speed, location, count, batter), s…",
+   "value": "0.408 [0.233, 0.544]",
+   "n": 289,
+   "packet": "P5"
+  },
+  {
+   "id": "P5.ev_R.sd",
+   "layer": 3,
+   "stat": "SD across pitcher-seasons of the reduced-model exit-speed residual, mph, 2025",
+   "value": "1.11",
+   "n": 289,
+   "packet": "P5"
+  },
+  {
+   "id": "P5.ev_raw.y2y",
+   "layer": 3,
+   "stat": "exit speed against, year to year 2024 to 2025 (Session 11: 0.51)",
+   "value": "0.536 [0.387, 0.658]",
+   "n": 163,
+   "packet": "P5"
+  },
+  {
+   "id": "P5.gb_D.half",
+   "layer": 3,
+   "stat": "ground-ball-share residual after the full model, split-half 2025",
+   "value": "0.477 [0.331, 0.59]",
+   "n": 289,
+   "packet": "P5"
+  },
+  {
+   "id": "P5.gb_D.sd_true",
+   "layer": 3,
+   "stat": "true SD of the ground-ball-share residual after the full model, share (2024 / 2…",
+   "value": "0.0279",
+   "n": 289,
+   "packet": "P5"
+  },
+  {
+   "id": "P5.gb_raw.sd",
+   "layer": 3,
+   "stat": "SD across pitcher-seasons of the ground-ball share against, 2025",
+   "value": "0.079",
+   "n": 289,
+   "packet": "P5"
+  },
+  {
+   "id": "P5.gb_R.half",
+   "layer": 3,
+   "stat": "ground-ball-share residual after the reduced model, split-half 2025",
+   "value": "0.703 [0.616, 0.772]",
+   "n": 289,
+   "packet": "P5"
+  },
+  {
+   "id": "P6.across.whiff.2024",
+   "layer": 1,
+   "stat": "whiff per swing (pts) per mph of primary-fastball speed, across",
+   "value": "1.0373 [0.8483, 1.254]",
+   "n": 275,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.chase.2024",
+   "layer": 1,
+   "stat": "chase % (pts) per mph of primary-fastball speed, across",
+   "value": "0.2367 [0.0968, 0.3835]",
+   "n": 275,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.k.2024",
+   "layer": 1,
+   "stat": "K % (pts) per mph of primary-fastball speed, across",
+   "value": "1.0154 [0.7972, 1.26]",
+   "n": 275,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.bb.2024",
+   "layer": 1,
+   "stat": "BB % (pts) per mph of primary-fastball speed, across",
+   "value": "0.1837 [0.0575, 0.2914]",
+   "n": 275,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.ev.2024",
+   "layer": 1,
+   "stat": "exit speed (mph) per mph of primary-fastball speed, across",
+   "value": "0.0511 [-0.049, 0.1345]",
+   "n": 275,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.rv.2024",
+   "layer": 1,
+   "stat": "run value (runs / 100 pitches) per mph of primary-fastball speed, across",
+   "value": "0.0791 [0.0438, 0.1207]",
+   "n": 275,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.whiff.2025",
+   "layer": 1,
+   "stat": "whiff per swing (pts) per mph of primary-fastball speed, across",
+   "value": "0.8556 [0.6747, 1.0549]",
+   "n": 288,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.chase.2025",
+   "layer": 1,
+   "stat": "chase % (pts) per mph of primary-fastball speed, across",
+   "value": "0.2473 [0.1017, 0.3921]",
+   "n": 288,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.k.2025",
+   "layer": 1,
+   "stat": "K % (pts) per mph of primary-fastball speed, across",
+   "value": "0.9361 [0.7454, 1.132]",
+   "n": 288,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.bb.2025",
+   "layer": 1,
+   "stat": "BB % (pts) per mph of primary-fastball speed, across",
+   "value": "0.2088 [0.1013, 0.3011]",
+   "n": 288,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.ev.2025",
+   "layer": 1,
+   "stat": "exit speed (mph) per mph of primary-fastball speed, across",
+   "value": "0.0649 [-0.0264, 0.151]",
+   "n": 288,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.rv.2025",
+   "layer": 1,
+   "stat": "run value (runs / 100 pitches) per mph of primary-fastball speed, across",
+   "value": "0.0693 [0.0246, 0.1192]",
+   "n": 288,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.whiff.2026",
+   "layer": 1,
+   "stat": "whiff per swing (pts) per mph of primary-fastball speed, across",
+   "value": "0.9736 [0.7528, 1.1982]",
+   "n": 277,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.chase.2026",
+   "layer": 1,
+   "stat": "chase % (pts) per mph of primary-fastball speed, across",
+   "value": "0.3477 [0.2022, 0.4907]",
+   "n": 277,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.k.2026",
+   "layer": 1,
+   "stat": "K % (pts) per mph of primary-fastball speed, across",
+   "value": "1.148 [0.9159, 1.4526]",
+   "n": 277,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.bb.2026",
+   "layer": 1,
+   "stat": "BB % (pts) per mph of primary-fastball speed, across",
+   "value": "0.1556 [0.0509, 0.265]",
+   "n": 277,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.ev.2026",
+   "layer": 1,
+   "stat": "exit speed (mph) per mph of primary-fastball speed, across",
+   "value": "0.0895 [-0.0215, 0.2008]",
+   "n": 277,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.across.rv.2026",
+   "layer": 1,
+   "stat": "run value (runs / 100 pitches) per mph of primary-fastball speed, across",
+   "value": "0.0778 [0.0341, 0.1229]",
+   "n": 277,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.whiff.2024",
+   "layer": 1,
+   "stat": "whiff per swing (pts) per mph of primary-fastball speed, game",
+   "value": "1.499 [1.1885, 1.8625]",
+   "n": 274,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.chase.2024",
+   "layer": 1,
+   "stat": "chase % (pts) per mph of primary-fastball speed, game",
+   "value": "0.9229 [0.5874, 1.256]",
+   "n": 274,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.k.2024",
+   "layer": 1,
+   "stat": "K % (pts) per mph of primary-fastball speed, game",
+   "value": "2.2452 [1.8037, 2.6458]",
+   "n": 274,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.bb.2024",
+   "layer": 1,
+   "stat": "BB % (pts) per mph of primary-fastball speed, game",
+   "value": "-0.4738 [-0.7399, -0.2362]",
+   "n": 274,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.ev.2024",
+   "layer": 1,
+   "stat": "exit speed (mph) per mph of primary-fastball speed, game",
+   "value": "-0.0246 [-0.2093, 0.1522]",
+   "n": 274,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.rv.2024",
+   "layer": 1,
+   "stat": "run value (runs / 100 pitches) per mph of primary-fastball speed, game",
+   "value": "0.2918 [0.1689, 0.4111]",
+   "n": 274,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.whiff.2025",
+   "layer": 1,
+   "stat": "whiff per swing (pts) per mph of primary-fastball speed, game",
+   "value": "1.4655 [1.1339, 1.7839]",
+   "n": 286,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.chase.2025",
+   "layer": 1,
+   "stat": "chase % (pts) per mph of primary-fastball speed, game",
+   "value": "1.1138 [0.8196, 1.3952]",
+   "n": 286,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.k.2025",
+   "layer": 1,
+   "stat": "K % (pts) per mph of primary-fastball speed, game",
+   "value": "2.3885 [1.9814, 2.7859]",
+   "n": 286,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.bb.2025",
+   "layer": 1,
+   "stat": "BB % (pts) per mph of primary-fastball speed, game",
+   "value": "-0.4412 [-0.7208, -0.1473]",
+   "n": 286,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.ev.2025",
+   "layer": 1,
+   "stat": "exit speed (mph) per mph of primary-fastball speed, game",
+   "value": "-0.0919 [-0.2697, 0.0728]",
+   "n": 286,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.rv.2025",
+   "layer": 1,
+   "stat": "run value (runs / 100 pitches) per mph of primary-fastball speed, game",
+   "value": "0.2179 [0.1082, 0.3323]",
+   "n": 286,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.whiff.2026",
+   "layer": 1,
+   "stat": "whiff per swing (pts) per mph of primary-fastball speed, game",
+   "value": "1.6734 [1.3219, 2.0605]",
+   "n": 275,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.chase.2026",
+   "layer": 1,
+   "stat": "chase % (pts) per mph of primary-fastball speed, game",
+   "value": "1.1783 [0.8767, 1.4804]",
+   "n": 275,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.k.2026",
+   "layer": 1,
+   "stat": "K % (pts) per mph of primary-fastball speed, game",
+   "value": "2.4978 [2.1246, 2.8841]",
+   "n": 275,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.bb.2026",
+   "layer": 1,
+   "stat": "BB % (pts) per mph of primary-fastball speed, game",
+   "value": "-0.618 [-0.8448, -0.3995]",
+   "n": 275,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.ev.2026",
+   "layer": 1,
+   "stat": "exit speed (mph) per mph of primary-fastball speed, game",
+   "value": "-0.0615 [-0.2382, 0.1001]",
+   "n": 275,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.game.rv.2026",
+   "layer": 1,
+   "stat": "run value (runs / 100 pitches) per mph of primary-fastball speed, game",
+   "value": "0.3084 [0.1986, 0.4203]",
+   "n": 275,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.y2y.whiff.2024",
+   "layer": 1,
+   "stat": "whiff per swing (pts) per mph, same pitcher 2024 -> 2025",
+   "value": "1.6434 [1.0325, 2.2182]",
+   "n": 162,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.y2y.chase.2024",
+   "layer": 1,
+   "stat": "chase % (pts) per mph, same pitcher 2024 -> 2025",
+   "value": "0.7732 [0.1376, 1.4443]",
+   "n": 162,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.y2y.k.2024",
+   "layer": 1,
+   "stat": "K % (pts) per mph, same pitcher 2024 -> 2025",
+   "value": "1.6135 [1.0102, 2.264]",
+   "n": 162,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.y2y.bb.2024",
+   "layer": 1,
+   "stat": "BB % (pts) per mph, same pitcher 2024 -> 2025",
+   "value": "-0.3284 [-0.6143, -0.0334]",
+   "n": 162,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.y2y.ev.2024",
+   "layer": 1,
+   "stat": "exit speed (mph) per mph, same pitcher 2024 -> 2025",
+   "value": "-0.296 [-0.6757, 0.0562]",
+   "n": 162,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.y2y.rv.2024",
+   "layer": 1,
+   "stat": "run value (runs / 100 pitches) per mph, same pitcher 2024 -> 2025",
+   "value": "0.2497 [0.0811, 0.4299]",
+   "n": 162,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.y2y.whiff.2025",
+   "layer": 1,
+   "stat": "whiff per swing (pts) per mph, same pitcher 2025 -> 2026",
+   "value": "1.6752 [1.1668, 2.1814]",
+   "n": 172,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.y2y.chase.2025",
+   "layer": 1,
+   "stat": "chase % (pts) per mph, same pitcher 2025 -> 2026",
+   "value": "0.698 [0.1181, 1.2167]",
+   "n": 172,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.y2y.k.2025",
+   "layer": 1,
+   "stat": "K % (pts) per mph, same pitcher 2025 -> 2026",
+   "value": "1.939 [1.3211, 2.5488]",
+   "n": 172,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.y2y.bb.2025",
+   "layer": 1,
+   "stat": "BB % (pts) per mph, same pitcher 2025 -> 2026",
+   "value": "-0.3143 [-0.6729, 0.028]",
+   "n": 172,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.y2y.ev.2025",
+   "layer": 1,
+   "stat": "exit speed (mph) per mph, same pitcher 2025 -> 2026",
+   "value": "0.0299 [-0.2254, 0.2813]",
+   "n": 172,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.y2y.rv.2025",
+   "layer": 1,
+   "stat": "run value (runs / 100 pitches) per mph, same pitcher 2025 -> 2026",
+   "value": "0.1578 [0.0133, 0.3015]",
+   "n": 172,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.sep.fe.whiff.2025",
+   "layer": 1,
+   "stat": "secondaries' whiff per swing per mph of the day's fastball, own speed held",
+   "value": "0.0173 [0.013, 0.0218]",
+   "n": 288,
+   "packet": "P6"
+  },
+  {
+   "id": "P6.sep.fe.rv.2025",
+   "layer": 1,
+   "stat": "secondaries' runs per 100 pitches per mph of the day's fastball, own speed held",
+   "value": "0.09 [-0.05, 0.23]",
+   "n": 288,
+   "packet": "P6"
+  },
+  {
+   "id": "L2.mirror.velocity_timing",
+   "layer": 2,
+   "stat": "oriented corner double ratio of sq over log5 (2025)",
+   "value": "0.985 [0.89, 1.096]",
+   "n": 69735,
+   "packet": "X1"
+  },
+  {
+   "id": "L2.mirror.velocity_discipline",
+   "layer": 2,
+   "stat": "oriented corner double ratio of chase over log5 (2025)",
+   "value": "1.026 [0.923, 1.129]",
+   "n": 104997,
+   "packet": "X1"
+  },
+  {
+   "id": "L2.mirror.velocity_contact",
+   "layer": 2,
+   "stat": "oriented corner double ratio of whiff over log5 (2025)",
+   "value": "1 [0.883, 1.118]",
+   "n": 102268,
+   "packet": "X1"
+  },
+  {
+   "id": "L2.mirror.movement_contact",
+   "layer": 2,
+   "stat": "oriented corner double ratio of whiff over log5 (2025)",
+   "value": "0.951 [0.83, 1.077]",
+   "n": 102526,
+   "packet": "X1"
+  },
+  {
+   "id": "L2.mirror.movement_vision",
+   "layer": 2,
+   "stat": "oriented corner double ratio of oo_chase over log5 (2025)",
+   "value": "1.004 [0.887, 1.147]",
+   "n": 54917,
+   "packet": "X1"
+  },
+  {
+   "id": "L2.mirror.movement_launch",
+   "layer": 2,
+   "stat": "oriented corner double ratio of sq over log5 (2025)",
+   "value": "0.976 [0.88, 1.099]",
+   "n": 69919,
+   "packet": "X1"
+  },
+  {
+   "id": "L2.mirror.slot_vision",
+   "layer": 2,
+   "stat": "oriented corner double ratio of oo_chase over log5 (2025)",
+   "value": "0.954 [0.825, 1.074]",
+   "n": 54917,
+   "packet": "X1"
+  },
+  {
+   "id": "L2.mirror.slot_timing",
+   "layer": 2,
+   "stat": "oriented corner double ratio of sq over log5 (2025)",
+   "value": "1.01 [0.901, 1.126]",
+   "n": 69919,
+   "packet": "X1"
+  },
+  {
+   "id": "L2.mirror.command_discipline",
+   "layer": 2,
+   "stat": "oriented corner double ratio of chase over log5 (2025)",
+   "value": "0.989 [0.894, 1.1]",
+   "n": 105313,
+   "packet": "X1"
+  },
+  {
+   "id": "L2.mirror.command_contact",
+   "layer": 2,
+   "stat": "oriented corner double ratio of whiff over log5 (2025)",
+   "value": "1.042 [0.921, 1.173]",
+   "n": 102526,
+   "packet": "X1"
+  },
+  {
+   "id": "L2.mirror.command_launch",
+   "layer": 2,
+   "stat": "oriented corner double ratio of sq over log5 (2025)",
+   "value": "0.966 [0.862, 1.077]",
+   "n": 69919,
+   "packet": "X1"
+  },
+  {
+   "id": "X2.r_stuff_location",
+   "layer": 2,
+   "stat": "r(Stuff, Location) per pitcher-season, 2025",
+   "value": "-0.089 [-0.194, 0.011]",
+   "n": 289,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.stuff.half",
+   "layer": 2,
+   "stat": "stuff split-half (Spearman-Brown), 2025",
+   "value": "0.993 [0.99, 0.994]",
+   "n": 289,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.stuff.y2y.2024",
+   "layer": 2,
+   "stat": "stuff year to year 2024 -> 2025",
+   "value": "0.884 [0.831, 0.923]",
+   "n": 163,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.stuff.y2y.2025",
+   "layer": 2,
+   "stat": "stuff year to year 2025 -> 2026",
+   "value": "0.88 [0.837, 0.914]",
+   "n": 172,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.stuff.ladder",
+   "layer": 1,
+   "stat": "stuff, runs per 100 pitches, 2025",
+   "value": "{\"5\":-0.487,\"25\":-0.206,\"50\":-0.003,\"75\":0.218,\"95\":0.614}",
+   "n": 289,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.loc.half",
+   "layer": 2,
+   "stat": "loc split-half (Spearman-Brown), 2025",
+   "value": "0.791 [0.734, 0.837]",
+   "n": 289,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.loc.y2y.2024",
+   "layer": 2,
+   "stat": "loc year to year 2024 -> 2025",
+   "value": "0.683 [0.599, 0.76]",
+   "n": 163,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.loc.y2y.2025",
+   "layer": 2,
+   "stat": "loc year to year 2025 -> 2026",
+   "value": "0.748 [0.687, 0.802]",
+   "n": 172,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.loc.ladder",
+   "layer": 1,
+   "stat": "loc, runs per 100 pitches, 2025",
+   "value": "{\"5\":-0.118,\"25\":0.082,\"50\":0.242,\"75\":0.378,\"95\":0.579}",
+   "n": 289,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.pit.half",
+   "layer": 2,
+   "stat": "pit split-half (Spearman-Brown), 2025",
+   "value": "0.923 [0.902, 0.94]",
+   "n": 289,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.pit.y2y.2024",
+   "layer": 2,
+   "stat": "pit year to year 2024 -> 2025",
+   "value": "0.765 [0.682, 0.823]",
+   "n": 163,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.pit.y2y.2025",
+   "layer": 2,
+   "stat": "pit year to year 2025 -> 2026",
+   "value": "0.754 [0.678, 0.806]",
+   "n": 172,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.pit.ladder",
+   "layer": 1,
+   "stat": "pit, runs per 100 pitches, 2025",
+   "value": "{\"5\":-0.411,\"25\":-0.079,\"50\":0.162,\"75\":0.39,\"95\":0.888}",
+   "n": 289,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FF.speed",
+   "layer": 1,
+   "stat": "Stuff of a FF, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "0.1617",
+   "n": 54831,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FF.ivb",
+   "layer": 1,
+   "stat": "Stuff of a FF, runs per 100 pitches per 1 in, holding the other nine physics te…",
+   "value": "0.2104",
+   "n": 54831,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FF.hb",
+   "layer": 1,
+   "stat": "Stuff of a FF, runs per 100 pitches per 1 in (arm side +), holding the other ni…",
+   "value": "-0.0231",
+   "n": 54831,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FF.ext",
+   "layer": 1,
+   "stat": "Stuff of a FF, runs per 100 pitches per 1 ft, holding the other nine physics te…",
+   "value": "0.1177",
+   "n": 54831,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FF.d_speed",
+   "layer": 1,
+   "stat": "Stuff of a FF, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "0.002",
+   "n": 54831,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.SI.speed",
+   "layer": 1,
+   "stat": "Stuff of a SI, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "0.1217",
+   "n": 26881,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.SI.ivb",
+   "layer": 1,
+   "stat": "Stuff of a SI, runs per 100 pitches per 1 in, holding the other nine physics te…",
+   "value": "-0.0617",
+   "n": 26881,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.SI.hb",
+   "layer": 1,
+   "stat": "Stuff of a SI, runs per 100 pitches per 1 in (arm side +), holding the other ni…",
+   "value": "0.1034",
+   "n": 26881,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.SI.ext",
+   "layer": 1,
+   "stat": "Stuff of a SI, runs per 100 pitches per 1 ft, holding the other nine physics te…",
+   "value": "0.213",
+   "n": 26881,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.SI.d_speed",
+   "layer": 1,
+   "stat": "Stuff of a SI, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "-0.0763",
+   "n": 26881,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FC.speed",
+   "layer": 1,
+   "stat": "Stuff of a FC, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "0.0443",
+   "n": 12644,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FC.ivb",
+   "layer": 1,
+   "stat": "Stuff of a FC, runs per 100 pitches per 1 in, holding the other nine physics te…",
+   "value": "0.0305",
+   "n": 12644,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FC.hb",
+   "layer": 1,
+   "stat": "Stuff of a FC, runs per 100 pitches per 1 in (arm side +), holding the other ni…",
+   "value": "-0.0907",
+   "n": 12644,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FC.ext",
+   "layer": 1,
+   "stat": "Stuff of a FC, runs per 100 pitches per 1 ft, holding the other nine physics te…",
+   "value": "0.0341",
+   "n": 12644,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FC.d_speed",
+   "layer": 1,
+   "stat": "Stuff of a FC, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "-0.1277",
+   "n": 12644,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.SL.speed",
+   "layer": 1,
+   "stat": "Stuff of a SL, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "0.1505",
+   "n": 24633,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.SL.ivb",
+   "layer": 1,
+   "stat": "Stuff of a SL, runs per 100 pitches per 1 in, holding the other nine physics te…",
+   "value": "0.0528",
+   "n": 24633,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.SL.hb",
+   "layer": 1,
+   "stat": "Stuff of a SL, runs per 100 pitches per 1 in (arm side +), holding the other ni…",
+   "value": "-0.0465",
+   "n": 24633,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.SL.ext",
+   "layer": 1,
+   "stat": "Stuff of a SL, runs per 100 pitches per 1 ft, holding the other nine physics te…",
+   "value": "-0.0952",
+   "n": 24633,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.SL.d_speed",
+   "layer": 1,
+   "stat": "Stuff of a SL, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "-0.265",
+   "n": 24633,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.ST.speed",
+   "layer": 1,
+   "stat": "Stuff of a ST, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "0.0316",
+   "n": 13224,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.ST.ivb",
+   "layer": 1,
+   "stat": "Stuff of a ST, runs per 100 pitches per 1 in, holding the other nine physics te…",
+   "value": "0.0558",
+   "n": 13224,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.ST.hb",
+   "layer": 1,
+   "stat": "Stuff of a ST, runs per 100 pitches per 1 in (arm side +), holding the other ni…",
+   "value": "-0.0302",
+   "n": 13224,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.ST.ext",
+   "layer": 1,
+   "stat": "Stuff of a ST, runs per 100 pitches per 1 ft, holding the other nine physics te…",
+   "value": "-0.2954",
+   "n": 13224,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.ST.d_speed",
+   "layer": 1,
+   "stat": "Stuff of a ST, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "-0.0708",
+   "n": 13224,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.CU.speed",
+   "layer": 1,
+   "stat": "Stuff of a CU, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "0.031",
+   "n": 15719,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.CU.ivb",
+   "layer": 1,
+   "stat": "Stuff of a CU, runs per 100 pitches per 1 in, holding the other nine physics te…",
+   "value": "0.0145",
+   "n": 15719,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.CU.hb",
+   "layer": 1,
+   "stat": "Stuff of a CU, runs per 100 pitches per 1 in (arm side +), holding the other ni…",
+   "value": "-0.0188",
+   "n": 15719,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.CU.ext",
+   "layer": 1,
+   "stat": "Stuff of a CU, runs per 100 pitches per 1 ft, holding the other nine physics te…",
+   "value": "0.1235",
+   "n": 15719,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.CU.d_speed",
+   "layer": 1,
+   "stat": "Stuff of a CU, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "-0.0617",
+   "n": 15719,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.CH.speed",
+   "layer": 1,
+   "stat": "Stuff of a CH, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "0.0504",
+   "n": 18324,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.CH.ivb",
+   "layer": 1,
+   "stat": "Stuff of a CH, runs per 100 pitches per 1 in, holding the other nine physics te…",
+   "value": "-0.0565",
+   "n": 18324,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.CH.hb",
+   "layer": 1,
+   "stat": "Stuff of a CH, runs per 100 pitches per 1 in (arm side +), holding the other ni…",
+   "value": "0.0702",
+   "n": 18324,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.CH.ext",
+   "layer": 1,
+   "stat": "Stuff of a CH, runs per 100 pitches per 1 ft, holding the other nine physics te…",
+   "value": "0.0086",
+   "n": 18324,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.CH.d_speed",
+   "layer": 1,
+   "stat": "Stuff of a CH, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "-0.1794",
+   "n": 18324,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FS.speed",
+   "layer": 1,
+   "stat": "Stuff of a FS, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "0.055",
+   "n": 5505,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FS.ivb",
+   "layer": 1,
+   "stat": "Stuff of a FS, runs per 100 pitches per 1 in, holding the other nine physics te…",
+   "value": "-0.0346",
+   "n": 5505,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FS.hb",
+   "layer": 1,
+   "stat": "Stuff of a FS, runs per 100 pitches per 1 in (arm side +), holding the other ni…",
+   "value": "0.0385",
+   "n": 5505,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FS.ext",
+   "layer": 1,
+   "stat": "Stuff of a FS, runs per 100 pitches per 1 ft, holding the other nine physics te…",
+   "value": "0.2312",
+   "n": 5505,
+   "packet": "X2"
+  },
+  {
+   "id": "X2.slope.FS.d_speed",
+   "layer": 1,
+   "stat": "Stuff of a FS, runs per 100 pitches per 1 mph, holding the other nine physics t…",
+   "value": "-0.1217",
+   "n": 5505,
+   "packet": "X2"
+  },
+  {
+   "id": "L3.guardrail.FF_up.vaa_x_aa",
+   "layer": 3,
+   "stat": "four-seamers up, 2025: whiff %, popup %, fly-ball %, run value per 100 pitches …",
+   "value": "{\"50\":28.739}",
+   "n": 26365,
+   "packet": "X3"
+  },
+  {
+   "id": "L3.guardrail.SI_down.vaa_x_aa",
+   "layer": 3,
+   "stat": "sinkers down, 2025 (tables SI_down_raw_2025_*, SI_down_height_2025_*; n in each)",
+   "value": "{\"50\":13.446}",
+   "n": 7616,
+   "packet": "X3"
+  },
+  {
+   "id": "L1.air.pitch_break_ratio",
+   "layer": 1,
+   "stat": "break magnitude at Coors over elsewhere (density ratio 0.82)",
+   "value": "0.80408 [0.79661, 0.81297]",
+   "n": 14120,
+   "packet": "X3"
+  },
+  {
+   "id": "L2.platoon.by_type",
+   "layer": 2,
+   "stat": "opposite-hand whiff lift by pitch type, 2025 (table platoon_by_type_2025)",
+   "value": "{\"50\":0.97882}",
+   "n": 336698,
+   "packet": "X3"
+  },
+  {
+   "id": "L2.stretch.fastball_share",
+   "layer": 2,
+   "stat": "fastball share change with runners on, points, within pitcher and count",
+   "value": "-2.27 [-2.8204, -1.7215]",
+   "n": 206271,
+   "packet": "X3"
+  },
+  {
+   "id": "L2.value.contact_zone",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+   "value": "0.1629 [0.06206, 0.2616]",
+   "n": 546,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.contact_sq",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+   "value": "0.4099 [0.2938, 0.5123]",
+   "n": 546,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.raw_power",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+   "value": "0.6736 [0.5631, 0.7899]",
+   "n": 546,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.timing",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+   "value": "-0.04479 [-0.1121, 0.0332]",
+   "n": 546,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.launch",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+   "value": "0.09842 [0.01529, 0.18]",
+   "n": 546,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.swing_path",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+   "value": "0.1315 [0.0512, 0.2027]",
+   "n": 546,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.discipline",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+   "value": "0.1254 [0.02727, 0.2178]",
+   "n": 546,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.vision",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+   "value": "0.05154 [-0.02198, 0.1277]",
+   "n": 546,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.aggressiveness",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+   "value": "0.07475 [-0.015, 0.1698]",
+   "n": 546,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.speed",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+   "value": "0.144 [0.05, 0.2309]",
+   "n": 546,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.baserunning",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+   "value": "0.03258 [-0.04312, 0.1147]",
+   "n": 546,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.velocity",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole staff), MLB 2024-26 pooled pairs",
+   "value": "0.2555 [0.1605, 0.3833]",
+   "n": 337,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.extension",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole staff), MLB 2024-26 pooled pairs",
+   "value": "0.03503 [-0.06244, 0.1241]",
+   "n": 337,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.movement",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole staff), MLB 2024-26 pooled pairs",
+   "value": "0.2791 [0.1502, 0.3651]",
+   "n": 337,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.command",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points (whole staff), MLB 2024-26 pooled pairs",
+   "value": "-0.05173 [-0.1399, 0.03788]",
+   "n": 337,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.fielding",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points",
+   "value": "0.1199 [0.08861, 0.1464]",
+   "n": 371,
+   "packet": "X4"
+  },
+  {
+   "id": "L2.value.framing",
+   "layer": 2,
+   "stat": "runs a team-game per +10 points",
+   "value": "0.067 [0.04719, 0.08502]",
+   "n": 86,
+   "packet": "X4"
+  }
+ ],
+ "plan44": [
+  "G-SQ",
+  "G-RP",
+  "G-READ",
+  "G-MOV",
+  "G-SLOT",
+  "G-SCAT",
+  "G-AIM",
+  "G-STUFF",
+  "G-SOFT",
+  "G-SHAPE",
+  "G-VELO",
+  "G-SEP",
+  "G-SYN",
+  "G-LAY",
+  "G-AGG",
+  "G-MIRROR",
+  "G-VAA",
+  "G-PLAT",
+  "G-AIR",
+  "G-STRETCH",
+  "G-HZN",
+  "G-TTO",
+  "G-COND",
+  "G-FORM",
+  "G-ADAPT",
+  "G-KN"
+ ],
+ "missing_from_json": [],
+ "not_in_44": [
+  "A5-parity",
+  "B1-parity",
+  "B2-def",
+  "B4-SWPATH",
+  "G-E2-CONTACT",
+  "G-E2-LAUNCH",
+  "P1-parity",
+  "X1-placebo",
+  "X2-sane",
+  "X4-SWPATH"
+ ]
+}
