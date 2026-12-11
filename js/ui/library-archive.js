@@ -525,7 +525,7 @@
       });
       tb.append(h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Rating'), h('th', { scope: 'col' }, e.ladder.stat + ' (' + e.ladder.unit + ')'))), bodyR);
       const lc = el('div', 'arc-ladder-box');
-      lc.append(el('h2', 'card-title', 'The ladder: its own stat at each rating'), boxed(tb), el('p', 'note', e.ladder.avg === 60 ? 'Stamina\'s own scale: 60 is an average starter; relievers sit at about 20–30.'
+      lc.append(el('h2', 'card-title', 'The ladder: its own stat at each rating'), boxed(tb), el('p', 'note', e.id === 'stamina' ? '50 is an average starter; relievers sit at about 10–20.'
         : '50 is an average big-leaguer; 30 and 70 the bottom and top 5%; the best real player reaches the high 80s, and 20 is the floor, where the worst sit.'));
       c.append(lc);
     }

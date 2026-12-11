@@ -8,10 +8,12 @@
 //   B3.ratings.steps(k, points)   steps from the average (AVG) for rating k at these points (its table in RATE.steps)
 //   B3.ratings.stamina(r)         pitches before fatigue for a Stamina rating
 //   B3.ratings.AVG, MIN, MAX      the scale: an average big-leaguer's rating (50; it was 60 until the ratings overhaul's
-//                                 R2.0a, Dec 11, 2026) and the bounds, 20-99 (B3.players, B3.league and B3.overall clip to them)
-//   B3.ratings.STAMINA_AVG        an average starter's Stamina, 60: Stamina keeps its own scale (relievers at about 20-30)
+//                                 R2.0a, Dec 11, 2026) and the bounds, 1-99 (owner's choice, Dec 11: 20-99 until R2.0b; big
+//                                 leaguers are drawn at 50 +- 12.2, so 20 is about the worst; B3.players, B3.league and
+//                                 B3.overall clip to them). Stamina is on the same scale from R2.0b (an average starter 50,
+//                                 relievers about 10-20; it kept its own, an average starter 60, through R2.0a)
 //
-// A player can carry (every part optional; anything missing is average, AVG; a missing Stamina is STAMINA_AVG):
+// A player can carry (every part optional; anything missing is average, AVG):
 //   ratings     { contact, timing, launch, rawPower, recognition, discipline,    hitting,
 //                 velocity, command, deception, stamina,                           pitching,
 //                 range, hands, arm, framing, speed, baserunning }                 defense and running
@@ -33,10 +35,10 @@
   const DEF = ['range', 'hands', 'arm', 'framing', 'speed', 'baserunning'];
   const ALL = HIT.concat(PIT, ['stamina'], DEF);
 
-  // The scale (R2.0a, Claude's default: one constant wherever code means "the average rating"). Stamina keeps its own
-  // numbers until the overhaul reprices it (R2.4): relabelled by 10 its relievers (about 20-30 today) would fall under the
-  // floor, so an average starter stays 60 and its top-end curve starts STAMINA_AVG - AVG points later than the others'.
-  const AVG = 50, MIN = 20, MAX = 99, STAMINA_AVG = 60;
+  // The scale (R2.0a, Claude's default: one constant wherever code means "the average rating"). R2.0b: the floor 1 (owner's
+  // choice, Dec 11, so prospects have room below the big leagues), and Stamina relabelled by 10 like the others (Claude's
+  // default; R2.0a had kept it on its own scale, an average starter 60, because its relievers would have fallen under 20).
+  const AVG = 50, MIN = 1, MAX = 99;
 
   function R() { return B3.tune.RATE; }
   function lo() { return B3.ratings.MIN; }
@@ -44,9 +46,8 @@
   function fail(msg) { throw new Error('B3.ratings: ' + msg); }
   function has(o, k) { return o && Object.prototype.hasOwnProperty.call(o, k); }
 
-  // Stamina keeps its own scale, so its bounds are its own (20-99) whatever MIN and MAX are.
-  function check(r, what, stamina) {
-    const a = stamina ? 20 : lo(), b = stamina ? 99 : hi();
+  function check(r, what) {
+    const a = lo(), b = hi();
     if (typeof r !== 'number' || !Number.isFinite(r) || r < a || r > b) fail(what + ' must be a number from ' + a + ' to ' + b + ', not ' + r);
     return r;
   }
@@ -100,7 +101,7 @@
 
   function ratingOf(player, k) {
     const rt = player.ratings || {};
-    return has(rt, k) ? check(rt[k], (player.id || 'player') + ' ' + k, k === 'stamina') : (k === 'stamina' ? STAMINA_AVG : AVG);
+    return has(rt, k) ? check(rt[k], (player.id || 'player') + ' ' + k) : AVG;
   }
 
   function gradeOf(player, type) {
@@ -145,9 +146,9 @@
     for (const k of PIT) out[k] = pit[k];
     for (const k of DEF) out[k] = def[k];
     for (const type of pitches) out.grades[type] = pit['grade:' + type];
-    // Outside the cap: Stamina is outside the equal-value rule. On its own scale (STAMINA_AVG), so its curve starts that much later.
+    // Outside the cap: Stamina is outside the equal-value rule.
     const st = ratingOf(player, 'stamina');
-    out.stamina = st + extra(st - (STAMINA_AVG - AVG));
+    out.stamina = st + extra(st);
     out.putAway = pa;
     return out;
   }
@@ -265,7 +266,7 @@
 
   B3.ratings = {
     HIT: HIT, PIT: PIT, DEF: DEF, ALL: ALL,
-    AVG: AVG, MIN: MIN, MAX: MAX, STAMINA_AVG: STAMINA_AVG,
+    AVG: AVG, MIN: MIN, MAX: MAX,
     inputs: inputs,
     hooks: hooks,
     effective: effective,

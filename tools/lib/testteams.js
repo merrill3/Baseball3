@@ -32,12 +32,12 @@ const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipli
 const PIT = ['velocity', 'command', 'deception'];
 // Defense and running (step 1.4): every hitter has them; Framing only catchers.
 const DEF = ['range', 'hands', 'arm', 'speed', 'baserunning'];
-// Stamina ratings that give the placeholder pitches by role (B3.tune.STAMINA: SP 82, LR 50, others 28; Session 17's scale,
-// RATE.stamina's rows 20 and 30 at 18 and 57 pitches, where relievers sit at about 20-30).
-// The average rating (B3.ratings.AVG: 50 from R2.0a, the 50 anchor; 60 before, with every rating here 10 higher). Stamina keeps
-// its own scale (B3.ratings.STAMINA_AVG, 60).
+// Stamina ratings that give the placeholder pitches by role (B3.tune.STAMINA: SP 82, LR 50, others 28; RATE.stamina's rows
+// 10 and 20 at 18 and 57 pitches, where relievers sit at about 10-20).
+// The average rating (B3.ratings.AVG: 50 from R2.0a, the 50 anchor; 60 before, with every rating here 10 higher). Stamina on the
+// same scale from R2.0b (it kept its own, an average starter 60, through R2.0a).
 const AVG = 50;
-const STAMINA = { SP: 60, LR: 20 + 10 * 32 / 39, other: 20 + 10 * 10 / 39 };
+const STAMINA = { SP: 50, LR: 10 + 10 * 32 / 39, other: 10 + 10 * 10 / 39 };
 
 // A team in the shape B3.game.create takes. fill(player, kind) adds ratings ('hitter' or 'pitcher').
 function team(code, name, fill) {
@@ -85,7 +85,7 @@ function averagePair() {
 }
 
 function rated(code, name, rng) {
-  const draw = (mean, sd) => Math.round(Math.min(99, Math.max(20, rng.normal(mean, sd))));
+  const draw = (mean, sd) => Math.round(Math.min(99, Math.max(1, rng.normal(mean, sd)))); // the scale's 1-99 (R2.0b; was 20-99)
   const style = (words) => words[rng.weighted([1, 2, 1])];
   return team(code, name, (p, kind) => {
     p.ratings = {};
@@ -98,9 +98,9 @@ function rated(code, name, rng) {
       p.ratings.velocity = draw(reliever ? AVG + 3 : AVG, 10);
       p.ratings.command = draw(AVG, 10);
       p.ratings.deception = draw(AVG, 10);
-      // Session 17's Stamina scale (relievers at about 20-30): about the same pitches as before (LR 49 +- 5, others 28 +- 5);
-      // starters at 62 +- 6 (about 88 +- 4 pitches a start).
-      p.ratings.stamina = p.role === 'SP' ? draw(62, 6) : p.role === 'LR' ? draw(27.9, 1.3) : draw(22.6, 1.3);
+      // Stamina (relievers at about 10-20; 10 lower from R2.0b): about the same pitches as before (LR 49 +- 5, others 28 +- 5);
+      // starters at 52 +- 6 (about 88 +- 4 pitches a start).
+      p.ratings.stamina = p.role === 'SP' ? draw(52, 6) : p.role === 'LR' ? draw(17.9, 1.3) : draw(12.6, 1.3);
       p.arsenal = {};
       for (const type of p.pitches) {
         p.arsenal[type] = { grade: draw(AVG, 10), shape: Math.round(Math.max(-1, Math.min(1, rng.normal(0, 0.4))) * 10) / 10 };

@@ -31,9 +31,10 @@
   const B3 = root.B3 = root.B3 || {};
 
   // Each rating's run value against the average (B3.ratings.AVG), measured by tools/overall.js --part=worth: [points after the
-  // curve, runs a team-game]. R2.0a (the 50 anchor, Dec 11, 2026): every table's points moved down 10 (a pure relabel); the
+  // curve, runs a team-game]; past the ends, the end rows' slope (R2.0b: a row at 1 on the 10-20 line extended, a placeholder,
+  // Claude's default). R2.0a (the 50 anchor, Dec 11, 2026): every table's points moved down 10 (a pure relabel); the
   // history notes in this file quote ratings on the old 60-anchored scale (subtract 10 for today's). SEASON.inningsPerStart
-  // and PACE.pitchesPerStart are by Stamina, which keeps its own scale. hit: one hitter (a lineup's / 9; speed is his running); pit: a whole staff of him (runs saved; grade is
+  // and PACE.pitchesPerStart are by Stamina, 10 lower from R2.0b (it kept its own scale through R2.0a), flat below 10 (R2.0b, Claude's default). hit: one hitter (a lineup's / 9; speed is his running); pit: a whole staff of him (runs saved; grade is
   // every pitch at that grade); fld: every fielder of a team (runs saved; pos gives each position's share of it);
   // framing: one catcher. pa: plate appearances a team-game in the replays. Measured in Session 29, and again in Session 30
   // after the pitching balance, in Session 31 after Velocity's change, and in Session 33 after step 2.1d's hitting changes (1,500 games of plate appearances, 115,829 replayed per condition, seed 1; standard errors
@@ -53,26 +54,26 @@
   const WORTH = {
     pa: 38.64,
     hit: {
-      contact: [[10, -0.2169], [20, -0.1428], [30, -0.0723], [40, -0.0347], [50, 0], [60, 0.0245], [70, 0.0522], [81.25, 0.0951], [98.8, 0.1736]],
-      timing: [[10, -0.1583], [20, -0.1213], [30, -0.0766], [40, -0.0394], [50, 0], [60, 0.0387], [70, 0.0809], [81.25, 0.1154], [98.8, 0.1818]],
-      launch: [[10, -0.127], [20, -0.1008], [30, -0.0685], [40, -0.0344], [50, 0], [60, 0.0334], [70, 0.06], [81.25, 0.0843], [98.8, 0.1501]],
-      rawPower: [[10, -0.2174], [20, -0.1858], [30, -0.1209], [40, -0.0503], [50, 0], [60, 0.0426], [70, 0.097], [81.25, 0.1344], [98.8, 0.1892]],
-      recognition: [[10, -0.2974], [20, -0.2149], [30, -0.1482], [40, -0.0712], [50, 0], [60, 0.0502], [70, 0.0964], [81.25, 0.1226], [98.8, 0.1481]],
-      discipline: [[10, -0.1979], [20, -0.1481], [30, -0.0981], [40, -0.0469], [50, 0], [60, 0.0405], [70, 0.0816], [81.25, 0.1276], [98.8, 0.1833]],
-      baserunning: [[10, -0.0668], [20, -0.0485], [30, -0.0339], [40, -0.0117], [50, 0], [60, 0.0196], [70, 0.0392], [81.25, 0.0619], [98.8, 0.0811]],
-      speed: [[10, -0.1206], [20, -0.0819], [30, -0.0578], [40, -0.0208], [50, 0], [60, 0.0195], [70, 0.0615], [81.25, 0.0761], [98.8, 0.0946]]
+      contact: [[1, -0.2836], [10, -0.2169], [20, -0.1428], [30, -0.0723], [40, -0.0347], [50, 0], [60, 0.0245], [70, 0.0522], [81.25, 0.0951], [98.8, 0.1736]],
+      timing: [[1, -0.1916], [10, -0.1583], [20, -0.1213], [30, -0.0766], [40, -0.0394], [50, 0], [60, 0.0387], [70, 0.0809], [81.25, 0.1154], [98.8, 0.1818]],
+      launch: [[1, -0.1506], [10, -0.127], [20, -0.1008], [30, -0.0685], [40, -0.0344], [50, 0], [60, 0.0334], [70, 0.06], [81.25, 0.0843], [98.8, 0.1501]],
+      rawPower: [[1, -0.2458], [10, -0.2174], [20, -0.1858], [30, -0.1209], [40, -0.0503], [50, 0], [60, 0.0426], [70, 0.097], [81.25, 0.1344], [98.8, 0.1892]],
+      recognition: [[1, -0.3716], [10, -0.2974], [20, -0.2149], [30, -0.1482], [40, -0.0712], [50, 0], [60, 0.0502], [70, 0.0964], [81.25, 0.1226], [98.8, 0.1481]],
+      discipline: [[1, -0.2427], [10, -0.1979], [20, -0.1481], [30, -0.0981], [40, -0.0469], [50, 0], [60, 0.0405], [70, 0.0816], [81.25, 0.1276], [98.8, 0.1833]],
+      baserunning: [[1, -0.0833], [10, -0.0668], [20, -0.0485], [30, -0.0339], [40, -0.0117], [50, 0], [60, 0.0196], [70, 0.0392], [81.25, 0.0619], [98.8, 0.0811]],
+      speed: [[1, -0.1554], [10, -0.1206], [20, -0.0819], [30, -0.0578], [40, -0.0208], [50, 0], [60, 0.0195], [70, 0.0615], [81.25, 0.0761], [98.8, 0.0946]]
     },
     pit: {
-      velocity: [[10, -1.7599], [20, -1.1042], [30, -0.6494], [40, -0.3278], [50, 0], [60, 0.3823], [70, 1.0523], [81.25, 1.4956], [98.8, 2.0948]],
-      command: [[10, -1.0705], [20, -0.6358], [30, -0.356], [40, -0.1594], [50, 0], [60, 0.3147], [70, 0.6027], [81.25, 0.887], [98.8, 1.4431]],
-      deception: [[10, -1.8384], [20, -1.4792], [30, -0.9779], [40, -0.459], [50, 0], [60, 0.4786], [70, 0.885], [81.25, 1.4233], [98.8, 2.1987]],
-      grade: [[10, -1.4658], [20, -1.316], [30, -0.9408], [40, -0.4446], [50, 0], [60, 0.658], [70, 1.4498], [80.75, 2.1497], [91.4, 2.9472]]
+      velocity: [[1, -2.35], [10, -1.7599], [20, -1.1042], [30, -0.6494], [40, -0.3278], [50, 0], [60, 0.3823], [70, 1.0523], [81.25, 1.4956], [98.8, 2.0948]],
+      command: [[1, -1.4617], [10, -1.0705], [20, -0.6358], [30, -0.356], [40, -0.1594], [50, 0], [60, 0.3147], [70, 0.6027], [81.25, 0.887], [98.8, 1.4431]],
+      deception: [[1, -2.1617], [10, -1.8384], [20, -1.4792], [30, -0.9779], [40, -0.459], [50, 0], [60, 0.4786], [70, 0.885], [81.25, 1.4233], [98.8, 2.1987]],
+      grade: [[1, -1.6006], [10, -1.4658], [20, -1.316], [30, -0.9408], [40, -0.4446], [50, 0], [60, 0.658], [70, 1.4498], [80.75, 2.1497], [91.4, 2.9472]]
     },
     fld: {
-      speed: [[10, -0.4476], [20, -0.2711], [30, -0.1777], [40, -0.0549], [50, 0], [60, 0.0442], [70, 0.1363], [81.25, 0.1721], [98.8, 0.197]],
-      range: [[10, -0.7547], [20, -0.5587], [30, -0.355], [40, -0.17], [50, 0], [60, 0.1799], [70, 0.3638], [81.25, 0.5617], [98.8, 0.8612]],
-      hands: [[10, -0.5683], [20, -0.3947], [30, -0.2694], [40, -0.1285], [50, 0], [60, 0.1036], [70, 0.2327], [81.25, 0.4365], [98.8, 0.6284]],
-      arm: [[10, -0.5475], [20, -0.4233], [30, -0.3241], [40, -0.1173], [50, 0], [60, 0.1213], [70, 0.2611], [81.25, 0.3452], [98.8, 0.4542]]
+      speed: [[1, -0.6064], [10, -0.4476], [20, -0.2711], [30, -0.1777], [40, -0.0549], [50, 0], [60, 0.0442], [70, 0.1363], [81.25, 0.1721], [98.8, 0.197]],
+      range: [[1, -0.9311], [10, -0.7547], [20, -0.5587], [30, -0.355], [40, -0.17], [50, 0], [60, 0.1799], [70, 0.3638], [81.25, 0.5617], [98.8, 0.8612]],
+      hands: [[1, -0.7245], [10, -0.5683], [20, -0.3947], [30, -0.2694], [40, -0.1285], [50, 0], [60, 0.1036], [70, 0.2327], [81.25, 0.4365], [98.8, 0.6284]],
+      arm: [[1, -0.6593], [10, -0.5475], [20, -0.4233], [30, -0.3241], [40, -0.1173], [50, 0], [60, 0.1213], [70, 0.2611], [81.25, 0.3452], [98.8, 0.4542]]
     },
     pos: {
       range: { C: 0.002, '1B': 0.067, '2B': 0.167, '3B': 0.098, SS: 0.157, LF: 0.164, CF: 0.177, RF: 0.157 },
@@ -80,7 +81,7 @@
       arm: { C: 0.24, '1B': 0.014, '2B': 0.075, '3B': 0.085, SS: 0.164, LF: 0.111, CF: 0.18, RF: 0.12 },
       speed: { C: 0, '1B': -0.002, '2B': 0.109, '3B': 0.005, SS: 0.076, LF: 0.221, CF: 0.332, RF: 0.242 }
     },
-    framing: [[10, -0.1291], [20, -0.1067], [30, -0.0727], [40, -0.0351], [50, 0], [60, 0.035], [70, 0.0652], [81.25, 0.1094], [98.8, 0.1749]]
+    framing: [[1, -0.1493], [10, -0.1291], [20, -0.1067], [30, -0.0727], [40, -0.0351], [50, 0], [60, 0.035], [70, 0.0652], [81.25, 0.1094], [98.8, 0.1749]]
   };
 
   const SEASON = {
@@ -90,7 +91,7 @@
     bfPerInning: 4.3,       // batters faced an inning (the league's 38.5 plate appearances a team-game over 8.9 innings)
     // A starter's innings a start by Stamina (after the curve), measured by tools/overall.js --part=stamina (Session 29:
     // 500 games a level; 63 / 75 / 87 / 95 / 100 pitches at 30 / 40 / 60 / 80 / 99, Session 16's ladder).
-    inningsPerStart: [[20, 1.305], [25, 2.546], [30, 3.703], [40, 4.479], [50, 4.92], [60, 5.151], [70, 5.384], [80, 5.635], [91.25, 5.749], [108.8, 5.879]],
+    inningsPerStart: [[1, 1.305], [10, 1.305], [15, 2.546], [20, 3.703], [30, 4.479], [40, 4.92], [50, 5.151], [60, 5.384], [70, 5.635], [81.25, 5.749], [98.8, 5.879]],
     runsPerWin: 10,         // FanGraphs' rule at the league's 4.7 runs a game
     points: 6,              // overall points a win
     regularWins: 2,         // an average regular's (or starter's) wins above replacement: the overall's 50
@@ -108,10 +109,10 @@
   // games a level): an average starter 86.9 pitches a start, 3.907 pitches and 0.686 outs a batter (5.69 pitches an out); at Command
   // 80 / 99 5.31 / 4.92 pitches an out, Velocity 80 5.75, Deception 80 5.52, every grade 80 5.38.
   const PACE = {
-    pitchesPerStart: [[20, 22.632], [25, 43.284], [30, 62.852], [40, 75.916], [50, 83.14], [60, 86.91], [70, 91.31], [80, 95.482], [91.25, 97.772], [108.8, 99.772]], // Session 40
+    pitchesPerStart: [[1, 22.632], [10, 22.632], [15, 43.284], [20, 62.852], [30, 75.916], [40, 83.14], [50, 86.91], [60, 91.31], [70, 95.482], [81.25, 97.772], [98.8, 99.772]], // Session 40
     ppa: 3.9081, opa: 0.6968,
-    dppa: {"velocity":[[10,-0.4604], [20,-0.279], [30,-0.162], [40,-0.0649], [50,0], [60,0.0742], [70,0.1756], [81.25,0.2467], [98.8,0.3353]], "command":[[10,0.1238], [20,0.0907], [30,0.056], [40,0.03], [50,0], [60,-0.0551], [70,-0.1085], [81.25,-0.1563], [98.8,-0.2148]], "deception":[[10,-0.0312], [20,-0.0281], [30,-0.0182], [40,-0.008], [50,0], [60,0.0074], [70,0.0151], [81.25,0.0238], [98.8,0.0356]], "grade":[[10,-0.1882], [20,-0.1607], [30,-0.1045], [40,-0.0392], [50,0], [60,0.0172], [70,0.0286], [80.75,0.0339], [91.4,0.0464]]},
-    dopa: {"velocity":[[10,-0.0467], [20,-0.0279], [30,-0.0171], [40,-0.0089], [50,0], [60,0.0104], [70,0.0269], [81.25,0.0379], [98.8,0.0536]], "command":[[10,-0.0386], [20,-0.0245], [30,-0.0144], [40,-0.0072], [50,0], [60,0.0147], [70,0.0252], [81.25,0.036], [98.8,0.0546]], "deception":[[10,-0.0452], [20,-0.0369], [30,-0.0247], [40,-0.0117], [50,0], [60,0.0124], [70,0.0231], [81.25,0.0367], [98.8,0.0581]], "grade":[[10,-0.0382], [20,-0.0345], [30,-0.0235], [40,-0.0116], [50,0], [60,0.0199], [70,0.0436], [80.75,0.0641], [91.4,0.0867]]}
+    dppa: {"velocity":[[1,-0.6237], [10,-0.4604], [20,-0.279], [30,-0.162], [40,-0.0649], [50,0], [60,0.0742], [70,0.1756], [81.25,0.2467], [98.8,0.3353]], "command":[[1,0.1536], [10,0.1238], [20,0.0907], [30,0.056], [40,0.03], [50,0], [60,-0.0551], [70,-0.1085], [81.25,-0.1563], [98.8,-0.2148]], "deception":[[1,-0.034], [10,-0.0312], [20,-0.0281], [30,-0.0182], [40,-0.008], [50,0], [60,0.0074], [70,0.0151], [81.25,0.0238], [98.8,0.0356]], "grade":[[1,-0.213], [10,-0.1882], [20,-0.1607], [30,-0.1045], [40,-0.0392], [50,0], [60,0.0172], [70,0.0286], [80.75,0.0339], [91.4,0.0464]]},
+    dopa: {"velocity":[[1,-0.0636], [10,-0.0467], [20,-0.0279], [30,-0.0171], [40,-0.0089], [50,0], [60,0.0104], [70,0.0269], [81.25,0.0379], [98.8,0.0536]], "command":[[1,-0.0513], [10,-0.0386], [20,-0.0245], [30,-0.0144], [40,-0.0072], [50,0], [60,0.0147], [70,0.0252], [81.25,0.036], [98.8,0.0546]], "deception":[[1,-0.0527], [10,-0.0452], [20,-0.0369], [30,-0.0247], [40,-0.0117], [50,0], [60,0.0124], [70,0.0231], [81.25,0.0367], [98.8,0.0581]], "grade":[[1,-0.0415], [10,-0.0382], [20,-0.0345], [30,-0.0235], [40,-0.0116], [50,0], [60,0.0199], [70,0.0436], [80.75,0.0641], [91.4,0.0867]]}
   };
 
   // The Arsenal: each pitch weighted by how often he throws it, as the CPU picks pitches (B3.tune.CPU.pitch: its type's
@@ -198,7 +199,7 @@
     return a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]);
   }
   // Two clips: the overall's own scale (20-99, 50 an average regular), and the ratings' (B3.ratings.MIN-MAX) for the Arsenal
-  // numbers and the ratings a potential leads to. Stamina keeps its own scale (B3.ratings.STAMINA_AVG), so its clip is fixed.
+  // numbers and the ratings a potential leads to (Stamina's too, from R2.0b).
   function clip(x) { return Math.max(20, Math.min(99, Math.round(x))); }
   function clipRating(x) { return Math.max(B3.ratings.MIN, Math.min(B3.ratings.MAX, Math.round(x))); }
   function isPitcher(p) { return Array.isArray(p.pitches) && p.pitches.length > 0; }
@@ -314,7 +315,7 @@
   function roleOf(p, opts) {
     const r = (opts && opts.role) || p.role;
     if (r) return r === 'SP' ? 'SP' : 'RP';
-    return p.ratings && p.ratings.stamina >= 40 ? 'SP' : 'RP'; // Stamina's own scale (B3.ratings.STAMINA_AVG)
+    return p.ratings && p.ratings.stamina >= 30 ? 'SP' : 'RP'; // 40 before R2.0b moved Stamina to the 50 scale
   }
 
   // His pace (Session 36, C3): { ppa, opa } his pitches and outs a batter faced (PACE above).
@@ -339,7 +340,7 @@
     // pitches a batter, and his innings those batters' outs (his pace); ipAvg is the same Stamina at the league's pace.
     let ip0, bf0, ip, ipAvg, bf, pc = null;
     if (P) {
-      bf0 = S.starts * at(P.pitchesPerStart, B3.ratings.STAMINA_AVG) / P.ppa;
+      bf0 = S.starts * at(P.pitchesPerStart, B3.ratings.AVG) / P.ppa;
       ip0 = bf0 * P.opa / 3;
       if (role === 'SP') {
         pc = pace(p, e);
@@ -348,7 +349,7 @@
         ipAvg = S.starts * at(P.pitchesPerStart, e.stamina) * P.opa / (3 * P.ppa);
       }
     } else {
-      ip0 = S.starts * at(S.inningsPerStart, B3.ratings.STAMINA_AVG);
+      ip0 = S.starts * at(S.inningsPerStart, B3.ratings.AVG);
       bf0 = ip0 * S.bfPerInning;
       if (role === 'SP') { ip = ipAvg = S.starts * at(S.inningsPerStart, e.stamina); bf = ip * S.bfPerInning; }
     }
@@ -394,7 +395,7 @@
     const d = which === 'hidden' ? pot.hidden : pot.shown;
     if (typeof d !== 'number' || d === 0) return of(p);
     const q = Object.assign({}, p, { ratings: {} });
-    for (const k in p.ratings || {}) q.ratings[k] = k === 'stamina' ? clip(p.ratings[k] + d) : clipRating(p.ratings[k] + d);
+    for (const k in p.ratings || {}) q.ratings[k] = clipRating(p.ratings[k] + d);
     if (isPitcher(p)) {
       q.arsenal = {};
       for (const t of p.pitches) q.arsenal[t] = Object.assign({}, p.arsenal[t], { grade: clipRating(((p.arsenal[t] || {}).grade || B3.ratings.AVG) + d) });

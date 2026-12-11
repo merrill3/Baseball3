@@ -333,8 +333,8 @@ module.exports = function (t) {
       }
       return sum / 150;
     };
-    const lo = per(40), mid = per(60), hi = per(80);
-    near(lo, 76, 3.5, 'Stamina 40'); near(mid, 87, 3.5, 'Stamina 60'); near(hi, 95, 3.5, 'Stamina 80');
+    const lo = per(30), mid = per(50), hi = per(70); // 40 / 60 / 80 before R2.0b moved Stamina to the 50 scale
+    near(lo, 76, 3.5, 'Stamina 30'); near(mid, 87, 3.5, 'Stamina 50'); near(hi, 95, 3.5, 'Stamina 70');
     assert.ok(lo < mid && mid < hi, 'rises with Stamina');
   });
 

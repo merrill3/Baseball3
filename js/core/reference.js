@@ -39,8 +39,8 @@
   // A rating: [id, name, short, text, ladder, pairs, see]
   function rating(id, name, short, text, ladder, pairs, see) { add('ratings', id, name, { short: short, text: text, ladder: ladder || null, pairs: pairs || [], see: see || [] }); }
   function rule(id, name, short, text, see) { add('rules', id, name, { short: short, text: text, see: see || [] }); }
-  // own: { levels, avg } for a rating on a scale of its own (Stamina, until the overhaul reprices it); else LADDER and 50.
-  const lad = (stat, unit, at, own) => ({ stat: stat, unit: unit, at: at, levels: own ? own.levels : LADDER, avg: own ? own.avg : 50 });
+  // own: { levels, avg } for a rating with levels of its own (Stamina: an average starter 50, relievers about 10-20); else LADDER and 50.
+  const lad = (stat, unit, at, own) => ({ stat: stat, unit: unit, at: at, levels: own ? own.levels : LADDER, avg: own && own.avg ? own.avg : 50 });
 
   // ---- Ratings (DESIGN.md section 10) ----
   rating('scale', 'The 20–99 scale', 'How every rating reads: 50 is an average big-leaguer.',
@@ -92,8 +92,8 @@
     'Deception hides a pitch\'s type and speed, the mirror of a hitter\'s Recognition: more chases and more whiffs on off-speed pitches. It is also the pitcher\'s side of contact: a deceptive pitcher is squared up less, the mirror of Timing.',
     null, ['ratings/recognition', 'ratings/arsenal'], ['stats/chase', 'stats/squared-up']);
   rating('stamina', 'Stamina', 'Pitches per outing: how deep a starter goes.',
-    'Stamina is how many pitches a pitcher can throw before tiring. It counts for starters and barely for relievers, so it sits outside the equal-value rule. It keeps a scale of its own for now: 60 is an average starter, and relievers sit at about 20–30.',
-    lad('Pitches per start (real starters)', 'pitches', [17, 76, 87, 95, 100], { levels: [20, 40, 60, 80, 99], avg: 60 }), [], ['stats/ip', 'stats/qs']);
+    'Stamina is how many pitches a pitcher can throw before tiring. It counts for starters and barely for relievers, so it sits outside the equal-value rule. It is on the same scale as the others: 50 is an average starter, and relievers sit at about 10–20.',
+    lad('Pitches per start (real starters)', 'pitches', [17, 76, 87, 95, 100], { levels: [10, 30, 50, 70, 89] }), [], ['stats/ip', 'stats/qs']);
   rating('arsenal', 'Arsenal', 'A pitcher\'s pitches: each one\'s type, grade and shape.',
     'Each pitch has a grade (movement and quality, on the 20–99 scale) and a shape (a ground-ball or fly-ball tilt, a style that is neither better nor worse). The pitch type stays the main driver and grades carry moderate weight. The best-graded pitch is the put-away pitch, with a steep curve past 75. For the overall, the arsenal counts as one usage-weighted composite.',
     lad('Slider whiff % (MLB\'s)', '%', [13.7, 20.0, 33.9, 47.5, 60.2]), ['ratings/velocity', 'ratings/deception'], ['stats/pitch-types', 'stats/whiff']);

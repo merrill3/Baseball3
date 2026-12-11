@@ -288,11 +288,11 @@ function measurePop(B3, spec) {
     if (spec.kind === 'hitter' && !p.pitches) p.tendencies.swingPath = ['Ground-ball', 'Level', 'Lift'][prng.weighted([1, 2, 1])];
     if (spec.kind === 'pitcher' && p.pitches) p.tendencies = { aim: style(['Nibbler', 'Balanced', 'Attacker']) };
   }
-  // The starter's Stamina (Session 16) from a fourth stream, about 60 +- 12.2 on Stamina's own scale (STAMINA_AVG); relievers keep the placeholders.
+  // The starter's Stamina (Session 16) from a fourth stream, about 50 +- 12.2 (60 on Stamina's own scale before R2.0b); relievers keep the placeholders.
   const strng = B3.rng.create('popstam:' + spec.seed + ':' + spec.kind + ':' + spec.team);
   for (const id in teams.away.players) {
     const p = teams.away.players[id];
-    if (spec.kind === 'pitcher' && p.role === 'SP') p.ratings.stamina = Math.round(Math.max(20, Math.min(99, 60 + POP_SD * strng.normal(0, 1))));
+    if (spec.kind === 'pitcher' && p.role === 'SP') p.ratings.stamina = Math.round(Math.max(10, Math.min(89, B3.ratings.AVG + POP_SD * strng.normal(0, 1))));
   }
   // Pitch shapes (Session 19, Claude's default; the rated test teams have them, the population had none): a pitcher's own tilt
   // shared by his pitches (POP_SHAPE_R of each pitch's variance) plus each pitch's own, POP_SHAPE x a standard normal, rounded to

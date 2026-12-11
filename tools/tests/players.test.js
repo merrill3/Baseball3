@@ -54,7 +54,7 @@ module.exports = function (t) {
     assert.strictEqual(new Set(all.map((p) => p.name)).size, all.length, 'names');
     for (const p of all) {
       B3.ratings.inputs(p); // throws on a bad rating, shape or tendency
-      for (const k in p.ratings) assert.ok(Number.isInteger(p.ratings[k]) && p.ratings[k] >= 20 && p.ratings[k] <= 99, p.id + ' ' + k + ' ' + p.ratings[k]);
+      for (const k in p.ratings) assert.ok(Number.isInteger(p.ratings[k]) && p.ratings[k] >= 1 && p.ratings[k] <= 99, p.id + ' ' + k + ' ' + p.ratings[k]);
       assert.ok(p.age >= 21 && p.age <= 40, p.id + ' age ' + p.age);
       assert.ok(p.name === p.first + ' ' + p.last && typeof p.country === 'string');
       assert.ok(Number.isFinite(p.potential.hidden) && Number.isInteger(p.potential.shown));

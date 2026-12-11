@@ -191,7 +191,8 @@ function worth(o, next) {
 }
 
 // ---- stamina ----
-// A starter's innings and pitches a start by Stamina: the home starter of average teams at each level (everything else 60).
+// A starter's innings and pitches a start by Stamina: the home starter of average teams at each level (everything else average;
+// the levels 10 lower from R2.0b, Stamina on the 50 scale).
 function stamina(o, next) {
   const B3 = loadCore();
   if (o.tweak) require(o.tweak)(B3);
@@ -199,7 +200,7 @@ function stamina(o, next) {
   const games = Math.max(200, Math.round(o.samples / 3));
   const out = ['Stamina: the home starter at each level, ' + games + ' games each (average teams): innings and pitches a start'];
   const rows = [], pps = [];
-  for (const L of [20, 25, 30, 40, 50, 60, 70, 80, 90, 99]) {
+  for (const L of [10, 15, 20, 30, 40, 50, 60, 70, 80, 89]) {
     let outs = 0, pitches = 0;
     for (let n = 0; n < games; n++) {
       const t = averagePair();

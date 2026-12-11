@@ -1,7 +1,8 @@
 // The 50 anchor (the ratings overhaul's R2.0a, Dec 11, 2026; backlog item 9, owner's choice): an average big-leaguer's rating
 // moved from 60 to 50 as a pure relabel. fixtures/anchor60.json holds the 60-anchored code's outputs for 99 hand-made players
-// (every rating in 30-99), made once before the change; at every rating - 10 (Stamina unchanged: it keeps its own scale) the
-// 50-anchored code must give the same physics inputs, overall, wins and raw runs, and the same raw Arsenal numbers 10 lower.
+// (every rating in 30-99, Stamina in 20-99), made once before the change; at every rating - 10 the 50-anchored code must give
+// the same physics inputs, overall, wins and raw runs, and the same raw Arsenal numbers 10 lower. R2.0b: Stamina too (it kept
+// its own scale, an average starter 60, through R2.0a), and the scale runs 1-99 (owner's choice).
 'use strict';
 const assert = require('assert');
 const path = require('path');
@@ -10,10 +11,10 @@ const { loadCore } = require('../lib/load');
 const FIX = require(path.join(__dirname, 'fixtures', 'anchor60.json'));
 const TOL = 1e-12;
 
-// The player with every rating 10 lower (Stamina kept).
+// The player with every rating 10 lower (Stamina too, from R2.0b).
 function relabel(p) {
   const q = JSON.parse(JSON.stringify(p));
-  for (const k in q.ratings) if (k !== 'stamina') q.ratings[k] -= 10;
+  for (const k in q.ratings) q.ratings[k] -= 10;
   for (const t in q.arsenal || {}) if (q.arsenal[t].grade !== undefined) q.arsenal[t].grade -= 10;
   return q;
 }
@@ -28,12 +29,12 @@ function diff(a, b, at) {
 }
 
 module.exports = function (t) {
-  t.test('the scale: B3.ratings.AVG is 50, the bounds 20-99, Stamina\'s own average 60', () => {
+  t.test('the scale: B3.ratings.AVG is 50, the bounds 1-99, Stamina on the same scale', () => {
     const B3 = loadCore();
     assert.strictEqual(B3.ratings.AVG, 50);
-    assert.strictEqual(B3.ratings.MIN, 20);
+    assert.strictEqual(B3.ratings.MIN, 1);
     assert.strictEqual(B3.ratings.MAX, 99);
-    assert.strictEqual(B3.ratings.STAMINA_AVG, 60);
+    assert.strictEqual(B3.ratings.STAMINA_AVG, undefined);
     assert.strictEqual(B3.tune.RATE.top.from, 75);
   });
 
@@ -59,10 +60,10 @@ module.exports = function (t) {
     }
   });
 
-  t.test('a missing rating is average: 50, and a missing Stamina 60', () => {
+  t.test('a missing rating is average: 50, Stamina\'s too', () => {
     const B3 = loadCore();
     const e = B3.ratings.effective({ id: 'X', ratings: {} });
     for (const k of B3.ratings.HIT.concat(B3.ratings.PIT, B3.ratings.DEF)) assert.strictEqual(e[k], 50, k);
-    assert.strictEqual(e.stamina, 60);
+    assert.strictEqual(e.stamina, 50);
   });
 };

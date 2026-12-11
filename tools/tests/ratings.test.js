@@ -51,13 +51,13 @@ module.exports = function (t) {
       framing: { 'fld.framing': 1 }, speed: { 'run.speed': 1 }, baserunning: { 'run.read': -1, 'run.jump': -1, 'run.judge': -1, 'run.lead': 1 }
     };
     const PITR = ['velocity', 'command', 'deception', 'stamina'];
-    const base = B3.ratings.inputs(pitcher(Object.assign({ stamina: 60 })));
+    const base = B3.ratings.inputs(pitcher(Object.assign({ stamina: 50 })));
     const baseH = B3.ratings.inputs(hitter());
     for (const k in own) {
       for (const at0 of [30, 60, 85]) {
         const pit = PITR.indexOf(k) >= 0;
-        const at = k === 'stamina' ? at0 + 10 : at0, mid = k === 'stamina' ? 60 : 50; // Stamina keeps its own scale
-        const r = {}; r[k] = at; if (pit && k !== 'stamina') r.stamina = 60;
+        const at = at0, mid = 50;
+        const r = {}; r[k] = at; if (pit && k !== 'stamina') r.stamina = 50;
         const inp = pit ? B3.ratings.inputs(pitcher(r)) : B3.ratings.inputs(hitter(r));
         const b = pit ? base : baseH;
         for (const side of ['bat', 'pit', 'fld', 'run']) {
@@ -133,9 +133,9 @@ module.exports = function (t) {
     // (Command, not Velocity: Velocity with the put-away pitch is a synergy pair, Session 26.)
     const p = B3.ratings.effective(pitcher({ command: 85 }, { arsenal: { SL: { grade: 85 } } }));
     near(p.command + p.grades.SL, 85 + 5 + 85 + 2.5, 1e-9, 'command and the slider share a group');
-    // Stamina is outside the cap, and on its own scale its curve starts at 85.
-    near(B3.ratings.effective(pitcher({ velocity: 85, stamina: 95 })).stamina, 100, 1e-9, 'Stamina is outside the cap');
-    near(B3.ratings.effective(pitcher({ stamina: 85 })).stamina, 85, 1e-12, 'Stamina\'s curve starts at 85');
+    // Stamina is outside the cap, and its curve starts at 75 as the others' (85 on its own scale before R2.0b).
+    near(B3.ratings.effective(pitcher({ velocity: 85, stamina: 85 })).stamina, 90, 1e-9, 'Stamina is outside the cap');
+    near(B3.ratings.effective(pitcher({ stamina: 75 })).stamina, 75, 1e-12, 'Stamina\'s curve starts at 75');
   });
 
   t.test('the pair synergies (Session 26): both above 50 pay off, inside the cap; physical measures never receive', () => {
@@ -184,14 +184,15 @@ module.exports = function (t) {
 
   t.test('Stamina sets the pitches before fatigue, one scale for every role', () => {
     const B3 = loadCore();
-    near(B3.ratings.stamina(60), B3.tune.STAMINA.SP, 1e-9, 'a 60 is the placeholder starter (Stamina keeps its own scale)');
-    // Session 16: relievers sit at about 20-30 on the scale (from 30 up it follows real starters' pitches per start).
+    near(B3.ratings.stamina(50), B3.tune.STAMINA.SP, 1e-9, 'a 50 is the placeholder starter (60 on its own scale before R2.0b)');
+    // Session 16: relievers sit at about 10-20 on the scale (from 20 up it follows real starters' pitches per start).
     near(B3.ratings.stamina(STAMINA.other), B3.tune.STAMINA.other, 1e-9, 'the test teams\' reliever Stamina is the placeholder reliever');
     near(B3.ratings.stamina(STAMINA.LR), B3.tune.STAMINA.LR, 1e-9, 'and the long man\'s');
-    assert.ok(STAMINA.other > 20 && STAMINA.LR < 30, 'relievers between 20 and 30');
+    assert.ok(STAMINA.other > 10 && STAMINA.LR < 20, 'relievers between 10 and 20');
     let last = 0;
-    for (let r = 20; r <= 110; r += 2.5) { const s = B3.ratings.stamina(r); assert.ok(s > last, 'rises at ' + r); last = s; }
-    const sp = B3.ratings.inputs(pitcher({ stamina: 40 })), rp = B3.ratings.inputs(pitcher({ stamina: 40 }, { role: 'MR' }));
+    for (let r = 10; r <= 100; r += 2.5) { const s = B3.ratings.stamina(r); assert.ok(s > last, 'rises at ' + r); last = s; }
+    near(B3.ratings.stamina(1), B3.ratings.stamina(10), 1e-12, 'flat below 10 (R2.0b, a placeholder)');
+    const sp = B3.ratings.inputs(pitcher({ stamina: 30 })), rp = B3.ratings.inputs(pitcher({ stamina: 30 }, { role: 'MR' }));
     assert.strictEqual(sp.pit.stamina, rp.pit.stamina, 'the role does not matter once there is a rating');
     assert.strictEqual(B3.ratings.inputs(pitcher({}, { role: 'MR' })).pit.stamina, B3.tune.STAMINA.other, 'no rating: the role placeholder');
   });
@@ -226,9 +227,9 @@ module.exports = function (t) {
     assert.strictEqual(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 'Ground-ball' } })).bat.swingPath, -1);
     assert.strictEqual(B3.ratings.inputs(hitter({})).bat.swingPath, 0);
     assert.throws(() => B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 'Chop' } })), /Ground-ball, Level, Lift/);
-    assert.throws(() => B3.ratings.inputs(hitter({ contact: 100 })), /contact must be a number from 20 to 99/);
+    assert.throws(() => B3.ratings.inputs(hitter({ contact: 100 })), /contact must be a number from 1 to 99/);
     assert.throws(() => B3.ratings.inputs(hitter({ contact: '70' })), /contact/);
-    assert.throws(() => B3.ratings.inputs(pitcher({}, { arsenal: { SL: { grade: 10 } } })), /SL grade/);
+    assert.throws(() => B3.ratings.inputs(pitcher({}, { arsenal: { SL: { grade: 0 } } })), /SL grade/);
     assert.throws(() => B3.ratings.inputs(pitcher({}, { arsenal: { SL: { shape: 2 } } })), /SL shape/);
     assert.throws(() => B3.ratings.inputs(hitter({}, { tendencies: { aggressiveness: 'Wild' } })), /Patient, Balanced, Aggressive/);
     // player.sim still overrides a rating.
