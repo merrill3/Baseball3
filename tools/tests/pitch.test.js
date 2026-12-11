@@ -234,7 +234,8 @@ module.exports = function (t) {
     assert.ok(evOf(sq(0.5, 30)) > evOf(sq(1.5, 30)) + 4, 'a hitter who keeps the barrel on it loses less to a late swing');
     assert.ok(evOf(sq(0.5, 0)) > evOf(sq(1.5, 0)) + 2, 'and less to an off-center hit');
     near(rate(sq(0.5, 30), (x) => x.r.r === 'S'), rate(sq(1.5, 30), (x) => x.r.r === 'S'), 1e-9, 'the same whiffs');
-    // Deception's contact job (Session 19, owner's choice; the hook pinned from R2.0b): pit.soft scales the same loss from the pitcher's side.
+    // The engine's pit.soft hook (Session 19) scales the same loss from the pitcher's side; no rating reaches it from R2.0b (pinned
+    // at 0.95 by the contract test; R2.3 replaces it), so this checks the hook itself.
     const so = (soft, tm) => trial(setup({ pit: { soft } }), MID, tm);
     assert.ok(evOf(so(0.7, 30)) > evOf(so(1.4, 30)) + 3, 'a deceptive pitcher is squared up less on a late swing');
     assert.ok(evOf(so(0.7, 0)) > evOf(so(1.4, 0)) + 1.5, 'and on an off-center hit');
@@ -274,11 +275,13 @@ module.exports = function (t) {
     assert.ok(whiff(lift) > whiff(gb), 'whiffs: ' + whiff(gb).toFixed(3) + ' against ' + whiff(lift).toFixed(3));
   });
 
-  t.test('Recognition and Deception mirror each other; reading pitches means fewer whiffs on breaking balls', () => {
+  t.test('Vision: reading pitches means fewer whiffs on breaking balls', () => {
     const CU = { type: 'CU', x: 0, z: 2.4 };
     // A thrown pitch carries one read (step 1.5 task 4); without one (deleted here) it counts as his average share.
     const e = (o, read) => { const env = setup(o); const p = env.B3.pitch.throw(env.g, CU); if (read === undefined) delete p.read; else p.read = read; return env.B3.pitch.expect(env.g, p); };
-    near(e({ bat: { recognition: 0.8 }, pit: { deception: 2.5 } }).mean, e({ bat: { recognition: 0.5 } }).mean, 1e-9, 'deception multiplies what he doesn\'t read');
+    // (R2.0c: Deception's mirror assertion, pit.deception 2.5 against a read of 0.5, is deleted: the hook is pinned at 1 and
+    // R2.3 brings the read against movement back. The neutral hook changes nothing:)
+    near(e({ bat: { recognition: 0.5 }, pit: { deception: 1 } }).mean, e({ bat: { recognition: 0.5 } }).mean, 1e-9, 'the neutral deception hook');
     assert.ok(e({ bat: { recognition: 0.5 } }).mean > e({ bat: { recognition: 0.95 } }).mean + 0.5, 'an unread curve leaves the bat over the ball');
     assert.ok(e({}, false).mean > 2 && e({}, true).mean === 0, 'the whole surprise on an unread pitch, none on a read one');
     const whiff = (rec) => rate(trial(setup({ bat: { recognition: rec } }), CU, 'cpu'), (x) => x.r.r === 'S');
