@@ -28,10 +28,12 @@
 //   The 2026 replication is H4's (replicated: null here).
 // Runs per half-inning: P(0), P(1), P(2), P(3+), mean, variance; MLB rebuilt from the base-out states (no score column in the MLB
 //   cache): runs between two pitches = runners on + (1 if a new PA) - runners on next - outs added; the half's last play: a home run
-//   scores everyone; a walk-off (bottom 9+, the game's last half, a non-out event) scores 1; otherwise (3 outs)
-//   round(delta_run_exp + RE(bases, outs, count)), clipped to 0..runners on, RE = the mean rest-of-half runs by state (two passes).
+//   scores everyone; a walk-off (bottom 9+, the game's last half, a non-out event) scores 1; a hit ending a 3-out half scores the
+//   runners it forces home (a single the runner on third, a double also second, a triple everyone); any other 3-out ending scores 0.
+//   [Changed after the first dry run (the change touches only the runs unit, not the gate's CSW %): the first rule, round(delta_run_exp + RE(state)), gave 4.96 runs
+//   a team-game against 4.45, because Savant's delta_run_exp on inning-ending plays is not minus the run expectancy.]
 //   Checks: MLB's runs a team-game against Baseball-Reference's (bref_bat.html, 4.45 in 2025); the same rebuild on the engine
-//   (without delta_run_exp) against its exact scores.
+//   against its exact scores.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -42,7 +44,7 @@ const SEED = 20261216, DRAWS = 200, REPS = 1000, SHUF = 200, MIN_BF = 250, MIN_P
 const NOT_PA = /caught_stealing|pickoff|stolen_base|wild_pitch|passed_ball|other_advance|runner_double_play|^game_advisory$|truncated_pa/;
 const OUTEV = /out|double_play|triple_play|strikeout|caught_stealing|pickoff|sac_bunt/;
 const COLS = ['game_pk', 'game_date', 'at_bat_number', 'pitch_number', 'inning', 'inning_topbot', 'batter', 'pitcher', 'outs_when_up', 'on_1b', 'on_2b', 'on_3b',
-  'balls', 'strikes', 'description', 'events', 'whiff', 'swing', 'bunt', 'woba_value', 'woba_denom', 'estimated_woba_using_speedangle', 'inplay', 'delta_run_exp', 'bat_score', 'post_bat_score'];
+  'balls', 'strikes', 'description', 'events', 'whiff', 'swing', 'bunt', 'woba_value', 'woba_denom', 'estimated_woba_using_speedangle', 'inplay', 'bat_score', 'post_bat_score'];
 const HZ = { pitch: 'pitch', pa: 'PA', half: 'half-inning', short: '2-3 innings', game: 'game', month: 'month', season: 'season' };
 const fin = Number.isFinite;
 
@@ -54,20 +56,14 @@ async function gather(dir, year) {
   const halves = []; for (let a = 0; a < n;) { let b = a + 1; while (b < n && R[b].game_pk === R[a].game_pk && R[b].inning === R[a].inning && R[b].inning_topbot === R[a].inning_topbot) b++; halves.push([a, b]); a = b; }
   let neg = 0;
   for (const [a, b] of halves) for (let j = a; j < b - 1; j++) { const x = on(R[j]) + (R[j + 1].at_bat_number !== R[j].at_bat_number ? 1 : 0) - on(R[j + 1]) - (R[j + 1].outs_when_up - R[j].outs_when_up); if (x < 0) neg++; run[j] = Math.max(0, x); }
-  const st = (r) => (((r.on_1b !== null) * 1 + (r.on_2b !== null) * 2 + (r.on_3b !== null) * 4) * 3 + Math.min(2, r.outs_when_up)) * 12 + Math.min(3, r.balls) * 3 + Math.min(2, r.strikes);
   const kind = halves.map(([a, b], h) => { const r = R[b - 1], last = h === halves.length - 1 || R[halves[h + 1][0]].game_pk !== r.game_pk;
     return r.events === 'home_run' ? 'hr' : r.inning_topbot === 'Bot' && r.inning >= 9 && last && r.events && !OUTEV.test(r.events) ? 'walkoff' : 'out3'; });
-  const lastRuns = (h, RE) => { const [, b] = halves[h], r = R[b - 1]; if (kind[h] === 'hr') return on(r) + 1; if (kind[h] === 'walkoff') return 1;
-    return RE && fin(r.delta_run_exp) ? Math.max(0, Math.min(on(r), Math.round(r.delta_run_exp + RE[st(r)]))) : 0; };
-  halves.forEach((hv, h) => { run[hv[1] - 1] = lastRuns(h, null); });
-  for (let pass = 0; pass < 2; pass++) { // RE(bases, outs, count): mean rest-of-half runs, halves that cannot walk off
-    const s = new Float64Array(288), c = new Float64Array(288);
-    for (const [a, b] of halves) { if (R[a].inning_topbot === 'Bot' && R[a].inning >= 9) continue; let rest = 0; for (let j = b - 1; j >= a; j--) { rest += run[j]; s[st(R[j])] += rest; c[st(R[j])]++; } }
-    const RE = Array.from(s, (v, k) => (c[k] ? v / c[k] : 0)); halves.forEach((hv, h) => { run[hv[1] - 1] = lastRuns(h, RE); });
-  }
-  const hasScore = R.length && R[0].bat_score !== null;
+  const HIT = { single: 1, double: 2, triple: 3 }, lastRuns = (h) => { const [, b] = halves[h], r = R[b - 1]; if (kind[h] === 'hr') return on(r) + 1; if (kind[h] === 'walkoff') return 1;
+    const k = HIT[r.events] || 0; return (k >= 1 && r.on_3b !== null) + (k >= 2 && r.on_2b !== null) + (k >= 3 && r.on_1b !== null); };
+  halves.forEach((hv, h) => { run[hv[1] - 1] = lastRuns(h); });
+  const hasScore = R.length > 0 && fin(R[0].bat_score);
   for (let j = 0; j < n; j++) { exact[j] = hasScore ? R[j].post_bat_score - R[j].bat_score : NaN; rb[j] = run[j]; }
-  if (hasScore) { halves.forEach(([, b], h) => { rb[b - 1] = kind[h] === 'out3' ? 0 : lastRuns(h, null); }); for (let j = 0; j < n; j++) run[j] = exact[j]; }
+  if (hasScore) for (let j = 0; j < n; j++) run[j] = exact[j];
   return { R, run, rb, exact, halves, kind, neg, hasScore, year };
 }
 
