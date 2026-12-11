@@ -588,3 +588,10 @@ Branch `claude/relaxed-darwin-dtdjr0` (not merged). Wave 4a (H1 Opus high; H2, H
 ## 142. Hand-off for the next session
 Branch `claude/relaxed-darwin-dtdjr0`, **merged into `main` with the owner's OK** (Dec 11). Phase 1 is done and the spec signed off. Next: Phase 2's R2.0 (schema reset; read `docs/overhaul/spec.md` first). DESIGN.md section 10 changes in Phase 2, not before.
 
+
+## 143. The overhaul's Phase 2 architect session, R2.0 planned (Dec 11, 2026; branch `claude/optimistic-rubin-5osy34`, from `main` at docs version 235)
+- Plan check against the code: the hand-off's docs version (235) matches. Findings and what R2.0 does about each: `docs/overhaul/phase2-r20.md` section 1 (backlog item 9's 50 anchor folded into R2.0 as its own packet; ARCHITECTURE's keep-v1 save rule yields to the charter's clean reset; Deception and Aim hooks pinned neutral until R2.3; the synergy pairs removed in R2.0; `grade` → `mastery`; Swing Path and Aggressiveness stored continuous now).
+- Four packets: R2.0a (Opus high), R2.0b (Opus high), R2.0c and R2.0d (Sonnet medium, in parallel after b).
+
+## 144. Hand-off for the next session
+Run R2.0a (`docs/overhaul/phase2-r20.md` section 2), then b, then c and d; the architect reviews each and merges into `claude/optimistic-rubin-5osy34`. Nothing merges into `main` until Phase 2 ends.
