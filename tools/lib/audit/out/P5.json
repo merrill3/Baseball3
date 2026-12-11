@@ -4,7 +4,7 @@
   "title": "Contact suppression and shape",
   "built": "2026-12-11",
   "code": {
-    "commit": "c22caae",
+    "commit": "76d0e71",
     "command": "node tools/audit.js run P5 --cache=$CACHE --engine=$ECACHE"
   },
   "inputs": {
