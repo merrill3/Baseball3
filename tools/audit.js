@@ -10,6 +10,9 @@
 //                                              CACHE/manifest.json (tools/lib/audit/reduce.js); --report writes A3's JSON and
 //                                              brief (tools/lib/audit/out/A3.json, docs/overhaul/briefs/A3-reduce.md)
 //   node tools/audit.js check                  validates every tools/lib/audit/out/*.json (tools/lib/audit/report.js)
+// Packet L1 adds:
+//   node tools/audit.js ledger                 reads out/*.json and briefs; writes docs/overhaul/ledger.md and tools/lib/audit/ledger.json
+//                                              (check also verifies ledger.json lists every gate)
 // Packet A5 adds:
 //   node tools/audit.js engine-cache --seasons=N --seed=S --out=ECACHE [--report]   plays N seeded seasons of generated
 //                                              leagues (tools/lib/audit/engine.js) and writes their pitches in the cache's
@@ -31,6 +34,7 @@ function usage() {
     '       node tools/audit.js smoke DIR [--note=KIND=TEXT ...]\n' +
     '       node tools/audit.js reduce RAW CACHE [--years=Y,Y] [--report]\n' +
     '       node tools/audit.js check\n' +
+    '       node tools/audit.js ledger\n' +
     '       node tools/audit.js engine-cache --seasons=N --seed=S --out=ECACHE [--report]\n' +
     '       node tools/audit.js run tables --cache=CACHE\n' +
     '       node tools/audit.js run ID --cache=CACHE [--engine=ECACHE]\n');
@@ -188,13 +192,16 @@ function main() {
     return Promise.resolve(require('./lib/audit/' + o._[0]).run(Object.assign({ commit: commit(), t0, argv: process.argv.slice(2) }, o)))
       .then(() => console.log(`${o._[0]} done in ${Math.round((Date.now() - t0) / 1000)} s`));
   }
+  if (cmd === 'ledger') return require('./lib/audit/ledger').run(); // packet L1: docs/overhaul/ledger.md and tools/lib/audit/ledger.json
   if (cmd === 'check') {
     const res = require('./lib/audit/report').checkAll();
     const files = Object.keys(res);
     for (const f of files) console.log((res[f].length ? 'FAIL  ' : 'ok    ') + f + res[f].map((x) => '\n      ' + x).join(''));
     const bad = files.filter((f) => res[f].length).length;
     console.log(files.length ? `${files.length - bad} of ${files.length} outputs pass` : 'no outputs in tools/lib/audit/out/');
-    if (bad) process.exitCode = 1;
+    const lp = require('./lib/audit/ledger').check();
+    for (const x of lp) console.log('FAIL  ledger: ' + x);
+    if (bad || lp.length) process.exitCode = 1;
     return;
   }
   usage();
