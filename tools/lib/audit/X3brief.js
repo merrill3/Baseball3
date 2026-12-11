@@ -65,6 +65,6 @@ function build(o, data, report) {
 
 if (require.main === module) {
   const dir = process.argv[2], raw = JSON.parse(fs.readFileSync(path.join(dir, 'X3-raw.json'), 'utf8'));
-  build({ cache: dir, commit: process.argv[3] || 'unknown', argv: [], t0: Date.now() }, Object.assign(raw, { seed: raw.PRE ? require('./X3').SEED : 0, reps: 1000, runtime: 0 }), require('./report'));
+  build({ cache: dir, commit: process.argv[3] || 'unknown', argv: [], t0: Date.now() }, Object.assign(raw, { seed: raw.PRE ? require('./X3').SEED : 0, reps: 1000, runtime: raw.runtime || 0 }), require('./report'));
 }
 module.exports = { build, gates };

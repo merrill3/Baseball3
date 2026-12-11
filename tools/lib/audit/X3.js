@@ -100,17 +100,19 @@ function liftsOf(T, num, den) { // T: 9 cells x VF; 9 lifts (observed / odds-rat
   for (let v = 0; v < 3; v++) for (let a = 0; a < 3; a++) { const c = (v * 3 + a) * VF; out.push(T[c + den] ? (T[c + num] / T[c + den]) / oddsForm(rn[v] / rd[v], cn[a] / cd[a], N / Dn) : NaN); }
   return out;
 }
-function vaaSeason(D, year, st, rng) {
+const hband = (g, h) => Math.min(4, Math.floor((g.up ? h - PRE.vaa.up : PRE.vaa.down - h) / 0.1)); // post hoc: height bands inside the up / down third
+function vaaBandCuts(D, g) { const v = [[], [], [], [], []]; for (let i = 0; i < D.n; i++) if (!D.even[i] && D.tp[i] === g.type && fin(D.vaa[i]) && fin(D.hf[i]) && (g.up ? D.hf[i] >= PRE.vaa.up : D.hf[i] <= PRE.vaa.down)) v[hband(g, D.hf[i])].push(D.vaa[i]); return v.map((a) => [quant(a, 1 / 3), quant(a, 2 / 3)]); }
+function vaaSeason(D, year, st, rng, ctl) {
   const bAA = batterAA(D);
-  if (year === 2025) { st.aaCuts = [quant([...bAA.values()], 1 / 3), quant([...bAA.values()], 2 / 3)]; st.bN = bAA.size; }
+  if (year === 2025 && !ctl) { st.aaCuts = [quant([...bAA.values()], 1 / 3), quant([...bAA.values()], 2 / 3)]; st.bN = bAA.size; }
   const res = {};
   for (const g of [{ id: 'FF_up', type: TI.FF, up: true }, { id: 'SI_down', type: TI.SI, up: false }]) {
-    if (year === 2025) st['v' + g.id] = vaaCuts(D, g);
-    const vc = st['v' + g.id].cuts, ac = st.aaCuts, S = unitSums(null, D.ngames, 9 * VF);
+    if (year === 2025) st[(ctl ? 'c' : 'v') + g.id] = ctl ? vaaBandCuts(D, g) : vaaCuts(D, g);
+    const vc = ctl ? null : st['v' + g.id].cuts, bc = ctl ? st['c' + g.id] : null, ac = st.aaCuts, S = unitSums(null, D.ngames, 9 * VF);
     for (let i = 0; i < D.n; i++) {
       if (!D.even[i] || D.tp[i] !== g.type || D.bunt[i] || !fin(D.vaa[i]) || !fin(D.hf[i]) || !(g.up ? D.hf[i] >= PRE.vaa.up : D.hf[i] <= PRE.vaa.down)) continue;
       const a = bAA.get(D.bat[i]); if (a === undefined) continue;
-      const cell = ((D.vaa[i] < vc[0] ? 0 : D.vaa[i] < vc[1] ? 1 : 2) * 3 + (a < ac[0] ? 0 : a < ac[1] ? 1 : 2)) * VF, o = D.gi[i] * S.F + cell;
+      const cv = ctl ? bc[hband(g, D.hf[i])] : vc, cell = ((D.vaa[i] < cv[0] ? 0 : D.vaa[i] < cv[1] ? 1 : 2) * 3 + (a < ac[0] ? 0 : a < ac[1] ? 1 : 2)) * VF, o = D.gi[i] * S.F + cell;
       S.a[o]++; if (D.swing[i]) { S.a[o + 1]++; S.a[o + 2] += D.whiff[i]; }
       if (D.bb[i]) { S.a[o + 3]++; S.a[o + 4] += D.bb[i] === 4 ? 1 : 0; S.a[o + 5] += D.bb[i] === 3 ? 1 : 0; if (fin(D.la[i])) S.a[o + 6] += D.la[i]; }
       if (fin(D.rv[i])) { S.a[o + 7] += D.rv[i]; S.a[o + 8]++; }
@@ -125,7 +127,7 @@ function vaaSeason(D, year, st, rng) {
         whiff_pct: 100 * tot[o + 2] / tot[o + 1], popup_pct: 100 * tot[o + 4] / tot[o + 3], fly_pct: 100 * tot[o + 5] / tot[o + 3], la_mean: tot[o + 6] / tot[o + 3], rv_per100: 100 * tot[o + 7] / tot[o + 8], rv_n: tot[o + 8],
         lift_whiff: b[k], lift_popup: b[9 + k], lift_fly: b[18 + k] });
     }
-    res[g.id] = { cells, pitches: cells.reduce((s, c) => s + c.pitches, 0), swings: cells.reduce((s, c) => s + c.swings, 0), cuts_vaa: vc, cuts_aa: ac, hyp: g.id === 'FF_up' ? 8 : 0 };
+    res[g.id] = { cells, pitches: cells.reduce((s, c) => s + c.pitches, 0), swings: cells.reduce((s, c) => s + c.swings, 0), cuts_vaa: ctl ? bc : vc, cuts_aa: ac, hyp: g.id === 'FF_up' ? 8 : 0 };
   }
   return res;
 }
@@ -278,10 +280,11 @@ async function run(o) {
   const st = {}, R = {};
   for (const y of YEARS) {
     const D = await gather(dir, y); say(y + ': ' + D.n + ' pitches, ' + D.ngames + ' games, ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s');
-    R[y] = { vaa: vaaSeason(D, y, st, rng), plat: platSeason(D, rng), air: airSeason(D, rng), stretch: stretchSeason(D, y, sprint[y], rng, rng2), pitches: D.n, games: D.ngames };
+    R[y] = { vaa: vaaSeason(D, y, st, rng), vaa_ctl: vaaSeason(D, y, st, rng2, true), plat: platSeason(D, rng), air: airSeason(D, rng), stretch: stretchSeason(D, y, sprint[y], rng, rng2), pitches: D.n, games: D.ngames };
     say(y + ' done, ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s');
   }
-  fs.writeFileSync(path.join(dir, 'X3-raw.json'), JSON.stringify({ PRE, st, R }));
+  const runtime = Math.round((Date.now() - t0) / 1000);
+  fs.writeFileSync(path.join(dir, 'X3-raw.json'), JSON.stringify({ PRE, st, R, runtime }));
   return require('./X3brief').build(o, { PRE, st, R, seed: SEED, reps: REPS, runtime: Math.round((Date.now() - t0) / 1000) }, report);
 }
 module.exports = { run, PRE, SEED, REPS, TYPES };
