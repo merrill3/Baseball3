@@ -307,6 +307,10 @@ Packet B2 · built 2026-12-11 · commit abc1234 · manifest sha256:3f2a… · se
 3. **The knuckleball:** park it (a reserved type code, no flight physics) instead of building it in Phase 2? *Recommendation: park, unless P1 finds a real sample.*
 4. **Retiring synergy pairs** (an earlier owner's choice, note 1) and **a hidden zone-intent number** replacing Aim, if the gates say so: decided at the spec sign-off.
 
+**Decided after Wave 1 (Dec 11):**
+- **Squaring up moves from Timing to Contact** (owner's choice, Dec 11, replacing Session 11's "Timing owns squaring up"). B2: G-SQ passes (the residual is a skill, so `bat.square` stays), and its owner by the packet's rule is Contact (unique partial R², spatial 0.16 / 0.24 / 0.20 against temporal 0.01 / 0.03 / 0.00 over 2024 / 25 / 26). Phase 2's R2.2 builds it; `DESIGN.md` 10 changes then.
+- **The knuckleball** (item 3 above): P1 finds no sample to calibrate on (5 pitcher-seasons at 10 %+, 1,506 pitches in three seasons), so the recommendation stands: park it.
+
 **Claude's defaults made in this session:**
 - All three seasons pulled pitch by pitch (not 2025 alone): the columns exist in all three, and year-to-year r of pitch-level measures needs two seasons.
 - 2026 used as the confirmation season (it is complete), so no gate rests on one season's luck.
