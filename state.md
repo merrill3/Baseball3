@@ -552,3 +552,39 @@ Branch `ccr-491e5621-bj1hot` (not merged). The owner: OK to merge; M4's two ques
 
 ## 136. Hand-off for the next session
 Branch `claude/optimistic-fermi-83vup0` (not merged; docs only). The owner: OK to merge; the plan's section 9. Then Phase 1's packet A1 (`docs/overhaul/phase1-packets.md`), one packet per chat, in order.
+
+## 137. The overhaul's architect session, Phase 1 runs (Dec 11, 2026; branch `claude/relaxed-darwin-dtdjr0`, from `main` at docs version 227)
+- **Wave 0 review (A1–A5 briefs):** no blockers. Notes for later prompts: every gate and ladder target needs an `n` (or `pop`), which the plan's example JSON (8.1) lacks; a season must be reduced in one run (the pitch count carries only within a run); the engine's chase share is high (23.5 % against 21.8 %) and waste low (6.8 % against 8 %), for P4.
+- **Audit fetch:** the first smoke run failed only on our own check (a Statcast day's `game_pk` sits at byte 675, past the 512 read); fixed (4 KB). Savant doesn't block GitHub. Smoke run 48688075026 green but for FanGraphs (403, known). sc2024 run 48688732962 green: 185 non-empty days, 711,899 pitches, 0 failed. sc2025 run 48694111345 started 01:56 UTC; sc2026, lb, mlbapi to follow **one at a time** (Claude's default, to spare Savant; the workflow's concurrency group keeps only one pending run, so they can't be queued).
+- **Cache to chats:** a parallel session added `set=publish` (Release `audit-cache-v1`; the owner's OK for a public Release) and the runbook's REST + curl download (sessions can't use `gh release download`, GraphQL).
+- **Owner's notes from playing:** backlog items 13 (page bars cramped), 14 (starters' pitch mixes; P1 now measures starters' arsenals, Claude's default), 15 (more varied phrases and the one-run-games reason, after the release, owner's choice).
+- **Packet assignment (Claude's default, owner OK'd Neon for heavy-simple work):** A4 part 2 Neon medium; B1 Opus high; P1 Neon medium; B2, B3 Opus high; E2 Neon medium.
+
+## 138. Hand-off for the next session
+Branch `claude/relaxed-darwin-dtdjr0` (not merged). Finish the season runs (sc2025 → sc2026 → lb → mlbapi), then A4 part 2, then the Wave 1 packets as above.
+
+## 139. The overhaul's architect session, Phase 1 Waves 0–3 (Dec 11, 2026; branch `claude/relaxed-darwin-dtdjr0`, not merged)
+- **A4 done:** all runs green (sc2024 185 non-empty days / 711,899 pitches, sc2025 184 / 712,528, sc2026 184 / 716,792, lb 155 files, mlbapi 3); published to the Release `audit-cache-v1` (189 files, 367 MB; run 48704563347); the three checks pass. 184 days counts as "about 185" (Claude's default).
+- **Packets now run as Claude Code sessions started by the architect** (owner's choice, Dec 11): Opus high for the hard ones, Sonnet medium for the rest, each on `claude/overhaul-<packet>`; the architect reviews each brief and merges it into this branch. Usage-limit stops are resumed with send_message (no duplicates).
+- **Merged and reviewed:** Wave 1 (B1, B2, B3, P1, E2), Wave 2 (P2, P3, P4, P5, P6, X2, B4), Wave 3 (X1, X3, X4). `node tools/audit.js check` 18 of 18; `node tools/test.js` all tests passed (227). Findings are in `docs/overhaul/briefs/`.
+- **Owner's choices (Dec 11), recorded in `docs/overhaul/phase1-plan.md` section 9:** squaring up moves from Timing to Contact; Lift slightly better (sized to MLB, costs kept, counted in the overall); pitch shape stays as a hidden leftover tilt that carries value; the knuckleball parked. Claude's defaults there: the pitch-type guardrail (R2.5 fails if a pitch type's run value leaves MLB's band); the influence map (R2.5).
+- **Architect's rulings:** P1's parity accepted (meatball 0.29 is stale; Savant's data moved); G-KN too thin to calibrate on; Deception is retired (P5's brief wording fixed); the runners-in-scoring-position fastball drop (X3) folds into Phase 2's pitch-mix rules.
+- **Open for the spec sign-off (the owner):** Timing merged into Contact (with a new name) or kept, after H1; the synergy pairs (X4: none shown in MLB); Command's and Timing's weights (X4 measures about 0; weak proxies and survivorship suspected; H1 tests them); the value floor.
+- **Workflow changed (owner's OK):** Wave 4a (H1, H2, H3) runs before the rating-math draft; then H4, L1, the draft, the owner's sign-off, then the merge to `main` with the owner's OK.
+
+## 140. Hand-off for the next session
+Branch `claude/relaxed-darwin-dtdjr0` (not merged). Wave 4a (H1 Opus high; H2, H3 Sonnet medium) is started by the previous architect session after the owner's usage reset (15:25 UTC, Dec 11). Next: review and merge H1–H3, run H4 (Opus high), L1, then draft the rating math from the ledger; the owner signs off.
+
+## 141. The overhaul's second architect session, Phase 1 Waves 4–5 and the spec draft (Dec 11, 2026; branch `claude/relaxed-darwin-dtdjr0`, not merged)
+- **H1–H3** (started by the first architect at 14:08 UTC, resumed at 15:25 after the usage limit) and **H4, L1** (started here; H4 Opus high, L1 Sonnet medium) reviewed and merged. Each brief carries an "Architect's ruling" paragraph; L1's ledger reads them through a hand-kept table in `tools/lib/audit/ledger.js`.
+- **Rulings:** H2's n ≥ 150 floor belonged to the skill gate, so G-FORM reads fail and G-COND fails on its part (b); H1's G-HZN.short was provisional and H4 shows it fails in 2026 (p 0.030, n 4,192 pitcher-games); G-HZN.inning and G-ADAPT are consistent fails; G-KN reads fail as frozen (no sample; the knuckleball parked); H3's strikeout mix by order goes to R2.5 as a target.
+- **Key findings:** Command's "about 0" (X4) was survivorship (H1, 100+ BF: walks +0.11 [0.01, 0.21] runs per 9 per SD, n 231); Timing is worth about 0 and has no edge against velocity (H1); no Form, no inning or 2–3-inning layer, no opposition adaptation; a real but results-free fastball-speed state (H2).
+- **The ledger:** `node tools/audit.js ledger` → `docs/overhaul/ledger.md`, `tools/lib/audit/ledger.json` (60 gates: 21 pass, 36 fail, 3 inconclusive; 331 targets). `audit check` 22 of 22; `test.js` 228.
+- **The spec draft:** `docs/overhaul/spec.md` (the rating math; Claude's draft, nothing decided). Its section 6 lists six owner's decisions, two of them flagged here for the first time because the data reverse locked Part 2 items (Movement's Ride / Break / Gyro as pitcher-level sub-ratings; Arm Slot priced by role) and one changes a Session 31 choice (the generation's rating links).
+- **Scheduled:** a check at 20:25 UTC (after the owner's usage reset) to resume any stopped packet; now moot unless something was started after this.
+
+- **Signed off (Dec 11):** the owner said yes to all six decisions in spec section 6 ("1 yes, 2 yes, 3 yes, 4 yes, 5 yes, 6 yes"); recorded in `spec.md` and `phase1-plan.md` section 9. The 20:25 UTC check was cancelled (nothing left running).
+
+## 142. Hand-off for the next session
+Branch `claude/relaxed-darwin-dtdjr0`, **merged into `main` with the owner's OK** (Dec 11). Phase 1 is done and the spec signed off. Next: Phase 2's R2.0 (schema reset; read `docs/overhaul/spec.md` first). DESIGN.md section 10 changes in Phase 2, not before.
+

@@ -137,7 +137,11 @@
       "n": 183943,
       "season": 2027,
       "verdict": "pass",
-      "consequence": "pass: later packets may read the engine cache as the engine now; fail: stop"
+      "consequence": "pass: later packets may read the engine cache as the engine now; fail: stop",
+      "replicated": {
+        "season": 2026,
+        "reason": "an engine check with no MLB season; its own replicate is the second engine season (2028, seed 8), already equal to its own line in A5's notes"
+      }
     }
   ],
   "notes": [

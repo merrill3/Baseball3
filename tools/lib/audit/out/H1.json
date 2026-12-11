@@ -1,0 +1,2937 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "H1",
+  "title": "The variance ladder",
+  "built": "2026-12-11",
+  "code": {
+    "commit": "af1bdd0",
+    "command": "node tools/audit.js run H1 --cache=CACHE --engine=ECACHE"
+  },
+  "inputs": {
+    "sets": [
+      "sc2024",
+      "sc2025",
+      "sc2026",
+      "lb",
+      "engine 2027-2028 (seed 7)"
+    ],
+    "manifest": "sha256:d99d327620f3395044255b2a7d6f5238a2dac73611e903f7ec8841f6d7aa8c4e",
+    "engine_manifest": "sha256:1c3acd4b3c6de0d95dcd4cf229c72cbe6dbf75739a2b457f630cd4786ce4e6b4",
+    "seed": 20261216,
+    "draws": 200,
+    "reps": 1000,
+    "shuffles": 200
+  },
+  "populations": [
+    {
+      "id": "pit25",
+      "unit": "pitcher-season",
+      "filter": "2025, 250+ batters faced",
+      "n": 289
+    },
+    {
+      "id": "bat25",
+      "unit": "batter-season",
+      "filter": "2025, 250+ PA",
+      "n": 309
+    },
+    {
+      "id": "pit27",
+      "unit": "pitcher-season (engine)",
+      "filter": "2027 (seed 7), 250+ batters faced",
+      "n": 249
+    },
+    {
+      "id": "bat27",
+      "unit": "batter-season (engine)",
+      "filter": "2027, 250+ PA",
+      "n": 314
+    },
+    {
+      "id": "pit_pairs",
+      "unit": "pitcher",
+      "filter": "250+ batters faced in both seasons of a pair (2024->25, 2025->26), X2 Stuff in both",
+      "n": 231
+    },
+    {
+      "id": "tim25",
+      "unit": "batter",
+      "filter": "2025, swings with a contact depth; season rows: 50+ odd-date contacts, 30+ swings and 20+ contacts per band on even dates",
+      "n": 372
+    }
+  ],
+  "metrics": {
+    "excess_pit_csw": {
+      "def": "excess share of CSW % per horizon (rows in the tables)",
+      "unit": "share",
+      "n": 502679,
+      "n_units": 289,
+      "mean": 0.28284,
+      "by_horizon": [
+        {
+          "horizon": "pitch",
+          "value": 0.00049043,
+          "ci": [
+            0.00030112,
+            0.00069007
+          ],
+          "obs_var": 0.20232,
+          "exp_var": 0.20222,
+          "n": 502679,
+          "chunk_size": 1
+        },
+        {
+          "horizon": "pa",
+          "value": -0.1424,
+          "ci": [
+            -0.15431,
+            -0.12959
+          ],
+          "obs_var": 0.045518,
+          "exp_var": 0.052,
+          "n": 129574,
+          "chunk_size": 3.8795
+        },
+        {
+          "horizon": "half",
+          "value": -0.096983,
+          "ci": [
+            -0.12257,
+            -0.073671
+          ],
+          "obs_var": 0.0095052,
+          "exp_var": 0.010427,
+          "n": 28240,
+          "chunk_size": 15.058
+        },
+        {
+          "horizon": "short",
+          "value": -0.093555,
+          "ci": [
+            -0.14168,
+            -0.048677
+          ],
+          "obs_var": 0.0027083,
+          "exp_var": 0.0029617,
+          "n": 10389,
+          "chunk_size": 36.837
+        },
+        {
+          "horizon": "game",
+          "value": -0.021573,
+          "ci": [
+            -0.050603,
+            0.0058395
+          ],
+          "obs_var": 0.0044353,
+          "exp_var": 0.004531,
+          "n": 11429,
+          "chunk_size": 43.983
+        },
+        {
+          "horizon": "month",
+          "value": -0.030153,
+          "ci": [
+            -0.10226,
+            0.036251
+          ],
+          "obs_var": 0.00060304,
+          "exp_var": 0.00062122,
+          "n": 1827,
+          "chunk_size": 275.14
+        },
+        {
+          "horizon": "season",
+          "value": 0.77618,
+          "ci": [
+            0.73944,
+            0.8096
+          ],
+          "obs_var": 0.00051987,
+          "exp_var": 0.00011636,
+          "n": 289,
+          "chunk_size": 1739.4
+        }
+      ],
+      "engine": {
+        "n": 469218,
+        "n_units": 249,
+        "mean": 0.2798,
+        "by_horizon": [
+          {
+            "horizon": "pitch",
+            "value": 0.00057645,
+            "ci": [
+              0.00038309,
+              0.00077737
+            ],
+            "n": 469218,
+            "chunk_size": 1
+          },
+          {
+            "horizon": "pa",
+            "value": -0.13826,
+            "ci": [
+              -0.14821,
+              -0.1286
+            ],
+            "n": 122829,
+            "chunk_size": 3.8201
+          },
+          {
+            "horizon": "half",
+            "value": -0.094438,
+            "ci": [
+              -0.11444,
+              -0.076098
+            ],
+            "n": 29392,
+            "chunk_size": 15.163
+          },
+          {
+            "horizon": "short",
+            "value": -0.12736,
+            "ci": [
+              -0.17536,
+              -0.086719
+            ],
+            "n": 11137,
+            "chunk_size": 36.592
+          },
+          {
+            "horizon": "game",
+            "value": -0.14971,
+            "ci": [
+              -0.1858,
+              -0.11602
+            ],
+            "n": 7632,
+            "chunk_size": 61.48
+          },
+          {
+            "horizon": "month",
+            "value": -0.16259,
+            "ci": [
+              -0.25416,
+              -0.084192
+            ],
+            "n": 1576,
+            "chunk_size": 297.73
+          },
+          {
+            "horizon": "season",
+            "value": 0.79808,
+            "ci": [
+              0.75657,
+              0.82866
+            ],
+            "n": 249,
+            "chunk_size": 1884.4
+          }
+        ]
+      }
+    },
+    "excess_pit_whiff": {
+      "def": "excess share of whiff % per horizon (rows in the tables)",
+      "unit": "share",
+      "n": 239678,
+      "n_units": 289,
+      "mean": 0.25123,
+      "by_horizon": [
+        {
+          "horizon": "pitch",
+          "value": 0.0011464,
+          "ci": [
+            0.00082336,
+            0.0014906
+          ],
+          "obs_var": 0.186,
+          "exp_var": 0.18579,
+          "n": 239678,
+          "chunk_size": 1
+        },
+        {
+          "horizon": "pa",
+          "value": -0.052639,
+          "ci": [
+            -0.061229,
+            -0.044205
+          ],
+          "obs_var": 0.09078,
+          "exp_var": 0.095559,
+          "n": 123865,
+          "chunk_size": 1.935
+        },
+        {
+          "horizon": "half",
+          "value": 0.040706,
+          "ci": [
+            0.023407,
+            0.059273
+          ],
+          "obs_var": 0.020782,
+          "exp_var": 0.019936,
+          "n": 28172,
+          "chunk_size": 7.1947
+        },
+        {
+          "horizon": "short",
+          "value": 0.029402,
+          "ci": [
+            -0.012894,
+            0.065926
+          ],
+          "obs_var": 0.0058096,
+          "exp_var": 0.0056387,
+          "n": 10378,
+          "chunk_size": 17.621
+        },
+        {
+          "horizon": "game",
+          "value": 0.1665,
+          "ci": [
+            0.14026,
+            0.19011
+          ],
+          "obs_var": 0.010621,
+          "exp_var": 0.0088528,
+          "n": 11427,
+          "chunk_size": 20.975
+        },
+        {
+          "horizon": "month",
+          "value": 0.18147,
+          "ci": [
+            0.11754,
+            0.23496
+          ],
+          "obs_var": 0.0014741,
+          "exp_var": 0.0012066,
+          "n": 1827,
+          "chunk_size": 131.19
+        },
+        {
+          "horizon": "season",
+          "value": 0.893,
+          "ci": [
+            0.87311,
+            0.90816
+          ],
+          "obs_var": 0.0021125,
+          "exp_var": 0.00022604,
+          "n": 289,
+          "chunk_size": 829.34
+        }
+      ],
+      "engine": {
+        "n": 226612,
+        "n_units": 249,
+        "mean": 0.24069,
+        "by_horizon": [
+          {
+            "horizon": "pitch",
+            "value": 0.0013117,
+            "ci": [
+              0.00093365,
+              0.0016505
+            ],
+            "n": 226612,
+            "chunk_size": 1
+          },
+          {
+            "horizon": "pa",
+            "value": -0.097787,
+            "ci": [
+              -0.10626,
+              -0.089322
+            ],
+            "n": 117476,
+            "chunk_size": 1.929
+          },
+          {
+            "horizon": "half",
+            "value": 0.015211,
+            "ci": [
+              -0.0029953,
+              0.033329
+            ],
+            "n": 29378,
+            "chunk_size": 7.3327
+          },
+          {
+            "horizon": "short",
+            "value": -0.034772,
+            "ci": [
+              -0.073639,
+              -0.00035154
+            ],
+            "n": 11130,
+            "chunk_size": 17.748
+          },
+          {
+            "horizon": "game",
+            "value": 0.055745,
+            "ci": [
+              0.026507,
+              0.084385
+            ],
+            "n": 7632,
+            "chunk_size": 29.692
+          },
+          {
+            "horizon": "month",
+            "value": 0.04385,
+            "ci": [
+              -0.030246,
+              0.11452
+            ],
+            "n": 1576,
+            "chunk_size": 143.79
+          },
+          {
+            "horizon": "season",
+            "value": 0.89987,
+            "ci": [
+              0.87728,
+              0.91716
+            ],
+            "n": 249,
+            "chunk_size": 910.09
+          }
+        ]
+      }
+    },
+    "excess_pit_xwoba": {
+      "def": "excess share of xwOBA (engine: wOBA) per horizon (rows in the tables)",
+      "unit": "share",
+      "n": 128565,
+      "n_units": 289,
+      "mean": 0.31272,
+      "by_horizon": [
+        {
+          "horizon": "pa",
+          "value": 0.0018978,
+          "ci": [
+            0.0011222,
+            0.0026876
+          ],
+          "obs_var": 0.13308,
+          "exp_var": 0.13282,
+          "n": 128565,
+          "chunk_size": 1
+        },
+        {
+          "horizon": "half",
+          "value": -0.094416,
+          "ci": [
+            -0.11393,
+            -0.074855
+          ],
+          "obs_var": 0.024785,
+          "exp_var": 0.027125,
+          "n": 28210,
+          "chunk_size": 3.8709
+        },
+        {
+          "horizon": "short",
+          "value": -0.019853,
+          "ci": [
+            -0.058097,
+            0.020222
+          ],
+          "obs_var": 0.0074953,
+          "exp_var": 0.0076441,
+          "n": 10385,
+          "chunk_size": 9.4864
+        },
+        {
+          "horizon": "game",
+          "value": 0.011533,
+          "ci": [
+            -0.014467,
+            0.038395
+          ],
+          "obs_var": 0.011261,
+          "exp_var": 0.011131,
+          "n": 11428,
+          "chunk_size": 11.25
+        },
+        {
+          "horizon": "month",
+          "value": 0.083628,
+          "ci": [
+            0.0061149,
+            0.14858
+          ],
+          "obs_var": 0.0017153,
+          "exp_var": 0.0015719,
+          "n": 1827,
+          "chunk_size": 70.369
+        },
+        {
+          "horizon": "season",
+          "value": 0.62864,
+          "ci": [
+            0.55378,
+            0.68012
+          ],
+          "obs_var": 0.00081385,
+          "exp_var": 0.00030223,
+          "n": 289,
+          "chunk_size": 444.86
+        }
+      ],
+      "engine": {
+        "n": 122721,
+        "n_units": 249,
+        "mean": 0.32525,
+        "by_horizon": [
+          {
+            "horizon": "pa",
+            "value": 0.002454,
+            "ci": [
+              0.0016191,
+              0.0031901
+            ],
+            "n": 122721,
+            "chunk_size": 1
+          },
+          {
+            "horizon": "half",
+            "value": -0.13827,
+            "ci": [
+              -0.15477,
+              -0.12144
+            ],
+            "n": 29387,
+            "chunk_size": 3.9758
+          },
+          {
+            "horizon": "short",
+            "value": 0.02308,
+            "ci": [
+              -0.01037,
+              0.057323
+            ],
+            "n": 11135,
+            "chunk_size": 9.6151
+          },
+          {
+            "horizon": "game",
+            "value": 0.053665,
+            "ci": [
+              0.021371,
+              0.084406
+            ],
+            "n": 7632,
+            "chunk_size": 16.08
+          },
+          {
+            "horizon": "month",
+            "value": 0.028626,
+            "ci": [
+              -0.05428,
+              0.10381
+            ],
+            "n": 1576,
+            "chunk_size": 77.869
+          },
+          {
+            "horizon": "season",
+            "value": 0.58087,
+            "ci": [
+              0.49158,
+              0.65288
+            ],
+            "n": 249,
+            "chunk_size": 492.86
+          }
+        ]
+      }
+    },
+    "excess_pit_woba": {
+      "def": "excess share of wOBA per horizon (rows in the tables)",
+      "unit": "share",
+      "n": 128565,
+      "n_units": 289,
+      "mean": 0.31605,
+      "by_horizon": [
+        {
+          "horizon": "pa",
+          "value": 0.0024427,
+          "ci": [
+            0.0017617,
+            0.0031094
+          ],
+          "obs_var": 0.26027,
+          "exp_var": 0.25963,
+          "n": 128565,
+          "chunk_size": 1
+        },
+        {
+          "horizon": "half",
+          "value": -0.1488,
+          "ci": [
+            -0.16753,
+            -0.12925
+          ],
+          "obs_var": 0.046271,
+          "exp_var": 0.053156,
+          "n": 28210,
+          "chunk_size": 3.8709
+        },
+        {
+          "horizon": "short",
+          "value": 0.008037,
+          "ci": [
+            -0.034682,
+            0.042796
+          ],
+          "obs_var": 0.015051,
+          "exp_var": 0.01493,
+          "n": 10385,
+          "chunk_size": 9.4864
+        },
+        {
+          "horizon": "game",
+          "value": 0.032482,
+          "ci": [
+            0.0051991,
+            0.057803
+          ],
+          "obs_var": 0.022419,
+          "exp_var": 0.021691,
+          "n": 11428,
+          "chunk_size": 11.25
+        },
+        {
+          "horizon": "month",
+          "value": 0.048312,
+          "ci": [
+            -0.016322,
+            0.1049
+          ],
+          "obs_var": 0.0032242,
+          "exp_var": 0.0030685,
+          "n": 1827,
+          "chunk_size": 70.369
+        },
+        {
+          "horizon": "season",
+          "value": 0.50922,
+          "ci": [
+            0.41347,
+            0.58548
+          ],
+          "obs_var": 0.0011978,
+          "exp_var": 0.00058788,
+          "n": 289,
+          "chunk_size": 444.86
+        }
+      ],
+      "engine": {
+        "n": 122721,
+        "n_units": 249,
+        "mean": 0.32525,
+        "by_horizon": [
+          {
+            "horizon": "pa",
+            "value": 0.0016774,
+            "ci": [
+              0.00095016,
+              0.0024088
+            ],
+            "n": 122721,
+            "chunk_size": 1
+          },
+          {
+            "horizon": "half",
+            "value": -0.13981,
+            "ci": [
+              -0.15735,
+              -0.1221
+            ],
+            "n": 29387,
+            "chunk_size": 3.9758
+          },
+          {
+            "horizon": "short",
+            "value": 0.021074,
+            "ci": [
+              -0.011468,
+              0.055116
+            ],
+            "n": 11135,
+            "chunk_size": 9.6151
+          },
+          {
+            "horizon": "game",
+            "value": 0.054136,
+            "ci": [
+              0.019831,
+              0.083388
+            ],
+            "n": 7632,
+            "chunk_size": 16.08
+          },
+          {
+            "horizon": "month",
+            "value": 0.021161,
+            "ci": [
+              -0.063244,
+              0.094321
+            ],
+            "n": 1576,
+            "chunk_size": 77.869
+          },
+          {
+            "horizon": "season",
+            "value": 0.58308,
+            "ci": [
+              0.48354,
+              0.65439
+            ],
+            "n": 249,
+            "chunk_size": 492.86
+          }
+        ]
+      }
+    },
+    "excess_pit_runs": {
+      "def": "excess share of runs per PA per horizon (rows in the tables)",
+      "unit": "share",
+      "n": 129246,
+      "n_units": 289,
+      "mean": 0.10957,
+      "by_horizon": [
+        {
+          "horizon": "pa",
+          "value": 0.0025533,
+          "ci": [
+            0.0008026,
+            0.0043316
+          ],
+          "obs_var": 0.1562,
+          "exp_var": 0.1558,
+          "n": 129246,
+          "chunk_size": 1
+        },
+        {
+          "horizon": "half",
+          "value": -0.5337,
+          "ci": [
+            -0.5656,
+            -0.49918
+          ],
+          "obs_var": 0.020113,
+          "exp_var": 0.030847,
+          "n": 28210,
+          "chunk_size": 3.8866
+        },
+        {
+          "horizon": "short",
+          "value": -0.23145,
+          "ci": [
+            -0.29285,
+            -0.17377
+          ],
+          "obs_var": 0.0070659,
+          "exp_var": 0.0087012,
+          "n": 10385,
+          "chunk_size": 9.5197
+        },
+        {
+          "horizon": "game",
+          "value": 0.032216,
+          "ci": [
+            0.0029667,
+            0.062065
+          ],
+          "obs_var": 0.014233,
+          "exp_var": 0.013774,
+          "n": 11428,
+          "chunk_size": 11.31
+        },
+        {
+          "horizon": "month",
+          "value": 0.12465,
+          "ci": [
+            0.056071,
+            0.18925
+          ],
+          "obs_var": 0.0021608,
+          "exp_var": 0.0018915,
+          "n": 1827,
+          "chunk_size": 70.742
+        },
+        {
+          "horizon": "season",
+          "value": 0.45838,
+          "ci": [
+            0.3606,
+            0.53215
+          ],
+          "obs_var": 0.00064012,
+          "exp_var": 0.0003467,
+          "n": 289,
+          "chunk_size": 447.22
+        }
+      ],
+      "engine": {
+        "n": 122721,
+        "n_units": 249,
+        "mean": 0.11099,
+        "by_horizon": [
+          {
+            "horizon": "pa",
+            "value": 0.00028524,
+            "ci": [
+              -0.0017884,
+              0.0023212
+            ],
+            "n": 122721,
+            "chunk_size": 1
+          },
+          {
+            "horizon": "half",
+            "value": -0.47881,
+            "ci": [
+              -0.50893,
+              -0.44753
+            ],
+            "n": 29387,
+            "chunk_size": 3.9758
+          },
+          {
+            "horizon": "short",
+            "value": -0.17651,
+            "ci": [
+              -0.22936,
+              -0.12915
+            ],
+            "n": 11135,
+            "chunk_size": 9.6151
+          },
+          {
+            "horizon": "game",
+            "value": 0.10338,
+            "ci": [
+              0.068048,
+              0.13768
+            ],
+            "n": 7632,
+            "chunk_size": 16.08
+          },
+          {
+            "horizon": "month",
+            "value": 0.059641,
+            "ci": [
+              -0.030558,
+              0.14165
+            ],
+            "n": 1576,
+            "chunk_size": 77.869
+          },
+          {
+            "horizon": "season",
+            "value": 0.4907,
+            "ci": [
+              0.37597,
+              0.57363
+            ],
+            "n": 249,
+            "chunk_size": 492.86
+          }
+        ]
+      }
+    },
+    "excess_bat_xwoba": {
+      "def": "excess share of xwOBA (engine: wOBA) per horizon (rows in the tables)",
+      "unit": "share",
+      "n": 148842,
+      "n_units": 309,
+      "mean": 0.32504,
+      "by_horizon": [
+        {
+          "horizon": "pa",
+          "value": 0.0016539,
+          "ci": [
+            0.00094929,
+            0.0023694
+          ],
+          "obs_var": 0.138,
+          "exp_var": 0.13778,
+          "n": 148842,
+          "chunk_size": 1
+        },
+        {
+          "horizon": "game",
+          "value": 0.01074,
+          "ci": [
+            -0.001972,
+            0.022981
+          ],
+          "obs_var": 0.035134,
+          "exp_var": 0.034757,
+          "n": 38055,
+          "chunk_size": 3.9112
+        },
+        {
+          "horizon": "month",
+          "value": 0.096769,
+          "ci": [
+            0.029104,
+            0.15393
+          ],
+          "obs_var": 0.001756,
+          "exp_var": 0.0015861,
+          "n": 2046,
+          "chunk_size": 72.748
+        },
+        {
+          "horizon": "season",
+          "value": 0.72664,
+          "ci": [
+            0.653,
+            0.7805
+          ],
+          "obs_var": 0.0010478,
+          "exp_var": 0.00028643,
+          "n": 309,
+          "chunk_size": 481.69
+        }
+      ],
+      "engine": {
+        "n": 167622,
+        "n_units": 314,
+        "mean": 0.32706,
+        "by_horizon": [
+          {
+            "horizon": "pa",
+            "value": 0.0017895,
+            "ci": [
+              0.0010673,
+              0.0024471
+            ],
+            "n": 167622,
+            "chunk_size": 1
+          },
+          {
+            "horizon": "game",
+            "value": -0.0089385,
+            "ci": [
+              -0.021723,
+              0.0036906
+            ],
+            "n": 39547,
+            "chunk_size": 4.2386
+          },
+          {
+            "horizon": "month",
+            "value": 0.019491,
+            "ci": [
+              -0.046909,
+              0.074681
+            ],
+            "n": 2101,
+            "chunk_size": 79.782
+          },
+          {
+            "horizon": "season",
+            "value": 0.56783,
+            "ci": [
+              0.49127,
+              0.63168
+            ],
+            "n": 314,
+            "chunk_size": 533.83
+          }
+        ]
+      }
+    },
+    "excess_bat_woba": {
+      "def": "excess share of wOBA per horizon (rows in the tables)",
+      "unit": "share",
+      "n": 148842,
+      "n_units": 309,
+      "mean": 0.33137,
+      "by_horizon": [
+        {
+          "horizon": "pa",
+          "value": 0.0016599,
+          "ci": [
+            0.00096904,
+            0.0024134
+          ],
+          "obs_var": 0.27053,
+          "exp_var": 0.27008,
+          "n": 148842,
+          "chunk_size": 1
+        },
+        {
+          "horizon": "game",
+          "value": 0.010125,
+          "ci": [
+            -0.0017622,
+            0.022093
+          ],
+          "obs_var": 0.068943,
+          "exp_var": 0.068245,
+          "n": 38055,
+          "chunk_size": 3.9112
+        },
+        {
+          "horizon": "month",
+          "value": 0.065095,
+          "ci": [
+            0.0040574,
+            0.11834
+          ],
+          "obs_var": 0.0033371,
+          "exp_var": 0.0031199,
+          "n": 2046,
+          "chunk_size": 72.748
+        },
+        {
+          "horizon": "season",
+          "value": 0.49333,
+          "ci": [
+            0.37961,
+            0.57913
+          ],
+          "obs_var": 0.0011036,
+          "exp_var": 0.00055915,
+          "n": 309,
+          "chunk_size": 481.69
+        }
+      ],
+      "engine": {
+        "n": 167622,
+        "n_units": 314,
+        "mean": 0.32706,
+        "by_horizon": [
+          {
+            "horizon": "pa",
+            "value": 0.0022426,
+            "ci": [
+              0.0015913,
+              0.0028293
+            ],
+            "n": 167622,
+            "chunk_size": 1
+          },
+          {
+            "horizon": "game",
+            "value": -0.0081139,
+            "ci": [
+              -0.021774,
+              0.0032602
+            ],
+            "n": 39547,
+            "chunk_size": 4.2386
+          },
+          {
+            "horizon": "month",
+            "value": 0.020188,
+            "ci": [
+              -0.045614,
+              0.082793
+            ],
+            "n": 2101,
+            "chunk_size": 79.782
+          },
+          {
+            "horizon": "season",
+            "value": 0.5708,
+            "ci": [
+              0.49006,
+              0.63608
+            ],
+            "n": 314,
+            "chunk_size": 533.83
+          }
+        ]
+      }
+    },
+    "excess_bat_k": {
+      "def": "excess share of K % per horizon (rows in the tables)",
+      "unit": "share",
+      "n": 149719,
+      "n_units": 309,
+      "mean": 0.21407,
+      "by_horizon": [
+        {
+          "horizon": "pa",
+          "value": 0.0020717,
+          "ci": [
+            0.0015079,
+            0.0026345
+          ],
+          "obs_var": 0.16482,
+          "exp_var": 0.16448,
+          "n": 149719,
+          "chunk_size": 1
+        },
+        {
+          "horizon": "game",
+          "value": 0.033252,
+          "ci": [
+            0.022195,
+            0.044585
+          ],
+          "obs_var": 0.043112,
+          "exp_var": 0.041678,
+          "n": 38074,
+          "chunk_size": 3.9323
+        },
+        {
+          "horizon": "month",
+          "value": 0.10649,
+          "ci": [
+            0.038372,
+            0.1646
+          ],
+          "obs_var": 0.0021536,
+          "exp_var": 0.0019243,
+          "n": 2046,
+          "chunk_size": 73.176
+        },
+        {
+          "horizon": "season",
+          "value": 0.89879,
+          "ci": [
+            0.88155,
+            0.91305
+          ],
+          "obs_var": 0.0034236,
+          "exp_var": 0.00034649,
+          "n": 309,
+          "chunk_size": 484.53
+        }
+      ],
+      "engine": {
+        "n": 167622,
+        "n_units": 314,
+        "mean": 0.22275,
+        "by_horizon": [
+          {
+            "horizon": "pa",
+            "value": 0.0017218,
+            "ci": [
+              0.001238,
+              0.002211
+            ],
+            "n": 167622,
+            "chunk_size": 1
+          },
+          {
+            "horizon": "game",
+            "value": 0.029277,
+            "ci": [
+              0.016248,
+              0.040901
+            ],
+            "n": 39547,
+            "chunk_size": 4.2386
+          },
+          {
+            "horizon": "month",
+            "value": 0.027071,
+            "ci": [
+              -0.042501,
+              0.083735
+            ],
+            "n": 2101,
+            "chunk_size": 79.782
+          },
+          {
+            "horizon": "season",
+            "value": 0.90711,
+            "ci": [
+              0.88592,
+              0.92246
+            ],
+            "n": 314,
+            "chunk_size": 533.83
+          }
+        ]
+      }
+    },
+    "walk_test": {
+      "def": "within pitcher: change in runs saved per 9 (other half) per point of change in BB % (one half), change in X2 Stuff held; corrected = raw / the change's split-half r",
+      "unit": "runs per 9 per point",
+      "pop": "pit_pairs",
+      "pooled": {
+        "bb": {
+          "value": -0.031806,
+          "ci": [
+            -0.082074,
+            0.019507
+          ],
+          "n": 231
+        },
+        "bb_corr": {
+          "value": -1.121,
+          "ci": [
+            -7.6139,
+            6.0283
+          ],
+          "n": 231
+        },
+        "z": {
+          "value": 0.040684,
+          "ci": [
+            -0.011298,
+            0.089464
+          ],
+          "n": 231
+        },
+        "z_corr": {
+          "value": 0.094282,
+          "ci": [
+            -0.026964,
+            0.2123
+          ],
+          "n": 231
+        },
+        "bb_joint": {
+          "value": -0.018846,
+          "ci": [
+            -0.073557,
+            0.035045
+          ],
+          "n": 231
+        },
+        "z_joint": {
+          "value": 0.034349,
+          "ci": [
+            -0.017544,
+            0.087115
+          ],
+          "n": 231
+        },
+        "stuff": {
+          "value": 1.7304,
+          "ci": [
+            0.86947,
+            2.4608
+          ],
+          "n": 231
+        },
+        "bb_same_half": {
+          "value": -0.1518,
+          "ci": [
+            -0.20246,
+            -0.10141
+          ],
+          "n": 231
+        },
+        "rel_bb": {
+          "value": 0.028374,
+          "ci": [
+            -0.092338,
+            0.15152
+          ],
+          "n": 231
+        },
+        "rel_z": {
+          "value": 0.43152,
+          "ci": [
+            0.32853,
+            0.52285
+          ],
+          "n": 231
+        }
+      },
+      "y2025": {
+        "bb": {
+          "value": -0.025606,
+          "ci": [
+            -0.10646,
+            0.053916
+          ],
+          "n": 163
+        },
+        "bb_corr": {
+          "value": -0.76387,
+          "ci": [
+            -3.745,
+            3.8257
+          ],
+          "n": 163
+        },
+        "z": {
+          "value": 0.032049,
+          "ci": [
+            -0.038228,
+            0.10399
+          ],
+          "n": 163
+        },
+        "z_corr": {
+          "value": 0.062444,
+          "ci": [
+            -0.082972,
+            0.20407
+          ],
+          "n": 163
+        }
+      },
+      "y2026": {
+        "bb": {
+          "value": -0.038572,
+          "ci": [
+            -0.099537,
+            0.0294
+          ],
+          "n": 172
+        },
+        "bb_corr": {
+          "value": -1.8195,
+          "ci": [
+            -7.0677,
+            7.4301
+          ],
+          "n": 172
+        },
+        "z": {
+          "value": 0.052622,
+          "ci": [
+            -0.012546,
+            0.1195
+          ],
+          "n": 172
+        },
+        "z_corr": {
+          "value": 0.15975,
+          "ci": [
+            -0.037237,
+            0.42958
+          ],
+          "n": 172
+        }
+      },
+      "pairs": 335,
+      "mechanical_per_point": {
+        "value": -0.11965,
+        "n": 46645
+      },
+      "engine": null
+    },
+    "timing_short": {
+      "def": "within-batter change in whiff % per swing and squared-up % per contact per inch of |timing error|, by band (fast = FF SI FC 95+ mph); season: per SD of the batter's timing SD (odd dates) on even-date rates, bat speed held",
+      "unit": "points per inch; points per SD",
+      "pop": "tim25",
+      "within": {
+        "whiff_rest": {
+          "value": 2.2911,
+          "ci": [
+            2.2111,
+            2.3626
+          ],
+          "n": 672
+        },
+        "sq_rest": {
+          "value": -0.31558,
+          "ci": [
+            -0.37493,
+            -0.25485
+          ],
+          "n": 672
+        },
+        "whiff_fast": {
+          "value": 1.059,
+          "ci": [
+            0.94567,
+            1.1843
+          ],
+          "n": 672
+        },
+        "sq_fast": {
+          "value": 1.1107,
+          "ci": [
+            0.98201,
+            1.2452
+          ],
+          "n": 672
+        },
+        "whiff_diff": {
+          "value": -1.2322,
+          "ci": [
+            -1.3793,
+            -1.0842
+          ],
+          "n": 672
+        },
+        "sq_diff": {
+          "value": 1.4263,
+          "ci": [
+            1.2915,
+            1.5633
+          ],
+          "n": 672
+        }
+      },
+      "between": {
+        "wr": {
+          "value": -0.098089,
+          "ci": [
+            -0.76795,
+            0.62966
+          ],
+          "n": 372
+        },
+        "wf": {
+          "value": 0.40552,
+          "ci": [
+            -0.348,
+            1.2304
+          ],
+          "n": 372
+        },
+        "sr": {
+          "value": -0.59412,
+          "ci": [
+            -1.1479,
+            -0.036689
+          ],
+          "n": 372
+        },
+        "sf": {
+          "value": -0.49613,
+          "ci": [
+            -1.4271,
+            0.30169
+          ],
+          "n": 372
+        },
+        "w_diff": {
+          "value": 0.50361,
+          "ci": [
+            -0.32542,
+            1.3014
+          ],
+          "n": 372
+        },
+        "s_diff": {
+          "value": 0.097989,
+          "ci": [
+            -0.85068,
+            0.91201
+          ],
+          "n": 372
+        }
+      },
+      "engine": {
+        "within": {
+          "whiff_rest": {
+            "value": 0.34638,
+            "ci": [
+              0.33582,
+              0.35738
+            ],
+            "n": 499
+          },
+          "sq_rest": {
+            "value": -0.50173,
+            "ci": [
+              -0.51009,
+              -0.49372
+            ],
+            "n": 499
+          },
+          "whiff_fast": {
+            "value": 0.17102,
+            "ci": [
+              0.15211,
+              0.19077
+            ],
+            "n": 499
+          },
+          "sq_fast": {
+            "value": -0.44168,
+            "ci": [
+              -0.4613,
+              -0.42392
+            ],
+            "n": 499
+          },
+          "whiff_diff": {
+            "value": -0.17536,
+            "ci": [
+              -0.19624,
+              -0.15259
+            ],
+            "n": 499
+          },
+          "sq_diff": {
+            "value": 0.060042,
+            "ci": [
+              0.039252,
+              0.080815
+            ],
+            "n": 499
+          }
+        },
+        "between": {
+          "wr": {
+            "value": 0.89521,
+            "ci": [
+              0.35257,
+              1.4481
+            ],
+            "n": 246
+          },
+          "wf": {
+            "value": 1.4513,
+            "ci": [
+              0.39036,
+              2.5019
+            ],
+            "n": 246
+          },
+          "sr": {
+            "value": -3.0987,
+            "ci": [
+              -3.5263,
+              -2.6542
+            ],
+            "n": 246
+          },
+          "sf": {
+            "value": -2.3338,
+            "ci": [
+              -3.2272,
+              -1.3598
+            ],
+            "n": 246
+          },
+          "w_diff": {
+            "value": 0.55613,
+            "ci": [
+              -0.35264,
+              1.5078
+            ],
+            "n": 246
+          },
+          "s_diff": {
+            "value": 0.76493,
+            "ci": [
+              -0.16913,
+              1.7706
+            ],
+            "n": 246
+          }
+        }
+      }
+    },
+    "selection": {
+      "def": "X4's ladder (runs per SD of the proxy, pooled 2024->25 and 2025->26) on X4's populations and on everyone with 100+ PA or batters faced",
+      "unit": "runs per 600 PA (batters) or per 9 innings (pitchers) per SD",
+      "x4": {
+        "timing": {
+          "runs_per_sd": -0.85387,
+          "ci": [
+            -2.1671,
+            0.58383
+          ],
+          "per_game_10": -0.044793,
+          "n": 546,
+          "ids": 336,
+          "y2025": -1.447,
+          "y2026": -0.28997
+        },
+        "command": {
+          "runs_per_sd": -0.063115,
+          "ci": [
+            -0.16927,
+            0.048377
+          ],
+          "per_game_10": -0.051733,
+          "n": 337,
+          "ids": 233,
+          "y2025": -0.030135,
+          "y2026": -0.09424
+        },
+        "walks": {
+          "runs_per_sd": -0.0038755,
+          "ci": [
+            -0.13149,
+            0.10357
+          ],
+          "per_game_10": -0.0031766,
+          "n": 337,
+          "ids": 233,
+          "y2025": 0.041796,
+          "y2026": -0.049561
+        },
+        "raw_power": {
+          "runs_per_sd": 12.84,
+          "ci": [
+            10.743,
+            14.925
+          ],
+          "per_game_10": 0.67358,
+          "n": 546,
+          "ids": 336,
+          "y2025": 13.346,
+          "y2026": 12.716
+        },
+        "velocity": {
+          "runs_per_sd": 0.31166,
+          "ci": [
+            0.19262,
+            0.45546
+          ],
+          "per_game_10": 0.25546,
+          "n": 337,
+          "ids": 233,
+          "y2025": 0.33177,
+          "y2026": 0.28643
+        }
+      },
+      "all100": {
+        "timing": {
+          "runs_per_sd": -1.1364,
+          "ci": [
+            -2.4585,
+            0.24765
+          ],
+          "per_game_10": -0.059614,
+          "n": 715,
+          "ids": 425,
+          "y2025": -1.3154,
+          "y2026": -0.91622
+        },
+        "command": {
+          "runs_per_sd": 0.076634,
+          "ci": [
+            -0.017821,
+            0.17419
+          ],
+          "per_game_10": 0.062815,
+          "n": 705,
+          "ids": 457,
+          "y2025": 0.084941,
+          "y2026": 0.074137
+        },
+        "walks": {
+          "runs_per_sd": 0.11135,
+          "ci": [
+            0.0070769,
+            0.21397
+          ],
+          "per_game_10": 0.09127,
+          "n": 705,
+          "ids": 457,
+          "y2025": 0.14689,
+          "y2026": 0.082548
+        },
+        "raw_power": {
+          "runs_per_sd": 12.217,
+          "ci": [
+            10.065,
+            14.085
+          ],
+          "per_game_10": 0.6409,
+          "n": 715,
+          "ids": 425,
+          "y2025": 12.88,
+          "y2026": 12.013
+        },
+        "velocity": {
+          "runs_per_sd": 0.29371,
+          "ci": [
+            0.19219,
+            0.40891
+          ],
+          "per_game_10": 0.24075,
+          "n": 705,
+          "ids": 457,
+          "y2025": 0.27137,
+          "y2026": 0.31764
+        }
+      },
+      "reliability": {
+        "x4": {
+          "timing": [
+            {
+              "season": 2024,
+              "sb": 0.71618,
+              "n": 372
+            },
+            {
+              "season": 2025,
+              "sb": 0.77898,
+              "n": 362
+            },
+            {
+              "season": 2026,
+              "sb": 0.80685,
+              "n": 373
+            }
+          ],
+          "walks": [
+            {
+              "season": 2024,
+              "sb": 0.65543,
+              "n": 278
+            },
+            {
+              "season": 2025,
+              "sb": 0.49439,
+              "n": 291
+            },
+            {
+              "season": 2026,
+              "sb": 0.68758,
+              "n": 277
+            }
+          ]
+        },
+        "all100": {
+          "timing": [
+            {
+              "season": 2024,
+              "sb": 0.67253,
+              "n": 455
+            },
+            {
+              "season": 2025,
+              "sb": 0.67947,
+              "n": 461
+            },
+            {
+              "season": 2026,
+              "sb": 0.69818,
+              "n": 465
+            }
+          ],
+          "walks": [
+            {
+              "season": 2024,
+              "sb": 0.58416,
+              "n": 517
+            },
+            {
+              "season": 2025,
+              "sb": 0.44086,
+              "n": 523
+            },
+            {
+              "season": 2026,
+              "sb": 0.60579,
+              "n": 517
+            }
+          ]
+        }
+      },
+      "engine": null
+    },
+    "runs_check": {
+      "def": "runs a team-game from the rebuilt runs (MLB) against Baseball-Reference's 2025 line (4.45, bref_bat.html in the cache); the engine's rebuild (without delta_run_exp) against its exact scores",
+      "unit": "runs",
+      "mlb": {
+        "value": 4.4237,
+        "n": 2430
+      },
+      "bref_2025": 4.45,
+      "negative_transitions": 0,
+      "half_kinds": {
+        "hr": 53,
+        "walkoff": 169,
+        "out3": 42998
+      },
+      "engine": {
+        "value": 4.2916,
+        "n": 2430,
+        "rebuild_exact_share": 0.99862,
+        "rebuild_runs_ratio": 0.99842,
+        "n_halves": 43428
+      }
+    }
+  },
+  "relations": [],
+  "tables": [
+    {
+      "id": "excess_pit_csw",
+      "cell": "excess share (1 - expected / observed variance) of CSW %, by horizon: MLB 2025, engine 2027, engine 2028, MLB minus engine 2027",
+      "rows": {
+        "label": "horizon",
+        "edges": [
+          "pitch",
+          "PA",
+          "half-inning",
+          "2-3 innings",
+          "game",
+          "month",
+          "season"
+        ]
+      },
+      "cols": {
+        "label": "MLB, engine, engine 2028, MLB - engine",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          0.00049043,
+          0.00057645,
+          0.00055639,
+          -0.00008602
+        ],
+        [
+          -0.1424,
+          -0.13826,
+          -0.12638,
+          -0.0041427
+        ],
+        [
+          -0.096983,
+          -0.094438,
+          -0.080736,
+          -0.002545
+        ],
+        [
+          -0.093555,
+          -0.12736,
+          -0.11707,
+          0.033803
+        ],
+        [
+          -0.021573,
+          -0.14971,
+          -0.08676,
+          0.12814
+        ],
+        [
+          -0.030153,
+          -0.16259,
+          -0.13167,
+          0.13243
+        ],
+        [
+          0.77618,
+          0.79808,
+          0.77492,
+          -0.0219
+        ]
+      ],
+      "n": [
+        [
+          502679,
+          469218,
+          475555,
+          502679
+        ],
+        [
+          129574,
+          122829,
+          123874,
+          129574
+        ],
+        [
+          28240,
+          29392,
+          29546,
+          28240
+        ],
+        [
+          10389,
+          11137,
+          11199,
+          10389
+        ],
+        [
+          11429,
+          7632,
+          8117,
+          11429
+        ],
+        [
+          1827,
+          1576,
+          1661,
+          1827
+        ],
+        [
+          289,
+          249,
+          265,
+          289
+        ]
+      ]
+    },
+    {
+      "id": "excess_pit_whiff",
+      "cell": "excess share (1 - expected / observed variance) of whiff %, by horizon: MLB 2025, engine 2027, engine 2028, MLB minus engine 2027",
+      "rows": {
+        "label": "horizon",
+        "edges": [
+          "pitch",
+          "PA",
+          "half-inning",
+          "2-3 innings",
+          "game",
+          "month",
+          "season"
+        ]
+      },
+      "cols": {
+        "label": "MLB, engine, engine 2028, MLB - engine",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          0.0011464,
+          0.0013117,
+          0.0012243,
+          -0.00016535
+        ],
+        [
+          -0.052639,
+          -0.097787,
+          -0.093197,
+          0.045148
+        ],
+        [
+          0.040706,
+          0.015211,
+          0.01223,
+          0.025495
+        ],
+        [
+          0.029402,
+          -0.034772,
+          -0.011894,
+          0.064174
+        ],
+        [
+          0.1665,
+          0.055745,
+          0.06853,
+          0.11075
+        ],
+        [
+          0.18147,
+          0.04385,
+          0.031939,
+          0.13762
+        ],
+        [
+          0.893,
+          0.89987,
+          0.88447,
+          -0.00687
+        ]
+      ],
+      "n": [
+        [
+          239678,
+          226612,
+          230394,
+          239678
+        ],
+        [
+          123865,
+          117476,
+          118590,
+          123865
+        ],
+        [
+          28172,
+          29378,
+          29528,
+          28172
+        ],
+        [
+          10378,
+          11130,
+          11189,
+          10378
+        ],
+        [
+          11427,
+          7632,
+          8116,
+          11427
+        ],
+        [
+          1827,
+          1576,
+          1661,
+          1827
+        ],
+        [
+          289,
+          249,
+          265,
+          289
+        ]
+      ]
+    },
+    {
+      "id": "excess_pit_xwoba",
+      "cell": "excess share (1 - expected / observed variance) of xwOBA (engine: wOBA), by horizon: MLB 2025, engine 2027, engine 2028, MLB minus engine 2027",
+      "rows": {
+        "label": "horizon",
+        "edges": [
+          "PA",
+          "half-inning",
+          "2-3 innings",
+          "game",
+          "month",
+          "season"
+        ]
+      },
+      "cols": {
+        "label": "MLB, engine, engine 2028, MLB - engine",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          0.0018978,
+          0.002454,
+          0.0016089,
+          -0.00055624
+        ],
+        [
+          -0.094416,
+          -0.13827,
+          -0.14557,
+          0.04385
+        ],
+        [
+          -0.019853,
+          0.02308,
+          -0.019584,
+          -0.042933
+        ],
+        [
+          0.011533,
+          0.053665,
+          0.039067,
+          -0.042132
+        ],
+        [
+          0.083628,
+          0.028626,
+          0.023329,
+          0.055003
+        ],
+        [
+          0.62864,
+          0.58087,
+          0.58625,
+          0.047772
+        ]
+      ],
+      "n": [
+        [
+          128565,
+          122721,
+          123738,
+          128565
+        ],
+        [
+          28210,
+          29387,
+          29539,
+          28210
+        ],
+        [
+          10385,
+          11135,
+          11195,
+          10385
+        ],
+        [
+          11428,
+          7632,
+          8116,
+          11428
+        ],
+        [
+          1827,
+          1576,
+          1661,
+          1827
+        ],
+        [
+          289,
+          249,
+          265,
+          289
+        ]
+      ]
+    },
+    {
+      "id": "excess_pit_woba",
+      "cell": "excess share (1 - expected / observed variance) of wOBA, by horizon: MLB 2025, engine 2027, engine 2028, MLB minus engine 2027",
+      "rows": {
+        "label": "horizon",
+        "edges": [
+          "PA",
+          "half-inning",
+          "2-3 innings",
+          "game",
+          "month",
+          "season"
+        ]
+      },
+      "cols": {
+        "label": "MLB, engine, engine 2028, MLB - engine",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          0.0024427,
+          0.0016774,
+          0.0020303,
+          0.00076535
+        ],
+        [
+          -0.1488,
+          -0.13981,
+          -0.1458,
+          -0.008992
+        ],
+        [
+          0.008037,
+          0.021074,
+          -0.021278,
+          -0.013037
+        ],
+        [
+          0.032482,
+          0.054136,
+          0.039318,
+          -0.021654
+        ],
+        [
+          0.048312,
+          0.021161,
+          0.026162,
+          0.027151
+        ],
+        [
+          0.50922,
+          0.58308,
+          0.58247,
+          -0.07386
+        ]
+      ],
+      "n": [
+        [
+          128565,
+          122721,
+          123738,
+          128565
+        ],
+        [
+          28210,
+          29387,
+          29539,
+          28210
+        ],
+        [
+          10385,
+          11135,
+          11195,
+          10385
+        ],
+        [
+          11428,
+          7632,
+          8116,
+          11428
+        ],
+        [
+          1827,
+          1576,
+          1661,
+          1827
+        ],
+        [
+          289,
+          249,
+          265,
+          289
+        ]
+      ]
+    },
+    {
+      "id": "excess_pit_runs",
+      "cell": "excess share (1 - expected / observed variance) of runs per PA, by horizon: MLB 2025, engine 2027, engine 2028, MLB minus engine 2027",
+      "rows": {
+        "label": "horizon",
+        "edges": [
+          "PA",
+          "half-inning",
+          "2-3 innings",
+          "game",
+          "month",
+          "season"
+        ]
+      },
+      "cols": {
+        "label": "MLB, engine, engine 2028, MLB - engine",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          0.0025533,
+          0.00028524,
+          0.0023779,
+          0.0022681
+        ],
+        [
+          -0.5337,
+          -0.47881,
+          -0.46502,
+          -0.054894
+        ],
+        [
+          -0.23145,
+          -0.17651,
+          -0.20859,
+          -0.054938
+        ],
+        [
+          0.032216,
+          0.10338,
+          0.086538,
+          -0.071165
+        ],
+        [
+          0.12465,
+          0.059641,
+          0.024153,
+          0.065013
+        ],
+        [
+          0.45838,
+          0.4907,
+          0.55017,
+          -0.032317
+        ]
+      ],
+      "n": [
+        [
+          129246,
+          122721,
+          123738,
+          129246
+        ],
+        [
+          28210,
+          29387,
+          29539,
+          28210
+        ],
+        [
+          10385,
+          11135,
+          11195,
+          10385
+        ],
+        [
+          11428,
+          7632,
+          8116,
+          11428
+        ],
+        [
+          1827,
+          1576,
+          1661,
+          1827
+        ],
+        [
+          289,
+          249,
+          265,
+          289
+        ]
+      ]
+    },
+    {
+      "id": "excess_bat_xwoba",
+      "cell": "excess share (1 - expected / observed variance) of xwOBA (engine: wOBA), by horizon: MLB 2025, engine 2027, engine 2028, MLB minus engine 2027",
+      "rows": {
+        "label": "horizon",
+        "edges": [
+          "PA",
+          "game",
+          "month",
+          "season"
+        ]
+      },
+      "cols": {
+        "label": "MLB, engine, engine 2028, MLB - engine",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          0.0016539,
+          0.0017895,
+          0.0017212,
+          -0.00013568
+        ],
+        [
+          0.01074,
+          -0.0089385,
+          -0.0030238,
+          0.019678
+        ],
+        [
+          0.096769,
+          0.019491,
+          -0.00059067,
+          0.077278
+        ],
+        [
+          0.72664,
+          0.56783,
+          0.6256,
+          0.15881
+        ]
+      ],
+      "n": [
+        [
+          148842,
+          167622,
+          165878,
+          148842
+        ],
+        [
+          38055,
+          39547,
+          38962,
+          38055
+        ],
+        [
+          2046,
+          2101,
+          2071,
+          2046
+        ],
+        [
+          309,
+          314,
+          313,
+          309
+        ]
+      ]
+    },
+    {
+      "id": "excess_bat_woba",
+      "cell": "excess share (1 - expected / observed variance) of wOBA, by horizon: MLB 2025, engine 2027, engine 2028, MLB minus engine 2027",
+      "rows": {
+        "label": "horizon",
+        "edges": [
+          "PA",
+          "game",
+          "month",
+          "season"
+        ]
+      },
+      "cols": {
+        "label": "MLB, engine, engine 2028, MLB - engine",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          0.0016599,
+          0.0022426,
+          0.0016812,
+          -0.00058268
+        ],
+        [
+          0.010125,
+          -0.0081139,
+          -0.0023246,
+          0.018239
+        ],
+        [
+          0.065095,
+          0.020188,
+          -0.00081187,
+          0.044907
+        ],
+        [
+          0.49333,
+          0.5708,
+          0.62356,
+          -0.077469
+        ]
+      ],
+      "n": [
+        [
+          148842,
+          167622,
+          165878,
+          148842
+        ],
+        [
+          38055,
+          39547,
+          38962,
+          38055
+        ],
+        [
+          2046,
+          2101,
+          2071,
+          2046
+        ],
+        [
+          309,
+          314,
+          313,
+          309
+        ]
+      ]
+    },
+    {
+      "id": "excess_bat_k",
+      "cell": "excess share (1 - expected / observed variance) of K %, by horizon: MLB 2025, engine 2027, engine 2028, MLB minus engine 2027",
+      "rows": {
+        "label": "horizon",
+        "edges": [
+          "PA",
+          "game",
+          "month",
+          "season"
+        ]
+      },
+      "cols": {
+        "label": "MLB, engine, engine 2028, MLB - engine",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          0.0020717,
+          0.0017218,
+          0.0020006,
+          0.00034987
+        ],
+        [
+          0.033252,
+          0.029277,
+          0.030209,
+          0.0039748
+        ],
+        [
+          0.10649,
+          0.027071,
+          0.019155,
+          0.079416
+        ],
+        [
+          0.89879,
+          0.90711,
+          0.90706,
+          -0.0083204
+        ]
+      ],
+      "n": [
+        [
+          149719,
+          167622,
+          165878,
+          149719
+        ],
+        [
+          38074,
+          39547,
+          38962,
+          38074
+        ],
+        [
+          2046,
+          2101,
+          2071,
+          2046
+        ],
+        [
+          309,
+          314,
+          313,
+          309
+        ]
+      ]
+    },
+    {
+      "id": "runs_per_half_inning",
+      "cell": "runs per half-inning (team): P(0), P(1), P(2), P(3+), mean, variance; MLB 2025 rebuilt from base-out states, engine exact",
+      "rows": {
+        "label": "source",
+        "edges": [
+          "MLB 2025",
+          "engine 2027",
+          "engine 2028"
+        ]
+      },
+      "cols": {
+        "label": "P0 P1 P2 P3+ mean var",
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "values": [
+        [
+          0.72781,
+          0.14732,
+          0.06888,
+          0.055993,
+          0.49743,
+          1.0569
+        ],
+        [
+          0.73715,
+          0.14042,
+          0.067952,
+          0.054481,
+          0.48027,
+          1.0165
+        ],
+        [
+          0.7354,
+          0.14282,
+          0.06806,
+          0.053723,
+          0.47835,
+          0.98548
+        ]
+      ],
+      "n": [
+        [
+          43220,
+          43220,
+          43220,
+          43220,
+          43220,
+          43220
+        ],
+        [
+          43428,
+          43428,
+          43428,
+          43428,
+          43428,
+          43428
+        ],
+        [
+          43594,
+          43594,
+          43594,
+          43594,
+          43594,
+          43594
+        ]
+      ]
+    },
+    {
+      "id": "timing_bins_MLB 2025",
+      "cell": "whiff % of swings and squared-up % of contacts by |timing error| bin, rest then fast (FF SI FC 95+): MLB 2025",
+      "rows": {
+        "label": "|error| bin",
+        "edges": [
+          "0-1 in",
+          "1-2 in",
+          "2-4 in",
+          "4-6 in",
+          "6+ in"
+        ]
+      },
+      "cols": {
+        "label": "whiff rest, sq rest, whiff fast, sq fast",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          16.406,
+          45.87,
+          19.347,
+          38.654
+        ],
+        [
+          16.383,
+          46.925,
+          18.775,
+          37.509
+        ],
+        [
+          17.088,
+          45.762,
+          19.279,
+          39.447
+        ],
+        [
+          18.881,
+          45.244,
+          19.572,
+          39.901
+        ],
+        [
+          35.495,
+          42.708,
+          26.063,
+          46.803
+        ]
+      ],
+      "n": [
+        [
+          23431,
+          18367,
+          7386,
+          5588
+        ],
+        [
+          22981,
+          18050,
+          7116,
+          5412
+        ],
+        [
+          43872,
+          34098,
+          13600,
+          10277
+        ],
+        [
+          39357,
+          29920,
+          11506,
+          8684
+        ],
+        [
+          131149,
+          78643,
+          28155,
+          19364
+        ]
+      ]
+    },
+    {
+      "id": "timing_bins_engine 2027",
+      "cell": "whiff % of swings and squared-up % of contacts by |timing error| bin, rest then fast (FF SI FC 95+): engine 2027",
+      "rows": {
+        "label": "|error| bin",
+        "edges": [
+          "0-1 in",
+          "1-2 in",
+          "2-4 in",
+          "4-6 in",
+          "6+ in"
+        ]
+      },
+      "cols": {
+        "label": "whiff rest, sq rest, whiff fast, sq fast",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          19.591,
+          52.378,
+          19.194,
+          41.349
+        ],
+        [
+          18.991,
+          53.392,
+          21.065,
+          46.915
+        ],
+        [
+          19.695,
+          53.713,
+          20.995,
+          44.547
+        ],
+        [
+          19.974,
+          54.412,
+          20.32,
+          45.559
+        ],
+        [
+          25.667,
+          44.166,
+          24.808,
+          34.995
+        ]
+      ],
+      "n": [
+        [
+          5727,
+          4605,
+          422,
+          341
+        ],
+        [
+          11574,
+          9376,
+          883,
+          697
+        ],
+        [
+          11754,
+          9439,
+          824,
+          651
+        ],
+        [
+          14799,
+          11843,
+          876,
+          698
+        ],
+        [
+          268431,
+          199534,
+          26705,
+          20080
+        ]
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "L3.half_inning.runs",
+      "layer": 3,
+      "rating": "none (validation)",
+      "kind": "table",
+      "stat": "runs per half-inning P(0), P(1), P(2), P(3+), variance, MLB 2025",
+      "p": {
+        "0": 0.72781,
+        "1": 0.14732,
+        "2": 0.06888,
+        "3": 0.055993
+      },
+      "var": 1.0569,
+      "n": 43220
+    },
+    {
+      "id": "L3.excess.game",
+      "layer": 3,
+      "rating": "Condition (Phase 3)",
+      "kind": "ladder",
+      "stat": "excess share at the game horizon, MLB 2025: CSW %, whiff %, xwOBA against; batters xwOBA, K %",
+      "p": {
+        "csw": -0.021573,
+        "whiff": 0.1665,
+        "xwoba": 0.011533,
+        "bat_xwoba": 0.01074,
+        "bat_k": 0.033252
+      },
+      "n": 11429
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-HZN.inning",
+      "question": "Do pitchers' half-inning chunks cluster beyond the engine (a half-inning mechanism)?",
+      "rule": "primary unit CSW % (pitchers, 250+ batters faced); excess share = 1 - expected / observed within-game variance of the half-inning chunks (expected: 200 draws of each event from the pitcher's own season); PASS if MLB 2025's share exceeds the engine's (2027, seed 7) by >= 0.02 absolute AND MLB 2025's lag-1 autocorrelation of the pitcher's half-innings within a game beats a within-game shuffle null (200 shuffles) at p < 0.01 (plan 4.4); INCONCLUSIVE under 150 pitchers; the 2026 replication is H4's",
+      "value": -0.002545,
+      "ci": [
+        -0.034616,
+        0.029068
+      ],
+      "n": 289,
+      "season": 2025,
+      "verdict": "fail",
+      "replicated": {
+        "season": 2026,
+        "value": 0.016,
+        "ci": [
+          -0.012,
+          0.044
+        ],
+        "n": 277,
+        "verdict_2026": "fail",
+        "same_sign": false,
+        "same_class": true,
+        "passes": false,
+        "source": "H1.run --season=2026 (same code and seed; MLB 2026 against engine 2027)",
+        "detail": {
+          "mlb_share": -0.079481,
+          "mlb_ci": [
+            -0.099487,
+            -0.059556
+          ],
+          "engine_share": -0.095702,
+          "engine_ci": [
+            -0.11547,
+            -0.077414
+          ],
+          "n_chunks_mlb": 28689,
+          "n_chunks_engine": 29392,
+          "excess_met": false,
+          "autocorr_mlb": -0.13621,
+          "null_mean_mlb": -0.14831,
+          "p_mlb": 0.0099502,
+          "n_games_mlb": 4662,
+          "autocorr_engine": -0.15666,
+          "null_mean_engine": -0.14418,
+          "p_engine": 0.9801,
+          "autocorr_met": true
+        }
+      },
+      "consequence": "pass: a within-game state at this horizon needs its own mechanism in Phase 3 (Layer 3 target: MLB's share); fail: the horizon is a check only, owned by the PA model, fatigue and the order",
+      "detail": {
+        "mlb_share": -0.096983,
+        "mlb_ci": [
+          -0.12257,
+          -0.073671
+        ],
+        "engine_share": -0.094438,
+        "engine_ci": [
+          -0.11444,
+          -0.076098
+        ],
+        "n_chunks_mlb": 28240,
+        "n_chunks_engine": 29392,
+        "excess_met": false,
+        "autocorr_mlb": -0.141,
+        "null_mean_mlb": -0.14809,
+        "p_mlb": 0.12438,
+        "n_games_mlb": 4540,
+        "autocorr_engine": -0.15666,
+        "null_mean_engine": -0.14409,
+        "p_engine": 0.99005,
+        "autocorr_met": false
+      }
+    },
+    {
+      "id": "G-HZN.short",
+      "question": "Do pitchers' 2-3 innings chunks cluster beyond the engine (a 2-3 innings mechanism)?",
+      "rule": "primary unit CSW % (pitchers, 250+ batters faced); excess share = 1 - expected / observed within-game variance of the 2-3 innings chunks (expected: 200 draws of each event from the pitcher's own season); PASS if MLB 2025's share exceeds the engine's (2027, seed 7) by >= 0.02 absolute AND MLB 2025's lag-1-and-2 autocorrelation of the pitcher's half-innings within a game beats a within-game shuffle null (200 shuffles) at p < 0.01 (plan 4.4); INCONCLUSIVE under 150 pitchers; the 2026 replication is H4's",
+      "value": 0.033803,
+      "ci": [
+        -0.029744,
+        0.10009
+      ],
+      "n": 289,
+      "season": 2025,
+      "verdict": "pass",
+      "replicated": {
+        "season": 2026,
+        "value": 0.029,
+        "ci": [
+          -0.028,
+          0.092
+        ],
+        "n": 277,
+        "verdict_2026": "fail",
+        "same_sign": true,
+        "same_class": false,
+        "passes": false,
+        "source": "H1.run --season=2026 (same code and seed; MLB 2026 against engine 2027)",
+        "detail": {
+          "mlb_share": -0.098596,
+          "mlb_ci": [
+            -0.14287,
+            -0.057709
+          ],
+          "engine_share": -0.12724,
+          "engine_ci": [
+            -0.17058,
+            -0.086949
+          ],
+          "n_chunks_mlb": 10570,
+          "n_chunks_engine": 11137,
+          "excess_met": true,
+          "autocorr_mlb": -0.12241,
+          "null_mean_mlb": -0.12766,
+          "p_mlb": 0.029851,
+          "n_games_mlb": 4192,
+          "autocorr_engine": -0.12927,
+          "null_mean_engine": -0.12552,
+          "p_engine": 0.90547,
+          "autocorr_met": false
+        }
+      },
+      "consequence": "pass: a within-game state at this horizon needs its own mechanism in Phase 3 (Layer 3 target: MLB's share); fail: the horizon is a check only, owned by the PA model, fatigue and the order",
+      "detail": {
+        "mlb_share": -0.093555,
+        "mlb_ci": [
+          -0.14168,
+          -0.048677
+        ],
+        "engine_share": -0.12736,
+        "engine_ci": [
+          -0.17536,
+          -0.086719
+        ],
+        "n_chunks_mlb": 10389,
+        "n_chunks_engine": 11137,
+        "excess_met": true,
+        "autocorr_mlb": -0.12081,
+        "null_mean_mlb": -0.12769,
+        "p_mlb": 0.0099502,
+        "n_games_mlb": 4145,
+        "autocorr_engine": -0.12927,
+        "null_mean_engine": -0.12528,
+        "p_engine": 0.91542,
+        "autocorr_met": true
+      }
+    }
+  ],
+  "notes": []
+}

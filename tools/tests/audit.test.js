@@ -174,4 +174,13 @@ module.exports = function (reg) {
     assert.deepStrictEqual(all['good.json'], []);
     assert.ok(/not valid JSON/.test(all['bad.json'][0]));
   });
+
+  t('the ledger lists every gate once and its rulings change only the verdicts they name', () => {
+    const ledger = require('../lib/audit/ledger');
+    const L = ledger.build();
+    assert.deepStrictEqual(ledger.check(), []);
+    assert.strictEqual(new Set(L.gates.map((g) => g.id)).size, L.gates.length);
+    for (const id of Object.keys(ledger.RULINGS)) assert.ok(L.gates.some((g) => g.id === id), 'ruling for an unknown gate ' + id);
+    assert.deepStrictEqual(L.missing_from_json, []);
+  });
 };

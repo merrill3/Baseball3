@@ -1,0 +1,2941 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "B4",
+  "title": "Decisions and tendencies",
+  "built": "2026-12-11",
+  "code": {
+    "commit": "13be383",
+    "command": "node tools/audit.js run tables --cache=$CACHE; node tools/audit.js run B4 --cache=$CACHE --engine=$ECACHE"
+  },
+  "inputs": {
+    "sets": [
+      "sc2024",
+      "sc2025",
+      "sc2026",
+      "lb"
+    ],
+    "manifest": "sha256:d99d327620f3395044255b2a7d6f5238a2dac73611e903f7ec8841f6d7aa8c4e",
+    "engine": "sha256:3b675d6800b529b48dd8645ae0f899a08ed8f1c70952894578b76241cff0d5f5",
+    "seed": 20261214,
+    "reps": 1000
+  },
+  "populations": [
+    {
+      "id": "bat25",
+      "unit": "batter-season",
+      "filter": "2025, 250+ PA or 300+ competitive swings",
+      "n": 362
+    },
+    {
+      "id": "bat_all",
+      "unit": "batter-season",
+      "filter": "2024, 2025, 2026 pooled, same filter",
+      "n": 1107
+    },
+    {
+      "id": "sw",
+      "unit": "batter-season",
+      "filter": "2024-26 pooled, same filter, with mean launch angle, bat speed, 30+ balls in play and 100+ PA (544 distinct hitters)",
+      "n": 1107
+    },
+    {
+      "id": "lay",
+      "unit": "batter-season",
+      "filter": "each of 2024, 2025, 2026, same filter, 20+ fastball and off-speed pitches off the plate in each of the three thirds used",
+      "n": 362
+    },
+    {
+      "id": "eng25",
+      "unit": "batter-season",
+      "filter": "engine, its first season (seed 7), same filter",
+      "n": 344
+    },
+    {
+      "id": "eng_all",
+      "unit": "batter-season",
+      "filter": "engine seasons 1 and 2 (seeds 7, 8), same filter",
+      "n": 691
+    }
+  ],
+  "metrics": {
+    "zone_swing": {
+      "def": "swings per in-zone pitch (heart + shadowIn), bunts out",
+      "unit": "%",
+      "rating": "Aggressiveness",
+      "pop": "bat25",
+      "n": 362,
+      "mean": 67.325,
+      "sd": 5.591,
+      "tiers25": {
+        "10": 59.85,
+        "30": 64.65,
+        "70": 69.99,
+        "90": 74.83
+      },
+      "pooled": {
+        "n": 1107,
+        "tiers": {
+          "10": 59.85,
+          "30": 64.71,
+          "70": 70.16,
+          "90": 74.53
+        },
+        "p": {
+          "5": 57.86,
+          "50": 67.38,
+          "95": 76.52
+        }
+      },
+      "rel": {
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.783,
+            "n": 273,
+            "ci": [
+              0.732,
+              0.825
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.776,
+            "n": 273,
+            "ci": [
+              0.724,
+              0.826
+            ]
+          }
+        ],
+        "half": {
+          "season": 2025,
+          "r": 0.925,
+          "n": 362,
+          "ci": [
+            0.905,
+            0.942
+          ]
+        }
+      },
+      "engine": {
+        "pop": "eng25",
+        "n": 344,
+        "mean": 68.794,
+        "sd": 6.305,
+        "tiers25": {
+          "10": 60.17,
+          "30": 65.91,
+          "70": 71.26,
+          "90": 77.78
+        },
+        "pooled": {
+          "n": 691,
+          "tiers": {
+            "10": 60.08,
+            "30": 66.28,
+            "70": 71.3,
+            "90": 77.71
+          },
+          "p": {
+            "5": 58.71,
+            "50": 68.58,
+            "95": 78.76
+          }
+        },
+        "rel": {
+          "y2y": [],
+          "half": {
+            "season": 2027,
+            "r": 0.942,
+            "n": 344,
+            "ci": [
+              0.93,
+              0.952
+            ]
+          }
+        }
+      }
+    },
+    "fp_swing": {
+      "def": "swings per first pitch (0-0 count), bunts out",
+      "unit": "%",
+      "rating": "Aggressiveness",
+      "pop": "bat25",
+      "n": 362,
+      "mean": 31.987,
+      "sd": 8.485,
+      "tiers25": {
+        "10": 21.31,
+        "30": 27.33,
+        "70": 36.78,
+        "90": 42.56
+      },
+      "pooled": {
+        "n": 1107,
+        "tiers": {
+          "10": 20.82,
+          "30": 27.2,
+          "70": 36.47,
+          "90": 42.25
+        },
+        "p": {
+          "5": 18.49,
+          "50": 31.97,
+          "95": 44.54
+        }
+      },
+      "rel": {
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.804,
+            "n": 273,
+            "ci": [
+              0.762,
+              0.842
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.802,
+            "n": 273,
+            "ci": [
+              0.751,
+              0.842
+            ]
+          }
+        ],
+        "half": {
+          "season": 2025,
+          "r": 0.923,
+          "n": 362,
+          "ci": [
+            0.905,
+            0.939
+          ]
+        }
+      },
+      "engine": {
+        "pop": "eng25",
+        "n": 344,
+        "mean": 32.305,
+        "sd": 9.657,
+        "tiers25": {
+          "10": 19.06,
+          "30": 28.55,
+          "70": 35.29,
+          "90": 46.61
+        },
+        "pooled": {
+          "n": 691,
+          "tiers": {
+            "10": 19.01,
+            "30": 29.24,
+            "70": 35.84,
+            "90": 47
+          },
+          "p": {
+            "5": 17.96,
+            "50": 32.15,
+            "95": 48.4
+          }
+        },
+        "rel": {
+          "y2y": [],
+          "half": {
+            "season": 2027,
+            "r": 0.95,
+            "n": 344,
+            "ci": [
+              0.939,
+              0.958
+            ]
+          }
+        }
+      }
+    },
+    "agg_index": {
+      "def": "mean of z(zone swing %) and z(first-pitch swing %), within season",
+      "unit": "z",
+      "rating": "Aggressiveness",
+      "pop": "bat25",
+      "n": 362,
+      "mean": 0,
+      "sd": 0.953,
+      "tiers25": {
+        "10": -1.31,
+        "30": -0.46,
+        "70": 0.51,
+        "90": 1.23
+      },
+      "pooled": {
+        "n": 1107,
+        "tiers": {
+          "10": -1.31,
+          "30": -0.5,
+          "70": 0.56,
+          "90": 1.2
+        },
+        "p": {
+          "5": -1.58,
+          "50": -0.02,
+          "95": 1.54
+        }
+      },
+      "rel": {
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.804,
+            "n": 273,
+            "ci": [
+              0.759,
+              0.842
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.802,
+            "n": 273,
+            "ci": [
+              0.754,
+              0.842
+            ]
+          }
+        ],
+        "half": {
+          "season": 2025,
+          "r": 0.943,
+          "n": 362,
+          "ci": [
+            0.927,
+            0.954
+          ]
+        }
+      },
+      "engine": {
+        "pop": "eng25",
+        "n": 344,
+        "mean": 0,
+        "sd": 0.982,
+        "tiers25": {
+          "10": -1.36,
+          "30": -0.33,
+          "70": 0.25,
+          "90": 1.45
+        },
+        "pooled": {
+          "n": 691,
+          "tiers": {
+            "10": -1.39,
+            "30": -0.3,
+            "70": 0.24,
+            "90": 1.43
+          },
+          "p": {
+            "5": -1.53,
+            "50": -0.02,
+            "95": 1.57
+          }
+        },
+        "rel": {
+          "y2y": [],
+          "half": {
+            "season": 2027,
+            "r": 0.96,
+            "n": 344,
+            "ci": [
+              0.951,
+              0.968
+            ]
+          }
+        },
+        "def": "mean of z(zone swing %) and z(first-pitch swing %), within season"
+      }
+    },
+    "attack_angle": {
+      "def": "mean attack angle, competitive swings",
+      "unit": "deg",
+      "rating": "Swing Path",
+      "pop": "bat25",
+      "n": 362,
+      "mean": 9.965,
+      "sd": 3.374,
+      "tiers25": {
+        "10": 6.04,
+        "30": 8.19,
+        "70": 11.37,
+        "90": 14.56
+      },
+      "pooled": {
+        "n": 1107,
+        "tiers": {
+          "10": 5.76,
+          "30": 8.21,
+          "70": 11.66,
+          "90": 14.53
+        },
+        "p": {
+          "5": 4.26,
+          "50": 9.84,
+          "95": 15.76
+        }
+      },
+      "rel": {
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.857,
+            "n": 273,
+            "ci": [
+              0.822,
+              0.888
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.873,
+            "n": 273,
+            "ci": [
+              0.84,
+              0.899
+            ]
+          }
+        ],
+        "half": {
+          "season": 2025,
+          "r": 0.981,
+          "n": 362,
+          "ci": [
+            0.977,
+            0.985
+          ]
+        }
+      },
+      "engine": null
+    },
+    "la": {
+      "def": "mean launch angle, balls in play",
+      "unit": "deg",
+      "rating": "Swing Path",
+      "pop": "bat25",
+      "n": 362,
+      "mean": 13.405,
+      "sd": 4.599,
+      "tiers25": {
+        "10": 7.27,
+        "30": 11.1,
+        "70": 15.9,
+        "90": 19.05
+      },
+      "pooled": {
+        "n": 1107,
+        "tiers": {
+          "10": 7.46,
+          "30": 11.2,
+          "70": 15.76,
+          "90": 19.2
+        },
+        "p": {
+          "5": 5.56,
+          "50": 13.38,
+          "95": 20.99
+        }
+      },
+      "rel": {
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.776,
+            "n": 273,
+            "ci": [
+              0.721,
+              0.823
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.763,
+            "n": 273,
+            "ci": [
+              0.701,
+              0.814
+            ]
+          }
+        ],
+        "half": {
+          "season": 2025,
+          "r": 0.826,
+          "n": 362,
+          "ci": [
+            0.779,
+            0.863
+          ]
+        }
+      },
+      "engine": {
+        "pop": "eng25",
+        "n": 344,
+        "mean": 14.238,
+        "sd": 4.171,
+        "tiers25": {
+          "10": 8.41,
+          "30": 12.14,
+          "70": 16.62,
+          "90": 19.77
+        },
+        "pooled": {
+          "n": 691,
+          "tiers": {
+            "10": 8.43,
+            "30": 11.92,
+            "70": 16.57,
+            "90": 19.84
+          },
+          "p": {
+            "5": 7.76,
+            "50": 14.11,
+            "95": 20.98
+          }
+        },
+        "rel": {
+          "y2y": [],
+          "half": {
+            "season": 2027,
+            "r": 0.759,
+            "n": 344,
+            "ci": [
+              0.702,
+              0.81
+            ]
+          }
+        }
+      }
+    },
+    "pull": {
+      "def": "pull share (spray 15+ deg to the pull side), balls in play",
+      "unit": "%",
+      "rating": "Swing Path",
+      "pop": "bat25",
+      "n": 362,
+      "mean": 39.964,
+      "sd": 5.933,
+      "tiers25": {
+        "10": 32.5,
+        "30": 36.99,
+        "70": 42.81,
+        "90": 47.22
+      },
+      "pooled": {
+        "n": 1107,
+        "tiers": {
+          "10": 32.46,
+          "30": 36.72,
+          "70": 43.12,
+          "90": 47.86
+        },
+        "p": {
+          "5": 29.93,
+          "50": 39.74,
+          "95": 50
+        }
+      },
+      "rel": {
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.686,
+            "n": 273,
+            "ci": [
+              0.613,
+              0.753
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.694,
+            "n": 273,
+            "ci": [
+              0.625,
+              0.751
+            ]
+          }
+        ],
+        "half": {
+          "season": 2025,
+          "r": 0.732,
+          "n": 362,
+          "ci": [
+            0.666,
+            0.784
+          ]
+        }
+      },
+      "engine": {
+        "pop": "eng25",
+        "n": 344,
+        "mean": 37.031,
+        "sd": 3.601,
+        "tiers25": {
+          "10": 32.73,
+          "30": 35.3,
+          "70": 38.68,
+          "90": 41.63
+        },
+        "pooled": {
+          "n": 691,
+          "tiers": {
+            "10": 32.62,
+            "30": 35.19,
+            "70": 38.74,
+            "90": 41.73
+          },
+          "p": {
+            "5": 31.48,
+            "50": 36.94,
+            "95": 43.41
+          }
+        },
+        "rel": {
+          "y2y": [],
+          "half": {
+            "season": 2027,
+            "r": 0.445,
+            "n": 344,
+            "ci": [
+              0.301,
+              0.563
+            ]
+          }
+        }
+      }
+    }
+  },
+  "relations": [
+    {
+      "id": "attack_links",
+      "method": "Pearson r with a 95% bootstrap interval (disattenuated by the split-half reliabilities where both exist); OLS slope; partial r",
+      "rows": [
+        {
+          "season": 2024,
+          "n": 372,
+          "aa_la": {
+            "r": 0.513,
+            "n": 372,
+            "ci": [
+              0.437,
+              0.582
+            ],
+            "dis": 0.57
+          },
+          "aa_pull": {
+            "r": 0.555,
+            "n": 372,
+            "ci": [
+              0.48,
+              0.626
+            ],
+            "dis": 0.655
+          },
+          "la_pull": {
+            "r": 0.479,
+            "n": 372,
+            "ci": [
+              0.382,
+              0.56
+            ],
+            "dis": 0.616
+          },
+          "attack_dir_pull": {
+            "r": 0.616,
+            "n": 372,
+            "ci": [
+              0.537,
+              0.687
+            ]
+          },
+          "la_per_aa": {
+            "b": 0.686,
+            "se": 0.06,
+            "n": 372,
+            "unit": "deg of launch angle per deg of attack angle"
+          },
+          "partial_aa_pull_given_la": {
+            "r": 0.41,
+            "n": 372
+          },
+          "partial_la_pull_given_aa": {
+            "r": 0.272,
+            "n": 372
+          }
+        },
+        {
+          "season": 2025,
+          "n": 362,
+          "aa_la": {
+            "r": 0.53,
+            "n": 362,
+            "ci": [
+              0.451,
+              0.601
+            ],
+            "dis": 0.589
+          },
+          "aa_pull": {
+            "r": 0.582,
+            "n": 362,
+            "ci": [
+              0.499,
+              0.654
+            ],
+            "dis": 0.687
+          },
+          "la_pull": {
+            "r": 0.551,
+            "n": 362,
+            "ci": [
+              0.475,
+              0.618
+            ],
+            "dis": 0.709
+          },
+          "attack_dir_pull": {
+            "r": 0.676,
+            "n": 362,
+            "ci": [
+              0.618,
+              0.733
+            ]
+          },
+          "la_per_aa": {
+            "b": 0.722,
+            "se": 0.061,
+            "n": 362,
+            "unit": "deg of launch angle per deg of attack angle"
+          },
+          "partial_aa_pull_given_la": {
+            "r": 0.41,
+            "n": 362
+          },
+          "partial_la_pull_given_aa": {
+            "r": 0.352,
+            "n": 362
+          }
+        },
+        {
+          "season": 2026,
+          "n": 373,
+          "aa_la": {
+            "r": 0.574,
+            "n": 373,
+            "ci": [
+              0.499,
+              0.636
+            ],
+            "dis": 0.638
+          },
+          "aa_pull": {
+            "r": 0.551,
+            "n": 373,
+            "ci": [
+              0.471,
+              0.623
+            ],
+            "dis": 0.65
+          },
+          "la_pull": {
+            "r": 0.485,
+            "n": 373,
+            "ci": [
+              0.4,
+              0.562
+            ],
+            "dis": 0.624
+          },
+          "attack_dir_pull": {
+            "r": 0.648,
+            "n": 373,
+            "ci": [
+              0.583,
+              0.699
+            ]
+          },
+          "la_per_aa": {
+            "b": 0.754,
+            "se": 0.056,
+            "n": 373,
+            "unit": "deg of launch angle per deg of attack angle"
+          },
+          "partial_aa_pull_given_la": {
+            "r": 0.381,
+            "n": 373
+          },
+          "partial_la_pull_given_aa": {
+            "r": 0.247,
+            "n": 373
+          }
+        }
+      ]
+    },
+    {
+      "id": "agg_links",
+      "method": "Pearson r, zone swing % with chase % and with swing/take run value (per 100 pitches); partial r given chase; the engine's r beside",
+      "rows": [
+        {
+          "season": 2024,
+          "n": 372,
+          "zone_swing_chase": {
+            "r": 0.512,
+            "n": 372,
+            "ci": [
+              0.442,
+              0.579
+            ]
+          },
+          "zone_swing_per_chase": {
+            "b": 0.506,
+            "se": 0.044,
+            "n": 372,
+            "unit": "points of zone swing % per point of chase %"
+          },
+          "zone_swing_swing_take": {
+            "r": 0.001,
+            "n": 372,
+            "ci": [
+              -0.1,
+              0.09
+            ]
+          },
+          "chase_swing_take": {
+            "r": -0.211,
+            "n": 372,
+            "ci": [
+              -0.303,
+              -0.118
+            ]
+          },
+          "partial_zs_st_given_chase": {
+            "r": 0.13,
+            "n": 372
+          }
+        },
+        {
+          "season": 2025,
+          "n": 362,
+          "zone_swing_chase": {
+            "r": 0.532,
+            "n": 362,
+            "ci": [
+              0.451,
+              0.606
+            ]
+          },
+          "zone_swing_per_chase": {
+            "b": 0.497,
+            "se": 0.042,
+            "n": 362,
+            "unit": "points of zone swing % per point of chase %"
+          },
+          "zone_swing_swing_take": {
+            "r": -0.073,
+            "n": 362,
+            "ci": [
+              -0.168,
+              0.03
+            ]
+          },
+          "chase_swing_take": {
+            "r": -0.268,
+            "n": 362,
+            "ci": [
+              -0.362,
+              -0.176
+            ]
+          },
+          "partial_zs_st_given_chase": {
+            "r": 0.086,
+            "n": 362
+          }
+        },
+        {
+          "season": 2026,
+          "n": 373,
+          "zone_swing_chase": {
+            "r": 0.532,
+            "n": 373,
+            "ci": [
+              0.462,
+              0.602
+            ]
+          },
+          "zone_swing_per_chase": {
+            "b": 0.488,
+            "se": 0.04,
+            "n": 373,
+            "unit": "points of zone swing % per point of chase %"
+          },
+          "zone_swing_swing_take": {
+            "r": -0.143,
+            "n": 373,
+            "ci": [
+              -0.237,
+              -0.042
+            ]
+          },
+          "chase_swing_take": {
+            "r": -0.24,
+            "n": 373,
+            "ci": [
+              -0.336,
+              -0.129
+            ]
+          },
+          "partial_zs_st_given_chase": {
+            "r": -0.019,
+            "n": 373
+          }
+        }
+      ],
+      "engine": {
+        "seasons": [
+          2027,
+          2028
+        ],
+        "r": 0.373,
+        "n": 691,
+        "ci": [
+          0.313,
+          0.436
+        ]
+      }
+    },
+    {
+      "id": "lay_vision_odds_ratio",
+      "method": "odds ratio V3/V1 of the observed off-speed chase within each Discipline tercile; ior = row D3 over row D1 (1 = the same Vision effect at every Discipline)",
+      "rows": [
+        {
+          "season": 2024,
+          "vor": [
+            {
+              "row": 0,
+              "odds_ratio": 1.387,
+              "ci": [
+                1.267,
+                1.523
+              ],
+              "n": 53533
+            },
+            {
+              "row": 1,
+              "odds_ratio": 1.475,
+              "ci": [
+                1.282,
+                1.635
+              ],
+              "n": 55668
+            },
+            {
+              "row": 2,
+              "odds_ratio": 1.454,
+              "ci": [
+                1.331,
+                1.577
+              ],
+              "n": 50283
+            }
+          ],
+          "ior": {
+            "value": 1.048,
+            "ci": [
+              0.922,
+              1.174
+            ],
+            "n": 159484
+          }
+        },
+        {
+          "season": 2025,
+          "vor": [
+            {
+              "row": 0,
+              "odds_ratio": 1.4,
+              "ci": [
+                1.25,
+                1.573
+              ],
+              "n": 54839
+            },
+            {
+              "row": 1,
+              "odds_ratio": 1.346,
+              "ci": [
+                1.217,
+                1.465
+              ],
+              "n": 54582
+            },
+            {
+              "row": 2,
+              "odds_ratio": 1.382,
+              "ci": [
+                1.25,
+                1.539
+              ],
+              "n": 49381
+            }
+          ],
+          "ior": {
+            "value": 0.987,
+            "ci": [
+              0.841,
+              1.144
+            ],
+            "n": 158802
+          }
+        },
+        {
+          "season": 2026,
+          "vor": [
+            {
+              "row": 0,
+              "odds_ratio": 1.349,
+              "ci": [
+                1.224,
+                1.465
+              ],
+              "n": 57744
+            },
+            {
+              "row": 1,
+              "odds_ratio": 1.343,
+              "ci": [
+                1.21,
+                1.463
+              ],
+              "n": 56922
+            },
+            {
+              "row": 2,
+              "odds_ratio": 1.399,
+              "ci": [
+                1.259,
+                1.531
+              ],
+              "n": 52985
+            }
+          ],
+          "ior": {
+            "value": 1.037,
+            "ci": [
+              0.908,
+              1.176
+            ],
+            "n": 167651
+          }
+        }
+      ]
+    },
+    {
+      "id": "swing_path_slopes",
+      "method": "OLS slope of runs per 600 PA on launch angle in SDs, within tercile groups, 2024-26 pooled; bootstrap over hitters; the adjusted rows control for zone contact, chase, zone swing and the group's own bat speed or sprint speed; wOBA on contact (x1000) beside, descriptive",
+      "rows": [
+        {
+          "group": "bat speed, low tercile",
+          "b": 4.07,
+          "ci": [
+            2.17,
+            6.01
+          ],
+          "n": 370,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "bat speed, middle tercile",
+          "b": 3.79,
+          "ci": [
+            1.86,
+            5.81
+          ],
+          "n": 368,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "bat speed, high tercile",
+          "b": 2.37,
+          "ci": [
+            0.13,
+            4.57
+          ],
+          "n": 369,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "sprint, slow tercile",
+          "b": 3.49,
+          "ci": [
+            0.91,
+            6.26
+          ],
+          "n": 385,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "sprint, middle tercile",
+          "b": 3.9,
+          "ci": [
+            1.94,
+            5.81
+          ],
+          "n": 362,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "sprint, fast tercile",
+          "b": 2.93,
+          "ci": [
+            0.83,
+            4.93
+          ],
+          "n": 360,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "high minus low bat speed",
+          "b": -1.69,
+          "ci": [
+            -4.73,
+            1.21
+          ],
+          "n": 1107,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "fast minus slow sprint",
+          "b": -0.56,
+          "ci": [
+            -3.77,
+            2.62
+          ],
+          "n": 1107,
+          "unit": "runs per 600 PA per SD of launch angle"
+        }
+      ],
+      "adjusted": [
+        {
+          "group": "bat speed, low tercile",
+          "b": 3.43,
+          "ci": [
+            1.62,
+            5.3
+          ],
+          "n": 370,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "bat speed, middle tercile",
+          "b": 4.21,
+          "ci": [
+            2.36,
+            6
+          ],
+          "n": 368,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "bat speed, high tercile",
+          "b": 2.64,
+          "ci": [
+            0.6,
+            4.61
+          ],
+          "n": 369,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "sprint, slow tercile",
+          "b": 2.77,
+          "ci": [
+            0.13,
+            5.5
+          ],
+          "n": 385,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "sprint, middle tercile",
+          "b": 3.15,
+          "ci": [
+            1.12,
+            5.24
+          ],
+          "n": 362,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "sprint, fast tercile",
+          "b": 3.28,
+          "ci": [
+            1.13,
+            5.36
+          ],
+          "n": 360,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "high minus low bat speed",
+          "b": -0.79,
+          "ci": [
+            -3.5,
+            1.74
+          ],
+          "n": 1107,
+          "unit": "runs per 600 PA per SD of launch angle"
+        },
+        {
+          "group": "fast minus slow sprint",
+          "b": 0.51,
+          "ci": [
+            -2.77,
+            3.83
+          ],
+          "n": 1107,
+          "unit": "runs per 600 PA per SD of launch angle"
+        }
+      ],
+      "woba_con": [
+        {
+          "group": "bat speed, low tercile",
+          "b": 4.98,
+          "ci": [
+            0.67,
+            9.67
+          ],
+          "n": 370,
+          "unit": "points of wOBA on contact (x1000) per SD of launch angle"
+        },
+        {
+          "group": "bat speed, middle tercile",
+          "b": 10.29,
+          "ci": [
+            5.47,
+            14.83
+          ],
+          "n": 368,
+          "unit": "points of wOBA on contact (x1000) per SD of launch angle"
+        },
+        {
+          "group": "bat speed, high tercile",
+          "b": 7.77,
+          "ci": [
+            0.54,
+            14.91
+          ],
+          "n": 369,
+          "unit": "points of wOBA on contact (x1000) per SD of launch angle"
+        },
+        {
+          "group": "sprint, slow tercile",
+          "b": 11.38,
+          "ci": [
+            4.39,
+            18.28
+          ],
+          "n": 385,
+          "unit": "points of wOBA on contact (x1000) per SD of launch angle"
+        },
+        {
+          "group": "sprint, middle tercile",
+          "b": 12.27,
+          "ci": [
+            6.16,
+            18.02
+          ],
+          "n": 362,
+          "unit": "points of wOBA on contact (x1000) per SD of launch angle"
+        },
+        {
+          "group": "sprint, fast tercile",
+          "b": 5.9,
+          "ci": [
+            -0.93,
+            12.34
+          ],
+          "n": 360,
+          "unit": "points of wOBA on contact (x1000) per SD of launch angle"
+        },
+        {
+          "group": "high minus low bat speed",
+          "b": 2.79,
+          "ci": [
+            -5.8,
+            11.09
+          ],
+          "n": 1107,
+          "unit": "points of wOBA on contact (x1000) per SD of launch angle"
+        },
+        {
+          "group": "fast minus slow sprint",
+          "b": -5.48,
+          "ci": [
+            -15.23,
+            4.45
+          ],
+          "n": 1107,
+          "unit": "points of wOBA on contact (x1000) per SD of launch angle"
+        }
+      ],
+      "by_season": [
+        {
+          "season": 2024,
+          "n": 372,
+          "high_minus_low_bat_speed": -3.43,
+          "fast_minus_slow_sprint": -3.24
+        },
+        {
+          "season": 2025,
+          "n": 362,
+          "high_minus_low_bat_speed": -0.11,
+          "fast_minus_slow_sprint": 2.27
+        },
+        {
+          "season": 2026,
+          "n": 373,
+          "high_minus_low_bat_speed": -1.58,
+          "fast_minus_slow_sprint": -0.6
+        }
+      ],
+      "claims": [
+        {
+          "id": "C1",
+          "text": "about value-neutral at average power and speed",
+          "verdict": "contradicted"
+        },
+        {
+          "id": "C2",
+          "text": "pays off with power (Lift)",
+          "verdict": "contradicted"
+        },
+        {
+          "id": "C3",
+          "text": "pays off with speed (Ground-ball)",
+          "verdict": "undetermined"
+        }
+      ],
+      "cuts": {
+        "2024": {
+          "la_quintiles": [
+            9.31,
+            12.22,
+            14.36,
+            16.99
+          ],
+          "bat_speed_terciles": [
+            70.41,
+            72.51
+          ],
+          "sprint_terciles": [
+            26.8,
+            28
+          ],
+          "la_sd": 4.7,
+          "n": 372,
+          "n_sprint": 372
+        },
+        "2025": {
+          "la_quintiles": [
+            9.56,
+            12.21,
+            14.52,
+            17.3
+          ],
+          "bat_speed_terciles": [
+            70.78,
+            72.77
+          ],
+          "sprint_terciles": [
+            26.8,
+            28
+          ],
+          "la_sd": 4.6,
+          "n": 362,
+          "n_sprint": 362
+        },
+        "2026": {
+          "la_quintiles": [
+            9.76,
+            12.52,
+            14.55,
+            17.52
+          ],
+          "bat_speed_terciles": [
+            70.93,
+            73.14
+          ],
+          "sprint_terciles": [
+            26.8,
+            28
+          ],
+          "la_sd": 4.59,
+          "n": 373,
+          "n_sprint": 373
+        }
+      }
+    }
+  ],
+  "tables": [
+    {
+      "id": "lay_2024",
+      "cell": "lift = chase on off-speed pitches off the plate / log5 expectation, 2024 (n = pitches per cell)",
+      "rows": {
+        "label": "Discipline: fastball chase tercile (0 = lowest chase)",
+        "keys": [
+          "D1",
+          "D2",
+          "D3"
+        ]
+      },
+      "cols": {
+        "label": "Vision: off-speed minus fastball chase tercile (0 = smallest gap, the best reader)",
+        "keys": [
+          "V1",
+          "V2",
+          "V3"
+        ]
+      },
+      "values": [
+        [
+          0.953,
+          0.997,
+          0.982
+        ],
+        [
+          0.953,
+          1.019,
+          1.021
+        ],
+        [
+          0.999,
+          1.01,
+          1.051
+        ]
+      ],
+      "ci_low": [
+        [
+          0.911,
+          0.963,
+          0.962
+        ],
+        [
+          0.919,
+          0.993,
+          0.983
+        ],
+        [
+          0.974,
+          0.974,
+          1.015
+        ]
+      ],
+      "ci_high": [
+        [
+          1.003,
+          1.023,
+          1.013
+        ],
+        [
+          1,
+          1.052,
+          1.045
+        ],
+        [
+          1.029,
+          1.039,
+          1.079
+        ]
+      ],
+      "rate": [
+        [
+          0.25,
+          0.283,
+          0.316
+        ],
+        [
+          0.278,
+          0.321,
+          0.362
+        ],
+        [
+          0.325,
+          0.353,
+          0.412
+        ]
+      ],
+      "expected": [
+        [
+          0.262,
+          0.284,
+          0.322
+        ],
+        [
+          0.292,
+          0.315,
+          0.355
+        ],
+        [
+          0.326,
+          0.35,
+          0.392
+        ]
+      ],
+      "batters": [
+        [
+          91,
+          131,
+          150
+        ],
+        [
+          117,
+          135,
+          120
+        ],
+        [
+          164,
+          106,
+          102
+        ]
+      ],
+      "n": [
+        [
+          11510,
+          20333,
+          21690
+        ],
+        [
+          17392,
+          20655,
+          17621
+        ],
+        [
+          22672,
+          14471,
+          13140
+        ]
+      ]
+    },
+    {
+      "id": "lay_2025",
+      "cell": "lift = chase on off-speed pitches off the plate / log5 expectation, 2025 (n = pitches per cell)",
+      "rows": {
+        "label": "Discipline: fastball chase tercile (0 = lowest chase)",
+        "keys": [
+          "D1",
+          "D2",
+          "D3"
+        ]
+      },
+      "cols": {
+        "label": "Vision: off-speed minus fastball chase tercile (0 = smallest gap, the best reader)",
+        "keys": [
+          "V1",
+          "V2",
+          "V3"
+        ]
+      },
+      "values": [
+        [
+          0.946,
+          0.973,
+          1.011
+        ],
+        [
+          0.984,
+          0.999,
+          1.019
+        ],
+        [
+          0.983,
+          1.036,
+          1.032
+        ]
+      ],
+      "ci_low": [
+        [
+          0.894,
+          0.939,
+          0.987
+        ],
+        [
+          0.948,
+          0.974,
+          0.987
+        ],
+        [
+          0.956,
+          1.001,
+          1.001
+        ]
+      ],
+      "ci_high": [
+        [
+          0.993,
+          1.005,
+          1.039
+        ],
+        [
+          1.021,
+          1.028,
+          1.046
+        ],
+        [
+          1.014,
+          1.067,
+          1.074
+        ]
+      ],
+      "rate": [
+        [
+          0.243,
+          0.277,
+          0.31
+        ],
+        [
+          0.281,
+          0.314,
+          0.344
+        ],
+        [
+          0.326,
+          0.376,
+          0.401
+        ]
+      ],
+      "expected": [
+        [
+          0.257,
+          0.284,
+          0.307
+        ],
+        [
+          0.285,
+          0.314,
+          0.338
+        ],
+        [
+          0.332,
+          0.362,
+          0.388
+        ]
+      ],
+      "batters": [
+        [
+          90,
+          124,
+          149
+        ],
+        [
+          113,
+          131,
+          116
+        ],
+        [
+          160,
+          105,
+          98
+        ]
+      ],
+      "n": [
+        [
+          12757,
+          18893,
+          23189
+        ],
+        [
+          17037,
+          20733,
+          16812
+        ],
+        [
+          20729,
+          15869,
+          12783
+        ]
+      ]
+    },
+    {
+      "id": "lay_2026",
+      "cell": "lift = chase on off-speed pitches off the plate / log5 expectation, 2026 (n = pitches per cell)",
+      "rows": {
+        "label": "Discipline: fastball chase tercile (0 = lowest chase)",
+        "keys": [
+          "D1",
+          "D2",
+          "D3"
+        ]
+      },
+      "cols": {
+        "label": "Vision: off-speed minus fastball chase tercile (0 = smallest gap, the best reader)",
+        "keys": [
+          "V1",
+          "V2",
+          "V3"
+        ]
+      },
+      "values": [
+        [
+          0.984,
+          1.006,
+          0.997
+        ],
+        [
+          0.99,
+          0.995,
+          1
+        ],
+        [
+          0.987,
+          1.018,
+          1.02
+        ]
+      ],
+      "ci_low": [
+        [
+          0.946,
+          0.976,
+          0.97
+        ],
+        [
+          0.956,
+          0.964,
+          0.97
+        ],
+        [
+          0.962,
+          0.99,
+          0.986
+        ]
+      ],
+      "ci_high": [
+        [
+          1.027,
+          1.032,
+          1.027
+        ],
+        [
+          1.026,
+          1.027,
+          1.024
+        ],
+        [
+          1.015,
+          1.048,
+          1.05
+        ]
+      ],
+      "rate": [
+        [
+          0.261,
+          0.286,
+          0.323
+        ],
+        [
+          0.301,
+          0.323,
+          0.367
+        ],
+        [
+          0.345,
+          0.378,
+          0.424
+        ]
+      ],
+      "expected": [
+        [
+          0.266,
+          0.285,
+          0.324
+        ],
+        [
+          0.304,
+          0.325,
+          0.367
+        ],
+        [
+          0.35,
+          0.372,
+          0.416
+        ]
+      ],
+      "batters": [
+        [
+          109,
+          139,
+          127
+        ],
+        [
+          125,
+          118,
+          130
+        ],
+        [
+          141,
+          115,
+          115
+        ]
+      ],
+      "n": [
+        [
+          16663,
+          22651,
+          18430
+        ],
+        [
+          18707,
+          18087,
+          20128
+        ],
+        [
+          20175,
+          17776,
+          15034
+        ]
+      ]
+    },
+    {
+      "id": "sw_bat_pooled",
+      "cell": "runs per 600 PA (values), wOBA on contact, PA and mean launch angle by launch-angle quintile and bat-speed tercile, 2024-26 pooled (n = batter-seasons)",
+      "rows": {
+        "label": "mean launch angle quintile (0 = lowest)",
+        "keys": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5"
+        ]
+      },
+      "cols": {
+        "label": "bat speed tercile (Raw Power's proxy)",
+        "keys": [
+          "low",
+          "middle",
+          "high"
+        ]
+      },
+      "values": [
+        [
+          -12.03,
+          -6.33,
+          5.56
+        ],
+        [
+          -3.84,
+          -0.5,
+          8.51
+        ],
+        [
+          -2.2,
+          0.07,
+          3.74
+        ],
+        [
+          -4.56,
+          1.2,
+          13.76
+        ],
+        [
+          -0.17,
+          4.82,
+          14.59
+        ]
+      ],
+      "woba_con": [
+        [
+          0.342,
+          0.361,
+          0.4
+        ],
+        [
+          0.342,
+          0.376,
+          0.41
+        ],
+        [
+          0.35,
+          0.378,
+          0.398
+        ],
+        [
+          0.348,
+          0.38,
+          0.426
+        ],
+        [
+          0.35,
+          0.392,
+          0.433
+        ]
+      ],
+      "pa": [
+        [
+          31379,
+          25506,
+          35523
+        ],
+        [
+          29437,
+          34261,
+          34585
+        ],
+        [
+          36349,
+          32746,
+          27010
+        ],
+        [
+          27859,
+          34589,
+          38282
+        ],
+        [
+          29285,
+          34018,
+          36030
+        ]
+      ],
+      "mean_la": [
+        [
+          6.05,
+          7.3,
+          7.12
+        ],
+        [
+          11.06,
+          11.21,
+          10.97
+        ],
+        [
+          13.51,
+          13.33,
+          13.49
+        ],
+        [
+          15.61,
+          15.9,
+          15.88
+        ],
+        [
+          19.24,
+          19.88,
+          19.95
+        ]
+      ],
+      "n": [
+        [
+          80,
+          65,
+          78
+        ],
+        [
+          70,
+          76,
+          74
+        ],
+        [
+          85,
+          75,
+          61
+        ],
+        [
+          67,
+          74,
+          79
+        ],
+        [
+          68,
+          78,
+          77
+        ]
+      ]
+    },
+    {
+      "id": "sw_sprint_pooled",
+      "cell": "same by launch-angle quintile and sprint-speed tercile, 2024-26 pooled",
+      "rows": {
+        "label": "mean launch angle quintile (0 = lowest)",
+        "keys": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5"
+        ]
+      },
+      "cols": {
+        "label": "sprint speed tercile (Speed's)",
+        "keys": [
+          "low",
+          "middle",
+          "high"
+        ]
+      },
+      "values": [
+        [
+          -3.33,
+          -3.72,
+          -3.87
+        ],
+        [
+          5.47,
+          1.32,
+          -1.3
+        ],
+        [
+          2.13,
+          1.24,
+          -3.33
+        ],
+        [
+          6.79,
+          1.33,
+          4.37
+        ],
+        [
+          9.3,
+          6.36,
+          3.99
+        ]
+      ],
+      "woba_con": [
+        [
+          0.356,
+          0.37,
+          0.375
+        ],
+        [
+          0.375,
+          0.372,
+          0.382
+        ],
+        [
+          0.37,
+          0.37,
+          0.377
+        ],
+        [
+          0.383,
+          0.385,
+          0.397
+        ],
+        [
+          0.393,
+          0.397,
+          0.386
+        ]
+      ],
+      "pa": [
+        [
+          21774,
+          30189,
+          40445
+        ],
+        [
+          31166,
+          30929,
+          36188
+        ],
+        [
+          39143,
+          28303,
+          28659
+        ],
+        [
+          40543,
+          31983,
+          28204
+        ],
+        [
+          38488,
+          35577,
+          25268
+        ]
+      ],
+      "mean_la": [
+        [
+          7.4,
+          7.06,
+          6.23
+        ],
+        [
+          10.93,
+          11.16,
+          11.15
+        ],
+        [
+          13.43,
+          13.57,
+          13.35
+        ],
+        [
+          15.68,
+          15.78,
+          15.99
+        ],
+        [
+          20.09,
+          19.57,
+          19.32
+        ]
+      ],
+      "n": [
+        [
+          53,
+          75,
+          95
+        ],
+        [
+          71,
+          70,
+          79
+        ],
+        [
+          88,
+          65,
+          68
+        ],
+        [
+          87,
+          71,
+          62
+        ],
+        [
+          86,
+          81,
+          56
+        ]
+      ]
+    },
+    {
+      "id": "sw_bat_2025",
+      "cell": "same, 2025 alone",
+      "rows": {
+        "label": "mean launch angle quintile (0 = lowest)",
+        "keys": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5"
+        ]
+      },
+      "cols": {
+        "label": "bat speed tercile",
+        "keys": [
+          "low",
+          "middle",
+          "high"
+        ]
+      },
+      "values": [
+        [
+          -10.92,
+          -3.92,
+          3.08
+        ],
+        [
+          -7.48,
+          -0.93,
+          6.4
+        ],
+        [
+          -1.69,
+          0.87,
+          6.13
+        ],
+        [
+          4.13,
+          1.68,
+          16.1
+        ],
+        [
+          -0.36,
+          2.7,
+          17.77
+        ]
+      ],
+      "woba_con": [
+        [
+          0.347,
+          0.369,
+          0.396
+        ],
+        [
+          0.333,
+          0.376,
+          0.401
+        ],
+        [
+          0.35,
+          0.381,
+          0.411
+        ],
+        [
+          0.379,
+          0.38,
+          0.432
+        ],
+        [
+          0.351,
+          0.381,
+          0.439
+        ]
+      ],
+      "pa": [
+        [
+          10296,
+          7126,
+          15640
+        ],
+        [
+          9414,
+          12531,
+          9043
+        ],
+        [
+          13648,
+          8817,
+          8264
+        ],
+        [
+          7055,
+          14060,
+          13826
+        ],
+        [
+          9592,
+          11342,
+          10375
+        ]
+      ],
+      "mean_la": [
+        [
+          5.84,
+          7.93,
+          7.32
+        ],
+        [
+          10.88,
+          11.18,
+          10.91
+        ],
+        [
+          13.58,
+          13.33,
+          13.45
+        ],
+        [
+          15.72,
+          15.91,
+          15.97
+        ],
+        [
+          19.4,
+          20.02,
+          19.7
+        ]
+      ],
+      "n": [
+        [
+          26,
+          15,
+          32
+        ],
+        [
+          24,
+          28,
+          20
+        ],
+        [
+          33,
+          20,
+          19
+        ],
+        [
+          16,
+          29,
+          27
+        ],
+        [
+          22,
+          28,
+          23
+        ]
+      ]
+    },
+    {
+      "id": "sw_sprint_2025",
+      "cell": "same, 2025 alone",
+      "rows": {
+        "label": "mean launch angle quintile (0 = lowest)",
+        "keys": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5"
+        ]
+      },
+      "cols": {
+        "label": "sprint speed tercile",
+        "keys": [
+          "low",
+          "middle",
+          "high"
+        ]
+      },
+      "values": [
+        [
+          -0.17,
+          -2.44,
+          -4.11
+        ],
+        [
+          6.34,
+          -2.72,
+          -6.37
+        ],
+        [
+          -0.07,
+          5.51,
+          -1.78
+        ],
+        [
+          9.82,
+          7.83,
+          5.29
+        ],
+        [
+          7.55,
+          6.1,
+          6.58
+        ]
+      ],
+      "woba_con": [
+        [
+          0.37,
+          0.373,
+          0.376
+        ],
+        [
+          0.372,
+          0.365,
+          0.37
+        ],
+        [
+          0.37,
+          0.376,
+          0.377
+        ],
+        [
+          0.392,
+          0.407,
+          0.399
+        ],
+        [
+          0.39,
+          0.392,
+          0.382
+        ]
+      ],
+      "pa": [
+        [
+          6675,
+          10468,
+          15919
+        ],
+        [
+          10708,
+          10176,
+          10104
+        ],
+        [
+          11600,
+          9627,
+          9502
+        ],
+        [
+          12657,
+          13081,
+          9203
+        ],
+        [
+          11870,
+          12319,
+          7120
+        ]
+      ],
+      "mean_la": [
+        [
+          7.36,
+          7.01,
+          6.68
+        ],
+        [
+          10.97,
+          11.03,
+          11.02
+        ],
+        [
+          13.32,
+          13.68,
+          13.45
+        ],
+        [
+          15.76,
+          15.97,
+          15.98
+        ],
+        [
+          20.33,
+          19.29,
+          19.38
+        ]
+      ],
+      "n": [
+        [
+          15,
+          23,
+          35
+        ],
+        [
+          24,
+          23,
+          25
+        ],
+        [
+          26,
+          23,
+          23
+        ],
+        [
+          27,
+          26,
+          19
+        ],
+        [
+          30,
+          28,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "sw_bat_2026",
+      "cell": "same, 2026 alone",
+      "rows": {
+        "label": "mean launch angle quintile (0 = lowest)",
+        "keys": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5"
+        ]
+      },
+      "cols": {
+        "label": "bat speed tercile",
+        "keys": [
+          "low",
+          "middle",
+          "high"
+        ]
+      },
+      "values": [
+        [
+          -8.96,
+          -4.74,
+          5.67
+        ],
+        [
+          0.45,
+          -4.08,
+          8.53
+        ],
+        [
+          -3.58,
+          1.29,
+          2.73
+        ],
+        [
+          -4.31,
+          1.32,
+          9.43
+        ],
+        [
+          1.95,
+          7.02,
+          12.91
+        ]
+      ],
+      "woba_con": [
+        [
+          0.347,
+          0.359,
+          0.404
+        ],
+        [
+          0.351,
+          0.366,
+          0.413
+        ],
+        [
+          0.346,
+          0.383,
+          0.388
+        ],
+        [
+          0.339,
+          0.386,
+          0.415
+        ],
+        [
+          0.351,
+          0.397,
+          0.432
+        ]
+      ],
+      "pa": [
+        [
+          10999,
+          9440,
+          9544
+        ],
+        [
+          12455,
+          9631,
+          12166
+        ],
+        [
+          10610,
+          10633,
+          10742
+        ],
+        [
+          10783,
+          10490,
+          10412
+        ],
+        [
+          9612,
+          11171,
+          14415
+        ]
+      ],
+      "mean_la": [
+        [
+          6.31,
+          7.3,
+          7.18
+        ],
+        [
+          11.41,
+          11.49,
+          11.43
+        ],
+        [
+          13.52,
+          13.52,
+          13.62
+        ],
+        [
+          15.86,
+          16.06,
+          15.99
+        ],
+        [
+          19.34,
+          20.13,
+          19.9
+        ]
+      ],
+      "n": [
+        [
+          27,
+          26,
+          22
+        ],
+        [
+          26,
+          23,
+          25
+        ],
+        [
+          25,
+          26,
+          24
+        ],
+        [
+          25,
+          25,
+          24
+        ],
+        [
+          22,
+          24,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "sw_sprint_2026",
+      "cell": "same, 2026 alone",
+      "rows": {
+        "label": "mean launch angle quintile (0 = lowest)",
+        "keys": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5"
+        ]
+      },
+      "cols": {
+        "label": "sprint speed tercile",
+        "keys": [
+          "low",
+          "middle",
+          "high"
+        ]
+      },
+      "values": [
+        [
+          -3.21,
+          -4.31,
+          -1.94
+        ],
+        [
+          8.86,
+          2.48,
+          -2.5
+        ],
+        [
+          2.53,
+          -2.4,
+          -2.13
+        ],
+        [
+          7.3,
+          -5.44,
+          1.65
+        ],
+        [
+          11.51,
+          6.74,
+          5.16
+        ]
+      ],
+      "woba_con": [
+        [
+          0.347,
+          0.37,
+          0.377
+        ],
+        [
+          0.39,
+          0.366,
+          0.375
+        ],
+        [
+          0.372,
+          0.36,
+          0.383
+        ],
+        [
+          0.38,
+          0.364,
+          0.386
+        ],
+        [
+          0.402,
+          0.396,
+          0.392
+        ]
+      ],
+      "pa": [
+        [
+          7143,
+          9254,
+          13586
+        ],
+        [
+          8747,
+          11337,
+          14168
+        ],
+        [
+          16191,
+          8467,
+          7327
+        ],
+        [
+          13041,
+          8542,
+          10102
+        ],
+        [
+          12756,
+          13074,
+          9368
+        ]
+      ],
+      "mean_la": [
+        [
+          8.04,
+          7.39,
+          5.9
+        ],
+        [
+          11.25,
+          11.5,
+          11.52
+        ],
+        [
+          13.58,
+          13.61,
+          13.43
+        ],
+        [
+          15.78,
+          16.03,
+          16.16
+        ],
+        [
+          20.29,
+          19.69,
+          19.38
+        ]
+      ],
+      "n": [
+        [
+          18,
+          25,
+          32
+        ],
+        [
+          19,
+          25,
+          30
+        ],
+        [
+          37,
+          20,
+          18
+        ],
+        [
+          30,
+          21,
+          23
+        ],
+        [
+          26,
+          28,
+          21
+        ]
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "L1.aggressiveness.zone_swing.tiers",
+      "layer": 1,
+      "rating": "Aggressiveness",
+      "kind": "tiers",
+      "stat": "swings per in-zone pitch (heart + shadowIn), bunts out, %: the 10th / 30th / 70th / 90th percentiles",
+      "pop": "bat_all",
+      "n": 1107,
+      "p": {
+        "10": 59.85,
+        "30": 64.71,
+        "70": 70.16,
+        "90": 74.53
+      }
+    },
+    {
+      "id": "L1.aggressiveness.fp_swing.tiers",
+      "layer": 1,
+      "rating": "Aggressiveness",
+      "kind": "tiers",
+      "stat": "swings per first pitch (0-0 count), bunts out, %: the 10th / 30th / 70th / 90th percentiles",
+      "pop": "bat_all",
+      "n": 1107,
+      "p": {
+        "10": 20.82,
+        "30": 27.2,
+        "70": 36.47,
+        "90": 42.25
+      }
+    },
+    {
+      "id": "L1.aggressiveness.agg_index.tiers",
+      "layer": 1,
+      "rating": "Aggressiveness",
+      "kind": "tiers",
+      "stat": "mean of z(zone swing %) and z(first-pitch swing %) within season, z: the 10th / 30th / 70th / 90th percentiles",
+      "pop": "bat_all",
+      "n": 1107,
+      "p": {
+        "10": -1.31,
+        "30": -0.5,
+        "70": 0.56,
+        "90": 1.2
+      }
+    },
+    {
+      "id": "L1.swing_path.attack_angle.tiers",
+      "layer": 1,
+      "rating": "Swing Path",
+      "kind": "tiers",
+      "stat": "mean attack angle, competitive swings, deg: the 10th / 30th / 70th / 90th percentiles",
+      "pop": "bat_all",
+      "n": 1107,
+      "p": {
+        "10": 5.76,
+        "30": 8.21,
+        "70": 11.66,
+        "90": 14.53
+      }
+    },
+    {
+      "id": "L1.swing_path.la.tiers",
+      "layer": 1,
+      "rating": "Swing Path",
+      "kind": "tiers",
+      "stat": "mean launch angle, balls in play, deg: the 10th / 30th / 70th / 90th percentiles",
+      "pop": "bat_all",
+      "n": 1107,
+      "p": {
+        "10": 7.46,
+        "30": 11.2,
+        "70": 15.76,
+        "90": 19.2
+      }
+    },
+    {
+      "id": "L1.swing_path.pull.tiers",
+      "layer": 1,
+      "rating": "Swing Path",
+      "kind": "tiers",
+      "stat": "pull share (spray 15+ deg to the pull side), balls in play, %: the 10th / 30th / 70th / 90th percentiles",
+      "pop": "bat_all",
+      "n": 1107,
+      "p": {
+        "10": 32.46,
+        "30": 36.72,
+        "70": 43.12,
+        "90": 47.86
+      }
+    },
+    {
+      "id": "L2.discipline_x_vision.vision_odds_ratio",
+      "layer": 2,
+      "rating": "Recognition",
+      "kind": "ratio",
+      "stat": "odds ratio of chasing an off-speed pitch off the plate, gap tercile V3 over V1, within each Discipline tercile (2025; 2024 and 2026 in the JSON)",
+      "pop": "lay",
+      "n": 158802,
+      "value": [
+        1.4,
+        1.346,
+        1.382
+      ],
+      "ci": [
+        [
+          1.25,
+          1.573
+        ],
+        [
+          1.217,
+          1.465
+        ],
+        [
+          1.25,
+          1.539
+        ]
+      ]
+    },
+    {
+      "id": "L1.aggressiveness.zone_swing_chase_r",
+      "layer": 1,
+      "rating": "Aggressiveness",
+      "kind": "slope",
+      "stat": "corr(zone swing %, chase %), batter-seasons (the lean's target; engine in the metric)",
+      "pop": "bat25",
+      "n": 362,
+      "value": 0.532,
+      "ci": [
+        0.451,
+        0.606
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-LAY",
+      "question": "Is layOff a real interaction of Discipline and Vision (lift over log5 on off-speed pitches off the plate)?",
+      "rule": "on a corner cell of the 3 x 3: the 2025 lift's 95% interval excludes 1, |lift - 1| >= 0.05, and 2026's lift is on the same side of 1; 1,000+ pitches in the cell (inconclusive if only that fails)",
+      "value": 0.054,
+      "n": 69458,
+      "season": 2025,
+      "replicated": true,
+      "verdict": "pass",
+      "consequence": "pass: layOff is a function of both ratings (the table is the target); fail: layOff may stay a plain function of Recognition"
+    },
+    {
+      "id": "G-AGG",
+      "question": "GEN.aggLean: do MLB hitters who chase more also swing more at strikes beyond the engine, so low Discipline should lean Aggressive, and by how much?",
+      "rule": "MLB corr(zone swing %, chase %) in 2025 has its 95% interval's lower end above 0.30 and above the engine's upper end, and the same in 2026; the lean's sign is the sign of (MLB r - engine r); n >= 150 each (inconclusive if only n fails)",
+      "value": 0.532,
+      "ci": [
+        0.451,
+        0.606
+      ],
+      "n": 362,
+      "season": 2025,
+      "replicated": true,
+      "verdict": "pass",
+      "consequence": "pass: aggLean > 0 (low Discipline leans Aggressive) sized to close the gap (MLB r minus the engine's); fail: aggLean stays 0"
+    },
+    {
+      "id": "B4-SWPATH",
+      "question": "Is Swing Path about value-neutral at average power and speed, paying off with power (Lift) and speed (Ground-ball)?",
+      "rule": "runs per 600 PA per SD of launch angle, pooled 2024-26, player-clustered bootstrap: C1 middle terciles |slope| < 2; C2 high minus low bat speed >= 2 with the interval above 0; C3 fast minus slow sprint <= -2 with the interval below 0; the contrasts keep their signs in 2025 and 2026 alone; groups 150+ batter-seasons (any contradicted: fail)",
+      "value": -1.69,
+      "ci": [
+        -4.73,
+        1.21
+      ],
+      "n": 1107,
+      "season": 2025,
+      "replicated": false,
+      "verdict": "fail",
+      "consequence": "pass: the owner's Swing path payoffs (Lift with Raw Power, Ground-ball with Speed, Level safe) match MLB; fail: resize the payoffs to the slopes here"
+    }
+  ],
+  "notes": [
+    "Every r, slope and lift carries n: batter-seasons unless the population says otherwise; the G-LAY cells count off-speed pitches off the plate (n) and distinct hitters (batters).",
+    "The engine's seasons are new leagues, so it has no year-to-year; its split-half and tiers are in each metric's engine field. The engine cache has no run values or bat tracking, so the Swing Path value tables are MLB only.",
+    "The G-LAY cells use three disjoint thirds of each hitter's games (Discipline, Vision and the outcome), rotated three ways and pooled.",
+    "Sprint speed joins the lb leaderboards by numeric ID; nothing per player is kept."
+  ]
+}

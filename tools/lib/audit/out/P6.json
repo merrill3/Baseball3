@@ -1,0 +1,2958 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "P6",
+  "title": "Velocity and speed separation",
+  "built": "2026-12-11",
+  "code": {
+    "commit": "a6b50ed",
+    "command": "node tools/audit.js run P6 --cache=CACHE --engine=ECACHE"
+  },
+  "inputs": {
+    "sets": [
+      "sc2024",
+      "sc2025",
+      "sc2026"
+    ],
+    "manifest": "sha256:d99d327620f3395044255b2a7d6f5238a2dac73611e903f7ec8841f6d7aa8c4e",
+    "engine_manifest": "sha256:c36ae84ea91974548904e2accc219e4a103bc983dc041ee1deed6a6ca0ea338d",
+    "seed": 20261213
+  },
+  "populations": [
+    {
+      "id": "pit24",
+      "unit": "pitcher-season",
+      "filter": "2024, 250+ PA and 100+ pitches of the primary fastball (the more-thrown of FF and SI, else FC)",
+      "n": 275
+    },
+    {
+      "id": "pit25",
+      "unit": "pitcher-season",
+      "filter": "2025, 250+ PA and 100+ pitches of the primary fastball (the more-thrown of FF and SI, else FC)",
+      "n": 288
+    },
+    {
+      "id": "pit26",
+      "unit": "pitcher-season",
+      "filter": "2026, 250+ PA and 100+ pitches of the primary fastball (the more-thrown of FF and SI, else FC)",
+      "n": 277
+    },
+    {
+      "id": "pair2024",
+      "unit": "pitcher-season pair",
+      "filter": "2024 -> 2025, both seasons qualifying",
+      "n": 162
+    },
+    {
+      "id": "pair2025",
+      "unit": "pitcher-season pair",
+      "filter": "2025 -> 2026, both seasons qualifying",
+      "n": 172
+    },
+    {
+      "id": "games2024",
+      "unit": "pitcher-game",
+      "filter": "2024, qualifying pitcher-seasons, games with 10+ pitches of the primary fastball",
+      "n": 6118
+    },
+    {
+      "id": "games2025",
+      "unit": "pitcher-game",
+      "filter": "2025, qualifying pitcher-seasons, games with 10+ pitches of the primary fastball",
+      "n": 6150
+    },
+    {
+      "id": "games2026",
+      "unit": "pitcher-game",
+      "filter": "2026, qualifying pitcher-seasons, games with 10+ pitches of the primary fastball",
+      "n": 6222
+    },
+    {
+      "id": "sec2024",
+      "unit": "swing at a secondary pitch (SL, ST, CU, CH, FS)",
+      "filter": "2024, qualifying pitcher-seasons (250+ PA), all inputs present, cells of 30+ swings",
+      "n": 99850
+    },
+    {
+      "id": "sec2025",
+      "unit": "swing at a secondary pitch (SL, ST, CU, CH, FS)",
+      "filter": "2025, qualifying pitcher-seasons (250+ PA), all inputs present, cells of 30+ swings",
+      "n": 105853
+    },
+    {
+      "id": "sec2026",
+      "unit": "swing at a secondary pitch (SL, ST, CU, CH, FS)",
+      "filter": "2026, qualifying pitcher-seasons (250+ PA), all inputs present, cells of 30+ swings",
+      "n": 104432
+    },
+    {
+      "id": "eng2027",
+      "unit": "pitcher-season",
+      "filter": "engine 2027, 250+ PA and 100+ pitches of the primary fastball",
+      "n": 249
+    },
+    {
+      "id": "eng2028",
+      "unit": "pitcher-season",
+      "filter": "engine 2028, 250+ PA and 100+ pitches of the primary fastball",
+      "n": 265
+    }
+  ],
+  "metrics": {
+    "velo_slopes": {
+      "def": "slope of each outcome on the primary fastball's mean speed, per mph: across pitchers, the same pitcher season to season (first differences), the same pitcher game to game (weighted within pitcher-season)",
+      "unit": "outcome unit per mph",
+      "pop": "pit25",
+      "mlb": {
+        "across": {
+          "2024": {
+            "whiff": {
+              "b": 1.0373,
+              "n": 275,
+              "ci": [
+                0.8483,
+                1.254
+              ],
+              "r": 0.538
+            },
+            "whiff_sp": {
+              "b": 1.0249,
+              "n": 164,
+              "ci": [
+                0.7606,
+                1.2778
+              ],
+              "r": 0.535
+            },
+            "whiff_rp": {
+              "b": 0.9566,
+              "n": 111,
+              "ci": [
+                0.6932,
+                1.2885
+              ],
+              "r": 0.506
+            },
+            "chase": {
+              "b": 0.2367,
+              "n": 275,
+              "ci": [
+                0.0968,
+                0.3835
+              ],
+              "r": 0.191
+            },
+            "k": {
+              "b": 1.0154,
+              "n": 275,
+              "ci": [
+                0.7972,
+                1.26
+              ],
+              "r": 0.495
+            },
+            "bb": {
+              "b": 0.1837,
+              "n": 275,
+              "ci": [
+                0.0575,
+                0.2914
+              ],
+              "r": 0.198
+            },
+            "ev": {
+              "b": 0.0511,
+              "n": 275,
+              "ci": [
+                -0.049,
+                0.1345
+              ],
+              "r": 0.087
+            },
+            "rv": {
+              "b": 0.0791,
+              "n": 275,
+              "ci": [
+                0.0438,
+                0.1207
+              ],
+              "r": 0.263
+            }
+          },
+          "2025": {
+            "whiff": {
+              "b": 0.8556,
+              "n": 288,
+              "ci": [
+                0.6747,
+                1.0549
+              ],
+              "r": 0.422
+            },
+            "whiff_sp": {
+              "b": 0.8838,
+              "n": 170,
+              "ci": [
+                0.6518,
+                1.1351
+              ],
+              "r": 0.455
+            },
+            "whiff_rp": {
+              "b": 0.6941,
+              "n": 118,
+              "ci": [
+                0.3327,
+                1.002
+              ],
+              "r": 0.339
+            },
+            "chase": {
+              "b": 0.2473,
+              "n": 288,
+              "ci": [
+                0.1017,
+                0.3921
+              ],
+              "r": 0.201
+            },
+            "k": {
+              "b": 0.9361,
+              "n": 288,
+              "ci": [
+                0.7454,
+                1.132
+              ],
+              "r": 0.448
+            },
+            "bb": {
+              "b": 0.2088,
+              "n": 288,
+              "ci": [
+                0.1013,
+                0.3011
+              ],
+              "r": 0.24
+            },
+            "ev": {
+              "b": 0.0649,
+              "n": 288,
+              "ci": [
+                -0.0264,
+                0.151
+              ],
+              "r": 0.099
+            },
+            "rv": {
+              "b": 0.0693,
+              "n": 288,
+              "ci": [
+                0.0246,
+                0.1192
+              ],
+              "r": 0.218
+            }
+          },
+          "2026": {
+            "whiff": {
+              "b": 0.9736,
+              "n": 277,
+              "ci": [
+                0.7528,
+                1.1982
+              ],
+              "r": 0.495
+            },
+            "whiff_sp": {
+              "b": 0.9979,
+              "n": 167,
+              "ci": [
+                0.7228,
+                1.2688
+              ],
+              "r": 0.509
+            },
+            "whiff_rp": {
+              "b": 0.8876,
+              "n": 110,
+              "ci": [
+                0.52,
+                1.2667
+              ],
+              "r": 0.462
+            },
+            "chase": {
+              "b": 0.3477,
+              "n": 277,
+              "ci": [
+                0.2022,
+                0.4907
+              ],
+              "r": 0.254
+            },
+            "k": {
+              "b": 1.148,
+              "n": 277,
+              "ci": [
+                0.9159,
+                1.4526
+              ],
+              "r": 0.524
+            },
+            "bb": {
+              "b": 0.1556,
+              "n": 277,
+              "ci": [
+                0.0509,
+                0.265
+              ],
+              "r": 0.161
+            },
+            "ev": {
+              "b": 0.0895,
+              "n": 277,
+              "ci": [
+                -0.0215,
+                0.2008
+              ],
+              "r": 0.133
+            },
+            "rv": {
+              "b": 0.0778,
+              "n": 277,
+              "ci": [
+                0.0341,
+                0.1229
+              ],
+              "r": 0.255
+            }
+          }
+        },
+        "y2y": {
+          "2024": {
+            "n": 162,
+            "sd_dvel": 0.823,
+            "whiff": {
+              "b": 1.6434,
+              "n": 162,
+              "ci": [
+                1.0325,
+                2.2182
+              ],
+              "r": 0.431
+            },
+            "chase": {
+              "b": 0.7732,
+              "n": 162,
+              "ci": [
+                0.1376,
+                1.4443
+              ],
+              "r": 0.241
+            },
+            "k": {
+              "b": 1.6135,
+              "n": 162,
+              "ci": [
+                1.0102,
+                2.264
+              ],
+              "r": 0.36
+            },
+            "bb": {
+              "b": -0.3284,
+              "n": 162,
+              "ci": [
+                -0.6143,
+                -0.0334
+              ],
+              "r": -0.14
+            },
+            "ev": {
+              "b": -0.296,
+              "n": 162,
+              "ci": [
+                -0.6757,
+                0.0562
+              ],
+              "r": -0.163
+            },
+            "rv": {
+              "b": 0.2497,
+              "n": 162,
+              "ci": [
+                0.0811,
+                0.4299
+              ],
+              "r": 0.231
+            }
+          },
+          "2025": {
+            "n": 172,
+            "sd_dvel": 0.804,
+            "whiff": {
+              "b": 1.6752,
+              "n": 172,
+              "ci": [
+                1.1668,
+                2.1814
+              ],
+              "r": 0.428
+            },
+            "chase": {
+              "b": 0.698,
+              "n": 172,
+              "ci": [
+                0.1181,
+                1.2167
+              ],
+              "r": 0.198
+            },
+            "k": {
+              "b": 1.939,
+              "n": 172,
+              "ci": [
+                1.3211,
+                2.5488
+              ],
+              "r": 0.408
+            },
+            "bb": {
+              "b": -0.3143,
+              "n": 172,
+              "ci": [
+                -0.6729,
+                0.028
+              ],
+              "r": -0.138
+            },
+            "ev": {
+              "b": 0.0299,
+              "n": 172,
+              "ci": [
+                -0.2254,
+                0.2813
+              ],
+              "r": 0.017
+            },
+            "rv": {
+              "b": 0.1578,
+              "n": 172,
+              "ci": [
+                0.0133,
+                0.3015
+              ],
+              "r": 0.163
+            }
+          }
+        },
+        "game": {
+          "2024": {
+            "whiff": {
+              "b": 1.499,
+              "n": 274,
+              "games": 6118,
+              "ci": [
+                1.1885,
+                1.8625
+              ]
+            },
+            "chase": {
+              "b": 0.9229,
+              "n": 274,
+              "games": 6118,
+              "ci": [
+                0.5874,
+                1.256
+              ]
+            },
+            "k": {
+              "b": 2.2452,
+              "n": 274,
+              "games": 6118,
+              "ci": [
+                1.8037,
+                2.6458
+              ]
+            },
+            "bb": {
+              "b": -0.4738,
+              "n": 274,
+              "games": 6118,
+              "ci": [
+                -0.7399,
+                -0.2362
+              ]
+            },
+            "ev": {
+              "b": -0.0246,
+              "n": 274,
+              "games": 6118,
+              "ci": [
+                -0.2093,
+                0.1522
+              ]
+            },
+            "rv": {
+              "b": 0.2918,
+              "n": 274,
+              "games": 6118,
+              "ci": [
+                0.1689,
+                0.4111
+              ]
+            }
+          },
+          "2025": {
+            "whiff": {
+              "b": 1.4655,
+              "n": 286,
+              "games": 6150,
+              "ci": [
+                1.1339,
+                1.7839
+              ]
+            },
+            "chase": {
+              "b": 1.1138,
+              "n": 286,
+              "games": 6150,
+              "ci": [
+                0.8196,
+                1.3952
+              ]
+            },
+            "k": {
+              "b": 2.3885,
+              "n": 286,
+              "games": 6150,
+              "ci": [
+                1.9814,
+                2.7859
+              ]
+            },
+            "bb": {
+              "b": -0.4412,
+              "n": 286,
+              "games": 6150,
+              "ci": [
+                -0.7208,
+                -0.1473
+              ]
+            },
+            "ev": {
+              "b": -0.0919,
+              "n": 286,
+              "games": 6150,
+              "ci": [
+                -0.2697,
+                0.0728
+              ]
+            },
+            "rv": {
+              "b": 0.2179,
+              "n": 286,
+              "games": 6150,
+              "ci": [
+                0.1082,
+                0.3323
+              ]
+            }
+          },
+          "2026": {
+            "whiff": {
+              "b": 1.6734,
+              "n": 275,
+              "games": 6222,
+              "ci": [
+                1.3219,
+                2.0605
+              ]
+            },
+            "chase": {
+              "b": 1.1783,
+              "n": 275,
+              "games": 6222,
+              "ci": [
+                0.8767,
+                1.4804
+              ]
+            },
+            "k": {
+              "b": 2.4978,
+              "n": 275,
+              "games": 6222,
+              "ci": [
+                2.1246,
+                2.8841
+              ]
+            },
+            "bb": {
+              "b": -0.618,
+              "n": 275,
+              "games": 6222,
+              "ci": [
+                -0.8448,
+                -0.3995
+              ]
+            },
+            "ev": {
+              "b": -0.0615,
+              "n": 275,
+              "games": 6222,
+              "ci": [
+                -0.2382,
+                0.1001
+              ]
+            },
+            "rv": {
+              "b": 0.3084,
+              "n": 275,
+              "games": 6222,
+              "ci": [
+                0.1986,
+                0.4203
+              ]
+            }
+          }
+        },
+        "velocity": {
+          "2024": {
+            "n": 275,
+            "sd": 2.473,
+            "mean": 93.946,
+            "game_sd": 0.687,
+            "game_n": 6118
+          },
+          "2025": {
+            "n": 288,
+            "sd": 2.413,
+            "mean": 94.241,
+            "game_sd": 0.684,
+            "game_n": 6150
+          },
+          "2026": {
+            "n": 277,
+            "sd": 2.317,
+            "mean": 94.527,
+            "game_sd": 0.697,
+            "game_n": 6222
+          }
+        }
+      },
+      "engine": {
+        "years": [
+          2027,
+          2028
+        ],
+        "across": {
+          "2027": {
+            "whiff": {
+              "b": 1.071,
+              "n": 249,
+              "ci": [
+                0.8789,
+                1.2873
+              ],
+              "r": 0.489
+            },
+            "whiff_sp": {
+              "b": 1.0015,
+              "n": 182,
+              "ci": [
+                0.8188,
+                1.2213
+              ],
+              "r": 0.522
+            },
+            "whiff_rp": {
+              "b": 1.3566,
+              "n": 67,
+              "ci": [
+                0.7532,
+                1.9068
+              ],
+              "r": 0.461
+            },
+            "chase": {
+              "b": 0.5316,
+              "n": 249,
+              "ci": [
+                0.3504,
+                0.7417
+              ],
+              "r": 0.331
+            },
+            "k": {
+              "b": 1.4763,
+              "n": 249,
+              "ci": [
+                1.28,
+                1.7199
+              ],
+              "r": 0.616
+            },
+            "bb": {
+              "b": -0.1424,
+              "n": 249,
+              "ci": [
+                -0.2621,
+                -0.0159
+              ],
+              "r": -0.127
+            },
+            "ev": {
+              "b": -0.0648,
+              "n": 249,
+              "ci": [
+                -0.1589,
+                0.0321
+              ],
+              "r": -0.081
+            }
+          },
+          "2028": {
+            "whiff": {
+              "b": 1.0926,
+              "n": 265,
+              "ci": [
+                0.8666,
+                1.3113
+              ],
+              "r": 0.493
+            },
+            "whiff_sp": {
+              "b": 0.9985,
+              "n": 188,
+              "ci": [
+                0.7502,
+                1.2562
+              ],
+              "r": 0.523
+            },
+            "whiff_rp": {
+              "b": 1.4777,
+              "n": 77,
+              "ci": [
+                0.8968,
+                2.1127
+              ],
+              "r": 0.466
+            },
+            "chase": {
+              "b": 0.6545,
+              "n": 265,
+              "ci": [
+                0.4496,
+                0.8532
+              ],
+              "r": 0.383
+            },
+            "k": {
+              "b": 1.5228,
+              "n": 265,
+              "ci": [
+                1.2847,
+                1.7615
+              ],
+              "r": 0.634
+            },
+            "bb": {
+              "b": -0.2437,
+              "n": 265,
+              "ci": [
+                -0.3867,
+                -0.0989
+              ],
+              "r": -0.203
+            },
+            "ev": {
+              "b": -0.0614,
+              "n": 265,
+              "ci": [
+                -0.1665,
+                0.0373
+              ],
+              "r": -0.074
+            }
+          }
+        },
+        "game": {
+          "2027": {
+            "whiff": {
+              "b": -0.0044,
+              "n": 249,
+              "games": 6162,
+              "ci": [
+                -1.0366,
+                1.0967
+              ]
+            },
+            "chase": {
+              "b": 0.7807,
+              "n": 249,
+              "games": 6162,
+              "ci": [
+                -0.5124,
+                1.7348
+              ]
+            },
+            "k": {
+              "b": -1.2739,
+              "n": 249,
+              "games": 6162,
+              "ci": [
+                -2.9947,
+                -0.0157
+              ]
+            },
+            "bb": {
+              "b": -0.8783,
+              "n": 249,
+              "games": 6162,
+              "ci": [
+                -1.836,
+                0.1103
+              ]
+            },
+            "ev": {
+              "b": 0.2849,
+              "n": 249,
+              "games": 6162,
+              "ci": [
+                -0.1987,
+                0.9185
+              ]
+            }
+          },
+          "2028": {
+            "whiff": {
+              "b": -0.3258,
+              "n": 264,
+              "games": 6468,
+              "ci": [
+                -1.5432,
+                0.8981
+              ]
+            },
+            "chase": {
+              "b": -0.8889,
+              "n": 264,
+              "games": 6468,
+              "ci": [
+                -2.3871,
+                0.6851
+              ]
+            },
+            "k": {
+              "b": -1.4438,
+              "n": 264,
+              "games": 6468,
+              "ci": [
+                -3.0523,
+                0.3656
+              ]
+            },
+            "bb": {
+              "b": -0.9491,
+              "n": 264,
+              "games": 6468,
+              "ci": [
+                -2.1837,
+                0.3043
+              ]
+            },
+            "ev": {
+              "b": -0.0528,
+              "n": 264,
+              "games": 6468,
+              "ci": [
+                -0.7592,
+                0.6078
+              ]
+            }
+          }
+        },
+        "velocity": {
+          "2027": {
+            "n": 249,
+            "sd": 2.152,
+            "mean": 92.492,
+            "game_sd": 0.173,
+            "game_n": 6162
+          },
+          "2028": {
+            "n": 265,
+            "sd": 2.033,
+            "mean": 92.934,
+            "game_sd": 0.157,
+            "game_n": 6468
+          }
+        },
+        "note": "each engine season is a new league, so no season-to-season pairs; no run value"
+      }
+    },
+    "perceived_speed": {
+      "def": "effective minus release speed of the primary fastball per foot of extension, per pitcher-season (100+ pitches with both)",
+      "unit": "mph per ft",
+      "pop": "pit25",
+      "mlb": {
+        "2024": {
+          "per_ft": {
+            "b": 1.7201,
+            "n": 275,
+            "ci": [
+              1.6631,
+              1.7815
+            ],
+            "r": 0.969
+          },
+          "n": 275,
+          "mean_ext": 6.488,
+          "mean_gain": 0.294,
+          "controlling_speed": {
+            "b_ext": 1.7197,
+            "b_speed": 0.0007,
+            "n": 275
+          },
+          "theory": 1.739
+        },
+        "2025": {
+          "per_ft": {
+            "b": 1.6761,
+            "n": 288,
+            "ci": [
+              1.6184,
+              1.7298
+            ],
+            "r": 0.969
+          },
+          "n": 288,
+          "mean_ext": 6.438,
+          "mean_gain": 0.097,
+          "controlling_speed": {
+            "b_ext": 1.6758,
+            "b_speed": 0.0032,
+            "n": 288
+          },
+          "theory": 1.743
+        },
+        "2026": {
+          "per_ft": {
+            "b": 1.7246,
+            "n": 277,
+            "ci": [
+              1.6808,
+              1.7669
+            ],
+            "r": 0.973
+          },
+          "n": 277,
+          "mean_ext": 6.458,
+          "mean_gain": 0.229,
+          "controlling_speed": {
+            "b_ext": 1.7237,
+            "b_speed": 0.0021,
+            "n": 277
+          },
+          "theory": 1.749
+        }
+      }
+    },
+    "multivariate": {
+      "def": "actual run value per 100 pitches (pitcher's view) on the primary fastball's speed (mph), X2's movement term (Stuff with speed and speed gap set to the group center), X2's Location term, and a starter dummy (M4); same season and next season",
+      "unit": "runs / 100 pitches per mph",
+      "pop": "pit25",
+      "same": {
+        "2024": {
+          "M1": {
+            "b_vel": 0.0781,
+            "ci": [
+              0.0396,
+              0.1228
+            ],
+            "n": 275,
+            "coef": {},
+            "sd_vel": 2.473
+          },
+          "M2": {
+            "b_vel": 0.0807,
+            "ci": [
+              0.0463,
+              0.1146
+            ],
+            "n": 275,
+            "coef": {
+              "ns": 1.2963
+            },
+            "sd_vel": 2.473
+          },
+          "M3": {
+            "b_vel": 0.0914,
+            "ci": [
+              0.0581,
+              0.1265
+            ],
+            "n": 275,
+            "coef": {
+              "ns": 1.1989,
+              "loc": 0.6999
+            },
+            "sd_vel": 2.473
+          },
+          "M4": {
+            "b_vel": 0.0817,
+            "ci": [
+              0.0495,
+              0.1146
+            ],
+            "n": 275,
+            "coef": {
+              "ns": 1.0316,
+              "loc": 0.7886,
+              "sp": -0.3082
+            },
+            "sd_vel": 2.473
+          }
+        },
+        "2025": {
+          "M1": {
+            "b_vel": 0.0694,
+            "ci": [
+              0.0248,
+              0.117
+            ],
+            "n": 288,
+            "coef": {},
+            "sd_vel": 2.413
+          },
+          "M2": {
+            "b_vel": 0.0745,
+            "ci": [
+              0.0338,
+              0.1197
+            ],
+            "n": 288,
+            "coef": {
+              "ns": 1.2396
+            },
+            "sd_vel": 2.413
+          },
+          "M3": {
+            "b_vel": 0.0821,
+            "ci": [
+              0.0437,
+              0.1276
+            ],
+            "n": 288,
+            "coef": {
+              "ns": 1.1708,
+              "loc": 0.4565
+            },
+            "sd_vel": 2.413
+          },
+          "M4": {
+            "b_vel": 0.0697,
+            "ci": [
+              0.03,
+              0.1135
+            ],
+            "n": 288,
+            "coef": {
+              "ns": 0.9457,
+              "loc": 0.5977,
+              "sp": -0.3521
+            },
+            "sd_vel": 2.413
+          }
+        },
+        "2026": {
+          "M1": {
+            "b_vel": 0.0775,
+            "ci": [
+              0.0321,
+              0.1229
+            ],
+            "n": 277,
+            "coef": {},
+            "sd_vel": 2.317
+          },
+          "M2": {
+            "b_vel": 0.082,
+            "ci": [
+              0.043,
+              0.125
+            ],
+            "n": 277,
+            "coef": {
+              "ns": 0.7562
+            },
+            "sd_vel": 2.317
+          },
+          "M3": {
+            "b_vel": 0.0912,
+            "ci": [
+              0.0534,
+              0.1375
+            ],
+            "n": 277,
+            "coef": {
+              "ns": 0.6988,
+              "loc": 0.3728
+            },
+            "sd_vel": 2.317
+          },
+          "M4": {
+            "b_vel": 0.0856,
+            "ci": [
+              0.0495,
+              0.1268
+            ],
+            "n": 277,
+            "coef": {
+              "ns": 0.4765,
+              "loc": 0.5206,
+              "sp": -0.326
+            },
+            "sd_vel": 2.317
+          }
+        }
+      },
+      "next": {
+        "2024": {
+          "M1": {
+            "b_vel": 0.073,
+            "ci": [
+              0.0044,
+              0.1503
+            ],
+            "n": 162,
+            "coef": {},
+            "sd_vel": 2.498
+          },
+          "M2": {
+            "b_vel": 0.0767,
+            "ci": [
+              0.025,
+              0.1459
+            ],
+            "n": 162,
+            "coef": {
+              "ns": 0.7829
+            },
+            "sd_vel": 2.498
+          },
+          "M3": {
+            "b_vel": 0.0766,
+            "ci": [
+              0.0179,
+              0.1552
+            ],
+            "n": 162,
+            "coef": {
+              "ns": 0.7851,
+              "loc": -0.0115
+            },
+            "sd_vel": 2.498
+          },
+          "M4": {
+            "b_vel": 0.0722,
+            "ci": [
+              0.0211,
+              0.1446
+            ],
+            "n": 162,
+            "coef": {
+              "ns": 0.546,
+              "loc": 0.0313,
+              "sp": -0.3441
+            },
+            "sd_vel": 2.498
+          }
+        },
+        "2025": {
+          "M1": {
+            "b_vel": 0.0696,
+            "ci": [
+              0.0177,
+              0.1388
+            ],
+            "n": 172,
+            "coef": {},
+            "sd_vel": 2.257
+          },
+          "M2": {
+            "b_vel": 0.0742,
+            "ci": [
+              0.0266,
+              0.137
+            ],
+            "n": 172,
+            "coef": {
+              "ns": 0.8641
+            },
+            "sd_vel": 2.257
+          },
+          "M3": {
+            "b_vel": 0.0658,
+            "ci": [
+              0.0167,
+              0.1287
+            ],
+            "n": 172,
+            "coef": {
+              "ns": 0.9691,
+              "loc": -0.4228
+            },
+            "sd_vel": 2.257
+          },
+          "M4": {
+            "b_vel": 0.0591,
+            "ci": [
+              0.0133,
+              0.1194
+            ],
+            "n": 172,
+            "coef": {
+              "ns": 0.7851,
+              "loc": -0.3386,
+              "sp": -0.2883
+            },
+            "sd_vel": 2.257
+          }
+        }
+      },
+      "speed_part_implied_by_X2": {
+        "2024": {
+          "b": 0.0879,
+          "ci": [
+            0.0707,
+            0.106
+          ],
+          "n": 275,
+          "mean_speed_part": 0.0001
+        },
+        "2025": {
+          "b": 0.0918,
+          "ci": [
+            0.0738,
+            0.1088
+          ],
+          "n": 288,
+          "mean_speed_part": 0.0215
+        },
+        "2026": {
+          "b": 0.0981,
+          "ci": [
+            0.075,
+            0.1181
+          ],
+          "n": 277,
+          "mean_speed_part": 0.0526
+        }
+      }
+    },
+    "speed_separation": {
+      "def": "secondaries' whiff per swing and run value on own physics, location and the day's fastball speed; fe = fixed effect per pitcher-season and type (gate), cross = across pitchers with extension, release height and arm angle added",
+      "unit": "beta per mph; lift = 1 + beta x delta / mean",
+      "pop": "sec2025",
+      "delta_mph": 2.413,
+      "results": {
+        "fe.whiff.2024": {
+          "variant": "fe",
+          "outcome": "whiff",
+          "year": 2024,
+          "pooled": {
+            "lift": 1.1192,
+            "ci": [
+              1.0908,
+              1.1469
+            ],
+            "b": 0.0159,
+            "b_ci": [
+              0.0122,
+              0.0197
+            ],
+            "n": 273,
+            "rows": 99850
+          },
+          "types": {
+            "SL": {
+              "b": 0.0159,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.009,
+                0.0228
+              ],
+              "n": 177,
+              "rows": 31980,
+              "mean_y": 0.3373
+            },
+            "ST": {
+              "b": 0.0114,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.001,
+                0.0206
+              ],
+              "n": 98,
+              "rows": 14300,
+              "mean_y": 0.3126
+            },
+            "CU": {
+              "b": 0.0122,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0049,
+                0.0191
+              ],
+              "n": 144,
+              "rows": 18432,
+              "mean_y": 0.3144
+            },
+            "CH": {
+              "b": 0.0213,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0125,
+                0.0306
+              ],
+              "n": 169,
+              "rows": 26496,
+              "mean_y": 0.3117
+            },
+            "FS": {
+              "b": 0.0153,
+              "per": "whiff per swing per mph",
+              "ci": [
+                -0.0019,
+                0.0326
+              ],
+              "n": 45,
+              "rows": 8642,
+              "mean_y": 0.3486
+            }
+          }
+        },
+        "fe.whiff.2025": {
+          "variant": "fe",
+          "outcome": "whiff",
+          "year": 2025,
+          "pooled": {
+            "lift": 1.1293,
+            "ci": [
+              1.0972,
+              1.1632
+            ],
+            "b": 0.0173,
+            "b_ci": [
+              0.013,
+              0.0218
+            ],
+            "n": 288,
+            "rows": 105853
+          },
+          "types": {
+            "SL": {
+              "b": 0.0174,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0103,
+                0.0248
+              ],
+              "n": 191,
+              "rows": 33422,
+              "mean_y": 0.33
+            },
+            "ST": {
+              "b": 0.0086,
+              "per": "whiff per swing per mph",
+              "ci": [
+                -0.0024,
+                0.0196
+              ],
+              "n": 113,
+              "rows": 16077,
+              "mean_y": 0.3165
+            },
+            "CU": {
+              "b": 0.018,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0074,
+                0.0283
+              ],
+              "n": 150,
+              "rows": 20119,
+              "mean_y": 0.3256
+            },
+            "CH": {
+              "b": 0.0206,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0126,
+                0.0295
+              ],
+              "n": 183,
+              "rows": 27866,
+              "mean_y": 0.3124
+            },
+            "FS": {
+              "b": 0.0209,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0004,
+                0.0449
+              ],
+              "n": 51,
+              "rows": 8369,
+              "mean_y": 0.3317
+            }
+          }
+        },
+        "fe.whiff.2026": {
+          "variant": "fe",
+          "outcome": "whiff",
+          "year": 2026,
+          "pooled": {
+            "lift": 1.1245,
+            "ci": [
+              1.0923,
+              1.1532
+            ],
+            "b": 0.0168,
+            "b_ci": [
+              0.0124,
+              0.0206
+            ],
+            "n": 276,
+            "rows": 104432
+          },
+          "types": {
+            "SL": {
+              "b": 0.0175,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.011,
+                0.0243
+              ],
+              "n": 181,
+              "rows": 29539,
+              "mean_y": 0.3365
+            },
+            "ST": {
+              "b": 0.0138,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0046,
+                0.0222
+              ],
+              "n": 123,
+              "rows": 17329,
+              "mean_y": 0.3144
+            },
+            "CU": {
+              "b": 0.0103,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0014,
+                0.0196
+              ],
+              "n": 155,
+              "rows": 18769,
+              "mean_y": 0.3171
+            },
+            "CH": {
+              "b": 0.0198,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0113,
+                0.029
+              ],
+              "n": 183,
+              "rows": 29905,
+              "mean_y": 0.3163
+            },
+            "FS": {
+              "b": 0.0237,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0095,
+                0.0373
+              ],
+              "n": 46,
+              "rows": 8890,
+              "mean_y": 0.3453
+            }
+          }
+        },
+        "fe.rv.2024": {
+          "variant": "fe",
+          "outcome": "rv",
+          "year": 2024,
+          "pooled": {
+            "lift": 0.1529,
+            "ci": [
+              0.0088,
+              0.2983
+            ],
+            "b": 0.0015,
+            "b_ci": [
+              0.0001,
+              0.003
+            ],
+            "n": 276,
+            "rows": 210370
+          },
+          "types": {
+            "SL": {
+              "b": 0.0026,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0001,
+                0.005
+              ],
+              "n": 193,
+              "rows": 65068,
+              "mean_y": 0.0036
+            },
+            "ST": {
+              "b": -0.0014,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0052,
+                0.0024
+              ],
+              "n": 107,
+              "rows": 31482,
+              "mean_y": 0.0024
+            },
+            "CU": {
+              "b": 0.0026,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0001,
+                0.0055
+              ],
+              "n": 161,
+              "rows": 44292,
+              "mean_y": -0.0006
+            },
+            "CH": {
+              "b": 0.0007,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0022,
+                0.0038
+              ],
+              "n": 187,
+              "rows": 52930,
+              "mean_y": 0
+            },
+            "FS": {
+              "b": 0.0028,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0022,
+                0.0077
+              ],
+              "n": 48,
+              "rows": 16598,
+              "mean_y": 0.0036
+            }
+          }
+        },
+        "fe.rv.2025": {
+          "variant": "fe",
+          "outcome": "rv",
+          "year": 2025,
+          "pooled": {
+            "lift": 0.0903,
+            "ci": [
+              -0.0475,
+              0.2348
+            ],
+            "b": 0.0009,
+            "b_ci": [
+              -0.0005,
+              0.0023
+            ],
+            "n": 288,
+            "rows": 223549
+          },
+          "types": {
+            "SL": {
+              "b": -0.0009,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0036,
+                0.0023
+              ],
+              "n": 200,
+              "rows": 67972,
+              "mean_y": 0.0023
+            },
+            "ST": {
+              "b": -0.0028,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0062,
+                0.0011
+              ],
+              "n": 121,
+              "rows": 35713,
+              "mean_y": 0.0016
+            },
+            "CU": {
+              "b": 0.0035,
+              "per": "runs per pitch per mph",
+              "ci": [
+                0.001,
+                0.0062
+              ],
+              "n": 170,
+              "rows": 48627,
+              "mean_y": -0.0014
+            },
+            "CH": {
+              "b": 0.0025,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0001,
+                0.005
+              ],
+              "n": 200,
+              "rows": 55413,
+              "mean_y": 0.0005
+            },
+            "FS": {
+              "b": 0.0034,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0022,
+                0.0096
+              ],
+              "n": 53,
+              "rows": 15824,
+              "mean_y": 0.0012
+            }
+          }
+        },
+        "fe.rv.2026": {
+          "variant": "fe",
+          "outcome": "rv",
+          "year": 2026,
+          "pooled": {
+            "lift": 0.1541,
+            "ci": [
+              0.0075,
+              0.3001
+            ],
+            "b": 0.0015,
+            "b_ci": [
+              0.0001,
+              0.003
+            ],
+            "n": 276,
+            "rows": 222979
+          },
+          "types": {
+            "SL": {
+              "b": -0.0002,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.003,
+                0.0028
+              ],
+              "n": 190,
+              "rows": 60814,
+              "mean_y": 0.0027
+            },
+            "ST": {
+              "b": 0.0035,
+              "per": "runs per pitch per mph",
+              "ci": [
+                0.0003,
+                0.0068
+              ],
+              "n": 130,
+              "rows": 38751,
+              "mean_y": 0.0019
+            },
+            "CU": {
+              "b": -0.0004,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0032,
+                0.0022
+              ],
+              "n": 173,
+              "rows": 46264,
+              "mean_y": -0.0015
+            },
+            "CH": {
+              "b": 0.0026,
+              "per": "runs per pitch per mph",
+              "ci": [
+                0.0003,
+                0.0053
+              ],
+              "n": 199,
+              "rows": 59784,
+              "mean_y": 0.0012
+            },
+            "FS": {
+              "b": 0.0046,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0013,
+                0.0101
+              ],
+              "n": 49,
+              "rows": 17366,
+              "mean_y": 0.0036
+            }
+          }
+        },
+        "cross.whiff.2024": {
+          "variant": "cross",
+          "outcome": "whiff",
+          "year": 2024,
+          "pooled": {
+            "lift": 1.1281,
+            "ci": [
+              1.1099,
+              1.15
+            ],
+            "b": 0.0171,
+            "b_ci": [
+              0.0147,
+              0.02
+            ],
+            "n": 277,
+            "rows": 101384
+          },
+          "types": {
+            "SL": {
+              "b": 0.0176,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0138,
+                0.0216
+              ],
+              "n": 212,
+              "rows": 32343,
+              "mean_y": 0.337
+            },
+            "ST": {
+              "b": 0.0124,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0064,
+                0.0192
+              ],
+              "n": 115,
+              "rows": 14532,
+              "mean_y": 0.3121
+            },
+            "CU": {
+              "b": 0.0102,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0058,
+                0.0152
+              ],
+              "n": 174,
+              "rows": 18761,
+              "mean_y": 0.3146
+            },
+            "CH": {
+              "b": 0.023,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0179,
+                0.0289
+              ],
+              "n": 201,
+              "rows": 27013,
+              "mean_y": 0.3103
+            },
+            "FS": {
+              "b": 0.0197,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0082,
+                0.0307
+              ],
+              "n": 53,
+              "rows": 8735,
+              "mean_y": 0.3472
+            }
+          }
+        },
+        "cross.whiff.2025": {
+          "variant": "cross",
+          "outcome": "whiff",
+          "year": 2025,
+          "pooled": {
+            "lift": 1.131,
+            "ci": [
+              1.1103,
+              1.152
+            ],
+            "b": 0.0174,
+            "b_ci": [
+              0.0147,
+              0.0203
+            ],
+            "n": 288,
+            "rows": 107236
+          },
+          "types": {
+            "SL": {
+              "b": 0.019,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0148,
+                0.0237
+              ],
+              "n": 215,
+              "rows": 33715,
+              "mean_y": 0.3295
+            },
+            "ST": {
+              "b": 0.0128,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0068,
+                0.018
+              ],
+              "n": 134,
+              "rows": 16290,
+              "mean_y": 0.316
+            },
+            "CU": {
+              "b": 0.013,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0077,
+                0.0181
+              ],
+              "n": 178,
+              "rows": 20514,
+              "mean_y": 0.3248
+            },
+            "CH": {
+              "b": 0.022,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0167,
+                0.0283
+              ],
+              "n": 217,
+              "rows": 28280,
+              "mean_y": 0.3115
+            },
+            "FS": {
+              "b": 0.0155,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0061,
+                0.026
+              ],
+              "n": 59,
+              "rows": 8437,
+              "mean_y": 0.3314
+            }
+          }
+        },
+        "cross.whiff.2026": {
+          "variant": "cross",
+          "outcome": "whiff",
+          "year": 2026,
+          "pooled": {
+            "lift": 1.1114,
+            "ci": [
+              1.0906,
+              1.1343
+            ],
+            "b": 0.015,
+            "b_ci": [
+              0.0122,
+              0.018
+            ],
+            "n": 277,
+            "rows": 105889
+          },
+          "types": {
+            "SL": {
+              "b": 0.0168,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0133,
+                0.0203
+              ],
+              "n": 210,
+              "rows": 29888,
+              "mean_y": 0.3351
+            },
+            "ST": {
+              "b": 0.0059,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0005,
+                0.0115
+              ],
+              "n": 138,
+              "rows": 17508,
+              "mean_y": 0.3136
+            },
+            "CU": {
+              "b": 0.0103,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0052,
+                0.0162
+              ],
+              "n": 189,
+              "rows": 19216,
+              "mean_y": 0.3158
+            },
+            "CH": {
+              "b": 0.0197,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.0141,
+                0.0256
+              ],
+              "n": 212,
+              "rows": 30306,
+              "mean_y": 0.3153
+            },
+            "FS": {
+              "b": 0.0212,
+              "per": "whiff per swing per mph",
+              "ci": [
+                0.01,
+                0.0324
+              ],
+              "n": 56,
+              "rows": 8971,
+              "mean_y": 0.3454
+            }
+          }
+        },
+        "cross.rv.2024": {
+          "variant": "cross",
+          "outcome": "rv",
+          "year": 2024,
+          "pooled": {
+            "lift": 0.1322,
+            "ci": [
+              0.0779,
+              0.1868
+            ],
+            "b": 0.0013,
+            "b_ci": [
+              0.0008,
+              0.0019
+            ],
+            "n": 277,
+            "rows": 211117
+          },
+          "types": {
+            "SL": {
+              "b": 0.0021,
+              "per": "runs per pitch per mph",
+              "ci": [
+                0.001,
+                0.003
+              ],
+              "n": 214,
+              "rows": 65238,
+              "mean_y": 0.0035
+            },
+            "ST": {
+              "b": -0.0004,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0018,
+                0.0009
+              ],
+              "n": 118,
+              "rows": 31604,
+              "mean_y": 0.0023
+            },
+            "CU": {
+              "b": 0.0004,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0005,
+                0.0014
+              ],
+              "n": 175,
+              "rows": 44419,
+              "mean_y": -0.0006
+            },
+            "CH": {
+              "b": 0.0016,
+              "per": "runs per pitch per mph",
+              "ci": [
+                0.0004,
+                0.0029
+              ],
+              "n": 203,
+              "rows": 53219,
+              "mean_y": -0.0002
+            },
+            "FS": {
+              "b": 0.0034,
+              "per": "runs per pitch per mph",
+              "ci": [
+                0.0001,
+                0.0064
+              ],
+              "n": 55,
+              "rows": 16637,
+              "mean_y": 0.0032
+            }
+          }
+        },
+        "cross.rv.2025": {
+          "variant": "cross",
+          "outcome": "rv",
+          "year": 2025,
+          "pooled": {
+            "lift": 0.1463,
+            "ci": [
+              0.0792,
+              0.2171
+            ],
+            "b": 0.0015,
+            "b_ci": [
+              0.0008,
+              0.0022
+            ],
+            "n": 288,
+            "rows": 224261
+          },
+          "types": {
+            "SL": {
+              "b": 0.0009,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0002,
+                0.0019
+              ],
+              "n": 218,
+              "rows": 68152,
+              "mean_y": 0.0023
+            },
+            "ST": {
+              "b": 0.0006,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0012,
+                0.0024
+              ],
+              "n": 136,
+              "rows": 35838,
+              "mean_y": 0.0014
+            },
+            "CU": {
+              "b": 0.0015,
+              "per": "runs per pitch per mph",
+              "ci": [
+                0.0001,
+                0.0028
+              ],
+              "n": 183,
+              "rows": 48711,
+              "mean_y": -0.0014
+            },
+            "CH": {
+              "b": 0.002,
+              "per": "runs per pitch per mph",
+              "ci": [
+                0.0008,
+                0.0034
+              ],
+              "n": 224,
+              "rows": 55662,
+              "mean_y": 0.0003
+            },
+            "FS": {
+              "b": 0.0041,
+              "per": "runs per pitch per mph",
+              "ci": [
+                0.0011,
+                0.0069
+              ],
+              "n": 60,
+              "rows": 15898,
+              "mean_y": 0.0011
+            }
+          }
+        },
+        "cross.rv.2026": {
+          "variant": "cross",
+          "outcome": "rv",
+          "year": 2026,
+          "pooled": {
+            "lift": 0.1204,
+            "ci": [
+              0.0582,
+              0.1875
+            ],
+            "b": 0.0012,
+            "b_ci": [
+              0.0006,
+              0.0019
+            ],
+            "n": 277,
+            "rows": 223935
+          },
+          "types": {
+            "SL": {
+              "b": 0.0015,
+              "per": "runs per pitch per mph",
+              "ci": [
+                0.0003,
+                0.0028
+              ],
+              "n": 211,
+              "rows": 61108,
+              "mean_y": 0.0027
+            },
+            "ST": {
+              "b": 0.0009,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0006,
+                0.0025
+              ],
+              "n": 138,
+              "rows": 38866,
+              "mean_y": 0.0019
+            },
+            "CU": {
+              "b": 0.0004,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.001,
+                0.0017
+              ],
+              "n": 194,
+              "rows": 46527,
+              "mean_y": -0.0017
+            },
+            "CH": {
+              "b": 0.0013,
+              "per": "runs per pitch per mph",
+              "ci": [
+                0.0002,
+                0.0022
+              ],
+              "n": 213,
+              "rows": 59972,
+              "mean_y": 0.0012
+            },
+            "FS": {
+              "b": 0.0027,
+              "per": "runs per pitch per mph",
+              "ci": [
+                -0.0001,
+                0.0053
+              ],
+              "n": 58,
+              "rows": 17462,
+              "mean_y": 0.0033
+            }
+          }
+        }
+      }
+    }
+  },
+  "relations": [],
+  "tables": [],
+  "targets": [
+    {
+      "id": "P6.across.whiff.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "whiff per swing (pts) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 1.0373,
+      "ci": [
+        0.8483,
+        1.254
+      ],
+      "n": 275
+    },
+    {
+      "id": "P6.across.chase.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "chase % (pts) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.2367,
+      "ci": [
+        0.0968,
+        0.3835
+      ],
+      "n": 275
+    },
+    {
+      "id": "P6.across.k.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "K % (pts) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 1.0154,
+      "ci": [
+        0.7972,
+        1.26
+      ],
+      "n": 275
+    },
+    {
+      "id": "P6.across.bb.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "BB % (pts) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.1837,
+      "ci": [
+        0.0575,
+        0.2914
+      ],
+      "n": 275
+    },
+    {
+      "id": "P6.across.ev.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "exit speed (mph) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.0511,
+      "ci": [
+        -0.049,
+        0.1345
+      ],
+      "n": 275
+    },
+    {
+      "id": "P6.across.rv.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "run value (runs / 100 pitches) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.0791,
+      "ci": [
+        0.0438,
+        0.1207
+      ],
+      "n": 275
+    },
+    {
+      "id": "P6.across.whiff.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "whiff per swing (pts) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.8556,
+      "ci": [
+        0.6747,
+        1.0549
+      ],
+      "n": 288
+    },
+    {
+      "id": "P6.across.chase.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "chase % (pts) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.2473,
+      "ci": [
+        0.1017,
+        0.3921
+      ],
+      "n": 288
+    },
+    {
+      "id": "P6.across.k.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "K % (pts) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.9361,
+      "ci": [
+        0.7454,
+        1.132
+      ],
+      "n": 288
+    },
+    {
+      "id": "P6.across.bb.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "BB % (pts) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.2088,
+      "ci": [
+        0.1013,
+        0.3011
+      ],
+      "n": 288
+    },
+    {
+      "id": "P6.across.ev.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "exit speed (mph) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.0649,
+      "ci": [
+        -0.0264,
+        0.151
+      ],
+      "n": 288
+    },
+    {
+      "id": "P6.across.rv.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "run value (runs / 100 pitches) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.0693,
+      "ci": [
+        0.0246,
+        0.1192
+      ],
+      "n": 288
+    },
+    {
+      "id": "P6.across.whiff.2026",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "whiff per swing (pts) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.9736,
+      "ci": [
+        0.7528,
+        1.1982
+      ],
+      "n": 277
+    },
+    {
+      "id": "P6.across.chase.2026",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "chase % (pts) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.3477,
+      "ci": [
+        0.2022,
+        0.4907
+      ],
+      "n": 277
+    },
+    {
+      "id": "P6.across.k.2026",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "K % (pts) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 1.148,
+      "ci": [
+        0.9159,
+        1.4526
+      ],
+      "n": 277
+    },
+    {
+      "id": "P6.across.bb.2026",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "BB % (pts) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.1556,
+      "ci": [
+        0.0509,
+        0.265
+      ],
+      "n": 277
+    },
+    {
+      "id": "P6.across.ev.2026",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "exit speed (mph) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.0895,
+      "ci": [
+        -0.0215,
+        0.2008
+      ],
+      "n": 277
+    },
+    {
+      "id": "P6.across.rv.2026",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "run value (runs / 100 pitches) per mph of primary-fastball speed, across",
+      "per": "mph",
+      "value": 0.0778,
+      "ci": [
+        0.0341,
+        0.1229
+      ],
+      "n": 277
+    },
+    {
+      "id": "P6.game.whiff.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "whiff per swing (pts) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": 1.499,
+      "ci": [
+        1.1885,
+        1.8625
+      ],
+      "n": 274
+    },
+    {
+      "id": "P6.game.chase.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "chase % (pts) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": 0.9229,
+      "ci": [
+        0.5874,
+        1.256
+      ],
+      "n": 274
+    },
+    {
+      "id": "P6.game.k.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "K % (pts) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": 2.2452,
+      "ci": [
+        1.8037,
+        2.6458
+      ],
+      "n": 274
+    },
+    {
+      "id": "P6.game.bb.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "BB % (pts) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": -0.4738,
+      "ci": [
+        -0.7399,
+        -0.2362
+      ],
+      "n": 274
+    },
+    {
+      "id": "P6.game.ev.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "exit speed (mph) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": -0.0246,
+      "ci": [
+        -0.2093,
+        0.1522
+      ],
+      "n": 274
+    },
+    {
+      "id": "P6.game.rv.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "run value (runs / 100 pitches) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": 0.2918,
+      "ci": [
+        0.1689,
+        0.4111
+      ],
+      "n": 274
+    },
+    {
+      "id": "P6.game.whiff.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "whiff per swing (pts) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": 1.4655,
+      "ci": [
+        1.1339,
+        1.7839
+      ],
+      "n": 286
+    },
+    {
+      "id": "P6.game.chase.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "chase % (pts) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": 1.1138,
+      "ci": [
+        0.8196,
+        1.3952
+      ],
+      "n": 286
+    },
+    {
+      "id": "P6.game.k.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "K % (pts) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": 2.3885,
+      "ci": [
+        1.9814,
+        2.7859
+      ],
+      "n": 286
+    },
+    {
+      "id": "P6.game.bb.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "BB % (pts) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": -0.4412,
+      "ci": [
+        -0.7208,
+        -0.1473
+      ],
+      "n": 286
+    },
+    {
+      "id": "P6.game.ev.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "exit speed (mph) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": -0.0919,
+      "ci": [
+        -0.2697,
+        0.0728
+      ],
+      "n": 286
+    },
+    {
+      "id": "P6.game.rv.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "run value (runs / 100 pitches) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": 0.2179,
+      "ci": [
+        0.1082,
+        0.3323
+      ],
+      "n": 286
+    },
+    {
+      "id": "P6.game.whiff.2026",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "whiff per swing (pts) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": 1.6734,
+      "ci": [
+        1.3219,
+        2.0605
+      ],
+      "n": 275
+    },
+    {
+      "id": "P6.game.chase.2026",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "chase % (pts) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": 1.1783,
+      "ci": [
+        0.8767,
+        1.4804
+      ],
+      "n": 275
+    },
+    {
+      "id": "P6.game.k.2026",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "K % (pts) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": 2.4978,
+      "ci": [
+        2.1246,
+        2.8841
+      ],
+      "n": 275
+    },
+    {
+      "id": "P6.game.bb.2026",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "BB % (pts) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": -0.618,
+      "ci": [
+        -0.8448,
+        -0.3995
+      ],
+      "n": 275
+    },
+    {
+      "id": "P6.game.ev.2026",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "exit speed (mph) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": -0.0615,
+      "ci": [
+        -0.2382,
+        0.1001
+      ],
+      "n": 275
+    },
+    {
+      "id": "P6.game.rv.2026",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "run value (runs / 100 pitches) per mph of primary-fastball speed, game",
+      "per": "mph",
+      "value": 0.3084,
+      "ci": [
+        0.1986,
+        0.4203
+      ],
+      "n": 275
+    },
+    {
+      "id": "P6.y2y.whiff.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "whiff per swing (pts) per mph, same pitcher 2024 -> 2025",
+      "per": "mph",
+      "value": 1.6434,
+      "ci": [
+        1.0325,
+        2.2182
+      ],
+      "n": 162
+    },
+    {
+      "id": "P6.y2y.chase.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "chase % (pts) per mph, same pitcher 2024 -> 2025",
+      "per": "mph",
+      "value": 0.7732,
+      "ci": [
+        0.1376,
+        1.4443
+      ],
+      "n": 162
+    },
+    {
+      "id": "P6.y2y.k.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "K % (pts) per mph, same pitcher 2024 -> 2025",
+      "per": "mph",
+      "value": 1.6135,
+      "ci": [
+        1.0102,
+        2.264
+      ],
+      "n": 162
+    },
+    {
+      "id": "P6.y2y.bb.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "BB % (pts) per mph, same pitcher 2024 -> 2025",
+      "per": "mph",
+      "value": -0.3284,
+      "ci": [
+        -0.6143,
+        -0.0334
+      ],
+      "n": 162
+    },
+    {
+      "id": "P6.y2y.ev.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "exit speed (mph) per mph, same pitcher 2024 -> 2025",
+      "per": "mph",
+      "value": -0.296,
+      "ci": [
+        -0.6757,
+        0.0562
+      ],
+      "n": 162
+    },
+    {
+      "id": "P6.y2y.rv.2024",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "run value (runs / 100 pitches) per mph, same pitcher 2024 -> 2025",
+      "per": "mph",
+      "value": 0.2497,
+      "ci": [
+        0.0811,
+        0.4299
+      ],
+      "n": 162
+    },
+    {
+      "id": "P6.y2y.whiff.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "whiff per swing (pts) per mph, same pitcher 2025 -> 2026",
+      "per": "mph",
+      "value": 1.6752,
+      "ci": [
+        1.1668,
+        2.1814
+      ],
+      "n": 172
+    },
+    {
+      "id": "P6.y2y.chase.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "chase % (pts) per mph, same pitcher 2025 -> 2026",
+      "per": "mph",
+      "value": 0.698,
+      "ci": [
+        0.1181,
+        1.2167
+      ],
+      "n": 172
+    },
+    {
+      "id": "P6.y2y.k.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "K % (pts) per mph, same pitcher 2025 -> 2026",
+      "per": "mph",
+      "value": 1.939,
+      "ci": [
+        1.3211,
+        2.5488
+      ],
+      "n": 172
+    },
+    {
+      "id": "P6.y2y.bb.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "BB % (pts) per mph, same pitcher 2025 -> 2026",
+      "per": "mph",
+      "value": -0.3143,
+      "ci": [
+        -0.6729,
+        0.028
+      ],
+      "n": 172
+    },
+    {
+      "id": "P6.y2y.ev.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "exit speed (mph) per mph, same pitcher 2025 -> 2026",
+      "per": "mph",
+      "value": 0.0299,
+      "ci": [
+        -0.2254,
+        0.2813
+      ],
+      "n": 172
+    },
+    {
+      "id": "P6.y2y.rv.2025",
+      "layer": 1,
+      "rating": "velocity",
+      "kind": "slope",
+      "stat": "run value (runs / 100 pitches) per mph, same pitcher 2025 -> 2026",
+      "per": "mph",
+      "value": 0.1578,
+      "ci": [
+        0.0133,
+        0.3015
+      ],
+      "n": 172
+    },
+    {
+      "id": "P6.sep.fe.whiff.2025",
+      "layer": 1,
+      "rating": "velocity (speed separation)",
+      "kind": "slope",
+      "stat": "secondaries' whiff per swing per mph of the day's fastball, own speed held",
+      "per": "mph",
+      "value": 0.0173,
+      "ci": [
+        0.013,
+        0.0218
+      ],
+      "n": 288
+    },
+    {
+      "id": "P6.sep.fe.rv.2025",
+      "layer": 1,
+      "rating": "velocity (speed separation)",
+      "kind": "slope",
+      "stat": "secondaries' runs per 100 pitches per mph of the day's fastball, own speed held",
+      "per": "mph",
+      "value": 0.09,
+      "ci": [
+        -0.05,
+        0.23
+      ],
+      "n": 288
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-VELO",
+      "question": "Does the primary fastball's speed raise whiffs per swing, within the same pitcher (season to season, game to game) and across pitchers?",
+      "rule": "G-VELO (measurement and sign): in 2025 the primary fastball's speed has a positive slope on whiff per swing whose 95% interval lies above 0 in all three views (the same pitcher 2024 -> 2025 by first differences, n pairs >= 150; the same pitcher game to game, n pitcher-seasons >= 150; across pitchers, n pitcher-seasons >= 150), and the same sign in 2026; pass = all of that; inconclusive = only an n floor fails; fail = an interval does not lie above 0. Slopes of the other outcomes are targets, not gated. The engine's slopes sit beside, described only",
+      "value": 1.6434,
+      "ci": [
+        1.0325,
+        2.2182
+      ],
+      "n": 162,
+      "season": 2025,
+      "verdict": "pass",
+      "replicated": {
+        "across_2026": 0.9736,
+        "y2y_2025_2026": 1.6752,
+        "game_2026": 1.6734,
+        "same_sign": true
+      },
+      "consequence": "pass: Velocity moves whiffs per swing by about the slopes here (targets P6.*); fail: Velocity's per-mph whiff effect is not established in MLB"
+    },
+    {
+      "id": "G-VELO-engine",
+      "question": "Is the engine's whiff-per-swing slope per mph inside MLB's 2025 across-pitcher interval?",
+      "rule": "G-VELO-engine (is the engine's mph the size of MLB's?): the engine's across-pitcher whiff-per-swing slope per mph, in each of its seasons, lies inside MLB's 2025 across-pitcher 95% interval: pass if both seasons do, fail if either lies outside (too weak below, too strong above); inconclusive if MLB's n < 150 or no engine cache",
+      "value": 1.071,
+      "ci": [
+        0.6747,
+        1.0549
+      ],
+      "n": 249,
+      "season": 2025,
+      "verdict": "fail",
+      "replicated": [
+        {
+          "y": 2027,
+          "b": 1.071,
+          "n": 249,
+          "inside": false
+        },
+        {
+          "y": 2028,
+          "b": 1.0926,
+          "n": 265,
+          "inside": false
+        }
+      ],
+      "consequence": "pass: the engine's mph is MLB's size on whiffs; fail: re-size Velocity's effect on whiffs in R2.x (the direction is in the brief)"
+    },
+    {
+      "id": "G-SEP",
+      "question": "Does the day's fastball speed help the secondary pitches beyond their own physics (the speed gap)?",
+      "rule": "G-SEP (a real interaction, plan 4.4): secondary pitches (SL, ST, CU, CH, FS) swung at; whiff per swing on own speed, break (induced vertical, arm-side), spin, location (batter-relative x, height, squares, product), platoon, and that game's primary-fastball speed, separately by type, within each pitcher-season (fixed effect per pitcher-season and type, cells with 30+ swings); lift = 1 + beta x delta / mean whiff per swing, pooled over the types by swing share, delta = the SD of primary-fastball speed across 2025's qualifying pitcher-seasons. Pass: the 2025 lift's 95% interval (cluster bootstrap over pitcher-seasons) excludes 1, |lift - 1| >= 0.05, and the 2026 lift has the same sign; inconclusive if 2025's n pitcher-seasons < 150; fail otherwise. Across-pitcher and run-value versions are described, not gated",
+      "value": 1.1293,
+      "ci": [
+        1.0972,
+        1.1632
+      ],
+      "n": 288,
+      "season": 2025,
+      "verdict": "pass",
+      "replicated": {
+        "lift_2026": 1.1245,
+        "ci_2026": [
+          1.0923,
+          1.1532
+        ],
+        "n_2026": 276,
+        "excl_1": true,
+        "big": true,
+        "same_sign": true
+      },
+      "consequence": "pass: the engine needs a fastball-speed term for the secondaries (speed separation, sized by the slope in P6.sep.*); fail: separation is only the secondaries' own physics"
+    }
+  ],
+  "notes": [
+    "Slopes: whiff, chase, K and BB in percentage points per mph; exit speed in mph per mph; run value in runs per 100 pitches per mph (pitcher's view, + = better for the pitcher).",
+    "The engine cache has no run value or break (A5): its slopes are whiff, chase, K, BB and exit speed."
+  ]
+}

@@ -1,0 +1,3602 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "X4",
+  "title": "The value ladder and the synergy pairs",
+  "built": "2026-12-11",
+  "code": {
+    "commit": "dbd3ed0",
+    "command": "node tools/audit.js run X4 --cache=CACHE"
+  },
+  "inputs": {
+    "sets": [
+      "sc2024",
+      "sc2025",
+      "sc2026",
+      "lb",
+      "mlbapi"
+    ],
+    "manifest": "sha256:d99d327620f3395044255b2a7d6f5238a2dac73611e903f7ec8841f6d7aa8c4e",
+    "seed": 20261215,
+    "reps": 1000,
+    "model": "tools/lib/audit/out/X2-model.json"
+  },
+  "populations": [
+    {
+      "id": "bat_pairs",
+      "unit": "batter-season pairs (t, t+1)",
+      "filter": "B1's filter (250+ PA or 300+ competitive swings, 100+ PA) in both seasons, every ladder skill finite at t; 2024->25 and 2025->26 pooled",
+      "n": 546,
+      "distinct": 336
+    },
+    {
+      "id": "pit_pairs",
+      "unit": "pitcher-season pairs (t, t+1)",
+      "filter": "250+ batters faced in both seasons, 100+ fastballs and extension at t; pooled",
+      "n": 337,
+      "distinct": 233
+    },
+    {
+      "id": "swpath",
+      "unit": "batter-season pairs (t, t+1)",
+      "filter": "B1's filter in both seasons, attack angle (50+ competitive swings), launch angle (30+ balls in play), bat speed, run value in both",
+      "n": 546,
+      "distinct": 336
+    },
+    {
+      "id": "fielding",
+      "unit": "fielder-season pairs",
+      "filter": "Savant OAA board (its default qualifier) in both seasons",
+      "n": 371
+    },
+    {
+      "id": "framing",
+      "unit": "catcher-season pairs",
+      "filter": "Savant framing board, 2000+ pitches in both seasons",
+      "n": 86
+    }
+  ],
+  "metrics": {},
+  "relations": [
+    {
+      "id": "ladder_bat_2025",
+      "pop": "bat_pairs",
+      "y": "run value + runner runs per 600 PA, per SD",
+      "x": [
+        "contact_zone",
+        "contact_sq",
+        "raw_power",
+        "timing",
+        "launch",
+        "swing_path",
+        "discipline",
+        "vision",
+        "aggressiveness",
+        "speed",
+        "baserunning"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "2024->2025",
+      "n": 273,
+      "distinct": 273,
+      "coef": [
+        {
+          "x": "contact_zone",
+          "b": 2.963,
+          "ci": [
+            0.4508,
+            5.356
+          ],
+          "per_game_10": 0.1554,
+          "ci_game": [
+            0.02365,
+            0.281
+          ],
+          "tier": null
+        },
+        {
+          "x": "contact_sq",
+          "b": 7.645,
+          "ci": [
+            4.705,
+            10.71
+          ],
+          "per_game_10": 0.401,
+          "ci_game": [
+            0.2468,
+            0.5618
+          ],
+          "tier": null
+        },
+        {
+          "x": "raw_power",
+          "b": 13.35,
+          "ci": [
+            10.41,
+            16.22
+          ],
+          "per_game_10": 0.7001,
+          "ci_game": [
+            0.5463,
+            0.851
+          ],
+          "tier": null
+        },
+        {
+          "x": "timing",
+          "b": -1.447,
+          "ci": [
+            -3.468,
+            0.5716
+          ],
+          "per_game_10": -0.07591,
+          "ci_game": [
+            -0.1819,
+            0.02999
+          ],
+          "tier": null
+        },
+        {
+          "x": "launch",
+          "b": 2.158,
+          "ci": [
+            0.2851,
+            4.398
+          ],
+          "per_game_10": 0.1132,
+          "ci_game": [
+            0.01495,
+            0.2307
+          ],
+          "tier": null
+        },
+        {
+          "x": "swing_path",
+          "b": 2.855,
+          "ci": [
+            0.5856,
+            5.247
+          ],
+          "per_game_10": 0.1498,
+          "ci_game": [
+            0.03072,
+            0.2752
+          ],
+          "tier": null
+        },
+        {
+          "x": "discipline",
+          "b": 4.215,
+          "ci": [
+            1.744,
+            6.561
+          ],
+          "per_game_10": 0.2211,
+          "ci_game": [
+            0.09147,
+            0.3442
+          ],
+          "tier": null
+        },
+        {
+          "x": "vision",
+          "b": 1.929,
+          "ci": [
+            -0.02531,
+            3.839
+          ],
+          "per_game_10": 0.1012,
+          "ci_game": [
+            -0.001328,
+            0.2014
+          ],
+          "tier": null
+        },
+        {
+          "x": "aggressiveness",
+          "b": 3.558,
+          "ci": [
+            1.205,
+            5.776
+          ],
+          "per_game_10": 0.1866,
+          "ci_game": [
+            0.06321,
+            0.303
+          ],
+          "tier": null
+        },
+        {
+          "x": "speed",
+          "b": 2.951,
+          "ci": [
+            0.4831,
+            5.348
+          ],
+          "per_game_10": 0.1548,
+          "ci_game": [
+            0.02534,
+            0.2806
+          ],
+          "tier": null
+        },
+        {
+          "x": "baserunning",
+          "b": 1.733,
+          "ci": [
+            -0.2894,
+            3.906
+          ],
+          "per_game_10": 0.09093,
+          "ci_game": [
+            -0.01518,
+            0.2049
+          ],
+          "tier": null
+        }
+      ]
+    },
+    {
+      "id": "ladder_bat_2026",
+      "pop": "bat_pairs",
+      "y": "run value + runner runs per 600 PA, per SD",
+      "x": [
+        "contact_zone",
+        "contact_sq",
+        "raw_power",
+        "timing",
+        "launch",
+        "swing_path",
+        "discipline",
+        "vision",
+        "aggressiveness",
+        "speed",
+        "baserunning"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "2025->2026",
+      "n": 273,
+      "distinct": 273,
+      "coef": [
+        {
+          "x": "contact_zone",
+          "b": 3.368,
+          "ci": [
+            0.7472,
+            6.073
+          ],
+          "per_game_10": 0.1767,
+          "ci_game": [
+            0.0392,
+            0.3186
+          ],
+          "tier": null
+        },
+        {
+          "x": "contact_sq",
+          "b": 7.859,
+          "ci": [
+            5.089,
+            10.62
+          ],
+          "per_game_10": 0.4123,
+          "ci_game": [
+            0.267,
+            0.5573
+          ],
+          "tier": null
+        },
+        {
+          "x": "raw_power",
+          "b": 12.72,
+          "ci": [
+            10.07,
+            15.61
+          ],
+          "per_game_10": 0.6671,
+          "ci_game": [
+            0.5281,
+            0.8189
+          ],
+          "tier": null
+        },
+        {
+          "x": "timing",
+          "b": -0.29,
+          "ci": [
+            -2.121,
+            1.591
+          ],
+          "per_game_10": -0.01521,
+          "ci_game": [
+            -0.1113,
+            0.08349
+          ],
+          "tier": null
+        },
+        {
+          "x": "launch",
+          "b": 1.515,
+          "ci": [
+            -0.5951,
+            3.547
+          ],
+          "per_game_10": 0.07949,
+          "ci_game": [
+            -0.03122,
+            0.1861
+          ],
+          "tier": null
+        },
+        {
+          "x": "swing_path",
+          "b": 2.482,
+          "ci": [
+            0.5221,
+            4.409
+          ],
+          "per_game_10": 0.1302,
+          "ci_game": [
+            0.02739,
+            0.2313
+          ],
+          "tier": null
+        },
+        {
+          "x": "discipline",
+          "b": 0.1237,
+          "ci": [
+            -1.842,
+            2.179
+          ],
+          "per_game_10": 0.006491,
+          "ci_game": [
+            -0.09664,
+            0.1143
+          ],
+          "tier": null
+        },
+        {
+          "x": "vision",
+          "b": 0.3829,
+          "ci": [
+            -1.41,
+            2.266
+          ],
+          "per_game_10": 0.02009,
+          "ci_game": [
+            -0.07396,
+            0.1189
+          ],
+          "tier": null
+        },
+        {
+          "x": "aggressiveness",
+          "b": -0.9086,
+          "ci": [
+            -3.016,
+            1.252
+          ],
+          "per_game_10": -0.04766,
+          "ci_game": [
+            -0.1582,
+            0.06569
+          ],
+          "tier": null
+        },
+        {
+          "x": "speed",
+          "b": 2.234,
+          "ci": [
+            -0.2196,
+            4.707
+          ],
+          "per_game_10": 0.1172,
+          "ci_game": [
+            -0.01152,
+            0.2469
+          ],
+          "tier": null
+        },
+        {
+          "x": "baserunning",
+          "b": -0.104,
+          "ci": [
+            -2.078,
+            1.97
+          ],
+          "per_game_10": -0.005458,
+          "ci_game": [
+            -0.109,
+            0.1034
+          ],
+          "tier": null
+        }
+      ]
+    },
+    {
+      "id": "ladder_bat_pooled",
+      "pop": "bat_pairs",
+      "y": "run value + runner runs per 600 PA, per SD",
+      "x": [
+        "contact_zone",
+        "contact_sq",
+        "raw_power",
+        "timing",
+        "launch",
+        "swing_path",
+        "discipline",
+        "vision",
+        "aggressiveness",
+        "speed",
+        "baserunning"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "both",
+      "n": 546,
+      "distinct": 336,
+      "coef": [
+        {
+          "x": "contact_zone",
+          "b": 3.106,
+          "ci": [
+            1.183,
+            4.987
+          ],
+          "per_game_10": 0.1629,
+          "ci_game": [
+            0.06206,
+            0.2616
+          ],
+          "tier": "B"
+        },
+        {
+          "x": "contact_sq",
+          "b": 7.814,
+          "ci": [
+            5.6,
+            9.767
+          ],
+          "per_game_10": 0.4099,
+          "ci_game": [
+            0.2938,
+            0.5123
+          ],
+          "tier": "A"
+        },
+        {
+          "x": "raw_power",
+          "b": 12.84,
+          "ci": [
+            10.73,
+            15.06
+          ],
+          "per_game_10": 0.6736,
+          "ci_game": [
+            0.5631,
+            0.7899
+          ],
+          "tier": "A"
+        },
+        {
+          "x": "timing",
+          "b": -0.8539,
+          "ci": [
+            -2.136,
+            0.6329
+          ],
+          "per_game_10": -0.04479,
+          "ci_game": [
+            -0.1121,
+            0.0332
+          ],
+          "tier": "D"
+        },
+        {
+          "x": "launch",
+          "b": 1.876,
+          "ci": [
+            0.2914,
+            3.432
+          ],
+          "per_game_10": 0.09842,
+          "ci_game": [
+            0.01529,
+            0.18
+          ],
+          "tier": "C"
+        },
+        {
+          "x": "swing_path",
+          "b": 2.507,
+          "ci": [
+            0.976,
+            3.864
+          ],
+          "per_game_10": 0.1315,
+          "ci_game": [
+            0.0512,
+            0.2027
+          ],
+          "tier": "C"
+        },
+        {
+          "x": "discipline",
+          "b": 2.39,
+          "ci": [
+            0.5198,
+            4.152
+          ],
+          "per_game_10": 0.1254,
+          "ci_game": [
+            0.02727,
+            0.2178
+          ],
+          "tier": "C"
+        },
+        {
+          "x": "vision",
+          "b": 0.9824,
+          "ci": [
+            -0.4191,
+            2.434
+          ],
+          "per_game_10": 0.05154,
+          "ci_game": [
+            -0.02198,
+            0.1277
+          ],
+          "tier": "C"
+        },
+        {
+          "x": "aggressiveness",
+          "b": 1.425,
+          "ci": [
+            -0.286,
+            3.237
+          ],
+          "per_game_10": 0.07475,
+          "ci_game": [
+            -0.015,
+            0.1698
+          ],
+          "tier": "C"
+        },
+        {
+          "x": "speed",
+          "b": 2.745,
+          "ci": [
+            0.9532,
+            4.402
+          ],
+          "per_game_10": 0.144,
+          "ci_game": [
+            0.05,
+            0.2309
+          ],
+          "tier": "C"
+        },
+        {
+          "x": "baserunning",
+          "b": 0.621,
+          "ci": [
+            -0.8219,
+            2.187
+          ],
+          "per_game_10": 0.03258,
+          "ci_game": [
+            -0.04312,
+            0.1147
+          ],
+          "tier": "D"
+        }
+      ]
+    },
+    {
+      "id": "ladder_pit_2025",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings (38.4 BF), per SD",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "command"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "2024->2025",
+      "n": 165,
+      "distinct": 165,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.3318,
+          "ci": [
+            0.1666,
+            0.5313
+          ],
+          "per_game_10": 0.2719,
+          "ci_game": [
+            0.1366,
+            0.4355
+          ],
+          "tier": null
+        },
+        {
+          "x": "extension",
+          "b": 0.05501,
+          "ci": [
+            -0.06022,
+            0.1763
+          ],
+          "per_game_10": 0.04509,
+          "ci_game": [
+            -0.04936,
+            0.1445
+          ],
+          "tier": null
+        },
+        {
+          "x": "movement",
+          "b": 0.336,
+          "ci": [
+            0.1115,
+            0.5037
+          ],
+          "per_game_10": 0.2754,
+          "ci_game": [
+            0.09143,
+            0.4129
+          ],
+          "tier": null
+        },
+        {
+          "x": "command",
+          "b": -0.03014,
+          "ci": [
+            -0.1777,
+            0.1331
+          ],
+          "per_game_10": -0.0247,
+          "ci_game": [
+            -0.1457,
+            0.1091
+          ],
+          "tier": null
+        }
+      ]
+    },
+    {
+      "id": "ladder_pit_2026",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings (38.4 BF), per SD",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "command"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "2025->2026",
+      "n": 172,
+      "distinct": 172,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.2864,
+          "ci": [
+            0.114,
+            0.4671
+          ],
+          "per_game_10": 0.2348,
+          "ci_game": [
+            0.09341,
+            0.3829
+          ],
+          "tier": null
+        },
+        {
+          "x": "extension",
+          "b": 0.02966,
+          "ci": [
+            -0.1376,
+            0.1837
+          ],
+          "per_game_10": 0.02431,
+          "ci_game": [
+            -0.1128,
+            0.1505
+          ],
+          "tier": null
+        },
+        {
+          "x": "movement",
+          "b": 0.3457,
+          "ci": [
+            0.2037,
+            0.4914
+          ],
+          "per_game_10": 0.2834,
+          "ci_game": [
+            0.167,
+            0.4028
+          ],
+          "tier": null
+        },
+        {
+          "x": "command",
+          "b": -0.09424,
+          "ci": [
+            -0.2369,
+            0.05553
+          ],
+          "per_game_10": -0.07725,
+          "ci_game": [
+            -0.1942,
+            0.04551
+          ],
+          "tier": null
+        }
+      ]
+    },
+    {
+      "id": "ladder_pit_pooled",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings (38.4 BF), per SD",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "command"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "both",
+      "n": 337,
+      "distinct": 233,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.3117,
+          "ci": [
+            0.1959,
+            0.4676
+          ],
+          "per_game_10": 0.2555,
+          "ci_game": [
+            0.1605,
+            0.3833
+          ],
+          "tier": "B"
+        },
+        {
+          "x": "extension",
+          "b": 0.04273,
+          "ci": [
+            -0.07618,
+            0.1515
+          ],
+          "per_game_10": 0.03503,
+          "ci_game": [
+            -0.06244,
+            0.1241
+          ],
+          "tier": "D"
+        },
+        {
+          "x": "movement",
+          "b": 0.3405,
+          "ci": [
+            0.1833,
+            0.4454
+          ],
+          "per_game_10": 0.2791,
+          "ci_game": [
+            0.1502,
+            0.3651
+          ],
+          "tier": "B"
+        },
+        {
+          "x": "command",
+          "b": -0.06311,
+          "ci": [
+            -0.1707,
+            0.04621
+          ],
+          "per_game_10": -0.05173,
+          "ci_game": [
+            -0.1399,
+            0.03788
+          ],
+          "tier": "D"
+        }
+      ]
+    },
+    {
+      "id": "ladder_sp_2025",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings, starters at t (P1 split), per SD",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "command"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "2024->2025",
+      "n": 107,
+      "distinct": 107,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.51,
+          "ci": [
+            0.2122,
+            0.7683
+          ],
+          "per_game_10": 0.4181,
+          "ci_game": [
+            0.1739,
+            0.6298
+          ],
+          "tier": null
+        },
+        {
+          "x": "extension",
+          "b": 0.09685,
+          "ci": [
+            -0.04605,
+            0.2659
+          ],
+          "per_game_10": 0.07938,
+          "ci_game": [
+            -0.03774,
+            0.2179
+          ],
+          "tier": null
+        },
+        {
+          "x": "movement",
+          "b": 0.2184,
+          "ci": [
+            0.0404,
+            0.4536
+          ],
+          "per_game_10": 0.179,
+          "ci_game": [
+            0.03311,
+            0.3718
+          ],
+          "tier": null
+        },
+        {
+          "x": "command",
+          "b": -0.05058,
+          "ci": [
+            -0.2692,
+            0.17
+          ],
+          "per_game_10": -0.04146,
+          "ci_game": [
+            -0.2206,
+            0.1393
+          ],
+          "tier": null
+        }
+      ]
+    },
+    {
+      "id": "ladder_sp_2026",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings, starters at t (P1 split), per SD",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "command"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "2025->2026",
+      "n": 112,
+      "distinct": 112,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.3906,
+          "ci": [
+            0.137,
+            0.6285
+          ],
+          "per_game_10": 0.3202,
+          "ci_game": [
+            0.1123,
+            0.5152
+          ],
+          "tier": null
+        },
+        {
+          "x": "extension",
+          "b": 0.01215,
+          "ci": [
+            -0.2771,
+            0.241
+          ],
+          "per_game_10": 0.009963,
+          "ci_game": [
+            -0.2271,
+            0.1975
+          ],
+          "tier": null
+        },
+        {
+          "x": "movement",
+          "b": 0.3461,
+          "ci": [
+            0.1117,
+            0.5955
+          ],
+          "per_game_10": 0.2837,
+          "ci_game": [
+            0.09157,
+            0.4881
+          ],
+          "tier": null
+        },
+        {
+          "x": "command",
+          "b": -0.1058,
+          "ci": [
+            -0.3058,
+            0.07692
+          ],
+          "per_game_10": -0.08673,
+          "ci_game": [
+            -0.2507,
+            0.06305
+          ],
+          "tier": null
+        }
+      ]
+    },
+    {
+      "id": "ladder_sp_pooled",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings, starters at t (P1 split), per SD",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "command"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "both",
+      "n": 219,
+      "distinct": 147,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.4578,
+          "ci": [
+            0.2432,
+            0.6501
+          ],
+          "per_game_10": 0.3753,
+          "ci_game": [
+            0.1993,
+            0.5328
+          ],
+          "tier": "A"
+        },
+        {
+          "x": "extension",
+          "b": 0.06166,
+          "ci": [
+            -0.1068,
+            0.2134
+          ],
+          "per_game_10": 0.05054,
+          "ci_game": [
+            -0.08757,
+            0.1749
+          ],
+          "tier": "C"
+        },
+        {
+          "x": "movement",
+          "b": 0.2705,
+          "ci": [
+            0.1171,
+            0.4293
+          ],
+          "per_game_10": 0.2217,
+          "ci_game": [
+            0.096,
+            0.3519
+          ],
+          "tier": "B"
+        },
+        {
+          "x": "command",
+          "b": -0.06859,
+          "ci": [
+            -0.2339,
+            0.07389
+          ],
+          "per_game_10": -0.05622,
+          "ci_game": [
+            -0.1917,
+            0.06057
+          ],
+          "tier": "D"
+        }
+      ]
+    },
+    {
+      "id": "ladder_rp_2025",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings, relievers at t, per SD (description; n < 150)",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "command"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "2024->2025",
+      "n": 42,
+      "distinct": 42,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.1224,
+          "ci": [
+            -0.0987,
+            0.3747
+          ],
+          "per_game_10": 0.1003,
+          "ci_game": [
+            -0.0809,
+            0.3072
+          ],
+          "tier": null
+        },
+        {
+          "x": "extension",
+          "b": -0.03336,
+          "ci": [
+            -0.2607,
+            0.2515
+          ],
+          "per_game_10": -0.02734,
+          "ci_game": [
+            -0.2136,
+            0.2062
+          ],
+          "tier": null
+        },
+        {
+          "x": "movement",
+          "b": 0.2482,
+          "ci": [
+            -0.3549,
+            0.4829
+          ],
+          "per_game_10": 0.2035,
+          "ci_game": [
+            -0.2909,
+            0.3958
+          ],
+          "tier": null
+        },
+        {
+          "x": "command",
+          "b": -0.06911,
+          "ci": [
+            -0.4764,
+            0.1708
+          ],
+          "per_game_10": -0.05664,
+          "ci_game": [
+            -0.3905,
+            0.14
+          ],
+          "tier": null
+        }
+      ]
+    },
+    {
+      "id": "ladder_rp_2026",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings, relievers at t, per SD (description; n < 150)",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "command"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "2025->2026",
+      "n": 44,
+      "distinct": 44,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": -0.03337,
+          "ci": [
+            -0.3176,
+            0.1918
+          ],
+          "per_game_10": -0.02735,
+          "ci_game": [
+            -0.2603,
+            0.1572
+          ],
+          "tier": null
+        },
+        {
+          "x": "extension",
+          "b": 0.1195,
+          "ci": [
+            -0.1204,
+            0.4325
+          ],
+          "per_game_10": 0.09797,
+          "ci_game": [
+            -0.09869,
+            0.3545
+          ],
+          "tier": null
+        },
+        {
+          "x": "movement",
+          "b": 0.1484,
+          "ci": [
+            -0.0766,
+            0.4495
+          ],
+          "per_game_10": 0.1216,
+          "ci_game": [
+            -0.06278,
+            0.3684
+          ],
+          "tier": null
+        },
+        {
+          "x": "command",
+          "b": -0.1241,
+          "ci": [
+            -0.4057,
+            0.137
+          ],
+          "per_game_10": -0.1017,
+          "ci_game": [
+            -0.3326,
+            0.1123
+          ],
+          "tier": null
+        }
+      ]
+    },
+    {
+      "id": "ladder_rp_pooled",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings, relievers at t, per SD (description; n < 150)",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "command"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "both",
+      "n": 86,
+      "distinct": 67,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.0571,
+          "ci": [
+            -0.115,
+            0.2319
+          ],
+          "per_game_10": 0.0468,
+          "ci_game": [
+            -0.09427,
+            0.1901
+          ],
+          "tier": "D"
+        },
+        {
+          "x": "extension",
+          "b": 0.04507,
+          "ci": [
+            -0.141,
+            0.2438
+          ],
+          "per_game_10": 0.03694,
+          "ci_game": [
+            -0.1155,
+            0.1999
+          ],
+          "tier": "D"
+        },
+        {
+          "x": "movement",
+          "b": 0.1976,
+          "ci": [
+            -0.1229,
+            0.3169
+          ],
+          "per_game_10": 0.162,
+          "ci_game": [
+            -0.1007,
+            0.2598
+          ],
+          "tier": "B"
+        },
+        {
+          "x": "command",
+          "b": -0.07027,
+          "ci": [
+            -0.2655,
+            0.1271
+          ],
+          "per_game_10": -0.0576,
+          "ci_game": [
+            -0.2176,
+            0.1042
+          ],
+          "tier": "D"
+        }
+      ]
+    },
+    {
+      "id": "ladder_pit_walks_2025",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings, Command = -walks (description, added after the first run)",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "walks"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "2024->2025",
+      "n": 165,
+      "distinct": 165,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.3413,
+          "ci": [
+            0.1615,
+            0.5431
+          ],
+          "per_game_10": 0.2797,
+          "ci_game": [
+            0.1324,
+            0.4451
+          ],
+          "tier": null
+        },
+        {
+          "x": "extension",
+          "b": 0.04637,
+          "ci": [
+            -0.06507,
+            0.1668
+          ],
+          "per_game_10": 0.03801,
+          "ci_game": [
+            -0.05333,
+            0.1367
+          ],
+          "tier": null
+        },
+        {
+          "x": "movement",
+          "b": 0.3325,
+          "ci": [
+            0.09993,
+            0.4978
+          ],
+          "per_game_10": 0.2726,
+          "ci_game": [
+            0.08191,
+            0.408
+          ],
+          "tier": null
+        },
+        {
+          "x": "walks",
+          "b": 0.0418,
+          "ci": [
+            -0.1486,
+            0.2044
+          ],
+          "per_game_10": 0.03426,
+          "ci_game": [
+            -0.1218,
+            0.1676
+          ],
+          "tier": null
+        }
+      ]
+    },
+    {
+      "id": "ladder_pit_walks_2026",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings, Command = -walks (description, added after the first run)",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "walks"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "2025->2026",
+      "n": 172,
+      "distinct": 172,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.2886,
+          "ci": [
+            0.1225,
+            0.4843
+          ],
+          "per_game_10": 0.2365,
+          "ci_game": [
+            0.1004,
+            0.397
+          ],
+          "tier": null
+        },
+        {
+          "x": "extension",
+          "b": 0.01779,
+          "ci": [
+            -0.1499,
+            0.1865
+          ],
+          "per_game_10": 0.01458,
+          "ci_game": [
+            -0.1228,
+            0.1529
+          ],
+          "tier": null
+        },
+        {
+          "x": "movement",
+          "b": 0.345,
+          "ci": [
+            0.169,
+            0.4885
+          ],
+          "per_game_10": 0.2828,
+          "ci_game": [
+            0.1386,
+            0.4004
+          ],
+          "tier": null
+        },
+        {
+          "x": "walks",
+          "b": -0.04956,
+          "ci": [
+            -0.205,
+            0.104
+          ],
+          "per_game_10": -0.04062,
+          "ci_game": [
+            -0.168,
+            0.08524
+          ],
+          "tier": null
+        }
+      ]
+    },
+    {
+      "id": "ladder_pit_walks_pooled",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings, Command = -walks (description, added after the first run)",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "walks"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "both",
+      "n": 337,
+      "distinct": 233,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.3193,
+          "ci": [
+            0.1975,
+            0.4746
+          ],
+          "per_game_10": 0.2617,
+          "ci_game": [
+            0.1619,
+            0.3891
+          ],
+          "tier": "B"
+        },
+        {
+          "x": "extension",
+          "b": 0.03444,
+          "ci": [
+            -0.08367,
+            0.1439
+          ],
+          "per_game_10": 0.02823,
+          "ci_game": [
+            -0.06858,
+            0.1179
+          ],
+          "tier": "D"
+        },
+        {
+          "x": "movement",
+          "b": 0.3387,
+          "ci": [
+            0.1563,
+            0.4482
+          ],
+          "per_game_10": 0.2776,
+          "ci_game": [
+            0.1281,
+            0.3674
+          ],
+          "tier": "B"
+        },
+        {
+          "x": "walks",
+          "b": -0.003875,
+          "ci": [
+            -0.126,
+            0.1175
+          ],
+          "per_game_10": -0.003177,
+          "ci_game": [
+            -0.1033,
+            0.09635
+          ],
+          "tier": "D"
+        }
+      ]
+    },
+    {
+      "id": "ladder_pit_both_2025",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings, Location and -walks both (description)",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "command",
+        "walks"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "2024->2025",
+      "n": 165,
+      "distinct": 165,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.3461,
+          "ci": [
+            0.1733,
+            0.5478
+          ],
+          "per_game_10": 0.2837,
+          "ci_game": [
+            0.1421,
+            0.449
+          ],
+          "tier": null
+        },
+        {
+          "x": "extension",
+          "b": 0.05098,
+          "ci": [
+            -0.05723,
+            0.1802
+          ],
+          "per_game_10": 0.04179,
+          "ci_game": [
+            -0.04691,
+            0.1477
+          ],
+          "tier": null
+        },
+        {
+          "x": "movement",
+          "b": 0.3347,
+          "ci": [
+            0.1068,
+            0.5016
+          ],
+          "per_game_10": 0.2744,
+          "ci_game": [
+            0.08755,
+            0.4112
+          ],
+          "tier": null
+        },
+        {
+          "x": "command",
+          "b": -0.1051,
+          "ci": [
+            -0.3174,
+            0.1232
+          ],
+          "per_game_10": -0.08616,
+          "ci_game": [
+            -0.2601,
+            0.101
+          ],
+          "tier": null
+        },
+        {
+          "x": "walks",
+          "b": 0.1194,
+          "ci": [
+            -0.1298,
+            0.3876
+          ],
+          "per_game_10": 0.09788,
+          "ci_game": [
+            -0.1064,
+            0.3177
+          ],
+          "tier": null
+        }
+      ]
+    },
+    {
+      "id": "ladder_pit_both_2026",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings, Location and -walks both (description)",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "command",
+        "walks"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "2025->2026",
+      "n": 172,
+      "distinct": 172,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.2901,
+          "ci": [
+            0.1217,
+            0.4714
+          ],
+          "per_game_10": 0.2378,
+          "ci_game": [
+            0.09978,
+            0.3864
+          ],
+          "tier": null
+        },
+        {
+          "x": "extension",
+          "b": 0.03031,
+          "ci": [
+            -0.141,
+            0.2064
+          ],
+          "per_game_10": 0.02484,
+          "ci_game": [
+            -0.1156,
+            0.1691
+          ],
+          "tier": null
+        },
+        {
+          "x": "movement",
+          "b": 0.3458,
+          "ci": [
+            0.1941,
+            0.4879
+          ],
+          "per_game_10": 0.2834,
+          "ci_game": [
+            0.1591,
+            0.3999
+          ],
+          "tier": null
+        },
+        {
+          "x": "command",
+          "b": -0.103,
+          "ci": [
+            -0.291,
+            0.09349
+          ],
+          "per_game_10": -0.08444,
+          "ci_game": [
+            -0.2385,
+            0.07663
+          ],
+          "tier": null
+        },
+        {
+          "x": "walks",
+          "b": 0.01641,
+          "ci": [
+            -0.1998,
+            0.2332
+          ],
+          "per_game_10": 0.01345,
+          "ci_game": [
+            -0.1637,
+            0.1911
+          ],
+          "tier": null
+        }
+      ]
+    },
+    {
+      "id": "ladder_pit_both_pooled",
+      "pop": "pit_pairs",
+      "y": "runs saved per 9 innings, Location and -walks both (description)",
+      "x": [
+        "velocity",
+        "extension",
+        "movement",
+        "command",
+        "walks"
+      ],
+      "method": "ols on within-season z-scores at t; outcome at t+1; 1000 bootstrap draws clustered by ID",
+      "season_pair": "both",
+      "n": 337,
+      "distinct": 233,
+      "coef": [
+        {
+          "x": "velocity",
+          "b": 0.3226,
+          "ci": [
+            0.2094,
+            0.468
+          ],
+          "per_game_10": 0.2644,
+          "ci_game": [
+            0.1716,
+            0.3836
+          ],
+          "tier": "B"
+        },
+        {
+          "x": "extension",
+          "b": 0.04294,
+          "ci": [
+            -0.07085,
+            0.1485
+          ],
+          "per_game_10": 0.0352,
+          "ci_game": [
+            -0.05808,
+            0.1218
+          ],
+          "tier": "D"
+        },
+        {
+          "x": "movement",
+          "b": 0.3402,
+          "ci": [
+            0.1747,
+            0.4371
+          ],
+          "per_game_10": 0.2789,
+          "ci_game": [
+            0.1432,
+            0.3583
+          ],
+          "tier": "B"
+        },
+        {
+          "x": "command",
+          "b": -0.1012,
+          "ci": [
+            -0.2528,
+            0.0519
+          ],
+          "per_game_10": -0.08298,
+          "ci_game": [
+            -0.2072,
+            0.04254
+          ],
+          "tier": "D"
+        },
+        {
+          "x": "walks",
+          "b": 0.06554,
+          "ci": [
+            -0.09961,
+            0.242
+          ],
+          "per_game_10": 0.05372,
+          "ci_game": [
+            -0.08165,
+            0.1983
+          ],
+          "tier": "C"
+        }
+      ]
+    },
+    {
+      "id": "pair_contact_power_2025",
+      "y": "run value + runner runs per 600 PA, per SD",
+      "x": [
+        "contact_zone",
+        "raw_power",
+        "contact_zone x raw_power"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 273,
+      "distinct": 273,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 3.12,
+          "ci": [
+            0.5836,
+            5.498
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": 13.29,
+          "ci": [
+            10.23,
+            16.27
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": -1.012,
+          "ci": [
+            -3.024,
+            0.7737
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 16.41,
+          "ci": [
+            12.09,
+            20.37
+          ]
+        },
+        {
+          "x": "share",
+          "b": -0.06167,
+          "ci": [
+            -0.191,
+            0.05005
+          ]
+        }
+      ],
+      "hinge": {
+        "b": 3.392,
+        "ci": [
+          -6.997,
+          15.34
+        ],
+        "n": 273
+      }
+    },
+    {
+      "id": "pair_contact_power_2026",
+      "y": "run value + runner runs per 600 PA, per SD",
+      "x": [
+        "contact_zone",
+        "raw_power",
+        "contact_zone x raw_power"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 273,
+      "distinct": 273,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 3.427,
+          "ci": [
+            0.6135,
+            5.954
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": 12.9,
+          "ci": [
+            10.21,
+            15.8
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": -1.077,
+          "ci": [
+            -2.424,
+            0.3649
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 16.32,
+          "ci": [
+            11.98,
+            21.05
+          ]
+        },
+        {
+          "x": "share",
+          "b": -0.06596,
+          "ci": [
+            -0.1579,
+            0.02382
+          ]
+        }
+      ],
+      "hinge": {
+        "b": 10.15,
+        "ci": [
+          -4.27,
+          17.94
+        ],
+        "n": 273
+      }
+    },
+    {
+      "id": "pair_contact_power_pooled",
+      "y": "run value + runner runs per 600 PA, per SD",
+      "x": [
+        "contact_zone",
+        "raw_power",
+        "contact_zone x raw_power"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 546,
+      "distinct": 336,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 3.207,
+          "ci": [
+            1.327,
+            5.074
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": 12.9,
+          "ci": [
+            10.58,
+            14.93
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": -0.9687,
+          "ci": [
+            -2.08,
+            0.2674
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 16.11,
+          "ci": [
+            12.93,
+            19.16
+          ]
+        },
+        {
+          "x": "share",
+          "b": -0.06015,
+          "ci": [
+            -0.1316,
+            0.01648
+          ]
+        }
+      ],
+      "hinge": {
+        "b": 6.243,
+        "ci": [
+          -2.036,
+          13.06
+        ],
+        "n": 546
+      }
+    },
+    {
+      "id": "pair_recognition_discipline_2025",
+      "y": "run value + runner runs per 600 PA, per SD",
+      "x": [
+        "vision",
+        "discipline",
+        "vision x discipline"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 273,
+      "distinct": 273,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 1.88,
+          "ci": [
+            -0.2391,
+            3.888
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": 4.187,
+          "ci": [
+            1.639,
+            6.428
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": -0.4171,
+          "ci": [
+            -2.369,
+            1.405
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 6.067,
+          "ci": [
+            2.686,
+            9.04
+          ]
+        },
+        {
+          "x": "share",
+          "b": -0.06875,
+          "ci": [
+            -0.5929,
+            0.2551
+          ]
+        }
+      ],
+      "hinge": {
+        "b": 1.649,
+        "ci": [
+          -7.047,
+          5.332
+        ],
+        "n": 273
+      }
+    },
+    {
+      "id": "pair_recognition_discipline_2026",
+      "y": "run value + runner runs per 600 PA, per SD",
+      "x": [
+        "vision",
+        "discipline",
+        "vision x discipline"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 273,
+      "distinct": 273,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 0.4498,
+          "ci": [
+            -1.469,
+            2.371
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": 0.2342,
+          "ci": [
+            -2.076,
+            2.531
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": 0.4514,
+          "ci": [
+            -1.521,
+            2.42
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 0.6839,
+          "ci": [
+            -2.309,
+            3.413
+          ]
+        },
+        {
+          "x": "share",
+          "b": 0.66,
+          "ci": [
+            -9.737,
+            9.5
+          ]
+        }
+      ],
+      "hinge": {
+        "b": 4.798,
+        "ci": [
+          0.4382,
+          9.236
+        ],
+        "n": 273
+      }
+    },
+    {
+      "id": "pair_recognition_discipline_pooled",
+      "y": "run value + runner runs per 600 PA, per SD",
+      "x": [
+        "vision",
+        "discipline",
+        "vision x discipline"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 546,
+      "distinct": 336,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 0.9928,
+          "ci": [
+            -0.4573,
+            2.377
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": 2.401,
+          "ci": [
+            0.6209,
+            4.048
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": 0.0764,
+          "ci": [
+            -1.638,
+            1.539
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 3.394,
+          "ci": [
+            0.9188,
+            5.533
+          ]
+        },
+        {
+          "x": "share",
+          "b": 0.02251,
+          "ci": [
+            -0.6723,
+            0.6611
+          ]
+        }
+      ],
+      "hinge": {
+        "b": 3.449,
+        "ci": [
+          -0.7002,
+          6.165
+        ],
+        "n": 546
+      }
+    },
+    {
+      "id": "pair_velocity_putaway_2025",
+      "y": "runs saved per 9 innings, per SD",
+      "x": [
+        "velocity",
+        "put_away",
+        "velocity x put_away"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 163,
+      "distinct": 163,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 0.3068,
+          "ci": [
+            0.1469,
+            0.5097
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": 0.07796,
+          "ci": [
+            -0.09503,
+            0.266
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": 0.1375,
+          "ci": [
+            -0.07705,
+            0.3237
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 0.3848,
+          "ci": [
+            0.179,
+            0.6496
+          ]
+        },
+        {
+          "x": "share",
+          "b": 0.3573,
+          "ci": [
+            -0.1694,
+            1.141
+          ]
+        }
+      ],
+      "hinge": {
+        "b": -0.02245,
+        "ci": [
+          -0.4561,
+          0.397
+        ],
+        "n": 163
+      }
+    },
+    {
+      "id": "pair_velocity_putaway_2026",
+      "y": "runs saved per 9 innings, per SD",
+      "x": [
+        "velocity",
+        "put_away",
+        "velocity x put_away"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 172,
+      "distinct": 172,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 0.2732,
+          "ci": [
+            0.1009,
+            0.4582
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": 0.05738,
+          "ci": [
+            -0.1091,
+            0.2294
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": -0.01164,
+          "ci": [
+            -0.1959,
+            0.1651
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 0.3306,
+          "ci": [
+            0.1502,
+            0.5485
+          ]
+        },
+        {
+          "x": "share",
+          "b": -0.0352,
+          "ci": [
+            -0.6409,
+            0.6193
+          ]
+        }
+      ],
+      "hinge": {
+        "b": -0.1776,
+        "ci": [
+          -0.5972,
+          0.3341
+        ],
+        "n": 172
+      }
+    },
+    {
+      "id": "pair_velocity_putaway_pooled",
+      "y": "runs saved per 9 innings, per SD",
+      "x": [
+        "velocity",
+        "put_away",
+        "velocity x put_away"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 335,
+      "distinct": 231,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 0.2888,
+          "ci": [
+            0.1593,
+            0.4454
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": 0.06708,
+          "ci": [
+            -0.06776,
+            0.1969
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": 0.0676,
+          "ci": [
+            -0.08228,
+            0.1899
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 0.3559,
+          "ci": [
+            0.2039,
+            0.5403
+          ]
+        },
+        {
+          "x": "share",
+          "b": 0.1899,
+          "ci": [
+            -0.2046,
+            0.6216
+          ]
+        }
+      ],
+      "hinge": {
+        "b": -0.06218,
+        "ci": [
+          -0.3561,
+          0.2595
+        ],
+        "n": 335
+      }
+    },
+    {
+      "id": "pair_velocity_command_2025",
+      "y": "runs saved per 9 innings, per SD",
+      "x": [
+        "velocity",
+        "command",
+        "velocity x command"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 165,
+      "distinct": 165,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 0.3118,
+          "ci": [
+            0.1272,
+            0.5208
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": -0.03529,
+          "ci": [
+            -0.1814,
+            0.1195
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": 0.07995,
+          "ci": [
+            -0.1225,
+            0.2999
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 0.2765,
+          "ci": [
+            0.001665,
+            0.5665
+          ]
+        },
+        {
+          "x": "share",
+          "b": 0.2892,
+          "ci": [
+            -0.8909,
+            4.925
+          ]
+        }
+      ],
+      "hinge": {
+        "b": 0.1249,
+        "ci": [
+          -0.4302,
+          0.6885
+        ],
+        "n": 165
+      }
+    },
+    {
+      "id": "pair_velocity_command_2026",
+      "y": "runs saved per 9 innings, per SD",
+      "x": [
+        "velocity",
+        "command",
+        "velocity x command"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 172,
+      "distinct": 172,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 0.2713,
+          "ci": [
+            0.1039,
+            0.4458
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": -0.1093,
+          "ci": [
+            -0.2595,
+            0.03478
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": 0.1249,
+          "ci": [
+            -0.04187,
+            0.3073
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 0.162,
+          "ci": [
+            -0.09862,
+            0.4147
+          ]
+        },
+        {
+          "x": "share",
+          "b": 0.7706,
+          "ci": [
+            -10.29,
+            8.032
+          ]
+        }
+      ],
+      "hinge": {
+        "b": 0.4167,
+        "ci": [
+          -0.1509,
+          0.9954
+        ],
+        "n": 172
+      }
+    },
+    {
+      "id": "pair_velocity_command_pooled",
+      "y": "runs saved per 9 innings, per SD",
+      "x": [
+        "velocity",
+        "command",
+        "velocity x command"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 337,
+      "distinct": 233,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 0.2924,
+          "ci": [
+            0.1688,
+            0.4415
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": -0.07319,
+          "ci": [
+            -0.1795,
+            0.04757
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": 0.1026,
+          "ci": [
+            -0.02454,
+            0.2336
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 0.2192,
+          "ci": [
+            0.02808,
+            0.4407
+          ]
+        },
+        {
+          "x": "share",
+          "b": 0.4679,
+          "ci": [
+            -0.162,
+            3.454
+          ]
+        }
+      ],
+      "hinge": {
+        "b": 0.2612,
+        "ci": [
+          -0.1037,
+          0.6166
+        ],
+        "n": 337
+      }
+    },
+    {
+      "id": "pair_speed_baserunning_2025",
+      "y": "runner runs per 600 PA, per SD",
+      "x": [
+        "speed",
+        "baserunning",
+        "speed x baserunning"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 273,
+      "distinct": 273,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 0.6658,
+          "ci": [
+            0.3966,
+            0.9408
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": 0.8393,
+          "ci": [
+            0.5364,
+            1.173
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": 0.2873,
+          "ci": [
+            -0.03774,
+            0.5603
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 1.505,
+          "ci": [
+            1.204,
+            1.819
+          ]
+        },
+        {
+          "x": "share",
+          "b": 0.1909,
+          "ci": [
+            -0.02464,
+            0.4008
+          ]
+        }
+      ],
+      "hinge": {
+        "b": 0.3378,
+        "ci": [
+          -0.1226,
+          0.754
+        ],
+        "n": 273
+      }
+    },
+    {
+      "id": "pair_speed_baserunning_2026",
+      "y": "runner runs per 600 PA, per SD",
+      "x": [
+        "speed",
+        "baserunning",
+        "speed x baserunning"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 273,
+      "distinct": 273,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 0.7428,
+          "ci": [
+            0.4478,
+            1.032
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": 0.5496,
+          "ci": [
+            0.2637,
+            0.833
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": 0.1639,
+          "ci": [
+            -0.08672,
+            0.4169
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 1.292,
+          "ci": [
+            1.041,
+            1.535
+          ]
+        },
+        {
+          "x": "share",
+          "b": 0.1269,
+          "ci": [
+            -0.06748,
+            0.3352
+          ]
+        }
+      ],
+      "hinge": {
+        "b": 0.309,
+        "ci": [
+          -0.1451,
+          0.7751
+        ],
+        "n": 273
+      }
+    },
+    {
+      "id": "pair_speed_baserunning_pooled",
+      "y": "runner runs per 600 PA, per SD",
+      "x": [
+        "speed",
+        "baserunning",
+        "speed x baserunning"
+      ],
+      "method": "the ladder model plus the product of z-scores",
+      "n": 546,
+      "distinct": 336,
+      "coef": [
+        {
+          "x": "b_a",
+          "b": 0.6882,
+          "ci": [
+            0.4991,
+            0.8905
+          ]
+        },
+        {
+          "x": "b_b",
+          "b": 0.7028,
+          "ci": [
+            0.4893,
+            0.9216
+          ]
+        },
+        {
+          "x": "b_ab",
+          "b": 0.2078,
+          "ci": [
+            -0.008472,
+            0.3833
+          ]
+        },
+        {
+          "x": "mains",
+          "b": 1.391,
+          "ci": [
+            1.202,
+            1.579
+          ]
+        },
+        {
+          "x": "share",
+          "b": 0.1494,
+          "ci": [
+            -0.005592,
+            0.2918
+          ]
+        }
+      ],
+      "hinge": {
+        "b": 0.3079,
+        "ci": [
+          -0.06591,
+          0.6151
+        ],
+        "n": 546
+      }
+    },
+    {
+      "id": "swpath_aa_pooled",
+      "pop": "swpath",
+      "y": "batting run value per 600 PA (delta, and level for the cross-section), per degree of attack angle",
+      "x": [
+        "aa",
+        "bat_speed"
+      ],
+      "method": "within: delta ~ delta aa + delta bat speed; cross: level at t; both with season-mean noise removed (errors in variables)",
+      "n": 546,
+      "distinct": 336,
+      "coef": [
+        {
+          "x": "within_raw",
+          "b": 0.7685,
+          "ci": [
+            -0.2019,
+            1.707
+          ]
+        },
+        {
+          "x": "within",
+          "b": 0.845,
+          "ci": [
+            -0.262,
+            1.901
+          ]
+        },
+        {
+          "x": "cross",
+          "b": 0.7335,
+          "ci": [
+            0.2552,
+            1.226
+          ]
+        },
+        {
+          "x": "ratio",
+          "b": 1.152,
+          "ci": [
+            -0.4573,
+            4.307
+          ]
+        },
+        {
+          "x": "rel_delta",
+          "b": 0.8861,
+          "ci": [
+            0.8626,
+            0.9039
+          ]
+        },
+        {
+          "x": "sd_delta",
+          "b": 1.795,
+          "ci": [
+            1.67,
+            1.911
+          ]
+        },
+        {
+          "x": "sd_cross",
+          "b": 3.44,
+          "ci": [
+            3.168,
+            3.693
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swpath_aa_2024-25",
+      "pop": "swpath",
+      "y": "batting run value per 600 PA (delta, and level for the cross-section), per degree of attack angle",
+      "x": [
+        "aa",
+        "bat_speed"
+      ],
+      "method": "within: delta ~ delta aa + delta bat speed; cross: level at t; both with season-mean noise removed (errors in variables)",
+      "n": 273,
+      "distinct": 273,
+      "coef": [
+        {
+          "x": "within_raw",
+          "b": 1.343,
+          "ci": [
+            0.05591,
+            2.538
+          ]
+        },
+        {
+          "x": "within",
+          "b": 1.494,
+          "ci": [
+            0.02182,
+            2.902
+          ]
+        },
+        {
+          "x": "cross",
+          "b": 0.4558,
+          "ci": [
+            -0.1703,
+            1.113
+          ]
+        },
+        {
+          "x": "ratio",
+          "b": 3.278,
+          "ci": [
+            -14.42,
+            34.67
+          ]
+        },
+        {
+          "x": "rel_delta",
+          "b": 0.8855,
+          "ci": [
+            0.857,
+            0.9073
+          ]
+        },
+        {
+          "x": "sd_delta",
+          "b": 1.83,
+          "ci": [
+            1.678,
+            1.988
+          ]
+        },
+        {
+          "x": "sd_cross",
+          "b": 3.391,
+          "ci": [
+            3.118,
+            3.64
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swpath_aa_2025-26",
+      "pop": "swpath",
+      "y": "batting run value per 600 PA (delta, and level for the cross-section), per degree of attack angle",
+      "x": [
+        "aa",
+        "bat_speed"
+      ],
+      "method": "within: delta ~ delta aa + delta bat speed; cross: level at t; both with season-mean noise removed (errors in variables)",
+      "n": 273,
+      "distinct": 273,
+      "coef": [
+        {
+          "x": "within_raw",
+          "b": 0.1431,
+          "ci": [
+            -1.176,
+            1.55
+          ]
+        },
+        {
+          "x": "within",
+          "b": 0.1402,
+          "ci": [
+            -1.386,
+            1.75
+          ]
+        },
+        {
+          "x": "cross",
+          "b": 1.035,
+          "ci": [
+            0.45,
+            1.605
+          ]
+        },
+        {
+          "x": "ratio",
+          "b": 0.1355,
+          "ci": [
+            -1.776,
+            1.82
+          ]
+        },
+        {
+          "x": "rel_delta",
+          "b": 0.8871,
+          "ci": [
+            0.8568,
+            0.909
+          ]
+        },
+        {
+          "x": "sd_delta",
+          "b": 1.761,
+          "ci": [
+            1.606,
+            1.916
+          ]
+        },
+        {
+          "x": "sd_cross",
+          "b": 3.491,
+          "ci": [
+            3.189,
+            3.806
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swpath_la_pooled",
+      "pop": "swpath",
+      "y": "batting run value per 600 PA (delta, and level for the cross-section), per degree of launch angle",
+      "x": [
+        "la",
+        "bat_speed"
+      ],
+      "method": "within: delta ~ delta la + delta bat speed; cross: level at t; both with season-mean noise removed (errors in variables)",
+      "n": 546,
+      "distinct": 336,
+      "coef": [
+        {
+          "x": "within_raw",
+          "b": 0.4277,
+          "ci": [
+            -0.1942,
+            1.099
+          ]
+        },
+        {
+          "x": "within",
+          "b": 1.812,
+          "ci": [
+            -1.582,
+            10.93
+          ]
+        },
+        {
+          "x": "cross",
+          "b": 0.7001,
+          "ci": [
+            0.2542,
+            1.147
+          ]
+        },
+        {
+          "x": "ratio",
+          "b": 2.588,
+          "ci": [
+            -4.122,
+            19.6
+          ]
+        },
+        {
+          "x": "rel_delta",
+          "b": 0.2601,
+          "ci": [
+            0.06738,
+            0.3994
+          ]
+        },
+        {
+          "x": "sd_delta",
+          "b": 3.047,
+          "ci": [
+            2.804,
+            3.286
+          ]
+        },
+        {
+          "x": "sd_cross",
+          "b": 4.534,
+          "ci": [
+            4.237,
+            4.814
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swpath_la_2024-25",
+      "pop": "swpath",
+      "y": "batting run value per 600 PA (delta, and level for the cross-section), per degree of launch angle",
+      "x": [
+        "la",
+        "bat_speed"
+      ],
+      "method": "within: delta ~ delta la + delta bat speed; cross: level at t; both with season-mean noise removed (errors in variables)",
+      "n": 273,
+      "distinct": 273,
+      "coef": [
+        {
+          "x": "within_raw",
+          "b": 0.938,
+          "ci": [
+            0.1297,
+            1.738
+          ]
+        },
+        {
+          "x": "within",
+          "b": 4.309,
+          "ci": [
+            -13.19,
+            37.21
+          ]
+        },
+        {
+          "x": "cross",
+          "b": 0.4847,
+          "ci": [
+            0.008857,
+            0.9998
+          ]
+        },
+        {
+          "x": "ratio",
+          "b": 8.89,
+          "ci": [
+            -69.97,
+            120.9
+          ]
+        },
+        {
+          "x": "rel_delta",
+          "b": 0.2423,
+          "ci": [
+            0.03159,
+            0.3944
+          ]
+        },
+        {
+          "x": "sd_delta",
+          "b": 2.966,
+          "ci": [
+            2.667,
+            3.247
+          ]
+        },
+        {
+          "x": "sd_cross",
+          "b": 4.448,
+          "ci": [
+            4.092,
+            4.809
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swpath_la_2025-26",
+      "pop": "swpath",
+      "y": "batting run value per 600 PA (delta, and level for the cross-section), per degree of launch angle",
+      "x": [
+        "la",
+        "bat_speed"
+      ],
+      "method": "within: delta ~ delta la + delta bat speed; cross: level at t; both with season-mean noise removed (errors in variables)",
+      "n": 273,
+      "distinct": 273,
+      "coef": [
+        {
+          "x": "within_raw",
+          "b": -0.02976,
+          "ci": [
+            -0.813,
+            0.8524
+          ]
+        },
+        {
+          "x": "within",
+          "b": -0.1791,
+          "ci": [
+            -6.171,
+            7.496
+          ]
+        },
+        {
+          "x": "cross",
+          "b": 0.9324,
+          "ci": [
+            0.3136,
+            1.527
+          ]
+        },
+        {
+          "x": "ratio",
+          "b": -0.1921,
+          "ci": [
+            -13.41,
+            7.006
+          ]
+        },
+        {
+          "x": "rel_delta",
+          "b": 0.2786,
+          "ci": [
+            0.06182,
+            0.4513
+          ]
+        },
+        {
+          "x": "sd_delta",
+          "b": 3.132,
+          "ci": [
+            2.806,
+            3.45
+          ]
+        },
+        {
+          "x": "sd_cross",
+          "b": 4.624,
+          "ci": [
+            4.231,
+            4.962
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defense_fielding",
+      "pop": "fielding",
+      "y": "next season's fielding runs prevented per SD",
+      "x": [
+        "fielding runs prevented"
+      ],
+      "n": 371,
+      "b": 2.963,
+      "ci": [
+        2.189,
+        3.618
+      ],
+      "per_game_10": 0.1199,
+      "ci_game": [
+        0.08861,
+        0.1464
+      ],
+      "note": "per_game_10 for all 8 fielders, season totals / 162"
+    },
+    {
+      "id": "defense_framing",
+      "pop": "framing",
+      "y": "next season's framing runs per pitch per SD",
+      "x": [
+        "framing runs per pitch"
+      ],
+      "n": 86,
+      "b": 0.0005599,
+      "ci": [
+        0.0003943,
+        0.0007105
+      ],
+      "per_game_10": 0.067,
+      "ci_game": [
+        0.04719,
+        0.08502
+      ],
+      "note": "per_game_10 at 146 pitches a game"
+    }
+  ],
+  "tables": [],
+  "targets": [
+    {
+      "id": "L2.value.contact_zone",
+      "layer": 2,
+      "rating": "Contact (zone contact %)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+      "value": 0.1629,
+      "ci": [
+        0.06206,
+        0.2616
+      ],
+      "n": 546,
+      "tier": "B"
+    },
+    {
+      "id": "L2.value.contact_sq",
+      "layer": 2,
+      "rating": "Contact (squared-up per contact)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+      "value": 0.4099,
+      "ci": [
+        0.2938,
+        0.5123
+      ],
+      "n": 546,
+      "tier": "A"
+    },
+    {
+      "id": "L2.value.raw_power",
+      "layer": 2,
+      "rating": "Raw Power (bat speed)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+      "value": 0.6736,
+      "ci": [
+        0.5631,
+        0.7899
+      ],
+      "n": 546,
+      "tier": "A"
+    },
+    {
+      "id": "L2.value.timing",
+      "layer": 2,
+      "rating": "Timing (-timing SD)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+      "value": -0.04479,
+      "ci": [
+        -0.1121,
+        0.0332
+      ],
+      "n": 546,
+      "tier": "D"
+    },
+    {
+      "id": "L2.value.launch",
+      "layer": 2,
+      "rating": "Launch (-vertical where-error SD)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+      "value": 0.09842,
+      "ci": [
+        0.01529,
+        0.18
+      ],
+      "n": 546,
+      "tier": "C"
+    },
+    {
+      "id": "L2.value.swing_path",
+      "layer": 2,
+      "rating": "Swing Path (mean launch angle)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+      "value": 0.1315,
+      "ci": [
+        0.0512,
+        0.2027
+      ],
+      "n": 546,
+      "tier": "C"
+    },
+    {
+      "id": "L2.value.discipline",
+      "layer": 2,
+      "rating": "Discipline (-chase %)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+      "value": 0.1254,
+      "ci": [
+        0.02727,
+        0.2178
+      ],
+      "n": 546,
+      "tier": "C"
+    },
+    {
+      "id": "L2.value.vision",
+      "layer": 2,
+      "rating": "Vision (-(off-speed minus fastball chase))",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+      "value": 0.05154,
+      "ci": [
+        -0.02198,
+        0.1277
+      ],
+      "n": 546,
+      "tier": "C"
+    },
+    {
+      "id": "L2.value.aggressiveness",
+      "layer": 2,
+      "rating": "Aggressiveness (zone swing %)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+      "value": 0.07475,
+      "ci": [
+        -0.015,
+        0.1698
+      ],
+      "n": 546,
+      "tier": "C"
+    },
+    {
+      "id": "L2.value.speed",
+      "layer": 2,
+      "rating": "Speed (sprint speed)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+      "value": 0.144,
+      "ci": [
+        0.05,
+        0.2309
+      ],
+      "n": 546,
+      "tier": "C"
+    },
+    {
+      "id": "L2.value.baserunning",
+      "layer": 2,
+      "rating": "Baserunning (runner runs per 600 PA, beyond Speed)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole lineup), MLB 2024-26 pooled pairs",
+      "value": 0.03258,
+      "ci": [
+        -0.04312,
+        0.1147
+      ],
+      "n": 546,
+      "tier": "D"
+    },
+    {
+      "id": "L2.value.velocity",
+      "layer": 2,
+      "rating": "Velocity (fastball mph)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole staff), MLB 2024-26 pooled pairs",
+      "value": 0.2555,
+      "ci": [
+        0.1605,
+        0.3833
+      ],
+      "n": 337,
+      "tier": "B"
+    },
+    {
+      "id": "L2.value.extension",
+      "layer": 2,
+      "rating": "Extension (fastball ft)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole staff), MLB 2024-26 pooled pairs",
+      "value": 0.03503,
+      "ci": [
+        -0.06244,
+        0.1241
+      ],
+      "n": 337,
+      "tier": "D"
+    },
+    {
+      "id": "L2.value.movement",
+      "layer": 2,
+      "rating": "Movement (X2 Stuff beyond Velocity and Extension)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole staff), MLB 2024-26 pooled pairs",
+      "value": 0.2791,
+      "ci": [
+        0.1502,
+        0.3651
+      ],
+      "n": 337,
+      "tier": "B"
+    },
+    {
+      "id": "L2.value.command",
+      "layer": 2,
+      "rating": "Command (X2 Location)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points (whole staff), MLB 2024-26 pooled pairs",
+      "value": -0.05173,
+      "ci": [
+        -0.1399,
+        0.03788
+      ],
+      "n": 337,
+      "tier": "D"
+    },
+    {
+      "id": "L2.value.fielding",
+      "layer": 2,
+      "rating": "Range / Hands / Arm (OAA)",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points",
+      "value": 0.1199,
+      "ci": [
+        0.08861,
+        0.1464
+      ],
+      "n": 371,
+      "tier": "C"
+    },
+    {
+      "id": "L2.value.framing",
+      "layer": 2,
+      "rating": "Framing",
+      "kind": "value",
+      "stat": "runs a team-game per +10 points",
+      "value": 0.067,
+      "ci": [
+        0.04719,
+        0.08502
+      ],
+      "n": 86,
+      "tier": "C"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-SYN.contact_power",
+      "question": "Does MLB show the Contact x Raw Power interaction (keep and resize the pair) or not (retire it)?",
+      "rule": "the ladder model plus the product z_a x z_b; share = b_ab / (b_a + b_b) at +1 SD both (lift = 1 + share). Pass (keep, resize to MLB's share): the 2025 (2024->25) product's 95% interval excludes 0, share >= 0.10, and 2026 (2025->26) has the same sign. Fail (retire): otherwise, including a real negative interaction. Inconclusive: only the n floor (150 per season pair) fails, or the product is real but b_a + b_b's interval holds 0",
+      "value": -0.06167,
+      "ci": [
+        -0.191,
+        0.05005
+      ],
+      "n": 273,
+      "season": 2025,
+      "b_ab": {
+        "b": -1.012,
+        "ci": [
+          -3.024,
+          0.7737
+        ],
+        "n": 273
+      },
+      "verdict": "fail",
+      "why": "no real interaction (the product's interval holds 0)",
+      "replicated": {
+        "b_ab": -1.077,
+        "ci": [
+          -2.424,
+          0.3649
+        ],
+        "share": -0.06596,
+        "n": 273,
+        "same_sign": true
+      },
+      "engine": {
+        "share_at_80_80": 0.24,
+        "mlb_share_at_164sd": -0.1011,
+        "n": 273
+      },
+      "consequence": "pass: the pair stays, resized to MLB's share; fail: the pair retires (an earlier owner's choice, note 1: listed for the owner at the spec sign-off)"
+    },
+    {
+      "id": "G-SYN.recognition_discipline",
+      "question": "Does MLB show the Recognition x Discipline interaction (keep and resize the pair) or not (retire it)?",
+      "rule": "the ladder model plus the product z_a x z_b; share = b_ab / (b_a + b_b) at +1 SD both (lift = 1 + share). Pass (keep, resize to MLB's share): the 2025 (2024->25) product's 95% interval excludes 0, share >= 0.10, and 2026 (2025->26) has the same sign. Fail (retire): otherwise, including a real negative interaction. Inconclusive: only the n floor (150 per season pair) fails, or the product is real but b_a + b_b's interval holds 0",
+      "value": -0.06875,
+      "ci": [
+        -0.5929,
+        0.2551
+      ],
+      "n": 273,
+      "season": 2025,
+      "b_ab": {
+        "b": -0.4171,
+        "ci": [
+          -2.369,
+          1.405
+        ],
+        "n": 273
+      },
+      "verdict": "fail",
+      "why": "no real interaction (the product's interval holds 0)",
+      "replicated": {
+        "b_ab": 0.4514,
+        "ci": [
+          -1.521,
+          2.42
+        ],
+        "share": 0.66,
+        "n": 273,
+        "same_sign": false
+      },
+      "engine": {
+        "share_at_80_80": 0.25,
+        "mlb_share_at_164sd": -0.1128,
+        "n": 273
+      },
+      "consequence": "pass: the pair stays, resized to MLB's share; fail: the pair retires (an earlier owner's choice, note 1: listed for the owner at the spec sign-off)"
+    },
+    {
+      "id": "G-SYN.velocity_putaway",
+      "question": "Does MLB show the Velocity x put-away pitch interaction (keep and resize the pair) or not (retire it)?",
+      "rule": "the ladder model plus the product z_a x z_b; share = b_ab / (b_a + b_b) at +1 SD both (lift = 1 + share). Pass (keep, resize to MLB's share): the 2025 (2024->25) product's 95% interval excludes 0, share >= 0.10, and 2026 (2025->26) has the same sign. Fail (retire): otherwise, including a real negative interaction. Inconclusive: only the n floor (150 per season pair) fails, or the product is real but b_a + b_b's interval holds 0",
+      "value": 0.3573,
+      "ci": [
+        -0.1694,
+        1.141
+      ],
+      "n": 163,
+      "season": 2025,
+      "b_ab": {
+        "b": 0.1375,
+        "ci": [
+          -0.07705,
+          0.3237
+        ],
+        "n": 163
+      },
+      "verdict": "fail",
+      "why": "no real interaction (the product's interval holds 0)",
+      "replicated": {
+        "b_ab": -0.01164,
+        "ci": [
+          -0.1959,
+          0.1651
+        ],
+        "share": -0.0352,
+        "n": 172,
+        "same_sign": false
+      },
+      "engine": {
+        "share_at_80_80": 0.12,
+        "mlb_share_at_164sd": 0.586,
+        "n": 163
+      },
+      "consequence": "pass: the pair stays, resized to MLB's share; fail: the pair retires (an earlier owner's choice, note 1: listed for the owner at the spec sign-off)"
+    },
+    {
+      "id": "G-SYN.velocity_command",
+      "question": "Does MLB show the Velocity x Command interaction (keep and resize the pair) or not (retire it)?",
+      "rule": "the ladder model plus the product z_a x z_b; share = b_ab / (b_a + b_b) at +1 SD both (lift = 1 + share). Pass (keep, resize to MLB's share): the 2025 (2024->25) product's 95% interval excludes 0, share >= 0.10, and 2026 (2025->26) has the same sign. Fail (retire): otherwise, including a real negative interaction. Inconclusive: only the n floor (150 per season pair) fails, or the product is real but b_a + b_b's interval holds 0",
+      "value": 0.2892,
+      "ci": [
+        -0.8909,
+        4.925
+      ],
+      "n": 165,
+      "season": 2025,
+      "b_ab": {
+        "b": 0.07995,
+        "ci": [
+          -0.1225,
+          0.2999
+        ],
+        "n": 165
+      },
+      "verdict": "fail",
+      "why": "no real interaction (the product's interval holds 0)",
+      "replicated": {
+        "b_ab": 0.1249,
+        "ci": [
+          -0.04187,
+          0.3073
+        ],
+        "share": 0.7706,
+        "n": 172,
+        "same_sign": true
+      },
+      "engine": {
+        "share_at_80_80": 0.24,
+        "mlb_share_at_164sd": 0.4742,
+        "n": 165
+      },
+      "consequence": "pass: the pair stays, resized to MLB's share; fail: the pair retires (an earlier owner's choice, note 1: listed for the owner at the spec sign-off)"
+    },
+    {
+      "id": "G-SYN.speed_baserunning",
+      "question": "Does MLB show the Speed x Baserunning interaction (keep and resize the pair) or not (retire it)?",
+      "rule": "the ladder model plus the product z_a x z_b; share = b_ab / (b_a + b_b) at +1 SD both (lift = 1 + share). Pass (keep, resize to MLB's share): the 2025 (2024->25) product's 95% interval excludes 0, share >= 0.10, and 2026 (2025->26) has the same sign. Fail (retire): otherwise, including a real negative interaction. Inconclusive: only the n floor (150 per season pair) fails, or the product is real but b_a + b_b's interval holds 0",
+      "value": 0.1909,
+      "ci": [
+        -0.02464,
+        0.4008
+      ],
+      "n": 273,
+      "season": 2025,
+      "b_ab": {
+        "b": 0.2873,
+        "ci": [
+          -0.03774,
+          0.5603
+        ],
+        "n": 273
+      },
+      "verdict": "fail",
+      "why": "no real interaction (the product's interval holds 0)",
+      "replicated": {
+        "b_ab": 0.1639,
+        "ci": [
+          -0.08672,
+          0.4169
+        ],
+        "share": 0.1269,
+        "n": 273,
+        "same_sign": true
+      },
+      "engine": {
+        "share_at_80_80": 0.25,
+        "mlb_share_at_164sd": 0.313,
+        "n": 273
+      },
+      "consequence": "pass: the pair stays, resized to MLB's share; fail: the pair retires (an earlier owner's choice, note 1: listed for the owner at the spec sign-off)"
+    },
+    {
+      "id": "X4-SWPATH",
+      "question": "Within hitters, is the edge of a higher swing path as big as B4's cross-section (+3.8 runs per 600 PA per SD), or smaller?",
+      "rule": "not a ledger gate: ratio = within-hitter slope / cross-section slope per degree of attack angle (bat speed held, noise removed), pooled pairs, cluster bootstrap: matches if the 95% interval holds 1 and its lower end >= 0.5; smaller if its upper end < 1; larger if its lower end > 1; inconclusive otherwise or n < 150 (the JSON verdict field holds only pass / fail / inconclusive: matches = pass, smaller or larger = fail)",
+      "value": 1.152,
+      "ci": [
+        -0.4573,
+        4.307
+      ],
+      "n": 546,
+      "season": 2025,
+      "answer": "inconclusive",
+      "verdict": "inconclusive",
+      "implied": {
+        "b": 4.377,
+        "ci": [
+          -1.738,
+          16.37
+        ],
+        "n": 546,
+        "unit": "runs per 600 PA per SD of launch angle (B4's 3.8 x ratio)"
+      },
+      "replicated": {
+        "season": 2026,
+        "value": 0.136,
+        "ci": [
+          -1.776,
+          1.82
+        ],
+        "n": 273,
+        "verdict_2026": "inconclusive",
+        "same_sign": true,
+        "same_class": true,
+        "passes": false,
+        "answer_2026": "inconclusive",
+        "source": "X4.json relation swpath_aa_2025-26 (the 2025 value pools it with 2024-25, so this is half of it, not an independent replicate)"
+      },
+      "consequence": "smaller: Lift's size shrinks to the within-hitter edge (Claude's default, plan 9); matches or inconclusive: B4's size stands"
+    }
+  ],
+  "notes": [
+    "Runs a team-game per +10 points = runs per PA (or batter faced) per SD x 38.4 x 10 / 12.2: a whole lineup or staff moved +10 points in one skill.",
+    "No engine values measured: the engine cache has no run values; \"engine now\" in the brief is DESIGN.md section 7's latest equal-value tables (Sessions 36-37).",
+    "Coefficients are per observed SD of each skill proxy and \"beyond the other skills in the model\"; dividing by the square root of the proxy's split-half reliability (B1, P1, X2: 0.62-0.998) gives the per-true-SD value (at most x1.27, Launch)."
+  ]
+}

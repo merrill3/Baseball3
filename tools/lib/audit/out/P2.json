@@ -1,0 +1,6677 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "P2",
+  "title": "Movement structure (Ride / Break / Gyro)",
+  "built": "2026-12-11",
+  "code": {
+    "commit": "816e1a5",
+    "command": "node tools/audit.js run P2 --cache=$CACHE"
+  },
+  "inputs": {
+    "sets": [
+      "sc2024",
+      "sc2025",
+      "sc2026",
+      "lb"
+    ],
+    "manifest": "sha256:d99d327620f3395044255b2a7d6f5238a2dac73611e903f7ec8841f6d7aa8c4e",
+    "seed": 20261212,
+    "reps": 1000
+  },
+  "populations": [
+    {
+      "id": "type25",
+      "unit": "pitcher-season",
+      "filter": "2025, any pitcher with 100+ pitches of a type (n = pitchers with 100+ pitches of at least one of the eight types)",
+      "n": 873
+    },
+    {
+      "id": "type24",
+      "unit": "pitcher-season",
+      "filter": "2024, as type25",
+      "n": 855
+    },
+    {
+      "id": "type26",
+      "unit": "pitcher-season",
+      "filter": "2026, as type25",
+      "n": 868
+    },
+    {
+      "id": "p1pop25",
+      "unit": "pitcher-season",
+      "filter": "2025, 250+ batters faced (P1's population)",
+      "n": 289
+    }
+  ],
+  "metrics": {
+    "resid_FF_v": {
+      "def": "FF vertical (induced vertical break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 499,
+        "sd": 1.641,
+        "sd_raw": 2.466,
+        "r2": 0.557
+      },
+      "rel": {
+        "half": {
+          "r": 0.981,
+          "n": 476,
+          "ci": [
+            0.976,
+            0.986
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.885,
+            "n": 330,
+            "ci": [
+              0.854,
+              0.913
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.883,
+            "n": 323,
+            "ci": [
+              0.857,
+              0.905
+            ]
+          }
+        ],
+        "skill": "pass"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.986,
+          "n": 255,
+          "ci": [
+            0.977,
+            0.991
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.893,
+            "n": 147,
+            "ci": [
+              0.837,
+              0.931
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.9,
+            "n": 153,
+            "ci": [
+              0.866,
+              0.929
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_FF_h": {
+      "def": "FF arm-side (horizontal break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 499,
+        "sd": 2.666,
+        "sd_raw": 3.462,
+        "r2": 0.407
+      },
+      "rel": {
+        "half": {
+          "r": 0.991,
+          "n": 476,
+          "ci": [
+            0.988,
+            0.993
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.895,
+            "n": 330,
+            "ci": [
+              0.87,
+              0.917
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.912,
+            "n": 323,
+            "ci": [
+              0.891,
+              0.93
+            ]
+          }
+        ],
+        "skill": "pass"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.993,
+          "n": 255,
+          "ci": [
+            0.991,
+            0.995
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.897,
+            "n": 147,
+            "ci": [
+              0.86,
+              0.924
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.912,
+            "n": 153,
+            "ci": [
+              0.88,
+              0.936
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_FF_s": {
+      "def": "FF spin rate residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "rpm",
+      "dist": {
+        "n": 499,
+        "sd": 133.497,
+        "sd_raw": 139.727,
+        "r2": 0.087
+      },
+      "rel": {
+        "half": {
+          "r": 0.995,
+          "n": 476,
+          "ci": [
+            0.994,
+            0.996
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.925,
+            "n": 330,
+            "ci": [
+              0.907,
+              0.941
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.92,
+            "n": 323,
+            "ci": [
+              0.901,
+              0.937
+            ]
+          }
+        ],
+        "skill": "pass"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.996,
+          "n": 255,
+          "ci": [
+            0.995,
+            0.997
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.926,
+            "n": 147,
+            "ci": [
+              0.9,
+              0.948
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.929,
+            "n": 153,
+            "ci": [
+              0.902,
+              0.951
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_SI_v": {
+      "def": "SI vertical (induced vertical break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 296,
+        "sd": 2.532,
+        "sd_raw": 4.274,
+        "r2": 0.649
+      },
+      "rel": {
+        "half": {
+          "r": 0.993,
+          "n": 277,
+          "ci": [
+            0.99,
+            0.995
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.922,
+            "n": 183,
+            "ci": [
+              0.888,
+              0.949
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.923,
+            "n": 204,
+            "ci": [
+              0.883,
+              0.949
+            ]
+          }
+        ],
+        "skill": "pass"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.994,
+          "n": 178,
+          "ci": [
+            0.991,
+            0.996
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.92,
+            "n": 99,
+            "ci": [
+              0.884,
+              0.95
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.937,
+            "n": 108,
+            "ci": [
+              0.897,
+              0.96
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_SI_h": {
+      "def": "SI arm-side (horizontal break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 296,
+        "sd": 1.683,
+        "sd_raw": 2.29,
+        "r2": 0.46
+      },
+      "rel": {
+        "half": {
+          "r": 0.977,
+          "n": 277,
+          "ci": [
+            0.966,
+            0.984
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.888,
+            "n": 183,
+            "ci": [
+              0.838,
+              0.919
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.81,
+            "n": 204,
+            "ci": [
+              0.733,
+              0.876
+            ]
+          }
+        ],
+        "skill": "pass"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.978,
+          "n": 178,
+          "ci": [
+            0.962,
+            0.987
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.901,
+            "n": 99,
+            "ci": [
+              0.832,
+              0.944
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.858,
+            "n": 108,
+            "ci": [
+              0.752,
+              0.926
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_SI_s": {
+      "def": "SI spin rate residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "rpm",
+      "dist": {
+        "n": 296,
+        "sd": 129.323,
+        "sd_raw": 136.562,
+        "r2": 0.103
+      },
+      "rel": {
+        "half": {
+          "r": 0.995,
+          "n": 277,
+          "ci": [
+            0.993,
+            0.996
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.877,
+            "n": 183,
+            "ci": [
+              0.761,
+              0.946
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.922,
+            "n": 204,
+            "ci": [
+              0.897,
+              0.942
+            ]
+          }
+        ],
+        "skill": "pass"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.996,
+          "n": 178,
+          "ci": [
+            0.995,
+            0.997
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.846,
+            "n": 99,
+            "ci": [
+              0.658,
+              0.95
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.93,
+            "n": 108,
+            "ci": [
+              0.907,
+              0.951
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_FC_v": {
+      "def": "FC vertical (induced vertical break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 169,
+        "sd": 2.851,
+        "sd_raw": 3.009,
+        "r2": 0.102
+      },
+      "rel": {
+        "half": {
+          "r": 0.99,
+          "n": 154,
+          "ci": [
+            0.986,
+            0.993
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.886,
+            "n": 93,
+            "ci": [
+              0.838,
+              0.926
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.805,
+            "n": 100,
+            "ci": [
+              0.721,
+              0.867
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.99,
+          "n": 105,
+          "ci": [
+            0.985,
+            0.994
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.863,
+            "n": 56,
+            "ci": [
+              0.769,
+              0.924
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.788,
+            "n": 63,
+            "ci": [
+              0.657,
+              0.872
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_FC_h": {
+      "def": "FC arm-side (horizontal break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 169,
+        "sd": 1.828,
+        "sd_raw": 2.124,
+        "r2": 0.259
+      },
+      "rel": {
+        "half": {
+          "r": 0.984,
+          "n": 154,
+          "ci": [
+            0.979,
+            0.989
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.775,
+            "n": 93,
+            "ci": [
+              0.662,
+              0.859
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.745,
+            "n": 100,
+            "ci": [
+              0.626,
+              0.837
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.989,
+          "n": 105,
+          "ci": [
+            0.984,
+            0.994
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.721,
+            "n": 56,
+            "ci": [
+              0.551,
+              0.854
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.745,
+            "n": 63,
+            "ci": [
+              0.564,
+              0.87
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_FC_s": {
+      "def": "FC spin rate residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "rpm",
+      "dist": {
+        "n": 169,
+        "sd": 168.561,
+        "sd_raw": 177.948,
+        "r2": 0.103
+      },
+      "rel": {
+        "half": {
+          "r": 0.996,
+          "n": 154,
+          "ci": [
+            0.994,
+            0.997
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.932,
+            "n": 93,
+            "ci": [
+              0.903,
+              0.952
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.92,
+            "n": 100,
+            "ci": [
+              0.889,
+              0.946
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.996,
+          "n": 105,
+          "ci": [
+            0.994,
+            0.997
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.929,
+            "n": 56,
+            "ci": [
+              0.876,
+              0.96
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.916,
+            "n": 63,
+            "ci": [
+              0.872,
+              0.95
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_SL_v": {
+      "def": "SL vertical (induced vertical break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 299,
+        "sd": 3.07,
+        "sd_raw": 3.268,
+        "r2": 0.117
+      },
+      "rel": {
+        "half": {
+          "r": 0.994,
+          "n": 280,
+          "ci": [
+            0.992,
+            0.996
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.849,
+            "n": 177,
+            "ci": [
+              0.805,
+              0.886
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.799,
+            "n": 188,
+            "ci": [
+              0.714,
+              0.86
+            ]
+          }
+        ],
+        "skill": "pass"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.995,
+          "n": 175,
+          "ci": [
+            0.993,
+            0.996
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.846,
+            "n": 88,
+            "ci": [
+              0.785,
+              0.893
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.748,
+            "n": 98,
+            "ci": [
+              0.601,
+              0.849
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_SL_h": {
+      "def": "SL arm-side (horizontal break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 299,
+        "sd": 2.567,
+        "sd_raw": 2.697,
+        "r2": 0.094
+      },
+      "rel": {
+        "half": {
+          "r": 0.993,
+          "n": 280,
+          "ci": [
+            0.99,
+            0.995
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.903,
+            "n": 177,
+            "ci": [
+              0.864,
+              0.928
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.897,
+            "n": 188,
+            "ci": [
+              0.859,
+              0.927
+            ]
+          }
+        ],
+        "skill": "pass"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.992,
+          "n": 175,
+          "ci": [
+            0.988,
+            0.995
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.899,
+            "n": 88,
+            "ci": [
+              0.831,
+              0.939
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.843,
+            "n": 98,
+            "ci": [
+              0.78,
+              0.897
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_SL_s": {
+      "def": "SL spin rate residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "rpm",
+      "dist": {
+        "n": 299,
+        "sd": 203.888,
+        "sd_raw": 212.146,
+        "r2": 0.076
+      },
+      "rel": {
+        "half": {
+          "r": 0.996,
+          "n": 280,
+          "ci": [
+            0.995,
+            0.997
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.923,
+            "n": 177,
+            "ci": [
+              0.889,
+              0.951
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.901,
+            "n": 188,
+            "ci": [
+              0.866,
+              0.928
+            ]
+          }
+        ],
+        "skill": "pass"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.997,
+          "n": 175,
+          "ci": [
+            0.996,
+            0.998
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.895,
+            "n": 88,
+            "ci": [
+              0.834,
+              0.938
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.896,
+            "n": 98,
+            "ci": [
+              0.842,
+              0.937
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_ST_v": {
+      "def": "ST vertical (induced vertical break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 174,
+        "sd": 2.899,
+        "sd_raw": 3.165,
+        "r2": 0.161
+      },
+      "rel": {
+        "half": {
+          "r": 0.989,
+          "n": 156,
+          "ci": [
+            0.983,
+            0.993
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.819,
+            "n": 100,
+            "ci": [
+              0.748,
+              0.876
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.847,
+            "n": 111,
+            "ci": [
+              0.747,
+              0.906
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.993,
+          "n": 100,
+          "ci": [
+            0.99,
+            0.996
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.851,
+            "n": 53,
+            "ci": [
+              0.752,
+              0.917
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.823,
+            "n": 60,
+            "ci": [
+              0.699,
+              0.897
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_ST_h": {
+      "def": "ST arm-side (horizontal break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 174,
+        "sd": 2.482,
+        "sd_raw": 2.543,
+        "r2": 0.047
+      },
+      "rel": {
+        "half": {
+          "r": 0.984,
+          "n": 156,
+          "ci": [
+            0.98,
+            0.988
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.732,
+            "n": 100,
+            "ci": [
+              0.634,
+              0.804
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.786,
+            "n": 111,
+            "ci": [
+              0.725,
+              0.842
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.983,
+          "n": 100,
+          "ci": [
+            0.977,
+            0.989
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.726,
+            "n": 53,
+            "ci": [
+              0.594,
+              0.828
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.785,
+            "n": 60,
+            "ci": [
+              0.689,
+              0.856
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_ST_s": {
+      "def": "ST spin rate residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "rpm",
+      "dist": {
+        "n": 174,
+        "sd": 214.354,
+        "sd_raw": 244.895,
+        "r2": 0.234
+      },
+      "rel": {
+        "half": {
+          "r": 0.997,
+          "n": 156,
+          "ci": [
+            0.996,
+            0.998
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.925,
+            "n": 100,
+            "ci": [
+              0.897,
+              0.945
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.915,
+            "n": 111,
+            "ci": [
+              0.87,
+              0.945
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.997,
+          "n": 100,
+          "ci": [
+            0.996,
+            0.998
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.93,
+            "n": 53,
+            "ci": [
+              0.892,
+              0.957
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.923,
+            "n": 60,
+            "ci": [
+              0.875,
+              0.958
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_CU_v": {
+      "def": "CU vertical (induced vertical break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 190,
+        "sd": 3.578,
+        "sd_raw": 4.164,
+        "r2": 0.262
+      },
+      "rel": {
+        "half": {
+          "r": 0.996,
+          "n": 178,
+          "ci": [
+            0.994,
+            0.997
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.916,
+            "n": 111,
+            "ci": [
+              0.874,
+              0.949
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.899,
+            "n": 124,
+            "ci": [
+              0.862,
+              0.927
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.995,
+          "n": 137,
+          "ci": [
+            0.993,
+            0.997
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.904,
+            "n": 80,
+            "ci": [
+              0.853,
+              0.943
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.908,
+            "n": 89,
+            "ci": [
+              0.872,
+              0.935
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_CU_h": {
+      "def": "CU arm-side (horizontal break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 190,
+        "sd": 2.968,
+        "sd_raw": 4.007,
+        "r2": 0.451
+      },
+      "rel": {
+        "half": {
+          "r": 0.992,
+          "n": 178,
+          "ci": [
+            0.988,
+            0.995
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.913,
+            "n": 111,
+            "ci": [
+              0.862,
+              0.95
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.91,
+            "n": 124,
+            "ci": [
+              0.853,
+              0.949
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.99,
+          "n": 137,
+          "ci": [
+            0.986,
+            0.994
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.907,
+            "n": 80,
+            "ci": [
+              0.846,
+              0.955
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.934,
+            "n": 89,
+            "ci": [
+              0.895,
+              0.96
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_CU_s": {
+      "def": "CU spin rate residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "rpm",
+      "dist": {
+        "n": 190,
+        "sd": 253.599,
+        "sd_raw": 267.367,
+        "r2": 0.1
+      },
+      "rel": {
+        "half": {
+          "r": 0.998,
+          "n": 178,
+          "ci": [
+            0.997,
+            0.998
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.962,
+            "n": 111,
+            "ci": [
+              0.947,
+              0.974
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.958,
+            "n": 124,
+            "ci": [
+              0.942,
+              0.973
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.998,
+          "n": 137,
+          "ci": [
+            0.997,
+            0.998
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.959,
+            "n": 80,
+            "ci": [
+              0.936,
+              0.974
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.96,
+            "n": 89,
+            "ci": [
+              0.933,
+              0.975
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_CH_v": {
+      "def": "CH vertical (induced vertical break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 226,
+        "sd": 2.933,
+        "sd_raw": 3.803,
+        "r2": 0.405
+      },
+      "rel": {
+        "half": {
+          "r": 0.991,
+          "n": 207,
+          "ci": [
+            0.987,
+            0.994
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.769,
+            "n": 133,
+            "ci": [
+              0.669,
+              0.851
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.866,
+            "n": 149,
+            "ci": [
+              0.801,
+              0.915
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.993,
+          "n": 164,
+          "ci": [
+            0.991,
+            0.995
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.785,
+            "n": 89,
+            "ci": [
+              0.667,
+              0.874
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.833,
+            "n": 98,
+            "ci": [
+              0.738,
+              0.902
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_CH_h": {
+      "def": "CH arm-side (horizontal break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 226,
+        "sd": 2.088,
+        "sd_raw": 2.284,
+        "r2": 0.164
+      },
+      "rel": {
+        "half": {
+          "r": 0.976,
+          "n": 207,
+          "ci": [
+            0.968,
+            0.983
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.803,
+            "n": 133,
+            "ci": [
+              0.717,
+              0.869
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.82,
+            "n": 149,
+            "ci": [
+              0.767,
+              0.863
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.977,
+          "n": 164,
+          "ci": [
+            0.966,
+            0.984
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.774,
+            "n": 89,
+            "ci": [
+              0.668,
+              0.853
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.805,
+            "n": 98,
+            "ci": [
+              0.734,
+              0.865
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_CH_s": {
+      "def": "CH spin rate residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "rpm",
+      "dist": {
+        "n": 226,
+        "sd": 285.435,
+        "sd_raw": 287.572,
+        "r2": 0.015
+      },
+      "rel": {
+        "half": {
+          "r": 0.997,
+          "n": 207,
+          "ci": [
+            0.995,
+            0.998
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.894,
+            "n": 133,
+            "ci": [
+              0.843,
+              0.936
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.907,
+            "n": 149,
+            "ci": [
+              0.859,
+              0.943
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.997,
+          "n": 164,
+          "ci": [
+            0.996,
+            0.998
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.849,
+            "n": 89,
+            "ci": [
+              0.753,
+              0.909
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.871,
+            "n": 98,
+            "ci": [
+              0.8,
+              0.927
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "engine": null
+    },
+    "resid_FS_v": {
+      "def": "FS vertical (induced vertical break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 75,
+        "sd": 2.568,
+        "sd_raw": 3.562,
+        "r2": 0.48
+      },
+      "rel": {
+        "half": {
+          "r": 0.986,
+          "n": 70,
+          "ci": [
+            0.979,
+            0.992
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.822,
+            "n": 42,
+            "ci": [
+              0.728,
+              0.893
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.771,
+            "n": 41,
+            "ci": [
+              0.615,
+              0.866
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.981,
+          "n": 42,
+          "ci": [
+            0.966,
+            0.99
+          ]
+        },
+        "y2y": [],
+        "skill": "fail"
+      },
+      "engine": null
+    },
+    "resid_FS_h": {
+      "def": "FS arm-side (horizontal break) residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "in",
+      "dist": {
+        "n": 75,
+        "sd": 2.377,
+        "sd_raw": 2.883,
+        "r2": 0.32
+      },
+      "rel": {
+        "half": {
+          "r": 0.971,
+          "n": 70,
+          "ci": [
+            0.949,
+            0.986
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.906,
+            "n": 42,
+            "ci": [
+              0.824,
+              0.948
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.827,
+            "n": 41,
+            "ci": [
+              0.715,
+              0.906
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.966,
+          "n": 42,
+          "ci": [
+            0.932,
+            0.99
+          ]
+        },
+        "y2y": [],
+        "skill": "fail"
+      },
+      "engine": null
+    },
+    "resid_FS_s": {
+      "def": "FS spin rate residual after the league model (speed, arm angle and its square, extension), per pitcher-season with 100+ pitches of the type",
+      "unit": "rpm",
+      "dist": {
+        "n": 75,
+        "sd": 257.861,
+        "sd_raw": 316.985,
+        "r2": 0.338
+      },
+      "rel": {
+        "half": {
+          "r": 0.994,
+          "n": 70,
+          "ci": [
+            0.99,
+            0.997
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.927,
+            "n": 42,
+            "ci": [
+              0.851,
+              0.968
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.903,
+            "n": 41,
+            "ci": [
+              0.849,
+              0.945
+            ]
+          }
+        ],
+        "skill": "inconclusive"
+      },
+      "rel_p1": {
+        "half": {
+          "r": 0.994,
+          "n": 42,
+          "ci": [
+            0.988,
+            0.998
+          ]
+        },
+        "y2y": [],
+        "skill": "fail"
+      },
+      "engine": null
+    }
+  },
+  "relations": [
+    {
+      "id": "model_FF_v",
+      "y": "FF vertical (induced vertical break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 7.364,
+          "se": 3.297
+        },
+        {
+          "x": "speed",
+          "b": -0.009,
+          "se": 0.033
+        },
+        {
+          "x": "arm",
+          "b": 0.154,
+          "se": 0.006
+        },
+        {
+          "x": "arm2",
+          "b": -0.002,
+          "se": 0
+        },
+        {
+          "x": "ext",
+          "b": 0.516,
+          "se": 0.179
+        }
+      ],
+      "r2": 0.557,
+      "n": 499,
+      "sd_y": 2.466,
+      "sd_res": 1.641
+    },
+    {
+      "id": "model_FF_h",
+      "y": "FF arm-side (horizontal break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 2.222,
+          "se": 5.358
+        },
+        {
+          "x": "speed",
+          "b": 0.161,
+          "se": 0.054
+        },
+        {
+          "x": "arm",
+          "b": -0.184,
+          "se": 0.01
+        },
+        {
+          "x": "arm2",
+          "b": -0.001,
+          "se": 0.001
+        },
+        {
+          "x": "ext",
+          "b": -0.364,
+          "se": 0.291
+        }
+      ],
+      "r2": 0.407,
+      "n": 499,
+      "sd_y": 3.462,
+      "sd_res": 2.666
+    },
+    {
+      "id": "model_FF_s",
+      "y": "FF spin rate",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 801.478,
+          "se": 268.296
+        },
+        {
+          "x": "speed",
+          "b": 17.639,
+          "se": 2.707
+        },
+        {
+          "x": "arm",
+          "b": -0.497,
+          "se": 0.513
+        },
+        {
+          "x": "arm2",
+          "b": -0.003,
+          "se": 0.025
+        },
+        {
+          "x": "ext",
+          "b": -20.11,
+          "se": 14.592
+        }
+      ],
+      "r2": 0.087,
+      "n": 499,
+      "sd_y": 139.727,
+      "sd_res": 133.497
+    },
+    {
+      "id": "model_SI_v",
+      "y": "SI vertical (induced vertical break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": -23.333,
+          "se": 6.3
+        },
+        {
+          "x": "speed",
+          "b": 0.135,
+          "se": 0.062
+        },
+        {
+          "x": "arm",
+          "b": 0.24,
+          "se": 0.013
+        },
+        {
+          "x": "arm2",
+          "b": 0,
+          "se": 0
+        },
+        {
+          "x": "ext",
+          "b": 1.642,
+          "se": 0.35
+        }
+      ],
+      "r2": 0.649,
+      "n": 296,
+      "sd_y": 4.274,
+      "sd_res": 2.532
+    },
+    {
+      "id": "model_SI_h",
+      "y": "SI arm-side (horizontal break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 13.975,
+          "se": 4.188
+        },
+        {
+          "x": "speed",
+          "b": 0.092,
+          "se": 0.041
+        },
+        {
+          "x": "arm",
+          "b": -0.119,
+          "se": 0.009
+        },
+        {
+          "x": "arm2",
+          "b": -0.003,
+          "se": 0
+        },
+        {
+          "x": "ext",
+          "b": -0.472,
+          "se": 0.233
+        }
+      ],
+      "r2": 0.46,
+      "n": 296,
+      "sd_y": 2.29,
+      "sd_res": 1.683
+    },
+    {
+      "id": "model_SI_s",
+      "y": "SI spin rate",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 593.134,
+          "se": 321.759
+        },
+        {
+          "x": "speed",
+          "b": 17.475,
+          "se": 3.18
+        },
+        {
+          "x": "arm",
+          "b": -0.614,
+          "se": 0.689
+        },
+        {
+          "x": "arm2",
+          "b": -0.006,
+          "se": 0.015
+        },
+        {
+          "x": "ext",
+          "b": -1.399,
+          "se": 17.894
+        }
+      ],
+      "r2": 0.103,
+      "n": 296,
+      "sd_y": 136.562,
+      "sd_res": 129.323
+    },
+    {
+      "id": "model_FC_v",
+      "y": "FC vertical (induced vertical break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": -25.751,
+          "se": 8.321
+        },
+        {
+          "x": "speed",
+          "b": 0.355,
+          "se": 0.087
+        },
+        {
+          "x": "arm",
+          "b": 0.006,
+          "se": 0.022
+        },
+        {
+          "x": "arm2",
+          "b": -0.001,
+          "se": 0.002
+        },
+        {
+          "x": "ext",
+          "b": 0.304,
+          "se": 0.624
+        }
+      ],
+      "r2": 0.102,
+      "n": 169,
+      "sd_y": 3.009,
+      "sd_res": 2.851
+    },
+    {
+      "id": "model_FC_h",
+      "y": "FC arm-side (horizontal break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": -14.616,
+          "se": 5.336
+        },
+        {
+          "x": "speed",
+          "b": 0.188,
+          "se": 0.056
+        },
+        {
+          "x": "arm",
+          "b": -0.097,
+          "se": 0.014
+        },
+        {
+          "x": "arm2",
+          "b": 0,
+          "se": 0.001
+        },
+        {
+          "x": "ext",
+          "b": -0.088,
+          "se": 0.4
+        }
+      ],
+      "r2": 0.259,
+      "n": 169,
+      "sd_y": 2.124,
+      "sd_res": 1.828
+    },
+    {
+      "id": "model_FC_s",
+      "y": "FC spin rate",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 1646.986,
+          "se": 491.919
+        },
+        {
+          "x": "speed",
+          "b": 16.708,
+          "se": 5.153
+        },
+        {
+          "x": "arm",
+          "b": 0.259,
+          "se": 1.328
+        },
+        {
+          "x": "arm2",
+          "b": -0.03,
+          "se": 0.089
+        },
+        {
+          "x": "ext",
+          "b": -117.517,
+          "se": 36.879
+        }
+      ],
+      "r2": 0.103,
+      "n": 169,
+      "sd_y": 177.948,
+      "sd_res": 168.561
+    },
+    {
+      "id": "model_SL_v",
+      "y": "SL vertical (induced vertical break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": -28.189,
+          "se": 6.992
+        },
+        {
+          "x": "speed",
+          "b": 0.296,
+          "se": 0.075
+        },
+        {
+          "x": "arm",
+          "b": -0.043,
+          "se": 0.016
+        },
+        {
+          "x": "arm2",
+          "b": 0.001,
+          "se": 0
+        },
+        {
+          "x": "ext",
+          "b": 0.92,
+          "se": 0.429
+        }
+      ],
+      "r2": 0.117,
+      "n": 299,
+      "sd_y": 3.268,
+      "sd_res": 3.07
+    },
+    {
+      "id": "model_SL_h",
+      "y": "SL arm-side (horizontal break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": -17.348,
+          "se": 5.847
+        },
+        {
+          "x": "speed",
+          "b": 0.203,
+          "se": 0.063
+        },
+        {
+          "x": "arm",
+          "b": 0.016,
+          "se": 0.014
+        },
+        {
+          "x": "arm2",
+          "b": -0.001,
+          "se": 0
+        },
+        {
+          "x": "ext",
+          "b": -0.756,
+          "se": 0.359
+        }
+      ],
+      "r2": 0.094,
+      "n": 299,
+      "sd_y": 2.697,
+      "sd_res": 2.567
+    },
+    {
+      "id": "model_SL_s",
+      "y": "SL spin rate",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 2546.492,
+          "se": 464.345
+        },
+        {
+          "x": "speed",
+          "b": 8.576,
+          "se": 5.004
+        },
+        {
+          "x": "arm",
+          "b": -0.53,
+          "se": 1.086
+        },
+        {
+          "x": "arm2",
+          "b": -0.001,
+          "se": 0.025
+        },
+        {
+          "x": "ext",
+          "b": -130.196,
+          "se": 28.472
+        }
+      ],
+      "r2": 0.076,
+      "n": 299,
+      "sd_y": 212.146,
+      "sd_res": 203.888
+    },
+    {
+      "id": "model_ST_v",
+      "y": "ST vertical (induced vertical break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 0.532,
+          "se": 8.224
+        },
+        {
+          "x": "speed",
+          "b": -0.056,
+          "se": 0.089
+        },
+        {
+          "x": "arm",
+          "b": -0.103,
+          "se": 0.024
+        },
+        {
+          "x": "arm2",
+          "b": -0.001,
+          "se": 0.001
+        },
+        {
+          "x": "ext",
+          "b": 1.32,
+          "se": 0.523
+        }
+      ],
+      "r2": 0.161,
+      "n": 174,
+      "sd_y": 3.165,
+      "sd_res": 2.899
+    },
+    {
+      "id": "model_ST_h",
+      "y": "ST arm-side (horizontal break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": -28.982,
+          "se": 7.041
+        },
+        {
+          "x": "speed",
+          "b": 0.155,
+          "se": 0.076
+        },
+        {
+          "x": "arm",
+          "b": -0.017,
+          "se": 0.021
+        },
+        {
+          "x": "arm2",
+          "b": -0.001,
+          "se": 0.001
+        },
+        {
+          "x": "ext",
+          "b": 0.512,
+          "se": 0.448
+        }
+      ],
+      "r2": 0.047,
+      "n": 174,
+      "sd_y": 2.543,
+      "sd_res": 2.482
+    },
+    {
+      "id": "model_ST_s",
+      "y": "ST spin rate",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 1749.877,
+          "se": 608.082
+        },
+        {
+          "x": "speed",
+          "b": 26.526,
+          "se": 6.548
+        },
+        {
+          "x": "arm",
+          "b": 0.878,
+          "se": 1.791
+        },
+        {
+          "x": "arm2",
+          "b": 0.041,
+          "se": 0.076
+        },
+        {
+          "x": "ext",
+          "b": -215.97,
+          "se": 38.688
+        }
+      ],
+      "r2": 0.234,
+      "n": 174,
+      "sd_y": 244.895,
+      "sd_res": 214.354
+    },
+    {
+      "id": "model_CU_v",
+      "y": "CU vertical (induced vertical break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": -21.601,
+          "se": 7.582
+        },
+        {
+          "x": "speed",
+          "b": 0.201,
+          "se": 0.077
+        },
+        {
+          "x": "arm",
+          "b": -0.207,
+          "se": 0.034
+        },
+        {
+          "x": "arm2",
+          "b": 0.002,
+          "se": 0.002
+        },
+        {
+          "x": "ext",
+          "b": 0.607,
+          "se": 0.655
+        }
+      ],
+      "r2": 0.262,
+      "n": 190,
+      "sd_y": 4.164,
+      "sd_res": 3.578
+    },
+    {
+      "id": "model_CU_h",
+      "y": "CU arm-side (horizontal break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": -55.246,
+          "se": 6.29
+        },
+        {
+          "x": "speed",
+          "b": 0.471,
+          "se": 0.064
+        },
+        {
+          "x": "arm",
+          "b": 0.206,
+          "se": 0.028
+        },
+        {
+          "x": "arm2",
+          "b": 0.001,
+          "se": 0.002
+        },
+        {
+          "x": "ext",
+          "b": -0.066,
+          "se": 0.544
+        }
+      ],
+      "r2": 0.451,
+      "n": 190,
+      "sd_y": 4.007,
+      "sd_res": 2.968
+    },
+    {
+      "id": "model_CU_s",
+      "y": "CU spin rate",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 3267.758,
+          "se": 537.42
+        },
+        {
+          "x": "speed",
+          "b": 7.729,
+          "se": 5.493
+        },
+        {
+          "x": "arm",
+          "b": -3.596,
+          "se": 2.398
+        },
+        {
+          "x": "arm2",
+          "b": 0.171,
+          "se": 0.13
+        },
+        {
+          "x": "ext",
+          "b": -185.609,
+          "se": 46.458
+        }
+      ],
+      "r2": 0.1,
+      "n": 190,
+      "sd_y": 267.367,
+      "sd_res": 253.599
+    },
+    {
+      "id": "model_CH_v",
+      "y": "CH vertical (induced vertical break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 5.582,
+          "se": 7.024
+        },
+        {
+          "x": "speed",
+          "b": -0.132,
+          "se": 0.065
+        },
+        {
+          "x": "arm",
+          "b": 0.22,
+          "se": 0.02
+        },
+        {
+          "x": "arm2",
+          "b": 0,
+          "se": 0.001
+        },
+        {
+          "x": "ext",
+          "b": 0.4,
+          "se": 0.522
+        }
+      ],
+      "r2": 0.405,
+      "n": 226,
+      "sd_y": 3.803,
+      "sd_res": 2.933
+    },
+    {
+      "id": "model_CH_h",
+      "y": "CH arm-side (horizontal break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 14.192,
+          "se": 5.001
+        },
+        {
+          "x": "speed",
+          "b": 0.047,
+          "se": 0.046
+        },
+        {
+          "x": "arm",
+          "b": -0.083,
+          "se": 0.014
+        },
+        {
+          "x": "arm2",
+          "b": 0,
+          "se": 0.001
+        },
+        {
+          "x": "ext",
+          "b": -0.145,
+          "se": 0.372
+        }
+      ],
+      "r2": 0.164,
+      "n": 226,
+      "sd_y": 2.284,
+      "sd_res": 2.088
+    },
+    {
+      "id": "model_CH_s",
+      "y": "CH spin rate",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 1728.331,
+          "se": 683.593
+        },
+        {
+          "x": "speed",
+          "b": 4.821,
+          "se": 6.3
+        },
+        {
+          "x": "arm",
+          "b": -1.817,
+          "se": 1.914
+        },
+        {
+          "x": "arm2",
+          "b": 0.062,
+          "se": 0.103
+        },
+        {
+          "x": "ext",
+          "b": -46.977,
+          "se": 50.831
+        }
+      ],
+      "r2": 0.015,
+      "n": 226,
+      "sd_y": 287.572,
+      "sd_res": 285.435
+    },
+    {
+      "id": "model_FS_v",
+      "y": "FS vertical (induced vertical break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": -15.553,
+          "se": 9.806
+        },
+        {
+          "x": "speed",
+          "b": 0.092,
+          "se": 0.099
+        },
+        {
+          "x": "arm",
+          "b": 0.211,
+          "se": 0.036
+        },
+        {
+          "x": "arm2",
+          "b": 0.002,
+          "se": 0.002
+        },
+        {
+          "x": "ext",
+          "b": 0.344,
+          "se": 0.746
+        }
+      ],
+      "r2": 0.48,
+      "n": 75,
+      "sd_y": 3.562,
+      "sd_res": 2.568
+    },
+    {
+      "id": "model_FS_h",
+      "y": "FS arm-side (horizontal break)",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": 8.808,
+          "se": 9.077
+        },
+        {
+          "x": "speed",
+          "b": 0.209,
+          "se": 0.092
+        },
+        {
+          "x": "arm",
+          "b": -0.049,
+          "se": 0.033
+        },
+        {
+          "x": "arm2",
+          "b": -0.003,
+          "se": 0.002
+        },
+        {
+          "x": "ext",
+          "b": -2.096,
+          "se": 0.69
+        }
+      ],
+      "r2": 0.32,
+      "n": 75,
+      "sd_y": 2.883,
+      "sd_res": 2.377
+    },
+    {
+      "id": "model_FS_s",
+      "y": "FS spin rate",
+      "x": [
+        "speed",
+        "arm angle",
+        "(arm angle - 35)^2",
+        "extension"
+      ],
+      "method": "ols over pitcher-seasons, 2025",
+      "coef": [
+        {
+          "x": "intercept",
+          "b": -1271.92,
+          "se": 984.629
+        },
+        {
+          "x": "speed",
+          "b": 45.596,
+          "se": 9.964
+        },
+        {
+          "x": "arm",
+          "b": -6.451,
+          "se": 3.628
+        },
+        {
+          "x": "arm2",
+          "b": 0.008,
+          "se": 0.198
+        },
+        {
+          "x": "ext",
+          "b": -164.138,
+          "se": 74.887
+        }
+      ],
+      "r2": 0.338,
+      "n": 75,
+      "sd_y": 316.985,
+      "sd_res": 257.861
+    }
+  ],
+  "tables": [
+    {
+      "id": "resid_move_2025",
+      "cell": "r between per-type residuals (v = vertical, h = arm-side), pitchers with 100+ pitches of both types; n = pitchers; null when n < 30",
+      "rows": [
+        "FF.v",
+        "FF.h",
+        "SI.v",
+        "SI.h",
+        "FC.v",
+        "FC.h",
+        "SL.v",
+        "SL.h",
+        "ST.v",
+        "ST.h",
+        "CU.v",
+        "CU.h",
+        "CH.v",
+        "CH.h",
+        "FS.v",
+        "FS.h"
+      ],
+      "values": [
+        [
+          1,
+          0.123,
+          0.548,
+          0.032,
+          0.438,
+          0.023,
+          0.235,
+          -0.039,
+          0.165,
+          0.126,
+          -0.07,
+          0.092,
+          0.182,
+          0.12,
+          0.377,
+          0.068
+        ],
+        [
+          0.123,
+          1,
+          0.152,
+          0.589,
+          0.302,
+          0.476,
+          0.095,
+          0.338,
+          -0.024,
+          0.2,
+          0.12,
+          0.142,
+          0.092,
+          0.301,
+          0.113,
+          0.254
+        ],
+        [
+          0.548,
+          0.152,
+          1,
+          -0.069,
+          0.352,
+          -0.033,
+          0.245,
+          0.047,
+          0.378,
+          0.326,
+          0.115,
+          0.275,
+          0.369,
+          0.173,
+          0.582,
+          0.187
+        ],
+        [
+          0.032,
+          0.589,
+          -0.069,
+          1,
+          0.082,
+          0.131,
+          -0.016,
+          0.295,
+          -0.052,
+          0.187,
+          0.078,
+          0.073,
+          0.068,
+          0.311,
+          -0.241,
+          0.242
+        ],
+        [
+          0.438,
+          0.302,
+          0.352,
+          0.082,
+          1,
+          0.332,
+          0.512,
+          -0.055,
+          0.344,
+          0.07,
+          0.017,
+          0.191,
+          0.092,
+          0.185,
+          null,
+          null
+        ],
+        [
+          0.023,
+          0.476,
+          -0.033,
+          0.131,
+          0.332,
+          1,
+          0.046,
+          0.418,
+          -0.225,
+          0.233,
+          0.06,
+          0.382,
+          -0.191,
+          0.022,
+          null,
+          null
+        ],
+        [
+          0.235,
+          0.095,
+          0.245,
+          -0.016,
+          0.512,
+          0.046,
+          1,
+          0.01,
+          0.287,
+          0.145,
+          0.184,
+          0.18,
+          0.286,
+          -0.054,
+          0.073,
+          0.112
+        ],
+        [
+          -0.039,
+          0.338,
+          0.047,
+          0.295,
+          -0.055,
+          0.418,
+          0.01,
+          1,
+          -0.297,
+          0.444,
+          0.06,
+          0.3,
+          0.015,
+          0.012,
+          -0.19,
+          0.127
+        ],
+        [
+          0.165,
+          -0.024,
+          0.378,
+          -0.052,
+          0.344,
+          -0.225,
+          0.287,
+          -0.297,
+          1,
+          0.236,
+          0.431,
+          -0.162,
+          0.219,
+          0.1,
+          null,
+          null
+        ],
+        [
+          0.126,
+          0.2,
+          0.326,
+          0.187,
+          0.07,
+          0.233,
+          0.145,
+          0.444,
+          0.236,
+          1,
+          0.276,
+          0.542,
+          0.191,
+          -0.079,
+          null,
+          null
+        ],
+        [
+          -0.07,
+          0.12,
+          0.115,
+          0.078,
+          0.017,
+          0.06,
+          0.184,
+          0.06,
+          0.431,
+          0.276,
+          1,
+          0.187,
+          0.153,
+          -0.067,
+          0.17,
+          -0.264
+        ],
+        [
+          0.092,
+          0.142,
+          0.275,
+          0.073,
+          0.191,
+          0.382,
+          0.18,
+          0.3,
+          -0.162,
+          0.542,
+          0.187,
+          1,
+          0.182,
+          -0.154,
+          0.229,
+          -0.013
+        ],
+        [
+          0.182,
+          0.092,
+          0.369,
+          0.068,
+          0.092,
+          -0.191,
+          0.286,
+          0.015,
+          0.219,
+          0.191,
+          0.153,
+          0.182,
+          1,
+          0.228,
+          null,
+          null
+        ],
+        [
+          0.12,
+          0.301,
+          0.173,
+          0.311,
+          0.185,
+          0.022,
+          -0.054,
+          0.012,
+          0.1,
+          -0.079,
+          -0.067,
+          -0.154,
+          0.228,
+          1,
+          null,
+          null
+        ],
+        [
+          0.377,
+          0.113,
+          0.582,
+          -0.241,
+          null,
+          null,
+          0.073,
+          -0.19,
+          null,
+          null,
+          0.17,
+          0.229,
+          null,
+          null,
+          1,
+          0.343
+        ],
+        [
+          0.068,
+          0.254,
+          0.187,
+          0.242,
+          null,
+          null,
+          0.112,
+          0.127,
+          null,
+          null,
+          -0.264,
+          -0.013,
+          null,
+          null,
+          0.343,
+          1
+        ]
+      ],
+      "n": [
+        [
+          499,
+          499,
+          200,
+          200,
+          130,
+          130,
+          256,
+          256,
+          138,
+          138,
+          167,
+          167,
+          200,
+          200,
+          67,
+          67
+        ],
+        [
+          499,
+          499,
+          200,
+          200,
+          130,
+          130,
+          256,
+          256,
+          138,
+          138,
+          167,
+          167,
+          200,
+          200,
+          67,
+          67
+        ],
+        [
+          200,
+          200,
+          296,
+          296,
+          107,
+          107,
+          145,
+          145,
+          115,
+          115,
+          107,
+          107,
+          137,
+          137,
+          36,
+          36
+        ],
+        [
+          200,
+          200,
+          296,
+          296,
+          107,
+          107,
+          145,
+          145,
+          115,
+          115,
+          107,
+          107,
+          137,
+          137,
+          36,
+          36
+        ],
+        [
+          130,
+          130,
+          107,
+          107,
+          169,
+          169,
+          57,
+          57,
+          69,
+          69,
+          68,
+          68,
+          75,
+          75,
+          21,
+          21
+        ],
+        [
+          130,
+          130,
+          107,
+          107,
+          169,
+          169,
+          57,
+          57,
+          69,
+          69,
+          68,
+          68,
+          75,
+          75,
+          21,
+          21
+        ],
+        [
+          256,
+          256,
+          145,
+          145,
+          57,
+          57,
+          299,
+          299,
+          45,
+          45,
+          103,
+          103,
+          120,
+          120,
+          38,
+          38
+        ],
+        [
+          256,
+          256,
+          145,
+          145,
+          57,
+          57,
+          299,
+          299,
+          45,
+          45,
+          103,
+          103,
+          120,
+          120,
+          38,
+          38
+        ],
+        [
+          138,
+          138,
+          115,
+          115,
+          69,
+          69,
+          45,
+          45,
+          174,
+          174,
+          54,
+          54,
+          72,
+          72,
+          19,
+          19
+        ],
+        [
+          138,
+          138,
+          115,
+          115,
+          69,
+          69,
+          45,
+          45,
+          174,
+          174,
+          54,
+          54,
+          72,
+          72,
+          19,
+          19
+        ],
+        [
+          167,
+          167,
+          107,
+          107,
+          68,
+          68,
+          103,
+          103,
+          54,
+          54,
+          190,
+          190,
+          90,
+          90,
+          32,
+          32
+        ],
+        [
+          167,
+          167,
+          107,
+          107,
+          68,
+          68,
+          103,
+          103,
+          54,
+          54,
+          190,
+          190,
+          90,
+          90,
+          32,
+          32
+        ],
+        [
+          200,
+          200,
+          137,
+          137,
+          75,
+          75,
+          120,
+          120,
+          72,
+          72,
+          90,
+          90,
+          226,
+          226,
+          2,
+          2
+        ],
+        [
+          200,
+          200,
+          137,
+          137,
+          75,
+          75,
+          120,
+          120,
+          72,
+          72,
+          90,
+          90,
+          226,
+          226,
+          2,
+          2
+        ],
+        [
+          67,
+          67,
+          36,
+          36,
+          21,
+          21,
+          38,
+          38,
+          19,
+          19,
+          32,
+          32,
+          2,
+          2,
+          75,
+          75
+        ],
+        [
+          67,
+          67,
+          36,
+          36,
+          21,
+          21,
+          38,
+          38,
+          19,
+          19,
+          32,
+          32,
+          2,
+          2,
+          75,
+          75
+        ]
+      ],
+      "eigen": [
+        2.131,
+        1.66,
+        1.149,
+        0.95,
+        0.75,
+        0.582,
+        0.443,
+        0.335
+      ],
+      "eigen_vars": 8,
+      "cross_med_abs": 0.176,
+      "cross_pairs": 100
+    },
+    {
+      "id": "raw_move_2025",
+      "cell": "the same on raw type means (no league model)",
+      "rows": [
+        "FF.v",
+        "FF.h",
+        "SI.v",
+        "SI.h",
+        "FC.v",
+        "FC.h",
+        "SL.v",
+        "SL.h",
+        "ST.v",
+        "ST.h",
+        "CU.v",
+        "CU.h",
+        "CH.v",
+        "CH.h",
+        "FS.v",
+        "FS.h"
+      ],
+      "values": [
+        [
+          1,
+          -0.382,
+          0.781,
+          -0.336,
+          0.285,
+          -0.32,
+          0.207,
+          0.005,
+          -0.15,
+          0.022,
+          -0.281,
+          0.345,
+          0.503,
+          -0.185,
+          0.657,
+          -0.234
+        ],
+        [
+          -0.382,
+          1,
+          -0.453,
+          0.761,
+          0.159,
+          0.59,
+          -0.001,
+          0.235,
+          0.181,
+          0.225,
+          0.343,
+          -0.254,
+          -0.288,
+          0.438,
+          -0.414,
+          0.413
+        ],
+        [
+          0.781,
+          -0.453,
+          1,
+          -0.27,
+          0.14,
+          -0.346,
+          -0.076,
+          0.139,
+          -0.043,
+          0.277,
+          -0.212,
+          0.429,
+          0.608,
+          -0.084,
+          0.762,
+          -0.332
+        ],
+        [
+          -0.336,
+          0.761,
+          -0.27,
+          1,
+          0.006,
+          0.245,
+          -0.192,
+          0.307,
+          0.156,
+          0.15,
+          0.275,
+          -0.271,
+          -0.359,
+          0.453,
+          -0.687,
+          0.476
+        ],
+        [
+          0.285,
+          0.159,
+          0.14,
+          0.006,
+          1,
+          0.329,
+          0.416,
+          -0.112,
+          0.333,
+          -0.068,
+          -0.039,
+          -0.082,
+          0.151,
+          0.117,
+          null,
+          null
+        ],
+        [
+          -0.32,
+          0.59,
+          -0.346,
+          0.245,
+          0.329,
+          1,
+          0.007,
+          0.219,
+          -0.004,
+          0.211,
+          0.251,
+          -0.126,
+          -0.398,
+          0.101,
+          null,
+          null
+        ],
+        [
+          0.207,
+          -0.001,
+          -0.076,
+          -0.192,
+          0.416,
+          0.007,
+          1,
+          -0.018,
+          0.236,
+          0.039,
+          0.138,
+          0.062,
+          0.273,
+          -0.067,
+          -0.007,
+          0.025
+        ],
+        [
+          0.005,
+          0.235,
+          0.139,
+          0.307,
+          -0.112,
+          0.219,
+          -0.018,
+          1,
+          -0.336,
+          0.362,
+          0.037,
+          0.341,
+          0.089,
+          -0.046,
+          -0.352,
+          0.148
+        ],
+        [
+          -0.15,
+          0.181,
+          -0.043,
+          0.156,
+          0.333,
+          -0.004,
+          0.236,
+          -0.336,
+          1,
+          0.214,
+          0.51,
+          -0.359,
+          -0.101,
+          0.187,
+          null,
+          null
+        ],
+        [
+          0.022,
+          0.225,
+          0.277,
+          0.15,
+          -0.068,
+          0.211,
+          0.039,
+          0.362,
+          0.214,
+          1,
+          0.316,
+          0.422,
+          0.057,
+          -0.039,
+          null,
+          null
+        ],
+        [
+          -0.281,
+          0.343,
+          -0.212,
+          0.275,
+          -0.039,
+          0.251,
+          0.138,
+          0.037,
+          0.51,
+          0.316,
+          1,
+          -0.076,
+          -0.191,
+          0.172,
+          -0.082,
+          -0.122
+        ],
+        [
+          0.345,
+          -0.254,
+          0.429,
+          -0.271,
+          -0.082,
+          -0.126,
+          0.062,
+          0.341,
+          -0.359,
+          0.422,
+          -0.076,
+          1,
+          0.423,
+          -0.24,
+          0.462,
+          -0.295
+        ],
+        [
+          0.503,
+          -0.288,
+          0.608,
+          -0.359,
+          0.151,
+          -0.398,
+          0.273,
+          0.089,
+          -0.101,
+          0.057,
+          -0.191,
+          0.423,
+          1,
+          -0.097,
+          null,
+          null
+        ],
+        [
+          -0.185,
+          0.438,
+          -0.084,
+          0.453,
+          0.117,
+          0.101,
+          -0.067,
+          -0.046,
+          0.187,
+          -0.039,
+          0.172,
+          -0.24,
+          -0.097,
+          1,
+          null,
+          null
+        ],
+        [
+          0.657,
+          -0.414,
+          0.762,
+          -0.687,
+          null,
+          null,
+          -0.007,
+          -0.352,
+          null,
+          null,
+          -0.082,
+          0.462,
+          null,
+          null,
+          1,
+          -0.075
+        ],
+        [
+          -0.234,
+          0.413,
+          -0.332,
+          0.476,
+          null,
+          null,
+          0.025,
+          0.148,
+          null,
+          null,
+          -0.122,
+          -0.295,
+          null,
+          null,
+          -0.075,
+          1
+        ]
+      ],
+      "n": [
+        [
+          499,
+          499,
+          200,
+          200,
+          130,
+          130,
+          256,
+          256,
+          138,
+          138,
+          167,
+          167,
+          200,
+          200,
+          67,
+          67
+        ],
+        [
+          499,
+          499,
+          200,
+          200,
+          130,
+          130,
+          256,
+          256,
+          138,
+          138,
+          167,
+          167,
+          200,
+          200,
+          67,
+          67
+        ],
+        [
+          200,
+          200,
+          296,
+          296,
+          107,
+          107,
+          145,
+          145,
+          115,
+          115,
+          107,
+          107,
+          137,
+          137,
+          36,
+          36
+        ],
+        [
+          200,
+          200,
+          296,
+          296,
+          107,
+          107,
+          145,
+          145,
+          115,
+          115,
+          107,
+          107,
+          137,
+          137,
+          36,
+          36
+        ],
+        [
+          130,
+          130,
+          107,
+          107,
+          169,
+          169,
+          57,
+          57,
+          69,
+          69,
+          68,
+          68,
+          75,
+          75,
+          21,
+          21
+        ],
+        [
+          130,
+          130,
+          107,
+          107,
+          169,
+          169,
+          57,
+          57,
+          69,
+          69,
+          68,
+          68,
+          75,
+          75,
+          21,
+          21
+        ],
+        [
+          256,
+          256,
+          145,
+          145,
+          57,
+          57,
+          299,
+          299,
+          45,
+          45,
+          103,
+          103,
+          120,
+          120,
+          38,
+          38
+        ],
+        [
+          256,
+          256,
+          145,
+          145,
+          57,
+          57,
+          299,
+          299,
+          45,
+          45,
+          103,
+          103,
+          120,
+          120,
+          38,
+          38
+        ],
+        [
+          138,
+          138,
+          115,
+          115,
+          69,
+          69,
+          45,
+          45,
+          174,
+          174,
+          54,
+          54,
+          72,
+          72,
+          19,
+          19
+        ],
+        [
+          138,
+          138,
+          115,
+          115,
+          69,
+          69,
+          45,
+          45,
+          174,
+          174,
+          54,
+          54,
+          72,
+          72,
+          19,
+          19
+        ],
+        [
+          167,
+          167,
+          107,
+          107,
+          68,
+          68,
+          103,
+          103,
+          54,
+          54,
+          190,
+          190,
+          90,
+          90,
+          32,
+          32
+        ],
+        [
+          167,
+          167,
+          107,
+          107,
+          68,
+          68,
+          103,
+          103,
+          54,
+          54,
+          190,
+          190,
+          90,
+          90,
+          32,
+          32
+        ],
+        [
+          200,
+          200,
+          137,
+          137,
+          75,
+          75,
+          120,
+          120,
+          72,
+          72,
+          90,
+          90,
+          226,
+          226,
+          2,
+          2
+        ],
+        [
+          200,
+          200,
+          137,
+          137,
+          75,
+          75,
+          120,
+          120,
+          72,
+          72,
+          90,
+          90,
+          226,
+          226,
+          2,
+          2
+        ],
+        [
+          67,
+          67,
+          36,
+          36,
+          21,
+          21,
+          38,
+          38,
+          19,
+          19,
+          32,
+          32,
+          2,
+          2,
+          75,
+          75
+        ],
+        [
+          67,
+          67,
+          36,
+          36,
+          21,
+          21,
+          38,
+          38,
+          19,
+          19,
+          32,
+          32,
+          2,
+          2,
+          75,
+          75
+        ]
+      ],
+      "eigen": [
+        2.907,
+        1.561,
+        1.163,
+        0.836,
+        0.76,
+        0.436,
+        0.207,
+        0.13
+      ],
+      "eigen_vars": 8,
+      "cross_med_abs": 0.235,
+      "cross_pairs": 100
+    },
+    {
+      "id": "resid_spin_2025",
+      "cell": "r between per-type spin-rate residuals",
+      "rows": [
+        "FF.s",
+        "SI.s",
+        "FC.s",
+        "SL.s",
+        "ST.s",
+        "CU.s",
+        "CH.s",
+        "FS.s"
+      ],
+      "values": [
+        [
+          1,
+          0.811,
+          0.564,
+          0.392,
+          0.351,
+          0.252,
+          0.219,
+          0.169
+        ],
+        [
+          0.811,
+          1,
+          0.643,
+          0.475,
+          0.419,
+          0.323,
+          0.239,
+          0.119
+        ],
+        [
+          0.564,
+          0.643,
+          1,
+          0.755,
+          0.571,
+          0.59,
+          0.299,
+          null
+        ],
+        [
+          0.392,
+          0.475,
+          0.755,
+          1,
+          0.7,
+          0.58,
+          0.047,
+          0.211
+        ],
+        [
+          0.351,
+          0.419,
+          0.571,
+          0.7,
+          1,
+          0.667,
+          0.315,
+          null
+        ],
+        [
+          0.252,
+          0.323,
+          0.59,
+          0.58,
+          0.667,
+          1,
+          0.152,
+          0.41
+        ],
+        [
+          0.219,
+          0.239,
+          0.299,
+          0.047,
+          0.315,
+          0.152,
+          1,
+          null
+        ],
+        [
+          0.169,
+          0.119,
+          null,
+          0.211,
+          null,
+          0.41,
+          null,
+          1
+        ]
+      ],
+      "n": [
+        [
+          499,
+          200,
+          130,
+          256,
+          138,
+          167,
+          200,
+          67
+        ],
+        [
+          200,
+          296,
+          107,
+          145,
+          115,
+          107,
+          137,
+          36
+        ],
+        [
+          130,
+          107,
+          169,
+          57,
+          69,
+          68,
+          75,
+          21
+        ],
+        [
+          256,
+          145,
+          57,
+          299,
+          45,
+          103,
+          120,
+          38
+        ],
+        [
+          138,
+          115,
+          69,
+          45,
+          174,
+          54,
+          72,
+          19
+        ],
+        [
+          167,
+          107,
+          68,
+          103,
+          54,
+          190,
+          90,
+          32
+        ],
+        [
+          200,
+          137,
+          75,
+          120,
+          72,
+          90,
+          226,
+          2
+        ],
+        [
+          67,
+          36,
+          21,
+          38,
+          19,
+          32,
+          2,
+          75
+        ]
+      ],
+      "eigen": [
+        2.433,
+        0.986,
+        0.398,
+        0.183
+      ],
+      "eigen_vars": 4,
+      "cross_med_abs": 0.392,
+      "cross_pairs": 25
+    },
+    {
+      "id": "raw_spin_2025",
+      "cell": "r between per-type raw spin rates",
+      "rows": [
+        "FF.s",
+        "SI.s",
+        "FC.s",
+        "SL.s",
+        "ST.s",
+        "CU.s",
+        "CH.s",
+        "FS.s"
+      ],
+      "values": [
+        [
+          1,
+          0.829,
+          0.571,
+          0.409,
+          0.477,
+          0.293,
+          0.25,
+          0.17
+        ],
+        [
+          0.829,
+          1,
+          0.625,
+          0.473,
+          0.481,
+          0.323,
+          0.282,
+          0.133
+        ],
+        [
+          0.571,
+          0.625,
+          1,
+          0.841,
+          0.719,
+          0.656,
+          0.313,
+          null
+        ],
+        [
+          0.409,
+          0.473,
+          0.841,
+          1,
+          0.828,
+          0.637,
+          0.098,
+          0.413
+        ],
+        [
+          0.477,
+          0.481,
+          0.719,
+          0.828,
+          1,
+          0.736,
+          0.282,
+          null
+        ],
+        [
+          0.293,
+          0.323,
+          0.656,
+          0.637,
+          0.736,
+          1,
+          0.215,
+          0.548
+        ],
+        [
+          0.25,
+          0.282,
+          0.313,
+          0.098,
+          0.282,
+          0.215,
+          1,
+          null
+        ],
+        [
+          0.17,
+          0.133,
+          null,
+          0.413,
+          null,
+          0.548,
+          null,
+          1
+        ]
+      ],
+      "n": [
+        [
+          499,
+          200,
+          130,
+          256,
+          138,
+          167,
+          200,
+          67
+        ],
+        [
+          200,
+          296,
+          107,
+          145,
+          115,
+          107,
+          137,
+          36
+        ],
+        [
+          130,
+          107,
+          169,
+          57,
+          69,
+          68,
+          75,
+          21
+        ],
+        [
+          256,
+          145,
+          57,
+          299,
+          45,
+          103,
+          120,
+          38
+        ],
+        [
+          138,
+          115,
+          69,
+          45,
+          174,
+          54,
+          72,
+          19
+        ],
+        [
+          167,
+          107,
+          68,
+          103,
+          54,
+          190,
+          90,
+          32
+        ],
+        [
+          200,
+          137,
+          75,
+          120,
+          72,
+          90,
+          226,
+          2
+        ],
+        [
+          67,
+          36,
+          21,
+          38,
+          19,
+          32,
+          2,
+          75
+        ]
+      ],
+      "eigen": [
+        2.494,
+        0.991,
+        0.348,
+        0.167
+      ],
+      "eigen_vars": 4,
+      "cross_med_abs": 0.473,
+      "cross_pairs": 25
+    },
+    {
+      "id": "spin_one_factor_2025",
+      "cell": "one factor on the spin matrices (every off-diagonal cell is cross-type): share = mean squared loading",
+      "n": 873,
+      "resid": {
+        "share": 0.435,
+        "loadings": [
+          {
+            "v": "FF.s",
+            "l": 0.622
+          },
+          {
+            "v": "SI.s",
+            "l": 0.697
+          },
+          {
+            "v": "FC.s",
+            "l": 0.891
+          },
+          {
+            "v": "SL.s",
+            "l": 0.783
+          },
+          {
+            "v": "ST.s",
+            "l": 0.748
+          },
+          {
+            "v": "CU.s",
+            "l": 0.673
+          },
+          {
+            "v": "CH.s",
+            "l": 0.287
+          },
+          {
+            "v": "FS.s",
+            "l": 0.325
+          }
+        ]
+      },
+      "raw": {
+        "share": 0.494,
+        "loadings": [
+          {
+            "v": "FF.s",
+            "l": 0.613
+          },
+          {
+            "v": "SI.s",
+            "l": 0.647
+          },
+          {
+            "v": "FC.s",
+            "l": 0.922
+          },
+          {
+            "v": "SL.s",
+            "l": 0.846
+          },
+          {
+            "v": "ST.s",
+            "l": 0.868
+          },
+          {
+            "v": "CU.s",
+            "l": 0.728
+          },
+          {
+            "v": "CH.s",
+            "l": 0.304
+          },
+          {
+            "v": "FS.s",
+            "l": 0.46
+          }
+        ]
+      }
+    },
+    {
+      "id": "cross_loadings_2025",
+      "cell": "r of each type's residual with the pitcher's Ride (FF ride residual), Break and Gyro scores (other types only) and spin capacity (other types' spin residuals); n = pitchers",
+      "n": 873,
+      "rows": [
+        {
+          "v": "FF.v",
+          "Ride": null,
+          "Break": {
+            "r": 0.005,
+            "n": 412
+          },
+          "Gyro": {
+            "r": -0.178,
+            "n": 326
+          },
+          "Spin": {
+            "r": 0.153,
+            "n": 451
+          }
+        },
+        {
+          "v": "FF.h",
+          "Ride": null,
+          "Break": {
+            "r": -0.33,
+            "n": 412
+          },
+          "Gyro": {
+            "r": 0.217,
+            "n": 326
+          },
+          "Spin": {
+            "r": -0.121,
+            "n": 451
+          }
+        },
+        {
+          "v": "SI.v",
+          "Ride": {
+            "r": 0.548,
+            "n": 200
+          },
+          "Break": {
+            "r": -0.164,
+            "n": 266
+          },
+          "Gyro": {
+            "r": -0.191,
+            "n": 171
+          },
+          "Spin": {
+            "r": 0.067,
+            "n": 281
+          }
+        },
+        {
+          "v": "SI.h",
+          "Ride": {
+            "r": 0.032,
+            "n": 200
+          },
+          "Break": {
+            "r": -0.174,
+            "n": 266
+          },
+          "Gyro": {
+            "r": 0.276,
+            "n": 171
+          },
+          "Spin": {
+            "r": -0.076,
+            "n": 281
+          }
+        },
+        {
+          "v": "FC.v",
+          "Ride": {
+            "r": 0.438,
+            "n": 130
+          },
+          "Break": {
+            "r": 0.009,
+            "n": 136
+          },
+          "Gyro": {
+            "r": -0.061,
+            "n": 131
+          },
+          "Spin": {
+            "r": 0.034,
+            "n": 163
+          }
+        },
+        {
+          "v": "FC.h",
+          "Ride": {
+            "r": 0.023,
+            "n": 130
+          },
+          "Break": {
+            "r": -0.234,
+            "n": 136
+          },
+          "Gyro": {
+            "r": 0.085,
+            "n": 131
+          },
+          "Spin": {
+            "r": -0.252,
+            "n": 163
+          }
+        },
+        {
+          "v": "SL.v",
+          "Ride": {
+            "r": 0.235,
+            "n": 256
+          },
+          "Break": {
+            "r": -0.206,
+            "n": 156
+          },
+          "Gyro": {
+            "r": -0.172,
+            "n": 214
+          },
+          "Spin": {
+            "r": 0.023,
+            "n": 293
+          }
+        },
+        {
+          "v": "SL.h",
+          "Ride": {
+            "r": -0.039,
+            "n": 256
+          },
+          "Break": {
+            "r": -0.293,
+            "n": 156
+          },
+          "Gyro": {
+            "r": 0.07,
+            "n": 214
+          },
+          "Spin": {
+            "r": -0.117,
+            "n": 293
+          }
+        },
+        {
+          "v": "ST.v",
+          "Ride": {
+            "r": 0.165,
+            "n": 138
+          },
+          "Break": {
+            "r": 0.18,
+            "n": 119
+          },
+          "Gyro": {
+            "r": -0.256,
+            "n": 134
+          },
+          "Spin": {
+            "r": 0.012,
+            "n": 170
+          }
+        },
+        {
+          "v": "ST.h",
+          "Ride": {
+            "r": 0.126,
+            "n": 138
+          },
+          "Break": {
+            "r": -0.405,
+            "n": 119
+          },
+          "Gyro": {
+            "r": -0.134,
+            "n": 134
+          },
+          "Spin": {
+            "r": -0.177,
+            "n": 170
+          }
+        },
+        {
+          "v": "CU.v",
+          "Ride": {
+            "r": -0.07,
+            "n": 167
+          },
+          "Break": {
+            "r": -0.147,
+            "n": 161
+          },
+          "Gyro": {
+            "r": -0.149,
+            "n": 147
+          },
+          "Spin": {
+            "r": -0.172,
+            "n": 190
+          }
+        },
+        {
+          "v": "CU.h",
+          "Ride": {
+            "r": 0.092,
+            "n": 167
+          },
+          "Break": {
+            "r": -0.375,
+            "n": 161
+          },
+          "Gyro": {
+            "r": -0.203,
+            "n": 147
+          },
+          "Spin": {
+            "r": -0.276,
+            "n": 190
+          }
+        },
+        {
+          "v": "CH.v",
+          "Ride": {
+            "r": 0.182,
+            "n": 200
+          },
+          "Break": {
+            "r": -0.036,
+            "n": 197
+          },
+          "Gyro": {
+            "r": -0.247,
+            "n": 137
+          },
+          "Spin": {
+            "r": 0.099,
+            "n": 224
+          }
+        },
+        {
+          "v": "CH.h",
+          "Ride": {
+            "r": 0.12,
+            "n": 200
+          },
+          "Break": {
+            "r": 0.067,
+            "n": 197
+          },
+          "Gyro": {
+            "r": 0.055,
+            "n": 137
+          },
+          "Spin": {
+            "r": 0.126,
+            "n": 224
+          }
+        },
+        {
+          "v": "FS.v",
+          "Ride": {
+            "r": 0.377,
+            "n": 67
+          },
+          "Break": {
+            "r": -0.14,
+            "n": 63
+          },
+          "Gyro": {
+            "r": -0.554,
+            "n": 36
+          },
+          "Spin": {
+            "r": 0.281,
+            "n": 75
+          }
+        },
+        {
+          "v": "FS.h",
+          "Ride": {
+            "r": 0.068,
+            "n": 67
+          },
+          "Break": {
+            "r": 0.038,
+            "n": 63
+          },
+          "Gyro": {
+            "r": -0.01,
+            "n": 36
+          },
+          "Spin": {
+            "r": 0.283,
+            "n": 75
+          }
+        }
+      ]
+    },
+    {
+      "id": "counts",
+      "cell": "pitcher-seasons with 100+ pitches of each type (all; P1's 250+ batters faced)",
+      "n": 873,
+      "rows": {
+        "2024": {
+          "FF": {
+            "all": 487,
+            "p1": 241
+          },
+          "SI": {
+            "all": 289,
+            "p1": 172
+          },
+          "FC": {
+            "all": 160,
+            "p1": 110
+          },
+          "SL": {
+            "all": 309,
+            "p1": 170
+          },
+          "ST": {
+            "all": 160,
+            "p1": 92
+          },
+          "CU": {
+            "all": 175,
+            "p1": 131
+          },
+          "CH": {
+            "all": 213,
+            "p1": 156
+          },
+          "FS": {
+            "all": 59,
+            "p1": 44
+          }
+        },
+        "2025": {
+          "FF": {
+            "all": 499,
+            "p1": 257
+          },
+          "SI": {
+            "all": 296,
+            "p1": 182
+          },
+          "FC": {
+            "all": 169,
+            "p1": 107
+          },
+          "SL": {
+            "all": 299,
+            "p1": 176
+          },
+          "ST": {
+            "all": 174,
+            "p1": 106
+          },
+          "CU": {
+            "all": 190,
+            "p1": 140
+          },
+          "CH": {
+            "all": 226,
+            "p1": 169
+          },
+          "FS": {
+            "all": 75,
+            "p1": 45
+          }
+        },
+        "2026": {
+          "FF": {
+            "all": 493,
+            "p1": 251
+          },
+          "SI": {
+            "all": 324,
+            "p1": 197
+          },
+          "FC": {
+            "all": 190,
+            "p1": 118
+          },
+          "SL": {
+            "all": 292,
+            "p1": 170
+          },
+          "ST": {
+            "all": 188,
+            "p1": 115
+          },
+          "CU": {
+            "all": 184,
+            "p1": 143
+          },
+          "CH": {
+            "all": 247,
+            "p1": 181
+          },
+          "FS": {
+            "all": 59,
+            "p1": 42
+          }
+        }
+      }
+    },
+    {
+      "id": "active_spin",
+      "cell": "Savant's active spin % by type (leaderboard's own minimum); y2y r over pitchers listed in both seasons",
+      "n": 873,
+      "rows": {
+        "FF": {
+          "dist": {
+            "2024": {
+              "n": 643,
+              "mean": 89.4,
+              "sd": 8.7,
+              "p": {
+                "5": 71.7,
+                "25": 84.9,
+                "50": 91.5,
+                "75": 95.9,
+                "95": 99
+              }
+            },
+            "2025": {
+              "n": 652,
+              "mean": 89.1,
+              "sd": 9.2,
+              "p": {
+                "5": 72.7,
+                "25": 84.8,
+                "50": 91.3,
+                "75": 95.8,
+                "95": 99.1
+              }
+            },
+            "2026": {
+              "n": 667,
+              "mean": 89,
+              "sd": 8.6,
+              "p": {
+                "5": 73.3,
+                "25": 84.6,
+                "50": 90.5,
+                "75": 95.9,
+                "95": 98.9
+              }
+            }
+          },
+          "y2y": [
+            {
+              "from": 2024,
+              "to": 2025,
+              "r": 0.921,
+              "n": 459,
+              "ci": [
+                0.901,
+                0.939
+              ]
+            },
+            {
+              "from": 2025,
+              "to": 2026,
+              "r": 0.923,
+              "n": 455,
+              "ci": [
+                0.904,
+                0.94
+              ]
+            }
+          ]
+        },
+        "SI": {
+          "dist": {
+            "2024": {
+              "n": 447,
+              "mean": 85.9,
+              "sd": 9.2,
+              "p": {
+                "5": 68.9,
+                "25": 80.8,
+                "50": 87.1,
+                "75": 92.6,
+                "95": 98.4
+              }
+            },
+            "2025": {
+              "n": 480,
+              "mean": 85.5,
+              "sd": 9.5,
+              "p": {
+                "5": 69.3,
+                "25": 79.8,
+                "50": 86.8,
+                "75": 92.8,
+                "95": 98
+              }
+            },
+            "2026": {
+              "n": 528,
+              "mean": 85.8,
+              "sd": 8.6,
+              "p": {
+                "5": 70.1,
+                "25": 80,
+                "50": 87.2,
+                "75": 92.3,
+                "95": 97.5
+              }
+            }
+          },
+          "y2y": [
+            {
+              "from": 2024,
+              "to": 2025,
+              "r": 0.906,
+              "n": 304,
+              "ci": [
+                0.881,
+                0.926
+              ]
+            },
+            {
+              "from": 2025,
+              "to": 2026,
+              "r": 0.902,
+              "n": 338,
+              "ci": [
+                0.877,
+                0.924
+              ]
+            }
+          ]
+        },
+        "FC": {
+          "dist": {
+            "2024": {
+              "n": 272,
+              "mean": 46.5,
+              "sd": 13.5,
+              "p": {
+                "5": 24,
+                "25": 36.8,
+                "50": 47.3,
+                "75": 56.2,
+                "95": 68.7
+              }
+            },
+            "2025": {
+              "n": 295,
+              "mean": 46.4,
+              "sd": 12.9,
+              "p": {
+                "5": 24.3,
+                "25": 37.7,
+                "50": 46.7,
+                "75": 55.4,
+                "95": 66.6
+              }
+            },
+            "2026": {
+              "n": 314,
+              "mean": 46.8,
+              "sd": 13.2,
+              "p": {
+                "5": 24.6,
+                "25": 38.5,
+                "50": 47,
+                "75": 55.1,
+                "95": 68.3
+              }
+            }
+          },
+          "y2y": [
+            {
+              "from": 2024,
+              "to": 2025,
+              "r": 0.84,
+              "n": 173,
+              "ci": [
+                0.787,
+                0.884
+              ]
+            },
+            {
+              "from": 2025,
+              "to": 2026,
+              "r": 0.788,
+              "n": 190,
+              "ci": [
+                0.726,
+                0.843
+              ]
+            }
+          ]
+        },
+        "CH": {
+          "dist": {
+            "2024": {
+              "n": 431,
+              "mean": 90.2,
+              "sd": 9.6,
+              "p": {
+                "5": 71.1,
+                "25": 86.1,
+                "50": 93.2,
+                "75": 97.7,
+                "95": 99.3
+              }
+            },
+            "2025": {
+              "n": 437,
+              "mean": 88.5,
+              "sd": 9.8,
+              "p": {
+                "5": 68.7,
+                "25": 83.1,
+                "50": 91.1,
+                "75": 96.5,
+                "95": 99.1
+              }
+            },
+            "2026": {
+              "n": 444,
+              "mean": 87.8,
+              "sd": 10.2,
+              "p": {
+                "5": 67.1,
+                "25": 83.1,
+                "50": 90,
+                "75": 95.9,
+                "95": 99.2
+              }
+            }
+          },
+          "y2y": [
+            {
+              "from": 2024,
+              "to": 2025,
+              "r": 0.835,
+              "n": 285,
+              "ci": [
+                0.772,
+                0.886
+              ]
+            },
+            {
+              "from": 2025,
+              "to": 2026,
+              "r": 0.85,
+              "n": 292,
+              "ci": [
+                0.802,
+                0.891
+              ]
+            }
+          ]
+        },
+        "FS": {
+          "dist": {
+            "2024": {
+              "n": 100,
+              "mean": 83,
+              "sd": 12.5,
+              "p": {
+                "5": 58,
+                "25": 77.8,
+                "50": 85.2,
+                "75": 92.5,
+                "95": 97.8
+              }
+            },
+            "2025": {
+              "n": 128,
+              "mean": 83.5,
+              "sd": 11.7,
+              "p": {
+                "5": 65.5,
+                "25": 77.8,
+                "50": 86.1,
+                "75": 92,
+                "95": 96.9
+              }
+            },
+            "2026": {
+              "n": 115,
+              "mean": 82,
+              "sd": 13.7,
+              "p": {
+                "5": 59.2,
+                "25": 75.1,
+                "50": 85.6,
+                "75": 91,
+                "95": 96.7
+              }
+            }
+          },
+          "y2y": [
+            {
+              "from": 2024,
+              "to": 2025,
+              "r": 0.774,
+              "n": 79,
+              "ci": [
+                0.637,
+                0.873
+              ]
+            },
+            {
+              "from": 2025,
+              "to": 2026,
+              "r": 0.839,
+              "n": 76,
+              "ci": [
+                0.689,
+                0.908
+              ]
+            }
+          ]
+        },
+        "CU": {
+          "dist": {
+            "2024": {
+              "n": 326,
+              "mean": 70.8,
+              "sd": 16.4,
+              "p": {
+                "5": 38.3,
+                "25": 62,
+                "50": 73.5,
+                "75": 82.5,
+                "95": 93.3
+              }
+            },
+            "2025": {
+              "n": 326,
+              "mean": 70.8,
+              "sd": 15.7,
+              "p": {
+                "5": 41.7,
+                "25": 61.4,
+                "50": 72.6,
+                "75": 82.2,
+                "95": 93.5
+              }
+            },
+            "2026": {
+              "n": 337,
+              "mean": 69.7,
+              "sd": 16.5,
+              "p": {
+                "5": 37.7,
+                "25": 60,
+                "50": 73.3,
+                "75": 82.5,
+                "95": 93
+              }
+            }
+          },
+          "y2y": [
+            {
+              "from": 2024,
+              "to": 2025,
+              "r": 0.925,
+              "n": 211,
+              "ci": [
+                0.901,
+                0.944
+              ]
+            },
+            {
+              "from": 2025,
+              "to": 2026,
+              "r": 0.904,
+              "n": 227,
+              "ci": [
+                0.868,
+                0.935
+              ]
+            }
+          ]
+        },
+        "SL": {
+          "dist": {
+            "2024": {
+              "n": 472,
+              "mean": 32.2,
+              "sd": 11.7,
+              "p": {
+                "5": 15,
+                "25": 23.9,
+                "50": 30.9,
+                "75": 39.5,
+                "95": 52.4
+              }
+            },
+            "2025": {
+              "n": 482,
+              "mean": 32,
+              "sd": 11,
+              "p": {
+                "5": 15.8,
+                "25": 23.5,
+                "50": 31.3,
+                "75": 39.2,
+                "95": 50.2
+              }
+            },
+            "2026": {
+              "n": 474,
+              "mean": 31.7,
+              "sd": 11.2,
+              "p": {
+                "5": 15.1,
+                "25": 23.6,
+                "50": 31.6,
+                "75": 38.4,
+                "95": 50.3
+              }
+            }
+          },
+          "y2y": [
+            {
+              "from": 2024,
+              "to": 2025,
+              "r": 0.814,
+              "n": 314,
+              "ci": [
+                0.765,
+                0.853
+              ]
+            },
+            {
+              "from": 2025,
+              "to": 2026,
+              "r": 0.771,
+              "n": 317,
+              "ci": [
+                0.71,
+                0.824
+              ]
+            }
+          ]
+        },
+        "ST": {
+          "dist": {
+            "2024": {
+              "n": 277,
+              "mean": 50.4,
+              "sd": 11.3,
+              "p": {
+                "5": 32.3,
+                "25": 41.6,
+                "50": 50.9,
+                "75": 57.4,
+                "95": 69.3
+              }
+            },
+            "2025": {
+              "n": 296,
+              "mean": 50.6,
+              "sd": 11.1,
+              "p": {
+                "5": 33.6,
+                "25": 43.5,
+                "50": 50.2,
+                "75": 57.3,
+                "95": 67.7
+              }
+            },
+            "2026": {
+              "n": 329,
+              "mean": 50,
+              "sd": 10.8,
+              "p": {
+                "5": 33.5,
+                "25": 42,
+                "50": 50.5,
+                "75": 56.6,
+                "95": 68.6
+              }
+            }
+          },
+          "y2y": [
+            {
+              "from": 2024,
+              "to": 2025,
+              "r": 0.781,
+              "n": 187,
+              "ci": [
+                0.702,
+                0.84
+              ]
+            },
+            {
+              "from": 2025,
+              "to": 2026,
+              "r": 0.756,
+              "n": 203,
+              "ci": [
+                0.665,
+                0.823
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gmov_variants",
+      "cell": "G-MOV's two statistics under each pre-set variant",
+      "n": 873,
+      "rows": {
+        "same_component": {
+          "what": "only same-kind pairs (glove-side with glove-side; drop with drop; run with run)",
+          "med": 0.369,
+          "med_ci": [
+            0.262,
+            0.456
+          ],
+          "share": 0.375,
+          "share_ci": [
+            0.311,
+            0.472
+          ],
+          "n": 873,
+          "npairs": 7,
+          "structure": "A",
+          "groups": {
+            "Break": {
+              "med": 0.382,
+              "share": 0.378,
+              "n": 873,
+              "pairs": [
+                {
+                  "a": "SL.h",
+                  "b": "CU.h",
+                  "r": 0.3,
+                  "n": 103
+                },
+                {
+                  "a": "SL.h",
+                  "b": "FC.h",
+                  "r": 0.418,
+                  "n": 57
+                },
+                {
+                  "a": "CU.h",
+                  "b": "FC.h",
+                  "r": 0.382,
+                  "n": 68
+                }
+              ],
+              "loadings": [
+                {
+                  "v": "SL.h",
+                  "l": 0.574
+                },
+                {
+                  "v": "CU.h",
+                  "l": 0.523
+                },
+                {
+                  "v": "FC.h",
+                  "l": 0.729
+                },
+                {
+                  "v": "CU.v",
+                  "l": null
+                }
+              ]
+            },
+            "Gyro": {
+              "med": 0.34,
+              "share": 0.374,
+              "n": 873,
+              "pairs": [
+                {
+                  "a": "SI.v",
+                  "b": "CH.v",
+                  "r": 0.369,
+                  "n": 137
+                },
+                {
+                  "a": "SI.v",
+                  "b": "FS.v",
+                  "r": 0.582,
+                  "n": 36
+                },
+                {
+                  "a": "SI.h",
+                  "b": "CH.h",
+                  "r": 0.311,
+                  "n": 137
+                },
+                {
+                  "a": "SI.h",
+                  "b": "FS.h",
+                  "r": 0.242,
+                  "n": 36
+                }
+              ],
+              "loadings": [
+                {
+                  "v": "SI.v",
+                  "l": 0.951
+                },
+                {
+                  "v": "SI.h",
+                  "l": 0.553
+                },
+                {
+                  "v": "CH.v",
+                  "l": 0.388
+                },
+                {
+                  "v": "CH.h",
+                  "l": 0.562
+                },
+                {
+                  "v": "FS.v",
+                  "l": 0.612
+                },
+                {
+                  "v": "FS.h",
+                  "l": 0.438
+                }
+              ]
+            }
+          }
+        },
+        "with_ST": {
+          "what": "sweepers (ST) added to Break as a fifth glove-side variable",
+          "med": 0.276,
+          "med_ci": [
+            0.211,
+            0.368
+          ],
+          "share": 0.305,
+          "share_ci": [
+            0.281,
+            0.398
+          ],
+          "n": 873,
+          "npairs": 17,
+          "structure": "B",
+          "groups": {
+            "Break": {
+              "med": 0.3,
+              "share": 0.327,
+              "n": 873,
+              "pairs": [
+                {
+                  "a": "SL.h",
+                  "b": "CU.h",
+                  "r": 0.3,
+                  "n": 103
+                },
+                {
+                  "a": "SL.h",
+                  "b": "FC.h",
+                  "r": 0.418,
+                  "n": 57
+                },
+                {
+                  "a": "SL.h",
+                  "b": "CU.v",
+                  "r": 0.06,
+                  "n": 103
+                },
+                {
+                  "a": "SL.h",
+                  "b": "ST.h",
+                  "r": 0.444,
+                  "n": 45
+                },
+                {
+                  "a": "CU.h",
+                  "b": "FC.h",
+                  "r": 0.382,
+                  "n": 68
+                },
+                {
+                  "a": "CU.h",
+                  "b": "ST.h",
+                  "r": 0.542,
+                  "n": 54
+                },
+                {
+                  "a": "FC.h",
+                  "b": "CU.v",
+                  "r": 0.06,
+                  "n": 68
+                },
+                {
+                  "a": "FC.h",
+                  "b": "ST.h",
+                  "r": 0.233,
+                  "n": 69
+                },
+                {
+                  "a": "CU.v",
+                  "b": "ST.h",
+                  "r": 0.276,
+                  "n": 54
+                }
+              ],
+              "loadings": [
+                {
+                  "v": "SL.h",
+                  "l": 0.576
+                },
+                {
+                  "v": "CU.h",
+                  "l": 0.681
+                },
+                {
+                  "v": "FC.h",
+                  "l": 0.492
+                },
+                {
+                  "v": "CU.v",
+                  "l": 0.24
+                },
+                {
+                  "v": "ST.h",
+                  "l": 0.736
+                }
+              ]
+            },
+            "Gyro": {
+              "med": 0.242,
+              "share": 0.287,
+              "n": 873,
+              "pairs": [
+                {
+                  "a": "SI.v",
+                  "b": "CH.v",
+                  "r": 0.369,
+                  "n": 137
+                },
+                {
+                  "a": "SI.v",
+                  "b": "CH.h",
+                  "r": -0.173,
+                  "n": 137
+                },
+                {
+                  "a": "SI.v",
+                  "b": "FS.v",
+                  "r": 0.582,
+                  "n": 36
+                },
+                {
+                  "a": "SI.v",
+                  "b": "FS.h",
+                  "r": -0.187,
+                  "n": 36
+                },
+                {
+                  "a": "SI.h",
+                  "b": "CH.v",
+                  "r": -0.068,
+                  "n": 137
+                },
+                {
+                  "a": "SI.h",
+                  "b": "CH.h",
+                  "r": 0.311,
+                  "n": 137
+                },
+                {
+                  "a": "SI.h",
+                  "b": "FS.v",
+                  "r": 0.241,
+                  "n": 36
+                },
+                {
+                  "a": "SI.h",
+                  "b": "FS.h",
+                  "r": 0.242,
+                  "n": 36
+                }
+              ],
+              "loadings": [
+                {
+                  "v": "SI.v",
+                  "l": 0.643
+                },
+                {
+                  "v": "SI.h",
+                  "l": 0.032
+                },
+                {
+                  "v": "CH.v",
+                  "l": 0.567
+                },
+                {
+                  "v": "CH.h",
+                  "l": -0.244
+                },
+                {
+                  "v": "FS.v",
+                  "l": 0.922
+                },
+                {
+                  "v": "FS.h",
+                  "l": -0.272
+                }
+              ]
+            }
+          }
+        },
+        "p1_pop": {
+          "what": "P1's population: pitchers with 250+ batters faced",
+          "med": 0.278,
+          "med_ci": [
+            0.169,
+            0.392
+          ],
+          "share": 0.333,
+          "share_ci": [
+            0.264,
+            0.435
+          ],
+          "n": 289,
+          "npairs": 9,
+          "structure": "B",
+          "groups": {
+            "Break": {
+              "med": 0.389,
+              "share": 0.318,
+              "n": 289,
+              "pairs": [
+                {
+                  "a": "SL.h",
+                  "b": "CU.h",
+                  "r": 0.389,
+                  "n": 83
+                },
+                {
+                  "a": "SL.h",
+                  "b": "FC.h",
+                  "r": 0.442,
+                  "n": 48
+                },
+                {
+                  "a": "SL.h",
+                  "b": "CU.v",
+                  "r": 0.118,
+                  "n": 83
+                },
+                {
+                  "a": "CU.h",
+                  "b": "FC.h",
+                  "r": 0.421,
+                  "n": 58
+                },
+                {
+                  "a": "FC.h",
+                  "b": "CU.v",
+                  "r": 0.045,
+                  "n": 58
+                }
+              ],
+              "loadings": [
+                {
+                  "v": "SL.h",
+                  "l": 0.651
+                },
+                {
+                  "v": "CU.h",
+                  "l": 0.609
+                },
+                {
+                  "v": "FC.h",
+                  "l": 0.679
+                },
+                {
+                  "v": "CU.v",
+                  "l": 0.121
+                }
+              ]
+            },
+            "Gyro": {
+              "med": 0.237,
+              "share": 0.348,
+              "n": 289,
+              "pairs": [
+                {
+                  "a": "SI.v",
+                  "b": "CH.v",
+                  "r": 0.385,
+                  "n": 114
+                },
+                {
+                  "a": "SI.v",
+                  "b": "CH.h",
+                  "r": -0.195,
+                  "n": 114
+                },
+                {
+                  "a": "SI.h",
+                  "b": "CH.v",
+                  "r": -0.06,
+                  "n": 114
+                },
+                {
+                  "a": "SI.h",
+                  "b": "CH.h",
+                  "r": 0.278,
+                  "n": 114
+                }
+              ],
+              "loadings": [
+                {
+                  "v": "SI.v",
+                  "l": 0.384
+                },
+                {
+                  "v": "SI.h",
+                  "l": -0.204
+                },
+                {
+                  "v": "CH.v",
+                  "l": 0.847
+                },
+                {
+                  "v": "CH.h",
+                  "l": -0.697
+                },
+                {
+                  "v": "FS.v",
+                  "l": null
+                },
+                {
+                  "v": "FS.h",
+                  "l": null
+                }
+              ]
+            }
+          }
+        },
+        "y2024": {
+          "what": "the 2024 season",
+          "med": 0.284,
+          "med_ci": [
+            0.209,
+            0.411
+          ],
+          "share": 0.341,
+          "share_ci": [
+            0.29,
+            0.453
+          ],
+          "n": 855,
+          "npairs": 13,
+          "structure": "B",
+          "groups": {
+            "Break": {
+              "med": 0.342,
+              "share": 0.367,
+              "n": 855,
+              "pairs": [
+                {
+                  "a": "SL.h",
+                  "b": "CU.h",
+                  "r": 0.284,
+                  "n": 84
+                },
+                {
+                  "a": "SL.h",
+                  "b": "FC.h",
+                  "r": 0.342,
+                  "n": 51
+                },
+                {
+                  "a": "SL.h",
+                  "b": "CU.v",
+                  "r": 0.173,
+                  "n": 84
+                },
+                {
+                  "a": "CU.h",
+                  "b": "FC.h",
+                  "r": 0.527,
+                  "n": 65
+                },
+                {
+                  "a": "FC.h",
+                  "b": "CU.v",
+                  "r": 0.373,
+                  "n": 65
+                }
+              ],
+              "loadings": [
+                {
+                  "v": "SL.h",
+                  "l": 0.42
+                },
+                {
+                  "v": "CU.h",
+                  "l": 0.653
+                },
+                {
+                  "v": "FC.h",
+                  "l": 0.815
+                },
+                {
+                  "v": "CU.v",
+                  "l": 0.449
+                }
+              ]
+            },
+            "Gyro": {
+              "med": 0.203,
+              "share": 0.323,
+              "n": 855,
+              "pairs": [
+                {
+                  "a": "SI.v",
+                  "b": "CH.v",
+                  "r": 0.382,
+                  "n": 116
+                },
+                {
+                  "a": "SI.v",
+                  "b": "CH.h",
+                  "r": -0.167,
+                  "n": 116
+                },
+                {
+                  "a": "SI.v",
+                  "b": "FS.v",
+                  "r": 0.409,
+                  "n": 31
+                },
+                {
+                  "a": "SI.v",
+                  "b": "FS.h",
+                  "r": -0.186,
+                  "n": 31
+                },
+                {
+                  "a": "SI.h",
+                  "b": "CH.v",
+                  "r": -0.031,
+                  "n": 116
+                },
+                {
+                  "a": "SI.h",
+                  "b": "CH.h",
+                  "r": 0.431,
+                  "n": 116
+                },
+                {
+                  "a": "SI.h",
+                  "b": "FS.v",
+                  "r": 0.219,
+                  "n": 31
+                },
+                {
+                  "a": "SI.h",
+                  "b": "FS.h",
+                  "r": 0,
+                  "n": 31
+                }
+              ],
+              "loadings": [
+                {
+                  "v": "SI.v",
+                  "l": 0.467
+                },
+                {
+                  "v": "SI.h",
+                  "l": 0.019
+                },
+                {
+                  "v": "CH.v",
+                  "l": 0.814
+                },
+                {
+                  "v": "CH.h",
+                  "l": -0.319
+                },
+                {
+                  "v": "FS.v",
+                  "l": 0.893
+                },
+                {
+                  "v": "FS.h",
+                  "l": -0.398
+                }
+              ]
+            }
+          }
+        },
+        "y2026": {
+          "what": "the 2026 season",
+          "med": 0.246,
+          "med_ci": [
+            0.175,
+            0.362
+          ],
+          "share": 0.333,
+          "share_ci": [
+            0.261,
+            0.413
+          ],
+          "n": 868,
+          "npairs": 13,
+          "structure": "B",
+          "groups": {
+            "Break": {
+              "med": 0.259,
+              "share": 0.284,
+              "n": 868,
+              "pairs": [
+                {
+                  "a": "SL.h",
+                  "b": "CU.h",
+                  "r": 0.371,
+                  "n": 110
+                },
+                {
+                  "a": "SL.h",
+                  "b": "FC.h",
+                  "r": 0.259,
+                  "n": 65
+                },
+                {
+                  "a": "SL.h",
+                  "b": "CU.v",
+                  "r": 0.22,
+                  "n": 110
+                },
+                {
+                  "a": "CU.h",
+                  "b": "FC.h",
+                  "r": 0.396,
+                  "n": 74
+                },
+                {
+                  "a": "FC.h",
+                  "b": "CU.v",
+                  "r": 0.002,
+                  "n": 74
+                }
+              ],
+              "loadings": [
+                {
+                  "v": "SL.h",
+                  "l": 0.535
+                },
+                {
+                  "v": "CU.h",
+                  "l": 0.75
+                },
+                {
+                  "v": "FC.h",
+                  "l": 0.485
+                },
+                {
+                  "v": "CU.v",
+                  "l": 0.227
+                }
+              ]
+            },
+            "Gyro": {
+              "med": 0.229,
+              "share": 0.366,
+              "n": 868,
+              "pairs": [
+                {
+                  "a": "SI.v",
+                  "b": "CH.v",
+                  "r": 0.403,
+                  "n": 159
+                },
+                {
+                  "a": "SI.v",
+                  "b": "CH.h",
+                  "r": -0.246,
+                  "n": 159
+                },
+                {
+                  "a": "SI.v",
+                  "b": "FS.v",
+                  "r": 0.518,
+                  "n": 33
+                },
+                {
+                  "a": "SI.v",
+                  "b": "FS.h",
+                  "r": -0.211,
+                  "n": 33
+                },
+                {
+                  "a": "SI.h",
+                  "b": "CH.v",
+                  "r": 0.012,
+                  "n": 159
+                },
+                {
+                  "a": "SI.h",
+                  "b": "CH.h",
+                  "r": 0.341,
+                  "n": 159
+                },
+                {
+                  "a": "SI.h",
+                  "b": "FS.v",
+                  "r": 0.139,
+                  "n": 33
+                },
+                {
+                  "a": "SI.h",
+                  "b": "FS.h",
+                  "r": 0.044,
+                  "n": 33
+                }
+              ],
+              "loadings": [
+                {
+                  "v": "SI.v",
+                  "l": 0.529
+                },
+                {
+                  "v": "SI.h",
+                  "l": -0.022
+                },
+                {
+                  "v": "CH.v",
+                  "l": 0.76
+                },
+                {
+                  "v": "CH.h",
+                  "l": -0.491
+                },
+                {
+                  "v": "FS.v",
+                  "l": 0.968
+                },
+                {
+                  "v": "FS.h",
+                  "l": -0.402
+                }
+              ]
+            }
+          }
+        },
+        "raw": {
+          "what": "raw type means instead of residuals (no league model: what the model removes)",
+          "med": 0.341,
+          "med_ci": [
+            0.208,
+            0.452
+          ],
+          "share": 0.403,
+          "share_ci": [
+            0.318,
+            0.464
+          ],
+          "n": 873,
+          "npairs": 13,
+          "structure": "A",
+          "groups": {
+            "Break": {
+              "med": 0.219,
+              "share": 0.283,
+              "n": 873,
+              "pairs": [
+                {
+                  "a": "SL.h",
+                  "b": "CU.h",
+                  "r": 0.341,
+                  "n": 103
+                },
+                {
+                  "a": "SL.h",
+                  "b": "FC.h",
+                  "r": 0.219,
+                  "n": 57
+                },
+                {
+                  "a": "SL.h",
+                  "b": "CU.v",
+                  "r": 0.037,
+                  "n": 103
+                },
+                {
+                  "a": "CU.h",
+                  "b": "FC.h",
+                  "r": -0.126,
+                  "n": 68
+                },
+                {
+                  "a": "FC.h",
+                  "b": "CU.v",
+                  "r": 0.251,
+                  "n": 68
+                }
+              ],
+              "loadings": [
+                {
+                  "v": "SL.h",
+                  "l": 1
+                },
+                {
+                  "v": "CU.h",
+                  "l": 0.308
+                },
+                {
+                  "v": "FC.h",
+                  "l": 0.182
+                },
+                {
+                  "v": "CU.v",
+                  "l": 0.08
+                }
+              ]
+            },
+            "Gyro": {
+              "med": 0.464,
+              "share": 0.483,
+              "n": 873,
+              "pairs": [
+                {
+                  "a": "SI.v",
+                  "b": "CH.v",
+                  "r": 0.608,
+                  "n": 137
+                },
+                {
+                  "a": "SI.v",
+                  "b": "CH.h",
+                  "r": 0.084,
+                  "n": 137
+                },
+                {
+                  "a": "SI.v",
+                  "b": "FS.v",
+                  "r": 0.762,
+                  "n": 36
+                },
+                {
+                  "a": "SI.v",
+                  "b": "FS.h",
+                  "r": 0.332,
+                  "n": 36
+                },
+                {
+                  "a": "SI.h",
+                  "b": "CH.v",
+                  "r": 0.359,
+                  "n": 137
+                },
+                {
+                  "a": "SI.h",
+                  "b": "CH.h",
+                  "r": 0.453,
+                  "n": 137
+                },
+                {
+                  "a": "SI.h",
+                  "b": "FS.v",
+                  "r": 0.687,
+                  "n": 36
+                },
+                {
+                  "a": "SI.h",
+                  "b": "FS.h",
+                  "r": 0.476,
+                  "n": 36
+                }
+              ],
+              "loadings": [
+                {
+                  "v": "SI.v",
+                  "l": 0.952
+                },
+                {
+                  "v": "SI.h",
+                  "l": 0.934
+                },
+                {
+                  "v": "CH.v",
+                  "l": 0.514
+                },
+                {
+                  "v": "CH.h",
+                  "l": 0.283
+                },
+                {
+                  "v": "FS.v",
+                  "l": 0.769
+                },
+                {
+                  "v": "FS.h",
+                  "l": 0.428
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "gmov_primary",
+      "cell": "G-MOV on 2025: every pair and loading",
+      "med": 0.242,
+      "med_ci": [
+        0.174,
+        0.351
+      ],
+      "share": 0.286,
+      "share_ci": [
+        0.252,
+        0.391
+      ],
+      "n": 873,
+      "npairs": 13,
+      "structure": "B",
+      "groups": {
+        "Break": {
+          "med": 0.3,
+          "share": 0.285,
+          "n": 873,
+          "pairs": [
+            {
+              "a": "SL.h",
+              "b": "CU.h",
+              "r": 0.3,
+              "n": 103
+            },
+            {
+              "a": "SL.h",
+              "b": "FC.h",
+              "r": 0.418,
+              "n": 57
+            },
+            {
+              "a": "SL.h",
+              "b": "CU.v",
+              "r": 0.06,
+              "n": 103
+            },
+            {
+              "a": "CU.h",
+              "b": "FC.h",
+              "r": 0.382,
+              "n": 68
+            },
+            {
+              "a": "FC.h",
+              "b": "CU.v",
+              "r": 0.06,
+              "n": 68
+            }
+          ],
+          "loadings": [
+            {
+              "v": "SL.h",
+              "l": 0.576
+            },
+            {
+              "v": "CU.h",
+              "l": 0.524
+            },
+            {
+              "v": "FC.h",
+              "l": 0.726
+            },
+            {
+              "v": "CU.v",
+              "l": 0.091
+            }
+          ]
+        },
+        "Gyro": {
+          "med": 0.242,
+          "share": 0.287,
+          "n": 873,
+          "pairs": [
+            {
+              "a": "SI.v",
+              "b": "CH.v",
+              "r": 0.369,
+              "n": 137
+            },
+            {
+              "a": "SI.v",
+              "b": "CH.h",
+              "r": -0.173,
+              "n": 137
+            },
+            {
+              "a": "SI.v",
+              "b": "FS.v",
+              "r": 0.582,
+              "n": 36
+            },
+            {
+              "a": "SI.v",
+              "b": "FS.h",
+              "r": -0.187,
+              "n": 36
+            },
+            {
+              "a": "SI.h",
+              "b": "CH.v",
+              "r": -0.068,
+              "n": 137
+            },
+            {
+              "a": "SI.h",
+              "b": "CH.h",
+              "r": 0.311,
+              "n": 137
+            },
+            {
+              "a": "SI.h",
+              "b": "FS.v",
+              "r": 0.241,
+              "n": 36
+            },
+            {
+              "a": "SI.h",
+              "b": "FS.h",
+              "r": 0.242,
+              "n": 36
+            }
+          ],
+          "loadings": [
+            {
+              "v": "SI.v",
+              "l": 0.643
+            },
+            {
+              "v": "SI.h",
+              "l": 0.032
+            },
+            {
+              "v": "CH.v",
+              "l": 0.567
+            },
+            {
+              "v": "CH.h",
+              "l": -0.244
+            },
+            {
+              "v": "FS.v",
+              "l": 0.922
+            },
+            {
+              "v": "FS.h",
+              "l": -0.272
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "id": "L1.mastery.FF_v_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "FF vertical (induced vertical break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 499,
+      "value": 1.641
+    },
+    {
+      "id": "L1.mastery.FF_h_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "FF arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 499,
+      "value": 2.666
+    },
+    {
+      "id": "L1.mastery.SI_v_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "SI vertical (induced vertical break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 296,
+      "value": 2.532
+    },
+    {
+      "id": "L1.mastery.SI_h_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "SI arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 296,
+      "value": 1.683
+    },
+    {
+      "id": "L1.mastery.FC_v_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "FC vertical (induced vertical break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 169,
+      "value": 2.851
+    },
+    {
+      "id": "L1.mastery.FC_h_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "FC arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 169,
+      "value": 1.828
+    },
+    {
+      "id": "L1.mastery.SL_v_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "SL vertical (induced vertical break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 299,
+      "value": 3.07
+    },
+    {
+      "id": "L1.mastery.SL_h_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "SL arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 299,
+      "value": 2.567
+    },
+    {
+      "id": "L1.mastery.ST_v_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "ST vertical (induced vertical break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 174,
+      "value": 2.899
+    },
+    {
+      "id": "L1.mastery.ST_h_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "ST arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 174,
+      "value": 2.482
+    },
+    {
+      "id": "L1.mastery.CU_v_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "CU vertical (induced vertical break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 190,
+      "value": 3.578
+    },
+    {
+      "id": "L1.mastery.CU_h_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "CU arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 190,
+      "value": 2.968
+    },
+    {
+      "id": "L1.mastery.CH_v_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "CH vertical (induced vertical break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 226,
+      "value": 2.933
+    },
+    {
+      "id": "L1.mastery.CH_h_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "CH arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 226,
+      "value": 2.088
+    },
+    {
+      "id": "L1.mastery.FS_v_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "FS vertical (induced vertical break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 75,
+      "value": 2.568
+    },
+    {
+      "id": "L1.mastery.FS_h_sd",
+      "layer": 1,
+      "rating": "Mastery (per pitch)",
+      "kind": "sd",
+      "stat": "FS arm-side (horizontal break) residual SD, in, 2025 (the per-pitch spread the league model leaves)",
+      "n": 75,
+      "value": 2.377
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-MOV",
+      "question": "Movement structure A (pitcher-level Ride / Break / Gyro) or B (per-pitch shape on a pitcher-level spin capacity)?",
+      "rule": "structure A if, in 2025 (pitcher-seasons with 100+ pitches of each type), BOTH (1) the median |r| over every cross-type pair of variables inside a group (Break: SL, CU, FC glove-side and CU drop; Gyro: SI, CH, FS drop and run; Ride, FF only, has no cross-type pair), pooled over the groups, pairs with n >= 30, is >= 0.30, and (2) a one-factor model per group, fitted to the group's cross-type correlations only, explains >= 30 % of the variance of the group's per-pitch residuals (mean squared loading over the Break and Gyro variables pooled); otherwise structure B",
+      "value": 0.242,
+      "ci": [
+        0.174,
+        0.351
+      ],
+      "share": 0.286,
+      "share_ci": [
+        0.252,
+        0.391
+      ],
+      "n": 873,
+      "npairs": 13,
+      "season": 2025,
+      "verdict": "fail",
+      "replicated": {
+        "y2024": "B",
+        "y2026": "B",
+        "robust_all_variants": false
+      },
+      "consequence": "pass (A): three pitcher-level sub-ratings plus a small per-pitch Mastery; fail (B): a pitcher-level spin capacity, with Ride / Break / Gyro as each pitch's shape coordinates and Mastery carrying the per-pitch residual"
+    }
+  ],
+  "notes": [
+    "Units: pitcher-seasons (correlations: pitchers with 100+ pitches of both types). Every r carries n.",
+    "Knuckle curves (KC) counted as curves (CU); slurves, screwballs, forkballs, eephus, knuckleballs left out."
+  ]
+}

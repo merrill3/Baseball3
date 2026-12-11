@@ -7,6 +7,8 @@ Packet A5 · built 2026-12-11 · commit 64f73e9 · manifest sha256:c7b24c0d4d0e�
 |---|---|---|---|
 | A5-parity | games, runs, PA, K and BB totals equal; the printed runs a team-game equal | equal | pass |
 
+**2026 (H4).** A5-parity: none (engine check); engine 2028 also equal.
+
 | Key number | Engine cache | seasontest.js / MLB | Note |
 |---|---|---|---|
 | runs a team-game | 4.29 | 4.29 | seasontest.js's league line |

@@ -2,6 +2,8 @@
 
 Written by the architect session of Dec 10, 2026, from `phase1-plan.md` (read its sections 4.1, 4.4, 7 and 8 with any packet). Run the packets **in order, one per chat**; a packet may start only when the packets it depends on are committed. Every choice here is Claude's default unless marked otherwise.
 
+**Who runs them** (owner's choice, Dec 11): the packets planned for Neon run as Claude Code sessions on Sonnet (medium effort), started by the architect session, each on its own branch; the architect reviews each brief and merges it into the overhaul branch. A session downloads the cache from the Release `audit-cache-v1` (`runbook.md`, "Getting the cache").
+
 ## How to run any packet (read once per chat)
 
 1. **Read first:** `CLAUDE.md` (the hard rules), `docs/overhaul/part1-charter.md`, `docs/overhaul/phase1-plan.md` sections 4.1, 4.4, 7 and 8, then the packet.
@@ -72,11 +74,12 @@ Every wave-1-and-later packet adds `tools/lib/audit/<id>.js` (the analysis, run 
 - **Job:** first `run tables` (the per-player-season and per-player-half tables every later packet reads, kept in the cache folder, not committed); then every batter measure in plan section 4.3's B1 row: distribution, split-half, year-to-year (2024→25, 2025→26), residual reliability, the correlation matrix raw and disattenuated; engine values where the engine has the measure.
 - **Parity:** with Session 11's filters (2024→2025, 250+ PA and 300+ tracked swings) the residual year-to-year r reproduce `DESIGN.md` 10.3's table within ±0.03 (zone contact 0.71, off-speed whiff 0.65, off-speed chase minus fastball chase 0.64, chase 0.84, bat speed 0.80, squared-up 0.55, launch angle 0.78, pull 0.53, sweet spot 0.40). A miss is a stop.
 - **Targets:** Layer 1 ladders (p5–p95) for each measure that is a candidate own-stat.
+- **Also (Claude's default, the owner's question of Dec 11, from the `lb` leaderboards):** for outfielders, how much of outs above average sprint speed explains against the jump's parts (reaction, burst, route): r and partial r with n, for each season. It sets the Speed / Range split in the fielding chase (`ball.js`, `fieldSpeed` and `route`).
 - **Do NOT modify js/core/, DESIGN.md, or ARCHITECTURE.md. End by running node tools/test.js.**
 
 ### P1 · The pitcher census
 - **Depends on:** B1 (its tables).
-- **Job:** every pitcher measure in plan section 4.3's P1 row, the same statistics; the pitcher half of the Session 11 parity check (fastball speed 0.88, off-speed whiff 0.54, chase against 0.50, walk % 0.50, zone % 0.72, meatball % 0.29, exit speed against 0.51; ±0.03); the count of knuckleballs and pitchers who throw 10 %+ of them, per season (G-KN); the pitcher-to-pitcher spread of off-speed chase minus fastball chase *against* (G-READ's first target).
+- **Job:** every pitcher measure in plan section 4.3's P1 row, the same statistics; the pitcher half of the Session 11 parity check (fastball speed 0.88, off-speed whiff 0.54, chase against 0.50, walk % 0.50, zone % 0.72, meatball % 0.29, exit speed against 0.51; ±0.03); the count of knuckleballs and pitchers who throw 10 %+ of them, per season (G-KN); the pitcher-to-pitcher spread of off-speed chase minus fastball chase *against* (G-READ's first target). Also, for starters (Claude's default, from the owner's note of Dec 11, backlog item 14): the arsenal size (types thrown 5 %+ of the time) as a distribution, the top pitch's share and the fastballs' share (FF + SI + FC) as ladders, and the share of starters whose top pitch is not a fastball; engine values from A5's cache beside them; and why a starter throws the fastball more or less (Claude's default, the owner's note of Dec 11): the fastball share by count (0-0, the three-ball counts, the two-strike counts), and each starter's fastball share against that pitcher's fastball velocity and ride (induced vertical break) as a slope with an interval; also, for a later talk with the owner (nothing decided), the fastball share by the game's pitch count (bins of 15) and against the same game's fastball velocity drop from the pitcher's first 15 pitches (paired inside each pitcher: does a tiring hard thrower lean on breaking and off-speed pitches?). Every cell carries its n.
 - **Do NOT modify js/core/, DESIGN.md, or ARCHITECTURE.md. End by running node tools/test.js.**
 
 ### B2 · 🚨 Squared-up decomposition (LOUD FLAG #1)
@@ -129,7 +132,7 @@ Every wave-1-and-later packet adds `tools/lib/audit/<id>.js` (the analysis, run 
 
 ### B4 · Decisions and tendencies
 - **Depends on:** B1.
-- **Job:** plan section 4.3's B4 row: the 3 × 3 table for `layOff` with lift over log5; `GEN.aggLean`'s correlations; percentile maps for Aggressiveness and Swing Path with reliability (the five UI tiers at the 10th / 30th / 70th / 90th percentiles, Claude's default, reported as numbers); attack angle's links with launch angle and pull.
+- **Job:** plan section 4.3's B4 row: the 3 × 3 table for `layOff` with lift over log5; `GEN.aggLean`'s correlations; percentile maps for Aggressiveness and Swing Path with reliability (the five UI tiers at the 10th / 30th / 70th / 90th percentiles, Claude's default, reported as numbers); attack angle's links with launch angle and pull; and Swing Path's value (Claude's default, the owner's question of Dec 11): wOBA on contact and runs a PA by Swing Path tier (mean launch angle quintiles) within bat-speed terciles (Raw Power's proxy) and sprint-speed terciles (Speed's), a 5 × 3 table each with n per cell, to check that the path is about value-neutral at average power and speed and pays off with power (Lift) and speed (Ground-ball), as `DESIGN.md` 10's Swing path says.
 - **Gates:** G-LAY (the interaction passes "a real interaction"); G-AGG (the sign and size of the lean, with interval).
 - **Do NOT modify js/core/, DESIGN.md, or ARCHITECTURE.md. End by running node tools/test.js.**
 
@@ -164,7 +167,7 @@ Every wave-1-and-later packet adds `tools/lib/audit/<id>.js` (the analysis, run 
 ### X4 · The value ladder and the synergy pairs
 - **Depends on:** B1, P1, X2.
 - **Job:** plan section 4.3's X4 row: next season's run value per PA and per batter faced on this season's standardized skills (2024→2025 and 2025→2026), runs per SD and runs a team-game per +10 points (1 SD = 12.2 points), with intervals; then each synergy pair's interaction term and its share of the two main effects at +1 SD both, beside the engine's 25 % at 80 and 80 (`DESIGN.md` 10.4).
-- **Gate G-SYN** per pair: keep (resize to MLB's share) if "a real interaction" passes and the share is ≥ 10 %; otherwise retire. The brief lists MLB's runs-per-SD tiers as a proposal for the value floor (the floor itself is the owner's call at sign-off).
+- **Gate G-SYN** per pair: keep (resize to MLB's share) if "a real interaction" passes and the share is ≥ 10 %; otherwise retire. The brief lists MLB's runs-per-SD tiers as a proposal for the value floor (the floor itself is the owner's call at sign-off). Also (Claude's default, the owner's Swing Path choice of Dec 11): within hitters, the change in mean attack angle (and mean launch angle) from one season to the next against the change in run value per PA, with bat speed's change held (2024→25 and 2025→26, n per pair), beside B4's cross-section (+3.8 runs per 600 PA per SD).
 - **Do NOT modify js/core/, DESIGN.md, or ARCHITECTURE.md. End by running node tools/test.js.**
 
 **Checkpoint:** the architect drafts the rating math from waves 1–3 before the horizons run.
@@ -175,7 +178,7 @@ Every wave-1-and-later packet adds `tools/lib/audit/<id>.js` (the analysis, run 
 
 ### H1 · The variance ladder
 - **Depends on:** B1, P1, A5.
-- **Job:** plan section 4.3's H1 row for MLB 2025 and the engine cache with the same code: per horizon and unit, observed variance, the variance expected from each player's season rates (parametric resampling, 200 draws, seeded), the excess share; runs per half-inning (P(0), P(1), P(2), P(3+), variance).
+- **Job:** plan section 4.3's H1 row for MLB 2025 and the engine cache with the same code: per horizon and unit, observed variance, the variance expected from each player's season rates (parametric resampling, 200 draws, seeded), the excess share; runs per half-inning (P(0), P(1), P(2), P(3+), variance). Also (Claude's defaults, from X4's flags and the owner's questions of Dec 11): (1) **Command's walk test:** within pitchers, the change in BB % (and in zone % adjusted as P4 does) from one season to the next against the change in run value per batter faced, with the change in X2's Stuff held (2024→25 and 2025→26, n per pair). (2) **Timing at short horizons:** within a batter, per pitch, whiff and squared-up (B2's rule) against that swing's contact-depth error, by pitch speed band (fastballs 95+ against the rest), beside the batter's season timing consistency; does timing consistency matter against velocity even though its season value is about 0 (X4)? (3) **Selection check:** repeat X4's runs-per-SD for Command and Timing on all pitchers and hitters with 100+ batters faced or PA (not only 250+), to see how much survivorship flattens them.
 - **Gate G-HZN** (half-inning and 2–3 innings): plan 4.4 "a horizon needs a mechanism" (its replication comes in H4).
 - **Do NOT modify js/core/, DESIGN.md, or ARCHITECTURE.md. End by running node tools/test.js.**
 

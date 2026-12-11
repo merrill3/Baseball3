@@ -1,0 +1,3274 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "B3",
+  "title": "The Raw Power trade-off (LOUD FLAG #2)",
+  "built": "2026-12-11",
+  "code": {
+    "commit": "e21a57b",
+    "command": "node tools/audit.js run tables --cache=$CACHE; node tools/audit.js run tables --cache=$ECACHE; node tools/audit.js run B3 --cache=$CACHE --engine=$ECACHE"
+  },
+  "inputs": {
+    "sets": [
+      "sc2024",
+      "sc2025",
+      "sc2026"
+    ],
+    "manifest": "sha256:d99d327620f3395044255b2a7d6f5238a2dac73611e903f7ec8841f6d7aa8c4e",
+    "engine": "sha256:683d49521d0f1b25d8ceaa2e3e7ff159a8f5d5893f9bd3ad8cd909f03f9ea638",
+    "seed": 20261212,
+    "reps": 1000
+  },
+  "populations": [
+    {
+      "id": "eff24",
+      "unit": "batter-season",
+      "filter": "2024, 300+ competitive swings (within-batter slopes, two strikes)",
+      "n": 371
+    },
+    {
+      "id": "acr24",
+      "unit": "batter-season",
+      "filter": "2024, 250+ PA or 300+ competitive swings, bat speed known (B1's)",
+      "n": 372
+    },
+    {
+      "id": "eff25",
+      "unit": "batter-season",
+      "filter": "2025, 300+ competitive swings (within-batter slopes, two strikes)",
+      "n": 362
+    },
+    {
+      "id": "acr25",
+      "unit": "batter-season",
+      "filter": "2025, 250+ PA or 300+ competitive swings, bat speed known (B1's)",
+      "n": 362
+    },
+    {
+      "id": "eff26",
+      "unit": "batter-season",
+      "filter": "2026, 300+ competitive swings (within-batter slopes, two strikes)",
+      "n": 373
+    },
+    {
+      "id": "acr26",
+      "unit": "batter-season",
+      "filter": "2026, 250+ PA or 300+ competitive swings, bat speed known (B1's)",
+      "n": 373
+    },
+    {
+      "id": "effE",
+      "unit": "batter-season",
+      "filter": "engine seasons 2027, 2028 (seeds 7, 8) pooled, 300+ competitive swings",
+      "n": 690
+    },
+    {
+      "id": "acrE",
+      "unit": "batter-season",
+      "filter": "engine seasons pooled, B1's filter",
+      "n": 691
+    }
+  ],
+  "metrics": {
+    "bat_sd_within": {
+      "def": "SD of a batter's competitive-swing bat speed within the season (the engine's SWING.batSd, here after the competitive filter)",
+      "unit": "mph",
+      "rating": "Raw Power",
+      "pop": "eff25",
+      "dist": {
+        "n": 362,
+        "p": {
+          "5": 3.15,
+          "25": 3.55,
+          "50": 3.83,
+          "75": 4.13,
+          "95": 4.59
+        }
+      },
+      "ladder": {
+        "2024": {
+          "n": 371,
+          "p": {
+            "5": 3.19,
+            "25": 3.59,
+            "50": 3.86,
+            "75": 4.13,
+            "95": 4.59
+          }
+        },
+        "2025": {
+          "n": 362,
+          "p": {
+            "5": 3.15,
+            "25": 3.55,
+            "50": 3.83,
+            "75": 4.13,
+            "95": 4.59
+          }
+        },
+        "2026": {
+          "n": 373,
+          "p": {
+            "5": 3.11,
+            "25": 3.51,
+            "50": 3.79,
+            "75": 4.07,
+            "95": 4.66
+          }
+        }
+      },
+      "engine": {
+        "n": 690,
+        "p": {
+          "5": 2.95,
+          "25": 3.04,
+          "50": 3.1,
+          "75": 3.17,
+          "95": 3.25
+        }
+      }
+    },
+    "bat_z": {
+      "def": "a competitive swing's bat speed as a z-score against the batter's own season mean and SD (the engine caps it at SWING.batCap)",
+      "unit": "SD",
+      "rating": "Raw Power",
+      "pop": "eff25",
+      "dist": {
+        "n": 261715,
+        "p": {
+          "1": -2.12,
+          "5": -1.7,
+          "50": 0.04,
+          "95": 1.56,
+          "99": 2.45
+        },
+        "max": 4.77
+      },
+      "engine": {
+        "n": 595534,
+        "p": {
+          "1": -2.14,
+          "5": -1.59,
+          "50": -0.01,
+          "95": 1.67,
+          "99": 1.75
+        },
+        "max": 1.89
+      }
+    },
+    "two_drop": {
+      "def": "a hitter's two-strike bat-speed change, adjusted (mph; negative = shortens)",
+      "unit": "mph",
+      "rating": "two-strike approach (Session 68 C5, nothing decided)",
+      "pop": "eff25",
+      "dist": {
+        "n": 362,
+        "p": {
+          "5": -2.9,
+          "25": -1.63,
+          "50": -0.97,
+          "75": -0.33,
+          "95": 0.56
+        }
+      },
+      "rel": {
+        "half": {
+          "2024": {
+            "r": 0.698,
+            "ci": [
+              0.623,
+              0.757
+            ],
+            "n": 371
+          },
+          "2025": {
+            "r": 0.672,
+            "ci": [
+              0.587,
+              0.739
+            ],
+            "n": 362
+          },
+          "2026": {
+            "r": 0.666,
+            "ci": [
+              0.588,
+              0.725
+            ],
+            "n": 373
+          }
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.683,
+            "ci": [
+              0.616,
+              0.744
+            ],
+            "n": 272
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.641,
+            "ci": [
+              0.573,
+              0.713
+            ],
+            "n": 273
+          }
+        ]
+      },
+      "skill": {
+        "rule": "split-half SB >= 0.40 and every year-to-year r >= 0.30, n >= 150, interval lower ends > 0.15",
+        "verdict": "pass"
+      },
+      "engine": {
+        "half": {
+          "r": 0.16,
+          "ci": [
+            0.022,
+            0.278
+          ],
+          "n": 690
+        }
+      }
+    },
+    "two_gain": {
+      "def": "a hitter's two-strike whiff change, adjusted (points of %)",
+      "unit": "pts",
+      "rating": "two-strike approach (Session 68 C5, nothing decided)",
+      "pop": "eff25",
+      "dist": {
+        "n": 362,
+        "p": {
+          "5": -12.85,
+          "25": -8.45,
+          "50": -5.68,
+          "75": -3.27,
+          "95": 0.96
+        }
+      },
+      "rel": {
+        "half": {
+          "2024": {
+            "r": 0.402,
+            "ci": [
+              0.257,
+              0.515
+            ],
+            "n": 371
+          },
+          "2025": {
+            "r": 0.405,
+            "ci": [
+              0.264,
+              0.515
+            ],
+            "n": 362
+          },
+          "2026": {
+            "r": 0.43,
+            "ci": [
+              0.29,
+              0.544
+            ],
+            "n": 373
+          }
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.405,
+            "ci": [
+              0.309,
+              0.502
+            ],
+            "n": 272
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.485,
+            "ci": [
+              0.378,
+              0.581
+            ],
+            "n": 273
+          }
+        ]
+      },
+      "skill": {
+        "rule": "split-half SB >= 0.40 and every year-to-year r >= 0.30, n >= 150, interval lower ends > 0.15",
+        "verdict": "pass"
+      },
+      "engine": {
+        "half": {
+          "r": 0.079,
+          "ci": [
+            -0.101,
+            0.222
+          ],
+          "n": 690
+        }
+      }
+    },
+    "two_k2": {
+      "def": "strikeouts per PA that reached two strikes",
+      "unit": "%",
+      "rating": "none",
+      "pop": "eff25",
+      "dist": {
+        "n": 309,
+        "p": {
+          "5": 25.87,
+          "25": 34.36,
+          "50": 41.61,
+          "75": 47.83,
+          "95": 54.67
+        }
+      },
+      "rel": {
+        "half": {
+          "2024": {
+            "r": 0.845,
+            "ci": [
+              0.813,
+              0.873
+            ],
+            "n": 363
+          },
+          "2025": {
+            "r": 0.865,
+            "ci": [
+              0.826,
+              0.895
+            ],
+            "n": 343
+          },
+          "2026": {
+            "r": 0.846,
+            "ci": [
+              0.812,
+              0.877
+            ],
+            "n": 354
+          }
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.787,
+            "ci": [
+              0.731,
+              0.836
+            ],
+            "n": 225
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.848,
+            "ci": [
+              0.807,
+              0.882
+            ],
+            "n": 229
+          }
+        ]
+      },
+      "skill": {
+        "rule": "split-half SB >= 0.40 and every year-to-year r >= 0.30, n >= 150, interval lower ends > 0.15",
+        "verdict": "pass"
+      },
+      "engine": {
+        "half": {
+          "r": 0.783,
+          "ci": [
+            0.744,
+            0.819
+          ],
+          "n": 661
+        }
+      }
+    },
+    "two_iso2": {
+      "def": "ISO on PAs that reached two strikes",
+      "unit": "ISO",
+      "rating": "none",
+      "pop": "eff25",
+      "dist": {
+        "n": 309,
+        "p": {
+          "5": 0.04,
+          "25": 0.07,
+          "50": 0.1,
+          "75": 0.13,
+          "95": 0.18
+        }
+      },
+      "rel": {
+        "half": {
+          "2024": {
+            "r": 0.445,
+            "ci": [
+              0.311,
+              0.559
+            ],
+            "n": 363
+          },
+          "2025": {
+            "r": 0.429,
+            "ci": [
+              0.305,
+              0.532
+            ],
+            "n": 343
+          },
+          "2026": {
+            "r": 0.414,
+            "ci": [
+              0.251,
+              0.54
+            ],
+            "n": 354
+          }
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.405,
+            "ci": [
+              0.289,
+              0.507
+            ],
+            "n": 225
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.338,
+            "ci": [
+              0.21,
+              0.465
+            ],
+            "n": 229
+          }
+        ]
+      },
+      "skill": {
+        "rule": "split-half SB >= 0.40 and every year-to-year r >= 0.30, n >= 150, interval lower ends > 0.15",
+        "verdict": "pass"
+      },
+      "engine": {
+        "half": {
+          "r": 0.344,
+          "ci": [
+            0.226,
+            0.44
+          ],
+          "n": 661
+        }
+      }
+    },
+    "two_isoDrop": {
+      "def": "ISO with two strikes minus ISO before (per hitter)",
+      "unit": "ISO",
+      "rating": "none",
+      "pop": "eff25",
+      "dist": {
+        "n": 309,
+        "p": {
+          "5": -0.28,
+          "25": -0.18,
+          "50": -0.13,
+          "75": -0.08,
+          "95": -0.02
+        }
+      },
+      "rel": {
+        "half": {
+          "2024": {
+            "r": 0.498,
+            "ci": [
+              0.343,
+              0.615
+            ],
+            "n": 363
+          },
+          "2025": {
+            "r": 0.394,
+            "ci": [
+              0.22,
+              0.538
+            ],
+            "n": 343
+          },
+          "2026": {
+            "r": 0.354,
+            "ci": [
+              0.193,
+              0.484
+            ],
+            "n": 354
+          }
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.39,
+            "ci": [
+              0.263,
+              0.503
+            ],
+            "n": 225
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.431,
+            "ci": [
+              0.323,
+              0.529
+            ],
+            "n": 229
+          }
+        ]
+      },
+      "skill": {
+        "rule": "split-half SB >= 0.40 and every year-to-year r >= 0.30, n >= 150, interval lower ends > 0.15",
+        "verdict": "fail"
+      },
+      "engine": {
+        "half": {
+          "r": 0.424,
+          "ci": [
+            0.319,
+            0.524
+          ],
+          "n": 661
+        }
+      }
+    }
+  },
+  "relations": [
+    {
+      "id": "effort_whiff",
+      "y": "P(whiff | swing)",
+      "x": "the swing's bat-speed z (per SD) and bat speed (mph), within batter",
+      "unit": "pts of % per SD (mph: per mph)",
+      "method": "pooled within-group OLS slope; raw: groups = batter; adj: batter x attack zone x pitch class x two strikes; timed: adj x contact-depth bin (3 in, around the batter's mean); fbHeart: FF SI FC in the heart only; 95% interval resampling batters",
+      "seasons": {
+        "2024": {
+          "raw": {
+            "b": -1.119,
+            "ci": [
+              -1.452,
+              -0.797
+            ],
+            "n": 371,
+            "swings": 254526
+          },
+          "adj": {
+            "b": 0.779,
+            "ci": [
+              0.518,
+              1.072
+            ],
+            "n": 371,
+            "swings": 254004
+          },
+          "mph": {
+            "b": 0.212,
+            "ci": [
+              0.14,
+              0.29
+            ],
+            "n": 371,
+            "swings": 254004
+          },
+          "fbHeart": {
+            "b": 1.216,
+            "ci": [
+              0.915,
+              1.532
+            ],
+            "n": 371,
+            "swings": 71774
+          }
+        },
+        "2025": {
+          "raw": {
+            "b": -1.375,
+            "ci": [
+              -1.702,
+              -1.073
+            ],
+            "n": 362,
+            "swings": 261715
+          },
+          "adj": {
+            "b": 0.48,
+            "ci": [
+              0.197,
+              0.762
+            ],
+            "n": 362,
+            "swings": 261183
+          },
+          "mph": {
+            "b": 0.136,
+            "ci": [
+              0.062,
+              0.212
+            ],
+            "n": 362,
+            "swings": 261183
+          },
+          "fbHeart": {
+            "b": 1.2,
+            "ci": [
+              0.875,
+              1.514
+            ],
+            "n": 362,
+            "swings": 74411
+          }
+        },
+        "2026": {
+          "raw": {
+            "b": -1.223,
+            "ci": [
+              -1.564,
+              -0.885
+            ],
+            "n": 373,
+            "swings": 263918
+          },
+          "adj": {
+            "b": 0.757,
+            "ci": [
+              0.479,
+              1.045
+            ],
+            "n": 373,
+            "swings": 263357
+          },
+          "mph": {
+            "b": 0.207,
+            "ci": [
+              0.131,
+              0.274
+            ],
+            "n": 373,
+            "swings": 263357
+          },
+          "fbHeart": {
+            "b": 1.397,
+            "ci": [
+              1.086,
+              1.715
+            ],
+            "n": 373,
+            "swings": 70127
+          }
+        }
+      },
+      "engine": {
+        "raw": {
+          "b": 11.239,
+          "ci": [
+            11.07,
+            11.415
+          ],
+          "n": 690,
+          "swings": 595534
+        },
+        "adj": {
+          "b": 11.598,
+          "ci": [
+            11.42,
+            11.765
+          ],
+          "n": 690,
+          "swings": 594308
+        },
+        "mph": {
+          "b": 3.734,
+          "ci": [
+            3.681,
+            3.792
+          ],
+          "n": 690,
+          "swings": 594308
+        },
+        "fbHeart": {
+          "b": 9.686,
+          "ci": [
+            9.4,
+            9.934
+          ],
+          "n": 690,
+          "swings": 169018
+        }
+      }
+    },
+    {
+      "id": "effort_miss",
+      "y": "miss distance on whiffs",
+      "x": "the swing's bat-speed z (per SD) and bat speed (mph), within batter",
+      "unit": "in per SD (mph: per mph)",
+      "method": "pooled within-group OLS slope; raw: groups = batter; adj: batter x attack zone x pitch class x two strikes; timed: adj x contact-depth bin (3 in, around the batter's mean); fbHeart: FF SI FC in the heart only; 95% interval resampling batters",
+      "seasons": {
+        "2024": {
+          "raw": {
+            "b": -0.518,
+            "ci": [
+              -0.57,
+              -0.467
+            ],
+            "n": 371,
+            "swings": 53902
+          },
+          "adj": {
+            "b": -0.361,
+            "ci": [
+              -0.402,
+              -0.318
+            ],
+            "n": 371,
+            "swings": 52557
+          },
+          "mph": {
+            "b": -0.09,
+            "ci": [
+              -0.102,
+              -0.081
+            ],
+            "n": 371,
+            "swings": 52557
+          },
+          "fbHeart": {
+            "b": -0.076,
+            "ci": [
+              -0.101,
+              -0.048
+            ],
+            "n": 365,
+            "swings": 8055
+          }
+        },
+        "2025": {
+          "raw": {
+            "b": -0.528,
+            "ci": [
+              -0.583,
+              -0.476
+            ],
+            "n": 362,
+            "swings": 55033
+          },
+          "adj": {
+            "b": -0.388,
+            "ci": [
+              -0.423,
+              -0.351
+            ],
+            "n": 362,
+            "swings": 53719
+          },
+          "mph": {
+            "b": -0.099,
+            "ci": [
+              -0.108,
+              -0.089
+            ],
+            "n": 362,
+            "swings": 53719
+          },
+          "fbHeart": {
+            "b": -0.054,
+            "ci": [
+              -0.078,
+              -0.029
+            ],
+            "n": 358,
+            "swings": 8368
+          }
+        },
+        "2026": {
+          "raw": {
+            "b": -0.552,
+            "ci": [
+              -0.605,
+              -0.499
+            ],
+            "n": 373,
+            "swings": 54931
+          },
+          "adj": {
+            "b": -0.416,
+            "ci": [
+              -0.457,
+              -0.376
+            ],
+            "n": 373,
+            "swings": 53445
+          },
+          "mph": {
+            "b": -0.107,
+            "ci": [
+              -0.117,
+              -0.096
+            ],
+            "n": 373,
+            "swings": 53445
+          },
+          "fbHeart": {
+            "b": -0.081,
+            "ci": [
+              -0.108,
+              -0.052
+            ],
+            "n": 368,
+            "swings": 7109
+          }
+        }
+      },
+      "engine": {
+        "raw": {
+          "b": null,
+          "ci": [
+            null,
+            null
+          ],
+          "n": 0,
+          "swings": 0
+        },
+        "adj": {
+          "b": null,
+          "ci": [
+            null,
+            null
+          ],
+          "n": 0,
+          "swings": 0
+        },
+        "mph": {
+          "b": null,
+          "ci": [
+            null,
+            null
+          ],
+          "n": 0,
+          "swings": 0
+        },
+        "fbHeart": {
+          "b": null,
+          "ci": [
+            null,
+            null
+          ],
+          "n": 0,
+          "swings": 0
+        }
+      }
+    },
+    {
+      "id": "effort_sq",
+      "y": "P(squared up | contact), B1 definition (provisional)",
+      "x": "the swing's bat-speed z (per SD) and bat speed (mph), within batter",
+      "unit": "pts of % per SD (mph: per mph)",
+      "method": "pooled within-group OLS slope; raw: groups = batter; adj: batter x attack zone x pitch class x two strikes; timed: adj x contact-depth bin (3 in, around the batter's mean); fbHeart: FF SI FC in the heart only; 95% interval resampling batters",
+      "seasons": {
+        "2024": {
+          "raw": {
+            "b": 1.529,
+            "ci": [
+              1.237,
+              1.828
+            ],
+            "n": 371,
+            "swings": 183530
+          },
+          "adj": {
+            "b": 0.756,
+            "ci": [
+              0.438,
+              1.069
+            ],
+            "n": 371,
+            "swings": 182950
+          },
+          "mph": {
+            "b": 0.168,
+            "ci": [
+              0.09,
+              0.257
+            ],
+            "n": 371,
+            "swings": 182950
+          },
+          "fbHeart": {
+            "b": 1.797,
+            "ci": [
+              1.257,
+              2.34
+            ],
+            "n": 371,
+            "swings": 59167
+          },
+          "timed": {
+            "b": -1.422,
+            "ci": [
+              -1.769,
+              -1.066
+            ],
+            "n": 371,
+            "swings": 172551
+          }
+        },
+        "2025": {
+          "raw": {
+            "b": 2.047,
+            "ci": [
+              1.741,
+              2.354
+            ],
+            "n": 362,
+            "swings": 188024
+          },
+          "adj": {
+            "b": 1.217,
+            "ci": [
+              0.897,
+              1.533
+            ],
+            "n": 362,
+            "swings": 187482
+          },
+          "mph": {
+            "b": 0.28,
+            "ci": [
+              0.195,
+              0.367
+            ],
+            "n": 362,
+            "swings": 187482
+          },
+          "fbHeart": {
+            "b": 2.021,
+            "ci": [
+              1.479,
+              2.539
+            ],
+            "n": 362,
+            "swings": 61152
+          },
+          "timed": {
+            "b": -0.784,
+            "ci": [
+              -1.108,
+              -0.458
+            ],
+            "n": 362,
+            "swings": 177408
+          }
+        },
+        "2026": {
+          "raw": {
+            "b": 2.173,
+            "ci": [
+              1.838,
+              2.509
+            ],
+            "n": 373,
+            "swings": 189973
+          },
+          "adj": {
+            "b": 1.443,
+            "ci": [
+              1.107,
+              1.813
+            ],
+            "n": 373,
+            "swings": 189416
+          },
+          "mph": {
+            "b": 0.33,
+            "ci": [
+              0.233,
+              0.436
+            ],
+            "n": 373,
+            "swings": 189416
+          },
+          "fbHeart": {
+            "b": 2.41,
+            "ci": [
+              1.823,
+              2.958
+            ],
+            "n": 373,
+            "swings": 58521
+          },
+          "timed": {
+            "b": -0.63,
+            "ci": [
+              -0.994,
+              -0.272
+            ],
+            "n": 373,
+            "swings": 178795
+          }
+        }
+      },
+      "engine": {
+        "raw": {
+          "b": -8.57,
+          "ci": [
+            -8.715,
+            -8.406
+          ],
+          "n": 690,
+          "swings": 439716
+        },
+        "adj": {
+          "b": -9.564,
+          "ci": [
+            -9.724,
+            -9.412
+          ],
+          "n": 690,
+          "swings": 438539
+        },
+        "mph": {
+          "b": -3.08,
+          "ci": [
+            -3.126,
+            -3.028
+          ],
+          "n": 690,
+          "swings": 438539
+        },
+        "fbHeart": {
+          "b": -11.74,
+          "ci": [
+            -11.986,
+            -11.462
+          ],
+          "n": 690,
+          "swings": 146791
+        },
+        "timed": {
+          "b": null,
+          "ci": [
+            null,
+            null
+          ],
+          "n": 0,
+          "swings": 0
+        }
+      }
+    },
+    {
+      "id": "effort_ev",
+      "y": "exit speed, balls in play",
+      "x": "the swing's bat-speed z (per SD) and bat speed (mph), within batter",
+      "unit": "mph per SD (mph: per mph)",
+      "method": "pooled within-group OLS slope; raw: groups = batter; adj: batter x attack zone x pitch class x two strikes; timed: adj x contact-depth bin (3 in, around the batter's mean); fbHeart: FF SI FC in the heart only; 95% interval resampling batters",
+      "seasons": {
+        "2024": {
+          "raw": {
+            "b": 3.11,
+            "ci": [
+              2.998,
+              3.225
+            ],
+            "n": 371,
+            "swings": 96787
+          },
+          "adj": {
+            "b": 2.278,
+            "ci": [
+              2.155,
+              2.396
+            ],
+            "n": 371,
+            "swings": 95852
+          },
+          "mph": {
+            "b": 0.586,
+            "ci": [
+              0.558,
+              0.617
+            ],
+            "n": 371,
+            "swings": 95852
+          },
+          "fbHeart": {
+            "b": 2.33,
+            "ci": [
+              2.152,
+              2.505
+            ],
+            "n": 371,
+            "swings": 31368
+          },
+          "timed": {
+            "b": 2.235,
+            "ci": [
+              2.095,
+              2.363
+            ],
+            "n": 371,
+            "swings": 85471
+          }
+        },
+        "2025": {
+          "raw": {
+            "b": 3.222,
+            "ci": [
+              3.106,
+              3.337
+            ],
+            "n": 362,
+            "swings": 100595
+          },
+          "adj": {
+            "b": 2.384,
+            "ci": [
+              2.271,
+              2.498
+            ],
+            "n": 362,
+            "swings": 99752
+          },
+          "mph": {
+            "b": 0.616,
+            "ci": [
+              0.588,
+              0.645
+            ],
+            "n": 362,
+            "swings": 99752
+          },
+          "fbHeart": {
+            "b": 2.34,
+            "ci": [
+              2.173,
+              2.515
+            ],
+            "n": 362,
+            "swings": 32683
+          },
+          "timed": {
+            "b": 2.384,
+            "ci": [
+              2.261,
+              2.51
+            ],
+            "n": 362,
+            "swings": 89419
+          }
+        },
+        "2026": {
+          "raw": {
+            "b": 3.154,
+            "ci": [
+              3.035,
+              3.282
+            ],
+            "n": 373,
+            "swings": 101108
+          },
+          "adj": {
+            "b": 2.394,
+            "ci": [
+              2.276,
+              2.511
+            ],
+            "n": 373,
+            "swings": 100253
+          },
+          "mph": {
+            "b": 0.626,
+            "ci": [
+              0.595,
+              0.658
+            ],
+            "n": 373,
+            "swings": 100253
+          },
+          "fbHeart": {
+            "b": 2.25,
+            "ci": [
+              2.083,
+              2.401
+            ],
+            "n": 373,
+            "swings": 31777
+          },
+          "timed": {
+            "b": 2.346,
+            "ci": [
+              2.214,
+              2.487
+            ],
+            "n": 373,
+            "swings": 89309
+          }
+        }
+      },
+      "engine": {
+        "raw": {
+          "b": 1.782,
+          "ci": [
+            1.732,
+            1.837
+          ],
+          "n": 690,
+          "swings": 215277
+        },
+        "adj": {
+          "b": 1.676,
+          "ci": [
+            1.624,
+            1.729
+          ],
+          "n": 690,
+          "swings": 213506
+        },
+        "mph": {
+          "b": 0.539,
+          "ci": [
+            0.522,
+            0.556
+          ],
+          "n": 690,
+          "swings": 213506
+        },
+        "fbHeart": {
+          "b": 1.868,
+          "ci": [
+            1.795,
+            1.942
+          ],
+          "n": 690,
+          "swings": 75430
+        },
+        "timed": {
+          "b": null,
+          "ci": [
+            null,
+            null
+          ],
+          "n": 0,
+          "swings": 0
+        }
+      }
+    },
+    {
+      "id": "across_whiff",
+      "y": "whiff (B1's definition)",
+      "x": "mean bat speed, competitive swings (mph)",
+      "method": "OLS slope per mph and r; aaFixed: with mean attack angle as a second predictor (slope and partial r); 95% interval resampling batter-seasons",
+      "seasons": {
+        "2024": {
+          "b": 1.158,
+          "ci": [
+            0.967,
+            1.331
+          ],
+          "r": 0.507,
+          "n": 372,
+          "sdY": 6.12,
+          "sdX": 2.681,
+          "aaFixed": {
+            "b": 1.073,
+            "ci": [
+              0.901,
+              1.236
+            ],
+            "partial": 0.543,
+            "n": 372
+          }
+        },
+        "2025": {
+          "b": 1.369,
+          "ci": [
+            1.183,
+            1.566
+          ],
+          "r": 0.608,
+          "n": 362,
+          "sdY": 6.131,
+          "sdX": 2.722,
+          "aaFixed": {
+            "b": 1.253,
+            "ci": [
+              1.092,
+              1.408
+            ],
+            "partial": 0.615,
+            "n": 362
+          }
+        },
+        "2026": {
+          "b": 1.472,
+          "ci": [
+            1.282,
+            1.665
+          ],
+          "r": 0.615,
+          "n": 373,
+          "sdY": 6.306,
+          "sdX": 2.634,
+          "aaFixed": {
+            "b": 1.296,
+            "ci": [
+              1.132,
+              1.461
+            ],
+            "partial": 0.63,
+            "n": 373
+          }
+        }
+      },
+      "engine": {
+        "b": 1.684,
+        "ci": [
+          1.549,
+          1.817
+        ],
+        "r": 0.715,
+        "n": 691,
+        "sdY": 5.737,
+        "sdX": 2.434
+      }
+    },
+    {
+      "id": "across_zone_contact",
+      "y": "zone_contact (B1's definition)",
+      "x": "mean bat speed, competitive swings (mph)",
+      "method": "OLS slope per mph and r; aaFixed: with mean attack angle as a second predictor (slope and partial r); 95% interval resampling batter-seasons",
+      "seasons": {
+        "2024": {
+          "b": -0.823,
+          "ci": [
+            -0.978,
+            -0.662
+          ],
+          "r": -0.417,
+          "n": 372,
+          "sdY": 5.29,
+          "sdX": 2.681,
+          "aaFixed": {
+            "b": -0.749,
+            "ci": [
+              -0.892,
+              -0.604
+            ],
+            "partial": -0.438,
+            "n": 372
+          }
+        },
+        "2025": {
+          "b": -0.997,
+          "ci": [
+            -1.151,
+            -0.834
+          ],
+          "r": -0.526,
+          "n": 362,
+          "sdY": 5.161,
+          "sdX": 2.722,
+          "aaFixed": {
+            "b": -0.901,
+            "ci": [
+              -1.046,
+              -0.755
+            ],
+            "partial": -0.52,
+            "n": 362
+          }
+        },
+        "2026": {
+          "b": -1.04,
+          "ci": [
+            -1.201,
+            -0.882
+          ],
+          "r": -0.545,
+          "n": 373,
+          "sdY": 5.025,
+          "sdX": 2.634,
+          "aaFixed": {
+            "b": -0.907,
+            "ci": [
+              -1.052,
+              -0.767
+            ],
+            "partial": -0.54,
+            "n": 373
+          }
+        }
+      },
+      "engine": {
+        "b": -1.657,
+        "ci": [
+          -1.804,
+          -1.52
+        ],
+        "r": -0.724,
+        "n": 691,
+        "sdY": 5.568,
+        "sdX": 2.434
+      }
+    },
+    {
+      "id": "across_miss_dist",
+      "y": "miss_dist (B1's definition)",
+      "x": "mean bat speed, competitive swings (mph)",
+      "method": "OLS slope per mph and r; aaFixed: with mean attack angle as a second predictor (slope and partial r); 95% interval resampling batter-seasons",
+      "seasons": {
+        "2024": {
+          "b": 0.08,
+          "ci": [
+            0.051,
+            0.111
+          ],
+          "r": 0.298,
+          "n": 372,
+          "sdY": 0.722,
+          "sdX": 2.681,
+          "aaFixed": {
+            "b": 0.078,
+            "ci": [
+              0.049,
+              0.11
+            ],
+            "partial": 0.292,
+            "n": 372
+          }
+        },
+        "2025": {
+          "b": 0.072,
+          "ci": [
+            0.049,
+            0.096
+          ],
+          "r": 0.276,
+          "n": 362,
+          "sdY": 0.707,
+          "sdX": 2.722,
+          "aaFixed": {
+            "b": 0.066,
+            "ci": [
+              0.042,
+              0.092
+            ],
+            "partial": 0.257,
+            "n": 362
+          }
+        },
+        "2026": {
+          "b": 0.08,
+          "ci": [
+            0.054,
+            0.109
+          ],
+          "r": 0.291,
+          "n": 373,
+          "sdY": 0.728,
+          "sdX": 2.634,
+          "aaFixed": {
+            "b": 0.072,
+            "ci": [
+              0.045,
+              0.096
+            ],
+            "partial": 0.264,
+            "n": 373
+          }
+        }
+      },
+      "engine": null
+    },
+    {
+      "id": "across_sq_contact",
+      "y": "sq_contact (B1's definition)",
+      "x": "mean bat speed, competitive swings (mph)",
+      "method": "OLS slope per mph and r; aaFixed: with mean attack angle as a second predictor (slope and partial r); 95% interval resampling batter-seasons",
+      "seasons": {
+        "2024": {
+          "b": -1.418,
+          "ci": [
+            -1.605,
+            -1.243
+          ],
+          "r": -0.694,
+          "n": 372,
+          "sdY": 5.481,
+          "sdX": 2.681,
+          "aaFixed": {
+            "b": -1.422,
+            "ci": [
+              -1.618,
+              -1.233
+            ],
+            "partial": -0.694,
+            "n": 372
+          }
+        },
+        "2025": {
+          "b": -1.561,
+          "ci": [
+            -1.715,
+            -1.376
+          ],
+          "r": -0.721,
+          "n": 362,
+          "sdY": 5.891,
+          "sdX": 2.722,
+          "aaFixed": {
+            "b": -1.587,
+            "ci": [
+              -1.77,
+              -1.417
+            ],
+            "partial": -0.726,
+            "n": 362
+          }
+        },
+        "2026": {
+          "b": -1.595,
+          "ci": [
+            -1.762,
+            -1.408
+          ],
+          "r": -0.724,
+          "n": 373,
+          "sdY": 5.805,
+          "sdX": 2.634,
+          "aaFixed": {
+            "b": -1.624,
+            "ci": [
+              -1.806,
+              -1.447
+            ],
+            "partial": -0.727,
+            "n": 373
+          }
+        }
+      },
+      "engine": {
+        "b": -1.041,
+        "ci": [
+          -1.162,
+          -0.918
+        ],
+        "r": -0.511,
+        "n": 691,
+        "sdY": 4.962,
+        "sdX": 2.434
+      }
+    },
+    {
+      "id": "across_la_sd",
+      "y": "la_sd (B1's definition)",
+      "x": "mean bat speed, competitive swings (mph)",
+      "method": "OLS slope per mph and r; aaFixed: with mean attack angle as a second predictor (slope and partial r); 95% interval resampling batter-seasons",
+      "seasons": {
+        "2024": {
+          "b": 0.047,
+          "ci": [
+            -0.03,
+            0.129
+          ],
+          "r": 0.061,
+          "n": 372,
+          "sdY": 2.059,
+          "sdX": 2.681,
+          "aaFixed": {
+            "b": 0.059,
+            "ci": [
+              -0.03,
+              0.136
+            ],
+            "partial": 0.078,
+            "n": 372
+          }
+        },
+        "2025": {
+          "b": 0.071,
+          "ci": [
+            -0.007,
+            0.146
+          ],
+          "r": 0.091,
+          "n": 362,
+          "sdY": 2.121,
+          "sdX": 2.722,
+          "aaFixed": {
+            "b": 0.089,
+            "ci": [
+              0.007,
+              0.165
+            ],
+            "partial": 0.114,
+            "n": 362
+          }
+        },
+        "2026": {
+          "b": 0.06,
+          "ci": [
+            -0.028,
+            0.138
+          ],
+          "r": 0.072,
+          "n": 373,
+          "sdY": 2.189,
+          "sdX": 2.634,
+          "aaFixed": {
+            "b": 0.08,
+            "ci": [
+              0,
+              0.161
+            ],
+            "partial": 0.096,
+            "n": 373
+          }
+        }
+      },
+      "engine": {
+        "b": 0.388,
+        "ci": [
+          0.272,
+          0.496
+        ],
+        "r": 0.263,
+        "n": 691,
+        "sdY": 3.585,
+        "sdX": 2.434
+      }
+    },
+    {
+      "id": "across_ev",
+      "y": "ev (B1's definition)",
+      "x": "mean bat speed, competitive swings (mph)",
+      "method": "OLS slope per mph and r; aaFixed: with mean attack angle as a second predictor (slope and partial r); 95% interval resampling batter-seasons",
+      "seasons": {
+        "2024": {
+          "b": 0.696,
+          "ci": [
+            0.616,
+            0.776
+          ],
+          "r": 0.696,
+          "n": 372,
+          "sdY": 2.679,
+          "sdX": 2.681,
+          "aaFixed": {
+            "b": 0.692,
+            "ci": [
+              0.618,
+              0.778
+            ],
+            "partial": 0.694,
+            "n": 372
+          }
+        },
+        "2025": {
+          "b": 0.645,
+          "ci": [
+            0.581,
+            0.719
+          ],
+          "r": 0.663,
+          "n": 362,
+          "sdY": 2.651,
+          "sdX": 2.722,
+          "aaFixed": {
+            "b": 0.626,
+            "ci": [
+              0.56,
+              0.699
+            ],
+            "partial": 0.654,
+            "n": 362
+          }
+        },
+        "2026": {
+          "b": 0.707,
+          "ci": [
+            0.626,
+            0.798
+          ],
+          "r": 0.652,
+          "n": 373,
+          "sdY": 2.857,
+          "sdX": 2.634,
+          "aaFixed": {
+            "b": 0.691,
+            "ci": [
+              0.608,
+              0.777
+            ],
+            "partial": 0.64,
+            "n": 373
+          }
+        }
+      },
+      "engine": {
+        "b": 0.744,
+        "ci": [
+          0.689,
+          0.794
+        ],
+        "r": 0.721,
+        "n": 691,
+        "sdY": 2.511,
+        "sdX": 2.434
+      }
+    },
+    {
+      "id": "across_ev_p90",
+      "y": "ev_p90 (B1's definition)",
+      "x": "mean bat speed, competitive swings (mph)",
+      "method": "OLS slope per mph and r; aaFixed: with mean attack angle as a second predictor (slope and partial r); 95% interval resampling batter-seasons",
+      "seasons": {
+        "2024": {
+          "b": 0.918,
+          "ci": [
+            0.872,
+            0.966
+          ],
+          "r": 0.893,
+          "n": 372,
+          "sdY": 2.754,
+          "sdX": 2.681,
+          "aaFixed": {
+            "b": 0.92,
+            "ci": [
+              0.875,
+              0.964
+            ],
+            "partial": 0.893,
+            "n": 372
+          }
+        },
+        "2025": {
+          "b": 0.854,
+          "ci": [
+            0.804,
+            0.899
+          ],
+          "r": 0.886,
+          "n": 362,
+          "sdY": 2.624,
+          "sdX": 2.722,
+          "aaFixed": {
+            "b": 0.853,
+            "ci": [
+              0.806,
+              0.9
+            ],
+            "partial": 0.884,
+            "n": 362
+          }
+        },
+        "2026": {
+          "b": 0.891,
+          "ci": [
+            0.849,
+            0.939
+          ],
+          "r": 0.891,
+          "n": 373,
+          "sdY": 2.637,
+          "sdX": 2.634,
+          "aaFixed": {
+            "b": 0.897,
+            "ci": [
+              0.854,
+              0.943
+            ],
+            "partial": 0.89,
+            "n": 373
+          }
+        }
+      },
+      "engine": {
+        "b": 0.806,
+        "ci": [
+          0.779,
+          0.832
+        ],
+        "r": 0.901,
+        "n": 691,
+        "sdY": 2.177,
+        "sdX": 2.434
+      }
+    },
+    {
+      "id": "two_bs",
+      "y": "bat speed, every swing",
+      "x": "two strikes (1) against fewer (0)",
+      "unit": "mph",
+      "method": "pooled within-group difference; groups = batter x attack zone x pitch class; 95% interval resampling batters",
+      "seasons": {
+        "2024": {
+          "b": -1.147,
+          "ci": [
+            -1.255,
+            -1.037
+          ],
+          "n": 371,
+          "swings": 281244
+        },
+        "2025": {
+          "b": -1.026,
+          "ci": [
+            -1.13,
+            -0.923
+          ],
+          "n": 362,
+          "swings": 289325
+        },
+        "2026": {
+          "b": -0.947,
+          "ci": [
+            -1.056,
+            -0.838
+          ],
+          "n": 373,
+          "swings": 291882
+        }
+      },
+      "engine": {
+        "b": -2.011,
+        "ci": [
+          -2.029,
+          -1.994
+        ],
+        "n": 690,
+        "swings": 645423
+      }
+    },
+    {
+      "id": "two_bsComp",
+      "y": "bat speed, competitive swings",
+      "x": "two strikes (1) against fewer (0)",
+      "unit": "mph",
+      "method": "pooled within-group difference; groups = batter x attack zone x pitch class; 95% interval resampling batters",
+      "seasons": {
+        "2024": {
+          "b": -1.311,
+          "ci": [
+            -1.385,
+            -1.236
+          ],
+          "n": 371,
+          "swings": 254269
+        },
+        "2025": {
+          "b": -1.287,
+          "ci": [
+            -1.358,
+            -1.218
+          ],
+          "n": 362,
+          "swings": 261454
+        },
+        "2026": {
+          "b": -1.338,
+          "ci": [
+            -1.414,
+            -1.265
+          ],
+          "n": 373,
+          "swings": 263660
+        }
+      },
+      "engine": {
+        "b": -1.581,
+        "ci": [
+          -1.596,
+          -1.565
+        ],
+        "n": 690,
+        "swings": 595035
+      }
+    },
+    {
+      "id": "two_whiff",
+      "y": "P(whiff | swing)",
+      "x": "two strikes (1) against fewer (0)",
+      "unit": "pts of %",
+      "method": "pooled within-group difference; groups = batter x attack zone x pitch class; 95% interval resampling batters",
+      "seasons": {
+        "2024": {
+          "b": -6.136,
+          "ci": [
+            -6.516,
+            -5.751
+          ],
+          "n": 371,
+          "swings": 301352
+        },
+        "2025": {
+          "b": -5.921,
+          "ci": [
+            -6.346,
+            -5.524
+          ],
+          "n": 362,
+          "swings": 296679
+        },
+        "2026": {
+          "b": -6.478,
+          "ci": [
+            -6.878,
+            -6.088
+          ],
+          "n": 373,
+          "swings": 299556
+        }
+      },
+      "engine": {
+        "b": -5.613,
+        "ci": [
+          -5.849,
+          -5.393
+        ],
+        "n": 690,
+        "swings": 645423
+      }
+    },
+    {
+      "id": "two_miss",
+      "y": "miss distance on whiffs",
+      "x": "two strikes (1) against fewer (0)",
+      "unit": "in",
+      "method": "pooled within-group difference; groups = batter x attack zone x pitch class; 95% interval resampling batters",
+      "seasons": {
+        "2024": {
+          "b": -0.996,
+          "ci": [
+            -1.066,
+            -0.925
+          ],
+          "n": 371,
+          "swings": 64050
+        },
+        "2025": {
+          "b": -1.109,
+          "ci": [
+            -1.183,
+            -1.034
+          ],
+          "n": 362,
+          "swings": 66471
+        },
+        "2026": {
+          "b": -1.081,
+          "ci": [
+            -1.153,
+            -1.012
+          ],
+          "n": 373,
+          "swings": 66451
+        }
+      },
+      "engine": {
+        "b": null,
+        "ci": [
+          null,
+          null
+        ],
+        "n": 0,
+        "swings": 0
+      }
+    },
+    {
+      "id": "two_sq",
+      "y": "P(squared up | contact), B1 definition (provisional)",
+      "x": "two strikes (1) against fewer (0)",
+      "unit": "pts of %",
+      "method": "pooled within-group difference; groups = batter x attack zone x pitch class; 95% interval resampling batters",
+      "seasons": {
+        "2024": {
+          "b": 3.759,
+          "ci": [
+            3.202,
+            4.298
+          ],
+          "n": 371,
+          "swings": 198305
+        },
+        "2025": {
+          "b": 3.327,
+          "ci": [
+            2.817,
+            3.864
+          ],
+          "n": 362,
+          "swings": 202194
+        },
+        "2026": {
+          "b": 3.539,
+          "ci": [
+            3.005,
+            4.014
+          ],
+          "n": 373,
+          "swings": 204359
+        }
+      },
+      "engine": {
+        "b": 3.244,
+        "ci": [
+          2.944,
+          3.538
+        ],
+        "n": 690,
+        "swings": 483323
+      }
+    },
+    {
+      "id": "two_ev",
+      "y": "exit speed, balls in play",
+      "x": "two strikes (1) against fewer (0)",
+      "unit": "mph",
+      "method": "pooled within-group difference; groups = batter x attack zone x pitch class; 95% interval resampling batters",
+      "seasons": {
+        "2024": {
+          "b": 0.609,
+          "ci": [
+            0.403,
+            0.847
+          ],
+          "n": 371,
+          "swings": 110607
+        },
+        "2025": {
+          "b": 0.604,
+          "ci": [
+            0.372,
+            0.821
+          ],
+          "n": 362,
+          "swings": 109891
+        },
+        "2026": {
+          "b": 0.877,
+          "ci": [
+            0.662,
+            1.111
+          ],
+          "n": 373,
+          "swings": 110254
+        }
+      },
+      "engine": {
+        "b": -1.69,
+        "ci": [
+          -1.798,
+          -1.597
+        ],
+        "n": 690,
+        "swings": 235645
+      }
+    },
+    {
+      "id": "two_league",
+      "method": "PAs by the count on their last pitch: [0] ended before two strikes, [1] reached two strikes; K % of PAs, ISO and AVG per AB (unadjusted)",
+      "seasons": {
+        "2024": [
+          {
+            "n": 84936,
+            "pa": 84936,
+            "k": 0,
+            "iso": 0.225,
+            "avg": 0.331
+          },
+          {
+            "n": 97513,
+            "pa": 97513,
+            "k": 42.25,
+            "iso": 0.096,
+            "avg": 0.168
+          }
+        ],
+        "2025": [
+          {
+            "n": 86413,
+            "pa": 86413,
+            "k": 0,
+            "iso": 0.227,
+            "avg": 0.332
+          },
+          {
+            "n": 96513,
+            "pa": 96513,
+            "k": 42.11,
+            "iso": 0.098,
+            "avg": 0.169
+          }
+        ],
+        "2026": [
+          {
+            "n": 86843,
+            "pa": 86843,
+            "k": 0,
+            "iso": 0.228,
+            "avg": 0.33
+          },
+          {
+            "n": 97006,
+            "pa": 97006,
+            "k": 41.96,
+            "iso": 0.094,
+            "avg": 0.169
+          }
+        ]
+      },
+      "engine": [
+        {
+          "n": 172024,
+          "pa": 172024,
+          "k": 0,
+          "iso": 0.233,
+          "avg": 0.332
+        },
+        {
+          "n": 196732,
+          "pa": 196732,
+          "k": 42.13,
+          "iso": 0.089,
+          "avg": 0.163
+        }
+      ]
+    },
+    {
+      "id": "two_swings_league",
+      "method": "mean bat speed and whiff % of swings, fewer than two strikes [0] and two strikes [1], unadjusted",
+      "seasons": {
+        "2024": [
+          {
+            "n": 187375,
+            "swings": 187375,
+            "bs": 70.52,
+            "whiff": 25.64
+          },
+          {
+            "n": 114210,
+            "swings": 114210,
+            "bs": 68.6,
+            "whiff": 23.98
+          }
+        ],
+        "2025": [
+          {
+            "n": 185280,
+            "swings": 185280,
+            "bs": 70.71,
+            "whiff": 25.41
+          },
+          {
+            "n": 111620,
+            "swings": 111620,
+            "bs": 68.86,
+            "whiff": 24.01
+          }
+        ],
+        "2026": [
+          {
+            "n": 186734,
+            "swings": 186734,
+            "bs": 70.91,
+            "whiff": 25.37
+          },
+          {
+            "n": 113021,
+            "swings": 113021,
+            "bs": 69.1,
+            "whiff": 23.82
+          }
+        ]
+      },
+      "engine": [
+        {
+          "n": 405166,
+          "swings": 405166,
+          "bs": 71.81,
+          "whiff": 25.43
+        },
+        {
+          "n": 240729,
+          "swings": 240729,
+          "bs": 69.92,
+          "whiff": 24.5
+        }
+      ]
+    },
+    {
+      "id": "two_hitter_pairs",
+      "pop": "eff25",
+      "method": "Pearson r across hitters, 2025, 95% interval resampling hitters (bat_speed = mean competitive bat speed)",
+      "rows": [
+        {
+          "x": "drop",
+          "y": "bat_speed",
+          "r": -0.027,
+          "ci": [
+            -0.128,
+            0.083
+          ],
+          "n": 362
+        },
+        {
+          "x": "drop",
+          "y": "gain",
+          "r": 0.374,
+          "ci": [
+            0.286,
+            0.46
+          ],
+          "n": 362
+        },
+        {
+          "x": "drop",
+          "y": "k2",
+          "r": 0.162,
+          "ci": [
+            0.057,
+            0.262
+          ],
+          "n": 309
+        },
+        {
+          "x": "drop",
+          "y": "isoDrop",
+          "r": 0.054,
+          "ci": [
+            -0.062,
+            0.163
+          ],
+          "n": 309
+        },
+        {
+          "x": "gain",
+          "y": "k2",
+          "r": 0.33,
+          "ci": [
+            0.221,
+            0.428
+          ],
+          "n": 309
+        },
+        {
+          "x": "bat_speed",
+          "y": "k2",
+          "r": 0.587,
+          "ci": [
+            0.493,
+            0.662
+          ],
+          "n": 309
+        },
+        {
+          "x": "bat_speed",
+          "y": "isoDrop",
+          "r": -0.402,
+          "ci": [
+            -0.489,
+            -0.302
+          ],
+          "n": 309
+        }
+      ]
+    },
+    {
+      "id": "swing_length",
+      "method": "described only (the restraint): r of mean swing length with mean bat speed",
+      "seasons": {
+        "2024": {
+          "r": 0.566,
+          "n": 372
+        },
+        "2025": {
+          "r": 0.614,
+          "n": 362
+        },
+        "2026": {
+          "r": 0.594,
+          "n": 373
+        }
+      }
+    }
+  ],
+  "tables": [
+    {
+      "id": "effort_bins_2025",
+      "cell": "competitive swings binned by bat-speed z: P(whiff | swing) %, miss distance on whiffs (in), P(squared up | contact) % (provisional), exit speed in play (mph); raw rates",
+      "rows": {
+        "label": "bat-speed z (batter's own SD)",
+        "edges": [
+          -4,
+          -2,
+          -1.5,
+          -1,
+          -0.5,
+          0,
+          0.5,
+          1,
+          1.5,
+          2,
+          4
+        ]
+      },
+      "cols": {
+        "label": "outcome",
+        "keys": [
+          "whiff",
+          "miss",
+          "sq",
+          "ev"
+        ]
+      },
+      "values": [
+        [
+          23.74,
+          3.79,
+          53.23,
+          84.6
+        ],
+        [
+          25.32,
+          3.6,
+          38.8,
+          80.96
+        ],
+        [
+          24.6,
+          3.27,
+          38.33,
+          84.32
+        ],
+        [
+          23.7,
+          3.06,
+          38.9,
+          86.91
+        ],
+        [
+          23.48,
+          2.82,
+          41.99,
+          89.45
+        ],
+        [
+          23.28,
+          2.55,
+          45.33,
+          91.55
+        ],
+        [
+          23.73,
+          2.22,
+          48.43,
+          93.01
+        ],
+        [
+          22.96,
+          2.04,
+          49.73,
+          93.94
+        ],
+        [
+          18.8,
+          1.93,
+          46.15,
+          93.95
+        ],
+        [
+          10.52,
+          2.07,
+          33.86,
+          92.18
+        ]
+      ],
+      "n": [
+        [
+          4835,
+          1079,
+          3541,
+          1810
+        ],
+        [
+          15369,
+          3625,
+          10850,
+          4368
+        ],
+        [
+          24343,
+          5528,
+          17288,
+          7510
+        ],
+        [
+          35500,
+          7688,
+          25370,
+          12005
+        ],
+        [
+          46870,
+          9953,
+          33535,
+          17398
+        ],
+        [
+          52091,
+          10910,
+          37170,
+          20986
+        ],
+        [
+          43339,
+          9160,
+          30751,
+          18623
+        ],
+        [
+          24421,
+          4991,
+          17548,
+          10869
+        ],
+        [
+          9272,
+          1546,
+          7083,
+          4323
+        ],
+        [
+          5620,
+          540,
+          4849,
+          2679
+        ]
+      ]
+    },
+    {
+      "id": "bat_speed_by_situation_2025",
+      "cell": "mean bat speed minus the batter's own mean (mph), competitive swings",
+      "rows": {
+        "label": "attack zone",
+        "keys": [
+          "heart",
+          "shadowIn",
+          "shadowOut",
+          "chase",
+          "waste"
+        ]
+      },
+      "cols": {
+        "label": "pitch class",
+        "keys": [
+          "fastball",
+          "breaking",
+          "other off-speed"
+        ]
+      },
+      "values": [
+        [
+          0.66,
+          0.69,
+          1.42
+        ],
+        [
+          -0.46,
+          0.01,
+          0.64
+        ],
+        [
+          -1.26,
+          -0.65,
+          -0.25
+        ],
+        [
+          -1.71,
+          -1.67,
+          -1.3
+        ],
+        [
+          -2.66,
+          -3.15,
+          -2.55
+        ]
+      ],
+      "n": [
+        [
+          74411,
+          30662,
+          12403
+        ],
+        [
+          43557,
+          21714,
+          11882
+        ],
+        [
+          20551,
+          14402,
+          9266
+        ],
+        [
+          6886,
+          9223,
+          5590
+        ],
+        [
+          171,
+          777,
+          220
+        ]
+      ]
+    },
+    {
+      "id": "effort_bins_engine",
+      "cell": "competitive swings binned by bat-speed z: P(whiff | swing) %, miss distance on whiffs (in), P(squared up | contact) % (provisional), exit speed in play (mph); raw rates",
+      "rows": {
+        "label": "bat-speed z (batter's own SD)",
+        "edges": [
+          -4,
+          -2,
+          -1.5,
+          -1,
+          -0.5,
+          0,
+          0.5,
+          1,
+          1.5,
+          2,
+          4
+        ]
+      },
+      "cols": {
+        "label": "outcome",
+        "keys": [
+          "whiff",
+          "miss",
+          "sq",
+          "ev"
+        ]
+      },
+      "values": [
+        [
+          0,
+          null,
+          99.92,
+          94.32
+        ],
+        [
+          8.59,
+          null,
+          61.55,
+          88.5
+        ],
+        [
+          12.26,
+          null,
+          51.63,
+          87.63
+        ],
+        [
+          17,
+          null,
+          46.87,
+          88.77
+        ],
+        [
+          22.9,
+          null,
+          42.64,
+          90.05
+        ],
+        [
+          29.12,
+          null,
+          39.87,
+          91.28
+        ],
+        [
+          34.97,
+          null,
+          37.78,
+          92.85
+        ],
+        [
+          40.41,
+          null,
+          36.63,
+          94
+        ],
+        [
+          44.05,
+          null,
+          36.24,
+          95.82
+        ],
+        [
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "n": [
+        [
+          7985,
+          0,
+          7985,
+          7979
+        ],
+        [
+          31577,
+          0,
+          28863,
+          18579
+        ],
+        [
+          68979,
+          0,
+          60521,
+          33708
+        ],
+        [
+          89396,
+          0,
+          74202,
+          37974
+        ],
+        [
+          101259,
+          0,
+          78067,
+          36523
+        ],
+        [
+          96897,
+          0,
+          68683,
+          30437
+        ],
+        [
+          81794,
+          0,
+          53189,
+          22416
+        ],
+        [
+          65429,
+          0,
+          38987,
+          15848
+        ],
+        [
+          52206,
+          0,
+          29207,
+          11801
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "bat_speed_by_situation_engine",
+      "cell": "mean bat speed minus the batter's own mean (mph), competitive swings",
+      "rows": {
+        "label": "attack zone",
+        "keys": [
+          "heart",
+          "shadowIn",
+          "shadowOut",
+          "chase",
+          "waste"
+        ]
+      },
+      "cols": {
+        "label": "pitch class",
+        "keys": [
+          "fastball",
+          "breaking",
+          "other off-speed"
+        ]
+      },
+      "values": [
+        [
+          0.01,
+          0.05,
+          0.02
+        ],
+        [
+          0.01,
+          0.09,
+          -0.01
+        ],
+        [
+          -0.03,
+          0,
+          -0.03
+        ],
+        [
+          -0.14,
+          -0.08,
+          -0.15
+        ],
+        [
+          -0.32,
+          -0.22,
+          -0.25
+        ]
+      ],
+      "n": [
+        [
+          169018,
+          57367,
+          27159
+        ],
+        [
+          107295,
+          43858,
+          21598
+        ],
+        [
+          58771,
+          30898,
+          15292
+        ],
+        [
+          27826,
+          21713,
+          10219
+        ],
+        [
+          1300,
+          2512,
+          708
+        ]
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "L1.raw_power.batSd",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "ladder",
+      "stat": "within-batter SD of competitive-swing bat speed, mph",
+      "pop": "eff25",
+      "n": 362,
+      "p": {
+        "5": 3.15,
+        "25": 3.55,
+        "50": 3.83,
+        "75": 4.13,
+        "95": 4.59
+      }
+    },
+    {
+      "id": "L1.raw_power.batCap",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "ladder",
+      "stat": "competitive swing bat-speed z (own SD): its upper tail",
+      "pop": "eff25",
+      "n": 261715,
+      "p": {
+        "1": -2.12,
+        "5": -1.7,
+        "50": 0.04,
+        "95": 1.56,
+        "99": 2.45
+      }
+    },
+    {
+      "id": "L1.raw_power.effort.whiff",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "within-batter P(whiff | swing), adjusted",
+      "pop": "eff25",
+      "slope": {
+        "per": "SD of the swing's bat speed",
+        "value": 0.48,
+        "ci": [
+          0.197,
+          0.762
+        ],
+        "n": 362
+      }
+    },
+    {
+      "id": "L1.raw_power.effort.sq_timed",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "within-batter P(squared up | contact), adjusted and contact depth held fixed (provisional: B1's squared-up)",
+      "pop": "eff25",
+      "slope": {
+        "per": "SD",
+        "value": -0.784,
+        "ci": [
+          -1.108,
+          -0.458
+        ],
+        "n": 362
+      }
+    },
+    {
+      "id": "L1.raw_power.effort.ev",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "within-batter exit speed on balls in play, adjusted (collision: how much of a harder swing reaches the ball)",
+      "pop": "eff25",
+      "slope": {
+        "per": "mph of the swing's bat speed",
+        "value": 0.616,
+        "ci": [
+          0.588,
+          0.645
+        ],
+        "n": 362
+      }
+    },
+    {
+      "id": "L1.raw_power.speedCost.whiff",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "across batters, whiffs per swing (%)",
+      "pop": "acr25",
+      "slope": {
+        "per": "mph of mean bat speed",
+        "value": 1.369,
+        "ci": [
+          1.183,
+          1.566
+        ],
+        "n": 362
+      }
+    },
+    {
+      "id": "L1.raw_power.speedCost.zone_contact",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "across batters, zone contact (%)",
+      "pop": "acr25",
+      "slope": {
+        "per": "mph",
+        "value": -0.997,
+        "ci": [
+          -1.151,
+          -0.834
+        ],
+        "n": 362
+      }
+    },
+    {
+      "id": "L1.raw_power.speedCost.miss_dist",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "across batters, miss distance on whiffs (in)",
+      "pop": "acr25",
+      "slope": {
+        "per": "mph",
+        "value": 0.072,
+        "ci": [
+          0.049,
+          0.096
+        ],
+        "n": 362
+      }
+    },
+    {
+      "id": "L1.raw_power.speedCost.sq_contact",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "across batters, squared-up per contact (%; provisional)",
+      "pop": "acr25",
+      "slope": {
+        "per": "mph",
+        "value": -1.561,
+        "ci": [
+          -1.715,
+          -1.376
+        ],
+        "n": 362
+      }
+    },
+    {
+      "id": "L1.raw_power.speedCost.la_sd",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "across batters, launch-angle SD (deg), attack angle held fixed",
+      "pop": "acr25",
+      "slope": {
+        "per": "mph",
+        "value": 0.089,
+        "ci": [
+          0.007,
+          0.165
+        ],
+        "n": 362
+      }
+    },
+    {
+      "id": "L1.raw_power.barrelCost.ev",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "across batters, mean exit speed in play (mph)",
+      "pop": "acr25",
+      "slope": {
+        "per": "mph",
+        "value": 0.645,
+        "ci": [
+          0.581,
+          0.719
+        ],
+        "n": 362
+      }
+    },
+    {
+      "id": "L1.raw_power.barrelCost.ev_p90",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "across batters, 90th-percentile exit speed (mph)",
+      "pop": "acr25",
+      "slope": {
+        "per": "mph",
+        "value": 0.854,
+        "ci": [
+          0.804,
+          0.899
+        ],
+        "n": 362
+      }
+    },
+    {
+      "id": "L1.raw_power.twoStrike.bat",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "two-strike bat-speed change, adjusted, every swing",
+      "pop": "eff25",
+      "slope": {
+        "per": "two strikes",
+        "value": -1.026,
+        "ci": [
+          -1.13,
+          -0.923
+        ],
+        "n": 362
+      }
+    },
+    {
+      "id": "L1.raw_power.twoStrike.whiff",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "two-strike whiff change (points of %), adjusted",
+      "pop": "eff25",
+      "slope": {
+        "per": "two strikes",
+        "value": -5.921,
+        "ci": [
+          -6.346,
+          -5.524
+        ],
+        "n": 362
+      }
+    },
+    {
+      "id": "L1.raw_power.twoStrike.ev",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "two-strike exit-speed change in play, adjusted",
+      "pop": "eff25",
+      "slope": {
+        "per": "two strikes",
+        "value": 0.604,
+        "ci": [
+          0.372,
+          0.821
+        ],
+        "n": 362
+      }
+    },
+    {
+      "id": "L1.two_strike.league",
+      "layer": 1,
+      "rating": "two strikes",
+      "kind": "table",
+      "stat": "K % of PAs reaching two strikes, ISO before / after reaching two strikes",
+      "pop": "eff25",
+      "n": 96513,
+      "value": 42.11,
+      "iso": [
+        0.227,
+        0.098
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-RP",
+      "question": "Raw Power's costs: are the effort, accuracy and barrel costs MLB's size?",
+      "rule": "all four of G-RP-effort, -speedCost, -barrelCost, -twoStrike pass",
+      "value": 0,
+      "n": 4,
+      "season": 2025,
+      "verdict": "fail",
+      "replicated": true,
+      "consequence": "which knobs Phase 2 refits: effort, speedCost, barrelCost, twoStrike"
+    },
+    {
+      "id": "G-RP-effort",
+      "question": "SWING.effort: is the engine's swing-to-swing cost of a harder swing MLB's size?",
+      "rule": "the engine's within-batter slope of P(whiff | swing) per SD of the swing's own bat speed (adjusted: same batter, attack zone, pitch class, two strikes or not) inside MLB 2025's 95% interval (batters, 300+ competitive swings)",
+      "value": 11.598,
+      "n": 362,
+      "mlb": {
+        "2025": [
+          {
+            "b": 0.48,
+            "ci": [
+              0.197,
+              0.762
+            ],
+            "n": 362,
+            "swings": 261183
+          }
+        ],
+        "2026": [
+          {
+            "b": 0.757,
+            "ci": [
+              0.479,
+              1.045
+            ],
+            "n": 373,
+            "swings": 263357
+          }
+        ]
+      },
+      "season": 2025,
+      "verdict": "fail",
+      "replicated": true,
+      "verdict2026": "fail",
+      "consequence": "fail: refit SWING.effort to the MLB slope (Phase 2, Layer 1); pass: keep 0.5"
+    },
+    {
+      "id": "G-RP-speedCost",
+      "question": "SWING.speedCost: does a faster average bat cost MLB's whiffs across hitters?",
+      "rule": "the engine's across-batter slope of whiffs per swing on mean bat speed (points of % per mph) inside MLB 2025's 95% interval (batter-seasons, B1's filter)",
+      "value": 1.684,
+      "n": 362,
+      "mlb": {
+        "2025": [
+          {
+            "b": 1.369,
+            "ci": [
+              1.183,
+              1.566
+            ],
+            "r": 0.608,
+            "n": 362,
+            "sdY": 6.131,
+            "sdX": 2.722,
+            "aaFixed": {
+              "b": 1.253,
+              "ci": [
+                1.092,
+                1.408
+              ],
+              "partial": 0.615,
+              "n": 362
+            }
+          }
+        ],
+        "2026": [
+          {
+            "b": 1.472,
+            "ci": [
+              1.282,
+              1.665
+            ],
+            "r": 0.615,
+            "n": 373,
+            "sdY": 6.306,
+            "sdX": 2.634,
+            "aaFixed": {
+              "b": 1.296,
+              "ci": [
+                1.132,
+                1.461
+              ],
+              "partial": 0.63,
+              "n": 373
+            }
+          }
+        ]
+      },
+      "season": 2025,
+      "verdict": "fail",
+      "replicated": true,
+      "verdict2026": "fail",
+      "consequence": "fail: refit speedCost together with players.js GEN.hitLinks contact,rawPower (both set this slope); pass: keep"
+    },
+    {
+      "id": "G-RP-barrelCost",
+      "question": "SWING.barrelCost: does a faster average bat add MLB's exit speed across hitters?",
+      "rule": "the engine's across-batter slope of mean exit speed (balls in play) on mean bat speed (mph per mph) inside MLB 2025's 95% interval",
+      "value": 0.744,
+      "n": 362,
+      "mlb": {
+        "2025": [
+          {
+            "b": 0.645,
+            "ci": [
+              0.581,
+              0.719
+            ],
+            "r": 0.663,
+            "n": 362,
+            "sdY": 2.651,
+            "sdX": 2.722,
+            "aaFixed": {
+              "b": 0.626,
+              "ci": [
+                0.56,
+                0.699
+              ],
+              "partial": 0.654,
+              "n": 362
+            }
+          }
+        ],
+        "2026": [
+          {
+            "b": 0.707,
+            "ci": [
+              0.626,
+              0.798
+            ],
+            "r": 0.652,
+            "n": 373,
+            "sdY": 2.857,
+            "sdX": 2.634,
+            "aaFixed": {
+              "b": 0.691,
+              "ci": [
+                0.608,
+                0.777
+              ],
+              "partial": 0.64,
+              "n": 373
+            }
+          }
+        ]
+      },
+      "season": 2025,
+      "verdict": "fail",
+      "replicated": false,
+      "verdict2026": "pass",
+      "consequence": "fail: refit barrelCost to the slope (with speedCost); pass: keep 0.0035"
+    },
+    {
+      "id": "G-RP-twoStrike",
+      "question": "SWING.twoStrike: are the two-strike bat-speed drop and accuracy gain MLB's size?",
+      "rule": "both the engine's adjusted two-strike bat-speed change (mph, every swing) and whiff change (points of %) inside MLB 2025's 95% intervals (same batter, attack zone and pitch class)",
+      "value": [
+        -2.011,
+        -5.613
+      ],
+      "n": 362,
+      "mlb": {
+        "2025": [
+          {
+            "b": -1.026,
+            "ci": [
+              -1.13,
+              -0.923
+            ],
+            "n": 362,
+            "swings": 289325
+          },
+          {
+            "b": -5.921,
+            "ci": [
+              -6.346,
+              -5.524
+            ],
+            "n": 362,
+            "swings": 296679
+          }
+        ],
+        "2026": [
+          {
+            "b": -0.947,
+            "ci": [
+              -1.056,
+              -0.838
+            ],
+            "n": 373,
+            "swings": 291882
+          },
+          {
+            "b": -6.478,
+            "ci": [
+              -6.878,
+              -6.088
+            ],
+            "n": 373,
+            "swings": 299556
+          }
+        ]
+      },
+      "season": 2025,
+      "verdict": "fail",
+      "replicated": true,
+      "verdict2026": "fail",
+      "consequence": "fail: refit twoStrike [spread share, mph] to the adjusted drop and gain; pass: keep [0.80, 2]"
+    }
+  ],
+  "notes": [
+    "n counts batters (or batter-seasons) unless a field says swings or PAs; slopes carry both where both apply.",
+    "Squared-up is B1's definition (EV >= 0.8 x (1.23 bat speed + 0.23 pitch speed)), which matches Savant's leaderboard only at r 0.83: every squared-up number here is provisional until B2 settles the definition.",
+    "The restraint (Part 2, LOUD FLAG #2): nothing here relates bat speed to launch angle, pull or HR per fly ball; squared-up and launch spread appear only as costs; swing length is described only.",
+    "Engine values: measured on A5's cache (seeds 7, 8) with this same code, not from tools/lib/value.js sweeps."
+  ]
+}

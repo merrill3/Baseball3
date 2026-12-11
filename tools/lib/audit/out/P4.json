@@ -1,0 +1,6942 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "P4",
+  "title": "Command, location and Aim",
+  "built": "2026-12-11",
+  "code": {
+    "commit": "aaa6a2f",
+    "command": "node tools/audit.js run P4 --cache=$CACHE --engine=$ECACHE"
+  },
+  "inputs": {
+    "sets": [
+      "sc2024",
+      "sc2025",
+      "sc2026"
+    ],
+    "manifest": "sha256:d99d327620f3395044255b2a7d6f5238a2dac73611e903f7ec8841f6d7aa8c4e",
+    "engine": "sha256:61a65e1d8c7ac57516206334716c5f56d2e029ef31430f64833741b7b6d35a87",
+    "seed": 20261212,
+    "reps": 1000,
+    "stuff": "fallback (X2 runs at the same time): fastball speed and whiff % per swing"
+  },
+  "populations": [
+    {
+      "id": "pit2024",
+      "unit": "pitcher-season",
+      "filter": "2024, every pitcher with a pitch in the cache",
+      "n": 855
+    },
+    {
+      "id": "pit2025",
+      "unit": "pitcher-season",
+      "filter": "2025, every pitcher with a pitch in the cache",
+      "n": 873
+    },
+    {
+      "id": "pit2026",
+      "unit": "pitcher-season",
+      "filter": "2026, every pitcher with a pitch in the cache",
+      "n": 868
+    },
+    {
+      "id": "q2024",
+      "unit": "pitcher-season",
+      "filter": "2024, 250+ batters faced (G-AIM)",
+      "n": 277
+    },
+    {
+      "id": "q2025",
+      "unit": "pitcher-season",
+      "filter": "2025, 250+ batters faced (G-AIM)",
+      "n": 289
+    },
+    {
+      "id": "q2026",
+      "unit": "pitcher-season",
+      "filter": "2026, 250+ batters faced (G-AIM)",
+      "n": 277
+    },
+    {
+      "id": "engine",
+      "unit": "pitcher-season",
+      "filter": "engine season 2027 (seed 7), every pitcher",
+      "n": 607
+    }
+  ],
+  "metrics": {
+    "adj_zone": {
+      "def": "zone % (heart + shadowIn) minus the league's zone % for the same pitch type and count, per pitch, points",
+      "unit": "pts",
+      "pop": "q2025",
+      "dist": {
+        "n": 289,
+        "sd": 3.159,
+        "p": {
+          "5": -4.515,
+          "50": 0.311,
+          "95": 5.389
+        }
+      },
+      "zone_sd": 3.048,
+      "rel": {
+        "half": {
+          "r": 0.853,
+          "n": 289,
+          "ci": [
+            0.814,
+            0.884
+          ]
+        },
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.658,
+            "n": 163,
+            "ci": [
+              0.548,
+              0.75
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.739,
+            "n": 172,
+            "ci": [
+              0.669,
+              0.793
+            ]
+          }
+        ]
+      },
+      "zone_half": {
+        "r": 0.868,
+        "n": 289,
+        "ci": [
+          0.832,
+          0.9
+        ]
+      },
+      "engine": {
+        "n": 249,
+        "sd": 3.005,
+        "zone_sd": 3.163,
+        "p": {
+          "5": -4.5,
+          "50": 0.518,
+          "95": 5.414
+        },
+        "half": {
+          "r": 0.834,
+          "n": 249,
+          "ci": [
+            0.785,
+            0.872
+          ]
+        },
+        "zone_half": {
+          "r": 0.872,
+          "n": 249,
+          "ci": [
+            0.836,
+            0.9
+          ]
+        }
+      }
+    },
+    "spread": {
+      "def": "location spread in strike-intent counts (2-0, 3-0, 3-1, 2-1): pooled within-cell SD per axis, cells pitch type x batter side, feet; by class",
+      "unit": "ft",
+      "pop": "pit2025",
+      "by_class": {
+        "fb": {
+          "n": 586,
+          "p": {
+            "5": 0.601,
+            "25": 0.659,
+            "50": 0.7,
+            "75": 0.748,
+            "95": 0.836
+          }
+        },
+        "brk": {
+          "n": 262,
+          "p": {
+            "5": 0.615,
+            "25": 0.692,
+            "50": 0.751,
+            "75": 0.817,
+            "95": 0.912
+          }
+        },
+        "off": {
+          "n": 126,
+          "p": {
+            "5": 0.575,
+            "25": 0.674,
+            "50": 0.733,
+            "75": 0.796,
+            "95": 0.907
+          }
+        }
+      },
+      "engine": {
+        "fb": {
+          "n": 580,
+          "p": {
+            "5": 0.619,
+            "25": 0.667,
+            "50": 0.701,
+            "75": 0.738,
+            "95": 0.82
+          }
+        },
+        "brk": {
+          "n": 360,
+          "p": {
+            "5": 0.658,
+            "25": 0.718,
+            "50": 0.763,
+            "75": 0.816,
+            "95": 0.9
+          }
+        },
+        "off": {
+          "n": 184,
+          "p": {
+            "5": 0.607,
+            "25": 0.665,
+            "50": 0.734,
+            "75": 0.783,
+            "95": 0.859
+          }
+        }
+      }
+    }
+  },
+  "relations": [
+    {
+      "id": "aim_fit_2024",
+      "pop": "q2024",
+      "method": "OLS of adjusted zone % on walk %, location spread (ft), fastball speed (mph), whiff % per swing; b per unit, std = standardized",
+      "n": 277,
+      "r2": 0.395,
+      "rows": [
+        {
+          "x": "bb",
+          "b": -0.932,
+          "se": 0.082,
+          "std": -0.672
+        },
+        {
+          "x": "spread",
+          "b": 11.058,
+          "se": 3.432,
+          "std": 0.192
+        },
+        {
+          "x": "fb_velo",
+          "b": 0.32,
+          "se": 0.07,
+          "std": 0.259
+        },
+        {
+          "x": "whiff",
+          "b": -0.147,
+          "se": 0.039,
+          "std": -0.214
+        }
+      ]
+    },
+    {
+      "id": "aim_fit_2025",
+      "pop": "q2025",
+      "method": "OLS of adjusted zone % on walk %, location spread (ft), fastball speed (mph), whiff % per swing; b per unit, std = standardized",
+      "n": 289,
+      "r2": 0.358,
+      "rows": [
+        {
+          "x": "bb",
+          "b": -0.858,
+          "se": 0.082,
+          "std": -0.591
+        },
+        {
+          "x": "spread",
+          "b": 8.355,
+          "se": 3.347,
+          "std": 0.142
+        },
+        {
+          "x": "fb_velo",
+          "b": 0.142,
+          "se": 0.068,
+          "std": 0.115
+        },
+        {
+          "x": "whiff",
+          "b": -0.136,
+          "se": 0.035,
+          "std": -0.211
+        }
+      ]
+    },
+    {
+      "id": "aim_fit_2026",
+      "pop": "q2026",
+      "method": "OLS of adjusted zone % on walk %, location spread (ft), fastball speed (mph), whiff % per swing; b per unit, std = standardized",
+      "n": 277,
+      "r2": 0.358,
+      "rows": [
+        {
+          "x": "bb",
+          "b": -0.809,
+          "se": 0.075,
+          "std": -0.65
+        },
+        {
+          "x": "spread",
+          "b": 8.936,
+          "se": 3.269,
+          "std": 0.173
+        },
+        {
+          "x": "fb_velo",
+          "b": 0.026,
+          "se": 0.067,
+          "std": 0.023
+        },
+        {
+          "x": "whiff",
+          "b": -0.082,
+          "se": 0.036,
+          "std": -0.132
+        }
+      ]
+    },
+    {
+      "id": "aim_resid",
+      "pop": "q2025",
+      "n": 289,
+      "method": "the residual's split-half (2025, games alternated by date, fitted in each half, Spearman-Brown) and year-to-year r (fitted per season)",
+      "half": {
+        "r": 0.769,
+        "n": 289,
+        "ci": [
+          0.715,
+          0.818
+        ]
+      },
+      "y2y": [
+        {
+          "from": 2024,
+          "to": 2025,
+          "r": 0.612,
+          "n": 163,
+          "ci": [
+            0.517,
+            0.699
+          ]
+        },
+        {
+          "from": 2025,
+          "to": 2026,
+          "r": 0.616,
+          "n": 172,
+          "ci": [
+            0.523,
+            0.695
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aim_fit_engine",
+      "pop": "engine",
+      "n": 249,
+      "method": "the same on the engine (seed 7); split-half only (engine seasons are separate leagues)",
+      "r2": 0.505,
+      "rows": [
+        {
+          "x": "bb",
+          "b": -0.767,
+          "se": 0.077,
+          "std": -0.617
+        },
+        {
+          "x": "spread",
+          "b": -5.411,
+          "se": 3.849,
+          "std": -0.087
+        },
+        {
+          "x": "fb_velo",
+          "b": 0.154,
+          "se": 0.061,
+          "std": 0.125
+        },
+        {
+          "x": "whiff",
+          "b": -0.107,
+          "se": 0.032,
+          "std": -0.167
+        }
+      ],
+      "resid_half": {
+        "r": 0.719,
+        "n": 249,
+        "ci": [
+          0.638,
+          0.784
+        ]
+      }
+    },
+    {
+      "id": "scatter_ratios_2024",
+      "pop": "pit2024",
+      "n": 855,
+      "method": "paired per-pitcher ratios of location spread; value = geometric mean, 95% bootstrap interval over pitchers; sd (G-SCAT), rob = IQR/1.349, sx and sz per axis, every = all counts (intent-confounded)",
+      "sd": {
+        "brk/fb": {
+          "value": 1.071,
+          "ci": [
+            1.052,
+            1.088
+          ],
+          "median": 1.068,
+          "n": 263
+        },
+        "off/fb": {
+          "value": 1.06,
+          "ci": [
+            1.037,
+            1.086
+          ],
+          "median": 1.062,
+          "n": 138
+        },
+        "brk/off": {
+          "value": 1.013,
+          "ci": [
+            0.976,
+            1.049
+          ],
+          "median": 1.021,
+          "n": 82
+        }
+      },
+      "rob": {
+        "brk/fb": {
+          "value": 1.028,
+          "ci": [
+            1.001,
+            1.054
+          ],
+          "median": 1.044,
+          "n": 263
+        },
+        "off/fb": {
+          "value": 1.029,
+          "ci": [
+            0.999,
+            1.062
+          ],
+          "median": 1.037,
+          "n": 138
+        },
+        "brk/off": {
+          "value": 1.022,
+          "ci": [
+            0.975,
+            1.075
+          ],
+          "median": 1.037,
+          "n": 82
+        }
+      },
+      "sx": {
+        "brk/fb": {
+          "value": 1.025,
+          "ci": [
+            1.003,
+            1.046
+          ],
+          "median": 1.018,
+          "n": 263
+        },
+        "off/fb": {
+          "value": 1.006,
+          "ci": [
+            0.977,
+            1.034
+          ],
+          "median": 1.013,
+          "n": 138
+        },
+        "brk/off": {
+          "value": 1.044,
+          "ci": [
+            1.006,
+            1.085
+          ],
+          "median": 1.027,
+          "n": 82
+        }
+      },
+      "sz": {
+        "brk/fb": {
+          "value": 1.084,
+          "ci": [
+            1.06,
+            1.108
+          ],
+          "median": 1.079,
+          "n": 263
+        },
+        "off/fb": {
+          "value": 1.089,
+          "ci": [
+            1.056,
+            1.123
+          ],
+          "median": 1.084,
+          "n": 138
+        },
+        "brk/off": {
+          "value": 0.979,
+          "ci": [
+            0.931,
+            1.026
+          ],
+          "median": 1.007,
+          "n": 82
+        }
+      },
+      "every": {
+        "brk/fb": {
+          "value": 1.111,
+          "ci": [
+            1.102,
+            1.12
+          ],
+          "median": 1.104,
+          "n": 703
+        },
+        "off/fb": {
+          "value": 1.069,
+          "ci": [
+            1.055,
+            1.081
+          ],
+          "median": 1.063,
+          "n": 484
+        },
+        "brk/off": {
+          "value": 1.04,
+          "ci": [
+            1.026,
+            1.053
+          ],
+          "median": 1.047,
+          "n": 455
+        }
+      },
+      "by_type_over_fb": {
+        "FF": {
+          "value": 0.998,
+          "median": 1,
+          "n": 396
+        },
+        "SI": {
+          "value": 0.993,
+          "median": 0.999,
+          "n": 240
+        },
+        "FC": {
+          "value": 1.003,
+          "median": 0.995,
+          "n": 121
+        },
+        "SL": {
+          "value": 1.043,
+          "median": 1.031,
+          "n": 153
+        },
+        "ST": {
+          "value": 1.062,
+          "median": 1.067,
+          "n": 47
+        },
+        "CU": {
+          "value": 1.153,
+          "median": 1.161,
+          "n": 33
+        },
+        "CH": {
+          "value": 1.051,
+          "median": 1.05,
+          "n": 116
+        },
+        "FS": {
+          "value": 1.111,
+          "median": 1.115,
+          "n": 22
+        }
+      }
+    },
+    {
+      "id": "scatter_ratios_2025",
+      "pop": "pit2025",
+      "n": 873,
+      "method": "paired per-pitcher ratios of location spread; value = geometric mean, 95% bootstrap interval over pitchers; sd (G-SCAT), rob = IQR/1.349, sx and sz per axis, every = all counts (intent-confounded)",
+      "sd": {
+        "brk/fb": {
+          "value": 1.073,
+          "ci": [
+            1.056,
+            1.09
+          ],
+          "median": 1.066,
+          "n": 253
+        },
+        "off/fb": {
+          "value": 1.074,
+          "ci": [
+            1.049,
+            1.099
+          ],
+          "median": 1.068,
+          "n": 124
+        },
+        "brk/off": {
+          "value": 0.993,
+          "ci": [
+            0.955,
+            1.029
+          ],
+          "median": 1,
+          "n": 77
+        }
+      },
+      "rob": {
+        "brk/fb": {
+          "value": 1.043,
+          "ci": [
+            1.02,
+            1.067
+          ],
+          "median": 1.059,
+          "n": 253
+        },
+        "off/fb": {
+          "value": 1.057,
+          "ci": [
+            1.021,
+            1.093
+          ],
+          "median": 1.037,
+          "n": 124
+        },
+        "brk/off": {
+          "value": 0.966,
+          "ci": [
+            0.92,
+            1.016
+          ],
+          "median": 0.983,
+          "n": 77
+        }
+      },
+      "sx": {
+        "brk/fb": {
+          "value": 1.041,
+          "ci": [
+            1.02,
+            1.062
+          ],
+          "median": 1.032,
+          "n": 253
+        },
+        "off/fb": {
+          "value": 1.02,
+          "ci": [
+            0.993,
+            1.051
+          ],
+          "median": 1.014,
+          "n": 124
+        },
+        "brk/off": {
+          "value": 1.016,
+          "ci": [
+            0.971,
+            1.059
+          ],
+          "median": 1.03,
+          "n": 77
+        }
+      },
+      "sz": {
+        "brk/fb": {
+          "value": 1.085,
+          "ci": [
+            1.064,
+            1.109
+          ],
+          "median": 1.072,
+          "n": 253
+        },
+        "off/fb": {
+          "value": 1.105,
+          "ci": [
+            1.069,
+            1.141
+          ],
+          "median": 1.11,
+          "n": 124
+        },
+        "brk/off": {
+          "value": 0.975,
+          "ci": [
+            0.928,
+            1.02
+          ],
+          "median": 1.001,
+          "n": 77
+        }
+      },
+      "every": {
+        "brk/fb": {
+          "value": 1.114,
+          "ci": [
+            1.105,
+            1.122
+          ],
+          "median": 1.111,
+          "n": 709
+        },
+        "off/fb": {
+          "value": 1.099,
+          "ci": [
+            1.088,
+            1.111
+          ],
+          "median": 1.095,
+          "n": 501
+        },
+        "brk/off": {
+          "value": 1.015,
+          "ci": [
+            1.003,
+            1.027
+          ],
+          "median": 1.018,
+          "n": 469
+        }
+      },
+      "by_type_over_fb": {
+        "FF": {
+          "value": 0.998,
+          "median": 1,
+          "n": 413
+        },
+        "SI": {
+          "value": 0.992,
+          "median": 1,
+          "n": 239
+        },
+        "FC": {
+          "value": 1.012,
+          "median": 1.006,
+          "n": 116
+        },
+        "SL": {
+          "value": 1.026,
+          "median": 1.022,
+          "n": 153
+        },
+        "ST": {
+          "value": 1.088,
+          "median": 1.071,
+          "n": 47
+        },
+        "CU": {
+          "value": 1.133,
+          "median": 1.11,
+          "n": 35
+        },
+        "CH": {
+          "value": 1.067,
+          "median": 1.066,
+          "n": 101
+        },
+        "FS": {
+          "value": 1.102,
+          "median": 1.07,
+          "n": 21
+        }
+      }
+    },
+    {
+      "id": "scatter_ratios_2026",
+      "pop": "pit2026",
+      "n": 868,
+      "method": "paired per-pitcher ratios of location spread; value = geometric mean, 95% bootstrap interval over pitchers; sd (G-SCAT), rob = IQR/1.349, sx and sz per axis, every = all counts (intent-confounded)",
+      "sd": {
+        "brk/fb": {
+          "value": 1.09,
+          "ci": [
+            1.071,
+            1.109
+          ],
+          "median": 1.094,
+          "n": 257
+        },
+        "off/fb": {
+          "value": 1.079,
+          "ci": [
+            1.056,
+            1.103
+          ],
+          "median": 1.098,
+          "n": 123
+        },
+        "brk/off": {
+          "value": 1.001,
+          "ci": [
+            0.972,
+            1.032
+          ],
+          "median": 0.995,
+          "n": 80
+        }
+      },
+      "rob": {
+        "brk/fb": {
+          "value": 1.051,
+          "ci": [
+            1.026,
+            1.076
+          ],
+          "median": 1.053,
+          "n": 257
+        },
+        "off/fb": {
+          "value": 1.045,
+          "ci": [
+            1.014,
+            1.078
+          ],
+          "median": 1.065,
+          "n": 123
+        },
+        "brk/off": {
+          "value": 0.986,
+          "ci": [
+            0.947,
+            1.025
+          ],
+          "median": 0.987,
+          "n": 80
+        }
+      },
+      "sx": {
+        "brk/fb": {
+          "value": 1.068,
+          "ci": [
+            1.045,
+            1.089
+          ],
+          "median": 1.068,
+          "n": 257
+        },
+        "off/fb": {
+          "value": 1.038,
+          "ci": [
+            1.007,
+            1.069
+          ],
+          "median": 1.031,
+          "n": 123
+        },
+        "brk/off": {
+          "value": 1.009,
+          "ci": [
+            0.969,
+            1.048
+          ],
+          "median": 1.005,
+          "n": 80
+        }
+      },
+      "sz": {
+        "brk/fb": {
+          "value": 1.096,
+          "ci": [
+            1.073,
+            1.121
+          ],
+          "median": 1.096,
+          "n": 257
+        },
+        "off/fb": {
+          "value": 1.098,
+          "ci": [
+            1.065,
+            1.137
+          ],
+          "median": 1.096,
+          "n": 123
+        },
+        "brk/off": {
+          "value": 0.99,
+          "ci": [
+            0.95,
+            1.028
+          ],
+          "median": 1.001,
+          "n": 80
+        }
+      },
+      "every": {
+        "brk/fb": {
+          "value": 1.142,
+          "ci": [
+            1.133,
+            1.151
+          ],
+          "median": 1.139,
+          "n": 714
+        },
+        "off/fb": {
+          "value": 1.122,
+          "ci": [
+            1.11,
+            1.134
+          ],
+          "median": 1.117,
+          "n": 521
+        },
+        "brk/off": {
+          "value": 1.021,
+          "ci": [
+            1.007,
+            1.034
+          ],
+          "median": 1.02,
+          "n": 493
+        }
+      },
+      "by_type_over_fb": {
+        "FF": {
+          "value": 0.998,
+          "median": 1,
+          "n": 419
+        },
+        "SI": {
+          "value": 0.988,
+          "median": 0.995,
+          "n": 285
+        },
+        "FC": {
+          "value": 1.01,
+          "median": 1.004,
+          "n": 146
+        },
+        "SL": {
+          "value": 1.055,
+          "median": 1.041,
+          "n": 131
+        },
+        "ST": {
+          "value": 1.078,
+          "median": 1.082,
+          "n": 64
+        },
+        "CU": {
+          "value": 1.154,
+          "median": 1.128,
+          "n": 35
+        },
+        "CH": {
+          "value": 1.072,
+          "median": 1.096,
+          "n": 98
+        },
+        "FS": {
+          "value": 1.098,
+          "median": 1.1,
+          "n": 24
+        }
+      }
+    },
+    {
+      "id": "scatter_ratios_engine",
+      "pop": "engine",
+      "n": 607,
+      "method": "the same on the engine (its Command scatter is the same for every pitch type; the ratio shows target variation inside a cell)",
+      "sd": {
+        "brk/fb": {
+          "value": 1.093,
+          "ci": [
+            1.082,
+            1.105
+          ],
+          "median": 1.086,
+          "n": 358
+        },
+        "off/fb": {
+          "value": 1.044,
+          "ci": [
+            1.029,
+            1.062
+          ],
+          "median": 1.048,
+          "n": 181
+        },
+        "brk/off": {
+          "value": 1.048,
+          "ci": [
+            1.026,
+            1.07
+          ],
+          "median": 1.041,
+          "n": 120
+        }
+      },
+      "rob": {
+        "brk/fb": {
+          "value": 1.092,
+          "ci": [
+            1.075,
+            1.114
+          ],
+          "median": 1.091,
+          "n": 358
+        },
+        "off/fb": {
+          "value": 1.026,
+          "ci": [
+            1.003,
+            1.051
+          ],
+          "median": 1.03,
+          "n": 181
+        },
+        "brk/off": {
+          "value": 1.067,
+          "ci": [
+            1.037,
+            1.1
+          ],
+          "median": 1.048,
+          "n": 120
+        }
+      },
+      "every": {
+        "brk/fb": {
+          "value": 1.068,
+          "ci": [
+            1.063,
+            1.073
+          ],
+          "median": 1.07,
+          "n": 522
+        },
+        "off/fb": {
+          "value": 1.03,
+          "ci": [
+            1.023,
+            1.036
+          ],
+          "median": 1.031,
+          "n": 315
+        },
+        "brk/off": {
+          "value": 1.042,
+          "ci": [
+            1.034,
+            1.051
+          ],
+          "median": 1.041,
+          "n": 236
+        }
+      }
+    },
+    {
+      "id": "ff_height_2024",
+      "pop": "pit2024",
+      "n": 362,
+      "method": "pitchers with 200+ four-seams: mean height (% of the zone from its bottom) on mean induced vertical break (in), alone and with speed (mph); OLS, bootstrap over pitchers",
+      "r": 0.065,
+      "ride": {
+        "b": 0.275,
+        "ci": [
+          -0.234,
+          0.816
+        ],
+        "n": 362
+      },
+      "ride_both": {
+        "b": 0.366,
+        "ci": [
+          -0.156,
+          0.91
+        ],
+        "n": 362
+      },
+      "velo_both": {
+        "b": -0.592,
+        "ci": [
+          -1.038,
+          -0.13
+        ],
+        "n": 362
+      },
+      "height": {
+        "5": 53.128,
+        "50": 68.961,
+        "95": 85.913
+      }
+    },
+    {
+      "id": "ff_height_2025",
+      "pop": "pit2025",
+      "n": 357,
+      "method": "pitchers with 200+ four-seams: mean height (% of the zone from its bottom) on mean induced vertical break (in), alone and with speed (mph); OLS, bootstrap over pitchers",
+      "r": 0.033,
+      "ride": {
+        "b": 0.149,
+        "ci": [
+          -0.379,
+          0.674
+        ],
+        "n": 357
+      },
+      "ride_both": {
+        "b": 0.162,
+        "ci": [
+          -0.347,
+          0.712
+        ],
+        "n": 357
+      },
+      "velo_both": {
+        "b": -0.269,
+        "ci": [
+          -0.758,
+          0.181
+        ],
+        "n": 357
+      },
+      "height": {
+        "5": 51.894,
+        "50": 69.021,
+        "95": 86.813
+      }
+    },
+    {
+      "id": "ff_height_2026",
+      "pop": "pit2026",
+      "n": 359,
+      "method": "pitchers with 200+ four-seams: mean height (% of the zone from its bottom) on mean induced vertical break (in), alone and with speed (mph); OLS, bootstrap over pitchers",
+      "r": 0.02,
+      "ride": {
+        "b": 0.102,
+        "ci": [
+          -0.43,
+          0.665
+        ],
+        "n": 359
+      },
+      "ride_both": {
+        "b": 0.107,
+        "ci": [
+          -0.465,
+          0.64
+        ],
+        "n": 359
+      },
+      "velo_both": {
+        "b": -0.239,
+        "ci": [
+          -0.725,
+          0.231
+        ],
+        "n": 359
+      },
+      "height": {
+        "5": 56.472,
+        "50": 73.671,
+        "95": 90.778
+      }
+    }
+  ],
+  "tables": [
+    {
+      "id": "zones_2024",
+      "pop": "pit2024",
+      "n": 855,
+      "cell": "by class x attack zone: n pitches, share of the class %, swing %, whiff % per swing, xwOBA on contact, runs per 100 pitches (batting side, delta_run_exp), exit speed on contact; _ci: cluster bootstrap over pitchers (2025)",
+      "rows": [
+        {
+          "class": "fb",
+          "zone": 100,
+          "n": 120815,
+          "swings": 89144,
+          "bip": 38891,
+          "share": 30.537,
+          "swing": 73.786,
+          "whiff": 13.786,
+          "xwcon": 0.425,
+          "rv100": -1.403,
+          "ev": 93.197,
+          "adj": 43.894,
+          "within": 43.684
+        },
+        {
+          "class": "fb",
+          "zone": 55.473,
+          "n": 175912,
+          "swings": 87360,
+          "bip": 29276,
+          "share": 44.463,
+          "swing": 49.661,
+          "whiff": 22.879,
+          "xwcon": 0.335,
+          "rv100": -1.7,
+          "ev": 86.46,
+          "adj": 0.136,
+          "within": 0.16
+        },
+        {
+          "class": "fb",
+          "zone": 0,
+          "n": 77627,
+          "swings": 12932,
+          "bip": 2470,
+          "share": 19.621,
+          "swing": 16.659,
+          "whiff": 41.216,
+          "xwcon": 0.256,
+          "rv100": 3.995,
+          "ev": 73.882,
+          "adj": -54.198,
+          "within": -53.885
+        },
+        {
+          "class": "fb",
+          "zone": 0,
+          "n": 21286,
+          "swings": 439,
+          "bip": 33,
+          "share": 5.38,
+          "swing": 2.062,
+          "whiff": 63.781,
+          "xwcon": 0.228,
+          "rv100": 6.194,
+          "ev": 55.33,
+          "adj": -52.609,
+          "within": -51.999
+        },
+        {
+          "class": "fb",
+          "zone": 55.201,
+          "n": 395640,
+          "swings": 189875,
+          "bip": 70670,
+          "share": 100,
+          "swing": 47.992,
+          "whiff": 19.953,
+          "xwcon": 0.382,
+          "rv100": -0.067,
+          "ev": 89.706,
+          "adj": 0,
+          "within": 0.04
+        },
+        {
+          "class": "brk",
+          "zone": 100,
+          "n": 51673,
+          "swings": 35720,
+          "bip": 17087,
+          "share": 23.856,
+          "swing": 69.127,
+          "whiff": 13.995,
+          "xwcon": 0.405,
+          "rv100": -0.338,
+          "ev": 90.378,
+          "adj": 53.737,
+          "within": 53.35
+        },
+        {
+          "class": "brk",
+          "zone": 52.194,
+          "n": 85018,
+          "swings": 46173,
+          "bip": 15381,
+          "share": 39.25,
+          "swing": 54.31,
+          "whiff": 31.653,
+          "xwcon": 0.322,
+          "rv100": -1.947,
+          "ev": 84.087,
+          "adj": 7.112,
+          "within": 7
+        },
+        {
+          "class": "brk",
+          "zone": 0,
+          "n": 53116,
+          "swings": 15697,
+          "bip": 1887,
+          "share": 24.522,
+          "swing": 29.552,
+          "whiff": 69.313,
+          "xwcon": 0.269,
+          "rv100": 1.107,
+          "ev": 74.083,
+          "adj": -43.159,
+          "within": -42.988
+        },
+        {
+          "class": "brk",
+          "zone": 0,
+          "n": 26797,
+          "swings": 2375,
+          "bip": 37,
+          "share": 12.371,
+          "swing": 8.863,
+          "whiff": 94.947,
+          "xwcon": 0.197,
+          "rv100": 3.817,
+          "ev": 63,
+          "adj": -40.636,
+          "within": -40.16
+        },
+        {
+          "class": "brk",
+          "zone": 44.342,
+          "n": 216604,
+          "swings": 99965,
+          "bip": 34392,
+          "share": 100,
+          "swing": 46.151,
+          "whiff": 32.76,
+          "xwcon": 0.36,
+          "rv100": -0.101,
+          "ev": 86.642,
+          "adj": 0,
+          "within": -0.035
+        },
+        {
+          "class": "off",
+          "zone": 100,
+          "n": 17281,
+          "swings": 13981,
+          "bip": 6609,
+          "share": 18.255,
+          "swing": 80.904,
+          "whiff": 17.695,
+          "xwcon": 0.408,
+          "rv100": 0.078,
+          "ev": 90.814,
+          "adj": 59.409,
+          "within": 58.887
+        },
+        {
+          "class": "off",
+          "zone": 48.457,
+          "n": 39656,
+          "swings": 25649,
+          "bip": 9518,
+          "share": 41.891,
+          "swing": 64.679,
+          "whiff": 31.346,
+          "xwcon": 0.32,
+          "rv100": -2.212,
+          "ev": 84.554,
+          "adj": 9.313,
+          "within": 9.135
+        },
+        {
+          "class": "off",
+          "zone": 0,
+          "n": 26783,
+          "swings": 7900,
+          "bip": 1657,
+          "share": 28.292,
+          "swing": 29.496,
+          "whiff": 54.835,
+          "xwcon": 0.272,
+          "rv100": 1.637,
+          "ev": 76.03,
+          "adj": -37.461,
+          "within": -37.294
+        },
+        {
+          "class": "off",
+          "zone": 0,
+          "n": 10945,
+          "swings": 464,
+          "bip": 34,
+          "share": 11.562,
+          "swing": 4.239,
+          "whiff": 79.095,
+          "xwcon": 0.196,
+          "rv100": 4.589,
+          "ev": 64.324,
+          "adj": -35.873,
+          "within": -35.476
+        },
+        {
+          "class": "off",
+          "zone": 38.554,
+          "n": 94665,
+          "swings": 47994,
+          "bip": 17818,
+          "share": 100,
+          "swing": 50.699,
+          "whiff": 31.698,
+          "xwcon": 0.348,
+          "rv100": 0.081,
+          "ev": 86.047,
+          "adj": 0,
+          "within": -0.076
+        },
+        {
+          "class": "all",
+          "zone": 100,
+          "n": 190324,
+          "swings": 139259,
+          "bip": 62807,
+          "share": 26.835,
+          "swing": 73.169,
+          "whiff": 14.227,
+          "xwcon": 0.418,
+          "rv100": -0.974,
+          "ev": 92.168,
+          "adj": 48.012,
+          "within": 47.72
+        },
+        {
+          "class": "all",
+          "zone": 53.612,
+          "n": 301372,
+          "swings": 159611,
+          "bip": 54389,
+          "share": 42.493,
+          "swing": 52.961,
+          "whiff": 26.761,
+          "xwcon": 0.329,
+          "rv100": -1.833,
+          "ev": 85.46,
+          "adj": 3.333,
+          "within": 3.289
+        },
+        {
+          "class": "all",
+          "zone": 0,
+          "n": 158139,
+          "swings": 36665,
+          "bip": 6073,
+          "share": 22.297,
+          "swing": 23.185,
+          "whiff": 56.135,
+          "xwcon": 0.265,
+          "rv100": 2.622,
+          "ev": 74.628,
+          "adj": -47.604,
+          "within": -47.363
+        },
+        {
+          "class": "all",
+          "zone": 0,
+          "n": 59392,
+          "swings": 3294,
+          "bip": 112,
+          "share": 8.374,
+          "swing": 5.546,
+          "whiff": 88.221,
+          "xwcon": 0.204,
+          "rv100": 4.823,
+          "ev": 61.824,
+          "adj": -44.014,
+          "within": -43.499
+        },
+        {
+          "class": "all",
+          "zone": 49.617,
+          "n": 709227,
+          "swings": 338829,
+          "bip": 123381,
+          "share": 100,
+          "swing": 47.774,
+          "whiff": 25.386,
+          "xwcon": 0.371,
+          "rv100": -0.052,
+          "ev": 88.317,
+          "adj": 0,
+          "within": 0
+        }
+      ]
+    },
+    {
+      "id": "zones_2025",
+      "pop": "pit2025",
+      "n": 873,
+      "cell": "by class x attack zone: n pitches, share of the class %, swing %, whiff % per swing, xwOBA on contact, runs per 100 pitches (batting side, delta_run_exp), exit speed on contact; _ci: cluster bootstrap over pitchers (2025)",
+      "rows": [
+        {
+          "class": "fb",
+          "zone": 100,
+          "n": 124260,
+          "swings": 89765,
+          "bip": 39402,
+          "share": 31.897,
+          "share_ci": [
+            31.592,
+            32.206
+          ],
+          "swing": 72.24,
+          "swing_ci": [
+            71.817,
+            72.677
+          ],
+          "whiff": 13.627,
+          "whiff_ci": [
+            13.156,
+            14.081
+          ],
+          "xwcon": 0.419,
+          "xwcon_ci": [
+            0.415,
+            0.423
+          ],
+          "rv100": -1.767,
+          "rv100_ci": [
+            -1.931,
+            -1.589
+          ],
+          "ev": 93.607,
+          "ev_ci": [
+            93.454,
+            93.755
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 42.401,
+          "adj_ci": [
+            42.324,
+            42.485
+          ],
+          "within": 42.281,
+          "within_ci": [
+            42.043,
+            42.545
+          ]
+        },
+        {
+          "class": "fb",
+          "zone": 55.677,
+          "n": 173256,
+          "swings": 84061,
+          "bip": 28045,
+          "share": 44.474,
+          "share_ci": [
+            44.281,
+            44.682
+          ],
+          "swing": 48.518,
+          "swing_ci": [
+            48.007,
+            49.02
+          ],
+          "whiff": 22.968,
+          "whiff_ci": [
+            22.438,
+            23.497
+          ],
+          "xwcon": 0.335,
+          "xwcon_ci": [
+            0.33,
+            0.339
+          ],
+          "rv100": -1.372,
+          "rv100_ci": [
+            -1.487,
+            -1.26
+          ],
+          "ev": 86.749,
+          "ev_ci": [
+            86.495,
+            86.994
+          ],
+          "zone_ci": [
+            55.406,
+            55.934
+          ],
+          "adj": -1.058,
+          "adj_ci": [
+            -1.34,
+            -0.785
+          ],
+          "within": -0.975,
+          "within_ci": [
+            -1.278,
+            -0.712
+          ]
+        },
+        {
+          "class": "fb",
+          "zone": 0,
+          "n": 73128,
+          "swings": 11521,
+          "bip": 2111,
+          "share": 18.772,
+          "share_ci": [
+            18.562,
+            18.991
+          ],
+          "swing": 15.755,
+          "swing_ci": [
+            15.341,
+            16.19
+          ],
+          "whiff": 41.672,
+          "whiff_ci": [
+            40.423,
+            42.987
+          ],
+          "xwcon": 0.237,
+          "xwcon_ci": [
+            0.226,
+            0.249
+          ],
+          "rv100": 4.164,
+          "rv100_ci": [
+            4.067,
+            4.256
+          ],
+          "ev": 71.841,
+          "ev_ci": [
+            70.978,
+            72.632
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -55.565,
+          "adj_ci": [
+            -55.674,
+            -55.436
+          ],
+          "within": -55.226,
+          "within_ci": [
+            -55.492,
+            -54.966
+          ]
+        },
+        {
+          "class": "fb",
+          "zone": 0,
+          "n": 18925,
+          "swings": 398,
+          "bip": 30,
+          "share": 4.858,
+          "share_ci": [
+            4.716,
+            5.002
+          ],
+          "swing": 2.103,
+          "swing_ci": [
+            1.909,
+            2.327
+          ],
+          "whiff": 63.819,
+          "whiff_ci": [
+            58.333,
+            68.714
+          ],
+          "xwcon": 0.234,
+          "xwcon_ci": [
+            0.158,
+            0.325
+          ],
+          "rv100": 6.298,
+          "rv100_ci": [
+            6.157,
+            6.443
+          ],
+          "ev": 50.716,
+          "ev_ci": [
+            43.697,
+            58.242
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -54.014,
+          "adj_ci": [
+            -54.198,
+            -53.811
+          ],
+          "within": -53.426,
+          "within_ci": [
+            -53.727,
+            -53.105
+          ]
+        },
+        {
+          "class": "fb",
+          "zone": 56.658,
+          "n": 389569,
+          "swings": 185745,
+          "bip": 69588,
+          "share": 100,
+          "share_ci": [
+            100,
+            100
+          ],
+          "swing": 47.68,
+          "swing_ci": [
+            47.315,
+            48.057
+          ],
+          "whiff": 19.701,
+          "whiff_ci": [
+            19.261,
+            20.175
+          ],
+          "xwcon": 0.379,
+          "xwcon_ci": [
+            0.376,
+            0.383
+          ],
+          "rv100": -0.086,
+          "rv100_ci": [
+            -0.174,
+            -0.005
+          ],
+          "ev": 90.155,
+          "ev_ci": [
+            89.983,
+            90.326
+          ],
+          "zone_ci": [
+            56.285,
+            57.003
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.374,
+            0.359
+          ],
+          "within": 0.09,
+          "within_ci": [
+            -0.161,
+            0.334
+          ]
+        },
+        {
+          "class": "brk",
+          "zone": 100,
+          "n": 54630,
+          "swings": 37388,
+          "bip": 18281,
+          "share": 24.712,
+          "share_ci": [
+            24.325,
+            25.107
+          ],
+          "swing": 68.439,
+          "swing_ci": [
+            67.727,
+            69.18
+          ],
+          "whiff": 13.684,
+          "whiff_ci": [
+            13.208,
+            14.191
+          ],
+          "xwcon": 0.402,
+          "xwcon_ci": [
+            0.396,
+            0.408
+          ],
+          "rv100": -0.45,
+          "rv100_ci": [
+            -0.739,
+            -0.147
+          ],
+          "ev": 90.973,
+          "ev_ci": [
+            90.725,
+            91.216
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 52.644,
+          "adj_ci": [
+            52.466,
+            52.81
+          ],
+          "within": 52.317,
+          "within_ci": [
+            51.996,
+            52.648
+          ]
+        },
+        {
+          "class": "brk",
+          "zone": 51.987,
+          "n": 87891,
+          "swings": 46899,
+          "bip": 15457,
+          "share": 39.757,
+          "share_ci": [
+            39.456,
+            40.065
+          ],
+          "swing": 53.36,
+          "swing_ci": [
+            52.769,
+            53.881
+          ],
+          "whiff": 32.233,
+          "whiff_ci": [
+            31.481,
+            33.011
+          ],
+          "xwcon": 0.324,
+          "xwcon_ci": [
+            0.319,
+            0.329
+          ],
+          "rv100": -1.59,
+          "rv100_ci": [
+            -1.726,
+            -1.445
+          ],
+          "ev": 84.516,
+          "ev_ci": [
+            84.227,
+            84.832
+          ],
+          "zone_ci": [
+            51.629,
+            52.359
+          ],
+          "adj": 5.85,
+          "adj_ci": [
+            5.447,
+            6.252
+          ],
+          "within": 5.771,
+          "within_ci": [
+            5.38,
+            6.172
+          ]
+        },
+        {
+          "class": "brk",
+          "zone": 0,
+          "n": 52971,
+          "swings": 15202,
+          "bip": 1748,
+          "share": 23.961,
+          "share_ci": [
+            23.652,
+            24.277
+          ],
+          "swing": 28.699,
+          "swing_ci": [
+            27.98,
+            29.311
+          ],
+          "whiff": 70.234,
+          "whiff_ci": [
+            69.082,
+            71.345
+          ],
+          "xwcon": 0.258,
+          "xwcon_ci": [
+            0.245,
+            0.27
+          ],
+          "rv100": 1.187,
+          "rv100_ci": [
+            1.034,
+            1.334
+          ],
+          "ev": 74.477,
+          "ev_ci": [
+            73.716,
+            75.214
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -44.111,
+          "adj_ci": [
+            -44.314,
+            -43.938
+          ],
+          "within": -43.904,
+          "within_ci": [
+            -44.251,
+            -43.546
+          ]
+        },
+        {
+          "class": "brk",
+          "zone": 0,
+          "n": 25578,
+          "swings": 2264,
+          "bip": 31,
+          "share": 11.57,
+          "share_ci": [
+            11.207,
+            11.93
+          ],
+          "swing": 8.851,
+          "swing_ci": [
+            8.345,
+            9.303
+          ],
+          "whiff": 95.23,
+          "whiff_ci": [
+            94.273,
+            96.207
+          ],
+          "xwcon": 0.169,
+          "xwcon_ci": [
+            0.123,
+            0.227
+          ],
+          "rv100": 3.94,
+          "rv100_ci": [
+            3.798,
+            4.073
+          ],
+          "ev": 57.93,
+          "ev_ci": [
+            51.466,
+            64.404
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -41.189,
+          "adj_ci": [
+            -41.421,
+            -40.98
+          ],
+          "within": -40.694,
+          "within_ci": [
+            -41.113,
+            -40.292
+          ]
+        },
+        {
+          "class": "brk",
+          "zone": 45.38,
+          "n": 221070,
+          "swings": 101753,
+          "bip": 35517,
+          "share": 100,
+          "share_ci": [
+            100,
+            100
+          ],
+          "swing": 46.028,
+          "swing_ci": [
+            45.591,
+            46.449
+          ],
+          "whiff": 32.496,
+          "whiff_ci": [
+            31.757,
+            33.196
+          ],
+          "xwcon": 0.361,
+          "xwcon_ci": [
+            0.357,
+            0.365
+          ],
+          "rv100": -0.003,
+          "rv100_ci": [
+            -0.112,
+            0.1
+          ],
+          "ev": 87.321,
+          "ev_ci": [
+            87.117,
+            87.548
+          ],
+          "zone_ci": [
+            44.864,
+            45.93
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.489,
+            0.499
+          ],
+          "within": -0.006,
+          "within_ci": [
+            -0.375,
+            0.34
+          ]
+        },
+        {
+          "class": "off",
+          "zone": 100,
+          "n": 18190,
+          "swings": 14732,
+          "bip": 6985,
+          "share": 18.708,
+          "share_ci": [
+            18.074,
+            19.357
+          ],
+          "swing": 80.99,
+          "swing_ci": [
+            80.078,
+            81.838
+          ],
+          "whiff": 17.377,
+          "whiff_ci": [
+            16.256,
+            18.465
+          ],
+          "xwcon": 0.404,
+          "xwcon_ci": [
+            0.394,
+            0.414
+          ],
+          "rv100": -0.062,
+          "rv100_ci": [
+            -0.553,
+            0.476
+          ],
+          "ev": 91.209,
+          "ev_ci": [
+            90.765,
+            91.623
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 59.016,
+          "adj_ci": [
+            58.779,
+            59.258
+          ],
+          "within": 58.215,
+          "within_ci": [
+            57.764,
+            58.652
+          ]
+        },
+        {
+          "class": "off",
+          "zone": 48.429,
+          "n": 40633,
+          "swings": 26070,
+          "bip": 9578,
+          "share": 41.791,
+          "share_ci": [
+            41.257,
+            42.259
+          ],
+          "swing": 64.16,
+          "swing_ci": [
+            63.25,
+            64.976
+          ],
+          "whiff": 31.795,
+          "whiff_ci": [
+            30.709,
+            32.887
+          ],
+          "xwcon": 0.314,
+          "xwcon_ci": [
+            0.307,
+            0.32
+          ],
+          "rv100": -2.098,
+          "rv100_ci": [
+            -2.326,
+            -1.854
+          ],
+          "ev": 84.91,
+          "ev_ci": [
+            84.55,
+            85.268
+          ],
+          "zone_ci": [
+            47.852,
+            49.006
+          ],
+          "adj": 8.887,
+          "adj_ci": [
+            8.246,
+            9.539
+          ],
+          "within": 8.461,
+          "within_ci": [
+            7.885,
+            9.083
+          ]
+        },
+        {
+          "class": "off",
+          "zone": 0,
+          "n": 27532,
+          "swings": 7916,
+          "bip": 1579,
+          "share": 28.317,
+          "share_ci": [
+            27.783,
+            28.844
+          ],
+          "swing": 28.752,
+          "swing_ci": [
+            27.729,
+            29.7
+          ],
+          "whiff": 56.455,
+          "whiff_ci": [
+            54.807,
+            58.116
+          ],
+          "xwcon": 0.24,
+          "xwcon_ci": [
+            0.228,
+            0.253
+          ],
+          "rv100": 1.387,
+          "rv100_ci": [
+            1.188,
+            1.581
+          ],
+          "ev": 75.364,
+          "ev_ci": [
+            74.601,
+            76.101
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -37.773,
+          "adj_ci": [
+            -38.009,
+            -37.529
+          ],
+          "within": -37.919,
+          "within_ci": [
+            -38.306,
+            -37.51
+          ]
+        },
+        {
+          "class": "off",
+          "zone": 0,
+          "n": 10874,
+          "swings": 482,
+          "bip": 46,
+          "share": 11.184,
+          "share_ci": [
+            10.7,
+            11.675
+          ],
+          "swing": 4.433,
+          "swing_ci": [
+            3.942,
+            5.046
+          ],
+          "whiff": 78.216,
+          "whiff_ci": [
+            73.237,
+            82.833
+          ],
+          "xwcon": 0.187,
+          "xwcon_ci": [
+            0.131,
+            0.252
+          ],
+          "rv100": 4.584,
+          "rv100_ci": [
+            4.438,
+            4.715
+          ],
+          "ev": 61.117,
+          "ev_ci": [
+            57.554,
+            64.628
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -36.294,
+          "adj_ci": [
+            -36.609,
+            -35.952
+          ],
+          "within": -36.162,
+          "within_ci": [
+            -36.609,
+            -35.682
+          ]
+        },
+        {
+          "class": "off",
+          "zone": 38.947,
+          "n": 97229,
+          "swings": 49200,
+          "bip": 18188,
+          "share": 100,
+          "share_ci": [
+            100,
+            100
+          ],
+          "swing": 50.602,
+          "swing_ci": [
+            49.923,
+            51.254
+          ],
+          "whiff": 31.9,
+          "whiff_ci": [
+            30.854,
+            32.907
+          ],
+          "xwcon": 0.342,
+          "xwcon_ci": [
+            0.337,
+            0.347
+          ],
+          "rv100": 0.017,
+          "rv100_ci": [
+            -0.138,
+            0.184
+          ],
+          "ev": 86.443,
+          "ev_ci": [
+            86.088,
+            86.802
+          ],
+          "zone_ci": [
+            38.112,
+            39.786
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.807,
+            0.842
+          ],
+          "within": -0.355,
+          "within_ci": [
+            -0.964,
+            0.306
+          ]
+        },
+        {
+          "class": "all",
+          "zone": 100,
+          "n": 197510,
+          "swings": 142227,
+          "bip": 64903,
+          "share": 27.822,
+          "share_ci": [
+            27.594,
+            28.044
+          ],
+          "swing": 72.01,
+          "swing_ci": [
+            71.661,
+            72.346
+          ],
+          "whiff": 14.004,
+          "whiff_ci": [
+            13.66,
+            14.36
+          ],
+          "xwcon": 0.412,
+          "xwcon_ci": [
+            0.409,
+            0.416
+          ],
+          "rv100": -1.228,
+          "rv100_ci": [
+            -1.374,
+            -1.075
+          ],
+          "ev": 92.606,
+          "ev_ci": [
+            92.471,
+            92.741
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 46.796,
+          "adj_ci": [
+            46.685,
+            46.913
+          ],
+          "within": 46.553,
+          "within_ci": [
+            46.32,
+            46.806
+          ]
+        },
+        {
+          "class": "all",
+          "zone": 53.617,
+          "n": 302565,
+          "swings": 157473,
+          "bip": 53370,
+          "share": 42.62,
+          "share_ci": [
+            42.448,
+            42.799
+          ],
+          "swing": 52.046,
+          "swing_ci": [
+            51.743,
+            52.365
+          ],
+          "whiff": 27.144,
+          "whiff_ci": [
+            26.674,
+            27.595
+          ],
+          "xwcon": 0.328,
+          "xwcon_ci": [
+            0.325,
+            0.331
+          ],
+          "rv100": -1.521,
+          "rv100_ci": [
+            -1.608,
+            -1.431
+          ],
+          "ev": 85.794,
+          "ev_ci": [
+            85.619,
+            85.963
+          ],
+          "zone_ci": [
+            53.415,
+            53.81
+          ],
+          "adj": 2.308,
+          "adj_ci": [
+            2.084,
+            2.539
+          ],
+          "within": 2.273,
+          "within_ci": [
+            2.068,
+            2.449
+          ]
+        },
+        {
+          "class": "all",
+          "zone": 0,
+          "n": 154124,
+          "swings": 34741,
+          "bip": 5504,
+          "share": 21.71,
+          "share_ci": [
+            21.549,
+            21.877
+          ],
+          "swing": 22.541,
+          "swing_ci": [
+            22.178,
+            22.885
+          ],
+          "whiff": 57.445,
+          "whiff_ci": [
+            56.495,
+            58.38
+          ],
+          "xwcon": 0.246,
+          "xwcon_ci": [
+            0.239,
+            0.253
+          ],
+          "rv100": 2.645,
+          "rv100_ci": [
+            2.557,
+            2.731
+          ],
+          "ev": 73.85,
+          "ev_ci": [
+            73.341,
+            74.335
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -48.399,
+          "adj_ci": [
+            -48.544,
+            -48.238
+          ],
+          "within": -48.186,
+          "within_ci": [
+            -48.455,
+            -47.907
+          ]
+        },
+        {
+          "class": "all",
+          "zone": 0,
+          "n": 55710,
+          "swings": 3153,
+          "bip": 113,
+          "share": 7.847,
+          "share_ci": [
+            7.694,
+            7.989
+          ],
+          "swing": 5.66,
+          "swing_ci": [
+            5.408,
+            5.925
+          ],
+          "whiff": 88.424,
+          "whiff_ci": [
+            87.013,
+            89.818
+          ],
+          "xwcon": 0.193,
+          "xwcon_ci": [
+            0.16,
+            0.234
+          ],
+          "rv100": 4.882,
+          "rv100_ci": [
+            4.789,
+            4.971
+          ],
+          "ev": 58.318,
+          "ev_ci": [
+            54.656,
+            61.842
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -44.546,
+          "adj_ci": [
+            -44.747,
+            -44.328
+          ],
+          "within": -44.082,
+          "within_ci": [
+            -44.393,
+            -43.739
+          ]
+        },
+        {
+          "class": "all",
+          "zone": 50.673,
+          "n": 709909,
+          "swings": 337594,
+          "bip": 123890,
+          "share": 100,
+          "share_ci": [
+            100,
+            100
+          ],
+          "swing": 47.555,
+          "swing_ci": [
+            47.295,
+            47.805
+          ],
+          "whiff": 25.299,
+          "whiff_ci": [
+            24.873,
+            25.728
+          ],
+          "xwcon": 0.369,
+          "xwcon_ci": [
+            0.366,
+            0.371
+          ],
+          "rv100": -0.033,
+          "rv100_ci": [
+            -0.104,
+            0.041
+          ],
+          "ev": 88.803,
+          "ev_ci": [
+            88.663,
+            88.944
+          ],
+          "zone_ci": [
+            50.399,
+            50.929
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.291,
+            0.27
+          ],
+          "within": 0,
+          "within_ci": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zones_2026",
+      "pop": "pit2026",
+      "n": 868,
+      "cell": "by class x attack zone: n pitches, share of the class %, swing %, whiff % per swing, xwOBA on contact, runs per 100 pitches (batting side, delta_run_exp), exit speed on contact; _ci: cluster bootstrap over pitchers (2025)",
+      "rows": [
+        {
+          "class": "fb",
+          "zone": 100,
+          "n": 116825,
+          "swings": 83932,
+          "bip": 37749,
+          "share": 29.567,
+          "swing": 71.844,
+          "whiff": 12.61,
+          "xwcon": 0.412,
+          "rv100": -1.738,
+          "ev": 92.754,
+          "adj": 45.481,
+          "within": 45.365
+        },
+        {
+          "class": "fb",
+          "zone": 54.853,
+          "n": 172567,
+          "swings": 88878,
+          "bip": 30268,
+          "share": 43.675,
+          "swing": 51.503,
+          "whiff": 21.92,
+          "xwcon": 0.332,
+          "rv100": -1.68,
+          "ev": 86.23,
+          "adj": 1.108,
+          "within": 1.14
+        },
+        {
+          "class": "fb",
+          "zone": 0,
+          "n": 81408,
+          "swings": 15937,
+          "bip": 2812,
+          "share": 20.604,
+          "swing": 19.577,
+          "whiff": 42.379,
+          "xwcon": 0.25,
+          "rv100": 3.821,
+          "ev": 74.547,
+          "adj": -52.479,
+          "within": -52.185
+        },
+        {
+          "class": "fb",
+          "zone": 0,
+          "n": 24313,
+          "swings": 556,
+          "bip": 44,
+          "share": 6.153,
+          "swing": 2.287,
+          "whiff": 67.986,
+          "xwcon": 0.205,
+          "rv100": 6.098,
+          "ev": 62.58,
+          "adj": -50.688,
+          "within": -50.139
+        },
+        {
+          "class": "fb",
+          "zone": 53.525,
+          "n": 395113,
+          "swings": 189303,
+          "bip": 70873,
+          "share": 100,
+          "swing": 47.911,
+          "whiff": 19.65,
+          "xwcon": 0.371,
+          "rv100": -0.085,
+          "ev": 89.215,
+          "adj": 0,
+          "within": 0.074
+        },
+        {
+          "class": "brk",
+          "zone": 100,
+          "n": 48329,
+          "swings": 32262,
+          "bip": 15526,
+          "share": 22.648,
+          "swing": 66.755,
+          "whiff": 12.656,
+          "xwcon": 0.395,
+          "rv100": -0.6,
+          "ev": 90.513,
+          "adj": 55.702,
+          "within": 55.499
+        },
+        {
+          "class": "brk",
+          "zone": 51.797,
+          "n": 81040,
+          "swings": 43433,
+          "bip": 14898,
+          "share": 37.977,
+          "swing": 53.595,
+          "whiff": 28.826,
+          "xwcon": 0.33,
+          "rv100": -1.524,
+          "ev": 84.646,
+          "adj": 8.604,
+          "within": 8.569
+        },
+        {
+          "class": "brk",
+          "zone": 0,
+          "n": 53111,
+          "swings": 17192,
+          "bip": 2330,
+          "share": 24.889,
+          "swing": 32.37,
+          "whiff": 64.949,
+          "xwcon": 0.27,
+          "rv100": 0.935,
+          "ev": 75.636,
+          "adj": -41.33,
+          "within": -41.116
+        },
+        {
+          "class": "brk",
+          "zone": 0,
+          "n": 30915,
+          "swings": 3640,
+          "bip": 62,
+          "share": 14.487,
+          "swing": 11.774,
+          "whiff": 93.269,
+          "xwcon": 0.178,
+          "rv100": 3.593,
+          "ev": 62.292,
+          "adj": -38.63,
+          "within": -38.113
+        },
+        {
+          "class": "brk",
+          "zone": 42.318,
+          "n": 213395,
+          "swings": 96527,
+          "bip": 32816,
+          "share": 100,
+          "swing": 45.234,
+          "whiff": 32.285,
+          "xwcon": 0.356,
+          "rv100": 0.039,
+          "ev": 86.738,
+          "adj": 0,
+          "within": 0.068
+        },
+        {
+          "class": "off",
+          "zone": 100,
+          "n": 17693,
+          "swings": 14210,
+          "bip": 6830,
+          "share": 17.123,
+          "swing": 80.314,
+          "whiff": 17.136,
+          "xwcon": 0.386,
+          "rv100": -0.613,
+          "ev": 90.336,
+          "adj": 61.787,
+          "within": 60.974
+        },
+        {
+          "class": "off",
+          "zone": 48.488,
+          "n": 40515,
+          "swings": 26582,
+          "bip": 10089,
+          "share": 39.21,
+          "swing": 65.61,
+          "whiff": 29.655,
+          "xwcon": 0.316,
+          "rv100": -2.107,
+          "ev": 84.687,
+          "adj": 11.595,
+          "within": 11.073
+        },
+        {
+          "class": "off",
+          "zone": 0,
+          "n": 29960,
+          "swings": 9986,
+          "bip": 2038,
+          "share": 28.995,
+          "swing": 33.331,
+          "whiff": 54.436,
+          "xwcon": 0.26,
+          "rv100": 1.111,
+          "ev": 76.56,
+          "adj": -35.195,
+          "within": -35.472
+        },
+        {
+          "class": "off",
+          "zone": 0,
+          "n": 15161,
+          "swings": 1115,
+          "bip": 60,
+          "share": 14.673,
+          "swing": 7.354,
+          "whiff": 83.498,
+          "xwcon": 0.215,
+          "rv100": 3.917,
+          "ev": 63.535,
+          "adj": -33.54,
+          "within": -33.623
+        },
+        {
+          "class": "off",
+          "zone": 36.135,
+          "n": 103329,
+          "swings": 51893,
+          "bip": 19017,
+          "share": 100,
+          "swing": 50.221,
+          "whiff": 32.153,
+          "xwcon": 0.335,
+          "rv100": -0.034,
+          "ev": 85.778,
+          "adj": 0,
+          "within": -0.436
+        },
+        {
+          "class": "all",
+          "zone": 100,
+          "n": 183239,
+          "swings": 130709,
+          "bip": 60320,
+          "share": 25.66,
+          "swing": 71.333,
+          "whiff": 13.101,
+          "xwcon": 0.405,
+          "rv100": -1.307,
+          "ev": 91.901,
+          "adj": 49.788,
+          "within": 49.577
+        },
+        {
+          "class": "all",
+          "zone": 53.126,
+          "n": 294913,
+          "swings": 159389,
+          "bip": 55582,
+          "share": 41.298,
+          "swing": 54.046,
+          "whiff": 25.041,
+          "xwcon": 0.329,
+          "rv100": -1.681,
+          "ev": 85.55,
+          "adj": 4.645,
+          "within": 4.58
+        },
+        {
+          "class": "all",
+          "zone": 0,
+          "n": 165037,
+          "swings": 43286,
+          "bip": 7287,
+          "share": 23.111,
+          "swing": 26.228,
+          "whiff": 53.992,
+          "xwcon": 0.261,
+          "rv100": 2.399,
+          "ev": 75.606,
+          "adj": -45.691,
+          "within": -45.525
+        },
+        {
+          "class": "all",
+          "zone": 0,
+          "n": 70926,
+          "swings": 5353,
+          "bip": 193,
+          "share": 9.932,
+          "swing": 7.547,
+          "whiff": 87.969,
+          "xwcon": 0.224,
+          "rv100": 4.541,
+          "ev": 65.812,
+          "adj": -41.623,
+          "within": -41.198
+        },
+        {
+          "class": "all",
+          "zone": 47.599,
+          "n": 714115,
+          "swings": 338737,
+          "bip": 123382,
+          "share": 100,
+          "swing": 47.435,
+          "whiff": 25.127,
+          "xwcon": 0.362,
+          "rv100": -0.024,
+          "ev": 88.031,
+          "adj": 0,
+          "within": 0
+        }
+      ]
+    },
+    {
+      "id": "zones_engine",
+      "pop": "engine",
+      "n": 607,
+      "cell": "the same on the engine (no xwOBA or run value there)",
+      "rows": [
+        {
+          "class": "fb",
+          "zone": 100,
+          "n": 130033,
+          "swings": 96598,
+          "bip": 43721,
+          "share": 31.037,
+          "share_ci": [
+            30.781,
+            31.303
+          ],
+          "swing": 74.287,
+          "swing_ci": [
+            74.031,
+            74.544
+          ],
+          "whiff": 12.151,
+          "whiff_ci": [
+            11.814,
+            12.53
+          ],
+          "ev": 92.631,
+          "ev_ci": [
+            92.47,
+            92.784
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 43.582,
+          "adj_ci": [
+            43.5,
+            43.666
+          ],
+          "within": 43.381,
+          "within_ci": [
+            43.105,
+            43.629
+          ]
+        },
+        {
+          "class": "fb",
+          "zone": 55.744,
+          "n": 179676,
+          "swings": 96267,
+          "bip": 32617,
+          "share": 42.886,
+          "share_ci": [
+            42.649,
+            43.134
+          ],
+          "swing": 53.578,
+          "swing_ci": [
+            53.25,
+            53.914
+          ],
+          "whiff": 24.217,
+          "whiff_ci": [
+            23.777,
+            24.705
+          ],
+          "ev": 87.244,
+          "ev_ci": [
+            87.019,
+            87.465
+          ],
+          "zone_ci": [
+            55.495,
+            56.005
+          ],
+          "adj": 0.438,
+          "adj_ci": [
+            0.153,
+            0.731
+          ],
+          "within": 0.404,
+          "within_ci": [
+            0.163,
+            0.627
+          ]
+        },
+        {
+          "class": "fb",
+          "zone": 0,
+          "n": 84973,
+          "swings": 16512,
+          "bip": 3240,
+          "share": 20.282,
+          "share_ci": [
+            20.118,
+            20.446
+          ],
+          "swing": 19.432,
+          "swing_ci": [
+            19,
+            19.879
+          ],
+          "whiff": 45.876,
+          "whiff_ci": [
+            45.057,
+            46.735
+          ],
+          "ev": 73.76,
+          "ev_ci": [
+            73.008,
+            74.561
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -53.192,
+          "adj_ci": [
+            -53.327,
+            -53.059
+          ],
+          "within": -52.969,
+          "within_ci": [
+            -53.243,
+            -52.71
+          ]
+        },
+        {
+          "class": "fb",
+          "zone": 0,
+          "n": 24281,
+          "swings": 791,
+          "bip": 99,
+          "share": 5.795,
+          "share_ci": [
+            5.596,
+            5.975
+          ],
+          "swing": 3.258,
+          "swing_ci": [
+            2.995,
+            3.527
+          ],
+          "whiff": 60.556,
+          "whiff_ci": [
+            57.07,
+            64.025
+          ],
+          "ev": 49.204,
+          "ev_ci": [
+            43.289,
+            55.068
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -50.488,
+          "adj_ci": [
+            -50.643,
+            -50.321
+          ],
+          "within": -49.796,
+          "within_ci": [
+            -50.098,
+            -49.513
+          ]
+        },
+        {
+          "class": "fb",
+          "zone": 54.943,
+          "n": 418963,
+          "swings": 210168,
+          "bip": 79677,
+          "share": 100,
+          "share_ci": [
+            100,
+            100
+          ],
+          "swing": 50.164,
+          "swing_ci": [
+            49.87,
+            50.454
+          ],
+          "whiff": 20.51,
+          "whiff_ci": [
+            20.123,
+            20.96
+          ],
+          "ev": 89.604,
+          "ev_ci": [
+            89.424,
+            89.778
+          ],
+          "zone_ci": [
+            54.66,
+            55.266
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.315,
+            0.357
+          ],
+          "within": 0.008,
+          "within_ci": [
+            -0.075,
+            0.099
+          ]
+        },
+        {
+          "class": "brk",
+          "zone": 100,
+          "n": 43816,
+          "swings": 32155,
+          "bip": 15124,
+          "share": 22.035,
+          "share_ci": [
+            21.767,
+            22.304
+          ],
+          "swing": 73.386,
+          "swing_ci": [
+            72.957,
+            73.818
+          ],
+          "whiff": 17.58,
+          "whiff_ci": [
+            16.911,
+            18.303
+          ],
+          "ev": 92.467,
+          "ev_ci": [
+            92.278,
+            92.671
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 55.262,
+          "adj_ci": [
+            55.163,
+            55.361
+          ],
+          "within": 55.103,
+          "within_ci": [
+            54.816,
+            55.379
+          ]
+        },
+        {
+          "class": "brk",
+          "zone": 49.493,
+          "n": 82366,
+          "swings": 42888,
+          "bip": 14676,
+          "share": 41.422,
+          "share_ci": [
+            41.09,
+            41.734
+          ],
+          "swing": 52.07,
+          "swing_ci": [
+            51.63,
+            52.513
+          ],
+          "whiff": 31.704,
+          "whiff_ci": [
+            31.016,
+            32.418
+          ],
+          "ev": 86.887,
+          "ev_ci": [
+            86.605,
+            87.165
+          ],
+          "zone_ci": [
+            49.12,
+            49.87
+          ],
+          "adj": 6.427,
+          "adj_ci": [
+            6.065,
+            6.81
+          ],
+          "within": 6.464,
+          "within_ci": [
+            6.085,
+            6.851
+          ]
+        },
+        {
+          "class": "brk",
+          "zone": 0,
+          "n": 55861,
+          "swings": 12774,
+          "bip": 1858,
+          "share": 28.093,
+          "share_ci": [
+            27.861,
+            28.324
+          ],
+          "swing": 22.867,
+          "swing_ci": [
+            22.253,
+            23.489
+          ],
+          "whiff": 64.005,
+          "whiff_ci": [
+            62.989,
+            65.005
+          ],
+          "ev": 72.35,
+          "ev_ci": [
+            71.438,
+            73.217
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -41.225,
+          "adj_ci": [
+            -41.37,
+            -41.088
+          ],
+          "within": -41.014,
+          "within_ci": [
+            -41.323,
+            -40.734
+          ]
+        },
+        {
+          "class": "brk",
+          "zone": 0,
+          "n": 16803,
+          "swings": 1488,
+          "bip": 73,
+          "share": 8.45,
+          "share_ci": [
+            8.154,
+            8.74
+          ],
+          "swing": 8.856,
+          "swing_ci": [
+            8.307,
+            9.429
+          ],
+          "whiff": 80.444,
+          "whiff_ci": [
+            78.194,
+            82.531
+          ],
+          "ev": 57.771,
+          "ev_ci": [
+            52.242,
+            63.412
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -38.556,
+          "adj_ci": [
+            -38.776,
+            -38.345
+          ],
+          "within": -37.848,
+          "within_ci": [
+            -38.166,
+            -37.521
+          ]
+        },
+        {
+          "class": "brk",
+          "zone": 42.536,
+          "n": 198846,
+          "swings": 89305,
+          "bip": 31731,
+          "share": 100,
+          "share_ci": [
+            100,
+            100
+          ],
+          "swing": 44.912,
+          "swing_ci": [
+            44.555,
+            45.257
+          ],
+          "whiff": 32.051,
+          "whiff_ci": [
+            31.338,
+            32.809
+          ],
+          "ev": 88.628,
+          "ev_ci": [
+            88.406,
+            88.864
+          ],
+          "zone_ci": [
+            42.214,
+            42.867
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.347,
+            0.345
+          ],
+          "within": 0.099,
+          "within_ci": [
+            -0.07,
+            0.273
+          ]
+        },
+        {
+          "class": "off",
+          "zone": 100,
+          "n": 20329,
+          "swings": 15092,
+          "bip": 6726,
+          "share": 21.898,
+          "share_ci": [
+            21.547,
+            22.285
+          ],
+          "swing": 74.239,
+          "swing_ci": [
+            73.606,
+            74.891
+          ],
+          "whiff": 16.592,
+          "whiff_ci": [
+            15.516,
+            17.705
+          ],
+          "ev": 93.034,
+          "ev_ci": [
+            92.758,
+            93.308
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 54.865,
+          "adj_ci": [
+            54.723,
+            55.015
+          ],
+          "within": 54.41,
+          "within_ci": [
+            54.081,
+            54.741
+          ]
+        },
+        {
+          "class": "off",
+          "zone": 49.996,
+          "n": 38757,
+          "swings": 20940,
+          "bip": 6772,
+          "share": 41.749,
+          "share_ci": [
+            41.263,
+            42.254
+          ],
+          "swing": 54.029,
+          "swing_ci": [
+            53.324,
+            54.742
+          ],
+          "whiff": 30.401,
+          "whiff_ci": [
+            29.324,
+            31.444
+          ],
+          "ev": 87.058,
+          "ev_ci": [
+            86.634,
+            87.444
+          ],
+          "zone_ci": [
+            49.492,
+            50.466
+          ],
+          "adj": 6.685,
+          "adj_ci": [
+            6.165,
+            7.194
+          ],
+          "within": 6.35,
+          "within_ci": [
+            5.826,
+            6.873
+          ]
+        },
+        {
+          "class": "off",
+          "zone": 0,
+          "n": 26239,
+          "swings": 6053,
+          "bip": 799,
+          "share": 28.264,
+          "share_ci": [
+            27.942,
+            28.567
+          ],
+          "swing": 23.069,
+          "swing_ci": [
+            22.245,
+            23.872
+          ],
+          "whiff": 62.498,
+          "whiff_ci": [
+            61.026,
+            63.943
+          ],
+          "ev": 73.779,
+          "ev_ci": [
+            72.398,
+            75.195
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -41.35,
+          "adj_ci": [
+            -41.534,
+            -41.16
+          ],
+          "within": -41.491,
+          "within_ci": [
+            -41.879,
+            -41.157
+          ]
+        },
+        {
+          "class": "off",
+          "zone": 0,
+          "n": 7509,
+          "swings": 437,
+          "bip": 19,
+          "share": 8.089,
+          "share_ci": [
+            7.725,
+            8.45
+          ],
+          "swing": 5.82,
+          "swing_ci": [
+            5.169,
+            6.489
+          ],
+          "whiff": 80.092,
+          "whiff_ci": [
+            76.443,
+            83.599
+          ],
+          "ev": 67.332,
+          "ev_ci": [
+            55.617,
+            77.897
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -38.546,
+          "adj_ci": [
+            -38.803,
+            -38.28
+          ],
+          "within": -38.183,
+          "within_ci": [
+            -38.627,
+            -37.741
+          ]
+        },
+        {
+          "class": "off",
+          "zone": 42.771,
+          "n": 92834,
+          "swings": 42522,
+          "bip": 14316,
+          "share": 100,
+          "share_ci": [
+            100,
+            100
+          ],
+          "swing": 45.804,
+          "swing_ci": [
+            45.244,
+            46.344
+          ],
+          "whiff": 30.579,
+          "whiff_ci": [
+            29.458,
+            31.743
+          ],
+          "ev": 89.098,
+          "ev_ci": [
+            88.781,
+            89.4
+          ],
+          "zone_ci": [
+            42.369,
+            43.177
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.404,
+            0.411
+          ],
+          "within": -0.25,
+          "within_ci": [
+            -0.51,
+            0.01
+          ]
+        },
+        {
+          "class": "all",
+          "zone": 100,
+          "n": 194178,
+          "swings": 143845,
+          "bip": 65571,
+          "share": 27.324,
+          "share_ci": [
+            27.077,
+            27.584
+          ],
+          "swing": 74.079,
+          "swing_ci": [
+            73.883,
+            74.271
+          ],
+          "whiff": 13.831,
+          "whiff_ci": [
+            13.491,
+            14.22
+          ],
+          "ev": 92.634,
+          "ev_ci": [
+            92.506,
+            92.758
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 47.399,
+          "adj_ci": [
+            47.268,
+            47.541
+          ],
+          "within": 47.181,
+          "within_ci": [
+            46.882,
+            47.465
+          ]
+        },
+        {
+          "class": "all",
+          "zone": 53.292,
+          "n": 300799,
+          "swings": 160095,
+          "bip": 54065,
+          "share": 42.328,
+          "share_ci": [
+            42.085,
+            42.563
+          ],
+          "swing": 53.223,
+          "swing_ci": [
+            52.977,
+            53.492
+          ],
+          "whiff": 27.031,
+          "whiff_ci": [
+            26.623,
+            27.465
+          ],
+          "ev": 87.124,
+          "ev_ci": [
+            86.928,
+            87.326
+          ],
+          "zone_ci": [
+            53.089,
+            53.501
+          ],
+          "adj": 2.883,
+          "adj_ci": [
+            2.642,
+            3.129
+          ],
+          "within": 2.829,
+          "within_ci": [
+            2.583,
+            3.043
+          ]
+        },
+        {
+          "class": "all",
+          "zone": 0,
+          "n": 167073,
+          "swings": 35339,
+          "bip": 5897,
+          "share": 23.51,
+          "share_ci": [
+            23.322,
+            23.679
+          ],
+          "swing": 21.152,
+          "swing_ci": [
+            20.775,
+            21.542
+          ],
+          "whiff": 55.276,
+          "whiff_ci": [
+            54.528,
+            55.998
+          ],
+          "ev": 73.319,
+          "ev_ci": [
+            72.75,
+            73.912
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -47.331,
+          "adj_ci": [
+            -47.53,
+            -47.149
+          ],
+          "within": -47.169,
+          "within_ci": [
+            -47.472,
+            -46.879
+          ]
+        },
+        {
+          "class": "all",
+          "zone": 0,
+          "n": 48593,
+          "swings": 2716,
+          "bip": 191,
+          "share": 6.838,
+          "share_ci": [
+            6.628,
+            7.05
+          ],
+          "swing": 5.589,
+          "swing_ci": [
+            5.309,
+            5.877
+          ],
+          "whiff": 74.595,
+          "whiff_ci": [
+            72.72,
+            76.412
+          ],
+          "ev": 54.282,
+          "ev_ci": [
+            50.537,
+            58.298
+          ],
+          "zone_ci": [
+            0,
+            0
+          ],
+          "adj": -44.517,
+          "adj_ci": [
+            -44.726,
+            -44.301
+          ],
+          "within": -43.87,
+          "within_ci": [
+            -44.161,
+            -43.567
+          ]
+        },
+        {
+          "class": "all",
+          "zone": 49.881,
+          "n": 710643,
+          "swings": 341995,
+          "bip": 125724,
+          "share": 100,
+          "share_ci": [
+            100,
+            100
+          ],
+          "swing": 48.125,
+          "swing_ci": [
+            47.868,
+            48.378
+          ],
+          "whiff": 24.776,
+          "whiff_ci": [
+            24.357,
+            25.235
+          ],
+          "ev": 89.3,
+          "ev_ci": [
+            89.132,
+            89.457
+          ],
+          "zone_ci": [
+            49.586,
+            50.193
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.281,
+            0.324
+          ],
+          "within": 0,
+          "within_ci": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ff_velo_heart_2025",
+      "pop": "pit2025",
+      "n": 873,
+      "cell": "four-seamers in the heart and the shadow by speed: swing, whiff, xwOBA on contact, runs per 100 pitches",
+      "rows": [
+        {
+          "zone": 100,
+          "mph": "<92",
+          "n": 10575,
+          "swings": 7306,
+          "bip": 3316,
+          "swing": 69.087,
+          "swing_ci": [
+            67.565,
+            70.512
+          ],
+          "whiff": 11.826,
+          "whiff_ci": [
+            10.984,
+            12.686
+          ],
+          "xwcon": 0.438,
+          "xwcon_ci": [
+            0.422,
+            0.454
+          ],
+          "rv100": -1.597,
+          "rv100_ci": [
+            -2.276,
+            -0.916
+          ],
+          "ev": 93.28,
+          "ev_ci": [
+            92.72,
+            93.801
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 41.327,
+          "adj_ci": [
+            41.151,
+            41.514
+          ],
+          "within": 40.515,
+          "within_ci": [
+            39.893,
+            41.124
+          ]
+        },
+        {
+          "zone": 100,
+          "mph": "92-94",
+          "n": 18595,
+          "swings": 13494,
+          "bip": 5602,
+          "swing": 72.568,
+          "swing_ci": [
+            71.631,
+            73.454
+          ],
+          "whiff": 14.532,
+          "whiff_ci": [
+            13.6,
+            15.451
+          ],
+          "xwcon": 0.442,
+          "xwcon_ci": [
+            0.43,
+            0.454
+          ],
+          "rv100": -1.698,
+          "rv100_ci": [
+            -2.145,
+            -1.251
+          ],
+          "ev": 93.975,
+          "ev_ci": [
+            93.614,
+            94.331
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 41.834,
+          "adj_ci": [
+            41.676,
+            41.999
+          ],
+          "within": 41.256,
+          "within_ci": [
+            40.847,
+            41.666
+          ]
+        },
+        {
+          "zone": 100,
+          "mph": "94-96",
+          "n": 22472,
+          "swings": 16824,
+          "bip": 6570,
+          "swing": 74.867,
+          "swing_ci": [
+            74.04,
+            75.753
+          ],
+          "whiff": 15.781,
+          "whiff_ci": [
+            14.919,
+            16.67
+          ],
+          "xwcon": 0.443,
+          "xwcon_ci": [
+            0.433,
+            0.452
+          ],
+          "rv100": -1.67,
+          "rv100_ci": [
+            -2.081,
+            -1.263
+          ],
+          "ev": 94.408,
+          "ev_ci": [
+            94.122,
+            94.696
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 42.289,
+          "adj_ci": [
+            42.101,
+            42.486
+          ],
+          "within": 42.332,
+          "within_ci": [
+            42.004,
+            42.68
+          ]
+        },
+        {
+          "zone": 100,
+          "mph": "96-98",
+          "n": 14295,
+          "swings": 11051,
+          "bip": 3986,
+          "swing": 77.307,
+          "swing_ci": [
+            76.375,
+            78.329
+          ],
+          "whiff": 17.971,
+          "whiff_ci": [
+            17.078,
+            18.916
+          ],
+          "xwcon": 0.428,
+          "xwcon_ci": [
+            0.411,
+            0.444
+          ],
+          "rv100": -1.823,
+          "rv100_ci": [
+            -2.353,
+            -1.299
+          ],
+          "ev": 94.104,
+          "ev_ci": [
+            93.734,
+            94.472
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 42.805,
+          "adj_ci": [
+            42.604,
+            43.053
+          ],
+          "within": 42.761,
+          "within_ci": [
+            42.239,
+            43.254
+          ]
+        },
+        {
+          "zone": 100,
+          "mph": "98+",
+          "n": 6151,
+          "swings": 4880,
+          "bip": 1491,
+          "swing": 79.337,
+          "swing_ci": [
+            77.754,
+            81.017
+          ],
+          "whiff": 21.557,
+          "whiff_ci": [
+            19.925,
+            23.183
+          ],
+          "xwcon": 0.432,
+          "xwcon_ci": [
+            0.412,
+            0.453
+          ],
+          "rv100": -2.543,
+          "rv100_ci": [
+            -3.194,
+            -1.832
+          ],
+          "ev": 94.392,
+          "ev_ci": [
+            93.692,
+            95.006
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 43.786,
+          "adj_ci": [
+            43.408,
+            44.198
+          ],
+          "within": 43.448,
+          "within_ci": [
+            42.697,
+            44.315
+          ]
+        },
+        {
+          "zone": 56.038,
+          "mph": "<92",
+          "n": 15122,
+          "swings": 6721,
+          "bip": 2306,
+          "swing": 44.445,
+          "swing_ci": [
+            43.017,
+            45.763
+          ],
+          "whiff": 20.577,
+          "whiff_ci": [
+            19.304,
+            21.967
+          ],
+          "xwcon": 0.357,
+          "xwcon_ci": [
+            0.34,
+            0.373
+          ],
+          "rv100": -0.521,
+          "rv100_ci": [
+            -0.872,
+            -0.178
+          ],
+          "ev": 88.126,
+          "ev_ci": [
+            87.424,
+            88.768
+          ],
+          "zone_ci": [
+            55.243,
+            56.813
+          ],
+          "adj": -1.589,
+          "adj_ci": [
+            -2.399,
+            -0.827
+          ],
+          "within": -2.154,
+          "within_ci": [
+            -2.925,
+            -1.438
+          ]
+        },
+        {
+          "zone": 55.581,
+          "mph": "92-94",
+          "n": 26072,
+          "swings": 12610,
+          "bip": 4035,
+          "swing": 48.366,
+          "swing_ci": [
+            47.38,
+            49.378
+          ],
+          "whiff": 23.291,
+          "whiff_ci": [
+            22.277,
+            24.383
+          ],
+          "xwcon": 0.353,
+          "xwcon_ci": [
+            0.342,
+            0.365
+          ],
+          "rv100": -0.982,
+          "rv100_ci": [
+            -1.235,
+            -0.708
+          ],
+          "ev": 88.427,
+          "ev_ci": [
+            87.898,
+            88.955
+          ],
+          "zone_ci": [
+            54.996,
+            56.202
+          ],
+          "adj": -1.513,
+          "adj_ci": [
+            -2.129,
+            -0.875
+          ],
+          "within": -1.936,
+          "within_ci": [
+            -2.651,
+            -1.235
+          ]
+        },
+        {
+          "zone": 55.197,
+          "mph": "94-96",
+          "n": 31520,
+          "swings": 16028,
+          "bip": 4640,
+          "swing": 50.85,
+          "swing_ci": [
+            49.9,
+            51.888
+          ],
+          "whiff": 26.042,
+          "whiff_ci": [
+            25.066,
+            27.133
+          ],
+          "xwcon": 0.344,
+          "xwcon_ci": [
+            0.333,
+            0.355
+          ],
+          "rv100": -1.427,
+          "rv100_ci": [
+            -1.677,
+            -1.178
+          ],
+          "ev": 88.152,
+          "ev_ci": [
+            87.667,
+            88.594
+          ],
+          "zone_ci": [
+            54.597,
+            55.801
+          ],
+          "adj": -1.419,
+          "adj_ci": [
+            -2.057,
+            -0.779
+          ],
+          "within": -1.236,
+          "within_ci": [
+            -1.865,
+            -0.613
+          ]
+        },
+        {
+          "zone": 55.598,
+          "mph": "96-98",
+          "n": 19891,
+          "swings": 10543,
+          "bip": 2880,
+          "swing": 53.004,
+          "swing_ci": [
+            51.887,
+            54.227
+          ],
+          "whiff": 27.924,
+          "whiff_ci": [
+            26.801,
+            28.989
+          ],
+          "xwcon": 0.338,
+          "xwcon_ci": [
+            0.324,
+            0.353
+          ],
+          "rv100": -1.549,
+          "rv100_ci": [
+            -1.844,
+            -1.283
+          ],
+          "ev": 87.564,
+          "ev_ci": [
+            86.945,
+            88.167
+          ],
+          "zone_ci": [
+            54.921,
+            56.257
+          ],
+          "adj": -0.535,
+          "adj_ci": [
+            -1.261,
+            0.18
+          ],
+          "within": -0.322,
+          "within_ci": [
+            -1.044,
+            0.432
+          ]
+        },
+        {
+          "zone": 56.095,
+          "mph": "98+",
+          "n": 8286,
+          "swings": 4705,
+          "bip": 1213,
+          "swing": 56.783,
+          "swing_ci": [
+            55.234,
+            58.408
+          ],
+          "whiff": 29.352,
+          "whiff_ci": [
+            27.408,
+            31.295
+          ],
+          "xwcon": 0.332,
+          "xwcon_ci": [
+            0.311,
+            0.35
+          ],
+          "rv100": -2.284,
+          "rv100_ci": [
+            -2.752,
+            -1.741
+          ],
+          "ev": 87.282,
+          "ev_ci": [
+            86.336,
+            88.3
+          ],
+          "zone_ci": [
+            54.909,
+            57.196
+          ],
+          "adj": 0.692,
+          "adj_ci": [
+            -0.575,
+            1.899
+          ],
+          "within": 0.578,
+          "within_ci": [
+            -0.502,
+            1.707
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ff_velo_heart_engine",
+      "pop": "engine",
+      "n": 607,
+      "cell": "the same on the engine",
+      "rows": [
+        {
+          "zone": 100,
+          "mph": "<92",
+          "n": 17650,
+          "swings": 13105,
+          "bip": 6544,
+          "swing": 74.249,
+          "swing_ci": [
+            73.572,
+            74.94
+          ],
+          "whiff": 8.783,
+          "whiff_ci": [
+            8.093,
+            9.488
+          ],
+          "ev": 92.788,
+          "ev_ci": [
+            92.415,
+            93.133
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 43.398,
+          "adj_ci": [
+            43.222,
+            43.572
+          ],
+          "within": 43.17,
+          "within_ci": [
+            42.705,
+            43.63
+          ]
+        },
+        {
+          "zone": 100,
+          "mph": "92-94",
+          "n": 27255,
+          "swings": 20113,
+          "bip": 9175,
+          "swing": 73.796,
+          "swing_ci": [
+            73.181,
+            74.378
+          ],
+          "whiff": 11.495,
+          "whiff_ci": [
+            10.994,
+            12.084
+          ],
+          "ev": 92.515,
+          "ev_ci": [
+            92.219,
+            92.795
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 43.542,
+          "adj_ci": [
+            43.39,
+            43.676
+          ],
+          "within": 43.71,
+          "within_ci": [
+            43.314,
+            44.13
+          ]
+        },
+        {
+          "zone": 100,
+          "mph": "94-96",
+          "n": 21424,
+          "swings": 15984,
+          "bip": 6862,
+          "swing": 74.608,
+          "swing_ci": [
+            74.046,
+            75.127
+          ],
+          "whiff": 13.282,
+          "whiff_ci": [
+            12.513,
+            14.086
+          ],
+          "ev": 92.614,
+          "ev_ci": [
+            92.296,
+            92.903
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 43.822,
+          "adj_ci": [
+            43.664,
+            43.977
+          ],
+          "within": 43.473,
+          "within_ci": [
+            42.949,
+            43.989
+          ]
+        },
+        {
+          "zone": 100,
+          "mph": "96-98",
+          "n": 6378,
+          "swings": 4801,
+          "bip": 1835,
+          "swing": 75.274,
+          "swing_ci": [
+            74.133,
+            76.559
+          ],
+          "whiff": 16.476,
+          "whiff_ci": [
+            15.2,
+            17.74
+          ],
+          "ev": 92.097,
+          "ev_ci": [
+            91.435,
+            92.729
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 44.063,
+          "adj_ci": [
+            43.751,
+            44.382
+          ],
+          "within": 43.641,
+          "within_ci": [
+            43.005,
+            44.309
+          ]
+        },
+        {
+          "zone": 100,
+          "mph": "98+",
+          "n": 877,
+          "swings": 654,
+          "bip": 199,
+          "swing": 74.572,
+          "swing_ci": [
+            72.604,
+            76.993
+          ],
+          "whiff": 19.878,
+          "whiff_ci": [
+            16.552,
+            22.305
+          ],
+          "ev": 90.946,
+          "ev_ci": [
+            88.705,
+            92.948
+          ],
+          "zone_ci": [
+            100,
+            100
+          ],
+          "adj": 44.564,
+          "adj_ci": [
+            43.931,
+            44.999
+          ],
+          "within": 42.903,
+          "within_ci": [
+            42.004,
+            43.896
+          ]
+        },
+        {
+          "zone": 56.124,
+          "mph": "<92",
+          "n": 24241,
+          "swings": 12544,
+          "bip": 4832,
+          "swing": 51.747,
+          "swing_ci": [
+            50.821,
+            52.666
+          ],
+          "whiff": 19.731,
+          "whiff_ci": [
+            18.688,
+            20.789
+          ],
+          "ev": 87.413,
+          "ev_ci": [
+            86.923,
+            87.884
+          ],
+          "zone_ci": [
+            55.52,
+            56.738
+          ],
+          "adj": 0.533,
+          "adj_ci": [
+            -0.094,
+            1.175
+          ],
+          "within": 0.455,
+          "within_ci": [
+            -0.143,
+            1.084
+          ]
+        },
+        {
+          "zone": 55.316,
+          "mph": "92-94",
+          "n": 37729,
+          "swings": 19739,
+          "bip": 6773,
+          "swing": 52.318,
+          "swing_ci": [
+            51.605,
+            53.01
+          ],
+          "whiff": 23.299,
+          "whiff_ci": [
+            22.666,
+            24.009
+          ],
+          "ev": 87.399,
+          "ev_ci": [
+            87.026,
+            87.801
+          ],
+          "zone_ci": [
+            54.802,
+            55.844
+          ],
+          "adj": -0.148,
+          "adj_ci": [
+            -0.697,
+            0.422
+          ],
+          "within": 0.218,
+          "within_ci": [
+            -0.29,
+            0.711
+          ]
+        },
+        {
+          "zone": 55.809,
+          "mph": "94-96",
+          "n": 28931,
+          "swings": 15458,
+          "bip": 4873,
+          "swing": 53.431,
+          "swing_ci": [
+            52.696,
+            54.204
+          ],
+          "whiff": 26.459,
+          "whiff_ci": [
+            25.58,
+            27.38
+          ],
+          "ev": 87.235,
+          "ev_ci": [
+            86.733,
+            87.75
+          ],
+          "zone_ci": [
+            55.215,
+            56.403
+          ],
+          "adj": 0.676,
+          "adj_ci": [
+            0.013,
+            1.315
+          ],
+          "within": 0.528,
+          "within_ci": [
+            -0.037,
+            1.138
+          ]
+        },
+        {
+          "zone": 55.363,
+          "mph": "96-98",
+          "n": 8876,
+          "swings": 4778,
+          "bip": 1333,
+          "swing": 53.831,
+          "swing_ci": [
+            52.579,
+            55.133
+          ],
+          "whiff": 29.699,
+          "whiff_ci": [
+            28,
+            31.379
+          ],
+          "ev": 86.695,
+          "ev_ci": [
+            85.856,
+            87.567
+          ],
+          "zone_ci": [
+            54.245,
+            56.443
+          ],
+          "adj": 0.577,
+          "adj_ci": [
+            -0.658,
+            1.717
+          ],
+          "within": 0.226,
+          "within_ci": [
+            -0.881,
+            1.303
+          ]
+        },
+        {
+          "zone": 57.244,
+          "mph": "98+",
+          "n": 1270,
+          "swings": 702,
+          "bip": 199,
+          "swing": 55.276,
+          "swing_ci": [
+            51.709,
+            58.597
+          ],
+          "whiff": 32.906,
+          "whiff_ci": [
+            29.434,
+            37.21
+          ],
+          "ev": 86.212,
+          "ev_ci": [
+            83.716,
+            88.876
+          ],
+          "zone_ci": [
+            54.992,
+            59.536
+          ],
+          "adj": 3.456,
+          "adj_ci": [
+            0.846,
+            5.997
+          ],
+          "within": 1.87,
+          "within_ci": [
+            -0.825,
+            4.637
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locating_2025",
+      "pop": "pit2025",
+      "n": 873,
+      "cell": "zone % and its adjustments: adj = minus the league's rate for the pitch type x count; within = also minus the pitcher's own season offset; by count, by the batter's chase tercile (cuts 25.2 / 30.5 %, n 416 batters), runners, walks earlier in the game",
+      "count": [
+        {
+          "key": "0-0",
+          "n": 182662,
+          "swings": 57685,
+          "bip": 20686,
+          "share": 25.73,
+          "share_ci": [
+            25.632,
+            25.832
+          ],
+          "swing": 31.58,
+          "swing_ci": [
+            31.203,
+            31.912
+          ],
+          "whiff": 26.542,
+          "whiff_ci": [
+            26.01,
+            27.135
+          ],
+          "xwcon": 0.387,
+          "xwcon_ci": [
+            0.381,
+            0.393
+          ],
+          "rv100": -0.034,
+          "rv100_ci": [
+            -0.12,
+            0.05
+          ],
+          "ev": 88.511,
+          "ev_ci": [
+            88.238,
+            88.769
+          ],
+          "zone": 55.092,
+          "zone_ci": [
+            54.716,
+            55.474
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.389,
+            0.375
+          ],
+          "within": -0.055,
+          "within_ci": [
+            -0.308,
+            0.214
+          ]
+        },
+        {
+          "key": "0-1",
+          "n": 92234,
+          "swings": 45122,
+          "bip": 15964,
+          "share": 12.992,
+          "share_ci": [
+            12.906,
+            13.087
+          ],
+          "swing": 48.921,
+          "swing_ci": [
+            48.456,
+            49.405
+          ],
+          "whiff": 27.796,
+          "whiff_ci": [
+            27.169,
+            28.417
+          ],
+          "xwcon": 0.357,
+          "xwcon_ci": [
+            0.351,
+            0.362
+          ],
+          "rv100": -0.501,
+          "rv100_ci": [
+            -0.642,
+            -0.362
+          ],
+          "ev": 87.721,
+          "ev_ci": [
+            87.437,
+            87.991
+          ],
+          "zone": 46.108,
+          "zone_ci": [
+            45.642,
+            46.568
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.474,
+            0.478
+          ],
+          "within": -0.159,
+          "within_ci": [
+            -0.482,
+            0.201
+          ]
+        },
+        {
+          "key": "0-2",
+          "n": 47866,
+          "swings": 23920,
+          "bip": 8236,
+          "share": 6.743,
+          "share_ci": [
+            6.636,
+            6.843
+          ],
+          "swing": 49.973,
+          "swing_ci": [
+            49.284,
+            50.623
+          ],
+          "whiff": 28.14,
+          "whiff_ci": [
+            27.366,
+            28.934
+          ],
+          "xwcon": 0.332,
+          "xwcon_ci": [
+            0.325,
+            0.34
+          ],
+          "rv100": 0.753,
+          "rv100_ci": [
+            0.542,
+            0.947
+          ],
+          "ev": 86.749,
+          "ev_ci": [
+            86.409,
+            87.114
+          ],
+          "zone": 32.461,
+          "zone_ci": [
+            31.785,
+            33.19
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.659,
+            0.67
+          ],
+          "within": -0.328,
+          "within_ci": [
+            -0.964,
+            0.319
+          ]
+        },
+        {
+          "key": "1-0",
+          "n": 68976,
+          "swings": 29386,
+          "bip": 10826,
+          "share": 9.716,
+          "share_ci": [
+            9.629,
+            9.799
+          ],
+          "swing": 42.603,
+          "swing_ci": [
+            42.134,
+            43.113
+          ],
+          "whiff": 25.706,
+          "whiff_ci": [
+            25.007,
+            26.381
+          ],
+          "xwcon": 0.384,
+          "xwcon_ci": [
+            0.377,
+            0.392
+          ],
+          "rv100": 0.367,
+          "rv100_ci": [
+            0.213,
+            0.54
+          ],
+          "ev": 89.83,
+          "ev_ci": [
+            89.516,
+            90.173
+          ],
+          "zone": 56.311,
+          "zone_ci": [
+            55.863,
+            56.786
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.469,
+            0.47
+          ],
+          "within": 0.128,
+          "within_ci": [
+            -0.234,
+            0.501
+          ]
+        },
+        {
+          "key": "1-1",
+          "n": 71386,
+          "swings": 38860,
+          "bip": 14202,
+          "share": 10.056,
+          "share_ci": [
+            9.996,
+            10.117
+          ],
+          "swing": 54.436,
+          "swing_ci": [
+            53.993,
+            54.901
+          ],
+          "whiff": 25.875,
+          "whiff_ci": [
+            25.285,
+            26.451
+          ],
+          "xwcon": 0.37,
+          "xwcon_ci": [
+            0.364,
+            0.376
+          ],
+          "rv100": -0.284,
+          "rv100_ci": [
+            -0.454,
+            -0.113
+          ],
+          "ev": 88.744,
+          "ev_ci": [
+            88.468,
+            89.02
+          ],
+          "zone": 51.237,
+          "zone_ci": [
+            50.695,
+            51.761
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.544,
+            0.498
+          ],
+          "within": 0.048,
+          "within_ci": [
+            -0.361,
+            0.403
+          ]
+        },
+        {
+          "key": "1-2",
+          "n": 69621,
+          "swings": 39743,
+          "bip": 14055,
+          "share": 9.807,
+          "share_ci": [
+            9.708,
+            9.906
+          ],
+          "swing": 57.085,
+          "swing_ci": [
+            56.563,
+            57.612
+          ],
+          "whiff": 26.45,
+          "whiff_ci": [
+            25.774,
+            27.095
+          ],
+          "xwcon": 0.341,
+          "xwcon_ci": [
+            0.336,
+            0.347
+          ],
+          "rv100": 0.137,
+          "rv100_ci": [
+            -0.046,
+            0.317
+          ],
+          "ev": 87.392,
+          "ev_ci": [
+            87.124,
+            87.662
+          ],
+          "zone": 38.524,
+          "zone_ci": [
+            37.953,
+            39.112
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.581,
+            0.587
+          ],
+          "within": -0.166,
+          "within_ci": [
+            -0.626,
+            0.311
+          ]
+        },
+        {
+          "key": "2-0",
+          "n": 23219,
+          "swings": 9483,
+          "bip": 3709,
+          "share": 3.271,
+          "share_ci": [
+            3.216,
+            3.323
+          ],
+          "swing": 40.842,
+          "swing_ci": [
+            40.093,
+            41.634
+          ],
+          "whiff": 22.356,
+          "whiff_ci": [
+            21.41,
+            23.317
+          ],
+          "xwcon": 0.412,
+          "xwcon_ci": [
+            0.398,
+            0.427
+          ],
+          "rv100": -0.828,
+          "rv100_ci": [
+            -1.1,
+            -0.546
+          ],
+          "ev": 91.92,
+          "ev_ci": [
+            91.413,
+            92.417
+          ],
+          "zone": 60.136,
+          "zone_ci": [
+            59.404,
+            60.906
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.704,
+            0.728
+          ],
+          "within": 0.311,
+          "within_ci": [
+            -0.367,
+            1.023
+          ]
+        },
+        {
+          "key": "2-1",
+          "n": 36654,
+          "swings": 21337,
+          "bip": 8247,
+          "share": 5.163,
+          "share_ci": [
+            5.1,
+            5.225
+          ],
+          "swing": 58.212,
+          "swing_ci": [
+            57.654,
+            58.73
+          ],
+          "whiff": 23.124,
+          "whiff_ci": [
+            22.452,
+            23.787
+          ],
+          "xwcon": 0.384,
+          "xwcon_ci": [
+            0.375,
+            0.392
+          ],
+          "rv100": -0.272,
+          "rv100_ci": [
+            -0.525,
+            -0.01
+          ],
+          "ev": 90.653,
+          "ev_ci": [
+            90.34,
+            90.99
+          ],
+          "zone": 57.917,
+          "zone_ci": [
+            57.352,
+            58.452
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.548,
+            0.54
+          ],
+          "within": 0.261,
+          "within_ci": [
+            -0.244,
+            0.733
+          ]
+        },
+        {
+          "key": "2-2",
+          "n": 59416,
+          "swings": 38147,
+          "bip": 14216,
+          "share": 8.37,
+          "share_ci": [
+            8.284,
+            8.454
+          ],
+          "swing": 64.203,
+          "swing_ci": [
+            63.753,
+            64.669
+          ],
+          "whiff": 23.716,
+          "whiff_ci": [
+            23.135,
+            24.327
+          ],
+          "xwcon": 0.35,
+          "xwcon_ci": [
+            0.343,
+            0.355
+          ],
+          "rv100": -0.137,
+          "rv100_ci": [
+            -0.379,
+            0.091
+          ],
+          "ev": 88.309,
+          "ev_ci": [
+            88.07,
+            88.559
+          ],
+          "zone": 47.635,
+          "zone_ci": [
+            47.062,
+            48.162
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.534,
+            0.513
+          ],
+          "within": 0.043,
+          "within_ci": [
+            -0.36,
+            0.445
+          ]
+        },
+        {
+          "key": "3-0",
+          "n": 7143,
+          "swings": 591,
+          "bip": 260,
+          "share": 1.006,
+          "share_ci": [
+            0.976,
+            1.036
+          ],
+          "swing": 8.274,
+          "swing_ci": [
+            7.622,
+            8.931
+          ],
+          "whiff": 18.613,
+          "whiff_ci": [
+            15.463,
+            22.102
+          ],
+          "xwcon": 0.479,
+          "xwcon_ci": [
+            0.416,
+            0.553
+          ],
+          "rv100": 0.474,
+          "rv100_ci": [
+            0.138,
+            0.883
+          ],
+          "ev": 95.209,
+          "ev_ci": [
+            93.267,
+            96.998
+          ],
+          "zone": 62.957,
+          "zone_ci": [
+            61.84,
+            64.069
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -1.114,
+            1.113
+          ],
+          "within": 0.486,
+          "within_ci": [
+            -0.644,
+            1.622
+          ]
+        },
+        {
+          "key": "3-1",
+          "n": 14930,
+          "swings": 8048,
+          "bip": 3247,
+          "share": 2.103,
+          "share_ci": [
+            2.061,
+            2.145
+          ],
+          "swing": 53.905,
+          "swing_ci": [
+            53.046,
+            54.71
+          ],
+          "whiff": 19.595,
+          "whiff_ci": [
+            18.619,
+            20.56
+          ],
+          "xwcon": 0.419,
+          "xwcon_ci": [
+            0.405,
+            0.435
+          ],
+          "rv100": 0.353,
+          "rv100_ci": [
+            -0.101,
+            0.896
+          ],
+          "ev": 92.854,
+          "ev_ci": [
+            92.414,
+            93.302
+          ],
+          "zone": 62.739,
+          "zone_ci": [
+            61.897,
+            63.629
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.854,
+            0.88
+          ],
+          "within": 0.448,
+          "within_ci": [
+            -0.455,
+            1.296
+          ]
+        },
+        {
+          "key": "3-2",
+          "n": 35802,
+          "swings": 25272,
+          "bip": 10242,
+          "share": 5.043,
+          "share_ci": [
+            4.962,
+            5.127
+          ],
+          "swing": 70.588,
+          "swing_ci": [
+            70.014,
+            71.197
+          ],
+          "whiff": 19.444,
+          "whiff_ci": [
+            18.86,
+            20.061
+          ],
+          "xwcon": 0.38,
+          "xwcon_ci": [
+            0.373,
+            0.388
+          ],
+          "rv100": 0.2,
+          "rv100_ci": [
+            -0.184,
+            0.57
+          ],
+          "ev": 90.286,
+          "ev_ci": [
+            89.977,
+            90.566
+          ],
+          "zone": 59.888,
+          "zone_ci": [
+            59.255,
+            60.508
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.599,
+            0.6
+          ],
+          "within": 0.286,
+          "within_ci": [
+            -0.288,
+            0.885
+          ]
+        }
+      ],
+      "chase": [
+        {
+          "key": "low",
+          "n": 230683,
+          "swings": 99357,
+          "bip": 37926,
+          "share": 32.495,
+          "share_ci": [
+            32.22,
+            32.769
+          ],
+          "swing": 43.071,
+          "swing_ci": [
+            42.782,
+            43.349
+          ],
+          "whiff": 23.275,
+          "whiff_ci": [
+            22.782,
+            23.753
+          ],
+          "xwcon": 0.373,
+          "xwcon_ci": [
+            0.369,
+            0.378
+          ],
+          "rv100": 0.247,
+          "rv100_ci": [
+            0.143,
+            0.358
+          ],
+          "ev": 89.13,
+          "ev_ci": [
+            88.932,
+            89.323
+          ],
+          "zone": 51.494,
+          "zone_ci": [
+            51.198,
+            51.787
+          ],
+          "adj": 0.301,
+          "adj_ci": [
+            -0.007,
+            0.62
+          ],
+          "within": 0.29,
+          "within_ci": [
+            0.124,
+            0.458
+          ]
+        },
+        {
+          "key": "mid",
+          "n": 224553,
+          "swings": 107062,
+          "bip": 38974,
+          "share": 31.631,
+          "share_ci": [
+            31.345,
+            31.939
+          ],
+          "swing": 47.678,
+          "swing_ci": [
+            47.379,
+            47.982
+          ],
+          "whiff": 25.64,
+          "whiff_ci": [
+            25.165,
+            26.137
+          ],
+          "xwcon": 0.376,
+          "xwcon_ci": [
+            0.372,
+            0.38
+          ],
+          "rv100": 0.054,
+          "rv100_ci": [
+            -0.049,
+            0.157
+          ],
+          "ev": 89.199,
+          "ev_ci": [
+            89.026,
+            89.363
+          ],
+          "zone": 50.681,
+          "zone_ci": [
+            50.355,
+            50.995
+          ],
+          "adj": 0.025,
+          "adj_ci": [
+            -0.32,
+            0.374
+          ],
+          "within": 0.026,
+          "within_ci": [
+            -0.148,
+            0.19
+          ]
+        },
+        {
+          "key": "high",
+          "n": 202276,
+          "swings": 105884,
+          "bip": 38412,
+          "share": 28.493,
+          "share_ci": [
+            28.159,
+            28.821
+          ],
+          "swing": 52.346,
+          "swing_ci": [
+            52.04,
+            52.666
+          ],
+          "whiff": 25.846,
+          "whiff_ci": [
+            25.351,
+            26.327
+          ],
+          "xwcon": 0.365,
+          "xwcon_ci": [
+            0.361,
+            0.369
+          ],
+          "rv100": -0.125,
+          "rv100_ci": [
+            -0.245,
+            -0.012
+          ],
+          "ev": 88.585,
+          "ev_ci": [
+            88.393,
+            88.775
+          ],
+          "zone": 49.478,
+          "zone_ci": [
+            49.172,
+            49.818
+          ],
+          "adj": -0.716,
+          "adj_ci": [
+            -1.055,
+            -0.38
+          ],
+          "within": -0.712,
+          "within_ci": [
+            -0.912,
+            -0.518
+          ]
+        }
+      ],
+      "runners": [
+        {
+          "key": "empty",
+          "n": 406308,
+          "swings": 190349,
+          "bip": 70345,
+          "share": 57.234,
+          "share_ci": [
+            56.723,
+            57.757
+          ],
+          "swing": 46.848,
+          "swing_ci": [
+            46.562,
+            47.137
+          ],
+          "whiff": 25.044,
+          "whiff_ci": [
+            24.597,
+            25.523
+          ],
+          "xwcon": 0.372,
+          "xwcon_ci": [
+            0.369,
+            0.376
+          ],
+          "rv100": -0.108,
+          "rv100_ci": [
+            -0.188,
+            -0.024
+          ],
+          "ev": 89.335,
+          "ev_ci": [
+            89.189,
+            89.488
+          ],
+          "zone": 51.274,
+          "zone_ci": [
+            50.993,
+            51.561
+          ],
+          "adj": 0.615,
+          "adj_ci": [
+            0.313,
+            0.909
+          ],
+          "within": 0.511,
+          "within_ci": [
+            0.39,
+            0.628
+          ]
+        },
+        {
+          "key": "on",
+          "n": 303601,
+          "swings": 147245,
+          "bip": 53545,
+          "share": 42.766,
+          "share_ci": [
+            42.243,
+            43.277
+          ],
+          "swing": 48.5,
+          "swing_ci": [
+            48.203,
+            48.784
+          ],
+          "whiff": 25.628,
+          "whiff_ci": [
+            25.157,
+            26.088
+          ],
+          "xwcon": 0.364,
+          "xwcon_ci": [
+            0.36,
+            0.367
+          ],
+          "rv100": 0.068,
+          "rv100_ci": [
+            -0.022,
+            0.159
+          ],
+          "ev": 88.111,
+          "ev_ci": [
+            87.937,
+            88.288
+          ],
+          "zone": 49.869,
+          "zone_ci": [
+            49.551,
+            50.178
+          ],
+          "adj": -0.823,
+          "adj_ci": [
+            -1.155,
+            -0.494
+          ],
+          "within": -0.684,
+          "within_ci": [
+            -0.843,
+            -0.52
+          ]
+        }
+      ],
+      "walks": [
+        {
+          "key": "0",
+          "n": 431671,
+          "swings": 204442,
+          "bip": 74308,
+          "share": 60.807,
+          "share_ci": [
+            59.418,
+            62.428
+          ],
+          "swing": 47.361,
+          "swing_ci": [
+            47.079,
+            47.632
+          ],
+          "whiff": 25.751,
+          "whiff_ci": [
+            25.296,
+            26.217
+          ],
+          "xwcon": 0.368,
+          "xwcon_ci": [
+            0.365,
+            0.371
+          ],
+          "rv100": -0.118,
+          "rv100_ci": [
+            -0.197,
+            -0.04
+          ],
+          "ev": 88.799,
+          "ev_ci": [
+            88.648,
+            88.957
+          ],
+          "zone": 50.779,
+          "zone_ci": [
+            50.486,
+            51.063
+          ],
+          "adj": 0.007,
+          "adj_ci": [
+            -0.294,
+            0.309
+          ],
+          "within": -0.114,
+          "within_ci": [
+            -0.205,
+            -0.017
+          ]
+        },
+        {
+          "key": "1",
+          "n": 177763,
+          "swings": 84931,
+          "bip": 31347,
+          "share": 25.04,
+          "share_ci": [
+            24.3,
+            25.773
+          ],
+          "swing": 47.778,
+          "swing_ci": [
+            47.453,
+            48.11
+          ],
+          "whiff": 24.999,
+          "whiff_ci": [
+            24.521,
+            25.475
+          ],
+          "xwcon": 0.369,
+          "xwcon_ci": [
+            0.365,
+            0.373
+          ],
+          "rv100": 0.055,
+          "rv100_ci": [
+            -0.052,
+            0.176
+          ],
+          "ev": 88.72,
+          "ev_ci": [
+            88.528,
+            88.909
+          ],
+          "zone": 50.487,
+          "zone_ci": [
+            50.144,
+            50.804
+          ],
+          "adj": -0.071,
+          "adj_ci": [
+            -0.442,
+            0.262
+          ],
+          "within": 0.03,
+          "within_ci": [
+            -0.181,
+            0.225
+          ]
+        },
+        {
+          "key": "2",
+          "n": 100475,
+          "swings": 48221,
+          "bip": 18235,
+          "share": 14.153,
+          "share_ci": [
+            13.092,
+            15.141
+          ],
+          "swing": 47.993,
+          "swing_ci": [
+            47.603,
+            48.351
+          ],
+          "whiff": 23.911,
+          "whiff_ci": [
+            23.242,
+            24.606
+          ],
+          "xwcon": 0.37,
+          "xwcon_ci": [
+            0.365,
+            0.376
+          ],
+          "rv100": 0.176,
+          "rv100_ci": [
+            0.024,
+            0.323
+          ],
+          "ev": 88.963,
+          "ev_ci": [
+            88.708,
+            89.236
+          ],
+          "zone": 50.549,
+          "zone_ci": [
+            50.1,
+            50.959
+          ],
+          "adj": 0.095,
+          "adj_ci": [
+            -0.37,
+            0.539
+          ],
+          "within": 0.438,
+          "within_ci": [
+            0.165,
+            0.72
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locating_engine",
+      "pop": "engine",
+      "n": 607,
+      "cell": "zone % and its adjustments: adj = minus the league's rate for the pitch type x count; within = also minus the pitcher's own season offset; by count, by the batter's chase tercile (cuts 25.5 / 30.1 %, n 373), runners, walks earlier in the game",
+      "count": [
+        {
+          "key": "0-0",
+          "n": 184120,
+          "swings": 59443,
+          "bip": 22248,
+          "share": 25.909,
+          "share_ci": [
+            25.802,
+            26.023
+          ],
+          "swing": 32.285,
+          "swing_ci": [
+            32,
+            32.584
+          ],
+          "whiff": 24.005,
+          "whiff_ci": [
+            23.515,
+            24.554
+          ],
+          "ev": 90.579,
+          "ev_ci": [
+            90.347,
+            90.782
+          ],
+          "zone": 55.411,
+          "zone_ci": [
+            54.937,
+            55.907
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.46,
+            0.467
+          ],
+          "within": -0.082,
+          "within_ci": [
+            -0.359,
+            0.197
+          ]
+        },
+        {
+          "key": "0-1",
+          "n": 92601,
+          "swings": 44893,
+          "bip": 15123,
+          "share": 13.031,
+          "share_ci": [
+            12.913,
+            13.155
+          ],
+          "swing": 48.48,
+          "swing_ci": [
+            48.074,
+            48.873
+          ],
+          "whiff": 28.002,
+          "whiff_ci": [
+            27.427,
+            28.57
+          ],
+          "ev": 89.673,
+          "ev_ci": [
+            89.401,
+            89.916
+          ],
+          "zone": 43.551,
+          "zone_ci": [
+            43.085,
+            44.047
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.414,
+            0.494
+          ],
+          "within": -0.232,
+          "within_ci": [
+            -0.558,
+            0.074
+          ]
+        },
+        {
+          "key": "0-2",
+          "n": 50236,
+          "swings": 27107,
+          "bip": 9364,
+          "share": 7.069,
+          "share_ci": [
+            6.943,
+            7.202
+          ],
+          "swing": 53.959,
+          "swing_ci": [
+            53.317,
+            54.575
+          ],
+          "whiff": 27.849,
+          "whiff_ci": [
+            27.078,
+            28.688
+          ],
+          "ev": 86.354,
+          "ev_ci": [
+            85.993,
+            86.675
+          ],
+          "zone": 31.925,
+          "zone_ci": [
+            31.293,
+            32.535
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.557,
+            0.591
+          ],
+          "within": -0.396,
+          "within_ci": [
+            -0.851,
+            0.086
+          ]
+        },
+        {
+          "key": "1-0",
+          "n": 68972,
+          "swings": 30521,
+          "bip": 11333,
+          "share": 9.706,
+          "share_ci": [
+            9.605,
+            9.797
+          ],
+          "swing": 44.251,
+          "swing_ci": [
+            43.85,
+            44.658
+          ],
+          "whiff": 23.997,
+          "whiff_ci": [
+            23.336,
+            24.671
+          ],
+          "ev": 90.65,
+          "ev_ci": [
+            90.405,
+            90.925
+          ],
+          "zone": 55.212,
+          "zone_ci": [
+            54.773,
+            55.683
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.408,
+            0.416
+          ],
+          "within": 0.187,
+          "within_ci": [
+            -0.167,
+            0.533
+          ]
+        },
+        {
+          "key": "1-1",
+          "n": 70317,
+          "swings": 37727,
+          "bip": 13444,
+          "share": 9.895,
+          "share_ci": [
+            9.836,
+            9.957
+          ],
+          "swing": 53.653,
+          "swing_ci": [
+            53.196,
+            54.099
+          ],
+          "whiff": 26.257,
+          "whiff_ci": [
+            25.615,
+            26.911
+          ],
+          "ev": 89.964,
+          "ev_ci": [
+            89.651,
+            90.25
+          ],
+          "zone": 49.449,
+          "zone_ci": [
+            48.921,
+            49.977
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.489,
+            0.487
+          ],
+          "within": 0.033,
+          "within_ci": [
+            -0.316,
+            0.398
+          ]
+        },
+        {
+          "key": "1-2",
+          "n": 67940,
+          "swings": 39327,
+          "bip": 14154,
+          "share": 9.56,
+          "share_ci": [
+            9.458,
+            9.665
+          ],
+          "swing": 57.885,
+          "swing_ci": [
+            57.339,
+            58.417
+          ],
+          "whiff": 26.231,
+          "whiff_ci": [
+            25.612,
+            26.87
+          ],
+          "ev": 86.811,
+          "ev_ci": [
+            86.526,
+            87.102
+          ],
+          "zone": 37.217,
+          "zone_ci": [
+            36.63,
+            37.789
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.522,
+            0.529
+          ],
+          "within": -0.155,
+          "within_ci": [
+            -0.577,
+            0.262
+          ]
+        },
+        {
+          "key": "2-0",
+          "n": 24057,
+          "swings": 10533,
+          "bip": 4024,
+          "share": 3.385,
+          "share_ci": [
+            3.319,
+            3.447
+          ],
+          "swing": 43.784,
+          "swing_ci": [
+            43.104,
+            44.354
+          ],
+          "whiff": 21.808,
+          "whiff_ci": [
+            20.998,
+            22.777
+          ],
+          "ev": 91.543,
+          "ev_ci": [
+            91.134,
+            91.962
+          ],
+          "zone": 59.97,
+          "zone_ci": [
+            59.338,
+            60.62
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.631,
+            0.629
+          ],
+          "within": 0.372,
+          "within_ci": [
+            -0.212,
+            0.951
+          ]
+        },
+        {
+          "key": "2-1",
+          "n": 36826,
+          "swings": 21792,
+          "bip": 8080,
+          "share": 5.182,
+          "share_ci": [
+            5.113,
+            5.248
+          ],
+          "swing": 59.176,
+          "swing_ci": [
+            58.609,
+            59.705
+          ],
+          "whiff": 23.857,
+          "whiff_ci": [
+            23.175,
+            24.533
+          ],
+          "ev": 90.649,
+          "ev_ci": [
+            90.327,
+            90.943
+          ],
+          "zone": 57.106,
+          "zone_ci": [
+            56.458,
+            57.728
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.594,
+            0.601
+          ],
+          "within": 0.282,
+          "within_ci": [
+            -0.211,
+            0.788
+          ]
+        },
+        {
+          "key": "2-2",
+          "n": 57197,
+          "swings": 36554,
+          "bip": 14221,
+          "share": 8.049,
+          "share_ci": [
+            7.97,
+            8.127
+          ],
+          "swing": 63.909,
+          "swing_ci": [
+            63.408,
+            64.418
+          ],
+          "whiff": 22.848,
+          "whiff_ci": [
+            22.247,
+            23.489
+          ],
+          "ev": 87.867,
+          "ev_ci": [
+            87.614,
+            88.136
+          ],
+          "zone": 47.371,
+          "zone_ci": [
+            46.857,
+            47.886
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.464,
+            0.463
+          ],
+          "within": 0.125,
+          "within_ci": [
+            -0.265,
+            0.488
+          ]
+        },
+        {
+          "key": "3-0",
+          "n": 7717,
+          "swings": 758,
+          "bip": 310,
+          "share": 1.086,
+          "share_ci": [
+            1.058,
+            1.116
+          ],
+          "swing": 9.822,
+          "swing_ci": [
+            9.148,
+            10.453
+          ],
+          "whiff": 17.942,
+          "whiff_ci": [
+            15.284,
+            20.828
+          ],
+          "ev": 92.318,
+          "ev_ci": [
+            91.107,
+            93.495
+          ],
+          "zone": 62.33,
+          "zone_ci": [
+            61.314,
+            63.314
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -1.044,
+            0.978
+          ],
+          "within": 0.507,
+          "within_ci": [
+            -0.55,
+            1.506
+          ]
+        },
+        {
+          "key": "3-1",
+          "n": 15554,
+          "swings": 8669,
+          "bip": 3276,
+          "share": 2.189,
+          "share_ci": [
+            2.137,
+            2.24
+          ],
+          "swing": 55.735,
+          "swing_ci": [
+            54.911,
+            56.53
+          ],
+          "whiff": 22.159,
+          "whiff_ci": [
+            21.254,
+            23.066
+          ],
+          "ev": 90.867,
+          "ev_ci": [
+            90.4,
+            91.334
+          ],
+          "zone": 61.27,
+          "zone_ci": [
+            60.496,
+            62.08
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.775,
+            0.754
+          ],
+          "within": 0.498,
+          "within_ci": [
+            -0.245,
+            1.266
+          ]
+        },
+        {
+          "key": "3-2",
+          "n": 35106,
+          "swings": 24671,
+          "bip": 10147,
+          "share": 4.94,
+          "share_ci": [
+            4.855,
+            5.027
+          ],
+          "swing": 70.276,
+          "swing_ci": [
+            69.762,
+            70.8
+          ],
+          "whiff": 19.825,
+          "whiff_ci": [
+            19.248,
+            20.424
+          ],
+          "ev": 89.194,
+          "ev_ci": [
+            88.949,
+            89.457
+          ],
+          "zone": 59.99,
+          "zone_ci": [
+            59.383,
+            60.573
+          ],
+          "adj": 0,
+          "adj_ci": [
+            -0.543,
+            0.522
+          ],
+          "within": 0.389,
+          "within_ci": [
+            -0.17,
+            0.933
+          ]
+        }
+      ],
+      "chase": [
+        {
+          "key": "low",
+          "n": 251737,
+          "swings": 112012,
+          "bip": 41279,
+          "share": 35.424,
+          "share_ci": [
+            35.084,
+            35.763
+          ],
+          "swing": 44.496,
+          "swing_ci": [
+            44.195,
+            44.806
+          ],
+          "whiff": 24.786,
+          "whiff_ci": [
+            24.331,
+            25.286
+          ],
+          "ev": 90.024,
+          "ev_ci": [
+            89.838,
+            90.212
+          ],
+          "zone": 50.218,
+          "zone_ci": [
+            49.894,
+            50.552
+          ],
+          "adj": -0.085,
+          "adj_ci": [
+            -0.409,
+            0.259
+          ],
+          "within": -0.118,
+          "within_ci": [
+            -0.269,
+            0.037
+          ]
+        },
+        {
+          "key": "mid",
+          "n": 224701,
+          "swings": 107358,
+          "bip": 40248,
+          "share": 31.619,
+          "share_ci": [
+            31.333,
+            31.904
+          ],
+          "swing": 47.778,
+          "swing_ci": [
+            47.48,
+            48.062
+          ],
+          "whiff": 23.806,
+          "whiff_ci": [
+            23.351,
+            24.333
+          ],
+          "ev": 89.448,
+          "ev_ci": [
+            89.244,
+            89.638
+          ],
+          "zone": 49.953,
+          "zone_ci": [
+            49.62,
+            50.295
+          ],
+          "adj": 0.082,
+          "adj_ci": [
+            -0.23,
+            0.421
+          ],
+          "within": 0.085,
+          "within_ci": [
+            -0.073,
+            0.247
+          ]
+        },
+        {
+          "key": "high",
+          "n": 212529,
+          "swings": 111653,
+          "bip": 40187,
+          "share": 29.907,
+          "share_ci": [
+            29.638,
+            30.185
+          ],
+          "swing": 52.535,
+          "swing_ci": [
+            52.246,
+            52.823
+          ],
+          "whiff": 25.742,
+          "whiff_ci": [
+            25.242,
+            26.243
+          ],
+          "ev": 88.702,
+          "ev_ci": [
+            88.514,
+            88.911
+          ],
+          "zone": 49.448,
+          "zone_ci": [
+            49.093,
+            49.825
+          ],
+          "adj": 0.014,
+          "adj_ci": [
+            -0.33,
+            0.387
+          ],
+          "within": 0.036,
+          "within_ci": [
+            -0.131,
+            0.188
+          ]
+        }
+      ],
+      "runners": [
+        {
+          "key": "empty",
+          "n": 395886,
+          "swings": 190880,
+          "bip": 69745,
+          "share": 55.708,
+          "share_ci": [
+            55.205,
+            56.227
+          ],
+          "swing": 48.216,
+          "swing_ci": [
+            47.944,
+            48.507
+          ],
+          "whiff": 24.955,
+          "whiff_ci": [
+            24.512,
+            25.453
+          ],
+          "ev": 89.312,
+          "ev_ci": [
+            89.134,
+            89.488
+          ],
+          "zone": 49.87,
+          "zone_ci": [
+            49.529,
+            50.226
+          ],
+          "adj": -0.01,
+          "adj_ci": [
+            -0.316,
+            0.323
+          ],
+          "within": -0.13,
+          "within_ci": [
+            -0.234,
+            -0.037
+          ]
+        },
+        {
+          "key": "on",
+          "n": 314757,
+          "swings": 151115,
+          "bip": 55979,
+          "share": 44.292,
+          "share_ci": [
+            43.773,
+            44.795
+          ],
+          "swing": 48.01,
+          "swing_ci": [
+            47.737,
+            48.292
+          ],
+          "whiff": 24.549,
+          "whiff_ci": [
+            24.113,
+            25.024
+          ],
+          "ev": 89.285,
+          "ev_ci": [
+            89.098,
+            89.471
+          ],
+          "zone": 49.895,
+          "zone_ci": [
+            49.574,
+            50.205
+          ],
+          "adj": 0.013,
+          "adj_ci": [
+            -0.299,
+            0.331
+          ],
+          "within": 0.164,
+          "within_ci": [
+            0.047,
+            0.292
+          ]
+        }
+      ],
+      "walks": [
+        {
+          "key": "0",
+          "n": 428066,
+          "swings": 207171,
+          "bip": 74929,
+          "share": 60.236,
+          "share_ci": [
+            58.783,
+            61.957
+          ],
+          "swing": 48.397,
+          "swing_ci": [
+            48.136,
+            48.65
+          ],
+          "whiff": 25.301,
+          "whiff_ci": [
+            24.854,
+            25.778
+          ],
+          "ev": 89.378,
+          "ev_ci": [
+            89.195,
+            89.542
+          ],
+          "zone": 49.964,
+          "zone_ci": [
+            49.663,
+            50.286
+          ],
+          "adj": 0.022,
+          "adj_ci": [
+            -0.266,
+            0.34
+          ],
+          "within": -0.028,
+          "within_ci": [
+            -0.11,
+            0.049
+          ]
+        },
+        {
+          "key": "1",
+          "n": 176765,
+          "swings": 84982,
+          "bip": 31797,
+          "share": 24.874,
+          "share_ci": [
+            24.167,
+            25.554
+          ],
+          "swing": 48.076,
+          "swing_ci": [
+            47.759,
+            48.401
+          ],
+          "whiff": 24.32,
+          "whiff_ci": [
+            23.812,
+            24.88
+          ],
+          "ev": 89.172,
+          "ev_ci": [
+            88.941,
+            89.386
+          ],
+          "zone": 49.844,
+          "zone_ci": [
+            49.488,
+            50.226
+          ],
+          "adj": 0.023,
+          "adj_ci": [
+            -0.33,
+            0.399
+          ],
+          "within": -0.015,
+          "within_ci": [
+            -0.214,
+            0.169
+          ]
+        },
+        {
+          "key": "2",
+          "n": 105812,
+          "swings": 49842,
+          "bip": 18998,
+          "share": 14.89,
+          "share_ci": [
+            13.73,
+            15.963
+          ],
+          "swing": 47.104,
+          "swing_ci": [
+            46.719,
+            47.525
+          ],
+          "whiff": 23.368,
+          "whiff_ci": [
+            22.731,
+            23.995
+          ],
+          "ev": 89.208,
+          "ev_ci": [
+            88.933,
+            89.475
+          ],
+          "zone": 49.611,
+          "zone_ci": [
+            49.15,
+            50.09
+          ],
+          "adj": -0.128,
+          "adj_ci": [
+            -0.595,
+            0.377
+          ],
+          "within": 0.139,
+          "within_ci": [
+            -0.116,
+            0.399
+          ]
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "L2.command.zone_share.fb.heart",
+      "layer": 2,
+      "rating": "Command / locating layer",
+      "kind": "share",
+      "stat": "fastball share in the heart, %, 2025",
+      "pop": "pit2025",
+      "n": 124260,
+      "value": 31.897,
+      "ci": [
+        31.592,
+        32.206
+      ]
+    },
+    {
+      "id": "L2.command.zone_share.fb.shadow",
+      "layer": 2,
+      "rating": "Command / locating layer",
+      "kind": "share",
+      "stat": "fastball share in the shadow, %, 2025",
+      "pop": "pit2025",
+      "n": 173256,
+      "value": 44.474,
+      "ci": [
+        44.281,
+        44.682
+      ]
+    },
+    {
+      "id": "L2.command.zone_share.fb.chase",
+      "layer": 2,
+      "rating": "Command / locating layer",
+      "kind": "share",
+      "stat": "fastball share in the chase, %, 2025",
+      "pop": "pit2025",
+      "n": 73128,
+      "value": 18.772,
+      "ci": [
+        18.562,
+        18.991
+      ]
+    },
+    {
+      "id": "L2.command.zone_share.fb.waste",
+      "layer": 2,
+      "rating": "Command / locating layer",
+      "kind": "share",
+      "stat": "fastball share in the waste, %, 2025",
+      "pop": "pit2025",
+      "n": 18925,
+      "value": 4.858,
+      "ci": [
+        4.716,
+        5.002
+      ]
+    },
+    {
+      "id": "L2.command.zone_share.brk.heart",
+      "layer": 2,
+      "rating": "Command / locating layer",
+      "kind": "share",
+      "stat": "breaking share in the heart, %, 2025",
+      "pop": "pit2025",
+      "n": 54630,
+      "value": 24.712,
+      "ci": [
+        24.325,
+        25.107
+      ]
+    },
+    {
+      "id": "L2.command.zone_share.brk.shadow",
+      "layer": 2,
+      "rating": "Command / locating layer",
+      "kind": "share",
+      "stat": "breaking share in the shadow, %, 2025",
+      "pop": "pit2025",
+      "n": 87891,
+      "value": 39.757,
+      "ci": [
+        39.456,
+        40.065
+      ]
+    },
+    {
+      "id": "L2.command.zone_share.brk.chase",
+      "layer": 2,
+      "rating": "Command / locating layer",
+      "kind": "share",
+      "stat": "breaking share in the chase, %, 2025",
+      "pop": "pit2025",
+      "n": 52971,
+      "value": 23.961,
+      "ci": [
+        23.652,
+        24.277
+      ]
+    },
+    {
+      "id": "L2.command.zone_share.brk.waste",
+      "layer": 2,
+      "rating": "Command / locating layer",
+      "kind": "share",
+      "stat": "breaking share in the waste, %, 2025",
+      "pop": "pit2025",
+      "n": 25578,
+      "value": 11.57,
+      "ci": [
+        11.207,
+        11.93
+      ]
+    },
+    {
+      "id": "L2.command.zone_share.off.heart",
+      "layer": 2,
+      "rating": "Command / locating layer",
+      "kind": "share",
+      "stat": "off-speed share in the heart, %, 2025",
+      "pop": "pit2025",
+      "n": 18190,
+      "value": 18.708,
+      "ci": [
+        18.074,
+        19.357
+      ]
+    },
+    {
+      "id": "L2.command.zone_share.off.shadow",
+      "layer": 2,
+      "rating": "Command / locating layer",
+      "kind": "share",
+      "stat": "off-speed share in the shadow, %, 2025",
+      "pop": "pit2025",
+      "n": 40633,
+      "value": 41.791,
+      "ci": [
+        41.257,
+        42.259
+      ]
+    },
+    {
+      "id": "L2.command.zone_share.off.chase",
+      "layer": 2,
+      "rating": "Command / locating layer",
+      "kind": "share",
+      "stat": "off-speed share in the chase, %, 2025",
+      "pop": "pit2025",
+      "n": 27532,
+      "value": 28.317,
+      "ci": [
+        27.783,
+        28.844
+      ]
+    },
+    {
+      "id": "L2.command.zone_share.off.waste",
+      "layer": 2,
+      "rating": "Command / locating layer",
+      "kind": "share",
+      "stat": "off-speed share in the waste, %, 2025",
+      "pop": "pit2025",
+      "n": 10874,
+      "value": 11.184,
+      "ci": [
+        10.7,
+        11.675
+      ]
+    },
+    {
+      "id": "L2.locating.zone_by_count.0-0",
+      "layer": 2,
+      "rating": "locating layer (CPU.pitch)",
+      "kind": "share",
+      "stat": "zone % at 0-0, 2025",
+      "pop": "pit2025",
+      "n": 182662,
+      "value": 55.092,
+      "ci": [
+        54.716,
+        55.474
+      ]
+    },
+    {
+      "id": "L2.locating.zone_by_count.0-1",
+      "layer": 2,
+      "rating": "locating layer (CPU.pitch)",
+      "kind": "share",
+      "stat": "zone % at 0-1, 2025",
+      "pop": "pit2025",
+      "n": 92234,
+      "value": 46.108,
+      "ci": [
+        45.642,
+        46.568
+      ]
+    },
+    {
+      "id": "L2.locating.zone_by_count.0-2",
+      "layer": 2,
+      "rating": "locating layer (CPU.pitch)",
+      "kind": "share",
+      "stat": "zone % at 0-2, 2025",
+      "pop": "pit2025",
+      "n": 47866,
+      "value": 32.461,
+      "ci": [
+        31.785,
+        33.19
+      ]
+    },
+    {
+      "id": "L2.locating.zone_by_count.1-0",
+      "layer": 2,
+      "rating": "locating layer (CPU.pitch)",
+      "kind": "share",
+      "stat": "zone % at 1-0, 2025",
+      "pop": "pit2025",
+      "n": 68976,
+      "value": 56.311,
+      "ci": [
+        55.863,
+        56.786
+      ]
+    },
+    {
+      "id": "L2.locating.zone_by_count.1-1",
+      "layer": 2,
+      "rating": "locating layer (CPU.pitch)",
+      "kind": "share",
+      "stat": "zone % at 1-1, 2025",
+      "pop": "pit2025",
+      "n": 71386,
+      "value": 51.237,
+      "ci": [
+        50.695,
+        51.761
+      ]
+    },
+    {
+      "id": "L2.locating.zone_by_count.1-2",
+      "layer": 2,
+      "rating": "locating layer (CPU.pitch)",
+      "kind": "share",
+      "stat": "zone % at 1-2, 2025",
+      "pop": "pit2025",
+      "n": 69621,
+      "value": 38.524,
+      "ci": [
+        37.953,
+        39.112
+      ]
+    },
+    {
+      "id": "L2.locating.zone_by_count.2-0",
+      "layer": 2,
+      "rating": "locating layer (CPU.pitch)",
+      "kind": "share",
+      "stat": "zone % at 2-0, 2025",
+      "pop": "pit2025",
+      "n": 23219,
+      "value": 60.136,
+      "ci": [
+        59.404,
+        60.906
+      ]
+    },
+    {
+      "id": "L2.locating.zone_by_count.2-1",
+      "layer": 2,
+      "rating": "locating layer (CPU.pitch)",
+      "kind": "share",
+      "stat": "zone % at 2-1, 2025",
+      "pop": "pit2025",
+      "n": 36654,
+      "value": 57.917,
+      "ci": [
+        57.352,
+        58.452
+      ]
+    },
+    {
+      "id": "L2.locating.zone_by_count.2-2",
+      "layer": 2,
+      "rating": "locating layer (CPU.pitch)",
+      "kind": "share",
+      "stat": "zone % at 2-2, 2025",
+      "pop": "pit2025",
+      "n": 59416,
+      "value": 47.635,
+      "ci": [
+        47.062,
+        48.162
+      ]
+    },
+    {
+      "id": "L2.locating.zone_by_count.3-0",
+      "layer": 2,
+      "rating": "locating layer (CPU.pitch)",
+      "kind": "share",
+      "stat": "zone % at 3-0, 2025",
+      "pop": "pit2025",
+      "n": 7143,
+      "value": 62.957,
+      "ci": [
+        61.84,
+        64.069
+      ]
+    },
+    {
+      "id": "L2.locating.zone_by_count.3-1",
+      "layer": 2,
+      "rating": "locating layer (CPU.pitch)",
+      "kind": "share",
+      "stat": "zone % at 3-1, 2025",
+      "pop": "pit2025",
+      "n": 14930,
+      "value": 62.739,
+      "ci": [
+        61.897,
+        63.629
+      ]
+    },
+    {
+      "id": "L2.locating.zone_by_count.3-2",
+      "layer": 2,
+      "rating": "locating layer (CPU.pitch)",
+      "kind": "share",
+      "stat": "zone % at 3-2, 2025",
+      "pop": "pit2025",
+      "n": 35802,
+      "value": 59.888,
+      "ci": [
+        59.255,
+        60.508
+      ]
+    },
+    {
+      "id": "L1.locating.adj_zone_sd",
+      "layer": 1,
+      "rating": "locating layer (zone % spread)",
+      "kind": "ladder",
+      "stat": "zone % adjusted for mix and count, pts, 2025 (SD 3.159)",
+      "pop": "q2025",
+      "n": 289,
+      "p": {
+        "5": -4.515,
+        "50": 0.311,
+        "95": 5.389
+      }
+    },
+    {
+      "id": "L1.command.scatter_ratio.brk_fb",
+      "layer": 1,
+      "rating": "Command",
+      "kind": "ratio (upper bound)",
+      "stat": "location spread brk/fb, strike-intent counts, 2025",
+      "pop": "pit2025",
+      "n": 253,
+      "value": 1.073,
+      "ci": [
+        1.056,
+        1.09
+      ]
+    },
+    {
+      "id": "L1.command.scatter_ratio.off_fb",
+      "layer": 1,
+      "rating": "Command",
+      "kind": "ratio (upper bound)",
+      "stat": "location spread off/fb, strike-intent counts, 2025",
+      "pop": "pit2025",
+      "n": 124,
+      "value": 1.074,
+      "ci": [
+        1.049,
+        1.099
+      ]
+    },
+    {
+      "id": "L1.command.scatter_ratio.brk_off",
+      "layer": 1,
+      "rating": "Command",
+      "kind": "ratio (upper bound)",
+      "stat": "location spread brk/off, strike-intent counts, 2025",
+      "pop": "pit2025",
+      "n": 77,
+      "value": 0.993,
+      "ci": [
+        0.955,
+        1.029
+      ]
+    },
+    {
+      "id": "L1.command.spread.fb",
+      "layer": 1,
+      "rating": "Command",
+      "kind": "ladder",
+      "stat": "fastball location spread per axis, ft, strike-intent counts, 2025 (scatter + intent; compare commandSd)",
+      "pop": "pit2025",
+      "n": 586,
+      "p": {
+        "5": 0.601,
+        "25": 0.659,
+        "50": 0.7,
+        "75": 0.748,
+        "95": 0.836
+      }
+    },
+    {
+      "id": "L1.command.spread.brk",
+      "layer": 1,
+      "rating": "Command",
+      "kind": "ladder",
+      "stat": "breaking location spread per axis, ft, strike-intent counts, 2025 (scatter + intent; compare commandSd)",
+      "pop": "pit2025",
+      "n": 262,
+      "p": {
+        "5": 0.615,
+        "25": 0.692,
+        "50": 0.751,
+        "75": 0.817,
+        "95": 0.912
+      }
+    },
+    {
+      "id": "L1.command.spread.off",
+      "layer": 1,
+      "rating": "Command",
+      "kind": "ladder",
+      "stat": "off-speed location spread per axis, ft, strike-intent counts, 2025 (scatter + intent; compare commandSd)",
+      "pop": "pit2025",
+      "n": 126,
+      "p": {
+        "5": 0.575,
+        "25": 0.674,
+        "50": 0.733,
+        "75": 0.796,
+        "95": 0.907
+      }
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-SCAT",
+      "question": "Is location scatter ordered breaking > off-speed > fastball (Part 2's brk > off > fb)?",
+      "rule": "location spread = pooled within-cell SD per axis (cells: pitch type x batter side; plate_x, and plate_z from the zone middle; feet) in the strike-intent counts 2-0, 3-0, 3-1, 2-1, each pitcher-class with 20+ degrees of freedom; ratio = geometric mean over pitchers of each pitcher's paired ratio; pass if brk/off and off/fb each have a 95% bootstrap interval (over pitchers) with lower end > 1 and n >= 150 pitchers (inconclusive: the intervals pass but an n is under 150; fail otherwise); 2025 decides, 2026 replicates by the same rule",
+      "consequence": "pass: Command scatter scales by class in the order brk > off > fb with the measured ratios as upper bounds (intent is not removed); fail: the order is not supported as stated; Phase 2 uses the measured ratios (bounds) for whatever order they show",
+      "value": 0.993,
+      "ci": [
+        0.955,
+        1.029
+      ],
+      "n": 77,
+      "also": {
+        "off/fb": {
+          "value": 1.074,
+          "ci": [
+            1.049,
+            1.099
+          ],
+          "median": 1.068,
+          "n": 124
+        },
+        "brk/fb": {
+          "value": 1.073,
+          "ci": [
+            1.056,
+            1.09
+          ],
+          "median": 1.066,
+          "n": 253
+        }
+      },
+      "season": 2025,
+      "verdict": "fail",
+      "replicated": true,
+      "value_2026": {
+        "brk/fb": {
+          "value": 1.09,
+          "ci": [
+            1.071,
+            1.109
+          ],
+          "median": 1.094,
+          "n": 257
+        },
+        "off/fb": {
+          "value": 1.079,
+          "ci": [
+            1.056,
+            1.103
+          ],
+          "median": 1.098,
+          "n": 123
+        },
+        "brk/off": {
+          "value": 1.001,
+          "ci": [
+            0.972,
+            1.032
+          ],
+          "median": 0.995,
+          "n": 80
+        }
+      }
+    },
+    {
+      "id": "G-AIM",
+      "question": "Does a repeatable per-pitcher zone tendency remain after mix, count, walks, location spread and stuff (is a hidden zone-intent scalar needed)?",
+      "rule": "zone % adjusted for mix and count (observed minus the league's rate by pitch type x count, points) per pitcher-season (250+ batters faced), OLS on walk %, location spread (strike-intent counts, all classes), fastball speed and whiff % per swing (the stuff fallback while X2 runs); pass if the residual passes \"a repeatable skill\" (split-half SB >= 0.40 with lower end > 0.15; year-to-year r >= 0.30 with lower end > 0.15 for 2024->25 and 2025->26; n >= 150) AND the residual is >= 25% of adjusted zone % variance in 2025 (1 - R^2 >= 0.25); inconclusive: the values pass but an n is under 150",
+      "consequence": "pass: the adaptive locating layer needs a hidden per-pitcher zone-intent scalar (not a shown tendency) to reproduce MLB's zone % spread; fail: zone % can come from Command, stuff and the situational rules alone",
+      "value": 0.769,
+      "ci": [
+        0.715,
+        0.818
+      ],
+      "n": 289,
+      "residual_share": 0.642,
+      "y2y": [
+        {
+          "from": 2024,
+          "to": 2025,
+          "r": 0.612,
+          "n": 163,
+          "ci": [
+            0.517,
+            0.699
+          ]
+        },
+        {
+          "from": 2025,
+          "to": 2026,
+          "r": 0.616,
+          "n": 172,
+          "ci": [
+            0.523,
+            0.695
+          ]
+        }
+      ],
+      "season": 2025,
+      "verdict": "pass",
+      "replicated": {
+        "season": 2026,
+        "value": 0.74,
+        "ci": [
+          0.666,
+          0.798
+        ],
+        "n": 277,
+        "verdict_2026": "pass",
+        "same_sign": true,
+        "same_class": true,
+        "passes": true,
+        "residual_share": 0.642,
+        "n_fit": 277,
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.612,
+            "n": 163,
+            "ci": [
+              0.522,
+              0.693
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.616,
+            "n": 172,
+            "ci": [
+              0.526,
+              0.692
+            ]
+          }
+        ],
+        "source": "P4.analyse and aimGate, season 2026 (same code and seed)"
+      }
+    }
+  ],
+  "notes": [
+    "Every estimate carries n: pitchers or pitcher-seasons for ratios, fits and reliabilities; pitches for table cells (swings and balls in play beside them).",
+    "Stuff in G-AIM is the packet's fallback (fastball speed and whiff % per swing) because X2 runs at the same time; the architect may re-run the stuff term with X2's model.",
+    "Engine seasons 2027 and 2028 are separate generated leagues (seeds 7 and 8), so engine year-to-year r is not reported."
+  ]
+}

@@ -2,29 +2,38 @@
 # Manual only: Actions tab -> "Audit fetch" -> Run workflow, one set a run (smoke first, as a trial).
 # It fetches one source set (node tools/audit.js urls) 3 s apart with up to 4 retries, reduces the Statcast days into the
 # audit cache (node tools/audit.js reduce), and uploads the result as an artifact.
-# It NEVER commits or pushes: the token is read-only and checkout keeps no credentials. Committing the manifests is a
-# chat's job (packet A4, part 2).
+# set = publish (job "publish") instead merges the artifacts of the runs named in run_ids into one cache and puts it in
+# the public GitHub Release audit-cache-v1, which a chat session can download (it can't download Actions artifacts).
+# It NEVER commits or pushes: the fetch job's token is read-only and checkout keeps no credentials; the publish job's
+# token can write releases (contents: write) but it checks nothing out. Committing the manifests is a chat's job
+# (packet A4, part 2).
 name: Audit fetch
 
 on:
   workflow_dispatch:
     inputs:
       set:
-        description: 'Source set: smoke (a trial: 3 days + one leaderboard of each kind), sc2024 / sc2025 / sc2026 (every Statcast pitch, Mar 15 to Oct 5), lb (leaderboards), mlbapi (players with debut dates)'
+        description: 'Source set: smoke (a trial: 3 days + one leaderboard of each kind), sc2024 / sc2025 / sc2026 (every Statcast pitch, Mar 15 to Oct 5), lb (leaderboards), mlbapi (players with debut dates); publish (put the artifacts of the runs in run_ids into the Release audit-cache-v1)'
         required: true
         type: choice
-        options: [smoke, sc2024, sc2025, sc2026, lb, mlbapi]
+        options: [smoke, sc2024, sc2025, sc2026, lb, mlbapi, publish]
       retention_days:
-        description: 'Days GitHub keeps the artifact (1-90)'
+        description: 'Days GitHub keeps the artifact (1-90; not used by publish)'
         required: true
         type: number
         default: 14
+      run_ids:
+        description: 'publish only: the run IDs whose artifacts to publish, 1 to 6, separated by spaces or commas (one run per set)'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
 
 concurrency:
-  group: audit-fetch
+  # publish has its own group, so dispatching it never cancels a fetch that is waiting its turn (and the other way round)
+  group: audit-fetch${{ inputs.set == 'publish' && '-publish' || '' }}
   cancel-in-progress: false
 
 defaults:
@@ -33,6 +42,7 @@ defaults:
 
 jobs:
   fetch:
+    if: ${{ inputs.set != 'publish' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     env:
@@ -63,7 +73,7 @@ jobs:
             local f="$1" p="$2" head1
             [ -s "$p" ] || return 0
             case "$f" in *.html) return 0 ;; esac
-            head1=$(head -c 512 "$p")
+            head1=$(head -c 4096 "$p")
             [[ "$head1" =~ ^[[:space:]]*\< ]] && return 1
             case "$(basename "$f")" in sc_*) [[ "$head1" == *game_pk* ]] || return 1 ;; esac
             return 0
@@ -147,3 +157,144 @@ jobs:
             echo "::error::$(wc -l < "$OUT/failed.txt") files failed after 4 retries (listed in the summary and in the artifact's failed.txt)"
             exit 1
           fi
+
+  # set = publish: merge the named runs' artifacts into one cache and upload it as the assets of one public Release.
+  publish:
+    if: ${{ inputs.set == 'publish' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: read      # download another run's artifacts
+      contents: write    # create the release and upload its assets
+    env:
+      TAG: audit-cache-v1
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      RUN_IDS: ${{ inputs.run_ids }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Read the run IDs
+        id: ids
+        run: |
+          n=0
+          for i in $(echo "$RUN_IDS" | tr ',' ' '); do
+            [[ "$i" =~ ^[0-9]+$ ]] || { echo "::error::not a run ID: $i"; exit 1; }
+            n=$((n + 1)); echo "id$n=$i" >> "$GITHUB_OUTPUT"
+          done
+          if [ "$n" -lt 1 ] || [ "$n" -gt 6 ]; then echo "::error::give 1 to 6 run IDs in run_ids (got $n)"; exit 1; fi
+          echo "DL=$RUNNER_TEMP/dl" >> "$GITHUB_ENV"
+          echo "PUB=$RUNNER_TEMP/pub" >> "$GITHUB_ENV"
+
+      # One step a run (an action can't loop). Each run's artifact lands in DL/<run id>/audit-<set>-<run id>/.
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.ids.outputs.id1 != '' }}
+        with: { pattern: 'audit-*', run-id: '${{ steps.ids.outputs.id1 }}', github-token: '${{ github.token }}', repository: '${{ github.repository }}', path: '${{ runner.temp }}/dl/${{ steps.ids.outputs.id1 }}' }
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.ids.outputs.id2 != '' }}
+        with: { pattern: 'audit-*', run-id: '${{ steps.ids.outputs.id2 }}', github-token: '${{ github.token }}', repository: '${{ github.repository }}', path: '${{ runner.temp }}/dl/${{ steps.ids.outputs.id2 }}' }
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.ids.outputs.id3 != '' }}
+        with: { pattern: 'audit-*', run-id: '${{ steps.ids.outputs.id3 }}', github-token: '${{ github.token }}', repository: '${{ github.repository }}', path: '${{ runner.temp }}/dl/${{ steps.ids.outputs.id3 }}' }
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.ids.outputs.id4 != '' }}
+        with: { pattern: 'audit-*', run-id: '${{ steps.ids.outputs.id4 }}', github-token: '${{ github.token }}', repository: '${{ github.repository }}', path: '${{ runner.temp }}/dl/${{ steps.ids.outputs.id4 }}' }
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.ids.outputs.id5 != '' }}
+        with: { pattern: 'audit-*', run-id: '${{ steps.ids.outputs.id5 }}', github-token: '${{ github.token }}', repository: '${{ github.repository }}', path: '${{ runner.temp }}/dl/${{ steps.ids.outputs.id5 }}' }
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.ids.outputs.id6 != '' }}
+        with: { pattern: 'audit-*', run-id: '${{ steps.ids.outputs.id6 }}', github-token: '${{ github.token }}', repository: '${{ github.repository }}', path: '${{ runner.temp }}/dl/${{ steps.ids.outputs.id6 }}' }
+
+      - name: Merge into one cache
+        run: |
+          mkdir -p "$PUB"
+          # The runbook's "Putting the Actions artifacts into one cache", plus the raw files: every month file (hash
+          # checked against its season's manifest), one merged manifest.json, each set's manifest, and the raw files of
+          # the non-Statcast sets (lb, mlbapi, smoke) beside them. Stops on a set given twice, a month in two sets, two
+          # different raw files of one name, or seasons reduced with different columns.
+          node -e '
+            const fs = require("fs"), path = require("path"), crypto = require("crypto");
+            const [dl, pub, ...ids] = process.argv.slice(1);
+            const sha = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+            const fail = (m) => { console.log("::error::" + m); process.exit(1); };
+            const sets = {}, raw = {}, sc = [];
+            for (const id of ids) {
+              const arts = fs.existsSync(path.join(dl, id)) ? fs.readdirSync(path.join(dl, id)).filter((a) => a.startsWith("audit-")) : [];
+              if (arts.length !== 1) fail(`run ${id}: expected one audit-* artifact, found ${arts.length} (${arts.join(", ")})`);
+              const dir = path.join(dl, id, arts[0]), set = arts[0].replace(/^audit-/, "").replace(/-\d+$/, "");
+              if (sets[set]) fail(`set ${set} is in runs ${sets[set].id} and ${id}: give one run a set`);
+              const mf = path.join(dir, `manifest-${set}.json`);
+              if (!fs.existsSync(mf)) fail(`run ${id}: no manifest-${set}.json in ${arts[0]}`);
+              const m = JSON.parse(fs.readFileSync(mf, "utf8"));
+              const failed = fs.existsSync(path.join(dir, "failed.txt")) ? fs.readFileSync(path.join(dir, "failed.txt"), "utf8").split("\n").filter(Boolean) : [];
+              const summary = fs.existsSync(path.join(dir, "summary.txt")) ? fs.readFileSync(path.join(dir, "summary.txt"), "utf8").trim() : "";
+              sets[set] = { id, failed, summary };
+              fs.copyFileSync(mf, path.join(pub, `manifest-${set}.json`));
+              if (m.months) {  // a reduced Statcast set (sc20xx or smoke)
+                sc.push(m);
+                for (const [k, v] of Object.entries(m.months)) {
+                  const f = path.join(dir, v.file);
+                  if (!fs.existsSync(f)) fail(`${set}: ${v.file} is missing from the artifact`);
+                  if (sha(f) !== v.sha256) fail(`${set}: ${v.file} differs from its manifest (SHA-256)`);
+                  if (fs.existsSync(path.join(pub, v.file))) fail(`${v.file} is in two sets (the second is ${set})`);
+                  fs.copyFileSync(f, path.join(pub, v.file));
+                }
+              }
+              const rawMan = path.join(dir, `raw-manifest-${set}.json`);  // smoke keeps both kinds of manifest
+              if (fs.existsSync(rawMan)) fs.copyFileSync(rawMan, path.join(pub, `raw-manifest-${set}.json`));
+              const rd = path.join(dir, `raw-${set}`);
+              if (fs.existsSync(rd)) for (const f of fs.readdirSync(rd).sort()) {
+                if (/^(manifest|raw-manifest|pitches-|RELEASE)/.test(f)) fail(`${set}: raw file ${f} would clash with a cache file`);
+                const h = sha(path.join(rd, f));
+                if (raw[f] && raw[f].h !== h) fail(`raw file ${f} differs between ${raw[f].set} and ${set}`);
+                if (!raw[f]) { raw[f] = { set, h }; fs.copyFileSync(path.join(rd, f), path.join(pub, f)); }
+              }
+            }
+            if (sc.length) {
+              const cols = JSON.stringify(sc[0].columns);
+              if (sc.some((m) => JSON.stringify(m.columns) !== cols)) fail("the Statcast sets were reduced with different columns");
+              const out = Object.assign({}, sc[0], { months: {}, days: {}, code: { commits: [...new Set(sc.map((m) => m.code.commit))], reducer: sc[0].code.reducer } });
+              for (const m of sc) { Object.assign(out.months, m.months); Object.assign(out.days, m.days); }
+              out.months = Object.fromEntries(Object.entries(out.months).sort()); out.days = Object.fromEntries(Object.entries(out.days).sort());
+              fs.writeFileSync(path.join(pub, "manifest.json"), JSON.stringify(out, null, 1) + "\n");
+            }
+            // RELEASE.json: what this publish holds, so a session can check what it downloaded
+            const assets = fs.readdirSync(pub).sort();
+            const rel = { schema: "b3-release/1", tag: process.env.TAG, published: new Date().toISOString(), workflowRun: process.env.GITHUB_RUN_ID,
+              sets, rawFiles: Object.keys(raw).length, files: assets.length + 1 };
+            fs.writeFileSync(path.join(pub, "RELEASE.json"), JSON.stringify(rel, null, 1) + "\n");
+            const months = sc.reduce((s, m) => s + Object.keys(m.months).length, 0);
+            console.log(`${Object.keys(sets).join(", ")}: ${months} month files, ${Object.keys(raw).length} raw files, ${assets.length + 1} assets, ` +
+              `${(assets.reduce((s, f) => s + fs.statSync(path.join(pub, f)).size, 0) / 1e6).toFixed(1)} MB`);
+          ' "$DL" "$PUB" $(echo "$RUN_IDS" | tr ',' ' ') | tee "$RUNNER_TEMP/merge.txt"
+          node -e '
+            const r = require(process.argv[1]), lines = ["Audit cache for the ratings overhaul (Baseball3, packet A4). Download it on a computer with:", "",
+              "    gh release download audit-cache-v1 --repo merrill3/baseball3 --dir $CACHE", "",
+              "In a Claude session (no GraphQL there), see docs/overhaul/runbook.md, Getting the cache:", "",
+              "    gh api repos/merrill3/baseball3/releases/tags/audit-cache-v1 --jq \".assets[].browser_download_url\" | (cd $CACHE && xargs -n1 -P4 curl -sS -fL -O)", "",
+              "Statcast pitch data and leaderboards as published on Baseball Savant (public data, player IDs and leaderboard names included). " +
+              "Each publish replaces every asset; RELEASE.json says what this one holds.", "", "| Set | Run | Failed files | Summary |", "|---|---|---|---|"];
+            for (const [s, v] of Object.entries(r.sets))
+              lines.push(`| ${s} | [${v.id}](https://github.com/${process.env.GH_REPO}/actions/runs/${v.id}) | ${v.failed.length ? v.failed.join(" ") : "none"} | ${v.summary.replace(/\n/g, "; ")} |`);
+            lines.push("", `Published ${r.published} by run ${r.workflowRun}.`);
+            require("fs").writeFileSync(process.argv[2], lines.join("\n") + "\n");
+          ' "$PUB/RELEASE.json" "$RUNNER_TEMP/notes.md"
+
+      - name: Upload to the release
+        run: |
+          # Create the release the first time (public, not marked latest); then upload every file, replacing same-named
+          # assets, and only after that delete assets this publish doesn't have, so a release is never left empty.
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" --title "Audit cache v1" --notes-file "$RUNNER_TEMP/notes.md" --latest=false --target "$GITHUB_SHA"
+          fi
+          gh release upload "$TAG" "$PUB"/* --clobber
+          ls "$PUB" | sort > "$RUNNER_TEMP/want.txt"
+          gh release view "$TAG" --json assets --jq '.assets[].name' | sort > "$RUNNER_TEMP/have.txt"
+          comm -13 "$RUNNER_TEMP/want.txt" "$RUNNER_TEMP/have.txt" | while read -r a; do echo "deleting old asset $a"; gh release delete-asset "$TAG" "$a" -y; done
+          gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          n=$(gh release view "$TAG" --json assets --jq '.assets | length')
+          [ "$n" = "$(wc -l < "$RUNNER_TEMP/want.txt")" ] || { echo "::error::the release has $n assets, expected $(wc -l < "$RUNNER_TEMP/want.txt")"; exit 1; }
+          { echo "### Audit publish: $TAG"; echo; sed 's/^/- /' "$RUNNER_TEMP/merge.txt"; echo; cat "$RUNNER_TEMP/notes.md"; } >> "$GITHUB_STEP_SUMMARY"
