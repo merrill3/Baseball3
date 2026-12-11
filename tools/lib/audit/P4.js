@@ -261,4 +261,4 @@ async function run(o) {
   console.log('G-SCAT ' + g1 + ' (2026 ' + g1r + '), G-AIM ' + g2.verdict + '; wrote ' + w.json + ' and ' + w.brief);
 }
 
-module.exports = { run, GATES };
+module.exports = { run, analyse, GATES, scatGate, aimGate };
