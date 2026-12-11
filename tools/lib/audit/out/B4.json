@@ -4,7 +4,7 @@
   "title": "Decisions and tendencies",
   "built": "2026-12-11",
   "code": {
-    "commit": "8c2e205",
+    "commit": "13be383",
     "command": "node tools/audit.js run tables --cache=$CACHE; node tools/audit.js run B4 --cache=$CACHE --engine=$ECACHE"
   },
   "inputs": {
