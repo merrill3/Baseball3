@@ -4,8 +4,13 @@
 // Rating hooks (M1 step 1.2): the physics never reads a rating. It reads one input object per player, in
 // physical units (inches, ms, mph, feet), made at game start by B3.ratings.inputs (step 1.3), which
 // maps the player's ratings with the scales in RATE below and passes them to B3.tune.inputs. A rating of
-// 60 gives exactly the placeholder value below (an average big-leaguer), and a player without ratings
-// gets the placeholders. A test can override any input with player.sim = { bat: {...}, pit: {...},
+// 50 (B3.ratings.AVG) gives exactly the placeholder value below (an average big-leaguer), and a player without ratings
+// gets the placeholders.
+//
+// The 50 anchor (the ratings overhaul's R2.0a, Dec 11, 2026; backlog item 9, owner's choice): ratings were anchored at 60
+// until then, and every rating-point table moved down 10 with the spread kept (a pure relabel: the same player plays the same).
+// The history notes in this file and in B3.overall quote ratings on the old scale (subtract 10 for today's); Stamina keeps
+// its own scale (B3.ratings.STAMINA_AVG). A test can override any input with player.sim = { bat: {...}, pit: {...},
 // fld: {...}, run: {...} }. All values are Claude's defaults, set in steps 1.2-1.3 to give sane numbers
 // and calibrated in step 1.4 against DESIGN.md section 7 (node tools/calibrate.js).
 (function (root) {
@@ -44,7 +49,7 @@
                        // every pitch, as DESIGN.md section 10 says, "less fooled by off-speed and break")
     layOff: 0,         // Recognition (Session 33, step 2.1d item 4, owner's choice: an early read helps lay off breaking balls): feet
                        // added to how far off the plate an off-speed pitch he picked up looks, when it is headed off the plate (above
-                       // 0: easier to see as a ball; below 0, a poor recognizer's late read, it still looks hittable). 0 at 60
+                       // 0: easier to see as a ball; below 0, a poor recognizer's late read, it still looks hittable). 0 at the average
     track: 1,          // Recognition (Session 33, step 2.1d item 2, owner's choice: tracking late break moves from Contact): the
                        // bat control on an off-speed pitch's late break, a multiplier on its bite in place of Contact's (SWING.contactAll);
                        // Contact keeps the location part and the fastballs' bite (their life is plain bat-to-ball, Claude's default)
@@ -77,7 +82,7 @@
   // Fielding. A null takes the position's value from POS below (a fielder's inputs don't move with
   // his position in a game: there are no defensive substitutions in M1).
   // A fielder's ratings are graded against his position (step 1.4, Claude's default): Range and Arm at
-  // 60 give the position's own first step and arm in POS.
+  // the average (50) give the position's own first step and arm in POS.
   const FLD = {
     react: null,       // first step, seconds before he moves after contact (null: his position's, in POS)
     first: 1,          // Range: multiplier on that first step (below 1 is quicker)
@@ -117,24 +122,24 @@
   };
 
   // ---- Ratings to hook inputs (M1 step 1.3; B3.ratings) ----
-  // Ratings run 20-99 and 60 is an average big-leaguer (DESIGN.md section 10). A rating first goes
-  // through the top-end curve, then becomes u, tens of points from 60 (70 is u = 1). Each hook is then
+  // Ratings run 20-99 and 50 is an average big-leaguer (B3.ratings.AVG; DESIGN.md section 10). A rating first goes
+  // through the top-end curve, then becomes u, tens of points from 50 (60 is u = 1). Each hook is then
   //   'mul': placeholder x step^u   (spreads and noise: they shrink as the rating rises, never below 0)
   //   'add': placeholder + step x u (speeds, shares and offsets)
   //   'up':  1 - (1 - placeholder) x step^u (a share that nears 1: what is left shrinks by a fixed share)
-  // A fourth entry 'tens' makes u plain tens of points from 60 (after the curve), not the rating's step table (Session 19).
-  // u is the rating's steps from 60, from its table in RATE.steps below (step 1.4), else tens of points.
+  // A fourth entry 'tens' makes u plain tens of points from 50 (after the curve), not the rating's step table (Session 19).
+  // u is the rating's steps from 50, from its table in RATE.steps below (step 1.4), else tens of points.
   // Steps are Claude's defaults (step 1.3), aimed at +10 points for a whole lineup or staff being worth
   // about 0.3 runs per team-game; step 1.4's equal-value check tunes them.
   const RATE = {
-    // The steep curve past 85 (the same shape for every rating): k x (r - 85)^2 extra points, so 90 plays
-    // like 91.25, 95 like 100 and 99 like 108.8. The capped combination bonus: in each group (the hitting
+    // The steep curve past 75 (the same shape for every rating; 85 before the 50 anchor): k x (r - 75)^2 extra points, so 80 plays
+    // like 81.25, 85 like 90 and 89 like 98.8 (Stamina's starts at 85, its own scale). The capped combination bonus: in each group (the hitting
     // ratings; the pitching ratings with every pitch grade) only the biggest extra counts in full, the
     // others count at `others`, and the extras together add at most `cap` points.
     // Groups: hitting; pitching (with every pitch grade); defense and running (step 1.4).
-    top: { from: 85, k: 0.05, others: 0.5, cap: 12 },
+    top: { from: 75, k: 0.05, others: 0.5, cap: 12 },
     // The pair synergies (Session 26, M2 step 2.1a, the owner's note 1; DESIGN.md section 10): when both ratings of a pair
-    // are above 60 (as rated), the pair gives k x (a - 60) x (b - 60) / 100 points to its `to` ratings (shared equally),
+    // are above the average, 50 (as rated), the pair gives k x (a - 50) x (b - 50) / 100 points to its `to` ratings (shared equally),
     // inside the group's cap above. Claude's defaults: the four pairs from Session 25's summary; a rating whose own stat is a
     // raw physical measure (bat speed, fastball mph, sprint speed) never receives points, so the partner skill takes them;
     // k sized with tools/calibrate.js --part=synergy (the pair's payoff at 80 and 80, physics included).
@@ -202,8 +207,9 @@
       soft: ['deception', 'mul', 1.079, 'tens']
     },
     grade: { step: 0.12, min: 0.3 }, // a pitch grade: movement multiplier 1 + step x u (at least min)
-    // Step tables (step 1.4): for each rating, [points after the curve, steps from 60], straight lines
-    // between rows. Set by node tools/calibrate.js --part=fit so that +10 points are worth about the same
+    // Step tables (step 1.4): for each rating, [points after the curve, steps from 50], straight lines
+    // between rows (each row 10 points lower from R2.0a, the 50 anchor; the rows at 10 are below the scale's floor and keep
+    // the lines between 20 and 30 as they were). Set by node tools/calibrate.js --part=fit so that +10 points are worth about the same
     // runs at every level and for every rating (the equal-value check); a rating without a table steps
     // one per 10 points. Session 23 (step 1.5 task 7, the one calibration): Timing, Launch, Recognition, Discipline, Hands, Framing
     // and Baserunning refitted after the new weak contact, the hook spin, the outfield and the aim (115,321 plate appearances a
@@ -221,32 +227,32 @@
       // Session 33 (step 2.1d item 3, owner's choice: a steeper low end): rows 20-50 steeper (were -2.426, -1.9, -1.33, -0.702), so a 20
       // makes contact as the worst big leaguer (zone contact 66.5, whiff 42.1 [66.6 / 42.3]); 40 stops where the league's zone-contact
       // low tail reaches MLB's (5th percentile 75.0 [75.0]; the league's spread wins).
-      contact: [[20, -4.6], [30, -3.0], [40, -1.6], [50, -0.75], [60, 0], [70, 0.802], [80, 1.742], [90, 2.891], [100, 4.388], [110, 6.312]],
+      contact: [[10, -4.6], [20, -3.0], [30, -1.6], [40, -0.75], [50, 0], [60, 0.802], [70, 1.742], [80, 2.891], [90, 4.388], [100, 6.312]],
       // Session 33 (step 2.1d item 2, Contact's parts split up): the two jobs Contact gave away keep their own ladders, read on the
       // new rating's points. Handling velocity (bat.timingTop, Timing's) and tracking late break (bat.track, Recognition's) start
       // on Contact's table as it was, so each part's size is unchanged by the move.
-      timingTop: [[20, -2.426], [30, -1.9], [40, -1.33], [50, -0.702], [60, 0], [70, 0.802], [80, 1.742], [90, 2.891], [100, 4.388], [110, 6.312]],
-      track: [[20, -2.426], [30, -1.9], [40, -1.33], [50, -0.702], [60, 0], [70, 0.802], [80, 1.742], [90, 2.891], [100, 4.388], [110, 6.312]],
+      timingTop: [[10, -2.426], [20, -1.9], [30, -1.33], [40, -0.702], [50, 0], [60, 0.802], [70, 1.742], [80, 2.891], [90, 4.388], [100, 6.312]],
+      track: [[10, -2.426], [20, -1.9], [30, -1.33], [40, -0.702], [50, 0], [60, 0.802], [70, 1.742], [80, 2.891], [90, 4.388], [100, 6.312]],
       // The lay-off (Session 33, step 2.1d item 4): tens of points (after the curve) above 60, steeper below (a poor recognizer's late
       // read of a breaking ball keeps it looking hittable; with plain tens the chase gap's low end stayed at half MLB's).
-      layOff: [[20, -6], [30, -4.2], [40, -2.7], [50, -1.3], [60, 0], [70, 1], [80, 2], [90, 3], [100, 4], [110, 5]],
-      timing: [[20, -1.883], [30, -1.405], [40, -0.933], [50, -0.465], [60, 0], [70, 0.464], [80, 0.928], [90, 1.393], [100, 1.862], [110, 2.337]],
-      launch: [[20, -2.701], [30, -2.047], [40, -1.382], [50, -0.702], [60, 0], [70, 0.732], [80, 1.504], [90, 2.334], [100, 3.252], [110, 4.311]],
+      layOff: [[10, -6], [20, -4.2], [30, -2.7], [40, -1.3], [50, 0], [60, 1], [70, 2], [80, 3], [90, 4], [100, 5]],
+      timing: [[10, -1.883], [20, -1.405], [30, -0.933], [40, -0.465], [50, 0], [60, 0.464], [70, 0.928], [80, 1.393], [90, 1.862], [100, 2.337]],
+      launch: [[10, -2.701], [20, -2.047], [30, -1.382], [40, -0.702], [50, 0], [60, 0.732], [70, 1.504], [80, 2.334], [90, 3.252], [100, 4.311]],
       // Raw Power (step 1.5): mph of average bat speed from 71.7, on the real ladder (Savant 2024-2026: the worst
       // player-season 62.4, 5th percentile 67.3, median 71.7, 95th 76.1, best 81.2), rows at the points after the curve.
-      rawPower: [[20, -9.332], [30, -7.2], [40, -4.438], [50, -1.751], [60, 0], [70, 1.724], [80, 4.322], [85, 5.251], [91.25, 6.181], [100, 8.013], [108.8, 9.478]],
-      recognition: [[20, -2.382], [30, -1.85], [40, -1.369], [50, -0.746], [60, 0], [70, 0.946], [80, 2.287], [90, 4.433], [100, 7.866], [110, 13.358]],
-      discipline: [[20, -4.112], [30, -3.042], [40, -2.014], [50, -1.014], [60, 0], [70, 0.945], [80, 2.147], [90, 3.667], [100, 5.975], [110, 8.284]],
+      rawPower: [[10, -9.332], [20, -7.2], [30, -4.438], [40, -1.751], [50, 0], [60, 1.724], [70, 4.322], [75, 5.251], [81.25, 6.181], [90, 8.013], [98.8, 9.478]],
+      recognition: [[10, -2.382], [20, -1.85], [30, -1.369], [40, -0.746], [50, 0], [60, 0.946], [70, 2.287], [80, 4.433], [90, 7.866], [100, 13.358]],
+      discipline: [[10, -4.112], [20, -3.042], [30, -2.014], [40, -1.014], [50, 0], [60, 0.945], [70, 2.147], [80, 3.667], [90, 5.975], [100, 8.284]],
       // Velocity (Session 13): mph of four-seam speed from PIT.velo, on the real ladder (Savant 2024-2026, pitchers with 250+
       // batters faced, against their median 94.4: the worst season 82.3, 1st percentile 87.8, 5th 90.7, 25th 92.9, 75th 95.9,
       // 95th 97.9, 99th 99.3, best 101.4), rows at the points after the curve; the step 1.4 fit had 20 at 69 mph.
-      velocity: [[20, -12.1], [30, -6.59], [40, -3.7], [50, -1.5], [60, 0], [70, 1.5], [80, 3.5], [85, 4.2], [91.25, 4.9], [100, 6.0], [108.8, 7.0]],
+      velocity: [[10, -12.1], [20, -6.59], [30, -3.7], [40, -1.5], [50, 0], [60, 1.5], [70, 3.5], [75, 4.2], [81.25, 4.9], [90, 6.0], [98.8, 7.0]],
       // Command (Session 14): step 1.4's rows below 60 x 0.75, so poor Command walks as MLB's worst do (with the 0.92 step).
       // Session 34 (step 2.1e item 2, real wildness): the rows below 60 x 0.7 (were -2.488, -1.881, -1.274, -0.653), the bad misses
       // (PITCH.wild) taking over part of the low end: walks 14.5 / 12.7 / 11.6 / 10.4 at 20 / 30 / 40 / 50 -> 15.0 / 12.8 / 11.3 / 10.1
       // [MLB 15.3 / 14.3 / 12.3 / 9.7], edge % 40.2 / 40.8 / 41.2 / 41.3 -> 39.5 / 40.5 / 40.9 / 41.6 [35.5 / 37.9 / 39.4 / 41.5].
-      command: [[20, -1.742], [30, -1.317], [40, -0.892], [50, -0.457], [60, 0], [70, 0.92], [80, 1.899], [90, 2.952], [100, 4.098], [110, 5.368]],
-      deception: [[20, -7.939], [30, -4.465], [40, -2.294], [50, -0.937], [60, 0], [70, 0.739], [80, 1.358], [90, 1.896], [100, 2.376], [110, 2.812]],
+      command: [[10, -1.742], [20, -1.317], [30, -0.892], [40, -0.457], [50, 0], [60, 0.92], [70, 1.899], [80, 2.952], [90, 4.098], [100, 5.368]],
+      deception: [[10, -7.939], [20, -4.465], [30, -2.294], [40, -0.937], [50, 0], [60, 0.739], [70, 1.358], [80, 1.896], [90, 2.376], [100, 2.812]],
       // The grades (Session 30, M2 step 2.1a task 4, the owner's balancing of the pitching ratings; the sizes Claude's defaults): refitted
       // on whiff % against the table's steps (the slider, change-up and curve averaged; every pitch of a staff at one step, 1,600
       // games a step) so each +10 adds about the same whiffs: from 40 to 80 the distances from the engine's own average are 0.8 of
@@ -265,27 +271,28 @@
       // 0.8 (were -0.901 / 1.147 / 2.5 / 3.6 / 5.0 / 6.4; 20-40 already on it). Whiff at 50 / 80 / 99 against the sweep's 60, slider
       // -5.5 / +11.0 / +23.1 [skill -5.5 / +11.5 / +22.3] (was -6.5 / +14.3 / +30.0), change-up -4.5 / +12.0 / +24.1 [-4.8 / +12.4 /
       // +23.5], curve -4.7 / +8.9 / +19.7 [-5.1 / +9.8 / +18.9].
-      grade: [[20, -2.892], [30, -2.541], [40, -1.733], [50, -0.775], [60, 0], [70, 0.918], [80, 2.025], [90, 2.84], [100, 3.85], [110, 4.93]],
-      range: [[20, -2.101], [30, -1.611], [40, -1.099], [50, -0.563], [60, 0], [70, 0.593], [80, 1.22], [90, 1.884], [100, 2.591], [110, 3.347]],
-      hands: [[20, -2.765], [30, -2.158], [40, -1.507], [50, -0.793], [60, 0], [70, 0.896], [80, 1.931], [90, 3.165], [100, 4.703], [110, 6.513]],
+      grade: [[10, -2.892], [20, -2.541], [30, -1.733], [40, -0.775], [50, 0], [60, 0.918], [70, 2.025], [80, 2.84], [90, 3.85], [100, 4.93]],
+      range: [[10, -2.101], [20, -1.611], [30, -1.099], [40, -0.563], [50, 0], [60, 0.593], [70, 1.22], [80, 1.884], [90, 2.591], [100, 3.347]],
+      hands: [[10, -2.765], [20, -2.158], [30, -1.507], [40, -0.793], [50, 0], [60, 0.896], [70, 1.931], [80, 3.165], [90, 4.703], [100, 6.513]],
       // Arm (Session 20, the ladder rule): mph from his position's arm (POS), on the real ladder (Savant 2024-2026 arm strength,
       // the eight positions' ladders around their medians, averaged: the worst -9.9, 1st percentile -7.7, 5th -5.6, 25th -2.4,
       // 75th +2.5, 95th +6.3, 99th +8.8, the best +10.4), rows at the points after the curve. Was step 1.4's fit at 2.5 mph a
       // step (-4.0 mph at 20, -2.4 at 40, +4.8 at 80, +10.5 at 99).
-      arm: [[20, -9.9], [30, -7.7], [40, -5.6], [50, -2.4], [60, 0], [70, 2.5], [80, 6.3], [85, 7.55], [91.25, 8.8], [100, 9.7], [108.8, 10.4]],
-      framing: [[20, -1.189], [30, -0.912], [40, -0.62], [50, -0.315], [60, 0], [70, 0.322], [80, 0.647], [90, 0.969], [100, 1.285], [110, 1.59]],
+      arm: [[10, -9.9], [20, -7.7], [30, -5.6], [40, -2.4], [50, 0], [60, 2.5], [70, 6.3], [75, 7.55], [81.25, 8.8], [90, 9.7], [98.8, 10.4]],
+      framing: [[10, -1.189], [20, -0.912], [30, -0.62], [40, -0.315], [50, 0], [60, 0.322], [70, 0.647], [80, 0.969], [90, 1.285], [100, 1.59]],
       // Speed (Session 20, the owner's Session 7-8 choices: a realistic range, each ft/s doing what it does in real baseball):
       // ft/s of sprint speed from RUN.speed, on the real ladder (Savant 2024-2026, 1,712 player-seasons with 10+ competitive
       // runs: the worst 22.1, 1st percentile 23.9, 5th 25.0, 25th 26.5, median 27.5, 75th 28.3, 95th 29.4, 99th 30.0, best
       // 30.5), rows at the points after the curve. Was step 1.4's fit at 0.8 ft/s a step (25.75 ft/s at 20, 28.6 at 99).
-      speed: [[20, -5.4], [30, -3.6], [40, -2.5], [50, -1.0], [60, 0], [70, 0.8], [80, 1.9], [85, 2.2], [91.25, 2.5], [100, 2.78], [108.8, 3.0]],
-      baserunning: [[20, -5.002], [30, -3.609], [40, -2.34], [50, -1.147], [60, 0], [70, 1.122], [80, 2.235], [90, 3.355], [100, 4.499], [110, 5.685]]
+      speed: [[10, -5.4], [20, -3.6], [30, -2.5], [40, -1.0], [50, 0], [60, 0.8], [70, 1.9], [75, 2.2], [81.25, 2.5], [90, 2.78], [98.8, 3.0]],
+      baserunning: [[10, -5.002], [20, -3.609], [30, -2.34], [40, -1.147], [50, 0], [60, 1.122], [70, 2.235], [80, 3.355], [90, 4.499], [100, 5.685]]
     },
     shape: 8,          // degrees off the launch angle at shape +1 (ground-ball tilt); -1 is a fly-ball tilt (Session 19: was 4,
                        // with which a pitcher's every pitch at +1 or -1 gave a ground-ball % of only about 46.5 or 33.5 [MLB
                        // starters 2024-2025: 5th percentile 32.9, 95th 53.0, best 66.0])
     // Stamina: pitches before fatigue sets in, by rating (points after the curve; straight lines between; past the last row
-    // its slope). One scale for every role: relievers are low-Stamina pitchers. 60 is the placeholder starter.
+    // its slope). One scale for every role: relievers are low-Stamina pitchers. 60 is the placeholder starter: Stamina keeps
+    // this scale through R2.0a's 50 anchor (B3.ratings.STAMINA_AVG; relabelled, its relievers would fall under 20).
     // Session 16 (step 1.5 task 4): from 30 up, fitted so a starter's pitches per start (everyone else at 60) follow the
     // real starters' ladder (Baseball-Reference 2024-2026, 615 seasons with 10+ starts: 1st percentile 63, 5th 76, 25th 83,
     // median 87, 75th 90.5, 95th 95, 99th 98, best 100); 20 stays a short reliever (the worst real starter-season was an

@@ -518,14 +518,15 @@
       const tb = el('table', 'table arc-ladder');
       tb.setAttribute('aria-label', e.name + ': ' + e.ladder.stat + ' by rating');
       const bodyR = el('tbody');
-      R.LADDER.forEach((lvl, i) => {
+      (e.ladder.levels || R.LADDER).forEach((lvl, i) => {
         const v = e.ladder.at[i];
         const txt = (v > 0 && e.id === 'arm' ? '+' : '') + String(v).replace('-', '−');
-        bodyR.append(h('tr', { class: lvl === 60 ? 'avg' : null }, h('th', { scope: 'row' }, String(lvl)), h('td', null, txt)));
+        bodyR.append(h('tr', { class: lvl === (e.ladder.avg || B3.ratings.AVG) ? 'avg' : null }, h('th', { scope: 'row' }, String(lvl)), h('td', null, txt)));
       });
       tb.append(h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Rating'), h('th', { scope: 'col' }, e.ladder.stat + ' (' + e.ladder.unit + ')'))), bodyR);
       const lc = el('div', 'arc-ladder-box');
-      lc.append(el('h2', 'card-title', 'The ladder: its own stat at each rating'), boxed(tb), el('p', 'note', '60 is an average big-leaguer; 40 and 80 the bottom and top 5%; 20 the worst and 99 the best.'));
+      lc.append(el('h2', 'card-title', 'The ladder: its own stat at each rating'), boxed(tb), el('p', 'note', e.ladder.avg === 60 ? 'Stamina\'s own scale: 60 is an average starter; relievers sit at about 20–30.'
+        : '50 is an average big-leaguer; 30 and 70 the bottom and top 5%; the best real player reaches the high 80s, and 20 is the floor, where the worst sit.'));
       c.append(lc);
     }
     const linkList = (label, addrs) => {

@@ -21,7 +21,7 @@
 //   were drawn (so the best-drawn team gets the top target), and its ratings are shifted (as B3.players' level: hitting,
 //   pitching and grades by the shift, fielding and running by half) until its expected wins are the target.
 // - Roles by profile: the rotation is the organization's five starters, ace first by the overall as a starter; a wild
-//   flamethrower (Velocity 70 and up, Command 40 or lower) goes to the bullpen as its long man when its best reserve
+//   flamethrower (Velocity 60 and up, Command 30 or lower, on the 50-anchored scale) goes to the bullpen as its long man when its best reserve
 //   starter is within BALANCE.swapGap points of him (that one comes up, the long man goes down). The short relievers keep
 //   B3.players' roles by overall (the best the closer). Reserves don't otherwise compete for the rotation: letting the
 //   best five of its eight starters start made the league's pitching better than the population the engine's level is
@@ -71,11 +71,11 @@
   }
 
   // Every rating of an organization moved by d points (as B3.players' level: hitting, pitching and grades by d, fielding and
-  // running by d / 2), kept within 20-99; Stamina doesn't move. Ratings are whole numbers, so a fractional shift is spread
+  // running by d / 2), kept within the scale (B3.ratings.MIN-MAX, 20-99); Stamina doesn't move. Ratings are whole numbers, so a fractional shift is spread
   // over the ratings (each rounds down or up in turn, golden-ratio steps), and the organization moves by d on average.
   function shiftOrg(org, d) {
     let j = 0;
-    const move = (x, by) => { j++; return Math.max(20, Math.min(99, x + Math.floor(by + ((j * 0.6180339887) % 1)))); };
+    const move = (x, by) => { j++; return Math.max(B3.ratings.MIN, Math.min(B3.ratings.MAX, x + Math.floor(by + ((j * 0.6180339887) % 1)))); };
     for (const k of ['regulars', 'bench', 'starters', 'relievers', 'reserves']) {
       for (const p of org[k]) {
         const r = p.ratings;
@@ -95,7 +95,7 @@
     const starterOf = (p) => B3.overall.of(p, { role: 'SP' });
     let rot = org.starters.slice().sort((a, b) => starterOf(b) - starterOf(a));
     const spares = org.reserves.filter((p) => p.pitches && p.role === 'SP').sort((a, b) => starterOf(b) - starterOf(a));
-    const wild = (p) => p.ratings.velocity >= 70 && p.ratings.command <= 40;
+    const A = B3.ratings.AVG, wild = (p) => p.ratings.velocity >= A + 10 && p.ratings.command <= A - 20; // 70 and 40 before R2.0a's 50 anchor
     for (const p of rot) {
       if (!wild(p) || !spares.length || starterOf(spares[0]) < starterOf(p) - BALANCE.swapGap) continue;
       const up = spares[0], lr = org.relievers.find((x) => x.role === 'LR');

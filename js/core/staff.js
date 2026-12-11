@@ -156,7 +156,7 @@
   function at(p, pos, cost) {
     if (!cost) return p;
     const r = Object.assign({}, p.ratings);
-    for (const k of ['range', 'hands', 'arm']) if (r[k] !== undefined) r[k] = Math.max(20, r[k] - cost);
+    for (const k of ['range', 'hands', 'arm']) if (r[k] !== undefined) r[k] = Math.max(B3.ratings.MIN, r[k] - cost);
     return Object.assign({}, p, { ratings: r });
   }
   function overallAt(L, p, pos, cost) {
