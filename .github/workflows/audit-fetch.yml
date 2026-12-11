@@ -63,7 +63,7 @@ jobs:
             local f="$1" p="$2" head1
             [ -s "$p" ] || return 0
             case "$f" in *.html) return 0 ;; esac
-            head1=$(head -c 512 "$p")
+            head1=$(head -c 4096 "$p")
             [[ "$head1" =~ ^[[:space:]]*\< ]] && return 1
             case "$(basename "$f")" in sc_*) [[ "$head1" == *game_pk* ]] || return 1 ;; esac
             return 0
