@@ -59,6 +59,7 @@ const UNTESTABLE = [['Craftiness - pitch order', 'Discipline (strong); Timing (m
 // G-MIRROR, fixed before any number was computed (Claude's default, from plan 4.4's "a real interaction").
 const MIN_P = 150, MIN_B = 150, MIN_CORNER = 300, HI = 1.05, LO = 0.95, STRONG = 1.10;
 const RULE = 'per cell, the oriented corner double ratio L* of its primary outcome: lift over log5 (observed / expected on even dates) of top-tercile pitchers against top-tercile batters times bottom against bottom, divided by the two off-corners; oriented so L* > 1 means the batter skill counters the pitcher attribute as Part 2 says. pass if the 2025 95% two-way bootstrap interval (pitchers and batters resampled, 1,000) lies above 1, L* >= 1.05, and the 2026 estimate is above 1: "strong" if 2025 L* >= 1.10, else "moderate". "contradicted" (fail) if the 2025 interval lies below 1, L* <= 0.95 and the 2026 estimate is below 1. "additive only" (fail) otherwise. inconclusive only if fewer than 150 pitchers or 150 batters have terciles in a season, or a corner holds fewer than 300 events of the primary outcome\'s denominator';
+const PLACEBO_RULE = 'the placebo cell (velocity x batter terciles drawn at random, whiff) must have a 95% interval of L* that contains 1 in 2025 and in 2026; otherwise the method itself makes interactions (a stop)';
 const fin = Number.isFinite;
 // tables.js's columns (addPitch reads them) plus what the proxies and squared-up need.
 const COLS = ['game_pk', 'game_date', 'batter', 'pitcher', 'stand', 'p_throws', 'balls', 'strikes', 'pitch_type', 'release_speed', 'ivb', 'hb', 'release_extension',
@@ -263,7 +264,7 @@ async function run(o) {
     R[y] = analyse(D, X[y], rng); say(y + ': done in ' + Math.round((Date.now() - t0) / 1000) + ' s');
   }
   const V = verdict(R);
-  return require('./X1brief').write(o, { R, V, X, t0, man: cache.manifestHash(o.cache), consts: { SEED, REPS, RULE, OUT, CELLS, ATTR, SKILL, UNTESTABLE, YS } });
+  return require('./X1brief').write(o, { R, V, X, t0, man: cache.manifestHash(o.cache), consts: { SEED, REPS, RULE, PLACEBO_RULE, OUT, CELLS, ATTR, SKILL, UNTESTABLE, YS } });
 }
 
-module.exports = { run, OUT, CELLS, RULE, outcomes };
+module.exports = { run, OUT, CELLS, RULE, PLACEBO_RULE, outcomes };
