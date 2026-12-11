@@ -2397,7 +2397,21 @@
       "n_min": 163,
       "season": 2025,
       "verdict": "pass",
-      "replicated": null,
+      "replicated": {
+        "season": 2026,
+        "value": -0.131,
+        "ci": [
+          -0.243,
+          -0.018
+        ],
+        "n": 277,
+        "verdict_2026": "pass",
+        "same_sign": true,
+        "same_class": true,
+        "passes": true,
+        "n_min": 172,
+        "source": "X2.json (stuff_loc.2026; split-half 2026; y2y 2025-26)"
+      },
       "consequence": "the targets below are what Phase 2's R2.5 engine check reproduces: r(Stuff, Location), Stuff's and Location's split-half and year-to-year r"
     },
     {

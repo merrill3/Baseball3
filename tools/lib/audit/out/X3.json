@@ -2993,7 +2993,40 @@
       "n": 1753,
       "season": 2025,
       "verdict": "fail",
-      "replicated": null,
+      "replicated": {
+        "season": 2026,
+        "value": 1.016,
+        "ci": [
+          0.986,
+          1.049
+        ],
+        "n": 2271,
+        "verdict_2026": "fail",
+        "same_sign": true,
+        "same_class": true,
+        "passes": false,
+        "cells": [
+          {
+            "cell": "FF_up",
+            "lift": 1.0163,
+            "ci": [
+              0.98557,
+              1.0491
+            ],
+            "n": 2271
+          },
+          {
+            "cell": "SI_down",
+            "lift": 0.97621,
+            "ci": [
+              0.86934,
+              1.0808
+            ],
+            "n": 541
+          }
+        ],
+        "source": "X3.json detail"
+      },
       "consequence": "pass: Gate 3 reads the approach angle against the swing path (a lift on whiffs of that size) and the pitch-type guardrail uses the table; fail: no swing-plane term in Phase 2",
       "detail": [
         {

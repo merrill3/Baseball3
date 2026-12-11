@@ -6894,7 +6894,44 @@
       ],
       "season": 2025,
       "verdict": "pass",
-      "replicated": null
+      "replicated": {
+        "season": 2026,
+        "value": 0.74,
+        "ci": [
+          0.666,
+          0.798
+        ],
+        "n": 277,
+        "verdict_2026": "pass",
+        "same_sign": true,
+        "same_class": true,
+        "passes": true,
+        "residual_share": 0.642,
+        "n_fit": 277,
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.612,
+            "n": 163,
+            "ci": [
+              0.522,
+              0.693
+            ]
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.616,
+            "n": 172,
+            "ci": [
+              0.526,
+              0.692
+            ]
+          }
+        ],
+        "source": "P4.analyse and aimGate, season 2026 (same code and seed)"
+      }
     }
   ],
   "notes": [

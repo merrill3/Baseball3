@@ -2796,7 +2796,43 @@
       "n": 289,
       "season": 2025,
       "verdict": "fail",
-      "replicated": null,
+      "replicated": {
+        "season": 2026,
+        "value": 0.016,
+        "ci": [
+          -0.012,
+          0.044
+        ],
+        "n": 277,
+        "verdict_2026": "fail",
+        "same_sign": false,
+        "same_class": true,
+        "passes": false,
+        "source": "H1.run --season=2026 (same code and seed; MLB 2026 against engine 2027)",
+        "detail": {
+          "mlb_share": -0.079481,
+          "mlb_ci": [
+            -0.099487,
+            -0.059556
+          ],
+          "engine_share": -0.095702,
+          "engine_ci": [
+            -0.11547,
+            -0.077414
+          ],
+          "n_chunks_mlb": 28689,
+          "n_chunks_engine": 29392,
+          "excess_met": false,
+          "autocorr_mlb": -0.13621,
+          "null_mean_mlb": -0.14831,
+          "p_mlb": 0.0099502,
+          "n_games_mlb": 4662,
+          "autocorr_engine": -0.15666,
+          "null_mean_engine": -0.14418,
+          "p_engine": 0.9801,
+          "autocorr_met": true
+        }
+      },
       "consequence": "pass: a within-game state at this horizon needs its own mechanism in Phase 3 (Layer 3 target: MLB's share); fail: the horizon is a check only, owned by the PA model, fatigue and the order",
       "detail": {
         "mlb_share": -0.096983,
@@ -2834,7 +2870,43 @@
       "n": 289,
       "season": 2025,
       "verdict": "pass",
-      "replicated": null,
+      "replicated": {
+        "season": 2026,
+        "value": 0.029,
+        "ci": [
+          -0.028,
+          0.092
+        ],
+        "n": 277,
+        "verdict_2026": "fail",
+        "same_sign": true,
+        "same_class": false,
+        "passes": false,
+        "source": "H1.run --season=2026 (same code and seed; MLB 2026 against engine 2027)",
+        "detail": {
+          "mlb_share": -0.098596,
+          "mlb_ci": [
+            -0.14287,
+            -0.057709
+          ],
+          "engine_share": -0.12724,
+          "engine_ci": [
+            -0.17058,
+            -0.086949
+          ],
+          "n_chunks_mlb": 10570,
+          "n_chunks_engine": 11137,
+          "excess_met": true,
+          "autocorr_mlb": -0.12241,
+          "null_mean_mlb": -0.12766,
+          "p_mlb": 0.029851,
+          "n_games_mlb": 4192,
+          "autocorr_engine": -0.12927,
+          "null_mean_engine": -0.12552,
+          "p_engine": 0.90547,
+          "autocorr_met": false
+        }
+      },
       "consequence": "pass: a within-game state at this horizon needs its own mechanism in Phase 3 (Layer 3 target: MLB's share); fail: the horizon is a check only, owned by the PA model, fatigue and the order",
       "detail": {
         "mlb_share": -0.093555,

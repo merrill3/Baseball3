@@ -3576,7 +3576,21 @@
         "n": 546,
         "unit": "runs per 600 PA per SD of launch angle (B4's 3.8 x ratio)"
       },
-      "replicated": null,
+      "replicated": {
+        "season": 2026,
+        "value": 0.136,
+        "ci": [
+          -1.776,
+          1.82
+        ],
+        "n": 273,
+        "verdict_2026": "inconclusive",
+        "same_sign": true,
+        "same_class": true,
+        "passes": false,
+        "answer_2026": "inconclusive",
+        "source": "X4.json relation swpath_aa_2025-26 (the 2025 value pools it with 2024-25, so this is half of it, not an independent replicate)"
+      },
       "consequence": "smaller: Lift's size shrinks to the within-hitter edge (Claude's default, plan 9); matches or inconclusive: B4's size stands"
     }
   ],

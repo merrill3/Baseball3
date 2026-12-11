@@ -1,0 +1,459 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "H4",
+  "title": "The 2026 confirmation",
+  "built": "2026-12-11",
+  "code": {
+    "commit": "c7398a4",
+    "command": "node tools/audit.js run H4 --cache=$CACHE --engine=$ECACHE"
+  },
+  "inputs": {
+    "sets": [
+      "sc2026",
+      "engine"
+    ],
+    "manifest": "sha256:d99d327620f3395044255b2a7d6f5238a2dac73611e903f7ec8841f6d7aa8c4e",
+    "seeds": {
+      "H1": 20261216,
+      "P1": 20261211,
+      "P4": 20261212
+    }
+  },
+  "populations": [],
+  "metrics": {},
+  "relations": [],
+  "tables": [
+    {
+      "id": "replication",
+      "cell": "every gate: its 2025 verdict, its 2026 value (the packet's brief, or H4's), replicated (yes = same class and sign)",
+      "rows": [
+        {
+          "gate": "A5-parity",
+          "packet": "A5",
+          "verdict_2025": "pass",
+          "replicated": "none: an engine check with no MLB season; its own replicate is the second engine season (2028, seed 8), already equal to its own line in A5's notes",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "B1-parity",
+          "packet": "B1",
+          "verdict_2025": "pass",
+          "replicated": "none: a pipeline check against Session 11's fixed 2024 -> 2025 table; there is no 2025 -> 2026 reference to match",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "B2-def",
+          "packet": "B2",
+          "verdict_2025": "pass",
+          "replicated": "yes",
+          "filled_by": "B2"
+        },
+        {
+          "gate": "G-SQ",
+          "packet": "B2",
+          "verdict_2025": "pass",
+          "replicated": "yes",
+          "filled_by": "B2"
+        },
+        {
+          "gate": "G-RP",
+          "packet": "B3",
+          "verdict_2025": "fail",
+          "replicated": "yes",
+          "filled_by": "B3"
+        },
+        {
+          "gate": "G-RP-effort",
+          "packet": "B3",
+          "verdict_2025": "fail",
+          "replicated": "yes",
+          "filled_by": "B3"
+        },
+        {
+          "gate": "G-RP-speedCost",
+          "packet": "B3",
+          "verdict_2025": "fail",
+          "replicated": "yes",
+          "filled_by": "B3"
+        },
+        {
+          "gate": "G-RP-barrelCost",
+          "packet": "B3",
+          "verdict_2025": "fail",
+          "replicated": "no",
+          "filled_by": "B3"
+        },
+        {
+          "gate": "G-RP-twoStrike",
+          "packet": "B3",
+          "verdict_2025": "fail",
+          "replicated": "yes",
+          "filled_by": "B3"
+        },
+        {
+          "gate": "G-LAY",
+          "packet": "B4",
+          "verdict_2025": "pass",
+          "replicated": "yes",
+          "filled_by": "B4"
+        },
+        {
+          "gate": "G-AGG",
+          "packet": "B4",
+          "verdict_2025": "pass",
+          "replicated": "yes",
+          "filled_by": "B4"
+        },
+        {
+          "gate": "B4-SWPATH",
+          "packet": "B4",
+          "verdict_2025": "fail",
+          "replicated": "no",
+          "filled_by": "B4"
+        },
+        {
+          "gate": "G-E2-CONTACT",
+          "packet": "E2",
+          "verdict_2025": "pass",
+          "replicated": "yes (value stage only; 2026 pass)",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "G-E2-LAUNCH",
+          "packet": "E2",
+          "verdict_2025": "inconclusive",
+          "replicated": "none: engine-only gate; its one MLB input (la_sd with wOBA, bat speed held) comes from the 2025 pitch tables only and E2 has no 2026 value of it",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "G-HZN.inning",
+          "packet": "H1",
+          "verdict_2025": "fail",
+          "replicated": "no (2026 fail)",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "G-HZN.short",
+          "packet": "H1",
+          "verdict_2025": "pass",
+          "replicated": "no (2026 fail)",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "G-COND",
+          "packet": "H2",
+          "verdict_2025": "inconclusive",
+          "replicated": "no",
+          "filled_by": "H2"
+        },
+        {
+          "gate": "G-FORM",
+          "packet": "H2",
+          "verdict_2025": "inconclusive",
+          "replicated": "no",
+          "filled_by": "H2"
+        },
+        {
+          "gate": "G-HZN-adj",
+          "packet": "H2",
+          "verdict_2025": "pass",
+          "replicated": "yes",
+          "filled_by": "H2"
+        },
+        {
+          "gate": "G-TTO",
+          "packet": "H3",
+          "verdict_2025": "inconclusive",
+          "replicated": "yes (2026 inconclusive)",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "G-ADAPT",
+          "packet": "H3",
+          "verdict_2025": "fail",
+          "replicated": "no (2026 fail)",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "P1-parity",
+          "packet": "P1",
+          "verdict_2025": "fail",
+          "replicated": "none: a pipeline check against Session 11's fixed 2024 -> 2025 table; there is no 2025 -> 2026 reference to match (the meatball call is the architect's)",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "G-KN",
+          "packet": "P1",
+          "verdict_2025": "fail",
+          "replicated": "none: the rule pools 2024-26, so 2026 is already inside the verdict",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "G-READ",
+          "packet": "P1",
+          "verdict_2025": "pass",
+          "replicated": "yes (2026 pass)",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "G-MOV",
+          "packet": "P2",
+          "verdict_2025": "fail",
+          "replicated": "2026 B",
+          "filled_by": "P2"
+        },
+        {
+          "gate": "G-SLOT",
+          "packet": "P3",
+          "verdict_2025": "fail",
+          "replicated": "same sign",
+          "filled_by": "P3"
+        },
+        {
+          "gate": "G-SCAT",
+          "packet": "P4",
+          "verdict_2025": "fail",
+          "replicated": "yes",
+          "filled_by": "P4"
+        },
+        {
+          "gate": "G-AIM",
+          "packet": "P4",
+          "verdict_2025": "pass",
+          "replicated": "yes (2026 pass)",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "G-SOFT",
+          "packet": "P5",
+          "verdict_2025": "fail",
+          "replicated": "yes",
+          "filled_by": "P5"
+        },
+        {
+          "gate": "G-SOFT-xw",
+          "packet": "P5",
+          "verdict_2025": "fail",
+          "replicated": "yes",
+          "filled_by": "P5"
+        },
+        {
+          "gate": "G-SHAPE",
+          "packet": "P5",
+          "verdict_2025": "fail",
+          "replicated": "yes",
+          "filled_by": "P5"
+        },
+        {
+          "gate": "G-VELO",
+          "packet": "P6",
+          "verdict_2025": "pass",
+          "replicated": "same sign",
+          "filled_by": "P6"
+        },
+        {
+          "gate": "G-VELO-engine",
+          "packet": "P6",
+          "verdict_2025": "fail",
+          "replicated": "see packet (engine seasons)",
+          "filled_by": "P6"
+        },
+        {
+          "gate": "G-SEP",
+          "packet": "P6",
+          "verdict_2025": "pass",
+          "replicated": "same sign",
+          "filled_by": "P6"
+        },
+        {
+          "gate": "G-MIRROR.velocity-timing",
+          "packet": "X1",
+          "verdict_2025": "fail",
+          "replicated": "yes",
+          "filled_by": "X1"
+        },
+        {
+          "gate": "G-MIRROR.velocity-discipline",
+          "packet": "X1",
+          "verdict_2025": "fail",
+          "replicated": "no",
+          "filled_by": "X1"
+        },
+        {
+          "gate": "G-MIRROR.velocity-contact",
+          "packet": "X1",
+          "verdict_2025": "fail",
+          "replicated": "yes",
+          "filled_by": "X1"
+        },
+        {
+          "gate": "G-MIRROR.movement-contact",
+          "packet": "X1",
+          "verdict_2025": "fail",
+          "replicated": "no",
+          "filled_by": "X1"
+        },
+        {
+          "gate": "G-MIRROR.movement-vision",
+          "packet": "X1",
+          "verdict_2025": "fail",
+          "replicated": "yes",
+          "filled_by": "X1"
+        },
+        {
+          "gate": "G-MIRROR.movement-launch",
+          "packet": "X1",
+          "verdict_2025": "fail",
+          "replicated": "no",
+          "filled_by": "X1"
+        },
+        {
+          "gate": "G-MIRROR.slot-vision",
+          "packet": "X1",
+          "verdict_2025": "fail",
+          "replicated": "yes",
+          "filled_by": "X1"
+        },
+        {
+          "gate": "G-MIRROR.slot-timing",
+          "packet": "X1",
+          "verdict_2025": "fail",
+          "replicated": "no",
+          "filled_by": "X1"
+        },
+        {
+          "gate": "G-MIRROR.command-discipline",
+          "packet": "X1",
+          "verdict_2025": "fail",
+          "replicated": "no",
+          "filled_by": "X1"
+        },
+        {
+          "gate": "G-MIRROR.command-contact",
+          "packet": "X1",
+          "verdict_2025": "fail",
+          "replicated": "no",
+          "filled_by": "X1"
+        },
+        {
+          "gate": "G-MIRROR.command-launch",
+          "packet": "X1",
+          "verdict_2025": "fail",
+          "replicated": "no",
+          "filled_by": "X1"
+        },
+        {
+          "gate": "X1-placebo",
+          "packet": "X1",
+          "verdict_2025": "pass",
+          "replicated": "yes (2026 pass)",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "X2-sane",
+          "packet": "X2",
+          "verdict_2025": "pass",
+          "replicated": "yes",
+          "filled_by": "X2"
+        },
+        {
+          "gate": "G-STUFF",
+          "packet": "X2",
+          "verdict_2025": "pass",
+          "replicated": "yes (2026 pass)",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "G-STUFF-ortho",
+          "packet": "X2",
+          "verdict_2025": "pass",
+          "replicated": "yes",
+          "filled_by": "X2"
+        },
+        {
+          "gate": "G-STUFF-rep",
+          "packet": "X2",
+          "verdict_2025": "pass",
+          "replicated": "yes",
+          "filled_by": "X2"
+        },
+        {
+          "gate": "G-VAA",
+          "packet": "X3",
+          "verdict_2025": "fail",
+          "replicated": "yes (2026 fail)",
+          "filled_by": "H4"
+        },
+        {
+          "gate": "G-PLAT",
+          "packet": "X3",
+          "verdict_2025": "pass",
+          "replicated": "yes",
+          "filled_by": "X3"
+        },
+        {
+          "gate": "G-AIR",
+          "packet": "X3",
+          "verdict_2025": "pass",
+          "replicated": "yes",
+          "filled_by": "X3"
+        },
+        {
+          "gate": "G-STRETCH",
+          "packet": "X3",
+          "verdict_2025": "pass",
+          "replicated": "yes",
+          "filled_by": "X3"
+        },
+        {
+          "gate": "G-SYN.contact_power",
+          "packet": "X4",
+          "verdict_2025": "fail",
+          "replicated": "same sign",
+          "filled_by": "X4"
+        },
+        {
+          "gate": "G-SYN.recognition_discipline",
+          "packet": "X4",
+          "verdict_2025": "fail",
+          "replicated": "sign differs",
+          "filled_by": "X4"
+        },
+        {
+          "gate": "G-SYN.velocity_putaway",
+          "packet": "X4",
+          "verdict_2025": "fail",
+          "replicated": "sign differs",
+          "filled_by": "X4"
+        },
+        {
+          "gate": "G-SYN.velocity_command",
+          "packet": "X4",
+          "verdict_2025": "fail",
+          "replicated": "same sign",
+          "filled_by": "X4"
+        },
+        {
+          "gate": "G-SYN.speed_baserunning",
+          "packet": "X4",
+          "verdict_2025": "fail",
+          "replicated": "same sign",
+          "filled_by": "X4"
+        },
+        {
+          "gate": "X4-SWPATH",
+          "packet": "X4",
+          "verdict_2025": "inconclusive",
+          "replicated": "yes (2026 inconclusive)",
+          "filled_by": "H4"
+        }
+      ]
+    }
+  ],
+  "targets": [],
+  "gates": [],
+  "notes": [
+    "H4 adds no gates; it fills `replicated` in each packet's JSON (H1, P1, P4, X2, H3, X3, X4, X1, E2, A5, B1).",
+    "Gates still without a 2026 value or reason: none."
+  ]
+}
