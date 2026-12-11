@@ -28,6 +28,6 @@ function text(a) {
 - The four-seam speed bins compare across pitchers (hard throwers differ in more than speed); P6 does the same-pitcher version. Per-type scatter ratios for CU (n 35), ST (n 47) and FS (n 21) rest on few pitchers.
 - G-AIM does not split starters from relievers; part of the repeatable zone tendency may be role. It is still a per-pitcher trait the engine must reproduce.
 - The engine's two seasons are separate generated leagues (seeds 7 and 8), so the engine has split-half reliability only. The engine still has Aim, which is why its zone tendency also repeats.
-- Size: P4.js is about 300 lines of logic; the JSON and brief writers (P4brief.js, P4text.js, P4notes.js) add about 200, most of it prose, as P1 and B1. Run time about ${Math.round(a.ms / 1000)} s for MLB and the engine.`;
+- Size: P4.js is about 260 lines of logic; the JSON and brief writers (P4brief.js, P4text.js, P4notes.js) add about 190, most of it prose, as P1 and B1. Run time about ${Math.round(a.ms / 1000)} s for MLB and the engine.`;
 }
 module.exports = { text };
