@@ -45,6 +45,7 @@ const T = require('./tables');
 const B1 = require('./B1');
 const X = require('./X2');
 const report = require('./report');
+const cache = require('./cache');
 
 const SEED = 20261215, REPS = 1000, SD_PTS = 12.2, PER_GAME = 38.4, PER10 = 10 / SD_PTS, NMIN = 150, B4_SWPATH = 3.8;
 const TIERS = [['A', 0.30], ['B', 0.15], ['C', 0.05], ['D', -Infinity]];
@@ -206,18 +207,26 @@ function defense(dir, rng) {
   return res;
 }
 
+// Added after the first run showed Command (X2 Location) worth about 0 (description only, not a rule): Command as -walks per batter faced.
+async function walks(dir, VP) {
+  const c = {}, NOT_PA = /caught_stealing|pickoff|stolen_base|wild_pitch|passed_ball|other_advance|runner_double_play|^game_advisory$|truncated_pa/;
+  await cache.each(dir, (r) => { if (!r.events || NOT_PA.test(r.events)) return; const k = r.game_date.slice(0, 4) + ':' + r.pitcher, a = (c[k] = c[k] || [0, 0]); a[0]++; if (/walk/.test(r.events)) a[1]++; }, { cols: ['game_date', 'pitcher', 'events'] });
+  for (const y in VP) for (const id in VP[y]) { const a = c[y + ':' + id]; VP[y][id].walks = a && a[0] ? -100 * a[1] / a[0] : nan; }
+}
+
 async function run(o) {
   const B3 = require('../load').loadCore(), rng = B3.rng.create(SEED), say = (s) => console.log('  ' + s);
   const tab = T.load(o.cache), VB = batters(tab, o.cache), BK = BAT.map((b) => b[0]);
   standardize(VB, BK.concat(['yb']));
   const VP = await pitchers(tab, o.cache, say), PK = PIT.map((p) => p[0]);
-  standardize(VP, PK.concat(['put_away']));
+  await walks(o.cache, VP); standardize(VP, PK.concat(['put_away', 'walks']));
   say('batter-seasons ' + Object.keys(VB).map((y) => y + ' ' + Object.keys(VB[y]).length).join(', ') + '; pitcher-seasons ' + Object.keys(VP).map((y) => y + ' ' + Object.keys(VP[y]).length).join(', '));
   const LB = ladder(VB, BK, 600, rng, 'batters'), LP = ladder(VP, PK, PER_GAME, rng, 'pitchers');
   const SP = {}; for (const [role, sel] of [['sp', (r) => r.sp], ['rp', (r) => !r.sp]]) { // pitchers by role at t (description)
     const W = {}; for (const y in VP) W[y] = Object.fromEntries(Object.entries(VP[y]).filter(([, r]) => sel(r))); SP[role] = ladder(W, PK, PER_GAME, rng, role); }
+  const LW = ladder(VP, ['velocity', 'extension', 'movement', 'walks'], PER_GAME, rng, 'pitchers, Command = -walks'), LW2 = ladder(VP, PK.concat(['walks']), PER_GAME, rng, 'pitchers, Location and -walks');
   const PR = PAIRS.map((P) => pair(P[2] === 'bat' ? VB : VP, P[2] === 'bat' ? BK : PK, P, rng));
   const SW = swpath(VB, rng), DF = defense(o.cache, rng);
-  return require('./X4brief').write(o, { LB, LP, SP, PR, SW, DF, BAT, PIT, TIERS, SEED, REPS, PER_GAME, SD_PTS, NMIN, B4_SWPATH, ms: Date.now() - o.t0 });
+  return require('./X4brief').write(o, { LB, LP, SP, LW, LW2, PR, SW, DF, BAT, PIT, TIERS, SEED, REPS, PER_GAME, SD_PTS, NMIN, B4_SWPATH, ms: Date.now() - o.t0 });
 }
 module.exports = { run, RULES: { TIERS, NMIN, B4_SWPATH, SEED } };
