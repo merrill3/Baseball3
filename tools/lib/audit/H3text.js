@@ -78,7 +78,7 @@ ${pairRows(P)}
 **Caveats.**
 - **Precision.** One season is about 183,000 PAs; an order effect of 2 to 3 wOBA points per step needs about ±10 points to separate from noise, which this model, with the spline taking a share of the same variation, does not reach. Pooling seasons would; the rule was fixed per season.
 - **Order and count are collinear.** Starters are pulled by the third time through; the spline's top term (past 90 pitches) rests on few PAs and is wide in both MLB and the engine. Single-factor rows show both effects with the other left out.
-- **Selection.** Pitchers who stay in are the better ones (the log5 rates are season rates), and relievers' orders and counts are short; the starters-only table is the cleaner read.
+- **Selection.** Pitchers who stay in are the better ones (the log5 rates are season rates), which is why the pitch-count terms come out negative (batters do worse against pitchers allowed to go deep) in MLB and in the engine alike; and relievers' orders and counts are short; the starters-only table is the cleaner read.
 - **log5.** Rates are shrunk to the league by 100 PAs and leave out the PA itself; they contain the same order and fatigue effects. wOBA uses fixed 2024 weights for MLB and the engine alike.
 - **Meetings** count a batter's PAs against the pitcher in earlier games of the season only; the tiers are not independent of who plays regularly. xwOBA is the estimate on balls in play and the weight on K and BB; a PA with no estimate falls back to its wOBA value (about 1 %).
 - **Team of a start** is inferred: a batter in a top half is given the team of the nearest of his bottom-half games, and the game's away team is the mode of its top-half batters.
