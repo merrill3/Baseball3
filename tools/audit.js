@@ -31,7 +31,9 @@ function usage() {
     '       node tools/audit.js smoke DIR [--note=KIND=TEXT ...]\n' +
     '       node tools/audit.js reduce RAW CACHE [--years=Y,Y] [--report]\n' +
     '       node tools/audit.js check\n' +
-    '       node tools/audit.js engine-cache --seasons=N --seed=S --out=ECACHE [--report]\n');
+    '       node tools/audit.js engine-cache --seasons=N --seed=S --out=ECACHE [--report]\n' +
+    '       node tools/audit.js run tables --cache=CACHE\n' +
+    '       node tools/audit.js run ID --cache=CACHE [--engine=ECACHE]\n');
   process.exit(1);
 }
 
@@ -177,6 +179,14 @@ function main() {
     const res = require('./lib/audit/engine').exportSeasons({ seasons: Number(o.seasons || 1), seed: o.seed, out: o.out, say: console.log });
     if (o._.includes('--report')) return a5Report(o, res, Date.now() - t0);
     return;
+  }
+  if (cmd === 'run' && o._[0] === 'tables' && o.cache) { // packet B1: CACHE/tables/players.json.gz (tools/lib/audit/tables.js)
+    return require('./lib/audit/tables').build(o.cache, { say: console.log });
+  }
+  if (cmd === 'run' && /^[A-Z]\d$/.test(o._[0] || '') && o.cache) { // one analysis: tools/lib/audit/<id>.js exports run(opts)
+    const t0 = Date.now();
+    return Promise.resolve(require('./lib/audit/' + o._[0]).run(Object.assign({ commit: commit(), t0, argv: process.argv.slice(2) }, o)))
+      .then(() => console.log(`${o._[0]} done in ${Math.round((Date.now() - t0) / 1000)} s`));
   }
   if (cmd === 'check') {
     const res = require('./lib/audit/report').checkAll();
