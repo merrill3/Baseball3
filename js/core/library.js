@@ -281,7 +281,7 @@
         rcol('vision', 'Vis'), rcol('discipline', 'Dis'), rcol('speed', 'Spd'), rcol('baserunning', 'BsR'), rcol('range', 'Rng'),
         rcol('hands', 'Hnd'), rcol('arm', 'Arm'), rcol('framing', 'Frm')],
       pitchers: [NAME, TEAM, POS, col('ovr', 'Ovr', 'overall'), col('pot', 'Pot', 'potential'), col('age', 'Age', 'age', { low: true }),
-        col('bt', 'B/T', null, { text: true }), rcol('velocity', 'Vel'), rcol('command', 'Cmd'), rcol('stamina', 'Sta'),
+        col('bt', 'B/T', null, { text: true }), rcol('velocity', 'Vel'), rcol('command', 'Cmd'), rcol('stamina', 'Sta'), rcol('spin', 'Spn'), rcol('extension', 'Ext'), rcol('craftiness', 'Crf'),
         Object.assign(rcol('arsenal', 'Ars'), {}), Object.assign(rcol('fastball', 'FB'), { ref: 'ratings/arsenal' }),
         Object.assign(rcol('breaking', 'Brk'), { ref: 'ratings/arsenal' }), Object.assign(rcol('offspeed', 'Off'), { ref: 'ratings/arsenal' }),
         col('pitchCount', 'Pitches', 'pitch-types')]
@@ -618,7 +618,7 @@
     hitting: ['barrel', 'launch', 'rawPower', 'vision', 'discipline'],
     running: ['speed', 'baserunning'],
     defense: ['range', 'hands', 'arm', 'framing'],
-    pitching: ['velocity', 'command', 'stamina'] // R2.0d shows the new keys (Spin, Extension, Craftiness)
+    pitching: ['velocity', 'command', 'stamina', 'spin', 'extension', 'craftiness']
   };
   // His tendencies as shown: Zone Intent is hidden (R2.0b, the ratings overhaul's spec section 3).
   const HIDDEN_TEND = { zoneIntent: true };

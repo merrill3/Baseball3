@@ -414,15 +414,16 @@ The owner was interviewed on a full ratings redesign in a separate chat (merrill
 
 ### 10.1 Hitting ratings
 
-**Hitting.** A swing has two errors: *when* (timing, in ms) and *where* (bat height against the ball). Six hitting ratings, plus Speed (under running):
+*The ratings overhaul's R2.0b renamed and reset these (owner's choices, Dec 11, 2026; spec sections 2–3 and 6; every rating now runs 1–99 with 50 an average big-leaguer): the table below is the new list; the paragraphs under it keep older sessions' wording and their old names (Contact and Timing became Barrel, Recognition became Vision, Deception and Aim are gone). The overhaul's later steps give the new ratings their work.*
+
+**Hitting.** A swing has two errors: *when* (timing, in ms) and *where* (bat height against the ball). Five hitting ratings (Barrel, Launch, Raw Power, Vision, Discipline), plus Speed (under running):
 
 | Rating | Job | Main stats |
 |---|---|---|
-| Contact | The *where* error: whiff, foul or in play (from Session 33: plain bat-to-ball accuracy and bat control on the location and on fastballs' life; handling velocity and tracking late break moved out, owner's choice, way A) | contact %, zone contact %, whiff %, K % |
-| Timing | The *when* error: squaring the ball up (where on the barrel he meets it), so exit speed and where a squared-up ball goes, pull or the other way (owner's choice, Session 11, Nov 21, 2026, replacing "handling velocity"); from Session 33 also **handling velocity** again (owner's choice, step 2.1c's way A: being late is a *when* error; it was Contact's from Session 11 to 32) | squared-up % per contact, average exit speed for his bat speed, spray mix |
+| Barrel | The *where* error (plain bat-to-ball accuracy: whiff, foul or in play) **and** the *when* error (squaring the ball up on the barrel, so exit speed and where a squared-up ball goes; handling velocity). It took over Contact and Timing (owner's choice, spec 6.1, Dec 11, 2026) | contact %, zone contact %, whiff %, K %, squared-up % per contact, exit speed for his bat speed |
 | Launch | A tight launch-angle band and spray control | launch-angle spread, sweet-spot %, popup % |
 | Raw Power | Bat speed and top exit speed only | max and 90th-percentile exit speed, home runs per fly ball, ISO |
-| Recognition | Reading the pitch early: less fooled by off-speed and break, fewer chases on strike-looking pitches; from Session 33 also **tracking an off-speed pitch's late break** (owner's choice, way A; Contact's until then) | chase on strike-looking pitches, breaking-ball whiff % |
+| Vision | Reading the pitch early: less fooled by off-speed and break, fewer chases on strike-looking pitches, tracking an off-speed pitch's late break (it was Recognition) | chase on strike-looking pitches, breaking-ball whiff % |
 | Discipline | Swing-or-take judgment in and near the zone, by count | walk %, swing-decision run value |
 
 - **Aggressiveness** is a tendency (Patient, Balanced, Aggressive), not a 20–99 rating and not part of the overall. It is about value-neutral alone, and pays off or hurts depending on Discipline. **Which way** (owner's choice, Session 4, Nov 20, 2026): good Discipline rewards Aggressive. A disciplined aggressive hitter attacks hittable strikes early; an undisciplined one chases. Patient is the safer style for a hitter with poor Discipline.
@@ -431,17 +432,19 @@ The owner was interviewed on a full ratings redesign in a separate chat (merrill
 
 ### 10.2 Pitching ratings
 
-**Pitching.** Four pitcher ratings plus the arsenal:
+**Pitching.** Six pitcher ratings (Velocity, Command, Stamina, Spin, Extension, Craftiness) plus the arsenal and its per-pitch **Mastery** (the old grade). Deception is retired (spec section 3). Movement is a display rollup (Spin and the pitches' Mastery); Zone Intent is a hidden tendency; neither has a screen slot yet:
 
 | Rating | Job | Main stats |
 |---|---|---|
 | Velocity | Attacks hitters' timing: late swings, weaker and opposite-field contact, and strikeouts as real velocity gives them (owner's choice, Session 8, replacing the interview's "small strikeout bump, about +1% per 10 points") | fastball speed; whiff %, K %, exit speed and hard-hit % against per mph |
 | Command | Scatter around the target: walks and hitting corners; from Session 34 also real wildness at the low end (occasional bad misses) and **first-pitch strikes** (owner's choices, step 2.1c, built in step 2.1e) | walk %, edge % (owner's choice, Session 14: meatball % moved to Aim), first-pitch strike % (Session 34) |
-| Deception | Hides pitch type and speed; the mirror of Recognition. Also the pitchers' contact skill: a deceptive pitcher is squared up less, the mirror of Timing (owner's choice, Session 19) | chase %, off-speed whiff % for its grade; exit speed and hard-hit % against |
+| Spin | The pitcher's spin capacity: every pitch's break (stored and shown; no hook until the overhaul's later steps) | Movement rollup |
+| Extension | Reach toward the plate: shortens the flight, so the same fastball plays faster (stored and shown; inert for now) | release extension |
+| Craftiness | Sequencing and tunneling (stored and shown; inert for now) | none measurable |
 | Stamina | Pitches per outing. Weighted by role and outside the equal-value rule: it counts for starters, barely for relievers | pitches per start, innings |
 
-- **Aim** is a tendency (Nibbler, Balanced, Attacker), about value-neutral at Command 60, paying off with good Command (from Session 34 clearly: a sharp nibbler's balls are just off the edge; good-Command pitchers lean Nibbler in generation, owner's choice, Session 33). **Which way** (owner's choice, Session 4, Nov 20, 2026): good Command rewards Nibbler. A nibbler with good Command paints the corners; with poor Command he misses off the plate and walks people. Attacker is the safer style for a pitcher with poor Command. **Stuff too** (the owner's idea, Session 5, Nov 21, 2026): good stuff (Velocity and pitch grades) rewards Attacker, poor stuff rewards Nibbler: a hard thrower's strikes are hard to hit anyway, and a soft-tosser's mistakes over the middle get hit.
-- **Arsenal:** each pitch has a **grade** (movement and quality) and a **shape** (ground-ball or fly-ball tilt). Grades carry moderate weight; the pitch type stays the main driver. **A shape is value-neutral** (owner's choice, Session 5, Nov 20, 2026): a ground-ball or fly-ball tilt is a style, and neither is better on its own (Claude adds a counterweight to the tilt to make it so). For balance and the overall, the arsenal counts as one usage-weighted composite. It is a section of the pitcher's profile, not its own screen. Sizes are in section 4.
+- **Aim is retired** (the ratings overhaul; zone intent, hidden, takes its place, and Arm Slot is a new shown tendency; both stored, inert until later steps). The older description follows. **Aim** was a tendency (Nibbler, Balanced, Attacker), about value-neutral at Command 60, paying off with good Command (from Session 34 clearly: a sharp nibbler's balls are just off the edge; good-Command pitchers lean Nibbler in generation, owner's choice, Session 33). **Which way** (owner's choice, Session 4, Nov 20, 2026): good Command rewards Nibbler. A nibbler with good Command paints the corners; with poor Command he misses off the plate and walks people. Attacker is the safer style for a pitcher with poor Command. **Stuff too** (the owner's idea, Session 5, Nov 21, 2026): good stuff (Velocity and pitch grades) rewards Attacker, poor stuff rewards Nibbler: a hard thrower's strikes are hard to hit anyway, and a soft-tosser's mistakes over the middle get hit.
+- **Arsenal:** each pitch has a **Mastery** (movement and polish; it was the grade) and a **shape** (ground-ball or fly-ball tilt). Grades carry moderate weight; the pitch type stays the main driver. **A shape is value-neutral** (owner's choice, Session 5, Nov 20, 2026): a ground-ball or fly-ball tilt is a style, and neither is better on its own (Claude adds a counterweight to the tilt to make it so). For balance and the overall, the arsenal counts as one usage-weighted composite. It is a section of the pitcher's profile, not its own screen. Sizes are in section 4.
 - **Put-away pitch:** the best-graded pitch, with the steep curve past 85. Strikeout aces come from here.
 - **Growth** (M6's growth function): pitch grades grow and age. A pitcher sometimes learns a new pitch in the offseason: rare, about 3–5% of pitchers a year, mostly 27 and under or with only 2–3 pitches; it starts at grade 35–50, can grow, and makes a news item. Pitches are never lost.
 
