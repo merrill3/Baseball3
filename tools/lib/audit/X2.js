@@ -76,7 +76,7 @@ async function gather(dir, say) {
   }
   for (let i = 0; i < D.n; i++) D.H[i] = P[D.PS[i]].half.get(D.GM[i]);
   say(`pass: ${n} pitches, ${D.n} scorable, ${D.skip} not (type, run value, speed, break, location or count missing), ${P.length} pitcher-seasons`);
-  D.rows = n; D.P = P;
+  D.rows = n; D.P = P; D.psKeys = ps;
   return D;
 }
 
