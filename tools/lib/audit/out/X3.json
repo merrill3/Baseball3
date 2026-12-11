@@ -1,0 +1,3298 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "X3",
+  "title": "The four missing factors",
+  "built": "2026-12-11",
+  "code": {
+    "commit": "779a51a",
+    "command": "node tools/audit.js run X3 --cache=CACHE"
+  },
+  "inputs": {
+    "sets": [
+      "sc2024",
+      "sc2025",
+      "sc2026",
+      "lb"
+    ],
+    "manifest": "sha256:d99d327620f3395044255b2a7d6f5238a2dac73611e903f7ec8841f6d7aa8c4e",
+    "seed": 20261214,
+    "reps": 1000
+  },
+  "populations": [
+    {
+      "id": "ffup25",
+      "unit": "pitches",
+      "filter": "2025 four-seamers in the upper third of the zone or above, even dates, batter with 100+ odd-date swings",
+      "n": 52488
+    },
+    {
+      "id": "sidn25",
+      "unit": "pitches",
+      "filter": "2025 sinkers in the lower third or below, even dates",
+      "n": 20650
+    },
+    {
+      "id": "plat25",
+      "unit": "swings",
+      "filter": "2025 swings (no bunts), the eight pitch types",
+      "n": 336698
+    },
+    {
+      "id": "coors25",
+      "unit": "pitches",
+      "filter": "2025 pitches of pitcher-type pairs with 20+ at Coors and 100+ elsewhere (206 pairs, 115 pitchers)",
+      "n": 14120
+    },
+    {
+      "id": "str25",
+      "unit": "pitcher-seasons",
+      "filter": "2025, 250+ batters faced (FF pitch-game pairs: 4811 games)",
+      "n": 289
+    }
+  ],
+  "metrics": {
+    "coors_break_ratio": {
+      "def": "sum of break magnitude (sqrt(ivb^2 + hb^2)) at Coors / the same pitcher-types' mean elsewhere times their Coors count; cluster bootstrap over pitchers",
+      "unit": "ratio",
+      "pop": "coors25",
+      "y2025": {
+        "value": 0.80408,
+        "ci": [
+          0.79661,
+          0.81297
+        ],
+        "n": 14120
+      },
+      "y2026": {
+        "value": 0.79548,
+        "ci": [
+          0.78555,
+          0.80571
+        ],
+        "n": 13750
+      },
+      "y2024": {
+        "value": 0.79361,
+        "ci": [
+          0.78527,
+          0.80173
+        ],
+        "n": 15123
+      },
+      "pairs": 206,
+      "engine": null
+    },
+    "coors_visitors_only": {
+      "def": "the same ratio using only visiting pitchers at Coors",
+      "unit": "ratio",
+      "pop": "coors25",
+      "y2025": {
+        "value": 0.80181,
+        "ci": [
+          0.79252,
+          0.81164
+        ],
+        "n": 5549
+      },
+      "engine": null
+    },
+    "coors_release_speed_ratio": {
+      "def": "release speed at Coors / elsewhere (a check that the tracking, not the pitcher, is unchanged)",
+      "unit": "ratio",
+      "pop": "coors25",
+      "y2025": {
+        "value": 0.99895,
+        "ci": [
+          0.99794,
+          0.99996
+        ],
+        "n": 14120
+      },
+      "engine": null
+    },
+    "coors_spin_rate_ratio": {
+      "def": "spin rate at Coors / elsewhere",
+      "unit": "ratio",
+      "pop": "coors25",
+      "y2025": {
+        "value": 1.0091,
+        "ci": [
+          1.0045,
+          1.0137
+        ],
+        "n": 14120
+      },
+      "engine": null
+    },
+    "other_parks_ratio_spread": {
+      "def": "the same pairing for each of the 29 other parks (that park against all others): mean and SD of the park ratios",
+      "unit": "ratio",
+      "pop": "coors25",
+      "mean": 1.0072,
+      "sd": 0.022861,
+      "n": 29,
+      "z_coors": -8.8865,
+      "engine": null
+    },
+    "ff_speed_runners_on": {
+      "def": "FF release speed, runners on minus bases empty, within pitcher-game, adjusted for the pitch count",
+      "unit": "mph",
+      "pop": "str25",
+      "y2025": {
+        "value": 0.24302,
+        "ci": [
+          0.18591,
+          0.29634
+        ],
+        "n": 4811
+      },
+      "y2026": {
+        "value": 0.26181,
+        "ci": [
+          0.20009,
+          0.3197
+        ],
+        "n": 4912
+      },
+      "engine": {
+        "note": "no stretch hook in js/core; zero by construction"
+      }
+    },
+    "ff_extension_runners_on": {
+      "def": "FF extension, runners on minus bases empty (same adjustment)",
+      "unit": "ft",
+      "pop": "str25",
+      "y2025": {
+        "value": 0.021413,
+        "ci": [
+          0.012457,
+          0.029061
+        ],
+        "n": 4811
+      },
+      "y2026": {
+        "value": 0.021008,
+        "ci": [
+          0.014369,
+          0.027785
+        ],
+        "n": 4912
+      },
+      "engine": null
+    },
+    "ff_release_height_runners_on": {
+      "def": "FF release height, runners on minus bases empty (same adjustment)",
+      "unit": "ft",
+      "pop": "str25",
+      "y2025": {
+        "value": -0.0094912,
+        "ci": [
+          -0.014389,
+          -0.0037129
+        ],
+        "n": 4811
+      },
+      "y2026": {
+        "value": -0.010891,
+        "ci": [
+          -0.015986,
+          -0.0055638
+        ],
+        "n": 4912
+      },
+      "engine": null
+    },
+    "fb_share_runners_on": {
+      "def": "fastball (FF, SI, FC) share by count, runners on minus bases empty, within pitcher",
+      "unit": "points",
+      "pop": "str25",
+      "y2025": {
+        "value": -2.27,
+        "ci": [
+          -2.8204,
+          -1.7215
+        ],
+        "n": 206271
+      },
+      "y2026": {
+        "value": -2.6936,
+        "ci": [
+          -3.2157,
+          -2.1627
+        ],
+        "n": 207499
+      },
+      "engine": null
+    },
+    "fb_share_fast_runner_first": {
+      "def": "the same with a fast runner (sprint speed 28.5+) alone on first",
+      "unit": "points",
+      "pop": "str25",
+      "y2025": {
+        "value": 2.0028,
+        "ci": [
+          1.0411,
+          2.8947
+        ],
+        "n": 18316
+      },
+      "y2026": {
+        "value": 0.92398,
+        "ci": [
+          0.10768,
+          1.7746
+        ],
+        "n": 19053
+      },
+      "engine": null
+    },
+    "fb_share_slow_runner_first": {
+      "def": "the same with a slow runner (sprint speed under 27.0) alone on first (post hoc)",
+      "unit": "points",
+      "pop": "str25",
+      "y2025": {
+        "value": -0.77886,
+        "ci": [
+          -1.487,
+          -0.1301
+        ],
+        "n": 35108
+      },
+      "y2026": {
+        "value": -0.94742,
+        "ci": [
+          -1.5707,
+          -0.31718
+        ],
+        "n": 35342
+      },
+      "engine": null
+    },
+    "fb_share_runner_first_only": {
+      "def": "the same with any runner alone on first, none in scoring position (post hoc)",
+      "unit": "points",
+      "pop": "str25",
+      "y2025": {
+        "value": 0.093659,
+        "ci": [
+          -0.47547,
+          0.65471
+        ],
+        "n": 93816
+      },
+      "y2026": {
+        "value": -0.087627,
+        "ci": [
+          -0.57307,
+          0.43556
+        ],
+        "n": 93856
+      },
+      "engine": null
+    },
+    "fb_share_risp": {
+      "def": "the same with a runner in scoring position (post hoc)",
+      "unit": "points",
+      "pop": "str25",
+      "y2025": {
+        "value": -4.294,
+        "ci": [
+          -4.9284,
+          -3.6893
+        ],
+        "n": 112455
+      },
+      "y2026": {
+        "value": -4.9148,
+        "ci": [
+          -5.5577,
+          -4.2177
+        ],
+        "n": 113643
+      },
+      "engine": null
+    }
+  },
+  "relations": [],
+  "tables": [
+    {
+      "id": "FF_up_raw_2025_whiff",
+      "cell": "whiff % of swings, FF_up, 2025, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          16.453,
+          18.955,
+          22.553
+        ],
+        [
+          26.442,
+          28.599,
+          33.009
+        ],
+        [
+          41.013,
+          41.396,
+          49.857
+        ]
+      ],
+      "n": [
+        [
+          3738,
+          3656,
+          3596
+        ],
+        [
+          3120,
+          3626,
+          3084
+        ],
+        [
+          1758,
+          2034,
+          1753
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_raw_2025_lift",
+      "cell": "lift on whiff per swing (observed / odds-ratio expectation from the two main effects), FF_up, 2025, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.97275,
+          1.0069,
+          1.0118
+        ],
+        [
+          1.0132,
+          0.99688,
+          0.99345
+        ],
+        [
+          1.0239,
+          0.95777,
+          1.0281
+        ]
+      ],
+      "n": [
+        [
+          3738,
+          3656,
+          3596
+        ],
+        [
+          3120,
+          3626,
+          3084
+        ],
+        [
+          1758,
+          2034,
+          1753
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_raw_2025_popup",
+      "cell": "popup % of balls in play, FF_up, 2025, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          8.3714,
+          12.074,
+          11.73
+        ],
+        [
+          13.021,
+          15.01,
+          13.966
+        ],
+        [
+          13.469,
+          16.575,
+          16.25
+        ]
+      ],
+      "n": [
+        [
+          1314,
+          1292,
+          1202
+        ],
+        [
+          791,
+          966,
+          716
+        ],
+        [
+          245,
+          362,
+          240
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_raw_2025_fly",
+      "cell": "fly-ball % of balls in play, FF_up, 2025, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          29.528,
+          35.449,
+          40.682
+        ],
+        [
+          34.387,
+          39.648,
+          44.553
+        ],
+        [
+          34.286,
+          41.989,
+          45.833
+        ]
+      ],
+      "n": [
+        [
+          1314,
+          1292,
+          1202
+        ],
+        [
+          791,
+          966,
+          716
+        ],
+        [
+          245,
+          362,
+          240
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_raw_2025_rv",
+      "cell": "run value per 100 pitches, pitcher view (raw delta_run_exp, not count-neutral), FF_up, 2025, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          1.2341,
+          0.33508,
+          0.11331
+        ],
+        [
+          0.31882,
+          0.21515,
+          0.31502
+        ],
+        [
+          -1.7424,
+          -1.7029,
+          -1.7715
+        ]
+      ],
+      "n": [
+        [
+          6075,
+          5786,
+          5528
+        ],
+        [
+          5670,
+          6398,
+          5414
+        ],
+        [
+          5517,
+          6461,
+          5639
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_raw_2025_whiff",
+      "cell": "whiff % of swings, SI_down, 2025, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          21.256,
+          25.243,
+          29.351
+        ],
+        [
+          12.145,
+          13.651,
+          14.238
+        ],
+        [
+          9.4,
+          10.625,
+          11.015
+        ]
+      ],
+      "n": [
+        [
+          621,
+          721,
+          678
+        ],
+        [
+          881,
+          923,
+          906
+        ],
+        [
+          1000,
+          960,
+          926
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_raw_2025_lift",
+      "cell": "lift on whiff per swing (observed / odds-ratio expectation from the two main effects), SI_down, 2025, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.95302,
+          0.97486,
+          1.0528
+        ],
+        [
+          1.0556,
+          0.99913,
+          0.95569
+        ],
+        [
+          1.0621,
+          1.0052,
+          0.9526
+        ]
+      ],
+      "n": [
+        [
+          621,
+          721,
+          678
+        ],
+        [
+          881,
+          923,
+          906
+        ],
+        [
+          1000,
+          960,
+          926
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_raw_2025_popup",
+      "cell": "popup % of balls in play, SI_down, 2025, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.39841,
+          0.33784,
+          0.74074
+        ],
+        [
+          1.0482,
+          2.5918,
+          1.199
+        ],
+        [
+          2.403,
+          3.0829,
+          2.1322
+        ]
+      ],
+      "n": [
+        [
+          251,
+          296,
+          270
+        ],
+        [
+          477,
+          463,
+          417
+        ],
+        [
+          541,
+          519,
+          469
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_raw_2025_fly",
+      "cell": "fly-ball % of balls in play, SI_down, 2025, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          5.5777,
+          10.811,
+          12.222
+        ],
+        [
+          10.273,
+          13.607,
+          10.552
+        ],
+        [
+          13.124,
+          15.029,
+          16.418
+        ]
+      ],
+      "n": [
+        [
+          251,
+          296,
+          270
+        ],
+        [
+          477,
+          463,
+          417
+        ],
+        [
+          541,
+          519,
+          469
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_raw_2025_rv",
+      "cell": "run value per 100 pitches, pitcher view (raw delta_run_exp, not count-neutral), SI_down, 2025, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          -1.4437,
+          -1.283,
+          -1.3551
+        ],
+        [
+          1.2542,
+          0.60512,
+          0.7599
+        ],
+        [
+          1.4592,
+          1.3215,
+          0.18299
+        ]
+      ],
+      "n": [
+        [
+          2365,
+          2537,
+          2301
+        ],
+        [
+          2288,
+          2479,
+          2202
+        ],
+        [
+          2246,
+          2239,
+          1993
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_raw_2026_whiff",
+      "cell": "whiff % of swings, FF_up, 2026, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          15.229,
+          18.996,
+          20.606
+        ],
+        [
+          24.834,
+          27.975,
+          31.872
+        ],
+        [
+          37.261,
+          43.093,
+          47.732
+        ]
+      ],
+      "n": [
+        [
+          4163,
+          3485,
+          4125
+        ],
+        [
+          3604,
+          3328,
+          3809
+        ],
+        [
+          2096,
+          1998,
+          2271
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_raw_2026_lift",
+      "cell": "lift on whiff per swing (observed / odds-ratio expectation from the two main effects), FF_up, 2026, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.99524,
+          1.023,
+          0.98803
+        ],
+        [
+          1.0245,
+          0.97248,
+          1.0017
+        ],
+        [
+          0.98634,
+          0.99326,
+          1.0163
+        ]
+      ],
+      "n": [
+        [
+          4163,
+          3485,
+          4125
+        ],
+        [
+          3604,
+          3328,
+          3809
+        ],
+        [
+          2096,
+          1998,
+          2271
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_raw_2026_popup",
+      "cell": "popup % of balls in play, FF_up, 2026, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          10.279,
+          11.459,
+          11.679
+        ],
+        [
+          11.715,
+          13.39,
+          16.082
+        ],
+        [
+          16.12,
+          15.082,
+          19.663
+        ]
+      ],
+      "n": [
+        [
+          1508,
+          1213,
+          1447
+        ],
+        [
+          956,
+          829,
+          883
+        ],
+        [
+          366,
+          305,
+          356
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_raw_2026_fly",
+      "cell": "fly-ball % of balls in play, FF_up, 2026, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          33.024,
+          32.481,
+          38.217
+        ],
+        [
+          30.126,
+          37.877,
+          40.544
+        ],
+        [
+          28.415,
+          39.344,
+          39.045
+        ]
+      ],
+      "n": [
+        [
+          1508,
+          1213,
+          1447
+        ],
+        [
+          956,
+          829,
+          883
+        ],
+        [
+          366,
+          305,
+          356
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_raw_2026_rv",
+      "cell": "run value per 100 pitches, pitcher view (raw delta_run_exp, not count-neutral), FF_up, 2026, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          1.0481,
+          0.4289,
+          0.089374
+        ],
+        [
+          0.61766,
+          0.75693,
+          0.19535
+        ],
+        [
+          -1.6495,
+          -1.372,
+          -1.6171
+        ]
+      ],
+      "n": [
+        [
+          6676,
+          5349,
+          6456
+        ],
+        [
+          6278,
+          5649,
+          6602
+        ],
+        [
+          6226,
+          5762,
+          6871
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_raw_2026_whiff",
+      "cell": "whiff % of swings, SI_down, 2026, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          22.181,
+          26.105,
+          25.896
+        ],
+        [
+          13.445,
+          14.078,
+          17.811
+        ],
+        [
+          10.234,
+          9.7711,
+          12.006
+        ]
+      ],
+      "n": [
+        [
+          541,
+          475,
+          614
+        ],
+        [
+          1071,
+          895,
+          1151
+        ],
+        [
+          1241,
+          1136,
+          1391
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_raw_2026_lift",
+      "cell": "lift on whiff per swing (observed / odds-ratio expectation from the two main effects), SI_down, 2026, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.97621,
+          1.0989,
+          0.95042
+        ],
+        [
+          0.96985,
+          0.9662,
+          1.0469
+        ],
+        [
+          1.0516,
+          0.95298,
+          0.99437
+        ]
+      ],
+      "n": [
+        [
+          541,
+          475,
+          614
+        ],
+        [
+          1071,
+          895,
+          1151
+        ],
+        [
+          1241,
+          1136,
+          1391
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_raw_2026_popup",
+      "cell": "popup % of balls in play, SI_down, 2026, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.41494,
+          0,
+          1.3514
+        ],
+        [
+          1.1236,
+          1.1111,
+          0.94518
+        ],
+        [
+          1.4948,
+          1.6892,
+          1.6768
+        ]
+      ],
+      "n": [
+        [
+          241,
+          197,
+          222
+        ],
+        [
+          534,
+          450,
+          529
+        ],
+        [
+          669,
+          592,
+          656
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_raw_2026_fly",
+      "cell": "fly-ball % of balls in play, SI_down, 2026, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          7.4689,
+          7.1066,
+          12.162
+        ],
+        [
+          8.8015,
+          12,
+          15.879
+        ],
+        [
+          13.004,
+          14.358,
+          21.341
+        ]
+      ],
+      "n": [
+        [
+          241,
+          197,
+          222
+        ],
+        [
+          534,
+          450,
+          529
+        ],
+        [
+          669,
+          592,
+          656
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_raw_2026_rv",
+      "cell": "run value per 100 pitches, pitcher view (raw delta_run_exp, not count-neutral), SI_down, 2026, raw",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          -2.2909,
+          -1.7928,
+          -2.6414
+        ],
+        [
+          1.173,
+          -0.21819,
+          0.36103
+        ],
+        [
+          1.1411,
+          0.28616,
+          0.66328
+        ]
+      ],
+      "n": [
+        [
+          2130,
+          1811,
+          2367
+        ],
+        [
+          2740,
+          2403,
+          3000
+        ],
+        [
+          2784,
+          2515,
+          3012
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_height_2025_whiff",
+      "cell": "whiff % of swings, FF_up, 2025, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          19.836,
+          22.864,
+          26.745
+        ],
+        [
+          26.841,
+          28.739,
+          33.18
+        ],
+        [
+          30.094,
+          31.246,
+          37.2
+        ]
+      ],
+      "n": [
+        [
+          3302,
+          3101,
+          3066
+        ],
+        [
+          2865,
+          3149,
+          2824
+        ],
+        [
+          2449,
+          3066,
+          2543
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_height_2025_lift",
+      "cell": "lift on whiff per swing (observed / odds-ratio expectation from the two main effects), FF_up, 2025, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.97478,
+          1.0142,
+          1.0104
+        ],
+        [
+          1.0196,
+          0.9934,
+          0.99077
+        ],
+        [
+          1.0252,
+          0.97261,
+          1.0074
+        ]
+      ],
+      "n": [
+        [
+          3302,
+          3101,
+          3066
+        ],
+        [
+          2865,
+          3149,
+          2824
+        ],
+        [
+          2449,
+          3066,
+          2543
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_height_2025_popup",
+      "cell": "popup % of balls in play, FF_up, 2025, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          10.149,
+          11.85,
+          10.588
+        ],
+        [
+          9.7368,
+          14.138,
+          14.766
+        ],
+        [
+          12.209,
+          15.736,
+          14.842
+        ]
+      ],
+      "n": [
+        [
+          1074,
+          962,
+          935
+        ],
+        [
+          760,
+          870,
+          684
+        ],
+        [
+          516,
+          788,
+          539
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_height_2025_fly",
+      "cell": "fly-ball % of balls in play, FF_up, 2025, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          28.678,
+          36.694,
+          40.321
+        ],
+        [
+          33.158,
+          38.851,
+          42.398
+        ],
+        [
+          35.659,
+          38.325,
+          46.568
+        ]
+      ],
+      "n": [
+        [
+          1074,
+          962,
+          935
+        ],
+        [
+          760,
+          870,
+          684
+        ],
+        [
+          516,
+          788,
+          539
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_height_2025_rv",
+      "cell": "run value per 100 pitches, pitcher view (raw delta_run_exp, not count-neutral), FF_up, 2025, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.20732,
+          -0.17697,
+          -0.45617
+        ],
+        [
+          -0.095283,
+          -0.27565,
+          -0.27389
+        ],
+        [
+          -0.19714,
+          -0.73968,
+          -0.65234
+        ]
+      ],
+      "n": [
+        [
+          6226,
+          5801,
+          5505
+        ],
+        [
+          5660,
+          6120,
+          5493
+        ],
+        [
+          5376,
+          6724,
+          5583
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_height_2025_whiff",
+      "cell": "whiff % of swings, SI_down, 2025, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          16.125,
+          19.062,
+          20.72
+        ],
+        [
+          11.19,
+          13.446,
+          15.233
+        ],
+        [
+          12.354,
+          14.092,
+          14.87
+        ]
+      ],
+      "n": [
+        [
+          893,
+          981,
+          917
+        ],
+        [
+          840,
+          885,
+          860
+        ],
+        [
+          769,
+          738,
+          733
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_height_2025_lift",
+      "cell": "lift on whiff per swing (observed / odds-ratio expectation from the two main effects), SI_down, 2025, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.99441,
+          0.99976,
+          1.0022
+        ],
+        [
+          0.97639,
+          0.98786,
+          1.0262
+        ],
+        [
+          1.0425,
+          1.0021,
+          0.97016
+        ]
+      ],
+      "n": [
+        [
+          893,
+          981,
+          917
+        ],
+        [
+          840,
+          885,
+          860
+        ],
+        [
+          769,
+          738,
+          733
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_height_2025_popup",
+      "cell": "popup % of balls in play, SI_down, 2025, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.94787,
+          1.5217,
+          1.4778
+        ],
+        [
+          1.0638,
+          2.2727,
+          1.0204
+        ],
+        [
+          2.6525,
+          3.1746,
+          1.9553
+        ]
+      ],
+      "n": [
+        [
+          422,
+          460,
+          406
+        ],
+        [
+          470,
+          440,
+          392
+        ],
+        [
+          377,
+          378,
+          358
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_height_2025_fly",
+      "cell": "fly-ball % of balls in play, SI_down, 2025, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          9.2417,
+          11.087,
+          12.808
+        ],
+        [
+          11.064,
+          14.773,
+          13.01
+        ],
+        [
+          11.406,
+          15.079,
+          14.246
+        ]
+      ],
+      "n": [
+        [
+          422,
+          460,
+          406
+        ],
+        [
+          470,
+          440,
+          392
+        ],
+        [
+          377,
+          378,
+          358
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_height_2025_rv",
+      "cell": "run value per 100 pitches, pitcher view (raw delta_run_exp, not count-neutral), SI_down, 2025, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.063345,
+          0.27561,
+          0.15042
+        ],
+        [
+          0.49158,
+          0.37441,
+          0.1392
+        ],
+        [
+          0.65637,
+          -0.17902,
+          -0.85475
+        ]
+      ],
+      "n": [
+        [
+          2368,
+          2546,
+          2265
+        ],
+        [
+          2374,
+          2431,
+          2209
+        ],
+        [
+          2157,
+          2278,
+          2022
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_height_2026_whiff",
+      "cell": "whiff % of swings, FF_up, 2026, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          19.377,
+          23.353,
+          25.652
+        ],
+        [
+          24.682,
+          29.358,
+          32.638
+        ],
+        [
+          29.024,
+          32.971,
+          36.712
+        ]
+      ],
+      "n": [
+        [
+          4206,
+          3537,
+          4105
+        ],
+        [
+          3383,
+          3069,
+          3545
+        ],
+        [
+          2274,
+          2205,
+          2555
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_height_2026_lift",
+      "cell": "lift on whiff per swing (observed / odds-ratio expectation from the two main effects), FF_up, 2026, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          1.0062,
+          1.0092,
+          0.99385
+        ],
+        [
+          0.99464,
+          0.99829,
+          1.0043
+        ],
+        [
+          1.0155,
+          0.98247,
+          0.99613
+        ]
+      ],
+      "n": [
+        [
+          4206,
+          3537,
+          4105
+        ],
+        [
+          3383,
+          3069,
+          3545
+        ],
+        [
+          2274,
+          2205,
+          2555
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_height_2026_popup",
+      "cell": "popup % of balls in play, FF_up, 2026, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          10.843,
+          11.964,
+          13.217
+        ],
+        [
+          11.048,
+          13.649,
+          15.176
+        ],
+        [
+          14.048,
+          12.526,
+          14.808
+        ]
+      ],
+      "n": [
+        [
+          1411,
+          1120,
+          1256
+        ],
+        [
+          878,
+          740,
+          883
+        ],
+        [
+          541,
+          487,
+          547
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_height_2026_fly",
+      "cell": "fly-ball % of balls in play, FF_up, 2026, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          30.829,
+          32.321,
+          37.898
+        ],
+        [
+          32.802,
+          36.486,
+          38.845
+        ],
+        [
+          30.869,
+          40.246,
+          42.23
+        ]
+      ],
+      "n": [
+        [
+          1411,
+          1120,
+          1256
+        ],
+        [
+          878,
+          740,
+          883
+        ],
+        [
+          541,
+          487,
+          547
+        ]
+      ]
+    },
+    {
+      "id": "FF_up_height_2026_rv",
+      "cell": "run value per 100 pitches, pitcher view (raw delta_run_exp, not count-neutral), FF_up, 2026, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.20328,
+          -0.024919,
+          -0.21188
+        ],
+        [
+          0.32525,
+          0.0081322,
+          -0.23532
+        ],
+        [
+          -0.58143,
+          -0.25201,
+          -1.0538
+        ]
+      ],
+      "n": [
+        [
+          7625,
+          6168,
+          7469
+        ],
+        [
+          6368,
+          5718,
+          6681
+        ],
+        [
+          5187,
+          4874,
+          5779
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_height_2026_whiff",
+      "cell": "whiff % of swings, SI_down, 2026, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          14.993,
+          17.153,
+          17.355
+        ],
+        [
+          13.569,
+          13.285,
+          18.19
+        ],
+        [
+          12.991,
+          13.972,
+          15.325
+        ]
+      ],
+      "n": [
+        [
+          707,
+          548,
+          726
+        ],
+        [
+          1076,
+          956,
+          1138
+        ],
+        [
+          1070,
+          1002,
+          1292
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_height_2026_lift",
+      "cell": "lift on whiff per swing (observed / odds-ratio expectation from the two main effects), SI_down, 2026, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          1.0002,
+          1.0895,
+          0.94627
+        ],
+        [
+          0.98512,
+          0.91762,
+          1.0759
+        ],
+        [
+          1.0082,
+          1.0311,
+          0.96671
+        ]
+      ],
+      "n": [
+        [
+          707,
+          548,
+          726
+        ],
+        [
+          1076,
+          956,
+          1138
+        ],
+        [
+          1070,
+          1002,
+          1292
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_height_2026_popup",
+      "cell": "popup % of balls in play, SI_down, 2026, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.82418,
+          0.37175,
+          0.89286
+        ],
+        [
+          1.8622,
+          1.4831,
+          1.354
+        ],
+        [
+          0.73665,
+          1.4056,
+          1.6245
+        ]
+      ],
+      "n": [
+        [
+          364,
+          269,
+          336
+        ],
+        [
+          537,
+          472,
+          517
+        ],
+        [
+          543,
+          498,
+          554
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_height_2026_fly",
+      "cell": "fly-ball % of balls in play, SI_down, 2026, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          8.7912,
+          11.152,
+          14.583
+        ],
+        [
+          10.801,
+          9.322,
+          18.375
+        ],
+        [
+          11.418,
+          15.863,
+          19.314
+        ]
+      ],
+      "n": [
+        [
+          364,
+          269,
+          336
+        ],
+        [
+          537,
+          472,
+          517
+        ],
+        [
+          543,
+          498,
+          554
+        ]
+      ]
+    },
+    {
+      "id": "SI_down_height_2026_rv",
+      "cell": "run value per 100 pitches, pitcher view (raw delta_run_exp, not count-neutral), SI_down, 2026, height-controlled",
+      "rows": {
+        "label": "pitch VAA tercile (0 steepest, 2 flattest)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cols": {
+        "label": "batter's attack-angle tercile (0 flattest, 2 steepest uppercut)",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          0.82479,
+          0.53233,
+          -0.99974
+        ],
+        [
+          0.041269,
+          -0.24055,
+          -0.10356
+        ],
+        [
+          -0.035311,
+          -1.1526,
+          -0.2793
+        ]
+      ],
+      "n": [
+        [
+          1827,
+          1460,
+          1894
+        ],
+        [
+          2743,
+          2461,
+          3035
+        ],
+        [
+          3084,
+          2808,
+          3450
+        ]
+      ]
+    },
+    {
+      "id": "platoon_by_type_2025",
+      "cell": "whiff % of swings, opposite hand then same hand; lift of the opposite-hand cell",
+      "rows": {
+        "label": "pitch type",
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "cols": {
+        "label": "opposite-hand whiff %, same-hand whiff %, opposite-hand lift",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          20.675,
+          23.282,
+          0.97882
+        ],
+        [
+          14.333,
+          13.579,
+          1.0656
+        ],
+        [
+          20.747,
+          24.855,
+          0.95251
+        ],
+        [
+          31.244,
+          34.519,
+          0.96531
+        ],
+        [
+          27.315,
+          33.814,
+          0.8837
+        ],
+        [
+          31.437,
+          33.305,
+          1.0033
+        ],
+        [
+          30.493,
+          32.836,
+          1.0086
+        ],
+        [
+          33.417,
+          37.185,
+          0.98688
+        ]
+      ],
+      "n": [
+        [
+          66473,
+          43545,
+          66473
+        ],
+        [
+          18510,
+          31188,
+          18510
+        ],
+        [
+          15689,
+          10340,
+          15689
+        ],
+        [
+          21230,
+          28874,
+          21230
+        ],
+        [
+          8208,
+          16514,
+          8208
+        ],
+        [
+          17562,
+          9365,
+          17562
+        ],
+        [
+          29246,
+          7507,
+          29246
+        ],
+        [
+          8397,
+          4050,
+          8397
+        ]
+      ]
+    },
+    {
+      "id": "platoon_by_type_2026",
+      "cell": "whiff % of swings, opposite hand then same hand; lift of the opposite-hand cell",
+      "rows": {
+        "label": "pitch type",
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "cols": {
+        "label": "opposite-hand whiff %, same-hand whiff %, opposite-hand lift",
+        "edges": [
+          0,
+          1,
+          2
+        ]
+      },
+      "values": [
+        [
+          20.965,
+          23.507,
+          0.97801
+        ],
+        [
+          13.887,
+          13.377,
+          1.0453
+        ],
+        [
+          20.222,
+          27.151,
+          0.90362
+        ],
+        [
+          32.09,
+          34.646,
+          0.976
+        ],
+        [
+          28.437,
+          32.905,
+          0.92775
+        ],
+        [
+          30.661,
+          32.769,
+          0.99653
+        ],
+        [
+          30.869,
+          34.111,
+          0.99964
+        ],
+        [
+          33.525,
+          37.226,
+          0.98724
+        ]
+      ],
+      "n": [
+        [
+          68778,
+          38410,
+          68778
+        ],
+        [
+          22200,
+          31867,
+          22200
+        ],
+        [
+          17481,
+          10567,
+          17481
+        ],
+        [
+          21025,
+          24043,
+          21025
+        ],
+        [
+          10117,
+          16484,
+          10117
+        ],
+        [
+          17061,
+          7797,
+          17061
+        ],
+        [
+          32942,
+          6983,
+          32942
+        ],
+        [
+          8680,
+          3288,
+          8680
+        ]
+      ]
+    },
+    {
+      "id": "coors_ratio_by_type_2024",
+      "cell": "break magnitude at Coors / the same pitchers elsewhere, by type (pitcher-type pairs with 20+ pitches at Coors and 100+ elsewhere)",
+      "rows": {
+        "label": "pitch type",
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "cols": {
+        "label": "ratio",
+        "edges": [
+          0
+        ]
+      },
+      "values": [
+        [
+          0.79918
+        ],
+        [
+          0.77151
+        ],
+        [
+          0.831
+        ],
+        [
+          0.81545
+        ],
+        [
+          0.84783
+        ],
+        [
+          0.80493
+        ],
+        [
+          0.77742
+        ],
+        [
+          0.712
+        ]
+      ],
+      "n": [
+        [
+          5577
+        ],
+        [
+          2422
+        ],
+        [
+          984
+        ],
+        [
+          2199
+        ],
+        [
+          534
+        ],
+        [
+          1536
+        ],
+        [
+          1339
+        ],
+        [
+          532
+        ]
+      ]
+    },
+    {
+      "id": "coors_ratio_by_type_2025",
+      "cell": "break magnitude at Coors / the same pitchers elsewhere, by type (pitcher-type pairs with 20+ pitches at Coors and 100+ elsewhere)",
+      "rows": {
+        "label": "pitch type",
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "cols": {
+        "label": "ratio",
+        "edges": [
+          0
+        ]
+      },
+      "values": [
+        [
+          0.80346
+        ],
+        [
+          0.79468
+        ],
+        [
+          0.79411
+        ],
+        [
+          0.86731
+        ],
+        [
+          0.83555
+        ],
+        [
+          0.78208
+        ],
+        [
+          0.76699
+        ],
+        [
+          0.75719
+        ]
+      ],
+      "n": [
+        [
+          7080
+        ],
+        [
+          1119
+        ],
+        [
+          600
+        ],
+        [
+          1758
+        ],
+        [
+          1171
+        ],
+        [
+          1573
+        ],
+        [
+          675
+        ],
+        [
+          144
+        ]
+      ]
+    },
+    {
+      "id": "coors_ratio_by_type_2026",
+      "cell": "break magnitude at Coors / the same pitchers elsewhere, by type (pitcher-type pairs with 20+ pitches at Coors and 100+ elsewhere)",
+      "rows": {
+        "label": "pitch type",
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "cols": {
+        "label": "ratio",
+        "edges": [
+          0
+        ]
+      },
+      "values": [
+        [
+          0.79443
+        ],
+        [
+          0.78941
+        ],
+        [
+          0.81188
+        ],
+        [
+          0.86027
+        ],
+        [
+          0.81735
+        ],
+        [
+          0.77232
+        ],
+        [
+          0.77312
+        ],
+        [
+          0.7725
+        ]
+      ],
+      "n": [
+        [
+          5566
+        ],
+        [
+          1638
+        ],
+        [
+          1401
+        ],
+        [
+          1302
+        ],
+        [
+          1182
+        ],
+        [
+          1004
+        ],
+        [
+          1291
+        ],
+        [
+          366
+        ]
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "L3.guardrail.FF_up.vaa_x_aa",
+      "layer": 3,
+      "rating": "pitch-type guardrail",
+      "kind": "table",
+      "stat": "four-seamers up, 2025: whiff %, popup %, fly-ball %, run value per 100 pitches by VAA tercile x batter attack-angle tercile (tables FF_up_raw_2025_*, FF_up_height_2025_*; n in each)",
+      "n": 26365,
+      "p": {
+        "50": 28.739
+      }
+    },
+    {
+      "id": "L3.guardrail.SI_down.vaa_x_aa",
+      "layer": 3,
+      "rating": "pitch-type guardrail",
+      "kind": "table",
+      "stat": "sinkers down, 2025 (tables SI_down_raw_2025_*, SI_down_height_2025_*; n in each)",
+      "n": 7616,
+      "p": {
+        "50": 13.446
+      }
+    },
+    {
+      "id": "L1.air.pitch_break_ratio",
+      "layer": 1,
+      "rating": "BALL.air on pitch movement",
+      "kind": "slope",
+      "stat": "break magnitude at Coors over elsewhere (density ratio 0.82)",
+      "value": 0.80408,
+      "ci": [
+        0.79661,
+        0.81297
+      ],
+      "n": 14120
+    },
+    {
+      "id": "L2.platoon.by_type",
+      "layer": 2,
+      "rating": "PLATOON",
+      "kind": "table",
+      "stat": "opposite-hand whiff lift by pitch type, 2025 (table platoon_by_type_2025)",
+      "n": 336698,
+      "p": {
+        "50": 0.97882
+      }
+    },
+    {
+      "id": "L2.stretch.fastball_share",
+      "layer": 2,
+      "rating": "CPU.pitch",
+      "kind": "slope",
+      "stat": "fastball share change with runners on, points, within pitcher and count",
+      "value": -2.27,
+      "ci": [
+        -2.8204,
+        -1.7215
+      ],
+      "n": 206271
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-VAA",
+      "question": "Does the pitch approach angle x the batter attack angle make a real interaction on four-seamers up and sinkers down?",
+      "rule": "either named cell meets lift_rule (2025, replicated in 2026) (real interaction (plan 4.4): the 95% interval of lift (cluster bootstrap over games) excludes 1 in 2025, |lift - 1| >= 0.05, and 2026 has the same sign of (lift - 1); primary whiff per swing; each cell 300+ swings)",
+      "value": 1.0281,
+      "ci": [
+        0.9904,
+        1.066
+      ],
+      "n": 1753,
+      "season": 2025,
+      "verdict": "fail",
+      "replicated": null,
+      "consequence": "pass: Gate 3 reads the approach angle against the swing path (a lift on whiffs of that size) and the pitch-type guardrail uses the table; fail: no swing-plane term in Phase 2",
+      "detail": [
+        {
+          "cell": "FF_up",
+          "lift_2025": 1.0281,
+          "ci_2025": [
+            0.9904,
+            1.066
+          ],
+          "n_swings_2025": 1753,
+          "lift_2026": 1.0163,
+          "ci_2026": [
+            0.98557,
+            1.0491
+          ],
+          "n_swings_2026": 2271,
+          "meets_rule_2025": false,
+          "same_sign_2026": true,
+          "floor_ok": true
+        },
+        {
+          "cell": "SI_down",
+          "lift_2025": 0.95302,
+          "ci_2025": [
+            0.85986,
+            1.0611
+          ],
+          "n_swings_2025": 621,
+          "lift_2026": 0.97621,
+          "ci_2026": [
+            0.86934,
+            1.0808
+          ],
+          "n_swings_2026": 541,
+          "meets_rule_2025": false,
+          "same_sign_2026": true,
+          "floor_ok": true
+        }
+      ]
+    },
+    {
+      "id": "G-PLAT",
+      "question": "Does the platoon split differ by pitch type beyond one constant (a real interaction)?",
+      "rule": "any one type meets lift_rule (2025, replicated in 2026); the number of types passing is reported against the 8 x 5% chance rate (real interaction (plan 4.4): the 95% interval of lift (cluster bootstrap over games) excludes 1 in 2025, |lift - 1| >= 0.05, and 2026 has the same sign of (lift - 1); whiff per swing, the opposite-hand cell of each of 8 pitch types against the type-by-matchup odds-ratio expectation; each cell 300+ swings)",
+      "value": 0.8837,
+      "ci": [
+        0.85658,
+        0.91153
+      ],
+      "n": 8208,
+      "season": 2025,
+      "verdict": "pass",
+      "replicated": true,
+      "consequence": "pass: the platoon split is built from break plane and arm slot by pitch type; fail: a constant platoon term stays",
+      "n_types_pass": 2,
+      "detail": [
+        {
+          "type": "FF",
+          "lift_2025": 0.97882,
+          "ci_2025": [
+            0.96978,
+            0.98708
+          ],
+          "n_swings_2025": 66473,
+          "lift_2026": 0.97801,
+          "n_swings_2026": 68778,
+          "meets_rule_2025": false,
+          "same_sign_2026": true,
+          "floor_ok": true
+        },
+        {
+          "type": "SI",
+          "lift_2025": 1.0656,
+          "ci_2025": [
+            1.0336,
+            1.0969
+          ],
+          "n_swings_2025": 18510,
+          "lift_2026": 1.0453,
+          "n_swings_2026": 22200,
+          "meets_rule_2025": true,
+          "same_sign_2026": true,
+          "floor_ok": true
+        },
+        {
+          "type": "FC",
+          "lift_2025": 0.95251,
+          "ci_2025": [
+            0.93373,
+            0.97233
+          ],
+          "n_swings_2025": 15689,
+          "lift_2026": 0.90362,
+          "n_swings_2026": 17481,
+          "meets_rule_2025": false,
+          "same_sign_2026": true,
+          "floor_ok": true
+        },
+        {
+          "type": "SL",
+          "lift_2025": 0.96531,
+          "ci_2025": [
+            0.95111,
+            0.97892
+          ],
+          "n_swings_2025": 21230,
+          "lift_2026": 0.976,
+          "n_swings_2026": 21025,
+          "meets_rule_2025": false,
+          "same_sign_2026": true,
+          "floor_ok": true
+        },
+        {
+          "type": "ST",
+          "lift_2025": 0.8837,
+          "ci_2025": [
+            0.85658,
+            0.91153
+          ],
+          "n_swings_2025": 8208,
+          "lift_2026": 0.92775,
+          "n_swings_2026": 10117,
+          "meets_rule_2025": true,
+          "same_sign_2026": true,
+          "floor_ok": true
+        },
+        {
+          "type": "CU",
+          "lift_2025": 1.0033,
+          "ci_2025": [
+            0.99102,
+            1.0176
+          ],
+          "n_swings_2025": 17562,
+          "lift_2026": 0.99653,
+          "n_swings_2026": 17061,
+          "meets_rule_2025": false,
+          "same_sign_2026": false,
+          "floor_ok": true
+        },
+        {
+          "type": "CH",
+          "lift_2025": 1.0086,
+          "ci_2025": [
+            1.0002,
+            1.0171
+          ],
+          "n_swings_2025": 29246,
+          "lift_2026": 0.99964,
+          "n_swings_2026": 32942,
+          "meets_rule_2025": false,
+          "same_sign_2026": false,
+          "floor_ok": true
+        },
+        {
+          "type": "FS",
+          "lift_2025": 0.98688,
+          "ci_2025": [
+            0.96931,
+            1.006
+          ],
+          "n_swings_2025": 8397,
+          "lift_2026": 0.98724,
+          "n_swings_2026": 8680,
+          "meets_rule_2025": false,
+          "same_sign_2026": true,
+          "floor_ok": true
+        }
+      ]
+    },
+    {
+      "id": "G-AIR",
+      "question": "Does Coors Field dampen pitch movement by the air-density ratio (Magnus proportional to density)?",
+      "rule": "pooled break-magnitude ratio (Coors / the same pitchers elsewhere) has its point estimate inside the interval and its 95% interval (cluster bootstrap over pitchers) excluding 1.00, in 2025 and in 2026 (use air density on pitch movement); otherwise batted balls only; the physics interval is 0.78-0.9 around the density ratio 0.82; each season 30+ pitcher-type pairs",
+      "value": 0.80408,
+      "ci": [
+        0.79661,
+        0.81297
+      ],
+      "n": 14120,
+      "season": 2025,
+      "verdict": "pass",
+      "replicated": true,
+      "consequence": "pass: use air density on pitch movement (Magnus scaled by BALL.air); fail: batted balls only",
+      "detail": [
+        {
+          "season": 2025,
+          "ratio": 0.80408,
+          "ci": [
+            0.79661,
+            0.81297
+          ],
+          "n_pairs": 206,
+          "n_pitches": 14120,
+          "inside_interval": true,
+          "ci_excludes_1": true
+        },
+        {
+          "season": 2026,
+          "ratio": 0.79548,
+          "ci": [
+            0.78555,
+            0.80571
+          ],
+          "n_pairs": 207,
+          "n_pitches": 13750,
+          "inside_interval": true,
+          "ci_excludes_1": true
+        }
+      ]
+    },
+    {
+      "id": "G-STRETCH",
+      "question": "Does pitching from the stretch (or with a fast runner on first) change velocity, extension or the fastball share enough for a hook?",
+      "rule": "any one change (runners on or fast runner on first, against bases empty; FF speed after the pitch-count adjustment, FF extension, or fastball share by count) at or above its threshold, in the same direction in 2025 and 2026, 2025 interval excluding 0; thresholds 0.3 mph, 0.1 ft, 2 points; 100+ pitchers a season, 3,000+ pitches with a fast runner on first",
+      "value": -2.27,
+      "ci": [
+        -2.8204,
+        -1.7215
+      ],
+      "n": 289,
+      "season": 2025,
+      "verdict": "pass",
+      "replicated": true,
+      "consequence": "pass: a light hook on the changed measure at its measured size (here the fastball share, which post hoc sits in scoring position, not in the stretch; velocity and extension below their thresholds; the fast-runner share does not replicate); fail: skip",
+      "detail": [
+        {
+          "measure": "FF speed, runners on minus bases empty, mph (pitch-count adjusted)",
+          "threshold": 0.3,
+          "change_2025": 0.24302,
+          "ci_2025": [
+            0.18591,
+            0.29634
+          ],
+          "change_2026": 0.26181,
+          "ci_2026": [
+            0.20009,
+            0.3197
+          ],
+          "n_pitchers_2025": 262,
+          "floor_ok": true,
+          "meets": false
+        },
+        {
+          "measure": "FF extension, runners on minus bases empty, ft (pitch-count adjusted)",
+          "threshold": 0.1,
+          "change_2025": 0.021413,
+          "ci_2025": [
+            0.012457,
+            0.029061
+          ],
+          "change_2026": 0.021008,
+          "ci_2026": [
+            0.014369,
+            0.027785
+          ],
+          "n_pitchers_2025": 262,
+          "floor_ok": true,
+          "meets": false
+        },
+        {
+          "measure": "fastball share by count, runners on minus bases empty, points",
+          "threshold": 2,
+          "change_2025": -2.27,
+          "ci_2025": [
+            -2.8204,
+            -1.7215
+          ],
+          "change_2026": -2.6936,
+          "ci_2026": [
+            -3.2157,
+            -2.1627
+          ],
+          "n_pitchers_2025": 289,
+          "floor_ok": true,
+          "meets": true
+        },
+        {
+          "measure": "fastball share by count, fast runner alone on first minus bases empty, points",
+          "threshold": 2,
+          "change_2025": 2.0028,
+          "ci_2025": [
+            1.0411,
+            2.8947
+          ],
+          "change_2026": 0.92398,
+          "ci_2026": [
+            0.10768,
+            1.7746
+          ],
+          "n_pitchers_2025": 289,
+          "floor_ok": true,
+          "meets": false
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Thresholds and rules were fixed in X3.js (PRE) and committed before the first run; post hoc extras are labeled and use their own random stream.",
+    "VAA terciles: cut points from 2025 odd-date pitches (-4.369, -3.772 for FF up; -6.882, -6.275 for SI down); attack-angle terciles from 2025 odd-date batters: 7.5464, 10.45."
+  ]
+}
