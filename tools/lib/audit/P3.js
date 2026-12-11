@@ -184,7 +184,7 @@ function givenSlot(P, y, rng) { // FF speed, FF ride, sweep (-hb of SL+ST): quan
   for (const m in meas) {
     const rows = pop.map((k) => [P[k].armm, meas[m](P[k])]).filter((r) => Number.isFinite(r[1]));
     const bt = S.bootstrap(rows.length, (ix) => S.corr(ix.map((i) => rows[i][0]), ix.map((i) => rows[i][1])), rng, { reps: REPS });
-    out[m] = { n: rows.length, r: bt.est, ci: bt.ci, bins: BINL.map((l, b) => { const v = rows.filter((r) => binOf(r[0]) === b).map((r) => r[1]); return { bin: l, n: v.length, p: v.length >= 5 ? S.quantiles(v, [10, 50, 90]) : null }; }) };
+    out[m] = { n: rows.length, r: bt.est, ci: bt.ci, bins: BINL.map((l, b) => { const v = rows.filter((r) => binOf(r[0]) === b).map((r) => r[1]); return { bin: l, n: v.length, p: v.length >= 5 ? (() => { const q = S.quantiles(v, [10, 50, 90]); return [q[10], q[50], q[90]]; })() : null }; }) };
   }
   return out;
 }
