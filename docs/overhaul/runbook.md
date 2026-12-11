@@ -1,0 +1,161 @@
+# The audit's full fetch and reduce: the runbook (Phase 1 packet A4)
+
+Written Dec 11, 2026 (packet A4, part 1). This is the one long download of the ratings overhaul: every regular-season pitch of 2024, 2025 and 2026 from Baseball Savant, plus the leaderboards. It runs **outside a chat** (it takes hours of mostly waiting). A chat then does part 2: it commits the four manifests and the brief. Every choice here is Claude's default unless marked otherwise.
+
+## What it makes
+
+| Set | What | Requests | Raw (estimate) | Kept |
+|---|---|---|---|---|
+| `sc2024`, `sc2025`, `sc2026` | every pitch, one Statcast search a day, Mar 15 to Oct 5 | 205 a season | about 3 MB a game day, about 600 MB a season | the cache: `pitches-YYYY-MM.tsv.gz` + `manifest.json`, about 165 bytes a pitch, about 120 MB a season |
+| `lb` | `realdata.js`'s leaderboards plus arm angles, active spin and swing path | about 100 | a few MB | the raw files (later packets read them) |
+| `mlbapi` (optional) | MLB Stats API players with debut dates (H3 needs them) | 3 | a few MB | the raw files |
+| `smoke` | a trial: A2's three days and one leaderboard of each kind | 36 | about 10 MB | both |
+
+FanGraphs (`fg`) is left out: A2 found it behind a Cloudflare challenge.
+
+**Time** (an estimate, not measured): Savant answers a day's search in roughly 5–30 s, and the loop waits 3 s between requests, so a season takes about 30–120 minutes. The reduce takes a few minutes a season.
+
+**What is committed** (part 2): only `tools/lib/audit/manifest-sc2024.json`, `-sc2025.json`, `-sc2026.json`, `-lb.json` and `docs/overhaul/briefs/A4-fetch.md`. The manifests hold counts, column names, blanks and SHA-256 hashes: no names, no IDs, no per-player rows. The raw files and the cache are never committed.
+
+## Choose a route
+
+1. **GitHub Actions** (`.github/workflows/audit-fetch.yml`; nothing runs on your computer, no chat usage). **Needs `main` first:** GitHub shows a manual workflow's Run button only once the file is on the default branch, so this branch must be merged into `main` (your OK). After that, each set is a few clicks. The cache comes back as a downloadable artifact.
+2. **Your computer** (Mac or Linux; on Windows, Git Bash or WSL): Node 18 or newer, `curl` and about 3 GB free. You keep the cache yourself.
+3. **A background cloud session**: only if its network allows `baseballsavant.mlb.com` (and `statsapi.mlb.com` for `mlbapi`). The Dec 10 session reached Savant; the Dec 11 session was refused (HTTP 403, its network settings). Allowed hosts are set on claude.ai under Settings → Capabilities. The session's files last up to 30 days.
+
+Whichever you choose, run `smoke` first: if its three days come back and reduce, the rest will.
+
+## Route 1: GitHub Actions
+
+1. Actions tab → **Audit fetch** → **Run workflow**. Pick the branch (`main`), the set, and how many days GitHub keeps the artifact (default 90, the most a public repo allows).
+2. Run `smoke`. When it's green, open the run: the summary lists the days, pitches and any failed files. Then run `sc2024`, `sc2025`, `sc2026` and `lb` (and `mlbapi` if you like), one at a time (a second run waits for the first).
+3. A red run means some files failed after 4 retries; the summary names them. The artifact is still uploaded. Re-run that set (it fetches everything again; each run starts empty).
+4. Each run's artifact is `audit-<set>-<run id>`: the cache (or the raw files in `raw-<set>/`), `manifest-<set>.json`, `failed.txt`, `summary.txt` and `urls.tsv`.
+
+**Getting the artifacts:** from the run's page (Artifacts, at the bottom), or with GitHub's CLI: `gh run download <run id> --repo merrill3/baseball3 --dir <folder>`. Whether a chat session can download them that way is not checked yet (the download is redirected to GitHub's file storage, which a session's network may refuse).
+
+**Who can see them:** the repo is public, so for as long as GitHub keeps them, **any signed-in GitHub user can download the artifacts**. They hold Savant's own pitch data with Savant's numeric player IDs (the cache) and, for `lb`, the leaderboards as fetched, names included. All of it is public on Savant already; if you'd rather it not sit there, pick a shorter retention and download it right away, or use route 2.
+
+**What the workflow can't do:** commit, push or touch the repo. Its token is read-only (`permissions: contents: read`) and checkout keeps no credentials.
+
+## Route 2: your computer (or a cloud session)
+
+From the repo's folder, with two folders outside the repo:
+
+```
+RAW=~/b3-audit/raw; CACHE=~/b3-audit/cache; mkdir -p $RAW $CACHE
+good() {  # an HTTP success, not an HTML error page (unless the source is a page); a Statcast day's header names game_pk
+  local h; [ -s "$2" ] || return 0; case "$1" in *.html) return 0 ;; esac
+  h=$(head -c 512 "$2"); [[ "$h" =~ ^[[:space:]]*\< ]] && return 1
+  case "$(basename "$1")" in sc_*) [[ "$h" == *game_pk* ]] || return 1 ;; esac; return 0
+}
+fetch() {  # one set, 3 s apart, up to 4 retries; skips files already fetched, so it can be re-run after a stop
+  node tools/audit.js urls --set=$1 --dir=$RAW | while IFS=$'\t' read -r f u; do
+    [ -e "$f" ] && continue
+    for a in 0 1 2 3 4; do
+      [ $a -gt 0 ] && sleep $((15 * a))
+      curl -sS -f -L -A Mozilla/5.0 --max-time 600 -o "$f.part" "$u" && good "$f" "$f.part" && mv "$f.part" "$f" && break
+    done
+    [ -e "$f" ] || { rm -f "$f.part"; echo "FAILED $(basename "$f")"; }
+    sleep 3
+  done
+}
+fetch smoke                                   # the trial
+node tools/audit.js reduce $RAW /tmp/b3-smoke-cache  # 3 days; should print about 13,000 pitches
+fetch sc2024; fetch sc2025; fetch sc2026; fetch lb; fetch mlbapi
+node tools/audit.js reduce $RAW $CACHE --years=2024
+node tools/audit.js reduce $RAW $CACHE --years=2025
+node tools/audit.js reduce $RAW $CACHE --years=2026
+# the per-season manifests that part 2 commits
+for s in 2024 2025 2026; do node -e '
+  const m = require(process.argv[1]), y = process.argv[2], k = (o) => Object.fromEntries(Object.entries(o).filter(([d]) => d.startsWith(y)));
+  require("fs").writeFileSync(process.argv[3], JSON.stringify(Object.assign({}, m, { months: k(m.months), days: k(m.days) }), null, 1) + "\n");
+' $CACHE/manifest.json $s $CACHE/manifest-sc$s.json; done
+```
+
+Notes:
+- **Reduce each season in one run** (as above), never a month at a time: the pitcher's pitch count carries across days only within a run (A3's caveat). Re-running a season replaces its months in the manifest.
+- A file that failed prints `FAILED`; run the same `fetch` again and only the missing files are fetched. An empty Statcast day (no games) is a short file and is fine.
+- In a cloud session, run the fetch in the background (it outlasts a reply) and keep `RAW` and `CACHE` in the session's scratch folder.
+- `manifest-lb.json` on this route (the workflow makes it for you): put the leaderboard files in a folder of their own and hash them, as the workflow does:
+
+```
+mkdir -p ~/b3-audit/lb && node tools/audit.js urls --set=lb --dir=$RAW | cut -f1 | while read -r f; do [ -e "$f" ] && cp "$f" ~/b3-audit/lb/; done
+node -e '
+  const fs = require("fs"), path = require("path"), crypto = require("crypto"), [dir, out] = process.argv.slice(1), files = {};
+  for (const f of fs.readdirSync(dir).sort()) { const b = fs.readFileSync(path.join(dir, f)); files[f] = { bytes: b.length, sha256: crypto.createHash("sha256").update(b).digest("hex") }; }
+  const commit = require("child_process").execSync("git rev-parse --short HEAD").toString().trim();
+  fs.writeFileSync(out, JSON.stringify({ schema: "b3-raw/1", set: "lb", built: new Date().toISOString().slice(0, 10), code: { commit }, files }, null, 1) + "\n");
+' ~/b3-audit/lb $CACHE/manifest-lb.json
+```
+
+## Putting the Actions artifacts into one cache
+
+Later packets read one folder (`--cache=$CACHE`). Download the season artifacts (each lands in a folder of its own name), move their month files and season manifests into `$CACHE` (the months don't overlap), then merge the manifests into one `manifest.json`:
+
+```
+for s in sc2024 sc2025 sc2026; do mv DOWNLOADS/audit-$s-*/pitches-*.tsv.gz DOWNLOADS/audit-$s-*/manifest-$s.json $CACHE/; done
+node -e '
+  const fs = require("fs"), path = require("path"), [dir, ...sets] = process.argv.slice(1);
+  const ms = sets.map((s) => JSON.parse(fs.readFileSync(path.join(dir, "manifest-" + s + ".json"), "utf8")));
+  const cols = JSON.stringify(ms[0].columns);
+  if (ms.some((m) => JSON.stringify(m.columns) !== cols)) throw new Error("the seasons were reduced with different columns");
+  const out = Object.assign({}, ms[0], { months: {}, days: {}, code: { commits: [...new Set(ms.map((m) => m.code.commit))], reducer: ms[0].code.reducer } });
+  for (const m of ms) { Object.assign(out.months, m.months); Object.assign(out.days, m.days); }
+  out.months = Object.fromEntries(Object.entries(out.months).sort()); out.days = Object.fromEntries(Object.entries(out.days).sort());
+  fs.writeFileSync(path.join(dir, "manifest.json"), JSON.stringify(out, null, 1) + "\n");
+  console.log(Object.keys(out.months).length + " months, " + Object.keys(out.days).length + " days");
+' $CACHE sc2024 sc2025 sc2026
+```
+
+(`DOWNLOADS` is where the artifacts were unzipped. Leave each artifact's own `manifest.json`, `failed.txt` and `summary.txt` behind.)
+
+## The checks (part 2 runs them; you can too)
+
+**1. Days and pitches per season.** Accept: about 185–195 non-empty days and about 700,000–730,000 pitches each.
+
+```
+node -e '
+  const m = require(process.argv[1]);
+  for (const y of ["2024", "2025", "2026"]) {
+    const d = Object.entries(m.days).filter(([k]) => k.startsWith(y)).map(([, v]) => v);
+    console.log(y, "days", d.length, "non-empty", d.filter((x) => x.rows > 0).length, "pitches", d.reduce((s, x) => s + x.rows, 0),
+      "dropped", d.reduce((s, x) => s + x.dropped, 0));
+  }
+' $CACHE/manifest.json
+```
+
+**2. The hashes.** Every month file against the manifest (it also reads every row):
+
+```
+node -e 'require("./tools/lib/audit/cache").each(process.argv[1], () => {}, { verify: true, cols: ["game_pk"] }).then((n) => console.log(n + " rows, hashes ok"))' $CACHE
+```
+
+**3. The attack days.** The 12 days `real.attack` was built from (`tools/lib/real.js`, Session 30) must give its zone shares within 0.1 point (bunts and unlocated pitches left out, as A3's report and `attackOnly` count them):
+
+```
+node -e '
+  const real = require("./tools/lib/real").attack, days = new Set(real.days), z = {}; let n = 0;
+  require("./tools/lib/audit/cache").each(process.argv[1], (r) => {
+    if (days.has(r.game_date) && r.zone && !r.bunt) { z[r.zone] = (z[r.zone] || 0) + 1; n++; }
+  }, { years: [2024, 2025], cols: ["game_date", "zone", "bunt"] }).then(() => {
+    let bad = 0;
+    for (const k of ["heart", "shadowIn", "shadowOut", "chase", "waste"]) {
+      const s = Math.round(1000 * (z[k] || 0) / n) / 10, d = Math.round(10 * (s - real.zones[k].share)) / 10;
+      if (Math.abs(d) > 0.1) bad++;
+      console.log(k.padEnd(10), s, "real", real.zones[k].share, "diff", d, Math.abs(d) > 0.1 ? "MISS" : "ok");
+    }
+    console.log(n + " located pitches on the 12 days (real.attack: " + real.pitches + " pitches)" + (bad ? "; STOP: " + bad + " zones off" : ""));
+  });
+' $CACHE
+```
+
+`real.attack` stores shares to 0.1 point, so a 0.1 difference can be rounding alone; a difference over 0.1 is a stop (write it in the brief).
+
+## Where the cache lives
+
+**Your choice, recorded in A4's brief.** Later packets (B1 onward) need it each time they run, in the session that runs them. Claude's default: keep the season artifacts (or the route 2 folder) as the master copy and note the path or run IDs in the brief; a chat that runs a packet downloads or receives the cache first. If a chat can't download artifacts, a packet can run in a session that fetches and reduces again (about 2–6 hours) or on your computer.
+
+## Part 2 (a chat, after the runs)
+
+Give the chat: the four manifests (`manifest-sc2024.json`, `-sc2025.json`, `-sc2026.json`, `-lb.json`), the output of the three checks above, the runs' summaries (failed files, if any), and where the cache lives. The chat copies the manifests to `tools/lib/audit/`, writes `docs/overhaul/briefs/A4-fetch.md` (the plan's section 8.2 template: days and pitches per season against the accept ranges, the attack-day table, bytes per pitch, failed or missing days, the cache's location, the route used and its run time), runs `node tools/audit.js check` and `node tools/test.js`, and commits. A season outside the accept ranges, a hash mismatch or an attack-day miss is a stop (the packets' stop rule): the brief says what was found, nothing else is changed.
