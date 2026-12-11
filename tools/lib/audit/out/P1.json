@@ -15363,7 +15363,10 @@
       "n": 144,
       "season": 2025,
       "verdict": "fail",
-      "replicated": null,
+      "replicated": {
+        "season": 2026,
+        "reason": "a pipeline check against Session 11's fixed 2024 -> 2025 table; there is no 2025 -> 2026 reference to match (the meatball call is the architect's)"
+      },
       "consequence": "pass: later packets may trust the cache for pitchers; fail: STOP (stop rule 7): meatball % misses, see the brief"
     },
     {
@@ -15374,7 +15377,12 @@
       "n": 1506,
       "season": 2025,
       "verdict": "fail",
-      "replicated": null,
+      "replicated": {
+        "season": 2026,
+        "reason": "the rule pools 2024-26, so 2026 is already inside the verdict",
+        "pitches_2026": 313,
+        "pitchers_10pct_2026": 2
+      },
       "consequence": "fail: no calibration target for a knuckleball type; leave it out of generation, or hand-set it"
     },
     {
@@ -15389,7 +15397,22 @@
       "n": 288,
       "season": 2025,
       "verdict": "pass",
-      "replicated": null,
+      "replicated": {
+        "season": 2026,
+        "value": 0.711,
+        "ci": [
+          0.619,
+          0.784
+        ],
+        "n": 276,
+        "verdict_2026": "pass",
+        "same_sign": true,
+        "same_class": true,
+        "passes": true,
+        "sd_2026": 6.11,
+        "n_sd": 276,
+        "source": "P1 census, split-half season 2026 (same code and seed)"
+      },
       "consequence": "pass: Gate 1 must reproduce SD 6.658 pts (p5 / p50 / p95 -3.48 / 7.65 / 18.15) without Deception"
     }
   ],

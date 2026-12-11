@@ -160,8 +160,8 @@ function skill(hf, y2) {
   const big = hf && hf.n >= 150 && y2.length === 2 && y2.every((x) => x.n >= 150);
   return { rule: 'split-half SB >= 0.40 and every year-to-year r >= 0.30, n >= 150, interval lower ends > 0.15 (inconclusive: the values pass but an n is under 150)', verdict: ok ? (big ? 'pass' : 'inconclusive') : 'fail' };
 }
-function census(V, rng) {
-  const ys = Object.keys(V).sort(), last = '2025', out = {};
+function census(V, rng, last = '2025') { // last: the split-half season (H4 passes '2026')
+  const ys = Object.keys(V).sort(), out = {};
   const rowsOf = (y, sel) => Object.fromEntries(Object.entries(V[y]).map(([id, e]) => [id, sel(e)]));
   for (const [k, , , , , xs] of M) {
     const all = ys.flatMap((y) => Object.values(V[y]).map((e) => e.all[k])).filter(Number.isFinite);
@@ -171,14 +171,14 @@ function census(V, rng) {
     m.dist = { pop: 'pit25', n: d25.length, mean: r3(S.mean(d25)), sd: r3(S.sd(d25)), p: mapP(S.quantiles(d25, [5, 25, 50, 75, 95])) };
     m.ladder = { n: all.length, p: mapP(S.quantiles(all, [5, 25, 50, 75, 95])) };
     const h = Object.values(V[last]).filter((e) => Number.isFinite(e.h[0][k]) && Number.isFinite(e.h[1][k]));
-    m.rel.half = h.length >= 30 ? Object.assign({ season: 2025 }, boot(h.map((e) => e.h[0][k]), h.map((e) => e.h[1][k]), rng, true)) : null;
+    m.rel.half = h.length >= 30 ? Object.assign({ season: +last }, boot(h.map((e) => e.h[0][k]), h.map((e) => e.h[1][k]), rng, true)) : null;
     m.rel.y2y = [];
     for (let i = 0; i + 1 < ys.length; i++) {
       const j = S.join(rowsOf(ys[i], (e) => e.all[k]), rowsOf(ys[i + 1], (e) => e.all[k]));
       if (j.ids.length >= 30) m.rel.y2y.push(Object.assign({ from: +ys[i], to: +ys[i + 1] }, boot(j.a, j.b, rng)));
     }
     const h0 = resid(rowsOf(last, (e) => e.h[0]), Object.keys(V[last]), k, xs), h1 = resid(rowsOf(last, (e) => e.h[1]), Object.keys(V[last]), k, xs);
-    const [ra, rb] = pairBy(h0, h1); m.resid.half = ra.length >= 30 ? Object.assign({ season: 2025 }, boot(ra, rb, rng, true)) : null;
+    const [ra, rb] = pairBy(h0, h1); m.resid.half = ra.length >= 30 ? Object.assign({ season: +last }, boot(ra, rb, rng, true)) : null;
     m.resid.y2y = [];
     for (let i = 0; i + 1 < ys.length; i++) {
       const [a, b] = pairBy(resid(rowsOf(ys[i], (e) => e.all), Object.keys(V[ys[i]]), k, xs), resid(rowsOf(ys[i + 1], (e) => e.all), Object.keys(V[ys[i + 1]]), k, xs));
@@ -499,4 +499,4 @@ const TEXT = {
 - Size: this file is about 400 lines (about 80 of them this brief's text and table writer), past the packets' 300 by prose and the writer, as B1; run time about 75 s for MLB plus the engine.`
 };
 
-module.exports = { run, M, S11, addP };
+module.exports = { run, M, S11, addP, gather, values, census, SEED };

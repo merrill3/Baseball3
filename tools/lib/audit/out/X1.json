@@ -4826,7 +4826,21 @@
       "season": 2025,
       "n": 10837,
       "verdict": "pass",
-      "consequence": "fail: stop (the method is biased)"
+      "consequence": "fail: stop (the method is biased)",
+      "replicated": {
+        "season": 2026,
+        "value": 0.958,
+        "ci": [
+          0.856,
+          1.074
+        ],
+        "n": 11997,
+        "verdict_2026": "pass",
+        "same_sign": true,
+        "same_class": true,
+        "passes": true,
+        "source": "X1.json (value_2026; n = the smallest 2026 corner, as 2025's)"
+      }
     }
   ],
   "notes": [

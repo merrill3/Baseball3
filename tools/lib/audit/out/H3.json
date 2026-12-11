@@ -1299,7 +1299,44 @@
       "n": 181724,
       "season": 2025,
       "verdict": "inconclusive",
-      "replicated": null,
+      "replicated": {
+        "season": 2026,
+        "value": 0.023,
+        "ci": [
+          0.006,
+          0.042
+        ],
+        "n": 182539,
+        "verdict_2026": "inconclusive",
+        "same_sign": true,
+        "same_class": true,
+        "passes": false,
+        "quantities": [
+          {
+            "quantity": "order: the 3rd-or-later dummy (wOBA)",
+            "mlb_2026": 0.023195,
+            "ci_2026": [
+              0.0059336,
+              0.041598
+            ],
+            "half_width_2026": 0.018,
+            "inside": true,
+            "same_sign": true
+          },
+          {
+            "quantity": "fatigue: the pitch-count effect at 75 pitches (wOBA)",
+            "mlb_2026": -0.019896,
+            "ci_2026": [
+              -0.039471,
+              -0.0033846
+            ],
+            "half_width_2026": 0.018,
+            "inside": true,
+            "same_sign": true
+          }
+        ],
+        "source": "H3.json detail (2026 by H3's code)"
+      },
       "consequence": "pass: keep both curves; fail: refit by the MLB / engine ratio; inconclusive: MLB's wOBA intervals are too wide to refit on (the K and xwOBA rows are the finer evidence)",
       "detail": [
         {
@@ -1374,7 +1411,30 @@
       "n": 181724,
       "season": 2025,
       "verdict": "fail",
-      "replicated": null,
+      "replicated": {
+        "season": 2026,
+        "value": 0,
+        "ci": [
+          -0.002,
+          0.003
+        ],
+        "n": 182539,
+        "verdict_2026": "fail",
+        "same_sign": false,
+        "same_class": true,
+        "passes": false,
+        "clauses": [
+          "fail",
+          "inconclusive"
+        ],
+        "rookie_gap_2026": 0.0015652,
+        "rookie_ci_2026": [
+          -0.017933,
+          0.022966
+        ],
+        "n_rookies_2026": 18,
+        "source": "H3.json detail (2026 by H3's code)"
+      },
       "consequence": "pass: a bounded League Exposure scalar in Phase 3; fail: no opposition-adaptation layer (the Phase 3 toggle stays unbuilt)",
       "detail": [
         {

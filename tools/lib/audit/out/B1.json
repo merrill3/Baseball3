@@ -10469,7 +10469,10 @@
       "n": 225,
       "season": 2025,
       "verdict": "pass",
-      "replicated": null,
+      "replicated": {
+        "season": 2026,
+        "reason": "a pipeline check against Session 11's fixed 2024 -> 2025 table; there is no 2025 -> 2026 reference to match"
+      },
       "consequence": "pass: later packets may trust the cache and tables; fail: stop"
     }
   ],

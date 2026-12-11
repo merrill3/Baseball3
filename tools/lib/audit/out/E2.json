@@ -7469,7 +7469,24 @@
       "n": 1881,
       "season": "engine leagues pooled",
       "verdict": "pass",
-      "replicated": null,
+      "replicated": {
+        "season": 2026,
+        "reason": "engine-only gate (pooled engine leagues): physics and generation have no MLB season; MLB enters only the value stage, recomputed here with MLB 2026 in 2025's place",
+        "value_stage": {
+          "mlb_r_bs": 0.133,
+          "ci": [
+            0.012,
+            0.245
+          ],
+          "n": 318,
+          "value_weak": false
+        },
+        "flagged_2026": [
+          "generation"
+        ],
+        "verdict_2026": "pass",
+        "same_class": true
+      },
       "detail": {
         "stat": "zone_contact",
         "physics_partial_r": 0.8,
@@ -7497,7 +7514,10 @@
       "n": 1881,
       "season": "engine leagues pooled",
       "verdict": "inconclusive",
-      "replicated": null,
+      "replicated": {
+        "season": 2026,
+        "reason": "engine-only gate; its one MLB input (la_sd with wOBA, bat speed held) comes from the 2025 pitch tables only and E2 has no 2026 value of it"
+      },
       "detail": {
         "stat": "la_sd",
         "physics_partial_r": 0.886,

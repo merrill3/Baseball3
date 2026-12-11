@@ -164,12 +164,14 @@ async function side(dir, year, W, rng, say) {
 async function run(o) {
   const B3 = require('../load').loadCore(), rng = B3.rng.create(SEED), say = (s) => console.log('  ' + s), t0 = Date.now();
   if (!o.engine) throw new Error('H1 needs --engine=ECACHE (the same code on the engine)');
-  const mlb = await side(o.cache, 2025, null, rng, say), W = mlb.W;
+  const Y = Number(o.season || 2025); // --season=2026 (H4): the same gate code on another MLB season; writes only CACHE/H1-raw-<Y>.json
+  const mlb = await side(o.cache, Y, null, rng, say), W = mlb.W;
   const eng = await side(o.engine, 2027, W, rng, say), eng2 = await side(o.engine, 2028, W, rng, say);
   const strip = (s) => { for (const u of Object.values(s.out.units)) for (const r of u.rows) delete r.boot; delete s.out.runs.vals; return s.out; };
   const diff = {}; // MLB minus engine excess share, bootstrap draws paired by index (independent resamples)
   for (const u of Object.keys(mlb.out.units)) { diff[u] = {}; for (const r of mlb.out.units[u].rows) { const e = eng.out.units[u].rows.find((x) => x.horizon === r.horizon); if (!e) continue;
     const d = r.boot.map((v, k) => v - e.boot[k]).sort((a, b) => a - b); diff[u][r.horizon] = { est: r.share - e.share, ci: [d[Math.floor(0.025 * REPS)], d[Math.floor(0.975 * REPS)]] }; } }
+  if (Y !== 2025) { const r = { season: Y, mlb: strip(mlb), eng: strip(eng), eng2: strip(eng2), diff, W, runtime: Math.round((Date.now() - t0) / 1000) }; fs.writeFileSync(path.join(o.cache, 'H1-raw-' + Y + '.json'), JSON.stringify(r)); return r; }
   const X = await require('./H1x').run(o, mlb, eng, B3, say);
   const raw = { mlb: strip(mlb), eng: strip(eng), eng2: strip(eng2), diff, W, X, runtime: Math.round((Date.now() - t0) / 1000) };
   fs.writeFileSync(path.join(o.cache, 'H1-raw.json'), JSON.stringify(raw));
