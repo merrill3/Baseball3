@@ -46,7 +46,7 @@ async function gather(dir, year) {
   const cap = 900000, D = { n: 0, gi: new Int32Array(cap), pit: new Int32Array(cap), bat: new Int32Array(cap), tp: new Int8Array(cap), stand: new Int8Array(cap), thr: new Int8Array(cap),
     speed: new Float32Array(cap), ext: new Float32Array(cap), relz: new Float32Array(cap), spin: new Float32Array(cap), ivb: new Float32Array(cap), hb: new Float32Array(cap), vaa: new Float32Array(cap),
     hf: new Float32Array(cap), rv: new Float32Array(cap), aa: new Float32Array(cap), la: new Float32Array(cap), swing: new Int8Array(cap), whiff: new Int8Array(cap), bb: new Int8Array(cap),
-    cc: new Int8Array(cap), on1: new Int32Array(cap), on: new Int8Array(cap), only1: new Int8Array(cap), col: new Int8Array(cap), park: new Int8Array(cap), top: new Int8Array(cap),
+    cc: new Int8Array(cap), risp: new Int8Array(cap), on1: new Int32Array(cap), on: new Int8Array(cap), only1: new Int8Array(cap), col: new Int8Array(cap), park: new Int8Array(cap), top: new Int8Array(cap),
     pcnt: new Int16Array(cap), even: new Int8Array(cap), bunt: new Int8Array(cap), pa: new Int8Array(cap), gs: new Int8Array(cap) };
   const games = new Map(), parks = new Map();
   await cache.each(dir, (r) => {
@@ -60,6 +60,7 @@ async function gather(dir, year) {
     D.hf[i] = r.sz_top > r.sz_bot && r.plate_z !== null ? (r.plate_z - r.sz_bot) / (r.sz_top - r.sz_bot) : NaN;
     D.rv[i] = r.delta_run_exp === null ? NaN : -r.delta_run_exp; D.aa[i] = r.attack_angle === null ? NaN : r.attack_angle; D.la[i] = r.launch_angle === null ? NaN : r.launch_angle;
     D.swing[i] = r.swing === 1 ? 1 : 0; D.whiff[i] = r.whiff === 1 ? 1 : 0; D.bb[i] = r.inplay === 1 ? BBT[r.bb_type] || 0 : 0; D.bunt[i] = r.bunt === 1 ? 1 : 0;
+    D.risp[i] = r.on_2b !== null || r.on_3b !== null ? 1 : 0;
     D.cc[i] = r.balls * 3 + r.strikes; D.on1[i] = r.on_1b === null ? 0 : r.on_1b; D.on[i] = r.on_1b !== null || r.on_2b !== null || r.on_3b !== null ? 1 : 0;
     D.only1[i] = r.on_1b !== null && r.on_2b === null && r.on_3b === null ? 1 : 0; D.top[i] = r.inning_topbot === 'Top' ? 1 : 0; D.pcnt[i] = r.pc;
     D.even[i] = Number(r.game_date.slice(8, 10)) % 2 === 0 ? 1 : 0; D.pa[i] = r.events && !NOT_PA.test(r.events) ? 1 : 0; D.gs[i] = r.pc === 0 && r.inning === 1 ? 1 : 0;
@@ -215,7 +216,7 @@ function airSeason(D, rng) {
 }
 
 // ---- 4 the stretch ----
-function stretchSeason(D, year, sprint, rng) {
+function stretchSeason(D, year, sprint, rng, rng2) {
   const pas = new Map(); // per pitcher: bf, gs, games
   for (let i = 0; i < D.n; i++) { let e = pas.get(D.pit[i]); if (!e) { e = { bf: 0, gs: 0, g: new Set() }; pas.set(D.pit[i], e); } e.bf += D.pa[i]; e.gs += D.gs[i]; e.g.add(D.gi[i]); }
   const role = new Map(); for (const [p, e] of pas) if (e.bf >= PRE.stretch.min_bf) role.set(p, e.gs >= 0.5 * e.g.size ? 'SP' : 'RP');
@@ -257,16 +258,27 @@ function stretchSeason(D, year, sprint, rng) {
     const { ids, a, F } = units(pop), b = boot(ids.length, F, a, (t) => [100 * t[0] / t[1], 100 * t[3] / t[4], 100 * t[6] / t[7], t[2], t[5], t[8]], rng);
     share[pop] = { n_pitchers: ids.length, any_on: b[0], fast_first: b[1], slow_first: b[2], pitches_on: b[3].est, pitches_fast_first: b[4].est, pitches_slow_first: b[5].est };
   }
-  return { slope: slope.map(sig), velo, share };
+  // post hoc, descriptive (not part of the pre-registered gate; its own random stream): by base state, fastball share against bases empty
+  const e2 = new Map();
+  for (let i = 0; i < D.n; i++) {
+    if (D.tp[i] < 0 || !role.has(D.pit[i])) continue; let e = e2.get(D.pit[i]); if (!e) { e = new Float64Array(CELL * 6); e2.set(D.pit[i], e); }
+    const fb = D.tp[i] <= 2 ? 1 : 0, c = D.cc[i] * 6;
+    if (!D.on[i]) { e[c + 4]++; e[c + 5] += fb; } else if (D.risp[i]) { e[c + 2]++; e[c + 3] += fb; } else { e[c]++; e[c + 1] += fb; }
+  }
+  const ids2 = [...e2.keys()], F2 = 6, a2 = new Float64Array(ids2.length * F2);
+  ids2.forEach((p, u) => { const e = e2.get(p); for (let c = 0; c < CELL; c++) for (let k = 0; k < 2; k++) { const n1 = e[c * 6 + 2 * k], f1 = e[c * 6 + 2 * k + 1], n0 = e[c * 6 + 4], f0 = e[c * 6 + 5]; if (n1 > 0 && n0 > 0) { const w = n1 * n0 / (n1 + n0); a2[u * F2 + k * 3] += w * (f1 / n1 - f0 / n0); a2[u * F2 + k * 3 + 1] += w; a2[u * F2 + k * 3 + 2] += n1; } } });
+  const b2 = boot(ids2.length, F2, a2, (t) => [100 * t[0] / t[1], 100 * t[3] / t[4], t[2], t[5]], rng2);
+  const base = { n_pitchers: ids2.length, runner_on_first_only_no_risp: b2[0], runners_in_scoring_position: b2[1], pitches_first_only: b2[2].est, pitches_risp: b2[3].est };
+  return { slope: slope.map(sig), velo, share, base };
 }
 
 async function run(o) {
-  const dir = o.cache, say = console.log, B3 = require('../load').loadCore(), rng = B3.rng.create(SEED), t0 = Date.now();
+  const dir = o.cache, say = console.log, B3 = require('../load').loadCore(), rng = B3.rng.create(SEED), rng2 = B3.rng.create(SEED + 1), t0 = Date.now();
   const sprint = {}; for (const y of YEARS) { const f = path.join(dir, `sprint_${y}.csv`); sprint[y] = new Map(fs.existsSync(f) ? csv.rows(f).map((r) => [Number(r.player_id), Number(r.sprint_speed)]) : []); }
   const st = {}, R = {};
   for (const y of YEARS) {
     const D = await gather(dir, y); say(y + ': ' + D.n + ' pitches, ' + D.ngames + ' games, ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s');
-    R[y] = { vaa: vaaSeason(D, y, st, rng), plat: platSeason(D, rng), air: airSeason(D, rng), stretch: stretchSeason(D, y, sprint[y], rng), pitches: D.n, games: D.ngames };
+    R[y] = { vaa: vaaSeason(D, y, st, rng), plat: platSeason(D, rng), air: airSeason(D, rng), stretch: stretchSeason(D, y, sprint[y], rng, rng2), pitches: D.n, games: D.ngames };
     say(y + ' done, ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s');
   }
   fs.writeFileSync(path.join(dir, 'X3-raw.json'), JSON.stringify({ PRE, st, R }));
