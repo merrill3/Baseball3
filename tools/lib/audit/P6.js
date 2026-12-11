@@ -33,8 +33,7 @@ const acc = () => ({ n: 0, rvn: 0, rv: 0, sw: 0, wh: 0, ooz: 0, oozsw: 0, pa: 0,
 function add(a, r) {
   a.n++; if (fin(r.delta_run_exp)) { a.rvn++; a.rv -= r.delta_run_exp; }
   if (r.swing === 1) { a.sw++; if (r.whiff === 1) a.wh++; }
-  if (r.zone >= 11) { a.ooz++; if (r.swing === 1) a.oozsw++; }
-  if (r.events && !NOT_PA.test(r.events)) { a.pa++; if (/^strikeout/.test(r.events)) a.k++; else if (r.events === 'walk' || r.events === 'intentional_walk') a.bb++; }
+    if (r.events && !NOT_PA.test(r.events)) { a.pa++; if (/^strikeout/.test(r.events)) a.k++; else if (r.events === 'walk' || r.events === 'intentional_walk') a.bb++; }
   if (r.inplay === 1 && fin(r.launch_speed)) { a.bip++; a.ev += r.launch_speed; }
 }
 // metric = [id, unit, numerator, denominator, scale]; value = scale x num / den (null when the denominator is 0)
@@ -54,7 +53,7 @@ async function gather(dir, years, cap, say) {
     const e = P[k]; e.g.add(r.game_pk); if (r.pc === 0 && r.inning === 1) e.gs.add(r.game_pk);
     R.PS[i] = k; R.GK[i] = r.game_pk; R.T[i] = FBT.indexOf(r.pitch_type) + 1; R.SPD[i] = r.release_speed === null ? NaN : r.release_speed;
     R.EFF[i] = r.effective_speed === null ? NaN : r.effective_speed; R.EXT[i] = r.release_extension === null ? NaN : r.release_extension;
-    keep.sw[i] = r.swing === 1 ? 1 : 0; keep.wh[i] = r.whiff === 1 ? 1 : 0; keep.zone[i] = r.zone === null ? 0 : r.zone;
+    keep.sw[i] = r.swing === 1 ? 1 : 0; keep.wh[i] = r.whiff === 1 ? 1 : 0; keep.zone[i] = r.zone === null ? 0 : r.zone === 'heart' || r.zone === 'shadowIn' ? 1 : 2; // 2 = out of zone (P1: not heart or shadowIn)
     keep.pa[i] = r.events && !NOT_PA.test(r.events) ? 1 : 0; keep.k[i] = keep.pa[i] && /^strikeout/.test(r.events) ? 1 : 0; keep.bb[i] = keep.pa[i] && (r.events === 'walk' || r.events === 'intentional_walk') ? 1 : 0;
     if (r.inplay === 1 && fin(r.launch_speed)) keep.ev[i] = r.launch_speed;
     if (fin(r.delta_run_exp)) keep.rv[i] = -r.delta_run_exp;
@@ -68,7 +67,7 @@ function aggregate(R) {
   for (let i = 0; i < R.n; i++) {
     const s = S_[R.PS[i]], a = s.a, t = s.t[R.T[i]];
     a.n++; if (K.rv[i] === K.rv[i]) { a.rvn++; a.rv += K.rv[i]; } if (K.sw[i]) { a.sw++; a.wh += K.wh[i]; }
-    if (K.zone[i] >= 11) { a.ooz++; a.oozsw += K.sw[i]; } if (K.pa[i]) { a.pa++; a.k += K.k[i]; a.bb += K.bb[i]; } if (K.ev[i] === K.ev[i]) { a.bip++; a.ev += K.ev[i]; }
+    if (K.zone[i] === 2) { a.ooz++; a.oozsw += K.sw[i]; } if (K.pa[i]) { a.pa++; a.k += K.k[i]; a.bb += K.bb[i]; } if (K.ev[i] === K.ev[i]) { a.bip++; a.ev += K.ev[i]; }
     if (R.T[i] && R.SPD[i] === R.SPD[i]) { t.n++; t.spd += R.SPD[i]; t.sw += K.sw[i]; t.wh += K.wh[i]; if (R.EFF[i] === R.EFF[i] && R.EXT[i] === R.EXT[i]) { t.ne++; t.eff += R.EFF[i] - R.SPD[i]; t.ext += R.EXT[i]; } }
   }
   const season = S_.map((s, k) => {
@@ -83,7 +82,7 @@ function aggregate(R) {
     const s = season[R.PS[i]]; if (!s.ok) continue;
     const gk = R.PS[i] + ':' + R.GK[i]; let g = G.get(gk); if (!g) { g = { ps: R.PS[i], a: acc(), fn: 0, fs: 0 }; G.set(gk, g); }
     const a = g.a; a.n++; if (K.rv[i] === K.rv[i]) { a.rvn++; a.rv += K.rv[i]; } if (K.sw[i]) { a.sw++; a.wh += K.wh[i]; }
-    if (K.zone[i] >= 11) { a.ooz++; a.oozsw += K.sw[i]; } if (K.pa[i]) { a.pa++; a.k += K.k[i]; a.bb += K.bb[i]; } if (K.ev[i] === K.ev[i]) { a.bip++; a.ev += K.ev[i]; }
+    if (K.zone[i] === 2) { a.ooz++; a.oozsw += K.sw[i]; } if (K.pa[i]) { a.pa++; a.k += K.k[i]; a.bb += K.bb[i]; } if (K.ev[i] === K.ev[i]) { a.bip++; a.ev += K.ev[i]; }
     if (R.T[i] === s.prim && R.SPD[i] === R.SPD[i]) { g.fn++; g.fs += R.SPD[i]; }
   }
   const byPS = new Map();
@@ -102,6 +101,7 @@ function views(A, years, rng, firstDiff) { // per metric: across-pitcher by year
   for (const y of years) {
     const rows = A.season.filter((s) => s.ok && s.y === y);
     out.sd[y] = { n: rows.length, sd: r3(S.sd(rows.map((s) => s.vel))), mean: r3(S.mean(rows.map((s) => s.vel))) };
+    { const dv = []; for (const [k, gs] of A.byPS) { const s = A.season[k]; if (s.y === y) for (const g of gs) dv.push(g.fs / g.fn - s.vel); } out.sd[y].game_sd = r3(S.sd(dv)); out.sd[y].game_n = dv.length; }
     out.across[y] = {}; out.game[y] = {};
     for (const m of MET) {
       const ok = rows.filter((s) => val(m, s.a) !== null); if (ok.length < 20) continue;
