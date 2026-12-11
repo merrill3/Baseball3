@@ -1,0 +1,159 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "A3",
+  "title": "The reducer, the cache, and the report writer",
+  "built": "2026-12-10",
+  "code": {
+    "commit": "15b0e8d",
+    "command": "node tools/audit.js reduce $RAW $CACHE --report"
+  },
+  "inputs": {
+    "sets": [
+      "smoke (pitch level)"
+    ],
+    "days": [
+      "2024-07-10",
+      "2025-07-09",
+      "2026-07-08"
+    ],
+    "manifest": "sha256:9f9040673e5767541293cdb6a7453dbfd579941d384e7d3f576bfa55ff56ddb0",
+    "seed": null
+  },
+  "populations": [
+    {
+      "id": "smoke",
+      "unit": "pitch",
+      "filter": "every regular-season pitch of the smoke days (2024-07-10, 2025-07-09, 2026-07-08)",
+      "n": 13090
+    },
+    {
+      "id": "smokez",
+      "unit": "pitch",
+      "filter": "the smoke days' pitches with a location, bunts left out (as attackOnly)",
+      "n": 13042
+    }
+  ],
+  "metrics": {
+    "bytes_raw": {
+      "def": "raw Savant CSV bytes per pitch",
+      "unit": "bytes",
+      "pop": "smoke",
+      "mean": 683
+    },
+    "bytes_tsv": {
+      "def": "cache bytes per pitch, uncompressed TSV",
+      "unit": "bytes",
+      "pop": "smoke",
+      "mean": 440
+    },
+    "bytes_gz": {
+      "def": "cache bytes per pitch, gzipped (as stored)",
+      "unit": "bytes",
+      "pop": "smoke",
+      "mean": 165
+    },
+    "ff_vaa": {
+      "def": "four-seam vertical approach angle at the front of the plate",
+      "unit": "deg",
+      "n": 3904,
+      "mean": -4.76,
+      "sd": 0.98
+    },
+    "ff_ivb": {
+      "def": "four-seam induced vertical break (12 x pfx_z)",
+      "unit": "in",
+      "n": 3904,
+      "mean": 15.7,
+      "sd": 2.91
+    },
+    "ff_hb": {
+      "def": "four-seam arm-side break (12 x pfx_x, arm side positive)",
+      "unit": "in",
+      "n": 3904,
+      "mean": 7.14,
+      "sd": 3.94
+    },
+    "whiff": {
+      "def": "whiffs per swing, bunts left out",
+      "unit": "%",
+      "n": 6349,
+      "mean": 24.7
+    }
+  },
+  "relations": [],
+  "tables": [
+    {
+      "id": "zone_share",
+      "cell": "% of located pitches by Savant attack zone",
+      "pop": "smokez",
+      "rows": {
+        "label": "zone",
+        "keys": [
+          "heart",
+          "shadowIn",
+          "shadowOut",
+          "chase",
+          "waste"
+        ]
+      },
+      "cols": {
+        "label": "source",
+        "keys": [
+          "smoke days (cache)",
+          "real.attack (12 days, 2024-2025)"
+        ]
+      },
+      "values": [
+        [
+          27.2,
+          27.6
+        ],
+        [
+          22.8,
+          22.7
+        ],
+        [
+          19.9,
+          19.9
+        ],
+        [
+          21.7,
+          21.8
+        ],
+        [
+          8.5,
+          8
+        ]
+      ],
+      "n": [
+        [
+          3541,
+          null
+        ],
+        [
+          2969,
+          null
+        ],
+        [
+          2590,
+          null
+        ],
+        [
+          2827,
+          null
+        ],
+        [
+          1115,
+          null
+        ]
+      ]
+    }
+  ],
+  "targets": [],
+  "gates": [],
+  "notes": [
+    "Plumbing packet: no gates. The cache read back matches the manifest (rows and SHA-256 per file).",
+    "Blank shares (all pitches): arm_angle 0.2 %, release_spin_rate 2.5 %, vaa 0.2 %, zone 0.2 %, bat_speed 52.4 % (blank on takes).",
+    "The highest pitch count before a pitch: 117."
+  ]
+}

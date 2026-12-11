@@ -1,0 +1,149 @@
+# The ratings overhaul's full fetch and reduce (Phase 1 packet A4; docs/overhaul/runbook.md).
+# Manual only: Actions tab -> "Audit fetch" -> Run workflow, one set a run (smoke first, as a trial).
+# It fetches one source set (node tools/audit.js urls) 3 s apart with up to 4 retries, reduces the Statcast days into the
+# audit cache (node tools/audit.js reduce), and uploads the result as an artifact.
+# It NEVER commits or pushes: the token is read-only and checkout keeps no credentials. Committing the manifests is a
+# chat's job (packet A4, part 2).
+name: Audit fetch
+
+on:
+  workflow_dispatch:
+    inputs:
+      set:
+        description: 'Source set: smoke (a trial: 3 days + one leaderboard of each kind), sc2024 / sc2025 / sc2026 (every Statcast pitch, Mar 15 to Oct 5), lb (leaderboards), mlbapi (players with debut dates)'
+        required: true
+        type: choice
+        options: [smoke, sc2024, sc2025, sc2026, lb, mlbapi]
+      retention_days:
+        description: 'Days GitHub keeps the artifact (1-90)'
+        required: true
+        type: number
+        default: 14
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audit-fetch
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      SET: ${{ inputs.set }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: List the URLs
+        run: |
+          echo "RAW=$RUNNER_TEMP/raw" >> "$GITHUB_ENV"
+          echo "CACHE=$RUNNER_TEMP/cache" >> "$GITHUB_ENV"
+          echo "OUT=$RUNNER_TEMP/out" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/raw" "$RUNNER_TEMP/cache" "$RUNNER_TEMP/out"
+          node tools/audit.js urls --set="$SET" --dir="$RUNNER_TEMP/raw" > "$RUNNER_TEMP/out/urls.tsv"
+          echo "$(wc -l < "$RUNNER_TEMP/out/urls.tsv") files to fetch"
+
+      - name: Fetch (3 s apart, up to 4 retries)
+        run: |
+          # A good file: an HTTP success (curl -f), not an HTML error page unless the source is a page, and a Statcast
+          # day's header names game_pk. An empty Statcast day (0 bytes or a header only) is fine.
+          good() {
+            local f="$1" p="$2" head1
+            [ -s "$p" ] || return 0
+            case "$f" in *.html) return 0 ;; esac
+            head1=$(head -c 512 "$p")
+            [[ "$head1" =~ ^[[:space:]]*\< ]] && return 1
+            case "$(basename "$f")" in sc_*) [[ "$head1" == *game_pk* ]] || return 1 ;; esac
+            return 0
+          }
+          : > "$OUT/failed.txt"
+          while IFS=$'\t' read -r f u; do
+            ok=0
+            for a in 0 1 2 3 4; do
+              if [ "$a" -gt 0 ]; then echo "retry $a for $(basename "$f")"; sleep $((15 * a)); fi
+              if curl -sS -f -L -A 'Mozilla/5.0' --max-time 600 -o "$f.part" "$u" && good "$f" "$f.part"; then
+                mv "$f.part" "$f"; ok=1; break
+              fi
+            done
+            rm -f "$f.part"
+            if [ "$ok" != 1 ]; then basename "$f" >> "$OUT/failed.txt"; fi
+            sleep 3
+          done < "$OUT/urls.tsv"
+          echo "fetched $(ls "$RAW" | wc -l) files, $(du -sh "$RAW" | cut -f1); failed: $(wc -l < "$OUT/failed.txt")"
+
+      - name: Reduce the Statcast days
+        if: ${{ inputs.set != 'lb' && inputs.set != 'mlbapi' }}
+        run: |
+          years=""; [[ "$SET" == sc* ]] && years="--years=${SET#sc}"
+          node tools/audit.js reduce "$RAW" "$CACHE" $years
+          cp "$CACHE/manifest.json" "$OUT/manifest-$SET.json"
+          node -e '
+            const m = require(process.argv[1]);
+            const d = Object.values(m.days);
+            const rows = d.reduce((s, x) => s + x.rows, 0), drop = d.reduce((s, x) => s + x.dropped, 0);
+            const gz = Object.values(m.months).reduce((s, x) => s + x.bytes, 0);
+            console.log(`${d.length} days, ${d.filter((x) => x.rows > 0).length} non-empty, ${rows} pitches, ${drop} dropped, ` +
+              `${Object.keys(m.months).length} month files, ${(gz / 1e6).toFixed(1)} MB gzipped`);
+          ' "$CACHE/manifest.json" | tee "$OUT/summary.txt"
+
+      - name: Keep the raw files with a manifest (leaderboards, MLB API, smoke)
+        if: ${{ !startsWith(inputs.set, 'sc') }}
+        run: |
+          node -e '
+            const fs = require("fs"), path = require("path"), crypto = require("crypto");
+            const [dir, set, out] = process.argv.slice(1);
+            const files = {};
+            for (const f of fs.readdirSync(dir).sort()) {
+              const b = fs.readFileSync(path.join(dir, f));
+              files[f] = { bytes: b.length, sha256: crypto.createHash("sha256").update(b).digest("hex") };
+            }
+            const commit = require("child_process").execSync("git rev-parse --short HEAD").toString().trim();
+            const m = { schema: "b3-raw/1", set, built: new Date().toISOString().slice(0, 10), code: { commit }, files };
+            fs.writeFileSync(out, JSON.stringify(m, null, 1) + "\n");
+            console.log(`${Object.keys(files).length} raw files, ${Object.values(files).filter((x) => x.bytes > 0).length} non-empty`);
+          ' "$RAW" "$SET" "$OUT/raw-manifest-$SET.json" | tee -a "$OUT/summary.txt"
+          [ -f "$OUT/manifest-$SET.json" ] || mv "$OUT/raw-manifest-$SET.json" "$OUT/manifest-$SET.json"
+          mkdir -p "$CACHE/raw-$SET"
+          cp -r "$RAW"/. "$CACHE/raw-$SET/"
+
+      - name: Summary
+        if: ${{ always() }}
+        run: |
+          touch "$OUT/summary.txt" "$OUT/failed.txt"
+          {
+            echo "### Audit fetch: $SET"
+            echo
+            sed 's/^/- /' "$OUT/summary.txt"
+            echo "- failed files: $(wc -l < "$OUT/failed.txt")"
+            sed 's/^/  - /' "$OUT/failed.txt"
+            echo "- artifact: audit-$SET-${{ github.run_id }} (kept ${{ inputs.retention_days }} days)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          sed "s#$RAW/##" "$OUT/urls.tsv" > "$CACHE/urls.tsv"
+          cp "$OUT"/failed.txt "$OUT"/summary.txt "$OUT"/*manifest-*.json "$CACHE/" 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-${{ inputs.set }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/cache
+          retention-days: ${{ inputs.retention_days }}
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Fail if any file failed
+        run: |
+          if [ -s "$OUT/failed.txt" ]; then
+            echo "::error::$(wc -l < "$OUT/failed.txt") files failed after 4 retries (listed in the summary and in the artifact's failed.txt)"
+            exit 1
+          fi
