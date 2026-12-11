@@ -75,7 +75,7 @@ module.exports = function (reg) {
     assert.ok(/^\d\.\d\d$/.test(R.league('stats/era', C)));
     assert.ok(/%$/.test(R.league('stats/k-pct', C)));
     assert.strictEqual(R.league('stats/war', C), null);
-    assert.strictEqual(R.league('ratings/contact', C), null);
+    assert.strictEqual(R.league('ratings/barrel', C), null);
     assert.strictEqual(R.league('stats/woba', null), null);
   });
 };

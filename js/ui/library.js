@@ -28,12 +28,12 @@
     { k: 'moves', name: 'Transactions', line: 'Injured-list moves, call-ups, signings and releases, league-wide.' }
   ];
   const REF = [
-    { k: 'ratings', name: 'Ratings', line: 'Every rating on the 20–99 scale: what it does and what 60 means.' },
+    { k: 'ratings', name: 'Ratings', line: 'Every rating on the 1–99 scale: what it does and what 50 means.' },
     { k: 'stats', name: 'Stats', line: 'Every stat in the tables: what it measures, how it\'s figured, what\'s good.' },
     { k: 'rules', name: 'Rules', line: 'The season, tiebreakers, the postseason, rosters and injuries.' }
   ];
   const TERMS = [['wOBA', 'stats/woba'], ['wRC+', 'stats/wrc-plus'], ['FIP', 'stats/fip'], ['WAR', 'stats/war'], ['Barrel %', 'stats/barrel'],
-    ['Chase %', 'stats/chase'], ['Squared-up %', 'stats/squared-up'], ['Timing', 'ratings/timing'], ['Recognition', 'ratings/recognition'],
+    ['Chase %', 'stats/chase'], ['Squared-up %', 'stats/squared-up'], ['Barrel', 'ratings/barrel'], ['Vision', 'ratings/vision'],
     ['Command', 'ratings/command'], ['Arsenal', 'ratings/arsenal'], ['Game 163', 'rules/tiebreakers']];
   const renders = {};
 

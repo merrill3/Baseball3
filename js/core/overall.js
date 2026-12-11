@@ -1,7 +1,7 @@
 // The overall and the Arsenal numbers (M2 step 2.1a task 3, Session 29). Logic file: no DOM. The owner's choices it
 // follows (DESIGN.md sections 5 and 10): the overall tracks value (WAR) by position, on the 20-99 scale (about 50 an
 // average regular, 70 and up an all-star, 80 and up an MVP type), weighting each rating by its measured worth, so a
-// player's strengths drive it; one Arsenal number on the 20-99 scale (his grades combined by worth, weighted toward his
+// player's strengths drive it; one Arsenal number on the ratings' scale (his pitches' Mastery, their grades until R2.0b, combined by worth, weighted toward his
 // best, the put-away pitch counting most) plus numbers for his fastballs, breaking balls and off-speed pitches. Every
 // number below and the way they combine are Claude's defaults (DESIGN.md section 10, "The overall").
 //
@@ -13,7 +13,7 @@
 //   B3.overall.arsenal(player)           { arsenal, fastball, breaking, offspeed }: 20-99, null for a group he doesn't throw;
 //                                        the league's average pitcher reads 50 (Session 31's 60, before R2.0a's 50 anchor)
 //   B3.overall.arsenalRuns(player)      his arsenal's worth for the overall, runs a team-game for a whole staff of him
-//                                        (his grades' runs and his pitch types' values); gradeRuns(player) the grades' part,
+//                                        (his Mastery's runs and his pitch types' values); masteryRuns(player) the Mastery part,
 //                                        weights(player) each pitch's weight (tools/overall.js fits and checks them)
 //   B3.overall.potential(player, which)  the overall his potential leads to: every rating moved by his potential points
 //                                        (which: 'shown', the default, or 'hidden')
@@ -54,11 +54,13 @@
   const WORTH = {
     pa: 38.64,
     hit: {
-      contact: [[1, -0.2836], [10, -0.2169], [20, -0.1428], [30, -0.0723], [40, -0.0347], [50, 0], [60, 0.0245], [70, 0.0522], [81.25, 0.0951], [98.8, 0.1736]],
-      timing: [[1, -0.1916], [10, -0.1583], [20, -0.1213], [30, -0.0766], [40, -0.0394], [50, 0], [60, 0.0387], [70, 0.0809], [81.25, 0.1154], [98.8, 0.1818]],
+      // R2.0b (owner's choice, spec 6.1): Barrel takes Contact's and Timing's tables added together (so a player's Overall is
+      // unchanged when Contact = Timing); R2.4 re-prices it. Contact's was [[1, -0.2836], [10, -0.2169], [20, -0.1428], [30, -0.0723], [40, -0.0347], [50, 0], [60, 0.0245], [70, 0.0522], [81.25, 0.0951], [98.8, 0.1736]],
+      // Timing's [[1, -0.1916], [10, -0.1583], [20, -0.1213], [30, -0.0766], [40, -0.0394], [50, 0], [60, 0.0387], [70, 0.0809], [81.25, 0.1154], [98.8, 0.1818]].
+      barrel: [[1, -0.4752], [10, -0.3752], [20, -0.2641], [30, -0.1489], [40, -0.0741], [50, 0], [60, 0.0632], [70, 0.1331], [81.25, 0.2105], [98.8, 0.3554]],
       launch: [[1, -0.1506], [10, -0.127], [20, -0.1008], [30, -0.0685], [40, -0.0344], [50, 0], [60, 0.0334], [70, 0.06], [81.25, 0.0843], [98.8, 0.1501]],
       rawPower: [[1, -0.2458], [10, -0.2174], [20, -0.1858], [30, -0.1209], [40, -0.0503], [50, 0], [60, 0.0426], [70, 0.097], [81.25, 0.1344], [98.8, 0.1892]],
-      recognition: [[1, -0.3716], [10, -0.2974], [20, -0.2149], [30, -0.1482], [40, -0.0712], [50, 0], [60, 0.0502], [70, 0.0964], [81.25, 0.1226], [98.8, 0.1481]],
+      vision: [[1, -0.3716], [10, -0.2974], [20, -0.2149], [30, -0.1482], [40, -0.0712], [50, 0], [60, 0.0502], [70, 0.0964], [81.25, 0.1226], [98.8, 0.1481]],
       discipline: [[1, -0.2427], [10, -0.1979], [20, -0.1481], [30, -0.0981], [40, -0.0469], [50, 0], [60, 0.0405], [70, 0.0816], [81.25, 0.1276], [98.8, 0.1833]],
       baserunning: [[1, -0.0833], [10, -0.0668], [20, -0.0485], [30, -0.0339], [40, -0.0117], [50, 0], [60, 0.0196], [70, 0.0392], [81.25, 0.0619], [98.8, 0.0811]],
       speed: [[1, -0.1554], [10, -0.1206], [20, -0.0819], [30, -0.0578], [40, -0.0208], [50, 0], [60, 0.0195], [70, 0.0615], [81.25, 0.0761], [98.8, 0.0946]]
@@ -66,8 +68,7 @@
     pit: {
       velocity: [[1, -2.35], [10, -1.7599], [20, -1.1042], [30, -0.6494], [40, -0.3278], [50, 0], [60, 0.3823], [70, 1.0523], [81.25, 1.4956], [98.8, 2.0948]],
       command: [[1, -1.4617], [10, -1.0705], [20, -0.6358], [30, -0.356], [40, -0.1594], [50, 0], [60, 0.3147], [70, 0.6027], [81.25, 0.887], [98.8, 1.4431]],
-      deception: [[1, -2.1617], [10, -1.8384], [20, -1.4792], [30, -0.9779], [40, -0.459], [50, 0], [60, 0.4786], [70, 0.885], [81.25, 1.4233], [98.8, 2.1987]],
-      grade: [[1, -1.6006], [10, -1.4658], [20, -1.316], [30, -0.9408], [40, -0.4446], [50, 0], [60, 0.658], [70, 1.4498], [80.75, 2.1497], [91.4, 2.9472]]
+      mastery: [[1, -1.6006], [10, -1.4658], [20, -1.316], [30, -0.9408], [40, -0.4446], [50, 0], [60, 0.658], [70, 1.4498], [80.75, 2.1497], [91.4, 2.9472]]
     },
     fld: {
       speed: [[1, -0.6064], [10, -0.4476], [20, -0.2711], [30, -0.1777], [40, -0.0549], [50, 0], [60, 0.0442], [70, 0.1363], [81.25, 0.1721], [98.8, 0.197]],
@@ -111,8 +112,8 @@
   const PACE = {
     pitchesPerStart: [[1, 22.632], [10, 22.632], [15, 43.284], [20, 62.852], [30, 75.916], [40, 83.14], [50, 86.91], [60, 91.31], [70, 95.482], [81.25, 97.772], [98.8, 99.772]], // Session 40
     ppa: 3.9081, opa: 0.6968,
-    dppa: {"velocity":[[1,-0.6237], [10,-0.4604], [20,-0.279], [30,-0.162], [40,-0.0649], [50,0], [60,0.0742], [70,0.1756], [81.25,0.2467], [98.8,0.3353]], "command":[[1,0.1536], [10,0.1238], [20,0.0907], [30,0.056], [40,0.03], [50,0], [60,-0.0551], [70,-0.1085], [81.25,-0.1563], [98.8,-0.2148]], "deception":[[1,-0.034], [10,-0.0312], [20,-0.0281], [30,-0.0182], [40,-0.008], [50,0], [60,0.0074], [70,0.0151], [81.25,0.0238], [98.8,0.0356]], "grade":[[1,-0.213], [10,-0.1882], [20,-0.1607], [30,-0.1045], [40,-0.0392], [50,0], [60,0.0172], [70,0.0286], [80.75,0.0339], [91.4,0.0464]]},
-    dopa: {"velocity":[[1,-0.0636], [10,-0.0467], [20,-0.0279], [30,-0.0171], [40,-0.0089], [50,0], [60,0.0104], [70,0.0269], [81.25,0.0379], [98.8,0.0536]], "command":[[1,-0.0513], [10,-0.0386], [20,-0.0245], [30,-0.0144], [40,-0.0072], [50,0], [60,0.0147], [70,0.0252], [81.25,0.036], [98.8,0.0546]], "deception":[[1,-0.0527], [10,-0.0452], [20,-0.0369], [30,-0.0247], [40,-0.0117], [50,0], [60,0.0124], [70,0.0231], [81.25,0.0367], [98.8,0.0581]], "grade":[[1,-0.0415], [10,-0.0382], [20,-0.0345], [30,-0.0235], [40,-0.0116], [50,0], [60,0.0199], [70,0.0436], [80.75,0.0641], [91.4,0.0867]]}
+    dppa: {"velocity":[[1,-0.6237], [10,-0.4604], [20,-0.279], [30,-0.162], [40,-0.0649], [50,0], [60,0.0742], [70,0.1756], [81.25,0.2467], [98.8,0.3353]], "command":[[1,0.1536], [10,0.1238], [20,0.0907], [30,0.056], [40,0.03], [50,0], [60,-0.0551], [70,-0.1085], [81.25,-0.1563], [98.8,-0.2148]], "mastery":[[1,-0.213], [10,-0.1882], [20,-0.1607], [30,-0.1045], [40,-0.0392], [50,0], [60,0.0172], [70,0.0286], [80.75,0.0339], [91.4,0.0464]]},
+    dopa: {"velocity":[[1,-0.0636], [10,-0.0467], [20,-0.0279], [30,-0.0171], [40,-0.0089], [50,0], [60,0.0104], [70,0.0269], [81.25,0.0379], [98.8,0.0536]], "command":[[1,-0.0513], [10,-0.0386], [20,-0.0245], [30,-0.0144], [40,-0.0072], [50,0], [60,0.0147], [70,0.0252], [81.25,0.036], [98.8,0.0546]], "mastery":[[1,-0.0415], [10,-0.0382], [20,-0.0345], [30,-0.0235], [40,-0.0116], [50,0], [60,0.0199], [70,0.0436], [80.75,0.0641], [91.4,0.0867]]}
   };
 
   // The Arsenal: each pitch weighted by how often he throws it, as the CPU picks pitches (B3.tune.CPU.pitch: its type's
@@ -176,8 +177,8 @@
   const BASE = { hit: { C: -0.0656, '1B': -0.0245, '2B': -0.0313, '3B': -0.024, SS: -0.0196, LF: -0.016, CF: 0.0293, RF: -0.0083, DH: -0.0271 }, pit: 0.3574,
     rel: 0.4327, arsenal: { arsenal: 2.75, fastball: 0.99, breaking: 0.69, offspeed: 0.42 } };
 
-  const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
-  const PIT = ['velocity', 'command', 'deception'];
+  const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
+  const PIT = ['velocity', 'command'];
   const FLD = ['range', 'hands', 'arm'];
   const FAST = { FF: true, SI: true, FC: true };
 
@@ -213,7 +214,7 @@
     const P = B3.tune.CPU.pitch, A = ARSENAL;
     const ts = twoStrike === undefined ? A.twoStrike : twoStrike;
     const mult = {};
-    for (const t of p.pitches) mult[t] = B3.ratings.gradeMult(t, e.grades[t]);
+    for (const t of p.pitches) mult[t] = B3.ratings.masteryMult(t, e.mastery[t]);
     const share = (kind) => {
       const x = p.pitches.map((t) => {
         let v = (P.use[t] || 1) * B3.ratings.usePull(t, mult[t]);
@@ -233,11 +234,11 @@
   }
 
   // His grades' worth: runs a team-game for a whole staff of him, against every grade at the average (o.twoStrike, o.scale: for tools).
-  function gradeRuns(p, o) {
+  function masteryRuns(p, o) {
     if (!isPitcher(p)) return 0;
-    const e = B3.ratings.effective(p), w = weights(p, o && o.twoStrike, e), G = W().pit.grade;
+    const e = B3.ratings.effective(p), w = weights(p, o && o.twoStrike, e), G = W().pit.mastery;
     let v = 0;
-    for (const t of p.pitches) v += w[t] * at(G, e.grades[t]);
+    for (const t of p.pitches) v += w[t] * at(G, e.mastery[t]);
     return v * (o && o.scale !== undefined ? o.scale : ARSENAL.scale);
   }
 
@@ -245,7 +246,7 @@
   function arsenalRuns(p, o) {
     if (!isPitcher(p)) return 0;
     const e = B3.ratings.effective(p), w = weights(p, o && o.twoStrike, e);
-    let v = gradeRuns(p, o);
+    let v = masteryRuns(p, o);
     for (const t of p.pitches) v += w[t] * (ARSENAL.types[t] || 0);
     return v;
   }
@@ -258,9 +259,9 @@
       gradeOfEff = [];
       for (let L = B3.ratings.MIN; L <= B3.ratings.MAX; L++) {
         const q = { pitches: ['FF', 'SI', 'SL', 'CH', 'CU'], arsenal: {}, ratings: {} };
-        for (const t of q.pitches) q.arsenal[t] = { grade: L, shape: 0 };
+        for (const t of q.pitches) q.arsenal[t] = { mastery: L, shape: 0 };
         const e = B3.ratings.effective(q);
-        gradeOfEff.push([q.pitches.reduce((s, t) => s + e.grades[t], 0) / q.pitches.length, L]);
+        gradeOfEff.push([q.pitches.reduce((s, t) => s + e.mastery[t], 0) / q.pitches.length, L]);
       }
     }
     return at(gradeOfEff, x);
@@ -269,12 +270,12 @@
   // raw: the numbers before the league's shift and unrounded (tools/overall.js --part=base measures the shift from them).
   function arsenal(p, raw) {
     if (!isPitcher(p)) return { arsenal: null, fastball: null, breaking: null, offspeed: null };
-    const e = B3.ratings.effective(p), w = weights(p, undefined, e), G = W().pit.grade, shift = (base().arsenal || {});
+    const e = B3.ratings.effective(p), w = weights(p, undefined, e), G = W().pit.mastery, shift = (base().arsenal || {});
     const num = (types, k) => {
       const list = p.pitches.filter((t) => !types || types.indexOf(t) >= 0);
       if (!list.length) return null;
       let v = 0, s = 0;
-      for (const t of list) { v += w[t] * at(G, e.grades[t]); s += w[t]; }
+      for (const t of list) { v += w[t] * at(G, e.mastery[t]); s += w[t]; }
       const x = ratedGrade(inv(G, v / s));
       return raw ? x : clipRating(x - (shift[k] || 0));
     };
@@ -325,7 +326,7 @@
     for (const k of PIT) { ppa += at(P.dppa[k], e[k]); opa += at(P.dopa[k], e[k]); }
     const w = weights(p, undefined, e);
     let wp = 0, wo = 0, ws = 0;
-    for (const t of p.pitches) { wp += w[t] * at(P.dppa.grade, e.grades[t]); wo += w[t] * at(P.dopa.grade, e.grades[t]); ws += w[t]; }
+    for (const t of p.pitches) { wp += w[t] * at(P.dppa.mastery, e.mastery[t]); wo += w[t] * at(P.dopa.mastery, e.mastery[t]); ws += w[t]; }
     return { ppa: ppa + wp / ws, opa: opa + wo / ws };
   }
 
@@ -398,11 +399,11 @@
     for (const k in p.ratings || {}) q.ratings[k] = clipRating(p.ratings[k] + d);
     if (isPitcher(p)) {
       q.arsenal = {};
-      for (const t of p.pitches) q.arsenal[t] = Object.assign({}, p.arsenal[t], { grade: clipRating(((p.arsenal[t] || {}).grade || B3.ratings.AVG) + d) });
+      for (const t of p.pitches) q.arsenal[t] = Object.assign({}, p.arsenal[t], { mastery: clipRating(((p.arsenal[t] || {}).mastery || B3.ratings.AVG) + d) });
     }
     return of(q);
   }
 
-  B3.overall = { of: of, detail: detail, arsenal: arsenal, arsenalRuns: arsenalRuns, gradeRuns: gradeRuns, weights: weights, raw: raw,
+  B3.overall = { of: of, detail: detail, arsenal: arsenal, arsenalRuns: arsenalRuns, masteryRuns: masteryRuns, weights: weights, raw: raw,
     potential: potential, pace: pace, WORTH: WORTH, BASE: BASE, SEASON: SEASON, ARSENAL: ARSENAL, PACE: PACE };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

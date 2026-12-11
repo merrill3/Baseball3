@@ -22,11 +22,11 @@
   const MINUS = '−';
   const signed = (v, dec) => (v === null || v === undefined || !isFinite(v) ? '–' : (v > 0 ? '+' : v < 0 ? MINUS : '') + Math.abs(v).toFixed(dec || 0));
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
-  const RATING_NAME = { contact: 'Contact', timing: 'Timing', launch: 'Launch', rawPower: 'Raw power', recognition: 'Recognition',
+  const RATING_NAME = { barrel: 'Barrel', launch: 'Launch', rawPower: 'Raw power', vision: 'Vision',
     discipline: 'Discipline', speed: 'Speed', baserunning: 'Baserunning', range: 'Range', hands: 'Hands', arm: 'Arm', framing: 'Framing',
-    velocity: 'Velocity', command: 'Command', deception: 'Deception', stamina: 'Stamina' };
+    velocity: 'Velocity', command: 'Command', stamina: 'Stamina' };
   const GROUP_NAME = { hitting: 'Hitting', running: 'Running', defense: 'Defense', pitching: 'Pitching' };
-  const TENDENCY = { aggressiveness: 'Aggressiveness', swingPath: 'Swing path', aim: 'Aim' };
+  const TENDENCY = { aggressiveness: 'Aggressiveness', swingPath: 'Swing path', armSlot: 'Arm slot' };
   const ROLE = { CL: 'Closer', SU: 'Setup', MR: 'Middle relief', LR: 'Long relief' };
   const card = (cls, title) => B3.paper.card('lp-card' + (cls ? ' ' + cls : ''), title);
   const pLink = (id, name) => link(name, '#/library/players/' + id, 'plink');
@@ -161,7 +161,7 @@
       const hh = el('h3', 'lp-h3', 'Pitches ');
       hh.append(qMark('stats/pitch-types', 'a pitch type'));
       ac.append(hh);
-      for (const pc of A.pitches) ac.append(bar(cap(pc.name), pc.grade, null));
+      for (const pc of A.pitches) ac.append(bar(cap(pc.name), pc.mastery, null));
       grid.append(ac);
     }
     // WAR and its parts.

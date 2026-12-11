@@ -39,9 +39,9 @@
     rounds: 4          // shift passes (the curve and the cap aren't straight lines, so the expected wins are re-read after each)
   };
 
-  const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
+  const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
   const HALF = ['range', 'hands', 'arm', 'framing', 'speed', 'baserunning'];
-  const PIT = ['velocity', 'command', 'deception'];
+  const PIT = ['velocity', 'command'];
 
   function fail(msg) { throw new Error('B3.league: ' + msg); }
   function clip(x) { return Math.round(Math.max(20, Math.min(99, x))); }
@@ -70,8 +70,8 @@
     return s;
   }
 
-  // Every rating of an organization moved by d points (as B3.players' level: hitting, pitching and grades by d, fielding and
-  // running by d / 2), kept within the scale (B3.ratings.MIN-MAX, 20-99); Stamina doesn't move. Ratings are whole numbers, so a fractional shift is spread
+  // Every rating of an organization moved by d points (as B3.players' level: hitting, pitching and Mastery by d, fielding and
+  // running by d / 2), kept within the scale (B3.ratings.MIN-MAX, 1-99); Stamina and the inert ratings (B3.ratings.INERT) don't move. Ratings are whole numbers, so a fractional shift is spread
   // over the ratings (each rounds down or up in turn, golden-ratio steps), and the organization moves by d on average.
   function shiftOrg(org, d) {
     let j = 0;
@@ -81,7 +81,7 @@
         const r = p.ratings;
         if (p.pitches) {
           for (const x of PIT) r[x] = move(r[x], d);
-          for (const t of p.pitches) p.arsenal[t].grade = move(p.arsenal[t].grade, d);
+          for (const t of p.pitches) p.arsenal[t].mastery = move(p.arsenal[t].mastery, d);
         } else {
           for (const x of HIT) r[x] = move(r[x], d);
           for (const x of HALF) if (r[x] !== undefined) r[x] = move(r[x], d / 2);

@@ -73,7 +73,7 @@
         pit: { sp: { outs: 0, ER: 0, f: 0 }, rp: { outs: 0, ER: 0, f: 0 } } };
       for (const pos in o.reg) {
         const d = B3.overall.detail(P(L, o.reg[pos]), { pos: pos }).parts;
-        x.paper.hit += (d.contact || 0) + (d.timing || 0) + (d.launch || 0) + (d.rawPower || 0) + (d.recognition || 0) + (d.discipline || 0);
+        x.paper.hit += (d.barrel || 0) + (d.launch || 0) + (d.rawPower || 0) + (d.vision || 0) + (d.discipline || 0);
         x.paper.run += (d.speed || 0) + (d.baserunning || 0);
         if (pos !== 'DH') x.paper.fld += (d.range || 0) + (d.hands || 0) + (d.arm || 0) + (d.framing || 0);
       }
