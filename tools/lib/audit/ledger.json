@@ -2,8 +2,8 @@
  "schema": "b3-ledger/1",
  "counts": {
   "pass": 21,
-  "fail": 35,
-  "inconclusive": 4
+  "fail": 36,
+  "inconclusive": 3
  },
  "gates": [
   {
@@ -277,8 +277,8 @@
    "y2025": "1506 (n 1506)",
    "y2026": "none: the rule pools 2024-26, so 2026 is already inside the verdict",
    "frozen": "fail",
-   "ledger": "inconclusive",
-   "reason": "too thin to calibrate on (2026: 313 pitches, 2 pitchers at 10 %); the knuckleball is parked. The label \"inconclusive\" is Claude's reading of \"too thin\"",
+   "ledger": "fail",
+   "reason": "no sample to calibrate on (2026: 313 pitches, 2 pitchers at 10 %); the knuckleball is parked (architect, review of L1)",
    "source": "state.md section 139",
    "consumer": "R2.4: knuckleball left out of generation (parked)"
   },

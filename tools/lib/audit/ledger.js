@@ -20,7 +20,7 @@ const RULINGS = {
   'G-TTO': ['inconclusive', 'stays inconclusive: order and pitch count are nearly collinear, so wOBA cannot size them; no refit of PITCH.familiar or fade; the K mix and xwOBA by order become R2.5 targets', 'briefs/H3.md'],
   'G-ADAPT': ['fail', 'a consistent fail in both seasons; no opposition-adaptation layer', 'briefs/H3.md, H4.md'],
   'P1-parity': ['pass', 'accepted: the meatball 0.29 is stale (Savant\'s data moved)', 'state.md section 139'],
-  'G-KN': ['inconclusive', 'too thin to calibrate on (2026: 313 pitches, 2 pitchers at 10 %); the knuckleball is parked. The label "inconclusive" is Claude\'s reading of "too thin"', 'state.md section 139'],
+  'G-KN': ['fail', 'no sample to calibrate on (2026: 313 pitches, 2 pitchers at 10 %); the knuckleball is parked (architect, review of L1)', 'state.md section 139'],
   'G-SOFT': ['fail', 'same verdict; Deception itself is retired by Part 1, so no part of pit.soft stays', 'state.md section 139; briefs/P5.md'],
   'G-STUFF': ['pass', 'same verdict; the target becomes a small negative Stuff-Location r (2026 -0.13 [-0.24, -0.02], n 277)', 'briefs/H4.md'],
 };
@@ -113,7 +113,7 @@ ${T(L.gates.map((g) => [g.packet, g.id, g.rule, g.y2025, g.y2026, g.frozen, g.le
 ${T(L.targets.map((t) => [t.id, t.layer, t.stat, t.value, t.n === null ? 'none in the JSON' : t.n, t.packet]))}
 
 ## Claude's defaults (this file)
-- The ledger verdict of G-KN is "inconclusive" (the state.md ruling says only "too thin to calibrate on").
+- G-KN reads fail, as frozen (the gate asks whether a sample exists; none does). Architect, review of L1.
 - A ruling that agrees with the frozen verdict is still listed in the "Why" column when it adds a reading the spec needs (G-HZN.inning, G-HZN-adj, G-TTO, G-ADAPT, G-SOFT, G-STUFF).
 - The consumer column is one hand-keyed line per gate (code table), from each gate's consequence and brief; "tooling only" marks plumbing checks.
 - Rule text is cut at 140 characters, values at 70; the JSONs hold the full text.

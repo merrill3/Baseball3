@@ -2,9 +2,9 @@
 
 Written by `node tools/audit.js ledger` from `tools/lib/audit/out/*.json`; do not edit by hand. The **frozen verdict** is the gate's rule applied as pre-registered; the **ledger verdict** is the frozen one unless an architect's ruling reads it otherwise (the small table in `tools/lib/audit/ledger.js`). Every number carries its n.
 
-**Counts by ledger verdict (60 gates):** fail 35, inconclusive 4, pass 21. Ledger differs from frozen on 5: G-HZN.short (pass → fail), G-COND (inconclusive → fail), G-FORM (inconclusive → fail), P1-parity (fail → pass), G-KN (fail → inconclusive).
+**Counts by ledger verdict (60 gates):** fail 36, inconclusive 3, pass 21. Ledger differs from frozen on 4: G-HZN.short (pass → fail), G-COND (inconclusive → fail), G-FORM (inconclusive → fail), P1-parity (fail → pass).
 
-**Inconclusive (the spec must say so wherever it leans on one):** G-E2-LAUNCH, G-TTO, G-KN, X4-SWPATH.
+**Inconclusive (the spec must say so wherever it leans on one):** G-E2-LAUNCH, G-TTO, X4-SWPATH.
 
 **Against plan section 4.4's table:** gates with no JSON row: none. JSON gates not in 4.4 (plumbing checks and packet-owned gates): A5-parity, B1-parity, B2-def, B4-SWPATH, G-E2-CONTACT, G-E2-LAUNCH, P1-parity, X1-placebo, X2-sane, X4-SWPATH.
 
@@ -34,7 +34,7 @@ Written by `node tools/audit.js ledger` from `tools/lib/audit/out/*.json`; do no
 | H3 | G-TTO | for BOTH quantities the engine's first season lies inside MLB 2025's 95% interval and the engine's second season and MLB 2026's point estim… | 0.016139 [-0.0015112, 0.034761] (n 181724) | 0.023 [0.006, 0.042] (n 182539) → inconclusive | inconclusive | inconclusive | stays inconclusive: order and pitch count are nearly collinear, so wOBA cannot size them; no refit of PITCH.familiar or fade; the K mix and xwOBA by order become R2.5 targets (briefs/H3.md) | R2.5: K-mix and xwOBA by order targets; no refit |
 | H3 | G-ADAPT | a meeting-tier slope (xwOBA per tier, tiers 0 / 1-2 / 3+ earlier PAs this season, after the order, pitch-count and log5 controls) or the ro… | -0.00037798 [-0.0035612, 0.002338] (n 181724) | 0 [-0.002, 0.003] (n 182539) → fail | fail | fail | a consistent fail in both seasons; no opposition-adaptation layer (briefs/H3.md, H4.md) | none (no League Exposure scalar) |
 | P1 | P1-parity | each of the seven residual r (2024 -> 2025, Session 11's sample: pit_ 250+ PA and arsenal non-fastball pitches > 200 in both seasons) withi… | 0.092 (n 144) | none: a pipeline check against Session 11's fixed 2024 -> 2025 table; there is no 2025 -> 2026 … | fail | **pass** | accepted: the meatball 0.29 is stale (Savant's data moved) (state.md section 139) | tooling only |
-| P1 | G-KN | Claude's default (set after seeing the counts; the plan gives no number): pass if 2024-26 together hold at least 3 pitcher-seasons with 10%… | 1506 (n 1506) | none: the rule pools 2024-26, so 2026 is already inside the verdict | fail | **inconclusive** | too thin to calibrate on (2026: 313 pitches, 2 pitchers at 10 %); the knuckleball is parked. The label "inconclusive" is Claude's reading of "too thin" (state.md section 139) | R2.4: knuckleball left out of generation (parked) |
+| P1 | G-KN | Claude's default (set after seeing the counts; the plan gives no number): pass if 2024-26 together hold at least 3 pitcher-seasons with 10%… | 1506 (n 1506) | none: the rule pools 2024-26, so 2026 is already inside the verdict | fail | fail | no sample to calibrate on (2026: 313 pitches, 2 pitchers at 10 %); the knuckleball is parked (architect, review of L1) (state.md section 139) | R2.4: knuckleball left out of generation (parked) |
 | P1 | G-READ | Claude's default: pass if its split-half SB >= 0.25 with the interval's lower end > 0.10 (more than chance); the target is its ladder | 0.756 [0.689, 0.815] (n 288) | 0.711 [0.619, 0.784] (n 276) → pass | pass | pass |  | R2.3: Gate 1 reproduces the pitcher spread (target) |
 | P2 | G-MOV | structure A if, in 2025 (pitcher-seasons with 100+ pitches of each type), BOTH (1) the median /r/ over every cross-type pair of variables i… | 0.242 [0.174, 0.351] (n 873) | {"y2024":"B","y2026":"B","robust_all_variants":false} | fail | fail |  | R2.1: spin capacity plus per-pitch Mastery (structure B) |
 | P3 | G-SLOT | rarity (pitcher-season -log density of the arm angle within hand, standardized) in a pitch-level run-value model (pitcher view, per pitch, … | 0.076 [-0.073, 0.22] (n 485452) | {"y2026":{"value":0.129,"ci":[-0.023,0.253],"n":486792,"same_sign":true}} | fail | fail |  | R2.4: no rarity term in the overall; slot joint distributions |
@@ -410,7 +410,7 @@ Written by `node tools/audit.js ledger` from `tools/lib/audit/out/*.json`; do no
 | L2.value.framing | 2 | runs a team-game per +10 points | 0.067 [0.04719, 0.08502] | 86 | X4 |
 
 ## Claude's defaults (this file)
-- The ledger verdict of G-KN is "inconclusive" (the state.md ruling says only "too thin to calibrate on").
+- G-KN reads fail, as frozen (the gate asks whether a sample exists; none does). Architect, review of L1.
 - A ruling that agrees with the frozen verdict is still listed in the "Why" column when it adds a reading the spec needs (G-HZN.inning, G-HZN-adj, G-TTO, G-ADAPT, G-SOFT, G-STUFF).
 - The consumer column is one hand-keyed line per gate (code table), from each gate's consequence and brief; "tooling only" marks plumbing checks.
 - Rule text is cut at 140 characters, values at 70; the JSONs hold the full text.
