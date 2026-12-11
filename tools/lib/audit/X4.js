@@ -67,13 +67,13 @@ function timingModel(side) { // B1's league timing model (depth on location, spe
 }
 const lbMap = (dir, f, key, fn) => { const p = path.join(dir, f); return fs.existsSync(p) ? new Map(csv.rows(p).map((r) => [String(r[key]), fn(r)])) : new Map(); };
 const hm = (h, k, min) => ((h[k + 'N'] || 0) >= min ? h[k + 'S'] / h[k + 'N'] : nan);
-function batters(tab, dir) {
+function batters(tab, dir, minPA) { // minPA (H1's selection check): plain PA floor in place of B1's filter
   const M = Object.fromEntries(B1.M.map((m) => [m[0], m[4]])), out = {};
   for (const y of Object.keys(tab.seasons)) {
     const side = tab.seasons[y].batter, b = timingModel(side), o = (out[y] = {});
     const sp = lbMap(dir, `sprint_${y}.csv`, 'player_id', (r) => +r.sprint_speed), br = lbMap(dir, `brv_${y}.csv`, 'player_id', (r) => +r.runner_runs_tot);
     for (const id in side) {
-      const e = side[id], a = e.all; if (!((a.pa || 0) >= 250 || (a.cSw || 0) >= 300) || !(a.pa >= 100)) continue;
+      const e = side[id], a = e.all; if (minPA ? !((a.pa || 0) >= minPA) : !((a.pa || 0) >= 250 || (a.cSw || 0) >= 300) || !(a.pa >= 100)) continue;
       const g = (k) => M[k](a, { b, half: false }), runs = br.has(id) ? br.get(id) : 0; // not on the board: no runner runs (Claude's default)
       o[id] = { contact_zone: g('zone_contact'), contact_sq: g('sq_contact'), raw_power: g('bat_speed'), timing: -g('timing_sd'), launch: -g('vwe_sd'), swing_path: g('la'),
         discipline: -g('chase'), vision: -g('gap'), aggressiveness: g('zone_swing'), speed: sp.has(id) ? sp.get(id) : nan, baserunning: 600 * runs / a.pa,
@@ -84,8 +84,9 @@ function batters(tab, dir) {
   return out;
 }
 // Pitchers: one cache pass (X2.gather), each pitch scored with X2's saved model; fastball speed and extension; the best secondary's whiffs.
-async function pitchers(tab, dir, say) {
-  const M = JSON.parse(fs.readFileSync(path.join(report.OUT, 'X2-model.json'), 'utf8')).model, D = await X.gather(dir, say), NB = X.NB;
+let GD = null; // X2.gather's result, kept for a second call (H1's selection check)
+async function pitchers(tab, dir, say, minBF) {
+  const M = JSON.parse(fs.readFileSync(path.join(report.OUT, 'X2-model.json'), 'utf8')).model, D = GD || (GD = await X.gather(dir, say)), NB = X.NB;
   const acc = D.P.map(() => ({ n: 0, st: 0, lo: 0, fv: 0, fn: 0, fe: 0, fen: 0, t: {} })), f = new Float64Array(NB);
   for (let i = 0; i < D.n; i++) {
     const g = D.G[i], ti = g >> 1, a = acc[D.PS[i]]; for (let j = 0; j < NB; j++) f[j] = D.F[i * NB + j];
@@ -97,7 +98,7 @@ async function pitchers(tab, dir, say) {
   const out = {};
   for (const [key, k] of D.psKeys) {
     const [y, id] = key.split(':'), side = tab.seasons[y] && tab.seasons[y].pitcher, e = side && side[id], a = acc[k];
-    if (!e || !((e.all.pa || 0) >= 250) || a.fn < 100) continue;
+    if (!e || !((e.all.pa || 0) >= (minBF || 250)) || a.fn < 100) continue;
     let pw = nan; for (const ti in a.t) { const q = a.t[ti]; if (q[0] >= 100 && q[1] >= 40) pw = fin(pw) ? Math.max(pw, 100 * q[2] / q[1]) : 100 * q[2] / q[1]; }
     (out[y] = out[y] || {})[id] = { velocity: a.fv / a.fn, extension: a.fen >= 100 ? a.fe / a.fen : nan, stuff: a.st / a.n, command: a.lo / a.n, put_away: pw,
       y: PER_GAME * -(e.all.rvS || 0) / e.all.pa, sp: (D.P[k].gs || 0) >= 0.5 * D.P[k].g };
@@ -229,4 +230,4 @@ async function run(o) {
   const SW = swpath(VB, rng), DF = defense(o.cache, rng);
   return require('./X4brief').write(o, { LB, LP, SP, LW, LW2, PR, SW, DF, BAT, PIT, TIERS, SEED, REPS, PER_GAME, SD_PTS, NMIN, B4_SWPATH, ms: Date.now() - o.t0 });
 }
-module.exports = { run, RULES: { TIERS, NMIN, B4_SWPATH, SEED } };
+module.exports = { run, RULES: { TIERS, NMIN, B4_SWPATH, SEED }, batters, pitchers, standardize, ladder, walks, BAT, PIT, PER_GAME }; // H1 reuses the ladder
