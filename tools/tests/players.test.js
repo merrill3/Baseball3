@@ -1,6 +1,6 @@
 // Player generation and names (M2 step 2.1a task 2, Session 27): B3.players and B3.names. The same seed gives the same
 // players; every player is one the engine takes; a league's population has the spread and links DESIGN.md section 10
-// sets (60 +- 12.2, Raw Power against Contact -0.3, Command against stuff, Aim's lean), the hands, ages, positions,
+// sets (50 +- 12.2, Raw Power against Contact -0.3, Command against stuff, Aim's lean), the hands, ages, positions,
 // arsenal sizes and potential the docs give; no two players share a name and no name is a real MLB player's. How the
 // population plays is tools/ratingstats.js --part=pop's job; tools/genleague.js prints the make-up.
 'use strict';
@@ -64,11 +64,11 @@ module.exports = function (t) {
     assert.ok(g.over && g.score[0] !== g.score[1]);
   });
 
-  t.test('ratings spread as the test population: 60 +- 12.2, the hitters trade-off links, Command against stuff', () => {
+  t.test('ratings spread as the test population: 50 +- 12.2, the hitters trade-off links, Command against stuff', () => {
     const { regulars, starters, relievers, bench, reserves } = league();
     for (const k of ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline', 'range', 'hands', 'arm', 'speed', 'baserunning']) {
       const xs = regulars.map((p) => p.ratings[k]);
-      near(mean(xs), k === 'range' || k === 'hands' || k === 'arm' ? 60 - 8 / 9 : 60, 1.2, k + ' mean'); // the DH fields poorly
+      near(mean(xs), k === 'range' || k === 'hands' || k === 'arm' ? 50 - 8 / 9 : 50, 1.2, k + ' mean'); // the DH fields poorly
       near(sd(xs), 12.2, 1.0, k + ' sd');
     }
     // Session 31: the hitters' trade-off links (GEN.hitLinks; Raw Power's position lean thins its link a little)
@@ -78,8 +78,8 @@ module.exports = function (t) {
     near(r('recognition', 'contact'), -0.4, 0.08, 'Recognition-Contact');
     near(r('rawPower', 'discipline'), 0.29, 0.08, 'Raw Power-Discipline');
     const big = starters.concat(relievers);
-    for (const k of ['command', 'deception']) near(mean(big.map((p) => p.ratings[k])), 60, 1.2, k + ' mean');
-    near(mean(starters.map((p) => p.ratings.velocity)), 60, 1.5, 'starters Velocity');
+    for (const k of ['command', 'deception']) near(mean(big.map((p) => p.ratings[k])), 50, 1.2, k + ' mean');
+    near(mean(starters.map((p) => p.ratings.velocity)), 50, 1.5, 'starters Velocity');
     near(mean(relievers.map((p) => p.ratings.velocity)) - mean(starters.map((p) => p.ratings.velocity)), 5, 2, 'relievers throw harder');
     // Session 31: the grades lean against Velocity (GEN.veloGrades), so Command's lean shows against the grades.
     const grades = (p) => p.pitches.reduce((a, ty) => a + p.arsenal[ty].grade, 0) / p.pitches.length;

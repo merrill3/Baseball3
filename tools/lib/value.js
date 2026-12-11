@@ -3,7 +3,7 @@
 //
 //   const v = require('./lib/value');
 //   const s = v.sample(B3, games, seed)     plays `games` seeded games between two average teams (every
-//                                           rating 60) and keeps the state at the start of every plate
+//                                           rating 50, the average) and keeps the state at the start of every plate
 //                                           appearance, plus a run-expectancy table (RE24) from them
 //   v.measure(B3, s, set, opts)             replays every kept plate appearance with teams changed by
 //                                           set(player, kind, pos) and returns its mean run value

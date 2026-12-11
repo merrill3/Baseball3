@@ -58,7 +58,7 @@ a.lp-q:hover { border-color: var(--accent); color: var(--accent); }
 .lp-track { position: relative; height: 10px; border-radius: 5px; background: var(--paper-2); }
 .lp-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--paper-soft); }
 .lp-fill.up { background: var(--accent); }
-.lp-avg { position: absolute; left: calc(40 / 79 * 100%); top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--paper-ink); opacity: 0.55; }
+.lp-avg { position: absolute; left: calc(30 / 79 * 100%); top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--paper-ink); opacity: 0.55; }
 .lp-bar-v { text-align: right; font-variant-numeric: tabular-nums; }
 .lp-scale-note { margin-top: 8px; }
 

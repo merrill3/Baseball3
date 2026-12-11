@@ -4,7 +4,7 @@
 // Usage: node tools/overall.js [--part=worth,stamina,arsenal,base,check,league] [--samples=1500] [--seed=1] [--jobs=N] [--n=40]
 //                              [--orgs=30] [--tweak=file.js]
 //
-//   worth    each rating's run value from 20 to 99 (everyone else at 60), in the replays of tools/lib/value.js (as the
+//   worth    each rating's run value from 20 to 99 (everyone else at the average, 50), in the replays of tools/lib/value.js (as the
 //            equal-value check): hitting ratings and Baserunning for a whole lineup (one hitter: / 9); Speed for the away
 //            lineup (its running, / 9, and its fielding); Velocity, Command, Deception and the grades (every pitch at the
 //            level) for a whole staff; Range, Hands and Arm for every fielder, and for one fielder at each position at 40
@@ -50,7 +50,9 @@ const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipli
 const PIT = ['velocity', 'command', 'deception'];
 const FLD = ['range', 'hands', 'arm'];
 const POSF = ['C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'];
-const LV = [20, 30, 40, 50, 70, 80, 90, 99];
+// The average rating (B3.ratings.AVG): 50 from R2.0a, the 50 anchor (60 before, with every level here 10 higher).
+const AVG = 50;
+const LV = [20, 30, 40, 60, 70, 80, 89, 99]; // R2.0a: the old 30-99 less 10 (the old 20 is under the floor), and 99
 const PL = [40, 80];
 
 function mean(xs) { return xs.reduce((a, b) => a + b, 0) / xs.length; }
@@ -74,7 +76,7 @@ function r3(x) { return Math.round(x * 1000) / 1000; }
 function r4(x) { return Math.round(x * 10000) / 10000; }
 function fmt(x, d) { return (x >= 0 ? '+' : '') + x.toFixed(d === undefined ? 3 : d); }
 
-// A rating's points after the curve for one player with that rating at L and everything else at 60 (what the overall
+// A rating's points after the curve for one player with that rating at L and everything else average (what the overall
 // reads its tables at).
 function effAt(B3, k, L) {
   if (k === 'grade') {
@@ -119,8 +121,8 @@ function worth(o, next) {
     const all = (i) => diff(B, res[i]);         // every plate appearance
     const side = (i, h) => diff(B, res[i], h);  // h 0: the away team batting, 1: the home team batting (the away team fielding)
     const out = [], T = { pa: r3(B.pa), hit: {}, pit: {}, fld: {}, framing: null, pos: {} };
-    const table = (k, vals) => LV.map((L, i) => [r3(effAt(B3, k === 'grade' ? 'grade' : k, L)), r4(vals[i])]).concat([[60, 0]]).sort((a, b) => a[0] - b[0]);
-    out.push('Worth: runs per team-game against everyone at 60 (' + B.vals.length + ' plate appearances per condition; ' + T.pa + ' per team-game).');
+    const table = (k, vals) => LV.map((L, i) => [r3(effAt(B3, k === 'grade' ? 'grade' : k, L)), r4(vals[i])]).concat([[AVG, 0]]).sort((a, b) => a[0] - b[0]);
+    out.push('Worth: runs per team-game against everyone at ' + AVG + ' (' + B.vals.length + ' plate appearances per condition; ' + T.pa + ' per team-game).');
     out.push('Each row: the level, then the value and its standard error. One hitter = a lineup / 9.');
     const show = (label, vals, ses) => out.push('  ' + label.padEnd(22) + LV.map((L, i) => L + ':' + fmt(vals[i]) + '±' + ses[i].toFixed(3)).join(' '));
     for (const k in plan.hit) {
@@ -149,7 +151,7 @@ function worth(o, next) {
       const ps = plan.pit[k].map((i) => paceOf(res[i].counts));
       PC.dppa[k] = table(k, ps.map((x) => x.ppa - p0.ppa));
       PC.dopa[k] = table(k, ps.map((x) => x.opa - p0.opa));
-      out.push('  ' + (k + ' pace').padEnd(22) + LV.map((L, i) => L + ':' + ps[i].ppa.toFixed(3) + '/' + ps[i].opa.toFixed(3)).join(' ') + '   (pitches / outs a batter; at 60 ' + p0.ppa.toFixed(3) + '/' + p0.opa.toFixed(3) + ')');
+      out.push('  ' + (k + ' pace').padEnd(22) + LV.map((L, i) => L + ':' + ps[i].ppa.toFixed(3) + '/' + ps[i].opa.toFixed(3)).join(' ') + '   (pitches / outs a batter; at ' + AVG + ' ' + p0.ppa.toFixed(3) + '/' + p0.opa.toFixed(3) + ')');
     }
     for (const k of pitOnly ? [] : FLD) {
       const d = plan.fld[k].map(all);
@@ -162,8 +164,8 @@ function worth(o, next) {
       T.framing = table('framing', fr.map((x) => -x.v));
     }
     out.push('');
-    out.push('Each position\'s share of a fielding rating: one fielder 40 -> 80 over every fielder 40 -> 80 (Speed: fielding only).');
-    const i40 = LV.indexOf(40), i80 = LV.indexOf(80);
+    out.push('Each position\'s share of a fielding rating: one fielder 30 -> 70 over every fielder 30 -> 70 (Speed: fielding only).');
+    const i40 = LV.indexOf(AVG - 20), i80 = LV.indexOf(AVG + 20);
     for (const k of pitOnly ? [] : FLD.concat(['speed'])) {
       const team = k === 'speed' ? -(fld1[i80].v - fld1[i40].v) : -(all(plan.fld[k][i80]).v - all(plan.fld[k][i40]).v);
       T.pos[k] = {};
@@ -181,7 +183,7 @@ function worth(o, next) {
     out.push('');
     out.push('  // From node tools/overall.js --part=worth (' + new Date().toISOString().slice(0, 10) + ', ' + o.samples + ' games of plate appearances, seed ' + o.seed + ')');
     if (!pitOnly) out.push('  const WORTH = ' + JSON.stringify(T, null, 0).replace(/\],\[/g, '], [').replace(/,"/g, ', "') + ';');
-    out.push('  // PACE (Session 36, C3): pitches and outs a batter at 60, and each pitching rating\'s changes (add pitchesPerStart from --part=stamina)');
+    out.push('  // PACE (Session 36, C3): pitches and outs a batter at the average, and each pitching rating\'s changes (add pitchesPerStart from --part=stamina)');
     out.push('  ppa: ' + PC.ppa + ', opa: ' + PC.opa + ',\n  dppa: ' + JSON.stringify(PC.dppa).replace(/\],\[/g, '], [').replace(/,"/g, ', "') + ',\n  dopa: ' + JSON.stringify(PC.dopa).replace(/\],\[/g, '], [').replace(/,"/g, ', "'));
     console.log(out.join('\n'));
     next();
@@ -302,16 +304,16 @@ function arsenal(o, next) {
   const add = (cond) => { jobs.push({ id: id, cond: cond, samples: o.samples, seed: o.seed }); return id++; };
   const base = add(null);
   const flat = (p, g) => { const a = {}; for (const t of p.pitches) a[t] = { grade: g === undefined ? p.arsenal[t].grade : g, shape: 0 }; return { pitches: p.pitches, arsenal: a }; };
-  const plan = ps.map((p) => ({ p: p, own: add({ kind: 'pitcher', arsenal: flat(p) }), avg: add({ kind: 'pitcher', arsenal: flat(p, 60) }) }));
+  const plan = ps.map((p) => ({ p: p, own: add({ kind: 'pitcher', arsenal: flat(p) }), avg: add({ kind: 'pitcher', arsenal: flat(p, AVG) }) }));
   console.log('arsenal: ' + ps.length + ' arsenals, ' + jobs.length + ' conditions; pitches by count kind (normal, two balls ahead, two strikes): ' + kinds.map((x) => (100 * x).toFixed(1) + '%').join(', '));
   run(o, jobs, (res) => {
     const B = res[base], O = B3.overall, A = O.ARSENAL, out = [];
     const own = plan.map((x) => -diff(B, res[x.own]).v), avg = plan.map((x) => -diff(B, res[x.avg]).v);
     const meas = own.map((v, i) => v - avg[i]);
-    const at60 = (x) => Object.assign({}, x.p, { ratings: Object.assign({}, x.p.ratings, { velocity: 60 }) });
-    const flat60 = (x) => { const q = at60(x); q.arsenal = {}; for (const t of x.p.pitches) q.arsenal[t] = { grade: 60, shape: 0 }; return q; };
-    out.push('Arsenal: each arsenal swapped in for every pitcher (runs saved a team-game for a whole staff, against the test staffs\' own arsenals at 60).');
-    out.push('  its grades (own grades against every grade at 60, same types): mean ' + fmt(mean(meas)) + ', sd ' + sd(meas).toFixed(3) + '; its pitch types alone (every grade 60): mean ' +
+    const at60 = (x) => Object.assign({}, x.p, { ratings: Object.assign({}, x.p.ratings, { velocity: AVG }) }); // (at the average; the name is history)
+    const flat60 = (x) => { const q = at60(x); q.arsenal = {}; for (const t of x.p.pitches) q.arsenal[t] = { grade: AVG, shape: 0 }; return q; };
+    out.push('Arsenal: each arsenal swapped in for every pitcher (runs saved a team-game for a whole staff, against the test staffs\' own arsenals at the average).');
+    out.push('  its grades (own grades against every grade at the average, same types): mean ' + fmt(mean(meas)) + ', sd ' + sd(meas).toFixed(3) + '; its pitch types alone (every grade at the average): mean ' +
       fmt(mean(avg)) + ', sd ' + sd(avg).toFixed(3));
     for (const w2 of [1, 1.5, 2, 3]) {
       const pred = plan.map((x) => O.gradeRuns(at60(x), { twoStrike: w2 }));
@@ -385,7 +387,7 @@ function check(o, next) {
       out.push('  ' + label.padEnd(10) + 'r ' + corr(f, m).toFixed(3) + '   measured = ' + ln.a.toFixed(3) + ' + ' + ln.b.toFixed(2) + ' x overall\'s   rms ' +
         Math.sqrt(mean(f.map((y, i) => (m[i] - y) * (m[i] - y)))).toFixed(3) + '   spread (sd) measured ' + sd(m).toFixed(3) + ', overall\'s ' + sd(f).toFixed(3) + ' ' + unit);
     };
-    out.push('Check: the overall\'s runs against replays (runs per team-game against an all-60 player in his slot).');
+    out.push('Check: the overall\'s runs against replays (runs per team-game against an all-average player in his slot).');
     rep('hitters', hf, hm, '(one hitter)');
     rep('pitchers', pf, pm, '(a whole staff of him; Stamina not in it)');
     // In overall points: a hitter's runs a game x the season's games x points a run.
@@ -414,19 +416,19 @@ function base(o, next) {
     for (const p of sq.regulars) (by[p.pos] = by[p.pos] || []).push(O.raw(p));
     for (const p of sq.starters) sp.push(O.raw(p));
     for (const p of sq.relievers) rp.push(O.raw(p));
-    // Session 31: the raw Arsenal numbers of every active pitcher (the shift that puts the average at 60)
+    // Session 31: the raw Arsenal numbers of every active pitcher (the shift that puts the average at AVG)
     for (const p of sq.starters.concat(sq.relievers)) { const a = O.arsenal(p, true); for (const k in ars) if (a[k] !== null) ars[k].push(a[k]); }
   }
   const hit = {};
   for (const pos of B3.data.LINEUP_POS) hit[pos] = r4(mean(by[pos]));
   const se = (xs) => sd(xs) / Math.sqrt(xs.length);
-  console.log('Base: ' + orgs + ' generated organizations (seed ' + o.seed + '): mean runs against an all-60 player (standard error)');
+  console.log('Base: ' + orgs + ' generated organizations (seed ' + o.seed + '): mean runs against an all-average player (standard error)');
   console.log('  regulars (a team-game in his slot): ' + B3.data.LINEUP_POS.map((pos) => pos + ' ' + fmt(hit[pos], 4) + ' (' + se(by[pos]).toFixed(4) + ')').join(', '));
   console.log('  starters (a whole staff of him): ' + fmt(mean(sp), 4) + ' (' + se(sp).toFixed(4) + '); relievers ' + fmt(mean(rp), 4) + ' (' + se(rp).toFixed(4) + ')');
   console.log('  raw Arsenal numbers (mean, median): ' + Object.keys(ars).map((k) => k + ' ' + mean(ars[k]).toFixed(2) + ', ' + q(ars[k], 0.5).toFixed(2)).join('; '));
   const key = (k) => (/^[0-9]/.test(k) ? "'" + k + "'" : k);
   console.log('  const BASE = { hit: { ' + Object.keys(hit).map((k) => key(k) + ': ' + hit[k]).join(', ') + ' }, pit: ' + r4(mean(sp)) + ',\n    rel: ' + r4(mean(rp)) +
-    ', arsenal: { ' + Object.keys(ars).map((k) => k + ': ' + (mean(ars[k]) - 60).toFixed(2)).join(', ') + ' } };');
+    ', arsenal: { ' + Object.keys(ars).map((k) => k + ': ' + (mean(ars[k]) - AVG).toFixed(2)).join(', ') + ' } };');
   next();
 }
 

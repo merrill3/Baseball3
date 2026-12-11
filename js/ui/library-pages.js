@@ -89,14 +89,18 @@
     for (const [cls, v] of [['lp-k50', 50], ['lp-k70', 70]]) k.querySelector('.' + cls).style.left = pos(v);
     return w;
   }
-  // One rating as a bar on the 20-99 scale, 60 (the league's average) marked.
-  function bar(name, value, ref) {
+  // One rating as a bar on the 20-99 scale, the league's average marked (B3.ratings.AVG, 50; avg: a rating on a scale of its own,
+  // Stamina's 60).
+  function bar(name, value, ref, avg) {
+    const A = avg || B3.ratings.AVG;
     const row = el('div', 'lp-bar');
     row.append(ref ? refLink(name, ref) : el('span', 'lp-bar-n', name));
     const track = el('span', 'lp-track');
-    const fill = el('span', 'lp-fill' + (value >= 60 ? ' up' : ''));
+    const fill = el('span', 'lp-fill' + (value >= A ? ' up' : ''));
     fill.style.width = Math.max(2, Math.min(100, (value - 20) / 79 * 100)) + '%';
-    track.append(fill, el('span', 'lp-avg'));
+    const mark = el('span', 'lp-avg');
+    mark.style.left = ((A - 20) / 79 * 100) + '%';
+    track.append(fill, mark);
     row.append(track, el('b', 'lp-bar-v', value === null || value === undefined ? '–' : String(value)));
     return row;
   }
@@ -137,9 +141,9 @@
     const rc = card('lp-r', 'Ratings');
     for (const g of P.groups) {
       rc.append(el('h3', 'lp-h3', GROUP_NAME[g.name] || cap(g.name)));
-      for (const r of g.ratings) rc.append(bar(RATING_NAME[r.k] || r.k, r.value, r.ref));
+      for (const r of g.ratings) rc.append(bar(RATING_NAME[r.k] || r.k, r.value, r.ref, r.k === 'stamina' ? B3.ratings.STAMINA_AVG : null));
     }
-    rc.append(el('p', 'note lp-scale-note', 'The 20–99 scale: 60 is the league\'s average (the mark on each bar).'));
+    rc.append(el('p', 'note lp-scale-note', 'The 20–99 scale: 50 is the league\'s average (the mark on each bar); Stamina keeps its own scale for now, 60 an average starter.'));
     // Tendencies: styles, not ratings.
     const tk = Object.keys(P.tendencies || {});
     if (tk.length) {

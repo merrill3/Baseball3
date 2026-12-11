@@ -1,22 +1,22 @@
 // "10 points are worth": what +10 rating points do to the stats, one rating at a time (M1 step 1.3).
-// Usage: node tools/worth.js [games=800] [seed=1] [--from=60] [--only=contact,velocity] [--styles] [--pairs]
+// Usage: node tools/worth.js [games=800] [seed=1] [--from=50] [--only=contact,velocity] [--styles] [--pairs]
 //
 // Every condition plays the same seeded regular-season games between two average teams (every rating
-// 60, tools/lib/testteams.js average()). A hitting rating is raised for all 18 hitters, a pitching
+// 50, the average from R2.0a's 50 anchor, tools/lib/testteams.js average()). A hitting rating is raised for all 18 hitters, a pitching
 // rating for all 18 pitchers, and the batting against them is measured, so each row is the worth of
 // +10 points for a whole lineup or staff (divide by 9 for one player). A defense or running rating
-// (step 1.4) is raised for every fielder and runner (Framing: the catchers). --from=40 starts from 40
-// instead (every hitting and pitching rating at 40, the row at 50; defense and running stay 60), and so
+// (step 1.4) is raised for every fielder and runner (Framing: the catchers). --from=30 starts from 30
+// instead (every hitting and pitching rating at 30, the row at 40; defense and running stay 50), and so
 // on. For the equal-value check, tools/calibrate.js measures value more precisely (tools/lib/value.js);
 // this table is for the stats each rating moves. Each row prints the change from the base; the stats
 // marked * are the rating's own (DESIGN.md section 10). --pairs adds the synergy check: two ratings at
 // +20 together against the sum of each alone (the combination bonus). --styles adds the tendencies:
-// Aggressiveness at Discipline 40, 60 and 80, and Aim at Command 40, 60 and 80. It checks nothing: it is for
+// Aggressiveness at Discipline 30, 50 and 70, and Aim at Command 30, 50 and 70. It checks nothing: it is for
 // reading, and tools/calibrate.js (step 1.4) reuses it for the equal-value check. From code,
 // run(games, seed, { from, only, pairs, styles, tweak }) returns the numbers; tweak(B3) can change B3.tune first.
 'use strict';
 const { loadCore } = require('./lib/load');
-const { averagePair, HIT, PIT, DEF } = require('./lib/testteams');
+const { averagePair, HIT, PIT, DEF, AVG } = require('./lib/testteams');
 
 // Linear weights: runs each result is worth against an average plate appearance (general baseball
 // values, Claude's default). Less noisy than runs scored, which also depend on sequencing.
@@ -33,8 +33,8 @@ function conditions(from) {
   for (const k of PIT) rows.push({ name: k, own: pitching[k], set: (p, kind) => { if (kind === 'pitcher') p.ratings[k] = up; } });
   // Defense and running (step 1.4): every fielder (Framing: the catcher), every hitter as a runner.
   const defense = { range: 'BABIP', hands: 'E DP', arm: 'XB CS', framing: 'K BB', speed: 'BABIP XB SB', baserunning: 'XB SB CS' };
-  // (These stay at 60 whatever --from is, so their row is always 60 -> 70.)
-  for (const k of DEF.concat(['framing'])) rows.push({ name: k, own: defense[k], set: (p, kind) => { if (kind === 'hitter' && k in p.ratings) p.ratings[k] = 70; } });
+  // (These stay at the average, 50, whatever --from is, so their row is always 50 -> 60.)
+  for (const k of DEF.concat(['framing'])) rows.push({ name: k, own: defense[k], set: (p, kind) => { if (kind === 'hitter' && k in p.ratings) p.ratings[k] = AVG + 10; } });
   rows.push({ name: 'grades', own: 'whiff K', set: (p, kind) => { if (kind === 'pitcher') for (const t in p.arsenal) p.arsenal[t].grade = up; } });
   rows.push({ name: 'putAway', own: 'whiff K', set: (p, kind, B3) => { if (kind === 'pitcher') p.arsenal[B3.ratings.putAway(p.pitches, grades(p))].grade = up; } });
   rows.push({ name: 'stamina SP', own: 'SPpit SPip', set: (p, kind) => { if (kind === 'pitcher' && p.role === 'SP') p.ratings.stamina += 10; } });
@@ -182,7 +182,7 @@ function values(s) { const o = {}; for (const [n, , f] of COLS) o[n] = f(s); ret
 
 function run(games, seed, opts) {
   opts = opts || {};
-  const from = opts.from === undefined ? 60 : opts.from;
+  const from = opts.from === undefined ? AVG : opts.from;
   const B3 = loadCore();
   if (opts.tweak) opts.tweak(B3); // for experiments: change B3.tune before the games
   const out = { games: games, seed: seed, from: from, base: values(play(B3, games, seed, () => teams(B3, from))), rows: [], pairs: [] };
@@ -263,7 +263,7 @@ if (require.main === module) {
   const opt = (k) => { const a = args.find((x) => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : undefined; };
   const only = opt('only');
   console.log(report(run(parseInt(pos[0] || '800', 10), pos[1] || '1', {
-    from: opt('from') === undefined ? 60 : parseInt(opt('from'), 10),
+    from: opt('from') === undefined ? AVG : parseInt(opt('from'), 10),
     only: only ? only.split(',') : null,
     pairs: args.includes('--pairs'),
     styles: args.includes('--styles') || opt('styles')

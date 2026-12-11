@@ -5,13 +5,14 @@
 //
 //   B3.reference.get(addr)        an entry or null. An entry: { addr, shelf ('ratings' | 'stats' | 'rules'), id, name,
 //                                 short (one line), text (a short paragraph), how (stats: how it's figured), good (what's good),
-//                                 ladder (ratings: { stat, unit, at: [values at 20, 40, 60, 80, 99] } when DESIGN.md section 10
+//                                 ladder (ratings: { stat, unit, at: [values at 20, 30, 50, 70, 89] } when DESIGN.md section 10
 //                                 gives the rating's own stat there), pairs ([addrs] of ratings it pairs with), see ([addrs]) }
 //   B3.reference.shelf(name)      a shelf's entries, A to Z
 //   B3.reference.all()            every entry, A to Z by name
 //   B3.reference.SHELVES          [{ k, name, line }] in the Library's order
 //   B3.reference.league(addr, C)  this season's league value as text ('.247', '4.12') from B3.stats.constants' C, or null
-//   B3.reference.LADDER           the rating levels a ladder lists: [20, 40, 60, 80, 99]
+//   B3.reference.LADDER           the rating levels a ladder lists: [20, 30, 50, 70, 89] (R2.0a, the 50 anchor: the real
+//                                 ladder's worst, 5th percentile, median, 95th and best; the worst sits at the floor, 20)
 //
 // Every wording and choice here is Claude's default (Session 57) unless it quotes an owner's choice from DESIGN.md.
 (function (root) {
@@ -19,11 +20,11 @@
   const B3 = root.B3 = root.B3 || {};
 
   const SHELVES = [
-    { k: 'ratings', name: 'Ratings', line: 'Every rating on the 20–99 scale: what it does and what 60 means.' },
+    { k: 'ratings', name: 'Ratings', line: 'Every rating on the 20–99 scale: what it does and what 50 means.' },
     { k: 'stats', name: 'Stats', line: 'Every stat in the tables: what it measures, how it\'s figured, what\'s good.' },
     { k: 'rules', name: 'Rules', line: 'The season, tiebreakers, the postseason, rosters, injuries and positions.' }
   ];
-  const LADDER = [20, 40, 60, 80, 99];
+  const LADDER = [20, 30, 50, 70, 89];
   const by = {};
   const list = [];
   function add(shelf, id, name, o) {
@@ -38,11 +39,12 @@
   // A rating: [id, name, short, text, ladder, pairs, see]
   function rating(id, name, short, text, ladder, pairs, see) { add('ratings', id, name, { short: short, text: text, ladder: ladder || null, pairs: pairs || [], see: see || [] }); }
   function rule(id, name, short, text, see) { add('rules', id, name, { short: short, text: text, see: see || [] }); }
-  const lad = (stat, unit, at) => ({ stat: stat, unit: unit, at: at });
+  // own: { levels, avg } for a rating on a scale of its own (Stamina, until the overhaul reprices it); else LADDER and 50.
+  const lad = (stat, unit, at, own) => ({ stat: stat, unit: unit, at: at, levels: own ? own.levels : LADDER, avg: own ? own.avg : 50 });
 
   // ---- Ratings (DESIGN.md section 10) ----
-  rating('scale', 'The 20–99 scale', 'How every rating reads: 60 is an average big-leaguer.',
-    'Every rating runs from 20 to 99, and 60 is an average big-leaguer. Each rating\'s own stat follows real players: 50 and 70 are the bottom and top quarter, 40 and 80 the bottom and top 5%, 20 the worst big-leaguer and 99 the best real player in that skill. A point of each rating is worth about the same, except where realism says otherwise (Arm and Baserunning count about half).',
+  rating('scale', 'The 20–99 scale', 'How every rating reads: 50 is an average big-leaguer.',
+    'Every rating runs from 20 to 99, and 50 is an average big-leaguer. Each rating\'s own stat follows real players, about 12 points a standard deviation: 40 and 60 are about the bottom and top fifth, 30 and 70 the bottom and top 5%, and the best real player in a skill reaches the high 80s. 20 is the floor, where the worst big-leaguers sit; the 90s are past any real player. Overall uses the same 20–99 range and the same 50 for average, but it counts a player\'s value, not one skill. A point of each rating is worth about the same, except where realism says otherwise (Arm and Baserunning count about half).',
     null, [], ['stats/overall', 'ratings/tendencies']);
   rating('contact', 'Contact', 'Bat-to-ball accuracy: whether a swing misses, fouls or puts the ball in play.',
     'A swing can miss in two ways: when and where. Contact is the where: how close the bat comes to the ball\'s height and line. Good Contact means fewer whiffs and strikeouts, and better bat control on the edges and on a fastball\'s late life.',
@@ -90,10 +92,10 @@
     'Deception hides a pitch\'s type and speed, the mirror of a hitter\'s Recognition: more chases and more whiffs on off-speed pitches. It is also the pitcher\'s side of contact: a deceptive pitcher is squared up less, the mirror of Timing.',
     null, ['ratings/recognition', 'ratings/arsenal'], ['stats/chase', 'stats/squared-up']);
   rating('stamina', 'Stamina', 'Pitches per outing: how deep a starter goes.',
-    'Stamina is how many pitches a pitcher can throw before tiring. It counts for starters and barely for relievers, so it sits outside the equal-value rule.',
-    lad('Pitches per start (real starters)', 'pitches', [17, 76, 87, 95, 100]), [], ['stats/ip', 'stats/qs']);
+    'Stamina is how many pitches a pitcher can throw before tiring. It counts for starters and barely for relievers, so it sits outside the equal-value rule. It keeps a scale of its own for now: 60 is an average starter, and relievers sit at about 20–30.',
+    lad('Pitches per start (real starters)', 'pitches', [17, 76, 87, 95, 100], { levels: [20, 40, 60, 80, 99], avg: 60 }), [], ['stats/ip', 'stats/qs']);
   rating('arsenal', 'Arsenal', 'A pitcher\'s pitches: each one\'s type, grade and shape.',
-    'Each pitch has a grade (movement and quality, on the 20–99 scale) and a shape (a ground-ball or fly-ball tilt, a style that is neither better nor worse). The pitch type stays the main driver and grades carry moderate weight. The best-graded pitch is the put-away pitch, with a steep curve past 85. For the overall, the arsenal counts as one usage-weighted composite.',
+    'Each pitch has a grade (movement and quality, on the 20–99 scale) and a shape (a ground-ball or fly-ball tilt, a style that is neither better nor worse). The pitch type stays the main driver and grades carry moderate weight. The best-graded pitch is the put-away pitch, with a steep curve past 75. For the overall, the arsenal counts as one usage-weighted composite.',
     lad('Slider whiff % (MLB\'s)', '%', [13.7, 20.0, 33.9, 47.5, 60.2]), ['ratings/velocity', 'ratings/deception'], ['stats/pitch-types', 'stats/whiff']);
   rating('tendencies', 'Tendencies', 'Aggressiveness, swing path and aim: styles, not ratings.',
     'Three styles are not on the 20–99 scale and not in the overall; each is about even on its own. Aggressiveness (Patient, Balanced, Aggressive) pays off with good Discipline. Swing path (Ground-ball, Level, Lift) sets launch angle and pull: Lift pays off with Raw Power, Ground-ball with Speed. A pitcher\'s Aim (Nibbler, Balanced, Attacker): good Command rewards Nibbler, good stuff rewards Attacker.',
@@ -176,7 +178,7 @@
   stat('fielding-runs', 'Fielding runs (Fld runs)', 'Runs a player\'s fielding saved against an average fielder, from the plays.', 'Each ball hit near a fielder has an expected chance of becoming an out at that position; fielding runs add up the outs made above (or below) that, as runs. They count in WAR.', 'Outs above each ball\'s expectation, by position, × the runs an out is worth.', '0 is average; +10 a season is excellent.', ['stats/war', 'ratings/range']);
   stat('framing-runs', 'Framing runs', 'Runs a catcher saved by getting borderline strikes.', 'The extra called strikes on borderline pitches a catcher caught, against an average catcher, as runs. They count in WAR.', 'Extra called strikes × the runs a ball turned to a strike is worth.', '0 is average; more is better.', ['ratings/framing', 'stats/war']);
   // The player's measures.
-  stat('overall', 'Overall (Ovr)', 'One number for a player\'s value, on the 20–99 scale.', 'Each rating counted by its measured worth, as wins above replacement over a season at the player\'s position, 6 points a win: about 50 is an average regular, 70 and up an all-star, 80 and up an MVP type. Relievers are on a scale of their own (the median reliever about 50, an elite closer 75–80).', null, null, ['stats/potential', 'ratings/scale']);
+  stat('overall', 'Overall (Ovr)', 'One number for a player\'s value, on the ratings\' 20–99 range.', 'Each rating counted by its measured worth, as wins above replacement over a season at the player\'s position, 6 points a win. As with a rating, 50 is average, but here it is value, not one skill: about 50 is an average regular, 70 and up an all-star, 80 and up an MVP type. Relievers are on a scale of their own (the median reliever about 50, an elite closer 75–80).', null, null, ['stats/potential', 'ratings/scale']);
   stat('potential', 'Potential (Pot)', 'The overall the player could reach.', 'The scouts\' read of the best overall the player could grow to. It comes from a hidden potential, so it can be off, more for young players.', null, null, ['stats/overall']);
   stat('age', 'Age', 'The player\'s age this season.', 'Players are about 21 to 40. Young players can still grow; older ones fade (growth comes in M6).', null, null);
   // The standings.

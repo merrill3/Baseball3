@@ -5,10 +5,13 @@
 //   B3.ratings.effective(player)  each rating after the top-end curve, the pair synergies and the combination cap
 //   B3.ratings.synergy(player)    his rating pairs' bonuses before the cap: [{ pair, to, points }] (Session 26)
 //   B3.ratings.curve(r)           one rating through the top-end curve, alone (no cap)
-//   B3.ratings.steps(k, points)   steps from 60 for rating k at these points (its table in RATE.steps)
+//   B3.ratings.steps(k, points)   steps from the average (AVG) for rating k at these points (its table in RATE.steps)
 //   B3.ratings.stamina(r)         pitches before fatigue for a Stamina rating
+//   B3.ratings.AVG, MIN, MAX      the scale: an average big-leaguer's rating (50; it was 60 until the ratings overhaul's
+//                                 R2.0a, Dec 11, 2026) and the bounds, 20-99 (B3.players, B3.league and B3.overall clip to them)
+//   B3.ratings.STAMINA_AVG        an average starter's Stamina, 60: Stamina keeps its own scale (relievers at about 20-30)
 //
-// A player can carry (every part optional; anything missing is average, 60):
+// A player can carry (every part optional; anything missing is average, AVG; a missing Stamina is STAMINA_AVG):
 //   ratings     { contact, timing, launch, rawPower, recognition, discipline,    hitting,
 //                 velocity, command, deception, stamina,                           pitching,
 //                 range, hands, arm, framing, speed, baserunning }                 defense and running
@@ -18,7 +21,7 @@
 //   tendencies  { aggressiveness: Patient | Balanced | Aggressive, aim: Nibbler | Balanced | Attacker,
 //                 swingPath: Ground-ball | Level | Lift (Session 11) }
 // Each rating sets the inputs for its one job and nothing else; the scales are B3.tune.RATE. Range and
-// Arm are graded against the fielder's position: at 60 he has his position's first step and arm
+// Arm are graded against the fielder's position: at the average he has his position's first step and arm
 // (B3.tune.POS); Range multiplies the first step (fld.first) and Arm adds mph (fld.armPlus). Framing
 // matters only for a catcher. Speed sets run.speed, which is also his speed to a ball in the field.
 (function (root) {
@@ -30,12 +33,21 @@
   const DEF = ['range', 'hands', 'arm', 'framing', 'speed', 'baserunning'];
   const ALL = HIT.concat(PIT, ['stamina'], DEF);
 
+  // The scale (R2.0a, Claude's default: one constant wherever code means "the average rating"). Stamina keeps its own
+  // numbers until the overhaul reprices it (R2.4): relabelled by 10 its relievers (about 20-30 today) would fall under the
+  // floor, so an average starter stays 60 and its top-end curve starts STAMINA_AVG - AVG points later than the others'.
+  const AVG = 50, MIN = 20, MAX = 99, STAMINA_AVG = 60;
+
   function R() { return B3.tune.RATE; }
+  function lo() { return B3.ratings.MIN; }
+  function hi() { return B3.ratings.MAX; }
   function fail(msg) { throw new Error('B3.ratings: ' + msg); }
   function has(o, k) { return o && Object.prototype.hasOwnProperty.call(o, k); }
 
-  function check(r, what) {
-    if (typeof r !== 'number' || !Number.isFinite(r) || r < 20 || r > 99) fail(what + ' must be a number from 20 to 99, not ' + r);
+  // Stamina keeps its own scale, so its bounds are its own (20-99) whatever MIN and MAX are.
+  function check(r, what, stamina) {
+    const a = stamina ? 20 : lo(), b = stamina ? 99 : hi();
+    if (typeof r !== 'number' || !Number.isFinite(r) || r < a || r > b) fail(what + ' must be a number from ' + a + ' to ' + b + ', not ' + r);
     return r;
   }
 
@@ -64,8 +76,8 @@
   }
 
   // The pair synergies (Session 26, M2 step 2.1a; DESIGN.md section 10): two ratings that pay off more together than
-  // apart. For each RATE.synergy row, when both ratings (as rated, before the curve) are above 60 the pair gives
-  // k x (a - 60) x (b - 60) / 100 points, shared by its `to` ratings; nothing when either is 60 or below, so a specialist
+  // apart. For each RATE.synergy row, when both ratings (as rated, before the curve) are above AVG the pair gives
+  // k x (a - AVG) x (b - AVG) / 100 points, shared by its `to` ratings; nothing when either is AVG or below, so a specialist
   // with a hole plays as before. 'putAway' is his put-away pitch's grade. rated: { key: points } for one group, where a
   // pitch grade's key is 'grade:' + type; pa: the put-away type. Returns [{ pair, to, points, keys }] for the rows it finds.
   function pairBonuses(rated, pa) {
@@ -74,7 +86,7 @@
     for (const row of R().synergy || []) {
       const a = key(row.pair[0]), b = key(row.pair[1]);
       if (a === null || b === null || !has(rated, a) || !has(rated, b)) continue;
-      const pts = row.k * Math.max(0, rated[a] - 60) * Math.max(0, rated[b] - 60) / 100;
+      const pts = row.k * Math.max(0, rated[a] - AVG) * Math.max(0, rated[b] - AVG) / 100;
       out.push({ pair: row.pair.slice(), to: row.to.slice(), points: pts, keys: row.to.map(key) });
     }
     return out;
@@ -88,13 +100,13 @@
 
   function ratingOf(player, k) {
     const rt = player.ratings || {};
-    return has(rt, k) ? check(rt[k], (player.id || 'player') + ' ' + k) : 60;
+    return has(rt, k) ? check(rt[k], (player.id || 'player') + ' ' + k, k === 'stamina') : (k === 'stamina' ? STAMINA_AVG : AVG);
   }
 
   function gradeOf(player, type) {
     const a = player.arsenal || {};
-    if (!has(a, type)) return 60;
-    return has(a[type], 'grade') ? check(a[type].grade, (player.id || 'player') + ' ' + type + ' grade') : 60;
+    if (!has(a, type)) return AVG;
+    return has(a[type], 'grade') ? check(a[type].grade, (player.id || 'player') + ' ' + type + ' grade') : AVG;
   }
 
   // Every rating after the curve and the cap: { contact, ..., stamina, range, ..., grades: { type: points } }.
@@ -133,16 +145,18 @@
     for (const k of PIT) out[k] = pit[k];
     for (const k of DEF) out[k] = def[k];
     for (const type of pitches) out.grades[type] = pit['grade:' + type];
-    out.stamina = curve(ratingOf(player, 'stamina')); // outside the cap: Stamina is outside the equal-value rule
+    // Outside the cap: Stamina is outside the equal-value rule. On its own scale (STAMINA_AVG), so its curve starts that much later.
+    const st = ratingOf(player, 'stamina');
+    out.stamina = st + extra(st - (STAMINA_AVG - AVG));
     out.putAway = pa;
     return out;
   }
 
-  function u(points) { return (points - 60) / 10; }
+  function u(points) { return (points - AVG) / 10; }
 
-  // Steps from 60 for a rating's points (after the curve), from its table in RATE.steps (step 1.4: set by
+  // Steps from the average (AVG) for a rating's points (after the curve), from its table in RATE.steps (step 1.4: set by
   // calibration so that +10 points are worth the same runs everywhere, tools/calibrate.js --part=fit);
-  // straight lines between the table's rows and past its ends. Without a table: tens of points from 60.
+  // straight lines between the table's rows and past its ends. Without a table: tens of points from AVG.
   function steps(k, points) {
     const t = R().steps && R().steps[k];
     if (!t || t.length < 2) return u(points);
@@ -154,7 +168,7 @@
   }
 
   // rule: [rating, 'mul' | 'up' | 'add', size per step, scale]: the scale is the rating's own step table when left out, 'tens' for
-  // tens of points from 60, or the name of another table in RATE.steps (Session 33: a job moved from one rating to another keeps
+  // tens of points from AVG, or the name of another table in RATE.steps (Session 33: a job moved from one rating to another keeps
   // its own ladder, read on the new rating's points).
   function hook(base, rule, points) {
     const x = rule[3] === 'tens' ? u(points) : steps(rule[3] || rule[0], points);
@@ -251,6 +265,7 @@
 
   B3.ratings = {
     HIT: HIT, PIT: PIT, DEF: DEF, ALL: ALL,
+    AVG: AVG, MIN: MIN, MAX: MAX, STAMINA_AVG: STAMINA_AVG,
     inputs: inputs,
     hooks: hooks,
     effective: effective,
