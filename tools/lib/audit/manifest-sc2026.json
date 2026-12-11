@@ -1,0 +1,2120 @@
+{
+ "schema": "b3-cache/1",
+ "months": {
+  "2026-03": {
+   "file": "pitches-2026-03.tsv.gz",
+   "rows": 22610,
+   "days": 17,
+   "bytes": 3591167,
+   "tsvBytes": 9716616,
+   "sha256": "fa64c3df159c455dcb7afa81b4b15ac7cfe4c00bf14cb5baaff7c09ae227c79c",
+   "blanks": {
+    "game_pk": 0,
+    "game_date": 0,
+    "at_bat_number": 0,
+    "pitch_number": 0,
+    "inning": 0,
+    "inning_topbot": 0,
+    "batter": 0,
+    "pitcher": 0,
+    "stand": 0,
+    "p_throws": 0,
+    "balls": 0,
+    "strikes": 0,
+    "outs_when_up": 0,
+    "on_1b": 15420,
+    "on_2b": 18233,
+    "on_3b": 20541,
+    "pitch_type": 75,
+    "release_speed": 75,
+    "effective_speed": 142,
+    "release_extension": 139,
+    "release_pos_x": 75,
+    "release_pos_z": 75,
+    "arm_angle": 251,
+    "release_spin_rate": 131,
+    "spin_axis": 131,
+    "pfx_x": 75,
+    "pfx_z": 75,
+    "plate_x": 75,
+    "plate_z": 75,
+    "sz_top": 75,
+    "sz_bot": 75,
+    "vx0": 75,
+    "vy0": 75,
+    "vz0": 75,
+    "ax": 75,
+    "ay": 75,
+    "az": 75,
+    "description": 0,
+    "type": 0,
+    "bb_type": 18899,
+    "events": 16880,
+    "launch_speed": 15637,
+    "launch_angle": 15627,
+    "hc_x": 18901,
+    "hc_y": 18901,
+    "estimated_woba_using_speedangle": 16951,
+    "woba_value": 16880,
+    "woba_denom": 16933,
+    "delta_run_exp": 74,
+    "bat_speed": 12393,
+    "swing_length": 12393,
+    "miss_distance": 19941,
+    "attack_angle": 12393,
+    "attack_direction": 12393,
+    "swing_path_tilt": 12393,
+    "intercept_ball_minus_batter_pos_x_inches": 12428,
+    "intercept_ball_minus_batter_pos_y_inches": 12428,
+    "n_thruorder_pitcher": 0,
+    "n_priorpa_thisgame_player_at_bat": 0,
+    "pitcher_days_since_prev_game": 16996,
+    "batter_days_since_prev_game": 5205,
+    "home_team": 0,
+    "age_pit": 0,
+    "age_bat": 0,
+    "ivb": 75,
+    "hb": 75,
+    "vaa": 75,
+    "haa": 75,
+    "zone": 75,
+    "count": 0,
+    "swing": 0,
+    "whiff": 0,
+    "contact": 0,
+    "foul": 0,
+    "inplay": 0,
+    "bunt": 0,
+    "pc": 0
+   }
+  },
+  "2026-04": {
+   "file": "pitches-2026-04.tsv.gz",
+   "rows": 117333,
+   "days": 30,
+   "bytes": 18616854,
+   "tsvBytes": 50496339,
+   "sha256": "827ce67d6277eeb0d47ec23bf4b557e25dad4e82eceb81d598c40c5316d0fb65",
+   "blanks": {
+    "game_pk": 0,
+    "game_date": 0,
+    "at_bat_number": 0,
+    "pitch_number": 0,
+    "inning": 0,
+    "inning_topbot": 0,
+    "batter": 0,
+    "pitcher": 0,
+    "stand": 0,
+    "p_throws": 0,
+    "balls": 0,
+    "strikes": 0,
+    "outs_when_up": 0,
+    "on_1b": 80063,
+    "on_2b": 93637,
+    "on_3b": 105342,
+    "pitch_type": 536,
+    "release_speed": 531,
+    "effective_speed": 897,
+    "release_extension": 811,
+    "release_pos_x": 532,
+    "release_pos_z": 532,
+    "arm_angle": 1549,
+    "release_spin_rate": 773,
+    "spin_axis": 773,
+    "pfx_x": 532,
+    "pfx_z": 532,
+    "plate_x": 536,
+    "plate_z": 536,
+    "sz_top": 536,
+    "sz_bot": 536,
+    "vx0": 532,
+    "vy0": 532,
+    "vz0": 532,
+    "ax": 532,
+    "ay": 532,
+    "az": 532,
+    "description": 0,
+    "type": 0,
+    "bb_type": 97142,
+    "events": 87344,
+    "launch_speed": 79463,
+    "launch_angle": 79410,
+    "hc_x": 97154,
+    "hc_y": 97154,
+    "estimated_woba_using_speedangle": 87775,
+    "woba_value": 87344,
+    "woba_denom": 87585,
+    "delta_run_exp": 431,
+    "bat_speed": 64311,
+    "swing_length": 64311,
+    "miss_distance": 105122,
+    "attack_angle": 64311,
+    "attack_direction": 64311,
+    "swing_path_tilt": 64313,
+    "intercept_ball_minus_batter_pos_x_inches": 64416,
+    "intercept_ball_minus_batter_pos_y_inches": 64416,
+    "n_thruorder_pitcher": 0,
+    "n_priorpa_thisgame_player_at_bat": 0,
+    "pitcher_days_since_prev_game": 5678,
+    "batter_days_since_prev_game": 805,
+    "home_team": 0,
+    "age_pit": 0,
+    "age_bat": 0,
+    "ivb": 532,
+    "hb": 532,
+    "vaa": 532,
+    "haa": 532,
+    "zone": 536,
+    "count": 0,
+    "swing": 0,
+    "whiff": 0,
+    "contact": 0,
+    "foul": 0,
+    "inplay": 0,
+    "bunt": 0,
+    "pc": 0
+   }
+  },
+  "2026-05": {
+   "file": "pitches-2026-05.tsv.gz",
+   "rows": 121779,
+   "days": 31,
+   "bytes": 19451025,
+   "tsvBytes": 52662348,
+   "sha256": "24e5a8cd11570a9beed5b3277aa84f81c2e1ea7170d270cfc38e7948910c138e",
+   "blanks": {
+    "game_pk": 0,
+    "game_date": 0,
+    "at_bat_number": 0,
+    "pitch_number": 0,
+    "inning": 0,
+    "inning_topbot": 0,
+    "batter": 0,
+    "pitcher": 0,
+    "stand": 0,
+    "p_throws": 0,
+    "balls": 0,
+    "strikes": 0,
+    "outs_when_up": 0,
+    "on_1b": 84017,
+    "on_2b": 98913,
+    "on_3b": 109858,
+    "pitch_type": 335,
+    "release_speed": 328,
+    "effective_speed": 378,
+    "release_extension": 356,
+    "release_pos_x": 328,
+    "release_pos_z": 328,
+    "arm_angle": 397,
+    "release_spin_rate": 943,
+    "spin_axis": 943,
+    "pfx_x": 329,
+    "pfx_z": 329,
+    "plate_x": 335,
+    "plate_z": 335,
+    "sz_top": 335,
+    "sz_bot": 335,
+    "vx0": 328,
+    "vy0": 328,
+    "vz0": 328,
+    "ax": 328,
+    "ay": 328,
+    "az": 328,
+    "description": 0,
+    "type": 0,
+    "bb_type": 100347,
+    "events": 90233,
+    "launch_speed": 81425,
+    "launch_angle": 81370,
+    "hc_x": 100354,
+    "hc_y": 100354,
+    "estimated_woba_using_speedangle": 90621,
+    "woba_value": 90233,
+    "woba_denom": 90429,
+    "delta_run_exp": 330,
+    "bat_speed": 65219,
+    "swing_length": 65219,
+    "miss_distance": 108814,
+    "attack_angle": 65219,
+    "attack_direction": 65219,
+    "swing_path_tilt": 65221,
+    "intercept_ball_minus_batter_pos_x_inches": 65274,
+    "intercept_ball_minus_batter_pos_y_inches": 65274,
+    "n_thruorder_pitcher": 0,
+    "n_priorpa_thisgame_player_at_bat": 0,
+    "pitcher_days_since_prev_game": 4067,
+    "batter_days_since_prev_game": 784,
+    "home_team": 0,
+    "age_pit": 0,
+    "age_bat": 0,
+    "ivb": 329,
+    "hb": 329,
+    "vaa": 328,
+    "haa": 328,
+    "zone": 335,
+    "count": 0,
+    "swing": 0,
+    "whiff": 0,
+    "contact": 0,
+    "foul": 0,
+    "inplay": 0,
+    "bunt": 0,
+    "pc": 0
+   }
+  },
+  "2026-06": {
+   "file": "pitches-2026-06.tsv.gz",
+   "rows": 115920,
+   "days": 30,
+   "bytes": 18475502,
+   "tsvBytes": 50044048,
+   "sha256": "dc308d89d1a952f157e9d2e2ede699b5984a56768cd37ef4ac7fa77a500164b6",
+   "blanks": {
+    "game_pk": 0,
+    "game_date": 0,
+    "at_bat_number": 0,
+    "pitch_number": 0,
+    "inning": 0,
+    "inning_topbot": 0,
+    "batter": 0,
+    "pitcher": 0,
+    "stand": 0,
+    "p_throws": 0,
+    "balls": 0,
+    "strikes": 0,
+    "outs_when_up": 0,
+    "on_1b": 80417,
+    "on_2b": 93932,
+    "on_3b": 105189,
+    "pitch_type": 473,
+    "release_speed": 471,
+    "effective_speed": 574,
+    "release_extension": 525,
+    "release_pos_x": 470,
+    "release_pos_z": 470,
+    "arm_angle": 547,
+    "release_spin_rate": 594,
+    "spin_axis": 593,
+    "pfx_x": 470,
+    "pfx_z": 470,
+    "plate_x": 473,
+    "plate_z": 473,
+    "sz_top": 473,
+    "sz_bot": 473,
+    "vx0": 470,
+    "vy0": 470,
+    "vz0": 470,
+    "ax": 470,
+    "ay": 470,
+    "az": 470,
+    "description": 0,
+    "type": 0,
+    "bb_type": 95589,
+    "events": 86014,
+    "launch_speed": 77438,
+    "launch_angle": 77372,
+    "hc_x": 95607,
+    "hc_y": 95607,
+    "estimated_woba_using_speedangle": 86400,
+    "woba_value": 86014,
+    "woba_denom": 86241,
+    "delta_run_exp": 273,
+    "bat_speed": 62496,
+    "swing_length": 62496,
+    "miss_distance": 103577,
+    "attack_angle": 62496,
+    "attack_direction": 62496,
+    "swing_path_tilt": 62497,
+    "intercept_ball_minus_batter_pos_x_inches": 62582,
+    "intercept_ball_minus_batter_pos_y_inches": 62582,
+    "n_thruorder_pitcher": 0,
+    "n_priorpa_thisgame_player_at_bat": 0,
+    "pitcher_days_since_prev_game": 2225,
+    "batter_days_since_prev_game": 697,
+    "home_team": 0,
+    "age_pit": 0,
+    "age_bat": 0,
+    "ivb": 470,
+    "hb": 470,
+    "vaa": 470,
+    "haa": 470,
+    "zone": 473,
+    "count": 0,
+    "swing": 0,
+    "whiff": 0,
+    "contact": 0,
+    "foul": 0,
+    "inplay": 0,
+    "bunt": 0,
+    "pc": 0
+   }
+  },
+  "2026-07": {
+   "file": "pitches-2026-07.tsv.gz",
+   "rows": 109421,
+   "days": 31,
+   "bytes": 17523888,
+   "tsvBytes": 47395504,
+   "sha256": "19d4a1f5197260eea450d5e31abd81e1f5cdac1ecd738b96f74186278f44d644",
+   "blanks": {
+    "game_pk": 0,
+    "game_date": 0,
+    "at_bat_number": 0,
+    "pitch_number": 0,
+    "inning": 0,
+    "inning_topbot": 0,
+    "batter": 0,
+    "pitcher": 0,
+    "stand": 0,
+    "p_throws": 0,
+    "balls": 0,
+    "strikes": 0,
+    "outs_when_up": 0,
+    "on_1b": 75730,
+    "on_2b": 88875,
+    "on_3b": 98634,
+    "pitch_type": 409,
+    "release_speed": 405,
+    "effective_speed": 430,
+    "release_extension": 414,
+    "release_pos_x": 405,
+    "release_pos_z": 405,
+    "arm_angle": 418,
+    "release_spin_rate": 421,
+    "spin_axis": 421,
+    "pfx_x": 405,
+    "pfx_z": 405,
+    "plate_x": 409,
+    "plate_z": 409,
+    "sz_top": 409,
+    "sz_bot": 409,
+    "vx0": 405,
+    "vy0": 405,
+    "vz0": 405,
+    "ax": 405,
+    "ay": 405,
+    "az": 405,
+    "description": 0,
+    "type": 0,
+    "bb_type": 90363,
+    "events": 81334,
+    "launch_speed": 72723,
+    "launch_angle": 72663,
+    "hc_x": 90369,
+    "hc_y": 90369,
+    "estimated_woba_using_speedangle": 81654,
+    "woba_value": 81334,
+    "woba_denom": 81494,
+    "delta_run_exp": 382,
+    "bat_speed": 57597,
+    "swing_length": 57597,
+    "miss_distance": 97445,
+    "attack_angle": 57597,
+    "attack_direction": 57597,
+    "swing_path_tilt": 57597,
+    "intercept_ball_minus_batter_pos_x_inches": 57663,
+    "intercept_ball_minus_batter_pos_y_inches": 57663,
+    "n_thruorder_pitcher": 0,
+    "n_priorpa_thisgame_player_at_bat": 0,
+    "pitcher_days_since_prev_game": 2078,
+    "batter_days_since_prev_game": 270,
+    "home_team": 0,
+    "age_pit": 0,
+    "age_bat": 0,
+    "ivb": 405,
+    "hb": 405,
+    "vaa": 405,
+    "haa": 405,
+    "zone": 409,
+    "count": 0,
+    "swing": 0,
+    "whiff": 0,
+    "contact": 0,
+    "foul": 0,
+    "inplay": 0,
+    "bunt": 0,
+    "pc": 0
+   }
+  },
+  "2026-08": {
+   "file": "pitches-2026-08.tsv.gz",
+   "rows": 123373,
+   "days": 31,
+   "bytes": 19657817,
+   "tsvBytes": 53246832,
+   "sha256": "2b366b8c7a550e15b5b01dcc3e9904d43df1d3ccb35ed8b06b649f100ca1cfb0",
+   "blanks": {
+    "game_pk": 0,
+    "game_date": 0,
+    "at_bat_number": 0,
+    "pitch_number": 0,
+    "inning": 0,
+    "inning_topbot": 0,
+    "batter": 0,
+    "pitcher": 0,
+    "stand": 0,
+    "p_throws": 0,
+    "balls": 0,
+    "strikes": 0,
+    "outs_when_up": 0,
+    "on_1b": 84324,
+    "on_2b": 99307,
+    "on_3b": 111581,
+    "pitch_type": 502,
+    "release_speed": 500,
+    "effective_speed": 560,
+    "release_extension": 512,
+    "release_pos_x": 499,
+    "release_pos_z": 499,
+    "arm_angle": 1145,
+    "release_spin_rate": 521,
+    "spin_axis": 520,
+    "pfx_x": 499,
+    "pfx_z": 499,
+    "plate_x": 502,
+    "plate_z": 502,
+    "sz_top": 502,
+    "sz_bot": 502,
+    "vx0": 499,
+    "vy0": 499,
+    "vz0": 499,
+    "ax": 499,
+    "ay": 499,
+    "az": 499,
+    "description": 0,
+    "type": 0,
+    "bb_type": 101923,
+    "events": 91793,
+    "launch_speed": 82194,
+    "launch_angle": 82140,
+    "hc_x": 101934,
+    "hc_y": 101934,
+    "estimated_woba_using_speedangle": 92163,
+    "woba_value": 91793,
+    "woba_denom": 91962,
+    "delta_run_exp": 496,
+    "bat_speed": 66351,
+    "swing_length": 66351,
+    "miss_distance": 110473,
+    "attack_angle": 66351,
+    "attack_direction": 66351,
+    "swing_path_tilt": 66352,
+    "intercept_ball_minus_batter_pos_x_inches": 66404,
+    "intercept_ball_minus_batter_pos_y_inches": 66404,
+    "n_thruorder_pitcher": 0,
+    "n_priorpa_thisgame_player_at_bat": 0,
+    "pitcher_days_since_prev_game": 2121,
+    "batter_days_since_prev_game": 303,
+    "home_team": 0,
+    "age_pit": 0,
+    "age_bat": 0,
+    "ivb": 499,
+    "hb": 499,
+    "vaa": 499,
+    "haa": 499,
+    "zone": 502,
+    "count": 0,
+    "swing": 0,
+    "whiff": 0,
+    "contact": 0,
+    "foul": 0,
+    "inplay": 0,
+    "bunt": 0,
+    "pc": 0
+   }
+  },
+  "2026-09": {
+   "file": "pitches-2026-09.tsv.gz",
+   "rows": 106356,
+   "days": 30,
+   "bytes": 17010431,
+   "tsvBytes": 46013049,
+   "sha256": "b64e44b69e76561ff5bb740f887001eb929c0e8eb04236109cfd601d3974ed68",
+   "blanks": {
+    "game_pk": 0,
+    "game_date": 0,
+    "at_bat_number": 0,
+    "pitch_number": 0,
+    "inning": 0,
+    "inning_topbot": 0,
+    "batter": 0,
+    "pitcher": 0,
+    "stand": 0,
+    "p_throws": 0,
+    "balls": 0,
+    "strikes": 0,
+    "outs_when_up": 0,
+    "on_1b": 73077,
+    "on_2b": 86238,
+    "on_3b": 95977,
+    "pitch_type": 347,
+    "release_speed": 343,
+    "effective_speed": 382,
+    "release_extension": 376,
+    "release_pos_x": 343,
+    "release_pos_z": 343,
+    "arm_angle": 390,
+    "release_spin_rate": 381,
+    "spin_axis": 381,
+    "pfx_x": 343,
+    "pfx_z": 343,
+    "plate_x": 347,
+    "plate_z": 347,
+    "sz_top": 347,
+    "sz_bot": 347,
+    "vx0": 343,
+    "vy0": 343,
+    "vz0": 343,
+    "ax": 343,
+    "ay": 343,
+    "az": 343,
+    "description": 0,
+    "type": 0,
+    "bb_type": 87915,
+    "events": 79016,
+    "launch_speed": 70899,
+    "launch_angle": 70839,
+    "hc_x": 87924,
+    "hc_y": 87924,
+    "estimated_woba_using_speedangle": 79321,
+    "woba_value": 79016,
+    "woba_denom": 79159,
+    "delta_run_exp": 323,
+    "bat_speed": 56609,
+    "swing_length": 56609,
+    "miss_distance": 94837,
+    "attack_angle": 56609,
+    "attack_direction": 56609,
+    "swing_path_tilt": 56609,
+    "intercept_ball_minus_batter_pos_x_inches": 56664,
+    "intercept_ball_minus_batter_pos_y_inches": 56664,
+    "n_thruorder_pitcher": 0,
+    "n_priorpa_thisgame_player_at_bat": 0,
+    "pitcher_days_since_prev_game": 1140,
+    "batter_days_since_prev_game": 219,
+    "home_team": 0,
+    "age_pit": 0,
+    "age_bat": 0,
+    "ivb": 343,
+    "hb": 343,
+    "vaa": 343,
+    "haa": 343,
+    "zone": 347,
+    "count": 0,
+    "swing": 0,
+    "whiff": 0,
+    "contact": 0,
+    "foul": 0,
+    "inplay": 0,
+    "bunt": 0,
+    "pc": 0
+   }
+  },
+  "2026-10": {
+   "file": "pitches-2026-10.tsv.gz",
+   "rows": 0,
+   "days": 5,
+   "bytes": 424,
+   "tsvBytes": 832,
+   "sha256": "31fe9bf72e06e5494810d6b3ec14209da9964d01f2b2c5afd7b8a0ebb50f4be8",
+   "blanks": {
+    "game_pk": 0,
+    "game_date": 0,
+    "at_bat_number": 0,
+    "pitch_number": 0,
+    "inning": 0,
+    "inning_topbot": 0,
+    "batter": 0,
+    "pitcher": 0,
+    "stand": 0,
+    "p_throws": 0,
+    "balls": 0,
+    "strikes": 0,
+    "outs_when_up": 0,
+    "on_1b": 0,
+    "on_2b": 0,
+    "on_3b": 0,
+    "pitch_type": 0,
+    "release_speed": 0,
+    "effective_speed": 0,
+    "release_extension": 0,
+    "release_pos_x": 0,
+    "release_pos_z": 0,
+    "arm_angle": 0,
+    "release_spin_rate": 0,
+    "spin_axis": 0,
+    "pfx_x": 0,
+    "pfx_z": 0,
+    "plate_x": 0,
+    "plate_z": 0,
+    "sz_top": 0,
+    "sz_bot": 0,
+    "vx0": 0,
+    "vy0": 0,
+    "vz0": 0,
+    "ax": 0,
+    "ay": 0,
+    "az": 0,
+    "description": 0,
+    "type": 0,
+    "bb_type": 0,
+    "events": 0,
+    "launch_speed": 0,
+    "launch_angle": 0,
+    "hc_x": 0,
+    "hc_y": 0,
+    "estimated_woba_using_speedangle": 0,
+    "woba_value": 0,
+    "woba_denom": 0,
+    "delta_run_exp": 0,
+    "bat_speed": 0,
+    "swing_length": 0,
+    "miss_distance": 0,
+    "attack_angle": 0,
+    "attack_direction": 0,
+    "swing_path_tilt": 0,
+    "intercept_ball_minus_batter_pos_x_inches": 0,
+    "intercept_ball_minus_batter_pos_y_inches": 0,
+    "n_thruorder_pitcher": 0,
+    "n_priorpa_thisgame_player_at_bat": 0,
+    "pitcher_days_since_prev_game": 0,
+    "batter_days_since_prev_game": 0,
+    "home_team": 0,
+    "age_pit": 0,
+    "age_bat": 0,
+    "ivb": 0,
+    "hb": 0,
+    "vaa": 0,
+    "haa": 0,
+    "zone": 0,
+    "count": 0,
+    "swing": 0,
+    "whiff": 0,
+    "contact": 0,
+    "foul": 0,
+    "inplay": 0,
+    "bunt": 0,
+    "pc": 0
+   }
+  }
+ },
+ "days": {
+  "2026-03-15": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-03-16": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-03-17": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-03-18": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-03-19": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-03-20": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-03-21": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-03-22": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-03-23": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-03-24": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-03-25": {
+   "rows": 258,
+   "dropped": 0,
+   "rawBytes": 175076
+  },
+  "2026-03-26": {
+   "rows": 3310,
+   "dropped": 0,
+   "rawBytes": 2228040
+  },
+  "2026-03-27": {
+   "rows": 2247,
+   "dropped": 0,
+   "rawBytes": 1510851
+  },
+  "2026-03-28": {
+   "rows": 4775,
+   "dropped": 0,
+   "rawBytes": 3194432
+  },
+  "2026-03-29": {
+   "rows": 3662,
+   "dropped": 0,
+   "rawBytes": 2453774
+  },
+  "2026-03-30": {
+   "rows": 4346,
+   "dropped": 0,
+   "rawBytes": 2921422
+  },
+  "2026-03-31": {
+   "rows": 4012,
+   "dropped": 0,
+   "rawBytes": 2690349
+  },
+  "2026-04-01": {
+   "rows": 4433,
+   "dropped": 0,
+   "rawBytes": 2997422
+  },
+  "2026-04-02": {
+   "rows": 923,
+   "dropped": 0,
+   "rawBytes": 622652
+  },
+  "2026-04-03": {
+   "rows": 4156,
+   "dropped": 0,
+   "rawBytes": 2789842
+  },
+  "2026-04-04": {
+   "rows": 4622,
+   "dropped": 0,
+   "rawBytes": 3096987
+  },
+  "2026-04-05": {
+   "rows": 5052,
+   "dropped": 0,
+   "rawBytes": 3392132
+  },
+  "2026-04-06": {
+   "rows": 3800,
+   "dropped": 0,
+   "rawBytes": 2551242
+  },
+  "2026-04-07": {
+   "rows": 4516,
+   "dropped": 0,
+   "rawBytes": 3037780
+  },
+  "2026-04-08": {
+   "rows": 4483,
+   "dropped": 0,
+   "rawBytes": 3010661
+  },
+  "2026-04-09": {
+   "rows": 1766,
+   "dropped": 0,
+   "rawBytes": 1191266
+  },
+  "2026-04-10": {
+   "rows": 4313,
+   "dropped": 0,
+   "rawBytes": 2896177
+  },
+  "2026-04-11": {
+   "rows": 4602,
+   "dropped": 0,
+   "rawBytes": 3091729
+  },
+  "2026-04-12": {
+   "rows": 4376,
+   "dropped": 0,
+   "rawBytes": 2951122
+  },
+  "2026-04-13": {
+   "rows": 3039,
+   "dropped": 0,
+   "rawBytes": 2058459
+  },
+  "2026-04-14": {
+   "rows": 4390,
+   "dropped": 0,
+   "rawBytes": 2955249
+  },
+  "2026-04-15": {
+   "rows": 4343,
+   "dropped": 0,
+   "rawBytes": 2920308
+  },
+  "2026-04-16": {
+   "rows": 3100,
+   "dropped": 0,
+   "rawBytes": 2082019
+  },
+  "2026-04-17": {
+   "rows": 4520,
+   "dropped": 0,
+   "rawBytes": 3044548
+  },
+  "2026-04-18": {
+   "rows": 4713,
+   "dropped": 0,
+   "rawBytes": 3170953
+  },
+  "2026-04-19": {
+   "rows": 4513,
+   "dropped": 0,
+   "rawBytes": 3036721
+  },
+  "2026-04-20": {
+   "rows": 3070,
+   "dropped": 0,
+   "rawBytes": 2072133
+  },
+  "2026-04-21": {
+   "rows": 4719,
+   "dropped": 0,
+   "rawBytes": 3162079
+  },
+  "2026-04-22": {
+   "rows": 4280,
+   "dropped": 0,
+   "rawBytes": 2892933
+  },
+  "2026-04-23": {
+   "rows": 2599,
+   "dropped": 0,
+   "rawBytes": 1759979
+  },
+  "2026-04-24": {
+   "rows": 4092,
+   "dropped": 0,
+   "rawBytes": 2770302
+  },
+  "2026-04-25": {
+   "rows": 4397,
+   "dropped": 0,
+   "rawBytes": 2931929
+  },
+  "2026-04-26": {
+   "rows": 4606,
+   "dropped": 0,
+   "rawBytes": 3063449
+  },
+  "2026-04-27": {
+   "rows": 2407,
+   "dropped": 0,
+   "rawBytes": 1618686
+  },
+  "2026-04-28": {
+   "rows": 4324,
+   "dropped": 0,
+   "rawBytes": 2914768
+  },
+  "2026-04-29": {
+   "rows": 3890,
+   "dropped": 0,
+   "rawBytes": 2587848
+  },
+  "2026-04-30": {
+   "rows": 3289,
+   "dropped": 0,
+   "rawBytes": 2221560
+  },
+  "2026-05-01": {
+   "rows": 4530,
+   "dropped": 0,
+   "rawBytes": 3056018
+  },
+  "2026-05-02": {
+   "rows": 4359,
+   "dropped": 0,
+   "rawBytes": 2940185
+  },
+  "2026-05-03": {
+   "rows": 4241,
+   "dropped": 0,
+   "rawBytes": 2875953
+  },
+  "2026-05-04": {
+   "rows": 3262,
+   "dropped": 0,
+   "rawBytes": 2204432
+  },
+  "2026-05-05": {
+   "rows": 3681,
+   "dropped": 0,
+   "rawBytes": 2492002
+  },
+  "2026-05-06": {
+   "rows": 4324,
+   "dropped": 0,
+   "rawBytes": 2915265
+  },
+  "2026-05-07": {
+   "rows": 2977,
+   "dropped": 0,
+   "rawBytes": 2003267
+  },
+  "2026-05-08": {
+   "rows": 4327,
+   "dropped": 0,
+   "rawBytes": 2913800
+  },
+  "2026-05-09": {
+   "rows": 4248,
+   "dropped": 0,
+   "rawBytes": 2855062
+  },
+  "2026-05-10": {
+   "rows": 4276,
+   "dropped": 0,
+   "rawBytes": 2880697
+  },
+  "2026-05-11": {
+   "rows": 1772,
+   "dropped": 0,
+   "rawBytes": 1195451
+  },
+  "2026-05-12": {
+   "rows": 4485,
+   "dropped": 0,
+   "rawBytes": 3021998
+  },
+  "2026-05-13": {
+   "rows": 4388,
+   "dropped": 0,
+   "rawBytes": 2955555
+  },
+  "2026-05-14": {
+   "rows": 3193,
+   "dropped": 0,
+   "rawBytes": 2154405
+  },
+  "2026-05-15": {
+   "rows": 4363,
+   "dropped": 0,
+   "rawBytes": 2947972
+  },
+  "2026-05-16": {
+   "rows": 4329,
+   "dropped": 0,
+   "rawBytes": 2932322
+  },
+  "2026-05-17": {
+   "rows": 4475,
+   "dropped": 0,
+   "rawBytes": 3024067
+  },
+  "2026-05-18": {
+   "rows": 4110,
+   "dropped": 0,
+   "rawBytes": 2771054
+  },
+  "2026-05-19": {
+   "rows": 4341,
+   "dropped": 0,
+   "rawBytes": 2932430
+  },
+  "2026-05-20": {
+   "rows": 4258,
+   "dropped": 0,
+   "rawBytes": 2876087
+  },
+  "2026-05-21": {
+   "rows": 2024,
+   "dropped": 0,
+   "rawBytes": 1370486
+  },
+  "2026-05-22": {
+   "rows": 4044,
+   "dropped": 0,
+   "rawBytes": 2736232
+  },
+  "2026-05-23": {
+   "rows": 4049,
+   "dropped": 0,
+   "rawBytes": 2721756
+  },
+  "2026-05-24": {
+   "rows": 4304,
+   "dropped": 0,
+   "rawBytes": 2900858
+  },
+  "2026-05-25": {
+   "rows": 3791,
+   "dropped": 0,
+   "rawBytes": 2560563
+  },
+  "2026-05-26": {
+   "rows": 4380,
+   "dropped": 0,
+   "rawBytes": 2974831
+  },
+  "2026-05-27": {
+   "rows": 4119,
+   "dropped": 0,
+   "rawBytes": 2790346
+  },
+  "2026-05-28": {
+   "rows": 1807,
+   "dropped": 0,
+   "rawBytes": 1215563
+  },
+  "2026-05-29": {
+   "rows": 4390,
+   "dropped": 0,
+   "rawBytes": 2969822
+  },
+  "2026-05-30": {
+   "rows": 4473,
+   "dropped": 0,
+   "rawBytes": 3019613
+  },
+  "2026-05-31": {
+   "rows": 4459,
+   "dropped": 0,
+   "rawBytes": 3018130
+  },
+  "2026-06-01": {
+   "rows": 2714,
+   "dropped": 0,
+   "rawBytes": 1831675
+  },
+  "2026-06-02": {
+   "rows": 4505,
+   "dropped": 0,
+   "rawBytes": 3039941
+  },
+  "2026-06-03": {
+   "rows": 4469,
+   "dropped": 0,
+   "rawBytes": 3018492
+  },
+  "2026-06-04": {
+   "rows": 2685,
+   "dropped": 0,
+   "rawBytes": 1817083
+  },
+  "2026-06-05": {
+   "rows": 4337,
+   "dropped": 0,
+   "rawBytes": 2929287
+  },
+  "2026-06-06": {
+   "rows": 4091,
+   "dropped": 0,
+   "rawBytes": 2755781
+  },
+  "2026-06-07": {
+   "rows": 4513,
+   "dropped": 0,
+   "rawBytes": 3044860
+  },
+  "2026-06-08": {
+   "rows": 2600,
+   "dropped": 0,
+   "rawBytes": 1727877
+  },
+  "2026-06-09": {
+   "rows": 4686,
+   "dropped": 0,
+   "rawBytes": 3140148
+  },
+  "2026-06-10": {
+   "rows": 4573,
+   "dropped": 0,
+   "rawBytes": 3048111
+  },
+  "2026-06-11": {
+   "rows": 1968,
+   "dropped": 0,
+   "rawBytes": 1333187
+  },
+  "2026-06-12": {
+   "rows": 4469,
+   "dropped": 0,
+   "rawBytes": 2977998
+  },
+  "2026-06-13": {
+   "rows": 4409,
+   "dropped": 0,
+   "rawBytes": 2966083
+  },
+  "2026-06-14": {
+   "rows": 4108,
+   "dropped": 0,
+   "rawBytes": 2759969
+  },
+  "2026-06-15": {
+   "rows": 2791,
+   "dropped": 0,
+   "rawBytes": 1884373
+  },
+  "2026-06-16": {
+   "rows": 4284,
+   "dropped": 0,
+   "rawBytes": 2865172
+  },
+  "2026-06-17": {
+   "rows": 4088,
+   "dropped": 0,
+   "rawBytes": 2768711
+  },
+  "2026-06-18": {
+   "rows": 2372,
+   "dropped": 0,
+   "rawBytes": 1601834
+  },
+  "2026-06-19": {
+   "rows": 3949,
+   "dropped": 0,
+   "rawBytes": 2677116
+  },
+  "2026-06-20": {
+   "rows": 4230,
+   "dropped": 0,
+   "rawBytes": 2852986
+  },
+  "2026-06-21": {
+   "rows": 3877,
+   "dropped": 0,
+   "rawBytes": 2625154
+  },
+  "2026-06-22": {
+   "rows": 3358,
+   "dropped": 0,
+   "rawBytes": 2263198
+  },
+  "2026-06-23": {
+   "rows": 4522,
+   "dropped": 0,
+   "rawBytes": 3048905
+  },
+  "2026-06-24": {
+   "rows": 4836,
+   "dropped": 0,
+   "rawBytes": 3262081
+  },
+  "2026-06-25": {
+   "rows": 2352,
+   "dropped": 0,
+   "rawBytes": 1598907
+  },
+  "2026-06-26": {
+   "rows": 4314,
+   "dropped": 0,
+   "rawBytes": 2910308
+  },
+  "2026-06-27": {
+   "rows": 4325,
+   "dropped": 0,
+   "rawBytes": 2930487
+  },
+  "2026-06-28": {
+   "rows": 4420,
+   "dropped": 0,
+   "rawBytes": 2990435
+  },
+  "2026-06-29": {
+   "rows": 3712,
+   "dropped": 0,
+   "rawBytes": 2514587
+  },
+  "2026-06-30": {
+   "rows": 4363,
+   "dropped": 0,
+   "rawBytes": 2954404
+  },
+  "2026-07-01": {
+   "rows": 4091,
+   "dropped": 0,
+   "rawBytes": 2759148
+  },
+  "2026-07-02": {
+   "rows": 2712,
+   "dropped": 0,
+   "rawBytes": 1839716
+  },
+  "2026-07-03": {
+   "rows": 3926,
+   "dropped": 0,
+   "rawBytes": 2651957
+  },
+  "2026-07-04": {
+   "rows": 4438,
+   "dropped": 0,
+   "rawBytes": 2987726
+  },
+  "2026-07-05": {
+   "rows": 4568,
+   "dropped": 0,
+   "rawBytes": 3077005
+  },
+  "2026-07-06": {
+   "rows": 2457,
+   "dropped": 0,
+   "rawBytes": 1660581
+  },
+  "2026-07-07": {
+   "rows": 4803,
+   "dropped": 0,
+   "rawBytes": 3249878
+  },
+  "2026-07-08": {
+   "rows": 4442,
+   "dropped": 0,
+   "rawBytes": 2996124
+  },
+  "2026-07-09": {
+   "rows": 3707,
+   "dropped": 0,
+   "rawBytes": 2503904
+  },
+  "2026-07-10": {
+   "rows": 4006,
+   "dropped": 0,
+   "rawBytes": 2707797
+  },
+  "2026-07-11": {
+   "rows": 4552,
+   "dropped": 0,
+   "rawBytes": 3069020
+  },
+  "2026-07-12": {
+   "rows": 4444,
+   "dropped": 0,
+   "rawBytes": 3002589
+  },
+  "2026-07-13": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-07-14": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-07-15": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-07-16": {
+   "rows": 262,
+   "dropped": 0,
+   "rawBytes": 178037
+  },
+  "2026-07-17": {
+   "rows": 4265,
+   "dropped": 0,
+   "rawBytes": 2877847
+  },
+  "2026-07-18": {
+   "rows": 4319,
+   "dropped": 0,
+   "rawBytes": 2917254
+  },
+  "2026-07-19": {
+   "rows": 4791,
+   "dropped": 0,
+   "rawBytes": 3242492
+  },
+  "2026-07-20": {
+   "rows": 4396,
+   "dropped": 0,
+   "rawBytes": 2969725
+  },
+  "2026-07-21": {
+   "rows": 3870,
+   "dropped": 0,
+   "rawBytes": 2619662
+  },
+  "2026-07-22": {
+   "rows": 4912,
+   "dropped": 0,
+   "rawBytes": 3319203
+  },
+  "2026-07-23": {
+   "rows": 1490,
+   "dropped": 0,
+   "rawBytes": 1007779
+  },
+  "2026-07-24": {
+   "rows": 4429,
+   "dropped": 0,
+   "rawBytes": 2994550
+  },
+  "2026-07-25": {
+   "rows": 4131,
+   "dropped": 0,
+   "rawBytes": 2804047
+  },
+  "2026-07-26": {
+   "rows": 4548,
+   "dropped": 0,
+   "rawBytes": 3072186
+  },
+  "2026-07-27": {
+   "rows": 3277,
+   "dropped": 0,
+   "rawBytes": 2214021
+  },
+  "2026-07-28": {
+   "rows": 4600,
+   "dropped": 0,
+   "rawBytes": 3107943
+  },
+  "2026-07-29": {
+   "rows": 4781,
+   "dropped": 0,
+   "rawBytes": 3234906
+  },
+  "2026-07-30": {
+   "rows": 2923,
+   "dropped": 0,
+   "rawBytes": 1967425
+  },
+  "2026-07-31": {
+   "rows": 4281,
+   "dropped": 0,
+   "rawBytes": 2882815
+  },
+  "2026-08-01": {
+   "rows": 4438,
+   "dropped": 0,
+   "rawBytes": 2993757
+  },
+  "2026-08-02": {
+   "rows": 4321,
+   "dropped": 0,
+   "rawBytes": 2907467
+  },
+  "2026-08-03": {
+   "rows": 2356,
+   "dropped": 0,
+   "rawBytes": 1594929
+  },
+  "2026-08-04": {
+   "rows": 4167,
+   "dropped": 0,
+   "rawBytes": 2822674
+  },
+  "2026-08-05": {
+   "rows": 4376,
+   "dropped": 0,
+   "rawBytes": 2947494
+  },
+  "2026-08-06": {
+   "rows": 3530,
+   "dropped": 0,
+   "rawBytes": 2376284
+  },
+  "2026-08-07": {
+   "rows": 4355,
+   "dropped": 0,
+   "rawBytes": 2939660
+  },
+  "2026-08-08": {
+   "rows": 4543,
+   "dropped": 0,
+   "rawBytes": 3060952
+  },
+  "2026-08-09": {
+   "rows": 4535,
+   "dropped": 0,
+   "rawBytes": 3062517
+  },
+  "2026-08-10": {
+   "rows": 3001,
+   "dropped": 0,
+   "rawBytes": 2022557
+  },
+  "2026-08-11": {
+   "rows": 4236,
+   "dropped": 0,
+   "rawBytes": 2854335
+  },
+  "2026-08-12": {
+   "rows": 4487,
+   "dropped": 0,
+   "rawBytes": 3028055
+  },
+  "2026-08-13": {
+   "rows": 2631,
+   "dropped": 0,
+   "rawBytes": 1731726
+  },
+  "2026-08-14": {
+   "rows": 4069,
+   "dropped": 0,
+   "rawBytes": 2745374
+  },
+  "2026-08-15": {
+   "rows": 4265,
+   "dropped": 0,
+   "rawBytes": 2879860
+  },
+  "2026-08-16": {
+   "rows": 4443,
+   "dropped": 0,
+   "rawBytes": 2988490
+  },
+  "2026-08-17": {
+   "rows": 3384,
+   "dropped": 0,
+   "rawBytes": 2288685
+  },
+  "2026-08-18": {
+   "rows": 4289,
+   "dropped": 0,
+   "rawBytes": 2901754
+  },
+  "2026-08-19": {
+   "rows": 4568,
+   "dropped": 0,
+   "rawBytes": 3068341
+  },
+  "2026-08-20": {
+   "rows": 2735,
+   "dropped": 0,
+   "rawBytes": 1841617
+  },
+  "2026-08-21": {
+   "rows": 4441,
+   "dropped": 0,
+   "rawBytes": 2979793
+  },
+  "2026-08-22": {
+   "rows": 4386,
+   "dropped": 0,
+   "rawBytes": 2960888
+  },
+  "2026-08-23": {
+   "rows": 4598,
+   "dropped": 0,
+   "rawBytes": 3059043
+  },
+  "2026-08-24": {
+   "rows": 3123,
+   "dropped": 0,
+   "rawBytes": 2109334
+  },
+  "2026-08-25": {
+   "rows": 4556,
+   "dropped": 0,
+   "rawBytes": 3067752
+  },
+  "2026-08-26": {
+   "rows": 4420,
+   "dropped": 0,
+   "rawBytes": 2982423
+  },
+  "2026-08-27": {
+   "rows": 2018,
+   "dropped": 0,
+   "rawBytes": 1365045
+  },
+  "2026-08-28": {
+   "rows": 4417,
+   "dropped": 0,
+   "rawBytes": 2982744
+  },
+  "2026-08-29": {
+   "rows": 4961,
+   "dropped": 0,
+   "rawBytes": 3343639
+  },
+  "2026-08-30": {
+   "rows": 4191,
+   "dropped": 0,
+   "rawBytes": 2826059
+  },
+  "2026-08-31": {
+   "rows": 3533,
+   "dropped": 0,
+   "rawBytes": 2384553
+  },
+  "2026-09-01": {
+   "rows": 4681,
+   "dropped": 0,
+   "rawBytes": 3164439
+  },
+  "2026-09-02": {
+   "rows": 4624,
+   "dropped": 0,
+   "rawBytes": 3128870
+  },
+  "2026-09-03": {
+   "rows": 2623,
+   "dropped": 0,
+   "rawBytes": 1767187
+  },
+  "2026-09-04": {
+   "rows": 4590,
+   "dropped": 0,
+   "rawBytes": 3101055
+  },
+  "2026-09-05": {
+   "rows": 4450,
+   "dropped": 0,
+   "rawBytes": 3002971
+  },
+  "2026-09-06": {
+   "rows": 4399,
+   "dropped": 0,
+   "rawBytes": 2964894
+  },
+  "2026-09-07": {
+   "rows": 3239,
+   "dropped": 0,
+   "rawBytes": 2177672
+  },
+  "2026-09-08": {
+   "rows": 4472,
+   "dropped": 0,
+   "rawBytes": 3021552
+  },
+  "2026-09-09": {
+   "rows": 4382,
+   "dropped": 0,
+   "rawBytes": 2965246
+  },
+  "2026-09-10": {
+   "rows": 1342,
+   "dropped": 0,
+   "rawBytes": 906475
+  },
+  "2026-09-11": {
+   "rows": 4433,
+   "dropped": 0,
+   "rawBytes": 2994871
+  },
+  "2026-09-12": {
+   "rows": 4432,
+   "dropped": 0,
+   "rawBytes": 2992955
+  },
+  "2026-09-13": {
+   "rows": 4426,
+   "dropped": 0,
+   "rawBytes": 2983003
+  },
+  "2026-09-14": {
+   "rows": 3026,
+   "dropped": 0,
+   "rawBytes": 2037226
+  },
+  "2026-09-15": {
+   "rows": 4427,
+   "dropped": 0,
+   "rawBytes": 2981597
+  },
+  "2026-09-16": {
+   "rows": 4501,
+   "dropped": 0,
+   "rawBytes": 3041939
+  },
+  "2026-09-17": {
+   "rows": 2628,
+   "dropped": 0,
+   "rawBytes": 1765441
+  },
+  "2026-09-18": {
+   "rows": 4541,
+   "dropped": 0,
+   "rawBytes": 3058642
+  },
+  "2026-09-19": {
+   "rows": 4572,
+   "dropped": 0,
+   "rawBytes": 3093788
+  },
+  "2026-09-20": {
+   "rows": 4265,
+   "dropped": 0,
+   "rawBytes": 2883102
+  },
+  "2026-09-21": {
+   "rows": 798,
+   "dropped": 0,
+   "rawBytes": 535346
+  },
+  "2026-09-22": {
+   "rows": 4490,
+   "dropped": 0,
+   "rawBytes": 3025734
+  },
+  "2026-09-23": {
+   "rows": 4624,
+   "dropped": 0,
+   "rawBytes": 3124729
+  },
+  "2026-09-24": {
+   "rows": 3555,
+   "dropped": 0,
+   "rawBytes": 2396028
+  },
+  "2026-09-25": {
+   "rows": 4956,
+   "dropped": 0,
+   "rawBytes": 3344811
+  },
+  "2026-09-26": {
+   "rows": 3952,
+   "dropped": 0,
+   "rawBytes": 2661415
+  },
+  "2026-09-27": {
+   "rows": 3928,
+   "dropped": 0,
+   "rawBytes": 2653017
+  },
+  "2026-09-28": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-09-29": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-09-30": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-10-01": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-10-02": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-10-03": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-10-04": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  },
+  "2026-10-05": {
+   "rows": 0,
+   "dropped": 0,
+   "rawBytes": 1825
+  }
+ },
+ "columns": [
+  {
+   "name": "game_pk",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "game_date",
+   "type": "text",
+   "derived": false
+  },
+  {
+   "name": "at_bat_number",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "pitch_number",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "inning",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "inning_topbot",
+   "type": "text",
+   "derived": false
+  },
+  {
+   "name": "batter",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "pitcher",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "stand",
+   "type": "text",
+   "derived": false
+  },
+  {
+   "name": "p_throws",
+   "type": "text",
+   "derived": false
+  },
+  {
+   "name": "balls",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "strikes",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "outs_when_up",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "on_1b",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "on_2b",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "on_3b",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "pitch_type",
+   "type": "text",
+   "derived": false
+  },
+  {
+   "name": "release_speed",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "effective_speed",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "release_extension",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "release_pos_x",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "release_pos_z",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "arm_angle",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "release_spin_rate",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "spin_axis",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "pfx_x",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "pfx_z",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "plate_x",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "plate_z",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "sz_top",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "sz_bot",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "vx0",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "vy0",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "vz0",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "ax",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "ay",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "az",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "description",
+   "type": "text",
+   "derived": false
+  },
+  {
+   "name": "type",
+   "type": "text",
+   "derived": false
+  },
+  {
+   "name": "bb_type",
+   "type": "text",
+   "derived": false
+  },
+  {
+   "name": "events",
+   "type": "text",
+   "derived": false
+  },
+  {
+   "name": "launch_speed",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "launch_angle",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "hc_x",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "hc_y",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "estimated_woba_using_speedangle",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "woba_value",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "woba_denom",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "delta_run_exp",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "bat_speed",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "swing_length",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "miss_distance",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "attack_angle",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "attack_direction",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "swing_path_tilt",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "intercept_ball_minus_batter_pos_x_inches",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "intercept_ball_minus_batter_pos_y_inches",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "n_thruorder_pitcher",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "n_priorpa_thisgame_player_at_bat",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "pitcher_days_since_prev_game",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "batter_days_since_prev_game",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "home_team",
+   "type": "text",
+   "derived": false
+  },
+  {
+   "name": "age_pit",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "age_bat",
+   "type": "number",
+   "derived": false
+  },
+  {
+   "name": "ivb",
+   "type": "number",
+   "derived": true
+  },
+  {
+   "name": "hb",
+   "type": "number",
+   "derived": true
+  },
+  {
+   "name": "vaa",
+   "type": "number",
+   "derived": true
+  },
+  {
+   "name": "haa",
+   "type": "number",
+   "derived": true
+  },
+  {
+   "name": "zone",
+   "type": "text",
+   "derived": true
+  },
+  {
+   "name": "count",
+   "type": "text",
+   "derived": true
+  },
+  {
+   "name": "swing",
+   "type": "number",
+   "derived": true
+  },
+  {
+   "name": "whiff",
+   "type": "number",
+   "derived": true
+  },
+  {
+   "name": "contact",
+   "type": "number",
+   "derived": true
+  },
+  {
+   "name": "foul",
+   "type": "number",
+   "derived": true
+  },
+  {
+   "name": "inplay",
+   "type": "number",
+   "derived": true
+  },
+  {
+   "name": "bunt",
+   "type": "number",
+   "derived": true
+  },
+  {
+   "name": "pc",
+   "type": "number",
+   "derived": true
+  }
+ ],
+ "code": {
+  "commit": "640d610",
+  "reducer": "tools/lib/audit/reduce.js"
+ },
+ "built": "2026-12-11"
+}
