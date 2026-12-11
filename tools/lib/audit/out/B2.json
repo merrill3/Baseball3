@@ -1,0 +1,1640 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "B2",
+  "title": "Squared-up decomposition",
+  "built": "2026-12-11",
+  "code": {
+    "commit": "9a329e3",
+    "command": "node tools/audit.js run tables --cache=$CACHE; node tools/audit.js run B2 --cache=$CACHE --engine=$ECACHE"
+  },
+  "inputs": {
+    "sets": [
+      "sc2024",
+      "sc2025",
+      "sc2026",
+      "lb"
+    ],
+    "manifest": "sha256:d99d327620f3395044255b2a7d6f5238a2dac73611e903f7ec8841f6d7aa8c4e",
+    "engine": "sha256:d79b020247b26b15368edf889559272ead4e09e6b08c1937e7af6c651a03bce1",
+    "seed": 20261212,
+    "reps": 1000
+  },
+  "populations": [
+    {
+      "id": "bat24",
+      "unit": "batter-season",
+      "filter": "2024, 250+ PA or 300+ competitive swings, 30+ competitive contacts",
+      "n": 372
+    },
+    {
+      "id": "bat25",
+      "unit": "batter-season",
+      "filter": "2025, 250+ PA or 300+ competitive swings, 30+ competitive contacts",
+      "n": 362
+    },
+    {
+      "id": "bat26",
+      "unit": "batter-season",
+      "filter": "2026, 250+ PA or 300+ competitive swings, 30+ competitive contacts",
+      "n": 373
+    },
+    {
+      "id": "bat_all",
+      "unit": "batter-season",
+      "filter": "2024-26 pooled, as above",
+      "n": 1107
+    },
+    {
+      "id": "models",
+      "unit": "batter-season",
+      "filter": "as above, every block measure present (2024 / 2025 / 2026: 372 / 362 / 373)",
+      "n": 362
+    },
+    {
+      "id": "bip25",
+      "unit": "competitive ball in play",
+      "filter": "2025, exit speed, launch angle, attack angle and contact depth all present",
+      "n": 113328
+    },
+    {
+      "id": "bip26",
+      "unit": "competitive ball in play",
+      "filter": "2026, as bip25",
+      "n": 113313
+    },
+    {
+      "id": "engine",
+      "unit": "batter-season",
+      "filter": "engine seasons 2027, 2028 (seeds 7, 8), same filter",
+      "n": 691
+    }
+  ],
+  "metrics": {
+    "sq_contact": {
+      "def": "squared-up per competitive contact as Savant counts it: competitive balls in play with EV >= 0.8 x (1.23 x bat speed + 0.23 x pitch speed at the plate) / every competitive contact, fouls included",
+      "unit": "%",
+      "rating": "Contact",
+      "pop": "bat25",
+      "dist": {
+        "n": 362,
+        "mean": 33.344,
+        "sd": 4.281,
+        "p": {
+          "5": 26.536,
+          "25": 30.537,
+          "50": 33.19,
+          "75": 36.065,
+          "95": 40.387
+        }
+      },
+      "dist_by_season": {
+        "2024": {
+          "n": 372,
+          "mean": 32.718,
+          "sd": 3.968,
+          "p": {
+            "5": 26.631,
+            "25": 29.947,
+            "50": 32.64,
+            "75": 35.199,
+            "95": 39.219
+          }
+        },
+        "2025": {
+          "n": 362,
+          "mean": 33.344,
+          "sd": 4.281,
+          "p": {
+            "5": 26.536,
+            "25": 30.537,
+            "50": 33.19,
+            "75": 36.065,
+            "95": 40.387
+          }
+        },
+        "2026": {
+          "n": 373,
+          "mean": 32.154,
+          "sd": 4.504,
+          "p": {
+            "5": 24.644,
+            "25": 29.426,
+            "50": 32.079,
+            "75": 34.865,
+            "95": 39.507
+          }
+        }
+      },
+      "ladder": {
+        "n": 1107,
+        "mean": 32.733,
+        "sd": 4.28,
+        "p": {
+          "5": 25.989,
+          "25": 29.896,
+          "50": 32.631,
+          "75": 35.417,
+          "95": 39.742
+        }
+      },
+      "rel": {
+        "half": [
+          {
+            "season": 2024,
+            "r": 0.713,
+            "ci": [
+              0.646,
+              0.768
+            ],
+            "n": 372
+          },
+          {
+            "season": 2025,
+            "r": 0.734,
+            "ci": [
+              0.667,
+              0.787
+            ],
+            "n": 362
+          },
+          {
+            "season": 2026,
+            "r": 0.738,
+            "ci": [
+              0.677,
+              0.788
+            ],
+            "n": 373
+          }
+        ],
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.722,
+            "ci": [
+              0.656,
+              0.78
+            ],
+            "n": 273
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.734,
+            "ci": [
+              0.661,
+              0.792
+            ],
+            "n": 273
+          }
+        ]
+      },
+      "resid_after_bat_speed": {
+        "x": [
+          "bat_speed"
+        ],
+        "half": [
+          {
+            "season": 2024,
+            "r": 0.645,
+            "ci": [
+              0.565,
+              0.715
+            ],
+            "n": 372
+          },
+          {
+            "season": 2025,
+            "r": 0.638,
+            "ci": [
+              0.555,
+              0.712
+            ],
+            "n": 362
+          },
+          {
+            "season": 2026,
+            "r": 0.622,
+            "ci": [
+              0.542,
+              0.692
+            ],
+            "n": 373
+          }
+        ],
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.631,
+            "ci": [
+              0.549,
+              0.704
+            ],
+            "n": 273
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.604,
+            "ci": [
+              0.51,
+              0.687
+            ],
+            "n": 273
+          }
+        ]
+      },
+      "resid_full": {
+        "x": [
+          "bat_speed",
+          "zone_contact",
+          "miss_dist",
+          "vwe_sd",
+          "timing_sd",
+          "depth_mean",
+          "aa_sd",
+          "ideal_aa"
+        ],
+        "half": [
+          {
+            "season": 2024,
+            "r": 0.574,
+            "ci": [
+              0.473,
+              0.664
+            ],
+            "n": 368
+          },
+          {
+            "season": 2025,
+            "r": 0.509,
+            "ci": [
+              0.397,
+              0.603
+            ],
+            "n": 362
+          },
+          {
+            "season": 2026,
+            "r": 0.533,
+            "ci": [
+              0.432,
+              0.612
+            ],
+            "n": 373
+          }
+        ],
+        "y2y": [
+          {
+            "from": 2024,
+            "to": 2025,
+            "r": 0.516,
+            "ci": [
+              0.419,
+              0.604
+            ],
+            "n": 273
+          },
+          {
+            "from": 2025,
+            "to": 2026,
+            "r": 0.497,
+            "ci": [
+              0.401,
+              0.59
+            ],
+            "n": 273
+          }
+        ]
+      },
+      "game_definition_2025": {
+        "def": "the game's own (season.js): plate speed, every contact with an exit speed, fouls can be squared up",
+        "n": 362,
+        "mean": 46.467,
+        "sd": 5.995,
+        "p": {
+          "5": 37.109,
+          "25": 42.661,
+          "50": 46.209,
+          "75": 50.032,
+          "95": 57.245
+        }
+      },
+      "leaderboard": [
+        {
+          "season": 2024,
+          "defs": {
+            "savant": {
+              "r": 0.998,
+              "n": 374,
+              "mean_diff": 0.052
+            },
+            "b1": {
+              "r": 0.822,
+              "n": 374,
+              "mean_diff": 9.469
+            },
+            "rel_ip": {
+              "r": 0.987,
+              "n": 374,
+              "mean_diff": -1.558
+            },
+            "plate_all": {
+              "r": 0.823,
+              "n": 374,
+              "mean_diff": 9.916
+            }
+          },
+          "contacts": {
+            "r": 1,
+            "n": 374,
+            "mean_diff": -1.289
+          }
+        },
+        {
+          "season": 2025,
+          "defs": {
+            "savant": {
+              "r": 0.999,
+              "n": 366,
+              "mean_diff": -0.012
+            },
+            "b1": {
+              "r": 0.855,
+              "n": 366,
+              "mean_diff": 9.981
+            },
+            "rel_ip": {
+              "r": 0.988,
+              "n": 366,
+              "mean_diff": -1.61
+            },
+            "plate_all": {
+              "r": 0.86,
+              "n": 366,
+              "mean_diff": 10.123
+            }
+          },
+          "contacts": {
+            "r": 1,
+            "n": 366,
+            "mean_diff": 0.5
+          }
+        },
+        {
+          "season": 2026,
+          "defs": {
+            "savant": {
+              "r": 0.999,
+              "n": 375,
+              "mean_diff": -0.026
+            },
+            "b1": {
+              "r": 0.856,
+              "n": 375,
+              "mean_diff": 9.232
+            },
+            "rel_ip": {
+              "r": 0.991,
+              "n": 375,
+              "mean_diff": -1.613
+            },
+            "plate_all": {
+              "r": 0.872,
+              "n": 375,
+              "mean_diff": 9.347
+            }
+          },
+          "contacts": {
+            "r": 1,
+            "n": 375,
+            "mean_diff": 1.029
+          }
+        }
+      ],
+      "engine": {
+        "seasons": [
+          2027,
+          2028
+        ],
+        "sq": {
+          "n": 691,
+          "mean": 36.433,
+          "sd": 4.343,
+          "p": {
+            "5": 29.437,
+            "25": 33.432,
+            "50": 36.441,
+            "75": 39.212,
+            "95": 43.822
+          }
+        },
+        "own_def": {
+          "n": 691,
+          "mean": 47.347,
+          "sd": 4.764,
+          "p": {
+            "5": 39.406,
+            "25": 44.412,
+            "50": 47.249,
+            "75": 50.281,
+            "95": 55.267
+          }
+        },
+        "half": {
+          "r": 0.774,
+          "ci": [
+            0.721,
+            0.817
+          ],
+          "n": 344
+        },
+        "after_bs_half": {
+          "r": 0.727,
+          "ci": [
+            0.667,
+            0.778
+          ],
+          "n": 344
+        },
+        "simple": {
+          "n": 344,
+          "r2": 0.239,
+          "per_mph": -0.288,
+          "per_zc": 0.285,
+          "se": [
+            0.12,
+            0.053
+          ],
+          "r_bs": -0.419,
+          "r_zc": 0.476
+        }
+      }
+    }
+  },
+  "relations": [
+    {
+      "id": "nested_2024",
+      "y": "sq_contact",
+      "season": 2024,
+      "method": "OLS on standardized measures; steps add the blocks in order; partial_r2 = each block's unique share in the full model (its square root is the multiple partial r)",
+      "blocks": [
+        {
+          "block": "bat speed",
+          "x": [
+            "bat_speed"
+          ]
+        },
+        {
+          "block": "spatial",
+          "x": [
+            "zone_contact",
+            "miss_dist",
+            "vwe_sd"
+          ]
+        },
+        {
+          "block": "temporal",
+          "x": [
+            "timing_sd",
+            "depth_mean"
+          ]
+        },
+        {
+          "block": "plane",
+          "x": [
+            "aa_sd",
+            "ideal_aa"
+          ]
+        }
+      ],
+      "n": 372,
+      "steps": [
+        {
+          "add": "bat speed",
+          "x": [
+            "bat_speed"
+          ],
+          "r2": 0.183,
+          "inc": 0.183
+        },
+        {
+          "add": "spatial",
+          "x": [
+            "bat_speed",
+            "zone_contact",
+            "miss_dist",
+            "vwe_sd"
+          ],
+          "r2": 0.282,
+          "inc": 0.099
+        },
+        {
+          "add": "temporal",
+          "x": [
+            "bat_speed",
+            "zone_contact",
+            "miss_dist",
+            "vwe_sd",
+            "timing_sd",
+            "depth_mean"
+          ],
+          "r2": 0.29,
+          "inc": 0.008
+        },
+        {
+          "add": "plane",
+          "x": [
+            "bat_speed",
+            "zone_contact",
+            "miss_dist",
+            "vwe_sd",
+            "timing_sd",
+            "depth_mean",
+            "aa_sd",
+            "ideal_aa"
+          ],
+          "r2": 0.355,
+          "inc": 0.065
+        }
+      ],
+      "full": {
+        "est": 0.355,
+        "ci": [
+          0.284,
+          0.45
+        ],
+        "n": 372
+      },
+      "partial_r2": [
+        {
+          "block": "bat speed",
+          "est": 0.092,
+          "ci": [
+            0.041,
+            0.157
+          ],
+          "n": 372
+        },
+        {
+          "block": "spatial",
+          "est": 0.16,
+          "ci": [
+            0.104,
+            0.234
+          ],
+          "n": 372
+        },
+        {
+          "block": "temporal",
+          "est": 0.007,
+          "ci": [
+            0.001,
+            0.044
+          ],
+          "n": 372
+        },
+        {
+          "block": "plane",
+          "est": 0.092,
+          "ci": [
+            0.041,
+            0.156
+          ],
+          "n": 372
+        }
+      ],
+      "coef": [
+        {
+          "x": "bat_speed",
+          "b": -0.3,
+          "se": 0.049,
+          "partial_r": -0.304
+        },
+        {
+          "x": "zone_contact",
+          "b": 0.306,
+          "se": 0.049,
+          "partial_r": 0.313
+        },
+        {
+          "x": "miss_dist",
+          "b": 0.043,
+          "se": 0.047,
+          "partial_r": 0.049
+        },
+        {
+          "x": "vwe_sd",
+          "b": -0.298,
+          "se": 0.055,
+          "partial_r": -0.276
+        },
+        {
+          "x": "timing_sd",
+          "b": -0.058,
+          "se": 0.044,
+          "partial_r": -0.069
+        },
+        {
+          "x": "depth_mean",
+          "b": -0.052,
+          "se": 0.045,
+          "partial_r": -0.061
+        },
+        {
+          "x": "aa_sd",
+          "b": -0.324,
+          "se": 0.071,
+          "partial_r": -0.233
+        },
+        {
+          "x": "ideal_aa",
+          "b": 0.013,
+          "se": 0.061,
+          "partial_r": 0.011
+        }
+      ],
+      "simple": {
+        "n": 372,
+        "r2": 0.269,
+        "per_mph": -0.434,
+        "per_zc": 0.242,
+        "se": [
+          0.073,
+          0.037
+        ],
+        "r_bs": -0.428,
+        "r_zc": 0.444
+      }
+    },
+    {
+      "id": "nested_2025",
+      "y": "sq_contact",
+      "season": 2025,
+      "method": "OLS on standardized measures; steps add the blocks in order; partial_r2 = each block's unique share in the full model (its square root is the multiple partial r)",
+      "blocks": [
+        {
+          "block": "bat speed",
+          "x": [
+            "bat_speed"
+          ]
+        },
+        {
+          "block": "spatial",
+          "x": [
+            "zone_contact",
+            "miss_dist",
+            "vwe_sd"
+          ]
+        },
+        {
+          "block": "temporal",
+          "x": [
+            "timing_sd",
+            "depth_mean"
+          ]
+        },
+        {
+          "block": "plane",
+          "x": [
+            "aa_sd",
+            "ideal_aa"
+          ]
+        }
+      ],
+      "n": 362,
+      "steps": [
+        {
+          "add": "bat speed",
+          "x": [
+            "bat_speed"
+          ],
+          "r2": 0.264,
+          "inc": 0.264
+        },
+        {
+          "add": "spatial",
+          "x": [
+            "bat_speed",
+            "zone_contact",
+            "miss_dist",
+            "vwe_sd"
+          ],
+          "r2": 0.362,
+          "inc": 0.098
+        },
+        {
+          "add": "temporal",
+          "x": [
+            "bat_speed",
+            "zone_contact",
+            "miss_dist",
+            "vwe_sd",
+            "timing_sd",
+            "depth_mean"
+          ],
+          "r2": 0.39,
+          "inc": 0.029
+        },
+        {
+          "add": "plane",
+          "x": [
+            "bat_speed",
+            "zone_contact",
+            "miss_dist",
+            "vwe_sd",
+            "timing_sd",
+            "depth_mean",
+            "aa_sd",
+            "ideal_aa"
+          ],
+          "r2": 0.51,
+          "inc": 0.12
+        }
+      ],
+      "full": {
+        "est": 0.51,
+        "ci": [
+          0.437,
+          0.595
+        ],
+        "n": 362
+      },
+      "partial_r2": [
+        {
+          "block": "bat speed",
+          "est": 0.154,
+          "ci": [
+            0.085,
+            0.233
+          ],
+          "n": 362
+        },
+        {
+          "block": "spatial",
+          "est": 0.243,
+          "ci": [
+            0.169,
+            0.33
+          ],
+          "n": 362
+        },
+        {
+          "block": "temporal",
+          "est": 0.03,
+          "ci": [
+            0.007,
+            0.081
+          ],
+          "n": 362
+        },
+        {
+          "block": "plane",
+          "est": 0.197,
+          "ci": [
+            0.123,
+            0.284
+          ],
+          "n": 362
+        }
+      ],
+      "coef": [
+        {
+          "x": "bat_speed",
+          "b": -0.375,
+          "se": 0.047,
+          "partial_r": -0.393
+        },
+        {
+          "x": "zone_contact",
+          "b": 0.298,
+          "se": 0.046,
+          "partial_r": 0.326
+        },
+        {
+          "x": "miss_dist",
+          "b": 0.159,
+          "se": 0.04,
+          "partial_r": 0.206
+        },
+        {
+          "x": "vwe_sd",
+          "b": -0.299,
+          "se": 0.046,
+          "partial_r": -0.329
+        },
+        {
+          "x": "timing_sd",
+          "b": -0.093,
+          "se": 0.039,
+          "partial_r": -0.126
+        },
+        {
+          "x": "depth_mean",
+          "b": -0.089,
+          "se": 0.039,
+          "partial_r": -0.121
+        },
+        {
+          "x": "aa_sd",
+          "b": -0.351,
+          "se": 0.061,
+          "partial_r": -0.294
+        },
+        {
+          "x": "ideal_aa",
+          "b": 0.098,
+          "se": 0.054,
+          "partial_r": 0.096
+        }
+      ],
+      "simple": {
+        "n": 362,
+        "r2": 0.349,
+        "per_mph": -0.523,
+        "per_zc": 0.285,
+        "se": [
+          0.079,
+          0.042
+        ],
+        "r_bs": -0.514,
+        "r_zc": 0.518
+      }
+    },
+    {
+      "id": "nested_2026",
+      "y": "sq_contact",
+      "season": 2026,
+      "method": "OLS on standardized measures; steps add the blocks in order; partial_r2 = each block's unique share in the full model (its square root is the multiple partial r)",
+      "blocks": [
+        {
+          "block": "bat speed",
+          "x": [
+            "bat_speed"
+          ]
+        },
+        {
+          "block": "spatial",
+          "x": [
+            "zone_contact",
+            "miss_dist",
+            "vwe_sd"
+          ]
+        },
+        {
+          "block": "temporal",
+          "x": [
+            "timing_sd",
+            "depth_mean"
+          ]
+        },
+        {
+          "block": "plane",
+          "x": [
+            "aa_sd",
+            "ideal_aa"
+          ]
+        }
+      ],
+      "n": 373,
+      "steps": [
+        {
+          "add": "bat speed",
+          "x": [
+            "bat_speed"
+          ],
+          "r2": 0.297,
+          "inc": 0.297
+        },
+        {
+          "add": "spatial",
+          "x": [
+            "bat_speed",
+            "zone_contact",
+            "miss_dist",
+            "vwe_sd"
+          ],
+          "r2": 0.4,
+          "inc": 0.103
+        },
+        {
+          "add": "temporal",
+          "x": [
+            "bat_speed",
+            "zone_contact",
+            "miss_dist",
+            "vwe_sd",
+            "timing_sd",
+            "depth_mean"
+          ],
+          "r2": 0.413,
+          "inc": 0.014
+        },
+        {
+          "add": "plane",
+          "x": [
+            "bat_speed",
+            "zone_contact",
+            "miss_dist",
+            "vwe_sd",
+            "timing_sd",
+            "depth_mean",
+            "aa_sd",
+            "ideal_aa"
+          ],
+          "r2": 0.49,
+          "inc": 0.076
+        }
+      ],
+      "full": {
+        "est": 0.49,
+        "ci": [
+          0.428,
+          0.57
+        ],
+        "n": 373
+      },
+      "partial_r2": [
+        {
+          "block": "bat speed",
+          "est": 0.158,
+          "ci": [
+            0.088,
+            0.239
+          ],
+          "n": 373
+        },
+        {
+          "block": "spatial",
+          "est": 0.2,
+          "ci": [
+            0.134,
+            0.281
+          ],
+          "n": 373
+        },
+        {
+          "block": "temporal",
+          "est": 0.003,
+          "ci": [
+            0,
+            0.03
+          ],
+          "n": 373
+        },
+        {
+          "block": "plane",
+          "est": 0.13,
+          "ci": [
+            0.077,
+            0.2
+          ],
+          "n": 373
+        }
+      ],
+      "coef": [
+        {
+          "x": "bat_speed",
+          "b": -0.391,
+          "se": 0.047,
+          "partial_r": -0.398
+        },
+        {
+          "x": "zone_contact",
+          "b": 0.275,
+          "se": 0.047,
+          "partial_r": 0.293
+        },
+        {
+          "x": "miss_dist",
+          "b": 0.039,
+          "se": 0.042,
+          "partial_r": 0.049
+        },
+        {
+          "x": "vwe_sd",
+          "b": -0.304,
+          "se": 0.044,
+          "partial_r": -0.341
+        },
+        {
+          "x": "timing_sd",
+          "b": -0.04,
+          "se": 0.041,
+          "partial_r": -0.051
+        },
+        {
+          "x": "depth_mean",
+          "b": 0.016,
+          "se": 0.039,
+          "partial_r": 0.021
+        },
+        {
+          "x": "aa_sd",
+          "b": -0.259,
+          "se": 0.059,
+          "partial_r": -0.225
+        },
+        {
+          "x": "ideal_aa",
+          "b": 0.085,
+          "se": 0.053,
+          "partial_r": 0.084
+        }
+      ],
+      "simple": {
+        "n": 373,
+        "r2": 0.365,
+        "per_mph": -0.64,
+        "per_zc": 0.28,
+        "se": [
+          0.084,
+          0.044
+        ],
+        "r_bs": -0.545,
+        "r_zc": 0.517
+      }
+    },
+    {
+      "id": "worth_next",
+      "method": "run value per PA (delta_run_exp / PA, 200+ PA) of season t+1 on season t's standardized blocks and standardized full residual; the residual's coefficient x 600",
+      "rows": [
+        {
+          "from": 2024,
+          "to": 2025,
+          "unit": "runs per 600 PA per 1 SD of the residual",
+          "est": 2.267,
+          "ci": [
+            0.291,
+            4.395
+          ],
+          "n": 264
+        },
+        {
+          "from": 2025,
+          "to": 2026,
+          "unit": "runs per 600 PA per 1 SD of the residual",
+          "est": 3.004,
+          "ci": [
+            1.291,
+            4.751
+          ],
+          "n": 268
+        }
+      ],
+      "n": 264
+    },
+    {
+      "id": "worth_same",
+      "method": "as worth_next, the same season (noise on both sides; context only)",
+      "rows": [
+        {
+          "from": 2024,
+          "to": 2024,
+          "unit": "runs per 600 PA per 1 SD of the residual",
+          "est": 3.701,
+          "ci": [
+            1.992,
+            5.435
+          ],
+          "n": 363
+        },
+        {
+          "from": 2025,
+          "to": 2025,
+          "unit": "runs per 600 PA per 1 SD of the residual",
+          "est": 4.537,
+          "ci": [
+            2.788,
+            6.333
+          ],
+          "n": 343
+        },
+        {
+          "from": 2026,
+          "to": 2026,
+          "unit": "runs per 600 PA per 1 SD of the residual",
+          "est": 2.524,
+          "ci": [
+            0.816,
+            4.134
+          ],
+          "n": 360
+        }
+      ],
+      "n": 343
+    }
+  ],
+  "tables": [
+    {
+      "id": "sq_by_errors",
+      "season": 2025,
+      "cell": "P(squared up | competitive ball in play), Savant's rule",
+      "rows": {
+        "label": "|contact depth - league model - own mean|, in",
+        "edges": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          13,
+          99
+        ]
+      },
+      "cols": {
+        "label": "|launch angle - attack angle|, deg",
+        "edges": [
+          0,
+          5,
+          10,
+          15,
+          25,
+          40,
+          180
+        ]
+      },
+      "values": [
+        [
+          0.835,
+          0.83,
+          0.813,
+          0.778,
+          0.627,
+          0.253
+        ],
+        [
+          0.827,
+          0.822,
+          0.807,
+          0.776,
+          0.63,
+          0.277
+        ],
+        [
+          0.817,
+          0.815,
+          0.785,
+          0.759,
+          0.627,
+          0.282
+        ],
+        [
+          0.784,
+          0.794,
+          0.77,
+          0.714,
+          0.6,
+          0.329
+        ],
+        [
+          0.717,
+          0.751,
+          0.724,
+          0.65,
+          0.519,
+          0.291
+        ],
+        [
+          0.642,
+          0.625,
+          0.616,
+          0.572,
+          0.379,
+          0.185
+        ]
+      ],
+      "n": [
+        [
+          4129,
+          4205,
+          4002,
+          6876,
+          5808,
+          3809
+        ],
+        [
+          3820,
+          3855,
+          3732,
+          6123,
+          5020,
+          3533
+        ],
+        [
+          3091,
+          2912,
+          2837,
+          4949,
+          4063,
+          3054
+        ],
+        [
+          2958,
+          3039,
+          2942,
+          4705,
+          3833,
+          3354
+        ],
+        [
+          1692,
+          1745,
+          1662,
+          2741,
+          2168,
+          2302
+        ],
+        [
+          593,
+          651,
+          599,
+          897,
+          709,
+          920
+        ]
+      ],
+      "base": 0.669,
+      "logit": {
+        "terms": [
+          "d",
+          "d^2",
+          "a",
+          "a^2",
+          "d*a"
+        ],
+        "scale": [
+          3.815,
+          17.084
+        ],
+        "b": [
+          1.876,
+          -0.224,
+          -0.03,
+          -0.31,
+          -0.215,
+          0.115
+        ],
+        "se": [
+          0.027,
+          0.021,
+          0.004,
+          0.027,
+          0.007,
+          0.007
+        ],
+        "n": 113328,
+        "converged": true
+      }
+    },
+    {
+      "id": "sq_by_errors_2026",
+      "season": 2026,
+      "cell": "P(squared up | competitive ball in play), Savant's rule",
+      "rows": {
+        "label": "|contact depth - league model - own mean|, in",
+        "edges": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          13,
+          99
+        ]
+      },
+      "cols": {
+        "label": "|launch angle - attack angle|, deg",
+        "edges": [
+          0,
+          5,
+          10,
+          15,
+          25,
+          40,
+          180
+        ]
+      },
+      "values": [
+        [
+          0.827,
+          0.814,
+          0.812,
+          0.753,
+          0.606,
+          0.229
+        ],
+        [
+          0.803,
+          0.818,
+          0.792,
+          0.758,
+          0.607,
+          0.241
+        ],
+        [
+          0.811,
+          0.794,
+          0.791,
+          0.744,
+          0.594,
+          0.3
+        ],
+        [
+          0.765,
+          0.764,
+          0.746,
+          0.704,
+          0.573,
+          0.285
+        ],
+        [
+          0.728,
+          0.713,
+          0.7,
+          0.669,
+          0.504,
+          0.266
+        ],
+        [
+          0.655,
+          0.639,
+          0.661,
+          0.536,
+          0.337,
+          0.165
+        ]
+      ],
+      "n": [
+        [
+          4251,
+          4019,
+          3971,
+          6847,
+          5834,
+          3830
+        ],
+        [
+          3752,
+          3787,
+          3575,
+          6001,
+          5009,
+          3630
+        ],
+        [
+          3016,
+          2945,
+          2927,
+          4887,
+          4033,
+          3117
+        ],
+        [
+          2983,
+          2991,
+          2928,
+          4797,
+          3862,
+          3409
+        ],
+        [
+          1782,
+          1802,
+          1711,
+          2650,
+          2232,
+          2298
+        ],
+        [
+          626,
+          640,
+          595,
+          872,
+          739,
+          965
+        ]
+      ],
+      "base": 0.651,
+      "logit": {
+        "terms": [
+          "d",
+          "d^2",
+          "a",
+          "a^2",
+          "d*a"
+        ],
+        "scale": [
+          3.817,
+          17.216
+        ],
+        "b": [
+          1.732,
+          -0.165,
+          -0.038,
+          -0.281,
+          -0.23,
+          0.107
+        ],
+        "se": [
+          0.026,
+          0.021,
+          0.005,
+          0.027,
+          0.008,
+          0.008
+        ],
+        "n": 113313,
+        "converged": true
+      }
+    },
+    {
+      "id": "sq_by_depth_error",
+      "season": 2025,
+      "cell": "P(squared up | ball in play) by |depth error| alone",
+      "rows": {
+        "label": "|depth error|, in",
+        "edges": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          13,
+          99
+        ]
+      },
+      "values": [
+        0.699,
+        0.699,
+        0.684,
+        0.661,
+        0.594,
+        0.483
+      ],
+      "n": [
+        28829,
+        26083,
+        20906,
+        20831,
+        12310,
+        4369
+      ]
+    },
+    {
+      "id": "sq_by_vertical_error",
+      "season": 2025,
+      "cell": "P(squared up | ball in play) by |LA - attack angle| alone",
+      "rows": {
+        "label": "|LA - attack angle|, deg",
+        "edges": [
+          0,
+          5,
+          10,
+          15,
+          25,
+          40,
+          180
+        ]
+      },
+      "values": [
+        0.801,
+        0.802,
+        0.782,
+        0.742,
+        0.604,
+        0.28
+      ],
+      "n": [
+        16283,
+        16407,
+        15774,
+        26291,
+        21601,
+        16972
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "L1.contact.sq_contact",
+      "layer": 1,
+      "rating": "Contact",
+      "kind": "ladder",
+      "stat": "squared-up per contact (Savant's rule), %",
+      "pop": "bat_all",
+      "n": 1107,
+      "p": {
+        "5": 25.989,
+        "25": 29.896,
+        "50": 32.631,
+        "75": 35.417,
+        "95": 39.742
+      }
+    },
+    {
+      "id": "L1.sq.per_bat_speed",
+      "layer": 1,
+      "rating": "Raw Power",
+      "kind": "slope",
+      "stat": "squared-up % per mph of mean bat speed, zone contact held",
+      "per": "mph",
+      "value": -0.523,
+      "ci": [
+        -0.678,
+        -0.368
+      ],
+      "n": 362
+    },
+    {
+      "id": "L1.sq.per_zone_contact",
+      "layer": 1,
+      "rating": "Contact",
+      "kind": "slope",
+      "stat": "squared-up % per point of zone contact, bat speed held",
+      "per": "zone-contact point",
+      "value": 0.285,
+      "ci": [
+        0.203,
+        0.367
+      ],
+      "n": 362
+    },
+    {
+      "id": "L1.sq.errors_grid",
+      "layer": 1,
+      "rating": "Timing and Contact",
+      "kind": "table",
+      "stat": "P(squared up | ball in play) on |depth error| x |LA - AA| (tables: sq_by_errors): the shape of timeLoss and lossOff",
+      "table": "sq_by_errors",
+      "n": 113328
+    }
+  ],
+  "gates": [
+    {
+      "id": "B2-def",
+      "question": "Does squared-up per contact from the cache match Savant's bat-tracking leaderboard per batter?",
+      "rule": "r >= 0.98 per batter, every season (batters with 30+ competitive contacts)",
+      "value": 0.999,
+      "n": 366,
+      "season": 2025,
+      "verdict": "pass",
+      "replicated": true,
+      "consequence": "pass: the decomposition runs on Savant's own definition; fail: stop, report the best r"
+    },
+    {
+      "id": "G-SQ",
+      "question": "Does a squared-up residual skill remain after bat speed and the spatial, temporal and plane blocks, and whose is it?",
+      "rule": "residual split-half SB >= 0.25 with its interval's lower end > 0.10, and +-1 SD of the residual worth >= 2 runs per 600 PA (next season's run value per PA)",
+      "value": 0.509,
+      "ci": [
+        0.397,
+        0.603
+      ],
+      "n": 362,
+      "season": 2025,
+      "worth": {
+        "from": 2024,
+        "to": 2025,
+        "unit": "runs per 600 PA per 1 SD of the residual",
+        "est": 2.267,
+        "ci": [
+          0.291,
+          4.395
+        ],
+        "n": 264
+      },
+      "verdict": "pass",
+      "replicated": true,
+      "worth_2026": {
+        "from": 2025,
+        "to": 2026,
+        "unit": "runs per 600 PA per 1 SD of the residual",
+        "est": 3.004,
+        "ci": [
+          1.291,
+          4.751
+        ],
+        "n": 268
+      },
+      "sb_2026": {
+        "season": 2026,
+        "r": 0.533,
+        "ci": [
+          0.432,
+          0.612
+        ],
+        "n": 373
+      },
+      "owner": "Contact",
+      "consequence": "pass: bat.square stays, owned by Timing if the temporal block's partial r is larger, by Contact if the spatial; fail: squared-up emerges from the two errors and bat.square goes"
+    }
+  ],
+  "notes": [
+    "Every r carries n; units: batters (batter-seasons or pairs) unless the population says swings.",
+    "The full residual is orthogonal to every block by construction (OLS), so its partial r with a block is 0 in-sample; whose it is comes from each block's unique partial R^2 in the full model.",
+    "Worth uses the plan's next-season rule; the 2025 column is 2024's residual against 2025's run value, the 2026 column 2025 against 2026."
+  ]
+}
