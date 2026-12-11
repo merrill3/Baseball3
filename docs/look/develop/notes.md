@@ -92,3 +92,13 @@ Claude brought each with a recommendation:
 - `node docs/look/develop/shoot.js`: 9 shots (phones and desktops, light and dark, four styles' bands, the focus popup, a player's block), no console errors, no sideways scroll, from `file://`.
 - `node docs/look/develop/proto.js --years=20 [--seed=N] [--anchor=0] [--focus=1]`: the league check (about 5 s).
 - The game's code is unchanged, so the test suites were not re-run.
+
+## From the ratings overhaul (Dec 11, 2026; suggested for M6, not decided)
+Written after the owner chose to keep the spread at the 50 anchor (`docs/plan.md` backlog item 9). Most of what development needs is already above (the group curves, breakouts and busts, the league keeping its level, the farm refilling the 40s); these are the overhaul's additions and what it changes here.
+- **Decided (owner's OK): the drift gate** (in M6's roadmap row) and **the age-curve basis** (R2.4, `docs/overhaul/phase1-plan.md` section 3). The gate plays games, unlike `proto.js`: after the overhaul, ratings set physics (bat speed, fastball speed, spin), so a drift that the per-rating pull-back (item 5) leaves in the joint mix can still move runs.
+- **This draft predates the overhaul:** it uses the 60 anchor ("a line at 60" in the scouting report; `CURVES` and `proto.js` assume 60) and the old keys (Contact and Timing → Barrel, Recognition → Vision, Deception gone, pitch grades → Mastery; new: Spin, Extension, Arm Slot, Craftiness). M6 re-keys it; R2.4's curves replace the Body and Power rows.
+- **Arm Slot and zone intent are tendencies:** they don't grow on a curve (a slot change would be a rare lasting change, if ever).
+- **Show growth as the physics it moves** (suggested): next to a rating's rise, the measure it changed: "Bat speed 72.1 → 73.4 mph", "Fastball 94.0 → 95.5", "Sprint 27.1 → 27.6 ft/s", "Slider spin 2,450 → 2,560 rpm".
+- **Room at the top:** with the spread kept, the league's best is about 88–90; 91–99 is reached only through growth and breakouts. M6's check should report how many reach 90+ and 95+ a season (suggested: a handful at 90+, 95+ rare) so it stays special.
+- **The CPU uses the levers as well as you do** (suggested): the CPU picks its development focus and playing time by the same rule the staff suggests to you, so the user's team doesn't pull away by managing growth alone.
+- **No snowball:** keep (d2)'s rule that performance and playing time only change a young player's speed, never past the peak, so good seasons don't feed on themselves.
