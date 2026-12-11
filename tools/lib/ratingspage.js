@@ -4,14 +4,14 @@
 'use strict';
 
 const GROUPS = [
-  ['Hitting', ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline']],
-  ['Pitching', ['velocity', 'command', 'deception', 'grades', 'stamina']],
+  ['Hitting', ['barrel', 'launch', 'rawPower', 'vision', 'discipline']],
+  ['Pitching', ['velocity', 'command', 'mastery', 'stamina']],
   ['Running and defense', ['speed', 'arm']]
 ];
-const NAMES = { contact: 'Contact', timing: 'Timing', launch: 'Launch', rawPower: 'Raw Power', recognition: 'Recognition',
-  discipline: 'Discipline', velocity: 'Velocity', command: 'Command', deception: 'Deception', grades: 'Pitch grades',
+const NAMES = { barrel: 'Barrel', launch: 'Launch', rawPower: 'Raw Power', vision: 'Vision',
+  discipline: 'Discipline', velocity: 'Velocity', command: 'Command', mastery: 'Pitch Mastery',
   stamina: 'Stamina', speed: 'Speed', arm: 'Arm', range: 'Range', hands: 'Hands', framing: 'Framing', baserunning: 'Baserunning',
-  gradesSpread: 'Pitch grades, per the league\'s spread' };
+  masterySpread: 'Pitch Mastery, per the league\'s spread' };
 const STAT = {
   zContact: 'Zone contact %', whiff: 'Whiff % (per swing)', whiff95: 'Whiff % against 95+ mph', sweet: 'Sweet-spot % (8–32°)',
   pu: 'Pop-up %', batSpeed: 'Bat speed (mph)', maxEV: 'Max exit speed (mph, per 400 batted balls)', ev50: 'Hardest-half exit speed (mph)',

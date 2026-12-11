@@ -81,7 +81,7 @@ const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
     const raw = fs.readFileSync(file);
     if (!(raw[0] === 0x1f && raw[1] === 0x8b)) bad('export is not gzip (' + dl.suggestedFilename() + ')');
     const save = JSON.parse(zlib.gunzipSync(raw).toString('utf8'));
-    if (save.app !== 'baseball3' || save.saveVersion !== 1 || save.season.day !== 7) bad('export: wrong contents');
+    if (save.app !== 'baseball3' || save.saveVersion !== 2 || save.season.day !== 7) bad('export: wrong contents');
 
     // Sim today, then Delete (the welcome page) and Restore backup bring it back.
     await page.click('[data-act="sim-today"]');
@@ -122,6 +122,8 @@ const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
       ['notes.txt', 'hello there', /not a Diamond Dash save/],
       ['old.json', JSON.stringify({ version: 1, seed: 5, userTeamId: 'X', teams: [] }), /older Diamond Dash \(Baseball1\)/],
       ['newer.json', JSON.stringify(Object.assign({}, save, { saveVersion: 99 })), /newer version/],
+      // R2.0b: a version-1 save, from before the ratings overhaul, is refused with its own plain message.
+      ['v1.json', JSON.stringify(Object.assign({}, save, { saveVersion: 1 })), /before the ratings overhaul/],
       ['cut.json', JSON.stringify(save).slice(0, 5000), /damaged/],
       ['cut.json.gz', zlib.gzipSync(Buffer.from(JSON.stringify(save))).subarray(0, 3000), /damaged/],
       // A team's color that would put markup into Home (the M3 review, Session 60): refused, nothing runs.

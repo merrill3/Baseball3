@@ -277,11 +277,11 @@
     },
     ratings: {
       hitters: [NAME, TEAM, POS, col('ovr', 'Ovr', 'overall'), col('pot', 'Pot', 'potential'), col('age', 'Age', 'age', { low: true }),
-        col('bt', 'B/T', null, { text: true }), rcol('contact', 'Con'), rcol('timing', 'Tim'), rcol('launch', 'Lau'), rcol('rawPower', 'Pow'),
-        rcol('recognition', 'Rec'), rcol('discipline', 'Dis'), rcol('speed', 'Spd'), rcol('baserunning', 'BsR'), rcol('range', 'Rng'),
+        col('bt', 'B/T', null, { text: true }), rcol('barrel', 'Bar'), rcol('launch', 'Lau'), rcol('rawPower', 'Pow'),
+        rcol('vision', 'Vis'), rcol('discipline', 'Dis'), rcol('speed', 'Spd'), rcol('baserunning', 'BsR'), rcol('range', 'Rng'),
         rcol('hands', 'Hnd'), rcol('arm', 'Arm'), rcol('framing', 'Frm')],
       pitchers: [NAME, TEAM, POS, col('ovr', 'Ovr', 'overall'), col('pot', 'Pot', 'potential'), col('age', 'Age', 'age', { low: true }),
-        col('bt', 'B/T', null, { text: true }), rcol('velocity', 'Vel'), rcol('command', 'Cmd'), rcol('deception', 'Dec'), rcol('stamina', 'Sta'),
+        col('bt', 'B/T', null, { text: true }), rcol('velocity', 'Vel'), rcol('command', 'Cmd'), rcol('stamina', 'Sta'),
         Object.assign(rcol('arsenal', 'Ars'), {}), Object.assign(rcol('fastball', 'FB'), { ref: 'ratings/arsenal' }),
         Object.assign(rcol('breaking', 'Brk'), { ref: 'ratings/arsenal' }), Object.assign(rcol('offspeed', 'Off'), { ref: 'ratings/arsenal' }),
         col('pitchCount', 'Pitches', 'pitch-types')]
@@ -615,11 +615,18 @@
 
   // ---- A player's page ----
   const RATING_GROUPS = {
-    hitting: ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'],
+    hitting: ['barrel', 'launch', 'rawPower', 'vision', 'discipline'],
     running: ['speed', 'baserunning'],
     defense: ['range', 'hands', 'arm', 'framing'],
-    pitching: ['velocity', 'command', 'deception', 'stamina']
+    pitching: ['velocity', 'command', 'stamina'] // R2.0d shows the new keys (Spin, Extension, Craftiness)
   };
+  // His tendencies as shown: Zone Intent is hidden (R2.0b, the ratings overhaul's spec section 3).
+  const HIDDEN_TEND = { zoneIntent: true };
+  function shownTendencies(p) {
+    const out = {};
+    for (const k in p.tendencies || {}) if (!HIDDEN_TEND[k]) out[k] = p.tendencies[k];
+    return out;
+  }
   function player(L, S, id) {
     const x = who(L, S, id);
     if (!x) return null;
@@ -632,7 +639,7 @@
       const a = B3.overall.arsenal(p);
       arsenal = Object.assign({}, a, { pitches: (p.pitches || []).map((code) => {
         const d = B3.data.PITCHES.find((q) => q.code === code);
-        return { code: code, name: d ? d.name : code, grade: p.arsenal[code] ? p.arsenal[code].grade : null };
+        return { code: code, name: d ? d.name : code, mastery: p.arsenal[code] ? p.arsenal[code].mastery : null };
       }) });
     }
     const bat = D.bat[id] || null, pit = D.pit[id] || null;
@@ -643,7 +650,7 @@
       id: id, p: p, name: p.name, first: p.first, last: p.last, pos: posOf(p), posName: B3.data.POS_NAME[p.pos] || (pitcher ? 'Pitcher' : p.pos),
       cross: p.cross || null, role: p.role || null, team: x.team, teamName: t ? t.full : x.team, colors: t ? t.colors : null, status: x.status,
       age: p.age, bats: p.bats, throws: p.throws, country: p.country, mine: x.team === S.user,
-      overall: o.ovr, potential: o.pot, groups: groups, arsenal: arsenal, tendencies: p.tendencies || {},
+      overall: o.ovr, potential: o.pot, groups: groups, arsenal: arsenal, tendencies: shownTendencies(p),
       batting: bat ? { line: bat.line, rate: bat.rate, qualified: bat.qualified } : null,
       pitching: pit ? { line: pit.line, rate: pit.rate, qualified: pit.qualified } : null,
       fielding: fieldingOf(S, id),

@@ -2,24 +2,36 @@
 //
 //   B3.ratings.inputs(player)     the player's physics inputs: B3.tune.inputs with his ratings mapped in
 //   B3.ratings.hooks(player)      just the mapped part, { bat, pit, fld, run } (for tests and tools)
-//   B3.ratings.effective(player)  each rating after the top-end curve, the pair synergies and the combination cap
-//   B3.ratings.synergy(player)    his rating pairs' bonuses before the cap: [{ pair, to, points }] (Session 26)
+//   B3.ratings.effective(player)  each live rating after the top-end curve and the combination cap
 //   B3.ratings.curve(r)           one rating through the top-end curve, alone (no cap)
-//   B3.ratings.steps(k, points)   steps from the average (AVG) for rating k at these points (its table in RATE.steps)
+//   B3.ratings.steps(k, points)   steps from the average (AVG) for table k at these points (its table in RATE.steps)
 //   B3.ratings.stamina(r)         pitches before fatigue for a Stamina rating
+//   B3.ratings.bucket(v)          a continuous tendency (1-99) read through today's three buckets: -1, 0 or 1 (R2.0b)
 //   B3.ratings.AVG, MIN, MAX      the scale: an average big-leaguer's rating (50; it was 60 until the ratings overhaul's
-//                                 R2.0a, Dec 11, 2026) and the bounds, 20-99 (B3.players, B3.league and B3.overall clip to them)
-//   B3.ratings.STAMINA_AVG        an average starter's Stamina, 60: Stamina keeps its own scale (relievers at about 20-30)
+//                                 R2.0a, Dec 11, 2026) and the bounds, 1-99 (owner's choice, Dec 11: 20-99 until R2.0b; big
+//                                 leaguers are drawn at 50 +- 12.2, so 20 is about the worst; B3.players, B3.league and
+//                                 B3.overall clip to them). Stamina is on the same scale from R2.0b (an average starter 50,
+//                                 relievers about 10-20; it kept its own, an average starter 60, through R2.0a)
+//   B3.ratings.HIT, PIT, DEF      the live ratings by group (each has hooks); INERT the stored ratings with no hook yet;
+//   ALL, TENDENCIES               every stored rating; the tendencies (HITTER_TEND, PITCHER_TEND by who carries them)
 //
-// A player can carry (every part optional; anything missing is average, AVG; a missing Stamina is STAMINA_AVG):
-//   ratings     { contact, timing, launch, rawPower, recognition, discipline,    hitting,
-//                 velocity, command, deception, stamina,                           pitching,
+// The key reset (the ratings overhaul's R2.0b, Dec 11, 2026; docs/overhaul/phase2-r20.md and spec.md sections 2-3): Contact
+// and Timing became Barrel (owner's choice, spec 6.1), Recognition Vision, a pitch's grade its Mastery; Deception, the Aim
+// tendency and the five pair synergies are gone (owner's choices, spec 6.2 and section 3), their hooks at today's neutral
+// (pit.deception 1, pit.soft 1, pit.aim 0, Balanced) until R2.3 gives their jobs to the physics. New stored keys without a hook
+// yet: Spin and Extension (R2.1), Craftiness (R2.3), the tendencies Arm Slot (R2.1) and Zone Intent (hidden, R2.3).
+//
+// A player can carry (every part optional; anything missing is average, AVG):
+//   ratings     { barrel, launch, rawPower, vision, discipline,                     hitting,
+//                 velocity, command, stamina, spin, extension, craftiness,          pitching (the last three inert),
 //                 range, hands, arm, framing, speed, baserunning }                 defense and running
-//                                                                                  (DESIGN.md section 10), 20-99
-//   arsenal     { FF: { grade, shape }, ... }   a grade (20-99) and a shape (-1 fly-ball tilt to +1
+//                                                                                  (DESIGN.md section 10), 1-99
+//   arsenal     { FF: { mastery, shape, gap }, ... }   a mastery (1-99) and a shape (-1 fly-ball tilt to +1
 //                                               ground-ball tilt) for each of his pitch types
-//   tendencies  { aggressiveness: Patient | Balanced | Aggressive, aim: Nibbler | Balanced | Attacker,
-//                 swingPath: Ground-ball | Level | Lift (Session 11) }
+//   tendencies  hitters { aggressiveness, swingPath }, pitchers { armSlot, zoneIntent }: each 1-99, 50 the middle
+//               (Balanced, Level; armSlot low is sidearm). Aggressiveness and Swing Path reach the engine through today's
+//               buckets (bucket below: Patient / Balanced / Aggressive, Ground-ball / Level / Lift) until R2.2 reads them
+//               continuously; Arm Slot and Zone Intent have no hook yet.
 // Each rating sets the inputs for its one job and nothing else; the scales are B3.tune.RATE. Range and
 // Arm are graded against the fielder's position: at the average he has his position's first step and arm
 // (B3.tune.POS); Range multiplies the first step (fld.first) and Arm adds mph (fld.armPlus). Framing
@@ -28,15 +40,20 @@
   'use strict';
   const B3 = root.B3 = root.B3 || {};
 
-  const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
-  const PIT = ['velocity', 'command', 'deception'];
+  const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
+  const PIT = ['velocity', 'command'];
   const DEF = ['range', 'hands', 'arm', 'framing', 'speed', 'baserunning'];
-  const ALL = HIT.concat(PIT, ['stamina'], DEF);
+  // Stored with no hook yet (R2.0b): outside the groups and the cap, so they can't move anything until their step.
+  const INERT = ['spin', 'extension', 'craftiness'];
+  const ALL = HIT.concat(PIT, ['stamina'], INERT, DEF);
+  const HITTER_TEND = ['aggressiveness', 'swingPath'];
+  const PITCHER_TEND = ['armSlot', 'zoneIntent'];
+  const TENDENCIES = HITTER_TEND.concat(PITCHER_TEND);
 
-  // The scale (R2.0a, Claude's default: one constant wherever code means "the average rating"). Stamina keeps its own
-  // numbers until the overhaul reprices it (R2.4): relabelled by 10 its relievers (about 20-30 today) would fall under the
-  // floor, so an average starter stays 60 and its top-end curve starts STAMINA_AVG - AVG points later than the others'.
-  const AVG = 50, MIN = 20, MAX = 99, STAMINA_AVG = 60;
+  // The scale (R2.0a, Claude's default: one constant wherever code means "the average rating"). R2.0b: the floor 1 (owner's
+  // choice, Dec 11, so prospects have room below the big leagues), and Stamina relabelled by 10 like the others (Claude's
+  // default; R2.0a had kept it on its own scale, an average starter 60, because its relievers would have fallen under 20).
+  const AVG = 50, MIN = 1, MAX = 99;
 
   function R() { return B3.tune.RATE; }
   function lo() { return B3.ratings.MIN; }
@@ -44,9 +61,8 @@
   function fail(msg) { throw new Error('B3.ratings: ' + msg); }
   function has(o, k) { return o && Object.prototype.hasOwnProperty.call(o, k); }
 
-  // Stamina keeps its own scale, so its bounds are its own (20-99) whatever MIN and MAX are.
-  function check(r, what, stamina) {
-    const a = stamina ? 20 : lo(), b = stamina ? 99 : hi();
+  function check(r, what) {
+    const a = lo(), b = hi();
     if (typeof r !== 'number' || !Number.isFinite(r) || r < a || r > b) fail(what + ' must be a number from ' + a + ' to ' + b + ', not ' + r);
     return r;
   }
@@ -59,96 +75,65 @@
 
   function curve(r) { return r + extra(r); }
 
-  // One group's ratings after the curve, with the combination cap: the biggest curve extra counts in full,
-  // the others at top.others; the pair synergies' points (syn: { key: points }) add to them, and all of it
-  // together adds at most top.cap points (scaled down alike when over).
-  function capped(items, syn) {
+  // One group's ratings after the curve, with the combination cap: the biggest curve extra counts in full, the others at
+  // top.others, and all of it together adds at most top.cap points (scaled down alike when over). (The pair synergies that
+  // added here until R2.0b are retired, owner's choice, spec 6.2.)
+  function capped(items) {
     const t = R().top;
     const ex = items.map((it) => ({ it: it, x: extra(it.r) }));
     let best = -1;
     ex.forEach((e, i) => { if (e.x > 0 && (best < 0 || e.x > ex[best].x)) best = i; });
     let total = 0;
-    ex.forEach((e, i) => { e.x = (i === best ? e.x : e.x * t.others) + ((syn && syn[e.it.k]) || 0); total += e.x; });
+    ex.forEach((e, i) => { e.x = i === best ? e.x : e.x * t.others; total += e.x; });
     const scale = total > t.cap ? t.cap / total : 1;
     const out = {};
     for (const e of ex) out[e.it.k] = e.it.r + e.x * scale;
     return out;
   }
 
-  // The pair synergies (Session 26, M2 step 2.1a; DESIGN.md section 10): two ratings that pay off more together than
-  // apart. For each RATE.synergy row, when both ratings (as rated, before the curve) are above AVG the pair gives
-  // k x (a - AVG) x (b - AVG) / 100 points, shared by its `to` ratings; nothing when either is AVG or below, so a specialist
-  // with a hole plays as before. 'putAway' is his put-away pitch's grade. rated: { key: points } for one group, where a
-  // pitch grade's key is 'grade:' + type; pa: the put-away type. Returns [{ pair, to, points, keys }] for the rows it finds.
-  function pairBonuses(rated, pa) {
-    const key = (k) => (k === 'putAway' ? (pa ? 'grade:' + pa : null) : k);
-    const out = [];
-    for (const row of R().synergy || []) {
-      const a = key(row.pair[0]), b = key(row.pair[1]);
-      if (a === null || b === null || !has(rated, a) || !has(rated, b)) continue;
-      const pts = row.k * Math.max(0, rated[a] - AVG) * Math.max(0, rated[b] - AVG) / 100;
-      out.push({ pair: row.pair.slice(), to: row.to.slice(), points: pts, keys: row.to.map(key) });
-    }
-    return out;
-  }
-
-  function synMap(bonuses) {
-    const m = {};
-    for (const b of bonuses) for (const k of b.keys) m[k] = (m[k] || 0) + b.points / b.keys.length;
-    return m;
-  }
-
   function ratingOf(player, k) {
     const rt = player.ratings || {};
-    return has(rt, k) ? check(rt[k], (player.id || 'player') + ' ' + k, k === 'stamina') : (k === 'stamina' ? STAMINA_AVG : AVG);
+    return has(rt, k) ? check(rt[k], (player.id || 'player') + ' ' + k) : AVG;
   }
 
-  function gradeOf(player, type) {
+  function masteryOf(player, type) {
     const a = player.arsenal || {};
     if (!has(a, type)) return AVG;
-    return has(a[type], 'grade') ? check(a[type].grade, (player.id || 'player') + ' ' + type + ' grade') : AVG;
+    return has(a[type], 'mastery') ? check(a[type].mastery, (player.id || 'player') + ' ' + type + ' mastery') : AVG;
   }
 
-  // Every rating after the curve and the cap: { contact, ..., stamina, range, ..., grades: { type: points } }.
-  // Three groups share a cap each: hitting; pitching with the pitch grades; defense and running.
-  // The three groups as rated: { hit, pit, def } lists of { k, r }, and the put-away type.
+  // The three groups as rated: { hit, pit, def } lists of { k, r }, and the put-away type. Three groups share a cap each:
+  // hitting; pitching with the pitches' Mastery; defense and running.
   function groups(player) {
     const pitches = Array.isArray(player.pitches) ? player.pitches : [];
-    // The put-away pitch (his best grade as rated) comes first, so on a tie it keeps the full extra.
+    // The put-away pitch (his best Mastery as rated) comes first, so on a tie it keeps the full extra.
     const raw = {};
-    for (const type of pitches) raw[type] = gradeOf(player, type);
+    for (const type of pitches) raw[type] = masteryOf(player, type);
     const pa = pitches.length ? putAway(pitches, raw) : null;
     const order = pa ? [pa].concat(pitches.filter((t) => t !== pa)) : [];
     return {
       pitches: pitches, pa: pa,
       hit: HIT.map((k) => ({ k: k, r: ratingOf(player, k) })),
-      pit: order.map((type) => ({ k: 'grade:' + type, r: raw[type] })).concat(PIT.map((k) => ({ k: k, r: ratingOf(player, k) }))),
+      pit: order.map((type) => ({ k: 'mastery:' + type, r: raw[type] })).concat(PIT.map((k) => ({ k: k, r: ratingOf(player, k) }))),
       def: DEF.map((k) => ({ k: k, r: ratingOf(player, k) }))
     };
   }
 
-  function asMap(items) { const m = {}; for (const it of items) m[it.k] = it.r; return m; }
-
-  function synergy(player) {
-    const g = groups(player);
-    return [].concat(pairBonuses(asMap(g.hit), null), pairBonuses(asMap(g.pit), g.pa), pairBonuses(asMap(g.def), null))
-      .map((b) => ({ pair: b.pair, to: b.to, points: b.points }));
-  }
-
+  // Every live rating after the curve and the cap: { barrel, ..., stamina, range, ..., mastery: { type: points }, putAway }.
   function effective(player) {
-    const g = groups(player), pitches = g.pitches, pa = g.pa;
-    const hit = capped(g.hit, synMap(pairBonuses(asMap(g.hit), null)));
-    const pit = capped(g.pit, synMap(pairBonuses(asMap(g.pit), pa)));
-    const def = capped(g.def, synMap(pairBonuses(asMap(g.def), null)));
-    const out = { grades: {} };
+    const g = groups(player), pitches = g.pitches;
+    const hit = capped(g.hit), pit = capped(g.pit), def = capped(g.def);
+    const out = { mastery: {} };
     for (const k of HIT) out[k] = hit[k];
     for (const k of PIT) out[k] = pit[k];
     for (const k of DEF) out[k] = def[k];
-    for (const type of pitches) out.grades[type] = pit['grade:' + type];
-    // Outside the cap: Stamina is outside the equal-value rule. On its own scale (STAMINA_AVG), so its curve starts that much later.
+    for (const type of pitches) out.mastery[type] = pit['mastery:' + type];
+    // Outside the cap: Stamina is outside the equal-value rule.
     const st = ratingOf(player, 'stamina');
-    out.stamina = st + extra(st - (STAMINA_AVG - AVG));
-    out.putAway = pa;
+    out.stamina = st + extra(st);
+    out.putAway = g.pa;
+    // The inert ratings are checked (a bad one is refused) but have no hook.
+    for (const k of INERT) ratingOf(player, k);
     return out;
   }
 
@@ -169,7 +154,7 @@
 
   // rule: [rating, 'mul' | 'up' | 'add', size per step, scale]: the scale is the rating's own step table when left out, 'tens' for
   // tens of points from AVG, or the name of another table in RATE.steps (Session 33: a job moved from one rating to another keeps
-  // its own ladder, read on the new rating's points).
+  // its own ladder, read on the new rating's points; R2.0b: Barrel's hooks keep Contact's and Timing's tables).
   function hook(base, rule, points) {
     const x = rule[3] === 'tens' ? u(points) : steps(rule[3] || rule[0], points);
     if (rule[1] === 'mul') return base * Math.pow(rule[2], x);
@@ -190,12 +175,17 @@
     return s[s.length - 1][1];
   }
 
-  function tendency(player, k) {
+  // A continuous tendency through today's buckets (R2.0b, Claude's default; RATE.bucket): at or under `low` -1 (Patient,
+  // Ground-ball), at or over `high` 1 (Aggressive, Lift), else 0. The cut-offs give the old 1 : 2 : 1 mix for draws at 50 +- 12.2.
+  function bucket(v) {
+    const b = R().bucket;
+    return v <= b.low ? -1 : v >= b.high ? 1 : 0;
+  }
+
+  function tendencyOf(player, k) {
     const td = player.tendencies || {};
-    if (!has(td, k)) return 0;
-    const map = R().tendency[k];
-    if (!has(map, td[k])) fail((player.id || 'player') + ' ' + k + ' must be one of ' + Object.keys(map).join(', ') + ', not ' + td[k]);
-    return map[td[k]];
+    if (!has(td, k)) return AVG;
+    return check(td[k], (player.id || 'player') + ' ' + k);
   }
 
   // The inputs his ratings set: { bat, pit, fld, run }, in the hooks' own names and units.
@@ -206,9 +196,9 @@
     for (const k in rate.pit) pit[k] = hook(T.PIT[k], rate.pit[k], e[rate.pit[k][0]]);
     for (const k in rate.fld) fld[k] = hook(T.FLD[k], rate.fld[k], e[rate.fld[k][0]]);
     for (const k in rate.run) run[k] = hook(T.RUN[k], rate.run[k], e[rate.run[k][0]]);
-    bat.aggressiveness = tendency(player, 'aggressiveness');
-    bat.swingPath = tendency(player, 'swingPath');
-    pit.aim = tendency(player, 'aim');
+    bat.aggressiveness = bucket(tendencyOf(player, 'aggressiveness'));
+    bat.swingPath = bucket(tendencyOf(player, 'swingPath'));
+    for (const k of PITCHER_TEND) tendencyOf(player, k); // checked; no hook yet (Arm Slot R2.1, Zone Intent R2.3)
     if (has(player.ratings, 'stamina')) pit.stamina = stamina(e.stamina);
     // The arsenal: a movement multiplier and extra drop per type, and the put-away pitch.
     const pitches = Array.isArray(player.pitches) ? player.pitches : [];
@@ -216,7 +206,7 @@
       pit.grades = {}; pit.shapes = {}; pit.gaps = {};
       const arsenal = player.arsenal || {};
       for (const type of pitches) {
-        pit.grades[type] = gradeMult(type, e.grades[type]);
+        pit.grades[type] = masteryMult(type, e.mastery[type]);
         const shape = has(arsenal, type) && has(arsenal[type], 'shape') ? arsenal[type].shape : 0;
         if (typeof shape !== 'number' || !(shape >= -1 && shape <= 1)) fail((player.id || 'player') + ' ' + type + ' shape must be from -1 to 1, not ' + shape);
         pit.shapes[type] = rate.shape * shape;
@@ -227,36 +217,37 @@
           pit.gaps[type] = gap;
         }
       }
-      pit.putAway = e.putAway; // chosen from the grades as rated (before the curve and the cap)
+      pit.putAway = e.putAway; // chosen from the Mastery as rated (before the curve and the cap)
     }
     return { bat: bat, pit: pit, fld: fld, run: run };
   }
 
-  // A pitch's movement multiplier g (1 average) from its grade's points after the curve: 1 + RATE.grade.step x the type's
-  // gradeStep (Session 30, M2 step 2.1a task 4: each type's whiff % climbs as its own real ladder does; 1 when unset) x the
-  // steps from the grade table, at least RATE.grade.min. gradeUnits(type, g) turns a multiplier back into the table's steps.
-  function gradeMult(type, points) {
+  // A pitch's movement multiplier g (1 average; the engine's pit.grades) from its Mastery's points after the curve:
+  // 1 + RATE.mastery.step x the type's gradeStep (Session 30, M2 step 2.1a task 4: each type's whiff % climbs as its own real
+  // ladder does; 1 when unset) x the steps from the Mastery table, at least RATE.mastery.min. masteryUnits(type, g) turns a
+  // multiplier back into the table's steps.
+  function masteryMult(type, points) {
     const rate = R(), T = B3.tune.TYPE[type];
-    return Math.max(rate.grade.min, 1 + rate.grade.step * ((T && T.gradeStep) || 1) * steps('grade', points));
+    return Math.max(rate.mastery.min, 1 + rate.mastery.step * ((T && T.gradeStep) || 1) * steps('mastery', points));
   }
-  function gradeUnits(type, g) {
+  function masteryUnits(type, g) {
     const T = B3.tune.TYPE[type];
-    return (g - 1) / (R().grade.step * ((T && T.gradeStep) || 1));
+    return (g - 1) / (R().mastery.step * ((T && T.gradeStep) || 1));
   }
   // How much more (or less) often a pitch of multiplier g is thrown than its type's usual share (B3.tune.CPU.pitch.gradeUse, per
-  // tens of grade points; Session 34: [below an average grade, above it]).
+  // tens of Mastery points; Session 34: [below an average pitch, above it]).
   function usePull(type, g) {
-    const u = gradeUnits(type, g), gu = B3.tune.CPU.pitch.gradeUse;
+    const u = masteryUnits(type, g), gu = B3.tune.CPU.pitch.gradeUse;
     return Math.exp((Array.isArray(gu) ? gu[u < 0 ? 0 : 1] : gu) * u);
   }
 
-  // The put-away pitch: his best-graded type. On a tie, the type that misses the most bats in MLB (B3.tune.TYPE's miss;
+  // The put-away pitch: his best type by Mastery. On a tie, the type that misses the most bats in MLB (B3.tune.TYPE's miss;
   // step 1.5 task 4: it was the type's bite, which tuning moves).
-  function putAway(pitches, grades) {
+  function putAway(pitches, mastery) {
     const TYPE = B3.tune.TYPE;
     let best = null;
     for (const type of pitches) {
-      if (best === null || grades[type] > grades[best] || (grades[type] === grades[best] && TYPE[type].miss > TYPE[best].miss)) best = type;
+      if (best === null || mastery[type] > mastery[best] || (mastery[type] === mastery[best] && TYPE[type].miss > TYPE[best].miss)) best = type;
     }
     return best;
   }
@@ -264,17 +255,17 @@
   function inputs(player) { return B3.tune.inputs(player, hooks(player)); }
 
   B3.ratings = {
-    HIT: HIT, PIT: PIT, DEF: DEF, ALL: ALL,
-    AVG: AVG, MIN: MIN, MAX: MAX, STAMINA_AVG: STAMINA_AVG,
+    HIT: HIT, PIT: PIT, DEF: DEF, INERT: INERT, ALL: ALL, TENDENCIES: TENDENCIES, HITTER_TEND: HITTER_TEND, PITCHER_TEND: PITCHER_TEND,
+    AVG: AVG, MIN: MIN, MAX: MAX,
     inputs: inputs,
     hooks: hooks,
     effective: effective,
-    synergy: synergy,
     curve: curve,
     steps: steps,
     stamina: stamina,
-    gradeMult: gradeMult,
-    gradeUnits: gradeUnits,
+    bucket: bucket,
+    masteryMult: masteryMult,
+    masteryUnits: masteryUnits,
     usePull: usePull,
     putAway: putAway
   };

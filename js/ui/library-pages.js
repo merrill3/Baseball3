@@ -22,11 +22,11 @@
   const MINUS = '−';
   const signed = (v, dec) => (v === null || v === undefined || !isFinite(v) ? '–' : (v > 0 ? '+' : v < 0 ? MINUS : '') + Math.abs(v).toFixed(dec || 0));
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
-  const RATING_NAME = { contact: 'Contact', timing: 'Timing', launch: 'Launch', rawPower: 'Raw power', recognition: 'Recognition',
+  const RATING_NAME = { barrel: 'Barrel', launch: 'Launch', rawPower: 'Raw power', vision: 'Vision',
     discipline: 'Discipline', speed: 'Speed', baserunning: 'Baserunning', range: 'Range', hands: 'Hands', arm: 'Arm', framing: 'Framing',
-    velocity: 'Velocity', command: 'Command', deception: 'Deception', stamina: 'Stamina' };
+    velocity: 'Velocity', command: 'Command', stamina: 'Stamina' };
   const GROUP_NAME = { hitting: 'Hitting', running: 'Running', defense: 'Defense', pitching: 'Pitching' };
-  const TENDENCY = { aggressiveness: 'Aggressiveness', swingPath: 'Swing path', aim: 'Aim' };
+  const TENDENCY = { aggressiveness: 'Aggressiveness', swingPath: 'Swing path', armSlot: 'Arm slot' };
   const ROLE = { CL: 'Closer', SU: 'Setup', MR: 'Middle relief', LR: 'Long relief' };
   const card = (cls, title) => B3.paper.card('lp-card' + (cls ? ' ' + cls : ''), title);
   const pLink = (id, name) => link(name, '#/library/players/' + id, 'plink');
@@ -97,9 +97,9 @@
     row.append(ref ? refLink(name, ref) : el('span', 'lp-bar-n', name));
     const track = el('span', 'lp-track');
     const fill = el('span', 'lp-fill' + (value >= A ? ' up' : ''));
-    fill.style.width = Math.max(2, Math.min(100, (value - 20) / 79 * 100)) + '%';
+    fill.style.width = Math.max(2, Math.min(100, (value - 1) / 98 * 100)) + '%'; // the 1-99 scale (R2.0b)
     const mark = el('span', 'lp-avg');
-    mark.style.left = ((A - 20) / 79 * 100) + '%';
+    mark.style.left = ((A - 1) / 98 * 100) + '%';
     track.append(fill, mark);
     row.append(track, el('b', 'lp-bar-v', value === null || value === undefined ? '–' : String(value)));
     return row;
@@ -141,9 +141,9 @@
     const rc = card('lp-r', 'Ratings');
     for (const g of P.groups) {
       rc.append(el('h3', 'lp-h3', GROUP_NAME[g.name] || cap(g.name)));
-      for (const r of g.ratings) rc.append(bar(RATING_NAME[r.k] || r.k, r.value, r.ref, r.k === 'stamina' ? B3.ratings.STAMINA_AVG : null));
+      for (const r of g.ratings) rc.append(bar(RATING_NAME[r.k] || r.k, r.value, r.ref, null));
     }
-    rc.append(el('p', 'note lp-scale-note', 'The 20–99 scale: 50 is the league\'s average (the mark on each bar); Stamina keeps its own scale for now, 60 an average starter.'));
+    rc.append(el('p', 'note lp-scale-note', 'The 1–99 scale: 50 is the league\'s average (the mark on each bar), 20 about the worst big leaguer.'));
     // Tendencies: styles, not ratings.
     const tk = Object.keys(P.tendencies || {});
     if (tk.length) {
@@ -161,7 +161,7 @@
       const hh = el('h3', 'lp-h3', 'Pitches ');
       hh.append(qMark('stats/pitch-types', 'a pitch type'));
       ac.append(hh);
-      for (const pc of A.pitches) ac.append(bar(cap(pc.name), pc.grade, null));
+      for (const pc of A.pitches) ac.append(bar(cap(pc.name), pc.mastery, null));
       grid.append(ac);
     }
     // WAR and its parts.

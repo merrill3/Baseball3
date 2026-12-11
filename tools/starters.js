@@ -2,7 +2,7 @@
 // way tools/realstarters.js measures MLB 2024: results by time through the order (raw and against each batter's own level),
 // by pitch count, his fastball speed against his own first 25 pitches, his exit pitches and how he left. Checks nothing.
 // Usage: node tools/starters.js games stamina [--jobs=4] [--seed=deep] [--set=PATH=VALUE,...]
-//   stamina  a rating (every start at that Stamina), or pop: each start's Stamina drawn about 60 +- 12.2 (the pitchers'
+//   stamina  a rating (every start at that Stamina), or pop: each start's Stamina drawn about 50 +- 12.2 (the pitchers'
 //            population's spread in tools/ratingstats.js), with thirds by Stamina as MLB's thirds by season workload
 //   --set    tune overrides for fitting, e.g. --set=CPU.pull.between=0.9,PITCH.fade.points=3.5 (paths under B3.tune; values
 //            are JSON)
@@ -41,7 +41,7 @@ function tweak(B3, spec) {
 function staminaOf(B3, stam, seed, n) {
   if (stam !== 'pop') return +stam;
   const z = B3.rng.create(seed + ':stamina:' + n).normal(0, 1);
-  return Math.round(Math.max(20, Math.min(99, 60 + POP_SD * z)));
+  return Math.round(Math.max(10, Math.min(89, 50 + POP_SD * z))); // 60 on Stamina's own scale before R2.0b
 }
 
 // Plays games from..to-1; returns each away start and the home batters' wOBA sums (their own level, against every pitcher).
@@ -179,7 +179,7 @@ function ols(X, y) {
 
 function report(o, B3, stam) {
   const f3 = (x) => x.toFixed(3), sg = (x) => (x >= 0 ? '+' : '') + x.toFixed(3), f1 = (x) => x.toFixed(1);
-  const head = stam === 'pop' ? 'Stamina about 60 +- ' + POP_SD + ' (the pitchers\' population)' : 'Stamina ' + stam + ' (' + B3.ratings.stamina(B3.ratings.curve(+stam)).toFixed(1) + ' pitches on the Stamina scale)';
+  const head = stam === 'pop' ? 'Stamina about 50 +- ' + POP_SD + ' (the pitchers\' population)' : 'Stamina ' + stam + ' (' + B3.ratings.stamina(B3.ratings.curve(+stam)).toFixed(1) + ' pitches on the Stamina scale)';
   console.log(head + ', ' + o.starts + ' starts (' + o.ok + ' of 30+ pitches); pitches per start ' + f1(o.pps));
   console.log(' by time through the order (raw wOBA; against each batter\'s own level [MLB, all starters])');
   o.tto.forEach((a, i) => console.log('  ' + ['1st', '2nd', '3rd', '4th+'][i].padEnd(5) + String(a.n).padStart(7) + '  K ' + f1(a.k) + '  BB ' + f1(a.bb) + '  wOBA ' + f3(a.woba) + '  adjusted ' + sg(a.adj - o.tto[0].adj) + (i < 3 ? ' [' + sg(REAL.adj[i]) + ']' : '')));
@@ -208,7 +208,7 @@ if (process.argv[2] === '--worker') {
 } else if (require.main === module) {
   const args = process.argv.slice(2), opt = (k, d) => { const a = args.find((x) => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
   const pos = args.filter((x) => !x.startsWith('--'));
-  const games = +(pos[0] || 1500), stam = pos[1] === 'pop' ? 'pop' : +(pos[1] || 60);
+  const games = +(pos[0] || 1500), stam = pos[1] === 'pop' ? 'pop' : +(pos[1] || 50);
   const jobs = +opt('jobs', 4), seed = opt('seed', 'deep'), set = opt('set', '');
   runAll(games, stam, seed, jobs, set).then((d) => {
     const B3 = loadCore(); tweak(B3, set);

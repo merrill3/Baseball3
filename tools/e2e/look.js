@@ -1,5 +1,5 @@
 // A quick look at Library pages (M3 step 3.2, Session 57): loads the Library sample's season (docs/look/library/data.js: seed 1,
-// the New York Bodegas 45-45 on July 4, 2027) into the game from file://, then opens each address and screenshots it, printing
+// the New York Bodegas 53-37 on July 4, 2027, remade in R2.0b) into the game from file://, then opens each address and screenshots it, printing
 // the page, its h1, sideways scroll and any console errors. Checks nothing by itself.
 // Usage: node tools/e2e/look.js '#/library' '#/library/standings' [--phone|--desk] [--dark] [--full] [--out=dir]
 const path = require('path'), fs = require('fs'), { pathToFileURL } = require('url'), { chromium } = require('playwright');

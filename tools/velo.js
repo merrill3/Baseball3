@@ -47,7 +47,7 @@ function main() {
   const B3 = loadCore();
   if (o.tweak) require(o.tweak)(B3);
   // The fastball speed each level gives (the rating's hook, as tools/ratingstats.js reads it).
-  const mph = (L) => { const r = {}; for (const k of B3.ratings.ALL) r[k] = B3.ratings.AVG; r[o.rating] = L; r.stamina = B3.ratings.STAMINA_AVG; return B3.ratings.hooks({ id: 'x', ratings: r }).pit.velo; };
+  const mph = (L) => { const r = {}; for (const k of B3.ratings.ALL) r[k] = B3.ratings.AVG; r[o.rating] = L; return B3.ratings.hooks({ id: 'x', ratings: r }).pit.velo; };
   const jobs = [];
   const ids = o.levels.map((L, i) => { jobs.push({ id: i, cond: L === B3.ratings.AVG ? null : { kind: 'pitcher', k: o.rating, L: L }, samples: o.samples, seed: o.seed }); return i; });
   const t0 = Date.now();

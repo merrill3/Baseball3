@@ -39,25 +39,28 @@ module.exports = function (t) {
     const B3 = loadCore();
     // rating -> { 'side.hook': +1 (rises with the rating) or -1 (falls) }
     const own = {
-      // Session 11: Timing squares up; Session 33 (Contact's parts split up): Timing handles velocity, Recognition tracks late break
-      contact: { 'bat.contactSd': -1 }, timing: { 'bat.timingSd': -1, 'bat.square': -1, 'bat.timingTop': 1 },
+      // Session 11: Timing squares up; Session 33 (Contact's parts split up): Timing handles velocity, Recognition tracks late break.
+      // R2.0b: Barrel drives Contact's and Timing's hooks, Vision Recognition's; Deception is retired (its hooks neutral).
+      barrel: { 'bat.contactSd': -1, 'bat.timingSd': -1, 'bat.square': -1, 'bat.timingTop': 1 },
       launch: { 'bat.launchK': -1, 'bat.launchSd': -1, 'bat.sprayNoise': -1 },
-      rawPower: { 'bat.batSpeed': 1 }, recognition: { 'bat.recognition': 1, 'bat.breakRead': -1, 'bat.track': -1, 'bat.layOff': 1 }, discipline: { 'bat.judgeSd': -1, 'bat.judgeLean': -1 },
-      velocity: { 'pit.velo': 1 }, command: { 'pit.commandSd': -1 }, deception: { 'pit.deception': 1, 'pit.soft': 1 }, stamina: { 'pit.stamina': 1 },
+      rawPower: { 'bat.batSpeed': 1 }, vision: { 'bat.recognition': 1, 'bat.breakRead': -1, 'bat.track': -1, 'bat.layOff': 1 }, discipline: { 'bat.judgeSd': -1, 'bat.judgeLean': -1 },
+      velocity: { 'pit.velo': 1 }, command: { 'pit.commandSd': -1 }, stamina: { 'pit.stamina': 1 },
+      // The inert keys (R2.0b): stored, no hook until their step (Spin and Extension R2.1, Craftiness R2.3).
+      spin: {}, extension: {}, craftiness: {},
       // Defense and running (step 1.4): Range a quicker first step and a better route, Hands fewer errors
       // and a quicker release, Arm more mph, Framing a wider edge, Speed sprint speed, Baserunning a quicker
       // read and jump and a smaller error in judging an extra base.
       range: { 'fld.first': -1, 'fld.route': 1 }, hands: { 'fld.hands': -1, 'fld.release': 1 }, arm: { 'fld.armPlus': 1 },
       framing: { 'fld.framing': 1 }, speed: { 'run.speed': 1 }, baserunning: { 'run.read': -1, 'run.jump': -1, 'run.judge': -1, 'run.lead': 1 }
     };
-    const PITR = ['velocity', 'command', 'deception', 'stamina'];
-    const base = B3.ratings.inputs(pitcher(Object.assign({ stamina: 60 })));
+    const PITR = ['velocity', 'command', 'stamina', 'spin', 'extension', 'craftiness'];
+    const base = B3.ratings.inputs(pitcher(Object.assign({ stamina: 50 })));
     const baseH = B3.ratings.inputs(hitter());
     for (const k in own) {
       for (const at0 of [30, 60, 85]) {
         const pit = PITR.indexOf(k) >= 0;
-        const at = k === 'stamina' ? at0 + 10 : at0, mid = k === 'stamina' ? 60 : 50; // Stamina keeps its own scale
-        const r = {}; r[k] = at; if (pit && k !== 'stamina') r.stamina = 60;
+        const at = at0, mid = 50;
+        const r = {}; r[k] = at; if (pit && k !== 'stamina') r.stamina = 50;
         const inp = pit ? B3.ratings.inputs(pitcher(r)) : B3.ratings.inputs(hitter(r));
         const b = pit ? base : baseH;
         for (const side of ['bat', 'pit', 'fld', 'run']) {
@@ -72,20 +75,21 @@ module.exports = function (t) {
     const R = B3.tune.RATE;
     // The scales: each hook moves by its step per step from 50 (the rating's table in RATE.steps).
     const st = (k, r) => B3.ratings.steps(k, r);
-    near(B3.ratings.inputs(hitter({ contact: 60 })).bat.contactSd, B3.tune.BAT.contactSd * Math.pow(R.bat.contactSd[2], st('contact', 60)), 1e-12, 'contact step');
+    near(B3.ratings.inputs(hitter({ barrel: 60 })).bat.contactSd, B3.tune.BAT.contactSd * Math.pow(R.bat.contactSd[2], st('barrel', 60)), 1e-12, 'barrel step');
+    // R2.0b: Timing's hooks keep Timing's table, read on Barrel's points.
+    near(B3.ratings.inputs(hitter({ barrel: 60 })).bat.timingSd, B3.tune.BAT.timingSd * Math.pow(R.bat.timingSd[2], st('timingSd', 60)), 1e-12, 'timingSd on its own table');
     near(B3.ratings.inputs(pitcher({ velocity: 40 })).pit.velo, B3.tune.PIT.velo + R.pit.velo[2] * st('velocity', 40), 1e-12, 'velocity step');
     // Session 33: a moved job reads its own table on the new rating's points.
-    near(B3.ratings.inputs(hitter({ timing: 60 })).bat.timingTop, B3.tune.BAT.timingTop + R.bat.timingTop[2] * st('timingTop', 60), 1e-12, 'timingTop on its own table');
-    near(B3.ratings.inputs(hitter({ recognition: 30 })).bat.track, Math.pow(R.bat.track[2], st('track', 30)), 1e-12, 'track on its own table');
+    near(B3.ratings.inputs(hitter({ barrel: 60 })).bat.timingTop, B3.tune.BAT.timingTop + R.bat.timingTop[2] * st('timingTop', 60), 1e-12, 'timingTop on its own table');
+    near(B3.ratings.inputs(hitter({ vision: 30 })).bat.track, Math.pow(R.bat.track[2], st('track', 30)), 1e-12, 'track on its own table');
     near(B3.ratings.inputs(hitter({ arm: 60 })).fld.armPlus, R.fld.armPlus[2] * st('arm', 60), 1e-12, 'arm step');
     near(B3.ratings.inputs(hitter({ speed: 40 })).run.speed, B3.tune.RUN.speed + R.run.speed[2] * st('speed', 40), 1e-12, 'speed step');
-    near(B3.ratings.inputs(hitter({ recognition: 60 })).bat.recognition, 1 - (1 - B3.tune.BAT.recognition) * Math.pow(R.bat.recognition[2], st('recognition', 60)), 1e-12, 'recognition nears 1');
-    // Session 19: Deception's contact job steps by plain tens of points (after the curve), not by Deception's table.
-    for (const r of [20, 30, 60, 89]) near(B3.ratings.inputs(pitcher({ deception: r })).pit.soft, Math.pow(R.pit.soft[2], (B3.ratings.curve(r) - 50) / 10), 1e-12, 'soft at ' + r);
+    near(B3.ratings.inputs(hitter({ vision: 60 })).bat.recognition, 1 - (1 - B3.tune.BAT.recognition) * Math.pow(R.bat.recognition[2], st('vision', 60)), 1e-12, 'vision nears 1');
+    // (Deception's contact job, pit.soft by tens of points, is retired in R2.0b; R2.3 brings the contact skill back from the physics.)
     // A table's steps: 50 is 0, they rise with the points, and straight lines run between rows and past the ends.
     for (const k in R.steps) {
       assert.strictEqual(st(k, 50), 0, k + ' at 50');
-      for (let r = 10; r < 105; r += 5) assert.ok(st(k, r + 5) > st(k, r), k + ' rises at ' + r);
+      for (let r = 1; r < 105; r += 5) assert.ok(st(k, r + 5) > st(k, r), k + ' rises at ' + r);
     }
   });
 
@@ -105,8 +109,8 @@ module.exports = function (t) {
     near(b.rf.armPlus, B3.tune.RATE.fld.armPlus[2] * B3.ratings.steps('arm', 60), 1e-12, 'more arm');
     assert.strictEqual(b.ss.react, null, 'the first step itself stays the position\'s');
     // The cap: the defense-and-running group is separate from hitting.
-    const e = B3.ratings.effective(hitter({ contact: 85, range: 85, speed: 85 }));
-    near(e.contact, 90, 1e-9, 'hitting keeps its full extra');
+    const e = B3.ratings.effective(hitter({ barrel: 85, range: 85, speed: 85 }));
+    near(e.barrel, 90, 1e-9, 'hitting keeps its full extra');
     near(e.range + e.speed, 85 + 5 + 85 + 2.5, 1e-9, 'Range and Speed share a group');
   });
 
@@ -120,119 +124,83 @@ module.exports = function (t) {
     // Per point, the top is steeper than the middle.
     assert.ok(B3.ratings.curve(89) - B3.ratings.curve(79) > 1.5 * (B3.ratings.curve(60) - B3.ratings.curve(50)));
     // One elite rating gets its full extra; a second gets half; many together stop at the cap.
-    const one = B3.ratings.effective(hitter({ contact: 85 }));
-    near(one.contact, 90, 1e-9, 'one 85');
-    // (Timing, not Raw Power: Contact with Raw Power is a synergy pair, Session 26.)
-    const two = B3.ratings.effective(hitter({ contact: 85, timing: 80 }));
-    near(two.contact, 90, 1e-9, 'the best of two');
-    near(two.timing, 80 + 0.5 * 1.25, 1e-9, 'the second of two');
-    const all = B3.ratings.effective(hitter({ contact: 99, timing: 99, launch: 99, rawPower: 99, recognition: 99, discipline: 99 }));
+    const one = B3.ratings.effective(hitter({ barrel: 85 }));
+    near(one.barrel, 90, 1e-9, 'one 85');
+    const two = B3.ratings.effective(hitter({ barrel: 85, rawPower: 80 }));
+    near(two.barrel, 90, 1e-9, 'the best of two');
+    near(two.rawPower, 80 + 0.5 * 1.25, 1e-9, 'the second of two');
+    const all = B3.ratings.effective(hitter({ barrel: 99, launch: 99, rawPower: 99, vision: 99, discipline: 99 }));
     const extra = B3.ratings.HIT.reduce((s, k) => s + all[k] - 99, 0);
     near(extra, B3.tune.RATE.top.cap, 1e-9, 'the cap');
-    // Hitting and pitching are separate groups; pitch grades share the pitching group.
-    // (Command, not Velocity: Velocity with the put-away pitch is a synergy pair, Session 26.)
-    const p = B3.ratings.effective(pitcher({ command: 85 }, { arsenal: { SL: { grade: 85 } } }));
-    near(p.command + p.grades.SL, 85 + 5 + 85 + 2.5, 1e-9, 'command and the slider share a group');
-    // Stamina is outside the cap, and on its own scale its curve starts at 85.
-    near(B3.ratings.effective(pitcher({ velocity: 85, stamina: 95 })).stamina, 100, 1e-9, 'Stamina is outside the cap');
-    near(B3.ratings.effective(pitcher({ stamina: 85 })).stamina, 85, 1e-12, 'Stamina\'s curve starts at 85');
+    // Hitting and pitching are separate groups; each pitch's Mastery shares the pitching group.
+    const p = B3.ratings.effective(pitcher({ command: 85 }, { arsenal: { SL: { mastery: 85 } } }));
+    near(p.command + p.mastery.SL, 85 + 5 + 85 + 2.5, 1e-9, 'command and the slider share a group');
+    // The inert keys (R2.0b) are outside every group: a Spin of 99 takes nothing from Command's extra.
+    near(B3.ratings.effective(pitcher({ command: 85, spin: 99, extension: 99, craftiness: 99 })).command, 90, 1e-9, 'the inert keys stay out of the cap');
+    // Stamina is outside the cap, and its curve starts at 75 as the others' (85 on its own scale before R2.0b).
+    near(B3.ratings.effective(pitcher({ velocity: 85, stamina: 85 })).stamina, 90, 1e-9, 'Stamina is outside the cap');
+    near(B3.ratings.effective(pitcher({ stamina: 75 })).stamina, 75, 1e-12, 'Stamina\'s curve starts at 75');
   });
 
-  t.test('the pair synergies (Session 26): both above 50 pay off, inside the cap; physical measures never receive', () => {
-    const B3 = loadCore();
-    const rows = B3.tune.RATE.synergy;
-    assert.strictEqual(rows.map((r) => r.pair.join('+')).join(' '), 'contact+rawPower recognition+discipline velocity+putAway speed+baserunning velocity+command');
-    for (const r of rows) assert.ok(r.k > 0 && r.to.length >= 1 && r.to.every((k) => r.pair.indexOf(k) >= 0), r.pair.join('+') + ' has a size and its own receivers');
-    const k = (a, b) => rows.find((r) => r.pair[0] === a && r.pair[1] === b).k;
-    // Nothing unless both are above 50: a specialist with a hole plays as before.
-    for (const rt of [{ contact: 70 }, { rawPower: 70 }, { contact: 70, rawPower: 50 }, { contact: 70, rawPower: 30 }, { contact: 30, rawPower: 30 }]) {
-      const e = B3.ratings.effective(hitter(rt));
-      near(e.contact, rt.contact || 50, 1e-12, JSON.stringify(rt) + ' contact');
-      near(e.rawPower, rt.rawPower || 50, 1e-12, JSON.stringify(rt) + ' rawPower');
-    }
-    // Both above 50: k x (a - 50) x (b - 50) / 100 points to the receivers; bat speed (Raw Power's own stat) is untouched.
-    const cp = B3.ratings.effective(hitter({ contact: 70, rawPower: 60 }));
-    near(cp.contact, 70 + k('contact', 'rawPower') * 20 * 10 / 100, 1e-9, 'contact gets the points');
-    near(cp.rawPower, 60, 1e-12, 'raw power stays');
-    assert.strictEqual(B3.ratings.synergy(hitter({ contact: 70, rawPower: 60 })).filter((b) => b.points > 0).map((b) => b.pair.join('+')).join(' '), 'contact+rawPower');
-    // A pair with two receivers shares them equally.
-    const rd = B3.ratings.effective(hitter({ recognition: 65, discipline: 65 }));
-    near(rd.recognition, 65 + k('recognition', 'discipline') * 15 * 15 / 100 / 2, 1e-9, 'recognition gets half');
-    near(rd.discipline, rd.recognition, 1e-12, 'discipline gets half');
-    // Velocity with the put-away pitch: the put-away grade gets the points, Velocity (fastball mph) stays.
-    const vp = B3.ratings.effective(pitcher({ velocity: 65 }, { arsenal: { SL: { grade: 60 }, CH: { grade: 55 } } }));
-    near(vp.grades.SL, 60 + k('velocity', 'putAway') * 15 * 10 / 100, 1e-9, 'the put-away slider gets the points');
-    near(vp.grades.CH, 55, 1e-12, 'another pitch does not');
-    near(vp.velocity, 65, 1e-12, 'velocity stays');
-    const vpIn = B3.ratings.inputs(pitcher({ velocity: 65 }, { arsenal: { SL: { grade: 60 } } })), vpOff = B3.ratings.inputs(pitcher({ velocity: 50 }, { arsenal: { SL: { grade: 60 } } }));
-    assert.ok(vpIn.pit.grades.SL > vpOff.pit.grades.SL, 'and it reaches the slider\'s movement');
-    // Velocity with Command (Session 34): Command gets the points, Velocity stays.
-    const vc = B3.ratings.effective(pitcher({ velocity: 65, command: 60 }));
-    near(vc.command, 60 + k('velocity', 'command') * 15 * 10 / 100, 1e-9, 'command gets the points');
-    near(vc.velocity, 65, 1e-12, 'velocity stays');
-    // Speed with Baserunning: Baserunning gets the points, sprint speed stays.
-    const sb = B3.ratings.effective(hitter({ speed: 70, baserunning: 70 }));
-    near(sb.baserunning, 70 + k('speed', 'baserunning') * 4, 1e-9, 'baserunning gets the points');
-    near(sb.speed, 70, 1e-12, 'speed stays');
-    // Inside the cap: a hitter at 99 everywhere still adds at most the cap in all.
-    const all = B3.ratings.effective(hitter({ contact: 99, timing: 99, launch: 99, rawPower: 99, recognition: 99, discipline: 99 }));
-    near(B3.ratings.HIT.reduce((x, kk) => x + all[kk] - 99, 0), B3.tune.RATE.top.cap, 1e-9, 'the cap holds');
-    // More of either rating adds more once both are above 50 (the payoff grows with the partner).
-    let last = -1;
-    for (let r = 51; r <= 75; r += 2) { const e = B3.ratings.effective(hitter({ contact: 60, rawPower: r })); assert.ok(e.contact > last, 'grows at ' + r); last = e.contact; }
-  });
+  // (The pair synergies' test, Session 26, went with the pairs in R2.0b: retired, owner's choice, spec 6.2. R2.0c's contract
+  // guards that no pair is left.)
 
   t.test('Stamina sets the pitches before fatigue, one scale for every role', () => {
     const B3 = loadCore();
-    near(B3.ratings.stamina(60), B3.tune.STAMINA.SP, 1e-9, 'a 60 is the placeholder starter (Stamina keeps its own scale)');
-    // Session 16: relievers sit at about 20-30 on the scale (from 30 up it follows real starters' pitches per start).
+    near(B3.ratings.stamina(50), B3.tune.STAMINA.SP, 1e-9, 'a 50 is the placeholder starter (60 on its own scale before R2.0b)');
+    // Session 16: relievers sit at about 10-20 on the scale (from 20 up it follows real starters' pitches per start).
     near(B3.ratings.stamina(STAMINA.other), B3.tune.STAMINA.other, 1e-9, 'the test teams\' reliever Stamina is the placeholder reliever');
     near(B3.ratings.stamina(STAMINA.LR), B3.tune.STAMINA.LR, 1e-9, 'and the long man\'s');
-    assert.ok(STAMINA.other > 20 && STAMINA.LR < 30, 'relievers between 20 and 30');
+    assert.ok(STAMINA.other > 10 && STAMINA.LR < 20, 'relievers between 10 and 20');
     let last = 0;
-    for (let r = 20; r <= 110; r += 2.5) { const s = B3.ratings.stamina(r); assert.ok(s > last, 'rises at ' + r); last = s; }
-    const sp = B3.ratings.inputs(pitcher({ stamina: 40 })), rp = B3.ratings.inputs(pitcher({ stamina: 40 }, { role: 'MR' }));
+    for (let r = 10; r <= 100; r += 2.5) { const s = B3.ratings.stamina(r); assert.ok(s > last, 'rises at ' + r); last = s; }
+    near(B3.ratings.stamina(1), B3.ratings.stamina(10), 1e-12, 'flat below 10 (R2.0b, a placeholder)');
+    const sp = B3.ratings.inputs(pitcher({ stamina: 30 })), rp = B3.ratings.inputs(pitcher({ stamina: 30 }, { role: 'MR' }));
     assert.strictEqual(sp.pit.stamina, rp.pit.stamina, 'the role does not matter once there is a rating');
     assert.strictEqual(B3.ratings.inputs(pitcher({}, { role: 'MR' })).pit.stamina, B3.tune.STAMINA.other, 'no rating: the role placeholder');
   });
 
-  t.test('the arsenal: grades scale movement, shapes add drop, the put-away pitch is the best grade', () => {
+  t.test('the arsenal: Mastery scales movement, shapes add drop, the put-away pitch is the best Mastery', () => {
     const B3 = loadCore();
-    const p = B3.ratings.inputs(pitcher({}, { arsenal: { FF: { grade: 40, shape: -0.5 }, SL: { grade: 70 }, CH: { grade: 60, shape: 1 } } }));
+    const p = B3.ratings.inputs(pitcher({}, { arsenal: { FF: { mastery: 40, shape: -0.5 }, SL: { mastery: 70 }, CH: { mastery: 60, shape: 1 } } }));
     // Session 30: each type's own step (TYPE.gradeStep, 1 when unset, as for the four-seamer)
-    const gs = (r, t) => B3.ratings.steps('grade', r) * B3.tune.RATE.grade.step * (B3.tune.TYPE[t].gradeStep || 1);
-    near(p.pit.grades.FF, 1 + gs(40, 'FF'), 1e-12, 'FF grade');
-    near(p.pit.grades.SL, 1 + gs(70, 'SL'), 1e-12, 'SL grade');
-    near(B3.ratings.gradeUnits('CH', p.pit.grades.CH), B3.ratings.steps('grade', 60), 1e-12, 'gradeUnits turns a multiplier back into the table\'s steps');
-    assert.strictEqual(p.pit.grades.CU, 1, 'a pitch with no grade is average');
+    const gs = (r, t) => B3.ratings.steps('mastery', r) * B3.tune.RATE.mastery.step * (B3.tune.TYPE[t].gradeStep || 1);
+    near(p.pit.grades.FF, 1 + gs(40, 'FF'), 1e-12, 'FF mastery');
+    near(p.pit.grades.SL, 1 + gs(70, 'SL'), 1e-12, 'SL mastery');
+    near(B3.ratings.masteryUnits('CH', p.pit.grades.CH), B3.ratings.steps('mastery', 60), 1e-12, 'masteryUnits turns a multiplier back into the table\'s steps');
+    assert.strictEqual(p.pit.grades.CU, 1, 'a pitch with no Mastery is average');
     assert.strictEqual(p.pit.shapes.FF, -0.5 * B3.tune.RATE.shape);
     assert.strictEqual(p.pit.shapes.CH, B3.tune.RATE.shape);
     assert.strictEqual(p.pit.putAway, 'SL');
-    assert.ok(B3.ratings.inputs(pitcher({}, { arsenal: { CU: { grade: 20 } } })).pit.grades.CU >= B3.tune.RATE.grade.min);
+    assert.ok(B3.ratings.inputs(pitcher({}, { arsenal: { CU: { mastery: 1 } } })).pit.grades.CU >= B3.tune.RATE.mastery.min);
     // A tie goes to the type that misses the most bats.
     assert.strictEqual(B3.ratings.inputs(pitcher()).pit.putAway, 'SL');
     assert.strictEqual(B3.ratings.inputs(pitcher({}, { pitches: ['FF', 'SI', 'CH'] })).pit.putAway, 'CH');
-    assert.strictEqual(B3.ratings.inputs(pitcher({}, { pitches: ['FF', 'CU'], arsenal: { FF: { grade: 65 } } })).pit.putAway, 'FF');
+    assert.strictEqual(B3.ratings.inputs(pitcher({}, { pitches: ['FF', 'CU'], arsenal: { FF: { mastery: 65 } } })).pit.putAway, 'FF');
   });
 
-  t.test('tendencies map to the hooks; bad ratings, grades, shapes and tendencies are refused', () => {
+  t.test('tendencies map to the hooks; bad ratings, Mastery, shapes and tendencies are refused', () => {
     const B3 = loadCore();
-    assert.strictEqual(B3.ratings.inputs(hitter({}, { tendencies: { aggressiveness: 'Aggressive' } })).bat.aggressiveness, 1);
-    assert.strictEqual(B3.ratings.inputs(hitter({}, { tendencies: { aggressiveness: 'Patient' } })).bat.aggressiveness, -1);
-    assert.strictEqual(B3.ratings.inputs(pitcher({}, { tendencies: { aim: 'Nibbler' } })).pit.aim, -1);
-    assert.strictEqual(B3.ratings.inputs(pitcher({}, { tendencies: { aim: 'Attacker' } })).pit.aim, 1);
+    // R2.0b: the tendencies are 1-99, read through today's buckets (RATE.bucket: 41 or under -1, 59 or over 1).
+    const agg = (v) => B3.ratings.inputs(hitter({}, { tendencies: { aggressiveness: v } })).bat.aggressiveness;
+    assert.deepStrictEqual([1, 41, 42, 50, 58, 59, 99].map(agg), [-1, -1, 0, 0, 0, 1, 1]);
     // Swing path (owner's choice, Session 11): Ground-ball -1, Level 0, Lift 1.
-    assert.strictEqual(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 'Lift' } })).bat.swingPath, 1);
-    assert.strictEqual(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 'Ground-ball' } })).bat.swingPath, -1);
+    assert.strictEqual(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 70 } })).bat.swingPath, 1);
+    assert.strictEqual(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 30 } })).bat.swingPath, -1);
     assert.strictEqual(B3.ratings.inputs(hitter({})).bat.swingPath, 0);
-    assert.throws(() => B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 'Chop' } })), /Ground-ball, Level, Lift/);
-    assert.throws(() => B3.ratings.inputs(hitter({ contact: 100 })), /contact must be a number from 20 to 99/);
-    assert.throws(() => B3.ratings.inputs(hitter({ contact: '70' })), /contact/);
-    assert.throws(() => B3.ratings.inputs(pitcher({}, { arsenal: { SL: { grade: 10 } } })), /SL grade/);
+    // Aim is retired (R2.0b): pit.aim stays Balanced; Arm Slot and Zone Intent have no hook yet.
+    const pa = B3.ratings.inputs(pitcher({}, { tendencies: { armSlot: 10, zoneIntent: 90 } })), pb = B3.ratings.inputs(pitcher({}));
+    assert.strictEqual(pa.pit.aim, 0);
+    assert.deepStrictEqual(pa, pb, 'Arm Slot and Zone Intent move nothing yet');
+    assert.throws(() => B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 'Lift' } })), /swingPath must be a number from 1 to 99/);
+    assert.throws(() => B3.ratings.inputs(pitcher({}, { tendencies: { zoneIntent: 0 } })), /zoneIntent/);
+    assert.throws(() => B3.ratings.inputs(hitter({ barrel: 100 })), /barrel must be a number from 1 to 99/);
+    assert.throws(() => B3.ratings.inputs(hitter({ barrel: '70' })), /barrel/);
+    assert.throws(() => B3.ratings.inputs(pitcher({ spin: 120 })), /spin/);
+    assert.throws(() => B3.ratings.inputs(pitcher({}, { arsenal: { SL: { mastery: 0 } } })), /SL mastery/);
     assert.throws(() => B3.ratings.inputs(pitcher({}, { arsenal: { SL: { shape: 2 } } })), /SL shape/);
-    assert.throws(() => B3.ratings.inputs(hitter({}, { tendencies: { aggressiveness: 'Wild' } })), /Patient, Balanced, Aggressive/);
     // player.sim still overrides a rating.
-    assert.strictEqual(B3.ratings.inputs(hitter({ contact: 90 }, { sim: { bat: { contactSd: 2.2 } } })).bat.contactSd, 2.2);
+    assert.strictEqual(B3.ratings.inputs(hitter({ barrel: 90 }, { sim: { bat: { contactSd: 2.2 } } })).bat.contactSd, 2.2);
   });
 
   t.test('games use the ratings: rated teams play, and their inputs come from their ratings', () => {
@@ -246,6 +214,6 @@ module.exports = function (t) {
     assert.ok(g.teams[1].inp['HOM-SP'].pit.stamina > g.teams[1].inp['HOM-CL'].pit.stamina, 'starters last longer');
     B3.game.play(g);
     assert.ok(g.over && g.result.reason);
-    assert.throws(() => B3.game.create({ type: 'regular', away: Object.assign(average('AWY', 'A'), {}), home: (() => { const h = average('HOM', 'H'); h.players['HOM-C'].ratings.contact = 120; return h; })(), rng: B3.rng.create('x') }), /HOM-C contact/);
+    assert.throws(() => B3.game.create({ type: 'regular', away: Object.assign(average('AWY', 'A'), {}), home: (() => { const h = average('HOM', 'H'); h.players['HOM-C'].ratings.barrel = 120; return h; })(), rng: B3.rng.create('x') }), /HOM-C barrel/);
   });
 };

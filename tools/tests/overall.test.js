@@ -12,8 +12,8 @@ const median = (xs) => { const v = xs.slice().sort((a, b) => a - b); return v[Ma
 function hitter(pos, r) { return { id: 't-' + pos, pos: pos, ratings: Object.assign({}, r || {}) }; }
 function pitcher(role, r, arsenal) {
   const a = arsenal || { FF: 50, SL: 50, CH: 50, CU: 50 };
-  const p = { id: 't-' + role, pos: 'P', role: role, ratings: Object.assign({ stamina: role === 'SP' ? 60 : 23 }, r || {}), pitches: Object.keys(a), arsenal: {} };
-  for (const t in a) p.arsenal[t] = { grade: a[t], shape: 0 };
+  const p = { id: 't-' + role, pos: 'P', role: role, ratings: Object.assign({ stamina: role === 'SP' ? 50 : 13 }, r || {}), pitches: Object.keys(a), arsenal: {} };
+  for (const t in a) p.arsenal[t] = { mastery: a[t], shape: 0 };
   return p;
 }
 
@@ -48,7 +48,7 @@ module.exports = function (t) {
   t.test('every rating counts by its worth: a better rating never lowers the overall, and the job decides how much', () => {
     const B3 = loadCore(), O = B3.overall;
     const runs = (p) => O.detail(p).runs;
-    for (const k of ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline', 'speed', 'baserunning', 'range', 'hands', 'arm']) {
+    for (const k of ['barrel', 'launch', 'rawPower', 'vision', 'discipline', 'speed', 'baserunning', 'range', 'hands', 'arm']) {
       let last = -Infinity;
       for (let r = 20; r <= 99; r += 5) {
         const x = runs(hitter('SS', { [k]: r }));
@@ -57,9 +57,8 @@ module.exports = function (t) {
       }
       assert.ok(runs(hitter('SS', { [k]: 70 })) > runs(hitter('SS', { [k]: 30 })), k + ' moves it');
     }
-    for (const k of ['velocity', 'command', 'deception', 'stamina']) {
-      const st = k === 'stamina' ? 10 : 0; // Stamina keeps its own scale
-      assert.ok(runs(pitcher('SP', { [k]: 70 + st })) > runs(pitcher('SP', { [k]: 30 + st })), k);
+    for (const k of ['velocity', 'command', 'stamina']) {
+      assert.ok(runs(pitcher('SP', { [k]: 70 })) > runs(pitcher('SP', { [k]: 30 })), k);
     }
     // Position-weighted: Range is worth more at shortstop than at first base, and nothing at DH; Framing only for a catcher.
     const gain = (pos, k) => runs(hitter(pos, { [k]: 70 })) - runs(hitter(pos, { [k]: 50 }));
@@ -70,8 +69,8 @@ module.exports = function (t) {
     assert.strictEqual(gain('SS', 'framing'), 0);
     assert.ok(gain('DH', 'speed') > 0 && gain('CF', 'speed') > gain('DH', 'speed'), 'Speed runs everywhere, fields too in center');
     // Stamina counts for a starter, not for a reliever.
-    assert.ok(runs(pitcher('SP', { stamina: 80 })) > runs(pitcher('SP', { stamina: 60 })));
-    assert.strictEqual(runs(pitcher('CL', { stamina: 28 })), runs(pitcher('CL', { stamina: 20 })));
+    assert.ok(runs(pitcher('SP', { stamina: 70 })) > runs(pitcher('SP', { stamina: 50 })));
+    assert.strictEqual(runs(pitcher('CL', { stamina: 18 })), runs(pitcher('CL', { stamina: 10 })));
   });
 
   t.test('the overall is a whole number from 20 to 99, the same each time, and leaves the player unchanged', () => {
@@ -83,8 +82,8 @@ module.exports = function (t) {
       assert.strictEqual(B3.overall.of(p), o);
       assert.strictEqual(JSON.stringify(p), before);
     }
-    assert.strictEqual(B3.overall.of(hitter('C', { contact: 99, timing: 99, launch: 99, rawPower: 99, recognition: 99, discipline: 99, framing: 99 })), 99);
-    assert.strictEqual(B3.overall.of(hitter('C', { contact: 20, timing: 20, launch: 20, rawPower: 20, recognition: 20, discipline: 20, framing: 20 })), 20);
+    assert.strictEqual(B3.overall.of(hitter('C', { barrel: 99, launch: 99, rawPower: 99, vision: 99, discipline: 99, framing: 99 })), 99);
+    assert.strictEqual(B3.overall.of(hitter('C', { barrel: 20, launch: 20, rawPower: 20, vision: 20, discipline: 20, framing: 20 })), 20);
     assert.throws(() => B3.overall.of({ id: 'x', ratings: {} }), /lineup position/);
   });
 

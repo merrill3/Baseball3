@@ -57,29 +57,39 @@ module.exports = function (reg) {
 
   t('save: the upgrade steps run in order from the save\'s version, on a copy', () => {
     const save = JSON.parse(text);
-    const seen = [];
-    const steps = {
-      1: (x) => { seen.push(1); x.season.note = 'v2'; },
-      2: (x) => { seen.push(2); x.season.note += ' v3'; }
-    };
+    const V = B3.save.VERSION, seen = [];
+    const steps = {};
+    steps[V] = (x) => { seen.push(V); x.season.note = 'next'; };
+    steps[V + 1] = (x) => { seen.push(V + 1); x.season.note += ' after'; };
     const got = B3.save.unpack(save, steps);
-    assert.strictEqual(JSON.stringify(got.upgraded), '[1,2]');
-    assert.deepStrictEqual(seen, [1, 2]);
-    assert.strictEqual(got.save.saveVersion, 3);
-    assert.strictEqual(got.season.note, 'v2 v3');
-    assert.strictEqual(save.saveVersion, 1, 'the argument is not changed');
+    assert.strictEqual(JSON.stringify(got.upgraded), JSON.stringify([V, V + 1]));
+    assert.deepStrictEqual(seen, [V, V + 1]);
+    assert.strictEqual(got.save.saveVersion, V + 2);
+    assert.strictEqual(got.season.note, 'next after');
+    assert.strictEqual(save.saveVersion, V, 'the argument is not changed');
     assert.strictEqual(save.season.note, undefined);
     // A missing step is a damaged save, not a silent skip.
-    refused(() => B3.save.unpack(JSON.parse(text), { 2: () => {} }), 'broken');
+    refused(() => B3.save.unpack(JSON.parse(text), { [V + 1]: () => {} }), 'broken');
   });
-  // A stored version-1 save (made in Session 40: league 'fixture-v1', 3 days played). When the save's format changes, add an
-  // upgrade step (B3.save.STEPS) so this still loads and plays on; keep this file as it is.
-  t('save: the stored version-1 save loads (through any upgrade steps) and plays on', () => {
-    const file = path.join(__dirname, 'fixtures', 'save-v1.json.gz');
+
+  // The ratings overhaul's clean reset (R2.0b; the charter, owner's choice): a version-1 save, from before the overhaul, is
+  // refused with a plain message, not converted. The stored version-1 save (Session 40) is gone; a hand-made one stands in.
+  t('save: a version-1 save (before the ratings overhaul) is refused as preOverhaul', () => {
+    const x = JSON.parse(text);
+    x.saveVersion = 1;
+    refused(() => B3.save.check(x), 'preOverhaul');
+    refused(() => B3.save.parse(JSON.stringify(x)), 'preOverhaul');
+    try { B3.save.check(x); } catch (e) { assert.strictEqual(e.message, 'This franchise was saved before the ratings overhaul and can\'t be opened. Start a new franchise.'); }
+  });
+
+  // The stored version-2 save (tools/makefixture.js: league 'fixture-v2', 3 days played). Until the overhaul merges, a Phase 2 step
+  // that changes what a save holds remakes it; after that, a format change adds an upgrade step (B3.save.STEPS) so this still loads.
+  t('save: the stored version-2 save loads (through any upgrade steps) and plays on', () => {
+    const file = path.join(__dirname, 'fixtures', 'save-v2.json.gz');
     const save = B3.save.parse(zlib.gunzipSync(fs.readFileSync(file)).toString('utf8'));
-    assert.strictEqual(save.saveVersion, 1);
+    assert.strictEqual(save.saveVersion, 2);
     const got = B3.save.unpack(save);
-    assert.strictEqual(got.upgraded.length, B3.save.VERSION - 1);
+    assert.strictEqual(got.upgraded.length, B3.save.VERSION - 2);
     const S = got.season, L = got.league;
     assert.strictEqual(S.day, 3);
     const before = Object.keys(S.results).length;

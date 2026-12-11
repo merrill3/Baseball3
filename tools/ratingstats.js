@@ -33,10 +33,8 @@ const CURVE_LABELS = ['i.4+', 'i.2-.4', 'i0-.2', 'o0-.2', 'o.2-.4', 'o.4-.7', 'o
 // Each rating: the side it changes (kind), its own stats (engine key, real key, sign: + when a higher
 // rating means a higher real stat), and its per-unit check (engine x, engine y, real slope key).
 const RATINGS = {
-  contact: { kind: 'hitter', own: [['zContact', 'bat.iz_contact_percent', 1], ['whiff', 'bat.whiff_percent', -1]] },
-  // Timing's job is squaring up (owner's choice, Session 11, from real data: whiff against 95+ mph is fastball whiff, Contact's);
-  // whiff against 95+ stays in the report (whiff95) as a check of Contact and Velocity.
-  timing: { kind: 'hitter', own: [['squared', 'track.squared_up_per_bat_contact', 1]] },
+  // R2.0b: Barrel (Contact and Timing merged, owner's choice, spec 6.1) owns Contact's stats and Timing's squaring up.
+  barrel: { kind: 'hitter', own: [['zContact', 'bat.iz_contact_percent', 1], ['whiff', 'bat.whiff_percent', -1], ['squared', 'track.squared_up_per_bat_contact', 1]] },
   launch: { kind: 'hitter', own: [['sweet', 'bat.sweet_spot_percent', 1], ['pu', 'bat.popups_percent', -1]] },
   // Raw Power's per-mph checks (step 1.5, owner's choice, Session 10: a faster bat costs accuracy, so each mph moves
   // whiffs, squared-up % and average exit speed as it does across real hitters).
@@ -45,7 +43,7 @@ const RATINGS = {
       ['batSpeed', 'whiff', 'batspeed.whiff_percent'], ['batSpeed', 'zContact', 'batspeed.iz_contact_percent'], ['batSpeed', 'k', 'batspeed.k_percent'],
       ['batSpeed', 'squared', 'batspeed.squared_up_per_bat_contact'], ['batSpeed', 'hard', 'batspeed.hard_hit_percent'],
       ['batSpeed', 'barrel', 'batspeed.barrel_batted_rate'], ['batSpeed', 'iso', 'batspeed.isolated_power']] },
-  recognition: { kind: 'hitter', own: [['offWhiff', 'off.whiff_per_swing', -1], ['offChaseMinusFb', 'off.chase_minus_fb', -1]] },
+  vision: { kind: 'hitter', own: [['offWhiff', 'off.whiff_per_swing', -1], ['offChaseMinusFb', 'off.chase_minus_fb', -1]] },
   discipline: { kind: 'hitter', own: [['zMinusO', 'bat.zswing_minus_chase', 1], ['chase', 'bat.oz_swing_percent', -1]] },
   velocity: { kind: 'pitcher', own: [['fbSpeed', 'pit.ff_avg_speed', 1]],
     units: [['fbSpeed', 'k', 'dvelo.k_percent'], ['fbSpeed', 'whiff', 'velo.whiff_percent'], ['fbSpeed', 'ev', 'velo.exit_velocity_avg'], ['fbSpeed', 'hard', 'velo.hard_hit_percent']] },
@@ -56,9 +54,8 @@ const RATINGS = {
   command: { kind: 'pitcher', own: [['bb', 'pit.bb_percent', -1], ['edge', 'pit.edge_percent', 1], ['fstrike', 'pit.f_strike_percent', 1]],
     extra: [['heart EV', 'heartEV', 1, 'heart.ev'], ['edge EV', 'edgeEV', 1, 'shadow.ev'], ['heart hard%', 'heartHard', 1, 'heart.hard'], ['edge hard%', 'edgeHard', 1, 'shadow.hard'],
       ['heart wOBAcon', 'heartWcon', 3, 'heart.wobacon'], ['edge wOBAcon', 'edgeWcon', 3, 'shadow.wobacon']] },
-  deception: { kind: 'pitcher', own: [['chase', 'pit.oz_swing_percent', 1]] },
   // Session 36 (step 2.1g item 4, G2, owner's choice): against MLB's skill ladders (real.skill), not the season ladders.
-  grades: { kind: 'pitcher', own: [['whiffSL', 'skill:type.SL.whiff', 1], ['whiffCH', 'skill:type.CH.whiff', 1], ['whiffCU', 'skill:type.CU.whiff', 1]] },
+  mastery: { kind: 'pitcher', own: [['whiffSL', 'skill:type.SL.whiff', 1], ['whiffCH', 'skill:type.CH.whiff', 1], ['whiffCU', 'skill:type.CU.whiff', 1]] },
   speed: { kind: 'hitter', own: [['sprint', 'run.sprint_speed', 1], ['hpTo1b', 'run.hp_to_1b', -1]] },
   arm: { kind: 'hitter', own: [['armRF', 'arm.rf', 1], ['armSS', 'arm.ss', 1]] },
   // Stamina (Session 16): only the starter moves; his pitches and innings per start against real starters' (Baseball-Reference
@@ -219,7 +216,7 @@ function measure(B3, cond, games, seed) {
       const kind = p.pitches ? 'pitcher' : 'hitter';
       if (kind !== cond.kind) continue;
       if (cond.only && p.role !== cond.only) continue; // Stamina moves only the starter (Session 16)
-      if (cond.k === 'grades') for (const t in p.arsenal) p.arsenal[t].grade = cond.L;
+      if (cond.k === 'mastery') for (const t in p.arsenal) p.arsenal[t].mastery = cond.L;
       else if (cond.k) p.ratings[cond.k] = cond.L;
       if (cond.also) Object.assign(p.ratings, cond.also); // more ratings (the tendencies' payoff checks, Session 11)
       if (cond.tend) p.tendencies = Object.assign({}, p.tendencies, cond.tend);
@@ -247,11 +244,10 @@ const POP_DC = process.env.POPDC !== undefined ? +process.env.POPDC : 0;
 // How pitchers' traits go together (Session 19, the owner's choice: linked as MLB's are, "but not too much that star players
 // don't exist"; the sizes are Claude's defaults, the largest that keep MLB starters' share of aces, K% 27+ with BB% 6.5 or
 // less, 5.1% [5.9]): stuff leans against Command (POP_SC, the link between Command and his Velocity and grades taken together;
-// about -0.08 with each one), and pitchers whose stuff gets chases lean Nibbler (POP_AIM). MLB starters 2024-2026: whiff % with
+// about -0.08 with each one), and pitchers whose stuff gets chases leaned Nibbler (POP_AIM, gone with Aim in R2.0b). MLB starters 2024-2026: whiff % with
 // walks +0.16, zone % with chase % -0.21 (selection: poor stuff with poor command doesn't stick; strategy: chase-getters nibble).
-// POPSC and POPAIM override them for experiments.
+// POPSC overrides it for experiments.
 const POP_SC = process.env.POPSC !== undefined ? +process.env.POPSC : -0.2;
-const POP_AIM = process.env.POPAIM !== undefined ? +process.env.POPAIM : 0.4;
 // Pitch shapes (Session 19): the spread of a pitch's shape and the share of it his own tilt carries (POPSHAPE and POPSHAPER for
 // experiments).
 const POP_SHAPE = process.env.POPSHAPE !== undefined ? +process.env.POPSHAPE : 0.35;
@@ -259,16 +255,16 @@ const POP_SHAPE_R = process.env.POPSHAPER !== undefined ? +process.env.POPSHAPER
 function popRatings(rng, keys) {
   const common = rng.normal(0, 1), z = {}, out = {};
   for (const k of keys) z[k] = Math.sqrt(POP_R) * common + Math.sqrt(1 - POP_R) * rng.normal(0, 1);
-  if (POP_PC && z.rawPower !== undefined && z.contact !== undefined) z.rawPower = POP_PC * z.contact + Math.sqrt(1 - POP_PC * POP_PC) * z.rawPower;
-  // POPDC (experiments only, Session 15): a link between Discipline and Contact.
-  if (POP_DC && z.discipline !== undefined && z.contact !== undefined) z.discipline = POP_DC * z.contact + Math.sqrt(1 - POP_DC * POP_DC) * z.discipline;
+  if (POP_PC && z.rawPower !== undefined && z.barrel !== undefined) z.rawPower = POP_PC * z.barrel + Math.sqrt(1 - POP_PC * POP_PC) * z.rawPower;
+  // POPDC (experiments only, Session 15): a link between Discipline and Barrel (Contact's until R2.0b).
+  if (POP_DC && z.discipline !== undefined && z.barrel !== undefined) z.discipline = POP_DC * z.barrel + Math.sqrt(1 - POP_DC * POP_DC) * z.discipline;
   // Session 19 (POP_SC): his Command leans against his stuff (his Velocity and grades together).
   if (POP_SC && z.command !== undefined) {
     const st = keys.filter((k) => k === 'velocity' || k.startsWith('g:'));
     const zs = st.reduce((t, k) => t + z[k], 0) / Math.sqrt(st.length);
     z.command = POP_SC * zs + Math.sqrt(1 - POP_SC * POP_SC) * z.command;
   }
-  for (const k of keys) out[k] = Math.round(Math.max(20, Math.min(99, AVG + POP_SD * z[k])));
+  for (const k of keys) out[k] = Math.round(Math.max(1, Math.min(99, AVG + POP_SD * z[k]))); // the 1-99 scale (R2.0b)
   return out;
 }
 function measurePop(B3, spec) {
@@ -276,23 +272,22 @@ function measurePop(B3, spec) {
   const rng = B3.rng.create('pop:' + spec.seed + ':' + spec.kind + ':' + spec.team);
   const teams = averagePair();
   const draws = {};
-  // Tendencies as in the rated test teams (step 1.5 task 4, Claude's default): Patient / Balanced / Aggressive hitters and
-  // Nibbler / Balanced / Attacker pitchers at 1 : 2 : 1, from their own stream so the ratings draws stay the same.
+  // Tendencies as in the rated test teams (step 1.5 task 4, Claude's default): Patient / Balanced / Aggressive hitters at 1 : 2 : 1,
+  // from their own stream so the ratings draws stay the same (continuous from R2.0b: 35 / 50 / 65; Aim's draw went with Aim).
   const srng = B3.rng.create('popstyle:' + spec.seed + ':' + spec.kind + ':' + spec.team);
-  const style = (words) => words[srng.weighted([1, 2, 1])];
+  const style = () => [35, AVG, 65][srng.weighted([1, 2, 1])];
   const prng = B3.rng.create('poppath:' + spec.seed + ':' + spec.kind + ':' + spec.team);
   for (const id in teams.away.players) {
     const p = teams.away.players[id];
-    if (spec.kind === 'hitter' && !p.pitches) p.tendencies = { aggressiveness: style(['Patient', 'Balanced', 'Aggressive']) };
+    if (spec.kind === 'hitter' && !p.pitches) p.tendencies = { aggressiveness: style() };
     // Swing path (Session 11) from a third stream, so the other draws stay the same.
-    if (spec.kind === 'hitter' && !p.pitches) p.tendencies.swingPath = ['Ground-ball', 'Level', 'Lift'][prng.weighted([1, 2, 1])];
-    if (spec.kind === 'pitcher' && p.pitches) p.tendencies = { aim: style(['Nibbler', 'Balanced', 'Attacker']) };
+    if (spec.kind === 'hitter' && !p.pitches) p.tendencies.swingPath = [35, AVG, 65][prng.weighted([1, 2, 1])];
   }
-  // The starter's Stamina (Session 16) from a fourth stream, about 60 +- 12.2 on Stamina's own scale (STAMINA_AVG); relievers keep the placeholders.
+  // The starter's Stamina (Session 16) from a fourth stream, about 50 +- 12.2 (60 on Stamina's own scale before R2.0b); relievers keep the placeholders.
   const strng = B3.rng.create('popstam:' + spec.seed + ':' + spec.kind + ':' + spec.team);
   for (const id in teams.away.players) {
     const p = teams.away.players[id];
-    if (spec.kind === 'pitcher' && p.role === 'SP') p.ratings.stamina = Math.round(Math.max(20, Math.min(99, 60 + POP_SD * strng.normal(0, 1))));
+    if (spec.kind === 'pitcher' && p.role === 'SP') p.ratings.stamina = Math.round(Math.max(10, Math.min(89, B3.ratings.AVG + POP_SD * strng.normal(0, 1))));
   }
   // Pitch shapes (Session 19, Claude's default; the rated test teams have them, the population had none): a pitcher's own tilt
   // shared by his pitches (POP_SHAPE_R of each pitch's variance) plus each pitch's own, POP_SHAPE x a standard normal, rounded to
@@ -313,24 +308,12 @@ function measurePop(B3, spec) {
     if (spec.kind === 'hitter' && !p.pitches) Object.assign(p.ratings, draws[id] = popRatings(rng, HIT));
     if (spec.kind === 'pitcher' && p.pitches) {
       const r = popRatings(rng, PIT.concat(p.pitches.map((t) => 'g:' + t)));
-      for (const t of p.pitches) { p.arsenal[t].grade = r['g:' + t]; delete r['g:' + t]; }
+      for (const t of p.pitches) { p.arsenal[t].mastery = r['g:' + t]; delete r['g:' + t]; }
       Object.assign(p.ratings, r);
       draws[id] = r;
     }
   }
-  // Session 19 (POP_AIM): pitchers whose stuff gets chases (Deception and grades together) lean Nibbler; Aim comes from that lean
-  // plus noise, cut at the 25th and 75th percentiles (still 1 : 2 : 1).
-  if (POP_AIM && spec.kind === 'pitcher') {
-    const arng = B3.rng.create('popaim:' + spec.seed + ':' + spec.team);
-    for (const id in teams.away.players) {
-      const p = teams.away.players[id];
-      if (!p.pitches) continue;
-      const zs = [(p.ratings.deception - AVG) / POP_SD].concat(p.pitches.map((t) => (p.arsenal[t].grade - AVG) / POP_SD));
-      const st = zs.reduce((a, b) => a + b, 0) / Math.sqrt(zs.length);
-      const za = -POP_AIM * st + Math.sqrt(1 - POP_AIM * POP_AIM) * arng.normal(0, 1);
-      p.tendencies.aim = za < -0.674 ? 'Nibbler' : za > 0.674 ? 'Attacker' : 'Balanced';
-    }
-  }
+  // (Session 19's POP_AIM, the Aim lean, went with Aim in R2.0b.)
   return playPop(B3, spec, teams, draws);
 }
 
@@ -353,7 +336,7 @@ function measureGen(B3, spec, teams) {
       const p = t.players[id], g = B3.players.pitcher(grng, ctx, { role: p.role });
       Object.assign(p, { bats: g.bats, throws: g.throws, pitches: g.pitches, arsenal: g.arsenal, ratings: g.ratings, tendencies: g.tendencies });
       const d = Object.assign({ age: g.age }, g.ratings);
-      for (const ty of g.pitches) d['g:' + ty] = g.arsenal[ty].grade;
+      for (const ty of g.pitches) d['g:' + ty] = g.arsenal[ty].mastery;
       draws[id] = d;
     }
   }
@@ -776,7 +759,7 @@ function starsReport(kind, seasons, real, q) {
     const w = real.pct['bat.woba'];
     const t = tail(seasons, 'woba', w.p95, w.p99, w.p50, true);
     const top = seasons.slice().sort((a, b) => b.woba - a.woba).slice(0, Math.max(1, Math.round(seasons.length / 20)));
-    const hk = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
+    const hk = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
     const h = holes(top, hk);
     console.log('  stars: wOBA (no hit-by-pitches) median ' + fmt(t.med, 3) + ' [' + fmt(w.p50, 3) + ']; seasons as far above the median as MLB\'s top 5% / 1%: ' +
       fmt(t.p5, 1) + '% / ' + fmt(t.p1, 1) + '% [5 / 1]; the top 5% (' + h.n + '): ' + fmt(h.hole, 0) + '% with a hitting rating of 45 or lower, ' + fmt(h.high, 1) + ' hitting ratings of 70+ each');
@@ -796,7 +779,7 @@ function starsReport(kind, seasons, real, q) {
     const kMed = q(sp.map((s) => s.k), 0.5), bbMed = q(sp.map((s) => s.bb), 0.5);
     const acesLevel = pc(sp.filter((s) => s.k >= 27 + kMed - R.k[2] && s.bb <= 6.5 + bbMed - R.bb[2]).length, sp.length);
     const top = sp.slice().sort((a, b) => a.fip - b.fip).slice(0, Math.max(1, Math.round(sp.length / 20)));
-    const h = holes(top, ['velocity', 'command', 'deception']);
+    const h = holes(top, ['velocity', 'command']);
     console.log('  stars (starters): as far below the median as MLB\'s best 5%: ERA ' + fmt(era.p5, 1) + '%, FIP ' + fmt(fip.p5, 1) + '% (scaled to the level: ' + fmt(era.p5scaled, 1) + '%, ' + fmt(fip.p5scaled, 1) + '%); K% as far above: ' + fmt(k.p5, 1) +
       '% [5 each]; aces (K% 27+, BB% 6.5 or less) ' + fmt(aces, 1) + '% (at the league\'s level ' + fmt(acesLevel, 1) + '%) [5.9]; the top 5% by FIP (' + h.n + '): ' + fmt(h.hole, 0) + '% with Velocity, Command or Deception 45 or lower');
     out.pitcher = { era: era, fip: fip, k: k, aces: aces, acesLevel: acesLevel, top: h };

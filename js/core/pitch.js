@@ -90,7 +90,7 @@
     const gap = w.p.pit.gaps ? w.p.pit.gaps[a.type] : undefined;
     const speed = Math.round(((gap === undefined ? fastball(w.p, d) * type.v : fastball(w.p, d) - gap) + r.normal(0, P.speedSd)) * 10) / 10;
     const rated = w.p.pit.grades[a.type] === undefined ? 1 : w.p.pit.grades[a.type];
-    const grade = Math.max(T().RATE.grade.min, rated - P.fade.grade * (T().TYPE[a.type].gradeStep || 1) * d); // per type (Session 30)
+    const grade = Math.max(T().RATE.mastery.min, rated - P.fade.grade * (T().TYPE[a.type].gradeStep || 1) * d); // per type (Session 30)
     const mirror = w.throws === 'L' ? -1 : 1;
     // Does the hitter pick this pitch up? (step 1.5 task 4: one read per pitch, his read share being the chance.) The same
     // read sets his swing choice (look), his timing (cpuTiming) and where his bat goes (expect), so a breaking ball he chases
