@@ -29,7 +29,7 @@
 
 **Refits the ledger names (R2.2, Layer 1):** `SWING.effort`, `speedCost`, `barrelCost`, `twoStrike` to B3's MLB slopes; popups (engine 11.7 % against 6.8) and LA spread (33° against 28) to B1's ladders; `sprayNoise` to its owner (6.1).
 
-**Generation (R2.4):** `GEN.hitLinks` (Contact with Raw Power −0.5, Vision −0.4, Discipline −0.35) are what make Contact look worthless (E2: Contact's raw r with wOBA −0.09, +0.23 with the links off, n 1,867); the physics alone gives MLB's zone-contact × bat-speed trade-off (−0.53 against MLB's −0.43 to −0.59). Recommendation in 6.5.
+**Generation (R2.4):** `GEN.hitLinks` (Contact with Raw Power −0.5, Vision −0.4, Discipline −0.35) are what make Contact look worthless (E2: Contact's raw r with wOBA −0.09, +0.23 with the links off, n 1,867); the physics alone gives MLB's zone-contact × bat-speed trade-off (−0.53 against MLB's −0.43 to −0.59). Decided in 6.5 (owner's choice): cut to MLB's size.
 
 ## 3. The pitcher's ratings
 
