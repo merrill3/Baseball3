@@ -10,6 +10,11 @@
 //                                              CACHE/manifest.json (tools/lib/audit/reduce.js); --report writes A3's JSON and
 //                                              brief (tools/lib/audit/out/A3.json, docs/overhaul/briefs/A3-reduce.md)
 //   node tools/audit.js check                  validates every tools/lib/audit/out/*.json (tools/lib/audit/report.js)
+// Packet A5 adds:
+//   node tools/audit.js engine-cache --seasons=N --seed=S --out=ECACHE [--report]   plays N seeded seasons of generated
+//                                              leagues (tools/lib/audit/engine.js) and writes their pitches in the cache's
+//                                              columns; --report checks the first season against node tools/seasontest.js
+//                                              --seed=S (league runs, K %, BB %) and writes A5's JSON and brief
 // Node needs no network (curl fetches). The downloads stay outside the repo; the brief keeps only column names and counts.
 'use strict';
 const fs = require('fs');
@@ -25,7 +30,8 @@ function usage() {
   process.stderr.write('usage: node tools/audit.js urls --set=' + Object.keys(SETS).join('|') + ' --dir=DIR\n' +
     '       node tools/audit.js smoke DIR [--note=KIND=TEXT ...]\n' +
     '       node tools/audit.js reduce RAW CACHE [--years=Y,Y] [--report]\n' +
-    '       node tools/audit.js check\n');
+    '       node tools/audit.js check\n' +
+    '       node tools/audit.js engine-cache --seasons=N --seed=S --out=ECACHE [--report]\n');
   process.exit(1);
 }
 
@@ -166,6 +172,12 @@ function main() {
       if (o._.includes('--report')) return a3Report(o._[1], sum, Date.now() - t0);
     });
   }
+  if (cmd === 'engine-cache' && o.out && o.seed !== undefined) {
+    const t0 = Date.now();
+    const res = require('./lib/audit/engine').exportSeasons({ seasons: Number(o.seasons || 1), seed: o.seed, out: o.out, say: console.log });
+    if (o._.includes('--report')) return a5Report(o, res, Date.now() - t0);
+    return;
+  }
   if (cmd === 'check') {
     const res = require('./lib/audit/report').checkAll();
     const files = Object.keys(res);
@@ -273,6 +285,131 @@ node tools/test.js audit
   const w = require('./lib/audit/report').write('A3', obj, brief, 'A3-reduce');
   console.log('wrote ' + path.relative(ROOT, w.json) + ' and ' + path.relative(ROOT, w.brief));
 }
+// A5's output: the first season's league line from the cache against node tools/seasontest.js --seed=S (run here as its
+// own process, its season saved to a scratch file), plus the columns the engine fills. Nameless: league totals only.
+async function a5Report(o, res, ms) {
+  const os = require('os');
+  const E = require('./lib/audit/engine');
+  const cache = require('./lib/audit/cache');
+  const first = res[0], seed = first.seed;
+  const tmp = path.join(os.tmpdir(), 'b3-a5-season-' + process.pid + '.json');
+  const t1 = Date.now();
+  const text = execSync(`node tools/seasontest.js --seed=${seed} --save=${tmp}`, { cwd: ROOT, maxBuffer: 1 << 26 }).toString();
+  const stMs = Date.now() - t1;
+  const saved = JSON.parse(fs.readFileSync(tmp, 'utf8')).season;
+  fs.unlinkSync(tmp);
+  const st = { games: Object.keys(saved.results).length, R: 0, PA: 0, K: 0, BB: 0 };
+  for (const id in saved.bat) for (const k of ['R', 'PA', 'K', 'BB']) st[k] += saved.bat[id][k];
+  const line = (text.match(/^League: runs ([\d.]+) a team-game/m) || [])[1];
+  const ec = await E.leagueFromCache(o.out, first.year);
+  const f2 = (x) => x.toFixed(2), pc1 = (a, b) => Math.round(1000 * a / b) / 10;
+  const rate = (t) => ({ runs: f2(t.R / (2 * t.games)), K: pc1(t.K, t.PA), BB: pc1(t.BB, t.PA) });
+  const rc = rate(ec), rs = rate(st);
+  const same = ['games', 'R', 'PA', 'K', 'BB'].every((k) => ec[k] === st[k]) && line === rc.runs;
+  const checksOk = res.every((s) => !s.checks.bases && !s.checks.outs && !s.checks.order);
+  // Every season: the cache against the season's own lines in the exporter's process (the same sums seasontest.js prints).
+  const each = [];
+  for (const s of res) {
+    const c = await E.leagueFromCache(o.out, s.year);
+    each.push({ year: s.year, seed: s.seed, ok: ['games', 'R', 'PA', 'K', 'BB'].every((k) => c[k] === s.league[k]), c });
+  }
+  const eachOk = each.every((x) => x.ok);
+  // The filled columns and some engine shares, read back from the first season.
+  const man = cache.manifest(o.out);
+  const months = Object.keys(man.months).filter((m) => m.startsWith(first.year + '-'));
+  const rows = months.reduce((s, m) => s + man.months[m].rows, 0);
+  const filled = man.columns.filter((c) => months.some((m) => man.months[m].blanks[c.name] < man.months[m].rows));
+  const empty = man.columns.filter((c) => !filled.includes(c)).map((c) => c.name);
+  const z = {}; let nz = 0, sw = 0, wh = 0;
+  await cache.each(o.out, (r) => { if (r.zone) { z[r.zone] = (z[r.zone] || 0) + 1; nz++; } if (r.swing) { sw++; wh += r.whiff; } },
+    { years: [first.year], cols: ['zone', 'swing', 'whiff'] });
+  const ZONES = ['heart', 'shadowIn', 'shadowOut', 'chase', 'waste'];
+  const realZ = require('./lib/real').attack.zones;
+  const share = Object.fromEntries(ZONES.map((k) => [k, Math.round(1000 * (z[k] || 0) / nz) / 10]));
+  const cmd = `node tools/audit.js engine-cache --seasons=${o.seasons || 1} --seed=${o.seed} --out=$ECACHE --report`;
+  const obj = {
+    schema: 'b3-audit/1', packet: 'A5', title: 'The engine\'s own cache', built: man.built,
+    code: { commit: man.code.commit, command: cmd },
+    inputs: { sets: ['engine'], manifest: cache.manifestHash(o.out), seed: Number(seed), seasons: res.length },
+    populations: [{ id: 'eng1', unit: 'pitch', filter: `the first season (seed ${seed}, dated ${first.year}), every regular-season and tiebreaker game`, n: rows }],
+    metrics: {
+      runs: { def: 'league runs a team-game', unit: 'runs', pop: 'eng1', value: Number(rc.runs), seasontest: Number(line) },
+      k_pct: { def: 'strikeouts per plate appearance', unit: '%', n: ec.PA, value: rc.K, seasontest: rs.K },
+      bb_pct: { def: 'walks per plate appearance', unit: '%', n: ec.PA, value: rc.BB, seasontest: rs.BB },
+      whiff: { def: 'whiffs per swing', unit: '%', n: sw, value: Math.round(1000 * wh / sw) / 10 },
+      seconds: { def: 'seconds to export one season (sim and write)', unit: 's', n: 1, value: Math.round(first.ms / 100) / 10 },
+    },
+    relations: [],
+    tables: [{ id: 'zone_share', cell: '% of pitches by Savant attack zone', pop: 'eng1', rows: { label: 'zone', keys: ZONES },
+      cols: { label: 'source', keys: ['engine (cache)', 'real.attack (12 days, 2024-2025)'] },
+      values: ZONES.map((k) => [share[k], realZ[k].share]), n: ZONES.map((k) => [z[k] || 0, null]) }],
+    targets: [],
+    gates: [{ id: 'A5-parity', question: 'Does the engine cache reproduce seasontest.js\'s league line for the same seed?',
+      rule: 'games, runs, PA, K and BB totals equal; the printed runs a team-game equal', value: same ? 1 : 0, n: ec.PA, season: first.year,
+      verdict: same && checksOk && eachOk ? 'pass' : 'fail', consequence: 'pass: later packets may read the engine cache as the engine now; fail: stop' }],
+    notes: [`Cache totals: ${ec.games} games, ${ec.R} runs, ${ec.PA} PA, ${ec.K} K, ${ec.BB} BB; seasontest.js: ${st.games}, ${st.R}, ${st.PA}, ${st.K}, ${st.BB}.`,
+      `Every season against its own lines in the exporting process: ${each.map((x) => x.year + ' (seed ' + x.seed + ', ' + (100 * x.c.R / (2 * x.c.games) / 100).toFixed(2) + ' runs, K ' + pc1(x.c.K, x.c.PA) + ' %, BB ' + pc1(x.c.BB, x.c.PA) + ' %) ' + (x.ok ? 'equal' : 'DIFFERS')).join('; ')}.`,
+      `The log's own consistency checks (runners on base, outs, a PA right after its pitch): ${res.map((s) => s.checks.bases + s.checks.outs + s.checks.order).join(', ')} problems by season.`],
+  };
+  const brief = a5Brief({ obj, res, ec, st, rc, rs, line, same: same && eachOk, checksOk, ms, stMs, filled, empty, share, realZ, ZONES, rows, cmd });
+  const w = require('./lib/audit/report').write('A5', obj, brief, 'A5-engine');
+  console.log((same && checksOk && eachOk ? 'parity holds' : 'STOP: parity fails') + '; wrote ' + path.relative(ROOT, w.json) + ' and ' + path.relative(ROOT, w.brief));
+  if (!same || !checksOk || !eachOk) process.exitCode = 2;
+}
+
+function a5Brief(a) {
+  const m = a.obj.metrics, f = a.res[0];
+  const engineCols = a.filled.filter((c) => c.engine).map((c) => c.name), core = a.filled.filter((c) => !c.engine && !c.derived).map((c) => c.name);
+  const derived = a.filled.filter((c) => c.derived).map((c) => c.name);
+  return `# A5 · The engine's own cache
+Packet A5 · built ${a.obj.built} · commit ${a.obj.code.commit} · manifest ${a.obj.inputs.manifest.slice(0, 19)}… · seed ${f.seed} · runtime ${Math.round(a.ms / 1000)} s for ${a.res.length} season(s) (seasontest.js ${Math.round(a.stMs / 1000)} s)
+
+**Answer.** ${a.same && a.checksOk ? 'Parity holds' : '**STOP: parity fails**'}. For seed ${f.seed} the engine cache gives the league ${m.runs.value} runs a team-game, K ${m.k_pct.value} % and BB ${m.bb_pct.value} %; \`node tools/seasontest.js --seed=${f.seed}\` prints runs ${a.line} and its saved season gives K ${a.rs.K} %, BB ${a.rs.BB} %. The totals ${a.same ? 'are equal' : 'differ'} (${a.obj.notes[0].replace(/^Cache totals/, 'cache').replace(/\.$/, '')}). ${a.obj.notes[1]} ${a.obj.notes[2]} One season exports in ${m.seconds.value} s (the budget is 2 minutes): ${f.pitches} pitches.
+
+| Gate | Rule | ${f.year} | Verdict |
+|---|---|---|---|
+| A5-parity | ${a.obj.gates[0].rule} | ${a.same ? 'equal' : 'differ'} | ${a.obj.gates[0].verdict} |
+
+| Key number | Engine cache | seasontest.js / MLB | Note |
+|---|---|---|---|
+| runs a team-game | ${m.runs.value} | ${a.line} | seasontest.js's league line |
+| K % | ${m.k_pct.value} | ${a.rs.K} | seasontest.js's saved season (it prints no K %) |
+| BB % | ${m.bb_pct.value} | ${a.rs.BB} | the same |
+| whiffs per swing | ${m.whiff.value} % | about 24–25 % (A3's smoke days) | engine now |
+${a.ZONES.map((k) => `| ${k} share | ${a.share[k]} % | ${a.realZ[k].share} % | real.attack, 12 days |`).join('\n')}
+
+**The columns the engine fills** (${a.filled.length} of ${require('./lib/audit/engine').COLUMNS.length}). From the log: ${core.map((c) => '\`' + c + '\`').join(' ')}. Derived as the MLB cache derives them: ${derived.map((c) => '\`' + c + '\`').join(' ')}. Engine-only, after them: ${engineCols.map((c) => '\`' + c + '\`').join(' ')} (the batting side's score before and after the pitch, the spray angle in degrees with plus toward right field, the swing's timing in ms). Always blank (MLB-only): ${a.empty.map((c) => '\`' + c + '\`').join(' ')}. Each season's players (ratings, tendencies, hands, ages, positions; names dropped) are in \`ECACHE/players-YYYY.json\` for the packets that join ratings (E2).
+
+**What it changes in Phase 2.** Nothing directly: every later packet can run with \`--engine=$ECACHE\` and report "engine now" from the same columns, and Phase 2's Layer 3 re-exports the new engine the same way.
+
+**Claude's defaults (A5).**
+- Season k is a new league from seed S + k (or "S:k" when S is not a number), so season k is exactly \`seasontest.js --seed=S+k\`; it is dated in year 2027 + k (B3.calendar's dates), so seasons never share a month file. \`game_pk\` is year × 10000 + the game's order of play.
+- The wrapper captures games B3.season plays with type 'regular' (the schedule and any tiebreakers, which seasontest.js also counts); no postseason games are played by \`B3.season.sim\`.
+- Player IDs are the engine's without the "p" (p524 → 524). A switch-hitter's \`stand\` is the side opposite the pitcher's hand.
+- Results map to Statcast descriptions B ball, C called_strike, S swinging_strike, F foul, X hit_into_play, H hit_by_pitch (\`type\` B, S or X; hit batters B); PA results to events (K strikeout, BB walk, HBP hit_by_pitch, 1B–HR, GO/FO/LO/PO field_out, DP grounded_into_double_play on a grounder else double_play, FC fielders_choice_out or fielders_choice, E field_error, SF sac_fly), on the PA's last pitch; batted-ball types ground/line/fly/popup to Statcast's.
+- \`sz_top\`, \`sz_bot\` are the engine's zone (B3.data.ZONE, which includes the ball's radius) less the ball's radius, so the cache's attack zones use the engine's own in-zone edge.
+- \`n_thruorder_pitcher\` is 1 + the batter's finished PAs against this pitcher in the game (the engine's familiarity count); \`at_bat_number\` counts PAs, a PA cut off by a third out on the bases ending at the half. Days since the previous game count from the last game the player batted (or pitched) in.
+- The packet asks for a JSON and a brief (packets' rule 5), so A5 writes \`tools/lib/audit/out/A5.json\` too; its one gate is the parity check.
+
+**Caveats.**
+- seasontest.js prints the league's runs but not K % or BB %; those come from the season it saves with \`--save\` (run here as its own process), summed over every batter's line as B3.stats.constants sums them.
+- Fouls carry exit speed and, on the engine's tracked fouls, launch angle; Statcast's search leaves most fouls blank, so readers should take launch angle from balls in play only.
+- \`bat_speed\` is on every swing (whiffs and fouls included); Savant's is on competitive swings only.
+- Every pitch's location is exact, so no pitch lacks a zone (MLB's cache has 0.2 % blank).
+- Engine now, not this packet's job: the engine throws more chase-zone pitches (${a.share.chase} %) and fewer waste pitches (${a.share.waste} %) than real.attack (${a.realZ.chase.share} %, ${a.realZ.waste.share} %); P4 reads this.
+- Size: \`tools/lib/audit/engine.js\` is about 200 lines and \`tools/audit.js\` grew by about 150, most of it this brief's text; within the packets' budget by logic, past it with the prose (as A3).
+- This branch starts from A3's (\`claude/amazing-edison-wkjxu7\`), which lacks main's later docs-only commit (backlog item 9, docs version 227); nothing here touches those docs.
+- The cache this brief was built from lived in this session's scratch folder (gone when the session ends); re-run the command to rebuild it (about ${Math.round(f.ms / 1000)} s a season).
+
+**Reproduce.**
+\`\`\`
+ECACHE=/some/scratch/folder   # outside the repo
+${a.cmd}
+node tools/audit.js check
+node tools/test.js
+\`\`\``;
+}
+
 const reduceCols = () => require('./lib/audit/reduce').COLUMNS;
 
 if (require.main === module) main();
