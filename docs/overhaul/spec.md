@@ -1,6 +1,6 @@
-# The ratings overhaul's spec: the rating math (DRAFT)
+# The ratings overhaul's spec: the rating math (signed off)
 
-*Status: **draft for the owner's sign-off** (the architect, Dec 11, 2026). It is written from `docs/overhaul/ledger.md` (60 gates: 21 pass, 36 fail, 3 inconclusive; every 2026 replication done by H4). Nothing in `js/core/` changes until the owner signs it off; Phase 2 (R2.0–R2.5) builds it. Numbers carry their n; "per +10" means runs a team-game when a whole lineup (or staff) gains 10 rating points (1 SD = 12.2 points), X4's unit. Section 6 holds the owner's open decisions, each with a recommendation.*
+*Status: **signed off by the owner, Dec 11, 2026** (all six decisions in section 6 as recommended: "1 yes, 2 yes, 3 yes, 4 yes, 5 yes, 6 yes"). Drafted by the architect, Dec 11. It is written from `docs/overhaul/ledger.md` (60 gates: 21 pass, 36 fail, 3 inconclusive; every 2026 replication done by H4). Nothing in `js/core/` changes until the owner signs it off; Phase 2 (R2.0–R2.5) builds it. Numbers carry their n; "per +10" means runs a team-game when a whole lineup (or staff) gains 10 rating points (1 SD = 12.2 points), X4's unit. Section 6 holds the owner's decisions.*
 
 ---
 
@@ -16,8 +16,8 @@
 | Rating | Stored? | Owns (physics) | MLB value per +10 (X4 / H1) | Ledger basis |
 |---|---|---|---|---|
 | **Raw Power** | yes | bat speed (mean and top); the Statcast collision 1.23 × bat + 0.23 × pitch; the effort cost | 0.67 [0.56, 0.79] (tier A) | B3: all four cost knobs refit to MLB (G-RP fail: `SWING.effort` about 24× too big, n 362) |
-| **Contact** (rename open, section 6.1) | yes | spatial barrel error (`contactSd`, miss distance) **and the squared-up residual** (`bat.square`, owner's choice); and, if 6.1 merges it, the temporal error | zone contact 0.16 [0.06, 0.26] + squared-up 0.41 [0.29, 0.51] (tier A together) | G-SQ pass (SB 0.51, n 362; owned by the spatial block, partial R² 0.24 vs 0.03) |
-| **Timing** | open (6.1) | temporal error (`timingSd`, `timingTop`), horizontal spray (`sprayNoise`) | −0.04 [−0.11, 0.03] (tier D); H1's 100+ PA check −1.14 runs per SD (survivorship doesn't move it) | B1: a stable trait (SB 0.78) worth about 0; H1: no edge against 95+ (whiffs per inch of error −1.23 [−1.38, −1.08] lower, n 328,553 swings) |
+| **Barrel** (was Contact; Timing merged in, 6.1) | yes | spatial barrel error (`contactSd`, miss distance) **and the squared-up residual** (`bat.square`, owner's choice); and, if 6.1 merges it, the temporal error | zone contact 0.16 [0.06, 0.26] + squared-up 0.41 [0.29, 0.51] (tier A together) | G-SQ pass (SB 0.51, n 362; owned by the spatial block, partial R² 0.24 vs 0.03) |
+| ~~Timing~~ (merged into Barrel, 6.1) | no | temporal error (`timingSd`, `timingTop`), horizontal spray (`sprayNoise`) | −0.04 [−0.11, 0.03] (tier D); H1's 100+ PA check −1.14 runs per SD (survivorship doesn't move it) | B1: a stable trait (SB 0.78) worth about 0; H1: no edge against 95+ (whiffs per inch of error −1.23 [−1.38, −1.08] lower, n 328,553 swings) |
 | **Launch** | yes | the vertical plane: LA spread, vertical where-error, popups | 0.10 [0.02, 0.18] (C) | E2: G-E2-LAUNCH inconclusive (said so); LA-spread value as a target |
 | **Bat Control** | no (display) | the rollup of Contact (+ Timing if kept) and Launch | — | charter rule 3 |
 | **Swing Path** | yes (continuous) | mean attack angle → launch angle | 0.13 [0.05, 0.20] (C); Lift +3.8 runs per 600 PA per SD (B4, n 1,107) | owner's choice: Lift slightly better, sized to MLB, costs kept; X4-SWPATH inconclusive (within-hitter 1.15 [−0.46, 4.31], n 546) so B4's size stands |
@@ -37,7 +37,7 @@
 |---|---|---|---|---|
 | **Velocity** (+ **Extension** add-on) | yes | fastball speed and extension → per-pitcher `flightMs`; the four ripples (decision window, timing window, speed separation, collision) | Velocity 0.26 [0.16, 0.38] (B; starters 0.38, n 219); Extension 0.04 [−0.06, 0.12] (D) priced only through `flightMs` | G-VELO pass (1.47 whiff points per mph within, n 286); G-VELO-engine fail: the engine's across-pitcher whiff slope 1.07 against MLB's 0.86, K slope 1.6× → re-size (R2.1); G-SEP pass: +1.73 whiff points per mph of that day's fastball on secondaries (lift 1.13, replicated) as the physical term |
 | **Movement** (display) | no | rollup of the stored movement inputs (structure: 6.6) | 0.28 [0.15, 0.37] (B) | G-MOV fail → structure B (spin is the pitcher-level factor: 0.43 of the residual variance; Ride / Break / Gyro are not pitcher-level, median cross-type |r| 0.24) |
-| **Spin** (proposed, 6.6) | yes | pitcher-level spin capacity → every pitch's break | inside Movement's 0.28 | P2 |
+| **Spin** (6.6) | yes | pitcher-level spin capacity → every pitch's break | inside Movement's 0.28 | P2 |
 | **Mastery** (per pitch) | yes | the pitch's residual shape and polish (1.6–3.6 in of break SD, year to year 0.73–0.96) | inside Movement's 0.28 | P2 |
 | **Command** | yes | one scatter (dense at the aim point, size ∝ 1 / Command); breaking ≈ off-speed, both about 7 % wider than fastballs (an upper bound) | about 0.08 (H1: walks 0.09, Location 0.06 per +10 on 100+ BF; X4's 0 was survivorship) — section 6.3 | G-SCAT fail (one scatter, not three steps); G-STUFF pass: Stuff / Location r −0.09 / −0.13 (n 289 / 277) as the engine's target |
 | **Zone intent** | hidden | each pitcher's zone % beyond mix, count and stuff (replaces Aim) | not priced (a style) | G-AIM pass: 64 % of adjusted zone % left, split-half 0.77, year to year 0.61 / 0.62 (n 289 / 172) |
@@ -61,25 +61,25 @@ Fielding as X4 measures it is worth 0.12 [0.09, 0.15] per +10 (n 371) and Framin
 - **Anchor:** 50 for a league-average regular, starter and reliever (owner's choice, item 9); roles priced by role (starters by innings and Stamina).
 - **Tiers on the player page** (display): A ≥ 0.30, B 0.15–0.30, C 0.05–0.15, D under 0.05 per +10 (X4's tiers).
 
-## 6. The owner's open decisions (each with the architect's recommendation)
+## 6. The owner's decisions (owner's choices, Dec 11; each was the architect's recommendation)
 
 ### 6.1 Timing: merged into Contact (with a new name) or kept?
-**Recommendation: merge.** Timing is a real, stable trait (SB 0.78) but worth about 0 in both seasons (−0.04 per +10, n 546) and survivorship doesn't explain it away (H1, 100+ PA); it has no edge against velocity (H1, n 328,553 swings); its main lever, squaring up, already moved to Contact. One rating then owns "barrel to ball" in space and time. To keep the texture (some hitters are early, some late), the temporal error keeps a small hidden per-player spread drawn independently (not counted in the overall). **Name:** **Barrel** ("Barrel" + "Launch" roll up into Bat Control). Other options: Feel, Touch. Velocity's timing ripple then bites through Barrel.
+**Decided (owner's choice): merge.** Timing is a real, stable trait (SB 0.78) but worth about 0 in both seasons (−0.04 per +10, n 546) and survivorship doesn't explain it away (H1, 100+ PA); it has no edge against velocity (H1, n 328,553 swings); its main lever, squaring up, already moved to Contact. One rating then owns "barrel to ball" in space and time. To keep the texture (some hitters are early, some late), the temporal error keeps a small hidden per-player spread drawn independently (not counted in the overall). **Name (owner's choice):** **Barrel** ("Barrel" + "Launch" roll up into Bat Control). Other options: Feel, Touch. Velocity's timing ripple then bites through Barrel.
 
 ### 6.2 The synergy pairs
-**Recommendation: retire all five.** None shows an interaction in MLB (0 of 5; Contact × Raw Power leans negative and its interval excludes the engine's size in the product form). The nearest miss, Speed × Baserunning (share 0.15 [−0.01, 0.29], n 546), is about the engine's own size; keeping it alone isn't worth a special case.
+**Decided (owner's choice): retire all five.** None shows an interaction in MLB (0 of 5; Contact × Raw Power leans negative and its interval excludes the engine's size in the product form). The nearest miss, Speed × Baserunning (share 0.15 [−0.01, 0.29], n 546), is about the engine's own size; keeping it alone isn't worth a special case.
 
 ### 6.3 Command's weight
-**Recommendation: about 0.08 per +10 (tier C)**, the middle of H1's two survivorship-corrected readings (walks 0.09, Location 0.06; walks' interval [0.01, 0.21] runs per 9 per SD, n 231 pitchers on 100+ BF). It is not a set weight: Command owns the scatter, and R2.5 checks the engine's measured worth lands in 0.05–0.15. X4's "about 0" (on 250+ BF) is a survivorship artifact: bad-command pitchers don't reach 250.
+**Decided (owner's choice): about 0.08 per +10 (tier C)**, the middle of H1's two survivorship-corrected readings (walks 0.09, Location 0.06; walks' interval [0.01, 0.21] runs per 9 per SD, n 231 pitchers on 100+ BF). It is not a set weight: Command owns the scatter, and R2.5 checks the engine's measured worth lands in 0.05–0.15. X4's "about 0" (on 250+ BF) is a survivorship artifact: bad-command pitchers don't reach 250.
 
 ### 6.4 The value floor
-**Recommendation: 0.05 per +10** (tier C's bottom) for every stored, counted rating, so none is a dump stat. Where MLB's own interval reaches the floor, the engine sizes that rating up to it: Baserunning (0.03 [−0.04, 0.11]), Vision (0.05), Extension (0.04, through `flightMs`). Craftiness and Stamina, which have no MLB proxy, are built to sit at or above it. Timing is gone if 6.1 merges it; otherwise it would need the floor against MLB's own reading (pushback: that would be the one rating sized against the data).
+**Decided (owner's choice): 0.05 per +10** (tier C's bottom) for every stored, counted rating, so none is a dump stat. Where MLB's own interval reaches the floor, the engine sizes that rating up to it: Baserunning (0.03 [−0.04, 0.11]), Vision (0.05), Extension (0.04, through `flightMs`). Craftiness and Stamina, which have no MLB proxy, are built to sit at or above it. Timing is gone if 6.1 merges it; otherwise it would need the floor against MLB's own reading (pushback: that would be the one rating sized against the data).
 
 ### 6.5 Flagged, not asked before: the generation's rating links
-**Recommendation: cut `GEN.hitLinks` to MLB's size** (R2.4 fits them to the stat-level target, zone contact × bat speed −0.43 to −0.59), since the physics already makes the trade-off. This changes a Session 31 owner's choice, so it needs the owner's OK.
+**Decided (owner's choice): cut `GEN.hitLinks` to MLB's size** (R2.4 fits them to the stat-level target, zone contact × bat speed −0.43 to −0.59), since the physics already makes the trade-off. This changes a Session 31 owner's choice, replacing that choice.
 
 ### 6.6 Flagged, not asked before: Movement's sub-ratings and Arm Slot's price
-Part 2 locked Movement as three pitcher-level sub-ratings (Ride, Break, Gyro) and Arm Slot priced by role. The data say otherwise: movement is pitcher-level only through **spin** (G-MOV, structure B), and slot rarity has no measurable value (G-SLOT). **Recommendation:** store **Spin** (pitcher-level) and per-pitch **Mastery**; Ride, Break and Gyro become each pitch's shape coordinates (shown on the pitch card, derived); Movement stays the display rollup. Arm Slot stays a tendency whose worth comes through the ride, sweep, approach angles and platoon split it makes, with no rarity or role premium. Both change locked Part 2 items, so they need the owner's OK.
+Part 2 locked Movement as three pitcher-level sub-ratings (Ride, Break, Gyro) and Arm Slot priced by role. The data say otherwise: movement is pitcher-level only through **spin** (G-MOV, structure B), and slot rarity has no measurable value (G-SLOT). **Decided (owner's choice):** store **Spin** (pitcher-level) and per-pitch **Mastery**; Ride, Break and Gyro become each pitch's shape coordinates (shown on the pitch card, derived); Movement stays the display rollup. Arm Slot stays a tendency whose worth comes through the ride, sweep, approach angles and platoon split it makes, with no rarity or role premium. Both replace locked Part 2 items.
 
 ## 7. Phase 3, resized
 

@@ -316,6 +316,15 @@ Packet B2 · built 2026-12-11 · commit abc1234 · manifest sha256:3f2a… · se
 - **Pitch shape stays as a hidden leftover tilt that carries value** (owner's choice, Dec 11, replacing Session 5's "a shape is value-neutral"). P5: break and approach angle explain about 74 % of a pitcher's ground-ball %; the rest is a stable style (split-half 0.48, true SD about 2.8 GB points) whose value is small and uncertain (about −0.04 to −0.14 runs per 9 per SD). Shape covers only that leftover, sized to MLB. It mirrors Lift (lift is good for hitters, so grounders are good for pitchers).
 - **The pitch-type guardrail** (Claude's default, from the owner's Baseball1 worry that four-seamers became the worst pitch): R2.5's Layer 3 must match MLB's run value per 100 pitches by pitch type (X2's tables) and the run values of ground balls, line drives, fly balls and popups, each within a band set before the run. A pitch type outside its band fails calibration (a stop, not a note). X3's VAA × attack-angle test (four-seamers up) feeds it.
 
+**Decided at the spec sign-off (Dec 11; owner's choices, all as the architect recommended; details in `docs/overhaul/spec.md` section 6):**
+- **Timing merges into Contact, renamed Barrel** (Barrel + Launch roll up into Bat Control); a small hidden early/late spread per hitter stays for texture, not counted in the overall.
+- **The five synergy pairs are retired** (G-SYN 0 of 5).
+- **Command's weight about 0.08 per +10** (tier C), checked by R2.5, not set.
+- **The value floor: 0.05 per +10** for every stored, counted rating.
+- **The generation's rating links (`GEN.hitLinks`) cut to MLB's size** (replacing Session 31's choice).
+- **Movement = Spin (pitcher-level) + per-pitch Mastery**, Ride / Break / Gyro as each pitch's derived shape; **Arm Slot has no rarity or role premium** (its worth comes through its physics). Both replace locked Part 2 items.
+- **Phase 3 shrinks** to an optional cosmetic speed state (no Form, no inning momentum, no opposition adaptation).
+
 **Claude's defaults made in this session:**
 - All three seasons pulled pitch by pitch (not 2025 alone): the columns exist in all three, and year-to-year r of pitch-level measures needs two seasons.
 - 2026 used as the confirmation season (it is complete), so no gate rests on one season's luck.

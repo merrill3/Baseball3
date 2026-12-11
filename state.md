@@ -583,6 +583,8 @@ Branch `claude/relaxed-darwin-dtdjr0` (not merged). Wave 4a (H1 Opus high; H2, H
 - **The spec draft:** `docs/overhaul/spec.md` (the rating math; Claude's draft, nothing decided). Its section 6 lists six owner's decisions, two of them flagged here for the first time because the data reverse locked Part 2 items (Movement's Ride / Break / Gyro as pitcher-level sub-ratings; Arm Slot priced by role) and one changes a Session 31 choice (the generation's rating links).
 - **Scheduled:** a check at 20:25 UTC (after the owner's usage reset) to resume any stopped packet; now moot unless something was started after this.
 
+- **Signed off (Dec 11):** the owner said yes to all six decisions in spec section 6 ("1 yes, 2 yes, 3 yes, 4 yes, 5 yes, 6 yes"); recorded in `spec.md` and `phase1-plan.md` section 9. The 20:25 UTC check was cancelled (nothing left running).
+
 ## 142. Hand-off for the next session
-Branch `claude/relaxed-darwin-dtdjr0` (not merged). Phase 1 is done. Next: the owner answers spec section 6 (six decisions), the architect folds the answers into `spec.md` and marks it signed off, then the merge into `main` with the owner's OK, then Phase 2's R2.0.
+Branch `claude/relaxed-darwin-dtdjr0` (not merged). Phase 1 is done and the spec signed off. Next: the merge into `main` with the owner's OK, then Phase 2's R2.0 (schema reset; read `docs/overhaul/spec.md` first). DESIGN.md section 10 changes in Phase 2, not before.
 
