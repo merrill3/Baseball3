@@ -34,7 +34,8 @@ const NO = OUT.length, OI = Object.fromEntries(OUT.map((o, i) => [o[0], i]));
 const ATTR = {
   velocity: 'primary fastball (most-thrown of FF, SI; else FC) speed + 1.6761 mph per foot of extension above 6.438 ft (P6), 30+ fastballs',
   movement: 'X2\'s Stuff on break: each pitch\'s Stuff with speed, extension, release height, arm angle and the speed gap at their group means, minus the group\'s intercept; runs per 100 pitches, 100+ scorable pitches',
-  slot: 'arm-slot rarity: -log density of the mean arm angle among qualified pitchers of the same hand (Gaussian KDE, 4 deg, weighted by batters faced, leave-one-out; P3\'s), standardized',
+  slot: 'arm-slot rarity: -log density of the mean arm angle among qualified pitchers of the same hand (Gaussian KDE, 4 deg, weighted by batters faced, leave-one-out; P3\'s); not standardized (terciles use ranks)',
+  stuff: 'post hoc (chosen after the pre-registered run showed Stuff on break has almost no main effect): X2\'s full Stuff per pitch (every physics term and the type\'s intercept, so arsenal mix counts), mean, runs per 100 pitches, 100+ scorable pitches; descriptive only, no verdict',
   command: 'mean of z(X2\'s Location, runs per 100 pitches) and z(- location spread in the strike-intent counts 2-0, 3-0, 3-1, 2-1: pooled within-cell SD of plate x and height from the zone middle, cells pitch type x batter side, 20+ df); the one available if the other is missing',
 };
 const SKILL = {
@@ -54,6 +55,7 @@ const CELLS = [
   ['slot', 'vision', 'strong', 'oo_chase'], ['slot', 'timing', 'moderate', 'sq'],
   ['command', 'discipline', 'strong', 'chase'], ['command', 'contact', 'moderate', 'whiff'], ['command', 'launch', 'moderate', 'sq'],
   ['velocity', 'placebo', 'none', 'whiff'],
+  ['stuff', 'contact', 'post hoc', 'whiff'], ['stuff', 'vision', 'post hoc', 'oo_chase'], ['stuff', 'launch', 'post hoc', 'sq'],
 ];
 const UNTESTABLE = [['Craftiness - pitch order', 'Discipline (strong); Timing (moderate)'], ['Craftiness - pitch tunneling', 'Vision, Bat Control (strong); Discipline, Timing (moderate)']];
 // G-MIRROR, fixed before any number was computed (Claude's default, from plan 4.4's "a real interaction").
@@ -98,7 +100,7 @@ async function season(dir, y, M, say) {
   for (const k in gfb) { const g = gfb[k], t = (g.FF || g.SI) ? ((g.FF ? g.FF[0] : 0) >= (g.SI ? g.SI[0] : 0) ? 'FF' : 'SI') : 'FC', a = g[t]; gfb[k] = { speed: a[1] / a[2], ivb: a[3] / a[4], hb: a[5] / a[6] }; }
   const P = {}, B = {}, pair = new Map(), v = new Float64Array(3 * NO);
   const M0 = M.model, fold = M0.fold_in, types = M0.types;
-  const pE = (id, hand) => (P[id] = P[id] || { bf: 0, hand, o: new Float64Array(3 * NO), fb: {}, mov: [0, 0], loc: [0, 0], arm: [0, 0], sp: {} });
+  const pE = (id, hand) => (P[id] = P[id] || { bf: 0, hand, o: new Float64Array(3 * NO), fb: {}, mov: [0, 0], stf: [0, 0], loc: [0, 0], arm: [0, 0], sp: {} });
   const bE = (id) => (B[id] = B[id] || { pa: 0, cSw: 0, o: new Float64Array(3 * NO), a: {} });
   const n = await cache.each(dir, (r) => {
     const p = pE(r.pitcher, r.p_throws), b = bE(r.batter), odd = +r.game_date.slice(8, 10) % 2 === 1;
@@ -125,6 +127,8 @@ async function season(dir, y, M, say) {
     const xr = r.stand === 'R' ? -r.plate_x : r.plate_x, zn = (r.plate_z - r.sz_bot) / (r.sz_top - r.sz_bot), q = r.balls * 3 + r.strikes;
     const brk = [NaN, r.ivb, r.hb, NaN, NaN, NaN, nn(r.release_spin_rate), NaN, r.ivb - nn(fb.ivb), r.hb - nn(fb.hb)];
     const s1 = X2.scoreRaw(M0, g, brk, xr, zn, q), s0 = G.stuff.coef[0];
+    const all = [r.release_speed, r.ivb, r.hb, nn(r.release_extension), nn(r.release_pos_z), nn(r.arm_angle), nn(r.release_spin_rate), r.release_speed - nn(fb.speed), r.ivb - nn(fb.ivb), r.hb - nn(fb.hb)];
+    p.stf[0]++; p.stf[1] += 100 * X2.scoreRaw(M0, g, all, xr, zn, q).stuff;
     p.mov[0]++; p.mov[1] += 100 * (s1.stuff - s0); p.loc[0]++; p.loc[1] += 100 * s1.location;
   }, { years: [y], cols: COLS });
   say(y + ': ' + n + ' pitches, ' + Object.keys(P).length + ' pitchers, ' + Object.keys(B).length + ' batters, ' + pair.size + ' even-date pairs');
@@ -134,12 +138,13 @@ async function season(dir, y, M, say) {
 // Proxies per qualified player (pitchers 250+ batters faced; batters 250+ PA or 300+ competitive swings, B1's rule).
 function proxies(D) {
   const pid = Object.keys(D.P).filter((id) => D.P[id].bf >= 250), bid = Object.keys(D.B).filter((id) => D.B[id].pa >= 250 || D.B[id].cSw >= 300);
-  const A = { velocity: {}, movement: {}, slot: {}, command: {} }, Sk = { timing: {}, contact: {}, launch: {}, vision: {}, discipline: {}, placebo: {} };
+  const A = { velocity: {}, movement: {}, stuff: {}, slot: {}, command: {} }, Sk = { timing: {}, contact: {}, launch: {}, vision: {}, discipline: {}, placebo: {} };
   const loc = {}, spr = {};
   for (const id of pid) {
     const p = D.P[id], t = (p.fb.FF || p.fb.SI) ? ((p.fb.FF ? p.fb.FF[0] : 0) >= (p.fb.SI ? p.fb.SI[0] : 0) ? 'FF' : 'SI') : p.fb.FC ? 'FC' : null, f = t && p.fb[t];
     A.velocity[id] = f && f[0] >= 30 ? f[1] / f[0] + (f[2] >= 30 ? EXT_MPH * (f[3] / f[2] - EXT0) : 0) : NaN;
     A.movement[id] = p.mov[0] >= 100 ? p.mov[1] / p.mov[0] : NaN;
+    A.stuff[id] = p.stf[0] >= 100 ? p.stf[1] / p.stf[0] : NaN;
     loc[id] = p.loc[0] >= 100 ? p.loc[1] / p.loc[0] : NaN;
     let ss = 0, nn = 0, nc = 0; for (const c of Object.values(p.sp)) { if (c[0] < 2) continue; ss += c[2] - c[1] * c[1] / c[0] + c[4] - c[3] * c[3] / c[0]; nn += c[0]; nc++; }
     spr[id] = nn - nc >= 20 ? Math.sqrt(ss / (2 * (nn - nc))) : NaN;
