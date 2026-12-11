@@ -1,0 +1,3692 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "P3",
+  "title": "Arm slot",
+  "built": "2026-12-11",
+  "code": {
+    "commit": "df3e7de",
+    "command": "node tools/audit.js run P3 --cache=$CACHE"
+  },
+  "inputs": {
+    "sets": [
+      "sc2024",
+      "sc2025",
+      "sc2026",
+      "lb"
+    ],
+    "manifest": "sha256:d99d327620f3395044255b2a7d6f5238a2dac73611e903f7ec8841f6d7aa8c4e",
+    "seed": 20261213,
+    "reps": 1000
+  },
+  "populations": [
+    {
+      "id": "ps2025",
+      "unit": "pitcher-season",
+      "filter": "2025, 250+ batters faced and a finite arm angle",
+      "n": 289
+    },
+    {
+      "id": "sp2025",
+      "unit": "pitcher-season",
+      "filter": "2025, starters (games started >= half of appearances), 250+ BF",
+      "n": 171
+    },
+    {
+      "id": "rp2025",
+      "unit": "pitcher-season",
+      "filter": "2025, relievers, 250+ BF",
+      "n": 118
+    },
+    {
+      "id": "pit2025",
+      "unit": "pitch",
+      "filter": "2025, pitches of the 250+ BF pitchers in the eight types with 100+ of the type, location and run value present",
+      "n": 485452
+    },
+    {
+      "id": "ps2026",
+      "unit": "pitcher-season",
+      "filter": "2026, 250+ batters faced and a finite arm angle",
+      "n": 277
+    },
+    {
+      "id": "sp2026",
+      "unit": "pitcher-season",
+      "filter": "2026, starters (games started >= half of appearances), 250+ BF",
+      "n": 167
+    },
+    {
+      "id": "rp2026",
+      "unit": "pitcher-season",
+      "filter": "2026, relievers, 250+ BF",
+      "n": 110
+    },
+    {
+      "id": "pit2026",
+      "unit": "pitch",
+      "filter": "2026, pitches of the 250+ BF pitchers in the eight types with 100+ of the type, location and run value present",
+      "n": 486792
+    },
+    {
+      "id": "ps2024",
+      "unit": "pitcher-season",
+      "filter": "2024, 250+ BF and a finite arm angle",
+      "n": 277
+    }
+  ],
+  "metrics": {
+    "arm_stability": {
+      "def": "pitcher-season mean arm angle, year to year, 250+ BF both seasons",
+      "unit": "deg",
+      "y2y": [
+        {
+          "from": 2024,
+          "to": 2025,
+          "r": 0.98,
+          "n": 163,
+          "ci": [
+            0.961,
+            0.988
+          ]
+        },
+        {
+          "from": 2025,
+          "to": 2026,
+          "r": 0.972,
+          "n": 172,
+          "ci": [
+            0.943,
+            0.986
+          ]
+        }
+      ]
+    },
+    "arm_parity": {
+      "def": "my pitcher-season mean arm angle against the arm-angle leaderboard",
+      "unit": "deg",
+      "rows": {
+        "2024": {
+          "r": 1,
+          "n": 268,
+          "mad": 0
+        },
+        "2025": {
+          "r": 1,
+          "n": 280,
+          "mad": 0
+        },
+        "2026": {
+          "r": 1,
+          "n": 271,
+          "mad": 0
+        }
+      }
+    },
+    "oos_r2": {
+      "def": "run-value model fitted on odd days, R2 on even days, with and without rarity",
+      "unit": "R2",
+      "rows": {
+        "2025": {
+          "n": 250527,
+          "with": 0.009095,
+          "without": 0.009094
+        },
+        "2026": {
+          "n": 243280,
+          "with": 0.009827,
+          "without": 0.009831
+        }
+      }
+    }
+  },
+  "relations": [
+    {
+      "id": "rv_all_2025",
+      "season": 2025,
+      "role": "all",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 485452,
+      "clusters": 289,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0.001,
+          "ci": [
+            0,
+            0.001
+          ],
+          "n": 485452,
+          "per100": 0.051,
+          "per100_ci": [
+            -0.049,
+            0.148
+          ],
+          "runs9": 0.076,
+          "runs9_ci": [
+            -0.073,
+            0.22
+          ]
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0.002,
+          "ci": [
+            0.001,
+            0.003
+          ],
+          "n": 485452,
+          "per100": 0.16,
+          "per100_ci": [
+            0.072,
+            0.254
+          ],
+          "runs9": 0.238,
+          "runs9_ci": [
+            0.107,
+            0.377
+          ]
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.003,
+          "ci": [
+            0.002,
+            0.004
+          ],
+          "n": 485452,
+          "per100": 0.333,
+          "per100_ci": [
+            0.244,
+            0.418
+          ],
+          "runs9": 0.494,
+          "runs9_ci": [
+            0.362,
+            0.621
+          ]
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.002,
+          "ci": [
+            0,
+            0.003
+          ],
+          "n": 485452,
+          "per100": 0.203,
+          "per100_ci": [
+            0.047,
+            0.34
+          ],
+          "runs9": 0.301,
+          "runs9_ci": [
+            0.069,
+            0.504
+          ]
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.002,
+          "ci": [
+            -0.003,
+            -0.001
+          ],
+          "n": 485452,
+          "per100": -0.174,
+          "per100_ci": [
+            -0.265,
+            -0.085
+          ],
+          "runs9": -0.258,
+          "runs9_ci": [
+            -0.394,
+            -0.127
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wh_all_2025",
+      "season": 2025,
+      "role": "all",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples",
+      "y": "whiff per swing, logistic",
+      "n": 233667,
+      "clusters": 289,
+      "mfx": 0.155,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0.005,
+          "ci": [
+            -0.025,
+            0.036
+          ],
+          "n": 233667,
+          "per100": 0.074,
+          "per100_ci": [
+            -0.384,
+            0.552
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0.041,
+          "ci": [
+            0.017,
+            0.065
+          ],
+          "n": 233667,
+          "per100": 0.638,
+          "per100_ci": [
+            0.258,
+            1.014
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.079,
+          "ci": [
+            0.057,
+            0.098
+          ],
+          "n": 233667,
+          "per100": 1.221,
+          "per100_ci": [
+            0.887,
+            1.523
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.163,
+          "ci": [
+            0.116,
+            0.213
+          ],
+          "n": 233667,
+          "per100": 2.537,
+          "per100_ci": [
+            1.808,
+            3.311
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.048,
+          "ci": [
+            -0.078,
+            -0.021
+          ],
+          "n": 233667,
+          "per100": -0.753,
+          "per100_ci": [
+            -1.212,
+            -0.323
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        }
+      ]
+    },
+    {
+      "id": "rvT_all_2025",
+      "season": 2025,
+      "role": "all",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples; coefficients are rarity at TTO 1 (rar1), at TTO 2 (rar2), at TTO 3+ (rar3) and the interactions (d2, d3)",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 485452,
+      "clusters": 289,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rar1",
+          "b": 0,
+          "ci": [
+            -0.001,
+            0.001
+          ],
+          "n": 485452,
+          "per100": 0.031,
+          "per100_ci": [
+            -0.086,
+            0.145
+          ],
+          "runs9": 0.046,
+          "runs9_ci": [
+            -0.127,
+            0.215
+          ]
+        },
+        {
+          "x": "rar2",
+          "b": 0,
+          "ci": [
+            -0.002,
+            0.002
+          ],
+          "n": 485452,
+          "per100": -0.019,
+          "per100_ci": [
+            -0.232,
+            0.159
+          ],
+          "runs9": -0.029,
+          "runs9_ci": [
+            -0.344,
+            0.236
+          ]
+        },
+        {
+          "x": "rar3",
+          "b": 0.002,
+          "ci": [
+            -0.001,
+            0.005
+          ],
+          "n": 485452,
+          "per100": 0.19,
+          "per100_ci": [
+            -0.068,
+            0.463
+          ],
+          "runs9": 0.282,
+          "runs9_ci": [
+            -0.101,
+            0.688
+          ]
+        },
+        {
+          "x": "d2",
+          "b": -0.001,
+          "ci": [
+            -0.003,
+            0.001
+          ],
+          "n": 485452,
+          "per100": -0.05,
+          "per100_ci": [
+            -0.253,
+            0.146
+          ],
+          "runs9": -0.075,
+          "runs9_ci": [
+            -0.376,
+            0.216
+          ]
+        },
+        {
+          "x": "d3",
+          "b": 0.002,
+          "ci": [
+            -0.001,
+            0.004
+          ],
+          "n": 485452,
+          "per100": 0.159,
+          "per100_ci": [
+            -0.083,
+            0.439
+          ],
+          "runs9": 0.237,
+          "runs9_ci": [
+            -0.123,
+            0.651
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whT_all_2025",
+      "season": 2025,
+      "role": "all",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples; coefficients are rarity at TTO 1 (rar1), at TTO 2 (rar2), at TTO 3+ (rar3) and the interactions (d2, d3)",
+      "y": "whiff per swing, logistic",
+      "n": 233667,
+      "clusters": 289,
+      "mfx": 0.155,
+      "coef": [
+        {
+          "x": "rar1",
+          "b": -0.007,
+          "ci": [
+            -0.039,
+            0.028
+          ],
+          "n": 233667,
+          "per100": -0.103,
+          "per100_ci": [
+            -0.608,
+            0.441
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "rar2",
+          "b": 0.022,
+          "ci": [
+            -0.028,
+            0.069
+          ],
+          "n": 233667,
+          "per100": 0.349,
+          "per100_ci": [
+            -0.432,
+            1.075
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "rar3",
+          "b": -0.011,
+          "ci": [
+            -0.079,
+            0.043
+          ],
+          "n": 233667,
+          "per100": -0.175,
+          "per100_ci": [
+            -1.231,
+            0.667
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "d2",
+          "b": 0.029,
+          "ci": [
+            -0.02,
+            0.077
+          ],
+          "n": 233667,
+          "per100": 0.452,
+          "per100_ci": [
+            -0.314,
+            1.188
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "d3",
+          "b": -0.005,
+          "ci": [
+            -0.075,
+            0.054
+          ],
+          "n": 233667,
+          "per100": -0.072,
+          "per100_ci": [
+            -1.165,
+            0.84
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        }
+      ]
+    },
+    {
+      "id": "variant_pooled_2025",
+      "season": 2025,
+      "role": "all",
+      "method": "variant pooled, run value, cluster bootstrap",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 485452,
+      "clusters": 289,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0,
+          "ci": [
+            -0.001,
+            0.001
+          ],
+          "n": 485452,
+          "per100": 0.044,
+          "per100_ci": [
+            -0.058,
+            0.148
+          ],
+          "runs9": 0.066,
+          "runs9_ci": [
+            -0.086,
+            0.22
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variant_arm_ctrl_2025",
+      "season": 2025,
+      "role": "all",
+      "method": "variant arm_ctrl, run value, cluster bootstrap",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 485452,
+      "clusters": 289,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0,
+          "ci": [
+            -0.003,
+            0.004
+          ],
+          "n": 485452,
+          "per100": -0.035,
+          "per100_ci": [
+            -0.264,
+            0.37
+          ],
+          "runs9": -0.051,
+          "runs9_ci": [
+            -0.393,
+            0.55
+          ]
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0.002,
+          "ci": [
+            0.001,
+            0.003
+          ],
+          "n": 485452,
+          "per100": 0.173,
+          "per100_ci": [
+            0.083,
+            0.251
+          ],
+          "runs9": 0.257,
+          "runs9_ci": [
+            0.123,
+            0.373
+          ]
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.003,
+          "ci": [
+            0.002,
+            0.004
+          ],
+          "n": 485452,
+          "per100": 0.334,
+          "per100_ci": [
+            0.243,
+            0.42
+          ],
+          "runs9": 0.496,
+          "runs9_ci": [
+            0.36,
+            0.624
+          ]
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.002,
+          "ci": [
+            0,
+            0.004
+          ],
+          "n": 485452,
+          "per100": 0.192,
+          "per100_ci": [
+            0.033,
+            0.378
+          ],
+          "runs9": 0.284,
+          "runs9_ci": [
+            0.049,
+            0.561
+          ]
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.002,
+          "ci": [
+            -0.003,
+            -0.001
+          ],
+          "n": 485452,
+          "per100": -0.173,
+          "per100_ci": [
+            -0.266,
+            -0.081
+          ],
+          "runs9": -0.258,
+          "runs9_ci": [
+            -0.395,
+            -0.12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variant_alone_2025",
+      "season": 2025,
+      "role": "all",
+      "method": "variant alone, run value, cluster bootstrap",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 485452,
+      "clusters": 289,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0,
+          "ci": [
+            -0.001,
+            0.001
+          ],
+          "n": 485452,
+          "per100": 0.037,
+          "per100_ci": [
+            -0.064,
+            0.135
+          ],
+          "runs9": 0.055,
+          "runs9_ci": [
+            -0.094,
+            0.201
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rv_sp_2025",
+      "season": 2025,
+      "role": "sp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 356779,
+      "clusters": 171,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0.001,
+          "ci": [
+            -0.001,
+            0.002
+          ],
+          "n": 356779,
+          "per100": 0.072,
+          "per100_ci": [
+            -0.112,
+            0.241
+          ],
+          "runs9": 0.106,
+          "runs9_ci": [
+            -0.167,
+            0.357
+          ]
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0.002,
+          "ci": [
+            0.001,
+            0.003
+          ],
+          "n": 356779,
+          "per100": 0.195,
+          "per100_ci": [
+            0.084,
+            0.313
+          ],
+          "runs9": 0.289,
+          "runs9_ci": [
+            0.125,
+            0.465
+          ]
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.004,
+          "ci": [
+            0.003,
+            0.005
+          ],
+          "n": 356779,
+          "per100": 0.376,
+          "per100_ci": [
+            0.258,
+            0.48
+          ],
+          "runs9": 0.557,
+          "runs9_ci": [
+            0.383,
+            0.713
+          ]
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.001,
+          "ci": [
+            -0.001,
+            0.003
+          ],
+          "n": 356779,
+          "per100": 0.074,
+          "per100_ci": [
+            -0.116,
+            0.273
+          ],
+          "runs9": 0.109,
+          "runs9_ci": [
+            -0.171,
+            0.405
+          ]
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.002,
+          "ci": [
+            -0.003,
+            -0.001
+          ],
+          "n": 356779,
+          "per100": -0.203,
+          "per100_ci": [
+            -0.315,
+            -0.086
+          ],
+          "runs9": -0.301,
+          "runs9_ci": [
+            -0.467,
+            -0.127
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wh_sp_2025",
+      "season": 2025,
+      "role": "sp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples",
+      "y": "whiff per swing, logistic",
+      "n": 171483,
+      "clusters": 171,
+      "mfx": 0.153,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0.017,
+          "ci": [
+            -0.03,
+            0.061
+          ],
+          "n": 171483,
+          "per100": 0.256,
+          "per100_ci": [
+            -0.466,
+            0.932
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0.043,
+          "ci": [
+            0.009,
+            0.076
+          ],
+          "n": 171483,
+          "per100": 0.664,
+          "per100_ci": [
+            0.142,
+            1.156
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.085,
+          "ci": [
+            0.061,
+            0.108
+          ],
+          "n": 171483,
+          "per100": 1.292,
+          "per100_ci": [
+            0.936,
+            1.656
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.142,
+          "ci": [
+            0.085,
+            0.204
+          ],
+          "n": 171483,
+          "per100": 2.172,
+          "per100_ci": [
+            1.296,
+            3.112
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.06,
+          "ci": [
+            -0.092,
+            -0.029
+          ],
+          "n": 171483,
+          "per100": -0.91,
+          "per100_ci": [
+            -1.401,
+            -0.445
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        }
+      ]
+    },
+    {
+      "id": "rvT_sp_2025",
+      "season": 2025,
+      "role": "sp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples; coefficients are rarity at TTO 1 (rar1), at TTO 2 (rar2), at TTO 3+ (rar3) and the interactions (d2, d3)",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 356779,
+      "clusters": 171,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rar1",
+          "b": 0.001,
+          "ci": [
+            -0.001,
+            0.003
+          ],
+          "n": 356779,
+          "per100": 0.094,
+          "per100_ci": [
+            -0.145,
+            0.309
+          ],
+          "runs9": 0.139,
+          "runs9_ci": [
+            -0.216,
+            0.459
+          ]
+        },
+        {
+          "x": "rar2",
+          "b": 0,
+          "ci": [
+            -0.002,
+            0.002
+          ],
+          "n": 356779,
+          "per100": -0.03,
+          "per100_ci": [
+            -0.224,
+            0.163
+          ],
+          "runs9": -0.044,
+          "runs9_ci": [
+            -0.333,
+            0.242
+          ]
+        },
+        {
+          "x": "rar3",
+          "b": 0.002,
+          "ci": [
+            0,
+            0.005
+          ],
+          "n": 356779,
+          "per100": 0.204,
+          "per100_ci": [
+            -0.034,
+            0.459
+          ],
+          "runs9": 0.303,
+          "runs9_ci": [
+            -0.05,
+            0.681
+          ]
+        },
+        {
+          "x": "d2",
+          "b": -0.001,
+          "ci": [
+            -0.003,
+            0.001
+          ],
+          "n": 356779,
+          "per100": -0.123,
+          "per100_ci": [
+            -0.349,
+            0.108
+          ],
+          "runs9": -0.183,
+          "runs9_ci": [
+            -0.518,
+            0.161
+          ]
+        },
+        {
+          "x": "d3",
+          "b": 0.001,
+          "ci": [
+            -0.001,
+            0.004
+          ],
+          "n": 356779,
+          "per100": 0.11,
+          "per100_ci": [
+            -0.128,
+            0.368
+          ],
+          "runs9": 0.164,
+          "runs9_ci": [
+            -0.19,
+            0.547
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whT_sp_2025",
+      "season": 2025,
+      "role": "sp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples; coefficients are rarity at TTO 1 (rar1), at TTO 2 (rar2), at TTO 3+ (rar3) and the interactions (d2, d3)",
+      "y": "whiff per swing, logistic",
+      "n": 171483,
+      "clusters": 171,
+      "mfx": 0.153,
+      "coef": [
+        {
+          "x": "rar1",
+          "b": 0.026,
+          "ci": [
+            -0.032,
+            0.075
+          ],
+          "n": 171483,
+          "per100": 0.397,
+          "per100_ci": [
+            -0.483,
+            1.139
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "rar2",
+          "b": 0.024,
+          "ci": [
+            -0.031,
+            0.073
+          ],
+          "n": 171483,
+          "per100": 0.359,
+          "per100_ci": [
+            -0.471,
+            1.112
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "rar3",
+          "b": -0.016,
+          "ci": [
+            -0.079,
+            0.039
+          ],
+          "n": 171483,
+          "per100": -0.251,
+          "per100_ci": [
+            -1.208,
+            0.591
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "d2",
+          "b": -0.002,
+          "ci": [
+            -0.035,
+            0.027
+          ],
+          "n": 171483,
+          "per100": -0.038,
+          "per100_ci": [
+            -0.532,
+            0.418
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "d3",
+          "b": -0.042,
+          "ci": [
+            -0.103,
+            0.013
+          ],
+          "n": 171483,
+          "per100": -0.648,
+          "per100_ci": [
+            -1.577,
+            0.196
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        }
+      ]
+    },
+    {
+      "id": "rv_rp_2025",
+      "season": 2025,
+      "role": "rp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 128673,
+      "clusters": 118,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": -0.001,
+          "ci": [
+            -0.002,
+            0
+          ],
+          "n": 128673,
+          "per100": -0.088,
+          "per100_ci": [
+            -0.195,
+            0.023
+          ],
+          "runs9": -0.131,
+          "runs9_ci": [
+            -0.289,
+            0.035
+          ]
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0,
+          "ci": [
+            -0.001,
+            0.001
+          ],
+          "n": 128673,
+          "per100": 0.012,
+          "per100_ci": [
+            -0.097,
+            0.134
+          ],
+          "runs9": 0.019,
+          "runs9_ci": [
+            -0.145,
+            0.199
+          ]
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.002,
+          "ci": [
+            0.001,
+            0.004
+          ],
+          "n": 128673,
+          "per100": 0.24,
+          "per100_ci": [
+            0.094,
+            0.422
+          ],
+          "runs9": 0.357,
+          "runs9_ci": [
+            0.139,
+            0.627
+          ]
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.005,
+          "ci": [
+            0.003,
+            0.007
+          ],
+          "n": 128673,
+          "per100": 0.521,
+          "per100_ci": [
+            0.294,
+            0.744
+          ],
+          "runs9": 0.773,
+          "runs9_ci": [
+            0.437,
+            1.105
+          ]
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.001,
+          "ci": [
+            -0.003,
+            0
+          ],
+          "n": 128673,
+          "per100": -0.137,
+          "per100_ci": [
+            -0.31,
+            0.022
+          ],
+          "runs9": -0.203,
+          "runs9_ci": [
+            -0.46,
+            0.032
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wh_rp_2025",
+      "season": 2025,
+      "role": "rp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples",
+      "y": "whiff per swing, logistic",
+      "n": 62184,
+      "clusters": 118,
+      "mfx": 0.162,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": -0.027,
+          "ci": [
+            -0.065,
+            0.015
+          ],
+          "n": 62184,
+          "per100": -0.436,
+          "per100_ci": [
+            -1.055,
+            0.249
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0.013,
+          "ci": [
+            -0.028,
+            0.051
+          ],
+          "n": 62184,
+          "per100": 0.213,
+          "per100_ci": [
+            -0.456,
+            0.825
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.064,
+          "ci": [
+            0.026,
+            0.109
+          ],
+          "n": 62184,
+          "per100": 1.033,
+          "per100_ci": [
+            0.415,
+            1.772
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.206,
+          "ci": [
+            0.131,
+            0.304
+          ],
+          "n": 62184,
+          "per100": 3.34,
+          "per100_ci": [
+            2.122,
+            4.93
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.027,
+          "ci": [
+            -0.085,
+            0.022
+          ],
+          "n": 62184,
+          "per100": -0.445,
+          "per100_ci": [
+            -1.373,
+            0.349
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        }
+      ]
+    },
+    {
+      "id": "rvT_rp_2025",
+      "season": 2025,
+      "role": "rp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples; coefficients are rarity at TTO 1 (rar1), at TTO 2 (rar2), at TTO 3+ (rar3) and the interactions (d2, d3)",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 128673,
+      "clusters": 118,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rar1",
+          "b": -0.001,
+          "ci": [
+            -0.002,
+            0
+          ],
+          "n": 128673,
+          "per100": -0.102,
+          "per100_ci": [
+            -0.196,
+            0.013
+          ],
+          "runs9": -0.151,
+          "runs9_ci": [
+            -0.292,
+            0.019
+          ]
+        },
+        {
+          "x": "rar2",
+          "b": 0.002,
+          "ci": [
+            -0.013,
+            0.007
+          ],
+          "n": 128673,
+          "per100": 0.193,
+          "per100_ci": [
+            -1.252,
+            0.686
+          ],
+          "runs9": 0.287,
+          "runs9_ci": [
+            -1.859,
+            1.019
+          ]
+        },
+        {
+          "x": "rar3",
+          "b": -0.002,
+          "ci": [
+            -0.043,
+            0.047
+          ],
+          "n": 128673,
+          "per100": -0.152,
+          "per100_ci": [
+            -4.257,
+            4.704
+          ],
+          "runs9": -0.226,
+          "runs9_ci": [
+            -6.321,
+            6.984
+          ]
+        },
+        {
+          "x": "d2",
+          "b": 0.003,
+          "ci": [
+            -0.012,
+            0.008
+          ],
+          "n": 128673,
+          "per100": 0.295,
+          "per100_ci": [
+            -1.16,
+            0.765
+          ],
+          "runs9": 0.438,
+          "runs9_ci": [
+            -1.722,
+            1.135
+          ]
+        },
+        {
+          "x": "d3",
+          "b": -0.001,
+          "ci": [
+            -0.042,
+            0.049
+          ],
+          "n": 128673,
+          "per100": -0.051,
+          "per100_ci": [
+            -4.193,
+            4.856
+          ],
+          "runs9": -0.075,
+          "runs9_ci": [
+            -6.225,
+            7.21
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whT_rp_2025",
+      "season": 2025,
+      "role": "rp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples; coefficients are rarity at TTO 1 (rar1), at TTO 2 (rar2), at TTO 3+ (rar3) and the interactions (d2, d3)",
+      "y": "whiff per swing, logistic",
+      "n": 62184,
+      "clusters": 118,
+      "mfx": 0.162,
+      "coef": [
+        {
+          "x": "rar1",
+          "b": -0.032,
+          "ci": [
+            -0.07,
+            0.012
+          ],
+          "n": 62184,
+          "per100": -0.52,
+          "per100_ci": [
+            -1.135,
+            0.19
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "rar2",
+          "b": 0.057,
+          "ci": [
+            -0.037,
+            0.218
+          ],
+          "n": 62184,
+          "per100": 0.929,
+          "per100_ci": [
+            -0.592,
+            3.538
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "rar3",
+          "b": 0.406,
+          "ci": [
+            -0.77,
+            1.122
+          ],
+          "n": 62184,
+          "per100": 6.584,
+          "per100_ci": [
+            -12.471,
+            18.179
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "d2",
+          "b": 0.089,
+          "ci": [
+            -0.007,
+            0.248
+          ],
+          "n": 62184,
+          "per100": 1.449,
+          "per100_ci": [
+            -0.117,
+            4.01
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "d3",
+          "b": 0.438,
+          "ci": [
+            -0.754,
+            1.171
+          ],
+          "n": 62184,
+          "per100": 7.104,
+          "per100_ci": [
+            -12.223,
+            18.964
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        }
+      ]
+    },
+    {
+      "id": "rv_all_2026",
+      "season": 2026,
+      "role": "all",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 486792,
+      "clusters": 277,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0.001,
+          "ci": [
+            0,
+            0.002
+          ],
+          "n": 486792,
+          "per100": 0.086,
+          "per100_ci": [
+            -0.016,
+            0.169
+          ],
+          "runs9": 0.129,
+          "runs9_ci": [
+            -0.023,
+            0.253
+          ]
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0.003,
+          "ci": [
+            0.002,
+            0.004
+          ],
+          "n": 486792,
+          "per100": 0.263,
+          "per100_ci": [
+            0.182,
+            0.352
+          ],
+          "runs9": 0.393,
+          "runs9_ci": [
+            0.272,
+            0.526
+          ]
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.003,
+          "ci": [
+            0.003,
+            0.004
+          ],
+          "n": 486792,
+          "per100": 0.341,
+          "per100_ci": [
+            0.256,
+            0.431
+          ],
+          "runs9": 0.51,
+          "runs9_ci": [
+            0.383,
+            0.644
+          ]
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.002,
+          "ci": [
+            0,
+            0.003
+          ],
+          "n": 486792,
+          "per100": 0.186,
+          "per100_ci": [
+            0.048,
+            0.317
+          ],
+          "runs9": 0.278,
+          "runs9_ci": [
+            0.072,
+            0.474
+          ]
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.002,
+          "ci": [
+            -0.003,
+            -0.002
+          ],
+          "n": 486792,
+          "per100": -0.244,
+          "per100_ci": [
+            -0.333,
+            -0.158
+          ],
+          "runs9": -0.364,
+          "runs9_ci": [
+            -0.498,
+            -0.237
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wh_all_2026",
+      "season": 2026,
+      "role": "all",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples",
+      "y": "whiff per swing, logistic",
+      "n": 234067,
+      "clusters": 277,
+      "mfx": 0.155,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0.019,
+          "ci": [
+            -0.005,
+            0.042
+          ],
+          "n": 234067,
+          "per100": 0.294,
+          "per100_ci": [
+            -0.076,
+            0.652
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0.082,
+          "ci": [
+            0.055,
+            0.11
+          ],
+          "n": 234067,
+          "per100": 1.268,
+          "per100_ci": [
+            0.858,
+            1.697
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.124,
+          "ci": [
+            0.102,
+            0.145
+          ],
+          "n": 234067,
+          "per100": 1.914,
+          "per100_ci": [
+            1.581,
+            2.25
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.16,
+          "ci": [
+            0.115,
+            0.209
+          ],
+          "n": 234067,
+          "per100": 2.473,
+          "per100_ci": [
+            1.787,
+            3.233
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.09,
+          "ci": [
+            -0.116,
+            -0.067
+          ],
+          "n": 234067,
+          "per100": -1.39,
+          "per100_ci": [
+            -1.787,
+            -1.031
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        }
+      ]
+    },
+    {
+      "id": "rvT_all_2026",
+      "season": 2026,
+      "role": "all",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples; coefficients are rarity at TTO 1 (rar1), at TTO 2 (rar2), at TTO 3+ (rar3) and the interactions (d2, d3)",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 486792,
+      "clusters": 277,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rar1",
+          "b": 0.001,
+          "ci": [
+            0,
+            0.002
+          ],
+          "n": 486792,
+          "per100": 0.113,
+          "per100_ci": [
+            0.014,
+            0.194
+          ],
+          "runs9": 0.168,
+          "runs9_ci": [
+            0.02,
+            0.291
+          ]
+        },
+        {
+          "x": "rar2",
+          "b": 0,
+          "ci": [
+            -0.002,
+            0.002
+          ],
+          "n": 486792,
+          "per100": 0.022,
+          "per100_ci": [
+            -0.169,
+            0.162
+          ],
+          "runs9": 0.033,
+          "runs9_ci": [
+            -0.253,
+            0.242
+          ]
+        },
+        {
+          "x": "rar3",
+          "b": 0,
+          "ci": [
+            -0.002,
+            0.003
+          ],
+          "n": 486792,
+          "per100": -0.002,
+          "per100_ci": [
+            -0.227,
+            0.315
+          ],
+          "runs9": -0.003,
+          "runs9_ci": [
+            -0.34,
+            0.472
+          ]
+        },
+        {
+          "x": "d2",
+          "b": -0.001,
+          "ci": [
+            -0.003,
+            0.001
+          ],
+          "n": 486792,
+          "per100": -0.091,
+          "per100_ci": [
+            -0.284,
+            0.058
+          ],
+          "runs9": -0.136,
+          "runs9_ci": [
+            -0.425,
+            0.086
+          ]
+        },
+        {
+          "x": "d3",
+          "b": -0.001,
+          "ci": [
+            -0.004,
+            0.002
+          ],
+          "n": 486792,
+          "per100": -0.115,
+          "per100_ci": [
+            -0.359,
+            0.223
+          ],
+          "runs9": -0.171,
+          "runs9_ci": [
+            -0.537,
+            0.333
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whT_all_2026",
+      "season": 2026,
+      "role": "all",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples; coefficients are rarity at TTO 1 (rar1), at TTO 2 (rar2), at TTO 3+ (rar3) and the interactions (d2, d3)",
+      "y": "whiff per swing, logistic",
+      "n": 234067,
+      "clusters": 277,
+      "mfx": 0.154,
+      "coef": [
+        {
+          "x": "rar1",
+          "b": 0.005,
+          "ci": [
+            -0.022,
+            0.04
+          ],
+          "n": 234067,
+          "per100": 0.072,
+          "per100_ci": [
+            -0.333,
+            0.612
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "rar2",
+          "b": 0.025,
+          "ci": [
+            -0.007,
+            0.054
+          ],
+          "n": 234067,
+          "per100": 0.391,
+          "per100_ci": [
+            -0.111,
+            0.832
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "rar3",
+          "b": 0.049,
+          "ci": [
+            0.006,
+            0.101
+          ],
+          "n": 234067,
+          "per100": 0.757,
+          "per100_ci": [
+            0.091,
+            1.558
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "d2",
+          "b": 0.021,
+          "ci": [
+            -0.017,
+            0.055
+          ],
+          "n": 234067,
+          "per100": 0.319,
+          "per100_ci": [
+            -0.265,
+            0.856
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "d3",
+          "b": 0.044,
+          "ci": [
+            -0.004,
+            0.098
+          ],
+          "n": 234067,
+          "per100": 0.685,
+          "per100_ci": [
+            -0.068,
+            1.509
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        }
+      ]
+    },
+    {
+      "id": "variant_pooled_2026",
+      "season": 2026,
+      "role": "all",
+      "method": "variant pooled, run value, cluster bootstrap",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 486792,
+      "clusters": 277,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0.001,
+          "ci": [
+            0,
+            0.002
+          ],
+          "n": 486792,
+          "per100": 0.091,
+          "per100_ci": [
+            -0.001,
+            0.171
+          ],
+          "runs9": 0.136,
+          "runs9_ci": [
+            -0.002,
+            0.256
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variant_arm_ctrl_2026",
+      "season": 2026,
+      "role": "all",
+      "method": "variant arm_ctrl, run value, cluster bootstrap",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 486792,
+      "clusters": 277,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0.001,
+          "ci": [
+            -0.003,
+            0.002
+          ],
+          "n": 486792,
+          "per100": 0.051,
+          "per100_ci": [
+            -0.271,
+            0.23
+          ],
+          "runs9": 0.077,
+          "runs9_ci": [
+            -0.405,
+            0.343
+          ]
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0.002,
+          "ci": [
+            0.002,
+            0.003
+          ],
+          "n": 486792,
+          "per100": 0.247,
+          "per100_ci": [
+            0.162,
+            0.331
+          ],
+          "runs9": 0.369,
+          "runs9_ci": [
+            0.242,
+            0.495
+          ]
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.003,
+          "ci": [
+            0.002,
+            0.004
+          ],
+          "n": 486792,
+          "per100": 0.332,
+          "per100_ci": [
+            0.248,
+            0.414
+          ],
+          "runs9": 0.496,
+          "runs9_ci": [
+            0.371,
+            0.619
+          ]
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.003,
+          "ci": [
+            0.001,
+            0.004
+          ],
+          "n": 486792,
+          "per100": 0.256,
+          "per100_ci": [
+            0.093,
+            0.41
+          ],
+          "runs9": 0.382,
+          "runs9_ci": [
+            0.139,
+            0.613
+          ]
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.002,
+          "ci": [
+            -0.003,
+            -0.001
+          ],
+          "n": 486792,
+          "per100": -0.24,
+          "per100_ci": [
+            -0.328,
+            -0.146
+          ],
+          "runs9": -0.358,
+          "runs9_ci": [
+            -0.49,
+            -0.218
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variant_alone_2026",
+      "season": 2026,
+      "role": "all",
+      "method": "variant alone, run value, cluster bootstrap",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 486792,
+      "clusters": 277,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0,
+          "ci": [
+            0,
+            0.001
+          ],
+          "n": 486792,
+          "per100": 0.049,
+          "per100_ci": [
+            -0.048,
+            0.129
+          ],
+          "runs9": 0.074,
+          "runs9_ci": [
+            -0.071,
+            0.193
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rv_sp_2026",
+      "season": 2026,
+      "role": "sp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 358519,
+      "clusters": 167,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0,
+          "ci": [
+            -0.001,
+            0.002
+          ],
+          "n": 358519,
+          "per100": 0.048,
+          "per100_ci": [
+            -0.099,
+            0.165
+          ],
+          "runs9": 0.071,
+          "runs9_ci": [
+            -0.147,
+            0.245
+          ]
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0.003,
+          "ci": [
+            0.002,
+            0.004
+          ],
+          "n": 358519,
+          "per100": 0.263,
+          "per100_ci": [
+            0.155,
+            0.375
+          ],
+          "runs9": 0.392,
+          "runs9_ci": [
+            0.231,
+            0.559
+          ]
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.003,
+          "ci": [
+            0.003,
+            0.004
+          ],
+          "n": 358519,
+          "per100": 0.349,
+          "per100_ci": [
+            0.261,
+            0.439
+          ],
+          "runs9": 0.52,
+          "runs9_ci": [
+            0.389,
+            0.655
+          ]
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.002,
+          "ci": [
+            0,
+            0.004
+          ],
+          "n": 358519,
+          "per100": 0.203,
+          "per100_ci": [
+            0.019,
+            0.401
+          ],
+          "runs9": 0.302,
+          "runs9_ci": [
+            0.028,
+            0.598
+          ]
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.003,
+          "ci": [
+            -0.004,
+            -0.002
+          ],
+          "n": 358519,
+          "per100": -0.311,
+          "per100_ci": [
+            -0.424,
+            -0.207
+          ],
+          "runs9": -0.463,
+          "runs9_ci": [
+            -0.632,
+            -0.308
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wh_sp_2026",
+      "season": 2026,
+      "role": "sp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples",
+      "y": "whiff per swing, logistic",
+      "n": 172496,
+      "clusters": 167,
+      "mfx": 0.153,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0.037,
+          "ci": [
+            0.006,
+            0.065
+          ],
+          "n": 172496,
+          "per100": 0.559,
+          "per100_ci": [
+            0.088,
+            0.998
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0.084,
+          "ci": [
+            0.049,
+            0.118
+          ],
+          "n": 172496,
+          "per100": 1.275,
+          "per100_ci": [
+            0.744,
+            1.805
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.124,
+          "ci": [
+            0.101,
+            0.148
+          ],
+          "n": 172496,
+          "per100": 1.896,
+          "per100_ci": [
+            1.539,
+            2.255
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.171,
+          "ci": [
+            0.116,
+            0.228
+          ],
+          "n": 172496,
+          "per100": 2.616,
+          "per100_ci": [
+            1.766,
+            3.481
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.101,
+          "ci": [
+            -0.13,
+            -0.071
+          ],
+          "n": 172496,
+          "per100": -1.545,
+          "per100_ci": [
+            -1.985,
+            -1.084
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        }
+      ]
+    },
+    {
+      "id": "rvT_sp_2026",
+      "season": 2026,
+      "role": "sp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples; coefficients are rarity at TTO 1 (rar1), at TTO 2 (rar2), at TTO 3+ (rar3) and the interactions (d2, d3)",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 358519,
+      "clusters": 167,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rar1",
+          "b": 0.001,
+          "ci": [
+            -0.001,
+            0.002
+          ],
+          "n": 358519,
+          "per100": 0.089,
+          "per100_ci": [
+            -0.122,
+            0.245
+          ],
+          "runs9": 0.132,
+          "runs9_ci": [
+            -0.181,
+            0.366
+          ]
+        },
+        {
+          "x": "rar2",
+          "b": 0,
+          "ci": [
+            -0.002,
+            0.002
+          ],
+          "n": 358519,
+          "per100": 0.038,
+          "per100_ci": [
+            -0.158,
+            0.187
+          ],
+          "runs9": 0.056,
+          "runs9_ci": [
+            -0.235,
+            0.278
+          ]
+        },
+        {
+          "x": "rar3",
+          "b": 0,
+          "ci": [
+            -0.002,
+            0.003
+          ],
+          "n": 358519,
+          "per100": -0.012,
+          "per100_ci": [
+            -0.231,
+            0.313
+          ],
+          "runs9": -0.018,
+          "runs9_ci": [
+            -0.344,
+            0.466
+          ]
+        },
+        {
+          "x": "d2",
+          "b": -0.001,
+          "ci": [
+            -0.002,
+            0.001
+          ],
+          "n": 358519,
+          "per100": -0.051,
+          "per100_ci": [
+            -0.235,
+            0.137
+          ],
+          "runs9": -0.076,
+          "runs9_ci": [
+            -0.35,
+            0.204
+          ]
+        },
+        {
+          "x": "d3",
+          "b": -0.001,
+          "ci": [
+            -0.004,
+            0.003
+          ],
+          "n": 358519,
+          "per100": -0.101,
+          "per100_ci": [
+            -0.395,
+            0.313
+          ],
+          "runs9": -0.15,
+          "runs9_ci": [
+            -0.588,
+            0.467
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whT_sp_2026",
+      "season": 2026,
+      "role": "sp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples; coefficients are rarity at TTO 1 (rar1), at TTO 2 (rar2), at TTO 3+ (rar3) and the interactions (d2, d3)",
+      "y": "whiff per swing, logistic",
+      "n": 172496,
+      "clusters": 167,
+      "mfx": 0.152,
+      "coef": [
+        {
+          "x": "rar1",
+          "b": 0.043,
+          "ci": [
+            0.002,
+            0.077
+          ],
+          "n": 172496,
+          "per100": 0.66,
+          "per100_ci": [
+            0.035,
+            1.176
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "rar2",
+          "b": 0.025,
+          "ci": [
+            -0.006,
+            0.053
+          ],
+          "n": 172496,
+          "per100": 0.386,
+          "per100_ci": [
+            -0.084,
+            0.81
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "rar3",
+          "b": 0.049,
+          "ci": [
+            0.007,
+            0.096
+          ],
+          "n": 172496,
+          "per100": 0.741,
+          "per100_ci": [
+            0.112,
+            1.462
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "d2",
+          "b": -0.018,
+          "ci": [
+            -0.05,
+            0.02
+          ],
+          "n": 172496,
+          "per100": -0.274,
+          "per100_ci": [
+            -0.763,
+            0.302
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "d3",
+          "b": 0.005,
+          "ci": [
+            -0.036,
+            0.06
+          ],
+          "n": 172496,
+          "per100": 0.081,
+          "per100_ci": [
+            -0.543,
+            0.921
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        }
+      ]
+    },
+    {
+      "id": "rv_rp_2026",
+      "season": 2026,
+      "role": "rp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 128273,
+      "clusters": 110,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": 0.001,
+          "ci": [
+            0,
+            0.002
+          ],
+          "n": 128273,
+          "per100": 0.124,
+          "per100_ci": [
+            0.012,
+            0.222
+          ],
+          "runs9": 0.186,
+          "runs9_ci": [
+            0.018,
+            0.334
+          ]
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0.002,
+          "ci": [
+            0.001,
+            0.004
+          ],
+          "n": 128273,
+          "per100": 0.246,
+          "per100_ci": [
+            0.122,
+            0.387
+          ],
+          "runs9": 0.371,
+          "runs9_ci": [
+            0.185,
+            0.583
+          ]
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.003,
+          "ci": [
+            0.002,
+            0.005
+          ],
+          "n": 128273,
+          "per100": 0.315,
+          "per100_ci": [
+            0.159,
+            0.502
+          ],
+          "runs9": 0.475,
+          "runs9_ci": [
+            0.24,
+            0.757
+          ]
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.002,
+          "ci": [
+            0,
+            0.004
+          ],
+          "n": 128273,
+          "per100": 0.179,
+          "per100_ci": [
+            -0.037,
+            0.361
+          ],
+          "runs9": 0.27,
+          "runs9_ci": [
+            -0.057,
+            0.544
+          ]
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.001,
+          "ci": [
+            -0.003,
+            0.001
+          ],
+          "n": 128273,
+          "per100": -0.081,
+          "per100_ci": [
+            -0.253,
+            0.069
+          ],
+          "runs9": -0.122,
+          "runs9_ci": [
+            -0.382,
+            0.104
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wh_rp_2026",
+      "season": 2026,
+      "role": "rp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples",
+      "y": "whiff per swing, logistic",
+      "n": 61571,
+      "clusters": 110,
+      "mfx": 0.16,
+      "coef": [
+        {
+          "x": "rarity",
+          "b": -0.015,
+          "ci": [
+            -0.049,
+            0.034
+          ],
+          "n": 61571,
+          "per100": -0.237,
+          "per100_ci": [
+            -0.779,
+            0.544
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "velocity (within type)",
+          "b": 0.062,
+          "ci": [
+            0.016,
+            0.111
+          ],
+          "n": 61571,
+          "per100": 0.999,
+          "per100_ci": [
+            0.258,
+            1.778
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "break (within type)",
+          "b": 0.118,
+          "ci": [
+            0.075,
+            0.16
+          ],
+          "n": 61571,
+          "per100": 1.885,
+          "per100_ci": [
+            1.199,
+            2.568
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "approach angle (within type)",
+          "b": 0.164,
+          "ci": [
+            0.089,
+            0.262
+          ],
+          "n": 61571,
+          "per100": 2.622,
+          "per100_ci": [
+            1.42,
+            4.194
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "movement-for-slot residual",
+          "b": -0.07,
+          "ci": [
+            -0.115,
+            -0.029
+          ],
+          "n": 61571,
+          "per100": -1.116,
+          "per100_ci": [
+            -1.85,
+            -0.463
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        }
+      ]
+    },
+    {
+      "id": "rvT_rp_2026",
+      "season": 2026,
+      "role": "rp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples; coefficients are rarity at TTO 1 (rar1), at TTO 2 (rar2), at TTO 3+ (rar3) and the interactions (d2, d3)",
+      "y": "run value per pitch, pitcher view (-delta_run_exp), OLS",
+      "n": 128273,
+      "clusters": 110,
+      "mfx": null,
+      "coef": [
+        {
+          "x": "rar1",
+          "b": 0.001,
+          "ci": [
+            0,
+            0.002
+          ],
+          "n": 128273,
+          "per100": 0.117,
+          "per100_ci": [
+            0.007,
+            0.211
+          ],
+          "runs9": 0.176,
+          "runs9_ci": [
+            0.01,
+            0.319
+          ]
+        },
+        {
+          "x": "rar2",
+          "b": -0.003,
+          "ci": [
+            -0.013,
+            0.003
+          ],
+          "n": 128273,
+          "per100": -0.338,
+          "per100_ci": [
+            -1.26,
+            0.31
+          ],
+          "runs9": -0.51,
+          "runs9_ci": [
+            -1.901,
+            0.467
+          ]
+        },
+        {
+          "x": "rar3",
+          "b": 0.001,
+          "ci": [
+            -0.032,
+            0.084
+          ],
+          "n": 128273,
+          "per100": 0.104,
+          "per100_ci": [
+            -3.183,
+            8.387
+          ],
+          "runs9": 0.156,
+          "runs9_ci": [
+            -4.802,
+            12.654
+          ]
+        },
+        {
+          "x": "d2",
+          "b": -0.005,
+          "ci": [
+            -0.013,
+            0.002
+          ],
+          "n": 128273,
+          "per100": -0.455,
+          "per100_ci": [
+            -1.35,
+            0.196
+          ],
+          "runs9": -0.686,
+          "runs9_ci": [
+            -2.037,
+            0.295
+          ]
+        },
+        {
+          "x": "d3",
+          "b": 0,
+          "ci": [
+            -0.033,
+            0.082
+          ],
+          "n": 128273,
+          "per100": -0.013,
+          "per100_ci": [
+            -3.275,
+            8.209
+          ],
+          "runs9": -0.02,
+          "runs9_ci": [
+            -4.942,
+            12.386
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whT_rp_2026",
+      "season": 2026,
+      "role": "rp",
+      "method": "cluster bootstrap over pitcher-seasons, 1000 resamples; coefficients are rarity at TTO 1 (rar1), at TTO 2 (rar2), at TTO 3+ (rar3) and the interactions (d2, d3)",
+      "y": "whiff per swing, logistic",
+      "n": 61571,
+      "clusters": 110,
+      "mfx": 0.16,
+      "coef": [
+        {
+          "x": "rar1",
+          "b": -0.026,
+          "ci": [
+            -0.061,
+            0.018
+          ],
+          "n": 61571,
+          "per100": -0.413,
+          "per100_ci": [
+            -0.975,
+            0.295
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "rar2",
+          "b": 0.02,
+          "ci": [
+            -0.173,
+            0.258
+          ],
+          "n": 61571,
+          "per100": 0.327,
+          "per100_ci": [
+            -2.77,
+            4.131
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "rar3",
+          "b": -0.314,
+          "ci": [
+            -0.747,
+            1.011
+          ],
+          "n": 61571,
+          "per100": -5.023,
+          "per100_ci": [
+            -11.966,
+            16.197
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "d2",
+          "b": 0.046,
+          "ci": [
+            -0.15,
+            0.285
+          ],
+          "n": 61571,
+          "per100": 0.74,
+          "per100_ci": [
+            -2.394,
+            4.558
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        },
+        {
+          "x": "d3",
+          "b": -0.288,
+          "ci": [
+            -0.732,
+            1.049
+          ],
+          "n": 61571,
+          "per100": -4.61,
+          "per100_ci": [
+            -11.725,
+            16.8
+          ],
+          "runs9": null,
+          "runs9_ci": null
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "slot_dist",
+      "cell": "pitcher-season mean arm angle (deg) by hand, 250+ BF; bins <15, 15-30, 30-45, 45-60, 60+",
+      "rows": {
+        "2024": {
+          "R": {
+            "n": 206,
+            "mean": 38.1,
+            "sd": 13.6,
+            "p": {
+              "5": 17.7,
+              "25": 31.9,
+              "50": 39.7,
+              "75": 45.7,
+              "95": 56.4
+            },
+            "bin_share": [
+              0.034,
+              0.175,
+              0.495,
+              0.272,
+              0.024
+            ],
+            "bin_count": [
+              7,
+              36,
+              102,
+              56,
+              5
+            ]
+          },
+          "L": {
+            "n": 71,
+            "mean": 39.6,
+            "sd": 14.3,
+            "p": {
+              "5": 16,
+              "25": 34.5,
+              "50": 42.4,
+              "75": 48.3,
+              "95": 56.9
+            },
+            "bin_share": [
+              0.056,
+              0.141,
+              0.38,
+              0.394,
+              0.028
+            ],
+            "bin_count": [
+              4,
+              10,
+              27,
+              28,
+              2
+            ]
+          },
+          "all": {
+            "n": 277,
+            "mean": 38.5,
+            "sd": 13.8,
+            "p": {
+              "5": 17.1,
+              "25": 32.2,
+              "50": 40,
+              "75": 46.1,
+              "95": 56.7
+            },
+            "bin_share": [
+              0.04,
+              0.166,
+              0.466,
+              0.303,
+              0.025
+            ],
+            "bin_count": [
+              11,
+              46,
+              129,
+              84,
+              7
+            ]
+          }
+        },
+        "2025": {
+          "R": {
+            "n": 209,
+            "mean": 36.5,
+            "sd": 12.9,
+            "p": {
+              "5": 17.4,
+              "25": 30.4,
+              "50": 36.9,
+              "75": 43.6,
+              "95": 54.6
+            },
+            "bin_share": [
+              0.029,
+              0.206,
+              0.56,
+              0.191,
+              0.014
+            ],
+            "bin_count": [
+              6,
+              43,
+              117,
+              40,
+              3
+            ]
+          },
+          "L": {
+            "n": 80,
+            "mean": 37.5,
+            "sd": 14,
+            "p": {
+              "5": 15,
+              "25": 31.1,
+              "50": 38,
+              "75": 46.6,
+              "95": 55.7
+            },
+            "bin_share": [
+              0.05,
+              0.15,
+              0.463,
+              0.325,
+              0.013
+            ],
+            "bin_count": [
+              4,
+              12,
+              37,
+              26,
+              1
+            ]
+          },
+          "all": {
+            "n": 289,
+            "mean": 36.8,
+            "sd": 13.2,
+            "p": {
+              "5": 16.2,
+              "25": 30.8,
+              "50": 37.2,
+              "75": 44.8,
+              "95": 55.1
+            },
+            "bin_share": [
+              0.035,
+              0.19,
+              0.533,
+              0.228,
+              0.014
+            ],
+            "bin_count": [
+              10,
+              55,
+              154,
+              66,
+              4
+            ]
+          }
+        },
+        "2026": {
+          "R": {
+            "n": 193,
+            "mean": 37.2,
+            "sd": 12.4,
+            "p": {
+              "5": 19.4,
+              "25": 30.8,
+              "50": 38.6,
+              "75": 43.8,
+              "95": 53.3
+            },
+            "bin_share": [
+              0.021,
+              0.187,
+              0.57,
+              0.218,
+              0.005
+            ],
+            "bin_count": [
+              4,
+              36,
+              110,
+              42,
+              1
+            ]
+          },
+          "L": {
+            "n": 84,
+            "mean": 37.9,
+            "sd": 11.5,
+            "p": {
+              "5": 14.5,
+              "25": 31.6,
+              "50": 40,
+              "75": 46.5,
+              "95": 54.1
+            },
+            "bin_share": [
+              0.06,
+              0.155,
+              0.488,
+              0.298,
+              0
+            ],
+            "bin_count": [
+              5,
+              13,
+              41,
+              25,
+              0
+            ]
+          },
+          "all": {
+            "n": 277,
+            "mean": 37.4,
+            "sd": 12.1,
+            "p": {
+              "5": 18.6,
+              "25": 31.3,
+              "50": 39.1,
+              "75": 44.6,
+              "95": 53.8
+            },
+            "bin_share": [
+              0.032,
+              0.177,
+              0.545,
+              0.242,
+              0.004
+            ],
+            "bin_count": [
+              9,
+              49,
+              151,
+              67,
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "given_slot_2025",
+      "cell": "FF speed (mph), FF induced vertical break (in), sweep (-arm-side break of SL+ST, in) given the slot: p10 / p50 / p90 per bin and r with arm angle; pitcher-seasons 250+ BF and 100+ pitches of the measure",
+      "rows": {
+        "ff_speed": {
+          "n": 257,
+          "r": 0.12,
+          "ci": [
+            -0.035,
+            0.262
+          ],
+          "bins": [
+            {
+              "bin": "<15",
+              "n": 7,
+              "q": [
+                88.1,
+                93.5,
+                94.3
+              ]
+            },
+            {
+              "bin": "15-30",
+              "n": 47,
+              "q": [
+                91.7,
+                94.1,
+                96.7
+              ]
+            },
+            {
+              "bin": "30-45",
+              "n": 137,
+              "q": [
+                92,
+                94.6,
+                97.3
+              ]
+            },
+            {
+              "bin": "45-60",
+              "n": 62,
+              "q": [
+                91.7,
+                94,
+                96.7
+              ]
+            },
+            {
+              "bin": "60+",
+              "n": 4,
+              "q": null
+            }
+          ]
+        },
+        "ff_ride": {
+          "n": 257,
+          "r": 0.722,
+          "ci": [
+            0.62,
+            0.803
+          ],
+          "bins": [
+            {
+              "bin": "<15",
+              "n": 7,
+              "q": [
+                5,
+                10.7,
+                12.5
+              ]
+            },
+            {
+              "bin": "15-30",
+              "n": 47,
+              "q": [
+                10.8,
+                13,
+                15.5
+              ]
+            },
+            {
+              "bin": "30-45",
+              "n": 137,
+              "q": [
+                13.2,
+                15.9,
+                18
+              ]
+            },
+            {
+              "bin": "45-60",
+              "n": 62,
+              "q": [
+                14.7,
+                17.6,
+                19.2
+              ]
+            },
+            {
+              "bin": "60+",
+              "n": 4,
+              "q": null
+            }
+          ]
+        },
+        "sweep": {
+          "n": 244,
+          "r": -0.272,
+          "ci": [
+            -0.384,
+            -0.171
+          ],
+          "bins": [
+            {
+              "bin": "<15",
+              "n": 8,
+              "q": [
+                9.9,
+                13,
+                15.1
+              ]
+            },
+            {
+              "bin": "15-30",
+              "n": 49,
+              "q": [
+                1.7,
+                9.2,
+                15
+              ]
+            },
+            {
+              "bin": "30-45",
+              "n": 126,
+              "q": [
+                2.3,
+                6.5,
+                13.8
+              ]
+            },
+            {
+              "bin": "45-60",
+              "n": 57,
+              "q": [
+                1.9,
+                4.9,
+                13.4
+              ]
+            },
+            {
+              "bin": "60+",
+              "n": 4,
+              "q": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "given_slot_2026",
+      "cell": "FF speed (mph), FF induced vertical break (in), sweep (-arm-side break of SL+ST, in) given the slot: p10 / p50 / p90 per bin and r with arm angle; pitcher-seasons 250+ BF and 100+ pitches of the measure",
+      "rows": {
+        "ff_speed": {
+          "n": 251,
+          "r": 0.133,
+          "ci": [
+            0.007,
+            0.254
+          ],
+          "bins": [
+            {
+              "bin": "<15",
+              "n": 6,
+              "q": [
+                92.2,
+                93.9,
+                95.8
+              ]
+            },
+            {
+              "bin": "15-30",
+              "n": 43,
+              "q": [
+                91.4,
+                93.7,
+                96.8
+              ]
+            },
+            {
+              "bin": "30-45",
+              "n": 139,
+              "q": [
+                92.3,
+                95.1,
+                97.5
+              ]
+            },
+            {
+              "bin": "45-60",
+              "n": 62,
+              "q": [
+                92,
+                94.3,
+                97.6
+              ]
+            },
+            {
+              "bin": "60+",
+              "n": 1,
+              "q": null
+            }
+          ]
+        },
+        "ff_ride": {
+          "n": 251,
+          "r": 0.644,
+          "ci": [
+            0.556,
+            0.724
+          ],
+          "bins": [
+            {
+              "bin": "<15",
+              "n": 6,
+              "q": [
+                8.8,
+                9.9,
+                11.7
+              ]
+            },
+            {
+              "bin": "15-30",
+              "n": 43,
+              "q": [
+                10.7,
+                13.8,
+                15.3
+              ]
+            },
+            {
+              "bin": "30-45",
+              "n": 139,
+              "q": [
+                12.7,
+                15.6,
+                17.4
+              ]
+            },
+            {
+              "bin": "45-60",
+              "n": 62,
+              "q": [
+                15,
+                17.1,
+                19.1
+              ]
+            },
+            {
+              "bin": "60+",
+              "n": 1,
+              "q": null
+            }
+          ]
+        },
+        "sweep": {
+          "n": 241,
+          "r": -0.298,
+          "ci": [
+            -0.421,
+            -0.186
+          ],
+          "bins": [
+            {
+              "bin": "<15",
+              "n": 6,
+              "q": [
+                12.2,
+                13.8,
+                15.6
+              ]
+            },
+            {
+              "bin": "15-30",
+              "n": 42,
+              "q": [
+                1.9,
+                9.4,
+                16
+              ]
+            },
+            {
+              "bin": "30-45",
+              "n": 133,
+              "q": [
+                1.9,
+                6.2,
+                14.6
+              ]
+            },
+            {
+              "bin": "45-60",
+              "n": 59,
+              "q": [
+                1.3,
+                4.4,
+                12.8
+              ]
+            },
+            {
+              "bin": "60+",
+              "n": 1,
+              "q": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "platoon_2025",
+      "cell": "xwOBA and K-BB per PA, same-handed against opposite-handed batters, by slot bin; gap = opposite minus same (xwOBA) and same minus opposite (K-BB); interval: bootstrap over pitcher-seasons",
+      "rows": [
+        {
+          "bin": "<15",
+          "n": 10,
+          "pa_same": 1451,
+          "pa_opp": 1649,
+          "xw_same": 0.276,
+          "xw_opp": 0.308,
+          "gap_xw": 0.032,
+          "gap_xw_ci": [
+            0.007,
+            0.061
+          ],
+          "kbb_same": 0.198,
+          "kbb_opp": 0.15,
+          "gap_kbb": 0.049,
+          "gap_kbb_ci": [
+            -0.001,
+            0.102
+          ]
+        },
+        {
+          "bin": "15-30",
+          "n": 55,
+          "pa_same": 10852,
+          "pa_opp": 14767,
+          "xw_same": 0.298,
+          "xw_opp": 0.326,
+          "gap_xw": 0.028,
+          "gap_xw_ci": [
+            0.019,
+            0.036
+          ],
+          "kbb_same": 0.177,
+          "kbb_opp": 0.144,
+          "gap_kbb": 0.033,
+          "gap_kbb_ci": [
+            0.015,
+            0.051
+          ]
+        },
+        {
+          "bin": "30-45",
+          "n": 154,
+          "pa_same": 30111,
+          "pa_opp": 37507,
+          "xw_same": 0.303,
+          "xw_opp": 0.323,
+          "gap_xw": 0.02,
+          "gap_xw_ci": [
+            0.013,
+            0.027
+          ],
+          "kbb_same": 0.166,
+          "kbb_opp": 0.133,
+          "gap_kbb": 0.034,
+          "gap_kbb_ci": [
+            0.023,
+            0.044
+          ]
+        },
+        {
+          "bin": "45-60",
+          "n": 66,
+          "pa_same": 12881,
+          "pa_opp": 17452,
+          "xw_same": 0.304,
+          "xw_opp": 0.311,
+          "gap_xw": 0.007,
+          "gap_xw_ci": [
+            0,
+            0.014
+          ],
+          "kbb_same": 0.151,
+          "kbb_opp": 0.143,
+          "gap_kbb": 0.008,
+          "gap_kbb_ci": [
+            -0.004,
+            0.02
+          ]
+        },
+        {
+          "bin": "60+",
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "platoon_2026",
+      "cell": "xwOBA and K-BB per PA, same-handed against opposite-handed batters, by slot bin; gap = opposite minus same (xwOBA) and same minus opposite (K-BB); interval: bootstrap over pitcher-seasons",
+      "rows": [
+        {
+          "bin": "<15",
+          "n": 9
+        },
+        {
+          "bin": "15-30",
+          "n": 49,
+          "pa_same": 9442,
+          "pa_opp": 14807,
+          "xw_same": 0.296,
+          "xw_opp": 0.327,
+          "gap_xw": 0.031,
+          "gap_xw_ci": [
+            0.022,
+            0.041
+          ],
+          "kbb_same": 0.161,
+          "kbb_opp": 0.133,
+          "gap_kbb": 0.028,
+          "gap_kbb_ci": [
+            0.011,
+            0.045
+          ]
+        },
+        {
+          "bin": "30-45",
+          "n": 151,
+          "pa_same": 28268,
+          "pa_opp": 42274,
+          "xw_same": 0.299,
+          "xw_opp": 0.322,
+          "gap_xw": 0.023,
+          "gap_xw_ci": [
+            0.016,
+            0.03
+          ],
+          "kbb_same": 0.162,
+          "kbb_opp": 0.131,
+          "gap_kbb": 0.031,
+          "gap_kbb_ci": [
+            0.02,
+            0.041
+          ]
+        },
+        {
+          "bin": "45-60",
+          "n": 67,
+          "pa_same": 11295,
+          "pa_opp": 17742,
+          "xw_same": 0.302,
+          "xw_opp": 0.31,
+          "gap_xw": 0.008,
+          "gap_xw_ci": [
+            -0.001,
+            0.017
+          ],
+          "kbb_same": 0.151,
+          "kbb_opp": 0.141,
+          "gap_kbb": 0.01,
+          "gap_kbb_ci": [
+            -0.004,
+            0.027
+          ]
+        },
+        {
+          "bin": "60+",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "pitches_per_9",
+      "cell": "pitches per 9 innings (27 outs) by role, the conversion from runs per pitch to runs per 9",
+      "rows": {
+        "2025": {
+          "n": 289,
+          "all": 148.5,
+          "sp": 148.4,
+          "rp": 148.5
+        },
+        "2026": {
+          "n": 277,
+          "all": 149.6,
+          "sp": 149.1,
+          "rp": 150.9
+        }
+      }
+    }
+  ],
+  "targets": [],
+  "gates": [
+    {
+      "id": "G-SLOT",
+      "question": "Does rarity of the arm slot carry run value beyond velocity, break, approach angle and the movement the slot makes?",
+      "rule": "rarity (pitcher-season -log density of the arm angle within hand, standardized) in a pitch-level run-value model (pitcher view, per pitch, controls: type, count, location, matchup hand, speed, break, approach angle, movement-for-slot residual; pitcher-seasons with 250+ batters faced): the 95% cluster-bootstrap interval excludes 0 in 2025, the 2026 estimate has the same sign, and |estimate| >= 0.10 runs per 9 innings at +1 SD (2025); inconclusive only if fewer than 150 pitcher-seasons in either season",
+      "value": 0.076,
+      "ci": [
+        -0.073,
+        0.22
+      ],
+      "n": 485452,
+      "clusters": 289,
+      "season": 2025,
+      "verdict": "fail",
+      "replicated": {
+        "y2026": {
+          "value": 0.129,
+          "ci": [
+            -0.023,
+            0.253
+          ],
+          "n": 486792,
+          "same_sign": true
+        }
+      },
+      "sp": {
+        "2025": {
+          "value": 0.106,
+          "ci": [
+            -0.167,
+            0.357
+          ],
+          "n": 356779,
+          "clusters": 171
+        },
+        "2026": {
+          "value": 0.071,
+          "ci": [
+            -0.147,
+            0.245
+          ],
+          "n": 358519,
+          "clusters": 167
+        }
+      },
+      "rp": {
+        "2025": {
+          "value": -0.131,
+          "ci": [
+            -0.289,
+            0.035
+          ],
+          "n": 128673,
+          "clusters": 118
+        },
+        "2026": {
+          "value": 0.186,
+          "ci": [
+            0.018,
+            0.334
+          ],
+          "n": 128273,
+          "clusters": 110
+        }
+      },
+      "consequence": "pass: Arm Slot is priced in the overall by rarity (role-aware, sizes by SP and RP), beyond the physics it makes; fail: the slot is worth only the movement, velocity and approach angle it produces, so it enters through those and as a generation constraint"
+    }
+  ],
+  "notes": [
+    "Units: pitcher-seasons (distributions, platoon), pitches (models; clusters are pitcher-seasons). Every estimate carries n.",
+    "Rarity: -log of a Gaussian KDE (bandwidth 4 deg, batters-faced weights, leave-one-out) of pitcher-season arm angle within hand, then standardized across pitcher-seasons.",
+    "The league movement model is P2's (type means from speed, arm angle, arm angle squared, extension), copied into P3.js; the movement-for-slot residual is the pitcher-type-season residual projected on the type's mean break direction, standardized within type."
+  ]
+}
