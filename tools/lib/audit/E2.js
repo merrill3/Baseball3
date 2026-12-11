@@ -276,4 +276,63 @@ function stageVerdicts(D) { // the pre-registered rule (Claude's default, writte
   return out;
 }
 
-module.exports = { stageVerdicts, cell, fmt, val, unit, compute, engineRows, mlbRows, engineAnalysis, mlbAnalysis, reliability, dist, buildCounterfactual, bootAll, generationLinks, bySeason, est, STATS, RATINGS, LABEL, OWN, SEED, REPS, MIN_PA, f2, r3 };
+function build(D, o, meta) {
+  const A = D.engA, C = D.cfA, M = D.mlb, M25 = M[2025].a, SV = stageVerdicts(D);
+  const pop = (id, unit, filter, n) => ({ id, unit, filter, n });
+  const populations = [
+    pop('eng', 'batter-season', 'the engine, ' + Object.keys(D.season.contact).length + ' generated leagues (seeds from A5), 250+ PA, ratings joined', A.n),
+    pop('eng_hitters', 'hitter (non-pitcher player)', 'every non-pitcher in the same leagues, before any PA filter', D.gen.n),
+    pop('cf', 'batter-season', 'the same seeds with the generation links GEN.hitLinks = {} (sandbox), 250+ PA', C.n),
+    pop('cf_hitters', 'hitter (non-pitcher player)', 'every non-pitcher in the counterfactual leagues', D.cfGen.n),
+    pop('mlb24', 'batter-season', "Savant leaderboard 2024, 250+ PA, bat speed joined", M[2024].a.n),
+    pop('mlb25', 'batter-season', "Savant leaderboard 2025, 250+ PA, bat speed joined, launch-angle SD from the pitch cache", M25.n),
+    pop('mlb26', 'batter-season', "Savant leaderboard 2026, 250+ PA, bat speed joined", M[2026].a.n)];
+  const metrics = {};
+  for (const st of STATS) metrics[st] = { def: LABEL[st] + (st === 'woba' ? ' (FanGraphs weights; wRC+ is linear in it)' : ''), pop: 'eng', dist: dist(D.eng.rows, st), rel: { half: D.rel[st] }, cf: dist(D.cf.rows, st), mlb25: M25.dist[st] };
+  const ratingRows = (a, g) => STATS.map((st) => ({ y: st, raw: cell(a, `${g}|${st}|raw`), rp: g === 'rawPower' ? null : cell(a, `${g}|${st}|rp`), oth: cell(a, `${g}|${st}|oth`),
+    oth_disattenuated: D.rel[st].sb > 0 ? r3(val(a, `${g}|${st}|oth`) / Math.sqrt(D.rel[st].sb)) : null, rel_sb: D.rel[st].sb, n: a.n }));
+  const relations = [];
+  for (const g of ['contact', 'launch', 'rawPower', 'timing']) relations.push({ id: 'rating_stat_' + g, method: 'Pearson r, partial r holding Raw Power (rp) and holding the other five hitting ratings (oth); bootstrap 95% intervals, ' + REPS + ' resamples of the table', pop: 'eng', n: A.n, rows: ratingRows(A, g) });
+  for (const g of ['contact', 'launch']) relations.push({ id: 'rating_stat_cf_' + g, method: 'the same on the counterfactual leagues (generation links zero)', pop: 'cf', n: C.n, rows: ratingRows(C, g) });
+  const chain = (a, id, popId) => ({ id, method: 'r of the statistic with wOBA, raw and holding bat speed (bs), slope in wOBA points per point of the statistic, SD across hitters, r with bat speed', pop: popId, n: a.n,
+    rows: STATS.filter((st) => st !== 'woba' && a.res[`${st}|woba|raw`]).map((st) => ({ x: st, raw: cell(a, `${st}|woba|raw`), bs: cell(a, `${st}|woba|bs`), r_bat_speed: cell(a, `${st}|bat_speed`), slope: unit(a, `${st}|woba|slope`), sd: unit(a, `${st}|sd`), n: a.n })) });
+  relations.push(chain(A, 'stat_woba_eng', 'eng'), chain(C, 'stat_woba_cf', 'cf'), chain(M[2024].a, 'stat_woba_mlb24', 'mlb24'), chain(M25, 'stat_woba_mlb25', 'mlb25'), chain(M[2026].a, 'stat_woba_mlb26', 'mlb26'));
+  relations.push({ id: 'rating_woba', method: 'r with wOBA raw and holding the other five ratings; wOBA points per +10 rating points with all six in one regression (beta10); engine and counterfactual', pop: 'eng', n: A.n,
+    rows: RATINGS.map((g) => ({ rating: g, raw: cell(A, `${g}|woba|raw`), oth: cell(A, `${g}|woba|oth`), beta10: unit(A, `${g}|woba|beta`), raw_cf: cell(C, `${g}|woba|raw`), oth_cf: cell(C, `${g}|woba|oth`), beta10_cf: unit(C, `${g}|woba|beta`), n: A.n, n_cf: C.n })) });
+  const genRows = (G, n, pid) => Object.keys(G.res).map((k) => ({ pair: k.replace('|', ' x '), r: r3(G.res[k].v), ci: G.res[k].ci.map(r3), n, pop: pid }));
+  relations.push({ id: 'generation_eng', method: 'rating x rating Pearson r over every non-pitcher (the generation links, before selection)', pop: 'eng_hitters', n: D.gen.n, rows: genRows(D.gen, D.gen.n, 'eng_hitters') });
+  relations.push({ id: 'generation_cf', method: 'the same with the links set to zero', pop: 'cf_hitters', n: D.cfGen.n, rows: genRows(D.cfGen, D.cfGen.n, 'cf_hitters') });
+  relations.push({ id: 'zone_contact_x_bat_speed', method: 'r of zone contact % with bat speed, per population', pop: 'eng', n: A.n, rows: [
+    { pop: 'eng', r: cell(A, 'zone_contact|bat_speed'), n: A.n }, { pop: 'cf', r: cell(C, 'zone_contact|bat_speed'), n: C.n },
+    { pop: 'mlb24', r: cell(M[2024].a, 'zone_contact|bat_speed'), n: M[2024].a.n }, { pop: 'mlb25', r: cell(M25, 'zone_contact|bat_speed'), n: M25.n }, { pop: 'mlb26', r: cell(M[2026].a, 'zone_contact|bat_speed'), n: M[2026].a.n }] });
+  relations.push({ id: 'launch_chain', method: 'Launch: its slope on each statistic per +10 rating points (all six ratings held); the statistic in a regression of wOBA on LA SD, popup %, sweet-spot % and bat speed (wOBA points per point); the chain = sum of slope x value for the three; MLB-valued uses MLB 2025 values (a point estimate: its own interval is not carried)', pop: 'eng', n: A.n, rows: [
+    ...['la_sd', 'popup', 'sweet', 'pull'].map((st) => ({ stat: st, a10: unit(A, `launch|${st}|a10`), value_eng: unit(A, `mv|${st}`), value_mlb25: unit(M25, `mv|${st}`), n: A.n, n_mlb25: M25.n })),
+    { stat: 'chain', eng: unit(A, 'chain|launch|eng'), mlb_valued: unit(A, 'chain|launch|mlb'), beta10_total: unit(A, 'launch|woba|beta'), n: A.n }] });
+  relations.push({ id: 'mediation', method: "standardized coefficient of the rating on wOBA (six ratings), without and with the statistics it moves (Contact: zone contact, whiff, K %; Launch: LA SD, popup, sweet, pull)", pop: 'eng', n: A.n, rows: ['contact', 'launch'].map((g) => ({ rating: g, without: unit(A, `${g}|med|without`), with: unit(A, `${g}|med|with`), n: A.n })) });
+  relations.push({ id: 'by_season', method: 'r of the rating with wOBA within each generated league (Fisher 95% intervals); raw and holding the other five', pop: 'eng', n: A.n, rows: ['contact', 'launch'].flatMap((g) => Object.entries(D.season[g]).map(([y, v]) => ({ rating: g, league: +y, raw: v.raw, oth: v.oth, n: v.n }))) });
+  const rule = { physics: 'weak if the rating\'s partial r (other five held) with its main own-stat is below 0.5 in absolute value', value: "weak if the engine's r of the own-stat with wOBA holding bat speed is below 0.67 times MLB 2025's on MLB's side of zero", generation: "weak if setting the generation links to zero moves the rating's raw r with wOBA by 0.10 or more (same seeds)" };
+  const gates = ['contact', 'launch'].map((g) => ({ id: 'G-E2-' + g.toUpperCase(), question: 'Where is ' + g + "'s weak link: physics, value chain or generation?", rule: 'A stage is flagged when: physics ' + rule.physics + '; value ' + rule.value + '; generation ' + rule.generation + '. Verdict pass when exactly one stage is flagged (located), inconclusive otherwise.',
+    value: r3(SV[g].shift), ci: [r3(SV[g].shift), r3(SV[g].shift)], n: A.n, season: 'engine leagues pooled', verdict: SV[g].verdict, replicated: null,
+    detail: { stat: SV[g].stat, physics_partial_r: r3(SV[g].phys), engine_value_r_bs: r3(SV[g].eng), mlb25_value_r_bs: r3(SV[g].mlb), generation_shift_raw_r: r3(SV[g].shift), flagged: SV[g].flagged, n: A.n, n_mlb25: M25.n, n_cf: C.n },
+    consequence: SV[g].flagged.length ? 'located in: ' + SV[g].flagged.join(', ') : 'no stage flagged by the rule; see the brief' }));
+  const targets = [
+    { id: 'L1.contact.zone_contact_x_bat_speed', layer: 1, rating: 'contact / raw_power', kind: 'relation', stat: 'r of zone contact with bat speed, MLB 2024 / 2025 / 2026', value: [r3(val(M[2024].a, 'zone_contact|bat_speed')), r3(val(M25, 'zone_contact|bat_speed')), r3(val(M[2026].a, 'zone_contact|bat_speed'))], n: [M[2024].a.n, M25.n, M[2026].a.n] },
+    { id: 'L1.contact.zone_contact_woba_given_bat_speed', layer: 1, rating: 'contact', kind: 'relation', stat: 'partial r of zone contact with wOBA holding bat speed, MLB 2024 / 2025 / 2026', value: [r3(val(M[2024].a, 'zone_contact|woba|bs')), r3(val(M25, 'zone_contact|woba|bs')), r3(val(M[2026].a, 'zone_contact|woba|bs'))], n: [M[2024].a.n, M25.n, M[2026].a.n] },
+    { id: 'L1.launch.la_sd_value', layer: 1, rating: 'launch', kind: 'slope', stat: 'wOBA points per degree of LA SD with popup %, sweet-spot % and bat speed held, MLB 2025', value: r3(val(M25, 'mv|la_sd')), ci: M25.res['mv|la_sd'].ci.map(r3), per: 'degree', n: M25.n }];
+  return { populations, metrics, relations, gates, targets, SV };
+}
+
+async function run(o) {
+  if (!o.mlb) throw new Error('E2: pass --mlb=FOLDER (the MLB leaderboards and the 2025 tables)');
+  const rng = require('../load').loadCore().rng.create(SEED), fsx = require('fs');
+  const D = await compute(o, rng), B = build(D, o);
+  const man = cache.manifest(o.cache), t = Math.round((Date.now() - o.t0) / 1000);
+  const obj = { schema: 'b3-audit/1', packet: 'E2', title: "The engine's Contact and Launch", built: new Date().toISOString().slice(0, 10),
+    code: { commit: o.commit, command: 'node tools/audit.js ' + o.argv.join(' ') },
+    inputs: { sets: ['engine (A5)', 'lb 2024-2026', 'sc2025 (tables, launch-angle SD)'], manifest: cache.manifestHash(o.cache), cf_manifest: o.cf ? cache.manifestHash(o.cf) : null, mlb_release_manifest: o.release || null, seed: SEED, reps: REPS, engine_seasons: Object.keys(man.seasons).length },
+    populations: B.populations, metrics: B.metrics, relations: B.relations, tables: [], targets: B.targets, gates: B.gates, notes: ['E2 has no pre-registered gate in plan 4.4; the two gates here are diagnostic rules fixed before the run (Claude\'s default).'] };
+  const brief = require('./E2brief').text(D, B, obj, t);
+  const w = require('./report').write('E2', obj, brief);
+  console.log('wrote ' + path.relative(path.join(__dirname, '..', '..', '..'), w.json) + ' and the brief; contact: ' + B.SV.contact.verdict + ' (' + B.SV.contact.flagged + '), launch: ' + B.SV.launch.verdict + ' (' + B.SV.launch.flagged + ')');
+}
+module.exports = { run, build, stageVerdicts, cell, fmt, val, unit, compute, engineRows, mlbRows, engineAnalysis, mlbAnalysis, reliability, dist, buildCounterfactual, bootAll, generationLinks, bySeason, est, STATS, RATINGS, LABEL, OWN, SEED, REPS, MIN_PA, f2, r3 };
