@@ -19,7 +19,7 @@ FanGraphs (`fg`) is left out: A2 found it behind a Cloudflare challenge.
 
 ## Choose a route
 
-1. **GitHub Actions** (`.github/workflows/audit-fetch.yml`; nothing runs on your computer, no chat usage). **Needs `main` first:** GitHub shows a manual workflow's Run button only once the file is on the default branch, so this branch must be merged into `main` (your OK). After that, each set is a few clicks. The cache comes back as a downloadable artifact.
+1. **GitHub Actions** (`.github/workflows/audit-fetch.yml`; nothing runs on your computer, no chat usage). GitHub shows a manual workflow's Run button only once the file is on the default branch (it is); the run itself can use any branch's version of the file (pick it in the Run box, or `gh workflow run audit-fetch.yml --ref BRANCH`). Each set is a few clicks; the last run, `publish`, puts the cache in the public Release `audit-cache-v1`, where chat sessions download it.
 2. **Your computer** (Mac or Linux; on Windows, Git Bash or WSL): Node 18 or newer, `curl` and about 3 GB free. You keep the cache yourself.
 3. **A background cloud session**: only if its network allows `baseballsavant.mlb.com` (and `statsapi.mlb.com` for `mlbapi`). The Dec 10 session reached Savant; the Dec 11 session was refused (HTTP 403, its network settings). Allowed hosts are set on claude.ai under Settings → Capabilities. The session's files last up to 30 days.
 
@@ -27,16 +27,29 @@ Whichever you choose, run `smoke` first: if its three days come back and reduce,
 
 ## Route 1: GitHub Actions
 
-1. Actions tab → **Audit fetch** → **Run workflow**. Pick the branch (`main`), the set, and how many days GitHub keeps the artifact (default 90, the most a public repo allows).
+1. Actions tab → **Audit fetch** → **Run workflow**. Pick the branch (`main`, or the branch with the version you want), the set, and how many days GitHub keeps the artifact (default 14; up to 90).
 2. Run `smoke`. When it's green, open the run: the summary lists the days, pitches and any failed files. Then run `sc2024`, `sc2025`, `sc2026` and `lb` (and `mlbapi` if you like), one at a time (a second run waits for the first).
 3. A red run means some files failed after 4 retries; the summary names them. The artifact is still uploaded. Re-run that set (it fetches everything again; each run starts empty).
 4. Each run's artifact is `audit-<set>-<run id>`: the cache (or the raw files in `raw-<set>/`), `manifest-<set>.json`, `failed.txt`, `summary.txt` and `urls.tsv`.
 
-**Getting the artifacts:** from the run's page (Artifacts, at the bottom), or with GitHub's CLI: `gh run download <run id> --repo merrill3/baseball3 --dir <folder>`. Whether a chat session can download them that way is not checked yet (the download is redirected to GitHub's file storage, which a session's network may refuse).
+5. **Publish** (the last step). Run the workflow once more with set **`publish`** and **`run_ids`** = the run IDs of the green season runs, one per set, separated by spaces (for example `111 222 333 444 555` for sc2024, sc2025, sc2026, lb, mlbapi; up to 6). It downloads those runs' artifacts, merges them into one cache (as "Putting the Actions artifacts into one cache" below does by hand: the month files, hash-checked; one `manifest.json`; each set's `manifest-<set>.json`), adds the `lb` and `mlbapi` raw files beside them, and uploads all of it as the assets of the Release **`audit-cache-v1`** (made on the first publish; public; not marked "latest"). Each publish **replaces every asset**: a set left out of `run_ids` is removed from the release. `RELEASE.json` and the release notes list the sets, their runs and their failed files. It stops, uploading nothing, on a set given twice, a month in two sets, two different raw files of one name, or a month file whose hash differs from its manifest. It has its own concurrency group, so it never cancels a fetch waiting its turn.
 
-**Who can see them:** the repo is public, so for as long as GitHub keeps them, **any signed-in GitHub user can download the artifacts**. They hold Savant's own pitch data with Savant's numeric player IDs (the cache) and, for `lb`, the leaderboards as fetched, names included. All of it is public on Savant already; if you'd rather it not sit there, pick a shorter retention and download it right away, or use route 2.
+**Getting the cache** (from the release):
+- **A chat or packet session:** `gh release download` does not work there (it uses GitHub's GraphQL API, which sessions refuse, checked Dec 11), and artifacts can't be downloaded either (their storage host, `*.blob.core.windows.net`, is refused). The release's files can, through the REST API and plain downloads:
 
-**What the workflow can't do:** commit, push or touch the repo. Its token is read-only (`permissions: contents: read`) and checkout keeps no credentials.
+```
+CACHE=~/b3-audit/cache; mkdir -p $CACHE
+gh api repos/merrill3/baseball3/releases/tags/audit-cache-v1 --jq '.assets[].browser_download_url' | (cd $CACHE && xargs -n1 -P4 curl -sS -fL -O)
+node -e 'require("./tools/lib/audit/cache").each(process.argv[1], () => {}, { verify: true, cols: ["game_pk"] }).then((n) => console.log(n + " rows, hashes ok"))' $CACHE
+```
+
+  (Only the cache, without the raw files: `--jq '.assets[] | select(.name | test("^(pitches-|manifest|RELEASE)")) | .browser_download_url'`.)
+- **Your computer:** `gh release download audit-cache-v1 --repo merrill3/baseball3 --dir ~/b3-audit/cache`, or the release's page under Releases.
+- The raw files sit in the same folder as the cache; a packet that reads them takes that folder as its raw folder too. The artifacts themselves stay downloadable from each run's page (Artifacts, at the bottom) or with `gh run download <run id> --repo merrill3/baseball3 --dir <folder>` on a computer, for as long as their retention lasts.
+
+**Who can see them:** the repo is public, so **anyone can download the release** (it stays until it is deleted; owner's choice, Dec 11), and any signed-in GitHub user can download the artifacts while GitHub keeps them. They hold Savant's own pitch data with Savant's numeric player IDs (the cache) and, for `lb`, the leaderboards as fetched, names included. All of it is public on Savant already. To take it down, delete the release (and its tag) on GitHub.
+
+**What the workflow can't do:** commit, push or change the code. The fetch job's token is read-only (`permissions: contents: read`) and checkout keeps no credentials; the publish job's token can write releases (`contents: write`, `actions: read`) and it checks nothing out.
 
 ## Route 2: your computer (or a cloud session)
 
@@ -46,7 +59,7 @@ From the repo's folder, with two folders outside the repo:
 RAW=~/b3-audit/raw; CACHE=~/b3-audit/cache; mkdir -p $RAW $CACHE
 good() {  # an HTTP success, not an HTML error page (unless the source is a page); a Statcast day's header names game_pk
   local h; [ -s "$2" ] || return 0; case "$1" in *.html) return 0 ;; esac
-  h=$(head -c 512 "$2"); [[ "$h" =~ ^[[:space:]]*\< ]] && return 1
+  h=$(head -c 4096 "$2"); [[ "$h" =~ ^[[:space:]]*\< ]] && return 1
   case "$(basename "$1")" in sc_*) [[ "$h" == *game_pk* ]] || return 1 ;; esac; return 0
 }
 fetch() {  # one set, 3 s apart, up to 4 retries; skips files already fetched, so it can be re-run after a stop
@@ -154,8 +167,8 @@ node -e '
 
 ## Where the cache lives
 
-**Your choice, recorded in A4's brief.** Later packets (B1 onward) need it each time they run, in the session that runs them. Claude's default: keep the season artifacts (or the route 2 folder) as the master copy and note the path or run IDs in the brief; a chat that runs a packet downloads or receives the cache first. If a chat can't download artifacts, a packet can run in a session that fetches and reduces again (about 2–6 hours) or on your computer.
+**The Release `audit-cache-v1`** in merrill3/baseball3 (owner's choice, Dec 11: a public release that stays until deleted). Later packets (B1 onward) need it each time they run, in the session that runs them: a packet session downloads it first with the REST line under "Getting the cache" above (about 120 MB a season). The season runs' artifacts are the source it was published from; A4's brief records their run IDs. On route 2, the folder you kept is the master copy; to share it with sessions, upload its files to the release by hand (`gh release upload audit-cache-v1 FILES --clobber` on your computer).
 
 ## Part 2 (a chat, after the runs)
 
-Give the chat: the four manifests (`manifest-sc2024.json`, `-sc2025.json`, `-sc2026.json`, `-lb.json`), the output of the three checks above, the runs' summaries (failed files, if any), and where the cache lives. The chat copies the manifests to `tools/lib/audit/`, writes `docs/overhaul/briefs/A4-fetch.md` (the plan's section 8.2 template: days and pitches per season against the accept ranges, the attack-day table, bytes per pitch, failed or missing days, the cache's location, the route used and its run time), runs `node tools/audit.js check` and `node tools/test.js`, and commits. A season outside the accept ranges, a hash mismatch or an attack-day miss is a stop (the packets' stop rule): the brief says what was found, nothing else is changed.
+On route 1, give the chat the five run IDs; it publishes them (step 5, if not done yet) and downloads the release itself. On route 2, give it the four manifests (`manifest-sc2024.json`, `-sc2025.json`, `-sc2026.json`, `-lb.json`), the output of the three checks above, the summaries (failed files, if any), and where the cache lives. The chat copies the manifests to `tools/lib/audit/`, writes `docs/overhaul/briefs/A4-fetch.md` (the plan's section 8.2 template: days and pitches per season against the accept ranges, the attack-day table, bytes per pitch, failed or missing days, the cache's location, the route used and its run time), runs `node tools/audit.js check` and `node tools/test.js`, and commits. A season outside the accept ranges, a hash mismatch or an attack-day miss is a stop (the packets' stop rule): the brief says what was found, nothing else is changed.

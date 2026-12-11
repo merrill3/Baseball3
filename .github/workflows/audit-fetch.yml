@@ -271,8 +271,10 @@ jobs:
               `${(assets.reduce((s, f) => s + fs.statSync(path.join(pub, f)).size, 0) / 1e6).toFixed(1)} MB`);
           ' "$DL" "$PUB" $(echo "$RUN_IDS" | tr ',' ' ') | tee "$RUNNER_TEMP/merge.txt"
           node -e '
-            const r = require(process.argv[1]), lines = ["Audit cache for the ratings overhaul (Baseball3, packet A4). Download it with:", "",
+            const r = require(process.argv[1]), lines = ["Audit cache for the ratings overhaul (Baseball3, packet A4). Download it on a computer with:", "",
               "    gh release download audit-cache-v1 --repo merrill3/baseball3 --dir $CACHE", "",
+              "In a Claude session (no GraphQL there), see docs/overhaul/runbook.md, Getting the cache:", "",
+              "    gh api repos/merrill3/baseball3/releases/tags/audit-cache-v1 --jq \".assets[].browser_download_url\" | (cd $CACHE && xargs -n1 -P4 curl -sS -fL -O)", "",
               "Statcast pitch data and leaderboards as published on Baseball Savant (public data, player IDs and leaderboard names included). " +
               "Each publish replaces every asset; RELEASE.json says what this one holds.", "", "| Set | Run | Failed files | Summary |", "|---|---|---|---|"];
             for (const [s, v] of Object.entries(r.sets))
