@@ -44,9 +44,9 @@ function build(o, raw, report) {
   const W = X.walk.res, S1 = X.sel;
   const selRow = (pop, k) => ({ runs_per_sd: sig(S1[pop][k].b), ci: S1[pop][k].ci ? S1[pop][k].ci.map(sig) : null, per_game_10: sig(S1[pop][k].per_game_10), n: S1[pop][k].n, ids: S1[pop][k].ids, y2025: sig(S1[pop][k].y2025), y2026: sig(S1[pop][k].y2026) });
   const metrics = {};
-  for (const [u, label] of P_UNITS.concat(B_UNITS)) metrics['excess_' + u] = { def: 'excess share of ' + label + ' per horizon (rows in the tables)', unit: 'share', n: M.units[u].n, players: M.units[u].players, mean: sig(M.units[u].mean),
+  for (const [u, label] of P_UNITS.concat(B_UNITS)) metrics['excess_' + u] = { def: 'excess share of ' + label + ' per horizon (rows in the tables)', unit: 'share', n: M.units[u].n, n_units: M.units[u].players, mean: sig(M.units[u].mean),
     by_horizon: M.units[u].rows.map((r) => ({ horizon: r.horizon, value: sig(r.share), ci: r.ci.map(sig), obs_var: sig(r.obs_var), exp_var: sig(r.exp_var), n: r.n_chunks, chunk_size: sig(r.chunk_size) })),
-    engine: { n: E.units[u].n, players: E.units[u].players, mean: sig(E.units[u].mean), by_horizon: E.units[u].rows.map((r) => ({ horizon: r.horizon, value: sig(r.share), ci: r.ci.map(sig), n: r.n_chunks, chunk_size: sig(r.chunk_size) })) } };
+    engine: { n: E.units[u].n, n_units: E.units[u].players, mean: sig(E.units[u].mean), by_horizon: E.units[u].rows.map((r) => ({ horizon: r.horizon, value: sig(r.share), ci: r.ci.map(sig), n: r.n_chunks, chunk_size: sig(r.chunk_size) })) } };
   metrics.walk_test = { def: 'within pitcher: change in runs saved per 9 (other half) per point of change in BB % (one half), change in X2 Stuff held; corrected = raw / the change\'s split-half r', unit: 'runs per 9 per point', pop: 'pit_pairs',
     pooled: Object.fromEntries(Object.keys(W.pooled.est).map((k) => [k, est(W.pooled, k, W.pooled.n)])), y2025: Object.fromEntries(['bb', 'bb_corr', 'z', 'z_corr'].map((k) => [k, est(W['2024-25'], k, W['2024-25'].n)])),
     y2026: Object.fromEntries(['bb', 'bb_corr', 'z', 'z_corr'].map((k) => [k, est(W['2025-26'], k, W['2025-26'].n)])), pairs: W.pooled.pairs, mechanical_per_point: { value: sig(X.walk.mech_per_point), n: X.walk.n_walks }, engine: null };
