@@ -4,7 +4,7 @@
   "title": "The four missing factors",
   "built": "2026-12-11",
   "code": {
-    "commit": "e967225",
+    "commit": "779a51a",
     "command": "node tools/audit.js run X3 --cache=CACHE"
   },
   "inputs": {
@@ -3218,7 +3218,7 @@
       "season": 2025,
       "verdict": "pass",
       "replicated": true,
-      "consequence": "pass: a light stretch hook (the changed measure, at its measured size); fail: skip",
+      "consequence": "pass: a light hook on the changed measure at its measured size (here the fastball share, which post hoc sits in scoring position, not in the stretch; velocity and extension below their thresholds; the fast-runner share does not replicate); fail: skip",
       "detail": [
         {
           "measure": "FF speed, runners on minus bases empty, mph (pitch-count adjusted)",

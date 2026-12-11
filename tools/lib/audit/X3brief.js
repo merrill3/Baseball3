@@ -52,7 +52,7 @@ function gates(data) {
     const passing = ms.filter((m) => m.pass), lead = passing[0] || ms[0];
     G.push({ id: 'G-STRETCH', question: 'Does pitching from the stretch (or with a fast runner on first) change velocity, extension or the fastball share enough for a hook?', rule: S.pass + '; thresholds ' + S.speed_mph + ' mph, ' + S.ext_ft + ' ft, ' + S.share_pts + ' points; 100+ pitchers a season, 3,000+ pitches with a fast runner on first',
       value: sig(lead.a.est), ci: lead.a.ci.map(sig), n: lead.n(2025), season: 2025, verdict: passing.length ? 'pass' : ms.every((m) => m.floor) ? 'fail' : 'inconclusive', replicated: passing.length ? true : null,
-      consequence: 'pass: a light stretch hook (the changed measure, at its measured size); fail: skip', detail: ms.map((m) => ({ measure: m.id, threshold: m.thr, change_2025: sig(m.a.est), ci_2025: m.a.ci.map(sig), change_2026: sig(m.b.est), ci_2026: m.b.ci.map(sig), n_pitchers_2025: m.n(2025), floor_ok: m.floor, meets: m.pass })) });
+      consequence: 'pass: a light hook on the changed measure at its measured size (here the fastball share, which post hoc sits in scoring position, not in the stretch; velocity and extension below their thresholds; the fast-runner share does not replicate); fail: skip', detail: ms.map((m) => ({ measure: m.id, threshold: m.thr, change_2025: sig(m.a.est), ci_2025: m.a.ci.map(sig), change_2026: sig(m.b.est), ci_2026: m.b.ci.map(sig), n_pitchers_2025: m.n(2025), floor_ok: m.floor, meets: m.pass })) });
   }
   return G;
 }
