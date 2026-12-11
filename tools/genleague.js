@@ -13,9 +13,9 @@ function args() {
   return { seed: opt('seed', '1'), orgs: parseInt(opt('orgs', '30'), 10), show: parseInt(opt('show', '5'), 10) };
 }
 
-const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
+const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline']; // R2.0b, the key reset
 const DEF = ['range', 'hands', 'arm', 'speed', 'baserunning'];
-const PIT = ['velocity', 'command', 'deception'];
+const PIT = ['velocity', 'command'];
 
 function mean(xs) { return xs.reduce((a, b) => a + b, 0) / xs.length; }
 function sd(xs) { const m = mean(xs); return Math.sqrt(mean(xs.map((x) => (x - m) * (x - m)))); }
@@ -50,14 +50,14 @@ function main() {
   }
   for (const k of ['starters', 'relievers', 'reserves']) {
     const list = tiers[k].filter((p) => p.pitches);
-    const grades = [].concat(...list.map((p) => p.pitches.map((t) => p.arsenal[t].grade)));
+    const mastery = [].concat(...list.map((p) => p.pitches.map((t) => p.arsenal[t].mastery)));
     out.push('  ' + (k + ' pitchers').padEnd(18) + PIT.concat(['stamina']).map((r) => r + ' ' + mean(list.map((p) => p.ratings[r])).toFixed(1) + '/' + sd(list.map((p) => p.ratings[r])).toFixed(1)).join('  ') +
-      '  grades ' + mean(grades).toFixed(1) + '/' + sd(grades).toFixed(1));
+      '  mastery ' + mean(mastery).toFixed(1) + '/' + sd(mastery).toFixed(1));
   }
   const reg = tiers.regulars;
-  out.push('  links (regulars): Raw Power-Contact ' + corr(reg.map((p) => p.ratings.rawPower), reg.map((p) => p.ratings.contact)).toFixed(2) + ' [owner -0.3]');
+  out.push('  links (regulars): Raw Power-Barrel ' + corr(reg.map((p) => p.ratings.rawPower), reg.map((p) => p.ratings.barrel)).toFixed(2) + ' [GEN.hitLinks -0.5]');
   const sp = tiers.starters.concat(tiers.relievers);
-  const stuff = (p) => mean([p.ratings.velocity].concat(p.pitches.map((t) => p.arsenal[t].grade)));
+  const stuff = (p) => mean([p.ratings.velocity].concat(p.pitches.map((t) => p.arsenal[t].mastery)));
   out.push('  links (big-league pitchers): Command-stuff ' + corr(sp.map((p) => p.ratings.command), sp.map(stuff)).toFixed(2) + ' [the lean -0.2 on the whole stuff, about -0.1 on its average]');
 
   out.push('\nPositions (regulars), Raw Power and Speed means');
@@ -97,7 +97,10 @@ function main() {
   out.push('  [owner: starters 3-6, mostly 4, 6 very rarely; relievers 2-4, mostly 2, 4 very rarely. MLB 2024 about: four-seam 85%, slider or sweeper 80%, change-up 60%, sinker 50%, curve 45%, cutter 35%, splitter 10% of pitchers]');
 
   out.push('\nTendencies');
-  out.push('  Aggressiveness: ' + shares(count(hitters, (p) => p.tendencies.aggressiveness), hitters.length) + '; Swing path: ' + shares(count(hitters, (p) => p.tendencies.swingPath), hitters.length) + '; Aim: ' + shares(count(pitchers, (p) => p.tendencies.aim), pitchers.length));
+  // Continuous from R2.0b (1-99): the shares in today's buckets (B3.ratings.bucket), low / middle / high.
+  const bands = (vals) => { const c = [0, 0, 0]; for (const v of vals) c[B3.ratings.bucket(v) + 1]++; return c.map((x) => pct(x, vals.length)).join(' / '); };
+  out.push('  Aggressiveness (Patient / Balanced / Aggressive): ' + bands(hitters.map((p) => p.tendencies.aggressiveness)) + '; Swing path (Ground-ball / Level / Lift): ' +
+    bands(hitters.map((p) => p.tendencies.swingPath)) + '; pitchers\' Arm Slot (low / middle / high): ' + bands(pitchers.map((p) => p.tendencies.armSlot)));
 
   out.push('\nStars by ratings (regulars; starters and relievers)');
   const starLine = (list, keys) => {
@@ -107,14 +110,14 @@ function main() {
       ', none under 55 ' + c((v) => v.every((x) => x >= 55)) + '; of those with two 75+, a hole (45 or lower): ' +
       pct(list.filter((p) => vals(p).filter((x) => x >= 75).length >= 2 && vals(p).some((x) => x <= 45)).length, Math.max(1, list.filter((p) => vals(p).filter((x) => x >= 75).length >= 2).length));
   };
-  out.push('  hitters (6 hitting ratings): ' + starLine(reg, (p) => HIT.map((k) => p.ratings[k])));
-  out.push('  pitchers (Velocity, Command, Deception, best grade): ' + starLine(sp, (p) => PIT.map((k) => p.ratings[k]).concat([Math.max(...p.pitches.map((t) => p.arsenal[t].grade))])));
+  out.push('  hitters (5 hitting ratings): ' + starLine(reg, (p) => HIT.map((k) => p.ratings[k])));
+  out.push('  pitchers (Velocity, Command, best Mastery): ' + starLine(sp, (p) => PIT.map((k) => p.ratings[k]).concat([Math.max(...p.pitches.map((t) => p.arsenal[t].mastery))])));
 
   if (o.show) {
     out.push('\nSample players');
     for (const p of [].concat(reg.slice(0, o.show), tiers.starters.slice(0, Math.ceil(o.show / 2)), tiers.relievers.slice(0, Math.ceil(o.show / 2)))) {
       out.push('  ' + p.name.padEnd(24) + (p.pos + (p.cross ? '/' + p.cross : '')).padEnd(6) + (p.role || '').padEnd(3) + ' age ' + p.age + ' ' + p.bats + '/' + p.throws + ' ' + p.country + ' ' +
-        Object.keys(p.ratings).map((k) => k.slice(0, 4) + ' ' + p.ratings[k]).join(' ') + (p.pitches ? ' | ' + p.pitches.map((t) => t + ' ' + p.arsenal[t].grade).join(' ') : '') +
+        Object.keys(p.ratings).map((k) => k.slice(0, 4) + ' ' + p.ratings[k]).join(' ') + (p.pitches ? ' | ' + p.pitches.map((t) => t + ' ' + p.arsenal[t].mastery).join(' ') : '') +
         ' | pot ' + p.potential.hidden + '/' + p.potential.shown);
     }
   }

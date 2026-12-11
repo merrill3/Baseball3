@@ -28,8 +28,9 @@ const STAFF = [
   ['MR4', 'MR', 'L', ['SI', 'SL', 'CH']],
   ['LR', 'LR', 'R', ['FF', 'SL', 'CU', 'CH', 'FS']]
 ];
-const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
-const PIT = ['velocity', 'command', 'deception'];
+// R2.0b, the key reset: Barrel (Contact and Timing), Vision (Recognition), Mastery (a pitch's grade); no Deception or Aim.
+const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
+const PIT = ['velocity', 'command'];
 // Defense and running (step 1.4): every hitter has them; Framing only catchers.
 const DEF = ['range', 'hands', 'arm', 'speed', 'baserunning'];
 // Stamina ratings that give the placeholder pitches by role (B3.tune.STAMINA: SP 82, LR 50, others 28; RATE.stamina's rows
@@ -68,14 +69,14 @@ function average(code, name) {
     if (kind === 'hitter') {
       for (const k of HIT.concat(DEF)) p.ratings[k] = AVG;
       if (p.id.endsWith('-C')) p.ratings.framing = AVG;
-      p.tendencies = { aggressiveness: 'Balanced', swingPath: 'Level' };
+      p.tendencies = { aggressiveness: AVG, swingPath: AVG };
     } else {
       for (const k of PIT) p.ratings[k] = AVG;
       p.ratings.stamina = STAMINA[p.role] || STAMINA.other;
       p.arsenal = {};
-      for (const type of p.pitches) p.arsenal[type] = { grade: AVG, shape: 0 };
+      for (const type of p.pitches) p.arsenal[type] = { mastery: AVG, shape: 0 };
       if (p.arsenal.CH) p.arsenal.CH.gap = 8.1; // Session 34: the league's mean change-up gap (B3.players GEN.chGap)
-      p.tendencies = { aim: 'Balanced' };
+      p.tendencies = { armSlot: AVG, zoneIntent: AVG };
     }
   });
 }
@@ -86,26 +87,26 @@ function averagePair() {
 
 function rated(code, name, rng) {
   const draw = (mean, sd) => Math.round(Math.min(99, Math.max(1, rng.normal(mean, sd)))); // the scale's 1-99 (R2.0b; was 20-99)
-  const style = (words) => words[rng.weighted([1, 2, 1])];
+  // A tendency (continuous from R2.0b) from the old 1 : 2 : 1 pick: the bucket's middle value, so the draws stay as they were.
+  const style = () => [35, AVG, 65][rng.weighted([1, 2, 1])];
   return team(code, name, (p, kind) => {
     p.ratings = {};
     if (kind === 'hitter') {
       for (const k of HIT.concat(DEF)) p.ratings[k] = draw(AVG, 10);
       if (p.id.endsWith('-C')) p.ratings.framing = draw(AVG, 10);
-      p.tendencies = { aggressiveness: style(['Patient', 'Balanced', 'Aggressive']), swingPath: style(['Ground-ball', 'Level', 'Lift']) };
+      p.tendencies = { aggressiveness: style(), swingPath: style() };
     } else {
       const reliever = p.role !== 'SP';
       p.ratings.velocity = draw(reliever ? AVG + 3 : AVG, 10);
       p.ratings.command = draw(AVG, 10);
-      p.ratings.deception = draw(AVG, 10);
       // Stamina (relievers at about 10-20; 10 lower from R2.0b): about the same pitches as before (LR 49 +- 5, others 28 +- 5);
       // starters at 52 +- 6 (about 88 +- 4 pitches a start).
       p.ratings.stamina = p.role === 'SP' ? draw(52, 6) : p.role === 'LR' ? draw(17.9, 1.3) : draw(12.6, 1.3);
       p.arsenal = {};
       for (const type of p.pitches) {
-        p.arsenal[type] = { grade: draw(AVG, 10), shape: Math.round(Math.max(-1, Math.min(1, rng.normal(0, 0.4))) * 10) / 10 };
+        p.arsenal[type] = { mastery: draw(AVG, 10), shape: Math.round(Math.max(-1, Math.min(1, rng.normal(0, 0.4))) * 10) / 10 };
       }
-      p.tendencies = { aim: style(['Nibbler', 'Balanced', 'Attacker']) };
+      p.tendencies = { armSlot: AVG, zoneIntent: AVG };
     }
   });
 }

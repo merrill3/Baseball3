@@ -174,8 +174,12 @@
   // reliever's +0.42 (were +0.42 / +0.47: the grades' narrower ladders and the eased lean against Velocity); the regulars within 0.01.
   // Session 40, on the 0.980 ball with the new WORTH and ARSENAL (the same 4,000 organizations): the starter's +0.357, the average
   // reliever's +0.433 (were +0.323 / +0.400); the regulars 0.003-0.012 runs lower (each run a little cheaper on the livelier ball).
-  const BASE = { hit: { C: -0.0656, '1B': -0.0245, '2B': -0.0313, '3B': -0.024, SS: -0.0196, LF: -0.016, CF: 0.0293, RF: -0.0083, DH: -0.0271 }, pit: 0.3574,
-    rel: 0.4327, arsenal: { arsenal: 2.75, fastball: 0.99, breaking: 0.69, offspeed: 0.42 } };
+  // R2.0b, the key reset (the same 4,000 organizations; node tools/overall.js --part=base): re-anchored so the league's average
+  // regular, starter and reliever stay 50 without Deception and with Barrel and Mastery (Claude's default; R2.4 re-prices): the
+  // starter's +0.364, the average reliever's +0.352 (were +0.357 / +0.433: Deception's share gone), the raw Arsenal 51.96 (was
+  // 52.75); the regulars within 0.01 runs (Barrel's table is Contact's and Timing's together).
+  const BASE = { hit: { C: -0.0706, '1B': -0.0231, '2B': -0.0367, '3B': -0.0249, SS: -0.0203, LF: -0.0197, CF: 0.0212, RF: -0.0065, DH: -0.0258 }, pit: 0.3644,
+    rel: 0.3516, arsenal: { arsenal: 1.96, fastball: 0.35, breaking: -0.31, offspeed: -1.27 } };
 
   const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
   const PIT = ['velocity', 'command'];

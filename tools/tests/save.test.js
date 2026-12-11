@@ -62,7 +62,7 @@ module.exports = function (reg) {
     steps[V] = (x) => { seen.push(V); x.season.note = 'next'; };
     steps[V + 1] = (x) => { seen.push(V + 1); x.season.note += ' after'; };
     const got = B3.save.unpack(save, steps);
-    assert.deepStrictEqual(got.upgraded, [V, V + 1]);
+    assert.strictEqual(JSON.stringify(got.upgraded), JSON.stringify([V, V + 1]));
     assert.deepStrictEqual(seen, [V, V + 1]);
     assert.strictEqual(got.save.saveVersion, V + 2);
     assert.strictEqual(got.season.note, 'next after');
@@ -90,34 +90,6 @@ module.exports = function (reg) {
     assert.strictEqual(save.saveVersion, 2);
     const got = B3.save.unpack(save);
     assert.strictEqual(got.upgraded.length, B3.save.VERSION - 2);
-    const S = got.season, L = got.league;
-    assert.strictEqual(S.day, 3);
-    const before = Object.keys(S.results).length;
-    B3.season.sim(L, S, { days: 2 });
-    let games = 0;
-    for (let d = 3; d < 5; d++) games += B3.season.gamesOn(L, S, d).length;
-    assert.strictEqual(Object.keys(S.results).length, before + games);
-    for (const id in S.teams) assert.strictEqual(S.teams[id].W + S.teams[id].L, S.teams[id].games);
-  });
-};
-    const got = B3.save.unpack(save, steps);
-    assert.strictEqual(JSON.stringify(got.upgraded), '[1,2]');
-    assert.deepStrictEqual(seen, [1, 2]);
-    assert.strictEqual(got.save.saveVersion, 3);
-    assert.strictEqual(got.season.note, 'v2 v3');
-    assert.strictEqual(save.saveVersion, 1, 'the argument is not changed');
-    assert.strictEqual(save.season.note, undefined);
-    // A missing step is a damaged save, not a silent skip.
-    refused(() => B3.save.unpack(JSON.parse(text), { 2: () => {} }), 'broken');
-  });
-  // A stored version-1 save (made in Session 40: league 'fixture-v1', 3 days played). When the save's format changes, add an
-  // upgrade step (B3.save.STEPS) so this still loads and plays on; keep this file as it is.
-  t('save: the stored version-1 save loads (through any upgrade steps) and plays on', () => {
-    const file = path.join(__dirname, 'fixtures', 'save-v1.json.gz');
-    const save = B3.save.parse(zlib.gunzipSync(fs.readFileSync(file)).toString('utf8'));
-    assert.strictEqual(save.saveVersion, 1);
-    const got = B3.save.unpack(save);
-    assert.strictEqual(got.upgraded.length, B3.save.VERSION - 1);
     const S = got.season, L = got.league;
     assert.strictEqual(S.day, 3);
     const before = Object.keys(S.results).length;

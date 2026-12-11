@@ -30,7 +30,7 @@ const ADDRS = ['#/library', '#/library/standings', '#/library/standings/wildcard
   '#/library/teams/NYB', '#/library/teams/NYB/roster', '#/library/teams/NYB/schedule', '#/library/teams/NYB/stats', '#/library/teams/NM',
   '#/library/moves', '#/library/moves/injuries', '#/library/moves/team/NYB', '#/library/moves/shuttle',
   '#/library/reference', '#/library/reference/ratings', '#/library/reference/stats', '#/library/reference/rules',
-  '#/library/reference/stats/woba', '#/library/reference/ratings/timing', '#/library/reference/rules/tiebreakers'];
+  '#/library/reference/stats/woba', '#/library/reference/ratings/barrel', '#/library/reference/rules/tiebreakers'];
 
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });

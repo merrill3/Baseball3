@@ -19,6 +19,21 @@ function relabel(p) {
   return q;
 }
 
+// The player in the keys of R2.0b's reset: Contact -> Barrel (Timing dropped), Recognition -> Vision, Deception dropped, a pitch's
+// grade -> its Mastery, the tendencies' words -> 1-99 values in their buckets (Aim dropped).
+const WORD = { Patient: 35, Balanced: 50, Aggressive: 65, 'Ground-ball': 35, Level: 50, Lift: 65 };
+function toNew(p) {
+  const q = JSON.parse(JSON.stringify(p)), r = q.ratings || {};
+  if (r.contact !== undefined) r.barrel = r.contact;
+  if (r.recognition !== undefined) r.vision = r.recognition;
+  for (const k of ['contact', 'timing', 'recognition', 'deception']) delete r[k];
+  for (const t in q.arsenal || {}) if (q.arsenal[t].grade !== undefined) { q.arsenal[t].mastery = q.arsenal[t].grade; delete q.arsenal[t].grade; }
+  const td = q.tendencies || {};
+  delete td.aim;
+  for (const k in td) td[k] = WORD[td[k]];
+  return q;
+}
+
 // Every number in a and b equal to TOL, every other value the same; the first difference's path, or null.
 function diff(a, b, at) {
   if (typeof a === 'number' && typeof b === 'number') return Math.abs(a - b) <= TOL * Math.max(1, Math.abs(b)) ? null : at + ': ' + a + ' vs ' + b;
@@ -38,26 +53,31 @@ module.exports = function (t) {
     assert.strictEqual(B3.tune.RATE.top.from, 75);
   });
 
-  t.test('every rating - 10 gives the 60-anchored inputs, overall and runs (fixtures/anchor60.json, to 1e-12)', () => {
+  // R2.0b's key reset changes what the old keys did (Barrel, Vision, Mastery; Deception, Aim and the pair synergies gone), so the
+  // full proof, every input and the overall, last ran on the old keys at commit 7a98dd8 (R2.0b part 1, Stamina included; it
+  // passed). From the reset on, it checks the outputs the reset can't touch, on the fixture's players in the new keys: Stamina's
+  // pitches before fatigue for every pitcher, and the fielding and running inputs for every hitter whose Speed and Baserunning
+  // weren't both above the average (where the retired Speed x Baserunning pair paid).
+  t.test('every rating - 10 gives the 60-anchored Stamina, fielding and running inputs (fixtures/anchor60.json, to 1e-12)', () => {
     const B3 = loadCore();
     assert.ok(FIX.players.length >= 90, 'the fixture has its players');
+    let pit = 0, hit = 0;
     for (const { player, old } of FIX.players) {
-      const q = relabel(player);
-      const d = diff(B3.ratings.inputs(q), old.inputs, player.id + ' inputs');
-      assert.ok(!d, d);
-      const det = B3.overall.detail(q);
-      assert.strictEqual(det.overall, old.overall, player.id + ' overall');
-      assert.ok(!diff(det.war, old.war, ''), player.id + ' war ' + det.war + ' vs ' + old.war);
-      assert.ok(!diff(B3.overall.raw(q), old.raw, ''), player.id + ' raw runs');
-      if (old.arsenal) {
-        const a = B3.overall.arsenal(q, true);
-        // The raw Arsenal numbers move with the scale; above the old top (99) the old table ran out of rows, so those aren't compared.
-        for (const k in old.arsenal) {
-          if (old.arsenal[k] === null) { assert.strictEqual(a[k], null, player.id + ' ' + k); continue; }
-          if (old.arsenal[k] < 99) assert.ok(!diff(a[k], old.arsenal[k] - 10, ''), player.id + ' arsenal ' + k + ' ' + a[k] + ' vs ' + (old.arsenal[k] - 10));
-        }
+      const q = toNew(relabel(player));
+      const inp = B3.ratings.inputs(q);
+      if (q.pitches && player.ratings && player.ratings.stamina !== undefined) {
+        const d = diff(inp.pit.stamina, old.inputs.pit.stamina, player.id + ' pit.stamina');
+        assert.ok(!d, d);
+        pit++;
+      }
+      const r = player.ratings || {};
+      if (!q.pitches && !(r.speed > 60 && r.baserunning > 60)) {
+        for (const side of ['fld', 'run']) { const d = diff(inp[side], old.inputs[side], player.id + ' ' + side); assert.ok(!d, d); }
+        hit++;
       }
     }
+    assert.ok(pit >= 40 && hit >= 20, 'enough players checked: ' + pit + ' pitchers, ' + hit + ' hitters');
+    if (process.env.ANCHOR_COUNT) console.log('      checked ' + pit + ' pitchers, ' + hit + ' hitters');
   });
 
   t.test('a missing rating is average: 50, Stamina\'s too', () => {

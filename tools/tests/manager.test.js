@@ -1,5 +1,5 @@
-// The CPU's choices (M1 step 1.3, task 10): swing or take (Discipline, Recognition, Deception,
-// Aggressiveness, the count), the pitch (grades, the put-away pitch, the count, Aim) and pitching changes
+// The CPU's choices (M1 step 1.3, task 10): swing or take (Discipline, Vision (Recognition until R2.0b),
+// Aggressiveness, the count), the pitch (Mastery, the put-away pitch, the count, the aim hook) and pitching changes
 // (Stamina, getting hit hard, roles); step 1.4: steals and tag-ups (Speed, Baserunning, Arm, Hands). Each choice is asked directly, many times, on a game waiting at its
 // first pitch: the away leadoff man (AWY-CF) against the home starter (HOM-SP).
 'use strict';
@@ -19,8 +19,10 @@ function setup(opts, seed) {
   const b = t.away.players['AWY-CF'], p = t.home.players['HOM-SP'];
   Object.assign(b.ratings, opts.bat || {});
   Object.assign(p.ratings, opts.pit || {});
-  if (opts.agg) b.tendencies.aggressiveness = opts.agg;
-  if (opts.aim) p.tendencies.aim = opts.aim;
+  // Aggressiveness is 1-99 from R2.0b: the old words as values in their buckets.
+  if (opts.agg) b.tendencies.aggressiveness = { Patient: 35, Balanced: 50, Aggressive: 65 }[opts.agg];
+  // The Aim tendency is retired (R2.0b) but the CPU's aim hook (pit.aim) stays until zone intent (R2.3): set it directly.
+  if (opts.aim) p.sim = { pit: { aim: { Nibbler: -1, Balanced: 0, Attacker: 1 }[opts.aim] } };
   if (opts.arsenal) Object.assign(p.arsenal, opts.arsenal);
   if (opts.bats) b.bats = opts.bats;
   const g = B3.game.create(Object.assign(t, { type: 'regular', rng: B3.rng.create(seed || 'manager test') }));
@@ -104,21 +106,21 @@ module.exports = function (t) {
     assert.ok(withTakes > 0.9, 'he still swings at nearly every two-strike pitch down the middle');
   });
 
-  t.test('Recognition and Deception: unread break makes a pitch off the plate look like a strike', () => {
+  t.test('Vision: unread break makes a pitch off the plate look like a strike', () => {
     const low = { type: 'CU', x: 0.2, z: 1.05 }; // a curve in the dirt
     const chase = (o) => swings(setup(o), low, 1, 2);
-    assert.ok(chase({ bat: { recognition: 20 } }) > chase({ bat: { recognition: 80 } }) + 0.12, 'poor recognizers chase the curve');
-    assert.ok(chase({ pit: { deception: 80 } }) > chase({ pit: { deception: 20 } }) + 0.12, 'deceptive pitchers get the chase');
+    assert.ok(chase({ bat: { vision: 20 } }) > chase({ bat: { vision: 80 } }) + 0.12, 'poor recognizers chase the curve');
+    // (Deception's chase, its mirror, is retired in R2.0b; R2.3 brings Gate 1's read against movement.)
     // A fastball has no break to misread: Recognition doesn't change its chase rate much.
     const ff = { type: 'FF', x: 0.2, z: 1.2 };
-    const fchase = (r) => swings(setup({ bat: { recognition: r } }), ff, 1, 2);
+    const fchase = (r) => swings(setup({ bat: { vision: r } }), ff, 1, 2);
     assert.ok(Math.abs(fchase(20) - fchase(80)) < 0.05, 'fastball chase ' + fchase(20) + ' / ' + fchase(80));
     // look() sees an unread curve higher than it is (step 1.5 task 4: one read per pitch), and a read one where it is.
-    const e = setup({ bat: { recognition: 20 } }), e2 = setup({ bat: { recognition: 80 } });
+    const e = setup({ bat: { vision: 20 } }), e2 = setup({ bat: { vision: 80 } });
     const p = e.B3.pitch.throw(e.g, low);
     const seen = (read) => { p.read = read; return e.B3.pitch.look(e.g, p).z; };
     assert.ok(seen(false) > p.z + 0.5 && Math.abs(seen(true) - p.z) < 1e-9, 'an unread curve looks higher');
-    // Better Recognition picks up more pitches; a hand-made pitch without a read counts as his average.
+    // Better Vision picks up more pitches; a hand-made pitch without a read counts as his average.
     const reads = (env) => { let n = 0; for (let i = 0; i < N; i++) if (env.B3.pitch.throw(env.g, low).read) n++; return n / N; };
     assert.ok(reads(e2) > reads(e) + 0.3, 'reads ' + reads(e) + ' / ' + reads(e2));
     delete p.read;
@@ -153,12 +155,12 @@ module.exports = function (t) {
     assert.ok(widen(20) > widen(80) + 0.04, 'chases added ' + widen(20) + ' / ' + widen(80));
   });
 
-  t.test('the pitch: poorer grades get thrown less (Session 34: a better one about as often as its type usually is), the put-away pitch with two strikes, fastballs when behind', () => {
+  t.test('the pitch: poorer Mastery gets thrown less (Session 34: a better one about as often as its type usually is), the put-away pitch with two strikes, fastballs when behind', () => {
     const base = picks(setup(), 1, 1);
-    const slGood = picks(setup({ arsenal: { SL: { grade: 75, shape: 0 } } }), 1, 1), slPoor = picks(setup({ arsenal: { SL: { grade: 25, shape: 0 } } }), 1, 1);
+    const slGood = picks(setup({ arsenal: { SL: { mastery: 75, shape: 0 } } }), 1, 1), slPoor = picks(setup({ arsenal: { SL: { mastery: 25, shape: 0 } } }), 1, 1);
     assert.ok(slPoor.types.SL < base.types.SL - 0.05, 'a poorer slider gets thrown less');
     assert.ok(Math.abs(slGood.types.SL - base.types.SL) < 0.03, 'a better slider about as often before two strikes');
-    const chGood = setup({ arsenal: { CH: { grade: 70, shape: 0 } } });
+    const chGood = setup({ arsenal: { CH: { mastery: 70, shape: 0 } } });
     assert.strictEqual(chGood.g.teams[1].inp['HOM-SP'].pit.putAway, 'CH');
     // (Session 12: a smaller boost, as MLB's off-speed share rises from 41% to 51% with two strikes.)
     assert.ok(picks(chGood, 0, 2).types.CH > picks(chGood, 0, 0).types.CH + 0.04, 'the put-away pitch with two strikes'); // Session 34: was + 0.06 (with a better pitch thrown more)
@@ -168,7 +170,7 @@ module.exports = function (t) {
     assert.ok(behind.zone > even.zone + 0.1 && picks(setup(), 0, 2).zone < even.zone - 0.1, 'the count moves the zone rate');
   });
 
-  t.test('Aim (Session 16): ahead or even, attackers aim in the zone more often and a little toward the middle, nibblers the reverse; with three balls all alike', () => {
+  t.test('the aim hook (Session 16; the Aim tendency retired in R2.0b, the hook set directly): ahead or even, attackers aim in the zone more often and a little toward the middle, nibblers the reverse; with three balls all alike', () => {
     const at = (aim, b, s) => picks(setup(aim ? { aim } : {}), b, s, 6000);
     const AZ = setup().B3.tune.CPU.pitch.aimZone, side = setup().B3.tune.CPU.pitch.aimSide;
     for (const [b, s] of [[0, 1], [1, 2], [1, 1]]) {

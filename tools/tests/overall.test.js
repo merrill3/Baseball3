@@ -13,7 +13,7 @@ function hitter(pos, r) { return { id: 't-' + pos, pos: pos, ratings: Object.ass
 function pitcher(role, r, arsenal) {
   const a = arsenal || { FF: 50, SL: 50, CH: 50, CU: 50 };
   const p = { id: 't-' + role, pos: 'P', role: role, ratings: Object.assign({ stamina: role === 'SP' ? 50 : 13 }, r || {}), pitches: Object.keys(a), arsenal: {} };
-  for (const t in a) p.arsenal[t] = { grade: a[t], shape: 0 };
+  for (const t in a) p.arsenal[t] = { mastery: a[t], shape: 0 };
   return p;
 }
 
@@ -48,7 +48,7 @@ module.exports = function (t) {
   t.test('every rating counts by its worth: a better rating never lowers the overall, and the job decides how much', () => {
     const B3 = loadCore(), O = B3.overall;
     const runs = (p) => O.detail(p).runs;
-    for (const k of ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline', 'speed', 'baserunning', 'range', 'hands', 'arm']) {
+    for (const k of ['barrel', 'launch', 'rawPower', 'vision', 'discipline', 'speed', 'baserunning', 'range', 'hands', 'arm']) {
       let last = -Infinity;
       for (let r = 20; r <= 99; r += 5) {
         const x = runs(hitter('SS', { [k]: r }));
@@ -57,7 +57,7 @@ module.exports = function (t) {
       }
       assert.ok(runs(hitter('SS', { [k]: 70 })) > runs(hitter('SS', { [k]: 30 })), k + ' moves it');
     }
-    for (const k of ['velocity', 'command', 'deception', 'stamina']) {
+    for (const k of ['velocity', 'command', 'stamina']) {
       assert.ok(runs(pitcher('SP', { [k]: 70 })) > runs(pitcher('SP', { [k]: 30 })), k);
     }
     // Position-weighted: Range is worth more at shortstop than at first base, and nothing at DH; Framing only for a catcher.
@@ -82,8 +82,8 @@ module.exports = function (t) {
       assert.strictEqual(B3.overall.of(p), o);
       assert.strictEqual(JSON.stringify(p), before);
     }
-    assert.strictEqual(B3.overall.of(hitter('C', { contact: 99, timing: 99, launch: 99, rawPower: 99, recognition: 99, discipline: 99, framing: 99 })), 99);
-    assert.strictEqual(B3.overall.of(hitter('C', { contact: 20, timing: 20, launch: 20, rawPower: 20, recognition: 20, discipline: 20, framing: 20 })), 20);
+    assert.strictEqual(B3.overall.of(hitter('C', { barrel: 99, launch: 99, rawPower: 99, vision: 99, discipline: 99, framing: 99 })), 99);
+    assert.strictEqual(B3.overall.of(hitter('C', { barrel: 20, launch: 20, rawPower: 20, vision: 20, discipline: 20, framing: 20 })), 20);
     assert.throws(() => B3.overall.of({ id: 'x', ratings: {} }), /lineup position/);
   });
 

@@ -66,31 +66,33 @@ module.exports = function (t) {
 
   t.test('ratings spread as the test population: 50 +- 12.2, the hitters trade-off links, Command against stuff', () => {
     const { regulars, starters, relievers, bench, reserves } = league();
-    for (const k of ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline', 'range', 'hands', 'arm', 'speed', 'baserunning']) {
+    for (const k of ['barrel', 'launch', 'rawPower', 'vision', 'discipline', 'range', 'hands', 'arm', 'speed', 'baserunning']) {
       const xs = regulars.map((p) => p.ratings[k]);
       near(mean(xs), k === 'range' || k === 'hands' || k === 'arm' ? 50 - 8 / 9 : 50, 1.2, k + ' mean'); // the DH fields poorly
       near(sd(xs), 12.2, 1.0, k + ' sd');
     }
     // Session 31: the hitters' trade-off links (GEN.hitLinks; Raw Power's position lean thins its link a little)
     const r = (a, b) => corr(regulars.map((p) => p.ratings[a]), regulars.map((p) => p.ratings[b]));
-    near(r('rawPower', 'contact'), -0.48, 0.08, 'Raw Power-Contact');
-    near(r('discipline', 'contact'), -0.35, 0.08, 'Discipline-Contact');
-    near(r('recognition', 'contact'), -0.4, 0.08, 'Recognition-Contact');
+    near(r('rawPower', 'barrel'), -0.48, 0.08, 'Raw Power-Barrel');
+    near(r('discipline', 'barrel'), -0.35, 0.08, 'Discipline-Barrel');
+    near(r('vision', 'barrel'), -0.4, 0.08, 'Vision-Barrel');
     near(r('rawPower', 'discipline'), 0.29, 0.08, 'Raw Power-Discipline');
     const big = starters.concat(relievers);
-    for (const k of ['command', 'deception']) near(mean(big.map((p) => p.ratings[k])), 50, 1.2, k + ' mean');
+    near(mean(big.map((p) => p.ratings.command)), 50, 1.2, 'command mean');
+    // The inert keys (R2.0b): placeholder draws at 50 +- 12.2 (R2.4 fits them).
+    for (const k of ['spin', 'extension', 'craftiness']) { near(mean(big.map((p) => p.ratings[k])), 50, 1.2, k + ' mean'); near(sd(big.map((p) => p.ratings[k])), 12.2, 1.0, k + ' sd'); }
     near(mean(starters.map((p) => p.ratings.velocity)), 50, 1.5, 'starters Velocity');
     near(mean(relievers.map((p) => p.ratings.velocity)) - mean(starters.map((p) => p.ratings.velocity)), 5, 2, 'relievers throw harder');
     // Session 31: the grades lean against Velocity (GEN.veloGrades), so Command's lean shows against the grades.
-    const grades = (p) => p.pitches.reduce((a, ty) => a + p.arsenal[ty].grade, 0) / p.pitches.length;
+    const grades = (p) => p.pitches.reduce((a, ty) => a + p.arsenal[ty].mastery, 0) / p.pitches.length;
     assert.ok(corr(big.map((p) => p.ratings.command), big.map(grades)) < -0.1, 'Command leans against the stuff');
-    near(corr(big.map((p) => p.ratings.velocity), big.map((p) => p.arsenal[p.pitches[0]].grade)), loadCore().players.GEN.veloGrades, 0.08, 'grades against Velocity');
+    near(corr(big.map((p) => p.ratings.velocity), big.map((p) => p.arsenal[p.pitches[0]].mastery)), loadCore().players.GEN.veloGrades, 0.08, 'grades against Velocity');
     // Bench players and reserves are weaker hitters.
-    const hit = (list) => mean(list.filter((p) => !p.pitches).map((p) => p.ratings.contact + p.ratings.rawPower + p.ratings.discipline));
+    const hit = (list) => mean(list.filter((p) => !p.pitches).map((p) => p.ratings.barrel + p.ratings.rawPower + p.ratings.discipline));
     assert.ok(hit(bench) < hit(regulars) - 6 && hit(reserves) < hit(bench), 'tiers');
   });
 
-  t.test('Aggressiveness (Session 33): 1 : 2 : 1, and with GEN.aggLean low Discipline leans Aggressive from the same one draw', () => {
+  t.test('Aggressiveness (Session 33; 1-99 from R2.0b): its buckets 1 : 2 : 1, and with GEN.aggLean low Discipline leans Aggressive from the same one draw', () => {
     const draw = (lean) => {
       const B3 = loadCore(); B3.players.GEN.aggLean = lean;
       const rng = B3.rng.create('agg test'), ctx = B3.players.context(), out = [];
@@ -98,12 +100,13 @@ module.exports = function (t) {
       return out;
     };
     const plain = draw(0), lean = draw(0.5);
+    const B3 = loadCore(), word = (p) => ['Patient', 'Balanced', 'Aggressive'][B3.ratings.bucket(p.tendencies.aggressiveness) + 1];
     for (const list of [plain, lean]) {
-      near(share(list, (p) => p.tendencies.aggressiveness === 'Patient'), 0.25, 0.03, 'Patient share');
-      near(share(list, (p) => p.tendencies.aggressiveness === 'Aggressive'), 0.25, 0.03, 'Aggressive share');
+      near(share(list, (p) => word(p) === 'Patient'), 0.25, 0.03, 'Patient share');
+      near(share(list, (p) => word(p) === 'Aggressive'), 0.25, 0.03, 'Aggressive share');
     }
     assert.strictEqual(JSON.stringify(lean.map((p) => p.ratings)), JSON.stringify(plain.map((p) => p.ratings)), 'the lean changes no ratings (one draw either way)');
-    const d = (list, t) => mean(list.filter((p) => p.tendencies.aggressiveness === t).map((p) => p.ratings.discipline));
+    const d = (list, t) => mean(list.filter((p) => word(p) === t).map((p) => p.ratings.discipline));
     assert.ok(Math.abs(d(plain, 'Aggressive') - d(plain, 'Patient')) < 2, 'at 0 no lean');
     assert.ok(d(lean, 'Patient') - d(lean, 'Aggressive') > 10, 'at 0.5 Patient hitters are the disciplined ones');
   });
@@ -139,7 +142,7 @@ module.exports = function (t) {
     for (const p of all) assert.ok(Math.abs(p.potential.shown - p.potential.hidden) < 16, p.id + ' potential');
   });
 
-  t.test('arsenals: sizes by role, a fastball first, then a breaking or off-speed pitch; shapes and Aim', () => {
+  t.test('arsenals: sizes by role, a fastball first, then a breaking or off-speed pitch; shapes; the pitchers\' tendencies', () => {
     const { starters, relievers, pitchers } = league();
     const sizes = (list) => { const c = {}; for (const p of list) c[p.pitches.length] = (c[p.pitches.length] || 0) + 1; return c; };
     const s = sizes(starters), r = sizes(relievers);
@@ -154,15 +157,13 @@ module.exports = function (t) {
       assert.deepStrictEqual(Object.keys(p.arsenal).sort(), Array.from(p.pitches).sort());
       for (const ty of p.pitches) assert.ok(Math.abs(p.arsenal[ty].shape * 10 - Math.round(p.arsenal[ty].shape * 10)) < 1e-9 && Math.abs(p.arsenal[ty].shape) <= 1);
     }
-    const aim = (w) => share(pitchers, (p) => p.tendencies.aim === w);
-    near(aim('Balanced'), 0.5, 0.04, 'Aim 1 : 2 : 1');
-    // Chase-getters (Deception and grades) lean Nibbler.
-    const chase = (p) => p.ratings.deception + p.pitches.reduce((a, ty) => a + p.arsenal[ty].grade, 0) / p.pitches.length;
-    assert.ok(mean(pitchers.filter((p) => p.tendencies.aim === 'Nibbler').map(chase)) > mean(pitchers.filter((p) => p.tendencies.aim === 'Attacker').map(chase)) + 5, 'Aim lean');
-    // Good Command leans Nibbler too (Session 34, step 2.1e item 1b), and the mix stays 1 : 2 : 1.
-    const cmd = (w) => mean(pitchers.filter((p) => p.tendencies.aim === w).map((p) => p.ratings.command));
-    assert.ok(cmd('Nibbler') > cmd('Balanced') + 2 && cmd('Balanced') > cmd('Attacker') + 2, 'Command lean ' + [cmd('Nibbler'), cmd('Balanced'), cmd('Attacker')]);
-    near(aim('Nibbler'), 0.25, 0.04, 'Nibbler share'); near(aim('Attacker'), 0.25, 0.04, 'Attacker share');
+    // R2.0b: Aim and its leans are retired; a pitcher carries Arm Slot and Zone Intent, placeholder draws at 50 +- 12.2.
+    for (const k of ['armSlot', 'zoneIntent']) {
+      const xs = pitchers.map((p) => p.tendencies[k]);
+      assert.ok(xs.every((x) => Number.isInteger(x) && x >= 1 && x <= 99), k + ' on the scale');
+      near(mean(xs), 50, 1.2, k + ' mean');
+    }
+    assert.ok(pitchers.every((p) => p.tendencies.aim === undefined), 'no Aim');
   });
 
   t.test('names: varied lists, unique in a league, never a real MLB player\'s', () => {

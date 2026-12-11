@@ -8,19 +8,18 @@
 //            players, from Session 27; --teams=rated for the rated test teams of Sessions 4-26, tools/lib/testteams.js)
 //            and prints each league-wide target with its band
 //   value    the equal-value check: +10 points at 40, 60 and 80 for each rating (everyone else at 60),
-//            for a whole lineup or staff, in runs per team-game. Target: about TARGET runs, within +-20%. The grades
-//            get a second line per the league's spread (their runs x the league's Arsenal sd / 12.2; Session 35).
+//            for a whole lineup or staff, in runs per team-game. Target: about TARGET runs, within +-20%. Mastery (every
+//            pitch's) gets a second line per the league's spread (their runs x the league's Arsenal sd / 12.2; Session 35).
 //   defense  defense and running at their key spots (DESIGN.md section 10, the value rule), for one player:
 //            a point, TARGET / 9 (half for Arm and Baserunning), and less at other spots
-//   styles   the tendencies against Balanced: Aggressiveness at Discipline 40, 60, 80; Aim at Command
-//            40, 60, 80. Target: within about +-0.1 runs at 60, and paying off the owner's way
+//   styles   the tendencies against Balanced: Aggressiveness at Discipline 30, 50, 70 (Aim's rows went with Aim in R2.0b).
+//            Target: within about +-0.1 runs at 50, and paying off the owner's way
 //   shape    a ground-ball and a fly-ball shape on every pitch: about 0 (owner's choice: value-neutral)
 //   synergy  the rating pairs (Session 26, M2 step 2.1a; DESIGN.md section 10, "Synergy between rating pairs"): for
 //            each pair, both ratings at each --synlevels level against each alone, for a whole lineup or staff
 //            (Speed with Baserunning: the away lineup, running and fielding together). The pair's payoff is
 //            together minus the two alone (runs per team-game, and in points of one rating: runs / (TARGET / 10)).
-//            It includes what the physics already gives; B3.tune.RATE.synergy adds the rest. --tweak with
-//            RATE.synergy = [] measures the physics alone.
+//            From R2.0b the pair synergies are retired (owner's choice, spec 6.2): this measures the physics alone.
 //   speed    (not in the default parts) times a season's 2,430 games in this one process, alone
 //            (the rated test teams; DESIGN.md's budget is about 10 s, the owner accepted about 13 s)
 //   fit      (not in the default parts) measures each rating's run value from 20 to 99 and fits its step
@@ -44,8 +43,9 @@ const TARGET = 0.45;
 const BAND = 0.2;   // +-20%
 const POINT = TARGET / 9; // one player's key-spot point (defense and running)
 const RATING_SD = 12.2;   // the ratings' standard spread in generation (DESIGN.md section 10)
-const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
-const PIT = ['velocity', 'command', 'deception', 'grades'];
+// R2.0b, the key reset: Barrel (Contact and Timing), Vision (Recognition), Mastery (a pitch's grade); Deception and Aim retired.
+const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
+const PIT = ['velocity', 'command', 'mastery'];
 // The average rating (B3.ratings.AVG): 50 from R2.0a, the 50 anchor (60 before, with every level here 10 higher; the history
 // notes in this file quote the old levels).
 const AVG = 50;
@@ -71,19 +71,19 @@ function args() {
 
 // ---- Conditions (plain data, sent to the workers) ----
 // { k: rating, L: level, kind: 'hitter' | 'pitcher', pos: lineup position or null (every player),
-//   away: true to change only the away team, tend: [name, word], shape: number, grades: true }
+//   away: true to change only the away team, tend: [name, value], shape: number, mastery: true (every pitch's Mastery) }
 function setFrom(c) {
   if (!c) return null;
   return (p, kind, pos) => {
     if (c.kind && kind !== c.kind) return;
     if (c.pos && pos !== c.pos) return;
     if (c.away && !p.id.startsWith('AWY')) return;
-    if (c.grades) for (const t in p.arsenal) p.arsenal[t].grade = c.L;
+    if (c.mastery) for (const t in p.arsenal) p.arsenal[t].mastery = c.L;
     else if (c.k) p.ratings[c.k] = c.L;
     if (c.at) {
       for (const k in c.at) {
-        if (k === 'grades') { for (const t in p.arsenal) p.arsenal[t].grade = c.at[k]; }
-        else if (k === 'putAway') { if (p.arsenal) p.arsenal[putAwayOf(p)].grade = c.at[k]; } // his put-away pitch alone (Session 26)
+        if (k === 'mastery') { for (const t in p.arsenal) p.arsenal[t].mastery = c.at[k]; }
+        else if (k === 'putAway') { if (p.arsenal) p.arsenal[putAwayOf(p)].mastery = c.at[k]; } // his put-away pitch alone (Session 26)
         else p.ratings[k] = c.at[k];
       }
     }
@@ -108,19 +108,20 @@ function setFrom(c) {
   };
 }
 
-// The put-away pitch of a player as he is now (B3.ratings.putAway: his best grade, a tie to the type that misses most).
+// The put-away pitch of a player as he is now (B3.ratings.putAway: his best Mastery, a tie to the type that misses most).
 let coreForPutAway = null;
 function putAwayOf(p) {
   if (!coreForPutAway) coreForPutAway = require('./lib/load').loadCore();
   const g = {};
-  for (const t of p.pitches) g[t] = p.arsenal[t].grade;
+  for (const t of p.pitches) g[t] = p.arsenal[t].mastery;
   return coreForPutAway.ratings.putAway(p.pitches, g);
 }
 
 // The rating pairs (Session 26): [first, second, kind]. Speed with Baserunning is read as one away lineup's running and fielding.
+// R2.0b: the pair synergies are retired (owner's choice, spec 6.2), so --part=synergy measures what the physics alone gives a pair.
 const PAIRS = [
-  ['contact', 'rawPower', 'hitter'],
-  ['recognition', 'discipline', 'hitter'],
+  ['barrel', 'rawPower', 'hitter'],
+  ['vision', 'discipline', 'hitter'],
   ['velocity', 'putAway', 'pitcher'],
   ['speed', 'baserunning', 'hitter'],
   ['velocity', 'command', 'pitcher'] // Session 34 (step 2.1e item 4)
@@ -274,7 +275,7 @@ function targetReport(c) {
 
 // ---- Value conditions ----
 function ratingCond(k, L) {
-  if (k === 'grades') return { kind: 'pitcher', grades: true, L: L };
+  if (k === 'mastery') return { kind: 'pitcher', mastery: true, L: L };
   return { kind: HIT.indexOf(k) >= 0 ? 'hitter' : 'pitcher', k: k, L: L };
 }
 
@@ -311,12 +312,12 @@ const FIT_LEVELS = [20, 30, 40, 60, 70, 80, 89, 99]; // R2.0a: the old 30-99 les
 // Recognition's and Discipline's (Session 24): refitted in Session 23 they narrowed both the ratings' own ladders and the test
 // population's spreads (chase % 40->80 9.6 points [MLB 19.2], the population's p5-p95 14.9 [19.2]; off-speed whiff 11.3 [25.2],
 // 21.5 [25.2]), so Session 22's tables stay.
-const LADDER = { rawPower: true, velocity: true, contact: true, command: true, speed: true, arm: true, range: true, grade: true, deception: true,
-  recognition: true, discipline: true };
+const LADDER = { rawPower: true, velocity: true, barrel: true, command: true, speed: true, arm: true, range: true, mastery: true,
+  vision: true, discipline: true };
 const FIT = [
   ...HIT.map((k) => ({ key: k, read: 'hit', slope: TARGET, conds: (L) => [ratingCond(k, L)] })),
-  ...['velocity', 'command', 'deception'].map((k) => ({ key: k, read: 'pit', slope: TARGET, conds: (L) => [ratingCond(k, L)] })),
-  { key: 'grade', read: 'pit', slope: TARGET, conds: (L) => [ratingCond('grades', L)] },
+  ...['velocity', 'command'].map((k) => ({ key: k, read: 'pit', slope: TARGET, conds: (L) => [ratingCond(k, L)] })),
+  { key: 'mastery', read: 'pit', slope: TARGET, conds: (L) => [ratingCond('mastery', L)] },
   { key: 'range', read: 'def', slope: TARGET / 9, conds: (L) => ['SS', 'CF'].map((pos) => ({ kind: 'hitter', pos: pos, k: 'range', L: L })) },
   { key: 'hands', read: 'def', slope: TARGET / 9, conds: (L) => [{ kind: 'hitter', pos: 'SS', k: 'hands', L: L }] },
   { key: 'arm', read: 'def', slope: TARGET / 18, conds: (L) => ['RF', 'C'].map((pos) => ({ kind: 'hitter', pos: pos, k: 'arm', L: L })) },
@@ -400,11 +401,8 @@ function solveTable(pts, slope) {
 }
 
 const STYLES = [
-  ['discipline', 'aggressiveness', ['Patient', 'Aggressive'], 'hitter'],
-  ['command', 'aim', ['Nibbler', 'Attacker'], 'pitcher'],
-  // The owner's idea (Session 5): good stuff rewards Attacker, poor stuff Nibbler.
-  ['velocity', 'aim', ['Nibbler', 'Attacker'], 'pitcher'],
-  ['grades', 'aim', ['Nibbler', 'Attacker'], 'pitcher']
+  ['discipline', 'aggressiveness', [35, 65], 'hitter'], // R2.0b: continuous; 35 and 65 read Patient and Aggressive
+  // (The Aim rows, Nibbler and Attacker against Command, Velocity and the grades, went with Aim in R2.0b.)
 ];
 
 // Paired difference (b - a) in runs per team-game, with its standard error. side: null for every plate
@@ -431,7 +429,7 @@ function arsenalSpread(tweak) {
   const B3 = loadCore();
   if (tweak) require(tweak)(B3);
   const rng = B3.rng.create('league:1'), ctx = B3.players.context();
-  const ars = [], r = { velocity: [], command: [], deception: [] };
+  const ars = [], r = { velocity: [], command: [] };
   for (let i = 0; i < 120; i++) {
     const sq = B3.players.squad(rng, ctx);
     for (const p of sq.starters.concat(sq.relievers)) { ars.push(B3.overall.arsenal(p).arsenal); for (const k in r) r[k].push(p.ratings[k]); }
@@ -495,11 +493,11 @@ function main() {
         // The steps this level gives now: through the curve (and, for grades, the cap) and the current table.
         const t = averagePair();
         const c0 = Object.assign({}, f.conds(L)[0], { away: false });
-        const pitcher = f.key === 'grade' || PIT.indexOf(f.key) >= 0;
+        const pitcher = PIT.indexOf(f.key) >= 0;
         const pl = pitcher ? t.home.players['HOM-SP'] : t.home.players['HOM-' + (c0.pos || 'CF')];
         setFrom(c0)(pl, pitcher ? 'pitcher' : 'hitter', pitcher ? 'P' : c0.pos || 'CF');
         const e = B3.ratings.effective(pl);
-        const pts = f.key === 'grade' ? pl.pitches.reduce((s2, ty) => s2 + e.grades[ty], 0) / pl.pitches.length : e[f.key];
+        const pts = f.key === 'mastery' ? pl.pitches.reduce((s2, ty) => s2 + e.mastery[ty], 0) / pl.pitches.length : e[f.key];
         return { L: L, eff: pts, u: B3.ratings.steps(f.key, pts), ids: f.conds(L).map((c) => add(c)) };
       });
       plan.fit.push({ f: f, lv: lv });
@@ -517,7 +515,7 @@ function main() {
     if (plan.targets.length) out.push(targetReport(Object.assign(merge(plan.targets.map((i) => res[i])), { teams: o.teams })), '');
     const B = base !== null ? res[base] : null;
     let lineupValue = null;
-    const spread = plan.value.some((r) => r.k === 'grades') ? arsenalSpread(o.tweak) : null;
+    const spread = plan.value.some((r) => r.k === 'mastery') ? arsenalSpread(o.tweak) : null;
     if (plan.value.length) {
       out.push('Equal-value check (Claude\'s default): +10 points at 30, 50 and 70, everyone else at 50, for a whole lineup or staff.');
       out.push('Runs per team-game (pitching rows: runs allowed, shown as runs saved). Target about ' + TARGET + ', within +-' + (100 * BAND) + '% (' +
@@ -537,24 +535,24 @@ function main() {
         if (sign > 0) all.push(steps[2].v);
         out.push('  ' + row.k.padEnd(12) + steps.map((s) => (s.v.toFixed(3) + '±' + s.se.toFixed(3)).padStart(15)).join('') + '   ' + (ok ? 'ok' : 'MISS'));
         valueRows.push({ k: row.k, kind: sign > 0 ? 'hitter' : 'pitcher', from: LEVELS.slice(0, -1), steps: steps, ok: ok });
-        if (row.k === 'grades' && spread) {
+        if (row.k === 'mastery' && spread) {
           // The second line (Session 35's G1, report only): the same runs per a +10 of the ratings' standard spread.
           const st2 = steps.map((x) => ({ v: x.v * spread.factor, se: x.se * spread.factor }));
           const ok2 = [st2[0], st2[2], st2[4]].every((x) => Math.abs(x.v - TARGET) <= BAND * TARGET);
           out.push('  ' + 'per spread'.padEnd(12) + st2.map((x) => (x.v.toFixed(3) + '±' + x.se.toFixed(3)).padStart(15)).join('') + '   ' + (ok2 ? 'ok' : 'MISS'));
-          valueRows.push({ k: 'gradesSpread', kind: 'pitcher', from: LEVELS.slice(0, -1), steps: st2, ok: ok2, factor: spread.factor });
+          valueRows.push({ k: 'masterySpread', kind: 'pitcher', from: LEVELS.slice(0, -1), steps: st2, ok: ok2, factor: spread.factor });
         }
       }
       if (spread) {
-        out.push('  (grades per spread: the grades\' runs x the league\'s Arsenal sd ' + spread.sd.toFixed(1) + ' / ' + RATING_SD + ' = ' + spread.factor.toFixed(3) +
-          '; ' + spread.n + ' generated pitchers; their Velocity, Command and Deception sds ' + Object.keys(spread.others).map((k) => spread.others[k].toFixed(1)).join(', ') + ')');
+        out.push('  (Mastery per spread: its runs x the league\'s Arsenal sd ' + spread.sd.toFixed(1) + ' / ' + RATING_SD + ' = ' + spread.factor.toFixed(3) +
+          '; ' + spread.n + ' generated pitchers; their Velocity and Command sds ' + Object.keys(spread.others).map((k) => spread.others[k].toFixed(1)).join(', ') + ')');
       }
       if (all.length) lineupValue = all.reduce((a, b) => a + b, 0) / all.length;
       // DESIGN.md section 7: Contact moves AVG more than Raw Power does (+10 from 60, hits per at-bat).
       const avgOf = (c) => c.H / (c.pa - c.BB);
       const row = (k) => plan.value.find((r) => r.k === k);
-      if (row('contact') && row('rawPower')) {
-        const dc = avgOf(res[row('contact').ids[3]].counts) - avgOf(B.counts), dp = avgOf(res[row('rawPower').ids[3]].counts) - avgOf(B.counts);
+      if (row('barrel') && row('rawPower')) {
+        const dc = avgOf(res[row('barrel').ids[3]].counts) - avgOf(B.counts), dp = avgOf(res[row('rawPower').ids[3]].counts) - avgOf(B.counts);
         out.push('');
         out.push('  Contact against Raw Power in AVG (+10 from 50): Contact ' + fmt(dc, 3) + ', Raw Power ' + fmt(dp, 3) + '   ' + (dc > dp ? 'ok' : 'MISS'));
       }
@@ -586,11 +584,10 @@ function main() {
       out.push('');
     }
     if (plan.styles.length) {
-      out.push('Tendencies against Balanced at the same rating (runs per team-game for a whole lineup or staff; Aim rows are runs allowed,');
-      out.push('below 0 is better for the pitcher). Target: within about +-0.1 at 50; Aggressive better as Discipline rises, Nibbler as Command rises');
-      out.push('(owner\'s choices, Session 4), Attacker better as Velocity and grades rise (the owner\'s idea, Session 5).');
+      out.push('Tendencies against Balanced (50) at the same rating (runs per team-game for a whole lineup); Aggressiveness at 35 reads Patient,');
+      out.push('at 65 Aggressive (R2.0b). Target: within about +-0.1 at 50; Aggressive better as Discipline rises (owner\'s choice, Session 4).');
       for (const st of plan.styles) {
-        out.push('  ' + (st.rating + ' ' + st.at).padEnd(16) + st.cells.map((c) => { const x = diff(res[c.bal], res[c.id]); return c.w.padEnd(11) + fmt(x.v, 3) + '±' + x.se.toFixed(3); }).join('    '));
+        out.push('  ' + (st.rating + ' ' + st.at).padEnd(16) + st.cells.map((c) => { const x = diff(res[c.bal], res[c.id]); return ('at ' + c.w).padEnd(11) + fmt(x.v, 3) + '±' + x.se.toFixed(3); }).join('    '));
       }
       out.push('');
     }
