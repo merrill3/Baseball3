@@ -255,4 +255,25 @@ async function compute(o, rng) {
   return D;
 }
 
-module.exports = { compute, engineRows, mlbRows, engineAnalysis, mlbAnalysis, reliability, dist, buildCounterfactual, bootAll, generationLinks, bySeason, est, STATS, RATINGS, LABEL, OWN, SEED, REPS, MIN_PA, f2, r3 };
+// ---------- the output ----------
+const cell = (a, k) => (a && a.res[k] ? est(a.res[k]) : null);
+const fmt = (e, d) => (e ? f2(e.r) + (d === false ? '' : ' [' + f2(e.ci[0]) + ', ' + f2(e.ci[1]) + ']') : 'n/a');
+const val = (a, k) => (a && a.res[k] ? a.res[k].v : NaN);
+const unit = (a, k) => { const e = a && a.res[k]; return e ? { v: r3(e.v), ci: e.ci.map(r3), n: e.n } : null; };
+
+function stageVerdicts(D) { // the pre-registered rule (Claude's default, written before the run; see the brief)
+  const A = D.engA, M = D.mlb[2025].a, C = D.cfA, out = {};
+  const mainStat = { contact: 'zone_contact', launch: 'la_sd' };
+  for (const g of ['contact', 'launch']) {
+    const s = mainStat[g];
+    const phys = Math.abs(val(A, `${g}|${s}|oth`)), mlbR = val(M, `${s}|woba|bs`), engR = val(A, `${s}|woba|bs`);
+    const eng = engR * Math.sign(mlbR), mlb = Math.abs(mlbR); // the engine's value link on MLB's side of zero
+    const shift = C ? val(C, `${g}|woba|raw`) - val(A, `${g}|woba|raw`) : NaN;
+    const weak = { physics: phys < 0.5, value: eng < 0.67 * mlb, generation: Number.isFinite(shift) ? Math.abs(shift) >= 0.10 : null };
+    const flagged = Object.keys(weak).filter((k) => weak[k]);
+    out[g] = { stat: s, phys, eng, mlb, shift, weak, flagged, verdict: weak.generation === null ? 'inconclusive' : flagged.length === 1 ? 'pass' : 'inconclusive' };
+  }
+  return out;
+}
+
+module.exports = { stageVerdicts, cell, fmt, val, unit, compute, engineRows, mlbRows, engineAnalysis, mlbAnalysis, reliability, dist, buildCounterfactual, bootAll, generationLinks, bySeason, est, STATS, RATINGS, LABEL, OWN, SEED, REPS, MIN_PA, f2, r3 };
