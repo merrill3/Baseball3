@@ -91,6 +91,17 @@
     return out;
   }
 
+  // Unknown keys are refused, not played as 50 (R2.0c: a player with `contact: 20` is a mistake, not an average).
+  const ARSENAL_KEYS = ['mastery', 'shape', 'gap'];
+  function known(player) {
+    const who = player.id || 'player';
+    for (const k in player.ratings || {}) if (ALL.indexOf(k) < 0) fail(who + ' has an unknown rating "' + k + '"');
+    for (const k in player.tendencies || {}) if (TENDENCIES.indexOf(k) < 0) fail(who + ' has an unknown tendency "' + k + '"');
+    for (const t in player.arsenal || {}) {
+      for (const k in player.arsenal[t] || {}) if (ARSENAL_KEYS.indexOf(k) < 0) fail(who + ' ' + t + ' has an unknown arsenal key "' + k + '"');
+    }
+  }
+
   function ratingOf(player, k) {
     const rt = player.ratings || {};
     return has(rt, k) ? check(rt[k], (player.id || 'player') + ' ' + k) : AVG;
@@ -105,6 +116,7 @@
   // The three groups as rated: { hit, pit, def } lists of { k, r }, and the put-away type. Three groups share a cap each:
   // hitting; pitching with the pitches' Mastery; defense and running.
   function groups(player) {
+    known(player);
     const pitches = Array.isArray(player.pitches) ? player.pitches : [];
     // The put-away pitch (his best Mastery as rated) comes first, so on a tie it keeps the full extra.
     const raw = {};

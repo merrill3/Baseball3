@@ -1,5 +1,5 @@
 // The CPU's choices (M1 step 1.3, task 10): swing or take (Discipline, Vision (Recognition until R2.0b),
-// Aggressiveness, the count), the pitch (Mastery, the put-away pitch, the count, the aim hook) and pitching changes
+// Aggressiveness, the count), the pitch (Mastery, the put-away pitch, the count) and pitching changes
 // (Stamina, getting hit hard, roles); step 1.4: steals and tag-ups (Speed, Baserunning, Arm, Hands). Each choice is asked directly, many times, on a game waiting at its
 // first pitch: the away leadoff man (AWY-CF) against the home starter (HOM-SP).
 'use strict';
@@ -21,8 +21,6 @@ function setup(opts, seed) {
   Object.assign(p.ratings, opts.pit || {});
   // Aggressiveness is 1-99 from R2.0b: the old words as values in their buckets.
   if (opts.agg) b.tendencies.aggressiveness = { Patient: 35, Balanced: 50, Aggressive: 65 }[opts.agg];
-  // The Aim tendency is retired (R2.0b) but the CPU's aim hook (pit.aim) stays until zone intent (R2.3): set it directly.
-  if (opts.aim) p.sim = { pit: { aim: { Nibbler: -1, Balanced: 0, Attacker: 1 }[opts.aim] } };
   if (opts.arsenal) Object.assign(p.arsenal, opts.arsenal);
   if (opts.bats) b.bats = opts.bats;
   const g = B3.game.create(Object.assign(t, { type: 'regular', rng: B3.rng.create(seed || 'manager test') }));
@@ -110,7 +108,7 @@ module.exports = function (t) {
     const low = { type: 'CU', x: 0.2, z: 1.05 }; // a curve in the dirt
     const chase = (o) => swings(setup(o), low, 1, 2);
     assert.ok(chase({ bat: { vision: 20 } }) > chase({ bat: { vision: 80 } }) + 0.12, 'poor recognizers chase the curve');
-    // (Deception's chase, its mirror, is retired in R2.0b; R2.3 brings Gate 1's read against movement.)
+    // (Deception's chase, its mirror, was deleted in R2.0c; R2.3 brings it back as Gate 1's read against movement.)
     // A fastball has no break to misread: Recognition doesn't change its chase rate much.
     const ff = { type: 'FF', x: 0.2, z: 1.2 };
     const fchase = (r) => swings(setup({ bat: { vision: r } }), ff, 1, 2);
@@ -170,27 +168,11 @@ module.exports = function (t) {
     assert.ok(behind.zone > even.zone + 0.1 && picks(setup(), 0, 2).zone < even.zone - 0.1, 'the count moves the zone rate');
   });
 
-  t.test('the aim hook (Session 16; the Aim tendency retired in R2.0b, the hook set directly): ahead or even, attackers aim in the zone more often and a little toward the middle, nibblers the reverse; with three balls all alike', () => {
-    const at = (aim, b, s) => picks(setup(aim ? { aim } : {}), b, s, 6000);
-    const AZ = setup().B3.tune.CPU.pitch.aimZone, side = setup().B3.tune.CPU.pitch.aimSide;
-    for (const [b, s] of [[0, 1], [1, 2], [1, 1]]) {
-      const nib = at('Nibbler', b, s), bal = at(null, b, s), att = at('Attacker', b, s);
-      near(att.zone - bal.zone, side[2] * AZ[b][s], 0.025, b + '-' + s + ' attacker');
-      near(bal.zone - nib.zone, side[0] * AZ[b][s], 0.025, b + '-' + s + ' nibbler');
-      assert.ok(att.inset > bal.inset + 0.015 && bal.inset > nib.inset + 0.015, b + '-' + s + ' inset ' + [nib.inset, bal.inset, att.inset]);
-    }
-    assert.ok(AZ[0][2] > AZ[0][0] + 0.03 && AZ[1][2] > AZ[1][0] + 0.03, 'the gap grows with strikes (MLB 2024-2025)');
-    const nib = at('Nibbler', 3, 1), bal = at(null, 3, 1), att = at('Attacker', 3, 1);
-    near(nib.zone, bal.zone, 0.025, '3-1 nibbler'); near(att.zone, bal.zone, 0.025, '3-1 attacker');
-    near(nib.inset, bal.inset, 0.02, '3-1 inset'); near(att.inset, bal.inset, 0.02, '3-1 inset');
-  });
-
-  t.test('a nibbler\'s balls follow his Command (Session 34): a sharp nibbler aims nearer the edge off the plate than a sharp Balanced pitcher, a wild one farther off', () => {
-    const at = (aim, command) => picks(setup(Object.assign({ pit: { command } }, aim ? { aim } : {})), 1, 1, 6000);
-    const sharpN = at('Nibbler', 80), sharpB = at(null, 80), wildN = at('Nibbler', 20), wildB = at(null, 20), avgN = at('Nibbler', 50), avgB = at(null, 50);
-    assert.ok(sharpN.off < sharpB.off - 0.02, 'sharp: nibbler ' + sharpN.off + ' against ' + sharpB.off);
-    assert.ok(wildN.off > wildB.off + 0.02, 'wild: nibbler ' + wildN.off + ' against ' + wildB.off);
-    near(avgN.off, avgB.off, 0.015, 'at Command 50 alike');
+  // (R2.0c: the Aim hook's tests, Session 16 and Session 34's nibbler-follows-Command, are deleted: no rating reaches pit.aim any more
+  // (the contract test pins it at 0 for every pitcher). R2.3 brings the behaviour back as zone intent.)
+  t.test('the neutral aim: every rated pitcher picks as the placeholder pitcher does', () => {
+    const base = picks(setup(), 1, 1, 3000), rated = picks(setup({ pit: { command: 50 } }), 1, 1, 3000);
+    near(base.zone, rated.zone, 0.03, 'zone share');
   });
 
   t.test('put-aways (Session 18): with two strikes the CPU buries some pitches a foot or more off the plate, more with fewer balls', () => {

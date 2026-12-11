@@ -11,6 +11,43 @@ const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, (msg || '') +
 const hitter = (ratings, more) => Object.assign({ id: 'H', bats: 'R', ratings: ratings || {} }, more || {});
 const pitcher = (ratings, more) => Object.assign({ id: 'P', role: 'SP', throws: 'R', pitches: ['FF', 'SL', 'CH', 'CU'], ratings: ratings || {} }, more || {});
 
+
+// THE CONTRACT (R2.0c; docs/overhaul/spec.md sections 2-3). One row per stored key: where it lives (rating, tendency; `of` hitter
+// or pitcher), its group, the hooks it may move when stepped alone (hook: +1 rises with the key, -1 falls) and the phase it becomes
+// live ('R2.0b' = live now; an inert key has `hooks: {}` and the step that wires it). Every range is 1-99. Later packets flip a key
+// from inert to live by editing its row, so this table tracks Phase 2. `stored: false` keys (Timing, Bat Control, Movement,
+// Deception, Aim) are rollups or retired and have no row; `RETIRED` lists the old names no code may carry.
+const CONTRACT = {
+  // hitting
+  barrel:         { kind: 'rating', of: 'hitter', group: 'hitting', live: 'R2.0b', hooks: { 'bat.contactSd': -1, 'bat.timingSd': -1, 'bat.square': -1, 'bat.timingTop': 1 } },
+  launch:         { kind: 'rating', of: 'hitter', group: 'hitting', live: 'R2.0b', hooks: { 'bat.launchK': -1, 'bat.launchSd': -1, 'bat.sprayNoise': -1 } },
+  rawPower:       { kind: 'rating', of: 'hitter', group: 'hitting', live: 'R2.0b', hooks: { 'bat.batSpeed': 1 } },
+  vision:         { kind: 'rating', of: 'hitter', group: 'hitting', live: 'R2.0b', hooks: { 'bat.recognition': 1, 'bat.breakRead': -1, 'bat.track': -1, 'bat.layOff': 1 } },
+  discipline:     { kind: 'rating', of: 'hitter', group: 'hitting', live: 'R2.0b', hooks: { 'bat.judgeSd': -1, 'bat.judgeLean': -1 } },
+  // pitching
+  velocity:       { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.0b', hooks: { 'pit.velo': 1 } },
+  command:        { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.0b', hooks: { 'pit.commandSd': -1 } },
+  stamina:        { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.0b', hooks: { 'pit.stamina': 1 } },
+  spin:           { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.1', hooks: {} },
+  extension:      { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.1', hooks: {} },
+  craftiness:     { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.3', hooks: {} },
+  // defense and running
+  range:          { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'fld.first': -1, 'fld.route': 1 } },
+  hands:          { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'fld.hands': -1, 'fld.release': 1 } },
+  arm:            { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'fld.armPlus': 1 } },
+  framing:        { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'fld.framing': 1 } },
+  speed:          { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'run.speed': 1 } },
+  baserunning:    { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'run.read': -1, 'run.jump': -1, 'run.judge': -1, 'run.lead': 1 } },
+  // tendencies (read through today's three buckets until R2.2)
+  aggressiveness: { kind: 'tendency', of: 'hitter', group: 'tendency', live: 'R2.0b', hooks: { 'bat.aggressiveness': 1 } },
+  swingPath:      { kind: 'tendency', of: 'hitter', group: 'tendency', live: 'R2.0b', hooks: { 'bat.swingPath': 1 } },
+  armSlot:        { kind: 'tendency', of: 'pitcher', group: 'tendency', live: 'R2.1', hooks: {} },
+  zoneIntent:     { kind: 'tendency', of: 'pitcher', group: 'hidden', live: 'R2.3', hooks: {} }
+};
+const RETIRED = ['contact', 'timing', 'recognition', 'deception', 'aim', 'grade'];
+const NEUTRAL_PIT = { deception: 1, soft: 0.95, aim: 0 }; // the engine's pinned hooks until R2.3 (soft 0.95: R2.0b's default)
+const LIVE_NOW = (k) => CONTRACT[k].live === 'R2.0b';
+
 module.exports = function (t) {
   t.test('no ratings, or every rating at 50, gives exactly the placeholder inputs', () => {
     const B3 = loadCore();
@@ -38,25 +75,13 @@ module.exports = function (t) {
   t.test('each rating moves its own hooks the right way, and no others', () => {
     const B3 = loadCore();
     // rating -> { 'side.hook': +1 (rises with the rating) or -1 (falls) }
-    const own = {
-      // Session 11: Timing squares up; Session 33 (Contact's parts split up): Timing handles velocity, Recognition tracks late break.
-      // R2.0b: Barrel drives Contact's and Timing's hooks, Vision Recognition's; Deception is retired (its hooks neutral).
-      barrel: { 'bat.contactSd': -1, 'bat.timingSd': -1, 'bat.square': -1, 'bat.timingTop': 1 },
-      launch: { 'bat.launchK': -1, 'bat.launchSd': -1, 'bat.sprayNoise': -1 },
-      rawPower: { 'bat.batSpeed': 1 }, vision: { 'bat.recognition': 1, 'bat.breakRead': -1, 'bat.track': -1, 'bat.layOff': 1 }, discipline: { 'bat.judgeSd': -1, 'bat.judgeLean': -1 },
-      velocity: { 'pit.velo': 1 }, command: { 'pit.commandSd': -1 }, stamina: { 'pit.stamina': 1 },
-      // The inert keys (R2.0b): stored, no hook until their step (Spin and Extension R2.1, Craftiness R2.3).
-      spin: {}, extension: {}, craftiness: {},
-      // Defense and running (step 1.4): Range a quicker first step and a better route, Hands fewer errors
-      // and a quicker release, Arm more mph, Framing a wider edge, Speed sprint speed, Baserunning a quicker
-      // read and jump and a smaller error in judging an extra base.
-      range: { 'fld.first': -1, 'fld.route': 1 }, hands: { 'fld.hands': -1, 'fld.release': 1 }, arm: { 'fld.armPlus': 1 },
-      framing: { 'fld.framing': 1 }, speed: { 'run.speed': 1 }, baserunning: { 'run.read': -1, 'run.jump': -1, 'run.judge': -1, 'run.lead': 1 }
-    };
-    const PITR = ['velocity', 'command', 'stamina', 'spin', 'extension', 'craftiness'];
+    const own = {};
+    for (const k in CONTRACT) own[k] = CONTRACT[k].hooks;
+    const PITR = Object.keys(CONTRACT).filter((k) => CONTRACT[k].kind === 'rating' && CONTRACT[k].of === 'pitcher');
     const base = B3.ratings.inputs(pitcher(Object.assign({ stamina: 50 })));
     const baseH = B3.ratings.inputs(hitter());
     for (const k in own) {
+      if (CONTRACT[k].kind !== 'rating') continue;
       for (const at0 of [30, 60, 85]) {
         const pit = PITR.indexOf(k) >= 0;
         const at = at0, mid = 50;
@@ -90,6 +115,108 @@ module.exports = function (t) {
     for (const k in R.steps) {
       assert.strictEqual(st(k, 50), 0, k + ' at 50');
       for (let r = 1; r < 105; r += 5) assert.ok(st(k, r + 5) > st(k, r), k + ' rises at ' + r);
+    }
+  });
+
+  t.test('the contract: every key stepped 50 -> 70 alone moves exactly its live hooks, and nothing else', () => {
+    const B3 = loadCore();
+    const make = (k, v) => {
+      const c = CONTRACT[k], pit = c.of === 'pitcher';
+      const base = pit ? pitcher({ stamina: 50 }) : hitter();
+      if (c.kind === 'rating') base.ratings[k] = v; else base.tendencies = { [k]: v };
+      return base;
+    };
+    const flat = (inp) => { const o = {}; for (const s of ['bat', 'pit', 'fld', 'run']) for (const h in inp[s]) o[s + '.' + h] = inp[s][h]; return o; };
+    for (const k in CONTRACT) {
+      const c = CONTRACT[k];
+      const a = flat(B3.ratings.inputs(make(k, 50))), b = flat(B3.ratings.inputs(make(k, 70)));
+      const moved = {};
+      for (const h in b) if (JSON.stringify(a[h]) !== JSON.stringify(b[h])) moved[h] = Math.sign(b[h] - a[h]);
+      for (const h in a) assert.ok(h in b, k + ' dropped ' + h);
+      assert.deepStrictEqual(moved, LIVE_NOW(k) ? c.hooks : {}, k + ' moved ' + JSON.stringify(moved) + (LIVE_NOW(k) ? '' : ' but is inert until ' + c.live));
+      assert.ok(LIVE_NOW(k) || Object.keys(c.hooks).length === 0, k + ' is inert but lists hooks');
+      // Both ends of the range are accepted; one past each is refused.
+      B3.ratings.inputs(make(k, 1)); B3.ratings.inputs(make(k, 99));
+      assert.throws(() => B3.ratings.inputs(make(k, 0)), new RegExp(k), k + ' at 0');
+      assert.throws(() => B3.ratings.inputs(make(k, 100)), new RegExp(k), k + ' at 100');
+    }
+  });
+
+  t.test('the contract matches B3.ratings: the same keys, groups and kinds', () => {
+    const B3 = loadCore();
+    const A = (x) => Array.from(x);
+    const mine = (f) => Object.keys(CONTRACT).filter(f).sort();
+    assert.deepStrictEqual(mine((k) => CONTRACT[k].kind === 'rating'), A(B3.ratings.ALL).sort());
+    assert.deepStrictEqual(mine((k) => CONTRACT[k].kind === 'tendency'), A(B3.ratings.TENDENCIES).sort());
+    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'hitting'), A(B3.ratings.HIT).sort());
+    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'defense'), A(B3.ratings.DEF).sort());
+    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'pitching'), A(B3.ratings.PIT).concat(['stamina'], A(B3.ratings.INERT)).sort());
+    assert.deepStrictEqual(A(B3.ratings.INERT).sort(), mine((k) => CONTRACT[k].kind === 'rating' && !LIVE_NOW(k) ).sort());
+    assert.strictEqual(B3.ratings.MIN, 1); assert.strictEqual(B3.ratings.MAX, 99);
+  });
+
+  t.test('unknown rating, tendency and arsenal keys are refused, old names included', () => {
+    const B3 = loadCore();
+    for (const k of RETIRED) {
+      assert.throws(() => B3.ratings.inputs(hitter({ [k]: 20 })), new RegExp('unknown rating "' + k + '"'), k + ' as a rating');
+      assert.throws(() => B3.ratings.inputs(hitter({}, { tendencies: { [k]: 20 } })), /unknown tendency/, k + ' as a tendency');
+    }
+    assert.throws(() => B3.ratings.inputs(pitcher({}, { arsenal: { SL: { grade: 70 } } })), /unknown arsenal key "grade"/);
+    assert.throws(() => B3.ratings.effective(hitter({ nonsense: 60 })), /unknown rating "nonsense"/);
+    // Through a game too: a team with an old key will not play.
+    assert.throws(() => B3.game.create({ type: 'regular', away: average('AWY', 'A'), home: (() => { const h = average('HOM', 'H'); h.players['HOM-C'].ratings.contact = 20; return h; })(), rng: B3.rng.create('x') }), /HOM-C has an unknown rating "contact"/);
+  });
+
+  t.test('guards: no old key in js/ as a rating or arsenal key; every generated player carries exactly the contract\'s keys; the pinned hooks are neutral', () => {
+    const fs = require('fs'), path = require('path');
+    const files = [];
+    (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else if (f.name.endsWith('.js')) files.push(p); } })(path.join(__dirname, '..', '..', 'js'));
+    assert.ok(files.length > 20);
+    // A key as a property name or an object key: `.contact`, `contact:`, `'contact'`, `ratings.contact`, `rt.recognition` ... The engine's own
+    // physics names (bat.recognition, pit.deception, pit.soft, pit.aim, pit.grades) stay: they are hook names, not rating keys.
+    const bad = [];
+    for (const f of files) {
+      const src = fs.readFileSync(f, 'utf8');
+      src.split('\n').forEach((line, i) => {
+        const code = line.replace(/\/\/.*$/, '');
+        for (const k of RETIRED) {
+          // Accessor forms only (ratings.k, arsenal[t].k, tendencies.k, ratings['k']): the engine's hook names in tune.js and ball.js's
+          // 'contact' event are not rating keys, and the Library's old pages (reference.js) are R2.0d's to remove.
+          const re = new RegExp("\\b(ratings|tendencies|rt|arsenal\\[[^\\]]*\\]|arsenal\\.\\w+)\\.(" + k + ")\\b|\\b(ratings|tendencies|rt)\\['" + k + "'\\]");
+          if (re.test(code)) bad.push(path.relative(process.cwd(), f) + ':' + (i + 1) + ' ' + k + ': ' + line.trim().slice(0, 100));
+        }
+      });
+    }
+    assert.deepStrictEqual(bad, [], 'old keys in js/');
+    // Generated players: exactly the contract's keys, and the pinned hooks neutral for every pitcher.
+    const B3 = loadCore();
+    const rng = B3.rng.create('contract guard'), ctx = B3.players.context();
+    const squads = [];
+    for (let i = 0; i < 6; i++) squads.push(B3.players.squad(rng, ctx));
+    const all = [].concat(...squads.map((s) => [].concat(s.regulars, s.bench, s.starters, s.relievers, s.reserves)));
+    let nP = 0, nH = 0;
+    for (const p of all) {
+      const pit = !!p.pitches;
+      const rk = Object.keys(p.ratings).sort(), tk = Object.keys(p.tendencies).sort();
+      const wantR = Object.keys(CONTRACT).filter((k) => CONTRACT[k].kind === 'rating' && (CONTRACT[k].of === (pit ? 'pitcher' : 'hitter') || (!pit && CONTRACT[k].of === 'any'))).sort();
+      const wantT = Object.keys(CONTRACT).filter((k) => CONTRACT[k].kind === 'tendency' && CONTRACT[k].of === (pit ? 'pitcher' : 'hitter')).sort();
+      assert.deepStrictEqual(rk.filter((k) => k !== 'framing'), wantR.filter((k) => k !== 'framing'), p.id + ' rating keys');
+      assert.deepStrictEqual(tk, wantT, p.id + ' tendency keys');
+      for (const k in p.ratings) assert.ok(Number.isInteger(p.ratings[k]) && p.ratings[k] >= 1 && p.ratings[k] <= 99, p.id + ' ' + k + ' ' + p.ratings[k]);
+      for (const k in p.tendencies) assert.ok(p.tendencies[k] >= 1 && p.tendencies[k] <= 99, p.id + ' ' + k);
+      if (pit) {
+        nP++;
+        for (const ty of p.pitches) assert.deepStrictEqual(Object.keys(p.arsenal[ty]).sort(), ['gap', 'mastery', 'shape'].filter((k) => k in p.arsenal[ty]).sort(), p.id + ' ' + ty + ' keys');
+        for (const ty of p.pitches) assert.ok('mastery' in p.arsenal[ty], p.id + ' ' + ty + ' mastery');
+        const hk = B3.ratings.inputs(p).pit;
+        for (const h in NEUTRAL_PIT) assert.strictEqual(hk[h], NEUTRAL_PIT[h], p.id + ' pit.' + h);
+      } else nH++;
+    }
+    assert.ok(nP > 40 && nH > 60, 'enough players: ' + nP + ' pitchers, ' + nH + ' others');
+    // Every pitcher with any ratings at all, down the range, has the same neutral hooks.
+    for (const v of [1, 30, 50, 70, 99]) {
+      const hk = B3.ratings.inputs(pitcher({ velocity: v, command: v, stamina: v, spin: v, extension: v, craftiness: v }, { tendencies: { armSlot: v, zoneIntent: v } })).pit;
+      for (const h in NEUTRAL_PIT) assert.strictEqual(hk[h], NEUTRAL_PIT[h], 'pit.' + h + ' at ' + v);
     }
   });
 
@@ -190,8 +317,7 @@ module.exports = function (t) {
     assert.strictEqual(B3.ratings.inputs(hitter({})).bat.swingPath, 0);
     // Aim is retired (R2.0b): pit.aim stays Balanced; Arm Slot and Zone Intent have no hook yet.
     const pa = B3.ratings.inputs(pitcher({}, { tendencies: { armSlot: 10, zoneIntent: 90 } })), pb = B3.ratings.inputs(pitcher({}));
-    assert.strictEqual(pa.pit.aim, 0);
-    assert.deepStrictEqual(pa, pb, 'Arm Slot and Zone Intent move nothing yet');
+    assert.deepStrictEqual(pa, pb, 'Arm Slot and Zone Intent move nothing yet (the contract test steps each)');
     assert.throws(() => B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 'Lift' } })), /swingPath must be a number from 1 to 99/);
     assert.throws(() => B3.ratings.inputs(pitcher({}, { tendencies: { zoneIntent: 0 } })), /zoneIntent/);
     assert.throws(() => B3.ratings.inputs(hitter({ barrel: 100 })), /barrel must be a number from 1 to 99/);
