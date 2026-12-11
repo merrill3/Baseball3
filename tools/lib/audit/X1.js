@@ -60,6 +60,11 @@ const UNTESTABLE = [['Craftiness - pitch order', 'Discipline (strong); Timing (m
 const MIN_P = 150, MIN_B = 150, MIN_CORNER = 300, HI = 1.05, LO = 0.95, STRONG = 1.10;
 const RULE = 'per cell, the oriented corner double ratio L* of its primary outcome: lift over log5 (observed / expected on even dates) of top-tercile pitchers against top-tercile batters times bottom against bottom, divided by the two off-corners; oriented so L* > 1 means the batter skill counters the pitcher attribute as Part 2 says. pass if the 2025 95% two-way bootstrap interval (pitchers and batters resampled, 1,000) lies above 1, L* >= 1.05, and the 2026 estimate is above 1: "strong" if 2025 L* >= 1.10, else "moderate". "contradicted" (fail) if the 2025 interval lies below 1, L* <= 0.95 and the 2026 estimate is below 1. "additive only" (fail) otherwise. inconclusive only if fewer than 150 pitchers or 150 batters have terciles in a season, or a corner holds fewer than 300 events of the primary outcome\'s denominator';
 const fin = Number.isFinite;
+// tables.js's columns (addPitch reads them) plus what the proxies and squared-up need.
+const COLS = ['game_pk', 'game_date', 'batter', 'pitcher', 'stand', 'p_throws', 'balls', 'strikes', 'pitch_type', 'release_speed', 'ivb', 'hb', 'release_extension',
+  'release_pos_z', 'arm_angle', 'release_spin_rate', 'plate_x', 'plate_z', 'sz_top', 'sz_bot', 'vx0', 'vy0', 'vz0', 'ax', 'ay', 'az', 'bb_type', 'events',
+  'launch_speed', 'launch_angle', 'hc_x', 'hc_y', 'delta_run_exp', 'bat_speed', 'swing_length', 'miss_distance', 'attack_angle', 'attack_direction',
+  'swing_path_tilt', 'zone', 'swing', 'whiff', 'contact', 'inplay', 'bunt', 'intercept_ball_minus_batter_pos_x_inches', 'intercept_ball_minus_batter_pos_y_inches'];
 
 // One pitch's contributions to the outcomes: v[3o] n, v[3o+1] sum, v[3o+2] sum of squares. Returns [pa, competitive swing].
 function outcomes(r, p10, v) {
@@ -120,7 +125,7 @@ async function season(dir, y, M, say) {
     const brk = [NaN, r.ivb, r.hb, NaN, NaN, NaN, nn(r.release_spin_rate), NaN, r.ivb - nn(fb.ivb), r.hb - nn(fb.hb)];
     const s1 = X2.scoreRaw(M0, g, brk, xr, zn, q), s0 = G.stuff.coef[0];
     p.mov[0]++; p.mov[1] += 100 * (s1.stuff - s0); p.loc[0]++; p.loc[1] += 100 * s1.location;
-  }, { years: [y], cols: [...new Set(T.COLS.concat(['p_throws', 'balls', 'strikes', 'ivb', 'hb', 'release_extension', 'release_pos_z', 'arm_angle', 'release_spin_rate', 'vx0', 'vy0', 'vz0', 'ax', 'ay', 'az']))] });
+  }, { years: [y], cols: COLS });
   say(y + ': ' + n + ' pitches, ' + Object.keys(P).length + ' pitchers, ' + Object.keys(B).length + ' batters, ' + pair.size + ' even-date pairs');
   return { P, B, pair, p10 };
 }
