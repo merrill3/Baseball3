@@ -24,7 +24,7 @@
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
   const RATING_NAME = { barrel: 'Barrel', launch: 'Launch', rawPower: 'Raw power', vision: 'Vision',
     discipline: 'Discipline', speed: 'Speed', baserunning: 'Baserunning', range: 'Range', hands: 'Hands', arm: 'Arm', framing: 'Framing',
-    velocity: 'Velocity', command: 'Command', stamina: 'Stamina' };
+    velocity: 'Velocity', command: 'Command', stamina: 'Stamina', spin: 'Spin', extension: 'Extension', craftiness: 'Craftiness' };
   const GROUP_NAME = { hitting: 'Hitting', running: 'Running', defense: 'Defense', pitching: 'Pitching' };
   const TENDENCY = { aggressiveness: 'Aggressiveness', swingPath: 'Swing path', armSlot: 'Arm slot' };
   const ROLE = { CL: 'Closer', SU: 'Setup', MR: 'Middle relief', LR: 'Long relief' };
