@@ -121,7 +121,7 @@ function gmov(cols, groups, ix, sameOnly) {
     const V = groups[g], R = V.map(() => V.map(() => null)), mine = [];
     for (let i = 0; i < V.length; i++) for (let j = i + 1; j < V.length; j++) {
       if (V[i][0] === V[j][0] || (sameOnly && V[i][1] !== V[j][1])) continue;
-      const c = corrIx(cols[V[i].join('.')], cols[V[j].join('.')], ix); if (c.n < GATE.min_pair_n) continue;
+      const c = corrIx(cols[V[i][0] + '.' + V[i][1]], cols[V[j][0] + '.' + V[j][1]], ix); if (c.n < GATE.min_pair_n) continue;
       const r = c.r * V[i][2] * V[j][2]; R[i][j] = R[j][i] = r; mine.push({ a: V[i][0] + '.' + V[i][1], b: V[j][0] + '.' + V[j][1], r, n: c.n });
     }
     const L = oneFactor(R), used = L.map((x, i) => R[i].some((v) => v !== null)), l2 = L.filter((x, i) => used[i]).map((x) => x * x);
