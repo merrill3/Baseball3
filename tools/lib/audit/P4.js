@@ -241,8 +241,8 @@ function aimGate(A, main) {
   return { verdict: vals ? (big ? 'pass' : 'inconclusive') : 'fail', share };
 }
 
-async function analyse(dir, say, rng, mlb) {
-  const G = await gather(dir, say), ys = Object.keys(G.out).sort(), main = mlb ? '2025' : ys[0], res = { ys, main, cuts: G.cuts, tab: {}, scat: {}, ff: {} };
+async function analyse(dir, say, rng, mlb, season) { // season: the split-half season for MLB (H4 passes '2026')
+  const G = await gather(dir, say), ys = Object.keys(G.out).sort(), main = mlb ? season || '2025' : ys[0], res = { ys, main, cuts: G.cuts, tab: {}, scat: {}, ff: {} };
   for (const y of ys) {
     const P = Object.values(G.out[y]);
     res.tab[y] = cellTable(P, G.keys, rng, y === main); res.scat[y] = scatter(P, rng); res.ff[y] = mlb ? ffHeight(P, rng) : null;
@@ -261,4 +261,4 @@ async function run(o) {
   console.log('G-SCAT ' + g1 + ' (2026 ' + g1r + '), G-AIM ' + g2.verdict + '; wrote ' + w.json + ' and ' + w.brief);
 }
 
-module.exports = { run, analyse, GATES, scatGate, aimGate };
+module.exports = { run, analyse, GATES, scatGate, aimGate, SEED };
