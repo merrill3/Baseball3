@@ -2,6 +2,8 @@
 
 Written by the architect session of Dec 10, 2026, from `phase1-plan.md` (read its sections 4.1, 4.4, 7 and 8 with any packet). Run the packets **in order, one per chat**; a packet may start only when the packets it depends on are committed. Every choice here is Claude's default unless marked otherwise.
 
+**Who runs them** (owner's choice, Dec 11): the packets planned for Neon run as Claude Code sessions on Sonnet (medium effort), started by the architect session, each on its own branch; the architect reviews each brief and merges it into the overhaul branch. A session downloads the cache from the Release `audit-cache-v1` (`runbook.md`, "Getting the cache").
+
 ## How to run any packet (read once per chat)
 
 1. **Read first:** `CLAUDE.md` (the hard rules), `docs/overhaul/part1-charter.md`, `docs/overhaul/phase1-plan.md` sections 4.1, 4.4, 7 and 8, then the packet.
@@ -72,6 +74,7 @@ Every wave-1-and-later packet adds `tools/lib/audit/<id>.js` (the analysis, run 
 - **Job:** first `run tables` (the per-player-season and per-player-half tables every later packet reads, kept in the cache folder, not committed); then every batter measure in plan section 4.3's B1 row: distribution, split-half, year-to-year (2024→25, 2025→26), residual reliability, the correlation matrix raw and disattenuated; engine values where the engine has the measure.
 - **Parity:** with Session 11's filters (2024→2025, 250+ PA and 300+ tracked swings) the residual year-to-year r reproduce `DESIGN.md` 10.3's table within ±0.03 (zone contact 0.71, off-speed whiff 0.65, off-speed chase minus fastball chase 0.64, chase 0.84, bat speed 0.80, squared-up 0.55, launch angle 0.78, pull 0.53, sweet spot 0.40). A miss is a stop.
 - **Targets:** Layer 1 ladders (p5–p95) for each measure that is a candidate own-stat.
+- **Also (Claude's default, the owner's question of Dec 11, from the `lb` leaderboards):** for outfielders, how much of outs above average sprint speed explains against the jump's parts (reaction, burst, route): r and partial r with n, for each season. It sets the Speed / Range split in the fielding chase (`ball.js`, `fieldSpeed` and `route`).
 - **Do NOT modify js/core/, DESIGN.md, or ARCHITECTURE.md. End by running node tools/test.js.**
 
 ### P1 · The pitcher census
@@ -129,7 +132,7 @@ Every wave-1-and-later packet adds `tools/lib/audit/<id>.js` (the analysis, run 
 
 ### B4 · Decisions and tendencies
 - **Depends on:** B1.
-- **Job:** plan section 4.3's B4 row: the 3 × 3 table for `layOff` with lift over log5; `GEN.aggLean`'s correlations; percentile maps for Aggressiveness and Swing Path with reliability (the five UI tiers at the 10th / 30th / 70th / 90th percentiles, Claude's default, reported as numbers); attack angle's links with launch angle and pull.
+- **Job:** plan section 4.3's B4 row: the 3 × 3 table for `layOff` with lift over log5; `GEN.aggLean`'s correlations; percentile maps for Aggressiveness and Swing Path with reliability (the five UI tiers at the 10th / 30th / 70th / 90th percentiles, Claude's default, reported as numbers); attack angle's links with launch angle and pull; and Swing Path's value (Claude's default, the owner's question of Dec 11): wOBA on contact and runs a PA by Swing Path tier (mean launch angle quintiles) within bat-speed terciles (Raw Power's proxy) and sprint-speed terciles (Speed's), a 5 × 3 table each with n per cell, to check that the path is about value-neutral at average power and speed and pays off with power (Lift) and speed (Ground-ball), as `DESIGN.md` 10's Swing path says.
 - **Gates:** G-LAY (the interaction passes "a real interaction"); G-AGG (the sign and size of the lean, with interval).
 - **Do NOT modify js/core/, DESIGN.md, or ARCHITECTURE.md. End by running node tools/test.js.**
 
