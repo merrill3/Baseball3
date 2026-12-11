@@ -1,0 +1,148 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "A5",
+  "title": "The engine's own cache",
+  "built": "2026-12-11",
+  "code": {
+    "commit": "64f73e9",
+    "command": "node tools/audit.js engine-cache --seasons=2 --seed=7 --out=$ECACHE --report"
+  },
+  "inputs": {
+    "sets": [
+      "engine"
+    ],
+    "manifest": "sha256:c7b24c0d4d0e5ac05b5a0ccbfddf973c06e1a83ed58cf37576cc7f16dbb985c8",
+    "seed": 7,
+    "seasons": 2
+  },
+  "populations": [
+    {
+      "id": "eng1",
+      "unit": "pitch",
+      "filter": "the first season (seed 7, dated 2027), every regular-season and tiebreaker game",
+      "n": 710643
+    }
+  ],
+  "metrics": {
+    "runs": {
+      "def": "league runs a team-game",
+      "unit": "runs",
+      "pop": "eng1",
+      "value": 4.29,
+      "seasontest": 4.29
+    },
+    "k_pct": {
+      "def": "strikeouts per plate appearance",
+      "unit": "%",
+      "n": 183943,
+      "value": 22.3,
+      "seasontest": 22.3
+    },
+    "bb_pct": {
+      "def": "walks per plate appearance",
+      "unit": "%",
+      "n": 183943,
+      "value": 8.3,
+      "seasontest": 8.3
+    },
+    "whiff": {
+      "def": "whiffs per swing",
+      "unit": "%",
+      "n": 341995,
+      "value": 24.8
+    },
+    "seconds": {
+      "def": "seconds to export one season (sim and write)",
+      "unit": "s",
+      "n": 1,
+      "value": 46.8
+    }
+  },
+  "relations": [],
+  "tables": [
+    {
+      "id": "zone_share",
+      "cell": "% of pitches by Savant attack zone",
+      "pop": "eng1",
+      "rows": {
+        "label": "zone",
+        "keys": [
+          "heart",
+          "shadowIn",
+          "shadowOut",
+          "chase",
+          "waste"
+        ]
+      },
+      "cols": {
+        "label": "source",
+        "keys": [
+          "engine (cache)",
+          "real.attack (12 days, 2024-2025)"
+        ]
+      },
+      "values": [
+        [
+          27.3,
+          27.6
+        ],
+        [
+          22.6,
+          22.7
+        ],
+        [
+          19.8,
+          19.9
+        ],
+        [
+          23.5,
+          21.8
+        ],
+        [
+          6.8,
+          8
+        ]
+      ],
+      "n": [
+        [
+          194178,
+          null
+        ],
+        [
+          160301,
+          null
+        ],
+        [
+          140498,
+          null
+        ],
+        [
+          167073,
+          null
+        ],
+        [
+          48593,
+          null
+        ]
+      ]
+    }
+  ],
+  "targets": [],
+  "gates": [
+    {
+      "id": "A5-parity",
+      "question": "Does the engine cache reproduce seasontest.js's league line for the same seed?",
+      "rule": "games, runs, PA, K and BB totals equal; the printed runs a team-game equal",
+      "value": 1,
+      "n": 183943,
+      "season": 2027,
+      "verdict": "pass",
+      "consequence": "pass: later packets may read the engine cache as the engine now; fail: stop"
+    }
+  ],
+  "notes": [
+    "Cache totals: 2430 games, 20857 runs, 183943 PA, 40986 K, 15334 BB; seasontest.js: 2430, 20857, 183943, 40986, 15334.",
+    "Every season against its own lines in the exporting process: 2027 (seed 7, 4.29 runs, K 22.3 %, BB 8.3 %) equal; 2028 (seed 8, 4.29 runs, K 22.7 %, BB 8.4 %) equal.",
+    "The log's own consistency checks (runners on base, outs, a PA right after its pitch): 0, 0 problems by season."
+  ]
+}

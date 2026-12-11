@@ -364,7 +364,7 @@ function a5Brief(a) {
   return `# A5 · The engine's own cache
 Packet A5 · built ${a.obj.built} · commit ${a.obj.code.commit} · manifest ${a.obj.inputs.manifest.slice(0, 19)}… · seed ${f.seed} · runtime ${Math.round(a.ms / 1000)} s for ${a.res.length} season(s) (seasontest.js ${Math.round(a.stMs / 1000)} s)
 
-**Answer.** ${a.same && a.checksOk ? 'Parity holds' : '**STOP: parity fails**'}. For seed ${f.seed} the engine cache gives the league ${m.runs.value} runs a team-game, K ${m.k_pct.value} % and BB ${m.bb_pct.value} %; \`node tools/seasontest.js --seed=${f.seed}\` prints runs ${a.line} and its saved season gives K ${a.rs.K} %, BB ${a.rs.BB} %. The totals ${a.same ? 'are equal' : 'differ'} (${a.obj.notes[0].replace(/^Cache totals/, 'cache')}). ${a.obj.notes[1]} ${a.obj.notes[2]} One season exports in ${m.seconds.value} s (the budget is 2 minutes): ${f.pitches} pitches.
+**Answer.** ${a.same && a.checksOk ? 'Parity holds' : '**STOP: parity fails**'}. For seed ${f.seed} the engine cache gives the league ${m.runs.value} runs a team-game, K ${m.k_pct.value} % and BB ${m.bb_pct.value} %; \`node tools/seasontest.js --seed=${f.seed}\` prints runs ${a.line} and its saved season gives K ${a.rs.K} %, BB ${a.rs.BB} %. The totals ${a.same ? 'are equal' : 'differ'} (${a.obj.notes[0].replace(/^Cache totals/, 'cache').replace(/\.$/, '')}). ${a.obj.notes[1]} ${a.obj.notes[2]} One season exports in ${m.seconds.value} s (the budget is 2 minutes): ${f.pitches} pitches.
 
 | Gate | Rule | ${f.year} | Verdict |
 |---|---|---|---|
