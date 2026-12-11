@@ -167,7 +167,7 @@ Every wave-1-and-later packet adds `tools/lib/audit/<id>.js` (the analysis, run 
 ### X4 · The value ladder and the synergy pairs
 - **Depends on:** B1, P1, X2.
 - **Job:** plan section 4.3's X4 row: next season's run value per PA and per batter faced on this season's standardized skills (2024→2025 and 2025→2026), runs per SD and runs a team-game per +10 points (1 SD = 12.2 points), with intervals; then each synergy pair's interaction term and its share of the two main effects at +1 SD both, beside the engine's 25 % at 80 and 80 (`DESIGN.md` 10.4).
-- **Gate G-SYN** per pair: keep (resize to MLB's share) if "a real interaction" passes and the share is ≥ 10 %; otherwise retire. The brief lists MLB's runs-per-SD tiers as a proposal for the value floor (the floor itself is the owner's call at sign-off).
+- **Gate G-SYN** per pair: keep (resize to MLB's share) if "a real interaction" passes and the share is ≥ 10 %; otherwise retire. The brief lists MLB's runs-per-SD tiers as a proposal for the value floor (the floor itself is the owner's call at sign-off). Also (Claude's default, the owner's Swing Path choice of Dec 11): within hitters, the change in mean attack angle (and mean launch angle) from one season to the next against the change in run value per PA, with bat speed's change held (2024→25 and 2025→26, n per pair), beside B4's cross-section (+3.8 runs per 600 PA per SD).
 - **Do NOT modify js/core/, DESIGN.md, or ARCHITECTURE.md. End by running node tools/test.js.**
 
 **Checkpoint:** the architect drafts the rating math from waves 1–3 before the horizons run.
