@@ -2,7 +2,7 @@
 // equal-value check, defense and running at their key spots, the tendencies and the pitch shape.
 // Usage: node tools/calibrate.js [--part=targets,value,defense,styles,shape,synergy] [--games=3000] [--samples=1500]
 //                                [--seed=1] [--jobs=N] [--only=contact,arm,...] [--tweak=file.js] [--json=file]
-//                                [--synlevels=40,80]
+//                                [--synlevels=30,70]
 //
 //   targets  plays --games seeded regular-season games between generated teams (B3.players, the league's own
 //            players, from Session 27; --teams=rated for the rated test teams of Sessions 4-26, tools/lib/testteams.js)
@@ -46,14 +46,17 @@ const POINT = TARGET / 9; // one player's key-spot point (defense and running)
 const RATING_SD = 12.2;   // the ratings' standard spread in generation (DESIGN.md section 10)
 const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
 const PIT = ['velocity', 'command', 'deception', 'grades'];
-const LEVELS = [40, 50, 60, 70, 80, 90];
+// The average rating (B3.ratings.AVG): 50 from R2.0a, the 50 anchor (60 before, with every level here 10 higher; the history
+// notes in this file quote the old levels).
+const AVG = 50;
+const LEVELS = [30, 40, 50, 60, 70, 80];
 
 function args() {
   const a = process.argv.slice(2);
   const opt = (k, d) => { const x = a.find((s) => s.startsWith('--' + k + '=')); return x ? x.slice(k.length + 3) : d; };
   return {
     parts: opt('part', 'targets,value,defense,styles,shape,synergy').split(','),
-    synlevels: opt('synlevels', '40,80').split(',').map(Number),
+    synlevels: opt('synlevels', '30,70').split(',').map(Number),
     games: parseInt(opt('games', '3000'), 10),
     samples: parseInt(opt('samples', '1500'), 10),
     seed: opt('seed', '1'),
@@ -278,18 +281,18 @@ function ratingCond(k, L) {
 const DEFENSE = [
   // [label, condition, key spot (share of a point) or false, how to read: 'def' runs saved | 'lineup' runs
   // scored for every hitter, / 9 | 'both' one away player's runs scored minus runs allowed]
-  ['Range at SS', { kind: 'hitter', pos: 'SS', k: 'range', L: 70 }, true, 'def'],
-  ['Range at CF', { kind: 'hitter', pos: 'CF', k: 'range', L: 70 }, true, 'def'],
-  ['Range at 1B', { kind: 'hitter', pos: '1B', k: 'range', L: 70 }, false, 'def'],
-  ['Hands at SS', { kind: 'hitter', pos: 'SS', k: 'hands', L: 70 }, true, 'def'],
-  ['Hands at 2B', { kind: 'hitter', pos: '2B', k: 'hands', L: 70 }, false, 'def'],
-  ['Arm in RF', { kind: 'hitter', pos: 'RF', k: 'arm', L: 70 }, 0.5, 'def'],
-  ['Arm at C', { kind: 'hitter', pos: 'C', k: 'arm', L: 70 }, 0.5, 'def'],
-  ['Arm in LF', { kind: 'hitter', pos: 'LF', k: 'arm', L: 70 }, false, 'def'],
-  ['Framing at C', { kind: 'hitter', pos: 'C', k: 'framing', L: 70 }, true, 'def'],
-  ['Speed in CF', { kind: 'hitter', pos: 'CF', k: 'speed', L: 70, away: true }, true, 'both'],
-  ['Speed at DH', { kind: 'hitter', pos: 'DH', k: 'speed', L: 70, away: true }, false, 'both'],
-  ['Baserunning (lineup / 9)', { kind: 'hitter', k: 'baserunning', L: 70 }, 0.5, 'lineup']
+  ['Range at SS', { kind: 'hitter', pos: 'SS', k: 'range', L: 60 }, true, 'def'],
+  ['Range at CF', { kind: 'hitter', pos: 'CF', k: 'range', L: 60 }, true, 'def'],
+  ['Range at 1B', { kind: 'hitter', pos: '1B', k: 'range', L: 60 }, false, 'def'],
+  ['Hands at SS', { kind: 'hitter', pos: 'SS', k: 'hands', L: 60 }, true, 'def'],
+  ['Hands at 2B', { kind: 'hitter', pos: '2B', k: 'hands', L: 60 }, false, 'def'],
+  ['Arm in RF', { kind: 'hitter', pos: 'RF', k: 'arm', L: 60 }, 0.5, 'def'],
+  ['Arm at C', { kind: 'hitter', pos: 'C', k: 'arm', L: 60 }, 0.5, 'def'],
+  ['Arm in LF', { kind: 'hitter', pos: 'LF', k: 'arm', L: 60 }, false, 'def'],
+  ['Framing at C', { kind: 'hitter', pos: 'C', k: 'framing', L: 60 }, true, 'def'],
+  ['Speed in CF', { kind: 'hitter', pos: 'CF', k: 'speed', L: 60, away: true }, true, 'both'],
+  ['Speed at DH', { kind: 'hitter', pos: 'DH', k: 'speed', L: 60, away: true }, false, 'both'],
+  ['Baserunning (lineup / 9)', { kind: 'hitter', k: 'baserunning', L: 60 }, 0.5, 'lineup']
 ];
 // The third field is the share of a hitting point the rating is worth at that key spot (owner's choices:
 // a full point, and half a point for Arm and Baserunning, Session 5), or false for a spot that should be
@@ -298,7 +301,7 @@ const DEFENSE = [
 // The fit (--part=fit): each table and how its value is read. read: 'hit' runs scored for a whole lineup,
 // 'pit' runs saved for a whole staff, 'def' runs saved by one fielder (the mean over its key spots),
 // 'both' one away player's runs scored minus runs allowed. slope: runs per 10 points.
-const FIT_LEVELS = [20, 30, 40, 50, 70, 80, 90, 99];
+const FIT_LEVELS = [20, 30, 40, 60, 70, 80, 89, 99]; // R2.0a: the old 30-99 less 10 (the old 20 is under the floor), and 99
 // Tables set to the real ladder in physical units are not fitted (realism wins over equal value, DESIGN.md section 10):
 // Raw Power's bat speed (step 1.5) and Velocity's fastball speed (Session 13), one mph a step. Nor are the tables set so the
 // test population spreads as MLB's players do (owner's choice, Session 14): Contact's (Session 10) and Command's (Session 14). Nor
@@ -377,17 +380,17 @@ function solveTable(pts, slope) {
     };
   }
   const rows = [];
-  for (let e = 20; e <= 110; e += 10) {
-    if (e === 60) { rows.push([60, 0]); continue; }
-    const want = slope * (e - 60) / 10;
+  for (let e = AVG - 40; e <= AVG + 50; e += 10) {
+    if (e === AVG) { rows.push([AVG, 0]); continue; }
+    const want = slope * (e - AVG) / 10;
     let l = -40, h = 40;
     for (let it = 0; it < 80; it++) { const m = (l + h) / 2; if (Vx(m) < want) l = m; else h = m; }
     rows.push([e, Math.round(((l + h) / 2) * 1000) / 1000]);
   }
   // A guard where the value runs out (a fit can ask for huge steps): each 10 points' step is at most 1.6
-  // times the one before it, going out from 60.
-  // Next to 60, at most 3 steps per 10 points.
-  const mid = rows.findIndex((r) => r[0] === 60);
+  // times the one before it, going out from the average.
+  // Next to the average, at most 3 steps per 10 points.
+  const mid = rows.findIndex((r) => r[0] === AVG);
   rows[mid + 1][1] = Math.min(rows[mid + 1][1], 3);
   rows[mid - 1][1] = Math.max(rows[mid - 1][1], -3);
   for (let i = mid + 2; i < rows.length; i++) rows[i][1] = Math.min(rows[i][1], rows[i - 1][1] + 1.6 * (rows[i - 1][1] - rows[i - 2][1]));
@@ -452,7 +455,7 @@ function main() {
   if (o.parts.indexOf('value') >= 0) {
     for (const k of HIT.concat(PIT)) {
       if (!want(k)) continue;
-      plan.value.push({ k: k, ids: LEVELS.map((L) => (L === 60 ? base : add(ratingCond(k, L)))) });
+      plan.value.push({ k: k, ids: LEVELS.map((L) => (L === AVG ? base : add(ratingCond(k, L)))) });
     }
   }
   if (o.parts.indexOf('defense') >= 0) {
@@ -461,9 +464,9 @@ function main() {
   if (o.parts.indexOf('styles') >= 0) {
     for (const [rating, tend, words, kind] of STYLES) {
       if (!want(rating)) continue; // --only also picks the styles rows (Session 15)
-      for (const at of [40, 60, 80]) {
+      for (const at of [AVG - 20, AVG, AVG + 20]) {
         const a = {}; a[rating] = at;
-        const bal = at === 60 ? base : add({ kind: kind, at: a });
+        const bal = at === AVG ? base : add({ kind: kind, at: a });
         plan.styles.push({ rating, at, cells: words.map((w) => ({ w, bal, id: add({ kind: kind, at: a, tend: [tend, w] }) })) });
       }
     }
@@ -516,11 +519,11 @@ function main() {
     let lineupValue = null;
     const spread = plan.value.some((r) => r.k === 'grades') ? arsenalSpread(o.tweak) : null;
     if (plan.value.length) {
-      out.push('Equal-value check (Claude\'s default): +10 points at 40, 60 and 80, everyone else at 60, for a whole lineup or staff.');
+      out.push('Equal-value check (Claude\'s default): +10 points at 30, 50 and 70, everyone else at 50, for a whole lineup or staff.');
       out.push('Runs per team-game (pitching rows: runs allowed, shown as runs saved). Target about ' + TARGET + ', within +-' + (100 * BAND) + '% (' +
         (TARGET * (1 - BAND)).toFixed(2) + '-' + (TARGET * (1 + BAND)).toFixed(2) + '). ' + B.vals.length + ' plate appearances replayed per condition.');
       out.push('');
-      out.push('  rating        40->50         50->60         60->70         70->80         80->90       check (40, 60, 80)');
+      out.push('  rating        30->40         40->50         50->60         60->70         70->80       check (30, 50, 70)');
       const all = [];
       for (const row of plan.value) {
         const sign = HIT.indexOf(row.k) >= 0 ? 1 : -1;
@@ -553,7 +556,7 @@ function main() {
       if (row('contact') && row('rawPower')) {
         const dc = avgOf(res[row('contact').ids[3]].counts) - avgOf(B.counts), dp = avgOf(res[row('rawPower').ids[3]].counts) - avgOf(B.counts);
         out.push('');
-        out.push('  Contact against Raw Power in AVG (+10 from 60): Contact ' + fmt(dc, 3) + ', Raw Power ' + fmt(dp, 3) + '   ' + (dc > dp ? 'ok' : 'MISS'));
+        out.push('  Contact against Raw Power in AVG (+10 from 50): Contact ' + fmt(dc, 3) + ', Raw Power ' + fmt(dp, 3) + '   ' + (dc > dp ? 'ok' : 'MISS'));
       }
       out.push('');
     }
@@ -561,7 +564,7 @@ function main() {
       // From Session 36 (step 2.1g item 1): the yardstick is the band's point, TARGET / 9 (owner's choice, Session 35: defense
       // and running follow the band), not the measured hitting lineup value / 9 (printed beside it for reference).
       const per = POINT;
-      out.push('Defense and running, one player at 70 (everyone else 60), runs per team-game. The value rule: at its key spot a point, the');
+      out.push('Defense and running, one player at 60 (everyone else 50), runs per team-game. The value rule: at its key spot a point, the');
       out.push('band\'s ' + TARGET + ' / 9 = ' + per.toFixed(3) + ' (+-20%: ' + (per * 0.8).toFixed(3) + '-' + (per * 1.2).toFixed(3) + '), half that for Arm and Baserunning');
       out.push('(owner\'s choices, Sessions 5 and 35), less elsewhere.' + (lineupValue !== null ? ' The measured hitting lineup value / 9 is ' + (lineupValue / 9).toFixed(3) + '.' : ''));
       out.push('');
@@ -584,7 +587,7 @@ function main() {
     }
     if (plan.styles.length) {
       out.push('Tendencies against Balanced at the same rating (runs per team-game for a whole lineup or staff; Aim rows are runs allowed,');
-      out.push('below 0 is better for the pitcher). Target: within about +-0.1 at 60; Aggressive better as Discipline rises, Nibbler as Command rises');
+      out.push('below 0 is better for the pitcher). Target: within about +-0.1 at 50; Aggressive better as Discipline rises, Nibbler as Command rises');
       out.push('(owner\'s choices, Session 4), Attacker better as Velocity and grades rise (the owner\'s idea, Session 5).');
       for (const st of plan.styles) {
         out.push('  ' + (st.rating + ' ' + st.at).padEnd(16) + st.cells.map((c) => { const x = diff(res[c.bal], res[c.id]); return c.w.padEnd(11) + fmt(x.v, 3) + '±' + x.se.toFixed(3); }).join('    '));
@@ -597,7 +600,7 @@ function main() {
       out.push('');
     }
     if (plan.synergy.length) {
-      out.push('Rating pairs (Session 26): both at a level against each alone, everyone else at 60, for a whole lineup or staff, runs per team-game');
+      out.push('Rating pairs (Session 26): both at a level against each alone, everyone else at 50, for a whole lineup or staff, runs per team-game');
       out.push('(pitching: runs saved; Speed with Baserunning: the away lineup, its running minus its runs allowed). Payoff = together - first - second:');
       out.push('what the pair adds over the two alone, also in points of one rating (runs / ' + (TARGET / 10).toFixed(3) + ').');
       out.push('');

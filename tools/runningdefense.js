@@ -1,6 +1,6 @@
 // Running and defense against real stats (M1 step 1.5 task 5, Session 20). It checks nothing (exit 0).
 // Usage: node tools/runningdefense.js [--part=speed,steals,range,framing] [--games=2000] [--samples=1500] [--tweak=file.js]
-//   speed    the away lineup's Speed at 40 / 60 / 80 (everyone else 60): BABIP, infield hits and double plays per ball in play,
+//   speed    the away lineup's Speed at 30 / 50 / 70 (everyone else 50): BABIP, infield hits and double plays per ball in play,
 //            steal attempts and success, runs; against MLB's by sprint speed (FanGraphs and Savant 2024-2025, below)
 //   steals   the same for Baserunning (the jump, the lead and the judgment)
 //   range    outs above average a season for one fielder's Range (shortstop, center field), from plate appearances replayed
@@ -23,7 +23,10 @@ const REAL = {
   strike: { min: 37.2, p5: 39.8, p25: 42.6, p50: 45.0, p75: 47.4, p95: 49.7, max: 52.6 },
   sbPct: { p5: 59.6, p25: 72, p50: 80, p75: 85, p95: 94 }
 };
-const LADDER = { 20: 'min', 40: 'p5', 50: 'p25', 60: 'p50', 70: 'p75', 80: 'p95', 99: 'max' };
+// R2.0a (the 50 anchor): the real ladder's anchors 10 lower (were 20 min, 40 p5, 50 p25, 60 p50, 70 p75, 80 p95, 99 max); MLB's
+// worst falls under the floor.
+const LADDER = { 30: 'p5', 40: 'p25', 50: 'p50', 60: 'p75', 70: 'p95', 89: 'max' };
+const AVG = 50, LEVELS = [30, 40, 50, 60, 70, 89];
 
 function args() {
   const a = process.argv.slice(2);
@@ -111,16 +114,16 @@ async function main() {
   const t0 = Date.now();
   const B3 = load(o.tweak);
   const lineup = [];
-  for (const k of ['speed', 'baserunning']) if (o.parts.includes(k === 'speed' ? 'speed' : 'steals')) for (const L of [40, 60, 80]) lineup.push({ kind: 'lineup', k: k, L: L, games: o.games, tweak: o.tweak });
-  if (o.parts.includes('framing')) for (const L of [20, 40, 50, 60, 70, 80, 99]) lineup.push({ kind: 'framing', L: L, games: o.games, tweak: o.tweak });
-  const levels = [20, 40, 50, 60, 70, 80, 99];
+  for (const k of ['speed', 'baserunning']) if (o.parts.includes(k === 'speed' ? 'speed' : 'steals')) for (const L of [30, 50, 70]) lineup.push({ kind: 'lineup', k: k, L: L, games: o.games, tweak: o.tweak });
+  if (o.parts.includes('framing')) for (const L of LEVELS) lineup.push({ kind: 'framing', L: L, games: o.games, tweak: o.tweak });
+  const levels = LEVELS;
   if (o.parts.includes('range')) for (const pos of ['SS', 'CF']) lineup.push({ kind: 'replay', k: 'range', pos: pos, levels: levels, samples: o.samples, tweak: o.tweak });
   const { tasks, out } = await run(lineup, o.jobs);
   const by = (pred) => sum(out.filter((x, i) => pred(tasks[i])));
   for (const k of ['speed', 'baserunning']) {
     if (!o.parts.includes(k === 'speed' ? 'speed' : 'steals')) continue;
-    console.log('\n' + (k === 'speed' ? 'Speed' : 'Baserunning') + ': the away lineup at 40 / 60 / 80 (everyone else 60), ' + o.games + ' games each');
-    for (const L of [40, 60, 80]) {
+    console.log('\n' + (k === 'speed' ? 'Speed' : 'Baserunning') + ': the away lineup at 30 / 50 / 70 (everyone else 50), ' + o.games + ' games each');
+    for (const L of [30, 50, 70]) {
       const c = by((t) => t.kind === 'lineup' && t.k === k && t.L === L);
       const v = B3.ratings.inputs({ id: 'x', ratings: { [k]: L } }).run.speed;
       console.log('  ' + L + (k === 'speed' ? ' (' + v.toFixed(2) + ' ft/s)' : '') + ': runs ' + (c.runs / c.g).toFixed(2) + '  BABIP ' + ((c.h - c.hr) / (c.ab - c.k - c.hr + c.sf)).toFixed(3) +
@@ -149,14 +152,14 @@ async function main() {
       console.log('\nRange at ' + pos + ': outs above average a season (' + season.toFixed(0) + ' plate appearances), replayed; real = Savant OAA minus its median');
       for (const L of levels) {
         const q = LADDER[L];
-        console.log('  ' + String(L).padStart(2) + '  OAA ' + ((rate(agg[L]) - rate(agg[60])) * season).toFixed(1).padStart(6) + '   real ' + (R[q] - R.p50).toFixed(1).padStart(6) +
-          '   runs a team-game against 60 ' + ((agg[L].v / agg[L].n - agg[60].v / agg[60].n) * pptg).toFixed(3));
+        console.log('  ' + String(L).padStart(2) + '  OAA ' + ((rate(agg[L]) - rate(agg[AVG])) * season).toFixed(1).padStart(6) + '   real ' + (R[q] - R.p50).toFixed(1).padStart(6) +
+          '   runs a team-game against ' + AVG + ' ' + ((agg[L].v / agg[L].n - agg[AVG].v / agg[AVG].n) * pptg).toFixed(3));
       }
     }
   }
   if (o.parts.includes('framing')) {
     console.log('\nFraming (the home catcher; ' + o.games + ' games each): shadow-zone takes called strikes, against Savant\'s strike rate');
-    for (const L of [20, 40, 50, 60, 70, 80, 99]) {
+    for (const L of LEVELS) {
       const c = by((t) => t.kind === 'framing' && t.L === L);
       console.log('  ' + String(L).padStart(2) + '  ' + (100 * c.shC / c.sh).toFixed(1) + '%   real ' + REAL.strike[LADDER[L]].toFixed(1) + '%   runs allowed ' + (c.runs / c.g).toFixed(2));
     }

@@ -21,7 +21,7 @@ const STAT = {
   armRF: 'Arm strength in right field (mph)', armSS: 'Arm strength at shortstop (mph)', staminaPitches: 'Pitches before fatigue',
   pps: 'Pitches per start (starters)', ipps: 'Innings per start (starters)'
 };
-const LEVELS = [20, 30, 40, 50, 60, 70, 80, 90, 99];
+const LEVELS = [20, 30, 40, 50, 60, 70, 80, 89]; // tools/ratingstats.js's (R2.0a, the 50 anchor: 10 lower)
 
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function f(x, d) { return Number.isFinite(x) ? x.toFixed(d) : '–'; }
@@ -35,13 +35,13 @@ function niceTicks(lo, hi, n) {
   return out;
 }
 
-// How close the engine is to the real ladder: the largest gap from 30 to 90, as a share of the real
-// 5th-95th percentile range.
+// How close the engine is to the real ladder: the largest gap from 20 to 80 (the 1st to the 99th percentile), as a share of the
+// real 5th-95th percentile range.
 function closeness(eng, tgt) {
   if (!tgt) return null;
-  const span = Math.abs(tgt[80] - tgt[40]) || 1;
+  const span = Math.abs(tgt[70] - tgt[30]) || 1;
   let worst = 0;
-  for (const L of [30, 40, 50, 60, 70, 80, 90]) {
+  for (const L of [20, 30, 40, 50, 60, 70, 80]) {
     const e = eng[LEVELS.indexOf(L)];
     if (Number.isFinite(e) && Number.isFinite(tgt[L])) worst = Math.max(worst, Math.abs(e - tgt[L]) / span);
   }
@@ -136,7 +136,7 @@ function population(pop) {
     const rows = p.rows.map((r) => popRow(r, digits(Math.min.apply(null, r.target), Math.max.apply(null, r.target)))).join('');
     return `<h3>${title} <span class="count">${p.n} player-seasons</span></h3><div class="tablebox"><table class="pop"><thead><tr><th scope="col">Stat</th><th scope="col"><span class="key real">Real</span> <span class="key eng">Engine</span></th><th scope="col">Engine 5th–95th (median)</th><th scope="col">Real 5th–95th (median)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   };
-  return `<section><h2>Population check</h2><p class="lede">Layer 3: players from the league's generator (<code>B3.players</code>: ratings about 60 ± 12 per standard deviation, linked as the owner chose), each in a lineup slot or a staff against average teams, seasons of 250+ plate appearances or batters faced. Thin bar: 5th to 95th percentile; thick bar: 25th to 75th; tick: median. Real: 2024–2026 regulars (250+ PA or batters faced).</p>
+  return `<section><h2>Population check</h2><p class="lede">Layer 3: players from the league's generator (<code>B3.players</code>: ratings about 50 ± 12 per standard deviation, linked as the owner chose), each in a lineup slot or a staff against average teams, seasons of 250+ plate appearances or batters faced. Thin bar: 5th to 95th percentile; thick bar: 25th to 75th; tick: median. Real: 2024–2026 regulars (250+ PA or batters faced).</p>
 ${block('hitter', 'Hitters')}${block('pitcher', 'Pitchers')}</section>`;
 }
 
@@ -250,7 +250,7 @@ td.left, th.left { text-align: left; }
 <header class="head">
   <span class="eyebrow">Diamond Dash · ratings against MLB 2024–2026 · ${esc(info.date)}</span>
   <h1>Rating Ladder Check${ver}</h1>
-  <p class="lede">Each rating moved from 20 to 99 for a whole lineup or staff, everyone else at 60, against the real ladder from 2024–2026 player-seasons: 20 is the worst, 40 the 5th percentile, 60 the median, 80 the 95th, 99 the best (owner's choice, Session 8). Engine: ${esc(info.engine)}.</p>
+  <p class="lede">Each rating moved from 20 to 99 for a whole lineup or staff, everyone else at 50, against the real ladder from 2024–2026 player-seasons: 20 is the 1st percentile, 30 the 5th, 50 the median, 70 the 95th, 89 the best (owner's choice, Session 8, relabelled for the 50 anchor). Engine: ${esc(info.engine)}.</p>
   <div class="summary"><span class="legend"><span class="key eng">Engine</span><span class="key real">Real ladder</span></span>
   <span><span class="pill ok">on the ladder</span> ${counts.ok}</span><span><span class="pill near">near</span> ${counts.near}</span><span><span class="pill off">off</span> ${counts.off}</span>
   <span>Largest gap from 30 to 90 as a share of the real 5th–95th range: on ≤ 15%, near ≤ 35%.</span></div>
@@ -258,7 +258,7 @@ td.left, th.left { text-align: left; }
 ${groups}
 ${units(data, info.real)}
 ${population(data.pop)}
-${value ? `<section><h2>Equal value</h2><p class="lede">Runs per team-game for +10 points, for a whole lineup or staff (pitchers: runs saved), by paired replays (<code>calibrate.js --part=value</code>, ${esc(value.date)}). The checked steps are 40→50, 60→70 and 80→90; green is inside ${f(value.target * (1 - value.band), 2)}–${f(value.target * (1 + value.band), 2)}. A report, not a gate: realism wins where they clash (owner's choice, Session 8).</p>
+${value ? `<section><h2>Equal value</h2><p class="lede">Runs per team-game for +10 points, for a whole lineup or staff (pitchers: runs saved), by paired replays (<code>calibrate.js --part=value</code>, ${esc(value.date)}). The checked steps are 30→40, 50→60 and 70→80; green is inside ${f(value.target * (1 - value.band), 2)}–${f(value.target * (1 + value.band), 2)}. A report, not a gate: realism wins where they clash (owner's choice, Session 8).</p>
 ${valueTable(value, 'hitter', 'Hitting')}${valueTable(value, 'pitcher', 'Pitching')}</section>` : ''}
 <p class="note">Sources: Baseball Savant and Baseball-Reference, 2024–2026, summarized in <code>tools/lib/real.js</code> (no player names). Measured by <code>node tools/ratingstats.js</code>; the numbers change with every engine change.</p>
 </div>

@@ -2,7 +2,7 @@
 // Usage: node tools/ratingstats.js [--games=400] [--only=contact,velocity,...] [--seed=1] [--jobs=N]
 //                                  [--tweak=file.js] [--json=out.json] [--part=sweep,pop] [--popteams=40]
 //                                  [--html=page.html] [--value=calibrate.json] [--popkind=hitter|pitcher] [--version=v.31]
-// For each rating it moves one side's players to 20, 30, ... 99 (everyone else at 60, Balanced) and reads:
+// For each rating it moves one side's players to 20, 30, ... 99 (everyone else at the average, 50, Balanced) and reads:
 //   layer 1  the rating's own stat (the one that isolates its job) against the real ladder: the real
 //            players' percentiles mirrored around the 50th (owner's choice, Session 8): 20 = the worst
 //            player-season, 30 = 1st percentile, 40 = 5th, 50 = 25th, 60 = 50th, 70 = 75th, 80 = 95th,
@@ -19,8 +19,11 @@ const path = require('path');
 const fs = require('fs');
 const { fork } = require('child_process');
 
-const LEVELS = [20, 30, 40, 50, 60, 70, 80, 90, 99];
-const ANCHOR = { 20: 'min', 30: 'p1', 40: 'p5', 50: 'p25', 60: 'p50', 70: 'p75', 80: 'p95', 90: 'p99', 99: 'max' };
+// R2.0a (the 50 anchor): the levels and the real ladder's anchors 10 lower (were 20 min, 30 p1, 40 p5, 50 p25, 60 p50, 70 p75,
+// 80 p95, 90 p99, 99 max); the old 20 (MLB's worst) falls under the floor, so the ladder now starts at the 1st percentile.
+const AVG = 50;
+const LEVELS = [20, 30, 40, 50, 60, 70, 80, 89];
+const ANCHOR = { 20: 'p1', 30: 'p5', 40: 'p25', 50: 'p50', 60: 'p75', 70: 'p95', 80: 'p99', 89: 'max' };
 const FB = { FF: 1, SI: 1, FC: 1 };
 const OFF = { SL: 1, CU: 1, CH: 1, FS: 1 };
 // The swing curve (Session 15): bins of feet from the zone's edge (below 0 inside; upper bounds).
@@ -204,7 +207,7 @@ function addGame(B3, g, side, accFor) {
   }
 }
 
-// The sweep: one side's players of cond.kind at rating cond.k = cond.L, everyone else 60.
+// The sweep: one side's players of cond.kind at rating cond.k = cond.L, everyone else at the average.
 function measure(B3, cond, games, seed) {
   const { averagePair } = require('./lib/testteams');
   const a = newAcc();
@@ -265,7 +268,7 @@ function popRatings(rng, keys) {
     const zs = st.reduce((t, k) => t + z[k], 0) / Math.sqrt(st.length);
     z.command = POP_SC * zs + Math.sqrt(1 - POP_SC * POP_SC) * z.command;
   }
-  for (const k of keys) out[k] = Math.round(Math.max(20, Math.min(99, 60 + POP_SD * z[k])));
+  for (const k of keys) out[k] = Math.round(Math.max(20, Math.min(99, AVG + POP_SD * z[k])));
   return out;
 }
 function measurePop(B3, spec) {
@@ -285,7 +288,7 @@ function measurePop(B3, spec) {
     if (spec.kind === 'hitter' && !p.pitches) p.tendencies.swingPath = ['Ground-ball', 'Level', 'Lift'][prng.weighted([1, 2, 1])];
     if (spec.kind === 'pitcher' && p.pitches) p.tendencies = { aim: style(['Nibbler', 'Balanced', 'Attacker']) };
   }
-  // The starter's Stamina (Session 16) from a fourth stream, about 60 +- 12.2 as the other ratings; relievers keep the placeholders.
+  // The starter's Stamina (Session 16) from a fourth stream, about 60 +- 12.2 on Stamina's own scale (STAMINA_AVG); relievers keep the placeholders.
   const strng = B3.rng.create('popstam:' + spec.seed + ':' + spec.kind + ':' + spec.team);
   for (const id in teams.away.players) {
     const p = teams.away.players[id];
@@ -322,7 +325,7 @@ function measurePop(B3, spec) {
     for (const id in teams.away.players) {
       const p = teams.away.players[id];
       if (!p.pitches) continue;
-      const zs = [(p.ratings.deception - 60) / POP_SD].concat(p.pitches.map((t) => (p.arsenal[t].grade - 60) / POP_SD));
+      const zs = [(p.ratings.deception - AVG) / POP_SD].concat(p.pitches.map((t) => (p.arsenal[t].grade - AVG) / POP_SD));
       const st = zs.reduce((a, b) => a + b, 0) / Math.sqrt(zs.length);
       const za = -POP_AIM * st + Math.sqrt(1 - POP_AIM * POP_AIM) * arng.normal(0, 1);
       p.tendencies.aim = za < -0.674 ? 'Nibbler' : za > 0.674 ? 'Attacker' : 'Balanced';
@@ -690,7 +693,7 @@ function popReport(res, real) {
       for (const st of seasons) st.fip = st.fipRaw + C;
     }
     const rows = [];
-    console.log('\nPopulation check, ' + kind + 's: ' + seasons.length + (POP_FROM === 'gen' ? ' generated player-seasons (B3.players: 250+ PA)' : ' test player-seasons (250+ PA; ratings about 60 +- ' + POP_SD + ', r ' + POP_R + ', Raw Power-Contact ' + POP_PC + (kind === 'pitcher' ? ', stuff-Command ' + POP_SC + ', Aim lean ' + POP_AIM + ', shapes ' + POP_SHAPE : '') + '; tendencies 1:2:1)') + ' against real 2024-2026');
+    console.log('\nPopulation check, ' + kind + 's: ' + seasons.length + (POP_FROM === 'gen' ? ' generated player-seasons (B3.players: 250+ PA)' : ' test player-seasons (250+ PA; ratings about 50 +- ' + POP_SD + ', r ' + POP_R + ', Raw Power-Contact ' + POP_PC + (kind === 'pitcher' ? ', stuff-Command ' + POP_SC + ', Aim lean ' + POP_AIM + ', shapes ' + POP_SHAPE : '') + '; tendencies 1:2:1)') + ' against real 2024-2026');
     console.log('  stat                   engine p5    p25    p50    p75    p95  |   real p5    p25    p50    p75    p95');
     for (const [lab, key, rk, d] of POP_STATS[kind]) {
       const xs = seasons.map((s2) => s2[key]);

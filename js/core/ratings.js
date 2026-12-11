@@ -44,8 +44,10 @@
   function fail(msg) { throw new Error('B3.ratings: ' + msg); }
   function has(o, k) { return o && Object.prototype.hasOwnProperty.call(o, k); }
 
-  function check(r, what) {
-    if (typeof r !== 'number' || !Number.isFinite(r) || r < lo() || r > hi()) fail(what + ' must be a number from ' + lo() + ' to ' + hi() + ', not ' + r);
+  // Stamina keeps its own scale, so its bounds are its own (20-99) whatever MIN and MAX are.
+  function check(r, what, stamina) {
+    const a = stamina ? 20 : lo(), b = stamina ? 99 : hi();
+    if (typeof r !== 'number' || !Number.isFinite(r) || r < a || r > b) fail(what + ' must be a number from ' + a + ' to ' + b + ', not ' + r);
     return r;
   }
 
@@ -98,7 +100,7 @@
 
   function ratingOf(player, k) {
     const rt = player.ratings || {};
-    return has(rt, k) ? check(rt[k], (player.id || 'player') + ' ' + k) : (k === 'stamina' ? STAMINA_AVG : AVG);
+    return has(rt, k) ? check(rt[k], (player.id || 'player') + ' ' + k, k === 'stamina') : (k === 'stamina' ? STAMINA_AVG : AVG);
   }
 
   function gradeOf(player, type) {

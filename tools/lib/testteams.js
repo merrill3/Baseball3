@@ -3,7 +3,7 @@
 // pitchers, 3 left.
 //   team(code, name), pair()      plain teams: no ratings, so every rating hook has its placeholder
 //                                 value (an average big-leaguer). The unit tests use these.
-//   average(code, name)           the same players with every rating written out at 60 (average grades,
+//   average(code, name)           the same players with every rating written out at AVG, 50 (average grades,
 //                                 Balanced tendencies; defense and running from step 1.4, Framing for
 //                                 the catcher): tools/worth.js and tools/lib/value.js move one rating from here
 //   rated(code, name, rng)        players with ratings drawn with a league-like spread (step 1.3)
@@ -12,7 +12,7 @@
 //                                 squad's regulars in ORDER's batting order, its first starter and its 8 relievers
 //                                 (ids are the generator's; ctx from B3.players.context(), shared by a league)
 //   generatedPair(B3, rng)        two generated teams
-// The rated spread is Claude's default for testing (each rating about 60 +- 10, independent); M2's player
+// The rated spread is Claude's default for testing (each rating about AVG +- 10, independent); M2's player
 // generation replaces it (calibrate.js's targets use generated teams from Session 27).
 'use strict';
 
@@ -34,6 +34,9 @@ const PIT = ['velocity', 'command', 'deception'];
 const DEF = ['range', 'hands', 'arm', 'speed', 'baserunning'];
 // Stamina ratings that give the placeholder pitches by role (B3.tune.STAMINA: SP 82, LR 50, others 28; Session 17's scale,
 // RATE.stamina's rows 20 and 30 at 18 and 57 pitches, where relievers sit at about 20-30).
+// The average rating (B3.ratings.AVG: 50 from R2.0a, the 50 anchor; 60 before, with every rating here 10 higher). Stamina keeps
+// its own scale (B3.ratings.STAMINA_AVG, 60).
+const AVG = 50;
 const STAMINA = { SP: 60, LR: 20 + 10 * 32 / 39, other: 20 + 10 * 10 / 39 };
 
 // A team in the shape B3.game.create takes. fill(player, kind) adds ratings ('hitter' or 'pitcher').
@@ -63,14 +66,14 @@ function average(code, name) {
   return team(code, name, (p, kind) => {
     p.ratings = {};
     if (kind === 'hitter') {
-      for (const k of HIT.concat(DEF)) p.ratings[k] = 60;
-      if (p.id.endsWith('-C')) p.ratings.framing = 60;
+      for (const k of HIT.concat(DEF)) p.ratings[k] = AVG;
+      if (p.id.endsWith('-C')) p.ratings.framing = AVG;
       p.tendencies = { aggressiveness: 'Balanced', swingPath: 'Level' };
     } else {
-      for (const k of PIT) p.ratings[k] = 60;
+      for (const k of PIT) p.ratings[k] = AVG;
       p.ratings.stamina = STAMINA[p.role] || STAMINA.other;
       p.arsenal = {};
-      for (const type of p.pitches) p.arsenal[type] = { grade: 60, shape: 0 };
+      for (const type of p.pitches) p.arsenal[type] = { grade: AVG, shape: 0 };
       if (p.arsenal.CH) p.arsenal.CH.gap = 8.1; // Session 34: the league's mean change-up gap (B3.players GEN.chGap)
       p.tendencies = { aim: 'Balanced' };
     }
@@ -87,20 +90,20 @@ function rated(code, name, rng) {
   return team(code, name, (p, kind) => {
     p.ratings = {};
     if (kind === 'hitter') {
-      for (const k of HIT.concat(DEF)) p.ratings[k] = draw(60, 10);
-      if (p.id.endsWith('-C')) p.ratings.framing = draw(60, 10);
+      for (const k of HIT.concat(DEF)) p.ratings[k] = draw(AVG, 10);
+      if (p.id.endsWith('-C')) p.ratings.framing = draw(AVG, 10);
       p.tendencies = { aggressiveness: style(['Patient', 'Balanced', 'Aggressive']), swingPath: style(['Ground-ball', 'Level', 'Lift']) };
     } else {
       const reliever = p.role !== 'SP';
-      p.ratings.velocity = draw(reliever ? 63 : 60, 10);
-      p.ratings.command = draw(60, 10);
-      p.ratings.deception = draw(60, 10);
+      p.ratings.velocity = draw(reliever ? AVG + 3 : AVG, 10);
+      p.ratings.command = draw(AVG, 10);
+      p.ratings.deception = draw(AVG, 10);
       // Session 17's Stamina scale (relievers at about 20-30): about the same pitches as before (LR 49 +- 5, others 28 +- 5);
       // starters at 62 +- 6 (about 88 +- 4 pitches a start).
       p.ratings.stamina = p.role === 'SP' ? draw(62, 6) : p.role === 'LR' ? draw(27.9, 1.3) : draw(22.6, 1.3);
       p.arsenal = {};
       for (const type of p.pitches) {
-        p.arsenal[type] = { grade: draw(60, 10), shape: Math.round(Math.max(-1, Math.min(1, rng.normal(0, 0.4))) * 10) / 10 };
+        p.arsenal[type] = { grade: draw(AVG, 10), shape: Math.round(Math.max(-1, Math.min(1, rng.normal(0, 0.4))) * 10) / 10 };
       }
       p.tendencies = { aim: style(['Nibbler', 'Balanced', 'Attacker']) };
     }
@@ -127,4 +130,4 @@ function generatedPair(B3, rng) {
   return { away: generated(B3, 'AWY', 'Away Testers', rng, ctx), home: generated(B3, 'HOM', 'Home Testers', rng, ctx) };
 }
 
-module.exports = { team, pair, average, averagePair, rated, ratedPair, generated, generatedPair, HIT, PIT, DEF, STAMINA };
+module.exports = { AVG, team, pair, average, averagePair, rated, ratedPair, generated, generatedPair, HIT, PIT, DEF, STAMINA };

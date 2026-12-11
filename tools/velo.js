@@ -1,7 +1,7 @@
 // Velocity per mph, by paired replays (Session 36, M2 step 2.1g item 2, V1: Velocity rushes the hitter's decision).
-// Usage: node tools/velo.js [--samples=1500] [--seed=1] [--jobs=N] [--tweak=file.js] [--levels=40,50,60,70,80] [--rating=velocity]
+// Usage: node tools/velo.js [--samples=1500] [--seed=1] [--jobs=N] [--tweak=file.js] [--levels=30,40,50,60,70] [--rating=velocity]
 //
-// Both staffs at each level of the rating (everyone else 60), replaying the same plate appearances (tools/lib/value.js),
+// Both staffs at each level of the rating (everyone else at the average, 50), replaying the same plate appearances (tools/lib/value.js),
 // and reads per plate appearance: K%, BB%, whiffs per swing, chase (swings at pitches out of the zone), zone swing, exit
 // speed on balls in play, and runs per team-game. Each stat's slope per mph of fastball (least squares over the levels)
 // is printed against MLB's same pitcher year to year (tools/lib/real.js dvelo.*: 335 pairs of seasons, 2024-2026).
@@ -20,7 +20,7 @@ function args() {
     seed: opt('seed', '1'),
     jobs: parseInt(opt('jobs', String(os.cpus().length)), 10),
     tweak: opt('tweak', null) ? path.resolve(opt('tweak')) : null,
-    levels: opt('levels', '40,50,60,70,80').split(',').map(Number),
+    levels: opt('levels', '30,40,50,60,70').split(',').map(Number),
     rating: opt('rating', 'velocity')
   };
 }
@@ -47,16 +47,16 @@ function main() {
   const B3 = loadCore();
   if (o.tweak) require(o.tweak)(B3);
   // The fastball speed each level gives (the rating's hook, as tools/ratingstats.js reads it).
-  const mph = (L) => { const r = {}; for (const k of B3.ratings.ALL) r[k] = 60; r[o.rating] = L; r.stamina = 60; return B3.ratings.hooks({ id: 'x', ratings: r }).pit.velo; };
+  const mph = (L) => { const r = {}; for (const k of B3.ratings.ALL) r[k] = B3.ratings.AVG; r[o.rating] = L; r.stamina = B3.ratings.STAMINA_AVG; return B3.ratings.hooks({ id: 'x', ratings: r }).pit.velo; };
   const jobs = [];
-  const ids = o.levels.map((L, i) => { jobs.push({ id: i, cond: L === 60 ? null : { kind: 'pitcher', k: o.rating, L: L }, samples: o.samples, seed: o.seed }); return i; });
+  const ids = o.levels.map((L, i) => { jobs.push({ id: i, cond: L === B3.ratings.AVG ? null : { kind: 'pitcher', k: o.rating, L: L }, samples: o.samples, seed: o.seed }); return i; });
   const t0 = Date.now();
   pool(jobs, o.jobs, o.tweak, (res) => {
     const xs = o.rating === 'velocity' ? o.levels.map(mph) : o.levels.map((L) => L / 10);
     const unit = o.rating === 'velocity' ? 'mph' : '+10';
-    const base = res[ids[o.levels.indexOf(60)]];
+    const base = res[ids[o.levels.indexOf(B3.ratings.AVG)]];
     const rs = ids.map((i) => rates(res[i].counts));
-    const runs = ids.map((i) => diff(base, res[i]).v); // runs allowed against the level 60, a team-game
+    const runs = ids.map((i) => diff(base, res[i]).v); // runs allowed against the average level, a team-game
     const out = [o.rating + ' (both staffs), ' + base.vals.length + ' plate appearances replayed per level (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s' + (o.tweak ? ', tweak ' + o.tweak : '') + ')'];
     out.push('  level      ' + o.levels.map((L) => String(L).padStart(8)).join(''));
     if (o.rating === 'velocity') out.push('  fastball   ' + xs.map((x) => x.toFixed(1).padStart(8)).join(''));
