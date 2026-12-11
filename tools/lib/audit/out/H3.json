@@ -1,0 +1,1435 @@
+{
+  "schema": "b3-audit/1",
+  "packet": "H3",
+  "title": "The order, fatigue and adaptation",
+  "built": "2026-12-11",
+  "code": {
+    "commit": "18478e8",
+    "command": "node tools/audit.js run H3 --cache=CACHE --engine=ECACHE"
+  },
+  "inputs": {
+    "sets": [
+      "sc2025",
+      "sc2026",
+      "mlbapi",
+      "engine-cache seasons 2027-2028 (seed 7)"
+    ],
+    "manifest": "sha256:d99d327620f3395044255b2a7d6f5238a2dac73611e903f7ec8841f6d7aa8c4e",
+    "seed": 20261215,
+    "reps": 500
+  },
+  "populations": [
+    {
+      "id": "mlb25",
+      "unit": "PAs",
+      "filter": "2025 regular-season PAs with an outcome (no sac bunts, intentional walks, catcher interference)",
+      "n": 181724
+    },
+    {
+      "id": "mlb26",
+      "unit": "PAs",
+      "filter": "2026, same",
+      "n": 182539
+    },
+    {
+      "id": "eng_a",
+      "unit": "PAs",
+      "filter": "engine season 2027 (seed 7, A5's cache)",
+      "n": 183943
+    },
+    {
+      "id": "eng_b",
+      "unit": "PAs",
+      "filter": "engine season 2028",
+      "n": 184813
+    },
+    {
+      "id": "pairs25",
+      "unit": "pitch pairs",
+      "filter": "2025 consecutive pitches of one PA, 8 pitch types, tunnel path and zone known",
+      "n": 525352
+    },
+    {
+      "id": "rookies25",
+      "unit": "PAs",
+      "filter": "2025 first-season pitchers (n 25) and veterans (n 326) with 200+ batters faced",
+      "n": 142318
+    }
+  ],
+  "metrics": {
+    "tto3_wOBA_pts_MLB_2025": {
+      "value": 16.139,
+      "ci": [
+        -1.5112,
+        34.761
+      ],
+      "n": 181724
+    },
+    "fatigue75_wOBA_pts_MLB_2025": {
+      "value": -11.383,
+      "ci": [
+        -28.335,
+        4.8992
+      ],
+      "n": 181724
+    },
+    "tto3_K_pp_MLB_2025": {
+      "value": -3.4026,
+      "ci": [
+        -4.911,
+        -2.0154
+      ],
+      "n": 181724
+    },
+    "fatigue75_K_pp_MLB_2025": {
+      "value": 0.61553,
+      "ci": [
+        -0.74105,
+        2.1273
+      ],
+      "n": 181724
+    },
+    "meeting_slope_wOBA_pts_MLB_2025": {
+      "value": -1.2701,
+      "ci": [
+        -5.5691,
+        2.7145
+      ],
+      "n": 181724
+    },
+    "tto3_wOBA_pts_MLB_2026": {
+      "value": 23.195,
+      "ci": [
+        5.9336,
+        41.598
+      ],
+      "n": 182539
+    },
+    "fatigue75_wOBA_pts_MLB_2026": {
+      "value": -19.896,
+      "ci": [
+        -39.471,
+        -3.3846
+      ],
+      "n": 182539
+    },
+    "tto3_K_pp_MLB_2026": {
+      "value": -4.4172,
+      "ci": [
+        -5.8359,
+        -3.0217
+      ],
+      "n": 182539
+    },
+    "fatigue75_K_pp_MLB_2026": {
+      "value": 1.3536,
+      "ci": [
+        -0.062945,
+        2.7534
+      ],
+      "n": 182539
+    },
+    "meeting_slope_wOBA_pts_MLB_2026": {
+      "value": 1.5211,
+      "ci": [
+        -2.601,
+        5.7646
+      ],
+      "n": 182539
+    },
+    "tto3_wOBA_pts_engine_2027": {
+      "value": 25.688,
+      "ci": [
+        6.3885,
+        45.277
+      ],
+      "n": 183943
+    },
+    "fatigue75_wOBA_pts_engine_2027": {
+      "value": -19.307,
+      "ci": [
+        -36.952,
+        -0.99041
+      ],
+      "n": 183943
+    },
+    "tto3_K_pp_engine_2027": {
+      "value": -0.054504,
+      "ci": [
+        -1.3187,
+        1.4178
+      ],
+      "n": 183943
+    },
+    "fatigue75_K_pp_engine_2027": {
+      "value": -1.8834,
+      "ci": [
+        -3.4255,
+        -0.64355
+      ],
+      "n": 183943
+    },
+    "meeting_slope_wOBA_pts_engine_2027": {
+      "value": -0.55463,
+      "ci": [
+        -4.4052,
+        3.4817
+      ],
+      "n": 183943
+    },
+    "tto3_wOBA_pts_engine_2028": {
+      "value": 20.531,
+      "ci": [
+        2.7901,
+        37.819
+      ],
+      "n": 184813
+    },
+    "fatigue75_wOBA_pts_engine_2028": {
+      "value": -14.38,
+      "ci": [
+        -31.521,
+        2.9894
+      ],
+      "n": 184813
+    },
+    "tto3_K_pp_engine_2028": {
+      "value": -0.60251,
+      "ci": [
+        -2.1294,
+        0.87299
+      ],
+      "n": 184813
+    },
+    "fatigue75_K_pp_engine_2028": {
+      "value": -1.8665,
+      "ci": [
+        -3.3478,
+        -0.34382
+      ],
+      "n": 184813
+    },
+    "meeting_slope_wOBA_pts_engine_2028": {
+      "value": 0.010867,
+      "ci": [
+        -3.6429,
+        3.3566
+      ],
+      "n": 184813
+    },
+    "meeting_slope_xwOBA_pts_2025": {
+      "value": -0.37798,
+      "ci": [
+        -3.5612,
+        2.338
+      ],
+      "n": 181724
+    },
+    "rarity_x_3rd_wOBA_pts_2025": {
+      "value": -3.0232,
+      "ci": [
+        -17.178,
+        10.874
+      ],
+      "n": 128507
+    },
+    "rarity_x_2nd_wOBA_pts_2025": {
+      "value": 4.0786,
+      "ci": [
+        -5.8446,
+        13.497
+      ],
+      "n": 128507
+    },
+    "rookie_gap_xwOBA_pts_2025": {
+      "value": 8.9099,
+      "ci": [
+        -8.4764,
+        25.75
+      ],
+      "n": 142318
+    },
+    "meeting_slope_xwOBA_pts_2026": {
+      "value": 0.43553,
+      "ci": [
+        -2.341,
+        3.3408
+      ],
+      "n": 182539
+    },
+    "rarity_x_3rd_wOBA_pts_2026": {
+      "value": 1.387,
+      "ci": [
+        -9.2971,
+        12.561
+      ],
+      "n": 127875
+    },
+    "rarity_x_2nd_wOBA_pts_2026": {
+      "value": 1.5556,
+      "ci": [
+        -5.5424,
+        8.8087
+      ],
+      "n": 127875
+    },
+    "rookie_gap_xwOBA_pts_2026": {
+      "value": 1.5652,
+      "ci": [
+        -17.933,
+        22.966
+      ],
+      "n": 142481
+    }
+  },
+  "relations": [],
+  "tables": [
+    {
+      "id": "coef_wOBA_all_points",
+      "cell": "wOBA points (0.001) above the log5 expectation: [estimate, low, high], all pitchers",
+      "rows": {
+        "label": "2nd time vs first; 3rd+ time vs first; pitch count: 25; 50; 75; 100",
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "cols": {
+        "label": "MLB 2025; MLB 2026; engine 2027; engine 2028",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          [
+            12.539,
+            1.1036,
+            23.129
+          ],
+          [
+            22.674,
+            11.621,
+            35.283
+          ],
+          [
+            9.6978,
+            -2.4961,
+            21.98
+          ],
+          [
+            8.2563,
+            -2.5958,
+            18.478
+          ]
+        ],
+        [
+          [
+            16.139,
+            -1.5112,
+            34.761
+          ],
+          [
+            23.195,
+            5.9336,
+            41.598
+          ],
+          [
+            25.688,
+            6.3885,
+            45.277
+          ],
+          [
+            20.531,
+            2.7901,
+            37.819
+          ]
+        ],
+        [
+          [
+            -6.5043,
+            -13.422,
+            1.208
+          ],
+          [
+            -6.1579,
+            -14.336,
+            1.6871
+          ],
+          [
+            -4.1247,
+            -11.701,
+            4.6921
+          ],
+          [
+            -1.9771,
+            -9.9893,
+            6.773
+          ]
+        ],
+        [
+          [
+            -13.795,
+            -27.394,
+            -1.8057
+          ],
+          [
+            -18.853,
+            -34.035,
+            -6.0835
+          ],
+          [
+            -9.4828,
+            -22.142,
+            3.1767
+          ],
+          [
+            -7.6304,
+            -20.895,
+            5.4721
+          ]
+        ],
+        [
+          [
+            -11.383,
+            -28.335,
+            4.8992
+          ],
+          [
+            -19.896,
+            -39.471,
+            -3.3846
+          ],
+          [
+            -19.307,
+            -36.952,
+            -0.99041
+          ],
+          [
+            -14.38,
+            -31.521,
+            2.9894
+          ]
+        ],
+        [
+          [
+            -33.193,
+            -68.193,
+            1.1374
+          ],
+          [
+            -10.871,
+            -50.898,
+            29.778
+          ],
+          [
+            -37.683,
+            -72.848,
+            -0.082674
+          ],
+          [
+            3.2417,
+            -30.613,
+            39.303
+          ]
+        ]
+      ],
+      "n": [
+        [
+          181724,
+          182539,
+          183943,
+          184813
+        ],
+        [
+          181724,
+          182539,
+          183943,
+          184813
+        ],
+        [
+          181724,
+          182539,
+          183943,
+          184813
+        ],
+        [
+          181724,
+          182539,
+          183943,
+          184813
+        ],
+        [
+          181724,
+          182539,
+          183943,
+          184813
+        ],
+        [
+          181724,
+          182539,
+          183943,
+          184813
+        ]
+      ],
+      "src": "both_w_all"
+    },
+    {
+      "id": "coef_wOBA_SP_points",
+      "cell": "the same, starters only",
+      "rows": {
+        "label": "2nd time vs first; 3rd+ time vs first; pitch count: 25; 50; 75; 100",
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "cols": {
+        "label": "MLB 2025; MLB 2026; engine 2027; engine 2028",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          [
+            15.36,
+            1.3507,
+            27.66
+          ],
+          [
+            27.785,
+            15.205,
+            40.017
+          ],
+          [
+            13.856,
+            1.5899,
+            24.847
+          ],
+          [
+            14.169,
+            0.85734,
+            27.67
+          ]
+        ],
+        [
+          [
+            18.842,
+            -1.6834,
+            36.832
+          ],
+          [
+            29.1,
+            10.838,
+            47.958
+          ],
+          [
+            30.325,
+            11.847,
+            49.148
+          ],
+          [
+            26.626,
+            10.007,
+            47.522
+          ]
+        ],
+        [
+          [
+            -9.4648,
+            -20.691,
+            1.9977
+          ],
+          [
+            -7.7117,
+            -19.089,
+            4.5204
+          ],
+          [
+            -9.434,
+            -20.487,
+            2.0576
+          ],
+          [
+            -7.1946,
+            -18.715,
+            5.9501
+          ]
+        ],
+        [
+          [
+            -15.346,
+            -31.375,
+            1.7296
+          ],
+          [
+            -20.782,
+            -37.085,
+            -3.2463
+          ],
+          [
+            -15.741,
+            -30.524,
+            1.6857
+          ],
+          [
+            -13.307,
+            -30.613,
+            4.2185
+          ]
+        ],
+        [
+          [
+            -12.12,
+            -31.572,
+            9.958
+          ],
+          [
+            -22.103,
+            -42.053,
+            -1.9848
+          ],
+          [
+            -25.986,
+            -45.769,
+            -4.5292
+          ],
+          [
+            -19.842,
+            -42.433,
+            1.6843
+          ]
+        ],
+        [
+          [
+            -34.926,
+            -76.961,
+            1.7492
+          ],
+          [
+            -11.965,
+            -52.629,
+            28.45
+          ],
+          [
+            -45.575,
+            -78.622,
+            -7.6658
+          ],
+          [
+            -5.4904,
+            -42.03,
+            37.033
+          ]
+        ]
+      ],
+      "n": [
+        [
+          106483,
+          104272,
+          111444,
+          110629
+        ],
+        [
+          106483,
+          104272,
+          111444,
+          110629
+        ],
+        [
+          106483,
+          104272,
+          111444,
+          110629
+        ],
+        [
+          106483,
+          104272,
+          111444,
+          110629
+        ],
+        [
+          106483,
+          104272,
+          111444,
+          110629
+        ],
+        [
+          106483,
+          104272,
+          111444,
+          110629
+        ]
+      ],
+      "src": "both_w_SP"
+    },
+    {
+      "id": "coef_K_all_points",
+      "cell": "strikeout percentage points above the log5 expectation, all pitchers (value x 100)",
+      "rows": {
+        "label": "2nd time vs first; 3rd+ time vs first; pitch count: 25; 50; 75; 100",
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "cols": {
+        "label": "MLB 2025; MLB 2026; engine 2027; engine 2028",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          [
+            -2.2637,
+            -3.1852,
+            -1.337
+          ],
+          [
+            -3.0384,
+            -3.9416,
+            -2.0929
+          ],
+          [
+            0.054222,
+            -0.78649,
+            1.0497
+          ],
+          [
+            -0.19309,
+            -1.1087,
+            0.76867
+          ]
+        ],
+        [
+          [
+            -3.4026,
+            -4.911,
+            -2.0154
+          ],
+          [
+            -4.4172,
+            -5.8359,
+            -3.0217
+          ],
+          [
+            -0.054504,
+            -1.3187,
+            1.4178
+          ],
+          [
+            -0.60251,
+            -2.1294,
+            0.87299
+          ]
+        ],
+        [
+          [
+            0.2353,
+            -0.41228,
+            0.84505
+          ],
+          [
+            0.40952,
+            -0.13708,
+            1.0715
+          ],
+          [
+            -0.94991,
+            -1.6365,
+            -0.30686
+          ],
+          [
+            -0.5262,
+            -1.1759,
+            0.12496
+          ]
+        ],
+        [
+          [
+            0.84104,
+            -0.11636,
+            1.9098
+          ],
+          [
+            0.85309,
+            -0.24967,
+            1.8784
+          ],
+          [
+            -1.4621,
+            -2.6756,
+            -0.41437
+          ],
+          [
+            -0.82236,
+            -1.8114,
+            0.27793
+          ]
+        ],
+        [
+          [
+            0.61553,
+            -0.74105,
+            2.1273
+          ],
+          [
+            1.3536,
+            -0.062945,
+            2.7534
+          ],
+          [
+            -1.8834,
+            -3.4255,
+            -0.64355
+          ],
+          [
+            -1.8665,
+            -3.3478,
+            -0.34382
+          ]
+        ],
+        [
+          [
+            4.7586,
+            2.0122,
+            7.9866
+          ],
+          [
+            2.2291,
+            -0.90786,
+            5.4435
+          ],
+          [
+            -4.2419,
+            -7.0407,
+            -1.4292
+          ],
+          [
+            -4.117,
+            -6.9126,
+            -1.7691
+          ]
+        ]
+      ],
+      "n": [
+        [
+          181724,
+          182539,
+          183943,
+          184813
+        ],
+        [
+          181724,
+          182539,
+          183943,
+          184813
+        ],
+        [
+          181724,
+          182539,
+          183943,
+          184813
+        ],
+        [
+          181724,
+          182539,
+          183943,
+          184813
+        ],
+        [
+          181724,
+          182539,
+          183943,
+          184813
+        ],
+        [
+          181724,
+          182539,
+          183943,
+          184813
+        ]
+      ],
+      "src": "both_k_all"
+    },
+    {
+      "id": "coef_xwOBA_all_points",
+      "cell": "xwOBA points (MLB only)",
+      "rows": {
+        "label": "2nd time vs first; 3rd+ time vs first; pitch count: 25; 50; 75; 100",
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "cols": {
+        "label": "MLB 2025; MLB 2026; engine 2027; engine 2028",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        [
+          [
+            14.768,
+            6.7555,
+            23.289
+          ],
+          [
+            22.034,
+            13.32,
+            30.202
+          ],
+          null,
+          null
+        ],
+        [
+          [
+            25.478,
+            13.718,
+            38.4
+          ],
+          [
+            32.773,
+            17.738,
+            45.957
+          ],
+          null,
+          null
+        ],
+        [
+          [
+            -6.4157,
+            -11.406,
+            -1.3642
+          ],
+          [
+            -7.0386,
+            -13.069,
+            -2.0458
+          ],
+          null,
+          null
+        ],
+        [
+          [
+            -14.756,
+            -23.682,
+            -6.3046
+          ],
+          [
+            -17.462,
+            -27.304,
+            -8.2792
+          ],
+          null,
+          null
+        ],
+        [
+          [
+            -17.94,
+            -30.543,
+            -6.099
+          ],
+          [
+            -22.05,
+            -33.664,
+            -9.0109
+          ],
+          null,
+          null
+        ],
+        [
+          [
+            -36.004,
+            -62.998,
+            -8.3251
+          ],
+          [
+            -20.157,
+            -48.222,
+            10.59
+          ],
+          null,
+          null
+        ]
+      ],
+      "n": [
+        [
+          181724,
+          182539,
+          0,
+          0
+        ],
+        [
+          181724,
+          182539,
+          0,
+          0
+        ],
+        [
+          181724,
+          182539,
+          0,
+          0
+        ],
+        [
+          181724,
+          182539,
+          0,
+          0
+        ],
+        [
+          181724,
+          182539,
+          0,
+          0
+        ],
+        [
+          181724,
+          182539,
+          0,
+          0
+        ]
+      ],
+      "src": "both_xw_all"
+    },
+    {
+      "id": "pairs_2025",
+      "cell": "second pitch after a same-type pitch / a different pitch with a matched / middle / unmatched early path: whiff % of swings, whiff lift, chase %, chase lift, mean tunnel distance (in), mean speed gap (mph)",
+      "rows": {
+        "label": "group",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "cols": {
+        "label": "swings, outside pitches, whiff %, whiff lift, chase %, chase lift, d, gap",
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "values": [
+        [
+          99661,
+          53715,
+          26.016,
+          1.0572,
+          21.031,
+          1.0652,
+          6.2758,
+          0.78957
+        ],
+        [
+          69940,
+          26887,
+          23.755,
+          0.9651,
+          27.898,
+          1.1804,
+          3.3125,
+          7.5787
+        ],
+        [
+          63042,
+          33719,
+          24.534,
+          0.97385,
+          22.554,
+          1.0326,
+          6.9115,
+          7.7029
+        ],
+        [
+          46855,
+          48639,
+          25.555,
+          0.96867,
+          14.334,
+          0.77035,
+          12.198,
+          8.3781
+        ]
+      ],
+      "n": [
+        [
+          185277,
+          185277,
+          185277,
+          185277,
+          185277,
+          185277,
+          185277,
+          185277
+        ],
+        [
+          113359,
+          113359,
+          113359,
+          113359,
+          113359,
+          113359,
+          113359,
+          113359
+        ],
+        [
+          113358,
+          113358,
+          113358,
+          113358,
+          113358,
+          113358,
+          113358,
+          113358
+        ],
+        [
+          113358,
+          113358,
+          113358,
+          113358,
+          113358,
+          113358,
+          113358,
+          113358
+        ]
+      ]
+    },
+    {
+      "id": "pairs_2026",
+      "cell": "the same, 2026 (cut points from 2025)",
+      "rows": {
+        "label": "group",
+        "edges": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "cols": {
+        "label": "swings, outside pitches, whiff %, whiff lift, chase %, chase lift, d, gap",
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "values": [
+        [
+          93970,
+          56980,
+          25.86,
+          1.0605,
+          24,
+          1.0526,
+          6.2364,
+          0.77986
+        ],
+        [
+          74010,
+          32677,
+          23.598,
+          0.96773,
+          31.432,
+          1.167,
+          3.3151,
+          7.2903
+        ],
+        [
+          64839,
+          39661,
+          24.329,
+          0.97086,
+          25.584,
+          1.027,
+          6.9014,
+          7.4826
+        ],
+        [
+          47516,
+          53464,
+          25.509,
+          0.97337,
+          16.499,
+          0.78476,
+          12.168,
+          8.2228
+        ]
+      ],
+      "n": [
+        [
+          175527,
+          175527,
+          175527,
+          175527,
+          175527,
+          175527,
+          175527,
+          175527
+        ],
+        [
+          120242,
+          120242,
+          120242,
+          120242,
+          120242,
+          120242,
+          120242,
+          120242
+        ],
+        [
+          117687,
+          117687,
+          117687,
+          117687,
+          117687,
+          117687,
+          117687,
+          117687
+        ],
+        [
+          115065,
+          115065,
+          115065,
+          115065,
+          115065,
+          115065,
+          115065,
+          115065
+        ]
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "L3.order.tto3_wOBA",
+      "layer": 3,
+      "rating": "PITCH.familiar",
+      "kind": "slope",
+      "stat": "wOBA points above log5 at the batter's 3rd-or-later time through, same model (all pitchers), 2025",
+      "value": 16.139,
+      "ci": [
+        -1.5112,
+        34.761
+      ],
+      "n": 181724
+    },
+    {
+      "id": "L3.order.tto3_K",
+      "layer": 3,
+      "rating": "PITCH.familiar",
+      "kind": "slope",
+      "stat": "strikeout percentage points at the 3rd-or-later time through, 2025",
+      "value": -3.4026,
+      "ci": [
+        -4.911,
+        -2.0154
+      ],
+      "n": 181724
+    },
+    {
+      "id": "L3.fatigue.75_wOBA",
+      "layer": 3,
+      "rating": "PITCH.fade",
+      "kind": "slope",
+      "stat": "wOBA points at 75 pitches (order held), 2025",
+      "value": -11.383,
+      "ci": [
+        -28.335,
+        4.8992
+      ],
+      "n": 181724
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-TTO",
+      "question": "Do the order and the pitch count in the engine (PITCH.familiar and fade) match MLB's, in the same model?",
+      "rule": "for BOTH quantities the engine's first season lies inside MLB 2025's 95% interval and the engine's second season and MLB 2026's point estimate lie inside it too (no refit of PITCH.familiar / fade); fail: any quantity outside (refit; the MLB / engine ratio is the scale); inconclusive: MLB 2025's interval half-width above 0.010 wOBA for either quantity",
+      "value": 0.016139,
+      "ci": [
+        -0.0015112,
+        0.034761
+      ],
+      "n": 181724,
+      "season": 2025,
+      "verdict": "inconclusive",
+      "replicated": null,
+      "consequence": "pass: keep both curves; fail: refit by the MLB / engine ratio; inconclusive: MLB's wOBA intervals are too wide to refit on (the K and xwOBA rows are the finer evidence)",
+      "detail": [
+        {
+          "quantity": "order: the 3rd-or-later dummy (wOBA)",
+          "mlb_2025": 0.016139,
+          "ci_2025": [
+            -0.0015112,
+            0.034761
+          ],
+          "mlb_2026": 0.023195,
+          "ci_2026": [
+            0.0059336,
+            0.041598
+          ],
+          "engine_a": 0.025688,
+          "ci_engine_a": [
+            0.0063885,
+            0.045277
+          ],
+          "engine_b": 0.020531,
+          "ci_engine_b": [
+            0.0027901,
+            0.037819
+          ],
+          "half_width_2025": 0.018136,
+          "engine_a_inside_mlb_2025": true,
+          "engine_b_inside": true,
+          "mlb_2026_inside": true,
+          "ratio_mlb_over_engine": 0.62827,
+          "n": 181724
+        },
+        {
+          "quantity": "fatigue: the pitch-count effect at 75 pitches (wOBA)",
+          "mlb_2025": -0.011383,
+          "ci_2025": [
+            -0.028335,
+            0.0048992
+          ],
+          "mlb_2026": -0.019896,
+          "ci_2026": [
+            -0.039471,
+            -0.0033846
+          ],
+          "engine_a": -0.019307,
+          "ci_engine_a": [
+            -0.036952,
+            -0.00099041
+          ],
+          "engine_b": -0.01438,
+          "ci_engine_b": [
+            -0.031521,
+            0.0029894
+          ],
+          "half_width_2025": 0.016617,
+          "engine_a_inside_mlb_2025": true,
+          "engine_b_inside": true,
+          "mlb_2026_inside": true,
+          "ratio_mlb_over_engine": 0.58958,
+          "n": 181724
+        }
+      ]
+    },
+    {
+      "id": "G-ADAPT",
+      "question": "Is in-season opposition adaptation (hitters improving against pitchers they have met, or against first-season pitchers) worth building?",
+      "rule": "a meeting-tier slope (xwOBA per tier, tiers 0 / 1-2 / 3+ earlier PAs this season, after the order, pitch-count and log5 controls) or the rookies-minus-veterans second-half-minus-first-half gap (xwOBA, batter-quality adjusted) at or above +0.010 (the hitters gain) with the 2025 95% interval excluding 0, and the same sign in 2026 (replicated); floors: 3000+ PAs in the 3+ tier and 30+ first-season pitchers a season (a failed floor leaves that clause inconclusive)",
+      "value": -0.00037798,
+      "ci": [
+        -0.0035612,
+        0.002338
+      ],
+      "n": 181724,
+      "season": 2025,
+      "verdict": "fail",
+      "replicated": null,
+      "consequence": "pass: a bounded League Exposure scalar in Phase 3; fail: no opposition-adaptation layer (the Phase 3 toggle stays unbuilt)",
+      "detail": [
+        {
+          "clause": "meeting tiers",
+          "slope_xwoba_2025": -0.00037798,
+          "ci_2025": [
+            -0.0035612,
+            0.002338
+          ],
+          "slope_2026": 0.00043553,
+          "ci_2026": [
+            -0.002341,
+            0.0033408
+          ],
+          "floor_ok": true,
+          "n": 181724,
+          "tier_pas_2025": [
+            144182,
+            23087,
+            14455
+          ]
+        },
+        {
+          "clause": "rookies minus veterans, second half minus first half",
+          "gap_2025": 0.0089099,
+          "ci_2025": [
+            -0.0084764,
+            0.02575
+          ],
+          "gap_2026": 0.0015652,
+          "ci_2026": [
+            -0.017933,
+            0.022966
+          ],
+          "floor_ok": false,
+          "n_rookies_2025": 25,
+          "n_rookies_2026": 18,
+          "n_veterans_2025": 326,
+          "n": 142318
+        },
+        {
+          "clause": "engine null check (wOBA per meeting tier; the engine has no memory across games)",
+          "slope_engine": -0.00055463,
+          "ci_engine": [
+            -0.0044052,
+            0.0034817
+          ],
+          "n": 183943
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Rules were fixed in H3.js (PRE) and committed before the first run. Coefficients are in wOBA (or xwOBA) points of 0.001, or percentage points for K, above the leave-one-PA-out log5 expectation; intervals are 500 cluster-bootstrap reps over games.",
+    "The engine has no arm angle, xwOBA or debut dates, so its rarity, xwOBA and rookie cells are empty; it has no memory across games, so its meeting-tier slope is a null check of the method.",
+    "Nothing per player is kept: rookies and veterans are counted, not listed."
+  ]
+}
