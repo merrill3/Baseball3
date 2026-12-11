@@ -56,12 +56,12 @@ async function gather(dir, eng, say) {
       const t = typeOf(r.pitch_type);
       if (r.inplay !== 1 || r.bunt === 1 || !t || !fin(r.release_speed) || !fin(r.plate_x) || !fin(r.plate_z) || !(r.sz_top > r.sz_bot) || !(r.balls >= 0 && r.balls <= 3 && r.strikes >= 0 && r.strikes <= 2) ||
         (r.stand !== 'L' && r.stand !== 'R') || (!eng && !(fin(r.ivb) && fin(r.hb)))) { continue; }
-      if (!fin(r.launch_speed) || !r.bb_type || (!eng && !fin(r.estimated_woba_using_speedangle)) || !fin(r.delta_run_exp)) { D.drop++; continue; }
+      if (!fin(r.launch_speed) || !r.bb_type || (!eng && !fin(r.estimated_woba_using_speedangle)) || (!eng && !fin(r.delta_run_exp))) { D.drop++; continue; }
       const f = prim[r.pitcher], i = D.n, hf = r.p_throws === 'R' ? 1 : -1;
       [r.release_speed, r.ivb, r.hb, r.release_extension, r.release_pos_z, r.arm_angle, r.release_spin_rate, r.release_speed - f[0], r.ivb - f[1], r.hb - f[2], r.vaa, r.haa === null ? null : hf * r.haa]
         .forEach((v, j) => { D.F[i * NBX + j] = v === null || v === undefined ? NaN : v; });
       D.XR[i] = r.stand === 'R' ? -r.plate_x : r.plate_x; D.ZN[i] = (r.plate_z - r.sz_bot) / (r.sz_top - r.sz_bot);
-      D.EV[i] = r.launch_speed; D.XW[i] = eng ? NaN : r.estimated_woba_using_speedangle; D.GB[i] = r.bb_type === 'ground_ball' ? 1 : 0; D.RV[i] = r.delta_run_exp; // runs allowed (+ = bad for the pitcher)
+      D.EV[i] = r.launch_speed; D.XW[i] = eng ? NaN : r.estimated_woba_using_speedangle; D.GB[i] = r.bb_type === 'ground_ball' ? 1 : 0; D.RV[i] = eng ? 0 : r.delta_run_exp; // runs allowed (+ = bad for the pitcher)
       D.Q[i] = r.balls * 3 + r.strikes; D.G[i] = TYPES.indexOf(t) * 2 + (r.stand === r.p_throws ? 0 : 1); D.OD[i] = +r.game_date.slice(8, 10) % 2; D.FD[i] = r.game_pk % 2; D.YR[i] = y;
       const bkey = y + ':' + r.batter; let b = bks.get(bkey); if (b === undefined) { b = bks.size; bks.set(bkey, b); }
       D.PS[i] = k; D.BK[i] = b; D.GM[i] = r.game_pk; if (!eng && i % 2500 === 0) D.samples.push(Object.assign({}, r, { fb: { speed: f[0], ivb: f[1], hb: f[2] } }));
@@ -186,6 +186,10 @@ function stats(V, D, rng, key, o) { // one residual's numbers: ladder, split-hal
     const ra = z.map((e) => e.m[key][1]), rb = z.map((e) => e.m[key][2]), va = z.map((e) => e.v[0]), vb = z.map((e) => e.v[1]), b9 = D.bf9;
     const f = (q) => { const A = q.map((i) => ra[i]), B = q.map((i) => rb[i]), c = cov(A, B); return c > 1e-12 ? (((cov(A, q.map((i) => vb[i])) + cov(B, q.map((i) => va[i]))) / 2) / Math.sqrt(c)) * b9 : 0; };
     const bt = S.bootstrap(z.length, f, rng, { reps: REPS }); out.val[y] = { value: r4(bt.est), n: z.length, ci: bt.ci.map(r4), sd_true: r4(Math.sqrt(Math.max(0, cov(ra, rb)))) };
+    if (o.slope !== undefined) { // descriptive: the league's runs-per-unit slope of the target (all balls in play) x the true SD x balls in play per 9 innings
+      const g = (q) => Math.sqrt(Math.max(0, cov(q.map((i) => ra[i]), q.map((i) => rb[i])))) * o.slope * o.bip9, bm = S.bootstrap(z.length, g, rng, { reps: REPS }); out.valm = out.valm || {};
+      out.valm[y] = { value: r4(bm.est), n: z.length, ci: bm.ci.map(r4), slope: r4(o.slope) };
+    }
   }
   if (!o.noY2y) for (const y of D.years.slice(0, -1)) {
     const nx = new Map(Object.values(V[y + 1]).map((e) => [e.id, e])), w = Object.values(V[y]).filter((e) => nx.has(e.id)); if (w.length < 30) continue;
@@ -218,13 +222,16 @@ async function load(dir, eng, say, rng, tg, specs, X2M) {
 async function run(o) {
   const say = (s) => console.log('  ' + s), B3 = require('../load').loadCore(), rng = B3.rng.create(SEED), man = cache.manifestHash(o.cache);
   const X2M = JSON.parse(fs.readFileSync(path.join(report.OUT, 'X2-model.json'), 'utf8')).model;
-  const L = await load(o.cache, false, say, rng, TG, SP, X2M), { D } = L;
+  const L = await load(o.cache, false, say, rng, TG, SP, X2M), { D } = L; D.nOdd = 0; for (let i = 0; i < D.n; i++) D.nOdd += D.OD[i];
   // parity: X2.score(model, pitch) on the cache's own rows equals the batch scorer used above
   let worst = 0; D.samples.forEach((p, k) => { const s = X.score(X2M, p), i = k * 2500, f = new Float64Array(NB); for (let j = 0; j < NB; j++) f[j] = D.F[i * NBX + j]; const t = X.scoreRaw(X2M, D.G[i], f, D.XR[i], D.ZN[i], D.Q[i]); worst = Math.max(worst, Math.abs(s.stuff - t.stuff), Math.abs(s.pitching - t.pitching)); });
   say(`X2.score parity on ${D.samples.length} rows: largest difference ${worst.toExponential(2)}`);
   if (worst > 1e-4) throw new Error('X2.score disagrees with the batch scorer (' + worst + '): stop rule');
   const all = aggregate(D, L.R, () => true, L.X2s), oos = aggregate(D, L.R, (i) => !D.OD[i], null);
-  const ST = {}; for (const k of Object.keys(L.R)) ST[k] = stats(all, D, rng, k, {});
+  const slope = {}; for (const t of TG) { const Y = D[t.toUpperCase()]; let my = 0, mr = 0; for (let i = 0; i < D.n; i++) { my += Y[i]; mr += D.RV[i]; } my /= D.n; mr /= D.n; let c = 0, v = 0; for (let i = 0; i < D.n; i++) { c += (Y[i] - my) * (D.RV[i] - mr); v += (Y[i] - my) ** 2; } slope[t] = c / v; }
+  const bip9 = D.bf9 * D.n / D.pa, ST = {}; for (const k of Object.keys(L.R)) ST[k] = stats(all, D, rng, k, { slope: slope[k.split('_')[0]], bip9 });
+  const IND = {}; for (const k of ['ev_D', 'xw_D', 'gb_D', 'ev_C']) { // independence: the residual against X2's Stuff, Location and Pitching (per 100 pitches, over the pitcher's balls in play), 2025
+    const z = Object.values(all[2025]); IND[k] = ['stuff', 'loc', 'pit'].map((nm, q) => { const a = z.map((e) => e.m[k][0]), b = z.map((e) => e.x2[q]); const bt = S.bootstrap(z.length, (ix) => S.corr(ix.map((i) => a[i]), ix.map((i) => b[i])), rng, { reps: REPS }); return { x: nm, r: r3(bt.est), n: z.length, ci: bt.ci.map(r3) }; }); }
   const OOS = {}; for (const t of TG) OOS[t] = stats(oos, D, rng, t + '_D', { minH: 15 });
   let E = null;
   if (o.engine) {
@@ -232,7 +239,13 @@ async function run(o) {
     E = { D: e.D, ST: {}, V: ea }; for (const k of Object.keys(e.R)) E.ST[k] = stats(ea, e.D, rng, k, { noY2y: true });
     E.players = {}; for (const y of e.D.years) { try { E.players[y] = JSON.parse(fs.readFileSync(path.join(o.engine, 'players-' + y + '.json'), 'utf8')).players; } catch (err) { /* none */ } }
   }
-  return require('./P5brief').write({ o, man, D, V: all, ST, OOS, E, RULE, verdict, stats, SEED, specOf, controls });
+  if (E) { // the engine's residuals against its own hooks: Deception (pit.soft), Velocity, the arsenal's mean shape
+    E.hooks = {}; const ys = E.D.years, rows = [];
+    for (const y of ys) for (const e of Object.values(E.V[y])) { const p = (E.players[y] || {})['p' + e.id]; if (!p || !p.ratings) continue; const sh = Object.values(p.arsenal || {}).map((a) => a.shape); rows.push({ ev: e.m.ev_R[0], gb: e.m.gb_R[0], dec: p.ratings.deception, vel: p.ratings.velocity, cmd: p.ratings.command, shape: sh.length ? S.mean(sh) : 0 }); }
+    const rr = (a, b) => { const bt = S.bootstrap(rows.length, (ix) => S.corr(ix.map((i) => rows[i][a]), ix.map((i) => rows[i][b])), rng, { reps: REPS }); return { r: r3(bt.est), n: rows.length, ci: bt.ci.map(r3) }; };
+    E.hooks = { ev_deception: rr('ev', 'dec'), ev_velocity: rr('ev', 'vel'), ev_command: rr('ev', 'cmd'), gb_shape: rr('gb', 'shape'), gb_velocity: rr('gb', 'vel'), gb_deception: rr('gb', 'dec') };
+  }
+  return require('./P5brief').write({ o, man, D, V: all, ST, OOS, IND, E, slope, bip9, RULE, verdict, SEED });
 }
 
 module.exports = { run, gather, design, fit, resid, aggregate, stats, verdict, RULE, TG, SP };
