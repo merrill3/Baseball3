@@ -562,3 +562,15 @@ Branch `claude/optimistic-fermi-83vup0` (not merged; docs only). The owner: OK t
 
 ## 138. Hand-off for the next session
 Branch `claude/relaxed-darwin-dtdjr0` (not merged). Finish the season runs (sc2025 → sc2026 → lb → mlbapi), then A4 part 2, then the Wave 1 packets as above.
+
+## 139. The overhaul's architect session, Phase 1 Waves 0–3 (Dec 11, 2026; branch `claude/relaxed-darwin-dtdjr0`, not merged)
+- **A4 done:** all runs green (sc2024 185 non-empty days / 711,899 pitches, sc2025 184 / 712,528, sc2026 184 / 716,792, lb 155 files, mlbapi 3); published to the Release `audit-cache-v1` (189 files, 367 MB; run 48704563347); the three checks pass. 184 days counts as "about 185" (Claude's default).
+- **Packets now run as Claude Code sessions started by the architect** (owner's choice, Dec 11): Opus high for the hard ones, Sonnet medium for the rest, each on `claude/overhaul-<packet>`; the architect reviews each brief and merges it into this branch. Usage-limit stops are resumed with send_message (no duplicates).
+- **Merged and reviewed:** Wave 1 (B1, B2, B3, P1, E2), Wave 2 (P2, P3, P4, P5, P6, X2, B4), Wave 3 (X1, X3, X4). `node tools/audit.js check` 18 of 18; `node tools/test.js` all tests passed (227). Findings are in `docs/overhaul/briefs/`.
+- **Owner's choices (Dec 11), recorded in `docs/overhaul/phase1-plan.md` section 9:** squaring up moves from Timing to Contact; Lift slightly better (sized to MLB, costs kept, counted in the overall); pitch shape stays as a hidden leftover tilt that carries value; the knuckleball parked. Claude's defaults there: the pitch-type guardrail (R2.5 fails if a pitch type's run value leaves MLB's band); the influence map (R2.5).
+- **Architect's rulings:** P1's parity accepted (meatball 0.29 is stale; Savant's data moved); G-KN too thin to calibrate on; Deception is retired (P5's brief wording fixed); the runners-in-scoring-position fastball drop (X3) folds into Phase 2's pitch-mix rules.
+- **Open for the spec sign-off (the owner):** Timing merged into Contact (with a new name) or kept, after H1; the synergy pairs (X4: none shown in MLB); Command's and Timing's weights (X4 measures about 0; weak proxies and survivorship suspected; H1 tests them); the value floor.
+- **Workflow changed (owner's OK):** Wave 4a (H1, H2, H3) runs before the rating-math draft; then H4, L1, the draft, the owner's sign-off, then the merge to `main` with the owner's OK.
+
+## 140. Hand-off for the next session
+Branch `claude/relaxed-darwin-dtdjr0` (not merged). Wave 4a (H1 Opus high; H2, H3 Sonnet medium) is started by the previous architect session after the owner's usage reset (15:25 UTC, Dec 11). Next: review and merge H1–H3, run H4 (Opus high), L1, then draft the rating math from the ledger; the owner signs off.
