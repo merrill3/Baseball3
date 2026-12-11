@@ -552,3 +552,13 @@ Branch `ccr-491e5621-bj1hot` (not merged). The owner: OK to merge; M4's two ques
 
 ## 136. Hand-off for the next session
 Branch `claude/optimistic-fermi-83vup0` (not merged; docs only). The owner: OK to merge; the plan's section 9. Then Phase 1's packet A1 (`docs/overhaul/phase1-packets.md`), one packet per chat, in order.
+
+## 137. The overhaul's architect session, Phase 1 runs (Dec 11, 2026; branch `claude/relaxed-darwin-dtdjr0`, from `main` at docs version 227)
+- **Wave 0 review (A1–A5 briefs):** no blockers. Notes for later prompts: every gate and ladder target needs an `n` (or `pop`), which the plan's example JSON (8.1) lacks; a season must be reduced in one run (the pitch count carries only within a run); the engine's chase share is high (23.5 % against 21.8 %) and waste low (6.8 % against 8 %), for P4.
+- **Audit fetch:** the first smoke run failed only on our own check (a Statcast day's `game_pk` sits at byte 675, past the 512 read); fixed (4 KB). Savant doesn't block GitHub. Smoke run 48688075026 green but for FanGraphs (403, known). sc2024 run 48688732962 green: 185 non-empty days, 711,899 pitches, 0 failed. sc2025 run 48694111345 started 01:56 UTC; sc2026, lb, mlbapi to follow **one at a time** (Claude's default, to spare Savant; the workflow's concurrency group keeps only one pending run, so they can't be queued).
+- **Cache to chats:** a parallel session added `set=publish` (Release `audit-cache-v1`; the owner's OK for a public Release) and the runbook's REST + curl download (sessions can't use `gh release download`, GraphQL).
+- **Owner's notes from playing:** backlog items 13 (page bars cramped), 14 (starters' pitch mixes; P1 now measures starters' arsenals, Claude's default), 15 (more varied phrases and the one-run-games reason, after the release, owner's choice).
+- **Packet assignment (Claude's default, owner OK'd Neon for heavy-simple work):** A4 part 2 Neon medium; B1 Opus high; P1 Neon medium; B2, B3 Opus high; E2 Neon medium.
+
+## 138. Hand-off for the next session
+Branch `claude/relaxed-darwin-dtdjr0` (not merged). Finish the season runs (sc2025 → sc2026 → lb → mlbapi), then A4 part 2, then the Wave 1 packets as above.
