@@ -1,5 +1,5 @@
 // Browser check of Manage Team (M3 step 3.3 task 6, Session 58): opens index.html from file:// with the Library sample's season
-// (docs/look/library/data.js: seed 1, the New York Bodegas 45-45 on July 4, 2027) at 1280x800 and 390x844, in light and dark,
+// (docs/look/library/data.js: seed 1, the New York Bodegas 53-37 on July 4, 2027, remade in R2.0b) at 1280x800 and 390x844, in light and dark,
 // and checks every Manage Team address: it opens, no console errors, no sideways scroll, text contrast as drawn (WCAG AA);
 // then Auto-manage's popup (each part to Mine and back to Staff, the switch's label), a swap on Lineup, Pitching and Roster
 // (each makes its part yours, is saved and shows on the overview), a refused move with its reason, "Let the staff set it",

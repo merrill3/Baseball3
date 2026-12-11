@@ -193,8 +193,10 @@ module.exports = function (reg) {
   });
 
   t('staff: your rotation and bullpen order stay yours; an injured starter\'s turn is covered and his spot kept', () => {
-    const L3 = B3.league.create('staff-pitching'), S = B3.season.create(L3), tid = L3.teams[1].id, o = S.org[tid];
+    const L3 = B3.league.create('staff-pitching'), S = B3.season.create(L3);
     B3.season.sim(L3, S, { days: 2 });
+    // A team whose five starters are all healthy (R2.0b: with the new league one team's starter got a real injury in these days).
+    const tid = L3.teams.map((t) => t.id).find((id) => S.org[id].rot.every((p) => !S.inj[p] || S.inj[p].back <= S.day)), o = S.org[tid];
     const rot = o.rot.slice().reverse(), pen = o.pen.slice().reverse();
     assert.ok(B3.staff.setRotation(L3, S, tid, rot).ok);
     assert.ok(B3.staff.setPen(L3, S, tid, pen).ok);

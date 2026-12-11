@@ -1,5 +1,5 @@
 // Browser check of the Library (M3 step 3.2 task 6, Session 57): opens index.html from file:// with the Library sample's season
-// (docs/look/library/data.js: seed 1, the New York Bodegas 45-45 on July 4, 2027) at 1280x800 and 390x844, in light and dark, and
+// (docs/look/library/data.js: seed 1, the New York Bodegas 53-37 on July 4, 2027, remade in R2.0b) at 1280x800 and 390x844, in light and dark, and
 // checks every Library address: it opens (no "Not found"), no console errors, no sideways scroll, text contrast as drawn (WCAG
 // AA: 4.5 for text, 3 for large text); then every header's "?" lands on a Reference entry; sorting by a header and flipping it;
 // a filter; search (Enter opens the first result); Back; a news line on Home and Home's "Full standings"; a pitcher's

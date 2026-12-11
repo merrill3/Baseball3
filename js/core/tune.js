@@ -66,7 +66,11 @@
     commandSd: 0.48,   // Command: scatter around the target, feet on each axis
     deception: 1,      // retired with Deception in R2.0b, pinned at 1 for every pitcher until R2.3 (Gate 1 from movement): multiplier on the share of movement and speed change a hitter doesn't read
                        // (the mirror of Recognition; step 1.4, was taken off his recognition)
-    soft: 1,           // retired with Deception in R2.0b, pinned at 1 (Session 19, owner's choice: the pitchers' contact skill): multiplier on the exit speed
+    // R2.0b (Claude's default): soft is pinned at 0.95, not 1, so the league's runs stay put without Deception's spread. Pinned at
+    // 1 (the league's mean soft was 1.006, its mean deception 0.9995) runs fell 4.36 -> 4.22 a team-game over seeds 1-3, from
+    // soft's spread alone (exit speed is convex in it; the read pin and the Timing merge each moved runs under 0.02 on the old
+    // code): soft 0.96 gave 4.32, 0.93 4.42, K% and BB% unmoved. 0.95 plays like a Deception of about 43 did; R2.3 replaces it.
+    soft: 0.95,        // retired with Deception in R2.0b, pinned (see above; Session 19, owner's choice: the pitchers' contact skill): multiplier on the exit speed
                        // a hitter loses to a mishit against him, off center or mistimed (above 1: he is squared up less;
                        // the mirror of Timing's square)
     stamina: null,     // Stamina: pitches before fatigue sets in; null means the role's value in STAMINA
@@ -187,7 +191,7 @@
       // 11.6 / 9.3 / 6.7 / 4.5 [MLB 15.3 / 12.3 / 8.0 / 4.8 / 2.1]; at 0.88 a 20 walked 16.8 and edge % at 99 was 55.2 [50.1].
       commandSd: ['command', 'mul', 0.90],
       // R2.0b: Deception and its two hooks are retired (owner's choice, spec section 3: the contact skill emerges, Gate 1's read
-      // moves to movement in R2.3); pit.deception and pit.soft stay at their neutral 1 (B3.tune.PIT) for every pitcher until then.
+      // moves to movement in R2.3); pit.deception stays at its neutral 1 and pit.soft at 0.95 (B3.tune.PIT) for every pitcher until then.
       // Was deception: ['deception', 'mul', 1 / 0.75] (the mirror of Recognition) and, from Session 19 (owner's choice: the
       // pitchers' contact skill), soft: ['deception', 'mul', 1.079, 'tens'].
     },
