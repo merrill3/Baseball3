@@ -481,6 +481,8 @@ The owner was interviewed on a full ratings redesign in a separate chat (merrill
 
 ### 10.4 The whole set: curves, stars, synergy, the overall, generation
 
+> **Before the ratings overhaul (read with care; the architect's note, Dec 12, 2026).** Sections 10.4–10.11 describe the ratings as they were through Session 68. Where they name Contact (as it was), Timing, Recognition, **Deception**, Aim, pitch grades, the synergy pairs or the 20–99 scale, the overhaul wins: sections 10.1–10.3 and `docs/overhaul/spec.md` (R2.0b retired Deception, Aim, the grades and the synergies; Deception's two jobs, the read and contact suppression, are pinned neutral in the engine until R2.3 rebuilds them from movement, arm slot and tunneling). R2.5 rewrites 10.4–10.11.
+
 **The whole set**
 - **Top end:** steep past about 75 (85 before the 50 anchor), the same shape for every rating. Bonuses from combining ratings are capped.
 - **Stars** are mostly specialists with real holes. A hitter's ratings are drawn independently, except that Raw Power and Contact lean opposite (−0.3) (owner's choice, Session 10, replacing "mild correlation"); a pitcher's stuff (Velocity and grades) leans a little against his Command (−0.2 for the group), with chase-getters leaning Nibbler (owner's choice, Session 19: "but not too much that star players don't exist"; aces stay about as common as MLB's); a rare few are elite across the board by chance.
