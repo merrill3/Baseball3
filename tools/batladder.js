@@ -21,6 +21,7 @@
 //                 rv, R2.1f's table), so the swing/take value and the runs per 600 PA read on MLB's scale
 //   woba_value    balls in play: FanGraphs' weights (E2's), 0 for outs and errors
 //   miss distance, attack-angle spread, tilt, attack direction and the lateral contact point stay blank (not built)
+// Rows marked info (R2.2c's hidden timing draw) report a size and aren't counted.
 // Pass rules (Claude's defaults, pitchladder.js's): percentile ladders, the engine's median inside MLB's 25-75 and its 5-95 width
 // 0.5-1.5x MLB's; tier ladders (10/30/70/90), the engine's 30-70 middle inside MLB's 10-90 and its 10-90 width 0.5-1.5x; a target
 // with an interval, the engine's estimate inside it; a single number, within 25%.
@@ -234,7 +235,15 @@ function ladders(M, MO) {
   sec('Timing (' + depth + ')');
   out.push(ladder('L1.timing.depth_mean', 'mean contact depth, in', col(b1, 'depth_mean'), 'the league level is MLB\'s by construction; the spread is the engine\'s'));
   out.push(ladder('L1.timing.timing_sd', 'timing consistency: SD of depth after location, speed and type, in', col(b1, 'timing_sd')));
-  out.push(nbRow('R2.2c hidden timing draw', 'each hitter\'s hidden early / late lean and consistency', 'spec 6.1', 'R2.2c'));
+  // R2.2c (Claude's default): timing consistency read relative to the league's median, since the engine's timing ms scatter about
+  // 3.9x Savant's depth (its level misses by construction of the units); the shape is what the hidden consistency draw is sized to.
+  { const ts = col(b1, 'timing_sd'), med = S.quantiles(ts)[50], t = target('L1.timing.timing_sd'), P = pctOf(t), Pr = {};
+    for (const k in P) Pr[k] = P[k] / P[50];
+    out.push(pctRow('L1.timing.timing_sd relative', 'timing consistency relative to the median hitter\'s (each hitter\'s timing_sd / the median)', ts.map((x) => x / med), Pr, t.n)); }
+  // R2.2c: built. Its worth (each draw +-1 SD for every hitter, paired replays) is tools/timingdraw.js's, too slow for this tool.
+  { const TM = loadCore().tune.TIMING;
+    out.push({ id: 'R2.2c hidden timing draw', stat: 'each hitter\'s hidden early / late lean and consistency (B3.tune.TIMING; worth: node tools/timingdraw.js, gate +-1 run per 600 PA)', mlb: 'spec 6.1', n: 0,
+      engine: 'lean ' + TM.lean + ' ms SD, consistency ' + TM.cons + ' (SD of its log); depth and consistency rows above', verdict: 'info' }); }
 
   sec('B3: Raw Power\'s costs (engine seasons pooled, B3\'s code)');
   const E = M.E3;

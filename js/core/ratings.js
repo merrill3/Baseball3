@@ -7,6 +7,7 @@
 //   B3.ratings.steps(k, points)   steps from the average (AVG) for table k at these points (its table in RATE.steps)
 //   B3.ratings.stamina(r)         pitches before fatigue for a Stamina rating
 //   B3.ratings.bucket(v)          a continuous tendency (1-99) read through today's three buckets: -1, 0 or 1 (R2.0b)
+//   B3.ratings.timingOf(player)   his hidden timing draws (R2.2c): { l, c } normal z's from his id, never saved (0s without one)
 //   B3.ratings.AVG, MIN, MAX      the scale: an average big-leaguer's rating (50; it was 60 until the ratings overhaul's
 //                                 R2.0a, Dec 11, 2026) and the bounds, 1-99 (owner's choice, Dec 11: 20-99 until R2.0b; big
 //                                 leaguers are drawn at 50 +- 12.2, so 20 is about the worst; B3.players, B3.league and
