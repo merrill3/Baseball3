@@ -4,7 +4,9 @@
 // Craftiness, Arm slot, a Mastery bar for every pitch), the retired ones are not (Timing, Deception, Aim, Zone intent,
 // Contact, Recognition, "grade"), and the pitchers' ratings list has the new columns. R2.1e: the pitch card (its numbers, the
 // circular movement chart with a dot and a league mark a pitch and four rings, the arm angle, the chart's width at both sizes).
-// Usage: node tools/e2e/player-page-check.js
+// R2.1g: the chart's look (a season's cloud and a hatched league mark a pitch, dashed 6 and 18 in rings, inch labels that don't
+// overlap, the arm angle inset), the legend (a column a pitch, a tap for the details), the table on a desktop only.
+// Usage: node tools/e2e/player-page-check.js [--scheme=dark] [--shots=DIR] (DIR: a screenshot of the pitch card at each size)
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -15,13 +17,17 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
 const GZ = /gz: "([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, 'docs/look/library/data.js'), 'utf8'))[1];
 const SIZES = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'phone', width: 390, height: 844 }];
+const arg = (k) => { const a = process.argv.find((x) => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : null; };
+const SCHEME = arg('scheme') === 'dark' ? 'dark' : 'light';
+const SHOTS = arg('shots') ? path.resolve(arg('shots')) : null;
+if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 const RETIRED = /^(Timing|Deception|Aim|Zone intent|Contact|Recognition|Grade)$/im; // a whole line: a rating's or tendency's label
 
 (async () => {
   const browser = await chromium.launch();
   const problems = [];
   for (const size of SIZES) {
-    const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height } });
+    const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, colorScheme: SCHEME });
     const page = await ctx.newPage();
     const errors = [];
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
@@ -55,21 +61,42 @@ const RETIRED = /^(Timing|Deception|Aim|Zone intent|Contact|Recognition|Grade)$/
         const n = await page.evaluate(() => document.querySelectorAll('.lp-a .bar, .lp-a [role="meter"], .lp-a progress').length);
         if (!/Pitches/.test(r.text)) bad(tag + ': no per-pitch list');
         void n;
-        // The pitch card (R2.1e): its numbers, the circular movement chart (a dot and a league mark a pitch, four rings), the arm
-        // angle, and the chart readable on the page: at least 280 px wide on a phone, inside the window.
-        for (const w of ['Pitch card', 'Ride', 'Break', 'Gyro', 'rpm', 'Toward 1B', 'Toward 3B', 'More rise', 'More drop']) if (!r.text.toLowerCase().includes(w.toLowerCase())) bad(tag + ': pitch card missing "' + w + '"');
+        // The pitch card (R2.1e; R2.1g the chart's look): its numbers, the circular movement chart (a season's cloud and a hatched
+        // league mark a pitch, four rings, two dashed, inch labels), the arm angle inset, the legend (a column a pitch; a tap shows
+        // rpm, Ride, Break, Gyro and Mastery), the table on a desktop only, and the chart readable: on a phone at least 320 px wide
+        // and inside the window, on a desktop about 480 px.
+        for (const w of ['Pitch card', 'Ride', 'Break', 'Gyro', 'Toward 1B', 'Toward 3B', 'More rise', 'More drop']) if (!r.text.toLowerCase().includes(w.toLowerCase())) bad(tag + ': pitch card missing "' + w + '"');
         const pc = await page.evaluate((pid) => {
           const F = B3.franchise.get(), p = B3.library.player(F.league, F.season, pid);
           const svg = document.querySelector('.lp-pc .lp-mv-svg'), b = svg ? svg.getBoundingClientRect() : null;
-          return { want: p && p.p.pitches ? p.p.pitches.length : 0, dots: document.querySelectorAll('.lp-pc .lp-mv-dot').length,
-            marks: document.querySelectorAll('.lp-pc .lp-mv-lg').length, rings: document.querySelectorAll('.lp-pc .lp-mv-ring').length,
-            rows: document.querySelectorAll('.lp-pc .lp-pt tbody tr').length, arm: !!document.querySelector('.lp-pc .lp-arm-svg'),
-            w: b ? b.width : 0, right: b ? b.right : 0, vw: window.innerWidth };
+          const tb = document.querySelector('.lp-pc .lp-pt');
+          const rts = Array.from(document.querySelectorAll('.lp-pc .lp-mv-rt')).map((e) => e.getBoundingClientRect());
+          const labs = Array.from(document.querySelectorAll('.lp-pc .lp-mv-lab, .lp-pc .lp-arm-t')).map((e) => e.getBoundingClientRect());
+          const hit = (a, c) => a.left < c.right - 0.5 && c.left < a.right - 0.5 && a.top < c.bottom - 0.5 && c.top < a.bottom - 0.5;
+          let overlap = 0;
+          const all = rts.concat(labs);
+          for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (hit(all[i], all[j])) overlap++;
+          return { want: p && p.p.pitches ? p.p.pitches.length : 0, clouds: document.querySelectorAll('.lp-pc .lp-mv-cloud').length,
+            dots: document.querySelectorAll('.lp-pc .lp-mv-cloud .lp-mv-dot').length, sample: B3.pitchCard.SAMPLE,
+            marks: document.querySelectorAll('.lp-pc .lp-mv-lg').length, hatch: document.querySelectorAll('.lp-pc pattern').length,
+            rings: document.querySelectorAll('.lp-pc .lp-mv-ring').length, dashed: document.querySelectorAll('.lp-pc .lp-mv-ring.dash').length,
+            labels: rts.length, overlap: overlap, cols: document.querySelectorAll('.lp-pc .lp-mv-col').length,
+            rows: tb ? tb.querySelectorAll('tbody tr').length : 0, table: !!(tb && tb.getClientRects().length),
+            arm: !!document.querySelector('.lp-pc .lp-arm-svg'), w: b ? b.width : 0, right: b ? b.right : 0, vw: window.innerWidth };
         }, id);
-        if (!pc.want || pc.dots !== pc.want || pc.marks !== pc.want || pc.rows !== pc.want) bad(tag + ': pitch card ' + JSON.stringify(pc));
-        if (pc.rings !== 4) bad(tag + ': the chart has ' + pc.rings + ' rings, not 4');
-        if (!pc.arm) bad(tag + ': no arm angle drawing');
-        if (pc.w < (size.name === 'phone' ? 280 : 260) || pc.right > pc.vw + 0.5) bad(tag + ': the chart is ' + Math.round(pc.w) + ' px wide, right edge ' + Math.round(pc.right));
+        if (!pc.want || pc.clouds !== pc.want || pc.dots !== pc.want * pc.sample || pc.marks !== pc.want || pc.hatch !== pc.want || pc.rows !== pc.want || pc.cols !== pc.want) bad(tag + ': pitch card ' + JSON.stringify(pc));
+        if (pc.rings !== 4 || pc.dashed !== 2) bad(tag + ': the chart has ' + pc.rings + ' rings (' + pc.dashed + ' dashed), not 4 (2)');
+        if (pc.labels !== 12 || pc.overlap) bad(tag + ': ' + pc.labels + ' inch labels, ' + pc.overlap + ' overlapping labels');
+        if (!pc.arm) bad(tag + ': no arm angle inset');
+        if (pc.table !== (size.name !== 'phone')) bad(tag + ': the table is ' + (pc.table ? 'shown' : 'hidden'));
+        if (pc.w < (size.name === 'phone' ? 320 : 440) || pc.right > pc.vw + 0.5) bad(tag + ': the chart is ' + Math.round(pc.w) + ' px wide, right edge ' + Math.round(pc.right));
+        // A tap on the legend's first pitch opens its spin and shape; a second tap closes it.
+        await page.click('.lp-pc .lp-mv-col');
+        const more = await page.evaluate(() => { const m = document.querySelector('.lp-pc .lp-mv-more'); return m && !m.hidden ? m.innerText : ''; });
+        for (const w of ['rpm', 'Ride', 'Break', 'Gyro', 'Mastery']) if (!more.includes(w)) bad(tag + ': the legend\'s tap shows no "' + w + '"');
+        await page.click('.lp-pc .lp-mv-col');
+        if (await page.evaluate(() => !document.querySelector('.lp-pc .lp-mv-more').hidden)) bad(tag + ': the legend\'s second tap leaves it open');
+        if (SHOTS) await page.locator('.lp-pc').screenshot({ path: path.join(SHOTS, 'pitch-card-' + SCHEME + '-' + size.name + '-' + id + '.png') });
       }
     }
     await page.evaluate(() => { location.hash = '#/library/players/ratings/pitchers'; });
