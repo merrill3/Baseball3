@@ -27,7 +27,7 @@ All run as **Claude Code sessions** from `claude/optimistic-rubin-5osy34`, each 
 | **R2.1d Approach angles and ride** | **Opus, high** | c | VAA / HAA, the ride and approach-angle terms, `shape` re-sized |
 | **R2.1e The pitch card and the Library** | Sonnet, medium | c | what the player sees |
 
-Every packet ends green on `node tools/test.js`, `node tools/gametest.js 1000 7`, `node tools/e2e/boot-check.js`, `node tools/seasontest.js` (under 60 s), a season's save near 3 MB, and **the league's runs 4.3–4.6 a team-game** over three seeded seasons (R2.0b's measure). It reports `tools/pitchladder.js` before and after.
+Every packet ends green on `node tools/test.js`, `node tools/gametest.js 1000 7`, `node tools/e2e/boot-check.js`, `node tools/seasontest.js` (under 90 s, owner's choice, Dec 12), a season's save near 3 MB, and **the league's runs 4.3–4.6 a team-game** over three seeded seasons (R2.0b's measure). It reports `tools/pitchladder.js` before and after.
 
 ### R2.1a The pitch ladders (`tools/pitchladder.js`)
 - Plays N seeded games and records every pitch's physics: type, release speed, perceived speed, flight time, rpm, spin efficiency, induced vertical and horizontal break (inches), release height, side and extension, VAA and HAA (columns that don't exist yet print "not built"), with the outcome (swing, whiff, contact, exit speed, launch angle).

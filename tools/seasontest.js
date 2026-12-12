@@ -128,7 +128,7 @@ function main() {
   // Plain data.
   const json = JSON.stringify(S);
   if (JSON.stringify(JSON.parse(json)) !== json) bad('the season is not plain data');
-  if (ms > 60000) bad('a season took ' + (ms / 1000).toFixed(1) + ' s (the cap is 60 s)');
+  if (ms > 90000) bad('a season took ' + (ms / 1000).toFixed(1) + ' s (the cap is 90 s, owner\'s choice, Dec 12)');
 
   report(B3, L, S, ms, tBuild, json.length, played);
   if (o.save) fs.writeFileSync(o.save, JSON.stringify({ seed: o.seed, season: S }));
