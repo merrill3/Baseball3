@@ -252,6 +252,9 @@
         if (!isObj(a) || d.pitches.indexOf(a.type) < 0) fail('pitch: the type must be one of ' + d.pitches.join(', '));
         if (!Number.isFinite(a.x) || !Number.isFinite(a.z)) fail('pitch: the target needs numbers x and z');
         g.pending = null;
+        // His speed today (R2.1b, PITCH.daySd; B3.pitch's fastball): one draw a game, before his first pitch.
+        const lv = fld(g).live[fld(g).pitcher], dsd = B3.tune.PITCH.daySd;
+        if (lv && lv.day === undefined) lv.day = dsd ? Math.round(g.rng.normal(0, dsd) * 100) / 100 : 0;
         g.pitch = B3.pitch.throw(g, a);
         askSwing(g);
         break;
