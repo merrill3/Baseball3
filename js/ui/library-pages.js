@@ -261,7 +261,7 @@
   }
 
   // ---- The pitch card (R2.1e, docs/overhaul/phase2-r21.md section 2; B3.pitchCard) ----
-  // His Spin, Extension and Arm slot; each pitch's speed, spin and shape (Ride, Break, Gyro) with its Mastery; the movement chart
+  // The pitcher's Spin, Extension and Arm slot; each pitch's speed, spin and shape (Ride, Break, Gyro) with its Mastery; the movement chart
   // and his arm angle beside it. The layout, wording and colors are Claude's defaults; the chart's form is the owner's (Dec 12).
   const NS = 'http://www.w3.org/2000/svg';
   const fix1 = (v) => (v < 0 ? MINUS : '') + Math.abs(v).toFixed(1);
@@ -309,7 +309,7 @@
     const fig = el('div', 'lp-mv');
     const chart = el('figure', 'lp-mv-chart');
     chart.append(movementSvg(C));
-    const cap1 = el('figcaption', 'note', 'Movement from the catcher\'s view: each dot one of his pitches, the shaded mark the league\'s average for that pitch (and its usual spread).');
+    const cap1 = el('figcaption', 'note', 'Movement from the catcher\'s view: each dot one of the pitcher\'s pitches, the shaded mark the league\'s average for that pitch (and its usual spread).');
     chart.append(cap1);
     const arm = el('figure', 'lp-mv-arm');
     arm.append(armSvg(C), el('figcaption', 'lp-mv-arm-t', C.slot.name + ', ' + C.slot.angle + '°'));
