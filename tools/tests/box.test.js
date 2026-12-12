@@ -82,9 +82,14 @@ module.exports = function (t) {
     plants.forEach((plant, n) => {
       g.log = JSON.parse(log);
       plant(g.log);
-      // R2.2d2 (Claude's default): a box that can't be built from the broken log counts as caught (this game's only go-ahead run
-      // was the one planted away, so the decisions found no winning pitcher and threw).
-      let caught; try { caught = checkBox(B3, g).problems.length > 0; } catch (e) { caught = true; }
+      // R2.2d2 (the architect's review): when the run planted away is the game's go-ahead run, the decisions find no winning
+      // pitcher and the box can't be built; that one throw counts as caught, any other throw fails the test.
+      let caught;
+      try { caught = checkBox(B3, g).problems.length > 0; } catch (e) {
+        assert.strictEqual(n, 2, 'plant ' + n + ' threw: ' + e.message);
+        assert.match(e.message, /reading 'rec'/, 'plant 2 threw something other than no winning pitcher: ' + e.message);
+        caught = true;
+      }
       assert.ok(caught, 'plant ' + n + ' was not caught');
     });
   });

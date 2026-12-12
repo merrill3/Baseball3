@@ -730,8 +730,8 @@
     offUnder: 0.8,     // R2.2d2 (Claude's default, the architect's review of R2.2d: exit speed by batted-ball type): 0.8, was 1.0: a ball met
                        // under the center loses less than one met over it again, so fly balls and pop-ups come off harder than grounders (seeds
                        // 1-3, every ball in play, by launch-angle band under 10 / 10-25 / 25-50 / over 50: 87.3 / 92.1 / 89.6 / 77.7 -> about
-                       // 87.5 / 92.9 / 91.0 / 80.5 mph [MLB 2024-2026 86.5 / 93.4 / 90.0 / 82.0]), the home runs held on the launch side
-                       // (attack, launchCurve), not by flattening exit speed. R2.2d: 1.0, was 0.855: under the ball loses as much as over it; fly balls still come
+                       // 87.7 / 92.5 / 90.6 / 80.7 mph [MLB 2024-2026 86.5 / 93.4 / 90.0 / 82.0]), the home runs held on the launch side
+                       // (attack), not by flattening exit speed. R2.2d: 1.0, was 0.855: under the ball loses as much as over it; fly balls still come
                        // off harder than grounders (89.6 against 87.3 mph; they were 92.4 against 87.8). Share of that loss when the bat passes under the ball (step 1.5: Statcast's fly balls come off
                        // harder than its ground balls)
     timeLoss: 0.245,   // exit speed lost at missMs (scales with the square of the *when* error; step 1.5, was 0.45)
@@ -762,9 +762,9 @@
     },
     evSd: 2.5,         // exit-speed noise, mph (step 1.5, was 2.5: a swing's own bat speed carries most of the spread; Session 21: 2.5
                        // again, with chaseOff the exit speeds' 10th-90th percentiles 68 / 82 / 93 / 99 / 103.5 [69 / 80.5 / 91.5 / 99 / 104.5])
-    attack: 13.25,     // R2.2d2 (Claude's default, with offUnder and launchCurve): 13.25, was 14.5: the plane a little lower holds the home
-                       // runs once fly balls come off harder (seeds 1-3 about 1.21 a team-game [1.07-1.21]); the league's median launch angle
-                       // 13.0 -> about 11.7 [MLB 2024 13]. R2.2d (Claude's default, with launchCurve and heightLA): 14.5, was 15.8: the hitters' mean launch angle 13.9 -> about 12.8
+    attack: 12.75,     // R2.2d2 (Claude's default with offUnder; the architect's review: home runs near 1.15): 12.75, was 14.5: the plane
+                       // lower holds the home runs once fly balls come off harder (seeds 1-3 about 1.18 a team-game [1.07-1.21]); the league's
+                       // median launch angle 13.0 -> about 11.6 [MLB 2024 13] and ground balls 44.8 -> about 47.7% of balls in play [MLB 2024-2026 43.8]. R2.2d (Claude's default, with launchCurve and heightLA): 14.5, was 15.8: the hitters' mean launch angle 13.9 -> about 12.8
                        // [MLB 13.4] and the hardest balls' 15.0 -> about 12.9 deg, so fewer reach the home-run band; launch angle of a dead-center hit at the middle of the zone, degrees (step 1.5, was 13.5; Session 12,
                        // 19.5: with one read per pitch fewer swings roll over an unread pitch; Session 22, was 17.5: the level fit
                        // (a Nelder-Mead with BAT.launchSd, foulBack, BAT.contactSd, offLoss and the two-strike takes, CPU.swing.take,
@@ -777,10 +777,13 @@
     launchBase: 0.75,  // share of the hitter's launch noise (BAT.launchSd) on a dead-center hit, growing to all of it at the glancing
                        // edge (Session 23, with SWING.bar: MLB 2024's best-squared balls leave at 10.4 degrees with a spread of 15.5,
                        // the engine's had 14.7 / 18.8, so its hardest balls flew too high and too low)
-    launchCurve: 1.0,  // R2.2d2 (Claude's default, the architect's review of R2.2d): 1.0, was 0.75: the launch angle's top back toward MLB's,
-                       // every ball in play over 50 deg 8.2 -> about 9.6% [MLB 2024-2026 10.4] and the 90th percentile 46.3 -> about 49 deg
-                       // [51]; Statcast's bb_type pop-up (6.9%) is a trajectory call, not the over-50 band, so L1.launch.popup is read
-                       // beside the over-50 row. R2.2d (Claude's default, B1's ladders): 0.75, was 1.5: each hitter's launch-angle spread 36.7 -> about 28 deg [MLB
+    launchCurve: 0.75, // R2.2d2 (Claude's default): left at 0.75. Tried 1.0 (and a steeper curve under the ball only, and less launch
+                       // noise): over 50 deg 8.2 -> 9.5-12% [MLB 10.4] but each hitter's launch-angle spread 28 -> 30-31 deg [MLB median 28.45],
+                       // a target R2.2d set and R2.2d2 holds. A flatter curve over the ball with a steeper one under it (launchCurveUnder,
+                       // built, off) holds the spread: 0.3 / 1.05 at attack 12.5 gives over 50 deg about 9.6%, spread about 27.4, home runs
+                       // about 1.17, but runs 4.21-4.36 and AVG about .242 (the extra pop-ups are outs); the architect's call.
+                       // launchCurveUnder: when set, the curve for a ball met under the center (offLA < 0) in place of launchCurve.
+                       // R2.2d (Claude's default, B1's ladders): 0.75, was 1.5: each hitter's launch-angle spread 36.7 -> about 28 deg [MLB
                        // median 28.45], the league's 10th / 50th / 90th percentiles -31 / 14 / 62 -> about -22 / 13 / 46 [MLB 2024 -22 / 13 /
                        // 51], over 50 deg 14.0 -> about 8.2% of balls in play. At 1.5 an inch and a half off center gave about 100 deg. Per square inch: the *where* error's launch angle grows as off x (1 + launchCurve x off^2), so
                        // a ball hit far under the center pops up and one far over it is chopped (step 1.5)

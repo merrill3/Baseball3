@@ -365,7 +365,7 @@
     // spread (MLB: LA spread +0.09 a mph of bat speed across hitters, attack angle held): the launch angle reads the *where* error
     // scaled back by costLA's share of the cost factor (1: all of it; e.cost is 1 for an average bat, so an average hitter is as before).
     const offLA = off / Math.pow(e.cost, S.costLA || 0), uLA = offLA / fair;
-    const lift = -w.b.bat.launchK * offLA * (1 + S.launchCurve * offLA * offLA); // degrees from hitting under (+) or over (-) the center
+    const lift = -w.b.bat.launchK * offLA * (1 + (offLA < 0 && S.launchCurveUnder !== undefined ? S.launchCurveUnder : S.launchCurve) * offLA * offLA); // degrees from hitting under (+) or over (-) the center
     const path = w.b.bat.swingPath || 0; // Swing path (Session 11): Lift raises his launch angle and pulls more
     // A squared-up ball leaves near the swing's plane; a mishit's angle scatters more (Session 23: SWING.launchBase, the share of his
     // launch noise on a dead-center hit, growing to all of it at the glancing edge, as the spray's sprayBase).
