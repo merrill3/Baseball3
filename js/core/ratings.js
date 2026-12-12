@@ -23,7 +23,7 @@
 //
 // A player can carry (every part optional; anything missing is average, AVG):
 //   ratings     { barrel, launch, rawPower, vision, discipline,                     hitting,
-//                 velocity, command, stamina, spin, extension, craftiness,          pitching (the last three inert),
+//                 velocity, command, stamina, spin, extension, craftiness,          pitching (spin, craftiness inert),
 //                 range, hands, arm, framing, speed, baserunning }                 defense and running
 //                                                                                  (DESIGN.md section 10), 1-99
 //   arsenal     { FF: { mastery, shape, gap }, ... }   a mastery (1-99) and a shape (-1 fly-ball tilt to +1
@@ -31,7 +31,7 @@
 //   tendencies  hitters { aggressiveness, swingPath }, pitchers { armSlot, zoneIntent }: each 1-99, 50 the middle
 //               (Balanced, Level; armSlot low is sidearm). Aggressiveness and Swing Path reach the engine through today's
 //               buckets (bucket below: Patient / Balanced / Aggressive, Ground-ball / Level / Lift) until R2.2 reads them
-//               continuously; Arm Slot and Zone Intent have no hook yet.
+//               continuously. Extension and Arm Slot set the release point (R2.1b, B3.tune.releaseOf); Zone Intent has no hook yet.
 // Each rating sets the inputs for its one job and nothing else; the scales are B3.tune.RATE. Range and
 // Arm are graded against the fielder's position: at the average he has his position's first step and arm
 // (B3.tune.POS); Range multiplies the first step (fld.first) and Arm adds mph (fld.armPlus). Framing
@@ -43,9 +43,12 @@
   const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
   const PIT = ['velocity', 'command'];
   const DEF = ['range', 'hands', 'arm', 'framing', 'speed', 'baserunning'];
+  // The release ratings (R2.1b): live, but outside the groups and the cap until R2.4 prices them (Extension sets the release
+  // distance, B3.tune.releaseOf).
+  const RELEASE = ['extension'];
   // Stored with no hook yet (R2.0b): outside the groups and the cap, so they can't move anything until their step.
-  const INERT = ['spin', 'extension', 'craftiness'];
-  const ALL = HIT.concat(PIT, ['stamina'], INERT, DEF);
+  const INERT = ['spin', 'craftiness'];
+  const ALL = HIT.concat(PIT, ['stamina'], RELEASE, INERT, DEF);
   const HITTER_TEND = ['aggressiveness', 'swingPath'];
   const PITCHER_TEND = ['armSlot', 'zoneIntent'];
   const TENDENCIES = HITTER_TEND.concat(PITCHER_TEND);
@@ -107,6 +110,18 @@
     return has(rt, k) ? check(rt[k], (player.id || 'player') + ' ' + k) : AVG;
   }
 
+  // His spot on the rubber, as a normal z (R2.1b, Claude's default: release side varies more than the arm angle explains): a
+  // fixed draw from his id (FNV-1a hash, Box-Muller), 0 without an id, so it needs no stored key and no draw from a game's rng.
+  function rubberZ(player) {
+    const id = player.id;
+    if (id === undefined || id === null) return 0;
+    const s = String(id);
+    let h = 2166136261, k = 374761393;
+    for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; k = Math.imul(k ^ s.charCodeAt(i), 2246822519) >>> 0; }
+    const u = (h + 0.5) / 4294967296, v = (k + 0.5) / 4294967296;
+    return Math.max(-3, Math.min(3, Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v)));
+  }
+
   function masteryOf(player, type) {
     const a = player.arsenal || {};
     if (!has(a, type)) return AVG;
@@ -144,8 +159,8 @@
     const st = ratingOf(player, 'stamina');
     out.stamina = st + extra(st);
     out.putAway = g.pa;
-    // The inert ratings are checked (a bad one is refused) but have no hook.
-    for (const k of INERT) ratingOf(player, k);
+    // The release and inert ratings are checked (a bad one is refused); outside the cap.
+    for (const k of RELEASE.concat(INERT)) ratingOf(player, k);
     return out;
   }
 
@@ -210,7 +225,9 @@
     for (const k in rate.run) run[k] = hook(T.RUN[k], rate.run[k], e[rate.run[k][0]]);
     bat.aggressiveness = bucket(tendencyOf(player, 'aggressiveness'));
     bat.swingPath = bucket(tendencyOf(player, 'swingPath'));
-    for (const k of PITCHER_TEND) tendencyOf(player, k); // checked; no hook yet (Arm Slot R2.1, Zone Intent R2.3)
+    for (const k of PITCHER_TEND) tendencyOf(player, k); // checked (Zone Intent has no hook until R2.3)
+    // The release point (R2.1b): Extension and Arm Slot, and his spot on the rubber (from his id; derived, never saved).
+    Object.assign(pit, T.releaseOf(ratingOf(player, 'extension'), tendencyOf(player, 'armSlot'), rubberZ(player)));
     if (has(player.ratings, 'stamina')) pit.stamina = stamina(e.stamina);
     // The arsenal: a movement multiplier and extra drop per type, and the put-away pitch.
     const pitches = Array.isArray(player.pitches) ? player.pitches : [];
@@ -267,7 +284,7 @@
   function inputs(player) { return B3.tune.inputs(player, hooks(player)); }
 
   B3.ratings = {
-    HIT: HIT, PIT: PIT, DEF: DEF, INERT: INERT, ALL: ALL, TENDENCIES: TENDENCIES, HITTER_TEND: HITTER_TEND, PITCHER_TEND: PITCHER_TEND,
+    HIT: HIT, PIT: PIT, DEF: DEF, RELEASE: RELEASE, INERT: INERT, ALL: ALL, TENDENCIES: TENDENCIES, HITTER_TEND: HITTER_TEND, PITCHER_TEND: PITCHER_TEND,
     AVG: AVG, MIN: MIN, MAX: MAX,
     inputs: inputs,
     hooks: hooks,

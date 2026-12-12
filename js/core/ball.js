@@ -1015,7 +1015,7 @@
   function stealOdds(g, from, err) {
     const B = T().BALL, ST = T().STEAL;
     const p = g.teams[1 - g.half].inp[g.teams[1 - g.half].pitcher].pit;
-    const m = stealMargin(g, from, B3.pitch.flightMs(p.velo * 0.93), true) + (err || 0);
+    const m = stealMargin(g, from, B3.pitch.flightMs(p.velo * 0.93, p.ext), true) + (err || 0);
     return logistic(m / Math.sqrt(B.playSd * B.playSd + (ST.sd / 1.7) * (ST.sd / 1.7)));
   }
 

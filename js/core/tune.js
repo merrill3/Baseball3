@@ -301,7 +301,21 @@
   // ---- Physics and rules numbers ----
 
   const PITCH = {
-    releaseFt: 54.5,   // release point, feet in front of the plate (extension off the 60.5 ft rubber)
+    // The release point (R2.1b, docs/overhaul/phase2-r21.md section 2; Claude's defaults): Extension and Arm Slot are read as an
+    // MLB percentile, the rating's z = (rating - 50) / points (players.js draws them 50 +- 12.2), and set straight-line between the
+    // 5th / 25th / 50th / 75th / 95th percentiles of MLB 2025 (tools/lib/audit/ledger.json L1.extension.extension, fastballs' mean
+    // extension a pitcher, ft; L1.arm_slot.arm_angle, degrees), the end slopes carried past them. The release distance is 60.5 ft
+    // less the extension (flightMs), so a long strider's pitches get to the plate sooner. The release height and side come from
+    // the arm angle by a simple geometry: shoulder + arm x sin(angle) up, side + arm x cos(angle) out to his arm side, plus his own
+    // spot on the rubber (rubberSd, a draw from his id: derived, never saved). shoulder 4.09 ft (the stride lowers it) and arm
+    // 2.75 ft fit MLB's fastball release heights (5.02 / 5.52 / 5.81 / 6.05 / 6.48 ft; these give 5.06 / 5.52 / 5.81 / 6.05 /
+    // 6.35); side -0.26 ft and rubberSd 0.62 ft MLB's release sides (0.78 / 1.40 / 1.88 / 2.32 / 3.09 ft, SD about 0.70).
+    release: { points: 12.2, ext: [5.77, 6.2, 6.48, 6.72, 7.16], angle: [16.86, 31.31, 38.78, 45.45, 55.23],
+      shoulder: 4.09, arm: 2.75, side: -0.26, rubberSd: 0.62 },
+    // A pitcher's speed today (R2.1b, spec section 7's speed state; P6: MLB's game-to-game SD of a pitcher's fastball, 0.68 mph):
+    // drawn once a game when he throws his first pitch, mph added to his fastball and so to every pitch he throws. 0.66 with the
+    // fade's own day-to-day wobble (0.15) makes 0.68. Claude's default.
+    daySd: 0.66,
     contactFt: 3.4,    // the ideal contact point, feet in front of the plate's tip
     avgSpeedShare: 0.92, // average speed over the flight, as a share of release speed (drag)
     speedSd: 0.7,      // pitch-to-pitch speed spread, mph
@@ -353,6 +367,28 @@
   //             ground, four-seamers in the air)
   //   miss      MLB's whiff % per swing for the type (Savant 2024 pitch-arsenal leaderboard; sliders with sweepers):
   //             only for breaking a tie for the put-away pitch (B3.ratings.putAway)
+  // The release point from Extension and Arm Slot (R2.1b; PITCH.release): { ext ft, armAngle deg, relZ ft up, relX ft to his arm
+  // side, perc } for a rating, a tendency and his rubber spot's z (0 the middle). perc is the share of his release speed a hitter
+  // feels (perceived speed): (60.5 - MLB's median extension) / (60.5 - his), so a pitcher at the median is felt at his own speed
+  // and a foot more extension about +1.7 mph at 94 (P6: +1.68 a foot, 60.5 / (60.5 - extension) geometry).
+  const Z5 = [-1.6449, -0.6745, 0, 0.6745, 1.6449];
+  function pctAt(z, ys) {
+    let i = 0;
+    while (i < 3 && z > Z5[i + 1]) i++;
+    return ys[i] + (ys[i + 1] - ys[i]) * (z - Z5[i]) / (Z5[i + 1] - Z5[i]);
+  }
+  function releaseOf(extension, armSlot, rubberZ) {
+    const R = PITCH.release, rad = Math.PI / 180;
+    const ext = pctAt((extension - 50) / R.points, R.ext), ang = pctAt((armSlot - 50) / R.points, R.angle);
+    return {
+      ext: ext, armAngle: ang,
+      relZ: R.shoulder + R.arm * Math.sin(ang * rad),
+      relX: R.side + R.arm * Math.cos(ang * rad) + R.rubberSd * (rubberZ || 0),
+      perc: (60.5 - R.ext[2]) / (60.5 - ext)
+    };
+  }
+  Object.assign(PIT, releaseOf(50, 50, 0)); // the placeholder pitcher: MLB's median release
+
   const TYPE = {
     //   chase     multiplier on SWING.chaseSd (the extra spread per foot outside the zone; step 1.5 task 4): an off-speed
     //             pitch off the plate is still breaking away from the bat (MLB 2024 whiff % of swings: fastballs 16.2 in
@@ -407,23 +443,29 @@
     missMs: 80,        // a *when* error past this many ms misses the ball
     timeRadius: 0.7,   // share of the bat's reach (radius) lost at missMs; scales with the square of the *when*
                        // error (step 1.3: so velocity and Timing move whiffs, not only exit speed)
-    timeFoul: 1.5,     // share of the fair core (foulBack) lost at missMs, with the square of the *when* error: a mistimed swing that
+    timeFoul: 0.6,     // share of the fair core (foulBack) lost at missMs, with the square of the *when* error: a mistimed swing that
                        // reaches the ball is fouled away more often (Session 25, owner's choice to fix Velocity's exit-speed miss; Claude's
                        // default for the mechanism). Per mph of fastball the engine's exit speed against fell 0.39 mph and hard-hit % 0.81
                        // points (MLB +0.05 / +0.15): a harder thrower's late swings were weak balls in play, through the bar's timing part
                        // (about 0.28 mph) and timeLoss (about 0.21). With this, TIMING.sdPow 3 and SWING.bar refitted: -0.05 / -0.09 on
                        // three seeds' average, whiff +0.93 [+0.93], K% +1.38 (was 1.36) [+1.69]
+                       // R2.1b (Claude's default): 0.6, was 1.5, with veloSd 2.7: mistimed contact fouled less, so a hard thrower's
+                       // strikeouts grow less than his whiffs (across pitchers K% was 1.4 x whiffs a mph, MLB 1.1 x)
     // Location: pitches far from the middle are harder to square up (inches of extra spread per foot).
     edgeFrom: 0.8,     // feet inside the zone's edge from which location starts to matter (step 1.4: from near the
                        // middle, so a pitch down the middle is the easiest to hit; it was 0.4)
     edgeSd: 2.4,       // per foot from edgeFrom inside the edge outward
     chaseSd: 3.0,      // per foot outside the zone, on top of edgeSd
-    veloSd: 3.7,       // the whole spread x (his fastball / PIT.velo)^veloSd (Session 13: Velocity brings whiffs, not weak
+    veloSd: 2.7,       // the whole spread x (his fastball / PIT.velo)^veloSd (Session 13: Velocity brings whiffs, not weak
                        // contact; real per mph, the same pitcher year to year: whiff +1.65, K% +1.69, exit speed -0.16).
                        // Session 31 (owner's choice: MLB's year-to-year numbers; the size Claude's default), was 2.5: paired
                        // replays per mph K +1.79, whiffs +1.52 (were +1.33, +1.03); one knob moves both, K a little faster.
                        // Session 36 (step 2.1g item 2): 3.7, was 4.2, for the rushed hitter's extra chases (CPU.swing.rush):
                        // K +1.81 [+1.69], whiffs +1.51 [+1.65]
+                       // R2.1b (Claude's default): 2.7, was 3.7, with timeFoul 0.6, for MLB's across-pitcher slopes (whiff 0.86
+                       // [0.68, 1.06], K% 0.94 [0.75, 1.13] a mph; were 1.01 and 1.32 over three seasons). The same pitcher's
+                       // year-to-year slopes (tools/velo.js) fall to about K +1.4, whiffs +1.2, under MLB's +1.69 / +1.65: the two
+                       // can't both hold while the generator ties stuff to velocity (R2.4's joint)
     chaseGrade: true,  // an off-speed pitch's extra spread off the plate (TYPE.chase above 1) scales with its grade (Session 13)
     locLoss: 0,        // share of exit speed lost per foot from edgeFrom inside the edge outward (step 1.3; step 1.5,
                        // was 0.08; Session 23, was 0.04: the bar's location part, SWING.bar, carries it)
@@ -941,7 +983,7 @@
 
   B3.tune = {
     BAT: BAT, PIT: PIT, STAMINA: STAMINA, FLD: FLD, POS: POS, RUN: RUN, BALL: BALL, ERR: ERR, STEAL: STEAL,
-    PITCH: PITCH, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
+    PITCH: PITCH, releaseOf: releaseOf, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
     inputs: inputs
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

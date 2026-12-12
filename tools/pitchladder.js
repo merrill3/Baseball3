@@ -34,9 +34,9 @@ const MIN_TYPE = 100, REPS = 500;
 const NB = 'not built';
 // The per-pitch columns: what each is today. Engine-built columns are measured; the rest wait for R2.1b-d.
 const COLUMNS = {
-  type: 'built', release_speed: 'built', perceived_speed: 'built (one league release distance)', flight_ms: 'built',
+  type: 'built', release_speed: 'built', perceived_speed: 'built (per pitcher: extension, R2.1b)', flight_ms: 'built',
   rpm: NB, spin_efficiency: NB, ivb: 'built (type base x grade)', hb: 'built (type base x grade)',
-  release_height: NB, release_side: NB, extension: 'built (one league constant)', arm_angle: NB, vaa: NB, haa: NB,
+  release_height: 'built (R2.1b)', release_side: 'built (R2.1b)', extension: 'built (R2.1b)', arm_angle: 'built (R2.1b)', vaa: NB, haa: NB,
   swing: 'built', whiff: 'built', contact: 'built', exit_speed: 'built', launch_angle: 'built'
 };
 
@@ -56,7 +56,6 @@ function play(o) {
   while (count < o.games) {
     B3 = loadCore();
     const L = B3.league.create(seedOf(o.seed, k)), Sn = B3.season.create(L, { user: null }), year = 2027 + k;
-    const P = B3.tune.PITCH, ext = 60.5 - P.releaseFt;
     let thrown = [];
     const thr = B3.pitch.throw;
     B3.pitch.throw = function () { const p = thr.apply(this, arguments); thrown.push(p); return p; };
@@ -64,7 +63,7 @@ function play(o) {
     B3.game.sim = function (opts) {
       thrown = [];
       const g = sim.apply(this, arguments);
-      if (opts.type === 'regular' && count < o.games) { record(B3, g, thrown, opts, year, ext, rows, bad, count); count++; }
+      if (opts.type === 'regular' && count < o.games) { record(B3, g, thrown, opts, year, rows, bad, count); count++; }
       return g;
     };
     B3.season.sim(L, Sn, { to: Sn.days, stop: () => count >= o.games });
@@ -75,7 +74,7 @@ function play(o) {
 }
 
 // One game's pitches, the log's pitch events matched in order to the pitches as thrown (checked by type and speed).
-function record(B3, g, thrown, opts, year, ext, rows, bad, gi) {
+function record(B3, g, thrown, opts, year, rows, bad, gi) {
   const log = g.log, elev = opts.park && fin(opts.park.elevation) ? opts.park.elevation : B3.tune.BALL.air.ref, first = {};
   let j = 0;
   for (let i = 0; i < log.length; i++) {
@@ -85,10 +84,11 @@ function record(B3, g, thrown, opts, year, ext, rows, bad, gi) {
     if (!p || p.type !== e.t || p.speed !== e.v) { bad.align++; continue; }
     const pa = log[i + 1] && log[i + 1].e === 'pa' ? log[i + 1] : null;
     const mirror = p.throws === 'L' ? -1 : 1;
+    const pit = (g.teams[0].inp[e.p] || g.teams[1].inp[e.p]).pit; // his release (R2.1b): extension, arm angle, perceived share
     const start = first[e.p] === undefined ? (first[e.p] = e.i === 1) : false; // a pitcher whose first pitch is in the 1st: a starter (P6: pc 0, inning 1)
     rows.push({
-      y: year, g: year * 10000 + gi, pid: e.p, start, throws: p.throws, type: p.type, v: p.speed, ms: B3.pitch.flightMs(p.speed),
-      ivb: p.vz, hb: -p.hx * mirror, ext, elev, zone: p.zone ? 1 : 2,
+      y: year, g: year * 10000 + gi, pid: e.p, start, throws: p.throws, type: p.type, v: p.speed, ms: p.ms,
+      ivb: p.vz, hb: -p.hx * mirror, ext: p.ext, rz: p.rz, rx: -p.rx * mirror, ang: pit.armAngle, pshare: pit.perc, elev, zone: p.zone ? 1 : 2,
       swing: e.r === 'S' || e.r === 'F' || e.r === 'X' ? 1 : 0, whiff: e.r === 'S' ? 1 : 0, contact: e.r === 'F' || e.r === 'X' ? 1 : 0,
       inplay: e.r === 'X' ? 1 : 0, ev: e.r === 'X' && fin(e.ev) ? e.ev : NaN, la: e.r === 'X' && fin(e.la) ? e.la : NaN,
       pa: pa ? 1 : 0, k: pa && pa.res === 'K' ? 1 : 0, bb: pa && pa.res === 'BB' ? 1 : 0
@@ -97,11 +97,11 @@ function record(B3, g, thrown, opts, year, ext, rows, bad, gi) {
   if (j !== thrown.length) bad.align += Math.abs(thrown.length - j);
 }
 
-// Perceived speed (Claude's default): release speed x (60.5 - MLB's median fastball extension) / the release distance, so a
-// pitcher at MLB's median extension is perceived at release speed; a foot more adds about speed / 54 mph (P6's 1.68 / ft).
+// Perceived speed (Claude's default; R2.1b: the engine's own, B3.tune.releaseOf's perc): release speed x (60.5 - MLB's median
+// fastball extension) / the release distance, so a pitcher at MLB's median extension is perceived at release speed; a foot more
+// adds about speed / 54 mph (P6's 1.68 / ft).
 function perceive(rows) {
-  const ref = 60.5 - parse(target('L1.extension.extension')).p['50'];
-  for (const r of rows) r.perc = r.v * ref / (60.5 - r.ext);
+  for (const r of rows) r.perc = r.v * r.pshare;
 }
 
 // ---- targets ----
@@ -142,8 +142,8 @@ function perPitcher(rows) { // season:pitcher -> { type -> { n, v, ivb, hb, ext 
   for (const r of rows) {
     const key = r.y + ':' + r.pid; let m = M.get(key); if (!m) { m = {}; M.set(key, m); }
     for (const t of [r.type].concat(FBT.includes(r.type) ? ['FB'] : [])) {
-      const c = m[t] || (m[t] = { n: 0, v: 0, ivb: 0, hb: 0, ext: 0 });
-      c.n++; c.v += r.v; c.ivb += r.ivb; c.hb += r.hb; c.ext += r.ext;
+      const c = m[t] || (m[t] = { n: 0, v: 0, ivb: 0, hb: 0, ext: 0, rz: 0, rx: 0, perc: 0 });
+      c.n++; c.v += r.v; c.ivb += r.ivb; c.hb += r.hb; c.ext += r.ext; c.rz += r.rz; c.rx += r.rx; c.perc += r.perc;
     }
   }
   return M;
@@ -159,7 +159,11 @@ function ladders(run) {
   out.push(pctRow('L1.velocity.fb_velo', 'fastball (FF SI FC) speed, per pitcher, mph', means(M, 'FB', 'v'), target('L1.velocity.fb_velo')));
   out.push(pctRow('L1.velocity.ff_velo', 'four-seam speed, per pitcher, mph', means(M, 'FF', 'v'), target('L1.velocity.ff_velo')));
   out.push(pctRow('L1.extension.extension', 'fastball extension, per pitcher, ft', means(M, 'FB', 'ext'), target('L1.extension.extension')));
-  for (const id of ['L1.arm_slot.arm_angle', 'L1.arm_slot.release_z', 'L1.arm_slot.release_x']) out.push(nbRow(id, target(id).stat, target(id)));
+  // Arm angle a pitcher (every pitch: one per pitcher-season with 100+ pitches); release height and side of his fastballs.
+  const angles = []; { const seen = new Map(); for (const r of rows) { const k = r.y + ':' + r.pid; seen.set(k, (seen.get(k) || { n: 0, a: r.ang })); seen.get(k).n++; } for (const x of seen.values()) if (x.n >= MIN_TYPE) angles.push(x.a); }
+  out.push(pctRow('L1.arm_slot.arm_angle', 'arm angle, per pitcher, deg', angles, target('L1.arm_slot.arm_angle')));
+  out.push(pctRow('L1.arm_slot.release_z', 'fastball release height, per pitcher, ft', means(M, 'FB', 'rz'), target('L1.arm_slot.release_z')));
+  out.push(pctRow('L1.arm_slot.release_x', 'fastball release side (arm side +), per pitcher, ft', means(M, 'FB', 'rx'), target('L1.arm_slot.release_x')));
   const vel = velocity(rows, run.B3);
   for (const y of vel.years) {
     const V = vel.v.across[y] || {}, tag = vel.years.length > 1 ? ' (' + y + ')' : '';
@@ -171,7 +175,13 @@ function ladders(run) {
     out.push(oneRow('P6.json velocity.2025.game_sd' + tag, 'game-to-game SD of a pitcher\'s fastball speed, mph (out/P6.json)', sd.game_sd, sd.game_n, vel.p6.game_sd, null));
   }
   const pf = vel.p6.per_ft;
-  out.push(nbRow('P6.json perceived_speed.2025.per_ft', 'perceived mph per foot of extension (out/P6.json; one league extension today)', null, pf ? r3(pf.b) + ' [' + r3(pf.ci[0]) + ', ' + r3(pf.ci[1]) + ']' : ''));
+  { // perceived minus release speed of a pitcher's fastballs on his extension, across pitcher-seasons (OLS)
+    const xs = means(M, 'FB', 'ext'), ys = []; for (const m of M.values()) { const c = m.FB; if (c && c.n >= MIN_TYPE) ys.push((c.perc - c.v) / c.n); }
+    const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length;
+    let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) * (x - mx); });
+    out.push(pf ? ciRow('P6.json perceived_speed.2025.per_ft', 'perceived mph per foot of extension, fastballs, across pitchers (out/P6.json)', { b: sxx ? sxy / sxx : NaN }, xs.length, pf.b, pf.ci)
+      : nbRow('P6.json perceived_speed.2025.per_ft', 'perceived mph per foot of extension (out/P6.json)', null, ''));
+  }
   const sp = sep(rows, vel.A, run.B3), st = parse(target('P6.sep.fe.whiff.2025'));
   out.push(ciRow('P6.sep.fe.whiff.2025', 'G-SEP: secondaries\' whiff per swing per mph of the day\'s fastball, own speed held, within pitcher and type', sp, sp.n, st.v, st.ci));
   // Movement by type

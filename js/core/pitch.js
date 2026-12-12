@@ -67,14 +67,19 @@
     return { unread: Math.pow(F.unread, pts), timingSd: Math.pow(F.timingSd, pts), square: Math.pow(F.square, pts) };
   }
 
-  // Flight time in ms from release to the ideal contact point, for a release speed in mph.
-  function flightMs(speed) {
+  // Flight time in ms from release to the ideal contact point, for a release speed in mph and his extension in feet (R2.1b: the
+  // release is 60.5 ft less his extension; without one, MLB's median, B3.tune.PIT.ext).
+  function flightMs(speed, ext) {
     const P = T().PITCH;
-    return 1000 * (P.releaseFt - P.contactFt) / (speed * P.avgSpeedShare * MPH);
+    return 1000 * (60.5 - (ext === undefined ? T().PIT.ext : ext) - P.contactFt) / (speed * P.avgSpeedShare * MPH);
   }
 
-  // The fastball this pitcher throws now, mph (what a hitter times by default), for his fade in points.
-  function fastball(p, d) { return p.pit.velo - T().PITCH.fade.velo * (d || 0); }
+  // The fastball this pitcher throws now, mph (what a hitter times by default): his Velocity's, plus his speed today (R2.1b,
+  // drawn at his first pitch of the game, PITCH.daySd), less his fade in points.
+  function fastball(w, d) { return w.p.pit.velo + (w.live && w.live.day ? w.live.day : 0) - T().PITCH.fade.velo * (d || 0); }
+
+  // The share of release speed this hitter feels from this pitcher (R2.1b: perceived speed, his extension; B3.tune.releaseOf).
+  function feel(w) { return w.p.pit.perc === undefined ? 1 : w.p.pit.perc; }
 
   function throwPitch(g, a) {
     const r = g.rng, P = T().PITCH, w = who(g);
@@ -88,7 +93,7 @@
     const x = a.x + r.normal(0, sd), z = a.z + r.normal(0, sd);
     // A change-up with its own speed gap (Session 34) comes in that many mph under his fastball; other pitches at their type's share.
     const gap = w.p.pit.gaps ? w.p.pit.gaps[a.type] : undefined;
-    const speed = Math.round(((gap === undefined ? fastball(w.p, d) * type.v : fastball(w.p, d) - gap) + r.normal(0, P.speedSd)) * 10) / 10;
+    const speed = Math.round(((gap === undefined ? fastball(w, d) * type.v : fastball(w, d) - gap) + r.normal(0, P.speedSd)) * 10) / 10;
     const rated = w.p.pit.grades[a.type] === undefined ? 1 : w.p.pit.grades[a.type];
     const grade = Math.max(T().RATE.mastery.min, rated - P.fade.grade * (T().TYPE[a.type].gradeStep || 1) * d); // per type (Session 30)
     const mirror = w.throws === 'L' ? -1 : 1;
@@ -98,9 +103,11 @@
     const read = r.chance(readChance(w, grade));
     return {
       type: a.type, speed: speed, x: x, z: z, zone: B3.data.inZone(x, z),
-      ms: Math.round(flightMs(speed)),
+      ms: Math.round(flightMs(speed, w.p.pit.ext)),
       hx: mirror * type.hx * grade, vz: type.vz * grade, // movement as thrown, inches
-      grade: grade, shape: w.p.pit.shapes[a.type] || 0, throws: w.throws, fade: d, read: read
+      grade: grade, shape: w.p.pit.shapes[a.type] || 0, throws: w.throws, fade: d, read: read,
+      // The release (R2.1b): extension ft, height ft, side ft to the catcher's right (a right-hander's arm side is minus x).
+      ext: w.p.pit.ext, rz: w.p.pit.relZ, rx: -mirror * w.p.pit.relX
     };
   }
 
@@ -159,7 +166,7 @@
     const type = B3.data.PITCH[pitch.type], ff = B3.data.PITCH.FF;
     // A change-up's speed gap (Session 34, step 2.1e item 8): the slower it comes in under his fastball, the farther it drops below
     // where he expected one, TYPE.gapDrop inches a mph of gap beyond the type's usual (its share of an average fastball).
-    const gd = kind.gapDrop ? kind.gapDrop * (fastball(w.p, pitch.fade) - pitch.speed - (1 - type.v) * T().PIT.velo) : 0;
+    const gd = kind.gapDrop ? kind.gapDrop * (fastball(w, pitch.fade) - pitch.speed - (1 - type.v) * T().PIT.velo) : 0;
     const surprise = unread(w, pitch) * (ff.vz - type.vz + gd); // above 0: the ball ends lower than he thought, so the bat is over it
     const mean = kind.surprise * surprise * fool(pitch.grade);
     // Spread: Contact, the type's bite (grade makes it bigger), and distance from the middle of the zone.
@@ -184,8 +191,9 @@
     const sp = w.b.bat.swingPath || 0;
     const path = 1 + (sp < 0 ? S.pathSd[0] : S.pathSd[1]) * sp;
     // A harder thrower's pitches are harder to put the bat on (Session 13: Velocity brings whiffs, not weak contact): the whole
-    // spread grows as (his fastball today / an average fastball, PIT.velo)^SWING.veloSd, his off-speed pitches too.
-    const velo = Math.pow(fastball(w.p, pitch.fade) / T().PIT.velo, S.veloSd);
+    // spread grows as (his fastball today / an average fastball, PIT.velo)^SWING.veloSd, his off-speed pitches too. R2.1b: his
+    // fastball as the hitter feels it (perceived: his extension).
+    const velo = Math.pow(fastball(w, pitch.fade) * feel(w) / T().PIT.velo, S.veloSd);
     // A better four-seamer or sinker is harder to put the bat on (Session 19: its ride or sink beats the bat, so MLB's four-seam
     // whiffs spread far more than velocity explains): the whole spread x its grade^TYPE.gradeSd; a flat one is easier.
     // [below average, above average]: an elite fastball stands out more than a flat one falls behind (MLB's four-seam whiffs
@@ -312,18 +320,19 @@
   // doesn't read make him early; faster pitches make him late and widen his spread (Velocity against Timing).
   function cpuTiming(g, pitch) {
     const w = who(g), M = T().TIMING;
-    const ff = fastball(w.p, pitch.fade);
+    const ff = fastball(w, pitch.fade), fe = feel(w), ext = w.p.pit.ext;
     const expected = pitch.speed + unread(w, pitch) * (Math.max(pitch.speed, ff) - pitch.speed);
     // ms early: he swings for a faster pitch. Measured against a fastball at refMph (step 1.4), so the speed
     // change counts as a share: a soft-tossing pitcher's change-up doesn't fool more than a hard thrower's.
-    const early = M.readShare * (flightMs(pitch.speed) - flightMs(expected)) * ff / M.refMph * (T().TYPE[pitch.type].foolTime ? fool(pitch.grade) : 1);
+    const early = M.readShare * (flightMs(pitch.speed, ext) - flightMs(expected, ext)) * ff / M.refMph * (T().TYPE[pitch.type].foolTime ? fool(pitch.grade) : 1);
     // Late: rising smoothly with the pitch's speed over his timingTop (step 1.4: a soft step, so every mph of
     // Velocity counts, not only those past timingTop). The spread grows with speed as a power of it.
     // He also gears up for this pitcher's fastball: he starts earlier by `gearUp` of the lateness that
     // fastball would give him, on every pitch, so a harder thrower makes him early on the slower ones.
     const lateAt = (mph) => { const x = (mph - w.b.bat.timingTop) / M.lateSoft; return M.latePerMph * M.lateSoft * (x > 30 ? x : Math.log(1 + Math.exp(x))); };
-    const late = lateAt(pitch.speed) - M.gearUp * lateAt(ff);
-    const sd = w.b.bat.timingSd * familiar(w).timingSd * Math.pow(pitch.speed / M.refMph, M.sdPow); // familiarity: times him better
+    // R2.1b: the speeds he feels (perceived: the pitcher's extension), not the gun's.
+    const late = lateAt(pitch.speed * fe) - M.gearUp * lateAt(ff * fe);
+    const sd = w.b.bat.timingSd * familiar(w).timingSd * Math.pow(pitch.speed * fe / M.refMph, M.sdPow); // familiarity: times him better
     return Math.round(late - early + g.rng.normal(0, sd));
   }
 
@@ -363,7 +372,7 @@
     // toward a strike. A soft-tosser's the other way. MLB's same pitcher a mph faster: chase +0.70, walks -0.27.
     let rush = 0;
     if (C.rush) {
-      const v = fastball(w.p, pitch.fade) - T().PIT.velo;
+      const v = fastball(w, pitch.fade) * feel(w) - T().PIT.velo; // R2.1b: as he feels it (perceived)
       sd *= Math.exp(C.rush.sd * v);
       rush = C.rush.lean * v;
     }

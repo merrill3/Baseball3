@@ -29,7 +29,7 @@ const CONTRACT = {
   command:        { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.0b', hooks: { 'pit.commandSd': -1 } },
   stamina:        { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.0b', hooks: { 'pit.stamina': 1 } },
   spin:           { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.1', hooks: {} },
-  extension:      { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.1', hooks: {} },
+  extension:      { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.1b', hooks: { 'pit.ext': 1, 'pit.perc': 1 } },
   craftiness:     { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.3', hooks: {} },
   // defense and running
   range:          { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'fld.first': -1, 'fld.route': 1 } },
@@ -41,12 +41,15 @@ const CONTRACT = {
   // tendencies (read through today's three buckets until R2.2)
   aggressiveness: { kind: 'tendency', of: 'hitter', group: 'tendency', live: 'R2.0b', hooks: { 'bat.aggressiveness': 1 } },
   swingPath:      { kind: 'tendency', of: 'hitter', group: 'tendency', live: 'R2.0b', hooks: { 'bat.swingPath': 1 } },
-  armSlot:        { kind: 'tendency', of: 'pitcher', group: 'tendency', live: 'R2.1', hooks: {} },
+  armSlot:        { kind: 'tendency', of: 'pitcher', group: 'tendency', live: 'R2.1b', hooks: { 'pit.armAngle': 1, 'pit.relZ': 1, 'pit.relX': -1 } },
   zoneIntent:     { kind: 'tendency', of: 'pitcher', group: 'hidden', live: 'R2.3', hooks: {} }
 };
 const RETIRED = ['contact', 'timing', 'recognition', 'deception', 'aim', 'grade'];
 const NEUTRAL_PIT = { deception: 1, soft: 0.95, aim: 0 }; // the engine's pinned hooks until R2.3 (soft 0.95: R2.0b's default)
-const LIVE_NOW = (k) => CONTRACT[k].live === 'R2.0b';
+const LIVE_NOW = (k) => CONTRACT[k].live === 'R2.0b' || CONTRACT[k].live === 'R2.1b';
+// R2.1b: a pitcher's spot on the rubber comes from his id (B3.ratings, rubberZ), so pit.relX differs between players with the same
+// ratings; the placeholder comparisons below leave it out (the contract test steps one player's keys, so it checks relX there).
+const BY_ID = ['relX'];
 
 module.exports = function (t) {
   t.test('no ratings, or every rating at 50, gives exactly the placeholder inputs', () => {
@@ -59,14 +62,14 @@ module.exports = function (t) {
         if (k === 'grades') assert.ok(Object.values(a.pit.grades).every((x) => x === 1), id + ' grades');
         else if (k === 'shapes') assert.ok(Object.values(a.pit.shapes).every((x) => x === 0), id + ' shapes');
         else if (k === 'gaps') assert.ok(Object.values(a.pit.gaps).every((x) => x === 8.1), id + ' gaps'); // Session 34: the average change-up's gap
-        else if (k !== 'putAway') assert.deepStrictEqual(a.pit[k], b.pit[k], id + ' pit.' + k);
+        else if (k !== 'putAway' && BY_ID.indexOf(k) < 0) assert.deepStrictEqual(a.pit[k], b.pit[k], id + ' pit.' + k);
       }
     }
     const avg = average('AVG', 'Average');
     for (const id in avg.players) {
       const a = B3.ratings.inputs(avg.players[id]), b = B3.ratings.inputs(plain.players[id.replace('AVG', 'AWY')]);
       assert.deepStrictEqual(a.bat, b.bat, id + ' bat');
-      for (const k in a.pit) if (k !== 'stamina' && k !== 'gaps') assert.deepStrictEqual(a.pit[k], b.pit[k], id + ' pit.' + k);
+      for (const k in a.pit) if (k !== 'stamina' && k !== 'gaps' && BY_ID.indexOf(k) < 0) assert.deepStrictEqual(a.pit[k], b.pit[k], id + ' pit.' + k);
       near(a.pit.stamina, b.pit.stamina, 0.1, id + ' stamina');
       assert.ok(Object.values(a.pit.gaps || {}).every((x) => x === 8.1), id + ' gaps'); // Session 34: the average change-up's own gap
     }
@@ -150,7 +153,7 @@ module.exports = function (t) {
     assert.deepStrictEqual(mine((k) => CONTRACT[k].kind === 'tendency'), A(B3.ratings.TENDENCIES).sort());
     assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'hitting'), A(B3.ratings.HIT).sort());
     assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'defense'), A(B3.ratings.DEF).sort());
-    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'pitching'), A(B3.ratings.PIT).concat(['stamina'], A(B3.ratings.INERT)).sort());
+    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'pitching'), A(B3.ratings.PIT).concat(['stamina'], A(B3.ratings.RELEASE), A(B3.ratings.INERT)).sort());
     assert.deepStrictEqual(A(B3.ratings.INERT).sort(), mine((k) => CONTRACT[k].kind === 'rating' && !LIVE_NOW(k) ).sort());
     assert.strictEqual(B3.ratings.MIN, 1); assert.strictEqual(B3.ratings.MAX, 99);
   });
@@ -315,9 +318,12 @@ module.exports = function (t) {
     assert.strictEqual(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 70 } })).bat.swingPath, 1);
     assert.strictEqual(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 30 } })).bat.swingPath, -1);
     assert.strictEqual(B3.ratings.inputs(hitter({})).bat.swingPath, 0);
-    // Aim is retired (R2.0b): pit.aim stays Balanced; Arm Slot and Zone Intent have no hook yet.
-    const pa = B3.ratings.inputs(pitcher({}, { tendencies: { armSlot: 10, zoneIntent: 90 } })), pb = B3.ratings.inputs(pitcher({}));
-    assert.deepStrictEqual(pa, pb, 'Arm Slot and Zone Intent move nothing yet (the contract test steps each)');
+    // Aim is retired (R2.0b): pit.aim stays Balanced; Zone Intent has no hook yet. Arm Slot sets the release (R2.1b): low is sidearm,
+    // a lower and wider release.
+    const pa = B3.ratings.inputs(pitcher({}, { tendencies: { zoneIntent: 90 } })), pb = B3.ratings.inputs(pitcher({}));
+    assert.deepStrictEqual(pa, pb, 'Zone Intent moves nothing yet (the contract test steps each)');
+    const side = B3.ratings.inputs(pitcher({}, { tendencies: { armSlot: 10 } })).pit, over = B3.ratings.inputs(pitcher({}, { tendencies: { armSlot: 90 } })).pit;
+    assert.ok(side.armAngle < 20 && over.armAngle > 55 && side.relZ < pb.pit.relZ && side.relX > pb.pit.relX, 'Arm Slot 10 is sidearm: ' + side.armAngle);
     assert.throws(() => B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 'Lift' } })), /swingPath must be a number from 1 to 99/);
     assert.throws(() => B3.ratings.inputs(pitcher({}, { tendencies: { zoneIntent: 0 } })), /zoneIntent/);
     assert.throws(() => B3.ratings.inputs(hitter({ barrel: 100 })), /barrel must be a number from 1 to 99/);
