@@ -16,7 +16,7 @@ module.exports = function (t) {
     B3.tune.SWING.vaa = null; // R2.1d's approach-angle term off: the bridge checks the movement alone (as soft's pin)
     // R2.2b's batter refit set back to the code before it (Raw Power's costs, the launch split and the runs hold), as soft's pin: the
     // bridge checks the movement alone.
-    Object.assign(B3.tune.SWING, { effort: 0.5, effortBar: 0, speedCost: 0.04, barrelCost: 0.0035, batCap: 1.3, twoStrike: [0.80, 2], costLA: 0, offLoss: 0.37 });
+    Object.assign(B3.tune.SWING, { effort: 0.5, effortBar: 0, speedCost: 0.04, barrelCost: 0.0035, batCap: 1.3, twoStrike: [0.80, 2], costLA: 0, offLoss: 0.37, foulBack: 0.545, contactLoss: 0.35 });
     B3.tune.SWING.bar = Object.assign({}, B3.tune.SWING.bar, { loss: 0.11 });
     B3.tune.BAT.contactSd = 1.19;
     // (Through JSON, as the fixture was saved: a missing contact's numbers read null.)
