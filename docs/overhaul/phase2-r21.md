@@ -46,6 +46,7 @@ Every packet ends green on `node tools/test.js`, `node tools/gametest.js 1000 7`
 - **The seven hooks** (section 1, item 1) read movement against the type's norm in inches; the bridge: a pitch at its type's norm plays exactly as grade 1 did (a test, like R2.0a's proof). Then refit only where the ladders miss.
 - **Retire `grade`:** `pit.grades`, `RATE.mastery` as a multiplier, `TYPE.gradeStep`, `gradeSd`; the contract (`ratings.test.js`) flips Spin and Mastery to live, Mastery's hooks now the residual break.
 - **Ladders:** rpm and break by type (percentiles), ride against slot, the Coors ratio.
+- **The same-pitcher velocity slopes** (owner's choice, Dec 12, from R2.1b's review): with the across-pitcher slopes in MLB's intervals after R2.1b, `tools/velo.js`'s within-pitcher slopes fell to about K +1.4 and whiff +1.2 per mph, under MLB's year-to-year +1.69 / +1.65. R2.1c brings them into range without pushing the across-pitcher slopes back out (likely through the movement and speed-gap terms a faster arm adds within a pitcher).
 
 ### R2.1d Approach angles and ride
 - VAA and HAA computed per pitch from the release point, the plate location, gravity and the break.
