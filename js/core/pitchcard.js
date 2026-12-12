@@ -7,7 +7,10 @@
 //     { throws, spin (rating), extension: { rating, ft }, slot: { value (the tendency, 1-99), angle (degrees), name },
 //       pitches: [{ code, name, mastery, speed (mph), rpm, ride (in), brk (in, + arm side, - glove side), gyro (%),
 //                   x, y (the chart's inches: x toward first base, y up, from the catcher's view),
-//                   sample: [[x, y], ...] (R2.1f: SAMPLE throws of a season, each with its own scatter, speed and day) }],
+//                   sample: [[x, y], ...] (R2.1f: SAMPLE throws of a season, each with its own scatter, speed and day),
+//                   use (R2.1g: his usual share of this pitch, %, as the CPU picks types at an even count: the type's usual
+//                        share times his movement's pull, B3.ratings.usePull; before the count's fastballs and put-away pitch),
+//                   lgSpeed (R2.1g: MLB 2025's median release speed for the type, mph, B3.tune.MOVE.at) }],
 //       league: [{ code, x, y, sx, sy }] }   each of his types' league average (the type's norm at MLB's median speed, arm
 //                                            angle and extension, B3.tune.MOVE.at) and its pitcher-to-pitcher SD, mirrored
 //                                            for his hand
@@ -72,6 +75,11 @@
         league.push({ code: code, x: -mirror * K.norm[1], y: K.norm[0], sx: sd[1], sy: sd[0] });
       }
     }
+    // His usual mix (R2.1g, Claude's default): the CPU's weights at an even count (B3.manager's pitch choice before the count terms).
+    const CP = T.CPU && T.CPU.pitch ? T.CPU.pitch : { use: {} };
+    const wt = pitches.map((x) => (CP.use[x.code] || 1) * B3.ratings.usePull(x.code, T.moveExpect(x.code, pit.q[x.code] || 0, pit.spin, pit.resid[x.code])));
+    const wsum = wt.reduce((a, b) => a + b, 0) || 1;
+    pitches.forEach((x, i) => { x.use = round(100 * wt[i] / wsum, 1); x.lgSpeed = T.MOVE.at.speed[x.code] === undefined ? null : round(T.MOVE.at.speed[x.code], 1); });
     const angle = Math.round(pit.armAngle);
     return {
       throws: inp.throws,

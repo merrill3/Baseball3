@@ -105,6 +105,21 @@ module.exports = function (reg) {
     assert.ok(new Set(ff).size > 8, 'four-seam Gyro varies by pitcher: ' + new Set(ff).size + ' values');
   });
 
+  t('the legend\'s numbers (R2.1g): each pitch\'s usual share sums to 100, fastballs lead a typical mix, the league\'s speed is MLB\'s median for the type', () => {
+    let lead = 0, n = 0;
+    for (const p of pitchers()) {
+      const c = C.of(p), sum = c.pitches.reduce((a, x) => a + x.use, 0);
+      assert.ok(Math.abs(sum - 100) < 0.5, p.id + ' usage sums to ' + sum);
+      for (const x of c.pitches) {
+        assert.ok(x.use > 0 && x.use < 100, p.id + ' ' + x.code + ' use ' + x.use);
+        assert.strictEqual(x.lgSpeed, Math.round(B3.tune.MOVE.at.speed[x.code] * 10) / 10);
+      }
+      const top = c.pitches.reduce((a, b) => (b.use > a.use ? b : a));
+      if (c.pitches.length >= 3) { n++; if (['FF', 'SI', 'FC'].indexOf(top.code) >= 0) lead++; }
+    }
+    assert.ok(n > 20 && lead / n > 0.6, 'a fastball leads ' + lead + ' of ' + n + ' mixes');
+  });
+
   t('the Library\'s player page carries the card for a pitcher and none for a hitter', () => {
     const L2 = B3.league.create(6), S = B3.season.create(L2, { user: 'NYB' });
     B3.season.sim(L2, S, { to: 2 });
