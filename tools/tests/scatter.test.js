@@ -24,6 +24,19 @@ module.exports = function (t) {
     assert.ok(new Set(qs).size > 2000, 'the hooks\' move differs throw to throw');
   });
 
+  t.test('the scatter moves outcomes: a pitch\'s least-breaking tenth is whiffed at less than its most-breaking tenth', () => {
+    const g = game('hanger'), rows = [];
+    for (let i = 0; i < 8000; i++) {
+      const p = B3.pitch.throw(g, { type: 'SL', x: 0.4, z: 2.2 });
+      const r = B3.pitch.resolve(g, p, { swing: true, timing: B3.pitch.cpuTiming(g, p) });
+      rows.push([p.q, r.r === 'S' ? 1 : 0]);
+    }
+    rows.sort((a, b) => a[0] - b[0]);
+    const n = rows.length / 10, rate = (a) => a.reduce((x, y) => x + y[1], 0) / a.length;
+    const lo = rate(rows.slice(0, n)), hi = rate(rows.slice(-n));
+    assert.ok(hi > lo + 0.03, 'whiffs: hanging tenth ' + lo.toFixed(3) + ', sharp tenth ' + hi.toFixed(3));
+  });
+
   t.test('Mastery tightens the scatter (a polished pitch repeats); the league\'s mean square stays MLB\'s', () => {
     const lo = T.scatterOf('SL', B3.ratings.steps('mastery', 20)), hi = T.scatterOf('SL', B3.ratings.steps('mastery', 80));
     assert.ok(hi < 1 && lo > 1 && hi < lo, 'Mastery 80 ' + hi.toFixed(3) + ', 20 ' + lo.toFixed(3));
