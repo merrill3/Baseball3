@@ -32,6 +32,7 @@ const path = require('path');
 const S = require('./lib/stats');
 const engine = require('./lib/audit/engine');
 const T = require('./lib/audit/tables');
+const cache = require('./lib/audit/cache');
 const B1 = require('./lib/audit/B1');
 const B2 = require('./lib/audit/B2');
 const B3a = require('./lib/audit/B3');
@@ -45,6 +46,12 @@ const RV = JSON.parse(fs.readFileSync(path.join(AUDIT, 'r21f-targets.json'), 'ut
 const SEASON = 2430, DEPTH0 = 29.2, MPH_IN_MS = 17.6 / 1000, SEED = 20261212;
 const WOBA = { '1B': 0.884, '2B': 1.261, '3B': 1.601, HR: 2.072 };
 const NB = 'not built';
+// R2.2d2 (the architect's review of R2.2d, state.md 176): MLB's mean exit speed by Statcast type and by launch-angle band, every ball
+// in play, Statcast 2024-2026 (the architect's cache), the over-50 share and the 90th-percentile launch angle (MLB 2024).
+const LA_BANDS = [[-Infinity, 10], [10, 25], [25, 50], [50, Infinity]];
+const EV_TYPE = [['ground_ball', 'ground balls', 84.9], ['line_drive', 'line drives', 93.8], ['fly_ball', 'fly balls', 92.1], ['popup', 'pop-ups', 76.9]];
+const EV_LA = [['under 10', 86.5], ['10-25', 93.4], ['25-50', 90.0], ['over 50', 82.0]];
+const SHARE_TYPE = [43.8, 22.0, 23.8, 10.4], OVER50 = 10.4, LA_P90 = 51;
 const fin = Number.isFinite;
 const r2 = (x) => (fin(x) ? Math.round(x * 100) / 100 : null), r3 = (x) => (fin(x) ? Math.round(x * 1000) / 1000 : null);
 
@@ -118,7 +125,15 @@ async function measure(dir) {
   const X4 = await B4.collect(dir), V4 = B4.values(tab, X4, dir);
   const speed = {}; // the engine's sprint stand-in: each hitter's Speed rating (players-YYYY.json)
   for (const y of ys) { const f = path.join(dir, 'players-' + y + '.json'); if (!fs.existsSync(f)) continue; const P = JSON.parse(fs.readFileSync(f, 'utf8')).players; speed[y] = {}; for (const id in P) speed[y][id.replace(/^p/, '')] = P[id].ratings ? P[id].ratings.speed : NaN; }
-  return { ys, tab, V1, b1, V2, St, E3, V4, speed, rng };
+  // R2.2d2: the league's balls in play, exit speed by batted-ball type and by launch-angle band, and the launch angle's top
+  const lg = { bands: LA_BANDS.map(() => ({ n: 0, ev: 0 })), types: {}, la: [] };
+  await cache.each(dir, (r) => {
+    if (r.inplay !== 1 || !fin(r.launch_speed) || !fin(r.launch_angle)) return;
+    const b = lg.bands[LA_BANDS.findIndex((x) => r.launch_angle >= x[0] && r.launch_angle < x[1])]; b.n++; b.ev += r.launch_speed;
+    const t = lg.types[r.bb_type] = lg.types[r.bb_type] || { n: 0, ev: 0 }; t.n++; t.ev += r.launch_speed;
+    lg.la.push(r.launch_angle);
+  }, { cols: ['inplay', 'launch_speed', 'launch_angle', 'bb_type'] });
+  return { ys, tab, V1, b1, V2, St, E3, V4, speed, rng, lg };
 }
 
 // ---- targets and rows ----
@@ -223,6 +238,23 @@ function ladders(M, MO) {
   out.push(nbRow('L1.launch.ideal_aa', 'share of swings with attack angle 5-20, %', fmtP(pctOf(target('L1.launch.ideal_aa'))), 'one plane per hitter'));
   out.push(nbRow('L1.contact.miss_dist', 'miss distance on whiffs, in', fmtP(pctOf(target('L1.contact.miss_dist'))), 'no bat-to-ball distance'));
   out.push(nbRow('L1.contact.lateral_sd', 'lateral contact point SD, in', fmtP(pctOf(target('L1.contact.lateral_sd'))), 'no lateral contact point'));
+
+  sec('Exit speed by batted-ball type (R2.2d2; MLB: Statcast 2024-2026, every ball in play, the architect\'s cache, state.md 176)');
+  // Claude's defaults (R2.2d2): pass within 1 mph (the plan's "each within about 1 mph"), the over-50 share within 1.5 points, the
+  // 90th-percentile launch angle within 2 degrees. The engine's types are its launch-angle bands (B3.ball: under 10, 10-25, 25-50,
+  // over 50), while Statcast's bb_type is a trajectory call that doesn't follow those bands exactly, so the by-type rows can't be met
+  // like for like and are reported (info); the by-band rows are the fitted ones.
+  { const L = M.lg, nAll = L.bands.reduce((t, b) => t + b.n, 0), evOf = (x) => (x && x.n ? x.ev / x.n : NaN);
+    EV_LA.forEach(([lbl, v], i) => { const e = evOf(L.bands[i]);
+      out.push({ id: 'R2.2d2 ev.la ' + lbl, stat: 'mean exit speed, launch angle ' + lbl + ' deg, mph (pass within 1)', mlb: String(v), n: L.bands[i].n, engine: String(r2(e)), verdict: Math.abs(e - v) <= 1 ? 'pass' : 'miss' }); });
+    EV_TYPE.forEach(([k, lbl, v]) => { const e = evOf(L.types[k]);
+      out.push({ id: 'R2.2d2 ev.type ' + k, stat: 'mean exit speed, ' + lbl + ' (Statcast\'s bb_type; engine: its launch-angle band), mph', mlb: String(v), n: L.types[k] ? L.types[k].n : 0, engine: String(r2(e)) + ' (' + r2(e - v) + ')', verdict: 'info' }); });
+    out.push({ id: 'R2.2d2 ev.fb_minus_gb', stat: 'fly balls\' edge over ground balls, mph (by type; by band MLB 3.5)', mlb: '7.2', n: nAll, engine: String(r2(evOf(L.types.fly_ball) - evOf(L.types.ground_ball))), verdict: 'info' });
+    out.push({ id: 'R2.2d2 la.shares', stat: 'shares of balls in play by band, under 10 / 10-25 / 25-50 / over 50, % (MLB: by type, as the architect listed them)', mlb: SHARE_TYPE.join(' / '), n: nAll,
+      engine: L.bands.map((b) => r2(100 * b.n / nAll)).join(' / '), verdict: 'info' });
+    const o50 = 100 * L.bands[3].n / nAll, p90 = S.quantiles(L.la, [90])[90];
+    out.push({ id: 'R2.2d2 la.over50', stat: 'balls in play over 50 deg, % (pass within 1.5 points; beside L1.launch.popup, Statcast\'s bb_type pop-up)', mlb: String(OVER50), n: nAll, engine: String(r2(o50)), verdict: Math.abs(o50 - OVER50) <= 1.5 ? 'pass' : 'miss' });
+    out.push({ id: 'R2.2d2 la.p90', stat: 'the league\'s 90th-percentile launch angle, deg (pass within 2)', mlb: String(LA_P90), n: nAll, engine: String(r2(p90)), verdict: Math.abs(p90 - LA_P90) <= 2 ? 'pass' : 'miss' }); }
 
   sec('Squared-up');
   out.push(ladder('L1.contact.sq_contact', 'squared-up per contact, Savant\'s way (plate speed, fouls counted), %', Object.values(M.V2).flatMap((R) => Object.values(R).map((e) => e.all.sq)).filter(fin)));
