@@ -97,15 +97,20 @@
     const own = w.p.pit.resid ? w.p.pit.resid[a.type] : undefined;
     const spd = own && T().MOVE.speedSd[a.type] ? T().MOVE.speedSd[a.type] * own.spd : 0;
     const speed = Math.round(((gap === undefined ? fastball(w, d) * type.v : fastball(w, d) - gap) + spd + r.normal(0, P.speedSd)) * 10) / 10;
-    // The movement (R2.1c): q inches against the type's norm (Mastery's and Spin's, less the fade's), which the hooks read as move.
-    const q = (w.p.pit.q[a.type] || 0) - P.fade.mastery * T().moveType(a.type).step * d;
-    const move = T().moveOf(a.type, q);
-    const br = breakOf(g, w, a.type, speed, q, d, own);
+    // The movement (R2.1c): q0 inches against the type's norm from the ratings (Mastery's and Spin's, less the fade's).
+    // R2.1d: the hooks read the break as thrown against the type's norm (B3.tune.moveHook): Spin, Mastery, his own draws and the air.
+    const q0 = (w.p.pit.q[a.type] || 0) - P.fade.mastery * T().moveType(a.type).step * d;
+    const br = breakOf(g, w, a.type, speed, q0, d, own);
+    const q = br.q, move = T().moveOf(a.type, q);
     const mirror = w.throws === 'L' ? -1 : 1;
     // Does the hitter pick this pitch up? (step 1.5 task 4: one read per pitch, his read share being the chance.) The same
     // read sets his swing choice (look), his timing (cpuTiming) and where his bat goes (expect), so a breaking ball he chases
     // because he took it for a fastball is the one he misses.
     const read = r.chance(readChance(w, move));
+    // The approach angles (R2.1d): as thrown, and the type's norm's at this speed and spot (what the hitter expects; dvaa above 0: flatter).
+    const ap = approach(speed, w.p.pit.ext, w.p.pit.relZ, -mirror * w.p.pit.relX, x, z, br.ivb, -mirror * br.hb);
+    const nr = normRelease(), nb = T().MOVE.model[a.type] ? T().moveModel(a.type, speed, nr.armAngle, nr.ext) : [0, 0];
+    const an = approach(speed, nr.ext, nr.relZ, -mirror * nr.relX, x, z, nb[0], -mirror * nb[1]);
     return {
       type: a.type, speed: speed, x: x, z: z, zone: B3.data.inZone(x, z),
       ms: Math.round(flightMs(speed, w.p.pit.ext)),
@@ -113,24 +118,43 @@
       // right-hander, as seen from the catcher), rpm and spin efficiency; q and move as the hooks read them.
       hx: -mirror * br.hb, vz: br.ivb, rpm: br.rpm, eff: br.eff, q: q,
       move: move, shape: w.p.pit.shapes[a.type] || 0, throws: w.throws, fade: d, read: read,
+      // Approach angles (R2.1d), degrees: vaa below 0 (downward), haa toward his glove side + (flipped for a left-hander, as
+      // Statcast's); dvaa the vaa against his type's norm's at this speed and spot (above 0: flatter).
+      vaa: ap.vaa, haa: mirror * ap.haa, dvaa: ap.vaa - an.vaa,
       // The release (R2.1b): extension ft, height ft, side ft to the catcher's right (a right-hander's arm side is minus x).
       ext: w.p.pit.ext, rz: w.p.pit.relZ, rx: -mirror * w.p.pit.relX
     };
   }
 
+  // The approach angles (R2.1d), degrees, at the plate's front: from the release (ext ft, rz up, rx catcher's right), to where the
+  // pitch crosses (x, z), its induced break (ivb up, hx catcher's right, inches) built over PITCH.approach.breakFt feet and gravity
+  // over the flight, at the flight's mean speed (PITCH.avgSpeedShare) and its end speed for the forward part. { vaa, haa }.
+  function approach(speed, ext, rz, rx, x, z, ivb, hx) {
+    const P = T().PITCH, A = P.approach, e = ext === undefined ? T().PIT.ext : ext;
+    const D = 60.5 - e - A.frontFt, v0 = speed * MPH, t = D / (v0 * P.avgSpeedShare), vy = v0 * (2 * P.avgSpeedShare - 1);
+    const tb = t * Math.min(1, (A.breakFt - A.frontFt) / D);
+    const az = -A.g + 2 * (ivb / 12) / (tb * tb), ax = 2 * (hx / 12) / (tb * tb);
+    const vz = (z - (rz === undefined ? 0 : rz)) / t + 0.5 * az * t, vx = (x - (rx || 0)) / t + 0.5 * ax * t;
+    return { vaa: Math.atan(vz / vy) * 180 / Math.PI, haa: Math.atan(vx / vy) * 180 / Math.PI };
+  }
+  let normRel = null;
+  function normRelease() { return normRel || (normRel = T().releaseOf(50, 50, 0)); } // MLB's median extension and arm angle
+
   // A pitch's break and spin as thrown (R2.1c, B3.tune.MOVE): its type's model at this speed and his arm angle and extension,
   // Spin's share of the type's break, Mastery's inches (q less Spin's part) on the quality line, his own draws, and the park's air.
-  // { ivb, hb (inches to his arm side), rpm, eff }. Draws nothing.
+  // { ivb, hb (inches to his arm side), rpm, eff, q (R2.1d: the thrown break against the type's norm on its line, what the hooks
+  // read; B3.tune.moveHook) }. Draws nothing.
   function breakOf(g, w, type, speed, q, d, own) {
     const M = T().MOVE, K = T().moveType(type), pit = w.p.pit;
-    if (!M.model[type]) return { ivb: 0, hb: 0, rpm: 0, eff: 0 };
+    if (!M.model[type]) return { ivb: 0, hb: 0, rpm: 0, eff: 0, q: q };
     const b = T().moveModel(type, speed, pit.armAngle, pit.ext), o = own || { v: 0, h: 0, s: 0 };
     const sp = K.spinRel * (pit.spin || 0), qm = q - K.spinQ * (pit.spin || 0), air = T().airBreak(g.park ? g.park.elevation : undefined);
     return {
       ivb: air * (b[0] * (1 + sp) + qm * K.dv + K.ev * o.v),
       hb: air * (b[1] * (1 + sp) + qm * K.dh + K.eh * o.h),
       rpm: Math.max(0, b[2] * (1 + sp) + K.es * o.s - M.fadeSpin * d),
-      eff: M.eff[type]
+      eff: M.eff[type],
+      q: T().moveHook(type, b, qm, sp, o, air)
     };
   }
 
@@ -191,7 +215,9 @@
     // where he expected one, TYPE.gapDrop inches a mph of gap beyond the type's usual (its share of an average fastball).
     const gd = kind.gapDrop ? kind.gapDrop * (fastball(w, pitch.fade) - pitch.speed - (1 - type.v) * T().PIT.velo) : 0;
     const surprise = unread(w, pitch) * (ff.vz - type.vz + gd); // above 0: the ball ends lower than he thought, so the bat is over it
-    const mean = kind.surprise * surprise * fool(pitch.move);
+    // The approach angle (R2.1d, SWING.vaa): a fastball flatter than its norm's ends above his bat (additive, X3).
+    const V = S.vaa, va = V && V.types[pitch.type] && pitch.dvaa ? -V.in * pitch.dvaa : 0;
+    const mean = kind.surprise * surprise * fool(pitch.move) + va;
     // Spread: Contact, the type's bite (move makes it bigger), and distance from the middle of the zone.
     const edge = B3.data.zoneEdge(pitch.x, pitch.z);
     // Off the plate an off-speed pitch keeps breaking away from the bat (TYPE.chase); from Session 13 the move (the grade until R2.1c) scales
@@ -419,6 +445,7 @@
     cpuTiming: cpuTiming,
     expect: expect,
     breakOf: breakOf,
+    approach: approach,
     fade: fade,
     flightMs: flightMs,
     who: who

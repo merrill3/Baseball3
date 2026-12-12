@@ -73,7 +73,7 @@
     // R2.1c (Claude's default, the architect's ask: the league back to the middle of 4.3-4.6 by the end of R2.1c): 0.95 -> 0.93.
     // Over seeds 1-3 R2.1b had left 4.33 (seed 2 at 4.25); R2.1c's movement at 0.95 gave 4.43 / 4.29 / 4.38 (4.37), at 0.94
     // 4.43 / 4.32 / 4.31 (4.35, the seasons' noise), at 0.93 4.49 / 4.38 / 4.39 (4.42).
-    soft: 0.93,        // retired with Deception in R2.0b, pinned (see above; Session 19, owner's choice: the pitchers' contact skill): multiplier on the exit speed
+    soft: 0.91,        // R2.1d: 0.93 -> 0.91 (runs: the flat-fastball term and the hooks reading own draws took the three seasons from 4.42 to 4.31 at soft 0.93 and vaa.in 1.0; at vaa.in 0.45, 0.91 gives 4.52, 4.35, 4.44; 0.89 to 0.92 move the mean about 0.04 a 0.01). Retired with Deception in R2.0b, pinned (see above; Session 19, owner's choice: the pitchers' contact skill): multiplier on the exit speed
                        // a hitter loses to a mishit against him, off center or mistimed (above 1: he is squared up less;
                        // the mirror of Timing's square)
     stamina: null,     // Stamina: pitches before fatigue sets in; null means the role's value in STAMINA
@@ -282,7 +282,10 @@
       speed: [[1, -7.02], [10, -5.4], [20, -3.6], [30, -2.5], [40, -1.0], [50, 0], [60, 0.8], [70, 1.9], [75, 2.2], [81.25, 2.5], [90, 2.78], [98.8, 3.0]],
       baserunning: [[1, -6.2557], [10, -5.002], [20, -3.609], [30, -2.34], [40, -1.147], [50, 0], [60, 1.122], [70, 2.235], [80, 3.355], [90, 4.499], [100, 5.685]]
     },
-    shape: 8,          // degrees off the launch angle at shape +1 (ground-ball tilt); -1 is a fly-ball tilt (Session 19: was 4,
+    // R2.1d (G-SHAPE, P5; the owner kept shape as a hidden tilt): 8 -> 6, the ground-ball tilt left after break and approach angle.
+    // With 8 the tilt added a true SD of 3.7 GB points per pitcher-season to the 7.0 the physics gives (tools/pitchladder.js seasons,
+    // 100+ balls in play); MLB's residual after break, VAA, location, count and batters is about 2.8 (P5's 0.028). Scaled 2.8 / 3.7.
+    shape: 6,          // degrees off the launch angle at shape +1 (ground-ball tilt); -1 is a fly-ball tilt (Session 19: was 4,
                        // with which a pitcher's every pitch at +1 or -1 gave a ground-ball % of only about 46.5 or 33.5 [MLB
                        // starters 2024-2025: 5th percentile 32.9, 95th 53.0, best 66.0])
     // Stamina: pitches before fatigue sets in, by rating (points after the curve; straight lines between; past the last row
@@ -323,6 +326,10 @@
     daySd: 0.66,
     contactFt: 3.4,    // the ideal contact point, feet in front of the plate's tip
     avgSpeedShare: 0.92, // average speed over the flight, as a share of release speed (drag)
+    // R2.1d: the approach angles (B3.pitch.approach; Claude's defaults). The induced break is taken as built over the last breakFt
+    // feet before the plate (a constant pull; Statcast's break is measured over the last 40-50 ft, and 42 puts the types' VAA and
+    // HAA medians near MLB's at their usual heights), gravity over the whole flight; the angles at the plate's front (17 in).
+    approach: { breakFt: 42, g: 32.174, frontFt: 17 / 12 },
     speedSd: 0.7,      // pitch-to-pitch speed spread, mph
     // Real wildness (Session 34, step 2.1e item 2, owner's choice: a heavy tail on a low-Command pitcher's scatter): a pitch is a
     // bad miss, its scatter x size, with chance share x (his scatter now / the average's - 1) to power when that is above 0 (his
@@ -454,6 +461,25 @@
   }
   // The hooks' movement for q inches against the type's norm on its quality line: 1 at the norm (B3.pitch reads it).
   function moveOf(type, q) { return Math.max(MOVE.min, 1 + (q || 0) / moveType(type).unit); }
+  // R2.1d: the hooks read the break as thrown against the type's norm on its quality line. The norm is the type's model at the
+  // pitch's own speed and the pitcher's own arm angle and extension (P2: the expected movement for his slot), at the league's mean
+  // park; so what counts is Spin's and Mastery's inches, his own draws and the park's air (Claude's default: the slot and speed act
+  // through their own hooks, the approach angle and R2.3's slot novelty, not twice). b: the model [ivb, hb] at his speed and release;
+  // qm: Mastery's inches (less the fade); sp: Spin's share of the break (spinRel x z); own: his own draws; air: the park's multiplier.
+  // Worked out on the line (the thrown inches less the norm, projected), so at Spin 50, no own draws and the mean park it is qm exactly.
+  function moveHook(type, b, qm, sp, own, air) {
+    const K = moveType(type), bd = b[0] * K.dv + b[1] * K.dh;
+    return air * (qm + sp * bd + moveOwn(type, own)) + (air - 1) * bd;
+  }
+  // His own draws' inches on the type's quality line (R2.1d: they now count in the hooks).
+  function moveOwn(type, own) { const K = moveType(type); return own ? K.ev * (own.v || 0) * K.dv + K.eh * (own.h || 0) * K.dh : 0; }
+  // A pitch's hook inches expected at the type's norm release and speed and the mean park, for the CPU's pitch mix (usePull): q (his
+  // rating's, Mastery's and Spin's at spinQ), Spin's part taken as thrown (spinRel x the norm's break on the line, which for a cutter or
+  // splitter is a little below 0 where spinQ held it at 0), and his own draws.
+  function moveExpect(type, q, spin, own) {
+    const K = moveType(type), bd = K.norm[0] * K.dv + K.norm[1] * K.dh;
+    return (q || 0) + (K.spinRel * bd - K.spinQ) * (spin || 0) + moveOwn(type, own);
+  }
   // A park's break multiplier: its air density against the league's mean park's (BALL.air's ref and height, unscaled: k is the
   // owner's size for the ball's flight), to MOVE.air. P2's models are the league's, so the mean park is 1.
   function airBreak(elev) { return Math.exp(-MOVE.air * ((elev === undefined || elev === null ? BALL.air.ref : elev) - BALL.air.ref) / BALL.air.height); }
@@ -677,7 +703,12 @@
                        // for the league's strikeouts: K 21.2% [MLB 2022-2026 22.1-22.7], now 22.5 (starters 22.0 [21.6-22.1],
                        // relievers 23.1 [22.4-23.6]); two-strike whiffs were 21.8% of swings [24.5]. The bat speed stays 2: at 1
                        // the runs came back through home runs (1.28 a team-game [1.07-1.21]), as with a livelier ball
-    shapeSd: [0.12, 0], // the shape's counterweight (step 1.4, owner's choice: value-neutral): share of the
+    // R2.1d (X3, B1; Claude's sizes): the approach angle. A hitter expects a fastball to come in at the angle its type's norm would
+    // at that speed and spot (the median release, the norm's break): one flatter by dvaa degrees ends higher than his bat, so the
+    // *where* error's mean moves vaa.in inches under the ball a degree (more whiffs up and more pop-ups and fly balls; a steeper
+    // one, more ground balls). Additive only (X3: no approach x attack-angle interaction). types: the fastballs.
+    vaa: { in: 0.45, types: { FF: 1, SI: 1, FC: 1 } }, // in: X3's four-seamers-up pop-up gap, flat minus steep 3.7 points (one season: 0 gives -0.1, 0.25 1.6, 0.5 4.7, 1.0 6.0; three seasons: 0.4 2.3, 0.5 5.1, 1.0 7.2)
+    shapeSd: [0.09, 0], // R2.1d: 0.12 -> 0.09 with the tilt's 8 -> 6 degrees (scaled alike, so it stays about value-neutral). The shape's counterweight (step 1.4, owner's choice: value-neutral): share of the
                        // *where* spread taken off per unit of ground-ball shape (easier to square up), and
                        // added per unit of fly-ball shape (harder). Session 19, with the 8-degree shape: refitted (was
                        // [0.112, 0.09], which on Session 18's code cost +0.29 runs a team-game at +1 and saved 0.27 at -1); the
@@ -782,7 +813,9 @@
     // standard park's (height: the air's scale height, density -3.6% a 1,000 ft; ref: the league's mean elevation, so the
     // standard park is the average one; k sized with tools/parks.js so the owner's thin-air park, New Mexico at 5,310 ft,
     // plays about +10% runs). Outfielders play parkDepth of the fence's difference from the standard park's deeper.
-    air: { height: 27500, ref: 806, k: 0.2 },
+    // R2.1d: k 0.2 -> 0.08. The pitches' hooks now read the thin air's lost break (MOVE.air), which alone took New Mexico from
+    // +9.7% to +16.7% runs; the carry is refit so the park plays as before (tools/parks.js: +9.6%, Salt Lake +7.1%, was +7.0%).
+    air: { height: 27500, ref: 806, k: 0.08 },
     parkDepth: 0.5,
     parkDepthMax: 20,
     fieldHeight: 3.5,  // feet: a bouncing ball this low can be fielded
@@ -1084,7 +1117,7 @@
 
   B3.tune = {
     BAT: BAT, PIT: PIT, STAMINA: STAMINA, FLD: FLD, POS: POS, RUN: RUN, BALL: BALL, ERR: ERR, STEAL: STEAL,
-    PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, airBreak: airBreak, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
+    PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, moveHook: moveHook, moveOwn: moveOwn, moveExpect: moveExpect, airBreak: airBreak, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
     inputs: inputs
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

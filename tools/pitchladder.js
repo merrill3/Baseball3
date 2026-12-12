@@ -37,7 +37,7 @@ const COLUMNS = {
   type: 'built', release_speed: 'built', perceived_speed: 'built (per pitcher: extension, R2.1b)', flight_ms: 'built',
   rpm: 'built (R2.1c: Spin, the type, speed, slot, extension)', spin_efficiency: 'built (R2.1c: one per type, P2\'s active-spin medians)',
   ivb: 'built (R2.1c: P2\'s models, Spin, Mastery, their own draws, the park\'s air)', hb: 'built (R2.1c, as ivb)',
-  release_height: 'built (R2.1b)', release_side: 'built (R2.1b)', extension: 'built (R2.1b)', arm_angle: 'built (R2.1b)', vaa: NB, haa: NB,
+  release_height: 'built (R2.1b)', release_side: 'built (R2.1b)', extension: 'built (R2.1b)', arm_angle: 'built (R2.1b)', vaa: 'built (R2.1d: release, spot, gravity, break)', haa: 'built (R2.1d)',
   swing: 'built', whiff: 'built', contact: 'built', exit_speed: 'built', launch_angle: 'built'
 };
 
@@ -90,6 +90,7 @@ function record(B3, g, thrown, opts, year, rows, bad, gi) {
     rows.push({
       y: year, g: year * 10000 + gi, pid: e.p, start, throws: p.throws, type: p.type, v: p.speed, ms: p.ms,
       ivb: p.vz, hb: -p.hx * mirror, rpm: fin(p.rpm) ? p.rpm : NaN, eff: fin(p.eff) ? p.eff : NaN, ext: p.ext, rz: p.rz, rx: -p.rx * mirror, ang: pit.armAngle, pshare: pit.perc, elev, zone: p.zone ? 1 : 2,
+      vaa: fin(p.vaa) ? p.vaa : NaN, haa: fin(p.haa) ? p.haa : NaN, z: p.z, bid: e.b,
       swing: e.r === 'S' || e.r === 'F' || e.r === 'X' ? 1 : 0, whiff: e.r === 'S' ? 1 : 0, contact: e.r === 'F' || e.r === 'X' ? 1 : 0,
       inplay: e.r === 'X' ? 1 : 0, ev: e.r === 'X' && fin(e.ev) ? e.ev : NaN, la: e.r === 'X' && fin(e.la) ? e.la : NaN,
       pa: pa ? 1 : 0, k: pa && pa.res === 'K' ? 1 : 0, bb: pa && pa.res === 'BB' ? 1 : 0
@@ -143,8 +144,8 @@ function perPitcher(rows) { // season:pitcher -> { type -> { n, v, ivb, hb, ext 
   for (const r of rows) {
     const key = r.y + ':' + r.pid; let m = M.get(key); if (!m) { m = {}; M.set(key, m); }
     for (const t of [r.type].concat(FBT.includes(r.type) ? ['FB'] : [])) {
-      const c = m[t] || (m[t] = { n: 0, v: 0, ivb: 0, hb: 0, rpm: 0, ext: 0, rz: 0, rx: 0, perc: 0, ang: r.ang });
-      c.n++; c.v += r.v; c.ivb += r.ivb; c.hb += r.hb; c.rpm += r.rpm; c.ext += r.ext; c.rz += r.rz; c.rx += r.rx; c.perc += r.perc;
+      const c = m[t] || (m[t] = { n: 0, v: 0, ivb: 0, hb: 0, rpm: 0, ext: 0, rz: 0, rx: 0, perc: 0, vaa: 0, haa: 0, ang: r.ang });
+      c.n++; c.v += r.v; c.ivb += r.ivb; c.hb += r.hb; c.rpm += r.rpm; c.ext += r.ext; c.rz += r.rz; c.rx += r.rx; c.perc += r.perc; c.vaa += r.vaa; c.haa += r.haa;
     }
   }
   return M;
@@ -197,8 +198,7 @@ function ladders(run) {
       const id = 'L1.movement.' + f + '_' + t, T = LEDGER.targets.find((x) => x.id === id);
       if (!T) continue;
       if (!has(t)) out.push(noType(id, T.stat.replace(/ \(100\+ pitches of the type\)/, ''), T, t));
-      else if (f === 'spd' || f === 'spin' || f === 'ivb' || f === 'hb') out.push(pctRow(id, T.stat.replace(/ \(100\+ pitches of the type\)/, ''), means(M, t, f === 'spd' ? 'v' : f === 'spin' ? 'rpm' : f), T));
-      else out.push(nbRow(id, T.stat.replace(/ \(100\+ pitches of the type\)/, ''), T));
+      else out.push(pctRow(id, T.stat.replace(/ \(100\+ pitches of the type\)/, ''), means(M, t, f === 'spd' ? 'v' : f === 'spin' ? 'rpm' : f), T));
     }
   }
   sec('Mastery: the per-pitcher spread of a type\'s break (R2.1c)');
@@ -217,6 +217,53 @@ function ladders(run) {
     out.push(ciRow('P3 ff_ride', 'four-seam induced vertical break against arm angle, r, per pitcher (docs/overhaul/briefs/P3.md; not in the ledger)', { b: xs.length > 2 ? S.corr(xs, ys) : NaN }, xs.length, 0.72, [0.62, 0.80]));
   }
   out.push(coors(rows, run.B3));
+  sec('Approach angle and ride (R2.1d)');
+  for (const r of approachRows(rows, run.B3)) out.push(r);
+  { // ground balls per batted ball against, per pitcher-season (100+ balls in play), and pop-ups per batter-season (100+)
+    const gb = new Map(), pu = new Map();
+    for (const r of rows) {
+      if (!r.inplay || !fin(r.la)) continue;
+      const a = gb.get(r.y + ':' + r.pid) || [0, 0]; a[0]++; if (r.la < 10) a[1]++; gb.set(r.y + ':' + r.pid, a);
+      const b = pu.get(r.y + ':' + r.bid) || [0, 0]; b[0]++; if (r.la > 50) b[1]++; pu.set(r.y + ':' + r.bid, b);
+    }
+    const sh = (M2) => [...M2.values()].filter((a) => a[0] >= MIN_TYPE).map((a) => 100 * a[1] / a[0]);
+    out.push(pctRow('L1.shape.gb', 'ground balls per batted ball against (GB %, under 10 deg), per pitcher-season with 100+ balls in play, %', sh(gb), target('L1.shape.gb')));
+    out.push(pctRow('L1.launch.popup', 'pop-ups (over 50 deg) per ball in play, per batter-season with 100+, %', sh(pu), target('L1.launch.popup')));
+  }
+  return out;
+}
+
+// X3's approach-angle table (docs/overhaul/briefs/X3.md; not in the ledger): four-seamers up (the upper third of the zone and above)
+// and sinkers down (the lower third and below), VAA terciles within height bands of a tenth of the zone (height-controlled), whiff
+// per swing and pop-ups (over 50 deg) per ball in play, MLB 2025. Each tercile within 25% of MLB's (oneRow), and the flat-minus-steep
+// gap the same way.
+function approachRows(rows, B3) {
+  const Z = B3.data.ZONE, out = [];
+  const X3 = { FF: { whiff: [23.1, 29.5, 32.8], popup: [10.8, 12.9, 14.5], up: true }, SI: { whiff: [18.7, 13.3, 13.8], popup: [1.3, 1.5, 2.6], up: false } };
+  for (const t of ['FF', 'SI']) {
+    const T = X3[t], band = new Map();
+    for (const r of rows) {
+      if (r.type !== t || !fin(r.vaa)) continue;
+      const h = (r.z - Z.bottom) / (Z.top - Z.bottom);
+      if (T.up ? h < 2 / 3 : h > 1 / 3) continue;
+      const k = Math.floor(h * 10); let b = band.get(k); if (!b) { b = []; band.set(k, b); } b.push(r);
+    }
+    const c = [0, 1, 2].map(() => ({ sw: 0, wh: 0, bip: 0, pu: 0 }));
+    for (const b of band.values()) {
+      if (b.length < 30) continue;
+      const q = S.quantiles(b.map((r) => r.vaa), [33.333, 66.667]);
+      for (const r of b) {
+        const i = r.vaa < q[33.333] ? 0 : r.vaa < q[66.667] ? 1 : 2, x = c[i];
+        x.sw += r.swing; x.wh += r.whiff; if (r.inplay && fin(r.la)) { x.bip++; if (r.la > 50) x.pu++; }
+      }
+    }
+    const nm = ['steep', 'middle', 'flat'], where = t === 'FF' ? 'four-seamers up' : 'sinkers down';
+    for (const [f, a, b] of [['whiff', 'wh', 'sw'], ['popup', 'pu', 'bip']]) {
+      const e = c.map((x) => 100 * x[a] / x[b]);
+      for (let i = 0; i < 3; i++) out.push(oneRow('X3 ' + t + '_' + f + '_' + nm[i], where + ', ' + nm[i] + ' VAA (height-controlled): ' + (f === 'whiff' ? 'whiff per swing' : 'pop-ups per ball in play') + ', % (docs/overhaul/briefs/X3.md; not in the ledger)', e[i], c[i][b], T[f][i], null));
+      out.push(oneRow('X3 ' + t + '_' + f + '_gap', where + ': flat minus steep, points', e[2] - e[0], c[0][b] + c[2][b], T[f][2] - T[f][0], null));
+    }
+  }
   return out;
 }
 
