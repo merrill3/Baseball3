@@ -56,7 +56,7 @@ Every packet ends green on `node tools/test.js`, `node tools/gametest.js 1000 7`
 
 ### R2.1e The pitch card and the Library
 - The player page's arsenal: each pitch's speed, rpm and break (Ride / Break / Gyro as the pitch's shape coordinates, derived), Mastery; the pitcher's Spin, Extension and Arm Slot (shown as the slot's name and angle). The Stuff grade waits for R2.4.
-- **The movement chart** (owner's choice, Dec 12, after Baseball Savant's movement profile; our own design, not Savant's look): on the pitcher's page, each pitch's induced vertical and horizontal break, a dot per pitch type (or a small cloud from a season's sample) against a shaded mark for that type's league average, from the catcher's view, both hands drawn the same way Savant does (toward 1B / toward 3B labelled); the arm angle beside it. Readable at 390 px wide; in the player-page check at both sizes.
+- **The movement chart** (owner's choice, Dec 12, after Baseball Savant's movement profile; our own design, not Savant's look): on the pitcher's page, each pitch's induced vertical and horizontal break, a dot per pitch type (or a small cloud from a season's sample) against a shaded mark for that type's league average, **circular** (owner's choice, Dec 12: rings at 6, 12, 18 and 24 in, crosshairs through the center, more rise up and more drop down), from the catcher's view, both hands drawn the same way Savant does (toward 1B / toward 3B labelled); the arm angle beside it. Readable at 390 px wide; in the player-page check at both sizes.
 - Library pages: Spin, Extension, Arm Slot and Mastery go from "inert" to what they do; Movement as the rollup.
 - The player-page check (R2.0d's) extended to the pitch card.
 
