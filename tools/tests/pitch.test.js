@@ -20,7 +20,8 @@ function setup(opts, seed) {
   if (opts.bats) b.bats = opts.bats;
   if (opts.throws) p.throws = opts.throws;
   if (opts.bat) b.sim = { bat: opts.bat };
-  if (opts.pit) p.sim = { pit: opts.pit };
+  // R2.1f: each throw's break scatter off unless a test asks for it (tools/tests/scatter.test.js checks it), so these tests see one mechanism.
+  p.sim = { pit: Object.assign({ scat: {} }, opts.pit || {}) };
   if (opts.fld) c.sim = { fld: opts.fld };
   const g = B3.game.create(Object.assign(t, { type: 'regular', rng: B3.rng.create(seed || 'pitch test') }));
   return { B3, g };
@@ -288,8 +289,9 @@ module.exports = function (t) {
     // (R2.0c: Deception's mirror assertion, pit.deception 2.5 against a read of 0.5, is deleted: the hook is pinned at 1 and
     // R2.3 brings the read against movement back. The neutral hook changes nothing:)
     near(e({ bat: { recognition: 0.5 }, pit: { deception: 1 } }).mean, e({ bat: { recognition: 0.5 } }).mean, 1e-9, 'the neutral deception hook');
-    assert.ok(e({ bat: { recognition: 0.5 } }).mean > e({ bat: { recognition: 0.95 } }).mean + 0.5, 'an unread curve leaves the bat over the ball');
-    assert.ok(e({}, false).mean > 2 && e({}, true).mean === 0, 'the whole surprise on an unread pitch, none on a read one');
+    // (An average curve, his own draws off: R2.1f's re-drawn own draws flattened this pitcher's.)
+    assert.ok(e({ bat: { recognition: 0.5 }, pit: { resid: {} } }).mean > e({ bat: { recognition: 0.95 }, pit: { resid: {} } }).mean + 0.5, 'an unread curve leaves the bat over the ball');
+    assert.ok(e({ pit: { resid: {} } }, false).mean > 2 && e({ pit: { resid: {} } }, true).mean === 0, 'the whole surprise on an unread pitch, none on a read one');
     const whiff = (rec) => rate(trial(setup({ bat: { recognition: rec } }), CU, 'cpu'), (x) => x.r.r === 'S');
     assert.ok(whiff(0.4) > whiff(0.95) + 0.05, 'whiffs on curves fall with Recognition');
     // An unread change-up makes a CPU hitter early.

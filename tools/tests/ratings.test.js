@@ -52,8 +52,9 @@ const NEUTRAL_PIT = { deception: 1, soft: 0.91, aim: 0 }; // the engine's pinned
 const LIVE_NOW = (k) => CONTRACT[k].live === 'R2.0b' || CONTRACT[k].live === 'R2.1b' || CONTRACT[k].live === 'R2.1c';
 // R2.1b: a pitcher's spot on the rubber comes from his id (B3.ratings, rubberZ), so pit.relX differs between players with the same
 // ratings; the placeholder comparisons below leave it out (the contract test steps one player's keys, so it checks relX there).
-// R2.1c: his own draws per pitch type (pit.resid) come from his id the same way.
-const BY_ID = ['relX', 'resid'];
+// R2.1c: his own draws per pitch type (pit.resid) come from his id the same way. R2.1f: pit.scat, Mastery's scatter multiplier
+// per pitch type (B3.tune.scatterOf), exists only for a rated pitcher's arsenal (the placeholder has no pitches to scatter).
+const BY_ID = ['relX', 'resid', 'scat'];
 // A side's hooks flattened, one level of objects deep ('pit.q.SL'), so a per-type hook is checked type by type.
 const flat = (inp, sides) => {
   const o = {};
@@ -108,7 +109,7 @@ module.exports = function (t) {
         const b = pit ? base : baseH;
         const fi = flat(inp), fb = flat(b);
         for (const hk in fi) {
-          if (hk.startsWith('pit.resid.')) continue; // from his id (BY_ID)
+          if (hk.startsWith('pit.resid.') || hk.startsWith('pit.scat.')) continue; // from his id, or Mastery's scatter (BY_ID)
           const d = JSON.stringify(fi[hk]) === JSON.stringify(fb[hk]) ? 0 : Math.sign(fi[hk] - fb[hk]);
           const want = own[k][hk] ? own[k][hk] * Math.sign(at - mid) : 0;
           assert.strictEqual(d, want, k + ' at ' + at + ' moved ' + hk + ' by sign ' + d);

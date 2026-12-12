@@ -23,6 +23,8 @@ function setup(opts, seed) {
   if (opts.agg) b.tendencies.aggressiveness = { Patient: 35, Balanced: 50, Aggressive: 65 }[opts.agg];
   if (opts.arsenal) Object.assign(p.arsenal, opts.arsenal);
   if (opts.bats) b.bats = opts.bats;
+  // R2.1f: each throw's break scatter off unless a test asks for it (tools/tests/scatter.test.js checks it), so these tests see one mechanism.
+  if (!opts.scatter) p.sim = Object.assign({}, p.sim, { pit: Object.assign({ scat: {} }, p.sim && p.sim.pit) });
   const g = B3.game.create(Object.assign(t, { type: 'regular', rng: B3.rng.create(seed || 'manager test') }));
   return { B3, g };
 }
