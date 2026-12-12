@@ -17,7 +17,7 @@
 
 ## 2. The packets
 
-All run as **Claude Code sessions** from `claude/optimistic-rubin-5osy34`, each on its own branch; the architect reviews and merges each. Order: **a → b → c → (d ∥ e)**.
+All run as **Claude Code sessions** from `claude/optimistic-rubin-5osy34`, each on its own branch; the architect reviews and merges each. Order: **a → b → c → (d ∥ e) → f → g** (f and g added Dec 12, owner's choice).
 
 | Packet | Model, effort | Depends on | What |
 |---|---|---|---|
@@ -60,6 +60,23 @@ Every packet ends green on `node tools/test.js`, `node tools/gametest.js 1000 7`
 - **The movement chart** (owner's choice, Dec 12, after Baseball Savant's movement profile; our own design, not Savant's look): on the pitcher's page, each pitch's induced vertical and horizontal break, a dot per pitch type (or a small cloud from a season's sample) against a shaded mark for that type's league average, **circular** (owner's choice, Dec 12: rings at 6, 12, 18 and 24 in, crosshairs through the center, more rise up and more drop down), from the catcher's view, both hands drawn the same way Savant does (toward 1B / toward 3B labelled); the arm angle beside it. Readable at 390 px wide; in the player-page check at both sizes.
 - Library pages: Spin, Extension, Arm Slot and Mastery go from "inert" to what they do; Movement as the rollup.
 - The player-page check (R2.0d's) extended to the pitch card.
+
+### R2.1f Pitch-to-pitch break scatter (Opus, high; after d; owner's choice, Dec 12)
+- Today every throw of a pitcher's pitch type breaks exactly the same (only speed varies). In MLB the same pitch from the same pitcher varies about 1.5–2 in from throw to throw: the hung slider and the perfect one.
+- Each throw draws its own break scatter (vertical and horizontal, per type), sized to MLB's within-pitcher, within-type spread from the Phase 1 Statcast cache (new ladder rows in `tools/pitchladder.js`, with n). Because R2.1d makes outcomes read the thrown break, a hanger plays as one: check that the run value of a pitch's worst-breaking tenth against its best is in MLB's direction and size (a target from the cache, or said so if it can't be measured).
+- Mastery may tighten the scatter (a polished pitch repeats); only if the cache shows pitchers differ in it consistently (split halves), else one league scatter per type.
+- `B3.pitchCard` gets a season's sample of thrown pitches per type for the chart (computed, not saved).
+- Gates as every R2.1 packet; runs 4.3–4.6.
+
+### R2.1g The movement chart's look (Sonnet, medium; after f; owner's choice, Dec 12: "make it look as good as Savant's", in Diamond Dash's own style, not a copy)
+- **Clouds:** f's sample, one small dot per pitch (about 30–60 a type), translucent, in the type's color, no pitch-code labels on the chart.
+- **Bigger:** the chart fills the card's width on a phone and about 480 px on a desktop.
+- **Rings:** solid at 12 and 24 in, dashed at 6 and 18, inch labels with ″ along the horizontal axis on both sides and the vertical axis; no label overlapping another (today "24 in" hits "More rise" and a dot hides "12").
+- **League areas:** a fine diagonal hatch in the type's color (an SVG pattern) instead of flat shading; no outline, no center point (owner's choice).
+- **Direction line** across the top ("◄ Toward 3B · Toward 1B ►", catcher's view), More rise / More drop at the left edge.
+- **The arm angle** as a small inset in the chart's lower corner, not a separate figure.
+- **A legend under the chart replacing the wide table on a phone:** one column a pitch: its color pill, name, usage %, mph and the league average for its type; rpm, Ride, Break, Gyro and Mastery one tap deeper (the full table stays on a desktop).
+- Diamond Dash's palette and type (the paper pages), light and dark. Player-page check at both sizes plus a screenshot each for the owner.
 
 ## 3. The architect's review after R2.1
 The ladders' before-and-after table; runs 4.3–4.6; the contract matches; backlog item 6 closed; the owner pinged at the milestone before R2.2.

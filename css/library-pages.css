@@ -148,3 +148,46 @@ a.lp-q:hover { border-color: var(--accent); color: var(--accent); }
 .lp-zt.dark { fill: var(--accent-ink); }
 .lp-zbox { fill: none; stroke: var(--paper-ink); stroke-width: 2; }
 .lp-zplate { fill: var(--paper-2); stroke: var(--paper-soft); stroke-width: 1; }
+
+/* The pitch card (R2.1e; js/ui/library-pages.js pitchCard; Claude's default look). Each pitch type's color is its own, the same
+   in light and dark (mid tones that read on both papers); the chart's lines use the shared tokens. */
+.lp-pc-FF { --pc: #d4503e; } .lp-pc-SI { --pc: #e0892b; } .lp-pc-FC { --pc: #9b6b3c; } .lp-pc-SL { --pc: #3a8bd6; }
+.lp-pc-CU { --pc: #7d62d4; } .lp-pc-CH { --pc: #2f9e68; } .lp-pc-FS { --pc: #1a9ea3; }
+.lp-pc { margin-bottom: 12px; }
+.lp-pc-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; margin: 0 0 10px; }
+.lp-pc-fact dt { font-size: 13px; }
+.lp-pc-fact dd { margin: 2px 0 0; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.lp-pc-sub { font-size: 12.5px; font-weight: 600; color: var(--paper-soft); }
+.lp-pc-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; background: var(--pc); vertical-align: 0; }
+.table.lp-pt { font-size: 14px; }
+.table.lp-pt th, .table.lp-pt td { padding: 7px 6px; font-variant-numeric: tabular-nums; }
+.table.lp-pt th:first-child, .table.lp-pt td:first-child { padding-left: 2px; }
+.table.lp-pt tbody tr:last-child > * { border-bottom: none; }
+.lp-pt-n { white-space: nowrap; font-weight: 700; }
+.lp-pt-m { font-weight: 800; }
+.lp-mv { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 20px; margin-top: 10px; }
+.lp-mv figure { margin: 0; }
+.lp-mv-chart { flex: 1 1 280px; max-width: 360px; }
+.lp-mv-svg { display: block; width: 100%; height: auto; }
+.lp-mv-bg { fill: var(--paper-2); }
+.lp-mv-ring { fill: none; stroke: var(--paper-line); stroke-width: 1; }
+.lp-mv-axis { stroke: var(--paper-soft); stroke-width: 1; opacity: 0.6; }
+.lp-mv-rt { font-size: 10px; fill: var(--paper-soft); font-variant-numeric: tabular-nums; }
+.lp-mv-lab { font-size: 11.5px; font-weight: 700; fill: var(--paper-soft); }
+.lp-mv-lab.mid { text-anchor: middle; }
+.lp-mv-lab.end, .lp-mv-code.end { text-anchor: end; }
+.lp-mv-lg { fill: var(--pc); fill-opacity: 0.16; stroke: none; } /* owner's choice, Dec 12: a soft league shading, no outline and no center point */
+.lp-mv-dot { fill: var(--pc); stroke: var(--card); stroke-width: 2; }
+.lp-mv-code { font-size: 12px; font-weight: 850; fill: var(--paper-ink); }
+.lp-mv-arm { flex: 0 0 auto; width: 140px; }
+.lp-arm-svg { display: block; width: 140px; height: auto; }
+.lp-arm-arc { fill: none; stroke: var(--paper-line); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.lp-arm-line { stroke: var(--paper-ink); stroke-width: 4; stroke-linecap: round; }
+.lp-arm-ball { fill: var(--accent); }
+.lp-arm-pivot { fill: var(--paper-ink); }
+.lp-mv-arm-t { margin-top: 4px; font-size: 13px; font-weight: 750; text-align: center; }
+@media (max-width: 759px) {
+  .lp-pc-facts { gap: 6px 10px; }
+  .lp-pc-fact dd { font-size: 15px; }
+  .lp-mv-chart { flex-basis: 100%; max-width: none; }
+}

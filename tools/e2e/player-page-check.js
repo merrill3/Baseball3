@@ -2,7 +2,8 @@
 // (docs/look/library/data.js), finds one hitter and one pitcher, opens each player's page at 1280x800 and 390x844 and checks:
 // no console errors, no sideways scroll, the new ratings are shown (hitter: Barrel and Vision; pitcher: Spin, Extension,
 // Craftiness, Arm slot, a Mastery bar for every pitch), the retired ones are not (Timing, Deception, Aim, Zone intent,
-// Contact, Recognition, "grade"), and the pitchers' ratings list has the new columns.
+// Contact, Recognition, "grade"), and the pitchers' ratings list has the new columns. R2.1e: the pitch card (its numbers, the
+// circular movement chart with a dot and a league mark a pitch and four rings, the arm angle, the chart's width at both sizes).
 // Usage: node tools/e2e/player-page-check.js
 'use strict';
 const path = require('path');
@@ -54,6 +55,21 @@ const RETIRED = /^(Timing|Deception|Aim|Zone intent|Contact|Recognition|Grade)$/
         const n = await page.evaluate(() => document.querySelectorAll('.lp-a .bar, .lp-a [role="meter"], .lp-a progress').length);
         if (!/Pitches/.test(r.text)) bad(tag + ': no per-pitch list');
         void n;
+        // The pitch card (R2.1e): its numbers, the circular movement chart (a dot and a league mark a pitch, four rings), the arm
+        // angle, and the chart readable on the page: at least 280 px wide on a phone, inside the window.
+        for (const w of ['Pitch card', 'Ride', 'Break', 'Gyro', 'rpm', 'Toward 1B', 'Toward 3B', 'More rise', 'More drop']) if (!r.text.toLowerCase().includes(w.toLowerCase())) bad(tag + ': pitch card missing "' + w + '"');
+        const pc = await page.evaluate((pid) => {
+          const F = B3.franchise.get(), p = B3.library.player(F.league, F.season, pid);
+          const svg = document.querySelector('.lp-pc .lp-mv-svg'), b = svg ? svg.getBoundingClientRect() : null;
+          return { want: p && p.p.pitches ? p.p.pitches.length : 0, dots: document.querySelectorAll('.lp-pc .lp-mv-dot').length,
+            marks: document.querySelectorAll('.lp-pc .lp-mv-lg').length, rings: document.querySelectorAll('.lp-pc .lp-mv-ring').length,
+            rows: document.querySelectorAll('.lp-pc .lp-pt tbody tr').length, arm: !!document.querySelector('.lp-pc .lp-arm-svg'),
+            w: b ? b.width : 0, right: b ? b.right : 0, vw: window.innerWidth };
+        }, id);
+        if (!pc.want || pc.dots !== pc.want || pc.marks !== pc.want || pc.rows !== pc.want) bad(tag + ': pitch card ' + JSON.stringify(pc));
+        if (pc.rings !== 4) bad(tag + ': the chart has ' + pc.rings + ' rings, not 4');
+        if (!pc.arm) bad(tag + ': no arm angle drawing');
+        if (pc.w < (size.name === 'phone' ? 280 : 260) || pc.right > pc.vw + 0.5) bad(tag + ': the chart is ' + Math.round(pc.w) + ' px wide, right edge ' + Math.round(pc.right));
       }
     }
     await page.evaluate(() => { location.hash = '#/library/players/ratings/pitchers'; });
