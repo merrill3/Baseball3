@@ -1,0 +1,744 @@
+{
+ "meta": {
+  "seed": "1",
+  "seasons": 2,
+  "games": 4860,
+  "batters": 691,
+  "links": "both",
+  "bad": {
+   "align": 0,
+   "rv": 83
+  },
+  "seconds": 393
+ },
+ "counts": {
+  "pass": 42,
+  "miss": 25,
+  "nb": 6
+ },
+ "rows": [
+  {
+   "section": "B1: the batter ladders (batter-seasons, B1's filter: 250+ PA or 300+ competitive swings)"
+  },
+  {
+   "id": "L1.contact.zone_contact",
+   "stat": "zone contact, %",
+   "mlb": "74.33 / 79.8 / 83.41 / 86.86 / 91.28",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "72.54 / 79.29 / 83.51 / 86.62 / 91.36  (width 1.11x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.contact.whiff",
+   "stat": "whiffs per swing, %",
+   "mlb": "14.67 / 20.8 / 25 / 29.47 / 34.65",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "16.1 / 21.93 / 25.43 / 29.6 / 36.91  (width 1.04x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.contact.fb_whiff",
+   "stat": "whiffs per swing at fastballs and the rest (not off-speed), %",
+   "mlb": "9.57 / 15.29 / 19.55 / 23.43 / 29.83",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "11.54 / 17.28 / 21.26 / 25.64 / 33.6  (width 1.09x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.vision.off_whiff",
+   "stat": "whiffs per swing at off-speed, %",
+   "mlb": "19.31 / 26.61 / 32.07 / 37.37 / 43.82",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "21.04 / 27.4 / 31.56 / 37.26 / 44.76  (width 0.97x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.vision.brk_whiff",
+   "stat": "whiffs per swing at breaking balls, %",
+   "mlb": "19.01 / 26.83 / 32.16 / 37.25 / 43.91",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "20.34 / 27.81 / 32.12 / 37.67 / 45.49  (width 1.01x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.bat_speed",
+   "stat": "mean bat speed, competitive swings, mph",
+   "mlb": "67.3 / 69.98 / 71.73 / 73.46 / 76.07",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "67.45 / 70.47 / 71.79 / 73.29 / 76.41  (width 1.02x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.bat_speed_p90",
+   "stat": "90th-percentile bat speed, mph",
+   "mlb": "72 / 74.5 / 76.5 / 78 / 81",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "72 / 75 / 76.5 / 78 / 81  (width 1x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.ev",
+   "stat": "mean exit speed, balls in play, mph",
+   "mlb": "83.62 / 86.75 / 88.59 / 90.28 / 92.63",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "85.73 / 87.82 / 89.11 / 90.23 / 92.47  (width 0.75x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.ev_p90",
+   "stat": "90th-percentile exit speed, mph",
+   "mlb": "100 / 103 / 104 / 106 / 109",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "101 / 103 / 105 / 106 / 108  (width 0.78x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.maxev",
+   "stat": "mean of max(EV, 88), mph",
+   "mlb": "91.88 / 93.11 / 94.07 / 95.06 / 96.64",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "92.21 / 93.44 / 94.18 / 94.91 / 96.28  (width 0.86x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.blast",
+   "stat": "blasts per contact, %",
+   "mlb": "5.86 / 10.2 / 13.13 / 16.57 / 21.41",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "7.48 / 10.84 / 13.08 / 15.09 / 19.5  (width 0.77x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.swing_path.la",
+   "stat": "mean launch angle, deg",
+   "mlb": "5.56 / 10.44 / 13.38 / 16.49 / 20.99",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "7.07 / 10.89 / 13.8 / 16.51 / 20.33  (width 0.86x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.launch.la_sd",
+   "stat": "launch-angle spread (SD), deg",
+   "mlb": "24.91 / 27.04 / 28.45 / 29.86 / 32.09",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "21.91 / 25.11 / 27.15 / 29.48 / 32.79  (width 1.52x)",
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.launch.vwe_sd",
+   "stat": "vertical where-error: SD of LA less attack angle, deg [engine plane: SWING.attack + pathLA x Swing Path, one per hitter; so it equals the LA spread]",
+   "mlb": "23.79 / 26.11 / 27.63 / 29.02 / 31.52",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "21.91 / 25.11 / 27.15 / 29.48 / 32.79  (width 1.41x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.launch.popup",
+   "stat": "pop-ups per ball in play, %",
+   "mlb": "2.98 / 5.07 / 6.94 / 9.08 / 12.5",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "3.99 / 6.83 / 9.2 / 11.73 / 15.47  (width 1.21x)",
+   "verdict": "miss"
+  },
+  {
+   "id": "B1.json gb",
+   "stat": "ground balls per ball in play, % (out/B1.json's pooled ladder)",
+   "mlb": "31.75 / 37.28 / 41.67 / 46.08 / 51.48",
+   "mlb_n": 362,
+   "n": 691,
+   "engine": "36.03 / 41.96 / 46.86 / 51.75 / 57.99  (width 1.11x)",
+   "verdict": "miss"
+  },
+  {
+   "id": "B1.json sweet",
+   "stat": "sweet spot (LA 8-32) per ball in play, % (out/B1.json's pooled ladder)",
+   "mlb": "30.1 / 33.57 / 35.79 / 38.21 / 42.08",
+   "mlb_n": 362,
+   "n": 691,
+   "engine": "28.38 / 32.58 / 35.41 / 38.6 / 43.74  (width 1.28x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.swing_path.pull",
+   "stat": "pull per ball in play, %",
+   "mlb": "29.93 / 35.82 / 39.74 / 44.11 / 50",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "29.8 / 33.33 / 36 / 38.75 / 42.89  (width 0.65x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.discipline.chase",
+   "stat": "chase (swings out of the zone), %",
+   "mlb": "19.98 / 24.98 / 29 / 33.03 / 39.56",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "20.71 / 25.05 / 28.64 / 32.17 / 39.16  (width 0.94x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.aggressiveness.zone_swing",
+   "stat": "zone swing, %",
+   "mlb": "57.86 / 63.79 / 67.38 / 71.08 / 76.52",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "59.03 / 63.89 / 68.7 / 72.78 / 79.17  (width 1.08x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.vision.gap",
+   "stat": "off-speed chase less fastball chase, pts",
+   "mlb": "-3.19 / 2.58 / 6.94 / 11.13 / 16.82",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "-6.81 / -2.53 / 1.09 / 4.59 / 10.54  (width 0.87x)",
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.discipline.swing_take",
+   "stat": "swing/take value, runs per 100 pitches [scored with MLB 2025's run value by count and result]",
+   "mlb": "-1.41 / -0.58 / -0.06 / 0.48 / 1.14",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "-1.08 / -0.34 / 0.11 / 0.61 / 1.31  (width 0.94x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.swing_path.attack_angle",
+   "stat": "mean attack angle, deg [engine plane: SWING.attack + pathLA x Swing Path, one per hitter]",
+   "mlb": "4.26 / 7.77 / 9.84 / 12.22 / 15.76",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "8.55 / 12.25 / 12.25 / 15.95 / 15.95  (width 0.64x)",
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.launch.aa_sd",
+   "stat": "attack-angle spread within a hitter, deg",
+   "mlb": "7.67 / 8.8 / 9.67 / 10.62 / 11.89",
+   "n": 0,
+   "engine": "not built (one plane per hitter)",
+   "verdict": "not built"
+  },
+  {
+   "id": "L1.launch.ideal_aa",
+   "stat": "share of swings with attack angle 5-20, %",
+   "mlb": "38.16 / 45.82 / 50.84 / 56.26 / 63.79",
+   "n": 0,
+   "engine": "not built (one plane per hitter)",
+   "verdict": "not built"
+  },
+  {
+   "id": "L1.contact.miss_dist",
+   "stat": "miss distance on whiffs, in",
+   "mlb": "1.92 / 2.61 / 3.05 / 3.52 / 4.28",
+   "n": 0,
+   "engine": "not built (no bat-to-ball distance)",
+   "verdict": "not built"
+  },
+  {
+   "id": "L1.contact.lateral_sd",
+   "stat": "lateral contact point SD, in",
+   "mlb": "5.68 / 6.05 / 6.35 / 6.64 / 7.06",
+   "n": 0,
+   "engine": "not built (no lateral contact point)",
+   "verdict": "not built"
+  },
+  {
+   "section": "Exit speed by batted-ball type (R2.2d2; MLB: Statcast 2024-2026, every ball in play, the architect's cache, state.md 176)"
+  },
+  {
+   "id": "R2.2d2 ev.la under 10",
+   "stat": "mean exit speed, launch angle under 10 deg, mph (pass within 1)",
+   "mlb": "86.5",
+   "n": 117257,
+   "engine": "88.08",
+   "verdict": "miss"
+  },
+  {
+   "id": "R2.2d2 ev.la 10-25",
+   "stat": "mean exit speed, launch angle 10-25 deg, mph (pass within 1)",
+   "mlb": "93.4",
+   "n": 59938,
+   "engine": "92.52",
+   "verdict": "pass"
+  },
+  {
+   "id": "R2.2d2 ev.la 25-50",
+   "stat": "mean exit speed, launch angle 25-50 deg, mph (pass within 1)",
+   "mlb": "90",
+   "n": 48718,
+   "engine": "91.03",
+   "verdict": "miss"
+  },
+  {
+   "id": "R2.2d2 ev.la over 50",
+   "stat": "mean exit speed, launch angle over 50 deg, mph (pass within 1)",
+   "mlb": "82",
+   "n": 23104,
+   "engine": "80.47",
+   "verdict": "miss"
+  },
+  {
+   "id": "R2.2d2 ev.type ground_ball",
+   "stat": "mean exit speed, ground balls (Statcast's bb_type; engine: its launch-angle band), mph",
+   "mlb": "84.9",
+   "n": 117257,
+   "engine": "88.08 (3.18)",
+   "verdict": "info"
+  },
+  {
+   "id": "R2.2d2 ev.type line_drive",
+   "stat": "mean exit speed, line drives (Statcast's bb_type; engine: its launch-angle band), mph",
+   "mlb": "93.8",
+   "n": 59938,
+   "engine": "92.52 (-1.28)",
+   "verdict": "info"
+  },
+  {
+   "id": "R2.2d2 ev.type fly_ball",
+   "stat": "mean exit speed, fly balls (Statcast's bb_type; engine: its launch-angle band), mph",
+   "mlb": "92.1",
+   "n": 48831,
+   "engine": "91.02 (-1.08)",
+   "verdict": "info"
+  },
+  {
+   "id": "R2.2d2 ev.type popup",
+   "stat": "mean exit speed, pop-ups (Statcast's bb_type; engine: its launch-angle band), mph",
+   "mlb": "76.9",
+   "n": 22991,
+   "engine": "80.44 (3.54)",
+   "verdict": "info"
+  },
+  {
+   "id": "R2.2d2 ev.fb_minus_gb",
+   "stat": "fly balls' edge over ground balls, mph (by type; by band MLB 3.5)",
+   "mlb": "7.2",
+   "n": 249017,
+   "engine": "2.94",
+   "verdict": "info"
+  },
+  {
+   "id": "R2.2d2 la.shares",
+   "stat": "shares of balls in play by band, under 10 / 10-25 / 25-50 / over 50, % (MLB: by type, as the architect listed them)",
+   "mlb": "43.8 / 22 / 23.8 / 10.4",
+   "n": 249017,
+   "engine": "47.09 / 24.07 / 19.56 / 9.28",
+   "verdict": "info"
+  },
+  {
+   "id": "R2.2d2 la.over50",
+   "stat": "balls in play over 50 deg, % (pass within 1.5 points; beside L1.launch.popup, Statcast's bb_type pop-up)",
+   "mlb": "10.4",
+   "n": 249017,
+   "engine": "9.28",
+   "verdict": "pass"
+  },
+  {
+   "id": "R2.2d2 la.p90",
+   "stat": "the league's 90th-percentile launch angle, deg (pass within 2)",
+   "mlb": "51",
+   "n": 249017,
+   "engine": "48.1",
+   "verdict": "miss"
+  },
+  {
+   "section": "Squared-up"
+  },
+  {
+   "id": "L1.contact.sq_contact",
+   "stat": "squared-up per contact, Savant's way (plate speed, fouls counted), %",
+   "mlb": "25.99 / 29.9 / 32.63 / 35.42 / 39.74",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "28.12 / 31.56 / 33.92 / 36.41 / 41.07  (width 0.94x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.timing.sq_contact",
+   "stat": "squared-up per tracked contact, B1's way (release speed), %",
+   "mlb": "33.82 / 38.85 / 42.62 / 46.32 / 52.25",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "33.99 / 37.93 / 40.69 / 43.47 / 48.71  (width 0.8x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.timing.sq_swing",
+   "stat": "squared-up contacts per competitive swing, %",
+   "mlb": "21.9 / 26.25 / 30.08 / 34.12 / 41.34",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "22.86 / 27.64 / 31.28 / 34.62 / 41.01  (width 0.93x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "G-SQ residual",
+   "stat": "squared-up's residual after bat speed, zone contact, vwe_sd, timing_sd and depth (B2's model on the engine's columns), split-half SB, mean of seasons",
+   "mlb": "0.509 [0.397, 0.603]",
+   "mlb_n": 362,
+   "engine": "0.254 [0.017, 0.452]",
+   "n": 691,
+   "verdict": "miss"
+  },
+  {
+   "id": "G-SQ worth",
+   "stat": "+-1 SD of that residual in runs per 600 PA (engine: the same season; MLB: the next)",
+   "mlb": "2.267 [0.291, 4.395]",
+   "mlb_n": 264,
+   "engine": "2.748",
+   "n": 658,
+   "verdict": "pass"
+  },
+  {
+   "section": "Timing (engine depth: 29.2 in less timing ms x plate speed)"
+  },
+  {
+   "id": "L1.timing.depth_mean",
+   "stat": "mean contact depth, in [the league level is MLB's by construction; the spread is the engine's]",
+   "mlb": "23.83 / 27.03 / 29.2 / 31.31 / 34.76",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "23.57 / 27.68 / 30.19 / 32.71 / 36.07  (width 1.14x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.timing.timing_sd",
+   "stat": "timing consistency: SD of depth after location, speed and type, in",
+   "mlb": "6.33 / 6.79 / 7.11 / 7.5 / 8.14",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "25.18 / 26.56 / 27.46 / 28.3 / 29.85  (width 2.58x)",
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.timing.timing_sd relative",
+   "stat": "timing consistency relative to the median hitter's (each hitter's timing_sd / the median)",
+   "mlb": "0.89 / 0.95 / 1 / 1.05 / 1.14",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "0.92 / 0.97 / 1 / 1.03 / 1.09  (width 0.67x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "R2.2c hidden timing draw",
+   "stat": "each hitter's hidden early / late lean and consistency (B3.tune.TIMING; worth: node tools/timingdraw.js, gate +-1 run per 600 PA)",
+   "mlb": "spec 6.1",
+   "n": 0,
+   "engine": "lean 2.5 ms SD, consistency 0.045 (SD of its log); depth and consistency rows above",
+   "verdict": "info"
+  },
+  {
+   "section": "B3: Raw Power's costs (engine seasons pooled, B3's code)"
+  },
+  {
+   "id": "L1.raw_power.effort.whiff",
+   "stat": "effort: within-batter whiff, adjusted (per SD of the swing's bat speed)",
+   "mlb": "0.48 [0.197, 0.762]",
+   "mlb_n": null,
+   "engine": "0.654 [0.557, 0.757]",
+   "n": 689,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.effort.sq_timed",
+   "stat": "effort: within-batter squared-up, depth held (per SD)",
+   "mlb": "-0.784 [-1.108, -0.458]",
+   "mlb_n": 362,
+   "engine": "-2.914 [-3.065, -2.767]",
+   "n": 689,
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.raw_power.effort.ev",
+   "stat": "effort: within-batter exit speed, adjusted (per mph of the swing's bat speed)",
+   "mlb": "0.616 [0.588, 0.645]",
+   "mlb_n": null,
+   "engine": "0.629 [0.611, 0.646]",
+   "n": 689,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.speedCost.whiff",
+   "stat": "speedCost: across hitters, whiff % (per mph of mean bat speed)",
+   "mlb": "1.369 [1.183, 1.566]",
+   "mlb_n": null,
+   "engine": "1.766 [1.63, 1.891]",
+   "n": 691,
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.raw_power.speedCost.zone_contact",
+   "stat": "speedCost: across hitters, zone contact % (per mph)",
+   "mlb": "-0.997 [-1.151, -0.834]",
+   "mlb_n": 362,
+   "engine": "-1.706 [-1.837, -1.582]",
+   "n": 691,
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.raw_power.speedCost.sq_contact",
+   "stat": "speedCost: across hitters, squared-up % (B1's way) (per mph)",
+   "mlb": "-1.561 [-1.715, -1.376]",
+   "mlb_n": 362,
+   "engine": "-1.292 [-1.402, -1.184]",
+   "n": 691,
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.raw_power.speedCost.la_sd",
+   "stat": "speedCost: across hitters, LA spread, attack angle held [engine plane: SWING.attack + pathLA x Swing Path, one per hitter] (per mph)",
+   "mlb": "0.089 [0.007, 0.165]",
+   "mlb_n": 362,
+   "engine": "0.133 [0.035, 0.229]",
+   "n": 691,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.speedCost.miss_dist",
+   "stat": "speedCost: across hitters, miss distance",
+   "mlb": "0.072 [0.049, 0.096]",
+   "n": 0,
+   "engine": "not built (no bat-to-ball distance)",
+   "verdict": "not built"
+  },
+  {
+   "id": "L1.raw_power.barrelCost.ev",
+   "stat": "barrelCost: across hitters, mean exit speed (per mph)",
+   "mlb": "0.645 [0.581, 0.719]",
+   "mlb_n": 362,
+   "engine": "0.628 [0.591, 0.666]",
+   "n": 691,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.barrelCost.ev_p90",
+   "stat": "barrelCost: across hitters, 90th-percentile exit speed (per mph)",
+   "mlb": "0.854 [0.804, 0.899]",
+   "mlb_n": 362,
+   "engine": "0.778 [0.751, 0.805]",
+   "n": 691,
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.raw_power.twoStrike.bat",
+   "stat": "twoStrike: bat speed, every swing, adjusted (per two strikes)",
+   "mlb": "-1.026 [-1.13, -0.923]",
+   "mlb_n": 362,
+   "engine": "-1.003 [-1.024, -0.984]",
+   "n": 689,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.twoStrike.whiff",
+   "stat": "twoStrike: whiff points, adjusted (per two strikes)",
+   "mlb": "-5.921 [-6.346, -5.524]",
+   "mlb_n": 362,
+   "engine": "-6.262 [-6.496, -6.031]",
+   "n": 689,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.twoStrike.ev",
+   "stat": "twoStrike: exit speed in play, adjusted (per two strikes)",
+   "mlb": "0.604 [0.372, 0.821]",
+   "mlb_n": 362,
+   "engine": "-0.916 [-1.035, -0.806]",
+   "n": 689,
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.raw_power.batSd",
+   "stat": "within-batter SD of competitive-swing bat speed, mph (300+ competitive swings)",
+   "mlb": "3.15 / 3.55 / 3.83 / 4.13 / 4.59",
+   "mlb_n": 362,
+   "engine": "3.14 / 3.24 / 3.3 / 3.36 / 3.46  (width 0.22x)",
+   "n": 689,
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.raw_power.batCap",
+   "stat": "a competitive swing's bat-speed z (own mean and SD): p1 / p5 / p50 / p95 / p99 (pass: p95 and p99 within 10%)",
+   "mlb": "-2.12 / -1.7 / 0.04 / 1.56 / 2.45",
+   "mlb_n": 261715,
+   "n": 595718,
+   "engine": "-1.82 / -1.49 / -0.07 / 1.77 / 2.5  (max 3.18)",
+   "verdict": "miss"
+  },
+  {
+   "section": "B4: tendencies (tiers 10 / 30 / 70 / 90)"
+  },
+  {
+   "id": "L1.aggressiveness.zone_swing.tiers",
+   "stat": "zone swing, %",
+   "mlb": "59.85 / 64.71 / 70.16 / 74.53",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "60.23 / 66.03 / 71.45 / 78.15  (width 1.22x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.aggressiveness.fp_swing.tiers",
+   "stat": "first-pitch swing, %",
+   "mlb": "20.82 / 27.2 / 36.47 / 42.25",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "19.16 / 28.75 / 34.82 / 46.56  (width 1.28x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.swing_path.la.tiers",
+   "stat": "mean launch angle, deg",
+   "mlb": "7.46 / 11.2 / 15.76 / 19.2",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "8.21 / 11.73 / 15.86 / 19.2  (width 0.94x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.swing_path.pull.tiers",
+   "stat": "pull, %",
+   "mlb": "32.46 / 36.72 / 43.12 / 47.86",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "31.03 / 33.95 / 38.11 / 41.22  (width 0.66x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.swing_path.attack_angle.tiers",
+   "stat": "mean attack angle, deg [engine plane: SWING.attack + pathLA x Swing Path, one per hitter]",
+   "mlb": "5.76 / 8.21 / 11.66 / 14.53",
+   "mlb_n": 1107,
+   "n": 691,
+   "engine": "8.55 / 12.25 / 12.25 / 15.95  (width 0.84x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "G-AGG",
+   "stat": "r of zone swing with chase, batter-seasons (GEN.aggLean's target)",
+   "mlb": "0.532 [0.451, 0.606]",
+   "mlb_n": 362,
+   "engine": "0.371 [0.307, 0.432]",
+   "n": 691,
+   "verdict": "miss"
+  },
+  {
+   "id": "B4-SWPATH C1 bat",
+   "stat": "Swing Path's worth: runs per 600 PA per SD of mean LA, middle bat-speed tercile (out/B4.json; R2.2e sizes Lift to about +3.8)",
+   "mlb": "3.79 [1.86, 5.81]",
+   "mlb_n": 368,
+   "engine": "-0.201 [-2.209, 1.917]",
+   "n": 229,
+   "verdict": "miss"
+  },
+  {
+   "id": "B4-SWPATH C1 sprint",
+   "stat": "the same, middle sprint tercile [engine: the Speed rating's middle tercile]",
+   "mlb": "3.9 [1.94, 5.81]",
+   "mlb_n": 362,
+   "engine": "0.01 [-2.289, 2.296]",
+   "n": 228,
+   "verdict": "miss"
+  },
+  {
+   "section": "Generation links (E2)"
+  },
+  {
+   "id": "L1.contact.zone_contact_x_bat_speed",
+   "stat": "r of zone contact with bat speed, batter-seasons",
+   "mlb": "-0.433 / -0.588 / -0.573 (2024 / 25 / 26)",
+   "n": 691,
+   "engine": "-0.75",
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.contact.zone_contact_x_bat_speed (links off)",
+   "stat": "r of zone contact with bat speed, batter-seasons (links off)",
+   "mlb": "-0.433 / -0.588 / -0.573 (2024 / 25 / 26)",
+   "n": 697,
+   "engine": "-0.544",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.speedCost.whiff (links off)",
+   "stat": "speedCost, links off: whiff % (per mph of mean bat speed)",
+   "mlb": "1.369 [1.183, 1.566]",
+   "mlb_n": null,
+   "engine": "1.218 [1.031, 1.412]",
+   "n": 697,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.speedCost.zone_contact (links off)",
+   "stat": "speedCost, links off: zone contact % (per mph)",
+   "mlb": "-0.997 [-1.151, -0.834]",
+   "mlb_n": 362,
+   "engine": "-1.121 [-1.268, -0.989]",
+   "n": 697,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.speedCost.sq_contact (links off)",
+   "stat": "speedCost, links off: squared-up % (per mph)",
+   "mlb": "-1.561 [-1.715, -1.376]",
+   "mlb_n": 362,
+   "engine": "-0.938 [-1.052, -0.831]",
+   "n": 697,
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.raw_power.speedCost.la_sd (links off)",
+   "stat": "speedCost, links off: LA spread, attack angle held (per mph)",
+   "mlb": "0.089 [0.007, 0.165]",
+   "mlb_n": 362,
+   "engine": "0.088 [-0.006, 0.178]",
+   "n": 697,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.raw_power.barrelCost.ev (links off)",
+   "stat": "barrelCost, links off: mean exit speed (per mph)",
+   "mlb": "0.645 [0.581, 0.719]",
+   "mlb_n": 362,
+   "engine": "0.735 [0.7, 0.77]",
+   "n": 697,
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.raw_power.barrelCost.ev_p90 (links off)",
+   "stat": "barrelCost, links off: 90th-percentile exit speed (per mph)",
+   "mlb": "0.854 [0.804, 0.899]",
+   "mlb_n": 362,
+   "engine": "0.846 [0.819, 0.871]",
+   "n": 697,
+   "verdict": "pass"
+  },
+  {
+   "section": "Bat Control"
+  },
+  {
+   "id": "R2.2f Bat Control",
+   "stat": "the display rollup of Barrel and Launch",
+   "mlb": "spec 2",
+   "n": 0,
+   "engine": "not built (R2.2f)",
+   "verdict": "not built"
+  }
+ ]
+}
