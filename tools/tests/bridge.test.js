@@ -16,9 +16,10 @@ module.exports = function (t) {
     B3.tune.SWING.vaa = null; // R2.1d's approach-angle term off: the bridge checks the movement alone (as soft's pin)
     // R2.2b's batter refit set back to the code before it (Raw Power's costs, the launch split and the runs hold), as soft's pin: the
     // bridge checks the movement alone.
-    Object.assign(B3.tune.SWING, { effort: 0.5, effortBar: 0, speedCost: 0.04, barrelCost: 0.0035, batCap: 1.3, twoStrike: [0.80, 2], costLA: 0, offLoss: 0.37, foulBack: 0.545, contactLoss: 0.35 });
+    Object.assign(B3.tune.SWING, { effort: 0.5, effortBar: 0, speedCost: 0.04, barrelCost: 0.0035, batCap: 1.3, twoStrike: [0.80, 2], costLA: 0, offLoss: 0.37, launchCurve: 1.5, attack: 15.8, heightLA: 13.5, offUnder: 0.855, offPow: 2.5, foulBack: 0.545, contactLoss: 0.35 });
     B3.tune.SWING.bar = Object.assign({}, B3.tune.SWING.bar, { loss: 0.11 });
     B3.tune.BAT.contactSd = 1.19;
+    // (R2.2d's launch and exit-speed fit set back in the same pin: launchCurve, attack, heightLA, offUnder, offPow.)
     // R2.2c's Barrel refit set back too: Barrel's share of timingSd, square on Timing's table, the hidden timing draw off.
     Object.assign(B3.tune.RATE.bat, { timingSd: ['barrel', 'mul', 0.85, 'timingSd'], square: ['barrel', 'mul', 0.87, 'timingSd'] });
     B3.tune.TIMING.lean = 0; B3.tune.TIMING.cons = 0;

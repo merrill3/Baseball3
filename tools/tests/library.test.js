@@ -80,7 +80,9 @@ module.exports = function (reg) {
     // (R2.1d: a signing made room on the IL is a 41st player; the 20-day season's path decides whether one happens).
     const everyone = Lb.table(L, S, { kind: 'ratings', set: 'hitters', reserves: true }).rows.length + Lb.table(L, S, { kind: 'ratings', set: 'pitchers', reserves: true }).rows.length;
     const moved = (k) => S.moves.filter((m) => m.kind === k).length;
-    assert.strictEqual(everyone, 30 * 40 + moved('sign') - moved('release'));
+    // R2.2d: a player released to make room (staff.js drop) keeps their season's line and stays listed (staff.js's header), so a
+    // release doesn't shorten the list; R2.2d's 20-day path is the first here with one (LAT, day 16).
+    assert.strictEqual(everyone, 30 * 40 + moved('sign'));
   });
 
   t('a table\'s address parts round-trip; batting and pitching are qualified unless "all"', () => {
