@@ -269,7 +269,7 @@
     // Recognition (bat.track), not Contact; Contact keeps the location part and the fastballs' bite.
     const mb = kind.breaking ? w.b.bat.track : m;
     const sd = velo * life * cost * tilt * path * Math.sqrt(read.contactSd * read.contactSd + m * m * loc * loc + mb * mb * bite * bite);
-    return { mean: mean, sd: sd, rec: read.rec, bats: w.bats };
+    return { mean: mean, sd: sd, rec: read.rec, bats: w.bats, cost: cost };
   }
 
   // Does a taken pitch hit the batter (Session 37, step 2.1h item 1, owner's choice C-b)? Only one crossing more than the zone's
@@ -353,16 +353,23 @@
     // gets its exit speed too, worked out with both random parts at their middle (no extra random draws, so games play out
     // the same); it has no launch angle or direction. Kept apart from contact (out.ev), as it never goes to B3.ball.
     if (foul) { out.r = 'F'; out.ev = Math.round(Math.max(20, evOf(0, 0)) * 10) / 10; return out; }
-    const ev = evOf(r.normal(0, B.sd), r.normal(0, S.evSd));
+    // R2.2b (Claude's default, B3's effort): a swing harder than his usual meets the ball off the barrel's sweet spot more often (the
+    // bar's noise x (1 + effortBar x z)), so it gains less exit speed than its bat speed alone gives (MLB within a hitter: +0.62 mph a
+    // mph of the swing's own bat speed) while its *where* error, and so its whiffs, barely moves (effort).
+    const ev = evOf(r.normal(0, B.sd * Math.max(0.5, 1 + (S.effortBar || 0) * z)), r.normal(0, S.evSd));
     // Launch angle: over the ball drives it down; high pitches go up. Launch sets the band.
     // The pitch's shape tilts it: a ground-ball shape (above 0) lowers the launch angle (step 1.3: a tilt,
     // not a quality, so it adds no movement for the hitter to misread).
     // The *where* error's part bends steeper toward the bat's edge (step 1.5): pop-ups and chopped grounders.
-    const lift = -w.b.bat.launchK * off * (1 + S.launchCurve * off * off); // degrees from hitting under (+) or over (-) the center
+    // R2.2b (Claude's default, B3): a faster bat's extra *where* spread (speedCost) moves contact and misses but not the launch angle's
+    // spread (MLB: LA spread +0.09 a mph of bat speed across hitters, attack angle held): the launch angle reads the *where* error
+    // scaled back by costLA's share of the cost factor (1: all of it; e.cost is 1 for an average bat, so an average hitter is as before).
+    const offLA = off / Math.pow(e.cost, S.costLA || 0), uLA = offLA / fair;
+    const lift = -w.b.bat.launchK * offLA * (1 + S.launchCurve * offLA * offLA); // degrees from hitting under (+) or over (-) the center
     const path = w.b.bat.swingPath || 0; // Swing path (Session 11): Lift raises his launch angle and pulls more
     // A squared-up ball leaves near the swing's plane; a mishit's angle scatters more (Session 23: SWING.launchBase, the share of his
     // launch noise on a dead-center hit, growing to all of it at the glancing edge, as the spray's sprayBase).
-    const lq = S.launchBase + (1 - S.launchBase) * Math.min(1, Math.abs(u));
+    const lq = S.launchBase + (1 - S.launchBase) * Math.min(1, Math.abs(uLA));
     const la = S.attack + S.pathLA * path + T().TYPE[pitch.type].lift - (pitch.shape || 0) + lift + S.heightLA * (pitch.z - 2.55) + r.normal(0, w.b.bat.launchSd * lq);
     // Spray: worked out for the pull side (minus), then turned for the batter's side.
     // A ball hit under the center drifts the other way (step 1.5); one topped over it is pulled (Session 21: sprayTop), as off a
@@ -397,8 +404,9 @@
     const lateAt = (mph) => { const x = (mph - w.b.bat.timingTop) / M.lateSoft; return M.latePerMph * M.lateSoft * (x > 30 ? x : Math.log(1 + Math.exp(x))); };
     // R2.1b: the speeds he feels (perceived: the pitcher's extension), not the gun's.
     const late = lateAt(pitch.speed * fe) - M.gearUp * lateAt(ff * fe);
-    const sd = w.b.bat.timingSd * familiar(w).timingSd * Math.pow(pitch.speed * fe / M.refMph, M.sdPow); // familiarity: times him better
-    return Math.round(late - early + g.rng.normal(0, sd));
+    // R2.2c: his hidden consistency (timingCons) widens or narrows the spread, and his hidden lean (timingLean) shifts it.
+    const sd = w.b.bat.timingSd * (w.b.bat.timingCons || 1) * familiar(w).timingSd * Math.pow(pitch.speed * fe / M.refMph, M.sdPow); // familiarity: times him better
+    return Math.round(late - early + (w.b.bat.timingLean || 0) + g.rng.normal(0, sd));
   }
 
   // A CPU hitter's read of where the pitch will cross, for swing or take. He reads a share of the

@@ -312,6 +312,9 @@ module.exports = function (t) {
   t.test('Stamina in games: a starter\'s pitches per start follow real starters\' (5th, 50th, 95th percentiles 76, 87, 95)', () => {
     // Session 16: only the away starter's Stamina moves; everyone else is average. 150 games each (about +-1.5 pitches).
     const B3 = loadCore();
+    // R2.2c: the hitters' hidden timing draw off, so the average lineup is average (its nine ids happen to draw three hitters about
+    // 2 SD early, which lengthened the starts by about a pitch: 90.7 against 89.8 with it off).
+    B3.tune.TIMING.lean = 0; B3.tune.TIMING.cons = 0;
     const per = (stamina) => {
       let sum = 0;
       for (let n = 0; n < 150; n++) {

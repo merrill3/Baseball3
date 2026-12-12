@@ -334,4 +334,4 @@ const TEXT = `**Definitions tried** (r with the leaderboard's squared-up per bat
 - MLB on the game's own definition (46.2 median) sits near the engine's (47.3), so the displayed stat was calibrated on the old rule; on Savant's rule the engine is 3 points high.
 - Size: \`B2.js\` about 320 lines, about 75 of them this brief's text: past the packets' 300 by the prose, as B1. No hook in \`tools/audit.js\` was needed (its \`run\` takes any packet ID).`;
 
-module.exports = { run, plateSpeed, SQ, DEFS };
+module.exports = { run, plateSpeed, SQ, DEFS, season, rows, timingModel, resid, pairR, XS }; // the rest: tools/batladder.js (R2.2a)

@@ -7,6 +7,7 @@
 //   B3.ratings.steps(k, points)   steps from the average (AVG) for table k at these points (its table in RATE.steps)
 //   B3.ratings.stamina(r)         pitches before fatigue for a Stamina rating
 //   B3.ratings.bucket(v)          a continuous tendency (1-99) read through today's three buckets: -1, 0 or 1 (R2.0b)
+//   B3.ratings.timingOf(player)   his hidden timing draws (R2.2c): { l, c } normal z's from his id, never saved (0s without one)
 //   B3.ratings.AVG, MIN, MAX      the scale: an average big-leaguer's rating (50; it was 60 until the ratings overhaul's
 //                                 R2.0a, Dec 11, 2026) and the bounds, 1-99 (owner's choice, Dec 11: 20-99 until R2.0b; big
 //                                 leaguers are drawn at 50 +- 12.2, so 20 is about the worst; B3.players, B3.league and
@@ -138,6 +139,15 @@
     return out;
   }
 
+  // His hidden timing (R2.2c, spec 6.1, owner's choice; Claude's default, as residOf: from his id, never saved, not in the overall,
+  // not shown): { l, c } independent normal z's for his early / late lean and his timing consistency (B3.tune.TIMING.lean, cons).
+  // Both 0 without an id.
+  function timingOf(player) {
+    const id = player.id;
+    if (id === undefined || id === null) return { l: 0, c: 0 };
+    return { l: rubberZ({ id: String(id) + '|timing|lean' }, true), c: rubberZ({ id: String(id) + '|timing|cons' }, true) };
+  }
+
   function masteryOf(player, type) {
     const a = player.arsenal || {};
     if (!has(a, type)) return AVG;
@@ -239,6 +249,10 @@
     for (const k in rate.pit) pit[k] = hook(T.PIT[k], rate.pit[k], e[rate.pit[k][0]]);
     for (const k in rate.fld) fld[k] = hook(T.FLD[k], rate.fld[k], e[rate.fld[k][0]]);
     for (const k in rate.run) run[k] = hook(T.RUN[k], rate.run[k], e[rate.run[k][0]]);
+    // R2.2c: his hidden timing (from his id; outside the ratings, so no rating moves it).
+    const tz = timingOf(player);
+    bat.timingLean = T.TIMING.lean * tz.l;
+    bat.timingCons = Math.exp(T.TIMING.cons * tz.c);
     bat.aggressiveness = bucket(tendencyOf(player, 'aggressiveness'));
     bat.swingPath = bucket(tendencyOf(player, 'swingPath'));
     for (const k of PITCHER_TEND) tendencyOf(player, k); // checked (Zone Intent has no hook until R2.3)
@@ -315,6 +329,7 @@
     spinQ: spinQ,
     masterySteps: masterySteps,
     residOf: residOf,
+    timingOf: timingOf,
     usePull: usePull,
     putAway: putAway
   };

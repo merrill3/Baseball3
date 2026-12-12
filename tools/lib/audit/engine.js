@@ -106,6 +106,7 @@ function gameLines(g, ctx) {
         home_team: home, age_pit: blank(pp.age), age_bat: blank(bp.age),
       };
       if (!DESC[e.r]) throw new Error('engine export: unknown pitch result ' + e.r);
+      if (ctx.extra) Object.assign(r, ctx.extra(e, r, pa)); // R2.2a (tools/batladder.js): extra columns the engine can fill, MLB-named
       const k = e.p;
       const before = score[e.h];
       lines.push(PITCH_REQUIRED.map((col) => String(blank(r[col]))).concat(reduce.derive(r), [pc[k] || 0,
@@ -155,9 +156,10 @@ function exportSeasons(o) {
     for (const key of Object.keys(man.days)) if (key.startsWith(year + '-')) delete man.days[key]; // a re-run replaces the year
     for (const key of Object.keys(man.months)) if (key.startsWith(year + '-')) delete man.months[key];
     const B3 = loadCore();
+    const extra = o.hook ? o.hook(B3) : null; // R2.2a: a caller's sandbox hook (wrap engine functions, set tune values); may return ctx.extra
     const L = B3.league.create(seed);
     const S = B3.season.create(L, { user: null });
-    const ctx = { pk: 0, n: 0, last: { bat: {}, pit: {} }, sz: ruleZone(B3), bad: { bases: 0, outs: 0, order: 0 } };
+    const ctx = { pk: 0, n: 0, last: { bat: {}, pit: {} }, sz: ruleZone(B3), bad: { bases: 0, outs: 0, order: 0 }, extra: extra || null };
     const players = {};
     let month = null, buf = [], pitches = 0;
     const flush = () => {

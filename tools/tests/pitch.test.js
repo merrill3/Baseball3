@@ -180,7 +180,8 @@ module.exports = function (t) {
     const ev = (env) => avg(inPlay(trial(env, MID, 0, 3000)).map((x) => x.r.contact.ev));
     const whiff = (env) => rate(trial(env, MID, 0, 3000), (x) => x.r.r === 'S');
     // about Contact 70 against 45, and Timing 75 against 45 (a pitch down the middle, perfect timing)
-    const good = setup({ bat: { contactSd: 1.0 } }), poor = setup({ bat: { contactSd: 1.4 } });
+    // (R2.2b: x 1.30 / 1.19, BAT.contactSd's new average, so they stay about Contact 70 and 45)
+    const good = setup({ bat: { contactSd: 1.09 } }), poor = setup({ bat: { contactSd: 1.53 } });
     assert.ok(whiff(good) < whiff(poor) - 0.05, 'Contact still sets whiffs');
     const dContact = ev(good) - ev(poor);
     assert.ok(Math.abs(dContact) < 1.5, 'Contact hardly moves exit speed on contact: ' + dContact.toFixed(2));
@@ -273,7 +274,8 @@ module.exports = function (t) {
   });
 
   t.test('Swing path (Session 11): Lift raises the launch angle and pulls more, Ground-ball the reverse; a Lift swing misses a little more', () => {
-    const rows = (swingPath) => trial(setup({ bats: 'R', bat: { swingPath } }), MID, 0, 3000);
+    // (R2.2b: 8,000 swings, was 3,000: at 3,000 the launch angle's gap is about +-1 degree of noise against the 2.5 asked)
+    const rows = (swingPath) => trial(setup({ bats: 'R', bat: { swingPath } }), MID, 0, 8000);
     const lift = rows(1), level = rows(0), gb = rows(-1);
     const la = (r) => avg(inPlay(r).map((x) => x.r.contact.la)), pull = (r) => -avg(inPlay(r).map((x) => x.r.contact.sp));
     const whiff = (r) => rate(r, (x) => x.r.r === 'S');
