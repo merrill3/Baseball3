@@ -73,7 +73,7 @@
     // R2.1c (Claude's default, the architect's ask: the league back to the middle of 4.3-4.6 by the end of R2.1c): 0.95 -> 0.93.
     // Over seeds 1-3 R2.1b had left 4.33 (seed 2 at 4.25); R2.1c's movement at 0.95 gave 4.43 / 4.29 / 4.38 (4.37), at 0.94
     // 4.43 / 4.32 / 4.31 (4.35, the seasons' noise), at 0.93 4.49 / 4.38 / 4.39 (4.42).
-    soft: 0.89,        // R2.1d: 0.93 -> 0.89 (runs: the flat-fastball term and the hooks reading own draws took the three seasons from 4.42 to 4.31; 0.89 gives 4.47, 4.33, 4.41). Retired with Deception in R2.0b, pinned (see above; Session 19, owner's choice: the pitchers' contact skill): multiplier on the exit speed
+    soft: 0.91,        // R2.1d: 0.93 -> 0.91 (runs: the flat-fastball term and the hooks reading own draws took the three seasons from 4.42 to 4.31 at soft 0.93 and vaa.in 1.0; at vaa.in 0.45, 0.91 gives 4.52, 4.35, 4.44; 0.89 to 0.92 move the mean about 0.04 a 0.01). Retired with Deception in R2.0b, pinned (see above; Session 19, owner's choice: the pitchers' contact skill): multiplier on the exit speed
                        // a hitter loses to a mishit against him, off center or mistimed (above 1: he is squared up less;
                        // the mirror of Timing's square)
     stamina: null,     // Stamina: pitches before fatigue sets in; null means the role's value in STAMINA
@@ -707,7 +707,7 @@
     // at that speed and spot (the median release, the norm's break): one flatter by dvaa degrees ends higher than his bat, so the
     // *where* error's mean moves vaa.in inches under the ball a degree (more whiffs up and more pop-ups and fly balls; a steeper
     // one, more ground balls). Additive only (X3: no approach x attack-angle interaction). types: the fastballs.
-    vaa: { in: 1.0, types: { FF: 1, SI: 1, FC: 1 } }, // in: X3's four-seamers-up pop-up gap, flat minus steep 3.7 points (0: 0.1)
+    vaa: { in: 0.45, types: { FF: 1, SI: 1, FC: 1 } }, // in: X3's four-seamers-up pop-up gap, flat minus steep 3.7 points (one season: 0 gives -0.1, 0.25 1.6, 0.5 4.7, 1.0 6.0; three seasons: 0.4 2.3, 0.5 5.1, 1.0 7.2)
     shapeSd: [0.09, 0], // R2.1d: 0.12 -> 0.09 with the tilt's 8 -> 6 degrees (scaled alike, so it stays about value-neutral). The shape's counterweight (step 1.4, owner's choice: value-neutral): share of the
                        // *where* spread taken off per unit of ground-ball shape (easier to square up), and
                        // added per unit of fly-ball shape (harder). Session 19, with the 8-degree shape: refitted (was
