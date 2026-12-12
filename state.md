@@ -637,3 +637,10 @@ The architect reviews `claude/r20b-key-reset` and merges it into `claude/optimis
 
 ## 152. Hand-off for the next session
 R2.0 is done on `claude/optimistic-rubin-5osy34` (not merged into `main`; Phase 2 merges once, at the end). Next: plan R2.1 (the pitcher's physical layer; `phase1-plan.md` section 3, `spec.md` section 3), with the owner's go-ahead.
+
+## 153. The architect session, R2.1 planned (Dec 12, 2026; branch `claude/optimistic-rubin-5osy34`)
+- Owner's OK (Dec 12): each pitch shows a Stuff grade (from the engine's measured value; Command separate, like Stuff+ and Location+), built in R2.4.
+- Plan check and five packets: `docs/overhaul/phase2-r21.md`. Claude's defaults: the ladder tool first; the platoon split moved to R2.3; the Stuff grade's fit to R2.4; per-pitch movement derived at load, not saved.
+
+## 154. Hand-off for the next session
+Run R2.1a, then b, c, then d and e in parallel; the architect reviews each and merges into `claude/optimistic-rubin-5osy34`.
