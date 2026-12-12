@@ -32,6 +32,11 @@
     timingSd: 20,      // Barrel (Timing's until R2.0b): spread of a CPU hitter's *when* error at 92 mph, in ms
     square: 1,         // Barrel (Timing's until R2.0b; Session 11, owner's choice: Timing's job is squaring up): multiplier on the exit speed he
                        // loses to a mishit, off center or mistimed (below 1: he keeps the barrel on the ball)
+    timingLean: 0,     // hidden (R2.2c, spec 6.1, owner's choice: some hitters are early, some late; the size Claude's default): his own
+                       // early / late lean, ms added to every *when* error (below 0: early, meets the ball out front), TIMING.lean x a
+                       // z from his id (B3.ratings); 0 without an id. Not a rating: never saved, not shown, not in the overall
+    timingCons: 1,     // hidden (R2.2c, as timingLean): his own timing consistency, a multiplier on his *when* spread (timingSd),
+                       // exp(TIMING.cons x a z from his id) (B3.ratings); 1 without an id
     timingTop: 92,     // Barrel (Timing's until R2.0b; Session 33, step 2.1d item 2, owner's choice: handling velocity moves back from Contact, being late
                        // is a *when* error; Contact's from Session 11 to 32): the pitch speed (mph) around which he starts to run
                        // late (a soft step, TIMING.lateSoft)
@@ -826,6 +831,11 @@
     lateSoft: 4,       // mph over which lateness eases in around timingTop (step 1.4: a soft step, so every
                        // mph of Velocity counts; 8 x 4 x ln(1 + e^((speed - top) / 4)) ms)
     gearUp: 0.6,       // share of his fastball's lateness a hitter makes up by starting earlier, on every pitch
+    // R2.2c (spec 6.1, owner's choice: the temporal error is Barrel's plus a small hidden per-hitter draw; the sizes Claude's
+    // defaults, fitted with tools/batladder.js to B1's contact-depth ladders): each hitter's own lean (ms SD) and consistency
+    // (SD of the log of his timingSd multiplier), independent of each other and of every rating (BAT.timingLean, timingCons).
+    lean: 0,
+    cons: 0,
     readShare: 0.45    // share of an unread speed change that shows up as timing error (hitters adjust mid-swing)
   };
 

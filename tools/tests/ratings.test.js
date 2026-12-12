@@ -55,6 +55,10 @@ const LIVE_NOW = (k) => CONTRACT[k].live === 'R2.0b' || CONTRACT[k].live === 'R2
 // R2.1c: his own draws per pitch type (pit.resid) come from his id the same way. R2.1f: pit.scat, Mastery's scatter multiplier
 // per pitch type (B3.tune.scatterOf), exists only for a rated pitcher's arsenal (the placeholder has no pitches to scatter).
 const BY_ID = ['relX', 'resid', 'scat'];
+// R2.2c: a hitter's hidden timing (bat.timingLean, bat.timingCons) comes from his id too (B3.ratings.timingOf), so it is left out
+// of the placeholder comparisons and checked on its own below.
+const BAT_BY_ID = ['timingLean', 'timingCons'];
+const noId = (bat) => { const o = Object.assign({}, bat); for (const k of BAT_BY_ID) delete o[k]; return o; };
 // A side's hooks flattened, one level of objects deep ('pit.q.SL'), so a per-type hook is checked type by type.
 const flat = (inp, sides) => {
   const o = {};
@@ -73,7 +77,8 @@ module.exports = function (t) {
     const plain = pair().away;
     for (const id in plain.players) {
       const p = plain.players[id], a = B3.ratings.inputs(p), b = B3.tune.inputs(p);
-      for (const side of ['bat', 'fld', 'run']) assert.deepStrictEqual(a[side], b[side], id + ' ' + side);
+      assert.deepStrictEqual(noId(a.bat), noId(b.bat), id + ' bat');
+      for (const side of ['fld', 'run']) assert.deepStrictEqual(a[side], b[side], id + ' ' + side);
       for (const k in a.pit) {
         if (k === 'q') assert.ok(Object.values(a.pit.q).every((x) => x === 0), id + ' q');
         else if (k === 'shapes') assert.ok(Object.values(a.pit.shapes).every((x) => x === 0), id + ' shapes');
@@ -84,7 +89,7 @@ module.exports = function (t) {
     const avg = average('AVG', 'Average');
     for (const id in avg.players) {
       const a = B3.ratings.inputs(avg.players[id]), b = B3.ratings.inputs(plain.players[id.replace('AVG', 'AWY')]);
-      assert.deepStrictEqual(a.bat, b.bat, id + ' bat');
+      assert.deepStrictEqual(noId(a.bat), noId(b.bat), id + ' bat');
       for (const k in a.pit) if (k !== 'stamina' && k !== 'gaps' && BY_ID.indexOf(k) < 0) assert.deepStrictEqual(a.pit[k], b.pit[k], id + ' pit.' + k);
       near(a.pit.stamina, b.pit.stamina, 0.1, id + ' stamina');
       assert.ok(Object.values(a.pit.gaps || {}).every((x) => x === 8.1), id + ' gaps'); // Session 34: the average change-up's own gap
@@ -257,6 +262,25 @@ module.exports = function (t) {
     const e = B3.ratings.effective(hitter({ barrel: 85, range: 85, speed: 85 }));
     near(e.barrel, 90, 1e-9, 'hitting keeps its full extra');
     near(e.range + e.speed, 85 + 5 + 85 + 2.5, 1e-9, 'Range and Speed share a group');
+  });
+
+  t.test('the hidden timing draw (R2.2c): from his id, independent of his ratings and of each other, sized by TIMING.lean and cons', () => {
+    const B3 = loadCore(), T = B3.tune.TIMING;
+    // No id: no lean, consistency 1 (the placeholder).
+    const none = B3.ratings.inputs({ bats: 'R', ratings: { barrel: 70 } }).bat;
+    assert.strictEqual(none.timingLean, 0); assert.strictEqual(none.timingCons, 1);
+    // The same id gives the same draws whatever his ratings; they are TIMING's sizes x his z's.
+    const a = B3.ratings.inputs(hitter()).bat, b = B3.ratings.inputs(hitter({ barrel: 20, launch: 90, rawPower: 80, vision: 30, discipline: 70 })).bat;
+    assert.strictEqual(a.timingLean, b.timingLean); assert.strictEqual(a.timingCons, b.timingCons);
+    const z = B3.ratings.timingOf({ id: 'H' });
+    near(a.timingLean, T.lean * z.l, 1e-12, 'lean'); near(a.timingCons, Math.exp(T.cons * z.c), 1e-12, 'consistency');
+    // Across many ids: z's about N(0, 1), uncorrelated with each other.
+    const L = [], C = [];
+    for (let i = 0; i < 4000; i++) { const d = B3.ratings.timingOf({ id: 'p' + i }); L.push(d.l); C.push(d.c); }
+    const mean = (x) => x.reduce((t, v) => t + v, 0) / x.length, sd = (x) => Math.sqrt(mean(x.map((v) => (v - mean(x)) ** 2)));
+    const r = mean(L.map((v, i) => (v - mean(L)) * (C[i] - mean(C)))) / (sd(L) * sd(C));
+    near(mean(L), 0, 0.06, 'lean mean'); near(sd(L), 1, 0.06, 'lean sd'); near(mean(C), 0, 0.06, 'consistency mean'); near(sd(C), 1, 0.06, 'consistency sd');
+    near(r, 0, 0.06, 'lean x consistency r');
   });
 
   t.test('the steep curve past 75 (85 before the 50 anchor), and the capped combination bonus', () => {

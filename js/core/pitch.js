@@ -404,8 +404,9 @@
     const lateAt = (mph) => { const x = (mph - w.b.bat.timingTop) / M.lateSoft; return M.latePerMph * M.lateSoft * (x > 30 ? x : Math.log(1 + Math.exp(x))); };
     // R2.1b: the speeds he feels (perceived: the pitcher's extension), not the gun's.
     const late = lateAt(pitch.speed * fe) - M.gearUp * lateAt(ff * fe);
-    const sd = w.b.bat.timingSd * familiar(w).timingSd * Math.pow(pitch.speed * fe / M.refMph, M.sdPow); // familiarity: times him better
-    return Math.round(late - early + g.rng.normal(0, sd));
+    // R2.2c: his hidden consistency (timingCons) widens or narrows the spread, and his hidden lean (timingLean) shifts it.
+    const sd = w.b.bat.timingSd * (w.b.bat.timingCons || 1) * familiar(w).timingSd * Math.pow(pitch.speed * fe / M.refMph, M.sdPow); // familiarity: times him better
+    return Math.round(late - early + (w.b.bat.timingLean || 0) + g.rng.normal(0, sd));
   }
 
   // A CPU hitter's read of where the pitch will cross, for swing or take. He reads a share of the
