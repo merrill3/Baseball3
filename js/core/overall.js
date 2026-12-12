@@ -218,7 +218,7 @@
     const P = B3.tune.CPU.pitch, A = ARSENAL;
     const ts = twoStrike === undefined ? A.twoStrike : twoStrike;
     const mult = {};
-    for (const t of p.pitches) mult[t] = B3.ratings.masteryMult(t, e.mastery[t]);
+    for (const t of p.pitches) mult[t] = B3.ratings.masteryQ(t, e.mastery[t]); // Mastery's inches (R2.1c; was its grade)
     const share = (kind) => {
       const x = p.pitches.map((t) => {
         let v = (P.use[t] || 1) * B3.ratings.usePull(t, mult[t]);

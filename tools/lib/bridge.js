@@ -20,7 +20,7 @@ const LEVELS = [1, 10, 20, 35, 50, 65, 80, 90, 99];
 const r9 = (x) => (typeof x === 'number' ? Math.round(x * 1e9) / 1e9 : x);
 
 // Plays the scenario on a loaded core: { pitches: [...], use: { type: [usePull at each level] } }. opts.norm: Spin 50 and the
-// pitches' own residuals off (sim.pit.resid {}), for today's code. opts.move(B3, type, points): what usePull takes for a pitch of
+// pitches' own residuals off (sim.pit.resid {}), for today's code; opts.soft: the pitcher's pinned soft. opts.move(B3, type, points): what usePull takes for a pitch of
 // that Mastery (the code before R2.1c: its multiplier; today: its inches against the norm).
 function run(B3, opts) {
   opts = opts || {};
@@ -33,7 +33,8 @@ function run(B3, opts) {
     p.tendencies = { armSlot: c.armSlot };
     p.arsenal = {};
     for (const type of p.pitches) p.arsenal[type] = { mastery: c.mastery[type] === undefined ? 50 : c.mastery[type], shape: 0 };
-    if (opts.norm) p.sim = { pit: { resid: {} } };
+    // (opts.soft: the pinned pit.soft the old code had, 0.95, where R2.1c's runs moved the pin: the bridge checks the movement alone.)
+    if (opts.norm) p.sim = { pit: Object.assign({ resid: {} }, opts.soft === undefined ? {} : { soft: opts.soft }) };
     const g = B3.game.create(Object.assign(t, { type: 'regular', rng: B3.rng.create('bridge ' + c.id) }));
     const live = g.teams[1].live['HOM-SP'];
     live.pitches = c.pitches;

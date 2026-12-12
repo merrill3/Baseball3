@@ -41,6 +41,8 @@ function trial(env, target, timing, n) {
 const rate = (rows, f) => rows.filter(f).length / rows.length;
 const inPlay = (rows) => rows.filter((x) => x.r.contact);
 const MID = { type: 'FF', x: 0, z: 2.55 };
+// R2.1c: a pitch's inches against its type's norm that play as the old grade g (B3.tune.moveOf's unit).
+const qFor = (type, g) => (g - 1) * loadCore().tune.moveType(type).unit;
 
 module.exports = function (t) {
   t.test('pitch speed and movement by type; a left-hander mirrors the break', () => {
@@ -55,8 +57,9 @@ module.exports = function (t) {
     assert.ok(speed.FF > speed.SI && speed.SI > speed.FC && speed.FC > speed.FS && speed.FC > speed.CH && Math.min(speed.FS, speed.CH) > speed.CU, JSON.stringify(speed));
     near(speed.FF - speed.CH, 8.1, 0.2, 'the change-up comes in its own gap under his fastball (Session 34)');
     near(env.B3.pitch.flightMs(93.5), 404, 6, 'flight of a 93.5 mph pitch');
-    const right = env.B3.pitch.throw(env.g, { type: 'SL', x: 0, z: 2.5 });
-    const left = setup({ throws: 'L' }).B3.pitch.throw(setup({ throws: 'L' }).g, { type: 'SL', x: 0, z: 2.5 });
+    // (Each a game's first pitch: R2.1c's break follows the pitch's speed, so both are thrown at the same draws.)
+    const first = (o) => { const e = setup(o); return e.B3.pitch.throw(e.g, { type: 'SL', x: 0, z: 2.5 }); };
+    const right = first(), left = first({ throws: 'L' });
     assert.ok(right.hx > 0 && left.hx < 0 && Math.abs(right.hx + left.hx) < 1e-9, 'a slider breaks to the glove side');
   });
 
@@ -116,15 +119,17 @@ module.exports = function (t) {
     near(avg(fresh.map((x) => x.p.speed)) - avg(late.map((x) => x.p.speed)), F.velo * d, 0.1, 'speed lost');
     near(sd(late.map((x) => x.p.x)) / sd(fresh.map((x) => x.p.x)), Math.exp(F.command * d), 0.06, 'scatter growth');
     const sl = tired.B3.pitch.throw(tired.g, { type: 'SL', x: 0, z: 2.5 });
-    near(sl.grade, 1 - F.grade * tired.B3.tune.TYPE.SL.gradeStep * d, 1e-9, 'the slider flattens (a lower grade, at its type\'s step: Session 30)');
+    const K = tired.B3.tune.moveType('SL');
+    near(sl.move, 1 - F.mastery * K.step * d / K.unit, 1e-9, 'the slider flattens (a lower move, Mastery\'s points at its type\'s step: Session 30, R2.1c)');
+    near(sl.move, 1 - 0.0123 * 0.957 * d, 1e-9, 'a point of fade is still the old grade point');
   });
 
   t.test('familiarity (Session 17): a hitter who has faced this pitcher already reads him, times him and squares him up a little better', () => {
     const env = setup(), B3 = env.B3, g = env.g, live = g.teams[1].live['HOM-SP'];
     assert.strictEqual(Object.keys(live.seen).length, 0, 'nobody has faced him yet');
-    const rec0 = B3.pitch.expect(g, Object.assign({ grade: 1 }, MID)).rec;
+    const rec0 = B3.pitch.expect(g, Object.assign({ move: 1 }, MID)).rec;
     live.seen['AWY-CF'] = 2;
-    const rec2 = B3.pitch.expect(g, Object.assign({ grade: 1 }, MID)).rec;
+    const rec2 = B3.pitch.expect(g, Object.assign({ move: 1 }, MID)).rec;
     const Lr = B3.tune.PLATOON.recognition; // AWY-CF bats left against a right-hander: the platoon edge adds to his read
     near(1 - rec2 + Lr, (1 - rec0 + Lr) * Math.pow(B3.tune.PITCH.familiar.unread, 2 * B3.tune.PITCH.familiar.points), 1e-9, 'the share he does not pick up');
     assert.ok(rec2 > rec0, 'he reads more');
@@ -235,12 +240,12 @@ module.exports = function (t) {
     assert.ok(evOf(sq(0.5, 0)) > evOf(sq(1.5, 0)) + 2, 'and less to an off-center hit');
     near(rate(sq(0.5, 30), (x) => x.r.r === 'S'), rate(sq(1.5, 30), (x) => x.r.r === 'S'), 1e-9, 'the same whiffs');
     // The engine's pit.soft hook (Session 19) scales the same loss from the pitcher's side; no rating reaches it from R2.0b (pinned
-    // at 0.95 by the contract test; R2.3 replaces it), so this checks the hook itself.
+    // at 0.93 by the contract test, R2.1c; 0.95 from R2.0b; R2.3 replaces it), so this checks the hook itself.
     const so = (soft, tm) => trial(setup({ pit: { soft } }), MID, tm);
     assert.ok(evOf(so(0.7, 30)) > evOf(so(1.4, 30)) + 3, 'a deceptive pitcher is squared up less on a late swing');
     assert.ok(evOf(so(0.7, 0)) > evOf(so(1.4, 0)) + 1.5, 'and on an off-center hit');
     near(rate(so(0.7, 30), (x) => x.r.r === 'S'), rate(so(1.4, 30), (x) => x.r.r === 'S'), 1e-9, 'the same whiffs');
-    // (R2.0b: soft's placeholder is 0.95, so the hitter's side is compared against a pitcher at soft 1.)
+    // (R2.0b: soft's placeholder is below 1, 0.93 from R2.1c, so the hitter's side is compared against a pitcher at soft 1.)
     near(evOf(so(1.3, 0)), evOf(trial(setup({ bat: { square: 1.3 }, pit: { soft: 1 } }), MID, 0)), 1e-9, 'his soft and the hitter\'s square multiply the same loss');
   });
 
@@ -302,11 +307,14 @@ module.exports = function (t) {
     assert.ok(whiff(100) > whiff(90), 'more whiffs against velocity');
   });
 
-  t.test('pitch grades and shapes: more break, more whiffs; a ground-ball shape, more ground balls', () => {
-    const whiff = (grade) => rate(trial(setup({ pit: { grades: { SL: grade } } }), { type: 'SL', x: 0.3, z: 2.3 }, 'cpu'), (x) => x.r.r === 'S');
+  t.test('pitch movement and shapes (grades until R2.1c): more break, more whiffs; a ground-ball shape, more ground balls', () => {
+    const whiff = (grade) => rate(trial(setup({ pit: { q: { SL: qFor('SL', grade) } } }), { type: 'SL', x: 0.3, z: 2.3 }, 'cpu'), (x) => x.r.r === 'S');
     assert.ok(whiff(1.4) > whiff(0.7) + 0.04, 'a better slider misses more bats');
-    const env = setup({ pit: { grades: { SL: 1.5 } } });
-    assert.ok(Math.abs(env.B3.pitch.throw(env.g, { type: 'SL', x: 0, z: 2.5 }).hx) > 8.9, 'grade scales movement');
+    // R2.1c: the inches move the break along the slider's quality line, away from his four-seamer.
+    const thrown = (q) => { const env = setup({ pit: { q: { SL: q } } }); return env.B3.pitch.throw(env.g, { type: 'SL', x: 0, z: 2.5 }); };
+    const K = loadCore().tune.moveType('SL'), p0 = thrown(0), p2 = thrown(2);
+    near(p2.vz - p0.vz, 2 * K.dv, 1e-9, 'the inches move the break: up and down');
+    near(-(p2.hx - p0.hx), 2 * K.dh, 1e-9, 'the inches move the break: across (a right-hander\'s arm side is minus x)');
     const la = (shape) => avg(inPlay(trial(setup({ pit: { shapes: { FF: shape } } }), MID, 0)).map((x) => x.r.contact.la));
     assert.ok(la(4) < la(-4) - 3, 'a sinking shape lowers the launch angle');
   });
@@ -315,12 +323,12 @@ module.exports = function (t) {
     const TY = loadCore().tune.TYPE;
     // The spread against the same pitch without the effect (the grade also widens it through the bite).
     const sdAt = (type, grade, off) => {
-      const env = setup({ pit: { grades: { [type]: grade } } });
-      if (off) env.B3.tune.TYPE[type].gradeSd = [0, 0];
-      return env.B3.pitch.expect(env.g, Object.assign({ grade: grade, read: true }, MID, { type: type })).sd;
+      const env = setup({ pit: { q: { [type]: qFor(type, grade) } } });
+      if (off) env.B3.tune.TYPE[type].moveSd = [0, 0];
+      return env.B3.pitch.expect(env.g, Object.assign({ move: grade, read: true }, MID, { type: type })).sd;
     };
     for (const type of ['FF', 'SI']) {
-      const k = TY[type].gradeSd;
+      const k = TY[type].moveSd;
       near(sdAt(type, 1, false), sdAt(type, 1, true), 1e-12, type + ' at an average grade');
       near(sdAt(type, 1.3, false) / sdAt(type, 1.3, true), Math.pow(1.3, k[1]), 1e-9, type + ' above average');
       near(sdAt(type, 0.7, false) / sdAt(type, 0.7, true), Math.pow(0.7, k[0]), 1e-9, type + ' below average');
@@ -328,12 +336,12 @@ module.exports = function (t) {
     }
     // Session 30: an off-speed pitch below an average grade is easier to put the bat on too; above average it keeps its own grade effects.
     for (const type of ['SL', 'CU', 'CH', 'FS']) {
-      const k = TY[type].gradeSd;
+      const k = TY[type].moveSd;
       assert.strictEqual(k[1], 0, type + ': nothing extra above average');
       near(sdAt(type, 1.3, false), sdAt(type, 1.3, true), 1e-12, type + ' above average');
       near(sdAt(type, 0.7, false) / sdAt(type, 0.7, true), Math.pow(0.7, k[0]), 1e-9, type + ' below average');
     }
-    const whiff = (grade) => rate(trial(setup({ pit: { grades: { FF: grade } } }), MID, 'cpu'), (x) => x.r.r === 'S');
+    const whiff = (grade) => rate(trial(setup({ pit: { q: { FF: qFor('FF', grade) } } }), MID, 'cpu'), (x) => x.r.r === 'S');
     assert.ok(whiff(1.35) > whiff(0.7) + 0.04, 'a riding four-seamer misses more bats: ' + whiff(1.35).toFixed(3) + ' against ' + whiff(0.7).toFixed(3));
   });
 
@@ -368,24 +376,24 @@ module.exports = function (t) {
 
   t.test('Recognition\'s lay-off (Session 33): a read breaking ball off the plate looks farther off, a fastball or a strike does not', () => {
     const lookAt = (layOff, pitch) => { const env = setup({ bat: { layOff } }); env.g.rng = env.B3.rng.create('lay'); return env.B3.pitch.look(env.g, pitch).edge; };
-    const off = { type: 'SL', x: 1.3, z: 2.5, grade: 1, read: true };
+    const off = { type: 'SL', x: 1.3, z: 2.5, move: 1, read: true };
     near(lookAt(0.2, off) - lookAt(0, off), 0.2, 1e-9, 'a read slider off the plate');
     assert.strictEqual(lookAt(0.2, Object.assign({}, off, { read: false })), lookAt(0, Object.assign({}, off, { read: false })), 'an unread one is not');
     assert.strictEqual(lookAt(0.2, Object.assign({}, off, { type: 'FF' })), lookAt(0, Object.assign({}, off, { type: 'FF' })), 'a fastball is not');
     assert.strictEqual(lookAt(0.2, Object.assign({}, off, { x: 0.2 })), lookAt(0, Object.assign({}, off, { x: 0.2 })), 'a strike is not');
   });
 
-  t.test('pitch grades (Session 13): a better pitch is harder to pick up and fools more when he misses it', () => {
-    const unread = (grade) => rate(trial(setup({ pit: { grades: { SL: grade } } }), { type: 'SL', x: 0.3, z: 2.3 }, null), (x) => !x.p.read);
+  t.test('pitch movement (Session 13, grades until R2.1c): a better pitch is harder to pick up and fools more when he misses it', () => {
+    const unread = (grade) => rate(trial(setup({ pit: { q: { SL: qFor('SL', grade) } } }), { type: 'SL', x: 0.3, z: 2.3 }, null), (x) => !x.p.read);
     const avgShare = unread(1), P = loadCore().tune.PITCH;
-    near(unread(1.4), avgShare * (1 + P.gradeHide * 0.4), 0.03, 'the unread share grows with the grade');
+    near(unread(1.4), avgShare * (1 + P.moveHide * 0.4), 0.03, 'the unread share grows with the grade');
     assert.ok(unread(0.5) < 0.035, 'a poor pitch is nearly always read'); // Session 24: the read chance tops out at 0.98, so about 0.02 (was < 0.02, a coin flip)
     // The *where* error's mean on an unread pitch, and the timing on an unread change-up (TYPE.foolTime), grow with the grade.
-    const miss = (type, grade) => { const env = setup({ pit: { grades: { [type]: grade } } }); const p = env.B3.pitch.throw(env.g, { type: type, x: 0, z: 2.5 }); p.read = false; return { env, p }; };
+    const miss = (type, grade) => { const env = setup({ pit: { q: { [type]: qFor(type, grade) } } }); const p = env.B3.pitch.throw(env.g, { type: type, x: 0, z: 2.5 }); p.read = false; return { env, p }; };
     const mean = (grade) => { const m = miss('SL', grade); return m.env.B3.pitch.expect(m.env.g, m.p).mean; };
-    near(mean(1.4) / mean(1), 1 + P.gradeSurprise * 0.4, 1e-9, 'an unread slider fools more');
+    near(mean(1.4) / mean(1), 1 + P.moveSurprise * 0.4, 1e-9, 'an unread slider fools more');
     // Session 24 (the review): one game per grade, its random stream running on (a fresh game for each draw repeated one draw)
-    const early = (type, grade) => { const env = setup({ pit: { grades: { [type]: grade } } }); return avg(Array.from({ length: 400 }, () => { const p = env.B3.pitch.throw(env.g, { type: type, x: 0, z: 2.5 }); p.read = false; return env.B3.pitch.cpuTiming(env.g, p); })); };
+    const early = (type, grade) => { const env = setup({ pit: { q: { [type]: qFor(type, grade) } } }); return avg(Array.from({ length: 400 }, () => { const p = env.B3.pitch.throw(env.g, { type: type, x: 0, z: 2.5 }); p.read = false; return env.B3.pitch.cpuTiming(env.g, p); })); };
     assert.ok(early('CH', 1.4) < early('CH', 1) - 5, 'an unread change-up of a better grade makes him earlier');
     assert.ok(Math.abs(early('CU', 1.4) - early('CU', 1)) < 3, 'a curve\'s grade does not change his timing');
   });

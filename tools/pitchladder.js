@@ -35,7 +35,8 @@ const NB = 'not built';
 // The per-pitch columns: what each is today. Engine-built columns are measured; the rest wait for R2.1b-d.
 const COLUMNS = {
   type: 'built', release_speed: 'built', perceived_speed: 'built (per pitcher: extension, R2.1b)', flight_ms: 'built',
-  rpm: NB, spin_efficiency: NB, ivb: 'built (type base x grade)', hb: 'built (type base x grade)',
+  rpm: 'built (R2.1c: Spin, the type, speed, slot, extension)', spin_efficiency: 'built (R2.1c: one per type, P2\'s active-spin medians)',
+  ivb: 'built (R2.1c: P2\'s models, Spin, Mastery, his own draws, the park\'s air)', hb: 'built (R2.1c, as ivb)',
   release_height: 'built (R2.1b)', release_side: 'built (R2.1b)', extension: 'built (R2.1b)', arm_angle: 'built (R2.1b)', vaa: NB, haa: NB,
   swing: 'built', whiff: 'built', contact: 'built', exit_speed: 'built', launch_angle: 'built'
 };
@@ -88,7 +89,7 @@ function record(B3, g, thrown, opts, year, rows, bad, gi) {
     const start = first[e.p] === undefined ? (first[e.p] = e.i === 1) : false; // a pitcher whose first pitch is in the 1st: a starter (P6: pc 0, inning 1)
     rows.push({
       y: year, g: year * 10000 + gi, pid: e.p, start, throws: p.throws, type: p.type, v: p.speed, ms: p.ms,
-      ivb: p.vz, hb: -p.hx * mirror, ext: p.ext, rz: p.rz, rx: -p.rx * mirror, ang: pit.armAngle, pshare: pit.perc, elev, zone: p.zone ? 1 : 2,
+      ivb: p.vz, hb: -p.hx * mirror, rpm: fin(p.rpm) ? p.rpm : NaN, eff: fin(p.eff) ? p.eff : NaN, ext: p.ext, rz: p.rz, rx: -p.rx * mirror, ang: pit.armAngle, pshare: pit.perc, elev, zone: p.zone ? 1 : 2,
       swing: e.r === 'S' || e.r === 'F' || e.r === 'X' ? 1 : 0, whiff: e.r === 'S' ? 1 : 0, contact: e.r === 'F' || e.r === 'X' ? 1 : 0,
       inplay: e.r === 'X' ? 1 : 0, ev: e.r === 'X' && fin(e.ev) ? e.ev : NaN, la: e.r === 'X' && fin(e.la) ? e.la : NaN,
       pa: pa ? 1 : 0, k: pa && pa.res === 'K' ? 1 : 0, bb: pa && pa.res === 'BB' ? 1 : 0
@@ -142,8 +143,8 @@ function perPitcher(rows) { // season:pitcher -> { type -> { n, v, ivb, hb, ext 
   for (const r of rows) {
     const key = r.y + ':' + r.pid; let m = M.get(key); if (!m) { m = {}; M.set(key, m); }
     for (const t of [r.type].concat(FBT.includes(r.type) ? ['FB'] : [])) {
-      const c = m[t] || (m[t] = { n: 0, v: 0, ivb: 0, hb: 0, ext: 0, rz: 0, rx: 0, perc: 0 });
-      c.n++; c.v += r.v; c.ivb += r.ivb; c.hb += r.hb; c.ext += r.ext; c.rz += r.rz; c.rx += r.rx; c.perc += r.perc;
+      const c = m[t] || (m[t] = { n: 0, v: 0, ivb: 0, hb: 0, rpm: 0, ext: 0, rz: 0, rx: 0, perc: 0, ang: r.ang });
+      c.n++; c.v += r.v; c.ivb += r.ivb; c.hb += r.hb; c.rpm += r.rpm; c.ext += r.ext; c.rz += r.rz; c.rx += r.rx; c.perc += r.perc;
     }
   }
   return M;
@@ -191,7 +192,7 @@ function ladders(run) {
       const id = 'L1.movement.' + f + '_' + t, T = LEDGER.targets.find((x) => x.id === id);
       if (!T) continue;
       if (!has(t)) out.push(noType(id, T.stat.replace(/ \(100\+ pitches of the type\)/, ''), T, t));
-      else if (f === 'spd' || f === 'ivb' || f === 'hb') out.push(pctRow(id, T.stat.replace(/ \(100\+ pitches of the type\)/, ''), means(M, t, f === 'spd' ? 'v' : f), T));
+      else if (f === 'spd' || f === 'spin' || f === 'ivb' || f === 'hb') out.push(pctRow(id, T.stat.replace(/ \(100\+ pitches of the type\)/, ''), means(M, t, f === 'spd' ? 'v' : f === 'spin' ? 'rpm' : f), T));
       else out.push(nbRow(id, T.stat.replace(/ \(100\+ pitches of the type\)/, ''), T));
     }
   }
@@ -204,7 +205,10 @@ function ladders(run) {
     out.push(oneRow(id, t + ' ' + (f === 'v' ? 'induced vertical' : 'arm-side') + ' break SD across pitchers, in (MLB: residual SD)', xs.length > 2 ? S.sd(xs) : NaN, xs.length, parse(T).v, T.n));
   }
   sec('Slot and air (R2.1c)');
-  out.push(nbRow('P3 ff_ride', 'four-seam induced vertical break against arm angle, r (docs/overhaul/briefs/P3.md; not in the ledger)', null, '0.72 [0.62, 0.80] (n 257)'));
+  { // R2.1c: a pitcher's four-seam ride against his arm angle, per pitcher-season (100+ four-seamers)
+    const xs = [], ys = []; for (const m of M.values()) { const c = m.FF; if (c && c.n >= MIN_TYPE) { xs.push(c.ang); ys.push(c.ivb / c.n); } }
+    out.push(ciRow('P3 ff_ride', 'four-seam induced vertical break against arm angle, r, per pitcher (docs/overhaul/briefs/P3.md; not in the ledger)', { b: xs.length > 2 ? S.corr(xs, ys) : NaN }, xs.length, 0.72, [0.62, 0.80]));
+  }
   out.push(coors(rows, run.B3));
   return out;
 }
