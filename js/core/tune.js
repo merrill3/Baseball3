@@ -73,7 +73,7 @@
     // R2.1c (Claude's default, the architect's ask: the league back to the middle of 4.3-4.6 by the end of R2.1c): 0.95 -> 0.93.
     // Over seeds 1-3 R2.1b had left 4.33 (seed 2 at 4.25); R2.1c's movement at 0.95 gave 4.43 / 4.29 / 4.38 (4.37), at 0.94
     // 4.43 / 4.32 / 4.31 (4.35, the seasons' noise), at 0.93 4.49 / 4.38 / 4.39 (4.42).
-    soft: 0.93,        // retired with Deception in R2.0b, pinned (see above; Session 19, owner's choice: the pitchers' contact skill): multiplier on the exit speed
+    soft: 0.89,        // R2.1d: 0.93 -> 0.89 (runs: the flat-fastball term and the hooks reading own draws took the three seasons from 4.42 to 4.31; 0.89 gives 4.47, 4.33, 4.41). Retired with Deception in R2.0b, pinned (see above; Session 19, owner's choice: the pitchers' contact skill): multiplier on the exit speed
                        // a hitter loses to a mishit against him, off center or mistimed (above 1: he is squared up less;
                        // the mirror of Timing's square)
     stamina: null,     // Stamina: pitches before fatigue sets in; null means the role's value in STAMINA
