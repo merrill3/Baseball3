@@ -48,7 +48,7 @@ const CONTRACT = {
   zoneIntent:     { kind: 'tendency', of: 'pitcher', group: 'hidden', live: 'R2.3', hooks: {} }
 };
 const RETIRED = ['contact', 'timing', 'recognition', 'deception', 'aim', 'grade'];
-const NEUTRAL_PIT = { deception: 1, soft: 0.91, aim: 0 }; // the engine's pinned hooks until R2.3 (soft: R2.0b's default 0.95, R2.1c's 0.93, R2.1d's 0.91)
+const NEUTRAL_PIT = { deception: 1, soft: 0.92, aim: 0 }; // the engine's pinned hooks until R2.3 (soft: R2.0b's default 0.95, R2.1c's 0.93, R2.1d's 0.91, R2.1f's 0.92)
 const LIVE_NOW = (k) => CONTRACT[k].live === 'R2.0b' || CONTRACT[k].live === 'R2.1b' || CONTRACT[k].live === 'R2.1c';
 // R2.1b: a pitcher's spot on the rubber comes from his id (B3.ratings, rubberZ), so pit.relX differs between players with the same
 // ratings; the placeholder comparisons below leave it out (the contract test steps one player's keys, so it checks relX there).
