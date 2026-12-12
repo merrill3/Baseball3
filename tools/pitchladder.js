@@ -238,7 +238,7 @@ function ladders(run) {
     out.push(pctRow('L1.shape.gb', 'ground balls per batted ball against (GB %, under 10 deg), per pitcher-season with 100+ balls in play, %', sh(gb), target('L1.shape.gb')));
     out.push(pctRow('L1.launch.popup', 'pop-ups (over 50 deg) per ball in play, per batter-season with 100+, %', sh(pu), target('L1.launch.popup')));
   }
-  sec('Pitch-to-pitch scatter and each pitcher\'s spin efficiency (R2.1f; MLB 2025 from tools/lib/audit/out/R21f.json)');
+  sec('Pitch-to-pitch scatter and each pitcher\'s spin efficiency (R2.1f; MLB 2025 from tools/lib/audit/r21f-targets.json)');
   for (const r of scatterRows(rows, run.B3)) out.push(r);
   return out;
 }
@@ -253,7 +253,7 @@ function ladders(run) {
 //   its most-breaking tenth, within the pitcher, against MLB's held at location and count (the engine's scatter doesn't move the
 //   location), with MLB's 95% interval.
 function scatterRows(rows, B3) {
-  const f = path.join(AUDIT, 'out', 'R21f.json');
+  const f = path.join(AUDIT, 'r21f-targets.json');
   if (!fs.existsSync(f)) return [nbRow('R21f', 'scatter and efficiency rows (run node tools/breakscatter.js --cache=DIR first)', null, '')];
   const J = JSON.parse(fs.readFileSync(f, 'utf8')), Y = '2025', SC = J.scatter[Y], EF = J.eff[Y], HA = J.hanger[Y], HV = J.halves[Y], RV = J.rv[Y], out = [];
   const G = new Map(); // year:pitcher:type -> pitches

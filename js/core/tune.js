@@ -80,7 +80,8 @@
     q: null,           // R2.1c: each pitch's movement against its type's norm, inches on the type's quality line (B3.tune.MOVE), from
                        // its Mastery and his Spin (0 average; was grades, the movement multiplier)
     spin: 0,           // R2.1c: Spin as a z, (Spin - 50) / MOVE.spinPoints (his rpm and the Spin part of every pitch's break)
-    resid: null,       // R2.1c: per type, his own draws from his id { v, h, s, spd } (normal z's; derived, never saved)
+    resid: null,       // R2.1c: per type, his own draws from his id { v, h, s, spd } (normal z's; derived, never saved); R2.1f: e (his spin efficiency)
+    scat: null,        // R2.1f: per type, Mastery's multiplier on each throw's break scatter (B3.tune.scatterOf; a missing type: no scatter)
     shapes: null,      // pitch shapes: degrees taken off the launch angle per type (+ ground-ball tilt, - fly-ball tilt)
     gaps: null,        // speed gaps under his fastball, mph, per type (Session 34: his change-up's); a missing type throws at its
                        // share of his fastball (B3.data.PITCH's v)
@@ -402,7 +403,7 @@
   // elsewhere's at 0.82 of its density: ln 0.804 / ln 0.82). It moves the inches thrown, not the hooks (the ball's flight already
   // carries Coors in B3.ball's air; the hooks reading it is R2.3's or the architect's call).
   // fadeSpin: rpm lost a point of fade (the fade lowers spin a little; the hooks' fade is Mastery's, PITCH.fade.mastery).
-  // R2.1f (tools/breakscatter.js, tools/lib/audit/out/R21f.json; every number MLB 2025's, Claude's defaults unless marked):
+  // R2.1f (tools/breakscatter.js, tools/lib/audit/r21f-targets.json; every number MLB 2025's, Claude's defaults unless marked):
   // effP: each pitcher's own spin efficiency (owner's choice, Dec 12): Savant's active spin by type across pitchers, percentiles
   //   5/25/50/75/95 (%), read at his own draw (B3.ratings.residOf's e, from his id: never saved). The card's Gyro is 100 less it.
   // effLink: how efficiency moves the break, inches a point [ivb, arm-side hb]: each pitcher-season's mean break less P2's model,
@@ -1172,6 +1173,7 @@
     if (pit.stamina === null) pit.stamina = has(STAMINA, player.role) ? STAMINA[player.role] : STAMINA.other;
     pit.q = Object.assign({}, pit.q || {});
     pit.resid = Object.assign({}, pit.resid || {});
+    pit.scat = Object.assign({}, pit.scat || {});
     pit.shapes = Object.assign({}, pit.shapes || {});
     pit.gaps = Object.assign({}, pit.gaps || {});
     return {

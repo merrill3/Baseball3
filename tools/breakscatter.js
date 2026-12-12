@@ -1,6 +1,6 @@
 // Pitch-to-pitch break scatter and each pitcher's own spin efficiency: MLB's targets from the Phase 1 Statcast cache (ratings
 // overhaul R2.1f; docs/overhaul/phase2-r21.md section 2). Reads the cache (docs/overhaul/runbook.md "Getting the cache") and
-// Savant's active-spin leaderboards (activespin_YYYY.csv, in the same folder), and writes tools/lib/audit/out/R21f.json, which
+// Savant's active-spin leaderboards (activespin_YYYY.csv, in the same folder), and writes tools/lib/audit/r21f-targets.json, which
 // tools/pitchladder.js reads for its scatter, hanger and efficiency rows (so the ladder needs no cache).
 // Usage: node tools/breakscatter.js --cache=DIR [--years=2024,2025,2026]
 // What it measures (every choice Claude's default, R2.1f):
@@ -265,7 +265,7 @@ async function main() {
     out.eff[y] = efficiency(G, B3, o.cache, y);
     console.log(y + ' done (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)');
   }
-  const file = path.join(__dirname, 'lib', 'audit', 'out', 'R21f.json');
+  const file = path.join(__dirname, 'lib', 'audit', 'r21f-targets.json');
   fs.writeFileSync(file, JSON.stringify(out, null, 1) + '\n');
   console.log('wrote ' + path.relative(process.cwd(), file));
 }

@@ -112,15 +112,20 @@
 
   // His spot on the rubber, as a normal z (R2.1b, Claude's default: release side varies more than the arm angle explains): a
   // fixed draw from his id (FNV-1a hash, Box-Muller), 0 without an id, so it needs no stored key and no draw from a game's rng.
-  function rubberZ(player) {
+  // mix (R2.1f): finish both hashes with murmur3's fmix32, so strings that differ only near the end (his id with a key) give
+  // independent draws; plain FNV-1a left R2.1c's own ivb and rpm draws correlated -0.80 across players.
+  function rubberZ(player, mix) {
     const id = player.id;
     if (id === undefined || id === null) return 0;
     const s = String(id);
     let h = 2166136261, k = 374761393;
     for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; k = Math.imul(k ^ s.charCodeAt(i), 2246822519) >>> 0; }
+    if (mix) { h = fmix(h); k = fmix(k ^ h); }
     const u = (h + 0.5) / 4294967296, v = (k + 0.5) / 4294967296;
     return Math.max(-3, Math.min(3, Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v)));
   }
+
+  function fmix(h) { h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return h >>> 0; }
 
   // His own draws for one pitch type (R2.1c, Claude's default, as rubberZ: from his id, never saved): { v, h, s, spd, e } normal z's
   // for the break's look (ivb, hb), the pitch's own rpm, its own speed and (R2.1f) its own spin efficiency (B3.tune.MOVE.effP).
@@ -129,7 +134,7 @@
     const id = player.id;
     if (id === undefined || id === null) return { v: 0, h: 0, s: 0, spd: 0, e: 0 };
     const out = {};
-    for (const k of ['v', 'h', 's', 'spd', 'e']) out[k] = rubberZ({ id: String(id) + '|' + type + '|' + k });
+    for (const k of ['v', 'h', 's', 'spd', 'e']) out[k] = rubberZ({ id: String(id) + '|' + type + '|' + k }, true);
     return out;
   }
 
