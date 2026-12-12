@@ -13,6 +13,7 @@ const fixture = require('./fixtures/bridge-r21c.json');
 module.exports = function (t) {
   t.test('a pitch at its type\'s norm plays exactly as grade 1 did, and each Mastery point as it did', () => {
     const B3 = loadCore();
+    B3.tune.SWING.vaa = null; // R2.1d's approach-angle term off: the bridge checks the movement alone (as soft's pin)
     // (Through JSON, as the fixture was saved: a missing contact's numbers read null.)
     const res = JSON.parse(JSON.stringify(bridge.run(B3, { norm: true, soft: 0.95, move: (B, type, L) => B.ratings.masteryQ(type, B.ratings.curve(L)) })));
     assert.strictEqual(res.pitches.length, fixture.pitches.length, 'the same pitches');
