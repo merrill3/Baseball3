@@ -1,0 +1,316 @@
+// The pitch ladders (ratings overhaul R2.1a; docs/overhaul/phase2-r21.md section 2): the measuring tool every later R2.1 packet
+// fits against. Plays N seeded regular-season games and records every pitch's physics (type, release speed, perceived speed,
+// flight time, rpm, spin efficiency, induced vertical and arm-side break, release height, side and extension, VAA and HAA) with
+// its outcome (swing, whiff, contact, exit speed, launch angle); then prints each Layer 1 ladder beside its MLB target from
+// tools/lib/audit/ledger.json (a few from tools/lib/audit/out/P6.json and docs/overhaul/briefs/P3.md, marked), each with its n
+// and a pass or miss. Columns the engine doesn't have yet print "not built". Reads only: no core file changes (B3.game.sim
+// and B3.pitch.throw are wrapped inside loadCore()'s sandbox, as tools/lib/audit/engine.js does).
+// Usage: node tools/pitchladder.js [--games=2430] [--seed=1] [--json[=FILE]]
+//   --games  regular-season games to play (default one season, 2,430); more than a season plays the next seeds' leagues
+//            (seed S, S+1, ...: tools/lib/audit/engine.js seedOf), each a pitcher-season of its own, as MLB's rows are
+//   --json   writes the table as JSON (to FILE, or to stdout in place of the text table), for the briefs
+// Pass rules (Claude's defaults, R2.1a):
+//   percentile ladders (5/25/50/75/95 across pitchers): the engine's median inside MLB's 25-75 and its 5-95 width 0.5-1.5x MLB's
+//   a target with an interval: the engine's estimate inside it
+//   a single number with no interval: within 25% of it
+//   Coors' break ratio: the engine's break loss at its thinnest-air park, scaled by that park's air-density loss (MLB's is
+//   Coors' 0.82), inside MLB's scaled interval
+// Per-pitcher type means need 100+ pitches of the type (the ledger's rule); the velocity slopes use P6's own season rows
+// (250+ PA, 100+ primary fastballs) and P6's code (tools/lib/audit/P6.js aggregate / views), so they match G-VELO-engine.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { loadCore } = require('./lib/load');
+const S = require('./lib/stats');
+const P6 = require('./lib/audit/P6');
+const { seedOf } = require('./lib/audit/engine');
+
+const AUDIT = path.join(__dirname, 'lib', 'audit');
+const LEDGER = JSON.parse(fs.readFileSync(path.join(AUDIT, 'ledger.json'), 'utf8'));
+const TYPES = ['FF', 'SI', 'FC', 'SL', 'ST', 'CU', 'CH', 'FS'];
+const FBT = ['FF', 'SI', 'FC'];
+const SEC = ['SL', 'ST', 'CU', 'CH', 'FS'];
+const MIN_TYPE = 100, REPS = 500;
+const NB = 'not built';
+// The per-pitch columns: what each is today. Engine-built columns are measured; the rest wait for R2.1b-d.
+const COLUMNS = {
+  type: 'built', release_speed: 'built', perceived_speed: 'built (one league release distance)', flight_ms: 'built',
+  rpm: NB, spin_efficiency: NB, ivb: 'built (type base x grade)', hb: 'built (type base x grade)',
+  release_height: NB, release_side: NB, extension: 'built (one league constant)', arm_angle: NB, vaa: NB, haa: NB,
+  swing: 'built', whiff: 'built', contact: 'built', exit_speed: 'built', launch_angle: 'built'
+};
+
+function args() {
+  const a = process.argv.slice(2);
+  const opt = (k, d) => { const x = a.find((s) => s === '--' + k || s.startsWith('--' + k + '=')); return x === undefined ? d : x.includes('=') ? x.slice(k.length + 3) : true; };
+  return { games: parseInt(opt('games', '2430'), 10), seed: opt('seed', '1'), json: opt('json', null) };
+}
+
+const fin = Number.isFinite;
+const r2 = (x) => (fin(x) ? Math.round(x * 100) / 100 : null), r3 = (x) => (fin(x) ? Math.round(x * 1000) / 1000 : null);
+
+// ---- playing and recording ----
+function play(o) {
+  const rows = [], bad = { align: 0 };
+  let count = 0, k = 0, B3 = null;
+  while (count < o.games) {
+    B3 = loadCore();
+    const L = B3.league.create(seedOf(o.seed, k)), Sn = B3.season.create(L, { user: null }), year = 2027 + k;
+    const P = B3.tune.PITCH, ext = 60.5 - P.releaseFt;
+    let thrown = [];
+    const thr = B3.pitch.throw;
+    B3.pitch.throw = function () { const p = thr.apply(this, arguments); thrown.push(p); return p; };
+    const sim = B3.game.sim;
+    B3.game.sim = function (opts) {
+      thrown = [];
+      const g = sim.apply(this, arguments);
+      if (opts.type === 'regular' && count < o.games) { record(B3, g, thrown, opts, year, ext, rows, bad, count); count++; }
+      return g;
+    };
+    B3.season.sim(L, Sn, { to: Sn.days, stop: () => count >= o.games });
+    B3.pitch.throw = thr; B3.game.sim = sim;
+    k++;
+  }
+  return { rows, bad, B3, seasons: k };
+}
+
+// One game's pitches, the log's pitch events matched in order to the pitches as thrown (checked by type and speed).
+function record(B3, g, thrown, opts, year, ext, rows, bad, gi) {
+  const log = g.log, elev = opts.park && fin(opts.park.elevation) ? opts.park.elevation : B3.tune.BALL.air.ref, first = {};
+  let j = 0;
+  for (let i = 0; i < log.length; i++) {
+    const e = log[i];
+    if (e.e !== 'pitch') continue;
+    const p = thrown[j++];
+    if (!p || p.type !== e.t || p.speed !== e.v) { bad.align++; continue; }
+    const pa = log[i + 1] && log[i + 1].e === 'pa' ? log[i + 1] : null;
+    const mirror = p.throws === 'L' ? -1 : 1;
+    const start = first[e.p] === undefined ? (first[e.p] = e.i === 1) : false; // a pitcher whose first pitch is in the 1st: a starter (P6: pc 0, inning 1)
+    rows.push({
+      y: year, g: year * 10000 + gi, pid: e.p, start, throws: p.throws, type: p.type, v: p.speed, ms: B3.pitch.flightMs(p.speed),
+      ivb: p.vz, hb: -p.hx * mirror, ext, elev, zone: p.zone ? 1 : 2,
+      swing: e.r === 'S' || e.r === 'F' || e.r === 'X' ? 1 : 0, whiff: e.r === 'S' ? 1 : 0, contact: e.r === 'F' || e.r === 'X' ? 1 : 0,
+      inplay: e.r === 'X' ? 1 : 0, ev: e.r === 'X' && fin(e.ev) ? e.ev : NaN, la: e.r === 'X' && fin(e.la) ? e.la : NaN,
+      pa: pa ? 1 : 0, k: pa && pa.res === 'K' ? 1 : 0, bb: pa && pa.res === 'BB' ? 1 : 0
+    });
+  }
+  if (j !== thrown.length) bad.align += Math.abs(thrown.length - j);
+}
+
+// Perceived speed (Claude's default): release speed x (60.5 - MLB's median fastball extension) / the release distance, so a
+// pitcher at MLB's median extension is perceived at release speed; a foot more adds about speed / 54 mph (P6's 1.68 / ft).
+function perceive(rows) {
+  const ref = 60.5 - parse(target('L1.extension.extension')).p['50'];
+  for (const r of rows) r.perc = r.v * ref / (60.5 - r.ext);
+}
+
+// ---- targets ----
+const target = (id) => {
+  const t = LEDGER.targets.find((x) => x.id === id);
+  if (!t) throw new Error('pitchladder: no ledger target ' + id);
+  return t;
+};
+function parse(t) {
+  if (typeof t.value === 'number') return { kind: 'one', v: t.value };
+  if (typeof t.value === 'string' && t.value[0] === '{') return { kind: 'pct', p: JSON.parse(t.value) }; // only percentile targets are read this way
+  const m = /^(-?[\d.]+) \[(-?[\d.]+), (-?[\d.]+)\]/.exec(String(t.value));
+  if (m) return { kind: 'ci', v: +m[1], ci: [+m[2], +m[3]] };
+  return { kind: 'one', v: parseFloat(t.value) };
+}
+
+const fmtP = (p) => [5, 25, 50, 75, 95].map((k) => r2(p[k])).join(' / ');
+function pctRow(id, stat, xs, t) {
+  const T = parse(t), row = { id, stat, mlb: fmtP(T.p), mlb_n: t.n, n: xs.length };
+  if (xs.length < 5) return Object.assign(row, { engine: 'too few', verdict: 'miss' });
+  const E = S.quantiles(xs), wE = E[95] - E[5], wM = T.p[95] - T.p[5], w = wM ? wE / wM : NaN;
+  const ok = E[50] >= T.p[25] && E[50] <= T.p[75] && w >= 0.5 && w <= 1.5;
+  return Object.assign(row, { engine: fmtP(E) + '  (width ' + r2(w) + 'x)', verdict: ok ? 'pass' : 'miss', e: E });
+}
+const nbRow = (id, stat, t, mlb) => ({ id, stat, mlb: mlb || (t ? (parse(t).kind === 'pct' ? fmtP(parse(t).p) : String(t.value)) : ''), mlb_n: t ? t.n : null, n: 0, engine: NB, verdict: NB });
+function ciRow(id, stat, est, n, v, ci) {
+  if (!fin(est.b)) return { id, stat, mlb: r3(v) + ' [' + r3(ci[0]) + ', ' + r3(ci[1]) + ']', engine: 'too few', n: n || 0, verdict: 'miss' };
+  return { id, stat, mlb: r3(v) + ' [' + r3(ci[0]) + ', ' + r3(ci[1]) + ']', engine: est.ci ? r3(est.b) + ' [' + r3(est.ci[0]) + ', ' + r3(est.ci[1]) + ']' : String(r3(est.b)), n, verdict: fin(est.b) && est.b >= ci[0] && est.b <= ci[1] ? 'pass' : 'miss' };
+}
+function oneRow(id, stat, est, n, v, mlbN) {
+  if (!(n >= 5)) return { id, stat, mlb: String(r3(v)), mlb_n: mlbN, engine: 'too few', n: n || 0, verdict: 'miss' };
+  return { id, stat, mlb: String(r3(v)), mlb_n: mlbN, engine: String(r3(est)), n, verdict: fin(est) && Math.abs(est - v) <= 0.25 * Math.abs(v) ? 'pass' : 'miss' };
+}
+
+// ---- the ladders ----
+function perPitcher(rows) { // season:pitcher -> { type -> { n, v, ivb, hb, ext } }, plus pooled fastballs
+  const M = new Map();
+  for (const r of rows) {
+    const key = r.y + ':' + r.pid; let m = M.get(key); if (!m) { m = {}; M.set(key, m); }
+    for (const t of [r.type].concat(FBT.includes(r.type) ? ['FB'] : [])) {
+      const c = m[t] || (m[t] = { n: 0, v: 0, ivb: 0, hb: 0, ext: 0 });
+      c.n++; c.v += r.v; c.ivb += r.ivb; c.hb += r.hb; c.ext += r.ext;
+    }
+  }
+  return M;
+}
+const means = (M, t, f) => { const o = []; for (const m of M.values()) { const c = m[t]; if (c && c.n >= MIN_TYPE) o.push(c[f] / c.n); } return o; };
+
+function ladders(run) {
+  const rows = run.rows, M = perPitcher(rows), out = [], has = (t) => !!run.B3.data.PITCH[t];
+  const noType = (id, stat, T, t) => Object.assign(nbRow(id, stat, T), { engine: NB + ' (the engine has no ' + t + ')' });
+  const sec = (title) => out.push({ section: title });
+  // Release and velocity
+  sec('Release and velocity (R2.1b)');
+  out.push(pctRow('L1.velocity.fb_velo', 'fastball (FF SI FC) speed, per pitcher, mph', means(M, 'FB', 'v'), target('L1.velocity.fb_velo')));
+  out.push(pctRow('L1.velocity.ff_velo', 'four-seam speed, per pitcher, mph', means(M, 'FF', 'v'), target('L1.velocity.ff_velo')));
+  out.push(pctRow('L1.extension.extension', 'fastball extension, per pitcher, ft', means(M, 'FB', 'ext'), target('L1.extension.extension')));
+  for (const id of ['L1.arm_slot.arm_angle', 'L1.arm_slot.release_z', 'L1.arm_slot.release_x']) out.push(nbRow(id, target(id).stat, target(id)));
+  const vel = velocity(rows, run.B3);
+  for (const y of vel.years) {
+    const V = vel.v.across[y] || {}, tag = vel.years.length > 1 ? ' (' + y + ')' : '';
+    const w = parse(target('P6.across.whiff.2025')), k = parse(target('P6.across.k.2025'));
+    out.push(ciRow('P6.across.whiff.2025' + tag, 'whiff per swing (pts) per mph of primary fastball, across pitchers (G-VELO-engine)', V.whiff || { b: NaN }, V.whiff ? V.whiff.n : 0, w.v, w.ci));
+    out.push(ciRow('P6.across.k.2025' + tag, 'K % (pts) per mph of primary fastball, across pitchers', V.k || { b: NaN }, V.k ? V.k.n : 0, k.v, k.ci));
+    const sd = vel.v.sd[y] || {};
+    out.push(oneRow('P6.json velocity.2025.sd' + tag, 'SD of primary-fastball speed across pitchers, mph (out/P6.json)', sd.sd, sd.n, vel.p6.sd, null));
+    out.push(oneRow('P6.json velocity.2025.game_sd' + tag, 'game-to-game SD of a pitcher\'s fastball speed, mph (out/P6.json)', sd.game_sd, sd.game_n, vel.p6.game_sd, null));
+  }
+  const pf = vel.p6.per_ft;
+  out.push(nbRow('P6.json perceived_speed.2025.per_ft', 'perceived mph per foot of extension (out/P6.json; one league extension today)', null, pf ? r3(pf.b) + ' [' + r3(pf.ci[0]) + ', ' + r3(pf.ci[1]) + ']' : ''));
+  const sp = sep(rows, vel.A, run.B3), st = parse(target('P6.sep.fe.whiff.2025'));
+  out.push(ciRow('P6.sep.fe.whiff.2025', 'G-SEP: secondaries\' whiff per swing per mph of the day\'s fastball, own speed held, within pitcher and type', sp, sp.n, st.v, st.ci));
+  // Movement by type
+  sec('Movement by type (R2.1c, R2.1d)');
+  for (const t of TYPES) {
+    for (const f of ['spd', 'spin', 'ivb', 'hb', 'vaa', 'haa']) {
+      const id = 'L1.movement.' + f + '_' + t, T = LEDGER.targets.find((x) => x.id === id);
+      if (!T) continue;
+      if (!has(t)) out.push(noType(id, T.stat.replace(/ \(100\+ pitches of the type\)/, ''), T, t));
+      else if (f === 'spd' || f === 'ivb' || f === 'hb') out.push(pctRow(id, T.stat.replace(/ \(100\+ pitches of the type\)/, ''), means(M, t, f === 'spd' ? 'v' : f), T));
+      else out.push(nbRow(id, T.stat.replace(/ \(100\+ pitches of the type\)/, ''), T));
+    }
+  }
+  sec('Mastery: the per-pitcher spread of a type\'s break (R2.1c)');
+  for (const t of TYPES) for (const [f, ax] of [['v', 'ivb'], ['h', 'hb']]) {
+    const id = 'L1.mastery.' + t + '_' + f + '_sd', T = LEDGER.targets.find((x) => x.id === id);
+    if (!T) continue;
+    if (!has(t)) { out.push(noType(id, t + ' break SD across pitchers (MLB: residual SD)', T, t)); continue; }
+    const xs = means(M, t, ax);
+    out.push(oneRow(id, t + ' ' + (f === 'v' ? 'induced vertical' : 'arm-side') + ' break SD across pitchers, in (MLB: residual SD)', xs.length > 2 ? S.sd(xs) : NaN, xs.length, parse(T).v, T.n));
+  }
+  sec('Slot and air (R2.1c)');
+  out.push(nbRow('P3 ff_ride', 'four-seam induced vertical break against arm angle, r (docs/overhaul/briefs/P3.md; not in the ledger)', null, '0.72 [0.62, 0.80] (n 257)'));
+  out.push(coors(rows, run.B3));
+  return out;
+}
+
+// G-VELO's season rows through P6's own aggregate and views (one pseudo-year per season played).
+function velocity(rows, B3) {
+  const n = rows.length, ps = new Map(), P = [];
+  const R = { PS: new Int32Array(n), GK: new Float64Array(n), T: new Int8Array(n), SPD: new Float32Array(n), EFF: new Float32Array(n).fill(NaN), EXT: new Float32Array(n).fill(NaN), n, P };
+  const K = R.K = { sw: new Int8Array(n), wh: new Int8Array(n), zone: new Int8Array(n), pa: new Int8Array(n), k: new Int8Array(n), bb: new Int8Array(n), ev: new Float32Array(n).fill(NaN), rv: new Float32Array(n).fill(NaN) };
+  rows.forEach((r, i) => {
+    const key = r.y + ':' + r.pid; let k = ps.get(key);
+    if (k === undefined) { k = P.length; ps.set(key, k); P.push({ y: r.y, pid: r.pid, g: new Set(), gs: new Set() }); }
+    P[k].g.add(r.g); if (r.start) P[k].gs.add(r.g);
+    R.PS[i] = k; R.GK[i] = r.g; R.T[i] = FBT.indexOf(r.type) + 1; R.SPD[i] = r.v;
+    K.sw[i] = r.swing; K.wh[i] = r.whiff; K.zone[i] = r.zone; K.pa[i] = r.pa; K.k[i] = r.k; K.bb[i] = r.bb; if (r.inplay && fin(r.ev)) K.ev[i] = r.ev;
+  });
+  const A = P6.aggregate(R), years = [...new Set(rows.map((r) => r.y))].sort();
+  A.ps = ps;
+  const v = P6.views(A, years, B3.rng.create(P6.SEED), false);
+  const j = JSON.parse(fs.readFileSync(path.join(AUDIT, 'out', 'P6.json'), 'utf8')).metrics;
+  const p6 = { sd: j.velo_slopes.mlb.velocity['2025'].sd, game_sd: j.velo_slopes.mlb.velocity['2025'].game_sd, per_ft: j.perceived_speed.mlb['2025'].per_ft };
+  return { A, years, v, p6 };
+}
+
+// G-SEP (the engine's version of P6's fe view, without the physics columns the engine lacks): secondary pitches swung at, whiff on
+// the day's primary-fastball speed (10+ of them that game) and the pitch's own speed, demeaned within pitcher-season x type
+// (fixed effects); cluster bootstrap over pitcher-seasons. Per mph, as a share (P6's units).
+function sep(rows, A, B3) {
+  const day = new Map();
+  rows.forEach((r) => {
+    const s = A.season[A.ps.get(r.y + ':' + r.pid)];
+    if (!s || !s.ok || r.type !== FBT[s.prim - 1]) return;
+    const k = r.y + ':' + r.pid + ':' + r.g, d = day.get(k) || { n: 0, v: 0 }; d.n++; d.v += r.v; day.set(k, d);
+  });
+  const cells = new Map();
+  for (const r of rows) {
+    if (!r.swing || !SEC.includes(r.type)) continue;
+    const d = day.get(r.y + ':' + r.pid + ':' + r.g); if (!d || d.n < 10) continue;
+    const ck = r.y + ':' + r.pid + ':' + r.type; let c = cells.get(ck); if (!c) { c = []; cells.set(ck, c); }
+    c.push([d.v / d.n, r.v, r.whiff]);
+  }
+  const cl = new Map(); // pitcher-season -> summed demeaned cross-products [s11, s12, s22, s1y, s2y]
+  for (const [ck, c] of cells) {
+    if (c.length < 30) continue;
+    const m = [0, 1, 2].map((q) => c.reduce((t, x) => t + x[q], 0) / c.length), a = [0, 0, 0, 0, 0];
+    for (const x of c) { const d1 = x[0] - m[0], d2 = x[1] - m[1], dy = x[2] - m[2]; a[0] += d1 * d1; a[1] += d1 * d2; a[2] += d2 * d2; a[3] += d1 * dy; a[4] += d2 * dy; }
+    const key = ck.slice(0, ck.lastIndexOf(':')), s = cl.get(key) || [0, 0, 0, 0, 0];
+    for (let q = 0; q < 5; q++) s[q] += a[q];
+    cl.set(key, s);
+  }
+  const C = [...cl.values()];
+  const fit = (ix) => { const a = [0, 0, 0, 0, 0]; for (const i of ix) for (let q = 0; q < 5; q++) a[q] += C[i][q]; const det = a[0] * a[2] - a[1] * a[1]; return (a[3] * a[2] - a[4] * a[1]) / det; };
+  if (C.length < 10) return { b: NaN, n: C.length };
+  const bt = S.bootstrap(C.length, fit, B3.rng.create(P6.SEED + 1), { reps: REPS });
+  return { b: bt.est, ci: bt.ci, n: C.length };
+}
+
+// Coors' break ratio (G-AIR): break magnitude at the engine's thinnest-air park over the same pitcher and type elsewhere, pooled
+// (weighted by the thin park's pitches). Its target is MLB's ratio at Coors (density 0.82 of elsewhere), scaled to the engine
+// park's own density loss (exp(-(elevation - elsewhere's mean elevation) / 27,500 ft), unscaled air: Claude's default).
+function coors(rows, B3) {
+  const t = target('L1.air.pitch_break_ratio'), T = parse(t), top = rows.reduce((m, r) => Math.max(m, r.elev), -Infinity);
+  const cells = new Map();
+  let eSum = 0, eN = 0;
+  for (const r of rows) {
+    const k = r.y + ':' + r.pid + ':' + r.type, c = cells.get(k) || { tn: 0, tb: 0, on: 0, ob: 0 }, b = Math.hypot(r.ivb, r.hb);
+    if (r.elev === top) { c.tn++; c.tb += b; } else { c.on++; c.ob += b; eSum += r.elev; eN++; }
+    cells.set(k, c);
+  }
+  let num = 0, den = 0, n = 0;
+  for (const c of cells.values()) if (c.tn && c.on) { num += c.tb; den += c.tn * c.ob / c.on; n++; }
+  const ratio = num / den, dens = Math.exp(-(top - eSum / eN) / B3.tune.BALL.air.height), mlbLoss = 1 - 0.82;
+  const scale = (1 - dens) / mlbLoss, lo = 1 - (1 - T.ci[0]) * scale, hi = 1 - (1 - T.ci[1]) * scale;
+  return {
+    id: 'L1.air.pitch_break_ratio', stat: 'break magnitude at the thinnest-air park (' + top + ' ft, density ' + r3(dens) + ') over the same pitchers elsewhere',
+    mlb: r3(T.v) + ' [' + r3(T.ci[0]) + ', ' + r3(T.ci[1]) + '] at Coors (0.82); scaled here ' + r3(1 - (1 - T.v) * scale) + ' [' + r3(lo) + ', ' + r3(hi) + ']',
+    mlb_n: t.n, engine: String(r3(ratio)), n, verdict: ratio >= lo && ratio <= hi ? 'pass' : 'miss'
+  };
+}
+
+// ---- printing ----
+function text(o, tab) {
+  const L = [];
+  L.push(`pitch ladders: ${o.games} games (seed ${o.seed}, ${o.seasons} season${o.seasons > 1 ? 's' : ''}), ${o.pitches} pitches, ${o.pitchers} pitcher-seasons; ${o.align} log mismatches`);
+  L.push('per-pitch columns: ' + Object.entries(COLUMNS).map(([k, v]) => k + (v === NB ? ' (' + NB + ')' : '')).join(', '));
+  for (const r of tab) {
+    if (r.section) { L.push('', '== ' + r.section + ' =='); continue; }
+    L.push(`${r.verdict === 'pass' ? 'PASS' : r.verdict === 'miss' ? 'MISS' : '  --'}  ${r.id}: ${r.stat}`);
+    L.push(`        MLB    ${r.mlb}${r.mlb_n ? '  (n ' + (Array.isArray(r.mlb_n) ? r.mlb_n.join('/') : r.mlb_n) + ')' : ''}`);
+    L.push(`        engine ${r.engine}${r.n ? '  (n ' + r.n + ')' : ''}`);
+  }
+  const c = { pass: 0, miss: 0 }; c[NB] = 0;
+  for (const r of tab) if (r.verdict) c[r.verdict]++;
+  L.push('', `${c.pass} pass, ${c.miss} miss, ${c[NB]} not built`);
+  return L.join('\n');
+}
+
+function main() {
+  const o = args(), t0 = Date.now();
+  if (!(o.games > 0)) throw new Error('pitchladder: --games must be a positive number');
+  const run = play(o);
+  perceive(run.rows);
+  const tab = ladders(run);
+  const info = { games: o.games, seed: String(o.seed), seasons: run.seasons, pitches: run.rows.length, pitchers: new Set(run.rows.map((r) => r.y + ':' + r.pid)).size, align: run.bad.align };
+  const flight = S.quantiles(run.rows.filter((r) => r.type === 'FF').map((r) => r.ms)), perc = S.quantiles(run.rows.filter((r) => r.type === 'FF').map((r) => r.perc));
+  info.ff_flight_ms = fmtP(flight); info.ff_perceived_mph = fmtP(perc);
+  if (o.json) {
+    const js = JSON.stringify(Object.assign({ tool: 'tools/pitchladder.js', columns: COLUMNS }, info, { rows: tab.filter((r) => !r.section).map((r) => { const x = Object.assign({}, r); delete x.e; return x; }) }), null, 1) + '\n';
+    if (o.json === true) { process.stdout.write(js); return; }
+    fs.writeFileSync(o.json, js);
+  }
+  console.log(text(Object.assign({}, info), tab));
+  console.log(`four-seam flight time, ms (5/25/50/75/95): ${info.ff_flight_ms}; perceived speed, mph: ${info.ff_perceived_mph}`);
+  console.log(`(${Math.round((Date.now() - t0) / 1000)} s)`);
+  if (run.bad.align) process.exitCode = 1;
+}
+
+if (require.main === module) main();
+module.exports = { play, ladders, COLUMNS };
