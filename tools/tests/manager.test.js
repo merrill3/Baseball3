@@ -115,6 +115,7 @@ module.exports = function (t) {
     assert.ok(Math.abs(fchase(20) - fchase(80)) < 0.05, 'fastball chase ' + fchase(20) + ' / ' + fchase(80));
     // look() sees an unread curve higher than it is (step 1.5 task 4: one read per pitch), and a read one where it is.
     const e = setup({ bat: { vision: 20 } }), e2 = setup({ bat: { vision: 80 } });
+    e.g.teams[1].inp['HOM-SP'].pit.resid = {}; // R2.1d: an average curve (his own draws now count in the hooks; this one's flattened it)
     const p = e.B3.pitch.throw(e.g, low);
     const seen = (read) => { p.read = read; return e.B3.pitch.look(e.g, p).z; };
     assert.ok(seen(false) > p.z + 0.5 && Math.abs(seen(true) - p.z) < 1e-9, 'an unread curve looks higher');

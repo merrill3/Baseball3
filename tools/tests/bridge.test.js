@@ -24,17 +24,28 @@ module.exports = function (t) {
     for (const type of bridge.TYPES) assert.strictEqual(B3.tune.moveOf(type, 0), 1, type);
   });
 
-  t.test('his own draws (the break\'s look, the slider\'s and curve\'s own speed) leave every other pitch\'s move alone', () => {
-    const B3 = loadCore();
+  t.test('R2.1d: the hooks read the break as thrown: his own draws on the quality line, and the park\'s thin air', () => {
+    const B3 = loadCore(), T = B3.tune;
     const base = bridge.run(B3, { move: (B, type, L) => B.ratings.masteryQ(type, B.ratings.curve(L)) });
-    // With his own draws on (no opts.norm) the hooks are unchanged (the draws are the break's look and the type's speed), except
-    // the slider's and curve's own speed.
-    let same = 0, n = 0;
-    for (let i = 0; i < base.pitches.length; i++) {
-      const a = base.pitches[i], b = fixture.pitches[i];
-      if (a[1] === 'SL' || a[1] === 'CU') continue;
-      n++; if (a[8] === b[8]) same++;
-    }
-    assert.strictEqual(same, n, 'the own draws leave a pitch\'s move alone');
+    // With his own draws on (no opts.norm) each pitch's move is its type's norm plus Mastery's inches plus his own draws' inches on
+    // the line, at Spin 50 and the mean park; with them off (the fixture) it was Mastery's alone.
+    const { pair } = require('../lib/testteams');
+    const t2 = pair(), p = t2.home.players['HOM-SP'];
+    p.ratings = { spin: 50 }; p.arsenal = {}; for (const type of p.pitches) p.arsenal[type] = { mastery: 50, shape: 0 };
+    const own = B3.ratings.residOf(p, 'FF');
+    const pitchAt = (park) => {
+      const g = B3.game.create(Object.assign(pair(), { type: 'regular', rng: B3.rng.create('air'), park: park }));
+      const q = g.teams[1].inp['HOM-SP'].pit; q.resid = {}; // no own draws: the air alone
+      return B3.pitch.throw(g, { type: 'FF', x: 0, z: 2.5 });
+    };
+    assert.ok(Math.abs(T.moveOwn('FF', own)) > 0.01, 'his own draws move the four-seamer on its line');
+    let changed = 0;
+    for (let i = 0; i < base.pitches.length; i++) if (base.pitches[i][8] !== fixture.pitches[i][8]) changed++;
+    assert.ok(changed > base.pitches.length / 2, 'his own draws now change most pitches\' move (' + changed + ')');
+    // The park's thin air takes break away, so the four-seamer at 5,280 ft plays below its norm and its move below 1.
+    const thin = pitchAt({ id: 'THIN', elevation: 5280 }), mean = pitchAt(null);
+    assert.ok(Math.abs(mean.q) < 1e-9 && mean.move === 1, 'at the mean park, Spin and Mastery 50 and no own draws: the norm');
+    assert.ok(thin.q < -1 && thin.move < 0.95, 'thin air: q ' + thin.q + ', move ' + thin.move);
+    assert.ok(Math.abs(thin.vz / mean.vz - T.airBreak(5280)) < 1e-6, 'the break scales by the air');
   });
 };

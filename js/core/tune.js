@@ -454,6 +454,25 @@
   }
   // The hooks' movement for q inches against the type's norm on its quality line: 1 at the norm (B3.pitch reads it).
   function moveOf(type, q) { return Math.max(MOVE.min, 1 + (q || 0) / moveType(type).unit); }
+  // R2.1d: the hooks read the break as thrown against the type's norm on its quality line. The norm is the type's model at the
+  // pitch's own speed and the pitcher's own arm angle and extension (P2: the expected movement for his slot), at the league's mean
+  // park; so what counts is Spin's and Mastery's inches, his own draws and the park's air (Claude's default: the slot and speed act
+  // through their own hooks, the approach angle and R2.3's slot novelty, not twice). b: the model [ivb, hb] at his speed and release;
+  // qm: Mastery's inches (less the fade); sp: Spin's share of the break (spinRel x z); own: his own draws; air: the park's multiplier.
+  // Worked out on the line (the thrown inches less the norm, projected), so at Spin 50, no own draws and the mean park it is qm exactly.
+  function moveHook(type, b, qm, sp, own, air) {
+    const K = moveType(type), bd = b[0] * K.dv + b[1] * K.dh;
+    return air * (qm + sp * bd + moveOwn(type, own)) + (air - 1) * bd;
+  }
+  // His own draws' inches on the type's quality line (R2.1d: they now count in the hooks).
+  function moveOwn(type, own) { const K = moveType(type); return own ? K.ev * (own.v || 0) * K.dv + K.eh * (own.h || 0) * K.dh : 0; }
+  // A pitch's hook inches expected at the type's norm release and speed and the mean park, for the CPU's pitch mix (usePull): q (his
+  // rating's, Mastery's and Spin's at spinQ), Spin's part taken as thrown (spinRel x the norm's break on the line, which for a cutter or
+  // splitter is a little below 0 where spinQ held it at 0), and his own draws.
+  function moveExpect(type, q, spin, own) {
+    const K = moveType(type), bd = K.norm[0] * K.dv + K.norm[1] * K.dh;
+    return (q || 0) + (K.spinRel * bd - K.spinQ) * (spin || 0) + moveOwn(type, own);
+  }
   // A park's break multiplier: its air density against the league's mean park's (BALL.air's ref and height, unscaled: k is the
   // owner's size for the ball's flight), to MOVE.air. P2's models are the league's, so the mean park is 1.
   function airBreak(elev) { return Math.exp(-MOVE.air * ((elev === undefined || elev === null ? BALL.air.ref : elev) - BALL.air.ref) / BALL.air.height); }
@@ -782,7 +801,9 @@
     // standard park's (height: the air's scale height, density -3.6% a 1,000 ft; ref: the league's mean elevation, so the
     // standard park is the average one; k sized with tools/parks.js so the owner's thin-air park, New Mexico at 5,310 ft,
     // plays about +10% runs). Outfielders play parkDepth of the fence's difference from the standard park's deeper.
-    air: { height: 27500, ref: 806, k: 0.2 },
+    // R2.1d: k 0.2 -> 0.08. The pitches' hooks now read the thin air's lost break (MOVE.air), which alone took New Mexico from
+    // +9.7% to +16.7% runs; the carry is refit so the park plays as before (tools/parks.js: +9.6%, Salt Lake +7.1%, was +7.0%).
+    air: { height: 27500, ref: 806, k: 0.08 },
     parkDepth: 0.5,
     parkDepthMax: 20,
     fieldHeight: 3.5,  // feet: a bouncing ball this low can be fielded
@@ -1084,7 +1105,7 @@
 
   B3.tune = {
     BAT: BAT, PIT: PIT, STAMINA: STAMINA, FLD: FLD, POS: POS, RUN: RUN, BALL: BALL, ERR: ERR, STEAL: STEAL,
-    PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, airBreak: airBreak, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
+    PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, moveHook: moveHook, moveOwn: moveOwn, moveExpect: moveExpect, airBreak: airBreak, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
     inputs: inputs
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

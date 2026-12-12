@@ -98,7 +98,7 @@
       const P = C().pitch, r = g.rng, Z = B3.data.ZONE;
       const pit = g.teams[d.side].inp[d.pitcher].pit;
       const w = d.pitches.map((t) => {
-        let x = (P.use[t] || 1) * B3.ratings.usePull(t, pit.q[t] || 0); // by its movement (Session 30: per type; Session 34: below and above average; R2.1c: q, was the grade)
+        let x = (P.use[t] || 1) * B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t])); // by its movement (Session 30: per type; Session 34: below and above average; R2.1c: q, was the grade; R2.1d: as the hooks read it at the norm's release and the mean park, his own draws in)
         if (fast(t) && d.balls - d.strikes >= 2) x *= P.behind;
         if (d.strikes === 2 && t === pit.putAway) x *= P.putAway;
         return x;

@@ -97,10 +97,11 @@
     const own = w.p.pit.resid ? w.p.pit.resid[a.type] : undefined;
     const spd = own && T().MOVE.speedSd[a.type] ? T().MOVE.speedSd[a.type] * own.spd : 0;
     const speed = Math.round(((gap === undefined ? fastball(w, d) * type.v : fastball(w, d) - gap) + spd + r.normal(0, P.speedSd)) * 10) / 10;
-    // The movement (R2.1c): q inches against the type's norm (Mastery's and Spin's, less the fade's), which the hooks read as move.
-    const q = (w.p.pit.q[a.type] || 0) - P.fade.mastery * T().moveType(a.type).step * d;
-    const move = T().moveOf(a.type, q);
-    const br = breakOf(g, w, a.type, speed, q, d, own);
+    // The movement (R2.1c): q0 inches against the type's norm from the ratings (Mastery's and Spin's, less the fade's).
+    // R2.1d: the hooks read the break as thrown against the type's norm (B3.tune.moveHook): Spin, Mastery, his own draws and the air.
+    const q0 = (w.p.pit.q[a.type] || 0) - P.fade.mastery * T().moveType(a.type).step * d;
+    const br = breakOf(g, w, a.type, speed, q0, d, own);
+    const q = br.q, move = T().moveOf(a.type, q);
     const mirror = w.throws === 'L' ? -1 : 1;
     // Does the hitter pick this pitch up? (step 1.5 task 4: one read per pitch, his read share being the chance.) The same
     // read sets his swing choice (look), his timing (cpuTiming) and where his bat goes (expect), so a breaking ball he chases
@@ -120,17 +121,19 @@
 
   // A pitch's break and spin as thrown (R2.1c, B3.tune.MOVE): its type's model at this speed and his arm angle and extension,
   // Spin's share of the type's break, Mastery's inches (q less Spin's part) on the quality line, his own draws, and the park's air.
-  // { ivb, hb (inches to his arm side), rpm, eff }. Draws nothing.
+  // { ivb, hb (inches to his arm side), rpm, eff, q (R2.1d: the thrown break against the type's norm on its line, what the hooks
+  // read; B3.tune.moveHook) }. Draws nothing.
   function breakOf(g, w, type, speed, q, d, own) {
     const M = T().MOVE, K = T().moveType(type), pit = w.p.pit;
-    if (!M.model[type]) return { ivb: 0, hb: 0, rpm: 0, eff: 0 };
+    if (!M.model[type]) return { ivb: 0, hb: 0, rpm: 0, eff: 0, q: q };
     const b = T().moveModel(type, speed, pit.armAngle, pit.ext), o = own || { v: 0, h: 0, s: 0 };
     const sp = K.spinRel * (pit.spin || 0), qm = q - K.spinQ * (pit.spin || 0), air = T().airBreak(g.park ? g.park.elevation : undefined);
     return {
       ivb: air * (b[0] * (1 + sp) + qm * K.dv + K.ev * o.v),
       hb: air * (b[1] * (1 + sp) + qm * K.dh + K.eh * o.h),
       rpm: Math.max(0, b[2] * (1 + sp) + K.es * o.s - M.fadeSpin * d),
-      eff: M.eff[type]
+      eff: M.eff[type],
+      q: T().moveHook(type, b, qm, sp, o, air)
     };
   }
 
