@@ -673,17 +673,27 @@
     contactAll: 1,     // Contact's reach (step 1.5 task 4): the location and movement parts of the *where* spread are
                        // multiplied by (his Contact spread / an average hitter's) to this power (0: Contact moves only its
                        // own part, as in steps 1.2-1.5 task 3; 1: the whole spread)
-    speedCost: 0.04,   // a faster bat costs accuracy (step 1.5, owner's choice, Session 10): the *where* spread is
+    costLA: 0.12,      // R2.2b (Claude's default, the plan's split): the launch angle reads the *where* error / cost^costLA, so a faster
+                       // bat's extra spread moves contact and misses more than the launch angle's spread: LA spread across hitters
+                       // +0.07 a mph, attack angle held [MLB +0.09, 0.01-0.17] (0: +0.30; 1: -1.45). B3.pitch.resolve.
+    speedCost: 0.035,  // R2.2b (Claude's default, B3, links off): 0.035, was 0.04, with effort near 0 (whose removal steepened zone contact
+                       // per mph): across hitters whiff +1.28 a mph [MLB +1.37, 1.18-1.57], zone contact -1.12 [-1.00, -1.15 to -0.83].
+                       // A faster bat costs accuracy (step 1.5, owner's choice, Session 10): the *where* spread is
                        // multiplied by e^(speedCost x mph of his average bat speed above BAT.batSpeed), tuned so each mph
                        // moves whiffs, squared-up % and average exit speed as across real hitters (tools/ratingstats.js)
-    barrelCost: 0.0035, // and along the bat (the same choice): exit speed is multiplied by e^(-barrelCost x those mph), so
+    barrelCost: 0.0035, // R2.2b: kept (links off, mean exit speed +0.65-0.69 a mph [0.645, 0.58-0.72]; its 90th percentile +0.79 [0.854]:
+                       // 0.003 brings the top in, 0.83, and takes the mean out, 0.755). And along the bat (the same choice): exit speed is multiplied by e^(-barrelCost x those mph), so
                        // each mph of average bat speed adds about as much exit speed as across real hitters (0.57 mph
                        // on average, 0.83 at the top) instead of the squared-up formula's 1.23
-    effort: 0.5,       // share of the *where* spread added per standard deviation of a swing's bat speed above his own
+    effort: 0.005,     // R2.2b (Claude's default, B3): 0.005, was 0.5 (+11.2 whiff points per SD of a swing's own bat speed against MLB's
+                       // +0.48 [0.20, 0.76]; at 0 the engine gives about +0.44, at 0.01 +0.70, so nearly all of it is gone). The
+                       // share of the *where* spread added per standard deviation of a swing's bat speed above his own
                        // average (taken off below it): a harder swing than his usual is less accurate (step 1.5)
     batSd: 3.8,        // mph: one swing's bat speed against his average (step 1.5: Savant's fast-swing rate, 75+ mph,
                        // is about 19% of swings at a 71.7 average)
-    batCap: 1.3,       // his hardest swing: batSd x this above his average (step 1.5: Raw Power is a ceiling; Statcast's
+    batCap: 2.5,       // R2.2b (Claude's default, B3): 2.5, was 1.3, toward MLB's swing-z tail (p99 2.45; the engine's was 1.75, max
+                       // 1.9); the exit speed's 90th percentile and blasts stay in their ladders.
+                       // His hardest swing: batSd x this above his average (step 1.5: Raw Power is a ceiling; Statcast's
                        // hardest-hit balls stop near 110 mph for an average bat)
     plateShare: 0.9,   // pitch speed at the plate as a share of release speed
     offLoss: 0.37,     // exit speed lost at the glancing edge (scales with the *where* error to offPow; step 1.5, was 0.42
@@ -767,7 +777,8 @@
                        // 99: a pop-up drifts the other way no further than a high fly ball, so fewer slice foul)
     sprayAng: 0,       // degrees toward the opposite field per degree of launch angle above sprayMid (toward the pull side below it,
     sprayMid: 15,      // within 30 degrees either way; Session 21 hook, at no effect: the Session 22 fit found 0.04)
-    twoStrike: [0.80, 2], // with two strikes a hitter shortens up (step 1.4; Session 12, was 0.64: MLB 2024 whiffs 25.9% of
+    twoStrike: [0.80, 1], // R2.2b (Claude's default, B3): the mph 1, was 2 (adjusted two-strike bat speed -2.00 against MLB's -1.03
+                       // [-1.13, -0.92], now about -1.00); the spread share stays (whiffs -6.0 points [-5.92]). With two strikes a hitter shortens up (step 1.4; Session 12, was 0.64: MLB 2024 whiffs 25.9% of
                        // swings before two strikes and 24.5% with two): [share of his *where* spread, mph of bat
                        // speed he gives up (step 1.5; it was 4% of exit speed)]. Session 65 (Claude's default): 0.80, was 0.75,
                        // for the league's strikeouts: K 21.2% [MLB 2022-2026 22.1-22.7], now 22.5 (starters 22.0 [21.6-22.1],
