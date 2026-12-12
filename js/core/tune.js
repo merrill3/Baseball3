@@ -21,7 +21,8 @@
 
   // Hitting (DESIGN.md section 10: each input names the rating whose job it is).
   const BAT = {
-    contactSd: 1.19,   // Barrel (Contact's until R2.0b): spread of the *where* error, inches between bat and ball centers (Session 34, was 1.205: the level
+    contactSd: 1.30,   // R2.2b (Claude's default, the runs hold): 1.30, was 1.19, for the spread effort's removal took off (zone contact
+                       // 84.6 -> 83.4% [MLB 83.4], whiffs 24.9 -> 25.7% [25.0]). Barrel (Contact's until R2.0b): spread of the *where* error, inches between bat and ball centers (Session 34, was 1.205: the level
                        // after step 2.1e's pitching changes, four seeds: runs 4.60 -> 4.65, K 23.0 -> 22.8%, whiffs 26.0 -> 25.8%; Session 33, was 1.22: the level
                        // after step 2.1d's hitting changes, four seeds: runs 4.61 -> 4.65, K 22.9 -> 22.7%, whiffs 26.0 -> 25.8%; Session 22, was 1.33: the
                        // level fit, SWING.attack; rated teams' whiffs 26.2 -> 25.5% of swings [MLB 2024 25.3]; Session 28, was
@@ -617,7 +618,8 @@
 
   const SWING = {
     radius: 2.75,      // bat radius plus ball radius, inches: a bigger *where* error misses
-    foulBack: 0.545,   // share of radius past which contact is a glancing foul (tipped back; step 1.5, was 0.52: about
+    foulBack: 0.575,   // R2.2b (Claude's default): 0.575, was 0.545: with effort gone hard swings foul where they whiffed, so pitches per PA
+                       // rose 3.83 -> 3.95 on gametest's teams [MLB about 3.89], now 3.90. The share of radius past which contact is a glancing foul (tipped back; step 1.5, was 0.52: about
                        // half of all bat contact is foul, as in MLB; Session 12, 0.45; Session 22, was 0.42: with the wider
                        // spray more fouls come from balls hit outside the lines, so fewer are tipped back; 0.445 in the spray
                        // fit, 0.463 in the level fit; Session 23, 0.465 in the spray refit, 0.495 for strikeouts 22.7% and 3.89 pitches per PA on the target table;
@@ -681,14 +683,17 @@
                        // A faster bat costs accuracy (step 1.5, owner's choice, Session 10): the *where* spread is
                        // multiplied by e^(speedCost x mph of his average bat speed above BAT.batSpeed), tuned so each mph
                        // moves whiffs, squared-up % and average exit speed as across real hitters (tools/ratingstats.js)
-    barrelCost: 0.0035, // R2.2b: kept (links off, mean exit speed +0.65-0.69 a mph [0.645, 0.58-0.72]; its 90th percentile +0.79 [0.854]:
-                       // 0.003 brings the top in, 0.83, and takes the mean out, 0.755). And along the bat (the same choice): exit speed is multiplied by e^(-barrelCost x those mph), so
+    barrelCost: 0.003, // R2.2b (Claude's default, B3, links off): 0.003, was 0.0035, with effortBar: mean exit speed +0.71 a mph [MLB 0.645,
+                       // 0.58-0.72], its 90th percentile +0.83 [0.854, 0.80-0.90] (at 0.0035 +0.67 and +0.78). And along the bat (the same choice): exit speed is multiplied by e^(-barrelCost x those mph), so
                        // each mph of average bat speed adds about as much exit speed as across real hitters (0.57 mph
                        // on average, 0.83 at the top) instead of the squared-up formula's 1.23
     effort: 0.005,     // R2.2b (Claude's default, B3): 0.005, was 0.5 (+11.2 whiff points per SD of a swing's own bat speed against MLB's
                        // +0.48 [0.20, 0.76]; at 0 the engine gives about +0.44, at 0.01 +0.70, so nearly all of it is gone). The
                        // share of the *where* spread added per standard deviation of a swing's bat speed above his own
                        // average (taken off below it): a harder swing than his usual is less accurate (step 1.5)
+    effortBar: 0.2,    // R2.2b (Claude's default, B3's effort): the bar's noise (bar.sd) x (1 + effortBar x z) for a swing z SDs over his
+                       // own average, so a harder swing gains less exit speed than its bat speed gives: within a hitter +0.64 mph a mph
+                       // [MLB +0.62, 0.59-0.65] (0: +0.84), while its whiffs barely move (effort). B3.pitch.resolve.
     batSd: 3.8,        // mph: one swing's bat speed against his average (step 1.5: Savant's fast-swing rate, 75+ mph,
                        // is about 19% of swings at a 71.7 average)
     batCap: 2.5,       // R2.2b (Claude's default, B3): 2.5, was 1.3, toward MLB's swing-z tail (p99 2.45; the engine's was 1.75, max
@@ -696,7 +701,7 @@
                        // His hardest swing: batSd x this above his average (step 1.5: Raw Power is a ceiling; Statcast's
                        // hardest-hit balls stop near 110 mph for an average bat)
     plateShare: 0.9,   // pitch speed at the plate as a share of release speed
-    offLoss: 0.37,     // exit speed lost at the glancing edge (scales with the *where* error to offPow; step 1.5, was 0.42
+    offLoss: 0.36,     // R2.2b (Claude's default, the runs hold): 0.36, was 0.37, with bar.loss 0.13. Exit speed lost at the glancing edge (scales with the *where* error to offPow; step 1.5, was 0.42
                        // with a square; Session 22, was 0.45: with foulBack's wider fair core; Session 23, was 0.485: with SWING.bar)
     offPow: 2.5,       // the power: a near-center hit loses little, a mishit near the edge a lot (step 1.5)
     // Contact quality from Contact to Timing (Session 37, step 2.1h item 3, H-a; the size Claude's default): offLoss x (his Contact's
@@ -705,7 +710,8 @@
     // squared-up % 0.508 -> 0.261 [0.226], exit speed +0.085 -> -0.031 [-0.041], hard-hit % +0.285 -> +0.026 [-0.175]; at 0.5 squared-up
     // fell to 0.113. Timing's squared-up ladder 20 -> 99 23.1 points wide [MLB 26.7; about 0.7x before]; Contact's zone contact and
     // whiffs unchanged; the hitters' wOBA spread .264-.392 [.265-.373] (was .269-.398).
-    contactLoss: 0.35,
+    contactLoss: 0.28, // R2.2b (Claude's default): 0.28, was 0.35: with effort gone a good-contact hitter's balls came off 1.9 mph softer than a
+                       // poor one's (pitch.test.js, Contact 70 against 45 at the same timing; it was 1.0 before R2.2b), now about 1.0 again.
     offUnder: 0.855,   // share of that loss when the bat passes under the ball (step 1.5: Statcast's fly balls come off
                        // harder than its ground balls)
     timeLoss: 0.245,   // exit speed lost at missMs (scales with the square of the *when* error; step 1.5, was 0.45)
@@ -722,7 +728,8 @@
                        // jammed him too much, so his exit speed against fell where MLB's doesn't)
       sd: 4.1,         // ... and its noise, inches (Session 25, was 2.3: it keeps the soft contact that the timing part and timeFoul's
                        // fouls took away; rated teams' exit speed 88.9 [89.2], grounders under 80 mph 10.8% of balls in play, was 11.4)
-      loss: 0.11,      // share of exit speed lost 10 inches from the sweet spot (to the power pow), x jam when jammed
+      loss: 0.135,     // R2.2b (Claude's default, the runs hold): 0.135, was 0.11, with offLoss 0.36: the top of the exit speeds back
+                       // toward MLB's after effort's removal (90th percentile and max(EV, 88) a touch over MLB's medians). The share of exit speed lost 10 inches from the sweet spot (to the power pow), x jam when jammed
       pow: 1.8,
       jam: 1.35
       // Fitted (Session 23, two Nelder-Mead fits with offLoss, offUnder, timeLoss, locLoss, launchBase, BAT.launchSd and launchK)

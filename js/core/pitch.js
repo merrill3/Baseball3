@@ -353,7 +353,10 @@
     // gets its exit speed too, worked out with both random parts at their middle (no extra random draws, so games play out
     // the same); it has no launch angle or direction. Kept apart from contact (out.ev), as it never goes to B3.ball.
     if (foul) { out.r = 'F'; out.ev = Math.round(Math.max(20, evOf(0, 0)) * 10) / 10; return out; }
-    const ev = evOf(r.normal(0, B.sd), r.normal(0, S.evSd));
+    // R2.2b (Claude's default, B3's effort): a swing harder than his usual meets the ball off the barrel's sweet spot more often (the
+    // bar's noise x (1 + effortBar x z)), so it gains less exit speed than its bat speed alone gives (MLB within a hitter: +0.62 mph a
+    // mph of the swing's own bat speed) while its *where* error, and so its whiffs, barely moves (effort).
+    const ev = evOf(r.normal(0, B.sd * Math.max(0.5, 1 + (S.effortBar || 0) * z)), r.normal(0, S.evSd));
     // Launch angle: over the ball drives it down; high pitches go up. Launch sets the band.
     // The pitch's shape tilts it: a ground-ball shape (above 0) lowers the launch angle (step 1.3: a tilt,
     // not a quality, so it adds no movement for the hitter to misread).
