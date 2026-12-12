@@ -800,3 +800,8 @@ R2.2e waits for the architect's review of R2.2d. Compare against `tools/lib/audi
 
 ## 178. Hand-off for the next session
 R2.2s waits for the architect's review of R2.2d2. Compare against `tools/lib/audit/batladder/r22d2-after.json`; the pitch ladder is at 109 / 23 / 8; `PIT.soft` 0.89, R2.2's running total 0.02 of 0.02.
+
+## 179. The architect's review of R2.2d2 (Dec 12, 2026; merged into `claude/optimistic-rubin-5osy34`)
+- **Re-run here, all match section 177:** `test.js` 249 passed; `gametest.js 1000 7` all checks passed; `boot-check.js` and `player-page-check.js` passed; seasontest seed 1 runs 4.49, .247 / .317 / .408, HR 1.18, all checks passed; `batladder.js --links=both` 42 / 25 / 6; `pitchladder.js` 109 / 23 / 8. `PIT.soft` 0.89: R2.2's budget spent (stop rule 3: R2.2s–f hold the runs with other levers).
+- **Merged** (Claude's default): HR 1.16–1.18 [near 1.15], the HR leaders 43–58 [45–60] and .600 SLG hitters back, LA spread 27.2 held, over 50° 9.3 % [10.4]; the box test's catch narrowed as asked; the Stamina bars at 4 pitches until R2.3's mid-point check (documented, base drift).
+- **Not met, moved to R2.2s:** exit speed by type (fly balls' edge over grounders 2.9 mph [7.2]), ground balls 47 % [43.8], the pitch ladder 116 → 109 (more pop-ups on sinkers down, the ground-ball rise). Root cause (Duet's finding, sound): the launch angle's spread is mostly noise independent of contact quality, so exit speed is flat across launch angles.
