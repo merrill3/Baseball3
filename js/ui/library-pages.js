@@ -342,7 +342,6 @@
       const [x, y] = at(l.x, l.y);
       const g = mk('g', { class: 'lp-pc-' + l.code });
       mk('ellipse', { cx: x, cy: y, rx: l.sx * S, ry: l.sy * S, class: 'lp-mv-lg' }, null, g);
-      mk('circle', { cx: x, cy: y, r: 2.5, class: 'lp-mv-lc' }, null, g);
     }
     for (const p of C.pitches) {
       const [x, y] = at(p.x, p.y);

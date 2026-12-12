@@ -176,8 +176,7 @@ a.lp-q:hover { border-color: var(--accent); color: var(--accent); }
 .lp-mv-lab { font-size: 11.5px; font-weight: 700; fill: var(--paper-soft); }
 .lp-mv-lab.mid { text-anchor: middle; }
 .lp-mv-lab.end, .lp-mv-code.end { text-anchor: end; }
-.lp-mv-lg { fill: var(--pc); fill-opacity: 0.16; stroke: var(--pc); stroke-opacity: 0.55; stroke-width: 1; stroke-dasharray: 3 2; }
-.lp-mv-lc { fill: var(--pc); opacity: 0.6; }
+.lp-mv-lg { fill: var(--pc); fill-opacity: 0.16; stroke: none; } /* owner's choice, Dec 12: a soft league shading, no outline and no center point */
 .lp-mv-dot { fill: var(--pc); stroke: var(--card); stroke-width: 2; }
 .lp-mv-code { font-size: 12px; font-weight: 850; fill: var(--paper-ink); }
 .lp-mv-arm { flex: 0 0 auto; width: 140px; }
