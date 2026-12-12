@@ -402,6 +402,20 @@
   // elsewhere's at 0.82 of its density: ln 0.804 / ln 0.82). It moves the inches thrown, not the hooks (the ball's flight already
   // carries Coors in B3.ball's air; the hooks reading it is R2.3's or the architect's call).
   // fadeSpin: rpm lost a point of fade (the fade lowers spin a little; the hooks' fade is Mastery's, PITCH.fade.mastery).
+  // R2.1f (tools/breakscatter.js, tools/lib/audit/out/R21f.json; every number MLB 2025's, Claude's defaults unless marked):
+  // effP: each pitcher's own spin efficiency (owner's choice, Dec 12): Savant's active spin by type across pitchers, percentiles
+  //   5/25/50/75/95 (%), read at his own draw (B3.ratings.residOf's e, from his id: never saved). The card's Gyro is 100 less it.
+  // effLink: how efficiency moves the break, inches a point [ivb, arm-side hb]: each pitcher-season's mean break less P2's model,
+  //   on his active spin with his rpm held (n 75-499 by type; 2024 and 2026 within a few hundredths). A low-efficiency four-seamer
+  //   rides and runs less; a gyro change-up loses lift and fade; a curve's efficiency is its drop. Its spread is taken out of his own
+  //   draws (ev, eh), never Mastery's or Spin's, and capped by them (effCap of what an axis's own draws hold), so a type's
+  //   pitcher-to-pitcher break spread stays P2's; it counts in the hooks (B3.tune.moveOwn), centred on the type's mean efficiency.
+  // scatter: each throw's own break (owner's choice, Dec 12: the hung slider and the perfect one): v, h the SDs (in) of a normal
+  //   draw a pitch, r their correlation; MLB's within pitcher-season spread (50+ pitches of the type) less the engine's own spread
+  //   before it (speed, the day, the parks: tools/pitchladder.js before R2.1f). k: Mastery tightens it (a polished pitch repeats):
+  //   the scatter x exp(-k x his Mastery z - k^2), k the true SD of the log scatter across pitchers that their break size and
+  //   release's repeatability don't explain (split halves of odd and even games, partial r 0.54-0.89 by type: pitchers differ
+  //   consistently); the - k^2 keeps the league's mean square scatter MLB's.
   const MOVE = {
     model: {
       FF: { v: [7.364, -0.009, 0.154, -0.002, 0.516], h: [2.222, 0.161, -0.184, -0.001, -0.364], s: [801.478, 17.639, -0.497, -0.003, -20.11], sd: [1.641, 2.666, 133.5] },
@@ -420,7 +434,19 @@
     min: 0.3,
     speedSd: { SL: 1.5, CU: 2.8 },
     air: 1.1,
-    fadeSpin: 2
+    fadeSpin: 2,
+    effP: {
+      FF: [72.67, 84.8, 91.3, 95.8, 99.1], SI: [69.29, 79.78, 86.75, 92.8, 98], FC: [24.28, 37.65, 46.7, 55.4, 66.63], SL: [15.81, 23.53, 31.3, 39.18, 50.2],
+      CU: [41.7, 61.4, 72.6, 82.18, 93.5], CH: [68.72, 83.1, 91.1, 96.5, 99.1], FS: [65.5, 77.83, 86.05, 91.95, 96.95]
+    },
+    effLink: { FF: [0.105, 0.253], SI: [0.162, 0.09], FC: [0.181, 0.024], SL: [0.051, -0.111], CU: [-0.174, -0.058], CH: [0.164, 0.106], FS: [0.111, 0.091] },
+    effCap: 1,
+    scatter: {
+      FF: { v: 1.566, h: 2.079, r: -0.106, k: 0.087 }, SI: { v: 2.071, h: 1.925, r: -0.145, k: 0.121 },
+      FC: { v: 2.277, h: 2.151, r: 0.342, k: 0.138 }, SL: { v: 2.416, h: 2.085, r: 0.207, k: 0.204 },
+      CU: { v: 2.144, h: 2.236, r: 0.027, k: 0.148 }, CH: { v: 2.566, h: 2.31, r: -0.083, k: 0.191 },
+      FS: { v: 3.038, h: 2.918, r: 0.05, k: 0.171 }
+    }
   };
   // A type's model at a speed, arm angle and extension: [ivb, hb, rpm].
   function moveModel(type, speed, arm, ext) {
@@ -453,11 +479,49 @@
     a2 = Math.max(0, Math.min(a2, M.cap * Math.min(dv ? vv / (dv * dv) : Infinity, dh ? vh / (dh * dh) : Infinity)));
     const step = Math.sqrt(a2) / M.stepsSd[type];
     const unit = step / (M.bridge.step * (M.bridge.type[type] || 1));
+    // R2.1f: his own efficiency's part of the break comes out of his own draws' (each axis capped at effCap of them).
+    const ev0 = Math.sqrt(Math.max(0, vv - a2 * dv * dv - sv * sv)), eh0 = Math.sqrt(Math.max(0, vh - a2 * dh * dh - sh * sh));
+    const ef = effStats(type), lk = M.effLink[type] || [0, 0];
+    const cap = (x, own) => (ef.sd > 0 ? Math.sign(x) * Math.min(Math.abs(x), M.effCap * own / ef.sd) : 0);
+    const efV = cap(lk[0], ev0), efH = cap(lk[1], eh0);
     return {
       norm: b, dv: dv, dh: dh, step: step, unit: unit, spinQ: spinQ, spinRel: spinRel,
-      ev: Math.sqrt(Math.max(0, vv - a2 * dv * dv - sv * sv)), eh: Math.sqrt(Math.max(0, vh - a2 * dh * dh - sh * sh)),
-      es: M.ownLoad * sd[2]
+      ev: Math.sqrt(Math.max(0, ev0 * ev0 - efV * efV * ef.sd * ef.sd)), eh: Math.sqrt(Math.max(0, eh0 * eh0 - efH * efH * ef.sd * ef.sd)),
+      es: M.ownLoad * sd[2],
+      efV: efV, efH: efH, effMean: ef.mean, effSd: ef.sd
     };
+  }
+  // A type's efficiency across pitchers as drawn (effP read at a normal z, clipped as B3.ratings' draws at 3 and to 0-100):
+  // { mean, sd } in points (a sum over a fine grid of z).
+  function effStats(type) {
+    const P = MOVE.effP[type];
+    if (!P) return { mean: 0, sd: 0 };
+    let w = 0, m = 0, m2 = 0;
+    for (let z = -3; z <= 3.0001; z += 0.01) {
+      const d = Math.exp(-z * z / 2), e = effAt(type, z);
+      w += d; m += d * e; m2 += d * e * e;
+    }
+    m /= w;
+    return { mean: m, sd: Math.sqrt(Math.max(0, m2 / w - m * m)) };
+  }
+  // A pitcher's efficiency (points, 0-100) at his draw z: the type's percentiles read at z.
+  function effAt(type, z) { return Math.max(0, Math.min(100, pctAt(z, MOVE.effP[type]))); }
+  // His own efficiency for a type (a share, 0-1) from his own draws (B3.ratings.residOf's e); without one, the type's median.
+  function effOf(type, own) {
+    return own && Number.isFinite(own.e) && MOVE.effP[type] ? effAt(type, own.e) / 100 : (MOVE.eff[type] || 0);
+  }
+  // The break his own efficiency adds [ivb, hb] inches (0 without a draw: the norm).
+  function effBreak(type, own) {
+    if (!own || !Number.isFinite(own.e) || !MOVE.effP[type]) return [0, 0];
+    const K = moveType(type), x = effAt(type, own.e) - K.effMean;
+    return [K.efV * x, K.efH * x];
+  }
+  // Mastery's scatter multiplier for a pitch (R2.1f): exp(-k z - k^2), z his Mastery in the league's SDs of its table steps.
+  function scatterOf(type, steps) {
+    const S = MOVE.scatter[type];
+    if (!S || !S.k) return 1;
+    const z = (steps || 0) / (MOVE.stepsSd[type] || 1);
+    return Math.exp(-S.k * z - S.k * S.k);
   }
   // The hooks' movement for q inches against the type's norm on its quality line: 1 at the norm (B3.pitch reads it).
   function moveOf(type, q) { return Math.max(MOVE.min, 1 + (q || 0) / moveType(type).unit); }
@@ -467,12 +531,17 @@
   // through their own hooks, the approach angle and R2.3's slot novelty, not twice). b: the model [ivb, hb] at his speed and release;
   // qm: Mastery's inches (less the fade); sp: Spin's share of the break (spinRel x z); own: his own draws; air: the park's multiplier.
   // Worked out on the line (the thrown inches less the norm, projected), so at Spin 50, no own draws and the mean park it is qm exactly.
-  function moveHook(type, b, qm, sp, own, air) {
+  // R2.1f: sc, this throw's own scatter { v, h } inches (B3.pitch draws it), counts the same way: a hanger plays as one.
+  function moveHook(type, b, qm, sp, own, air, sc) {
     const K = moveType(type), bd = b[0] * K.dv + b[1] * K.dh;
-    return air * (qm + sp * bd + moveOwn(type, own)) + (air - 1) * bd;
+    return air * (qm + sp * bd + moveOwn(type, own) + (sc ? sc.v * K.dv + sc.h * K.dh : 0)) + (air - 1) * bd;
   }
-  // His own draws' inches on the type's quality line (R2.1d: they now count in the hooks).
-  function moveOwn(type, own) { const K = moveType(type); return own ? K.ev * (own.v || 0) * K.dv + K.eh * (own.h || 0) * K.dh : 0; }
+  // His own draws' inches on the type's quality line (R2.1d: they now count in the hooks; R2.1f: his own efficiency's with them).
+  function moveOwn(type, own) {
+    if (!own) return 0;
+    const K = moveType(type), e = effBreak(type, own);
+    return (K.ev * (own.v || 0) + e[0]) * K.dv + (K.eh * (own.h || 0) + e[1]) * K.dh;
+  }
   // A pitch's hook inches expected at the type's norm release and speed and the mean park, for the CPU's pitch mix (usePull): q (his
   // rating's, Mastery's and Spin's at spinQ), Spin's part taken as thrown (spinRel x the norm's break on the line, which for a cutter or
   // splitter is a little below 0 where spinQ held it at 0), and his own draws.
@@ -1117,7 +1186,7 @@
 
   B3.tune = {
     BAT: BAT, PIT: PIT, STAMINA: STAMINA, FLD: FLD, POS: POS, RUN: RUN, BALL: BALL, ERR: ERR, STEAL: STEAL,
-    PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, moveHook: moveHook, moveOwn: moveOwn, moveExpect: moveExpect, airBreak: airBreak, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
+    PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, moveHook: moveHook, moveOwn: moveOwn, moveExpect: moveExpect, airBreak: airBreak, effOf: effOf, effBreak: effBreak, scatterOf: scatterOf, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
     inputs: inputs
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

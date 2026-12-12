@@ -93,10 +93,18 @@ function record(B3, g, thrown, opts, year, rows, bad, gi) {
       vaa: fin(p.vaa) ? p.vaa : NaN, haa: fin(p.haa) ? p.haa : NaN, z: p.z, bid: e.b,
       swing: e.r === 'S' || e.r === 'F' || e.r === 'X' ? 1 : 0, whiff: e.r === 'S' ? 1 : 0, contact: e.r === 'F' || e.r === 'X' ? 1 : 0,
       inplay: e.r === 'X' ? 1 : 0, ev: e.r === 'X' && fin(e.ev) ? e.ev : NaN, la: e.r === 'X' && fin(e.la) ? e.la : NaN,
-      pa: pa ? 1 : 0, k: pa && pa.res === 'K' ? 1 : 0, bb: pa && pa.res === 'BB' ? 1 : 0
+      pa: pa ? 1 : 0, k: pa && pa.res === 'K' ? 1 : 0, bb: pa && pa.res === 'BB' ? 1 : 0,
+      c: e.c, res: resultOf(e.r, pa) // R2.1f: the count and the result, for the count-and-result run value (tools/breakscatter.js)
     });
   }
   if (j !== thrown.length) bad.align += Math.abs(thrown.length - j);
+}
+
+// A pitch's result as tools/breakscatter.js classes MLB's: B, C, S, F, H, or in play O (an out), 1B, 2B, 3B, HR, E.
+function resultOf(r, pa) {
+  if (r !== 'X') return r;
+  const x = pa ? pa.res : null;
+  return x === '1B' || x === '2B' || x === '3B' || x === 'HR' || x === 'E' ? x : 'O';
 }
 
 // Perceived speed (Claude's default; R2.1b: the engine's own, B3.tune.releaseOf's perc): release speed x (60.5 - MLB's median
@@ -229,6 +237,90 @@ function ladders(run) {
     const sh = (M2) => [...M2.values()].filter((a) => a[0] >= MIN_TYPE).map((a) => 100 * a[1] / a[0]);
     out.push(pctRow('L1.shape.gb', 'ground balls per batted ball against (GB %, under 10 deg), per pitcher-season with 100+ balls in play, %', sh(gb), target('L1.shape.gb')));
     out.push(pctRow('L1.launch.popup', 'pop-ups (over 50 deg) per ball in play, per batter-season with 100+, %', sh(pu), target('L1.launch.popup')));
+  }
+  sec('Pitch-to-pitch scatter and each pitcher\'s spin efficiency (R2.1f; MLB 2025 from tools/lib/audit/out/R21f.json)');
+  for (const r of scatterRows(rows, run.B3)) out.push(r);
+  return out;
+}
+
+// R2.1f (tools/breakscatter.js measures MLB's side the same way; its JSON holds MLB 2025's numbers, so no cache is needed here):
+//   the within pitcher-season break SD by type (pitcher-seasons with 50+ of the type, pooled), each axis within 25% of MLB's;
+//   spin efficiency by type, per pitcher-season, against Savant's active-spin leaderboard (percentiles);
+//   efficiency's link to the break: each pitcher-season's mean break less the engine's model, on their efficiency and rpm
+//   residual (OLS), inches a point, within 25% of MLB's (the engine's own draws cap it where Mastery holds the spread: say so);
+//   do pitchers differ in scatter consistently (split halves of odd and even games, r of the logs) as MLB's;
+//   the hanger: runs per 100 pitches (the count-and-result value) of a pitch's least-breaking tenth along its quality line less
+//   its most-breaking tenth, within the pitcher, against MLB's held at location and count (the engine's scatter doesn't move the
+//   location), with MLB's 95% interval.
+function scatterRows(rows, B3) {
+  const f = path.join(AUDIT, 'out', 'R21f.json');
+  if (!fs.existsSync(f)) return [nbRow('R21f', 'scatter and efficiency rows (run node tools/breakscatter.js --cache=DIR first)', null, '')];
+  const J = JSON.parse(fs.readFileSync(f, 'utf8')), Y = '2025', SC = J.scatter[Y], EF = J.eff[Y], HA = J.hanger[Y], HV = J.halves[Y], RV = J.rv[Y], out = [];
+  const G = new Map(); // year:pitcher:type -> pitches
+  for (const r of rows) { if (!B3.tune.MOVE.model[r.type]) continue; const k = r.y + ':' + r.pid + ':' + r.type; let g = G.get(k); if (!g) G.set(k, (g = [])); g.push(r); }
+  const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
+  for (const t of Object.keys(B3.tune.MOVE.model)) {
+    const M = SC[t]; if (!M) continue;
+    let vv = 0, hh = 0, vh = 0, df = 0, np = 0;
+    for (const g of G.values()) {
+      if (g[0].type !== t || g.length < J.minScatter) continue;
+      np++; const mv = mean(g.map((r) => r.ivb)), mh = mean(g.map((r) => r.hb));
+      for (const r of g) { vv += (r.ivb - mv) ** 2; hh += (r.hb - mh) ** 2; vh += (r.ivb - mv) * (r.hb - mh); }
+      df += g.length - 1;
+    }
+    const tag = ' (corr: MLB ' + M.r + ', engine ' + (df ? r3(vh / Math.sqrt(vv * hh)) : '-') + ')';
+    out.push(oneRow('R21f.scatter.' + t + '_v', t + ' induced vertical break SD within pitcher-season, in' + tag, df ? Math.sqrt(vv / df) : NaN, np, M.sdV, M.pitchers));
+    out.push(oneRow('R21f.scatter.' + t + '_h', t + ' arm-side break SD within pitcher-season, in', df ? Math.sqrt(hh / df) : NaN, np, M.sdH, M.pitchers));
+  }
+  // Efficiency by type, and its link to the break.
+  for (const t of Object.keys(B3.tune.MOVE.model)) {
+    const E = EF && EF[t]; if (!E) continue;
+    const xs = [], X = [], yv = [], yh = [];
+    for (const g of G.values()) {
+      if (g[0].type !== t || g.length < MIN_TYPE) continue;
+      const e = 100 * mean(g.map((r) => r.eff)), spd = mean(g.map((r) => r.v)), ext = mean(g.map((r) => r.ext)), rpm = mean(g.map((r) => r.rpm));
+      if (!fin(e)) continue;
+      xs.push(e);
+      const b = B3.tune.moveModel(t, spd, g[0].ang, ext);
+      X.push([e - E.p[50], rpm - b[2]]); yv.push(mean(g.map((r) => r.ivb)) - b[0]); yh.push(mean(g.map((r) => r.hb)) - b[1]);
+    }
+    const T = { n: E.n, value: JSON.stringify(E.p) };
+    out.push(pctRow('R21f.eff.' + t, t + ' spin efficiency (active spin), per pitcher-season, % (Savant\'s leaderboard)', xs, T));
+    const L = E.link; if (!L) continue;
+    const ok = X.length >= 30 && S.sd(xs) > 0.1, cv = ok ? S.ols(yv, X) : [NaN, NaN], ch = ok ? S.ols(yh, X) : [NaN, NaN];
+    out.push(oneRow('R21f.eff_link.' + t + '_v', t + ' induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons', cv[1], X.length, L.vPerPoint, L.n));
+    out.push(oneRow('R21f.eff_link.' + t + '_h', t + ' arm-side break per point of efficiency (rpm held), in, across pitcher-seasons', ch[1], X.length, L.hPerPoint, L.n));
+  }
+  // Split halves: r of the log scatter in odd and even games, per type (pitcher-seasons with 200+ of the type).
+  for (const t of Object.keys(B3.tune.MOVE.model)) {
+    const H = HV && HV[t]; if (!H) continue;
+    const a = [], b = [];
+    for (const g of G.values()) {
+      if (g[0].type !== t || g.length < J.minHanger) continue;
+      const games = [...new Set(g.map((r) => r.g))].sort((x, y) => x - y), half = new Map(games.map((x, i) => [x, i % 2]));
+      const sc = [0, 1].map((h) => { const p = g.filter((r) => half.get(r.g) === h); if (p.length < J.minHanger / 4) return NaN; return Math.log(Math.hypot(S.sd(p.map((r) => r.ivb)), S.sd(p.map((r) => r.hb)))); });
+      if (sc.every(fin)) { a.push(sc[0]); b.push(sc[1]); }
+    }
+    out.push(oneRow('R21f.halves.' + t, t + ' scatter\'s split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial ' + H.rPartial + ')', a.length >= 10 ? S.corr(a, b) : NaN, a.length, H.r, H.n));
+  }
+  // The hanger.
+  const units = [];
+  for (const g of G.values()) {
+    if (g.length < J.minHanger) continue;
+    const K = J.line[g[0].type]; if (!K) continue;
+    const mv = mean(g.map((r) => r.ivb)), mh = mean(g.map((r) => r.hb)), d = g.map((r) => (r.ivb - mv) * K.dv + (r.hb - mh) * K.dh);
+    const ix = d.map((x, i) => i).sort((i, j) => d[i] - d[j]), u = { t: g[0].type, lo: [], hi: [] };
+    ix.forEach((i, rk) => { const dec = Math.min(9, Math.floor(10 * rk / d.length)); if (dec !== 0 && dec !== 9) return; const r = g[i]; const v = RV[r.c] && RV[r.c][r.res]; if (fin(v)) (dec === 0 ? u.lo : u.hi).push(v); });
+    units.push(u);
+  }
+  const gap = (us) => { let lo = 0, nl = 0, hi = 0, nh = 0; for (const u of us) { for (const v of u.lo) { lo += v; nl++; } for (const v of u.hi) { hi += v; nh++; } } return 100 * (lo / nl - hi / nh); };
+  const rng = B3.rng.create(20261212);
+  for (const t of ['all'].concat(Object.keys(B3.tune.MOVE.model))) {
+    const H = HA[t]; if (!H) continue;
+    const us = t === 'all' ? units : units.filter((u) => u.t === t);
+    let est = { b: NaN };
+    if (us.length >= 10) { const bt = S.bootstrap(us.length, (ix) => gap(ix.map((i) => us[i])), rng, { reps: 200 }); est = { b: gap(us), ci: bt.ci }; }
+    out.push(ciRow('R21f.hanger.' + t, (t === 'all' ? 'every type' : t) + ': runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw ' + H.rv + ')', est, us.length, H.rvHeld, H.rvHeldCi));
   }
   return out;
 }
