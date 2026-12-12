@@ -716,7 +716,9 @@
     plateShare: 0.9,   // pitch speed at the plate as a share of release speed
     offLoss: 0.36,     // R2.2b (Claude's default, the runs hold): 0.36, was 0.37, with bar.loss 0.135. Exit speed lost at the glancing edge (scales with the *where* error to offPow; step 1.5, was 0.42
                        // with a square; Session 22, was 0.45: with foulBack's wider fair core; Session 23, was 0.485: with SWING.bar)
-    offPow: 2.5,       // the power: a near-center hit loses little, a mishit near the edge a lot (step 1.5)
+    offPow: 2.25,      // R2.2d (Claude's default, the architect's targets: home runs 1.07-1.21 a team-game, average near .245): 2.25, was
+                       // 2.5, with offUnder 1.0: a ball met a little off center keeps less of its exit speed, so fewer near-misses carry out
+                       // (seed 1, one season, with the launch fit: HR 1.35 -> 1.19, average .237 -> .247, runs 4.43 -> 4.49). The power: a near-center hit loses little, a mishit near the edge a lot (step 1.5)
     // Contact quality from Contact to Timing (Session 37, step 2.1h item 3, H-a; the size Claude's default): offLoss x (his Contact's
     // spread / the average's)^-(contactLoss x offPow) (B3.pitch.resolve), with Timing's square table wider (RATE.bat.square 0.9 ->
     // 0.87 a step). Generated hitters, at the same bat speed, per point of zone contact (Savant 2024-2026, 951 hitter-seasons):
@@ -725,7 +727,8 @@
     // whiffs unchanged; the hitters' wOBA spread .264-.392 [.265-.373] (was .269-.398).
     contactLoss: 0.28, // R2.2b (Claude's default): 0.28, was 0.35: with effort gone a good-contact hitter's balls came off 1.9 mph softer than a
                        // poor one's (pitch.test.js, Contact 70 against 45 at the same timing; it was 1.0 before R2.2b), now about 1.0 again.
-    offUnder: 0.855,   // share of that loss when the bat passes under the ball (step 1.5: Statcast's fly balls come off
+    offUnder: 1.0,     // R2.2d (Claude's default, with offPow): 1.0, was 0.855: under the ball loses as much as over it; fly balls still come
+                       // off harder than grounders (89.6 against 87.3 mph; they were 92.4 against 87.8). Share of that loss when the bat passes under the ball (step 1.5: Statcast's fly balls come off
                        // harder than its ground balls)
     timeLoss: 0.245,   // exit speed lost at missMs (scales with the square of the *when* error; step 1.5, was 0.45)
     lateLoss: 0.47,    // a late swing loses this share more than an early one (step 1.5: the bat isn't up to speed yet;
@@ -755,7 +758,8 @@
     },
     evSd: 2.5,         // exit-speed noise, mph (step 1.5, was 2.5: a swing's own bat speed carries most of the spread; Session 21: 2.5
                        // again, with chaseOff the exit speeds' 10th-90th percentiles 68 / 82 / 93 / 99 / 103.5 [69 / 80.5 / 91.5 / 99 / 104.5])
-    attack: 15.8,      // launch angle of a dead-center hit at the middle of the zone, degrees (step 1.5, was 13.5; Session 12,
+    attack: 14.5,      // R2.2d (Claude's default, with launchCurve and heightLA): 14.5, was 15.8: the hitters' mean launch angle 13.9 -> about 12.8
+                       // [MLB 13.4] and the hardest balls' 15.0 -> about 12.9 deg, so fewer reach the home-run band; launch angle of a dead-center hit at the middle of the zone, degrees (step 1.5, was 13.5; Session 12,
                        // 19.5: with one read per pitch fewer swings roll over an unread pitch; Session 22, was 17.5: the level fit
                        // (a Nelder-Mead with BAT.launchSd, foulBack, BAT.contactSd, offLoss and the two-strike takes, CPU.swing.take,
                        // on rated test teams against MLB 2024: launch angles by band and percentile, strikeouts and the share
@@ -767,9 +771,12 @@
     launchBase: 0.75,  // share of the hitter's launch noise (BAT.launchSd) on a dead-center hit, growing to all of it at the glancing
                        // edge (Session 23, with SWING.bar: MLB 2024's best-squared balls leave at 10.4 degrees with a spread of 15.5,
                        // the engine's had 14.7 / 18.8, so its hardest balls flew too high and too low)
-    launchCurve: 1.5, // per square inch: the *where* error's launch angle grows as off x (1 + launchCurve x off^2), so
+    launchCurve: 0.75, // R2.2d (Claude's default, B1's ladders): 0.75, was 1.5: each hitter's launch-angle spread 36.7 -> about 28 deg [MLB
+                       // median 28.45], the league's 10th / 50th / 90th percentiles -31 / 14 / 62 -> about -22 / 13 / 46 [MLB 2024 -22 / 13 /
+                       // 51], over 50 deg 14.0 -> about 8.2% of balls in play. At 1.5 an inch and a half off center gave about 100 deg. Per square inch: the *where* error's launch angle grows as off x (1 + launchCurve x off^2), so
                        // a ball hit far under the center pops up and one far over it is chopped (step 1.5)
-    heightLA: 13.5,      // degrees of launch angle per foot the pitch is above the middle of the zone (2.55 ft; step 1.5,
+    heightLA: 10,      // R2.2d (Claude's default): 10, was 13.5: four-seamers up popped up 22.7% of balls in play (over 50 deg), now about
+                       // 14.4 [X3: 10.8-14.5], and the league's spread narrows with it. Degrees of launch angle per foot the pitch is above the middle of the zone (2.55 ft; step 1.5,
                        // was 7)
     // Session 23 (Claude's default): the spray refitted (sprayTop, pullAt0, sprayLA, insidePull, sprayBase, BAT.sprayNoise; a
     // Nelder-Mead with foulBack, on the same 12 Wednesdays) with ground balls' recorded angles x 0.95 instead of 0.75 (the squeeze
