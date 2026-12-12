@@ -36,7 +36,7 @@ const NB = 'not built';
 const COLUMNS = {
   type: 'built', release_speed: 'built', perceived_speed: 'built (per pitcher: extension, R2.1b)', flight_ms: 'built',
   rpm: 'built (R2.1c: Spin, the type, speed, slot, extension)', spin_efficiency: 'built (R2.1c: one per type, P2\'s active-spin medians)',
-  ivb: 'built (R2.1c: P2\'s models, Spin, Mastery, his own draws, the park\'s air)', hb: 'built (R2.1c, as ivb)',
+  ivb: 'built (R2.1c: P2\'s models, Spin, Mastery, their own draws, the park\'s air)', hb: 'built (R2.1c, as ivb)',
   release_height: 'built (R2.1b)', release_side: 'built (R2.1b)', extension: 'built (R2.1b)', arm_angle: 'built (R2.1b)', vaa: NB, haa: NB,
   swing: 'built', whiff: 'built', contact: 'built', exit_speed: 'built', launch_angle: 'built'
 };
@@ -85,7 +85,7 @@ function record(B3, g, thrown, opts, year, rows, bad, gi) {
     if (!p || p.type !== e.t || p.speed !== e.v) { bad.align++; continue; }
     const pa = log[i + 1] && log[i + 1].e === 'pa' ? log[i + 1] : null;
     const mirror = p.throws === 'L' ? -1 : 1;
-    const pit = (g.teams[0].inp[e.p] || g.teams[1].inp[e.p]).pit; // his release (R2.1b): extension, arm angle, perceived share
+    const pit = (g.teams[0].inp[e.p] || g.teams[1].inp[e.p]).pit; // their release (R2.1b): extension, arm angle, perceived share
     const start = first[e.p] === undefined ? (first[e.p] = e.i === 1) : false; // a pitcher whose first pitch is in the 1st: a starter (P6: pc 0, inning 1)
     rows.push({
       y: year, g: year * 10000 + gi, pid: e.p, start, throws: p.throws, type: p.type, v: p.speed, ms: p.ms,
@@ -149,6 +149,11 @@ function perPitcher(rows) { // season:pitcher -> { type -> { n, v, ivb, hb, ext 
   }
   return M;
 }
+function resid(M, t, k, B3) { // per pitcher-season: mean break (k 0 ivb, 1 hb) less the engine's model at their means
+  const o = [];
+  for (const m of M.values()) { const c = m[t]; if (c && c.n >= MIN_TYPE) o.push((k ? c.hb : c.ivb) / c.n - B3.tune.moveModel(t, c.v / c.n, c.ang, c.ext / c.n)[k]); }
+  return o;
+}
 const means = (M, t, f) => { const o = []; for (const m of M.values()) { const c = m[t]; if (c && c.n >= MIN_TYPE) o.push(c[f] / c.n); } return o; };
 
 function ladders(run) {
@@ -160,7 +165,7 @@ function ladders(run) {
   out.push(pctRow('L1.velocity.fb_velo', 'fastball (FF SI FC) speed, per pitcher, mph', means(M, 'FB', 'v'), target('L1.velocity.fb_velo')));
   out.push(pctRow('L1.velocity.ff_velo', 'four-seam speed, per pitcher, mph', means(M, 'FF', 'v'), target('L1.velocity.ff_velo')));
   out.push(pctRow('L1.extension.extension', 'fastball extension, per pitcher, ft', means(M, 'FB', 'ext'), target('L1.extension.extension')));
-  // Arm angle a pitcher (every pitch: one per pitcher-season with 100+ pitches); release height and side of his fastballs.
+  // Arm angle a pitcher (every pitch: one per pitcher-season with 100+ pitches); release height and side of their fastballs.
   const angles = []; { const seen = new Map(); for (const r of rows) { const k = r.y + ':' + r.pid; seen.set(k, (seen.get(k) || { n: 0, a: r.ang })); seen.get(k).n++; } for (const x of seen.values()) if (x.n >= MIN_TYPE) angles.push(x.a); }
   out.push(pctRow('L1.arm_slot.arm_angle', 'arm angle, per pitcher, deg', angles, target('L1.arm_slot.arm_angle')));
   out.push(pctRow('L1.arm_slot.release_z', 'fastball release height, per pitcher, ft', means(M, 'FB', 'rz'), target('L1.arm_slot.release_z')));
@@ -176,7 +181,7 @@ function ladders(run) {
     out.push(oneRow('P6.json velocity.2025.game_sd' + tag, 'game-to-game SD of a pitcher\'s fastball speed, mph (out/P6.json)', sd.game_sd, sd.game_n, vel.p6.game_sd, null));
   }
   const pf = vel.p6.per_ft;
-  { // perceived minus release speed of a pitcher's fastballs on his extension, across pitcher-seasons (OLS)
+  { // perceived minus release speed of a pitcher's fastballs on their extension, across pitcher-seasons (OLS)
     const xs = means(M, 'FB', 'ext'), ys = []; for (const m of M.values()) { const c = m.FB; if (c && c.n >= MIN_TYPE) ys.push((c.perc - c.v) / c.n); }
     const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length;
     let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) * (x - mx); });
@@ -201,11 +206,13 @@ function ladders(run) {
     const id = 'L1.mastery.' + t + '_' + f + '_sd', T = LEDGER.targets.find((x) => x.id === id);
     if (!T) continue;
     if (!has(t)) { out.push(noType(id, t + ' break SD across pitchers (MLB: residual SD)', T, t)); continue; }
-    const xs = means(M, t, ax);
-    out.push(oneRow(id, t + ' ' + (f === 'v' ? 'induced vertical' : 'arm-side') + ' break SD across pitchers, in (MLB: residual SD)', xs.length > 2 ? S.sd(xs) : NaN, xs.length, parse(T).v, T.n));
+    // R2.1c: MLB's figure is P2's residual SD (after speed, arm angle and extension), so the engine's side is the same residual:
+    // each pitcher-season's mean break less the engine's own model (B3.tune.moveModel) at their mean speed, arm angle and extension.
+    const xs = resid(M, t, f === 'v' ? 0 : 1, run.B3);
+    out.push(oneRow(id, t + ' ' + (f === 'v' ? 'induced vertical' : 'arm-side') + ' break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)', xs.length > 2 ? S.sd(xs) : NaN, xs.length, parse(T).v, T.n));
   }
   sec('Slot and air (R2.1c)');
-  { // R2.1c: a pitcher's four-seam ride against his arm angle, per pitcher-season (100+ four-seamers)
+  { // R2.1c: a pitcher's four-seam ride against their arm angle, per pitcher-season (100+ four-seamers)
     const xs = [], ys = []; for (const m of M.values()) { const c = m.FF; if (c && c.n >= MIN_TYPE) { xs.push(c.ang); ys.push(c.ivb / c.n); } }
     out.push(ciRow('P3 ff_ride', 'four-seam induced vertical break against arm angle, r, per pitcher (docs/overhaul/briefs/P3.md; not in the ledger)', { b: xs.length > 2 ? S.corr(xs, ys) : NaN }, xs.length, 0.72, [0.62, 0.80]));
   }
