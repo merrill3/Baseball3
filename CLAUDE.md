@@ -1,6 +1,6 @@
 # Diamond Dash (Baseball3): notes for Claude
 
-Diamond Dash (working title, owner's choice) is a browser baseball game built from scratch in merrill3/Baseball3. It will have a playable game (behind-the-batter view plus a top-down field view), a Quick Game mode and a franchise mode (30 teams, 162-game seasons, postseason, offseason). The goal is a public web page friends open on a phone or computer (GitHub Pages). The owner directs and makes design decisions; Claude designs, codes, tests and ships.
+Diamond Dash (working title, owner's choice) is a browser baseball game built from scratch in merrill3/Baseball3. It will have a watch-and-manage game view (a top-down field and a strike-zone pitch plot; you make the dugout calls, no manual batting or pitching), an Exhibition mode (one managed game between any two teams) and a franchise mode (30 teams, 162-game seasons, postseason, offseason), run like a real club: the manager, the front office and the coaches (`docs/feel/pillars.md`, owner's choices, Dec 12, 2026). The goal is a public web page friends open on a phone or computer (GitHub Pages). The owner directs and makes design decisions; Claude designs, codes, tests and ships.
 
 ## Read first
 1. `docs/plan.md`: the **Stopped at:** line, the roadmap and the current milestone. Do only the current milestone or step.

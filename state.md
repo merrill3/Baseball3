@@ -660,3 +660,7 @@ Run R2.1a, then b, c, then d and e in parallel; the architect reviews each and m
 
 ## 157. Hand-off for the next session
 R2.1b waits for the architect's review; then R2.1c (break, spin, Mastery spread, a type's speed spread), then d and e.
+
+## 158a. The game-feel pillars (Dec 12, 2026; the architect session, branch `claude/optimistic-rubin-5osy34`; docs only)
+- From a Neon planning chat (based on docs version 235) and the architect's review: five pushbacks, all agreed by the owner (no hidden form, so Morning Notes give only real causes; Quick Game kept as a watch-and-manage Exhibition; M4 split into M4a, the season loop, and M4b, the game screen; starting league history after the release; templates with variants, phone speed goals not rules). The owner's own call: three tabs as a real club's three jobs (the manager, the front office, the coaches).
+- Written: `docs/feel/pillars.md`; DESIGN.md (a pointer at the top, 16 lines marked "Replaced Dec 12, 2026", section 11); `docs/plan.md` (M4a and M4b rows and section, M5–M7 additions, docs version 245); CLAUDE.md's description; the old M4 plan moved to `docs/archive/plan-M4-manual-play.md`. No code changed; R2.1 goes on.
