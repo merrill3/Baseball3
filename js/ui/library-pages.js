@@ -361,7 +361,7 @@
       grid.append(b);
     }
     box.append(grid, panel);
-    box.append(el('p', 'lp-mv-leg-k', (thrown ? 'Usage this season' : 'Usual mix') + ' · his speed · league average for the type'));
+    box.append(el('p', 'lp-mv-leg-k', (thrown ? 'Usage this season' : 'Usual mix') + ' · the pitcher's speed · league average for the type'));
     return box;
   }
   // The chart (owner's choice, Dec 12: circular, rings at 6, 12, 18 and 24 in, crosshairs, rise up and drop down, from the catcher's
