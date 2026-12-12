@@ -36,7 +36,7 @@ module.exports = function (t) {
     const own = B3.ratings.residOf(p, 'FF');
     const pitchAt = (park) => {
       const g = B3.game.create(Object.assign(pair(), { type: 'regular', rng: B3.rng.create('air'), park: park }));
-      const q = g.teams[1].inp['HOM-SP'].pit; q.resid = {}; // no own draws: the air alone
+      const q = g.teams[1].inp['HOM-SP'].pit; q.resid = {}; q.scat = {}; // no own draws and (R2.1f) no scatter: the air alone
       return B3.pitch.throw(g, { type: 'FF', x: 0, z: 2.5 });
     };
     assert.ok(Math.abs(T.moveOwn('FF', own)) > 0.01, 'his own draws move the four-seamer on its line');

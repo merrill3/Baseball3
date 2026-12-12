@@ -34,7 +34,8 @@ function run(B3, opts) {
     p.arsenal = {};
     for (const type of p.pitches) p.arsenal[type] = { mastery: c.mastery[type] === undefined ? 50 : c.mastery[type], shape: 0 };
     // (opts.soft: the pinned pit.soft the old code had, 0.95, where R2.1c's runs moved the pin: the bridge checks the movement alone.)
-    if (opts.norm) p.sim = { pit: Object.assign({ resid: {} }, opts.soft === undefined ? {} : { soft: opts.soft }) };
+    // (R2.1f: no scatter either, scat {}: a pitch at its norm breaks the same every throw, as before R2.1f.)
+    if (opts.norm) p.sim = { pit: Object.assign({ resid: {}, scat: {} }, opts.soft === undefined ? {} : { soft: opts.soft }) };
     const g = B3.game.create(Object.assign(t, { type: 'regular', rng: B3.rng.create('bridge ' + c.id) }));
     const live = g.teams[1].live['HOM-SP'];
     live.pitches = c.pitches;

@@ -289,7 +289,7 @@
     const th = (text, title, cls) => { const x = h('th', { class: cls || '' }, text); if (title) x.title = title; return x; };
     tb.append(h('thead', null, h('tr', null, th('Pitch', null, 'l'), th('mph', 'Release speed, mph'), th('rpm', 'Spin rate, revolutions a minute'),
       th('Ride', 'Induced vertical break, inches: rise against a pitch with no spin'), th('Break', 'Horizontal break, inches to the arm side (minus: to the glove side)'),
-      th('Gyro', 'The share of the spin that does not move the ball'), th('Mastery', 'The pitch\'s Mastery, 1-99'))));
+      th('Gyro', 'The share of this pitcher\'s spin on the pitch that does not move the ball'), th('Mastery', 'The pitch\'s Mastery, 1-99'))));
     const tbody = el('tbody');
     for (const x of C.pitches) {
       const name = el('th', 'l lp-pt-n');

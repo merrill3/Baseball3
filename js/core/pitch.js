@@ -100,7 +100,9 @@
     // The movement (R2.1c): q0 inches against the type's norm from the ratings (Mastery's and Spin's, less the fade's).
     // R2.1d: the hooks read the break as thrown against the type's norm (B3.tune.moveHook): Spin, Mastery, his own draws and the air.
     const q0 = (w.p.pit.q[a.type] || 0) - P.fade.mastery * T().moveType(a.type).step * d;
-    const br = breakOf(g, w, a.type, speed, q0, d, own);
+    // R2.1f: this throw's own break scatter (B3.tune.MOVE.scatter, tightened by his Mastery: pit.scat), the hung pitch and the sharp one.
+    const sc = scatter(r, a.type, w.p.pit.scat ? w.p.pit.scat[a.type] : undefined);
+    const br = breakOf(g, w, a.type, speed, q0, d, own, sc);
     const q = br.q, move = T().moveOf(a.type, q);
     const mirror = w.throws === 'L' ? -1 : 1;
     // Does the hitter pick this pitch up? (step 1.5 task 4: one read per pitch, his read share being the chance.) The same
@@ -140,21 +142,32 @@
   let normRel = null;
   function normRelease() { return normRel || (normRel = T().releaseOf(50, 50, 0)); } // MLB's median extension and arm angle
 
+  // A throw's own break scatter (R2.1f, B3.tune.MOVE.scatter): { v, h } inches, a correlated normal pair x his Mastery's multiplier
+  // m (B3.tune.scatterOf); null (and no draw) for a type without one or a pitcher without the multiplier (the bridge's norm).
+  function scatter(r, type, m) {
+    const S = T().MOVE.scatter[type];
+    if (!S || m === undefined) return null;
+    const z1 = r.normal(0, 1), z2 = r.normal(0, 1);
+    return { v: m * S.v * z1, h: m * S.h * (S.r * z1 + Math.sqrt(1 - S.r * S.r) * z2) };
+  }
+
   // A pitch's break and spin as thrown (R2.1c, B3.tune.MOVE): its type's model at this speed and his arm angle and extension,
-  // Spin's share of the type's break, Mastery's inches (q less Spin's part) on the quality line, his own draws, and the park's air.
-  // { ivb, hb (inches to his arm side), rpm, eff, q (R2.1d: the thrown break against the type's norm on its line, what the hooks
-  // read; B3.tune.moveHook) }. Draws nothing.
-  function breakOf(g, w, type, speed, q, d, own) {
+  // Spin's share of the type's break, Mastery's inches (q less Spin's part) on the quality line, his own draws (R2.1f: his own spin
+  // efficiency's part with them, B3.tune.effBreak), this throw's scatter sc ({ v, h } inches, optional: none is his usual pitch),
+  // and the park's air. { ivb, hb (inches to his arm side), rpm, eff (his own, R2.1f), q (R2.1d: the thrown break against the
+  // type's norm on its line, what the hooks read; B3.tune.moveHook) }. Draws nothing.
+  function breakOf(g, w, type, speed, q, d, own, sc) {
     const M = T().MOVE, K = T().moveType(type), pit = w.p.pit;
     if (!M.model[type]) return { ivb: 0, hb: 0, rpm: 0, eff: 0, q: q };
     const b = T().moveModel(type, speed, pit.armAngle, pit.ext), o = own || { v: 0, h: 0, s: 0 };
     const sp = K.spinRel * (pit.spin || 0), qm = q - K.spinQ * (pit.spin || 0), air = T().airBreak(g.park ? g.park.elevation : undefined);
+    const e = T().effBreak(type, o), s = sc || { v: 0, h: 0 };
     return {
-      ivb: air * (b[0] * (1 + sp) + qm * K.dv + K.ev * o.v),
-      hb: air * (b[1] * (1 + sp) + qm * K.dh + K.eh * o.h),
-      rpm: Math.max(0, b[2] * (1 + sp) + K.es * o.s - M.fadeSpin * d),
-      eff: M.eff[type],
-      q: T().moveHook(type, b, qm, sp, o, air)
+      ivb: air * (b[0] * (1 + sp) + qm * K.dv + K.ev * (o.v || 0) + e[0] + s.v),
+      hb: air * (b[1] * (1 + sp) + qm * K.dh + K.eh * (o.h || 0) + e[1] + s.h),
+      rpm: Math.max(0, b[2] * (1 + sp) + K.es * (o.s || 0) - M.fadeSpin * d),
+      eff: T().effOf(type, o),
+      q: T().moveHook(type, b, qm, sp, o, air, sc)
     };
   }
 
@@ -445,6 +458,7 @@
     cpuTiming: cpuTiming,
     expect: expect,
     breakOf: breakOf,
+    scatter: scatter,
     approach: approach,
     fade: fade,
     flightMs: flightMs,

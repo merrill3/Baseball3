@@ -78,6 +78,33 @@ module.exports = function (reg) {
     assert.strictEqual(C.slotName(70), 'Over the top');
   });
 
+  t('R2.1f: a season\'s sample per pitch (the same each time, around the usual pitch, about MLB\'s throw-to-throw spread); Gyro is the pitcher\'s own', () => {
+    const ps = pitchers();
+    const sd = (a) => { const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) * (y - m), 0) / (a.length - 1)); };
+    const spread = {};
+    for (const p of ps.slice(0, 120)) {
+      const c = C.of(p), c2 = C.of(p);
+      c.pitches.forEach((x, i) => {
+        assert.strictEqual(x.sample.length, C.SAMPLE, p.id + ' ' + x.code + ' sample size');
+        assert.deepStrictEqual(x.sample, c2.pitches[i].sample, 'the same cloud each time');
+        for (const d of x.sample) assert.ok(fin(d[0]) && fin(d[1]));
+        const mx = x.sample.reduce((a, d) => a + d[0], 0) / x.sample.length, my = x.sample.reduce((a, d) => a + d[1], 0) / x.sample.length;
+        // (Within 4 standard errors of a 40-throw mean at his own scatter: a low-Mastery pitch scatters up to about 1.5x the league's.)
+        const S = B3.tune.MOVE.scatter[x.code], m = B3.ratings.inputs(p).pit.scat[x.code] || 1, tol = S ? 4 * m * Math.max(S.v, S.h) / Math.sqrt(C.SAMPLE) + 0.3 : 0.5;
+        assert.ok(Math.abs(mx - x.x) < tol && Math.abs(my - x.y) < tol, p.id + ' ' + x.code + ' cloud around the usual pitch');
+        (spread[x.code] = spread[x.code] || []).push(sd(x.sample.map((d) => d[1])));
+      });
+    }
+    for (const code in spread) {
+      if (spread[code].length < 10 || !B3.tune.MOVE.scatter[code]) continue;
+      const m = spread[code].reduce((a, b) => a + b, 0) / spread[code].length, S = B3.tune.MOVE.scatter[code];
+      assert.ok(m > 0.6 * S.v && m < 1.4 * S.v, code + ' ride spread ' + m.toFixed(2) + ' against ' + S.v);
+    }
+    // Gyro: the pitcher's own (B3.tune.effOf), so a type's pitchers differ.
+    const ff = ps.map((p) => C.of(p).pitches.find((x) => x.code === 'FF')).filter(Boolean).map((x) => x.gyro);
+    assert.ok(new Set(ff).size > 8, 'four-seam Gyro varies by pitcher: ' + new Set(ff).size + ' values');
+  });
+
   t('the Library\'s player page carries the card for a pitcher and none for a hitter', () => {
     const L2 = B3.league.create(6), S = B3.season.create(L2, { user: 'NYB' });
     B3.season.sim(L2, S, { to: 2 });

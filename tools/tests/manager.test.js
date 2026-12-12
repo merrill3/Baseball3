@@ -23,6 +23,8 @@ function setup(opts, seed) {
   if (opts.agg) b.tendencies.aggressiveness = { Patient: 35, Balanced: 50, Aggressive: 65 }[opts.agg];
   if (opts.arsenal) Object.assign(p.arsenal, opts.arsenal);
   if (opts.bats) b.bats = opts.bats;
+  // R2.1f: each throw's break scatter off unless a test asks for it (tools/tests/scatter.test.js checks it), so these tests see one mechanism.
+  if (!opts.scatter) p.sim = Object.assign({}, p.sim, { pit: Object.assign({ scat: {} }, p.sim && p.sim.pit) });
   const g = B3.game.create(Object.assign(t, { type: 'regular', rng: B3.rng.create(seed || 'manager test') }));
   return { B3, g };
 }
@@ -290,10 +292,12 @@ module.exports = function (t) {
   });
 
   t.test('starters deeper in games (Session 17): the fade and the hook against MLB 2024, measured as tools/realstarters.js does', () => {
-    // 600 starts of the pitchers' population (Stamina about 60 +- 12.2; tools/starters.js). Loose bands around MLB's numbers
-    // (DESIGN.md section 10): the full check is node tools/starters.js 12000 pop.
+    // 2,400 starts of the pitchers' population (Stamina about 60 +- 12.2; tools/starters.js). Loose bands around MLB's numbers
+    // (DESIGN.md section 10): the full check is node tools/starters.js 12000 pop. R2.1f: 2,400 (was 600), so the fourth time
+    // through (the engine about 5%, SE about 0.45 points here) can't cross its bar on one seed's luck (600 starts drew 8.0% at
+    // some settings); the bars are the same.
     const B3 = loadCore(), S = require('../starters');
-    const o = S.summarize(S.play(B3, 0, 600, 'pop', 'deep test'));
+    const o = S.summarize(S.play(B3, 0, 2400, 'pop', 'deep test'));
     assert.ok(o.exit[2] >= 82 && o.exit[2] <= 93, 'exit pitches median ' + o.exit[2] + ' [90]');
     assert.ok(o.exit[4] - o.exit[0] >= 18 && o.exit[4] - o.exit[0] <= 36, 'p10 to p90 ' + o.exit[0] + '-' + o.exit[4] + ' [70-101]');
     assert.ok(o.mid >= 28 && o.mid <= 52, 'pulled mid-inning ' + o.mid.toFixed(1) + '% [41]');
