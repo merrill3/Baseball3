@@ -466,6 +466,8 @@
                        // [0.68, 1.06], K% 0.94 [0.75, 1.13] a mph; were 1.01 and 1.32 over three seasons). The same pitcher's
                        // year-to-year slopes (tools/velo.js) fall to about K +1.4, whiffs +1.2, under MLB's +1.69 / +1.65: the two
                        // can't both hold while the generator ties stuff to velocity (R2.4's joint)
+    todaySd: 0.012,    // R2.1b (Claude's default): the spread also x exp(todaySd x his speed today over his usual), so the day's
+                       // fastball counts more than veloSd alone gives it (G-SEP, MLB +0.017 [0.013, 0.022] whiff a mph; 0.013 without)
     chaseGrade: true,  // an off-speed pitch's extra spread off the plate (TYPE.chase above 1) scales with its grade (Session 13)
     locLoss: 0,        // share of exit speed lost per foot from edgeFrom inside the edge outward (step 1.3; step 1.5,
                        // was 0.08; Session 23, was 0.04: the bar's location part, SWING.bar, carries it)

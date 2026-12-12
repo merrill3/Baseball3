@@ -193,7 +193,10 @@
     // A harder thrower's pitches are harder to put the bat on (Session 13: Velocity brings whiffs, not weak contact): the whole
     // spread grows as (his fastball today / an average fastball, PIT.velo)^SWING.veloSd, his off-speed pitches too. R2.1b: his
     // fastball as the hitter feels it (perceived: his extension).
-    const velo = Math.pow(fastball(w, pitch.fade) * feel(w) / T().PIT.velo, S.veloSd);
+    // His speed today over his usual (PITCH.daySd's draw) counts a little more (R2.1b, G-SEP: the speed gap a hitter is set
+    // for, MLB's secondaries +1.7 whiff points a mph of the day's fastball): x exp(SWING.todaySd x mph).
+    const today = w.live && w.live.day ? Math.exp(S.todaySd * w.live.day) : 1;
+    const velo = Math.pow(fastball(w, pitch.fade) * feel(w) / T().PIT.velo, S.veloSd) * today;
     // A better four-seamer or sinker is harder to put the bat on (Session 19: its ride or sink beats the bat, so MLB's four-seam
     // whiffs spread far more than velocity explains): the whole spread x its grade^TYPE.gradeSd; a flat one is easier.
     // [below average, above average]: an elite fastball stands out more than a flat one falls behind (MLB's four-seam whiffs
