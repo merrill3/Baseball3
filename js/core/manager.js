@@ -90,7 +90,7 @@
       return { runners: lead === 2 && g.bases[0] ? [1, 2] : [lead] };
     },
 
-    // The type: by its usual share and its grade; fastballs when behind, the put-away pitch with two
+    // The type: by its usual share and its movement (its grade until R2.1c); fastballs when behind, the put-away pitch with two
     // strikes. The target: in the zone by a chance set by the count and Aim (a nibbler throws fewer strikes when ahead or
     // even and works the corners, an attacker more and toward the middle), else off the plate (low for pitches that sink or break;
     // with two strikes sometimes buried well off it).
@@ -98,8 +98,7 @@
       const P = C().pitch, r = g.rng, Z = B3.data.ZONE;
       const pit = g.teams[d.side].inp[d.pitcher].pit;
       const w = d.pitches.map((t) => {
-        const m = pit.grades[t] === undefined ? 1 : pit.grades[t];
-        let x = (P.use[t] || 1) * B3.ratings.usePull(t, m); // by its grade (Session 30: per type; Session 34: below and above average)
+        let x = (P.use[t] || 1) * B3.ratings.usePull(t, pit.q[t] || 0); // by its movement (Session 30: per type; Session 34: below and above average; R2.1c: q, was the grade)
         if (fast(t) && d.balls - d.strikes >= 2) x *= P.behind;
         if (d.strikes === 2 && t === pit.putAway) x *= P.putAway;
         return x;

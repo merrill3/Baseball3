@@ -18,13 +18,13 @@
 //   *where* inches between the bat's center and the ball's center at contact (above 0 the bat is over the
 //           ball). Its spread comes from Contact, the pitch type's bite and how far from the middle the
 //           pitch is; its mean from movement the hitter doesn't read (Recognition against Deception and
-//           the pitch's grade). Past the bat's radius it is a whiff, near it a foul; otherwise it sets the
+//           the pitch's move, its movement against its type's norm). Past the bat's radius it is a whiff, near it a foul; otherwise it sets the
 //           launch angle (over the ball is a ground ball) and costs exit speed.
 // Your own batting is timing only: the UI gives the *when*, and your hitter's ratings roll the *where*.
 //
 // Deeper in games (Session 17, the owner's Session 16 choices; sizes Claude's defaults, PITCH.fade and PITCH.familiar):
 //   the fade      from the first pitch a pitcher slowly loses ground, at a pace set by his Stamina and steeper past it: he
-//                 plays as if his Velocity, Command and every pitch grade were a few points lower (the same for every role)
+//                 plays as if his Velocity, Command and every pitch's Mastery were a few points lower (the same for every role)
 //   familiarity   each time a hitter has already faced this pitcher in the game, he reads and times him a little better: he
 //                 plays as if his Recognition and Timing were a few points higher (the same for every pitcher)
 //
@@ -84,7 +84,7 @@
   function throwPitch(g, a) {
     const r = g.rng, P = T().PITCH, w = who(g);
     const type = B3.data.PITCH[a.type];
-    // His fade wears down all three (the owner's choice, Session 16): speed, Command's scatter and the pitch's grade.
+    // His fade wears down all three (the owner's choice, Session 16): speed, Command's scatter and the pitch's movement (its grade until R2.1c).
     const d = fade(w.p, w.live);
     let sd = w.p.pit.commandSd * Math.exp(P.fade.command * d);
     // Now and then a wild pitcher badly misses his spot (Session 34): the chance grows with how much wider his scatter is than average.
@@ -93,21 +93,44 @@
     const x = a.x + r.normal(0, sd), z = a.z + r.normal(0, sd);
     // A change-up with its own speed gap (Session 34) comes in that many mph under his fastball; other pitches at their type's share.
     const gap = w.p.pit.gaps ? w.p.pit.gaps[a.type] : undefined;
-    const speed = Math.round(((gap === undefined ? fastball(w, d) * type.v : fastball(w, d) - gap) + r.normal(0, P.speedSd)) * 10) / 10;
-    const rated = w.p.pit.grades[a.type] === undefined ? 1 : w.p.pit.grades[a.type];
-    const grade = Math.max(T().RATE.mastery.min, rated - P.fade.grade * (T().TYPE[a.type].gradeStep || 1) * d); // per type (Session 30)
+    // R2.1c: the type's own speed for him (MOVE.speedSd, a fixed offset from his id: the league's slider and curve speeds spread).
+    const own = w.p.pit.resid ? w.p.pit.resid[a.type] : undefined;
+    const spd = own && T().MOVE.speedSd[a.type] ? T().MOVE.speedSd[a.type] * own.spd : 0;
+    const speed = Math.round(((gap === undefined ? fastball(w, d) * type.v : fastball(w, d) - gap) + spd + r.normal(0, P.speedSd)) * 10) / 10;
+    // The movement (R2.1c): q inches against the type's norm (Mastery's and Spin's, less the fade's), which the hooks read as move.
+    const q = (w.p.pit.q[a.type] || 0) - P.fade.mastery * T().moveType(a.type).step * d;
+    const move = T().moveOf(a.type, q);
+    const br = breakOf(g, w, a.type, speed, q, d, own);
     const mirror = w.throws === 'L' ? -1 : 1;
     // Does the hitter pick this pitch up? (step 1.5 task 4: one read per pitch, his read share being the chance.) The same
     // read sets his swing choice (look), his timing (cpuTiming) and where his bat goes (expect), so a breaking ball he chases
     // because he took it for a fastball is the one he misses.
-    const read = r.chance(readChance(w, grade));
+    const read = r.chance(readChance(w, move));
     return {
       type: a.type, speed: speed, x: x, z: z, zone: B3.data.inZone(x, z),
       ms: Math.round(flightMs(speed, w.p.pit.ext)),
-      hx: mirror * type.hx * grade, vz: type.vz * grade, // movement as thrown, inches
-      grade: grade, shape: w.p.pit.shapes[a.type] || 0, throws: w.throws, fade: d, read: read,
+      // Movement as thrown (R2.1c): induced vertical break up and horizontal break, inches (hx minus to his arm side for a
+      // right-hander, as seen from the catcher), rpm and spin efficiency; q and move as the hooks read them.
+      hx: -mirror * br.hb, vz: br.ivb, rpm: br.rpm, eff: br.eff, q: q,
+      move: move, shape: w.p.pit.shapes[a.type] || 0, throws: w.throws, fade: d, read: read,
       // The release (R2.1b): extension ft, height ft, side ft to the catcher's right (a right-hander's arm side is minus x).
       ext: w.p.pit.ext, rz: w.p.pit.relZ, rx: -mirror * w.p.pit.relX
+    };
+  }
+
+  // A pitch's break and spin as thrown (R2.1c, B3.tune.MOVE): its type's model at this speed and his arm angle and extension,
+  // Spin's share of the type's break, Mastery's inches (q less Spin's part) on the quality line, his own draws, and the park's air.
+  // { ivb, hb (inches to his arm side), rpm, eff }. Draws nothing.
+  function breakOf(g, w, type, speed, q, d, own) {
+    const M = T().MOVE, K = T().moveType(type), pit = w.p.pit;
+    if (!M.model[type]) return { ivb: 0, hb: 0, rpm: 0, eff: 0 };
+    const b = T().moveModel(type, speed, pit.armAngle, pit.ext), o = own || { v: 0, h: 0, s: 0 };
+    const sp = K.spinRel * (pit.spin || 0), qm = q - K.spinQ * (pit.spin || 0), air = T().airBreak(g.park ? g.park.elevation : undefined);
+    return {
+      ivb: air * (b[0] * (1 + sp) + qm * K.dv + K.ev * o.v),
+      hb: air * (b[1] * (1 + sp) + qm * K.dh + K.eh * o.h),
+      rpm: Math.max(0, b[2] * (1 + sp) + K.es * o.s - M.fadeSpin * d),
+      eff: M.eff[type]
     };
   }
 
@@ -132,27 +155,27 @@
     };
   }
 
-  // The chance he picks up a pitch of this grade (the movement multiplier, 1 average). A better pitch is harder to pick up
-  // (Session 13, step 1.5 task 4): the share he doesn't read grows by PITCH.gradeHide of itself per 1 of grade (a straight
-  // line, so a population of mixed grades averages out about as an average grade does).
-  function readChance(w, grade) {
-    const g = grade === undefined ? 1 : grade;
-    return clamp(1 - (1 - readOf(w).rec) * Math.max(0, 1 + T().PITCH.gradeHide * (g - 1)), 0, 0.98);
+  // The chance he picks up a pitch of this move (its movement against its type's norm, 1 at the norm; R2.1c, was the grade). A
+  // better pitch is harder to pick up (Session 13, step 1.5 task 4): the share he doesn't read grows by PITCH.moveHide of itself
+  // per 1 of move (a straight line, so a population of mixed pitches averages out about as an average one does).
+  function readChance(w, move) {
+    const g = move === undefined ? 1 : move;
+    return clamp(1 - (1 - readOf(w).rec) * Math.max(0, 1 + T().PITCH.moveHide * (g - 1)), 0, 0.98);
   }
 
-  // How far an unread pitch of this grade fools him, against an average one: 1 + PITCH.gradeSurprise x (grade - 1), at
+  // How far an unread pitch of this move fools him, against an average one: 1 + PITCH.moveSurprise x (move - 1), at
   // least 0 (Session 13: a straight line through average; step 1.4 had it in step with the grade below average, a flat
   // slider hanging, and no more than average above it). It scales both errors an unread pitch brings: where the bat goes
-  // (expect), the timing of a change-up or splitter (cpuTiming, TYPE.foolTime), and how much harder it is to hit off the plate (chaseGrade).
-  function fool(grade) {
-    const g = grade === undefined ? 1 : grade;
-    return Math.max(0, 1 + T().PITCH.gradeSurprise * (g - 1));
+  // (expect), the timing of a change-up or splitter (cpuTiming, TYPE.foolTime), and how much harder it is to hit off the plate (chaseMove).
+  function fool(move) {
+    const g = move === undefined ? 1 : move;
+    return Math.max(0, 1 + T().PITCH.moveSurprise * (g - 1));
   }
 
   // How much of this pitch he misses reading: 1 if he didn't pick it up (he takes it for a fastball), 0 if he did. A pitch
   // without a read (a test's hand-made pitch) counts as his average: the share he doesn't read.
   function unread(w, pitch) {
-    return pitch.read === undefined ? 1 - readChance(w, pitch.grade) : pitch.read ? 0 : 1;
+    return pitch.read === undefined ? 1 - readChance(w, pitch.move) : pitch.read ? 0 : 1;
   }
 
   // The *where* error's mean and spread for this pitch, in inches (above 0: the bat passes over the ball).
@@ -161,22 +184,22 @@
     const read = readOf(w);
     // A pitch he doesn't read he expects to move like a fastball. The pitch's real movement against that is the
     // surprise; only its vertical part moves the bat's height.
-    // The surprise is the type's own movement (step 1.4: not the grade's extra, which would only move the
-    // launch angle; the grade acts through the bite below and through how the pitch looks, B3.pitch.look).
+    // The surprise is the type's own movement (step 1.4: not the move's extra, which would only move the
+    // launch angle; the move acts through the bite below and through how the pitch looks, B3.pitch.look).
     const type = B3.data.PITCH[pitch.type], ff = B3.data.PITCH.FF;
     // A change-up's speed gap (Session 34, step 2.1e item 8): the slower it comes in under his fastball, the farther it drops below
     // where he expected one, TYPE.gapDrop inches a mph of gap beyond the type's usual (its share of an average fastball).
     const gd = kind.gapDrop ? kind.gapDrop * (fastball(w, pitch.fade) - pitch.speed - (1 - type.v) * T().PIT.velo) : 0;
     const surprise = unread(w, pitch) * (ff.vz - type.vz + gd); // above 0: the ball ends lower than he thought, so the bat is over it
-    const mean = kind.surprise * surprise * fool(pitch.grade);
-    // Spread: Contact, the type's bite (grade makes it bigger), and distance from the middle of the zone.
+    const mean = kind.surprise * surprise * fool(pitch.move);
+    // Spread: Contact, the type's bite (move makes it bigger), and distance from the middle of the zone.
     const edge = B3.data.zoneEdge(pitch.x, pitch.z);
-    // Off the plate an off-speed pitch keeps breaking away from the bat (TYPE.chase); from Session 13 the grade scales
-    // that extra (fool: a better pitch breaks away more, a flat one hangs) when S.chaseGrade is on.
+    // Off the plate an off-speed pitch keeps breaking away from the bat (TYPE.chase); from Session 13 the move (the grade until R2.1c) scales
+    // that extra (fool: a better pitch breaks away more, a flat one hangs) when S.chaseMove is on.
     const ch = kind.chase === undefined ? 1 : kind.chase;
-    const chase = S.chaseGrade && ch > 1 ? 1 + (ch - 1) * fool(pitch.grade) : ch;
+    const chase = S.chaseMove && ch > 1 ? 1 + (ch - 1) * fool(pitch.move) : ch;
     const loc = S.edgeSd * Math.max(0, edge + S.edgeFrom) + S.chaseSd * chase * Math.max(0, edge);
-    const bite = kind.bite * pitch.grade * (kind.breaking ? w.b.bat.breakRead : 1); // Recognition tracks the break (Session 12)
+    const bite = kind.bite * pitch.move * (kind.breaking ? w.b.bat.breakRead : 1); // Recognition tracks the break (Session 12)
     // The shape's counterweight (step 1.4, owner's choice: a value-neutral tilt): a ground-ball shape is
     // easier to square up, a fly-ball shape harder (SWING.shapeSd per unit of shape).
     const s = (pitch.shape || 0) / T().RATE.shape;
@@ -198,11 +221,11 @@
     const today = w.live && w.live.day ? Math.exp(S.todaySd * w.live.day) : 1;
     const velo = Math.pow(fastball(w, pitch.fade) * feel(w) / T().PIT.velo, S.veloSd) * today;
     // A better four-seamer or sinker is harder to put the bat on (Session 19: its ride or sink beats the bat, so MLB's four-seam
-    // whiffs spread far more than velocity explains): the whole spread x its grade^TYPE.gradeSd; a flat one is easier.
+    // whiffs spread far more than velocity explains): the whole spread x its move^TYPE.moveSd; a flat one is easier.
     // [below average, above average]: an elite fastball stands out more than a flat one falls behind (MLB's four-seam whiffs
     // spread further above the median than below it).
-    const gr = pitch.grade === undefined ? 1 : pitch.grade;
-    const life = kind.gradeSd ? Math.pow(gr, kind.gradeSd[gr < 1 ? 0 : 1]) : 1;
+    const gr = pitch.move === undefined ? 1 : pitch.move;
+    const life = kind.moveSd ? Math.pow(gr, kind.moveSd[gr < 1 ? 0 : 1]) : 1;
     // Session 33 (step 2.1d item 2, owner's choice: Contact's parts split up): an off-speed pitch's late break is tracked by
     // Recognition (bat.track), not Contact; Contact keeps the location part and the fastballs' bite.
     const mb = kind.breaking ? w.b.bat.track : m;
@@ -327,7 +350,7 @@
     const expected = pitch.speed + unread(w, pitch) * (Math.max(pitch.speed, ff) - pitch.speed);
     // ms early: he swings for a faster pitch. Measured against a fastball at refMph (step 1.4), so the speed
     // change counts as a share: a soft-tossing pitcher's change-up doesn't fool more than a hard thrower's.
-    const early = M.readShare * (flightMs(pitch.speed, ext) - flightMs(expected, ext)) * ff / M.refMph * (T().TYPE[pitch.type].foolTime ? fool(pitch.grade) : 1);
+    const early = M.readShare * (flightMs(pitch.speed, ext) - flightMs(expected, ext)) * ff / M.refMph * (T().TYPE[pitch.type].foolTime ? fool(pitch.move) : 1);
     // Late: rising smoothly with the pitch's speed over his timingTop (step 1.4: a soft step, so every mph of
     // Velocity counts, not only those past timingTop). The spread grows with speed as a power of it.
     // He also gears up for this pitcher's fastball: he starts earlier by `gearUp` of the lateness that
@@ -352,8 +375,8 @@
     const mirror = pitch.throws === 'L' ? -1 : 1;
     const hx = mirror * (type.hx + u * (ff.hx - type.hx)), vz = type.vz + u * (ff.vz - type.vz);
     // Only movement beyond the type's average fools him (step 1.4): a below-average pitch looks like what it is.
-    // A below-average one fools him less (the error shrinks with the grade).
-    const g1 = pitch.grade || 1, gm = Math.max(1, g1), k = C.lookShare * Math.min(1, g1) / 12;
+    // A below-average one fools him less (the error shrinks with the move).
+    const g1 = pitch.move || 1, gm = Math.max(1, g1), k = C.lookShare * Math.min(1, g1) / 12;
     let x = pitch.x + k * (hx - mirror * type.hx * gm), z = pitch.z + k * (vz - type.vz * gm);
     // A misread draws his eye toward the zone, never away from it (step 1.5 task 4, lookCloser): a pitch he takes for a
     // fastball looks like a strike, so being fooled shows as chasing (MLB 2024: hitters swing at off-speed strikes as
@@ -395,6 +418,7 @@
     resolve: resolve,
     cpuTiming: cpuTiming,
     expect: expect,
+    breakOf: breakOf,
     fade: fade,
     flightMs: flightMs,
     who: who

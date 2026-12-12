@@ -70,11 +70,17 @@
     // 1 (the league's mean soft was 1.006, its mean deception 0.9995) runs fell 4.36 -> 4.22 a team-game over seeds 1-3, from
     // soft's spread alone (exit speed is convex in it; the read pin and the Timing merge each moved runs under 0.02 on the old
     // code): soft 0.96 gave 4.32, 0.93 4.42, K% and BB% unmoved. 0.95 plays like a Deception of about 43 did; R2.3 replaces it.
-    soft: 0.95,        // retired with Deception in R2.0b, pinned (see above; Session 19, owner's choice: the pitchers' contact skill): multiplier on the exit speed
+    // R2.1c (Claude's default, the architect's ask: the league back to the middle of 4.3-4.6 by the end of R2.1c): 0.95 -> 0.93.
+    // Over seeds 1-3 R2.1b had left 4.33 (seed 2 at 4.25); R2.1c's movement at 0.95 gave 4.43 / 4.29 / 4.38 (4.37), at 0.94
+    // 4.43 / 4.32 / 4.31 (4.35, the seasons' noise), at 0.93 4.49 / 4.38 / 4.39 (4.42).
+    soft: 0.93,        // retired with Deception in R2.0b, pinned (see above; Session 19, owner's choice: the pitchers' contact skill): multiplier on the exit speed
                        // a hitter loses to a mishit against him, off center or mistimed (above 1: he is squared up less;
                        // the mirror of Timing's square)
     stamina: null,     // Stamina: pitches before fatigue sets in; null means the role's value in STAMINA
-    grades: null,      // each pitch's Mastery (its grade until R2.0b) as a movement multiplier per type (1 average, 1.2 is 20% more break)
+    q: null,           // R2.1c: each pitch's movement against its type's norm, inches on the type's quality line (B3.tune.MOVE), from
+                       // its Mastery and his Spin (0 average; was grades, the movement multiplier)
+    spin: 0,           // R2.1c: Spin as a z, (Spin - 50) / MOVE.spinPoints (his rpm and the Spin part of every pitch's break)
+    resid: null,       // R2.1c: per type, his own draws from his id { v, h, s, spd } (normal z's; derived, never saved)
     shapes: null,      // pitch shapes: degrees taken off the launch angle per type (+ ground-ball tilt, - fly-ball tilt)
     gaps: null,        // speed gaps under his fastball, mph, per type (Session 34: his change-up's); a missing type throws at its
                        // share of his fastball (B3.data.PITCH's v)
@@ -195,7 +201,6 @@
       // Was deception: ['deception', 'mul', 1 / 0.75] (the mirror of Recognition) and, from Session 19 (owner's choice: the
       // pitchers' contact skill), soft: ['deception', 'mul', 1.079, 'tens'].
     },
-    mastery: { step: 0.12, min: 0.3 }, // a pitch's Mastery (its grade until R2.0b): movement multiplier 1 + step x u (at least min)
     // Step tables (step 1.4): for each rating, [points after the curve, steps from 50], straight lines
     // between rows (each row 10 points lower from R2.0a, the 50 anchor; the rows at 10 keep the lines between 20 and 30 as they
     // were; R2.0b, ratings from 1 (owner's choice): a row at 1 on the 10-20 line extended, a placeholder until R2.4 or the minor
@@ -341,8 +346,9 @@
     // pitcher a player leaves in long past his Stamina stays a pitcher (without it a reliever at eight times his pitches threw
     // at minus 300,000 mph and walked every batter; the CPU's pitching changes almost never let a pitcher get that far)
     // Session 30: grade 0.0123 (was 0.0166), the new grade table's 50-70 rows (x the type's gradeStep in B3.pitch), so a point of fade
-    // is still a grade point.
-    fade: { points: 3, power: 2, past: 40, velo: 0.15, command: 0.00656, grade: 0.0123, max: 100 },
+    // is still a grade point. R2.1c: mastery 0.1025 Mastery steps of inches a point (0.0123 / 0.12, the same grade point: B3.pitch
+    // takes mastery x the type's inches a step, MOVE's step, off its q).
+    fade: { points: 3, power: 2, past: 40, velo: 0.15, command: 0.00656, mastery: 0.1025, max: 100 },
     // Familiarity (Session 17, the owner's Session 16 choice: an order penalty, the same for every pitcher): each time a
     // hitter has already faced this pitcher in the game he plays as if his Recognition and Timing were `points` higher. Per
     // point (the ratings' slopes at 60): the share of pitches he doesn't pick up x unread (RATE.bat.recognition's 0.6 over
@@ -353,12 +359,104 @@
                        // scale; Session 15, was 0.055: MLB 2024's called strikes by feet from the zone padded by the ball,
                        // 97.6 / 93.1 / 85.7 / 66.6 / 33.9 / 15.9 / 5.3% from 0.4 ft inside to 0.3 ft off, 109,184 pitches)
     framingCap: 0.1,   // a catcher's framing can move the edge at most this many feet
-    // A pitch's grade (its movement multiplier g, 1 average) beyond its movement (Session 13, step 1.5 task 4: the grades'
-    // whiffs had come through the bite, which Session 12 made small next to a hitter's own spread):
-    gradeHide: 2.5,    // the share of pitches a hitter doesn't pick up: x (1 + gradeHide x (g - 1)), at least 0 (a better
-                       // pitch is harder to read; at 99, g 1.46, he misses reading 2.15x as many)
-    gradeSurprise: 1.5 // how far an unread pitch fools him: x (1 + gradeSurprise x (g - 1)), at least 0 (B3.pitch fool)
+    // A pitch's movement against its type's norm (R2.1c: move = 1 + q / unit, B3.tune.moveOf; was its grade, the movement
+    // multiplier, from Session 13, step 1.5 task 4: the grades' whiffs had come through the bite, which Session 12 made small next
+    // to a hitter's own spread):
+    moveHide: 2.5,     // the share of pitches a hitter doesn't pick up: x (1 + moveHide x (move - 1)), at least 0 (a better
+                       // pitch is harder to read; at Mastery 99, move 1.46, he misses reading 2.15x as many)
+    moveSurprise: 1.5  // how far an unread pitch fools him: x (1 + moveSurprise x (move - 1)), at least 0 (B3.pitch fool)
   };
+
+  // Movement from spin (R2.1c, docs/overhaul/phase2-r21.md section 2; Claude's defaults where not said). Each pitch's induced
+  // vertical break (ivb, inches up), horizontal break (hb, inches to his arm side) and rpm start from P2's league models
+  // (tools/lib/audit/out/P2.json, MLB 2025 pitcher-seasons, least squares): each is intercept + speed (mph) + arm angle (deg) +
+  // (arm angle - 35)^2 + extension (ft), so a faster pitch spins more and a higher slot rides more (P3: four-seam ride against arm
+  // angle r 0.72). sd is the residual SD [ivb in, hb in, rpm] around the model, the pitcher-to-pitcher spread the ratings fill:
+  //   Spin     the pitcher's spin, z = (Spin - 50) / spinPoints, carries spinLoad of each type's rpm residual (P2: the rpm
+  //            residuals share one cross-type factor, 0.43 of their variance); the rest is the pitch's own (ownLoad, from his id).
+  //            The active spin scales the break (Magnus: break grows with the active spin over the speed), so the Spin part of
+  //            the break is the type's break x that share of rpm. It counts in the hooks only where it takes the pitch farther
+  //            from his fastball (a four-seamer: more ride and run; a curve: more drop), never against it (a cutter's or
+  //            splitter's extra spin is played as nothing: the hooks get only Mastery there).
+  //   Mastery  the pitch's own shape and polish: inches along the type's quality line (a four-seamer: along its own break, ride
+  //            and run; every other type: away from the four-seamer, along the median difference between the two). Its league SD
+  //            is the residual's share on that line (at most cap of either axis's), so Mastery's inches are P2's 1.6-3.6.
+  //   own      what is left of each axis's residual, a fixed draw per pitcher and type from his id: the break's look, not its
+  //            worth (the hooks don't read it; R2.4's joint generation may tie it to the ratings).
+  // The hooks read a pitch's movement against its type's norm, q inches along the quality line, as move = 1 + q / unit (at least
+  // min), with unit = the inches a Mastery step adds / (bridge.step x bridge.type): so a pitch at its type's norm (Spin 50, no
+  // own draw) plays exactly as grade 1 did, and each Mastery point exactly as it did (tools/tests/bridge.test.js).
+  // at: MLB 2025's median speed by type, arm angle and extension (L1), where each type's norm and quality line are taken.
+  // stepsSd: the SD of Mastery's table steps over three generated leagues (players.js, after the curve and the cap).
+  // eff: spin efficiency by type (P2's active-spin medians), the share of rpm that moves the ball, for the ladders.
+  // speedSd (R2.1b review): a fixed speed offset per pitcher for the type, mph from his id, so the league's slider and curve
+  // speeds spread as MLB's (L1: p5-p95 81.4-89.8 and 73.7-84.8 mph; the engine had 0.82 and 0.56 of those widths).
+  // air: the break x (the park's air density / the league's mean park's)^air (L1: Coors' pitch break 0.804 [0.797, 0.813] of
+  // elsewhere's at 0.82 of its density: ln 0.804 / ln 0.82). It moves the inches thrown, not the hooks (the ball's flight already
+  // carries Coors in B3.ball's air; the hooks reading it is R2.3's or the architect's call).
+  // fadeSpin: rpm lost a point of fade (the fade lowers spin a little; the hooks' fade is Mastery's, PITCH.fade.mastery).
+  const MOVE = {
+    model: {
+      FF: { v: [7.364, -0.009, 0.154, -0.002, 0.516], h: [2.222, 0.161, -0.184, -0.001, -0.364], s: [801.478, 17.639, -0.497, -0.003, -20.11], sd: [1.641, 2.666, 133.5] },
+      SI: { v: [-23.333, 0.135, 0.24, 0, 1.642], h: [13.975, 0.092, -0.119, -0.003, -0.472], s: [593.134, 17.475, -0.614, -0.006, -1.399], sd: [2.532, 1.683, 129.32] },
+      FC: { v: [-25.751, 0.355, 0.006, -0.001, 0.304], h: [-14.616, 0.188, -0.097, 0, -0.088], s: [1646.99, 16.708, 0.259, -0.03, -117.517], sd: [2.851, 1.828, 168.56] },
+      SL: { v: [-28.189, 0.296, -0.043, 0.001, 0.92], h: [-17.348, 0.203, 0.016, -0.001, -0.756], s: [2546.49, 8.576, -0.53, -0.001, -130.196], sd: [3.07, 2.567, 203.89] },
+      CU: { v: [-21.601, 0.201, -0.207, 0.002, 0.607], h: [-55.246, 0.471, 0.206, 0.001, -0.066], s: [3267.76, 7.729, -3.596, 0.171, -185.609], sd: [3.578, 2.968, 253.6] },
+      CH: { v: [5.582, -0.132, 0.22, 0, 0.4], h: [14.192, 0.047, -0.083, 0, -0.145], s: [1728.33, 4.821, -1.817, 0.062, -46.977], sd: [2.933, 2.088, 285.44] },
+      FS: { v: [-15.553, 0.092, 0.211, 0.002, 0.344], h: [8.808, 0.209, -0.049, -0.003, -2.096], s: [-1271.92, 45.596, -6.451, 0.008, -164.138], sd: [2.568, 2.377, 257.86] }
+    },
+    at: { speed: { FF: 94.39, SI: 93.76, FC: 89.65, SL: 86.39, CU: 79.82, CH: 86.26, FS: 84.95 }, arm: 38.78, ext: 6.48 },
+    stepsSd: { FF: 1.113, SI: 1.172, FC: 1.157, SL: 1.182, CU: 0.837, CH: 1.121, FS: 1.025 },
+    eff: { FF: 0.913, SI: 0.868, FC: 0.467, SL: 0.313, CU: 0.726, CH: 0.911, FS: 0.861 },
+    spinPoints: 12.2, spinLoad: 0.66, ownLoad: 0.75, cap: 0.8,
+    bridge: { step: 0.12, type: { SL: 0.957, CU: 0.869, CH: 1.06, FS: 0.974 } }, // the old grade's step (RATE.mastery.step x TYPE.gradeStep)
+    min: 0.3,
+    speedSd: { SL: 1.5, CU: 2.8 },
+    air: 1.1,
+    fadeSpin: 2
+  };
+  // A type's model at a speed, arm angle and extension: [ivb, hb, rpm].
+  function moveModel(type, speed, arm, ext) {
+    const m = MOVE.model[type], a2 = (arm - 35) * (arm - 35);
+    const f = (c) => c[0] + c[1] * speed + c[2] * arm + c[3] * a2 + c[4] * ext;
+    return [f(m.v), f(m.h), f(m.s)];
+  }
+  // A type's constants: norm [ivb, hb, rpm] at MOVE.at, the quality line (dv, dh), Mastery's inches a step (step), the hooks'
+  // unit, Spin's inches a z on the quality line (spinQ, at least 0), Spin's share of rpm a z (spinRel), and the own draws' SDs
+  // (ev, eh inches; es rpm). Every type has one (a type outside the models plays as a four-seamer's line, unit 1).
+  // Kept once worked out (a pitch reads it several times); a tool that changes MOVE calls B3.tune.moveClear().
+  let moveCache = {};
+  function moveClear() { moveCache = {}; }
+  function moveType(type) {
+    return moveCache[type] || (moveCache[type] = moveTypeOf(type));
+  }
+  function moveTypeOf(type) {
+    const M = MOVE, A = M.at;
+    if (!M.model[type]) return { norm: [0, 0, 0], dv: 0, dh: 0, step: 0, unit: 1, spinQ: 0, spinRel: 0, ev: 0, eh: 0, es: 0 };
+    const b = moveModel(type, A.speed[type], A.arm, A.ext), sd = M.model[type].sd;
+    let dv = b[0], dh = b[1];
+    if (type !== 'FF') { const f = moveModel('FF', A.speed.FF, A.arm, A.ext); dv -= f[0]; dh -= f[1]; }
+    const n = Math.hypot(dv, dh); dv /= n; dh /= n;
+    const vv = sd[0] * sd[0], vh = sd[1] * sd[1];
+    const spinRel = M.spinLoad * sd[2] / b[2];               // Spin's share of the rpm (and of the break) a z
+    const sv = spinRel * b[0], sh = spinRel * b[1];          // Spin's break a z, inches
+    const spinQ = Math.max(0, sv * dv + sh * dh);
+    // Mastery's variance on the line: the residual's there less Spin's, capped so neither axis is all Mastery.
+    let a2 = vv * dv * dv + vh * dh * dh - spinQ * spinQ;
+    a2 = Math.max(0, Math.min(a2, M.cap * Math.min(dv ? vv / (dv * dv) : Infinity, dh ? vh / (dh * dh) : Infinity)));
+    const step = Math.sqrt(a2) / M.stepsSd[type];
+    const unit = step / (M.bridge.step * (M.bridge.type[type] || 1));
+    return {
+      norm: b, dv: dv, dh: dh, step: step, unit: unit, spinQ: spinQ, spinRel: spinRel,
+      ev: Math.sqrt(Math.max(0, vv - a2 * dv * dv - sv * sv)), eh: Math.sqrt(Math.max(0, vh - a2 * dh * dh - sh * sh)),
+      es: M.ownLoad * sd[2]
+    };
+  }
+  // The hooks' movement for q inches against the type's norm on its quality line: 1 at the norm (B3.pitch reads it).
+  function moveOf(type, q) { return Math.max(MOVE.min, 1 + (q || 0) / moveType(type).unit); }
+  // A park's break multiplier: its air density against the league's mean park's (BALL.air's ref and height, unscaled: k is the
+  // owner's size for the ball's flight), to MOVE.air. P2's models are the league's, so the mean park is 1.
+  function airBreak(elev) { return Math.exp(-MOVE.air * ((elev === undefined || elev === null ? BALL.air.ref : elev) - BALL.air.ref) / BALL.air.height); }
 
   // How each pitch type plays (on top of its speed and movement in B3.data.PITCH).
   //   bite      extra *where* spread (inches): late, hard-to-track movement
@@ -394,13 +492,12 @@
     //             pitch off the plate is still breaking away from the bat (MLB 2024 whiff % of swings: fastballs 16.2 in
     //             the zone and 32.1 outside it, off-speed pitches 19.3 and 52.8)
     //   breaking  an off-speed pitch: Recognition's breakRead scales its bite (Session 12)
-    //   foolTime  the grade also scales the timing error when he doesn't read it (Session 13: a change-up's or splitter's
-    //             grade is its speed change as much as its movement; a curve's is its drop)
-    //   gradeStep (Session 30, M2 step 2.1a task 4; Claude's default) the grade's movement multiplier is 1 + RATE.mastery.step x this x
-    //             the grade table's steps (1 when unset): fitted on each type's whiff % against the table's steps so its ladder
-    //             climbs as MLB's for that type does (the change-up's most, the curve's least: MLB 2024-2026 from the 5th to the 95th
-    //             percentile 18.1 to 46.4 and 20.5 to 44.5; the slider 20.0 to 47.5)
-    //   gradeSd   the whole *where* spread x the grade^gradeSd (Session 19: a four-seamer's ride or a sinker's sink beats the
+    //   foolTime  the move (the grade until R2.1c) also scales the timing error when he doesn't read it (Session 13: a change-up's
+    //             or splitter's grade is its speed change as much as its movement; a curve's is its drop)
+    //   (gradeStep, Session 30, M2 step 2.1a task 4, sized each type's grade a Mastery step so its whiff ladder climbs as MLB's does:
+    //             the change-up's most, the curve's least, MLB 2024-2026 from the 5th to the 95th percentile 18.1 to 46.4 and 20.5 to
+    //             44.5, the slider 20.0 to 47.5. R2.1c keeps those sizes as MOVE.bridge.type, the hooks' unit.)
+    //   moveSd    (R2.1c, was gradeSd) the whole *where* spread x move^moveSd (Session 19: a four-seamer's ride or a sinker's sink beats the
     //             bat; MLB 2024-2026, four-seam whiff % across pitchers 12.7 to 32.0 at the 5th and 95th percentiles, velocity
     //             explaining r 0.34 of it). Session 30: the off-speed pitches below an average grade too ([0.5, 0]): a flat
     //             breaking ball or change-up is easier to put the bat on, so the ladder keeps falling below 40 (it read as one level,
@@ -409,17 +506,17 @@
     // surprise 0.15 (an unread pitch now carries the whole surprise, a read one none), so the whiffs by type and zone
     // follow MLB's. Session 13 (the grades' reach): the curve's surprise 0.085 (was 0.15: its drop against a fastball is
     // 26 in, so an unread curve was nearly always missed; MLB's curve whiff at an average grade, 32.8%).
-    FF: { bite: 0.65, surprise: 0.12, lift: 6, miss: 21.9, chase: 0.7, gradeSd: [0.3, 0.8] },
-    SI: { bite: 0.15, surprise: 0.12, lift: -6, miss: 13.5, chase: 0.7, gradeSd: [0.15, 0.3] },
+    FF: { bite: 0.65, surprise: 0.12, lift: 6, miss: 21.9, chase: 0.7, moveSd: [0.3, 0.8] },
+    SI: { bite: 0.15, surprise: 0.12, lift: -6, miss: 13.5, chase: 0.7, moveSd: [0.15, 0.3] },
     FC: { bite: 1.05, surprise: 0.12, lift: 1, miss: 23.7, chase: 0.7 },
-    SL: { bite: 0.64, surprise: 0.15, lift: 0, miss: 33.8, chase: 2.3, breaking: true, gradeSd: [0.5, 0], gradeStep: 0.957 },
-    CU: { bite: 0.52, surprise: 0.085, lift: -1, miss: 33.0, chase: 2.3, breaking: true, gradeSd: [0.5, 0], gradeStep: 0.869 },
+    SL: { bite: 0.64, surprise: 0.15, lift: 0, miss: 33.8, chase: 2.3, breaking: true, moveSd: [0.5, 0] },
+    CU: { bite: 0.52, surprise: 0.085, lift: -1, miss: 33.0, chase: 2.3, breaking: true, moveSd: [0.5, 0] },
     // Session 34 (step 2.1e item 8, owner's choice: the change-up's speed gap as a new job): gapDrop 1.16 (an unread change-up ends
     // that many inches lower a mph of gap beyond 8.1, before the surprise's share), surprise 0.15 -> 0.22 and gradeStep 1.174 -> 1.06
     // (its level and ladder with the smaller, MLB-sized gap: 10.9 mph under an average fastball before, 8.1 now). Whiff +1.17 a mph
     // of gap at the same fastball [MLB +1.16] (was +0.20); the league's change-up whiff 17.2-48.8, median 30.4 [18.1-46.4, 31.4].
-    CH: { bite: 0.6, surprise: 0.22, lift: -4, miss: 31.9, chase: 2.3, breaking: true, foolTime: true, gradeSd: [0.5, 0], gradeStep: 1.06, gapDrop: 1.16 },
-    FS: { bite: 0.6, surprise: 0.15, lift: -8, miss: 35.1, chase: 2.3, breaking: true, foolTime: true, gradeSd: [0.5, 0], gradeStep: 0.974 }
+    CH: { bite: 0.6, surprise: 0.22, lift: -4, miss: 31.9, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], gapDrop: 1.16 },
+    FS: { bite: 0.6, surprise: 0.15, lift: -8, miss: 35.1, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0] }
   };
 
   const SWING = {
@@ -468,7 +565,7 @@
                        // can't both hold while the generator ties stuff to velocity (R2.4's joint)
     todaySd: 0.012,    // R2.1b (Claude's default): the spread also x exp(todaySd x his speed today over his usual), so the day's
                        // fastball counts more than veloSd alone gives it (G-SEP, MLB +0.017 [0.013, 0.022] whiff a mph; 0.013 without)
-    chaseGrade: true,  // an off-speed pitch's extra spread off the plate (TYPE.chase above 1) scales with its grade (Session 13)
+    chaseMove: true,   // an off-speed pitch's extra spread off the plate (TYPE.chase above 1) scales with its move (Session 13; was chaseGrade)
     locLoss: 0,        // share of exit speed lost per foot from edgeFrom inside the edge outward (step 1.3; step 1.5,
                        // was 0.08; Session 23, was 0.04: the bar's location part, SWING.bar, carries it)
     chaseOff: 1.9,     // an off-center hit's loss (offLoss) grows by this share per foot outside the zone (Session 21, Claude's
@@ -839,13 +936,14 @@
       // end on it (was 13.4 [MLB 19.2]): with too few curves thrown only the best reached 50 PA, which stretched the league's curve
       // whiff past MLB's.
       use: { FF: 2.5, SI: 1.45, FC: 1.8, SL: 1.6, CU: 0.8, CH: 0.95, FS: 2.5 },
-      // Better pitches get thrown more: weight x e^(gradeUse x u), u = tens of grade points (B3.ratings.usePull). Session 34 (step 2.1e
+      // Better pitches get thrown more: weight x e^(moveUse x u), u = Mastery steps of inches on the quality line (B3.ratings.usePull;
+      // R2.1c, was gradeUse on the grade's steps, the same number at Spin 50). Session 34 (step 2.1e
       // item 5, owner's choice: the double payoff checked against MLB): [below an average grade, above it], was 0.3 both ways. MLB's
       // pitchers barely throw their better breaking and off-speed pitches more: within a pitcher-season with two or more (50+ PA
       // ending on each; Savant 2024-2026, 465), log usage +0.015 a whiff point, the best one 48.4% of them; the engine at 0.3 had
       // 0.038 and 51.0%, now 0.018 and 47.6%. A pitch below average stays pulled down (MLB's pitchers keep poor pitches out of their
       // arsenals or rarely throw them; at 0.12 both ways the league's change-up whiff low tail fell 3.4 points below MLB's).
-      gradeUse: [0.3, 0],
+      moveUse: [0.3, 0],
       behind: 1.8,         // fastballs (FF, SI, FC) x this when 2 balls ahead of the strikes (2-0, 3-0, 3-1)
       putAway: 1.8,        // the put-away pitch x this with two strikes (Session 12, was 2.5: MLB 2024 throws 40.9% off-speed
                            // pitches before two strikes and 50.7% with two). Session 34 (step 2.1e item 5): was 1.6; average teams'
@@ -970,7 +1068,8 @@
     rated = rated || {};
     const pit = merge(merge(PIT, rated.pit), sim.pit);
     if (pit.stamina === null) pit.stamina = has(STAMINA, player.role) ? STAMINA[player.role] : STAMINA.other;
-    pit.grades = Object.assign({}, pit.grades || {});
+    pit.q = Object.assign({}, pit.q || {});
+    pit.resid = Object.assign({}, pit.resid || {});
     pit.shapes = Object.assign({}, pit.shapes || {});
     pit.gaps = Object.assign({}, pit.gaps || {});
     return {
@@ -985,7 +1084,7 @@
 
   B3.tune = {
     BAT: BAT, PIT: PIT, STAMINA: STAMINA, FLD: FLD, POS: POS, RUN: RUN, BALL: BALL, ERR: ERR, STEAL: STEAL,
-    PITCH: PITCH, releaseOf: releaseOf, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
+    PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, airBreak: airBreak, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
     inputs: inputs
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

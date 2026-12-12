@@ -28,7 +28,10 @@ const CONTRACT = {
   velocity:       { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.0b', hooks: { 'pit.velo': 1 } },
   command:        { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.0b', hooks: { 'pit.commandSd': -1 } },
   stamina:        { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.0b', hooks: { 'pit.stamina': 1 } },
-  spin:           { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.1', hooks: {} },
+  // R2.1c: Spin is his rpm (pit.spin, a z) and the Spin part of each pitch's movement against its type's norm (pit.q, inches), on
+  // the types where more spin takes the pitch farther from his fastball (the test pitcher's FF, SL, CH and CU; not a cutter or
+  // splitter, B3.tune.MOVE). Mastery (an arsenal key, not a row here) moves pit.q of its own type ('the arsenal' below).
+  spin:           { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.1c', hooks: { 'pit.spin': 1, 'pit.q.FF': 1, 'pit.q.SL': 1, 'pit.q.CH': 1, 'pit.q.CU': 1 } },
   extension:      { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.1b', hooks: { 'pit.ext': 1, 'pit.perc': 1 } },
   craftiness:     { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.3', hooks: {} },
   // defense and running
@@ -45,11 +48,23 @@ const CONTRACT = {
   zoneIntent:     { kind: 'tendency', of: 'pitcher', group: 'hidden', live: 'R2.3', hooks: {} }
 };
 const RETIRED = ['contact', 'timing', 'recognition', 'deception', 'aim', 'grade'];
-const NEUTRAL_PIT = { deception: 1, soft: 0.95, aim: 0 }; // the engine's pinned hooks until R2.3 (soft 0.95: R2.0b's default)
-const LIVE_NOW = (k) => CONTRACT[k].live === 'R2.0b' || CONTRACT[k].live === 'R2.1b';
+const NEUTRAL_PIT = { deception: 1, soft: 0.93, aim: 0 }; // the engine's pinned hooks until R2.3 (soft: R2.0b's default 0.95, R2.1c's 0.93)
+const LIVE_NOW = (k) => CONTRACT[k].live === 'R2.0b' || CONTRACT[k].live === 'R2.1b' || CONTRACT[k].live === 'R2.1c';
 // R2.1b: a pitcher's spot on the rubber comes from his id (B3.ratings, rubberZ), so pit.relX differs between players with the same
 // ratings; the placeholder comparisons below leave it out (the contract test steps one player's keys, so it checks relX there).
-const BY_ID = ['relX'];
+// R2.1c: his own draws per pitch type (pit.resid) come from his id the same way.
+const BY_ID = ['relX', 'resid'];
+// A side's hooks flattened, one level of objects deep ('pit.q.SL'), so a per-type hook is checked type by type.
+const flat = (inp, sides) => {
+  const o = {};
+  for (const s of sides || ['bat', 'pit', 'fld', 'run']) {
+    for (const h in inp[s]) {
+      const v = inp[s][h];
+      if (v && typeof v === 'object' && !Array.isArray(v)) { for (const k in v) o[s + '.' + h + '.' + k] = v[k]; } else o[s + '.' + h] = v;
+    }
+  }
+  return o;
+};
 
 module.exports = function (t) {
   t.test('no ratings, or every rating at 50, gives exactly the placeholder inputs', () => {
@@ -59,7 +74,7 @@ module.exports = function (t) {
       const p = plain.players[id], a = B3.ratings.inputs(p), b = B3.tune.inputs(p);
       for (const side of ['bat', 'fld', 'run']) assert.deepStrictEqual(a[side], b[side], id + ' ' + side);
       for (const k in a.pit) {
-        if (k === 'grades') assert.ok(Object.values(a.pit.grades).every((x) => x === 1), id + ' grades');
+        if (k === 'q') assert.ok(Object.values(a.pit.q).every((x) => x === 0), id + ' q');
         else if (k === 'shapes') assert.ok(Object.values(a.pit.shapes).every((x) => x === 0), id + ' shapes');
         else if (k === 'gaps') assert.ok(Object.values(a.pit.gaps).every((x) => x === 8.1), id + ' gaps'); // Session 34: the average change-up's gap
         else if (k !== 'putAway' && BY_ID.indexOf(k) < 0) assert.deepStrictEqual(a.pit[k], b.pit[k], id + ' pit.' + k);
@@ -91,12 +106,12 @@ module.exports = function (t) {
         const r = {}; r[k] = at; if (pit && k !== 'stamina') r.stamina = 50;
         const inp = pit ? B3.ratings.inputs(pitcher(r)) : B3.ratings.inputs(hitter(r));
         const b = pit ? base : baseH;
-        for (const side of ['bat', 'pit', 'fld', 'run']) {
-          for (const hk in inp[side]) {
-            const d = JSON.stringify(inp[side][hk]) === JSON.stringify(b[side][hk]) ? 0 : Math.sign(inp[side][hk] - b[side][hk]);
-            const want = own[k][side + '.' + hk] ? own[k][side + '.' + hk] * Math.sign(at - mid) : 0;
-            assert.strictEqual(d, want, k + ' at ' + at + ' moved ' + side + '.' + hk + ' by sign ' + d);
-          }
+        const fi = flat(inp), fb = flat(b);
+        for (const hk in fi) {
+          if (hk.startsWith('pit.resid.')) continue; // from his id (BY_ID)
+          const d = JSON.stringify(fi[hk]) === JSON.stringify(fb[hk]) ? 0 : Math.sign(fi[hk] - fb[hk]);
+          const want = own[k][hk] ? own[k][hk] * Math.sign(at - mid) : 0;
+          assert.strictEqual(d, want, k + ' at ' + at + ' moved ' + hk + ' by sign ' + d);
         }
       }
     }
@@ -129,7 +144,6 @@ module.exports = function (t) {
       if (c.kind === 'rating') base.ratings[k] = v; else base.tendencies = { [k]: v };
       return base;
     };
-    const flat = (inp) => { const o = {}; for (const s of ['bat', 'pit', 'fld', 'run']) for (const h in inp[s]) o[s + '.' + h] = inp[s][h]; return o; };
     for (const k in CONTRACT) {
       const c = CONTRACT[k];
       const a = flat(B3.ratings.inputs(make(k, 50))), b = flat(B3.ratings.inputs(make(k, 70)));
@@ -153,7 +167,7 @@ module.exports = function (t) {
     assert.deepStrictEqual(mine((k) => CONTRACT[k].kind === 'tendency'), A(B3.ratings.TENDENCIES).sort());
     assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'hitting'), A(B3.ratings.HIT).sort());
     assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'defense'), A(B3.ratings.DEF).sort());
-    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'pitching'), A(B3.ratings.PIT).concat(['stamina'], A(B3.ratings.RELEASE), A(B3.ratings.INERT)).sort());
+    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'pitching'), A(B3.ratings.PIT).concat(['stamina'], A(B3.ratings.PHYS), A(B3.ratings.INERT)).sort());
     assert.deepStrictEqual(A(B3.ratings.INERT).sort(), mine((k) => CONTRACT[k].kind === 'rating' && !LIVE_NOW(k) ).sort());
     assert.strictEqual(B3.ratings.MIN, 1); assert.strictEqual(B3.ratings.MAX, 99);
   });
@@ -176,7 +190,7 @@ module.exports = function (t) {
     (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else if (f.name.endsWith('.js')) files.push(p); } })(path.join(__dirname, '..', '..', 'js'));
     assert.ok(files.length > 20);
     // A key as a property name or an object key: `.contact`, `contact:`, `'contact'`, `ratings.contact`, `rt.recognition` ... The engine's own
-    // physics names (bat.recognition, pit.deception, pit.soft, pit.aim, pit.grades) stay: they are hook names, not rating keys.
+    // physics names (bat.recognition, pit.deception, pit.soft, pit.aim, pit.q) stay: they are hook names, not rating keys.
     const bad = [];
     for (const f of files) {
       const src = fs.readFileSync(f, 'utf8');
@@ -290,19 +304,26 @@ module.exports = function (t) {
     assert.strictEqual(B3.ratings.inputs(pitcher({}, { role: 'MR' })).pit.stamina, B3.tune.STAMINA.other, 'no rating: the role placeholder');
   });
 
-  t.test('the arsenal: Mastery scales movement, shapes add drop, the put-away pitch is the best Mastery', () => {
+  t.test('the arsenal: Mastery adds inches against the norm, shapes add drop, the put-away pitch is the best Mastery', () => {
     const B3 = loadCore();
     const p = B3.ratings.inputs(pitcher({}, { arsenal: { FF: { mastery: 40, shape: -0.5 }, SL: { mastery: 70 }, CH: { mastery: 60, shape: 1 } } }));
-    // Session 30: each type's own step (TYPE.gradeStep, 1 when unset, as for the four-seamer)
-    const gs = (r, t) => B3.ratings.steps('mastery', r) * B3.tune.RATE.mastery.step * (B3.tune.TYPE[t].gradeStep || 1);
-    near(p.pit.grades.FF, 1 + gs(40, 'FF'), 1e-12, 'FF mastery');
-    near(p.pit.grades.SL, 1 + gs(70, 'SL'), 1e-12, 'SL mastery');
-    near(B3.ratings.masteryUnits('CH', p.pit.grades.CH), B3.ratings.steps('mastery', 60), 1e-12, 'masteryUnits turns a multiplier back into the table\'s steps');
-    assert.strictEqual(p.pit.grades.CU, 1, 'a pitch with no Mastery is average');
+    // R2.1c: Mastery's steps x the type's inches a step (B3.tune.MOVE), and the hooks' move at the old grade's size (Session 30:
+    // each type's own step, its old gradeStep, 1 for the four-seamer).
+    const qs = (r, t) => B3.ratings.steps('mastery', r) * B3.tune.moveType(t).step;
+    near(p.pit.q.FF, qs(40, 'FF'), 1e-12, 'FF mastery');
+    near(p.pit.q.SL, qs(70, 'SL'), 1e-12, 'SL mastery');
+    near(B3.tune.moveOf('SL', p.pit.q.SL), 1 + 0.12 * 0.957 * B3.ratings.steps('mastery', 70), 1e-12, 'the slider\'s move is its old grade');
+    near(B3.ratings.masterySteps('CH', p.pit.q.CH), B3.ratings.steps('mastery', 60), 1e-12, 'masterySteps turns inches back into the table\'s steps');
+    assert.strictEqual(p.pit.q.CU, 0, 'a pitch with no Mastery is at its type\'s norm');
+    // Spin adds its part on the types where it takes the pitch from the fastball; a cutter's and splitter's are 0.
+    const sp = B3.ratings.inputs(pitcher({ spin: 74.4 }, { pitches: ['FF', 'FC', 'SL', 'CU', 'FS'] })).pit;
+    near(sp.spin, 2, 1e-12, 'Spin as a z');
+    for (const t of ['FF', 'SL', 'CU']) { near(sp.q[t], 2 * B3.tune.moveType(t).spinQ, 1e-12, t + ' Spin'); assert.ok(sp.q[t] > 0, t); }
+    for (const t of ['FC', 'FS']) assert.strictEqual(sp.q[t], 0, t + ': Spin plays as nothing');
     assert.strictEqual(p.pit.shapes.FF, -0.5 * B3.tune.RATE.shape);
     assert.strictEqual(p.pit.shapes.CH, B3.tune.RATE.shape);
     assert.strictEqual(p.pit.putAway, 'SL');
-    assert.ok(B3.ratings.inputs(pitcher({}, { arsenal: { CU: { mastery: 1 } } })).pit.grades.CU >= B3.tune.RATE.mastery.min);
+    assert.ok(B3.tune.moveOf('CU', B3.ratings.inputs(pitcher({}, { arsenal: { CU: { mastery: 1 } } })).pit.q.CU) >= B3.tune.MOVE.min);
     // A tie goes to the type that misses the most bats.
     assert.strictEqual(B3.ratings.inputs(pitcher()).pit.putAway, 'SL');
     assert.strictEqual(B3.ratings.inputs(pitcher({}, { pitches: ['FF', 'SI', 'CH'] })).pit.putAway, 'CH');

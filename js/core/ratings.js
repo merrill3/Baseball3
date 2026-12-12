@@ -43,12 +43,12 @@
   const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
   const PIT = ['velocity', 'command'];
   const DEF = ['range', 'hands', 'arm', 'framing', 'speed', 'baserunning'];
-  // The release ratings (R2.1b): live, but outside the groups and the cap until R2.4 prices them (Extension sets the release
-  // distance, B3.tune.releaseOf).
-  const RELEASE = ['extension'];
+  // The physical ratings (R2.1b-c): live, but outside the groups and the cap until R2.4 prices them (Extension sets the release
+  // distance, B3.tune.releaseOf; Spin his rpm and the Spin part of every pitch's break, B3.tune.MOVE). Read as rated (no curve).
+  const PHYS = ['extension', 'spin'];
   // Stored with no hook yet (R2.0b): outside the groups and the cap, so they can't move anything until their step.
-  const INERT = ['spin', 'craftiness'];
-  const ALL = HIT.concat(PIT, ['stamina'], RELEASE, INERT, DEF);
+  const INERT = ['craftiness'];
+  const ALL = HIT.concat(PIT, ['stamina'], PHYS, INERT, DEF);
   const HITTER_TEND = ['aggressiveness', 'swingPath'];
   const PITCHER_TEND = ['armSlot', 'zoneIntent'];
   const TENDENCIES = HITTER_TEND.concat(PITCHER_TEND);
@@ -122,6 +122,16 @@
     return Math.max(-3, Math.min(3, Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v)));
   }
 
+  // His own draws for one pitch type (R2.1c, Claude's default, as rubberZ: from his id, never saved): { v, h, s, spd } normal z's
+  // for the break's look (ivb, hb), the pitch's own rpm and its own speed (B3.tune.MOVE). All 0 without an id.
+  function residOf(player, type) {
+    const id = player.id;
+    if (id === undefined || id === null) return { v: 0, h: 0, s: 0, spd: 0 };
+    const out = {};
+    for (const k of ['v', 'h', 's', 'spd']) out[k] = rubberZ({ id: String(id) + '|' + type + '|' + k });
+    return out;
+  }
+
   function masteryOf(player, type) {
     const a = player.arsenal || {};
     if (!has(a, type)) return AVG;
@@ -160,7 +170,7 @@
     out.stamina = st + extra(st);
     out.putAway = g.pa;
     // The release and inert ratings are checked (a bad one is refused); outside the cap.
-    for (const k of RELEASE.concat(INERT)) ratingOf(player, k);
+    for (const k of PHYS.concat(INERT)) ratingOf(player, k);
     return out;
   }
 
@@ -229,13 +239,17 @@
     // The release point (R2.1b): Extension and Arm Slot, and his spot on the rubber (from his id; derived, never saved).
     Object.assign(pit, T.releaseOf(ratingOf(player, 'extension'), tendencyOf(player, 'armSlot'), rubberZ(player)));
     if (has(player.ratings, 'stamina')) pit.stamina = stamina(e.stamina);
-    // The arsenal: a movement multiplier and extra drop per type, and the put-away pitch.
+    // His Spin (R2.1c): a z, the share of every type's rpm spread that is his (B3.tune.MOVE).
+    pit.spin = (ratingOf(player, 'spin') - AVG) / T.MOVE.spinPoints;
+    // The arsenal: each pitch's movement against its type's norm (inches on its quality line: Mastery's and Spin's), his own draws,
+    // extra drop per type, and the put-away pitch.
     const pitches = Array.isArray(player.pitches) ? player.pitches : [];
     if (pitches.length) {
-      pit.grades = {}; pit.shapes = {}; pit.gaps = {};
+      pit.q = {}; pit.resid = {}; pit.shapes = {}; pit.gaps = {};
       const arsenal = player.arsenal || {};
       for (const type of pitches) {
-        pit.grades[type] = masteryMult(type, e.mastery[type]);
+        pit.q[type] = masteryQ(type, e.mastery[type]) + spinQ(type, pit.spin);
+        pit.resid[type] = residOf(player, type);
         const shape = has(arsenal, type) && has(arsenal[type], 'shape') ? arsenal[type].shape : 0;
         if (typeof shape !== 'number' || !(shape >= -1 && shape <= 1)) fail((player.id || 'player') + ' ' + type + ' shape must be from -1 to 1, not ' + shape);
         pit.shapes[type] = rate.shape * shape;
@@ -251,22 +265,19 @@
     return { bat: bat, pit: pit, fld: fld, run: run };
   }
 
-  // A pitch's movement multiplier g (1 average; the engine's pit.grades) from its Mastery's points after the curve:
-  // 1 + RATE.mastery.step x the type's gradeStep (Session 30, M2 step 2.1a task 4: each type's whiff % climbs as its own real
-  // ladder does; 1 when unset) x the steps from the Mastery table, at least RATE.mastery.min. masteryUnits(type, g) turns a
-  // multiplier back into the table's steps.
-  function masteryMult(type, points) {
-    const rate = R(), T = B3.tune.TYPE[type];
-    return Math.max(rate.mastery.min, 1 + rate.mastery.step * ((T && T.gradeStep) || 1) * steps('mastery', points));
+  // A pitch's Mastery as inches against its type's norm on the type's quality line (R2.1c; was masteryMult, the grade): the steps
+  // from the Mastery table (points after the curve) x the type's inches a step (B3.tune.MOVE, its step). Spin's part, a z of his
+  // Spin x the type's spinQ. q / the type's step turns inches back into Mastery steps (masterySteps).
+  function masteryQ(type, points) { return B3.tune.moveType(type).step * steps('mastery', points); }
+  function spinQ(type, z) { return B3.tune.moveType(type).spinQ * (z || 0); }
+  function masterySteps(type, q) {
+    const st = B3.tune.moveType(type).step;
+    return st ? (q || 0) / st : 0;
   }
-  function masteryUnits(type, g) {
-    const T = B3.tune.TYPE[type];
-    return (g - 1) / (R().mastery.step * ((T && T.gradeStep) || 1));
-  }
-  // How much more (or less) often a pitch of multiplier g is thrown than its type's usual share (B3.tune.CPU.pitch.gradeUse, per
-  // tens of Mastery points; Session 34: [below an average pitch, above it]).
-  function usePull(type, g) {
-    const u = masteryUnits(type, g), gu = B3.tune.CPU.pitch.gradeUse;
+  // How much more (or less) often a pitch q inches off its type's norm is thrown than its type's usual share (B3.tune.CPU.pitch.moveUse,
+  // a Mastery step's worth of inches; Session 34: [below an average pitch, above it]; R2.1c: the same numbers as the grade's at Spin 50).
+  function usePull(type, q) {
+    const u = masterySteps(type, q), gu = B3.tune.CPU.pitch.moveUse;
     return Math.exp((Array.isArray(gu) ? gu[u < 0 ? 0 : 1] : gu) * u);
   }
 
@@ -284,7 +295,7 @@
   function inputs(player) { return B3.tune.inputs(player, hooks(player)); }
 
   B3.ratings = {
-    HIT: HIT, PIT: PIT, DEF: DEF, RELEASE: RELEASE, INERT: INERT, ALL: ALL, TENDENCIES: TENDENCIES, HITTER_TEND: HITTER_TEND, PITCHER_TEND: PITCHER_TEND,
+    HIT: HIT, PIT: PIT, DEF: DEF, PHYS: PHYS, INERT: INERT, ALL: ALL, TENDENCIES: TENDENCIES, HITTER_TEND: HITTER_TEND, PITCHER_TEND: PITCHER_TEND,
     AVG: AVG, MIN: MIN, MAX: MAX,
     inputs: inputs,
     hooks: hooks,
@@ -293,8 +304,10 @@
     steps: steps,
     stamina: stamina,
     bucket: bucket,
-    masteryMult: masteryMult,
-    masteryUnits: masteryUnits,
+    masteryQ: masteryQ,
+    spinQ: spinQ,
+    masterySteps: masterySteps,
+    residOf: residOf,
     usePull: usePull,
     putAway: putAway
   };

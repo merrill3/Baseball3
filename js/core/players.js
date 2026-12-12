@@ -63,11 +63,11 @@
     // chase-K% link went 0.20 -> 0.16 / 0.16 / 0.10 [MLB -0.03], while their walks spread past MLB's (1.04x / 1.12x / 1.11x
     // without the sampling noise, was 0.97x) and at 0.7 the chase spread too (95th 41.2 [39.5]). At 0 it picks as before.
     aggLean: 0,
-    // A pitch type's grade spread x this (Session 34, step 2.1e item 7, owner's choice: the league's curveballs reined in; the size
+    // A pitch type's Mastery spread x this (Session 34, step 2.1e item 7, owner's choice: the league's curveballs reined in; the size
     // Claude's default): the curve's x 0.7, with MLB's mix (B3.tune.CPU.pitch.use): the league's curve whiff 21.9-57.7 -> 22.4-49.2
     // (5th-95th) [MLB 20.5-44.5], the median 35.9 -> 33.9 [32.8]; at x 0.55 the 95th was 47.6 (the rest is the season's noise
     // and the other ratings).
-    gradeSd: { CU: 0.7 },
+    masterySd: { CU: 0.7 }, // (was gradeSd until R2.1c)
     // A change-up's speed gap, mph: mean, sd, lowest, highest (Session 34, step 2.1e item 8; Claude's default from MLB: Savant
     // 2024-2026, 421 change-ups with 50+ PA ending on them, gap under the faster of his four-seam and sinker 8.1 +- 2.2 mph, not
     // moving with his fastball's speed). null: every change-up at its type's share of his fastball.
@@ -303,7 +303,7 @@
     const rp = role !== 'SP';
     const v = {}, A = avg();
     const gOff = GEN.roleGrades ? GEN.roleGrades[rp ? 'RP' : 'SP'] : 0;
-    for (const k of keys) v[k] = clip(A + level + (k.startsWith('g:') ? gOff : 0) + GEN.sd * (k.startsWith('g:') ? GEN.gradeSd[k.slice(2)] || 1 : 1) * z[k]);
+    for (const k of keys) v[k] = clip(A + level + (k.startsWith('g:') ? gOff : 0) + GEN.sd * (k.startsWith('g:') ? GEN.masterySd[k.slice(2)] || 1 : 1) * z[k]);
     v.velocity = clip(A + level + (rp ? GEN.relieverVelocity : 0) + GEN.fade.velocity * (meanFade() - fadeOf(p.age)) + GEN.sd * z.velocity);
     const cOff = GEN.roleCommand ? GEN.roleCommand[rp ? 'RP' : 'SP'] : 0;
     v.command = clip(A + level + cOff + GEN.sd * z.command);
