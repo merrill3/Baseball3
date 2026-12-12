@@ -39,7 +39,8 @@
 //   B3.library.fmt(col, v)               a cell as text ('.312', '3.45', '12.5', '–' for a missing value)
 //   B3.library.player(L, S, id)          a player's page: { id, name, pos, team, status, age, bats, throws, country, overall,
 //                                        potential, groups (ratings), arsenal, batting, pitching, fielding, war, diag, injury,
-//                                        injuries, moves, zone (a pitcher's 5 x 5 location grid by pitch type, or null) }
+//                                        injuries, moves, zone (a pitcher's 5 x 5 location grid by pitch type, or null), card (a
+//                                        pitcher's pitch card, B3.pitchCard.of; null for a hitter) }
 //   B3.library.team(L, S, id)            a team's page: { id, city, name, full, colors, league, mine, record, place, ranks,
 //                                        leaders, park, roster, games (B3.home.content's 162, each with its game id), extra }
 //   B3.library.moves(L, S, opts)         the moves, newest first: [{ day, team, kind, id, name, text, shuttle }]; opts: team,
@@ -651,6 +652,7 @@
       cross: p.cross || null, role: p.role || null, team: x.team, teamName: t ? t.full : x.team, colors: t ? t.colors : null, status: x.status,
       age: p.age, bats: p.bats, throws: p.throws, country: p.country, mine: x.team === S.user,
       overall: o.ovr, potential: o.pot, groups: groups, arsenal: arsenal, tendencies: shownTendencies(p),
+      card: pitcher && B3.pitchCard ? B3.pitchCard.of(p) : null, // the pitch card (R2.1e, B3.pitchCard): speed, spin, break, the chart
       batting: bat ? { line: bat.line, rate: bat.rate, qualified: bat.qualified } : null,
       pitching: pit ? { line: pit.line, rate: pit.rate, qualified: pit.qualified } : null,
       fielding: fieldingOf(S, id),
