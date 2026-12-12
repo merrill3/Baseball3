@@ -276,6 +276,7 @@ function ladders(M, MO) {
   const one = (lbl, rows) => { const e = zcbs(rows); return { id: 'L1.contact.zone_contact_x_bat_speed' + lbl, stat: 'r of zone contact with bat speed, batter-seasons' + lbl, mlb: zv.map(r3).join(' / ') + ' (2024 / 25 / 26)', n: e.n, engine: String(r3(e.b)), verdict: e.b >= zci[0] && e.b <= zci[1] ? 'pass' : 'miss' }; };
   out.push(one(M.linksOff ? ' (links off)' : '', b1));
   if (MO) {
+    const at = out.length;
     out.push(one(' (links off)', MO.b1));
     out.push(knob('L1.raw_power.speedCost.whiff', 'speedCost, links off: whiff %', MO.E3.acr.m.whiff));
     out.push(knob('L1.raw_power.speedCost.zone_contact', 'speedCost, links off: zone contact %', MO.E3.acr.m.zone_contact));
@@ -283,6 +284,7 @@ function ladders(M, MO) {
     out.push(knob('L1.raw_power.speedCost.la_sd', 'speedCost, links off: LA spread, attack angle held', MO.E3.acr.m.la_sd ? MO.E3.acr.m.la_sd.aaFixed : null));
     out.push(knob('L1.raw_power.barrelCost.ev', 'barrelCost, links off: mean exit speed', MO.E3.acr.m.ev));
     out.push(knob('L1.raw_power.barrelCost.ev_p90', 'barrelCost, links off: 90th-percentile exit speed', MO.E3.acr.m.ev_p90));
+    for (const r of out.slice(at + 1)) r.id += ' (links off)';
   } else if (!M.linksOff) out.push(nbRow('links off', 'the links-off rows', '', 'run with --links=both'));
 
   sec('Bat Control');
