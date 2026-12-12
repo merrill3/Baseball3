@@ -64,6 +64,8 @@ Fielding as X4 measures it is worth 0.12 [0.09, 0.15] per +10 (n 371) and Framin
 ## 6. The owner's decisions (owner's choices, Dec 11; each was the architect's recommendation)
 
 ### 6.1 Timing: merged into Contact (with a new name) or kept?
+**Amended Dec 12 (owner's choice):** Barrel splits into **Contact** (bat to ball: the spatial miss, the timing spread, handling velocity) and **Barrel** (quality: squared-up), because the two skills are separate in MLB (r about 0.49) and both carry value; Timing stays merged. Built in R2.2s (`phase2-r22.md`).
+
 **Decided (owner's choice): merge.** Timing is a real, stable trait (SB 0.78) but worth about 0 in both seasons (−0.04 per +10, n 546) and survivorship doesn't explain it away (H1, 100+ PA); it has no edge against velocity (H1, n 328,553 swings); its main lever, squaring up, already moved to Contact. One rating then owns "barrel to ball" in space and time. To keep the texture (some hitters are early, some late), the temporal error keeps a small hidden per-player spread drawn independently (not counted in the overall). **Name (owner's choice):** **Barrel** ("Barrel" + "Launch" roll up into Bat Control). Other options: Feel, Touch. Velocity's timing ripple then bites through Barrel.
 
 ### 6.2 The synergy pairs
