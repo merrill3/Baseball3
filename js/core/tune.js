@@ -159,10 +159,18 @@
     // interaction in MLB); the cap above holds the curve extras alone.
     bat: {
       // R2.0b (owner's choice, spec 6.1): Barrel drives every hook Contact and Timing drove, each on its own table as it was
-      // (contactSd on Barrel's own, Contact's; timingSd and square on Timing's, now RATE.steps.timingSd; timingTop on its own).
+      // (contactSd on Barrel's own, Contact's; timingSd and square on Timing's, now RATE.steps.timingSd; timingTop on its own; R2.2c:
+      // square on Barrel's own too).
       contactSd: ['barrel', 'mul', 0.88],
-      timingSd: ['barrel', 'mul', 0.85, 'timingSd'],
-      square: ['barrel', 'mul', 0.87, 'timingSd'], // Session 37 (step 2.1h item 3): was 0.9 (SWING.contactLoss)
+      // R2.2c (spec 6.1, owner's choice: the temporal error is Barrel's plus a hidden per-hitter draw; the sizes Claude's defaults):
+      // Barrel keeps the share of timingSd that MLB's link between zone contact and timing consistency supports (r -0.09, B1), 0.98
+      // a step, was 0.85; the hidden consistency (TIMING.cons) carries the rest of its spread.
+      timingSd: ['barrel', 'mul', 0.98, 'timingSd'],
+      // R2.2c (owner's choice, Dec 11: squaring up is Barrel's, the spatial block's, G-SQ): on Barrel's own table (contactSd's), 0.935
+      // a step, was 0.87 on Timing's (Session 37, was 0.9); about the same size at 20 and 80, so the squared-up ladder holds (Savant's
+      // way p5 / p50 / p95 27.2 / 33.4 / 40.3 % [26.0 / 32.6 / 39.7]). SWING.contactLoss re-checked at 0.5 with square 0.90: G-SQ's
+      // residual no better (0.26 against 0.31) and the ladder no closer, so it stays 0.28.
+      square: ['barrel', 'mul', 0.935],
       timingTop: ['barrel', 'add', 1.0, 'timingTop'], // Session 33: Timing's (Contact's from Session 11), on its own table below
       launchK: ['launch', 'mul', 0.87],
       launchSd: ['launch', 'mul', 0.87],
@@ -229,7 +237,7 @@
       // Session 33 (step 2.1d item 3, owner's choice: a steeper low end): rows 20-50 steeper (were -2.426, -1.9, -1.33, -0.702), so a 20
       // makes contact as the worst big leaguer (zone contact 66.5, whiff 42.1 [66.6 / 42.3]); 40 stops where the league's zone-contact
       // low tail reaches MLB's (5th percentile 75.0 [75.0]; the league's spread wins).
-      // R2.0b: Barrel's own table, Contact's (contactSd); Timing's below is timingSd's and square's.
+      // R2.0b: Barrel's own table, Contact's (contactSd; R2.2c: square too); Timing's below is timingSd's.
       barrel: [[1, -6.04], [10, -4.6], [20, -3.0], [30, -1.6], [40, -0.75], [50, 0], [60, 0.802], [70, 1.742], [80, 2.891], [90, 4.388], [100, 6.312]],
       // Session 33 (step 2.1d item 2, Contact's parts split up): the two jobs Contact gave away keep their own ladders, read on the
       // new rating's points. Handling velocity (bat.timingTop, Timing's) and tracking late break (bat.track, Recognition's) start
@@ -834,8 +842,16 @@
     // R2.2c (spec 6.1, owner's choice: the temporal error is Barrel's plus a small hidden per-hitter draw; the sizes Claude's
     // defaults, fitted with tools/batladder.js to B1's contact-depth ladders): each hitter's own lean (ms SD) and consistency
     // (SD of the log of his timingSd multiplier), independent of each other and of every rating (BAT.timingLean, timingCons).
-    lean: 0,
-    cons: 0,
+    // lean: 2.5 ms, so the hitters' mean contact depth spreads as MLB's (tools/batladder.js, seed 1, two seasons: p5-p95 23.8-36.0 in,
+    // width 1.1x [MLB 23.8-34.8]; at 0 it was 0.45x) and depth goes with pull as MLB's (r 0.38 [0.37]). At 8 ms (MLB's spread if the
+    // engine's ms were a quarter of Savant's) pull's spread reached MLB's but each SD of lean cost 3-4 runs per 600 PA, over the
+    // gate (+-1, tools/timingdraw.js). cons: 0.045, with Barrel's share of timingSd cut (RATE.bat.timingSd 0.85 -> 0.98), so timing
+    // consistency goes with zone contact at about r -0.15 [MLB -0.09; it was -0.70 with Barrel's whole share]. At 0.093 its spread
+    // relative to the median was MLB's (p5 / p95 0.87 / 1.15 of it [0.89 / 1.15]) but each SD was worth about 2 runs per 600 PA
+    // (the engine prices timing scatter where MLB's barely does), over the gate, so it is shrunk to about half and its spread
+    // stays narrower than MLB's (said in state.md section 171).
+    lean: 2.5,
+    cons: 0.045,
     readShare: 0.45    // share of an unread speed change that shows up as timing error (hitters adjust mid-swing)
   };
 

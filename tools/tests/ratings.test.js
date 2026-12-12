@@ -127,6 +127,9 @@ module.exports = function (t) {
     near(B3.ratings.inputs(hitter({ barrel: 60 })).bat.contactSd, B3.tune.BAT.contactSd * Math.pow(R.bat.contactSd[2], st('barrel', 60)), 1e-12, 'barrel step');
     // R2.0b: Timing's hooks keep Timing's table, read on Barrel's points.
     near(B3.ratings.inputs(hitter({ barrel: 60 })).bat.timingSd, B3.tune.BAT.timingSd * Math.pow(R.bat.timingSd[2], st('timingSd', 60)), 1e-12, 'timingSd on its own table');
+    // R2.2c: square moved to Barrel's own table (contactSd's); a 50 Barrel hitter still squares up as the placeholder (1).
+    near(B3.ratings.inputs(hitter({ barrel: 60 })).bat.square, B3.tune.BAT.square * Math.pow(R.bat.square[2], st('barrel', 60)), 1e-12, 'square on Barrel\'s own table');
+    assert.strictEqual(B3.ratings.inputs(hitter({ barrel: 50 })).bat.square, 1, 'a 50 Barrel squares up as before');
     near(B3.ratings.inputs(pitcher({ velocity: 40 })).pit.velo, B3.tune.PIT.velo + R.pit.velo[2] * st('velocity', 40), 1e-12, 'velocity step');
     // Session 33: a moved job reads its own table on the new rating's points.
     near(B3.ratings.inputs(hitter({ barrel: 60 })).bat.timingTop, B3.tune.BAT.timingTop + R.bat.timingTop[2] * st('timingTop', 60), 1e-12, 'timingTop on its own table');
