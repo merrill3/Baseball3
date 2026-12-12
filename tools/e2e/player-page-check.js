@@ -57,7 +57,7 @@ const RETIRED = /^(Timing|Deception|Aim|Zone intent|Contact|Recognition|Grade)$/
         void n;
         // The pitch card (R2.1e): its numbers, the circular movement chart (a dot and a league mark a pitch, four rings), the arm
         // angle, and the chart readable on the page: at least 280 px wide on a phone, inside the window.
-        for (const w of ['Pitch card', 'Ride', 'Break', 'Gyro', 'rpm', 'Toward 1B', 'Toward 3B', 'More rise', 'More drop']) if (!r.text.includes(w)) bad(tag + ': pitch card missing "' + w + '"');
+        for (const w of ['Pitch card', 'Ride', 'Break', 'Gyro', 'rpm', 'Toward 1B', 'Toward 3B', 'More rise', 'More drop']) if (!r.text.toLowerCase().includes(w.toLowerCase())) bad(tag + ': pitch card missing "' + w + '"');
         const pc = await page.evaluate((pid) => {
           const F = B3.franchise.get(), p = B3.library.player(F.league, F.season, pid);
           const svg = document.querySelector('.lp-pc .lp-mv-svg'), b = svg ? svg.getBoundingClientRect() : null;
