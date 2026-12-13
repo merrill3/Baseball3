@@ -635,6 +635,13 @@
     const pitcher = p.pos === 'P';
     const groups = (pitcher ? ['pitching'] : ['hitting', 'running', 'defense']).map((g) => ({ name: g,
       ratings: RATING_GROUPS[g].filter((k) => p.ratings[k] !== undefined).map((k) => ({ k: k, value: p.ratings[k], ref: 'ratings/' + k.toLowerCase() })) }));
+    // Bat Control (R2.2f; Claude's default placement, as Movement sits beside Spin and Mastery): the display rollup of Contact, Barrel
+    // and Launch, shown right after Launch and marked as a rollup (not stored, not in the overall).
+    const hit = groups.find((g) => g.name === 'hitting');
+    if (hit) {
+      const at = hit.ratings.findIndex((r) => r.k === 'launch');
+      hit.ratings.splice(at < 0 ? hit.ratings.length : at + 1, 0, { k: 'batControl', value: B3.ratings.batControl(p), ref: 'ratings/batcontrol', rollup: true });
+    }
     let arsenal = null;
     if (pitcher) {
       const a = B3.overall.arsenal(p);
@@ -786,6 +793,7 @@
     const out = {};
     for (const k in COLS) for (const s in COLS[k]) for (const c of COLS[k][s]) if (c.ref) out[c.ref] = true;
     for (const g in RATING_GROUPS) for (const k of RATING_GROUPS[g]) out['ratings/' + k.toLowerCase()] = true;
+    out['ratings/batcontrol'] = true; // R2.2f: the rollup on the player page
     return Object.keys(out).sort();
   }
 

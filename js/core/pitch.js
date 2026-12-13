@@ -365,7 +365,9 @@
     // square (bat.square, a wider table) carries more of it. MLB 2024-2026: squared-up % per zone-contact point at the same bat speed
     // 0.226 (the engine had 0.508).
     const cl = S.contactLoss ? Math.pow(w.b.bat.contactSd / T().BAT.contactSd, -S.contactLoss * S.offPow) : 1;
-    const lossOff = Math.min(0.9, cl * sq * S.offLoss * (1 + S.chaseOff * outside) * Math.pow(Math.abs(u), S.offPow) * (u < 0 ? S.offUnder : 1));
+    // R2.2e (Claude's default, the architect's R2.2s tails): a foul's off-center loss x SWING.foulLoss, so fouls are squared up at MLB's
+    // share of fair balls' rate (a foul's exit speed is only counted, never played: no game changes).
+    const lossOff = Math.min(0.9, (foul ? S.foulLoss : 1) * cl * sq * S.offLoss * (1 + S.chaseOff * outside) * Math.pow(Math.abs(u), S.offPow) * (u < 0 ? S.offUnder : 1));
     // Along the bat (Session 23, owner's choice: a new kind of weak contact): where on the barrel the bat meets the ball, inches from its
     // sweet spot toward the handle (above 0: jammed) or the end (below 0). A pitch inside and a late swing jam him, a pitch away and
     // an early swing catch the end; the rest is noise. It costs exit speed but not launch angle, so it makes soft line drives and

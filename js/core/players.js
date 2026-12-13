@@ -46,8 +46,11 @@
     // size (owner's choice, spec 6.5).
     // R2.2s (owner's choice, Dec 12: the Contact / Barrel split; plan check item 5): the links were Contact's, so they move from Barrel to
     // Contact; one new link, contact,barrel, is the draw's correlation between the two (Claude's default, sized so the hitters' r of zone
-    // contact with squared-up, bat speed held, lands near MLB's 0.12; R2.4 fits the joint distribution).
-    hitLinks: { 'contact,rawPower': -0.5, 'contact,discipline': -0.35, 'contact,vision': -0.4, 'rawPower,discipline': 0.3, 'contact,barrel': 0.2 },
+    // contact with squared-up, bat speed held, lands near MLB's 0.12; R2.4 fits the joint distribution). R2.2e (the architect's R2.2s
+    // tails, Claude's default): -0.1, was 0.2, fitted on squared-up per fair ball (MLB's held r -0.16): one season each, link 0.2 / 0 /
+    // -0.1 / -0.2 gave 0.20 / 0.06 / -0.04 / -0.02 (n about 340, +-0.05); the floor is Contact's share of the *when* error, which costs
+    // exit speed (SWING.timeLoss). G-SQ's residual 0.38 -> 0.45 [0.51].
+    hitLinks: { 'contact,rawPower': -0.5, 'contact,discipline': -0.35, 'contact,vision': -0.4, 'rawPower,discipline': 0.3, 'contact,barrel': -0.1 },
     stuffCommand: -0.2,  // Command against his stuff, his Velocity and grades together (owner's choice, Session 19; size Claude's)
     // His grades against his Velocity (Session 31, Claude's default under the owner's Session 19 rule, pitchers' traits linked as
     // MLB's go together): a soft-tosser sticks in the majors only with better pitches, which is why MLB's strikeouts rise
@@ -59,13 +62,16 @@
     veloGrades: -0.15, // Session 31: -0.3, sized on the generated starters (160 teams): K% 14.1-30.5 [MLB 15.3-30.0], K% stars 5.8% [5]
     // (aimLean 0.4 and commandLean 0.4, the Aim tendency's leans from Sessions 19 and 34, went with Aim in R2.0b.)
     // Low Discipline leans Aggressive (Session 33, step 2.1d item 7, owner's choice: chases that don't add strikeouts; the size is
-    // Claude's default): the correlation between his Discipline's draw and his Aggressiveness's (continuous from R2.0b; it was a
+    // Claude's default): the correlation between the hitter's Discipline draw and Aggressiveness draw (continuous from R2.0b; it was a
     // hidden normal cut at its quartiles, 1 : 2 : 1). MLB's
     // free swingers chase and also swing at strikes early, so chasing doesn't raise their strikeouts (chase with K% -0.03).
     // Built and left at 0 (stopped by the realism rule, docs/plan.md step 2.1d item 7): at 0.2 / 0.4 / 0.7 the generated hitters'
     // chase-K% link went 0.20 -> 0.16 / 0.16 / 0.10 [MLB -0.03], while their walks spread past MLB's (1.04x / 1.12x / 1.11x
-    // without the sampling noise, was 0.97x) and at 0.7 the chase spread too (95th 41.2 [39.5]). At 0 it picks as before.
-    aggLean: 0,
+    // without the sampling noise, was 0.97x) and at 0.7 the chase spread too (95th 41.2 [39.5]). That was with the buckets.
+    // R2.2e (refit, Claude's default; G-AGG, MLB r 0.53 [0.45, 0.61]): one season each, 0 / 0.2 / 0.4 gave r 0.44 / 0.48 / 0.59,
+    // with walks (width 0.91x / 0.94x / 0.99x), strikeouts (1.00x / 1.08x / 1.07x) and chase (0.91x / 0.96x / 1.03x) all inside
+    // MLB's spread now that the tendency reads continuously; 0.3 aims at MLB's 0.53.
+    aggLean: 0.3,
     // A pitch type's Mastery spread x this (Session 34, step 2.1e item 7, owner's choice: the league's curveballs reined in; the size
     // Claude's default): the curve's x 0.7, with MLB's mix (B3.tune.CPU.pitch.use): the league's curve whiff 21.9-57.7 -> 22.4-49.2
     // (5th-95th) [MLB 20.5-44.5], the median 35.9 -> 33.9 [32.8]; at x 0.55 the 95th was 47.6 (the rest is the season's noise
@@ -195,7 +201,7 @@
 
   // A continuous tendency (R2.0b): AVG + sd x z, on the scale (B3.ratings.bucket reads today's three buckets from it).
   function tend(z) { return clip(avg() + GEN.sd * z); }
-  // Aggressiveness (Session 33; continuous from R2.0b): leans on his Discipline's draw by -aggLean (0: independent).
+  // Aggressiveness (Session 33; continuous from R2.0b): leans on the hitter's Discipline draw by -aggLean (0: independent).
   function aggOf(rng, zd) {
     const a = GEN.aggLean;
     return tend(-a * zd + Math.sqrt(1 - a * a) * rng.normal(0, 1));

@@ -123,8 +123,9 @@ async function measure(dir) {
   const E3 = { eff: B3a.effort(D, rng), ts: B3a.twoStrike(D, rng), acr: B3a.across(tab, ys, rng) };
   // B4: tendencies
   const X4 = await B4.collect(dir), V4 = B4.values(tab, X4, dir);
+  const bctl = {}, BC = require('./lib/load').loadCore(); // R2.2f: each hitter's Bat Control (the display rollup, B3.ratings.batControl)
   const speed = {}; // the engine's sprint stand-in: each hitter's Speed rating (players-YYYY.json)
-  for (const y of ys) { const f = path.join(dir, 'players-' + y + '.json'); if (!fs.existsSync(f)) continue; const P = JSON.parse(fs.readFileSync(f, 'utf8')).players; speed[y] = {}; for (const id in P) speed[y][id.replace(/^p/, '')] = P[id].ratings ? P[id].ratings.speed : NaN; }
+  for (const y of ys) { const f = path.join(dir, 'players-' + y + '.json'); if (!fs.existsSync(f)) continue; const P = JSON.parse(fs.readFileSync(f, 'utf8')).players; speed[y] = {}; bctl[y] = {}; for (const id in P) { speed[y][id.replace(/^p/, '')] = P[id].ratings ? P[id].ratings.speed : NaN; bctl[y][id.replace(/^p/, '')] = P[id].ratings ? BC.ratings.batControl({ ratings: P[id].ratings }) : NaN; } }
   // R2.2d2: the league's balls in play, exit speed by batted-ball type and by launch-angle band, and the launch angle's top
   const lg = { bands: LA_BANDS.map(() => ({ n: 0, ev: 0 })), types: {}, la: [] };
   await cache.each(dir, (r) => {
@@ -133,7 +134,26 @@ async function measure(dir) {
     const t = lg.types[r.bb_type] = lg.types[r.bb_type] || { n: 0, ev: 0 }; t.n++; t.ev += r.launch_speed;
     lg.la.push(r.launch_angle);
   }, { cols: ['inplay', 'launch_speed', 'launch_angle', 'bb_type'] });
-  return { ys, tab, V1, b1, V2, St, E3, V4, speed, rng, lg };
+  // R2.2e (the architect's R2.2s tails, state.md 182): squared-up inside fair balls alone, and fouls' squared-up share (Savant's rule's
+  // exit-speed test applied to fouls), per batter-season on B2's competitive swings (bat speed at or above the batter's season 10th
+  // percentile, or exit speed 90+ with bat speed 60+); plate speed = release x SWING.plateShare.
+  const share = loadCore().tune.SWING.plateShare, cs = [], bsH = {};
+  const pa = {}; // R2.2e: walks and strikeouts per batter-season (G-AGG's guard: Session 33 stopped aggLean when the walks spread past MLB's)
+  await cache.each(dir, (r) => {
+    if (r.events) { const e = (pa[r.game_date.slice(0, 4) + ':' + r.batter] = pa[r.game_date.slice(0, 4) + ':' + r.batter] || { pa: 0, bb: 0, k: 0 }); e.pa++;
+      if (r.events === 'walk') e.bb++; else if (r.events === 'strikeout') e.k++; }
+    if (r.swing !== 1 || r.bunt || !fin(r.bat_speed)) return;
+    const k = r.game_date.slice(0, 4) + ':' + r.batter; (bsH[k] = bsH[k] || []).push(r.bat_speed);
+    if (r.contact === 1 && fin(r.launch_speed) && fin(r.release_speed)) cs.push([k, r.bat_speed, r.launch_speed, r.release_speed, r.inplay === 1 ? 1 : 0]);
+  }, { cols: ['game_date', 'batter', 'swing', 'bunt', 'bat_speed', 'contact', 'inplay', 'launch_speed', 'release_speed', 'events'] });
+  const p10 = {}; for (const k in bsH) p10[k] = S.quantiles(bsH[k], [10])[10];
+  const fair = {}, lgF = { ip: 0, sqIp: 0, fo: 0, sqFo: 0 };
+  for (const [k, bs, ev, rel, ip] of cs) {
+    if (!(bs >= p10[k] || (ev >= 90 && bs >= 60))) continue;
+    const sq = ev >= 0.8 * (1.23 * bs + 0.23 * rel * share) ? 1 : 0, e = (fair[k] = fair[k] || { ip: 0, sqIp: 0, fo: 0, sqFo: 0 });
+    for (const a of [e, lgF]) { if (ip) { a.ip++; a.sqIp += sq; } else { a.fo++; a.sqFo += sq; } }
+  }
+  return { ys, tab, V1, b1, V2, St, E3, V4, speed, bctl, rng, lg, fair, lgF, pa };
 }
 
 // ---- targets and rows ----
@@ -275,7 +295,19 @@ function ladders(M, MO) {
     out.push(row('R2.2s r.zc_sq.held', 'r of zone contact with squared-up, bat speed held (partial r)', 0.12, held('zone_contact', 'sq', 'bat_speed'), 0.1));
     out.push(row('R2.2s r.zc_lasd', 'r of zone contact with LA spread (vwe_sd), raw (bat speed held: MLB 0.04)', -0.01, c('zone_contact', 'vwe_sd'), 0.1));
     out.push(row('R2.2s r.zc_lasd.held', 'r of zone contact with LA spread, bat speed held (info)', 0.04, held('zone_contact', 'vwe_sd', 'bat_speed'), 0));
-    out.push(row('R2.2s r.sq_lasd', 'r of squared-up with LA spread (info; R2.4 may need a Barrel-Launch link)', -0.21, c('sq', 'vwe_sd'), 0)); }
+    out.push(row('R2.2s r.sq_lasd', 'r of squared-up with LA spread (info; R2.4 may need a Barrel-Launch link)', -0.21, c('sq', 'vwe_sd'), 0));
+    // R2.2e (the architect's R2.2s tails): the held r inside fair balls (contact,barrel's fit; MLB -0.16, raw 0.20) and fouls' squared-up
+    // share against fair balls' (MLB 24.4 % against 65.4 %, the architect's formula: the ratio 0.37 is the target, Claude's default pass
+    // within 0.07).
+    const F = []; for (const y of M.ys) for (const id in M.V2[y]) { const e = M.V2[y][id].all, f = M.fair[y + ':' + id];
+      if (f && f.ip >= 30 && fin(e.zone_contact) && fin(e.bat_speed)) F.push({ fsq: 100 * f.sqIp / f.ip, zone_contact: e.zone_contact, bat_speed: e.bat_speed }); }
+    const cf = (a, b) => S.corr(F.map((e) => e[a]), F.map((e) => e[b])), heldF = (a, b, z) => { const ab = cf(a, b), az = cf(a, z), bz = cf(b, z); return (ab - az * bz) / Math.sqrt((1 - az * az) * (1 - bz * bz)); };
+    const rowF = (id, stat, mlb, e, tol) => ({ id, stat, mlb: String(mlb), n: F.length, engine: String(r3(e)), verdict: tol ? (Math.abs(e - mlb) <= tol ? 'pass' : 'miss') : 'info' });
+    out.push(rowF('R2.2e r.zc_fsq', 'r of zone contact with squared-up per fair ball, raw (info)', 0.20, cf('zone_contact', 'fsq'), 0));
+    out.push(rowF('R2.2e r.zc_fsq.held', 'r of zone contact with squared-up per fair ball, bat speed held (contact,barrel\'s fit)', -0.16, heldF('zone_contact', 'fsq', 'bat_speed'), 0.1));
+    const L = M.lgF, pF = L.sqFo / L.fo, pI = L.sqIp / L.ip;
+    out.push({ id: 'R2.2e foul.sq_ratio', stat: 'fouls squared up (the exit-speed rule) over fair balls squared up, league; engine ' + r2(100 * pF) + ' % of ' + L.fo + ' fouls against ' + r2(100 * pI) + ' % of fair balls', mlb: '0.37 (24.4 / 65.4)', n: L.fo + L.ip,
+      engine: String(r3(pF / pI)), verdict: Math.abs(pF / pI - 0.373) <= 0.07 ? 'pass' : 'miss' }); }
 
   sec('Timing (' + depth + ')');
   out.push(ladder('L1.timing.depth_mean', 'mean contact depth, in', col(b1, 'depth_mean'), 'the league level is MLB\'s by construction; the spread is the engine\'s'));
@@ -318,6 +350,11 @@ function ladders(M, MO) {
   out.push(tierRow('L1.swing_path.la.tiers', 'mean launch angle, deg', col(b4, 'la')));
   out.push(tierRow('L1.swing_path.pull.tiers', 'pull, %', col(b4, 'pull')));
   out.push(tierRow('L1.swing_path.attack_angle.tiers', 'mean attack angle, deg', col(b4, 'attack_angle'), plane));
+  // R2.2e: walks and strikeouts per PA, batter-seasons with 250+ PA, against MLB 2024-2026's hitters with 250+ PA (tools/lib/real.js,
+  // Savant, 951 seasons): the guard on GEN.aggLean (Session 33: the walks spread past MLB's).
+  { const RL = require('./lib/real'), q = Object.values(M.pa).filter((e) => e.pa >= 250), P = (k) => { const x = RL.pct['bat.' + k + '_percent']; return { 5: x.p5, 25: x.p25, 50: x.p50, 75: x.p75, 95: x.p95 }; };
+    out.push(pctRow('R2.2e bb', 'walks per PA, %, batter-seasons with 250+ PA (MLB: tools/lib/real.js, Savant 2024-2026)', q.map((e) => 100 * e.bb / e.pa), P('bb'), RL.pct['bat.bb_percent'].n));
+    out.push(pctRow('R2.2e k', 'strikeouts per PA, %, batter-seasons with 250+ PA (MLB: tools/lib/real.js)', q.map((e) => 100 * e.k / e.pa), P('k'), RL.pct['bat.k_percent'].n)); }
   { const t = target('L1.aggressiveness.zone_swing_chase_r'), m = /^(-?[\d.]+) \[(-?[\d.]+), (-?[\d.]+)\]/.exec(t.value), [a, b] = pairs(b4, 'zone_swing', 'chase');
     out.push(ciRow('G-AGG', 'r of zone swing with chase, batter-seasons (GEN.aggLean\'s target)', a.length >= 30 ? bootR(a, b, rng) : null, +m[1], [+m[2], +m[3]], t.n)); }
   { const W = swpath(M.V4, M.speed, rng), rel = B4J.relations[3].rows, mb = rel.find((x) => x.group === 'bat speed, middle tercile'), ms = rel.find((x) => x.group === 'sprint, middle tercile');
@@ -342,7 +379,12 @@ function ladders(M, MO) {
   } else if (!M.linksOff) out.push(nbRow('links off', 'the links-off rows', '', 'run with --links=both'));
 
   sec('Bat Control');
-  out.push(nbRow('R2.2f Bat Control', 'the display rollup of Barrel and Launch', 'spec 2', 'R2.2f'));
+  // R2.2f (info, Claude's default): Bat Control is a display rollup with no hook, so the ladder only shows how it tracks the batter's
+  // runs (B4's runs per 600 PA, batter-seasons pooled): its r and the runs per +10 points. R2.5's influence map measures the weights.
+  { const R = []; for (const y of Object.keys(M.V4 || {})) for (const e of Object.values(M.V4[y])) { const b = M.bctl && M.bctl[y] ? M.bctl[y][e.id] : NaN; if (fin(b) && fin(e.runs600)) R.push([b, e.runs600]); }
+    const xs = R.map((x) => x[0]), ys = R.map((x) => x[1]), r = R.length > 10 ? S.corr(xs, ys) : NaN, slope = fin(r) ? r * S.sd(ys) / S.sd(xs) * 10 : NaN;
+    out.push({ id: 'R2.2f bat_control.r', stat: 'r of Bat Control (the rollup of Contact, Barrel and Launch) with runs per 600 PA (info)', mlb: '-', n: R.length, engine: String(r3(r)), verdict: 'info' });
+    out.push({ id: 'R2.2f bat_control.runs10', stat: 'runs per 600 PA per +10 Bat Control (info; the spread of Bat Control is narrower than a rating\'s, as a weighted mean)', mlb: '-', n: R.length, engine: String(r3(slope)), verdict: 'info' }); }
   return out;
 }
 // A percentile row from quantiles already taken (B3's within-batter SDs).

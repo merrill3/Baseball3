@@ -26,7 +26,8 @@
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
   const RATING_NAME = { contact: 'Contact', barrel: 'Barrel', launch: 'Launch', rawPower: 'Raw power', vision: 'Vision',
     discipline: 'Discipline', speed: 'Speed', baserunning: 'Baserunning', range: 'Range', hands: 'Hands', arm: 'Arm', framing: 'Framing',
-    velocity: 'Velocity', command: 'Command', stamina: 'Stamina', spin: 'Spin', extension: 'Extension', craftiness: 'Craftiness' };
+    velocity: 'Velocity', command: 'Command', stamina: 'Stamina', spin: 'Spin', extension: 'Extension', craftiness: 'Craftiness',
+    batControl: 'Bat control' };
   const GROUP_NAME = { hitting: 'Hitting', running: 'Running', defense: 'Defense', pitching: 'Pitching' };
   const TENDENCY = { aggressiveness: 'Aggressiveness', swingPath: 'Swing path', armSlot: 'Arm slot' };
   const ROLE = { CL: 'Closer', SU: 'Setup', MR: 'Middle relief', LR: 'Long relief' };
@@ -143,9 +144,14 @@
     const rc = card('lp-r', 'Ratings');
     for (const g of P.groups) {
       rc.append(el('h3', 'lp-h3', GROUP_NAME[g.name] || cap(g.name)));
-      for (const r of g.ratings) rc.append(bar(RATING_NAME[r.k] || r.k, r.value, r.ref, null));
+      for (const r of g.ratings) {
+        const b = bar(RATING_NAME[r.k] || r.k, r.value, r.ref, null);
+        if (r.rollup) { b.classList.add('lp-roll'); b.title = 'A rollup of Contact, Barrel and Launch, not a rating of its own'; }
+        rc.append(b);
+      }
     }
-    rc.append(el('p', 'note lp-scale-note', 'The 1–99 scale: 50 is the league\'s average (the mark on each bar), 20 about the worst big leaguer.'));
+    rc.append(el('p', 'note lp-scale-note', 'The 1–99 scale: 50 is the league\'s average (the mark on each bar), 20 about the worst big leaguer.' +
+      (P.groups.some((g) => g.ratings.some((r) => r.rollup)) ? ' Bat control (in italics) sums up Contact, Barrel and Launch; it isn\'t a rating of its own.' : '')));
     // Tendencies: styles, not ratings.
     const tk = Object.keys(P.tendencies || {});
     if (tk.length) {

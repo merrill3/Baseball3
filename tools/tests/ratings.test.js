@@ -378,13 +378,15 @@ module.exports = function (t) {
 
   t.test('tendencies map to the hooks; bad ratings, Mastery, shapes and tendencies are refused', () => {
     const B3 = loadCore();
-    // R2.0b: the tendencies are 1-99, read through today's buckets (RATE.bucket: 41 or under -1, 59 or over 1).
+    // R2.0b: the tendencies are 1-99; R2.2e reads them continuously, in SDs of the draw from 50 (RATE.tend.sd 12.2).
     const agg = (v) => B3.ratings.inputs(hitter({}, { tendencies: { aggressiveness: v } })).bat.aggressiveness;
-    assert.deepStrictEqual([1, 41, 42, 50, 58, 59, 99].map(agg), [-1, -1, 0, 0, 0, 1, 1]);
-    // Swing path (owner's choice, Session 11): Ground-ball -1, Level 0, Lift 1.
-    assert.strictEqual(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 70 } })).bat.swingPath, 1);
-    assert.strictEqual(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 30 } })).bat.swingPath, -1);
+    [1, 41, 50, 59, 99].forEach((v) => near(agg(v), (v - 50) / 12.2, 1e-12, 'Aggressiveness ' + v));
+    // Swing path (owner's choice, Session 11): Ground-ball below 0, Level 0, Lift above.
+    near(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 70 } })).bat.swingPath, 20 / 12.2, 1e-12, 'Lift 70');
+    near(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 30 } })).bat.swingPath, -20 / 12.2, 1e-12, 'Ground-ball 30');
     assert.strictEqual(B3.ratings.inputs(hitter({})).bat.swingPath, 0);
+    // The words (tools only): the old buckets, 41 or under -1, 59 or over 1.
+    assert.deepStrictEqual([1, 41, 42, 50, 58, 59, 99].map(B3.ratings.bucket), [-1, -1, 0, 0, 0, 1, 1]);
     // Aim is retired (R2.0b): pit.aim stays Balanced; Zone Intent has no hook yet. Arm Slot sets the release (R2.1b): low is sidearm,
     // a lower and wider release.
     const pa = B3.ratings.inputs(pitcher({}, { tendencies: { zoneIntent: 90 } })), pb = B3.ratings.inputs(pitcher({}));
@@ -400,6 +402,33 @@ module.exports = function (t) {
     assert.throws(() => B3.ratings.inputs(pitcher({}, { arsenal: { SL: { shape: 2 } } })), /SL shape/);
     // player.sim still overrides a rating.
     assert.strictEqual(B3.ratings.inputs(hitter({ barrel: 90 }, { sim: { bat: { contactSd: 2.2 } } })).bat.contactSd, 2.2);
+  });
+
+  t.test('Bat Control (R2.2f): the display rollup of Contact, Barrel and Launch: not stored, no hook, on the player page after Launch', () => {
+    const B3 = loadCore(), bc = B3.ratings.batControl, W = B3.tune.RATE.batControl;
+    // The weights: MLB's value per +10 (spec 2): Barrel the most, then Contact, then Launch; they sum to 1.
+    near(W.contact + W.barrel + W.launch, 1, 1e-9, 'the weights sum to 1');
+    assert.ok(W.barrel > W.contact && W.contact > W.launch, 'Barrel > Contact > Launch');
+    assert.strictEqual(bc(hitter({})), 50, 'all average: 50');
+    assert.strictEqual(bc(hitter({ contact: 70, barrel: 60, launch: 40 })), Math.round(0.24 * 70 + 0.61 * 60 + 0.15 * 40));
+    assert.strictEqual(bc(hitter({ contact: 99, barrel: 99, launch: 99 })), 99);
+    assert.strictEqual(bc(hitter({ contact: 1, barrel: 1, launch: 1 })), 1);
+    // Only its three ratings move it.
+    for (const k of ['contact', 'barrel', 'launch']) assert.ok(bc(hitter({ [k]: 70 })) > 50, k + ' raises it');
+    for (const k of ['rawPower', 'vision', 'discipline', 'speed']) assert.strictEqual(bc(hitter({ [k]: 90 })), 50, k + ' does not');
+    // Not a stored key: refused as a rating, and no generated player carries it.
+    assert.ok(B3.ratings.ALL.indexOf('batControl') < 0);
+    assert.throws(() => B3.ratings.inputs(hitter({ batControl: 60 })), /batControl/);
+    // The player page: right after Launch, marked as a rollup, its value the rollup's.
+    const L = B3.league.create(3), S = B3.season.create(L, { user: 'NYB' });
+    const h = L.teams[0].org.regulars[0], P = B3.library.player(L, S, h.id);
+    assert.ok(!('batControl' in h.ratings), 'not stored');
+    const hit = P.groups.find((g) => g.name === 'hitting').ratings, i = hit.findIndex((r) => r.k === 'batControl');
+    assert.ok(i > 0 && hit[i - 1].k === 'launch', 'after Launch');
+    assert.deepStrictEqual([hit[i].value, hit[i].ref, hit[i].rollup], [bc(h), 'ratings/batcontrol', true]);
+    assert.ok(L.teams.some((t) => t.org.regulars.some((q) => bc(q) !== 50)), 'generated hitters spread around 50');
+    assert.ok(B3.reference.get ? !!B3.reference.get('ratings/batcontrol') : true, 'its Library page');
+    assert.ok(B3.library.REFS().indexOf('ratings/batcontrol') >= 0);
   });
 
   t.test('games use the ratings: rated teams play, and their inputs come from their ratings', () => {

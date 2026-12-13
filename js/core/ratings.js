@@ -6,7 +6,8 @@
 //   B3.ratings.curve(r)           one rating through the top-end curve, alone (no cap)
 //   B3.ratings.steps(k, points)   steps from the average (AVG) for table k at these points (its table in RATE.steps)
 //   B3.ratings.stamina(r)         pitches before fatigue for a Stamina rating
-//   B3.ratings.bucket(v)          a continuous tendency (1-99) read through today's three buckets: -1, 0 or 1 (R2.0b)
+//   B3.ratings.bucket(v)          a continuous tendency (1-99) as the old three buckets' word: -1, 0 or 1 (R2.0b; from R2.2e
+//                                 the engine reads the tendencies continuously, so only tools and tests use it)
 //   B3.ratings.timingOf(player)   his hidden timing draws (R2.2c): { l, c } normal z's from his id, never saved (0s without one)
 //   B3.ratings.AVG, MIN, MAX      the scale: an average big-leaguer's rating (50; it was 60 until the ratings overhaul's
 //                                 R2.0a, Dec 11, 2026) and the bounds, 1-99 (owner's choice, Dec 11: 20-99 until R2.0b; big
@@ -33,9 +34,8 @@
 //   arsenal     { FF: { mastery, shape, gap }, ... }   a mastery (1-99) and a shape (-1 fly-ball tilt to +1
 //                                               ground-ball tilt) for each of his pitch types
 //   tendencies  hitters { aggressiveness, swingPath }, pitchers { armSlot, zoneIntent }: each 1-99, 50 the middle
-//               (Balanced, Level; armSlot low is sidearm). Aggressiveness and Swing Path reach the engine through today's
-//               buckets (bucket below: Patient / Balanced / Aggressive, Ground-ball / Level / Lift) until R2.2 reads them
-//               continuously. Extension and Arm Slot set the release point (R2.1b, B3.tune.releaseOf); Zone Intent has no hook yet.
+//               (Balanced, Level; armSlot low is sidearm). Aggressiveness and Swing Path reach the engine continuously
+//               (R2.2e: SDs from 50, tendZ below; R2.0b-R2.2d read them through three buckets, bucket below). Extension and Arm Slot set the release point (R2.1b, B3.tune.releaseOf); Zone Intent has no hook yet.
 // Each rating sets the inputs for its one job and nothing else; the scales are B3.tune.RATE. Range and
 // Arm are graded against the fielder's position: at the average he has his position's first step and arm
 // (B3.tune.POS); Range multiplies the first step (fld.first) and Arm adds mph (fld.armPlus). Framing
@@ -259,6 +259,9 @@
     return v <= b.low ? -1 : v >= b.high ? 1 : 0;
   }
 
+  // A continuous tendency as the engine reads it (R2.2e): SDs of the draw from 50 (RATE.tend.sd), so 50 is 0, 62.2 is +1.
+  function tendZ(v) { return (v - AVG) / R().tend.sd; }
+
   function tendencyOf(player, k) {
     const td = player.tendencies || {};
     if (!has(td, k)) return AVG;
@@ -277,8 +280,8 @@
     const tz = timingOf(player);
     bat.timingLean = T.TIMING.lean * tz.l;
     bat.timingCons = Math.exp(T.TIMING.cons * tz.c);
-    bat.aggressiveness = bucket(tendencyOf(player, 'aggressiveness'));
-    bat.swingPath = bucket(tendencyOf(player, 'swingPath'));
+    bat.aggressiveness = tendZ(tendencyOf(player, 'aggressiveness'));
+    bat.swingPath = tendZ(tendencyOf(player, 'swingPath'));
     for (const k of PITCHER_TEND) tendencyOf(player, k); // checked (Zone Intent has no hook until R2.3)
     // The release point (R2.1b): Extension and Arm Slot, and his spot on the rubber (from his id; derived, never saved).
     Object.assign(pit, T.releaseOf(ratingOf(player, 'extension'), tendencyOf(player, 'armSlot'), rubberZ(player)));
@@ -337,6 +340,15 @@
     return best;
   }
 
+  // Bat Control (R2.2f): a display rollup of Contact, Barrel and Launch (RATE.batControl's weights), on the 1-99 scale, rounded.
+  // Not stored, not in the overall, no hook: it only sums up the three for the player page.
+  function batControl(player) {
+    const w = R().batControl;
+    let sum = 0, tot = 0;
+    for (const k in w) { sum += w[k] * ratingOf(player, k); tot += w[k]; }
+    return Math.max(MIN, Math.min(MAX, Math.round(sum / tot)));
+  }
+
   function inputs(player) { return B3.tune.inputs(player, hooks(player)); }
 
   B3.ratings = {
@@ -349,6 +361,7 @@
     steps: steps,
     stamina: stamina,
     bucket: bucket,
+    batControl: batControl,
     masteryQ: masteryQ,
     spinQ: spinQ,
     masterySteps: masterySteps,
