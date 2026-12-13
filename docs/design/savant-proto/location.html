@@ -50,7 +50,7 @@
       <div>
         <h2>Pitch types</h2>
         <div class="chips" id="chips"></div>
-        <p class="legend-note">Tap a type to show it alone; tap others to add them. Each type has its own shape, so it reads without color.</p>
+        <p class="legend-note">Tap a type to show it alone; tap others to add them.</p>
         <div class="facts tab" id="facts"></div>
       </div>
     </div>
@@ -73,18 +73,9 @@ const sx = (x) => (x - X0) / (X1 - X0) * VW, sy = (z) => (Z1 - z) / (Z1 - Z0) * 
 const NS = 'http://www.w3.org/2000/svg';
 function mk(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
-// Each type's mark (Claude's default): a shape as well as a color.
+// Each type's mark: a circle in the type's color (owner's choice, Dec 13: no shapes; the chart needn't work in grayscale).
 function shape(code, x, y, r, parent, extra) {
-  const c = 'var(--pc-' + code + ')', a = Object.assign({ fill: c, stroke: 'var(--card)', 'stroke-width': 1 }, extra || {});
-  switch (code) {
-    case 'SI': return mk('rect', Object.assign({ x: x - r * 0.88, y: y - r * 0.88, width: r * 1.76, height: r * 1.76 }, a), parent);
-    case 'FC': return mk('path', Object.assign({ d: `M${x},${y - r * 1.2}L${x + r * 1.2},${y}L${x},${y + r * 1.2}L${x - r * 1.2},${y}Z` }, a), parent);
-    case 'SL': return mk('path', Object.assign({ d: `M${x},${y - r * 1.2}L${x + r * 1.1},${y + r * 0.8}L${x - r * 1.1},${y + r * 0.8}Z` }, a), parent);
-    case 'CU': return mk('path', Object.assign({ d: `M${x},${y + r * 1.2}L${x + r * 1.1},${y - r * 0.8}L${x - r * 1.1},${y - r * 0.8}Z` }, a), parent);
-    case 'CH': return mk('circle', Object.assign({ cx: x, cy: y, r: r * 0.8 }, a, { fill: 'var(--card)', stroke: c, 'stroke-width': r * 0.55 }), parent);
-    case 'FS': return mk('path', Object.assign({ d: `M${x - r * 0.35},${y - r * 1.1}h${r * 0.7}v${r * 0.75}h${r * 0.75}v${r * 0.7}h-${r * 0.75}v${r * 0.75}h-${r * 0.7}v-${r * 0.75}h-${r * 0.75}v-${r * 0.7}h${r * 0.75}Z` }, a), parent);
-    default: return mk('circle', Object.assign({ cx: x, cy: y, r: r }, a), parent);
-  }
+  return mk('circle', Object.assign({ cx: x, cy: y, r: r, fill: 'var(--pc-' + code + ')', stroke: 'var(--card)', 'stroke-width': 1 }, extra || {}), parent);
 }
 function legendMark(code) { const s = mk('svg', { viewBox: '-8 -8 16 16', class: 'mark', 'aria-hidden': 'true' }); shape(code, 0, 0, 5.5, s, { stroke: 'none' }); return s; }
 

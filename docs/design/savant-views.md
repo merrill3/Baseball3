@@ -28,7 +28,7 @@ The player page's order is the pillars' (section 4, owner's choice): who the pla
 
 ### Mockup 2: pitch location
 - **Keep:** the catcher's-view zone with the plate, small dots one color per pitch type, the legend's tap-to-isolate then tap-to-add (the mockup's "1-tap isolate + multi-compare"), the zone % beside it; the heat map as a second mode for one chosen type, with contours.
-- **Change:** pitch types must read without color: each type gets a **shape** as well (circle, square, triangle, diamond, ring; Claude's default), and the isolate tap is the color-free way to read one type. The heat map's palette in the game's colors, not blue → red (follows question 1). **Season only** at first; "Last start" later from the box scores if cheap (Claude's default). One look with the movement chart (the owner's lean in backlog 17 (b)).
+- **Change:** each pitch a **circle in its type's color**, no shapes (owner's choice, Dec 13: the chart needn't work in grayscale; it replaces Claude's first default of a shape a type). The heat map's palette in the game's colors, not blue → red (follows question 1). **Season only** at first; "Last start" later from the box scores if cheap (Claude's default). One look with the movement chart (the owner's lean in backlog 17 (b)).
 - **Drop:** the **3D flight view** (the game screen of M4b owns pitch flight, pillars section 6) and the 30 / 30-days spans and density chips (the save keeps no dates per pitch; Claude's default). The per-dot inspector (speed, spin, result) only if the stored sample carries it (section 5).
 
 ### Mockup 3: spin split
@@ -70,3 +70,5 @@ The player page's order is the pillars' (section 4, owner's choice): who the pla
 2. **Location dots: about 100 real pitches a pitcher, stored** (owner's choice).
 3. **The Savant views are in M4a's core** (owner's choice).
 4. **The Spin Lab is kept** (owner's choice; section 4a, in Player Development).
+5. **Location dots are colored circles**, no shapes; it needn't work in grayscale (owner's choice).
+6. **The spin split bar and the movement chart must agree** (owner's choice): parked for a Duet tuning session, then R2.4 (`docs/design/savant-proto/README.md`).
