@@ -30,7 +30,10 @@ function main() {
   if (pos[0] === 'base') {
     if (!opt('out')) usage('base needs --out=FILE');
     const b = D.makeBase(list('bat'), list('pitch'), list('season'), opt('ref-seed') || '1', opt('note') || '');
-    fs.writeFileSync(opt('out'), JSON.stringify(b, null, 1) + '\n');
+    // One value a line, so the base reads in a diff when the architect re-pins it.
+    const vals = Object.keys(b.values).map((k) => ' ' + JSON.stringify(k) + ': ' + JSON.stringify(b.values[k])).join(',\n');
+    const rest = Object.assign({}, b, { values: '@' });
+    fs.writeFileSync(opt('out'), JSON.stringify(rest, null, 1).replace('"values": "@"', '"values": {\n' + vals + '\n }') + '\n');
     console.log('base written: ' + opt('out') + ' (' + Object.keys(b.values).length + ' values; seeds ' + JSON.stringify(b.seeds) + ')');
     return;
   }

@@ -10,8 +10,8 @@
 // single number; v1, v2 ... otherwise) plus n.
 //
 // The noise band (Claude's defaults, R2.3x): twice the value's spread across the base seeds, the spread being the range
-// (highest less lowest; with three seeds about 1.7 standard deviations, so an engine change that only re-rolls the dice flags
-// a row about one time in fifty). A value that is the same on every seed gets the floor instead: 1% of the base value or 0.001,
+// (highest less lowest). With three seeds, an engine change that only re-rolls the dice still flags about one value in eleven
+// (a simulation of normal noise: 9%; 3x the range would give 4%, five seeds at 2x 1.4%). A value that is the same on every seed gets the floor instead: 1% of the base value or 0.001,
 // whichever is larger. Ladder values are compared on the base's reference seed (the ladders' gate seed, 1); the league line
 // seed by seed, each against the mean of that seed's base runs. A season's time is the machine's: compare it on the same machine.
 'use strict';
