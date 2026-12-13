@@ -1107,3 +1107,74 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
     - Both are measured in R2.3c2 and shipped in R2.3c3.
     - The gametest checksum will change (new draws), which is named, not drift.
   - **For the owner, later and not blocking:** showing weather (wind, temperature) in M4's game view would be product design, so it's the owner's. The hidden per-game draw is the physics only.
+
+## 201. R2.3c2, the guard on nine seeds and the carry spread (Dec 13, 2026; branch `claude/r23c2-carry` from `claude/optimistic-rubin-5osy34` at `65c2d58`; a Duet thread session, Opus; tools only, nothing shipped to `tune.js`)
+- **Step 0, the guard's league line on nine seeds (200 ruling 2):** the base's league line is now each value's **mean and SD over `seasontest.js` seeds 1–9**. A packet still runs seeds 1–3; the **mean of its seeds 1–3 is compared with the base's mean on the same seeds**, band **3.5 × the nine-seed SD × √(2/3)**. Ladders keep 7× the range, 4 % floor, three seeds.
+  - **Reshuffle test** (36 seasons, seeds 1–36, all "all checks passed"; base on 1–9, nine runs of seeds 10–36 relabelled as 1–3): mean mode 2× 5.5 %, 2.5× 1.2 %, 3× 0.55 % (one run 1.98 %), **3.5× 0.22 % (every run 0.99 % or less)**, 4× 0.11 %. Seed by seed (each of 1–3 against its own band): 3× 0.95 % (one run 1.98 %), 3.5× 0.29 %, with bands √3 wider. No league value was the same on all nine seeds, so the floor never applied.
+  - **Claude's defaults:** comparing the mean of the run seeds (mode `mean`; `seed` kept as an option), and 3.5×, the smallest half step where the pooled rate and every run's stay at or under 1 %.
+  - **Bands now:** runs **±0.16** (was 0.29), HR **0.12** (0.21), ERA **0.18** (0.27), K % **0.63** (2.2), AVG 0.004, season time 1.7 s. Runs across the 36 seeds: SD 0.068, from 4.28 (seed 35) to 4.54; seeds 17 (4.29) and 35 (4.28) fall under 4.3 (info: not gate seeds).
+  - **Base re-pinned** (`tools/lib/audit/drift/base-r23.json`, 1,274 values): seeds 1–3 are identical to the old base; season times are this machine's (four seasons at once, 53–55 s). New: `node tools/driftcheck.js league BASE --season=s1,...,s9 [--x] [--mode] --out=BASE` and `reshuffle --league-x= --league-mode=`.
+- **Step 1, the residual split (`tools/carrysplit.js`, new):** every 2024–2026 air ball in audit-cache-v2, real distance less the engine's no-fence carry under c1's constants. The model's systematic part comes out first (each fine bin's mean: exit speed 2 mph × angle 2° × direction 10°, bins of 8+), then a nested random-effects split. Main set: balls whose engine carry falls 40+ ft short of the fence (so no wall cuts either distance): **132,762 balls, 7,045 games, 29 parks**.
+
+  | SD | park | game | ball | total |
+  |---|---|---|---|---|
+  | feet | **1.73** | **3.22** | **16.16** | 16.56 |
+  | share of carry | 0.74 % | 1.37 % | 7.59 % | |
+
+  - Under today's constants: the same to 0.1 ft. Every air ball (the wall cuts the deep ones): 2.01 / 3.77 / 15.67.
+  - **By launch angle** (game ft / ball ft): 6–15° 3.0 / 19.8; 15–25° 2.8 / 17.8; **25–35° 3.4 / 8.4**; 35–50° 6.1 / 10.3; 50–70° 7.7 / 12.0. The ball part is smallest where home runs are; the game part (the day's air, wind included) grows with height.
+  - **`hit_distance_sc`'s own noise is inside the ball part** (named, not removed). It is likely largest at low angles, where a 1° error in the measured angle moves the distance most.
+  - **Info:** batter-season persistence inside the ball part, SD **4.3 ft** (1,415 batter-seasons of 20+ balls); parks by park-season 2.1 ft. The owner's side check cell (98–102 mph, 26–30°, 3,057 balls): real SD 17.1, engine 7.9.
+  - Result: `tools/lib/audit/v2/carrysplit-r23c2.json`.
+- **Step 2, the joint refit (`tools/carryfit.js`, new):** each ball flies under a **per-ball lift draw** (backspin: lift × max(0, 1 + spin z)) and a **per-game air draw** (the day's air: density, so drag and lift both, × (1 + air z)), both drawn at contact. A ball's distance in the objective is its mean over the draws; its **home run is a probability** over them (Gauss–Hermite, 3 × 3 nodes in the search, 5 × 3 in the report; against 20,000 sampled draws, 3 to 15 nodes agree to ~1 ft). `hookFrom` held at 13. Objective, cells, held-out games and drag on 2024 as R2.3c1.
+  - **The spreads in the draws' units:** the split's feet divided by the root mean square of each ball's sensitivity, **on 25–50° balls** (39,548), where the home runs are. Under the final constants: ball part 9.8 ft, game 4.9 ft, park 2.4 ft there.
+  - **Claude's default (the band):** the lift draw's carry isn't monotone. More lift lengthens a ball under ~28°, barely moves one at 28–35° and shortens a higher one. One SD for all angles doesn't fit the split: the implied spin SD is 0.96 at 6–15°, 0.55 at 15–25°, 0.32 at 25–35°, 0.42 at 35–50° and 0.24 at 50–70°. An all-angle SD (0.53) would widen the home-run band's spread by a third.
+  - **Three starts**, each 300 evaluations on a 16,540-ball sample, then scored on every train ball: **A** (c1 with `hookFrom` 13) J 55.1, cell rms **7.38**, HR −0.8 %; **B** (today) J 56.1, cell rms 7.48, HR +0.2 %; **C** (halfway) J 65.8, cell rms 8.08, HR −0.8 %. A and B land in the same place (`dragPow` 0.53 / 0.50, `liftFull` 44.0 / 43.3, `hookTo` 25.6 / 24.1); C stopped short (0.72, 34.1). A was polished on every train ball; the spin SD moved 0.476 → 0.393, so a second polish ran.
+  - **Proposed (not applied):**
+
+    | | drag | dragPow | lift | liftFull | sliceLift | hookLift | hookFrom | hookTo |
+    |---|---|---|---|---|---|---|---|---|
+    | today | 0.00158 | 0.77 | 0.00123 | 29 | 0.016 | 0.025 | 13 | 27 |
+    | R2.3c1 | 0.001633 | 0.727 | 0.001385 | 29 | 0.0108 | 0.0097 | 42.5 | 34.3 |
+    | **proposed** | **0.001706** | **0.542** | **0.001667** | **43.3** | **0.0100** | **0.0161** | 13 | **25.6** |
+
+  - **The two spreads:** **spin SD 0.386** (per ball: lift × max(0, 1 + 0.386 z)) and **air SD 0.0359** (per game: air density × (1 + 0.0359 z)). In feet on 25–50° balls: about 9.8 and 4.9.
+  - **Results** (`B3.ball.flight`'s copy, 5 × 3 nodes):
+
+    | | cell rms train / held | ball rms | spread SD | home runs (real 15,143) |
+    |---|---|---|---|---|
+    | today | 8.91 / 8.29 | 18.4 | 0 | 16,381 (+8.2 %) |
+    | today + spread | 8.62 / 8.01 | 18.3 | 11.0 | 16,018 (+5.8 %) |
+    | R2.3c1 (no spread) | 7.03 / 6.54 | 17.9 | 0 | 15,470 (+2.2 %) |
+    | proposed, no spread | 7.50 / 7.01 | 18.0 | 0 | 15,560 (+2.8 %) |
+    | **proposed + spread** | **7.28 / 6.75** | 17.9 | 12.7 | **15,407 (+1.7 %)** |
+    | proposed + all-angle SDs | 7.58 / 7.03 | 17.9 | 16.5 | 15,192 (+0.3 %) |
+
+    By season (proposed + spread): 2024 4,965 vs 4,955 (+0.2 %), 2025 5,513 vs 5,151 (+7.0 %), 2026 4,929 vs 5,037 (−2.1 %). Drag factors (info): 2025 ×1.012, 2026 ×0.997 of 2024's.
+  - **The owner's side check** (98–102 mph, 26–30°): engine SD **16.3 ft** against real 17.1 (the same constants with no spread: 8.0).
+  - **Home runs by exit speed × launch angle, real / proposed (expected) / R2.3c1:**
+
+    | EV \ LA | 20 | 25 | 30 | 35 | 40 |
+    |---|---|---|---|---|---|
+    | 85 | 1 / 6 / 0 | 58 / 87 / 34 | 107 / 111 / 47 | 43 / 48 / 6 | 8 / 4 / 0 |
+    | 95 | 91 / 146 / 82 | 658 / 707 / 643 | 827 / 785 / 706 | 365 / 374 / 288 | 73 / 69 / 30 |
+    | 100 | 845 / 945 / 802 | 2,339 / 2,314 / 2,516 | 1,894 / 1,909 / 1,846 | 773 / 712 / 587 | 160 / 140 / 93 |
+    | 105 | 2,023 / 2,169 / 2,545 | 2,547 / 2,513 / 2,790 | 1,371 / 1,466 / 1,543 | 562 / 574 / 574 | 154 / 128 / 122 |
+
+    The cells that were all or none now follow MLB's (85 mph at 30–35°: 107 / 111 and 43 / 48; R2.3c1 had 47 and 6).
+  - **What the form still can't fit** (engine − real, ft): opposite-field balls at 30–50° **+9 to +17** (about as R2.3c1: holding `hookFrom` at 13 brought them no closer); pulled balls at 40–70° 4–17 ft short; 70 mph fly balls 4–10 short. The full cell table is in the JSON's `cells`.
+  - Result: `tools/lib/audit/v2/carryfit-r23c2.json`.
+- **Gates** (no file under `js/` changed, so before = after): `test.js` **272 passed** (264 + 8 new); `gametest.js 1000 7` all checks passed, **checksum 684dbc32**; `seasontest.js` seeds 1 / 2 / 3: runs **4.35 / 4.39 / 4.38**, HR **1.18 / 1.18 / 1.15**, all checks passed, **53.9 / 53.8 / 55.0 s** (four at once). Batter ladder **75 / 27 / 5**, pitch **112 / 22 / 8**, no flips. Drift guard on those runs against the re-pinned base: **0 moves, no unnamed drift**. `PIT.soft` 0.89 untouched; `BALL.live` 1 and `BALL.air.k` unchanged.
+- **Tests changed:** none. New: `driftcheck.test.js` 3 (appended: the league line on nine seeds and its bands; the mean comparison; the reshuffle on a league base), `carrysplit.test.js` 3, `carryfit.test.js` 2. `carryfit.test.js` caught a wrong Gauss–Hermite weight (0.22215 for 0.22208) before any fit ran.
+- **Not run:** `boot-check.js`, `player-page-check.js`, `library-check.js` (the architect's; no page changed).
+- **Open items for the architect:**
+  1. **The shape moved a long way:** `dragPow` 0.77 → 0.54 and `liftFull` 29 → 43.3 (backspin now reaches full lift at 43°). Two starts agree on it, but it's a different curve, and R2.3c3's ladders and seasons will show what it does to the game.
+  2. **Holding `hookFrom` at 13 costs fit:** cell rms 7.28 with the spread, against R2.3c1's 7.03 with no spread. The opposite-field excess stays either way, so it looks like a missing term, not a constant.
+  3. **The spread's band:** sizing the spin draw on 25–50° balls (0.386) rather than all angles (0.53) is my default. The all-angle choice gives the HR total closer (+0.3 % vs +1.7 %) but a worse cell rms (7.58 vs 7.28) and a 16.5 ft spread where MLB's ball part at those angles is 8–10 ft.
+  4. **The park part (2.4 ft at 25–50°) has no draw:** parks differ beyond elevation (wind patterns, shape). It's small, but it isn't in either spread.
+  5. **2025 still runs 7 % high** on home runs with one shape (accepted as info in 200).
+  6. **The guard on nine seeds:** runs' band is ±0.16 because seeds really differ by 0.056; more base seeds wouldn't narrow it much more. Seeds 17 and 35 of 36 fall under 4.3.
+  7. **For R2.3c3:** the lift draw needs a floor at 0 (topspin isn't the form), and a ball's carry draw belongs to the contact, so the gametest checksum changes (200 named this).
+- **Proposed text (not edited; Docs version):** ARCHITECTURE.md's tools list: "`tools/carrysplit.js` (R2.3c2): splits the real-minus-engine distance of every 2024–2026 air ball into park, game and ball parts. `tools/carryfit.js` (R2.3c2): refits the flight constants with a per-ball lift draw and a per-game air draw, each home run a probability; proposes, never writes `tune.js`." And in the driftcheck line: "the league line is the mean of seasontest seeds 1–3 against nine base seeds, band 3.5× their SD, set by the reshuffle test."
+- **Commits:** `6b970a7` (step 0), `a06cbd1` (step 1), `7739c7c` (step 2), and this section.
+- **Hand-off:** R2.3c2 waits for the architect's review of `claude/r23c2-carry` and the choice of constants and spreads for R2.3c3. Nothing else started.

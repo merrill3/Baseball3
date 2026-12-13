@@ -76,7 +76,7 @@ const toP = (base, x) => { const P = Object.assign({}, base); KEYS.forEach((k, i
 // -> { spin, air, ft, all: the same over every launch angle (info), bands }
 // BAND (Claude's default): 25-50 degrees, where the home runs are. One lift draw for every angle doesn't fit the split: the
 // ball part implies a spin SD of ~0.8-0.9 at 6-15 degrees (where hit_distance_sc is most sensitive to the launch angle's own
-// measuring) and ~0.35-0.6 at 25-50, so an all-angle SD (~0.55-0.65) would widen the home-run band's spread by half again.
+// measuring) and ~0.35-0.6 at 25-50, so an all-angle SD (~0.53 under the fitted constants, against 0.39) would widen the home-run band's spread by a third.
 const BAND = [25, 50];
 function sigmaOf(balls, P, band) {
   band = band || BAND;
