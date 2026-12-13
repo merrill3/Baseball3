@@ -156,6 +156,10 @@ function fieldReport(title, F, real) {
     '; total bases ' + (real ? f3(t.rtb / t.n) + ' / ' : '') + f3(t.etb / t.n) + '; doubles ' + (real ? (100 * t.r2 / t.n).toFixed(1) + ' / ' : '') +
     (100 * t.e2 / t.n).toFixed(1) + '%; home runs ' + (real ? (100 * t.rhr / t.n).toFixed(1) + ' / ' : '') + (100 * t.ehr / t.n).toFixed(1) + '%');
   if (!real) return;
+  // R2.3c4: the same on the balls kept in the park, each side apart (home runs left out of both the count and the hits;
+  // state.md 204's clarified bar).
+  const ip = (h, tb, hr) => ((h - hr) / (t.n - hr)).toFixed(4) + ' hits, ' + ((tb - 4 * hr) / (t.n - hr)).toFixed(4) + ' total bases';
+  console.log('  kept in the park: real ' + ip(t.rh, t.rtb, t.rhr) + '; engine ' + ip(t.eh, t.etb, t.ehr));
   let err = 0;
   for (const row of F.cells) for (const c of row) if (c.n) err += c.n * ((c.eh - c.rh) / c.n) ** 2;
   console.log('  hits per ball, real/engine; rows exit speed from ' + EVB.slice(0, -1).join(', ') + ' mph, columns launch angle from ' +
