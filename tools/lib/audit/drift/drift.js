@@ -30,6 +30,17 @@ const SHAPES = {
   '# (#)': ['value', 'paren']
 };
 const FLOOR_REL = 0.04, FLOOR_ABS = 0.001, BAND_X = 7; // R2.3c1 step 0 (R2.3x had 2 and 0.01)
+// The league line on more seeds (R2.3c2 step 0; the architect's review of R2.3c1, state.md 200 ruling 2): a base made with a
+// league rule keeps the league line as one value per measure ('league|<id>') with every base seed's value and their SD (the
+// sample SD across seeds, repeats of a seed averaged first). A run is compared on the run seeds (1-3, the gates' seeds):
+// mode 'mean' compares the mean of the run's seeds with the base's mean on the same seeds, band x * SD * sqrt(2 / seeds);
+// mode 'seed' compares seed by seed, band x * SD * sqrt(2). A value the same on every base seed gets the floor (as above).
+// LEAGUE holds the sizes the reshuffle test set (R2.3c2 step 0, state.md 201): nine runs of three seasons on seeds 10-36,
+// relabelled as seeds 1-3. Mode 'mean': 2x flags 5.5%, 2.5x 1.2%, 3x 0.55% (one run 1.98%), 3.5x 0.22% (every run 0.99% or
+// less), the smallest multiple on half steps where the pooled rate and every run's stay at or under 1% (Claude's default, the
+// R2.3c1 rule). Mode 'seed' needs 3.5x too (0.29%) and its bands are sqrt(3) wider, so 'mean' (Claude's default). No league
+// value was the same on all nine seeds, so the floor wasn't reached. Ladders keep RULE (seed 1, three base seeds).
+const LEAGUE = { mode: 'mean', x: 3.5, floorRel: 0.04, floorAbs: 0.001, runSeeds: ['1', '2', '3'] };
 const MACHINE = { 'league.seconds': 1 };
 
 // A ladder row's numbers by name, or null when its engine text has none ("not built").
@@ -84,6 +95,58 @@ function band(xs, base, rule) {
   rule = rule || RULE;
   const range = xs.length > 1 ? Math.max.apply(null, xs) - Math.min.apply(null, xs) : 0;
   return range > 0 ? rule.x * range : Math.max(rule.floorRel * Math.abs(base), rule.floorAbs);
+}
+const sdOf = (xs) => { if (xs.length < 2) return 0; const m = xs.reduce((a, b) => a + b, 0) / xs.length; return Math.sqrt(xs.reduce((a, b) => a + (b - m) * (b - m), 0) / (xs.length - 1)); };
+const meanOf = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+// A league value's band for a comparison on k run seeds under the league rule lr.
+function leagueBand(v, lr, k) {
+  const flat = !(v.sd > 0);
+  if (flat) return Math.max(lr.floorRel * Math.abs(v.base), lr.floorAbs);
+  return lr.x * v.sd * Math.sqrt(2 / (lr.mode === 'seed' ? 1 : Math.max(1, k)));
+}
+const leagueText = (lr, seeds) => 'league line on seeds ' + seeds.join(', ') + ': band = ' + lr.x + ' x the SD across them x sqrt(2' + (lr.mode === 'seed' ? '' : ' / the run seeds') +
+  '), compared ' + (lr.mode === 'seed' ? 'seed by seed' : 'as the mean of the run seeds ' + lr.runSeeds.join(', ')) + '; a value the same on every seed: max(' + +(lr.floorRel * 100).toFixed(4) + '% of the base, ' + lr.floorAbs + ')';
+// The league values from seasontest JSONs (any number per seed; repeats averaged): { 'league|id': { src, row, field, base, sd, seeds } }.
+function leagueValues(seasons) {
+  const per = {};
+  for (const s of seasons) for (const id in s.line) {
+    if (s.line[id] === null || !Number.isFinite(s.line[id])) continue;
+    ((per[id] = per[id] || {})[String(s.seed)] = per[id][String(s.seed)] || []).push(s.line[id]);
+  }
+  const out = {};
+  for (const id in per) {
+    const seeds = {};
+    for (const sd in per[id]) seeds[sd] = meanOf(per[id][sd]);
+    const xs = Object.values(seeds);
+    const v = { src: 'league', row: id, field: 'mean', base: meanOf(xs), sd: sdOf(xs), seeds: seeds };
+    if (MACHINE[id]) v.machine = true;
+    out['league|' + id] = v;
+  }
+  return out;
+}
+// A base with its league line replaced: the ladders kept as they are, the league line from these seasons under rule lr
+// (R2.3c2 step 0: seasons on seeds 1-9).
+function withLeague(base, seasons, lr, note) {
+  lr = Object.assign({}, LEAGUE, lr || {});
+  const out = JSON.parse(JSON.stringify(base));
+  for (const k of Object.keys(out.values)) if (out.values[k].src === 'season' || out.values[k].src === 'league') delete out.values[k];
+  Object.assign(out.values, leagueValues(seasons));
+  out.seeds.season = Array.from(new Set(seasons.map((s) => String(s.seed)))).sort((a, b) => Number(a) - Number(b));
+  for (const s of lr.runSeeds) if (out.seeds.season.indexOf(s) < 0) throw new Error('the league base has no season on run seed ' + s);
+  out.league_rule = { mode: lr.mode, x: lr.x, floor_rel: lr.floorRel, floor_abs: lr.floorAbs, run_seeds: lr.runSeeds };
+  out.rule = ruleText(Object.assign({}, RULE, { x: out.band_rule.x, floorRel: out.band_rule.floor_rel, floorAbs: out.band_rule.floor_abs }), out.ref_seed).split(';').slice(0, 2).join(';') + '; ladders on seed ' + out.ref_seed + '. ' + leagueText(lr, out.seeds.season);
+  if (note !== undefined) out.note = note;
+  return out;
+}
+const leagueRuleOf = (base) => (base.league_rule ? { mode: base.league_rule.mode, x: base.league_rule.x, floorRel: base.league_rule.floor_rel, floorAbs: base.league_rule.floor_abs, runSeeds: base.league_rule.run_seeds } : null);
+// The checks a league value makes against a run's seeds: [{ key, after, base, band, field }] (after undefined when missing).
+function leagueChecks(v, lr, runVals, runSeeds) {
+  const S = runSeeds.filter((s) => v.seeds[s] !== undefined);
+  if (!S.length) return [];
+  const got = S.map((s) => runVals['season' + s + '|' + v.row]);
+  if (lr.mode === 'seed') return S.map((s, i) => ({ key: 'league|' + v.row + '|seed ' + s, field: 'seed ' + s, after: got[i], base: v.seeds[s], band: leagueBand(v, lr, 1) }));
+  if (got.some((x) => x === undefined)) return [{ key: 'league|' + v.row, field: 'mean of seeds ' + S.join(','), after: undefined }];
+  return [{ key: 'league|' + v.row, field: 'mean of seeds ' + S.join(','), after: meanOf(got), base: meanOf(S.map((s) => v.seeds[s])), band: leagueBand(v, lr, S.length) }];
 }
 const ruleText = (rule, refSeed) => 'band = ' + rule.x + ' x the range across the base seeds; a value the same on every seed: max(' + +(rule.floorRel * 100).toFixed(4) + '% of the base, ' + rule.floorAbs + '); ladders on seed ' + refSeed + ', the league line seed by seed';
 
@@ -164,7 +227,9 @@ function compare(base, run, names, opts) {
     res.counts[src] = { before: base.counts[src], after: counts(a.verdicts, src) };
   }
   const seasonSeeds = new Set(Object.keys(run.seasons || {}));
-  for (const s of base.seeds.season || []) if (!seasonSeeds.has(s)) res.skipped.push('season seed ' + s + ' not in the run');
+  const lr = leagueRuleOf(base);
+  for (const s of (lr ? lr.runSeeds : base.seeds.season || [])) if (!seasonSeeds.has(s)) res.skipped.push('season seed ' + s + ' not in the run');
+  const runSeeds = lr ? (base.seeds.season || []).filter((s) => seasonSeeds.has(s)) : [];
   // Shapes and verdicts, row by row.
   for (const rk in base.shape) {
     const src = rk.split('|')[0];
@@ -176,6 +241,18 @@ function compare(base, run, names, opts) {
   for (const rk in a.shape) if (base.shape[rk] === undefined && srcs[rk.split('|')[0]]) res.fresh.push(rk);
   for (const key in base.values) {
     const v = base.values[key];
+    if (v.src === 'league') {
+      for (const c of leagueChecks(v, lr, a.values, runSeeds)) {
+        if (c.after === undefined) { res.missing.push({ key: c.key, named: namedBy(names, c.key) }); continue; }
+        const move = c.after - c.base;
+        if (Math.abs(move) > c.band) {
+          const m = { key: c.key, src: 'league', row: v.row, field: c.field, base: c.base, after: c.after, move: move, band: c.band, x: Math.abs(move) / c.band, named: namedBy(names, c.key) };
+          if (v.machine) m.machine = true;
+          res.moves.push(m);
+        }
+      }
+      continue;
+    }
     if (v.src === 'season') { if (!seasonSeeds.has(key.slice(6, key.indexOf('|')))) continue; } else if (!srcs[v.src]) continue;
     const rk = key.split('|').slice(0, 2).join('|');
     if (v.src !== 'season' && (a.shape[rk] === undefined || a.shape[rk] !== base.shape[rk])) continue; // reported above
@@ -190,6 +267,7 @@ function compare(base, run, names, opts) {
   for (const key in a.values) {
     if (base.values[key] !== undefined) continue;
     const rk = key.split('|').slice(0, 2).join('|');
+    if (key.startsWith('season') && lr) { if (seasonSeeds.has(key.slice(6, key.indexOf('|'))) && base.values['league|' + key.slice(key.indexOf('|') + 1)] === undefined) res.fresh.push(key); continue; }
     if (key.startsWith('season') ? seasonSeeds.has(key.slice(6, key.indexOf('|'))) : base.shape[rk] !== undefined && a.shape[rk] === base.shape[rk]) res.fresh.push(key);
   }
   res.moves.sort((p, q) => q.x - p.x);
@@ -199,9 +277,15 @@ function compare(base, run, names, opts) {
 }
 
 // The base with its bands worked out again under another rule, from the seed values it keeps (no re-run).
+// rule.league (optional): the league rule's sizes to use instead of the base's (R2.3c2 step 0 sweeps them).
 function rebanded(base, rule) {
   const out = Object.assign({}, base, { values: {}, rule: ruleText(rule, base.ref_seed), band_rule: { x: rule.x, floor_rel: rule.floorRel, floor_abs: rule.floorAbs } });
+  if (base.league_rule) {
+    const lr = Object.assign(leagueRuleOf(base), rule.league || {});
+    out.league_rule = { mode: lr.mode, x: lr.x, floor_rel: lr.floorRel, floor_abs: lr.floorAbs, run_seeds: lr.runSeeds };
+  }
   for (const key in base.values) {
+    if (base.values[key].src === 'league') { out.values[key] = base.values[key]; continue; }
     const v = base.values[key], xs = [].concat.apply([], Object.values(v.seeds).map((x) => (Array.isArray(x) ? x : [x])));
     out.values[key] = Object.assign({}, v, { band: band(xs, v.base, rule) });
   }
@@ -218,7 +302,7 @@ function relabel(base, run) {
     if (lad.meta) lad.meta.seed = String(base.ref_seed); else lad.seed = String(base.ref_seed);
     out[src] = lad;
   }
-  const mine = Object.keys(run.seasons || {}).sort((a, b) => Number(a) - Number(b)), theirs = (base.seeds.season || []).slice();
+  const mine = Object.keys(run.seasons || {}).sort((a, b) => Number(a) - Number(b)), theirs = (base.league_rule ? base.league_rule.run_seeds : base.seeds.season || []).slice();
   mine.forEach((s, i) => { if (i < theirs.length) out.seasons[theirs[i]] = run.seasons[s]; });
   return out;
 }
@@ -232,12 +316,21 @@ function reshuffle(base, runs, rule) {
   for (const run0 of runs) {
     const run = relabel(b, run0), r = compare(b, run, [], { skipTime: true, partial: true }), hit = new Set();
     for (const m of r.moves) if (!m.machine) hit.add(m.key);
-    for (const m of r.missing) for (const k in b.values) if (k === m.key || k.startsWith(m.key + '|')) hit.add(k);
+    for (const m of r.missing) { hit.add(m.key); for (const k in b.values) if (k === m.key || k.startsWith(m.key + '|')) hit.add(k); }
     for (const m of r.shape) for (const k in b.values) if (k.startsWith(m.row + '|')) hit.add(k);
     const one = { flagged: 0, total: 0 };
+    const lr = leagueRuleOf(b), runSeeds = lr ? (b.seeds.season || []).filter((s) => run.seasons[s]) : [], rv = lr ? flatten(run).values : null;
     for (const k in b.values) {
       const v = b.values[k];
       if (v.machine) continue;
+      if (v.src === 'league') {
+        const flat = !(v.sd > 0);
+        for (const c of leagueChecks(v, lr, rv, runSeeds)) {
+          for (const kk of ['league', flat ? 'floor' : null]) if (kk) { kind(kk).total++; if (hit.has(c.key)) kind(kk).flagged++; }
+          one.total++; if (hit.has(c.key)) one.flagged++;
+        }
+        continue;
+      }
       if (v.src === 'season' ? !run.seasons[k.slice(6, k.indexOf('|'))] : !run[v.src]) continue;
       const xs = [].concat.apply([], Object.values(v.seeds).map((x) => (Array.isArray(x) ? x : [x])));
       const flat = Math.max.apply(null, xs) === Math.min.apply(null, xs);
@@ -278,4 +371,4 @@ function text(res, base, opts) {
   return L.join('\n');
 }
 
-module.exports = { fields, flatten, makeRun, makeBase, compare, text, band, rebanded, relabel, reshuffle, RULE, BAND_X, FLOOR_REL, FLOOR_ABS };
+module.exports = { fields, flatten, makeRun, makeBase, compare, text, band, rebanded, relabel, reshuffle, leagueValues, withLeague, leagueBand, RULE, LEAGUE, BAND_X, FLOOR_REL, FLOOR_ABS };

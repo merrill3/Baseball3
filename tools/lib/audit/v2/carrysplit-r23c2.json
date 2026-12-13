@@ -1,0 +1,689 @@
+{
+ "note": "R2.3c2 step 1: the real distance residual split into park, game and ball parts (tools/carrysplit.js on audit-cache-v2, 2024-2026 air balls). c1: R2.3c1 proposed constants (the plan: after c1's model); today: tune.js. hit_distance_sc's own measuring noise sits inside the ball part (not removed).",
+ "c1": {
+  "tool": "carrysplit",
+  "built": "2026-12-13",
+  "cache": "sha256:42567543c00ed1492165b2706ecb19d3fb146dbe9a62d923ced8abbaab6b34b7",
+  "consts": {
+   "drag": 0.001633,
+   "dragPow": 0.727,
+   "lift": 0.001385,
+   "liftFull": 29,
+   "sliceLift": 0.0108,
+   "hookLift": 0.0097,
+   "hookFrom": 42.5,
+   "hookTo": 34.3
+  },
+  "rule": {
+   "margin": 40,
+   "bins": {
+    "ev": 2,
+    "la": 2,
+    "pull": 10
+   },
+   "minBin": 8,
+   "batterMin": 20
+  },
+  "sets": {
+   "main": {
+    "balls": 132762,
+    "games": 7045,
+    "parks": 29,
+    "ft": {
+     "park": 1.7,
+     "game": 3.2,
+     "ball": 16.2
+    },
+    "rel": {
+     "park": 0.744,
+     "game": 1.368,
+     "ball": 7.593
+    },
+    "parkSeason": {
+     "park": 2.1,
+     "game": 3,
+     "ball": 16.2
+    },
+    "batter": {
+     "sd": 4.3,
+     "of": 15.6,
+     "groups": 1415
+    }
+   },
+   "all": {
+    "balls": 182222,
+    "games": 7045,
+    "parks": 29,
+    "ft": {
+     "park": 2,
+     "game": 3.8,
+     "ball": 15.7
+    },
+    "rel": {
+     "park": 0.743,
+     "game": 1.367,
+     "ball": 6.796
+    },
+    "parkSeason": {
+     "park": 2.5,
+     "game": 3.5,
+     "ball": 15.7
+    },
+    "batter": {
+     "sd": 3.7,
+     "of": 15.2,
+     "groups": 1498
+    }
+   }
+  },
+  "bands": {
+   "la": [
+    {
+     "from": 6,
+     "to": 15,
+     "carry": 178.9,
+     "balls": 42149,
+     "games": 7026,
+     "parks": 29,
+     "ft": {
+      "park": 1.6,
+      "game": 2.9,
+      "ball": 19.8
+     },
+     "rel": {
+      "park": 0.895,
+      "game": 1.696,
+      "ball": 10.696
+     },
+     "parkSeason": {
+      "park": 1.9,
+      "game": 2.7,
+      "ball": 19.8
+     },
+     "batter": {
+      "sd": 7.7,
+      "of": 18.3,
+      "groups": 892
+     }
+    },
+    {
+     "from": 15,
+     "to": 25,
+     "carry": 273.5,
+     "balls": 31962,
+     "games": 6958,
+     "parks": 29,
+     "ft": {
+      "park": 1.8,
+      "game": 2.7,
+      "ball": 17.9
+     },
+     "rel": {
+      "park": 0.656,
+      "game": 0.97,
+      "ball": 6.62
+     },
+     "parkSeason": {
+      "park": 2.5,
+      "game": 2,
+      "ball": 17.9
+     },
+     "batter": {
+      "sd": 7,
+      "of": 16.3,
+      "groups": 701
+     }
+    },
+    {
+     "from": 25,
+     "to": 35,
+     "carry": 292.2,
+     "balls": 15923,
+     "games": 6284,
+     "parks": 29,
+     "ft": {
+      "park": 1.9,
+      "game": 3.4,
+      "ball": 8.4
+     },
+     "rel": {
+      "park": 0.653,
+      "game": 1.135,
+      "ball": 2.876
+     },
+     "parkSeason": {
+      "park": 2.5,
+      "game": 3,
+      "ball": 8.4
+     },
+     "batter": {
+      "sd": 0.8,
+      "of": 8,
+      "groups": 115
+     }
+    },
+    {
+     "from": 35,
+     "to": 50,
+     "carry": 286.2,
+     "balls": 24674,
+     "games": 6831,
+     "parks": 29,
+     "ft": {
+      "park": 2.8,
+      "game": 6.2,
+      "ball": 10.4
+     },
+     "rel": {
+      "park": 0.963,
+      "game": 2.139,
+      "ball": 3.583
+     },
+     "parkSeason": {
+      "park": 3.2,
+      "game": 6,
+      "ball": 10.4
+     },
+     "batter": {
+      "sd": 2,
+      "of": 10.2,
+      "groups": 500
+     }
+    },
+    {
+     "from": 50,
+     "to": 70,
+     "carry": 205.9,
+     "balls": 17596,
+     "games": 6439,
+     "parks": 29,
+     "ft": {
+      "park": 3.2,
+      "game": 7.7,
+      "ball": 12
+     },
+     "rel": {
+      "park": 1.577,
+      "game": 3.808,
+      "ball": 5.999
+     },
+     "parkSeason": {
+      "park": 3.6,
+      "game": 7.6,
+      "ball": 12
+     },
+     "batter": {
+      "sd": 1.9,
+      "of": 12.1,
+      "groups": 207
+     }
+    }
+   ],
+   "carry": [
+    {
+     "from": 0,
+     "to": 200,
+     "balls": 37284,
+     "games": 7018,
+     "parks": 29,
+     "ft": {
+      "park": 1.4,
+      "game": 2.5,
+      "ball": 15.9
+     },
+     "rel": {
+      "park": 0.88,
+      "game": 1.644,
+      "ball": 10.223
+     },
+     "parkSeason": {
+      "park": 1.6,
+      "game": 2.4,
+      "ball": 15.9
+     },
+     "batter": {
+      "sd": 5.1,
+      "of": 15.1,
+      "groups": 829
+     }
+    },
+    {
+     "from": 200,
+     "to": 250,
+     "balls": 29729,
+     "games": 6924,
+     "parks": 29,
+     "ft": {
+      "park": 1.7,
+      "game": 2.8,
+      "ball": 17.4
+     },
+     "rel": {
+      "park": 0.755,
+      "game": 1.253,
+      "ball": 7.76
+     },
+     "parkSeason": {
+      "park": 1.9,
+      "game": 2.7,
+      "ball": 17.4
+     },
+     "batter": {
+      "sd": 4.4,
+      "of": 16.9,
+      "groups": 658
+     }
+    },
+    {
+     "from": 250,
+     "to": 300,
+     "balls": 36588,
+     "games": 7012,
+     "parks": 29,
+     "ft": {
+      "park": 1.8,
+      "game": 3.5,
+      "ball": 16.3
+     },
+     "rel": {
+      "park": 0.659,
+      "game": 1.284,
+      "ball": 5.945
+     },
+     "parkSeason": {
+      "park": 2.3,
+      "game": 3.2,
+      "ball": 16.3
+     },
+     "batter": {
+      "sd": 3.7,
+      "of": 15.9,
+      "groups": 810
+     }
+    },
+    {
+     "from": 300,
+     "to": 350,
+     "balls": 26142,
+     "games": 6863,
+     "parks": 29,
+     "ft": {
+      "park": 2.3,
+      "game": 4.3,
+      "ball": 14.8
+     },
+     "rel": {
+      "park": 0.699,
+      "game": 1.336,
+      "ball": 4.63
+     },
+     "parkSeason": {
+      "park": 2.8,
+      "game": 4,
+      "ball": 14.8
+     },
+     "batter": {
+      "sd": 2.1,
+      "of": 14.6,
+      "groups": 556
+     }
+    }
+   ]
+  },
+  "sideCheck": {
+   "balls": 3057,
+   "real": 17.1,
+   "engine": 7.9,
+   "resid": 13.9,
+   "straight": {
+    "balls": 903,
+    "real": 13.8,
+    "engine": 6.8,
+    "resid": 11.9
+   }
+  }
+ },
+ "today": {
+  "tool": "carrysplit",
+  "built": "2026-12-13",
+  "cache": "sha256:42567543c00ed1492165b2706ecb19d3fb146dbe9a62d923ced8abbaab6b34b7",
+  "consts": {
+   "drag": 0.00158,
+   "dragPow": 0.77,
+   "lift": 0.00123,
+   "liftFull": 29,
+   "sliceLift": 0.016,
+   "hookLift": 0.025,
+   "hookFrom": 13,
+   "hookTo": 27
+  },
+  "rule": {
+   "margin": 40,
+   "bins": {
+    "ev": 2,
+    "la": 2,
+    "pull": 10
+   },
+   "minBin": 8,
+   "batterMin": 20
+  },
+  "sets": {
+   "main": {
+    "balls": 132053,
+    "games": 7045,
+    "parks": 29,
+    "ft": {
+     "park": 1.7,
+     "game": 3.2,
+     "ball": 16.2
+    },
+    "rel": {
+     "park": 0.744,
+     "game": 1.355,
+     "ball": 7.628
+    },
+    "parkSeason": {
+     "park": 2.1,
+     "game": 3,
+     "ball": 16.2
+    },
+    "batter": {
+     "sd": 4.4,
+     "of": 15.6,
+     "groups": 1416
+    }
+   },
+   "all": {
+    "balls": 182222,
+    "games": 7045,
+    "parks": 29,
+    "ft": {
+     "park": 2,
+     "game": 3.8,
+     "ball": 15.7
+    },
+    "rel": {
+     "park": 0.741,
+     "game": 1.358,
+     "ball": 6.806
+    },
+    "parkSeason": {
+     "park": 2.5,
+     "game": 3.5,
+     "ball": 15.7
+    },
+    "batter": {
+     "sd": 3.7,
+     "of": 15.2,
+     "groups": 1498
+    }
+   }
+  },
+  "bands": {
+   "la": [
+    {
+     "from": 6,
+     "to": 15,
+     "carry": 177.8,
+     "balls": 42149,
+     "games": 7026,
+     "parks": 29,
+     "ft": {
+      "park": 1.6,
+      "game": 3,
+      "ball": 19.8
+     },
+     "rel": {
+      "park": 0.905,
+      "game": 1.732,
+      "ball": 10.803
+     },
+     "parkSeason": {
+      "park": 1.9,
+      "game": 2.8,
+      "ball": 19.8
+     },
+     "batter": {
+      "sd": 7.7,
+      "of": 18.3,
+      "groups": 892
+     }
+    },
+    {
+     "from": 15,
+     "to": 25,
+     "carry": 272.8,
+     "balls": 32024,
+     "games": 6957,
+     "parks": 29,
+     "ft": {
+      "park": 1.8,
+      "game": 2.8,
+      "ball": 17.8
+     },
+     "rel": {
+      "park": 0.662,
+      "game": 1.021,
+      "ball": 6.631
+     },
+     "parkSeason": {
+      "park": 2.5,
+      "game": 2.2,
+      "ball": 17.8
+     },
+     "batter": {
+      "sd": 6.9,
+      "of": 16.2,
+      "groups": 700
+     }
+    },
+    {
+     "from": 25,
+     "to": 35,
+     "carry": 291.1,
+     "balls": 16008,
+     "games": 6280,
+     "parks": 29,
+     "ft": {
+      "park": 1.9,
+      "game": 3.4,
+      "ball": 8.4
+     },
+     "rel": {
+      "park": 0.648,
+      "game": 1.14,
+      "ball": 2.888
+     },
+     "parkSeason": {
+      "park": 2.5,
+      "game": 3,
+      "ball": 8.4
+     },
+     "batter": {
+      "sd": 0.7,
+      "of": 8,
+      "groups": 113
+     }
+    },
+    {
+     "from": 35,
+     "to": 50,
+     "carry": 287,
+     "balls": 23836,
+     "games": 6808,
+     "parks": 29,
+     "ft": {
+      "park": 2.8,
+      "game": 6.1,
+      "ball": 10.3
+     },
+     "rel": {
+      "park": 0.96,
+      "game": 2.105,
+      "ball": 3.539
+     },
+     "parkSeason": {
+      "park": 3.2,
+      "game": 5.9,
+      "ball": 10.3
+     },
+     "batter": {
+      "sd": 1.9,
+      "of": 10.1,
+      "groups": 469
+     }
+    },
+    {
+     "from": 50,
+     "to": 70,
+     "carry": 212.1,
+     "balls": 17571,
+     "games": 6435,
+     "parks": 29,
+     "ft": {
+      "park": 3.2,
+      "game": 7.7,
+      "ball": 12
+     },
+     "rel": {
+      "park": 1.524,
+      "game": 3.684,
+      "ball": 5.781
+     },
+     "parkSeason": {
+      "park": 3.6,
+      "game": 7.6,
+      "ball": 12
+     },
+     "batter": {
+      "sd": 1.8,
+      "of": 12.1,
+      "groups": 205
+     }
+    }
+   ],
+   "carry": [
+    {
+     "from": 0,
+     "to": 200,
+     "balls": 36648,
+     "games": 7006,
+     "parks": 29,
+     "ft": {
+      "park": 1.3,
+      "game": 2.6,
+      "ball": 15.9
+     },
+     "rel": {
+      "park": 0.874,
+      "game": 1.728,
+      "ball": 10.326
+     },
+     "parkSeason": {
+      "park": 1.5,
+      "game": 2.5,
+      "ball": 15.9
+     },
+     "batter": {
+      "sd": 5.1,
+      "of": 15.1,
+      "groups": 817
+     }
+    },
+    {
+     "from": 200,
+     "to": 250,
+     "balls": 29423,
+     "games": 6924,
+     "parks": 29,
+     "ft": {
+      "park": 1.8,
+      "game": 2.8,
+      "ball": 17.5
+     },
+     "rel": {
+      "park": 0.78,
+      "game": 1.237,
+      "ball": 7.784
+     },
+     "parkSeason": {
+      "park": 2,
+      "game": 2.6,
+      "ball": 17.5
+     },
+     "batter": {
+      "sd": 4.3,
+      "of": 16.9,
+      "groups": 652
+     }
+    },
+    {
+     "from": 250,
+     "to": 300,
+     "balls": 36501,
+     "games": 7007,
+     "parks": 29,
+     "ft": {
+      "park": 1.8,
+      "game": 3.4,
+      "ball": 16.3
+     },
+     "rel": {
+      "park": 0.66,
+      "game": 1.23,
+      "ball": 5.948
+     },
+     "parkSeason": {
+      "park": 2.3,
+      "game": 3,
+      "ball": 16.3
+     },
+     "batter": {
+      "sd": 3.6,
+      "of": 15.9,
+      "groups": 802
+     }
+    },
+    {
+     "from": 300,
+     "to": 350,
+     "balls": 26156,
+     "games": 6879,
+     "parks": 29,
+     "ft": {
+      "park": 2.2,
+      "game": 4.2,
+      "ball": 15
+     },
+     "rel": {
+      "park": 0.669,
+      "game": 1.313,
+      "ball": 4.681
+     },
+     "parkSeason": {
+      "park": 2.7,
+      "game": 3.9,
+      "ball": 15
+     },
+     "batter": {
+      "sd": 2.3,
+      "of": 14.8,
+      "groups": 551
+     }
+    }
+   ]
+  },
+  "sideCheck": {
+   "balls": 3057,
+   "real": 17.1,
+   "engine": 10.6,
+   "resid": 13,
+   "straight": {
+    "balls": 903,
+    "real": 13.8,
+    "engine": 7.1,
+    "resid": 11.8
+   }
+  }
+ }
+}
