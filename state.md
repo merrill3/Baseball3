@@ -1197,3 +1197,16 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - `replay.js` and `flightfit.js` pass 0 for both.
   - The run hold lever, if the runs leave 4.3–4.6: **`SWING.offLoss` alone**, labelled temporary (R2.3d re-levels).
   - The gametest checksum changes (new draws): name it.
+
+## 204. The architect's ruling on R2.3c3's stop (Dec 13, 2026; not merged yet: R2.3c3 goes on on its branch)
+- **Ruling: accept the move. Don't refit the fielders.**
+  - The stop rule's bar (.005) was meant to catch fielding drift from hang times. Most of this move is the flight's home runs going toward MLB's: in the replay 5,457 → 5,219 against 5,156 real, which is −.0084 a ball.
+  - Total bases went from .007 above real (.523 against .516) to .006 below (.510). That is no worse.
+  - Hits on balls kept in the park are about −.002 a ball (my reading: .312 − .044 → .308 − .042), under the bar.
+  - The doubles −.0036 (10–25° liners, slightly slower grounders) is real but small. The hits gap to MLB (.308 against .319) was there before (.312) and is a fielding residual for a later fielding refit, not R2.3's.
+- **The bar is clarified for later packets (Claude's default):** .005 applies to hits and total bases on balls kept in the park, reported apart from the home runs.
+- **`parks.js` accepted.** New Mexico +10.0 % is on the owner's "about +10 %". Toronto +4.9 → +7.5 % (HR +14 → +22 %) follows The Ravine's short alleys (DESIGN.md: a triangle, about 430 ft in center): the new shape carries alley fly balls farther. That fits the park's design.
+- **Accepted (Claude's defaults):** the day's air from a side generator (the game's stream unmoved); no spin draw at `spinSd` 0; `replay.js`'s `cellOf` clamp. **Tests changed: accepted** (`bridge.test.js` pins `spinSd` 0, beside the other pins; still exact). Checksum 684dbc32 → 4952d857 (the new draws), as named.
+- **R2.3c3 goes on:** runs 4.25 / 4.30 / 4.21 are under the band, so the named hold applies: `SWING.offLoss` alone, back into 4.3–4.6 with the mean near 4.4. Then the ladders and the drift guard.
+  - Report the non-HR hits and total bases in the field replay, before and after.
+  - HR may rise with the hold. If it leaves 1.07–1.21, stop and report; don't add a lever.
