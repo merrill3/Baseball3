@@ -123,9 +123,9 @@ async function measure(dir) {
   const E3 = { eff: B3a.effort(D, rng), ts: B3a.twoStrike(D, rng), acr: B3a.across(tab, ys, rng) };
   // B4: tendencies
   const X4 = await B4.collect(dir), V4 = B4.values(tab, X4, dir);
-  const bctl = {}; // R2.2f: each hitter's Bat Control (the display rollup, B3.ratings.batControl)
+  const bctl = {}, BC = require('./lib/load').loadCore(); // R2.2f: each hitter's Bat Control (the display rollup, B3.ratings.batControl)
   const speed = {}; // the engine's sprint stand-in: each hitter's Speed rating (players-YYYY.json)
-  for (const y of ys) { const f = path.join(dir, 'players-' + y + '.json'); if (!fs.existsSync(f)) continue; const P = JSON.parse(fs.readFileSync(f, 'utf8')).players; speed[y] = {}; bctl[y] = {}; for (const id in P) { speed[y][id.replace(/^p/, '')] = P[id].ratings ? P[id].ratings.speed : NaN; bctl[y][id.replace(/^p/, '')] = P[id].ratings ? B3.ratings.batControl({ ratings: P[id].ratings }) : NaN; } }
+  for (const y of ys) { const f = path.join(dir, 'players-' + y + '.json'); if (!fs.existsSync(f)) continue; const P = JSON.parse(fs.readFileSync(f, 'utf8')).players; speed[y] = {}; bctl[y] = {}; for (const id in P) { speed[y][id.replace(/^p/, '')] = P[id].ratings ? P[id].ratings.speed : NaN; bctl[y][id.replace(/^p/, '')] = P[id].ratings ? BC.ratings.batControl({ ratings: P[id].ratings }) : NaN; } }
   // R2.2d2: the league's balls in play, exit speed by batted-ball type and by launch-angle band, and the launch angle's top
   const lg = { bands: LA_BANDS.map(() => ({ n: 0, ev: 0 })), types: {}, la: [] };
   await cache.each(dir, (r) => {
