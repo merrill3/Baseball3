@@ -9,11 +9,15 @@
 // engine text's shape (p5 / p25 / p50 / p75 / p95 / width for a percentile row, est / lo / hi for an interval, value for a
 // single number; v1, v2 ... otherwise) plus n.
 //
-// The noise band (Claude's defaults, R2.3x): twice the value's spread across the base seeds, the spread being the range
-// (highest less lowest). With three seeds, an engine change that only re-rolls the dice still flags about one value in eleven
-// (a simulation of normal noise: 9%; 3x the range would give 4%, five seeds at 2x 1.4%). A value that is the same on every seed gets the floor instead: 1% of the base value or 0.001,
-// whichever is larger. Ladder values are compared on the base's reference seed (the ladders' gate seed, 1); the league line
-// seed by seed, each against the mean of that seed's base runs. A season's time is the machine's: compare it on the same machine.
+// The noise band: a multiple of the value's spread across the base seeds, the spread being the range (highest less lowest).
+// A value that is the same on every seed gets the floor instead: a share of the base value, or 0.001, whichever is larger.
+// Ladder values are compared on the base's reference seed (the ladders' gate seed, 1); the league line seed by seed, each
+// against the mean of that seed's base runs. A season's time is the machine's: compare it on the same machine.
+// The rule's sizes (R2.3c1 step 0, the architect's review of R2.3x: the reshuffle test flags at most 1% of values):
+// R2.3x's 2x the range and a 1% floor flagged 9.2% of values when the same code ran on seeds the base never played (three
+// reshuffle runs: ladders on seeds 5, 7 and 9, seasons 4-12). 7x the range and a 4% floor flag 0.79% (0.95%, 0.88% and 0.54%
+// run by run), the smallest multiple on half steps, then the smallest whole-percent floor, where the pooled rate and every
+// run's rate stay at or under 1% (Claude's default). `node tools/driftcheck.js reshuffle` re-runs the test.
 'use strict';
 
 const NUM = /-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi;
@@ -25,7 +29,7 @@ const SHAPES = {
   '#': ['value'],
   '# (#)': ['value', 'paren']
 };
-const FLOOR_REL = 0.01, FLOOR_ABS = 0.001, BAND_X = 2;
+const FLOOR_REL = 0.04, FLOOR_ABS = 0.001, BAND_X = 7; // R2.3c1 step 0 (R2.3x had 2 and 0.01)
 const MACHINE = { 'league.seconds': 1 };
 
 // A ladder row's numbers by name, or null when its engine text has none ("not built").
@@ -74,17 +78,22 @@ function makeRun(bat, pitch, seasons) {
   return run;
 }
 
-function band(xs, base) {
+// The band rule: { x, floorRel, floorAbs } (RULE, the default, unless a caller gives another; R2.3c1 step 0 sweeps it).
+const RULE = { x: BAND_X, floorRel: FLOOR_REL, floorAbs: FLOOR_ABS };
+function band(xs, base, rule) {
+  rule = rule || RULE;
   const range = xs.length > 1 ? Math.max.apply(null, xs) - Math.min.apply(null, xs) : 0;
-  return range > 0 ? BAND_X * range : Math.max(FLOOR_REL * Math.abs(base), FLOOR_ABS);
+  return range > 0 ? rule.x * range : Math.max(rule.floorRel * Math.abs(base), rule.floorAbs);
 }
+const ruleText = (rule, refSeed) => 'band = ' + rule.x + ' x the range across the base seeds; a value the same on every seed: max(' + +(rule.floorRel * 100).toFixed(4) + '% of the base, ' + rule.floorAbs + '); ladders on seed ' + refSeed + ', the league line seed by seed';
 
 // The base from several runs of today's engine. bats / pitches: ladder JSONs, one per seed; seasons: seasontest JSONs, any
 // number per seed (repeats where a run isn't deterministic). refSeed: the seed the ladders' gate runs on.
-function makeBase(bats, pitches, seasons, refSeed, note) {
+function makeBase(bats, pitches, seasons, refSeed, note, rule) {
   refSeed = String(refSeed || '1');
+  rule = rule || RULE;
   const values = {}, out = { tool: 'driftbase', version: 1, ref_seed: refSeed, note: note || '',
-    rule: 'band = ' + BAND_X + ' x the range across the base seeds; a value the same on every seed: max(' + FLOOR_REL * 100 + '% of the base, ' + FLOOR_ABS + '); ladders on seed ' + refSeed + ', the league line seed by seed',
+    rule: ruleText(rule, refSeed), band_rule: { x: rule.x, floor_rel: rule.floorRel, floor_abs: rule.floorAbs },
     seeds: {}, values: values, verdicts: {}, text: {}, shape: {}, counts: {} };
   for (const [src, list] of [['bat', bats], ['pitch', pitches]]) {
     if (!list || !list.length) continue;
@@ -99,7 +108,7 @@ function makeBase(bats, pitches, seasons, refSeed, note) {
       const seeds = {};
       for (const s in bySeed) if (bySeed[s].values[key] !== undefined && bySeed[s].shape[key.split('|').slice(0, 2).join('|')] === ref.shape[key.split('|').slice(0, 2).join('|')]) seeds[s] = bySeed[s].values[key];
       const parts = key.split('|');
-      values[key] = { src: src, row: parts[1], field: parts[2], base: ref.values[key], band: band(Object.values(seeds), ref.values[key]), seeds: seeds };
+      values[key] = { src: src, row: parts[1], field: parts[2], base: ref.values[key], band: band(Object.values(seeds), ref.values[key], rule), seeds: seeds };
     }
   }
   if (seasons && seasons.length) {
@@ -113,7 +122,7 @@ function makeBase(bats, pitches, seasons, refSeed, note) {
       const all = [].concat.apply([], Object.values(per[id]));
       for (const seed in per[id]) {
         const xs = per[id][seed], m = xs.reduce((a, b) => a + b, 0) / xs.length;
-        const v = { src: 'season', row: id, field: 'seed ' + seed, base: m, band: band(all, m), seeds: per[id] };
+        const v = { src: 'season', row: id, field: 'seed ' + seed, base: m, band: band(all, m, rule), seeds: per[id] };
         if (MACHINE[id]) v.machine = true;
         values['season' + seed + '|' + id] = v;
       }
@@ -189,6 +198,60 @@ function compare(base, run, names, opts) {
   return res;
 }
 
+// The base with its bands worked out again under another rule, from the seed values it keeps (no re-run).
+function rebanded(base, rule) {
+  const out = Object.assign({}, base, { values: {}, rule: ruleText(rule, base.ref_seed), band_rule: { x: rule.x, floor_rel: rule.floorRel, floor_abs: rule.floorAbs } });
+  for (const key in base.values) {
+    const v = base.values[key], xs = [].concat.apply([], Object.values(v.seeds).map((x) => (Array.isArray(x) ? x : [x])));
+    out.values[key] = Object.assign({}, v, { band: band(xs, v.base, rule) });
+  }
+  return out;
+}
+
+// A run of other seeds relabelled as the base's: its ladders as the reference seed, its seasons in order as the base's season
+// seeds (R2.3c1 step 0: the reshuffle test, a change that only re-rolls the dice, is the same code on seeds the base never played).
+function relabel(base, run) {
+  const out = { tool: 'driftrun', bat: null, pitch: null, seasons: {} };
+  for (const src of ['bat', 'pitch']) {
+    if (!run[src]) continue;
+    const lad = JSON.parse(JSON.stringify(run[src]));
+    if (lad.meta) lad.meta.seed = String(base.ref_seed); else lad.seed = String(base.ref_seed);
+    out[src] = lad;
+  }
+  const mine = Object.keys(run.seasons || {}).sort((a, b) => Number(a) - Number(b)), theirs = (base.seeds.season || []).slice();
+  mine.forEach((s, i) => { if (i < theirs.length) out.seasons[theirs[i]] = run.seasons[s]; });
+  return out;
+}
+
+// The reshuffle test: the share of the base's values that runs of other seeds flag under a rule (the season's time left out:
+// it is the machine's). A row whose shape changed or that went missing flags every value it holds. -> { flagged, total,
+// rate, runs: [{ flagged, total, rate }], kinds: { bat, pitch, season, floor } }
+function reshuffle(base, runs, rule) {
+  const b = rule ? rebanded(base, rule) : base, res = { flagged: 0, total: 0, runs: [], kinds: {} };
+  const kind = (k) => (res.kinds[k] = res.kinds[k] || { flagged: 0, total: 0 });
+  for (const run0 of runs) {
+    const run = relabel(b, run0), r = compare(b, run, [], { skipTime: true, partial: true }), hit = new Set();
+    for (const m of r.moves) if (!m.machine) hit.add(m.key);
+    for (const m of r.missing) for (const k in b.values) if (k === m.key || k.startsWith(m.key + '|')) hit.add(k);
+    for (const m of r.shape) for (const k in b.values) if (k.startsWith(m.row + '|')) hit.add(k);
+    const one = { flagged: 0, total: 0 };
+    for (const k in b.values) {
+      const v = b.values[k];
+      if (v.machine) continue;
+      if (v.src === 'season' ? !run.seasons[k.slice(6, k.indexOf('|'))] : !run[v.src]) continue;
+      const xs = [].concat.apply([], Object.values(v.seeds).map((x) => (Array.isArray(x) ? x : [x])));
+      const flat = Math.max.apply(null, xs) === Math.min.apply(null, xs);
+      for (const kk of [v.src, flat ? 'floor' : null]) if (kk) { kind(kk).total++; if (hit.has(k)) kind(kk).flagged++; }
+      one.total++; if (hit.has(k)) one.flagged++;
+    }
+    one.rate = one.total ? one.flagged / one.total : 0;
+    res.runs.push(one); res.flagged += one.flagged; res.total += one.total;
+  }
+  res.rate = res.total ? res.flagged / res.total : 0;
+  for (const k in res.kinds) res.kinds[k].rate = res.kinds[k].total ? res.kinds[k].flagged / res.kinds[k].total : 0;
+  return res;
+}
+
 const fmt = (x) => (Number.isFinite(x) ? (Math.abs(x) >= 100 ? x.toFixed(1) : Math.abs(x) >= 1 ? x.toFixed(3) : x.toPrecision(3)) : String(x));
 
 function text(res, base, opts) {
@@ -215,4 +278,4 @@ function text(res, base, opts) {
   return L.join('\n');
 }
 
-module.exports = { fields, flatten, makeRun, makeBase, compare, text, band, BAND_X, FLOOR_REL, FLOOR_ABS };
+module.exports = { fields, flatten, makeRun, makeBase, compare, text, band, rebanded, relabel, reshuffle, RULE, BAND_X, FLOOR_REL, FLOOR_ABS };
