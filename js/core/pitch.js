@@ -332,10 +332,15 @@
     // Velocity's exit-speed miss): the fair core narrows by timeFoul x the square of the *when* error's share of missMs. A harder
     // thrower's late swings end as fouls and strikeouts more than as weak balls in play, as in MLB.
     const core = fair * Math.max(0, 1 - S.timeFoul * v * v);
-    const foul = Math.abs(off) > core;
     // R2.2s: the quality offset (quality, above) inside the band the ball landed in; it, not off, sets the contact's quality below.
+    // SWING.qualityBand 'band' (the plan's, built): off decides foul or fair, then maps inside its band. 'contact' (the variant, off by
+    // default; for the architect's review): off maps inside the whole reach [-radius, radius] first and that decides foul or fair too,
+    // so Contact moves whiffs only and the foul share of a hitter's contact is Contact 50's.
     const ef = (two ? S.twoStrike[0] : 1) * Math.max(0.5, 1 + S.effort * z);
-    const offQ = e.sd50 === e.sd ? off : quality(off, e.mean, e.sd * ef, e.sd50 * ef,
+    const whole = S.qualityBand === 'contact' && e.sd50 !== e.sd;
+    const offC = whole ? quality(off, e.mean, e.sd * ef, e.sd50 * ef, -radius, radius) : off;
+    const foul = Math.abs(offC) > core;
+    const offQ = e.sd50 === e.sd ? off : whole ? offC : quality(off, e.mean, e.sd * ef, e.sd50 * ef,
       foul ? (off > 0 ? core : -radius) : -core, foul ? (off > 0 ? radius : -core) : core);
     // Exit speed: bat speed and pitch speed (Savant's most a swing can give), less for an off-center hit and for bad timing.
     const u = offQ / fair;

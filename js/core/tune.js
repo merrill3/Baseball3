@@ -732,6 +732,8 @@
     // squared-up % 0.508 -> 0.261 [0.226], exit speed +0.085 -> -0.031 [-0.041], hard-hit % +0.285 -> +0.026 [-0.175]; at 0.5 squared-up
     // fell to 0.113. Timing's squared-up ladder 20 -> 99 23.1 points wide [MLB 26.7; about 0.7x before]; Contact's zone contact and
     // whiffs unchanged; the hitters' wOBA spread .264-.392 [.265-.373] (was .269-.398).
+    qualityBand: 'band', // R2.2s (plan check item 1): 'band' maps the quality offset inside the band the ball landed in (fair stays fair);
+                       // 'contact' maps it inside the whole reach, so it decides foul or fair too (the variant; pitch.js resolve).
     contactLoss: 0, // R2.2s: retired (the quality offset carries Contact out of the contact quality); was 0.28.
     // (R2.2b note) R2.2b (Claude's default): 0.28, was 0.35: with effort gone a good-contact hitter's balls came off 1.9 mph softer than a
                        // poor one's (pitch.test.js, Contact 70 against 45 at the same timing; it was 1.0 before R2.2b), now about 1.0 again.
