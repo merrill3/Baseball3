@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diamond Dash — Batter Percentile Bars</title>
+  <style>
+    /* ==========================================================================
+       1. LOCKED DARK-MODE DESIGN TOKENS (SHARED ACROSS MOCKUPS 1, 2 & 3)
+       ========================================================================== */
+    :root {
+      --bg-page: #121212;
+      --bg-surface: #191B1F;
+      --bg-track: #23262D;
+      --bg-row-hover: rgba(255, 255, 255, 0.032);
+
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.13);
+
+      --text-primary: #EDEFF2;
+      --text-secondary: #9BA3B0;
+      --text-muted: #6D7584;
+      --text-on-bar: #F8FAFC;
+      --text-outside-pct: #C9D4E6;
+
+      /* Single UI Accent: Pale Ice-Cyan (strictly separate from slate-cobalt bars) */
+      --accent: #8BE0F2;
+      --accent-soft: rgba(139, 224, 242, 0.11);
+      --accent-tint: rgba(139, 224, 242, 0.06);
+      --accent-border: rgba(139, 224, 242, 0.38);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 24px 16px 32px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       2. PLAYER SHEET CARD & COMPACT HEADER
+       ========================================================================== */
+    .sheet-card {
+      width: 100%;
+      max-width: 780px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 20px 24px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .player-identity {
+      padding-left: 11px;
+      border-left: 3px solid var(--accent);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .player-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .archetype-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      background-color: var(--bg-track);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .switch-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .switch-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .switch-btn.is-active {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .switch-btn:focus-visible,
+    .stat-row:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. SHARED 3-COLUMN GRID (LABEL | BAR | VALUE) & SCALE RULER
+       ========================================================================== */
+    .scale-ruler,
+    .stat-row {
+      display: grid;
+      grid-template-columns: 136px 1fr 58px;
+      align-items: center;
+      column-gap: 14px;
+    }
+
+    .scale-ruler {
+      padding: 0 6px 5px;
+    }
+
+    .ruler-track {
+      grid-column: 2 / 3;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .ruler-poor { color: #6B92C7; }
+    .ruler-mid {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--text-muted);
+    }
+    .ruler-great { color: #D4656C; }
+
+    /* ==========================================================================
+       4. ONE-EYE HIERARCHY: HERO ANCHOR + 3 TIGHT CLUSTERS
+       ========================================================================== */
+    .hero-section {
+      padding-bottom: 7px;
+      margin-bottom: 7px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .cluster { margin-top: 8px; }
+    .cluster:first-of-type { margin-top: 0; }
+
+    .cluster-eyebrow {
+      margin: 0 0 2px;
+      padding: 0 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .stat-item {
+      border-radius: 5px;
+      border-left: 2px solid transparent;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .stat-item.is-open {
+      background-color: var(--accent-tint);
+      border-left-color: var(--accent);
+    }
+
+    .stat-row {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      padding: 5px 6px;
+      min-height: 27px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 120ms ease;
+    }
+
+    .stat-row--hero {
+      padding-top: 6px;
+      padding-bottom: 6px;
+      min-height: 30px;
+    }
+
+    .stat-item:not(.is-open) .stat-row:hover {
+      background-color: var(--bg-row-hover);
+    }
+
+    .stat-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-row--hero .stat-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .flip-arrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .stat-value {
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .stat-row--hero .stat-value {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       5. SLIM ARCHITECTURAL BAR GEOMETRY (FLUSH INTEGRATED CAP)
+       ========================================================================== */
+    .bar-track {
+      position: relative;
+      width: 100%;
+      height: 15px;
+      background-color: var(--bg-track);
+      border-radius: 2px 3px 3px 2px;
+      overflow: hidden;
+    }
+
+    .stat-row--hero .bar-track { height: 18px; }
+
+    .bar-tick {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bar-tick--25 { left: 25%; background-color: rgba(255, 255, 255, 0.06); }
+    .bar-tick--50 { left: 50%; width: 0; border-left: 1px dashed rgba(255, 255, 255, 0.24); }
+    .bar-tick--75 { left: 75%; background-color: rgba(255, 255, 255, 0.06); }
+
+    .bar-fill {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      border-radius: 2px 3px 3px 2px;
+      background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+    }
+
+    .bar-pct-in {
+      padding-right: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text-on-bar);
+      user-select: none;
+    }
+
+    .stat-row--hero .bar-pct-in { font-size: 11.5px; }
+
+    .bar-pct-out {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      margin-left: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text-outside-pct);
+      user-select: none;
+      pointer-events: none;
+      transition: left 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stat-row--hero .bar-pct-out { font-size: 11.5px; }
+
+    /* ==========================================================================
+       6. ON-DEMAND INLINE DETAIL PANEL & QUIET FOOTER
+       ========================================================================== */
+    .stat-detail {
+      display: none;
+      padding: 2px 8px 8px 8px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .stat-item.is-open .stat-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .detail-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+      font-size: 11.5px;
+    }
+
+    .detail-val { color: var(--text-primary); font-weight: 600; }
+    .detail-lg { color: var(--text-secondary); }
+    .detail-delta { color: var(--accent); font-weight: 600; }
+    .detail-note { margin: 0; color: var(--text-secondary); font-size: 11px; }
+
+    .sheet-footer {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* ==========================================================================
+       7. MOBILE FULL-BLEED SHEET (<= 480px, TUNED FOR 390x844 ONE-EYE FIT)
+       ========================================================================== */
+    @media (max-width: 480px) {
+      body { padding: 0; background-color: var(--bg-surface); }
+
+      .sheet-card {
+        max-width: none;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        padding: 14px 12px 12px;
+      }
+
+      .sheet-header { flex-wrap: wrap; gap: 8px; padding-bottom: 10px; margin-bottom: 8px; }
+      .player-name { font-size: 16.5px; }
+      .player-subtitle { font-size: 11px; }
+      .switch-btn { font-size: 11px; padding: 4px 9px; }
+
+      .scale-ruler,
+      .stat-row {
+        grid-template-columns: 102px 1fr 46px;
+        column-gap: 8px;
+      }
+
+      .scale-ruler { padding: 0 4px 4px; }
+      .hero-section { padding-bottom: 5px; margin-bottom: 5px; }
+      .cluster { margin-top: 6px; }
+      .cluster-eyebrow { padding: 0 4px; font-size: 9.5px; }
+
+      .stat-row { padding: 4px 4px; min-height: 25px; }
+      .stat-row--hero { padding-top: 5px; padding-bottom: 5px; min-height: 28px; }
+
+      .stat-label, .stat-value { font-size: 11.5px; }
+      .stat-row--hero .stat-label, .stat-row--hero .stat-value { font-size: 12px; }
+      .stat-detail { padding: 2px 6px 7px; }
+      .sheet-footer { margin-top: 8px; padding-top: 8px; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet-card" aria-label="Diamond Dash batter percentile profile">
+    <header class="sheet-header">
+      <div class="player-identity">
+        <h1 class="player-name" id="playerName"></h1>
+        <div class="player-subtitle tabular" id="playerSubtitle"></div>
+      </div>
+      <div class="archetype-switcher" id="playerSwitcher" role="group" aria-label="Switch sample batter"></div>
+    </header>
+
+    <div class="scale-ruler" aria-hidden="true">
+      <div class="ruler-track tabular">
+        <span class="ruler-poor">Poor</span>
+        <span class="ruler-mid">50</span>
+        <span class="ruler-great">Great</span>
+      </div>
+    </div>
+
+    <div id="chartRoot"></div>
+
+    <footer class="sheet-footer">
+      ↓ Lower value = higher percentile · Tap any row for league context
+    </footer>
+  </main>
+
+  <script>
+    const DATA = {
+      statMeta: {
+        xwoba: {
+          label: "xwOBA", unit: "", leagueAvg: 0.314, leagueDisplay: ".314",
+          format: (v) => v.toFixed(3).replace(/^0/, ""),
+          formatDelta: (d) => `${d >= 0 ? "+" : "-"}${Math.abs(d).toFixed(3).replace(/^0/, "")}`,
+          flipped: false,
+          note: "Expected weighted on-base average from batted-ball quality, strikeouts, and walks."
+        },
+        xba: {
+          label: "xBA", unit: "", leagueAvg: 0.246, leagueDisplay: ".246",
+          format: (v) => v.toFixed(3).replace(/^0/, ""),
+          formatDelta: (d) => `${d >= 0 ? "+" : "-"}${Math.abs(d).toFixed(3).replace(/^0/, "")}`,
+          flipped: false,
+          note: "Expected batting average derived from exit velocity and launch angle."
+        },
+        xslg: {
+          label: "xSLG", unit: "", leagueAvg: 0.408, leagueDisplay: ".408",
+          format: (v) => v.toFixed(3).replace(/^0/, ""),
+          formatDelta: (d) => `${d >= 0 ? "+" : "-"}${Math.abs(d).toFixed(3).replace(/^0/, "")}`,
+          flipped: false,
+          note: "Expected slugging percentage reflecting extra-base contact quality."
+        },
+        ev: {
+          label: "Avg Exit Velo", unit: "mph", leagueAvg: 88.5, leagueDisplay: "88.5 mph",
+          format: (v) => v.toFixed(1),
+          formatDelta: (d) => `${d >= 0 ? "+" : ""}${d.toFixed(1)} mph`,
+          flipped: false,
+          note: "Average speed of the ball off the bat across all batted-ball events."
+        },
+        barrel: {
+          label: "Barrel %", unit: "%", leagueAvg: 7.8, leagueDisplay: "7.8%",
+          format: (v) => `${v.toFixed(1)}%`,
+          formatDelta: (d) => `${d >= 0 ? "+" : ""}${d.toFixed(1)} pts`,
+          flipped: false,
+          note: "Share of batted balls struck with ideal exit velocity and launch angle."
+        },
+        hardhit: {
+          label: "Hard-Hit %", unit: "%", leagueAvg: 39.1, leagueDisplay: "39.1%",
+          format: (v) => `${v.toFixed(1)}%`,
+          formatDelta: (d) => `${d >= 0 ? "+" : ""}${d.toFixed(1)} pts`,
+          flipped: false,
+          note: "Share of batted balls leaving the bat at 95 mph or faster."
+        },
+        squaredup: {
+          label: "Squared-Up %", unit: "%", leagueAvg: 24.4, leagueDisplay: "24.4%",
+          format: (v) => `${v.toFixed(1)}%`,
+          formatDelta: (d) => `${d >= 0 ? "+" : ""}${d.toFixed(1)} pts`,
+          flipped: false,
+          note: "Share of swings reaching at least 80% of maximum attainable exit velocity."
+        },
+        k_pct: {
+          label: "K %", unit: "%", leagueAvg: 22.2, leagueDisplay: "22.2%",
+          format: (v) => `${v.toFixed(1)}%`,
+          formatDelta: (d) => `${d >= 0 ? "+" : ""}${d.toFixed(1)} pts`,
+          flipped: true,
+          note: "Strikeout rate per plate appearance; flipped scale where lower values rank higher."
+        },
+        bb_pct: {
+          label: "BB %", unit: "%", leagueAvg: 8.4, leagueDisplay: "8.4%",
+          format: (v) => `${v.toFixed(1)}%`,
+          formatDelta: (d) => `${d >= 0 ? "+" : ""}${d.toFixed(1)} pts`,
+          flipped: false,
+          note: "Walk rate per plate appearance."
+        },
+        whiff_pct: {
+          label: "Whiff %", unit: "%", leagueAvg: 25.0, leagueDisplay: "25.0%",
+          format: (v) => `${v.toFixed(1)}%`,
+          formatDelta: (d) => `${d >= 0 ? "+" : ""}${d.toFixed(1)} pts`,
+          flipped: true,
+          note: "Swings and misses divided by total swings; flipped scale where lower values rank higher."
+        },
+        chase_pct: {
+          label: "Chase %", unit: "%", leagueAvg: 28.5, leagueDisplay: "28.5%",
+          format: (v) => `${v.toFixed(1)}%`,
+          formatDelta: (d) => `${d >= 0 ? "+" : ""}${d.toFixed(1)} pts`,
+          flipped: true,
+          note: "Swing rate on pitches outside the strike zone; flipped scale where lower values rank higher."
+        },
+        sprint: {
+          label: "Sprint Speed", unit: "ft/s", leagueAvg: 27.2, leagueDisplay: "27.2 ft/s",
+          format: (v) => v.toFixed(1),
+          formatDelta: (d) => `${d >= 0 ? "+" : ""}${d.toFixed(1)} ft/s`,
+          flipped: false,
+          note: "Peak running speed measured in feet per second on competitive baserunning plays."
+        }
+      },
+
+      clusters: [
+        { title: "Contact Quality", keys: ["xba", "xslg", "ev", "barrel", "hardhit", "squaredup"] },
+        { title: "Plate Discipline", keys: ["k_pct", "bb_pct", "whiff_pct", "chase_pct"] },
+        { title: "Athleticism", keys: ["sprint"] }
+      ],
+
+      players: [
+        {
+          id: "hollis",
+          name: "Devon Hollis",
+          shortName: "D. Hollis",
+          subtitle: "RHB · RF · Harbor City Pelicans · 412 PA",
+          stats: {
+            xwoba:     { raw: 0.376, pct: 94 },
+            xba:       { raw: 0.258, pct: 58 },
+            xslg:      { raw: 0.548, pct: 96 },
+            ev:        { raw: 93.4,  pct: 95 },
+            barrel:    { raw: 16.8,  pct: 97 },
+            hardhit:   { raw: 51.2,  pct: 93 },
+            squaredup: { raw: 21.4,  pct: 26 },
+            k_pct:     { raw: 29.8,  pct: 11 },
+            bb_pct:    { raw: 11.4,  pct: 81 },
+            whiff_pct: { raw: 34.6,  pct: 8  },
+            chase_pct: { raw: 33.9,  pct: 19 },
+            sprint:    { raw: 27.1,  pct: 48 }
+          }
+        },
+        {
+          id: "ren",
+          name: "Taro Ren",
+          shortName: "T. Ren",
+          subtitle: "SHB · CF · Silverlake Owls · 428 PA",
+          stats: {
+            xwoba:     { raw: 0.338, pct: 71 },
+            xba:       { raw: 0.296, pct: 95 },
+            xslg:      { raw: 0.394, pct: 36 },
+            ev:        { raw: 85.6,  pct: 12 },
+            barrel:    { raw: 3.1,   pct: 9  },
+            hardhit:   { raw: 28.4,  pct: 11 },
+            squaredup: { raw: 36.2,  pct: 96 },
+            k_pct:     { raw: 10.6,  pct: 97 },
+            bb_pct:    { raw: 8.4,   pct: 51 },
+            whiff_pct: { raw: 13.8,  pct: 96 },
+            chase_pct: { raw: 21.5,  pct: 88 },
+            sprint:    { raw: 29.9,  pct: 98 }
+          }
+        }
+      ]
+    };
+
+    const COLOR_STOPS = [
+      { pct: 1,  rgb: [40, 82, 140] },
+      { pct: 25, rgb: [59, 96, 140] },
+      { pct: 50, rgb: [82, 90, 102] },
+      { pct: 75, rgb: [166, 68, 74] },
+      { pct: 99, rgb: [206, 56, 66] }
+    ];
+
+    function getPercentileColor(pct) {
+      const clamped = Math.max(1, Math.min(99, pct));
+      for (let i = 0; i < COLOR_STOPS.length - 1; i++) {
+        const a = COLOR_STOPS[i];
+        const b = COLOR_STOPS[i + 1];
+        if (clamped >= a.pct && clamped <= b.pct) {
+          const t = (clamped - a.pct) / (b.pct - a.pct);
+          const r = Math.round(a.rgb[0] + (b.rgb[0] - a.rgb[0]) * t);
+          const g = Math.round(a.rgb[1] + (b.rgb[1] - a.rgb[1]) * t);
+          const bl = Math.round(a.rgb[2] + (b.rgb[2] - a.rgb[2]) * t);
+          return `rgb(${r}, ${g}, ${bl})`;
+        }
+      }
+      return "rgb(82, 90, 102)";
+    }
+
+    function formatOrdinal(n) {
+      const mod100 = n % 100;
+      if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+      switch (n % 10) {
+        case 1: return `${n}st`;
+        case 2: return `${n}nd`;
+        case 3: return `${n}rd`;
+        default: return `${n}th`;
+      }
+    }
+
+    function formatFullValue(meta, raw) {
+      const base = meta.format(raw);
+      if (!meta.unit || meta.unit === "%") return base;
+      return `${base} ${meta.unit}`;
+    }
+
+    const state = {
+      activePlayerId: DATA.players[0].id,
+      openStatKey: null
+    };
+
+    const els = {
+      playerName: document.getElementById("playerName"),
+      playerSubtitle: document.getElementById("playerSubtitle"),
+      playerSwitcher: document.getElementById("playerSwitcher"),
+      chartRoot: document.getElementById("chartRoot")
+    };
+
+    function getActivePlayer() {
+      return DATA.players.find((p) => p.id === state.activePlayerId) || DATA.players[0];
+    }
+
+    function renderSwitcher() {
+      els.playerSwitcher.innerHTML = "";
+      DATA.players.forEach((player) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = player.id === state.activePlayerId;
+        btn.className = `switch-btn${isActive ? " is-active" : ""}`;
+        btn.textContent = player.shortName;
+        btn.setAttribute("aria-pressed", String(isActive));
+        btn.addEventListener("click", () => {
+          if (state.activePlayerId === player.id) return;
+          state.activePlayerId = player.id;
+          state.openStatKey = null;
+          render();
+        });
+        els.playerSwitcher.appendChild(btn);
+      });
+    }
+
+    function buildStatItem(statKey, entry, isHero) {
+      const meta = DATA.statMeta[statKey];
+      const color = getPercentileColor(entry.pct);
+      const isNarrow = entry.pct < 14;
+      const isOpen = state.openStatKey === statKey;
+      const detailId = `detail-${statKey}`;
+
+      const rowValue = meta.format(entry.raw);
+      const fullValue = formatFullValue(meta, entry.raw);
+      const delta = entry.raw - meta.leagueAvg;
+      const deltaDisplay = meta.formatDelta(delta);
+
+      const item = document.createElement("div");
+      item.className = `stat-item${isOpen ? " is-open" : ""}`;
+      item.dataset.statKey = statKey;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `stat-row${isHero ? " stat-row--hero" : ""}`;
+      btn.setAttribute("aria-expanded", String(isOpen));
+      btn.setAttribute("aria-controls", detailId);
+      btn.setAttribute(
+        "aria-label",
+        `${meta.label}: ${fullValue}, ${formatOrdinal(entry.pct)} percentile${meta.flipped ? ", lower value ranks higher" : ""}`
+      );
+
+      const pctHtml = isNarrow
+        ? `<span class="bar-pct-out tabular" style="left:${entry.pct}%;">${entry.pct}</span>`
+        : `<span class="bar-pct-in tabular">${entry.pct}</span>`;
+
+      btn.innerHTML = `
+        <span class="stat-label">
+          <span>${meta.label}</span>
+          ${meta.flipped ? `<span class="flip-arrow" aria-hidden="true">↓</span>` : ""}
+        </span>
+        <span class="bar-track">
+          <span class="bar-tick bar-tick--25" aria-hidden="true"></span>
+          <span class="bar-tick bar-tick--50" aria-hidden="true"></span>
+          <span class="bar-tick bar-tick--75" aria-hidden="true"></span>
+          <span class="bar-fill" style="width:${entry.pct}%; background-color:${color};">
+            ${isNarrow ? "" : pctHtml}
+          </span>
+          ${isNarrow ? pctHtml : ""}
+        </span>
+        <span class="stat-value tabular">${rowValue}</span>
+      `;
+
+      const detail = document.createElement("div");
+      detail.className = "stat-detail";
+      detail.id = detailId;
+      detail.innerHTML = `
+        <div class="detail-metrics tabular">
+          <span class="detail-val">Batter: ${fullValue}</span>
+          <span class="detail-lg">Lg Avg: ${meta.leagueDisplay}</span>
+          <span class="detail-delta">${deltaDisplay} vs Lg</span>
+        </div>
+        <p class="detail-note">${meta.note}</p>
+      `;
+
+      btn.addEventListener("click", () => {
+        state.openStatKey = state.openStatKey === statKey ? null : statKey;
+        syncOpenRows();
+      });
+
+      item.appendChild(btn);
+      item.appendChild(detail);
+      return item;
+    }
+
+    function syncOpenRows() {
+      const items = els.chartRoot.querySelectorAll(".stat-item");
+      items.forEach((item) => {
+        const isOpen = item.dataset.statKey === state.openStatKey;
+        item.classList.toggle("is-open", isOpen);
+        const btn = item.querySelector(".stat-row");
+        if (btn) btn.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    function render() {
+      const player = getActivePlayer();
+      renderSwitcher();
+
+      els.playerName.textContent = player.name;
+      els.playerSubtitle.textContent = player.subtitle;
+      els.chartRoot.innerHTML = "";
+
+      const heroSection = document.createElement("section");
+      heroSection.className = "hero-section";
+      heroSection.setAttribute("aria-label", "Overall expected value");
+      heroSection.appendChild(buildStatItem("xwoba", player.stats.xwoba, true));
+      els.chartRoot.appendChild(heroSection);
+
+      DATA.clusters.forEach((cluster) => {
+        const section = document.createElement("section");
+        section.className = "cluster";
+
+        const heading = document.createElement("h2");
+        heading.className = "cluster-eyebrow";
+        heading.textContent = cluster.title;
+
+        const list = document.createElement("div");
+        list.className = "stat-list";
+        cluster.keys.forEach((key) => {
+          list.appendChild(buildStatItem(key, player.stats[key], false));
+        });
+
+        section.appendChild(heading);
+        section.appendChild(list);
+        els.chartRoot.appendChild(section);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
