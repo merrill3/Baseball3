@@ -1398,3 +1398,8 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - Duet runs Opus medium only, and every packet either measures or ships the architect's named lever.
   - Duet runs the Node gates and ladders; the architect re-runs `test.js`, `gametest.js` and the browser checks.
   - Architectural questions go to the architect, not Duet.
+
+## 210. R2.3 goes on (Dec 13, 2026; the owner: finish R2.3, then a final review and the wrap-up)
+- **R2.3f1 and R2.3f2 added** (`phase2-r23.md` section 2): the infield-hit and liner-doubles fix from 208 (b). f1 measures; f2 ships the named levers and undoes the `offLoss` hold. **f1 checks a replay bias first:** the field part runs every ball with a right-handed batter, so a left-handed batter's shorter run to first is missing from the measured gap.
+- **Order:** f1 → f2 → d1 → d2 → e1 → e2 → e3.
+- 209's hand-off prompt is for a new architect session, not for Duet.
