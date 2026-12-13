@@ -37,6 +37,7 @@ All run on **stacked branches** while the owner is away (architect's rule, relay
 - `node tools/e2e/boot-check.js` and `player-page-check.js` where the container has a browser (R2.1's containers had none: say so, as R2.1 did). R2.2f must run them or say plainly that they wait for the architect.
 - **Commit and push after each step**, not only at the end; the packet's report goes into `state.md` as the next section (167 is this plan; the packets take 168 on, one each, plus a hand-off line inside each). Don't bump the Docs version and don't edit `CLAUDE.md`, `README.md`, `DESIGN.md`, `ARCHITECTURE.md` or `docs/plan.md` (each would need a Docs version bump): write any change they need as proposed text in the packet's `state.md` section for the architect to apply.
 - Label each small decision "Claude's default" in the commit message and in `state.md`.
+- **Test integrity (owner's choice, Dec 13, after R2.2d2's box test and Stamina bars; every later packet plan carries it):** a packet never loosens a test to pass it: no wider tolerance or bar, no catch-all `try`, no bigger sample, no removed assertion, unless the report's section names it under its own heading **"Tests changed"** with the before and after, the evidence (the base code's own result on several seeds) and why it is noise and not a drift; the architect accepts or reverts each. A real drift is reported as a miss, not absorbed.
 
 ### Stop rules (the architect's; any one ends the chain)
 1. A gate fails and can't be fixed cleanly inside the packet's own job.
