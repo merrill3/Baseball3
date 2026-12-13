@@ -1026,9 +1026,15 @@
     boxPer: 0.0345,    // seconds he gains out of the box per ft/s of Speed above RUN.speed (Session 20, Claude's default: fast
                        // runners also burst out quicker; with it home to first falls 0.128 s per ft/s, as Savant's, r -0.88;
                        // acceleration alone gives 0.094)
-    lefty: 0.08,       // seconds a left-handed batter saves to first
+    lefty: 0.12,       // R2.3f2 (the architect's ruling, state.md 212: a measured value, not a fit): 0.12, was 0.08. Seconds a
+                       // left-handed batter saves to first: Savant 2024-2026 sprint times, batters who bat one way only, at the
+                       // same sprint speed a lefty is 0.11-0.125 s quicker (R2.3f1, state.md 211)
     pivot: 0.45,       // seconds for the pivot man to catch and throw on a double play
-    onRun: 0.02,       // seconds an infielder adds to his catch-to-throw per foot he ran to a ground ball (Session 20, Claude's
+    onRun: 0.036,      // R2.3f2 (the architect's named lever, state.md 212; the value Claude's default, fitted): 0.036, was 0.02 (x1.80):
+                       // fitted on tools/replay.js's soft grounders (under 90 mph, under 10 degrees; every 2024-2026 ball in
+                       // audit-cache-v2, Denver out, each with its batter's side, common random numbers) to MLB's in-park hits
+                       // (the group's gap -.0125 -> 0 with BALL.lefty 0.12). Session 20:
+                       // seconds an infielder adds to his catch-to-throw per foot he ran to a ground ball (Session 20, Claude's
                        // default: he sets his feet before he throws), fitted with the catch-to-throw in POS so infield hits
                        // (FanGraphs 2024-2025: 0.71-0.72 a team-game, bunt hits included) and grounded-into double plays
                        // (0.64-0.67) come out as MLB's
