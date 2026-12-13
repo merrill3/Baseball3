@@ -867,9 +867,18 @@
     // hitters' average launch angle sit about 4.5 degrees from the median), degrees of spray toward his pull side
     // (real: +0.8 pull points per degree of launch angle), and the share of his *where* spread added (taken off for
     // Ground-ball): the counterweight that keeps it about value-neutral (real: +0.19 whiff points per degree).
+    // R2.2e (continuous, per SD of Swing Path from 50; owner's choice Dec 11: "Lift slightly better", sized to MLB; the sizes
+    // Claude's defaults): the bridge was the buckets' sizes / THIRDS (3.7 -> 2.87, pull 5 -> 3.88, pathSd [0.0271, 0.0155]), which
+    // played as the buckets did but made +1 SD of mean LA worth only 0.35 runs a degree [B4 about 0.81: +3.8 runs per 600 PA per
+    // SD of mean LA]. Fit by paired replays (tools/swingpath.js, 1500 games): pathSd [0, 0] 0.70 a degree; [0, -0.02] 0.82 (Lift
+    // would need a smaller *where* spread than Balanced to reach B4, so no real whiff cost); 3.2 with [0, 0.005]: Lift +1 SD
+    // +1.57 runs (+4.2 deg), Ground-ball -1 SD -4.23 runs (-4.4 deg), about 0.67 a degree, 3.1 runs per MLB SD [3.79, CI
+    // 1.86-5.81]; the hitters' mean LA 5th-95th 6.8-20.8 deg [B1 5.6-21.0]. Lift keeps a whiff cost (smaller than MLB's
+    // +0.19 points a degree) and its pop-ups. pathPull stays at the bridge: 7.75 or 11.6 turned Lift's worth negative (pulled
+    // grounders go foul, strikeouts rise), so the pull ladder's width stays a miss for a later packet.
     pathLA: 3.2,
     pathPull: 5 / THIRDS,
-    pathSd: [0, 0.005], // [share taken off per unit of Ground-ball, share added per unit of Lift]
+    pathSd: [0, 0.005], // [share taken off per SD of Ground-ball, share added per SD of Lift]
     foulLine: 45       // the foul lines, degrees from straightaway center
   };
 
