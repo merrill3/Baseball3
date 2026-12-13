@@ -71,4 +71,4 @@ The player page's order is the pillars' (section 4, owner's choice): who the pla
 3. **The Savant views are in M4a's core** (owner's choice).
 4. **The Spin Lab is kept** (owner's choice; section 4a, in Player Development).
 5. **Location dots are colored circles**, no shapes; it needn't work in grayscale (owner's choice).
-6. **The spin split bar and the movement chart must agree** (owner's choice): parked for a Duet tuning session, then R2.4 (`docs/design/savant-proto/README.md`).
+6. **The spin split bar and the movement chart must agree** (owner's choice): parked for a Duet tuning session, then R2.4 (`docs/design/savant-proto/README.md`). ⚠️ **The proposed fix (suggested, for R2.4's plan; backlog 19): movement built as spin + seams**, the bar showing the spin and the chart spin plus a labeled seam arrow, so they always agree.
