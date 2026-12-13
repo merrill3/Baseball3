@@ -733,7 +733,7 @@
                        // His hardest swing: batSd x this above his average (step 1.5: Raw Power is a ceiling; Statcast's
                        // hardest-hit balls stop near 110 mph for an average bat)
     plateShare: 0.9,   // pitch speed at the plate as a share of release speed
-    offLoss: 0.30,     // R2.3c3 (the architect's named hold, temporary: R2.3d re-levels; 0.30 Claude's default): 0.30, was 0.34, after the new
+    offLoss: 0.34,     // R2.3f2 (the architect's ruling, state.md 212): back to 0.34, c3's hold undone. R2.3c3 (the architect's named hold, temporary: R2.3d re-levels; 0.30 Claude's default): 0.30, was 0.34, after the new
                        // flight (seeds 1-3 4.25 / 4.30 / 4.21 -> 4.34 / 4.43 / 4.37; 0.28 gave 4.40 on seed 1). R2.2e (Claude's default, the runs hold): 0.34, was 0.36 (the contact,barrel link at -0.1 took about 0.07 runs; seeds 1-3 4.28-4.33 -> 4.35-4.39). R2.2b: 0.36, was 0.37, with bar.loss 0.135. Exit speed lost at the glancing edge (scales with the *where* error to offPow; step 1.5, was 0.42
                        // with a square; Session 22, was 0.45: with foulBack's wider fair core; Session 23, was 0.485: with SWING.bar)
     offPow: 2.25,      // R2.2d (Claude's default, the architect's targets: home runs 1.07-1.21 a team-game, average near .245): 2.25, was
@@ -1026,9 +1026,15 @@
     boxPer: 0.0345,    // seconds he gains out of the box per ft/s of Speed above RUN.speed (Session 20, Claude's default: fast
                        // runners also burst out quicker; with it home to first falls 0.128 s per ft/s, as Savant's, r -0.88;
                        // acceleration alone gives 0.094)
-    lefty: 0.08,       // seconds a left-handed batter saves to first
+    lefty: 0.12,       // R2.3f2 (the architect's ruling, state.md 212: a measured value, not a fit): 0.12, was 0.08. Seconds a
+                       // left-handed batter saves to first: Savant 2024-2026 sprint times, batters who bat one way only, at the
+                       // same sprint speed a lefty is 0.11-0.125 s quicker (R2.3f1, state.md 211)
     pivot: 0.45,       // seconds for the pivot man to catch and throw on a double play
-    onRun: 0.02,       // seconds an infielder adds to his catch-to-throw per foot he ran to a ground ball (Session 20, Claude's
+    onRun: 0.036,      // R2.3f2 (the architect's named lever, state.md 212; the value Claude's default, fitted): 0.036, was 0.02 (x1.80):
+                       // fitted on tools/replay.js's soft grounders (under 90 mph, under 10 degrees; every 2024-2026 ball in
+                       // audit-cache-v2, Denver out, each with its batter's side, common random numbers) to MLB's in-park hits
+                       // (the group's gap -.0125 -> 0 with BALL.lefty 0.12). Session 20:
+                       // seconds an infielder adds to his catch-to-throw per foot he ran to a ground ball (Session 20, Claude's
                        // default: he sets his feet before he throws), fitted with the catch-to-throw in POS so infield hits
                        // (FanGraphs 2024-2025: 0.71-0.72 a team-game, bunt hits included) and grounded-into double plays
                        // (0.64-0.67) come out as MLB's
