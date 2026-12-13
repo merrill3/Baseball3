@@ -378,13 +378,15 @@ module.exports = function (t) {
 
   t.test('tendencies map to the hooks; bad ratings, Mastery, shapes and tendencies are refused', () => {
     const B3 = loadCore();
-    // R2.0b: the tendencies are 1-99, read through today's buckets (RATE.bucket: 41 or under -1, 59 or over 1).
+    // R2.0b: the tendencies are 1-99; R2.2e reads them continuously, in SDs of the draw from 50 (RATE.tend.sd 12.2).
     const agg = (v) => B3.ratings.inputs(hitter({}, { tendencies: { aggressiveness: v } })).bat.aggressiveness;
-    assert.deepStrictEqual([1, 41, 42, 50, 58, 59, 99].map(agg), [-1, -1, 0, 0, 0, 1, 1]);
-    // Swing path (owner's choice, Session 11): Ground-ball -1, Level 0, Lift 1.
-    assert.strictEqual(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 70 } })).bat.swingPath, 1);
-    assert.strictEqual(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 30 } })).bat.swingPath, -1);
+    [1, 41, 50, 59, 99].forEach((v) => near(agg(v), (v - 50) / 12.2, 1e-12, 'Aggressiveness ' + v));
+    // Swing path (owner's choice, Session 11): Ground-ball below 0, Level 0, Lift above.
+    near(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 70 } })).bat.swingPath, 20 / 12.2, 1e-12, 'Lift 70');
+    near(B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 30 } })).bat.swingPath, -20 / 12.2, 1e-12, 'Ground-ball 30');
     assert.strictEqual(B3.ratings.inputs(hitter({})).bat.swingPath, 0);
+    // The words (tools only): the old buckets, 41 or under -1, 59 or over 1.
+    assert.deepStrictEqual([1, 41, 42, 50, 58, 59, 99].map(B3.ratings.bucket), [-1, -1, 0, 0, 0, 1, 1]);
     // Aim is retired (R2.0b): pit.aim stays Balanced; Zone Intent has no hook yet. Arm Slot sets the release (R2.1b): low is sidearm,
     // a lower and wider release.
     const pa = B3.ratings.inputs(pitcher({}, { tendencies: { zoneIntent: 90 } })), pb = B3.ratings.inputs(pitcher({}));

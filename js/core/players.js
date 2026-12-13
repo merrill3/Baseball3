@@ -46,8 +46,11 @@
     // size (owner's choice, spec 6.5).
     // R2.2s (owner's choice, Dec 12: the Contact / Barrel split; plan check item 5): the links were Contact's, so they move from Barrel to
     // Contact; one new link, contact,barrel, is the draw's correlation between the two (Claude's default, sized so the hitters' r of zone
-    // contact with squared-up, bat speed held, lands near MLB's 0.12; R2.4 fits the joint distribution).
-    hitLinks: { 'contact,rawPower': -0.5, 'contact,discipline': -0.35, 'contact,vision': -0.4, 'rawPower,discipline': 0.3, 'contact,barrel': 0.2 },
+    // contact with squared-up, bat speed held, lands near MLB's 0.12; R2.4 fits the joint distribution). R2.2e (the architect's R2.2s
+    // tails, Claude's default): -0.1, was 0.2, fitted on squared-up per fair ball (MLB's held r -0.16): one season each, link 0.2 / 0 /
+    // -0.1 / -0.2 gave 0.20 / 0.06 / -0.04 / -0.02 (n about 340, +-0.05); the floor is Contact's share of the *when* error, which costs
+    // exit speed (SWING.timeLoss). G-SQ's residual 0.38 -> 0.45 [0.51].
+    hitLinks: { 'contact,rawPower': -0.5, 'contact,discipline': -0.35, 'contact,vision': -0.4, 'rawPower,discipline': 0.3, 'contact,barrel': -0.1 },
     stuffCommand: -0.2,  // Command against his stuff, his Velocity and grades together (owner's choice, Session 19; size Claude's)
     // His grades against his Velocity (Session 31, Claude's default under the owner's Session 19 rule, pitchers' traits linked as
     // MLB's go together): a soft-tosser sticks in the majors only with better pitches, which is why MLB's strikeouts rise

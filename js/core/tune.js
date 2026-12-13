@@ -17,6 +17,11 @@
   'use strict';
   const B3 = root.B3 = root.B3 || {};
 
+  // R2.2e (the bridge, Claude's default): Aggressiveness and Swing Path are read continuously, in SDs of the draw from 50
+  // ((v - 50) / RATE.tend.sd). Their hooks were sized per bucket step (-1 / 0 / 1); THIRDS is the mean of the outer thirds' z (a
+  // 50 +- 12.2 draw, rounded, at or over 59: 1.29), so each old size / THIRDS plays a league of the old thirds as before.
+  const THIRDS = 1.29;
+
   // ---- Rating hooks: placeholder inputs ----
 
   // Hitting (DESIGN.md section 10: each input names the rating whose job it is).
@@ -62,8 +67,8 @@
     judgeSd: 0.4,      // Discipline: feet of noise in judging where a pitch will cross, for swing or take (Session 12, was
                        // 0.45: MLB hitters chase fastballs off the plate 24.8% of the time)
     judgeLean: 0.1,    // Discipline: feet he leans toward seeing a ball as a strike (the CPU's swing choice)
-    aggressiveness: 0, // tendency (-1 Patient, 0 Balanced, 1 Aggressive; from R2.0b the bucket of a 1-99 tendency): the CPU's swing choice
-    swingPath: 0       // tendency (-1 Ground-ball, 0 Level, 1 Lift; owner's choice, Session 11; from R2.0b the bucket of a 1-99 tendency): his swing's tilt
+    aggressiveness: 0, // tendency (from R2.2e SDs from 50, Patient below 0, Aggressive above; R2.0b-R2.2d the bucket -1 / 0 / 1): the CPU's swing choice
+    swingPath: 0       // tendency (from R2.2e SDs from 50, Ground-ball below 0, Lift above; owner's choice, Session 11; R2.0b-R2.2d the bucket): his swing's tilt
   };
 
   // Pitching. Grades and shapes are per pitch type: { FF: 1.1, SL: 0.9 }; a missing type is average.
@@ -321,7 +326,10 @@
     // Path are stored 1-99 (50 Balanced / Level) and read -1 at or under low (Patient, Ground-ball), 1 at or over high
     // (Aggressive, Lift), else 0, until R2.2 reads them continuously. 41 and 59 cut a 50 +- 12.2 draw (rounded) 24 : 51 : 24,
     // the old 1 : 2 : 1 mix. (The tendencies were the bucket words until R2.0b; Aim, the third, is retired.)
-    bucket: { low: 41, high: 59 }
+    bucket: { low: 41, high: 59 },
+    // R2.2e: the engine reads the tendencies continuously, (v - 50) / sd (GEN.sd's 12.2: one SD of the draw); `bucket` above
+    // stays only for the words in the tools (genleague.js) and tests.
+    tend: { sd: 12.2 }
   };
 
   // ---- Physics and rules numbers ----
@@ -857,9 +865,9 @@
     // hitters' average launch angle sit about 4.5 degrees from the median), degrees of spray toward his pull side
     // (real: +0.8 pull points per degree of launch angle), and the share of his *where* spread added (taken off for
     // Ground-ball): the counterweight that keeps it about value-neutral (real: +0.19 whiff points per degree).
-    pathLA: 3.7,
-    pathPull: 5,
-    pathSd: [0.035, 0.02], // [share taken off per unit of Ground-ball, share added per unit of Lift]
+    pathLA: 3.7 / THIRDS,
+    pathPull: 5 / THIRDS,
+    pathSd: [0.035 / THIRDS, 0.02 / THIRDS], // [share taken off per unit of Ground-ball, share added per unit of Lift]
     foulLine: 45       // the foul lines, degrees from straightaway center
   };
 
@@ -1077,7 +1085,7 @@
       // the zone (tools/ratingstats.js, the population check's swing curves by thirds of hitters).
       // Session 18: two strikes 0.04 ft looser (was 0.15 / 0.15 / 0.13 / 0.1), with twoSd and the two-strike takes (below).
       line: [[-0.07, 0.01, 0.19], [-0.07, 0.04, 0.19], [-0.08, -0.02, 0.17], [-0.3, -0.05, 0.14]],
-      agg: [0.05, 0.04, 0.015], // feet the line moves out per step of Aggressiveness, by strikes, for an average
+      agg: [0.05 / THIRDS, 0.04 / THIRDS, 0.015 / THIRDS], // feet the line moves out per step of Aggressiveness, by strikes, for an average
                            // lean (judgeLean); in proportion to his own lean (Session 15: x 0.5, so the tendency stays about
                            // value-neutral with the fitted takes: each chase costs more than a first-pitch take)
       // Chance he takes all the way, whatever the pitch looks like, by balls and strikes.
@@ -1089,7 +1097,7 @@
       // Session 22: with two strikes 0.009 (was 0.02; the level fit, SWING.attack): strikeouts looking 25.6% of strikeouts on rated
       // teams, now 23.6 [MLB 2024 23.7].
       take: [[0.44, 0.1, 0.009], [0.22, 0.1, 0.009], [0.25, 0.03, 0.009], [0.8, 0.1, 0.009]],
-      aggTake: 0.45,       // share of those takes an Aggressive hitter skips (a Patient one adds): he judges
+      aggTake: 0.45 / THIRDS,       // share of those takes an Aggressive hitter skips (a Patient one adds): he judges
                            // more pitches himself, which pays off with good Discipline (owner's choice). Session 15:
                            // was 0.6 (Aggressive moved zone swing 2x as much as chase; MLB's overall swing moves both alike)
       // With two strikes he commits sooner to protect the plate, so he judges where the pitch will cross more roughly: feet of
