@@ -951,3 +951,11 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   3. The thread ran as Opus, not Sonnet. Noted; no effect.
 - **The review rule changed (owner's choice, Dec 13):** Duet runs the Node gates and both ladders. The architect re-runs `test.js`, `gametest.js` and the browser checks, and a ladder only when a number looks off (`phase2-r23.md` section 2).
 - **Next:** the architect dispatches sc2024–sc2026 and publishes v2; Duet runs R2.3b meanwhile.
+
+## 193. The packets split for Opus medium (Dec 13, 2026; the architect; owner's choice)
+- **The owner's rule:** split the Opus-high packets into smaller Opus-medium ones that Duet can run, even at many more packets and reviews.
+- **Built into `phase2-r23.md` section 2 ("The split"):** R2.3c becomes c1–c3, R2.3d becomes d1–d3, R2.3e becomes e1–e3.
+  - Each packet either measures and reports, or ships settings the architect named, with one lever at most.
+  - Every choice between levers is the architect's, made at review.
+- **Costs, said plainly:** about twice as many relays for the owner. Some fits (the launch shift) become a sweep and then a ship, not one search; the sweep is coarser, but the architect sees the whole surface first.
+- **No fatal flaw found.**

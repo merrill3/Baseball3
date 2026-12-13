@@ -42,6 +42,23 @@ Stacked branches, one at a time: `claude/r23a-fetch` from `claude/optimistic-rub
 | **R2.3d Launch from contact quality; `PIT.soft` retired** | **Opus, high** | c | 180's launch shift on the new flight, soft out, the runs re-levelled, G-SQ worth, fair-ball held r |
 | **R2.3e The pull width and the strikeout spread** | **Opus, high** | d | 187's items 2 and 5 |
 
+### The split: no Opus-high packets (owner's choice, Dec 13)
+The owner's rule: split the Opus-high packets into smaller Opus-medium ones that Duet can run, even if there are many more packets and reviews. The split puts **every judgement call with the architect**. A packet either measures and reports (no tuning shipped), or it ships settings the architect named, with one lever at most. A medium packet never picks between levers. If it would have to, that's stop rule 3. The detail under R2.3c–e below still holds. This table says which packet does which part (each one from the merged head of the one before; Opus medium unless marked):
+
+| Packet | Does | Ships to `tune.js` |
+|---|---|---|
+| **R2.3c1 v2 parity** (Sonnet medium) | c's step 1: rows per day and shared cells against v1, v2's manifests committed | nothing |
+| **R2.3c2 the flight fit** | c's step 2: `tools/flightfit.js` and the fit; the report (rms, cells, HR, held-out, per-year factors) | nothing: the constants are proposed |
+| **R2.3c3 ship the flight** | c's steps 4–5 with the architect's chosen constants: field replay, `parks.js`, the league; a run hold only on the lever the architect names | the flight constants (+ the named hold) |
+| **R2.3d1 `PIT.soft` retired** | d's soft part: delete the key, then re-level with the squared-up exit-speed lever alone; G-SQ worth, fair-ball held r, G-SOFT row | soft gone, one lever |
+| **R2.3d2 the launch sweep** | 180's launch settings on the new flight, as a sweep: shift share 0 / 0.25 / 0.5 / 0.75 / 1, each with the runs, HR, shares, EV by band, G-SQ worth, stars; and at each, the hold that `offLoss` alone and `contactSd` alone would need | nothing: a table |
+| **R2.3d3 ship the launch** | the point and the hold the architect picks from d2's table; gates and ladders | the named settings |
+| **R2.3e1 diagnose** (Sonnet medium) | where the pull spread narrows (foul pulled grounders, `sprayNoise`, per-hitter spray), and whether the K offset is the league's level or Contact's spread | nothing |
+| **R2.3e2 the pull fix** | the lever the architect names from e1 | one lever |
+| **R2.3e3 the strikeout fix** | the lever the architect names from e1 | one lever |
+
+**Interim runs:** a measuring packet doesn't hold the runs. A shipping packet holds them only with the lever it was given. If they still leave 4.3–4.6, it reports and stops, and doesn't add a lever. The second half is split the same way when it is planned: a measuring packet before every mechanism, and the mechanism written out in the packet so a medium run only builds it.
+
 ### The gates (every packet; carried from `phase2-r22.md`, the architect's rules)
 - `node tools/test.js` (all tests passed); `node tools/gametest.js 1000 7` (all checks passed); `node tools/seasontest.js` for seeds 1, 2 and 3, each **under 90 s** (owner's choice). **The league's runs 4.3–4.6 a team-game on each seed, the mean near 4.4**; HR 1.07–1.21.
 - `node tools/batladder.js --links=both` and `node tools/pitchladder.js` **before and after** (the base: `tools/lib/audit/batladder/r22f-after.json`, 48 / 25 / 5; pitch 112 / 20 / 8 on seed 1). Every pass → miss flip gets a line saying which row and why.
