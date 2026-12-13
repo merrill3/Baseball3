@@ -1499,3 +1499,77 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - `onRun` fitted on the replay's soft grounders (under 90 mph, under 10°) to real in-park hits, with `lefty` 0.12.
   - Then `SWING.offLoss` back to 0.34. If the runs leave 4.3–4.6, `offLoss` alone holds them.
   - **Report:** infield hits per team-game against MLB's (from cache v2: singles fielded by the pitcher or an infielder, `hit_location` 1–6, if the cache has it; else say so), hard grounders' hits, the exit speed (p50), the G-SQ residual and the batter rows.
+
+## 213. R2.3f2 shipped: the race to first (`onRun`), `lefty` 0.12 and `offLoss` back to 0.34 (Dec 13, 2026; branch `claude/r23f2-infield` from `claude/optimistic-rubin-5osy34` at `6f9bb64`; a Duet thread session, Opus)
+- **Result:** `BALL.onRun` **0.02 → 0.036** (fitted, ×1.80) and `BALL.lefty` **0.08 → 0.12** close the soft grounders' in-park hits gap (−.0125 → +.0003 on the replay). `SWING.offLoss` **0.30 → 0.34** undoes c3's hold. The runs stay inside 4.3–4.6 (**4.57 / 4.53 / 4.55**), so no hold was made, but the mean sits at 4.55, not near 4.4. The exit-speed rows c3's hold had broken come back. Infield hits a team-game are now a little **above** MLB's (0.94 against 0.82–0.84). No stop rule fired.
+- **Step 1, the fit** (`tools/infield.js --part=sweep --jobs=onRun:F`, with `lefty` 0.12; every 2024–2026 ball in cache v2, Denver out, each ball with its batter's side, common random numbers, 1 rep; points in `tools/lib/audit/v2/infield-onrun-r23f2.json`). The base soft-grounder gap (in-park hits, the group's part of the all-ball gap) is −.0125. The move in it by `onRun` factor: ×1.6 +.0089, ×1.75 +.0116, ×1.78 +.0122, ×1.82 +.0129, ×1.85 +.0135, ×1.9 +.0145, ×2.0 +.0165. **×1.80 (0.036) puts it at 0** (Claude's default: interpolated, a round value). Hard grounders move +.0026 at ×1.8; liners +.0003; air balls 0.
+- **The replay after step 1** (`replay.js --part=field`, its own 2 reps, no common random numbers; `offLoss` doesn't reach it), in-park, real / engine, and each group's part of the gap (hits / TB); 211's batter-side numbers before:
+
+  | | real | engine | gap now | gap before (211) |
+  |---|---|---|---|---|
+  | hits, all | .2862 | .2918 | **+.0056** | −.0107 |
+  | TB, all | .3517 | .3664 | **+.0147** | −.0019 |
+  | soft grounders | hits .148 / .149, TB .158 / .150 | | **+.0003 / −.0017** | −.0129 / −.0148 |
+  | hard grounders | hits **.372 / .378**, TB .410 / .428 | | **+.0015 / +.0045** | −.0013 / +.0016 |
+  | liners 10–25° (parked, 212) | hits .612 / .650 | | +.0089 / +.0164 | +.0086 / +.0159 |
+  | bloops | | | −.0028 / −.0026 | −.0028 / −.0027 |
+  | other air balls | | | −.0023 / −.0018 | −.0023 / −.0019 |
+  | right-handed batters, hits | .2853 | .2932 | | |
+  | left-handed batters, hits | .2873 | .2901 | | |
+
+  - Hard grounders end +.0015 hits, as 211 forecast (+.002 to +.004). With the soft-grounder gap closed, the liners' excess (parked) is now the whole in-park gap, so hits and TB on real balls sit above real.
+- **The race on slow rollers after** (`infield.js --part=race`, 75,129 real balls, the engine's 68,881 fair plays):
+  - Hits: real .148, engine **.150** (211: .088). The engine's infield hits **.103** a fair play (**.094** a slow roller, its fouls counted), through the infield .047. Real (hit point within 150 ft of home, a slow roller): **infield hits .091**, through .066. So the engine's infield hits on slow rollers are now about .003–.012 high and its hits through the infield .019 low.
+  - The play at first: catch-to-throw 0.89 → 1.03 s; mean margin for the throw 0.77 → **0.65 s**. Safe at first by fielder: P 8.7 → 17.7 %, C 3.4 → 16.1 %, SS 5.2 → 16.3 %, 3B 5.7 → 12.7 %, 2B 3.5 → 9.4 %, 1B 3.3 → 6.3 %.
+  - The shape is off, though the level is right. Hits by exit speed × spray (real / engine): under 70 mph opposite .234 / .183, **center .089 / .290**, pulled .133 / .148; 70–80 .239 / .131, **center .128 / .245**, pulled .079 / .055; 80–90 .350 / .303, .231 / .180, .124 / .107. Slow tappers up the middle (the pitcher's and catcher's balls, fielded after a 19–21 ft run) are now 2–3× real, and pulled and opposite-field rollers at 70–80 mph stay low.
+- **Infield hits a team-game** (`tools/infieldhits.js`, new; Claude's defaults: the engine's is a single fielded by P, C or an infielder, MLB's a single whose Statcast hit point lies within 150 ft of home, since the cache has no `hit_location`; every park, bunts in):
+  - MLB: 2024 **0.836** (15.5 % of singles), 2025 **0.815** (15.0 %), 2026 **0.842** (15.5 %); singles 5.40–5.44 a team-game. (FanGraphs' narrower IFH, in `tune.js`'s `onRun` note: 0.71–0.72.)
+  - The engine, league seasons: before (`6f9bb64`, seed 1) **0.529** (9.8 % of singles); after, seeds 1 / 2 / 3 **0.942 / 0.939 / 0.959** (16.2–16.6 %), singles 5.83 / 5.75 / 5.78.
+  - So the engine goes from about 0.3 a team-game short to about 0.1 over (+13 % against the 150-ft cut; +30 % against FanGraphs).
+- **Step 2, the runs** (`seasontest.js`, all checks passed):
+
+  | | runs | HR | AVG / OBP / SLG | ERA | time |
+  |---|---|---|---|---|---|
+  | before (`offLoss` 0.30, `onRun` 0.02) | 4.34 / 4.43 / 4.37 | 1.14 / 1.18 / 1.14 | .244/.316/.400, .244/.316/.406, .242/.313/.399 | 4.00 / 4.08 / 3.96 | |
+  | **after (shipped)** | **4.57 / 4.53 / 4.55** (mean 4.55) | **1.11 / 1.16 / 1.11** | .252/.324/.404, .252/.321/.408, .252/.324/.404 | 4.18 / 4.16 / 4.18 | 52.7 / 55.0 / 55.1 s |
+  | `offLoss` 0.37 (seed 1 only, information) | 4.40 | 1.10 | .249/.319/.399 | 4.06 | |
+
+  - Every seed is inside 4.3–4.6 and HR inside 1.07–1.21, so 212's rule ("if the runs leave 4.3–4.6") calls for no hold, and none was made. The gates' "mean near 4.4" isn't met (4.55). The 0.37 point shows what a hold with the named lever would take (open item 1).
+  - The extra runs are the infield hits: AVG .243 → .252, singles +0.4 a team-game.
+- **Gates:**
+  - `test.js` **278 passed**.
+  - `gametest.js 1000 7`: all checks passed, checksum **79206105 → 3fc179a7** (step 1) **→ 4f67f4c7** (step 2).
+  - `PIT.soft` 0.89, `BALL.live` 1 and `BALL.air.k` 0.08 unchanged.
+- **Ladders** (`6f9bb64` before, run here; after at step 2):
+  - Batter seed 1: **69 / 33 / 5 → 75 / 27 / 5** (498 s); seed 2, as a check: 67 / 35 / 5 → 72 / 30 / 5.
+  - Pitch seed 1: **111 / 23 / 8 → 112 / 22 / 8** (70 s); seed 2: 110 / 24 / 8 → 107 / 27 / 8.
+- **The rows asked for:**
+  - **Exit speed** (`L1.raw_power.ev`) p50 **90.51 → 89.66** against MLB 88.59: **pass** again (seed 2 90.32 → 89.52). It's 205's base value back (89.66).
+  - **G-SQ residual: 0.372 → 0.366**, still a **miss** against 0.509 [0.397, 0.603] (seed 2 0.377 → 0.326). Undoing the hold didn't bring it back to R2.3b's 0.424 (a pass), so the flight (c3) or the infield change has moved it; not isolated here.
+  - **Batter rows that came back (miss → pass), seed 1:** `L1.raw_power.ev`, `R2.2d2 ev.la over 50` (83.58 → 81.90 against 82), `L1.contact.sq_contact`, `L1.timing.sq_contact`, `L1.timing.sq_swing` (all five repeat on seed 2), `L1.raw_power.speedCost.zone_contact` (links off; −1.153 → −1.066 against −0.997), `G-SQ worth` (4.99 → 4.34 against 2.27 [0.29, 4.40]; seed 2 4.84 → 4.45, still a miss there), `L1.raw_power.barrelCost.ev` (links off; 0.737 → 0.701 against 0.645; seed 2 0.757 → 0.729, still a miss) and `L1.swing_path.pull` (noise, below).
+  - **Hard grounders' hits:** .372 real, **.378** engine on the replay (+.0015 of the all-ball gap; TB +.0045).
+- **Verdicts that flipped pass → miss:**
+  - Batter, **falls on both seeds, reported as misses:** `B4-SWPATH C1 bat` 3.06 → 0.61 [−1.65, 2.76] against 3.79 [1.86, 5.81] (seed 2 4.78 → 1.94, still a pass); `L1.raw_power.speedCost.whiff` (links off) 1.279 → 1.166 against 1.369 (seed 2 1.116 → 1.033, a miss both times). R2.3b's base (`offLoss` 0.34, the old flight) had 2.44 and 1.21, both passes; the cause isn't isolated.
+  - Batter, noise: `L1.raw_power.speedCost.la_sd` (links off) 0.026 → −0.001 (seed 2 −0.055 → −0.051, a miss both times).
+  - Pitch, noise (seed 2 goes the other way): `R21f.hanger.all` 1.462 → 1.689 (seed 2 1.679 → 1.403), `R21f.hanger.FC` 0.968 → 1.311 (seed 2 1.736 → 1.230), `R21f.hanger.FS` 1.411 → 2.478 (seed 2 2.266 → 2.234, a miss both times). These were c3's miss → pass rows (205).
+  - Pitch, seed 2 only (seed 1 stays a pass, noise): `L1.movement.vaa_SI` (p50 −6.10 → −6.13), `L1.shape.gb`, `L1.launch.popup`, `R21f.halves.FS`, `P5.ev_D.sb`.
+  - Pitch miss → pass, seed 1: `P6.sep.fe.whiff.2025`, `X3 SI_whiff_gap` (−3.61 → −4.84 against −4.9), `X3 SI_popup_middle`, `R21f.eff_link.CU_v`. `X3 SI_popup_gap` (205's miss) 0.485 → 0.844, seed 2 0.279 → 0.519: part of the way back to 1.3, still a miss.
+- **Drift guard** (`driftcheck.js` against `base-r23.json`, seed-1 ladders, seeds 1–3, `--skip-time`): **13 values past their band, 12 named, 1 not** (exit 1 for that one). c3's 16 named exit-speed moves (205) are all back inside their bands. Moved (named):
+  - From the infield hits (`onRun`): `league.avg` and `real.both AVG` .242 → .252 (2.6x), `league.obp` and `real.both OBP (with hit batters)` .315 → .323 (1.4x), `league.runs` and `real.both Runs a team-game` 4.37 → 4.55 (1.1x), `real.DL Regulars under .240 (more than at .300)` 38.7 → 28.7 (1.1x), and `L1.raw_power.batCap` n 603,588 → 613,857 (2.3x; more plate appearances, more swings).
+  - From `offLoss`: `L1.raw_power.barrelCost.ev` (links off) est 0.752 → 0.701, lo 0.712 → 0.662 (1.5x, 2.4x; toward MLB's 0.645).
+  - From the run level, not isolated (both repeat on seed 2): `G-SQ worth` 5.10 → 4.34 (1.2x), `L1.discipline.swing_take` p75 0.59 → 0.69 (1.4x; seed 2 0.65 → 0.71).
+  - Not named, noise: `L1.swing_path.pull` p75 38.11 → 38.52 (1.2x). It was one of 205's unnamed noise moves (38.58 then); seed 2 goes 38.14 → 38.27, inside the band.
+- **Tests changed:** none.
+- **Claude's defaults:**
+  - `onRun` 0.036 (×1.80): the factor that puts the soft grounders' in-park hits gap at 0, interpolated between ×1.78 and ×1.82 on common random numbers, 1 rep; checked on the replay's own 2 reps (+.0003).
+  - The fit's objective is hits, as 212 says; the soft grounders' TB gap is −.0017 after (doubles on slow rollers 0.9 % real, 0.1 % engine).
+  - No run hold: the runs stay inside 4.3–4.6 (212's rule), though the mean is 4.55.
+  - The infield-hit cuts (above); seed-2 ladders as a check on the flips; the "before" ladders and seasons run fresh at `6f9bb64` (the same numbers as 205's after).
+- **Not run:** the browser checks (the architect's). `parks.js` (nothing in the flight changed). `calibrate.js`.
+- **Open items for the architect:**
+  1. **The run level:** 4.57 / 4.53 / 4.55, inside the band but the mean 4.55, not near 4.4. `offLoss` 0.37 gives 4.40 on seed 1 (and would take exit speed back down, now 89.66 against 88.59). Hold it, or leave 0.34?
+  2. **Infield hits now run a little high:** 0.94 a team-game against MLB's 0.82–0.84 (150-ft cut), and the shape is off: slow tappers up the middle 2–3× real, pulled and opposite-field 70–80 mph rollers still low. `onRun` charges by the feet run, and the pitcher and catcher run about 20 ft to a tapper. `BALL.onRunFree`, or the pitcher's and catcher's own catch-to-throw, might shape it; not measured here.
+  3. **In-park hits and TB on real balls are now above real** (+.0056 / +.0147): the parked liners (+.0089 / +.0164) are the whole gap now.
+  4. **G-SQ residual** stays low (0.37 against 0.51; R2.3b had 0.42), and `B4-SWPATH C1 bat` and `speedCost.whiff` fall on both seeds.
+- **Commits:** `1b7e32d` (step 1), `974e8ff` (step 2), `87cb4dc` (`tools/infieldhits.js` and the fit's points), then this section.
+- **Hand-off:** R2.3f2 is done on `claude/r23f2-infield` and not merged: `onRun` 0.036, `lefty` 0.12, `offLoss` 0.34. Runs 4.53–4.57, HR 1.11–1.16; ladders 75 / 27 / 5 and 112 / 22 / 8; checksum 4f67f4c7. It waits for the architect's review; nothing else has started.
