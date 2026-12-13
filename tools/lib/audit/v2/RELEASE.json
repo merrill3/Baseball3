@@ -1,0 +1,35 @@
+{
+ "schema": "b3-release/1",
+ "tag": "audit-cache-v2",
+ "published": "2026-12-13T11:17:23.762Z",
+ "workflowRun": "49102829421",
+ "sets": {
+  "sc2024": {
+   "id": "49092517549",
+   "failed": [],
+   "summary": "205 days, 185 non-empty, 711899 pitches, 0 dropped, 8 month files, 118.1 MB gzipped"
+  },
+  "sc2025": {
+   "id": "49096117254",
+   "failed": [],
+   "summary": "205 days, 184 non-empty, 712528 pitches, 0 dropped, 8 month files, 119.3 MB gzipped"
+  },
+  "sc2026": {
+   "id": "49092531449",
+   "failed": [],
+   "summary": "205 days, 184 non-empty, 716792 pitches, 0 dropped, 8 month files, 114.9 MB gzipped"
+  },
+  "lb": {
+   "id": "48702765865",
+   "failed": [],
+   "summary": "155 raw files, 155 non-empty"
+  },
+  "mlbapi": {
+   "id": "48704224420",
+   "failed": [],
+   "summary": "3 raw files, 3 non-empty"
+  }
+ },
+ "rawFiles": 158,
+ "files": 189
+}
