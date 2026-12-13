@@ -34,7 +34,15 @@ The player page's order is the pillars' (section 4, owner's choice): who the pla
 ### Mockup 3: spin split
 - **Keep:** the stacked bar per pitch: ride (backspin, or drop for topspin) and break as saturated parts, gyro hatched and grey, the % inside parts of 14 % or more and a readout line under it with all three, "active %" (ride + break) at its end. It reads without color.
 - **Change:** paper look and the team accent. The topspin case: the part keeps the ride color and is labeled **Drop ↓** (as the mockup does), so a curveball isn't read as a riding pitch. The split's arithmetic is the game's own (section 5), shown with the shown **spin efficiency rating** beside Gyro % once R2.4 makes it (owner's choice, Dec 12).
-- **Drop:** the **3D spinning ball** and the **Spin Lab** sliders (Claude's defaults: a manager can't reshape a pitch, the ball is a lot of drawing code for a page that's read, and the movement chart already shows the result). The tilt clock reading is cheap and could join the card's row later (Claude's default: not now).
+- **The Spin Lab and its 3D ball: kept** (owner's choice, Dec 13, reversing Claude's first default to drop them). How, in section 4a. The tilt clock joins the Lab's readout (Claude's default).
+
+## 4a. The Spin Lab (kept: owner's choice, Dec 13; the rest Claude's defaults, with three pushbacks)
+- **Where:** **Player Development** (the coaches' tab, pillars section 2), opened from a pitch's row on the pitch card ("Try in the Spin Lab"). It's the coaches' tool, not the manager's: a game-day manager can't reshape a pitch, but a pitching coach working on a pitcher's spin over a winter can.
+- **What it does:** pick a pitch, move the ride / break / gyro split (the mockup's auto-normalizing sliders) and the rpm, flip backspin or topspin; the 3D ball spins on the new axis, and the movement chart shows the new shape beside the pitch's current one and its type's league average, with the estimated ride and break in inches and the pitch's value change (R2.4 prices each pitch by its realized shape).
+- **Pushback 1, the engine's own physics:** the numbers come from the engine (`B3.pitch.breakOf` and `B3.tune`'s movement models), not the mockup's straight-line formula (rpm ÷ 2,400 × 21 in), so what the Lab promises is what the game would throw.
+- **Pushback 2, no grip toggle:** the mockup's 4-seam / 2-seam switch is dropped: the engine has no seam effects, so it would show a cause that isn't real (pillars section 4), and the two-seamer is a sinker's name by its shape (owner's choice, Dec 12).
+- **Pushback 3, a preview, not a cheat:** the sliders stay inside what the pitcher can reach (rpm inside the Spin rating's range, efficiency inside the type's MLB spread, a shaded band showing the reach), and the Lab never changes a pitch by itself. **In M6** a chosen shape becomes a **development goal** for the coaches: it moves the stored spin efficiency rating (R2.4) slowly, by age and work ethic, and may not take. Without that, a slider that rewrites a pitch would make every pitcher elite in one tap.
+- **When:** with M6's player development (the goal needs it); the read-only Lab (preview only) can come earlier with the pitch card if M4a has room, as an extra. The 3D ball is canvas only, pauses off screen and stands still with the device's reduced-motion setting.
 
 ## 5. The data: what the engine has and what's missing
 *(read from the code on this branch, Dec 13; nothing changed)*
@@ -47,17 +55,18 @@ The player page's order is the pillars' (section 4, owner's choice): who the pla
 | Fastball speed, spin rpm, extension | yes | the pitch card (`B3.pitchCard.of`: speed, rpm, extension ft) |
 | **Percentiles** | **computed at view time** | rank among the season's qualified players (no save change; Claude's default); a small pure function in `js/core/library.js` |
 | **xwOBA, xBA, xSLG** | **no** | needs an expected value per batted ball (exit speed and launch angle against a table; the table from the Phase 1 Statcast cache) added to the diagnostics counts: a `js/core/` change, after the overhaul |
-| **Pitch locations, a scatter** | **no** (counts only) | the save keeps a 5 × 5 count grid per pitcher and type (`S.loc`, `library.js` `zoneOf`): enough for a coarse heat map, not dots. Dots need a small stored sample per pitcher: **open, question 2** |
+| **Pitch locations, a scatter** | **no** (counts only) | the save keeps a 5 × 5 count grid per pitcher and type (`S.loc`, `library.js` `zoneOf`): enough for a coarse heat map, not dots. Dots need a small stored sample per pitcher: **about 100 real pitches a pitcher a season** (owner's choice, Dec 13; how they're picked and packed, Claude's default when built: an even reservoir over the season, each pitch its type, location and result, aiming at +0.1–0.2 MB a season) |
 | **Spin split per pitch** | **partly** | the pitch card has ride (in), break (in), rpm and gyro % (100 less the pitch's hidden efficiency draw, R2.1f). The split (Claude's default): active = 100 − gyro, shared between ride and break in proportion to their inches. **Waits for R2.4**, where spin efficiency becomes a stored, shown rating per pitch |
 | **Spin efficiency rating** | **no** | R2.4 (owner's choice, Dec 12) |
 | **The sweeper (ST) and the variants** | **no** | R2.4 (owner's choices, Dec 12); the views just list whatever pitches the arsenal has |
 
 ## 6. When it fits (Claude's default; the roadmap is the owner's)
 - **Not before the overhaul merges** (R2.5): `js/core/` is mid-flight, the stats the bars rank are being recalibrated (exit speed, barrels, whiffs), and the spin split needs R2.4's data.
-- **Then with M4a's player page** (pillars section 4 already rebuilds its top in M4a): one step, "the Savant views", in two parts: (a) the percentile bars (computed percentiles; no save change) and the spin split bar (R2.4's data); (b) pitch location (the stored sample if question 2 says so), with xwOBA / xBA / xSLG as their own small `js/core/` task. In M4a's core or its extras: **open, question 3**.
+- **Then in M4a's core** (owner's choice, Dec 13), with the player page (pillars section 4 already rebuilds its top in M4a): one step, "the Savant views", in two parts: (a) the percentile bars (computed percentiles; no save change) and the spin split bar (R2.4's data); (b) pitch location (the stored sample of 100 real pitches), with xwOBA / xBA / xSLG as their own small `js/core/` task. The Spin Lab with M6 (section 4a).
 - Tests when built: `test.js` (percentile ranks, the split's sums to 100, the sample's size in the save), `boot-check.js` at both sizes, a grayscale screenshot check, the save size near 3.6 MB.
 
-## 7. Open questions (the owner's)
-1. **Bar colors:** the game's own red → yellow → green (Claude's lean: one meaning everywhere) or Savant's blue → grey → red?
-2. **Pitch location dots:** store a small sample of each pitcher's real pitches this season (Claude's lean: about 100 a pitcher, roughly +0.1–0.2 MB a season, sized when built), or show only a heat map from the counts the save already keeps (no save cost, no dots)?
-3. **When:** the Savant views in M4a's core, or as an M4a extra that may slip to M8's polish?
+## 7. The owner's answers (Dec 13)
+1. **Bar colors: Savant's blue → grey → red** (owner's choice). The bars and the location heat map use it; the Library's tables keep their red → yellow → green (Claude's default: the bars are their own view, and the ruler's Poor · 50 · Great labels say which end is good).
+2. **Location dots: about 100 real pitches a pitcher, stored** (owner's choice).
+3. **The Savant views are in M4a's core** (owner's choice).
+4. **The Spin Lab is kept** (owner's choice; section 4a, in Player Development).
