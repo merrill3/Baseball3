@@ -1037,3 +1037,8 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   1. **About 9 % false flags on a reshuffle is too many.** At 1,478 values that's about 130 flags a packet, which buries a real drift. R2.3c1's step 0 sets the band (multiplier and floor) so the reshuffle flags at most 1 %, then re-pins the base. That is one constant, so no packet of its own.
   2. The batter ladder's seeds share a season, so its spread reads small. Step 0's 1 % test covers it, because the reshuffle includes those rows.
   3. `--skip-time` is accepted for packets on another machine. The architect checks the season's time here at each review (39 s for seed 1).
+
+## 199a. Cache v2 published (Dec 13, 2026; the architect)
+- **Runs:** sc2024 `49092517549`, sc2025 `49096117254` and sc2026 `49092531449`, all green. The first sc2025, `49092524484`, was cancelled by GitHub's one-pending-run-per-group rule and dispatched again. `lb` `48702765865` and `mlbapi` `48704224420` are v1's.
+- **The publish:** run `49102829421`, green. Release **`audit-cache-v2`** has 189 assets (24 month files). Its `manifest.json` has `hit_distance_sc` (number), 615 days and 2,141,219 pitches. **`audit-cache-v1` is untouched** (189 assets).
+- **Runbook note (for the next fetch):** dispatch the sets one at a time, after the previous one starts. A second pending run in the group cancels the first.
