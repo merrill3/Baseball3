@@ -18,7 +18,7 @@ module.exports = function (t) {
         for (let i = 0; i < 400; i++) {
           const ev = 70 + 50 * rng.next(), la = 6 + 64 * rng.next(), sp = -45 + 90 * rng.next(), stand = rng.next() < 0.5 ? 'R' : 'L';
           const b = { ev, la, sp, stand, pull: stand === 'R' ? -sp : sp, fence: B3.data.fenceAt(sp), wallH: B3.data.wallAt(sp) };
-          const a = F.airFlight(b, P), e = B3.ball.flight({ ev, la, sp, pull: b.pull });
+          const a = F.airFlight(b, P), e = B3.ball.flight({ ev, la, sp, pull: b.pull, spinZ: 0, airZ: 0 });
           assert.strictEqual(a.r, e.land.r, JSON.stringify(b));
           assert.strictEqual(a.hr, !!e.hr, JSON.stringify(b));
           if (e.hr) hr++; if (e.wall) wall++;
@@ -26,6 +26,27 @@ module.exports = function (t) {
       }
     } finally { Object.assign(B3.tune.BALL, saved); }
     assert.ok(hr > 20 && wall > 20, hr + ' home runs, ' + wall + ' wall balls');
+  });
+
+  t.test('R2.3c3: a contact\'s carry draws fly as airFlight\'s air and spin multipliers; no draw is z = 0; the spin floor is 0', () => {
+    const B3 = loadCore(), rng = B3.rng.create('flightfit draws test'), B = B3.tune.BALL, P = Object.assign({}, B);
+    let moved = 0;
+    for (let i = 0; i < 300; i++) {
+      const ev = 70 + 50 * rng.next(), la = 6 + 64 * rng.next(), sp = -45 + 90 * rng.next(), pull = rng.next() < 0.5 ? -sp : sp;
+      const spinZ = Math.round(rng.normal(0, 1.5) * 1000) / 1000, airZ = Math.round(rng.normal(0, 1.5) * 1000) / 1000;
+      const b = { ev, la, sp, pull, fence: B3.data.fenceAt(sp), wallH: B3.data.wallAt(sp) };
+      const e = B3.ball.flight({ ev, la, sp, pull, spinZ, airZ });
+      const a = F.airFlight(b, P, 1 + B.airSd * airZ, Math.max(0, 1 + B.spinSd * spinZ));
+      assert.strictEqual(a.r, e.land.r, JSON.stringify([b, spinZ, airZ]));
+      assert.strictEqual(a.hr, !!e.hr, JSON.stringify([b, spinZ, airZ]));
+      assert.strictEqual(B3.ball.flight({ ev, la, sp, pull }).land.r, F.airFlight(b, P).r, 'a contact with no draws flies at z = 0');
+      if (e.land.r !== F.airFlight(b, P).r) moved++;
+    }
+    assert.ok(moved > 250, moved + ' of 300 balls moved by their draws');
+    // A spin draw past -1 / spinSd is no lift at all (no topspin from the draw): every such z lands the same.
+    const deep = (z) => B3.ball.flight({ ev: 100, la: 30, sp: 0, pull: 0, spinZ: z }).land.r;
+    assert.strictEqual(deep(-3), deep(-5));
+    assert.ok(deep(-3) < deep(0) && deep(0) < deep(1), [deep(-3), deep(0), deep(1)].join(' '));
   });
 
   t.test('nelderMead and golden find a known minimum; rounded keeps tune.js-style precision', () => {

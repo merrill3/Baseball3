@@ -161,7 +161,8 @@ function engineTables(B3, balls, P) {
   const evla = Array.from({ length: (EVC.length - 1) * (LAC.length - 1) }, () => ({ n: 0, hr: 0, ehr: 0, real: 0, eng: 0 }));
   const parts = { train: { n: 0, sq: 0, hr: 0, rhr: 0 }, held: { n: 0, sq: 0, hr: 0, rhr: 0 } };
   const years = {};
-  const fly = (b) => { const f = B3.ball.flight({ ev: b.ev, la: b.la, sp: b.sp, pull: b.pull }); return { r: f.land ? f.land.r : NaN, hr: !!f.hr }; };
+  // R2.3c3: no carry draws (spinZ, airZ 0), as airFlight's air 1 and spin 1.
+  const fly = (b) => { const f = B3.ball.flight({ ev: b.ev, la: b.la, sp: b.sp, pull: b.pull, spinZ: 0, airZ: 0 }); return { r: f.land ? f.land.r : NaN, hr: !!f.hr }; };
   let mismatch = 0;
   try {
     for (const b of balls) {

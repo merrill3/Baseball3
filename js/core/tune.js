@@ -925,7 +925,11 @@
     // the gap to Statcast's distance falls from 30 to 23 ft rms, and the home runs (367 against MLB's 369) peak at 25-35 degrees
     // as MLB's do. Before, balls at 20-30 degrees fell 10-16 ft short and those at 35+ carried 20-60 ft too far (at 100-105 mph
     // and 35-40 degrees, 61% home runs against MLB's 26%), so high fly balls fell in and left the park too often.
-    drag: 0.00158,     // air drag per foot for 2024's ball (step 1.5: 0.00165; before that 0.0018; Session 21: 0.00161; Session 23: refitted
+    // R2.3c3 (the architect's choice, state.md 202; fitted in R2.3c2, start A, on every 2024-2026 air ball in audit-cache-v2 with
+    // the carry spread below in, Denver left out, hookFrom held at 13): drag 0.00158 -> 0.001706, dragPow 0.77 -> 0.542, lift
+    // 0.00123 -> 0.001667, liftFull 29 -> 43.3, sliceLift 0.016 -> 0.0100, hookLift 0.025 -> 0.0161, hookTo 27 -> 25.6. The
+    // distance gap's cell rms 8.91 -> 7.28 ft, home runs +8.2% -> +1.7% of MLB's (tools/carryfit.js, carryfit-r23c2.json).
+    drag: 0.001706,    // R2.3c3 (was 0.00158). Air drag per foot for 2024's ball (step 1.5: 0.00165; before that 0.0018; Session 21: 0.00161; Session 23: refitted
                        // with the hook spin below, on the same air balls from 6 degrees: the distance gap by launch angle x direction
                        // 18.7 -> 5.4 ft, home runs 369 [369])
     live: 1.0,         // the league's ball: its drag is drag x live. Session 64 (owner's choice: the run level of MLB 2022-2026, reversing
@@ -946,17 +950,26 @@
                        // the calibration's context) now play below the band: the league's 60 is the active players' average, and
                        // the depth that also plays is below it.
     dragRef: 140,      // ft/s (95 mph) at which the first flight's drag is `drag` ...
-    dragPow: 0.77,     // ... and it grows as (dragRef / speed) to this power below it, falls above it (step 1.5: 0.3): the drag
+    dragPow: 0.542,    // R2.3c3 (was 0.77) ... and it grows as (dragRef / speed) to this power below it, falls above it (step 1.5: 0.3): the drag
                        // crisis, so a high fly ball slows and dies near its peak
-    lift: 0.00123,     // backspin lift per foot on balls hit in the air (step 1.5: 0.00065, before that 0.0009; Session 21: 0.00117)
-    sliceLift: 0.016,  // share of that lift lost per degree a ball goes toward the opposite field (step 1.5: it leaves with
+    lift: 0.001667,    // R2.3c3 (was 0.00123): backspin lift per foot on balls hit in the air (step 1.5: 0.00065, before that 0.0009; Session 21: 0.00117)
+    sliceLift: 0.0100, // R2.3c3 (was 0.016): share of that lift lost per degree a ball goes toward the opposite field (step 1.5: it leaves with
                        // slice spin; Statcast 2024 fly balls carry 338 ft pulled, 326 to center, 285 the other way)
-    hookLift: 0.025,   // Session 23 (hook spin, Claude's default): share of full lift taken off per degree a low ball goes toward the pull
+    hookLift: 0.0161,  // R2.3c3 (was 0.025). Session 23 (hook spin, Claude's default): share of full lift taken off per degree a low ball goes toward the pull
     hookFrom: 13,      // side past hookFrom degrees short of straightaway, ...
-    hookTo: 27,        // ... fading to none at hookTo degrees of launch angle (it may push the ball down: topspin). Real pulled line
+    hookTo: 25.6,      // R2.3c3 (was 27) ... fading to none at hookTo degrees of launch angle (it may push the ball down: topspin). Real pulled line
                        // drives come off a topped swing and dive: on Statcast 2024's air balls at 10-14 degrees pulled 30+, 183 ft [the
                        // engine's had 234], at 18-22 degrees 9 home runs [27]; now 176 ft and 12
-    liftFull: 29,      // degrees of launch angle at which backspin (and lift) is full; less below it (Session 21: was 35)
+    liftFull: 43.3,    // degrees of launch angle at which backspin (and lift) is full; less below it (Session 21: was 35; R2.3c3: was 29)
+    // The carry spread (R2.3c3, the architect's choice, state.md 202; sized in R2.3c2 from the real distances' split into park,
+    // game and ball parts, on 25-50 degree balls, where the home runs are): spinSd, a per-ball draw of backspin made with the
+    // contact (B3.pitch: contact.spinZ), the ball's lift x max(0, 1 + spinSd z), so no draw turns backspin into topspin; airSd,
+    // a per-game draw of the day's air made at the game's start (B3.game: g.airZ, carried in each contact as contact.airZ), the
+    // air's density (so drag and lift both) x (1 + airSd z), on the batted ball's flight only (the pitches' break doesn't read
+    // it: under a tenth of an inch). About 9.8 and 4.9 ft of carry at 25-50 degrees; real 100 mph, 28 degree balls spread 17.1
+    // ft, the engine's 16.3 (8.0 without). A contact without the draws (tools/replay.js, tools/flightfit.js) flies at z = 0.
+    spinSd: 0.386,
+    airSd: 0.0359,
     dt: 0.02,          // integration step in the air, seconds
     sample: 0.1,       // the ball's path is kept every this many seconds (fielding and the play script)
     startHeight: 3,    // feet: the ball's height at contact
