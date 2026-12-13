@@ -49,26 +49,31 @@ async function readBalls(dir, B3, opts) {
     if (b.dist === null) { drop.dist++; return; }
     if (r.home_team === 'COL') { drop.col++; return; }
     b.pull = b.stand === 'R' ? -b.sp : b.sp;
-    b.year = Number(String(r.game_date).slice(0, 4)); b.pk = r.game_pk; b.held = r.game_pk % 5 === 0;
+    b.year = Number(String(r.game_date).slice(0, 4)); b.pk = r.game_pk; b.held = r.game_pk % 5 === 0; b.home = r.home_team;
+    for (const c of opts.extra || []) b[c] = r[c]; // R2.3c2: more columns kept on the ball (tools/carrysplit.js: batter)
     b.fence = B3.data.fenceAt(b.sp); b.wallH = B3.data.wallAt(b.sp);
     let i = 0; while (b.ev >= EVC[i + 1]) i++;
     let j = 0; while (b.la >= LAC[j + 1]) j++;
     const k = b.pull > 15 ? 0 : b.pull < -15 ? 2 : 1;
     b.evi = i; b.lai = j; b.cell = (i * (LAC.length - 1) + j) * 3 + k;
     out.push(b);
-  }, { years: opts.years, cols: COLS });
+  }, { years: opts.years, cols: COLS.concat(opts.extra || []) });
   return { balls: out, drop };
 }
 
 // B3.ball.flight's first flight at the mean park (air 1), to the first landing: { r, hr }. P: the BALL constants.
-function airFlight(b, P) {
+// R2.3c2 (tools/carryfit.js): air (default 1), the air's density against the mean park's (the per-game carry draw), and spin
+// (default 1), a multiplier on the ball's lift (the per-ball carry draw); with both at 1 the flight is the same as before.
+function airFlight(b, P, air, spin) {
+  if (air === undefined) air = 1;
+  if (spin === undefined) spin = 1;
   const v = b.ev * MPH, la = b.la * D2R;
   const side = b.pull;
   const back = Math.min(1, b.la / P.liftFull) * Math.max(0, 1 - P.sliceLift * Math.max(0, -side));
   const hook = (P.hookLift || 0) * Math.max(0, side + P.hookFrom) * Math.max(0, 1 - b.la / P.hookTo);
-  const lift = b.la > 0 ? P.lift * 1 * (back - hook) : 0;
+  const lift = b.la > 0 ? P.lift * air * spin * (back - hook) : 0;
   let vr = v * Math.cos(la), vh = v * Math.sin(la), r = 0, h = P.startHeight, t = 0, hr = false, wall = false;
-  const dt = P.dt, base = P.drag * 1 * (P.live === undefined ? 1 : P.live);
+  const dt = P.dt, base = P.drag * air * (P.live === undefined ? 1 : P.live);
   while (t < P.maxTime) {
     const s = Math.sqrt(vr * vr + vh * vh);
     const drag = base * Math.pow(P.dragRef / Math.max(s, 20), P.dragPow);
