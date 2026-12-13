@@ -60,6 +60,9 @@ a.lp-q:hover { border-color: var(--accent); color: var(--accent); }
 .lp-fill.up { background: var(--accent); }
 .lp-avg { position: absolute; left: calc(30 / 79 * 100%); top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--paper-ink); opacity: 0.55; }
 .lp-bar-v { text-align: right; font-variant-numeric: tabular-nums; }
+/* R2.2f: a rollup (Bat control): its name in italics, its fill lighter. */
+.lp-roll .lp-ref, .lp-roll .lp-bar-n { font-style: italic; }
+.lp-roll .lp-fill { opacity: 0.55; }
 .lp-scale-note { margin-top: 8px; }
 
 /* ---- One-row tables (the season's line, the diagnostics) ---- */

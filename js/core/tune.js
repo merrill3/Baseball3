@@ -329,7 +329,11 @@
     bucket: { low: 41, high: 59 },
     // R2.2e: the engine reads the tendencies continuously, (v - 50) / sd (GEN.sd's 12.2: one SD of the draw); `bucket` above
     // stays only for the words in the tools (genleague.js) and tests.
-    tend: { sd: 12.2 }
+    tend: { sd: 12.2 },
+    // R2.2f (spec 2, charter rule 3; the weights Claude's default until R2.5's influence map measures them): Bat Control, a display
+    // rollup of Contact, Barrel and Launch, not stored and not in the overall. Weighted by MLB's value per +10 rating points
+    // (spec 2: Contact's zone contact 0.16, Barrel's squared-up 0.41, Launch 0.10, of 0.67; the architect's plan check, item 9).
+    batControl: { contact: 0.24, barrel: 0.61, launch: 0.15 }
   };
 
   // ---- Physics and rules numbers ----

@@ -1,6 +1,6 @@
 // Browser check of the player page after the ratings overhaul (R2.0d): opens index.html from file:// with the Library sample
 // (docs/look/library/data.js), finds one hitter and one pitcher, opens each player's page at 1280x800 and 390x844 and checks:
-// no console errors, no sideways scroll, the new ratings are shown (hitter: Barrel and Vision; pitcher: Spin, Extension,
+// no console errors, no sideways scroll, the new ratings are shown (hitter: Contact, Barrel, Launch, Bat control (R2.2f) and Vision; pitcher: Spin, Extension,
 // Craftiness, Arm slot, a Mastery bar for every pitch), the retired ones are not (Timing, Deception, Aim, Zone intent,
 // Contact, Recognition, "grade"), and the pitchers' ratings list has the new columns. R2.1e: the pitch card (its numbers, the
 // circular movement chart with a dot and a league mark a pitch and four rings, the arm angle, the chart's width at both sizes).
@@ -21,7 +21,8 @@ const arg = (k) => { const a = process.argv.find((x) => x.startsWith('--' + k + 
 const SCHEME = arg('scheme') === 'dark' ? 'dark' : 'light';
 const SHOTS = arg('shots') ? path.resolve(arg('shots')) : null;
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-const RETIRED = /^(Timing|Deception|Aim|Zone intent|Contact|Recognition|Grade)$/im; // a whole line: a rating's or tendency's label
+// R2.2f: Contact left this list (R2.2s brought it back as a live rating, owner's choice Dec 12; this check runs only in a browser).
+const RETIRED = /^(Timing|Deception|Aim|Zone intent|Recognition|Grade)$/im; // a whole line: a rating's or tendency's label
 
 (async () => {
   const browser = await chromium.launch();
@@ -47,7 +48,7 @@ const RETIRED = /^(Timing|Deception|Aim|Zone intent|Contact|Recognition|Grade)$/
       return { h, p };
     });
     if (!ids.h || !ids.p) { bad('no hitter or pitcher found in the sample'); continue; }
-    for (const [kind, id, want] of [['hitter', ids.h, ['Barrel', 'Vision']], ['pitcher', ids.p, ['Spin', 'Extension', 'Craftiness', 'Arm slot', 'Velocity', 'Command']]]) {
+    for (const [kind, id, want] of [['hitter', ids.h, ['Contact', 'Barrel', 'Launch', 'Bat control', 'Vision']], ['pitcher', ids.p, ['Spin', 'Extension', 'Craftiness', 'Arm slot', 'Velocity', 'Command']]]) {
       await page.evaluate((h) => { location.hash = h; }, '#/library/players/' + id);
       await page.waitForFunction((h) => location.hash === h && /Ratings/.test(document.getElementById('view').textContent), '#/library/players/' + id, { timeout: 8000 }).catch(() => {});
       await page.waitForTimeout(150);
@@ -57,6 +58,19 @@ const RETIRED = /^(Timing|Deception|Aim|Zone intent|Contact|Recognition|Grade)$/
       for (const w of want) if (!r.text.includes(w)) bad(tag + ': missing "' + w + '"');
       const m = RETIRED.exec(r.text);
       if (m) bad(tag + ': shows a retired word "' + m[0] + '"');
+      if (kind === 'hitter') {
+        // R2.2f: Bat control right after Launch, marked as a rollup (its row .lp-roll), its value the rollup's.
+        const bc = await page.evaluate((pid) => {
+          const F = B3.franchise.get(), x = B3.library.who(F.league, F.season, pid);
+          const rows = Array.from(document.querySelectorAll('.lp-r .lp-bar')).map((e) => ({ t: e.textContent, roll: e.classList.contains('lp-roll') }));
+          const i = rows.findIndex((x) => /^Bat control/.test(x.t)), j = rows.findIndex((x) => /^Launch/.test(x.t));
+          const want = x ? B3.ratings.batControl(x.p) : null;
+          return { i: i, j: j, roll: i >= 0 && rows[i].roll, shown: i >= 0 ? rows[i].t : null, want: want };
+        }, id);
+        if (bc.i < 0 || bc.i !== bc.j + 1) bad(tag + ': Bat control is not right after Launch (' + bc.i + ', ' + bc.j + ')');
+        else if (!bc.roll) bad(tag + ': Bat control is not marked as a rollup');
+        else if (!new RegExp(String(bc.want) + '$').test(bc.shown)) bad(tag + ': Bat control shows "' + bc.shown + '", the rollup is ' + bc.want);
+      }
       if (kind === 'pitcher') {
         const n = await page.evaluate(() => document.querySelectorAll('.lp-a .bar, .lp-a [role="meter"], .lp-a progress').length);
         if (!/Pitches/.test(r.text)) bad(tag + ': no per-pitch list');

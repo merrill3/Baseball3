@@ -123,8 +123,9 @@ async function measure(dir) {
   const E3 = { eff: B3a.effort(D, rng), ts: B3a.twoStrike(D, rng), acr: B3a.across(tab, ys, rng) };
   // B4: tendencies
   const X4 = await B4.collect(dir), V4 = B4.values(tab, X4, dir);
+  const bctl = {}; // R2.2f: each hitter's Bat Control (the display rollup, B3.ratings.batControl)
   const speed = {}; // the engine's sprint stand-in: each hitter's Speed rating (players-YYYY.json)
-  for (const y of ys) { const f = path.join(dir, 'players-' + y + '.json'); if (!fs.existsSync(f)) continue; const P = JSON.parse(fs.readFileSync(f, 'utf8')).players; speed[y] = {}; for (const id in P) speed[y][id.replace(/^p/, '')] = P[id].ratings ? P[id].ratings.speed : NaN; }
+  for (const y of ys) { const f = path.join(dir, 'players-' + y + '.json'); if (!fs.existsSync(f)) continue; const P = JSON.parse(fs.readFileSync(f, 'utf8')).players; speed[y] = {}; bctl[y] = {}; for (const id in P) { speed[y][id.replace(/^p/, '')] = P[id].ratings ? P[id].ratings.speed : NaN; bctl[y][id.replace(/^p/, '')] = P[id].ratings ? B3.ratings.batControl({ ratings: P[id].ratings }) : NaN; } }
   // R2.2d2: the league's balls in play, exit speed by batted-ball type and by launch-angle band, and the launch angle's top
   const lg = { bands: LA_BANDS.map(() => ({ n: 0, ev: 0 })), types: {}, la: [] };
   await cache.each(dir, (r) => {
@@ -152,7 +153,7 @@ async function measure(dir) {
     const sq = ev >= 0.8 * (1.23 * bs + 0.23 * rel * share) ? 1 : 0, e = (fair[k] = fair[k] || { ip: 0, sqIp: 0, fo: 0, sqFo: 0 });
     for (const a of [e, lgF]) { if (ip) { a.ip++; a.sqIp += sq; } else { a.fo++; a.sqFo += sq; } }
   }
-  return { ys, tab, V1, b1, V2, St, E3, V4, speed, rng, lg, fair, lgF, pa };
+  return { ys, tab, V1, b1, V2, St, E3, V4, speed, bctl, rng, lg, fair, lgF, pa };
 }
 
 // ---- targets and rows ----
@@ -378,7 +379,12 @@ function ladders(M, MO) {
   } else if (!M.linksOff) out.push(nbRow('links off', 'the links-off rows', '', 'run with --links=both'));
 
   sec('Bat Control');
-  out.push(nbRow('R2.2f Bat Control', 'the display rollup of Barrel and Launch', 'spec 2', 'R2.2f'));
+  // R2.2f (info, Claude's default): Bat Control is a display rollup with no hook, so the ladder only shows how it tracks the batter's
+  // runs (B4's runs per 600 PA, batter-seasons pooled): its r and the runs per +10 points. R2.5's influence map measures the weights.
+  { const R = []; for (const y of Object.keys(M.V4 || {})) for (const e of Object.values(M.V4[y])) { const b = M.bctl && M.bctl[y] ? M.bctl[y][e.id] : NaN; if (fin(b) && fin(e.runs600)) R.push([b, e.runs600]); }
+    const xs = R.map((x) => x[0]), ys = R.map((x) => x[1]), r = R.length > 10 ? S.corr(xs, ys) : NaN, slope = fin(r) ? r * S.sd(ys) / S.sd(xs) * 10 : NaN;
+    out.push({ id: 'R2.2f bat_control.r', stat: 'r of Bat Control (the rollup of Contact, Barrel and Launch) with runs per 600 PA (info)', mlb: '-', n: R.length, engine: String(r3(r)), verdict: 'info' });
+    out.push({ id: 'R2.2f bat_control.runs10', stat: 'runs per 600 PA per +10 Bat Control (info; the spread of Bat Control is narrower than a rating\'s, as a weighted mean)', mlb: '-', n: R.length, engine: String(r3(slope)), verdict: 'info' }); }
   return out;
 }
 // A percentile row from quantiles already taken (B3's within-batter SDs).

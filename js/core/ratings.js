@@ -340,6 +340,15 @@
     return best;
   }
 
+  // Bat Control (R2.2f): a display rollup of Contact, Barrel and Launch (RATE.batControl's weights), on the 1-99 scale, rounded.
+  // Not stored, not in the overall, no hook: it only sums up the three for the player page.
+  function batControl(player) {
+    const w = R().batControl;
+    let sum = 0, tot = 0;
+    for (const k in w) { sum += w[k] * ratingOf(player, k); tot += w[k]; }
+    return Math.max(MIN, Math.min(MAX, Math.round(sum / tot)));
+  }
+
   function inputs(player) { return B3.tune.inputs(player, hooks(player)); }
 
   B3.ratings = {
@@ -352,6 +361,7 @@
     steps: steps,
     stamina: stamina,
     bucket: bucket,
+    batControl: batControl,
     masteryQ: masteryQ,
     spinQ: spinQ,
     masterySteps: masterySteps,
