@@ -351,9 +351,9 @@ function ladders(M, MO) {
   out.push(tierRow('L1.swing_path.attack_angle.tiers', 'mean attack angle, deg', col(b4, 'attack_angle'), plane));
   // R2.2e: walks and strikeouts per PA, batter-seasons with 250+ PA, against MLB 2024-2026's hitters with 250+ PA (tools/lib/real.js,
   // Savant, 951 seasons): the guard on GEN.aggLean (Session 33: the walks spread past MLB's).
-  { const RL = require('./lib/real'), q = Object.values(M.pa).filter((e) => e.pa >= 250), P = (k) => { const x = RL['bat.' + k + '_percent']; return { 5: x.p5, 25: x.p25, 50: x.p50, 75: x.p75, 95: x.p95 }; };
-    out.push(pctRow('R2.2e bb', 'walks per PA, %, batter-seasons with 250+ PA (MLB: tools/lib/real.js, Savant 2024-2026)', q.map((e) => 100 * e.bb / e.pa), P('bb'), RL['bat.bb_percent'].n));
-    out.push(pctRow('R2.2e k', 'strikeouts per PA, %, batter-seasons with 250+ PA (MLB: tools/lib/real.js)', q.map((e) => 100 * e.k / e.pa), P('k'), RL['bat.k_percent'].n)); }
+  { const RL = require('./lib/real'), q = Object.values(M.pa).filter((e) => e.pa >= 250), P = (k) => { const x = RL.pct['bat.' + k + '_percent']; return { 5: x.p5, 25: x.p25, 50: x.p50, 75: x.p75, 95: x.p95 }; };
+    out.push(pctRow('R2.2e bb', 'walks per PA, %, batter-seasons with 250+ PA (MLB: tools/lib/real.js, Savant 2024-2026)', q.map((e) => 100 * e.bb / e.pa), P('bb'), RL.pct['bat.bb_percent'].n));
+    out.push(pctRow('R2.2e k', 'strikeouts per PA, %, batter-seasons with 250+ PA (MLB: tools/lib/real.js)', q.map((e) => 100 * e.k / e.pa), P('k'), RL.pct['bat.k_percent'].n)); }
   { const t = target('L1.aggressiveness.zone_swing_chase_r'), m = /^(-?[\d.]+) \[(-?[\d.]+), (-?[\d.]+)\]/.exec(t.value), [a, b] = pairs(b4, 'zone_swing', 'chase');
     out.push(ciRow('G-AGG', 'r of zone swing with chase, batter-seasons (GEN.aggLean\'s target)', a.length >= 30 ? bootR(a, b, rng) : null, +m[1], [+m[2], +m[3]], t.n)); }
   { const W = swpath(M.V4, M.speed, rng), rel = B4J.relations[3].rows, mb = rel.find((x) => x.group === 'bat speed, middle tercile'), ms = rel.find((x) => x.group === 'sprint, middle tercile');
