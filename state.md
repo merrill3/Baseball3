@@ -966,3 +966,9 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **From R2.3c1 on, every packet runs it.** An unnamed move is either explained in the report or reported as a miss.
 - **Why not audit packets:** they would repeat the review and still read only what they think of. A tool reads everything every time.
 - **Order:** b → x → c1 → c2 → c3 → d1 → d2 → d3 → e1 → e2 → e3.
+
+## 195. Every packet Opus medium (Dec 13, 2026; the architect)
+- **Duet runs only Opus medium** (the owner). The Sonnet labels in `phase2-r23.md` are gone.
+- **Use:** packets that ship nothing get bigger. The old c1 (parity) and c2 (the fit) are now one packet, R2.3c1, so the old c3 is now R2.3c2.
+- **What stays:** shipping packets stay small, with one lever, and the architect picks the levers. The measuring packets may design their own measurements.
+- **Order:** b → x → c1 → c2 → d1 → d2 → d3 → e1 → e2 → e3.

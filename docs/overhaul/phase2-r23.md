@@ -35,9 +35,9 @@ Stacked branches, one at a time: `claude/r23a-fetch` from `claude/optimistic-rub
 
 | Packet | Model, effort | Depends on | What |
 |---|---|---|---|
-| **R2.3a The fetch plumbing** | Sonnet, medium | — | the column, the workflow's tag, `replay.js --cache` |
+| **R2.3a The fetch plumbing** | Opus, medium | — | the column, the workflow's tag, `replay.js --cache` |
 | *(the fetch)* | GitHub Actions | a merged | the architect dispatches sc2024–2026 from the branch, then publishes v2 (owner's OK, Dec 13) |
-| **R2.3b The measuring rows** | Sonnet, medium | a (runs during the fetch) | Vision and Discipline ladders, the G-SOFT row, the five one-seed pitch rows on seeds 2–3 |
+| **R2.3b The measuring rows** | Opus, medium | a (runs during the fetch) | Vision and Discipline ladders, the G-SOFT row, the five one-seed pitch rows on seeds 2–3 |
 | **R2.3c The flight refit** | **Opus, high** | b, v2 published | v2's parity check, then the flight constants on every 2024–2026 air ball |
 | **R2.3d Launch from contact quality; `PIT.soft` retired** | **Opus, high** | c | 180's launch shift on the new flight, soft out, the runs re-levelled, G-SQ worth, fair-ball held r |
 | **R2.3e The pull width and the strikeout spread** | **Opus, high** | d | 187's items 2 and 5 |
@@ -47,14 +47,13 @@ The owner's rule: split the Opus-high packets into smaller Opus-medium ones that
 
 | Packet | Does | Ships to `tune.js` |
 |---|---|---|
-| **R2.3x the drift guard** (Sonnet medium; after b, before c1) | `tools/driftcheck.js` and its noise base (below) | nothing |
-| **R2.3c1 v2 parity** (Sonnet medium) | c's step 1: rows per day and shared cells against v1, v2's manifests committed | nothing |
-| **R2.3c2 the flight fit** | c's step 2: `tools/flightfit.js` and the fit; the report (rms, cells, HR, held-out, per-year factors) | nothing: the constants are proposed |
-| **R2.3c3 ship the flight** | c's steps 4–5 with the architect's chosen constants: field replay, `parks.js`, the league; a run hold only on the lever the architect names | the flight constants (+ the named hold) |
+| **R2.3x the drift guard** (after b, before c1) | `tools/driftcheck.js` and its noise base (below) | nothing |
+| **R2.3c1 v2 parity and the flight fit** | c's steps 1–2: rows per day and shared cells against v1, v2's manifests committed; a parity miss stops it before the fit. Then `tools/flightfit.js`, the fit and the report (rms, cells, HR, held-out, per-year factors) | nothing: the constants are proposed |
+| **R2.3c2 ship the flight** | c's steps 4–5 with the architect's chosen constants: field replay, `parks.js`, the league; a run hold only on the lever the architect names | the flight constants (+ the named hold) |
 | **R2.3d1 `PIT.soft` retired** | d's soft part: delete the key, then re-level with the squared-up exit-speed lever alone; G-SQ worth, fair-ball held r, G-SOFT row | soft gone, one lever |
 | **R2.3d2 the launch sweep** | 180's launch settings on the new flight, as a sweep: shift share 0 / 0.25 / 0.5 / 0.75 / 1, each with the runs, HR, shares, EV by band, G-SQ worth, stars; and at each, the hold that `offLoss` alone and `contactSd` alone would need | nothing: a table |
 | **R2.3d3 ship the launch** | the point and the hold the architect picks from d2's table; gates and ladders | the named settings |
-| **R2.3e1 diagnose** (Sonnet medium) | where the pull spread narrows (foul pulled grounders, `sprayNoise`, per-hitter spray), and whether the K offset is the league's level or Contact's spread | nothing |
+| **R2.3e1 diagnose** | where the pull spread narrows (foul pulled grounders, `sprayNoise`, per-hitter spray), and whether the K offset is the league's level or Contact's spread | nothing |
 | **R2.3e2 the pull fix** | the lever the architect names from e1 | one lever |
 | **R2.3e3 the strikeout fix** | the lever the architect names from e1 | one lever |
 
@@ -67,6 +66,8 @@ The owner's rule: split the Opus-high packets into smaller Opus-medium ones that
   - Every unnamed move over its band must be either explained in the report or reported as a miss. It is a stop if it touches an owner's choice.
   - Once a packet is merged, the architect re-pins the base.
 - **Its tests:** made-up ladders with a named move, an unnamed move and noise; the exit code is not 0 when an unnamed move exists.
+
+**Duet runs only Opus medium (the owner, Dec 13), so every packet here is Opus medium.** The architect's way to use that: packets that ship nothing can be bigger than a Sonnet-sized packet (R2.3c1 holds the parity check and the fit). The measuring packets may design their own measurements; only the choice of a lever stays with the architect. Shipping packets stay small, with one lever.
 
 **Interim runs:** a measuring packet doesn't hold the runs. A shipping packet holds them only with the lever it was given. If they still leave 4.3–4.6, it reports and stops, and doesn't add a lever. The second half is split the same way when it is planned: a measuring packet before every mechanism, and the mechanism written out in the packet so a medium run only builds it.
 
@@ -87,7 +88,7 @@ The owner's rule: split the Opus-high packets into smaller Opus-medium ones that
 
 On a stop: keep everything committed and pushed, write what stopped it, what was tried and what would unblock it, and don't start the next packet.
 
-### R2.3a The fetch plumbing (Sonnet, medium; tools only)
+### R2.3a The fetch plumbing (Opus, medium; tools only)
 - `sources.js`: add `hit_distance_sc` to `PITCH_REQUIRED` (after `hc_y`). Add it to the audit test fixture's days (`tools/tests/fixtures/audit/`, invented values) and check it in `audit.test.js`'s round trip. A fixture that gains a column is not a loosened test, but list it under "Tests changed".
 - `audit-fetch.yml`:
   - A `tag` input (publish only; default `audit-cache-v2`) feeds `TAG`.
@@ -106,7 +107,7 @@ On a stop: keep everything committed and pushed, write what stopped it, what was
 - Then `publish` with `run_ids` = the three new runs, 48702765865 and 48704224420, and `tag` = `audit-cache-v2`.
 - The architect posts the five run IDs and the release's asset count in `state.md`.
 
-### R2.3b The measuring rows (Sonnet, medium; tools only, during the fetch, on cache v1)
+### R2.3b The measuring rows (Opus, medium; tools only, during the fetch, on cache v1)
 - **Vision ladders** (row 2's note, Dec 12): whiff per swing and chase, each by pitch class (fastball, breaking, off-speed); a ladder by count (ahead, even, behind, two strikes); one by platoon (same and opposite hand); and the read against movement (whiff per swing by the pitch's break against its type's norm, terciles).
   - The slot rows are dropped (plan check 12).
 - **Discipline ladders:** zone swing and chase by count and platoon; take value (runs per 100 takes, scored with MLB 2025's run value by count, as `L1.discipline.swing_take`).
