@@ -959,3 +959,10 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - Every choice between levers is the architect's, made at review.
 - **Costs, said plainly:** about twice as many relays for the owner. Some fits (the launch shift) become a sweep and then a ship, not one search; the sweep is coarser, but the architect sees the whole surface first.
 - **No fatal flaw found.**
+
+## 194. The drift guard added (Dec 13, 2026; the architect; owner's request)
+- **Asked:** medium-effort packets that guard against drift.
+- **Built as a tool, not as recurring audit packets (Claude's default).** One packet, R2.3x (Sonnet medium, after R2.3b), builds `tools/driftcheck.js`. It compares both ladders and the whole league line (seasontest seeds 1–3: runs, slash line, K/BB, HR, extra-base hits, steals, errors, ERA spread, starters' innings, pitches, stars, season time, save size) against a pinned base. It flags every unnamed move beyond twice the seed-to-seed spread.
+- **From R2.3c1 on, every packet runs it.** An unnamed move is either explained in the report or reported as a miss.
+- **Why not audit packets:** they would repeat the review and still read only what they think of. A tool reads everything every time.
+- **Order:** b → x → c1 → c2 → c3 → d1 → d2 → d3 → e1 → e2 → e3.

@@ -47,6 +47,7 @@ The owner's rule: split the Opus-high packets into smaller Opus-medium ones that
 
 | Packet | Does | Ships to `tune.js` |
 |---|---|---|
+| **R2.3x the drift guard** (Sonnet medium; after b, before c1) | `tools/driftcheck.js` and its noise base (below) | nothing |
 | **R2.3c1 v2 parity** (Sonnet medium) | c's step 1: rows per day and shared cells against v1, v2's manifests committed | nothing |
 | **R2.3c2 the flight fit** | c's step 2: `tools/flightfit.js` and the fit; the report (rms, cells, HR, held-out, per-year factors) | nothing: the constants are proposed |
 | **R2.3c3 ship the flight** | c's steps 4–5 with the architect's chosen constants: field replay, `parks.js`, the league; a run hold only on the lever the architect names | the flight constants (+ the named hold) |
@@ -56,6 +57,16 @@ The owner's rule: split the Opus-high packets into smaller Opus-medium ones that
 | **R2.3e1 diagnose** (Sonnet medium) | where the pull spread narrows (foul pulled grounders, `sprayNoise`, per-hitter spray), and whether the K offset is the league's level or Contact's spread | nothing |
 | **R2.3e2 the pull fix** | the lever the architect names from e1 | one lever |
 | **R2.3e3 the strikeout fix** | the lever the architect names from e1 | one lever |
+
+**The drift guard (owner's request, Dec 13; the form is the architect's).** The risk with medium packets is a quiet drift: a number nobody named moves and nobody reads it. A separate packet that audits each packet would repeat the review and still read only what it thinks of. A tool that reads everything every time catches more, for less. So R2.3x builds one, once:
+- `node tools/driftcheck.js BASE.json AFTER.json` compares every row of both ladders, plus the whole league line from `seasontest.js` seeds 1–3, against a pinned base. The league line is runs, AVG / OBP / SLG, K %, BB %, HR, doubles, triples, steals, errors, ERA and its spread, starters' innings, pitches per game, the HR leaders, .600 hitters, the season's time and the save's size.
+- It prints every value that moved by more than its **noise band**, largest first, and marks each as named or not named. A value is named when the packet's report gives its row id under "Moved".
+- **The noise band:** R2.3x runs today's engine on seeds 1–3, twice where a run isn't deterministic. Each value's band is twice its seed-to-seed spread, with a floor for rows that are identical across seeds. The base and the bands are committed as `tools/lib/audit/drift/base-r23.json`.
+- **In every packet from c1 on:**
+  - The gates add `driftcheck.js` against the latest merged base.
+  - Every unnamed move over its band must be either explained in the report or reported as a miss. It is a stop if it touches an owner's choice.
+  - Once a packet is merged, the architect re-pins the base.
+- **Its tests:** made-up ladders with a named move, an unnamed move and noise; the exit code is not 0 when an unnamed move exists.
 
 **Interim runs:** a measuring packet doesn't hold the runs. A shipping packet holds them only with the lever it was given. If they still leave 4.3–4.6, it reports and stops, and doesn't add a lever. The second half is split the same way when it is planned: a measuring packet before every mechanism, and the mechanism written out in the packet so a medium run only builds it.
 
