@@ -734,6 +734,7 @@
     // whiffs unchanged; the hitters' wOBA spread .264-.392 [.265-.373] (was .269-.398).
     qualityBand: 'band', // R2.2s (plan check item 1): 'band' maps the quality offset inside the band the ball landed in (fair stays fair);
                        // 'contact' maps it inside the whole reach, so it decides foul or fair too (the variant; pitch.js resolve).
+    foulLoss: 1,    // R2.2e (Claude's default): a foul's off-center exit-speed loss x this (fouls are counted, never played)
     contactLoss: 0, // R2.2s: retired (the quality offset carries Contact out of the contact quality); was 0.28.
     // (R2.2b note) R2.2b (Claude's default): 0.28, was 0.35: with effort gone a good-contact hitter's balls came off 1.9 mph softer than a
                        // poor one's (pitch.test.js, Contact 70 against 45 at the same timing; it was 1.0 before R2.2b), now about 1.0 again.
