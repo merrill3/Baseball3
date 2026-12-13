@@ -6,6 +6,8 @@
 // tools/lib/audit/ledger.json (a few from out/B1.json, B2.json, B4.json, marked) with its n and a pass or miss. Columns the
 // engine doesn't have print "not built". Reads only: no core file changes (B3.pitch.resolve is wrapped in loadCore()'s sandbox).
 // Usage: node tools/batladder.js [--games=4860] [--seed=1] [--links=on|off|both] [--json[=FILE]] [--keep=DIR] [--cache=DIR]
+//        node tools/batladder.js --mlb=CACHE   (R2.3b) writes MLB's side of the Vision and Discipline rows, tools/lib/audit/r23b-targets.json,
+//            from an MLB audit cache with its tables built (node tools/audit.js run tables --cache=CACHE); plays nothing
 //   --games  regular-season games (default two seasons, as B3 pooled two); whole seasons are played (rounded up), each a new
 //            league from seed S, S+1, ... (engine.js seedOf), each batter-season a row of its own
 //   --links  off: GEN.hitLinks zeroed inside the sandbox only (E2's "links off"); both: plays the links-off league too and adds
@@ -37,6 +39,7 @@ const B1 = require('./lib/audit/B1');
 const B2 = require('./lib/audit/B2');
 const B3a = require('./lib/audit/B3');
 const B4 = require('./lib/audit/B4');
+const FAM = require('./lib/audit/families');
 const { loadCore } = require('./lib/load');
 
 const AUDIT = path.join(__dirname, 'lib', 'audit');
@@ -60,7 +63,7 @@ function args() {
   const opt = (k, d) => { const x = a.find((s) => s === '--' + k || s.startsWith('--' + k + '=')); return x === undefined ? d : x.includes('=') ? x.slice(k.length + 3) : true; };
   const links = opt('links', 'on');
   if (!['on', 'off', 'both'].includes(links)) throw new Error('batladder: --links is on, off or both');
-  return { games: parseInt(opt('games', '4860'), 10), seed: opt('seed', '1'), links, json: opt('json', null), keep: opt('keep', null), cache: opt('cache', null) };
+  return { games: parseInt(opt('games', '4860'), 10), seed: opt('seed', '1'), links, json: opt('json', null), keep: opt('keep', null), cache: opt('cache', null), mlb: opt('mlb', null) };
 }
 
 // ---- playing: A5's export with the hook ----
@@ -74,7 +77,7 @@ function hook(linksOff, bad) {
     B3.pitch.resolve = function (g, pitch, swing) {
       const out = res.apply(this, arguments), Sw = B3.tune.SWING;
       const side = g.teams[g.half], id = side.lineup[side.spot], b = side.inp[id];
-      const rec = { b: id };
+      const rec = { b: id, hx: pitch.hx, vz: pitch.vz };
       if (swing.swing) {
         rec.plane = Sw.attack + Sw.pathLA * (b.bat.swingPath || 0);
         rec.depth = DEPTH0 - swing.timing * pitch.speed * Sw.plateShare * MPH_IN_MS;
@@ -91,6 +94,8 @@ function hook(linksOff, bad) {
       const v = RV[e.c] && RV[e.c][res];
       if (fin(v)) x.delta_run_exp = v; else bad.rv++;
       if (e.r === 'X') x.woba_value = WOBA[res] || 0;
+      // R2.3b: the pitch's break as thrown, Savant's pfx (feet, the catcher's view), so the cache's ivb / hb follow (families.js)
+      if (fin(rec.hx) && fin(rec.vz)) { x.pfx_x = rec.hx / 12; x.pfx_z = rec.vz / 12; }
       if (rec.plane !== undefined) { x.attack_angle = Math.round(rec.plane * 100) / 100; x.intercept_ball_minus_batter_pos_y_inches = Math.round(rec.depth * 100) / 100; }
       return x;
     };
@@ -153,7 +158,8 @@ async function measure(dir) {
     const sq = ev >= 0.8 * (1.23 * bs + 0.23 * rel * share) ? 1 : 0, e = (fair[k] = fair[k] || { ip: 0, sqIp: 0, fo: 0, sqFo: 0 });
     for (const a of [e, lgF]) { if (ip) { a.ip++; a.sqIp += sq; } else { a.fo++; a.sqFo += sq; } }
   }
-  return { ys, tab, V1, b1, V2, St, E3, V4, speed, bctl, rng, lg, fair, lgF, pa };
+  const fam = await FAM.values(dir, tab); // R2.3b: the Vision and Discipline families
+  return { ys, tab, V1, b1, V2, St, E3, V4, speed, bctl, rng, lg, fair, lgF, pa, fam };
 }
 
 // ---- targets and rows ----
@@ -385,6 +391,19 @@ function ladders(M, MO) {
     const xs = R.map((x) => x[0]), ys = R.map((x) => x[1]), r = R.length > 10 ? S.corr(xs, ys) : NaN, slope = fin(r) ? r * S.sd(ys) / S.sd(xs) * 10 : NaN;
     out.push({ id: 'R2.2f bat_control.r', stat: 'r of Bat Control (the rollup of Contact, Barrel and Launch) with runs per 600 PA (info)', mlb: '-', n: R.length, engine: String(r3(r)), verdict: 'info' });
     out.push({ id: 'R2.2f bat_control.runs10', stat: 'runs per 600 PA per +10 Bat Control (info; the spread of Bat Control is narrower than a rating\'s, as a weighted mean)', mlb: '-', n: R.length, engine: String(r3(slope)), verdict: 'info' }); }
+
+  // R2.3b: the Vision and Discipline families (tools/lib/audit/families.js), batter-seasons on B1's filter, each a percentile ladder
+  // against MLB's pooled 2024-2026 batter-seasons read off cache v1 (tools/lib/audit/r23b-targets.json; node tools/batladder.js --mlb=CACHE).
+  { const TG = fs.existsSync(FAM.TARGETS) ? JSON.parse(fs.readFileSync(FAM.TARGETS, 'utf8')) : null, F = M.fam.rows;
+    for (const fam of ['vision', 'discipline']) {
+      sec(fam === 'vision' ? 'R2.3b: Vision (whiff and chase by pitch class; whiff by count, by platoon and against the pitch\'s break; batter-seasons, B1\'s filter)'
+        : 'R2.3b: Discipline (zone swing and chase by count and by platoon; take value; batter-seasons, B1\'s filter)');
+      for (const [f, k, stat] of FAM.ROWS) {
+        if (f !== fam) continue;
+        const id = FAM.idOf(f, k), t = TG && TG.rows[id];
+        out.push(t ? pctRow(id, stat, F.map((e) => e[f][k]).filter(fin), t.p, t.n) : nbRow(id, stat, '', 'no MLB side: run node tools/batladder.js --mlb=CACHE'));
+      }
+    } }
   return out;
 }
 // A percentile row from quantiles already taken (B3's within-batter SDs).
@@ -422,6 +441,7 @@ async function side(o, linksOff, dirOpt) {
 
 async function main() {
   const o = args(), t0 = Date.now();
+  if (o.mlb) { await FAM.targets(o.mlb, (s) => process.stderr.write(s + '\n')); return; }
   const keep = o.keep === true ? null : o.keep, base = o.cache || keep;
   const M = await side(o, o.links === 'off', base);
   const MO = o.links === 'both' ? await side(o, true, base ? base + '-links-off' : null) : null;
