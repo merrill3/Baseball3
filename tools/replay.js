@@ -218,4 +218,4 @@ async function main() {
 }
 
 if (require.main === module) main();
-module.exports = { readReal, readCache, field, cellOf };
+module.exports = { readReal, readCache, field, cellOf, ballOf };

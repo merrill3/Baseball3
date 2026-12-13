@@ -21,11 +21,13 @@ function bat(seed, zone, ci, single) {
 function pitch(seed, velo) { return { seed: String(seed), rows: [{ id: 'P.velo', engine: pct(velo), n: 590, verdict: 'pass' }] }; }
 function season(seed, runs, hr, secs) { return { tool: 'seasontest', seed: String(seed), line: { 'league.runs': runs, 'league.hr': hr, 'league.seconds': secs, 'league.slg600': 3 } }; }
 
-function base() {
+// R2.3x's rule, named so these tests keep testing the same bands whatever the default becomes (R2.3c1 step 0 sets it).
+const R23X = { x: 2, floorRel: 0.01, floorAbs: 0.001 };
+function base(rule) {
   return D.makeBase(
     [bat(1, [80, 84, 86, 88, 92], [0.27, 0.05, 0.43], 1.20), bat(2, [80.2, 84.1, 86.3, 88, 92.1], [0.25, 0.03, 0.41], 1.22), bat(3, [79.9, 83.9, 85.9, 87.9, 91.8], [0.28, 0.06, 0.45], 1.19)],
     [pitch(1, [88, 91, 93, 94, 96]), pitch(2, [88.1, 91.2, 92.9, 94.1, 96]), pitch(3, [87.9, 91, 93.1, 94, 96.1])],
-    [season(1, 4.35, 1.18, 80), season(1, 4.35, 1.18, 84), season(2, 4.39, 1.18, 82), season(2, 4.39, 1.18, 85), season(3, 4.38, 1.15, 86), season(3, 4.38, 1.15, 88)], '1', 'made up');
+    [season(1, 4.35, 1.18, 80), season(1, 4.35, 1.18, 84), season(2, 4.39, 1.18, 82), season(2, 4.39, 1.18, 85), season(3, 4.38, 1.15, 86), season(3, 4.38, 1.15, 88)], '1', 'made up', rule || R23X);
 }
 // The run after a packet: X.zone's median moves a lot (named), league.runs moves a lot on every seed (unnamed),
 // X.ci and the velocity row move inside their bands (noise).
@@ -99,6 +101,40 @@ module.exports = function (t) {
     assert.ok(D.compare(base(), run, [], { skipTime: true }).ok);
   });
 
+  t.test('the band rule: a base keeps its rule; rebanded works the bands out again from the seeds it keeps', () => {
+    const b = base(), w = D.rebanded(b, { x: 4, floorRel: 0.05, floorAbs: 0.01 });
+    assert.deepStrictEqual(b.band_rule, { x: 2, floor_rel: 0.01, floor_abs: 0.001 });
+    assert.ok(Math.abs(w.values['bat|X.zone|p50'].band - 4 * (86.3 - 85.9)) < 1e-9);
+    assert.ok(Math.abs(w.values['season2|league.runs'].band - 4 * 0.04) < 1e-9);
+    assert.ok(Math.abs(w.values['bat|X.zone|n'].band - 30) < 1e-9); // the floor: 5% of 600
+    assert.ok(Math.abs(w.values['season1|league.slg600'].band - 0.15) < 1e-9);
+    assert.strictEqual(b.values['bat|X.zone|p50'].band, 2 * b.values['bat|X.zone|p50'].band / 2); // the base itself is untouched
+    const m = base({ x: 4, floorRel: 0.05, floorAbs: 0.01 });
+    for (const k in m.values) assert.ok(Math.abs(m.values[k].band - w.values[k].band) < 1e-9, k);
+    assert.strictEqual(D.RULE.x, D.BAND_X);
+  });
+
+  t.test('the reshuffle test: other seeds relabelled as the base\'s, the share of values flagged under each rule', () => {
+    const b = base();
+    // Other seeds: the ladders on seed 5, seasons 4-6; X.zone's p95 and league.runs on season 5 sit outside 2x but inside 4x.
+    const other = D.makeRun(Object.assign(bat(5, [80, 84, 86, 88, 92.8], [0.27, 0.05, 0.43], 1.20)), pitch(5, [88, 91, 93, 94, 96]),
+      [season(4, 4.35, 1.18, 30), season(5, 4.5, 1.18, 30), season(6, 4.38, 1.15, 30)]);
+    const r = D.relabel(b, other);
+    assert.strictEqual(r.bat.meta.seed, '1'); assert.strictEqual(r.pitch.seed, '1');
+    assert.deepStrictEqual(Object.keys(r.seasons).sort(), ['1', '2', '3']);
+    assert.strictEqual(r.seasons['2']['league.runs'], 4.5);
+    const at2 = D.reshuffle(b, [other], R23X), at4 = D.reshuffle(b, [other], { x: 4, floorRel: 0.01, floorAbs: 0.001 });
+    assert.strictEqual(at2.flagged, 2, JSON.stringify(at2)); // X.zone p95 and season 2's runs; the time is never counted
+    assert.strictEqual(at4.flagged, 0);
+    assert.strictEqual(at2.total, at4.total);
+    assert.strictEqual(at2.total, Object.keys(b.values).filter((k) => !b.values[k].machine).length);
+    assert.ok(Math.abs(at2.rate - 2 / at2.total) < 1e-12);
+    assert.strictEqual(at2.kinds.season.flagged, 1);
+    // A row that changes shape flags every value it holds.
+    const odd = JSON.parse(JSON.stringify(other)); odd.bat.rows.find((x) => x.id === 'X.ci').engine = '0.3';
+    assert.strictEqual(D.reshuffle(b, [odd], { x: 4, floorRel: 0.01, floorAbs: 0.001 }).flagged, 4); // est, lo, hi, n
+  });
+
   t.test('the CLI exits 1 on an unnamed move, 0 when it is named or on noise', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'drift-'));
     try {
@@ -114,6 +150,13 @@ module.exports = function (t) {
       assert.strictEqual(run([B, moved, '--named-file=' + names]).status, 0);
       assert.strictEqual(run([B]).status, 1); // nothing to compare: every source skipped
       assert.strictEqual(run([]).status, 2);
+      const sh = run(['reshuffle', B, noisy, '--x=2,4']);
+      assert.strictEqual(sh.status, 0, sh.stdout + sh.stderr);
+      assert.ok(/x 2 .* flags .*\n.*x 4 /.test(sh.stdout), sh.stdout);
+      const nb = path.join(dir, 'b4.json');
+      const made = spawnSync(process.execPath, [tool, 'base', '--bat=' + f('b1.json', bat(1, [80, 84, 86, 88, 92], [0.27, 0.05, 0.43], 1.2)), '--x=4', '--floor-rel=0.05', '--out=' + nb], { encoding: 'utf8' });
+      assert.strictEqual(made.status, 0, made.stdout + made.stderr);
+      assert.deepStrictEqual(JSON.parse(fs.readFileSync(nb, 'utf8')).band_rule, { x: 4, floor_rel: 0.05, floor_abs: 0.001 });
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

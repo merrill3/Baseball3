@@ -1038,6 +1038,51 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   2. The batter ladder's seeds share a season, so its spread reads small. Step 0's 1 % test covers it, because the reshuffle includes those rows.
   3. `--skip-time` is accepted for packets on another machine. The architect checks the season's time here at each review (39 s for seed 1).
 
+## 199. R2.3c1, v2's parity check and the flight fit (Dec 13, 2026; branch `claude/r23c1-flightfit` from `claude/optimistic-rubin-5osy34` at `c266f72`; a Duet thread session, Opus; tools only, nothing shipped to `tune.js`)
+- **Step 0, the drift guard's band (198 ruling 1):** the band is now **7× the seed-to-seed range, with a floor of 4 % of the value (or 0.001)** for values the same on every seed. The **reshuffle test** (`node tools/driftcheck.js reshuffle BASE RUN...`, new) runs the same code on seeds the base never played (ladders 5, 7, 9; seasons 4–12 in three sets), relabels them as base seeds and counts the flags: **0.79 %** of 4,425 values (the three runs 0.95 / 0.88 / 0.54 %; ladders' batter rows 0.97 %, pitch rows 0.60 %, league line 0.77 %, floor values 3 of 102). For comparison: 2× 9.2 % (R2.3x's rule), 3× 4.5 %, 4× 2.6 %, 5× 1.8 %, 6× 1.3 %, 7× with a 1 % floor 0.93 % but one run 1.08 %. A normal-noise simulation agreed (2× 8.9 %, 6× 1.0 %).
+  - **Claude's default:** the smallest multiple, in half steps, then the smallest whole-percent floor, that keeps the pooled rate and each run's rate at or under 1 %.
+  - **Base re-pinned** (`tools/lib/audit/drift/base-r23.json`): every ladder value and season value was the same as R2.3x's base on these runs; only the season's time is this machine's (three seasons at once, 66–68 s). The base now records its band rule (`band_rule`).
+  - Bands now: runs ±0.29 (was 0.08), HR 0.21 (0.06), K % 2.2 (0.64), ERA 0.27 (0.08), season time 15 s.
+- **Step 1, v2's parity check: passes.** Release `audit-cache-v2` (published 11:17 UTC, 189 assets, at `c266f72`). Rows per day: **615 days, 0 differ** from v1's committed manifests; **2,141,219 pitches** in both, 0 in one release only. Columns: v1 77, v2 78 (only `hit_distance_sc` is new). Differing cells, every column under 0.1 %: the most is `outs_when_up` 99 cells (0.005 %), then `delta_run_exp` 90, `batter` 86, `pitcher` 81, `age_bat` 71, all in 2024-04 (game 745519 was re-scored), plus `pitch_type` 1 cell in 2025-05 and 6 in 2026-06. `hit_distance_sc` blanks by `bb_type`: fly ball 190 of 99,411 (0.19 %), ground ball 1,065 of 158,805 (0.67 %), line drive 69 of 88,728 (0.08 %), popup 30 of 26,763 (0.11 %). It is also filled on 338,340 pitches not in play (fouls). Tool `tools/v2parity.js V1 V2 [--json=FILE]`; v2's manifests, release record and parity result in `tools/lib/audit/v2/` (the lb and MLB API manifests are identical to v1's, so not copied).
+  - **The families' MLB targets on v2:** `batladder.js --mlb` re-read on v2 moves 5 percentiles by 0.01–0.02 (chase on fastballs p25 21.30 → 21.29 and p75 29.69 → 29.71, high whiffs p75 30.69 → 30.71, zone swing p50 68.06 → 68.05, chase p25 24.12 → 24.11) and the manifest hash. **Kept on v1** (Claude's default; nothing reads v2's targets yet).
+- **Step 2, the fit (`tools/flightfit.js`, new):** `node tools/flightfit.js --cache=V2 [--json=FILE]`.
+  - **Data:** **186,255 air balls** (2024 61,607, 2025 62,709, 2026 61,939); train 148,856, held out 37,399 (every game with `game_pk % 5 == 0`). Left out: launch angle 150,550, exit speed 14,866, spray 11,719, Denver 6,985, bunts 1,694, missing fields 1,483, no distance 174.
+  - **How:** the search uses `airFlight`, a copy of `B3.ball.flight`'s first flight to the first landing at the league's mean park (5× faster); a new test checks it lands where `B3.ball.flight` does on 800 balls under two sets of constants. Cells: exit speed 70 / 85 / 95 / 100 / 105+ × launch angle 6 / 10 / 20 / 25 / 30 / 35 / 40 / 50–70 × spray (pulled 15°+ toward the pull side / center / opposite 15°+), 116 cells with 30+ balls, weighted equally. Objective: cell rms² + (100 × the home-run gap's share)². Nelder–Mead on a 37k sample (470 evaluations), then a polish on every train ball (251), then `drag` alone on 2024's balls with the shape held. The report goes through `B3.ball.flight` itself on every ball. All the above are **Claude's defaults**. Result: `tools/lib/audit/v2/flightfit-r23c1.json`.
+  - **Proposed constants (not applied):**
+
+    | | drag | dragPow | lift | liftFull | sliceLift | hookLift | hookFrom | hookTo |
+    |---|---|---|---|---|---|---|---|---|
+    | today | 0.00158 | 0.77 | 0.00123 | 29 | 0.016 | 0.025 | 13 | 27 |
+    | proposed | **0.001633** | **0.727** | **0.001385** | 29 | **0.0108** | **0.0097** | **42.5** | **34.3** |
+
+  - **Results, before → after:** ball rms train **18.4 → 17.9 ft**, held out **18.4 → 17.8** (Session 21: 23 ft on 4,296 balls of every kind; today's set is air balls only). Cell rms **8.71 → 6.87 ft**, held out **8.29 → 6.54**. Home runs on all balls: real **15,143**, before **16,381 (+8.2 %)**, after **15,470 (+2.2 %)**. By season after: 2024 4,982 vs 4,955 (+0.5 %), 2025 5,568 vs 5,151 (+8.1 %), 2026 4,920 vs 5,037 (−2.3 %); mean distance gap 2024 +0.2 ft, 2025 +1.9, 2026 +0.0.
+  - **Per-year drag factors (info):** 2025 ×1.011, 2026 ×0.997 of 2024's (all three seasons together 0.001639).
+  - **Home runs by exit speed × launch angle, real / before / after** (the rows that hold them):
+
+    | EV \ LA | 20 | 25 | 30 | 35 | 40 |
+    |---|---|---|---|---|---|
+    | 85 | 1 / 0 / 0 | 58 / 61 / 34 | 107 / 55 / 47 | 43 / 8 / 6 | 8 / 0 / 0 |
+    | 95 | 91 / 99 / 82 | 658 / 583 / 643 | 827 / 650 / 706 | 365 / 294 / 288 | 73 / 50 / 30 |
+    | 100 | 845 / 839 / 802 | 2,339 / 2,717 / 2,516 | 1,894 / 2,065 / 1,846 | 773 / 723 / 587 | 160 / 152 / 93 |
+    | 105 | 2,023 / 2,745 / 2,545 | 2,547 / 2,791 / 2,790 | 1,371 / 1,570 / 1,543 | 562 / 648 / 574 | 154 / 162 / 122 |
+
+    Also 105 mph at 10°: 228 / 169 / 216; 100 at 10°: 13 / 0 / 0.
+  - **The cell table** (engine minus real, ft, before > after) is in the run's output and the JSON's `cells`. What stays after the fit: opposite-field balls at 35–50° still carry **+9 to +19 ft** too far (100 mph at 50–70°: 32 > 19); hard pulled liners (100–105 mph at 10–25°) **+7 to +14**; pulled and center fly balls at 70–95 mph and 25–40° fall **5–14 ft short**. These look like the model's form (one spin term per side), not its constants.
+- **Gates** (no file under `js/` changed, so before = after): `test.js` **264 passed** (259 + 5 new); `gametest.js 1000 7` all checks passed, **checksum 684dbc32**; `seasontest.js` seeds 1 / 2 / 3: runs **4.35 / 4.39 / 4.38**, HR **1.18 / 1.18 / 1.15**, all checks passed, **67.9 / 69.3 / 69.4 s** (three at once). Batter ladder **75 / 27 / 5**, pitch **112 / 22 / 8**, no flips. Drift guard on those runs against the re-pinned base: **0 moves, exit 0**. `PIT.soft` 0.89 untouched; `BALL.live` 1 and `BALL.air.k` unchanged.
+- **Tests changed:** `tools/tests/driftcheck.test.js`'s fixture base now names R2.3x's band rule (2×, 1 % floor) explicitly, because the default rule moved to 7× / 4 %. Its assertions and values are unchanged, so nothing was loosened. New: `driftcheck.test.js` 2 (the band rule and re-banding; the reshuffle and relabelling), `v2parity.test.js` 1, `flightfit.test.js` 2.
+- **Not run:** `boot-check.js`, `player-page-check.js`, `library-check.js` (the architect's; no page changed). Steps 4–5 (field replay, `parks.js`, the league) are R2.3c2's.
+- **Open items for the architect:**
+  1. **`hookFrom` 42.5.** The fit pushed the hook's start to 42.5° toward the opposite side, so it now reaches almost every ball and acts as a general cut in lift at low angles (with `hookLift` down to 0.0097). It fits better, but it changes what the term means. If you'd rather keep the hook a pull-side effect, I can refit with `hookFrom` held at 13.
+  2. **The fit isn't unique.** A small smoke run (4k sample) landed elsewhere (`hookFrom` 13.5, `dragPow` 0.80, cell rms 8.32). The full run's 6.87 is better, but the surface is flat in places.
+  3. **2025 carries less:** with one shape for all three seasons, 2025's home runs run 8 % high. The plan sets `drag` on 2024; 2026 sits close to 2024.
+  4. **What the form can't fit** (opposite-field fly balls long, hard pulled liners long, soft fly balls short): a new term would be its own decision.
+  5. The bands are now wide (runs ±0.29). Five or more base seeds would narrow them at the same 1 % rate.
+  6. Two rows flag on every reshuffle (`L1.raw_power.barrelCost.ev` with links off; `real.DL Top starter's innings`); their spread is wider than three seeds show.
+  7. v2 fills `hit_distance_sc` on fouls too; the fit uses balls in play only.
+- **Proposed text (not edited; Docs version):** ARCHITECTURE.md's tools list: "`tools/v2parity.js` (R2.3c1): compares audit-cache-v2 against v1's manifests and cells. `tools/flightfit.js` (R2.3c1): fits the flight constants on every 2024–2026 air ball in audit-cache-v2; proposes, never writes `tune.js`." And in the driftcheck line: "flags every unnamed move past 7× its seed-to-seed range (floor 4 %), set by the reshuffle test."
+- **Commits:** `9942b2f` (step 0), `d2a18bd` (step 1), `95b7b77` (step 2), and this section.
+- **Hand-off:** R2.3c1 waits for the architect's review of `claude/r23c1-flightfit` and the choice of constants for R2.3c2. Nothing else started.
+
 ## 199a. Cache v2 published (Dec 13, 2026; the architect)
 - **Runs:** sc2024 `49092517549`, sc2025 `49096117254` and sc2026 `49092531449`, all green. The first sc2025, `49092524484`, was cancelled by GitHub's one-pending-run-per-group rule and dispatched again. `lb` `48702765865` and `mlbapi` `48704224420` are v1's.
 - **The publish:** run `49102829421`, green. Release **`audit-cache-v2`** has 189 assets (24 month files). Its `manifest.json` has `hit_distance_sc` (number), 615 days and 2,141,219 pitches. **`audit-cache-v1` is untouched** (189 assets).
