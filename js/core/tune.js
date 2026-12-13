@@ -733,7 +733,8 @@
                        // His hardest swing: batSd x this above his average (step 1.5: Raw Power is a ceiling; Statcast's
                        // hardest-hit balls stop near 110 mph for an average bat)
     plateShare: 0.9,   // pitch speed at the plate as a share of release speed
-    offLoss: 0.34,     // R2.2e (Claude's default, the runs hold): 0.34, was 0.36 (the contact,barrel link at -0.1 took about 0.07 runs; seeds 1-3 4.28-4.33 -> 4.35-4.39). R2.2b: 0.36, was 0.37, with bar.loss 0.135. Exit speed lost at the glancing edge (scales with the *where* error to offPow; step 1.5, was 0.42
+    offLoss: 0.30,     // R2.3c3 (the architect's named hold, temporary: R2.3d re-levels; 0.30 Claude's default): 0.30, was 0.34, after the new
+                       // flight (seeds 1-3 4.25 / 4.30 / 4.21 -> 4.34 / 4.43 / 4.37; 0.28 gave 4.40 on seed 1). R2.2e (Claude's default, the runs hold): 0.34, was 0.36 (the contact,barrel link at -0.1 took about 0.07 runs; seeds 1-3 4.28-4.33 -> 4.35-4.39). R2.2b: 0.36, was 0.37, with bar.loss 0.135. Exit speed lost at the glancing edge (scales with the *where* error to offPow; step 1.5, was 0.42
                        // with a square; Session 22, was 0.45: with foulBack's wider fair core; Session 23, was 0.485: with SWING.bar)
     offPow: 2.25,      // R2.2d (Claude's default, the architect's targets: home runs 1.07-1.21 a team-game, average near .245): 2.25, was
                        // 2.5, with offUnder 1.0: a ball met a little off center keeps less of its exit speed, so fewer near-misses carry out
