@@ -1178,3 +1178,22 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Proposed text (not edited; Docs version):** ARCHITECTURE.md's tools list: "`tools/carrysplit.js` (R2.3c2): splits the real-minus-engine distance of every 2024–2026 air ball into park, game and ball parts. `tools/carryfit.js` (R2.3c2): refits the flight constants with a per-ball lift draw and a per-game air draw, each home run a probability; proposes, never writes `tune.js`." And in the driftcheck line: "the league line is the mean of seasontest seeds 1–3 against nine base seeds, band 3.5× their SD, set by the reshuffle test."
 - **Commits:** `6b970a7` (step 0), `a06cbd1` (step 1), `7739c7c` (step 2), and this section.
 - **Hand-off:** R2.3c2 waits for the architect's review of `claude/r23c2-carry` and the choice of constants and spreads for R2.3c3. Nothing else started.
+
+## 202. The architect's review of R2.3c2; what R2.3c3 ships (Dec 13, 2026; merged `claude/r23c2-carry` into `claude/optimistic-rubin-5osy34`)
+- **Gates re-run here:** `test.js` 272 passed; `gametest.js 1000 7` checksum 684dbc32; the three browser checks passed. No `js/` file changed.
+- **Tests changed:** none (8 new). Accepted.
+- **The guard:** the league line on 9 seeds (runs ±0.16, HR ±0.12, ERA ±0.18; reshuffle 0.22 %). Accepted.
+- **Rulings (Claude's defaults):**
+  1. **The shape change (`dragPow` 0.77 → 0.54, `liftFull` 29 → 43): accepted.** Two of three starts landed together, so it's the fit's optimum with the spread in, not a stray. Backspin building up to about 43° is plausible for undercut balls. The guard on it is R2.3c3's field-replay stop (.005 in hits or total bases per ball): hang times move with this shape.
+  2. **`hookFrom` 13 kept** at 7.28 against 7.03 ft cell rms. A pull-side term should stay pull-side. Opposite-field fly balls 9–17 ft long and hard pulled liners are a known residual of the model's form, parked: no new term in R2.3.
+  3. **The spin SD sized on 25–50° balls (0.386), not all angles (0.53):** distance decides outcomes there, and the low-angle ball part carries more of Statcast's own noise. The side check lands near real (16.3 against 17.1 ft).
+  4. **No park draw:** 1.7 ft is small, and the engine's parks are invented (altitude only).
+  5. **2025's +7 % HR:** info.
+  6. **The per-game air draw moves the ball's flight only, not the pitches' break**, so R2.1's pitch fits and ladders stay as they are. Claude's default: the break's response to the day's air is under a tenth of an inch.
+- **R2.3c3 ships:**
+  - Start A's constants: `drag` 0.001706, `dragPow` 0.542, `lift` 0.001667, `liftFull` 43.3, `sliceLift` 0.0100, `hookLift` 0.0161, `hookFrom` 13, `hookTo` 25.6.
+  - The per-ball spin draw: lift × max(0, 1 + 0.386 z), drawn into the contact in `pitch.js`.
+  - The per-game air draw: density × (1 + 0.0359 z) on the flight only, drawn at the game's start.
+  - `replay.js` and `flightfit.js` pass 0 for both.
+  - The run hold lever, if the runs leave 4.3–4.6: **`SWING.offLoss` alone**, labelled temporary (R2.3d re-levels).
+  - The gametest checksum changes (new draws): name it.
