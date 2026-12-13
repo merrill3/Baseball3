@@ -24,6 +24,7 @@ const { loadCore } = require('./lib/load');
 const S = require('./lib/stats');
 const P6 = require('./lib/audit/P6');
 const { seedOf } = require('./lib/audit/engine');
+const GSOFT = require('./lib/audit/gsoft');
 
 const AUDIT = path.join(__dirname, 'lib', 'audit');
 const LEDGER = JSON.parse(fs.readFileSync(path.join(AUDIT, 'ledger.json'), 'utf8'));
@@ -94,7 +95,8 @@ function record(B3, g, thrown, opts, year, rows, bad, gi) {
       swing: e.r === 'S' || e.r === 'F' || e.r === 'X' ? 1 : 0, whiff: e.r === 'S' ? 1 : 0, contact: e.r === 'F' || e.r === 'X' ? 1 : 0,
       inplay: e.r === 'X' ? 1 : 0, ev: e.r === 'X' && fin(e.ev) ? e.ev : NaN, la: e.r === 'X' && fin(e.la) ? e.la : NaN,
       pa: pa ? 1 : 0, k: pa && pa.res === 'K' ? 1 : 0, bb: pa && pa.res === 'BB' ? 1 : 0,
-      c: e.c, res: resultOf(e.r, pa) // R2.1f: the count and the result, for the count-and-result run value (tools/breakscatter.js)
+      c: e.c, res: resultOf(e.r, pa), // R2.1f: the count and the result, for the count-and-result run value (tools/breakscatter.js)
+      ...GSOFT.extra(g, e, pa, p) // R2.3b: the batter's side, plate x, inning, event and batted-ball type (the G-SOFT row)
     });
   }
   if (j !== thrown.length) bad.align += Math.abs(thrown.length - j);
@@ -240,7 +242,22 @@ function ladders(run) {
   }
   sec('Pitch-to-pitch scatter and each pitcher\'s spin efficiency (R2.1f; MLB 2025 from tools/lib/audit/r21f-targets.json)');
   for (const r of scatterRows(rows, run.B3)) out.push(r);
+  sec('G-SOFT: each pitcher\'s exit-speed residual (R2.3b; P5\'s definition on the engine\'s own pitch log, tools/lib/audit/gsoft.js; MLB 2025 re-read from out/P5.json)');
+  for (const r of gsoftRows(run.gsoft)) out.push(r);
   return out;
+}
+
+// G-SOFT (R2.3b): the engine's split-half SB (inside MLB 2025's interval) and true SD of the full model's exit-speed residual (within 25% of
+// MLB's), per pitcher-season with 250+ batters faced and 30+ balls in play each half; every season played pooled. Claude's default pass rules.
+function gsoftRows(G) {
+  const P5 = JSON.parse(fs.readFileSync(path.join(__dirname, 'lib/audit/out/P5.json'), 'utf8')).metrics.ev_D, h = P5.rel.half[GSOFT.YEAR], sd = P5.value.sd_true;
+  const tag = G ? ' (engine: ' + G.seasons + ' season' + (G.seasons > 1 ? 's' : '') + ' pooled)' : '';
+  if (!G) return [nbRow('P5.ev_D.sb', 'G-SOFT split-half SB', null, h.r + ' [' + h.ci.join(', ') + ']'), nbRow('P5.ev_D.sd_true', 'G-SOFT true SD, mph', null, String(sd))];
+  const e = G.half;
+  return [
+    Object.assign(ciRow('P5.ev_D.sb', 'G-SOFT: split-half SB of the exit-speed residual (full model D), pitcher-seasons with 250+ batters faced, 30+ balls in play each half' + tag, e ? { b: e.r, ci: e.ci } : { b: NaN }, G.n, h.r, h.ci), { mlb_n: h.n }),
+    oneRow('P5.ev_D.sd_true', 'G-SOFT: true SD of that residual (halves\' covariance), mph' + tag, G.sdTrue, G.n, sd, P5.value.n)
+  ];
 }
 
 // R2.1f (tools/breakscatter.js measures MLB's side the same way; its JSON holds MLB 2025's numbers, so no cache is needed here):
@@ -452,11 +469,12 @@ function text(o, tab) {
   return L.join('\n');
 }
 
-function main() {
+async function main() {
   const o = args(), t0 = Date.now();
   if (!(o.games > 0)) throw new Error('pitchladder: --games must be a positive number');
   const run = play(o);
   perceive(run.rows);
+  run.gsoft = await GSOFT.measure(run.rows, run.B3, run.B3.rng.create('G-SOFT ' + o.seed), null);
   const tab = ladders(run);
   const info = { games: o.games, seed: String(o.seed), seasons: run.seasons, pitches: run.rows.length, pitchers: new Set(run.rows.map((r) => r.y + ':' + r.pid)).size, align: run.bad.align };
   const flight = S.quantiles(run.rows.filter((r) => r.type === 'FF').map((r) => r.ms)), perc = S.quantiles(run.rows.filter((r) => r.type === 'FF').map((r) => r.perc));
@@ -472,5 +490,5 @@ function main() {
   if (run.bad.align) process.exitCode = 1;
 }
 
-if (require.main === module) main();
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
 module.exports = { play, ladders, COLUMNS };
