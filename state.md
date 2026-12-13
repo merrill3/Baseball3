@@ -909,3 +909,18 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - **Still the owner's to ask for** (phase2-r22 section 5): 2, slower swings at pitches off the plate; 3, a per-hitter spread in swing speed and a two-strike tendency. Neither is built.
   - **Known and labelled, not fixed:** DESIGN.md 10.2's prose (Mastery as "grade", the arsenal's `shape`) keeps older wording under its banner until R2.5 rewrites 10.4–10.11. The arsenal's `shape` key is still live in code; R2.4 decides it (G-SHAPE).
   - **The next architect** re-runs the drift check against the code as R2.3's plan check (phase1-plan row 2's R2.3 list item by item against `tune.js`, `pitch.js` and `ratings.js`) before writing any packet.
+
+## 189. R2.3 planned (Dec 13, 2026; the architect, a fresh session; branch `claude/optimistic-rubin-5osy34`)
+- **Drift check (the plan check), Based on docs version 270: matches.** Row 2's R2.3 list item by item against the code, in `docs/overhaul/phase2-r23.md` section 1 (18 items). The ones that change the plan:
+  - The workflow's publish has `audit-cache-v1` hard-coded and replaces every asset, so as it stands it would overwrite v1. It gets a tag input.
+  - `replay.js` reads raw CSV, not the cache.
+  - `BALL.live` 1 means MLB 2024's ball (owner's choice), so `drag` is set on 2024's balls.
+  - The fielding fits ride on this flight.
+  - Gate 1's slot novelty conflicts with spec 6.6 (dropped).
+  - The synergy pairs are already gone (off the list).
+  - The `PIT.deception` and `PIT.aim` pins are still live, and the nibble payoff is keyed on Aim.
+  - The catcher's game calling is the owner's question.
+  - Two stale comments.
+- **v1's `lb` and `mlbapi` artifacts live until 2027-03-11** (runs 48702765865, 48704224420), so v2 needs only the three sc runs.
+- **Packets (first half):** R2.3a the fetch plumbing (Sonnet medium); then the architect dispatches the fetch and publishes v2; R2.3b the measuring rows (Sonnet medium, during the fetch); R2.3c the flight refit (Opus high); R2.3d launch from contact quality with `PIT.soft` retired (Opus high); R2.3e the pull width and the strikeout spread (Opus high). The second half (Gate 1, zone intent, the movement hooks per type, Craftiness, the catcher's game calling) is planned after R2.3e.
+- **Next:** Duet runs R2.3a from `claude/optimistic-rubin-5osy34`.

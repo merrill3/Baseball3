@@ -1,0 +1,161 @@
+# Ratings overhaul, Phase 2: R2.3 (the gates re-pointed), plan check and packets
+
+*Written by the architect on Dec 13, 2026 (branch `claude/optimistic-rubin-5osy34` at `5e5b200`, R2.2 done, Docs version 270), from `phase1-plan.md` section 3 row 2 (its R2.3 part), `state.md` 180 and 187–188, `phase2-r22.md` (the gates and the Test integrity rule) and `spec.md`. Every choice here is Claude's default unless marked otherwise. Duet runs the packets on stacked branches; the architect reviews and merges each into `claude/optimistic-rubin-5osy34`.*
+
+## 1. Plan check against the code (the drift check; docs version 270)
+
+The handoff's "Based on: docs version 270" matches the branch. Row 2's R2.3 list, item by item, against `tune.js`, `pitch.js`, `ratings.js`, `players.js`, the fetch tools and the docs:
+
+| # | Item | Found in the code | Consequence |
+|---|---|---|---|
+| 1 | `hit_distance_sc` into `PITCH_REQUIRED` | Absent (`tools/lib/audit/sources.js` 15). `reduce.js`'s `COLUMNS` is built from it and `cache.js` reads by header, so adding it flows through; no reader depends on column positions. | As planned (R2.3a). |
+| 2 | Publish as `audit-cache-v2`, keep v1 | **Mismatch.** `audit-fetch.yml`'s publish job has `TAG: audit-cache-v1` hard-coded, and "each publish replaces every asset". Run as it is, it would overwrite v1. | R2.3a adds a `tag` input; publish refuses `audit-cache-v1` unless a confirm box is ticked. |
+| 3 | Re-run the sets | Only the three `sc` sets are needed. The `lb` and `mlbapi` artifacts from v1's runs are still on GitHub until **2027-03-11** (runs `48702765865` and `48704224420`; checked today). v1's sc runs took about 40 min each. | v2 = three new sc runs plus those two old runs, in one publish. About 2 hours of Actions time, no chat usage. |
+| 4 | Refit with `tools/replay.js` | **Mismatch.** `replay.js` reads raw Savant CSV days (Session 21's 12 Wednesdays), not the cache, and it has no fitter (`--tweak` only). | R2.3a teaches it `--cache=DIR` (v2); R2.3c adds the fit. |
+| 5 | "Every 2024–2026 air ball" | The flight is run with no park (air 1 = the league's mean park, `BALL.air.ref` 806 ft). The real balls come from 30 parks, Denver's at 5,200 ft. | Denver's home games are left out of the fit (Claude's default). Weather is noise. |
+| 6 | The ball's meaning | **Flag.** `BALL.live` 1 is "MLB 2024's own ball" (owner's choice, Session 64). A pooled 2024–2026 drag would quietly change what 1 means. | The shape constants are fitted on all three seasons; the base drag is set on 2024's balls, so 1 still means 2024's ball. 2025's and 2026's drag factors are reported as info only. |
+| 7 | Side effect of the refit | The fielding constants (`reach`, `glove`, `catchAt`, `bounceFric`) were fitted in Session 21 on real balls through *this* flight, so hang times feed them. | R2.3c re-runs `replay.js`'s field part before and after. A drift over the bar is a stop, not a silent refit. |
+| 8 | Launch angle tied to contact quality | Not shipped (`state.md` 180: the fit reached MLB's shape, but HR went to 1.48). The knobs are unchanged: `BAT.launchK` 15, `launchSd` 16. | R2.3d, starting from 180's settings, after the flight refit. |
+| 9 | `PIT.soft` retirement and G-SOFT's rebuild | Since R2.0b, `PIT.soft` (0.89) is one league-wide constant (`pitch.js` 357, `sq`). It has no per-pitcher part, so retiring it is only a level move: at 1, every ball is met a little worse and runs fall. No ladder row measures the engine's G-SOFT. | R2.3b builds the G-SOFT row (engine vs MLB: split-half SB 0.27, true SD 0.51 mph). R2.3d removes the key and re-levels. |
+| 10 | 187's items 2–5 | Pull width 0.63×, fair-ball held r −0.04 [−0.16], G-SQ worth 5.1 [2.27, CI 0.29–4.40], K spread about 2 points high (median 24.1 [21.8]): all still as in 187. | Items 3–4 go into R2.3d (same levers); items 2 and 5 into R2.3e. |
+| 11 | Vision and Discipline ladder rows | `batladder.js` has 3 Vision rows and 2 Discipline rows (237–257). | R2.3b. |
+| 12 | Gate 1 from movement, **slot novelty** and tunnel context | `readOf` still multiplies the unread share by `PIT.deception` (1). No slot-novelty code exists (`tune.js` 565 only mentions it). **Conflict:** spec 6.6 (owner's choice) says Arm Slot has no rarity term (G-SLOT fail). | **Pushback:** slot novelty is dropped from Gate 1, and the slot acts only through its physics (approach angles, ride, platoon). Gate 1 = movement and tunnel context against Vision. Second half. |
+| 13 | Deception and Aim removed | The keys went in R2.0b, but the pins are still live: `PIT.deception` 1 (`readOf`), `PIT.aim` 0 (`manager.js` 109). The nibble payoff (Session 34, owner's choice: nibbling pays with good Command) is keyed on `aim < 0`. | Zone intent must carry the nibble payoff when Aim goes. Second half. |
+| 14 | Synergy pairs per G-SYN | **Already done:** no pair code is left in `js/core/` (R2.0b; spec 6.2). | Off R2.3's list. |
+| 15 | Movement hooks per type | Hung-pitch gap too strong for SL (1.95 runs per 100 against MLB's 0.33) and FS (1.58 against −0.21); FC's Spin sign and FS's Spin effect (R2.1d); per-type `unit` from `MOVE.bridge.type`. | Second half. |
+| 16 | Craftiness measured first | `craftiness` is inert (`ratings.js` `INERT`). Measuring it needs only the cache (H3's pairing lift, split halves and seasons). | Tools only, so it can run alongside any packet. Second half. |
+| 17 | The catcher's game calling | Catchers have only `framing`. "Its own rating or part of one" is **the owner's to decide**: a new rating shown on the page is product design, and the owner ruled out hidden skill traits (R2.2s). | Recommendation: its own shown catcher rating, at the value floor, labelled unmeasured. The question is asked when the second half starts; it blocks nothing before then. |
+| 18 | Stale comments | `ratings.js` 23 says `pit.soft 1` (the value is 0.89). `players.js` `GEN.inert` calls Spin and Extension "without a hook yet" (they have been live since R2.1; only their draw is still independent). | Fixed in passing by R2.3d. |
+
+Docs: nothing else stale for R2.3. DESIGN.md 10.2's older wording is already labelled and waits for R2.5.
+
+## 2. The packets (first half)
+
+Stacked branches, one at a time: `claude/r23a-fetch` from `claude/optimistic-rubin-5osy34`, then each later packet from the merged branch after the architect's review (full reviews again; no lean run). **Never merge into `claude/optimistic-rubin-5osy34` or `main`.**
+
+| Packet | Model, effort | Depends on | What |
+|---|---|---|---|
+| **R2.3a The fetch plumbing** | Sonnet, medium | — | the column, the workflow's tag, `replay.js --cache` |
+| *(the fetch)* | GitHub Actions | a merged | the architect dispatches sc2024–2026 from the branch, then publishes v2 (owner's OK, Dec 13) |
+| **R2.3b The measuring rows** | Sonnet, medium | a (runs during the fetch) | Vision and Discipline ladders, the G-SOFT row, the five one-seed pitch rows on seeds 2–3 |
+| **R2.3c The flight refit** | **Opus, high** | b, v2 published | v2's parity check, then the flight constants on every 2024–2026 air ball |
+| **R2.3d Launch from contact quality; `PIT.soft` retired** | **Opus, high** | c | 180's launch shift on the new flight, soft out, the runs re-levelled, G-SQ worth, fair-ball held r |
+| **R2.3e The pull width and the strikeout spread** | **Opus, high** | d | 187's items 2 and 5 |
+
+### The gates (every packet; carried from `phase2-r22.md`, the architect's rules)
+- `node tools/test.js` (all tests passed); `node tools/gametest.js 1000 7` (all checks passed); `node tools/seasontest.js` for seeds 1, 2 and 3, each **under 90 s** (owner's choice). **The league's runs 4.3–4.6 a team-game on each seed, the mean near 4.4**; HR 1.07–1.21.
+- `node tools/batladder.js --links=both` and `node tools/pitchladder.js` **before and after** (the base: `tools/lib/audit/batladder/r22f-after.json`, 48 / 25 / 5; pitch 112 / 20 / 8 on seed 1). Every pass → miss flip gets a line saying which row and why.
+- The browser checks (`boot-check.js`, `player-page-check.js`, `library-check.js`) are the architect's (Duet has no browser): say so.
+- Commit and push after each step. The report goes into `state.md` as the next section (189 is this plan), with a hand-off line. Don't bump the Docs version, and don't edit `CLAUDE.md`, `README.md`, `DESIGN.md`, `ARCHITECTURE.md` or `docs/plan.md`: write any change they need as proposed text in the report.
+- Label each small decision "Claude's default" in the commit message and in `state.md`.
+- **Test integrity (owner's choice, Dec 13):** a packet never loosens a test to pass it: no wider tolerance or bar, no catch-all `try`, no bigger sample, no removed assertion. The only exception is a test named in the report under its own heading **"Tests changed"**, with the before and after, the evidence (the base code's own result on several seeds) and why it is noise and not drift. The architect accepts or reverts each one. A real drift is reported as a miss, not absorbed.
+
+### Stop rules (any one ends the packet)
+1. A gate fails and can't be fixed cleanly inside the packet's own job.
+2. A change would alter an owner's choice (DESIGN.md 10, `spec.md` 6, `phase1-plan.md` 9, or a code comment marked "owner's choice"). **`BALL.live` stays 1 and the park carry (`BALL.air.k`) doesn't move** (owner's choices, Sessions 64 and 31).
+3. The runs can only be held with a lever off the packet's list. Report the fit you reached instead.
+4. The channel says the credit limit was reached: finish nothing new and push what's there.
+
+On a stop: keep everything committed and pushed, write what stopped it, what was tried and what would unblock it, and don't start the next packet.
+
+### R2.3a The fetch plumbing (Sonnet, medium; tools only)
+- `sources.js`: add `hit_distance_sc` to `PITCH_REQUIRED` (after `hc_y`). Add it to the audit test fixture's days (`tools/tests/fixtures/audit/`, invented values) and check it in `audit.test.js`'s round trip. A fixture that gains a column is not a loosened test, but list it under "Tests changed".
+- `audit-fetch.yml`:
+  - A `tag` input (publish only; default `audit-cache-v2`) feeds `TAG`.
+  - Publish stops, uploading nothing, when the tag is `audit-cache-v1` unless a new `overwrite_v1` boolean input is ticked (default off).
+  - The descriptions and the runbook's step 5 name the input.
+  - Nothing else in the workflow changes. The fetch job's permissions stay read-only.
+- `replay.js`: `--cache=DIR` reads the balls in play through `cache.each(dir, onRow, {cols})`, with the same fields as `readReal`. Keep raw CSV as the fallback.
+  - On a cache whose manifest lacks `hit_distance_sc`, stop with a plain message: "needs audit-cache-v2".
+  - `--years=2024,2025` filters the seasons.
+  - `--skip-park=COL` leaves out the balls from games where `home_team` is COL.
+- `runbook.md`: a short "v2 (R2.3)" section covering the three sc runs, publishing with the old `lb` and `mlbapi` run IDs (48702765865, 48704224420) and the tag, and that v1 stays.
+- Gates: `test.js`, `node tools/audit.js check`, and `actionlint` if it's available (or say it isn't). No engine change, so no ladder or season run.
+
+### The fetch (the architect, after R2.3a is merged)
+- Dispatch with `gh api` (`workflow_dispatch`, `ref` = `claude/optimistic-rubin-5osy34`): sc2024, sc2025 and sc2026, one after another (the concurrency group queues them).
+- Then `publish` with `run_ids` = the three new runs, 48702765865 and 48704224420, and `tag` = `audit-cache-v2`.
+- The architect posts the five run IDs and the release's asset count in `state.md`.
+
+### R2.3b The measuring rows (Sonnet, medium; tools only, during the fetch, on cache v1)
+- **Vision ladders** (row 2's note, Dec 12): whiff per swing and chase, each by pitch class (fastball, breaking, off-speed); a ladder by count (ahead, even, behind, two strikes); one by platoon (same and opposite hand); and the read against movement (whiff per swing by the pitch's break against its type's norm, terciles).
+  - The slot rows are dropped (plan check 12).
+- **Discipline ladders:** zone swing and chase by count and platoon; take value (runs per 100 takes, scored with MLB 2025's run value by count, as `L1.discipline.swing_take`).
+- Each row is built on B1's population and definitions, so the MLB side reads off cache v1 as the other rows do. One function per family, not one per row.
+- **The G-SOFT row** (`pitchladder.js`):
+  - P5's definition: each pitcher-season's exit-speed residual against the full model (D), on 250+ batters faced and 30+ balls in play in each half.
+  - The engine's split-half SB and true SD sit beside MLB's (0.269 [0.044, 0.432], n 289; true SD 0.51 mph). Re-read the MLB side from `tools/lib/audit/out/P5.json`; don't refit it.
+  - The engine side is measured on the engine's own pitch log, with as many seasons as the row needs for 289-ish pitchers (say so).
+- **The five one-seed pitch rows** from R2.2d2 (P6.across.k.2025, vaa_SI, haa_SI, R21f.eff_link.FC_h, R21f.hanger.all): re-read on seeds 2 and 3, and report all three seeds.
+- **Before and after:** the ladders' new rows on today's engine are R2.3's base for the packets that follow (`r23b-base.json`).
+- Gates: `test.js`; the ladders run twice (the base and a repeat on the same seed, which must be identical).
+
+### R2.3c The flight refit (Opus, high)
+1. **v2's parity check** (stop on a miss):
+   - Rows per day match v1's committed manifests (`tools/lib/audit/manifest-sc20xx.json`).
+   - Per month, the shared columns' values match v1's (the count of differing cells, by column). Savant revises some values. A differing share under 0.1 % of cells on a column is noise; report it either way.
+   - `hit_distance_sc` blanks by `bb_type`.
+   - v2's manifests are committed under `tools/lib/audit/v2/`, and v1's stay where they are.
+2. **The fit** (`tools/flightfit.js`, new, which reuses `replay.js`'s flight part):
+   - **Data:** every 2024–2026 air ball. That means fair balls in play, not bunts, launch angle 6–70°, exit speed 70+ mph, |spray| ≤ 45°, `hit_distance_sc` present, and Denver's home games left out (plan check 5). Expect about 200,000.
+   - **Constants:** `drag`, `dragPow`, `lift`, `liftFull`, `sliceLift`, `hookLift`, `hookFrom`, `hookTo` (`dragRef` held).
+   - **Objective:** the distance gap's rms over exit-speed × launch-angle × spray cells (`replay.js`'s cells, with three spray bands: pulled, center, opposite), each cell weighted equally, plus the home-run count against the real one.
+   - Fit the shape on all three seasons. Then set `drag` on 2024's balls alone (plan check 6), and report 2025's and 2026's drag factors as info.
+   - Hold out every fifth game (by `game_pk`) and report the held-out rms too.
+3. **Report:** rms before → after (Session 21: 23 ft on 4,296 balls); the cell table; home runs by exit speed × launch angle, real against the engine's; the per-year factors.
+4. **The side effects:**
+   - `replay.js`'s field part on 2024's balls in play, before and after: hits per ball and total bases per ball. A move of more than .005 in either is a stop (plan check 7); report it rather than refitting the fielders.
+   - `node tools/parks.js`: New Mexico about +9.6 %, Salt Lake about +7.1 %. A drift is reported; `BALL.air.k` is never moved (stop rule 2).
+5. **The league:** the gates, plus HR per team-game and the HR leaders.
+   - If the runs leave 4.3–4.6, hold them with `SWING.offLoss` or `BAT.contactSd` (R2.2's order), and label the hold as temporary, since R2.3d re-levels.
+   - `BALL.live` never moves.
+   - If HR leaves 1.07–1.21 with the runs held, report it; don't chase it here.
+
+### R2.3d Launch from contact quality, `PIT.soft` retired (Opus, high)
+- **Start:** `state.md` 180's settings, re-fitted on the new flight:
+  - `BAT.launchK` 29.1, `launchSd` 6.0, `launchBase` 0.66, `attack` 16.1, `launchCurve` 0.045, `launchCurveUnder` 0.19, `offUnder` 0.77.
+  - **Targets:** shares 43.8 / 22 / 23.8 / 10.4; LA spread 28.5 (hitters' median 27–28.5); exit speed by band 86.5 / 93.4 / 90.0 / 82.0; fly balls' edge over grounders 7.2 mph.
+- **`PIT.soft` retired:** the key is deleted, along with its factor in `pitch.js`'s `sq` and its mention in `ratings.js` (and fix plan check 18's two comments).
+  - A test that pinned it goes under "Tests changed".
+- **Re-level with less exit speed per squared-up ball** (187 item 4, the architect's ruling), not more `offLoss` hold.
+  - **Target:** G-SQ worth inside [0.29, 4.40], toward 2.27.
+  - Re-read the fair-ball held r (187 item 3) and report it; MLB's is −0.16.
+- **Levers allowed:** the launch knobs above, `SWING.offLoss`, `offPow`, `BAT.contactSd`, `heightLA`, the squared-up exit-speed lever (name it), and `SWING.timeLoss` (the fair-ball held r's cause).
+  - **Not allowed:** `BALL.live`, the park carry, and the flight constants that R2.3c set.
+- **The rows to watch:**
+  - G-SOFT (the engine's pitcher residual should now come only from the physics: report its SB and true SD against MLB's 0.27 / 0.51 mph);
+  - L1.shape.gb and the sinkers-down pop-up rows, the pitch ladder back toward 116;
+  - the stars: HR leaders [45–60], .600 SLG hitters (0–2 a league today);
+  - HR 1.07–1.21 and the runs.
+- **Stop rule 3 applies:** if the runs and HR can't both sit in their bands with these levers, stop and report the closest fit. Don't add a lever.
+
+### R2.3e The pull width and the strikeout spread (Opus, high)
+- **Pull width 0.63×** (187 item 2): the hitters' pull % p5–p95 is too narrow, against MLB's spread.
+  - Measure first where it narrows: pulled grounders going foul, `sprayNoise`, or the spray per hitter.
+  - The fix may not touch Swing Path's sizes (R2.2e's fit; owner's choice, "Lift slightly better").
+  - Report the pull width and the mean.
+- **Strikeouts' spread** (187 item 5): the hitters' K % sits about 2 points high at every percentile (median 24.1 [21.8]).
+  - Read the league's K % against MLB 2022–2026 (22.1–22.7) first: a level offset is the league's K %, a fix to the whiff or two-strike levels; a spread error is Contact's table.
+  - Fix the one the data names, and keep walks and the ladders' K rows.
+- Gates as every packet.
+
+## 3. The second half (planned after R2.3e's review; not yet packets)
+
+In order:
+- **Gate 1:** movement and tunnel context against Vision; slot novelty dropped (plan check 12). `PIT.deception` and its factor are removed.
+- **Zone intent and adaptive locating:** Aim is removed, and zone intent carries the nibble payoff (plan check 13), sized to G-AIM.
+- **The movement hooks per type:** the SL and FS hung-pitch gaps; FC's Spin sign and FS's Spin effect.
+- **Craftiness:** measured first. It is tools only, so it can run alongside any packet from R2.3b on.
+- **Craftiness built, and the catcher's game calling:** the owner's question in plan check 17 comes first.
+
+Then **the mid-point independent review** (owner's choice): a few seasons read as a whole league, the placeholders gone, the season's time; one session.
+
+## 4. Decisions in this plan (Claude's defaults unless marked)
+1. v2 reuses v1's `lb` and `mlbapi` runs (no re-fetch).
+2. The workflow's tag becomes an input, and overwriting v1 needs an explicit confirmation.
+3. Denver is left out of the flight fit; `drag` is set on 2024's balls so `BALL.live` 1 keeps the owner's meaning.
+4. A refit that moves the fielding replay by more than .005 is a stop.
+5. Slot novelty is dropped from Gate 1 (spec 6.6, owner's choice).
+6. Synergy pairs come off R2.3's list (done in R2.0b).
+7. The catcher's game calling: a question for the owner (recommendation: its own shown rating at the floor).
+8. R2.3b's measuring rows run during the fetch, on cache v1.
