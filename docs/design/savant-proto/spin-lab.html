@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototype: the Spin Lab</title>
+<link rel="stylesheet" href="proto.css">
+<style>
+  .ball { width: 280px; height: 280px; max-width: 100%; display: block; margin: 0 auto; }
+  .split { margin-top: 10px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px 8px; align-items: center; font-size: 13px; }
+  .split .lbl { color: var(--soft); }
+  .bar { display: flex; height: 22px; border-radius: 4px; overflow: hidden; background: var(--track); gap: 1px; }
+  .bar span { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+  .bar .r { background: var(--ride); color: #fff; } .bar .b { background: var(--break); color: #fff; }
+  .bar .g { background: repeating-linear-gradient(-45deg, var(--gyro) 0 4px, transparent 4px 8px); color: var(--ink); }
+  .readout { grid-column: 2; font-size: 12px; color: var(--soft); margin-top: -2px; }
+  .mv { width: 100%; max-width: 380px; display: block; margin: 0 auto; }
+  .sliders { display: grid; gap: 14px; }
+  .sl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+  .sl label b { font-variant-numeric: tabular-nums; }
+  .sl .hint { font-size: 12px; color: var(--soft); margin-top: 3px; min-height: 16px; }
+  .sl .hint.out { color: var(--ink); font-weight: 600; }
+  input[type=range] { width: 100%; height: 32px; margin: 4px 0 0; background: transparent; accent-color: var(--accent); }
+  .track { position: relative; height: 6px; border-radius: 3px; background: var(--track); margin-top: 2px; }
+  .track i { position: absolute; top: 0; bottom: 0; background: var(--reach); border: 1px solid var(--accent); border-radius: 3px; }
+  .track u { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--ink); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-size: 12px; color: var(--soft); font-weight: 600; }
+  td.up { font-weight: 700; }
+  .chip.pick-one[aria-pressed="false"] { opacity: 1; }
+  .foot { font-size: 12px; color: var(--soft); margin: 10px 0 0; line-height: 1.45; }
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="proto-note">Prototype (design only, Dec 13): the Spin Lab on the game's own pitch physics. A preview: nothing changes in the game. Real pitchers from a generated league (seed 7).</p>
+  <section class="card head">
+    <div class="who"><h1 id="name"></h1><div class="sub tab" id="sub"></div></div>
+    <div class="pick">
+      <button class="btn" id="prev" aria-label="Previous pitcher">‹</button>
+      <select id="who" aria-label="Pitcher"></select>
+      <button class="btn" id="next" aria-label="Next pitcher">›</button>
+    </div>
+  </section>
+  <section class="card"><div class="chips" id="chips" role="group" aria-label="Pitch"></div></section>
+  <div class="grid2">
+    <section class="card">
+      <h2>The spin, from the catcher</h2>
+      <canvas class="ball" id="ball" aria-label="The ball spinning on the pitch's axis"></canvas>
+      <div class="split tab" id="split"></div>
+    </section>
+    <section class="card">
+      <h2>Movement</h2>
+      <svg class="mv" id="mv" viewBox="0 0 300 300" role="img" aria-label="Movement chart: now and in the Lab against the type's league average"></svg>
+      <table id="nums" aria-label="Now and in the Lab"></table>
+    </section>
+  </div>
+  <section class="card">
+    <div class="head" style="margin-bottom:8px"><h2 style="margin:0">Try a change</h2><button class="btn" id="reset">Reset</button></div>
+    <div class="sliders" id="sliders"></div>
+    <p class="foot">The shaded band is about what a winter's work could reach (±10, a placeholder until M6 sizes development). Spin moves every pitch the pitcher throws; spin efficiency and Mastery are this pitch's own. Spin efficiency is the share of the spin that moves the ball, shown as a rating where 50 is the type's MLB median (R2.4 makes it a stored rating). No grip switch: the engine has no seam effects yet (backlog 19). In M6 a shape you like becomes a goal for the coaches, which may or may not take.</p>
+  </section>
+</main>
+<script src="proto-data.js"></script>
+<script src="../../../js/core/b3.js"></script>
+<script src="../../../js/core/rng.js"></script>
+<script src="../../../js/core/data.js"></script>
+<script src="../../../js/core/tune.js"></script>
+<script src="../../../js/core/ratings.js"></script>
+<script src="../../../js/core/names.js"></script>
+<script src="../../../js/core/realnames.js"></script>
+<script src="../../../js/core/teams.js"></script>
+<script src="../../../js/core/color.js"></script>
+<script src="../../../js/core/schedule.js"></script>
+<script src="../../../js/core/calendar.js"></script>
+<script src="../../../js/core/sky.js"></script>
+<script src="../../../js/core/pinstripes.js"></script>
+<script src="../../../js/core/jersey.js"></script>
+<script src="../../../js/core/players.js"></script>
+<script src="../../../js/core/overall.js"></script>
+<script src="../../../js/core/league.js"></script>
+<script src="../../../js/core/pitch.js"></script>
+<script src="../../../js/core/ball.js"></script>
+<script src="../../../js/core/manager.js"></script>
+<script src="../../../js/core/game.js"></script>
+<script src="../../../js/core/box.js"></script>
+<script src="../../../js/core/injury.js"></script>
+<script src="../../../js/core/staff.js"></script>
+<script src="../../../js/core/season.js"></script>
+<script src="../../../js/core/stats.js"></script>
+<script src="../../../js/core/war.js"></script>
+<script src="../../../js/core/library.js"></script>
+<script src="../../../js/core/pitchcard.js"></script>
+<script src="../../../js/core/reference.js"></script>
+<script src="../../../js/core/home.js"></script>
+<script src="../../../js/core/manage.js"></script>
+<script src="../../../js/core/save.js"></script>
+<script>
+'use strict';
+const D = window.PROTO, q = new URLSearchParams(location.search);
+if (q.get('scheme')) document.documentElement.classList.add(q.get('scheme'));
+const NAMES = { FF: 'Four-seam', SI: 'Sinker', FC: 'Cutter', SL: 'Slider', CU: 'Curveball', CH: 'Change-up', FS: 'Splitter' };
+const REACH = 10; // Claude's default placeholder: a winter's reach on each slider
+const T = B3.tune;
+const state = { i: Number(q.get('i') || 0), code: null, lab: null };
+
+// The standard normal: its CDF and inverse (the efficiency rating is the pitch's percentile in its type, 50 = MLB's median).
+function cdf(z) { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }
+function inv(p) { let lo = -4, hi = 4; for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (cdf(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; }
+const effRating = (z) => Math.max(1, Math.min(99, Math.round(100 * cdf(z))));
+
+// One pitch as the engine throws it, with the Lab's changes (the same steps as B3.pitchCard.of; reads only).
+function throwOf(player, code, o) {
+  const p = JSON.parse(JSON.stringify(player));
+  if (o) { p.ratings.spin = o.spin; p.arsenal[code] = Object.assign({}, p.arsenal[code], { mastery: o.mastery }); }
+  const inp = B3.ratings.inputs(p), pit = inp.pit, mirror = inp.throws === 'L' ? -1 : 1;
+  const own = Object.assign({ v: 0, h: 0, s: 0, spd: 0, e: 0 }, pit.resid && pit.resid[code]);
+  if (o) own.e = o.effZ;
+  const d = B3.data.PITCH[code], gap = pit.gaps ? pit.gaps[code] : undefined;
+  const speed = (gap === undefined ? pit.velo * (d ? d.v : 1) : pit.velo - gap) + (T.MOVE.speedSd[code] ? T.MOVE.speedSd[code] * (own.spd || 0) : 0);
+  const qq = pit.q && pit.q[code] !== undefined ? pit.q[code] : 0;
+  const br = B3.pitch.breakOf({ park: null }, { p: { pit: pit }, throws: inp.throws, live: null }, code, speed, qq, 0, own);
+  return { speed: speed, rpm: Math.round(br.rpm / 10) * 10, ride: br.ivb, brk: br.hb, eff: br.eff, gyro: Math.round((1 - br.eff) * 100),
+    x: -mirror * br.hb, y: br.ivb, q: br.q, mirror: mirror };
+}
+function startOf(player, code) {
+  const z = B3.ratings.residOf(player, code).e;
+  return { spin: player.ratings.spin, mastery: player.arsenal[code].mastery, effZ: z, eff: effRating(z) };
+}
+// The spin split (Claude's default): active = 100 - gyro, shared between ride and break by their inches.
+function splitOf(t) {
+  const act = 100 - t.gyro, a = Math.abs(t.ride), b = Math.abs(t.brk), r = Math.round(act * a / (a + b || 1));
+  return { ride: r, brk: act - r, gyro: t.gyro, drop: t.ride < 0 };
+}
+
+const P = () => D.pitchers[state.i].player;
+function now() { return throwOf(P(), state.code); }
+function lab() { return throwOf(P(), state.code, state.lab); }
+
+function render() {
+  const p = P(), pd = D.pitchers[state.i];
+  document.getElementById('name').textContent = p.name;
+  document.getElementById('sub').textContent = `${p.throws}HP · ${p.role} · ${pd.team} · Spin ${p.ratings.spin}`;
+  const chips = document.getElementById('chips'); chips.innerHTML = '';
+  for (const c of p.pitches) {
+    const b = document.createElement('button'); b.className = 'chip pick-one'; b.setAttribute('aria-pressed', String(c === state.code));
+    b.innerHTML = `<svg class="mark" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="6" fill="var(--pc-${c})"/></svg>${NAMES[c] || c}`;
+    b.onclick = () => { state.code = c; state.lab = startOf(p, c); render(); };
+    chips.append(b);
+  }
+  sliders(); update();
+}
+
+function sliders() {
+  const s0 = startOf(P(), state.code), box = document.getElementById('sliders'); box.innerHTML = '';
+  const defs = [
+    { k: 'eff', name: 'Spin efficiency', of: (v) => `${v} · ${Math.round(T.effOf(state.code, { e: inv(v / 100) }) * 100)}% active`, start: s0.eff },
+    { k: 'spin', name: 'Spin (every pitch)', of: (v) => String(v), start: s0.spin },
+    { k: 'mastery', name: 'Mastery', of: (v) => String(v), start: s0.mastery }
+  ];
+  for (const d of defs) {
+    const w = document.createElement('div'); w.className = 'sl';
+    const val = d.k === 'eff' ? state.lab.eff : state.lab[d.k];
+    const lo = Math.max(1, d.start - REACH), hi = Math.min(99, d.start + REACH);
+    w.innerHTML = `<label for="s-${d.k}">${d.name}<b id="v-${d.k}"></b></label>
+      <input type="range" id="s-${d.k}" min="1" max="99" step="1" value="${val}">
+      <div class="track" aria-hidden="true"><i style="left:${(lo - 1) / 98 * 100}%;width:${(hi - lo) / 98 * 100}%"></i><u style="left:calc(${(d.start - 1) / 98 * 100}% - 1px)"></u></div>
+      <div class="hint" id="h-${d.k}"></div>`;
+    box.append(w);
+    const inp = w.querySelector('input');
+    const show = () => {
+      const v = Number(inp.value);
+      document.getElementById('v-' + d.k).textContent = d.of(v);
+      const h = document.getElementById('h-' + d.k), out = v < lo || v > hi;
+      h.className = 'hint' + (out ? ' out' : '');
+      h.textContent = v === d.start ? `Now: ${d.of(d.start)}` : out ? `Beyond a winter's reach (now ${d.start})` : `Now ${d.start} (${v > d.start ? '+' : ''}${v - d.start})`;
+    };
+    inp.addEventListener('input', () => {
+      const v = Number(inp.value);
+      if (d.k === 'eff') { state.lab.eff = v; state.lab.effZ = v === s0.eff ? s0.effZ : inv(v / 100); } else state.lab[d.k] = v;
+      show(); update();
+    });
+    show();
+  }
+}
+
+const f1 = (v) => (v > 0 ? '+' : '') + v.toFixed(1);
+function update() {
+  const a = now(), b = lab();
+  // The split bars.
+  const bar = (t) => { const s = splitOf(t), seg = (cls, v) => `<span class="${cls}" style="width:${v}%">${v >= 12 ? v + '%' : ''}</span>`;
+    return `<div class="bar">${seg('r', s.ride)}${seg('b', s.brk)}${seg('g', s.gyro)}</div>
+      <div class="readout">${s.drop ? '↓' : '↑'} ${s.ride}% ${s.drop ? 'drop' : 'ride'} · ↔ ${s.brk}% break · ◎ ${s.gyro}% gyro</div>`; };
+  document.getElementById('split').innerHTML = `<span class="lbl">Now</span>${bar(a)}<span class="lbl">Lab</span>${bar(b)}`;
+  // The numbers.
+  const rows = [['Speed', 'mph', a.speed, b.speed], ['Spin rate', 'rpm', a.rpm, b.rpm], ['Ride', 'in', a.ride, b.ride], ['Break', 'in', a.brk, b.brk],
+    ['Active spin', '%', 100 - a.gyro, 100 - b.gyro], ['Beyond its type', 'in', a.q, b.q]];
+  document.getElementById('nums').innerHTML = '<thead><tr><th></th><th>Now</th><th>Lab</th><th>Change</th></tr></thead><tbody>' +
+    rows.map(([n, u, x, y]) => { const dec = u === 'rpm' || u === '%' ? 0 : 1, dv = y - x;
+      return `<tr><td>${n} <span style="color:var(--soft);font-size:12px">${u}</span></td><td>${x.toFixed(dec)}</td><td class="${Math.abs(dv) > 0.05 ? 'up' : ''}">${y.toFixed(dec)}</td><td>${Math.abs(dv) < 0.05 ? '–' : (dec ? f1(dv) : (dv > 0 ? '+' : '') + Math.round(dv))}</td></tr>`; }).join('') +
+    '</tbody>';
+  drawMove(a, b);
+  ball.axis = axisOf(b); ball.rate = 1.2 * b.rpm / 2400;
+}
+
+// The movement chart: catcher's view inches, the type's league average (its 1-SD ring), his other pitches faint, now and the Lab.
+function drawMove(a, b) {
+  const svg = document.getElementById('mv'), S = 5.4, c = 150, NS = 'http://www.w3.org/2000/svg';
+  const mk = (t, at) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; };
+  svg.innerHTML = '';
+  for (const r of [6, 12, 18, 24]) mk('circle', { cx: c, cy: c, r: r * S, fill: 'none', stroke: 'var(--line)' });
+  mk('line', { x1: 0, x2: 300, y1: c, y2: c, stroke: 'var(--line)' }); mk('line', { y1: 0, y2: 300, x1: c, x2: c, stroke: 'var(--line)' });
+  const K = T.moveType(state.code), sd = T.MOVE.model[state.code].sd;
+  mk('ellipse', { cx: c + a.mirror * -K.norm[1] * S, cy: c - K.norm[0] * S, rx: sd[1] * S, ry: sd[0] * S, fill: `var(--pc-${state.code})`, 'fill-opacity': 0.12, stroke: `var(--pc-${state.code})`, 'stroke-dasharray': '3 3' });
+  for (const o of P().pitches) if (o !== state.code) { const t = throwOf(P(), o); mk('circle', { cx: c + t.x * S, cy: c - t.y * S, r: 5, fill: `var(--pc-${o})`, 'fill-opacity': 0.35 }); }
+  mk('circle', { cx: c + a.x * S, cy: c - a.y * S, r: 7, fill: 'var(--card)', stroke: `var(--pc-${state.code})`, 'stroke-width': 3 });
+  if (Math.hypot(b.x - a.x, b.y - a.y) > 0.3) mk('line', { x1: c + a.x * S, y1: c - a.y * S, x2: c + b.x * S, y2: c - b.y * S, stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': '2 3' });
+  mk('circle', { cx: c + b.x * S, cy: c - b.y * S, r: 7, fill: `var(--pc-${state.code})` });
+  const lab = (x, y, t, anchor) => { const e = mk('text', { x: x, y: y, 'font-size': 11, fill: 'var(--soft)', 'text-anchor': anchor || 'middle' }); e.textContent = t; };
+  lab(c, 12, '↑ ride'); lab(c, 296, '↓ drop'); lab(4, c - 4, '3B', 'start'); lab(296, c - 4, '1B', 'end');
+  lab(296, 290, 'ring = type average', 'end'); lab(4, 290, '○ now  ● lab', 'start');
+}
+
+// The ball (Claude's default; the seam curve as in the outside tool's mockup, redrawn here): the spin axis from the pitch's
+// movement (Magnus: the active spin's axis is square to the break) plus its gyro part along the flight.
+function axisOf(t) {
+  const m = Math.hypot(t.x, t.y) || 1, e = t.eff, g = Math.sqrt(Math.max(0, 1 - e * e)) * (t.mirror > 0 ? 1 : -1);
+  return { x: -t.y / m * e, y: t.x / m * e, z: g };
+}
+const SEAM = []; (function () { const c = 0.22, k = 2 * Math.sqrt(c * (1 - c));
+  for (let i = 0; i < 240; i++) { const t = i / 240 * Math.PI * 2, x = (1 - c) * Math.cos(t) - c * Math.cos(3 * t), y = (1 - c) * Math.sin(t) + c * Math.sin(3 * t), z = k * Math.cos(2 * t), n = Math.hypot(x, y, z);
+    SEAM.push({ x: x / n, y: z / n, z: y / n }); } })();
+function rot(v, k, a) { const c = Math.cos(a), s = Math.sin(a), d = k.x * v.x + k.y * v.y + k.z * v.z;
+  return { x: v.x * c + (k.y * v.z - k.z * v.y) * s + k.x * d * (1 - c), y: v.y * c + (k.z * v.x - k.x * v.z) * s + k.y * d * (1 - c), z: v.z * c + (k.x * v.y - k.y * v.x) * s + k.z * d * (1 - c) }; }
+const ball = { axis: { x: -1, y: 0, z: 0 }, rate: 1.2, phase: 0, still: matchMedia('(prefers-reduced-motion: reduce)').matches };
+function drawBall() {
+  const cv = document.getElementById('ball'), r0 = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const side = Math.round(Math.min(r0.width, r0.height) * dpr); if (cv.width !== side) { cv.width = side; cv.height = side; }
+  const ctx = cv.getContext('2d'), W = cv.width, cx = W / 2, R = W * 0.34, n = Math.hypot(ball.axis.x, ball.axis.y, ball.axis.z) || 1;
+  const k = { x: ball.axis.x / n, y: ball.axis.y / n, z: ball.axis.z / n }, css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  ctx.clearRect(0, 0, W, W);
+  const back = { x: -k.x, y: -k.y }, L = R * 1.32;
+  ctx.strokeStyle = css('--soft'); ctx.lineWidth = 1.5 * dpr; ctx.setLineDash([4 * dpr, 4 * dpr]);
+  ctx.beginPath(); ctx.moveTo(cx, cx); ctx.lineTo(cx + (k.z < 0 ? k.x : back.x) * L, cx - (k.z < 0 ? k.y : back.y) * L); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(cx, cx, R, 0, Math.PI * 2); ctx.fillStyle = '#f3f1ec'; ctx.fill(); ctx.strokeStyle = css('--line'); ctx.lineWidth = 1 * dpr; ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cx, R, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = 'rgba(0,0,0,0.08)'; ctx.beginPath(); ctx.arc(cx + R * 0.18, cx + R * 0.18, R, 0, Math.PI * 2); ctx.arc(cx, cx, R, 0, Math.PI * 2, true); ctx.fill();
+  ctx.lineCap = 'round';
+  for (let i = 0; i < SEAM.length; i++) {
+    const p = rot(SEAM[i], k, ball.phase), p2 = rot(SEAM[(i + 1) % SEAM.length], k, ball.phase);
+    if (p.z <= 0 || p2.z <= 0) continue;
+    ctx.strokeStyle = `rgba(196,52,52,${Math.min(1, p.z * 3).toFixed(2)})`; ctx.lineWidth = 2.2 * dpr;
+    ctx.beginPath(); ctx.moveTo(cx + p.x * R, cx - p.y * R); ctx.lineTo(cx + p2.x * R, cx - p2.y * R); ctx.stroke();
+    if (i % 4 === 0) { const tx = p2.y - p.y, ty = -(p2.x - p.x), tl = Math.hypot(tx, ty) || 1; ctx.lineWidth = 1.4 * dpr;
+      ctx.beginPath(); ctx.moveTo(cx + p.x * R + tx / tl * 5 * dpr, cx - p.y * R - ty / tl * 5 * dpr); ctx.lineTo(cx + p.x * R - tx / tl * 5 * dpr, cx - p.y * R + ty / tl * 5 * dpr); ctx.stroke(); }
+  }
+  ctx.restore();
+  const fx = k.z >= 0 ? k : back; ctx.strokeStyle = css('--accent'); ctx.lineWidth = 2 * dpr;
+  const fz = k.z >= 0 ? k : { x: -k.x, y: -k.y };
+  ctx.beginPath(); ctx.moveTo(cx + fz.x * R, cx - fz.y * R); ctx.lineTo(cx + fz.x * L, cx - fz.y * L); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx + fz.x * L, cx - fz.y * L, 4 * dpr, 0, Math.PI * 2); ctx.fillStyle = css('--card'); ctx.fill(); ctx.stroke();
+}
+let last = performance.now();
+function tick(t) { const dt = Math.min(0.05, (t - last) / 1000); last = t; if (!ball.still) ball.phase += ball.rate * dt; drawBall(); requestAnimationFrame(tick); }
+
+const sel = document.getElementById('who');
+D.pitchers.forEach((pd, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${pd.player.name} (${pd.player.role}, ${pd.abbr})`; sel.append(o); });
+const pickP = (i) => { state.i = i; sel.value = i; state.code = q.get('pitch') && P().pitches.includes(q.get('pitch')) ? q.get('pitch') : P().pitches[0]; state.lab = startOf(P(), state.code); render(); };
+sel.onchange = () => pickP(Number(sel.value));
+document.getElementById('prev').onclick = () => pickP((state.i - 1 + D.pitchers.length) % D.pitchers.length);
+document.getElementById('next').onclick = () => pickP((state.i + 1) % D.pitchers.length);
+document.getElementById('reset').onclick = () => { state.lab = startOf(P(), state.code); sliders(); update(); };
+pickP(state.i);
+if (q.get('eff')) { state.lab.eff = Number(q.get('eff')); state.lab.effZ = inv(state.lab.eff / 100); sliders(); update(); }
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
