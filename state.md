@@ -870,3 +870,29 @@ R2.2e is done on `claude/r22e-continuous`; R2.2f is stacked on its head (`claude
 
 ## 186. Hand-off for the next session
 R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-continuous` then `claude/r22f-words` (stacked). After them: the owner's milestone ping for R2.2's end; R2.3's plan waits for the weekly reset (section 182's lean run). Compare against `tools/lib/audit/batladder/r22f-after.json` (48 / 25 / 5); pitch ladder 112 / 20 / 8; `PIT.soft` 0.89, no budget left; gametest checksum 684dbc32.
+
+## 187. Review of R2.2e and R2.2f, R2.2 done (Dec 13, 2026; the architect; merged `claude/r22f-words`, stacked on `claude/r22e-continuous`, into `claude/optimistic-rubin-5osy34`)
+- **Gates re-run here:** `test.js` 251 passed; `gametest.js 1000 7` all checks passed, checksum 684dbc32; `seasontest.js` runs 4.35, HR 1.18, .241 / .313 / .401, all checks passed, 49–51 s; batter ladder (`--links=both`) **48 / 25 / 5**, 418 s; pitch ladder **112 / 20 / 8**, 56 s; `boot-check.js`, `player-page-check.js` (now with Contact, Launch and Bat control) and `library-check.js` (176 pages) passed. All match Duet's sections 183 and 185.
+- **Tests changed (the test-integrity rule): accepted, all four.** None loosened. The tendency checks moved to the continuous read, kept as strict, and the bucket words are still checked. Swing Path's trial hitters are ±1.29 SD, the old buckets' mean hitter, with the same bars. The bridge pin's `foulLoss: 1` is like the other batter fits it sets back. "Contact" off the player page's retired words is correct since R2.2s.
+- **Rulings (the architect's):**
+  1. **Lift:** keep 3.1 runs per SD of mean LA with the small whiff cost (inside MLB's CI 1.86–5.81). Dropping the cost would buy 0.5 runs against the owner's "keeps its costs". Ground-ball's −4.2 against Lift's +1.6 is the owner's "Lift slightly better" seen from the other side.
+  2. **Pull width 0.63×:** to R2.3, outside Swing Path (pulled grounders going foul).
+  3. **Fair-ball held r near 0 [−0.16]:** accepted as a floor for now; the cause is Contact's share of the *when* error through `timeLoss`. R2.3's launch-quality tie may move it; re-read there.
+  4. **G-SQ worth 5.1 [2.27, CI 0.29–4.40], pass → miss:** carried to R2.3. When `PIT.soft` retires and runs are re-levelled, re-level with less exit speed per squared-up ball, not more `offLoss` hold.
+  5. **Strikeouts' spread about 2 points high:** R2.3 (the league's K%).
+  6. **Bat Control:** placement after Launch, in italics, accepted. DESIGN.md 10.1 takes section 185's proposed text (Launch, Raw Power, Bat Control, the two tendencies), Docs version 269.
+- **The R2.2 milestone:** the batter layer is built: Contact and Barrel split, Launch, the quality offset, the tendencies continuous, Bat Control. Batter ladder 41 / 28 / 6 at R2.2e's base → 48 / 25 / 5. `PIT.soft` 0.89: rule 3's 0.02 budget is spent.
+
+## 188. Hand-off: a fresh architect session starts R2.3 (after the owner's weekly reset)
+- **Branch:** `claude/optimistic-rubin-5osy34` (not `main`). Docs version 269. The lean run ends with R2.2: full reviews again from R2.3.
+- **Read:** `docs/plan.md`'s Stopped at; this section and 187; `docs/overhaul/phase1-plan.md` roadmap row 2, its R2.3 part; `docs/overhaul/phase2-r22.md`'s gates, the **Test integrity** rule and the lean-run notes; `docs/overhaul/spec.md`.
+- **The way of working:** Duet runs the packets on stacked branches, and the owner relays messages (the architect can't reach Duet). The architect writes R2.3's plan check and packets (`docs/overhaul/phase2-r23.md`, new), then reviews each packet. Review steps: test diffs first, every gate re-run including both ladders and the three browser checks (Duet has no browser), then merge and tell the owner to tell Duet to go on.
+- **R2.3's first step: the ball-flight refit** (owner's OK, Dec 13). Add `hit_distance_sc` to `PITCH_REQUIRED` (`tools/lib/audit/sources.js`). Re-run the `sc2024`–`sc2026` sets in `.github/workflows/audit-fetch.yml` (the raw days weren't kept; GitHub Actions, no chat usage; `docs/overhaul/runbook.md`). Publish as `audit-cache-v2` and keep v1. Then refit the flight constants on every 2024–2026 air ball by exit speed, launch angle and spray. Session 21 fit 4,296 balls, 23 ft rms, with `tools/replay.js`. This comes before the launch work.
+- **R2.3's carried items:**
+  - The launch angle tied to contact quality, from R2.2s's fit (`state.md` 180's settings; it ships with G-SOFT's rebuild and `PIT.soft`'s retirement).
+  - 187's items 2–5.
+  - Vision and Discipline ladder rows.
+  - The rest of row 2's R2.3 list: Gate 1, Deception and Aim removed, adaptive locating, the movement hooks per type, Craftiness measured first, the catcher's game calling, synergy pairs.
+  - Then the mid-point independent review after R2.3 (owner's choice).
+- **Baselines:** batter ladder `tools/lib/audit/batladder/r22f-after.json` (48 / 25 / 5); pitch ladder 112 / 20 / 8; gametest checksum 684dbc32; runs 4.35; a season about 50 s here.
+- **Statcast cache:** Release `audit-cache-v1`, read through `tools/lib/audit/cache.js` `each(dir, onRow, {cols})`. The measurements the architect made this session are in `docs/plan.md` backlog 12(b) and in phase1-plan's R2.4 notes.
