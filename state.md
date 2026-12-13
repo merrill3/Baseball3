@@ -1404,3 +1404,8 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Order:** f1 → f2 → d1 → d2 → e1 → e2 → e3.
 - 209's hand-off prompt is for a new architect session, not for Duet.
 - **Scope (owner's choice, Dec 13):** finish R2.3's first half (f1–f2, d1–d2, e1–e3), then the final review and the wrap-up. The second half (Gate 1, zone intent, movement per type, Craftiness, the catcher's game calling) waits for the owner's reset.
+
+## 211a. A wording fix on Manage Team (Dec 13, 2026; the architect; the owner's note from the phone)
+- **The owner's flag:** "Your record is 6 wins better than your runs: close games have gone your way (26-26 in one-run games)". The cause was stated even when the one-run record didn't support it.
+- **Fix (Claude's default wording, `js/ui/manage.js`):** the close-games reason only shows when the one-run record is a winning one. Otherwise it reads "…better than your runs, though not from close games (26-26 in one-run games): a few lopsided games weigh on your run difference."
+- **Checks:** `test.js` 276 passed; `boot-check.js` passed. No engine change.
