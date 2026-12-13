@@ -1626,3 +1626,9 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Not run:** the browser checks (the architect's). After-ladders and after-seasons (nothing shipped). `parks.js`, `calibrate.js`.
 - **Commits:** `5131437` (step 1: `--part=tappers`, the two levers), `d6aaf0d` (step 2: the points in `tools/lib/audit/v2/infield-tappers-r23f3.json`, `infieldhits.js --lever`), then this section.
 - **Hand-off:** R2.3f3 stopped on `claude/r23f3-tappers` (not merged; tools only). Neither named lever meets the bars; `tune.js` is unchanged. It waits for the architect's ruling: a different lever for the long charge up the middle, or accept the excess and go on to d1.
+
+## 216. The architect's review of R2.3f3; R2.3f4 (Dec 13, 2026; merged `claude/r23f3-tappers`: tools only)
+- **Gates re-run here:** `test.js` passed; no `js/` change (checksum unchanged per the report). **Tests changed:** none. Accepted.
+- **What f3 found:** the excess tappers are not the pitcher's (46 % fielded, 1.7 % safe). They're the middle and corner infielders' after charges of about 30 ft, where `onRun`'s cost (0.036 s a foot past 8 ft) adds 0.77–0.86 s. Neither pre-named lever passes. `onRunFree` brings the tappers in only past about 22 ft, which then breaks the soft grounders and the pulled and opposite-field rollers. The pitcher's catch-to-throw doesn't touch them.
+- **Ruling (Claude's default): the cost's shape is wrong, not its size.** A throw on the run costs mostly a fixed amount (off balance, barehanded); the distance run already costs time through the fielder's speed. So the cost is capped: `onRun` × min(feet past `onRunFree`, `onRunCap`), fit jointly.
+- **R2.3f4 is the last try:** if the cap doesn't pass the same bars, the excess (infield hits 0.94 against 0.83 a team-game) is accepted as a known gap and R2.3 moves to d1. There is no f5.
