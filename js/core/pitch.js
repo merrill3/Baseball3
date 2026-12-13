@@ -165,7 +165,7 @@
     return {
       ivb: air * (b[0] * (1 + sp) + qm * K.dv + K.ev * (o.v || 0) + e[0] + s.v),
       hb: air * (b[1] * (1 + sp) + qm * K.dh + K.eh * (o.h || 0) + e[1] + s.h),
-      rpm: Math.max(0, b[2] * (1 + sp) + K.es * (o.s || 0) - M.fadeSpin * d),
+      rpm: Math.max(M.rpmFloor || 0, b[2] * (1 + sp) + K.es * (o.s || 0) - M.fadeSpin * d), // R2.2s: MOVE.rpmFloor
       eff: T().effOf(type, o),
       q: T().moveHook(type, b, qm, sp, o, air, sc)
     };
@@ -268,8 +268,13 @@
     // Session 33 (step 2.1d item 2, owner's choice: Contact's parts split up): an off-speed pitch's late break is tracked by
     // Recognition (bat.track), not Contact; Contact keeps the location part and the fastballs' bite.
     const mb = kind.breaking ? w.b.bat.track : m;
-    const sd = velo * life * cost * tilt * path * Math.sqrt(read.contactSd * read.contactSd + m * m * loc * loc + mb * mb * bite * bite);
-    return { mean: mean, sd: sd, rec: read.rec, bats: w.bats, cost: cost };
+    const sdOf = (cs, mm, mbb) => velo * life * cost * tilt * path * Math.sqrt(cs * cs + mm * mm * loc * loc + mbb * mbb * bite * bite);
+    const sd = sdOf(read.contactSd, m, mb);
+    // R2.2s (plan check item 1): the same swing with his Contact at 50, for the quality offset (resolve): both of Contact's terms swapped
+    // (his own spread, read.contactSd with the platoon factor kept, and m), every other part of the spread kept (velocity, life, bite,
+    // location, the bat-speed cost, Vision's track). A Contact-50 hitter's is his own (sd50 === sd, so the map short-circuits).
+    const sd50 = w.b.bat.contactSd === T().BAT.contactSd ? sd : sdOf(read.contactSd * (T().BAT.contactSd / w.b.bat.contactSd), 1, kind.breaking ? w.b.bat.track : 1);
+    return { mean: mean, sd: sd, sd50: sd50, rec: read.rec, bats: w.bats, cost: cost };
   }
 
   // Does a taken pitch hit the batter (Session 37, step 2.1h item 1, owner's choice C-b)? Only one crossing more than the zone's
@@ -281,6 +286,22 @@
     if (inside <= 0) return false;
     const s = H.base + H.perFt * (inside + B3.data.ZONE.halfWidth) + (pitch.z < H.lowZ ? H.low : 0) + (pitch.z >= H.highZ ? H.high : 0);
     return g.rng.chance(1 / (1 + Math.exp(-s)));
+  }
+
+  // The quality offset (R2.2s, plan check item 1, the architect's mechanism; Claude's default in its details): the *where* error off, drawn
+  // from N(mean, sd), decided whiff, foul or fair; inside the band it landed in ([lo, hi]: the fair core, or one side's foul ring) it maps
+  // by its quantile onto the same quantile of the same swing with Contact at 50, N(mean, sd50). So Contact moves whiffs, fouls and balls
+  // in play only, and the quality of the contact (exit speed, launch angle, the spray's mishit noise) is the league's for that band;
+  // Barrel acts through bat.square alone. Draws no random numbers. A band with almost no mass (under 1e-9) keeps the raw offset.
+  function quality(off, mean, sd, sd50, lo, hi) {
+    if (sd50 === sd || !(hi > lo)) return off;
+    const L = B3.league, up = (lo + hi) / 2 > mean; // work in the tail the band sits in, for precision
+    const cdf = (x, s) => (up ? L.pnorm(-(x - mean) / s) : L.pnorm((x - mean) / s));
+    const a = cdf(lo, sd), b = cdf(hi, sd), a5 = cdf(lo, sd50), b5 = cdf(hi, sd50);
+    if (Math.abs(b - a) < 1e-9 || Math.abs(b5 - a5) < 1e-9) return off;
+    const t = a5 + (cdf(off, sd) - a) / (b - a) * (b5 - a5);
+    const x = mean + sd50 * (up ? -L.qnorm(t) : L.qnorm(t));
+    return x < lo ? lo : x > hi ? hi : x;
   }
 
   function resolve(g, pitch, swing) {
@@ -310,9 +331,19 @@
     // A mistimed swing that still reaches the ball meets it at an angle, so more of it is fouled away (Session 25, owner's choice: fix
     // Velocity's exit-speed miss): the fair core narrows by timeFoul x the square of the *when* error's share of missMs. A harder
     // thrower's late swings end as fouls and strikeouts more than as weak balls in play, as in MLB.
-    const foul = Math.abs(off) > fair * Math.max(0, 1 - S.timeFoul * v * v);
+    const core = fair * Math.max(0, 1 - S.timeFoul * v * v);
+    // R2.2s: the quality offset (quality, above) inside the band the ball landed in; it, not off, sets the contact's quality below.
+    // SWING.qualityBand 'band' (the plan's, built): off decides foul or fair, then maps inside its band. 'contact' (the variant, off by
+    // default; for the architect's review): off maps inside the whole reach [-radius, radius] first and that decides foul or fair too,
+    // so Contact moves whiffs only and the foul share of a hitter's contact is Contact 50's.
+    const ef = (two ? S.twoStrike[0] : 1) * Math.max(0.5, 1 + S.effort * z);
+    const whole = S.qualityBand === 'contact' && e.sd50 !== e.sd;
+    const offC = whole ? quality(off, e.mean, e.sd * ef, e.sd50 * ef, -radius, radius) : off;
+    const foul = Math.abs(offC) > core;
+    const offQ = e.sd50 === e.sd ? off : whole ? offC : quality(off, e.mean, e.sd * ef, e.sd50 * ef,
+      foul ? (off > 0 ? core : -radius) : -core, foul ? (off > 0 ? radius : -core) : core);
     // Exit speed: bat speed and pitch speed (Savant's most a swing can give), less for an off-center hit and for bad timing.
-    const u = off / fair;
+    const u = offQ / fair;
     // A faster bat also meets the ball a little off the barrel's sweet spot more often (step 1.5, owner's choice, Session 10:
     // a faster bat costs accuracy along the bat too): barrelCost of the exit speed per mph of his average bat speed.
     const along = Math.exp(-S.barrelCost * (w.b.bat.batSpeed - T().BAT.batSpeed));
@@ -364,7 +395,7 @@
     // R2.2b (Claude's default, B3): a faster bat's extra *where* spread (speedCost) moves contact and misses but not the launch angle's
     // spread (MLB: LA spread +0.09 a mph of bat speed across hitters, attack angle held): the launch angle reads the *where* error
     // scaled back by costLA's share of the cost factor (1: all of it; e.cost is 1 for an average bat, so an average hitter is as before).
-    const offLA = off / Math.pow(e.cost, S.costLA || 0), uLA = offLA / fair;
+    const offLA = offQ / Math.pow(e.cost, S.costLA || 0), uLA = offLA / fair; // R2.2s: the quality offset
     const lift = -w.b.bat.launchK * offLA * (1 + (offLA < 0 && S.launchCurveUnder !== undefined ? S.launchCurveUnder : S.launchCurve) * offLA * offLA); // degrees from hitting under (+) or over (-) the center
     const path = w.b.bat.swingPath || 0; // Swing path (Session 11): Lift raises his launch angle and pulls more
     // A squared-up ball leaves near the swing's plane; a mishit's angle scatters more (Session 23: SWING.launchBase, the share of his
@@ -463,6 +494,7 @@
     throw: throwPitch,
     call: call,
     resolve: resolve,
+    quality: quality,
     cpuTiming: cpuTiming,
     expect: expect,
     breakOf: breakOf,

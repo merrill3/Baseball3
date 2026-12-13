@@ -19,7 +19,10 @@ const pitcher = (ratings, more) => Object.assign({ id: 'P', role: 'SP', throws: 
 // Deception, Aim) are rollups or retired and have no row; `RETIRED` lists the old names no code may carry.
 const CONTRACT = {
   // hitting
-  barrel:         { kind: 'rating', of: 'hitter', group: 'hitting', live: 'R2.0b', hooks: { 'bat.contactSd': -1, 'bat.timingSd': -1, 'bat.square': -1, 'bat.timingTop': 1 } },
+  // R2.2s (owner's choice, Dec 12: the Contact / Barrel split): Contact is bat to ball (the spatial *where* error, its share of the timing
+  // spread, handling velocity); Barrel is the quality of contact (squared-up). Contact came back as a live key (it was retired in R2.0b).
+  contact:        { kind: 'rating', of: 'hitter', group: 'hitting', live: 'R2.0b', hooks: { 'bat.contactSd': -1, 'bat.timingSd': -1, 'bat.timingTop': 1 } },
+  barrel:         { kind: 'rating', of: 'hitter', group: 'hitting', live: 'R2.0b', hooks: { 'bat.square': -1 } },
   launch:         { kind: 'rating', of: 'hitter', group: 'hitting', live: 'R2.0b', hooks: { 'bat.launchK': -1, 'bat.launchSd': -1, 'bat.sprayNoise': -1 } },
   rawPower:       { kind: 'rating', of: 'hitter', group: 'hitting', live: 'R2.0b', hooks: { 'bat.batSpeed': 1 } },
   vision:         { kind: 'rating', of: 'hitter', group: 'hitting', live: 'R2.0b', hooks: { 'bat.recognition': 1, 'bat.breakRead': -1, 'bat.track': -1, 'bat.layOff': 1 } },
@@ -47,7 +50,7 @@ const CONTRACT = {
   armSlot:        { kind: 'tendency', of: 'pitcher', group: 'tendency', live: 'R2.1b', hooks: { 'pit.armAngle': 1, 'pit.relZ': 1, 'pit.relX': -1 } },
   zoneIntent:     { kind: 'tendency', of: 'pitcher', group: 'hidden', live: 'R2.3', hooks: {} }
 };
-const RETIRED = ['contact', 'timing', 'recognition', 'deception', 'aim', 'grade'];
+const RETIRED = ['timing', 'recognition', 'deception', 'aim', 'grade'];
 const NEUTRAL_PIT = { deception: 1, soft: 0.89, aim: 0 }; // the engine's pinned hooks until R2.3 (soft: R2.0b's default 0.95, R2.1c's 0.93, R2.1d's 0.91, R2.2d2's 0.89)
 const LIVE_NOW = (k) => CONTRACT[k].live === 'R2.0b' || CONTRACT[k].live === 'R2.1b' || CONTRACT[k].live === 'R2.1c';
 // R2.1b: a pitcher's spot on the rubber comes from his id (B3.ratings, rubberZ), so pit.relX differs between players with the same
@@ -124,15 +127,16 @@ module.exports = function (t) {
     const R = B3.tune.RATE;
     // The scales: each hook moves by its step per step from 50 (the rating's table in RATE.steps).
     const st = (k, r) => B3.ratings.steps(k, r);
-    near(B3.ratings.inputs(hitter({ barrel: 60 })).bat.contactSd, B3.tune.BAT.contactSd * Math.pow(R.bat.contactSd[2], st('barrel', 60)), 1e-12, 'barrel step');
-    // R2.0b: Timing's hooks keep Timing's table, read on Barrel's points.
-    near(B3.ratings.inputs(hitter({ barrel: 60 })).bat.timingSd, B3.tune.BAT.timingSd * Math.pow(R.bat.timingSd[2], st('timingSd', 60)), 1e-12, 'timingSd on its own table');
+    // R2.2s: Contact's hooks read the tables they had (contactSd Barrel's, by name).
+    near(B3.ratings.inputs(hitter({ contact: 60 })).bat.contactSd, B3.tune.BAT.contactSd * Math.pow(R.bat.contactSd[2], st('barrel', 60)), 1e-12, 'contact step');
+    // R2.0b: Timing's hooks keep Timing's table, read on Contact's points (Barrel's until R2.2s).
+    near(B3.ratings.inputs(hitter({ contact: 60 })).bat.timingSd, B3.tune.BAT.timingSd * Math.pow(R.bat.timingSd[2], st('timingSd', 60)), 1e-12, 'timingSd on its own table');
     // R2.2c: square moved to Barrel's own table (contactSd's); a 50 Barrel hitter still squares up as the placeholder (1).
     near(B3.ratings.inputs(hitter({ barrel: 60 })).bat.square, B3.tune.BAT.square * Math.pow(R.bat.square[2], st('barrel', 60)), 1e-12, 'square on Barrel\'s own table');
     assert.strictEqual(B3.ratings.inputs(hitter({ barrel: 50 })).bat.square, 1, 'a 50 Barrel squares up as before');
     near(B3.ratings.inputs(pitcher({ velocity: 40 })).pit.velo, B3.tune.PIT.velo + R.pit.velo[2] * st('velocity', 40), 1e-12, 'velocity step');
     // Session 33: a moved job reads its own table on the new rating's points.
-    near(B3.ratings.inputs(hitter({ barrel: 60 })).bat.timingTop, B3.tune.BAT.timingTop + R.bat.timingTop[2] * st('timingTop', 60), 1e-12, 'timingTop on its own table');
+    near(B3.ratings.inputs(hitter({ contact: 60 })).bat.timingTop, B3.tune.BAT.timingTop + R.bat.timingTop[2] * st('timingTop', 60), 1e-12, 'timingTop on its own table');
     near(B3.ratings.inputs(hitter({ vision: 30 })).bat.track, Math.pow(R.bat.track[2], st('track', 30)), 1e-12, 'track on its own table');
     near(B3.ratings.inputs(hitter({ arm: 60 })).fld.armPlus, R.fld.armPlus[2] * st('arm', 60), 1e-12, 'arm step');
     near(B3.ratings.inputs(hitter({ speed: 40 })).run.speed, B3.tune.RUN.speed + R.run.speed[2] * st('speed', 40), 1e-12, 'speed step');
@@ -190,7 +194,7 @@ module.exports = function (t) {
     assert.throws(() => B3.ratings.inputs(pitcher({}, { arsenal: { SL: { grade: 70 } } })), /unknown arsenal key "grade"/);
     assert.throws(() => B3.ratings.effective(hitter({ nonsense: 60 })), /unknown rating "nonsense"/);
     // Through a game too: a team with an old key will not play.
-    assert.throws(() => B3.game.create({ type: 'regular', away: average('AWY', 'A'), home: (() => { const h = average('HOM', 'H'); h.players['HOM-C'].ratings.contact = 20; return h; })(), rng: B3.rng.create('x') }), /HOM-C has an unknown rating "contact"/);
+    assert.throws(() => B3.game.create({ type: 'regular', away: average('AWY', 'A'), home: (() => { const h = average('HOM', 'H'); h.players['HOM-C'].ratings.timing = 20; return h; })(), rng: B3.rng.create('x') }), /HOM-C has an unknown rating "timing"/);
   });
 
   t.test('guards: no old key in js/ as a rating or arsenal key; every generated player carries exactly the contract\'s keys; the pinned hooks are neutral', () => {
@@ -214,6 +218,13 @@ module.exports = function (t) {
       });
     }
     assert.deepStrictEqual(bad, [], 'old keys in js/');
+    // R2.2s (plan check item 3): one hitting list. No js/ file but ratings.js spells it out, so a later rating can't miss a copy.
+    const lists = [];
+    for (const f of files) {
+      if (path.basename(f) === 'ratings.js') continue;
+      fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => { if (/'launch',\s*'rawPower'/.test(line.replace(/\/\/.*$/, ''))) lists.push(path.relative(process.cwd(), f) + ':' + (i + 1)); });
+    }
+    assert.deepStrictEqual(lists, [], 'a copy of the hitting list outside ratings.js (read B3.ratings.HIT)');
     // Generated players: exactly the contract's keys, and the pinned hooks neutral for every pitcher.
     const B3 = loadCore();
     const rng = B3.rng.create('contract guard'), ctx = B3.players.context();
@@ -301,9 +312,16 @@ module.exports = function (t) {
     const two = B3.ratings.effective(hitter({ barrel: 85, rawPower: 80 }));
     near(two.barrel, 90, 1e-9, 'the best of two');
     near(two.rawPower, 80 + 0.5 * 1.25, 1e-9, 'the second of two');
-    const all = B3.ratings.effective(hitter({ barrel: 99, launch: 99, rawPower: 99, vision: 99, discipline: 99 }));
-    const extra = B3.ratings.HIT.reduce((s, k) => s + all[k] - 99, 0);
+    const all = B3.ratings.effective(hitter({ contact: 99, barrel: 99, launch: 99, rawPower: 99, vision: 99, discipline: 99 }));
+    // R2.2s: Contact and Barrel share one entry in the cap (B3.ratings.JOINT), so they count once, by their worth's shares.
+    const J = B3.ratings.JOINT, extra = B3.ratings.HIT.reduce((s, k) => s + (J[k] === undefined ? 1 : J[k]) * (all[k] - 99), 0);
     near(extra, B3.tune.RATE.top.cap, 1e-9, 'the cap');
+    // R2.2s, the bridge: with Contact = Barrel the pair plays exactly as one Barrel did (R2.2c's numbers above: best full, second half).
+    const eq = B3.ratings.effective(hitter({ contact: 85, barrel: 85, rawPower: 80 }));
+    near(eq.contact, 90, 1e-9, 'Contact = Barrel 85'); near(eq.barrel, 90, 1e-9, 'Barrel 85'); near(eq.rawPower, 80 + 0.5 * 1.25, 1e-9, 'the second of two, as before');
+    const eq2 = B3.ratings.effective(hitter({ contact: 80, barrel: 80, rawPower: 85 }));
+    near(eq2.rawPower, 90, 1e-9, 'Raw Power the best'); near(eq2.barrel, 80 + 0.5 * 1.25, 1e-9, 'the pair at half'); assert.strictEqual(eq2.contact, eq2.barrel);
+    near(all.contact, 99 + 4, 1e-9, 'all 99: the pair takes the best\'s share'); near(all.launch, 99 + 2, 1e-9, 'all 99: each other half');
     // Hitting and pitching are separate groups; each pitch's Mastery shares the pitching group.
     const p = B3.ratings.effective(pitcher({ command: 85 }, { arsenal: { SL: { mastery: 85 } } }));
     near(p.command + p.mastery.SL, 85 + 5 + 85 + 2.5, 1e-9, 'command and the slider share a group');

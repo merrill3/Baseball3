@@ -13,7 +13,7 @@ function args() {
   return { seed: opt('seed', '1'), orgs: parseInt(opt('orgs', '30'), 10), show: parseInt(opt('show', '5'), 10) };
 }
 
-const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline']; // R2.0b, the key reset
+const HIT = require('./lib/load').loadCore().ratings.HIT; // R2.2s: the one hitting list (B3.ratings.HIT)
 const DEF = ['range', 'hands', 'arm', 'speed', 'baserunning'];
 const PIT = ['velocity', 'command'];
 

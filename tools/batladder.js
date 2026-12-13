@@ -225,7 +225,9 @@ function ladders(M, MO) {
   out.push(ladder('L1.swing_path.la', 'mean launch angle, deg', col(b1, 'la')));
   out.push(ladder('L1.launch.la_sd', 'launch-angle spread (SD), deg', col(b1, 'la_sd')));
   out.push(ladder('L1.launch.vwe_sd', 'vertical where-error: SD of LA less attack angle, deg', col(b1, 'vwe_sd'), plane + '; so it equals the LA spread'));
-  out.push(ladder('L1.launch.popup', 'pop-ups per ball in play, %', col(b1, 'popup')));
+  // R2.2s (the architect, Dec 13): Statcast's bb_type pop-up (6.9 %) and the engine's over-50 deg count differ by definition, so this row is
+  // info only; the counted pop-up row is R2.2d2 la.over50 (10.4 %).
+  out.push(Object.assign(ladder('L1.launch.popup', 'pop-ups per ball in play, % (info: Statcast\'s bb_type; counted as R2.2d2 la.over50)', col(b1, 'popup')), { verdict: 'info' }));
   out.push(pctRow('B1.json gb', 'ground balls per ball in play, % (out/B1.json\'s pooled ladder)', col(b1, 'gb'), B1J.gb.dist.p, B1J.gb.dist.n));
   out.push(pctRow('B1.json sweet', 'sweet spot (LA 8-32) per ball in play, % (out/B1.json\'s pooled ladder)', col(b1, 'sweet'), B1J.sweet.dist.p, B1J.sweet.dist.n));
   out.push(ladder('L1.swing_path.pull', 'pull per ball in play, %', col(b1, 'pull')));
@@ -263,6 +265,17 @@ function ladders(M, MO) {
   const G = gsq(M.V2, M.ys, rng), gq = B2J.gates.find((g) => g.id === 'G-SQ');
   out.push(ciRow('G-SQ residual', 'squared-up\'s residual after bat speed, zone contact, vwe_sd, timing_sd and depth (B2\'s model on the engine\'s columns), split-half SB, mean of seasons', G.sb, gq.value, gq.ci, gq.n));
   out.push(ciRow('G-SQ worth', '+-1 SD of that residual in runs per 600 PA (engine: the same season; MLB: the next)', G.worth, gq.worth.est, gq.worth.ci, gq.worth.n));
+
+  sec('R2.2s: Contact and Barrel apart (batter-seasons, B2\'s columns, seasons pooled; MLB: the architect\'s reading of the cache, 772 hitter-seasons 2024-2026)');
+  { const R = Object.values(M.V2).flatMap((Y) => Object.values(Y).map((e) => e.all)).filter((e) => fin(e.sq) && fin(e.zone_contact) && fin(e.bat_speed) && fin(e.vwe_sd));
+    const c = (a, b) => S.corr(R.map((e) => e[a]), R.map((e) => e[b])), held = (a, b, z) => { const ab = c(a, b), az = c(a, z), bz = c(b, z); return (ab - az * bz) / Math.sqrt((1 - az * az) * (1 - bz * bz)); };
+    // Pass rules (Claude's default): within 0.10 of the architect's MLB reading; the squared-up x LA-spread row is info (R2.4 may need a Barrel-Launch link).
+    const row = (id, stat, mlb, e, tol) => ({ id, stat, mlb: String(mlb), n: R.length, engine: String(r3(e)), verdict: tol ? (Math.abs(e - mlb) <= tol ? 'pass' : 'miss') : 'info' });
+    out.push(row('R2.2s r.zc_sq', 'r of zone contact with squared-up (Savant\'s way), raw', 0.47, c('zone_contact', 'sq'), 0.1));
+    out.push(row('R2.2s r.zc_sq.held', 'r of zone contact with squared-up, bat speed held (partial r)', 0.12, held('zone_contact', 'sq', 'bat_speed'), 0.1));
+    out.push(row('R2.2s r.zc_lasd', 'r of zone contact with LA spread (vwe_sd), raw (bat speed held: MLB 0.04)', -0.01, c('zone_contact', 'vwe_sd'), 0.1));
+    out.push(row('R2.2s r.zc_lasd.held', 'r of zone contact with LA spread, bat speed held (info)', 0.04, held('zone_contact', 'vwe_sd', 'bat_speed'), 0));
+    out.push(row('R2.2s r.sq_lasd', 'r of squared-up with LA spread (info; R2.4 may need a Barrel-Launch link)', -0.21, c('sq', 'vwe_sd'), 0)); }
 
   sec('Timing (' + depth + ')');
   out.push(ladder('L1.timing.depth_mean', 'mean contact depth, in', col(b1, 'depth_mean'), 'the league level is MLB\'s by construction; the spread is the engine\'s'));

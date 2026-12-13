@@ -4,11 +4,11 @@
 'use strict';
 
 const GROUPS = [
-  ['Hitting', ['barrel', 'launch', 'rawPower', 'vision', 'discipline']],
+  ['Hitting', require('./load').loadCore().ratings.HIT], // R2.2s: the one hitting list
   ['Pitching', ['velocity', 'command', 'mastery', 'stamina']],
   ['Running and defense', ['speed', 'arm']]
 ];
-const NAMES = { barrel: 'Barrel', launch: 'Launch', rawPower: 'Raw Power', vision: 'Vision',
+const NAMES = { contact: 'Contact', barrel: 'Barrel', launch: 'Launch', rawPower: 'Raw Power', vision: 'Vision',
   discipline: 'Discipline', velocity: 'Velocity', command: 'Command', mastery: 'Pitch Mastery',
   stamina: 'Stamina', speed: 'Speed', arm: 'Arm', range: 'Range', hands: 'Hands', framing: 'Framing', baserunning: 'Baserunning',
   masterySpread: 'Pitch Mastery, per the league\'s spread' };

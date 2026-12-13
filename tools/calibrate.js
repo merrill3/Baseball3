@@ -44,7 +44,7 @@ const BAND = 0.2;   // +-20%
 const POINT = TARGET / 9; // one player's key-spot point (defense and running)
 const RATING_SD = 12.2;   // the ratings' standard spread in generation (DESIGN.md section 10)
 // R2.0b, the key reset: Barrel (Contact and Timing), Vision (Recognition), Mastery (a pitch's grade); Deception and Aim retired.
-const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
+const HIT = require('./lib/load').loadCore().ratings.HIT; // R2.2s: the one hitting list (B3.ratings.HIT)
 const PIT = ['velocity', 'command', 'mastery'];
 // The average rating (B3.ratings.AVG): 50 from R2.0a, the 50 anchor (60 before, with every level here 10 higher; the history
 // notes in this file quote the old levels).

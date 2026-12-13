@@ -24,7 +24,7 @@
   const MINUS = '−';
   const signed = (v, dec) => (v === null || v === undefined || !isFinite(v) ? '–' : (v > 0 ? '+' : v < 0 ? MINUS : '') + Math.abs(v).toFixed(dec || 0));
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
-  const RATING_NAME = { barrel: 'Barrel', launch: 'Launch', rawPower: 'Raw power', vision: 'Vision',
+  const RATING_NAME = { contact: 'Contact', barrel: 'Barrel', launch: 'Launch', rawPower: 'Raw power', vision: 'Vision',
     discipline: 'Discipline', speed: 'Speed', baserunning: 'Baserunning', range: 'Range', hands: 'Hands', arm: 'Arm', framing: 'Framing',
     velocity: 'Velocity', command: 'Command', stamina: 'Stamina', spin: 'Spin', extension: 'Extension', craftiness: 'Craftiness' };
   const GROUP_NAME = { hitting: 'Hitting', running: 'Running', defense: 'Defense', pitching: 'Pitching' };

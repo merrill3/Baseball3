@@ -759,7 +759,7 @@ function starsReport(kind, seasons, real, q) {
     const w = real.pct['bat.woba'];
     const t = tail(seasons, 'woba', w.p95, w.p99, w.p50, true);
     const top = seasons.slice().sort((a, b) => b.woba - a.woba).slice(0, Math.max(1, Math.round(seasons.length / 20)));
-    const hk = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
+    const hk = require('./lib/load').loadCore().ratings.HIT; // R2.2s: the one hitting list
     const h = holes(top, hk);
     console.log('  stars: wOBA (no hit-by-pitches) median ' + fmt(t.med, 3) + ' [' + fmt(w.p50, 3) + ']; seasons as far above the median as MLB\'s top 5% / 1%: ' +
       fmt(t.p5, 1) + '% / ' + fmt(t.p1, 1) + '% [5 / 1]; the top 5% (' + h.n + '): ' + fmt(h.hole, 0) + '% with a hitting rating of 45 or lower, ' + fmt(h.high, 1) + ' hitting ratings of 70+ each');
