@@ -161,4 +161,61 @@ module.exports = function (t) {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+  // R2.3c2 step 0: the league line on nine seeds, one value a measure with its SD across them; compared on the run seeds 1-3.
+  const nine = () => [4.35, 4.39, 4.38, 4.42, 4.33, 4.40, 4.36, 4.37, 4.41].map((r, i) => season(i + 1, r, 1.15 + 0.01 * (i % 3), 50 + i));
+  const sdOf = (xs) => { const m = xs.reduce((a, b) => a + b, 0) / xs.length; return Math.sqrt(xs.reduce((a, b) => a + (b - m) * (b - m), 0) / (xs.length - 1)); };
+  const LR = { mode: 'mean', x: 3, floorRel: 0.04, floorAbs: 0.001, runSeeds: ['1', '2', '3'] };
+
+  t.test('the league line on nine seeds: one value a measure, its SD; the ladders kept as they were', () => {
+    const old = base(), b = D.withLeague(old, nine(), LR, 'nine');
+    const v = b.values['league|league.runs'], runs = [4.35, 4.39, 4.38, 4.42, 4.33, 4.40, 4.36, 4.37, 4.41];
+    assert.ok(Math.abs(v.sd - sdOf(runs)) < 1e-12);
+    assert.deepStrictEqual(Object.keys(v.seeds), ['1', '2', '3', '4', '5', '6', '7', '8', '9']);
+    assert.ok(!Object.keys(b.values).some((k) => k.startsWith('season')));
+    assert.ok(b.values['league|league.seconds'].machine);
+    assert.deepStrictEqual(b.values['bat|X.zone|p50'], old.values['bat|X.zone|p50']);
+    assert.deepStrictEqual(b.league_rule, { mode: 'mean', x: 3, floor_rel: 0.04, floor_abs: 0.001, run_seeds: ['1', '2', '3'] });
+    assert.deepStrictEqual(b.seeds.season, ['1', '2', '3', '4', '5', '6', '7', '8', '9']);
+    assert.strictEqual(D.leagueBand(b.values['league|league.slg600'], LR, 3), 0.12); // the same on every seed: 4% of 3
+    assert.ok(Math.abs(D.leagueBand(v, LR, 3) - 3 * v.sd * Math.sqrt(2 / 3)) < 1e-12);
+    assert.ok(Math.abs(D.leagueBand(v, Object.assign({}, LR, { mode: 'seed' }), 3) - 3 * v.sd * Math.sqrt(2)) < 1e-12);
+    assert.throws(() => D.withLeague(old, nine().slice(3), LR), /run seed 1/);
+  });
+
+  t.test('the league line on nine seeds: the run seeds\' mean against the base\'s on those seeds; noise passes, a move fails', () => {
+    const b = D.withLeague(base(), nine(), LR, 'nine'), v = b.values['league|league.runs'];
+    const same = D.compare(b, after(), [], { skipTime: true }); // the made-up times differ: the machine's (--skip-time)
+    assert.deepStrictEqual(same.moves.filter((m) => !m.machine), [], JSON.stringify(same.moves));
+    assert.ok(same.ok, D.text(same, b));
+    const band = D.leagueBand(v, LR, 3), up = (4.35 + 4.39 + 4.38) / 3 + 1.5 * band;
+    const run = D.makeRun(after().bat, after().pitch, [season(1, up, 1.18, 81), season(2, up, 1.18, 83), season(3, up, 1.15, 87)]);
+    const r = D.compare(b, run, [], { skipTime: true });
+    r.moves = r.moves.filter((m) => !m.machine);
+    assert.strictEqual(r.moves.length, 1, JSON.stringify(r.moves));
+    assert.strictEqual(r.moves[0].key, 'league|league.runs');
+    assert.ok(Math.abs(r.moves[0].x - 1.5) < 1e-9);
+    assert.ok(!r.ok);
+    assert.ok(D.compare(b, run, ['league.runs'], { skipTime: true }).ok);
+    // Seeds 4-9 aren't needed in the run; a missing run seed is reported.
+    const two = D.makeRun(after().bat, after().pitch, [season(1, 4.35, 1.18, 1), season(2, 4.39, 1.18, 1)]);
+    assert.ok(/season seed 3 not in the run/.test(D.compare(b, two, []).skipped.join(';')));
+    // Seed by seed: each seed against its own base value, band x * SD * sqrt(2); only seed 1 (the lowest base, 4.35) is past it.
+    const bs = D.withLeague(base(), nine(), Object.assign({}, LR, { mode: 'seed' }), 'nine');
+    const rs = D.compare(bs, run, [], { skipTime: true });
+    assert.deepStrictEqual(rs.moves.filter((m) => !m.machine).map((m) => m.key), ['league|league.runs|seed 1'], JSON.stringify(rs.moves));
+  });
+
+  t.test('the reshuffle test on a league base: other seeds relabelled as the run seeds; sweeping the league rule', () => {
+    const b = D.withLeague(base(), nine(), LR, 'nine'), v = b.values['league|league.runs'];
+    const off = 4.374 + 1.2 * D.leagueBand(v, LR, 3); // 4.374: the mean of the base's seeds 1-3
+    const other = D.makeRun(null, null, [season(10, off, 1.18, 30), season(11, off, 1.18, 30), season(12, off, 1.15, 30)]);
+    const r = D.relabel(b, other);
+    assert.deepStrictEqual(Object.keys(r.seasons).sort(), ['1', '2', '3']);
+    const at3 = D.reshuffle(b, [other]), at4 = D.reshuffle(b, [other], { x: 2, floorRel: 0.01, floorAbs: 0.001, league: { x: 4 } });
+    assert.strictEqual(at3.kinds.league.flagged, 1, JSON.stringify(at3));
+    assert.strictEqual(at4.kinds.league.flagged, 0);
+    assert.strictEqual(at3.kinds.league.total, Object.keys(b.values).filter((k) => k.startsWith('league|') && !b.values[k].machine).length);
+    const seed = D.reshuffle(b, [other], { x: 2, floorRel: 0.01, floorAbs: 0.001, league: { mode: 'seed' } });
+    assert.strictEqual(seed.kinds.league.total, 3 * at3.kinds.league.total);
+  });
 };
