@@ -1573,3 +1573,14 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   4. **G-SQ residual** stays low (0.37 against 0.51; R2.3b had 0.42), and `B4-SWPATH C1 bat` and `speedCost.whiff` fall on both seeds.
 - **Commits:** `1b7e32d` (step 1), `974e8ff` (step 2), `87cb4dc` (`tools/infieldhits.js` and the fit's points), then this section.
 - **Hand-off:** R2.3f2 is done on `claude/r23f2-infield` and not merged: `onRun` 0.036, `lefty` 0.12, `offLoss` 0.34. Runs 4.53–4.57, HR 1.11–1.16; ladders 75 / 27 / 5 and 112 / 22 / 8; checksum 4f67f4c7. It waits for the architect's review; nothing else has started.
+
+## 214. The architect's review of R2.3f2 (Dec 13, 2026; merged `claude/r23f2-infield` into `claude/optimistic-rubin-5osy34`)
+- **Gates re-run here:** `test.js` 278 passed; `gametest.js 1000 7` checksum 4f67f4c7 (matches); the three browser checks passed; seed 1 runs 4.57, .252 / .324 / .404, HR 1.11, **41 s**. **Tests changed:** none. Accepted.
+- **What f2 did:** the exit-speed hold is gone (`offLoss` 0.34). EV p50 89.7 (pass), batter ladder back to 75 / 27 / 5 on seed 1, c3's drift moves back inside their bands.
+- **Rulings (Claude's defaults):**
+  1. **No run hold now.** Runs 4.55 are inside the band but high. The cause is mostly the infield hits now running high (0.94 a team-game against MLB's 0.82–0.84; center tappers under 70 mph .290 against .089), and AVG .252 against about .245. Fix the cause first (R2.3f3, below). R2.3d1's sweep re-levels the runs anyway (`PIT.soft` = 1 lowers them).
+  2. **R2.3f3, the center tappers (added; it finishes f2's calibration, inside the owner's scope):** one of two pre-named levers by a pre-set rule (`phase2-r23.md` row).
+  3. **B4-SWPATH C1 bat 3.06 → 0.61 on both seeds is a real miss on an owner's choice** ("Lift slightly better", sized to MLB's 3.79 [1.86–5.81]). Less exit speed per mishit makes fly balls worth less. R2.3d1's sweep reports it at every point, and d2 must ship inside its interval. If no point does, Swing Path's `pathLA` is refit to MLB's size (the owner's rule: sized to MLB), named in d2.
+  4. G-SQ residual 0.37 [0.51]: carried to d1, as before.
+  5. The liner gap (+.0089 hits, +.0164 TB on the replay) stays parked.
+- **Order:** f3 → d1 → d2 → e1 → e2 → e3.
