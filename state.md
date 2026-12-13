@@ -1197,3 +1197,39 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - `replay.js` and `flightfit.js` pass 0 for both.
   - The run hold lever, if the runs leave 4.3–4.6: **`SWING.offLoss` alone**, labelled temporary (R2.3d re-levels).
   - The gametest checksum changes (new draws): name it.
+
+## 203. R2.3c3, the flight and the carry spread shipped; stopped at the field replay (Dec 13, 2026; branch `claude/r23c3-flight` from `claude/optimistic-rubin-5osy34` at `396a585`; a Duet thread session, Opus)
+- **Stopped (stop rule 1, plan check 7):** `replay.js`'s field part on 2024's balls moved **total bases per ball .523 → .510 (−.013)**, past the .005 bar. Hits per ball .312 → .308 (−.004, inside it). The fielders weren't refit and no run hold was tried. Everything below the field replay was run for information only.
+- **What shipped (step 1, `0a0b504`):**
+  - `tune.js` `BALL`: start A's constants as 202 names them (`drag` 0.001706, `dragPow` 0.542, `lift` 0.001667, `liftFull` 43.3, `sliceLift` 0.0100, `hookLift` 0.0161, `hookFrom` 13, `hookTo` 25.6), and **`spinSd` 0.386, `airSd` 0.0359** (new keys).
+  - `ball.js` `flight`: lift × max(0, 1 + `spinSd` × `contact.spinZ`); the air's density (drag and lift) × (1 + `airSd` × `contact.airZ`). A contact with no draws flies at z = 0, so every tool that builds its own contact is unchanged.
+  - `pitch.js`: each contact draws `spinZ` and carries the game's `airZ`. `game.js` `create`: `g.airZ`, one draw a game. Pitches don't read it.
+  - `replay.js` and `flightfit.js` pass `spinZ` 0 and `airZ` 0.
+  - **Claude's defaults:** (1) the day's air is drawn from a side generator seeded by the game's own state at its start, so the game's stream isn't moved (it still repeats from the seed); a draw from `g.rng` moved every pitch of every game and broke the bridge fixture at pitch 0. (2) No spin draw, so no random number, when `spinSd` is 0. (3) Both z's rounded to 0.001. (4) The spin multiplier scales the whole lift (backspin less hook), as `carryfit.js` did. (5) **A fix in `replay.js`:** `cellOf` clamps to the edge cells. Two 2024 balls at 90° ran past the table and stopped the field part on cache v2 (it had only run on the fixture before). The base's run used the same fixed `replay.js`.
+- **The field replay** (`node tools/replay.js --cache=v2 --years=2024 --part=field,flight`, 123,334 balls, 2 reps; real in brackets):
+
+  | | hits / ball | TB / ball | 1B | 2B | 3B | HR |
+  |---|---|---|---|---|---|---|
+  | before (`396a585`) | .312 | .523 | .1954 | .0677 | .0017 | .0467 |
+  | after | .308 | .510 | .1957 | .0659 | .0015 | .0446 |
+  | real | [.319] | [.516] | | [5.4 % 2B] | | [4.4 %] |
+
+  - **Where the −.013 comes from:** home runs −.0084 (deterministic: the flight part's home runs on 2024's air balls **5,457 → 5,219, real 5,156**), doubles −.0036, triples −.0006, singles +.0003.
+  - **By launch angle (TB per ball of that band):** under 10° .2669 → .2604 (hits .2394 → .2356), 10–25° **1.032 → .988**, 25–50° .714 → .717, 50°+ .004 → .002. Most of it is line drives losing home runs and doubles. Grounders lose a little because `drag` (+8 %) also slows a bouncing ball.
+  - The flight part's distance gap: 18.0 → 17.7 ft rms on these balls.
+  - **Read:** home runs land on MLB's (4.5 % against 4.4 %), and total bases go from .007 over real to .006 under it. The bar is about the fielders' fit, which was done on the old hang times. Which way to go is the architect's: accept the move, refit the fielders, or something else. This packet has no lever for it.
+- **`parks.js`** (seed 1, 1,500 games): New Mexico **+11.2 → +10.0 %** runs, Salt Lake **+8.4 → +8.2 %**, Las Vegas +3.5 → +2.8; Toronto (an odd park) +4.9 → +7.5 % (HR +14 → +22 %). Mean of the parks −0.4 → +0.4 %; 27 of 30 within 5 % both times. (The plan's +9.6 / +7.1 are R2.1d's; today's base reads +11.2 / +8.4.) `BALL.air.k` 0.08 unchanged.
+- **Gates:**
+  - `test.js` **274 passed** (272 + 2 new). `gametest.js 1000 7` all checks passed, **checksum 684dbc32 → 4952d857** (the new draws and the flight, as 202 named).
+  - **Info, after the stop:** `seasontest.js` seeds 1 / 2 / 3: runs **4.25 / 4.30 / 4.21** (mean 4.25; seeds 1 and 3 under 4.3), HR **1.09 / 1.13 / 1.07**, AVG .239 / .240 / .238, SLG .391 / .395 / .389, HR leaders 37 / 52 / 53, .600 hitters 0 / 1 / 0, ERA 3.87 / 3.89 / 3.84; all checks passed; **54.4 / 54.3 / 54.6 s** (three at once).
+  - Drift guard, league line only (`--partial --skip-time`): **0 values past their band** (runs −0.12 against ±0.16; HR −0.07 against ±0.12).
+  - `PIT.soft` 0.89, `BALL.live` 1 and `BALL.air.k` unchanged. `SWING.offLoss` unchanged (no hold tried).
+- **Tests changed:** `bridge.test.js`'s first test now also sets `BALL.spinSd = 0` in its pin, beside the earlier packets' set-backs. Before: the fixture failed at pitch 2 (the first ball in play's spin draw moved the random numbers after it). After: it matches the fixture exactly, as before. It's a pin of the new draw, not a wider tolerance: the comparison is still exact. **New:** `flightfit.test.js` (the draws fly as `airFlight`'s multipliers; no draw is z = 0; the spin floor at 0), `pitch.test.js` (the air draw once a game, off the game's stream, standard normal over 400 seeds; each contact's spin draw; no draw at `spinSd` 0).
+- **Not run:** both ladders and their drift rows (stopped first); the `offLoss` hold; the browser checks (the architect's).
+- **Open items for the architect:**
+  1. **The field replay's −.013 total bases** (above): accept it, refit the fielders, or something else.
+  2. **The runs fall to 4.25** with the flight in (HR 1.10). The plan's hold is `SWING.offLoss` alone; not tried, because of the stop.
+  3. `drag` also acts on a bouncing ball (plain drag after the first landing), so the +8 % moved grounders a little (hits .2394 → .2356 under 10°).
+  4. Toronto, an odd park, moved most in `parks.js` (+4.9 → +7.5 %).
+- **Commits:** `0a0b504` (step 1) and this section.
+- **Hand-off:** R2.3c3 stopped at the field replay with the flight and the spread shipped on `claude/r23c3-flight` (not merged). It waits for the architect's ruling on the total-bases move; nothing else started.
