@@ -1324,3 +1324,18 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   4. Season times rose to about 61–63 s with four processes at once. The guard skips time; a same-machine time check is the architect's.
 - **Commits:** `bfbabf8` (the merge), `0bf22a1` (the hold), and this section.
 - **Hand-off:** R2.3c3 is done on `claude/r23c3-flight` and not merged. It has the flight and the carry spread from step 1, plus `offLoss` 0.30. Runs are 4.34–4.43 and HR 1.14–1.18. The ladders read 69 / 33 / 5 and 111 / 23 / 8. The drift guard's 21 moves are accounted for: 16 named, 1 time, and 4 that don't repeat. The real misses are the exit-speed rows and the sinker pop-up gap. It waits for the architect's review, and nothing else has started.
+
+## 206. The architect's review of R2.3c3; the fielders next (Dec 13, 2026; merged `claude/r23c3-flight` into `claude/optimistic-rubin-5osy34`)
+- **Gates re-run here:** `test.js` 274 passed; `gametest.js 1000 7` checksum 79206105 (matches); the three browser checks passed; seed 1 runs 4.34, HR 1.14, **39 s** here.
+- **Tests changed:** none in this step (204's pin accepted). Merged: the flight constants, the carry spread, and the `offLoss` hold 0.34 → 0.30.
+- **The finding behind the next packet:**
+  - With the flight right, the engine needs about 2 mph too much exit speed (p50 90.5 against MLB 88.6) to score MLB's runs, and six batter rows fall from pass to miss.
+  - The cause is upstream of exit speed. On MLB's own balls the fielders turn too many into outs (in-park hits .308 against .319 in the replay, and .312 before the flight).
+  - Holding the runs with exit speed hides a fielding gap behind a batting one.
+  - **So R2.3c4 refits the fielders on real balls** (`reach`, `glove`, `catchAt`, `bounceFric`, the Session 21 set, now on every 2024–2026 ball in play), then undoes the hold (`offLoss` 0.34). The target is external and fixed, so one packet both fits and ships, under a pre-set rule (±.003).
+- **R2.3d restructured (Claude's default):**
+  - `PIT.soft` = 1 lowers runs and the launch shift raises HR, so they offset. Run separately, each needs a hold the other undoes.
+  - d1 is now one sweep over both (measure only), and d2 ships the pick. The old d1–d3 become d1–d2.
+- **Accepted:** the TB at the bar's edge (−.0050 on in-park balls), and the three unnamed one-seed drift moves (they don't repeat on seed 2).
+- **Carried to R2.3d:** the sinker pop-up gap (X3 SI_popup_gap 1.22 → 0.49) is a miss, unexplained. R2.3d's sweep reports it at each point.
+- **Order now:** c4 → d1 → d2 → e1 → e2 → e3.
