@@ -2,7 +2,7 @@
 // changes no file under js/ and proposes nothing: it measures, through tools/replay.js's field part (each ball with its
 // batter's side, average fielders, bases empty, no carry draws), on every 2024-2026 ball in play in audit-cache-v2 (Denver's
 // home games out).
-// Usage: node tools/infield.js --cache=V2 [--part=race,sweep,liners] [--procs=4] [--json=FILE] [--only=lever,...] [--sample=N]
+// Usage: node tools/infield.js --cache=V2 [--part=race,tappers,sweep,liners] [--procs=4] [--json=FILE] [--only=lever,...] [--sample=N]
 //        [--lever=name:factor[+name:factor]] (levers on the race and liners parts) [--jobs=spec,spec] (sweep these points instead)
 // race    the race to first on slow rollers (under 90 mph, under 10 degrees): hits per ball, engine against MLB, by exit speed x
 //         spray (toward the batter's pull side), and where the engine's time goes on its plays at first (fielded, catch-to-throw,
@@ -11,6 +11,7 @@
 //         common random numbers (each ball's play from its own generator, tools/replay.js --crn), so each lever's effect is the
 //         difference from the base run: in-park hits and total bases overall and by R2.3c4's groups (soft grounders, hard
 //         grounders, liners, bloops, other air balls).
+// tappers the center tappers under 70 mph (R2.3f3): who fields them, and where each fielder's time goes on the play at first.
 // liners  the liners at 10-25 degrees: where they land (the engine's flight of each real ball, and Statcast's hit_distance_sc)
 //         against the outfielders' spots (B3.data.FIELD.pos, shaded), and the hits and doubles by that depth, engine against MLB.
 'use strict';
@@ -55,7 +56,10 @@ const LEVERS = {
   catchAt: { what: 'BALL.catchAt (margin for an even catch; x0.8/1.2 of 0.045 s)', tune: scaleBall('catchAt'), liner: true },
   gather: { what: 'BALL.gather (outfield pickup)', tune: scaleBall('gather'), liner: true },
   turn: { what: 'BALL.turn (rounding first: the stretch double)', tune: scaleBall('turn'), liner: true },
-  reach: { what: 'BALL.reach (how high any fielder catches: the infielders on short liners)', tune: scaleBall('reach'), liner: true }
+  reach: { what: 'BALL.reach (how high any fielder catches: the infielders on short liners)', tune: scaleBall('reach'), liner: true },
+  // R2.3f3's two named levers (state.md 214): the free run before BALL.onRun charges, and the pitcher's own catch-to-throw.
+  onRunFree: { what: 'BALL.onRunFree (feet run before BALL.onRun charges)', tune: scaleBall('onRunFree') },
+  pXfer: { what: "the pitcher's catch-to-throw (POS.P[2])", tune: scalePos(['P'], 2) }
 };
 
 function balls() { return JSON.parse(fs.readFileSync(process.env.INFIELD_BALLS, 'utf8')); }
@@ -118,6 +122,59 @@ function race(real, lever) {
     }
   } });
   return { cells, all, byPos, tbR: tbOf('R'), tbL: tbOf('L'), n: soft.length };
+}
+
+// ---- tappers: the center tappers under 70 mph (R2.3f3, state.md 214): who fields them and where the time goes ----
+// A tapper is a slow roller (under 10 degrees) under 70 mph within 15 degrees of straightaway (race()'s center cell). Each of the
+// engine's plays is split by the fielder who fields it: share, safe at first, and the race's parts (fielded at, the feet run,
+// the catch-to-throw with its onRun part apart, the throw, the batter's time and the margin). Real balls give only the hit rate.
+function tappers(real, lever) {
+  const B3 = loadCore();
+  B3.tune.BALL.live = 1;
+  const prep = withLever(B3, lever);
+  const B = B3.tune.BALL;
+  const pull = (b) => (b.stand === 'L' ? b.sp : -b.sp);
+  const tap = real.filter((b) => b.ev < 70 && b.la < 10 && Math.abs(pull(b)) < 15);
+  const tbOf = (bats) => { const v = B3.tune.RUN.speed, a = B.accel, dAcc = v * v / (2 * a); return B.batterBox - (bats === 'L' ? B.lefty : 0) + v / a + (90 - dAcc) / v; };
+  const all = { n: 0, rh: 0, eh: 0, ifh: 0, thru: 0, err: 0, foul: 0, out: 0 };
+  const by = {};
+  const cell = () => ({ n: 0, safe: 0, err: 0, first: 0, T0: 0, runFt: 0, ctt: 0, onRun: 0, thr: 0, tb: 0, marg: 0, dive: 0, close: 0 });
+  R.field(B3, tap, 1, { side: 'batter', crn: true, prep: prep, onPlay: (b, play) => {
+    const r = TB[b.res] || 0, e = CODE_TB[play.code] || 0;
+    all.n++; all.rh += r ? 1 : 0; all.eh += e ? 1 : 0;
+    const ev = play.script.events, fe = ev.find((q) => q.e === 'field');
+    if (play.code === 'E') all.err++;
+    if (!fe) { if (e) all.thru++; else if (play.code === 'F' || play.foul) all.foul++; else all.out++; return; }
+    const inf = B3.data.OUTFIELD.indexOf(fe.pos) < 0;
+    if (e) { if (inf) all.ifh++; else all.thru++; }
+    const x = by[fe.pos] || (by[fe.pos] = cell());
+    x.n++; if (e) x.safe++; if (play.code === 'E') x.err++; if (fe.dive) x.dive++;
+    const th = ev.find((q) => q.e === 'throw' && q.base === 1);
+    const done = ev.find((q) => (q.e === 'out' || q.e === 'safe') && q.base === 1 && q.t >= (th ? th.t : 0));
+    if (inf && th && done) {
+      const tr = play.script.fielders[fe.pos], at0 = tr[0], atF = tr.filter((q) => q[0] <= fe.t + 1e-9).pop() || at0;
+      const ft = Math.hypot(atF[1] - at0[1], atF[2] - at0[2]), tb = tbOf(b.stand === 'L' ? 'L' : 'R');
+      x.first++; x.T0 += fe.t; x.runFt += ft; x.ctt += th.t - fe.t; x.onRun += B.onRun * Math.max(0, ft - B.onRunFree);
+      x.thr += done.t - th.t; x.tb += tb; x.marg += tb - done.t; if (Math.abs(tb - done.t) < 0.15) x.close++;
+    }
+  } });
+  return { all, by, n: tap.length, onRun: B.onRun, onRunFree: B.onRunFree, pXfer: B3.tune.POS.P[2] };
+}
+
+function printTappers(o) {
+  const a = o.all;
+  console.log('Center tappers (under 70 mph, under 10 degrees, within 15 degrees of straightaway): ' + o.n + ' real balls; BALL.onRun ' + o.onRun +
+    ', onRunFree ' + o.onRunFree + ' ft, POS.P catch-to-throw ' + o.pXfer + ' s');
+  console.log('  hits real ' + (a.rh / a.n).toFixed(3) + ', engine ' + (a.eh / a.n).toFixed(3) + ' (infield hits ' + (a.ifh / a.n).toFixed(3) + ', through ' + (a.thru / a.n).toFixed(3) +
+    ', errors ' + (a.err / a.n).toFixed(3) + '; not fielded: foul ' + (a.foul / a.n).toFixed(3) + ', other ' + (a.out / a.n).toFixed(3) + ')');
+  console.log('  by the fielder who fields it: share; safe; plays at first: fielded at (s), feet run, catch-to-throw (its onRun part), throw (net of the hurry), batter, margin; within 0.15 s; dives');
+  const ks = Object.keys(o.by).sort((p, q) => o.by[q].n - o.by[p].n);
+  for (const p of ks) {
+    const x = o.by[p], f = x.first || 1;
+    console.log('    ' + p.padEnd(3) + (pct(x.n, a.n) + '%').padStart(7) + '  safe ' + (pct(x.safe, x.n) + '%').padStart(6) + '  ' +
+      (x.first ? 'fld ' + (x.T0 / f).toFixed(2) + ' (' + (x.runFt / f).toFixed(1) + ' ft)  ctt ' + (x.ctt / f).toFixed(2) + ' (onRun ' + (x.onRun / f).toFixed(2) + ')  thr ' +
+        (x.thr / f).toFixed(2) + '  bat ' + (x.tb / f).toFixed(2) + '  m ' + (x.marg / f).toFixed(2) + '  close ' + pct(x.close, f) + '%  dive ' + pct(x.dive, x.n) + '%' : '-'));
+  }
 }
 
 // ---- liners: where they land against the outfielders ----
@@ -220,6 +277,7 @@ async function main() {
   const lv = opt('lever', null), lever = lv ? parseSpec(lv) : null;
   if (lever) { out.lever = lv; console.log('Levers for race and liners: ' + lever.map((x) => x.name + ' x' + x.f + ' (' + LEVERS[x.name].what + ')').join(', ') + '\n'); }
   if (parts.includes('race')) { out.race = race(real, lever); printRace(out.race); }
+  if (parts.includes('tappers')) { out.tappers = tappers(real, lever); printTappers(out.tappers); }
   if (parts.includes('liners')) { out.liners = liners(real, lever); printLiners(out.liners); }
   if (parts.includes('sweep')) {
     const only = opt('only', null);
@@ -253,4 +311,4 @@ if (process.argv.includes('--child')) {
   process.on('message', (job) => process.send(runOne(job, real)));
 } else if (require.main === module) main();
 
-module.exports = { LEVERS, runOne, race, liners, withLever };
+module.exports = { LEVERS, runOne, race, tappers, liners, withLever };
