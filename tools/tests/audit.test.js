@@ -136,6 +136,11 @@ module.exports = function (reg) {
       }
     }
     assert.strictEqual(checked, 15 * PITCH_REQUIRED.length);
+    // R2.3a: hit_distance_sc is kept (cache v2), after hc_y, filled on the balls in play only
+    assert.strictEqual(PITCH_REQUIRED.indexOf('hit_distance_sc'), PITCH_REQUIRED.indexOf('hc_y') + 1);
+    assert.deepStrictEqual(r.filter((x) => x.hit_distance_sc !== null).map((x) => x.game_pk + '/' + x.at_bat_number + ':' + x.hit_distance_sc),
+      ['101/1:245', '101/4:312', '103/1:288']);
+    assert.ok(r.every((x) => (x.hit_distance_sc !== null) === (x.inplay === 1)), 'a distance on every ball in play and nowhere else');
   });
 
   t('check passes a good output and refuses each kind of bad one', () => {
