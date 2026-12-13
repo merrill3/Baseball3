@@ -110,7 +110,7 @@
     sign: { min: 13, age: [27, 33], spare: 15 } }; // emergency signings (Session 44; see the header)
   const INF = ['SS', '2B', '3B', '1B'];
   const OF = ['LF', 'CF', 'RF'];
-  const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
+  const HIT = B3.ratings.HIT; // R2.2s (plan check item 3): the one hitting list
   // Fill the open spots hardest to fill first.
   const FILL = ['C', 'SS', 'CF', '2B', '3B', 'RF', 'LF', '1B', 'DH'];
 

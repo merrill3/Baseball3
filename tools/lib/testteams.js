@@ -29,7 +29,7 @@ const STAFF = [
   ['LR', 'LR', 'R', ['FF', 'SL', 'CU', 'CH', 'FS']]
 ];
 // R2.0b, the key reset: Barrel (Contact and Timing), Vision (Recognition), Mastery (a pitch's grade); no Deception or Aim.
-const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
+const HIT = require('./load').loadCore().ratings.HIT; // R2.2s: the one hitting list (B3.ratings.HIT)
 const PIT = ['velocity', 'command'];
 // Defense and running (step 1.4): every hitter has them; Framing only catchers.
 const DEF = ['range', 'hands', 'arm', 'speed', 'baserunning'];

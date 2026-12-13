@@ -181,8 +181,8 @@
   const BASE = { hit: { C: -0.0706, '1B': -0.0231, '2B': -0.0367, '3B': -0.0249, SS: -0.0203, LF: -0.0197, CF: 0.0212, RF: -0.0065, DH: -0.0258 }, pit: 0.3644,
     rel: 0.3516, arsenal: { arsenal: 1.96, fastball: 0.35, breaking: -0.31, offspeed: -1.27 } };
 
-  const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
-  const PIT = ['velocity', 'command'];
+  const HIT = B3.ratings.HIT; // R2.2s (plan check item 3): the one hitting list
+  const PIT = B3.ratings.PIT; // R2.2s: the one pitching list
   const FLD = ['range', 'hands', 'arm'];
   const FAST = { FF: true, SI: true, FC: true };
 
@@ -291,7 +291,9 @@
   // Runs a team-game against an all-average player in his slot, by part.
   function hitterParts(p, pos) {
     const T = W(), e = B3.ratings.effective(p), out = {};
-    for (const k of HIT) out[k] = at(T.hit[k], e[k]);
+    // R2.2s (plan check item 7): Contact and Barrel split Barrel's old table by MLB's parts until R2.4 re-prices them (B3.ratings.JOINT:
+    // Contact 0.16 / 0.57, Barrel 0.41 / 0.57), so a player with both equal keeps today's Overall.
+    for (const k of HIT) out[k] = B3.ratings.JOINT[k] !== undefined ? B3.ratings.JOINT[k] * at(T.hit.barrel, e[k]) : at(T.hit[k], e[k]);
     out.baserunning = at(T.hit.baserunning, e.baserunning);
     out.speed = at(T.hit.speed, e.speed);
     if (pos !== 'DH') {

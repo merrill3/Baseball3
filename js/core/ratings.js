@@ -21,9 +21,12 @@
 // tendency and the five pair synergies are gone (owner's choices, spec 6.2 and section 3), their hooks at today's neutral
 // (pit.deception 1, pit.soft 1, pit.aim 0, Balanced) until R2.3 gives their jobs to the physics. New stored keys without a hook
 // yet: Spin and Extension (R2.1), Craftiness (R2.3), the tendencies Arm Slot (R2.1) and Zone Intent (hidden, R2.3).
+// R2.2s (owner's choice, Dec 12: the Contact / Barrel split, amending spec 6.1): Barrel splits in two stored ratings. Contact (bat to
+// ball) keeps the spatial *where* error (contactSd), Barrel's share of the timing spread (timingSd) and handling velocity (timingTop);
+// Barrel (quality of contact) keeps squaring up (square). With Barrel = Contact a player plays exactly as one Barrel did before.
 //
 // A player can carry (every part optional; anything missing is average, AVG):
-//   ratings     { barrel, launch, rawPower, vision, discipline,                     hitting,
+//   ratings     { contact, barrel, launch, rawPower, vision, discipline,            hitting,
 //                 velocity, command, stamina, spin, extension, craftiness,          pitching (spin, craftiness inert),
 //                 range, hands, arm, framing, speed, baserunning }                 defense and running
 //                                                                                  (DESIGN.md section 10), 1-99
@@ -41,7 +44,13 @@
   'use strict';
   const B3 = root.B3 = root.B3 || {};
 
-  const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
+  // The one hitting list (R2.2s, plan check item 3): every other js/ file reads B3.ratings.HIT (a test guards it). Order Claude's
+  // default: Contact, Barrel, Launch, Raw Power, Vision, Discipline.
+  const HIT = ['contact', 'barrel', 'launch', 'rawPower', 'vision', 'discipline'];
+  // Contact and Barrel were one rating (Barrel) until R2.2s: their worth's shares of it (MLB's zone contact about 0.16 runs per +10,
+  // squared-up 0.41; spec's G-SQ values), the Overall's split of Barrel's old table until R2.4 re-prices them, and their weights in
+  // the hitting cap (capped below: the two share one entry, so a player with both equal plays and rates as before; Claude's default).
+  const JOINT = { contact: 0.16 / 0.57, barrel: 0.41 / 0.57 };
   const PIT = ['velocity', 'command'];
   const DEF = ['range', 'hands', 'arm', 'framing', 'speed', 'baserunning'];
   // The physical ratings (R2.1b-c): live, but outside the groups and the cap until R2.4 prices them (Extension sets the release
@@ -84,14 +93,29 @@
   // added here until R2.0b are retired, owner's choice, spec 6.2.)
   function capped(items) {
     const t = R().top;
-    const ex = items.map((it) => ({ it: it, x: extra(it.r) }));
+    let ex = items.map((it) => ({ it: it, x: extra(it.r) }));
+    // R2.2s: Contact and Barrel count as one entry (Barrel's place in the list), its extra their extras weighted by JOINT (exactly
+    // their common extra when equal); afterwards each keeps its own extra x the entry's final share of it.
+    const ia = ex.findIndex((e) => e.it.k === 'contact'), ib = ex.findIndex((e) => e.it.k === 'barrel');
+    let pair = null;
+    if (ia >= 0 && ib >= 0) {
+      const a = ex[ia], b = ex[ib];
+      pair = { a: a, b: b, e: { it: { k: '', r: 0 }, x: a.x === b.x ? a.x : JOINT.contact * a.x + JOINT.barrel * b.x } };
+      pair.raw = pair.e.x;
+      ex = ex.filter((e) => e !== a && e !== b);
+      ex.splice(Math.min(ia, ib), 0, pair.e);
+    }
     let best = -1;
     ex.forEach((e, i) => { if (e.x > 0 && (best < 0 || e.x > ex[best].x)) best = i; });
     let total = 0;
     ex.forEach((e, i) => { e.x = i === best ? e.x : e.x * t.others; total += e.x; });
     const scale = total > t.cap ? t.cap / total : 1;
     const out = {};
-    for (const e of ex) out[e.it.k] = e.it.r + e.x * scale;
+    for (const e of ex) if (!pair || e !== pair.e) out[e.it.k] = e.it.r + e.x * scale;
+    if (pair) {
+      const fx = pair.e.x * scale, same = pair.a.x === pair.b.x;
+      for (const p of [pair.a, pair.b]) out[p.it.k] = p.it.r + (same ? fx : pair.raw > 0 ? p.x * fx / pair.raw : 0);
+    }
     return out;
   }
 
@@ -172,7 +196,7 @@
     };
   }
 
-  // Every live rating after the curve and the cap: { barrel, ..., stamina, range, ..., mastery: { type: points }, putAway }.
+  // Every live rating after the curve and the cap: { contact, barrel, ..., stamina, range, ..., mastery: { type: points }, putAway }.
   function effective(player) {
     const g = groups(player), pitches = g.pitches;
     const hit = capped(g.hit), pit = capped(g.pit), def = capped(g.def);
@@ -316,7 +340,7 @@
   function inputs(player) { return B3.tune.inputs(player, hooks(player)); }
 
   B3.ratings = {
-    HIT: HIT, PIT: PIT, DEF: DEF, PHYS: PHYS, INERT: INERT, ALL: ALL, TENDENCIES: TENDENCIES, HITTER_TEND: HITTER_TEND, PITCHER_TEND: PITCHER_TEND,
+    HIT: HIT, JOINT: JOINT, PIT: PIT, DEF: DEF, PHYS: PHYS, INERT: INERT, ALL: ALL, TENDENCIES: TENDENCIES, HITTER_TEND: HITTER_TEND, PITCHER_TEND: PITCHER_TEND,
     AVG: AVG, MIN: MIN, MAX: MAX,
     inputs: inputs,
     hooks: hooks,

@@ -422,6 +422,41 @@ module.exports = function (t) {
     assert.strictEqual(snap(), before);
   });
 
+  t.test('the quality offset (R2.2s): it maps inside its band, keeps the order, short-circuits at Contact 50 and draws nothing', () => {
+    const { B3, g } = setup({});
+    const q = B3.pitch.quality;
+    // inside the band, in order, the band's ends kept
+    for (const [mean, sd, sd50, lo, hi] of [[0.1, 1.2, 1.5, -0.8, 0.8], [0.1, 1.2, 1.5, 0.8, 2.4], [-0.3, 1.6, 1.3, -2.4, -0.8], [0, 0.5, 2, 0.8, 2.4]]) {
+      let last = -Infinity;
+      for (let i = 0; i <= 40; i++) {
+        const off = lo + (hi - lo) * i / 40, y = q(off, mean, sd, sd50, lo, hi);
+        assert.ok(y >= lo && y <= hi, 'stays in its band: ' + y);
+        assert.ok(y >= last - 1e-12, 'keeps the order');
+        last = y;
+      }
+      near(q(lo, mean, sd, sd50, lo, hi), lo, 1e-6, 'low end');
+      near(q(hi, mean, sd, sd50, lo, hi), hi, 1e-6, 'high end');
+    }
+    assert.strictEqual(q(0.37, 0, 1.2, 1.2, -0.8, 0.8), 0.37, 'the same spread: the raw offset');
+    assert.strictEqual(q(9, 0, 0.1, 1.5, 8, 10), 9, 'a band with no mass: the raw offset');
+    // a tighter hitter's core contacts spread like Contact 50's: the mapped offsets' spread is sd50's inside the band
+    const draws = [];
+    for (let i = 0; i < 4000; i++) { const off = g.rng.normal(0, 1); if (Math.abs(off) < 0.8) draws.push(q(off, 0, 1, 1.5, -0.8, 0.8)); }
+    const r = B3.rng.create('band'), ref = [];
+    while (ref.length < 4000) { const x = r.normal(0, 1.5); if (Math.abs(x) < 0.8) ref.push(x); }
+    near(sd(draws), sd(ref), 0.02, 'Contact 50\'s spread inside the band');
+    // Contact 50 short-circuits: his sd50 is his own sd
+    const T = B3.tune, env = setup({ bat: { contactSd: T.BAT.contactSd } });
+    const e = B3.pitch.expect(env.g, B3.pitch.throw(env.g, MID), 0);
+    assert.strictEqual(e.sd50, e.sd);
+    // the map draws no random numbers: a good and a poor Contact hitter on one seed draw alike when both put a ball in play the same way
+    const count = (bat) => { const en = setup({ bat: bat }, 'draws'); let n = 0; const f = en.g.rng.normal, u = en.g.rng.next;
+      en.g.rng.normal = function () { n++; return f.apply(this, arguments); }; if (u) en.g.rng.next = function () { n++; return u.apply(this, arguments); };
+      const p = B3.pitch.throw(en.g, MID); const n0 = n; const res = B3.pitch.resolve(en.g, p, { swing: true, timing: 0 }); return { n: n - n0, r: res.r }; };
+    const a = count({ contactSd: 1.09 }), b = count({ contactSd: 1.09 * 1.0000001 });
+    if (a.r === b.r) assert.strictEqual(a.n, b.n, 'the same draws');
+  });
+
   t.test('the same seed gives the same pitches and swings', () => {
     const a = trial(setup({}, 'same'), { type: 'CH', x: 0.2, z: 2 }, 'cpu', 300);
     const b = trial(setup({}, 'same'), { type: 'CH', x: 0.2, z: 2 }, 'cpu', 300);

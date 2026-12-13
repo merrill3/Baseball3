@@ -66,16 +66,18 @@ module.exports = function (t) {
 
   t.test('ratings spread as the test population: 50 +- 12.2, the hitters trade-off links, Command against stuff', () => {
     const { regulars, starters, relievers, bench, reserves } = league();
-    for (const k of ['barrel', 'launch', 'rawPower', 'vision', 'discipline', 'range', 'hands', 'arm', 'speed', 'baserunning']) {
+    for (const k of ['contact', 'barrel', 'launch', 'rawPower', 'vision', 'discipline', 'range', 'hands', 'arm', 'speed', 'baserunning']) {
       const xs = regulars.map((p) => p.ratings[k]);
       near(mean(xs), k === 'range' || k === 'hands' || k === 'arm' ? 50 - 8 / 9 : 50, 1.2, k + ' mean'); // the DH fields poorly
       near(sd(xs), 12.2, 1.0, k + ' sd');
     }
     // Session 31: the hitters' trade-off links (GEN.hitLinks; Raw Power's position lean thins its link a little)
     const r = (a, b) => corr(regulars.map((p) => p.ratings[a]), regulars.map((p) => p.ratings[b]));
-    near(r('rawPower', 'barrel'), -0.48, 0.08, 'Raw Power-Barrel');
-    near(r('discipline', 'barrel'), -0.35, 0.08, 'Discipline-Barrel');
-    near(r('vision', 'barrel'), -0.4, 0.08, 'Vision-Barrel');
+    // R2.2s: the links are Contact's; Barrel links to Contact alone (GEN.hitLinks contact,barrel).
+    near(r('rawPower', 'contact'), -0.48, 0.08, 'Raw Power-Contact');
+    near(r('discipline', 'contact'), -0.35, 0.08, 'Discipline-Contact');
+    near(r('vision', 'contact'), -0.4, 0.08, 'Vision-Contact');
+    near(r('barrel', 'contact'), loadCore().players.GEN.hitLinks['contact,barrel'], 0.08, 'Barrel-Contact');
     near(r('rawPower', 'discipline'), 0.29, 0.08, 'Raw Power-Discipline');
     const big = starters.concat(relievers);
     near(mean(big.map((p) => p.ratings.command)), 50, 1.2, 'command mean');

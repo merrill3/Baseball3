@@ -48,7 +48,7 @@ module.exports = function (t) {
   t.test('every rating counts by its worth: a better rating never lowers the overall, and the job decides how much', () => {
     const B3 = loadCore(), O = B3.overall;
     const runs = (p) => O.detail(p).runs;
-    for (const k of ['barrel', 'launch', 'rawPower', 'vision', 'discipline', 'speed', 'baserunning', 'range', 'hands', 'arm']) {
+    for (const k of ['contact', 'barrel', 'launch', 'rawPower', 'vision', 'discipline', 'speed', 'baserunning', 'range', 'hands', 'arm']) {
       let last = -Infinity;
       for (let r = 20; r <= 99; r += 5) {
         const x = runs(hitter('SS', { [k]: r }));

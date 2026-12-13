@@ -162,17 +162,19 @@
       // R2.0b (owner's choice, spec 6.1): Barrel drives every hook Contact and Timing drove, each on its own table as it was
       // (contactSd on Barrel's own, Contact's; timingSd and square on Timing's, now RATE.steps.timingSd; timingTop on its own; R2.2c:
       // square on Barrel's own too).
-      contactSd: ['barrel', 'mul', 0.88],
+      // R2.2s (owner's choice, Dec 12: the Contact / Barrel split): contactSd, timingSd and timingTop are Contact's, each on the table it
+      // had (contactSd on Barrel's, RATE.steps.barrel, by name; plan check item 2), so with Barrel = Contact a hitter plays as before.
+      contactSd: ['contact', 'mul', 0.88, 'barrel'],
       // R2.2c (spec 6.1, owner's choice: the temporal error is Barrel's plus a hidden per-hitter draw; the sizes Claude's defaults):
       // Barrel keeps the share of timingSd that MLB's link between zone contact and timing consistency supports (r -0.09, B1), 0.98
       // a step, was 0.85; the hidden consistency (TIMING.cons) carries the rest of its spread.
-      timingSd: ['barrel', 'mul', 0.98, 'timingSd'],
+      timingSd: ['contact', 'mul', 0.98, 'timingSd'],
       // R2.2c (owner's choice, Dec 11: squaring up is Barrel's, the spatial block's, G-SQ): on Barrel's own table (contactSd's), 0.935
       // a step, was 0.87 on Timing's (Session 37, was 0.9); about the same size at 20 and 80, so the squared-up ladder holds (Savant's
       // way p5 / p50 / p95 27.2 / 33.4 / 40.3 % [26.0 / 32.6 / 39.7]). SWING.contactLoss re-checked at 0.5 with square 0.90: G-SQ's
       // residual no better (0.26 against 0.31) and the ladder no closer, so it stays 0.28.
       square: ['barrel', 'mul', 0.935],
-      timingTop: ['barrel', 'add', 1.0, 'timingTop'], // Session 33: Timing's (Contact's from Session 11), on its own table below
+      timingTop: ['contact', 'add', 1.0, 'timingTop'], // Session 33: Timing's (Contact's from Session 11), on its own table below
       launchK: ['launch', 'mul', 0.87],
       launchSd: ['launch', 'mul', 0.87],
       sprayNoise: ['launch', 'mul', 0.87],
@@ -451,6 +453,10 @@
     speedSd: { SL: 1.5, CU: 2.8 },
     air: 1.1,
     fadeSpin: 2,
+    // R2.2s (Claude's default): the least rpm a pitch shows, so the models' low tail (a slow splitter with low Spin and a low own rpm draw
+    // reached 120 rpm in the R2.2s league) stays inside MLB's range. rpm moves no ball (the break is its own sum), so only the number
+    // shown and logged changes.
+    rpmFloor: 600,
     effP: {
       FF: [72.67, 84.8, 91.3, 95.8, 99.1], SI: [69.29, 79.78, 86.75, 92.8, 98], FC: [24.28, 37.65, 46.7, 55.4, 66.63], SL: [15.81, 23.53, 31.3, 39.18, 50.2],
       CU: [41.7, 61.4, 72.6, 82.18, 93.5], CH: [68.72, 83.1, 91.1, 96.5, 99.1], FS: [65.5, 77.83, 86.05, 91.95, 96.95]
@@ -726,7 +732,8 @@
     // squared-up % 0.508 -> 0.261 [0.226], exit speed +0.085 -> -0.031 [-0.041], hard-hit % +0.285 -> +0.026 [-0.175]; at 0.5 squared-up
     // fell to 0.113. Timing's squared-up ladder 20 -> 99 23.1 points wide [MLB 26.7; about 0.7x before]; Contact's zone contact and
     // whiffs unchanged; the hitters' wOBA spread .264-.392 [.265-.373] (was .269-.398).
-    contactLoss: 0.28, // R2.2b (Claude's default): 0.28, was 0.35: with effort gone a good-contact hitter's balls came off 1.9 mph softer than a
+    contactLoss: 0, // R2.2s: retired (the quality offset carries Contact out of the contact quality); was 0.28.
+    // (R2.2b note) R2.2b (Claude's default): 0.28, was 0.35: with effort gone a good-contact hitter's balls came off 1.9 mph softer than a
                        // poor one's (pitch.test.js, Contact 70 against 45 at the same timing; it was 1.0 before R2.2b), now about 1.0 again.
     offUnder: 0.8,     // R2.2d2 (Claude's default, the architect's review of R2.2d: exit speed by batted-ball type): 0.8, was 1.0: a ball met
                        // under the center loses less than one met over it again, so fly balls and pop-ups come off harder than grounders (seeds

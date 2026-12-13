@@ -39,9 +39,9 @@
     rounds: 4          // shift passes (the curve and the cap aren't straight lines, so the expected wins are re-read after each)
   };
 
-  const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline'];
+  const HIT = B3.ratings.HIT; // R2.2s (plan check item 3): the one hitting list
   const HALF = ['range', 'hands', 'arm', 'framing', 'speed', 'baserunning'];
-  const PIT = ['velocity', 'command'];
+  const PIT = B3.ratings.PIT; // R2.2s: the one pitching list
 
   function fail(msg) { throw new Error('B3.league: ' + msg); }
   function clip(x) { return Math.round(Math.max(20, Math.min(99, x))); }
@@ -57,6 +57,26 @@
     if (p > 1 - lo) return -qnorm(1 - p);
     const q = p - 0.5, r = q * q;
     return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  }
+
+  // The normal's CDF (R2.2s, beside qnorm as one shared helper: Hart's double-precision algorithm as given by West 2005, about 1e-15
+  // absolute; the tail kept to relative precision, so Phi(-8) is not 0). Used by B3.pitch's quality offset.
+  function pnorm(x) {
+    const z = Math.abs(x);
+    let c;
+    if (z > 37) c = 0;
+    else {
+      const e = Math.exp(-z * z / 2);
+      if (z < 7.07106781186547) {
+        let n = 3.52624965998911e-02 * z + 0.700383064443688; n = n * z + 6.37396220353165; n = n * z + 33.912866078383; n = n * z + 112.079291497871; n = n * z + 221.213596169931; n = n * z + 220.206867912376;
+        let d = 8.83883476483184e-02 * z + 1.75566716318264; d = d * z + 16.064177579207; d = d * z + 86.7807322029461; d = d * z + 296.564248779674; d = d * z + 637.333633378831; d = d * z + 793.826512519948; d = d * z + 440.413735824752;
+        c = e * n / d;
+      } else {
+        const b = z + 1 / (z + 2 / (z + 3 / (z + 4 / (z + 0.65))));
+        c = e / b / 2.506628274631;
+      }
+    }
+    return x > 0 ? 1 - c : c;
   }
 
   // Wins above replacement of an organization's active players, by playing time.
@@ -191,5 +211,5 @@
     return { id: t.id, code: t.id, name: t.full, players: players, lineup: lineup, pitcher: sp.id, bullpen: org.relievers.map((p) => p.id) };
   }
 
-  B3.league = { create: create, war: war, teamOverall: teamOverall, gameTeam: gameTeam, BALANCE: BALANCE };
+  B3.league = { create: create, qnorm: qnorm, pnorm: pnorm, war: war, teamOverall: teamOverall, gameTeam: gameTeam, BALANCE: BALANCE };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

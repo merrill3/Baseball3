@@ -33,7 +33,7 @@
     { k: 'rules', name: 'Rules', line: 'The season, tiebreakers, the postseason, rosters and injuries.' }
   ];
   const TERMS = [['wOBA', 'stats/woba'], ['wRC+', 'stats/wrc-plus'], ['FIP', 'stats/fip'], ['WAR', 'stats/war'], ['Barrel %', 'stats/barrel'],
-    ['Chase %', 'stats/chase'], ['Squared-up %', 'stats/squared-up'], ['Barrel', 'ratings/barrel'], ['Vision', 'ratings/vision'],
+    ['Chase %', 'stats/chase'], ['Squared-up %', 'stats/squared-up'], ['Contact', 'ratings/contact'], ['Barrel', 'ratings/barrel'], ['Vision', 'ratings/vision'],
     ['Command', 'ratings/command'], ['Arsenal', 'ratings/arsenal'], ['Game 163', 'rules/tiebreakers']];
   const renders = {};
 

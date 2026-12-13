@@ -46,7 +46,7 @@ function args() {
   };
 }
 
-const HIT = ['barrel', 'launch', 'rawPower', 'vision', 'discipline']; // R2.0b, the key reset
+const HIT = require('./lib/load').loadCore().ratings.HIT; // R2.2s: the one hitting list (B3.ratings.HIT)
 const PIT = ['velocity', 'command'];
 const FLD = ['range', 'hands', 'arm'];
 const POSF = ['C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'];
