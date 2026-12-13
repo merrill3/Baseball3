@@ -1339,3 +1339,36 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Accepted:** the TB at the bar's edge (−.0050 on in-park balls), and the three unnamed one-seed drift moves (they don't repeat on seed 2).
 - **Carried to R2.3d:** the sinker pop-up gap (X3 SI_popup_gap 1.22 → 0.49) is a miss, unexplained. R2.3d's sweep reports it at each point.
 - **Order now:** c4 → d1 → d2 → e1 → e2 → e3.
+
+## 207. R2.3c4 the fielders on real balls: the fit misses the ship rule, nothing shipped (Dec 13, 2026; branch `claude/r23c4-fielders` from `claude/optimistic-rubin-5osy34` at `a1e4428`; a Duet thread session, Opus)
+- **Result: no ship.** The plan's fit (equal-weight exit speed × launch angle cells) moves the in-park level *away* from real: replay.js on every ball, hits −.0091 → −.0189 and TB −.0014 → −.0100, against the ±.003 rule. So `tune.js` is unchanged, `SWING.offLoss` stays 0.30 (c3's hold), and the offLoss step wasn't reached. Stopped here for the architect.
+- **The tool:** `tools/fieldfit.js` (new) with `tools/tests/fieldfit.test.js`. Every 2024–2026 ball in play from cache v2 as `replay.js` reads them, Denver's home games out: **357,225 balls** (train 285,340; held out 71,885, `game_pk % 5 == 0`). Each ball through `B3.ball.inPlay` as `replay.js`'s field part (average fielders, bases empty, right-handed view, no carry draws). Claude's defaults:
+  - each ball draws from its own generator (common random numbers), so the search doesn't chase noise; `replay.js`'s own field part gives the shipping numbers;
+  - the objective: `replay.js`'s 6 × 10 cells with 50+ real in-park balls (60 cells), each weighted alike, mean of (hits gap)² + (TB gap)² per in-park ball;
+  - Nelder-Mead on an 80,000-ball train sample (62 evaluations), then a polish on every train ball (44);
+  - "kept in the park" on each side apart (the real ball by its event, the engine's by its play), as 204 clarified.
+  - `replay.js`'s field part now prints the in-park hits and TB per side.
+- **The plan's fit:** reach 8.3 → **9.3**, glove 4.4 → **5.1**, catchAt 0.045 → **0.041**, bounceFric 1.07 → **0.90** (rounded). Cell rms .1724 → .1706 (train), .1860 → .1837 (held out). The cells barely move, and what does move takes hits away.
+
+  | in-park, per ball | real | today | plan's fit | level-only fit (information) |
+  |---|---|---|---|---|
+  | hits, all balls (`replay.js`, 2 reps) | .2862 | .2771 (−.0091) | .2673 (**−.0189**) | .2854 (−.0008) |
+  | TB, all balls (`replay.js`, 2 reps) | .3517 | .3503 (−.0014) | .3417 (**−.0100**) | .3535 (+.0019) |
+  | hits, held out (fieldfit) | .2875 | .2780 | .2690 | .2872 |
+  | TB, held out (fieldfit) | .3518 | .3528 | .3449 | .3569 (+.0051) |
+  | cell rms, train / held out | | .1724 / .1860 | .1706 / .1837 | .1752 / .1891 |
+
+- **The level-only fit is information, not a pick** (`--obj=level`: the overall hits and TB gaps alone, an objective the plan didn't name): reach 9.2, glove **2.7**, catchAt **−0.011**, bounceFric **1.49**. It lands inside ±.003 on every ball, but the held-out TB is +.0051, the cells get worse, and the search ran along a valley (glove 3.8 / catchAt 0.052 / bounceFric 1.18 scored about as well on the sample), so the four constants aren't pinned by the level. A 2.7 ft glove is a big physical change.
+- **Where the hits gap lives** (today's constants, each cell's gap × its share of the in-park balls; sum −.0097):
+  - **Soft grounders** (under 90 mph, under 10°): **−.0117** hits, −.0135 TB. Under 80 mph below −10°: real .125, engine .075; under 80 mph 0–10°: .182 against .081. These are mostly infield hits: the race between the batter and the throw, which the four constants touch only through the glove.
+  - Soft fly balls under 80 mph at 35–50°: −.0029 (real .15–.26, engine .04–.15): bloops.
+  - Liners 10–25°: **+.0082** hits, +.0153 TB (the engine's extra doubles: 6.7 % against 5.3 % of balls).
+  - So the gap is a shape problem (too few soft hits, too many hard-liner hits and doubles). The equal-weight fit can't trade one for the other with these four constants, and fitting the level flattens the shape further.
+- **Gates (no engine change):** `test.js` **276 passed** (two new); `gametest.js 1000 7` all checks passed, **checksum 79206105 unchanged**. Seasons, ladders and the drift guard weren't run: nothing in `js/` changed, so 205's numbers stand (runs 4.34 / 4.43 / 4.37, HR 1.14–1.18; bat 69 / 33 / 5, pitch 111 / 23 / 8). **Exit speed p50 90.51 [88.59] and G-SQ residual 0.372 [0.509] are unchanged; no batter row came back.**
+- **Tests changed:** none (one new file).
+- **Not run:** seasons, ladders, drift guard (no engine change); the browser checks (the architect's); `tools/fielding.js` (WAR's fielding table, only needed if the fielders change).
+- **Open items for the architect:**
+  1. The ship rule can't be met with these four constants under the plan's objective. Options I can see, none picked: (a) the level-only fit, with its 2.7 ft glove; (b) a fit that names infield hits' levers (the batter's run to first, the fielders' charge and throw on slow rollers) and the liners' doubles; (c) keep today's fielders and accept the −.009 hits, holding runs with exit speed as now.
+  2. The extra doubles on 10–25° liners (+.0153 TB) offset most of the lost singles in TB, which is why TB sits near real while hits don't.
+- **Commits:** `e76f10e` (the tool and the first fit), then the level fit's json and this section.
+- **Hand-off:** R2.3c4 stopped at its ship rule on `claude/r23c4-fielders`, not merged. Nothing in `js/` changed; `offLoss` stays 0.30. The tool, both fits (`tools/lib/audit/v2/fieldfit-r23c4.json`, `fieldfit-level-r23c4.json`) and the cell breakdown are there for the architect's ruling. Nothing else has started.
