@@ -187,7 +187,7 @@ done
 gh api 'repos/merrill3/baseball3/actions/workflows/audit-fetch.yml/runs?per_page=5' --jq '.workflow_runs[] | [.id, .status, .conclusion, .display_title] | @tsv'
 ```
 
-   Each run's summary should show `hit_distance_sc` among the reduced columns' blanks (on every pitch that isn't a ball in play).
+   Each run's `manifest-<set>.json` lists `hit_distance_sc` among its `columns` (blank on every pitch that isn't a ball in play).
 2. **Publish**, when all three are green: set **`publish`**, **`run_ids`** = the three new run IDs plus v1's `lb` run **48702765865** and `mlbapi` run **48704224420** (five in all), **`tag`** = **`audit-cache-v2`** (the default), `overwrite_v1` left off:
 
 ```
