@@ -941,3 +941,13 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - ARCHITECTURE.md's `tools/replay.js` row, after the usage: "`--cache=CACHE` reads the balls from the audit cache instead (it needs v2's `hit_distance_sc`; R2.3a), `--years=2024,2025` keeps seasons and `--skip-park=COL` leaves out a park's home games; both filters work on either source."
 - **Commits:** `939505b` (the column), `c0f8ee3` (the workflow and runbook), `7ab7afc` (replay.js), and this section.
 - **Hand-off:** R2.3a waits for the architect's review and merge of `claude/r23a-fetch`; then the architect dispatches sc2024–2026 and publishes `audit-cache-v2` (runbook, "v2 (R2.3)"), and R2.3b can start on v1 during the fetch. Nothing else started.
+
+## 191. The architect's review of R2.3a (Dec 13, 2026; merged `claude/r23a-fetch` into `claude/optimistic-rubin-5osy34`)
+- **Gates re-run here:** `test.js` 252 passed; `audit.js check` 22 of 22; `actionlint` (installed here) clean on `audit-fetch.yml`. No engine change, so no game, season or ladder run.
+- **Tests changed: accepted.** The fixture gained a column, the round-trip test checks it, and a new test checks the cache path against the raw path. None was loosened.
+- **Rulings:**
+  1. Bunts that aren't sacrifices stay in the cache's balls in play. This doesn't matter for the flight fit (70+ mph air balls). The field replay's before and after use the same balls, so its comparison holds; its level differs slightly from Session 21's raw figures.
+  2. The release title and the download notes now follow the tag. Kept.
+  3. The thread ran as Opus, not Sonnet. Noted; no effect.
+- **The review rule changed (owner's choice, Dec 13):** Duet runs the Node gates and both ladders. The architect re-runs `test.js`, `gametest.js` and the browser checks, and a ladder only when a number looks off (`phase2-r23.md` section 2).
+- **Next:** the architect dispatches sc2024–sc2026 and publishes v2; Duet runs R2.3b meanwhile.
