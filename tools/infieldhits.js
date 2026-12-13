@@ -5,6 +5,7 @@
 //                                                     cut: the cache has no hit_location), every park, bunts in
 //        node tools/infieldhits.js --seed=S         one seasontest league season (B3.league.create(S), B3.season.sim): singles
 //                                                     fielded by the pitcher, the catcher or an infielder (the log's fielder)
+//        [--lever=name:f[+name:f]]                  with --seed: tools/infield.js's tune levers (R2.3f3: onRunFree, pXfer) applied
 'use strict';
 const { loadCore } = require('./lib/load');
 const cache = require('./lib/audit/cache');
@@ -27,8 +28,9 @@ async function mlb(dir) {
   }
 }
 
-function season(seed) {
+function season(seed, lever) {
   const B3 = loadCore();
+  if (lever) for (const x of lever.split('+')) require('./infield').LEVERS[x.split(':')[0]].tune(B3, +x.split(':')[1]);
   const c = { games: 0, s1: 0, ifh: 0 };
   const sim = B3.game.sim;
   B3.game.sim = function () {
@@ -40,11 +42,11 @@ function season(seed) {
   const L = B3.league.create(seed), S = B3.season.create(L, {});
   B3.season.sim(L, S);
   const tg = c.games * 2;
-  console.log('Engine, league seed ' + seed + ': ' + c.games + ' games; singles ' + (c.s1 / tg).toFixed(3) + ' a team-game, infield hits ' +
+  console.log('Engine, league seed ' + seed + (lever ? ' (' + lever + ')' : '') + ': ' + c.games + ' games; singles ' + (c.s1 / tg).toFixed(3) + ' a team-game, infield hits ' +
     (c.ifh / tg).toFixed(3) + ' (' + (100 * c.ifh / c.s1).toFixed(1) + '% of singles)');
 }
 
 const opt = (k) => { const x = process.argv.find((s) => s.startsWith('--' + k + '=')); return x ? x.slice(k.length + 3) : null; };
 if (opt('cache')) mlb(opt('cache'));
-else if (opt('seed')) season(opt('seed'));
+else if (opt('seed')) season(opt('seed'), opt('lever'));
 else { console.log('usage: node tools/infieldhits.js --cache=V2 | --seed=S'); process.exit(2); }

@@ -1,0 +1,402 @@
+{
+ "packet": "R2.3f3",
+ "built": "2026-12-13",
+ "real": {
+  "centerTappersUnder70": 0.089,
+  "n": 5388
+ },
+ "bars": {
+  "centerTappers": [
+   0.059,
+   0.119
+  ],
+  "softGbGap": [
+   -0.003,
+   0.003
+  ],
+  "infieldHitsPerTeamGame": [
+   0.8,
+   0.86
+  ]
+ },
+ "note": "tools/infield.js --part=tappers and --part=sweep (common random numbers, 1 rep, every 2024-2026 ball in audit-cache-v2, Denver out); tools/infieldhits.js --seed=1 --lever",
+ "points": [
+  {
+   "point": "base",
+   "onRunFree": 8,
+   "pXfer": 0.75,
+   "centerTappersUnder70": 0.2908,
+   "softGbGap": 0.0001,
+   "infieldHitsPerTeamGameSeed1": 0.942,
+   "byFielder": {
+    "1B": {
+     "share": 0.074,
+     "safe": 0.471,
+     "runFt": 31.6,
+     "onRun": 0.849
+    },
+    "P": {
+     "share": 0.462,
+     "safe": 0.017,
+     "runFt": 7.4,
+     "onRun": 0.098
+    },
+    "SS": {
+     "share": 0.166,
+     "safe": 0.555,
+     "runFt": 29.4,
+     "onRun": 0.769
+    },
+    "C": {
+     "share": 0.033,
+     "safe": 0.0,
+     "runFt": 15.8,
+     "onRun": 0.293
+    },
+    "2B": {
+     "share": 0.146,
+     "safe": 0.479,
+     "runFt": 29.3,
+     "onRun": 0.766
+    },
+    "3B": {
+     "share": 0.109,
+     "safe": 0.792,
+     "runFt": 32.0,
+     "onRun": 0.864
+    }
+   }
+  },
+  {
+   "point": "onRunFree:1.25",
+   "onRunFree": 10,
+   "pXfer": 0.75,
+   "centerTappersUnder70": 0.2676,
+   "softGbGap": null,
+   "infieldHitsPerTeamGameSeed1": null,
+   "byFielder": {
+    "1B": {
+     "share": 0.074,
+     "safe": 0.421,
+     "runFt": 31.8,
+     "onRun": 0.784
+    },
+    "P": {
+     "share": 0.462,
+     "safe": 0.012,
+     "runFt": 7.4,
+     "onRun": 0.072
+    },
+    "SS": {
+     "share": 0.166,
+     "safe": 0.52,
+     "runFt": 29.5,
+     "onRun": 0.702
+    },
+    "C": {
+     "share": 0.033,
+     "safe": 0.0,
+     "runFt": 15.8,
+     "onRun": 0.232
+    },
+    "2B": {
+     "share": 0.146,
+     "safe": 0.434,
+     "runFt": 29.8,
+     "onRun": 0.711
+    },
+    "3B": {
+     "share": 0.109,
+     "safe": 0.746,
+     "runFt": 32.4,
+     "onRun": 0.807
+    }
+   }
+  },
+  {
+   "point": "onRunFree:1.5",
+   "onRunFree": 12,
+   "pXfer": 0.75,
+   "centerTappersUnder70": 0.2418,
+   "softGbGap": -0.0063,
+   "infieldHitsPerTeamGameSeed1": null,
+   "byFielder": {
+    "1B": {
+     "share": 0.074,
+     "safe": 0.368,
+     "runFt": 32.0,
+     "onRun": 0.72
+    },
+    "P": {
+     "share": 0.462,
+     "safe": 0.011,
+     "runFt": 7.4,
+     "onRun": 0.053
+    },
+    "SS": {
+     "share": 0.166,
+     "safe": 0.47,
+     "runFt": 29.7,
+     "onRun": 0.638
+    },
+    "C": {
+     "share": 0.033,
+     "safe": 0.0,
+     "runFt": 15.8,
+     "onRun": 0.178
+    },
+    "2B": {
+     "share": 0.146,
+     "safe": 0.391,
+     "runFt": 29.9,
+     "onRun": 0.645
+    },
+    "3B": {
+     "share": 0.109,
+     "safe": 0.687,
+     "runFt": 32.7,
+     "onRun": 0.744
+    }
+   }
+  },
+  {
+   "point": "onRunFree:2",
+   "onRunFree": 16,
+   "pXfer": 0.75,
+   "centerTappersUnder70": 0.1919,
+   "softGbGap": -0.0108,
+   "infieldHitsPerTeamGameSeed1": null,
+   "byFielder": {
+    "1B": {
+     "share": 0.074,
+     "safe": 0.272,
+     "runFt": 32.2,
+     "onRun": 0.582
+    },
+    "P": {
+     "share": 0.462,
+     "safe": 0.006,
+     "runFt": 7.4,
+     "onRun": 0.026
+    },
+    "SS": {
+     "share": 0.166,
+     "safe": 0.387,
+     "runFt": 30.0,
+     "onRun": 0.503
+    },
+    "C": {
+     "share": 0.033,
+     "safe": 0.0,
+     "runFt": 15.8,
+     "onRun": 0.092
+    },
+    "2B": {
+     "share": 0.146,
+     "safe": 0.306,
+     "runFt": 30.4,
+     "onRun": 0.518
+    },
+    "3B": {
+     "share": 0.109,
+     "safe": 0.555,
+     "runFt": 33.0,
+     "onRun": 0.613
+    }
+   }
+  },
+  {
+   "point": "onRunFree:2.5",
+   "onRunFree": 20,
+   "pXfer": 0.75,
+   "centerTappersUnder70": null,
+   "softGbGap": -0.014,
+   "infieldHitsPerTeamGameSeed1": null,
+   "byFielder": null
+  },
+  {
+   "point": "onRunFree:3",
+   "onRunFree": 24,
+   "pXfer": 0.75,
+   "centerTappersUnder70": 0.0973,
+   "softGbGap": -0.0161,
+   "infieldHitsPerTeamGameSeed1": 0.39,
+   "byFielder": {
+    "1B": {
+     "share": 0.074,
+     "safe": 0.111,
+     "runFt": 32.3,
+     "onRun": 0.298
+    },
+    "P": {
+     "share": 0.462,
+     "safe": 0.001,
+     "runFt": 7.4,
+     "onRun": 0.004
+    },
+    "SS": {
+     "share": 0.166,
+     "safe": 0.198,
+     "runFt": 30.1,
+     "onRun": 0.249
+    },
+    "C": {
+     "share": 0.033,
+     "safe": 0.0,
+     "runFt": 15.8,
+     "onRun": 0.004
+    },
+    "2B": {
+     "share": 0.146,
+     "safe": 0.177,
+     "runFt": 30.6,
+     "onRun": 0.269
+    },
+    "3B": {
+     "share": 0.109,
+     "safe": 0.274,
+     "runFt": 33.2,
+     "onRun": 0.333
+    }
+   }
+  },
+  {
+   "point": "onRunFree:4",
+   "onRunFree": 32,
+   "pXfer": 0.75,
+   "centerTappersUnder70": 0.0343,
+   "softGbGap": -0.0184,
+   "infieldHitsPerTeamGameSeed1": null,
+   "byFielder": {
+    "1B": {
+     "share": 0.074,
+     "safe": 0.06,
+     "runFt": 32.3,
+     "onRun": 0.08
+    },
+    "P": {
+     "share": 0.462,
+     "safe": 0.0,
+     "runFt": 7.4,
+     "onRun": 0.0
+    },
+    "SS": {
+     "share": 0.166,
+     "safe": 0.059,
+     "runFt": 30.1,
+     "onRun": 0.078
+    },
+    "C": {
+     "share": 0.033,
+     "safe": 0.0,
+     "runFt": 15.8,
+     "onRun": 0.0
+    },
+    "2B": {
+     "share": 0.146,
+     "safe": 0.07,
+     "runFt": 30.6,
+     "onRun": 0.096
+    },
+    "3B": {
+     "share": 0.109,
+     "safe": 0.09,
+     "runFt": 33.2,
+     "onRun": 0.104
+    }
+   }
+  },
+  {
+   "point": "pXfer:0.667",
+   "onRunFree": 8,
+   "pXfer": 0.5,
+   "centerTappersUnder70": 0.2862,
+   "softGbGap": -0.0013,
+   "infieldHitsPerTeamGameSeed1": null,
+   "byFielder": {
+    "1B": {
+     "share": 0.074,
+     "safe": 0.471,
+     "runFt": 31.6,
+     "onRun": 0.849
+    },
+    "P": {
+     "share": 0.462,
+     "safe": 0.007,
+     "runFt": 7.4,
+     "onRun": 0.099
+    },
+    "SS": {
+     "share": 0.166,
+     "safe": 0.555,
+     "runFt": 29.4,
+     "onRun": 0.769
+    },
+    "C": {
+     "share": 0.033,
+     "safe": 0.0,
+     "runFt": 15.8,
+     "onRun": 0.293
+    },
+    "2B": {
+     "share": 0.146,
+     "safe": 0.479,
+     "runFt": 29.3,
+     "onRun": 0.766
+    },
+    "3B": {
+     "share": 0.109,
+     "safe": 0.792,
+     "runFt": 32.0,
+     "onRun": 0.864
+    }
+   }
+  },
+  {
+   "point": "pXfer:0.333",
+   "onRunFree": 8,
+   "pXfer": 0.25,
+   "centerTappersUnder70": 0.2834,
+   "softGbGap": -0.0022,
+   "infieldHitsPerTeamGameSeed1": 0.944,
+   "byFielder": {
+    "1B": {
+     "share": 0.074,
+     "safe": 0.471,
+     "runFt": 31.6,
+     "onRun": 0.849
+    },
+    "P": {
+     "share": 0.462,
+     "safe": 0.001,
+     "runFt": 7.4,
+     "onRun": 0.099
+    },
+    "SS": {
+     "share": 0.166,
+     "safe": 0.555,
+     "runFt": 29.4,
+     "onRun": 0.769
+    },
+    "C": {
+     "share": 0.033,
+     "safe": 0.0,
+     "runFt": 15.8,
+     "onRun": 0.293
+    },
+    "2B": {
+     "share": 0.146,
+     "safe": 0.479,
+     "runFt": 29.3,
+     "onRun": 0.766
+    },
+    "3B": {
+     "share": 0.109,
+     "safe": 0.792,
+     "runFt": 32.0,
+     "onRun": 0.864
+    }
+   }
+  }
+ ]
+}
