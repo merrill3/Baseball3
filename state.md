@@ -1584,3 +1584,45 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   4. G-SQ residual 0.37 [0.51]: carried to d1, as before.
   5. The liner gap (+.0089 hits, +.0164 TB on the replay) stays parked.
 - **Order:** f3 → d1 → d2 → e1 → e2 → e3.
+
+## 215. R2.3f3 STOPPED: neither named lever fixes the center tappers (Dec 13, 2026; branch `claude/r23f3-tappers` from `claude/optimistic-rubin-5osy34` at `b60aeca`; a Duet thread session, Opus)
+- **Result: stop (the row's rule, "neither passing is a stop").** Neither (A) `BALL.onRunFree` up nor (B) the pitcher's catch-to-throw (`POS.P[2]`) down puts the center tappers under 70 mph at .089 ± .03 while keeping the soft grounders' in-park hits gap within ±.003. **Nothing is shipped: `tune.js` is unchanged** (`onRun` 0.036, `onRunFree` 8, `POS.P` 0.75). Infield hits stay 0.94 a team-game.
+- **Step 1, who takes the tappers and where the time goes** (`tools/infield.js --part=tappers`, new; every 2024–2026 ball in cache v2, Denver out, each with its batter's side, common random numbers, 1 rep; a tapper is `race()`'s center cell: under 70 mph, under 10°, within 15° of straightaway on the pull axis; 5,388 real balls). Real hits **.089**, engine **.291** (all infield hits; errors .043 apart). By the fielder who fields it (share; safe at first; on plays at first: fielded at, feet run, catch-to-throw with its `onRun` part, throw net of the hurry, margin = batter minus ball):
+
+  | fielder | share | safe | fielded | run | catch-to-throw (onRun) | throw | margin |
+  |---|---|---|---|---|---|---|---|
+  | P | 46.2 % | **1.7 %** | 1.52 s | 7.4 ft | 0.85 (0.10) | 0.67 | 1.40 s |
+  | SS | 16.6 % | **55.5 %** | 2.16 | 29.4 | 1.44 (**0.77**) | 0.73 | 0.12 |
+  | 2B | 14.6 % | **47.9 %** | 2.18 | 29.3 | 1.37 (**0.77**) | 0.59 | 0.28 |
+  | 3B | 10.9 % | **79.2 %** | 2.23 | 32.0 | 1.61 (**0.86**) | 0.56 | 0.03 |
+  | 1B | 7.4 % | **47.1 %** | 2.25 | 31.6 | 1.50 (**0.85**) | 0.63 | 0.08 |
+  | C | 3.3 % | 0.0 % | 1.92 | 15.8 | 1.01 (0.29) | 0.80 | 0.70 |
+
+  - So the excess isn't the pitcher's or the catcher's (211/213's guess): the pitcher fields the tappers near him and gets the batter 98 % of the time. **The hits come from the 54 % that get past him to the SS, 2B, 3B or 1B, who charge about 30 ft**, and `onRun` (0.036 s a foot past 8 ft) adds 0.77–0.86 s to their catch-to-throw. Their margin is 0.03–0.28 s on average, and 53–89 % of their plays are within 0.15 s.
+- **Step 2, the two levers** (`infield.js --part=tappers --lever=…` for the tappers; `--part=sweep --jobs=…` for the soft grounders' gap, the group's part of the in-park hits gap; `infieldhits.js --seed=1 --lever=…`, new flag, for infield hits a team-game). Bars: tappers .059–.119; soft-grounder gap −.003…+.003; infield hits 0.80–0.86.
+
+  | point | `onRunFree` | `POS.P[2]` | center tappers <70 | soft grounders' gap | infield hits / team-game (seed 1) |
+  |---|---|---|---|---|---|
+  | base | 8 ft | 0.75 s | .291 | +.0001 | 0.942 |
+  | A ×1.25 | 10 | | .268 | | |
+  | A ×1.5 | 12 | | .242 | −.0063 | |
+  | A ×2 | 16 | | .192 | −.0108 | |
+  | A ×2.5 | 20 | | | −.0140 | |
+  | A ×3 | 24 | | **.097** | **−.0161** | **0.390** |
+  | A ×4 | 32 | | .034 | −.0184 | |
+  | B ×0.667 | | 0.50 | .286 | −.0013 | |
+  | B ×0.333 (floor) | | 0.25 | **.283** | −.0022 | **0.944** |
+
+  - **(A) fails:** the tappers reach the band only past about 22 ft, where the soft grounders' gap is about −.015 (five times the bar) and infield hits fall to 0.39 a team-game. The gap stays inside ±.003 only below about 9.5 ft, where the tappers are about .27. `onRunFree` is one value for every slow roller, so it takes the pulled and opposite-field rollers down with the center ones: at ×3 (race part, under 70 mph) pulled .148 → **.024** (real .133), opposite .183 → **.069** (real .234), 70–80 mph center .245 → .049 (real .128). Those were already low.
+  - **(B) fails:** the pitcher already wins 98 % of his plays, so a quicker exchange only takes away the last 1.6 %; it can't reach the infielders' plays, where the hits are. At the floor (0.25 s; `xfer` is never under 0.2) the tappers are .283 and infield hits 0.944.
+- **What would unblock it (for the architect; not measured, no lever picked):** the gap is in *who* reaches the tapper and the cost of the long charge, not in a global free run or the pitcher's hands. Candidates that act only on the long charge up the middle: the pitcher fielding more of them (his react, 0.55 s, or his range off the mound), the charge cost shaped by direction (an infielder coming straight in against one going across), or `onRun` with a cap. Or accept the center excess for now and let d1's re-level carry the runs.
+- **Gates** (nothing under `js/` changed, so the engine is `b60aeca`'s):
+  - `test.js` **278 passed**; `gametest.js 1000 7` all checks passed, checksum **4f67f4c7** (unchanged).
+  - `seasontest.js` seeds 1 / 2 / 3: runs **4.57 / 4.53 / 4.55**, HR 1.11 / 1.16 / 1.11 (213's numbers). Times 84.5 / 90.8 / 83.9 s: seed 2 ran beside the sweep and the batter ladder on 4 cores; nothing in the engine changed, so it isn't a regression.
+  - Ladders at `b60aeca` (no after: nothing shipped): batter **75 / 27 / 5** (712 s), pitch **112 / 22 / 8** (105 s). PIT.soft 0.89, `BALL.live` 1, `BALL.air.k` 0.08 unchanged.
+  - Drift guard (`driftcheck.js` against `base-r23.json`, `--skip-time`): 13 values past their band, the same set 213 named (the base hasn't been re-pinned since c2); no move from this packet.
+- **Tests changed:** none.
+- **Claude's defaults:** the tapper cut (race()'s center cell); the lever points (×1.25–×4 for A, ×0.667 and the floor for B); infield hits a team-game on seed 1 only, at the deciding points (A ×3, B floor), since the first two bars already decide; the soft-grounder gap from the sweep's common random numbers (1 rep), as 213's fit.
+- **Not run:** the browser checks (the architect's). After-ladders and after-seasons (nothing shipped). `parks.js`, `calibrate.js`.
+- **Commits:** `5131437` (step 1: `--part=tappers`, the two levers), `d6aaf0d` (step 2: the points in `tools/lib/audit/v2/infield-tappers-r23f3.json`, `infieldhits.js --lever`), then this section.
+- **Hand-off:** R2.3f3 stopped on `claude/r23f3-tappers` (not merged; tools only). Neither named lever meets the bars; `tune.js` is unchanged. It waits for the architect's ruling: a different lever for the long charge up the middle, or accept the excess and go on to d1.
