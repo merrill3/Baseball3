@@ -1087,3 +1087,23 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Runs:** sc2024 `49092517549`, sc2025 `49096117254` and sc2026 `49092531449`, all green. The first sc2025, `49092524484`, was cancelled by GitHub's one-pending-run-per-group rule and dispatched again. `lb` `48702765865` and `mlbapi` `48704224420` are v1's.
 - **The publish:** run `49102829421`, green. Release **`audit-cache-v2`** has 189 assets (24 month files). Its `manifest.json` has `hit_distance_sc` (number), 615 days and 2,141,219 pitches. **`audit-cache-v1` is untouched** (189 assets).
 - **Runbook note (for the next fetch):** dispatch the sets one at a time, after the previous one starts. A second pending run in the group cancels the first.
+
+## 200. The architect's review of R2.3c1, and the carry spread (Dec 13, 2026; merged `claude/r23c1-flightfit` into `claude/optimistic-rubin-5osy34`)
+- **Gates re-run here:** `test.js` 264 passed; `gametest.js 1000 7` checksum 684dbc32; the three browser checks passed. No `js/` file changed.
+- **Tests changed: accepted.** `driftcheck.test.js`'s fixture names its old band rule explicitly; values and assertions are unchanged.
+- **Rulings:**
+  1. **v2 parity:** accepted. The families stay on v1's targets.
+  2. **The guard's bands are too wide to guard the league line** (runs ±0.29 against a 4.3–4.6 band). The fix is more base seeds, not a smaller multiple: R2.3c2's step 0 bases the league line on 9 seeds, with bands by SD and the 1 % reshuffle rule kept.
+  3. **`hookFrom` 42.5: not accepted.** It turns the pull-side hook into a lift cut on nearly every ball, including opposite-field balls, which the fit then leaves 9–19 ft long (with `sliceLift` falling 0.016 → 0.0108). The refit holds `hookFrom` at 13. The surface is flat (item 2 of the report), so it uses three starts.
+  4. **2025's +8 % HR:** accepted as info. `drag` stays on 2024's balls (the owner's meaning of `BALL.live` 1).
+  5. **The proposed constants are not shipped yet:** see the carry spread below.
+- **The carry spread (the owner's side check, Dec 13; read-only, at 100 mph and 28°, Denver out):**
+  - **What was measured:** real distance SD 14.4 ft against the engine's 7.0; straightaway 11.4 against 2.3; per ball, real minus engine has an SD of 12 ft, from −52 to +23. In the engine, distance at a given exit speed and angle varies only with direction (and altitude). There is no per-ball spin, no weather and no random term.
+  - **Ruling:** this is a model gap, not noise. It also bends the home-run fit: with every ball's distance fixed, a cell is all or none against the fence, where MLB's is a smooth chance. So the spread goes in **before** the constants ship, and the constants are refit with it in.
+  - **The form (Claude's default):**
+    - A per-ball carry draw (backspin varying with how the ball is struck), sized to the ball part.
+    - A hidden per-game carry draw (the day's air), sized to the game part.
+    - Both are drawn where the contact is made, so the flight stays deterministic for a given contact.
+    - Both are measured in R2.3c2 and shipped in R2.3c3.
+    - The gametest checksum will change (new draws), which is named, not drift.
+  - **For the owner, later and not blocking:** showing weather (wind, temperature) in M4's game view would be product design, so it's the owner's. The hidden per-game draw is the physics only.
