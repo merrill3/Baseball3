@@ -1403,3 +1403,82 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **R2.3f1 and R2.3f2 added** (`phase2-r23.md` section 2): the infield-hit and liner-doubles fix from 208 (b). f1 measures; f2 ships the named levers and undoes the `offLoss` hold. **f1 checks a replay bias first:** the field part runs every ball with a right-handed batter, so a left-handed batter's shorter run to first is missing from the measured gap.
 - **Order:** f1 → f2 → d1 → d2 → e1 → e2 → e3.
 - 209's hand-off prompt is for a new architect session, not for Duet.
+
+## 211. R2.3f1 measured: the race to first, the levers and where liners land (Dec 13, 2026; branch `claude/r23f1-infield` from `claude/optimistic-rubin-5osy34` at `c384831`; a Duet thread session, Opus)
+- **Result: measuring only; nothing in `tune.js` or `js/`.** The soft-grounder gap is the race to first: the engine's throw beats the runner on a slow roller by 0.77 s on average, and it gives half of real's infield hits. Four infield levers close it alone (one is best aimed); none of them touches liners. The liner excess is two things: too many hits on short and on deep liners, and about twice real's doubles on liners near the outfielders. The outfield levers trim it, but every one also takes hits from fly balls that are already short.
+- **Base note:** branched at `c384831` as asked; the head has since moved to `c7bf013` (one scope line in 210). No conflict.
+- **Tools:**
+  - `tools/replay.js`: the field part plays each ball with its batter's side (`--side=batter`, the default). Left-handed batters get a game paused at a lefty's swing, so `boxTime` gives them `BALL.lefty`'s head start and the defense shades to their pull side; their spray angle is used as is. `--side=mirror` keeps the old way (right-handed view, the same numbers as before). New: `--crn` (each ball its own generator) and 207's groups in the print (soft grounders, hard grounders, liners, bloops, other air balls; each group's part of the in-park gap).
+  - `tools/tests/replay.test.js` (new, 2 tests): right-handed balls play alike in both modes; a big `BALL.lefty` lifts lefties' soft grounders only in batter mode; groups and sides sum to the totals.
+  - `tools/infield.js` (new): `--part=race` (slow rollers: who wins the race to first, the engine's times), `--part=sweep` (each lever alone, every ball once, common random numbers; `--jobs=` runs chosen points), `--part=liners` (10–25° liners by real landing distance and by distance from the nearest outfielder). Results in `tools/lib/audit/v2/infield-r23f1.json` (race, liners, the ±20 % sweep), `infield-reach-r23f1.json`, `infield-points-r23f1.json` (the larger moves below).
+- **Step 1, the gap re-read with the batter's side** (`replay.js` field, 2 reps, every 2024–26 ball, Denver out, 357,225 balls; in-park per ball):
+
+  | | real | mirror (old) | batter's side |
+  |---|---|---|---|
+  | hits, all | .2862 | .2771 (−.0091) | .2755 (**−.0107**) |
+  | TB, all | .3517 | .3503 (−.0014) | .3497 (−.0019) |
+  | soft grounders, hits / TB | | −.0114 / −.0134 | **−.0129 / −.0148** |
+  | hard grounders | | −.0013 / +.0013 | −.0013 / +.0016 |
+  | liners 10–25° | | +.0086 / +.0155 | **+.0086 / +.0159** |
+  | bloops | | −.0028 / −.0028 | −.0028 / −.0027 |
+  | other air balls | | −.0023 / −.0021 | −.0023 / −.0019 |
+  | left-handed batters, hits | .2873 | .2807 | .2766 |
+  | right-handed batters, hits | .2853 | .2747 | .2747 |
+
+  - The bias ran the other way from the one 210 expected. A lefty's 0.08 s head start is outweighed by where his grounders now go: pulled to the right side, where the throw to first is short. So the soft-grounder gap grows a little.
+  - Real home to first (Savant sprint times × batters who bat one way only): left-handed median 4.39–4.41 s, right-handed 4.48–4.49 s; at the same sprint speed a lefty is **0.11–0.125 s** quicker (2024 / 25 / 26). The engine: 4.49 against 4.41 (`BALL.lefty` 0.08). Raising it to real's ~0.12 moves the hits gap by about +.0005 (the ±20 % sweep moved it ±.0002), so it's right but small.
+- **Step 2, the race on slow rollers** (grounders under 90 mph, under 10°, 73k balls; batter's side):
+  - Hits: real .148, engine .088. Real split by where the ball was fielded (`hc` within 150 ft of home, Claude's cut, since Statcast has no infield-hit flag): **infield hits .091, through the infield .066**; the engine: infield hits **.041**, through .047.
+  - The engine's play at first (77 % of slow rollers): fielded 1.73 s after contact, after running 16.6 ft; catch to throw 0.89 s; throw 1.07 s; the batter's time 4.46 s; **mean margin 0.77 s** for the throw. Safe at first by fielder: P 8.7 %, 3B 5.7 %, SS 5.2 %, 2B 3.5 %, C 3.4 %, 1B 3.3 %.
+  - Hits by exit speed × spray (real / engine): under 70 mph opposite .234 / .095, center .089 / .135, pulled .133 / .046; 70–80 .239 / .112, .128 / .073, .079 / .022; 80–90 .350 / .288, .231 / .131, .124 / .089. The engine's misses are biggest on pulled and opposite-field rollers, the long runs for the third baseman and the second baseman.
+- **The sweep** (each lever alone, every ball once, common random numbers, 1 rep; base hits gap −.0110, TB −.0021). The move in each group's part of the gap, hits (TB where it differs):
+
+  | lever (what it scales) | ×0.8 | ×1.2 | soft gb | hard gb | liners | other |
+  |---|---|---|---|---|---|---|
+  | `onRun` (time per foot the fielder runs) | −.0028 | +.0032 | +.0025 | +.0006 | 0 | 0 |
+  | `POS[inf][2]` catch-to-throw | −.0042 | +.0063 | +.0047 | +.0014 | 0 | 0 |
+  | `POS[inf][1]` throw (×0.8 slower) | +.0136 | −.0048 | +.0093 at ×0.8 | +.0040 | 0 | 0 |
+  | `BALL.batterBox` (the runner's start) | +.0077 / +.0103 | −.0042 | +.0053 at ×0.8 | +.0022 | TB +.0015 | |
+  | `POS[inf][0]` react | −.0180 | +.0166 | ±.0043 | **±.0110** | ±.0017 | |
+  | infielders' route (charge) | +.0525 | −.0071 | +.0303 at ×0.8 | **+.0171** | +.0017 | +.0016 |
+  | `BALL.lefty` | ±.0002 | | | | | |
+  | batting team's run speed | −.0078 / −.0550 | +.0471 / +.1326 | | | TB +.0527 at ×1.2 | |
+  | outfielders' react | −.0075 / −.0176 | +.0077 / +.0183 | | | −.0047 / −.0102 at ×0.8 | −.0027 / −.0053 |
+  | outfielders' route (speed; ×1.2 faster) | +.0346 / +.1180 | −.0214 / −.0543 | | | −.0112 / −.0287 at ×1.2 | −.0097 / −.0195 |
+  | outfield depth ×0.95 / ×1.05 | +.0042 / +.0313 | +.0041 / −.0083 | | | +.0023 / −.0072 at ×1.05 | bloops +.0016 / +.0029 |
+  | `BALL.reach` | +.0050 / +.0061 | −.0053 / −.0063 | | −.0010 at ×1.2 | −.0039 at ×1.2 | |
+  | `catchAt`, `gather`, `turn` | ≤ .0012 | ≤ .0012 | | | | |
+
+  Larger moves (one lever each unless joined; `infield-points-r23f1.json`):
+
+  | point | all hits / TB | soft gb | hard gb | liners | bloops | other |
+  |---|---|---|---|---|---|---|
+  | `onRun` ×2 | +.0200 / +.0200 | +.0161 | +.0033 | +.0004 | 0 | 0 |
+  | catch-to-throw ×1.55 | +.0251 / +.0251 | +.0193 | +.0051 | +.0004 | 0 | 0 |
+  | throw ×0.72 | +.0259 / +.0259 | +.0182 | +.0072 | +.0003 | 0 | 0 |
+  | `batterBox` ×0.5 | +.0272 / +.0352 | +.0189 | +.0078 / +.0091 | +.0004 / +.0044 | 0 | +.0001 / +.0023 |
+  | `onRun` ×2 + `batterBox` ×0.75 | +.0343 / +.0377 | +.0267 | +.0068 / +.0072 | +.0005 / +.0023 | 0 | +.0002 / +.0012 |
+  | outfielders' route ×1.1 | −.0122 / −.0314 | 0 | 0 / −.0030 | −.0060 / −.0157 | −.0005 / −.0010 | −.0059 / −.0121 |
+  | depth ×1.05 + route ×1.1 | −.0064 / −.0364 | 0 | 0 / −.0044 | −.0028 / −.0211 | +.0008 / +.0012 | −.0045 / −.0122 |
+
+- **Which levers close each gap:**
+  - **Soft grounders (−.0129 hits).** Each of these alone, by interpolation: `onRun` **×~1.8** (0.02 → ~0.036 s a foot), catch-to-throw **×~1.4**, throw **×~0.77**, `batterBox` **×~0.63** (the runner's start; it also adds extra bases on every ball in play). Side effect on hard grounders (base −.0016 hits): about +.003 (`onRun`), +.0035 (catch-to-throw), +.005 (throw, `batterBox`), so hard grounders end +.002 to +.004. `onRun` is the best aimed (soft : hard about 5 : 1 at ×2, against 3.8, 2.5 and 2.4) and matches the diagnosis: the misses are the long runs. React and charge move mostly hard grounders; `BALL.lefty` is too small to matter.
+  - **Liners (+.0086 hits, +.0159 TB).** No infield lever touches them. By real landing distance (hits real / engine, doubles real / engine), 70,684 in-park liners: under 150 ft .313 / .493 (infielders catch 37 %), 150–200 .740 / .767, 200–240 .996 / .930, 240–270 .877 / .778 (2B 12.2 / 18.0 %), 270–300 .480 / .571 (15.3 / 26.1 %), 300–330 .256 / .438 (17.9 / 32.4 %), 330+ .400 / .448 (35.0 / 43.3 %). Parts of the gap: under 150 ft +.0028, 150–200 +.0009, 200–270 −.0052, 270+ **+.0094**. All liners: hits .609 / .647, **doubles 15.4 / 20.6 %**.
+  - Against the nearest outfielder's spot: liners landing 0–30 ft in front of him are doubles 28.5 % in the engine against 15.5 % real; 0–30 ft behind him, hits .321 / .262 and doubles 31.2 / 17.5 %; 30+ ft behind, .501 / .412 and 49.6 / 35.7 %. So the doubles are too many everywhere near the outfielders, even on balls he gets to in front.
+  - Outfield levers on liners (`--part=liners`): depth ×1.05 hits .660, 2B 16.8 %; depth ×1.10 .686, 15.6 %; react ×0.8 .627, 18.2 %; route ×1.2 .599, 13.4 %; `reach` ×1.2 .630, 20.2 % (it catches more short liners: under 150 ft .457). Deeper outfielders cut doubles and help bloops but add liner hits; quicker outfielders cut both but also take hits from other air balls (already −.0023). Route ×1.1 closes the liner TB (−.0157) while taking −.0059 hits from other air balls.
+- **Side effects not measured here:** the replay is bases-empty, so double plays, runners' advances and the league's runs aren't in these numbers. Session 20 fit infield hits per team-game on the engine's own ball mix; a race lever will move that line, so f2 should read it against real.
+- **Claude's defaults:**
+  - "Runner's read" is `BALL.batterBox` (the batter's start out of the box): `RUN.read` is only used by runners on base, so it doesn't touch the race to first.
+  - "Charge" is the infielders' route input; "throw" is `POS[1]` (arm) for P, C and the infield; the outfield levers are the outfielders' react, route and their `FIELD.pos` depth.
+  - Outfield depth at ±5 %, not ±20 % (±20 % moves them about 56 ft).
+  - The groups are 207's; a real infield hit is a hit fielded within 150 ft of home.
+  - The sweep is 1 rep with common random numbers; the step 1 table is `replay.js`'s own 2 reps.
+- **Gates (no engine change):** `test.js` **278 passed** (two new, in step 1); `gametest.js 1000 7` all checks passed, **checksum 79206105 unchanged**.
+- **Tests changed:** none (one new file).
+- **Not run:** seasons, ladders, drift guard (nothing in `js/` changed; 205's numbers stand); the browser checks (the architect's); `tools/fieldfit.js` still plays the old mirrored way (unchanged).
+- **Open items for the architect:**
+  1. Which race lever f2 ships: `onRun` ×~1.8 is the best aimed; catch-to-throw and the throw are the alternatives. Real's lefty head start (~0.12 s) could ride along.
+  2. The liner doubles: about twice real near the outfielders, even in front of them. Neither `gather` nor `turn` moves them; the batter's choice to take second and the outfielder's pickup after the bounce weren't isolated here. That may be the lever for liner TB without taking hits from other air balls.
+  3. Short liners under 150 ft: the engine's hits .493 against .313 (+.0028).
+- **Commits:** `c30c5de` (step 1), `018d6bc` (steps 2–3), then this section.
+- **Hand-off:** R2.3f1 measured on `claude/r23f1-infield`, not merged. Nothing in `js/` or `tune.js` changed. The tools and results are there for the architect's choice of f2's levers. Nothing else has started.
