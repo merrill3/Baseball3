@@ -1029,3 +1029,11 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **How a packet runs it (from R2.3c1):** `node tools/batladder.js --links=both --json=bat.json`, `node tools/pitchladder.js --json=pitch.json`, `node tools/seasontest.js --seed=S --json=sS.json` for S = 1, 2, 3, then `node tools/driftcheck.js tools/lib/audit/drift/base-r23.json --bat=bat.json --pitch=pitch.json --season=s1.json,s2.json,s3.json --named-file=moved.txt`. Re-pin after a merge with `node tools/driftcheck.js base --bat=F,F,F --pitch=F,F,F --season=F,... --out=...`.
 - **Commits:** `1b97847` (the tool, the league line, the tests), `ebacd51` (the base), and this section.
 - **Hand-off:** R2.3x waits for the architect's review and merge of `claude/r23x-drift`. Nothing else started.
+
+## 198. The architect's review of R2.3x (Dec 13, 2026; merged `claude/r23x-drift` into `claude/optimistic-rubin-5osy34`)
+- **Gates re-run here:** `test.js` 259 passed; `gametest.js 1000 7` checksum 684dbc32 (matches); `seasontest.js --seed=2` runs 4.39, HR 1.18 (matches); `boot-check.js`, `player-page-check.js`, `library-check.js` passed. No engine file changed.
+- **Tests changed:** none; 7 new tests (`driftcheck.test.js`). Accepted.
+- **Rulings:**
+  1. **About 9 % false flags on a reshuffle is too many.** At 1,478 values that's about 130 flags a packet, which buries a real drift. R2.3c1's step 0 sets the band (multiplier and floor) so the reshuffle flags at most 1 %, then re-pins the base. That is one constant, so no packet of its own.
+  2. The batter ladder's seeds share a season, so its spread reads small. Step 0's 1 % test covers it, because the reshuffle includes those rows.
+  3. `--skip-time` is accepted for packets on another machine. The architect checks the season's time here at each review (39 s for seed 1).
