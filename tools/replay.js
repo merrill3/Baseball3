@@ -92,9 +92,11 @@ async function readCache(dir, opts) {
   return balls;
 }
 
+// R2.3c3 (Claude's default, a fix): a ball past the table's last edge (Statcast's launch angle reaches 90 and below -90 on the
+// cache's balls) goes in the edge cell; it used to run past the table and stop the field part on audit-cache-v2.
 function cellOf(ev, la) {
-  let i = 0; while (ev >= EVB[i + 1]) i++;
-  let j = 0; while (la >= LAB[j + 1]) j++;
+  let i = 0; while (i < EVB.length - 2 && ev >= EVB[i + 1]) i++;
+  let j = 0; while (j < LAB.length - 2 && la >= LAB[j + 1]) j++;
   return [i, j];
 }
 const f3 = (x) => (Number.isFinite(x) ? x.toFixed(3).replace(/^0/, '') : '  - ');
@@ -105,7 +107,8 @@ function flightPart(B3, real) {
   let sq = 0, n = 0, hr = 0, ehr = 0;
   for (const b of real) {
     if (b.la < 10 || b.la >= 70 || b.ev < 70 || Math.abs(b.sp) > 45) continue;
-    const f = B3.ball.flight({ ev: b.ev, la: b.la, sp: b.sp, pull: b.stand === 'R' ? -b.sp : b.sp });
+    // R2.3c3: no carry draws (spinZ, airZ 0): a real ball flies at the spread's middle, so the replay is the same every run.
+    const f = B3.ball.flight({ ev: b.ev, la: b.la, sp: b.sp, pull: b.stand === 'R' ? -b.sp : b.sp, spinZ: 0, airZ: 0 });
     let i = 0; while (b.ev >= EV[i + 1]) i++;
     let j = 0; while (b.la >= LA[j + 1]) j++;
     const c = cells[i][j];
@@ -136,7 +139,7 @@ function field(B3, balls, reps) {
     const c = cells[i][j];
     for (let k = 0; k < reps; k++) {
       g.bases = [null, null, null]; g.outs = 0;
-      const play = B3.ball.inPlay(g, { ev: b.ev, la: b.la, sp: sp, pull: -sp }, null);
+      const play = B3.ball.inPlay(g, { ev: b.ev, la: b.la, sp: sp, pull: -sp, spinZ: 0, airZ: 0 }, null); // R2.3c3: no carry draws
       if (play.foul) continue;
       const e = TB[play.code] || 0, r = TB[b.res] || 0;
       for (const x of [c, t]) { x.n++; x.rh += r ? 1 : 0; x.eh += e ? 1 : 0; x.rtb += r; x.etb += e; }

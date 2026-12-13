@@ -1198,6 +1198,42 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - The run hold lever, if the runs leave 4.3–4.6: **`SWING.offLoss` alone**, labelled temporary (R2.3d re-levels).
   - The gametest checksum changes (new draws): name it.
 
+## 203. R2.3c3, the flight and the carry spread shipped; stopped at the field replay (Dec 13, 2026; branch `claude/r23c3-flight` from `claude/optimistic-rubin-5osy34` at `396a585`; a Duet thread session, Opus)
+- **Stopped (stop rule 1, plan check 7):** `replay.js`'s field part on 2024's balls moved **total bases per ball .523 → .510 (−.013)**, past the .005 bar. Hits per ball .312 → .308 (−.004, inside it). The fielders weren't refit and no run hold was tried. Everything below the field replay was run for information only.
+- **What shipped (step 1, `0a0b504`):**
+  - `tune.js` `BALL`: start A's constants as 202 names them (`drag` 0.001706, `dragPow` 0.542, `lift` 0.001667, `liftFull` 43.3, `sliceLift` 0.0100, `hookLift` 0.0161, `hookFrom` 13, `hookTo` 25.6), and **`spinSd` 0.386, `airSd` 0.0359** (new keys).
+  - `ball.js` `flight`: lift × max(0, 1 + `spinSd` × `contact.spinZ`); the air's density (drag and lift) × (1 + `airSd` × `contact.airZ`). A contact with no draws flies at z = 0, so every tool that builds its own contact is unchanged.
+  - `pitch.js`: each contact draws `spinZ` and carries the game's `airZ`. `game.js` `create`: `g.airZ`, one draw a game. Pitches don't read it.
+  - `replay.js` and `flightfit.js` pass `spinZ` 0 and `airZ` 0.
+  - **Claude's defaults:** (1) the day's air is drawn from a side generator seeded by the game's own state at its start, so the game's stream isn't moved (it still repeats from the seed); a draw from `g.rng` moved every pitch of every game and broke the bridge fixture at pitch 0. (2) No spin draw, so no random number, when `spinSd` is 0. (3) Both z's rounded to 0.001. (4) The spin multiplier scales the whole lift (backspin less hook), as `carryfit.js` did. (5) **A fix in `replay.js`:** `cellOf` clamps to the edge cells. Two 2024 balls at 90° ran past the table and stopped the field part on cache v2 (it had only run on the fixture before). The base's run used the same fixed `replay.js`.
+- **The field replay** (`node tools/replay.js --cache=v2 --years=2024 --part=field,flight`, 123,334 balls, 2 reps; real in brackets):
+
+  | | hits / ball | TB / ball | 1B | 2B | 3B | HR |
+  |---|---|---|---|---|---|---|
+  | before (`396a585`) | .312 | .523 | .1954 | .0677 | .0017 | .0467 |
+  | after | .308 | .510 | .1957 | .0659 | .0015 | .0446 |
+  | real | [.319] | [.516] | | [5.4 % 2B] | | [4.4 %] |
+
+  - **Where the −.013 comes from:** home runs −.0084 (deterministic: the flight part's home runs on 2024's air balls **5,457 → 5,219, real 5,156**), doubles −.0036, triples −.0006, singles +.0003.
+  - **By launch angle (TB per ball of that band):** under 10° .2669 → .2604 (hits .2394 → .2356), 10–25° **1.032 → .988**, 25–50° .714 → .717, 50°+ .004 → .002. Most of it is line drives losing home runs and doubles. Grounders lose a little because `drag` (+8 %) also slows a bouncing ball.
+  - The flight part's distance gap: 18.0 → 17.7 ft rms on these balls.
+  - **Read:** home runs land on MLB's (4.5 % against 4.4 %), and total bases go from .007 over real to .006 under it. The bar is about the fielders' fit, which was done on the old hang times. Which way to go is the architect's: accept the move, refit the fielders, or something else. This packet has no lever for it.
+- **`parks.js`** (seed 1, 1,500 games): New Mexico **+11.2 → +10.0 %** runs, Salt Lake **+8.4 → +8.2 %**, Las Vegas +3.5 → +2.8; Toronto (an odd park) +4.9 → +7.5 % (HR +14 → +22 %). Mean of the parks −0.4 → +0.4 %; 27 of 30 within 5 % both times. (The plan's +9.6 / +7.1 are R2.1d's; today's base reads +11.2 / +8.4.) `BALL.air.k` 0.08 unchanged.
+- **Gates:**
+  - `test.js` **274 passed** (272 + 2 new). `gametest.js 1000 7` all checks passed, **checksum 684dbc32 → 4952d857** (the new draws and the flight, as 202 named).
+  - **Info, after the stop:** `seasontest.js` seeds 1 / 2 / 3: runs **4.25 / 4.30 / 4.21** (mean 4.25; seeds 1 and 3 under 4.3), HR **1.09 / 1.13 / 1.07**, AVG .239 / .240 / .238, SLG .391 / .395 / .389, HR leaders 37 / 52 / 53, .600 hitters 0 / 1 / 0, ERA 3.87 / 3.89 / 3.84; all checks passed; **54.4 / 54.3 / 54.6 s** (three at once).
+  - Drift guard, league line only (`--partial --skip-time`): **0 values past their band** (runs −0.12 against ±0.16; HR −0.07 against ±0.12).
+  - `PIT.soft` 0.89, `BALL.live` 1 and `BALL.air.k` unchanged. `SWING.offLoss` unchanged (no hold tried).
+- **Tests changed:** `bridge.test.js`'s first test now also sets `BALL.spinSd = 0` in its pin, beside the earlier packets' set-backs. Before: the fixture failed at pitch 2 (the first ball in play's spin draw moved the random numbers after it). After: it matches the fixture exactly, as before. It's a pin of the new draw, not a wider tolerance: the comparison is still exact. **New:** `flightfit.test.js` (the draws fly as `airFlight`'s multipliers; no draw is z = 0; the spin floor at 0), `pitch.test.js` (the air draw once a game, off the game's stream, standard normal over 400 seeds; each contact's spin draw; no draw at `spinSd` 0).
+- **Not run:** both ladders and their drift rows (stopped first); the `offLoss` hold; the browser checks (the architect's).
+- **Open items for the architect:**
+  1. **The field replay's −.013 total bases** (above): accept it, refit the fielders, or something else.
+  2. **The runs fall to 4.25** with the flight in (HR 1.10). The plan's hold is `SWING.offLoss` alone; not tried, because of the stop.
+  3. `drag` also acts on a bouncing ball (plain drag after the first landing), so the +8 % moved grounders a little (hits .2394 → .2356 under 10°).
+  4. Toronto, an odd park, moved most in `parks.js` (+4.9 → +7.5 %).
+- **Commits:** `0a0b504` (step 1) and this section.
+- **Hand-off:** R2.3c3 stopped at the field replay with the flight and the spread shipped on `claude/r23c3-flight` (not merged). It waits for the architect's ruling on the total-bases move; nothing else started.
+
 ## 204. The architect's ruling on R2.3c3's stop (Dec 13, 2026; not merged yet: R2.3c3 goes on on its branch)
 - **Ruling: accept the move. Don't refit the fielders.**
   - The stop rule's bar (.005) was meant to catch fielding drift from hang times. Most of this move is the flight's home runs going toward MLB's: in the replay 5,457 → 5,219 against 5,156 real, which is −.0084 a ball.
@@ -1210,3 +1246,81 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **R2.3c3 goes on:** runs 4.25 / 4.30 / 4.21 are under the band, so the named hold applies: `SWING.offLoss` alone, back into 4.3–4.6 with the mean near 4.4. Then the ladders and the drift guard.
   - Report the non-HR hits and total bases in the field replay, before and after.
   - HR may rise with the hold. If it leaves 1.07–1.21, stop and report; don't add a lever.
+
+## 205. R2.3c3 finished: the run hold, the ladders and the drift guard (Dec 13, 2026; branch `claude/r23c3-flight`, 204 merged in from `claude/optimistic-rubin-5osy34` at `72f53ee`; a Duet thread session, Opus)
+- **Result:** runs are back in the band with `SWING.offLoss` **0.34 → 0.30** (mean 4.38), and HR stays inside 1.07–1.21, so no stop fired. Both ladders and the drift guard ran. Most of what moved is the hold's exit speed (the named lever). The other moves don't repeat on seed 2, except the sinker pop-up gap, reported below as a miss.
+- **The merge:** `72f53ee` into the branch (`bfbabf8`). The only conflict was state.md, where both 203 and 204 were kept.
+- **The field replay, balls kept in the park** (204's clarified bar; 2024, cache v2, 2 reps; `396a585` before, step 1 after; the flight's draws at 0 as `replay.js` passes them):
+
+  | | before | after | move | real |
+  |---|---|---|---|---|
+  | hits per ball, home runs left out | .2648 | .2631 | −.0018 | .2747 |
+  | total bases per ball, home runs left out | .3360 | .3320 | −.0040 | .3389 |
+  | hits per ball kept in the park | .2778 | .2753 | −.0025 | .2875 |
+  | total bases per ball kept in the park | .3525 | .3475 | **−.0050** (−.004998) | .3546 |
+
+  - All four are inside .005, the last one only just. "Left out" divides by every ball; "kept in the park" divides by the balls that weren't home runs (232,583 before, 232,817 after over the two reps). The move is the doubles and triples of 203 (10–25° liners and slightly slower grounders).
+- **The run hold** (`seasontest.js`, seeds 1 / 2 / 3; all checks passed):
+
+  | `offLoss` | runs | HR | AVG / OBP / SLG | ERA | HR leaders | .600 hitters |
+  |---|---|---|---|---|---|---|
+  | 0.34 (203, information) | 4.25 / 4.30 / 4.21 | 1.09 / 1.13 / 1.07 | .239 / .240 / .238 AVG | 3.87 / 3.89 / 3.84 | 37 / 52 / 53 | 0 / 1 / 0 |
+  | **0.30 (shipped)** | **4.34 / 4.43 / 4.37** (mean 4.38) | **1.14 / 1.18 / 1.14** | .244/.316/.400, .244/.316/.406, .242/.313/.399 | 4.00 / 4.08 / 3.96 | 48 / 44 / 43 | 1 / 0 / 1 |
+  | 0.28 (seed 1 only, a trial) | 4.40 | 1.16 | | | | |
+
+  - **Claude's default:** 0.30. It puts every seed inside 4.3–4.6 with the mean 4.38, near 4.4. 0.28 would add about .06 runs and more exit speed, which the batter ladder already reads as high (below). The comment in `tune.js` calls it the architect's named hold, temporary, with R2.3d to re-level.
+  - Season times **62.9 / 61.4 / 61.4 s**, four processes at once (203's 54.4 s was three at once). That's the machine's load, not the engine: the drift guard runs with `--skip-time`.
+- **Gates:**
+  - `test.js` **274 passed**.
+  - `gametest.js 1000 7`: all checks passed, **checksum 4952d857 → 79206105** (`offLoss`). From the base it's 684dbc32 → 79206105.
+  - `PIT.soft` 0.89, `BALL.live` 1 and `BALL.air.k` 0.08 unchanged.
+- **Ladders** (seed 1; base is `r23b-base.json` and a fresh base run):
+  - **Batter: 69 / 33 / 5** (base 75 / 27 / 5), 530 s.
+  - **Pitch: 111 / 23 / 8** (base 112 / 22 / 8; a fresh base run gave the same), 79 s.
+  - On seed 2, as a check: batter base 73 / 29 / 5 → after 67 / 35 / 5; pitch base 108 / 26 / 8 → after 110 / 24 / 8.
+- **Verdicts that flipped, pass → miss:**
+  - **Batter, all from the hold's exit speed** (less speed lost off-center means more exit speed and more squared-up balls; state.md 881 warned of this):
+    - `L1.raw_power.ev`: p50 89.66 → 90.51 against MLB 88.59.
+    - `R2.2d2 ev.la over 50`: 81.88 → 83.58 against 82, which was a pass within 1.
+    - `L1.contact.sq_contact`, `L1.timing.sq_contact`, `L1.timing.sq_swing`: squared-up shares up about 3 points.
+    - `G-SQ residual`: 0.424 → 0.372 against MLB 0.509. Seed 2 repeats it (0.458 → 0.377).
+    - `L1.raw_power.speedCost.zone_contact` (links off): −1.124 → −1.153 against −0.997.
+    - These are **reported as misses**. They're real, and they come from the named lever.
+  - **Pitch, seed noise:**
+    - `X3 SI_whiff_gap` (−4.49 → −3.61 against −4.9): seed 2 passes both times (−4.31 → −4.36).
+    - `X3 SI_popup_steep` (1.58 → 1.86 against 1.3) and `SI_popup_middle` (1.66 → 1.94 against 1.5): seed 2's base already misses both (2.02, 2.22), and the after run is about the same (1.97, 2.20).
+    - `R21f.eff_link.CU_v` (−0.134 → −0.128 against −0.174): seed 2 passes both times (−0.140, −0.135).
+  - **Pitch, possibly real:** `X3 SI_popup_gap` (sinkers down, flat minus steep) fell 1.223 → 0.485 against 1.3, and on seed 2 0.758 → 0.279. It falls on both seeds, so it's **reported as a miss** and not explained. It's outside the ledger (X3's brief).
+- **Miss → pass:**
+  - Batter: `L1.raw_power.speedCost.la_sd`.
+  - Pitch: `R21f.eff_link.FS_v`, `R21f.hanger.FC`, `R21f.hanger.FS`, and `P5.ev_D.sb` (G-SOFT −0.151 → 0.186 against 0.269).
+- **Drift guard** (`driftcheck.js` with `base-r23.json`, seed-1 ladders, seeds 1–3, `--skip-time`): **21 values past their band**. Each is accounted for below:
+  - **16 named, from the hold's exit speed:**
+    - `L1.raw_power.maxev` p50 94.31 → 94.69 (5.4x)
+    - `L1.raw_power.ev_p90` width 0.78 → 0.89 (3.5x)
+    - `L1.timing.sq_contact` p5 35.8 → 39.06 (2.9x); also p75 and p50
+    - `L1.timing.sq_swing` p75 36.27 → 38.9 (2.7x)
+    - `L1.raw_power.ev` p25 88.17 → 89.1 (1.5x)
+    - `R2.2e foul.sq_ratio` 0.373 → 0.422 (1.4x)
+    - `R2.2d2` popup, over-50°, under-10° and ground-ball EV, +1.0 to +1.7 mph (1.1–1.2x)
+    - `L1.contact.sq_contact` p75 (1.0x)
+    - `R21f.hanger.FC` est 1.456 → 0.968 (1.3x; it flipped to a pass)
+    - The named list is in `--named-file`. The ids are the rows above.
+  - **1 not counted:** `league.seconds` (machine load).
+  - **4 unnamed, which don't repeat on seed 2 (noise from the reshuffled play: every ball in play's spin draw changes the random numbers after it):**
+    - `R2.3b vision.whiff.m.high` p25 25.68 → 26.0 (1.5x); seed 2 goes 25.69 → 25.49, the other way.
+    - `P6.sep.fe.whiff.2025` lo and est, +0.010 (1.4x); seed 2 goes 0.012 → 0.009, the other way.
+    - `L1.swing_path.pull` p75 38.11 → 38.58 (1.3x); seed 2 goes 38.11 → 38.14.
+  - The league line has no moves past band (runs mean 4.38 against the base's 4.37).
+- **Tests changed:** none in this step (203's `bridge.test.js` pin stands, as 204 accepted).
+- **Not run:**
+  - The browser checks (the architect's).
+  - `parks.js` after the hold. `offLoss` doesn't touch the flight; 203's run stands.
+  - The field replay after the hold. It's off the swing, so `offLoss` doesn't reach it.
+- **Open items for the architect:**
+  1. **Exit speed and squared-up are now high** (EV p50 90.5 against 88.6; G-SQ residual 0.37 against 0.51). That's the cost of holding runs with `offLoss`. R2.3d's re-level could take it back with less exit speed per squared-up ball and less `offLoss` (881).
+  2. `X3 SI_popup_gap` fell on both seeds (above). It's unexplained.
+  3. TB per in-park ball sits at −.0050, the edge of the clarified bar.
+  4. Season times rose to about 61–63 s with four processes at once. The guard skips time; a same-machine time check is the architect's.
+- **Commits:** `bfbabf8` (the merge), `0bf22a1` (the hold), and this section.
+- **Hand-off:** R2.3c3 is done on `claude/r23c3-flight` and not merged. It has the flight and the carry spread from step 1, plus `offLoss` 0.30. Runs are 4.34–4.43 and HR 1.14–1.18. The ladders read 69 / 33 / 5 and 111 / 23 / 8. The drift guard's 21 moves are accounted for: 16 named, 1 time, and 4 that don't repeat. The real misses are the exit-speed rows and the sinker pop-up gap. It waits for the architect's review, and nothing else has started.

@@ -415,7 +415,11 @@
     // pull: degrees toward his pull side (minus: the opposite field); a sliced ball's sidespin costs it some carry and a low pulled
     // one's topspin makes it dive (B3.ball.flight; step 1.5 and Session 23; it was slice, the opposite-field part only).
     out.contact = { ev: Math.round(Math.max(20, ev) * 10) / 10, la: Math.round(clamp(la, -80, 89) * 10) / 10, sp: Math.round(sp * 10) / 10,
-      pull: Math.round(-pull * 10) / 10 };
+      pull: Math.round(-pull * 10) / 10,
+      // R2.3c3 (the architect's choice, state.md 202): the carry spread, drawn into the contact so B3.ball.flight stays the same
+      // for a given contact. spinZ: this ball's backspin draw (BALL.spinSd; Claude's default: no draw, so no random number, when
+      // spinSd is 0); airZ: the day's air, the game's one draw (B3.game).
+      spinZ: T().BALL.spinSd ? Math.round(r.normal(0, 1) * 1000) / 1000 : 0, airZ: g.airZ || 0 };
     // A ground ball outside the lines is a foul; a ball in the air goes to B3.ball, which may catch it.
     out.r = Math.abs(sp) > S.foulLine && la < 10 ? 'F' : 'X';
     return out;

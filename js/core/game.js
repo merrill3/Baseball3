@@ -160,6 +160,11 @@
       park: opts.park || null // the home team's park (B3.teams; Session 31), or none for the standard park
     };
     if (g.teams[0].id === g.teams[1].id) fail('the two teams need different ids');
+    // The day's air (R2.3c3, the architect's choice, state.md 202): one draw a game, at its start, for the batted ball's flight
+    // only (density x (1 + BALL.airSd z); B3.pitch puts it in each contact). Pitches don't read it. Claude's default: drawn from
+    // a side generator seeded by the game's own state at its start, so the game's stream isn't moved (the same game, pitch for
+    // pitch, up to its first ball in play) and the draw still repeats from the seed.
+    g.airZ = Math.round(B3.rng.create('air:' + g.rng.save().join(',')).normal(0, 1) * 1000) / 1000;
     startHalf(g);
     askChange(g);
     return g;

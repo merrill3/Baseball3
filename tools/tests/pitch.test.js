@@ -458,6 +458,27 @@ module.exports = function (t) {
     if (a.r === b.r) assert.strictEqual(a.n, b.n, 'the same draws');
   });
 
+  t.test('R2.3c3: the carry draws: the day\'s air drawn once at the game\'s start, off the game\'s own stream; each contact draws its spin', () => {
+    // The day's air: one draw a game, repeating from the seed, standard normal across seeds, and the game's own generator untouched.
+    const zs = [];
+    for (let i = 0; i < 400; i++) {
+      const env = setup({}, 'air ' + i), again = setup({}, 'air ' + i);
+      assert.strictEqual(env.g.airZ, again.g.airZ, 'the same seed, the same air');
+      if (i < 5) assert.deepStrictEqual(env.g.rng.save(), env.B3.rng.create('air ' + i).save(), 'the game\'s stream not moved');
+      zs.push(env.g.airZ);
+    }
+    near(avg(zs), 0, 0.15, 'the air draw\'s mean'); near(sd(zs), 1, 0.12, 'the air draw\'s SD');
+    // Each contact carries the game's air and its own spin draw.
+    const env = setup({}, 'carry'), rows = inPlay(trial(env, MID, 'cpu', 3000));
+    assert.ok(rows.length > 200, rows.length + ' balls in play');
+    for (const x of rows) assert.strictEqual(x.r.contact.airZ, env.g.airZ);
+    const sz = rows.map((x) => x.r.contact.spinZ);
+    near(avg(sz), 0, 0.12, 'the spin draw\'s mean'); near(sd(sz), 1, 0.08, 'the spin draw\'s SD');
+    // With no spin spread, no draw: the contact's spinZ is 0 and the game's random numbers run as with no spread at all.
+    const off = setup({}, 'carry'); off.B3.tune.BALL.spinSd = 0;
+    for (const x of inPlay(trial(off, MID, 'cpu', 600))) assert.strictEqual(x.r.contact.spinZ, 0);
+  });
+
   t.test('the same seed gives the same pitches and swings', () => {
     const a = trial(setup({}, 'same'), { type: 'CH', x: 0.2, z: 2 }, 'cpu', 300);
     const b = trial(setup({}, 'same'), { type: 'CH', x: 0.2, z: 2 }, 'cpu', 300);

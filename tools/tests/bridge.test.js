@@ -24,6 +24,9 @@ module.exports = function (t) {
     // R2.2c's Barrel refit set back too: Barrel's share of timingSd, square on Timing's table, the hidden timing draw off.
     Object.assign(B3.tune.RATE.bat, { timingSd: ['barrel', 'mul', 0.85, 'timingSd'], square: ['barrel', 'mul', 0.87, 'timingSd'] });
     B3.tune.TIMING.lean = 0; B3.tune.TIMING.cons = 0;
+    // R2.3c3's per-ball carry draw set back too (BALL.spinSd 0: no draw, so the random numbers run as before; the bridge checks
+    // the movement alone).
+    B3.tune.BALL.spinSd = 0;
     // (Through JSON, as the fixture was saved: a missing contact's numbers read null.)
     const res = JSON.parse(JSON.stringify(bridge.run(B3, { norm: true, soft: 0.95, move: (B, type, L) => B.ratings.masteryQ(type, B.ratings.curve(L)) })));
     assert.strictEqual(res.pitches.length, fixture.pitches.length, 'the same pitches');

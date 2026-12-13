@@ -9,6 +9,7 @@
 //   B3.ball.tagup(g, play, from)       true if the runner tagging from `from` is safe; adds to the script
 //   B3.ball.tagupOdds(g, play, from, err)  his chance (err: his judgment's error, s), for the CPU (step 1.4)
 //   B3.ball.flight(contact, park)      the ball's path: { pts: [[t, x, y, z]], land, hr, wall, stop } (park optional)
+//                                      (contact.spinZ, contact.airZ: the carry draws, R2.3c3; 0 when absent)
 //
 // Every rating hook it uses is an input from B3.ratings.inputs (B3.tune.inputs): fielders' Range (react, route), Hands
 // (hands, release), Arm (arm) and catchers' arm and release on steals; runners' Speed (speed) and
@@ -86,14 +87,18 @@
     let fair = Math.abs(c.sp) <= 45; // and it must come down in front of home plate (step 1.4: a pop-up
                                      // straight up drifts back on its backspin and can land behind it)
     const fence = B3.data.fenceAt(c.sp, park), wallH = B3.data.wallAt(c.sp, park);
-    const air = park ? airOf(park) : 1; // thinner air: less drag and less lift, both in step with the air's density
+    // thinner air: less drag and less lift, both in step with the air's density; times the day's air (R2.3c3: the game's draw,
+    // carried in the contact as airZ, density x (1 + BALL.airSd z); none, z = 0, when the contact has no draw)
+    const air = (park ? airOf(park) : 1) * (1 + (B.airSd || 0) * (c.airZ || 0));
+    // The ball's own backspin (R2.3c3: the contact's draw spinZ, lift x max(0, 1 + BALL.spinSd z); none when it has no draw).
+    const spin = Math.max(0, 1 + (B.spinSd || 0) * (c.spinZ || 0));
     // Backspin grows with launch angle; a sliced ball's tilted spin lifts less (step 1.5). A low ball pulled or hit up the middle
     // leaves with topspin and hook and dives (Session 23: hookLift, from hookFrom degrees short of straightaway toward the pull
     // side, fading out by hookTo degrees of launch angle; the spin may push it down).
     const side = c.pull !== undefined ? c.pull : -(c.slice || 0); // degrees toward the batter's pull side
     const back = Math.min(1, c.la / B.liftFull) * Math.max(0, 1 - B.sliceLift * Math.max(0, -side));
     const hook = (B.hookLift || 0) * Math.max(0, side + B.hookFrom) * Math.max(0, 1 - c.la / B.hookTo);
-    const lift = c.la > 0 ? B.lift * air * (back - hook) : 0;
+    const lift = c.la > 0 ? B.lift * air * spin * (back - hook) : 0;
     let vr = v * Math.cos(la), vh = v * Math.sin(la), r = 0, h = B.startHeight, t = 0;
     let land = null, hr = null, wall = null, stop = null;
     const pts = [[0, 0, 0, h, 0]];
