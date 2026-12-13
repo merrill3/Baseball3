@@ -136,6 +136,34 @@ module.exports = function (reg) {
       }
     }
     assert.strictEqual(checked, 15 * PITCH_REQUIRED.length);
+    // R2.3a: hit_distance_sc is kept (cache v2), after hc_y, filled on the balls in play only
+    assert.strictEqual(PITCH_REQUIRED.indexOf('hit_distance_sc'), PITCH_REQUIRED.indexOf('hc_y') + 1);
+    assert.deepStrictEqual(r.filter((x) => x.hit_distance_sc !== null).map((x) => x.game_pk + '/' + x.at_bat_number + ':' + x.hit_distance_sc),
+      ['101/1:245', '101/4:312', '103/1:288']);
+    assert.ok(r.every((x) => (x.hit_distance_sc !== null) === (x.inplay === 1)), 'a distance on every ball in play and nowhere else');
+  });
+
+  t('replay.js --cache reads the same balls in play as the raw days, filters them, and refuses a v1 cache', async () => {
+    // R2.3a. The fixture's balls in play with hit coordinates: 101/4/1 (fly ball, hc 160.3 / 70.5: spray atan2(34.88, 127.77)
+    // = 15.269 deg) and 103/1/2 (line drive, hc 70.2 / 95.8: atan2(-55.22, 102.47) = -28.320 deg); 101/1/5 has none, so it's out.
+    await reduced();
+    const replay = require('../replay');
+    const balls = await replay.readCache(dir);
+    assert.deepStrictEqual(balls.map((b) => [b.ev, b.la, b.stand, b.res, b.dist]), [[88.5, 31, 'L', 'field_out', 312], [104, 18, 'L', 'double', 288]]);
+    near(balls[0].sp, 15.269157, 'spray of the fly ball', 1e-6);
+    near(balls[1].sp, -28.319758, 'spray of the line drive', 1e-6);
+    assert.deepStrictEqual(replay.readReal(FIX), balls, 'the raw CSV path gives the same balls');
+    assert.strictEqual((await replay.readCache(dir, { years: [2024] })).length, 0, '--years');
+    assert.strictEqual((await replay.readCache(dir, { years: [2025] })).length, 2);
+    assert.strictEqual((await replay.readCache(dir, { skipPark: ['AAA'] })).length, 0, '--skip-park');
+    assert.strictEqual((await replay.readCache(dir, { skipPark: ['COL'] })).length, 2);
+    assert.strictEqual(replay.readReal(FIX, { skipPark: ['AAA'] }).length, 0, '--skip-park on the raw path');
+    const v1 = tmp();
+    for (const f of fs.readdirSync(dir)) fs.copyFileSync(path.join(dir, f), path.join(v1, f));
+    const man = cache.manifest(v1);
+    man.columns = man.columns.filter((c) => c.name !== 'hit_distance_sc');
+    fs.writeFileSync(path.join(v1, 'manifest.json'), JSON.stringify(man));
+    await assert.rejects(replay.readCache(v1), /needs audit-cache-v2/);
   });
 
   t('check passes a good output and refuses each kind of bad one', () => {

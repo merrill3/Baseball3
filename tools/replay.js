@@ -1,5 +1,11 @@
 // Real batted balls through the engine's flight and fielding (step 1.5 task 6, Session 21). It checks nothing.
-// Usage: node tools/replay.js DIR [--part=flight,field,engine] [--games=600] [--reps=2] [--tweak=file.js]
+// Usage: node tools/replay.js DIR | --cache=CACHE [--years=2024,2025] [--skip-park=COL] [--part=flight,field,engine] [--games=600]
+//        [--reps=2] [--tweak=file.js]
+//   --cache=CACHE reads the balls in play from the audit cache (cache v2, docs/overhaul/runbook.md: it needs hit_distance_sc,
+//   and stops with "needs audit-cache-v2" on a v1 cache) instead of raw CSV days (R2.3a). --years keeps those seasons;
+//   --skip-park leaves out the balls of games whose home_team is one of the given teams (COL: Denver's altitude). Both work on
+//   either source. The cache has no play text, so its bunts are the sacrifice bunts (events) and the bunt flag; a bunt hit or
+//   out that isn't a sacrifice stays in (the CSV path drops it by its text).
 //   DIR holds Statcast pitch-level days as CSV (Baseball Savant's search, one file a day; no player names are kept or printed):
 //   curl -o DIR/2024-06-12.csv "https://baseballsavant.mlb.com/statcast_search/csv?all=true&hfGT=R%7C&game_date_gt=2024-06-12&game_date_lt=2024-06-12&type=details&player_type=pitcher"
 //   Session 21 used 12 Wednesdays of 2024 (April 17 to September 18, every second week; 54,043 pitches, 9,374 balls in play).
@@ -22,6 +28,7 @@ const fs = require('fs');
 const path = require('path');
 const { loadCore } = require('./lib/load');
 const { averagePair, ratedPair } = require('./lib/testteams');
+const cache = require('./lib/audit/cache');
 
 const EVB = [0, 80, 90, 95, 100, 105, 200], LAB = [-90, -10, 0, 10, 20, 25, 30, 35, 40, 50, 90];
 const GBS = 0.95; // ground balls' recorded angles x this (Session 23; Session 21 used 0.75)
@@ -38,8 +45,18 @@ function parseLine(s) {
   return out;
 }
 
-// Real balls in play: { ev, la, sp, stand, dist, res } (bunts left out).
-function readReal(dir) {
+// One real ball in play from its Statcast fields (numbers already parsed): { ev, la, sp, stand, dist, res }.
+function ballOf(ev, la, hcx, hcy, stand, res, dist) {
+  return { ev: ev, la: la, stand: stand, res: res, dist: dist,
+    sp: Math.atan2(hcx - 125.42, 198.27 - hcy) * 180 / Math.PI * (la < 10 ? GBS : 1) };
+}
+// The --years and --skip-park filters ({ years: [2024], skipPark: ['COL'] }), on a game date and a home team.
+const keep = (opts, date, home) => (!opts.years || opts.years.includes(Number(String(date).slice(0, 4)))) &&
+  (!opts.skipPark || !opts.skipPark.includes(home));
+
+// Real balls in play from raw Statcast CSV days: { ev, la, sp, stand, dist, res } (bunts left out).
+function readReal(dir, opts) {
+  opts = opts || {};
   const balls = [];
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.csv'))) {
     const lines = fs.readFileSync(path.join(dir, f), 'utf8').replace(/^﻿/, '').split('\n');
@@ -50,13 +67,28 @@ function readReal(dir) {
       const r = parseLine(lines[li]);
       if (r[ix.description] !== 'hit_into_play' || /bunt/i.test(r[ix.des])) continue;
       if (r[ix.launch_speed] === '' || r[ix.launch_angle] === '' || r[ix.hc_x] === '') continue;
-      balls.push({
-        ev: +r[ix.launch_speed], la: +r[ix.launch_angle], stand: r[ix.stand], res: r[ix.events],
-        sp: Math.atan2(+r[ix.hc_x] - 125.42, 198.27 - +r[ix.hc_y]) * 180 / Math.PI * (+r[ix.launch_angle] < 10 ? GBS : 1),
-        dist: r[ix.hit_distance_sc] === '' ? null : +r[ix.hit_distance_sc]
-      });
+      if (!keep(opts, r[ix.game_date], r[ix.home_team])) continue;
+      balls.push(ballOf(+r[ix.launch_speed], +r[ix.launch_angle], +r[ix.hc_x], +r[ix.hc_y], r[ix.stand], r[ix.events],
+        r[ix.hit_distance_sc] === '' ? null : +r[ix.hit_distance_sc]));
     }
   }
+  return balls;
+}
+
+// The same balls from the audit cache (tools/lib/audit/cache.js; R2.3a). Rejects a cache without hit_distance_sc (v1).
+const CACHE_COLS = ['game_date', 'home_team', 'description', 'bunt', 'events', 'stand', 'launch_speed', 'launch_angle', 'hc_x', 'hc_y', 'hit_distance_sc'];
+async function readCache(dir, opts) {
+  opts = opts || {};
+  if (!cache.manifest(dir).columns.some((c) => c.name === 'hit_distance_sc')) {
+    throw new Error(dir + ' has no hit_distance_sc column: replay.js --cache needs audit-cache-v2 (docs/overhaul/runbook.md, v2)');
+  }
+  const balls = [];
+  await cache.each(dir, (r) => {
+    if (r.description !== 'hit_into_play' || r.bunt || /bunt/.test(r.events || '')) return;
+    if (r.launch_speed === null || r.launch_angle === null || r.hc_x === null) return;
+    if (!keep(opts, r.game_date, r.home_team)) return;
+    balls.push(ballOf(r.launch_speed, r.launch_angle, r.hc_x, r.hc_y, r.stand, r.events, r.hit_distance_sc));
+  }, { years: opts.years, cols: CACHE_COLS });
   return balls;
 }
 
@@ -141,18 +173,27 @@ function engineBalls(B3, games) {
   return out;
 }
 
-function main() {
+async function main() {
   const argv = process.argv.slice(2);
   const opt = (k, d) => { const x = argv.find((s) => s.startsWith('--' + k + '=')); return x ? x.slice(k.length + 3) : d; };
-  const dir = argv.find((s) => !s.startsWith('--'));
-  if (!dir) { console.log('usage: node tools/replay.js DIR [--part=flight,field,engine] [--games=600] [--reps=2] [--tweak=file.js]'); process.exit(1); }
+  const cacheDir = opt('cache', null);
+  const dir = cacheDir || argv.find((s) => !s.startsWith('--'));
+  if (!dir) {
+    console.log('usage: node tools/replay.js DIR | --cache=CACHE [--years=2024,2025] [--skip-park=COL] [--part=flight,field,engine] [--games=600] [--reps=2] [--tweak=file.js]');
+    process.exit(1);
+  }
+  const list = (k) => { const v = opt(k, null); return v ? v.split(',').filter(Boolean) : null; };
+  const filters = { years: list('years') && list('years').map(Number), skipPark: list('skip-park') };
+  let real;
+  try { real = cacheDir ? await readCache(cacheDir, filters) : readReal(dir, filters); }
+  catch (e) { console.log('replay.js: ' + e.message); process.exit(1); }
   const parts = opt('part', 'flight,field,engine').split(',');
   const B3 = loadCore();
   B3.tune.BALL.live = 1; // real 2024 balls with 2024's ball (the league's livelier ball, BALL.live, is the owner's choice of Session 22)
   const tweak = opt('tweak', null);
   if (tweak) require(path.resolve(tweak))(B3);
-  const real = readReal(dir);
-  console.log('Real balls in play: ' + real.length + ' (' + dir + ')\n');
+  console.log('Real balls in play: ' + real.length + ' (' + (cacheDir ? 'cache ' : '') + dir +
+    (filters.years ? '; seasons ' + filters.years.join(', ') : '') + (filters.skipPark ? '; without home games of ' + filters.skipPark.join(', ') : '') + ')\n');
   if (parts.includes('flight')) { flightPart(B3, real); console.log(''); }
   if (parts.includes('field')) { fieldReport('Field: real balls through B3.ball.inPlay', field(B3, real, +opt('reps', '2')), true); console.log(''); }
   if (parts.includes('engine')) {
@@ -177,4 +218,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { readReal, field, cellOf };
+module.exports = { readReal, readCache, field, cellOf };

@@ -3,7 +3,8 @@
 # It fetches one source set (node tools/audit.js urls) 3 s apart with up to 4 retries, reduces the Statcast days into the
 # audit cache (node tools/audit.js reduce), and uploads the result as an artifact.
 # set = publish (job "publish") instead merges the artifacts of the runs named in run_ids into one cache and puts it in
-# the public GitHub Release audit-cache-v1, which a chat session can download (it can't download Actions artifacts).
+# the public GitHub Release named by the tag input (default audit-cache-v2, R2.3a), which a chat session can download (it
+# can't download Actions artifacts). It refuses audit-cache-v1 unless overwrite_v1 is ticked, so v1 stays as it is.
 # It NEVER commits or pushes: the fetch job's token is read-only and checkout keeps no credentials; the publish job's
 # token can write releases (contents: write) but it checks nothing out. Committing the manifests is a chat's job
 # (packet A4, part 2).
@@ -13,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       set:
-        description: 'Source set: smoke (a trial: 3 days + one leaderboard of each kind), sc2024 / sc2025 / sc2026 (every Statcast pitch, Mar 15 to Oct 5), lb (leaderboards), mlbapi (players with debut dates); publish (put the artifacts of the runs in run_ids into the Release audit-cache-v1)'
+        description: 'Source set: smoke (a trial: 3 days + one leaderboard of each kind), sc2024 / sc2025 / sc2026 (every Statcast pitch, Mar 15 to Oct 5), lb (leaderboards), mlbapi (players with debut dates); publish (put the artifacts of the runs in run_ids into the Release named in tag)'
         required: true
         type: choice
         options: [smoke, sc2024, sc2025, sc2026, lb, mlbapi, publish]
@@ -27,6 +28,16 @@ on:
         required: false
         type: string
         default: ''
+      tag:
+        description: 'publish only: the Release to publish into (audit-cache-v2 for R2.3; audit-cache-v1 is refused unless overwrite_v1 is ticked)'
+        required: false
+        type: string
+        default: audit-cache-v2
+      overwrite_v1:
+        description: 'publish only: allow tag audit-cache-v1 (a publish replaces every asset of the Release); leave off'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -167,7 +178,8 @@ jobs:
       actions: read      # download another run's artifacts
       contents: write    # create the release and upload its assets
     env:
-      TAG: audit-cache-v1
+      TAG: ${{ inputs.tag }}
+      OVERWRITE_V1: ${{ inputs.overwrite_v1 }}
       GH_REPO: ${{ github.repository }}
       GH_TOKEN: ${{ github.token }}
       RUN_IDS: ${{ inputs.run_ids }}
@@ -176,9 +188,14 @@ jobs:
         with:
           node-version: 22
 
-      - name: Read the run IDs
+      - name: Read the run IDs and the tag
         id: ids
         run: |
+          # The tag first: a plain name, and never audit-cache-v1 unless overwrite_v1 is ticked (R2.3a; v1 stays as it is)
+          [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "::error::not a release tag: '$TAG'"; exit 1; }
+          if [ "$TAG" = audit-cache-v1 ] && [ "$OVERWRITE_V1" != true ]; then
+            echo "::error::tag audit-cache-v1 would replace every asset of v1; tick overwrite_v1 to allow it (nothing was uploaded)"; exit 1
+          fi
           n=0
           for i in $(echo "$RUN_IDS" | tr ',' ' '); do
             [[ "$i" =~ ^[0-9]+$ ]] || { echo "::error::not a run ID: $i"; exit 1; }
@@ -271,10 +288,10 @@ jobs:
               `${(assets.reduce((s, f) => s + fs.statSync(path.join(pub, f)).size, 0) / 1e6).toFixed(1)} MB`);
           ' "$DL" "$PUB" $(echo "$RUN_IDS" | tr ',' ' ') | tee "$RUNNER_TEMP/merge.txt"
           node -e '
-            const r = require(process.argv[1]), lines = ["Audit cache for the ratings overhaul (Baseball3, packet A4). Download it on a computer with:", "",
-              "    gh release download audit-cache-v1 --repo merrill3/baseball3 --dir $CACHE", "",
+            const r = require(process.argv[1]), tag = process.env.TAG, lines = ["Audit cache for the ratings overhaul (Baseball3, packet A4). Download it on a computer with:", "",
+              `    gh release download ${tag} --repo merrill3/baseball3 --dir $CACHE`, "",
               "In a Claude session (no GraphQL there), see docs/overhaul/runbook.md, Getting the cache:", "",
-              "    gh api repos/merrill3/baseball3/releases/tags/audit-cache-v1 --jq \".assets[].browser_download_url\" | (cd $CACHE && xargs -n1 -P4 curl -sS -fL -O)", "",
+              `    gh api repos/merrill3/baseball3/releases/tags/${tag} --jq \".assets[].browser_download_url\" | (cd $CACHE && xargs -n1 -P4 curl -sS -fL -O)`, "",
               "Statcast pitch data and leaderboards as published on Baseball Savant (public data, player IDs and leaderboard names included). " +
               "Each publish replaces every asset; RELEASE.json says what this one holds.", "", "| Set | Run | Failed files | Summary |", "|---|---|---|---|"];
             for (const [s, v] of Object.entries(r.sets))
@@ -288,7 +305,7 @@ jobs:
           # Create the release the first time (public, not marked latest); then upload every file, replacing same-named
           # assets, and only after that delete assets this publish doesn't have, so a release is never left empty.
           if ! gh release view "$TAG" > /dev/null 2>&1; then
-            gh release create "$TAG" --title "Audit cache v1" --notes-file "$RUNNER_TEMP/notes.md" --latest=false --target "$GITHUB_SHA"
+            gh release create "$TAG" --title "Audit cache ${TAG#audit-cache-}" --notes-file "$RUNNER_TEMP/notes.md" --latest=false --target "$GITHUB_SHA"
           fi
           gh release upload "$TAG" "$PUB"/* --clobber
           ls "$PUB" | sort > "$RUNNER_TEMP/want.txt"
