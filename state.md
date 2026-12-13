@@ -997,3 +997,13 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Use:** packets that ship nothing get bigger. The old c1 (parity) and c2 (the fit) are now one packet, R2.3c1, so the old c3 is now R2.3c2.
 - **What stays:** shipping packets stay small, with one lever, and the architect picks the levers. The measuring packets may design their own measurements.
 - **Order:** b → x → c1 → c2 → d1 → d2 → d3 → e1 → e2 → e3.
+
+## 196. The architect's review of R2.3b (Dec 13, 2026; merged `claude/r23b-rows` into `claude/optimistic-rubin-5osy34`)
+- **Gates re-run here:** `test.js` 252 passed; `gametest.js 1000 7` checksum 684dbc32 (matches); `boot-check.js`, `player-page-check.js` and `library-check.js` passed. One season (seed 1) took **39 s** here, so Duet's 83–88 s was its machine's load, not the code (the engine is unchanged). Ladders not re-run (the rule in 193–195): Duet's numbers are consistent and no row flipped.
+- **Tests changed:** none. `P5.js` (a frozen Phase 1 file) changed only by a refactor: an optional row source and `prep` split out of `load`. Its default path is unchanged. Accepted.
+- **Rulings:**
+  1. The two Vision misses (off-speed chase about 6 points low; whiffs rising too steeply with break against the norm) are Gate 1's: carried to the second half.
+  2. **G-SOFT at 0 is a real finding, not only a placeholder:** the engine's physics gives pitchers no lasting exit-speed residual at all (SB −0.15, true SD 0 against MLB 0.27 / 0.51 mph). Retiring `PIT.soft` in R2.3d won't change that (it's league-wide). The row stays a miss through R2.3d. The second half's plan names the physics that should carry it (location against the heart, movement, Command), measured before anything is built.
+  3. `L1.movement.haa_SI` (all three seeds) and `P6.across.k.2025` (above MLB on all three): to the second half's movement packet, or to R2.4a.
+  4. The families' MLB targets are re-read on v2 in R2.3c1 if v2's shared cells differ from v1's.
+- **The drift guard's base:** R2.3x builds it on this merged head.
