@@ -1372,3 +1372,29 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   2. The extra doubles on 10–25° liners (+.0153 TB) offset most of the lost singles in TB, which is why TB sits near real while hits don't.
 - **Commits:** `e76f10e` (the tool and the first fit), then the level fit's json and this section.
 - **Hand-off:** R2.3c4 stopped at its ship rule on `claude/r23c4-fielders`, not merged. Nothing in `js/` changed; `offLoss` stays 0.30. The tool, both fits (`tools/lib/audit/v2/fieldfit-r23c4.json`, `fieldfit-level-r23c4.json`) and the cell breakdown are there for the architect's ruling. Nothing else has started.
+
+## 208. The architect's ruling on R2.3c4, and the wrap-up (Dec 13, 2026; merged `claude/r23c4-fielders` into `claude/optimistic-rubin-5osy34`: tools only)
+- **Gates re-run here:** `test.js` 276 passed; `gametest.js 1000 7` checksum 79206105 (unchanged; no `js/` file changed). Browser checks not needed: no page or engine change. **Tests changed:** none (2 new). Merged: `tools/fieldfit.js`, its results, and `replay.js`'s in-park print.
+- **Ruling: (c), keep today's fielders and the `offLoss` hold (0.30).** The league sits inside its bands (runs 4.34 / 4.43 / 4.37, HR 1.14–1.18). The cost is named: exit speed p50 90.5 [88.6], G-SQ residual 0.37 [0.51], batter ladder 69 / 33 / 5.
+  - **(a) rejected:** a 2.7 ft glove (from 4.4) is not physical. It shrinks every fielder's reach to pay for one kind of ball, and the cells get worse (.175).
+  - **(b) is the real fix, and it's new work, so it's the next session's (the owner's rule, Dec 13: no new items before the wrap-up).** c4 diagnosed the gap. Infield hits on soft grounders (under 90 mph, under 10°) are −.0117 a ball, bloops −.0029, and liners +.0082 in hits and +.0153 in TB (doubles 6.7 % against 5.3 %). The four fit constants can't move these apart. The levers are the race to first on a slow roller (the runner's time against the fielder's charge, pickup and throw) and where liners drop.
+- **The owner's wrap-up (Dec 13):** Duet's usage is ending. Finish what's in progress and add nothing new. R2.3c4 was the last packet in progress, so the workflow stops here, at a consistent state.
+
+## 209. Hand-off: the next architect session picks up R2.3
+- **Branch:** `claude/optimistic-rubin-5osy34` (not `main`). Docs version 272. Plan: `docs/overhaul/phase2-r23.md` (section 2: the split, the drift guard, the gates; the packets' rows).
+- **Done in R2.3 so far:**
+  - a (the fetch plumbing, cache v2 published), b (the measuring rows), x (the drift guard, its league line on 9 seeds);
+  - c1–c3 (v2 parity, the flight refit with the per-ball spin and per-game air spread, shipped);
+  - c4 (the fielders, measured, not shipped).
+- **Engine state:** runs 4.34 / 4.43 / 4.37, HR 1.14 / 1.18 / 1.14; checksum 79206105; batter ladder 69 / 33 / 5, pitch 111 / 23 / 8; `SWING.offLoss` 0.30, a temporary hold; `PIT.soft` 0.89. Drift base: re-pin at the start (`tools/lib/audit/drift/`).
+- **Next, in order:**
+  1. **The infield hits and liner doubles (208 (b)):** measure first (the race to first on slow rollers, where liners drop), then ship with `offLoss` back toward 0.34. This frees the exit-speed hold.
+  2. R2.3d1 (the launch-and-soft sweep), d2 (ship).
+  3. e1–e3 (pull width, the strikeout spread).
+  4. The second half's plan (Gate 1, zone intent, movement per type, Craftiness, the catcher's game calling: the owner's question).
+  5. The mid-point review.
+- **Carried:** the sinker pop-up gap (X3 SI_popup_gap); the G-SOFT row at 0 (the physics gives pitchers no exit-speed residual); the two Vision misses; the flight form's residual (opposite-field fly balls 9–17 ft long); 2025's HR +7 % (info).
+- **Way of working (owner's choices, Dec 13):**
+  - Duet runs Opus medium only, and every packet either measures or ships the architect's named lever.
+  - Duet runs the Node gates and ladders; the architect re-runs `test.js`, `gametest.js` and the browser checks.
+  - Architectural questions go to the architect, not Duet.
