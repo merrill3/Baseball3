@@ -418,11 +418,12 @@ The owner was interviewed on a full ratings redesign in a separate chat (merrill
 
 *The ratings overhaul's R2.0b renamed and reset these (owner's choices, Dec 11, 2026; spec sections 2–3 and 6; every rating now runs 1–99 with 50 an average big-leaguer): the table below is the new list; the paragraphs under it keep older sessions' wording and their old names (Contact and Timing became Barrel, Recognition became Vision, Deception and Aim are gone). The overhaul's later steps give the new ratings their work.*
 
-**Hitting.** A swing has two errors: *when* (timing, in ms) and *where* (bat height against the ball). Five hitting ratings (Barrel, Launch, Raw Power, Vision, Discipline), plus Speed (under running):
+**Hitting.** A swing has two errors: *when* (timing, in ms) and *where* (bat height against the ball). Six hitting ratings (Contact, Barrel, Launch, Raw Power, Vision, Discipline; Contact split from Barrel in R2.2s, owner's choice, Dec 12, 2026), plus Speed (under running):
 
 | Rating | Job | Main stats |
 |---|---|---|
-| Barrel | The *where* error (plain bat-to-ball accuracy: whiff, foul or in play) **and** the *when* error (squaring the ball up on the barrel, so exit speed and where a squared-up ball goes; handling velocity). It took over Contact and Timing (owner's choice, spec 6.1, Dec 11, 2026) | contact %, zone contact %, whiff %, K %, squared-up % per contact, exit speed for his bat speed |
+| Contact | The *where* error (plain bat-to-ball accuracy: whiff, foul or in play) and handling velocity (its share of the *when* error, `timingSd`, and `timingTop`). It moves strikeouts and balls in play, not how hard they're hit (owner's choice, R2.2s, Dec 12, 2026) | contact %, zone contact %, whiff %, K % |
+| Barrel | Quality of contact: squaring the ball up (`square`), so exit speed for the swing's bat speed and where a squared-up ball goes. Not Savant's Barrel % stat (owner's choice, R2.2s) | squared-up % per contact, exit speed for the bat speed |
 | Launch | A tight launch-angle band and spray control | launch-angle spread, sweet-spot %, popup % |
 | Raw Power | Bat speed and top exit speed only | max and 90th-percentile exit speed, home runs per fly ball, ISO |
 | Vision | Reading the pitch early: less fooled by off-speed and break, fewer chases on strike-looking pitches, tracking an off-speed pitch's late break (it was Recognition) | chase on strike-looking pitches, breaking-ball whiff % |

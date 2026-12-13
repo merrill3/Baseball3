@@ -823,3 +823,8 @@ R2.2s waits for the architect's review of R2.2d2. Compare against `tools/lib/aud
 
 ## 181. Hand-off for the next session
 R2.2s waits for the architect's review. After it, R2.2e and R2.2f run back to back (f stacked on e's head), one review. Compare against `tools/lib/audit/batladder/r22s-after.json`; pitch ladder 112 / 20 / 8; `PIT.soft` 0.89, R2.2's running total 0.02 of 0.02.
+
+## 182. The architect's review of R2.2s (Dec 13, 2026; merged into `claude/optimistic-rubin-5osy34`)
+- **Re-run here, all match section 180:** `test.js` 250 passed; `gametest.js 1000 7` all checks passed; `boot-check.js`, `player-page-check.js` and `library-check.js` passed (the Barrel page reads as quality of contact, apart from Barrel %); seasontest seed 1 runs 4.35, .242 / .314 / .401, HR 1.17, all checks passed; `batladder.js --links=both` 41 / 28 / 6; `pitchladder.js` 112 / 20 / 8.
+- **Merged** (Claude's default). DESIGN.md 10.1's proposed text applied (docs version 261).
+- **Rulings:** (1) `qualityBand` stays 'band' (MLB: better-contact hitters foul less, r −0.52, held −0.47); the held-r gap goes to R2.2e as two fits: `contact,barrel` toward MLB's fair-ball held r −0.16, and fouls' squared-up share to MLB's ratio (24.4 % of fouls against 65.4 % of fair balls, the architect's formula). (2) The launch angle tied to contact quality waits for R2.3's G-SOFT rebuild (its fit needs a run lever; `state.md` 180's settings the start). (3) The thinned stars (HR leaders about 41) go to R2.4's joint generation. (4) `MOVE.rpmFloor` 600 kept.
