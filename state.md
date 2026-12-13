@@ -1488,3 +1488,14 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **The owner's flag:** "Your record is 6 wins better than your runs: close games have gone your way (26-26 in one-run games)". The cause was stated even when the one-run record didn't support it.
 - **Fix (Claude's default wording, `js/ui/manage.js`):** the close-games reason only shows when the one-run record is a winning one. Otherwise it reads "…better than your runs, though not from close games (26-26 in one-run games): a few lopsided games weigh on your run difference."
 - **Checks:** `test.js` 276 passed; `boot-check.js` passed. No engine change.
+
+## 212. The architect's review of R2.3f1; what R2.3f2 ships (Dec 13, 2026; merged `claude/r23f1-infield`: tools only)
+- **Gates re-run here:** `test.js` 278 passed; `gametest.js 1000 7` checksum 79206105 (unchanged). No `js/` change from the packet. **Tests changed:** none (1 new file). Accepted. The replay now plays each ball with its own batter's side, which removes a bias.
+- **Rulings (Claude's defaults):**
+  1. **The race lever: `BALL.onRun`**, the time a fielder adds to the catch-to-throw for each foot run in on a ball. It's the best-aimed lever (soft against hard grounders about 5:1), and it's the physical cause: a slow roller is fielded charging and thrown on the run. Catch-to-throw, the throw's speed and the batter's box time would each slow every play, not only slow rollers.
+  2. **`BALL.lefty` 0.08 → 0.12:** a measured value (a left-handed batter's real head start), not a fit. It ships beside the lever.
+  3. **The liner doubles (+.0159 TB) are parked.** No named lever closes them without side effects: the outfielders' route takes hits from other air balls, and depth adds liner hits. The cause isn't isolated (the batter's choice to take second, the pickup after the bounce, short liners .493 against .313). It goes to a later fielding pass, not R2.3 (the owner's scope).
+- **R2.3f2 ships:**
+  - `onRun` fitted on the replay's soft grounders (under 90 mph, under 10°) to real in-park hits, with `lefty` 0.12.
+  - Then `SWING.offLoss` back to 0.34. If the runs leave 4.3–4.6, `offLoss` alone holds them.
+  - **Report:** infield hits per team-game against MLB's (from cache v2: singles fielded by the pitcher or an infielder, `hit_location` 1–6, if the cache has it; else say so), hard grounders' hits, the exit speed (p50), the G-SQ residual and the batter rows.
