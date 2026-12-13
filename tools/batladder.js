@@ -137,11 +137,14 @@ async function measure(dir) {
   // exit-speed test applied to fouls), per batter-season on B2's competitive swings (bat speed at or above the batter's season 10th
   // percentile, or exit speed 90+ with bat speed 60+); plate speed = release x SWING.plateShare.
   const share = loadCore().tune.SWING.plateShare, cs = [], bsH = {};
+  const pa = {}; // R2.2e: walks and strikeouts per batter-season (G-AGG's guard: Session 33 stopped aggLean when the walks spread past MLB's)
   await cache.each(dir, (r) => {
+    if (r.events) { const e = (pa[r.game_date.slice(0, 4) + ':' + r.batter] = pa[r.game_date.slice(0, 4) + ':' + r.batter] || { pa: 0, bb: 0, k: 0 }); e.pa++;
+      if (r.events === 'walk') e.bb++; else if (r.events === 'strikeout') e.k++; }
     if (r.swing !== 1 || r.bunt || !fin(r.bat_speed)) return;
     const k = r.game_date.slice(0, 4) + ':' + r.batter; (bsH[k] = bsH[k] || []).push(r.bat_speed);
     if (r.contact === 1 && fin(r.launch_speed) && fin(r.release_speed)) cs.push([k, r.bat_speed, r.launch_speed, r.release_speed, r.inplay === 1 ? 1 : 0]);
-  }, { cols: ['game_date', 'batter', 'swing', 'bunt', 'bat_speed', 'contact', 'inplay', 'launch_speed', 'release_speed'] });
+  }, { cols: ['game_date', 'batter', 'swing', 'bunt', 'bat_speed', 'contact', 'inplay', 'launch_speed', 'release_speed', 'events'] });
   const p10 = {}; for (const k in bsH) p10[k] = S.quantiles(bsH[k], [10])[10];
   const fair = {}, lgF = { ip: 0, sqIp: 0, fo: 0, sqFo: 0 };
   for (const [k, bs, ev, rel, ip] of cs) {
@@ -149,7 +152,7 @@ async function measure(dir) {
     const sq = ev >= 0.8 * (1.23 * bs + 0.23 * rel * share) ? 1 : 0, e = (fair[k] = fair[k] || { ip: 0, sqIp: 0, fo: 0, sqFo: 0 });
     for (const a of [e, lgF]) { if (ip) { a.ip++; a.sqIp += sq; } else { a.fo++; a.sqFo += sq; } }
   }
-  return { ys, tab, V1, b1, V2, St, E3, V4, speed, rng, lg, fair, lgF };
+  return { ys, tab, V1, b1, V2, St, E3, V4, speed, rng, lg, fair, lgF, pa };
 }
 
 // ---- targets and rows ----
@@ -346,6 +349,11 @@ function ladders(M, MO) {
   out.push(tierRow('L1.swing_path.la.tiers', 'mean launch angle, deg', col(b4, 'la')));
   out.push(tierRow('L1.swing_path.pull.tiers', 'pull, %', col(b4, 'pull')));
   out.push(tierRow('L1.swing_path.attack_angle.tiers', 'mean attack angle, deg', col(b4, 'attack_angle'), plane));
+  // R2.2e: walks and strikeouts per PA, batter-seasons with 250+ PA, against MLB 2024-2026's hitters with 250+ PA (tools/lib/real.js,
+  // Savant, 951 seasons): the guard on GEN.aggLean (Session 33: the walks spread past MLB's).
+  { const RL = require('./lib/real'), q = Object.values(M.pa).filter((e) => e.pa >= 250), P = (k) => { const x = RL['bat.' + k + '_percent']; return { 5: x.p5, 25: x.p25, 50: x.p50, 75: x.p75, 95: x.p95 }; };
+    out.push(pctRow('R2.2e bb', 'walks per PA, %, batter-seasons with 250+ PA (MLB: tools/lib/real.js, Savant 2024-2026)', q.map((e) => 100 * e.bb / e.pa), P('bb'), RL['bat.bb_percent'].n));
+    out.push(pctRow('R2.2e k', 'strikeouts per PA, %, batter-seasons with 250+ PA (MLB: tools/lib/real.js)', q.map((e) => 100 * e.k / e.pa), P('k'), RL['bat.k_percent'].n)); }
   { const t = target('L1.aggressiveness.zone_swing_chase_r'), m = /^(-?[\d.]+) \[(-?[\d.]+), (-?[\d.]+)\]/.exec(t.value), [a, b] = pairs(b4, 'zone_swing', 'chase');
     out.push(ciRow('G-AGG', 'r of zone swing with chase, batter-seasons (GEN.aggLean\'s target)', a.length >= 30 ? bootR(a, b, rng) : null, +m[1], [+m[2], +m[3]], t.n)); }
   { const W = swpath(M.V4, M.speed, rng), rel = B4J.relations[3].rows, mb = rel.find((x) => x.group === 'bat speed, middle tercile'), ms = rel.find((x) => x.group === 'sprint, middle tercile');

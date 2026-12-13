@@ -742,7 +742,9 @@
     // whiffs unchanged; the hitters' wOBA spread .264-.392 [.265-.373] (was .269-.398).
     qualityBand: 'band', // R2.2s (plan check item 1): 'band' maps the quality offset inside the band the ball landed in (fair stays fair);
                        // 'contact' maps it inside the whole reach, so it decides foul or fair too (the variant; pitch.js resolve).
-    foulLoss: 1,    // R2.2e (Claude's default): a foul's off-center exit-speed loss x this (fouls are counted, never played)
+    foulLoss: 0.55, // R2.2e (Claude's default, the architect's R2.2s tails): a foul's off-center exit-speed loss x this (fouls are counted,
+                    // never played), so fouls are squared up at MLB's share of fair balls' rate (24.4 % against 65.4 %, ratio 0.37). One season:
+                    // 1 / 0.9 / 0.8 / 0.65 / 0.5 / 0.4 gave 0.28 / 0.29 / 0.29 / 0.32 / 0.39 / 0.48; the games are the same (no draws).
     contactLoss: 0, // R2.2s: retired (the quality offset carries Contact out of the contact quality); was 0.28.
     // (R2.2b note) R2.2b (Claude's default): 0.28, was 0.35: with effort gone a good-contact hitter's balls came off 1.9 mph softer than a
                        // poor one's (pitch.test.js, Contact 70 against 45 at the same timing; it was 1.0 before R2.2b), now about 1.0 again.
@@ -865,9 +867,9 @@
     // hitters' average launch angle sit about 4.5 degrees from the median), degrees of spray toward his pull side
     // (real: +0.8 pull points per degree of launch angle), and the share of his *where* spread added (taken off for
     // Ground-ball): the counterweight that keeps it about value-neutral (real: +0.19 whiff points per degree).
-    pathLA: 3.7 / THIRDS,
+    pathLA: 3.2,
     pathPull: 5 / THIRDS,
-    pathSd: [0.035 / THIRDS, 0.02 / THIRDS], // [share taken off per unit of Ground-ball, share added per unit of Lift]
+    pathSd: [0, 0.005], // [share taken off per unit of Ground-ball, share added per unit of Lift]
     foulLine: 45       // the foul lines, degrees from straightaway center
   };
 

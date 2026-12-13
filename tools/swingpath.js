@@ -20,7 +20,7 @@ function main() {
   const r2 = (x) => Math.round(x * 100) / 100;
   const per600 = (m) => (m.value - base.value) * 600, la = (m) => m.counts.la / m.counts.laN;
   const rate = (m, a, b) => 100 * m.counts[a] / m.counts[b];
-  console.log('SWING.pathLA ' + r2(B3.tune.SWING.pathLA) + ', pathSd ' + B3.tune.SWING.pathSd.map((x) => r2(x * 1000) / 1000).join(' / ') + '; ' + games + ' games, ' + base.n + ' plate appearances replayed; base mean LA ' + r2(la(base)));
+  console.log('SWING.pathLA ' + r2(B3.tune.SWING.pathLA) + ', pathSd ' + B3.tune.SWING.pathSd.map((x) => x.toFixed(4)).join(' / ') + '; ' + games + ' games, ' + base.n + ' plate appearances replayed; base mean LA ' + r2(la(base)));
   for (const [name, p, a] of [['Swing Path +1 SD (Lift)', 1, 0], ['Swing Path -1 SD (Ground-ball)', -1, 0], ['Aggressiveness +1 SD', 0, 1], ['Aggressiveness -1 SD', 0, -1]]) {
     const m = V.measure(B3, s, at(p, a)), d = la(m) - la(base);
     console.log('  ' + name.padEnd(32) + (per600(m) >= 0 ? '+' : '') + r2(per600(m)) + ' runs per 600 PA; mean LA ' + (d >= 0 ? '+' : '') + r2(d) + ' deg' +
