@@ -896,3 +896,16 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - Then the mid-point independent review after R2.3 (owner's choice).
 - **Baselines:** batter ladder `tools/lib/audit/batladder/r22f-after.json` (48 / 25 / 5); pitch ladder 112 / 20 / 8; gametest checksum 684dbc32; runs 4.35; a season about 50 s here.
 - **Statcast cache:** Release `audit-cache-v1`, read through `tools/lib/audit/cache.js` `each(dir, onRow, {cols})`. The measurements the architect made this session are in `docs/plan.md` backlog 12(b) and in phase1-plan's R2.4 notes.
+- **Drift check before R2.3 (the architect, Dec 13, owner's request; Docs version 270):**
+  - **Fixed:**
+    - The roadmap lacked milestone R, though the owner OK'd it on Dec 10. It is in `docs/plan.md` now, and the backlog's note is updated.
+    - ARCHITECTURE.md still called `contact` a retired key and said the tendencies show as three styles and Spin and Extension are inert. It also had nothing from R2.2. All brought up to date, with an R2.2 row added.
+    - Status lines brought up to date: phase1-plan section 9 (all decided) and phase2-r22 sections 4–5.
+    - DESIGN.md's Speed range is marked as on the 60-anchored scale.
+  - **Clean:**
+    - No he / him / his in the game's text.
+    - The retired ratings appear only on their "retired" Library pages, which is by design.
+    - The test diffs of R2.2e and R2.2f are accepted.
+  - **Still the owner's to ask for** (phase2-r22 section 5): 2, slower swings at pitches off the plate; 3, a per-hitter spread in swing speed and a two-strike tendency. Neither is built.
+  - **Known and labelled, not fixed:** DESIGN.md 10.2's prose (Mastery as "grade", the arsenal's `shape`) keeps older wording under its banner until R2.5 rewrites 10.4–10.11. The arsenal's `shape` key is still live in code; R2.4 decides it (G-SHAPE).
+  - **The next architect** re-runs the drift check against the code as R2.3's plan check (phase1-plan row 2's R2.3 list item by item against `tune.js`, `pitch.js` and `ratings.js`) before writing any packet.

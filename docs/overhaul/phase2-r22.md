@@ -131,8 +131,10 @@ On a stop: keep everything committed and pushed, write in the packet's `state.md
 
 ## 4. The architect's review after R2.2
 The stack (a–f) reviewed in order when the owner is back: the batter ladders' before-and-after table, the B3 slopes, G-SQ, the hidden draws' worth, runs 4.3–4.6 on seeds 1–3, `PIT.soft`'s running total, the contract, and `state.md`'s proposed doc text applied with the Docs version bump. Then the owner's go-ahead for R2.3.
+**Done (Dec 13):** a–d, d2, s, e and f reviewed and merged (`state.md` 176, 179, 182, 187); the stack's doc text applied (Docs version 269).
 
 ## 5. For the owner (none blocks the packets; each packet takes the default shown)
+*Status after R2.2 (Dec 13): 1 and 4 built as the defaults in R2.2f (the owner may still change them); 5 built in R2.2c (`BAT.timingLean`, `timingCons`); 2 and 3 not built, still the owner's to ask for (listed in `state.md` 188).*
 1. **`sprayNoise` stays on Launch** (the architect's list, and the code since R2.0b), while the signed-off spec's table lists it under Timing (now Barrel). Default: Launch, and R2.2f fixes the spec's wording. A word from the owner confirms it.
 2. **Two strikes:** R2.2b halves the lumped bat-speed drop (2 → about 1 mph, MLB's at the same pitch). MLB's swings also slow at pitches off the plate (1.3–3 mph); building that is a new mechanism, not built unless the owner wants it.
 3. **Per-hitter swing-speed spread** (MLB's hitters differ, 3.2–4.6 mph) and **a per-hitter two-strike shortening tendency** (Session 68's C5, on hold): not built.
