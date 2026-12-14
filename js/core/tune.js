@@ -1039,6 +1039,8 @@
                        // (FanGraphs 2024-2025: 0.71-0.72 a team-game, bunt hits included) and grounded-into double plays
                        // (0.64-0.67) come out as MLB's
     onRunFree: 8,      // ... past this many feet (a ball hit near him is fielded set)
+    onRunCap: 1000,    // R2.3f4 (state.md 216, the architect's ruling): ... and at most this many feet past it (the cost of an
+                       // off-balance throw is mostly fixed; the run itself already costs time through his speed). 1000 = no cap
     adapt: 0.7,        // share of a batter's time to first above or below the average batter's that the infield makes up on
                        // plays at first (Session 20, Claude's default): it plays in and hurries against fast runners, and takes
                        // its time against slow ones. Fitted to MLB's infield hits by sprint speed (FanGraphs and Savant
