@@ -658,8 +658,9 @@
     }
     const up = T0 + (stop.dive ? B.diveLoss : 0); // on his feet with the ball
     // Fielding on the run (Session 20): the farther he ran to the ball, the longer he takes to set his feet and throw
-    // (a slow roller he charges, a ball deep in the hole), BALL.onRun seconds a foot past BALL.onRunFree.
-    const ready = up + fd.xfer + B.onRun * Math.max(0, dist(fd.at, Q0) - B.onRunFree);
+    // (a slow roller he charges, a ball deep in the hole), BALL.onRun seconds a foot past BALL.onRunFree, for at most
+    // BALL.onRunCap feet (R2.3f4: an off-balance throw costs mostly a fixed amount).
+    const ready = up + fd.xfer + B.onRun * Math.min(B.onRunCap, Math.max(0, dist(fd.at, Q0) - B.onRunFree));
     // When the ball can be at base b: thrown, or carried if he is close to the bag (he runs it there).
     const carries = (b) => dist(P0, base(b)) < 22;
     const ballAt = (b, seen) => (carries(b) ? up + runTime(dist(Q0, base(b)), fd.speed, 0) :
