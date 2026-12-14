@@ -1,0 +1,73 @@
+Drift check against the base (R2.3d1 step 0 re-pin (state.md 218a ruling 3): claude/optimistic-rubin-5osy34 at 33e33a1 (engine as R2.3f2: c3, f2 shipped; f3, f4 tools only; checksum 4f67f4c7); ladders seeds 1-3 (batladder --links=both), band 7x the range, floor 4%; the league line on seasontest seeds 1-9 (each once), band 3.5 x the SD across the nine x sqrt(2/3), the mean of seeds 1-3 against the base's; season times on the d1 thread's machine, four jobs at once (56-59 s))
+  bat ladder: before 75 / 27 / 5, after 71 / 31 / 5 (pass / miss / not built)
+  pitch ladder: before 112 / 22 / 8, after 107 / 27 / 8 (pass / miss / not built)
+
+45 value(s) moved past their noise band, largest first (x = the move over its band):
+  UNNAMED    7.8x  league league.seconds mean of seeds 1,2,3: 56.421 -> 87.833 (+31.412, band 4.032)  [the machine's time: compare on the same machine; not counted (--skip-time)]
+  named      4.0x  bat R2.2d2 ev.fb_minus_gb n: 247076.0 -> 242082.0 (-4994.0, band 1239.0)
+  named      4.0x  bat R2.2d2 la.shares n: 247076.0 -> 242082.0 (-4994.0, band 1239.0)
+  named      4.0x  bat R2.2d2 la.over50 n: 247076.0 -> 242082.0 (-4994.0, band 1239.0)
+  named      4.0x  bat R2.2d2 la.p90 n: 247076.0 -> 242082.0 (-4994.0, band 1239.0)
+  named      3.2x  bat L1.swing_path.attack_angle p75: 14.350 -> 16.170 (+1.820, band 0.574)
+  named      2.7x  league league.avg mean of seeds 1,2,3: 0.252 -> 0.243 (-0.00859, band 0.00313)
+  named      2.7x  league real.both AVG mean of seeds 1,2,3: 0.252 -> 0.243 (-0.00859, band 0.00313)
+  named      2.3x  bat R2.2d2 ev.la under 10 n: 116743.0 -> 111415.0 (-5328.0, band 2331.0)
+  named      2.3x  bat R2.2d2 ev.type ground_ball n: 116743.0 -> 111415.0 (-5328.0, band 2331.0)
+  named      2.1x  bat L1.launch.la_sd p25: 25.110 -> 26.270 (+1.160, band 0.560)
+  named      2.1x  bat L1.launch.vwe_sd p25: 25.110 -> 26.270 (+1.160, band 0.560)
+  named      1.8x  bat R2.2d2 ev.fb_minus_gb value: 2.630 -> 4.160 (+1.530, band 0.840)
+  named      1.7x  bat L1.launch.popup p75: 11.710 -> 13.460 (+1.750, band 1.050)
+  named      1.7x  league league.obp mean of seeds 1,2,3: 0.323 -> 0.316 (-0.00637, band 0.00383)
+  named      1.7x  league real.both OBP (with hit batters) mean of seeds 1,2,3: 0.323 -> 0.316 (-0.00637, band 0.00383)
+  UNNAMED    1.6x  bat L1.vision.off_whiff p50: 32.720 -> 33.160 (+0.440, band 0.280)
+  named      1.5x  bat L1.contact.sq_contact p50: 34.730 -> 33.260 (-1.470, band 0.980)
+  UNNAMED    1.5x  bat R2.3b discipline.chase.ahead p95: 40.680 -> 42.150 (+1.470, band 0.980)
+  named      1.3x  league league.pitches_per_pa mean of seeds 1,2,3: 3.919 -> 3.952 (+0.0331, band 0.0253)
+  named      1.3x  bat L1.swing_path.la.tiers t70: 15.900 -> 17.080 (+1.180, band 0.910)
+  named      1.3x  bat R2.2d2 la.shares v1: 47.250 -> 46.020 (-1.230, band 0.980)
+  named      1.2x  league league.k_pct mean of seeds 1,2,3: 24.323 -> 24.882 (+0.560, band 0.449)
+  named      1.2x  league league.era mean of seeds 1,2,3: 4.174 -> 4.069 (-0.104, band 0.0843)
+  named      1.2x  bat L1.launch.popup p25: 6.880 -> 8.160 (+1.280, band 1.050)
+  named      1.2x  bat G-SQ residual lo: 0.159 -> 0.233 (+0.0740, band 0.0630)
+  UNNAMED    1.2x  league real.UL Regulars under .240 (more than at .300) mean of seeds 1,2,3: 32.333 -> 44.000 (+11.667, band 10.013)
+  named      1.1x  bat L1.swing_path.attack_angle p5: 7.000 -> 9.080 (+2.080, band 1.820)
+  UNNAMED    1.1x  league real.DL Batting champion mean of seeds 1,2,3: 0.327 -> 0.305 (-0.0216, band 0.0190)
+  named      1.1x  bat R2.2d2 la.shares v4: 9.410 -> 10.840 (+1.430, band 1.260)
+  named      1.1x  bat R2.2d2 la.over50 value: 9.410 -> 10.840 (+1.430, band 1.260)
+  named      1.1x  league league.runs mean of seeds 1,2,3: 4.549 -> 4.444 (-0.106, band 0.0937)
+  named      1.1x  league real.both Runs a team-game mean of seeds 1,2,3: 4.549 -> 4.444 (-0.106, band 0.0937)
+  named      1.1x  bat R2.2d2 ev.la 25-50 n: 48880.0 -> 48127.0 (-753.0, band 679.0)
+  named      1.1x  bat R2.2d2 ev.la 25-50 value: 91.490 -> 92.110 (+0.620, band 0.560)
+  named      1.1x  bat R2.2d2 ev.type fly_ball value: 91.480 -> 92.100 (+0.620, band 0.560)
+  named      1.1x  bat R2.2d2 ev.type fly_ball paren: -0.620 -> 0.00 (+0.620, band 0.560)
+  UNNAMED    1.1x  pitch L1.movement.hb_SI p5: 10.470 -> 10.240 (-0.230, band 0.210)
+  named      1.1x  bat L1.swing_path.la.tiers t90: 19.570 -> 20.680 (+1.110, band 1.050)
+  named      1.0x  bat R2.2d2 la.p90 value: 48.500 -> 52.100 (+3.600, band 3.500)
+  named      1.0x  bat L1.contact.sq_contact p75: 36.960 -> 35.670 (-1.290, band 1.260)
+  UNNAMED    1.0x  league real.DL .300 hitters mean of seeds 1,2,3: 6.000 -> 1.000 (-5.000, band 4.950)
+  named      1.0x  bat L1.swing_path.attack_angle.tiers t90: 16.180 -> 18.010 (+1.830, band 1.820)
+  named      1.0x  bat L1.swing_path.attack_angle p25: 10.150 -> 11.980 (+1.830, band 1.820)
+  named      1.0x  bat L1.swing_path.attack_angle p50: 11.990 -> 13.810 (+1.820, band 1.820)
+
+Verdicts that changed (19; each pass -> miss needs a line in the report):
+  bat|L1.launch.la_sd: pass -> miss (named)
+  bat|L1.swing_path.pull: pass -> miss
+  bat|L1.swing_path.attack_angle: pass -> miss (named)
+  bat|R2.2d2 la.p90: miss -> pass (named)
+  bat|G-SQ residual: miss -> pass (named)
+  bat|L1.raw_power.speedCost.la_sd: pass -> miss
+  bat|L1.swing_path.attack_angle.tiers: pass -> miss (named)
+  bat|L1.raw_power.speedCost.whiff (links off): miss -> pass
+  bat|L1.raw_power.speedCost.zone_contact (links off): pass -> miss
+  bat|L1.raw_power.barrelCost.ev (links off): pass -> miss
+  pitch|L1.movement.hb_SI: pass -> miss
+  pitch|X3 FF_popup_steep: pass -> miss
+  pitch|X3 FF_popup_gap: miss -> pass
+  pitch|X3 SI_whiff_gap: pass -> miss
+  pitch|X3 SI_popup_middle: pass -> miss
+  pitch|R21f.eff_link.CU_v: pass -> miss
+  pitch|R21f.eff_link.CU_h: pass -> miss
+  pitch|R21f.hanger.FC: miss -> pass
+  pitch|P5.ev_D.sb: pass -> miss
+
+6 unnamed move(s): explain each in the report or report it as a miss

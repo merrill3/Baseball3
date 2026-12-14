@@ -1,0 +1,25 @@
+R2.2d2 ev.fb_minus_gb
+R2.2d2 la.shares
+R2.2d2 la.over50
+R2.2d2 la.p90
+L1.swing_path.attack_angle
+L1.swing_path.attack_angle.tiers
+L1.swing_path.la.tiers
+L1.launch.la_sd
+L1.launch.vwe_sd
+L1.launch.popup
+R2.2d2 ev.la under 10
+R2.2d2 ev.la 25-50
+R2.2d2 ev.type ground_ball
+R2.2d2 ev.type fly_ball
+G-SQ residual
+L1.contact.sq_contact
+league.runs
+league.avg
+league.obp
+league.k_pct
+league.era
+league.pitches_per_pa
+real.both Runs a team-game
+real.both AVG
+real.both OBP (with hit batters)

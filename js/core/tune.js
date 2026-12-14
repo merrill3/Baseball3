@@ -47,9 +47,9 @@
                        // late (a soft step, TIMING.lateSoft)
     batSpeed: 71.7,    // Raw Power: average bat speed in mph (Savant's bat tracking: the sweet spot's speed at
                        // contact; step 1.5, real units, was 90.3 in the engine's own); each swing varies by SWING.batSd
-    launchK: 15,       // Launch: degrees of launch angle per inch of *where* error near the bat's center (lower is a
+    launchK: 22.267,   // R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 15 to R2.3d1's re-fit at share 1 (29.53; tools/lib/audit/d1/shift.json). Launch: degrees of launch angle per inch of *where* error near the bat's center (lower is a
                        // tighter band); it bends steeper toward the bat's edge (SWING.launchCurve; step 1.5, was 22)
-    launchSd: 16,      // Launch: extra launch-angle noise in degrees (the swing's own plane; step 1.5, was 15; Session 22, was 12:
+    launchSd: 11.235,  // R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 16 to R2.3d1's re-fit at share 1 (6.47; tools/lib/audit/d1/shift.json). Launch: extra launch-angle noise in degrees (the swing's own plane; step 1.5, was 15; Session 22, was 12:
                        // the level fit, SWING.attack; Session 23, was 13.9: with SWING.launchBase, less on squared-up balls)
     sprayNoise: 23,    // Launch: spray-direction noise in degrees (spray control), on a mishit at the glancing edge
                        // (SWING.sprayBase; step 1.5, was 20 on every ball; Session 22, was 29: the spray fit, SWING.pullAt0)
@@ -220,7 +220,7 @@
       // 11.6 / 9.3 / 6.7 / 4.5 [MLB 15.3 / 12.3 / 8.0 / 4.8 / 2.1]; at 0.88 a 20 walked 16.8 and edge % at 99 was 55.2 [50.1].
       commandSd: ['command', 'mul', 0.90],
       // R2.0b: Deception and its two hooks are retired (owner's choice, spec section 3: the contact skill emerges, Gate 1's read
-      // moves to movement in R2.3); pit.deception stays at its neutral 1 and pit.soft at 0.95 (B3.tune.PIT) for every pitcher until then.
+      // moves to movement in R2.3); pit.deception stays at its neutral 1 and pit.soft at its pin (0.89 from R2.2d2, B3.tune.PIT) for every pitcher until then.
       // Was deception: ['deception', 'mul', 1 / 0.75] (the mirror of Recognition) and, from Session 19 (owner's choice: the
       // pitchers' contact skill), soft: ['deception', 'mul', 1.079, 'tens'].
     },
@@ -702,7 +702,7 @@
                        // default: a chased pitch is mostly met weakly, a squared-up one still hard; Statcast 2024, 54,043 pitches:
                        // 82.5 / 78.8 / 74.3 mph at 0-0.2 / 0.2-0.4 / 0.4-0.7 ft off the zone, the engine's 86.3 / 85.8 / 82.6, now
                        // about 86 / 80 / 74)
-    collision: 0.23,   // exit speed = collision x pitch speed at the plate + (1 + collision) x bat speed, for a
+    collision: 0.2277, // R2.3d2 (the fallback of the architect's pre-set rule, state.md 219; R2.3d1's hold, state.md 218: the squared-up exit-speed lever holds the runs at launch share 0.5 with PIT.soft 0.89 kept, 0.2277 by a line through seeds 1-3; was 0.23). exit speed = collision x pitch speed at the plate + (1 + collision) x bat speed, for a
                        // squared-up ball (step 1.5: Savant's 0.23 with bat speed in real units; step 1.4 had 0.12)
     contactAll: 1,     // Contact's reach (step 1.5 task 4): the location and movement parts of the *where* spread are
                        // multiplied by (his Contact spread / an average hitter's) to this power (0: Contact moves only its
@@ -753,7 +753,7 @@
     contactLoss: 0, // R2.2s: retired (the quality offset carries Contact out of the contact quality); was 0.28.
     // (R2.2b note) R2.2b (Claude's default): 0.28, was 0.35: with effort gone a good-contact hitter's balls came off 1.9 mph softer than a
                        // poor one's (pitch.test.js, Contact 70 against 45 at the same timing; it was 1.0 before R2.2b), now about 1.0 again.
-    offUnder: 0.8,     // R2.2d2 (Claude's default, the architect's review of R2.2d: exit speed by batted-ball type): 0.8, was 1.0: a ball met
+    offUnder: 0.7922,  // R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 0.8 to R2.3d1's re-fit at share 1 (0.784; tools/lib/audit/d1/shift.json). R2.2d2 (Claude's default, the architect's review of R2.2d: exit speed by batted-ball type): 0.8, was 1.0: a ball met
                        // under the center loses less than one met over it again, so fly balls and pop-ups come off harder than grounders (seeds
                        // 1-3, every ball in play, by launch-angle band under 10 / 10-25 / 25-50 / over 50: 87.3 / 92.1 / 89.6 / 77.7 -> about
                        // 88.1 / 92.5 / 91.1 / 80.5 mph [MLB 2024-2026 86.5 / 93.4 / 90.0 / 82.0]), the home runs held on the launch side
@@ -788,7 +788,7 @@
     },
     evSd: 2.5,         // exit-speed noise, mph (step 1.5, was 2.5: a swing's own bat speed carries most of the spread; Session 21: 2.5
                        // again, with chaseOff the exit speeds' 10th-90th percentiles 68 / 82 / 93 / 99 / 103.5 [69 / 80.5 / 91.5 / 99 / 104.5])
-    attack: 12.25,     // R2.2d2 (Claude's default with offUnder; the architect's review: home runs near 1.15): 12.25, was 14.5: the plane
+    attack: 14.076,    // R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 12.25 to R2.3d1's re-fit at share 1 (15.90; tools/lib/audit/d1/shift.json). R2.2d2 (Claude's default with offUnder; the architect's review: home runs near 1.15): 12.25, was 14.5: the plane
                        // lower holds the home runs once fly balls come off harder (seeds 1-3 about 1.17 a team-game with launchCurveUnder and
                        // PIT.soft [1.07-1.21]); the league's median launch angle 13.0 -> about 11.6 [MLB 2024 13] and ground balls 44.8 ->
                        // about 47.1% of balls in play [MLB 2024-2026 43.8]. R2.2d (Claude's default, with launchCurve and heightLA): 14.5, was 15.8: the hitters' mean launch angle 13.9 -> about 12.8
@@ -801,12 +801,12 @@
                        // degrees 44.6%, 10-25 22.3, 25-50 22.3, over 50 10.8; 10th / 50th / 90th percentiles -22 / 13 / 51): the
                        // engine's had 41.2 / 23.8 / 25.2 / 9.8, too few ground balls and too many fly balls, now 44.4 / 22.3 / 22.9 /
                        // 10.4
-    launchCurveUnder: 1.05, // R2.2d2 (Claude's default, the architect's review: an asymmetric curve): the curve for a ball met under the
+    launchCurveUnder: 0.6082, // R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 1.05 to R2.3d1's re-fit at share 1 (0.166; tools/lib/audit/d1/shift.json). R2.2d2 (Claude's default, the architect's review: an asymmetric curve): the curve for a ball met under the
                        // center (offLA < 0) in place of launchCurve; see launchCurve. Unset, launchCurve serves both sides.
-    launchBase: 0.75,  // share of the hitter's launch noise (BAT.launchSd) on a dead-center hit, growing to all of it at the glancing
+    launchBase: 0.709, // R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 0.75 to R2.3d1's re-fit at share 1 (0.668; tools/lib/audit/d1/shift.json). share of the hitter's launch noise (BAT.launchSd) on a dead-center hit, growing to all of it at the glancing
                        // edge (Session 23, with SWING.bar: MLB 2024's best-squared balls leave at 10.4 degrees with a spread of 15.5,
                        // the engine's had 14.7 / 18.8, so its hardest balls flew too high and too low)
-    launchCurve: 0.3,  // R2.2d2 (Claude's default; the architect's ruling: the pop-up target is the over-50 deg share, MLB 10.4%): 0.3 over the
+    launchCurve: 0.1756, // R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 0.3 to R2.3d1's re-fit at share 1 (0.051; tools/lib/audit/d1/shift.json). R2.2d2 (Claude's default; the architect's ruling: the pop-up target is the over-50 deg share, MLB 10.4%): 0.3 over the
                        // ball with launchCurveUnder 1.05 under it, was 0.75 both ways. One curve can't raise the over-50 share without widening
                        // each hitter's launch-angle spread (1.0 both ways: over 50 deg about 9.5% but spread 28 -> 30.8 deg [MLB median 28.45],
                        // a target R2.2d set and R2.2d2 holds); a flatter chop over the ball makes room for the pop-ups under it: over 50 deg

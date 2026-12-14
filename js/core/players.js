@@ -135,8 +135,9 @@
     // Infield and outfield both (owner's choice, Session 6: about 1 in 20, mostly bench utility men).
     // Catchers and designated hitters never cross, so the eligible bench men cross more: about 5% of all hitters.
     cross: { regular: 0.01, bench: 0.22, reserve: 0.05 },
-    // The new stored keys without a hook yet (R2.0b; placeholders until R2.4 fits the joint distributions, Claude's default):
-    // independent draws at AVG + sd x a normal, the pitchers' Spin, Extension and Craftiness, and the tendencies (hitters'
+    // The new stored keys drawn on their own (R2.0b; placeholders until R2.4 fits the joint distributions, Claude's default):
+    // independent draws at AVG + sd x a normal, the pitchers' Spin, Extension and Craftiness (Spin and Extension have hooks since
+    // R2.1; only their draw is still independent here; Craftiness has no hook yet), and the tendencies (hitters'
     // Aggressiveness and Swing Path, pitchers' Arm Slot and Zone Intent, all 1-99, 50 the middle).
     inert: ['spin', 'extension', 'craftiness'],
     pitcherTend: ['armSlot', 'zoneIntent']
