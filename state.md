@@ -1809,3 +1809,23 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Ruling 2, AVG and the stars:** AVG fell .252 → .242 (MLB 2024–25 .243–.245): right. The base had been inflated by infield hits. But .300 hitters fell 7 → 2 [5–10] and league K% is 25.0 (MLB 22.1–22.7). Both point at R2.3e's strikeouts: e1 diagnoses the K level and the .300 hitters together.
 - **Unexplained drift moves** (off-speed whiff p50, chase when ahead p95): logged for e1, which reads whiffs anyway.
 - **Order:** d3 → g → f5 → h → e1 → e2 → e3 → the final review.
+
+## 222. R2.3d3: `PIT.soft` by paired replays; the pre-set rule fails at both points, so nothing ships and soft moves to the second half (Dec 14, 2026; branch `claude/r23d3-soft` from `claude/optimistic-rubin-5osy34` at `4cde423`; a Duet thread session, Opus)
+- **Result: nothing ships.** Lift's worth at the soft-1 point is **0.18 / −0.05** runs per MLB SD of mean LA on seeds 1 / 2 [MLB 3.79, 1.86–5.81], so 221's pre-set rule fails on both seeds and HR wasn't needed. **`PIT.soft` 0.89 stays; its retirement moves to the second half with Gate 1** (the d3 row). The code is unchanged from `4cde423`.
+- **Flag for the architect: the shipped point misses too, and by as much.** Today's settings read **0.77 / −0.16**. Paired replays cancel the season's noise, so this is not 221's noisy ladder row: Lift's worth has fallen from R2.2e's 3.1 (state.md 835) to about 0.3. Lift +1 SD *loses* runs on every seed at both points; Ground-ball −1 SD loses runs too, so the hitters' mean launch angle now sits near the runs' peak and both directions cost. This is the owner's choice "Lift slightly better" (sized to MLB) failing, and soft isn't the cause (both points are about equal). 214 item 3 already named the next step if no point passes: refit Swing Path's `pathLA` (or its costs) to MLB's size. That is off this packet's list, so it is only flagged here.
+- **Step 1, the replays** (`tools/swingpath.js --games=2000`, seeds 1 and 2; `tools/lib/audit/d3/swingpath.txt`). The soft-1 point was built in a scratch worktree as `4cde423` plus d2's step 2 (`f2fb39e`: the key, its `sq` factor and comments deleted, `offLoss` 0.272; `collision` 0.2277, share 0.5). Its conflicts were comments only; it was measured, not committed.
+
+| point | seed | Lift +1 SD: runs / 600 PA, ΔLA | Ground-ball −1 SD: runs, ΔLA | runs a degree (two-sided) | **Lift's worth** (× 4.7) | Lift side only (× 4.7) |
+|---|---|---|---|---|---|---|
+| shipped (soft 0.89, `offLoss` 0.34) | 1 | −0.37, +4.57 | −1.87, −4.60 | 0.164 | **0.77*** | −0.38 |
+| shipped | 2 | −1.42, +4.62 | −1.11, −4.62 | −0.034 | **−0.16*** | −1.45 |
+| soft 1 (`offLoss` 0.272) | 1 | −0.56, +4.56 | −0.91, −4.60 | 0.038 | **0.18*** | −0.58 |
+| soft 1 | 2 | −1.12, +4.64 | −1.03, −4.52 | −0.010 | **−0.05*** | −1.13 |
+
+  Target 3.79 [1.86–5.81]; * = outside. 2,000 games each, about 154,000 plate appearances replayed; base mean LA 15.2–15.4; each run 293 s (the four in parallel on 4 cores).
+  - **The unit** (Claude's default reading of R2.2e's, state.md 835): (runs at Lift +1 SD − runs at Ground-ball −1 SD) ÷ (their mean-LA gap) × 4.7°, the MLB SD of hitters' mean LA that `swingpath.js`'s header uses (835's 0.67 a degree → 3.1). The Lift side alone (+1 SD against 0) is shown too; it fails by more, so the verdict doesn't hang on the reading.
+  - Aggressiveness, read on the same replays (no target here): +1 SD −0.53 / −1.10 runs (shipped), −1.23 / −0.99 (soft 1); −1 SD +0.86 to +0.99 everywhere.
+- **Gates:** no engine change, so the seasons, the ladders, `gametest.js` and the drift guard weren't re-run (Claude's default: they would read `4cde423`, which 221 already re-ran). `test.js` on this branch: **278 passed**. The browser checks are the architect's (Duet has no browser).
+- **Tests changed:** none.
+- **Decisions (Claude's defaults):** the unit above; the soft-1 point built from `f2fb39e` rather than re-typed; no season runs once the Lift test failed (the rule needs both).
+- **Hand-off:** waiting on the architect's review. Open: (1) Lift's worth is about 0.3 at today's settings, far under MLB's 1.86–5.81: the Swing Path refit (`pathLA`, `pathSd`) needs a slot, since 221's order (g → f5 → h → e1–e3) has none; (2) `PIT.soft` 0.89 goes to the second half with Gate 1. Next per 221: R2.3g.
