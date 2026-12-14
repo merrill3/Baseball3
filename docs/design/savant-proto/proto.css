@@ -1,0 +1,43 @@
+/* The Savant prototypes' shared look (design only): the game's paper tokens (css/style.css, B3.color.PAPER), light and dark
+   following the device (or ?scheme=light|dark), the pitch types' colors from css/library-pages.css. Claude's defaults. */
+:root {
+  --paper: #f5f3ee; --paper2: #ebe8e0; --card: #fcfbf8; --ink: #191b1f; --soft: #585c65; --line: #d9d5cb;
+  --accent: #1f5f9e; --accent-ink: #ffffff; --track: #e4e0d6; --zone: #191b1f; --plate: #fcfbf8;
+  --pc-FF: #d4503e; --pc-SI: #e0892b; --pc-FC: #9b6b3c; --pc-SL: #3a8bd6; --pc-CU: #7d62d4; --pc-CH: #2f9e68; --pc-FS: #1a9ea3;
+  --ride: #d4503e; --break: #3a8bd6; --gyro: #9a978f; --reach: rgba(31, 95, 158, 0.16);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not(.light) { --paper: #131518; --paper2: #1f2227; --card: #1a1d21; --ink: #e9e7e2; --soft: #a0a4ab;
+  --line: #30343a; --accent: #8ab8e6; --accent-ink: #0d1520; --track: #2a2e34; --zone: #e9e7e2; --plate: #2a2e34; --gyro: #6c6f75;
+  --reach: rgba(138, 184, 230, 0.2); color-scheme: dark; } }
+:root.dark { --paper: #131518; --paper2: #1f2227; --card: #1a1d21; --ink: #e9e7e2; --soft: #a0a4ab; --line: #30343a; --accent: #8ab8e6;
+  --accent-ink: #0d1520; --track: #2a2e34; --zone: #e9e7e2; --plate: #2a2e34; --gyro: #6c6f75; --reach: rgba(138, 184, 230, 0.2); color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); overflow-x: hidden; }
+body { padding: 16px; display: flex; justify-content: center; }
+.tab { font-variant-numeric: tabular-nums; }
+.page { width: 100%; max-width: 980px; display: flex; flex-direction: column; gap: 12px; }
+.proto-note { font-size: 12px; color: var(--soft); margin: 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.who h1 { margin: 0; font-size: 18px; }
+.who .sub { font-size: 13px; color: var(--soft); }
+.pick { display: flex; gap: 6px; align-items: center; }
+select, button { font: inherit; color: var(--ink); }
+select { font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); max-width: 220px; }
+.btn { font-size: 14px; min-height: 36px; min-width: 36px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); cursor: pointer; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 7px 12px; min-height: 36px; font-size: 14px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; min-height: 36px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); font-size: 13px; cursor: pointer; }
+.chip[aria-pressed="false"] { opacity: 0.45; }
+.chip[aria-pressed="true"] { border-color: var(--ink); }
+.chip .n { color: var(--soft); }
+.mark { width: 14px; height: 14px; flex: none; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--soft); margin: 0 0 8px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 720px) { body { padding: 10px; } .grid2 { grid-template-columns: 1fr; } }

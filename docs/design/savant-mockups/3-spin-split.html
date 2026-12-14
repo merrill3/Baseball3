@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diamond Dash — Pitch Spin Split &amp; 3D Spin Axis Telemetry</title>
+  <style>
+    :root {
+      --bg-page: #121212;
+      --bg-surface: #191B1F;
+      --bg-stage: #14161A;
+      --bg-track: #23262D;
+      --bg-hover: #242830;
+
+      --border: #2A2E37;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+
+      --text-primary: #EDEFF2;
+      --text-secondary: #9BA3B0;
+      --text-muted: #6D7584;
+
+      --accent: #8BE0F2;
+      --accent-soft: rgba(139, 224, 242, 0.11);
+      --accent-row-tint: rgba(139, 224, 242, 0.07);
+      --accent-border: rgba(139, 224, 242, 0.38);
+
+      --spin-ride: #E0645C;
+      --spin-break: #4EA8DE;
+      --spin-gyro-bg: #3A404D;
+      --spin-gyro-hatch: repeating-linear-gradient(
+        -45deg,
+        #3A404D 0px,
+        #3A404D 4px,
+        #2D323D 4px,
+        #2D323D 8px
+      );
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 20px 16px 28px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 900px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .player-identity {
+      padding-left: 10px;
+      border-left: 2px solid var(--accent);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .player-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-track);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      min-height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .seg-btn:hover { color: var(--text-primary); }
+
+    .seg-btn.is-active {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .seg-btn--sm { font-size: 11px; padding: 3px 8px; min-height: 28px; }
+
+    .seg-btn:focus-visible,
+    .pitch-row:focus-visible,
+    .lab-toggle-btn:focus-visible,
+    .lab-reset-btn:focus-visible,
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.98fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .rows-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      flex-wrap: wrap;
+      padding: 7px 10px;
+      background-color: var(--bg-stage);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .legend-items { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .legend-item strong { color: var(--text-primary); font-weight: 600; }
+
+    .swatch-sq { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+    .swatch-ride { background-color: var(--spin-ride); }
+    .swatch-break { background-color: var(--spin-break); }
+    .swatch-gyro { background: var(--spin-gyro-hatch); border: 1px solid #4A5263; }
+
+    .rows-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 10px 0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .rows-header-metrics { display: flex; align-items: center; gap: 12px; }
+    .col-velo { width: 64px; text-align: right; }
+    .col-rpm { width: 72px; text-align: right; }
+
+    .pitch-rows-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .pitch-row {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+      background-color: transparent;
+      border: 1px solid var(--border);
+      border-left: 2px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .pitch-row:hover { background-color: var(--bg-hover); }
+
+    .pitch-row.is-selected {
+      background-color: var(--accent-row-tint);
+      border-color: var(--border);
+      border-left-color: var(--accent);
+    }
+
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .row-title-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .pitch-color-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+
+    .pitch-code-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background-color: var(--bg-track);
+      border: 1px solid var(--border);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .pitch-row.is-selected .pitch-code-tag {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background-color: var(--accent-soft);
+    }
+
+    .pitch-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .micro-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: var(--bg-track);
+      padding: 1px 5px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .micro-tag--lab {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .row-metrics { display: flex; align-items: baseline; gap: 12px; flex-shrink: 0; }
+    .metric-velo { width: 64px; text-align: right; font-size: 13px; font-weight: 700; color: var(--text-primary); white-space: nowrap; }
+    .metric-rpm { width: 72px; text-align: right; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+    .unit-muted { font-size: 10.5px; font-weight: 500; color: var(--text-muted); }
+
+    .stacked-bar {
+      width: 100%;
+      height: 20px;
+      display: flex;
+      gap: 1px;
+      background-color: var(--bg-surface);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .bar-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 700;
+      user-select: none;
+      transition: width 160ms ease;
+    }
+
+    .bar-seg--ride { background-color: var(--spin-ride); color: #F7F9FC; }
+    .bar-seg--break { background-color: var(--spin-break); color: #0F1720; }
+    .bar-seg--gyro { background: var(--spin-gyro-hatch); color: #CED5E0; }
+
+    .row-readout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      line-height: 1.25;
+    }
+
+    .readout-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .readout-cell strong { color: var(--text-primary); font-weight: 600; }
+    .dot-mini { width: 7px; height: 7px; border-radius: 1.5px; flex-shrink: 0; }
+    .active-eff { font-size: 11px; font-weight: 600; color: var(--text-secondary); text-align: right; white-space: nowrap; }
+    .active-eff strong { color: var(--text-primary); font-weight: 700; }
+
+    .telemetry-panel {
+      background-color: var(--bg-stage);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .telemetry-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .selected-pitch-title { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .selected-pitch-name { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--text-primary); white-space: nowrap; }
+    .selected-pitch-code { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.05em; }
+    .toolbar-controls { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      height: 248px;
+      background-color: #111317;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    canvas#spinCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    canvas#spinCanvas.is-dragging { cursor: grabbing; }
+
+    .stage-controls-bottom {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .stage-caption {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: rgba(17, 19, 23, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 3px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .stage-drag-hint {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: rgba(17, 19, 23, 0.78);
+      padding: 3px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+      transition: opacity 220ms ease;
+    }
+
+    .stage-drag-hint.is-faded { opacity: 0; }
+
+    .playback-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grip-readout { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+    .grip-readout strong { color: var(--text-primary); font-weight: 600; }
+
+    .physics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .physics-cell {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .physics-label { font-size: 10.5px; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+    .physics-val { font-size: 13px; font-weight: 700; color: var(--text-primary); text-align: right; white-space: nowrap; }
+    .scouting-note { margin: 0; font-size: 11.5px; line-height: 1.4; color: var(--text-secondary); }
+
+    .lab-toggle-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-track);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+    }
+
+    .lab-toggle-btn:hover { border-color: var(--accent-border); }
+
+    .lab-toggle-btn.is-open {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .lab-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .lab-drawer.is-open { display: flex; }
+
+    .slider-group { display: flex; flex-direction: column; gap: 4px; }
+    .slider-head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; }
+    .slider-label { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-weight: 600; }
+    .slider-val { color: var(--text-primary); font-weight: 700; text-align: right; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 2px;
+      background-color: var(--bg-track);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      background-color: var(--accent);
+      border: 1px solid #14161A;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      background-color: var(--accent);
+      border: 1px solid #14161A;
+      cursor: pointer;
+    }
+
+    .lab-toggles-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .lab-reset-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background-color: var(--bg-track);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      min-height: 30px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color 120ms ease, border-color 120ms ease;
+    }
+
+    .lab-reset-btn:hover { color: var(--text-primary); border-color: var(--accent-border); }
+
+    @media (max-width: 820px) {
+      body { padding: 0; background-color: var(--bg-surface); }
+      .sheet-card { max-width: none; border-radius: 0; border: none; padding: 14px 12px 20px; gap: 12px; }
+      .main-grid { grid-template-columns: 1fr; gap: 14px; }
+      .canvas-stage { height: 224px; }
+    }
+
+    @media (max-width: 440px) {
+      .player-name { font-size: 16px; }
+      .player-subtitle { font-size: 11px; }
+      .seg-btn { font-size: 11px; padding: 4px 9px; }
+      .pitch-row { padding: 9px 10px; }
+      .col-velo, .metric-velo { width: 56px; font-size: 12.5px; }
+      .col-rpm, .metric-rpm { width: 64px; font-size: 12px; }
+      .row-metrics, .rows-header-metrics { gap: 8px; }
+      .row-readout { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 6px; font-size: 10.5px; }
+      .active-eff { grid-column: 1 / -1; text-align: left; color: var(--text-muted); }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet-card" aria-label="Diamond Dash pitch spin split and 3D spin axis telemetry">
+    <header class="sheet-header">
+      <div class="player-identity">
+        <h1 class="player-name" id="pitcherName"></h1>
+        <div class="player-subtitle" id="pitcherSubtitle"></div>
+      </div>
+      <div class="segmented" id="pitcherSwitcher" role="group" aria-label="Switch sample pitcher"></div>
+    </header>
+
+    <div class="main-grid">
+      <section class="rows-column" aria-label="Pitch arsenal spin split">
+        <div class="legend-bar" aria-label="Spin component legend">
+          <div class="legend-items">
+            <span class="legend-item"><span class="swatch-sq swatch-ride" aria-hidden="true"></span><strong>↑ Ride</strong></span>
+            <span class="legend-item"><span class="swatch-sq swatch-break" aria-hidden="true"></span><strong>↔ Break</strong></span>
+            <span class="legend-item"><span class="swatch-sq swatch-gyro" aria-hidden="true"></span><strong>◎ Gyro</strong><span>(inert)</span></span>
+          </div>
+          <span>Ride + Break = Active Spin</span>
+        </div>
+
+        <div class="rows-header" aria-hidden="true">
+          <span>Pitch Arsenal</span>
+          <div class="rows-header-metrics">
+            <span class="col-velo">Speed</span>
+            <span class="col-rpm">Spin</span>
+          </div>
+        </div>
+
+        <div class="pitch-rows-list" id="pitchRowsList" role="listbox" aria-label="Select a pitch to inspect spin axis"></div>
+      </section>
+
+      <aside class="telemetry-panel" aria-label="Live 3D baseball spin axis telemetry and Spin Lab">
+        <div class="telemetry-toolbar">
+          <div class="selected-pitch-title">
+            <span class="pitch-color-dot" id="selPitchDot" aria-hidden="true"></span>
+            <h2 class="selected-pitch-name" id="selPitchName"></h2>
+            <span class="selected-pitch-code" id="selPitchCode"></span>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="segmented" role="group" aria-label="Camera angle">
+              <button type="button" class="seg-btn seg-btn--sm is-active" data-cam="catcher" aria-pressed="true">Catcher</button>
+              <button type="button" class="seg-btn seg-btn--sm" data-cam="side" aria-pressed="false">Side</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-stage" id="canvasStage">
+          <canvas id="spinCanvas" aria-label="Live 3D baseball seam rotation and spin axis"></canvas>
+          <div class="stage-controls-bottom">
+            <span class="stage-caption tabular" id="stageCaption"></span>
+            <span class="stage-drag-hint" id="stageDragHint">Drag to inspect</span>
+          </div>
+        </div>
+
+        <div class="playback-row">
+          <span class="grip-readout">Grip: <strong id="gripReadout"></strong></span>
+          <div class="segmented" role="group" aria-label="Animation playback speed">
+            <button type="button" class="seg-btn seg-btn--sm is-active" data-speed="1" aria-pressed="true">1x</button>
+            <button type="button" class="seg-btn seg-btn--sm" data-speed="0.25" aria-pressed="false">0.25x</button>
+            <button type="button" class="seg-btn seg-btn--sm" data-speed="0" aria-pressed="false">Pause</button>
+          </div>
+        </div>
+
+        <div class="physics-grid tabular" id="physicsGrid"></div>
+        <p class="scouting-note" id="scoutingNote"></p>
+
+        <button type="button" class="lab-toggle-btn" id="btnLabToggle" aria-expanded="false" aria-controls="labDrawer">
+          <span>Test Spin Mix (Spin Lab)</span>
+          <span id="labToggleChevron" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="lab-drawer" id="labDrawer">
+          <div class="slider-group">
+            <div class="slider-head">
+              <label class="slider-label" for="sliderRide">
+                <span class="swatch-sq swatch-ride" aria-hidden="true"></span>
+                <span id="labelSliderRide">Ride % (Backspin)</span>
+              </label>
+              <span class="slider-val tabular" id="valSliderRide"></span>
+            </div>
+            <input type="range" id="sliderRide" min="0" max="100" step="1" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label class="slider-label" for="sliderBreak">
+                <span class="swatch-sq swatch-break" aria-hidden="true"></span>
+                <span>Break % (Sidespin)</span>
+              </label>
+              <span class="slider-val tabular" id="valSliderBreak"></span>
+            </div>
+            <input type="range" id="sliderBreak" min="0" max="100" step="1" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label class="slider-label" for="sliderGyro">
+                <span class="swatch-sq swatch-gyro" aria-hidden="true"></span>
+                <span>Gyro % (Inert)</span>
+              </label>
+              <span class="slider-val tabular" id="valSliderGyro"></span>
+            </div>
+            <input type="range" id="sliderGyro" min="0" max="100" step="1" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label class="slider-label" for="sliderRpm"><span>Spin Rate</span></label>
+              <span class="slider-val tabular" id="valSliderRpm"></span>
+            </div>
+            <input type="range" id="sliderRpm" min="1400" max="3200" step="10" />
+          </div>
+
+          <div class="lab-toggles-row">
+            <div class="segmented" role="group" aria-label="Vertical spin direction">
+              <button type="button" class="seg-btn seg-btn--sm" data-vert="1" aria-pressed="true">Backspin</button>
+              <button type="button" class="seg-btn seg-btn--sm" data-vert="-1" aria-pressed="false">Topspin</button>
+            </div>
+
+            <div class="segmented" role="group" aria-label="Seam grip orientation">
+              <button type="button" class="seg-btn seg-btn--sm" data-grip="4-seam" aria-pressed="true">4-Seam</button>
+              <button type="button" class="seg-btn seg-btn--sm" data-grip="2-seam" aria-pressed="false">2-Seam</button>
+            </div>
+
+            <button type="button" class="lab-reset-btn" id="btnLabReset">Reset Pitch</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const PITCH_COLORS = {
+      FF: "#E05A5A",
+      SI: "#E28743",
+      FC: "#C084FC",
+      ST: "#E0B24C",
+      CU: "#5B9BD5"
+    };
+
+    const GRIP_LABELS = {
+      "4-seam": "4-Seam",
+      "2-seam": "2-Seam",
+      "gyro-cut": "Gyro-Cut",
+      "tilted-seam": "Tilted-Seam",
+      "4-seam-curve": "4-Seam Curve"
+    };
+
+    const DATA = {
+      pitchers: [
+        {
+          id: "lind", name: "Maren Lind", shortName: "Maren Lind", role: "Starter", handedness: "RHP", club: "Harbor City",
+          pitches: [
+            { code: "FF", name: "Four-Seam", mph: 96.2, rpm: 2410, ride: 86, break: 9, gyro: 5, vertDir: 1, breakSide: "arm", grip: "4-seam", note: "High-efficiency backspin carries above the barrel plane." },
+            { code: "SI", name: "Sinker", mph: 94.8, rpm: 2140, ride: 46, break: 44, gyro: 10, vertDir: 1, breakSide: "arm", grip: "2-seam", note: "Balanced vertical lift and arm-side run drive ground-ball contact." },
+            { code: "FC", name: "Cutter", mph: 90.1, rpm: 2460, ride: 32, break: 20, gyro: 48, vertDir: 1, breakSide: "glove", grip: "gyro-cut", note: "Heavy gyro component trims Magnus lift for tight late glove-side cut." },
+            { code: "ST", name: "Sweeper", mph: 83.4, rpm: 2680, ride: 14, break: 58, gyro: 28, vertDir: 1, breakSide: "glove", grip: "tilted-seam", note: "Dominant horizontal sidespin sweeps across the outer third." },
+            { code: "CU", name: "Curveball", mph: 79.6, rpm: 2740, ride: 68, break: 18, gyro: 14, vertDir: -1, breakSide: "glove", grip: "4-seam-curve", note: "Steep topspin converts active vertical spin into sharp downward drop." }
+          ]
+        },
+        {
+          id: "vega", name: "Tomas Vega", shortName: "Tomas Vega", role: "Starter", handedness: "LHP", club: "Ridgeway",
+          pitches: [
+            { code: "FF", name: "Four-Seam", mph: 94.4, rpm: 2320, ride: 84, break: 11, gyro: 5, vertDir: 1, breakSide: "arm", grip: "4-seam", note: "True backspin axis holds plane at the top of the strike zone." },
+            { code: "SI", name: "Sinker", mph: 92.9, rpm: 2060, ride: 42, break: 48, gyro: 10, vertDir: 1, breakSide: "arm", grip: "2-seam", note: "Low-slot two-seam tilt converts active spin into heavy arm-side run." },
+            { code: "FC", name: "Cutter", mph: 88.7, rpm: 2390, ride: 28, break: 22, gyro: 50, vertDir: 1, breakSide: "glove", grip: "gyro-cut", note: "Half-gyro bullet profile bridges fastball plane and breaking shape." },
+            { code: "ST", name: "Sweeper", mph: 81.8, rpm: 2610, ride: 16, break: 54, gyro: 30, vertDir: 1, breakSide: "glove", grip: "tilted-seam", note: "Wide horizontal sidespin pairs with moderate gyro for late bite." },
+            { code: "CU", name: "Curveball", mph: 77.9, rpm: 2690, ride: 72, break: 15, gyro: 13, vertDir: -1, breakSide: "glove", grip: "4-seam-curve", note: "High-efficiency topspin creates steep vertical separation off the fastball." }
+          ]
+        }
+      ]
+    };
+
+    const SEAM_C = 0.22;
+    const DENSE_STEPS = 1440;
+    const CENTERLINE_COUNT = 360;
+    const STITCH_COUNT = 108;
+
+    function norm3(v) {
+      const len = Math.hypot(v.x, v.y, v.z) || 1;
+      return { x: v.x / len, y: v.y / len, z: v.z / len };
+    }
+
+    function cross3(a, b) {
+      return { x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x };
+    }
+
+    function evalRawSeam(t) {
+      const c = SEAM_C;
+      const k = 2 * Math.sqrt(c * (1 - c));
+      return norm3({
+        x: (1 - c) * Math.cos(t) - c * Math.cos(3 * t),
+        y: (1 - c) * Math.sin(t) + c * Math.sin(3 * t),
+        z: k * Math.cos(2 * t)
+      });
+    }
+
+    const SEAM_CENTERLINE = [];
+    const SEAM_STITCHES = [];
+
+    (function buildExactBaseballGeometry() {
+      const dense = new Array(DENSE_STEPS + 1);
+      const cumLen = new Float64Array(DENSE_STEPS + 1);
+      dense[0] = evalRawSeam(0);
+      cumLen[0] = 0;
+
+      for (let i = 1; i <= DENSE_STEPS; i++) {
+        const t = (i / DENSE_STEPS) * Math.PI * 2;
+        const p = evalRawSeam(t);
+        dense[i] = p;
+        const prev = dense[i - 1];
+        cumLen[i] = cumLen[i - 1] + Math.hypot(p.x - prev.x, p.y - prev.y, p.z - prev.z);
+      }
+
+      const totalLen = cumLen[DENSE_STEPS];
+
+      function sampleAtArcLen(s) {
+        const target = ((s % totalLen) + totalLen) % totalLen;
+        let lo = 0, hi = DENSE_STEPS;
+        while (lo + 1 < hi) {
+          const mid = (lo + hi) >> 1;
+          if (cumLen[mid] <= target) lo = mid;
+          else hi = mid;
+        }
+        const segLen = cumLen[hi] - cumLen[lo] || 1e-9;
+        const u = (target - cumLen[lo]) / segLen;
+        const a = dense[lo], b = dense[hi];
+        return norm3({ x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, z: a.z + (b.z - a.z) * u });
+      }
+
+      for (let i = 0; i < CENTERLINE_COUNT; i++) {
+        SEAM_CENTERLINE.push(sampleAtArcLen((i / CENTERLINE_COUNT) * totalLen));
+      }
+
+      const halfWidth = 0.044, chevronBack = 0.022, chevronTip = 0.026;
+      const ds = totalLen / 720;
+
+      for (let i = 0; i < STITCH_COUNT; i++) {
+        const s = (i / STITCH_COUNT) * totalLen;
+        const P = sampleAtArcLen(s);
+        const Pprev = sampleAtArcLen(s - ds);
+        const Pnext = sampleAtArcLen(s + ds);
+
+        const T = norm3({ x: Pnext.x - Pprev.x, y: Pnext.y - Pprev.y, z: Pnext.z - Pprev.z });
+        const B = norm3(cross3(P, T));
+
+        const pLeft = norm3({ x: P.x + B.x * halfWidth - T.x * chevronBack, y: P.y + B.y * halfWidth - T.y * chevronBack, z: P.z + B.z * halfWidth - T.z * chevronBack });
+        const pRight = norm3({ x: P.x - B.x * halfWidth - T.x * chevronBack, y: P.y - B.y * halfWidth - T.y * chevronBack, z: P.z - B.z * halfWidth - T.z * chevronBack });
+        const pMid = norm3({ x: P.x + T.x * chevronTip, y: P.y + T.y * chevronTip, z: P.z + T.z * chevronTip });
+
+        SEAM_STITCHES.push({ pLeft, pRight, pMid, center: P });
+      }
+    })();
+
+    function rotX(v, a) { const c = Math.cos(a), s = Math.sin(a); return { x: v.x, y: v.y * c - v.z * s, z: v.y * s + v.z * c }; }
+    function rotY(v, a) { const c = Math.cos(a), s = Math.sin(a); return { x: v.x * c + v.z * s, y: v.y, z: -v.x * s + v.z * c }; }
+    function rotZ(v, a) { const c = Math.cos(a), s = Math.sin(a); return { x: v.x * c - v.y * s, y: v.x * s + v.y * c, z: v.z }; }
+
+    function applyGripOrientation(v, grip) {
+      switch (grip) {
+        case "2-seam": return rotZ(rotY(v, Math.PI * 0.5), Math.PI * 0.25);
+        case "gyro-cut": return rotX(rotY(v, 0.55), 0.35);
+        case "tilted-seam": return rotZ(rotX(v, 0.65), 0.48);
+        case "4-seam-curve": return rotY(rotX(v, Math.PI * 0.25), 0.22);
+        case "4-seam":
+        default: return rotX(v, Math.PI * 0.5);
+      }
+    }
+
+    function rotateRodrigues(v, k, theta) {
+      const c = Math.cos(theta), s = Math.sin(theta);
+      const dot = k.x * v.x + k.y * v.y + k.z * v.z;
+      const cx = k.y * v.z - k.z * v.y;
+      const cy = k.z * v.x - k.x * v.z;
+      const cz = k.x * v.y - k.y * v.x;
+      return {
+        x: v.x * c + cx * s + k.x * dot * (1 - c),
+        y: v.y * c + cy * s + k.y * dot * (1 - c),
+        z: v.z * c + cz * s + k.z * dot * (1 - c)
+      };
+    }
+
+    function applyCameraOrbit(v, yaw, pitch) { return rotX(rotY(v, yaw), pitch); }
+
+    const state = {
+      pitcherId: DATA.pitchers[0].id,
+      selectedIndex: 0,
+      camPreset: "catcher",
+      camYaw: 0, camPitch: 0,
+      camYawTarget: 0, camPitchTarget: 0,
+      hasDragged: false,
+      playbackSpeed: 1,
+      spinPhase: 0,
+      labOpen: false,
+      labOverrides: new Map()
+    };
+
+    const els = {
+      pitcherName: document.getElementById("pitcherName"),
+      pitcherSubtitle: document.getElementById("pitcherSubtitle"),
+      pitcherSwitcher: document.getElementById("pitcherSwitcher"),
+      pitchRowsList: document.getElementById("pitchRowsList"),
+      selPitchDot: document.getElementById("selPitchDot"),
+      selPitchName: document.getElementById("selPitchName"),
+      selPitchCode: document.getElementById("selPitchCode"),
+      camButtons: Array.from(document.querySelectorAll("[data-cam]")),
+      speedButtons: Array.from(document.querySelectorAll("[data-speed]")),
+      canvasStage: document.getElementById("canvasStage"),
+      canvas: document.getElementById("spinCanvas"),
+      stageCaption: document.getElementById("stageCaption"),
+      stageDragHint: document.getElementById("stageDragHint"),
+      gripReadout: document.getElementById("gripReadout"),
+      physicsGrid: document.getElementById("physicsGrid"),
+      scoutingNote: document.getElementById("scoutingNote"),
+      btnLabToggle: document.getElementById("btnLabToggle"),
+      labToggleChevron: document.getElementById("labToggleChevron"),
+      labDrawer: document.getElementById("labDrawer"),
+      labelSliderRide: document.getElementById("labelSliderRide"),
+      valSliderRide: document.getElementById("valSliderRide"),
+      valSliderBreak: document.getElementById("valSliderBreak"),
+      valSliderGyro: document.getElementById("valSliderGyro"),
+      valSliderRpm: document.getElementById("valSliderRpm"),
+      sliderRide: document.getElementById("sliderRide"),
+      sliderBreak: document.getElementById("sliderBreak"),
+      sliderGyro: document.getElementById("sliderGyro"),
+      sliderRpm: document.getElementById("sliderRpm"),
+      vertButtons: Array.from(document.querySelectorAll("[data-vert]")),
+      gripButtons: Array.from(document.querySelectorAll("[data-grip]")),
+      btnLabReset: document.getElementById("btnLabReset")
+    };
+
+    const ctx = els.canvas.getContext("2d");
+
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function getActivePitcher() { return DATA.pitchers.find((p) => p.id === state.pitcherId) || DATA.pitchers[0]; }
+    function getOverrideKey(pitcherId, code) { return `${pitcherId}:${code}`; }
+
+    function getEffectivePitch(pitcher, basePitch) {
+      const ov = state.labOverrides.get(getOverrideKey(pitcher.id, basePitch.code));
+      const ride = ov ? ov.ride : basePitch.ride;
+      const brk = ov ? ov.break : basePitch.break;
+      const gyro = ov ? ov.gyro : basePitch.gyro;
+      const rpm = ov ? ov.rpm : basePitch.rpm;
+      const vertDir = ov ? ov.vertDir : basePitch.vertDir;
+      const grip = ov ? ov.grip : basePitch.grip;
+
+      const horizSign = pitcher.handedness === "RHP"
+        ? (basePitch.breakSide === "arm" ? -1 : 1)
+        : (basePitch.breakSide === "arm" ? 1 : -1);
+
+      const rpmScale = rpm / 2400;
+      const ivb = Number((vertDir * (ride / 100) * 21.0 * rpmScale).toFixed(1));
+      const hb = Number((horizSign * (brk / 100) * 22.8 * rpmScale).toFixed(1));
+
+      return { ...basePitch, ride, break: brk, gyro, rpm, vertDir, grip, ivb, hb, isModified: Boolean(ov) };
+    }
+
+    function getSelectedPitch() {
+      const pitcher = getActivePitcher();
+      return getEffectivePitch(pitcher, pitcher.pitches[state.selectedIndex] || pitcher.pitches[0]);
+    }
+
+    function normalizeTriple(changedKey, newVal, current) {
+      const target = clamp(Math.round(newVal), 0, 100);
+      const rem = 100 - target;
+      const others = ["ride", "break", "gyro"].filter((k) => k !== changedKey);
+      const sumOthers = current[others[0]] + current[others[1]];
+
+      const raw0 = sumOthers > 0 ? (current[others[0]] / sumOthers) * rem : rem / 2;
+      const raw1 = sumOthers > 0 ? (current[others[1]] / sumOthers) * rem : rem / 2;
+
+      let f0 = Math.floor(raw0), f1 = Math.floor(raw1);
+      const deficit = rem - (f0 + f1);
+      if (deficit > 0) {
+        if (raw0 - f0 >= raw1 - f1) f0 += deficit;
+        else f1 += deficit;
+      }
+
+      return { [changedKey]: target, [others[0]]: f0, [others[1]]: f1 };
+    }
+
+    function computeSpinPhysics(pitcher, pitch) {
+      const horizDir = pitcher.handedness === "RHP"
+        ? (pitch.breakSide === "arm" ? -1 : 1)
+        : (pitch.breakSide === "arm" ? 1 : -1);
+
+      const activePct = pitch.ride + pitch.break;
+      const eff = clamp(activePct / 100, 0, 1);
+      const gyroMag = Math.sqrt(Math.max(0, 1 - eff * eff));
+      const gyroDeg = Math.round((Math.acos(eff) * 180) / Math.PI);
+
+      let wx = 0, wy = 0;
+      if (activePct > 0) {
+        const rx = -pitch.vertDir * pitch.ride;
+        const ry = horizDir * pitch.break;
+        const rLen = Math.hypot(rx, ry) || 1;
+        wx = (rx / rLen) * eff;
+        wy = (ry / rLen) * eff;
+      }
+      const wz = (pitcher.handedness === "RHP" ? 1 : -1) * gyroMag;
+
+      let tiltClock = "Gyro";
+      if (activePct >= 8) {
+        const fx = horizDir * pitch.break;
+        const fy = pitch.vertDir * pitch.ride;
+        let deg = (Math.atan2(fx, fy) * 180) / Math.PI;
+        if (deg < 0) deg += 360;
+        const totalMins = Math.round((deg / 360) * 720 / 15) * 15;
+        let hrs = Math.floor(totalMins / 60) % 12;
+        const mins = totalMins % 60;
+        if (hrs === 0) hrs = 12;
+        tiltClock = `${hrs}:${mins === 0 ? "00" : mins}`;
+      }
+
+      return { omega: norm3({ x: wx, y: wy, z: wz }), activePct, gyroDeg, tiltClock, horizDir };
+    }
+
+    const canvasView = { w: 360, h: 248 };
+
+    function resizeCanvas() {
+      const rect = els.canvasStage.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(220, Math.floor(rect.width));
+      const h = Math.max(180, Math.floor(rect.height));
+      els.canvas.width = Math.round(w * dpr);
+      els.canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvasView.w = w;
+      canvasView.h = h;
+    }
+
+    function drawArrow(x0, y0, x1, y1, color, lineWidth) {
+      const dx = x1 - x0, dy = y1 - y0;
+      const len = Math.hypot(dx, dy);
+      if (len < 7) return;
+      const ux = dx / len, uy = dy / len;
+      const head = Math.min(7.5, len * 0.36);
+
+      ctx.save();
+      ctx.strokeStyle = color; ctx.fillStyle = color;
+      ctx.lineWidth = lineWidth; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - ux * 2, y1 - uy * 2); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x1 - ux * head - uy * (head * 0.52), y1 - uy * head + ux * (head * 0.52));
+      ctx.lineTo(x1 - ux * head + uy * (head * 0.52), y1 - uy * head - ux * (head * 0.52));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawBaseballFrame() {
+      const pitcher = getActivePitcher();
+      const pitch = getSelectedPitch();
+      const phys = computeSpinPhysics(pitcher, pitch);
+
+      const w = canvasView.w, h = canvasView.h;
+      const cx = w * 0.5, cy = h * 0.46;
+      const R = Math.min(w * 0.25, h * 0.32);
+
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.045)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, R + 16, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - R - 26, cy); ctx.lineTo(cx + R + 26, cy);
+      ctx.moveTo(cx, cy - R - 22); ctx.lineTo(cx, cy + R + 22);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.font = "700 10px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillStyle = "#6D7584";
+      ctx.textBaseline = "middle";
+      if (Math.abs(state.camYaw) < Math.PI * 0.25) {
+        ctx.textAlign = "left"; ctx.fillText("3B", 12, cy);
+        ctx.textAlign = "right"; ctx.fillText("1B", w - 12, cy);
+      } else {
+        ctx.textAlign = "left"; ctx.fillText("Mound →", 12, cy);
+        ctx.textAlign = "right"; ctx.fillText("Plate", w - 12, cy);
+      }
+      ctx.restore();
+
+      const axisCam = applyCameraOrbit(phys.omega, state.camYaw, state.camPitch);
+      const poleExt = 1.28;
+      const pPos = { x: cx + axisCam.x * R * poleExt, y: cy - axisCam.y * R * poleExt, z: axisCam.z };
+      const pNeg = { x: cx - axisCam.x * R * poleExt, y: cy + axisCam.y * R * poleExt, z: -axisCam.z };
+      const backPole = pNeg.z <= pPos.z ? pNeg : pPos;
+      const frontPole = pNeg.z <= pPos.z ? pPos : pNeg;
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(139, 224, 242, 0.42)";
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(backPole.x, backPole.y); ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fillStyle = "#D8DDE4";
+      ctx.fill();
+      ctx.clip();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.arc(cx - R * 0.14, cy - R * 0.14, R * 0.96, 0, Math.PI * 2, true);
+      ctx.fillStyle = "rgba(25, 29, 36, 0.13)";
+      ctx.fill("evenodd");
+
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.lineWidth = Math.max(1.2, R * 0.024);
+
+      let prevPt = null;
+      for (let i = 0; i <= CENTERLINE_COUNT; i++) {
+        const base = SEAM_CENTERLINE[i % CENTERLINE_COUNT];
+        const camPt = applyCameraOrbit(
+          rotateRodrigues(applyGripOrientation(base, pitch.grip), phys.omega, state.spinPhase),
+          state.camYaw, state.camPitch
+        );
+        if (camPt.z > -0.02) {
+          const sx = cx + camPt.x * R, sy = cy - camPt.y * R;
+          if (prevPt) {
+            const limbAlpha = clamp((Math.min(prevPt.z, camPt.z) + 0.02) / 0.16, 0, 1);
+            ctx.strokeStyle = `rgba(143, 150, 161, ${(0.72 * limbAlpha).toFixed(3)})`;
+            ctx.beginPath(); ctx.moveTo(prevPt.sx, prevPt.sy); ctx.lineTo(sx, sy); ctx.stroke();
+          }
+          prevPt = { sx, sy, z: camPt.z };
+        } else {
+          prevPt = null;
+        }
+      }
+
+      const threadWidth = Math.max(1.25, R * 0.022);
+      const holeRadius = Math.max(0.9, R * 0.013);
+
+      for (let i = 0; i < STITCH_COUNT; i++) {
+        const st = SEAM_STITCHES[i];
+        const cPt = applyCameraOrbit(
+          rotateRodrigues(applyGripOrientation(st.center, pitch.grip), phys.omega, state.spinPhase),
+          state.camYaw, state.camPitch
+        );
+        if (cPt.z <= 0.01) continue;
+        const alpha = clamp((cPt.z - 0.01) / 0.13, 0, 1);
+
+        const lPt = applyCameraOrbit(rotateRodrigues(applyGripOrientation(st.pLeft, pitch.grip), phys.omega, state.spinPhase), state.camYaw, state.camPitch);
+        const rPt = applyCameraOrbit(rotateRodrigues(applyGripOrientation(st.pRight, pitch.grip), phys.omega, state.spinPhase), state.camYaw, state.camPitch);
+        const mPt = applyCameraOrbit(rotateRodrigues(applyGripOrientation(st.pMid, pitch.grip), phys.omega, state.spinPhase), state.camYaw, state.camPitch);
+
+        const lx = cx + lPt.x * R, ly = cy - lPt.y * R;
+        const rx = cx + rPt.x * R, ry = cy - rPt.y * R;
+        const mx = cx + mPt.x * R, my = cy - mPt.y * R;
+
+        if (cPt.z > 0.15) {
+          ctx.fillStyle = `rgba(38, 42, 50, ${(0.52 * alpha).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(lx, ly, holeRadius, 0, Math.PI * 2);
+          ctx.arc(rx, ry, holeRadius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.strokeStyle = `rgba(201, 59, 59, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = threadWidth;
+        ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(mx, my); ctx.lineTo(rx, ry); ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.lineWidth = 1.6; ctx.strokeStyle = "#14161A"; ctx.stroke();
+      ctx.restore();
+
+      const surfaceExit = { x: cx + axisCam.x * R, y: cy - axisCam.y * R };
+      ctx.save();
+      ctx.strokeStyle = "#8BE0F2"; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(surfaceExit.x, surfaceExit.y); ctx.lineTo(frontPole.x, frontPole.y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(frontPole.x, frontPole.y, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = "#111317"; ctx.fill(); ctx.lineWidth = 1.7; ctx.strokeStyle = "#8BE0F2"; ctx.stroke();
+      ctx.restore();
+
+      const maxVec = Math.min(44, R * 0.78);
+      const rideLen = (pitch.ride / 100) * maxVec;
+      const breakLen = (pitch.break / 100) * maxVec;
+
+      if (rideLen >= 7) {
+        const vy0 = cy - pitch.vertDir * (R + 6);
+        drawArrow(cx, vy0, cx, vy0 - pitch.vertDir * rideLen, "#E0645C", 2.2);
+      }
+
+      const bxLen = breakLen * Math.abs(Math.cos(state.camYaw));
+      if (bxLen >= 7) {
+        const bx0 = cx + phys.horizDir * (R + 6);
+        drawArrow(bx0, cy, bx0 + phys.horizDir * bxLen, cy, "#4EA8DE", 2.2);
+      }
+    }
+
+    function renderHeader() {
+      const pitcher = getActivePitcher();
+      els.pitcherName.textContent = pitcher.name;
+      els.pitcherSubtitle.textContent = `${pitcher.handedness} · ${pitcher.role} · ${pitcher.club}`;
+
+      els.pitcherSwitcher.innerHTML = "";
+      DATA.pitchers.forEach((p) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = p.id === state.pitcherId;
+        btn.className = `seg-btn${active ? " is-active" : ""}`;
+        btn.textContent = p.shortName;
+        btn.setAttribute("aria-pressed", String(active));
+        btn.addEventListener("click", () => {
+          if (state.pitcherId === p.id) return;
+          state.pitcherId = p.id;
+          state.selectedIndex = 0;
+          renderAll();
+        });
+        els.pitcherSwitcher.appendChild(btn);
+      });
+    }
+
+    function renderPitchRows() {
+      const pitcher = getActivePitcher();
+      els.pitchRowsList.innerHTML = "";
+
+      pitcher.pitches.forEach((basePitch, idx) => {
+        const pitch = getEffectivePitch(pitcher, basePitch);
+        const isSelected = idx === state.selectedIndex;
+        const activePct = pitch.ride + pitch.break;
+        const isDrop = pitch.vertDir < 0;
+        const rideWord = isDrop ? "Drop" : "Ride";
+        const rideArrow = isDrop ? "↓" : "↑";
+        const pColor = PITCH_COLORS[pitch.code] || "#8BE0F2";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pitch-row${isSelected ? " is-selected" : ""}`;
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", String(isSelected));
+        btn.setAttribute("aria-label", `${pitch.name}, ${pitch.mph.toFixed(1)} mph, ${pitch.rpm} rpm. ${pitch.ride}% ${rideWord}, ${pitch.break}% Break, ${pitch.gyro}% Gyro.`);
+
+        btn.innerHTML = `
+          <div class="row-top">
+            <div class="row-title-wrap">
+              <span class="pitch-color-dot" style="background:${pColor}" aria-hidden="true"></span>
+              <span class="pitch-code-tag">${pitch.code}</span>
+              <span class="pitch-name">${pitch.name}</span>
+              ${isDrop ? `<span class="micro-tag">↓ topspin</span>` : ""}
+              ${pitch.isModified ? `<span class="micro-tag micro-tag--lab">Lab</span>` : ""}
+            </div>
+            <div class="row-metrics tabular">
+              <span class="metric-velo">${pitch.mph.toFixed(1)} <span class="unit-muted">mph</span></span>
+              <span class="metric-rpm">${pitch.rpm.toLocaleString()} <span class="unit-muted">rpm</span></span>
+            </div>
+          </div>
+
+          <div class="stacked-bar tabular" aria-hidden="true">
+            <div class="bar-seg bar-seg--ride" style="width:${pitch.ride}%;">${pitch.ride >= 14 ? `${pitch.ride}%` : ""}</div>
+            <div class="bar-seg bar-seg--break" style="width:${pitch.break}%;">${pitch.break >= 14 ? `${pitch.break}%` : ""}</div>
+            <div class="bar-seg bar-seg--gyro" style="width:${pitch.gyro}%;">${pitch.gyro >= 14 ? `${pitch.gyro}%` : ""}</div>
+          </div>
+
+          <div class="row-readout tabular">
+            <span class="readout-cell"><span class="dot-mini swatch-ride" aria-hidden="true"></span><span>${rideArrow} <strong>${pitch.ride}%</strong> ${rideWord}</span></span>
+            <span class="readout-cell"><span class="dot-mini swatch-break" aria-hidden="true"></span><span>↔ <strong>${pitch.break}%</strong> Break</span></span>
+            <span class="readout-cell"><span class="dot-mini swatch-gyro" aria-hidden="true"></span><span>◎ <strong>${pitch.gyro}%</strong> Gyro</span></span>
+            <span class="active-eff"><strong>${activePct}%</strong> active</span>
+          </div>
+        `;
+
+        btn.addEventListener("click", () => { state.selectedIndex = idx; renderAll(); });
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            state.selectedIndex = (idx + 1) % pitcher.pitches.length;
+            renderAll();
+            els.pitchRowsList.children[state.selectedIndex]?.focus();
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            state.selectedIndex = (idx - 1 + pitcher.pitches.length) % pitcher.pitches.length;
+            renderAll();
+            els.pitchRowsList.children[state.selectedIndex]?.focus();
+          }
+        });
+
+        els.pitchRowsList.appendChild(btn);
+      });
+    }
+
+    function formatSignedInch(val) { return `${val >= 0 ? "+" : ""}${val.toFixed(1)}"`; }
+
+    function renderTelemetryPanel() {
+      const pitcher = getActivePitcher();
+      const pitch = getSelectedPitch();
+      const phys = computeSpinPhysics(pitcher, pitch);
+
+      els.selPitchDot.style.backgroundColor = PITCH_COLORS[pitch.code] || "#8BE0F2";
+      els.selPitchName.textContent = pitch.name;
+      els.selPitchCode.textContent = `· ${pitch.code}`;
+      els.stageCaption.textContent = `Tilt ${phys.tiltClock} · ${phys.gyroDeg}° gyro`;
+      els.gripReadout.textContent = GRIP_LABELS[pitch.grip] || pitch.grip;
+
+      els.physicsGrid.innerHTML = `
+        <div class="physics-cell"><span class="physics-label">Est. IVB</span><span class="physics-val">${formatSignedInch(pitch.ivb)}</span></div>
+        <div class="physics-cell"><span class="physics-label">Est. HB</span><span class="physics-val">${formatSignedInch(pitch.hb)}</span></div>
+        <div class="physics-cell"><span class="physics-label">Spin Eff.</span><span class="physics-val">${phys.activePct}%</span></div>
+        <div class="physics-cell"><span class="physics-label">Tilt Clock</span><span class="physics-val">${phys.tiltClock}</span></div>
+      `;
+
+      els.scoutingNote.textContent = pitch.isModified
+        ? "Spin Lab preview active — movement and spin axis reflect the custom mix."
+        : pitch.note;
+
+      const isDrop = pitch.vertDir < 0;
+      els.labelSliderRide.textContent = isDrop ? "Drop % (Topspin)" : "Ride % (Backspin)";
+      els.sliderRide.value = String(pitch.ride);
+      els.sliderBreak.value = String(pitch.break);
+      els.sliderGyro.value = String(pitch.gyro);
+      els.sliderRpm.value = String(pitch.rpm);
+
+      els.valSliderRide.textContent = `${pitch.ride}%`;
+      els.valSliderBreak.textContent = `${pitch.break}%`;
+      els.valSliderGyro.textContent = `${pitch.gyro}%`;
+      els.valSliderRpm.textContent = `${pitch.rpm.toLocaleString()} rpm`;
+
+      els.vertButtons.forEach((b) => {
+        const active = Number(b.dataset.vert) === pitch.vertDir;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+
+      const activeGripToggle = pitch.grip === "2-seam" ? "2-seam" : "4-seam";
+      els.gripButtons.forEach((b) => {
+        const active = b.dataset.grip === activeGripToggle;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+
+      els.camButtons.forEach((b) => {
+        const active = b.dataset.cam === state.camPreset;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderPitchRows();
+      renderTelemetryPanel();
+      drawBaseballFrame();
+    }
+
+    function saveLabOverride(patch) {
+      const pitcher = getActivePitcher();
+      const current = getSelectedPitch();
+      state.labOverrides.set(getOverrideKey(pitcher.id, current.code), {
+        ride: patch.ride ?? current.ride,
+        break: patch.break ?? current.break,
+        gyro: patch.gyro ?? current.gyro,
+        rpm: patch.rpm ?? current.rpm,
+        vertDir: patch.vertDir ?? current.vertDir,
+        grip: patch.grip ?? current.grip
+      });
+      renderAll();
+    }
+
+    function handleSpinSlider(changedKey, rawVal) {
+      saveLabOverride(normalizeTriple(changedKey, Number(rawVal), getSelectedPitch()));
+    }
+
+    els.sliderRide.addEventListener("input", (e) => handleSpinSlider("ride", e.target.value));
+    els.sliderBreak.addEventListener("input", (e) => handleSpinSlider("break", e.target.value));
+    els.sliderGyro.addEventListener("input", (e) => handleSpinSlider("gyro", e.target.value));
+    els.sliderRpm.addEventListener("input", (e) => saveLabOverride({ rpm: Number(e.target.value) }));
+
+    els.vertButtons.forEach((btn) => btn.addEventListener("click", () => saveLabOverride({ vertDir: Number(btn.dataset.vert) })));
+    els.gripButtons.forEach((btn) => btn.addEventListener("click", () => saveLabOverride({ grip: btn.dataset.grip })));
+
+    els.btnLabReset.addEventListener("click", () => {
+      const pitcher = getActivePitcher();
+      state.labOverrides.delete(getOverrideKey(pitcher.id, pitcher.pitches[state.selectedIndex].code));
+      renderAll();
+    });
+
+    els.btnLabToggle.addEventListener("click", () => {
+      state.labOpen = !state.labOpen;
+      els.labDrawer.classList.toggle("is-open", state.labOpen);
+      els.btnLabToggle.classList.toggle("is-open", state.labOpen);
+      els.btnLabToggle.setAttribute("aria-expanded", String(state.labOpen));
+      els.labToggleChevron.textContent = state.labOpen ? "▴" : "▾";
+    });
+
+    els.camButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.camPreset = btn.dataset.cam;
+        state.camYawTarget = state.camPreset === "side" ? Math.PI * 0.5 : 0;
+        state.camPitchTarget = 0;
+        renderTelemetryPanel();
+      });
+    });
+
+    els.speedButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.playbackSpeed = Number(btn.dataset.speed);
+        els.speedButtons.forEach((b) => {
+          const active = Number(b.dataset.speed) === state.playbackSpeed;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+      });
+    });
+
+    let drag = null;
+    els.canvas.addEventListener("pointerdown", (e) => {
+      if (!e.isPrimary) return;
+      drag = { id: e.pointerId, lx: e.clientX, ly: e.clientY };
+      els.canvas.setPointerCapture(e.pointerId);
+      els.canvas.classList.add("is-dragging");
+    });
+
+    els.canvas.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
+      drag.lx = e.clientX; drag.ly = e.clientY;
+      if (!state.hasDragged && (Math.abs(dx) > 1 || Math.abs(dy) > 1)) {
+        state.hasDragged = true;
+        els.stageDragHint.classList.add("is-faded");
+      }
+      state.camPreset = null;
+      state.camYaw += dx * 0.011;
+      state.camPitch = clamp(state.camPitch + dy * 0.011, -1.1, 1.1);
+      state.camYawTarget = state.camYaw;
+      state.camPitchTarget = state.camPitch;
+      renderTelemetryPanel();
+      drawBaseballFrame();
+    });
+
+    function endDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag = null;
+      els.canvas.classList.remove("is-dragging");
+    }
+
+    els.canvas.addEventListener("pointerup", endDrag);
+    els.canvas.addEventListener("pointercancel", endDrag);
+
+    let lastTime = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      let needsDraw = false;
+
+      if (state.playbackSpeed > 0) {
+        const pitch = getSelectedPitch();
+        const omegaVisual = 1.25 * (pitch.rpm / 2400) * state.playbackSpeed;
+        state.spinPhase = (state.spinPhase + omegaVisual * dt) % (Math.PI * 2);
+        needsDraw = true;
+      }
+
+      if (!drag) {
+        const dyaw = state.camYawTarget - state.camYaw;
+        const dpitch = state.camPitchTarget - state.camPitch;
+        if (Math.abs(dyaw) > 0.002 || Math.abs(dpitch) > 0.002) {
+          state.camYaw += dyaw * Math.min(1, dt * 11);
+          state.camPitch += dpitch * Math.min(1, dt * 11);
+          needsDraw = true;
+        }
+      }
+
+      if (needsDraw) drawBaseballFrame();
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("resize", () => { resizeCanvas(); drawBaseballFrame(); });
+
+    resizeCanvas();
+    renderAll();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
