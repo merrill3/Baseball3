@@ -1662,3 +1662,10 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Not run:** the browser checks (the architect's). After-ladders (nothing shipped). `parks.js`, `calibrate.js`.
 - **Commits:** `2f3bf8c` (step 1), `3f24caa` (step 2: `tools/onrunfit.js`, the points), then this section.
 - **Hand-off:** R2.3f4 is done on `claude/r23f4-onruncap` (not merged). The cap doesn't pass, so nothing ships and, per 216, the infield-hit excess is accepted as a known gap. Next is R2.3d1 after the architect's review.
+
+## 218a. The architect's review of R2.3f4 (Dec 14, 2026; merged `claude/r23f4-onruncap` into `claude/optimistic-rubin-5osy34`)
+- **Gates re-run here:** `test.js` 278 passed; `gametest.js 1000 7` checksum 4f67f4c7 (unchanged); the three browser checks passed. **Tests changed:** none. Accepted.
+- **Rulings:**
+  1. **Nothing shipped, as 216's rule says.** The infield-hit excess (0.94 a team-game against MLB's 0.83; center tappers .29 against .089) is **accepted as a known gap**. f4 showed why: tappers and soft grounders want opposite sizes of the same cost, so no single on-the-run cost fits both. The real difference is likely how a fielder plays a tapper (barehand, charge angle) against a rolling grounder. That's for a later fielding pass, with the liner doubles.
+  2. **`BALL.onRunCap` 1000 (off) kept** (Claude's default): the tools use it, and it records the shape that was tried.
+  3. **The architect's miss, owned:** the drift base wasn't re-pinned after c3, f2 and f3, though section 2 says it should be after every merge. **R2.3d1's step 0 re-pins it** on this merged head (9-seed league line, both ladders on 3 seeds), so d1's sweep reads against today's engine.
