@@ -2,8 +2,8 @@
 // 50, its own shape and speed draws at 0) plays exactly as its grade did before R2.1c, pitch by pitch and number for number, at
 // Mastery 1 to 99, with arm slots, extensions, both hands and the fade; and the CPU throws each pitch exactly as often. The fixture
 // was made on the code before R2.1c (tools/makebridge.js, tools/lib/bridge.js). The pitcher's pinned soft is set back to the
-// old code's 0.95 (R2.1c moved the pin to bring the league's runs back to the middle of 4.3-4.6: B3.tune.PIT.soft, deleted in R2.3d2,
-// so the 0.95 now goes on the three losses it multiplied), so the bridge checks the movement alone.
+// old code's 0.95 (R2.1c moved the pin to bring the league's runs back to the middle of 4.3-4.6: B3.tune.PIT.soft), so the bridge
+// checks the movement alone.
 'use strict';
 const assert = require('assert');
 const { loadCore } = require('../lib/load');
@@ -31,10 +31,7 @@ module.exports = function (t) {
     // the movement alone).
     B3.tune.BALL.spinSd = 0;
     // (Through JSON, as the fixture was saved: a missing contact's numbers read null.)
-    // The old code's pinned pit.soft 0.95 (deleted in R2.3d2) multiplied sq, which scales exactly three losses (off center, along
-    // the bat, timing), so the same 0.95 goes on those three instead.
-    B3.tune.SWING.offLoss *= 0.95; B3.tune.SWING.bar.loss *= 0.95; B3.tune.SWING.timeLoss *= 0.95;
-    const res = JSON.parse(JSON.stringify(bridge.run(B3, { norm: true, move: (B, type, L) => B.ratings.masteryQ(type, B.ratings.curve(L)) })));
+    const res = JSON.parse(JSON.stringify(bridge.run(B3, { norm: true, soft: 0.95, move: (B, type, L) => B.ratings.masteryQ(type, B.ratings.curve(L)) })));
     assert.strictEqual(res.pitches.length, fixture.pitches.length, 'the same pitches');
     for (let i = 0; i < res.pitches.length; i++) {
       assert.deepStrictEqual(res.pitches[i], fixture.pitches[i], 'pitch ' + i + ' (' + fixture.pitches[i].slice(0, 3).join(' ') + ')');

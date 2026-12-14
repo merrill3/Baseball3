@@ -77,8 +77,17 @@
     commandSd: 0.48,   // Command: scatter around the target, feet on each axis
     deception: 1,      // retired with Deception in R2.0b, pinned at 1 for every pitcher until R2.3 (Gate 1 from movement): multiplier on the share of movement and speed change a hitter doesn't read
                        // (the mirror of Recognition; step 1.4, was taken off his recognition)
-    // R2.3d2 (the architect's ruling, state.md 219): soft is deleted (retired with Deception in R2.0b, pinned 0.95 -> 0.89 through
-    // R2.1c-R2.2d2 to hold the runs). It multiplied the same off-center loss that SWING.offLoss sizes, so offLoss alone now holds the runs.
+    // R2.0b (Claude's default): soft is pinned at 0.95, not 1, so the league's runs stay put without Deception's spread. Pinned at
+    // 1 (the league's mean soft was 1.006, its mean deception 0.9995) runs fell 4.36 -> 4.22 a team-game over seeds 1-3, from
+    // soft's spread alone (exit speed is convex in it; the read pin and the Timing merge each moved runs under 0.02 on the old
+    // code): soft 0.96 gave 4.32, 0.93 4.42, K% and BB% unmoved. 0.95 plays like a Deception of about 43 did; R2.3 replaces it.
+    // R2.1c (Claude's default, the architect's ask: the league back to the middle of 4.3-4.6 by the end of R2.1c): 0.95 -> 0.93.
+    // Over seeds 1-3 R2.1b had left 4.33 (seed 2 at 4.25); R2.1c's movement at 0.95 gave 4.43 / 4.29 / 4.38 (4.37), at 0.94
+    // 4.43 / 4.32 / 4.31 (4.35, the seasons' noise), at 0.93 4.49 / 4.38 / 4.39 (4.42).
+    soft: 0.89,        // R2.2d2 (Claude's default, stop rule 3: R2.2's running total 0.02 of 0.02): 0.89, was 0.91: the extra pop-ups
+                       // (launchCurveUnder) are outs; seeds 1-3 runs about 4.33 -> 4.41, AVG .241 -> .244. R2.1d: 0.93 -> 0.91 (runs: the flat-fastball term and the hooks reading own draws took the three seasons from 4.42 to 4.31 at soft 0.93 and vaa.in 1.0; at vaa.in 0.45, 0.91 gives 4.52, 4.35, 4.44; 0.89 to 0.92 move the mean about 0.04 a 0.01). Retired with Deception in R2.0b, pinned (see above; Session 19, owner's choice: the pitchers' contact skill): multiplier on the exit speed
+                       // a hitter loses to a mishit against him, off center or mistimed (above 1: he is squared up less;
+                       // the mirror of Timing's square)
     stamina: null,     // Stamina: pitches before fatigue sets in; null means the role's value in STAMINA
     q: null,           // R2.1c: each pitch's movement against its type's norm, inches on the type's quality line (B3.tune.MOVE), from
                        // its Mastery and his Spin (0 average; was grades, the movement multiplier)
@@ -211,7 +220,7 @@
       // 11.6 / 9.3 / 6.7 / 4.5 [MLB 15.3 / 12.3 / 8.0 / 4.8 / 2.1]; at 0.88 a 20 walked 16.8 and edge % at 99 was 55.2 [50.1].
       commandSd: ['command', 'mul', 0.90],
       // R2.0b: Deception and its two hooks are retired (owner's choice, spec section 3: the contact skill emerges, Gate 1's read
-      // moves to movement in R2.3); pit.deception stays at its neutral 1 (B3.tune.PIT) for every pitcher until then; pit.soft is deleted (R2.3d2).
+      // moves to movement in R2.3); pit.deception stays at its neutral 1 and pit.soft at its pin (0.89 from R2.2d2, B3.tune.PIT) for every pitcher until then.
       // Was deception: ['deception', 'mul', 1 / 0.75] (the mirror of Recognition) and, from Session 19 (owner's choice: the
       // pitchers' contact skill), soft: ['deception', 'mul', 1.079, 'tens'].
     },
@@ -693,7 +702,7 @@
                        // default: a chased pitch is mostly met weakly, a squared-up one still hard; Statcast 2024, 54,043 pitches:
                        // 82.5 / 78.8 / 74.3 mph at 0-0.2 / 0.2-0.4 / 0.4-0.7 ft off the zone, the engine's 86.3 / 85.8 / 82.6, now
                        // about 86 / 80 / 74)
-    collision: 0.23,   // exit speed = collision x pitch speed at the plate + (1 + collision) x bat speed, for a
+    collision: 0.2277, // R2.3d2 (the fallback of the architect's pre-set rule, state.md 219; R2.3d1's hold, state.md 218: the squared-up exit-speed lever holds the runs at launch share 0.5 with PIT.soft 0.89 kept, 0.2277 by a line through seeds 1-3; was 0.23). exit speed = collision x pitch speed at the plate + (1 + collision) x bat speed, for a
                        // squared-up ball (step 1.5: Savant's 0.23 with bat speed in real units; step 1.4 had 0.12)
     contactAll: 1,     // Contact's reach (step 1.5 task 4): the location and movement parts of the *where* spread are
                        // multiplied by (his Contact spread / an average hitter's) to this power (0: Contact moves only its
@@ -724,7 +733,7 @@
                        // His hardest swing: batSd x this above his average (step 1.5: Raw Power is a ceiling; Statcast's
                        // hardest-hit balls stop near 110 mph for an average bat)
     plateShare: 0.9,   // pitch speed at the plate as a share of release speed
-    offLoss: 0.272,    // R2.3d2 (the architect's ruling, state.md 219: PIT.soft deleted, offLoss alone holds the runs; 0.272 Claude's default): 0.272, was 0.34 x soft 0.89 = 0.303 in effect; a line through seeds 1-3 at 0.265 / 0.27 / 0.273 / 0.28 (4.435 / 4.432 / 4.387 / 4.361) gives 0.2727 for 4.40, and 0.272's own seasons 4.425 / 4.389 / 4.401 (4.405). R2.3f2 (the architect's ruling, state.md 212): back to 0.34, c3's hold undone. R2.3c3 (the architect's named hold, temporary: R2.3d re-levels; 0.30 Claude's default): 0.30, was 0.34, after the new
+    offLoss: 0.34,     // R2.3f2 (the architect's ruling, state.md 212): back to 0.34, c3's hold undone. R2.3c3 (the architect's named hold, temporary: R2.3d re-levels; 0.30 Claude's default): 0.30, was 0.34, after the new
                        // flight (seeds 1-3 4.25 / 4.30 / 4.21 -> 4.34 / 4.43 / 4.37; 0.28 gave 4.40 on seed 1). R2.2e (Claude's default, the runs hold): 0.34, was 0.36 (the contact,barrel link at -0.1 took about 0.07 runs; seeds 1-3 4.28-4.33 -> 4.35-4.39). R2.2b: 0.36, was 0.37, with bar.loss 0.135. Exit speed lost at the glancing edge (scales with the *where* error to offPow; step 1.5, was 0.42
                        // with a square; Session 22, was 0.45: with foulBack's wider fair core; Session 23, was 0.485: with SWING.bar)
     offPow: 2.25,      // R2.2d (Claude's default, the architect's targets: home runs 1.07-1.21 a team-game, average near .245): 2.25, was
@@ -781,7 +790,7 @@
                        // again, with chaseOff the exit speeds' 10th-90th percentiles 68 / 82 / 93 / 99 / 103.5 [69 / 80.5 / 91.5 / 99 / 104.5])
     attack: 14.076,    // R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 12.25 to R2.3d1's re-fit at share 1 (15.90; tools/lib/audit/d1/shift.json). R2.2d2 (Claude's default with offUnder; the architect's review: home runs near 1.15): 12.25, was 14.5: the plane
                        // lower holds the home runs once fly balls come off harder (seeds 1-3 about 1.17 a team-game with launchCurveUnder and
-                       // PIT.soft, deleted in R2.3d2 [1.07-1.21]); the league's median launch angle 13.0 -> about 11.6 [MLB 2024 13] and ground balls 44.8 ->
+                       // PIT.soft [1.07-1.21]); the league's median launch angle 13.0 -> about 11.6 [MLB 2024 13] and ground balls 44.8 ->
                        // about 47.1% of balls in play [MLB 2024-2026 43.8]. R2.2d (Claude's default, with launchCurve and heightLA): 14.5, was 15.8: the hitters' mean launch angle 13.9 -> about 12.8
                        // [MLB 13.4] and the hardest balls' 15.0 -> about 12.9 deg, so fewer reach the home-run band; launch angle of a dead-center hit at the middle of the zone, degrees (step 1.5, was 13.5; Session 12,
                        // 19.5: with one read per pitch fewer swings roll over an unread pitch; Session 22, was 17.5: the level fit
@@ -802,7 +811,7 @@
                        // each hitter's launch-angle spread (1.0 both ways: over 50 deg about 9.5% but spread 28 -> 30.8 deg [MLB median 28.45],
                        // a target R2.2d set and R2.2d2 holds); a flatter chop over the ball makes room for the pop-ups under it: over 50 deg
                        // 8.2 -> about 9.3%, the 90th percentile 46.3 -> about 48 deg [51], spread about 27.3. The pop-ups are outs, so the
-                       // runs came back with PIT.soft (deleted in R2.3d2; seeds 1-3). Under 1.2 gives about 10.3% but runs 4.23-4.36 at the same soft.
+                       // runs came back with PIT.soft (seeds 1-3). Under 1.2 gives about 10.3% but runs 4.23-4.36 at the same soft.
                        // R2.2d (Claude's default, B1's ladders): 0.75, was 1.5: each hitter's launch-angle spread 36.7 -> about 28 deg [MLB
                        // median 28.45], the league's 10th / 50th / 90th percentiles -31 / 14 / 62 -> about -22 / 13 / 46 [MLB 2024 -22 / 13 /
                        // 51], over 50 deg 14.0 -> about 8.2% of balls in play. At 1.5 an inch and a half off center gave about 100 deg. Per square inch: the *where* error's launch angle grows as off x (1 + launchCurve x off^2), so
