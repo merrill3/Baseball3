@@ -352,9 +352,10 @@
     const away = Math.max(0, B3.data.zoneEdge(pitch.x, pitch.z) + S.edgeFrom);
     // Off center (step 1.5): the loss grows with the *where* error to offPow, a little less under the ball than over it.
     // Timing squares it up (Session 11, owner's choice): bat.square scales both losses (1 for an average hitter).
-    // and a hitter who has faced him already squares him up a little better; a deceptive pitcher is squared up less (Session 19,
-    // owner's choice: Deception carries the pitchers' contact skill, pit.soft)
-    const sq = w.b.bat.square * familiar(w).square * w.p.pit.soft;
+    // and a hitter who has faced him already squares him up a little better. (R2.3d2, state.md 219: pit.soft is gone. Session 19's
+    // pitchers' contact skill went with Deception in R2.0b, owner's choice, spec section 3, and its league-wide pin is retired:
+    // offLoss alone sizes the off-center loss. Exit speed against now comes from the pitch's speed, break and location.)
+    const sq = w.b.bat.square * familiar(w).square;
     // Off the plate (Session 21) an off-center hit loses more: x (1 + chaseOff x feet outside the zone), so a chased pitch is
     // mostly met weakly while a squared-up one still comes off hard (Statcast 2024: 0.4-0.7 ft off, 74.3 mph on average and
     // 11% hit 95+).
@@ -371,7 +372,7 @@
     // Along the bat (Session 23, owner's choice: a new kind of weak contact): where on the barrel the bat meets the ball, inches from its
     // sweet spot toward the handle (above 0: jammed) or the end (below 0). A pitch inside and a late swing jam him, a pitch away and
     // an early swing catch the end; the rest is noise. It costs exit speed but not launch angle, so it makes soft line drives and
-    // bloopers as well as soft grounders and fly balls; Timing squares it up and Deception makes it worse (sq), as for the other
+    // bloopers as well as soft grounders and fly balls; Timing squares it up (sq), as for the other
     // mishits. Statcast 2024's bat tracking: with the bat square to the ball, exit speed peaks where the ball meets the bat 44-52
     // inches from the batter and falls off both ways (B3.tune.SWING.bar).
     const inside = w.bats === 'R' ? -pitch.x : pitch.x; // feet toward the batter

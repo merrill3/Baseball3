@@ -242,14 +242,7 @@ module.exports = function (t) {
     assert.ok(evOf(sq(0.5, 30)) > evOf(sq(1.5, 30)) + 4, 'a hitter who keeps the barrel on it loses less to a late swing');
     assert.ok(evOf(sq(0.5, 0)) > evOf(sq(1.5, 0)) + 2, 'and less to an off-center hit');
     near(rate(sq(0.5, 30), (x) => x.r.r === 'S'), rate(sq(1.5, 30), (x) => x.r.r === 'S'), 1e-9, 'the same whiffs');
-    // The engine's pit.soft hook (Session 19) scales the same loss from the pitcher's side; no rating reaches it from R2.0b (pinned
-    // at 0.93 by the contract test, R2.1c; 0.95 from R2.0b; R2.3 replaces it), so this checks the hook itself.
-    const so = (soft, tm) => trial(setup({ pit: { soft } }), MID, tm);
-    assert.ok(evOf(so(0.7, 30)) > evOf(so(1.4, 30)) + 3, 'a deceptive pitcher is squared up less on a late swing');
-    assert.ok(evOf(so(0.7, 0)) > evOf(so(1.4, 0)) + 1.5, 'and on an off-center hit');
-    near(rate(so(0.7, 30), (x) => x.r.r === 'S'), rate(so(1.4, 30), (x) => x.r.r === 'S'), 1e-9, 'the same whiffs');
-    // (R2.0b: soft's placeholder is below 1, 0.93 from R2.1c, so the hitter's side is compared against a pitcher at soft 1.)
-    near(evOf(so(1.3, 0)), evOf(trial(setup({ bat: { square: 1.3 }, pit: { soft: 1 } }), MID, 0)), 1e-9, 'his soft and the hitter\'s square multiply the same loss');
+    // (R2.3d2: the pitcher's pit.soft hook, Session 19, is deleted, so its four checks went with it; state.md 220, Tests changed.)
   });
 
   t.test('Raw Power sets exit speed at a cost in accuracy; Launch sets the launch-angle band and spray', () => {

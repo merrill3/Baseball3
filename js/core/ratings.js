@@ -20,7 +20,7 @@
 // The key reset (the ratings overhaul's R2.0b, Dec 11, 2026; docs/overhaul/phase2-r20.md and spec.md sections 2-3): Contact
 // and Timing became Barrel (owner's choice, spec 6.1), Recognition Vision, a pitch's grade its Mastery; Deception, the Aim
 // tendency and the five pair synergies are gone (owner's choices, spec 6.2 and section 3), their hooks at today's neutral
-// (pit.deception 1, pit.soft 1, pit.aim 0, Balanced) until R2.3 gives their jobs to the physics. New stored keys without a hook
+// (pit.deception 1, pit.aim 0, Balanced) until R2.3 gives their jobs to the physics (pit.soft was pinned at 0.89 and is deleted in R2.3d2). New stored keys without a hook
 // yet: Spin and Extension (R2.1), Craftiness (R2.3), the tendencies Arm Slot (R2.1) and Zone Intent (hidden, R2.3).
 // R2.2s (owner's choice, Dec 12: the Contact / Barrel split, amending spec 6.1): Barrel splits in two stored ratings. Contact (bat to
 // ball) keeps the spatial *where* error (contactSd), Barrel's share of the timing spread (timingSd) and handling velocity (timingTop);

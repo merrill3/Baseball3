@@ -51,7 +51,7 @@ const CONTRACT = {
   zoneIntent:     { kind: 'tendency', of: 'pitcher', group: 'hidden', live: 'R2.3', hooks: {} }
 };
 const RETIRED = ['timing', 'recognition', 'deception', 'aim', 'grade'];
-const NEUTRAL_PIT = { deception: 1, soft: 0.89, aim: 0 }; // the engine's pinned hooks until R2.3 (soft: R2.0b's default 0.95, R2.1c's 0.93, R2.1d's 0.91, R2.2d2's 0.89)
+const NEUTRAL_PIT = { deception: 1, aim: 0 }; // the engine's pinned hooks until R2.3 (soft was here too, R2.0b's 0.95 to R2.2d2's 0.89, until R2.3d2 deleted it)
 const LIVE_NOW = (k) => CONTRACT[k].live === 'R2.0b' || CONTRACT[k].live === 'R2.1b' || CONTRACT[k].live === 'R2.1c';
 // R2.1b: a pitcher's spot on the rubber comes from his id (B3.ratings, rubberZ), so pit.relX differs between players with the same
 // ratings; the placeholder comparisons below leave it out (the contract test steps one player's keys, so it checks relX there).
@@ -203,7 +203,7 @@ module.exports = function (t) {
     (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else if (f.name.endsWith('.js')) files.push(p); } })(path.join(__dirname, '..', '..', 'js'));
     assert.ok(files.length > 20);
     // A key as a property name or an object key: `.contact`, `contact:`, `'contact'`, `ratings.contact`, `rt.recognition` ... The engine's own
-    // physics names (bat.recognition, pit.deception, pit.soft, pit.aim, pit.q) stay: they are hook names, not rating keys.
+    // physics names (bat.recognition, pit.deception, pit.aim, pit.q; pit.soft until R2.3d2) stay: they are hook names, not rating keys.
     const bad = [];
     for (const f of files) {
       const src = fs.readFileSync(f, 'utf8');

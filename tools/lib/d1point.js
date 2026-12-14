@@ -4,7 +4,7 @@
 //   share      the launch shift's share, 0 (today's knobs) to 1 (state.md 180's settings re-fitted on today's flight,
 //              tools/lib/audit/d1/shift.json): each knob is today's value + share x (the fit's - today's) (Claude's default:
 //              a straight line in every knob)
-//   soft       PIT.soft (0.89 today; 1 = retired)
+//   soft       PIT.soft (0.89 in R2.3d1; R2.3d2 deleted the key and its factor, so on today's code this sets nothing)
 //   offLoss    SWING.offLoss, the run hold on mishits
 //   collision  SWING.collision, the squared-up exit-speed lever (Claude's default: it scales a squared-up ball's exit speed,
 //              collision x pitch speed + (1 + collision) x bat speed, so it takes the most off the balls met best)
