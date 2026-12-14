@@ -151,7 +151,8 @@ module.exports = function (reg) {
     for (const id of signed) hurt(id, 'IL10', 10);
     for (const id of pits.slice(0, 12)) delete S.inj[id];
     B3.staff.startDay(L2, S, day + 1);
-    const gone = S.moves.filter((m) => m.day === day + 1 && m.team === tid && m.kind === 'release').map((m) => m.id);
+    // (A release for room, m.room, is the signings' own: twelve pitchers still hurt leave the staff short, so one more signs.)
+    const gone = S.moves.filter((m) => m.day === day + 1 && m.team === tid && m.kind === 'release' && m.roster).map((m) => m.id);
     assert.ok(forty() <= 40, 'the 40-man roster holds 40 at most (' + forty() + ')');
     assert.strictEqual(gone.length, 12, 'twelve hurt signed players released (' + gone.length + ')');
     for (const id of gone) {

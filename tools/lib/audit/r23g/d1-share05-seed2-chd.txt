@@ -1,0 +1,26 @@
+before day 164 act 33 res 8 n 41 n60 1 forty 40 dupes 0 
+   il p838:IL60A p816:IL15A p1212:IL15A p801:IL10A p826:IL15A p804:IL10A p818:IL15A 
+   resInj  
+   signed p1212(il)
+after  day 164 act 33 res 8 n 41 n60 1 forty 40 dupes 0 
+   il p838:IL60A p816:IL15A p1212:IL15A p801:IL10A p826:IL15A p804:IL10A p818:IL15A 
+   resInj  
+   signed p1212(il)
+before day 165 act 33 res 8 n 41 n60 0 forty 41 dupes 0 
+   il p838:healedA p816:IL15A p1212:IL15A p801:IL10A p826:IL15A p804:IL10A p818:IL15A 
+   resInj  
+   signed p1212(il)
+   move {"day":165,"team":"CHD","kind":"activate","id":"p838"}
+   move {"day":165,"team":"CHD","kind":"option","id":"p837"}
+after  day 165 act 32 res 9 n 41 n60 0 forty 41 dupes 0 
+   il p816:IL15A p1212:IL15A p801:IL10A p826:IL15A p804:IL10A p818:IL15A 
+   resInj  
+   signed p1212(il)
+before day 166 act 32 res 9 n 41 n60 0 forty 41 dupes 0 
+   il p816:IL15A p1212:IL15A p801:IL10A p826:IL15A p804:IL10A p818:IL15A 
+   resInj  
+   signed p1212(il)
+after  day 166 act 32 res 9 n 41 n60 0 forty 41 dupes 0 
+   il p816:IL15A p1212:IL15A p801:IL10A p826:IL15A p804:IL10A p818:IL15A 
+   resInj  
+   signed p1212(il)
