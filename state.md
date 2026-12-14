@@ -1829,3 +1829,12 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Tests changed:** none.
 - **Decisions (Claude's defaults):** the unit above; the soft-1 point built from `f2fb39e` rather than re-typed; no season runs once the Lift test failed (the rule needs both).
 - **Hand-off:** waiting on the architect's review. Open: (1) Lift's worth is about 0.3 at today's settings, far under MLB's 1.86–5.81: the Swing Path refit (`pathLA`, `pathSd`) needs a slot, since 221's order (g → f5 → h → e1–e3) has none; (2) `PIT.soft` 0.89 goes to the second half with Gate 1. Next per 221: R2.3g.
+
+## 223. The architect's review of R2.3d3; Lift's worth broken (Dec 14, 2026; merged `claude/r23d3-soft`: tools only)
+- **Gates re-run here:** `test.js` 278 passed. No engine change. **Tests changed:** none. Accepted.
+- **Ruling 1: `PIT.soft` 0.89 stays.** Its retirement moves to the second half with Gate 1, per d3's pre-set rule.
+- **Ruling 2, the real finding: an owner's choice is broken.** "Lift slightly better", sized to MLB (3.79 runs per SD [1.86–5.81]), measured 3.1 at R2.2e. Paired replays now give about 0.3 (0.77 / −0.16 shipped, 0.18 / −0.05 soft-1). Lift +1 SD loses runs on every seed and point, and so does Ground-ball −1 SD: the league's mean launch angle now sits at the engine's run peak.
+  - The C1 row's fall at f2 (3.06 → 0.61) was real, not only noise. Ruling 1 of 221 understated it.
+  - This isn't a new gap; R2.3's own changes undid an owner's calibration. So it's fixed inside the first half (stop rule 2's spirit): **R2.3d4** measures why, and **R2.3d5** ships the lever the architect names.
+  - The main suspect is d2's under-curve (`launchCurveUnder` 0.19 → 0.61: a ball met under goes up as a pop-up), with the flight refit and `offLoss` next. A plain `pathLA` resize can't fix a flat run curve.
+- **Order:** g → d4 → d5 → f5 → h → e1 → e2 → e3 → the final review.
