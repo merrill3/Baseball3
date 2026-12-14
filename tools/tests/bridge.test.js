@@ -20,8 +20,8 @@ module.exports = function (t) {
     B3.tune.SWING.bar = Object.assign({}, B3.tune.SWING.bar, { loss: 0.11 });
     B3.tune.BAT.contactSd = 1.19;
     // R2.3d2's launch shift (share 0.5) set back too, as the other launch fits: launchK, launchSd and launchBase (attack, launchCurve,
-    // launchCurveUnder and offUnder are set back above).
-    Object.assign(B3.tune.BAT, { launchK: 15, launchSd: 16 }); B3.tune.SWING.launchBase = 0.75;
+    // launchCurveUnder and offUnder are set back above), and its runs hold, collision 0.2277 (was 0.23).
+    Object.assign(B3.tune.BAT, { launchK: 15, launchSd: 16 }); Object.assign(B3.tune.SWING, { launchBase: 0.75, collision: 0.23 });
     // (R2.2e's foul exit speed, foulLoss, set back too: it only counts a foul's exit speed, which the fixture records.)
     // (R2.2d's and R2.2d2's launch and exit-speed fits set back in the same pin: launchCurve, launchCurveUnder, attack, heightLA, offUnder, offPow.)
     // R2.2c's Barrel refit set back too: Barrel's share of timingSd, square on Timing's table, the hidden timing draw off.
