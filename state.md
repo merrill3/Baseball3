@@ -1632,3 +1632,40 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **What f3 found:** the excess tappers are not the pitcher's (46 % fielded, 1.7 % safe). They're the middle and corner infielders' after charges of about 30 ft, where `onRun`'s cost (0.036 s a foot past 8 ft) adds 0.77–0.86 s. Neither pre-named lever passes. `onRunFree` brings the tappers in only past about 22 ft, which then breaks the soft grounders and the pulled and opposite-field rollers. The pitcher's catch-to-throw doesn't touch them.
 - **Ruling (Claude's default): the cost's shape is wrong, not its size.** A throw on the run costs mostly a fixed amount (off balance, barehanded); the distance run already costs time through the fielder's speed. So the cost is capped: `onRun` × min(feet past `onRunFree`, `onRunCap`), fit jointly.
 - **R2.3f4 is the last try:** if the cap doesn't pass the same bars, the excess (infield hits 0.94 against 0.83 a team-game) is accepted as a known gap and R2.3 moves to d1. There is no f5.
+
+## 217. R2.3f4: the capped on-the-run cost doesn't pass; nothing shipped (Dec 14, 2026; branch `claude/r23f4-onruncap` from `claude/optimistic-rubin-5osy34` at `47c16b4`; a Duet thread session, Opus)
+- **Result: ship nothing (the row's rule).** No pair of `onRun` × `onRunCap` (`onRunFree` 8 held) puts the center tappers under 70 mph at .089 ± .03 and the soft grounders' in-park hits gap within ±.003 together, so the three bars can't all pass. **The behaviour is unchanged:** `onRun` 0.036, `onRunFree` 8. The new key `BALL.onRunCap` is in `tune.js` at **1000 (no cap)**, and `ball.js` reads it; the engine plays exactly as at `47c16b4` (checksum `4f67f4c7`, seasons as 213/215). **Claude's default, flagged:** I kept the key and the `min()` because the fit tools need it and it changes nothing; the architect may revert those two lines (`js/core/tune.js`, `js/core/ball.js`) if a dead key isn't wanted. Per 216, the excess (infield hits 0.94 a team-game against 0.83) stands as a known gap and R2.3 goes on to d1.
+- **Step 1, the cost capped** (`2f3bf8c`): `ready = up + xfer + onRun × min(onRunCap, max(0, feet − onRunFree))`. `tools/infield.js` counts the onRun part the same way and gains two set-levers, `onRunAt:K` and `onRunCapAt:C` (the number is the value, not a factor), which `infieldhits.js --lever` also takes.
+- **Step 2, the joint fit** (`tools/onrunfit.js`, new; every 2024–2026 ball in cache v2, Denver out, each with its batter's side, common random numbers, 1 rep; 357,225 balls; one replay per point reads the tappers, the other slow rollers under 70 mph and the groups' gaps). 49 distinct points in `tools/lib/audit/v2/onrun-cap-r23f4.json`: a 5 × 5 grid (`onRun` 0.036–0.14 × cap 3–15 ft and no cap), then the most a throw can cost (`onRun` × cap) at 0.45–0.60 s with caps of 1–20 ft. What it shows:
+  - **Once the cap binds, only the product matters.** Long charges all run past the cap, so the tappers and the soft grounders follow `onRun` × cap (the most the run can add), and the cap's size moves them by .005 at most (smaller caps are slightly better for the soft grounders). In effect it is one lever.
+  - **The two bars sit on opposite sides of it:**
+
+  | most the run adds (s) | `onRun`:cap | center tappers <70 (real .089) | soft grounders' gap | pulled / opposite <70 (real .133 / .234) | infield hits / team-game (seed 1) |
+  |---|---|---|---|---|---|
+  | uncapped (base) | 0.036 : — | .290 | +.0001 | .145 / .188 | 0.942 |
+  | 0.45 | 0.225 : 2 | **.095** | −.0114 | .049 / .116 | 0.643 |
+  | 0.50 | 0.25 : 2 | .125 | −.0090 | .064 / .134 | |
+  | **0.54 (best fit)** | **0.27 : 2** | **.152** (official `--part=tappers` .148) | **−.0067** | .078 / .151 | **0.813** |
+  | 0.56 | 0.28 : 2 | .166 | −.0055 | .086 / .158 | |
+  | 0.60 | 0.30 : 2 | .190 | **−.0028** | .107 / .172 | 0.947 |
+
+  - The tappers reach their band (≤ .119) only at about 0.48 s or less, where the soft grounders' gap is −.009 or worse (three times the bar) and infield hits fall to 0.64. The gap is inside its bar only at about 0.6 s or more, where the tappers are .19 and infield hits 0.95, today's. **Best fit (Claude's default: the smallest of the larger miss, each in bar widths): `onRun` 0.27, cap 2 ft**, tappers .148 (2.0 bar widths high), soft gap −.0067 (2.2 widths), infield hits **0.813 (in its bar)**. Not shipped.
+  - Why: the cap takes the cost off every long charge, not only the center ones. The pulled and opposite rollers under 70 mph, already low (.145 / .188 against .133 / .234), fall further at every point that helps the tappers. So the soft grounders lose hits from the sides as fast as the center tappers lose their excess. The real fix still looks like *who* reaches the center tapper (the pitcher fields 46 %, the infielders the rest after 30-ft charges; 215), not the cost of the throw.
+  - The pitcher at the best fit: his part rises 0.10 → 0.20 s (a 2-ft cap at 0.27 s a foot charges his 7-ft walk-ups more), but he still wins 98.6 % of his plays. SS / 2B / 3B / 1B safe 31 / 20 / 48 / 12 % (were 56 / 48 / 79 / 47).
+- **Gates** (the engine is `47c16b4`'s; only tools and a no-op key changed):
+  - `test.js` **278 passed**; `gametest.js 1000 7` all checks passed, checksum **4f67f4c7** (unchanged).
+  - `seasontest.js` seeds 1 / 2 / 3, one at a time: runs **4.57 / 4.53 / 4.55**, HR 1.11 / 1.16 / 1.11; times **54 / 55 / 55 s** (under 90; f3's 90.8 s was load, as 215 said).
+  - Ladders: not re-run (nothing shipped; the engine is identical). The base stays 75 / 27 / 5 and 112 / 22 / 8 (215).
+  - Drift guard (`driftcheck.js` against `base-r23.json`, the three seasons, `--partial --skip-time`): 7 league values past their band (AVG, OBP, runs and their real.both twins, regulars under .240). These are the carried moves 213 named (the base hasn't been re-pinned since c2); the season lines are the same as 213/215's to the digit, so **no move from this packet**.
+- **Tests changed:** none.
+- **Claude's defaults:** keeping `onRunCap` 1000 in `tune.js` (above, flagged); the set-levers' names; the grid and the 0.45–0.60 s refinement; the best-fit rule; infield hits on seed 1 only and only at three points (the first two bars already decide); the tappers and soft gap in the fit from one full replay per point (the official `infield.js --part=tappers` run, on the tappers alone, was read at the best fit: .148 against the fit's .152).
+- **Not run:** the browser checks (the architect's). After-ladders (nothing shipped). `parks.js`, `calibrate.js`.
+- **Commits:** `2f3bf8c` (step 1), `3f24caa` (step 2: `tools/onrunfit.js`, the points), then this section.
+- **Hand-off:** R2.3f4 is done on `claude/r23f4-onruncap` (not merged). The cap doesn't pass, so nothing ships and, per 216, the infield-hit excess is accepted as a known gap. Next is R2.3d1 after the architect's review.
+
+## 218a. The architect's review of R2.3f4 (Dec 14, 2026; merged `claude/r23f4-onruncap` into `claude/optimistic-rubin-5osy34`)
+- **Gates re-run here:** `test.js` 278 passed; `gametest.js 1000 7` checksum 4f67f4c7 (unchanged); the three browser checks passed. **Tests changed:** none. Accepted.
+- **Rulings:**
+  1. **Nothing shipped, as 216's rule says.** The infield-hit excess (0.94 a team-game against MLB's 0.83; center tappers .29 against .089) is **accepted as a known gap**. f4 showed why: tappers and soft grounders want opposite sizes of the same cost, so no single on-the-run cost fits both. The real difference is likely how a fielder plays a tapper (barehand, charge angle) against a rolling grounder. That's for a later fielding pass, with the liner doubles.
+  2. **`BALL.onRunCap` 1000 (off) kept** (Claude's default): the tools use it, and it records the shape that was tried.
+  3. **The architect's miss, owned:** the drift base wasn't re-pinned after c3, f2 and f3, though section 2 says it should be after every merge. **R2.3d1's step 0 re-pins it** on this merged head (9-seed league line, both ladders on 3 seeds), so d1's sweep reads against today's engine.

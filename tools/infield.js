@@ -59,7 +59,11 @@ const LEVERS = {
   reach: { what: 'BALL.reach (how high any fielder catches: the infielders on short liners)', tune: scaleBall('reach'), liner: true },
   // R2.3f3's two named levers (state.md 214): the free run before BALL.onRun charges, and the pitcher's own catch-to-throw.
   onRunFree: { what: 'BALL.onRunFree (feet run before BALL.onRun charges)', tune: scaleBall('onRunFree') },
-  pXfer: { what: "the pitcher's catch-to-throw (POS.P[2])", tune: scalePos(['P'], 2) }
+  pXfer: { what: "the pitcher's catch-to-throw (POS.P[2])", tune: scalePos(['P'], 2) },
+  // R2.3f4 (state.md 216): the capped cost, fitted jointly. These two SET the value (the number after the colon is the value,
+  // not a factor): 'onRunAt:0.05+onRunCapAt:12' plays onRun 0.05 s a foot for at most 12 ft past onRunFree.
+  onRunAt: { what: 'BALL.onRun set to the value given', tune: (B3, v) => { B3.tune.BALL.onRun = v; } },
+  onRunCapAt: { what: 'BALL.onRunCap set to the value given (feet)', tune: (B3, v) => { B3.tune.BALL.onRunCap = v; } }
 };
 
 function balls() { return JSON.parse(fs.readFileSync(process.env.INFIELD_BALLS, 'utf8')); }
@@ -154,17 +158,17 @@ function tappers(real, lever) {
     if (inf && th && done) {
       const tr = play.script.fielders[fe.pos], at0 = tr[0], atF = tr.filter((q) => q[0] <= fe.t + 1e-9).pop() || at0;
       const ft = Math.hypot(atF[1] - at0[1], atF[2] - at0[2]), tb = tbOf(b.stand === 'L' ? 'L' : 'R');
-      x.first++; x.T0 += fe.t; x.runFt += ft; x.ctt += th.t - fe.t; x.onRun += B.onRun * Math.max(0, ft - B.onRunFree);
+      x.first++; x.T0 += fe.t; x.runFt += ft; x.ctt += th.t - fe.t; x.onRun += B.onRun * Math.min(B.onRunCap, Math.max(0, ft - B.onRunFree));
       x.thr += done.t - th.t; x.tb += tb; x.marg += tb - done.t; if (Math.abs(tb - done.t) < 0.15) x.close++;
     }
   } });
-  return { all, by, n: tap.length, onRun: B.onRun, onRunFree: B.onRunFree, pXfer: B3.tune.POS.P[2] };
+  return { all, by, n: tap.length, onRun: B.onRun, onRunFree: B.onRunFree, onRunCap: B.onRunCap, pXfer: B3.tune.POS.P[2] };
 }
 
 function printTappers(o) {
   const a = o.all;
   console.log('Center tappers (under 70 mph, under 10 degrees, within 15 degrees of straightaway): ' + o.n + ' real balls; BALL.onRun ' + o.onRun +
-    ', onRunFree ' + o.onRunFree + ' ft, POS.P catch-to-throw ' + o.pXfer + ' s');
+    ', onRunFree ' + o.onRunFree + ' ft, onRunCap ' + o.onRunCap + ' ft, POS.P catch-to-throw ' + o.pXfer + ' s');
   console.log('  hits real ' + (a.rh / a.n).toFixed(3) + ', engine ' + (a.eh / a.n).toFixed(3) + ' (infield hits ' + (a.ifh / a.n).toFixed(3) + ', through ' + (a.thru / a.n).toFixed(3) +
     ', errors ' + (a.err / a.n).toFixed(3) + '; not fielded: foul ' + (a.foul / a.n).toFixed(3) + ', other ' + (a.out / a.n).toFixed(3) + ')');
   console.log('  by the fielder who fields it: share; safe; plays at first: fielded at (s), feet run, catch-to-throw (its onRun part), throw (net of the hurry), batter, margin; within 0.15 s; dives');
