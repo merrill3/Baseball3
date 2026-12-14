@@ -1800,3 +1800,12 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - 17b: parks cleared and Outs Above Average, with the Savant views.
   - The day's air shown, and the coaches replaying your choice: parked for M4b's Parts (the owner: parked; placement the architect's).
   - The screenshot-and-taps check: for the design overhaul's Parts.
+
+## 221. The architect's review of R2.3d2 (Dec 14, 2026; merged `claude/r23d2-launch` into `claude/optimistic-rubin-5osy34`)
+- **Gates re-run here:** `test.js` 278 passed; `gametest.js 1000 7` checksum 893d326b (matches); the three browser checks passed. Seed 1 runs 4.42, .242 / .315 / .401, HR 1.19, **42 s**; seed 3 4.50, **41 s**. The 90 s cap is read on this machine (Duet's runs 86–94 s under load).
+- **Tests changed: accepted.** `bridge.test.js` pins the old launch knobs and `collision` back for its fixture, beside the earlier pins; still an exact compare.
+- **What shipped:** the pre-set fallback (share 0.5, `PIT.soft` 0.89 kept, `collision` 0.2277). G-SQ worth passes (3.91 / 3.77). HR 1.17–1.19.
+- **Ruling 1, the Lift row is too noisy to gate on, and the architect's rule was wrong to use it.** On the unchanged base B4-SWPATH C1 bat read 0.61 / 1.94 / 1.80 across seeds (drift band 9.3). Soft-1's 0.83 / 2.09 and the fallback's 1.16 / 1.47 can't be told apart. Both points are misses on that row, which is noise. Spec section 3 (signed off by the owner) removes `pit.soft`, so the call is worth getting right. **R2.3d3** decides it with paired replays (`tools/swingpath.js`, R2.2e's measure, which cancels the season's noise), under a pre-set rule.
+- **Ruling 2, AVG and the stars:** AVG fell .252 → .242 (MLB 2024–25 .243–.245): right. The base had been inflated by infield hits. But .300 hitters fell 7 → 2 [5–10] and league K% is 25.0 (MLB 22.1–22.7). Both point at R2.3e's strikeouts: e1 diagnoses the K level and the .300 hitters together.
+- **Unexplained drift moves** (off-speed whiff p50, chase when ahead p95): logged for e1, which reads whiffs anyway.
+- **Order:** d3 → g → f5 → h → e1 → e2 → e3 → the final review.
