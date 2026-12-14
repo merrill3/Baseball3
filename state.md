@@ -1746,3 +1746,14 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - The engine on the same balls: singles 56 / 38 / 35, matching (the 2.5 scale checks out on the short singles). Doubles 119 / 82 / 56: the engine's doubles roll about twice as far before anyone picks them up.
   - Doubles share by band: engine 8.5 / 22.6 / 70.7 %, MLB 15.0 / 19.5 / 58.7 %. That's too many in the deep bands, where the liner gap is. The short band has too few, which the route won't fix; it's reported.
 - **Order:** d2 (running) → g → f5 → h → e1 → e2 → e3 → the final review.
+
+## 219c. The second ideas batch, placed (Dec 14, 2026; the architect; owner's OK: "I follow your decisions")
+- **The final review's checklist** (`phase2-r23.md` section 5): the run ledger, the 2026 holdout, the box-score smell test, the stopping rule (inside MLB's 2024–26 spread), the scope cap (after f5 and h, new gaps are logged, not turned into packets).
+- **A data note for R2.4c (the stars; the owner's "stretch the top" leaning, 189's carried note):**
+  - Cache v2, 971 hitter-seasons (300+ tracked swings, 150+ balls in play). Mean bat speed: skew −0.18, p1 / p50 / p99 64.2 / 71.7 / 77.9 mph, the best +3.5 SD. Exit speed p90: skew 0.03, the best +3.6 SD. Max exit speed: skew 0.23.
+  - The physical tools are symmetric, with normal tails to about ±3.5 SD; ratings already reach +4 SD at 99. So stars should come from how the ratings go together and from honest tails, not from a stretched top.
+  - These are survivors only; skill ratings may differ. R2.4c's plan checks them. Script: `tools/lib/audit/r23-ideas/skew.js`.
+- **Backlog (Docs version 276):**
+  - 17b: parks cleared and Outs Above Average, with the Savant views.
+  - The day's air shown, and the coaches replaying your choice: parked for M4b's Parts (the owner: parked; placement the architect's).
+  - The screenshot-and-taps check: for the design overhaul's Parts.

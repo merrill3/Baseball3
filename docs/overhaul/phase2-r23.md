@@ -197,3 +197,11 @@ Then **the mid-point independent review** (owner's choice): a few seasons read a
 6. Synergy pairs come off R2.3's list (done in R2.0b).
 7. The catcher's game calling: a question for the owner (recommendation: its own shown rating at the floor).
 8. R2.3b's measuring rows run during the fetch, on cache v1.
+
+## 5. The final review's checklist (the architect, Dec 14; owner's OK, `state.md` 219c)
+Beyond the gates and the ladders, the final review of R2.3's first half:
+1. **A run ledger:** the engine's gap to MLB's runs split by batted-ball type × outcome, strikeouts, walks, baserunning and fielding, so offsetting errors show (tools only).
+2. **The 2026 holdout:** every fit shipped in R2.3 re-read when fitted on 2024–25 alone and checked on 2026.
+3. **A box-score smell test:** a fresh agent reads about 30 random box scores and play-by-plays and flags what a fan would find odd.
+4. **The stopping rule:** a gap counts as closed when it sits inside MLB's own spread across 2024–26. Smaller gaps aren't chased.
+5. **The scope cap:** after f5 and h, any new gap is logged, not turned into a packet.
