@@ -1,0 +1,57 @@
+{
+  "note": "R2.3d1: state.md 180's launch settings re-fitted on today's flight at share 1 (tools/launchfit.js; PIT.soft 0.89; rated test teams, 1000 games, common random numbers). Measuring only, not in tune.js.",
+  "games": 1000,
+  "soft": 0.89,
+  "trials": 160,
+  "loss": 8.179,
+  "knobs": {
+    "launchK": 29.5345,
+    "launchSd": 6.469,
+    "launchBase": 0.6681,
+    "attack": 15.9023,
+    "launchCurve": 0.0511,
+    "launchCurveUnder": 0.1664,
+    "offUnder": 0.7844
+  },
+  "at": {
+    "n": 48884,
+    "games": 1000,
+    "runs": 4.436,
+    "hr": 1.4275,
+    "avg": 0.2324718414389243,
+    "k": 25.681613637566837,
+    "gb": 43.9796252352508,
+    "ld": 22.150396857867605,
+    "fb": 23.803289419851076,
+    "pu": 10.066688487030522,
+    "lasd": 27.962092000230815,
+    "la": 14.430335078962376,
+    "ev": 89.43030234841676,
+    "ev_gb": 87.2919763709939,
+    "ev_ld": 94.13137236793494,
+    "ev_fb": 92.15538844963912,
+    "ev_pu": 81.98457630562885,
+    "edge": 5.815867289974776
+  },
+  "target": {
+    "gb": 43.8,
+    "ld": 22,
+    "fb": 23.8,
+    "pu": 10.4,
+    "lasd": 28.5,
+    "ev_gb": 86.5,
+    "ev_ld": 93.4,
+    "ev_fb": 90,
+    "ev_pu": 82,
+    "edge": 7.2
+  },
+  "s180": {
+    "launchK": 29.1,
+    "launchSd": 6,
+    "launchBase": 0.66,
+    "attack": 16.1,
+    "launchCurve": 0.045,
+    "launchCurveUnder": 0.19,
+    "offUnder": 0.77
+  }
+}
