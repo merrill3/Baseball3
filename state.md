@@ -1669,3 +1669,55 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   1. **Nothing shipped, as 216's rule says.** The infield-hit excess (0.94 a team-game against MLB's 0.83; center tappers .29 against .089) is **accepted as a known gap**. f4 showed why: tappers and soft grounders want opposite sizes of the same cost, so no single on-the-run cost fits both. The real difference is likely how a fielder plays a tapper (barehand, charge angle) against a rolling grounder. That's for a later fielding pass, with the liner doubles.
   2. **`BALL.onRunCap` 1000 (off) kept** (Claude's default): the tools use it, and it records the shape that was tried.
   3. **The architect's miss, owned:** the drift base wasn't re-pinned after c3, f2 and f3, though section 2 says it should be after every merge. **R2.3d1's step 0 re-pins it** on this merged head (9-seed league line, both ladders on 3 seeds), so d1's sweep reads against today's engine.
+
+## 218. R2.3d1: the launch shift × `PIT.soft` sweep, measured (Dec 14, 2026; branch `claude/r23d1-sweep` from `47c16b4`, the merged f4 head `33e33a1` pulled in; a Duet thread session, Opus)
+- **Result: measuring only, nothing in `js/` or `tune.js`.** No grid point passes runs, HR and the fly balls' edge together. The launch shift moves the mix the right way but slowly: at share 1 the ground-ball share is 45.0 (target 43.8) and the edge 4.6–5.3 (target 7.2), while HR climbs past the band (1.38 at soft 0.89). `PIT.soft` 1 cools every band about 2 mph: grounders and fly balls then pass, pop-ups fall to 79 (target 82), and runs drop 0.3. Lift's worth (B4-SWPATH C1 bat) collapses to about 0 at share 1 on both soft values. **My read (Claude's default, for d2):** share 0.5 at soft 0.89, held by `collision` 0.2277, is the best compromise (HR 1.17, Lift's worth 2.4–2.6 passes, G-SQ residual passes on both seeds); share 1 needs a lever against HR that isn't on the list.
+- **Step 0, the drift base re-pinned** (`c46cf94`, as 218a ruling 3 asks): at `33e33a1`, ladders seeds 1–3 (batladder `--links=both`), the league line on seeds 1–9, band rules unchanged. Self-check: 0 values move. League means now runs 4.58, HR 1.15, AVG .253 (R2.3b's base: 4.42, 1.21, .243). Against it the grid points move 42–76 values each, the intended ones (shares, the band counts, exit speed); d2 names them.
+- **Step 1, 180's settings re-fit on today's flight at share 1** (`2796a40`, `tools/launchfit.js`, `tools/lib/audit/d1/shift.json`): Nelder–Mead on the 7 launch knobs, batted.js with rated teams, 1,000 games over 4 workers with common random numbers, objective the sum of squared misses in target widths (Claude's default). Best of 160 trials, loss 8.18 (180's own values 9.83): `launchK` 29.53, `launchSd` 6.47, `launchBase` 0.668, `attack` 15.90, `launchCurve` 0.051, `launchCurveUnder` 0.166, `offUnder` 0.784. There: shares 44.0/22.2/23.8/10.1, LA sd 28.0, exit speed by band 87.3/94.1/92.2/82.0, edge 5.8. **Fly balls stay about 2 mph hot and the edge short at every trial: the 7 knobs can't reach them.**
+- **Step 2, the grid** (`ef9d5a1`, `tools/d1sweep.sh`, `tools/d1table.js`, `tools/lib/d1point.js`, `tools/lib/audit/d1/grid.json`): share moves each knob on a straight line from today's value to shift.json's (Claude's default). The `B3_TWEAK` hook in `tools/lib/load.js` plays a point in every tool without touching `js/core/` (unset: no change). Seasons on seeds 1–3 (means), batter ladders on seeds 1 and 2 (links on), the pitch ladder on seed 1.
+
+| share | soft | runs | HR | AVG | K% | HR leaders | .600 | GB share | edge | EV <10 / 10–25 / 25–50 / >50 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.89 | 4.55 | 1.12 | .252 | 24.3 | 42, 52, 48 | 1, 0, 1 | 47.3 | 2.6 | 88.9* / 92.9 / 91.5* / 81.9 |
+| 0.25 | 0.89 | 4.54 | 1.16 | .249 | 24.7 | 44, 55, 53 | 0, 1, 1 | 46.7 | 3.5 | 88.5* / 93.4 / 92.0* / 81.5 |
+| 0.5 | 0.89 | 4.53 | 1.23 | .245 | 24.9 | 50, 55, 55 | 1, 1, 2 | 46.2 | 4.0 | 88.2* / 94.0 / 92.2* / 81.5 |
+| 0.75 | 0.89 | 4.50 | 1.30 | .240 | 25.2 | 47, 68, 41 | 0, 2, 1 | 45.3 | 4.3 | 88.0* / 94.4 / 92.3* / 81.7 |
+| 1 | 0.89 | 4.52 | 1.38 | .235 | 25.6 | 54, 57, 55 | 2, 2, 2 | 45.0 | 4.6 | 87.7* / 94.5* / 92.3* / 82.0 |
+| 0 | 1 | 4.21 | 0.99 | .245 | 24.3 | 38, 42, 45 | 0, 1, 0 | 47.1 | 3.1 | 86.8 / 91.3* / 89.9 / 79.1* |
+| 0.25 | 1 | 4.23 | 1.04 | .242 | 24.7 | 38, 54, 52 | 0, 0, 1 | 46.5 | 3.9 | 86.5 / 91.8* / 90.4 / 78.8* |
+| 0.5 | 1 | 4.20 | 1.10 | .237 | 24.9 | 43, 57, 43 | 0, 0, 0 | 46.0 | 4.3 | 86.3 / 92.5 / 90.6 / 78.7* |
+| 0.75 | 1 | 4.23 | 1.16 | .234 | 25.3 | 51, 50, 45 | 0, 0, 0 | 45.3 | 4.8 | 85.9 / 92.9 / 90.7 / 79.0* |
+| 1 | 1 | 4.24 | 1.24 | .230 | 25.5 | 43, 48, 54 | 0, 0, 0 | 45.0 | 5.3 | 85.5 / 93.1 / 90.9 / 79.3* |
+
+  Targets: runs 4.3–4.6 (mean near 4.4), HR 1.07–1.21, GB 43.8, edge 7.2, EV 86.5 / 93.4 / 90.0 / 82.0; * = the ladder's miss (seed 1). Seed 2 agrees within 0.3 mph and 0.3 points of share.
+
+| share | soft | G-SQ worth (s1 / s2) | G-SQ residual | held r | Lift's worth C1 bat | G-SOFT sb / sd_true | SI pop-up gap |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.89 | 4.34 / 4.45* | .366* / .326* | .071* / .095* | 0.61* / 1.94 | .143 / .297* | .84* |
+| 0.25 | 0.89 | 4.25 / 5.49* | .355* / .208* | .036* / .011* | 2.24 / 1.90 | .001* / .019* | .63* |
+| 0.5 | 0.89 | 5.43* / 5.66* | .412 / .432 | .046* / .050* | 2.42 / 2.61 | .235 / .393 | .93* |
+| 0.75 | 0.89 | 5.03* / 4.80* | .396* / .348* | .033* / .053* | 2.18 / 2.27 | .227 / .386 | .14* |
+| 1 | 0.89 | 4.58* / 4.79* | .400 / .394* | .008* / .002* | 0.02* / 0.06* | −.026* / 0* | .03* |
+| 0 | 1 | 4.43* / 4.07 | .412 / .445 | .063* / .028* | 1.43* / 1.54* | .192 / .364* | .08* |
+| 0.25 | 1 | 3.52 / 4.21 | .483 / .497 | .021* / .047* | 0.07* / 0.22* | −.057* / 0* | .14* |
+| 0.5 | 1 | 4.11 / 4.50* | .304* / .325* | .033* / .032* | 0.97* / 0.53* | .116 / .286* | .38* |
+| 0.75 | 1 | 4.53* / 4.70* | .430 / .368* | −.006* / −.008* | 1.43* / 2.21 | −.092* / 0* | .95* |
+| 1 | 1 | 4.17 / 4.79* | .329* / .351* | .051* / .041* | −0.08* / 0.49* | .037* / .15* | .37* |
+
+  Targets: G-SQ worth 0.29–4.40, residual .397–.603, held r −0.16, C1 bat 1.86–5.81, sb .044–.432, sd_true 0.51, gap 1.3. **The held r never goes negative** (−.008 to .095), and the SI pop-up rows miss everywhere: neither knob reaches them. G-SOFT reads physics noise: `soft` has no per-pitcher part, so sd_true is 0 at several points.
+- **Step 3, the holds** (`tools/lib/audit/d1/holds.json`): runs held at 4.40 by one lever alone, a least-squares line through 3 points (seeds 1–3 means), HR and AVG read off the same lines. The squared-up lever is `SWING.collision` (Claude's default); its line is clean. `offLoss`'s is noisy at high shares (a probe at 0.364 left runs where they were), so treat its soft-0.89 holds past share 0.5 as rough.
+
+| share | soft 0.89: `offLoss` (HR) | `collision` (HR, AVG) | soft 1: `offLoss` (HR) | `collision` (HR, AVG) |
+|---|---|---|---|---|
+| 0 | 0.382 (1.07) | 0.2269 (1.05, .249) | 0.281 (1.06) | 0.2339 (1.08, .249) |
+| 0.25 | 0.386 (1.12) | 0.2273 (1.10, .246) | 0.286 (1.12) | 0.2336 (1.12, .245) |
+| 0.5 | 0.380 (1.18) | 0.2277 (1.17, .243) | 0.282 (1.17) | 0.2336 (1.19, .241) |
+| 0.75 | 0.406 (1.24) | 0.2281 (1.24, .238) | 0.279 (1.25) | 0.2333 (1.26, .237) |
+| 1 | 0.392 (1.33) | 0.2281 (1.32, .233) | 0.271 (1.33) | 0.2331 (1.34, .233) |
+
+  Holding runs doesn't hold HR: at share 0.75 and 1, HR stays 1.24–1.34 on either lever and either soft value. So stop rule 3 would fire for d2 at share ≥ 0.75: the runs can be held, but HR only with a lever off the list.
+- **Gates:** `test.js` 278 passed; `gametest.js 1000 7` checksum `4f67f4c7` (before and after pulling in f4); base seasons alone 52–53 s (seeds 1–3), grid seasons 53–59 s at four at once, 76–77 s for the five run beside the re-fit; the drift guard as in step 0. Browser checks not run (the architect's). **Tests changed:** none.
+- **Found, not fixed:** seasontest's 40-man roster check failed on 3 of 60+ swept seasons (share 0.5/soft 0.89 seed 2, team CHD days 165–180, 16 problems; share 0.75/soft 1 with `collision` 0.2342 seed 3, CHD days 182–185, 4; share 1/soft 0.89 with `collision` 0.222 seed 2, NM days 149+, 11). The base passes on every seed. This looks like a latent roster-bookkeeping bug that other game outcomes surface; d2 would fail gate 1 if it ships a point that hits it.
+- **Claude's defaults:** the `B3_TWEAK` hook; the straight-line share; `collision` as the squared-up lever; ladders links-on on seeds 1–2; holds by a 3-point line to 4.40; the fit's objective.
+- **Open for the architect:** (1) which point d2 ships, if any (my read above: share 0.5, soft 0.89, `collision` 0.2277); (2) a lever for the edge and the fly balls' 2 mph, which no launch knob reaches; (3) the held r and the SI pop-up rows, untouched by this grid; (4) the roster check.
+- **Commits:** `2796a40` (step 1), `ef9d5a1` (step 2, holds; pulls in `33e33a1`), `c46cf94` (step 0, the drift base), and this section. **Hand-off:** `claude/r23d1-sweep` is pushed and nothing is merged; the architect reviews.

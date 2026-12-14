@@ -44,6 +44,9 @@ function loadCore() {
     const code = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     vm.runInContext(code, ctx, { filename: rel });
   }
+  // R2.3d1 (Claude's default): B3_TWEAK=file.js (a module `(B3) => { ... }`, as batted.js's --tweak) changes B3.tune in every
+  // sandbox a tool loads, so the ladders and seasontest can be played at a sweep's point without editing js/core/. Unset: no change.
+  if (process.env.B3_TWEAK) require(path.resolve(process.env.B3_TWEAK))(ctx.B3);
   return ctx.B3;
 }
 
