@@ -1721,3 +1721,13 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Claude's defaults:** the `B3_TWEAK` hook; the straight-line share; `collision` as the squared-up lever; ladders links-on on seeds 1–2; holds by a 3-point line to 4.40; the fit's objective.
 - **Open for the architect:** (1) which point d2 ships, if any (my read above: share 0.5, soft 0.89, `collision` 0.2277); (2) a lever for the edge and the fly balls' 2 mph, which no launch knob reaches; (3) the held r and the SI pop-up rows, untouched by this grid; (4) the roster check.
 - **Commits:** `2796a40` (step 1), `ef9d5a1` (step 2, holds; pulls in `33e33a1`), `c46cf94` (step 0, the drift base), and this section. **Hand-off:** `claude/r23d1-sweep` is pushed and nothing is merged; the architect reviews.
+
+## 219. The architect's review of R2.3d1; what R2.3d2 ships (Dec 14, 2026; merged `claude/r23d1-sweep`: tools only, the drift base re-pinned at 33e33a1)
+- **Gates re-run here:** `test.js` 278 passed; `gametest.js 1000 7` checksum 4f67f4c7 (unchanged). **Tests changed:** none. Accepted.
+- **Ruling (Claude's default): share 0.5 with `PIT.soft` retired, the runs held by `offLoss` alone.**
+  - `PIT.soft` multiplies the same off-center loss that `offLoss` sizes (`pitch.js` 357, 370: both enter `lossOff` as factors; `sq` also scales the timing loss). So retiring soft and lowering `offLoss` is close to a rename: the league-wide fudge left over from Deception goes away, and the physics constant owns the size. d1's own holds agree: about 0.27–0.29 at soft 1.
+  - Share 0.5 is d1's best middle point: HR 1.17, Lift's worth 2.4 / 2.6 (pass), G-SQ residual passing. At share ≥ 0.75, HR runs 1.24–1.34 with the runs held (stop rule 3).
+  - **Pre-set rule:** if HR or Lift's worth fails at soft 1, d2 ships d1's own point (soft 0.89 kept, `collision` 0.2277) and says soft stays for R2.3's second half.
+- **Parked (not fixable by the launch knobs):** fly balls about 2 mph hot (92.2 against 90.0) and their edge short (5.8 against 7.2 mph); the sinker pop-up gap; the fair-ball held r never negative; G-SOFT at 0 (no per-pitcher contact skill in the physics, as 196 said).
+- **Found: a bug.** `seasontest.js`'s 40-man roster check failed on 3 swept seasons. It's a gate, so it's fixed before the final review: **R2.3g** (after d2).
+- **Order:** d2 → g → e1 → e2 → e3 → the final review.
