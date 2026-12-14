@@ -1851,3 +1851,33 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - B4's +3.8 (n 1,107) was a straight-line slope within the middle bat-speed tercile. This curve's 1.9–2.5 is a little lower on a different control.
   - Both are cross-sections, so part of the slope is selection (better hitters both lift and hit). X4's within-hitter read was 1.15 [−0.46, 4.31]. The fair comparison is the engine's cross-section against MLB's, as here, not paired replays against a cross-section: that mismatch was the architect's design error in R2.2e and d3.
 - **d4–d5 (after the owner's weekly reset, as asked):** d4 adds this curve to its measurement and names the cause of the early peak. d5's pre-set rule targets the curve's peak bin, its slope and the league mean LA (`phase2-r23.md` rows).
+
+## 225. Review of R2.3 so far, before the owner's pause (Dec 14, 2026; the architect; on `claude/optimistic-rubin-5osy34` at `d3db351`; R2.3g still running in Duet, not reviewed here)
+- **Gates, all re-run here:**
+  - `test.js` 278 passed. `gametest.js 1000 7` checksum 893d326b, all checks passed.
+  - `seasontest.js` seeds 1 / 2 / 3: runs **4.42 / 4.41 / 4.50** (mean 4.44); .242–.244 / .315–.319 / .401–.404; HR 1.19 / 1.17 / 1.17; all checks passed (the 40-man roster check included); **40 / 42 / 41 s** here.
+  - Batter ladder **71 / 31 / 5**, pitch ladder **107 / 27 / 8**.
+  - `boot-check.js`, `player-page-check.js` and `library-check.js` passed.
+- **Test integrity across R2.3 (5e5b200..HEAD, 93 commits):** outside the fixtures, no line of any test was removed or changed; every test change is an addition. The audit fixture gained `hit_distance_sc`; `bridge.test.js` gained set-backs (exact compares kept). All were accepted at their reviews. **Nothing loosened.**
+- **Drift against the pinned base** (33e33a1, `--skip-time`): 45 values past their band. 42 are named in the packets' reports (d2's launch shift, 220). 3 are unnamed: off-speed whiff p50, chase when ahead p95, regulars under .240. All three were logged in 221 for e1, so none is unexplained. 19 verdicts changed, every pass → miss named, except two links-off Raw Power rows (`speedCost.zone_contact`, `barrelCost.ev`) and `R21f.eff_link.CU_h`. Those sit on the noisy links-off and one-seed rows; e1 re-reads them.
+- **Where R2.3 stands against MLB:**
+  - **Right:** runs 4.41–4.50 [4.3–4.6]; AVG .242–.244 [.243–.245]; HR 1.17–1.19; exit speed p50 back near MLB; the flight on 186,255 real air balls with MLB's distance spread; G-SQ worth inside MLB's interval.
+  - **Known gaps, logged:**
+    - Lift's worth: the engine peaks 3° early, mean LA 14.6 against 13.4 (d4–d5).
+    - K % 25.0 [22.1–22.7] and .300 hitters 2 [5–10] (e1–e3).
+    - Pull width (e).
+    - Infield hits 0.94 [0.83], to f5. Liner doubles, to h.
+    - `PIT.soft` 0.89 still in, to the second half with Gate 1.
+    - G-SOFT 0; the sinker pop-up gap; fly balls about 2 mph hot. All to the second half.
+- **Process notes (the architect's own misses, for the next session):**
+  - The drift base must be re-pinned after every merge. It was missed after c3–f3; d1 fixed it, and it hasn't been re-pinned since d2 and d3 merged. **The next packet re-pins first.**
+  - Gates must compare like with like: a paired replay against MLB's cross-section was the error in the Lift rows (223b).
+  - `state.md`'s section order has drifted where the architect's sections and Duet's interleave (219b and 219c after 220). The numbers are unique; read by number.
+- **Verdict:** R2.3 so far is consistent. Every gate passes, nothing was loosened, and every move is named or logged. It's safe to pause.
+
+## 226. Hand-off: the next architect session continues R2.3's first half (after the owner's weekly reset)
+- **Branch:** `claude/optimistic-rubin-5osy34` (not `main`). Docs version 277. Plan: `docs/overhaul/phase2-r23.md` (section 2's rows in order; section 5, the final review's checklist).
+- **First:** review R2.3g (Duet's branch `claude/r23g-roster`, `state.md` 224, the 40-man roster bug), if it has landed. **The next packet re-pins the drift base first.**
+- **Then, in order:** d4 (why Lift stopped paying, plus the curve) → d5 (the curve's shape, pre-set rule) → f5 (a mishit slows the batter) → h (outfielders cut liners off) → e1 → e2 → e3 → the final review (section 5's checklist: run ledger, 2026 holdout, box-score smell test, stopping rule). The scope cap: no new packets after f5 and h; new gaps are logged.
+- **Way of working:** Duet runs Opus medium only. Each packet measures, or ships the architect's named lever under a pre-set rule. Duet runs the Node gates and ladders. The architect re-runs `test.js`, `gametest.js` and the three browser checks, reads the test diffs and the drift guard, and re-pins the base after each merge. Architectural questions go to the architect, not Duet.
+- **Data:** caches v1 and v2 (`audit-cache-v2` has `hit_distance_sc`); the scripts behind the architect's data checks are in `tools/lib/audit/r23-ideas/`.
