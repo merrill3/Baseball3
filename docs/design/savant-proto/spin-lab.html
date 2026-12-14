@@ -99,6 +99,14 @@
 <script src="../../../js/core/save.js"></script>
 <script>
 'use strict';
+// Needs the ratings overhaul's engine (R2.1 on: B3.pitchCard, B3.pitch.breakOf). On an older checkout (main before the overhaul
+// merges) it says so instead of failing.
+if (!(window.B3 && B3.pitchCard && B3.pitch && B3.pitch.breakOf && B3.ratings && B3.ratings.residOf && B3.tune && B3.tune.effOf)) {
+  document.querySelector('main').innerHTML = '<section class="card"><h1 style="font-size:18px;margin:0 0 6px">The Spin Lab needs the overhaul\'s engine</h1>' +
+    '<p style="margin:0">This prototype runs the game\'s own pitch physics, which arrive with the ratings overhaul (branch <code>claude/optimistic-rubin-5osy34</code>). ' +
+    'Open it from that branch, or here once the overhaul merges into main. Its screenshots are in <code>shots/</code>.</p></section>';
+  throw new Error('Spin Lab: the overhaul engine is not loaded');
+}
 const D = window.PROTO, q = new URLSearchParams(location.search);
 if (q.get('scheme')) document.documentElement.classList.add(q.get('scheme'));
 const NAMES = { FF: 'Four-seam', SI: 'Sinker', FC: 'Cutter', SL: 'Slider', CU: 'Curveball', CH: 'Change-up', FS: 'Splitter' };
