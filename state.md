@@ -1731,3 +1731,18 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Parked (not fixable by the launch knobs):** fly balls about 2 mph hot (92.2 against 90.0) and their edge short (5.8 against 7.2 mph); the sinker pop-up gap; the fair-ball held r never negative; G-SOFT at 0 (no per-pitcher contact skill in the physics, as 196 said).
 - **Found: a bug.** `seasontest.js`'s 40-man roster check failed on 3 swept seasons. It's a gate, so it's fixed before the final review: **R2.3g** (after d2).
 - **Order:** d2 → g → e1 → e2 → e3 → the final review.
+
+## 219b. The owner's creative ideas, checked against cache v2 (Dec 14, 2026; the architect; scripts in `tools/lib/audit/r23-ideas/`)
+- **Accepted by the owner:** idea 1 (a mishit slows the batter out of the box) → **R2.3f5**. Idea 5 (the scout's book) → the backlog, for the design overhaul (Docs version 275). Ideas 2–4 checked against the data; each goes into R2.3's first half only if the data matches (owner's rule).
+- **Idea 2, a misread moves the contact point (soft contact through Gate 1): partly matches. Not added to the first half.**
+  - Per pitch it's real. On 336,457 balls in play, residualized by pitch type × location, exit speed falls steadily with how far the pitch's break strays from that pitcher's usual for the type: +0.21 mph at the closest tenth, −0.54 at the farthest (xwOBAcon +.002 → −.006). The contact point sits about 1.1 in deeper.
+  - At the pitcher level it explains nothing. r(a pitcher's mean break deviation, the pitcher's exit-speed residual) = 0.005 on 384 pitcher-seasons, although that residual is stable (split-half SB 0.65 on this coarser control).
+  - So it's a per-pitch term for Gate 1's spec (the second half), not the cause of G-SOFT.
+- **Idea 3, hitter hot zones and selection: doesn't match. Dropped.**
+  - The zone shape of xwOBAcon is barely stable: split-half r 0.14 (placebo 0.04, only 50 hitters with enough balls in every cell); year to year 0.15 (n 274).
+  - Hitters don't swing more at their own hot cells (−0.95 points), and selectivity doesn't predict their results (r −0.11, n 124).
+- **Idea 4, outfielders cut liners off: matches where the gap is. Added as R2.3h.**
+  - On 2024 liners landing 180–330 ft (Denver out), MLB's fielded point (hit coordinates × 2.5 ft) minus the landing distance: singles 57 / 33 / 20 ft, doubles 74 / 45 / 27 ft by band.
+  - The engine on the same balls: singles 56 / 38 / 35, matching (the 2.5 scale checks out on the short singles). Doubles 119 / 82 / 56: the engine's doubles roll about twice as far before anyone picks them up.
+  - Doubles share by band: engine 8.5 / 22.6 / 70.7 %, MLB 15.0 / 19.5 / 58.7 %. That's too many in the deep bands, where the liner gap is. The short band has too few, which the route won't fix; it's reported.
+- **Order:** d2 (running) → g → f5 → h → e1 → e2 → e3 → the final review.
