@@ -1838,3 +1838,16 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - This isn't a new gap; R2.3's own changes undid an owner's calibration. So it's fixed inside the first half (stop rule 2's spirit): **R2.3d4** measures why, and **R2.3d5** ships the lever the architect names.
   - The main suspect is d2's under-curve (`launchCurveUnder` 0.19 → 0.61: a ball met under goes up as a pop-up), with the flight refit and `offLoss` next. A plain `pathLA` resize can't fix a flat run curve.
 - **Order:** g → d4 → d5 → f5 → h → e1 → e2 → e3 → the final review.
+
+## 223b. Lift, clarified for the owner; d4–d5's targets (Dec 14, 2026; the architect; `tools/lib/audit/r23-ideas/lift.js`)
+- **The same measure on both sides:** hitter-seasons (150+ balls in play, 300+ PA), wOBA from play results with fixed weights (BB .69, HBP .72, 1B .88, 2B 1.25, 3B 1.59, HR 2.03), by the hitter's mean launch angle; power terciles by the hitter's 90th-percentile exit speed.
+  - **MLB, cache v2 (827):** mean LA 13.4°, SD 4.4. wOBA by mean LA (<6 / 6–9 / 9–12 / 12–15 / 15–18 / 18–21 / 21+): .310 / .317 / .321 / .320 / .326 / .330 / .325. That's about 1.9 runs per 600 PA per SD (low power 2.3, middle 2.5, high 1.8).
+  - **The engine (3 seasons, seed 1, today's head; 868):** mean LA 14.6°, SD 4.7. wOBA by the same bins: .309 / .309 / .318 / .318 / .324 / .317 / .312. That's about 0.3 runs per SD, with low-power hitters −0.5.
+- **What it means:** in MLB, more lift pays steadily up to about 18–21° of mean LA, then turns down a little. The league's average (13.4°) sits well below that peak, so for a typical hitter more lift helps. The engine peaks about 3° too early (15–18°) and falls too fast past it, and its league mean sits 1.2° high, right at its own peak. So Lift is worth almost nothing.
+- **The owner's question, answered:**
+  - Both: R2.3 undid the owner's choice, and it now disagrees with MLB.
+  - The owner's choice ("Lift slightly better") matches the data in direction and stands.
+  - The owner's point that the relation is non-linear is also right: MLB's curve flattens and dips past about 20°. So the choice is refined (owner's choice, Dec 14) to **sized to MLB's curve, not a straight line**.
+  - B4's +3.8 (n 1,107) was a straight-line slope within the middle bat-speed tercile. This curve's 1.9–2.5 is a little lower on a different control.
+  - Both are cross-sections, so part of the slope is selection (better hitters both lift and hit). X4's within-hitter read was 1.15 [−0.46, 4.31]. The fair comparison is the engine's cross-section against MLB's, as here, not paired replays against a cross-section: that mismatch was the architect's design error in R2.2e and d3.
+- **d4–d5 (after the owner's weekly reset, as asked):** d4 adds this curve to its measurement and names the cause of the early peak. d5's pre-set rule targets the curve's peak bin, its slope and the league mean LA (`phase2-r23.md` rows).
