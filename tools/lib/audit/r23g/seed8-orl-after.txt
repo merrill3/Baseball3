@@ -1,0 +1,27 @@
+before day 110 act 31 res 10 n 41 n60 1 forty 40 dupes 0 
+   il p79:IL60A p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 110 act 31 res 10 n 41 n60 1 forty 40 dupes 0 
+   il p79:IL60A p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 111 act 31 res 10 n 41 n60 0 forty 41 dupes 0 
+   il p79:healedA p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+   move {"day":111,"team":"ORL","kind":"activate","id":"p79"}
+   move {"day":111,"team":"ORL","kind":"option","id":"p66"}
+   move {"day":111,"team":"ORL","kind":"release","id":"p1207","roster":true}
+after  day 111 act 29 res 11 n 40 n60 0 forty 40 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A 
+   resInj  
+   signed 
+before day 112 act 29 res 11 n 40 n60 0 forty 40 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A 
+   resInj  
+   signed 
+after  day 112 act 29 res 11 n 40 n60 0 forty 40 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A 
+   resInj  
+   signed 

@@ -1,0 +1,214 @@
+before day 110 act 31 res 10 n 41 n60 1 forty 40 dupes 0 
+   il p79:IL60A p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 110 act 31 res 10 n 41 n60 1 forty 40 dupes 0 
+   il p79:IL60A p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 111 act 31 res 10 n 41 n60 0 forty 41 dupes 0 
+   il p79:healedA p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+   move {"day":111,"team":"ORL","kind":"activate","id":"p79"}
+   move {"day":111,"team":"ORL","kind":"option","id":"p66"}
+after  day 111 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 112 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 112 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 113 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 113 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 114 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+   move {"day":114,"team":"ORL","kind":"option","id":"p79","shuttle":true}
+   move {"day":114,"team":"ORL","kind":"recall","id":"p80","shuttle":true}
+after  day 114 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 115 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+   move {"day":115,"team":"ORL","kind":"option","id":"p78","shuttle":true}
+   move {"day":115,"team":"ORL","kind":"recall","id":"p75","shuttle":true}
+after  day 115 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 116 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 116 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 117 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 117 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 118 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 118 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 119 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+   move {"day":119,"team":"ORL","kind":"option","id":"p64","shuttle":true}
+   move {"day":119,"team":"ORL","kind":"recall","id":"p60","shuttle":true}
+after  day 119 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 120 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 120 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 121 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 121 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 122 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 122 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 123 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+   move {"day":123,"team":"ORL","kind":"option","id":"p59","shuttle":true}
+   move {"day":123,"team":"ORL","kind":"recall","id":"p62","shuttle":true}
+after  day 123 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:IL10A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 124 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p47:healedA p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+   move {"day":124,"team":"ORL","kind":"activate","id":"p47"}
+   move {"day":124,"team":"ORL","kind":"option","id":"p72"}
+after  day 124 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 125 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 125 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 126 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+   move {"day":126,"team":"ORL","kind":"option","id":"p74","shuttle":true}
+   move {"day":126,"team":"ORL","kind":"recall","id":"p66","shuttle":true}
+after  day 126 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 127 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 127 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 128 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 128 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 129 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+after  day 129 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 130 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+   move {"day":130,"team":"ORL","kind":"option","id":"p62","shuttle":true}
+   move {"day":130,"team":"ORL","kind":"recall","id":"p79","shuttle":true}
+after  day 130 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 131 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+   move {"day":131,"team":"ORL","kind":"option","id":"p79","shuttle":true}
+   move {"day":131,"team":"ORL","kind":"recall","id":"p78","shuttle":true}
+after  day 131 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+before day 132 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A 
+   resInj  
+   signed p1207(il)
+   move {"day":132,"team":"ORL","kind":"IL","id":"p58","list":"IL60"}
+   move {"day":132,"team":"ORL","kind":"recall","id":"p74","for":"p58"}
+after  day 132 act 30 res 11 n 41 n60 1 forty 40 dupes 0 
+   il p54:IL15A p61:IL15A p1207:IL10A p58:IL60A 
+   resInj  
+   signed p1207(il)
+before day 133 act 30 res 11 n 41 n60 1 forty 40 dupes 0 
+   il p54:IL15A p61:IL15A p1207:healedA p58:IL60A 
+   resInj  
+   signed p1207(il)
+   move {"day":133,"team":"ORL","kind":"activate","id":"p1207"}
+   move {"day":133,"team":"ORL","kind":"option","id":"p42"}
+after  day 133 act 29 res 12 n 41 n60 1 forty 40 dupes 0 
+   il p54:IL15A p61:IL15A p58:IL60A 
+   resInj  
+   signed p1207

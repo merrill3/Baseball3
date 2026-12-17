@@ -128,6 +128,42 @@ module.exports = function (reg) {
     for (const id of gone) assert.ok(S2.org[tid].reserves.indexOf(id) < 0 && S2.org[tid].active.indexOf(id) < 0, id + ' not in a new season');
   });
 
+  t('staff: back from the 60-day list with every signed player hurt, the 40-man roster still holds 40 (R2.3g, seasontest seed 8 ORL)', () => {
+    const L2 = B3.league.create('staff-sign-test');
+    const S = B3.season.create(L2);
+    B3.season.sim(L2, S, { days: 3 });
+    const tid = L2.teams[0].id, o = S.org[tid], P = (id) => B3.staff.player(L2, id);
+    const isP = (id) => !!P(id).pitches;
+    const forty = () => o.active.length + o.reserves.length - o.il.filter((id) => S.inj[id] && S.inj[id].list === 'IL60').length;
+    const hurt = (id, list, days) => {
+      S.inj[id] = { name: 'test', list: list, days: days, day: S.day, back: S.day + days, team: tid };
+      if (o.active.indexOf(id) < 0) { o.reserves.splice(o.reserves.indexOf(id), 1); o.active.push(id); }
+      if (o.il.indexOf(id) < 0) o.il.push(id);
+    };
+    // As in the Session 44 test: twelve pitchers on the 60-day list and the rest on the 15-day list bring thirteen signings.
+    const pits = o.active.concat(o.reserves).filter(isP);
+    pits.forEach((id, i) => hurt(id, i < 12 ? 'IL60' : 'IL15', i < 12 ? 80 : 20));
+    const day = S.day;
+    B3.staff.startDay(L2, S, day);
+    const signed = S.moves.filter((m) => m.day === day && m.team === tid && m.kind === 'sign').map((m) => m.id);
+    assert.strictEqual(signed.length, 13, 'thirteen signings (' + signed.length + ')');
+    // Then every signed player goes on the 10-day list, and the 60-day list empties the next morning.
+    for (const id of signed) hurt(id, 'IL10', 10);
+    for (const id of pits.slice(0, 12)) delete S.inj[id];
+    B3.staff.startDay(L2, S, day + 1);
+    // (A release for room, m.room, is the signings' own: twelve pitchers still hurt leave the staff short, so one more signs.)
+    const gone = S.moves.filter((m) => m.day === day + 1 && m.team === tid && m.kind === 'release' && m.roster).map((m) => m.id);
+    assert.ok(forty() <= 40, 'the 40-man roster holds 40 at most (' + forty() + ')');
+    assert.strictEqual(gone.length, 12, 'twelve hurt signed players released (' + gone.length + ')');
+    for (const id of gone) {
+      assert.ok(signed.indexOf(id) >= 0 && P(id).released === day + 1, id + ' is a signed player, marked released');
+      assert.ok(o.il.indexOf(id) < 0 && o.active.indexOf(id) < 0 && o.reserves.indexOf(id) < 0, id + ' off the lists');
+      for (const f in o.fill) assert.notStrictEqual(o.fill[f], id, f + ' no longer fills in for ' + id);
+    }
+    // The next mornings stay at 40, and the one signed player kept comes back from the list as usual.
+    for (let d = day + 2; d <= day + 12; d++) { B3.staff.startDay(L2, S, d); assert.ok(forty() <= 40, 'day ' + d + ': ' + forty()); }
+  });
+
   // ---- Step 3.3: Auto-manage's parts, your lineup cards and order, moves by hand, the weekly job check ----
   t('staff: the preview of a game team changes nothing in the season', () => {
     const L3 = B3.league.create('staff-mine'), S = B3.season.create(L3, { user: L3.teams[0].id });
