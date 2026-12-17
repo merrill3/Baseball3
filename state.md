@@ -1906,3 +1906,136 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Tests changed:** none. One test added (`staff.test.js`: back from the 60-day list with every signed player hurt), which fails before the fix (Duet's 7494fc2: 52 on the 40-man). Accepted.
 - **The fix, accepted (Claude's default):** with no healthy signed player to release, a signed one on a short injured list goes, never one on the 60-day list. `drop` also clears the injured list and any fill-in it was. Seeds 1–7 and 9 are byte-identical, and the ladders are byte-identical.
 - **Housekeeping (Duet's open items):** the gate line's stale ladder bases now point at the drift base. The drift base is re-pinned on this head (below, when its runs finish).
+
+## 228. R2.3d4: why Lift stopped paying, measured (Dec 17, 2026; branch `claude/r23d4-lift` from `claude/optimistic-rubin-5osy34` at `faa0f6b`; a cloud packet session, Opus medium)
+- **Result: measuring only. Nothing changed in `js/` or `tune.js`.** No lever on the list gets the curve's peak into 18–21°. Two levers bring the league mean LA to 13.4 ± 0.7 with a cross-section slope of about 1.0–1.6 runs per SD: `SWING.attack` about 13.1, or `SWING.launchCurveUnder` about 0.45. **My read: `SWING.attack` ≈ 13.1** (below). The peak sits at 15–18° because of fly-ball value, not pop-ups. The engine's opposite-field fly balls carry like pulled ones, so a hitter's fly balls don't get better as their mean LA rises the way MLB's do. That mechanism is off the list (spray and flight).
+- **Two corrections to the brief (a stale assumption, reported):**
+  - The lever is `SWING.launchCurveUnder`, not `BAT.`; `offUnder` and `attack` are `SWING.` too.
+  - Before d2 it was **1.05**, not 0.19. 0.19 was R2.2d's measured-only fit (state.md 815), never shipped. d2 *lowered* it (1.05 → 0.6082). With it, d2 changed `BAT.launchK` 15 → 22.27, `BAT.launchSd` 16 → 11.24, `attack` 12.25 → 14.08, `launchBase` 0.75 → 0.709, `launchCurve` 0.3 → 0.176 and `offUnder` 0.8 → 0.792 (`9de3754`).
+- **Tools** (`tools/lib/audit/r23d4/`; outputs in `out/`):
+  - `split.js`: paired replays with the split. `tools/lib/value.js`'s `measure` gains an optional `onPA` hook, with no output change: the base reproduces d3's 0.77 / −0.16 to the digit.
+  - `sweep.sh`: one sweep point.
+  - `league.js`: a cache's runs, HR and mean LA.
+  - `shape.js`, `flies.js` and `flydir.js`: the batted-ball mix, fly-ball quality and fly balls by direction, by hitter mean LA, on either cache.
+  - `table.js` and `groups.js`: the tables below.
+  - Cache v2 was downloaded per the runbook; `lift.js` on it reproduces 223b exactly (827 hitter-seasons, 13.4°, 1.9 runs per SD).
+
+**Step 1: the split, today's engine** (2,000 games, seeds 1 and 2 averaged). Each cell is the change per 600 PA in count / runs; totals are per seed in the next table. `groups.js` output:
+
+| side | K | BB/HBP | grounders | liners | fly < 300 ft | fly 300+ in park | fly HR | pop-ups |
+|---|---|---|---|---|---|---|---|---|
+| Lift +1 SD | +2.5 / −0.70 | +0.6 / +0.19 | −29.6 / **+1.41** | +0.6 / +0.37 | +3.3 / −0.75 | +9.6 / −1.69 | +2.2 / **+3.26** | +10.8 / **−2.99** |
+| Ground-ball −1 SD | −0.8 / +0.23 | −0.2 / −0.09 | +30.3 / −1.42 | −4.9 / −1.77 | −3.6 / +0.78 | −9.7 / +1.76 | −2.3 / −3.38 | −8.7 / +2.40 |
+
+- Lift's +4.6° turns about 30 grounders per 600 PA into about 11 pop-ups, 13 in-park fly balls and 2.2 HR. Liners barely gain (+0.6). The full category × outcome split, with fly balls by distance band, is in `out/base-s1.txt` and `out/base-s2.txt`.
+
+**Which part flipped since R2.2e** (the same replays at each engine-changing merge, each commit's own engine; `out/hist-*`):
+
+| head | engine change | Lift's worth s1 / s2 (× 4.7°) | Lift side s1 / s2 | the Lift side's step, by group (runs / 600 PA) |
+|---|---|---|---|---|
+| `ea04faf` R2.2e | (base) | **2.75 / 3.01** | 2.64 / 1.89 | grounders +2.40, liners +1.05, HR +4.24, pop-ups −2.56 |
+| `a1e4428` c3 | flight refit, carry spread, `offLoss` 0.30 | 1.86 / 2.39 | 1.00 / 1.21 | **HR +4.24 → +3.29**, liners +1.05 → +0.30 (grounders +0.55) |
+| `b60aeca` f2 | `onRun` 0.036, `lefty` 0.12, `offLoss` 0.34 | 1.36 / 0.90 | 0.29 / −0.18 | **grounders +2.95 → +1.59** (the infield hits Lift gives up are worth more) |
+| `4cde423` d2 = today | the launch shift | 0.77 / −0.16 | −0.38 / −1.44 | pop-ups −2.55 → −2.99, liners +0.85 → +0.37, K +0.28 |
+
+- So no single part flipped it: three steps of about 0.8–1.0 runs each.
+  - The flight refit cut the HR each extra fly ball buys.
+  - f2's infield hits made the grounders Lift gives up worth more.
+  - d2 added pop-ups and took liners away.
+- The fielders are part of f2's step. (`be0cf46`, d1's merge, changed only `onRunCap` at 1000 = no cap, so it wasn't run.)
+
+**Step 2: the curve, like with like** (`lift.js`: wOBA by hitter-season mean LA; 3 engine seasons, seed 1, about 870 hitter-seasons):
+
+| cache | mean LA | slope, runs / 600 PA per SD (low / mid / high power) | peak bin | wOBA <6 · 6–9 · 9–12 · 12–15 · 15–18 · 18–21 · 21+ |
+|---|---|---|---|---|
+| MLB v2 | 13.4 | **1.9** (2.3 / 2.5 / 1.8) | **18–21** | .310 .317 .321 .320 .326 .330 .325 |
+| engine today, seeds 1–3 | 14.6 | 0.3 (−0.5 / 0.9 / 1.1) | 15–18 | .309 .309 .318 .318 .324 .317 .312 |
+| engine today, seeds 4–6 (noise check) | 14.9 | 0.3 (−0.7 / 0.1 / 1.6) | 12–18 | .310 .314 .321 .324 .324 .321 .315 |
+| engine at R2.2e (`ea04faf`) | 13.6 | 1.7 (0.7 / 3.0 / 1.7) | 15–18 | .296 .311 .315 .319 .326 .322 .303 |
+
+- **The early peak and the steep fall predate R2.3:** R2.2e's curve already peaked at 15–18° and fell harder past 21°. R2.3 flattened the rising side. d2 lifted the league mean about 1° (replay base LA 14.1 → 15.4), onto the peak.
+- **Not the cause: pop-ups.** The mix by hitter mean LA matches MLB's (`shape.js`):
+
+| hitter mean LA | MLB: pop-ups % of balls in play | engine | MLB: wOBA on fly balls | engine |
+|---|---|---|---|---|
+| < 6 | 5.3 | 5.5 | .343 | **.533** |
+| 21+ | 16.5 | 17.1 | .534 | **.467** |
+
+  So the pop-up share rises the same way in both, and so does the within-hitter LA SD (about 28 in both). What differs is fly-ball value: in MLB, a high-LA hitter's fly balls are worth much more; in the engine, they are flat or falling.
+- **The cause: fly-ball value doesn't rise with lift.**
+
+| | MLB | engine |
+|---|---|---|
+| HR per fly ball, hitter mean LA <6 → 21+ (`flies.js`) | 10.6 → 20.9 % | 19.6 → 19.0 %, flat |
+| HR per fly ball not pulled | 6.6–7.6 % | 13.2–17.6 % |
+| pulled share of fly balls, <6 → 21+ | 18.5 → 40.6 % | 11.4 → 26.8 % |
+
+  By direction (`flydir.js`), today's engine against MLB:
+
+| | share of fly balls | EV | 95+ mph | HR % | HR % on 95+ |
+|---|---|---|---|---|---|
+| **opposite field** (engine) | **43.3 %** | 90.2 | 40.1 % | **17.8 %** | **43.6 %** |
+| opposite field (MLB) | 35.1 % | 86.7 | 25.2 % | 5.0 % | 19.3 % |
+| pulled (engine) | 19.8 % | 94.1 | | 32.8 % | |
+| pulled (MLB) | 28.5 % | 92.6 | | 34.7 % | |
+| center (engine) | | | | 10.8 % | |
+| center (MLB) | | | | 7.6 % | |
+
+  At R2.2e the engine's opposite field was 37.9 % of fly balls with 14.3 % HR, and 24.3 % were pulled.
+  - The engine's opposite-field fly balls are too many, hit too hard, and carry too far. So a ground-ball hitter's few fly balls are as productive as a lift hitter's, and the curve has nothing to climb on past 15–18°.
+  - Two contributors are visible in the diffs (not swept: off the list):
+    - c3's flight refit lowered `BALL.sliceLift` 0.016 → 0.010, so a sliced ball keeps more carry.
+    - d2's `launchK` 15 → 22.3 raised the lift term that `SWING.sprayLA` turns into opposite-field spray. That is likely why the opposite-field share rose 37.9 → 43.3 %.
+  - The same reason explains the `pathPull` point. In today's engine, more pull moves fly balls from the opposite field (17.8 % HR) toward center (10.8 %), so more pull *costs* runs.
+
+**Steps 3–4: the levers, each alone** (paired worth: seeds 1 / 2 × 4.7°; the curve and the league line: 3 engine seasons, seed 1). Targets: peak 18–21; slope 1.9 ± 1.0; mean LA 13.4 ± 0.7; runs 4.3–4.6; HR 1.07–1.21.
+
+| point | paired worth | Lift side | curve mean LA | slope | peak | runs | HR | wOBA by bin |
+|---|---|---|---|---|---|---|---|---|
+| today | 0.77 / −0.16 | −0.38 / −1.44 | 14.54 | 0.3 | 15–18 | 4.44 | 1.18 | .309 .309 .318 .318 .324 .317 .312 |
+| `launchCurveUnder` 0.19 | −0.29 / 0.32 | −1.46 / −0.43 | 11.91 | 1.0 | 12–15 | **4.76** | 1.20 | .316 .324 .330 .333 .327 .333 .320 |
+| `launchCurveUnder` 0.40 | 0.43 / 0.35 | −0.68 / −0.93 | **13.08** | **1.4** | 15–18 | 4.59 | 1.19 | .304 .318 .324 .326 .329 .321 .318 |
+| `launchCurveUnder` 0.45 | 0.45 / 0.30 | −0.21 / −0.48 | **13.55** | **0.9** | 15–18 | 4.55 | 1.20 | .312 .318 .320 .324 .328 .320 .319 |
+| `launchCurveUnder` 1.0 | 0.70 / 1.00 | −0.57 / 0.59 | 16.92 | 0.6 | 18–21 | **4.18** | 1.14 | – .292 .305 .309 .312 .316 .304 |
+| `offUnder` 0.6 | 0.25 / 0.07 | −1.50 / −1.47 | 14.50 | 1.0 | 15–18 | 4.58 | **1.26** | .305 .312 .320 .323 .326 .326 .317 |
+| `offUnder` 1.0 | −0.06 / 0.31 | −1.20 / −1.01 | 14.69 | 0.4 | 12–15 | **4.28** | 1.09 | .293 .310 .313 .316 .316 .316 .306 |
+| `attack` 12.7 | 0.60 / 1.09 | −0.50 / −0.12 | **13.05** | **1.6** | 15–18 | 4.38 | 1.09 | .295 .313 .318 .317 .322 .311 .317 |
+| `attack` 13.1 | 0.53 / 0.56 | −1.14 / −0.01 | **13.45** | **1.0** | 12–15 | 4.35 | 1.11 | .302 .311 .311 .323 .320 .316 .310 |
+| `attack` 13.4 | 1.15 / 0.88 | 0.36 / −0.04 | **13.73** | **1.2** | 15–18 | 4.32 | 1.10 | .308 .307 .315 .317 .320 .317 .314 |
+| `offLoss` 0.27 | −0.23 / 0.18 | −0.23 / −1.11 | 14.40 | 0.7 | 15–18 | **4.67** | **1.28** | .311 .320 .326 .326 .329 .328 .320 |
+| `offLoss` 0.42 | 0.04 / 0.85 | −1.82 / −0.73 | 14.68 | 0.9 | 15–18 | **4.20** | 1.08 | .291 .301 .308 .309 .317 .310 .307 |
+| `pathPull` 7.75 (context; off the list) | −0.88 / −1.02 | −2.30 / −2.87 | 14.42 | 0.1 | 15–18 | 4.38 | 1.16 | .310 .308 .315 .319 .323 .320 .307 |
+| `pathPull` 11.63 (context) | −1.67 / −2.09 | −3.01 / −3.92 | 14.51 | −1.9 | 12–15 | 4.32 | 1.14 | .307 .318 .318 .320 .319 .315 .302 |
+
+- **Noise:**
+  - The curve's slope moves about ±0.4 between neighbouring points (the three `attack` points aren't monotonic). Seeds 4–6 repeat the base's 0.3.
+  - Each bin's wOBA has an SE of about .003–.004, so a peak called between bins .003 apart is a coin flip.
+  - The paired worth differs by up to 1 run between seeds 1 and 2.
+- **What each lever does:**
+  - **Paired worth** stays between about −0.3 and 1.2 at every listed point. The split's shape (grounders +1.3, pop-ups −2.9, in-park fly balls −2.4, HR +3.3, K −0.75) barely changes, because none of these levers touches where the fly balls go or how far they carry.
+  - **`attack` and `launchCurveUnder`** move the league mean LA: about −1.1° per degree of `attack`, and about +0.6° per 0.1 of `launchCurveUnder`. With the mean below the peak, the cross-section slope comes back to about 1.0–1.6. Their curves stay flat-topped at 15–18°.
+  - **`offUnder` and `offLoss`** mostly move runs and HR (−0.3 / +0.15 runs for ± about 0.2), not the curve or the mean.
+  - **The flight constants** (read only): `BALL.lift` 0.001667, `drag` 0.001706, `dragPow` 0.542, `liftFull` 43.3, `sliceLift` 0.010, `hookLift` 0.0161, `hookTo` 25.6, `spinSd` 0.386, `airSd` 0.0359 (c3). They aren't swept.
+- **My read (Claude's default; the architect names the lever):** **`SWING.attack` about 13.1** is the best single lever on the list.
+  - It undoes the part of d2 that put the league on the peak (12.25 → 14.08 raised the replays' base LA by about 1.2°), and it is a plain level shift.
+  - At 13.1–13.4: mean LA 13.45–13.73 ✓, slope 1.0–1.2 (inside 1.9 ± 1.0, low half), HR 1.10–1.11 ✓, paired worth 0.5–1.2.
+  - Runs fall to 4.32–4.35. That is inside 4.3–4.6 on this one cache but under the "mean near 4.4", so d5 may meet stop rule 3 if seeds 2–3 dip under 4.3.
+  - `launchCurveUnder` about 0.40–0.45 is the close second: mean LA 13.1–13.6 ✓, slope 0.9–1.4, but runs 4.55–4.59 and HR 1.19–1.20 sit at their bands' top edges.
+  - **Neither reaches the 18–21° peak**, and nothing on the list will. The peak needs fly-ball value to rise with lift: fewer and weaker opposite-field fly balls (`SWING.sprayLA`, the spray from hitting under), or less carry on sliced fly balls (`BALL.sliceLift`, a flight-fit constant).
+    - Both are off the list, and `sliceLift` belongs to the c3 fit. The owner's park-carry choice (`BALL.air.k`) isn't involved.
+    - The architect's call: move the peak target to a later packet (with "Pull width", which is logged for e), or measure those two in a d4b.
+- **Gates:** `node tools/test.js`: **all tests passed (279)**, after the `value.js` hook. No engine change, so `gametest.js`, the seasons, the ladders and the drift guard weren't run. The browser checks are the architect's.
+- **Tests changed:** none.
+- **Decisions (Claude's defaults):**
+  - The split's categories: K, BB/HBP, and balls in play by Statcast's LA bands × outcome. Fly balls also by distance band from `B3.ball.flight` in the standard park with no carry draws (a home run counts as 350+). The split is each category's summed run value, change per 600 PA.
+  - The `onPA` hook in `value.js` rather than a copy of `measure`.
+  - Sweep values: `launchCurveUnder` 0.19 (the brief's "was"), 0.40, 0.45, 1.0; `offUnder` 0.6, 1.0; `attack` 12.7, 13.1, 13.4; `offLoss` 0.27, 0.42.
+  - `pathPull` ×2 and ×3 added as context points (off the list, measured only).
+  - A second base cache (seeds 4–6) as the curve's noise check.
+  - The history replays at `ea04faf`, `a1e4428` and `b60aeca` in scratch worktrees, with this `split.js` and the same three-line hook patched into each commit's `value.js`.
+  - "Pulled" means 15° or more toward the pull side, from `hc_x`/`hc_y` in MLB and the engine's own `spray`.
+  - The caches stay outside the repo (deleted after each point; about 65 MB each).
+- **Hand-off:** `claude/r23d4-lift` is pushed; nothing is merged. The architect reviews and names d5's lever (my read: `SWING.attack` ≈ 13.1, with a runs check on seeds 1–3), and decides where the 18–21° peak goes. Open items:
+  1. The peak target is unreachable with the listed levers (opposite-field carry and spray).
+  2. Lift's worth fell in three steps (c3, f2, d2), not one.
+  3. The brief's "0.19 before d2" is stale (it was 1.05).
