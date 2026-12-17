@@ -12,5 +12,7 @@ case $JOB in
     rm -rf $SCR/$NAME-ec; B3_TWEAK=$T node tools/audit.js engine-cache --seasons=3 --seed=1 --out=$SCR/$NAME-ec > $D/$NAME-cache.txt 2>&1
     node tools/lib/audit/r23d4/league.js $SCR/$NAME-ec >> $D/$NAME-cache.txt
     node tools/lib/audit/r23-ideas/lift.js $SCR/$NAME-ec >> $D/$NAME-cache.txt
+    node tools/lib/audit/r23d4/flies.js $SCR/$NAME-ec > $D/flies-$NAME.txt
+    node tools/lib/audit/r23d4/shape.js $SCR/$NAME-ec > $D/shape-$NAME.txt
     rm -rf $SCR/$NAME-ec ;;
 esac
