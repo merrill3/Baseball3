@@ -1894,3 +1894,15 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Then, in order:** d4 (why Lift stopped paying, plus the curve) → d5 (the curve's shape, pre-set rule) → f5 (a mishit slows the batter) → h (outfielders cut liners off) → e1 → e2 → e3 → the final review (section 5's checklist: run ledger, 2026 holdout, box-score smell test, stopping rule). The scope cap: no new packets after f5 and h; new gaps are logged.
 - **Way of working:** Duet runs Opus medium only. Each packet measures, or ships the architect's named lever under a pre-set rule. Duet runs the Node gates and ladders. The architect re-runs `test.js`, `gametest.js` and the three browser checks, reads the test diffs and the drift guard, and re-pins the base after each merge. Architectural questions go to the architect, not Duet.
 - **Data:** caches v1 and v2 (`audit-cache-v2` has `hit_distance_sc`); the scripts behind the architect's data checks are in `tools/lib/audit/r23-ideas/`.
+
+## 227. The architect's review of R2.3g; R2.3's first half runs on its own (Dec 17, 2026; merged `claude/r23g-roster` into `claude/optimistic-rubin-5osy34`)
+- **The owner's instructions (Dec 17), the way of working until R2.3's first half ends:**
+  - The architect dispatches each packet as its own cloud session (`create_session`: merrill3/Baseball3, Opus, medium effort, its own branch from the overhaul branch's head), with no relays.
+  - A check-in is scheduled 60 minutes after each dispatch. A packet that failed or stalled is retried once, then the work stops.
+  - Review and merge as in 226. Never merge to `main`. Re-pin the drift base after each merge, and keep Stopped at current.
+  - Stop and wait for the owner on: a choice of theirs, a gate failing twice, a pre-set rule escalating, the scope cap, or low usage.
+  - After e3, the final review (section 5). Then one summary for the owner.
+- **Gates re-run here:** `test.js` 279 passed; `gametest.js 1000 7` checksum 893d326b (unchanged, as reported); the three browser checks passed.
+- **Tests changed:** none. One test added (`staff.test.js`: back from the 60-day list with every signed player hurt), which fails before the fix (Duet's 7494fc2: 52 on the 40-man). Accepted.
+- **The fix, accepted (Claude's default):** with no healthy signed player to release, a signed one on a short injured list goes, never one on the 60-day list. `drop` also clears the injured list and any fill-in it was. Seeds 1–7 and 9 are byte-identical, and the ladders are byte-identical.
+- **Housekeeping (Duet's open items):** the gate line's stale ladder bases now point at the drift base. The drift base is re-pinned on this head (below, when its runs finish).
