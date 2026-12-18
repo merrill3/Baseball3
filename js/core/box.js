@@ -225,6 +225,21 @@
   const pad = (x, n) => String(x).padStart(n);
   const padR = (x, n) => String(x).padEnd(n);
 
+  // A name in a column n wide, always followed by at least one space, so it never runs into the next column (R2.3t).
+  // A name too long for it shows the first name as an initial ("H. Kawaguchi"), and one still too long is cut with a
+  // period. Claude's default: batting names get 19 characters (all but about 1 in 1,000 generated names fit whole).
+  function nameCell(s, n) {
+    s = String(s);
+    const fit = n - 1;
+    if (s.length > fit) {
+      const sp = s.indexOf(' ');
+      if (sp > 0) s = s[0] + '. ' + s.slice(sp + 1);
+      if (s.length > fit) s = s.slice(0, fit - 1) + '.';
+    }
+    return padR(s, n);
+  }
+  const NAME_W = 20, POS_W = 4, LABEL_W = NAME_W + POS_W; // the batting lines' name and position columns
+
   function endText(g) {
     const r = g.result;
     if (!r) return 'In progress';
@@ -249,12 +264,12 @@
     }
     for (const t of T) {
       out.push('');
-      out.push(padR(t.name, 22) + '   PA  AB   R   H RBI  BB   K');
+      out.push(padR(t.name, LABEL_W) + '   PA  AB   R   H RBI  BB   K');
       const tot = zero(['PA', 'AB', 'R', 'H', 'RBI', 'BB', 'K']);
       for (const b of t.batting) {
-        out.push(padR(b.name, 14) + padR(b.pos, 8) + ['PA', 'AB', 'R', 'H', 'RBI', 'BB', 'K'].map((k) => { tot[k] += b[k]; return pad(b[k], 4); }).join(''));
+        out.push(nameCell(b.name, NAME_W) + padR(b.pos, POS_W) + ['PA', 'AB', 'R', 'H', 'RBI', 'BB', 'K'].map((k) => { tot[k] += b[k]; return pad(b[k], 4); }).join(''));
       }
-      out.push(padR('Totals', 22) + ['PA', 'AB', 'R', 'H', 'RBI', 'BB', 'K'].map((k) => pad(tot[k], 4)).join(''));
+      out.push(padR('Totals', LABEL_W) + ['PA', 'AB', 'R', 'H', 'RBI', 'BB', 'K'].map((k) => pad(tot[k], 4)).join(''));
       const notes = [];
       for (const k of ['2B', '3B', 'HR', 'SF', 'GIDP', 'SB', 'CS']) {
         const who = t.batting.filter((b) => b[k]).map((b) => b.name + (b[k] > 1 ? ' ' + b[k] : ''));
@@ -266,9 +281,9 @@
     }
     for (const t of T) {
       out.push('');
-      out.push(padR(t.name + ' pitching', 22) + '   IP   H   R  ER  BB   K  HR    P-S');
+      out.push(padR(t.name + ' pitching', LABEL_W) + '   IP   H   R  ER  BB   K  HR    P-S');
       for (const p of t.pitching) {
-        out.push(padR(p.name, 22) + pad(p.IP, 5) + ['H', 'R', 'ER', 'BB', 'K', 'HR'].map((k) => pad(p[k], 4)).join('') + pad(p.P + '-' + p.S, 7));
+        out.push(nameCell(p.name, LABEL_W) + pad(p.IP, 5) + ['H', 'R', 'ER', 'BB', 'K', 'HR'].map((k) => pad(p[k], 4)).join('') + pad(p.P + '-' + p.S, 7));
       }
     }
     return out.join('\n');
@@ -276,6 +291,16 @@
 
   const FIELD = { LF: 'left', CF: 'center', RF: 'right' };
   const BASE = { 1: 'first', 2: 'second', 3: 'third', 4: 'home' };
+  // The fielder by role, for "reaches on an error by the shortstop" (R2.3t; B3.data.POS_NAME names the position).
+  const ROLE = {
+    P: 'pitcher', C: 'catcher', '1B': 'first baseman', '2B': 'second baseman', '3B': 'third baseman',
+    SS: 'shortstop', LF: 'left fielder', CF: 'center fielder', RF: 'right fielder'
+  };
+  // A double (or triple) play worded by its batted ball (R2.3t): a ground-ball play by the ball's type (a line drive
+  // fielded on the hop lines into it), a ball caught in the air with a runner doubled off by the catch's code.
+  const BB_VERB = { ground: 'grounds', line: 'lines', fly: 'flies', popup: 'pops' };
+  const CAUGHT_VERB = { LO: 'lines', FO: 'flies', PO: 'pops' };
+  function multiPlay(e, verb, pos) { return verb + ' into a ' + (e.out >= 3 ? 'triple' : 'double') + ' play, ' + pos; }
 
   function list(names) {
     return names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
@@ -295,12 +320,12 @@
       case 'HBP': s = 'is hit by a pitch'; break;
       case 'K': s = 'strikes out ' + (lastPitch && lastPitch.r === 'C' ? 'looking' : 'swinging'); break;
       case 'GO': s = 'grounds out to ' + pos; break;
-      case 'FO': s = 'flies out to ' + pos; break;
-      case 'LO': s = 'lines out to ' + pos; break;
-      case 'PO': s = 'pops out to ' + pos; break;
-      case 'DP': s = 'grounds into a double play, ' + pos; break;
+      case 'FO': case 'LO': case 'PO':
+        s = e.out >= 2 ? multiPlay(e, CAUGHT_VERB[e.res], pos) : CAUGHT_VERB[e.res] + ' out to ' + pos;
+        break;
+      case 'DP': s = multiPlay(e, BB_VERB[e.bb] || 'grounds', pos); break;
       case 'FC': s = 'reaches on a fielder\'s choice, ' + pos; break;
-      case 'E': s = 'reaches on an error by the ' + pos; break;
+      case 'E': s = 'reaches on an error by the ' + (ROLE[e.fl] || pos); break;
       case 'SF': s = 'hits a sacrifice fly to ' + pos; break;
       default: s = e.res;
     }
