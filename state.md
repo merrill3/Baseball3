@@ -3788,3 +3788,8 @@ Each only drops Craftiness or reads the new version; nothing loosened. Evidence:
 
 ### Hand-off
 k3 done: Craftiness is gone from the game, the Library, the Reference and saves (version 4), with nothing played changed. Next: the architect's review (and the three browser checks); k2 then re-runs as the league tunnel term plus Game Calling (274).
+
+## 286. The architect's ruling on k4: measure the scatter first (Dec 18, 2026; `claude/r23k4-spot` @ 6163d7a, nothing shipped, not merged yet; report 280, run in Duet)
+- **k4's rule failed at its closest point** (typeSpot in residual form, the engine's type gaps on MLB's within 0.07 ft, and zone × 1.28): the matched share 21.9 % against 19.9 ± 1.5, the zone % −0.65 against a band of 0.3. BB %, chase, runs and the ledger pass. No zone scale passes both, because the matched share rises with the scale. The tunnel's chase readings at the closest point: matched +1.85, unmatched −1.40 [MLB +4.27 / −4.23].
+- **Ruling (agreeing with the packet's channel note): (b), measure the scatter first (k4b).** The rule isn't loosened after the data (charter 5.4); the zone band is a packet-chosen default and stays as set. The overshoot has a named physical cause (the engine's early-path gaps spread 7–12 % narrower than MLB's), so it's measured, then k4 re-runs with its rule unchanged. Taking the closest point would ship a known overshoot, and leaving location off would drop MLB's mechanism (281).
+- **The unmatched penalty (−1.4 against −4.2) is k2's job** (the tunnel term on both sides, 275), after k4 lands.
