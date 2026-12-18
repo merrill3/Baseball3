@@ -35,13 +35,10 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | C | The season-time gate not judged on the Duet machine (base reads 129 s there); `--skip-time` | read 99–126 s against 90 | state 252 | |
 | Dec 18 | C | j3a round 2's forms: `depthLoss` a shape (mean 1), `devRead` centred | air-only loss; uncentred read | state 263, 266 | |
 | Dec 18 | S | s2's `ldLean` dropped (breaks tag-ups, barely moves liner double-ups); HR rule kept strict, so s2 folds into j3b if it misses | fix the lean's timing now; loosen HR for the interim | state 264 | |
-<<<<<<< HEAD
 | Dec 18 | C | The Stopped at and Docs version lines keep only the current state; each update replaces them (no "Before that"), and the history lives in `state.md` and `docs/archive/` | keep appending | plan.md, Docs version 306 | |
-=======
 | Dec 18 | S | R2.3v: a tell read per ordered pitcher-pair (previous → this type) | unordered pairs | state 278 | |
 | Dec 18 | S | R2.3v: exposure read as tells minus middle-label pairs in each bin (a difference in differences) | the raw penalty by bin | state 278 | |
 | Dec 18 | S | R2.3v: a sensitivity run added after the first look (lower floors, labels at the pair means' terciles); the pre-registered verdicts stand | replace the pre-registered run | state 278 | |
 | Dec 18 | S | R2.3v: "worth showing" bars: 0.02 runs a team-game per SD; descriptive SB ≥ 0.7 and y2y r ≥ 0.5; labels kappa ≥ 0.4 | k1's rating floor, 0.05 per +10 | state 278 | |
 | Dec 18 | C | R2.3v: cluster bootstrap over pitchers / batters; floors 15 / 25 / 20 / 30 a half (distance / penalty / cell / batter) | a bootstrap over units | state 278 | |
 | Dec 18 | C | R2.3v: k1's `mlb.js` exported (module guard) so v reuses its path, cuts and residuals | copy the code | state 278 | |
->>>>>>> origin/claude/r23v-tunnel
