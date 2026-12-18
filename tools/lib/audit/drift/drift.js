@@ -45,15 +45,21 @@ const MACHINE = { 'league.seconds': 1 };
 // The run ledger (R2.3i; phase2-r23.md 6.2, the final review's finding 2): tools/runledger.js's JSON on the engine cache of
 // seasons on the run seeds (1-3, `audit.js engine-cache --seasons=3 --seed=1`) against cache v2. Each part is a value
 // 'ledger|<row>|<field>' in runs a team-game: total (innings, running, rate, context, advance, gap, and the contact view's
-// count, quality, conversion), roll.<K|BB|GB|LD|FB|PU|other|cut> (rate, context, advance, sum), class.<outcome class>
+// count, quality, conversion), roll.<K|BB|GB|LD|FB|PU|other|cut> (rate, context, advance, sum; a roll of one class only its
+// sum), class.<outcome class>
 // (rate, context, advance) and group.<softGB|hardGB|LD|softFB|hardFB|PU|noEVLA> (count, quality, conversion). The base keeps
 // each part's value on every base season (one season a seed, seeds 1-9) and their SD; the band is the league line's rule
 // (mode 'mean': x * SD * sqrt(2 / the run seeds), a value the same on every seed gets the floor), and the base value is the
 // pooled ledger of the run seeds itself when given (what a run of the same code writes), else the mean of those seeds. A part
 // that moves more than LEDGER.cap (0.05 runs a team-game, the final review's rule) is flagged even inside its band, unless
 // named. A class (or roll, or group) absent from one file is 0 there: an outcome that never happened adds no runs.
-// The sizes: the reshuffle test (state.md 243): x 3.5 as the league line, re-checked on the ledger.
-const LEDGER = { x: 3.5, floorRel: 0.04, floorAbs: 0.001, cap: 0.05, runSeeds: ['1', '2', '3'] };
+// The sizes (R2.3i, state.md 243; Claude's default, the R2.3c1 rule: the smallest multiple on half steps where the pooled rate
+// and every run's stay at or under 1%): nine pooled ledgers of other leagues (seeds 10-36 in threes) relabelled as seeds 1-3
+// flag 0.84% at 3x (runs up to 1.90%), 0.28% at 3.5x (one run 1.27%), 0.07% at 4x (every run 0.63% or less), so 4x. With the
+// cap on top, 0.84% (two runs over 1%: other leagues' players move whole roll-ups past 0.05). Eight re-rolls of the gate
+// seeds' own leagues (the games' dice only, tools/lib/audit/r23i/reroll.js: the noise a packet meets) flag 0.00% at 4x and
+// 0.08% with the cap (one value: total.gap, 0.071, the league's runs), every run 0.63% or less. So the cap stays 0.05.
+const LEDGER = { x: 4, floorRel: 0.04, floorAbs: 0.001, cap: 0.05, runSeeds: ['1', '2', '3'] };
 const ROLL = { strikeouts: 'K', 'walks + HBP': 'BB', 'bunts / other': 'other' };
 const GROUP = { 'soft grounders (<90 mph, <10 deg)': 'softGB', 'hard grounders (90+, <10)': 'hardGB', 'liners (10-25 deg)': 'LD',
   'fly balls 25-50 deg, <95 mph': 'softFB', 'fly balls 25-50 deg, 95+ mph': 'hardFB', 'pop-ups (50+ deg)': 'PU', 'no EV/LA': 'noEVLA' };
@@ -68,7 +74,16 @@ function ledgerParts(L) {
   let c = 0, q = 0, v = 0;
   for (const g of L.groups || []) { c += g.count; q += g.quality; v += g.conversion; }
   put('total', 'count', c); put('total', 'quality', q); put('total', 'conversion', v);
-  for (const k in L.rolled || {}) { const r = L.rolled[k], row = 'roll.' + (ROLL[k] || slug(k)); put(row, 'rate', r.rate); put(row, 'context', r.context); put(row, 'advance', r.advance); put(row, 'sum', r.rate + r.context + r.advance); }
+  // A roll of one class (strikeouts; the runner-out cut-offs) repeats that class's parts: only its sum is kept, so one move
+  // isn't counted twice (runledger.js's roll-up, its key for each class).
+  const rollOf = (c) => (c === 'K' ? 'strikeouts' : c === 'BB' || c === 'IBB' || c === 'HBP' ? 'walks + HBP' : c === 'bunt' || c === 'other' ? 'bunts / other' : c.split(' ')[0]);
+  const inRoll = {};
+  for (const r of L.classes || []) inRoll[rollOf(r.cls)] = (inRoll[rollOf(r.cls)] || 0) + 1;
+  for (const k in L.rolled || {}) {
+    const r = L.rolled[k], row = 'roll.' + (ROLL[k] || slug(k));
+    if (inRoll[k] !== 1) { put(row, 'rate', r.rate); put(row, 'context', r.context); put(row, 'advance', r.advance); }
+    put(row, 'sum', r.rate + r.context + r.advance);
+  }
   for (const r of L.classes || []) { const row = 'class.' + slug(r.cls); put(row, 'rate', r.rate); put(row, 'context', r.context); put(row, 'advance', r.advance); }
   for (const g of L.groups || []) { const row = 'group.' + (GROUP[g.group] || slug(g.group)); put(row, 'count', g.count); put(row, 'quality', g.quality); put(row, 'conversion', g.conversion); }
   return out;

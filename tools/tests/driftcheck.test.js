@@ -343,7 +343,7 @@ module.exports = function (t) {
       assert.strictEqual(run([B].concat(lad)).status, 1); // the ledger is part of the gate
       const sh = run(['reshuffle', B, f('r.json', D.makeRun(null, null, [], D.makeLedger(ledgerJson({ tg: 3 * 4862 })))), '--ledger-cap=0.05,inf']);
       assert.strictEqual(sh.status, 0, sh.stdout + sh.stderr);
-      assert.ok(/ledger x 3.5 .*cap 0.05.*\n.*cap Infinity/.test(sh.stdout), sh.stdout);
+      assert.ok(new RegExp('ledger x ' + D.LEDGER.x + ' .*cap 0.05.*\n.*cap Infinity').test(sh.stdout), sh.stdout);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
