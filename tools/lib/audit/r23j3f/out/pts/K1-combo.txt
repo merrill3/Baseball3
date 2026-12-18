@@ -1,0 +1,6 @@
+point: K1-combo (C3 + tools/lib/audit/r23j3d/out/set/K1-combo.json)
+season 2027 (seed 1): 2432 games, 732229 pitches, 75.0 s
+season 2028 (seed 2): 2434 games, 728125 pitches, 76.4 s
+season 2029 (seed 3): 2431 games, 738971 pitches, 74.1 s
+point.js: 383504 balls in play with terms; unmatched {"align":0,"rv":128,"terms":0,"skipped":62301}
+team-games 14594; runs 4.694, HR 1.263 a team-game; mean LA 13.31 (383504 balls in play)
