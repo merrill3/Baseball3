@@ -3512,3 +3512,67 @@ Seven miss → pass flips (`L1.launch.la_sd`, `B1.json gb`, `speedCost.zone_cont
 - **The remaining gap is the batted-ball mix:** pop-ups +0.4 and 95+ mph fly balls −0.5 a team-game. It's the same excess s2 makes worse (264).
 - **The owner's choice (asked this session): measure first.** j3c measures the mix (`phase2-r23.md` 6.3 item 1b). Then **one packet ships the depth link, s2 and j3c's fix together, with no run hold.** The other choices were shipping partial now with a hold, or accepting Lift as is.
 - **Merged:** j3a's four mechanisms in `pitch.js`, each off while its key is absent (`test.js` and `gametest.js` re-run here: below). `PITCH.devMean` is a new per-type key, measured.
+
+## 265. R2.3j3c: the batted-ball mix, measured (Dec 18, 2026; branch `claude/r23j3c-mix` from `claude/optimistic-rubin-5osy34` at `d77f59e`; a Duet thread session, Opus medium; ships nothing)
+**Defaults that shape scope** (Claude's defaults; each changes what j3b gets):
+- **The mix is the run ledger's six groups** (`tools/runledger.js`: pop-ups = 50°+, soft fly balls = 25–50° under 95 mph, 95+ fly balls, liners 10–25°, grounders under 10° split at 90 mph), on both sides, so the lever table reads straight in ledger units. Option not taken: Statcast's own `bb_type` labels (MLB's "PU out" 1.80 a team-game in the class table is that label, not 50°+).
+- **`depthLA`'s six knots sit at MLB's balls-in-play depth fifths' edges** (−5 / 23.51 / 27.98 / 31.92 / 36.58 / 71.59 in), not at the fly-ball fifths' edges j3a's keys use, because its target is every ball in play's launch angle by depth. It's fitted offline (`fitla.js`: each ball's launch angle minus its own `depthLA`, plus the new curve at its depth; a linear least-squares fit to MLB's mean LA by fifth, with a 0.05 penalty on second differences for the sixth knot). Option not taken: fitting the whole LA distribution by fifth (more knots or a spread term; out of one curve's reach).
+- **In the combos, `depthLA` also sets the mean LA** (re-fitted offline at each curve value; the mean lands at 13.3), so `attack` stays at G's 10.35. Option not taken: refit `attack` alongside (one more key moving).
+- **s2's candidate is emulated in the tweak** (`TYPE[t].reach` read patched into `pitch.js` in memory, plus `BALL.grassOn` 0.60, `grassFrom` 150, `pivot` 0.65; no `ldLean`), because `claude/optimistic-rubin-5osy34` has neither s2's code nor `candidate.js`. The base `pitch.js` is untouched.
+- **Each lever is swept once each way from G + s2 (point S), three seeds:** `launchCurveUnder` 0.30 / 0.90 (now 0.6082), `offUnder` 0.60 / 1.00 (0.7922), `heightLA` 0 / 20 (10), and `depthLA` as fitted. The combos' 0.166 is R2.3d1's re-fit at share 1 (state 219), picked because the offline replay put the pop-ups on MLB's there.
+- **C3 adds `offUnder` 1.00 to C2** so the runs and HR land in d5's band with no hold. That goes one step past (d)'s question (the mix), and it's on the list. Option not taken: stopping at C2 (mix closed, runs 4.67 and HR 1.28 hot).
+- The packet's `BAT.launchCurveUnder` is `SWING.launchCurveUnder` in the code; `offUnder` moves exit speed only, never launch angle.
+
+**Result: one no-hold set on the list closes the mix: `launchCurveUnder` 0.166 + `depthLA` (−21.36 / −3.77 / 8.69 / 9.87 / 4.38 / −2.46°) on G + s2 (C2).** Pop-ups 2.65 [2.66] and 95+ fly balls 2.57 [2.45] a team-game; the mix's ledger part goes from −0.67 runs (S) to −0.11, and the rest is soft grounders (+0.9 a team-game), which none of the four levers reaches. **With `offUnder` 1.00 added (C3), runs 4.49, HR 1.18, LA 13.5, K 22.4 %, pop-ups 2.68 and 95+ fly balls 2.31, with no hold.** Three things still miss at C3: **Lift's paired worth falls to −3.3** [3.79] (each lever that cuts pop-ups cuts it), the opposite fly balls' HR 8.7 % [5.0 ± 2.5] and 100+ 9.9 % [8.0], and **the opposite share of fly balls drops to 29.3 % [35.1]**, because `depthLA` fixes the fly balls' depth mix that j3a's `depthPull` was fitted around. Nothing ships: no key in `tune.js`; `gametest.js 1000 7` checksum 405e6d40, all checks passed; `test.js` all 297 passed.
+
+**(a) MLB** (cache v2, 372,391 balls in play, 25.55 a team-game; `out/mlb-mix.txt`; mean LA 13.21, SD 28.9):
+- **By contact depth fifth, deep → out front:** mean LA −0.1 / 12.6 / 17.2 / 19.6 / 18.8; pop-ups 2.3 / 7.7 / 12.1 / 14.8 / 16.1 % of balls in play; soft fly balls 10.7 / 17.7 / 16.1 / 13.5 / 14.5 %; grounders 61.5 / 43.4 / 38.5 / 36.1 / 37.1 %; exit speed 86.0 / 88.3 / 90.3 / 91.2 / 86.0. **Deep contact is grounders, and pop-ups come out front.**
+- **By exit speed** (<70 / 70–80 / 80–90 / 90–95 / 95–100 / 100–105 / 105+): mean LA −4.5 / 14.3 / 19.4 / 17.7 / 14.6 / 12.3 / 11.5; pop-ups 13.1 / 17.3 / 18.2 / 11.7 / 5.1 / 1.5 / 0.3 %. The weakest contact is topped, not popped.
+- **By pitch type, pop-ups a team-game (share):** FF 1.080 (14.3 %), SI 0.284 (5.8), FC 0.253 (12.0), SL 0.602 (11.5), CU 0.127 (6.9), CH 0.242 (8.2), FS 0.056 (6.7).
+
+**(b) The engine at G and at G + s2 (S)** (`out/pts/*.pop.txt`, from each ball's launch terms):
+- **Every pop-up is met under** (100 %; 51.5 % of all balls in play at S). **What sent it up** (the term with the largest push over its league mean): the linear slope (`launchK` × offLA) 60 %, `launchCurveUnder`'s curve 36 %, noise 4 %, `heightLA` 0.3 %. `offUnder` sends none (exit speed only). With the curve at 0, pop-ups would be 2.7 % of balls in play.
+- **By type** (S, a team-game [MLB]): FF 1.128 [1.080], SI 0.672 [0.284], FC 0.405 [0.253], SL 0.766 [0.602], CU 0.343 [0.127], CH 0.317 [0.242], FS 0.093 [0.056]. The four-seamer's are the slope's (86 %); the excess is the sinker's, curve's, slider's and cutter's, and those are mostly the curve's (SI 57 %, CU 60 %, CH 51 %, FS 53 %, SL 42 %, FC 39 %).
+- **s2's reach adds 0.64 a team-game** (G 3.08 → S 3.72), mostly sinkers (0.24 → 0.67). At G alone: slope 66.5 %, curve 27.6 %.
+- **By depth fifth** (S): pop-ups 9.0 / 13.5 / 14.6 / 16.2 / 20.2 % [2.3 / 7.7 / 12.1 / 14.8 / 16.1], mean LA 10.5 / 11.6 / 12.9 / 15.0 / 21.3 [−0.1 / 12.6 / 17.2 / 19.6 / 18.8]. The shape is MLB's, but deep contact goes up too often, and the spread inside each fifth is wider (SD 28–34 against 27).
+
+**(c) and (d): each lever alone, then the combos** (seeds 1–3, a team-game; change from S in brackets; mix = the ledger's count part for the six groups, runs against MLB; Lift worth = mean of seeds 1–2, `r23j1/liftworth.js`):
+
+| point | pop-ups | 95+ fly | soft fly | liners | grounders | mix (runs) | runs | HR | K % | LA | opp fly % | opp HR % | opp 100+ % | Lift slope | Lift worth |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **MLB / gate** | **2.66** | **2.45** | **3.62** | **5.62** | **11.09** | 0 | **4.456** (RE); 4.3–4.6 | 1.07–1.21 | 22–23 | 13.4 ± 0.7 | 35.1 | 5.0 ± 2.5 | 8.0 | 1.9 ± 1.0 | 3.79 |
+| S | 3.72 | 1.97 | 2.74 | 4.98 | 12.54 | −0.67 | 4.099 | 0.996 | 22.2 | 13.76 | 35.3 | 12.6 | 13.9 | 0.8 | -0.49 |
+| base | 2.70 (−1.02) | 2.35 (+0.38) | 2.63 (−0.11) | 5.78 (+0.80) | 11.43 (−1.11) | +0.08 | 4.444 | 1.162 | 24.9 | 14.47 | 43.4 | 17.4 | 20.7 | 0.2 | not run |
+| G | 3.08 (−0.64) | 1.84 (−0.13) | 2.89 (+0.15) | 4.96 (−0.02) | 11.88 (−0.66) | −0.55 | 3.901 | 0.956 | 24.8 | 13.57 | 35.3 | 11.5 | 12.7 | 1.1 | not run |
+| s2 | 3.32 (−0.40) | 2.41 (+0.45) | 2.54 (−0.20) | 5.73 (+0.75) | 12.13 (−0.41) | −0.08 | 4.580 | 1.211 | 22.5 | 14.69 | 43.4 | 19.5 | 22.8 | 0.4 | not run |
+| S-cu30 | 2.64 (−1.08) | 1.99 (+0.02) | 3.40 (+0.65) | 5.34 (+0.36) | 12.79 (+0.26) | −0.37 | 4.378 | 1.039 | 22.4 | 11.32 | 35.5 | 10.8 | 11.7 | 0.3 | -1.27 |
+| S-cu90 | 4.35 (+0.63) | 1.94 (−0.03) | 2.37 (−0.37) | 4.69 (−0.29) | 12.44 (−0.10) | −0.87 | 3.914 | 0.982 | 22.4 | 15.30 | 34.9 | 14 | 15.5 | 0.9 | 0.16 |
+| S-ou60 | 3.62 (−0.10) | 2.22 (+0.25) | 2.54 (−0.20) | 4.99 (+0.01) | 12.60 (+0.06) | −0.51 | 4.304 | 1.134 | 22.5 | 13.46 | 35.3 | 15 | 16.9 | 0.7 | -0.41 |
+| S-ou100 | 3.80 (+0.07) | 1.75 (−0.22) | 2.92 (+0.18) | 4.91 (−0.07) | 12.51 (−0.03) | −0.82 | 3.939 | 0.922 | 22.3 | 13.95 | 35.3 | 11.2 | 11.6 | -0.3 | -0.04 |
+| S-h0 | 3.83 (+0.11) | 2.02 (+0.05) | 2.76 (+0.02) | 5.20 (+0.22) | 12.13 (−0.41) | −0.60 | 4.195 | 1.053 | 22.4 | 15.08 | 35.2 | 12.6 | 13.8 | 1.1 | 0.92 |
+| S-h20 | 3.78 (+0.06) | 1.99 (+0.02) | 2.74 (−0.00) | 4.52 (−0.46) | 12.84 (+0.30) | −0.81 | 3.931 | 0.972 | 22.4 | 12.41 | 35.1 | 12.6 | 14.6 | -1.6 | -1.81 (s1) |
+| S-dla | 3.71 (−0.02) | 2.04 (+0.08) | 2.59 (−0.16) | 4.70 (−0.28) | 12.85 (+0.31) | −0.73 | 4.072 | 1.006 | 22.4 | 13.07 | 30.8 | 10.8 | 12.7 | 0.4 | -0.98 |
+| C1 | 3.05 (−0.67) | 2.39 (+0.42) | 3.29 (+0.55) | 5.26 (+0.28) | 12.12 (−0.42) | −0.32 | 4.471 | 1.186 | 22.4 | 13.26 | 29.9 | 10.3 | 11.8 | -0.4 | not run |
+| C2 | 2.65 (−1.07) | 2.57 (+0.61) | 3.72 (+0.98) | 5.54 (+0.56) | 11.79 (−0.75) | −0.11 | 4.669 | 1.278 | 22.2 | 13.29 | 29.4 | 9.7 | 11.3 | -1.1 | -2.81 |
+| C3 | 2.68 (−1.04) | 2.31 (+0.35) | 3.98 (+1.24) | 5.53 (+0.55) | 11.70 (−0.83) | −0.26 | 4.490 | 1.176 | 22.4 | 13.48 | 29.3 | 8.7 | 9.9 | -0.9 | -3.32 |
+
+What each lever does:
+- **`launchCurveUnder`** is the pop-up lever: −1.08 pop-ups at 0.30, +0.63 at 0.90, and it cuts the sinker's and curve's excess most. Alone it drops the mean LA to 11.3, and it leaves the 95+ fly balls where they are (+0.02). **It costs Lift's worth** (0.90: +0.16, 0.61: −0.49, 0.30: −1.27).
+- **`offUnder`** is the 95+ fly-ball lever: 0.60 adds 0.25 of them, +0.14 HR and +0.21 runs, and heats the opposite fly balls (HR 15.0 %, 100+ 16.9 %); 1.00 does the reverse. It barely moves pop-ups.
+- **`heightLA`** moves liners and grounders against each other through the mean LA (0: LA +1.3, liners +0.22; 20: LA −1.4, liners −0.46). It isn't a pop-up lever (±0.1).
+- **`depthLA`** lands MLB's LA by depth (0.9 / 10.3 / 18.1 / 17.9 / 19.5) and the fly balls' depth mix (deep fifth 29 → 20 % [20]), but it doesn't move the six groups' totals by itself, because the spread inside each fifth stays wide. It costs 4.5 points of opposite share (35.3 → 30.8 %) and about 0.5 of Lift's worth.
+- **Together:** the curve narrows the spread, `depthLA` puts the mean back by depth, and the six groups land (C2). The offline replay (`fitla.js --cu`) predicted C1 and C2's mix to within 0.06 a team-game.
+
+**Findings for j3b:**
+1. **Soft grounders +0.9 a team-game** (C3 6.25 [5.35]) remain. They're met over, so only the over-side levers (`launchCurve`, `launchK`) reach them; neither is on this list.
+2. **Liner home runs:** 0.29 a team-game at C3 [0.095] (0.25 at S, so not new).
+3. **Lift's worth goes negative as the pop-ups close.** Measured: the worth falls with the curve (0.90 +0.16 … C3 −3.3), and `depthLA` costs about 0.5 more. Inferred, not measured: Swing Path shifts every contact's launch angle by the same amount, so once the curve no longer turns under contact into pop-ups, the extra degrees mostly buy weak fly balls. The fix looks like Lift's own mechanism, not one of these four.
+4. **`depthPull` needs a re-fit after `depthLA`:** by fly-ball depth fifth, the opposite shares at C3 are 70 / 39 / 19 / 10 / 2.5 % [77 / 51 / 30 / 13.5 / 4.9].
+
+**Tools** (`tools/lib/audit/r23j3c/`): `tweak.js` (B3_TWEAK: emulates s2's reach, adds `SWING.depthLA`, records each ball's launch terms; settings from `B3_J3C`), `point.js` (three seasons, terms to `terms.tsv`), `mix.js` (the mix by depth fifth, exit speed and type, MLB or engine), `poptab.js` (the pop-ups' terms), `fitla.js` (the `depthLA` fit, with `--cu` to replay a curve value offline), `run.sh` / `lift.sh` (one point; the paired Lift worth), `levtab.js` / `summ.js` / `mdtab.js` (the tables). Settings in `out/set/` (C3 is `C3.json`), outputs in `out/pts/` and `out/lift/`.
+
+**Tests changed:** none. **Gates on the head:** `test.js` all 297 passed; `gametest.js 1000 7` checksum 405e6d40, all checks passed (also under the tweak with `base.json`: identical).
+
+**Calibration and tooling defaults (C):** `depthMap` on in the base point only to give each ball a mapped depth (it plays identically: checksum unchanged); the lever table's Lift worth uses seeds 1–2 (`heightLA` 20: seed 1 only); `perpitch.js` not run (not asked).
+
+**Hand-off:** j3b ships the depth link, s2 and the fix together with no hold, starting from C3 (`out/set/C3.json`: G + s2 + `launchCurveUnder` 0.166 + `depthLA` + `offUnder` 1.00; runs 4.49, HR 1.18, LA 13.5, pop-ups 2.68). Before it can pass d5's rule it needs `depthPull` re-fitted after `depthLA` (opposite share 29.3 → 35.1 %; inferred: that may also move the opposite fly balls' HR rate, which wasn't tested), and a ruling on Lift's worth (−3.3 here), which no lever on this list fixes. Soft grounders (+0.9) and liner home runs (+0.19) are the mix's remaining parts, for the architect to place.

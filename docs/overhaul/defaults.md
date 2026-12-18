@@ -35,3 +35,8 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | C | The season-time gate not judged on the Duet machine (base reads 129 s there); `--skip-time` | read 99–126 s against 90 | state 252 | |
 | Dec 18 | C | j3a round 2's forms: `depthLoss` a shape (mean 1), `devRead` centred | air-only loss; uncentred read | state 263, 266 | |
 | Dec 18 | S | s2's `ldLean` dropped (breaks tag-ups, barely moves liner double-ups); HR rule kept strict, so s2 folds into j3b if it misses | fix the lean's timing now; loosen HR for the interim | state 264 | |
+| Dec 18 | S | j3c's mix = the run ledger's six groups (pop-ups 50°+, soft fly < 95 mph) | Statcast's `bb_type` labels | state 265 | |
+| Dec 18 | S | `depthLA` knots at MLB's balls-in-play depth fifths, fitted offline to the mean LA by fifth | fly-ball fifths; fit the whole distribution | state 265 | |
+| Dec 18 | S | In j3c's combos `depthLA` sets the mean LA; `attack` stays at G's 10.35 | refit `attack` too | state 265 | |
+| Dec 18 | S | j3c's C3 adds `offUnder` 1.00 so runs and HR land with no hold | stop at C2 (runs 4.67, HR 1.28) | state 265 | |
+| Dec 18 | C | s2's reach emulated in j3c's tweak (base `pitch.js` untouched); each lever swept once each way, three seeds | port s2's code; a grid | state 265 | |
