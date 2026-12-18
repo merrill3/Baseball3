@@ -59,7 +59,7 @@ async function main() {
     if (!Number.isFinite(k) || !out) throw new Error('usage: engine --k=K --seasons=N --seed=S --out=ECACHE');
     require('../engine').exportSeasons({ seasons, seed: /^\d+$/.test(seed) ? Number(seed) : seed, out, say: (s) => console.log('  ' + s), hook: (B3) => { B3.tune.RATE.zoneK = k; } });
     const players = {};
-    for (const f of fs.readdirSync(out)) { const m = /^players-(\d{4})\.json$/.exec(f); if (m) players[m[1]] = JSON.parse(fs.readFileSync(path.join(out, f), 'utf8')); }
+    for (const f of fs.readdirSync(out)) { const m = /^players-(\d{4})\.json$/.exec(f); if (m) players[m[1]] = JSON.parse(fs.readFileSync(path.join(out, f), 'utf8')).players; }
     const per = await measure(out, players);
     res = { source: 'engine', zoneK: k, seed, seasons, per, mean: summary(per) };
     if (!process.argv.includes('--keep')) fs.rmSync(out, { recursive: true, force: true });

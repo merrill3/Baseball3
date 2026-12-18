@@ -338,8 +338,10 @@
     // pit.aim = (zoneIntent - 50) / 50 x zoneK (B3.ratings.hooks). B3.tune.CPU.pitch reads aim -1 / 0 / 1 exactly as the old
     // Nibbler / Balanced / Attacker (aimZone x aimSide, the insets, the nibble payoff) and straight lines between and past them.
     // zoneK fitted so the engine's per-pitcher zone % beyond mix, count, walks, spread and stuff (P4's G-AIM residual) has MLB's
-    // spread: see state.md 249 for the fit.
-    zoneK: 2.5,
+    // spread (state.md 249; tools/lib/audit/r23m/zonefit.js): MLB 2024-2026's residual SD 2.55 / 2.53 / 2.29 pts (mean 2.45, 250+
+    // batters faced); the engine's (3 seasons a point) 1.33 at 0, 1.94 at 2, 2.31 at 3.5, 2.77 at 5; at 4 2.47 on fresh seeds
+    // (+0.6 %). One SD of the draw (12.2) is aim 0.98, about the old Nibbler or Attacker.
+    zoneK: 4,
     // R2.2f (spec 2, charter rule 3; the weights Claude's default until R2.5's influence map measures them): Bat Control, a display
     // rollup of Contact, Barrel and Launch, not stored and not in the overall. Weighted by MLB's value per +10 rating points
     // (spec 2: Contact's zone contact 0.16, Barrel's squared-up 0.41, Launch 0.10, of 0.67; the architect's plan check, item 9).
