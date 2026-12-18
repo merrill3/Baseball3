@@ -2221,3 +2221,28 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Ruling 2, the finding is the useful part:** the excess is about direction, not speed. MLB's hits on tappers under 70 mph are .089 up the middle, .133 pulled and .234 the other way. The engine's are .290 / .145 / .188. A slower batter can't fix that: it kills the side rollers first. The cause is how the middle is covered (the pitcher fields only 46 %, the middle infielders charge about 30 ft; f3). That's for the later fielding pass, with the liner doubles if h doesn't close them.
 - **Ruling 3: the off mechanism is kept** (`contact.mis`, `BALL.mishitBox` 0), as `onRunCap` was, so the later fielding pass can combine it with a direction term. Claude's default. Two such off keys are now in `tune.js`, and the final review lists them.
 - **Next:** R2.3h (outfielders cut liners off), then e1–e3. The engine is unchanged since `faa0f6b`, so the drift base stands.
+
+## 234. R2.3h: the outfielders already take the cut-off point; nothing to build, nothing shipped (Dec 18, 2026; branch `claude/r23h-liners` from `claude/optimistic-rubin-5osy34` at `a6945f7`; a cloud packet session, Opus medium)
+- **Result: ship nothing (the pre-set rule), because the route the packet asks for is already the engine's route.** `B3.ball.firstToBall` (`js/core/ball.js`, the fielder for a ball that drops) walks every sampled point of the ball's path **after its landing, bounces and roll included**, and for each fielder takes the **first** point that fielder can reach in time (`reachT`: the first step, then a straight run at full fielding speed, a glove's reach short). The fielder with the earliest such point fields the ball. The landing spot is not a target anywhere in this code. That is already the earliest point where the ball can be cut off, under the engine's own running model, so no target change can make the pickup earlier. **The engine and `tune.js` are unchanged** (no `js/` file touched).
+- **Reproduced first** (`eng4.js`, cache v2, 2024 liners landing 180–330 ft, Denver out): doubles' pickup minus landing **118.8 / 81.5 / 55.8 ft**, singles 56.4 / 38.0 / 34.7; doubles share (doubles ÷ engine 1B+2B) **8.5 / 22.6 / 70.7 %**. Matches 219b exactly. MLB: doubles 74 / 45 / 27, singles 57 / 33 / 20; share 15.0 / 19.5 / 58.7 %.
+- **The route's only free parts, tested** (`tools/lib/audit/r23-ideas/eng4h.js`, new: eng4 plus the share and a `TUNE` override; pickup ft 1B / 2B, share):
+
+  | variant | 180–230 | 230–280 | 280–330 |
+  |---|---|---|---|
+  | base | 56 / 119, 8.5 % | 38 / 82, 22.6 % | 35 / 56, 70.7 % |
+  | a hop can be fielded up to `reach` (8.3 ft), not `fieldHeight` 3.5 | 56 / 118, 8.5 % | 37 / 83, 21.9 % | 32 / 56, 68.7 % |
+  | no time lost after a missed dive (`getUp` 0) | 56 / 119, 8.5 % | 37 / 82, 21.2 % | 31 / 56, 69.1 % |
+  | *physics, for the architect only:* `rollDecel` 9 → 14 | 56 / 108, 7.5 % | 38 / 78, 22.3 % | 34 / 55, 69.8 % |
+  | *physics, for the architect only:* `bounceOn` 0.72 → 0.55 | 48 / 99, 2.3 % | 33 / 51, 12.2 % | 32 / 38, 59.8 % |
+
+  - Hops aren't the limit: on these balls the first point back under 3.5 ft is 3–4 ft past the landing (the engine's liners barely rise off the first bounce). The catch attempt's cost isn't the limit either (≤ 1.5 points, 0 ft on doubles).
+  - **Where the gap is:** after landing, the engine's liner keeps most of its speed. `bounceOn` 0.72 is the floor of the forward speed a bounce keeps, and a liner's first bounce sits on that floor. Then it rolls at `rollDecel` 9 ft/s². Example: 100 mph at 12°, 25° toward left, lands at 211 ft and leaves the bounce at about 67 ft/s, stops at 353 ft. A ball in a gap outruns the fielders, so the earliest reachable point is far down the path. Only the bounce floor moves the doubles' pickup much (82 → 51, 56 → 38 ft), and it overshoots the shares (12.2 % against 19.5; the short band 2.3 % against 15.0). `bounceOn` is also the grounders' rolling limit (step 1.5's fit), so it isn't a liner-only key.
+  - **Not tuned or shipped:** both physics rows are off this packet's list (the route only). Picking between them, or a new outfield-grass bounce term for balls landing past the infield, is the architect's call (stop rule 3's spirit: a medium packet doesn't pick a lever).
+- **Ship rule, checked:** the build can't change anything, so the share (22.6 / 70.7 against 19.5 ± 3 / 58.7 ± 3) and the pickup (82 / 56 against 45 ± 10 / 27 ± 10) still miss. The replay gap stays at today's (hits +.0056, TB +.0147), not re-run since the engine is identical.
+- **Gates** (tools only; the engine plays as at `a6945f7`): `test.js` **282 passed**. `gametest.js`, the seasons, the ladders and the drift guard: not run, because no engine file changed (checksum 893d326b stands, as in 233).
+- **Tests changed:** none.
+- **Claude's defaults:**
+  - Reading "the earliest reachable point" as `firstToBall`'s rule and calling the build already done, not building a duplicate. The alternative was inventing a slower or curved run so a "new" route has something to change, which would be a fit, not geometry.
+  - Testing the route's two free parts (hop height, the missed-dive cost) as the only honest route variants, and the two physics keys as information only.
+  - The share as the architect's (doubles ÷ engine 1B+2B), the same balls and game as `eng4.js`.
+- **Hand-off:** R2.3h done on `claude/r23h-liners`: nothing shipped, the engine unchanged. The liner-doubles gap is in the post-landing physics (the bounce floor and the roll), not the route. Next: the architect's ruling (a physics packet for the first bounce on outfield grass, or the gap stays known), then e1–e3.
