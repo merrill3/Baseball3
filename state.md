@@ -4060,7 +4060,7 @@ Four-seamer 0-0 7.6 / 7.4 vs 8.9 / 9.5; ahead 9.6 / 10.4 vs 9.1 / 10.0; even 8.0
 ### Season time on seed 1 (run alone)
 Before 54.9 / 55.0 / 55.2 s; B 60.2 / 57.8 s (**+5 to +10 %, over the 3 % cap**); the build with every key off 59.0 s. Most of the cost is there with the keys off, so it's likely `placeOf`'s four id hashes per pitcher and type whenever ratings are made, not the per-throw draws. A rebuild should draw them lazily, once per pitcher.
 
-**Gates (on the final head, `js/` identical to `23c020c`):** `node tools/test.js` TESTRESULT; `gametest.js 1000 7` all checks passed, checksum **405e6d40** (unchanged); seasontest seeds 1–3 55–61 s each. Ladders before: batladder 72 pass / 30 miss / 5 not built, pitchladder 109 / 25 / 8; no after (nothing ships). driftcheck make on the before: `out/before.drift.json`. **Tests changed:** none. **Moved:** nothing.
+**Gates (on the final head, `js/` identical to `23c020c`):** `node tools/test.js` all 304 passed; `gametest.js 1000 7` all checks passed, checksum **405e6d40** (unchanged); seasontest seeds 1–3 55–61 s each. Ladders before: batladder 72 pass / 30 miss / 5 not built, pitchladder 109 / 25 / 8; no after (nothing ships). driftcheck make on the before: `out/before.drift.json`. **Tests changed:** none. **Moved:** nothing.
 
 **Tools:** `tools/lib/audit/r23k4c/` (`build.patch`, `tweak.js`, `point.sh`, `judge.js`, `tables.js`; outputs in `out/`, including the `relc` and zone grids).
 
