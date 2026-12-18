@@ -3511,7 +3511,7 @@ Seven miss → pass flips (`L1.launch.la_sd`, `B1.json gb`, `speedCost.zone_cont
 - **The aligned term split:** met-under sends 77.0 % of the opposite fly balls (j1 said 72.5 %); without it, 5.9 % go the other way (not 12.8). By source, timing-sent come off at 87.6 mph, met-under 90.1, noise-sent 96.2. 258's reading stands.
 - **The remaining gap is the batted-ball mix:** pop-ups +0.4 and 95+ mph fly balls −0.5 a team-game. It's the same excess s2 makes worse (264).
 - **The owner's choice (asked this session): measure first.** j3c measures the mix (`phase2-r23.md` 6.3 item 1b). Then **one packet ships the depth link, s2 and j3c's fix together, with no run hold.** The other choices were shipping partial now with a hold, or accepting Lift as is.
-- **Merged:** j3a's four mechanisms in `pitch.js`, each off while its key is absent (`test.js` and `gametest.js` re-run here: below). `PITCH.devMean` is a new per-type key, measured.
+- **Merged:** j3a's four mechanisms in `pitch.js`, each off while its key is absent (`test.js` 297 passed and `gametest.js 1000 7` all checks passed, checksum 405e6d40, re-run here on the merge). `PITCH.devMean` is a new per-type key, measured.
 
 ## 269. The architect's ruling on s2's re-run (Dec 18, 2026; `claude/r23s2-reach` not merged; its point kept as `tools/lib/audit/r23s2/tweaks/rerun.js`)
 - **The re-run missed on one number only:** HR seed 3 1.223 (cap 1.21; mean 1.210). Everything else passes: whiffs by type within 0.56 points of MLB's, K 22.52 %, runs 4.56 / 4.52 / 4.65, GIDP 0.683, liner doubles 1.012, the tag-up test.
