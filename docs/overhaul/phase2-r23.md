@@ -233,9 +233,9 @@ The hand-off's "Based on: docs version 286" matches the branch (`claude/optimist
 
 **Not in this plan (need the owner, later; none blocks R2.3):** errors that give runners only an extra base (239 finding 3: DESIGN.md section 3 says "later"; it's a rule of play); wild pitches, passed balls and balks (finding 2: a new event in the game, so product design); a per-hitter spray direction (238: a new trait); too few soft fly balls (finding 5: a launch gap, not fielding; logged). The ledger keeps their runs visible.
 
-### 6.2 Wave A: six measuring packets, in parallel (all Opus medium, cloud sessions)
+### 6.2 Wave A: seven packets in parallel (six ship nothing, m ships) (all Opus medium, cloud sessions)
 
-All of them start from `claude/optimistic-rubin-5osy34` at this plan's commit, each on its own branch, with its own new files (`tools/lib/audit/r23<id>/`). **Only m changes the engine.** The other five measure on the same engine, so their numbers stay comparable. Every packet keeps section 2's rules (the gates, test integrity, stop rules, the report as the next `state.md` section, no edits to the five docs). Because they run at the same time, **the `state.md` section numbers are assigned here** so the merges don't collide: i 243, j1 244, j2 245, k1 246, n1 247, s1 248, m 249. The architect's reviews take 250 on.
+All of them start from `claude/optimistic-rubin-5osy34` at this plan's commit, each on its own branch, with its own new files (`tools/lib/audit/r23<id>/`). **Only m changes the engine.** The other six measure on the same engine, so their numbers stay comparable. Every packet keeps section 2's rules (the gates, test integrity, stop rules, the report as the next `state.md` section, no edits to the five docs). Because they run at the same time, **the `state.md` section numbers are assigned here** so the merges don't collide: i 243, j1 244, j2 245, k1 246, n1 247, s1 248, m 249. The architect's reviews take 250 on.
 
 | Packet | Does | Ships |
 |---|---|---|
@@ -259,7 +259,7 @@ Then **the second half's final review, and the mid-point independent review (own
 
 ### 6.4 Decisions in this section (Claude's defaults unless marked)
 1. **Game Calling is its own shown catcher rating at the floor** (owner's choice, Dec 18).
-2. Wave A runs six packets at once: five measure the same engine; m changes only the CPU's targets. Section numbers are pre-assigned.
+2. Wave A runs seven packets at once: six ship nothing and measure the same engine; m changes only the CPU's targets. Section numbers are pre-assigned.
 3. Zone intent ships without a measuring packet first: one number, fitted to one MLB spread, behind a pre-set rule.
 4. The Lift fix moves the opposite-field push from "met under" to "late or misread", sized by idea 2's per-pitch data; `offLoss` isn't the hold.
 5. The sinker and the fielding gaps ship on one run budget, with no hold.
