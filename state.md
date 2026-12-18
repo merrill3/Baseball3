@@ -4070,3 +4070,62 @@ What it says:
   5. **Outfield depth +15 ft goes into j3b as a named setting, not fitted** (`FIELD.pos`'s three outfielders along their angles): it brings the bloops and weak fly balls to MLB's hit rates (64.4 / 30.4 % [66.9 / 32.3]) at no cost to runs or HR, and it's MLB-favoured (tie-breaker 1). The read and the carry are not built (paired, they change nothing).
   6. The 289 checks (G-SOFT, the starters' innings, the busiest reliever) stay in j3b's review.
 - **Order now:** r2 and the k4 re-run in Duet; j3g in the cloud; then j3b (written out on j3g's numbers), k2 (after k4), r3 (after k4, by 295's fork).
+
+## 305. R2.3j3g: Lift's yardstick split, balls in play against walks (Dec 18, 2026; branch `claude/r23j3g-split` from `ec8e216`; a cloud session, Sonnet; tools only, ships nothing)
+**Defaults that shape scope** (Claude's defaults; each changes what the architect reads):
+- **"The rest" is the walks' and hit-by-pitch's part of wOBA, exactly.** lift.js's wOBA splits into the weights of the PA's that ended on a ball in play (`inplay`, bunts included) and those that ended in a walk or HBP (strikeouts weigh 0), so the two slopes add to the whole slope to the digit. Strikeouts show only by taking PA from the balls in play. Option not taken: j3f's split (292), which weighed balls by their own exit-speed rows. Its MLB split reads +0.26 / +2.08 in the low tercile; this one reads +0.13 / +2.21 (whole slope the same, +2.34). Inferred, not checked: the 0.13 is the bunts and the balls in play with no exit speed, which 292's rows left out.
+- **BB % is walks / PA** (intentional walks are not PA, as lift.js); the partial slope is shown for walks alone and for walks + HBP (the rest holds both). The packet's wording ("wOBA residualized on BB %, then on mean LA") is read literally as "residual", and the two-regressor partial (FWL, LA's coefficient with BB % in the model) is shown beside it. Option not taken: FWL alone. They differ by 0.1 or less everywhere.
+- **The yardstick is each cache's own terciles and SD** (EV p90 terciles within the cache; the unit is the group's own SD of mean LA, as curve.js). The bootstrap resamples hitter-seasons within a group, tercile membership fixed; seed 1, 1,000 draws, a fresh stream per cache and group; one draw gives every statistic, so the intervals of one cell's parts come from the same hitter-seasons.
+- **The engine points are three seasons each (seeds 1–3, `r23j3c/point.js`, the same play as `audit.js engine-cache --seasons=3 --seed=1`)** at today's head (`ec8e216`), C3 and K1 (`K1-combo` over C3). One seed set; 292 measured 0.6 between seed sets of one engine in the low tercile's whole slope, so read the intervals, not the digits. Option not taken: a second seed set (the packet doesn't ask for it).
+- The correlation of LA with K % and BB % is Pearson's, per group, with the same bootstrap interval, and shown with the slopes in points per SD of LA (bbk.js's unit) beside it.
+**Check:** the whole slopes reproduce 292's (MLB all +1.94, low +2.34; head −0.88 low; K1 −0.81 low), so the hitter-seasons are j3f's. Cache v2: 2,141,219 rows, hashes ok.
+Tables (runs a 600 PA per SD of mean LA, point and 95 % interval, 1,000 bootstrap draws over hitter-seasons, seed 1; full output `tools/lib/audit/r23j3g/out/split.txt`, `split.json`). Hitter-seasons: MLB 827 (266 / 285 / 276), head 887, C3 877, K1 882.
+**(a) The slope split**
+| yardstick | part | all | low | middle | high |
+|---|---|---|---|---|---|
+| **MLB 2024–26** | whole | +1.94 [+0.84, +3.03] | +2.34 [+0.97, +3.80] | +2.48 [+1.02, +4.09] | +1.78 [−0.25, +4.02] |
+| | **balls in play** | **−0.10 [−1.11, +0.90]** | +0.13 [−1.28, +1.61] | −0.19 [−1.88, +1.47] | +0.35 [−1.56, +2.13] |
+| | rest (BB, HBP) | +2.04 [+1.37, +2.65] | +2.21 [+1.25, +3.20] | +2.68 [+1.63, +3.71] | +1.43 [+0.35, +2.54] |
+| **head** | whole | +0.21 [−0.89, +1.24] | −0.88 [−2.49, +0.70] | +1.35 [−0.34, +3.13] | +1.07 [−1.04, +3.25] |
+| | **balls in play** | **+0.16 [−0.89, +1.18]** | −0.98 [−2.60, +0.63] | +2.00 [+0.41, +3.66] | +0.11 [−1.88, +2.14] |
+| | rest | +0.05 [−0.52, +0.57] | +0.10 [−0.84, +1.02] | −0.65 [−1.61, +0.36] | +0.96 [+0.04, +1.96] |
+| **C3** | whole | −0.87 [−1.93, +0.09] | −2.30 [−4.01, −0.36] | +0.53 [−1.25, +2.35] | +0.45 [−1.13, +2.01] |
+| | **balls in play** | **−1.18 [−2.25, −0.18]** | −2.09 [−4.00, −0.01] | −0.41 [−2.17, +1.48] | −0.36 [−1.92, +1.26] |
+| | rest | +0.32 [−0.23, +0.88] | −0.21 [−1.24, +0.78] | +0.94 [−0.00, +1.95] | +0.81 [−0.16, +1.69] |
+| **K1** | whole | −0.04 [−1.12, +1.01] | −0.81 [−2.48, +0.87] | +0.46 [−1.22, +2.34] | +0.54 [−1.48, +2.47] |
+| | **balls in play** | **−0.34 [−1.38, +0.65]** | −0.91 [−2.57, +0.77] | +0.74 [−1.04, +2.65] | −0.65 [−2.52, +1.24] |
+| | rest | +0.30 [−0.25, +0.87] | +0.10 [−0.98, +1.25] | −0.28 [−1.18, +0.69] | +1.19 [+0.25, +2.17] |
+
+**(b) MLB's slope with BB % held** (whole slope in the first row for reference; "residual" = the packet's wording, "FWL" = LA's coefficient with BB % in the model)
+| yardstick | reading | all | low | middle | high |
+|---|---|---|---|---|---|
+| **MLB** | whole | +1.94 | +2.34 | +2.48 | +1.78 |
+| | residual, BB % | +0.59 [−0.34, +1.52] | +1.25 [+0.00, +2.63] | +1.34 [+0.06, +2.84] | +0.87 [−1.02, +2.68] |
+| | FWL, BB % | +0.62 [−0.36, +1.59] | +1.34 [+0.00, +2.76] | +1.47 [+0.07, +3.04] | +0.88 [−1.04, +2.70] |
+| | residual, BB + HBP % | +0.49 [−0.47, +1.39] | +1.26 [−0.02, +2.63] | +1.11 [−0.27, +2.60] | +0.57 [−1.31, +2.34] |
+| | FWL, BB + HBP % | +0.51 [−0.50, +1.48] | +1.33 [−0.02, +2.74] | +1.22 [−0.29, +2.85] | +0.58 [−1.37, +2.43] |
+| head | residual, BB % | +0.14 [−0.86, +1.15] | −0.96 [−2.50, +0.55] | +1.59 [−0.04, +3.25] | +0.54 [−1.47, +2.55] |
+| C3 | residual, BB % | −1.02 [−2.04, −0.08] | −2.13 [−3.89, −0.15] | +0.11 [−1.56, +1.91] | +0.02 [−1.48, +1.59] |
+| K1 | residual, BB % | −0.20 [−1.24, +0.79] | −0.84 [−2.42, +0.81] | +0.61 [−1.05, +2.49] | −0.21 [−2.09, +1.61] |
+(The engine's three points are shown for the residual reading only; the other three are in `out/split.txt` and sit within 0.1 of it.)
+
+**(c) Mean LA against plate discipline, among hitter-seasons** (Pearson r, then points a SD of LA; 95 % interval)
+| yardstick | measure | all | low | middle | high |
+|---|---|---|---|---|---|
+| **MLB** | r(LA, BB %) | +0.21 [+0.14, +0.27] | +0.25 [+0.15, +0.35] | +0.30 [+0.19, +0.41] | +0.11 [+0.00, +0.23] |
+| | r(LA, K %) | +0.21 [+0.14, +0.28] | +0.16 [+0.05, +0.28] | +0.32 [+0.21, +0.43] | +0.23 [+0.11, +0.34] |
+| | BB pts / SD | +0.57 [+0.38, +0.74] | +0.66 [+0.39, +0.93] | +0.78 [+0.47, +1.08] | +0.32 [+0.00, +0.67] |
+| | K pts / SD | +1.24 [+0.82, +1.66] | +0.86 [+0.24, +1.51] | +1.71 [+1.06, +2.35] | +1.16 [+0.56, +1.76] |
+| **head** | r(LA, BB %) | +0.02 [−0.05, +0.07] | +0.03 [−0.07, +0.13] | −0.07 [−0.18, +0.05] | +0.11 [+0.01, +0.22] |
+| | r(LA, K %) | +0.01 [−0.05, +0.08] | +0.04 [−0.08, +0.14] | +0.05 [−0.07, +0.16] | +0.08 [−0.04, +0.21] |
+| | BB pts / SD | +0.04 [−0.13, +0.20] | +0.07 [−0.21, +0.34] | −0.17 [−0.45, +0.13] | +0.30 [+0.02, +0.60] |
+| | K pts / SD | +0.09 [−0.29, +0.50] | +0.18 [−0.42, +0.71] | +0.26 [−0.38, +0.89] | +0.48 [−0.23, +1.27] |
+| **C3** | r(LA, BB %) | +0.03 [−0.03, +0.09] | −0.04 [−0.16, +0.08] | +0.09 [−0.00, +0.20] | +0.09 [−0.02, +0.19] |
+| | r(LA, K %) | +0.01 [−0.06, +0.07] | +0.03 [−0.08, +0.14] | +0.09 [−0.03, +0.22] | +0.10 [−0.03, +0.23] |
+| **K1** | r(LA, BB %) | +0.03 [−0.03, +0.09] | +0.00 [−0.10, +0.12] | −0.04 [−0.15, +0.07] | +0.13 [+0.02, +0.24] |
+| | r(LA, K %) | +0.01 [−0.05, +0.08] | −0.08 [−0.19, +0.03] | +0.07 [−0.04, +0.18] | +0.06 [−0.07, +0.20] |
+(C3 and K1's points-per-SD rows are in `out/split.txt`.) Means (mean LA / SD / BB % / K %), all: MLB 13.4 / 4.45 / 8.4 / 21.6; head 14.4 / 4.78 / 9.0 / 24.8; C3 13.5 / 3.75 / 8.8 / 22.3; K1 13.4 / 4.18 / 8.9 / 22.2.
+
+**What the tables hold, in numbers only:** MLB's balls-in-play slope is −0.10 overall (interval −1.11 to +0.90) and the rest is +2.04; the engine's balls-in-play slope is +0.16 (head), −1.18 (C3), −0.34 (K1), each overall interval holding MLB's point value except C3's, whose upper end is −0.18. In the low tercile MLB's balls-in-play slope is +0.13 and the engine's −0.98 / −2.09 / −0.91, every interval holding the other's point value except C3's against MLB's. With BB % held, MLB's low tercile is +1.25 (interval from 0.00) and its overall +0.59. MLB's mean LA correlates +0.21 with BB % and +0.21 with K %; the engine's correlates +0.02 / +0.03 / +0.03 with BB % and +0.01 / +0.01 / +0.01 with K %, intervals −0.06 to +0.09.
+**Tests changed:** none. **Gates:** nothing in `js/` or `tune.js` changed. `test.js` all tests passed (304); `gametest.js 1000 7` all checks passed, checksum 405e6d40 (the starting head's). `seasontest.js` and the ladders weren't run (no engine file changed).
+**Hand-off:** for the architect: the tables above are the data for 297's fork (rule 3). Tools in `tools/lib/audit/r23j3g/` (`split.js` with its method at the top, `points.sh`); outputs in `out/`. One seed set for the engine points (see the defaults).

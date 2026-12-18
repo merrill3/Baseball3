@@ -72,3 +72,8 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | r1: balks and pickoff-throw errors stay one between-pitch bucket for r3 | split by a guessed ratio | state 290 | |
 | Dec 18 | C | r1: fielder from spray; 30-step cells; leave-one-out pitcher/catcher adjustment; BB% and zone% counted from the pitches | — | state 290 | |
 | Dec 18 | — | **The fourth tier, "Decided while you were away"** (major but reversible; a pre-set rule or written fork; Phase 2 branch only; never an owner's choice or what a player sees): **owner's choice, yes as written** (`state.md` 294) | keep three tiers | charter 5.1 | owner's choice |
+| Dec 18 | S | j3g: "the rest" = the walks' and HBP's part of wOBA (additive weights, so balls in play + rest = the whole slope exactly); 292's split by per-ball rows differs by 0.13 in the low tercile | 292's split | state 305 | |
+| Dec 18 | S | j3g: BB % = walks / PA, partial slope read literally (wOBA residualized on BB %, then on LA) with the Frisch–Waugh partial beside it, and with BB + HBP % | FWL alone | state 305 | |
+| Dec 18 | S | j3g: each cache's own EV-p90 terciles and LA SD; bootstrap over hitter-seasons within a group (membership fixed, seed 1, 1,000 draws, one draw gives every statistic) | re-drawing the terciles each draw | state 305 | |
+| Dec 18 | S | j3g: engine points are one seed set (seeds 1–3, `point.js`, three seasons) at head, C3 and K1; the intervals are read, not the digits | a second seed set | state 305 | |
+| Dec 18 | C | j3g: Pearson r (with the bootstrap interval) for the LA–BB % and LA–K % links, points per SD beside it | — | state 305 | |
