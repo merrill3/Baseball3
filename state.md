@@ -4261,7 +4261,7 @@ Tables (runs a 600 PA per SD of mean LA, point and 95 % interval, 1,000 bootstra
 ### Defaults that shape scope
 - **The noise check's trials (Claude's default, S):** 20 trials, every triple of seeds 4–9; a trial fails if any part fails on any of its three seeds, or the triple's ledger (the mean of its three one-season ledgers, which equals a pooled three-season ledger since the parts are per-season sums over equal team-games) moves a part outside 306's exempt list by more than the bar against r2's before (`r23r2/out/before/ledger.json`, seeds 1–3 on `2e9bffa`; `js/` and the ladder, seasontest, ledger and engine tools are byte-identical between `2e9bffa` and `a32c233`). Option not taken: six single seeds read one at a time.
 - **Parts the unchanged engine can't show (Claude's default, S):** WP, PB, balks + pickoff errors and advance-only errors are 0 on the head, and ROE and total errors sit at the head's 0.49 (r2 cut them). For those "new" parts each seed is read as the band's centre plus its deviation from the six-seed mean (× √(6/5)), so their noise counts and their level doesn't. Runs, HR and the earned share are read as they are. Option not taken: leave the new parts out of the check.
-- **The architect's correction replaced the ×1.75 table (state.md 308, charter 5.6 "Level, not noise"; flagged here first):** HR and `class.FB_HR` in the ledger are judged as drift against this packet's before on seeds 1–3 (the drift guard's band), not against 1.07–1.21, and are left out of the common factor, recomputed on the other parts over the same 20 trials: **×1.15**. **The order, on the record:** the ×1.75 table was committed first (`2afebcf`); r3 was then built (`0be44fd`) and fitted on seeds 1–2 (`WP.scale`, `WP.bk`, `WP.k3`, each to its own target, which no band of either table enters); the correction arrived at 18:33 UTC, after the fit and before any judging run was read; the ×1.15 table below replaced the ×1.75 one in the commit that follows it, and the judging uses ×1.15 only.
+- **The architect's correction replaced the ×1.75 table (state.md 308, charter 5.6 "Level, not noise"; flagged here first):** HR and `class.FB_HR` in the ledger are judged as drift against this packet's before on seeds 1–3 (the drift guard's band), not against 1.07–1.21, and are left out of the common factor, recomputed on the other parts over the same 20 trials: **×1.15**. **The order, on the record:** the ×1.75 table was committed first (`2afebcf`); r3 was then built (`0be44fd`) and fitted on seeds 1–2 (`WP.scale`, `WP.bk`, `WP.k3`, each to its own target, which no band of either table enters); the correction arrived at 18:33 UTC, after the fit and before any judging run was read; the ×1.15 table below replaced the ×1.75 one in the commit that follows it (`2e4b7ae`). **The owner's ruling on that order (Dec 18, 18:35 UTC):** seeds 1–3 are judged under both tables, side by side, and a part ships only if it passes both; the fit stays as it is (no refit); if the earned share is the only miss, 306's fork applies.
 - **The balk share is measured (B-Ref league totals, Dec 18):** balks 197 (2024, 4,858 team-games), 181 (2025, 4,860), 157 (2026, 4,858): 535 in 14,576 = **0.0367 a team-game, 0.52 of the 0.07 bucket**; the rest, 0.033, is pickoff-throw errors (E-1). B-Ref's wild pitches over the same seasons: 4,291 = 0.294 a team-game, inside the WP band.
 
 ### Step 0: the noise check and the widened rule (written and committed before anything was built)
@@ -4292,3 +4292,62 @@ Fail rate at 306's rule as written: **20 of 20 trials** (HR on seeds 5, 6, 7, 9;
 | ledger: a part outside the exempt list moving more than | 0.05 | **0.0575**; `class.FB_HR.*` judged as drift instead |
 
 Unchanged: the exempt list (`class.*_E`, every `roll.*` and `group.*` conversion containing them, the hit classes' advancement, the running part, the total), gametest 1000 7 with every check passing (a checksum change named), and 306's fork: if everything passes but the earned share (above .9265), nothing ships and the report gives unearned runs a team-game by source (ROE, advance-only, PB, pickoff errors, placed runner). This rule is final for the judging (5.8).
+
+### The before
+The before is r2's (`tools/lib/audit/r23r2/out/before/`: ladders, seasontest seeds 1–3, the ledger), made on the same `js/` (`git diff d8779a4 a32c233 -- js` is empty, and every tool it ran is byte-identical); the parts were re-measured on `a32c233` itself (`out/before/m1–3.json`): runs 4.366 / 4.552 / 4.415, earned share .913 / .914 / .911, ROE 0.511 / 0.497 / 0.490, HR 1.160 / 1.184 / 1.141, no WP, PB, balks or pickoff errors.
+
+### What r3 builds (the candidate; nothing of it ships)
+- **Wild pitches and passed balls:** after any pitch that leaves the plate appearance open (a ball short of four, a called or swinging strike short of three) with runners on, the chance is r1's location grid (excess advance per pitch step, `WP.grid`, keyed by depth below the engine's zone bottom 1.7208 ft and width outside 0.83 ft) × `WP.scale`; a pitch in the core of the zone never gets one. A passed ball is 0.15 of them (`WP.pbShare`). Every runner moves up one base, the runner on third scores; a passed ball's run is unearned. The event replaces that pitch's steal check.
+- **Balks and pickoff-throw errors:** after the same open pitches, with runners on, chance `WP.bk`; 0.52 of them are balks (`WP.bkShare`, measured above), the rest an error on the pitcher's pickoff throw (E-1, the run unearned).
+- **Dropped third strike:** a third strike in the dirt (more than 1 ft under the zone) with first base open or two outs: chance `WP.k3`; the batter is out of the box on first, forced runners move up, the strikeout still counts.
+- **Log, box and text:** log codes `wp`, `pb`, `bk`, `poe`, `K` with `k3`; WP and BK on the pitching lines, PB on the catcher's fielding line, the pickoff error on the pitcher's; play-by-play lines ("Wild pitch; Ortiz scores, Lee to third." / "Strike three gets by the catcher; Lee reaches first"), no he / him / his. `gamecheck` gains a tracked-bases check and rules for each new event (pitcher on the mound, catcher on a passed ball, runners match, a one-base shift, no earned run on a passed ball or pickoff error, box counts match the log).
+- **Fit (seeds 1–2, three points, each lever to its own target; least squares through the origin, Claude's default):** `WP.scale` **1.576** (WP + PB 0.32), `WP.bk` **0.00145** (balks + pickoff errors 0.07), `WP.k3` **0.0451**. The fit read no band of either table; no refit after the ruling.
+
+### The judging (seeds 1–3, one season each; `judge.js`, `out/after/judge.json`)
+
+| part | seed 1 | seed 2 | seed 3 | ×1.75 table | ×1.15 table | ships? |
+|---|---|---|---|---|---|---|
+| WP | 0.291 | **0.265** | 0.302 | pass (0.2513–0.3388) | **miss** (seed 2 under 0.2663) | no |
+| PB | 0.051 | 0.058 | 0.056 | pass | pass | yes |
+| balks + pickoff errors | 0.072 | 0.068 | 0.063 | pass | pass | yes |
+| ROE | 0.215 | 0.229 | 0.219 | pass | pass | yes |
+| advance-only errors | 0.150 | 0.146 | 0.158 | pass | pass | yes |
+| total errors | **0.399** | 0.408 | 0.407 | pass (0.3912–0.4788) | **miss** (seed 1 under 0.4063) | no |
+| earned share | **.940** | **.941** | **.934** | **miss** (over .9325) | **miss** (over .9265) | no |
+| runs a team-game | 4.464 | 4.391 | 4.434 | pass | pass | yes |
+| HR a team-game | 1.182 | 1.195 | 1.133 | pass (1.0175–1.2625) | drift: mean 1.170 vs before 1.162, +0.008, band 0.103: pass | yes |
+| ledger | | | | pass (bar 0.0875, `class.FB_HR` banded: rate +0.011) | pass (bar 0.0575; `class.FB_HR` drift: rate +0.011, band 0.120; context −0.015, band 0.023) | yes |
+
+gametest 1000 7: every check passes; **checksum `dff1c446`** (changed, named: the new events). Scenarios seen: wild pitch 426, passed ball 94, balk 49, pickoff throw error 49, dropped third strike 21. seasontest seeds 1–3: all checks pass, 54–73 s a season on this machine. `test.js` on the candidate: all 305 tests pass.
+
+**Verdict: nothing ships in `js/`.** The earned share misses under both tables, and WP (seed 2) and total errors (seed 1) miss under the ×1.15 one, so 306's fork (earned share the only miss) doesn't strictly apply. `js/` is back at `a32c233`; the combined candidate (r2 + r3 with the fitted values, `js/`, `gamecheck` and the tests; it applies cleanly to `a32c233`) is `tools/lib/audit/r23r3/candidate.patch`.
+
+### The closest point
+The fitted point itself is the closest (no refit, per the ruling). The two ×1.15 misses are a hair inside the noise: WP seed 2 is 0.0009 under, total errors seed 1 0.0076 under (both pass ×1.75; WP's three-seed mean 0.286 is mid-band, and the errors' mean 0.404 sits at MLB's 0.42–0.45 floor because r2's `ERR.adv` was fitted to the cut ROE and r3 adds only the pickoff errors). The earned share is the real gap, at about .938 against .905–.925.
+
+**Unearned runs a team-game by source (the fork's table, given since it's the one real miss):**
+
+| source | before (head, seed 1) | after (r2 + r3, seeds 1–3) |
+|---|---|---|
+| ROE (the batter reaching on the error, scoring) | 0.132 | 0.063 |
+| advance-only errors | 0 | 0.029 |
+| passed balls | 0 | 0.014 |
+| pickoff errors | 0 | 0.008 |
+| placed runner (extra innings) | 0.079 | 0.078 |
+| other (runs a 9.16(a) reconstruction makes unearned: scored after the inning should have ended) | 0.171 | 0.085 |
+| **total** | **0.38** | **0.275** |
+
+MLB's earned share .905–.925 at 4.4 runs means 0.33–0.42 unearned a team-game. r2's cut ROE (0.50 → 0.22) took away about 0.07 of the ROE runs and half the reconstruction's; r3's new sources add back 0.05. The engine's runs per error are low: after the cut, each ROE yields 0.29 unearned runs, and MLB's ratio isn't measured yet.
+
+### What else moved
+- **Where WP + PB happen (after, mean of seeds 1–3):** runner on first only 0.147 a team-game (43% of events; MLB's 1→2 share 0.449), on second only 0.063 (18.5%; MLB's 2→3 0.249), first and second 0.053 (MLB 0.147), third only 0.020 (MLB's 3→home 0.049). By depth the engine follows r1's grid: deepest row (more than 1.5 ft under) 0.125 a team-game vs MLB 0.126; next row 0.092 vs 0.060; the rest within 0.01, and pitches at zone height or above (outside the core) 0.084 vs 0.067.
+- Runners moved per event 1.385; runs scored between pitches 0.095 a team-game; runs a team-game −0.014 against the before (r2's cut of runs from errors almost exactly offset by r3's new runs).
+- **Drift check against `base-r23.json`:** 46 values moved past their bands (the before: 10). Named by the mechanism: the error parts r2 and r3 move on purpose (`league.errors` 0.508 → 0.404, `class.GB_E/FB_E/LD_E/PU_E` rates and context, the totals, `roll.GB`, the grounder and pop-up groups' conversion), and the advance parts of plays that now start with runners moved up between pitches (`class.K` advance +0.022 with the dropped third strike, `class.BB`/`roll.BB` advance +0.010, `class.GB_1B/LD_1B/FB_1B/GB_out/LD_out/FB_out` advance). Not named: the batting-ladder rows that had moved already in the before (R2.3b discipline and vision, `haa_CU`, `R21f.eff.CU`), and four new batting rows at 1.0–1.1× their bands (`B1.json gb` p95, `L1.discipline.swing_take` p5 and p95, `R2.3b discipline.chase.ahead` width, `chase.opp` p50) and `class.cut_off_runner_out` advance (a 0 → −0.0005 move against a near-zero band). `league.seconds` is this machine's timing. Ladder misses: bat 28 (before 30), pitch 21 (before 25).
+- **Tests changed** (in the candidate only; none loosened): `test.js` at the fitted values first failed 2 of 305 (with every chance at 0 all 305 passed), both from the new events, not from noise. (1) `box.test.js` "box totals match the game": the error count summed errors on plate appearances only; before: `opp.E === pas.filter(res E or err).length`; after: the same plus the `poe` events in that half (a pickoff-throw error is an error the box must count; the count stays an exact equality). (2) `boxtext.test.js` `lineOf`: the helper lines play-by-play lines up with plate appearances by skipping the between-play lines (steals, caught stealing, the placed runner); after: it also skips the new "Wild pitch; …", "Passed ball; …", "Balk; …", "Pickoff throw gets away; …" lines, so the double-play wording test reads the double play's line again. After both: all 305 tests pass. `gamecheck.js` gains checks only (above); the rest of `ball.test.js` and `box.test.js` is r2's, as in its patch.
+
+### For the architect
+- The earned share won't come right by tuning these levers: the unearned runs per error are short. A next packet could measure MLB's unearned runs per ROE and per advance-only error (Retrosheet's earned-run flags on the same 2024–26 seasons) and check the engine's 9.16(a) reconstruction against them before any lever moves; until then the earned share bar can't be passed with ROE inside 0.20–0.24.
+- WP's level is right (mean 0.286 against B-Ref's 0.294); the seed-2 miss and the total-errors miss are seed spread. The location split is right in the dirt and too heavy one row up (0.092 vs 0.060), and too many events come with only a runner on first, too few with runners on second and third.
+- Browser checks (the box score's WP, BK and PB lines, the play-by-play wording) are the architect's.
+
+**Hand-off:** nothing merged; branch `claude/r23r3-wildpitch`; the candidate patch and every output in `tools/lib/audit/r23r3/`; `js/` equals `a32c233`.

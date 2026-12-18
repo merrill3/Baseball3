@@ -1,0 +1,702 @@
+{
+ "moves": [
+  {
+   "key": "ledger|class.cut_off_runner_out|advance",
+   "src": "ledger",
+   "row": "class.cut_off_runner_out",
+   "field": "advance",
+   "base": 1.50380743432814e-16,
+   "after": -0.0005468380453501687,
+   "move": -0.0005468380453503191,
+   "band": 4.3087815234176435e-17,
+   "x": 12691245596425.078,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "league|league.seconds",
+   "src": "league",
+   "row": "league.seconds",
+   "field": "mean of seeds 1,2,3",
+   "base": 38.88933333333333,
+   "after": 54.479000000000006,
+   "move": 15.589666666666673,
+   "band": 1.5684403316907098,
+   "x": 9.939598180226401,
+   "named": false,
+   "machine": true
+  },
+  {
+   "key": "ledger|class.GB_E|rate",
+   "src": "ledger",
+   "row": "class.GB_E",
+   "field": "rate",
+   "base": 0.10029290005955763,
+   "after": 0.0034391857079661566,
+   "move": -0.09685371435159147,
+   "band": 0.014340351855422082,
+   "x": 6.753928726997805,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.K|advance",
+   "src": "ledger",
+   "row": "class.K",
+   "field": "advance",
+   "base": 0.001064609571193054,
+   "after": 0.022851577093199904,
+   "move": 0.021786967522006852,
+   "band": 0.003840422097212792,
+   "x": 5.673065868936351,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|roll.BB|advance",
+   "src": "ledger",
+   "row": "roll.BB",
+   "field": "advance",
+   "base": -0.0012088266956686048,
+   "after": 0.008850197314762536,
+   "move": 0.010059024010431142,
+   "band": 0.0021847226128103928,
+   "x": 4.604256829424845,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.BB|advance",
+   "src": "ledger",
+   "row": "class.BB",
+   "field": "advance",
+   "base": -0.0013892039905307545,
+   "after": 0.008522712495235072,
+   "move": 0.009911916485765827,
+   "band": 0.0022327084389432536,
+   "x": 4.439413724103251,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "league|league.errors",
+   "src": "league",
+   "row": "league.errors",
+   "field": "mean of seeds 1,2,3",
+   "base": 0.50802105236829,
+   "after": 0.4044566500193045,
+   "move": -0.10356440234898551,
+   "band": 0.028311564045288253,
+   "x": 3.658024762719571,
+   "named": false
+  },
+  {
+   "key": "ledger|total|advance",
+   "src": "ledger",
+   "row": "total",
+   "field": "advance",
+   "base": -0.10853209879896798,
+   "after": 0.01722258137727728,
+   "move": 0.12575468017624525,
+   "band": 0.03544417912320989,
+   "x": 3.5479642436943157,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.FB_E|rate",
+   "src": "ledger",
+   "row": "class.FB_E",
+   "field": "rate",
+   "base": 0.015332634696025508,
+   "after": -0.00238133662834726,
+   "move": -0.017713971324372767,
+   "band": 0.005607311097350865,
+   "x": 3.1590848121021162,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|total|conversion",
+   "src": "ledger",
+   "row": "total",
+   "field": "conversion",
+   "base": 0.4152637850468762,
+   "after": 0.2669535446785771,
+   "move": -0.1483102403682991,
+   "band": 0.056253171728083785,
+   "x": 2.966204807365982,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.LD_1B|advance",
+   "src": "ledger",
+   "row": "class.LD_1B",
+   "field": "advance",
+   "base": -0.012655737635916514,
+   "after": 0.008859547775945692,
+   "move": 0.021515285411862206,
+   "band": 0.007827679263563635,
+   "x": 2.748616120746258,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|total|rate",
+   "src": "ledger",
+   "row": "total",
+   "field": "rate",
+   "base": 0.09764751291839825,
+   "after": -0.03875821510503942,
+   "move": -0.13640572802343767,
+   "band": 0.207704248674189,
+   "x": 2.7281145604687533,
+   "cap": true,
+   "named": false
+  },
+  {
+   "key": "ledger|class.PU_E|rate",
+   "src": "ledger",
+   "row": "class.PU_E",
+   "field": "rate",
+   "base": 0.013105629626988618,
+   "after": 0.0008875368068885221,
+   "move": -0.012218092820100095,
+   "band": 0.004682193787731108,
+   "x": 2.609480379072632,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.LD_E|rate",
+   "src": "ledger",
+   "row": "class.LD_E",
+   "field": "rate",
+   "base": 0.004793588683062195,
+   "after": -0.0011595805180643099,
+   "move": -0.005953169201126505,
+   "band": 0.002317050239262694,
+   "x": 2.5692879249009533,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|roll.GB|advance",
+   "src": "ledger",
+   "row": "roll.GB",
+   "field": "advance",
+   "base": -0.09724866221282964,
+   "after": -0.046181231245273784,
+   "move": 0.05106743096755586,
+   "band": 0.020089798654142354,
+   "x": 2.5419583265472983,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b discipline.chase.opp|p50",
+   "src": "bat",
+   "row": "R2.3b discipline.chase.opp",
+   "field": "p50",
+   "base": 27.87,
+   "after": 27.54,
+   "move": -0.33000000000000185,
+   "band": 0.13999999999999702,
+   "x": 2.3571428571429207,
+   "named": false
+  },
+  {
+   "key": "ledger|class.GB_E|advance",
+   "src": "ledger",
+   "row": "class.GB_E",
+   "field": "advance",
+   "base": -0.022815569772915663,
+   "after": -0.009243800759688524,
+   "move": 0.013571769013227139,
+   "band": 0.005773159008497367,
+   "x": 2.3508392880312488,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|roll.GB|rate",
+   "src": "ledger",
+   "row": "roll.GB",
+   "field": "rate",
+   "base": 0.27693536333226415,
+   "after": 0.16016969017095872,
+   "move": -0.11676567316130543,
+   "band": 0.09157400451181774,
+   "x": 2.3353134632261083,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|group.PU|conversion",
+   "src": "ledger",
+   "row": "group.PU",
+   "field": "conversion",
+   "base": -0.022935180885630957,
+   "after": -0.04144196151908086,
+   "move": -0.018506780633449904,
+   "band": 0.008727110545603234,
+   "x": 2.120608022179084,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "bat|L1.discipline.swing_take|p5",
+   "src": "bat",
+   "row": "L1.discipline.swing_take",
+   "field": "p5",
+   "base": -1.13,
+   "after": -1.27,
+   "move": -0.14000000000000012,
+   "band": 0.06999999999999851,
+   "x": 2.0000000000000444,
+   "named": false
+  },
+  {
+   "key": "pitch|L1.movement.haa_CU|p5",
+   "src": "pitch",
+   "row": "L1.movement.haa_CU",
+   "field": "p5",
+   "base": 1.88,
+   "after": 1.48,
+   "move": -0.3999999999999999,
+   "band": 0.2100000000000002,
+   "x": 1.9047619047619027,
+   "named": false
+  },
+  {
+   "key": "ledger|class.FB_out|advance",
+   "src": "ledger",
+   "row": "class.FB_out",
+   "field": "advance",
+   "base": -0.007839821989716673,
+   "after": -0.0006236059297929845,
+   "move": 0.0072162160599236885,
+   "band": 0.00407576369443539,
+   "x": 1.7705187545038332,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.FB_1B|advance",
+   "src": "ledger",
+   "row": "class.FB_1B",
+   "field": "advance",
+   "base": 0.002676269739204662,
+   "after": 0.004184201146561258,
+   "move": 0.001507931407356596,
+   "band": 0.0008912977623591352,
+   "x": 1.69183798169236,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.GB_1B|advance",
+   "src": "ledger",
+   "row": "class.GB_1B",
+   "field": "advance",
+   "base": -0.035217846363137954,
+   "after": -0.015312533269648102,
+   "move": 0.019905313093489852,
+   "band": 0.011847041018689362,
+   "x": 1.6801928061267046,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|roll.LD|advance",
+   "src": "ledger",
+   "row": "roll.LD",
+   "field": "advance",
+   "base": -0.011952935795102353,
+   "after": 0.01775012364645817,
+   "move": 0.029703059441560525,
+   "band": 0.019099709404294524,
+   "x": 1.5551576630208763,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.GB_out|advance",
+   "src": "ledger",
+   "row": "class.GB_out",
+   "field": "advance",
+   "base": -0.03053888478722979,
+   "after": -0.015666502267695923,
+   "move": 0.014872382519533867,
+   "band": 0.009611258096256497,
+   "x": 1.547391857609831,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|roll.GB|sum",
+   "src": "ledger",
+   "row": "roll.GB",
+   "field": "sum",
+   "base": 0.17510233337349695,
+   "after": 0.09793329411836194,
+   "move": -0.07716903925513502,
+   "band": 0.09784290594846799,
+   "x": 1.5433807851027004,
+   "cap": true,
+   "named": false
+  },
+  {
+   "key": "ledger|class.PU_E|context",
+   "src": "ledger",
+   "row": "class.PU_E",
+   "field": "context",
+   "base": -0.003823984349739741,
+   "after": -0.0009423625408650211,
+   "move": 0.00288162180887472,
+   "band": 0.0019007269944473233,
+   "x": 1.5160629681658269,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|roll.K|sum",
+   "src": "ledger",
+   "row": "roll.K",
+   "field": "sum",
+   "base": -0.3578060291292269,
+   "after": -0.2823207334123975,
+   "move": 0.07548529571682938,
+   "band": 0.08015796985245997,
+   "x": 1.5097059143365876,
+   "cap": true,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b vision.whiff.m.high|p5",
+   "src": "bat",
+   "row": "R2.3b vision.whiff.m.high",
+   "field": "p5",
+   "base": 18.97,
+   "after": 19.39,
+   "move": 0.4200000000000017,
+   "band": 0.2800000000000189,
+   "x": 1.4999999999999047,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b discipline.chase.ahead|p50",
+   "src": "bat",
+   "row": "R2.3b discipline.chase.ahead",
+   "field": "p50",
+   "base": 26.98,
+   "after": 26.69,
+   "move": -0.28999999999999915,
+   "band": 0.21000000000000796,
+   "x": 1.3809523809523245,
+   "named": false
+  },
+  {
+   "key": "ledger|group.softGB|conversion",
+   "src": "ledger",
+   "row": "group.softGB",
+   "field": "conversion",
+   "base": 0.11390859852320767,
+   "after": 0.0521493455801203,
+   "move": -0.06175925294308737,
+   "band": 0.045330861450246715,
+   "x": 1.3624107499230251,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|roll.FB|advance",
+   "src": "ledger",
+   "row": "roll.FB",
+   "field": "advance",
+   "base": -0.002055039602413826,
+   "after": 0.010101441831843559,
+   "move": 0.012156481434257384,
+   "band": 0.008933927486239194,
+   "x": 1.360709660222992,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b discipline.chase.same|p95",
+   "src": "bat",
+   "row": "R2.3b discipline.chase.same",
+   "field": "p95",
+   "base": 41.37,
+   "after": 40.09,
+   "move": -1.279999999999994,
+   "band": 0.980000000000004,
+   "x": 1.3061224489795804,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b vision.read.spread|p5",
+   "src": "bat",
+   "row": "R2.3b vision.read.spread",
+   "field": "p5",
+   "base": -0.68,
+   "after": -1.13,
+   "move": -0.44999999999999984,
+   "band": 0.34999999999999953,
+   "x": 1.285714285714287,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b vision.chase.brk|p95",
+   "src": "bat",
+   "row": "R2.3b vision.chase.brk",
+   "field": "p95",
+   "base": 43.32,
+   "after": 42.61,
+   "move": -0.7100000000000009,
+   "band": 0.5599999999999881,
+   "x": 1.2678571428571714,
+   "named": false
+  },
+  {
+   "key": "ledger|class.LD_out|context",
+   "src": "ledger",
+   "row": "class.LD_out",
+   "field": "context",
+   "base": -0.017152605261584433,
+   "after": -0.008776050280779556,
+   "move": 0.008376554980804876,
+   "band": 0.0066373917491614155,
+   "x": 1.2620250992211197,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.LD_E|context",
+   "src": "ledger",
+   "row": "class.LD_E",
+   "field": "context",
+   "base": -0.0013916971238432919,
+   "after": -0.000277888300835618,
+   "move": 0.001113808823007674,
+   "band": 0.0009434534943915038,
+   "x": 1.1805656872637307,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.GB_E|context",
+   "src": "ledger",
+   "row": "class.GB_E",
+   "field": "context",
+   "base": 0.02032954816610355,
+   "after": 0.009422874442788406,
+   "move": -0.010906673723315144,
+   "band": 0.009490835760982398,
+   "x": 1.1491794819749566,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "bat|L1.discipline.swing_take|p95",
+   "src": "bat",
+   "row": "L1.discipline.swing_take",
+   "field": "p95",
+   "base": 1.35,
+   "after": 1.19,
+   "move": -0.16000000000000014,
+   "band": 0.14000000000000012,
+   "x": 1.1428571428571428,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b discipline.chase.ahead|width",
+   "src": "bat",
+   "row": "R2.3b discipline.chase.ahead",
+   "field": "width",
+   "base": 1,
+   "after": 0.92,
+   "move": -0.07999999999999996,
+   "band": 0.07000000000000006,
+   "x": 1.1428571428571412,
+   "named": false
+  },
+  {
+   "key": "ledger|group.hardGB|conversion",
+   "src": "ledger",
+   "row": "group.hardGB",
+   "field": "conversion",
+   "base": 0.04010071001326024,
+   "after": -0.016046642008861994,
+   "move": -0.05614735202212223,
+   "band": 0.06705802306349837,
+   "x": 1.1229470404424446,
+   "cap": true,
+   "named": false
+  },
+  {
+   "key": "ledger|roll.LD|context",
+   "src": "ledger",
+   "row": "roll.LD",
+   "field": "context",
+   "base": 0.03670290707697322,
+   "after": 0.00532062920812756,
+   "move": -0.03138227786884566,
+   "band": 0.02949173766003267,
+   "x": 1.064104062995754,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.LD_out|advance",
+   "src": "ledger",
+   "row": "class.LD_out",
+   "field": "advance",
+   "base": -0.007643070936056297,
+   "after": -0.002432861217398068,
+   "move": 0.005210209718658229,
+   "band": 0.004922490561817788,
+   "x": 1.058449915388805,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.GB_out|rate",
+   "src": "ledger",
+   "row": "class.GB_out",
+   "field": "rate",
+   "base": 0.060753437680433835,
+   "after": 0.009741455884392729,
+   "move": -0.051011981796041106,
+   "band": 0.06123090141123876,
+   "x": 1.0202396359208221,
+   "cap": true,
+   "named": false
+  },
+  {
+   "key": "bat|B1.json gb|p95",
+   "src": "bat",
+   "row": "B1.json gb",
+   "field": "p95",
+   "base": 59.17,
+   "after": 57.46,
+   "move": -1.7100000000000009,
+   "band": 1.680000000000014,
+   "x": 1.017857142857135,
+   "named": false
+  }
+ ],
+ "missing": [],
+ "shape": [],
+ "fresh": [],
+ "flips": [
+  {
+   "row": "bat|B1.json gb",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "bat|L1.raw_power.speedCost.zone_contact (links off)",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "bat|L1.raw_power.speedCost.la_sd (links off)",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|L1.movement.hb_SI",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|X3 SI_whiff_gap",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.eff_link.FC_h",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.eff_link.CU_v",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.eff_link.CU_h",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.eff_link.FS_v",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.all",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.FC",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.SL",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.FS",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  }
+ ],
+ "skipped": [],
+ "counts": {
+  "bat": {
+   "before": {
+    "pass": 71,
+    "miss": 31,
+    "nb": 5
+   },
+   "after": {
+    "pass": 74,
+    "miss": 28,
+    "nb": 5
+   }
+  },
+  "pitch": {
+   "before": {
+    "pass": 107,
+    "miss": 27,
+    "nb": 8
+   },
+   "after": {
+    "pass": 113,
+    "miss": 21,
+    "nb": 8
+   }
+  }
+ },
+ "unnamed": 45,
+ "ok": false
+}

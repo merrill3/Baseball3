@@ -1,0 +1,49 @@
+{
+ "seeds": [
+  "2"
+ ],
+ "tweak": null,
+ "seasons": [
+  {
+   "seed": "2",
+   "games": 2431,
+   "team_games": 4862,
+   "roe_tg": 0.4969,
+   "adv_tg": 0,
+   "adv_hit_tg": 0,
+   "adv_relay_tg": 0,
+   "poe_tg": 0,
+   "errors_tg": 0.4969,
+   "wp_tg": 0,
+   "pb_tg": 0,
+   "wppb_tg": 0,
+   "bk_tg": 0,
+   "bkpoe_tg": 0,
+   "k3_tg": 0,
+   "runs_tg": 4.5518,
+   "hr_tg": 1.1841,
+   "earned_share": 0.9138,
+   "unearned_tg": 0.3922,
+   "unearned_by_source_tg": {
+    "ROE": 0.1374,
+    "other": 0.1767,
+    "placed": 0.0782
+   },
+   "between_runs_tg": 0,
+   "runners_moved_per_event": null,
+   "errors_by_pos_tg": {
+    "1B": 0.0666,
+    "2B": 0.1152,
+    "3B": 0.1092,
+    "C": 0.0053,
+    "CF": 0.0218,
+    "LF": 0.0152,
+    "P": 0.0228,
+    "RF": 0.0125,
+    "SS": 0.1281
+   },
+   "wppb_by_bases_tg": {},
+   "wppb_by_cell_tg": {}
+  }
+ ]
+}

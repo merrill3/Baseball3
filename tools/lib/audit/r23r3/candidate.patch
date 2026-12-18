@@ -1,0 +1,658 @@
+diff --git a/js/core/ball.js b/js/core/ball.js
+index 9d8d07c..c711b90 100644
+--- a/js/core/ball.js
++++ b/js/core/ball.js
+@@ -755,7 +755,11 @@
+         const cv1 = cover(D, 1, [fd.pos, piv.pos]);
+         const t1b = Math.max(release + throwTime(dist(base(choice.b), base(1)), piv.arm), cv1.t);
+         relay = { t: t1b, release: release, piv: piv, cv1: cv1 };
+-        if (tb > t1b - 0.25 && !safeBy(g, t1b - tb)) {
++        // R2.3r2: the relay goes astray with chance ERR.adv x ERR.advIn x the pivot's Hands. The first out stands; the
++        // batter and the runners not out take one base more. Absent ERR.adv, no draw.
++        if (E.adv && g.rng.chance(E.adv * (E.advIn !== undefined ? E.advIn : 0.5) * piv.hands)) {
++          relay.err = { pos: piv.pos, bases: 1, adv: [], scored: [] };
++        } else if (tb > t1b - 0.25 && !safeBy(g, t1b - tb)) {
+           outs++;
+           outsList.push({ who: -1, b: 1, t: t1b });
+           batterTo = 0;
+@@ -771,6 +775,21 @@
+       if (firstOut && choice.i === i) runners[i] = 0;
+     }
+     if (choice === first && !firstOut) batterTo = 1; // an infield hit
++    const rerr = relay && relay.err;
++    if (rerr) {
++      let last = 5;
++      for (let i = 2; i >= 0; i--) {
++        const to = runners[i];
++        if (to === null || to === 0) continue;
++        if (to < 4) {
++          const nt = to + 1 < last || to + 1 === 4 ? to + 1 : to;
++          if (nt > to) { rerr.adv.push(i + 1); if (nt === 4) rerr.scored.push(i + 1); }
++          runners[i] = nt;
++        }
++        last = runners[i];
++      }
++      if (2 < last) { batterTo = 2; rerr.adv.push(0); }
++    }
+     // Code.
+     let code;
+     const runnerOut = runners.some((x) => x === 0);
+@@ -786,6 +805,7 @@
+       S.ballAt(relay.release, base(choice.b), 4);
+       S.event(relay.release, 'throw', { pos: relay.piv.pos, base: 1 });
+       S.throwTo(relay.t, base(1));
++      if (rerr) S.event(relay.t, 'error', { pos: relay.piv.pos }); // R2.3r2: the relay gets away at first
+       coverAt(S, relay.cv1, 1, relay.t);
+     }
+     // Who makes each out (Session 38, for the putouts): the fielder who carried the ball there, or the cover man.
+@@ -800,7 +820,7 @@
+     const bo = outsList.find((x) => x.who === -1);
+     runTrack(S, bt, bt.box, (b) => arrive(bt, b, bt.box, 0, 0), bo ? 0 : batterTo, bo ? { base: 1, t: bo.t } : null);
+     if (code === '1B') S.event(tb, 'safe', { id: bt.id, base: 1 });
+-    return result(code, bb, fd, false, batterTo, runners, {});
++    return result(code, bb, fd, false, batterTo, runners, rerr ? { err: rerr } : {});
+   }
+ 
+   // An error: the batter is safe at first (or second), and runners move up `extra` bases past where they
+@@ -905,6 +925,27 @@
+     }
+     const runners = [null, null, null];
+     let outT = null, outIdx = -1;
++    // R2.3r2 (phase2-r23.md 6.3 item 1g, state.md 300): an outfielder misplays the ball or throws it away, with chance
++    // ERR.adv x Hands. The batter and every runner take one base more than the play gave them (capped at home; the order
++    // keeps, so no one passes a runner), any throw for an out goes astray, and the play keeps its code (a hit stays a hit).
++    // Absent ERR.adv, no draw.
++    const E = T().ERR;
++    let err = null;
++    if (E.adv && OUTF[fd.pos] && bTo < 4 && g.rng.chance(E.adv * fd.hands)) {
++      err = { pos: fd.pos, bases: 1, adv: [], scored: [] };
++      for (let i = 2; i >= 0; i--) {
++        const pl = plans[i];
++        if (!pl || pl.to >= 4) continue;
++        if (pl.to === 3) err.scored.push(i + 1);
++        err.adv.push(i + 1);
++        pl.to++;
++      }
++      if (bTo === 3) err.scored.push(0);
++      err.adv.push(0);
++      bTo++;
++      target = null;
++      S.event(ready, 'error', { pos: fd.pos });
++    }
+     if (target) {
+       const tb = tBall(target.pl.to);
+       S.event(ready, 'throw', { pos: fd.pos, base: target.pl.to });
+@@ -937,9 +978,10 @@
+       runsCount = plans.every((pl, j) => !pl || j === outIdx || pl.to !== 4 || pl.at(4) < outT);
+     }
+     runTrack(S, bt, bt.box, bAt, bTo, null);
+-    const code = ['', '1B', '2B', '3B', 'HR'][bTo];
++    const code = ['', '1B', '2B', '3B', 'HR'][err ? bTo - 1 : bTo]; // R2.3r2: the hit's code is the base it gave
+     const extra = {};
+     if (runsCount !== undefined) extra.runsCount = runsCount;
++    if (err) extra.err = err;
+     // An inside-the-park home run is still a home run, so every runner scores.
+     return result(code, bb, fd, false, bTo, runners, extra);
+   }
+diff --git a/js/core/box.js b/js/core/box.js
+index b925d4f..8584962 100644
+--- a/js/core/box.js
++++ b/js/core/box.js
+@@ -17,7 +17,7 @@
+   const HIT = { '1B': 1, '2B': 2, '3B': 3, HR: 4 };
+   const OUT_IN_PLAY = { GO: 1, FO: 1, LO: 1, PO: 1 };
+   const BAT_KEYS = ['PA', 'AB', 'R', 'H', '2B', '3B', 'HR', 'RBI', 'BB', 'HBP', 'K', 'SB', 'CS', 'SF', 'GIDP', 'FC', 'ROE', 'OUT'];
+-  const PIT_KEYS = ['outs', 'BF', 'P', 'S', 'H', 'R', 'ER', 'BB', 'HBP', 'K', 'HR'];
++  const PIT_KEYS = ['outs', 'BF', 'P', 'S', 'H', 'R', 'ER', 'BB', 'HBP', 'K', 'HR', 'WP', 'BK']; // WP, BK: R2.3r3
+ 
+   function ip(outs) { return Math.floor(outs / 3) + '.' + (outs % 3); }
+ 
+@@ -71,6 +71,7 @@
+           else if (e.res === 'FC') { b.AB++; b.FC++; }
+           else if (e.res === 'E') { b.AB++; b.ROE++; def.E++; def.errors.push(e.fl === 'P' ? e.p : g.teams[1 - e.h].byPos[e.fl]); }
+           else if (e.res === 'SF') b.SF++;
++          if (e.err) { def.E++; def.errors.push(e.err.pos === 'P' ? e.p : g.teams[1 - e.h].byPos[e.err.pos]); } // R2.3r2: no ROE
+           for (const s of e.sc) {
+             bat[s.r].R++; off.R++;
+             pit[s.p].R++;
+@@ -80,6 +81,18 @@
+         }
+         case 'sb': bat[e.r].SB++; break;
+         case 'cs': bat[e.r].CS++; pit[e.p].outs++; break;
++        // R2.3r3: a wild pitch, passed ball, balk or pickoff throw that gets away; every runner took a base. A pickoff throw's
++        // error is the pitcher's (E-1); the passed ball is the catcher's (his fielding line).
++        case 'wp': case 'pb': case 'bk': case 'poe':
++          if (e.e === 'wp') pit[e.p].WP++;
++          if (e.e === 'bk') pit[e.p].BK++;
++          if (e.e === 'poe') { def.E++; def.errors.push(e.p); }
++          for (const s of e.sc) {
++            bat[s.r].R++; off.R++;
++            pit[s.p].R++;
++            if (s.er) pit[s.p].ER++;
++          }
++          break;
+         case 'half': line[e.h][e.i - 1] = e.runs; off.LOB += e.lob; break;
+         default: break; // placed, sub, adv, end
+       }
+@@ -110,12 +123,13 @@
+   // ---- Fielding (Session 38) ----
+   // A line for each fielder (lineup players but the DH, and each pitcher): outs he was in the field for, putouts, assists,
+   // errors. Credits come from each ball in play's pa.po and pa.a (B3.game, from the play script); a strikeout is the
+-  // catcher's putout; caught stealing is the catcher's assist and the putout of the cover man (B3.ball's: second base
++  // catcher's putout (not one that got by him: R2.3r3); a passed ball is the catcher's PB and a pickoff throw that gets away the
++  // pitcher's error; caught stealing is the catcher's assist and the putout of the cover man (B3.ball's: second base
+   // SS, third base 3B, home the pitcher); a pitcher's credits go to the one on the mound.
+   const CS_COVER = { 1: 'SS', 2: '3B', 3: 'P' }; // by the base the runner left
+   function fielding(g, side, box) {
+     const t = g.teams[side], rows = {}, list = [];
+-    const row = (id, pos) => { if (!rows[id]) { rows[id] = { id: id, pos: pos, outs: 0, PO: 0, A: 0, E: 0 }; list.push(rows[id]); } return rows[id]; };
++    const row = (id, pos) => { if (!rows[id]) { rows[id] = { id: id, pos: pos, outs: 0, PO: 0, A: 0, E: 0, PB: 0 }; list.push(rows[id]); } return rows[id]; };
+     for (const id of t.lineup) if (t.pos[id] !== 'DH') row(id, t.pos[id]);
+     for (const p of box.pitching) row(p.id, 'P').outs = p.outs;
+     let total = 0;
+@@ -127,14 +141,16 @@
+       if (e.e === 'sub' && e.side === side) { cur = e.in; continue; }
+       if (e.h === side) continue; // his team batting
+       if (e.e === 'pa') {
+-        if (e.res === 'K') rows[who('C')].PO++;
++        if (e.res === 'K' && !e.k3) rows[who('C')].PO++;
+         if (e.po) for (const pos of e.po) rows[who(pos)].PO++;
+         if (e.a) for (const pos of e.a) rows[who(pos)].A++;
+         if (e.res === 'E') rows[who(e.fl)].E++;
++        if (e.err) rows[who(e.err.pos)].E++; // R2.3r2: an error that only gave the runners a base
+       } else if (e.e === 'cs') {
+         rows[who('C')].A++;
+         rows[who(CS_COVER[e.from])].PO++;
+-      }
++      } else if (e.e === 'pb') rows[who('C')].PB++;
++      else if (e.e === 'poe') rows[who('P')].E++;
+     }
+     return list;
+   }
+@@ -183,6 +199,15 @@
+           bases = e.bs.slice();
+           break;
+         }
++        case 'wp': case 'pb': case 'bk': case 'poe': // R2.3r3: runs and bases from between pitches
++          for (const r of e.sc) {
++            score[e.h]++;
++            const d = score[e.h] - score[1 - e.h];
++            if (d === 1) take[e.h] = { rec: cur[e.h], charged: r.p };
++            if (d === 0) { const en = entry[cur[1 - e.h]]; if (en && en.sit && !en.blown) { en.blown = true; out.BS.push(cur[1 - e.h]); } }
++          }
++          bases = e.to.slice();
++          break;
+         case 'sb': bases[e.from] = bases[e.from - 1]; bases[e.from - 1] = null; break;
+         case 'cs': outs[e.p] = (outs[e.p] || 0) + 1; bases[e.from - 1] = null; break;
+         case 'adv': bases[e.to - 1] = bases[e.from - 1]; bases[e.from - 1] = null; break;
+@@ -285,6 +310,15 @@
+       for (const p of t.pitching) {
+         out.push(nameCell(p.name, LABEL_W) + pad(p.IP, 5) + ['H', 'R', 'ER', 'BB', 'K', 'HR'].map((k) => pad(p[k], 4)).join('') + pad(p.P + '-' + p.S, 7));
+       }
++      // R2.3r3: wild pitches and balks by the pitchers, passed balls by the catcher; a line only when there are any.
++      const notes = [];
++      for (const k of ['WP', 'BK']) {
++        const who = t.pitching.filter((p) => p[k]).map((p) => p.name + (p[k] > 1 ? ' ' + p[k] : ''));
++        if (who.length) notes.push(k + ': ' + who.join(', '));
++      }
++      const pbs = (t.fielding || []).filter((f) => f.PB).map((f) => name(g, f.id) + (f.PB > 1 ? ' ' + f.PB : ''));
++      if (pbs.length) notes.push('PB: ' + pbs.join(', '));
++      if (notes.length) out.push(notes.join('. ') + '.');
+     }
+     return out.join('\n');
+   }
+@@ -318,7 +352,10 @@
+       case 'HR': s = 'homers to ' + dir + (e.sc.length === 4 ? ' (grand slam)' : ''); break;
+       case 'BB': s = 'walks'; break;
+       case 'HBP': s = 'is hit by a pitch'; break;
+-      case 'K': s = 'strikes out ' + (lastPitch && lastPitch.r === 'C' ? 'looking' : 'swinging'); break;
++      case 'K':
++        s = 'strikes out ' + (lastPitch && lastPitch.r === 'C' ? 'looking' : 'swinging');
++        if (e.k3) s += '. Strike three gets by the catcher; ' + who + ' reaches first'; // R2.3r3
++        break;
+       case 'GO': s = 'grounds out to ' + pos; break;
+       case 'FO': case 'LO': case 'PO':
+         s = e.out >= 2 ? multiPlay(e, CAUGHT_VERB[e.res], pos) : CAUGHT_VERB[e.res] + ' out to ' + pos;
+@@ -332,12 +369,25 @@
+     let line = who + ' ' + s + '.';
+     if (e.tag && !e.tag.ok) line += ' ' + name(g, e.tag.r) + ' is thrown out tagging from ' + BASE[e.tag.from] + '.';
+     else if (e.tag && e.tag.ok && e.tag.from < 3) line += ' ' + name(g, e.tag.r) + ' tags up and takes ' + BASE[e.tag.from + 1] + '.';
++    // R2.3r2: an error that only gave the runners a base (Claude's default wording, R2.3t's form).
++    if (e.err && e.err.r.length) {
++      line += ' ' + list(e.err.r.map((id) => name(g, id))) + (e.err.r.length > 1 ? ' advance' : ' advances') + ' on an error by the ' +
++        (ROLE[e.err.pos] || B3.data.POS_NAME[e.err.pos] || e.err.pos) + '.';
++    }
+     const runners = e.sc.filter((x) => !(e.res === 'HR' && x.r === e.b));
+     if (runners.length) line += ' ' + list(runners.map((x) => name(g, x.r))) + (runners.length > 1 ? ' score.' : ' scores.');
+     if (e.rbi && e.res !== 'HR') line += ' (' + e.rbi + ' RBI)';
+     return line;
+   }
+ 
++  // R2.3r3: what happened between pitches, and where each runner went (Claude's default wording; no pronouns).
++  const MOVE = { wp: 'Wild pitch', pb: 'Passed ball', bk: 'Balk', poe: 'Pickoff throw gets away' };
++  function moveText(g, e) {
++    const went = [];
++    for (let k = 2; k >= 0; k--) if (e.bs[k]) went.push(name(g, e.bs[k]) + (k === 2 ? ' scores' : ' to ' + BASE[k + 2]));
++    return MOVE[e.e] + '; ' + list(went) + '.';
++  }
++
+   function plays(g) {
+     const out = [];
+     let cur = null, lastPitch = null;
+@@ -364,6 +414,10 @@
+         case 'sb': out.push('  ' + name(g, e.r) + ' steals ' + BASE[e.from + 1] + '.'); break;
+         case 'cs': out.push('  ' + name(g, e.r) + ' is caught stealing ' + BASE[e.from + 1] + '.'); break;
+         case 'adv': out.push('  ' + name(g, e.r) + ' takes ' + BASE[e.to] + ' on the throw.'); break;
++        case 'wp': case 'pb': case 'bk': case 'poe':
++          score[e.h] += e.sc.length;
++          out.push('  ' + moveText(g, e) + (e.sc.length ? ' ' + T[0].code + ' ' + score[0] + ', ' + T[1].code + ' ' + score[1] + '.' : ''));
++          break;
+         case 'half':
+           out.push('  ' + e.runs + (e.runs === 1 ? ' run' : ' runs') + ', ' + e.lob + ' left on base.');
+           break;
+diff --git a/js/core/game.js b/js/core/game.js
+index 0ef800f..c25a86a 100644
+--- a/js/core/game.js
++++ b/js/core/game.js
+@@ -324,16 +324,19 @@
+     g.pitch = null;
+     const steal = g.steal;
+     g.steal = null;
++    // The plate appearance goes on after this pitch (R2.3r3: only then can a balk or pickoff throw come before the next one).
++    const open = out.r === 'F' || (out.r === 'B' && g.balls < 3) || ((out.r === 'C' || out.r === 'S') && g.strikes < 2);
+     switch (out.r) {
+       case 'B': // ball
+         g.balls++;
+-        if (g.balls === 4) walk(g, steal, p); else runSteal(g, steal, p);
++        if (g.balls === 4) walk(g, steal, p);
++        else if (!wildPitch(g, p)) runSteal(g, steal, p); // a wild pitch or passed ball moves the runners instead (R2.3r3)
+         break;
+       case 'C': // called strike
+       case 'S': // swinging strike
+         g.strikes++;
+-        if (g.strikes === 3) strikeout(g); // no dropped third strike (Claude's default)
+-        runSteal(g, steal, p);
++        if (g.strikes === 3) { if (!droppedThird(g, p)) { strikeout(g); runSteal(g, steal, p); } } // R2.3r3: strike three in the dirt
++        else if (!wildPitch(g, p)) runSteal(g, steal, p);
+         break;
+       case 'F': // foul: runners go back
+         if (g.strikes < 2) g.strikes++;
+@@ -347,6 +350,76 @@
+       default:
+         fail('the pitch result must be B, C, S, F, X or H, not ' + out.r);
+     }
++    if (open) betweenPitches(g);
++  }
++
++  // ---- Wild pitches, passed balls, balks, pickoff-throw errors, the dropped third strike (R2.3r3; B3.tune.WP) ----
++
++  function wpCell(p) {
++    const W = B3.tune.WP;
++    if (Math.abs(p.x) <= 1 && p.z >= 1.5 && p.z <= 3.5) return null; // the core: a pitch the catcher always holds
++    const d = p.z - W.szBot, w = Math.abs(p.x) - B3.data.ZONE.halfWidth;
++    let row = 0, col = 0;
++    while (row < W.depth.length && d >= W.depth[row]) row++;
++    while (col < W.wide.length && w >= W.wide[col]) col++;
++    return [row, col];
++  }
++
++  function anyOn(g) { return !!(g.bases[0] || g.bases[1] || g.bases[2]); }
++
++  // Every runner moves up one base, the runner on third scores. unearned: the runs are unearned (a passed ball, an error).
++  function moveAll(g, ev, unearned) {
++    const b = g.bases, sc = { sc: [] };
++    ev.bs = b.map((r) => (r ? r.id : null));
++    if (b[2]) scoreRun(g, sc, b[2], unearned);
++    b[2] = b[1]; b[1] = b[0]; b[0] = null;
++    ev.to = b.map((r) => (r ? r.id : null));
++    ev.sc = sc.sc;
++    emit(g, ev);
++  }
++
++  // After a ball or a strike that doesn't end the plate appearance: a wild pitch or a passed ball, by where the pitch went.
++  function wildPitch(g, p) {
++    const W = B3.tune.WP;
++    if (!W || !W.scale || !anyOn(g) || g.outs >= 3) return false;
++    const cell = wpCell(p);
++    if (!cell) return false;
++    const chance = W.grid[cell[0]][cell[1]] * W.scale;
++    if (!chance || !g.rng.chance(chance)) return false;
++    const f = fld(g), pb = g.rng.chance(W.pbShare);
++    moveAll(g, pb ? { e: 'pb', p: f.pitcher, c: f.byPos.C } : { e: 'wp', p: f.pitcher }, pb);
++    return true;
++  }
++
++  // Between pitches of a plate appearance with runners on: a balk (earned) or a pickoff throw that gets away (E-1, unearned).
++  function betweenPitches(g) {
++    const W = B3.tune.WP;
++    if (!W || !W.bk || !anyOn(g) || g.outs >= 3 || g.walkoff || g.over || g.pending) return;
++    if (!g.rng.chance(W.bk)) return;
++    const f = fld(g), balk = g.rng.chance(W.bkShare);
++    moveAll(g, { e: balk ? 'bk' : 'poe', p: f.pitcher }, !balk);
++  }
++
++  // Strike three in the dirt with first open or two out: it gets by the catcher and the batter takes first (forced runners
++  // move up). A strikeout for the pitcher and the batter, no out. Claude's default: the dirt is the grid's two lowest rows.
++  function droppedThird(g, p) {
++    const W = B3.tune.WP;
++    if (!W || !W.k3 || (g.bases[0] && g.outs < 2)) return false;
++    if (p.z - W.szBot >= W.depth[1]) return false;
++    if (!g.rng.chance(W.k3)) return false;
++    const pa = newPA(g, 'K');
++    pa.k3 = 1;
++    const b = g.bases;
++    if (b[0]) {
++      if (b[1]) {
++        if (b[2]) scoreRun(g, pa, b[2]);
++        b[2] = b[1];
++      }
++      b[1] = b[0];
++    }
++    b[0] = { id: pa.b, resp: pa.p, earned: true };
++    finishPA(g, pa);
++    return true;
+   }
+ 
+   function newPA(g, res) {
+@@ -530,15 +603,25 @@
+     const scorers = [];
+     for (let i = 2; i >= 0; i--) if (before[i] && dest[i] === 4) scorers.push({ runner: before[i], from: i + 1 });
+     if (br && play.batter === 4) scorers.push({ runner: br, from: 0 });
++    // R2.3r2 (state.md 300): an error that only gives the runners an extra base (play.err, on a hit or a force play's relay)
++    // keeps the play's code. A run that scores only by the error's base is unearned (rule 9.16) and drives in no one; the
++    // error takes away no out, so g.eOuts doesn't count it.
++    const byErr = (from) => !!(play.err && play.err.scored.indexOf(from) >= 0);
++    let errRuns = 0;
+     if (runsCount) {
+       for (const s of scorers) {
+         if (g.walkoff && play.code !== 'HR') break;
+-        scoreRun(g, pa, s.runner, play.code === 'E');
++        scoreRun(g, pa, s.runner, play.code === 'E' || byErr(s.from));
++        if (byErr(s.from)) errRuns++;
+         if (g.walkoff && winFrom === null) winFrom = s.from;
+       }
+     }
+     // RBI on every run except on a double play or an error (Claude's default for errors).
+-    if (play.code !== 'DP' && play.code !== 'E') pa.rbi = pa.sc.length;
++    if (play.code !== 'DP' && play.code !== 'E') pa.rbi = pa.sc.length - errRuns;
++    if (play.err) {
++      const ids = play.err.adv.map((from) => (from === 0 ? pa.b : before[from - 1].id));
++      pa.err = { pos: play.err.pos, bases: play.err.bases, r: ids };
++    }
+     // Sac fly: a runner tags from third and scores on a fly or a line drive to the outfield.
+     if (tag && tag.ok && tag.from === 2 && runsCount &&
+         (play.code === 'FO' || (play.code === 'LO' && B3.data.OUTFIELD.indexOf(play.fielder) >= 0))) pa.res = 'SF';
+diff --git a/js/core/tune.js b/js/core/tune.js
+index 660d3d9..cbd9b3a 100644
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -1119,12 +1119,44 @@
+     backstop: 55       // feet behind home plate to the backstop
+   };
+ 
+-  // Errors (Hands sets the multiplier). About 0.5 errors a team-game is the target (DESIGN.md section 7).
++  // Errors (Hands sets the multiplier). About 0.5 errors a team-game was the target (DESIGN.md section 7); R2.3r2 (state.md 300)
++  // aims at MLB's 0.42-0.46: reached on error 0.20-0.24 and errors that only give the runners a base 0.11-0.19 a team-game.
++  // ground, throw and fly are R2.3r1's ratios applied to the older values (named, not fitted: grounders 2.1x MLB, flies about 4x).
+   const ERR = {
+-    ground: 0.032,     // a fumbled ground ball
+-    throw: 0.018,      // a wild throw, per 100 ft of throw
+-    fly: 0.009,        // a dropped fly ball or line drive
+-    hard: 2            // multiplier on a diving or running play
++    ground: 0.01536,   // a fumbled ground ball (0.032 x 0.48, R2.3r2)
++    throw: 0.00864,    // a wild throw, per 100 ft of throw (0.018 x 0.48, R2.3r2)
++    fly: 0.00225,      // a dropped fly ball or line drive (0.009 x 0.25, R2.3r2)
++    hard: 2,           // multiplier on a diving or running play
++    adv: 0.0224,       // R2.3r2: an outfielder misplays a hit (the runners and the batter take a base more), x Hands; fitted on seeds 1-2 to 0.15 a team-game
++    advIn: 0.5         // R2.3r2: the same on a force play's relay, as a share of adv (named, not fitted)
++  };
++
++  // R2.3r3 (phase2-r23.md 6.3 item 1j): wild pitches, passed balls, balks, pickoff-throw errors and the dropped third strike.
++  // After a pitch with a runner on that isn't put in play and doesn't end the plate appearance (a ball, a called or swinging
++  // strike), a wild pitch or passed ball has chance grid(depth, wide) x scale, league-wide. The grid is r1's MLB excess
++  // advance per pitch with runners on (state.md 290, tools/lib/audit/r23r1/out/r23r1.json grid_noncore, 2024-26 pooled,
++  // negatives clipped to 0), by depth below the zone's bottom as the statcast export reads it (szBot) and distance wide of
++  // the plate (|x| - 0.83); the core (|x| <= 1, 1.5 <= z <= 3.5) has none. Every runner moves one base. pbShare of them are
++  // passed balls (unearned runs), the rest wild pitches. After any pitch that leaves the plate appearance open, with runners
++  // on, a balk or pickoff-throw error (every runner one base) has chance bk; bkShare of them are balks (earned), the rest
++  // pickoff-throw errors (E-1, unearned). Strike three in the dirt (the grid's two lowest rows) with first open or two out
++  // gets by the catcher with chance k3, and the batter takes first. No draws while a chance is 0.
++  const WP = {
++    scale: 1.576,      // x the grid: fitted on seeds 1-2 to B-Ref's WP + PB, 0.34 a team-game (a line through 3 points)
++    pbShare: 0.15,     // passed balls' share of WP + PB (B-Ref 2024-26; named, not fitted)
++    bk: 0.00145,       // balks + pickoff-throw errors, per pitch with runners on: fitted on seeds 1-2 to 0.07 a team-game
++    bkShare: 0.52,     // balks' share of that (B-Ref 2024-26: 535 balks in 14,576 team-games = 0.0367; measured, named)
++    k3: 0.0451,        // strike three in the dirt that gets by: fitted on seeds 1-2 to 0.010 a team-game
++    szBot: 1.7208,     // the zone's bottom as the export writes sz_bot (ZONE.bottom + the ball's radius), feet
++    depth: [-1.5, -1, -0.5, 0],          // row edges: depth (z - szBot) under -1.5, -1.5..-1, -1..-0.5, -0.5..0, 0 and up
++    wide: [0, 0.5, 1, 1.5],              // column edges: |x| - 0.83 under 0 (over the plate), 0-0.5, 0.5-1, 1-1.5, 1.5 and up
++    grid: [
++      [0.11692, 0.13666, 0.16726, 0.22300, 0.31381],
++      [0.02658, 0.03769, 0.05384, 0.07034, 0.13998],
++      [0.00095, 0.00552, 0.01987, 0.05338, 0.12841],
++      [0, 0, 0.00400, 0.02354, 0.08484],
++      [0.00328, 0.00211, 0.00502, 0.02010, 0.09042]
++    ]
+   };
+ 
+   // Steals: the runner against the pitcher's delivery, the pitch's flight and the catcher's throw.
+@@ -1353,7 +1385,7 @@
+   }
+ 
+   B3.tune = {
+-    BAT: BAT, PIT: PIT, STAMINA: STAMINA, FLD: FLD, POS: POS, RUN: RUN, BALL: BALL, ERR: ERR, STEAL: STEAL,
++    BAT: BAT, PIT: PIT, STAMINA: STAMINA, FLD: FLD, POS: POS, RUN: RUN, BALL: BALL, ERR: ERR, WP: WP, STEAL: STEAL,
+     PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, moveHook: moveHook, spinW: spinW, spinExtra: spinExtra, moveOwn: moveOwn, moveExpect: moveExpect, airBreak: airBreak, effOf: effOf, effBreak: effBreak, scatterOf: scatterOf, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
+     inputs: inputs
+   };
+diff --git a/tools/lib/gamecheck.js b/tools/lib/gamecheck.js
+index e6396d6..9dd1751 100644
+--- a/tools/lib/gamecheck.js
++++ b/tools/lib/gamecheck.js
+@@ -24,9 +24,10 @@ function check(g, B3) {
+   const halves = [];
+   let cur = null;
+   let balls = 0, strikes = 0;
++  let bases = [null, null, null]; // R2.3r3: the runners as the log shows them (from each PA's bs, steals and moves between pitches)
+   const startHalf = (e) => {
+     cur = { i: e.i, h: e.h, outs: 0, runs: 0, events: 0, placed: null, firstBatter: null, scoreBefore: score.slice() };
+-    balls = 0; strikes = 0;
++    balls = 0; strikes = 0; bases = [null, null, null];
+   };
+ 
+   for (let k = 0; k < log.length; k++) {
+@@ -40,6 +41,7 @@ function check(g, B3) {
+       case 'placed':
+         if (cur.events !== 1) bad('a placed runner after the half began');
+         cur.placed = e;
++        bases[e.base - 1] = e.r;
+         break;
+       case 'sub':
+         if (e.side !== ft) bad('a pitching change by the batting team');
+@@ -71,6 +73,12 @@ function check(g, B3) {
+         if (!last || last.e !== 'pitch' || last.b !== e.b) bad('a PA that does not follow its last pitch');
+         else {
+           if (e.res === 'BB' && !(last.r === 'B' && balls === 4)) bad('a walk without ball four');
++          if (e.k3) { // R2.3r3: a dropped third strike: the batter on first, no out; first was open or there were two out
++            if (e.out !== 0 || e.bs[0] !== e.b) bad('a dropped third strike without the batter on first, or with an out');
++            if (bases[0] && cur.outs < 2) bad('a dropped third strike with first taken and fewer than two out');
++            if ((last.z - 1.7208) >= -1) bad('a dropped third strike on a pitch not in the dirt');
++            saw('dropped third strike');
++          }
+           if (e.res === 'K' && !((last.r === 'C' || last.r === 'S') && strikes === 3)) bad('a strikeout without strike three');
+           if ((e.res === 'HBP') !== (last.r === 'H')) bad('a hit batter and the pitch that hit him disagree');
+           if (e.res !== 'BB' && e.res !== 'K' && e.res !== 'HBP' && last.r !== 'X') bad('a ball-in-play result after a pitch not in play');
+@@ -94,6 +102,7 @@ function check(g, B3) {
+           L(s.p).runs++;
+           if (usedSeq[ft].indexOf(s.p) < 0) bad('a run charged to ' + s.p + ', who has not pitched');
+         }
++        bases = e.bs.slice();
+         const onBase = e.bs.filter((x) => x !== null);
+         if (new Set(onBase).size !== onBase.length) bad('a runner on two bases');
+         for (const id of onBase) if (g.teams[bt].lineup.indexOf(id) < 0) bad('runner ' + id + ' is not on the batting team');
+@@ -101,6 +110,26 @@ function check(g, B3) {
+         if (e.res === 'SF') saw('sac fly');
+         if (e.res === 'FC') saw("fielder's choice");
+         if (e.res === 'E') saw('reached on error');
++        // R2.3r2: an error that only gives the runners a base keeps the play's code (a hit, or a force play's relay: FC).
++        // The batter takes one base past the hit's (or second on the relay); the charged fielder is on the field.
++        if (e.err) {
++          const POS = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'];
++          if (POS.indexOf(e.err.pos) < 0 || (e.err.pos !== 'P' && !g.teams[ft].byPos[e.err.pos])) bad('an error charged to no fielder on the field');
++          if (e.err.bases !== 1) bad('an advance-only error of ' + e.err.bases + ' bases');
++          if (!Array.isArray(e.err.r) || !e.err.r.length) bad('an advance-only error that moved no one');
++          const HB = { '1B': 1, '2B': 2, '3B': 3 };
++          if (HB[e.res]) {
++            if (['LF', 'CF', 'RF'].indexOf(e.err.pos) < 0) bad('an error on a hit charged to an infielder');
++            const at = e.bs.indexOf(e.b) + 1, scored = e.sc.some((x) => x.r === e.b);
++            const walkoff = g.result && g.result.reason === 'walkoff' && !log.slice(k + 1).some((x) => x.e === 'pa'); // bases not kept
++            if (e.err.r.indexOf(e.b) < 0 || (!walkoff && !(at === HB[e.res] + 1 || (HB[e.res] === 3 && scored)))) bad('a ' + e.res + ' with an error, the batter not one base past it');
++            saw('error on a hit, runners advance');
++          } else if (e.res === 'FC') {
++            if (e.out !== 1) bad('an error on a relay with ' + e.out + ' outs');
++            saw('error on a relay, runners advance');
++          } else bad('an advance-only error on a ' + e.res);
++          for (const id of e.err.r) if (id !== e.b && g.teams[bt].lineup.indexOf(id) < 0) bad('an error advanced a runner not on the batting team');
++        }
+         if (e.res === 'HR') saw('home run');
+         if (e.tag) saw(e.tag.ok ? 'tag-up safe' : 'tag-up out');
+         if (e.res === 'DP' && e.o === 3) saw('inning-ending double play');
+@@ -108,9 +137,38 @@ function check(g, B3) {
+       }
+       case 'sb':
+         if (e.p !== pitcher[ft]) bad('stolen base charged to the wrong pitcher');
++        if (bases[e.from - 1] !== e.r) bad('a stolen base by a runner not on base ' + e.from);
++        if (e.from < 3) bases[e.from] = e.r;
++        bases[e.from - 1] = null;
+         saw('stolen base');
+         break;
++      // R2.3r3: a wild pitch, passed ball, balk or pickoff throw that gets away. Every runner moves exactly one base (third
++      // scores); the charged pitcher is on the mound (the passed ball's catcher is the fielding team's); the runs match.
++      case 'wp': case 'pb': case 'bk': case 'poe': {
++        if (e.p !== pitcher[ft]) bad(e.e + ' charged to ' + e.p + ', but ' + pitcher[ft] + ' is pitching');
++        if (e.e === 'pb' && e.c !== g.teams[ft].byPos.C) bad('a passed ball charged to ' + e.c + ', not the catcher');
++        if (!Array.isArray(e.bs) || e.bs.join() !== bases.join()) bad(e.e + ': bases ' + JSON.stringify(e.bs) + ', the log has ' + JSON.stringify(bases));
++        if (!bases.some((x) => x)) bad(e.e + ' with nobody on');
++        const want = [null, bases[0], bases[1]];
++        if (!Array.isArray(e.to) || e.to.join() !== want.join()) bad(e.e + ' moves the runners other than one base each');
++        const home = bases[2] ? [bases[2]] : [];
++        if (e.sc.map((x) => x.r).join() !== home.join()) bad(e.e + ' scores ' + JSON.stringify(e.sc) + ', expected the runner on third');
++        if (e.e === 'pb' || e.e === 'poe') { if (e.sc.some((x) => x.er)) bad('an earned run on a ' + e.e); }
++        const prev = log[k - 1];
++        if (e.e === 'wp' || e.e === 'pb') { if (!prev || prev.e !== 'pitch' || ['B', 'C', 'S'].indexOf(prev.r) < 0) bad(e.e + ' not right after a ball or strike'); }
++        for (const s of e.sc) {
++          score[bt]++; cur.runs++;
++          L(s.p).runs++;
++          if (usedSeq[ft].indexOf(s.p) < 0) bad('a run charged to ' + s.p + ', who has not pitched');
++        }
++        bases = e.to.slice();
++        saw({ wp: 'wild pitch', pb: 'passed ball', bk: 'balk', poe: 'pickoff throw error' }[e.e]);
++        if (e.sc.length) saw('run scores between pitches');
++        break;
++      }
+       case 'cs':
++        if (bases[e.from - 1] !== e.r) bad('caught stealing a runner not on base ' + e.from);
++        bases[e.from - 1] = null;
+         cur.outs++;
+         L(e.p).outs++;
+         if (e.o !== cur.outs) bad('caught stealing says ' + e.o + ' outs, the log adds to ' + cur.outs);
+@@ -118,6 +176,7 @@ function check(g, B3) {
+         if (cur.outs === 3) saw('caught stealing ends the inning');
+         break;
+       case 'adv':
++        bases[e.to - 1] = bases[e.from - 1]; bases[e.from - 1] = null;
+         saw('double steal, lead runner out');
+         break;
+       case 'half': {
+@@ -269,6 +328,17 @@ function decisionChecks(B3, g, bad, saw) {
+       if (p.BS) saw('a blown save');
+       if (p.HLD) saw('a hold');
+     });
++    // R2.3r2: the box's errors are the log's: every reached on error plus every advance-only error, on the fielding side.
++    // R2.3r3: plus every pickoff throw that got away (E-1); the box's WP, BK and PB are the log's too.
++    const errs = g.log.filter((e) => e.h === 1 - side && (e.e === 'pa' || e.e === 'poe')).reduce((a, e) => a + (e.e === 'poe' ? 1 : (e.res === 'E' ? 1 : 0) + (e.err ? 1 : 0)), 0);
++    const n = (k) => g.log.filter((e) => e.e === k && e.h === 1 - side).length;
++    const sum = (rows, k) => rows.reduce((a, r) => a + (r[k] || 0), 0);
++    if (sum(t.pitching, 'WP') !== n('wp') || sum(t.pitching, 'BK') !== n('bk') || sum(t.fielding, 'PB') !== n('pb')) bad('team ' + side + ': the box WP / BK / PB differ from the log');
++    for (const e of g.log) if (e.e === 'pb' && e.h === 1 - side && !t.fielding.some((f) => f.id === e.c && f.pos === 'C')) bad('a passed ball charged to ' + e.c + ', not on the fielding line as catcher');
++    if (t.E !== errs) bad('team ' + side + ': the box has ' + t.E + ' errors, the log ' + errs);
++    let fe = 0;
++    for (const f of t.fielding) fe += f.E;
++    if (fe !== errs) bad('team ' + side + ': the fielding lines have ' + fe + ' errors, the log ' + errs);
+     let outs = 0, po = 0;
+     for (const p of t.pitching) outs += p.outs;
+     for (const f of t.fielding) po += f.PO;
+diff --git a/tools/tests/ball.test.js b/tools/tests/ball.test.js
+index c1648a6..4f97386 100644
+--- a/tools/tests/ball.test.js
++++ b/tools/tests/ball.test.js
+@@ -177,11 +177,40 @@ module.exports = function (t) {
+     const errors = (h) => rate(plays(setup({ fld: { all: { hands: h } } }), list), (x) => x.p.code === 'E');
+     const sure = errors(0.4), avg = errors(1), stone = errors(2.5);
+     assert.ok(sure < avg * 0.6 && stone > avg * 1.8, 'errors scale with Hands: ' + [sure, avg, stone].map((x) => x.toFixed(4)).join(', '));
+-    near(avg * 100, 2, 0.7, 'about 2% of fair balls in play are errors (about 1.3% of plate appearances)');
++    // R2.3r2 (state.md 300, Tests changed): reaching on an error cut by name (grounders and throws x0.48, flies x0.25), so
++    // about 0.95% of fair balls in play, with the old bar's share of slack (0.7 of 2 -> 0.33 of 0.95). Was 2 +- 0.7.
++    near(avg * 100, 0.95, 0.33, 'about 0.95% of fair balls in play are reached on errors (r1, state.md 290: MLB 0.21-0.23 a team-game)');
+     const dp = (rel) => rate(plays(setup({ fld: { all: { release: rel } }, bases: ['AWY-SS', null, null] }), grounders()), (x) => x.p.code === 'DP');
+     more(dp(0.15), dp(0), 0.02, 'double plays with a quick release');
+   });
+ 
++  t.test('R2.3r2: an outfielder\'s error on a hit moves the batter and every runner one base more; the hit stays a hit', () => {
++    const list = fair();
++    const on = (B3) => { B3.tune.ERR.adv = 1; };
++    const off = plays(setup({ tune: (B3) => { B3.tune.ERR.adv = 0; }, bases: ['AWY-SS', null, null] }), list);
++    const withErr = plays(setup({ tune: on, fld: { all: { hands: 1 } }, bases: ['AWY-SS', null, null] }), list);
++    let n = 0;
++    for (const x of withErr) {
++      if (!x.p.err || x.p.code === 'FC') continue; // a relay's error, below
++      n++;
++      assert.ok(['LF', 'CF', 'RF'].indexOf(x.p.err.pos) >= 0 && x.p.err.pos === x.p.fielder, 'only the outfielder who fielded the hit');
++      assert.ok(['1B', '2B', '3B'].indexOf(x.p.code) >= 0, 'the play keeps a hit code: ' + x.p.code);
++      const hb = ['', '1B', '2B', '3B'].indexOf(x.p.code);
++      assert.ok(x.p.batter === hb + 1, 'the batter one base past the hit: ' + x.p.code + ' to ' + x.p.batter);
++      assert.ok(x.p.err.adv.indexOf(0) >= 0 && (x.p.err.adv.indexOf(1) >= 0 || x.p.runners[0] === 4), 'the batter and the runner listed (unless the runner had already scored)');
++      assert.ok(x.p.runners[0] > x.p.batter || x.p.runners[0] === 4, 'no one passes the runner ahead');
++    }
++    assert.ok(n > 100, 'errors on outfield hits with ERR.adv at 1: ' + n);
++    assert.ok(off.every((x) => !x.p.err), 'no advance-only error without ERR.adv');
++    // The relay: with a runner on first, a ground-ball force with a relay throw that goes astray stands as a fielder's choice.
++    const rel = plays(setup({ tune: on, bases: ['AWY-SS', null, null] }), grounders()).filter((x) => x.p.err && INFIELD.indexOf(x.p.err.pos) >= 0);
++    assert.ok(rel.length > 20, 'relay errors: ' + rel.length);
++    for (const x of rel) {
++      assert.ok(x.p.code === 'FC' && INFIELD.indexOf(x.p.err.pos) >= 0, 'a relay error is an infielder\'s, on a fielder\'s choice: ' + x.p.code + ' ' + x.p.err.pos);
++      assert.ok(x.p.batter === 2, 'the batter takes second on the relay error');
++    }
++  });
++
+   t.test('Arm: more runners thrown out and fewer extra bases taken', () => {
+     const OF = { LF: {}, CF: {}, RF: {} };
+     const arm = (mph) => { const o = {}; for (const pos in OF) o[pos] = { arm: mph }; return o; };
+diff --git a/tools/tests/box.test.js b/tools/tests/box.test.js
+index 70fd1b1..6e744ee 100644
+--- a/tools/tests/box.test.js
++++ b/tools/tests/box.test.js
+@@ -24,7 +24,8 @@ function checkBox(B3, g) {
+     // Hits.
+     const hits = mine.filter((e) => ['1B', '2B', '3B', 'HR'].indexOf(e.res) >= 0).length;
+     want(t.H === hits && sum(t.batting, 'H') === hits && sum(opp.pitching, 'H') === hits, side + ': hits');
+-    want(opp.E === pas.filter((e) => e.h === side && e.res === 'E').length, side + ': errors');
++    want(opp.E === pas.filter((e) => e.h === side && (e.res === 'E' || e.err)).length +
++      g.log.filter((e) => e.e === 'poe' && e.h === side).length, side + ': errors'); // R2.3r2: and advance-only errors; R2.3r3: and pickoff-throw errors
+     // Outs as innings pitched: the other team's pitchers got every out this team made.
+     const outsMade = halves.filter((e) => e.h === side).reduce((a, e) => a + e.outs, 0);
+     want(sum(opp.pitching, 'outs') === outsMade, side + ': pitchers\' outs ' + sum(opp.pitching, 'outs') + ' vs outs made ' + outsMade);
+diff --git a/tools/tests/boxtext.test.js b/tools/tests/boxtext.test.js
+index 745d808..4418af7 100644
+--- a/tools/tests/boxtext.test.js
++++ b/tools/tests/boxtext.test.js
+@@ -18,7 +18,8 @@ function lineOf(B3, g, pa) {
+   const pas = g.log.filter((e) => e.e === 'pa');
+   const k = pas.indexOf(pa);
+   const lines = plays.filter((l) => /^ {2}/.test(l) && !/^ {2}(Pitching change|\d+ runs?,)/.test(l) &&
+-    !/ (starts the inning on second base|steals \w+|is caught stealing \w+|takes \w+ on the throw)\.$/.test(l));
++    !/ (starts the inning on second base|steals \w+|is caught stealing \w+|takes \w+ on the throw)\.$/.test(l) &&
++    !/^ {2}(Wild pitch|Passed ball|Balk|Pickoff throw gets away); /.test(l)); // R2.3r3: the runners' moves between pitches
+   return lines[k];
+ }
+ 

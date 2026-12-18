@@ -109,3 +109,9 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | r3's noise check reads the parts the head can't show (WP, PB, balks, advance-only errors, the cut ROE and total) as centre + deviation × √(6/5); runs, HR, earned share as they are | leave them out | state 304 | |
 | Dec 18 | S | r3's widening: ×1.75 first (set by the head's HR level), replaced by the architect's correction: HR and `class.FB_HR` judged as drift, the factor recomputed without them, ×1.15 (correction arrived after the build and fit, before judging) | keep ×1.75 | state 304, 308 | |
 | Dec 18 | C | Balk share of the 0.07 bucket = B-Ref balks 2024–26 (535 in 14,576 team-games, 0.0367) ÷ 0.07 = 0.52; the rest is pickoff-throw errors | an even split | state 304 | |
+| Dec 18 | C | r3's fit: each lever to its own target on seeds 1–2, three points, a line through the origin (least squares) | a finer sweep | state 304 | |
+| Dec 18 | S | WP, PB, balks and pickoff errors are drawn after any pitch that leaves the plate appearance open, with runners on; a wild pitch or passed ball replaces that pitch's steal check | only after balls; a separate pickoff loop | state 304 | |
+| Dec 18 | C | WP/PB location: the engine's zone bottom 1.7208 ft (ZONE.bottom + the ball's radius) for r1's depth key; core-of-zone pitches never | the MLB sz_bot | state 304 | |
+| Dec 18 | S | Dropped third strike: a third strike more than 1 ft under the zone, first open or two outs; the batter's later run is earned | any third strike in the dirt | state 304 | |
+| Dec 18 | S | PB on the catcher's fielding line and the box note; a pickoff-throw error is E-1 on the pitcher's line | a separate line | state 304 | |
+| Dec 18 | S | r3 gives the unearned-runs-by-source table though 306's fork doesn't strictly apply (WP seed 2 and total errors seed 1 also miss under ×1.15) | leave it out | state 304 | |
