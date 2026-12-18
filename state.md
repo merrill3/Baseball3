@@ -3568,3 +3568,69 @@ Seven miss → pass flips (`L1.launch.la_sd`, `B1.json gb`, `speedCost.zone_cont
 - **k1b found:** most of k2's gap is the definition (on H3's yardstick MLB is 19.9 % and the engine 16.6). MLB's matched share is **arsenal and location, not sequencing**: shuffling pitches within the arsenal leaves it unchanged. Swapping MLB's terms into the engine, the plate spot by type is worth +4.9 points (glove-side x +4.0); release −0.9, early break −0.4, speed and mix about 0. The engine aims each type independently of its break.
 - **Ruling (agreeing with the packet's own lean): location by type (k4), not the choice lever 1.1.** The choice lever reaches 21.3 % through pitch order, which MLB doesn't use, and it would inflate exactly what a sequencing rating rewards. Location by type is MLB's mechanism. It needs a walk refit: one lever, the zone table's level. Written out in `phase2-r23.md` 6.3 item 3d; Duet.
 - **Then k2 re-runs** (the league tunnel term on both sides, owner's choice 275; Game Calling at its measured worth, 273; no Craftiness, 274).
+## 278. R2.3v: the tunnel views, checked against MLB (Dec 18, 2026; branch `claude/r23v-tunnel` from `claude/optimistic-rubin-5osy34` at `4f77167`; a Duet thread session, Opus medium; tools only, nothing in `js/` or `tune.js`)
+
+### Defaults that shape scope (Claude's defaults)
+1. **A tell is read per ordered pitcher-pair** (pitcher-season × previous type → this type), because the chase is read on the second pitch and the map's arrows are directed. *Not taken:* unordered pairs (they'd average two different second pitches).
+2. **"Does it grow with exposure" is read as a difference in differences**: tells minus middle-label pairs in each bin, so the league's own drift by times through the order cancels. *Not taken:* the raw penalty by bin.
+3. **One sensitivity run was added after the first look (said so, in the tool):** lower floors (10 / 15 a half instead of 25 / 30) and the label cut at the terciles of the pair *means* (6.85 / 7.78 in), because the pre-registered floors left only 24 tell units and k1's pitch-level cuts applied to a mean make almost nothing green (0.8 %). **The verdicts below are the pre-registered ones;** the sensitivity read sits beside them. *Not taken:* replacing the pre-registered run.
+4. **"Worth showing" bars (pre-set):** a run-valued measure ≥ 0.02 runs a team-game per SD; a descriptive one SB ≥ 0.7 and year-to-year r ≥ 0.5 (labels: kappa ≥ 0.4). *Not taken:* k1's rating floor (0.05 per +10), which is about ratings, not views.
+
+### Verdicts (plain)
+| idea | verdict | size |
+|---|---|---|
+| (1) a pitcher-pair's early-path distance | **stable and worth showing** (SB 0.76 [0.74, 0.77], y2y r 0.67 [0.63, 0.69]) | descriptive; true SD 0.95 in |
+| (1) its green / red label (k1's cuts) | **stable but weak** (kappa 0.34 half, 0.39 y2y; 0.8 % green, 13 % red) | — |
+| (1) the chase penalty per pitcher-pair, tells only | **noise** (24 units; SB −0.40 [−2.7, 0.47]) | — |
+| (1) the same, all different-type pairs | **stable but tiny** (SB 0.18 [0.02, 0.31], y2y 0.25 [0.08, 0.38]) | **0.008 runs a team-game per SD** [0.003, 0.011]; unrelated to the distance (r 0.03 [−0.04, 0.10]) |
+| (1) grows through the order / with the pair's count in the game | **no growth shown** (tells minus middle: TTO 3+ minus 1st +0.86 [−0.40, 2.18] pts; 6+ minus 0 −0.31 [−2.57, 2.01]) | — |
+| (3) the pairing map, raw transitions | **stable and worth showing** (SB 0.93, y2y 0.83) | descriptive |
+| (3) the map with usage taken out (the sequencing itself) | **stable and worth showing, just** (SB 0.71 [0.69, 0.73], y2y 0.53 [0.50, 0.57]) | descriptive |
+| (3) the per-pair green / red label | **weak**, as in (1) | — |
+| (5) hitters who read tells | **noise** (SB 0.13 [−0.01, 0.24], y2y 0.07 [−0.02, 0.16]); with discipline taken out, SB 0.06, y2y −0.04 | true SD 1.9 [0, 2.6] pts, at most 0.025 runs per SD, and that's discipline: r with O-swing −0.31 [−0.37, −0.25] |
+
+**What it means for the four views (279):** MLB's tell is real **as physics, pitch by pitch**: a second pitch whose own early path separates (> 8.75 in) is chased about **5.0 points less** than a middle one (residual, every season, every bin), worth about **0.066 runs a team-game league-wide**. But it is **not a stable trait of a pitcher's pair**: a pair's *mean* distance is stable, yet a pair labelled a tell costs only **−1.2 / −1.2 / −0.6 points** (2024 / 25 / 26; about 0.003 runs a team-game), and the per-pair payoff that is stable doesn't follow the distance. The big effect is where that one pitch went, not which pair it was. So: **(3) the pairing map holds up** (arrows by frequency; distance as a shade); **(1) "tells" can be shown as the pair's distance, but a dugout call that pays per pitcher-pair has no MLB payoff to stand on**, and sitting on a tell doesn't get better within a game; **(5) tell-reading hitters are noise**: what looks like it is plain chase discipline.
+
+### Method (pre-registered at the top of `tools/lib/audit/r23v/mlb.js`, committed in `39101a2` before any number)
+- k1's early path, pairs, cuts (2025's terciles, **5.21 / 8.75 in**, reproduced) and residuals (season × type × count × attack zone), reused from `tools/lib/audit/r23k1/mlb.js` (now exported; run from the shell as before). Check: matched / unmatched chase residuals **+4.27 / −4.23, +4.27 / −4.28, +4.50 / −4.53** (k1's +4.3 / −4.2).
+- (1b) P = the pair's outside chase residual minus the same pitcher's on the same second type after any other previous pitch; Q = the same after taking out the league's chase residual at each pitch's own distance (0.5 in bins). (1c) times through the order 1 / 2 / 3+; the pair's earlier throws in the game 0 / 1–2 / 3–5 / 6+.
+- (3) P(next | previous) per pitcher-season × count group (ahead / even / behind); cells with 20 previous pitches a half (40 a season); the excess form subtracts the pitcher's own usage in that count group.
+- (5) B = outside chase residual on unmatched minus middle pairs per batter-season; the partial form regresses B on raw O-swing % across batters in each half / season.
+- Split halves by game; year to year 2024→25 and 2025→26 pooled; 500-draw bootstraps **over pitchers (or batters)**, not units; sizes = true SD / 100 × outside pitches a team-game (tells 2.22, unmatched 10.41) × **0.127 runs a chase** (swing minus take on outside pitches, matched in k1's take cells).
+
+### The numbers (pooled 2024–26; n = units / clusters)
+| measure | split-half r [95 %] | SB [95 %] | true SD [95 %] | obs SD | n | y2y r [95 %] | n |
+|---|---|---|---|---|---|---|---|
+| pair distance (in) | 0.607 [0.583, 0.630] | 0.755 [0.736, 0.773] | 0.95 [0.90, 0.99] | 1.21 | 8,705 / 808 | 0.665 [0.634, 0.692] | 3,916 / 491 |
+| label, kappa (agreement) | 0.338 [0.309, 0.363] (82 %) | | | | 12,286 / 917 | 0.387 [0.330, 0.438] (86 %) | 5,569 / 572 |
+| P, all pairs (pts) | 0.096 [0.008, 0.181] | 0.175 [0.016, 0.306] | 2.79 [1.15, 3.81] | 9.40 | 452 / 210 | 0.247 [0.078, 0.380] | 173 / 83 |
+| P, tells (pts) | −0.167 [−0.573, 0.304] | −0.40 [−2.68, 0.47] | 0 [0, 4.64] | 7.92 | 24 / 18 | 0.396 [−0.364, 0.832] | 8 / 7 |
+| Q, all pairs (pts) | 0.105 [0.025, 0.191] | 0.190 [0.048, 0.320] | 2.89 [1.15, 3.83] | 9.32 | 452 / 210 | 0.262 [0.110, 0.402] | 173 / 83 |
+| Q, tells (pts) | −0.195 [−0.617, 0.297] | −0.49 [−3.22, 0.46] | 0 [0, 4.06] | 7.73 | 24 / 18 | 0.286 [−0.836, 0.771] | 8 / 7 |
+| map, raw cells | 0.875 [0.869, 0.881] | 0.933 [0.930, 0.937] | 0.160 | 0.171 | 51,032 / 834 | 0.835 [0.822, 0.846] | 23,553 / 519 |
+| map, usage taken out | 0.549 [0.532, 0.569] | 0.709 [0.694, 0.726] | 0.056 | 0.075 | 51,032 / 834 | 0.533 [0.497, 0.569] | 23,553 / 519 |
+| batter B (pts) | 0.067 [−0.006, 0.139] | 0.125 [−0.013, 0.244] | 1.88 [0, 2.63] | 7.35 | 720 / 387 | 0.066 [−0.016, 0.161] | 369 / 224 |
+| batter B, discipline out | 0.029 [−0.047, 0.105] | 0.056 [−0.099, 0.190] | 1.19 [0, 2.20] | 6.97 | 720 / 387 | −0.035 [−0.115, 0.051] | 369 / 224 |
+
+- Per-pitcher map r (median, IQR): raw 0.86 (0.79–0.92) halves, 0.83 (0.72–0.91) y2y; usage out 0.52 (0.33–0.67), 0.50 (0.28–0.68).
+- **Exposure (tells minus middle-label pairs, pts):** TTO 1 / 2 / 3+ **−1.30 / −0.75 / −0.44**; the pair's game count 0 / 1–2 / 3–5 / 6+ **−0.91 / −0.96 / −1.29 / −1.22**. Secondary (each pitch's own distance, unmatched minus middle): TTO **−4.94 / −5.04 / −5.89** (3+ minus 1st −0.95 [−1.84, −0.03], a small growth), game count −4.89 / −5.09 / −5.63 / −4.92 (no trend).
+- **Sensitivity, added after the first look** (`out/mlb-low.json`; floors 10 / 15, labels at the pair means' terciles 6.85 / 7.78): P on tells becomes SB **0.17 [0.07, 0.28]**, y2y **0.17 [0.07, 0.28]** (1,059 / 359 units), **0.029 runs per SD [0.020, 0.038]** over the wider tell set (6.34 outside pitches a team-game). Still unrelated to the distance (r 0.01 [−0.02, 0.04]), and a season's number would be about 83 % noise, so it's a weak pitcher-pair chase quirk, not the tell. Labels at terciles: kappa 0.29 / 0.31 (agreement 53 / 54 %), weaker. Batters stay noise (SB 0.07, partial 0.02). Exposure: still no growth.
+
+### Gates
+- `node tools/test.js`: **all tests passed (301)**. `node tools/gametest.js 1000 7`: all checks passed, **checksum 405e6d40** (275's, play unchanged). Nothing in `js/` or `tune.js` changed; no test touched. **Tests changed:** none.
+- The browser checks are the architect's (no `js/` change).
+
+### Caveats
+- k1's caveat stands: the early-path distance is partly where the second pitch lands, so the pitch-level gradient is part location. That's also why it doesn't survive as a pair trait.
+- The pre-registered floors are strict; (1b) for tells is underpowered there (24 units). The sensitivity run answers it.
+- Times through the order is read within one pitcher's game; a reliever's first look is TTO 1.
+
+### Hand-off
+R2.3v is done on `claude/r23v-tunnel` (nothing merged). For the architect and the owner: **build (3) the pairing map** (raw arrows stable; the sequencing with usage out is stable, just at the bar); **show (1)'s distance as a shade, not a hard green / red label** (labels flip for 14–18 % of pairs between halves and seasons, kappa under 0.4); **"Sit on the tell" has no per-pitcher-pair payoff in MLB** (stable but 0.008 runs per SD; the sensitivity read 0.03 doesn't follow the distance), and no growth within a game; the league-wide pitch-level effect (0.066 runs a team-game) is already the tunnel physics k2 calibrates. **(5) tell-reading hitters are noise**: what's there is chase discipline (Vision / Discipline already carry it). Product choices are the owner's.
+
+## 282. The architect's reading of R2.3v; the tunnel views against MLB (Dec 18, 2026; merged `claude/r23v-tunnel`: tools only; run in Duet)
+- **Gates:** the packet's (`test.js` 301, checksum 405e6d40, no tests changed). Its method was pre-registered (`tools/lib/audit/r23v/mlb.js`, 39101a2) and the post-hoc readings are marked. Accepted.
+- **(3) The pairing map: stable, worth showing.** Raw SB 0.93, year to year 0.83; with the usage taken out, 0.71 and 0.53.
+- **(1) Tells: the distance is a stable pitcher trait** (SB 0.76, year to year 0.67), **but its payoff isn't a per-pitcher thing.** Per-pair chase payoff is tiny (0.008 runs a team-game per SD) and unrelated to distance (r 0.03). Tells against middle pairs are only −1.2 points. **Hitters don't adapt within a game:** no growth by times through the order or by the pair's count. The effect is the league-wide physics, a pitch that separates early is chased 5 points less (about 0.066 runs a team-game league-wide), which k2's term carries.
+- **(5) Hitters who read tells: noise** (SB 0.13, year to year 0.07), not more than general discipline.
+- **The architect's read for the owner:** keep the map (3) with the distance as its shading; the nastiest-pairs board (4) ranks by the stable distance, not by results (per-pair results are noise); (5) is dropped (no MLB skill). For (1), MLB shows nothing a "Sit on the tell" call could tap: the cost of a tell is automatic and doesn't grow as hitters see it. The tell can still be *shown* (a stable trait) and its cost is in the physics. The call itself would be invented. The owner decides.

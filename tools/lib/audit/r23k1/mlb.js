@@ -268,4 +268,6 @@ async function main() {
   console.log('runs a team-game per point of excess (descriptive matched lift): ' + res.choice_conv_runs_per_point + '; sizes ' + JSON.stringify(res.sizes));
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+// R2.3v reuses the early path, the pairs' strata and the stability helpers (Claude's default: exported; run as before from the shell).
+module.exports = { TY, TI, FOLD, ZN, path20, residuals, corr, stab, rng, hashHalf, sig };
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
