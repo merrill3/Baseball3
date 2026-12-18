@@ -2348,3 +2348,19 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 
 ## 237. Hand-off for the next session
 R2.3e1 is done on `claude/r23e1-diagnose` (measure only; nothing merged). The architect reviews section 236 and names e2's and e3's levers. Open: (1) pull width needs a new mechanism or an accepted miss; (2) K's single lever is `SWING.radius` ≈ 2.97 with an `offLoss` hold, or a sinker-specific fix; (3) the engine is unchanged since `faa0f6b`, so the drift base stands.
+
+## 238. The architect's review of R2.3e1; e2 and e3 not dispatched; the final review next (Dec 18, 2026; merged `claude/r23e1-diagnose`: tools only)
+- **Gates re-run here:** `test.js` 282 passed. No engine change. **Tests changed:** none. Accepted.
+- **Ruling 1, the pull spread: no e2.**
+  - The narrow spread comes from the hitters' own spray direction (true SD 2.1 against MLB's 5.3). No allowed lever closes it.
+  - `pathPull` is the owner's fit. `sprayLA` belongs to the parked Lift chain. A hidden per-hitter spray direction would be a new mechanism and a new trait: past the scope cap, and a new rating is the owner's choice (the owner turned down hidden skill traits in R2.2s; a direction is a tendency, but whether to show it is still product design).
+  - The width passes the ladder's own 0.5× bar. The median gap (34.7–35.2 against MLB's 39.2–40.0, in the air balls) goes with the Lift chain's decision.
+  - **Logged for the second half:** a per-hitter spray direction, sized to MLB's attack direction (SD 4.2°, r with pull 0.68).
+- **Ruling 2, the strikeouts: no e3 (Claude's default, a calibration trade-off).**
+  - The excess is a level, and about 70 % of it is the sinker (22.5 % whiffs [13.5]). `SWING.radius` 2.97 would bring the league's K % to about 22.7 and the .300 hitters to about 5, but only by taking about 2.5 points off every pitch type. Off-speed would land 1–4 under MLB while the sinker stays 6.5 high, plus an `offLoss` hold.
+  - That is the masking pattern this milestone has learned to avoid (a level fix over one type's error, held up by `offLoss`).
+  - The sinker belongs with the second half's movement hooks per type, already on its list. Fixing it there should bring most of the K level with it.
+  - **The owner may choose otherwise:** `radius` 2.97 now, as a placeholder, is one packet.
+- **The drift moves** (off-speed whiff p50, chase when ahead p95) are noise: the re-pinned base's own seed spread is as large.
+- **The first half's packets are done.** Shipped in R2.3: the flight refit and carry spread (c3), the infield race (f2), the launch shift (d2), the roster fix (g). Measured and logged: Lift, center tappers, liner bounce, pull width, sinker whiffs.
+- **Next: the final review** (section 5's checklist), run by a fresh session (independent; CLAUDE.md's rule for milestones), then the owner's summary.
