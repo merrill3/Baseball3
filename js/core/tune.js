@@ -669,17 +669,21 @@
     // surprise 0.15 (an unread pitch now carries the whole surprise, a read one none), so the whiffs by type and zone
     // follow MLB's. Session 13 (the grades' reach): the curve's surprise 0.085 (was 0.15: its drop against a fastball is
     // 26 in, so an unread curve was nearly always missed; MLB's curve whiff at an average grade, 32.8%).
-    FF: { bite: 0.65, surprise: 0.12, lift: 6, miss: 21.9, chase: 0.7, moveSd: [0.3, 0.8] },
-    SI: { bite: 0.15, surprise: 0.12, lift: -6, miss: 13.5, chase: 0.7, moveSd: [0.15, 0.3] },
-    FC: { bite: 1.05, surprise: 0.12, lift: 1, miss: 23.7, chase: 0.7 },
-    SL: { bite: 0.64, surprise: 0.15, lift: 0, miss: 33.8, chase: 2.3, breaking: true, moveSd: [0.5, 0] },
-    CU: { bite: 0.52, surprise: 0.085, lift: -1, miss: 33.0, chase: 2.3, breaking: true, moveSd: [0.5, 0] },
+    // reach     (R2.3s2, state.md 251 and 256) the bat's reach on this type: SWING.radius x reach before each swing on it (absent = 1),
+    //           the fair core growing with it. Fitted on seeds 1-2 so each type's whiffs a swing sit on MLB's (2024-2026: FF 21.9,
+    //           SI 13.7, FC 22.9, SL 32.8, CU 31.8, CH 31.1, FS 34.5): the engine gave every fastball about the same contact spread,
+    //           so the sinker whiffed like a four-seamer (22.5 against 13.7; R2.3s1, state.md 248)
+    FF: { reach: 1.039, bite: 0.65, surprise: 0.12, lift: 6, miss: 21.9, chase: 0.7, moveSd: [0.3, 0.8] },
+    SI: { reach: 1.303, bite: 0.15, surprise: 0.12, lift: -6, miss: 13.5, chase: 0.7, moveSd: [0.15, 0.3] },
+    FC: { reach: 1.083, bite: 1.05, surprise: 0.12, lift: 1, miss: 23.7, chase: 0.7 },
+    SL: { reach: 1.01, bite: 0.64, surprise: 0.15, lift: 0, miss: 33.8, chase: 2.3, breaking: true, moveSd: [0.5, 0] },
+    CU: { reach: 1.052, bite: 0.52, surprise: 0.085, lift: -1, miss: 33.0, chase: 2.3, breaking: true, moveSd: [0.5, 0] },
     // Session 34 (step 2.1e item 8, owner's choice: the change-up's speed gap as a new job): gapDrop 1.16 (an unread change-up ends
     // that many inches lower a mph of gap beyond 8.1, before the surprise's share), surprise 0.15 -> 0.22 and gradeStep 1.174 -> 1.06
     // (its level and ladder with the smaller, MLB-sized gap: 10.9 mph under an average fastball before, 8.1 now). Whiff +1.17 a mph
     // of gap at the same fastball [MLB +1.16] (was +0.20); the league's change-up whiff 17.2-48.8, median 30.4 [18.1-46.4, 31.4].
-    CH: { bite: 0.6, surprise: 0.22, lift: -4, miss: 31.9, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], gapDrop: 1.16 },
-    FS: { bite: 0.6, surprise: 0.15, lift: -8, miss: 35.1, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0] }
+    CH: { reach: 1.022, bite: 0.6, surprise: 0.22, lift: -4, miss: 31.9, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], gapDrop: 1.16 },
+    FS: { reach: 0.951, bite: 0.6, surprise: 0.15, lift: -8, miss: 35.1, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0] }
   };
 
   const SWING = {
@@ -960,6 +964,8 @@
   //   mishitBox 0            no mishit slowing the batter out of the box (R2.3f5's mechanism, built and off), so
   //   mishitMid, mishitTop   are read by nothing that matters while mishitBox is 0
   //   contact.mis            worked out on every contact (pitch.js) for mishitBox; nothing reads it while mishitBox is 0
+  //   leadMargin (absent)    R2.3n1's test-only hook for the defense's "sure out" margin on the lead runner; absent = ball.js's
+  //                          literal 0.12 (left off in R2.3s2: state.md 256, ruling 1)
   const BALL = {
     // Session 21 (step 1.5 task 6, Claude's default): drag, dragPow, lift and liftFull refitted on 4,296 real air balls (Statcast,
     // 12 Wednesdays of 2024, 10-70 degrees and 70+ mph, each one's own exit speed, launch angle and spray through this flight):
@@ -1015,6 +1021,13 @@
     sample: 0.1,       // the ball's path is kept every this many seconds (fielding and the play script)
     startHeight: 3,    // feet: the ball's height at contact
     bounceUp: 0.42,    // share of the downward speed kept on a bounce
+    grassOn: 0.6,      // R2.3s2 (the architect's named setting, state.md 256; R2.3n1's hook, 247 (a)): the floor of an air ball's first
+                       // bounce on the outfield grass (launched at 10+ degrees, landing grassFrom ft or more from home), apart from
+                       // bounceOn (the grounders' roll): liner doubles 230-280 ft 19.5 -> 14.0 % [MLB 14.9] on the replay
+    grassFrom: 150,    // ... ft from home: the infield dirt's edge (R2.3n1, Claude's default; not swept)
+    ldLean: -8,        // R2.3s2 (the architect's named setting, state.md 256; R2.3n1's hook, 247 (c)): on a caught line drive a runner
+                       // who isn't going has leaned this many ft past his secondary lead and must beat a throw back, as a going
+                       // runner does (MLB's liner double-ups; was none)
     bounceOn: 0.72,    // share of the forward speed kept on a bounce (step 1.5, was 0.78: hard grounders reach fielders
                        // as often as Statcast's do)
     bounceFric: 1.07,  // friction on a bounce (Session 21, Claude's default): the forward speed lost is bounceFric x (1 + bounceUp) x
@@ -1073,7 +1086,9 @@
                        // seconds added to the batter's start per unit of the ball's mishit loss above mishitMid (B3.ball.mishitOf)
     mishitMid: 0.181,  // ... the mishit loss of MLB's average ground ball in play (2024-2026, mapped at mishitTop), where the start stays batterBox
     mishitTop: 106,    // ... mph: a real ball's exit speed maps to its loss as 1 - ev / mishitTop (the engine's mean top over its balls in play, 105.9)
-    pivot: 0.45,       // seconds for the pivot man to catch and throw on a double play
+    pivot: 0.65,       // seconds for the pivot man to catch and throw on a double play. R2.3s2 (the architect's named setting,
+                       // state.md 256; R2.3n1 247 (c)): 0.65, was 0.45 (fitted to nothing since Session 20): MLB's grounders with men
+                       // on, replayed, turn MLB's double plays (GIDP 0.839 -> 0.658 a team-game [MLB 0.657])
     onRun: 0.036,      // R2.3f2 (the architect's named lever, state.md 212; the value Claude's default, fitted): 0.036, was 0.02 (x1.80):
                        // fitted on tools/replay.js's soft grounders (under 90 mph, under 10 degrees; every 2024-2026 ball in
                        // audit-cache-v2, Denver out, each with its batter's side, common random numbers) to MLB's in-park hits

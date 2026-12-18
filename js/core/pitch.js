@@ -321,7 +321,10 @@
     const out = { r: 'S', off: Math.round(off * 100) / 100, bat: Math.round(bat * 10) / 10 };
     // A mistimed swing meets the ball with less of the bat in its path (the arc is off), so it misses more.
     const v = tm / S.missMs;
-    const radius = S.radius * Math.max(0, 1 - S.timeRadius * v * v);
+    // R2.3s2 (state.md 251, 256): the bat's reach per pitch type, TYPE[t].reach (absent = 1) x SWING.radius, so each type's whiffs a
+    // swing sit on MLB's; the fair core below grows with it (the saved swings go mostly into play, as MLB's do).
+    const reach = T().TYPE[pitch.type].reach || 1;
+    const radius = S.radius * reach * Math.max(0, 1 - S.timeRadius * v * v);
     if (Math.abs(tm) > S.missMs || Math.abs(off) > radius) return out; // whiff
     // Glancing contact is fouled back. The faster the pitch, the more of it goes back (step 1.5 task 4: on a glancing hit the
     // ball keeps much of its own speed toward the catcher), so the fair core narrows as (foulRef / speed)^foulPow.

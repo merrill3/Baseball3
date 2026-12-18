@@ -262,7 +262,11 @@ module.exports = function (t) {
     const third = (rows) => rate(rows.filter((x) => x.p.code === '1B' && ['LF', 'CF', 'RF'].indexOf(x.p.fielder) >= 0), (x) => x.p.runners[0] >= 3);
     more(third(going), third(still), 0.1, 'first to third on a single with the runner going');
     const dbl = (rows) => rate(rows.filter((x) => x.p.caught && x.p.code === 'LO'), (x) => x.p.runners[0] === 0);
-    assert.ok(dbl(still) === 0, 'a runner who held is never doubled off');
+    // R2.3s2 (state.md 257): with BALL.ldLean on, a runner who held has leaned off on a liner and can be doubled off, less often
+    // than one who was going; with it off (the key deleted) he never is, the assertion this test held before.
+    const noLean = (B3) => { delete B3.tune.BALL.ldLean; };
+    assert.ok(dbl(plays(setup({ bases: ['AWY-SS', null, null], tune: noLean }), list)) === 0, 'a runner who held is never doubled off without the lean');
+    more(dbl(going), dbl(still), 0.02, 'a runner who held and leaned is doubled off less often than one who was going');
     more(dbl(going), 0.05, 0, 'line drives double off a runner who was going');
     // Ground balls: the runner going beats the force at second more often.
     const dp = (rows) => rate(rows.filter((x) => x.c.la < 10), (x) => x.p.code === 'DP');
