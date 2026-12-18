@@ -280,7 +280,7 @@
       hitters: [NAME, TEAM, POS, col('ovr', 'Ovr', 'overall'), col('pot', 'Pot', 'potential'), col('age', 'Age', 'age', { low: true }),
         col('bt', 'B/T', null, { text: true }), rcol('contact', 'Con'), rcol('barrel', 'Bar'), rcol('launch', 'Lau'), rcol('rawPower', 'Pow'),
         rcol('vision', 'Vis'), rcol('discipline', 'Dis'), rcol('speed', 'Spd'), rcol('baserunning', 'BsR'), rcol('range', 'Rng'),
-        rcol('hands', 'Hnd'), rcol('arm', 'Arm'), rcol('framing', 'Frm')],
+        rcol('hands', 'Hnd'), rcol('arm', 'Arm'), rcol('framing', 'Frm'), rcol('gameCalling', 'Call')],
       pitchers: [NAME, TEAM, POS, col('ovr', 'Ovr', 'overall'), col('pot', 'Pot', 'potential'), col('age', 'Age', 'age', { low: true }),
         col('bt', 'B/T', null, { text: true }), rcol('velocity', 'Vel'), rcol('command', 'Cmd'), rcol('stamina', 'Sta'), rcol('spin', 'Spn'), rcol('extension', 'Ext'), rcol('craftiness', 'Crf'),
         Object.assign(rcol('arsenal', 'Ars'), {}), Object.assign(rcol('fastball', 'FB'), { ref: 'ratings/arsenal' }),
@@ -618,7 +618,7 @@
   const RATING_GROUPS = {
     hitting: B3.ratings.HIT, // R2.2s: the one hitting list
     running: ['speed', 'baserunning'],
-    defense: ['range', 'hands', 'arm', 'framing'],
+    defense: ['range', 'hands', 'arm', 'framing', 'gameCalling'],
     pitching: ['velocity', 'command', 'stamina', 'spin', 'extension', 'craftiness']
   };
   // His tendencies as shown: Zone Intent is hidden (R2.0b, the ratings overhaul's spec section 3).

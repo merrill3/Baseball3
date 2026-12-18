@@ -90,6 +90,11 @@
   rating('framing', 'Framing', 'A catcher\'s knack for getting borderline pitches called strikes.',
     'Framing is the catcher\'s skill at presenting borderline pitches so they are called strikes. Only catchers have it, and it counts in their WAR as framing runs.',
     null, [], ['stats/framing-runs']);
+  // R2.3k2a (owner's choice, Dec 18: Game Calling is its own shown catcher rating, unmeasured, at the floor). The words are the
+  // architect's (Claude's default); the last sentence, while the rating is inert, is this packet's (Claude's default, as Craftiness's).
+  rating('gamecalling', 'Game Calling', 'A catcher\'s knack for calling a game: which pitch comes next.',
+    'Game Calling is a catcher\'s knack for calling a game: which pitch comes next. It helps a pitcher with less feel for sequencing most. It is not measured against MLB: public data has no good measure of it, so it counts for a small, fixed amount. Only catchers have it. For now Game Calling is kept and shown but does not change how a game plays; the next step of the ratings overhaul gives it its work.',
+    null, ['ratings/craftiness', 'ratings/framing'], []);
   rating('velocity', 'Velocity', 'Fastball speed: late swings, weak contact and strikeouts.',
     'Velocity is fastball speed in real miles per hour. It attacks the hitter\'s timing: more late swings, weaker and opposite-field contact, and strikeouts as real velocity gives them.',
     lad('Fastball speed', 'mph', [81.4, 89.8, 93.5, 97.0, 100.5]), ['ratings/command', 'ratings/arsenal'], ['stats/k-pct-pitching', 'stats/whiff']);

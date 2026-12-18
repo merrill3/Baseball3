@@ -67,6 +67,7 @@ module.exports = function (t) {
     assert.strictEqual(gain('DH', 'arm'), 0);
     assert.ok(gain('C', 'framing') > 0);
     assert.strictEqual(gain('SS', 'framing'), 0);
+    assert.strictEqual(gain('C', 'gameCalling'), 0, 'Game Calling is inert and unpriced until R2.3k2');
     assert.ok(gain('DH', 'speed') > 0 && gain('CF', 'speed') > gain('DH', 'speed'), 'Speed runs everywhere, fields too in center');
     // Stamina counts for a starter, not for a reliever.
     assert.ok(runs(pitcher('SP', { stamina: 70 })) > runs(pitcher('SP', { stamina: 50 })));

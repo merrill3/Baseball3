@@ -23,3 +23,6 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | The Lift fix = contact depth from timing (direction and exit speed by depth, fitted to MLB's depth fifths) + Gate 1's read per pitch from the break's deviation; all j1's three candidates, each on its own MLB target | one candidate alone; `misLate` / `sprayLA` only (can't pass d5's rule) | state 258 | |
 | Dec 18 | S | j3 split into j3a (build off and fit) and j3b (ship) | one packet | state 258 | |
 | Dec 18 | C | The depth is a quantile map of timing to MLB's depth (the engine's timing spread is about 4× MLB's in depth units), so the whiffs aren't touched | narrowing the timing spread | state 258 | |
+| Dec 18 | C | Game Calling kept in `INERT`, outside the defense cap, until k2 | in `DEF` now (its extra would scale the others) | state 254 | |
+| Dec 18 | C | Game Calling's draw: 50 + 12.2 × a z from the id, no tier lean, for new and old leagues | Framing's tier lean for new players only | state 254 | |
+| Dec 18 | C | Version-2 saves keep today's shape check when read (version 3 only adds a rating) | check after the upgrade only | state 254 | |

@@ -3074,3 +3074,44 @@ R2.3n1 is done on `claude/r23n1-fielding` (not merged). Nothing shipped; three o
   4. **Gate 1 read per pitch:** the unread share grows with how far this pitch's break strays from the pitcher's usual for its type, fitted to MLB's −0.13 mph and +0.35 whiff points an inch. `deception` is deleted.
 - **Order:** j3a builds all four behind keys that are off (checksum unchanged), fits each to its target, and ships nothing. j3b ships j3a's point with the slice's cos form, `attack` for the mean LA and `PIT.soft` by d3's carry-over, on top of s2, under d5's rule and the ledger. Cloud, Opus medium.
 - **The tunnel** (j1's (b)): in MLB it moves the chase (−1.36 points an inch), not the contact. k2's tunnel term acts on the chase decision only (`look`), not on the contact.
+## 254. R2.3k2a: Game Calling's plumbing, inert (Dec 18, 2026; branch `claude/r23k2a-calling` from `claude/optimistic-rubin-5osy34` at `8d7931f`; Opus medium in Duet; no effect on play)
+
+### Defaults that shape scope
+- **Game Calling sits in `B3.ratings.INERT`, not in `DEF`** (Claude's default). In `DEF` it would join the defense cap, and a catcher's high Game Calling would scale down Range / Hands / Arm / Framing's extras, which changes play. Option not taken: `DEF` now, so k2 needn't move it.
+- **The draw has no tier lean** (Claude's default). Framing leans by tier (`level / 2`); an old save doesn't keep a player's tier, so new leagues and upgraded saves draw alike: `AVG + GEN.sd × z`, z from the id. Option not taken: Framing's tier lean for new players, a flat average for old.
+- **One sentence added to the Reference entry** (Claude's default; what a player sees, so the architect or owner may drop it): after the architect's words, "Only catchers have it. For now Game Calling is kept and shown but does not change how a game plays; the next step of the ratings overhaul gives it its work." Craftiness's entry says the same while inert; without it the entry says the rating counts today. k2 removes the last sentence.
+- **Version-2 saves keep today's shape check when read** (Claude's default): `check()` runs `checkCurrent` from version 2 (`SHAPE`), since version 3 only adds a rating. Without it, a damaged version-2 file would pass `B3.save.parse` and the Import's summary could throw a plain TypeError, not the "damaged" message.
+
+### What was built
+- `js/core/ratings.js`: `INERT = ['craftiness', 'gameCalling']`; `B3.ratings.idZ(player, tag)`, a fixed normal z (within ±3) from the id and a tag (the `rubberZ` hash with fmix, as `timingOf`); 0 without an id. Nothing in the engine reads `gameCalling`.
+- `js/core/players.js`: `B3.players.gameCallingOf(p)` = clip(50 + 12.2 × `idZ(p, 'gameCalling')`); every generated catcher gets it, right after Framing. No `rng` draw, so league generation is unchanged.
+- `js/core/save.js`: `VERSION` 3; `STEPS[2]` gives every catcher in the five org lists `gameCallingOf(p)` (a catcher that already has the key keeps it; a damaged league is left for `checkCurrent`).
+- Shown where Framing is: the Library's hitter ratings (column `Call` after `Frm`), the player page's defense group, `library-pages.js`'s name "Game calling" (sentence case, as "Raw power"). Reference entry `ratings/gamecalling`, "Game Calling", pairs Craftiness and Framing.
+- `js/core/overall.js`: priced at 0 (a comment by Framing's part; no code), as Craftiness.
+- No he / him / his / "a man" in any new game text.
+
+### Gates (all identical to the base)
+- `test.js`: **284 passed** (282 + 2 new).
+- `gametest.js 1000 7`: **checksum 893d326b**, all checks passed; output byte-identical to the base's.
+- `seasontest.js` seeds 1 / 2 / 3: all checks passed; runs **4.42 / 4.41 / 4.50**; every line identical to the base except the seconds (52.0 / 53.4 / 54.2 s, under 90). `--json` league lines identical apart from `league.seconds`.
+- `batladder.js --links=both`: **71 / 31 / 5**; `pitchladder.js`: **107 / 27 / 8** (seed 1). No flips.
+- The browser checks (`boot-check.js`, `player-page-check.js`, `library-check.js`) are the architect's: Duet has no browser. Worth a look there: the `Call` column and the player page's defense group for a catcher.
+
+### Tests added
+- `players.test.js`: catchers only; the value is `gameCallingOf` and depends on the id alone; mean 50 ± 1.5 and SD 12.2 ± 1.5 over 120 squads' catchers; |r| < 0.12 with Framing and with the hidden timing draw; no id gives 50; the same seed gives the same catcher and leaves the league's rng where it was.
+- `overall.test.js`: a catcher's Overall doesn't move with Game Calling.
+- `save.test.js`: a new save is version 3; the stored version-2 fixture upgrades once (`[2]`), every catcher gets `gameCallingOf`, nobody else gets the key, and with the key removed the league and season equal the fixture's; the upgraded save reloads with no step; an existing value is kept; damaged version-2 saves are refused (after the upgrade, and at `parse`). The existing "the stored version-2 save loads and plays on" test now runs through `STEPS[2]`.
+
+### Tests changed
+`tools/tests/ratings.test.js` (nothing loosened; each change adds the new key):
+- The contract: a `gameCalling` row (`of: 'any'`, `group: 'defense'`, `live: 'R2.3'`, `hooks: {}`), so the 50 → 70 step test checks it moves no hook and 0 / 100 are refused.
+- "The contract matches B3.ratings": before, defense = `DEF` and pitching = `PIT + stamina + PHYS + INERT`. After, defense = `DEF + ['gameCalling']` and pitching = the same minus `gameCalling`, because `INERT` now holds one key of each group.
+- The generated-player guard: before, only `framing` was exempt from the "exactly the contract's keys" comparison; after, `framing` and `gameCalling` both are, and a new assertion checks each is present exactly when the player is a catcher (stricter than before).
+- Evidence: the base code passes the old form and this branch the new one with every other assertion unchanged; the engine's results are byte-identical on seeds 1–3 and the checksum.
+
+### Proposed doc text (not edited here)
+- `DESIGN.md` 10 (ratings list): "Game Calling (catchers, owner's choice, Dec 18): a catcher's knack for calling a game. Stored and shown beside Framing; no effect on play until R2.3k2. Drawn from the player's id (old saves too)."
+- `ARCHITECTURE.md` "Saving": "Version 3 (R2.3k2a): `STEPS[2]` adds Game Calling to a version-2 save's catchers, by `B3.players.gameCallingOf`."
+
+### Hand-off
+k2a done and inert: `gameCalling` is stored, drawn from the id, saved (version 3), shown and in the Reference, with nothing played changed. Next: the architect's review (and the three browser checks); then R2.3k2 moves `gameCalling` (and `craftiness`) off `INERT`, prices both in `overall.js` and drops the Reference's "for now" sentence.
