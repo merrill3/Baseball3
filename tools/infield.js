@@ -273,7 +273,7 @@ async function main() {
   const opt = (k, d) => { const x = argv.find((s) => s.startsWith('--' + k + '=')); return x ? x.slice(k.length + 3) : d; };
   const dir = opt('cache', null);
   if (!dir) { console.log('usage: node tools/infield.js --cache=V2 [--part=race,sweep,liners] [--procs=4] [--json=FILE] [--only=lever,...] [--sample=N]'); process.exit(1); }
-  let real = await R.readCache(dir, { years: [2024, 2025, 2026], skipPark: ['COL'] });
+  let real = await R.readCache(dir, { years: opt('years', '2024,2025,2026').split(',').map(Number), skipPark: ['COL'] }); // --years: the final review's 2026 holdout
   const sample = +opt('sample', '0');
   if (sample) real = real.filter((_, i) => i % Math.ceil(real.length / sample) === 0);
   const parts = opt('part', 'race,sweep,liners').split(',');
