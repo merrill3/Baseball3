@@ -1,6 +1,6 @@
 # The gameplay overhaul: charter
 
-*Written Dec 18, 2026 by the design session, from the owner's ground rules for the design talks (Dec 15) and the decisions since (`decisions.md`). Labels: **owner's choice**, or **proposed** (Claude's suggestion, waiting for the owner's OK). Nothing here is decided by Claude alone.*
+*Written Dec 18, 2026 by the design session, from the owner's ground rules for the design talks (Dec 15) and the decisions since (`decisions.md`). Labels: **owner's choice**, or **proposed** (Claude's suggestion, waiting for the owner's OK). Every section is the owner's choice as of Dec 18. Nothing here is decided by Claude alone.*
 
 **Every gameplay-overhaul session reads this file first.** It does the same job as the engine overhaul's `docs/overhaul/part1-charter.md`: it holds what is locked, so no session drifts. A session that thinks a rule here is wrong says so once, to the owner, and goes on following it until the owner changes it.
 
@@ -63,7 +63,7 @@ Before designing around a system, check whether it exists in the code and say wh
 - **End every session with a Decisions block:** Decided; Proposed (not yet decided); Parked (discussed, deferred on purpose); Dropped; Parking lot (off-topic ideas raised). Then add the decided items to `decisions.md`.
 - **Modes:** a message starting with "Mode:" sets the output format until the owner says "normal mode". Section 6's guards still apply.
 
-## 8. How each tab overhaul runs (**proposed**, Dec 18; waiting for the owner's OK)
+## 8. How each tab overhaul runs (owner's choice: signed off as written, Dec 18)
 Built from what worked and what didn't in the engine overhaul (`state.md` 225–240).
 1. **Planning:**
    - a small audit of the tab today (taps per core task, screenshots at 390 × 844 and 1280 × 800)
@@ -76,9 +76,9 @@ Built from what worked and what didn't in the engine overhaul (`state.md` 225–
 5. **A spec the owner signs off,** which includes one line on whether it still works in a shared league where time runs on a clock (the second mode, after the release).
 6. **The build:** roadmap packets after milestone R, reviewed as the engine overhaul's were (tests, an independent final review).
 
-After the three tabs: one playtest of the whole loop (a season and a winter), then a **shell pass** for Home, the navigation, the game screen and anything else that doesn't belong to one tab. **The winter goes with the Front Office overhaul** (proposed).
+After the three tabs: one playtest of the whole loop (a season and a winter), then a **shell pass** for Home, the navigation, the game screen and anything else that doesn't belong to one tab. **The winter goes with the Front Office overhaul.**
 
-**Less paperwork** (proposed; it changes CLAUDE.md's working rules, so it needs the owner's OK): the gameplay overhaul's record lives in `decisions.md`; the docs version moves only when the five tracked docs truly change; **Stopped at** stays one line.
+**Less paperwork** (signed off with this section; it changes CLAUDE.md's working rules, so CLAUDE.md is updated when this branch merges, with the owner's OK to merge): the gameplay overhaul's record lives in `decisions.md`; the docs version moves only when the five tracked docs truly change; **Stopped at** stays one line.
 
 ## 9. Files
 - `charter.md`: this file, read first.
