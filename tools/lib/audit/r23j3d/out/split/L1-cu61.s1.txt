@@ -1,0 +1,100 @@
+tools/lib/audit/r23j3c/out/set/C3.json; seed 1, 2000 games, 152236 PA; base mean LA 18.14
+  Lift +1 SD -2.02 runs/600 PA (dLA +3.49); Ground-ball -1 SD +1.15 (dLA -3.55); worth -2.12 per 4.7 deg; Lift side -2.73
+  1. by each side's own end: per 600 PA, count and runs; change Lift (+1 - 0) | Ground-ball (-1 - 0)
+    BB/HBP           59.85   18.69 |   +1.03  +0.35 |   -0.55  -0.15
+    K               131.55  -33.06 |   +3.58  -0.84 |   -2.22  +0.54
+    LD               79.58   24.75 |   -0.12  -0.46 |   -2.80  -0.67
+    PU               71.01  -17.70 |   +8.50  -2.16 |   -8.11  +1.97
+    depth 1          81.77    0.91 |   +5.81  +0.17 |   -6.21  -0.04
+    depth 2          79.03   -2.35 |   +2.19  -0.75 |   -2.98  +0.45
+    depth 3         101.38    0.01 |   -1.41  -0.45 |   +1.16  +0.10
+    depth 4          79.40    2.61 |   -3.74  +0.52 |   +3.11  -0.32
+    depth 5          66.26    4.67 |   -7.47  -1.02 |   +7.70  +0.58
+    ev 0+            43.47   -5.67 |   +0.07  -0.34 |   -0.20  +0.27
+    ev 100+          46.40    9.92 |   -1.43  +0.35 |   +1.04  -0.27
+    ev 105+          35.55   19.13 |   -2.18  +0.03 |   +2.36  -0.90
+    ev 70+           59.69   -7.22 |   +0.14  -0.41 |   -0.26  +0.52
+    ev 80+           97.80   -9.86 |   -0.33  -0.72 |   -0.27  +0.49
+    ev 90+           63.26   -2.84 |   -0.20  -0.28 |   -0.15  +0.47
+    ev 95+           61.66    2.40 |   -0.69  -0.16 |   +0.25  +0.19
+    hardFB           37.75   12.07 |   +4.95  +1.76 |   -4.90  -1.47
+    hardGB           81.58    3.31 |  -13.80  -0.10 |  +14.44  +0.46
+    other             0.76   -0.20 |   +0.00  -0.00 |   -0.00  +0.00
+    softFB           46.05   -7.89 |   +3.18  -0.68 |   -2.90  +0.60
+    softGB           91.87   -8.68 |   -7.32  +0.10 |   +7.05  -0.13
+  2. paired, by the 0 side's ball: PA per 600, part of the worth, Lift side runs, Ground-ball side runs
+    base BB/HBP                  59.85   -0.13   -0.12   +0.07
+    base K                      131.55   -1.31   +1.29   +3.25
+    base LD                      79.58   +1.16   -1.74   -3.49
+    base PU                      71.01   -0.32   +0.75   +1.23
+    base depth 1                 81.77   -0.86   -1.11   +0.18
+    base depth 1 LD              14.44   -0.25   -0.52   -0.16
+    base depth 1 PU               5.88   -0.11   +0.03   +0.19
+    base depth 1 hardFB           2.10   -0.19   -0.32   -0.02
+    base depth 1 hardGB          22.26   +0.35   +0.01   -0.51
+    base depth 1 softFB           8.20   -0.52   -0.31   +0.47
+    base depth 1 softGB          28.89   -0.14   +0.01   +0.22
+    base depth 2                 79.03   -1.09   -0.71   +0.91
+    base depth 2 LD              15.61   -0.69   -1.02   +0.01
+    base depth 2 PU              11.74   -0.11   +0.08   +0.25
+    base depth 2 hardFB           3.61   -0.41   -0.46   +0.15
+    base depth 2 hardGB          13.27   +0.78   +0.79   -0.37
+    base depth 2 softFB          10.93   -0.71   -0.41   +0.64
+    base depth 2 softGB          23.87   +0.05   +0.30   +0.22
+    base depth 3                101.38   -0.37   -0.29   +0.27
+    base depth 3 LD              20.99   +0.05   -0.31   -0.38
+    base depth 3 PU              20.54   -0.04   +0.21   +0.28
+    base depth 3 hardFB          12.61   -1.23   -1.35   +0.49
+    base depth 3 hardGB          17.91   +1.48   +1.36   -0.85
+    base depth 3 softFB          11.04   -0.51   -0.20   +0.57
+    base depth 3 softGB          18.31   -0.11   +0.00   +0.16
+    base depth 4                 79.40   +0.98   +0.37   -1.09
+    base depth 4 LD              15.73   +1.13   +0.38   -1.31
+    base depth 4 PU              16.98   -0.05   +0.18   +0.25
+    base depth 4 hardFB          10.63   -1.16   -1.22   +0.52
+    base depth 4 hardGB          16.00   +1.29   +0.98   -0.95
+    base depth 4 softFB           7.59   -0.27   -0.12   +0.29
+    base depth 4 softGB          12.46   +0.04   +0.16   +0.10
+    base depth 5                 66.26   +0.66   -1.45   -2.43
+    base depth 5 LD              12.81   +0.92   -0.27   -1.65
+    base depth 5 PU              15.87   -0.01   +0.24   +0.26
+    base depth 5 hardFB           8.80   -1.32   -1.80   +0.18
+    base depth 5 hardGB          12.14   +1.08   +0.28   -1.33
+    base depth 5 softFB           8.30   -0.23   -0.16   +0.19
+    base depth 5 softGB           8.34   +0.22   +0.25   -0.08
+    base ev 0+                   43.47   -0.59   -0.21   +0.67
+    base ev 100+                 46.40   +0.72   -0.45   -1.52
+    base ev 105+                 35.55   +1.69   -0.73   -3.25
+    base ev 70+                  59.69   -0.85   -0.23   +1.04
+    base ev 80+                  97.80   -0.96   -0.43   +1.01
+    base ev 90+                  63.26   -0.52   -0.34   +0.43
+    base ev 95+                  61.66   -0.17   -0.80   -0.54
+    base hardFB                  37.75   -4.32   -5.15   +1.32
+    base hardGB                  81.58   +4.97   +3.43   -4.01
+    base other                    0.76   -0.00   +0.00   +0.00
+    base softFB                  46.05   -2.25   -1.20   +2.16
+    base softGB                  91.87   +0.06   +0.72   +0.62
+  3. transitions 0 -> +1 (largest by runs): per 600 PA
+    hardGB -> LD             11.68   +1.80
+    LD -> K                   1.24   -1.11
+    hardGB -> K               1.64   -1.07
+    LD -> hardFB              8.51   +1.03
+    softGB -> LD              5.79   +0.96
+    hardFB -> K               0.59   -0.82
+    LD -> softFB              7.45   -0.69
+    K -> LD                   0.59   +0.41
+    hardFB -> PU              2.84   -0.41
+    LD -> PU                  0.51   -0.38
+    LD -> softGB              0.55   -0.37
+    softGB -> K               1.69   -0.35
+    K -> hardGB               0.44   +0.33
+    hardGB -> PU              0.59   -0.32
+    hardGB -> softGB          1.00   -0.26
+    K -> hardFB               0.17   +0.23
+  paired shift by the 0 side's depth fifth: pairs, dLA (+1), dEV (+1), dDepth (+1), dLA (-1)
+    fifth 1   20679   +3.43   -0.01   +0.05   -2.88
+    fifth 2   19957   +3.22   +0.02   -0.03   -3.41
+    fifth 3   25329   +3.23   -0.07   -0.11   -3.39
+    fifth 4   19568   +3.34   -0.29   -0.31   -3.41
+    fifth 5   15813   +3.54   -0.53   -1.00   -3.60
+  163 s
