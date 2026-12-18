@@ -95,6 +95,7 @@
                        // its Mastery and his Spin (0 average; was grades, the movement multiplier)
     spin: 0,           // R2.1c: Spin as a z, (Spin - 50) / MOVE.spinPoints (his rpm and the Spin part of every pitch's break)
     resid: null,       // R2.1c: per type, his own draws from his id { v, h, s, spd } (normal z's; derived, never saved); R2.1f: e (his spin efficiency)
+    place: null,       // R2.3k4c: per type, his own release and spot offset z's from his id { rx, rz, sx, sz } (derived, never saved; B3.pitch's place)
     scat: null,        // R2.1f: per type, Mastery's multiplier on each throw's break scatter (B3.tune.scatterOf; a missing type: no scatter)
     shapes: null,      // pitch shapes: degrees taken off the launch angle per type (+ ground-ball tilt, - fly-ball tilt)
     gaps: null,        // speed gaps under his fastball, mph, per type (Session 34: his change-up's); a missing type throws at its
@@ -366,6 +367,22 @@
     // drawn once a game when he throws his first pitch, mph added to his fastball and so to every pitch he throws. 0.66 with the
     // fade's own day-to-day wobble (0.15) makes 0.68. Claude's default.
     daySd: 0.66,
+    // Where each throw leaves the hand and where it goes (R2.3k4c, docs/overhaul/phase2-r23.md 6.3 item 3f; k4b's set built,
+    // state.md 287; B3.pitch's place). Off while relType, relThrow and relc are null or 0. Inches; x toward his glove side
+    // (mirrored for a left-hander), z up.
+    //   relType  per type, MLB's mean release offset against the same pitcher-season's four-seamer (dx, dz) and its true SD across
+    //            pitchers (sdx, sdz): cache v2 2024-26, the three seasons' mean (tools/lib/audit/r23k4b/out/rel-type.json). A pitcher's
+    //            own offset for a type = the mean + relt x the SD x his own z (B3.ratings, from his id: derived, never saved).
+    //   relt     the across-pitcher SD's share (1 = MLB's measure).
+    //   relThrow each throw's own release draw, SD (MLB's pitch-to-pitch release spread, rx 1.0-1.1, rz 0.64-0.76 in; k4b's 1.2 / 0.8
+    //            with the engine's other spreads).
+    //   relc     the plate spot follows his release offset (his own and this throw's, less the type's mean) by this share: MLB's
+    //            release and plate terms of a pitch-to-pitch gap correlate +0.22 x, +0.19 z (k4b, cache v2 2024-26); set so the
+    //            engine's read the same on seed 1 (state.md 301).
+    relType: null,
+    relt: 0,
+    relThrow: null,
+    relc: 0,
     contactFt: 3.4,    // the ideal contact point, feet in front of the plate's tip
     avgSpeedShare: 0.92, // average speed over the flight, as a share of release speed (drag)
     // R2.1d: the approach angles (B3.pitch.approach; Claude's defaults). The induced break is taken as built over the last breakFt
@@ -1230,6 +1247,24 @@
       // Session 37 (step 2.1h item 1): every count +0.008 (was [[0.601, 0.425, 0.254], [0.622, 0.517, 0.343], [0.668, 0.649, 0.492], [0.718, 0.678, 0.676]]), taking back the walks the pitches
       // inside added (league BB 8.5 -> 8.2-8.3% on generated teams).
       zone: [[0.609, 0.433, 0.262], [0.630, 0.525, 0.351], [0.676, 0.657, 0.500], [0.726, 0.686, 0.684]],
+      // R2.3k4d (state.md 310; phase2-r23.md 6.3 item 3g): the zone table's two fitted scales by count group, [even or ahead of the
+      // pitcher (balls <= strikes), behind (balls > strikes, so every 3-ball count)], every cell of the group x its scale (at most
+      // 0.98), each fitted so the engine's zone % in that group is MLB 2024's (cache v2, the engine's zone box on plate_x / plate_z;
+      // charter 5.7: one lever per moved target, walks a gate). [1, 1] = off. (k4c's single scale, state.md 301, is replaced.)
+      zoneScale: [1, 1],
+      // Location by type (R2.3k4, 6.3 item 3d; built in R2.3k4c): each type's target moved by { x, z } ft, x toward the pitcher's glove side
+      // (mirrored for a left-hander), z up, in the zone and off the plate alike. MLB's type gap (each type's mean plate spot less the same
+      // pitcher-season's four-seamer, cache v2 2024-26, pitch-weighted) less the engine's own gap without it (k4's residual form,
+      // tools/lib/audit/r23k4/spot-values.js). null = off.
+      typeSpot: null,
+      // The type spot's spread across pitchers (R2.3k4c, 6.3 item 3f (iv)): his own offset per type = spotSd x his own z (from his id),
+      // ft; spotSd = sqrt(MLB's true between-pitcher SD of the type's spot gap^2 - the engine's at k4's point^2) (k4b,
+      // tools/lib/audit/r23k4b/out/spot-spread.json). null = off.
+      spotSd: null,
+      // A per-game aim drift (R2.3k4c, 6.3 item 3f (v)): inches, SD, a fixed offset per pitcher x type for one game (drawn at his first
+      // throw of that type in the game), x glove side. MLB's season spread of the plate spot is wider than its pitch-to-pitch spread
+      // (the aim moves from game to game; k4b 287 (a)). null = off.
+      drift: null,
       // Targets in the zone added by Aim, by balls and strikes, per step (Attacker +1, Nibbler -1; none with three balls).
       // Session 16 (was one number per style, all 0): fitted so Attacker and Nibbler sit as far from Balanced, count by count, as
       // MLB's top and bottom thirds of pitchers by the zone % their walks don't explain (2024-2025, 566 pitcher-seasons with 250+
@@ -1340,6 +1375,7 @@
     pit.q = Object.assign({}, pit.q || {});
     pit.resid = Object.assign({}, pit.resid || {});
     pit.scat = Object.assign({}, pit.scat || {});
+    pit.place = Object.assign({}, pit.place || {});
     pit.shapes = Object.assign({}, pit.shapes || {});
     pit.gaps = Object.assign({}, pit.gaps || {});
     return {

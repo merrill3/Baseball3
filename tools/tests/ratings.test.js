@@ -59,7 +59,9 @@ const LIVE_NOW = (k) => ['R2.0b', 'R2.1b', 'R2.1c', 'R2.3m'].indexOf(CONTRACT[k]
 // ratings; the placeholder comparisons below leave it out (the contract test steps one player's keys, so it checks relX there).
 // R2.1c: his own draws per pitch type (pit.resid) come from his id the same way. R2.1f: pit.scat, Mastery's scatter multiplier
 // per pitch type (B3.tune.scatterOf), exists only for a rated pitcher's arsenal (the placeholder has no pitches to scatter).
-const BY_ID = ['relX', 'resid', 'scat'];
+// R2.3k4d: pit.place, his own release and spot offsets per type (B3.ratings.placeOf), comes from his id the same way; it's
+// checked on its own below (same id, same values; an id-less player gets zeros).
+const BY_ID = ['relX', 'resid', 'scat', 'place'];
 // R2.2c: a hitter's hidden timing (bat.timingLean, bat.timingCons) comes from his id too (B3.ratings.timingOf), so it is left out
 // of the placeholder comparisons and checked on its own below.
 const BAT_BY_ID = ['timingLean', 'timingCons'];
@@ -302,6 +304,22 @@ module.exports = function (t) {
     const r = mean(L.map((v, i) => (v - mean(L)) * (C[i] - mean(C)))) / (sd(L) * sd(C));
     near(mean(L), 0, 0.06, 'lean mean'); near(sd(L), 1, 0.06, 'lean sd'); near(mean(C), 0, 0.06, 'consistency mean'); near(sd(C), 1, 0.06, 'consistency sd');
     near(r, 0, 0.06, 'lean x consistency r');
+  });
+
+  t.test('the release and spot offsets per type (R2.3k4d): from his id, the same whatever his ratings, drawn once and kept', () => {
+    const B3 = loadCore();
+    const a = B3.ratings.inputs(pitcher()).pit.place, b = B3.ratings.inputs(pitcher({ command: 80, stamina: 30 })).pit.place;
+    for (const t of ['FF', 'SL', 'CH', 'CU']) {
+      assert.deepStrictEqual(Object.keys(a[t]).sort(), ['rx', 'rz', 'sx', 'sz'], t + ' keys');
+      assert.strictEqual(a[t], b[t], t + ' kept: the same object on the second build');
+      for (const k of ['rx', 'rz', 'sx', 'sz']) assert.ok(Number.isFinite(a[t][k]) && a[t][k] !== 0, t + ' ' + k + ' drawn');
+    }
+    assert.notDeepStrictEqual(a.SL, a.CH, 'each type its own draw');
+    assert.notDeepStrictEqual(a.SL, B3.ratings.inputs(pitcher({}, { id: 'Q' })).pit.place.SL, 'each pitcher his own draw');
+    const none = B3.ratings.inputs(pitcher({}, { id: undefined })).pit.place;
+    for (const t of ['FF', 'SL']) assert.deepStrictEqual(Object.assign({}, none[t]), { rx: 0, rz: 0, sx: 0, sz: 0 }, t + ' no id: zeros');
+    // a fresh load draws the same values (a pure function of the id)
+    assert.deepStrictEqual(Object.assign({}, loadCore().ratings.inputs(pitcher()).pit.place.SL), Object.assign({}, a.SL), 'same id, same values');
   });
 
   t.test('the steep curve past 75 (85 before the 50 anchor), and the capped combination bonus', () => {
