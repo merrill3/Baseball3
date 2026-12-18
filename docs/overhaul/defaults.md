@@ -51,3 +51,8 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | k1b compares engine and MLB through the engine's flight formula (MLB 19.9 %); the 1.4-pt formula residual is named, not fixed | calibrate the formula to Statcast's path first | state 272 | |
 | Dec 18 | S | k1b doesn't sweep release consistency (the engine's one release point is already perfectly consistent; MLB's offsets only lower the share) | build a per-type release lever | state 272 | |
 | Dec 18 | C | k1b's choice lever is k2's rejection for every pitcher alike; the aim lever moves non-fastball targets only | weight by Game Calling; move both halfway | state 272 | |
+| Dec 18 | S | k3: Craftiness's rng draw kept and discarded, so every league is identical (not merely alike) | stop drawing it and prove the league changes only by the missing key | state 276 | |
+| Dec 18 | S | k3: the audit tools' and the Savant prototype's mentions of Craftiness left as they are (records of past measurements, not the game) | scrub them too | state 276 | |
+| Dec 18 | C | k3: `STEPS[3]` deletes Craftiness from every player in the five org lists, not only pitchers | pitchers only | state 276 | |
+| Dec 18 | C | k3: the version-3 test reads a stored save written by the version-3 game (`fixtures/save-v3.json.gz`, 212 KB) | build a version-3 save in the test from version 2 + `STEPS[2]` | state 276 | |
+| Dec 18 | C | k3: `player-page-check.js` counts Craftiness among its retired words (stricter) | only stop expecting it | state 276 | |

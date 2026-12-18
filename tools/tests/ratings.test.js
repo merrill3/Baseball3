@@ -36,7 +36,6 @@ const CONTRACT = {
   // splitter, B3.tune.MOVE). Mastery (an arsenal key, not a row here) moves pit.q of its own type ('the arsenal' below).
   spin:           { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.1c', hooks: { 'pit.spin': 1, 'pit.q.FF': 1, 'pit.q.SL': 1, 'pit.q.CH': 1, 'pit.q.CU': 1 } },
   extension:      { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.1b', hooks: { 'pit.ext': 1, 'pit.perc': 1 } },
-  craftiness:     { kind: 'rating', of: 'pitcher', group: 'pitching', live: 'R2.3', hooks: {} },
   // defense and running
   range:          { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'fld.first': -1, 'fld.route': 1 } },
   hands:          { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'fld.hands': -1, 'fld.release': 1 } },
@@ -182,7 +181,7 @@ module.exports = function (t) {
     assert.deepStrictEqual(mine((k) => CONTRACT[k].kind === 'rating'), A(B3.ratings.ALL).sort());
     assert.deepStrictEqual(mine((k) => CONTRACT[k].kind === 'tendency'), A(B3.ratings.TENDENCIES).sort());
     assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'hitting'), A(B3.ratings.HIT).sort());
-    // R2.3k2a: INERT holds one pitching key (Craftiness) and one defense key (Game Calling, kept out of DEF's cap until R2.3k2).
+    // R2.3k2a: INERT holds a defense key (Game Calling, kept out of DEF's cap until R2.3k2); R2.3k3 took its pitching key (Craftiness).
     const INERT_DEF = ['gameCalling'];
     assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'defense'), A(B3.ratings.DEF).concat(INERT_DEF).sort());
     assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'pitching'), A(B3.ratings.PIT).concat(['stamina'], A(B3.ratings.PHYS), A(B3.ratings.INERT).filter((k) => INERT_DEF.indexOf(k) < 0)).sort());
@@ -260,7 +259,7 @@ module.exports = function (t) {
     assert.ok(nP > 40 && nH > 60, 'enough players: ' + nP + ' pitchers, ' + nH + ' others');
     // Every pitcher with any ratings at all, down the range, has the same neutral hooks.
     for (const v of [1, 30, 50, 70, 99]) {
-      const hk = B3.ratings.inputs(pitcher({ velocity: v, command: v, stamina: v, spin: v, extension: v, craftiness: v }, { tendencies: { armSlot: v, zoneIntent: v } })).pit;
+      const hk = B3.ratings.inputs(pitcher({ velocity: v, command: v, stamina: v, spin: v, extension: v }, { tendencies: { armSlot: v, zoneIntent: v } })).pit;
       for (const h in NEUTRAL_PIT) assert.strictEqual(hk[h], NEUTRAL_PIT[h], 'pit.' + h + ' at ' + v);
     }
   });
@@ -334,7 +333,7 @@ module.exports = function (t) {
     const p = B3.ratings.effective(pitcher({ command: 85 }, { arsenal: { SL: { mastery: 85 } } }));
     near(p.command + p.mastery.SL, 85 + 5 + 85 + 2.5, 1e-9, 'command and the slider share a group');
     // The inert keys (R2.0b) are outside every group: a Spin of 99 takes nothing from Command's extra.
-    near(B3.ratings.effective(pitcher({ command: 85, spin: 99, extension: 99, craftiness: 99 })).command, 90, 1e-9, 'the inert keys stay out of the cap');
+    near(B3.ratings.effective(pitcher({ command: 85, spin: 99, extension: 99 })).command, 90, 1e-9, 'the inert keys stay out of the cap');
     // Stamina is outside the cap, and its curve starts at 75 as the others' (85 on its own scale before R2.0b).
     near(B3.ratings.effective(pitcher({ velocity: 85, stamina: 85 })).stamina, 90, 1e-9, 'Stamina is outside the cap');
     near(B3.ratings.effective(pitcher({ stamina: 75 })).stamina, 75, 1e-12, 'Stamina\'s curve starts at 75');

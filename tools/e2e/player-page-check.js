@@ -1,7 +1,7 @@
 // Browser check of the player page after the ratings overhaul (R2.0d): opens index.html from file:// with the Library sample
 // (docs/look/library/data.js), finds one hitter and one pitcher, opens each player's page at 1280x800 and 390x844 and checks:
 // no console errors, no sideways scroll, the new ratings are shown (hitter: Contact, Barrel, Launch, Bat control (R2.2f) and Vision; pitcher: Spin, Extension,
-// Craftiness, Arm slot, a Mastery bar for every pitch), the retired ones are not (Timing, Deception, Aim, Zone intent,
+// Arm slot, a Mastery bar for every pitch), the retired ones are not (Timing, Deception, Aim, Zone intent, Craftiness (R2.3k3),
 // Contact, Recognition, "grade"), and the pitchers' ratings list has the new columns. R2.1e: the pitch card (its numbers, the
 // circular movement chart with a dot and a league mark a pitch and four rings, the arm angle, the chart's width at both sizes).
 // R2.1g: the chart's look (a season's cloud and a hatched league mark a pitch, dashed 6 and 18 in rings, inch labels that don't
@@ -22,7 +22,7 @@ const SCHEME = arg('scheme') === 'dark' ? 'dark' : 'light';
 const SHOTS = arg('shots') ? path.resolve(arg('shots')) : null;
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 // R2.2f: Contact left this list (R2.2s brought it back as a live rating, owner's choice Dec 12; this check runs only in a browser).
-const RETIRED = /^(Timing|Deception|Aim|Zone intent|Recognition|Grade)$/im; // a whole line: a rating's or tendency's label
+const RETIRED = /^(Timing|Deception|Aim|Zone intent|Recognition|Grade|Craftiness)$/im; // a whole line: a rating's or tendency's label
 
 (async () => {
   const browser = await chromium.launch();
@@ -48,7 +48,7 @@ const RETIRED = /^(Timing|Deception|Aim|Zone intent|Recognition|Grade)$/im; // a
       return { h, p };
     });
     if (!ids.h || !ids.p) { bad('no hitter or pitcher found in the sample'); continue; }
-    for (const [kind, id, want] of [['hitter', ids.h, ['Contact', 'Barrel', 'Launch', 'Bat control', 'Vision']], ['pitcher', ids.p, ['Spin', 'Extension', 'Craftiness', 'Arm slot', 'Velocity', 'Command']]]) {
+    for (const [kind, id, want] of [['hitter', ids.h, ['Contact', 'Barrel', 'Launch', 'Bat control', 'Vision']], ['pitcher', ids.p, ['Spin', 'Extension', 'Arm slot', 'Velocity', 'Command']]]) {
       await page.evaluate((h) => { location.hash = h; }, '#/library/players/' + id);
       await page.waitForFunction((h) => location.hash === h && /Ratings/.test(document.getElementById('view').textContent), '#/library/players/' + id, { timeout: 8000 }).catch(() => {});
       await page.waitForTimeout(150);
@@ -116,7 +116,7 @@ const RETIRED = /^(Timing|Deception|Aim|Zone intent|Recognition|Grade)$/im; // a
     await page.evaluate(() => { location.hash = '#/library/players/ratings/pitchers'; });
     await page.waitForFunction(() => /Cmd/.test(document.getElementById('view').innerText), null, { timeout: 8000 }).catch(() => {});
     const lt = await page.evaluate(() => document.getElementById('view').textContent + ' ' + Array.from(document.querySelectorAll('#view [aria-label], #view [title]')).map((e) => (e.getAttribute('aria-label') || '') + ' ' + (e.title || '')).join(' '));
-    for (const w of ['Spn', 'Ext', 'Crf']) if (!lt.includes(w)) bad(size.name + ' pitchers list: no ' + w + ' column');
+    for (const w of ['Spn', 'Ext']) if (!lt.includes(w)) bad(size.name + ' pitchers list: no ' + w + ' column');
     for (const e of errors) bad('console error: ' + e);
     await ctx.close();
   }

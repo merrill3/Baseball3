@@ -138,10 +138,11 @@
     // Catchers and designated hitters never cross, so the eligible bench men cross more: about 5% of all hitters.
     cross: { regular: 0.01, bench: 0.22, reserve: 0.05 },
     // The new stored keys drawn on their own (R2.0b; placeholders until R2.4 fits the joint distributions, Claude's default):
-    // independent draws at AVG + sd x a normal, the pitchers' Spin, Extension and Craftiness (Spin and Extension have hooks since
-    // R2.1; only their draw is still independent here; Craftiness has no hook yet), and the tendencies (hitters'
-    // Aggressiveness and Swing Path, pitchers' Arm Slot and Zone Intent, all 1-99, 50 the middle).
-    inert: ['spin', 'extension', 'craftiness'],
+    // independent draws at AVG + sd x a normal, the pitchers' Spin and Extension (they have hooks since R2.1; only their draw is
+    // still independent here), and the tendencies (hitters' Aggressiveness and Swing Path, pitchers' Arm Slot and Zone Intent, all
+    // 1-99, 50 the middle). R2.3k3 (owner's choice, Dec 18; state.md 274): Craftiness is scratched; its draw stays as a discard
+    // (in pitcher(), below), so every league's rng sequence, and so every player and game, is exactly as before.
+    inert: ['spin', 'extension'],
     pitcherTend: ['armSlot', 'zoneIntent']
   };
 
@@ -334,8 +335,10 @@
     // His change-up's speed gap under his fastball, mph (Session 34, step 2.1e item 8, owner's choice: a change-up works better the
     // slower it is than his fastball): drawn last, so his other draws stay as before.
     if (p.arsenal.CH && GEN.chGap) p.arsenal.CH.gap = Math.round(Math.max(GEN.chGap[2], Math.min(GEN.chGap[3], rng.normal(GEN.chGap[0], GEN.chGap[1]))) * 10) / 10;
-    // The new keys without a hook yet (R2.0b), drawn last: Spin, Extension, Craftiness; Arm Slot and Zone Intent (hidden).
+    // The keys drawn on their own (R2.0b), drawn last: Spin, Extension; Arm Slot and Zone Intent (hidden). Craftiness's draw, between
+    // Extension and the tendencies, is drawn and discarded (R2.3k3; Claude's default: the league stays identical, not merely alike).
     for (const k of GEN.inert) p.ratings[k] = tend(rng.normal(0, 1));
+    rng.normal(0, 1); // Craftiness's draw, discarded
     p.tendencies = {};
     for (const k of GEN.pitcherTend) p.tendencies[k] = tend(rng.normal(0, 1));
     return p;

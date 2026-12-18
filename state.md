@@ -3746,3 +3746,45 @@ Aim moves breaking balls out of the zone and the engine's batters don't chase th
   Refuted: j3c's uniform offset by depth; `pathSd`.
 - **Ruling (agreeing with the packet's channel note): route (3) first, the yardstick (j3e).** j3d's worth is the *paired* measure (the same hitter at ±1 SD), while MLB's 3.79 is *across hitters*; d5's like-for-like gate is the curve's slope (1.9 ± 1.0, `lift.js`). j3e reads that curve at today's head, C3, E1 and K1, against MLB's, read the same way. It's cheap, and part of the gap may be the measure.
 - **Then:** if the curve passes at C3 or K1, j3b ships that point with an on-list hold, and the paired worth is reported, not gated. If it doesn't, the choice is between j3d's route (1), which touches `pathPull`, **the owner's fit, so the owner is asked**, and route (2), a fly-ball surface packet. Either way, j3b stays held until then (270 ruling 1).
+
+## 276. R2.3k3: Craftiness removed, play unchanged (Dec 18, 2026; branch `claude/r23k3-nocraft` from `claude/optimistic-rubin-5osy34` at `e016f98`; Opus medium in Duet; `phase2-r23.md` 6.3 item 3c; owner's choice, 274)
+
+### Defaults that shape scope
+- **Craftiness's rng draw is kept and discarded** (Claude's default; the packet's first option). `players.js` still calls `rng.normal(0, 1)` where Craftiness was drawn, so every league, player and game is identical, not merely alike. Option not taken: stop drawing and prove the league changes only by the missing key (it would move every later draw, and so every season).
+- **The audit tools and the Savant prototype keep their Craftiness mentions** (Claude's default): `tools/lib/audit/*` (H3, P5, X1, X4, r23k1 text and code) and `docs/design/savant-proto/proto-data.js` are records of past measurements and a static mock, not the game. Option not taken: scrub them.
+
+### What was removed
+- `js/core/players.js`: `GEN.inert` is Spin and Extension; Craftiness's draw is discarded (above).
+- `js/core/ratings.js`: `INERT = ['gameCalling']`; the key list and comments. `ALL` no longer has it, so a player carrying `craftiness` is refused as an unknown rating.
+- `js/core/library.js`: the pitchers' `Crf` column and the player page's pitching group. `js/ui/library-pages.js`: its name. `js/core/overall.js`: a comment (it was priced at 0).
+- `js/core/reference.js`: the `ratings/craftiness` entry and Game Calling's link to it (Game Calling's text never named Craftiness; it now pairs with Framing only). No other entry linked to it.
+- No he / him / his / "a man" in any changed game text.
+
+### Saves
+- `B3.save.VERSION` 4. `STEPS[3]` deletes `craftiness` from every player in the five org lists (Claude's default: every player, not pitchers only, so none is missed; only pitchers ever had it). `SHAPE` stays 2: version 4 only takes a key away.
+- New fixture `tools/tests/fixtures/save-v3.json.gz` (212 KB; league `fixture-v3`, Indiana yours, 3 days), written by the version-3 game at `e016f98` with `makefixture.js`'s recipe (Claude's default: a save the version-3 game really wrote; option not taken: build one in the test from version 2 + `STEPS[2]`).
+
+### Gates (identical to the starting head `e016f98`, run side by side here)
+- `test.js`: **304 passed** (the head: 301; 3 added).
+- `gametest.js 1000 7`: **checksum 405e6d40**, all checks passed; output byte-identical.
+- `seasontest.js` seeds 1 / 2 / 3: all checks passed; runs **4.37 / 4.55 / 4.41** (mean 4.44), HR **1.16 / 1.18 / 1.14**; 53.9 / 55.1 / 54.4 s (under 90). Every line identical except the seconds; the `--json` league lines identical apart from the seconds.
+- `batladder.js --links=both`: **72 / 30 / 5**; `pitchladder.js`: **109 / 25 / 8** (seed 1), before and after alike, line for line. No flips.
+- The browser checks (`boot-check.js`, `player-page-check.js`, `library-check.js`) are the architect's: Duet has no browser. Worth a look: the pitchers' ratings list (no `Crf`), a pitcher's page (no Craftiness), the Reference's Game Calling entry.
+
+### Tests added
+- `save.test.js`: the stored version-3 save upgrades once (`[3]`) to version 4; every pitcher had Craftiness and none keeps it (the word is nowhere in the upgraded save); with the key taken out by hand the league equals the upgraded one and the season is untouched; it reloads with no step; damaged version-3 saves are refused. It plays on 3 days, ending exactly as the same save with the key taken out by hand. A version-3 pitcher's `craftiness` is refused by `B3.ratings.inputs` as an unknown rating (why the step exists).
+
+### Tests changed
+Each only drops Craftiness or reads the new version; nothing loosened. Evidence: the head passes the old forms, this branch the new ones, and the engine's results are byte-identical (checksum, seeds 1–3, both ladders).
+- `ratings.test.js`: the contract's `craftiness` row removed; two pitchers built for the neutral-hooks and cap tests drop `craftiness: v` / `craftiness: 99` (it would now be refused); a comment.
+- `players.test.js`: the placeholder-draw check loops over Spin and Extension (before: and Craftiness).
+- `save.test.js`, the `STEPS[2]` test: `VERSION` 3 → 4, a new save is version 4, a version-2 save upgrades `[2]` → `[2,3]`, and its "nothing else changed" comparison takes Craftiness out of the saved side too (before, the two sides matched with Craftiness on both).
+- `tools/e2e/player-page-check.js` (the architect's): no longer expects Craftiness on a pitcher's page or a `Crf` column; Craftiness added to its retired words (stricter).
+
+### Proposed doc text (not edited here)
+- `DESIGN.md` 10: "Craftiness: scratched (owner's choice, Dec 18, state.md 274). MLB shows a sequencing style but no payoff. The league-wide tunnel physics stays; the catcher's part is Game Calling; tunneling as a learned skill is an M6 idea."
+- `ARCHITECTURE.md` "Saving": "Version 4 (R2.3k3): `STEPS[3]` deletes Craftiness from a version-3 save's players."
+- `tools/makefixture.js` still writes the current version under `save-v2`'s name (true since version 3): worth a note or a `--version` guard in a later tools pass.
+
+### Hand-off
+k3 done: Craftiness is gone from the game, the Library, the Reference and saves (version 4), with nothing played changed. Next: the architect's review (and the three browser checks); k2 then re-runs as the league tunnel term plus Game Calling (274).
