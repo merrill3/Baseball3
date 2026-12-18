@@ -755,7 +755,11 @@
         const cv1 = cover(D, 1, [fd.pos, piv.pos]);
         const t1b = Math.max(release + throwTime(dist(base(choice.b), base(1)), piv.arm), cv1.t);
         relay = { t: t1b, release: release, piv: piv, cv1: cv1 };
-        if (tb > t1b - 0.25 && !safeBy(g, t1b - tb)) {
+        // R2.3r2: the relay goes astray with chance ERR.adv x ERR.advIn x the pivot's Hands. The first out stands; the
+        // batter and the runners not out take one base more. Absent ERR.adv, no draw.
+        if (E.adv && g.rng.chance(E.adv * (E.advIn !== undefined ? E.advIn : 0.5) * piv.hands)) {
+          relay.err = { pos: piv.pos, bases: 1, adv: [], scored: [] };
+        } else if (tb > t1b - 0.25 && !safeBy(g, t1b - tb)) {
           outs++;
           outsList.push({ who: -1, b: 1, t: t1b });
           batterTo = 0;
@@ -771,6 +775,21 @@
       if (firstOut && choice.i === i) runners[i] = 0;
     }
     if (choice === first && !firstOut) batterTo = 1; // an infield hit
+    const rerr = relay && relay.err;
+    if (rerr) {
+      let last = 5;
+      for (let i = 2; i >= 0; i--) {
+        const to = runners[i];
+        if (to === null || to === 0) continue;
+        if (to < 4) {
+          const nt = to + 1 < last || to + 1 === 4 ? to + 1 : to;
+          if (nt > to) { rerr.adv.push(i + 1); if (nt === 4) rerr.scored.push(i + 1); }
+          runners[i] = nt;
+        }
+        last = runners[i];
+      }
+      if (2 < last) { batterTo = 2; rerr.adv.push(0); }
+    }
     // Code.
     let code;
     const runnerOut = runners.some((x) => x === 0);
@@ -785,7 +804,10 @@
       S.fielder(relay.piv.pos, relay.release, base(choice.b));
       S.ballAt(relay.release, base(choice.b), 4);
       S.event(relay.release, 'throw', { pos: relay.piv.pos, base: 1 });
-      S.throwTo(relay.t, base(1));
+      if (rerr) {
+        S.throwTo(relay.t, [base(1)[0] + 20, base(1)[1] - 15]); // the relay goes past first
+        S.event(relay.t, 'error', { pos: relay.piv.pos });
+      } else S.throwTo(relay.t, base(1));
       coverAt(S, relay.cv1, 1, relay.t);
     }
     // Who makes each out (Session 38, for the putouts): the fielder who carried the ball there, or the cover man.
@@ -800,7 +822,7 @@
     const bo = outsList.find((x) => x.who === -1);
     runTrack(S, bt, bt.box, (b) => arrive(bt, b, bt.box, 0, 0), bo ? 0 : batterTo, bo ? { base: 1, t: bo.t } : null);
     if (code === '1B') S.event(tb, 'safe', { id: bt.id, base: 1 });
-    return result(code, bb, fd, false, batterTo, runners, {});
+    return result(code, bb, fd, false, batterTo, runners, rerr ? { err: rerr } : {});
   }
 
   // An error: the batter is safe at first (or second), and runners move up `extra` bases past where they
@@ -905,6 +927,27 @@
     }
     const runners = [null, null, null];
     let outT = null, outIdx = -1;
+    // R2.3r2 (phase2-r23.md 6.3 item 1g, state.md 300): an outfielder misplays the ball or throws it away, with chance
+    // ERR.adv x Hands. The batter and every runner take one base more than the play gave them (capped at home; the order
+    // keeps, so no one passes a runner), any throw for an out goes astray, and the play keeps its code (a hit stays a hit).
+    // Absent ERR.adv, no draw.
+    const E = T().ERR;
+    let err = null;
+    if (E.adv && OUTF[fd.pos] && bTo < 4 && g.rng.chance(E.adv * fd.hands)) {
+      err = { pos: fd.pos, bases: 1, adv: [], scored: [] };
+      for (let i = 2; i >= 0; i--) {
+        const pl = plans[i];
+        if (!pl || pl.to >= 4) continue;
+        if (pl.to === 3) err.scored.push(i + 1);
+        err.adv.push(i + 1);
+        pl.to++;
+      }
+      if (bTo === 3) err.scored.push(0);
+      err.adv.push(0);
+      bTo++;
+      target = null;
+      S.event(ready, 'error', { pos: fd.pos });
+    }
     if (target) {
       const tb = tBall(target.pl.to);
       S.event(ready, 'throw', { pos: fd.pos, base: target.pl.to });
@@ -937,9 +980,10 @@
       runsCount = plans.every((pl, j) => !pl || j === outIdx || pl.to !== 4 || pl.at(4) < outT);
     }
     runTrack(S, bt, bt.box, bAt, bTo, null);
-    const code = ['', '1B', '2B', '3B', 'HR'][bTo];
+    const code = ['', '1B', '2B', '3B', 'HR'][err ? bTo - 1 : bTo]; // R2.3r2: the hit's code is the base it gave
     const extra = {};
     if (runsCount !== undefined) extra.runsCount = runsCount;
+    if (err) extra.err = err;
     // An inside-the-park home run is still a home run, so every runner scores.
     return result(code, bb, fd, false, bTo, runners, extra);
   }
