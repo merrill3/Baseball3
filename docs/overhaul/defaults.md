@@ -107,5 +107,5 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | C | The noise check: at least six seed sets, the whole rule at once, bands widened by one common factor | per-gate checks | charter 5.6 | |
 | Dec 18 | S | r3's noise check: 20 trials (every triple of seeds 4–9), whole rule at once, ledger as the triple's mean one-season ledger against r2's before | six single seeds | state 304 | |
 | Dec 18 | S | r3's noise check reads the parts the head can't show (WP, PB, balks, advance-only errors, the cut ROE and total) as centre + deviation × √(6/5); runs, HR, earned share as they are | leave them out | state 304 | |
-| Dec 18 | S | r3's widening is ×1.75, set by the head's HR level on seeds 5–6 (1.26); one common factor kept, flagged | a separate HR factor | state 304 | |
+| Dec 18 | S | r3's widening: ×1.75 first (set by the head's HR level), replaced by the architect's correction: HR and `class.FB_HR` judged as drift, the factor recomputed without them, ×1.15 (correction arrived after the build and fit, before judging) | keep ×1.75 | state 304, 308 | |
 | Dec 18 | C | Balk share of the 0.07 bucket = B-Ref balks 2024–26 (535 in 14,576 team-games, 0.0367) ÷ 0.07 = 0.52; the rest is pickoff-throw errors | an even split | state 304 | |

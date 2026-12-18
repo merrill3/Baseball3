@@ -14,13 +14,17 @@ const PARTS = [
   { id: 'errors_tg', name: 'total errors', lo: 0.41, hi: 0.46, kind: 'new' },
   { id: 'earned_share', name: 'earned share', lo: 0.905, hi: 0.925, kind: 'level' },
   { id: 'runs_tg', name: 'runs a team-game', lo: 4.3, hi: 4.6, kind: 'level' },
-  { id: 'hr_tg', name: 'HR a team-game', lo: 1.07, hi: 1.21, kind: 'level' },
+  // HR: the architect's correction (state.md 308, charter 5.6 "Level, not noise"): judged as drift against the before on
+  // seeds 1-3 (the drift guard's band), not against 1.07-1.21, and left out of the common factor.
+  { id: 'hr_tg', name: 'HR a team-game', lo: 1.07, hi: 1.21, kind: 'level', drift: true },
 ];
 const LEDGER_BAR = 0.05;
 // The ledger clause's exempt parts: the error classes, the rollups and groups that contain them (roll.*, group.* conversion),
 // the hit classes' advancement, the running part and the totals.
 const exempt = (id) => /^class\.[A-Z]+_E\./.test(id) || /^roll\./.test(id) || /^group\..*\.conversion$/.test(id) ||
   /^class\.[A-Z]+_(1B|2B|3B|HR)\.advance$/.test(id) || id === 'running' || /^total\./.test(id);
+// The ledger parts judged as drift instead (state.md 308): the fly-ball home run class.
+const driftId = (id) => /^class\.FB_HR\./.test(id);
 // Flattens a runledger JSON into part id -> runs a team-game (r2's ledgerdiff.js's ids).
 function parts(L) {
   const o = {};
@@ -44,7 +48,7 @@ function ledgerMisses(before, after, f) {
   const bar = LEDGER_BAR * (f || 1), out = [];
   for (const id of new Set(Object.keys(before).concat(Object.keys(after)))) {
     const d = (after[id] || 0) - (before[id] || 0);
-    if (Math.abs(d) > bar && !exempt(id)) out.push({ id, before: before[id] || 0, after: after[id] || 0, move: d });
+    if (Math.abs(d) > bar && !exempt(id) && !driftId(id)) out.push({ id, before: before[id] || 0, after: after[id] || 0, move: d });
   }
   return out.sort((a, b) => Math.abs(b.move) - Math.abs(a.move));
 }
@@ -54,4 +58,4 @@ function partPass(p, x, f, centre) {
   return x >= at - h - 1e-9 && x <= at + h + 1e-9;
 }
 function band(p, f) { const c = (p.lo + p.hi) / 2, h = (p.hi - p.lo) / 2 * f; return [+(c - h).toFixed(4), +(c + h).toFixed(4)]; }
-module.exports = { PARTS, LEDGER_BAR, exempt, parts, meanParts, ledgerMisses, partPass, band };
+module.exports = { PARTS, LEDGER_BAR, exempt, driftId, parts, meanParts, ledgerMisses, partPass, band };

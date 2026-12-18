@@ -4261,7 +4261,7 @@ Tables (runs a 600 PA per SD of mean LA, point and 95 % interval, 1,000 bootstra
 ### Defaults that shape scope
 - **The noise check's trials (Claude's default, S):** 20 trials, every triple of seeds 4–9; a trial fails if any part fails on any of its three seeds, or the triple's ledger (the mean of its three one-season ledgers, which equals a pooled three-season ledger since the parts are per-season sums over equal team-games) moves a part outside 306's exempt list by more than the bar against r2's before (`r23r2/out/before/ledger.json`, seeds 1–3 on `2e9bffa`; `js/` and the ladder, seasontest, ledger and engine tools are byte-identical between `2e9bffa` and `a32c233`). Option not taken: six single seeds read one at a time.
 - **Parts the unchanged engine can't show (Claude's default, S):** WP, PB, balks + pickoff errors and advance-only errors are 0 on the head, and ROE and total errors sit at the head's 0.49 (r2 cut them). For those "new" parts each seed is read as the band's centre plus its deviation from the six-seed mean (× √(6/5)), so their noise counts and their level doesn't. Runs, HR and the earned share are read as they are. Option not taken: leave the new parts out of the check.
-- **The widening drives off HR (flagged for the architect):** the head's HR on seeds 4–9 averages 1.225 a team-game (seeds 5 and 6: 1.260, 1.261), above the 1.07–1.21 band, and `class.FB_HR.rate` is what trips the ledger. That is the engine's HR level on fresh seeds, not spread; but 5.6 widens on whatever the unchanged engine fails, so the factor stands as computed. Option not taken: a separate HR factor (5.6 says one common factor).
+- **The architect's correction replaced the ×1.75 table (state.md 308, charter 5.6 "Level, not noise"; flagged here first):** HR and `class.FB_HR` in the ledger are judged as drift against this packet's before on seeds 1–3 (the drift guard's band), not against 1.07–1.21, and are left out of the common factor, recomputed on the other parts over the same 20 trials: **×1.15**. **The order, on the record:** the ×1.75 table was committed first (`2afebcf`); r3 was then built (`0be44fd`) and fitted on seeds 1–2 (`WP.scale`, `WP.bk`, `WP.k3`, each to its own target, which no band of either table enters); the correction arrived at 18:33 UTC, after the fit and before any judging run was read; the ×1.15 table below replaced the ×1.75 one in the commit that follows it, and the judging uses ×1.15 only.
 - **The balk share is measured (B-Ref league totals, Dec 18):** balks 197 (2024, 4,858 team-games), 181 (2025, 4,860), 157 (2026, 4,858): 535 in 14,576 = **0.0367 a team-game, 0.52 of the 0.07 bucket**; the rest, 0.033, is pickoff-throw errors (E-1). B-Ref's wild pitches over the same seasons: 4,291 = 0.294 a team-game, inside the WP band.
 
 ### Step 0: the noise check and the widened rule (written and committed before anything was built)
@@ -4276,19 +4276,19 @@ r2's candidate (`tools/lib/audit/r23r2/candidate.patch`, `ERR.adv` 0.0224) is ap
 | 8 | 0.505 | 0.505 | .912 | 4.469 | 1.206 |
 | 9 | 0.474 | 0.474 | .917 | 4.514 | 1.211 |
 
-Fail rate at 306's rule as written: **20 of 20 trials** (HR on seeds 5, 6, 7, 9; ROE's spread on seed 9; `class.FB_HR.rate` in the ledger). By factor: 19 of 20 at ×1.10, 16 of 20 from ×1.15 to ×1.70 (HR seeds 5 and 6), **0 of 20 at ×1.75**. The smallest factor with at most 1 in 10 failing is **×1.75**, applied to every band's half-width around its centre (MLB intervals never narrowed):
+Fail rate at 306's rule as written: **20 of 20 trials** (HR on seeds 5, 6, 7, 9; ROE's spread on seed 9; `class.FB_HR.rate` in the ledger). The first reading widened every band ×1.75 (set by HR's level on seeds 5–6, 1.26); the architect's correction (above) takes HR and `class.FB_HR` out. **Recomputed without them: 10 of 20 fail at ×1.00–×1.10 (ROE's spread on seed 9), 0 of 20 at ×1.15.** The smallest factor with at most 1 in 10 failing is **×1.15**, applied to every remaining band's half-width around its centre (MLB intervals never narrowed):
 
-| part (seeds 1–3, each seed) | 306 | widened (×1.75) |
+| part (seeds 1–3, each seed) | 306 | widened (×1.15) |
 |---|---|---|
-| WP a team-game | 0.27–0.32 | **0.251–0.339** |
-| PB | 0.03–0.07 | **0.015–0.085** |
-| balks + pickoff errors | 0.05–0.09 | **0.035–0.105** |
-| ROE | 0.20–0.24 | **0.185–0.255** |
-| advance-only errors | 0.11–0.19 | **0.080–0.220** |
-| total errors (ROE + advance-only + pickoff) | 0.41–0.46 | **0.391–0.479** |
-| earned share | .905–.925 | **.8975–.9325** |
-| runs a team-game | 4.3–4.6 | **4.1875–4.7125** |
-| HR a team-game | 1.07–1.21 | **1.0175–1.2625** |
-| ledger: a part outside the exempt list moving more than | 0.05 | **0.0875** |
+| WP a team-game | 0.27–0.32 | **0.2663–0.3238** |
+| PB | 0.03–0.07 | **0.027–0.073** |
+| balks + pickoff errors | 0.05–0.09 | **0.047–0.093** |
+| ROE | 0.20–0.24 | **0.197–0.243** |
+| advance-only errors | 0.11–0.19 | **0.104–0.196** |
+| total errors (ROE + advance-only + pickoff) | 0.41–0.46 | **0.4063–0.4637** |
+| earned share | .905–.925 | **.9035–.9265** |
+| runs a team-game | 4.3–4.6 | **4.2775–4.6225** |
+| HR a team-game | 1.07–1.21 | **drift against the before (seasontest seeds 1–3), the drift guard's band** |
+| ledger: a part outside the exempt list moving more than | 0.05 | **0.0575**; `class.FB_HR.*` judged as drift instead |
 
-Unchanged: the exempt list (`class.*_E`, every `roll.*` and `group.*` conversion containing them, the hit classes' advancement, the running part, the total), gametest 1000 7 with every check passing (a checksum change named), and 306's fork: if everything passes but the earned share (above .9325), nothing ships and the report gives unearned runs a team-game by source (ROE, advance-only, PB, pickoff errors, placed runner). This rule is final for the judging (5.8).
+Unchanged: the exempt list (`class.*_E`, every `roll.*` and `group.*` conversion containing them, the hit classes' advancement, the running part, the total), gametest 1000 7 with every check passing (a checksum change named), and 306's fork: if everything passes but the earned share (above .9265), nothing ships and the report gives unearned runs a team-game by source (ROE, advance-only, PB, pickoff errors, placed runner). This rule is final for the judging (5.8).

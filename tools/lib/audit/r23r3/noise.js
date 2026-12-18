@@ -29,7 +29,7 @@ function judge(f) {
   let fails = 0; const why = {};
   for (const T of triples) {
     const miss = [];
-    for (const k of T) for (const p of R.PARTS) if (!R.partPass(p, read(p, k), f)) miss.push(p.id + '@' + k);
+    for (const k of T) for (const p of R.PARTS) if (!p.drift && !R.partPass(p, read(p, k), f)) miss.push(p.id + '@' + k);
     const lm = R.ledgerMisses(before, R.meanParts(T.map((k) => Lg[k])), f);
     if (lm.length) miss.push('ledger(' + lm.map((x) => x.id).join(',') + ')');
     if (miss.length) { fails++; for (const m of miss) why[m] = (why[m] || 0) + 1; }
@@ -49,7 +49,7 @@ for (let f = 1; f <= 4.0001; f += 0.05) {
 }
 console.log('fail rate by factor:');
 for (const j of steps.filter((s, i) => i < 3 || s === chosen)) console.log('  f ' + j.f.toFixed(2) + ': ' + j.fails + ' of ' + j.trials + ' ' + JSON.stringify(j.why));
-const widened = chosen ? R.PARTS.map((p) => ({ id: p.id, name: p.name, mlb: [p.lo, p.hi], widened: R.band(p, chosen.f) })) : null;
+const widened = chosen ? R.PARTS.filter((p) => !p.drift).map((p) => ({ id: p.id, name: p.name, mlb: [p.lo, p.hi], widened: R.band(p, chosen.f) })) : null;
 if (chosen) {
   console.log('chosen factor ' + chosen.f + ' (' + chosen.fails + ' of ' + chosen.trials + ' trials fail):');
   for (const w of widened) console.log('  ' + w.name.padEnd(24) + ' ' + w.mlb.join('-') + ' -> ' + w.widened.join('-'));
