@@ -77,3 +77,8 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | j3g: each cache's own EV-p90 terciles and LA SD; bootstrap over hitter-seasons within a group (membership fixed, seed 1, 1,000 draws, one draw gives every statistic) | re-drawing the terciles each draw | state 305 | |
 | Dec 18 | S | j3g: engine points are one seed set (seeds 1–3, `point.js`, three seasons) at head, C3 and K1; the intervals are read, not the digits | a second seed set | state 305 | |
 | Dec 18 | C | j3g: Pearson r (with the bootstrap interval) for the LA–BB % and LA–K % links, points per SD beside it | — | state 305 | |
+| Dec 18 | — | `pathPull` halved in j3b (3.88° → 1.94° a SD; Lift still pulls more): **owner's choice** | keep 3.88 | state 298 | owner's choice |
+| Dec 18 | S | j3b's Lift gate is the balls-in-play slope inside MLB's interval (j3g), replacing d5's whole slope; the walks–lift and K–lift ties go to R2.4 | whole slope + a draw tie now | state 297, 298 | |
+| Dec 18 | S | j3b's one fitted lever is E1's strength (a blend of C3's and E1's depth loss) | a hold | state 298 | |
+| Dec 18 | S | The outfield 15 ft deeper ships in j3b, named, not fitted | its own fidelity packet | state 297 | |
+| Dec 18 | S | Overnight, Opus medium packets go to cloud sessions the architect starts | wait for the owner to paste them in Duet | state 298 | |
