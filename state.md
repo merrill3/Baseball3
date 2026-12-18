@@ -2054,3 +2054,103 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - **R2.3d5** ships them under a pre-set rule. That's three values, each fitted to its own external target, so it fits the one-lever spirit (no choice between levers is left to the packet).
   - The 18–21° peak itself is reported, not required.
 - **Order:** d4b → d5 → f5 → h → e1 → e2 → e3 → the final review.
+
+## 230. R2.3d4b: the opposite-field fly ball, measured (Dec 18, 2026; branch `claude/r23d4b-oppo` from `claude/optimistic-rubin-5osy34` at `17336f3`; a cloud packet session, Opus medium)
+- **Result: measuring only. Nothing changed in `js/` or `tune.js`.** The three fits land on **`BALL.sliceLift` 0.0164, `SWING.sprayLA` 1.20, `SWING.attack` 10.35**, with the hold **`SWING.offLoss` 0.19**. The opposite-field share (35.0 %) and the league mean LA (13.27) reach their targets. **But at the held point d5's pre-set rule would fail on two gates:** the opposite-field fly balls' HR rate is **16.4 %** (gate 5.0 ± 2.5) and the curve's slope **0.5** (gate 1.9 ± 1.0). HR is borderline at **1.05–1.07** (gate 1.07–1.21). The cause is measured below: the opposite-field fly balls are hit too hard, the hold makes them harder, and the high-angle ones still carry too far. That is a choice of lever, so it's the architect's.
+- **Tools** (`tools/lib/audit/r23d4b/`; outputs in `out/`):
+  - `slicefit.js`: step 1 (below).
+  - `point.sh NAME 'Section.key=v,...'`: three engine seasons (seeds 1–3) at a point through `B3_TWEAK=tools/lib/d1point.js`, then d4's `league.js` and `flydir.js` and `lift.js`.
+  - `oppomix.js`: the opposite-field fly balls by exit speed, by angle (95+ mph) and by how far toward the line, on either cache.
+  - Cache v2 was downloaded per the runbook (hashes ok, 2,141,219 rows). Today's engine cache reproduces d4's base exactly (runs 4.444, HR 1.178, mean LA 14.54, opposite field 43.3 % with 17.8 % HR).
+
+**Step 1: `BALL.sliceLift` alone** on cache v2's air balls (flightfit's balls and cells; 55,290 opposite-field balls, train 44,239, held out 11,051). Every other flight constant held at c3's. Each ball flies over the carry spread (`spinSd` 0.386, `airSd` 0.0359) by quadrature, as `carryfit.js` (c2's fit had the spread in). Objective: flightfit's on the opposite cells only (their cell rms² + (100 × their HR gap)²).
+
+| sliceLift | 0.004 | 0.008 | **0.010 (today)** | 0.012 | 0.014 | **0.016** | 0.018 | 0.022 | 0.030 |
+|---|---|---|---|---|---|---|---|---|---|
+| opposite cells' rms (ft, train) | 11.3 | 10.1 | **10.0** | 10.2 | 10.7 | 11.5 | 12.4 | 14.7 | 19.6 |
+| mean gap (ft) | +8.2 | +7.6 | +7.1 | +6.5 | +5.9 | +5.2 | +4.4 | +2.5 | −1.0 |
+| HR gap | +99 % | +67 % | +51 % | +36 % | +20 % | +4 % | −11 % | −39 % | −67 % |
+
+- **Fit: 0.0164** (joint). The distance-only optimum is 0.0096, today's value: c2 fitted the distances, and the cells' shape decides where their rms bottoms out.
+- **Before → after** (all opposite-field balls, 5 × 3 nodes): mean gap **+7.0 → +5.0 ft**; opposite cell rms **9.75 → 11.15** (held out 9.06 → 10.24); opposite HR **2,575 → 1,715 [1,719 real]**. All 116 cells: rms **7.15 → 7.86**; all HR 15,407 → 14,446 [15,143], so −4.6 %.
+- **The replay's opposite-field HR rate, real / today / 0.0164** (expected with the draws; the plain flight, no draws as `replay.js` flies it, in brackets):
+  - Every opposite air ball: 3.11 / 4.66 [4.36] / **3.10** [2.81] %. On 95+ mph: 9.06 / 13.34 / **9.13** %.
+  - d4's fly balls (25–50°): 5.65 / 8.58 [8.49] / **6.12** [5.78] %. On 95+ mph: 18.86 / 28.09 / **20.71** %.
+- **Why the rms rises:** the form can't fit every angle at once. A bigger `sliceLift` shortens the opposite balls at 10–30° (now 2–8 ft short) but *lengthens* those at 40–70° (85 mph at 50–70°: +9.9 → +19.8 ft; 100 mph at 40°: +16.4 → +21.7). Less lift on a steep ball tilts its path less backward, so it travels farther. c1's residual (opposite-field fly balls 9–17 ft long at 35–50°) stays, and grows. The full cell table is in `out/slicefit.txt`.
+
+**Step 2: `SWING.sprayLA`** with `sliceLift` 0.0164 (3 engine seasons, seeds 1–3; d4's `flydir.js`):
+
+| sprayLA | attack | opposite share | its HR % (95+) | pulled share | mean LA | runs | HR |
+|---|---|---|---|---|---|---|---|
+| today (2.25, sliceLift 0.010) | 14.08 | 43.3 % | 17.8 (43.6) | 19.8 % | 14.54 | 4.44 | 1.18 |
+| 2.25 | 14.08 | 43.3 % | 15.5 (38.9) | 20.1 % | 14.42 | 4.34 | 1.09 |
+| 1.50 | 14.08 | 36.6 % | 12.9 (34.8) | 23.8 % | 16.61 | 4.07 | 1.05 |
+| 1.38 | 14.08 | 34.8 % | 12.8 (35.2) | 24.4 % | 16.91 | 4.11 | 1.07 |
+| 1.00 | 14.08 | 29.8 % | 12.1 (33.7) | 28.7 % | 17.48 | 4.01 | 1.06 |
+| 0.50 | 14.08 | 22.6 % | 12.1 (34.0) | 35.7 % | 17.60 | 3.99 | 1.09 |
+
+- **Side effect: `sprayLA` moves the league's mean LA.** 2.25 → 1.38 raises it about 2.5°, and balls in play rise 363k → 373k. With less push to the opposite side, fewer hit-under balls slice foul, so more high balls stay in play. So steps 2 and 3 interact. `attack` also moves the share: each degree less adds about 0.9 points to the opposite field.
+- **Claude's default:** I solved the two targets together on a small grid, not one after the other: 35 % opposite field and 13.4° mean LA. A linear model through the points, then a 2 × 2 grid around it:
+
+| sprayLA / attack | opposite share | mean LA | runs | HR |
+|---|---|---|---|---|
+| 1.38 / 11.5 · 11.0 · 10.5 | 37.0 · 37.4 · 38.1 % | 14.44 · 13.90 · 13.47 | 3.94 · 3.93 · 3.90 | 0.91 · 0.91 · 0.85 |
+| 1.11 / 9.95 | 33.8 % | 13.32 | 3.82 | 0.84 |
+| 1.05 / 9.95 | 33.2 % | 13.41 | 3.84 | 0.83 |
+| 1.11 / 9.60 | 34.1 % | 12.89 | 3.81 | 0.81 |
+| 1.18 / 10.20 | 34.9 % | 13.27 | 3.84 | 0.83 |
+| **1.20 / 10.35 (the combined point, C)** | **35.3 %** | **13.54** | 3.84 | 0.85 |
+
+**Step 3: `SWING.attack` 10.35** (above): mean LA 13.54 without the hold, 13.27 with it, both inside 13.4 ± 0.7. That's 3.7° below today's 14.08, because the `sprayLA` move added about 2.5° of mean LA.
+
+**Step 4: the report at C** (seasons are `seasontest.js` seeds 1 / 2 / 3; the curve and the fly balls come from the 3-season engine cache):
+
+| | today | C (no hold) | **C + `offLoss` 0.19 (H)** | target |
+|---|---|---|---|---|
+| runs | 4.42 / 4.41 / 4.50 | 3.81 / 3.87 / 3.85 | **4.37 / 4.40 / 4.42** | 4.3–4.6, near 4.4 |
+| HR | 1.19 / 1.17 / 1.17 | 0.85 / 0.87 / 0.83 | **1.06 / 1.07 / 1.05** | 1.07–1.21 |
+| AVG | .242–.244 | .234 / .237 / .235 | **.250 / .250 / .250** | [.243–.248] |
+| paired Lift worth, seeds 1 / 2 (× 4.7°, `swingpath.js`) | 0.77 / −0.16 | 1.72 / 1.29 | **1.67 / 0.96** | |
+| Lift side, seeds 1 / 2 | −0.38 / −1.44 | 1.58 / 0.52 | 2.31 / 0.17 | |
+| curve: mean LA | 14.54 | 13.54 | **13.27** | 13.4 ± 0.7 |
+| curve: slope (runs / 600 PA per SD) | 0.3 | 1.4 | **0.5** | 1.9 ± 1.0 |
+| curve: peak bin | 15–18 | 12–15 / 18–21 (tie, .303) | 15–18 | 18–21 (reported) |
+| wOBA by bin | .309 .309 .318 .318 .324 .317 .312 | .286 .290 .294 .303 .299 .303 .290 | .302 .314 .319 .318 .321 .316 .310 | MLB .310 .317 .321 .320 .326 .330 .325 |
+| opposite share of fly balls | 43.3 % | 35.3 % | **35.0 %** | 35 % |
+| opposite fly balls' HR % (95+) | 17.8 (43.6) | 11.4 (34.5) | **16.4 (37.3)** | 5.0 ± 2.5 (19.3) |
+| pulled / center HR % | 32.8 / 10.8 | 25.2 / 7.8 | 27.9 / 9.6 | MLB 34.7 / 7.6 |
+
+- **The hold: `SWING.offLoss` 0.34 → 0.19.** That's a straight line between 0.20 (runs 4.356, HR 1.044) and 0.12 (4.825, 1.229) on the engine cache, rounded (Claude's default). Also measured: 0.05 gives 5.36 runs and 1.40 HR. All three seasons pass their checks.
+- **Noise:** as in d4, the slope moves about ±0.4 between neighbouring points, and the paired worth up to 1 run between seeds.
+
+**Why the opposite-field HR rate stays at 3× MLB's** (`oppomix.js`; opposite-field fly balls, MLB v2 / today / H):
+
+| | MLB | today | H |
+|---|---|---|---|
+| share at 100–105 mph · 105+ | 7.0 · 1.0 % | 13.1 · 7.4 % | 14.8 · 8.4 % |
+| HR at 95–100 · 100–105 mph | 8.2 · 38.3 % | 20.1 · 55.7 % | 11.6 · 46.8 % |
+| HR on 95+ at 25–30° · 30–35 · 35–40 · 40–50 | 27 · 27 · 14 · 2 % | 52 · 61 · 50 · 17 % | 40 · 52 · 48 · 18 % |
+| HR on 95+, 15–25° · 25–35 · 35°+ toward the line | 16 · 20 · 25 % | 27 · 42 · 66 % | 23 · 38 · 60 % |
+
+- **(a) The exit speeds are wrong.** The engine's opposite-field fly balls are hit too hard: 23 % at 100+ mph against MLB's 8 %. They are hit-under mishits, so the `offLoss` hold, which softens mishits less, hardens them most. Their 95+ share goes 32.9 → 44.0 % (pulled 46 → 53 %), and their HR rate 11.4 → 16.4 %.
+- **(b) The carry is wrong.** The steep ones (35–50°) carry 10–28 ft too far, and the fitted `sliceLift` makes that worse (step 1). The engine's 95+ fly balls at 35–40° homer 48 % against 14 %.
+- **(c) Toward the line, HR more than doubles** in the engine (60 % against 25 %) where MLB's rises only a little.
+- Without the hold (C) the rate is 11.4 %, still past the gate. No value of these three levers plus `offLoss` brings it near 5 %: the sweep's lowest was 10.5 %.
+
+- **Proposed values (not shipped; d5's to ship or not):** `BALL.sliceLift` **0.0164**, `SWING.sprayLA` **1.20**, `SWING.attack` **10.35**, hold `SWING.offLoss` **0.19**. Against d5's pre-set rule: runs ✓; HR 1.05–1.07 ✗ (just under, on 2 of 3 seeds); mean LA 13.27 ✓; slope 0.5 ✗; opposite-field HR 16.4 % ✗. **d5 as written would stop.**
+- **Gates:** `node tools/test.js`: **all tests passed (279)**. No engine change, so `gametest.js`, the ladders and the drift guard weren't run (as d4). The browser checks are the architect's.
+- **Tests changed:** none.
+- **Decisions (Claude's defaults):**
+  - The carry spread by quadrature in step 1, since c2's fit (today's constants) had it in. The plain flight is reported beside it.
+  - The joint objective (flightfit's form on the opposite cells), not distance alone, because distance alone returns today's value.
+  - `sliceLift` rounded to 4 decimals (flightfit's `rounded`).
+  - Steps 2 and 3 solved together on a grid, since each lever moves both targets.
+  - The hold interpolated on the engine cache, then checked on `seasontest.js` seeds 1–3.
+  - The engine caches deleted after each point (scratch, about 65 MB each).
+  - `oppomix.js` added as a diagnostic.
+- **Commits:** `82c8cbf` (step 1), `563aed1`, `5801467`, `7baa63e` (the sweeps), `cbdf7c7` (the hold), and this section (with step 4's outputs and `oppomix.js`).
+- **Hand-off:** `claude/r23d4b-oppo` is pushed; nothing is merged. The architect reviews. Open items:
+  1. **At the held point d5's rule fails** on the opposite-field HR rate (16.4 %) and the slope (0.5), and HR is borderline (1.05–1.07).
+  2. **The cause is off the list:** the opposite-field fly balls' exit speeds (23 % at 100+ mph against 8 %; the `offLoss` hold hardens them most) and the steep ones' carry (`sliceLift`'s form can't shorten 40–50° balls). A hold other than `offLoss`, or a term on the mishits' exit speed, would be the architect's choice of lever.
+  3. **`sprayLA` moves the league's mean LA** (fewer hit-under balls slice foul), so `attack` has to fall 3.7°.
+  4. All-cell flight rms 7.15 → 7.86 and replay HR −4.6 % with the new `sliceLift`.
