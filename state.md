@@ -3542,3 +3542,10 @@ Seven miss → pass flips (`L1.launch.la_sd`, `B1.json gb`, `speedCost.zone_cont
 ## 273. The owner's choice: Game Calling isn't held to the value floor (Dec 18, 2026)
 - **Owner's choice:** Game Calling need not follow the minimum-value rule (spec 6.4's 0.05 per +10). It's sized at its measured worth: k1's MLB read (the catcher's choice excess, about 0.001 per +10, the payoff noise) and k2's engine read (about 0.014 per +10). Craftiness keeps the floor.
 - **What changes:** 270 ruling 2 holds for Craftiness only. When k2 re-runs (after k1b), Game Calling ships at its measured worth, in the charter's asymmetric form, and `overall.js` prices it at that worth.
+
+## 274. The owner's choices: Craftiness scratched, Game Calling kept, tunneling to player development (Dec 18, 2026)
+- **Owner's choice: Craftiness is scratched** as a rating, for realism. MLB shows a stable sequencing style but no payoff (k1 246: about 0.004 per +10), so at the floor it would be about 10× stronger than MLB's, and at its measured worth it would be a dump stat. **This overrides the charter's Category 2 lock** on Craftiness (the owner's own decision; the charter gets the note).
+- **Kept:** the league-wide tunnel physics. MLB shows that batters chase more after a matched early path, for every pitcher (k1, H3). That's k2's tunnel term, without a rating.
+- **Owner's choice: Game Calling stays**, a shown catcher rating at its measured worth (273). It acts on the pitch choice, and since Craftiness is gone, its asymmetric form reads against the league's average sequencing, not a pitcher's Craftiness.
+- **Owner's idea, to the backlog:** tunneling as something a pitcher can learn in player development (M6), not a rating now.
+- **Next:** k3 removes Craftiness (written out in `phase2-r23.md` 6.3 item 3c; Duet now). k1b (the pairing rate) still matters, because the tunnel's unmatched penalty and Game Calling's choice both need pitches that can line up. Then k2 re-runs as the tunnel term plus Game Calling.

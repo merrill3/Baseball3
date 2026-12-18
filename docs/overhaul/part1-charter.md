@@ -91,3 +91,5 @@ Part of the anti-drift anchor: the *way* Claude decides is fixed here, so its de
 3. **Tie-breakers** (Claude's default, written down): prefer what MLB's data or the run ledger favours over what's easier to build; fewer new keys; the reversible option; never a level fix (such as `offLoss`) that hides one type's error.
 4. **Rules before data** (Claude's default): any choice between options that waits on a measurement gets its pre-set rule written before the measurement comes in.
 5. **The charter check** (Claude's default, Dec 18): every plan check, and every packet that writes a mechanism, reads this file's Decision Ledger against the plan first, so a locked decision isn't missed (the catcher's Craftiness form was nearly missed in R2.3's plan).
+
+*Amendment (owner's choice, Dec 18, 2026; `state.md` 274): **Craftiness is scratched** as a rating (MLB shows a sequencing style but no payoff). The league-wide tunnel physics stays. The catcher's part lives on as its own rating, Game Calling, at its measured worth. Tunneling as a learned skill goes to player development (M6).*
