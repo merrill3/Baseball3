@@ -24,9 +24,9 @@ B3.pitch.resolve = function (g) {
   return res.apply(this, arguments);
 };
 const H = {}, lg = { sw: 0, wh: 0, foul: 0, ip: 0, pit: 0, called: 0, ball: 0, sw2: 0, wh2: 0, sw0: 0, wh0: 0, pit2: 0, foul2: 0, ip2: 0,
-  offSw: 0, offWh: 0, brkSw: 0, brkWh: 0, fbSw: 0, fbWh: 0, gbFoul: 0, gbFoulPull: 0, gbFair: 0, gbFairPull: 0 };
+  offSw: 0, offWh: 0, brkSw: 0, brkWh: 0, fbSw: 0, fbWh: 0, airFoul: 0, glance: 0, gbFoul: 0, gbFoulPull: 0, gbFair: 0, gbFairPull: 0 };
 const hOf = (id) => (H[id] = H[id] || { pa: 0, ab: 0, h: 0, k: 0, bb: 0, ip: 0, pull: 0, oppo: 0, gfPull: 0, gfOpp: 0, sw: 0, wh: 0,
-  gb: 0, gbPull: 0, ld: 0, ldPull: 0, fb: 0, fbPull: 0, pu: 0, puPull: 0, spS: 0, offSw: 0, offWh: 0 });
+  hr: 0, sf: 0, gb: 0, gbPull: 0, ld: 0, ldPull: 0, fb: 0, fbPull: 0, pu: 0, puPull: 0, spS: 0, offSw: 0, offWh: 0 });
 const sim = B3.game.sim;
 B3.game.sim = function (o) {
   const g = sim.apply(this, arguments);
@@ -44,6 +44,8 @@ B3.game.sim = function (o) {
         if (e.r === 'F') { lg.foul++; if (s === 2) lg.foul2++; }
         if (e.r === 'X') { lg.ip++; if (s === 2) lg.ip2++; }
       }
+      if (e.r === 'F' && (e.sp === undefined || e.la === undefined)) lg.glance++; // fouled back or away (no direction)
+      if (e.r === 'F' && e.la !== undefined && e.la >= 10) lg.airFoul++; // an air ball outside the lines, not caught
       if (e.sp === undefined || e.la === undefined) continue;
       // pull side positive: the engine's sp is the field angle (plus toward right field); a righty pulls to the left (minus)
       const bp = P(e.b), pp = P(e.p), stand = bp.bats === 'S' ? (pp.throws === 'R' ? 'L' : 'R') : bp.bats;
@@ -62,6 +64,7 @@ B3.game.sim = function (o) {
       if (e.res === 'BB') h.bb++;
       if (!['BB', 'HBP', 'SF', 'SH', 'CI'].includes(e.res)) h.ab++;
       if (['1B', '2B', '3B', 'HR'].includes(e.res)) h.h++;
+      if (e.res === 'HR') h.hr++; if (e.res === 'SF') h.sf++;
     }
   }
   return g;
@@ -109,6 +112,7 @@ const out = {
     whiffSw: 100 * lg.wh / lg.sw, swing: 100 * lg.sw / lg.pit, foulSw: 100 * lg.foul / lg.sw, ipSw: 100 * lg.ip / lg.sw, called: 100 * lg.called / lg.pit,
     whiff2: 100 * lg.wh2 / lg.sw2, whiff01: 100 * lg.wh0 / lg.sw0, foul2: 100 * lg.foul2 / lg.sw2, swing2: 100 * lg.sw2 / lg.pit2,
     offWh: 100 * lg.offWh / lg.offSw, brkWh: 100 * lg.brkWh / lg.brkSw, fbWh: 100 * lg.fbWh / lg.fbSw,
+    glanceSw: 100 * lg.glance / lg.sw, gbFoulSw: 100 * lg.gbFoul / lg.sw, airFoulSw: 100 * lg.airFoul / lg.sw,
     gbFoulShare: 100 * lg.gbFoul / (lg.gbFoul + lg.gbFair), gbFoulPulled: 100 * lg.gbFoulPull / Math.max(1, lg.gbFoul), gbFairPull: 100 * lg.gbFairPull / lg.gbFair },
   pull: Object.assign(pctl(pullP), { sdObs: Math.sqrt(vObs), sdBinom: Math.sqrt(binom), sdTrue: Math.sqrt(Math.max(0, vObs - binom)), meanIp: mean(hs.map((h) => h.ip)) }),
   pullFix: pctl(pullFix),
@@ -117,6 +121,8 @@ const out = {
     gbShare: corr(pullP, hs.map((h) => h.gb / h.ip)) },
   byType, slopes,
   k: pctl(kP), bb: pctl(bbP),
+  avg: pctl(hs.map((h) => h.h / h.ab)), babip: pctl(hs.map((h) => (h.h - h.hr) / (h.ab - h.k - h.hr + h.sf))),
+  avg502: pctl(hs.filter((h) => h.pa >= 502).map((h) => h.h / h.ab)),
   offWhiff: pctl(hs.filter((h) => h.offSw >= 30).map((h) => 100 * h.offWh / h.offSw)),
   whiff: pctl(hs.map((h) => 100 * h.wh / h.sw)),
 };
