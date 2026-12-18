@@ -3746,3 +3746,60 @@ Aim moves breaking balls out of the zone and the engine's batters don't chase th
   Refuted: j3c's uniform offset by depth; `pathSd`.
 - **Ruling (agreeing with the packet's channel note): route (3) first, the yardstick (j3e).** j3d's worth is the *paired* measure (the same hitter at ±1 SD), while MLB's 3.79 is *across hitters*; d5's like-for-like gate is the curve's slope (1.9 ± 1.0, `lift.js`). j3e reads that curve at today's head, C3, E1 and K1, against MLB's, read the same way. It's cheap, and part of the gap may be the measure.
 - **Then:** if the curve passes at C3 or K1, j3b ships that point with an on-list hold, and the paired worth is reported, not gated. If it doesn't, the choice is between j3d's route (1), which touches `pathPull`, **the owner's fit, so the owner is asked**, and route (2), a fly-ball surface packet. Either way, j3b stays held until then (270 ruling 1).
+
+## 287. R2.3k4b: the pitch scatter, measured against MLB; a lever set that brings the spread and the matched share in (Dec 18, 2026; branch `claude/r23k4b-scatter` from `claude/optimistic-rubin-5osy34` at `9158fbd`; a Duet thread session; ruling 286; ships nothing)
+**Defaults that shape scope**
+- **The unit is the pitcher-season-type** (30+ pitches), MLB 2024 the comparison year (k1b's), 2025–26 beside it; the engine's pitcher is the roster id (`g.teams[...].pitcher`), one season of seed 1 or 2 (Claude's default). Option not taken: per-game units.
+- **"The spread at MLB's"** = the pooled H3 pair gap SD (k1b's different-type consecutive pairs, formH3), x and z, within 3 % of MLB 2024's; written in `scatter.js` before any number was read (Claude's default). Option not taken: matching every type's plate SD one by one.
+- **Between-pitcher SDs have their sampling noise taken out** (added before the first between number was read). The term correlations (`pairs.corr`) were added *after* the first pair numbers, to find why terms each near MLB's added to a narrower gap; labeled so in the code.
+- **Every lever lives in `tools/lib/audit/r23k4b/tweak.js`** as a `B3_TWEAK` on top of k4's (`B3_K4=resid:S`), not in `js/`. The zone scale S is refit for the set (k4's one fitted lever, the same rule: zone % within 0.3 of 49.46).
+- **Release offsets carry to the plate less the type's mean offset** (`relc`), so k4's type spots keep their means (Claude's default). Option not taken: carrying the whole offset.
+
+**(a) MLB against the engine** (k4's closest point, seed 1, in; full tables in `out/compare-k4-s1.txt`)
+- **Pair gap SD, pooled:** x 4.75 vs 5.63 (0.84), z 5.81 vs 5.97 (0.97). Within pitchers x 4.60 vs 5.27; between pitchers x 1.27 vs 2.06 (0.62).
+- **Plate spot:** pitch-to-pitch the engine's Command scatter is *not* narrow (px 0.91–1.07 of MLB by type, pz 0.96–1.18). MLB's season spread is wider than its pitch-to-pitch spread (FF px 8.81 vs 8.05: the aim moves from game to game); the engine's isn't (8.20 vs 8.62), so its season px is 0.84–0.93 of MLB. Between pitchers (type less FF, true SD): engine px 0–0.47, pz 0–0.90; MLB px 2.7–3.0, pz 2.9–3.9 (k4 gives every pitcher the same typeSpot).
+- **Release:** the engine has none to spread: one point a pitcher. MLB pitch-to-pitch rx 1.0–1.1, rz 0.64–0.76; per-type offsets with a spread across pitchers (e.g. SL −1.36 ± 1.90, CH −1.39 ± 1.88 x).
+- **Break:** season and between-pitcher spreads match (0.98–1.06); pitch-to-pitch the engine's is 1.15–1.47× MLB's (wider, so not a cause).
+- **By count:** the engine's 0-0 and behind plate spreads are narrower than MLB's, ahead wider (FF px 0-0 7.37 vs 8.86, ahead 9.68 vs 9.14).
+- **Early path:** ex season 0.73–0.82 of MLB, pitch-to-pitch 0.86–1.02.
+
+**(b) Where the narrower x gap comes from** (gx² 22.5 vs 31.7 in²): release ~2.2 in² (the engine has no release term), the plate spot between pitchers ~1.7 and within (game drift) ~3.6, and MLB's **release-plate link**: its r and l terms correlate **+0.22 x, +0.19 z** (2024–26 alike; the engine 0), worth ~3.4 in². Break ~0.
+
+**(c) Each lever alone, on k4's closest point** (matched s1 / s2; gap SD x / z [MLB 5.63 / 5.97]; zone and chase s1–2; BB, K, HR mean s1–3; ledger's largest part other than K and BB, against before; `out/summary.txt`)
+
+| point | matched % | gap x / z | zone | chase | BB % | runs s1/s2/s3 | ledger |
+|---|---|---|---|---|---|---|---|
+| before (no typeSpot) | 16.58 / – | 4.99 / 6.27 | 49.45 | 28.58 | 8.90 | 4.37/4.55/4.41 | |
+| k4 point (zone ×1.28) | 21.89 / 22.36 | 4.75 / 5.81 | 48.80 | 28.96 | 8.82 | 4.38/4.34/4.44 | PU +0.041 |
+| release draw 1.1 / 0.7 in | 21.64 / 21.99 | 4.82 / 5.84 | 48.81 | 28.99 | 8.84 | 4.44/4.32/4.41 | PU +0.040 |
+| type release (MLB means, SD ×1) | **20.48 / 20.60** | 4.94 / 5.91 | 48.80 | 29.02 | 8.77 | 4.50/4.35/4.37 | PU +0.033 |
+| spot spread across pitchers ×1 | 21.01 / 21.11 | 4.88 / 6.00 | 47.49 | 27.95 | 10.51 | 4.67/4.74/4.77 | PU +0.035 |
+| Command ×1.2 | 20.75 / 21.13 | 5.14 / 5.76 | 46.40 | 27.98 | 11.05 | 4.70/4.63/4.76 | LD ctx +0.046 |
+| break ×1.25 | 21.82 / 21.99 | 4.78 / 5.86 | 48.72 | 29.05 | 8.79 | 4.34/4.36/4.41 | PU +0.045 |
+| game drift x 3.5 in | 21.00 / 21.11 | 5.09 / 5.79 | 46.50 | 28.09 | 11.01 | 4.75/4.73/4.71 | GB −0.054 |
+
+Type release alone lands the matched share in its band with BB and zone where k4 left them (zone still −0.65); every plate lever pulls zone % down 1.3–3 pts and walks up 1.6–2.2, so it needs the zone scale refit. Break doesn't help. Command ×1.2 widens the pitch-to-pitch spread past MLB's, so the game drift is the faithful plate lever.
+
+**(d) The named set** (zone ×**1.66**; `relt=0.7,relx=1.2,relz=0.8,spts=1,driftx=3.5,relc=1`): type release at MLB's means with 0.7× its across-pitcher SD, a per-throw release draw 1.2 / 0.8 in, the type spot's spread across pitchers at MLB's, a per-game aim drift of 3.5 in on x, and the plate following the release offset 1 : 1.
+
+| | before | k4 point | set | rule | |
+|---|---|---|---|---|---|
+| gap SD x / z | 4.99 / 6.27 | 4.75 / 5.81 | **5.58 / 5.82** (0.99 / 0.98) | ±3 % of 5.63 / 5.97 | pass |
+| H3 matched share s1 / s2 | 16.58 | 21.89 / 22.36 | **19.10 / 19.39** | 18.4–21.4 | pass |
+| zone %, s1–2 | 49.45 | 48.80 | **49.52** | 49.46 ± 0.3 | pass |
+| BB %, mean s1–3 | 8.90 | 8.82 | 9.17 | ± 0.38 | pass |
+| chase %, s1–2 | 28.58 | 28.96 | 29.73 | ± 2.24 | pass |
+| runs s1 / s2 / s3 | 4.37/4.55/4.41 | 4.38/4.34/4.44 | 4.39/4.42/4.58 | 4.3–4.6 | pass |
+| HR, mean | 1.162 | 1.176 | 1.151 | 1.07–1.21 | pass |
+| K %, mean | 24.90 | 25.45 | 25.17 | | +0.27 |
+| ledger, largest part but K, BB | | PU +0.041 | LD context −0.022 (walks +0.053 / +0.072, K −0.035) | ≤ 0.05 | pass |
+
+Caveats: the set's pooled gap matches, but it leans between pitchers (between x 2.48 vs 2.06, within 5.03 vs 5.27), the z side of the link is short (r–l z +0.13 vs +0.19, rz 0.86), and the H3 term spread `Gz` stays 0.86 (gravity; no lever here). The set is six levers and one refit; the per-throw draw and `relc` aren't in the engine in any form today (the plate spot ignores the release point), so a build needs a release offset in `pitch.js` the plate follows. The drift and the type release are MLB-shaped (measured from cache v2); `relt=0.7` and `relc=1` are fits, not measured (Claude's defaults). Seeds: matched on s1–2, seasons on s1–3, as k4 did.
+
+**Moved:** nothing. `js/` and `tune.js` byte-identical to `9158fbd` (the architect's head has since merged k3; its play is unchanged by k3's own gates).
+
+**Tests changed:** none. Gates: `test.js` 301 pass; `gametest 1000 7` checksum **405e6d40**. Play is the starting head's, so the seasons and ladders are the before runs (seasontest times read 107–111 s with five jobs at once on four cores; not judged on this machine). Browser checks are the architect's; none apply, since nothing ships.
+
+**Tools:** `tools/lib/audit/r23k4b/` (scatter.js the pre-registered measure, mlb.js, engine.js, tweak.js the levers, values.js, compare.js, sweep.sh, summary.js; runs in `out/runs/`, MLB in `out/mlb.json`); k4's tools and runs copied into `tools/lib/audit/r23k4/` from `claude/r23k4-spot`.
+
+**Hand-off:** the architect's call. Options: (a) k4 re-runs with the named set built into `pitch.js` (type release offsets and a release draw, the plate following the release, the type spot's spread across pitchers, a per-game aim drift) and the zone scale refit, its rule unchanged; (b) the smaller set, type release alone (20.5 %, zone still −0.65, so k4's zone rule still fails); (c) leave location off. My lean is (a): every part has an MLB measure behind it, and the rule passes with room.

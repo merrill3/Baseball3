@@ -51,3 +51,7 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | k1b compares engine and MLB through the engine's flight formula (MLB 19.9 %); the 1.4-pt formula residual is named, not fixed | calibrate the formula to Statcast's path first | state 272 | |
 | Dec 18 | S | k1b doesn't sweep release consistency (the engine's one release point is already perfectly consistent; MLB's offsets only lower the share) | build a per-type release lever | state 272 | |
 | Dec 18 | C | k1b's choice lever is k2's rejection for every pitcher alike; the aim lever moves non-fastball targets only | weight by Game Calling; move both halfway | state 272 | |
+| Dec 18 | S | k4b's spread target: the pooled H3 pair gap SD, x and z, within 3 % of MLB 2024's, set before any number was read | matching each type's plate SD | state 287 | |
+| Dec 18 | C | k4b's unit: the pitcher-season-type with 30+ pitches; between-pitcher SDs with sampling noise taken out | per-game units | state 287 | |
+| Dec 18 | C | k4b's release-plate link carries the release offset less the type's mean, so k4's type spots keep their means | carry the whole offset | state 287 | |
+| Dec 18 | C | k4b's set: type release SD × 0.7 and the link 1 : 1 are fits; the drift (3.5 in x) and the other parts are MLB's measures | measure each from Statcast | state 287 | |
