@@ -30,3 +30,6 @@
 
 ## Prototypes
 - `prototype-contract.md` (first written as `docs/design/proto/CONTRACT.md`, da95237) was written for Lab, Park and Plan as a contest of ideas. It is **replaced in spirit**: each tab overhaul writes its own prototype brief, keeping the contract's shared rules (where to build, the rough look, one sitting, the pillars, what each session delivers, how the owner judges). The scheduled build check was deleted (Dec 18). Nothing has been built.
+
+## Merging this branch
+- **Held until milestone R ends** (owner's choice, Dec 18). `claude/zen-bohr-ozsh2n` (the charter, this file, the prototype contract, CLAUDE.md's Read-first line 7 and the `design-partner` skill) merges into the overhaul branch after the ratings overhaul's final review, before the first gameplay-overhaul session, with the owner's OK. Expect a one-line conflict on `docs/plan.md`'s Docs version.
