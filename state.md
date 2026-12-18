@@ -2530,8 +2530,8 @@ The review is done on `claude/r23-final-review` (nothing merged). For the archit
   | seed | k = 0.5: runs (SE) | k = 1: runs (SE) | k = 1: K / BB / chase / whiff a swing (pts) | k = 1: EV (mph) |
   |---|---|---|---|---|
   | 1 | −0.107 (0.007) | −0.213 (0.009) | +1.39 / −0.40 / +1.04 / +1.19 | −0.09 |
-  | 2 | −0.112 (0.007) | −0.221 (0.009) | +1.39 / … / +1.05 / … | |
-  | 3 | −0.122 (0.007) | −0.227 (0.009) | +1.39 / … / +1.09 / … | |
+  | 2 | −0.112 (0.007) | −0.221 (0.009) | +1.39 / −0.40 / +1.05 / +1.17 | −0.11 |
+  | 3 | −0.122 (0.007) | −0.227 (0.009) | +1.39 / −0.43 / +1.09 / +1.20 | −0.11 |
 
   Linear in k (k = 0.5 is half of k = 1). **Slope: −0.220 runs a team-game per unit of k** (the batting side; the pitcher's term is worth +0.22). **At the floor:** 0.05 / 0.22 means **k ≈ 0.23 per +10**. If Game Calling takes the catcher's share of the same term, the two ratings' k's add, each sized to give 0.05 per +10 on its own.
 - **Note for k2:** k = 1 moves K by +1.4 points, so a floor-sized Craftiness spread (±0.23 × 1.2 SD ≈ ±0.28) moves a pitcher's K % by about ±0.4 points. That's small and inside the noise of any season line.
