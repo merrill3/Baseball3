@@ -1,0 +1,76 @@
+[24 s] air balls 186255; opposite field 55290 (train 44239, held 11051)
+scan (opposite cells, train): sliceLift  cellRms  meanGap  HR gap %  J
+  0.004  11.3  8.22  98.5  9835.4
+  0.006  10.57  7.93  82.9  6986.2
+  0.008  10.14  7.55  66.8  4560.3
+  0.01  10.02  7.08  51.1  2711.5
+  0.012  10.22  6.53  35.5  1364.2
+  0.014  10.71  5.88  19.6  497
+  0.016  11.46  5.16  4.1  148.4
+  0.018  12.4  4.35  -10.8  270.7
+  0.02  13.5  3.45  -25.2  818.7
+  0.022  14.73  2.48  -38.8  1723.5
+  0.024  16.01  1.49  -49.2  2679.8
+  0.026  17.26  0.58  -57.3  3581.2
+  0.028  18.46  -0.25  -62.7  4271.5
+  0.03  19.56  -1  -67.1  4891.7
+[523 s] fit: joint (cells + HR) 0.01644, distance only 0.00958; proposed 0.0164
+[616 s] today sliceLift 0.01: oppo mean gap 7.0 ft, oppo cell rms 9.75 (held 9.06), oppo HR 2575 [1719] 49.8 %; all cells rms 7.15 over 116, all HR 15407 [15143]
+    oppo air all   n 55290: real 3.11 %, engine (draws) 4.66 %, plain 4.36 %
+    oppo air 95+   n 18600: real 9.06 %, engine (draws) 13.34 %, plain 12.75 %
+    oppo fly all   n 25553: real 5.65 %, engine (draws) 8.58 %, plain 8.49 %
+    oppo fly 95+   n 7475: real 18.86 %, engine (draws) 28.09 %, plain 28.52 %
+[707 s] proposed sliceLift 0.0164: oppo mean gap 5.0 ft, oppo cell rms 11.15 (held 10.24), oppo HR 1715 [1719] -0.2 %; all cells rms 7.86 over 116, all HR 14446 [15143]
+    oppo air all   n 55290: real 3.11 %, engine (draws) 3.1 %, plain 2.81 %
+    oppo air 95+   n 18600: real 9.06 %, engine (draws) 9.13 %, plain 8.34 %
+    oppo fly all   n 25553: real 5.65 %, engine (draws) 6.12 %, plain 5.78 %
+    oppo fly 95+   n 7475: real 18.86 %, engine (draws) 20.71 %, plain 19.76 %
+[796 s] distanceOnly sliceLift 0.0096: oppo mean gap 7.2 ft, oppo cell rms 9.76 (held 9.09), oppo HR 2626 [1719] 52.8 %; all cells rms 7.15 over 116, all HR 15465 [15143]
+    oppo air all   n 55290: real 3.11 %, engine (draws) 4.75 %, plain 4.44 %
+    oppo air 95+   n 18600: real 9.06 %, engine (draws) 13.58 %, plain 12.97 %
+    oppo fly all   n 25553: real 5.65 %, engine (draws) 8.71 %, plain 8.63 %
+    oppo fly 95+   n 7475: real 18.86 %, engine (draws) 28.46 %, plain 28.91 %
+[882 s] c1 era 0.016 sliceLift 0.016: oppo mean gap 5.1 ft, oppo cell rms 10.98 (held 10.07), oppo HR 1766 [1719] 2.7 %; all cells rms 7.78 over 116, all HR 14504 [15143]
+    oppo air all   n 55290: real 3.11 %, engine (draws) 3.19 %, plain 2.89 %
+    oppo air 95+   n 18600: real 9.06 %, engine (draws) 9.39 %, plain 8.58 %
+    oppo fly all   n 25553: real 5.65 %, engine (draws) 6.28 %, plain 5.92 %
+    oppo fly 95+   n 7475: real 18.86 %, engine (draws) 21.22 %, plain 20.24 %
+opposite cells, gap ft today > proposed (ev bin, la bin, n):
+  ev 70 la 6 n 667: 7.2 > 5.6
+  ev 70 la 10 n 2011: 1.8 > -2.4
+  ev 70 la 20 n 1312: -1.4 > -7.2
+  ev 70 la 25 n 1329: -0.2 > -6.0
+  ev 70 la 30 n 1393: 3.0 > -1.8
+  ev 70 la 35 n 1427: 5.8 > 3.0
+  ev 70 la 40 n 2584: 7.7 > 8.6
+  ev 70 la 50 n 4214: 6.8 > 13.4
+  ev 85 la 6 n 1018: 8.7 > 5.9
+  ev 85 la 10 n 3193: 2.5 > -4.0
+  ev 85 la 20 n 2072: -0.1 > -8.4
+  ev 85 la 25 n 2296: 2.9 > -4.5
+  ev 85 la 30 n 2277: 8.8 > 3.3
+  ev 85 la 35 n 2240: 12.8 > 10.3
+  ev 85 la 40 n 3926: 13.0 > 16.0
+  ev 85 la 50 n 4731: 9.9 > 19.8
+  ev 95 la 6 n 803: 9.9 > 6.5
+  ev 95 la 10 n 2491: 4.1 > -3.8
+  ev 95 la 20 n 1493: 1.3 > -7.9
+  ev 95 la 25 n 1459: 5.3 > -2.3
+  ev 95 la 30 n 1319: 11.3 > 6.2
+  ev 95 la 35 n 1010: 15.2 > 13.6
+  ev 95 la 40 n 1206: 15.5 > 19.9
+  ev 95 la 50 n 756: 10.6 > 22.1
+  ev 100 la 6 n 762: 13.4 > 9.4
+  ev 100 la 10 n 2062: 6.0 > -2.3
+  ev 100 la 20 n 1158: 2.8 > -6.1
+  ev 100 la 25 n 864: 5.9 > -1.9
+  ev 100 la 30 n 620: 12.1 > 7.6
+  ev 100 la 35 n 351: 16.4 > 16.2
+  ev 100 la 40 n 273: 16.4 > 21.7
+  ev 100 la 50 n 88: 14.8 > 28.0
+  ev 105 la 6 n 340: 16.0 > 11.6
+  ev 105 la 10 n 924: 8.4 > 0.0
+  ev 105 la 20 n 322: 3.5 > -6.0
+  ev 105 la 25 n 182: 7.9 > 1.1
+  ev 105 la 30 n 71: 17.2 > 13.7
+[921 s] done
