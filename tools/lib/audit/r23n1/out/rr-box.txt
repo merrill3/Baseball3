@@ -1,0 +1,3 @@
+BALL.batterBox 0.525: 61952 balls; mean RE24 engine -0.1283, real -0.1025 (gap -0.0258, -0.134 runs a team-game); DP 10868 / real 8939
+BALL.batterBox 0.6: 61952 balls; mean RE24 engine -0.1424, real -0.1025 (gap -0.0399, -0.207 runs a team-game); DP 11466 / real 8939; vs first point -0.073 runs a team-game
+BALL.batterBox 0.7: 61952 balls; mean RE24 engine -0.1565, real -0.1025 (gap -0.0540, -0.279 runs a team-game); DP 11950 / real 8939; vs first point -0.146 runs a team-game

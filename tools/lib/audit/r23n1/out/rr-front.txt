@@ -1,0 +1,3 @@
+BALL.frontSp 5: 61952 balls; mean RE24 engine -0.1283, real -0.1025 (gap -0.0258, -0.134 runs a team-game); DP 10868 / real 8939
+BALL.frontSp -15: 61952 balls; mean RE24 engine -0.1272, real -0.1025 (gap -0.0247, -0.128 runs a team-game); DP 10868 / real 8939; vs first point 0.006 runs a team-game
+BALL.frontSp -45: 61952 balls; mean RE24 engine -0.1266, real -0.1025 (gap -0.0242, -0.125 runs a team-game); DP 10868 / real 8939; vs first point 0.009 runs a team-game

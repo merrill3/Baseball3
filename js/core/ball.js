@@ -579,7 +579,10 @@
     for (let i = 2; i >= 0; i--) {
       const rn = off.runners[i];
       if (!rn) { runners[i] = null; continue; }
-      if (!rn.going) {
+      // R2.3n1 (measuring only, off: BALL.ldLean is absent from tune.js): on a caught line drive a runner who isn't going has
+      // leaned BALL.ldLean ft past his secondary lead by the catch and must get back against a throw, as a going runner does.
+      const lean = !rn.going && B.ldLean !== undefined && bb === 'line';
+      if (!rn.going && !lean) {
         runners[i] = i + 1;
         // Back to the bag to tag (runTrack stops his shuffle and runs him back; never before the catch).
         // A tag-up leaves from the bag only once he is back on it.
@@ -589,8 +592,8 @@
         continue;
       }
       // He sees the catch, stops and turns back.
-      const sAt = Math.min(rn.s0 + rn.run.speed * Math.max(0, tc - rn.run.read), 88);
-      const tBack = tc + 0.3 + runTime(sAt, rn.run.speed, 0);
+      const sAt = lean ? rn.s0 + B.ldLean : Math.min(rn.s0 + rn.run.speed * Math.max(0, tc - rn.run.read), 88);
+      const tBack = lean ? tc + backTime(rn, sAt, rn.v0) : tc + 0.3 + runTime(sAt, rn.run.speed, 0);
       back[i] = tBack;
       const tr = S.runner(rn, pathPt(rn.from, rn.s0));
       S.put(tr.path, tc, pathPt(rn.from, sAt));
@@ -716,7 +719,7 @@
     if (twoOut) {
       for (const o of options) if (o.force && o.margin > choice.margin) choice = o;
     } else {
-      for (const o of options) if (o.margin > 0.12 && (choice === first || o.b > choice.b)) choice = o;
+      for (const o of options) if (o.margin > (B.leadMargin !== undefined ? B.leadMargin : 0.12) && (choice === first || o.b > choice.b)) choice = o; // R2.3n1: leadMargin, a test-only key (absent = 0.12)
     }
     // A wild throw: the out isn't made and everyone moves up.
     const throwD = dist(P0, base(choice.b));
