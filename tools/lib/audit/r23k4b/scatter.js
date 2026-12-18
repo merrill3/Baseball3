@@ -121,6 +121,11 @@ function pairSpread(S, P) {
     let ss = 0, n = 0; for (const o of g.values()) { if (o.length < 10) continue; const key = rows[o[0]][1], m = pm.get(key)[1] / pm.get(key)[0]; const cm = o.reduce((s, k) => s + v(k), 0) / o.length; ss += o.length * (cm - m) ** 2; n += o.length; }
     out.between[c] = sig(Math.sqrt(ss / n)); out.between_pairs = n;
   });
+  // The terms' correlations in the pooled gap (added after the first pair numbers were read, to find why the terms each near MLB's
+  // still add to a narrower gap): r with l, r with b, l with b, on each axis, around the ordered pair's mean.
+  const dev = cols.map((c, j) => { const m = new Map(); for (const k of ix) { const key = rows[k][1]; let o = m.get(key); if (!o) { o = [0, 0]; m.set(key, o); } o[0]++; o[1] += rows[k][2][j]; } return ix.map((k) => rows[k][2][j] - m.get(rows[k][1])[1] / m.get(rows[k][1])[0]); });
+  const cor = (a, b) => { const A = dev[cols.indexOf(a)], B = dev[cols.indexOf(b)]; let sab = 0, saa = 0, sbb = 0; for (let k = 0; k < A.length; k++) { sab += A[k] * B[k]; saa += A[k] * A[k]; sbb += B[k] * B[k]; } return sig(sab / Math.sqrt(saa * sbb)); };
+  out.corr = {}; for (const ax of ['x', 'z']) for (const [a, b] of [['r', 'l'], ['r', 'b'], ['l', 'b']]) out.corr[a + b + ax] = cor(a + ax, b + ax);
   return out;
 }
 
