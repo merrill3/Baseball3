@@ -1,0 +1,11 @@
+Real balls in play: 238347 (audit-cache-v2, 2024-2026, without Denver's home games); each with its batter's side
+
+  done onRun:0.9
+  done base x1
+  done onRun:1.1
+
+Sweep (every ball once, common random numbers; each lever alone). Base in-park hits real 0.2863, engine 0.2926 (gap +0.0064); TB real 0.3524, engine 0.3683 (gap +0.0158)
+  base gap by group, hits / TB: soft grounders +0.0006 / -0.0015; hard grounders +0.0011 / +0.0037; liners +0.0092 / +0.0170; bloops -0.0028 / -0.0027; other air balls -0.0017 / -0.0007
+  each line: the move from the base in the in-park gap (hits / TB), all balls, then by group (each group's part of the gap)
+  onRun:0.9      all -0.0040 / -0.0040 | soft gb -0.0033/-0.0033 hard gb -0.0006/-0.0006 liners -0.0001/-0.0001 bloops +0.0000/+0.0000 other -0.0000/-0.0000
+  onRun:1.1      all +0.0044 / +0.0044 | soft gb +0.0036/+0.0036 hard gb +0.0007/+0.0007 liners +0.0001/+0.0001 bloops +0.0000/+0.0000 other +0.0000/+0.0000

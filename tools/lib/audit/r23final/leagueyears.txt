@@ -1,0 +1,8 @@
+/root/b3-audit/v2
+  2024: AVG 0.243, OBP 0.312, SLG 0.399, K% 22.58, BB% 8.18 (unintentional 7.90), HR a team-game 1.122, PA a team-game 37.56
+  2025: AVG 0.245, OBP 0.315, SLG 0.404, K% 22.22, BB% 8.41 (unintentional 8.10), HR a team-game 1.163, PA a team-game 37.64
+  2026: AVG 0.244, OBP 0.318, SLG 0.400, K% 22.14, BB% 8.89 (unintentional 8.59), HR a team-game 1.148, PA a team-game 37.84
+/tmp/claude-0/s/764650169939/scratchpad/ecache
+  2027: AVG 0.242, OBP 0.315, SLG 0.401, K% 25.03, BB% 8.71 (unintentional 8.71), HR a team-game 1.189, PA a team-game 38.17
+  2028: AVG 0.243, OBP 0.315, SLG 0.402, K% 25.09, BB% 8.63 (unintentional 8.63), HR a team-game 1.173, PA a team-game 38.16
+  2029: AVG 0.244, OBP 0.319, SLG 0.404, K% 24.52, BB% 8.94 (unintentional 8.94), HR a team-game 1.171, PA a team-game 38.34
