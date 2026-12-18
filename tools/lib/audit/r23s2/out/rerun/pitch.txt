@@ -1,0 +1,446 @@
+pitch ladders: 2430 games (seed 1, 1 season), 730528 pitches, 609 pitcher-seasons; 0 log mismatches
+per-pitch columns: type, release_speed, perceived_speed, flight_ms, rpm, spin_efficiency, ivb, hb, release_height, release_side, extension, arm_angle, vaa, haa, swing, whiff, contact, exit_speed, launch_angle
+
+== Release and velocity (R2.1b) ==
+PASS  L1.velocity.fb_velo: fastball (FF SI FC) speed, per pitcher, mph
+        MLB    89.62 / 92.14 / 93.78 / 95.42 / 97.81  (n 843)
+        engine 88.35 / 91.15 / 92.87 / 94.34 / 96.58  (width 1x)  (n 601)
+PASS  L1.velocity.ff_velo: four-seam speed, per pitcher, mph
+        MLB    90.82 / 92.86 / 94.39 / 95.92 / 97.88  (n 749)
+        engine 89.15 / 92.07 / 93.35 / 94.57 / 96.9  (width 1.1x)  (n 425)
+PASS  L1.extension.extension: fastball extension, per pitcher, ft
+        MLB    5.77 / 6.2 / 6.48 / 6.72 / 7.16  (n 843)
+        engine 5.77 / 6.21 / 6.48 / 6.71 / 7.12  (width 0.97x)  (n 601)
+PASS  L1.arm_slot.arm_angle: arm angle, per pitcher, deg
+        MLB    16.86 / 31.31 / 38.78 / 45.45 / 55.23  (n 843)
+        engine 18.16 / 32.2 / 39.59 / 46.09 / 55.17  (width 0.96x)  (n 604)
+PASS  L1.arm_slot.release_z: fastball release height, per pitcher, ft
+        MLB    5.02 / 5.52 / 5.81 / 6.05 / 6.48  (n 843)
+        engine 4.95 / 5.56 / 5.84 / 6.07 / 6.35  (width 0.96x)  (n 601)
+PASS  L1.arm_slot.release_x: fastball release side (arm side +), per pitcher, ft
+        MLB    0.78 / 1.4 / 1.88 / 2.32 / 3.09  (n 843)
+        engine 0.72 / 1.4 / 1.85 / 2.35 / 2.98  (width 0.98x)  (n 601)
+MISS  P6.across.whiff.2025: whiff per swing (pts) per mph of primary fastball, across pitchers (G-VELO-engine)
+        MLB    0.856 [0.675, 1.055]
+        engine 1.148 [0.944, 1.358]  (n 253)
+MISS  P6.across.k.2025: K % (pts) per mph of primary fastball, across pitchers
+        MLB    0.936 [0.745, 1.132]
+        engine 1.293 [1.106, 1.512]  (n 253)
+PASS  P6.json velocity.2025.sd: SD of primary-fastball speed across pitchers, mph (out/P6.json)
+        MLB    2.413
+        engine 2.393  (n 253)
+PASS  P6.json velocity.2025.game_sd: game-to-game SD of a pitcher's fastball speed, mph (out/P6.json)
+        MLB    0.684
+        engine 0.679  (n 6473)
+PASS  P6.json perceived_speed.2025.per_ft: perceived mph per foot of extension, fastballs, across pitchers (out/P6.json)
+        MLB    1.676 [1.618, 1.73]
+        engine 1.714  (n 601)
+MISS  P6.sep.fe.whiff.2025: G-SEP: secondaries' whiff per swing per mph of the day's fastball, own speed held, within pitcher and type
+        MLB    0.017 [0.013, 0.022]
+        engine 0.01 [0.004, 0.016]  (n 247)
+
+== Movement by type (R2.1c, R2.1d) ==
+PASS  L1.movement.spd_FF: mean speed of FF, mph
+        MLB    90.82 / 92.86 / 94.39 / 95.92 / 97.88  (n 749)
+        engine 89.15 / 92.07 / 93.35 / 94.57 / 96.9  (width 1.1x)  (n 425)
+PASS  L1.movement.spin_FF: mean spin rate of FF, rpm
+        MLB    2055.13 / 2210.9 / 2293.74 / 2386.42 / 2535.71  (n 749)
+        engine 2078.7 / 2198.85 / 2283.49 / 2379.17 / 2521.46  (width 0.92x)  (n 425)
+PASS  L1.movement.ivb_FF: mean induced vertical break of FF, in
+        MLB    10.8 / 14.11 / 15.76 / 16.98 / 18.65  (n 749)
+        engine 11.44 / 13.73 / 15.36 / 16.86 / 18.92  (width 0.95x)  (n 425)
+PASS  L1.movement.hb_FF: mean arm-side horizontal break of FF, in
+        MLB    2.47 / 5.8 / 7.77 / 10.02 / 13.55  (n 749)
+        engine 1.77 / 5.57 / 7.87 / 9.78 / 12.97  (width 1.01x)  (n 425)
+PASS  L1.movement.vaa_FF: mean vertical approach angle of FF, deg
+        MLB    -5.48 / -5 / -4.72 / -4.43 / -3.99  (n 749)
+        engine -5.3 / -4.91 / -4.65 / -4.4 / -4.01  (width 0.87x)  (n 425)
+PASS  L1.movement.haa_FF: mean horizontal approach angle (sign flipped for left-handers) of FF (100+ pitc…
+        MLB    0.12 / 0.81 / 1.23 / 1.69 / 2.42  (n 749)
+        engine -0.44 / 0.35 / 0.96 / 1.55 / 2.49  (width 1.28x)  (n 425)
+PASS  L1.movement.spd_SI: mean speed of SI, mph
+        MLB    89.94 / 92.28 / 93.76 / 95.46 / 97.61  (n 551)
+        engine 89.5 / 91.76 / 93.03 / 94.3 / 96.39  (width 0.9x)  (n 280)
+PASS  L1.movement.spin_SI: mean spin rate of SI, rpm
+        MLB    1959.29 / 2094.39 / 2192.56 / 2292.06 / 2424.3  (n 551)
+        engine 1983.04 / 2095.8 / 2171.42 / 2260.95 / 2375.71  (width 0.84x)  (n 280)
+PASS  L1.movement.ivb_SI: mean induced vertical break of SI, in
+        MLB    2 / 6.1 / 8.58 / 11.05 / 14.24  (n 551)
+        engine 2.09 / 7.08 / 9.76 / 12.07 / 15.75  (width 1.12x)  (n 280)
+PASS  L1.movement.hb_SI: mean arm-side horizontal break of SI, in
+        MLB    10.9 / 13.87 / 15.23 / 16.39 / 17.81  (n 551)
+        engine 10.51 / 12.54 / 14.02 / 15.44 / 17.54  (width 1.02x)  (n 280)
+PASS  L1.movement.vaa_SI: mean vertical approach angle of SI, deg
+        MLB    -6.68 / -6.11 / -5.78 / -5.49 / -5.04  (n 551)
+        engine -6.86 / -6.35 / -6.07 / -5.8 / -5.36  (width 0.91x)  (n 280)
+MISS  L1.movement.haa_SI: mean horizontal approach angle (sign flipped for left-handers) of SI (100+ pitc…
+        MLB    -0.69 / -0.04 / 0.39 / 0.83 / 1.64  (n 551)
+        engine -1.49 / -0.64 / -0.11 / 0.41 / 1.14  (width 1.13x)  (n 280)
+PASS  L1.movement.spd_FC: mean speed of FC, mph
+        MLB    85.14 / 87.84 / 89.65 / 91.03 / 93.31  (n 335)
+        engine 84.39 / 87.51 / 88.67 / 89.8 / 92.06  (width 0.94x)  (n 145)
+PASS  L1.movement.spin_FC: mean spin rate of FC, rpm
+        MLB    2096.5 / 2259.88 / 2369.39 / 2494.97 / 2680.54  (n 334)
+        engine 2083.41 / 2274.51 / 2405.63 / 2496.21 / 2669.87  (width 1x)  (n 145)
+PASS  L1.movement.ivb_FC: mean induced vertical break of FC, in
+        MLB    3.71 / 6.56 / 8.19 / 9.83 / 12.18  (n 335)
+        engine 2.85 / 6.38 / 8.17 / 9.81 / 12.59  (width 1.15x)  (n 145)
+PASS  L1.movement.hb_FC: mean arm-side horizontal break of FC, in
+        MLB    -5.07 / -3.33 / -1.72 / -0.53 / 1.56  (n 335)
+        engine -5.1 / -2.96 / -1.66 / 0.04 / 1.87  (width 1.05x)  (n 145)
+PASS  L1.movement.vaa_FC: mean vertical approach angle of FC, deg
+        MLB    -7.42 / -6.62 / -6.04 / -5.53 / -4.89  (n 335)
+        engine -7.52 / -6.87 / -6.35 / -5.81 / -4.84  (width 1.06x)  (n 145)
+PASS  L1.movement.haa_FC: mean horizontal approach angle (sign flipped for left-handers) of FC (100+ pitc…
+        MLB    1.51 / 2.13 / 2.56 / 3.02 / 3.67  (n 335)
+        engine 1.08 / 2.07 / 2.51 / 3.02 / 3.75  (width 1.23x)  (n 145)
+PASS  L1.movement.spd_SL: mean speed of SL, mph
+        MLB    81.41 / 84.97 / 86.39 / 87.83 / 89.84  (n 516)
+        engine 81.13 / 83.74 / 85.55 / 87.34 / 89.85  (width 1.03x)  (n 406)
+PASS  L1.movement.spin_SL: mean spin rate of SL, rpm
+        MLB    2081.85 / 2293.59 / 2428.88 / 2570.89 / 2781.99  (n 516)
+        engine 2060.45 / 2270.58 / 2402.54 / 2530.97 / 2773.36  (width 1.02x)  (n 406)
+PASS  L1.movement.ivb_SL: mean induced vertical break of SL, in
+        MLB    -3.62 / -0.38 / 1.92 / 4.1 / 7.09  (n 516)
+        engine -3.07 / 0.04 / 2.02 / 4.05 / 6.79  (width 0.92x)  (n 406)
+PASS  L1.movement.hb_SL: mean arm-side horizontal break of SL, in
+        MLB    -9.22 / -5.57 / -3.82 / -2.36 / -0.64  (n 516)
+        engine -8.16 / -5.72 / -3.91 / -2.23 / 0.01  (width 0.95x)  (n 406)
+PASS  L1.movement.vaa_SL: mean vertical approach angle of SL, deg
+        MLB    -8.76 / -8.13 / -7.64 / -7.24 / -6.4  (n 516)
+        engine -9.28 / -8.54 / -8.02 / -7.48 / -6.54  (width 1.16x)  (n 406)
+PASS  L1.movement.haa_SL: mean horizontal approach angle (sign flipped for left-handers) of SL (100+ pitc…
+        MLB    1.59 / 2.4 / 2.92 / 3.45 / 4.43  (n 516)
+        engine 1.28 / 2.19 / 2.9 / 3.56 / 4.43  (width 1.11x)  (n 406)
+  --  L1.movement.spd_ST: mean speed of ST, mph
+        MLB    77.66 / 80.73 / 82.46 / 84.21 / 86.76  (n 313)
+        engine not built (the engine has no ST)
+  --  L1.movement.spin_ST: mean spin rate of ST, rpm
+        MLB    2179.94 / 2424.73 / 2566.78 / 2733.12 / 3000.09  (n 313)
+        engine not built (the engine has no ST)
+  --  L1.movement.ivb_ST: mean induced vertical break of ST, in
+        MLB    -4.56 / -1.32 / 0.82 / 3.1 / 6.38  (n 313)
+        engine not built (the engine has no ST)
+  --  L1.movement.hb_ST: mean arm-side horizontal break of ST, in
+        MLB    -17.42 / -15.21 / -13.58 / -11.94 / -8.58  (n 313)
+        engine not built (the engine has no ST)
+  --  L1.movement.vaa_ST: mean vertical approach angle of ST, deg
+        MLB    -9.02 / -8.29 / -7.76 / -7.33 / -6.68  (n 313)
+        engine not built (the engine has no ST)
+  --  L1.movement.haa_ST: mean horizontal approach angle (sign flipped for left-handers) of ST (100+ pitc…
+        MLB    2.96 / 3.52 / 4.11 / 4.6 / 5.49  (n 313)
+        engine not built (the engine has no ST)
+PASS  L1.movement.spd_CU: mean speed of CU, mph
+        MLB    73.66 / 77.7 / 79.82 / 81.67 / 84.77  (n 336)
+        engine 73.81 / 76.6 / 78.57 / 80.94 / 84.17  (width 0.93x)  (n 201)
+PASS  L1.movement.spin_CU: mean spin rate of CU, rpm
+        MLB    2182.5 / 2430.16 / 2582.02 / 2742 / 3059.74  (n 336)
+        engine 2098.67 / 2349.34 / 2540.62 / 2750.91 / 3007.91  (width 1.04x)  (n 201)
+PASS  L1.movement.ivb_CU: mean induced vertical break of CU, in
+        MLB    -16.71 / -13.22 / -10.19 / -7.51 / -3.38  (n 336)
+        engine -14.84 / -11.48 / -8.64 / -5.58 / -1.28  (width 1.02x)  (n 201)
+PASS  L1.movement.hb_CU: mean arm-side horizontal break of CU, in
+        MLB    -15.4 / -11.45 / -8.8 / -6.46 / -2.85  (n 336)
+        engine -16.18 / -12.58 / -9.77 / -7.72 / -3.56  (width 1.01x)  (n 201)
+MISS  L1.movement.vaa_CU: mean vertical approach angle of CU, deg
+        MLB    -11.01 / -10.35 / -9.76 / -9.17 / -8.43  (n 336)
+        engine -12.36 / -11.49 / -10.62 / -9.72 / -8.66  (width 1.44x)  (n 201)
+MISS  L1.movement.haa_CU: mean horizontal approach angle (sign flipped for left-handers) of CU (100+ pitc…
+        MLB    1.56 / 2.21 / 2.79 / 3.41 / 4.5  (n 336)
+        engine 1.65 / 3.24 / 3.88 / 4.75 / 5.9  (width 1.45x)  (n 201)
+PASS  L1.movement.spd_CH: mean speed of CH, mph
+        MLB    80.03 / 84.48 / 86.26 / 88.26 / 90.84  (n 506)
+        engine 78.95 / 82.69 / 85.32 / 87.08 / 90.25  (width 1.05x)  (n 235)
+PASS  L1.movement.spin_CH: mean spin rate of CH, rpm
+        MLB    1306.89 / 1581.66 / 1755.88 / 1977.65 / 2213.81  (n 505)
+        engine 1295.49 / 1560.76 / 1757.3 / 1972.71 / 2241.32  (width 1.04x)  (n 235)
+PASS  L1.movement.ivb_CH: mean induced vertical break of CH, in
+        MLB    -1.38 / 2.07 / 4.51 / 7.39 / 11.43  (n 506)
+        engine 0.03 / 3.69 / 5.97 / 8.16 / 11.52  (width 0.9x)  (n 235)
+PASS  L1.movement.hb_CH: mean arm-side horizontal break of CH, in
+        MLB    10.1 / 12.69 / 14.49 / 15.87 / 17.66  (n 506)
+        engine 10.13 / 12.22 / 13.78 / 15.25 / 17.5  (width 0.98x)  (n 235)
+PASS  L1.movement.vaa_CH: mean vertical approach angle of CH, deg
+        MLB    -8.3 / -7.72 / -7.34 / -7.02 / -6.54  (n 506)
+        engine -8.4 / -7.86 / -7.52 / -7.16 / -6.79  (width 0.92x)  (n 235)
+PASS  L1.movement.haa_CH: mean horizontal approach angle (sign flipped for left-handers) of CH (100+ pitc…
+        MLB    -0.81 / -0.13 / 0.32 / 0.82 / 1.6  (n 506)
+        engine -1.53 / -0.53 / -0.06 / 0.53 / 1.3  (width 1.18x)  (n 235)
+
+== Mastery: the per-pitcher spread of a type's break (R2.1c) ==
+PASS  L1.mastery.FF_v_sd: FF induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    1.641  (n 499)
+        engine 1.679  (n 425)
+PASS  L1.mastery.FF_h_sd: FF arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    2.666  (n 499)
+        engine 2.525  (n 425)
+PASS  L1.mastery.SI_v_sd: SI induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    2.532  (n 296)
+        engine 2.47  (n 280)
+PASS  L1.mastery.SI_h_sd: SI arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    1.683  (n 296)
+        engine 1.618  (n 280)
+PASS  L1.mastery.FC_v_sd: FC induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    2.851  (n 169)
+        engine 2.906  (n 145)
+PASS  L1.mastery.FC_h_sd: FC arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    1.828  (n 169)
+        engine 1.762  (n 145)
+PASS  L1.mastery.SL_v_sd: SL induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    3.07  (n 299)
+        engine 2.954  (n 406)
+PASS  L1.mastery.SL_h_sd: SL arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    2.567  (n 299)
+        engine 2.451  (n 406)
+  --  L1.mastery.ST_v_sd: ST break SD across pitchers (MLB: residual SD)
+        MLB    2.899  (n 174)
+        engine not built (the engine has no ST)
+  --  L1.mastery.ST_h_sd: ST break SD across pitchers (MLB: residual SD)
+        MLB    2.482  (n 174)
+        engine not built (the engine has no ST)
+PASS  L1.mastery.CU_v_sd: CU induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    3.578  (n 190)
+        engine 3.338  (n 201)
+PASS  L1.mastery.CU_h_sd: CU arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    2.968  (n 190)
+        engine 2.868  (n 201)
+PASS  L1.mastery.CH_v_sd: CH induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    2.933  (n 226)
+        engine 2.526  (n 235)
+PASS  L1.mastery.CH_h_sd: CH arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    2.088  (n 226)
+        engine 2.12  (n 235)
+PASS  L1.mastery.FS_v_sd: FS induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    2.568  (n 75)
+        engine 2.762  (n 61)
+PASS  L1.mastery.FS_h_sd: FS arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)
+        MLB    2.377  (n 75)
+        engine 2.479  (n 61)
+
+== Slot and air (R2.1c) ==
+PASS  P3 ff_ride: four-seam induced vertical break against arm angle, r, per pitcher (docs/overhaul/briefs/P3.md; not in the ledger)
+        MLB    0.72 [0.62, 0.8]
+        engine 0.681  (n 425)
+PASS  L1.air.pitch_break_ratio: break magnitude at the thinnest-air park (5310 ft, density 0.844) over the same pitchers elsewhere
+        MLB    0.804 [0.797, 0.813] at Coors (0.82); scaled here 0.83 [0.824, 0.838]  (n 14120)
+        engine 0.835  (n 830)
+
+== Approach angle and ride (R2.1d) ==
+PASS  X3 FF_whiff_steep: four-seamers up, steep VAA (height-controlled): whiff per swing, % (docs/overhaul/briefs/X3.md; not in the ledger)
+        MLB    23.1
+        engine 18.596  (n 12890)
+PASS  X3 FF_whiff_middle: four-seamers up, middle VAA (height-controlled): whiff per swing, % (docs/overhaul/briefs/X3.md; not in the ledger)
+        MLB    29.5
+        engine 24.038  (n 13745)
+PASS  X3 FF_whiff_flat: four-seamers up, flat VAA (height-controlled): whiff per swing, % (docs/overhaul/briefs/X3.md; not in the ledger)
+        MLB    32.8
+        engine 31.221  (n 15118)
+MISS  X3 FF_whiff_gap: four-seamers up: flat minus steep, points
+        MLB    9.7
+        engine 12.625  (n 28008)
+MISS  X3 FF_popup_steep: four-seamers up, steep VAA (height-controlled): pop-ups per ball in play, % (docs/overhaul/briefs/X3.md; not in the ledger)
+        MLB    10.8
+        engine 14.87  (n 4936)
+MISS  X3 FF_popup_middle: four-seamers up, middle VAA (height-controlled): pop-ups per ball in play, % (docs/overhaul/briefs/X3.md; not in the ledger)
+        MLB    12.9
+        engine 16.818  (n 4638)
+PASS  X3 FF_popup_flat: four-seamers up, flat VAA (height-controlled): pop-ups per ball in play, % (docs/overhaul/briefs/X3.md; not in the ledger)
+        MLB    14.5
+        engine 17.752  (n 4360)
+PASS  X3 FF_popup_gap: four-seamers up: flat minus steep, points
+        MLB    3.7
+        engine 2.882  (n 9296)
+PASS  X3 SI_whiff_steep: sinkers down, steep VAA (height-controlled): whiff per swing, % (docs/overhaul/briefs/X3.md; not in the ledger)
+        MLB    18.7
+        engine 18.46  (n 10054)
+MISS  X3 SI_whiff_middle: sinkers down, middle VAA (height-controlled): whiff per swing, % (docs/overhaul/briefs/X3.md; not in the ledger)
+        MLB    13.3
+        engine 16.876  (n 9789)
+PASS  X3 SI_whiff_flat: sinkers down, flat VAA (height-controlled): whiff per swing, % (docs/overhaul/briefs/X3.md; not in the ledger)
+        MLB    13.8
+        engine 14.986  (n 9429)
+MISS  X3 SI_whiff_gap: sinkers down: flat minus steep, points
+        MLB    -4.9
+        engine -3.475  (n 19483)
+MISS  X3 SI_popup_steep: sinkers down, steep VAA (height-controlled): pop-ups per ball in play, % (docs/overhaul/briefs/X3.md; not in the ledger)
+        MLB    1.3
+        engine 8.414  (n 3708)
+MISS  X3 SI_popup_middle: sinkers down, middle VAA (height-controlled): pop-ups per ball in play, % (docs/overhaul/briefs/X3.md; not in the ledger)
+        MLB    1.5
+        engine 9.923  (n 3769)
+MISS  X3 SI_popup_flat: sinkers down, flat VAA (height-controlled): pop-ups per ball in play, % (docs/overhaul/briefs/X3.md; not in the ledger)
+        MLB    2.6
+        engine 10.777  (n 3591)
+MISS  X3 SI_popup_gap: sinkers down: flat minus steep, points
+        MLB    1.3
+        engine 2.363  (n 7299)
+PASS  L1.shape.gb: ground balls per batted ball against (GB %, under 10 deg), per pitcher-season with 100+ balls in play, %
+        MLB    32.22 / 37.85 / 41.97 / 46.9 / 56.27  (n 843)
+        engine 33.54 / 40.29 / 45.63 / 51.96 / 60.59  (width 1.12x)  (n 498)
+MISS  L1.launch.popup: pop-ups (over 50 deg) per ball in play, per batter-season with 100+, %
+        MLB    2.98 / 5.07 / 6.94 / 9.08 / 12.5  (n 1107)
+        engine 6.77 / 10 / 12.97 / 15.66 / 20.05  (width 1.39x)  (n 362)
+
+== Pitch-to-pitch scatter and each pitcher's spin efficiency (R2.1f; MLB 2025 from tools/lib/audit/r21f-targets.json) ==
+PASS  R21f.scatter.FF_v: FF induced vertical break SD within pitcher-season, in (corr: MLB -0.037, engine -0.053)
+        MLB    1.688  (n 597)
+        engine 1.682  (n 430)
+PASS  R21f.scatter.FF_h: FF arm-side break SD within pitcher-season, in
+        MLB    2.117  (n 597)
+        engine 2.132  (n 430)
+PASS  R21f.scatter.SI_v: SI induced vertical break SD within pitcher-season, in (corr: MLB -0.115, engine -0.113)
+        MLB    2.118  (n 390)
+        engine 2.15  (n 288)
+PASS  R21f.scatter.SI_h: SI arm-side break SD within pitcher-season, in
+        MLB    2.029  (n 390)
+        engine 2.073  (n 288)
+PASS  R21f.scatter.FC_v: FC induced vertical break SD within pitcher-season, in (corr: MLB 0.344, engine 0.34)
+        MLB    2.322  (n 224)
+        engine 2.404  (n 155)
+PASS  R21f.scatter.FC_h: FC arm-side break SD within pitcher-season, in
+        MLB    2.169  (n 224)
+        engine 2.228  (n 155)
+PASS  R21f.scatter.SL_v: SL induced vertical break SD within pitcher-season, in (corr: MLB 0.224, engine 0.223)
+        MLB    2.451  (n 397)
+        engine 2.476  (n 430)
+PASS  R21f.scatter.SL_h: SL arm-side break SD within pitcher-season, in
+        MLB    2.116  (n 397)
+        engine 2.13  (n 430)
+PASS  R21f.scatter.CU_v: CU induced vertical break SD within pitcher-season, in (corr: MLB 0.086, engine 0.076)
+        MLB    2.229  (n 254)
+        engine 2.272  (n 233)
+PASS  R21f.scatter.CU_h: CU arm-side break SD within pitcher-season, in
+        MLB    2.33  (n 254)
+        engine 2.367  (n 233)
+PASS  R21f.scatter.CH_v: CH induced vertical break SD within pitcher-season, in (corr: MLB -0.086, engine -0.102)
+        MLB    2.623  (n 308)
+        engine 2.666  (n 264)
+PASS  R21f.scatter.CH_h: CH arm-side break SD within pitcher-season, in
+        MLB    2.384  (n 308)
+        engine 2.378  (n 264)
+PASS  R21f.scatter.FS_v: FS induced vertical break SD within pitcher-season, in (corr: MLB 0.038, engine 0.041)
+        MLB    3.104  (n 95)
+        engine 3.013  (n 62)
+PASS  R21f.scatter.FS_h: FS arm-side break SD within pitcher-season, in
+        MLB    2.956  (n 95)
+        engine 2.917  (n 62)
+PASS  R21f.eff.FF: FF spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)
+        MLB    72.67 / 84.8 / 91.3 / 95.8 / 99.1  (n 652)
+        engine 74.42 / 85.31 / 91.42 / 95.67 / 99.5  (width 0.95x)  (n 425)
+MISS  R21f.eff_link.FF_v: FF induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    0.105  (n 499)
+        engine 0.044  (n 425)
+PASS  R21f.eff_link.FF_h: FF arm-side break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    0.253  (n 499)
+        engine 0.253  (n 425)
+PASS  R21f.eff.SI: SI spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)
+        MLB    69.29 / 79.78 / 86.75 / 92.8 / 98  (n 480)
+        engine 69.85 / 79.91 / 87.24 / 93.4 / 97.82  (width 0.97x)  (n 280)
+PASS  R21f.eff_link.SI_v: SI induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    0.162  (n 296)
+        engine 0.155  (n 280)
+MISS  R21f.eff_link.SI_h: SI arm-side break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    0.09  (n 296)
+        engine 0.058  (n 280)
+PASS  R21f.eff.FC: FC spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)
+        MLB    24.28 / 37.65 / 46.7 / 55.4 / 66.63  (n 295)
+        engine 22.74 / 37.7 / 46.43 / 54.64 / 65.73  (width 1.02x)  (n 145)
+PASS  R21f.eff_link.FC_v: FC induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    0.181  (n 169)
+        engine 0.172  (n 145)
+MISS  R21f.eff_link.FC_h: FC arm-side break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    0.024  (n 169)
+        engine 0.016  (n 145)
+PASS  R21f.eff.SL: SL spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)
+        MLB    15.81 / 23.53 / 31.3 / 39.18 / 50.2  (n 482)
+        engine 15.56 / 23.48 / 32.73 / 39.8 / 50  (width 1x)  (n 406)
+PASS  R21f.eff_link.SL_v: SL induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    0.051  (n 299)
+        engine 0.054  (n 406)
+PASS  R21f.eff_link.SL_h: SL arm-side break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    -0.111  (n 299)
+        engine -0.101  (n 406)
+PASS  R21f.eff.CU: CU spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)
+        MLB    41.7 / 61.4 / 72.6 / 82.18 / 93.5  (n 326)
+        engine 41.55 / 60.91 / 72.42 / 83.47 / 95.1  (width 1.03x)  (n 201)
+MISS  R21f.eff_link.CU_v: CU induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    -0.174  (n 190)
+        engine -0.13  (n 201)
+PASS  R21f.eff_link.CU_h: CU arm-side break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    -0.058  (n 190)
+        engine -0.048  (n 201)
+PASS  R21f.eff.CH: CH spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)
+        MLB    68.72 / 83.1 / 91.1 / 96.5 / 99.1  (n 437)
+        engine 71.72 / 83.88 / 91.16 / 96.23 / 98.51  (width 0.88x)  (n 235)
+PASS  R21f.eff_link.CH_v: CH induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    0.164  (n 226)
+        engine 0.13  (n 235)
+PASS  R21f.eff_link.CH_h: CH arm-side break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    0.106  (n 226)
+        engine 0.08  (n 235)
+PASS  R21f.eff.FS: FS spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)
+        MLB    65.5 / 77.83 / 86.05 / 91.95 / 96.95  (n 128)
+        engine 71.69 / 76.61 / 82.94 / 90.89 / 95.08  (width 0.74x)  (n 61)
+MISS  R21f.eff_link.FS_v: FS induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    0.111  (n 75)
+        engine 0.15  (n 61)
+PASS  R21f.eff_link.FS_h: FS arm-side break per point of efficiency (rpm held), in, across pitcher-seasons
+        MLB    0.091  (n 75)
+        engine 0.084  (n 61)
+PASS  R21f.halves.FF: FF scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.544)
+        MLB    0.657  (n 357)
+        engine 0.762  (n 396)
+PASS  R21f.halves.SI: SI scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.594)
+        MLB    0.754  (n 195)
+        engine 0.687  (n 228)
+PASS  R21f.halves.FC: FC scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.804)
+        MLB    0.828  (n 90)
+        engine 0.916  (n 119)
+PASS  R21f.halves.SL: SL scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.888)
+        MLB    0.912  (n 191)
+        engine 0.909  (n 333)
+PASS  R21f.halves.CU: CU scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.828)
+        MLB    0.843  (n 110)
+        engine 0.888  (n 127)
+PASS  R21f.halves.CH: CH scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.847)
+        MLB    0.887  (n 131)
+        engine 0.776  (n 154)
+PASS  R21f.halves.FS: FS scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.821)
+        MLB    0.905  (n 43)
+        engine 0.91  (n 52)
+PASS  R21f.hanger.all: every type: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 1.096)
+        MLB    1.225 [0.953, 1.503]
+        engine 1.218 [0.952, 1.444]  (n 1409)
+PASS  R21f.hanger.FF: FF: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 1.855)
+        MLB    1.649 [1.182, 2.076]
+        engine 1.745 [1.295, 2.161]  (n 396)
+PASS  R21f.hanger.SI: SI: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 0.942)
+        MLB    1.269 [0.656, 1.81]
+        engine 0.962 [0.382, 1.506]  (n 228)
+MISS  R21f.hanger.FC: FC: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw -0.122)
+        MLB    0.177 [-0.766, 1.221]
+        engine 1.222 [0.591, 1.866]  (n 119)
+PASS  R21f.hanger.SL: SL: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 0.51)
+        MLB    0.328 [-0.345, 1.012]
+        engine 0.587 [0.139, 1.013]  (n 333)
+PASS  R21f.hanger.CU: CU: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 0.848)
+        MLB    0.991 [0.099, 1.95]
+        engine 0.955 [0.189, 1.86]  (n 127)
+PASS  R21f.hanger.CH: CH: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 0.795)
+        MLB    1.43 [0.526, 2.359]
+        engine 1.794 [1.125, 2.54]  (n 154)
+PASS  R21f.hanger.FS: FS: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw -0.298)
+        MLB    -0.212 [-2.198, 1.605]
+        engine 0.479 [-0.469, 1.337]  (n 52)
+
+== G-SOFT: each pitcher's exit-speed residual (R2.3b; P5's definition on the engine's own pitch log, tools/lib/audit/gsoft.js; MLB 2025 re-read from out/P5.json) ==
+MISS  P5.ev_D.sb: G-SOFT: split-half SB of the exit-speed residual (full model D), pitcher-seasons with 250+ batters faced, 30+ balls in play each half (engine: 1 season pooled)
+        MLB    0.269 [0.044, 0.432]  (n 289)
+        engine -0.194 [-0.546, 0.061]  (n 253)
+MISS  P5.ev_D.sd_true: G-SOFT: true SD of that residual (halves' covariance), mph (engine: 1 season pooled)
+        MLB    0.51  (n 289)
+        engine 0  (n 253)
+
+110 pass, 24 miss, 8 not built
+four-seam flight time, ms (5/25/50/75/95): 386 / 396 / 402 / 409 / 423; perceived speed, mph: 88.81 / 91.69 / 93.27 / 94.81 / 97.29
+(75 s)

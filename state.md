@@ -3374,6 +3374,76 @@ Reach per type fitted on seeds 1–2 (two points, `tools/lib/audit/r23s2/fit.js`
 
 **Hand-off:** R2.3s2 stopped on `claude/r23s2-reach`; nothing ships (the engine plays as the base; the reach read is in `pitch.js`, inert). Every number in the pre-set rule passes on the candidate, but the tag-up test fails from `ldLean`'s hook form, which is n1's mechanism. For the architect: fix the lean's return time (or narrow where it applies), rule on the ledger reading (eight sub-parts of the listed rolls) and the pop-up rise, look at why `LD DP` doesn't move, then re-run the candidate (`B3_TWEAK=tools/lib/audit/r23s2/tweaks/candidate.js`, or set its values into `tune.js` as in `82afec7`) and the browser checks. Nothing merged.
 
+### Re-run (the architect's ruling: no `ldLean`; Dec 18, 2026; merged up to `676228e`): STOPPED again, nothing shipped. HR on seed 3 reads 1.223, over 1.21
+**The ruling (relayed from hj):** drop `ldLean` from the candidate (n1's hook in `ball.js` stays untouched and off); the ledger's allowed list names groups, so a class inside `roll.K`, `roll.PU`, `roll.GB`, `roll.LD` or `roll.FB` counts as named; the pre-set rule otherwise unchanged, HR 1.07–1.21 on every seed included. Re-run on seeds 1–3 with every gate, the tag-up test as it is.
+
+#### Defaults that shape scope
+- **Ship nothing puts the engine back exactly as it was at `8a4bfa0`** (`tune.js` and `bridge.test.js` checked out from it; the reach read in `pitch.js` stays, inert). The re-run point lives in commit `afb5e7c` (values in `tune.js`) and in `tools/lib/audit/r23s2/tweaks/rerun.js`. *Option not taken:* keep the three fielding settings alone (the ruling ships all or nothing).
+- **Groups read as their rolls' own** (Claude's reading of "the allowed list names groups"): `group.PU` sits inside `roll.PU`, `group.softGB` / `group.hardGB` inside `roll.GB`, as the classes do. Read by name they would be three unnamed parts over 0.05 (a second stop). *Option not taken:* count them as unnamed.
+- **The "before" for pop-ups by pitch type is a fresh engine cache** on the re-run head with `tweaks/base.js` (no reach, `grassOn` off, `pivot` 0.45: the starting head's engine), 3 seasons on seed 1 like the ledger's; it reproduces the ledger's before total (2.669). Counted by the new `popups.js`.
+- **Whiffs by type re-measured on the re-run point** (seeds 1–3, `fit.js --tag=rr`), not carried over from the first run.
+
+#### The closest point (the re-run point): every part of the rule passes except HR on seed 3
+Reach FF **1.039**, SI **1.303**, FC **1.083**, SL **1.010**, CU **1.052**, CH **1.022**, FS **0.951**; `grassOn` 0.60, `grassFrom` 150, `pivot` 0.65; no `ldLean`; no hold.
+
+| part of the rule | before (starting head) | re-run | needed |
+|---|---|---|---|
+| whiffs a swing, seeds 1–3: FF / SI / FC / SL / CU / CH / FS | (s1 248: SI about 22) | 21.86 / 13.14 / 22.72 / 33.11 / 31.89 / 31.62 / 34.39 | MLB 21.9 / 13.7 / 22.9 / 32.8 / 31.8 / 31.1 / 34.5 ± 1.0 (largest gaps SI −0.56, CH +0.52): pass |
+| K % seeds 1 / 2 / 3 (mean) | 24.89 / 24.82 / 24.98 (24.90) | 22.66 / 22.62 / 22.28 (**22.52**) | 22.0–23.0: pass |
+| GIDP a team-game (ledger `GB DP`) | 0.823 | **0.683** | 0.62–0.70: pass |
+| liner doubles (ledger `LD 2B`) | 1.125 | **1.012** | 1.031 ± 0.05: pass |
+| runs seeds 1 / 2 / 3 | 4.37 / 4.55 / 4.41 | **4.56 / 4.52 / 4.65** | 4.3–4.7 each: pass |
+| HR seeds 1 / 2 / 3 (mean) | 1.16 / 1.18 / 1.14 (1.161) | 1.209 / 1.199 / **1.223** (1.210) | 1.07–1.21 each: **miss on seed 3 by 0.013** |
+| ledger parts over 0.05 outside the list | | none (below) | none: pass |
+
+**Why HR, as far as I can see (not traced):** the saved swings add fly balls as well as pop-ups (`roll.FB|sum` +0.063, `class.FB_HR|rate` +0.053 runs), so HR rises about 0.05 a seed on average; seed 3 started lowest (1.14) and rose most (+0.08). Without `ldLean` the runs went up a little (4.51 → 4.58 mean), but HR barely moved (1.198 → 1.210), so HR isn't the lean's. The reach fit doesn't aim at HR (the next fit step from this point only nudges SI to 1.284 and CH to 1.036), so bringing seed 3 under 1.21 needs a lever outside this packet's one.
+
+**The ledger, every part over 0.05 runs a team-game (before → re-run move), with the roll it sits in:** `class.K|rate` +0.227 (roll.K), `roll.K|sum` +0.205, `total|rate` +0.175, `roll.PU|sum` −0.174, `class.PU_out|rate` −0.170 (roll.PU), `total|count` −0.166, `roll.PU|rate` −0.165, `group.PU|count` −0.156 (roll.PU), `total|conversion` +0.148, `total|gap` +0.143, `class.GB_out|rate` −0.131 (roll.GB), `class.GB_DP|rate` +0.113 (roll.GB), `roll.GB|rate` +0.110, `class.GB_1B|rate` +0.102 (roll.GB), `group.softGB|conversion` +0.092 (roll.GB), `roll.GB|sum` +0.087, `class.LD_2B|rate` −0.084 (roll.LD), `group.hardGB|conversion` +0.079 (roll.GB), `roll.FB|sum` +0.063, `roll.FB|rate` +0.060, `class.FB_HR|rate` +0.053 (roll.FB), `group.LD|conversion` −0.051. Nothing outside the list. `LD DP` still barely moves (0.003 → 0.001 [0.052]); with `ldLean` off that's expected.
+
+**Pop-up outs by pitch type** (a team-game, 3 seasons on seed 1; in brackets pop-ups per 100 balls in play on the type; MLB from cache v2):
+
+| type | MLB | before | re-run |
+|---|---|---|---|
+| FF | 0.684 (9.2) | 0.816 (10.0) | 0.920 (10.9) |
+| SI | 0.200 (4.1) | 0.172 (3.9) | **0.538 (10.4)** |
+| FC | 0.180 (8.7) | 0.291 (12.4) | 0.372 (15.1) |
+| SL | 0.251 (7.4) | 0.682 (13.9) | 0.716 (14.6) |
+| CU | 0.069 (5.2) | 0.345 (20.1) | 0.373 (20.8) |
+| CH | 0.163 (5.6) | 0.268 (11.8) | 0.279 (12.2) |
+| FS | 0.041 (5.0) | 0.095 (11.1) | 0.078 (9.5) |
+| other | 0.216 (9.0) | 0 | 0 |
+| all | 1.804 | 2.669 | 3.276 |
+
+The rise (+0.61) is mostly the sinker's (+0.37, its pop-up rate nearly triples, now 2.5× MLB's), then the four-seamer (+0.10) and cutter (+0.08), in the order of their reach. The breaking balls were already 2–4× MLB's pop-up rate before this packet (CU 20 per 100 against 5.2), so the engine's pop-up excess is older than the reach; the reach adds to it where it saves the most swings.
+
+**The rest the rule asks to report (before → re-run):**
+- **Whiffs by count** (batter ladder seed 1, medians; all pass both times): ahead 24.43 → 22.12 [21.92], even 26.58 → 24.35 [25.20], behind 28.94 → 27.04 [27.13], two strikes 25.59 → 23.80 [24.35].
+- **Starters:** innings a start 5.24 / 5.21 / 5.18 → 5.28 / 5.26 / 5.16; pitches a start 87.3 / 87.5 / 87.2 → 87.4 / 87.3 / 87.0. Pitches a PA 3.963 → 3.903.
+- **.300 hitters** (both leagues, seeds 1 / 2 / 3): 5 / 7 / 8 → 5 / 7 / 8.
+- **Doubles** a team-game 1.622 → 1.519; AVG .242 / .246 / .241 → .245 / .246 / .249; errors 0.499 → 0.540.
+
+#### Gates
+- `test.js` with the re-run point: **all tests passed (295)**, the tag-up test included (as it is). On the pushed head (nothing shipped): **all tests passed (295)**.
+- `gametest.js 1000 7` with the re-run point: all checks passed, checksum `180c5079`. On the pushed head: all checks passed, checksum **405e6d40** (the base's).
+- `seasontest` seeds 1–3: all checks passed, **58 / 60 / 57 s** (four jobs at once). Under 90 s.
+- `batladder --links=both` seed 1: 72 / 30 / 5 → 72 / 30 / 5. `pitchladder` seed 1: 109 / 25 / 8 → 110 / 24 / 8.
+- `driftcheck.js` (the rebased before, `--skip-time`, with the ledger): 89 unnamed moves; nothing ships, so they're explained below for the architect rather than named. Browser checks are the architect's.
+
+#### Moved (on the re-run point; nothing on the pushed head)
+- **The fit's own:** K % 24.90 → 22.52; whiffs by type and by count (above); `R2.3b vision.whiff.*` lower tails (`m.high` p5 19.51 → 17.15); `discipline.chase.*` p50 down 0.5–0.6, `take_value` p5 1.48 → 1.35; `L1.contact.whiff` p5 17.21 → 15.72; `league.pitches_per_pa` 3.963 → 3.903. **Miss → pass:** `X3 SI_whiff_steep` 29.5 → 18.5 [18.7], `SI_whiff_flat` 24.7 → 15.0 [13.8]; `L1.raw_power.twoStrike.whiff` −6.78 → −6.13 [−5.92] (fewer two-strike whiffs); `L1.raw_power.barrelCost.ev` 0.738 → 0.715 and links off 0.735 → 0.706 (more weak contact in the pool lowers the barrel's cost read); `G-SQ residual` 0.36 → 0.44 and `G-SQ worth` 5.21 → 3.86. **Pass → miss:** `SI_whiff_gap` −4.78 → −3.48 [−4.9] (both rows fell, the flat one less); `P6.sep.fe.whiff.2025` 0.016 → 0.010 [0.013, 0.022] (fewer whiffs flatten the secondaries' whiff-per-mph slope).
+- **Launch tails (the saved swings):** pass → miss `R2.2d2 la.over50` 10.91 → 12.77 [10.4], `la.p90` 52.4 → 59.0 [51], `L1.launch.vwe_sd` p50 28.7 → 31.2 [27.6], `B1.json sweet` p50 34.4 → 32.7 [35.8], `B1.json gb` p50 46.0 → 46.7 [41.7] (each was near MLB's edge); `L1.launch.popup` p50 10.6 → 12.5; `X3 SI_popup_*` (`SI_popup_flat` 3.0 → 10.8 [2.6], pass → miss); `X3 FF_popup_middle` 15.0 → 16.8 [12.9] pass → miss and `FF_popup_gap` 0.76 → 2.88 [3.7] miss → pass (the four-seamer's middle and flat rows rose unevenly). Ledger pop-ups as above.
+- **Pitch ladder, the rest:** miss → pass `R21f.hanger.FF` 1.16 → 1.75 [1.65], `R21f.halves.CU`, `R21f.eff_link.CH_h`, `R21f.eff_link.FS_h`; pass → miss `R21f.hanger.FC` 1.12 → 1.22 [−0.77, 1.22] (just over the edge: the cutter's contact rose after the sinker's) and `R21f.eff_link.CU_v` −0.138 → −0.130 [−0.174] (small, likely noise at the edge).
+- **The fielding settings:** `league.doubles` 1.622 → 1.519 and ledger `LD 2B` (`grassOn`); ledger `GB DP` (`pivot`); `league.errors` 0.499 → 0.540.
+- **`gametest` checksum** 405e6d40 → 180c5079 (re-run point only).
+
+#### Tests changed
+- `tools/tests/bridge.test.js` (in `afb5e7c` only; set back on the pushed head): the pin deletes `TYPE[t].reach`, as in the first run (before 88.3 against the pinned 88.2 with the reach on; after passes; the pin's own convention). `ball.test.js` and `manager.test.js` are untouched: with `ldLean` off both pass as they are.
+
+#### Tools
+`popups.js` (pop-up outs by pitch type from engine caches), `tweaks/rerun.js` (the re-run point), `tweaks/base.js` (the starting head's engine). Outputs: `out/rerun/` (run files), `out/drift-rerun.json`, `out/popups.json`, `out/fit-rr-s1..3.json`.
+
+**Hand-off (re-run):** stopped again on `claude/r23s2-reach`; nothing ships, the engine is back at `8a4bfa0`'s. Without `ldLean` every gate passes and every part of the rule passes except HR on seed 3 (1.223 against 1.21; mean 1.210). For the architect: decide whether HR needs its own lever (or a ruling on the band) before this point ships as it stands (`B3_TWEAK=tools/lib/audit/r23s2/tweaks/rerun.js`, or `tune.js` as in `afb5e7c`), and look at the pop-ups: the sinker's triple, and the breaking balls were already 2–4× MLB's before this packet. Browser checks are the architect's. Nothing merged.
+
 ## 263. The architect's reading of j3a round 1; round 2 sent (Dec 18, 2026; `claude/r23j3a-depth` not merged yet)
 - **Round 1 (259):** all four mechanisms built and off (checksum 893d326b, `test.js` 290). The fitted point lands MLB's shape: opposite share by depth fifth 69.7 / 42.6 / 23.7 / 11.4 / 2.8 [77 / 51 / 30 / 13.5 / 4.9]; opposite fly balls 35.3 %, with HR 5.9 % [5.0 ± 2.5] and 100+ mph 5.5 % [8.0]; mean LA 13.6; whiff slope +0.31 an inch [+0.35]. **But the level is lost:** runs 2.57 and HR 0.48 with no hold, K 29.1 %, and no named hold can bring it back. Lift's slope 0.0.
 - **Cause (the packet's, accepted):** `depthLoss` was fitted on fly balls but softens all contact as a level (−1.29 runs alone). `devRead` raises the league's unread level instead of only spreading it. Both are form problems, not lever problems, so they are fixed by changing the form, not by adding a hold.

@@ -37,3 +37,6 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | C | s2's drift "before" is `base-r23.json`'s bands with values from a run on the starting head (`r23s2/rebase.js`) | compare against `base-r23.json` (predates s3 and m) | state 257 | |
 | Dec 18 | S | s2 ran the full after gates on the candidate after the tag-up stop showed, so the rest of the rule is read | end at the failing test | state 257 | |
 | Dec 18 | C | s2's reach fit stopped at two points (p1 within 0.38 of MLB on every type, seeds 1–3) | a third point | state 257 | |
+| Dec 18 | S | s2 re-run stopped on HR seed 3 (1.223); ship nothing puts `tune.js` back at `8a4bfa0`, the re-run point kept as `r23s2/tweaks/rerun.js` | keep the fielding settings alone | state 257 Re-run | |
+| Dec 18 | C | s2 re-run reads `group.PU`, `group.softGB`, `group.hardGB` as their rolls' own, like the classes | count them as unnamed (a second stop) | state 257 Re-run | |
+| Dec 18 | C | s2's pop-ups-by-type "before" is a fresh engine cache with `r23s2/tweaks/base.js` (3 seasons, seed 1) | none on file | state 257 Re-run | |
