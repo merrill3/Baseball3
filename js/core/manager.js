@@ -95,74 +95,60 @@
     // even and works the corners, an attacker more and toward the middle), else off the plate (low for pitches that sink or break;
     // with two strikes sometimes buried well off it).
     pitch: function (d, g) {
-      const a = aimPitch(d, g), o = C().pitch.typeSpot && C().pitch.typeSpot[a.type];
-      if (!o) return a;
-      // Location by type (R2.3k4, docs/overhaul/phase2-r23.md 6.3 item 3d): each type's target moves by typeSpot[type] = { x, z }
-      // feet, x toward the pitcher's glove side, z up, on the targets in the zone and off the plate alike, so breaking balls sit
-      // down and glove-side of the fastball's spot as MLB's do (cache v2 2024-26: each type's mean plate spot less the same
-      // pitcher-season's four-seamer's, mirrored by hand; tools/lib/audit/r23k4/). No random draw: the game's stream is unchanged.
-      const glove = B3.pitch.who(g).throws === 'L' ? -1 : 1; // a right-hander's glove side is +x (the catcher's view)
-      return { type: a.type, x: a.x + glove * o.x, z: a.z + o.z };
-    }
-  };
+      const P = C().pitch, r = g.rng, Z = B3.data.ZONE;
+      const pit = g.teams[d.side].inp[d.pitcher].pit;
+      const w = d.pitches.map((t) => {
+        let x = (P.use[t] || 1) * B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t])); // by its movement (Session 30: per type; Session 34: below and above average; R2.1c: q, was the grade; R2.1d: as the hooks read it at the norm's release and the mean park, his own draws in)
+        if (fast(t) && d.balls - d.strikes >= 2) x *= P.behind;
+        if (d.strikes === 2 && t === pit.putAway) x *= P.putAway;
+        return x;
+      });
+      const type = d.pitches[r.weighted(w)];
+      // Aim (Session 16): a nibbler throws fewer strikes when ahead or even, an attacker more; with three balls both aim as
+      // Balanced does (MLB 2024-2025: the zone % a pitcher's walks don't explain shows up ahead and even, not with three balls).
+      // From R2.3m aim is continuous, from the hidden Zone Intent (B3.ratings, RATE.zoneK): aim -1 / 0 / 1 play exactly as the old
+      // Nibbler / Balanced / Attacker, with straight lines between and past them (aimSide's Nibbler or Attacker column by the sign).
+      const aim = d.balls === 3 ? 0 : pit.aim || 0;
+      const lean = (rows, j) => (aim < 0 ? rows[1][j] * (1 + aim) - aim * rows[0][j] : rows[1][j] * (1 - aim) + aim * rows[2][j]);
+      const sdr = pit.commandSd / B3.tune.PIT.commandSd;
+      const aimBy = (q) => Math.min(q[2], Math.max(q[1], Math.pow(sdr, q[0])));
+      // A nibbler's balls follow his Command (Session 34, step 2.1e item 1b, owner's choice: nibbling pays with good Command): his
+      // targets off the plate are x (his scatter / the average's) to P.nibble as well, so at Command 60 he aims as before, a sharp
+      // nibbler just off the edge (chased more, sometimes called a strike) and a wild one farther off (more balls). Built on the
+      // targets off the plate only: on the targets in the zone too, the same payoff took the league's edge % farther past MLB's.
+      // R2.3m: the payoff scales with how far he nibbles, the power x -aim (aim -1 is the old Nibbler's).
+      const cm = aimBy(P.commandAim), co = aimBy(P.commandOff || P.commandAim) * (aim < 0 && P.nibble ? Math.pow(sdr, -aim * P.nibble) : 1);
+      const away = B3.pitch.who(g).bats === 'L' ? -1 : 1; // the side of the plate away from the batter
+      const low = r.chance(P.low[type]);
+      // First-pitch strikes (Session 34, step 2.1e item 3, owner's choice: Command's new job): on 0-0 a sharp pitcher aims in the
+      // zone more often (he trusts himself to hit a spot there), a wild one less, by P.first x (1 - his scatter / the average's).
+      const first = d.balls === 0 && d.strikes === 0 ? (P.first || 0) * (1 - sdr) : 0;
+      if (r.chance(P.zone[d.balls][d.strikes] + aim * P.aimSide[aim < 0 ? 0 : 2] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
+        // His targets follow his Command (step 1.4): sharper command aims nearer the edges, inside and out.
+        const inset = [lean(P.inset, 0) * cm, lean(P.inset, 1) * cm], gr = d.balls === 3 ? P.groove : 0;
+        const side = r.chance(0.55) ? away : -away;
+        const x = side * (Z.halfWidth - r.range(inset[0], inset[1]) - gr);
+        const dz = r.range(inset[0], inset[1]) + gr;
+        return { type: type, x: x, z: low ? Z.bottom + dz : Z.top - dz };
+      }
+      // With two strikes he sometimes buries the put-away pitch well off the plate (Session 18, bury and buryOff).
+      const buried = d.strikes === 2 && r.chance(P.bury[d.balls]);
+      // From Session 36 (step 2.1g item 5, C2, owner's choice) the buried pitch's distance follows his Command, x (his scatter / the
+      // average's) to P.buryCommand: a sharp pitcher buries it in the chase band, a wild one far off (or, by his scatter, back over).
+      const off = buried ? r.range(P.buryOff[0], P.buryOff[1]) * (P.buryCommand ? Math.pow(sdr, P.buryCommand) : 1) : r.range(P.chase[0], P.chase[1]) * co;
+      // Inside, off the batter's side of the plate (Session 37, step 2.1h item 1, owner's choice C-b, hit batters; the sizes Claude's
+      // defaults): a share of the targets off the plate that aren't buried, at any height, so MLB's spread of pitches inside reaches
+      // the batter (12 Statcast days: 1.4% of pitches cross 1.6+ ft inside; the engine had 0.14%, all from scatter, so every hit
+      // batter came from wildness). The share x (his scatter / the average's)^-insideCommand (a sharp pitcher pitches inside more
+      // often, a wild one less, so hit batters follow walks only as weakly as MLB's do, r 0.10) x insideCount[ahead in the count ? 1 :
+      // 0] (he comes inside mostly when ahead, where a ball seldom becomes a walk).
+      const inside = P.inside ? P.inside * Math.pow(sdr, -(P.insideCommand || 0)) * (P.insideCount ? P.insideCount[d.strikes > d.balls ? 1 : 0] : 1) : 0;
+      if (!buried && inside > 0 && r.chance(inside)) return { type: type, x: -away * (Z.halfWidth + r.range(P.insideOff[0], P.insideOff[1])), z: r.range(P.insideZ[0], P.insideZ[1]) };
+      if (low) return { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off };
+      if (r.chance(0.5)) return { type: type, x: r.range(-0.5, 0.5), z: Z.top + off };
+      return { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) };
+    },
 
-  // The type and the target before location by type (cpu.pitch above).
-  function aimPitch(d, g) {
-    const P = C().pitch, r = g.rng, Z = B3.data.ZONE;
-    const pit = g.teams[d.side].inp[d.pitcher].pit;
-    const w = d.pitches.map((t) => {
-      let x = (P.use[t] || 1) * B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t])); // by its movement (Session 30: per type; Session 34: below and above average; R2.1c: q, was the grade; R2.1d: as the hooks read it at the norm's release and the mean park, his own draws in)
-      if (fast(t) && d.balls - d.strikes >= 2) x *= P.behind;
-      if (d.strikes === 2 && t === pit.putAway) x *= P.putAway;
-      return x;
-    });
-    const type = d.pitches[r.weighted(w)];
-    // Aim (Session 16): a nibbler throws fewer strikes when ahead or even, an attacker more; with three balls both aim as
-    // Balanced does (MLB 2024-2025: the zone % a pitcher's walks don't explain shows up ahead and even, not with three balls).
-    // From R2.3m aim is continuous, from the hidden Zone Intent (B3.ratings, RATE.zoneK): aim -1 / 0 / 1 play exactly as the old
-    // Nibbler / Balanced / Attacker, with straight lines between and past them (aimSide's Nibbler or Attacker column by the sign).
-    const aim = d.balls === 3 ? 0 : pit.aim || 0;
-    const lean = (rows, j) => (aim < 0 ? rows[1][j] * (1 + aim) - aim * rows[0][j] : rows[1][j] * (1 - aim) + aim * rows[2][j]);
-    const sdr = pit.commandSd / B3.tune.PIT.commandSd;
-    const aimBy = (q) => Math.min(q[2], Math.max(q[1], Math.pow(sdr, q[0])));
-    // A nibbler's balls follow his Command (Session 34, step 2.1e item 1b, owner's choice: nibbling pays with good Command): his
-    // targets off the plate are x (his scatter / the average's) to P.nibble as well, so at Command 60 he aims as before, a sharp
-    // nibbler just off the edge (chased more, sometimes called a strike) and a wild one farther off (more balls). Built on the
-    // targets off the plate only: on the targets in the zone too, the same payoff took the league's edge % farther past MLB's.
-    // R2.3m: the payoff scales with how far he nibbles, the power x -aim (aim -1 is the old Nibbler's).
-    const cm = aimBy(P.commandAim), co = aimBy(P.commandOff || P.commandAim) * (aim < 0 && P.nibble ? Math.pow(sdr, -aim * P.nibble) : 1);
-    const away = B3.pitch.who(g).bats === 'L' ? -1 : 1; // the side of the plate away from the batter
-    const low = r.chance(P.low[type]);
-    // First-pitch strikes (Session 34, step 2.1e item 3, owner's choice: Command's new job): on 0-0 a sharp pitcher aims in the
-    // zone more often (he trusts himself to hit a spot there), a wild one less, by P.first x (1 - his scatter / the average's).
-    const first = d.balls === 0 && d.strikes === 0 ? (P.first || 0) * (1 - sdr) : 0;
-    if (r.chance(P.zone[d.balls][d.strikes] + aim * P.aimSide[aim < 0 ? 0 : 2] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
-      // His targets follow his Command (step 1.4): sharper command aims nearer the edges, inside and out.
-      const inset = [lean(P.inset, 0) * cm, lean(P.inset, 1) * cm], gr = d.balls === 3 ? P.groove : 0;
-      const side = r.chance(0.55) ? away : -away;
-      const x = side * (Z.halfWidth - r.range(inset[0], inset[1]) - gr);
-      const dz = r.range(inset[0], inset[1]) + gr;
-      return { type: type, x: x, z: low ? Z.bottom + dz : Z.top - dz };
-    }
-    // With two strikes he sometimes buries the put-away pitch well off the plate (Session 18, bury and buryOff).
-    const buried = d.strikes === 2 && r.chance(P.bury[d.balls]);
-    // From Session 36 (step 2.1g item 5, C2, owner's choice) the buried pitch's distance follows his Command, x (his scatter / the
-    // average's) to P.buryCommand: a sharp pitcher buries it in the chase band, a wild one far off (or, by his scatter, back over).
-    const off = buried ? r.range(P.buryOff[0], P.buryOff[1]) * (P.buryCommand ? Math.pow(sdr, P.buryCommand) : 1) : r.range(P.chase[0], P.chase[1]) * co;
-    // Inside, off the batter's side of the plate (Session 37, step 2.1h item 1, owner's choice C-b, hit batters; the sizes Claude's
-    // defaults): a share of the targets off the plate that aren't buried, at any height, so MLB's spread of pitches inside reaches
-    // the batter (12 Statcast days: 1.4% of pitches cross 1.6+ ft inside; the engine had 0.14%, all from scatter, so every hit
-    // batter came from wildness). The share x (his scatter / the average's)^-insideCommand (a sharp pitcher pitches inside more
-    // often, a wild one less, so hit batters follow walks only as weakly as MLB's do, r 0.10) x insideCount[ahead in the count ? 1 :
-    // 0] (he comes inside mostly when ahead, where a ball seldom becomes a walk).
-    const inside = P.inside ? P.inside * Math.pow(sdr, -(P.insideCommand || 0)) * (P.insideCount ? P.insideCount[d.strikes > d.balls ? 1 : 0] : 1) : 0;
-    if (!buried && inside > 0 && r.chance(inside)) return { type: type, x: -away * (Z.halfWidth + r.range(P.insideOff[0], P.insideOff[1])), z: r.range(P.insideZ[0], P.insideZ[1]) };
-    if (low) return { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off };
-    if (r.chance(0.5)) return { type: type, x: r.range(-0.5, 0.5), z: Z.top + off };
-    return { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) };
-  }
-
-  Object.assign(cpu, {
     // Swing or take: unless he is taking all the way, he swings when the pitch looks to cross inside his line for the count
     // (B3.pitch.look: Recognition, Deception, Discipline), moved out by Aggressiveness. The timing is
     // his own *when* error from the physics (B3.pitch.cpuTiming).
@@ -192,7 +178,7 @@
       const run = g.teams[d.side].inp[d.runner].run;
       return { go: B3.ball.tagupOdds(g, g.play, d.from, g.rng.normal(0, run.judge)) >= need };
     }
-  });
+  };
 
   B3.manager = { cpu: cpu, load: load, hook: hook, done: done };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

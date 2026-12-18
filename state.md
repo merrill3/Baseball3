@@ -3564,6 +3564,54 @@ Seven miss → pass flips (`L1.launch.la_sd`, `B1.json gb`, `speedCost.zone_cont
 - **The owner is opposed to (2), the live ghost path on the pitch plot.** The architect pushed back for a light version only, a play-by-play line ("lays off the curveball, picked up the tell") so the dugout call's payoff can be seen, or else a post-game line. The owner decides.
 - **First: 1, 3 and 5 checked against cache v2** (owner's request): R2.3v, `phase2-r23.md` 6.3 item 1c, report as 278.
 
+## 280. R2.3k4: location by type, measured from MLB; the pre-set rule fails, nothing ships (Dec 18, 2026; `claude/r23k4-spot` from e016f98, run in Duet)
+**Defaults that shape scope**
+- **typeSpot in residual form** (Claude's default): each type's offset is MLB's gap to the same pitcher-season's FF (cache v2, 2024–26 pooled, pitch-weighted, x mirrored to the glove side) *less the engine's own gap on the starting head* (its `low` shares and `zoneType` already put breaking balls about 0.45–0.64 ft under the FF), so the engine's gap lands on MLB's. Option not taken: MLB's gaps added as they stand (`raw`); run once at the same zone scale, it overshoots badly (BB 20.1 %, runs 6.96, zone 40.5 %).
+- **The zone % band** (Claude's default, written before any "after" data): `base-r23.json` has no league zone key, so max(3.5 × the SD of the before seeds, 0.3 pts) = 0.3 pts. Option not taken: a wider band. It doesn't decide the outcome: the matched share misses on its own.
+- **The zone table's level is one multiplier on every cell** of `CPU.pitch.zone`; `zoneType`, `aimZone` and the rest untouched. Option not taken: an additive shift.
+
+**What was measured.** MLB type gaps vs FF (ft, x glove side, z up): SI −0.22/−0.57, FC 0.33/−0.44, SL 0.37/−0.97, ST 0.43/−0.92, CU 0.10/−1.06, CH −0.39/−1.07, FS −0.24/−1.11 (each year within a few hundredths; `tools/lib/audit/r23k4/out/mlb-spot.json`). Engine before: x ≈ 0 for every type, z SI −0.39, FC −0.17, SL −0.45, CU −0.58, CH −0.58, FS −0.64. Residual typeSpot shipped as candidate: SI −0.22/−0.18, FC 0.34/−0.27, SL 0.37/−0.52, ST 0.42/−0.47 (the engine throws no ST: its SL gap stands in), CU 0.09/−0.48, CH −0.39/−0.49, FS −0.23/−0.47. With it, the engine's type gaps land on MLB's within 0.07 ft.
+
+**The fit.** typeSpot pushes many in-zone targets out of the zone: at zone scale 1, BB 16.5 %, zone 42.4 %, runs 5.79 (seed 1). Scale 1.05 → BB 14.9; 1.2 → 10.6; 1.35 → 7.3; interpolated **1.28**, confirmed on seeds 1–3.
+
+**The rule at the closest point (resid, zone × 1.28)**
+
+| | before (e016f98) | closest point | rule | |
+|---|---|---|---|---|
+| H3 matched share (k1b formH3), seed 1 | 16.58 % | **21.89 %** (s2 22.36, s3 21.61) | 18.4–21.4 | **miss** |
+| BB %, mean s1–3 | 8.90 | 8.82 | ± 0.38 | pass |
+| league zone %, s1–2 | 49.46 | **48.81** | ± 0.3 | **miss** |
+| league chase %, s1–2 | 28.63 | 28.96 | (ladder band 2.24) | pass |
+| runs s1 / s2 / s3 | 4.37 / 4.55 / 4.42 | 4.38 / 4.34 / 4.44 | 4.3–4.6 each | pass |
+| K % mean | 24.90 | 25.45 | | +0.55 |
+| HR mean | 1.162 | 1.176 | 1.07–1.21 | pass |
+| run ledger, any part (runs a team-game) | | largest: strikeouts rate −0.049, PU rate +0.041, walks rate −0.035 | ≤ 0.05 but K, BB | pass |
+
+No zone scale passes both: the matched share rises with the scale (20.0 % at 1.0, 21.7 at 1.2, 22.6 at 1.35), so where the walks come back it's over the band. **Why it overshoots:** at MLB's gaps the engine's pairs tunnel more than MLB's do (FC>FF 40.4 % matched vs MLB 36.3, CH>FF 40.5 vs 33.1, SL>FF 37.9 vs 32.9), because the spread of the early-path gap is 7–12 % narrower than MLB's (FF>SL x SD 4.91 vs 5.26 in; CH>FF 4.72 vs 5.36). Location by type was the missing mean; the scatter around it is the next difference.
+
+**Spot gaps by type pair** (k1b's `l` term, mean early-path gap from location, in; before → closest point; MLB 2024)
+
+| pair | x | z | matched % |
+|---|---|---|---|
+| FF>SL | 0.0 → +1.7 (MLB +1.7) | −2.1 → −4.3 (−4.8) | 26.4 → 35.4 (34.5) |
+| FF>CH | 0.0 → −1.8 (−1.5) | −2.7 → −4.7 (−5.2) | 33.5 → 38.2 (34.4) |
+| FF>CU | 0.0 → +0.5 (+0.6) | −2.6 → −4.7 (−5.7) | 15.4 → 20.6 (24.7) |
+| FF>SI | −0.1 → −1.0 (−1.7) | −1.8 → −2.5 (−2.4) | 34.8 → 40.9 (38.0) |
+| FF>FC | −0.1 → +1.6 (+1.8) | −0.7 → −1.9 (−2.5) | 29.8 → 39.2 (36.3) |
+| SI>SL | 0.0 → +2.7 (+3.2) | −0.3 → −1.7 (−2.3) | 20.0 → 33.7 (35.2) |
+| SL>FF | 0.0 → −1.8 (−1.8) | +2.2 → +4.6 (+4.7) | 26.9 → 37.9 (32.9) |
+| CH>FF | 0.0 → +1.9 (+1.6) | +2.9 → +5.0 (+5.2) | 33.7 → 40.5 (33.1) |
+
+**Tunnel chase readings** (k2's measure: chase residual by early-path distance group, pts; MLB +1.12 / +4.27 / +0.84 / −4.23): before s1 +0.34 / +2.98 / +1.83 / −1.35; closest point s1 +0.56 / +1.85 / +0.62 / −1.40, s2 +0.74 / +1.83 / +0.77 / −1.62. More pairs reach the matched group, and the matched group's chase edge thins.
+
+**Moved:** nothing. `js/` and `tune.js` are byte-identical to e016f98 (the hook was in `manager.js` in 145b682 and is taken back out; the same sum now lives in `tools/lib/audit/r23k4/tweak.js`). At the closest point, had it shipped, the drift check against the before seeds flags K % (+0.55, 2.4× band), HBP % (−0.16), pitches a PA (+0.06), starter innings (−0.10 a start) and the HR leaders (+3 to +6).
+
+**Tests changed:** none. Gates: `test.js` 301 pass and `gametest 1000 7` checksum 405e6d40 (both on the hook, inert); play is the starting head's, so the ladders and seasons are the before runs. Season times read 92–94 s here with four jobs at once; not judged on this machine.
+
+**Tools:** `tools/lib/audit/r23k4/` (mlb-spot.js, engine.js, tweak.js, spot-values.js, probe.sh, show.sh; every run in `out/runs/`); k1b's tools copied into `tools/lib/audit/r23k1b/` from `claude/r23k1b-pairs`.
+
+**Hand-off:** the architect's call. Options: (a) take the closest point anyway (matched 21.9 vs 21.4, zone −0.7), (b) a packet on the scatter around the target (the gap spread 7–12 % narrow), then location by type again, or (c) leave location off for now. Browser checks are the architect's; none apply, since nothing ships.
+
 ## 281. The architect's ruling on k1b: location by type, not sequencing (Dec 18, 2026; `claude/r23k1b-pairs` @ 19cb38e, tools only, not merged yet; report 272, run in Duet)
 - **k1b found:** most of k2's gap is the definition (on H3's yardstick MLB is 19.9 % and the engine 16.6). MLB's matched share is **arsenal and location, not sequencing**: shuffling pitches within the arsenal leaves it unchanged. Swapping MLB's terms into the engine, the plate spot by type is worth +4.9 points (glove-side x +4.0); release −0.9, early break −0.4, speed and mix about 0. The engine aims each type independently of its break.
 - **Ruling (agreeing with the packet's own lean): location by type (k4), not the choice lever 1.1.** The choice lever reaches 21.3 % through pitch order, which MLB doesn't use, and it would inflate exactly what a sequencing rating rewards. Location by type is MLB's mechanism. It needs a walk refit: one lever, the zone table's level. Written out in `phase2-r23.md` 6.3 item 3d; Duet.
