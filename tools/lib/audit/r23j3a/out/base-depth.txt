@@ -1,0 +1,10 @@
+balls in play 364250; with depth 364250; with timing 364250
+  depth quantiles (in): -88.66 -16.09 -5.23 2.06 7.77 12.51 16.55 20.35 23.66 26.66 30.52 33.35 36.38 39.53 42.76 46.35 50.21 54.72 60.39 68.93 135.09
+  timing quantiles (ms): -76 -29 -23 -19 -15 -12 -10 -7 -5 -3 -1 2 4 6 9 12 15 19 24 31 78
+fly balls (25-50 deg) 72699: opposite 43.3 %, pulled 19.8 %; opposite EV 90.2, 100+ 20.5 %, HR 17.8 % (95+ 43.6 %)
+by contact depth (edges -1.73 / 25.62 / 29.3 / 32.78 / 37.1 / 67.59; 72699 fly balls with depth): share, opposite, pulled, EV, opposite EV (100+), opposite HR
+  -1.73..25.62   38.9 %  oppo  54.6  pulled  10.4  EV 91.5  oppo EV 90.4 (23.5)  HR 21.3
+  25.62..29.3     6.2 %  oppo  44.2  pulled  17.4  EV 95.3  oppo EV 93.6 (26.8)  HR 22.3
+  29.3..32.78     4.2 %  oppo  42.8  pulled  18.7  EV 95.6  oppo EV 93.5 (26.3)  HR 21.8
+  32.78..37.1     6.6 %  oppo  41.7  pulled  20.7  EV 95.7  oppo EV 93.2 (23.8)  HR 19.1
+  37.1..67.59    44.1 %  oppo  33.5  pulled  28.5  EV 91.0  oppo EV 88.5 (13.7)  HR 11.2
