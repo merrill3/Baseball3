@@ -1,0 +1,6 @@
+R2.3b vision.chase.brk
+R2.3b vision.whiff.m.high
+R2.3b discipline.chase.opp
+R2.3b discipline.chase.same
+R2.3b discipline.chase.ahead
+R2.3b vision.chase.off

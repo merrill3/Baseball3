@@ -1,0 +1,33 @@
+{
+ "source": "engine",
+ "zoneK": 0,
+ "seed": "11",
+ "seasons": 1,
+ "per": {
+  "2027": {
+   "n": 254,
+   "n_fit": 254,
+   "sd_adj": 2.147,
+   "sd_zone": 2.379,
+   "resid_sd": 1.33,
+   "r2": 0.616,
+   "lg_zone": 49.625,
+   "lg_bb": 8.719,
+   "r_resid_zi": null,
+   "r_adj_zi": null
+  }
+ },
+ "mean": {
+  "n": 254,
+  "sd_adj": 2.147,
+  "resid_sd": 1.33,
+  "r2": 0.616,
+  "lg_zone": 49.625,
+  "lg_bb": 8.719,
+  "resid_sd_range": [
+   1.33,
+   1.33
+  ]
+ },
+ "seconds": 66
+}

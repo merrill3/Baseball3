@@ -2475,3 +2475,120 @@ The review is done on `claude/r23-final-review` (nothing merged). For the archit
 - **Wave A (seven packets in parallel, cloud sessions, Opus medium):** R2.3i the ledger gate (in `driftcheck.js`); j1 Gate 1 and Lift measured; j2 the slice's form fitted; k1 Craftiness and Game Calling measured; n1 the fielding gaps measured; s1 the sinker and the hooks per type measured; m zone intent (ships `zoneK`, deletes `PIT.aim`). Report sections pre-assigned: 243–249; reviews from 250.
 - **Wave B (written out after wave A's reviews):** j3 Gate 1 and Lift shipped; s2 + n2 the strikeouts and the fielding on one run budget, with no hold; k2 Craftiness and Game Calling built; double plays only if n1 finds a clean lever. Then one fresh session runs the final review and the mid-point review together.
 - **Left for the owner, later (blocks nothing):** errors that only give runners an extra base; wild pitches, passed balls and balks; a per-hitter spray direction.
+
+## 249. R2.3m: zone intent shipped (Dec 18, 2026; branch `claude/r23m-zone` from `claude/optimistic-rubin-5osy34` at `223b557`; a cloud packet session, Opus medium; the one shipping packet in wave A)
+
+**Defaults that shape scope** (charter section 5, tier S):
+1. **`PIT.aim` stays as a key, as the unrated pitcher's neutral input (0); its pin is gone.** `B3.tune.inputs` builds `pit` only from the keys `PIT` lists (`merge`), so deleting the key drops Zone Intent's value before the game reads it. My first grid ran with the key deleted, and every point played as aim 0. The key now works like `BAT.aggressiveness` (0 for a pitcher without ratings, else the tendency's value). Option not taken: special-case `aim` in `merge` (more code, and the only key outside the whitelist).
+2. **Past aim ±1, the lines keep going (no clamp).** At zoneK 4, Zone Intent 1 to 99 reaches aim about ±3.9, and one SD of the draw is aim 0.98. The zone add, the insets and the nibble power extend on the same straight lines. Option not taken: clamp at ±1. With a clamp, the spread can't reach MLB's at any zoneK, because about a third of pitchers would sit at the ends.
+
+**Result: shipped by the pre-set rule.** `RATE.zoneK` **4**. The G-AIM residual SD is **2.47** against MLB's **2.45** (+0.6 %; the bar is ±10 %). Runs on seeds 1–3: 4.37 / 4.42 / 4.45. BB % stays inside its drift band. The league's zone % doesn't move.
+
+- **The mechanism** (6.2's row, as written):
+  - `ratings.js` sets `pit.aim = (zoneIntent − 50) / 50 × RATE.zoneK`.
+  - `manager.js` reads it where it read `pit.aim` before, still 0 with three balls. The zone add is `aim × aimSide[aim < 0 ? Nibbler : Attacker] × aimZone`. The insets interpolate between their three rows. The nibble payoff's power is `nibble × −aim`.
+  - So aim −1 / 0 / 1 play exactly as the old Nibbler / Balanced / Attacker did. At aim 0 the engine is unchanged: the pitch ladder at `zoneK` 0 is byte-identical to the base's, and `gametest` gives the base's checksum `893d326b`, since its teams sit at Zone Intent 50.
+  - The tendency stays hidden on the pages (`library.js` unchanged).
+- **Tool:** `tools/lib/audit/r23m/zonefit.js`. It uses P4's own G-AIM code (`gather`, `aimRows` and `fitResid`, now exported from `P4.js`; nothing else changed there).
+  - `mlb --cache=` reads MLB's numbers per season.
+  - `engine --k= --seasons= --seed=` plays generated seasons with that zoneK (engine-cache export) and reads the same numbers off them.
+  - Run files are in `tools/lib/audit/r23m/out/`.
+- **MLB's spread** (cache v2; pitcher-seasons with 250+ batters faced). The residual is zone % adjusted for mix and count, after walk %, location spread, fastball speed and whiff %:
+
+| | n | SD of adjusted zone % | **residual SD** | R² |
+|---|---|---|---|---|
+| MLB 2024 | 277 | 3.27 | 2.55 | 0.40 |
+| MLB 2025 | 289 | 3.16 | 2.53 | 0.36 |
+| MLB 2026 | 277 | 2.85 | 2.29 | 0.36 |
+| **MLB mean (the target)** | 281 | 3.10 | **2.45** | 0.37 |
+
+  The 2025 numbers reproduce P4's brief (3.159, 2.53).
+
+- **The fit** (generated leagues, 3 seasons a point, seeds 11–13; one season at 0):
+
+| zoneK | residual SD [seasons' range] | adjusted SD | R² | league zone % | league BB % | r(residual, Zone Intent) |
+|---|---|---|---|---|---|---|
+| 0 (today) | 1.33 | 2.15 | 0.62 | 49.6 | 8.72 | — |
+| 2 | 1.94 [1.87, 2.06] | 3.03 | 0.59 | 49.6 | 8.64 | |
+| 3.5 | 2.31 [2.21, 2.37] | 3.67 | 0.60 | 49.6 | 8.62 | |
+| 5 | 2.77 [2.57, 2.95] | 4.60 | 0.63 | 49.7 | 8.72 | |
+| **4 (confirm, fresh seeds 21–23)** | **2.47** [2.27, 2.69] | 3.97 | 0.61 | 49.3 | 9.05 | 0.67 |
+
+  Interpolated, the target falls at 3.96, so the pick is 4. The confirm run on seeds the fit never used lands at +0.6 %. MLB's league zone % is 49.3.
+
+- **Finding (not fixed; outside the row):** at MLB's residual spread, the engine's *raw* adjusted zone % spread is 3.97 against MLB's 3.10 (+28 %), and R² is 0.61 against 0.37.
+  - The cause: the engine's walks follow a pitcher's zone % more tightly than MLB's do, so the walk term soaks up more of the spread before the residual is read.
+  - Matching the raw spread instead would need zoneK about 2 (residual 1.94, −21 %).
+  - The row names the residual, so that's what was fitted. A looser walk–zone link (for example, more chase on a nibbler's balls) would be its own packet.
+- **The pre-set rule:**
+  - Spread within ±10 % of MLB's: **+0.6 %** ✓.
+  - Runs 4.3–4.6 on seeds 1–3: 4.37 / 4.42 / 4.45 (mean 4.41, before 4.42 / 4.41 / 4.50) ✓. HR 1.18 / 1.18 / 1.14 ✓.
+  - BB % inside its drift band: 8.76 → 8.87, not flagged ✓.
+  - Zone %: the base holds no league zone % value, so I read it from the paired grid. It's flat, 49.55 / 49.63 / 49.67 at zoneK 2 / 3.5 / 5 on the same seeds, and 49.6 at 0 ✓.
+  - **Ship.**
+- **Gates:**
+  - `node tools/test.js`: **all tests passed (284)**.
+  - `node tools/gametest.js 1000 7`: **all checks passed, checksum 893d326b** (unchanged).
+  - `seasontest` seeds 1–3: all checks passed. Times 51.3 / 49.0 / 46.1 s on this container with other jobs running (before: 46.0 / 44.8 / 45.4 s run the same way), all under 90 s.
+  - Ladders, against `base-r23.json`: before (base code, this container) **bat 71 / 31 / 5, pitch 107 / 27 / 8**, and no move except the machine's time. After: **bat 71 / 31 / 5, pitch 108 / 26 / 8**.
+  - Drift guard: `node tools/driftcheck.js tools/lib/audit/drift/base-r23.json --bat=… --pitch=… --season=… --skip-time --named-file=tools/lib/audit/r23m/named.txt` → **no unnamed drift**. The run file is `tools/lib/audit/r23m/out/after-run.json`.
+  - The browser checks (`boot-check.js`, `player-page-check.js`, `library-check.js`) are the architect's. This session has no browser run. Nothing on the pages changed.
+
+**Moved** (named; the drift guard's six bat moves). Hitters' chase spread narrows at the top while the medians hold:
+- `R2.3b vision.chase.brk` p95 43.32 → 41.03 (4.1× its band)
+- `R2.3b discipline.chase.same` p95 41.37 → 39.60 (1.8×)
+- `R2.3b vision.chase.off` p95 43.17 → 41.75 (1.0×)
+- `R2.3b discipline.chase.ahead` width 1.00 → 0.90 (1.4×)
+- `R2.3b discipline.chase.opp` p50 27.87 → 27.60 (1.9×)
+- `R2.3b vision.whiff.m.high` p5 18.97 → 19.86 (3.2×)
+
+  **The move replicates on seed 2** (bat ladder before and after): chase.brk p95 43.35 → 41.70, chase.off p95 43.23 → 41.76, L1 chase p95 39.79 → 38.70 and its width 1.01 → 0.94. So it's zone intent's own effect, not noise.
+
+  The likely cause (not isolated): a share of the balls now comes from strong nibblers. A wild one's targets off the plate sit farther off, because the nibble power grows with −aim. That costs the most chase-prone hitters the most.
+
+  Every one of these rows still passes. The L1 chase p95 is now nearer MLB's (39.0 against 39.56). The breaking-ball chase p95 is farther (41.0 against 44.67).
+
+**Verdict flips** (13). None of them is a flagged move: each value stayed inside its noise band, near its pass line. The pass → miss lines:
+- bat `R2.2d2 la.p90` 52.1 → 53.1 (MLB 51, pass within 2).
+- bat `G-SQ residual` 0.427 → 0.351. Its interval [0.018, 0.581] covers both values and MLB's 0.509.
+- bat `L1.raw_power.speedCost.whiff` (links off) 1.773 → 1.785.
+- pitch `X3 FF_popup_gap` 2.97 → 2.33 (MLB 3.7).
+- pitch `R21f.eff_link.FS_v` 0.138 → 0.151 (MLB 0.111; n 60).
+- pitch `R21f.hanger.FC` 0.95 → 1.51. Its interval [0.83, 2.19] overlaps the before value. FC is a known gap (plan check 7).
+
+Seven miss → pass flips (`L1.launch.la_sd`, `B1.json gb`, `speedCost.zone_contact` (links off), `L1.movement.hb_SI`, `X3 SI_whiff_gap`, `R21f.eff_link.CU_v` and `CU_h`) are the same kind of threshold noise.
+
+**Tests changed** (the mechanism's own contract, not loosened; the architect accepts or reverts each):
+- `ratings.test.js`, the CONTRACT row `zoneIntent`: `live: 'R2.3'`, `hooks: {}` → `live: 'R2.3m'`, `hooks: { 'pit.aim': 1 }`. `LIVE_NOW` also counts `R2.3m`. Why: the key is now live, as the contract's header says later packets do.
+- `ratings.test.js` `NEUTRAL_PIT`: `{ deception: 1, soft: 0.89, aim: 0 }` → `{ deception: 1, soft: 0.89 }`. Why: generated pitchers now carry their own aim, so aim is no longer a pinned hook. The other two pins are still checked on every generated pitcher.
+- `ratings.test.js`, "tendencies map to the hooks": "Zone Intent moves nothing yet" (pa deep-equals pb) → Zone Intent 90 gives aim `40 / 50 × zoneK` and 20 gives `−30 / 50 × zoneK`, 50 gives 0, and Zone Intent moves only `pit.aim` (everything else is JSON-equal). Stricter than before.
+- Added in `manager.test.js`:
+  - aim −1 and 1 move the 1-1 zone rate by the old Nibbler's and Attacker's `aimSide × aimZone`, and aim −0.5 by half the Nibbler's (±0.015, 12,000 picks).
+  - With three balls, Zone Intent 10, 50 and 90 give the same picks, pitch for pitch.
+  - The nibble payoff scales with −aim (sharp pitcher, Command 85: off-plate distance nibbler < half < balanced), and an attacker's distance off the plate matches Balanced (±0.012).
+  - `setup` takes a `zoneIntent` option.
+
+**Claude's defaults** (tier C unless marked):
+- The target is MLB's three-season mean residual SD (2.45), not 2025's alone (2.53). Using 2025 alone would give zoneK about 4.2.
+- The fit's seeds are 11–13, with 21–23 for the confirm, kept apart from the gate seeds 1–3.
+- Three seasons a point, and zoneK rounded to a whole number. Inside the ±10 % bar, 3.96 and 4 are the same.
+- The nibble payoff scales through the power (`sdr^(nibble × −aim)`), not as a blend of the multiplier. Both are exact at −1. The power stays positive past −1.
+- The insets interpolate as `row1 × (1 − |aim|) + |aim| × row0 or row2`, so −1, 0 and 1 hit the rows exactly, with no float rounding.
+- `zoneK` lives in `RATE` beside `tend`, because it's the tendency's scale. The aim tables stay in `CPU.pitch`.
+- P4's `gather`, `aimRows` and `fitResid` are exported for the tool (additive, one line).
+- Tier S: the two items at the top.
+
+**Proposed rows for `docs/overhaul/defaults.md`** (that file isn't on this branch's base, so I didn't create it):
+
+| Dec 18 | S | `PIT.aim` kept as the unrated pitcher's neutral input; the pin is gone | special-case `aim` in `tune.inputs`'s merge | state 249 | |
+| Dec 18 | S | Aim's lines run past ±1 (no clamp) | clamp at ±1 (can't reach MLB's spread) | state 249 | |
+| Dec 18 | C | zoneK fitted to MLB's 2024–2026 mean residual SD | 2025 only (zoneK about 4.2) | state 249 | |
+
+**Proposed text for the five docs** (not edited here):
+- DESIGN.md section 10's tendencies: "Zone Intent (hidden): the CPU's aim, `(v − 50) / 50 × 4`. Below 50 the pitcher nibbles (fewer strikes when ahead or even, toward the corners, a sharp nibbler's balls just off the edge), above 50 attacks. Sized so pitchers' zone % beyond mix, count, walks and stuff spreads as MLB's (SD 2.45 points)."
+- ARCHITECTURE.md: no change.
+
+**Hand-off:** `claude/r23m-zone` is pushed, and nothing is merged.
+1. The architect reviews: re-run `test.js`, `gametest.js 1000 7` (checksum 893d326b) and the three browser checks.
+2. On merge, re-pin `base-r23.json` (the chase rows above moved).
+3. Raw zone % spread is +28 % over MLB's at MLB's residual spread (the finding above). It's logged for a later locating packet if wanted.
