@@ -187,7 +187,7 @@ module.exports = function (t) {
   t.test('R2.3r2: an outfielder\'s error on a hit moves the batter and every runner one base more; the hit stays a hit', () => {
     const list = fair();
     const on = (B3) => { B3.tune.ERR.adv = 1; };
-    const off = plays(setup({ bases: ['AWY-SS', null, null] }), list);
+    const off = plays(setup({ tune: (B3) => { B3.tune.ERR.adv = 0; }, bases: ['AWY-SS', null, null] }), list);
     const withErr = plays(setup({ tune: on, fld: { all: { hands: 1 } }, bases: ['AWY-SS', null, null] }), list);
     let n = 0;
     for (const x of withErr) {

@@ -804,10 +804,8 @@
       S.fielder(relay.piv.pos, relay.release, base(choice.b));
       S.ballAt(relay.release, base(choice.b), 4);
       S.event(relay.release, 'throw', { pos: relay.piv.pos, base: 1 });
-      if (rerr) {
-        S.throwTo(relay.t, [base(1)[0] + 20, base(1)[1] - 15]); // the relay goes past first
-        S.event(relay.t, 'error', { pos: relay.piv.pos });
-      } else S.throwTo(relay.t, base(1));
+      S.throwTo(relay.t, base(1));
+      if (rerr) S.event(relay.t, 'error', { pos: relay.piv.pos }); // R2.3r2: the relay gets away at first
       coverAt(S, relay.cv1, 1, relay.t);
     }
     // Who makes each out (Session 38, for the putouts): the fielder who carried the ball there, or the cover man.
