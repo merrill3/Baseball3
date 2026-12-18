@@ -36,7 +36,7 @@ async function balls(dir) {
     if (r.bunt || sp === null) return;
     const land = r.stand === 'L' ? sp : -sp; // toward the pull side
     t.off = land + t.pull; t.hr = r.events === 'home_run' ? 1 : 0;
-    out.push(t);
+    if (t.la >= 25 && t.la <= 50) out.push(t); // every measure here reads fly balls only
   }, { cols: ['inplay', 'bunt', 'launch_speed', 'launch_angle', 'hc_x', 'hc_y', 'stand', 'events', 'spray'] });
   process.stderr.write('fit.js: ' + out.length + ' balls in play matched (' + at + ' of ' + T.length + ' terms; ' + miss + ' rows skipped)\n');
   return { B: out, tune };
@@ -127,7 +127,7 @@ const show = (m) => '  opposite ' + (100 * m.oppo).toFixed(1) + ' % (100+ ' + (1
     for (let k = 0; k < Number(arg('rounds', '5')); k++) {
       const J = Jof(s); let best = null;
       for (const st of [deg, [60, 40, 25, 15, 5, -10].map((v, i) => (deg[i] + v) / 2)]) {
-        let r = nm(J, st, st.map(() => 10), 500); r = nm(J, r.x, r.x.map(() => 3), 400); r = nm(J, r.x, r.x.map(() => 1), 300);
+        let r = nm(J, st, st.map(() => 10), 250); r = nm(J, r.x, r.x.map(() => 3), 200); r = nm(J, r.x, r.x.map(() => 1), 150);
         if (!best || r.f < best.f) best = r;
       }
       deg = best.x;
