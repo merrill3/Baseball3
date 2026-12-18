@@ -8,7 +8,8 @@
 //   cos: sliceLift x cos(la)^k
 // Both reduce to today's form (sliceTop -> infinity, k = 0).
 // Usage:
-//   node tools/lib/audit/r23j2/sliceform.js fit CACHE_V2 --form=lin|cos [--evals=45] [--json=FILE]
+//   node tools/lib/audit/r23j2/sliceform.js fit CACHE_V2 --form=lin|cos [--evals=45] [--obj=dist] [--json=FILE]
+//     (--obj=dist: the opposite cells' rms alone, no HR term; reported beside the joint fit, as d4b's distance-only optimum)
 //   node tools/lib/audit/r23j2/sliceform.js report CACHE_V2 --fits=lin.json,cos.json [--json=FILE]
 // How (Claude's defaults, carried from d4b's slicefit.js so the numbers compare):
 // - The balls and cells are tools/flightfit.js's (readBalls: 6-70 deg, 70+ mph, |spray| <= 45, Denver out; every fifth game
@@ -86,11 +87,11 @@ async function load(dir) {
       const sl = Math.max(0, x[0]), sh = Math.max(lo, x[1]);
       flyAll(train, P0, sig, form, sl, sh, false); const s = stats(train);
       say(form + ' sliceLift ' + sl.toFixed(5) + ' shape ' + sh.toFixed(3) + ': rms ' + s.cellRms.toFixed(2) + ', HR gap ' + (100 * s.hrGap).toFixed(1) + ' %, J ' + s.J.toFixed(1));
-      return s.J;
+      return arg('obj') === 'dist' ? s.cellRms * s.cellRms : s.J;
     };
     const x0 = form === 'lin' ? [0.016, 60] : [0.016, 2], step = form === 'lin' ? [0.006, 25] : [0.006, 2];
     const r = F.nelderMead(J, x0, step, evals);
-    const fit = { form, sliceLift: Math.max(0, r.x[0]), shape: Math.max(lo, r.x[1]), J: r.f, evals: r.evals };
+    const fit = { form, obj: arg('obj', 'joint'), sliceLift: Math.max(0, r.x[0]), shape: Math.max(lo, r.x[1]), J: r.f, evals: r.evals };
     say('fit ' + JSON.stringify(fit));
     if (arg('json')) fs.writeFileSync(arg('json'), JSON.stringify(fit, null, 1) + '\n');
     return;
