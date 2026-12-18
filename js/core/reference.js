@@ -91,10 +91,11 @@
     'Framing is the catcher\'s skill at presenting borderline pitches so they are called strikes. Only catchers have it, and it counts in their WAR as framing runs.',
     null, [], ['stats/framing-runs']);
   // R2.3k2a (owner's choice, Dec 18: Game Calling is its own shown catcher rating, unmeasured, at the floor). The words are the
-  // architect's (Claude's default); the last sentence, while the rating is inert, is this packet's (Claude's default, as Craftiness's).
+  // architect's (Claude's default); the last sentence, while the rating is inert, is this packet's (Claude's default). R2.3k3: the link to Craftiness's
+  // entry went with Craftiness (owner's choice, Dec 18).
   rating('gamecalling', 'Game Calling', 'A catcher\'s knack for calling a game: which pitch comes next.',
     'Game Calling is a catcher\'s knack for calling a game: which pitch comes next. It helps a pitcher with less feel for sequencing most. It is not measured against MLB: public data has no good measure of it, so it counts for a small, fixed amount. Only catchers have it. For now Game Calling is kept and shown but does not change how a game plays; the next step of the ratings overhaul gives it its work.',
-    null, ['ratings/craftiness', 'ratings/framing'], []);
+    null, ['ratings/framing'], []);
   rating('velocity', 'Velocity', 'Fastball speed: late swings, weak contact and strikeouts.',
     'Velocity is fastball speed in real miles per hour. It attacks the hitter\'s timing: more late swings, weaker and opposite-field contact, and strikeouts as real velocity gives them.',
     lad('Fastball speed', 'mph', [81.4, 89.8, 93.5, 97.0, 100.5]), ['ratings/command', 'ratings/arsenal'], ['stats/k-pct-pitching', 'stats/whiff']);
@@ -107,9 +108,6 @@
   rating('extension', 'Extension', 'How far the pitcher reaches toward the plate before release.',
     'Extension is how far toward the plate a pitcher lets go of the ball, in feet: about 6.5 for an average big-leaguer, from under 6 to over 7. A long reach shortens the flight, so the same fastball arrives sooner and plays faster: each foot feels like about 1.7 mph more to the hitter. The pitch card shows it in feet.',
     null, ['ratings/velocity'], ['ratings/movement', 'stats/k-pct-pitching']);
-  rating('craftiness', 'Craftiness', 'Sequencing: setting a hitter up with one pitch for the next.',
-    'Craftiness is how well a pitcher sequences, using one pitch to set up the next so the hitter reads it late. For now Craftiness is kept and shown but does not change how a game plays; the later steps of the ratings overhaul give it its work.',
-    null, ['ratings/arsenal', 'ratings/command'], ['stats/chase']);
   rating('deception', 'Deception', 'Retired in the ratings overhaul.',
     'Deception was retired in the ratings overhaul. How much a pitcher fools hitters now comes from the pitches themselves: Velocity, Spin and each pitch\'s Mastery.',
     null, ['ratings/vision', 'ratings/arsenal'], ['stats/chase', 'stats/squared-up']);

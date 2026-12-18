@@ -102,16 +102,18 @@ module.exports = function (reg) {
 
   // R2.3k2a: version 3 adds Game Calling. STEPS[2] gives every catcher of a version-2 save the value a new league would draw for
   // the same player (B3.players.gameCallingOf, from the id), and nothing else in the save changes.
+  // R2.3k3: a version-2 save now runs STEPS[2] and then STEPS[3], which deletes Craftiness, so the "nothing else" comparison below
+  // takes Craftiness out of the saved side too (every other part of the comparison is as before).
   t('save: STEPS[2] gives a version-2 save\'s catchers Game Calling, from the id, and changes nothing else', () => {
-    assert.strictEqual(B3.save.VERSION, 3);
-    assert.strictEqual(JSON.parse(text).saveVersion, 3, 'a new save is version 3');
+    assert.strictEqual(B3.save.VERSION, 4);
+    assert.strictEqual(JSON.parse(text).saveVersion, 4, 'a new save is version 4');
     const file = path.join(__dirname, 'fixtures', 'save-v2.json.gz');
     const save = B3.save.parse(zlib.gunzipSync(fs.readFileSync(file)).toString('utf8'));
     const lists = ['regulars', 'bench', 'starters', 'relievers', 'reserves'];
     const players = (teams) => [].concat(...teams.map((tm) => [].concat(...lists.map((k) => tm.org[k]))));
     for (const p of players(save.league.teams)) assert.strictEqual(p.ratings.gameCalling, undefined, 'the fixture predates Game Calling');
     const got = B3.save.unpack(save);
-    assert.strictEqual(JSON.stringify(got.upgraded), '[2]');
+    assert.strictEqual(JSON.stringify(got.upgraded), '[2,3]');
     const after = players(got.league.teams);
     const cs = after.filter((p) => p.pos === 'C');
     assert.ok(cs.length >= 60, 'catchers: ' + cs.length);
@@ -120,9 +122,11 @@ module.exports = function (reg) {
     // Everything else as it was: take the new key out again and the league is the saved one.
     const strip = JSON.parse(JSON.stringify(got.league.teams));
     for (const p of players(strip)) delete p.ratings.gameCalling;
-    assert.strictEqual(JSON.stringify(strip), JSON.stringify(save.league.teams));
+    const saved = JSON.parse(JSON.stringify(save.league.teams));
+    for (const p of players(saved)) delete p.ratings.craftiness;
+    assert.strictEqual(JSON.stringify(strip), JSON.stringify(saved));
     assert.strictEqual(JSON.stringify(got.season), JSON.stringify(save.season));
-    // The upgraded save packs as version 3 and loads with no step; a catcher that already has the key keeps it.
+    // The upgraded save packs as the current version and loads with no step; a catcher that already has the key keeps it.
     const again = B3.save.unpack(B3.save.parse(B3.save.text(B3.save.pack(got.league, got.season))));
     assert.strictEqual(JSON.stringify(again.upgraded), '[]');
     const x = JSON.parse(JSON.stringify(save));
@@ -137,5 +141,71 @@ module.exports = function (reg) {
     const noSeason = JSON.parse(JSON.stringify(save));
     delete noSeason.season;
     refused(() => B3.save.parse(JSON.stringify(noSeason)), 'broken');
+  });
+
+  // R2.3k3 (owner's choice, Dec 18; state.md 274): Craftiness is scratched. The stored version-3 save (tools/tests/fixtures/
+  // save-v3.json.gz: league 'fixture-v3', the Indiana team yours, 3 days played, written by the version-3 game at e016f98, as
+  // tools/makefixture.js writes save-v2) upgrades through STEPS[3]: every pitcher loses Craftiness, nothing else changes, and it
+  // plays on.
+  const LISTS3 = ['regulars', 'bench', 'starters', 'relievers', 'reserves'];
+  const everyone = (teams) => [].concat(...teams.map((tm) => [].concat(...LISTS3.map((k) => tm.org[k]))));
+  const v3 = () => B3.save.parse(zlib.gunzipSync(fs.readFileSync(path.join(__dirname, 'fixtures', 'save-v3.json.gz'))).toString('utf8'));
+
+  t('save: STEPS[3] takes Craftiness from every pitcher of a version-3 save, and changes nothing else', () => {
+    const save = v3();
+    assert.strictEqual(save.saveVersion, 3);
+    const before = everyone(save.league.teams);
+    const ps = before.filter((p) => p.pos === 'P');
+    assert.ok(ps.length >= 300, 'pitchers: ' + ps.length);
+    for (const p of before) assert.strictEqual(p.ratings.craftiness !== undefined, p.pos === 'P', p.id + ' had Craftiness');
+    const got = B3.save.unpack(save);
+    assert.strictEqual(JSON.stringify(got.upgraded), '[3]');
+    assert.strictEqual(got.save.saveVersion, 4);
+    assert.strictEqual(B3.save.text(got.save).indexOf('craftiness'), -1, 'no Craftiness anywhere in the upgraded save');
+    // Take the key out of the saved league by hand and it is the upgraded one; the season is untouched.
+    const saved = JSON.parse(JSON.stringify(save.league.teams));
+    for (const p of everyone(saved)) delete p.ratings.craftiness;
+    assert.strictEqual(JSON.stringify(got.league.teams), JSON.stringify(saved));
+    assert.strictEqual(JSON.stringify(got.season), JSON.stringify(save.season));
+    assert.strictEqual(save.saveVersion, 3, 'the argument is not changed');
+    // The upgraded save packs as version 4 and loads with no step.
+    const again = B3.save.unpack(B3.save.parse(B3.save.text(B3.save.pack(got.league, got.season))));
+    assert.strictEqual(JSON.stringify(again.upgraded), '[]');
+    // A damaged version-3 save is refused, not upgraded into a crash.
+    const bad = JSON.parse(JSON.stringify(save));
+    bad.league.teams = 'none';
+    refused(() => B3.save.unpack(bad), 'broken');
+    const noSeason = JSON.parse(JSON.stringify(save));
+    delete noSeason.season;
+    refused(() => B3.save.parse(JSON.stringify(noSeason)), 'broken');
+  });
+
+  t('save: the stored version-3 save, upgraded, plays on (its pitchers pitch with no Craftiness)', () => {
+    const got = B3.save.unpack(v3());
+    const S = got.season, L = got.league;
+    assert.strictEqual(S.day, 3);
+    const before = Object.keys(S.results).length;
+    B3.season.sim(L, S, { days: 3 });
+    let games = 0;
+    for (let d = 3; d < 6; d++) games += B3.season.gamesOn(L, S, d).length;
+    assert.ok(games > 0);
+    assert.strictEqual(Object.keys(S.results).length, before + games);
+    for (const id in S.teams) assert.strictEqual(S.teams[id].W + S.teams[id].L, S.teams[id].games);
+    // The same days played from the save as the version-3 game left it, with only the key taken out by hand, end the same.
+    const x = v3();
+    for (const p of everyone(x.league.teams)) delete p.ratings.craftiness;
+    x.saveVersion = 4;
+    const ref = B3.save.unpack(x);
+    B3.season.sim(ref.league, ref.season, { days: 3 });
+    assert.strictEqual(JSON.stringify(ref.season), JSON.stringify(S));
+  });
+
+  // Without STEPS[3] a version-3 pitcher's Craftiness is an unknown rating: the engine refuses it, which is why the step exists.
+  t('save: Craftiness is an unknown rating now (refused, not silently read)', () => {
+    const p = everyone(v3().league.teams).find((q) => q.pos === 'P');
+    assert.ok(p.ratings.craftiness !== undefined);
+    assert.throws(() => B3.ratings.inputs(p), /unknown rating "craftiness"/);
+    delete p.ratings.craftiness;
+    B3.ratings.inputs(p);
   });
 };

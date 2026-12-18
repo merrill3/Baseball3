@@ -3,7 +3,7 @@
 // save to the current version. Logic file: no DOM. Storing it (IndexedDB), the backup copy, autosave and the Export /
 // Import files are js/ui/store.js's.
 //
-//   B3.save.VERSION                 the current save version (3, from R2.3k2a; 2 from the ratings overhaul's R2.0b)
+//   B3.save.VERSION                 the current save version (4, from R2.3k3; 3 from R2.3k2a; 2 from the ratings overhaul's R2.0b)
 //   B3.save.pack(L, S)              the save: { app, kind, saveVersion, gameVersion, savedAt, league, season } (plain data)
 //   B3.save.unpack(save)            checks and upgrades a save (a copy; the argument is not changed) and returns
 //                                   { league, season, upgraded: [from versions] }: a league that plays on (byId rebuilt)
@@ -23,15 +23,17 @@
 //   overhaul ('preOverhaul': version 1; the charter's clean reset, owner's choice: no converter, Part 1 item 7).
 // - Upgrade steps start after the overhaul. STEPS[2] (R2.3k2a) turns a version-2 save into version 3: every catcher gets Game
 //   Calling, drawn from the player's id (B3.players.gameCallingOf), the same value a new league would give that player.
+//   STEPS[3] (R2.3k3) turns a version-3 save into version 4: Craftiness, scratched as a rating (owner's choice, Dec 18), is deleted
+//   from every player that has it (pitchers; nothing else changes).
 // - An upgrade step changes only what its version changed, and the next version's checks run after the last step.
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
 
-  const VERSION = 3;
+  const VERSION = 4;
   const FIRST = 2; // the oldest version that loads: version 1 is from before the ratings overhaul (R2.0b)
-  // The oldest version with today's shape (checkCurrent): version 3 only added a rating (R2.3k2a), so a damaged version-2 save is
-  // refused when it is read (B3.save.parse, an Import's summary), as before, not only after its upgrade.
+  // The oldest version with today's shape (checkCurrent): version 3 only added a rating (R2.3k2a) and version 4 only took one away
+  // (R2.3k3), so a damaged version-2 or version-3 save is refused when it is read (B3.save.parse, an Import's summary), as before, not only after its upgrade.
   const SHAPE = 2;
   const APP = 'baseball3';
 
@@ -113,6 +115,19 @@
         for (const k of LISTS) {
           for (const p of Array.isArray(t.org[k]) ? t.org[k] : []) {
             if (isObj(p) && p.pos === 'C' && isObj(p.ratings) && p.ratings.gameCalling === undefined) p.ratings.gameCalling = B3.players.gameCallingOf(p);
+          }
+        }
+      }
+    },
+    // 3 -> 4 (R2.3k3): Craftiness is scratched (owner's choice, Dec 18; state.md 274), so it leaves every player that carries it. Only
+    // pitchers were ever given it; the step checks every player in the five lists alike (Claude's default), so none is missed.
+    3: function (x) {
+      const teams = isObj(x.league) && Array.isArray(x.league.teams) ? x.league.teams : [];
+      for (const t of teams) {
+        if (!isObj(t) || !isObj(t.org)) continue;
+        for (const k of LISTS) {
+          for (const p of Array.isArray(t.org[k]) ? t.org[k] : []) {
+            if (isObj(p) && isObj(p.ratings) && Object.prototype.hasOwnProperty.call(p.ratings, 'craftiness')) delete p.ratings.craftiness;
           }
         }
       }

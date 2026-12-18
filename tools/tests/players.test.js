@@ -82,7 +82,7 @@ module.exports = function (t) {
     const big = starters.concat(relievers);
     near(mean(big.map((p) => p.ratings.command)), 50, 1.2, 'command mean');
     // The inert keys (R2.0b): placeholder draws at 50 +- 12.2 (R2.4 fits them).
-    for (const k of ['spin', 'extension', 'craftiness']) { near(mean(big.map((p) => p.ratings[k])), 50, 1.2, k + ' mean'); near(sd(big.map((p) => p.ratings[k])), 12.2, 1.0, k + ' sd'); }
+    for (const k of ['spin', 'extension']) { near(mean(big.map((p) => p.ratings[k])), 50, 1.2, k + ' mean'); near(sd(big.map((p) => p.ratings[k])), 12.2, 1.0, k + ' sd'); }
     near(mean(starters.map((p) => p.ratings.velocity)), 50, 1.5, 'starters Velocity');
     near(mean(relievers.map((p) => p.ratings.velocity)) - mean(starters.map((p) => p.ratings.velocity)), 5, 2, 'relievers throw harder');
     // Session 31: the grades lean against Velocity (GEN.veloGrades), so Command's lean shows against the grades.

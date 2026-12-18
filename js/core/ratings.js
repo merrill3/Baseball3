@@ -22,17 +22,18 @@
 // and Timing became Barrel (owner's choice, spec 6.1), Recognition Vision, a pitch's grade its Mastery; Deception, the Aim
 // tendency and the five pair synergies are gone (owner's choices, spec 6.2 and section 3), their hooks at today's neutral
 // (pit.deception 1; pit.soft pinned at 0.89, B3.tune.PIT) until R2.3 gives their jobs to the physics; Aim's pit.aim is set from the
-// hidden tendency Zone Intent from R2.3m (continuous, RATE.zoneK). Stored key still without a hook: Craftiness (R2.3's second half);
-// Spin, Extension and Arm Slot are live since R2.1.
+// hidden tendency Zone Intent from R2.3m (continuous, RATE.zoneK). Spin, Extension and Arm Slot are live since R2.1.
 // R2.3k2a (owner's choice, Dec 18: the catcher's game calling is its own shown catcher rating): Game Calling (catchers only, like
-// Framing) is stored and inert, beside Craftiness, until R2.3k2 gives both their work.
+// Framing) is stored and inert until R2.3k2 gives it its work.
+// R2.3k3 (owner's choice, Dec 18; state.md 274): Craftiness is scratched as a rating (MLB shows a sequencing style but no payoff);
+// the key is gone from every list here, and B3.save.STEPS[3] takes it out of older saves.
 // R2.2s (owner's choice, Dec 12: the Contact / Barrel split, amending spec 6.1): Barrel splits in two stored ratings. Contact (bat to
 // ball) keeps the spatial *where* error (contactSd), Barrel's share of the timing spread (timingSd) and handling velocity (timingTop);
 // Barrel (quality of contact) keeps squaring up (square). With Barrel = Contact a player plays exactly as one Barrel did before.
 //
 // A player can carry (every part optional; anything missing is average, AVG):
 //   ratings     { contact, barrel, launch, rawPower, vision, discipline,            hitting,
-//                 velocity, command, stamina, spin, extension, craftiness,          pitching (spin, craftiness inert),
+//                 velocity, command, stamina, spin, extension,                      pitching,
 //                 range, hands, arm, framing, gameCalling, speed, baserunning }    defense and running (gameCalling inert)
 //                                                                                  (DESIGN.md section 10), 1-99
 //   arsenal     { FF: { mastery, shape, gap }, ... }   a mastery (1-99) and a shape (-1 fly-ball tilt to +1
@@ -62,7 +63,7 @@
   const PHYS = ['extension', 'spin'];
   // Stored with no hook yet (R2.0b): outside the groups and the cap, so they can't move anything until their step. Game Calling
   // (R2.3k2a) is a catcher's rating, kept here and not in DEF, so it stays out of the defense cap until R2.3k2 (Claude's default).
-  const INERT = ['craftiness', 'gameCalling'];
+  const INERT = ['gameCalling'];
   const ALL = HIT.concat(PIT, ['stamina'], PHYS, INERT, DEF);
   const HITTER_TEND = ['aggressiveness', 'swingPath'];
   const PITCHER_TEND = ['armSlot', 'zoneIntent'];
