@@ -1,0 +1,594 @@
+{
+ "moves": [
+  {
+   "key": "league|league.seconds",
+   "src": "league",
+   "row": "league.seconds",
+   "field": "mean of seeds 1,2,3",
+   "base": 38.88933333333333,
+   "after": 78.03566666666667,
+   "move": 39.14633333333334,
+   "band": 1.5684403316907098,
+   "x": 24.958764794791595,
+   "named": false,
+   "machine": true
+  },
+  {
+   "key": "ledger|class.GB_E|rate",
+   "src": "ledger",
+   "row": "class.GB_E",
+   "field": "rate",
+   "base": 0.10029290005955763,
+   "after": 0.007779344776674631,
+   "move": -0.09251355528288299,
+   "band": 0.014340351855422082,
+   "x": 6.451275130177762,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "league|league.errors",
+   "src": "league",
+   "row": "league.errors",
+   "field": "mean of seeds 1,2,3",
+   "base": 0.50802105236829,
+   "after": 0.3915949773482059,
+   "move": -0.11642607502008406,
+   "band": 0.028311564045288253,
+   "x": 4.112315195085813,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b vision.whiff.m.high|p5",
+   "src": "bat",
+   "row": "R2.3b vision.whiff.m.high",
+   "field": "p5",
+   "base": 18.97,
+   "after": 20.12,
+   "move": 1.1500000000000021,
+   "band": 0.2800000000000189,
+   "x": 4.107142857142588,
+   "named": false
+  },
+  {
+   "key": "bat|L1.raw_power.batCap|p50",
+   "src": "bat",
+   "row": "L1.raw_power.batCap",
+   "field": "p50",
+   "base": -0.07,
+   "after": -0.06,
+   "move": 0.010000000000000009,
+   "band": 0.0028000000000000004,
+   "x": 3.5714285714285743,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b vision.chase.brk|p95",
+   "src": "bat",
+   "row": "R2.3b vision.chase.brk",
+   "field": "p95",
+   "base": 43.32,
+   "after": 41.66,
+   "move": -1.6600000000000037,
+   "band": 0.5599999999999881,
+   "x": 2.964285714285784,
+   "named": false
+  },
+  {
+   "key": "ledger|class.FB_E|rate",
+   "src": "ledger",
+   "row": "class.FB_E",
+   "field": "rate",
+   "base": 0.015332634696025508,
+   "after": -0.0010546062954469363,
+   "move": -0.016387240991472443,
+   "band": 0.005607311097350865,
+   "x": 2.9224775845261166,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|total|conversion",
+   "src": "ledger",
+   "row": "total",
+   "field": "conversion",
+   "base": 0.4152637850468762,
+   "after": 0.28007180311994107,
+   "move": -0.13519198192693516,
+   "band": 0.056253171728083785,
+   "x": 2.703839638538703,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.PU_E|rate",
+   "src": "ledger",
+   "row": "class.PU_E",
+   "field": "rate",
+   "base": 0.013105629626988618,
+   "after": 0.0010104951050263194,
+   "move": -0.012095134521962298,
+   "band": 0.004682193787731108,
+   "x": 2.583219548420986,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.LD_E|rate",
+   "src": "ledger",
+   "row": "class.LD_E",
+   "field": "rate",
+   "base": 0.004793588683062195,
+   "after": -0.0011234164908652939,
+   "move": -0.005917005173927489,
+   "band": 0.002317050239262694,
+   "x": 2.5536801376435982,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|total|rate",
+   "src": "ledger",
+   "row": "total",
+   "field": "rate",
+   "base": 0.09764751291839825,
+   "after": -0.022667624368096075,
+   "move": -0.12031513728649433,
+   "band": 0.207704248674189,
+   "x": 2.4063027457298864,
+   "cap": true,
+   "named": false
+  },
+  {
+   "key": "ledger|roll.GB|rate",
+   "src": "ledger",
+   "row": "roll.GB",
+   "field": "rate",
+   "base": 0.27693536333226415,
+   "after": 0.16125479897149894,
+   "move": -0.11568056436076521,
+   "band": 0.09157400451181774,
+   "x": 2.313611287215304,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|roll.GB|sum",
+   "src": "ledger",
+   "row": "roll.GB",
+   "field": "sum",
+   "base": 0.17510233337349695,
+   "after": 0.06176608960480637,
+   "move": -0.11333624376869059,
+   "band": 0.09784290594846799,
+   "x": 2.2667248753738116,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.GB_E|advance",
+   "src": "ledger",
+   "row": "class.GB_E",
+   "field": "advance",
+   "base": -0.022815569772915663,
+   "after": -0.009831299116797145,
+   "move": 0.012984270656118518,
+   "band": 0.005773159008497367,
+   "x": 2.2490755298801397,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|total|gap",
+   "src": "ledger",
+   "row": "total",
+   "field": "gap",
+   "base": -0.049617873091228226,
+   "after": -0.15344935702252727,
+   "move": -0.10383148393129904,
+   "band": 0.19102155761865003,
+   "x": 2.076629678625981,
+   "cap": true,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b discipline.chase.opp|p50",
+   "src": "bat",
+   "row": "R2.3b discipline.chase.opp",
+   "field": "p50",
+   "base": 27.87,
+   "after": 27.58,
+   "move": -0.2900000000000027,
+   "band": 0.13999999999999702,
+   "x": 2.0714285714286347,
+   "named": false
+  },
+  {
+   "key": "ledger|group.PU|conversion",
+   "src": "ledger",
+   "row": "group.PU",
+   "field": "conversion",
+   "base": -0.022935180885630957,
+   "after": -0.040536961180649644,
+   "move": -0.017601780295018687,
+   "band": 0.008727110545603234,
+   "x": 2.016908139646124,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|roll.GB|advance",
+   "src": "ledger",
+   "row": "roll.GB",
+   "field": "advance",
+   "base": -0.09724866221282964,
+   "after": -0.06206520338401307,
+   "move": 0.03518345882881657,
+   "band": 0.020089798654142354,
+   "x": 1.751309678833542,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.PU_E|context",
+   "src": "ledger",
+   "row": "class.PU_E",
+   "field": "context",
+   "base": -0.003823984349739741,
+   "after": -0.0007177597151606316,
+   "move": 0.003106224634579109,
+   "band": 0.0019007269944473233,
+   "x": 1.6342297676907094,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|total|advance",
+   "src": "ledger",
+   "row": "total",
+   "field": "advance",
+   "base": -0.10853209879896798,
+   "after": -0.05159305908000955,
+   "move": 0.05693903971895843,
+   "band": 0.03544417912320989,
+   "x": 1.6064426127920415,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.LD_1B|advance",
+   "src": "ledger",
+   "row": "class.LD_1B",
+   "field": "advance",
+   "base": -0.012655737635916514,
+   "after": -0.00009751675592919206,
+   "move": 0.012558220879987323,
+   "band": 0.007827679263563635,
+   "x": 1.604335136525517,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "bat|B1.json sweet|width",
+   "src": "bat",
+   "row": "B1.json sweet",
+   "field": "width",
+   "base": 1.23,
+   "after": 1.33,
+   "move": 0.10000000000000009,
+   "band": 0.07000000000000006,
+   "x": 1.4285714285714286,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b discipline.chase.same|p95",
+   "src": "bat",
+   "row": "R2.3b discipline.chase.same",
+   "field": "p95",
+   "base": 41.37,
+   "after": 39.97,
+   "move": -1.3999999999999986,
+   "band": 0.980000000000004,
+   "x": 1.4285714285714213,
+   "named": false
+  },
+  {
+   "key": "bat|L1.swing_path.pull.tiers|t30",
+   "src": "bat",
+   "row": "L1.swing_path.pull.tiers",
+   "field": "t30",
+   "base": 33.13,
+   "after": 33.33,
+   "move": 0.19999999999999574,
+   "band": 0.14000000000002188,
+   "x": 1.4285714285711748,
+   "named": false
+  },
+  {
+   "key": "ledger|group.hardGB|conversion",
+   "src": "ledger",
+   "row": "group.hardGB",
+   "field": "conversion",
+   "base": 0.04010071001326024,
+   "after": -0.03102692213731581,
+   "move": -0.07112763215057605,
+   "band": 0.06705802306349837,
+   "x": 1.422552643011521,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b vision.read.spread|p5",
+   "src": "bat",
+   "row": "R2.3b vision.read.spread",
+   "field": "p5",
+   "base": -0.68,
+   "after": -1.14,
+   "move": -0.45999999999999985,
+   "band": 0.34999999999999953,
+   "x": 1.3142857142857156,
+   "named": false
+  },
+  {
+   "key": "bat|L1.raw_power.blast|width",
+   "src": "bat",
+   "row": "L1.raw_power.blast",
+   "field": "width",
+   "base": 0.78,
+   "after": 0.82,
+   "move": 0.039999999999999925,
+   "band": 0.031200000000000002,
+   "x": 1.2820512820512795,
+   "named": false
+  },
+  {
+   "key": "ledger|class.GB_1B|advance",
+   "src": "ledger",
+   "row": "class.GB_1B",
+   "field": "advance",
+   "base": -0.035217846363137954,
+   "after": -0.020034319289007643,
+   "move": 0.015183527074130312,
+   "band": 0.011847041018689362,
+   "x": 1.2816303286345898,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b vision.chase.off|p95",
+   "src": "bat",
+   "row": "R2.3b vision.chase.off",
+   "field": "p95",
+   "base": 43.17,
+   "after": 41.42,
+   "move": -1.75,
+   "band": 1.3999999999999702,
+   "x": 1.2500000000000266,
+   "named": false
+  },
+  {
+   "key": "bat|L1.raw_power.maxev|p95",
+   "src": "bat",
+   "row": "L1.raw_power.maxev",
+   "field": "p95",
+   "base": 96.44,
+   "after": 96.6,
+   "move": 0.1599999999999966,
+   "band": 0.13999999999997215,
+   "x": 1.142857142857346,
+   "named": false
+  },
+  {
+   "key": "bat|L1.discipline.swing_take|p5",
+   "src": "bat",
+   "row": "L1.discipline.swing_take",
+   "field": "p5",
+   "base": -1.13,
+   "after": -1.21,
+   "move": -0.08000000000000007,
+   "band": 0.06999999999999851,
+   "x": 1.1428571428571683,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b discipline.chase.even|width",
+   "src": "bat",
+   "row": "R2.3b discipline.chase.even",
+   "field": "width",
+   "base": 1.09,
+   "after": 1.01,
+   "move": -0.08000000000000007,
+   "band": 0.07000000000000006,
+   "x": 1.1428571428571428,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b discipline.chase.ahead|p50",
+   "src": "bat",
+   "row": "R2.3b discipline.chase.ahead",
+   "field": "p50",
+   "base": 26.98,
+   "after": 26.74,
+   "move": -0.240000000000002,
+   "band": 0.21000000000000796,
+   "x": 1.142857142857109,
+   "named": false
+  },
+  {
+   "key": "ledger|class.GB_E|context",
+   "src": "ledger",
+   "row": "class.GB_E",
+   "field": "context",
+   "base": 0.02032954816610355,
+   "after": 0.009642227829074708,
+   "move": -0.010687320337028842,
+   "band": 0.009490835760982398,
+   "x": 1.1260673565720407,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.FB_E|advance",
+   "src": "ledger",
+   "row": "class.FB_E",
+   "field": "advance",
+   "base": -0.0024006785509182436,
+   "after": -0.00029615028928326863,
+   "move": 0.002104528261634975,
+   "band": 0.001947736987575737,
+   "x": 1.0804992024382045,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|roll.LD|advance",
+   "src": "ledger",
+   "row": "roll.LD",
+   "field": "advance",
+   "base": -0.011952935795102353,
+   "after": 0.008592725091665377,
+   "move": 0.02054566088676773,
+   "band": 0.019099709404294524,
+   "x": 1.0757054179132215,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|roll.GB|context",
+   "src": "ledger",
+   "row": "roll.GB",
+   "field": "context",
+   "base": -0.0045843677459375546,
+   "after": -0.0374235059826795,
+   "move": -0.03283913823674195,
+   "band": 0.032299011142464196,
+   "x": 1.0167227130234844,
+   "cap": false,
+   "named": false
+  }
+ ],
+ "missing": [],
+ "shape": [],
+ "fresh": [],
+ "flips": [
+  {
+   "row": "bat|B1.json gb",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "bat|G-SQ worth",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "bat|L1.raw_power.effort.ev",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "bat|L1.raw_power.speedCost.whiff (links off)",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "bat|L1.raw_power.speedCost.zone_contact (links off)",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|P6.sep.fe.whiff.2025",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|L1.movement.hb_SI",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|X3 FF_popup_gap",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|X3 SI_whiff_gap",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.eff_link.FS_v",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.all",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.FC",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.SL",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.FS",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|P5.ev_D.sb",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  }
+ ],
+ "skipped": [],
+ "counts": {
+  "bat": {
+   "before": {
+    "pass": 71,
+    "miss": 31,
+    "nb": 5
+   },
+   "after": {
+    "pass": 70,
+    "miss": 32,
+    "nb": 5
+   }
+  },
+  "pitch": {
+   "before": {
+    "pass": 107,
+    "miss": 27,
+    "nb": 8
+   },
+   "after": {
+    "pass": 109,
+    "miss": 25,
+    "nb": 8
+   }
+  }
+ },
+ "unnamed": 36,
+ "ok": false
+}

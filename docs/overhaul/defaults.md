@@ -72,6 +72,15 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | r1: balks and pickoff-throw errors stay one between-pitch bucket for r3 | split by a guessed ratio | state 290 | |
 | Dec 18 | C | r1: fielder from spray; 30-step cells; leave-one-out pitcher/catcher adjustment; BB% and zone% counted from the pitches | — | state 290 | |
 | Dec 18 | — | **The fourth tier, "Decided while you were away"** (major but reversible; a pre-set rule or written fork; Phase 2 branch only; never an owner's choice or what a player sees): **owner's choice, yes as written** (`state.md` 294) | keep three tiers | charter 5.1 | owner's choice |
+| Dec 18 | S | r2's ledger clause read as written: the ROE cut seen in `roll.GB` and the grounder groups' conversion counts as a miss | read the error classes' rollups as exempt | state 300 | |
+| Dec 18 | S | r2 ships nothing; the candidate kept as `tools/lib/audit/r23r2/candidate.patch` | keep the mechanism with `ERR.adv` 0 (would ship the ROE cut alone) | state 300 | |
+| Dec 18 | S | r2's total-errors bar kept at 0.41–0.46 (the owner's MLB 0.42–0.45 and 295 agree); ROE and advance-only midpoints sum to 0.37 | loosen the bar | state 300 | |
+| Dec 18 | C | An advance-only error on a hit is the outfielder's who picked it up, only short of home, and it voids any throw for an out | the throw still made | state 300 | |
+| Dec 18 | C | A relay's error only when a relay to first is thrown; the batter takes second if open; the play is an FC | the batter stays at first | state 300 | |
+| Dec 18 | C | Box text "X advances on an error by the left fielder." | other wording | state 300 | |
+| Dec 18 | C | The log's `err` carries `r` (ids moved), the play's `adv` and `scored`; no draw when `ERR.adv` is 0 | always draw | state 300 | |
+| Dec 18 | C | The relay error's script: the throw reaches first with an `error` event | a throw past the bag (broke the script's speed check) | state 300 | |
+| Dec 18 | C | `ERR.adv` fitted by a line through 0.02, 0.022 and 0.03 on seeds 1–2: 0.0224 | bisection | state 300 | |
 | Dec 18 | S | j3g: "the rest" = the walks' and HBP's part of wOBA (additive weights, so balls in play + rest = the whole slope exactly); 292's split by per-ball rows differs by 0.13 in the low tercile | 292's split | state 305 | |
 | Dec 18 | S | j3g: BB % = walks / PA, partial slope read literally (wOBA residualized on BB %, then on LA) with the Frisch–Waugh partial beside it, and with BB + HBP % | FWL alone | state 305 | |
 | Dec 18 | S | j3g: each cache's own EV-p90 terciles and LA SD; bootstrap over hitter-seasons within a group (membership fixed, seed 1, 1,000 draws, one draw gives every statistic) | re-drawing the terciles each draw | state 305 | |

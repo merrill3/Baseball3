@@ -1,0 +1,33 @@
+{
+ "seeds": [
+  "1"
+ ],
+ "tweak": null,
+ "seasons": [
+  {
+   "seed": "1",
+   "games": 2432,
+   "team_games": 4864,
+   "roe_tg": 0.5109,
+   "adv_tg": 0,
+   "adv_hit_tg": 0,
+   "adv_relay_tg": 0,
+   "errors_tg": 0.5109,
+   "runs_tg": 4.366,
+   "earned_share": 0.9126,
+   "unearned_tg": 0.3816,
+   "rbi_tg": 4.2829,
+   "errors_by_pos_tg": {
+    "1B": 0.0724,
+    "2B": 0.1049,
+    "3B": 0.1215,
+    "C": 0.0066,
+    "CF": 0.0208,
+    "LF": 0.0121,
+    "P": 0.0249,
+    "RF": 0.0099,
+    "SS": 0.138
+   }
+  }
+ ]
+}
