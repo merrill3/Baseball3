@@ -2172,3 +2172,45 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - **(B) Build it now:** a lateness link between spray and exit speed, plus a slice-form refit. That's about 2–3 more packets.
   - Either way, d4b's measured point is kept in `tools/lib/audit/` (state 230) as the starting point.
 - **The independent packets go on** (f5, h, e1–e3: none depends on the Lift chain, and the owner already approved them). Claude's default: stopping them too would idle the day without sparing any of the owner's choices.
+
+## 232. R2.3f5: a mishit slowing the batter doesn't pass; nothing shipped (Dec 18, 2026; branch `claude/r23f5-mishit` from `claude/optimistic-rubin-5osy34` at `dba2eda`; a cloud packet session, Opus medium)
+- **Result: ship nothing (the pre-set rule).** No size of the new delay puts the center tappers under 70 mph at .089 ± .03 while the soft grounders' in-park hits gap stays within ±.003, and infield hits a team-game leave 0.80–0.86 on the low side before the tappers get close. **The behaviour is unchanged:** the new key `BALL.mishitBox` is in `tune.js` at **0 (off)**, and the engine plays exactly as at `dba2eda` (checksum **893d326b**, seasons identical). **Claude's default, flagged:** as with f4's `onRunCap`, I kept the mechanism off rather than delete it, because the fit tools use it and it records the shape that was tried; the architect may revert it (`js/core/ball.js` `offense`/`mishitOf`/`mishitLate`, `js/core/pitch.js` `contact.mis`, three keys in `tune.js`).
+- **The mechanism (step 1):** the batter's start out of the box is `boxTime + BALL.mishitBox × (m − BALL.mishitMid)`, where `m` is the ball's mishit loss:
+  - in the engine, the contact's own: `contact.mis = 1 − ev / top`, the share of that swing's most exit speed (bat and pitch speed) the ball lost to off-center, along-the-bat, timing, location and noise (clipped 0–1; no new random draw);
+  - on a replayed real ball (no swing), its exit speed mapped: `1 − ev / BALL.mishitTop`, with `mishitTop` **106 mph** (the engine's mean `top` over its balls in play, 105.9, measured on 300 rated test games);
+  - `mishitMid` **0.181**: MLB 2024–26's mean mapped loss over ground balls in play (measured on cache v2). So the average grounder keeps `batterBox` (fitted to Savant's home to first), a topped or jammed ball leaves late and a squared-up one a little early. Centering was needed: the tappers alone are 1.5 % of balls, so taking .2 of a hit off them costs the soft gap .003 by itself, and an uncentered delay can only take hits away.
+  - The infield's adapt (`BALL.adapt`, hurrying against fast runners) compares with an average runner given the same delay, so it answers the runner's speed, not this ball's mishit.
+- **Step 2, the fit** (`tools/mishitfit.js`, new; every 2024–2026 ball in cache v2, Denver out, each with its batter's side, common random numbers, 1 rep, 357,225 balls; points in `tools/lib/audit/v2/mishit-r23f5.json`). Real: tappers .089; under 70 mph pulled .133, opposite .234.
+
+  | form, size (s) | center tappers <70 | pulled / opposite <70 | 70–80 mph opp / ctr / pull | soft gb gap | hard gb gap | all in-park hits / TB gap |
+  |---|---|---|---|---|---|---|
+  | base (0) | .290 | .145 / .188 | .139 / .242 / .054 | **+.0001** | +.0011 | +.0052 / +.0146 |
+  | linear 0.5 | .251 | .096 / .121 | .122 / .208 / .045 | −.0043 | +.0022 | +.0016 / +.0117 |
+  | linear 1 | .214 | .060 / .077 | .111 / .173 / .036 | −.0077 | +.0038 | −.0005 / +.0106 |
+  | linear 1.5 | .180 | .038 / .051 | .104 / .150 / .030 | −.0101 | +.0057 | −.0011 / +.0113 |
+  | linear 2 | **.142** | .022 / .035 | .100 / .122 / .026 | **−.0122** | +.0080 | −.0010 / +.0129 |
+  | m² shape, 2 | .086 | .006 / .016 | .103 / .129 / .028 | −.0111 | +.0126 | +.0047 / +.0221 |
+  | m⁴ shape, 1.5 | .162 | .020 / .021 | .184 / .289 / .072 | −.0008 | **+.0107** | +.0130 / +.0297 |
+  | m⁴ shape, 2 | .140 | .014 / .017 | .211 / .307 / .080 | +.0026 | **+.0153** | +.0211 / +.0413 |
+
+  - Infield hits a team-game (`infieldhits.js --seed=1 --lever=mishitAt:K`, the linear form in the engine): base **0.922**, size 1 **0.790**, size 2 **0.758** (MLB 0.83). The bar is crossed near size 0.9, where the tappers are about .22 and the soft gap about −.007.
+  - **Why it fails:** exit speed can't tell a center tapper from a pulled or opposite-field one. Real hits under 70 mph are .089 center against .133 pulled and .234 opposite; the engine's are .290 / .145 / .188. A delay by mishit slows all three alike, so the side rollers (already low) collapse to .02–.05 while the center ones are still at .14–.21, and the soft gap goes −.010 or worse. The early start for squared-up grounders is too small in the linear form to make it back (70–90 mph grounders lose hits too, because their mapped loss sits near the mean).
+  - The steeper shapes (m², m⁴, normalized so the average grounder still keeps `batterBox`; tried in the tool only, not built into the engine, since they'd be a second size) move more of the delay onto the worst mishits, but the side tappers still fall with the center ones, and m⁴ only balances the soft gap by starting squared-up grounders up to 0.36 s early: hard grounders +.011 to +.015, all in-park TB +.03 to +.04, which would push infield hits up, not down.
+  - **Best fit (f4's rule: the smallest larger miss, in bar half-widths), the linear form:** size about **1.4 s**: tappers about .19 (3.4 widths high), soft gap about −.009 (3.1 widths), infield hits about 0.77 (seed 1, interpolated; below the bar). Worse than f4's best (2.2 widths). Not shipped.
+  - **What the data says for a later pass (no lever picked):** the center excess is about *where* the tapper goes and who reaches it, as 215 and 218a said, not about the batter's start or the throw's cost. Any race lever that keys on the ball's speed takes the side rollers down with it.
+- **Gates** (the engine plays as at `dba2eda`; `mishitBox` 0):
+  - `test.js` **282 passed** (279 + 3 new); `gametest.js 1000 7` all checks passed, checksum **893d326b** (unchanged).
+  - `seasontest.js` seeds 1 / 2 / 3: runs **4.42 / 4.41 / 4.50**, HR **1.19 / 1.17 / 1.17**, all checks passed; times 42.9 / 44.0 / 44.3 s (the three run side by side).
+  - Drift guard (`driftcheck.js` against `base-r23.json`, the three seasons, `--partial --skip-time`): **no unnamed drift**; the only value past its band is the seasons' time (run three at once on this container; not counted).
+  - Ladders: not re-run (nothing shipped; the engine is identical by checksum and season lines). The base stays as pinned at `faa0f6b`.
+- **Tests changed:** none. New: `tools/tests/mishit.test.js` (3 tests: `mishitOf`'s mapping; a swing's contact carries `mis` in 0–1; a positive size cuts tapper hits and leaves a ball at the average loss alone).
+- **Tools:** `tools/mishitfit.js` (new; `--box=`, `--pow=` for the shapes, `--mid=`, `--json=`); `tools/replay.js` `field()` takes `opts.mis(b)` (a ball's mishit loss; else `B3.ball` maps its exit speed); `tools/infield.js` gains the set-lever `mishitAt:K` (also for `infieldhits.js --lever`).
+- **Claude's defaults:**
+  - The measure: the contact's whole exit-speed loss against that swing's own top (the task's "the exit-speed loss on that ball"), and for real balls the exit speed over the engine's mean top (106).
+  - Centering the delay on MLB's average grounder (`mishitMid` 0.181, measured), so `batterBox` keeps its Savant fit; the delay applies to every ball in play (the batter's start), not ground balls only.
+  - The adapt sees the same delay for its average runner.
+  - The shapes m² and m⁴ tried in the tool only, as a check that no shape rescues the form; the linear form is the one built.
+  - Infield hits on seed 1 only, at sizes 0, 1 and 2 (the first two bars already decide).
+  - Keeping the mechanism at 0 (above, flagged).
+- **Not run:** the browser checks (the architect's; `contact.mis` is a new field on the contact object, nothing in `js/ui/` reads it). Ladders (nothing shipped). `parks.js`, `calibrate.js`.
+- **Hand-off:** R2.3f5 done on `claude/r23f5-mishit` (not merged). The mishit delay doesn't pass the pre-set rule, so nothing ships; the infield-hit excess stays the known gap 218a accepted. Next is R2.3h after the architect's review.

@@ -1029,6 +1029,10 @@
     lefty: 0.12,       // R2.3f2 (the architect's ruling, state.md 212: a measured value, not a fit): 0.12, was 0.08. Seconds a
                        // left-handed batter saves to first: Savant 2024-2026 sprint times, batters who bat one way only, at the
                        // same sprint speed a lefty is 0.11-0.125 s quicker (R2.3f1, state.md 211)
+    mishitBox: 0,      // R2.3f5 (owner's choice, Dec 14: a mishit slows the batter out of the box; the size Claude's default, fitted):
+                       // seconds added to the batter's start per unit of the ball's mishit loss above mishitMid (B3.ball.mishitOf)
+    mishitMid: 0.181,  // ... the mishit loss of MLB's average ground ball in play (2024-2026, mapped at mishitTop), where the start stays batterBox
+    mishitTop: 106,    // ... mph: a real ball's exit speed maps to its loss as 1 - ev / mishitTop (the engine's mean top over its balls in play, 105.9)
     pivot: 0.45,       // seconds for the pivot man to catch and throw on a double play
     onRun: 0.036,      // R2.3f2 (the architect's named lever, state.md 212; the value Claude's default, fitted): 0.036, was 0.02 (x1.80):
                        // fitted on tools/replay.js's soft grounders (under 90 mph, under 10 degrees; every 2024-2026 ball in

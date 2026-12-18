@@ -234,7 +234,7 @@
   }
 
   // The batter and the runners at contact. Runners who were stealing are already on their way.
-  function offense(g, steal, pitch) {
+  function offense(g, steal, pitch, contact) {
     const B = T().BALL, bt = g.teams[g.half];
     const id = bt.lineup[bt.spot];
     const w = B3.pitch.who(g);
@@ -256,8 +256,23 @@
       out.push({ from: i + 1, id: rn.id, run: inp, going: going, s0: s0, v0: v0 });
     }
     const inp = bt.inp[id].run;
-    const batter = { from: 0, id: id, run: inp, going: false, s0: 0, v0: 0, box: boxTime(inp.speed, w.bats), bats: w.bats };
+    const late = mishitLate(contact);
+    const batter = { from: 0, id: id, run: inp, going: false, s0: 0, v0: 0, box: boxTime(inp.speed, w.bats) + late, late: late, bats: w.bats };
     return { runners: out, batter: batter };
+  }
+
+  // R2.3f5 (owner's choice, Dec 14): a mishit slows the batter out of the box. Seconds added to his start: BALL.mishitBox x (the
+  // ball's mishit loss - BALL.mishitMid), so a jammed or topped swing leaves late and a squared-up one a little early, while a
+  // ground ball of the average loss (MLB 2024-2026's, mapped) keeps BALL.batterBox (Savant's home to first). The loss is the
+  // contact's own (contact.mis, B3.pitch); a ball with none (a real ball replayed) maps its exit speed: 1 - ev / BALL.mishitTop.
+  function mishitOf(contact) {
+    if (!contact) return null;
+    if (contact.mis !== undefined) return contact.mis;
+    return Math.min(1, Math.max(0, 1 - contact.ev / T().BALL.mishitTop));
+  }
+  function mishitLate(contact) {
+    const B = T().BALL, m = mishitOf(contact);
+    return m === null || !B.mishitBox ? 0 : B.mishitBox * (m - B.mishitMid);
   }
 
   // Seconds from contact until the batter leaves the box: a right-handed batter at the placeholder Speed takes
@@ -649,7 +664,7 @@
     // The infield adjusts to the runner (Session 20): against a batter faster than the average one (the same side, at the
     // placeholder Speed) infielders play in and hurry their throw to first, and against a slower one they take their time,
     // making up BALL.adapt of the difference.
-    const avgT = arrive({ from: 0, run: { speed: T().RUN.speed } }, 1, boxTime(T().RUN.speed, bt.bats), 0, 0);
+    const avgT = arrive({ from: 0, run: { speed: T().RUN.speed } }, 1, boxTime(T().RUN.speed, bt.bats) + (bt.late || 0), 0, 0); // R2.3f5: the same start
     const hurry = B.adapt * (avgT - tb);
     // A fumble: everyone safe, a base each.
     if (g.rng.chance(E.ground * fd.hands * (stop.dive ? E.hard : 1))) {
@@ -929,7 +944,7 @@
     const pitch = g.pitch;
     const w = B3.pitch.who(g);
     const D = defense(g, w.bats);
-    const off = offense(g, steal, pitch);
+    const off = offense(g, steal, pitch, contact);
     const path = flight(contact, g.park);
     const S = new Script(D);
     if (!path.fair) {
@@ -1094,6 +1109,7 @@
     flight: flight,
     runTime: runTime,
     boxTime: boxTime,
+    mishitOf: mishitOf,
     throwTime: throwTime
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
