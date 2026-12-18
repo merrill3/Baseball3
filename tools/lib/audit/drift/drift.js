@@ -42,6 +42,117 @@ const FLOOR_REL = 0.04, FLOOR_ABS = 0.001, BAND_X = 7; // R2.3c1 step 0 (R2.3x h
 // value was the same on all nine seeds, so the floor wasn't reached. Ladders keep RULE (seed 1, three base seeds).
 const LEAGUE = { mode: 'mean', x: 3.5, floorRel: 0.04, floorAbs: 0.001, runSeeds: ['1', '2', '3'] };
 const MACHINE = { 'league.seconds': 1 };
+// The run ledger (R2.3i; phase2-r23.md 6.2, the final review's finding 2): tools/runledger.js's JSON on the engine cache of
+// seasons on the run seeds (1-3, `audit.js engine-cache --seasons=3 --seed=1`) against cache v2. Each part is a value
+// 'ledger|<row>|<field>' in runs a team-game: total (innings, running, rate, context, advance, gap, and the contact view's
+// count, quality, conversion), roll.<K|BB|GB|LD|FB|PU|other|cut> (rate, context, advance, sum; a roll of one class only its
+// sum), class.<outcome class>
+// (rate, context, advance) and group.<softGB|hardGB|LD|softFB|hardFB|PU|noEVLA> (count, quality, conversion). The base keeps
+// each part's value on every base season (one season a seed, seeds 1-9) and their SD; the band is the league line's rule
+// (mode 'mean': x * SD * sqrt(2 / the run seeds), a value the same on every seed gets the floor), and the base value is the
+// pooled ledger of the run seeds itself when given (what a run of the same code writes), else the mean of those seeds. A part
+// that moves more than LEDGER.cap (0.05 runs a team-game, the final review's rule) is flagged even inside its band, unless
+// named. A class (or roll, or group) absent from one file is 0 there: an outcome that never happened adds no runs.
+// The sizes (R2.3i, state.md 243; Claude's default, the R2.3c1 rule: the smallest multiple on half steps where the pooled rate
+// and every run's stay at or under 1%): nine pooled ledgers of other leagues (seeds 10-36 in threes) relabelled as seeds 1-3
+// flag 0.84% at 3x (runs up to 1.90%), 0.28% at 3.5x (one run 1.27%), 0.07% at 4x (every run 0.63% or less), so 4x. With the
+// cap on top, 0.84% (two runs over 1%: other leagues' players move whole roll-ups past 0.05). Eight re-rolls of the gate
+// seeds' own leagues (the games' dice only, tools/lib/audit/r23i/reroll.js: the noise a packet meets) flag 0.00% at 4x and
+// 0.08% with the cap (one value: total.gap, 0.071, the league's runs), every run 0.63% or less. So the cap stays 0.05.
+const LEDGER = { x: 4, floorRel: 0.04, floorAbs: 0.001, cap: 0.05, runSeeds: ['1', '2', '3'] };
+const ROLL = { strikeouts: 'K', 'walks + HBP': 'BB', 'bunts / other': 'other' };
+const GROUP = { 'soft grounders (<90 mph, <10 deg)': 'softGB', 'hard grounders (90+, <10)': 'hardGB', 'liners (10-25 deg)': 'LD',
+  'fly balls 25-50 deg, <95 mph': 'softFB', 'fly balls 25-50 deg, 95+ mph': 'hardFB', 'pop-ups (50+ deg)': 'PU', 'no EV/LA': 'noEVLA' };
+const slug = (s) => String(s).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+const ZERO_FILL = /^(roll|class|group)\./;
+// A runledger JSON's parts: { '<row>|<field>': runs a team-game }.
+function ledgerParts(L) {
+  const out = {}, put = (row, field, v) => { if (Number.isFinite(v)) out[row + '|' + field] = v; };
+  put('total', 'innings', L.innings.part); put('total', 'running', L.running.part);
+  put('total', 'rate', L.totals.rate); put('total', 'context', L.totals.ctx); put('total', 'advance', L.totals.adv);
+  put('total', 'gap', L.runs.eng_re - L.runs.mlb_re);
+  let c = 0, q = 0, v = 0;
+  for (const g of L.groups || []) { c += g.count; q += g.quality; v += g.conversion; }
+  put('total', 'count', c); put('total', 'quality', q); put('total', 'conversion', v);
+  // A roll of one class (strikeouts; the runner-out cut-offs) repeats that class's parts: only its sum is kept, so one move
+  // isn't counted twice (runledger.js's roll-up, its key for each class).
+  const rollOf = (c) => (c === 'K' ? 'strikeouts' : c === 'BB' || c === 'IBB' || c === 'HBP' ? 'walks + HBP' : c === 'bunt' || c === 'other' ? 'bunts / other' : c.split(' ')[0]);
+  const inRoll = {};
+  for (const r of L.classes || []) inRoll[rollOf(r.cls)] = (inRoll[rollOf(r.cls)] || 0) + 1;
+  for (const k in L.rolled || {}) {
+    const r = L.rolled[k], row = 'roll.' + (ROLL[k] || slug(k));
+    if (inRoll[k] !== 1) { put(row, 'rate', r.rate); put(row, 'context', r.context); put(row, 'advance', r.advance); }
+    put(row, 'sum', r.rate + r.context + r.advance);
+  }
+  for (const r of L.classes || []) { const row = 'class.' + slug(r.cls); put(row, 'rate', r.rate); put(row, 'context', r.context); put(row, 'advance', r.advance); }
+  for (const g of L.groups || []) { const row = 'group.' + (GROUP[g.group] || slug(g.group)); put(row, 'count', g.count); put(row, 'quality', g.quality); put(row, 'conversion', g.conversion); }
+  return out;
+}
+// A run's ledger: the parts, the seeds its engine cache played, the MLB years and the engine's team-games (a size check).
+function makeLedger(L, seeds) {
+  return { seeds: (seeds || LEDGER.runSeeds).map(String), years: L.inputs && L.inputs.years ? L.inputs.years.slice() : null,
+    team_games: L.teamGames ? L.teamGames.engine : null, parts: ledgerParts(L) };
+}
+const ledgerRuleOf = (base) => (base.ledger_rule ? { x: base.ledger_rule.x, floorRel: base.ledger_rule.floor_rel, floorAbs: base.ledger_rule.floor_abs, cap: base.ledger_rule.cap, runSeeds: base.ledger_rule.run_seeds } : null);
+function ledgerBand(v, lr) {
+  if (!(v.sd > 0)) return Math.max(lr.floorRel * Math.abs(v.base), lr.floorAbs);
+  return lr.x * v.sd * Math.sqrt(2 / Math.max(1, lr.runSeeds.length));
+}
+const ledgerText = (lr, seeds) => 'run ledger on seasons ' + seeds.join(', ') + ' (one a seed): band = ' + lr.x + ' x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds ' +
+  lr.runSeeds.join(', ') + ' compared; a value the same on every season: max(' + +(lr.floorRel * 100).toFixed(4) + '% of the base, ' + lr.floorAbs + '); any part moving more than ' + lr.cap + ' runs a team-game is flagged unless named';
+// A base with its ledger replaced. ledgers: makeLedger() of one season each (any seeds; the run seeds among them);
+// ref: makeLedger() of the pooled run seeds (optional; the base value). lr: LEDGER's fields to change.
+function withLedger(base, ledgers, ref, lr, note) {
+  lr = Object.assign({}, LEDGER, lr || {});
+  const out = JSON.parse(JSON.stringify(base));
+  for (const k of Object.keys(out.values)) if (out.values[k].src === 'ledger') delete out.values[k];
+  const per = {}, years = JSON.stringify(ledgers.length ? ledgers[0].years : null);
+  for (const l of ledgers) {
+    if (l.seeds.length !== 1) throw new Error('a base ledger is one season (seeds ' + l.seeds.join(',') + ')');
+    if (JSON.stringify(l.years) !== years) throw new Error('the base ledgers use different MLB years');
+    if (per[l.seeds[0]]) throw new Error('two base ledgers on seed ' + l.seeds[0]);
+    per[l.seeds[0]] = l;
+  }
+  const seeds = Object.keys(per).sort((a, b) => Number(a) - Number(b));
+  for (const s of lr.runSeeds) if (!per[s]) throw new Error('the ledger base has no season on run seed ' + s);
+  if (ref && (ref.seeds.join(',') !== lr.runSeeds.join(',') || JSON.stringify(ref.years) !== years)) throw new Error('the pooled ledger is not on the run seeds ' + lr.runSeeds.join(',') + ' with the same MLB years');
+  const keys = new Set();
+  for (const s of seeds) for (const k in per[s].parts) keys.add(k);
+  if (ref) for (const k in ref.parts) keys.add(k);
+  const get = (l, k) => (l.parts[k] !== undefined ? l.parts[k] : ZERO_FILL.test(k) ? 0 : undefined);
+  for (const k of keys) {
+    const vals = {};
+    for (const s of seeds) { const x = get(per[s], k); if (x !== undefined) vals[s] = x; }
+    const xs = Object.values(vals), [row, field] = k.split('|');
+    const own = lr.runSeeds.filter((s) => vals[s] !== undefined);
+    const b = ref ? get(ref, k) : own.length === lr.runSeeds.length ? meanOf(own.map((s) => vals[s])) : undefined;
+    if (b === undefined) continue;
+    out.values['ledger|' + k] = { src: 'ledger', row: row, field: field, base: b, sd: sdOf(xs), seeds: vals };
+  }
+  const tgs = seeds.map((s) => per[s].team_games).filter(Number.isFinite);
+  out.seeds.ledger = seeds;
+  out.ledger_rule = { x: lr.x, floor_rel: lr.floorRel, floor_abs: lr.floorAbs, cap: lr.cap, run_seeds: lr.runSeeds, years: ledgers[0].years,
+    season_team_games: tgs.length ? meanOf(tgs) : null, ref: ref ? 'pooled' : 'mean', text: ledgerText(lr, seeds) };
+  if (note !== undefined) out.note = note;
+  return out;
+}
+// The checks a run's ledger makes: [{ key, after, base, band, cap, field }] or { skip: why }.
+function ledgerChecks(base, runLedger) {
+  const lr = ledgerRuleOf(base);
+  if (!runLedger) return { skip: 'the run ledger not in the run' };
+  if (runLedger.seeds.join(',') !== lr.runSeeds.join(',')) return { skip: 'the run ledger is on seeds ' + runLedger.seeds.join(',') + ', the base compares ' + lr.runSeeds.join(',') };
+  if (JSON.stringify(runLedger.years) !== JSON.stringify(base.ledger_rule.years)) return { skip: 'the run ledger uses MLB years ' + JSON.stringify(runLedger.years) + ', the base ' + JSON.stringify(base.ledger_rule.years) };
+  const tg = base.ledger_rule.season_team_games;
+  if (tg && Number.isFinite(runLedger.team_games) && Math.abs(runLedger.team_games / (tg * lr.runSeeds.length) - 1) > 0.02) return { skip: 'the run ledger has ' + runLedger.team_games + ' engine team-games, not ' + lr.runSeeds.length + ' seasons\' (about ' + Math.round(tg * lr.runSeeds.length) + ')' };
+  const out = [];
+  for (const key in base.values) {
+    const v = base.values[key];
+    if (v.src !== 'ledger') continue;
+    const k = key.slice(7), after = runLedger.parts[k] !== undefined ? runLedger.parts[k] : ZERO_FILL.test(k) ? 0 : undefined;
+    out.push({ key: key, field: v.field, after: after, base: v.base, band: ledgerBand(v, lr), cap: lr.cap });
+  }
+  return out;
+}
 
 // A ladder row's numbers by name, or null when its engine text has none ("not built").
 function fields(row) {
@@ -82,9 +193,10 @@ function flatten(run) {
 
 const seedOf = (lad) => String(lad.meta ? lad.meta.seed : lad.seed);
 
-// Builds a run from the tools' JSON: bat and pitch ladders (one each) and any number of seasontest files.
-function makeRun(bat, pitch, seasons) {
+// Builds a run from the tools' JSON: bat and pitch ladders (one each), any number of seasontest files and a run ledger.
+function makeRun(bat, pitch, seasons, ledger) {
   const run = { tool: 'driftrun', bat: bat || null, pitch: pitch || null, seasons: {} };
+  if (ledger) run.ledger = ledger.parts ? ledger : makeLedger(ledger); // makeLedger() output, or a runledger JSON (the run seeds)
   for (const s of seasons || []) run.seasons[String(s.seed)] = s.line;
   return run;
 }
@@ -204,16 +316,18 @@ function counts(verdicts, src) {
   return c;
 }
 
-// Is a key named? A name is a row id (a ladder row's id, or a league-line id such as league.runs) or a whole key.
+// Is a key named? A name is a row id (a ladder row's id, a league-line id such as league.runs, a ledger row such as roll.GB),
+// a ledger part as row.field (roll.GB.rate) or a whole key.
 function namedBy(names, key) {
   const parts = key.split('|');
-  return names.has(key) || names.has(parts[1]) || names.has(parts.slice(0, 2).join('|'));
+  return names.has(key) || names.has(parts[1]) || names.has(parts.slice(0, 2).join('|')) || (parts[0] === 'ledger' && names.has(parts[1] + '.' + parts[2]));
 }
 
 // Compares a run with the base. names: the row ids the packet's report gives under "Moved".
 // -> { moves: [{ key, src, row, field, base, after, move, band, x, named, machine }] largest first (by x),
 //      missing: [{ key, named }], shape: [{ row, before, after, named }], fresh: [keys], flips: [{ row, before, after }],
 //      skipped: [what wasn't compared], counts: { src: { before, after } }, unnamed: count, ok }
+// A ledger move inside its band but over the cap has cap: true, and x = the move over the cap.
 function compare(base, run, names, opts) {
   names = new Set(names || []);
   opts = opts || {};
@@ -230,6 +344,20 @@ function compare(base, run, names, opts) {
   const lr = leagueRuleOf(base);
   for (const s of (lr ? lr.runSeeds : base.seeds.season || [])) if (!seasonSeeds.has(s)) res.skipped.push('season seed ' + s + ' not in the run');
   const runSeeds = lr ? (base.seeds.season || []).filter((s) => seasonSeeds.has(s)) : [];
+  if (base.ledger_rule) {
+    const lc = ledgerChecks(base, run.ledger);
+    if (lc.skip) res.skipped.push(lc.skip);
+    else for (const c of lc) {
+      if (c.after === undefined) { res.missing.push({ key: c.key, named: namedBy(names, c.key) }); continue; }
+      const move = c.after - c.base, eff = Math.min(c.band, c.cap);
+      if (Math.abs(move) > eff) {
+        const v = base.values[c.key];
+        res.moves.push({ key: c.key, src: 'ledger', row: v.row, field: v.field, base: c.base, after: c.after, move: move, band: c.band, x: Math.abs(move) / eff,
+          cap: Math.abs(move) <= c.band, named: namedBy(names, c.key) });
+      }
+    }
+    if (!lc.skip) for (const k in run.ledger.parts) if (base.values['ledger|' + k] === undefined && run.ledger.parts[k] !== 0) res.fresh.push('ledger|' + k);
+  }
   // Shapes and verdicts, row by row.
   for (const rk in base.shape) {
     const src = rk.split('|')[0];
@@ -241,6 +369,7 @@ function compare(base, run, names, opts) {
   for (const rk in a.shape) if (base.shape[rk] === undefined && srcs[rk.split('|')[0]]) res.fresh.push(rk);
   for (const key in base.values) {
     const v = base.values[key];
+    if (v.src === 'ledger') continue; // above
     if (v.src === 'league') {
       for (const c of leagueChecks(v, lr, a.values, runSeeds)) {
         if (c.after === undefined) { res.missing.push({ key: c.key, named: namedBy(names, c.key) }); continue; }
@@ -277,15 +406,20 @@ function compare(base, run, names, opts) {
 }
 
 // The base with its bands worked out again under another rule, from the seed values it keeps (no re-run).
-// rule.league (optional): the league rule's sizes to use instead of the base's (R2.3c2 step 0 sweeps them).
+// rule.league (optional): the league rule's sizes to use instead of the base's (R2.3c2 step 0 sweeps them); rule.ledger the
+// ledger's (x, floorRel, floorAbs, cap; R2.3i).
 function rebanded(base, rule) {
   const out = Object.assign({}, base, { values: {}, rule: ruleText(rule, base.ref_seed), band_rule: { x: rule.x, floor_rel: rule.floorRel, floor_abs: rule.floorAbs } });
   if (base.league_rule) {
     const lr = Object.assign(leagueRuleOf(base), rule.league || {});
     out.league_rule = { mode: lr.mode, x: lr.x, floor_rel: lr.floorRel, floor_abs: lr.floorAbs, run_seeds: lr.runSeeds };
   }
+  if (base.ledger_rule) {
+    const g = Object.assign(ledgerRuleOf(base), rule.ledger || {});
+    out.ledger_rule = Object.assign({}, base.ledger_rule, { x: g.x, floor_rel: g.floorRel, floor_abs: g.floorAbs, cap: g.cap });
+  }
   for (const key in base.values) {
-    if (base.values[key].src === 'league') { out.values[key] = base.values[key]; continue; }
+    if (base.values[key].src === 'league' || base.values[key].src === 'ledger') { out.values[key] = base.values[key]; continue; }
     const v = base.values[key], xs = [].concat.apply([], Object.values(v.seeds).map((x) => (Array.isArray(x) ? x : [x])));
     out.values[key] = Object.assign({}, v, { band: band(xs, v.base, rule) });
   }
@@ -304,12 +438,14 @@ function relabel(base, run) {
   }
   const mine = Object.keys(run.seasons || {}).sort((a, b) => Number(a) - Number(b)), theirs = (base.league_rule ? base.league_rule.run_seeds : base.seeds.season || []).slice();
   mine.forEach((s, i) => { if (i < theirs.length) out.seasons[theirs[i]] = run.seasons[s]; });
+  if (run.ledger && base.ledger_rule) out.ledger = Object.assign({}, run.ledger, { seeds: base.ledger_rule.run_seeds.slice() });
   return out;
 }
 
 // The reshuffle test: the share of the base's values that runs of other seeds flag under a rule (the season's time left out:
 // it is the machine's). A row whose shape changed or that went missing flags every value it holds. -> { flagged, total,
-// rate, runs: [{ flagged, total, rate }], kinds: { bat, pitch, season, floor } }
+// rate, runs: [{ flagged, total, rate }], kinds: { bat, pitch, season, league, ledger, floor, cap } } (cap: ledger values flagged
+// only by the 0.05 cap; its total is the ledger's)
 function reshuffle(base, runs, rule) {
   const b = rule ? rebanded(base, rule) : base, res = { flagged: 0, total: 0, runs: [], kinds: {} };
   const kind = (k) => (res.kinds[k] = res.kinds[k] || { flagged: 0, total: 0 });
@@ -323,6 +459,14 @@ function reshuffle(base, runs, rule) {
     for (const k in b.values) {
       const v = b.values[k];
       if (v.machine) continue;
+      if (v.src === 'ledger') {
+        if (!run.ledger) continue;
+        const flat = !(v.sd > 0);
+        for (const kk of ['ledger', flat ? 'floor' : null]) if (kk) { kind(kk).total++; if (hit.has(k)) kind(kk).flagged++; }
+        if (hit.has(k) && r.moves.some((m) => m.key === k && m.cap)) kind('cap').flagged++;
+        one.total++; if (hit.has(k)) one.flagged++;
+        continue;
+      }
       if (v.src === 'league') {
         const flat = !(v.sd > 0);
         for (const c of leagueChecks(v, lr, rv, runSeeds)) {
@@ -341,6 +485,7 @@ function reshuffle(base, runs, rule) {
     res.runs.push(one); res.flagged += one.flagged; res.total += one.total;
   }
   res.rate = res.total ? res.flagged / res.total : 0;
+  if (res.kinds.cap) res.kinds.cap.total = res.kinds.ledger.total;
   for (const k in res.kinds) res.kinds[k].rate = res.kinds[k].total ? res.kinds[k].flagged / res.kinds[k].total : 0;
   return res;
 }
@@ -355,12 +500,13 @@ function text(res, base, opts) {
     const c = res.counts[src];
     L.push('  ' + src + ' ladder: before ' + c.before.pass + ' / ' + c.before.miss + ' / ' + c.before.nb + ', after ' + c.after.pass + ' / ' + c.after.miss + ' / ' + c.after.nb + ' (pass / miss / not built)');
   }
+  if (base.ledger_rule) L.push('  ' + base.ledger_rule.text);
   for (const s of res.skipped) L.push('  NOT COMPARED: ' + s);
   L.push('');
   L.push(res.moves.length + ' value(s) moved past their noise band' + (res.moves.length ? ', largest first (x = the move over its band):' : '.'));
   for (const m of res.moves) {
     L.push('  ' + (m.named ? 'named   ' : 'UNNAMED ') + (m.x.toFixed(1) + 'x').padStart(7) + '  ' + m.src + ' ' + m.row + ' ' + m.field + ': ' + fmt(m.base) + ' -> ' + fmt(m.after) +
-      ' (' + (m.move >= 0 ? '+' : '') + fmt(m.move) + ', band ' + fmt(m.band) + ')' + (m.machine ? '  [the machine\'s time: compare on the same machine' + (opts.skipTime ? '; not counted (--skip-time)' : '') + ']' : ''));
+      ' (' + (m.move >= 0 ? '+' : '') + fmt(m.move) + ', band ' + fmt(m.band) + ')' + (m.cap ? '  [inside its band, over the ' + base.ledger_rule.cap + ' runs cap]' : '') + (m.machine ? '  [the machine\'s time: compare on the same machine' + (opts.skipTime ? '; not counted (--skip-time)' : '') + ']' : ''));
   }
   if (res.missing.length) { L.push(''); L.push('Missing in the run (' + res.missing.length + '):'); for (const m of res.missing) L.push('  ' + (m.named ? 'named   ' : 'UNNAMED ') + m.key); }
   if (res.shape.length) { L.push(''); L.push('Rows whose shape changed (' + res.shape.length + '):'); for (const m of res.shape) L.push('  ' + (m.named ? 'named   ' : 'UNNAMED ') + m.row + ': "' + m.before + '" -> "' + m.after + '"'); }
@@ -371,4 +517,5 @@ function text(res, base, opts) {
   return L.join('\n');
 }
 
-module.exports = { fields, flatten, makeRun, makeBase, compare, text, band, rebanded, relabel, reshuffle, leagueValues, withLeague, leagueBand, RULE, LEAGUE, BAND_X, FLOOR_REL, FLOOR_ABS };
+module.exports = { fields, flatten, makeRun, makeBase, compare, text, band, rebanded, relabel, reshuffle, leagueValues, withLeague, leagueBand,
+  ledgerParts, makeLedger, withLedger, ledgerBand, RULE, LEAGUE, LEDGER, BAND_X, FLOOR_REL, FLOOR_ABS };

@@ -6,8 +6,11 @@
 //
 // Usage:
 //   node tools/driftcheck.js BASE.json AFTER.json [--named=id,id] [--named-file=FILE] [--partial] [--skip-time] [--json=FILE]
-//   node tools/driftcheck.js BASE.json --bat=F --pitch=F --season=F,F,F [the same flags]      (AFTER from the tools' JSON)
-//   node tools/driftcheck.js make --bat=F --pitch=F --season=F,F,F --out=AFTER.json            (a run file)
+//   node tools/driftcheck.js BASE.json --bat=F --pitch=F --season=F,F,F --ledger=F [the same flags]   (AFTER from the tools' JSON)
+//   node tools/driftcheck.js make --bat=F --pitch=F --season=F,F,F --ledger=F --out=AFTER.json          (a run file)
+//     --ledger=F (R2.3i): node tools/runledger.js --mlb=CACHE_V2 --engine=E --json=F, E from
+//     node tools/audit.js engine-cache --seasons=3 --seed=1 --out=E (seasons on seeds 1-3, the base's run seeds; --ledger-seeds
+//     to say otherwise). A base with a ledger counts a run without one as incomplete.
 //   node tools/driftcheck.js base --bat=F,F,F --pitch=F,F,F --season=F,F,... [--ref-seed=1] [--note=TEXT] [--x=K]
 //                                 [--floor-rel=R] [--floor-abs=A] --out=BASE.json
 //   node tools/driftcheck.js league BASE.json --season=F,F,... [--mode=mean|seed] [--x=K] [--floor-rel=R] [--floor-abs=A]
@@ -18,6 +21,12 @@
 //                                 [--league-mode=mean,seed] [--league-x=K,K,...] [--league-floor-rel=R,R,...]
 //     (R2.3c1 step 0: RUN files from `make` on seeds the base never played; each is relabelled as the base's seeds and the
 //      share of values it flags is printed for every rule asked for; the season's time is left out)
+//   node tools/driftcheck.js ledger BASE.json --ledger=F,F,... [--ledger-seeds=1,2,...] [--ledger-ref=F] [--x=K] [--floor-rel=R]
+//                                 [--floor-abs=A] [--cap=C] [--run-seeds=1,2,3] [--note=TEXT] --out=NEW.json
+//     (R2.3i: the base's ladders and league line kept, its ledger replaced: --ledger one runledger JSON a season, each on one
+//      seed (--ledger-seeds in the same order, else read from names like ledger-s4-n1.json); --ledger-ref the pooled ledger of
+//      the run seeds (the base value; else the mean of those seasons). tools/lib/audit/r23i/ledgers.sh makes them.)
+//   reshuffle also takes [--ledger-x=K,K,...] [--ledger-cap=C,C,...|inf] (RUN files made with --ledger on other seeds)
 // The files: F from node tools/batladder.js --links=both --json=F, node tools/pitchladder.js --json=F (seed 1 for a packet's
 //   run; seeds 1, 2 and 3 for a base), node tools/seasontest.js --seed=S --json=F (seeds 1-3; twice each for a base).
 // --named-file: the row ids one a line, or every `backticked` id in the file. --partial: compare only what the run holds.
@@ -52,6 +61,24 @@ function main() {
     console.log('base written: ' + opt('out') + ' (' + Object.keys(b.values).length + ' values; seeds ' + JSON.stringify(b.seeds) + ')');
     return;
   }
+  const ledgerFile = (f, seeds) => D.makeLedger(read(f), seeds);
+  if (pos[0] === 'ledger') {
+    if (!pos[1] || !opt('out') || !opt('ledger') || opt('ledger') === true) usage('ledger needs BASE.json, --ledger=F,F,... and --out=FILE');
+    const old = read(pos[1]);
+    if (old.tool !== 'driftbase') usage(pos[1] + ' is not a drift base');
+    const files = String(opt('ledger')).split(',').filter(Boolean);
+    const seeds = opt('ledger-seeds') && opt('ledger-seeds') !== true ? String(opt('ledger-seeds')).split(',') : files.map((f) => { const m = /ledger-s(\d+)-n1\b/.exec(f); return m ? m[1] : null; });
+    if (seeds.length !== files.length || seeds.some((x) => !x)) usage('give --ledger-seeds, one seed per file');
+    const lr = { x: nums('x', D.LEDGER.x)[0], floorRel: nums('floor-rel', D.LEDGER.floorRel)[0], floorAbs: nums('floor-abs', D.LEDGER.floorAbs)[0], cap: nums('cap', D.LEDGER.cap)[0],
+      runSeeds: opt('run-seeds') ? String(opt('run-seeds')).split(',') : D.LEDGER.runSeeds };
+    const ref = opt('ledger-ref') && opt('ledger-ref') !== true ? ledgerFile(opt('ledger-ref'), lr.runSeeds) : null;
+    const b = D.withLedger(old, files.map((f, i) => ledgerFile(f, [seeds[i]])), ref, lr, opt('note') || old.note);
+    const vals = Object.keys(b.values).map((k) => ' ' + JSON.stringify(k) + ': ' + JSON.stringify(b.values[k])).join(',\n');
+    const rest = Object.assign({}, b, { values: '@' });
+    fs.writeFileSync(opt('out'), JSON.stringify(rest, null, 1).replace('"values": "@"', '"values": {\n' + vals + '\n }') + '\n');
+    console.log('base written: ' + opt('out') + ' (' + Object.keys(b.values).filter((k) => b.values[k].src === 'ledger').length + ' ledger values; seasons ' + b.seeds.ledger.join(', ') + ')');
+    return;
+  }
   if (pos[0] === 'league') {
     if (!pos[1] || !opt('out')) usage('league needs BASE.json and --out=FILE');
     const old = read(pos[1]);
@@ -69,7 +96,10 @@ function main() {
   const fromFlags = () => {
     const bat = list('bat'), pitch = list('pitch');
     if (bat.length > 1 || pitch.length > 1) usage('one ladder run each (the base\'s reference seed)');
-    return D.makeRun(bat[0], pitch[0], list('season'));
+    const lf = opt('ledger') && opt('ledger') !== true ? String(opt('ledger')) : null;
+    if (lf && lf.includes(',')) usage('one run ledger (the pooled seasons on the run seeds)');
+    const ls = opt('ledger-seeds') && opt('ledger-seeds') !== true ? String(opt('ledger-seeds')).split(',') : undefined;
+    return D.makeRun(bat[0], pitch[0], list('season'), lf ? ledgerFile(lf, ls) : null);
   };
   if (pos[0] === 'make') {
     if (!opt('out')) usage('make needs --out=FILE');
@@ -85,7 +115,14 @@ function main() {
     console.log('Reshuffle test: ' + runs.length + ' run(s) of other seeds against ' + pos[1] + ' (the season\'s time left out)');
     const own = base.band_rule ? { x: base.band_rule.x, floorRel: base.band_rule.floor_rel, floorAbs: base.band_rule.floor_abs } : D.RULE;
     const rules = [];
-    if (opt('league-x') || opt('league-mode') || opt('league-floor-rel')) {
+    const capOf = (x) => (/^inf/.test(x) ? Infinity : Number(x));
+    if (opt('ledger-x') || opt('ledger-cap')) {
+      if (!base.ledger_rule) usage(pos[1] + ' has no ledger (make one with driftcheck.js ledger)');
+      const caps = opt('ledger-cap') && opt('ledger-cap') !== true ? String(opt('ledger-cap')).split(',').map(capOf) : [base.ledger_rule.cap];
+      for (const cap of caps) for (const x of nums('ledger-x', base.ledger_rule.x)) {
+        rules.push({ label: 'ledger x ' + String(x).padEnd(5) + ' cap ' + String(cap).padEnd(8), rule: Object.assign({}, own, { ledger: { x: x, cap: cap } }) });
+      }
+    } else if (opt('league-x') || opt('league-mode') || opt('league-floor-rel')) {
       if (!base.league_rule) usage(pos[1] + ' has no league rule (make one with driftcheck.js league)');
       const modes = opt('league-mode') && opt('league-mode') !== true ? String(opt('league-mode')).split(',') : [base.league_rule.mode];
       for (const md of modes) for (const fr of nums('league-floor-rel', base.league_rule.floor_rel)) for (const x of nums('league-x', base.league_rule.x)) {
@@ -98,7 +135,7 @@ function main() {
       const r = D.reshuffle(base, runs, rule);
       const k = r.kinds, part = (n) => (k[n] ? n + ' ' + pc(k[n].rate) + ' (' + k[n].flagged + '/' + k[n].total + ')' : n + ' -');
       console.log('  ' + label + ' flags ' + pc(r.rate).padStart(7) + ' (' + r.flagged + '/' + r.total + ')  runs ' +
-        r.runs.map((u) => pc(u.rate)).join(' ') + '  |  ' + ['bat', 'pitch', 'season', 'league', 'floor'].map(part).join(', '));
+        r.runs.map((u) => pc(u.rate)).join(' ') + '  |  ' + ['bat', 'pitch', 'season', 'league', 'ledger', 'cap', 'floor'].map(part).join(', '));
     }
     return;
   }

@@ -2751,3 +2751,63 @@ k1 is done on `claude/r23k1-craft` (nothing merged). For the architect: **k2 siz
 - **Ruling 1: both ratings at the floor, 0.05 runs a team-game per +10.** MLB shows no stable pairing payoff per pitcher or per catcher, and no stable catcher effect on the called-pitch mix. The stable thing is a sequencing *style* (the choice excess), worth about 0.004 per +10: under the floor.
 - **Ruling 2, the form for k2:** each rating acts through **the choice and the payoff together**. +10 Craftiness makes a pitcher pick matched-path pairs more often (toward MLB's choice-excess spread, true SD 2.4 points) **and** scales the tunnel term on matched-path pitches. k1's engine read, −0.22 runs a team-game per unit, puts the floor at k ≈ 0.23 per +10. Game Calling does the same on the choice (true SD 0.8 points, pitcher-adjusted), in the charter's asymmetric form: the catcher's share counts more when the pitcher's own Craftiness is below 50. k2's mechanism is written after j1, since j1 names the league's tunnel term.
 - **Carried into j3:** with no tunnel term, the engine already shows about half of MLB's matched-path chase gradient (+1.10 / −0.90 against +4.3 / −4.2 points, as residuals; k1's 1.18 / 0.77 ratios). j3's tunnel term is sized to close the rest at the league level, before Craftiness scales it.
+
+## 243. R2.3i: the run ledger is a drift-guard gate; nothing in the engine changed (Dec 18, 2026; branch `claude/r23i-ledger` from `claude/optimistic-rubin-5osy34` at `223b557`; a cloud packet session, Opus medium)
+- **Verdict:** done, the whole row. `driftcheck.js` reads `runledger.js`'s JSON (`--ledger=F`), each ledger part is a value with a band from the seed spread, a part that moves more than **0.05 runs a team-game** is flagged even inside its band unless named, and `base-r23.json` is re-pinned with the ledger in (its ladders and league line unchanged, value for value). The reshuffle test sets the band at **4× the SD** (the R2.3c1 rule); the 0.05 cap passes it on the noise a packet meets. The off keys are listed in `tune.js`'s BALL header (comments only; checksum 893d326b unchanged).
+- **How a packet runs it now** (the extra gate step, about 4 minutes on 4 cores): `node tools/audit.js engine-cache --seasons=3 --seed=1 --out=E`, then `node tools/runledger.js --mlb=CACHE_V2 --engine=E --json=L.json`, then add `--ledger=L.json` to the usual `driftcheck.js` line. **A base with a ledger counts a run without one as incomplete** (exit 1, "NOT COMPARED: the run ledger not in the run"; `--partial` still skips it). A ledger on other seeds, other MLB years, or with one season's team-games (not three) is refused the same way.
+
+### What was built
+1. **The ledger values** (`tools/lib/audit/drift/drift.js`, `ledgerParts` / `makeLedger` / `withLedger`): 158 values a run, in runs a team-game, keyed `ledger|<row>|<field>`:
+   - `total`: innings, running, rate, context, advance, gap, and the contact view's count, quality and conversion;
+   - `roll.<K|BB|GB|LD|FB|PU|other|cut>`: rate, context, advance and sum (a roll-up of one class, strikeouts and the cut-off PAs, keeps only its sum, so one move isn't counted twice);
+   - `class.<outcome class>` (e.g. `class.GB_1B`): rate, context, advance;
+   - `group.<softGB|hardGB|LD|softFB|hardFB|PU|noEVLA>`: count, quality, conversion (the contact against conversion view, by group).
+   A class absent from a file is 0 there (an outcome that never happened adds no runs). Naming in the report: a row (`roll.GB`, `class.GB_DP`, `group.LD`, `total`) names all its fields; `roll.GB.rate` or the whole key names one.
+2. **The band** (the league line's rule, mode "mean"): x × the SD across nine one-season ledgers (seeds 1–9) × √(2/3); a value the same on every season (the classes the engine never makes: bunts, IBB, PU HR...) gets the floor, max(4 % of the base, 0.001). The base value is the pooled seeds 1–3 ledger itself, so the same code compares exactly (checked: a fresh replay of seeds 1–3 gives a byte-identical ledger, `no unnamed drift`). The pooled ledger equals the mean of the three seasons' to 2e-5 (every part is linear in per-team-game sums).
+3. **The cap** (the final review's rule): flagged when |move| > min(band, 0.05); a move flagged only by the cap is printed "[inside its band, over the 0.05 runs cap]".
+4. **CLI** (`tools/driftcheck.js`): `ledger BASE --ledger=F,... [--ledger-seeds] [--ledger-ref=POOLED] [--x --cap ...] --out` re-pins the ledger; `--ledger=F [--ledger-seeds]` on a check or `make`; `reshuffle ... --ledger-x=K,... --ledger-cap=C,...|inf`.
+5. **Tools** (`tools/lib/audit/r23i/`): `ledgers.sh` (engine caches and ledgers for SEED:SEASONS jobs, four at a time), `reroll.js` (a `B3_TWEAK` that keeps a seed's league and re-rolls every game's dice: `B3_REROLL=TAG` adds `#TAG` to the season's seed), `reroll.sh`, and `out/` (every ledger JSON used, `reshuffle.txt`, `driftcheck-gate.txt`).
+6. **`tune.js`'s BALL header** lists the off keys: `onRunCap` 1000, `mishitBox` 0 with `mishitMid` / `mishitTop`, `contact.mis` (comments only).
+
+### The reshuffle test (`tools/lib/audit/r23i/out/reshuffle.txt`)
+| runs relabelled as seeds 1–3 | x 3 | x 3.5 | **x 4** | x 4 + cap 0.05 |
+|---|---|---|---|---|
+| nine other leagues (seeds 10–36 in threes; as the league line's test) | 0.84 % (a run 1.90 %) | 0.28 % (a run 1.27 %) | **0.07 % (every run ≤ 0.63 %)** | 0.84 % (runs 2.53 %, 3.16 %) |
+| eight re-rolls of seeds 1–3's own leagues (dice only) | 0.40 % | 0.08 % | **0.00 %** | **0.08 % (every run ≤ 0.63 %)** |
+
+- **x 4** is the smallest half step where the pooled rate and every run's stay at or under 1 % on the other-league runs (Claude's default, the R2.3c1 rule; the league line's 3.5 leaves one run at 1.27 %).
+- **The cap against other leagues fails the 1 % rule** (two runs: different players move whole roll-ups, `total.rate`, `roll.FB`, `roll.LD`, `class.FB_HR`, by 0.05–0.09). **Against re-rolled dice on the gate seeds' own leagues it passes** (one flag in 1,264: `total.gap` 0.071, the league's runs on re-roll r2). A packet's run keeps the gate seeds' leagues, so the re-roll is the noise it meets: **the cap stays 0.05** (Claude's default). Largest dice-only moves of any part in eight re-rolls: `total.gap` 0.071, `roll.LD.sum` 0.043, `roll.LD.rate` 0.038, `total.rate` 0.037, `total.conversion` 0.035; every class 0.027 or less.
+- **Read for the architect:** `total.gap` is the one part whose dice noise reaches the cap. It is the league's runs again (already banded in the league line); if it alone is flagged with `league.runs` inside its band, it is the dice, but the rule as written still asks for it to be named.
+
+### Gates (this branch; the engine unchanged)
+- `test.js` **all tests passed (288)**; `gametest.js 1000 7` **all checks passed, checksum 893d326b** (the base's).
+- `seasontest.js` seeds 1 / 2 / 3: runs **4.42 / 4.41 / 4.50** (mean 4.44), HR 1.19 / 1.17 / 1.17, **37.3 / 38.1 / 36.8 s** (with no other job running).
+- `batladder.js --links=both`: **71 / 31 / 5**; `pitchladder.js`: **107 / 27 / 8** (seed 1; before = after = the base). No pass → miss flips.
+- `driftcheck.js` against the re-pinned base with ladders, seasons 1–3 and the ledger: **0 values moved, no unnamed drift** (`out/driftcheck-gate.txt`).
+- The browser checks are the architect's (no browser run here).
+
+### Moved
+- Nothing in the engine. `tools/lib/audit/drift/base-r23.json` gains 158 `ledger|…` values and a `ledger_rule` (its 1,274 earlier values are unchanged); its note says so.
+
+### Tests changed
+- None loosened. `tools/tests/driftcheck.test.js` gains six tests (the ledger's parts; the base; noise passes, an unnamed move fails, a named one passes, a part over 0.05 flagged inside its band; a run without the ledger, on other seeds or with one season is not compared; the reshuffle counts the ledger and the cap apart; the CLI). The earlier twelve are untouched.
+
+### Claude's defaults
+- The ledger's band is the league line's rule ("mean" mode, √(2/3)) on nine one-season ledgers, with the pooled seeds 1–3 ledger as the base value: a packet's run reproduces it exactly.
+- x = 4, by the R2.3c1 rule on nine other-league runs.
+- The cap kept at 0.05, tested against same-league re-rolls (`reroll.js`), the noise a packet's engine change meets; the other-league result is reported, not used.
+- A roll-up of one class keeps only its sum; absent classes are 0.
+- A base with a ledger makes the ledger part of the gate (a run without it is incomplete, as a missing ladder is).
+- The MLB side is cache v2, all three years (2024–26) pooled, as the final review ran it.
+
+### Proposed text for the five docs (not edited here)
+- `ARCHITECTURE.md`'s testing section, beside the drift guard: "From R2.3i the drift guard also reads the run ledger: `audit.js engine-cache --seasons=3 --seed=1`, `runledger.js --mlb=CACHE_V2 --engine=E --json=L`, then `driftcheck.js ... --ledger=L`. Any ledger part moving more than 0.05 runs a team-game must be named."
+
+**Hand-off:** R2.3i is done on `claude/r23i-ledger` (tools, `base-r23.json` and a comment-only `tune.js` change; nothing merged). For the architect: review, merge, and from now on the gates' drift check takes `--ledger`. Other wave A packets started from `223b557` use the old base; after this merge, their re-pinned bases need `driftcheck.js ledger` re-run on the new engine (`ledgers.sh … 1:3 1:1 … 9:1`, about 12 minutes on 4 cores).
+
+## 255. The architect's review of R2.3i (Dec 18, 2026; merged `claude/r23i-ledger`: tools, `base-r23.json`, a comment-only `tune.js` change)
+- **Gates:** the packet's all match the base (288 tests, checksum 893d326b, runs 4.42 / 4.41 / 4.50, ladders 71 / 31 / 5 and 107 / 27 / 8, no drift with the ledger, the ledger replay byte-identical). `test.js` re-run here (below). The `tune.js` diff is comments only (checked). **Tests changed:** six added to `driftcheck.test.js`, none loosened. Accepted.
+- **Ruling 1: the ledger is a gate from now on,** as built. Every shipping packet runs `audit.js engine-cache --seasons=3 --seed=1`, `runledger.js`, then `driftcheck.js ... --ledger=L`.
+- **Ruling 2, `total.gap` and the cap (Claude's default):** `total.gap` is the league's runs again, and its dice noise alone reaches 0.07. So when it's the only part flagged and `league.runs` sits inside its band, the reviewer reads it as dice. A packet still names it under "Moved", with that sentence. No code change. The rule stays as written, so the tool stays strict.
+- **Ruling 3, re-pinning after wave A:** m (and later s3) re-pin the base on their merged heads with `driftcheck.js ledger` (i's `ledgers.sh`, about 12 minutes). The measuring packets started from `223b557` need no re-pin, because they ship nothing.
+- **Proposed doc text** (ARCHITECTURE.md, the testing section) is carried to the next doc commit.
