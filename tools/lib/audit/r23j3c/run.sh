@@ -19,5 +19,6 @@ node $A/r23j3c/mix.js $E --edges=-5,23.51,27.98,31.92,36.58,71.59 --json=$D/$NAM
 node $A/r23j3c/poptab.js $E --json=$D/$NAME.pop.json > $D/$NAME.pop.txt
 node $A/r23j3a/ktype.js $E > $D/$NAME.ktype.txt
 node --max-old-space-size=6000 tools/runledger.js --mlb=$HOME/b3-audit/cache --engine=$E --json=$D/$NAME.ledger.json > $D/$NAME.ledger.txt 2>&1
+mkdir -p $SCR/terms; cp $E/terms.tsv $SCR/terms/$NAME.tsv 2>/dev/null || true
 [ "$3" = keep ] || rm -rf $E
 echo "done $NAME"
