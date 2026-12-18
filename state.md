@@ -2475,3 +2475,87 @@ The review is done on `claude/r23-final-review` (nothing merged). For the archit
 - **Wave A (seven packets in parallel, cloud sessions, Opus medium):** R2.3i the ledger gate (in `driftcheck.js`); j1 Gate 1 and Lift measured; j2 the slice's form fitted; k1 Craftiness and Game Calling measured; n1 the fielding gaps measured; s1 the sinker and the hooks per type measured; m zone intent (ships `zoneK`, deletes `PIT.aim`). Report sections pre-assigned: 243–249; reviews from 250.
 - **Wave B (written out after wave A's reviews):** j3 Gate 1 and Lift shipped; s2 + n2 the strikeouts and the fielding on one run budget, with no hold; k2 Craftiness and Game Calling built; double plays only if n1 finds a clean lever. Then one fresh session runs the final review and the mid-point review together.
 - **Left for the owner, later (blocks nothing):** errors that only give runners an extra base; wild pitches, passed balls and balks; a per-hitter spray direction.
+
+## 246. R2.3k1: Craftiness and Game Calling, measured (Dec 18, 2026; branch `claude/r23k1-craft` from `claude/optimistic-rubin-5osy34` at `223b557`; a cloud packet session, Opus medium; measuring only, nothing in `js/` or `tune.js`)
+- **Verdict:** MLB shows **no stable pitcher-level or catcher-level skill in the pairing lift** (the tunnel's payoff), and no stable catcher effect on the called-pitch mix. What *is* stable is a **sequencing style**: how often a pitcher (and, beyond the pitcher, a catcher) picks a matched-path pair more than his own arsenal would by chance. But it is worth about **0.004 runs a team-game per +10**, so it also sizes at the floor. **k2 sizes both ratings at the floor, 0.05 per +10** (spec 6.4). On the engine, the test hook's tunnel term is worth **−0.22 runs a team-game per unit** (linear, seeds 1–3: −0.213 / −0.221 / −0.227, SE ≈ 0.009). So **the floor is k ≈ 0.23 per +10**: a staff +10 multiplies the unread share on matched-path pitches by about 1.23.
+- **Tools (new, `tools/lib/audit/r23k1/`):** `mlb.js` (items a–c, cache v2; about 1 minute for three seasons), `hook.js` (the `B3_TWEAK` test hook), `engine.js` (item d, paired replays through `tools/lib/value.js`); outputs in `out/` (`mlb.json`/`.txt`, `engine-s1..3.json`/`.txt`). Cache v2 was downloaded per the runbook (2,141,219 rows, hashes ok), plus the release's raw `mlbapi_YYYY.json` (positions) and `frame_YYYY.csv` (a check).
+- **j1 runs in parallel**, so item (d) uses the two-point hook sweep, not j1's grid (as the packet row says).
+
+### How (Claude's defaults, pre-registered at the top of `mlb.js` before any number was computed, except the one marked)
+- **Pairs and groups:** H3's. Consecutive pitches of one PA, early path at 20 ft past the 50 ft mark, same type / matched / middle / unmatched, cut at 2025's terciles of different-type pairs (**5.21 and 8.75 in**, H3's 5.2 and 8.7), used for every season.
+- **Outcomes of the second pitch,** each against its stratum (season × type × count × attack zone): chase, whiff a swing, and run value, read as −`delta_run_exp` (sign checked: a called strike −0.063 for the batting side). **Every take is valued at its cell's mean** (count × stand × ⅓ ft of `plate_x` × a fifth of the zone's height), so framing, the call, blocking and wild pitches on takes don't enter. They are other jobs.
+- **Per pitcher-season:** D = residual after a matched path minus after an unmatched one. V = D(runs) × his matched share × the league's pitches a team-game (146.5–147.5), which gives the pairing's runs a team-game.
+- **The catcher isn't in the cache** (no `fielder_2`). It's inferred as the one batter with MLB's primary position C who batted for the fielding side in that game. Game-sides with 0 or 2+ such batters are dropped: **kept 73.7 / 73.1 / 69.4 % of pitches** (2024 / 25 / 26). Check against Savant's framing board: our takes per catcher correlate **r 0.81 / 0.85 / 0.78** with Savant's called pitches (55 of 57 catchers found). A catcher's pairing residuals have the pitcher-season-half's own mean taken out, so each catcher is read against the same pitchers with other catchers.
+- **The called-pitch mix:** y = run value per pitch (takes cell-valued), fit as count + pitcher-season + catcher-season by alternating projections (25 sweeps). The result is the catcher's effect in runs per 100 pitches.
+- **Stability:** split halves by game (a hash of `game_pk`); year to year 2024→25 and 2025→26 pooled; true SD = √cov(halves); bootstrap over units (500).
+  - Stable means SB's interval and the year-to-year r's interval both exclude 0. A stable measure is sized at its true SD per team-game × 10/12.2. Noise, or a size under 0.05, gives the floor.
+  - Floors: 60 / 60 matched and unmatched pitches a half (40 outside / 40 swings for chase / whiff), 120 a season; catchers 1,500 pitches a half, 3,000 a season.
+- **Added after the first look (said so):** the **pairing-choice excess**. A pair's matched indicator, minus that of the same second pitch after a random pitch from the same pitcher-season (4 draws). This takes out the arsenal's shape and leaves the sequencing. Its run value is the excess × (matched − all other pairs' run residual, per pitch) × pairs a team-game. It was added because the matched *share* turned out very stable, and the share alone can't tell choice from arsenal.
+
+### (a)–(c) MLB, 2024–26 (units pooled over seasons)
+
+| measure | split-half r [95 %] | SB | true SD [95 %] | obs SD | n | year to year r [95 %] | n |
+|---|---|---|---|---|---|---|---|
+| pitcher, chase lift (pts) | 0.068 [−0.050, 0.187] | 0.13 | 1.8 [0, 3.0] | 7.0 | 228 | 0.185 [−0.012, 0.348] | 128 |
+| pitcher, whiff lift (pts) | 0.007 [−0.092, 0.114] | 0.01 | 0.5 [0, 2.2] | 6.5 | 457 | 0.074 [−0.041, 0.186] | 223 |
+| pitcher, run lift (runs/pitch) | 0.089 [0.018, 0.169] | 0.16 | 0.0087 [0.0038, 0.0119] | 0.030 | 695 | 0.036 [−0.066, 0.142] | 337 |
+| pitcher, V (runs a team-game) | 0.077 [−0.001, 0.149] | 0.14 | 0.20 [0, 0.29] | 0.76 | 695 | 0.052 [−0.052, 0.154] | 337 |
+| pitcher, matched share | 0.824 | 0.90 | 0.034 | 0.036 | 1,140 | 0.764 | 566 |
+| **pitcher, choice excess (pts)** | **0.607 [0.555, 0.657]** | **0.76** | **2.38 [2.18, 2.59]** | 3.0 | 877 | **0.526 [0.423, 0.616]** | 430 |
+| catcher, chase / whiff / run lift, V | −0.07 to 0.08, every interval spans 0 | ≤ 0.14 | 0 to 0.98 pts | | 179–219 | −0.04 to 0.05, all span 0 | 94–115 |
+| catcher, matched share | 0.736 | 0.85 | 0.016 | 0.019 | 229 | 0.521 | 118 |
+| **catcher, choice excess (pts, pitcher-adjusted)** | **0.394 [0.261, 0.531]** | **0.57** | **0.80 [0.63, 0.98]** | 1.26 | 220 | **0.438 [0.262, 0.580]** | 115 |
+| catcher, called-pitch mix (runs/100) | 0.070 [−0.073, 0.205] | 0.13 | 0.22 [0, 0.39] | 0.85 | 159 | −0.020 [−0.229, 0.204] | 82 |
+
+- **League lifts** (residual, matched / unmatched; H3's pattern again on cache v2): chase **+4.3 / −4.2 pts** (every season); whiff −1.1 to −0.8 for both groups (no tunnel whiff edge); run value **+0.10 to +0.20 / −0.46 to −0.60 runs per 100 pitches**. Matched minus all other pairs: only **+0.13 / +0.13 / +0.26 runs per 100**, because same-type pairs are also positive (+0.25 to +0.33). The league's choice excess is about 0 (−0.16 to +0.10 pts): MLB as a whole doesn't pick matched paths more than chance.
+- **Sizes (per +10, runs a team-game):**
+
+  | rating | what's stable | measured size | k2 uses |
+  |---|---|---|---|
+  | **Craftiness** (pitcher) | the choice excess (SB 0.76, y2y 0.53); the pairing lift is noise (y2y spans 0) | choice 0.0036 (0.0029 from y2y); the lift's split-half 0.17 isn't persistent (y2y 0.09, interval spans 0) | **0.05, the floor** |
+  | **Game Calling** (catcher) | the choice excess, pitcher-adjusted (SB 0.57, y2y 0.44); the lift and the called-pitch mix are noise | choice 0.0012; mix 0.26 split-half, y2y 0 | **0.05, the floor** |
+
+  Run value a point of choice excess: 0.00185 runs a team-game.
+- **The catcher's share of the pairing choice (k2's split):** true SD 0.80 against the pitchers' 2.38 points (an SD ratio of 0.34; about 10 % of the joint variance). This is a structural ratio only, since both sit at the floor in runs.
+
+### (d) The engine: the tunnel term's run value per unit (the test hook, paired replays)
+- **The hook (`hook.js`, Claude's defaults):**
+  - **The planned path:** each pitch's position at y = 30 ft, from the release to the aim point, bent by the type's norm break at the planned speed (gravity on the vertical).
+  - **Matched:** the PA's previous pitch is a different type, and the two paths are within the engine's own lowest tercile, **5.42 in** (MLB 5.21; middle cut 9.15 against 8.75).
+  - **The term:** on a matched pitch, the unread share × (1 + k), through `pit.deception` for that throw only. It is set before the throw and draws no random number, so the paired replays differ only where a read flips.
+  - **Matched pitches:** 17.6 % of pitches (MLB about 16 %).
+- **The engine's own lifts at k = 0** (no read effect: unread 19.6–19.7 % in every group): chase **1.10 / 1.04 / 0.90** matched / middle / unmatched, against MLB's 1.18 / 1.03 / 0.77. Whiff lift is 1.00 in every group (MLB 0.97). **So the engine's location already makes about half of MLB's descriptive chase gradient with no tunnel term.** That's for j1 / j3: the term should be sized against the gap that's left, not the whole lift.
+- **The sweep** (4,000 games a seed; about 154,000 PAs replayed at each point):
+
+  | seed | k = 0.5: runs (SE) | k = 1: runs (SE) | k = 1: K / BB / chase / whiff a swing (pts) | k = 1: EV (mph) |
+  |---|---|---|---|---|
+  | 1 | −0.107 (0.007) | −0.213 (0.009) | +1.39 / −0.40 / +1.04 / +1.19 | −0.09 |
+  | 2 | −0.112 (0.007) | −0.221 (0.009) | +1.39 / … / +1.05 / … | |
+  | 3 | −0.122 (0.007) | −0.227 (0.009) | +1.39 / … / +1.09 / … | |
+
+  Linear in k (k = 0.5 is half of k = 1). **Slope: −0.220 runs a team-game per unit of k** (the batting side; the pitcher's term is worth +0.22). **At the floor:** 0.05 / 0.22 means **k ≈ 0.23 per +10**. If Game Calling takes the catcher's share of the same term, the two ratings' k's add, each sized to give 0.05 per +10 on its own.
+- **Note for k2:** k = 1 moves K by +1.4 points, so a floor-sized Craftiness spread (±0.23 × 1.2 SD ≈ ±0.28) moves a pitcher's K % by about ±0.4 points. That's small and inside the noise of any season line.
+
+### The gates (nothing in `js/` changed; every number is the base's)
+- `node tools/test.js`: **all tests passed (282)** (11 min, sharing the CPU with the sweep). `node tools/gametest.js 1000 7`: all checks passed, **checksum 893d326b**.
+- `seasontest.js` seeds 1 / 2 / 3: runs **4.42 / 4.41 / 4.50**, HR **1.19 / 1.17 / 1.17**, all checks passed. **72.6 / 72.3 / 74.4 s**, three at once on 4 cores, under 90.
+- Ladders on seed 1: **bat 71 / 31 / 5, pitch 107 / 27 / 8**, the base's numbers. No row flipped.
+- Test integrity: no test touched. The browser checks are the architect's (no `js/` change here).
+- Run ledger / drift guard: not run. The engine is unchanged (same checksum), and i builds the ledger gate in parallel.
+
+### Claude's defaults in this packet
+- The catcher inferred from the batting order's one primary-C batter (no catcher column in the cache). About 27–31 % of pitches dropped, checked against Savant's framing board.
+- Takes valued at their location cell's mean, so framing, blocking and the call stay out of the pairing and the called-pitch mix.
+- Pitcher-adjusted catcher residuals per half. Two-way fixed effects for the mix.
+- The stability rule (SB and year-to-year intervals both above 0), the true SD from the halves' covariance, the unit floors.
+- The choice excess (a shuffle of the pitcher's own pitches): added after the first look, as said above.
+- The hook's form: the planned path, the engine's own tercile cut, the unread share × (1 + k) on matched pitches through `pit.deception`. It's a stand-in for j3's term, not its design.
+- Paired replays (average teams, `value.js`) for the slope, not league seasons: far less noise (SE 0.009 against about 0.05).
+
+### Caveats
+- **H3's tunnel proxy** uses the release point for the 50 ft mark, and its distance is also partly where the second pitch lands. The descriptive lift is part location, which the engine's own k = 0 lifts confirm.
+- **The catcher's choice excess** can also carry the team's sequencing plan (coaches, analysts), not only the catcher. The catcher inference misses mid-game catcher changes.
+- **The hook's matched set is planned, not thrown.** j3's real term may read the thrown path. Its run value per unit should be re-read then; the slope here is the order of size.
+
+### Hand-off
+k1 is done on `claude/r23k1-craft` (nothing merged). For the architect: **k2 sizes Craftiness and Game Calling at the floor, 0.05 per +10. On this hook's form that is k ≈ 0.23 per +10 on matched pitches' unread share (−0.22 runs a team-game per unit).** Re-read the slope on j3's built term. The catcher's share of the pairing choice is about a third of the pitcher's spread (SD ratio 0.34), if k2 wants a structural split. For j1 / j3: the engine already shows about half of MLB's matched-path chase gradient with no tunnel term.

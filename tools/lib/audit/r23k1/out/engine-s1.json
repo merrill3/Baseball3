@@ -1,0 +1,83 @@
+{
+ "games": 4000,
+ "seed": "1",
+ "pas": 307983,
+ "paPerTeamGame": 38.45,
+ "cuts_in": [
+  5.42,
+  9.15
+ ],
+ "different_pairs": 643763,
+ "pairs": 909700,
+ "lifts": [
+  {
+   "group": "same",
+   "n": 265937,
+   "share": 0.2923,
+   "unread_pct": 19.68,
+   "chase_pct": 20.34,
+   "chase_lift": 0.9991,
+   "whiff_pct": 25.35,
+   "whiff_lift": 0.9918
+  },
+  {
+   "group": "matched",
+   "n": 214588,
+   "share": 0.2359,
+   "unread_pct": 19.64,
+   "chase_pct": 24.33,
+   "chase_lift": 1.103,
+   "whiff_pct": 25.41,
+   "whiff_lift": 1.003
+  },
+  {
+   "group": "middle",
+   "n": 214588,
+   "share": 0.2359,
+   "unread_pct": 19.73,
+   "chase_pct": 22.13,
+   "chase_lift": 1.039,
+   "whiff_pct": 26.81,
+   "whiff_lift": 1.007
+  },
+  {
+   "group": "unmatched",
+   "n": 214587,
+   "share": 0.2359,
+   "unread_pct": 19.57,
+   "chase_pct": 18.16,
+   "chase_lift": 0.8983,
+   "whiff_pct": 28.75,
+   "whiff_lift": 0.9991
+  }
+ ],
+ "points": [
+  {
+   "k": 0.5,
+   "matched_share_of_pitches": 0.1759,
+   "runs_per_team_game": -0.1067,
+   "se": 0.006595,
+   "runs_per_unit": -0.2134,
+   "dK_pts": 0.7036,
+   "dBB_pts": -0.2056,
+   "dChase_pts": 0.5193,
+   "dWhiff_pts": 0.5913,
+   "dEV": -0.05017
+  },
+  {
+   "k": 1,
+   "matched_share_of_pitches": 0.1755,
+   "runs_per_team_game": -0.2133,
+   "se": 0.00933,
+   "runs_per_unit": -0.2133,
+   "dK_pts": 1.392,
+   "dBB_pts": -0.4023,
+   "dChase_pts": 1.038,
+   "dWhiff_pts": 1.186,
+   "dEV": -0.09343
+  }
+ ],
+ "slope_runs_per_unit": -0.2133,
+ "k_per10_at_floor": 0.2344,
+ "runtime_s": 475
+}
