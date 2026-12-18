@@ -1,0 +1,6 @@
+point: C3 + tools/lib/audit/r23j3d/out/set/K1-combo.json { "SWING": { "pathPull": 1.938, "pathDepth": 0.5, "depthLoss": { "at": [-1.73, 18, 25.75, 29.95, 34.25, 40, 67.59], "mul": [1.261, 1.025, 0.9686, 1.003, 1.023, 1.019, 0.998] } } }
+season 2027 (seed 1): 2432 games, 732229 pitches, 73.0 s
+season 2028 (seed 2): 2434 games, 728125 pitches, 72.8 s
+season 2029 (seed 3): 2431 games, 738971 pitches, 71.3 s
+point.js: 383504 balls in play with terms; unmatched {"align":0,"rv":128,"terms":0,"skipped":62301}
+team-games 14594; runs 4.694, HR 1.263 a team-game; mean LA 13.31 (383504 balls in play)

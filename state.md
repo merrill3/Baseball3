@@ -3526,3 +3526,62 @@ Seven miss → pass flips (`L1.launch.la_sd`, `B1.json gb`, `speedCost.zone_cont
 - **k2 (built, nothing shipped):** the tunnel reproduces MLB's matched boost but not the unmatched penalty (−1.6 [−4.2]). Craftiness is worth 0.016 and Game Calling 0.014 per +10, against the floor of 0.05. **The root: the engine's pitches line up for a tunnel half as often as MLB's (10.7 % against 21.3 %).**
 - **Ruling 2: Craftiness and Game Calling are not priced below the floor.** The floor (0.05 per +10 for every counted rating) is the owner's choice (spec 6.4). So the packet's "price at measured worth" is set aside, and both stay inert (as since k2a) until the pairing rate is fixed. **Next: k1b measures why the engine's early paths match half as often** (release point and arm slot by type, early break, the pitch mix's spread), with the candidate fixes swept alone. Then k2 re-runs.
 - **Both measuring packets go to Duet now; they are independent of each other.**
+
+## 271. R2.3j3d: why Lift's worth goes negative, measured (Dec 18, 2026; branch `claude/r23j3d-lift` from `claude/optimistic-rubin-5osy34` at `5c43068`; a Duet thread session; ships nothing)
+**Defaults that shape scope** (Claude's defaults; each changes what the architect rules on):
+- **Worth is j3c's measure:** paired Lift +1 / Ground-ball −1 SD replays (`tools/swingpath.js`'s method, 2,000 games, seeds 1–2), in runs a 600 PA per MLB SD of mean LA (4.7°), against B4-SWPATH's 3.79 [1.86–5.81], which is MLB's cross-hitter fit. So a fix that shrinks Lift's LA effect raises its fixed costs per degree (M2: −6.2). Option not taken: worth per rating SD whatever the LA moves.
+- **Every candidate is swept alone from C3** (`B3_TWEAK` only; `r23j3c/out/set/C3.json` plus one change), worth on seeds 1–2, runs / HR / mix / ledger from three seasons' cache (`r23j3c/point.js`). One combination (K1) is added to show how far a set with no owner's-choice change reaches. Option not taken: combos beyond one.
+- **Owner's-choice parts are swept as context, not as fixes:** `pathPull` 0 (X1; "Lift pulls more") and `pathSd` 0 (X2; "misses a little more"). Halving `pathPull`'s size (X3) keeps the direction; the size is the bridge's (Claude's default, state 835).
+- **Two new Lift links are built in the tweak only** (`r23j3d/tweak.js`; off while absent; `pitch.js` untouched): `pathDepthLA` scales Lift's LA by contact depth (MLB's shape from attack-angle terciles), and `pathDepth` moves Lift's contact out front (inches a SD). Option not taken: rotating the swing plane through contact in `pitch.js`.
+- **The value-surface check (`shift.js`) holds exit speed when LA moves,** as Swing Path does here, and reads wOBA a ball in play (lift.js's weights; runs = wOBA / 1.2 × 0.68 balls a PA × 600). Option not taken: a run surface with spray.
+
+**Result: three things make Lift lose runs at C3, and no single lever on or off the list fixes it** (best alone −0.20; MLB 3.79 [1.86–5.81]). Nothing ships: no key in `tune.js`; `test.js` all 297 passed; `gametest.js 1000 7` checksum 405e6d40, all checks passed.
+
+**(a) Where a lifter loses runs** (`split.js`; `out/split/C3.s1/s2`; worth −3.72 / −2.92, mean −3.32, j3c's exactly). Lift +1 SD adds +3.3 to +3.6° at every depth fifth, moves depth by about 0 and EV by −0.5 out front. Worth parts by the base ball: **hard fly balls −4.55, soft fly balls −3.05, strikeouts −1.51**, hard grounders **+4.89**, liners +0.95, soft grounders +0.34, pop-ups −0.20, walks −0.19. By depth fifth (deep → out front): −0.84 / −1.26 / −0.90 / +0.43 / +0.94. Hard fly balls lose most out front (−1.48 / −1.17 / −1.23 in fifths 3–5); deep liners and soft fly balls lose in fifths 1–2. Own ends a 600 PA (Lift side): K +3.98, pop-ups +10.1 (−2.66 runs), hard grounders −14.2, hard fly balls +5.7 (+2.00).
+
+**(b) Lift against MLB's attack angle** (`attack.js`; `out/attack/mlb.txt`, `out/pts/C3.attack.txt`; high − low tercile by depth fifth):
+- **LA per degree of attack angle:** MLB 0.76 / 0.65 / 0.54 / 0.42 / 0.08; engine 1.17 / 1.16 / 1.14 / 1.26 / 1.41. MLB's plane rotates through contact (a swing's own AA −0.3 → 15.7 deep → out front; engine flat 10.5 → 9.9), so its lift lands deep.
+- **Pop-up gap:** MLB +1.3 / 3.0 / 2.4 / 1.8 / −0.4 pts; engine +2.0 / 4.3 / 5.8 / 6.5 / 8.2.
+- **Depth:** MLB lifters meet the ball 1.05 in further out front (29.46 → 30.51); engine lifters 1.06 in deeper (29.54 → 28.48).
+- **wOBA a ball in play:** MLB .343 → .388 (+.026 to +.058 every fifth) and EV 87.8 → 89.2; engine .365 / .367 / .360 and EV flat.
+- **Fly balls by LA × EV** (`flyla.js`, `out/fly/`): the value curves are close (e.g. 105+ at 30–35°: 1.92 [1.81]), but past 40° the engine's hard fly balls carry less (105+ 40–45°: HR 34 % [48]) and aren't pulled (54 % [76]).
+
+**(c) Each candidate alone** (`table.js`, `out/sweep.md`; worth = mean of seeds 1–2; parts by the base ball; Lift dLA in fifth 5 / fifth 1; ledger count = the six groups' count part, runs against MLB; RE gap = engine − MLB runs):
+
+| point | change from C3 | worth (s1 / s2) | hard FB part | K part | runs | HR | LA | PU | 95+ FB | ledger count | RE gap |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C3 | — | −3.32 (−3.72 / −2.92) | −4.55 | −1.51 | 4.490 | 1.176 | 13.48 | 2.68 | 2.31 | −0.263 | +0.013 |
+| D1 | `depthLA` halved | −1.73 (−2.19 / −1.27) | −3.59 | −1.42 | 4.472 | 1.050 | 11.66 | 2.27 | 2.01 | −0.261 | −0.007 |
+| D2 | `depthLA` deep knots only | −1.70 (−1.91 / −1.49) | −3.04 | −1.36 | 4.360 | 0.934 | 10.26 | 2.12 | 1.81 | −0.356 | −0.119 |
+| L6 | no `depthLA` | −1.16 (−1.30 / −1.02) | −2.51 | −1.34 | 4.463 | 0.935 | 10.02 | 1.97 | 1.71 | −0.322 | −0.021 |
+| L1 | `launchCurveUnder` 0.6082 | −1.74 (−2.12 / −1.36) | −4.31 | −1.37 | 4.054 | 1.130 | 17.14 | 4.33 | 2.27 | −0.721 | −0.442 |
+| L2 | `launchCurveUnder` 0.30 | −2.07 (−1.65 / −2.48) | −4.30 | −1.37 | 4.304 | 1.168 | 14.86 | 3.36 | 2.31 | −0.451 | −0.185 |
+| L3 | `offUnder` 0.7922 | −2.81 (−2.71 / −2.91) | −4.91 | −1.48 | 4.669 | 1.278 | 13.29 | 2.65 | 2.57 | −0.113 | +0.192 |
+| L4 | `heightLA` 0 | −2.51 (−2.58 / −2.44) | −4.45 | −1.49 | 4.622 | 1.285 | 14.74 | 2.77 | 2.47 | −0.173 | +0.148 |
+| L5 | `heightLA` 20 | −4.04 (−4.77 / −3.32) | −4.23 | −1.46 | 4.207 | 1.068 | 12.13 | 2.85 | 2.23 | −0.471 | −0.281 |
+| M1 | `pathDepthLA` MLB's shape (dLA 1.6 out front / 5.0 deep) | −3.68 (−4.08 / −3.28) | −3.64 | −1.50 | 4.539 | 1.203 | 13.45 | 2.68 | 2.36 | −0.245 | +0.057 |
+| M2 | `pathDepthLA` MLB's size (0.9 / 2.6) | −6.22 (−7.41 / −5.03) | −3.37 | −2.82 | 4.474 | 1.177 | 13.37 | 2.63 | 2.31 | −0.249 | −0.009 |
+| M3 | `pathDepth` 0.5 in (MLB's size) | −2.49 (−2.83 / −2.15) | −2.60 | −1.78 | 4.438 | 1.165 | 13.32 | 2.66 | 2.31 | −0.279 | −0.051 |
+| M4 | `pathDepth` 2 in | **−0.20 (−0.31 / −0.08)** | +0.77 | −1.75 | 4.490 | 1.178 | 13.29 | 2.71 | 2.30 | −0.307 | +0.009 |
+| E1 | `depthLoss` to MLB's EV by fifth | −1.19 (−1.06 / −1.32) | −4.28 | −1.01 | 4.757 | 1.276 | 13.37 | 2.68 | 2.52 | −0.080 | +0.280 |
+| E2 | `sprayLA` 0 | −2.19 (−2.48 / −1.90) | −3.95 | −1.90 | 4.412 | 1.120 | 13.09 | 2.60 | 2.16 | −0.326 | −0.071 |
+| X3 | `pathPull` halved (1.94) | −1.85 (−2.28 / −1.42) | −4.84 | −0.89 | 4.512 | 1.176 | 13.30 | 2.67 | 2.33 | −0.255 | +0.026 |
+| X1 | `pathPull` 0 (owner's choice; context) | −0.75 (−0.86 / −0.64) | −5.36 | +0.04 | 4.500 | 1.183 | 13.37 | 2.66 | 2.33 | −0.255 | +0.018 |
+| X2 | `pathSd` 0 (owner's choice; context) | −3.18 (−3.66 / −2.71) | −4.46 | −1.51 | 4.532 | 1.178 | 13.31 | 2.66 | 2.31 | −0.261 | +0.048 |
+| K1 | X3 + M3 + E1 | −0.67 (−0.48 / −0.86) | −3.52 | −1.08 | 4.694 | 1.263 | 13.31 | 2.67 | 2.47 | −0.103 | +0.219 |
+
+E1 lands MLB's EV by depth fifth (86.9 / 87.8 / 90.5 / 91.5 / 86.1 [86.0 / 88.3 / 90.3 / 91.2 / 86.0]; C3 84.8 / 84.2 / 89.2 / 90.8 / 90.9) but runs 4.76 and HR 1.28 run hot. M4 is four times MLB's out-front shift and gains by riding C3's hot out-front exit speed, so it's not a real fix.
+
+**(d) The mechanism** (measured, except where marked):
+1. **Lift's pull sends grounders foul (about 2.6 of the 3.3).** `pathPull` 3.88° a SD adds K +3.98 a 600 PA to Lift's side; at 0 it's +0.39, and the K part goes −1.51 → +0.04 (X1 −0.75, X3 −1.85). Pull still helps fly balls (hard fly ball part −4.55 → −5.36 without it). R2.2e saw the same at wider pull (state 835).
+2. **The engine's hardest contact already sits in the air, so Lift's extra degrees go past the peak.** A uniform +1° with EV held (`shift.js`, `out/shift/`) is worth **1.36 runs a 600 PA on MLB's balls and surface, 0.23 on the engine's**. Crossed: engine balls on MLB's surface 0.73, MLB balls on the engine's 0.85, so **about half the gap is where the balls sit and half is the surface.** Where they sit: MLB's LA falls as EV rises (90–95 / 95–100 / 100–105 / 105+: 17.7 / 14.6 / 12.3 / 11.5°), the engine's doesn't (13.9 / 14.1 / 14.4 / 14.6), because C3's hottest contact is out front (fifth 5 EV 90.9 [86.0]) where `depthLA` lifts it. E1 fixes the EV by depth but not the EV–LA link (13.4–13.8° at every band), so other terms carry it too (inferred: the weakest contact is topped in MLB, −4.5° under 70 mph, and isn't here, 11.4°).
+3. **The surface:** past 40°, the engine's hard fly balls carry less and go to the pull side less than MLB's (b); below 25° its hard liners are worth more. That half sits in flight and spray (`depthPull`'s re-fit, j3c's finding 4; `BALL.air.k` is the owner's and wasn't swept).
+- **Refuted:** j3c's inferred cause, "a uniform offset by depth". Giving Lift MLB's depth shape (M1) leaves it at −3.68. `pathSd`'s misses barely matter (X2 −3.18).
+
+**Tools** (`tools/lib/audit/r23j3d/`): `split.js` (the paired split), `attack.js` (attack-angle terciles × depth, either cache), `flyla.js` (fly-ball worth by LA × EV), `shift.js` (a uniform LA shift on a value surface, `--surface` to cross), `tweak.js` (j3c's tweak plus `pathDepthLA` and `pathDepth`; `B3_J3D` base, `B3_J3D_ADD` overlay), `job.sh` (one point), `table.js` (the sweep table). j3c's tools and C3 brought in unchanged. Settings in `out/set/`, outputs in `out/split/`, `out/pts/`, `out/attack/`, `out/fly/`, `out/shift/`.
+
+**Tests changed:** none. **Gates on the head:** `test.js` all 297 passed; `gametest.js 1000 7` checksum 405e6d40, all checks passed. No engine file changed, so `seasontest.js` and the ladders weren't run.
+
+**Calibration and tooling defaults (C):** E1's `depthLoss` is one pass of MLB / engine mean EV per fifth, not a fit; M1 / M2's multipliers come from MLB's LA gap per degree of attack angle by fifth (M1 scaled to keep Lift's mean dLA); depth fifths are MLB's balls-in-play edges throughout; the sweep ran under `B3_TWEAK` only.
+
+**Hand-off:** for the architect to choose a route; j3b stays held by ruling 1. Closest to MLB's own shape: **`depthLoss` to MLB's EV by depth (E1) with `pathPull`'s size cut (X3)**, which together with MLB's out-front shift (K1) reach −0.67 but run hot (runs 4.69, HR 1.26), so they'd need an on-list hold. The other half is the fly-ball surface (high hard fly balls' carry and pull: `depthPull`'s re-fit), which needs its own packet. Or the target itself: paired worth against MLB's cross-hitter 3.79.

@@ -1,0 +1,6 @@
+point: C3 + tools/lib/audit/r23j3d/out/set/X1-pull0.json {"SWING":{"pathPull":0}}
+season 2027 (seed 1): 2430 games, 727938 pitches, 90.0 s
+season 2028 (seed 2): 2431 games, 728005 pitches, 79.0 s
+season 2029 (seed 3): 2430 games, 734256 pitches, 71.5 s
+point.js: 382288 balls in play with terms; unmatched {"align":0,"rv":93,"terms":0,"skipped":61621}
+team-games 14582; runs 4.500, HR 1.183 a team-game; mean LA 13.37 (382288 balls in play)

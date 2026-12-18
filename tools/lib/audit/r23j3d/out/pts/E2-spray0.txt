@@ -1,0 +1,6 @@
+point: C3 + tools/lib/audit/r23j3d/out/set/E2-spray0.json { "SWING": { "sprayLA": 0 } }
+season 2027 (seed 1): 2431 games, 730023 pitches, 73.1 s
+season 2028 (seed 2): 2430 games, 729088 pitches, 70.9 s
+season 2029 (seed 3): 2430 games, 733420 pitches, 75.1 s
+point.js: 381202 balls in play with terms; unmatched {"align":0,"rv":104,"terms":0,"skipped":65773}
+team-games 14582; runs 4.412, HR 1.120 a team-game; mean LA 13.09 (381202 balls in play)

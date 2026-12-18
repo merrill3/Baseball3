@@ -35,3 +35,7 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | C | The season-time gate not judged on the Duet machine (base reads 129 s there); `--skip-time` | read 99–126 s against 90 | state 252 | |
 | Dec 18 | C | j3a round 2's forms: `depthLoss` a shape (mean 1), `devRead` centred | air-only loss; uncentred read | state 263, 266 | |
 | Dec 18 | S | s2's `ldLean` dropped (breaks tag-ups, barely moves liner double-ups); HR rule kept strict, so s2 folds into j3b if it misses | fix the lean's timing now; loosen HR for the interim | state 264 | |
+| Dec 18 | S | j3d's worth is j3c's paired measure against MLB's cross-hitter 3.79 | worth per rating SD whatever LA moves | state 271 | |
+| Dec 18 | S | j3d's owner's-choice parts (`pathPull` 0, `pathSd` 0) swept as context only; `pathPull` halved as a fix | leave pull unswept | state 271 | |
+| Dec 18 | S | j3d's new Lift links (`pathDepthLA`, `pathDepth`) built in the tweak only | rotate the plane in `pitch.js` | state 271 | |
+| Dec 18 | C | j3d's E1 `depthLoss`: one pass of MLB / engine mean EV per fifth | a fit | state 271 | |
