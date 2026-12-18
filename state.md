@@ -2528,3 +2528,9 @@ The review is done on `claude/r23-final-review` (nothing merged). For the archit
   1. The slice form: cos, `sliceLift` 0.0226, `slicePow` 2.43.
   2. Expect the league's HR to fall about 5 % from the flight alone.
   3. The 35–50° opposite residual (+11 ft) is left for a different term, if wanted.
+
+## 250. The architect's review of R2.3j2 (Dec 18, 2026; merged `claude/r23j2-slice`: tools only)
+- **Gates re-run here:** `test.js` 282 passed. No engine change, so the checksum 893d326b stands. **Tests changed:** none. The baseline reproduces d4b's (held-out opposite rms 9.06, HR 2,575). Accepted.
+- **Ruling 1: the slice's form for j3 is cos,** `BALL.sliceLift` 0.0226 with a new `BALL.slicePow` 2.43 (the packet's pick, kept as Claude's default). It beats the flat form on the opposite cells (held out 9.06 → 8.34), on all 116 cells (7.15 → 6.82) and on opposite HR (−0.3 % against real). It needs no cutoff angle.
+- **Ruling 2: the 35–50° residual (+11 ft) stays logged, not a packet.** A slice form can't reach it (the lift raises the ball as much as it pushes it back). A sidespin drag term would be a new mechanism, past the scope cap. j1's misread term moves those balls' exit speed, not their flight, and may shrink their HR share; j3 reports it.
+- **Carried into j3:** the flight alone takes the league's HR about 5 % down (the opposite excess had been hiding a pulled and center shortfall). j3 holds HR through the launch side (`attack`, which j1's grid already moves), not `offLoss`. The center cells' rms rise (5.40 → 5.95) is reported in j3.
