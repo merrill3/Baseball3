@@ -4255,3 +4255,19 @@ Tables (runs a 600 PA per SD of mean LA, point and 95 % interval, 1,000 bootstra
 - **Its options, ruled:** (2) accepting B's walks as noise is **refused**: it's loosening after the data (charter 5.8), however small the miss. (1) and (3) are **both taken**, because each is now a rule: (1) A's overshoot traces to an input, the across-pitcher release SDs still carrying sampling noise (A's between-pitcher gap 1.37× / 1.22× MLB's), so it's re-measured clean before anything is fitted; (3) the mechanism moves zone % and walks, so by charter 5.7 it gets one lever per target, here **two zone scales by count group, each fitted to MLB's zone % in that group** (measured targets; walks stay a gate). k4c's count tables show why that's the right second knob: the engine's plate spread is 10–20 % too narrow at 0-0, even and behind, and a little wide ahead.
 - **k4d written** (`phase2-r23.md` 6.3 item 3g; report 310): k4c's build, the clean SDs with `relt` 1, the link at MLB's measure, the noise check as step 0, the two count-group zone scales, the time cap, lazy draws. Opus medium. Options not taken: k4b's `relt` 0.7 (a fit, where a measurement is now possible); one zone scale with a wider band (loosening).
 - **k2 still waits for k4** (its chase gradient is read on k4's pitches).
+
+## 310. R2.3k4d: location by type, third run (Dec 18, 2026; branch `claude/r23k4d-location` from `claude/optimistic-rubin-5osy34` at `a32c233`; a Duet thread session, Opus medium; `phase2-r23.md` 6.3 item 3g; ruling 307)
+### The rule after the noise check (step 0b; written and committed before the fit is judged)
+The unchanged head (`a32c233`) on seeds 4–9, six seed sets (the cyclic triples (4,5,6) (5,6,7) (6,7,8) (7,8,9) (8,9,4) (9,4,5), each read as seeds 1–3), judged whole against the before (the head on seeds 1–3) by `tools/lib/audit/r23k4d/judge.js noise`. The rule as written fails all six sets (each needs its bands × 1.02 to 1.73). The cause is HR: seeds 5 and 6 read 1.260 / 1.261, over the 1.21 cap, on the unchanged engine; next is the ledger's fly-ball rate (up to 0.071 against 0.05). With six sets, "fails at most 1 in 10" means none fails, so every band is widened by the one factor **F = 1.73** (the smallest that passes all six). The widened rule:
+| part | as written | widened (× 1.73) |
+|---|---|---|
+| H3 matched share, seed 1 and seed 2 | 19.9 ± 1.5 % | 19.9 ± 2.60 % (17.30–22.50) |
+| pair-gap SD, seed 1 (x / z) | MLB's 5.63 / 5.97 ± 3 % | ± 5.19 % (5.34–5.92 / 5.66–6.28) |
+| league zone %, mean of seeds 1–2 | the before's ± 0.3 | ± 0.52 |
+| BB %, mean of seeds 1–3 | the before's ± 0.38 | ± 0.66 |
+| chase %, mean of seeds 1–2 | the before's ± 2.24 | ± 3.88 |
+| runs, each of seeds 1–3 | 4.3–4.6 | 4.19–4.71 |
+| HR, each of seeds 1–3 | 1.07–1.21 | 1.019–1.261 |
+| ledger: any part but `roll.BB` / `roll.K` | 0.05 | 0.087 |
+| season's time, seed 1 (runs made alone) | before's + 3 % | before's + 5.2 % |
+Largest need per part over the six sets (bands to pass): HR 1.73, ledger 1.43, runs 0.95, zone 0.68, BB 0.63, matched 0.31, gap 0.27, chase 0.11. Matched share and gap SD, whose targets the unchanged engine misses by design, are judged on their spread only (re-centred on the before's own seed-1 / seed-2 values, same half-widths); the time part is read from alone runs, so it isn't in the six sets and widens with the rest. `WP.scale` isn't a lever here: r2 + r3 hasn't merged (no `WP` in `tune.js` at `a32c233`).
