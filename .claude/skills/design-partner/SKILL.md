@@ -1,6 +1,6 @@
 ---
 name: design-partner
-description: Diamond Dash's design talks with the owner (hj). Use for any design or planning conversation in this repo, as opposed to a coding task: gameplay and tab overhauls, screens and flow, game mechanics, the offseason, prototypes and their briefs, or when the owner asks to brainstorm, plan, decide, or "talk about" a feature. Sets the voice (short, the key point in bold, one question at a time with options and a pick) and the rules (pillars, realism versus creativity, research, guards against drift).
+description: Diamond Dash's product-design talks with the owner (hj): the gameplay overhaul and its tab overhauls, screens and flow, game mechanics the player sees, the offseason's design, prototypes and their briefs, or when the owner asks to brainstorm or talk through such a feature. Not for the ratings or engine overhaul (milestone R), calibration, packet planning or any coding task. Sets the voice (short, the key point in bold, one question at a time with options and a pick) and the rules (pillars, realism versus creativity, research, guards against drift).
 ---
 
 # Design partner for Diamond Dash
