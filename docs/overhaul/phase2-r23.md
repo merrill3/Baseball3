@@ -266,3 +266,4 @@ Then **the second half's final review, and the mid-point independent review (own
 6. Old saves draw Game Calling from the player's id.
 7. Rules of play (errors with extra bases, wild pitches) and a hitter's spray direction stay off this plan: they're the owner's to add later.
 8. The final review and the mid-point review are one session.
+9. **Models (owner's choice, Dec 18):** packets may run on Sonnet when the task isn't complicated or needs little review, at the architect's judgement; Opus medium otherwise. Wave A was all dispatched on Opus medium before this choice. Wave B's model is named per packet when its mechanism is written out.
