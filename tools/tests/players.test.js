@@ -127,6 +127,41 @@ module.exports = function (t) {
     }
   });
 
+  // R2.3k2a (owner's choice, Dec 18: Game Calling is its own shown catcher rating; the draw Claude's default): catchers only, from
+  // the player's id and not the league's rng, so the rest of a league is drawn exactly as before; Framing's spread, no tier lean.
+  t.test('Game Calling: catchers only, a fixed draw from the player\'s id (no rng), spread like Framing\'s', () => {
+    const { B3, all } = league();
+    const catchers = all.filter((p) => p.pos === 'C');
+    assert.ok(catchers.length > 300, 'enough catchers: ' + catchers.length);
+    for (const p of all) assert.strictEqual(p.ratings.gameCalling !== undefined, p.pos === 'C', p.id + ' gameCalling');
+    for (const p of catchers) {
+      assert.strictEqual(p.ratings.gameCalling, B3.players.gameCallingOf(p), p.id + ' drawn from the id');
+      assert.strictEqual(B3.players.gameCallingOf({ id: p.id }), p.ratings.gameCalling, p.id + ' depends on the id alone');
+    }
+    const g = catchers.map((p) => p.ratings.gameCalling);
+    near(mean(g), B3.ratings.AVG, 1.5, 'mean');
+    near(sd(g), B3.players.GEN.sd, 1.5, 'spread');
+    assert.ok(Math.abs(corr(g, catchers.map((p) => p.ratings.framing))) < 0.12, 'independent of Framing');
+    assert.ok(Math.abs(corr(g, catchers.map((p) => B3.ratings.timingOf(p).l))) < 0.12, 'independent of the hidden timing draw');
+    assert.strictEqual(B3.players.gameCallingOf({}), B3.ratings.AVG, 'without an id: average');
+    // No draw from the league's rng: a catcher's other ratings and the next player are the same with the draw taken out.
+    const one = (cut) => {
+      const keep = B3.ratings.idZ;
+      if (cut) B3.ratings.idZ = () => { throw new Error('cut'); };
+      try {
+        const rng = B3.rng.create('gc rng'), ctx = B3.players.context();
+        let c = null;
+        try { c = B3.players.hitter(rng, ctx, { pos: 'C' }); } catch (e) { if (e.message !== 'cut') throw e; }
+        return { next: rng.next(), c: c };
+      } finally { B3.ratings.idZ = keep; }
+    };
+    const a = one(false);
+    const rng2 = B3.rng.create('gc rng'), ctx2 = B3.players.context();
+    const b = B3.players.hitter(rng2, ctx2, { pos: 'C' });
+    assert.strictEqual(JSON.stringify(b), JSON.stringify(a.c), 'the same seed, the same catcher');
+    assert.strictEqual(rng2.next(), a.next, 'the rng is where it was');
+  });
+
   t.test('hands, ages and potential', () => {
     const { hitters, pitchers, all, reserves } = league();
     near(share(hitters, (p) => p.bats === 'R'), 0.58, 0.04, 'bat right');

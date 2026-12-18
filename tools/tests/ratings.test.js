@@ -42,6 +42,9 @@ const CONTRACT = {
   hands:          { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'fld.hands': -1, 'fld.release': 1 } },
   arm:            { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'fld.armPlus': 1 } },
   framing:        { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'fld.framing': 1 } },
+  // R2.3k2a (owner's choice, Dec 18): Game Calling, a catcher's rating like Framing, stored and inert (in B3.ratings.INERT, outside
+  // the defense cap) until R2.3k2.
+  gameCalling:    { kind: 'rating', of: 'any', group: 'defense', live: 'R2.3', hooks: {} },
   speed:          { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'run.speed': 1 } },
   baserunning:    { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'run.read': -1, 'run.jump': -1, 'run.judge': -1, 'run.lead': 1 } },
   // tendencies (read through today's three buckets until R2.2)
@@ -179,8 +182,10 @@ module.exports = function (t) {
     assert.deepStrictEqual(mine((k) => CONTRACT[k].kind === 'rating'), A(B3.ratings.ALL).sort());
     assert.deepStrictEqual(mine((k) => CONTRACT[k].kind === 'tendency'), A(B3.ratings.TENDENCIES).sort());
     assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'hitting'), A(B3.ratings.HIT).sort());
-    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'defense'), A(B3.ratings.DEF).sort());
-    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'pitching'), A(B3.ratings.PIT).concat(['stamina'], A(B3.ratings.PHYS), A(B3.ratings.INERT)).sort());
+    // R2.3k2a: INERT holds one pitching key (Craftiness) and one defense key (Game Calling, kept out of DEF's cap until R2.3k2).
+    const INERT_DEF = ['gameCalling'];
+    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'defense'), A(B3.ratings.DEF).concat(INERT_DEF).sort());
+    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'pitching'), A(B3.ratings.PIT).concat(['stamina'], A(B3.ratings.PHYS), A(B3.ratings.INERT).filter((k) => INERT_DEF.indexOf(k) < 0)).sort());
     assert.deepStrictEqual(A(B3.ratings.INERT).sort(), mine((k) => CONTRACT[k].kind === 'rating' && !LIVE_NOW(k) ).sort());
     assert.strictEqual(B3.ratings.MIN, 1); assert.strictEqual(B3.ratings.MAX, 99);
   });
@@ -237,7 +242,10 @@ module.exports = function (t) {
       const rk = Object.keys(p.ratings).sort(), tk = Object.keys(p.tendencies).sort();
       const wantR = Object.keys(CONTRACT).filter((k) => CONTRACT[k].kind === 'rating' && (CONTRACT[k].of === (pit ? 'pitcher' : 'hitter') || (!pit && CONTRACT[k].of === 'any'))).sort();
       const wantT = Object.keys(CONTRACT).filter((k) => CONTRACT[k].kind === 'tendency' && CONTRACT[k].of === (pit ? 'pitcher' : 'hitter')).sort();
-      assert.deepStrictEqual(rk.filter((k) => k !== 'framing'), wantR.filter((k) => k !== 'framing'), p.id + ' rating keys');
+      // Catchers only (R2.3k2a adds Game Calling beside Framing): a catcher carries both, anyone else neither.
+      const CATCHER_ONLY = ['framing', 'gameCalling'];
+      assert.deepStrictEqual(rk.filter((k) => CATCHER_ONLY.indexOf(k) < 0), wantR.filter((k) => CATCHER_ONLY.indexOf(k) < 0), p.id + ' rating keys');
+      for (const k of CATCHER_ONLY) assert.strictEqual(k in p.ratings, p.pos === 'C', p.id + ' (' + p.pos + ') ' + k);
       assert.deepStrictEqual(tk, wantT, p.id + ' tendency keys');
       for (const k in p.ratings) assert.ok(Number.isInteger(p.ratings[k]) && p.ratings[k] >= 1 && p.ratings[k] <= 99, p.id + ' ' + k + ' ' + p.ratings[k]);
       for (const k in p.tendencies) assert.ok(p.tendencies[k] >= 1 && p.tendencies[k] <= 99, p.id + ' ' + k);

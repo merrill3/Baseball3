@@ -15,6 +15,8 @@
 //                                         starters (5), relievers (8: CL, SU, SU, MR x 4, LR; the short relievers' roles
 //                                         by their overall, B3.overall, from Session 29), reserves (14: 7
 //                                         hitters, 7 pitchers) }. opts.level shifts every player (step 2.1b's balance)
+//   B3.players.gameCallingOf(p)           a catcher's Game Calling (R2.3k2a): a fixed draw from the player's id, not
+//                                         the league's rng (B3.save.STEPS[2] gives old saves' catchers the same)
 //   B3.players.GEN                        the numbers below (tools may change them for experiments)
 // rng is a B3.rng generator; the same seed gives the same players.
 //
@@ -257,6 +259,7 @@
     r.hands = A + half + dh + GEN.sd * rng.normal(0, 1);
     r.arm = A + half + dh + GEN.sd * rng.normal(0, 1);
     if (pos === 'C') r.framing = A + half + GEN.sd * rng.normal(0, 1);
+    if (pos === 'C') r.gameCalling = gameCallingOf(p);
     r.speed = A + half + GEN.posSpeed[pos] + GEN.fade.speed * (meanFade() - fadeOf(p.age)) + within(GEN.posSpeed) * rng.normal(0, 1);
     r.baserunning = A + half + GEN.sd * rng.normal(0, 1);
     p.ratings = {};
@@ -338,6 +341,12 @@
     return p;
   }
 
+  // Game Calling (R2.3k2a; owner's choice, Dec 18: a catcher's own shown rating, inert until R2.3k2). Drawn from the player's id
+  // (B3.ratings.idZ), not the league's rng, so league generation and every game stay exactly as before, and an old save's
+  // catchers get the same value a new league would give them (B3.save.STEPS[2]). Its spread is Framing's (GEN.sd), with no
+  // tier lean: an old save doesn't keep a player's tier, so new and old draw alike (Claude's defaults).
+  function gameCallingOf(p) { return clip(avg() + GEN.sd * B3.ratings.idZ(p, 'gameCalling')); }
+
   const BENCH = ['C', 'SS', '2B', 'CF'];
   const RESERVE_POS = ['C', 'SS', '2B', '3B', '1B', 'CF', 'RF'];
   const PEN = ['CL', 'SU', 'SU', 'MR', 'MR', 'MR', 'MR', 'LR'];
@@ -362,5 +371,5 @@
     return out;
   }
 
-  B3.players = { GEN: GEN, context: context, hitter: hitter, pitcher: pitcher, squad: squad };
+  B3.players = { GEN: GEN, context: context, hitter: hitter, pitcher: pitcher, squad: squad, gameCallingOf: gameCallingOf };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

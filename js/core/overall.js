@@ -300,6 +300,7 @@
       for (const k of FLD) out[k] = T.pos[k][pos] * at(T.fld[k], e[k]);
       out.speed += T.pos.speed[pos] * at(T.fld.speed, e.speed);
       if (pos === 'C') out.framing = at(T.framing, e.framing);
+      // Game Calling (R2.3k2a) is inert and priced at 0 here, like Craftiness: R2.3k2 gives it a part at its worth.
     }
     return out;
   }

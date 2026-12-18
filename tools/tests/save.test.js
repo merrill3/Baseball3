@@ -99,4 +99,43 @@ module.exports = function (reg) {
     assert.strictEqual(Object.keys(S.results).length, before + games);
     for (const id in S.teams) assert.strictEqual(S.teams[id].W + S.teams[id].L, S.teams[id].games);
   });
+
+  // R2.3k2a: version 3 adds Game Calling. STEPS[2] gives every catcher of a version-2 save the value a new league would draw for
+  // the same player (B3.players.gameCallingOf, from the id), and nothing else in the save changes.
+  t('save: STEPS[2] gives a version-2 save\'s catchers Game Calling, from the id, and changes nothing else', () => {
+    assert.strictEqual(B3.save.VERSION, 3);
+    assert.strictEqual(JSON.parse(text).saveVersion, 3, 'a new save is version 3');
+    const file = path.join(__dirname, 'fixtures', 'save-v2.json.gz');
+    const save = B3.save.parse(zlib.gunzipSync(fs.readFileSync(file)).toString('utf8'));
+    const lists = ['regulars', 'bench', 'starters', 'relievers', 'reserves'];
+    const players = (teams) => [].concat(...teams.map((tm) => [].concat(...lists.map((k) => tm.org[k]))));
+    for (const p of players(save.league.teams)) assert.strictEqual(p.ratings.gameCalling, undefined, 'the fixture predates Game Calling');
+    const got = B3.save.unpack(save);
+    assert.strictEqual(JSON.stringify(got.upgraded), '[2]');
+    const after = players(got.league.teams);
+    const cs = after.filter((p) => p.pos === 'C');
+    assert.ok(cs.length >= 60, 'catchers: ' + cs.length);
+    for (const p of after) assert.strictEqual(p.ratings.gameCalling !== undefined, p.pos === 'C', p.id + ' gameCalling');
+    for (const p of cs) assert.strictEqual(p.ratings.gameCalling, B3.players.gameCallingOf(p), p.id);
+    // Everything else as it was: take the new key out again and the league is the saved one.
+    const strip = JSON.parse(JSON.stringify(got.league.teams));
+    for (const p of players(strip)) delete p.ratings.gameCalling;
+    assert.strictEqual(JSON.stringify(strip), JSON.stringify(save.league.teams));
+    assert.strictEqual(JSON.stringify(got.season), JSON.stringify(save.season));
+    // The upgraded save packs as version 3 and loads with no step; a catcher that already has the key keeps it.
+    const again = B3.save.unpack(B3.save.parse(B3.save.text(B3.save.pack(got.league, got.season))));
+    assert.strictEqual(JSON.stringify(again.upgraded), '[]');
+    const x = JSON.parse(JSON.stringify(save));
+    const c0 = players(x.league.teams).find((p) => p.pos === 'C');
+    c0.ratings.gameCalling = 77;
+    const kept = B3.save.unpack(x);
+    assert.strictEqual(players(kept.league.teams).find((p) => p.id === c0.id).ratings.gameCalling, 77);
+    // A damaged version-2 save is still refused, not upgraded into a crash.
+    const bad = JSON.parse(JSON.stringify(save));
+    bad.league.teams = 'none';
+    refused(() => B3.save.unpack(bad), 'broken');
+    const noSeason = JSON.parse(JSON.stringify(save));
+    delete noSeason.season;
+    refused(() => B3.save.parse(JSON.stringify(noSeason)), 'broken');
+  });
 };

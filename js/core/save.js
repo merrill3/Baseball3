@@ -3,7 +3,7 @@
 // save to the current version. Logic file: no DOM. Storing it (IndexedDB), the backup copy, autosave and the Export /
 // Import files are js/ui/store.js's.
 //
-//   B3.save.VERSION                 the current save version (2, from the ratings overhaul's R2.0b)
+//   B3.save.VERSION                 the current save version (3, from R2.3k2a; 2 from the ratings overhaul's R2.0b)
 //   B3.save.pack(L, S)              the save: { app, kind, saveVersion, gameVersion, savedAt, league, season } (plain data)
 //   B3.save.unpack(save)            checks and upgrades a save (a copy; the argument is not changed) and returns
 //                                   { league, season, upgraded: [from versions] }: a league that plays on (byId rebuilt)
@@ -21,14 +21,18 @@
 // - Refusals, each with a plain message: not a save at all ('notSave'), a Baseball1 save ('baseball1'), a save from a newer
 //   version of the game ('newer'), a damaged save ('broken': missing or wrong parts), a save from before the ratings
 //   overhaul ('preOverhaul': version 1; the charter's clean reset, owner's choice: no converter, Part 1 item 7).
-// - Upgrade steps start after the overhaul: STEPS[2] will turn a version-2 save into version 3 (none yet).
+// - Upgrade steps start after the overhaul. STEPS[2] (R2.3k2a) turns a version-2 save into version 3: every catcher gets Game
+//   Calling, drawn from the player's id (B3.players.gameCallingOf), the same value a new league would give that player.
 // - An upgrade step changes only what its version changed, and the next version's checks run after the last step.
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
 
-  const VERSION = 2;
+  const VERSION = 3;
   const FIRST = 2; // the oldest version that loads: version 1 is from before the ratings overhaul (R2.0b)
+  // The oldest version with today's shape (checkCurrent): version 3 only added a rating (R2.3k2a), so a damaged version-2 save is
+  // refused when it is read (B3.save.parse, an Import's summary), as before, not only after its upgrade.
+  const SHAPE = 2;
   const APP = 'baseball3';
 
   function Refused(code, message) {
@@ -95,11 +99,25 @@
     if (typeof v !== 'number' || v < 1 || Math.floor(v) !== v) throw refuse('broken', 'no save version');
     if (v > VERSION) throw refuse('newer');
     if (v < FIRST) throw refuse('preOverhaul');
-    if (v === VERSION) checkCurrent(x);
+    if (v >= SHAPE) checkCurrent(x);
   }
 
-  // The upgrade steps: STEPS[n] turns a version-n save into version n + 1. None yet (version 2 is the first that loads).
-  const STEPS = {};
+  // The upgrade steps: STEPS[n] turns a version-n save into version n + 1 (version 2 is the first that loads).
+  const LISTS = ['regulars', 'bench', 'starters', 'relievers', 'reserves'];
+  const STEPS = {
+    // 2 -> 3 (R2.3k2a): Game Calling for every catcher that lacks it. A damaged league is left for checkCurrent to refuse.
+    2: function (x) {
+      const teams = isObj(x.league) && Array.isArray(x.league.teams) ? x.league.teams : [];
+      for (const t of teams) {
+        if (!isObj(t) || !isObj(t.org)) continue;
+        for (const k of LISTS) {
+          for (const p of Array.isArray(t.org[k]) ? t.org[k] : []) {
+            if (isObj(p) && p.pos === 'C' && isObj(p.ratings) && p.ratings.gameCalling === undefined) p.ratings.gameCalling = B3.players.gameCallingOf(p);
+          }
+        }
+      }
+    }
+  };
 
   function upgrade(x, steps) {
     steps = steps || STEPS;

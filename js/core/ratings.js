@@ -9,6 +9,7 @@
 //   B3.ratings.bucket(v)          a continuous tendency (1-99) as the old three buckets' word: -1, 0 or 1 (R2.0b; from R2.2e
 //                                 the engine reads the tendencies continuously, so only tools and tests use it)
 //   B3.ratings.timingOf(player)   his hidden timing draws (R2.2c): { l, c } normal z's from his id, never saved (0s without one)
+//   B3.ratings.idZ(player, tag)   a fixed normal z from the player's id and a tag (R2.3k2a: Game Calling's draw), 0 without an id
 //   B3.ratings.AVG, MIN, MAX      the scale: an average big-leaguer's rating (50; it was 60 until the ratings overhaul's
 //                                 R2.0a, Dec 11, 2026) and the bounds, 1-99 (owner's choice, Dec 11: 20-99 until R2.0b; big
 //                                 leaguers are drawn at 50 +- 12.2, so 20 is about the worst; B3.players, B3.league and
@@ -22,6 +23,8 @@
 // tendency and the five pair synergies are gone (owner's choices, spec 6.2 and section 3), their hooks at today's neutral
 // (pit.deception 1, pit.aim 0, Balanced; pit.soft pinned at 0.89, B3.tune.PIT) until R2.3 gives their jobs to the physics. Stored keys still without a hook:
 // Craftiness and the hidden tendency Zone Intent (R2.3's second half); Spin, Extension and Arm Slot are live since R2.1.
+// R2.3k2a (owner's choice, Dec 18: the catcher's game calling is its own shown catcher rating): Game Calling (catchers only, like
+// Framing) is stored and inert, beside Craftiness, until R2.3k2 gives both their work.
 // R2.2s (owner's choice, Dec 12: the Contact / Barrel split, amending spec 6.1): Barrel splits in two stored ratings. Contact (bat to
 // ball) keeps the spatial *where* error (contactSd), Barrel's share of the timing spread (timingSd) and handling velocity (timingTop);
 // Barrel (quality of contact) keeps squaring up (square). With Barrel = Contact a player plays exactly as one Barrel did before.
@@ -29,7 +32,7 @@
 // A player can carry (every part optional; anything missing is average, AVG):
 //   ratings     { contact, barrel, launch, rawPower, vision, discipline,            hitting,
 //                 velocity, command, stamina, spin, extension, craftiness,          pitching (spin, craftiness inert),
-//                 range, hands, arm, framing, speed, baserunning }                 defense and running
+//                 range, hands, arm, framing, gameCalling, speed, baserunning }    defense and running (gameCalling inert)
 //                                                                                  (DESIGN.md section 10), 1-99
 //   arsenal     { FF: { mastery, shape, gap }, ... }   a mastery (1-99) and a shape (-1 fly-ball tilt to +1
 //                                               ground-ball tilt) for each of his pitch types
@@ -56,8 +59,9 @@
   // The physical ratings (R2.1b-c): live, but outside the groups and the cap until R2.4 prices them (Extension sets the release
   // distance, B3.tune.releaseOf; Spin his rpm and the Spin part of every pitch's break, B3.tune.MOVE). Read as rated (no curve).
   const PHYS = ['extension', 'spin'];
-  // Stored with no hook yet (R2.0b): outside the groups and the cap, so they can't move anything until their step.
-  const INERT = ['craftiness'];
+  // Stored with no hook yet (R2.0b): outside the groups and the cap, so they can't move anything until their step. Game Calling
+  // (R2.3k2a) is a catcher's rating, kept here and not in DEF, so it stays out of the defense cap until R2.3k2 (Claude's default).
+  const INERT = ['craftiness', 'gameCalling'];
   const ALL = HIT.concat(PIT, ['stamina'], PHYS, INERT, DEF);
   const HITTER_TEND = ['aggressiveness', 'swingPath'];
   const PITCHER_TEND = ['armSlot', 'zoneIntent'];
@@ -170,6 +174,14 @@
     const id = player.id;
     if (id === undefined || id === null) return { l: 0, c: 0 };
     return { l: rubberZ({ id: String(id) + '|timing|lean' }, true), c: rubberZ({ id: String(id) + '|timing|cons' }, true) };
+  }
+
+  // A fixed draw from the player's id and a tag (R2.3k2a, Claude's default, as timingOf): a normal z within +-3, 0 without an id.
+  // Game Calling is drawn with it (B3.players.gameCallingOf), so new and old leagues alike get it without the league's rng.
+  function idZ(player, tag) {
+    const id = player.id;
+    if (id === undefined || id === null) return 0;
+    return rubberZ({ id: String(id) + '|' + tag }, true);
   }
 
   function masteryOf(player, type) {
@@ -367,6 +379,7 @@
     masterySteps: masterySteps,
     residOf: residOf,
     timingOf: timingOf,
+    idZ: idZ,
     usePull: usePull,
     putAway: putAway
   };
