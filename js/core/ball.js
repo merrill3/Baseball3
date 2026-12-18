@@ -9,6 +9,7 @@
 //   B3.ball.tagup(g, play, from)       true if the runner tagging from `from` is safe; adds to the script
 //   B3.ball.tagupOdds(g, play, from, err)  his chance (err: his judgment's error, s), for the CPU (step 1.4)
 //   B3.ball.flight(contact, park)      the ball's path: { pts: [[t, x, y, z]], land, hr, wall, stop } (park optional)
+//                                      (contact.spinZ, contact.airZ: the carry draws, R2.3c3; 0 when absent)
 //
 // Every rating hook it uses is an input from B3.ratings.inputs (B3.tune.inputs): fielders' Range (react, route), Hands
 // (hands, release), Arm (arm) and catchers' arm and release on steals; runners' Speed (speed) and
@@ -86,14 +87,18 @@
     let fair = Math.abs(c.sp) <= 45; // and it must come down in front of home plate (step 1.4: a pop-up
                                      // straight up drifts back on its backspin and can land behind it)
     const fence = B3.data.fenceAt(c.sp, park), wallH = B3.data.wallAt(c.sp, park);
-    const air = park ? airOf(park) : 1; // thinner air: less drag and less lift, both in step with the air's density
+    // thinner air: less drag and less lift, both in step with the air's density; times the day's air (R2.3c3: the game's draw,
+    // carried in the contact as airZ, density x (1 + BALL.airSd z); none, z = 0, when the contact has no draw)
+    const air = (park ? airOf(park) : 1) * (1 + (B.airSd || 0) * (c.airZ || 0));
+    // The ball's own backspin (R2.3c3: the contact's draw spinZ, lift x max(0, 1 + BALL.spinSd z); none when it has no draw).
+    const spin = Math.max(0, 1 + (B.spinSd || 0) * (c.spinZ || 0));
     // Backspin grows with launch angle; a sliced ball's tilted spin lifts less (step 1.5). A low ball pulled or hit up the middle
     // leaves with topspin and hook and dives (Session 23: hookLift, from hookFrom degrees short of straightaway toward the pull
     // side, fading out by hookTo degrees of launch angle; the spin may push it down).
     const side = c.pull !== undefined ? c.pull : -(c.slice || 0); // degrees toward the batter's pull side
     const back = Math.min(1, c.la / B.liftFull) * Math.max(0, 1 - B.sliceLift * Math.max(0, -side));
     const hook = (B.hookLift || 0) * Math.max(0, side + B.hookFrom) * Math.max(0, 1 - c.la / B.hookTo);
-    const lift = c.la > 0 ? B.lift * air * (back - hook) : 0;
+    const lift = c.la > 0 ? B.lift * air * spin * (back - hook) : 0;
     let vr = v * Math.cos(la), vh = v * Math.sin(la), r = 0, h = B.startHeight, t = 0;
     let land = null, hr = null, wall = null, stop = null;
     const pts = [[0, 0, 0, h, 0]];
@@ -229,7 +234,7 @@
   }
 
   // The batter and the runners at contact. Runners who were stealing are already on their way.
-  function offense(g, steal, pitch) {
+  function offense(g, steal, pitch, contact) {
     const B = T().BALL, bt = g.teams[g.half];
     const id = bt.lineup[bt.spot];
     const w = B3.pitch.who(g);
@@ -251,8 +256,23 @@
       out.push({ from: i + 1, id: rn.id, run: inp, going: going, s0: s0, v0: v0 });
     }
     const inp = bt.inp[id].run;
-    const batter = { from: 0, id: id, run: inp, going: false, s0: 0, v0: 0, box: boxTime(inp.speed, w.bats), bats: w.bats };
+    const late = mishitLate(contact);
+    const batter = { from: 0, id: id, run: inp, going: false, s0: 0, v0: 0, box: boxTime(inp.speed, w.bats) + late, late: late, bats: w.bats };
     return { runners: out, batter: batter };
+  }
+
+  // R2.3f5 (owner's choice, Dec 14): a mishit slows the batter out of the box. Seconds added to his start: BALL.mishitBox x (the
+  // ball's mishit loss - BALL.mishitMid), so a jammed or topped swing leaves late and a squared-up one a little early, while a
+  // ground ball of the average loss (MLB 2024-2026's, mapped) keeps BALL.batterBox (Savant's home to first). The loss is the
+  // contact's own (contact.mis, B3.pitch); a ball with none (a real ball replayed) maps its exit speed: 1 - ev / BALL.mishitTop.
+  function mishitOf(contact) {
+    if (!contact) return null;
+    if (contact.mis !== undefined) return contact.mis;
+    return Math.min(1, Math.max(0, 1 - contact.ev / T().BALL.mishitTop));
+  }
+  function mishitLate(contact) {
+    const B = T().BALL, m = mishitOf(contact);
+    return m === null || !B.mishitBox ? 0 : B.mishitBox * (m - B.mishitMid);
   }
 
   // Seconds from contact until the batter leaves the box: a right-handed batter at the placeholder Speed takes
@@ -644,7 +664,7 @@
     // The infield adjusts to the runner (Session 20): against a batter faster than the average one (the same side, at the
     // placeholder Speed) infielders play in and hurry their throw to first, and against a slower one they take their time,
     // making up BALL.adapt of the difference.
-    const avgT = arrive({ from: 0, run: { speed: T().RUN.speed } }, 1, boxTime(T().RUN.speed, bt.bats), 0, 0);
+    const avgT = arrive({ from: 0, run: { speed: T().RUN.speed } }, 1, boxTime(T().RUN.speed, bt.bats) + (bt.late || 0), 0, 0); // R2.3f5: the same start
     const hurry = B.adapt * (avgT - tb);
     // A fumble: everyone safe, a base each.
     if (g.rng.chance(E.ground * fd.hands * (stop.dive ? E.hard : 1))) {
@@ -653,8 +673,9 @@
     }
     const up = T0 + (stop.dive ? B.diveLoss : 0); // on his feet with the ball
     // Fielding on the run (Session 20): the farther he ran to the ball, the longer he takes to set his feet and throw
-    // (a slow roller he charges, a ball deep in the hole), BALL.onRun seconds a foot past BALL.onRunFree.
-    const ready = up + fd.xfer + B.onRun * Math.max(0, dist(fd.at, Q0) - B.onRunFree);
+    // (a slow roller he charges, a ball deep in the hole), BALL.onRun seconds a foot past BALL.onRunFree, for at most
+    // BALL.onRunCap feet (R2.3f4: an off-balance throw costs mostly a fixed amount).
+    const ready = up + fd.xfer + B.onRun * Math.min(B.onRunCap, Math.max(0, dist(fd.at, Q0) - B.onRunFree));
     // When the ball can be at base b: thrown, or carried if he is close to the bag (he runs it there).
     const carries = (b) => dist(P0, base(b)) < 22;
     const ballAt = (b, seen) => (carries(b) ? up + runTime(dist(Q0, base(b)), fd.speed, 0) :
@@ -923,7 +944,7 @@
     const pitch = g.pitch;
     const w = B3.pitch.who(g);
     const D = defense(g, w.bats);
-    const off = offense(g, steal, pitch);
+    const off = offense(g, steal, pitch, contact);
     const path = flight(contact, g.park);
     const S = new Script(D);
     if (!path.fair) {
@@ -1015,7 +1036,7 @@
   function stealOdds(g, from, err) {
     const B = T().BALL, ST = T().STEAL;
     const p = g.teams[1 - g.half].inp[g.teams[1 - g.half].pitcher].pit;
-    const m = stealMargin(g, from, B3.pitch.flightMs(p.velo * 0.93), true) + (err || 0);
+    const m = stealMargin(g, from, B3.pitch.flightMs(p.velo * 0.93, p.ext), true) + (err || 0);
     return logistic(m / Math.sqrt(B.playSd * B.playSd + (ST.sd / 1.7) * (ST.sd / 1.7)));
   }
 
@@ -1088,6 +1109,7 @@
     flight: flight,
     runTime: runTime,
     boxTime: boxTime,
+    mishitOf: mishitOf,
     throwTime: throwTime
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

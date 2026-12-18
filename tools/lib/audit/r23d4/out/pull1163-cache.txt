@@ -1,0 +1,13 @@
+season 2027 (seed 1): 2430 games, 735534 pitches, 72.7 s
+season 2028 (seed 2): 2430 games, 736635 pitches, 75.9 s
+season 2029 (seed 3): 2432 games, 742302 pitches, 58.9 s
+team-games 14584; runs 4.317, HR 1.143 a team-game; mean LA 14.51 (358548 balls in play)
+hitter-seasons (150+ balls in play, 300+ PA): 877
+all           n  877 mean LA 14.6 SD 6.6 | wOBA per SD of mean LA -0.0040 (about -1.9 runs per 600 PA)
+   wOBA by mean LA <6 | 6-9 | 9-12 | 12-15 | 15-18 | 18-21 | 21+ : 0.307 (78) | 0.318 (100) | 0.318 (135) | 0.320 (155) | 0.319 (132) | 0.315 (125) | 0.302 (152)
+low power     n  285 mean LA 15.7 SD 7.1 | wOBA per SD of mean LA -0.0079 (about -3.8 runs per 600 PA)
+   wOBA by mean LA <6 | 6-9 | 9-12 | 12-15 | 15-18 | 18-21 | 21+ : 0.306 (26) | 0.305 (28) | 0.304 (29) | 0.304 (48) | 0.306 (46) | 0.301 (44) | 0.285 (64)
+middle power  n  282 mean LA 14.0 SD 6.4 | wOBA per SD of mean LA -0.0009 (about -0.4 runs per 600 PA)
+   wOBA by mean LA <6 | 6-9 | 9-12 | 12-15 | 15-18 | 18-21 | 21+ : 0.306 (28) | 0.314 (33) | 0.317 (53) | 0.319 (45) | 0.314 (41) | 0.318 (40) | 0.303 (42)
+high power    n  310 mean LA 14.2 SD 6.2 | wOBA per SD of mean LA 0.0003 (about 0.2 runs per 600 PA)
+   wOBA by mean LA <6 | 6-9 | 9-12 | 12-15 | 15-18 | 18-21 | 21+ : 0.310 (24) | 0.330 (39) | 0.326 (53) | 0.333 (62) | 0.335 (45) | 0.328 (41) | 0.324 (46)

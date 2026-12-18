@@ -3,7 +3,7 @@
 // save to the current version. Logic file: no DOM. Storing it (IndexedDB), the backup copy, autosave and the Export /
 // Import files are js/ui/store.js's.
 //
-//   B3.save.VERSION                 the current save version (1)
+//   B3.save.VERSION                 the current save version (2, from the ratings overhaul's R2.0b)
 //   B3.save.pack(L, S)              the save: { app, kind, saveVersion, gameVersion, savedAt, league, season } (plain data)
 //   B3.save.unpack(save)            checks and upgrades a save (a copy; the argument is not changed) and returns
 //                                   { league, season, upgraded: [from versions] }: a league that plays on (byId rebuilt)
@@ -19,13 +19,16 @@
 // - The save holds the league itself (its teams, every player, the schedule), not only its seed, so a later change to
 //   player generation or the schedule can't change an old save under it. The season is B3.season's plain data as it is.
 // - Refusals, each with a plain message: not a save at all ('notSave'), a Baseball1 save ('baseball1'), a save from a newer
-//   version of the game ('newer'), a damaged save ('broken': missing or wrong parts).
+//   version of the game ('newer'), a damaged save ('broken': missing or wrong parts), a save from before the ratings
+//   overhaul ('preOverhaul': version 1; the charter's clean reset, owner's choice: no converter, Part 1 item 7).
+// - Upgrade steps start after the overhaul: STEPS[2] will turn a version-2 save into version 3 (none yet).
 // - An upgrade step changes only what its version changed, and the next version's checks run after the last step.
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
 
-  const VERSION = 1;
+  const VERSION = 2;
+  const FIRST = 2; // the oldest version that loads: version 1 is from before the ratings overhaul (R2.0b)
   const APP = 'baseball3';
 
   function Refused(code, message) {
@@ -40,7 +43,8 @@
     notSave: 'This file is not a Diamond Dash save.',
     baseball1: 'This is a save from the older Diamond Dash (Baseball1). It can\'t be loaded here: the two games are separate.',
     newer: 'This save comes from a newer version of the game than this one. Open the newest version of the game to load it.',
-    broken: 'This save is damaged and can\'t be loaded.'
+    broken: 'This save is damaged and can\'t be loaded.',
+    preOverhaul: 'This franchise was saved before the ratings overhaul and can\'t be opened. Start a new franchise.'
   };
   function refuse(code, detail) { return Refused(code, MSG[code] + (detail && code === 'broken' ? ' (' + detail + ')' : '')); }
 
@@ -90,10 +94,11 @@
     const v = x.saveVersion;
     if (typeof v !== 'number' || v < 1 || Math.floor(v) !== v) throw refuse('broken', 'no save version');
     if (v > VERSION) throw refuse('newer');
+    if (v < FIRST) throw refuse('preOverhaul');
     if (v === VERSION) checkCurrent(x);
   }
 
-  // The upgrade steps: STEPS[n] turns a version-n save into version n + 1. None yet (version 1 is the first).
+  // The upgrade steps: STEPS[n] turns a version-n save into version n + 1. None yet (version 2 is the first that loads).
   const STEPS = {};
 
   function upgrade(x, steps) {

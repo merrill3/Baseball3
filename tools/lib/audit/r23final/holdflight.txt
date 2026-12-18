@@ -1,0 +1,6 @@
+balls: 2024-25 124316, 2026 61939; spreads held at spin 0.386, air 0.0359
+shipped on 2024-25                 cell rms 7.28 ft, ball rms 17.9, HR 10478 [10106] 3.7 %
+shipped on 2026                    cell rms 6.66 ft, ball rms 17.8, HR 4929 [5037] -2.1 %
+refit on 2024-25 (sample 12432, 150 evals): drag 0.001706 -> 0.001711, dragPow 0.542 -> 0.5571, lift 0.001667 -> 0.001662, liftFull 43.3 -> 42.46, sliceLift 0.01 -> 0.01027, hookLift 0.0161 -> 0.01615, hookTo 25.6 -> 26.17
+refit on 2024-25                   cell rms 7.24 ft, ball rms 17.8, HR 10008 [10106] -1.0 %
+refit on 2026 (held out)           cell rms 6.90 ft, ball rms 17.8, HR 4703 [5037] -6.6 %

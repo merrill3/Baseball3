@@ -5,13 +5,14 @@
 //
 //   B3.reference.get(addr)        an entry or null. An entry: { addr, shelf ('ratings' | 'stats' | 'rules'), id, name,
 //                                 short (one line), text (a short paragraph), how (stats: how it's figured), good (what's good),
-//                                 ladder (ratings: { stat, unit, at: [values at 20, 40, 60, 80, 99] } when DESIGN.md section 10
+//                                 ladder (ratings: { stat, unit, at: [values at 20, 30, 50, 70, 89] } when DESIGN.md section 10
 //                                 gives the rating's own stat there), pairs ([addrs] of ratings it pairs with), see ([addrs]) }
 //   B3.reference.shelf(name)      a shelf's entries, A to Z
 //   B3.reference.all()            every entry, A to Z by name
 //   B3.reference.SHELVES          [{ k, name, line }] in the Library's order
 //   B3.reference.league(addr, C)  this season's league value as text ('.247', '4.12') from B3.stats.constants' C, or null
-//   B3.reference.LADDER           the rating levels a ladder lists: [20, 40, 60, 80, 99]
+//   B3.reference.LADDER           the rating levels a ladder lists: [20, 30, 50, 70, 89] (R2.0a, the 50 anchor: the real
+//                                 ladder's worst, 5th percentile, median, 95th and best; the worst sits at the floor, 20)
 //
 // Every wording and choice here is Claude's default (Session 57) unless it quotes an owner's choice from DESIGN.md.
 (function (root) {
@@ -19,11 +20,11 @@
   const B3 = root.B3 = root.B3 || {};
 
   const SHELVES = [
-    { k: 'ratings', name: 'Ratings', line: 'Every rating on the 20–99 scale: what it does and what 60 means.' },
+    { k: 'ratings', name: 'Ratings', line: 'Every rating on the 20–99 scale: what it does and what 50 means.' },
     { k: 'stats', name: 'Stats', line: 'Every stat in the tables: what it measures, how it\'s figured, what\'s good.' },
     { k: 'rules', name: 'Rules', line: 'The season, tiebreakers, the postseason, rosters, injuries and positions.' }
   ];
-  const LADDER = [20, 40, 60, 80, 99];
+  const LADDER = [20, 30, 50, 70, 89];
   const by = {};
   const list = [];
   function add(shelf, id, name, o) {
@@ -38,30 +39,39 @@
   // A rating: [id, name, short, text, ladder, pairs, see]
   function rating(id, name, short, text, ladder, pairs, see) { add('ratings', id, name, { short: short, text: text, ladder: ladder || null, pairs: pairs || [], see: see || [] }); }
   function rule(id, name, short, text, see) { add('rules', id, name, { short: short, text: text, see: see || [] }); }
-  const lad = (stat, unit, at) => ({ stat: stat, unit: unit, at: at });
+  // own: { levels, avg } for a rating with levels of its own (Stamina: an average starter 50, relievers about 10-20); else LADDER and 50.
+  const lad = (stat, unit, at, own) => ({ stat: stat, unit: unit, at: at, levels: own ? own.levels : LADDER, avg: own && own.avg ? own.avg : 50 });
 
   // ---- Ratings (DESIGN.md section 10) ----
-  rating('scale', 'The 20–99 scale', 'How every rating reads: 60 is an average big-leaguer.',
-    'Every rating runs from 20 to 99, and 60 is an average big-leaguer. Each rating\'s own stat follows real players: 50 and 70 are the bottom and top quarter, 40 and 80 the bottom and top 5%, 20 the worst big-leaguer and 99 the best real player in that skill. A point of each rating is worth about the same, except where realism says otherwise (Arm and Baserunning count about half).',
+  rating('scale', 'The 1–99 scale', 'How every rating reads: 50 is an average big-leaguer.',
+    'Every rating runs from 1 to 99, and 50 is an average big-leaguer. Each rating\'s own stat follows real players, about 12 points a standard deviation: 40 and 60 are about the bottom and top fifth, 30 and 70 the bottom and top 5%, and the best real player in a skill reaches the high 80s. 20 is about the worst big-leaguer; below it is room for players not yet ready for the big leagues, and the 90s are past any real player. Overall uses a 20–99 range and the same 50 for average, but it counts a player\'s value, not one skill. A point of each rating is worth about the same, except where realism says otherwise (Arm and Baserunning count about half).',
     null, [], ['stats/overall', 'ratings/tendencies']);
-  rating('contact', 'Contact', 'Bat-to-ball accuracy: whether a swing misses, fouls or puts the ball in play.',
-    'A swing can miss in two ways: when and where. Contact is the where: how close the bat comes to the ball\'s height and line. Good Contact means fewer whiffs and strikeouts, and better bat control on the edges and on a fastball\'s late life.',
-    null, ['ratings/timing', 'ratings/rawpower'], ['stats/whiff', 'stats/k-pct']);
-  rating('timing', 'Timing', 'The when of a swing: squaring the ball up on the barrel, and handling velocity.',
-    'Timing is the when of a swing: where on the barrel the bat meets the ball, so how hard it comes off and where a squared-up ball goes, pulled or the other way. Being late on a hard fastball is a timing miss too, so good Timing handles velocity.',
-    null, ['ratings/contact', 'ratings/rawpower'], ['stats/squared-up', 'stats/exit-velocity']);
+  // R2.2s (owner's choice, Dec 12: the Contact / Barrel split; the words Claude's default).
+  rating('contact', 'Contact', 'Getting the bat to the ball: fewer whiffs and strikeouts.',
+    'A swing can miss in two ways: when and where. Contact covers both: how close the bat comes to the ball\'s height and line, and how well the swing is timed, including against velocity. Good Contact means fewer whiffs and strikeouts and more balls in play. How hard those balls are hit is Barrel\'s job, not Contact\'s.',
+    null, ['ratings/barrel', 'ratings/rawpower'], ['stats/whiff', 'stats/k-pct']);
+  rating('barrel', 'Barrel', 'The quality of contact: more balls squared up.',
+    'Barrel is how well the bat meets the ball once it gets there: a good Barrel squares more balls up, so they keep more of the swing\'s exit speed and go for more extra-base hits. Of the hitting skills it is worth the most for each point, with Raw Power. Getting the bat to the ball at all is Contact, and the angle the ball leaves at is Launch. (Not the same thing as the Barrel % stat, which counts balls hit hard at the best launch angles.)',
+    null, ['ratings/contact', 'ratings/rawpower', 'ratings/launch'], ['stats/squared-up', 'stats/barrel']);
+  rating('timing', 'Timing', 'Retired in the ratings overhaul: now part of Contact.',
+    'Timing was retired in the ratings overhaul. The when of a swing now belongs to Contact, which also keeps how close the bat comes to the ball.',
+    null, ['ratings/contact'], ['stats/whiff']);
   rating('launch', 'Launch', 'A tight launch-angle band: fewer popups and topped grounders.',
-    'Launch keeps a hitter\'s batted balls in a tight band of launch angles, with good spray control: fewer popups and fewer balls beaten into the ground. Where that band sits is the hitter\'s swing path (a tendency), not Launch.',
-    null, ['ratings/tendencies'], ['stats/launch-angle-spread']);
+    'Launch is the up-and-down part of contact: it keeps a hitter\'s batted balls in a tight band of launch angles, so fewer pop-ups (balls hit higher than 50 degrees) and fewer balls beaten into the ground, and it steers a mishit\'s direction (spray control). It doesn\'t change how hard the ball is hit. Where the band sits is the hitter\'s swing path (a tendency), not Launch.',
+    null, ['ratings/tendencies', 'ratings/batcontrol'], ['stats/launch-angle-spread']);
+  // R2.2f (spec 2, charter rule 3; the words and the weights Claude's default): the display rollup.
+  rating('batcontrol', 'Bat Control', 'A summary of Contact, Barrel and Launch: how well a hitter handles the bat.',
+    'Bat Control is not a rating of its own: it sums up Contact, Barrel and Launch, weighted by what each is worth to real hitters (Barrel the most, then Contact, then Launch). The player page shows it after Launch, in italics, as a summary. It isn\'t stored and isn\'t in the overall, which counts the three ratings themselves.',
+    null, ['ratings/contact', 'ratings/barrel', 'ratings/launch'], ['stats/squared-up', 'stats/whiff']);
   rating('rawpower', 'Raw Power', 'Bat speed: how hard the ball can be hit at best.',
-    'Raw Power is bat speed and the top exit speed it allows, nothing else. It is a ceiling: Contact and Timing decide how much of it each swing gets. Power hitters tend to whiff a little more, and a faster bat costs a little accuracy.',
-    lad('Average bat speed', 'mph', [62.4, 67.3, 71.7, 76.1, 81.2]), ['ratings/contact', 'ratings/timing', 'ratings/tendencies'], ['stats/iso', 'stats/hr', 'stats/barrel']);
-  rating('recognition', 'Recognition', 'Reading the pitch early: fooled less by breaking and off-speed pitches.',
-    'Recognition is reading the pitch out of the hand: a good reader is fooled less by break and changes of speed, chases fewer pitches that look like strikes, and tracks an off-speed pitch\'s late break. It is the mirror of a pitcher\'s Deception.',
-    lad('Off-speed chase minus fastball chase', 'points', [21.4, 12.0, 3.3, -3.0, -9.0]), ['ratings/discipline', 'ratings/deception'], ['stats/strike-looking-chase', 'stats/chase']);
+    'Raw Power is bat speed and the top exit speed it allows, nothing else. It is a ceiling: Barrel decides how much of it each ball in play gets. A harder swing has real costs, sized to real hitters: a faster bat costs a little accuracy, and power hitters whiff a little more.',
+    lad('Average bat speed', 'mph', [62.4, 67.3, 71.7, 76.1, 81.2]), ['ratings/barrel', 'ratings/tendencies'], ['stats/iso', 'stats/hr', 'stats/barrel']);
+  rating('vision', 'Vision', 'Reading the pitch early: fooled less by breaking and off-speed pitches.',
+    'Vision is reading the pitch out of the hand: a good reader is fooled less by break and changes of speed, chases fewer pitches that look like strikes, and tracks an off-speed pitch\'s late break. (It was called Recognition.)',
+    lad('Off-speed chase minus fastball chase', 'points', [21.4, 12.0, 3.3, -3.0, -9.0]), ['ratings/discipline', 'ratings/arsenal'], ['stats/strike-looking-chase', 'stats/chase']);
   rating('discipline', 'Discipline', 'Swing-or-take judgment in and near the zone, by the count.',
-    'Discipline is judgment: swinging at the right pitches for the count and taking the rest. It shows in walks and in the run value of swing decisions. With good Discipline, an Aggressive approach pays off; with poor Discipline, Patient is safer.',
-    null, ['ratings/recognition', 'ratings/tendencies'], ['stats/bb-pct', 'stats/swing-decision-run-value']);
+    'Discipline is judgment: swinging at the right pitches for the count and taking the rest. It shows in walks and in the run value of swing decisions. With good Discipline, a high Aggressiveness pays off; with poor Discipline, a patient approach is safer.',
+    null, ['ratings/vision', 'ratings/tendencies'], ['stats/bb-pct', 'stats/swing-decision-run-value']);
   rating('speed', 'Speed', 'Raw sprint speed: infield hits, extra bases, steals and range.',
     'Speed is raw sprint speed. Each foot per second does what it does in real baseball: more infield hits, more extra bases and steals, and more range in the field. It is worth most in center field and least at DH, where it only runs.',
     lad('Sprint speed', 'ft/s', [22.1, 25.0, 27.5, 29.4, 30.5]), ['ratings/baserunning', 'ratings/range'], ['stats/sb', 'stats/baserunning-runs']);
@@ -81,23 +91,35 @@
     'Framing is the catcher\'s skill at presenting borderline pitches so they are called strikes. Only catchers have it, and it counts in their WAR as framing runs.',
     null, [], ['stats/framing-runs']);
   rating('velocity', 'Velocity', 'Fastball speed: late swings, weak contact and strikeouts.',
-    'Velocity is fastball speed in real miles per hour. It attacks the hitter\'s timing: more late swings, weaker and opposite-field contact, and strikeouts as real velocity gives them. Good stuff rewards an Attacker\'s approach.',
+    'Velocity is fastball speed in real miles per hour. It attacks the hitter\'s timing: more late swings, weaker and opposite-field contact, and strikeouts as real velocity gives them.',
     lad('Fastball speed', 'mph', [81.4, 89.8, 93.5, 97.0, 100.5]), ['ratings/command', 'ratings/arsenal'], ['stats/k-pct-pitching', 'stats/whiff']);
   rating('command', 'Command', 'How close the pitches land to the target: walks, corners, first-pitch strikes.',
-    'Command is the scatter around the target: fewer walks, more corners hit and more first-pitch strikes. At the low end it brings real wildness, an occasional bad miss. Good Command rewards a Nibbler\'s approach; poor Command is safer attacking the zone.',
+    'Command is the scatter around the target: fewer walks, more corners hit and more first-pitch strikes. At the low end it brings real wildness, an occasional bad miss.',
     lad('First-pitch strike %', '%', [52.9, 57.3, 60.3, 66.5, 73.6]), ['ratings/velocity', 'ratings/tendencies'], ['stats/bb-pct-pitching', 'stats/bb-9']);
-  rating('deception', 'Deception', 'Hiding the pitch: more chases, and squared up less.',
-    'Deception hides a pitch\'s type and speed, the mirror of a hitter\'s Recognition: more chases and more whiffs on off-speed pitches. It is also the pitcher\'s side of contact: a deceptive pitcher is squared up less, the mirror of Timing.',
-    null, ['ratings/recognition', 'ratings/arsenal'], ['stats/chase', 'stats/squared-up']);
+  rating('spin', 'Spin', 'How much spin a pitcher puts on the ball: more break on every pitch.',
+    'Spin is a pitcher\'s spin capacity, the same on every pitch the pitcher throws: a high Spin raises the spin rate (rpm) of every pitch, and the extra spin adds break. It counts where the break takes a pitch farther from the fastball: more ride and run on a four-seamer, more drop on a curveball, more sweep on a slider. A cutter\'s or splitter\'s extra spin shows in its rpm but does not make it better. Each pitch\'s own Mastery then shapes how that pitch breaks. The pitch card shows each pitch\'s rpm and break.',
+    null, ['ratings/velocity', 'ratings/arsenal'], ['ratings/movement', 'stats/whiff']);
+  rating('extension', 'Extension', 'How far the pitcher reaches toward the plate before release.',
+    'Extension is how far toward the plate a pitcher lets go of the ball, in feet: about 6.5 for an average big-leaguer, from under 6 to over 7. A long reach shortens the flight, so the same fastball arrives sooner and plays faster: each foot feels like about 1.7 mph more to the hitter. The pitch card shows it in feet.',
+    null, ['ratings/velocity'], ['ratings/movement', 'stats/k-pct-pitching']);
+  rating('craftiness', 'Craftiness', 'Sequencing: setting a hitter up with one pitch for the next.',
+    'Craftiness is how well a pitcher sequences, using one pitch to set up the next so the hitter reads it late. For now Craftiness is kept and shown but does not change how a game plays; the later steps of the ratings overhaul give it its work.',
+    null, ['ratings/arsenal', 'ratings/command'], ['stats/chase']);
+  rating('deception', 'Deception', 'Retired in the ratings overhaul.',
+    'Deception was retired in the ratings overhaul. How much a pitcher fools hitters now comes from the pitches themselves: Velocity, Spin and each pitch\'s Mastery.',
+    null, ['ratings/vision', 'ratings/arsenal'], ['stats/chase', 'stats/squared-up']);
   rating('stamina', 'Stamina', 'Pitches per outing: how deep a starter goes.',
-    'Stamina is how many pitches a pitcher can throw before tiring. It counts for starters and barely for relievers, so it sits outside the equal-value rule.',
-    lad('Pitches per start (real starters)', 'pitches', [17, 76, 87, 95, 100]), [], ['stats/ip', 'stats/qs']);
-  rating('arsenal', 'Arsenal', 'A pitcher\'s pitches: each one\'s type, grade and shape.',
-    'Each pitch has a grade (movement and quality, on the 20–99 scale) and a shape (a ground-ball or fly-ball tilt, a style that is neither better nor worse). The pitch type stays the main driver and grades carry moderate weight. The best-graded pitch is the put-away pitch, with a steep curve past 85. For the overall, the arsenal counts as one usage-weighted composite.',
-    lad('Slider whiff % (MLB\'s)', '%', [13.7, 20.0, 33.9, 47.5, 60.2]), ['ratings/velocity', 'ratings/deception'], ['stats/pitch-types', 'stats/whiff']);
-  rating('tendencies', 'Tendencies', 'Aggressiveness, swing path and aim: styles, not ratings.',
-    'Three styles are not on the 20–99 scale and not in the overall; each is about even on its own. Aggressiveness (Patient, Balanced, Aggressive) pays off with good Discipline. Swing path (Ground-ball, Level, Lift) sets launch angle and pull: Lift pays off with Raw Power, Ground-ball with Speed. A pitcher\'s Aim (Nibbler, Balanced, Attacker): good Command rewards Nibbler, good stuff rewards Attacker.',
-    null, ['ratings/discipline', 'ratings/rawpower', 'ratings/command'], []);
+    'Stamina is how many pitches a pitcher can throw before tiring. It counts for starters and barely for relievers, so it sits outside the equal-value rule. It is on the same scale as the others: 50 is an average starter, and relievers sit at about 10–20.',
+    lad('Pitches per start (real starters)', 'pitches', [17, 76, 87, 95, 100], { levels: [10, 30, 50, 70, 89] }), [], ['stats/ip', 'stats/qs']);
+  rating('arsenal', 'Arsenal', 'A pitcher\'s pitches: each one\'s type, Mastery and shape.',
+    'Each pitch has a Mastery (on the 1–99 scale) and a shape (a ground-ball or fly-ball tilt, a style that is neither better nor worse). Mastery is the pitch\'s own movement and polish: each point moves the pitch a little farther along its type\'s best direction (a four-seamer more ride and run; a breaking ball or change-up farther from the fastball), so it is harder to pick up and to square up. A polished pitch also repeats: no pitch breaks the same way twice, and a high Mastery keeps each throw closer to its best shape, so fewer hang. The pitch type stays the main driver and Mastery carries moderate weight. The best pitch is the put-away pitch, with a steep curve past 75. For the overall, the arsenal counts as one usage-weighted composite.',
+    lad('Slider whiff % (MLB\'s)', '%', [13.7, 20.0, 33.9, 47.5, 60.2]), ['ratings/velocity', 'ratings/spin'], ['ratings/movement', 'stats/pitch-types', 'stats/whiff']);
+  rating('movement', 'Movement', 'How a pitch breaks: the pitch card\'s rpm, Ride, Break and Gyro, and where they come from.',
+    'Movement is not a rating of its own: it is what Velocity, Spin, Arm slot, Extension and each pitch\'s Mastery make together. Each pitch type starts from how real pitches of its type move at that speed and arm angle. Spin adds spin, and the spin adds break; the arm slot turns it (a high slot rides, a low one runs and sweeps); Mastery moves the pitch along its type\'s best direction; and each pitcher has a little shape of their own, including their own spin efficiency: how much of the spin moves the ball (a four-seamer thrown with a lot of gyro spin rides and runs less; a gyro change-up loses lift and drops). Thin air takes some away (Coors-like parks about a fifth). No pitch breaks the same way twice: each throw moves a little more or less than the pitcher\'s usual (about 2 inches either way), and the one that hangs plays like a hanger. On the pitch card, Ride is the inches a pitch rises against one with no spin, Break the inches it moves to the arm side (minus: to the glove side), Gyro the share of this pitcher\'s spin on the pitch that does not move the ball, all from the catcher\'s view on the chart. What counts for results is how far each throw moves from its type\'s average in the direction that type wants. A Stuff grade for each pitch comes in a later step.',
+    null, ['ratings/spin', 'ratings/arsenal', 'ratings/extension', 'ratings/tendencies'], ['stats/pitch-types', 'stats/whiff']);
+  rating('tendencies', 'Tendencies', 'Aggressiveness, swing path and arm slot: styles, not ratings.',
+    'Three styles are not rated against the league and not in the overall. Each is a number from 1 to 99 with 50 in the middle, and every point counts the same: there are no tiers. Aggressiveness: a high number swings more often, in the zone and out of it and early in the count; a low number is patient. It is about even on its own, pays off with good Discipline, and free swingers tend to have less Discipline. Swing path: a high number is a lift swing, a low one a ground-ball swing; 12 points tilt a hitter\'s average launch angle about 4 degrees. Lift is slightly better on average, as for real hitters, but keeps its costs (a few more whiffs and pop-ups); it pays off most with Raw Power, and a ground-ball swing with Speed. A pitcher\'s Arm slot (a number from 1 to 99: low is a sidearm slot, high is over the top) sets the arm angle, and so how high and how far to the side the ball is released, and how the pitches move: a high slot gives a four-seamer more ride, a low one more run and sweep. The pitch card shows the slot\'s name and its angle (about 39 degrees for an average big-leaguer).',
+    null, ['ratings/discipline', 'ratings/rawpower', 'ratings/command'], ['ratings/movement']);
 
   // ---- Stats ----
   // Counting stats (batting).
@@ -130,13 +152,13 @@
   stat('war', 'Wins above replacement (WAR)', 'A player\'s whole value in one number: wins over a fill-in from the reserves.', 'How many wins the player adds over a replacement player, the kind any team can find. Hitters: batting runs from wOBA, baserunning, fielding runs measured from the plays, a position adjustment and replacement level. Pitchers: from FIP, on the runs-allowed scale. The league\'s total is about 1,000 a season.', 'FanGraphs\' method: runs above average plus position and replacement runs, ÷ the runs a win costs this season.', '2 a season is a regular, 5 an all-star, 8 and up an MVP season.', ['stats/woba', 'stats/fip', 'stats/fielding-runs']);
   // The diagnostics (DESIGN.md section 10).
   stat('pitches', 'Pitches', 'Pitches seen (or, for a pitcher, thrown).', 'The pitches in the diagnostics\' sample: the more there are, the more the percentages mean.', null, null);
-  stat('squared-up', 'Squared-up %', 'Contact that got most of the swing\'s possible exit speed.', 'The share of contact (fouls included) that came off the bat at 80% or more of the most that swing could give: the barrel found. It is Timing\'s own stat. For pitchers, against.', 'Squared-up contact ÷ all contact with a measured exit speed.', 'Higher is better for a hitter, lower for a pitcher.', ['ratings/timing', 'stats/exit-velocity']);
-  stat('strike-looking-chase', 'Strike-looking chase %', 'Swings at pitches just off the edge that look like strikes.', 'How often a batter swings at pitches just outside the zone (within a third of the zone\'s size of its edge, Savant\'s shadow band). Reading the pitch early keeps it down: Recognition\'s stat.', 'Swings at shadow-band balls ÷ shadow-band balls.', 'Lower is better for a hitter, higher for a pitcher.', ['ratings/recognition', 'stats/chase']);
-  stat('chase', 'Chase %', 'Swings at pitches out of the zone.', 'How often a batter swings at a pitch outside the strike zone. For pitchers, how often hitters chase the pitches: Deception\'s stat.', 'Swings at pitches out of the zone ÷ pitches out of the zone.', 'Lower is better for a hitter, higher for a pitcher.', ['ratings/discipline', 'ratings/deception']);
+  stat('squared-up', 'Squared-up %', 'Contact that got most of the swing\'s possible exit speed.', 'The share of contact (fouls included) that came off the bat at 80% or more of the most that swing could give: the barrel found. It is Barrel\'s own stat. For pitchers, against.', 'Squared-up contact ÷ all contact with a measured exit speed.', 'Higher is better for a hitter, lower for a pitcher.', ['ratings/barrel', 'stats/exit-velocity']);
+  stat('strike-looking-chase', 'Strike-looking chase %', 'Swings at pitches just off the edge that look like strikes.', 'How often a batter swings at pitches just outside the zone (within a third of the zone\'s size of its edge, Savant\'s shadow band). Reading the pitch early keeps it down: Vision\'s stat.', 'Swings at shadow-band balls ÷ shadow-band balls.', 'Lower is better for a hitter, higher for a pitcher.', ['ratings/vision', 'stats/chase']);
+  stat('chase', 'Chase %', 'Swings at pitches out of the zone.', 'How often a batter swings at a pitch outside the strike zone. For pitchers, how often hitters chase the pitches.', 'Swings at pitches out of the zone ÷ pitches out of the zone.', 'Lower is better for a hitter, higher for a pitcher.', ['ratings/discipline', 'ratings/vision']);
   stat('whiff', 'Whiff %', 'Swings that miss.', 'The share of swings that miss the ball entirely.', 'Misses ÷ swings.', 'Lower is better for a hitter, higher for a pitcher.', ['ratings/contact', 'ratings/arsenal']);
   stat('exit-velocity', 'Exit velocity (EV)', 'How fast the ball leaves the bat, on average.', 'The average speed of balls in play off the bat, in miles per hour.', 'Sum of exit speeds ÷ balls in play.', 'About 92 mph is very hard; under 86 is soft. Lower is better for a pitcher.', ['stats/hard-hit', 'ratings/rawpower']);
   stat('hard-hit', 'Hard-hit %', 'Balls in play at 95 mph or more.', 'The share of balls in play hit 95 mph or harder.', 'Balls in play at 95+ mph ÷ balls in play.', 'Higher is better for a hitter, lower for a pitcher.', ['stats/exit-velocity', 'stats/barrel']);
-  stat('barrel', 'Barrel %', 'Balls hit hard at the best angles: the likeliest extra-base hits.', 'A barrel is a ball hit hard enough at a good enough launch angle that it usually goes for extra bases (Savant\'s definition, from 98 mph up with a range of angles that widens as it gets faster).', 'Barrels ÷ balls in play.', 'Above 10% is a slugger. Lower is better for a pitcher.', ['stats/hard-hit', 'stats/hr']);
+  stat('barrel', 'Barrel %', 'Balls hit hard at the best angles: the likeliest extra-base hits.', 'A barrel is a ball hit hard enough at a good enough launch angle that it usually goes for extra bases (Savant\'s definition, from 98 mph up with a range of angles that widens as it gets faster).', 'Barrels ÷ balls in play.', 'Above 10% is a slugger. Lower is better for a pitcher. (Not the Barrel rating, which is how well the bat meets the ball.)', ['stats/hard-hit', 'stats/hr', 'ratings/barrel']);
   stat('launch-angle-spread', 'Launch-angle spread (LA SD)', 'How scattered the batted balls\' launch angles are.', 'The standard deviation of the batted balls\' launch angles, in degrees. A tight band means fewer popups and topped grounders: Launch\'s stat.', 'The standard deviation of launch angle over the balls in play.', 'Lower is better.', ['ratings/launch']);
   stat('swing-decision-run-value', 'Swing-decision run value', 'Runs the swings and takes are worth, from the count.', 'Every swing and every take changes the count or ends the plate appearance; this adds up the runs those decisions were worth. Positive means good choices: Discipline\'s stat.', 'The run value of each pitch\'s result, by the count, for the batter\'s swings plus takes.', 'Higher is better for a hitter, lower for a pitcher.', ['ratings/discipline']);
   // Pitching.
@@ -176,7 +198,7 @@
   stat('fielding-runs', 'Fielding runs (Fld runs)', 'Runs a player\'s fielding saved against an average fielder, from the plays.', 'Each ball hit near a fielder has an expected chance of becoming an out at that position; fielding runs add up the outs made above (or below) that, as runs. They count in WAR.', 'Outs above each ball\'s expectation, by position, × the runs an out is worth.', '0 is average; +10 a season is excellent.', ['stats/war', 'ratings/range']);
   stat('framing-runs', 'Framing runs', 'Runs a catcher saved by getting borderline strikes.', 'The extra called strikes on borderline pitches a catcher caught, against an average catcher, as runs. They count in WAR.', 'Extra called strikes × the runs a ball turned to a strike is worth.', '0 is average; more is better.', ['ratings/framing', 'stats/war']);
   // The player's measures.
-  stat('overall', 'Overall (Ovr)', 'One number for a player\'s value, on the 20–99 scale.', 'Each rating counted by its measured worth, as wins above replacement over a season at the player\'s position, 6 points a win: about 50 is an average regular, 70 and up an all-star, 80 and up an MVP type. Relievers are on a scale of their own (the median reliever about 50, an elite closer 75–80).', null, null, ['stats/potential', 'ratings/scale']);
+  stat('overall', 'Overall (Ovr)', 'One number for a player\'s value, on the ratings\' 20–99 range.', 'Each rating counted by its measured worth, as wins above replacement over a season at the player\'s position, 6 points a win. As with a rating, 50 is average, but here it is value, not one skill: about 50 is an average regular, 70 and up an all-star, 80 and up an MVP type. Relievers are on a scale of their own (the median reliever about 50, an elite closer 75–80).', null, null, ['stats/potential', 'ratings/scale']);
   stat('potential', 'Potential (Pot)', 'The overall the player could reach.', 'The scouts\' read of the best overall the player could grow to. It comes from a hidden potential, so it can be off, more for young players.', null, null, ['stats/overall']);
   stat('age', 'Age', 'The player\'s age this season.', 'Players are about 21 to 40. Young players can still grow; older ones fade (growth comes in M6).', null, null);
   // The standings.

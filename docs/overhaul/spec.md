@@ -16,10 +16,11 @@
 | Rating | Stored? | Owns (physics) | MLB value per +10 (X4 / H1) | Ledger basis |
 |---|---|---|---|---|
 | **Raw Power** | yes | bat speed (mean and top); the Statcast collision 1.23 × bat + 0.23 × pitch; the effort cost | 0.67 [0.56, 0.79] (tier A) | B3: all four cost knobs refit to MLB (G-RP fail: `SWING.effort` about 24× too big, n 362) |
-| **Barrel** (was Contact; Timing merged in, 6.1) | yes | spatial barrel error (`contactSd`, miss distance) **and the squared-up residual** (`bat.square`, owner's choice); and, if 6.1 merges it, the temporal error | zone contact 0.16 [0.06, 0.26] + squared-up 0.41 [0.29, 0.51] (tier A together) | G-SQ pass (SB 0.51, n 362; owned by the spatial block, partial R² 0.24 vs 0.03) |
-| ~~Timing~~ (merged into Barrel, 6.1) | no | temporal error (`timingSd`, `timingTop`), horizontal spray (`sprayNoise`) | −0.04 [−0.11, 0.03] (tier D); H1's 100+ PA check −1.14 runs per SD (survivorship doesn't move it) | B1: a stable trait (SB 0.78) worth about 0; H1: no edge against 95+ (whiffs per inch of error −1.23 [−1.38, −1.08] lower, n 328,553 swings) |
-| **Launch** | yes | the vertical plane: LA spread, vertical where-error, popups | 0.10 [0.02, 0.18] (C) | E2: G-E2-LAUNCH inconclusive (said so); LA-spread value as a target |
-| **Bat Control** | no (display) | the rollup of Contact (+ Timing if kept) and Launch | — | charter rule 3 |
+| **Contact** (split back out of Barrel in R2.2s, owner's choice Dec 12) | yes | the spatial *where* error (`contactSd`: zone contact, whiffs, fouls), its share of the temporal error (`timingSd`) and handling velocity (`timingTop`) | zone contact 0.16 [0.06, 0.26] (tier A with squared-up) | R2.2s's split; G-SQ's held r against zone contact (R2.2s, R2.2e) |
+| **Barrel** (Timing merged in, 6.1; Contact split back out, R2.2s) | yes | **the squared-up residual** (`bat.square`, owner's choice; its own table since R2.2c) | squared-up 0.41 [0.29, 0.51] (tier A) | G-SQ pass (SB 0.51, n 362; owned by the spatial block, partial R² 0.24 vs 0.03) |
+| ~~Timing~~ (merged into Barrel, 6.1) | no | temporal error (`timingSd`, `timingTop`; Contact's since R2.2s) | −0.04 [−0.11, 0.03] (tier D); H1's 100+ PA check −1.14 runs per SD (survivorship doesn't move it) | B1: a stable trait (SB 0.78) worth about 0; H1: no edge against 95+ (whiffs per inch of error −1.23 [−1.38, −1.08] lower, n 328,553 swings) |
+| **Launch** | yes | the vertical plane: LA spread, vertical where-error, popups; and horizontal spray on a mishit (`sprayNoise`, Launch's since R2.0b) | 0.10 [0.02, 0.18] (C) | E2: G-E2-LAUNCH inconclusive (said so); LA-spread value as a target |
+| **Bat Control** | no (display) | the rollup of Contact, Barrel and Launch (`B3.ratings.batControl`, R2.2f; weights 0.24 / 0.61 / 0.15 by MLB's value per +10, Claude's default until R2.5's influence map); shown on the player page, not in the overall | — | charter rule 3 |
 | **Swing Path** | yes (continuous) | mean attack angle → launch angle | 0.13 [0.05, 0.20] (C); Lift +3.8 runs per 600 PA per SD (B4, n 1,107) | owner's choice: Lift slightly better, sized to MLB, costs kept; X4-SWPATH inconclusive (within-hitter 1.15 [−0.46, 4.31], n 546) so B4's size stands |
 | **Vision** (was Recognition) | yes | Gate 1's read against movement and slot | 0.05 [−0.02, 0.13] (C, at the floor) | G-LAY pass weakly: a plain log5 of Discipline and Vision is about right (n 69,458) |
 | **Discipline** | yes | the swing/take decision on location | 0.13 [0.03, 0.22] (C) | G-AGG pass: low Discipline leans Aggressive, `aggLean` > 0 (MLB r 0.53, engine 0.37) |
@@ -64,6 +65,8 @@ Fielding as X4 measures it is worth 0.12 [0.09, 0.15] per +10 (n 371) and Framin
 ## 6. The owner's decisions (owner's choices, Dec 11; each was the architect's recommendation)
 
 ### 6.1 Timing: merged into Contact (with a new name) or kept?
+**Amended Dec 12 (owner's choice):** Barrel splits into **Contact** (bat to ball: the spatial miss, the timing spread, handling velocity) and **Barrel** (quality: squared-up), because the two skills are separate in MLB (r about 0.49) and both carry value; Timing stays merged. Built in R2.2s (`phase2-r22.md`).
+
 **Decided (owner's choice): merge.** Timing is a real, stable trait (SB 0.78) but worth about 0 in both seasons (−0.04 per +10, n 546) and survivorship doesn't explain it away (H1, 100+ PA); it has no edge against velocity (H1, n 328,553 swings); its main lever, squaring up, already moved to Contact. One rating then owns "barrel to ball" in space and time. To keep the texture (some hitters are early, some late), the temporal error keeps a small hidden per-player spread drawn independently (not counted in the overall). **Name (owner's choice):** **Barrel** ("Barrel" + "Launch" roll up into Bat Control). Other options: Feel, Touch. Velocity's timing ripple then bites through Barrel.
 
 ### 6.2 The synergy pairs

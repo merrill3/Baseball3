@@ -11,11 +11,12 @@ const realdata = require('../../realdata');
 const SAV = 'https://baseballsavant.mlb.com';
 const YEARS = realdata.YEARS;
 
-// Required pitch-level columns (packet A2; checked present on Dec 10 for one day of each season).
+// Required pitch-level columns (packet A2; checked present on Dec 10 for one day of each season). hit_distance_sc added in
+// R2.3a (cache v2, for the flight refit; docs/overhaul/phase2-r23.md).
 const PITCH_REQUIRED = ('game_pk game_date at_bat_number pitch_number inning inning_topbot batter pitcher stand p_throws ' +
   'balls strikes outs_when_up on_1b on_2b on_3b pitch_type release_speed effective_speed release_extension release_pos_x ' +
   'release_pos_z arm_angle release_spin_rate spin_axis pfx_x pfx_z plate_x plate_z sz_top sz_bot vx0 vy0 vz0 ax ay az ' +
-  'description type bb_type events launch_speed launch_angle hc_x hc_y estimated_woba_using_speedangle woba_value ' +
+  'description type bb_type events launch_speed launch_angle hc_x hc_y hit_distance_sc estimated_woba_using_speedangle woba_value ' +
   'woba_denom delta_run_exp bat_speed swing_length miss_distance attack_angle attack_direction swing_path_tilt ' +
   'intercept_ball_minus_batter_pos_x_inches intercept_ball_minus_batter_pos_y_inches n_thruorder_pitcher ' +
   'n_priorpa_thisgame_player_at_bat pitcher_days_since_prev_game batter_days_since_prev_game home_team age_pit age_bat').split(' ');

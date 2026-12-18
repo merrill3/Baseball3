@@ -1,14 +1,22 @@
 // Real batted balls through the engine's flight and fielding (step 1.5 task 6, Session 21). It checks nothing.
-// Usage: node tools/replay.js DIR [--part=flight,field,engine] [--games=600] [--reps=2] [--tweak=file.js]
+// Usage: node tools/replay.js DIR | --cache=CACHE [--years=2024,2025] [--skip-park=COL] [--part=flight,field,engine] [--games=600]
+//        [--reps=2] [--tweak=file.js] [--side=batter|mirror] [--crn]
+//   --cache=CACHE reads the balls in play from the audit cache (cache v2, docs/overhaul/runbook.md: it needs hit_distance_sc,
+//   and stops with "needs audit-cache-v2" on a v1 cache) instead of raw CSV days (R2.3a). --years keeps those seasons;
+//   --skip-park leaves out the balls of games whose home_team is one of the given teams (COL: Denver's altitude). Both work on
+//   either source. The cache has no play text, so its bunts are the sacrifice bunts (events) and the bunt flag; a bunt hit or
+//   out that isn't a sacrifice stays in (the CSV path drops it by its text).
 //   DIR holds Statcast pitch-level days as CSV (Baseball Savant's search, one file a day; no player names are kept or printed):
 //   curl -o DIR/2024-06-12.csv "https://baseballsavant.mlb.com/statcast_search/csv?all=true&hfGT=R%7C&game_date_gt=2024-06-12&game_date_lt=2024-06-12&type=details&player_type=pitcher"
 //   Session 21 used 12 Wednesdays of 2024 (April 17 to September 18, every second week; 54,043 pitches, 9,374 balls in play).
 // flight  every real air ball (10-70 degrees, 70+ mph, fair) through B3.ball.flight with its own exit speed, launch angle and
 //         spray: the engine's distance against Statcast's (hit_distance_sc) and its home runs against the real ones, by exit
 //         speed and launch angle
-// field   every real ball in play through B3.ball.inPlay (average fielders, bases empty, a right-handed batter; a left-handed
-//         batter's ball is mirrored): the share that are hits and the total bases against what really happened, by exit speed
-//         and launch angle, so the fielding is judged on the same balls
+// field   every real ball in play through B3.ball.inPlay (average fielders, bases empty, each ball with a batter of its own side
+//         from R2.3f1: a left-handed batter runs BALL.lefty quicker to first and the fielders shade to his pull side; --side=mirror
+//         is the old way, a right-handed batter and a left-handed batter's ball mirrored): the share that are hits and the total
+//         bases against what really happened, by exit speed and launch angle and by R2.3c4's groups, so the fielding is judged
+//         on the same balls. --crn draws each ball's play from its own generator (for comparing two settings).
 // engine  the engine's own balls in play from games between rated test teams through the same fielding, then the same balls
 //         with each one's direction swapped for a real ball's of the same type (ground ball, line drive, fly ball, pop-up):
 //         what the engine's exit speeds and launch angles would give with MLB's spray
@@ -22,6 +30,7 @@ const fs = require('fs');
 const path = require('path');
 const { loadCore } = require('./lib/load');
 const { averagePair, ratedPair } = require('./lib/testteams');
+const cache = require('./lib/audit/cache');
 
 const EVB = [0, 80, 90, 95, 100, 105, 200], LAB = [-90, -10, 0, 10, 20, 25, 30, 35, 40, 50, 90];
 const GBS = 0.95; // ground balls' recorded angles x this (Session 23; Session 21 used 0.75)
@@ -38,8 +47,18 @@ function parseLine(s) {
   return out;
 }
 
-// Real balls in play: { ev, la, sp, stand, dist, res } (bunts left out).
-function readReal(dir) {
+// One real ball in play from its Statcast fields (numbers already parsed): { ev, la, sp, stand, dist, res }.
+function ballOf(ev, la, hcx, hcy, stand, res, dist) {
+  return { ev: ev, la: la, stand: stand, res: res, dist: dist,
+    sp: Math.atan2(hcx - 125.42, 198.27 - hcy) * 180 / Math.PI * (la < 10 ? GBS : 1) };
+}
+// The --years and --skip-park filters ({ years: [2024], skipPark: ['COL'] }), on a game date and a home team.
+const keep = (opts, date, home) => (!opts.years || opts.years.includes(Number(String(date).slice(0, 4)))) &&
+  (!opts.skipPark || !opts.skipPark.includes(home));
+
+// Real balls in play from raw Statcast CSV days: { ev, la, sp, stand, dist, res } (bunts left out).
+function readReal(dir, opts) {
+  opts = opts || {};
   const balls = [];
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.csv'))) {
     const lines = fs.readFileSync(path.join(dir, f), 'utf8').replace(/^﻿/, '').split('\n');
@@ -50,19 +69,36 @@ function readReal(dir) {
       const r = parseLine(lines[li]);
       if (r[ix.description] !== 'hit_into_play' || /bunt/i.test(r[ix.des])) continue;
       if (r[ix.launch_speed] === '' || r[ix.launch_angle] === '' || r[ix.hc_x] === '') continue;
-      balls.push({
-        ev: +r[ix.launch_speed], la: +r[ix.launch_angle], stand: r[ix.stand], res: r[ix.events],
-        sp: Math.atan2(+r[ix.hc_x] - 125.42, 198.27 - +r[ix.hc_y]) * 180 / Math.PI * (+r[ix.launch_angle] < 10 ? GBS : 1),
-        dist: r[ix.hit_distance_sc] === '' ? null : +r[ix.hit_distance_sc]
-      });
+      if (!keep(opts, r[ix.game_date], r[ix.home_team])) continue;
+      balls.push(ballOf(+r[ix.launch_speed], +r[ix.launch_angle], +r[ix.hc_x], +r[ix.hc_y], r[ix.stand], r[ix.events],
+        r[ix.hit_distance_sc] === '' ? null : +r[ix.hit_distance_sc]));
     }
   }
   return balls;
 }
 
+// The same balls from the audit cache (tools/lib/audit/cache.js; R2.3a). Rejects a cache without hit_distance_sc (v1).
+const CACHE_COLS = ['game_date', 'home_team', 'description', 'bunt', 'events', 'stand', 'launch_speed', 'launch_angle', 'hc_x', 'hc_y', 'hit_distance_sc'];
+async function readCache(dir, opts) {
+  opts = opts || {};
+  if (!cache.manifest(dir).columns.some((c) => c.name === 'hit_distance_sc')) {
+    throw new Error(dir + ' has no hit_distance_sc column: replay.js --cache needs audit-cache-v2 (docs/overhaul/runbook.md, v2)');
+  }
+  const balls = [];
+  await cache.each(dir, (r) => {
+    if (r.description !== 'hit_into_play' || r.bunt || /bunt/.test(r.events || '')) return;
+    if (r.launch_speed === null || r.launch_angle === null || r.hc_x === null) return;
+    if (!keep(opts, r.game_date, r.home_team)) return;
+    balls.push(ballOf(r.launch_speed, r.launch_angle, r.hc_x, r.hc_y, r.stand, r.events, r.hit_distance_sc));
+  }, { years: opts.years, cols: CACHE_COLS });
+  return balls;
+}
+
+// R2.3c3 (Claude's default, a fix): a ball past the table's last edge (Statcast's launch angle reaches 90 and below -90 on the
+// cache's balls) goes in the edge cell; it used to run past the table and stop the field part on audit-cache-v2.
 function cellOf(ev, la) {
-  let i = 0; while (ev >= EVB[i + 1]) i++;
-  let j = 0; while (la >= LAB[j + 1]) j++;
+  let i = 0; while (i < EVB.length - 2 && ev >= EVB[i + 1]) i++;
+  let j = 0; while (j < LAB.length - 2 && la >= LAB[j + 1]) j++;
   return [i, j];
 }
 const f3 = (x) => (Number.isFinite(x) ? x.toFixed(3).replace(/^0/, '') : '  - ');
@@ -73,7 +109,8 @@ function flightPart(B3, real) {
   let sq = 0, n = 0, hr = 0, ehr = 0;
   for (const b of real) {
     if (b.la < 10 || b.la >= 70 || b.ev < 70 || Math.abs(b.sp) > 45) continue;
-    const f = B3.ball.flight({ ev: b.ev, la: b.la, sp: b.sp, pull: b.stand === 'R' ? -b.sp : b.sp });
+    // R2.3c3: no carry draws (spinZ, airZ 0): a real ball flies at the spread's middle, so the replay is the same every run.
+    const f = B3.ball.flight({ ev: b.ev, la: b.la, sp: b.sp, pull: b.stand === 'R' ? -b.sp : b.sp, spinZ: 0, airZ: 0 });
     let i = 0; while (b.ev >= EV[i + 1]) i++;
     let j = 0; while (b.la >= LA[j + 1]) j++;
     const c = cells[i][j];
@@ -91,28 +128,73 @@ function flightPart(B3, real) {
     (100 * c.ehr / c.n).toFixed(0).padStart(2)).join(' |')));
 }
 
-// Each ball through B3.ball.inPlay `reps` times; real outcomes (res) are counted when present.
-function field(B3, balls, reps) {
-  const g = B3.game.create(Object.assign(averagePair(), { type: 'regular', rng: B3.rng.create('replay') }));
+// The groups R2.3c4 found the in-park gap in (state.md 207; R2.3f1): soft grounders, the other grounders, liners, bloops, the rest.
+const GROUPS = ['soft grounders (<90 mph, <10 deg)', 'hard grounders (90+ mph, <10 deg)', 'liners (10-25 deg)', 'bloops (<80 mph, 35-50 deg)', 'other air balls'];
+function groupOf(ev, la) { return la < 10 ? (ev < 90 ? 0 : 1) : la < 25 ? 2 : ev < 80 && la >= 35 && la < 50 ? 3 : 4; }
+
+// A game paused at a swing by a batter of this side (average test teams), to play balls in play on.
+function gameAt(B3, bats, seed) {
+  const g = B3.game.create(Object.assign(averagePair(), { type: 'regular', rng: B3.rng.create(seed) }));
   let d = g.pending;
-  while (!(d.kind === 'swing' && B3.pitch.who(g).bats === 'R')) d = B3.game.answer(g, d.kind === 'swing' ? { swing: false } : B3.manager.cpu[d.kind](d, g));
+  while (!(d.kind === 'swing' && B3.pitch.who(g).bats === bats)) d = B3.game.answer(g, d.kind === 'swing' ? { swing: false } : B3.manager.cpu[d.kind](d, g));
+  return g;
+}
+const zero = () => ({ n: 0, rh: 0, eh: 0, rtb: 0, etb: 0, r2: 0, e2: 0, rhr: 0, ehr: 0 });
+function add(x, r, e) {
+  x.n++; x.rh += r ? 1 : 0; x.eh += e ? 1 : 0; x.rtb += r; x.etb += e;
+  if (r === 2) x.r2++; if (e === 2) x.e2++; if (r === 4) x.rhr++; if (e === 4) x.ehr++;
+}
+
+// Each ball through B3.ball.inPlay `reps` times; real outcomes (res) are counted when present.
+// opts.side (R2.3f1): 'batter' (the default) plays each ball with a batter of its own side, so a left-handed batter's shorter run
+//   to first (BALL.lefty) and the fielders' shade toward the right side count, and the ball keeps its own direction; 'mirror' is
+//   the old way (every ball with a right-handed batter, a left-handed batter's ball mirrored). A ball with no side is right-handed.
+// opts.crn: each ball's play draws from its own generator (seeded by its index and rep), so two runs with different constants
+//   see the same random numbers. opts.mis(b): the ball's mishit loss (contact.mis; R2.3f5), else B3.ball maps its exit speed.
+//   opts.prep(g, B3): called on each game before the balls (inputs for a sweep). opts.onPlay(b,
+//   play, contact): called after each fair play.
+function field(B3, balls, reps, opts) {
+  opts = opts || {};
+  const side = opts.side || 'batter';
+  const games = { R: gameAt(B3, 'R', 'replay'), L: side === 'batter' ? gameAt(B3, 'L', 'replay-L') : null };
+  if (opts.prep) for (const k of ['R', 'L']) if (games[k]) opts.prep(games[k], B3);
   const cells = EVB.slice(1).map(() => LAB.slice(1).map(() => ({ n: 0, rh: 0, eh: 0, rtb: 0, etb: 0 })));
-  const t = { n: 0, rh: 0, eh: 0, rtb: 0, etb: 0, r2: 0, e2: 0, rhr: 0, ehr: 0 };
-  for (const b of balls) {
-    const sp = b.stand === 'L' ? -b.sp : b.sp;
+  const t = zero(), groups = GROUPS.map(zero), stand = { R: zero(), L: zero() };
+  for (let bi = 0; bi < balls.length; bi++) {
+    const b = balls[bi];
+    const lefty = b.stand === 'L';
+    const g = side === 'batter' && lefty ? games.L : games.R;
+    const sp = side === 'batter' || !lefty ? b.sp : -b.sp;
+    const pull = side === 'batter' && lefty ? sp : -sp;
     const [i, j] = cellOf(b.ev, b.la);
-    const c = cells[i][j];
+    const c = cells[i][j], gr = groups[groupOf(b.ev, b.la)], st = stand[lefty ? 'L' : 'R'];
     for (let k = 0; k < reps; k++) {
       g.bases = [null, null, null]; g.outs = 0;
-      const play = B3.ball.inPlay(g, { ev: b.ev, la: b.la, sp: sp, pull: -sp }, null);
+      if (opts.crn) g.rng = B3.rng.create('rpb:' + bi + ':' + k);
+      const contact = { ev: b.ev, la: b.la, sp: sp, pull: pull, spinZ: 0, airZ: 0 }; // R2.3c3: no carry draws
+      if (opts.mis) contact.mis = opts.mis(b); // R2.3f5: a mapped mishit loss of the fit's own shape (tools/mishitfit.js)
+      const play = B3.ball.inPlay(g, contact, null);
       if (play.foul) continue;
       const e = TB[play.code] || 0, r = TB[b.res] || 0;
-      for (const x of [c, t]) { x.n++; x.rh += r ? 1 : 0; x.eh += e ? 1 : 0; x.rtb += r; x.etb += e; }
-      if (b.res === 'double') t.r2++; if (play.code === '2B') t.e2++;
-      if (b.res === 'home_run') t.rhr++; if (play.code === 'HR') t.ehr++;
+      c.n++; c.rh += r ? 1 : 0; c.eh += e ? 1 : 0; c.rtb += r; c.etb += e;
+      add(t, r, e); add(gr, r, e); add(st, r, e);
+      if (opts.onPlay) opts.onPlay(b, play, contact);
     }
   }
-  return { cells, t };
+  return { cells, t, groups, stand, side };
+}
+
+// In-park hits and total bases per in-park ball (home runs out of both sides apart; state.md 204's bar).
+function inPark(x) {
+  return { rn: x.n - x.rhr, en: x.n - x.ehr, rh: (x.rh - x.rhr) / (x.n - x.rhr), eh: (x.eh - x.ehr) / (x.n - x.ehr),
+    rtb: (x.rtb - 4 * x.rhr) / (x.n - x.rhr), etb: (x.etb - 4 * x.ehr) / (x.n - x.ehr) };
+}
+// Each group's part of the in-park gap: its in-park hits (TB) over all in-park balls, engine minus real; they sum to the gap.
+function groupGaps(F) {
+  const T = inPark(F.t);
+  return F.groups.map((x, k) => ({ name: GROUPS[k], n: x.n, share: x.n / F.t.n, ip: inPark(x),
+    dh: (x.eh - x.ehr) / T.en - (x.rh - x.rhr) / T.rn, dtb: (x.etb - 4 * x.ehr) / T.en - (x.rtb - 4 * x.rhr) / T.rn,
+    d2: x.e2 / x.n - x.r2 / x.n }));
 }
 
 function fieldReport(title, F, real) {
@@ -121,6 +203,23 @@ function fieldReport(title, F, real) {
     '; total bases ' + (real ? f3(t.rtb / t.n) + ' / ' : '') + f3(t.etb / t.n) + '; doubles ' + (real ? (100 * t.r2 / t.n).toFixed(1) + ' / ' : '') +
     (100 * t.e2 / t.n).toFixed(1) + '%; home runs ' + (real ? (100 * t.rhr / t.n).toFixed(1) + ' / ' : '') + (100 * t.ehr / t.n).toFixed(1) + '%');
   if (!real) return;
+  // R2.3c4: the same on the balls kept in the park, each side apart (home runs left out of both the count and the hits;
+  // state.md 204's clarified bar).
+  const ip = (h, tb, hr) => ((h - hr) / (t.n - hr)).toFixed(4) + ' hits, ' + ((tb - 4 * hr) / (t.n - hr)).toFixed(4) + ' total bases';
+  console.log('  kept in the park: real ' + ip(t.rh, t.rtb, t.rhr) + '; engine ' + ip(t.eh, t.etb, t.ehr));
+  if (F.groups) {
+    // R2.3f1: where the in-park gap lives (each group's in-park hits and TB over all in-park balls, engine minus real) and the sides.
+    console.log('  by group (batter side: ' + F.side + '): share of balls; in-park hits and TB per ball real/engine; part of the in-park gap in hits and TB; doubles per ball real/engine');
+    for (const x of groupGaps(F)) {
+      console.log('    ' + x.name.padEnd(36) + (100 * x.share).toFixed(1).padStart(5) + '%  hits ' + f3(x.ip.rh) + '/' + f3(x.ip.eh) + '  TB ' + f3(x.ip.rtb) + '/' + f3(x.ip.etb) +
+        '  gap ' + (x.dh >= 0 ? '+' : '') + x.dh.toFixed(4) + ' / ' + (x.dtb >= 0 ? '+' : '') + x.dtb.toFixed(4) +
+        '  2B ' + (100 * F.groups[GROUPS.indexOf(x.name)].r2 / x.n).toFixed(1) + '/' + (100 * F.groups[GROUPS.indexOf(x.name)].e2 / x.n).toFixed(1) + '%');
+    }
+    for (const k of ['R', 'L']) {
+      const p = inPark(F.stand[k]);
+      if (F.stand[k].n) console.log('    batters ' + k + ': ' + F.stand[k].n + ' plays; in-park hits ' + p.rh.toFixed(4) + ' / ' + p.eh.toFixed(4) + ', TB ' + p.rtb.toFixed(4) + ' / ' + p.etb.toFixed(4));
+    }
+  }
   let err = 0;
   for (const row of F.cells) for (const c of row) if (c.n) err += c.n * ((c.eh - c.rh) / c.n) ** 2;
   console.log('  hits per ball, real/engine; rows exit speed from ' + EVB.slice(0, -1).join(', ') + ' mph, columns launch angle from ' +
@@ -141,20 +240,34 @@ function engineBalls(B3, games) {
   return out;
 }
 
-function main() {
+async function main() {
   const argv = process.argv.slice(2);
   const opt = (k, d) => { const x = argv.find((s) => s.startsWith('--' + k + '=')); return x ? x.slice(k.length + 3) : d; };
-  const dir = argv.find((s) => !s.startsWith('--'));
-  if (!dir) { console.log('usage: node tools/replay.js DIR [--part=flight,field,engine] [--games=600] [--reps=2] [--tweak=file.js]'); process.exit(1); }
+  const cacheDir = opt('cache', null);
+  const dir = cacheDir || argv.find((s) => !s.startsWith('--'));
+  if (!dir) {
+    console.log('usage: node tools/replay.js DIR | --cache=CACHE [--years=2024,2025] [--skip-park=COL] [--part=flight,field,engine] [--games=600] [--reps=2] [--tweak=file.js]');
+    process.exit(1);
+  }
+  const list = (k) => { const v = opt(k, null); return v ? v.split(',').filter(Boolean) : null; };
+  const filters = { years: list('years') && list('years').map(Number), skipPark: list('skip-park') };
+  let real;
+  try { real = cacheDir ? await readCache(cacheDir, filters) : readReal(dir, filters); }
+  catch (e) { console.log('replay.js: ' + e.message); process.exit(1); }
   const parts = opt('part', 'flight,field,engine').split(',');
   const B3 = loadCore();
   B3.tune.BALL.live = 1; // real 2024 balls with 2024's ball (the league's livelier ball, BALL.live, is the owner's choice of Session 22)
   const tweak = opt('tweak', null);
   if (tweak) require(path.resolve(tweak))(B3);
-  const real = readReal(dir);
-  console.log('Real balls in play: ' + real.length + ' (' + dir + ')\n');
+  console.log('Real balls in play: ' + real.length + ' (' + (cacheDir ? 'cache ' : '') + dir +
+    (filters.years ? '; seasons ' + filters.years.join(', ') : '') + (filters.skipPark ? '; without home games of ' + filters.skipPark.join(', ') : '') + ')\n');
   if (parts.includes('flight')) { flightPart(B3, real); console.log(''); }
-  if (parts.includes('field')) { fieldReport('Field: real balls through B3.ball.inPlay', field(B3, real, +opt('reps', '2')), true); console.log(''); }
+  if (parts.includes('field')) {
+    const side = opt('side', 'batter');
+    fieldReport('Field: real balls through B3.ball.inPlay (' + (side === 'batter' ? "each with its batter's side" : 'right-handed view, left-handed balls mirrored') + ')',
+      field(B3, real, +opt('reps', '2'), { side: side, crn: argv.includes('--crn') }), true);
+    console.log('');
+  }
   if (parts.includes('engine')) {
     const own = engineBalls(B3, +opt('games', '600'));
     fieldReport('Engine: its own ' + own.length + ' balls in play (rated test teams)', field(B3, own, 1), false);
@@ -177,4 +290,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { readReal, field, cellOf };
+module.exports = { readReal, readCache, field, cellOf, ballOf, groupOf, groupGaps, inPark, GROUPS, gameAt };

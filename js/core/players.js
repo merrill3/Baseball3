@@ -1,6 +1,6 @@
 // Player generation (M2 step 2.1a task 2, Session 27). Logic file: no DOM. The owner's choices it follows are in
-// DESIGN.md sections 5, 6 and 10 (ratings 20-99 with 60 an average big-leaguer; ratings independent except Raw Power
-// against Contact, stuff against Command and chase-getters leaning Nibbler; stars mostly specialists with real holes;
+// DESIGN.md sections 5, 6 and 10 (ratings 1-99 (20-99 until R2.0b) with 50 an average big-leaguer, B3.ratings.AVG; ratings independent except Raw Power
+// against Barrel (Contact's until R2.0b) and stuff against Command; stars mostly specialists with real holes;
 // handedness; ages and a hidden potential; positions; arsenal sizes; names). Every number in GEN is Claude's default.
 //
 //   B3.players.context()                  a league's generation state: { seq, used } (the next id number and the
@@ -10,7 +10,7 @@
 //                                         (points added to his hitting ratings' mean, half to defense and running;
 //                                         default by tier), age
 //   B3.players.pitcher(rng, ctx, opts)    one pitcher. opts: role ('SP', 'CL', 'SU', 'MR', 'LR'; default 'SP'), tier,
-//                                         level (points added to Velocity, Command, Deception and his grades), age
+//                                         level (points added to Velocity, Command and his pitches' Mastery), age
 //   B3.players.squad(rng, ctx, opts)      one organization's 40 players: { regulars (9, one per LINEUP_POS), bench (4),
 //                                         starters (5), relievers (8: CL, SU, SU, MR x 4, LR; the short relievers' roles
 //                                         by their overall, B3.overall, from Session 29), reserves (14: 7
@@ -22,7 +22,7 @@
 //   { id, name, first, last, country, age, bats, throws, pos,                     pos 'P' for a pitcher
 //     cross?,                                  hitters: a position on the other side (infield or outfield) he can
 //                                              also play, about 1 player in 20 (owner's choice, Session 6)
-//     role, pitches, arsenal,                  pitchers: role, his pitch types, { type: { grade, shape } }
+//     role, pitches, arsenal,                  pitchers: role, his pitch types, { type: { mastery, shape, gap? } }
 //     ratings, tendencies, potential: { hidden, shown } }
 // potential is in rating points: how far his ratings are headed from here, on average (above 0 for young players, 0 at
 // 28-31, below 0 past 31). hidden is the truth that M6's growth function uses; shown is what people see, drawn from it
@@ -33,7 +33,7 @@
 
   const GEN = {
     // The test population's spread and links (tools/ratingstats.js, Sessions 8-19), so the league is what the ladders
-    // were fitted on: 60 + sd x z for every rating.
+    // were fitted on: AVG + sd x z for every rating (AVG 50 from R2.0a, the 50 anchor; it was 60, with every table 10 higher).
     sd: 12.2,
     // The hitters' trade-off links (Session 31, owner's choice: MLB-like trade-offs, so strikeout hitters also walk more and hit
     // for more power, and contact hitters hit for less; the pairs and sizes are Claude's defaults, sized on the generated
@@ -42,7 +42,15 @@
     // [5 / 1] (were 9.8% / 2.2%), wOBA's spread 1.21x MLB's (was 1.49x); K% with BB% +0.19 [+0.17], with ISO +0.25 [+0.32], with
     // wOBA -0.12 [-0.08]; zone contact with ISO -0.39 [-0.39], with exit speed -0.53 [-0.43]; chase with K% +0.09 [-0.03];
     // exit speed with BB% +0.29 [+0.32]. Raw Power against Contact goes from Session 10's -0.3 to -0.5 inside the set.
-    hitLinks: { 'contact,rawPower': -0.5, 'contact,discipline': -0.35, 'contact,recognition': -0.4, 'rawPower,discipline': 0.3 },
+    // R2.0b: Contact's links are Barrel's, Recognition's Vision's (Timing, merged into Barrel, had none); R2.4 cuts them to MLB's
+    // size (owner's choice, spec 6.5).
+    // R2.2s (owner's choice, Dec 12: the Contact / Barrel split; plan check item 5): the links were Contact's, so they move from Barrel to
+    // Contact; one new link, contact,barrel, is the draw's correlation between the two (Claude's default, sized so the hitters' r of zone
+    // contact with squared-up, bat speed held, lands near MLB's 0.12; R2.4 fits the joint distribution). R2.2e (the architect's R2.2s
+    // tails, Claude's default): -0.1, was 0.2, fitted on squared-up per fair ball (MLB's held r -0.16): one season each, link 0.2 / 0 /
+    // -0.1 / -0.2 gave 0.20 / 0.06 / -0.04 / -0.02 (n about 340, +-0.05); the floor is Contact's share of the *when* error, which costs
+    // exit speed (SWING.timeLoss). G-SQ's residual 0.38 -> 0.45 [0.51].
+    hitLinks: { 'contact,rawPower': -0.5, 'contact,discipline': -0.35, 'contact,vision': -0.4, 'rawPower,discipline': 0.3, 'contact,barrel': -0.1 },
     stuffCommand: -0.2,  // Command against his stuff, his Velocity and grades together (owner's choice, Session 19; size Claude's)
     // His grades against his Velocity (Session 31, Claude's default under the owner's Session 19 rule, pitchers' traits linked as
     // MLB's go together): a soft-tosser sticks in the majors only with better pitches, which is why MLB's strikeouts rise
@@ -52,31 +60,30 @@
     // 23.8 [24.0], change-up 30.7 [28.3]; the starters' K% 13.6-29.9 [15.3-30.0], K% stars 6.4% [5]; at 0 the stars 8.5%, at -0.3
     // the slider 25.7 and K% 95th 28.8.
     veloGrades: -0.15, // Session 31: -0.3, sized on the generated starters (160 teams): K% 14.1-30.5 [MLB 15.3-30.0], K% stars 5.8% [5]
-    aimLean: 0.4,        // chase-getters (Deception and grades) lean Nibbler (Session 19)
-    // Good Command leans Nibbler (Session 34, step 2.1e item 1b, owner's choice; the size Claude's default): Nibbler / Balanced /
-    // Attacker 9 / 43 / 48% at Command under 45, 23 / 52 / 25% at 55-64, 46 / 45 / 10% at 75 and up (at 0: 29 / 49 / 22%, 25 / 50 / 26%,
-    // 22 / 49 / 29%); the mix stays 1 : 2 : 1. It moves walk spread from Aim onto Command (a sharp pitcher's nibbling costs fewer
-    // walks) and brings the league's zone % with BB% to -0.62 [MLB -0.52] (was -0.69).
-    commandLean: 0.4,
+    // (aimLean 0.4 and commandLean 0.4, the Aim tendency's leans from Sessions 19 and 34, went with Aim in R2.0b.)
     // Low Discipline leans Aggressive (Session 33, step 2.1d item 7, owner's choice: chases that don't add strikeouts; the size is
-    // Claude's default): the correlation between his Discipline's draw and a hidden normal cut at its quartiles (1 : 2 : 1). MLB's
+    // Claude's default): the correlation between the hitter's Discipline draw and Aggressiveness draw (continuous from R2.0b; it was a
+    // hidden normal cut at its quartiles, 1 : 2 : 1). MLB's
     // free swingers chase and also swing at strikes early, so chasing doesn't raise their strikeouts (chase with K% -0.03).
     // Built and left at 0 (stopped by the realism rule, docs/plan.md step 2.1d item 7): at 0.2 / 0.4 / 0.7 the generated hitters'
     // chase-K% link went 0.20 -> 0.16 / 0.16 / 0.10 [MLB -0.03], while their walks spread past MLB's (1.04x / 1.12x / 1.11x
-    // without the sampling noise, was 0.97x) and at 0.7 the chase spread too (95th 41.2 [39.5]). At 0 it picks as before.
-    aggLean: 0,
-    // A pitch type's grade spread x this (Session 34, step 2.1e item 7, owner's choice: the league's curveballs reined in; the size
+    // without the sampling noise, was 0.97x) and at 0.7 the chase spread too (95th 41.2 [39.5]). That was with the buckets.
+    // R2.2e (refit, Claude's default; G-AGG, MLB r 0.53 [0.45, 0.61]): one season each, 0 / 0.2 / 0.4 gave r 0.44 / 0.48 / 0.59,
+    // with walks (width 0.91x / 0.94x / 0.99x), strikeouts (1.00x / 1.08x / 1.07x) and chase (0.91x / 0.96x / 1.03x) all inside
+    // MLB's spread now that the tendency reads continuously; 0.3 aims at MLB's 0.53.
+    aggLean: 0.3,
+    // A pitch type's Mastery spread x this (Session 34, step 2.1e item 7, owner's choice: the league's curveballs reined in; the size
     // Claude's default): the curve's x 0.7, with MLB's mix (B3.tune.CPU.pitch.use): the league's curve whiff 21.9-57.7 -> 22.4-49.2
     // (5th-95th) [MLB 20.5-44.5], the median 35.9 -> 33.9 [32.8]; at x 0.55 the 95th was 47.6 (the rest is the season's noise
     // and the other ratings).
-    gradeSd: { CU: 0.7 },
+    masterySd: { CU: 0.7 }, // (was gradeSd until R2.1c)
     // A change-up's speed gap, mph: mean, sd, lowest, highest (Session 34, step 2.1e item 8; Claude's default from MLB: Savant
     // 2024-2026, 421 change-ups with 50+ PA ending on them, gap under the faster of his four-seam and sinker 8.1 +- 2.2 mph, not
     // moving with his fastball's speed). null: every change-up at its type's share of his fastball.
     chGap: [8.1, 2.2, 3, 15],
     shapeSd: 0.35,       // a pitch's shape: shapeSd x a normal, rounded to 0.1, within -1 to 1
     shapeOwn: 0.8,       // the share of each shape's variance that is the pitcher's own tilt, shared by his pitches
-    // Position leans, in points from 60 (Claude's defaults, Session 27). Raw Power: first basemen, designated hitters and
+    // Position leans, in points from the average (Claude's defaults, Session 27). Raw Power: first basemen, designated hitters and
     // right fielders hit for more power, middle infielders and catchers for less (MLB 2024 ISO by position about .130 at
     // second base to .180 at DH). Speed is a raw sprint (ft/s), so it leans by position too (Savant: catchers about 26,
     // center fielders about 28.5 ft/s). Range, Hands and Arm are graded against his own position (B3.tune.POS), so they
@@ -85,21 +92,22 @@
     posSpeed: { C: -10, '1B': -7, '2B': 4, '3B': -2, SS: 7, LF: 1, CF: 13, RF: 1, DH: -7 },
     dhDefense: -8,       // a designated hitter by trade is a poor fielder: Range, Hands and Arm this much lower
     // Aging already in the current ratings: Speed and Velocity lose this many points a year past `from` (sprint speed and
-    // fastball speed fade from about 30); everyone gets back the league's average loss, so the mean stays 60.
+    // fastball speed fade from about 30); everyone gets back the league's average loss, so the mean stays AVG.
     fade: { from: 30, speed: 1, velocity: 1 },
     relieverVelocity: 5, // relievers throw harder (MLB's relievers about 1 mph above starters; 10 points are 1.5 mph)
     // Command by role (Session 65, Claude's default, the owner's ERA-gap list): starters throw more strikes than relievers, as MLB's
     // do (Baseball-Reference 2022-2026: starters walk 7.5-8.3% of batters, relievers 9.0-9.7%; a pitcher who can't throw strikes
     // doesn't last as a starter). Points added to his Command at birth by role (SP; every reliever role). Before, the league's
-    // starters walked 8.9% and its relievers 9.0%. His Aim leans on his Command's draw without this (so Aim's mix is the same
-    // in both roles).
+    // starters walked 8.9% and its relievers 9.0%.
     roleCommand: { SP: 7, RP: -4 },
     // ... and relievers have the better pitches (stuff over command; starters the reverse), so starters stay a little worse per
     // inning than relievers, as MLB's (ERA 0.13-0.28 higher, K% 21.6-22.1 against 22.4-23.6): points added to each pitch's grade
-    // at birth by role. His Aim leans on the grades' draws without this.
+    // at birth by role (on each pitch's Mastery from R2.0b).
     roleGrades: { SP: -3, RP: 1 },
-    // Stamina (Session 17's scale): starters as the test population; relievers about 25-40 pitches, a long man 45-55.
-    stamina: { SP: [60, 12.2, 20, 99], LR: [28, 1.5, 25, 32], RP: [23.5, 1.5, 20, 28] },
+    // Stamina: starters as the test population; relievers about 25-40 pitches, a long man 45-55: [mean, sd, lowest, highest].
+    // R2.0b: 10 lower (Claude's default; it kept its own scale, an average starter 60, through R2.0a), the starters' bounds the
+    // scale's (were 20-99 on the old scale).
+    stamina: { SP: [50, 12.2, 1, 99], LR: [18, 1.5, 15, 22], RP: [13.5, 1.5, 10, 18] },
     // Arsenal sizes (owner's choice, Session 2: starters 3-6, mostly 4, 6 very rarely; relievers 2-4, mostly 2, 4 very rarely).
     size: { SP: { 3: 22, 4: 48, 5: 26, 6: 4 }, RP: { 2: 55, 3: 37, 4: 8 } },
     // Pitch types: a fastball first (four-seam or sinker), then a breaking or off-speed pitch, then any; weights from
@@ -127,14 +135,20 @@
     // Infield and outfield both (owner's choice, Session 6: about 1 in 20, mostly bench utility men).
     // Catchers and designated hitters never cross, so the eligible bench men cross more: about 5% of all hitters.
     cross: { regular: 0.01, bench: 0.22, reserve: 0.05 },
-    tendency: [1, 2, 1]  // Patient / Balanced / Aggressive, Ground-ball / Level / Lift, Nibbler / Balanced / Attacker
+    // The new stored keys drawn on their own (R2.0b; placeholders until R2.4 fits the joint distributions, Claude's default):
+    // independent draws at AVG + sd x a normal, the pitchers' Spin, Extension and Craftiness (Spin and Extension have hooks since
+    // R2.1; only their draw is still independent here; Craftiness has no hook yet), and the tendencies (hitters'
+    // Aggressiveness and Swing Path, pitchers' Arm Slot and Zone Intent, all 1-99, 50 the middle).
+    inert: ['spin', 'extension', 'craftiness'],
+    pitcherTend: ['armSlot', 'zoneIntent']
   };
 
-  const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
+  const HIT = B3.ratings.HIT; // R2.2s (plan check item 3): the one hitting list
   const INFIELD = ['1B', '2B', '3B', 'SS'], RIGHT_ONLY = ['C', '2B', '3B', 'SS'];
 
   function fail(msg) { throw new Error('B3.players: ' + msg); }
-  function clip(x) { return Math.round(Math.max(20, Math.min(99, x))); }
+  function clip(x) { return Math.round(Math.max(B3.ratings.MIN, Math.min(B3.ratings.MAX, x))); }
+  function avg() { return B3.ratings.AVG; }
   function pickW(rng, table) {
     const keys = Object.keys(table);
     return keys[rng.weighted(keys.map((k) => table[k]))];
@@ -154,7 +168,7 @@
     return 21 + rng.weighted(GEN.ages[tier === 'reserve' ? 'reserve' : 'major']);
   }
 
-  // The league's average fade, given back to everyone (so the mean stays 60).
+  // The league's average fade, given back to everyone (so the mean stays AVG).
   function fadeOf(age) { return Math.max(0, age - GEN.fade.from); }
   function meanFade() {
     const w = GEN.ages.major;
@@ -186,24 +200,12 @@
     return { tier: tier, level: (opts.level !== undefined ? opts.level : 0) + GEN.level[tier] };
   }
 
-  function style(rng, words) { return words[rng.weighted(GEN.tendency)]; }
-
-  // The standard normal's distribution function (Abramowitz and Stegun 7.1.26, error under 2e-7).
-  function phi(x) {
-    const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2);
-    const e = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * Math.exp(-x * x / 2);
-    return x >= 0 ? 1 - e / 2 : e / 2;
-  }
-  // Aggressiveness (Session 33): Aggressive when a hidden normal, -aggLean x his Discipline's draw plus the rest, is above its upper
-  // quartile, Patient below the lower, from one uniform draw (as the plain 1 : 2 : 1 pick, which this is at aggLean 0).
-  const Q = 0.6744897502;
+  // A continuous tendency (R2.0b): AVG + sd x z, on the scale (B3.ratings.bucket reads today's three buckets from it).
+  function tend(z) { return clip(avg() + GEN.sd * z); }
+  // Aggressiveness (Session 33; continuous from R2.0b): leans on the hitter's Discipline draw by -aggLean (0: independent).
   function aggOf(rng, zd) {
     const a = GEN.aggLean;
-    if (!a) return style(rng, ['Patient', 'Balanced', 'Aggressive']);
-    const s = Math.sqrt(1 - a * a), lo = phi((-Q + a * zd) / s), hi = 1 - phi((Q + a * zd) / s);
-    // The quartile cut is for GEN.tendency's 1 : 2 : 1 mix; at that mix and aggLean 0 it picks exactly as style() does.
-    const u = rng.next();
-    return u < lo ? 'Patient' : u >= 1 - hi ? 'Aggressive' : 'Balanced';
+    return tend(-a * zd + Math.sqrt(1 - a * a) * rng.normal(0, 1));
   }
 
   // The Cholesky factor of the hitting ratings' correlations (GEN.hitLinks, in HIT's order), kept until the links change.
@@ -245,20 +247,21 @@
     const z0 = HIT.map(() => rng.normal(0, 1)), Lh = hitFactor(), z = {};
     HIT.forEach((k, i) => { let x = 0; for (let j = 0; j <= i; j++) x += Lh[i][j] * z0[j]; z[k] = x; });
     const r = {};
-    for (const k of HIT) r[k] = 60 + level + GEN.sd * z[k];
-    r.rawPower = 60 + level + GEN.posPower[pos] + within(GEN.posPower) * z.rawPower;
+    const A = avg();
+    for (const k of HIT) r[k] = A + level + GEN.sd * z[k];
+    r.rawPower = A + level + GEN.posPower[pos] + within(GEN.posPower) * z.rawPower;
     // Defense and running: graded against his position, so they don't lean (but a designated hitter fields poorly); Speed
     // leans by position and fades with age.
     const half = level / 2, dh = pos === 'DH' ? GEN.dhDefense : 0;
-    r.range = 60 + half + dh + GEN.sd * rng.normal(0, 1);
-    r.hands = 60 + half + dh + GEN.sd * rng.normal(0, 1);
-    r.arm = 60 + half + dh + GEN.sd * rng.normal(0, 1);
-    if (pos === 'C') r.framing = 60 + half + GEN.sd * rng.normal(0, 1);
-    r.speed = 60 + half + GEN.posSpeed[pos] + GEN.fade.speed * (meanFade() - fadeOf(p.age)) + within(GEN.posSpeed) * rng.normal(0, 1);
-    r.baserunning = 60 + half + GEN.sd * rng.normal(0, 1);
+    r.range = A + half + dh + GEN.sd * rng.normal(0, 1);
+    r.hands = A + half + dh + GEN.sd * rng.normal(0, 1);
+    r.arm = A + half + dh + GEN.sd * rng.normal(0, 1);
+    if (pos === 'C') r.framing = A + half + GEN.sd * rng.normal(0, 1);
+    r.speed = A + half + GEN.posSpeed[pos] + GEN.fade.speed * (meanFade() - fadeOf(p.age)) + within(GEN.posSpeed) * rng.normal(0, 1);
+    r.baserunning = A + half + GEN.sd * rng.normal(0, 1);
     p.ratings = {};
     for (const k in r) p.ratings[k] = clip(r[k]);
-    p.tendencies = { aggressiveness: aggOf(rng, z.discipline), swingPath: style(rng, ['Ground-ball', 'Level', 'Lift']) };
+    p.tendencies = { aggressiveness: aggOf(rng, z.discipline), swingPath: tend(rng.normal(0, 1)) };
     // Infield and outfield both: an infielder can also play left field (center for a middle infielder), an outfielder
     // second or third base.
     if (pos !== 'C' && pos !== 'DH' && rng.next() < GEN.cross[tier]) {
@@ -295,9 +298,9 @@
     p.throws = rng.next() < GEN.pitcherL ? 'L' : 'R';
     p.bats = rng.next() < 0.85 ? p.throws : (p.throws === 'L' ? 'R' : 'L');
     p.pitches = arsenalOf(rng, role, p.throws);
-    // Velocity, Command, Deception and a grade per pitch: independent normals, Command against the stuff (his Velocity and
-    // grades together).
-    const keys = ['velocity', 'command', 'deception'].concat(p.pitches.map((t) => 'g:' + t));
+    // Velocity, Command and a Mastery per pitch: independent normals, Command against the stuff (his Velocity and Mastery
+    // together). (Deception, drawn here until R2.0b, is retired.)
+    const keys = ['velocity', 'command'].concat(p.pitches.map((t) => 'g:' + t));
     const z = {};
     for (const k of keys) z[k] = rng.normal(0, 1);
     const vg = GEN.veloGrades;
@@ -308,37 +311,30 @@
     const zs = stuff.reduce((t, k) => t + z[k], 0) / Math.sqrt(1 + m + 2 * m * vg + m * (m - 1) * vg * vg);
     z.command = GEN.stuffCommand * zs + Math.sqrt(1 - GEN.stuffCommand * GEN.stuffCommand) * z.command;
     const rp = role !== 'SP';
-    const v = {};
+    const v = {}, A = avg();
     const gOff = GEN.roleGrades ? GEN.roleGrades[rp ? 'RP' : 'SP'] : 0;
-    for (const k of keys) v[k] = clip(60 + level + (k.startsWith('g:') ? gOff : 0) + GEN.sd * (k.startsWith('g:') ? GEN.gradeSd[k.slice(2)] || 1 : 1) * z[k]);
-    v.velocity = clip(60 + level + (rp ? GEN.relieverVelocity : 0) + GEN.fade.velocity * (meanFade() - fadeOf(p.age)) + GEN.sd * z.velocity);
+    for (const k of keys) v[k] = clip(A + level + (k.startsWith('g:') ? gOff : 0) + GEN.sd * (k.startsWith('g:') ? GEN.masterySd[k.slice(2)] || 1 : 1) * z[k]);
+    v.velocity = clip(A + level + (rp ? GEN.relieverVelocity : 0) + GEN.fade.velocity * (meanFade() - fadeOf(p.age)) + GEN.sd * z.velocity);
     const cOff = GEN.roleCommand ? GEN.roleCommand[rp ? 'RP' : 'SP'] : 0;
-    v.command = clip(60 + level + cOff + GEN.sd * z.command);
+    v.command = clip(A + level + cOff + GEN.sd * z.command);
     const st = GEN.stamina[role === 'SP' ? 'SP' : role === 'LR' ? 'LR' : 'RP'];
-    p.ratings = { velocity: v.velocity, command: v.command, deception: v.deception,
+    p.ratings = { velocity: v.velocity, command: v.command,
       stamina: Math.round(Math.max(st[2], Math.min(st[3], rng.normal(st[0], st[1])))) };
     // Shapes: his own tilt shared by his pitches, plus each pitch's own.
     const own = rng.normal(0, 1);
     p.arsenal = {};
     for (const t of p.pitches) {
       const zz = Math.sqrt(GEN.shapeOwn) * own + Math.sqrt(1 - GEN.shapeOwn) * rng.normal(0, 1);
-      p.arsenal[t] = { grade: v['g:' + t], shape: Math.round(Math.max(-1, Math.min(1, GEN.shapeSd * zz)) * 10) / 10 };
+      p.arsenal[t] = { mastery: v['g:' + t], shape: Math.round(Math.max(-1, Math.min(1, GEN.shapeSd * zz)) * 10) / 10 };
     }
-    // Aim: pitchers whose stuff gets chases (Deception and grades) lean Nibbler, and from Session 34 (step 2.1e item 1b, owner's
-    // choice) so do pitchers with good Command; cut at the quartiles (1 : 2 : 1). The noise's share allows for Command leaning
-    // against the grades (stuffCommand), so the lean stays a standard normal.
-    const zc = [(v.deception - 60 - level) / GEN.sd].concat(p.pitches.map((t) => (v['g:' + t] - 60 - level - gOff) / GEN.sd));
-    const chase = zc.reduce((a, b) => a + b, 0) / Math.sqrt(zc.length);
-    const la = GEN.aimLean, lc = GEN.commandLean || 0;
-    // rho: the chase-getters' lean with his Command's draw (each grade's with his stuff, x stuffCommand, over the chase sum's size).
-    const rho = m * GEN.stuffCommand * (1 + vg + (m - 1) * vg * vg) / (Math.sqrt(1 + m + 2 * m * vg + m * (m - 1) * vg * vg) * Math.sqrt(m + 1));
-    const lean = la * chase + lc * (v.command - 60 - level - cOff) / GEN.sd;
-    const za = -lean + Math.sqrt(Math.max(0, 1 - la * la - lc * lc - 2 * la * lc * rho)) * rng.normal(0, 1);
-    p.tendencies = { aim: za < -0.674 ? 'Nibbler' : za > 0.674 ? 'Attacker' : 'Balanced' };
     p.potential = potentialOf(rng, p.age);
     // His change-up's speed gap under his fastball, mph (Session 34, step 2.1e item 8, owner's choice: a change-up works better the
     // slower it is than his fastball): drawn last, so his other draws stay as before.
     if (p.arsenal.CH && GEN.chGap) p.arsenal.CH.gap = Math.round(Math.max(GEN.chGap[2], Math.min(GEN.chGap[3], rng.normal(GEN.chGap[0], GEN.chGap[1]))) * 10) / 10;
+    // The new keys without a hook yet (R2.0b), drawn last: Spin, Extension, Craftiness; Arm Slot and Zone Intent (hidden).
+    for (const k of GEN.inert) p.ratings[k] = tend(rng.normal(0, 1));
+    p.tendencies = {};
+    for (const k of GEN.pitcherTend) p.tendencies[k] = tend(rng.normal(0, 1));
     return p;
   }
 

@@ -1,8 +1,8 @@
 // Plate discipline by pitch group, zone and count, against MLB 2024 (step 1.5 task 4, Session 12).
 // Usage: node tools/plate.js [games=400] [rating=level,...] ... [--pitcher] [--tweak=file.js] [--seed=1]
-//   Each condition moves one side's hitters (or pitchers, --pitcher) to the given ratings, everyone else at 60, Balanced;
-//   "tend=aggressiveness:Aggressive" sets a tendency, "grades=80" every pitch grade. With no condition: average teams.
-//   node tools/plate.js 400 recognition=40 recognition=80
+//   Each condition moves one side's hitters (or pitchers, --pitcher) to the given ratings, everyone else at 50, Balanced;
+//   "tend=aggressiveness:65" sets a tendency (1-99 from R2.0b), "mastery=80" every pitch's Mastery. With no condition: average teams.
+//   node tools/plate.js 400 vision=40 vision=80
 // For each condition it prints swing, whiff and foul % for fastballs (FF, SI, FC) and off-speed pitches (SL, CU, CH, FS)
 // in and out of the zone, the mix and zone shares, the same by count (before two strikes, two strikes), the swings on
 // pitches the hitter read and didn't read (B3.pitch.throw's read), and K% (with the share looking), BB%, runs and pitches
@@ -52,7 +52,7 @@ function parse(argv) {
     const r = {};
     for (const kv of s.split(',')) {
       const [k, v] = kv.split('=');
-      if (k === 'tend') { const [tk, tv] = v.split(':'); r.tend = Object.assign(r.tend || {}, { [tk]: tv }); } else r[k] = +v;
+      if (k === 'tend') { const [tk, tv] = v.split(':'); r.tend = Object.assign(r.tend || {}, { [tk]: +tv }); } else r[k] = +v;
     }
     return { label: s, r: r };
   });
@@ -86,7 +86,7 @@ function run(B3, job) {
       if ((p.pitches ? 'pitcher' : 'hitter') !== job.kind) continue;
       for (const k in job.r) {
         if (k === 'tend') Object.assign(p.tendencies, job.r.tend);
-        else if (k === 'grades') for (const ty in p.arsenal) p.arsenal[ty].grade = job.r[k];
+        else if (k === 'mastery') for (const ty in p.arsenal) p.arsenal[ty].mastery = job.r[k];
         else p.ratings[k] = job.r[k];
       }
     }

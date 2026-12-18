@@ -2,6 +2,7 @@
 // league with B3.season and checks that everything adds up, then prints its realism against DESIGN.md sections 7 and 8.
 // Prints "all checks passed" or the problems (exit 1).
 // Usage: node tools/seasontest.js [--seed=1] [--user=NYB] [--save=file.json] (writes { league seed, season } for tools)
+//        [--json=FILE] (R2.3x: writes the league line, tools/lib/leagueline.js, for tools/driftcheck.js)
 //        [--mine] (step 3.3: your team, the first if no --user, has all three Auto-manage parts yours from Opening Day, with
 //        its card against left-handers in another order)
 //
@@ -21,7 +22,7 @@ const { loadCore } = require('./lib/load');
 function args() {
   const a = process.argv.slice(2);
   const opt = (k, d) => { const x = a.find((s) => s.startsWith('--' + k + '=')); return x ? x.slice(k.length + 3) : d; };
-  return { seed: opt('seed', '1'), user: opt('user', null), save: opt('save', null), mine: a.indexOf('--mine') >= 0 };
+  return { seed: opt('seed', '1'), user: opt('user', null), save: opt('save', null), json: opt('json', null), mine: a.indexOf('--mine') >= 0 };
 }
 
 function main() {
@@ -58,9 +59,11 @@ function main() {
     }
     return r;
   };
+  const LL = o.json ? require('./lib/leagueline') : null, watch = LL ? LL.watch(B3) : null;
   const t1 = Date.now();
   B3.season.sim(L, S);
   const ms = Date.now() - t1;
+  if (watch) watch.stop();
   B3.staff.afterGame = afterGame; B3.staff.startDay = startDay;
   staffChecks(B3, L, S, games, bad);
   const K = B3.season.KEYS;
@@ -128,10 +131,11 @@ function main() {
   // Plain data.
   const json = JSON.stringify(S);
   if (JSON.stringify(JSON.parse(json)) !== json) bad('the season is not plain data');
-  if (ms > 60000) bad('a season took ' + (ms / 1000).toFixed(1) + ' s (the cap is 60 s)');
+  if (ms > 90000) bad('a season took ' + (ms / 1000).toFixed(1) + ' s (the cap is 90 s, owner\'s choice, Dec 12)');
 
   report(B3, L, S, ms, tBuild, json.length, played);
   if (o.save) fs.writeFileSync(o.save, JSON.stringify({ seed: o.seed, season: S }));
+  if (LL) fs.writeFileSync(o.json, JSON.stringify({ tool: 'seasontest', seed: o.seed, line: LL.line(B3, L, S, watch, ms, json.length) }, null, 1) + '\n');
   if (problems.length) {
     console.log('\n' + problems.length + ' problem(s):');
     for (const p of problems.slice(0, 40)) console.log('  ' + p);

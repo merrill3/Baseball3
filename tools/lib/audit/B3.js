@@ -381,4 +381,4 @@ const TEXT = (R) => { const e = R.eff['2025'].out, a = R.acr['2025'].m, t = R.ts
 - The engine logs no miss distance or contact depth, so those rows are MLB only.
 - The engine cache's manifest hash differs from B1's (683d… against 0f01…) only because the export records the commit; its league totals equal A5's (20,857 runs for seed 7).
 - Size: \`B3.js\` about 400 lines, about 120 of them this brief; past the packets' 300 lines by the prose, as B1. No hook in \`tools/audit.js\` was needed (its \`run\` already loads \`tools/lib/audit/B3.js\`).`; };
-module.exports = { run, within, pooled };
+module.exports = { run, within, pooled, season, effort, twoStrike, across }; // the last four: tools/batladder.js (R2.2a)

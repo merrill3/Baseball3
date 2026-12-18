@@ -74,7 +74,8 @@ module.exports = (t) => {
     const c = { ev: 100, la: 28, sp: 0 };
     const deep = { fence: [[-45, 600], [45, 600]], wall: 8 };
     const sea = B3.ball.flight(c, Object.assign({}, deep, { elevation: 0 })), nm = B3.ball.flight(c, Object.assign({}, deep, { elevation: 5310 }));
-    assert.ok(nm.land.r > sea.land.r + 3, 'thin air carries: ' + nm.land.r.toFixed(1) + ' against ' + sea.land.r.toFixed(1));
+    // (R2.1d: BALL.air.k 0.2 -> 0.08, as the pitches' lost break now carries most of the thin-air park's runs: about 3 ft, was 7.)
+    assert.ok(nm.land.r > sea.land.r + 2, 'thin air carries: ' + nm.land.r.toFixed(1) + ' against ' + sea.land.r.toFixed(1));
     // A game takes the home park.
     const L = B3.league.create(2, { schedule: false });
     const g = B3.game.create({ away: B3.league.gameTeam(L.teams[0], 0), home: B3.league.gameTeam(L.teams[1], 0), park: L.teams[1].park, rng: B3.rng.create('p') });

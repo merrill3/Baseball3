@@ -18,13 +18,13 @@
 //   *where* inches between the bat's center and the ball's center at contact (above 0 the bat is over the
 //           ball). Its spread comes from Contact, the pitch type's bite and how far from the middle the
 //           pitch is; its mean from movement the hitter doesn't read (Recognition against Deception and
-//           the pitch's grade). Past the bat's radius it is a whiff, near it a foul; otherwise it sets the
+//           the pitch's move, its movement against its type's norm). Past the bat's radius it is a whiff, near it a foul; otherwise it sets the
 //           launch angle (over the ball is a ground ball) and costs exit speed.
 // Your own batting is timing only: the UI gives the *when*, and your hitter's ratings roll the *where*.
 //
 // Deeper in games (Session 17, the owner's Session 16 choices; sizes Claude's defaults, PITCH.fade and PITCH.familiar):
 //   the fade      from the first pitch a pitcher slowly loses ground, at a pace set by his Stamina and steeper past it: he
-//                 plays as if his Velocity, Command and every pitch grade were a few points lower (the same for every role)
+//                 plays as if his Velocity, Command and every pitch's Mastery were a few points lower (the same for every role)
 //   familiarity   each time a hitter has already faced this pitcher in the game, he reads and times him a little better: he
 //                 plays as if his Recognition and Timing were a few points higher (the same for every pitcher)
 //
@@ -67,19 +67,24 @@
     return { unread: Math.pow(F.unread, pts), timingSd: Math.pow(F.timingSd, pts), square: Math.pow(F.square, pts) };
   }
 
-  // Flight time in ms from release to the ideal contact point, for a release speed in mph.
-  function flightMs(speed) {
+  // Flight time in ms from release to the ideal contact point, for a release speed in mph and his extension in feet (R2.1b: the
+  // release is 60.5 ft less his extension; without one, MLB's median, B3.tune.PIT.ext).
+  function flightMs(speed, ext) {
     const P = T().PITCH;
-    return 1000 * (P.releaseFt - P.contactFt) / (speed * P.avgSpeedShare * MPH);
+    return 1000 * (60.5 - (ext === undefined ? T().PIT.ext : ext) - P.contactFt) / (speed * P.avgSpeedShare * MPH);
   }
 
-  // The fastball this pitcher throws now, mph (what a hitter times by default), for his fade in points.
-  function fastball(p, d) { return p.pit.velo - T().PITCH.fade.velo * (d || 0); }
+  // The fastball this pitcher throws now, mph (what a hitter times by default): his Velocity's, plus his speed today (R2.1b,
+  // drawn at his first pitch of the game, PITCH.daySd), less his fade in points.
+  function fastball(w, d) { return w.p.pit.velo + (w.live && w.live.day ? w.live.day : 0) - T().PITCH.fade.velo * (d || 0); }
+
+  // The share of release speed this hitter feels from this pitcher (R2.1b: perceived speed, his extension; B3.tune.releaseOf).
+  function feel(w) { return w.p.pit.perc === undefined ? 1 : w.p.pit.perc; }
 
   function throwPitch(g, a) {
     const r = g.rng, P = T().PITCH, w = who(g);
     const type = B3.data.PITCH[a.type];
-    // His fade wears down all three (the owner's choice, Session 16): speed, Command's scatter and the pitch's grade.
+    // His fade wears down all three (the owner's choice, Session 16): speed, Command's scatter and the pitch's movement (its grade until R2.1c).
     const d = fade(w.p, w.live);
     let sd = w.p.pit.commandSd * Math.exp(P.fade.command * d);
     // Now and then a wild pitcher badly misses his spot (Session 34): the chance grows with how much wider his scatter is than average.
@@ -88,19 +93,81 @@
     const x = a.x + r.normal(0, sd), z = a.z + r.normal(0, sd);
     // A change-up with its own speed gap (Session 34) comes in that many mph under his fastball; other pitches at their type's share.
     const gap = w.p.pit.gaps ? w.p.pit.gaps[a.type] : undefined;
-    const speed = Math.round(((gap === undefined ? fastball(w.p, d) * type.v : fastball(w.p, d) - gap) + r.normal(0, P.speedSd)) * 10) / 10;
-    const rated = w.p.pit.grades[a.type] === undefined ? 1 : w.p.pit.grades[a.type];
-    const grade = Math.max(T().RATE.grade.min, rated - P.fade.grade * (T().TYPE[a.type].gradeStep || 1) * d); // per type (Session 30)
+    // R2.1c: the type's own speed for him (MOVE.speedSd, a fixed offset from his id: the league's slider and curve speeds spread).
+    const own = w.p.pit.resid ? w.p.pit.resid[a.type] : undefined;
+    const spd = own && T().MOVE.speedSd[a.type] ? T().MOVE.speedSd[a.type] * own.spd : 0;
+    const speed = Math.round(((gap === undefined ? fastball(w, d) * type.v : fastball(w, d) - gap) + spd + r.normal(0, P.speedSd)) * 10) / 10;
+    // The movement (R2.1c): q0 inches against the type's norm from the ratings (Mastery's and Spin's, less the fade's).
+    // R2.1d: the hooks read the break as thrown against the type's norm (B3.tune.moveHook): Spin, Mastery, his own draws and the air.
+    const q0 = (w.p.pit.q[a.type] || 0) - P.fade.mastery * T().moveType(a.type).step * d;
+    // R2.1f: this throw's own break scatter (B3.tune.MOVE.scatter, tightened by his Mastery: pit.scat), the hung pitch and the sharp one.
+    const sc = scatter(r, a.type, w.p.pit.scat ? w.p.pit.scat[a.type] : undefined);
+    const br = breakOf(g, w, a.type, speed, q0, d, own, sc);
+    const q = br.q, move = T().moveOf(a.type, q);
     const mirror = w.throws === 'L' ? -1 : 1;
     // Does the hitter pick this pitch up? (step 1.5 task 4: one read per pitch, his read share being the chance.) The same
     // read sets his swing choice (look), his timing (cpuTiming) and where his bat goes (expect), so a breaking ball he chases
     // because he took it for a fastball is the one he misses.
-    const read = r.chance(readChance(w, grade));
+    const read = r.chance(readChance(w, move));
+    // The approach angles (R2.1d): as thrown, and the type's norm's at this speed and spot (what the hitter expects; dvaa above 0: flatter).
+    const ap = approach(speed, w.p.pit.ext, w.p.pit.relZ, -mirror * w.p.pit.relX, x, z, br.ivb, -mirror * br.hb);
+    const nr = normRelease(), nb = T().MOVE.model[a.type] ? T().moveModel(a.type, speed, nr.armAngle, nr.ext) : [0, 0];
+    const an = approach(speed, nr.ext, nr.relZ, -mirror * nr.relX, x, z, nb[0], -mirror * nb[1]);
     return {
       type: a.type, speed: speed, x: x, z: z, zone: B3.data.inZone(x, z),
-      ms: Math.round(flightMs(speed)),
-      hx: mirror * type.hx * grade, vz: type.vz * grade, // movement as thrown, inches
-      grade: grade, shape: w.p.pit.shapes[a.type] || 0, throws: w.throws, fade: d, read: read
+      ms: Math.round(flightMs(speed, w.p.pit.ext)),
+      // Movement as thrown (R2.1c): induced vertical break up and horizontal break, inches (hx minus to his arm side for a
+      // right-hander, as seen from the catcher), rpm and spin efficiency; q and move as the hooks read them.
+      hx: -mirror * br.hb, vz: br.ivb, rpm: br.rpm, eff: br.eff, q: q,
+      move: move, shape: w.p.pit.shapes[a.type] || 0, throws: w.throws, fade: d, read: read,
+      // Approach angles (R2.1d), degrees: vaa below 0 (downward), haa toward his glove side + (flipped for a left-hander, as
+      // Statcast's); dvaa the vaa against his type's norm's at this speed and spot (above 0: flatter).
+      vaa: ap.vaa, haa: mirror * ap.haa, dvaa: ap.vaa - an.vaa,
+      // The release (R2.1b): extension ft, height ft, side ft to the catcher's right (a right-hander's arm side is minus x).
+      ext: w.p.pit.ext, rz: w.p.pit.relZ, rx: -mirror * w.p.pit.relX
+    };
+  }
+
+  // The approach angles (R2.1d), degrees, at the plate's front: from the release (ext ft, rz up, rx catcher's right), to where the
+  // pitch crosses (x, z), its induced break (ivb up, hx catcher's right, inches) built over PITCH.approach.breakFt feet and gravity
+  // over the flight, at the flight's mean speed (PITCH.avgSpeedShare) and its end speed for the forward part. { vaa, haa }.
+  function approach(speed, ext, rz, rx, x, z, ivb, hx) {
+    const P = T().PITCH, A = P.approach, e = ext === undefined ? T().PIT.ext : ext;
+    const D = 60.5 - e - A.frontFt, v0 = speed * MPH, t = D / (v0 * P.avgSpeedShare), vy = v0 * (2 * P.avgSpeedShare - 1);
+    const tb = t * Math.min(1, (A.breakFt - A.frontFt) / D);
+    const az = -A.g + 2 * (ivb / 12) / (tb * tb), ax = 2 * (hx / 12) / (tb * tb);
+    const vz = (z - (rz === undefined ? 0 : rz)) / t + 0.5 * az * t, vx = (x - (rx || 0)) / t + 0.5 * ax * t;
+    return { vaa: Math.atan(vz / vy) * 180 / Math.PI, haa: Math.atan(vx / vy) * 180 / Math.PI };
+  }
+  let normRel = null;
+  function normRelease() { return normRel || (normRel = T().releaseOf(50, 50, 0)); } // MLB's median extension and arm angle
+
+  // A throw's own break scatter (R2.1f, B3.tune.MOVE.scatter): { v, h } inches, a correlated normal pair x his Mastery's multiplier
+  // m (B3.tune.scatterOf); null (and no draw) for a type without one or a pitcher without the multiplier (the bridge's norm).
+  function scatter(r, type, m) {
+    const S = T().MOVE.scatter[type];
+    if (!S || m === undefined) return null;
+    const z1 = r.normal(0, 1), z2 = r.normal(0, 1);
+    return { v: m * S.v * z1, h: m * S.h * (S.r * z1 + Math.sqrt(1 - S.r * S.r) * z2) };
+  }
+
+  // A pitch's break and spin as thrown (R2.1c, B3.tune.MOVE): its type's model at this speed and his arm angle and extension,
+  // Spin's share of the type's break, Mastery's inches (q less Spin's part) on the quality line, his own draws (R2.1f: his own spin
+  // efficiency's part with them, B3.tune.effBreak), this throw's scatter sc ({ v, h } inches, optional: none is his usual pitch),
+  // and the park's air. { ivb, hb (inches to his arm side), rpm, eff (his own, R2.1f), q (R2.1d: the thrown break against the
+  // type's norm on its line, what the hooks read; B3.tune.moveHook) }. Draws nothing.
+  function breakOf(g, w, type, speed, q, d, own, sc) {
+    const M = T().MOVE, K = T().moveType(type), pit = w.p.pit;
+    if (!M.model[type]) return { ivb: 0, hb: 0, rpm: 0, eff: 0, q: q };
+    const b = T().moveModel(type, speed, pit.armAngle, pit.ext), o = own || { v: 0, h: 0, s: 0 };
+    const sp = K.spinRel * (pit.spin || 0), qm = q - K.spinQ * (pit.spin || 0), air = T().airBreak(g.park ? g.park.elevation : undefined);
+    const e = T().effBreak(type, o), s = sc || { v: 0, h: 0 };
+    return {
+      ivb: air * (b[0] * (1 + sp) + qm * K.dv + K.ev * (o.v || 0) + e[0] + s.v),
+      hb: air * (b[1] * (1 + sp) + qm * K.dh + K.eh * (o.h || 0) + e[1] + s.h),
+      rpm: Math.max(M.rpmFloor || 0, b[2] * (1 + sp) + K.es * (o.s || 0) - M.fadeSpin * d), // R2.2s: MOVE.rpmFloor
+      eff: T().effOf(type, o),
+      q: T().moveHook(type, b, qm, sp, o, air, sc)
     };
   }
 
@@ -125,27 +192,27 @@
     };
   }
 
-  // The chance he picks up a pitch of this grade (the movement multiplier, 1 average). A better pitch is harder to pick up
-  // (Session 13, step 1.5 task 4): the share he doesn't read grows by PITCH.gradeHide of itself per 1 of grade (a straight
-  // line, so a population of mixed grades averages out about as an average grade does).
-  function readChance(w, grade) {
-    const g = grade === undefined ? 1 : grade;
-    return clamp(1 - (1 - readOf(w).rec) * Math.max(0, 1 + T().PITCH.gradeHide * (g - 1)), 0, 0.98);
+  // The chance he picks up a pitch of this move (its movement against its type's norm, 1 at the norm; R2.1c, was the grade). A
+  // better pitch is harder to pick up (Session 13, step 1.5 task 4): the share he doesn't read grows by PITCH.moveHide of itself
+  // per 1 of move (a straight line, so a population of mixed pitches averages out about as an average one does).
+  function readChance(w, move) {
+    const g = move === undefined ? 1 : move;
+    return clamp(1 - (1 - readOf(w).rec) * Math.max(0, 1 + T().PITCH.moveHide * (g - 1)), 0, 0.98);
   }
 
-  // How far an unread pitch of this grade fools him, against an average one: 1 + PITCH.gradeSurprise x (grade - 1), at
+  // How far an unread pitch of this move fools him, against an average one: 1 + PITCH.moveSurprise x (move - 1), at
   // least 0 (Session 13: a straight line through average; step 1.4 had it in step with the grade below average, a flat
   // slider hanging, and no more than average above it). It scales both errors an unread pitch brings: where the bat goes
-  // (expect), the timing of a change-up or splitter (cpuTiming, TYPE.foolTime), and how much harder it is to hit off the plate (chaseGrade).
-  function fool(grade) {
-    const g = grade === undefined ? 1 : grade;
-    return Math.max(0, 1 + T().PITCH.gradeSurprise * (g - 1));
+  // (expect), the timing of a change-up or splitter (cpuTiming, TYPE.foolTime), and how much harder it is to hit off the plate (chaseMove).
+  function fool(move) {
+    const g = move === undefined ? 1 : move;
+    return Math.max(0, 1 + T().PITCH.moveSurprise * (g - 1));
   }
 
   // How much of this pitch he misses reading: 1 if he didn't pick it up (he takes it for a fastball), 0 if he did. A pitch
   // without a read (a test's hand-made pitch) counts as his average: the share he doesn't read.
   function unread(w, pitch) {
-    return pitch.read === undefined ? 1 - readChance(w, pitch.grade) : pitch.read ? 0 : 1;
+    return pitch.read === undefined ? 1 - readChance(w, pitch.move) : pitch.read ? 0 : 1;
   }
 
   // The *where* error's mean and spread for this pitch, in inches (above 0: the bat passes over the ball).
@@ -154,22 +221,24 @@
     const read = readOf(w);
     // A pitch he doesn't read he expects to move like a fastball. The pitch's real movement against that is the
     // surprise; only its vertical part moves the bat's height.
-    // The surprise is the type's own movement (step 1.4: not the grade's extra, which would only move the
-    // launch angle; the grade acts through the bite below and through how the pitch looks, B3.pitch.look).
+    // The surprise is the type's own movement (step 1.4: not the move's extra, which would only move the
+    // launch angle; the move acts through the bite below and through how the pitch looks, B3.pitch.look).
     const type = B3.data.PITCH[pitch.type], ff = B3.data.PITCH.FF;
     // A change-up's speed gap (Session 34, step 2.1e item 8): the slower it comes in under his fastball, the farther it drops below
     // where he expected one, TYPE.gapDrop inches a mph of gap beyond the type's usual (its share of an average fastball).
-    const gd = kind.gapDrop ? kind.gapDrop * (fastball(w.p, pitch.fade) - pitch.speed - (1 - type.v) * T().PIT.velo) : 0;
+    const gd = kind.gapDrop ? kind.gapDrop * (fastball(w, pitch.fade) - pitch.speed - (1 - type.v) * T().PIT.velo) : 0;
     const surprise = unread(w, pitch) * (ff.vz - type.vz + gd); // above 0: the ball ends lower than he thought, so the bat is over it
-    const mean = kind.surprise * surprise * fool(pitch.grade);
-    // Spread: Contact, the type's bite (grade makes it bigger), and distance from the middle of the zone.
+    // The approach angle (R2.1d, SWING.vaa): a fastball flatter than its norm's ends above his bat (additive, X3).
+    const V = S.vaa, va = V && V.types[pitch.type] && pitch.dvaa ? -V.in * pitch.dvaa : 0;
+    const mean = kind.surprise * surprise * fool(pitch.move) + va;
+    // Spread: Contact, the type's bite (move makes it bigger), and distance from the middle of the zone.
     const edge = B3.data.zoneEdge(pitch.x, pitch.z);
-    // Off the plate an off-speed pitch keeps breaking away from the bat (TYPE.chase); from Session 13 the grade scales
-    // that extra (fool: a better pitch breaks away more, a flat one hangs) when S.chaseGrade is on.
+    // Off the plate an off-speed pitch keeps breaking away from the bat (TYPE.chase); from Session 13 the move (the grade until R2.1c) scales
+    // that extra (fool: a better pitch breaks away more, a flat one hangs) when S.chaseMove is on.
     const ch = kind.chase === undefined ? 1 : kind.chase;
-    const chase = S.chaseGrade && ch > 1 ? 1 + (ch - 1) * fool(pitch.grade) : ch;
+    const chase = S.chaseMove && ch > 1 ? 1 + (ch - 1) * fool(pitch.move) : ch;
     const loc = S.edgeSd * Math.max(0, edge + S.edgeFrom) + S.chaseSd * chase * Math.max(0, edge);
-    const bite = kind.bite * pitch.grade * (kind.breaking ? w.b.bat.breakRead : 1); // Recognition tracks the break (Session 12)
+    const bite = kind.bite * pitch.move * (kind.breaking ? w.b.bat.breakRead : 1); // Recognition tracks the break (Session 12)
     // The shape's counterweight (step 1.4, owner's choice: a value-neutral tilt): a ground-ball shape is
     // easier to square up, a fly-ball shape harder (SWING.shapeSd per unit of shape).
     const s = (pitch.shape || 0) / T().RATE.shape;
@@ -184,19 +253,28 @@
     const sp = w.b.bat.swingPath || 0;
     const path = 1 + (sp < 0 ? S.pathSd[0] : S.pathSd[1]) * sp;
     // A harder thrower's pitches are harder to put the bat on (Session 13: Velocity brings whiffs, not weak contact): the whole
-    // spread grows as (his fastball today / an average fastball, PIT.velo)^SWING.veloSd, his off-speed pitches too.
-    const velo = Math.pow(fastball(w.p, pitch.fade) / T().PIT.velo, S.veloSd);
+    // spread grows as (his fastball today / an average fastball, PIT.velo)^SWING.veloSd, his off-speed pitches too. R2.1b: his
+    // fastball as the hitter feels it (perceived: his extension).
+    // His speed today over his usual (PITCH.daySd's draw) counts a little more (R2.1b, G-SEP: the speed gap a hitter is set
+    // for, MLB's secondaries +1.7 whiff points a mph of the day's fastball): x exp(SWING.todaySd x mph).
+    const today = w.live && w.live.day ? Math.exp(S.todaySd * w.live.day) : 1;
+    const velo = Math.pow(fastball(w, pitch.fade) * feel(w) / T().PIT.velo, S.veloSd) * today;
     // A better four-seamer or sinker is harder to put the bat on (Session 19: its ride or sink beats the bat, so MLB's four-seam
-    // whiffs spread far more than velocity explains): the whole spread x its grade^TYPE.gradeSd; a flat one is easier.
+    // whiffs spread far more than velocity explains): the whole spread x its move^TYPE.moveSd; a flat one is easier.
     // [below average, above average]: an elite fastball stands out more than a flat one falls behind (MLB's four-seam whiffs
     // spread further above the median than below it).
-    const gr = pitch.grade === undefined ? 1 : pitch.grade;
-    const life = kind.gradeSd ? Math.pow(gr, kind.gradeSd[gr < 1 ? 0 : 1]) : 1;
+    const gr = pitch.move === undefined ? 1 : pitch.move;
+    const life = kind.moveSd ? Math.pow(gr, kind.moveSd[gr < 1 ? 0 : 1]) : 1;
     // Session 33 (step 2.1d item 2, owner's choice: Contact's parts split up): an off-speed pitch's late break is tracked by
     // Recognition (bat.track), not Contact; Contact keeps the location part and the fastballs' bite.
     const mb = kind.breaking ? w.b.bat.track : m;
-    const sd = velo * life * cost * tilt * path * Math.sqrt(read.contactSd * read.contactSd + m * m * loc * loc + mb * mb * bite * bite);
-    return { mean: mean, sd: sd, rec: read.rec, bats: w.bats };
+    const sdOf = (cs, mm, mbb) => velo * life * cost * tilt * path * Math.sqrt(cs * cs + mm * mm * loc * loc + mbb * mbb * bite * bite);
+    const sd = sdOf(read.contactSd, m, mb);
+    // R2.2s (plan check item 1): the same swing with his Contact at 50, for the quality offset (resolve): both of Contact's terms swapped
+    // (his own spread, read.contactSd with the platoon factor kept, and m), every other part of the spread kept (velocity, life, bite,
+    // location, the bat-speed cost, Vision's track). A Contact-50 hitter's is his own (sd50 === sd, so the map short-circuits).
+    const sd50 = w.b.bat.contactSd === T().BAT.contactSd ? sd : sdOf(read.contactSd * (T().BAT.contactSd / w.b.bat.contactSd), 1, kind.breaking ? w.b.bat.track : 1);
+    return { mean: mean, sd: sd, sd50: sd50, rec: read.rec, bats: w.bats, cost: cost };
   }
 
   // Does a taken pitch hit the batter (Session 37, step 2.1h item 1, owner's choice C-b)? Only one crossing more than the zone's
@@ -208,6 +286,22 @@
     if (inside <= 0) return false;
     const s = H.base + H.perFt * (inside + B3.data.ZONE.halfWidth) + (pitch.z < H.lowZ ? H.low : 0) + (pitch.z >= H.highZ ? H.high : 0);
     return g.rng.chance(1 / (1 + Math.exp(-s)));
+  }
+
+  // The quality offset (R2.2s, plan check item 1, the architect's mechanism; Claude's default in its details): the *where* error off, drawn
+  // from N(mean, sd), decided whiff, foul or fair; inside the band it landed in ([lo, hi]: the fair core, or one side's foul ring) it maps
+  // by its quantile onto the same quantile of the same swing with Contact at 50, N(mean, sd50). So Contact moves whiffs, fouls and balls
+  // in play only, and the quality of the contact (exit speed, launch angle, the spray's mishit noise) is the league's for that band;
+  // Barrel acts through bat.square alone. Draws no random numbers. A band with almost no mass (under 1e-9) keeps the raw offset.
+  function quality(off, mean, sd, sd50, lo, hi) {
+    if (sd50 === sd || !(hi > lo)) return off;
+    const L = B3.league, up = (lo + hi) / 2 > mean; // work in the tail the band sits in, for precision
+    const cdf = (x, s) => (up ? L.pnorm(-(x - mean) / s) : L.pnorm((x - mean) / s));
+    const a = cdf(lo, sd), b = cdf(hi, sd), a5 = cdf(lo, sd50), b5 = cdf(hi, sd50);
+    if (Math.abs(b - a) < 1e-9 || Math.abs(b5 - a5) < 1e-9) return off;
+    const t = a5 + (cdf(off, sd) - a) / (b - a) * (b5 - a5);
+    const x = mean + sd50 * (up ? -L.qnorm(t) : L.qnorm(t));
+    return x < lo ? lo : x > hi ? hi : x;
   }
 
   function resolve(g, pitch, swing) {
@@ -237,9 +331,19 @@
     // A mistimed swing that still reaches the ball meets it at an angle, so more of it is fouled away (Session 25, owner's choice: fix
     // Velocity's exit-speed miss): the fair core narrows by timeFoul x the square of the *when* error's share of missMs. A harder
     // thrower's late swings end as fouls and strikeouts more than as weak balls in play, as in MLB.
-    const foul = Math.abs(off) > fair * Math.max(0, 1 - S.timeFoul * v * v);
+    const core = fair * Math.max(0, 1 - S.timeFoul * v * v);
+    // R2.2s: the quality offset (quality, above) inside the band the ball landed in; it, not off, sets the contact's quality below.
+    // SWING.qualityBand 'band' (the plan's, built): off decides foul or fair, then maps inside its band. 'contact' (the variant, off by
+    // default; for the architect's review): off maps inside the whole reach [-radius, radius] first and that decides foul or fair too,
+    // so Contact moves whiffs only and the foul share of a hitter's contact is Contact 50's.
+    const ef = (two ? S.twoStrike[0] : 1) * Math.max(0.5, 1 + S.effort * z);
+    const whole = S.qualityBand === 'contact' && e.sd50 !== e.sd;
+    const offC = whole ? quality(off, e.mean, e.sd * ef, e.sd50 * ef, -radius, radius) : off;
+    const foul = Math.abs(offC) > core;
+    const offQ = e.sd50 === e.sd ? off : whole ? offC : quality(off, e.mean, e.sd * ef, e.sd50 * ef,
+      foul ? (off > 0 ? core : -radius) : -core, foul ? (off > 0 ? radius : -core) : core);
     // Exit speed: bat speed and pitch speed (Savant's most a swing can give), less for an off-center hit and for bad timing.
-    const u = off / fair;
+    const u = offQ / fair;
     // A faster bat also meets the ball a little off the barrel's sweet spot more often (step 1.5, owner's choice, Session 10:
     // a faster bat costs accuracy along the bat too): barrelCost of the exit speed per mph of his average bat speed.
     const along = Math.exp(-S.barrelCost * (w.b.bat.batSpeed - T().BAT.batSpeed));
@@ -248,8 +352,9 @@
     const away = Math.max(0, B3.data.zoneEdge(pitch.x, pitch.z) + S.edgeFrom);
     // Off center (step 1.5): the loss grows with the *where* error to offPow, a little less under the ball than over it.
     // Timing squares it up (Session 11, owner's choice): bat.square scales both losses (1 for an average hitter).
-    // and a hitter who has faced him already squares him up a little better; a deceptive pitcher is squared up less (Session 19,
-    // owner's choice: Deception carries the pitchers' contact skill, pit.soft)
+    // and a hitter who has faced him already squares him up a little better. pit.soft was Deception's contact skill (Session 19);
+    // Deception is retired (spec section 3, owner's choice), so since R2.0b it is one league-wide constant (B3.tune.PIT.soft), a
+    // level, not a skill; its removal waits for R2.3's second half with Gate 1 (state.md 223, 231)
     const sq = w.b.bat.square * familiar(w).square * w.p.pit.soft;
     // Off the plate (Session 21) an off-center hit loses more: x (1 + chaseOff x feet outside the zone), so a chased pitch is
     // mostly met weakly while a squared-up one still comes off hard (Statcast 2024: 0.4-0.7 ft off, 74.3 mph on average and
@@ -261,7 +366,9 @@
     // square (bat.square, a wider table) carries more of it. MLB 2024-2026: squared-up % per zone-contact point at the same bat speed
     // 0.226 (the engine had 0.508).
     const cl = S.contactLoss ? Math.pow(w.b.bat.contactSd / T().BAT.contactSd, -S.contactLoss * S.offPow) : 1;
-    const lossOff = Math.min(0.9, cl * sq * S.offLoss * (1 + S.chaseOff * outside) * Math.pow(Math.abs(u), S.offPow) * (u < 0 ? S.offUnder : 1));
+    // R2.2e (Claude's default, the architect's R2.2s tails): a foul's off-center loss x SWING.foulLoss, so fouls are squared up at MLB's
+    // share of fair balls' rate (a foul's exit speed is only counted, never played: no game changes).
+    const lossOff = Math.min(0.9, (foul ? S.foulLoss : 1) * cl * sq * S.offLoss * (1 + S.chaseOff * outside) * Math.pow(Math.abs(u), S.offPow) * (u < 0 ? S.offUnder : 1));
     // Along the bat (Session 23, owner's choice: a new kind of weak contact): where on the barrel the bat meets the ball, inches from its
     // sweet spot toward the handle (above 0: jammed) or the end (below 0). A pitch inside and a late swing jam him, a pitch away and
     // an early swing catch the end; the rest is noise. It costs exit speed but not launch angle, so it makes soft line drives and
@@ -280,16 +387,23 @@
     // gets its exit speed too, worked out with both random parts at their middle (no extra random draws, so games play out
     // the same); it has no launch angle or direction. Kept apart from contact (out.ev), as it never goes to B3.ball.
     if (foul) { out.r = 'F'; out.ev = Math.round(Math.max(20, evOf(0, 0)) * 10) / 10; return out; }
-    const ev = evOf(r.normal(0, B.sd), r.normal(0, S.evSd));
+    // R2.2b (Claude's default, B3's effort): a swing harder than his usual meets the ball off the barrel's sweet spot more often (the
+    // bar's noise x (1 + effortBar x z)), so it gains less exit speed than its bat speed alone gives (MLB within a hitter: +0.62 mph a
+    // mph of the swing's own bat speed) while its *where* error, and so its whiffs, barely moves (effort).
+    const ev = evOf(r.normal(0, B.sd * Math.max(0.5, 1 + (S.effortBar || 0) * z)), r.normal(0, S.evSd));
     // Launch angle: over the ball drives it down; high pitches go up. Launch sets the band.
     // The pitch's shape tilts it: a ground-ball shape (above 0) lowers the launch angle (step 1.3: a tilt,
     // not a quality, so it adds no movement for the hitter to misread).
     // The *where* error's part bends steeper toward the bat's edge (step 1.5): pop-ups and chopped grounders.
-    const lift = -w.b.bat.launchK * off * (1 + S.launchCurve * off * off); // degrees from hitting under (+) or over (-) the center
+    // R2.2b (Claude's default, B3): a faster bat's extra *where* spread (speedCost) moves contact and misses but not the launch angle's
+    // spread (MLB: LA spread +0.09 a mph of bat speed across hitters, attack angle held): the launch angle reads the *where* error
+    // scaled back by costLA's share of the cost factor (1: all of it; e.cost is 1 for an average bat, so an average hitter is as before).
+    const offLA = offQ / Math.pow(e.cost, S.costLA || 0), uLA = offLA / fair; // R2.2s: the quality offset
+    const lift = -w.b.bat.launchK * offLA * (1 + (offLA < 0 && S.launchCurveUnder !== undefined ? S.launchCurveUnder : S.launchCurve) * offLA * offLA); // degrees from hitting under (+) or over (-) the center
     const path = w.b.bat.swingPath || 0; // Swing path (Session 11): Lift raises his launch angle and pulls more
     // A squared-up ball leaves near the swing's plane; a mishit's angle scatters more (Session 23: SWING.launchBase, the share of his
     // launch noise on a dead-center hit, growing to all of it at the glancing edge, as the spray's sprayBase).
-    const lq = S.launchBase + (1 - S.launchBase) * Math.min(1, Math.abs(u));
+    const lq = S.launchBase + (1 - S.launchBase) * Math.min(1, Math.abs(uLA));
     const la = S.attack + S.pathLA * path + T().TYPE[pitch.type].lift - (pitch.shape || 0) + lift + S.heightLA * (pitch.z - 2.55) + r.normal(0, w.b.bat.launchSd * lq);
     // Spray: worked out for the pull side (minus), then turned for the batter's side.
     // A ball hit under the center drifts the other way (step 1.5); one topped over it is pulled (Session 21: sprayTop), as off a
@@ -302,7 +416,15 @@
     // pull: degrees toward his pull side (minus: the opposite field); a sliced ball's sidespin costs it some carry and a low pulled
     // one's topspin makes it dive (B3.ball.flight; step 1.5 and Session 23; it was slice, the opposite-field part only).
     out.contact = { ev: Math.round(Math.max(20, ev) * 10) / 10, la: Math.round(clamp(la, -80, 89) * 10) / 10, sp: Math.round(sp * 10) / 10,
-      pull: Math.round(-pull * 10) / 10 };
+      pull: Math.round(-pull * 10) / 10,
+      // R2.3f5 (owner's choice, Dec 14: a mishit slows the batter out of the box): mis, the share of this swing's most exit speed
+      // (top) the ball lost to the mishit (off center, along the bat, timing, location, the noise), 0 to 1. B3.ball reads it for the
+      // batter's start (BALL.mishitBox); a real ball with no swing maps its exit speed over BALL.mishitTop instead.
+      mis: Math.round(clamp(1 - ev / top, 0, 1) * 1000) / 1000,
+      // R2.3c3 (the architect's choice, state.md 202): the carry spread, drawn into the contact so B3.ball.flight stays the same
+      // for a given contact. spinZ: this ball's backspin draw (BALL.spinSd; Claude's default: no draw, so no random number, when
+      // spinSd is 0); airZ: the day's air, the game's one draw (B3.game).
+      spinZ: T().BALL.spinSd ? Math.round(r.normal(0, 1) * 1000) / 1000 : 0, airZ: g.airZ || 0 };
     // A ground ball outside the lines is a foul; a ball in the air goes to B3.ball, which may catch it.
     out.r = Math.abs(sp) > S.foulLine && la < 10 ? 'F' : 'X';
     return out;
@@ -312,19 +434,21 @@
   // doesn't read make him early; faster pitches make him late and widen his spread (Velocity against Timing).
   function cpuTiming(g, pitch) {
     const w = who(g), M = T().TIMING;
-    const ff = fastball(w.p, pitch.fade);
+    const ff = fastball(w, pitch.fade), fe = feel(w), ext = w.p.pit.ext;
     const expected = pitch.speed + unread(w, pitch) * (Math.max(pitch.speed, ff) - pitch.speed);
     // ms early: he swings for a faster pitch. Measured against a fastball at refMph (step 1.4), so the speed
     // change counts as a share: a soft-tossing pitcher's change-up doesn't fool more than a hard thrower's.
-    const early = M.readShare * (flightMs(pitch.speed) - flightMs(expected)) * ff / M.refMph * (T().TYPE[pitch.type].foolTime ? fool(pitch.grade) : 1);
+    const early = M.readShare * (flightMs(pitch.speed, ext) - flightMs(expected, ext)) * ff / M.refMph * (T().TYPE[pitch.type].foolTime ? fool(pitch.move) : 1);
     // Late: rising smoothly with the pitch's speed over his timingTop (step 1.4: a soft step, so every mph of
     // Velocity counts, not only those past timingTop). The spread grows with speed as a power of it.
     // He also gears up for this pitcher's fastball: he starts earlier by `gearUp` of the lateness that
     // fastball would give him, on every pitch, so a harder thrower makes him early on the slower ones.
     const lateAt = (mph) => { const x = (mph - w.b.bat.timingTop) / M.lateSoft; return M.latePerMph * M.lateSoft * (x > 30 ? x : Math.log(1 + Math.exp(x))); };
-    const late = lateAt(pitch.speed) - M.gearUp * lateAt(ff);
-    const sd = w.b.bat.timingSd * familiar(w).timingSd * Math.pow(pitch.speed / M.refMph, M.sdPow); // familiarity: times him better
-    return Math.round(late - early + g.rng.normal(0, sd));
+    // R2.1b: the speeds he feels (perceived: the pitcher's extension), not the gun's.
+    const late = lateAt(pitch.speed * fe) - M.gearUp * lateAt(ff * fe);
+    // R2.2c: his hidden consistency (timingCons) widens or narrows the spread, and his hidden lean (timingLean) shifts it.
+    const sd = w.b.bat.timingSd * (w.b.bat.timingCons || 1) * familiar(w).timingSd * Math.pow(pitch.speed * fe / M.refMph, M.sdPow); // familiarity: times him better
+    return Math.round(late - early + (w.b.bat.timingLean || 0) + g.rng.normal(0, sd));
   }
 
   // A CPU hitter's read of where the pitch will cross, for swing or take. He reads a share of the
@@ -340,8 +464,8 @@
     const mirror = pitch.throws === 'L' ? -1 : 1;
     const hx = mirror * (type.hx + u * (ff.hx - type.hx)), vz = type.vz + u * (ff.vz - type.vz);
     // Only movement beyond the type's average fools him (step 1.4): a below-average pitch looks like what it is.
-    // A below-average one fools him less (the error shrinks with the grade).
-    const g1 = pitch.grade || 1, gm = Math.max(1, g1), k = C.lookShare * Math.min(1, g1) / 12;
+    // A below-average one fools him less (the error shrinks with the move).
+    const g1 = pitch.move || 1, gm = Math.max(1, g1), k = C.lookShare * Math.min(1, g1) / 12;
     let x = pitch.x + k * (hx - mirror * type.hx * gm), z = pitch.z + k * (vz - type.vz * gm);
     // A misread draws his eye toward the zone, never away from it (step 1.5 task 4, lookCloser): a pitch he takes for a
     // fastball looks like a strike, so being fooled shows as chasing (MLB 2024: hitters swing at off-speed strikes as
@@ -363,7 +487,7 @@
     // toward a strike. A soft-tosser's the other way. MLB's same pitcher a mph faster: chase +0.70, walks -0.27.
     let rush = 0;
     if (C.rush) {
-      const v = fastball(w.p, pitch.fade) - T().PIT.velo;
+      const v = fastball(w, pitch.fade) * feel(w) - T().PIT.velo; // R2.1b: as he feels it (perceived)
       sd *= Math.exp(C.rush.sd * v);
       rush = C.rush.lean * v;
     }
@@ -381,8 +505,12 @@
     throw: throwPitch,
     call: call,
     resolve: resolve,
+    quality: quality,
     cpuTiming: cpuTiming,
     expect: expect,
+    breakOf: breakOf,
+    scatter: scatter,
+    approach: approach,
     fade: fade,
     flightMs: flightMs,
     who: who

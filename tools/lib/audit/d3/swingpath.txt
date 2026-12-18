@@ -1,0 +1,35 @@
+# R2.3d3 (state.md 222): tools/swingpath.js --games=2000 at two points, seeds 1 and 2. Measuring only.
+# shipped = claude/optimistic-rubin-5osy34 at 4cde423 (PIT.soft 0.89, offLoss 0.34, collision 0.2277, share 0.5)
+# soft1 = 4cde423 + R2.3d2 step 2 (f2fb39e): PIT.soft deleted, offLoss 0.272, collision 0.2277, share 0.5
+
+## ship-s1
+SWING.pathLA 3.2, pathSd 0.0000 / 0.0050; 2000 games, 154484 plate appearances replayed; base mean LA 15.42
+  Swing Path +1 SD (Lift)         -0.37 runs per 600 PA; mean LA +4.57 deg (-0.08 runs a degree; target about +0.81); zone swing 0.08, chase 0.06, whiff/swing 0.17 pts; BB 0.09, K 0.44 pts
+  Swing Path -1 SD (Ground-ball)  -1.87 runs per 600 PA; mean LA -4.6 deg (0.41 runs a degree; target about +0.81); zone swing -0.02, chase -0.01, whiff/swing -0.01 pts; BB -0.05, K -0.17 pts
+  Aggressiveness +1 SD            -0.53 runs per 600 PA; mean LA +0.01 deg; zone swing 6.7, chase 3, whiff/swing 0.32 pts; BB -1.52, K -1.13 pts
+  Aggressiveness -1 SD            +0.9 runs per 600 PA; mean LA -0.01 deg; zone swing -6.22, chase -2.67, whiff/swing -0.26 pts; BB 1.6, K 1.23 pts
+  294 s
+
+## ship-s2
+SWING.pathLA 3.2, pathSd 0.0000 / 0.0050; 2000 games, 153758 plate appearances replayed; base mean LA 15.36
+  Swing Path +1 SD (Lift)         -1.42 runs per 600 PA; mean LA +4.62 deg (-0.31 runs a degree; target about +0.81); zone swing 0.08, chase 0.07, whiff/swing 0.17 pts; BB 0.09, K 0.39 pts
+  Swing Path -1 SD (Ground-ball)  -1.11 runs per 600 PA; mean LA -4.62 deg (0.24 runs a degree; target about +0.81); zone swing -0.05, chase -0.04, whiff/swing 0.01 pts; BB -0.02, K -0.1 pts
+  Aggressiveness +1 SD            -1.1 runs per 600 PA; mean LA +0.02 deg; zone swing 6.67, chase 2.98, whiff/swing 0.3 pts; BB -1.52, K -1.16 pts
+  Aggressiveness -1 SD            +0.96 runs per 600 PA; mean LA -0.04 deg; zone swing -6.22, chase -2.64, whiff/swing -0.3 pts; BB 1.61, K 1.16 pts
+  293 s
+
+## soft1-s1
+SWING.pathLA 3.2, pathSd 0.0000 / 0.0050; 2000 games, 154099 plate appearances replayed; base mean LA 15.38
+  Swing Path +1 SD (Lift)         -0.56 runs per 600 PA; mean LA +4.56 deg (-0.12 runs a degree; target about +0.81); zone swing 0.09, chase 0.06, whiff/swing 0.19 pts; BB 0.08, K 0.52 pts
+  Swing Path -1 SD (Ground-ball)  -0.91 runs per 600 PA; mean LA -4.6 deg (0.2 runs a degree; target about +0.81); zone swing -0.04, chase 0, whiff/swing -0.02 pts; BB -0.04, K -0.17 pts
+  Aggressiveness +1 SD            -1.23 runs per 600 PA; mean LA -0.01 deg; zone swing 6.69, chase 2.92, whiff/swing 0.32 pts; BB -1.47, K -1.11 pts
+  Aggressiveness -1 SD            +0.86 runs per 600 PA; mean LA +0.01 deg; zone swing -6.26, chase -2.68, whiff/swing -0.3 pts; BB 1.56, K 1.2 pts
+  293 s
+
+## soft1-s2
+SWING.pathLA 3.2, pathSd 0.0000 / 0.0050; 2000 games, 153417 plate appearances replayed; base mean LA 15.15
+  Swing Path +1 SD (Lift)         -1.12 runs per 600 PA; mean LA +4.64 deg (-0.24 runs a degree; target about +0.81); zone swing 0.05, chase 0.08, whiff/swing 0.17 pts; BB 0.06, K 0.45 pts
+  Swing Path -1 SD (Ground-ball)  -1.03 runs per 600 PA; mean LA -4.52 deg (0.23 runs a degree; target about +0.81); zone swing -0.05, chase -0.04, whiff/swing 0 pts; BB -0.01, K -0.16 pts
+  Aggressiveness +1 SD            -0.99 runs per 600 PA; mean LA +0.07 deg; zone swing 6.61, chase 2.99, whiff/swing 0.36 pts; BB -1.51, K -1.11 pts
+  Aggressiveness -1 SD            +0.99 runs per 600 PA; mean LA -0.05 deg; zone swing -6.21, chase -2.68, whiff/swing -0.31 pts; BB 1.58, K 1.15 pts
+  293 s

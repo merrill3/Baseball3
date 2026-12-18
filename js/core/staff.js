@@ -84,8 +84,9 @@
 //   reserves, while the 40-man roster has room; with no room, the weakest healthy reserve of the other kind is released
 //   (designated for assignment) when that kind has more than MOVES.sign.spare healthy. An injured player still without a
 //   fill-in then gets one when his kind is short on hand. When a player back from the 60-day list puts the 40-man roster over
-//   40, the weakest signed player is released. A signed player joins the league (his team's org.reserves, with signed: day);
-//   a released one keeps his season's line and is marked released: day (B3.staff.init leaves him out of a new season).
+//   40, the weakest signed player is released (healthy ones first; R2.3g: one on a short injured list when no signed player
+//   is healthy). A signed player joins the league (his team's org.reserves, with signed: day); a released one keeps his
+//   season's line and is marked released: day (B3.staff.init leaves him out of a new season).
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
@@ -110,7 +111,7 @@
     sign: { min: 13, age: [27, 33], spare: 15 } }; // emergency signings (Session 44; see the header)
   const INF = ['SS', '2B', '3B', '1B'];
   const OF = ['LF', 'CF', 'RF'];
-  const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
+  const HIT = B3.ratings.HIT; // R2.2s (plan check item 3): the one hitting list
   // Fill the open spots hardest to fill first.
   const FILL = ['C', 'SS', 'CF', '2B', '3B', 'RF', 'LF', '1B', 'DH'];
 
@@ -156,7 +157,7 @@
   function at(p, pos, cost) {
     if (!cost) return p;
     const r = Object.assign({}, p.ratings);
-    for (const k of ['range', 'hands', 'arm']) if (r[k] !== undefined) r[k] = Math.max(20, r[k] - cost);
+    for (const k of ['range', 'hands', 'arm']) if (r[k] !== undefined) r[k] = Math.max(B3.ratings.MIN, r[k] - cost);
     return Object.assign({}, p, { ratings: r });
   }
   function overallAt(L, p, pos, cost) {
@@ -425,8 +426,9 @@
   function forty(S, o) { return o.active.length + o.reserves.length - o.il.filter((id) => S.inj[id] && S.inj[id].list === 'IL60').length; }
   function healthyOf(L, S, o, pit) { return o.active.concat(o.reserves).filter((id) => o.il.indexOf(id) < 0 && !hurt(S, id) && isP(L, id) === pit); }
   function drop(L, S, tid, o, id, day, why) {
-    for (const k of ['active', 'reserves', 'bench', 'rot', 'pen']) { const i = o[k].indexOf(id); if (i >= 0) o[k].splice(i, 1); }
+    for (const k of ['active', 'reserves', 'bench', 'rot', 'pen', 'il']) { const i = o[k].indexOf(id); if (i >= 0) o[k].splice(i, 1); }
     for (const pos in o.reg) if (o.reg[pos] === id) delete o.reg[pos];
+    for (const f in o.fill) if (o.fill[f] === id) delete o.fill[f]; // his fill-in stays up, a fill-in no more (R2.3g)
     delete o.fill[id]; delete o.down[id]; delete o.home[id];
     if (o.next >= o.rot.length) o.next = 0;
     player(L, id).released = day;
@@ -437,6 +439,9 @@
     while (forty(S, o) > 40) {
       const cand = o.reserves.concat(o.active).filter((id) => player(L, id).signed !== undefined && o.il.indexOf(id) < 0 && !o.fill[id]);
       const pool = cand.length ? cand : o.reserves.concat(o.active).filter((id) => player(L, id).signed !== undefined && o.il.indexOf(id) < 0);
+      // R2.3g (Claude's default): with no healthy signed player, a signed one on a short injured list goes (one on the
+      // 60-day list is off the 40 already). Before, the loop stopped there and the roster stayed over 40 until he healed.
+      if (!pool.length) for (const id of o.il) if (player(L, id).signed !== undefined && !(S.inj[id] && S.inj[id].list === 'IL60')) pool.push(id);
       const x = pool.sort((a, b) => (o.reserves.indexOf(b) >= 0) - (o.reserves.indexOf(a) >= 0) || value(L, a) - value(L, b) || (a < b ? -1 : 1))[0];
       if (!x) break;
       drop(L, S, tid, o, x, day, { roster: true });

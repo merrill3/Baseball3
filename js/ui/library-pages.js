@@ -7,6 +7,8 @@
 //   B3.libPages.ovr(overall, potential, size)  the overall and potential: 'cell' (default: '47 ▸ 62', or '57' when he is at
 //                                            or past his best) or 'full' (the player page's block). One small function so it
 //                                            can become the one shared drawing of potential (M6, docs/look/develop/notes.md)
+//   B3.libPages.pitchCard(card, zone)         a pitcher's pitch card (R2.1e; R2.1g the chart's look): B3.library.player's card drawn,
+//                                             with its chart and legend (zone, optional: this season's shares for the legend's usage)
 //   B3.libPages.roster(container, roster, opts)  the roster read-only (B3.library.team().roster): the lineup by position, the
 //                                            bench, the rotation, the bullpen with roles, the injured list, the reserves.
 //                                            opts: { reserves (false leaves them out) }
@@ -22,11 +24,12 @@
   const MINUS = '−';
   const signed = (v, dec) => (v === null || v === undefined || !isFinite(v) ? '–' : (v > 0 ? '+' : v < 0 ? MINUS : '') + Math.abs(v).toFixed(dec || 0));
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
-  const RATING_NAME = { contact: 'Contact', timing: 'Timing', launch: 'Launch', rawPower: 'Raw power', recognition: 'Recognition',
+  const RATING_NAME = { contact: 'Contact', barrel: 'Barrel', launch: 'Launch', rawPower: 'Raw power', vision: 'Vision',
     discipline: 'Discipline', speed: 'Speed', baserunning: 'Baserunning', range: 'Range', hands: 'Hands', arm: 'Arm', framing: 'Framing',
-    velocity: 'Velocity', command: 'Command', deception: 'Deception', stamina: 'Stamina' };
+    velocity: 'Velocity', command: 'Command', stamina: 'Stamina', spin: 'Spin', extension: 'Extension', craftiness: 'Craftiness',
+    batControl: 'Bat control' };
   const GROUP_NAME = { hitting: 'Hitting', running: 'Running', defense: 'Defense', pitching: 'Pitching' };
-  const TENDENCY = { aggressiveness: 'Aggressiveness', swingPath: 'Swing path', aim: 'Aim' };
+  const TENDENCY = { aggressiveness: 'Aggressiveness', swingPath: 'Swing path', armSlot: 'Arm slot' };
   const ROLE = { CL: 'Closer', SU: 'Setup', MR: 'Middle relief', LR: 'Long relief' };
   const card = (cls, title) => B3.paper.card('lp-card' + (cls ? ' ' + cls : ''), title);
   const pLink = (id, name) => link(name, '#/library/players/' + id, 'plink');
@@ -89,14 +92,18 @@
     for (const [cls, v] of [['lp-k50', 50], ['lp-k70', 70]]) k.querySelector('.' + cls).style.left = pos(v);
     return w;
   }
-  // One rating as a bar on the 20-99 scale, 60 (the league's average) marked.
-  function bar(name, value, ref) {
+  // One rating as a bar on the 20-99 scale, the league's average marked (B3.ratings.AVG, 50; avg: a rating on a scale of its own,
+  // Stamina's 60).
+  function bar(name, value, ref, avg) {
+    const A = avg || B3.ratings.AVG;
     const row = el('div', 'lp-bar');
     row.append(ref ? refLink(name, ref) : el('span', 'lp-bar-n', name));
     const track = el('span', 'lp-track');
-    const fill = el('span', 'lp-fill' + (value >= 60 ? ' up' : ''));
-    fill.style.width = Math.max(2, Math.min(100, (value - 20) / 79 * 100)) + '%';
-    track.append(fill, el('span', 'lp-avg'));
+    const fill = el('span', 'lp-fill' + (value >= A ? ' up' : ''));
+    fill.style.width = Math.max(2, Math.min(100, (value - 1) / 98 * 100)) + '%'; // the 1-99 scale (R2.0b)
+    const mark = el('span', 'lp-avg');
+    mark.style.left = ((A - 1) / 98 * 100) + '%';
+    track.append(fill, mark);
     row.append(track, el('b', 'lp-bar-v', value === null || value === undefined ? '–' : String(value)));
     return row;
   }
@@ -137,9 +144,14 @@
     const rc = card('lp-r', 'Ratings');
     for (const g of P.groups) {
       rc.append(el('h3', 'lp-h3', GROUP_NAME[g.name] || cap(g.name)));
-      for (const r of g.ratings) rc.append(bar(RATING_NAME[r.k] || r.k, r.value, r.ref));
+      for (const r of g.ratings) {
+        const b = bar(RATING_NAME[r.k] || r.k, r.value, r.ref, null);
+        if (r.rollup) { b.classList.add('lp-roll'); b.title = 'A rollup of Contact, Barrel and Launch, not a rating of its own'; }
+        rc.append(b);
+      }
     }
-    rc.append(el('p', 'note lp-scale-note', 'The 20–99 scale: 60 is the league\'s average (the mark on each bar).'));
+    rc.append(el('p', 'note lp-scale-note', 'The 1–99 scale: 50 is the league\'s average (the mark on each bar), 20 about the worst big leaguer.' +
+      (P.groups.some((g) => g.ratings.some((r) => r.rollup)) ? ' Bat control (in italics) sums up Contact, Barrel and Launch; it isn\'t a rating of its own.' : '')));
     // Tendencies: styles, not ratings.
     const tk = Object.keys(P.tendencies || {});
     if (tk.length) {
@@ -157,7 +169,7 @@
       const hh = el('h3', 'lp-h3', 'Pitches ');
       hh.append(qMark('stats/pitch-types', 'a pitch type'));
       ac.append(hh);
-      for (const pc of A.pitches) ac.append(bar(cap(pc.name), pc.grade, null));
+      for (const pc of A.pitches) ac.append(bar(cap(pc.name), pc.mastery, null));
       grid.append(ac);
     }
     // WAR and its parts.
@@ -191,6 +203,7 @@
     } else wc.append(el('p', 'muted', 'No WAR yet: no games played this season.'));
     grid.append(wc);
     body.append(grid);
+    if (P.card) body.append(pitchCard(P.card, P.zone));
 
     // This season's line.
     const yr = String(B3.calendar.date(0).y);
@@ -252,6 +265,175 @@
     two.append(ic, mc);
     body.append(two);
     body.append(el('p', 'note lp-later', 'Form, career and contract come later (M6, M7).'));
+  }
+
+  // ---- The pitch card (R2.1e, docs/overhaul/phase2-r21.md section 2; B3.pitchCard) ----
+  // The pitcher's Spin, Extension and Arm slot; each pitch's speed, spin and shape (Ride, Break, Gyro) with its Mastery; the movement chart
+  // and his arm angle beside it. The layout, wording and colors are Claude's defaults; the chart's form is the owner's (Dec 12).
+  const NS = 'http://www.w3.org/2000/svg';
+  const fix1 = (v) => (v < 0 ? MINUS : '') + Math.abs(v).toFixed(1);
+  function pitchCard(C, Z) {
+    const c = card('lp-pc', 'Pitch card ');
+    c.querySelector('.card-title').append(qMark('ratings/movement', 'movement'));
+    const facts = el('dl', 'lp-pc-facts');
+    const fact = (label, ref, value, sub) => {
+      const d = el('div', 'lp-pc-fact');
+      const dt = el('dt');
+      dt.append(refLink(label, ref));
+      const dd = el('dd', null, value);
+      if (sub) dd.append(el('span', 'lp-pc-sub', ' ' + sub));
+      d.append(dt, dd);
+      facts.append(d);
+    };
+    fact('Spin', 'ratings/spin', String(C.spin));
+    fact('Extension', 'ratings/extension', C.extension.ft.toFixed(1) + ' ft', '(' + C.extension.rating + ')');
+    fact('Arm slot', 'ratings/tendencies', C.slot.name, C.slot.angle + '°');
+    c.append(facts);
+
+    // Each pitch: one row, its color dot the chart's key.
+    const tb = el('table', 'table lp-pt');
+    tb.setAttribute('aria-label', 'Pitches');
+    const th = (text, title, cls) => { const x = h('th', { class: cls || '' }, text); if (title) x.title = title; return x; };
+    tb.append(h('thead', null, h('tr', null, th('Pitch', null, 'l'), th('mph', 'Release speed, mph'), th('rpm', 'Spin rate, revolutions a minute'),
+      th('Ride', 'Induced vertical break, inches: rise against a pitch with no spin'), th('Break', 'Horizontal break, inches to the arm side (minus: to the glove side)'),
+      th('Gyro', 'The share of this pitcher\'s spin on the pitch that does not move the ball'), th('Mastery', 'The pitch\'s Mastery, 1-99'))));
+    const tbody = el('tbody');
+    for (const x of C.pitches) {
+      const name = el('th', 'l lp-pt-n');
+      name.scope = 'row';
+      name.append(el('span', 'lp-pc-dot lp-pc-' + x.code), cap(x.name));
+      tbody.append(h('tr', null, name, el('td', null, x.speed.toFixed(1)), el('td', null, x.rpm.toLocaleString('en-US')),
+        el('td', null, fix1(x.ride)), el('td', null, fix1(x.brk)), el('td', null, x.gyro + '%'), el('td', 'lp-pt-m', x.mastery === null ? '–' : String(x.mastery))));
+    }
+    tb.append(tbody);
+    const sc = el('div', 'scroller');
+    sc.append(tb);
+    c.append(sc);
+    c.append(el('p', 'note', 'Ride is rise against a pitch with no spin; Break is to the arm side (minus: the glove side); both in inches, ' +
+      'in an average park. Gyro is the spin that doesn\'t move the ball. A Stuff grade comes later.'));
+
+    // The movement chart (R2.1g: bigger, the season's cloud a pitch, the arm angle inset) and its legend under it.
+    const chart = el('figure', 'lp-mv lp-mv-chart');
+    chart.append(movementSvg(C));
+    chart.append(legend(C, Z));
+    chart.append(el('figcaption', 'note', 'Movement from the catcher\'s view: each small dot one throw from a season\'s sample of ' + B3.pitchCard.SAMPLE +
+      ' a pitch, the hatched patch the league\'s usual range for that pitch. Tap a pitch for its spin and shape.'));
+    c.append(chart);
+    return c;
+  }
+  // The legend under the chart (R2.1g, owner's choice, Dec 12: it replaces the wide table on a phone): one column a pitch with its color
+  // pill, name, usage, speed and the league's speed for its type; a tap opens rpm, Ride, Break, Gyro and Mastery below. The full
+  // table stays on a desktop (CSS). Usage is this season's share when he has thrown, else his usual mix (Claude's default).
+  function legend(C, Z) {
+    const box = el('div', 'lp-mv-leg');
+    const grid = el('div', 'lp-mv-lg-cols');
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', 'Pitches on the chart');
+    const panel = el('div', 'lp-mv-more');
+    panel.hidden = true;
+    panel.setAttribute('aria-live', 'polite');
+    const season = {};
+    if (Z && Z.n > 0 && Z.types) for (const t of Z.types) season[t.code] = 100 * t.share;
+    const thrown = Object.keys(season).length > 0;
+    let open = null;
+    const show = (x, b) => {
+      for (const o of grid.children) o.setAttribute('aria-expanded', 'false');
+      if (open === x.code) { open = null; panel.hidden = true; panel.replaceChildren(); return; }
+      open = x.code;
+      b.setAttribute('aria-expanded', 'true');
+      const dl = el('dl', 'lp-mv-more-l');
+      const row = (k, v, title) => { const d = el('div'); const dt = el('dt', null, k); if (title) dt.title = title; d.append(dt, el('dd', null, v)); dl.append(d); };
+      row('rpm', x.rpm.toLocaleString('en-US'), 'Spin rate, revolutions a minute');
+      row('Ride', fix1(x.ride) + ' in', 'Induced vertical break: rise against a pitch with no spin');
+      row('Break', fix1(x.brk) + ' in', 'Horizontal break to the arm side (minus: to the glove side)');
+      row('Gyro', x.gyro + '%', 'The share of this pitcher\'s spin on the pitch that does not move the ball');
+      row('Mastery', x.mastery === null ? '–' : String(x.mastery), 'The pitch\'s Mastery, 1-99');
+      const head = el('p', 'lp-mv-more-h');
+      head.append(el('span', 'lp-mv-pill lp-pc-' + x.code), cap(x.name));
+      panel.replaceChildren(head, dl);
+      panel.hidden = false;
+    };
+    for (const x of C.pitches) {
+      const use = thrown ? (season[x.code] || 0) : x.use;
+      const b = h('button', { type: 'button', class: 'lp-mv-col lp-pc-' + x.code });
+      b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-label', cap(x.name) + ': ' + Math.round(use) + '% of pitches, ' + x.speed.toFixed(1) + ' mph' +
+        (x.lgSpeed === null ? '' : ', league ' + x.lgSpeed.toFixed(1)) + '. Show spin and shape');
+      const nm = el('span', 'lp-mv-col-n');
+      nm.append(el('span', 'lp-mv-pill'), cap(x.name));
+      b.append(nm, el('span', 'lp-mv-col-u', Math.round(use) + '%'), el('span', 'lp-mv-col-s', x.speed.toFixed(1) + ' mph'),
+        el('span', 'lp-mv-col-l', x.lgSpeed === null ? '' : 'Lg ' + x.lgSpeed.toFixed(1)));
+      b.addEventListener('click', () => show(x, b));
+      grid.append(b);
+    }
+    box.append(grid, panel);
+    box.append(el('p', 'lp-mv-leg-k', (thrown ? 'Usage this season' : 'Usual mix') + ' · the pitcher\'s speed · league average for the type'));
+    return box;
+  }
+  // The chart (owner's choice, Dec 12: circular, rings at 6, 12, 18 and 24 in, crosshairs, rise up and drop down, from the catcher's
+  // view, both hands drawn as they move, toward first and third base labelled). R2.1g (owner's choice, Dec 12: "as good as Savant's",
+  // in Diamond Dash's own style): each pitch a translucent cloud of its season sample, no codes on the chart; the league's mark a fine
+  // hatch in the type's color (no outline, no center); rings solid at 12 and 24, dashed at 6 and 18, inch labels on the axes; the
+  // direction line across the top, More rise and More drop at the left edge; the arm angle inset in the lower right corner. Sizes are
+  // Claude's defaults.
+  let chartSeq = 0;
+  function movementSvg(C) {
+    const S = 6, R = 24 * S, MX = 44, TOP = 38, BOT = 40, cx = MX + R, cy = TOP + R, W = 2 * (R + MX), H = TOP + 2 * R + BOT;
+    const uid = 'lpmv' + (++chartSeq);
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('class', 'lp-mv-svg');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Pitch movement from the catcher\'s view: ' + C.pitches.map((x) => cap(x.name) + ' ' + fix1(x.ride) + ' in ride, ' + fix1(x.brk) + ' in break').join('; ') +
+      '. Arm angle ' + C.slot.angle + ' degrees, ' + C.slot.name + '.');
+    const mk = (tag, attrs, text, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; (parent || svg).append(e); return e; };
+    // A fine diagonal hatch per type (the type's color comes from the class on the pattern, since a pattern draws in its own place).
+    const defs = mk('defs', {});
+    for (const l of C.league) {
+      const pt = mk('pattern', { id: uid + '-' + l.code, class: 'lp-pc-' + l.code, patternUnits: 'userSpaceOnUse', width: 5, height: 5, patternTransform: 'rotate(45)' }, null, defs);
+      mk('line', { x1: 0, y1: 0, x2: 0, y2: 5, class: 'lp-mv-hatch' }, null, pt);
+    }
+    mk('circle', { cx: cx, cy: cy, r: R, class: 'lp-mv-bg' });
+    // A point inside the chart: at most 26 inches out, so a big breaker stays on the paper.
+    const at = (x, y) => { const d = Math.hypot(x, y), k = d > 26 ? 26 / d : 1; return [cx + x * k * S, cy - y * k * S]; };
+    for (const l of C.league) {
+      const [x, y] = at(l.x, l.y);
+      mk('ellipse', { cx: x, cy: y, rx: l.sx * S, ry: l.sy * S, class: 'lp-mv-lg', fill: 'url(#' + uid + '-' + l.code + ')' });
+    }
+    for (const r of B3.pitchCard.RINGS) mk('circle', { cx: cx, cy: cy, r: r * S, class: 'lp-mv-ring' + (r % 12 ? ' dash' : '') });
+    mk('line', { x1: cx - R, x2: cx + R, y1: cy, y2: cy, class: 'lp-mv-axis' });
+    mk('line', { x1: cx, x2: cx, y1: cy - R, y2: cy + R, class: 'lp-mv-axis' });
+    // The clouds: a small dot a throw.
+    for (const p of C.pitches) {
+      const g = mk('g', { class: 'lp-mv-cloud lp-pc-' + p.code });
+      const pts = p.sample && p.sample.length ? p.sample : [[p.x, p.y]];
+      for (const s of pts) { const [x, y] = at(s[0], s[1]); mk('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 2.6, class: 'lp-mv-dot' }, null, g); }
+    }
+    // Inch labels over the clouds, with a paper halo: under the horizontal axis on both sides, right of the vertical axis going up.
+    const lab = mk('g', { class: 'lp-mv-rts', 'aria-hidden': 'true' });
+    for (const r of B3.pitchCard.RINGS) {
+      mk('text', { x: cx - r * S, y: cy + 13, class: 'lp-mv-rt mid' }, r + '″', lab);
+      mk('text', { x: cx + r * S, y: cy + 13, class: 'lp-mv-rt mid' }, r + '″', lab);
+      mk('text', { x: cx + 4, y: cy - r * S + 12, class: 'lp-mv-rt' }, r + '″', lab);
+    }
+    mk('text', { x: cx, y: 16, class: 'lp-mv-lab mid' }, '◄ Toward 3B · Toward 1B ►');
+    mk('text', { x: 4, y: TOP + 8, class: 'lp-mv-lab' }, '▲ More rise');
+    mk('text', { x: 4, y: H - 6, class: 'lp-mv-lab' }, '▼ More drop');
+    armInset(mk, C, W - 4, H - 4);
+    return svg;
+  }
+  // The arm angle as a small inset in the chart's lower right corner (R2.1g; it was a figure beside the chart), from the catcher's view
+  // as the chart is: 0 degrees sidearm, 90 straight over the top, the arm on the pitcher's arm side (a right-hander's toward third).
+  function armInset(mk, C, right, bottom) {
+    const side = C.throws === 'L' ? 1 : -1, L0 = 30, px = right - 36, py = bottom - 16;
+    const g = mk('g', { class: 'lp-arm-svg', 'aria-hidden': 'true' });
+    mk('path', { d: 'M' + (px + side * L0) + ' ' + py + ' A' + L0 + ' ' + L0 + ' 0 0 ' + (side < 0 ? 1 : 0) + ' ' + px + ' ' + (py - L0), class: 'lp-arm-arc' }, null, g);
+    mk('line', { x1: px - 34, x2: px + 34, y1: py, y2: py, class: 'lp-mv-axis' }, null, g);
+    const a = Math.max(-20, Math.min(90, C.slot.angle)) * Math.PI / 180;
+    mk('line', { x1: px, y1: py, x2: px + side * L0 * Math.cos(a), y2: py - L0 * Math.sin(a), class: 'lp-arm-line' }, null, g);
+    mk('circle', { cx: px + side * L0 * Math.cos(a), cy: py - L0 * Math.sin(a), r: 3.5, class: 'lp-arm-ball' }, null, g);
+    mk('circle', { cx: px, cy: py, r: 2.5, class: 'lp-arm-pivot' }, null, g);
+    mk('text', { x: px, y: py + 13, class: 'lp-arm-t mid' }, 'Arm ' + C.slot.angle + '°', g);
   }
 
   // ---- The roster, read-only ----
@@ -587,5 +769,5 @@
     return teamsPage(view, route, F);
   });
 
-  B3.libPages = { player: player, ovr: ovr, roster: roster };
+  B3.libPages = { player: player, ovr: ovr, roster: roster, pitchCard: pitchCard };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

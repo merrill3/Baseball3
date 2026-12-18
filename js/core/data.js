@@ -17,10 +17,10 @@
   //   vz  induced vertical movement in inches: how much less the pitch drops than a spinless ball
   const PITCHES = [
     { code: 'FF', name: 'four-seam fastball', v: 1.0, hx: -7, vz: 16 },
-    { code: 'SI', name: 'sinker', v: 0.985, hx: -15, vz: 8 },
-    { code: 'FC', name: 'cutter', v: 0.94, hx: 3, vz: 8 },
-    { code: 'SL', name: 'slider', v: 0.885, hx: 6, vz: 1 },
-    { code: 'CU', name: 'curveball', v: 0.815, hx: 8, vz: -10 },
+    { code: 'SI', name: 'sinker', v: 0.993, hx: -15, vz: 8 },
+    { code: 'FC', name: 'cutter', v: 0.95, hx: 3, vz: 8 },
+    { code: 'SL', name: 'slider', v: 0.915, hx: 6, vz: 1 },
+    { code: 'CU', name: 'curveball', v: 0.846, hx: 8, vz: -10 },
     { code: 'CH', name: 'change-up', v: 0.914, hx: -14, vz: 6 }, // Session 34: v was 0.885 (10.9 mph under an average fastball; MLB's 8.1)
     { code: 'FS', name: 'splitter', v: 0.90, hx: -9, vz: 2 }
   ];

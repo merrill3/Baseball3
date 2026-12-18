@@ -77,3 +77,17 @@ Before designing from scratch, audit and extend what already exists in the repo:
 | **Locked (Category 5)** | Merge `Condition` and `Form` into one hidden, zero-mean, toggleable `B3.rng` state (only split `Form` if Phase 1 proves distinct multi-week drift; no new rolling 14-day telemetry tables); evidence-gate in-season `Opposition Adaptation` in Phase 1 (only build in Phase 3 if effect size is meaningful, bounded as a lightweight per-pitcher scalar countered by `Craftiness`); shared per-rating aging curves applied to **player generation now** (`js/core/players.js`), deferring full multi-season progression and `B3.overall.potential` rewrite to M6; enforce M4 Manual vs. CPU symmetry. |
 | **Locked (Category 6)** | Parked backlog preserved verbatim with `B3.game` decision-loop extensibility note and M4/M5 vs. M6/M7+ timeline split. |
 | **Locked (Category 7)** | Savant-first data strategy (reuse `tools/realdata.js` & `tools/realskills.js`); multi-year (2024–2026) pool for year-to-year repeatabilities ($r$) + 2025 single-season base for pitch-level/attack-zone/7-horizon sweeps; small verifiable Neon task packets; clean 3-Phase Roadmap. |
+---
+
+## 5. How Claude makes its own decisions (owner's choice, Dec 18, 2026)
+
+Part of the anti-drift anchor: the *way* Claude decides is fixed here, so its defaults stay predictable and reviewable.
+
+1. **Three tiers** (owner's choice):
+   - **Calibration and tooling** (fit forms, seeds, sample sizes, key names, test structure): Claude decides and lists them in the report.
+   - **Scope-shaping** (log a gap or make it a packet; a lever or a new mechanism; merging reviews; which model runs a packet; the order of packets): Claude decides, but each goes at the top of the report under **"Defaults that shape scope"**, with the option not taken in one line.
+   - **What a player sees** (names, shown ratings, screens, rules of play, save behaviour): ask the owner, one short question.
+2. **One running list** (owner's choice): every default goes into `docs/overhaul/defaults.md` with its date, its tier, where it's recorded, and a mark (keep / changed / revisit), so the owner can review them in one sitting.
+3. **Tie-breakers** (Claude's default, written down): prefer what MLB's data or the run ledger favours over what's easier to build; fewer new keys; the reversible option; never a level fix (such as `offLoss`) that hides one type's error.
+4. **Rules before data** (Claude's default): any choice between options that waits on a measurement gets its pre-set rule written before the measurement comes in.
+5. **The charter check** (Claude's default, Dec 18): every plan check, and every packet that writes a mechanism, reads this file's Decision Ledger against the plan first, so a locked decision isn't missed (the catcher's Craftiness form was nearly missed in R2.3's plan).

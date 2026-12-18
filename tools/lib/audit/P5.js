@@ -34,7 +34,8 @@ const typeOf = (t) => (X.CLASS[t] !== undefined ? t : { KC: 'CU', SV: 'CU', CS: 
 const ix = (a, b) => Array.from({ length: b - a }, (_, i) => a + i);
 
 // ---- one pass: every ball in play (not a bunt) with its features, targets and pitcher-season ----
-async function gather(dir, eng, say) {
+// each (R2.3b, optional): a row source in place of the cache, each(onRow) resolving with the row count (pitchladder.js's G-SOFT row).
+async function gather(dir, eng, say, each) {
   const cap = 700000, D = { n: 0, F: new Float32Array(cap * NBX), XR: new Float32Array(cap), ZN: new Float32Array(cap), EV: new Float32Array(cap), XW: new Float32Array(cap), GB: new Float32Array(cap),
     RV: new Float32Array(cap), Q: new Int8Array(cap), G: new Int8Array(cap), OD: new Int8Array(cap), FD: new Int8Array(cap), YR: new Int8Array(cap), PS: new Int32Array(cap), BK: new Int32Array(cap),
     GM: new Int32Array(cap), H: new Int8Array(cap), skip: 0, drop: 0, outs: 0, pa: 0, samples: [] };
@@ -69,7 +70,8 @@ async function gather(dir, eng, say) {
     }
     buf = [];
   };
-  const n = await cache.each(dir, (r) => { if (r.game_pk !== pk) { flush(); pk = r.game_pk; } buf.push(r); }, { cols: COLS });
+  const onRow = (r) => { if (r.game_pk !== pk) { flush(); pk = r.game_pk; } buf.push(r); };
+  const n = await (each ? each(onRow) : cache.each(dir, onRow, { cols: COLS }));
   flush();
   for (const e of P) { // halves: each pitcher-season's games alternated by date (P1's split)
     const g = [...e.games].sort((a, b) => (a[1].d < b[1].d ? -1 : a[1].d > b[1].d ? 1 : a[0] - b[0])); e.half = new Map(g.map(([q], j) => [q, j % 2])); e.paH = [0, 0];
@@ -206,7 +208,12 @@ function verdict(st, y) {
 }
 
 async function load(dir, eng, say, rng, tg, specs, X2M) {
-  const D = await gather(dir, eng, say); D.years = [...new Set(D.P.map((e) => e.y))].sort();
+  return prep(await gather(dir, eng, say), say, tg, specs, X2M);
+}
+// After the pass: the controls, each group's feature moments, the fits and the residuals (R2.3b: split out of load, so a gathered D from
+// another source runs the same steps).
+function prep(D, say, tg, specs, X2M) {
+  D.years = [...new Set(D.P.map((e) => e.y))].sort();
   const C = controls(D, tg), mom = Array.from({ length: TYPES.length * 2 }, () => ({ c: new Float64Array(NBX), s: new Float64Array(NBX), n: new Float64Array(NBX), q: new Float64Array(NBX) }));
   for (let i = 0; i < D.n; i++) if (D.OD[i]) for (let j = 0; j < NBX; j++) { const v = D.F[i * NBX + j], m = mom[D.G[i]]; if (fin(v)) { m.n[j]++; m.c[j] += v; m.q[j] += v * v; } }
   for (const m of mom) for (let j = 0; j < NBX; j++) { const c = m.c[j] / (m.n[j] || 1); m.s[j] = Math.sqrt(Math.max(0, m.q[j] / (m.n[j] || 1) - c * c)) || 1; m.c[j] = c; }
@@ -248,4 +255,4 @@ async function run(o) {
   return require('./P5brief').write({ o, man, D, V: all, ST, OOS, IND, E, slope, bip9, RULE, verdict, SEED });
 }
 
-module.exports = { run, gather, design, fit, resid, aggregate, stats, verdict, RULE, TG, SP };
+module.exports = { run, gather, prep, design, fit, resid, aggregate, stats, verdict, RULE, TG, SP, COLS };

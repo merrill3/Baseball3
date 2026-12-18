@@ -1,0 +1,666 @@
+{
+ "tool": "v2parity",
+ "bar": 0.001,
+ "columns": {
+  "v1": 77,
+  "v2": 78,
+  "onlyV1": [],
+  "onlyV2": [
+   "hit_distance_sc"
+  ]
+ },
+ "days": {
+  "days": 615,
+  "differ": [],
+  "v1Only": [],
+  "v2Only": []
+ },
+ "months": {
+  "2024-03": {
+   "rows1": 16634,
+   "rows2": 16634,
+   "only1": 0,
+   "only2": 0,
+   "matched": 16634,
+   "differ": {}
+  },
+  "2024-04": {
+   "rows1": 116769,
+   "rows2": 116769,
+   "only1": 0,
+   "only2": 0,
+   "matched": 116769,
+   "differ": {
+    "inning": 14,
+    "inning_topbot": 26,
+    "batter": 86,
+    "pitcher": 26,
+    "stand": 36,
+    "p_throws": 3,
+    "outs_when_up": 99,
+    "on_1b": 44,
+    "on_2b": 31,
+    "on_3b": 16,
+    "estimated_woba_using_speedangle": 5,
+    "woba_value": 1,
+    "delta_run_exp": 90,
+    "bat_speed": 3,
+    "swing_length": 3,
+    "miss_distance": 2,
+    "attack_angle": 3,
+    "attack_direction": 12,
+    "swing_path_tilt": 3,
+    "intercept_ball_minus_batter_pos_x_inches": 12,
+    "intercept_ball_minus_batter_pos_y_inches": 12,
+    "n_thruorder_pitcher": 3,
+    "n_priorpa_thisgame_player_at_bat": 32,
+    "pitcher_days_since_prev_game": 10,
+    "batter_days_since_prev_game": 31,
+    "age_pit": 26,
+    "age_bat": 71,
+    "hb": 3,
+    "pc": 81
+   }
+  },
+  "2024-05": {
+   "rows1": 118739,
+   "rows2": 118739,
+   "only1": 0,
+   "only2": 0,
+   "matched": 118739,
+   "differ": {}
+  },
+  "2024-06": {
+   "rows1": 116355,
+   "rows2": 116355,
+   "only1": 0,
+   "only2": 0,
+   "matched": 116355,
+   "differ": {}
+  },
+  "2024-07": {
+   "rows1": 108693,
+   "rows2": 108693,
+   "only1": 0,
+   "only2": 0,
+   "matched": 108693,
+   "differ": {}
+  },
+  "2024-08": {
+   "rows1": 121441,
+   "rows2": 121441,
+   "only1": 0,
+   "only2": 0,
+   "matched": 121441,
+   "differ": {}
+  },
+  "2024-09": {
+   "rows1": 113268,
+   "rows2": 113268,
+   "only1": 0,
+   "only2": 0,
+   "matched": 113268,
+   "differ": {}
+  },
+  "2024-10": {
+   "rows1": 0,
+   "rows2": 0,
+   "only1": 0,
+   "only2": 0,
+   "matched": 0,
+   "differ": {}
+  },
+  "2025-03": {
+   "rows1": 19786,
+   "rows2": 19786,
+   "only1": 0,
+   "only2": 0,
+   "matched": 19786,
+   "differ": {}
+  },
+  "2025-04": {
+   "rows1": 114767,
+   "rows2": 114767,
+   "only1": 0,
+   "only2": 0,
+   "matched": 114767,
+   "differ": {}
+  },
+  "2025-05": {
+   "rows1": 120218,
+   "rows2": 120218,
+   "only1": 0,
+   "only2": 0,
+   "matched": 120218,
+   "differ": {
+    "pitch_type": 1
+   }
+  },
+  "2025-06": {
+   "rows1": 115816,
+   "rows2": 115816,
+   "only1": 0,
+   "only2": 0,
+   "matched": 115816,
+   "differ": {}
+  },
+  "2025-07": {
+   "rows1": 107305,
+   "rows2": 107305,
+   "only1": 0,
+   "only2": 0,
+   "matched": 107305,
+   "differ": {}
+  },
+  "2025-08": {
+   "rows1": 124298,
+   "rows2": 124298,
+   "only1": 0,
+   "only2": 0,
+   "matched": 124298,
+   "differ": {}
+  },
+  "2025-09": {
+   "rows1": 110338,
+   "rows2": 110338,
+   "only1": 0,
+   "only2": 0,
+   "matched": 110338,
+   "differ": {}
+  },
+  "2025-10": {
+   "rows1": 0,
+   "rows2": 0,
+   "only1": 0,
+   "only2": 0,
+   "matched": 0,
+   "differ": {}
+  },
+  "2026-03": {
+   "rows1": 22610,
+   "rows2": 22610,
+   "only1": 0,
+   "only2": 0,
+   "matched": 22610,
+   "differ": {}
+  },
+  "2026-04": {
+   "rows1": 117333,
+   "rows2": 117333,
+   "only1": 0,
+   "only2": 0,
+   "matched": 117333,
+   "differ": {}
+  },
+  "2026-05": {
+   "rows1": 121779,
+   "rows2": 121779,
+   "only1": 0,
+   "only2": 0,
+   "matched": 121779,
+   "differ": {}
+  },
+  "2026-06": {
+   "rows1": 115920,
+   "rows2": 115920,
+   "only1": 0,
+   "only2": 0,
+   "matched": 115920,
+   "differ": {
+    "pitch_type": 6
+   }
+  },
+  "2026-07": {
+   "rows1": 109421,
+   "rows2": 109421,
+   "only1": 0,
+   "only2": 0,
+   "matched": 109421,
+   "differ": {}
+  },
+  "2026-08": {
+   "rows1": 123373,
+   "rows2": 123373,
+   "only1": 0,
+   "only2": 0,
+   "matched": 123373,
+   "differ": {}
+  },
+  "2026-09": {
+   "rows1": 106356,
+   "rows2": 106356,
+   "only1": 0,
+   "only2": 0,
+   "matched": 106356,
+   "differ": {}
+  },
+  "2026-10": {
+   "rows1": 0,
+   "rows2": 0,
+   "only1": 0,
+   "only2": 0,
+   "matched": 0,
+   "differ": {}
+  }
+ },
+ "total": {
+  "rows1": 2141219,
+  "rows2": 2141219,
+  "only1": 0,
+  "only2": 0,
+  "columns": {
+   "game_pk": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "game_date": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "at_bat_number": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "pitch_number": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "inning": {
+    "cells": 2141219,
+    "differ": 14,
+    "share": 0.000006538331669950622
+   },
+   "inning_topbot": {
+    "cells": 2141219,
+    "differ": 26,
+    "share": 0.000012142615958479726
+   },
+   "batter": {
+    "cells": 2141219,
+    "differ": 86,
+    "share": 0.000040164037401125244
+   },
+   "pitcher": {
+    "cells": 2141219,
+    "differ": 26,
+    "share": 0.000012142615958479726
+   },
+   "stand": {
+    "cells": 2141219,
+    "differ": 36,
+    "share": 0.000016812852865587314
+   },
+   "p_throws": {
+    "cells": 2141219,
+    "differ": 3,
+    "share": 0.000001401071072132276
+   },
+   "balls": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "strikes": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "outs_when_up": {
+    "cells": 2141219,
+    "differ": 99,
+    "share": 0.00004623534538036511
+   },
+   "on_1b": {
+    "cells": 2141219,
+    "differ": 44,
+    "share": 0.000020549042391273383
+   },
+   "on_2b": {
+    "cells": 2141219,
+    "differ": 31,
+    "share": 0.000014477734412033519
+   },
+   "on_3b": {
+    "cells": 2141219,
+    "differ": 16,
+    "share": 0.000007472379051372139
+   },
+   "pitch_type": {
+    "cells": 2141219,
+    "differ": 7,
+    "share": 0.000003269165834975311
+   },
+   "release_speed": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "effective_speed": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "release_extension": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "release_pos_x": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "release_pos_z": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "arm_angle": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "release_spin_rate": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "spin_axis": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "pfx_x": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "pfx_z": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "plate_x": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "plate_z": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "sz_top": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "sz_bot": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "vx0": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "vy0": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "vz0": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "ax": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "ay": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "az": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "description": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "type": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "bb_type": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "events": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "launch_speed": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "launch_angle": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "hc_x": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "hc_y": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "estimated_woba_using_speedangle": {
+    "cells": 2141219,
+    "differ": 5,
+    "share": 0.0000023351184535537933
+   },
+   "woba_value": {
+    "cells": 2141219,
+    "differ": 1,
+    "share": 4.670236907107587e-7
+   },
+   "woba_denom": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "delta_run_exp": {
+    "cells": 2141219,
+    "differ": 90,
+    "share": 0.00004203213216396828
+   },
+   "bat_speed": {
+    "cells": 2141219,
+    "differ": 3,
+    "share": 0.000001401071072132276
+   },
+   "swing_length": {
+    "cells": 2141219,
+    "differ": 3,
+    "share": 0.000001401071072132276
+   },
+   "miss_distance": {
+    "cells": 2141219,
+    "differ": 2,
+    "share": 9.340473814215174e-7
+   },
+   "attack_angle": {
+    "cells": 2141219,
+    "differ": 3,
+    "share": 0.000001401071072132276
+   },
+   "attack_direction": {
+    "cells": 2141219,
+    "differ": 12,
+    "share": 0.000005604284288529104
+   },
+   "swing_path_tilt": {
+    "cells": 2141219,
+    "differ": 3,
+    "share": 0.000001401071072132276
+   },
+   "intercept_ball_minus_batter_pos_x_inches": {
+    "cells": 2141219,
+    "differ": 12,
+    "share": 0.000005604284288529104
+   },
+   "intercept_ball_minus_batter_pos_y_inches": {
+    "cells": 2141219,
+    "differ": 12,
+    "share": 0.000005604284288529104
+   },
+   "n_thruorder_pitcher": {
+    "cells": 2141219,
+    "differ": 3,
+    "share": 0.000001401071072132276
+   },
+   "n_priorpa_thisgame_player_at_bat": {
+    "cells": 2141219,
+    "differ": 32,
+    "share": 0.000014944758102744278
+   },
+   "pitcher_days_since_prev_game": {
+    "cells": 2141219,
+    "differ": 10,
+    "share": 0.000004670236907107587
+   },
+   "batter_days_since_prev_game": {
+    "cells": 2141219,
+    "differ": 31,
+    "share": 0.000014477734412033519
+   },
+   "home_team": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "age_pit": {
+    "cells": 2141219,
+    "differ": 26,
+    "share": 0.000012142615958479726
+   },
+   "age_bat": {
+    "cells": 2141219,
+    "differ": 71,
+    "share": 0.000033158682040463864
+   },
+   "ivb": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "hb": {
+    "cells": 2141219,
+    "differ": 3,
+    "share": 0.000001401071072132276
+   },
+   "vaa": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "haa": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "zone": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "count": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "swing": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "whiff": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "contact": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "foul": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "inplay": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "bunt": {
+    "cells": 2141219,
+    "differ": 0,
+    "share": 0
+   },
+   "pc": {
+    "cells": 2141219,
+    "differ": 81,
+    "share": 0.00003782891894757145
+   }
+  }
+ },
+ "hit_distance_sc": {
+  "(not in play)": {
+   "n": 1767493,
+   "blank": 1429153
+  },
+  "ground_ball": {
+   "n": 158805,
+   "blank": 1065
+  },
+  "fly_ball": {
+   "n": 99411,
+   "blank": 190
+  },
+  "line_drive": {
+   "n": 88728,
+   "blank": 69
+  },
+  "popup": {
+   "n": 26763,
+   "blank": 30
+  },
+  "(none)": {
+   "n": 19,
+   "blank": 1
+  }
+ },
+ "misses": []
+}

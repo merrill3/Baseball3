@@ -76,9 +76,13 @@ module.exports = function (reg) {
     assert.ok(qual.rows.length < all.rows.length && qual.rows.every((r) => r.qualified));
     const act = Lb.table(L, S, { kind: 'ratings', set: 'hitters' }), res = Lb.table(L, S, { kind: 'ratings', set: 'hitters', reserves: true });
     assert.ok(act.rows.every((r) => r.status !== 'reserves') && res.rows.some((r) => r.status === 'reserves'));
-    // The ratings views together are every player of the league.
+    // The ratings views together are every player of the league: the 40-man rosters, plus emergency signings less releases
+    // (R2.1d: a signing made room on the IL is a 41st player; the 20-day season's path decides whether one happens).
     const everyone = Lb.table(L, S, { kind: 'ratings', set: 'hitters', reserves: true }).rows.length + Lb.table(L, S, { kind: 'ratings', set: 'pitchers', reserves: true }).rows.length;
-    assert.strictEqual(everyone, 30 * 40);
+    const moved = (k) => S.moves.filter((m) => m.kind === k).length;
+    // R2.2d: a player released to make room (staff.js drop) keeps their season's line and stays listed (staff.js's header), so a
+    // release doesn't shorten the list; R2.2d's 20-day path is the first here with one (LAT, day 16).
+    assert.strictEqual(everyone, 30 * 40 + moved('sign'));
   });
 
   t('a table\'s address parts round-trip; batting and pitching are qualified unless "all"', () => {

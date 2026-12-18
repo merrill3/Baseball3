@@ -21,7 +21,7 @@
 //   were drawn (so the best-drawn team gets the top target), and its ratings are shifted (as B3.players' level: hitting,
 //   pitching and grades by the shift, fielding and running by half) until its expected wins are the target.
 // - Roles by profile: the rotation is the organization's five starters, ace first by the overall as a starter; a wild
-//   flamethrower (Velocity 70 and up, Command 40 or lower) goes to the bullpen as its long man when its best reserve
+//   flamethrower (Velocity 60 and up, Command 30 or lower, on the 50-anchored scale) goes to the bullpen as its long man when its best reserve
 //   starter is within BALANCE.swapGap points of him (that one comes up, the long man goes down). The short relievers keep
 //   B3.players' roles by overall (the best the closer). Reserves don't otherwise compete for the rotation: letting the
 //   best five of its eight starters start made the league's pitching better than the population the engine's level is
@@ -39,9 +39,9 @@
     rounds: 4          // shift passes (the curve and the cap aren't straight lines, so the expected wins are re-read after each)
   };
 
-  const HIT = ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'];
+  const HIT = B3.ratings.HIT; // R2.2s (plan check item 3): the one hitting list
   const HALF = ['range', 'hands', 'arm', 'framing', 'speed', 'baserunning'];
-  const PIT = ['velocity', 'command', 'deception'];
+  const PIT = B3.ratings.PIT; // R2.2s: the one pitching list
 
   function fail(msg) { throw new Error('B3.league: ' + msg); }
   function clip(x) { return Math.round(Math.max(20, Math.min(99, x))); }
@@ -59,6 +59,26 @@
     return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
   }
 
+  // The normal's CDF (R2.2s, beside qnorm as one shared helper: Hart's double-precision algorithm as given by West 2005, about 1e-15
+  // absolute; the tail kept to relative precision, so Phi(-8) is not 0). Used by B3.pitch's quality offset.
+  function pnorm(x) {
+    const z = Math.abs(x);
+    let c;
+    if (z > 37) c = 0;
+    else {
+      const e = Math.exp(-z * z / 2);
+      if (z < 7.07106781186547) {
+        let n = 3.52624965998911e-02 * z + 0.700383064443688; n = n * z + 6.37396220353165; n = n * z + 33.912866078383; n = n * z + 112.079291497871; n = n * z + 221.213596169931; n = n * z + 220.206867912376;
+        let d = 8.83883476483184e-02 * z + 1.75566716318264; d = d * z + 16.064177579207; d = d * z + 86.7807322029461; d = d * z + 296.564248779674; d = d * z + 637.333633378831; d = d * z + 793.826512519948; d = d * z + 440.413735824752;
+        c = e * n / d;
+      } else {
+        const b = z + 1 / (z + 2 / (z + 3 / (z + 4 / (z + 0.65))));
+        c = e / b / 2.506628274631;
+      }
+    }
+    return x > 0 ? 1 - c : c;
+  }
+
   // Wins above replacement of an organization's active players, by playing time.
   function war(org) {
     const w = (p) => B3.overall.detail(p).war;
@@ -70,18 +90,18 @@
     return s;
   }
 
-  // Every rating of an organization moved by d points (as B3.players' level: hitting, pitching and grades by d, fielding and
-  // running by d / 2), kept within 20-99; Stamina doesn't move. Ratings are whole numbers, so a fractional shift is spread
+  // Every rating of an organization moved by d points (as B3.players' level: hitting, pitching and Mastery by d, fielding and
+  // running by d / 2), kept within the scale (B3.ratings.MIN-MAX, 1-99); Stamina and the inert ratings (B3.ratings.INERT) don't move. Ratings are whole numbers, so a fractional shift is spread
   // over the ratings (each rounds down or up in turn, golden-ratio steps), and the organization moves by d on average.
   function shiftOrg(org, d) {
     let j = 0;
-    const move = (x, by) => { j++; return Math.max(20, Math.min(99, x + Math.floor(by + ((j * 0.6180339887) % 1)))); };
+    const move = (x, by) => { j++; return Math.max(B3.ratings.MIN, Math.min(B3.ratings.MAX, x + Math.floor(by + ((j * 0.6180339887) % 1)))); };
     for (const k of ['regulars', 'bench', 'starters', 'relievers', 'reserves']) {
       for (const p of org[k]) {
         const r = p.ratings;
         if (p.pitches) {
           for (const x of PIT) r[x] = move(r[x], d);
-          for (const t of p.pitches) p.arsenal[t].grade = move(p.arsenal[t].grade, d);
+          for (const t of p.pitches) p.arsenal[t].mastery = move(p.arsenal[t].mastery, d);
         } else {
           for (const x of HIT) r[x] = move(r[x], d);
           for (const x of HALF) if (r[x] !== undefined) r[x] = move(r[x], d / 2);
@@ -95,7 +115,7 @@
     const starterOf = (p) => B3.overall.of(p, { role: 'SP' });
     let rot = org.starters.slice().sort((a, b) => starterOf(b) - starterOf(a));
     const spares = org.reserves.filter((p) => p.pitches && p.role === 'SP').sort((a, b) => starterOf(b) - starterOf(a));
-    const wild = (p) => p.ratings.velocity >= 70 && p.ratings.command <= 40;
+    const A = B3.ratings.AVG, wild = (p) => p.ratings.velocity >= A + 10 && p.ratings.command <= A - 20; // 70 and 40 before R2.0a's 50 anchor
     for (const p of rot) {
       if (!wild(p) || !spares.length || starterOf(spares[0]) < starterOf(p) - BALANCE.swapGap) continue;
       const up = spares[0], lr = org.relievers.find((x) => x.role === 'LR');
@@ -191,5 +211,5 @@
     return { id: t.id, code: t.id, name: t.full, players: players, lineup: lineup, pitcher: sp.id, bullpen: org.relievers.map((p) => p.id) };
   }
 
-  B3.league = { create: create, war: war, teamOverall: teamOverall, gameTeam: gameTeam, BALANCE: BALANCE };
+  B3.league = { create: create, qnorm: qnorm, pnorm: pnorm, war: war, teamOverall: teamOverall, gameTeam: gameTeam, BALANCE: BALANCE };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

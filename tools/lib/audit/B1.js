@@ -352,4 +352,4 @@ const TEXT = `**What it changes in Phase 2.**
 - Of the nine parity measures, seven match Savant's leaderboards at r 0.98–1.00; squared-up (0.83) and pull (0.96) are the cache's own versions.
 - Size: \`tables.js\` about 120 lines and \`B1.js\` about 355 (about 110 of them this brief's text), plus 10 in \`tools/audit.js\` (the \`run\` subcommand, which no earlier packet had added): past the packets' 300 lines by the brief's prose, as A3 and A5.`;
 
-module.exports = { run, M, PARITY };
+module.exports = { run, M, PARITY, values }; // values: tools/batladder.js (R2.2a) reads the engine's side with it

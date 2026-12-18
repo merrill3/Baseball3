@@ -1,0 +1,17 @@
+point: BALL.sliceLift=0.0164,SWING.sprayLA=1.5
+season 2027 (seed 1): 2430 games, 702890 pitches, 68.6 s
+season 2028 (seed 2): 2432 games, 706433 pitches, 66.8 s
+season 2029 (seed 3): 2432 games, 710087 pitches, 71.0 s
+team-games 14588; runs 4.069, HR 1.054 a team-game; mean LA 16.61 (370328 balls in play)
+pull    23.8 % of flies; EV 92.7, 95+ 50.5 %, HR 27.7 %; HR on 95+ 53.2 %
+center  39.6 % of flies; EV 92.0, 95+ 47.3 %, HR 8.9 %; HR on 95+ 18.8 %
+oppo    36.6 % of flies; EV 89.4, 95+ 36.9 %, HR 12.9 %; HR on 95+ 34.8 %
+hitter-seasons (150+ balls in play, 300+ PA): 875
+all           n  875 mean LA 16.6 SD 4.3 | wOBA per SD of mean LA 0.0006 (about 0.3 runs per 600 PA)
+   wOBA by mean LA <6 | 6-9 | 9-12 | 12-15 | 15-18 | 18-21 | 21+ :   -  (1) | 0.300 (31) | 0.299 (82) | 0.307 (208) | 0.307 (221) | 0.308 (194) | 0.303 (138)
+low power     n  287 mean LA 17.0 SD 4.2 | wOBA per SD of mean LA -0.0013 (about -0.6 runs per 600 PA)
+   wOBA by mean LA <6 | 6-9 | 9-12 | 12-15 | 15-18 | 18-21 | 21+ :   -  (0) |   -  (7) | 0.285 (23) | 0.297 (64) | 0.293 (73) | 0.297 (71) | 0.286 (49)
+middle power  n  286 mean LA 16.5 SD 4.4 | wOBA per SD of mean LA 0.0030 (about 1.4 runs per 600 PA)
+   wOBA by mean LA <6 | 6-9 | 9-12 | 12-15 | 15-18 | 18-21 | 21+ :   -  (0) | 0.295 (13) | 0.297 (27) | 0.302 (70) | 0.303 (72) | 0.306 (58) | 0.307 (46)
+high power    n  302 mean LA 16.4 SD 4.3 | wOBA per SD of mean LA 0.0018 (about 0.9 runs per 600 PA)
+   wOBA by mean LA <6 | 6-9 | 9-12 | 12-15 | 15-18 | 18-21 | 21+ :   -  (1) | 0.304 (11) | 0.310 (32) | 0.321 (74) | 0.321 (76) | 0.322 (65) | 0.316 (43)

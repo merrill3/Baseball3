@@ -39,7 +39,8 @@
 //   B3.library.fmt(col, v)               a cell as text ('.312', '3.45', '12.5', '–' for a missing value)
 //   B3.library.player(L, S, id)          a player's page: { id, name, pos, team, status, age, bats, throws, country, overall,
 //                                        potential, groups (ratings), arsenal, batting, pitching, fielding, war, diag, injury,
-//                                        injuries, moves, zone (a pitcher's 5 x 5 location grid by pitch type, or null) }
+//                                        injuries, moves, zone (a pitcher's 5 x 5 location grid by pitch type, or null), card (a
+//                                        pitcher's pitch card, B3.pitchCard.of; null for a hitter) }
 //   B3.library.team(L, S, id)            a team's page: { id, city, name, full, colors, league, mine, record, place, ranks,
 //                                        leaders, park, roster, games (B3.home.content's 162, each with its game id), extra }
 //   B3.library.moves(L, S, opts)         the moves, newest first: [{ day, team, kind, id, name, text, shuttle }]; opts: team,
@@ -277,11 +278,11 @@
     },
     ratings: {
       hitters: [NAME, TEAM, POS, col('ovr', 'Ovr', 'overall'), col('pot', 'Pot', 'potential'), col('age', 'Age', 'age', { low: true }),
-        col('bt', 'B/T', null, { text: true }), rcol('contact', 'Con'), rcol('timing', 'Tim'), rcol('launch', 'Lau'), rcol('rawPower', 'Pow'),
-        rcol('recognition', 'Rec'), rcol('discipline', 'Dis'), rcol('speed', 'Spd'), rcol('baserunning', 'BsR'), rcol('range', 'Rng'),
+        col('bt', 'B/T', null, { text: true }), rcol('contact', 'Con'), rcol('barrel', 'Bar'), rcol('launch', 'Lau'), rcol('rawPower', 'Pow'),
+        rcol('vision', 'Vis'), rcol('discipline', 'Dis'), rcol('speed', 'Spd'), rcol('baserunning', 'BsR'), rcol('range', 'Rng'),
         rcol('hands', 'Hnd'), rcol('arm', 'Arm'), rcol('framing', 'Frm')],
       pitchers: [NAME, TEAM, POS, col('ovr', 'Ovr', 'overall'), col('pot', 'Pot', 'potential'), col('age', 'Age', 'age', { low: true }),
-        col('bt', 'B/T', null, { text: true }), rcol('velocity', 'Vel'), rcol('command', 'Cmd'), rcol('deception', 'Dec'), rcol('stamina', 'Sta'),
+        col('bt', 'B/T', null, { text: true }), rcol('velocity', 'Vel'), rcol('command', 'Cmd'), rcol('stamina', 'Sta'), rcol('spin', 'Spn'), rcol('extension', 'Ext'), rcol('craftiness', 'Crf'),
         Object.assign(rcol('arsenal', 'Ars'), {}), Object.assign(rcol('fastball', 'FB'), { ref: 'ratings/arsenal' }),
         Object.assign(rcol('breaking', 'Brk'), { ref: 'ratings/arsenal' }), Object.assign(rcol('offspeed', 'Off'), { ref: 'ratings/arsenal' }),
         col('pitchCount', 'Pitches', 'pitch-types')]
@@ -615,11 +616,18 @@
 
   // ---- A player's page ----
   const RATING_GROUPS = {
-    hitting: ['contact', 'timing', 'launch', 'rawPower', 'recognition', 'discipline'],
+    hitting: B3.ratings.HIT, // R2.2s: the one hitting list
     running: ['speed', 'baserunning'],
     defense: ['range', 'hands', 'arm', 'framing'],
-    pitching: ['velocity', 'command', 'deception', 'stamina']
+    pitching: ['velocity', 'command', 'stamina', 'spin', 'extension', 'craftiness']
   };
+  // His tendencies as shown: Zone Intent is hidden (R2.0b, the ratings overhaul's spec section 3).
+  const HIDDEN_TEND = { zoneIntent: true };
+  function shownTendencies(p) {
+    const out = {};
+    for (const k in p.tendencies || {}) if (!HIDDEN_TEND[k]) out[k] = p.tendencies[k];
+    return out;
+  }
   function player(L, S, id) {
     const x = who(L, S, id);
     if (!x) return null;
@@ -627,12 +635,19 @@
     const pitcher = p.pos === 'P';
     const groups = (pitcher ? ['pitching'] : ['hitting', 'running', 'defense']).map((g) => ({ name: g,
       ratings: RATING_GROUPS[g].filter((k) => p.ratings[k] !== undefined).map((k) => ({ k: k, value: p.ratings[k], ref: 'ratings/' + k.toLowerCase() })) }));
+    // Bat Control (R2.2f; Claude's default placement, as Movement sits beside Spin and Mastery): the display rollup of Contact, Barrel
+    // and Launch, shown right after Launch and marked as a rollup (not stored, not in the overall).
+    const hit = groups.find((g) => g.name === 'hitting');
+    if (hit) {
+      const at = hit.ratings.findIndex((r) => r.k === 'launch');
+      hit.ratings.splice(at < 0 ? hit.ratings.length : at + 1, 0, { k: 'batControl', value: B3.ratings.batControl(p), ref: 'ratings/batcontrol', rollup: true });
+    }
     let arsenal = null;
     if (pitcher) {
       const a = B3.overall.arsenal(p);
       arsenal = Object.assign({}, a, { pitches: (p.pitches || []).map((code) => {
         const d = B3.data.PITCHES.find((q) => q.code === code);
-        return { code: code, name: d ? d.name : code, grade: p.arsenal[code] ? p.arsenal[code].grade : null };
+        return { code: code, name: d ? d.name : code, mastery: p.arsenal[code] ? p.arsenal[code].mastery : null };
       }) });
     }
     const bat = D.bat[id] || null, pit = D.pit[id] || null;
@@ -643,7 +658,8 @@
       id: id, p: p, name: p.name, first: p.first, last: p.last, pos: posOf(p), posName: B3.data.POS_NAME[p.pos] || (pitcher ? 'Pitcher' : p.pos),
       cross: p.cross || null, role: p.role || null, team: x.team, teamName: t ? t.full : x.team, colors: t ? t.colors : null, status: x.status,
       age: p.age, bats: p.bats, throws: p.throws, country: p.country, mine: x.team === S.user,
-      overall: o.ovr, potential: o.pot, groups: groups, arsenal: arsenal, tendencies: p.tendencies || {},
+      overall: o.ovr, potential: o.pot, groups: groups, arsenal: arsenal, tendencies: shownTendencies(p),
+      card: pitcher && B3.pitchCard ? B3.pitchCard.of(p) : null, // the pitch card (R2.1e, B3.pitchCard): speed, spin, break, the chart
       batting: bat ? { line: bat.line, rate: bat.rate, qualified: bat.qualified } : null,
       pitching: pit ? { line: pit.line, rate: pit.rate, qualified: pit.qualified } : null,
       fielding: fieldingOf(S, id),
@@ -777,6 +793,7 @@
     const out = {};
     for (const k in COLS) for (const s in COLS[k]) for (const c of COLS[k][s]) if (c.ref) out[c.ref] = true;
     for (const g in RATING_GROUPS) for (const k of RATING_GROUPS[g]) out['ratings/' + k.toLowerCase()] = true;
+    out['ratings/batcontrol'] = true; // R2.2f: the rollup on the player page
     return Object.keys(out).sort();
   }
 

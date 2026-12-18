@@ -1,0 +1,28 @@
+before day 148 act 30 res 11 n 41 n60 1 forty 40 dupes 0 
+   il p1195:IL60A p1177:IL15A p1165:IL10A p1203:IL15A 
+   resInj  
+   signed p1203(il)
+after  day 148 act 30 res 11 n 41 n60 1 forty 40 dupes 0 
+   il p1195:IL60A p1177:IL15A p1165:IL10A p1203:IL15A 
+   resInj  
+   signed p1203(il)
+before day 149 act 30 res 11 n 41 n60 0 forty 41 dupes 0 
+   il p1195:healedA p1177:IL15A p1165:IL10A p1203:IL15A 
+   resInj  
+   signed p1203(il)
+   move {"day":149,"team":"NM","kind":"activate","id":"p1195"}
+   move {"day":149,"team":"NM","kind":"option","id":"p1194"}
+after  day 149 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p1177:IL15A p1165:IL10A p1203:IL15A 
+   resInj  
+   signed p1203(il)
+before day 150 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p1177:IL15A p1165:IL10A p1203:IL15A 
+   resInj  
+   signed p1203(il)
+   move {"day":150,"team":"NM","kind":"option","id":"p1200","shuttle":true}
+   move {"day":150,"team":"NM","kind":"recall","id":"p1199","shuttle":true}
+after  day 150 act 29 res 12 n 41 n60 0 forty 41 dupes 0 
+   il p1177:IL15A p1165:IL10A p1203:IL15A 
+   resInj  
+   signed p1203(il)

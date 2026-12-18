@@ -32,7 +32,7 @@ Whichever you choose, run `smoke` first: if its three days come back and reduce,
 3. A red run means some files failed after 4 retries; the summary names them. The artifact is still uploaded. Re-run that set (it fetches everything again; each run starts empty).
 4. Each run's artifact is `audit-<set>-<run id>`: the cache (or the raw files in `raw-<set>/`), `manifest-<set>.json`, `failed.txt`, `summary.txt` and `urls.tsv`.
 
-5. **Publish** (the last step). Run the workflow once more with set **`publish`** and **`run_ids`** = the run IDs of the green season runs, one per set, separated by spaces (for example `111 222 333 444 555` for sc2024, sc2025, sc2026, lb, mlbapi; up to 6). It downloads those runs' artifacts, merges them into one cache (as "Putting the Actions artifacts into one cache" below does by hand: the month files, hash-checked; one `manifest.json`; each set's `manifest-<set>.json`), adds the `lb` and `mlbapi` raw files beside them, and uploads all of it as the assets of the Release **`audit-cache-v1`** (made on the first publish; public; not marked "latest"). Each publish **replaces every asset**: a set left out of `run_ids` is removed from the release. `RELEASE.json` and the release notes list the sets, their runs and their failed files. It stops, uploading nothing, on a set given twice, a month in two sets, two different raw files of one name, or a month file whose hash differs from its manifest. It has its own concurrency group, so it never cancels a fetch waiting its turn.
+5. **Publish** (the last step). Run the workflow once more with set **`publish`** and **`run_ids`** = the run IDs of the green season runs, one per set, separated by spaces (for example `111 222 333 444 555` for sc2024, sc2025, sc2026, lb, mlbapi; up to 6). It downloads those runs' artifacts, merges them into one cache (as "Putting the Actions artifacts into one cache" below does by hand: the month files, hash-checked; one `manifest.json`; each set's `manifest-<set>.json`), adds the `lb` and `mlbapi` raw files beside them, and uploads all of it as the assets of the Release named in the **`tag`** input (default **`audit-cache-v2`** since R2.3a; made on the first publish into that tag; public; not marked "latest"). The publish refuses **`audit-cache-v1`**, uploading nothing, unless the **`overwrite_v1`** box is ticked (default off), so v1 can't be replaced by mistake. Each publish **replaces every asset** of its release: a set left out of `run_ids` is removed from the release. `RELEASE.json` and the release notes list the sets, their runs and their failed files. It stops, uploading nothing, on a set given twice, a month in two sets, two different raw files of one name, or a month file whose hash differs from its manifest. It has its own concurrency group, so it never cancels a fetch waiting its turn.
 
 **Getting the cache** (from the release):
 - **A chat or packet session:** `gh release download` does not work there (it uses GitHub's GraphQL API, which sessions refuse, checked Dec 11), and artifacts can't be downloaded either (their storage host, `*.blob.core.windows.net`, is refused). The release's files can, through the REST API and plain downloads:
@@ -172,3 +172,28 @@ node -e '
 ## Part 2 (a chat, after the runs)
 
 On route 1, give the chat the five run IDs; it publishes them (step 5, if not done yet) and downloads the release itself. On route 2, give it the four manifests (`manifest-sc2024.json`, `-sc2025.json`, `-sc2026.json`, `-lb.json`), the output of the three checks above, the summaries (failed files, if any), and where the cache lives. The chat copies the manifests to `tools/lib/audit/`, writes `docs/overhaul/briefs/A4-fetch.md` (the plan's section 8.2 template: days and pitches per season against the accept ranges, the attack-day table, bytes per pitch, failed or missing days, the cache's location, the route used and its run time), runs `node tools/audit.js check` and `node tools/test.js`, and commits. A season outside the accept ranges, a hash mismatch or an attack-day miss is a stop (the packets' stop rule): the brief says what was found, nothing else is changed.
+
+## v2 (R2.3): `hit_distance_sc`, published as `audit-cache-v2`
+
+R2.3a added `hit_distance_sc` (Statcast's distance of a ball in play, in feet) to the cache's columns, after `hc_y`, for R2.3c's flight refit (`docs/overhaul/phase2-r23.md`). The reducer's columns come from `sources.js`, so only the three Statcast sets need fetching again; the `lb` and `mlbapi` sets haven't changed, and v1's artifacts of them stay on GitHub until **2027-03-11**. **`audit-cache-v1` stays as it is**: v2 is a second release beside it, and the publish refuses v1's tag unless `overwrite_v1` is ticked.
+
+1. **Three season runs**, from the branch that has R2.3a (`claude/optimistic-rubin-5osy34` once it is merged), one after another (the concurrency group queues them; about 40 minutes each):
+
+```
+for s in sc2024 sc2025 sc2026; do
+  gh api -X POST repos/merrill3/baseball3/actions/workflows/audit-fetch.yml/dispatches \
+    -f ref=claude/optimistic-rubin-5osy34 -f "inputs[set]=$s" -f "inputs[retention_days]=90"
+done
+gh api 'repos/merrill3/baseball3/actions/workflows/audit-fetch.yml/runs?per_page=5' --jq '.workflow_runs[] | [.id, .status, .conclusion, .display_title] | @tsv'
+```
+
+   Each run's `manifest-<set>.json` lists `hit_distance_sc` among its `columns` (blank on every pitch that isn't a ball in play).
+2. **Publish**, when all three are green: set **`publish`**, **`run_ids`** = the three new run IDs plus v1's `lb` run **48702765865** and `mlbapi` run **48704224420** (five in all), **`tag`** = **`audit-cache-v2`** (the default), `overwrite_v1` left off:
+
+```
+gh api -X POST repos/merrill3/baseball3/actions/workflows/audit-fetch.yml/dispatches -f ref=claude/optimistic-rubin-5osy34 \
+  -f "inputs[set]=publish" -f "inputs[retention_days]=14" -f "inputs[run_ids]=SC2024 SC2025 SC2026 48702765865 48704224420" -f "inputs[tag]=audit-cache-v2"
+```
+
+   The merge stops if the three seasons were reduced with different columns (all three must come from R2.3a's code).
+3. **Getting v2:** as "Getting the cache" above, with `audit-cache-v2` in place of `audit-cache-v1`. `node tools/replay.js --cache=$CACHE` needs v2: on a v1 cache it stops with "needs audit-cache-v2". The packets that ran on v1 (B1 to X4, the ladders) read the same columns from v2, so either release serves them.

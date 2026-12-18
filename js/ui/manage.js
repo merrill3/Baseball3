@@ -182,7 +182,9 @@
     const w = Math.abs(V.luck);
     c.append(el('p', 'mt-say', !(V.W + V.L) ? 'No games yet: the ladders show where your team ranks on paper.'
       : V.luck <= -2 ? 'You\'ve played like a better team than your record: ' + w + ' wins short of what your runs are worth, with ' + art(V.one[0]) + ' ' + V.one[0] + '-' + V.one[1] + ' record in one-run games.'
-        : V.luck >= 2 ? 'Your record is ' + w + ' wins better than your runs: close games have gone your way (' + V.one[0] + '-' + V.one[1] + ' in one-run games).'
+        : V.luck >= 2 ? 'Your record is ' + w + ' wins better than your runs' + (V.one[0] > V.one[1]
+          ? ': close games have gone your way (' + V.one[0] + '-' + V.one[1] + ' in one-run games).'
+          : ', though not from close games (' + V.one[0] + '-' + V.one[1] + ' in one-run games): a few lopsided games weigh on your run difference.')
           : 'Your record matches your runs.'));
     const lad = el('div', 'mt-ladders');
     lad.append(h('div', { class: 'mt-ladder-key', 'aria-hidden': 'true' },

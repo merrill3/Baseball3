@@ -1,0 +1,6 @@
+SWING.pathLA 3.2, pathSd 0.0000 / 0.0050; 2000 games, 154462 plate appearances replayed; base mean LA 14.07
+  Swing Path +1 SD (Lift)         +1.95 runs per 600 PA; mean LA +3.96 deg (0.49 runs a degree; target about +0.81); zone swing 0.2, chase 0.11, whiff/swing 0.18 pts; BB 0.21, K 0.84 pts
+  Swing Path -1 SD (Ground-ball)  -0.89 runs per 600 PA; mean LA -4.05 deg (0.22 runs a degree; target about +0.81); zone swing -0.16, chase -0.09, whiff/swing -0.01 pts; BB -0.15, K -0.55 pts
+  Aggressiveness +1 SD            -0.92 runs per 600 PA; mean LA -0.01 deg; zone swing 6.8, chase 3.04, whiff/swing 0.27 pts; BB -1.5, K -1.24 pts
+  Aggressiveness -1 SD            +0.83 runs per 600 PA; mean LA +0.03 deg; zone swing -6.38, chase -2.67, whiff/swing -0.25 pts; BB 1.55, K 1.29 pts
+  195 s

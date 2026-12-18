@@ -1,22 +1,22 @@
 // "10 points are worth": what +10 rating points do to the stats, one rating at a time (M1 step 1.3).
-// Usage: node tools/worth.js [games=800] [seed=1] [--from=60] [--only=contact,velocity] [--styles] [--pairs]
+// Usage: node tools/worth.js [games=800] [seed=1] [--from=50] [--only=contact,velocity] [--styles] [--pairs]
 //
 // Every condition plays the same seeded regular-season games between two average teams (every rating
-// 60, tools/lib/testteams.js average()). A hitting rating is raised for all 18 hitters, a pitching
+// 50, the average from R2.0a's 50 anchor, tools/lib/testteams.js average()). A hitting rating is raised for all 18 hitters, a pitching
 // rating for all 18 pitchers, and the batting against them is measured, so each row is the worth of
 // +10 points for a whole lineup or staff (divide by 9 for one player). A defense or running rating
-// (step 1.4) is raised for every fielder and runner (Framing: the catchers). --from=40 starts from 40
-// instead (every hitting and pitching rating at 40, the row at 50; defense and running stay 60), and so
+// (step 1.4) is raised for every fielder and runner (Framing: the catchers). --from=30 starts from 30
+// instead (every hitting and pitching rating at 30, the row at 40; defense and running stay 50), and so
 // on. For the equal-value check, tools/calibrate.js measures value more precisely (tools/lib/value.js);
 // this table is for the stats each rating moves. Each row prints the change from the base; the stats
 // marked * are the rating's own (DESIGN.md section 10). --pairs adds the synergy check: two ratings at
 // +20 together against the sum of each alone (the combination bonus). --styles adds the tendencies:
-// Aggressiveness at Discipline 40, 60 and 80, and Aim at Command 40, 60 and 80. It checks nothing: it is for
+// Aggressiveness at Discipline 30, 50 and 70, and Aim at Command 30, 50 and 70. It checks nothing: it is for
 // reading, and tools/calibrate.js (step 1.4) reuses it for the equal-value check. From code,
 // run(games, seed, { from, only, pairs, styles, tweak }) returns the numbers; tweak(B3) can change B3.tune first.
 'use strict';
 const { loadCore } = require('./lib/load');
-const { averagePair, HIT, PIT, DEF } = require('./lib/testteams');
+const { averagePair, HIT, PIT, DEF, AVG } = require('./lib/testteams');
 
 // Linear weights: runs each result is worth against an average plate appearance (general baseball
 // values, Claude's default). Less noisy than runs scored, which also depend on sequencing.
@@ -26,24 +26,24 @@ const LW = { BB: 0.31, '1B': 0.47, '2B': 0.77, '3B': 1.04, HR: 1.40, E: 0.50, K:
 function conditions(from) {
   const up = from + 10;
   const rows = [];
-  const hitting = { contact: 'K whiff zCon', timing: 'whiff95 pull oppo', launch: 'LAsd sweet PU', rawPower: 'EV EV90 HR/FB ISO',
-    recognition: 'chase offWhiff', discipline: 'BB chase zSw' };
+  const hitting = { barrel: 'K whiff zCon whiff95 pull oppo', launch: 'LAsd sweet PU', rawPower: 'EV EV90 HR/FB ISO',
+    vision: 'chase offWhiff', discipline: 'BB chase zSw' };
   for (const k of HIT) rows.push({ name: k, own: hitting[k], set: (p, kind) => { if (kind === 'hitter') p.ratings[k] = up; } });
-  const pitching = { velocity: 'EV hard oppo K', command: 'BB zone', deception: 'chase offWhiff' };
+  const pitching = { velocity: 'EV hard oppo K', command: 'BB zone' };
   for (const k of PIT) rows.push({ name: k, own: pitching[k], set: (p, kind) => { if (kind === 'pitcher') p.ratings[k] = up; } });
   // Defense and running (step 1.4): every fielder (Framing: the catcher), every hitter as a runner.
   const defense = { range: 'BABIP', hands: 'E DP', arm: 'XB CS', framing: 'K BB', speed: 'BABIP XB SB', baserunning: 'XB SB CS' };
-  // (These stay at 60 whatever --from is, so their row is always 60 -> 70.)
-  for (const k of DEF.concat(['framing'])) rows.push({ name: k, own: defense[k], set: (p, kind) => { if (kind === 'hitter' && k in p.ratings) p.ratings[k] = 70; } });
-  rows.push({ name: 'grades', own: 'whiff K', set: (p, kind) => { if (kind === 'pitcher') for (const t in p.arsenal) p.arsenal[t].grade = up; } });
-  rows.push({ name: 'putAway', own: 'whiff K', set: (p, kind, B3) => { if (kind === 'pitcher') p.arsenal[B3.ratings.putAway(p.pitches, grades(p))].grade = up; } });
+  // (These stay at the average, 50, whatever --from is, so their row is always 50 -> 60.)
+  for (const k of DEF.concat(['framing'])) rows.push({ name: k, own: defense[k], set: (p, kind) => { if (kind === 'hitter' && k in p.ratings) p.ratings[k] = AVG + 10; } });
+  rows.push({ name: 'mastery', own: 'whiff K', set: (p, kind) => { if (kind === 'pitcher') for (const t in p.arsenal) p.arsenal[t].mastery = up; } });
+  rows.push({ name: 'putAway', own: 'whiff K', set: (p, kind, B3) => { if (kind === 'pitcher') p.arsenal[B3.ratings.putAway(p.pitches, mastery(p))].mastery = up; } });
   rows.push({ name: 'stamina SP', own: 'SPpit SPip', set: (p, kind) => { if (kind === 'pitcher' && p.role === 'SP') p.ratings.stamina += 10; } });
   rows.push({ name: 'shape +0.5', own: 'GB HR/FB', set: (p, kind) => { if (kind === 'pitcher') for (const t in p.arsenal) p.arsenal[t].shape = 0.5; } });
-  for (const w of ['Patient', 'Aggressive']) rows.push({ name: w, own: 'zSw chase BB', set: (p, kind) => { if (kind === 'hitter') p.tendencies.aggressiveness = w; } });
-  for (const w of ['Nibbler', 'Attacker']) rows.push({ name: w, own: 'zone BB', set: (p, kind) => { if (kind === 'pitcher') p.tendencies.aim = w; } });
+  // Aggressiveness (continuous from R2.0b): 35 reads Patient, 65 Aggressive. (Aim's rows went with Aim.)
+  for (const [w, v] of [['Patient', 35], ['Aggressive', 65]]) rows.push({ name: w, own: 'zSw chase BB', set: (p, kind) => { if (kind === 'hitter') p.tendencies.aggressiveness = v; } });
   return rows;
 }
-function grades(p) { const g = {}; for (const t of p.pitches) g[t] = p.arsenal[t].grade; return g; }
+function mastery(p) { const g = {}; for (const t of p.pitches) g[t] = p.arsenal[t].mastery; return g; }
 
 // Teams with every rating at `from`, then the condition applied.
 function teams(B3, from, set) {
@@ -52,7 +52,7 @@ function teams(B3, from, set) {
     for (const id in side.players) {
       const p = side.players[id], kind = p.pitches ? 'pitcher' : 'hitter';
       for (const k in p.ratings) if (k !== 'stamina' && DEF.indexOf(k) < 0 && k !== 'framing') p.ratings[k] = from;
-      if (p.arsenal) for (const type in p.arsenal) p.arsenal[type].grade = from;
+      if (p.arsenal) for (const type in p.arsenal) p.arsenal[type].mastery = from;
       if (set) set(p, kind, B3);
     }
   }
@@ -182,7 +182,7 @@ function values(s) { const o = {}; for (const [n, , f] of COLS) o[n] = f(s); ret
 
 function run(games, seed, opts) {
   opts = opts || {};
-  const from = opts.from === undefined ? 60 : opts.from;
+  const from = opts.from === undefined ? AVG : opts.from;
   const B3 = loadCore();
   if (opts.tweak) opts.tweak(B3); // for experiments: change B3.tune before the games
   const out = { games: games, seed: seed, from: from, base: values(play(B3, games, seed, () => teams(B3, from))), rows: [], pairs: [] };
@@ -192,9 +192,9 @@ function run(games, seed, opts) {
   }
   if (opts.styles) {
     // The tendencies against the rating they pay off with (owner's choices, Session 4): Aggressiveness
-    // with Discipline, Aim with Command. Each cell is runs per team-game against the Balanced cell at the
-    // same rating (for Aim, runs allowed: below 0 is better).
-    const cells = [['discipline', 'aggressiveness', ['Patient', 'Aggressive'], 'hitter'], ['command', 'aim', ['Nibbler', 'Attacker'], 'pitcher']];
+    // with Discipline (Aim with Command until R2.0b). Each cell is runs per team-game against the Balanced cell at the
+    // same rating. Aggressiveness is continuous from R2.0b: 35 reads Patient, 65 Aggressive.
+    const cells = [['discipline', 'aggressiveness', [35, 65], 'hitter']];
     for (const [rating, tend, words, kind] of cells) {
       if (typeof opts.styles === 'string' && opts.styles !== kind) continue;
       for (const at of [from - 20, from, from + 20]) {
@@ -207,7 +207,7 @@ function run(games, seed, opts) {
     }
   }
   if (opts.pairs) {
-    const PAIRS = [['contact', 'rawPower'], ['contact', 'launch'], ['rawPower', 'launch'], ['timing', 'recognition'], ['velocity', 'command'], ['command', 'deception']];
+    const PAIRS = [['barrel', 'rawPower'], ['barrel', 'launch'], ['rawPower', 'launch'], ['barrel', 'vision'], ['velocity', 'command']];
     const at = from + 20, cache = {};
     const one = (k) => (cache[k] || (cache[k] = values(play(B3, games, seed, () => teams(B3, from, (p) => { if (k in p.ratings) p.ratings[k] = at; }))))).runs;
     for (const [a, b] of PAIRS) {
@@ -239,7 +239,7 @@ function report(r) {
     lines.push('');
     lines.push('Tendencies against the rating they pay off with: change from Balanced at the same rating (runs and LW per team-game, BB and K in points)');
     for (const st of r.styles) {
-      lines.push(('  ' + st.rating + ' ' + st.at).padEnd(18) + st.cells.map((c) => c.word.padEnd(11) + 'runs ' + (c.runs >= 0 ? '+' : '') + c.runs.toFixed(2) +
+      lines.push(('  ' + st.rating + ' ' + st.at).padEnd(18) + st.cells.map((c) => ('at ' + c.word).padEnd(11) + 'runs ' + (c.runs >= 0 ? '+' : '') + c.runs.toFixed(2) +
         ' LW ' + (c.lw >= 0 ? '+' : '') + c.lw.toFixed(2) + ' BB ' + (c.bb >= 0 ? '+' : '') + c.bb.toFixed(1) + ' K ' + (c.k >= 0 ? '+' : '') + c.k.toFixed(1)).join('   '));
     }
   }
@@ -263,7 +263,7 @@ if (require.main === module) {
   const opt = (k) => { const a = args.find((x) => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : undefined; };
   const only = opt('only');
   console.log(report(run(parseInt(pos[0] || '800', 10), pos[1] || '1', {
-    from: opt('from') === undefined ? 60 : parseInt(opt('from'), 10),
+    from: opt('from') === undefined ? AVG : parseInt(opt('from'), 10),
     only: only ? only.split(',') : null,
     pairs: args.includes('--pairs'),
     styles: args.includes('--styles') || opt('styles')
