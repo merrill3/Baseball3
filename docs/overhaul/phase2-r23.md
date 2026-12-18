@@ -98,6 +98,8 @@ The owner's rule: split the Opus-high packets into smaller Opus-medium ones that
 3. The runs can only be held with a lever off the packet's list. Report the fit you reached instead.
 4. The channel says the credit limit was reached: finish nothing new and push what's there.
 
+**Rules (owner's choice, Dec 18; charter 5.6–5.8):** every pre-set rule passes the noise check (the unchanged engine fails it at most 1 in 10) before the packet runs, and a mechanism that moves more than one gated target gets one named, MLB-fitted lever per target.
+
 On a stop: keep everything committed and pushed, write what stopped it, what was tried and what would unblock it, and don't start the next packet.
 
 ### R2.3a The fetch plumbing (Opus, medium; tools only)

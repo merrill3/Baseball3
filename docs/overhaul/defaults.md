@@ -82,3 +82,7 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | j3b's one fitted lever is E1's strength (a blend of C3's and E1's depth loss) | a hold | state 298 | |
 | Dec 18 | S | The outfield 15 ft deeper ships in j3b, named, not fitted | its own fidelity packet | state 297 | |
 | Dec 18 | S | Overnight, Opus medium packets go to cloud sessions the architect starts | wait for the owner to paste them in Duet | state 298 | |
+| Dec 18 | — | The noise check: a pre-set rule the unchanged engine fails more than 1 in 10 is widened (equally, MLB intervals never narrowed) before the packet runs: **owner's choice** | rules as tight as written | charter 5.6, state 299 | owner's choice |
+| Dec 18 | — | A lever for each gated target a mechanism moves, each named and MLB-fitted: **owner's choice** | one fitted lever a packet | charter 5.7, state 299 | owner's choice |
+| Dec 18 | S | Packets that failed an unchecked rule (r2, the k4 re-run) re-run on fresh seeds under the checked rule, not re-judged on their shown numbers | re-judge the same runs | charter 5.8, state 299 | |
+| Dec 18 | C | The noise check: at least six seed sets, the whole rule at once, bands widened by one common factor | per-gate checks | charter 5.6 | |
