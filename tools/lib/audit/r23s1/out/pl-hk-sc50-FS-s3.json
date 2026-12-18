@@ -1,0 +1,1299 @@
+{
+ "tool": "tools/pitchladder.js",
+ "columns": {
+  "type": "built",
+  "release_speed": "built",
+  "perceived_speed": "built (per pitcher: extension, R2.1b)",
+  "flight_ms": "built",
+  "rpm": "built (R2.1c: Spin, the type, speed, slot, extension)",
+  "spin_efficiency": "built (R2.1c: one per type, P2's active-spin medians)",
+  "ivb": "built (R2.1c: P2's models, Spin, Mastery, their own draws, the park's air)",
+  "hb": "built (R2.1c, as ivb)",
+  "release_height": "built (R2.1b)",
+  "release_side": "built (R2.1b)",
+  "extension": "built (R2.1b)",
+  "arm_angle": "built (R2.1b)",
+  "vaa": "built (R2.1d: release, spot, gravity, break)",
+  "haa": "built (R2.1d)",
+  "swing": "built",
+  "whiff": "built",
+  "contact": "built",
+  "exit_speed": "built",
+  "launch_angle": "built"
+ },
+ "games": 2430,
+ "seed": "3",
+ "seasons": 1,
+ "pitches": 739744,
+ "pitchers": 611,
+ "align": 0,
+ "ff_flight_ms": "383 / 394 / 401 / 409 / 424",
+ "ff_perceived_mph": "88.59 / 91.7 / 93.55 / 95.16 / 97.9",
+ "rows": [
+  {
+   "id": "L1.velocity.fb_velo",
+   "stat": "fastball (FF SI FC) speed, per pitcher, mph",
+   "mlb": "89.62 / 92.14 / 93.78 / 95.42 / 97.81",
+   "mlb_n": 843,
+   "n": 603,
+   "engine": "88.04 / 90.93 / 92.65 / 94.35 / 96.86  (width 1.08x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.velocity.ff_velo",
+   "stat": "four-seam speed, per pitcher, mph",
+   "mlb": "90.82 / 92.86 / 94.39 / 95.92 / 97.88",
+   "mlb_n": 749,
+   "n": 440,
+   "engine": "88.86 / 92.07 / 93.54 / 95 / 97.13  (width 1.17x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.extension.extension",
+   "stat": "fastball extension, per pitcher, ft",
+   "mlb": "5.77 / 6.2 / 6.48 / 6.72 / 7.16",
+   "mlb_n": 843,
+   "n": 603,
+   "engine": "5.74 / 6.24 / 6.51 / 6.75 / 7.15  (width 1.02x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.arm_slot.arm_angle",
+   "stat": "arm angle, per pitcher, deg",
+   "mlb": "16.86 / 31.31 / 38.78 / 45.45 / 55.23",
+   "mlb_n": 843,
+   "n": 609,
+   "engine": "17.43 / 30.37 / 38.78 / 45.26 / 55.17  (width 0.98x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.arm_slot.release_z",
+   "stat": "fastball release height, per pitcher, ft",
+   "mlb": "5.02 / 5.52 / 5.81 / 6.05 / 6.48",
+   "mlb_n": 843,
+   "n": 603,
+   "engine": "4.9 / 5.43 / 5.81 / 6.04 / 6.35  (width 0.99x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.arm_slot.release_x",
+   "stat": "fastball release side (arm side +), per pitcher, ft",
+   "mlb": "0.78 / 1.4 / 1.88 / 2.32 / 3.09",
+   "mlb_n": 843,
+   "n": 603,
+   "engine": "0.88 / 1.45 / 1.88 / 2.32 / 3  (width 0.92x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "P6.across.whiff.2025",
+   "stat": "whiff per swing (pts) per mph of primary fastball, across pitchers (G-VELO-engine)",
+   "mlb": "0.856 [0.675, 1.055]",
+   "engine": "1.154 [0.992, 1.325]",
+   "n": 283,
+   "verdict": "miss"
+  },
+  {
+   "id": "P6.across.k.2025",
+   "stat": "K % (pts) per mph of primary fastball, across pitchers",
+   "mlb": "0.936 [0.745, 1.132]",
+   "engine": "1.374 [1.198, 1.543]",
+   "n": 283,
+   "verdict": "miss"
+  },
+  {
+   "id": "P6.json velocity.2025.sd",
+   "stat": "SD of primary-fastball speed across pitchers, mph (out/P6.json)",
+   "mlb": "2.413",
+   "mlb_n": null,
+   "engine": "2.56",
+   "n": 283,
+   "verdict": "pass"
+  },
+  {
+   "id": "P6.json velocity.2025.game_sd",
+   "stat": "game-to-game SD of a pitcher's fastball speed, mph (out/P6.json)",
+   "mlb": "0.684",
+   "mlb_n": null,
+   "engine": "0.683",
+   "n": 7110,
+   "verdict": "pass"
+  },
+  {
+   "id": "P6.json perceived_speed.2025.per_ft",
+   "stat": "perceived mph per foot of extension, fastballs, across pitchers (out/P6.json)",
+   "mlb": "1.676 [1.618, 1.73]",
+   "engine": "1.714",
+   "n": 603,
+   "verdict": "pass"
+  },
+  {
+   "id": "P6.sep.fe.whiff.2025",
+   "stat": "G-SEP: secondaries' whiff per swing per mph of the day's fastball, own speed held, within pitcher and type",
+   "mlb": "0.017 [0.013, 0.022]",
+   "engine": "0.015 [0.009, 0.021]",
+   "n": 280,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.spd_FF",
+   "stat": "mean speed of FF, mph",
+   "mlb": "90.82 / 92.86 / 94.39 / 95.92 / 97.88",
+   "mlb_n": 749,
+   "n": 440,
+   "engine": "88.86 / 92.07 / 93.54 / 95 / 97.13  (width 1.17x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.spin_FF",
+   "stat": "mean spin rate of FF, rpm",
+   "mlb": "2055.13 / 2210.9 / 2293.74 / 2386.42 / 2535.71",
+   "mlb_n": 749,
+   "n": 440,
+   "engine": "2071.14 / 2204.13 / 2296.83 / 2390.29 / 2503.4  (width 0.9x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.ivb_FF",
+   "stat": "mean induced vertical break of FF, in",
+   "mlb": "10.8 / 14.11 / 15.76 / 16.98 / 18.65",
+   "mlb_n": 749,
+   "n": 440,
+   "engine": "10.35 / 13.4 / 15.11 / 16.69 / 18.88  (width 1.09x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.hb_FF",
+   "stat": "mean arm-side horizontal break of FF, in",
+   "mlb": "2.47 / 5.8 / 7.77 / 10.02 / 13.55",
+   "mlb_n": 749,
+   "n": 440,
+   "engine": "1.57 / 5.28 / 8.15 / 10.25 / 12.96  (width 1.03x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.vaa_FF",
+   "stat": "mean vertical approach angle of FF, deg",
+   "mlb": "-5.48 / -5 / -4.72 / -4.43 / -3.99",
+   "mlb_n": 749,
+   "n": 440,
+   "engine": "-5.38 / -4.91 / -4.61 / -4.35 / -4.04  (width 0.9x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.haa_FF",
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of FF (100+ pitc…",
+   "mlb": "0.12 / 0.81 / 1.23 / 1.69 / 2.42",
+   "mlb_n": 749,
+   "n": 440,
+   "engine": "-0.44 / 0.39 / 0.98 / 1.56 / 2.31  (width 1.2x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.spd_SI",
+   "stat": "mean speed of SI, mph",
+   "mlb": "89.94 / 92.28 / 93.76 / 95.46 / 97.61",
+   "mlb_n": 551,
+   "n": 293,
+   "engine": "88.48 / 91.02 / 92.5 / 93.97 / 96.44  (width 1.04x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.spin_SI",
+   "stat": "mean spin rate of SI, rpm",
+   "mlb": "1959.29 / 2094.39 / 2192.56 / 2292.06 / 2424.3",
+   "mlb_n": 551,
+   "n": 293,
+   "engine": "1959.52 / 2077.48 / 2176.18 / 2260.89 / 2379.92  (width 0.9x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.ivb_SI",
+   "stat": "mean induced vertical break of SI, in",
+   "mlb": "2 / 6.1 / 8.58 / 11.05 / 14.24",
+   "mlb_n": 551,
+   "n": 293,
+   "engine": "2.44 / 6.34 / 8.98 / 11.38 / 14.71  (width 1x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.hb_SI",
+   "stat": "mean arm-side horizontal break of SI, in",
+   "mlb": "10.9 / 13.87 / 15.23 / 16.39 / 17.81",
+   "mlb_n": 551,
+   "n": 293,
+   "engine": "10.46 / 12.8 / 14.35 / 15.68 / 17.16  (width 0.97x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.vaa_SI",
+   "stat": "mean vertical approach angle of SI, deg",
+   "mlb": "-6.68 / -6.11 / -5.78 / -5.49 / -5.04",
+   "mlb_n": 551,
+   "n": 293,
+   "engine": "-6.95 / -6.49 / -6.12 / -5.85 / -5.38  (width 0.96x)",
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.movement.haa_SI",
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of SI (100+ pitc…",
+   "mlb": "-0.69 / -0.04 / 0.39 / 0.83 / 1.64",
+   "mlb_n": 551,
+   "n": 293,
+   "engine": "-1.4 / -0.72 / -0.09 / 0.42 / 1.22  (width 1.13x)",
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.movement.spd_FC",
+   "stat": "mean speed of FC, mph",
+   "mlb": "85.14 / 87.84 / 89.65 / 91.03 / 93.31",
+   "mlb_n": 335,
+   "n": 145,
+   "engine": "84.7 / 87.31 / 88.64 / 89.85 / 92.15  (width 0.91x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.spin_FC",
+   "stat": "mean spin rate of FC, rpm",
+   "mlb": "2096.5 / 2259.88 / 2369.39 / 2494.97 / 2680.54",
+   "mlb_n": 334,
+   "n": 145,
+   "engine": "2104.19 / 2249.76 / 2378.07 / 2533.78 / 2681.85  (width 0.99x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.ivb_FC",
+   "stat": "mean induced vertical break of FC, in",
+   "mlb": "3.71 / 6.56 / 8.19 / 9.83 / 12.18",
+   "mlb_n": 335,
+   "n": 145,
+   "engine": "3.93 / 6.19 / 8.69 / 10.44 / 12.52  (width 1.01x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.hb_FC",
+   "stat": "mean arm-side horizontal break of FC, in",
+   "mlb": "-5.07 / -3.33 / -1.72 / -0.53 / 1.56",
+   "mlb_n": 335,
+   "n": 145,
+   "engine": "-5.24 / -3.21 / -1.62 / -0.12 / 1.62  (width 1.04x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.vaa_FC",
+   "stat": "mean vertical approach angle of FC, deg",
+   "mlb": "-7.42 / -6.62 / -6.04 / -5.53 / -4.89",
+   "mlb_n": 335,
+   "n": 145,
+   "engine": "-7.46 / -6.84 / -6.47 / -5.87 / -5.05  (width 0.95x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.haa_FC",
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of FC (100+ pitc…",
+   "mlb": "1.51 / 2.13 / 2.56 / 3.02 / 3.67",
+   "mlb_n": 335,
+   "n": 145,
+   "engine": "1 / 1.91 / 2.4 / 3.06 / 3.87  (width 1.33x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.spd_SL",
+   "stat": "mean speed of SL, mph",
+   "mlb": "81.41 / 84.97 / 86.39 / 87.83 / 89.84",
+   "mlb_n": 516,
+   "n": 416,
+   "engine": "81.22 / 83.62 / 85.16 / 87.12 / 89.57  (width 0.99x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.spin_SL",
+   "stat": "mean spin rate of SL, rpm",
+   "mlb": "2081.85 / 2293.59 / 2428.88 / 2570.89 / 2781.99",
+   "mlb_n": 516,
+   "n": 416,
+   "engine": "2043.31 / 2268.83 / 2391.2 / 2543.79 / 2735.26  (width 0.99x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.ivb_SL",
+   "stat": "mean induced vertical break of SL, in",
+   "mlb": "-3.62 / -0.38 / 1.92 / 4.1 / 7.09",
+   "mlb_n": 516,
+   "n": 416,
+   "engine": "-3.18 / 0.06 / 1.95 / 4.42 / 7.06  (width 0.96x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.hb_SL",
+   "stat": "mean arm-side horizontal break of SL, in",
+   "mlb": "-9.22 / -5.57 / -3.82 / -2.36 / -0.64",
+   "mlb_n": 516,
+   "n": 416,
+   "engine": "-8.11 / -5.68 / -3.97 / -2.07 / 0.35  (width 0.99x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.vaa_SL",
+   "stat": "mean vertical approach angle of SL, deg",
+   "mlb": "-8.76 / -8.13 / -7.64 / -7.24 / -6.4",
+   "mlb_n": 516,
+   "n": 416,
+   "engine": "-9.32 / -8.57 / -7.94 / -7.42 / -6.36  (width 1.26x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.haa_SL",
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of SL (100+ pitc…",
+   "mlb": "1.59 / 2.4 / 2.92 / 3.45 / 4.43",
+   "mlb_n": 516,
+   "n": 416,
+   "engine": "1.31 / 2.24 / 2.86 / 3.44 / 4.54  (width 1.14x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.spd_ST",
+   "stat": "mean speed of ST, mph",
+   "mlb": "77.66 / 80.73 / 82.46 / 84.21 / 86.76",
+   "mlb_n": 313,
+   "n": 0,
+   "engine": "not built (the engine has no ST)",
+   "verdict": "not built"
+  },
+  {
+   "id": "L1.movement.spin_ST",
+   "stat": "mean spin rate of ST, rpm",
+   "mlb": "2179.94 / 2424.73 / 2566.78 / 2733.12 / 3000.09",
+   "mlb_n": 313,
+   "n": 0,
+   "engine": "not built (the engine has no ST)",
+   "verdict": "not built"
+  },
+  {
+   "id": "L1.movement.ivb_ST",
+   "stat": "mean induced vertical break of ST, in",
+   "mlb": "-4.56 / -1.32 / 0.82 / 3.1 / 6.38",
+   "mlb_n": 313,
+   "n": 0,
+   "engine": "not built (the engine has no ST)",
+   "verdict": "not built"
+  },
+  {
+   "id": "L1.movement.hb_ST",
+   "stat": "mean arm-side horizontal break of ST, in",
+   "mlb": "-17.42 / -15.21 / -13.58 / -11.94 / -8.58",
+   "mlb_n": 313,
+   "n": 0,
+   "engine": "not built (the engine has no ST)",
+   "verdict": "not built"
+  },
+  {
+   "id": "L1.movement.vaa_ST",
+   "stat": "mean vertical approach angle of ST, deg",
+   "mlb": "-9.02 / -8.29 / -7.76 / -7.33 / -6.68",
+   "mlb_n": 313,
+   "n": 0,
+   "engine": "not built (the engine has no ST)",
+   "verdict": "not built"
+  },
+  {
+   "id": "L1.movement.haa_ST",
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of ST (100+ pitc…",
+   "mlb": "2.96 / 3.52 / 4.11 / 4.6 / 5.49",
+   "mlb_n": 313,
+   "n": 0,
+   "engine": "not built (the engine has no ST)",
+   "verdict": "not built"
+  },
+  {
+   "id": "L1.movement.spd_CU",
+   "stat": "mean speed of CU, mph",
+   "mlb": "73.66 / 77.7 / 79.82 / 81.67 / 84.77",
+   "mlb_n": 336,
+   "n": 214,
+   "engine": "72.82 / 76.45 / 78.77 / 81.11 / 84  (width 1.01x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.spin_CU",
+   "stat": "mean spin rate of CU, rpm",
+   "mlb": "2182.5 / 2430.16 / 2582.02 / 2742 / 3059.74",
+   "mlb_n": 336,
+   "n": 214,
+   "engine": "2073.08 / 2369.73 / 2576.45 / 2781.79 / 3081.12  (width 1.15x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.ivb_CU",
+   "stat": "mean induced vertical break of CU, in",
+   "mlb": "-16.71 / -13.22 / -10.19 / -7.51 / -3.38",
+   "mlb_n": 336,
+   "n": 214,
+   "engine": "-15.06 / -11.29 / -8.64 / -5 / 0.15  (width 1.14x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.hb_CU",
+   "stat": "mean arm-side horizontal break of CU, in",
+   "mlb": "-15.4 / -11.45 / -8.8 / -6.46 / -2.85",
+   "mlb_n": 336,
+   "n": 214,
+   "engine": "-17.31 / -13.34 / -10.4 / -7.59 / -3.8  (width 1.08x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.vaa_CU",
+   "stat": "mean vertical approach angle of CU, deg",
+   "mlb": "-11.01 / -10.35 / -9.76 / -9.17 / -8.43",
+   "mlb_n": 336,
+   "n": 214,
+   "engine": "-12.07 / -11.31 / -10.63 / -9.66 / -7.88  (width 1.62x)",
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.movement.haa_CU",
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of CU (100+ pitc…",
+   "mlb": "1.56 / 2.21 / 2.79 / 3.41 / 4.5",
+   "mlb_n": 336,
+   "n": 214,
+   "engine": "2.05 / 3.34 / 3.98 / 4.75 / 6.01  (width 1.35x)",
+   "verdict": "miss"
+  },
+  {
+   "id": "L1.movement.spd_CH",
+   "stat": "mean speed of CH, mph",
+   "mlb": "80.03 / 84.48 / 86.26 / 88.26 / 90.84",
+   "mlb_n": 506,
+   "n": 244,
+   "engine": "79.28 / 83.09 / 84.85 / 87 / 90.12  (width 1x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.spin_CH",
+   "stat": "mean spin rate of CH, rpm",
+   "mlb": "1306.89 / 1581.66 / 1755.88 / 1977.65 / 2213.81",
+   "mlb_n": 505,
+   "n": 244,
+   "engine": "1302.88 / 1558.9 / 1750.41 / 1972.66 / 2220.28  (width 1.01x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.ivb_CH",
+   "stat": "mean induced vertical break of CH, in",
+   "mlb": "-1.38 / 2.07 / 4.51 / 7.39 / 11.43",
+   "mlb_n": 506,
+   "n": 244,
+   "engine": "-0.63 / 3.03 / 5.92 / 8.53 / 11.83  (width 0.97x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.hb_CH",
+   "stat": "mean arm-side horizontal break of CH, in",
+   "mlb": "10.1 / 12.69 / 14.49 / 15.87 / 17.66",
+   "mlb_n": 506,
+   "n": 244,
+   "engine": "9.82 / 12.26 / 13.58 / 15.1 / 17.64  (width 1.03x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.vaa_CH",
+   "stat": "mean vertical approach angle of CH, deg",
+   "mlb": "-8.3 / -7.72 / -7.34 / -7.02 / -6.54",
+   "mlb_n": 506,
+   "n": 244,
+   "engine": "-8.49 / -7.91 / -7.54 / -7.18 / -6.56  (width 1.1x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.movement.haa_CH",
+   "stat": "mean horizontal approach angle (sign flipped for left-handers) of CH (100+ pitc…",
+   "mlb": "-0.81 / -0.13 / 0.32 / 0.82 / 1.6",
+   "mlb_n": 506,
+   "n": 244,
+   "engine": "-1.4 / -0.58 / -0.03 / 0.5 / 1.26  (width 1.1x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.FF_v_sd",
+   "stat": "FF induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "1.641",
+   "mlb_n": 499,
+   "engine": "1.77",
+   "n": 440,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.FF_h_sd",
+   "stat": "FF arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "2.666",
+   "mlb_n": 499,
+   "engine": "2.665",
+   "n": 440,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.SI_v_sd",
+   "stat": "SI induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "2.532",
+   "mlb_n": 296,
+   "engine": "2.393",
+   "n": 293,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.SI_h_sd",
+   "stat": "SI arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "1.683",
+   "mlb_n": 296,
+   "engine": "1.569",
+   "n": 293,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.FC_v_sd",
+   "stat": "FC induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "2.851",
+   "mlb_n": 169,
+   "engine": "2.696",
+   "n": 145,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.FC_h_sd",
+   "stat": "FC arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "1.828",
+   "mlb_n": 169,
+   "engine": "1.662",
+   "n": 145,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.SL_v_sd",
+   "stat": "SL induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "3.07",
+   "mlb_n": 299,
+   "engine": "3.063",
+   "n": 416,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.SL_h_sd",
+   "stat": "SL arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "2.567",
+   "mlb_n": 299,
+   "engine": "2.514",
+   "n": 416,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.ST_v_sd",
+   "stat": "ST break SD across pitchers (MLB: residual SD)",
+   "mlb": "2.899",
+   "mlb_n": 174,
+   "n": 0,
+   "engine": "not built (the engine has no ST)",
+   "verdict": "not built"
+  },
+  {
+   "id": "L1.mastery.ST_h_sd",
+   "stat": "ST break SD across pitchers (MLB: residual SD)",
+   "mlb": "2.482",
+   "mlb_n": 174,
+   "n": 0,
+   "engine": "not built (the engine has no ST)",
+   "verdict": "not built"
+  },
+  {
+   "id": "L1.mastery.CU_v_sd",
+   "stat": "CU induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "3.578",
+   "mlb_n": 190,
+   "engine": "3.678",
+   "n": 214,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.CU_h_sd",
+   "stat": "CU arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "2.968",
+   "mlb_n": 190,
+   "engine": "2.96",
+   "n": 214,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.CH_v_sd",
+   "stat": "CH induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "2.933",
+   "mlb_n": 226,
+   "engine": "2.895",
+   "n": 244,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.CH_h_sd",
+   "stat": "CH arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "2.088",
+   "mlb_n": 226,
+   "engine": "2.094",
+   "n": 244,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.FS_v_sd",
+   "stat": "FS induced vertical break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "2.568",
+   "mlb_n": 75,
+   "engine": "2.509",
+   "n": 54,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.mastery.FS_h_sd",
+   "stat": "FS arm-side break residual SD across pitchers (after speed, arm angle, extension), in (MLB: residual SD)",
+   "mlb": "2.377",
+   "mlb_n": 75,
+   "engine": "2.218",
+   "n": 54,
+   "verdict": "pass"
+  },
+  {
+   "id": "P3 ff_ride",
+   "stat": "four-seam induced vertical break against arm angle, r, per pitcher (docs/overhaul/briefs/P3.md; not in the ledger)",
+   "mlb": "0.72 [0.62, 0.8]",
+   "engine": "0.726",
+   "n": 440,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.air.pitch_break_ratio",
+   "stat": "break magnitude at the thinnest-air park (5310 ft, density 0.844) over the same pitchers elsewhere",
+   "mlb": "0.804 [0.797, 0.813] at Coors (0.82); scaled here 0.83 [0.824, 0.838]",
+   "mlb_n": 14120,
+   "engine": "0.835",
+   "n": 793,
+   "verdict": "pass"
+  },
+  {
+   "id": "X3 FF_whiff_steep",
+   "stat": "four-seamers up, steep VAA (height-controlled): whiff per swing, % (docs/overhaul/briefs/X3.md; not in the ledger)",
+   "mlb": "23.1",
+   "mlb_n": null,
+   "engine": "19.3",
+   "n": 13565,
+   "verdict": "pass"
+  },
+  {
+   "id": "X3 FF_whiff_middle",
+   "stat": "four-seamers up, middle VAA (height-controlled): whiff per swing, % (docs/overhaul/briefs/X3.md; not in the ledger)",
+   "mlb": "29.5",
+   "mlb_n": null,
+   "engine": "25.926",
+   "n": 14665,
+   "verdict": "pass"
+  },
+  {
+   "id": "X3 FF_whiff_flat",
+   "stat": "four-seamers up, flat VAA (height-controlled): whiff per swing, % (docs/overhaul/briefs/X3.md; not in the ledger)",
+   "mlb": "32.8",
+   "mlb_n": null,
+   "engine": "32.986",
+   "n": 15925,
+   "verdict": "pass"
+  },
+  {
+   "id": "X3 FF_whiff_gap",
+   "stat": "four-seamers up: flat minus steep, points",
+   "mlb": "9.7",
+   "mlb_n": null,
+   "engine": "13.686",
+   "n": 29490,
+   "verdict": "miss"
+  },
+  {
+   "id": "X3 FF_popup_steep",
+   "stat": "four-seamers up, steep VAA (height-controlled): pop-ups per ball in play, % (docs/overhaul/briefs/X3.md; not in the ledger)",
+   "mlb": "10.8",
+   "mlb_n": null,
+   "engine": "13.094",
+   "n": 5201,
+   "verdict": "pass"
+  },
+  {
+   "id": "X3 FF_popup_middle",
+   "stat": "four-seamers up, middle VAA (height-controlled): pop-ups per ball in play, % (docs/overhaul/briefs/X3.md; not in the ledger)",
+   "mlb": "12.9",
+   "mlb_n": null,
+   "engine": "14.055",
+   "n": 4760,
+   "verdict": "pass"
+  },
+  {
+   "id": "X3 FF_popup_flat",
+   "stat": "four-seamers up, flat VAA (height-controlled): pop-ups per ball in play, % (docs/overhaul/briefs/X3.md; not in the ledger)",
+   "mlb": "14.5",
+   "mlb_n": null,
+   "engine": "16.037",
+   "n": 4259,
+   "verdict": "pass"
+  },
+  {
+   "id": "X3 FF_popup_gap",
+   "stat": "four-seamers up: flat minus steep, points",
+   "mlb": "3.7",
+   "mlb_n": null,
+   "engine": "2.943",
+   "n": 9460,
+   "verdict": "pass"
+  },
+  {
+   "id": "X3 SI_whiff_steep",
+   "stat": "sinkers down, steep VAA (height-controlled): whiff per swing, % (docs/overhaul/briefs/X3.md; not in the ledger)",
+   "mlb": "18.7",
+   "mlb_n": null,
+   "engine": "26.935",
+   "n": 10050,
+   "verdict": "miss"
+  },
+  {
+   "id": "X3 SI_whiff_middle",
+   "stat": "sinkers down, middle VAA (height-controlled): whiff per swing, % (docs/overhaul/briefs/X3.md; not in the ledger)",
+   "mlb": "13.3",
+   "mlb_n": null,
+   "engine": "25.58",
+   "n": 9871,
+   "verdict": "miss"
+  },
+  {
+   "id": "X3 SI_whiff_flat",
+   "stat": "sinkers down, flat VAA (height-controlled): whiff per swing, % (docs/overhaul/briefs/X3.md; not in the ledger)",
+   "mlb": "13.8",
+   "mlb_n": null,
+   "engine": "23.861",
+   "n": 9484,
+   "verdict": "miss"
+  },
+  {
+   "id": "X3 SI_whiff_gap",
+   "stat": "sinkers down: flat minus steep, points",
+   "mlb": "-4.9",
+   "mlb_n": null,
+   "engine": "-3.074",
+   "n": 19534,
+   "verdict": "miss"
+  },
+  {
+   "id": "X3 SI_popup_steep",
+   "stat": "sinkers down, steep VAA (height-controlled): pop-ups per ball in play, % (docs/overhaul/briefs/X3.md; not in the ledger)",
+   "mlb": "1.3",
+   "mlb_n": null,
+   "engine": "2.037",
+   "n": 3142,
+   "verdict": "miss"
+  },
+  {
+   "id": "X3 SI_popup_middle",
+   "stat": "sinkers down, middle VAA (height-controlled): pop-ups per ball in play, % (docs/overhaul/briefs/X3.md; not in the ledger)",
+   "mlb": "1.5",
+   "mlb_n": null,
+   "engine": "2.738",
+   "n": 3250,
+   "verdict": "miss"
+  },
+  {
+   "id": "X3 SI_popup_flat",
+   "stat": "sinkers down, flat VAA (height-controlled): pop-ups per ball in play, % (docs/overhaul/briefs/X3.md; not in the ledger)",
+   "mlb": "2.6",
+   "mlb_n": null,
+   "engine": "3.45",
+   "n": 3159,
+   "verdict": "miss"
+  },
+  {
+   "id": "X3 SI_popup_gap",
+   "stat": "sinkers down: flat minus steep, points",
+   "mlb": "1.3",
+   "mlb_n": null,
+   "engine": "1.414",
+   "n": 6301,
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.shape.gb",
+   "stat": "ground balls per batted ball against (GB %, under 10 deg), per pitcher-season with 100+ balls in play, %",
+   "mlb": "32.22 / 37.85 / 41.97 / 46.9 / 56.27",
+   "mlb_n": 843,
+   "n": 510,
+   "engine": "33.24 / 40 / 44.29 / 50.69 / 60.49  (width 1.13x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "L1.launch.popup",
+   "stat": "pop-ups (over 50 deg) per ball in play, per batter-season with 100+, %",
+   "mlb": "2.98 / 5.07 / 6.94 / 9.08 / 12.5",
+   "mlb_n": 1107,
+   "n": 365,
+   "engine": "5.11 / 8.21 / 10.39 / 12.93 / 17.38  (width 1.29x)",
+   "verdict": "miss"
+  },
+  {
+   "id": "R21f.scatter.FF_v",
+   "stat": "FF induced vertical break SD within pitcher-season, in (corr: MLB -0.037, engine -0.038)",
+   "mlb": "1.688",
+   "mlb_n": 597,
+   "engine": "1.713",
+   "n": 447,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.scatter.FF_h",
+   "stat": "FF arm-side break SD within pitcher-season, in",
+   "mlb": "2.117",
+   "mlb_n": 597,
+   "engine": "2.145",
+   "n": 447,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.scatter.SI_v",
+   "stat": "SI induced vertical break SD within pitcher-season, in (corr: MLB -0.115, engine -0.123)",
+   "mlb": "2.118",
+   "mlb_n": 390,
+   "engine": "2.144",
+   "n": 300,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.scatter.SI_h",
+   "stat": "SI arm-side break SD within pitcher-season, in",
+   "mlb": "2.029",
+   "mlb_n": 390,
+   "engine": "2.069",
+   "n": 300,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.scatter.FC_v",
+   "stat": "FC induced vertical break SD within pitcher-season, in (corr: MLB 0.344, engine 0.349)",
+   "mlb": "2.322",
+   "mlb_n": 224,
+   "engine": "2.352",
+   "n": 149,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.scatter.FC_h",
+   "stat": "FC arm-side break SD within pitcher-season, in",
+   "mlb": "2.169",
+   "mlb_n": 224,
+   "engine": "2.2",
+   "n": 149,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.scatter.SL_v",
+   "stat": "SL induced vertical break SD within pitcher-season, in (corr: MLB 0.224, engine 0.24)",
+   "mlb": "2.451",
+   "mlb_n": 397,
+   "engine": "2.513",
+   "n": 435,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.scatter.SL_h",
+   "stat": "SL arm-side break SD within pitcher-season, in",
+   "mlb": "2.116",
+   "mlb_n": 397,
+   "engine": "2.17",
+   "n": 435,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.scatter.CU_v",
+   "stat": "CU induced vertical break SD within pitcher-season, in (corr: MLB 0.086, engine 0.112)",
+   "mlb": "2.229",
+   "mlb_n": 254,
+   "engine": "2.372",
+   "n": 239,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.scatter.CU_h",
+   "stat": "CU arm-side break SD within pitcher-season, in",
+   "mlb": "2.33",
+   "mlb_n": 254,
+   "engine": "2.456",
+   "n": 239,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.scatter.CH_v",
+   "stat": "CH induced vertical break SD within pitcher-season, in (corr: MLB -0.086, engine -0.086)",
+   "mlb": "2.623",
+   "mlb_n": 308,
+   "engine": "2.637",
+   "n": 265,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.scatter.CH_h",
+   "stat": "CH arm-side break SD within pitcher-season, in",
+   "mlb": "2.384",
+   "mlb_n": 308,
+   "engine": "2.401",
+   "n": 265,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.scatter.FS_v",
+   "stat": "FS induced vertical break SD within pitcher-season, in (corr: MLB 0.038, engine 0.02)",
+   "mlb": "3.104",
+   "mlb_n": 95,
+   "engine": "3.172",
+   "n": 55,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.scatter.FS_h",
+   "stat": "FS arm-side break SD within pitcher-season, in",
+   "mlb": "2.956",
+   "mlb_n": 95,
+   "engine": "2.97",
+   "n": 55,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff.FF",
+   "stat": "FF spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)",
+   "mlb": "72.67 / 84.8 / 91.3 / 95.8 / 99.1",
+   "mlb_n": 652,
+   "n": 440,
+   "engine": "74.39 / 85.3 / 91.6 / 95.84 / 99.68  (width 0.96x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff_link.FF_v",
+   "stat": "FF induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "0.105",
+   "mlb_n": 499,
+   "engine": "0.045",
+   "n": 440,
+   "verdict": "miss"
+  },
+  {
+   "id": "R21f.eff_link.FF_h",
+   "stat": "FF arm-side break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "0.253",
+   "mlb_n": 499,
+   "engine": "0.247",
+   "n": 440,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff.SI",
+   "stat": "SI spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)",
+   "mlb": "69.29 / 79.78 / 86.75 / 92.8 / 98",
+   "mlb_n": 480,
+   "n": 293,
+   "engine": "69.37 / 79.95 / 87.35 / 92.42 / 97.31  (width 0.97x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff_link.SI_v",
+   "stat": "SI induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "0.162",
+   "mlb_n": 296,
+   "engine": "0.165",
+   "n": 293,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff_link.SI_h",
+   "stat": "SI arm-side break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "0.09",
+   "mlb_n": 296,
+   "engine": "0.043",
+   "n": 293,
+   "verdict": "miss"
+  },
+  {
+   "id": "R21f.eff.FC",
+   "stat": "FC spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)",
+   "mlb": "24.28 / 37.65 / 46.7 / 55.4 / 66.63",
+   "mlb_n": 295,
+   "n": 145,
+   "engine": "25.32 / 36.71 / 46.6 / 56.37 / 65.38  (width 0.95x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff_link.FC_v",
+   "stat": "FC induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "0.181",
+   "mlb_n": 169,
+   "engine": "0.165",
+   "n": 145,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff_link.FC_h",
+   "stat": "FC arm-side break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "0.024",
+   "mlb_n": 169,
+   "engine": "0.007",
+   "n": 145,
+   "verdict": "miss"
+  },
+  {
+   "id": "R21f.eff.SL",
+   "stat": "SL spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)",
+   "mlb": "15.81 / 23.53 / 31.3 / 39.18 / 50.2",
+   "mlb_n": 482,
+   "n": 416,
+   "engine": "14.63 / 22.63 / 32.01 / 38.76 / 50.61  (width 1.05x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff_link.SL_v",
+   "stat": "SL induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "0.051",
+   "mlb_n": 299,
+   "engine": "0.048",
+   "n": 416,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff_link.SL_h",
+   "stat": "SL arm-side break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "-0.111",
+   "mlb_n": 299,
+   "engine": "-0.107",
+   "n": 416,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff.CU",
+   "stat": "CU spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)",
+   "mlb": "41.7 / 61.4 / 72.6 / 82.18 / 93.5",
+   "mlb_n": 326,
+   "n": 214,
+   "engine": "42.26 / 62.68 / 72.41 / 83.5 / 94.62  (width 1.01x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff_link.CU_v",
+   "stat": "CU induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "-0.174",
+   "mlb_n": 190,
+   "engine": "-0.154",
+   "n": 214,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff_link.CU_h",
+   "stat": "CU arm-side break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "-0.058",
+   "mlb_n": 190,
+   "engine": "-0.063",
+   "n": 214,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff.CH",
+   "stat": "CH spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)",
+   "mlb": "68.72 / 83.1 / 91.1 / 96.5 / 99.1",
+   "mlb_n": 437,
+   "n": 244,
+   "engine": "68.21 / 83.14 / 90.13 / 96.37 / 98.73  (width 1x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff_link.CH_v",
+   "stat": "CH induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "0.164",
+   "mlb_n": 226,
+   "engine": "0.154",
+   "n": 244,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff_link.CH_h",
+   "stat": "CH arm-side break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "0.106",
+   "mlb_n": 226,
+   "engine": "0.055",
+   "n": 244,
+   "verdict": "miss"
+  },
+  {
+   "id": "R21f.eff.FS",
+   "stat": "FS spin efficiency (active spin), per pitcher-season, % (Savant's leaderboard)",
+   "mlb": "65.5 / 77.83 / 86.05 / 91.95 / 96.95",
+   "mlb_n": 128,
+   "n": 54,
+   "engine": "69.21 / 78.88 / 88.44 / 91.28 / 95.5  (width 0.84x)",
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff_link.FS_v",
+   "stat": "FS induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "0.111",
+   "mlb_n": 75,
+   "engine": "0.105",
+   "n": 54,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.eff_link.FS_h",
+   "stat": "FS arm-side break per point of efficiency (rpm held), in, across pitcher-seasons",
+   "mlb": "0.091",
+   "mlb_n": 75,
+   "engine": "0.061",
+   "n": 54,
+   "verdict": "miss"
+  },
+  {
+   "id": "R21f.halves.FF",
+   "stat": "FF scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.544)",
+   "mlb": "0.657",
+   "mlb_n": 357,
+   "engine": "0.654",
+   "n": 418,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.halves.SI",
+   "stat": "SI scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.594)",
+   "mlb": "0.754",
+   "mlb_n": 195,
+   "engine": "0.531",
+   "n": 251,
+   "verdict": "miss"
+  },
+  {
+   "id": "R21f.halves.FC",
+   "stat": "FC scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.804)",
+   "mlb": "0.828",
+   "mlb_n": 90,
+   "engine": "0.853",
+   "n": 125,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.halves.SL",
+   "stat": "SL scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.888)",
+   "mlb": "0.912",
+   "mlb_n": 191,
+   "engine": "0.818",
+   "n": 355,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.halves.CU",
+   "stat": "CU scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.828)",
+   "mlb": "0.843",
+   "mlb_n": 110,
+   "engine": "0.58",
+   "n": 115,
+   "verdict": "miss"
+  },
+  {
+   "id": "R21f.halves.CH",
+   "stat": "CH scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.847)",
+   "mlb": "0.887",
+   "mlb_n": 131,
+   "engine": "0.914",
+   "n": 155,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.halves.FS",
+   "stat": "FS scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.821)",
+   "mlb": "0.905",
+   "mlb_n": 43,
+   "engine": "0.736",
+   "n": 50,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.hanger.all",
+   "stat": "every type: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 1.096)",
+   "mlb": "1.225 [0.953, 1.503]",
+   "engine": "1.572 [1.382, 1.794]",
+   "n": 1469,
+   "verdict": "miss"
+  },
+  {
+   "id": "R21f.hanger.FF",
+   "stat": "FF: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 1.855)",
+   "mlb": "1.649 [1.182, 2.076]",
+   "engine": "1.493 [1.137, 1.889]",
+   "n": 418,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.hanger.SI",
+   "stat": "SI: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 0.942)",
+   "mlb": "1.269 [0.656, 1.81]",
+   "engine": "1.295 [0.813, 1.824]",
+   "n": 251,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.hanger.FC",
+   "stat": "FC: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw -0.122)",
+   "mlb": "0.177 [-0.766, 1.221]",
+   "engine": "1.666 [0.858, 2.474]",
+   "n": 125,
+   "verdict": "miss"
+  },
+  {
+   "id": "R21f.hanger.SL",
+   "stat": "SL: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 0.51)",
+   "mlb": "0.328 [-0.345, 1.012]",
+   "engine": "1.874 [1.467, 2.36]",
+   "n": 355,
+   "verdict": "miss"
+  },
+  {
+   "id": "R21f.hanger.CU",
+   "stat": "CU: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 0.848)",
+   "mlb": "0.991 [0.099, 1.95]",
+   "engine": "1.362 [0.516, 2.298]",
+   "n": 115,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.hanger.CH",
+   "stat": "CH: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 0.795)",
+   "mlb": "1.43 [0.526, 2.359]",
+   "engine": "1.89 [1.363, 2.564]",
+   "n": 155,
+   "verdict": "pass"
+  },
+  {
+   "id": "R21f.hanger.FS",
+   "stat": "FS: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw -0.298)",
+   "mlb": "-0.212 [-2.198, 1.605]",
+   "engine": "1.133 [0.118, 2.114]",
+   "n": 50,
+   "verdict": "pass"
+  },
+  {
+   "id": "P5.ev_D.sb",
+   "stat": "G-SOFT: split-half SB of the exit-speed residual (full model D), pitcher-seasons with 250+ batters faced, 30+ balls in play each half (engine: 1 season pooled)",
+   "mlb": "0.269 [0.044, 0.432]",
+   "engine": "-0.064 [-0.394, 0.18]",
+   "n": 283,
+   "verdict": "miss",
+   "mlb_n": 289
+  },
+  {
+   "id": "P5.ev_D.sd_true",
+   "stat": "G-SOFT: true SD of that residual (halves' covariance), mph (engine: 1 season pooled)",
+   "mlb": "0.51",
+   "mlb_n": 289,
+   "engine": "0",
+   "n": 283,
+   "verdict": "miss"
+  }
+ ]
+}
