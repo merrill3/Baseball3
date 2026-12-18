@@ -3538,3 +3538,7 @@ Seven miss → pass flips (`L1.launch.la_sd`, `B1.json gb`, `speedCost.zone_cont
 - **Gates:** `node tools/test.js` all tests passed (301); `node tools/gametest.js 1000 7` all checks passed, **checksum 405e6d40** (unchanged).
 - **Left as they were (flags, not fixed):** a liner fielded on the hop into a DP still counts as GIDP in the batting line (a stat, not text); a sacrifice fly with a runner doubled off still reads as a sacrifice fly; a doubled-off runner isn't named in the play-by-play (the log doesn't say who; a tag-up out already is).
 - **Hand-off:** ready for the architect's review. The browser checks (`tools/e2e/boot-check.js`, and a look at a box score on a phone width) are the architect's. Nothing in `tune.js`, the engine or the five docs changed.
+
+## 273. The owner's choice: Game Calling isn't held to the value floor (Dec 18, 2026)
+- **Owner's choice:** Game Calling need not follow the minimum-value rule (spec 6.4's 0.05 per +10). It's sized at its measured worth: k1's MLB read (the catcher's choice excess, about 0.001 per +10, the payoff noise) and k2's engine read (about 0.014 per +10). Craftiness keeps the floor.
+- **What changes:** 270 ruling 2 holds for Craftiness only. When k2 re-runs (after k1b), Game Calling ships at its measured worth, in the charter's asymmetric form, and `overall.js` prices it at that worth.
