@@ -1,6 +1,6 @@
 # Claude's defaults: the running list
 
-The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: **C** calibration and tooling, **S** scope-shaping. Questions for what a player sees go to the owner, so they aren't listed here. Mark: keep / changed / revisit (the owner's, once reviewed; blank until then). Earlier defaults stay where they were recorded (`state.md`, the phase plans); this list starts with R2.3's second half.
+The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: **C** calibration and tooling, **S** scope-shaping, **A** decided while the owner was away (owner's choice, Dec 18; charter 5.1). Questions for what a player sees go to the owner, so they aren't listed here. Mark: keep / changed / revisit (the owner's, once reviewed; blank until then). Earlier defaults stay where they were recorded (`state.md`, the phase plans); this list starts with R2.3's second half.
 
 | Date | Tier | Default | Option not taken | Where | Mark |
 |---|---|---|---|---|---|
@@ -56,4 +56,4 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | C | k3: `STEPS[3]` deletes Craftiness from every player in the five org lists, not only pitchers | pitchers only | state 276 | |
 | Dec 18 | C | k3: the version-3 test reads a stored save written by the version-3 game (`fixtures/save-v3.json.gz`, 212 KB) | build a version-3 save in the test from version 2 + `STEPS[2]` | state 276 | |
 | Dec 18 | C | k3: `player-page-check.js` counts Craftiness among its retired words (stricter) | only stop expecting it | state 276 | |
-| Dec 18 | S | **Open for the owner, later:** a fourth decision tier (major but reversible decisions while the owner is away: on a pre-set rule or a written fork, Phase 2 branch only, never changing an owner's choice, reported under "Decided while you were away"). Owner: bring it up later | — | this session | |
+| Dec 18 | — | **The fourth tier, "Decided while you were away"** (major but reversible; a pre-set rule or written fork; Phase 2 branch only; never an owner's choice or what a player sees): **owner's choice, yes as written** (`state.md` 294) | keep three tiers | charter 5.1 | owner's choice |

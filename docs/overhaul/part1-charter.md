@@ -83,10 +83,11 @@ Before designing from scratch, audit and extend what already exists in the repo:
 
 Part of the anti-drift anchor: the *way* Claude decides is fixed here, so its defaults stay predictable and reviewable.
 
-1. **Three tiers** (owner's choice):
+1. **Four tiers** (owner's choice; the fourth added Dec 18):
    - **Calibration and tooling** (fit forms, seeds, sample sizes, key names, test structure): Claude decides and lists them in the report.
    - **Scope-shaping** (log a gap or make it a packet; a lever or a new mechanism; merging reviews; which model runs a packet; the order of packets): Claude decides, but each goes at the top of the report under **"Defaults that shape scope"**, with the option not taken in one line.
    - **What a player sees** (names, shown ratings, screens, rules of play, save behaviour): ask the owner, one short question.
+   - **Decided while you were away** (owner's choice, Dec 18, 2026; `state.md` 294): a major but reversible decision may be made while the owner is away, only (a) on a rule written before the measurement, or a fork written out before it (both options and what picks between them); (b) on the Phase 2 branch, never `main`; (c) never changing or dropping an owner's choice, and never a question of what a player sees. Each goes in `defaults.md` with tier **A** and at the very top of the next report under **"Decided while you were away"**, with the option not taken and how to reverse it, for the owner to keep or reverse.
 2. **One running list** (owner's choice): every default goes into `docs/overhaul/defaults.md` with its date, its tier, where it's recorded, and a mark (keep / changed / revisit), so the owner can review them in one sitting.
 3. **Tie-breakers** (Claude's default, written down): prefer what MLB's data or the run ledger favours over what's easier to build; fewer new keys; the reversible option; never a level fix (such as `offLoss`) that hides one type's error.
 4. **Rules before data** (Claude's default): any choice between options that waits on a measurement gets its pre-set rule written before the measurement comes in.

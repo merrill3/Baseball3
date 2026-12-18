@@ -1,4 +1,4 @@
-**Docs version: 314** (2026-12-18): the architect session's hand-off (`state.md` 293); `tools/watch-packets.sh`. Earlier notes: `docs/archive/docs-versions.md`.
+**Docs version: 315** (2026-12-18): the fourth decision tier, owner's choice (`state.md` 294; charter 5.1; CLAUDE.md). Earlier notes: `docs/archive/docs-versions.md`.
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan
