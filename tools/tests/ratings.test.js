@@ -51,11 +51,11 @@ const CONTRACT = {
   aggressiveness: { kind: 'tendency', of: 'hitter', group: 'tendency', live: 'R2.0b', hooks: { 'bat.aggressiveness': 1 } },
   swingPath:      { kind: 'tendency', of: 'hitter', group: 'tendency', live: 'R2.0b', hooks: { 'bat.swingPath': 1 } },
   armSlot:        { kind: 'tendency', of: 'pitcher', group: 'tendency', live: 'R2.1b', hooks: { 'pit.armAngle': 1, 'pit.relZ': 1, 'pit.relX': -1 } },
-  zoneIntent:     { kind: 'tendency', of: 'pitcher', group: 'hidden', live: 'R2.3', hooks: {} }
+  zoneIntent:     { kind: 'tendency', of: 'pitcher', group: 'hidden', live: 'R2.3m', hooks: { 'pit.aim': 1 } }
 };
 const RETIRED = ['timing', 'recognition', 'deception', 'aim', 'grade'];
-const NEUTRAL_PIT = { deception: 1, soft: 0.89, aim: 0 }; // the engine's pinned hooks until R2.3 (soft: R2.0b's default 0.95, R2.1c's 0.93, R2.1d's 0.91, R2.2d2's 0.89)
-const LIVE_NOW = (k) => CONTRACT[k].live === 'R2.0b' || CONTRACT[k].live === 'R2.1b' || CONTRACT[k].live === 'R2.1c';
+const NEUTRAL_PIT = { deception: 1, soft: 0.89 }; // the engine's pinned hooks until R2.3 (soft: R2.0b's default 0.95, R2.1c's 0.93, R2.1d's 0.91, R2.2d2's 0.89; aim: Zone Intent's from R2.3m)
+const LIVE_NOW = (k) => ['R2.0b', 'R2.1b', 'R2.1c', 'R2.3m'].indexOf(CONTRACT[k].live) >= 0;
 // R2.1b: a pitcher's spot on the rubber comes from his id (B3.ratings, rubberZ), so pit.relX differs between players with the same
 // ratings; the placeholder comparisons below leave it out (the contract test steps one player's keys, so it checks relX there).
 // R2.1c: his own draws per pitch type (pit.resid) come from his id the same way. R2.1f: pit.scat, Mastery's scatter multiplier
@@ -395,10 +395,14 @@ module.exports = function (t) {
     assert.strictEqual(B3.ratings.inputs(hitter({})).bat.swingPath, 0);
     // The words (tools only): the old buckets, 41 or under -1, 59 or over 1.
     assert.deepStrictEqual([1, 41, 42, 50, 58, 59, 99].map(B3.ratings.bucket), [-1, -1, 0, 0, 0, 1, 1]);
-    // Aim is retired (R2.0b): pit.aim stays Balanced; Zone Intent has no hook yet. Arm Slot sets the release (R2.1b): low is sidearm,
-    // a lower and wider release.
+    // Zone Intent (R2.3m) sets the CPU's aim, continuously: (v - 50) / 50 x RATE.zoneK, 0 at 50, and nothing else. Arm Slot sets the
+    // release (R2.1b): low is sidearm, a lower and wider release.
     const pa = B3.ratings.inputs(pitcher({}, { tendencies: { zoneIntent: 90 } })), pb = B3.ratings.inputs(pitcher({}));
-    assert.deepStrictEqual(pa, pb, 'Zone Intent moves nothing yet (the contract test steps each)');
+    near(pa.pit.aim, 40 / 50 * B3.tune.RATE.zoneK, 1e-12, 'Zone Intent 90');
+    near(B3.ratings.inputs(pitcher({}, { tendencies: { zoneIntent: 20 } })).pit.aim, -30 / 50 * B3.tune.RATE.zoneK, 1e-12, 'Zone Intent 20');
+    assert.strictEqual(pb.pit.aim, 0, 'Zone Intent 50 aims as Balanced');
+    pa.pit.aim = 0;
+    assert.strictEqual(JSON.stringify(pa), JSON.stringify(pb), 'Zone Intent moves only pit.aim');
     const side = B3.ratings.inputs(pitcher({}, { tendencies: { armSlot: 10 } })).pit, over = B3.ratings.inputs(pitcher({}, { tendencies: { armSlot: 90 } })).pit;
     assert.ok(side.armAngle < 20 && over.armAngle > 55 && side.relZ < pb.pit.relZ && side.relX > pb.pit.relX, 'Arm Slot 10 is sidearm: ' + side.armAngle);
     assert.throws(() => B3.ratings.inputs(hitter({}, { tendencies: { swingPath: 'Lift' } })), /swingPath must be a number from 1 to 99/);

@@ -1,0 +1,57 @@
+{
+ "source": "engine",
+ "zoneK": 5,
+ "seed": "11",
+ "seasons": 3,
+ "per": {
+  "2027": {
+   "n": 274,
+   "n_fit": 274,
+   "sd_adj": 5.01,
+   "sd_zone": 4.568,
+   "resid_sd": 2.803,
+   "r2": 0.687,
+   "lg_zone": 49.566,
+   "lg_bb": 8.784,
+   "r_resid_zi": null,
+   "r_adj_zi": null
+  },
+  "2028": {
+   "n": 275,
+   "n_fit": 275,
+   "sd_adj": 4.709,
+   "sd_zone": 4.405,
+   "resid_sd": 2.946,
+   "r2": 0.609,
+   "lg_zone": 49.45,
+   "lg_bb": 8.908,
+   "r_resid_zi": null,
+   "r_adj_zi": null
+  },
+  "2029": {
+   "n": 270,
+   "n_fit": 270,
+   "sd_adj": 4.074,
+   "sd_zone": 3.845,
+   "resid_sd": 2.57,
+   "r2": 0.602,
+   "lg_zone": 49.981,
+   "lg_bb": 8.467,
+   "r_resid_zi": null,
+   "r_adj_zi": null
+  }
+ },
+ "mean": {
+  "n": 273,
+  "sd_adj": 4.598,
+  "resid_sd": 2.773,
+  "r2": 0.633,
+  "lg_zone": 49.666,
+  "lg_bb": 8.72,
+  "resid_sd_range": [
+   2.57,
+   2.946
+  ]
+ },
+ "seconds": 219
+}

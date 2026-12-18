@@ -1,0 +1,59 @@
+{
+ "source": "engine",
+ "zoneK": 4,
+ "seed": "21",
+ "seasons": 3,
+ "per": {
+  "2027": {
+   "n": 256,
+   "n_fit": 256,
+   "sd_adj": 4.136,
+   "sd_zone": 3.936,
+   "resid_sd": 2.269,
+   "r2": 0.699,
+   "lg_zone": 49.188,
+   "lg_bb": 9.132,
+   "r_resid_zi": 0.596,
+   "r_adj_zi": 0.788
+  },
+  "2028": {
+   "n": 263,
+   "n_fit": 263,
+   "sd_adj": 3.983,
+   "sd_zone": 3.64,
+   "resid_sd": 2.691,
+   "r2": 0.544,
+   "lg_zone": 49.409,
+   "lg_bb": 8.805,
+   "r_resid_zi": 0.711,
+   "r_adj_zi": 0.797
+  },
+  "2029": {
+   "n": 291,
+   "n_fit": 291,
+   "sd_adj": 3.788,
+   "sd_zone": 3.618,
+   "resid_sd": 2.443,
+   "r2": 0.584,
+   "lg_zone": 49.326,
+   "lg_bb": 9.199,
+   "r_resid_zi": 0.69,
+   "r_adj_zi": 0.747
+  }
+ },
+ "mean": {
+  "n": 270,
+  "sd_adj": 3.969,
+  "resid_sd": 2.468,
+  "r2": 0.609,
+  "lg_zone": 49.308,
+  "lg_bb": 9.045,
+  "r_resid_zi": 0.666,
+  "r_adj_zi": 0.777,
+  "resid_sd_range": [
+   2.269,
+   2.691
+  ]
+ },
+ "seconds": 204
+}
