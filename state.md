@@ -2529,6 +2529,126 @@ The review is done on `claude/r23-final-review` (nothing merged). For the archit
   2. Expect the league's HR to fall about 5 % from the flight alone.
   3. The 35–50° opposite residual (+11 ft) is left for a different term, if wanted.
 
+## 248. R2.3s1: the sinker and the movement hooks per type, measured (Dec 18, 2026; branch `claude/r23s1-sinker` from `claude/optimistic-rubin-5osy34` at `b9956b6`; a Duet thread session)
+- **Result: measuring only. Nothing changed in `js/` or `tune.js`.** **(a) The sinker:** its 22.1–22.5 % whiffs [MLB 13.7] are a gap inside every cell, not a mix of where it's thrown or swung at: 7.5–8.6 of the 8.4 points sit within zone, chase, count, location and platoon cells, and at most 1.0 comes from the swing mix. The engine term behind it is **the contact spread `sd` in `pitch.expect`**, which has no per-type level: SI's spread (2.31 in) is about FF's (2.46), so SI whiffs about as often as FF in every cell, where MLB's sinker whiffs about 0.6× its four-seamer. SI's own terms (`surprise`, `bite`, `moveSd`, its share of `chase`, `vaa`) all set to zero together remove only 3.8 of the 8.4 points. **(b) The hangers, re-read:** SL 1.91 [0.33] and FS 1.96 [−0.21] runs per 100 (R2.1d / f read 1.95 and 1.58), all types 1.56 [1.23]. The term is **the throw scatter (`sc`) inside the movement hook**: taking it out of SL's and FS's hooks lands both on MLB (0.12, −0.06). Spin is as R2.1d left it: FC's on-line effect has the wrong sign (−0.15 a z against MLB's +0.62) and FS's is about 0 (−0.01 against −0.37). **(c)** Every lever is in the table below. **(d) With every type's whiffs at MLB's, K would be 22.5 % (inside MLB's 22.15–22.58)** if the saved swings go where a wider reach sends them (mostly balls in play, as MLB's split says), or 23.9 % if they all become fouls. The sinker alone gives 23.5 %. Runs rise +0.12 to +0.19 either way.
+- **The tools** (`tools/lib/audit/r23s1/`): `cells.js` (the cells), `engine.js` (one seeded season; it wraps `B3.pitch.resolve` and records every regular-season pitch into the cells, with `expect`'s mean, spread and whiff cause per swing, plus the league line), `mlb.js` (cache v2, 2024–26 pooled, the same cells), `table.js` (engine against MLB, with each gap split into "within cells" and "swing mix"), `spin.js` (Spin's on-line effect, MLB's pitcher-season residuals against the engine's hook), `sweeptab.js` / `hangtab.js` / `ledgertab.js` (sweep tables against the base), `sweep.sh` / `hsweep.sh` / `ledger.sh` (the runs) and `tweaks/` (one B3_TWEAK file per point). Outputs in `out/`.
+- **Noise:** two-seed means move about ±0.2 K points, ±0.04 runs and ±0.5 a type's whiffs (e1's widths; the untouched types here move up to ±0.5). The hanger rows' three-seed means move ±0.2–0.3 on SL and ±0.5 on FS and the other single types (untouched types move that much in the sweeps). The ledger is one seed, three seasons, against the base's same seed; its parts move about ±0.03 on levers that change nothing.
+
+### (a) The sinker's whiffs
+- **The level:** SI 22.1–22.5 on seeds 1–3 (swing 51.3 %) against MLB 13.7 (swing 45.6 %; 13.6 / 13.9 / 13.6 in 2024 / 25 / 26). The other types for scale: FF 23.3 [21.9], FC 26.1 [22.9], SL 33.7 [32.8], CU 33.7 [31.8], CH 32.3 [31.1], FS 33.1 [34.5].
+- **Split by cell (seeds 1–3, engine [MLB], whiffs per swing):**
+
+| cell | SI engine [MLB] | SI share of pitches E / M | FF engine [MLB] |
+|---|---|---|---|
+| in the zone | 15.3 [10.2] | 54.6 / 56.9 | 17.3 [18.1] |
+| out of the zone | 41.0 [24.9] | 45.4 / 43.1 | 41.7 [34.3] |
+| heart | 11.6 [8.3] | 31.2 / 31.8 | 13.7 [15.7] |
+| shadow, in | 21.2 [13.3] | 23.4 / 25.0 | 23.2 [21.8] |
+| shadow, out | 34.8 [20.6] | 18.8 / 19.7 | 35.9 [30.6] |
+| chase | 50.9 [32.4] | 20.6 / 18.6 | 52.6 [42.9] |
+| 0 / 1 / 2 strikes | 21.7 / 24.3 / 20.4 [13.7 / 13.9 / 13.5] | | 23.4 / 25.6 / 21.2 [21.5 / 23.1 / 21.2] |
+| low and away | 29.1 [16.2] | 22.1 / 14.5 | 29.1 [16.4] |
+| low and away, out of the zone | swing 27.2 [12.9] | | |
+| low (all sides) | | 54 / 39 | |
+| middle-in | 20.3 [8.1] | 8.0 / 13.1 | 22.1 [9.4] |
+| same side / opposite | 22.8 / 21.4 [13.4 / 14.0] | 50 / 50 [59 / 41] | 23.8 / 22.8 [23.4 / 20.9] |
+
+  The gap split: within cells 7.7 (zone) / 7.5 (zone and chase) / 8.6 (strikes) / 8.4 (count) / 7.6 (location) / 8.6 (platoon); the swing mix 0.7 / 1.0 / −0.2 / 0.1 / 0.8 / −0.2. The engine throws more sinkers low and away and gets more chases there, but that is under a point; the gap is the same at every count and on both sides.
+- **The engine's whiff barely depends on where the pitch is.** Out of the zone every fastball whiffs about 41 % in every location cell; in the zone about 17–21 % everywhere but the heart. MLB's whiffs move with location and type: FF up and away 32.9 % but low 10–16 %, SI 7–26 % by spot. Within FF the engine is over low and under high, so FF's near-match in total (23.3 against 21.9) hides the same flatness.
+- **Where the whiffs come from:** nearly all by place, not timing (`|tm| > missMs`: under 0.4 % of SI's whiffs). Per swing, `expect`'s mean is +0.24 in for SI (FF −0.01; that's `surprise`); the spread is 2.31 in (FF 2.46; out of the zone 3.66 / 3.80). The unread share averages 0.23 on SI (FF 0.21).
+- **The engine term named: the contact spread (`sd` in `pitch.expect`).** It is built from the batter, speed, life, cost, tilt and path, times √(cs² + m²·loc² + mb²·bite²), with `loc` from `edgeSd` 2.4 and `chaseSd` 3.0 × chase. Only `bite` and the move's own spread are per type, and they are small beside `cs` and the location terms, so every fastball gets about the same spread and whiffs alike in each cell. MLB's per-type rates say the sinker's spread should be about 0.77× its own (or its reach 1.30× wider, the (d) fit). Secondary terms, each measured alone in (c): `chase` on SI's out-of-zone swings (−5.9 out of the zone, −1.6 in total), `surprise` (−1.5; the unread batter expects FF's ride, so every non-FF type's surprise adds whiffs, and on SI that runs against MLB's direction, where the sinker gets fewer whiffs than FF), `vaa` (−0.6), `moveSd` (−0.3), `bite` (0.0). The movement hooks don't touch SI's whiffs (the hook levers, `sc` and the bridge, move SI by 0.1 or less).
+- **Per swing, MLB's extra contact goes into play:** MLB 25.3 % whiffs, 37.9 % fouls, 36.8 % in play; the engine 27.5 / 38.6 / 33.9. The excess whiffs come out of balls in play, not fouls.
+
+### (b) The hung pitches and Spin, re-read on today's engine
+- **The hanger rows** (`pitchladder` scatter rows: runs per 100 pitches, the least-breaking tenth minus the most-breaking within a pitcher-season, along the quality line; three seeds; seed 1 reproduces the drift base's `base-r23.json` exactly):
+
+| type | today (3 seeds) | R2.1d / f | MLB 2025 [interval] |
+|---|---|---|---|
+| all | 1.56 | 1.54 | 1.23 [0.95, 1.50] |
+| FF | 1.54 | 1.54 | 1.65 |
+| SI | 1.38 | 1.28 | 1.27 |
+| FC | 1.24 | 0.92 | 0.18 |
+| SL | **1.91** | 1.95 | 0.33 [−0.35, 1.01] |
+| CU | 0.89 | 0.77 | 0.99 |
+| CH | 1.76 | 2.10 | 1.43 |
+| FS | **1.96** | 1.58 | −0.21 [−2.20, 1.61] |
+
+  SL and FS still run 1.6 and 2.2 above MLB. FC (1.24 against 0.18) is now past MLB too; R2.1d read 0.92.
+- **Spin's effect on the line** (`spin.js`): MLB is each pitcher-season's break residual (cache v2's `moveModel`) projected on the type's quality line, against its spin-rate residual, in inches per SD; the engine is Spin's net effect in the hook (`spinRel × bd`) in inches per Spin z. Spin's z is 0.66 of the rpm residual's SD (`MOVE.spinLoad`), so MLB's figure × 0.66 is the like-for-like target.
+
+| type | MLB r | MLB in / SD (× 0.66) | engine in / z | n |
+|---|---|---|---|---|
+| FF | +0.14 | +0.28 (+0.18) | +0.67 | 1479 |
+| SI | −0.25 | −0.53 (−0.35) | +0.18 | 909 |
+| **FC** | **+0.37** | **+0.94 (+0.62)** | **−0.15** | 518 |
+| SL (ST folded in) | +0.52 | +2.01 (+1.32) | +0.08 | 1339 |
+| CU | +0.59 | +2.45 (+1.62) | +0.90 | 550 |
+| CH | −0.03 | −0.08 (−0.06) | +0.27 | 683 |
+| **FS** | **−0.23** | **−0.56 (−0.37)** | **−0.01** | 193 |
+
+  FC's sign is wrong and FS's effect is about 0, as R2.1d found (−0.15 and −0.01 then, with P2's n 163 / 75). On cache v2's larger n, MLB's FC spin moves the cutter along its line (more cut: h r −0.47) and FS's spin moves the splitter toward the fastball (v r +0.37). SI's sign is wrong too, and SL / CU's spin effects are well under MLB's, but those weren't in the row.
+
+### (c) Each lever alone
+Whiffs and league line: `engine.js`, seeds 1–2 means, against the base's same seeds. Hangers: `pitchladder`, seeds 1–3. Ledger: one seed, three seasons; the parts are rate + context + advance summed per group, in runs a team-game. Starred moves pass the ledger's 0.05 bar.
+
+| lever (alone) | its type's whiffs Δ | K Δ | runs Δ | other whiffs moved | hangers Δ (SL / FS / all) | ledger: runs Δ; parts that moved |
+|---|---|---|---|---|---|---|
+| base | SI 22.5, SL 33.7, FS 33.1 | 25.06 | 4.414 | | 1.91 / 1.96 / 1.56 | 4.407; K −0.36, LD +0.34, GB +0.18, PU −0.25, walks +0.11 against MLB |
+| `TYPE.SI.surprise` → 0 | SI −1.5 | −0.34 | +0.069 | | | +0.040; none |
+| `TYPE.SI.bite` → 0 | SI −0.0 | −0.03 | +0.018 | | | |
+| `TYPE.SI.moveSd` → 0 | SI −0.3 | −0.17 | +0.003 | | | |
+| SI's `chase` term → 0 | SI −1.6 (out of zone −5.9) | −0.27 | +0.062 | | | +0.025; none |
+| `SWING.vaa.types.SI` → 0 | SI −0.6 | −0.09 | +0.015 | | | |
+| SI's five terms all → 0 | SI −3.8 (in −2.2, out −8.1) | −0.70 | +0.068 | | | +0.056; K +0.045, LD +0.051* |
+| `chase` → 0 on FF / SI / FC | SI −1.7, FF −1.5, FC −1.7 | −0.88 | +0.080 | FS −0.8 | | +0.052; K +0.067* |
+| `sc` out of SL's and FS's hooks (emulated) | SL −0.2, FS −0.0 | −0.13 | −0.041 | | **−1.79 / −2.02 / −0.50** | −0.037; none |
+| `sc` × 0.5 in SL's hook (emulated) | SL −0.2 | −0.01 | −0.060 | | −0.97 / +0.12 / −0.19 | −0.052; none |
+| `sc` × 0.5 in FS's hook (emulated) | FS −0.7 | −0.00 | −0.007 | | −0.13 / −0.48 / +0.07 | |
+| `TYPE.SL.moveSd` → 0 | SL +1.5 | +0.15 | −0.012 | CH −0.7 | −0.64 / +0.50 / −0.14 | |
+| `TYPE.FS.moveSd` → 0 | FS +1.9 | +0.20 | −0.073 | CU +0.7 | −0.11 / −0.31 / +0.09 | −0.072; none (FB −0.035) |
+| `MOVE.bridge.type.SL` × 0.5 | SL −0.0 | −0.01 | −0.000 | | −0.69 / +0.35 / −0.05 | |
+| `MOVE.bridge.type.FS` × 0.5 | FS −0.1 | −0.02 | −0.022 | | −0.14 / −0.46 / −0.06 | |
+| `PITCH.moveSurprise` × 0.75 | FS −1.4, SL −0.6, FC −0.7 | −0.32 | +0.018 | | −0.25 / +0.13 / −0.11 (SI −0.43) | |
+| `PITCH.moveHide` × 1.25 | FS −0.8, SL −0.5 | −0.14 | −0.022 | | −0.56 / −0.19 / −0.23 | |
+| `SWING.chaseMove` off | FC −0.4, FS −0.3 | −0.01 | −0.038 | | −0.24 / −0.16 / −0.02 | |
+
+  MLB: K 22.15–22.58, runs 4.39–4.48; whiffs SI 13.7, SL 32.8, FS 34.5; hangers SL 0.33, FS −0.21, all 1.23. "Emulated" means a tweak that scales the scatter's share of the hook inside `B3.tune.moveHook` per type; `tune.js` has no per-type knob for it today, so its size is a mechanism's, not a tune number. The bridge halves were run after `moveClear()`.
+- **Read:** no sinker lever closes more than 1.6 points alone, and all five together close 3.8 of 8.4 at −0.70 K and +0.07 runs. The hanger is the other way round: one term (`sc` in the hook) closes both SL's and FS's rows with K and runs unmoved (−0.13 K, −0.04 runs, no ledger part moved). Halving it takes SL about halfway, so the weight that lands SL on MLB is about 0.1–0.2. `moveSd`, the bridge and `moveHide` each take SL 0.6–0.7, but `moveSd` raises the type's whiffs (SL +1.5, away from MLB; FS +1.9, toward it) and the bridge moves other types' rows as much as its own (inside noise). FC's hanger (1.24 [0.18]) wasn't swept: it isn't in the row.
+
+### (d) The K level with every type's whiffs at MLB's
+- **How it's emulated** (`tweaks/permiss.js`, not a tune number): before each swing on a type, `SWING.radius` is multiplied by that type's factor, fitted on seeds 1–2 so each type's whiffs land on MLB's: FF 1.041, SI 1.295, FC 1.083, SL 1.025, CU 1.053, CH 1.033, FS 0.963 (FS's reach narrows). Fitted whiffs: FF 22.0, SI 13.6, FC 22.6, SL 32.8, CU 31.8, CH 31.0, FS 34.1. Two modes for where the saved swings go: "radius" lets the fair core grow with the reach (as e1's `SWING.radius` 2.95: most of the saved swings become balls in play); "foul" holds the fair core in inches (`foulBack` ÷ the factor), so every saved swing becomes a foul.
+
+| point (seeds 1–2) | K | runs | AVG / OBP / SLG | HR | BB | P/PA | .300 hitters | ledger |
+|---|---|---|---|---|---|---|---|---|
+| base | 25.06 | 4.414 | .242 | 1.18 | 8.67 | | 3.0 | 4.407 |
+| every type at MLB, radius | **22.47** (−2.59) | 4.576 (+0.16) | .248 / — / .410 | 1.23 | 8.49 | 3.90 | 5.25 | +0.115; K +0.25*, FB +0.06*, PU −0.17* |
+| every type at MLB, foul | 23.92 (−1.14) | 4.601 (+0.19) | .247 / .321 / .408 | | 8.96 | 3.98 | 5.25 | +0.166; K +0.07*, walks +0.06*, LD +0.08* |
+| SI alone at MLB, radius | 23.54 (−1.52) | 4.532 (+0.12) | .245 | | | | | +0.085; K +0.14*, PU −0.11* |
+
+  MLB: K 22.15–22.58, AVG .243–.245, runs 4.39–4.48, .300 hitters 5–10 a league. Each type's elasticity is about −34 to −41 whiff points per unit of ln(reach).
+- **Read:** with every type at MLB's whiffs, the K level lands inside MLB's range (22.47) in the radius mode, which matches MLB's per-swing split better (its extra contact goes into play, (a)). The sinker alone carries 1.52 of the 2.59 points; FF and FC most of the rest (FF −1.4 to −1.6 whiffs, FC −3.3 to −3.5). Runs rise +0.12 to +0.19, through the strikeouts part of the ledger, with more pop-ups in the radius mode (PU −0.17: the engine already has 2.67 pop-ups a team-game against MLB's 1.80). This is e1's `SWING.radius` 2.97 result reached per type: the same K, but breaking and off-speed whiffs stay on MLB's instead of falling 1–4 under.
+- **My read (the architect names the lever):**
+  - **Sinker:** the gap needs a per-type level on the contact spread (or the reach), about 0.77× on SI; nothing in today's `TYPE` row moves it more than 1.6 points. That's a new mechanism, past the scope cap; the existing knobs are measured above for whoever weighs it. Taking `surprise` out of SI (−1.5, −0.34 K, +0.07 runs) is the one existing lever that points the right way and is small enough to try with it.
+  - **Hangers:** the throw scatter's weight in the hook per type (SL about 0.1–0.2, FS about 0, others 1) closes both rows with nothing else moving. It's a per-type knob `tune.js` doesn't have; whether that's a mechanism or a number is the architect's call.
+  - **Spin:** FC's and FS's Spin directions need the sign and size from the table (R2.1d's R2.4 note stands).
+- **Gates:** `test.js` **282 passed** (on `105c3d2`, the tools added). No engine change, so `gametest.js`, the seasons, the ladders and the drift guard weren't re-run (Claude's default, as e1 and d3). Checksum 893d326b stands. The browser checks are the architect's (Duet has no browser).
+- **Tests changed:** none.
+- **Decisions (Claude's defaults):**
+  - MLB's types folded as the engine's: ST and SV into SL, KC and CS into CU, FO into FS. MLB years 2024–26 pooled (the three agree within 0.3 on SI).
+  - The cells: the padded zone (the ball's radius added, half-width 17/24 ft plus 1.45/12), heart up to 0.67 of the zone, shadow in to 1.0, shadow out to 1.33, chase to 2.0, waste past; heights by thirds; sides by the batter's stand. Bunts out. The engine side uses the same padded zone (agreement with the cache's own zone 1.0).
+  - One season per seed and point; seeds 1–2 for whiff sweeps, 1–3 for the base and the hanger rows; the ledger one seed and three seasons.
+  - The base hanger values are the drift base's seeds 1–3 (`base-r23.json`), after seed 1 re-run on today's head matched it exactly.
+  - The swept sizes (each term to 0, or × 0.5 / 0.75 / 1.25). Levers with no `tune.js` number (`sc`'s weight in the hook, SI's share of `chase`, the per-type reach in (d)) are emulated in tweaks, not tune numbers. FC's hanger and SL / CU's small Spin effects are reported, not swept.
+  - Spin's MLB side: pitcher-seasons with 100+ pitches, the projection on the engine's quality line, ×0.66 for like-for-like.
+  - The ledger was run only on points whose runs moved more than noise (and the (d) points).
+- **For the architect:**
+  1. The sinker's whiffs need a per-type spread level (about 0.77× on SI; (d)'s factors give the rest). Existing SI terms reach 3.8 of 8.4.
+  2. Every type at MLB's whiffs puts K at 22.5 inside MLB's range, with runs +0.12 to +0.19 to hold.
+  3. The hangers: `sc`'s weight in the hook, SL about 0.1–0.2 and FS about 0, closes both with K and runs flat.
+  4. FC's Spin sign and FS's Spin size, as R2.1d.
+- **Hand-off:** R2.3s1 is done, measured only (state 248). The sinker's whiff gap is the contact spread's missing per-type level, not its own terms; the hangers close on the scatter's weight in SL's and FS's hooks; every type at MLB's whiffs gives K 22.5. The architect names the levers; nothing here is shipped.
+- **Commits:** `c04e251` (the cells, engine and MLB tools, the base), `105c3d2` (Spin, the tweaks, the sweeps, (d)'s emulation, the ledger base), the last ledger points and this section.
+
 ## 250. The architect's review of R2.3j2 (Dec 18, 2026; merged `claude/r23j2-slice`: tools only)
 - **Gates re-run here:** `test.js` 282 passed. No engine change, so the checksum 893d326b stands. **Tests changed:** none. The baseline reproduces d4b's (held-out opposite rms 9.06, HR 2,575). Accepted.
 - **Ruling 1: the slice's form for j3 is cos,** `BALL.sliceLift` 0.0226 with a new `BALL.slicePow` 2.43 (the packet's pick, kept as Claude's default). It beats the flat form on the opposite cells (held out 9.06 → 8.34), on all 116 cells (7.15 → 6.82) and on opposite HR (−0.3 % against real). It needs no cutoff angle.
