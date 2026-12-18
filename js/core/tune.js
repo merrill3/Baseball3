@@ -920,8 +920,9 @@
       depth: [71.59, 43.08, 40.09, 38.12, 36.58, 35.25, 34.04, 32.95, 31.92, 30.92, 29.94, 28.96, 27.98, 26.97, 25.92, 24.77, 23.51, 22.05, 20.2, 17.43, -5]
     },
     depthPull: { at: [-1.73, 25.62, 29.3, 32.78, 37.1, 67.59], deg: [75.69, 32.61, 4.39, -0.99, -29.36, -86.96] },
-    // DEPTHLOSS
-    depthLoss: { at: [-1.73, 18, 25.75, 29.95, 34.25, 40, 67.59], mul: [1.261, 1.025, 0.9686, 1.003, 1.023, 1.019, 0.998] },
+    // depthLoss: C3's + t x (E1's - C3's), knot by knot (tools/lib/audit/r23j3b/blend.js), t the one fitted lever (runs at 4.45 on
+    // seeds 1-2, t in 0-1): t = 0, the bound (seeds 1-2 4.50 / 4.46 at t = 0), so C3's table (j3c).
+    depthLoss: { at: [-1.73, 25.62, 29.3, 32.78, 37.1, 67.59], mul: [1.2439, 0.9208, 0.992, 0.9876, 1.0794, 1.0552] },
     depthLA: { at: [-5, 23.51, 27.98, 31.92, 36.58, 71.59], deg: [-21.36, -3.77, 8.69, 9.87, 4.38, -2.46] },
     // swingPath (+1 Lift, -1 Ground-ball), degrees added to his launch angle (real: the 15th and 85th percentiles of
     // hitters' average launch angle sit about 4.5 degrees from the median), degrees of spray toward his pull side
