@@ -1,0 +1,224 @@
+2025: 712528 pitches, 2430 games, 13 s; groups {"same":{"n":185278,"chase_pts":1.291},"matched":{"n":113359,"chase_pts":4.266},"middle":{"n":113358,"chase_pts":0.7128},"unmatched":{"n":113357,"chase_pts":-4.28}}; tell - middle -0.5833 pts; c 0.128
+2024: 711899 pitches, 2429 games, 26 s; groups {"same":{"n":187473,"chase_pts":1.115},"matched":{"n":111530,"chase_pts":4.272},"middle":{"n":112951,"chase_pts":0.8388},"unmatched":{"n":112329,"chase_pts":-4.232}}; tell - middle -0.6359 pts; c 0.1248
+2026: 716792 pitches, 2429 games, 38 s; groups {"same":{"n":175528,"chase_pts":1.201},"matched":{"n":120245,"chase_pts":4.496},"middle":{"n":117685,"chase_pts":0.6727},"unmatched":{"n":115065,"chase_pts":-4.529}}; tell - middle -0.5868 pts; c 0.128
+cuts 5.213,8.747; unit-mean terciles 2025 6.851,7.782; label cuts 6.851,7.782; label shares {"green":0.3321,"middle":0.3343,"red":0.3336,"units":14931}
+  (1a) pitcher-pair distance (in)   half r 0.6068 [0.5828,0.6296] SB 0.7553 [0.7364,0.7727] trueSD 0.9453 [0.8975,0.9902] obsSD 1.21 n 8705/808 | y2y r 0.6651 [0.6343,0.6924] n 3916/491
+  (1a) label kappa: half {"n":12286,"clusters":917,"kappa":0.2872,"kappa_ci":[0.2714,0.3023],"agree":0.5256,"agree_ci":[0.5149,0.5363]} | y2y {"n":5569,"clusters":572,"kappa":0.3061,"kappa_ci":[0.2805,0.3322],"agree":0.5373,"agree_ci":[0.518,0.5543]}
+  (1b) P all pairs (pts)            half r 0.06229 [0.02949,0.09153] SB 0.1173 [0.05729,0.1677] trueSD 2.954 [1.829,3.716] obsSD 11.88 n 3456/616 | y2y r 0.1145 [0.06152,0.1691] n 1458/337
+  (1b) P tells (pts)                half r 0.09487 [0.0345,0.164] SB 0.1733 [0.06671,0.2818] trueSD 3.597 [2.436,4.668] obsSD 11.71 n 1059/359 | y2y r 0.1717 [0.06543,0.2804] n 468/182
+  (1b) Q all pairs (pts)            half r 0.06977 [0.03689,0.1053] SB 0.1304 [0.07116,0.1905] trueSD 3.117 [2.161,3.796] obsSD 11.83 n 3456/616 | y2y r 0.1191 [0.06407,0.1762] n 1458/337
+  (1b) Q tells (pts)                half r 0.09901 [0.03698,0.1595] SB 0.1802 [0.07132,0.2751] trueSD 3.657 [2.089,4.771] obsSD 11.63 n 1059/359 | y2y r 0.1808 [0.06774,0.2719] n 468/182
+  (1b) P vs distance {"r":0.01102,"r_ci":[-0.0161,0.03977],"n":4882}
+  (1c) exposure {
+ "unit_label_red_vs_middle": {
+  "bins": {
+   "tto1": {
+    "diff_pts": -0.4956,
+    "ci": [
+     -0.911,
+     -0.07961
+    ],
+    "n_tell_side": 55521
+   },
+   "tto2": {
+    "diff_pts": -0.699,
+    "ci": [
+     -1.343,
+     -0.08122
+    ],
+    "n_tell_side": 24336
+   },
+   "tto3+": {
+    "diff_pts": -0.9764,
+    "ci": [
+     -1.886,
+     -0.1489
+    ],
+    "n_tell_side": 12620
+   },
+   "gc0": {
+    "diff_pts": -0.261,
+    "ci": [
+     -0.8295,
+     0.2746
+    ],
+    "n_tell_side": 36362
+   },
+   "gc1-2": {
+    "diff_pts": -0.7053,
+    "ci": [
+     -1.196,
+     -0.1573
+    ],
+    "n_tell_side": 34662
+   },
+   "gc3-5": {
+    "diff_pts": -1.003,
+    "ci": [
+     -1.837,
+     -0.06985
+    ],
+    "n_tell_side": 15875
+   },
+   "gc6+": {
+    "diff_pts": -0.5599,
+    "ci": [
+     -1.835,
+     0.6797
+    ],
+    "n_tell_side": 5578
+   }
+  },
+  "tto_last_minus_first": {
+   "pts": -0.4808,
+   "ci": [
+    -1.451,
+    0.4581
+   ]
+  },
+  "gc_last_minus_first": {
+   "pts": -0.2989,
+   "ci": [
+    -1.655,
+    1.157
+   ]
+  }
+ },
+ "own_distance_unmatched_vs_middle (secondary)": {
+  "bins": {
+   "tto1": {
+    "diff_pts": -4.944,
+    "ci": [
+     -5.331,
+     -4.562
+    ],
+    "n_tell_side": 93253
+   },
+   "tto2": {
+    "diff_pts": -5.039,
+    "ci": [
+     -5.617,
+     -4.45
+    ],
+    "n_tell_side": 38765
+   },
+   "tto3+": {
+    "diff_pts": -5.89,
+    "ci": [
+     -6.748,
+     -5.131
+    ],
+    "n_tell_side": 19718
+   },
+   "gc0": {
+    "diff_pts": -4.893,
+    "ci": [
+     -5.353,
+     -4.436
+    ],
+    "n_tell_side": 64085
+   },
+   "gc1-2": {
+    "diff_pts": -5.093,
+    "ci": [
+     -5.559,
+     -4.572
+    ],
+    "n_tell_side": 53803
+   },
+   "gc3-5": {
+    "diff_pts": -5.633,
+    "ci": [
+     -6.32,
+     -4.872
+    ],
+    "n_tell_side": 24532
+   },
+   "gc6+": {
+    "diff_pts": -4.922,
+    "ci": [
+     -6.143,
+     -3.71
+    ],
+    "n_tell_side": 9316
+   }
+  },
+  "tto_last_minus_first": {
+   "pts": -0.9451,
+   "ci": [
+    -1.868,
+    -0.05288
+   ]
+  },
+  "gc_last_minus_first": {
+   "pts": -0.02865,
+   "ci": [
+    -1.303,
+    1.329
+   ]
+  }
+ }
+}
+  (3) matrix raw                    half r 0.8749 [0.8696,0.8801] SB 0.9333 [0.9302,0.9362] trueSD 0.1602 [0.1566,0.1637] obsSD 0.1712 n 51032/834 | y2y r 0.8345 [0.8231,0.8457] n 23553/519
+    per pitcher {"median_r":0.8641,"q25":0.7947,"q75":0.9188,"units":752} y2y {"median_r":0.8251,"q25":0.7205,"q75":0.9078,"units":470}
+  (3) matrix sequencing excess      half r 0.5491 [0.5324,0.5689] SB 0.7089 [0.6949,0.7252] trueSD 0.05583 [0.05386,0.05785] obsSD 0.07533 n 51032/834 | y2y r 0.5333 [0.5004,0.57] n 23553/519
+    per pitcher {"median_r":0.5227,"q25":0.3319,"q75":0.6741,"units":752} y2y {"median_r":0.5,"q25":0.2833,"q75":0.6821,"units":470}
+  (5) batter B (pts)                half r 0.03858 [-0.02492,0.1009] SB 0.07428 [-0.05111,0.1832] trueSD 1.646 [0,2.721] obsSD 8.502 n 1093/536 | y2y r 0.03895 [-0.0441,0.1187] n 584/353
+  (5) batter B partial (pts)        half r 0.007598 [-0.0569,0.06942] SB 0.01508 [-0.1207,0.1298] trueSD 0.7096 [0,1.991] obsSD 8.146 n 1093/536 | y2y r -0.03379 [-0.1046,0.03342] n 584/353
+  (5) B vs O-swing {"r":-0.3003,"r_ci":[-0.3484,-0.2522],"n":1177}
+conv {"c_runs_per_chase":0.1269,"tells_out_per_team_game":6.344,"unmatched_out_per_team_game":10.41,"league_tell_penalty_runs_per_team_game":-0.004848}
+verdicts {
+ "tell_distance": {
+  "verdict": "stable and worth showing"
+ },
+ "tell_label": {
+  "verdict": "stable but tiny (weak)"
+ },
+ "tell_penalty_P_all": {
+  "verdict": "stable and worth showing",
+  "runs_per_sd": 0.02379,
+  "runs_per_sd_ci": [
+   0.01473,
+   0.02993
+  ]
+ },
+ "tell_penalty_P_tells": {
+  "verdict": "stable and worth showing",
+  "runs_per_sd": 0.02897,
+  "runs_per_sd_ci": [
+   0.01962,
+   0.03759
+  ]
+ },
+ "tell_penalty_Q_all": {
+  "verdict": "stable and worth showing",
+  "runs_per_sd": 0.0251,
+  "runs_per_sd_ci": [
+   0.0174,
+   0.03057
+  ]
+ },
+ "tell_penalty_Q_tells": {
+  "verdict": "stable and worth showing",
+  "runs_per_sd": 0.02945,
+  "runs_per_sd_ci": [
+   0.01682,
+   0.03842
+  ]
+ },
+ "exposure_tto": "no growth shown",
+ "exposure_gc": "no growth shown",
+ "matrix_raw": {
+  "verdict": "stable and worth showing"
+ },
+ "matrix_excess": {
+  "verdict": "stable and worth showing"
+ },
+ "batters_B": {
+  "verdict": "noise"
+ },
+ "batters_B_partial": {
+  "verdict": "noise"
+ }
+}
+runtime 45 s

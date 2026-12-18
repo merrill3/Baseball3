@@ -51,6 +51,11 @@
 //   measures (distance, matrix, labels): stable and worth showing if SB >= 0.7 and the year-to-year r >= 0.5 (labels: kappa >= 0.4
 //   both ways); else stable but tiny (weak).
 // ---- end of the pre-registration ----
+// ADDED AFTER THE FIRST LOOK (said so in the report; the pre-registered run is out/mlb.json):
+//   --penfloor=N / --batfloor=N: lower floors (a half; a season is 2N), a sensitivity read, because the pre-registered floors left
+//   only 24 tell units for (1b) (out/mlb-low.json). --labcuts=a,b: the green / red label cut at the TERCILES OF THE UNIT MEANS (2025's
+//   pitcher-pairs with 30+ pairs), because k1's pair-level cuts applied to a unit's mean make almost nothing green (0.8 %).
+//   The run prints those unit-mean terciles (res.tells.unit_mean_terciles_2025).
 const fs = require('fs');
 const cache = require('../cache');
 const K1 = require('../r23k1/mlb');
@@ -60,6 +65,9 @@ const COLS = ['game_pk', 'at_bat_number', 'pitch_number', 'inning_topbot', 'batt
   'release_pos_x', 'release_pos_z', 'vx0', 'vy0', 'vz0', 'ax', 'ay', 'az', 'plate_x', 'plate_z', 'sz_top', 'sz_bot', 'zone', 'swing', 'whiff', 'delta_run_exp'];
 const SEED = 20261219;
 const FL = { distHalf: 15, distSeason: 30, labHalf: 10, labSeason: 20, penHalf: 25, penSeason: 50, cellHalf: 20, cellSeason: 40, batHalf: 30, batSeason: 60 };
+if (process.argv.some((a) => a.startsWith('--penfloor='))) { const n = Number(process.argv.find((a) => a.startsWith('--penfloor=')).slice(11)); FL.penHalf = n; FL.penSeason = 2 * n; }
+if (process.argv.some((a) => a.startsWith('--batfloor='))) { const n = Number(process.argv.find((a) => a.startsWith('--batfloor=')).slice(11)); FL.batHalf = n; FL.batSeason = 2 * n; }
+const LABCUTS = (process.argv.find((a) => a.startsWith('--labcuts=')) || '').slice(10).split(',').filter(Boolean).map(Number);
 const CUTS_K1 = [5.213, 8.747];
 function arg(k, d) { const a = process.argv.find((s) => s.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; }
 const REPS = Number(arg('reps', 500));
@@ -111,7 +119,7 @@ function stab(P, rg) {
 function kappaOf(P) { const n = P.length; if (n < 5) return null; const M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; for (const p of P) M[p[0]][p[1]]++; let po = 0, pe = 0; for (let a = 0; a < 3; a++) { po += M[a][a] / n; pe += (M[a][0] + M[a][1] + M[a][2]) / n * (M[0][a] + M[1][a] + M[2][a]) / n; } return { k: (po - pe) / (1 - pe), agree: po, n }; }
 function kappa(P, rg) { const k = kappaOf(P); if (!k) return null; const ks = boot(P, rg, (B) => { const b = kappaOf(B); return b ? b.k : null; }), as = boot(P, rg, (B) => { const b = kappaOf(B); return b ? b.agree : null; });
   return { n: k.n, clusters: clusters(P).length, kappa: sig(k.k), kappa_ci: [sig(q(ks, 0.025)), sig(q(ks, 0.975))], agree: sig(k.agree), agree_ci: [sig(q(as, 0.025)), sig(q(as, 0.975))] }; }
-const lab = (d) => (d <= CUTS[0] ? 0 : d > CUTS[1] ? 2 : 1);
+const lab = (d) => { const c = LABCUTS.length === 2 ? LABCUTS : CUTS; return d <= c[0] ? 0 : d > c[1] ? 2 : 1; };
 let CUTS = CUTS_K1;
 
 // ---------- per season ----------
@@ -216,6 +224,7 @@ async function main() {
   res.tells = {};
   res.tells.distance = both(pairsOf('PP', (r) => r.dist, pc));
   { const pp = pairsOf('PP', (r) => r.lab, pc); res.tells.label = { split_half: kappa(pp.half, rg), year_to_year: kappa(pp.y2y, rg) }; }
+  { const d = []; if (D[2025]) for (const [, v] of D[2025].PP) if (Number.isFinite(v.all.dist)) d.push(v.all.dist); if (d.length) res.tells.unit_mean_terciles_2025 = [sig(q(d, 1 / 3)), sig(q(d, 2 / 3))]; }
   // label shares
   { const c = [0, 0, 0]; for (const y of years) for (const [, v] of D[y].PP) if (v.all.lab !== undefined) c[v.all.lab]++; const n = c[0] + c[1] + c[2]; res.tells.label_shares = { green: sig(c[0] / n), middle: sig(c[1] / n), red: sig(c[2] / n), units: n }; }
   // (1b)
@@ -279,7 +288,7 @@ async function main() {
   res.runtime_s = Math.round((Date.now() - t0) / 1000);
   if (outF) fs.writeFileSync(outF, JSON.stringify(res, null, 1));
   const line = (name, s) => { if (!s) return say('  ' + name + ': -'); const a = s.split_half, b = s.year_to_year; say('  ' + name.padEnd(34) + (a ? 'half r ' + a.r + ' [' + a.r_ci + '] SB ' + a.sb + ' [' + a.sb_ci + '] trueSD ' + a.true_sd + ' [' + a.true_sd_ci + '] obsSD ' + a.obs_sd + ' n ' + a.n + '/' + a.clusters : '-') + ' | ' + (b ? 'y2y r ' + b.r + ' [' + b.r_ci + '] n ' + b.n + '/' + b.clusters : '-')); };
-  say('cuts ' + res.cuts + '; label shares ' + JSON.stringify(res.tells.label_shares));
+  say('cuts ' + res.cuts + '; unit-mean terciles 2025 ' + res.tells.unit_mean_terciles_2025 + '; label cuts ' + (LABCUTS.length ? LABCUTS : 'k1') + '; label shares ' + JSON.stringify(res.tells.label_shares));
   line('(1a) pitcher-pair distance (in)', res.tells.distance);
   say('  (1a) label kappa: half ' + JSON.stringify(res.tells.label.split_half) + ' | y2y ' + JSON.stringify(res.tells.label.year_to_year));
   line('(1b) P all pairs (pts)', res.tells.P_all); line('(1b) P tells (pts)', res.tells.P_tells); line('(1b) Q all pairs (pts)', res.tells.Q_all); line('(1b) Q tells (pts)', res.tells.Q_tells);
