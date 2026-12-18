@@ -1,0 +1,2 @@
+point: E1-dloss-mlb (C3 + tools/lib/audit/r23j3d/out/set/E1-dloss-mlb.json)
+season 2027 (seed 1): 2431 games, 733951 pitches, 118.3 s

@@ -1,0 +1,26 @@
+/tmp/j3d/X2-sd0: 978 hitter-seasons (150+ balls in play); attack-angle terciles cut at 8.78 / 11.66, means 6.76 / 10.18 / 13.65
+  a swing's own attack angle by depth fifth (deep -> out front): 10.49 / 10.36 / 10.24 / 10.09 / 9.87
+  tercile 1 (AA 6.76): LA 9.59, mean depth 29.50 in, EV 88.1, wOBA/bip 0.365, softGB 25.5 hardGB 24.7 LD 20.4 softFB 14.1 hardFB 7.3 PU 7.9
+     fifth 1:  18.5 % of its bip, LA  -3.14, EV 84.7, wOBA 0.352, softGB 39.8 hardGB 31.4 LD 16.8 softFB  9.0 hardFB  1.6 PU  1.4
+     fifth 2:  20.7 % of its bip, LA   5.83, EV 84.2, wOBA 0.306, softGB 35.3 hardGB 20.8 LD 19.4 softFB 15.2 hardFB  3.1 PU  6.2
+     fifth 3:  22.6 % of its bip, LA  14.76, EV 89.2, wOBA 0.342, softGB 20.2 hardGB 21.9 LD 21.8 softFB 15.1 hardFB  9.9 PU 11.2
+     fifth 4:  22.3 % of its bip, LA  14.57, EV 91.0, wOBA 0.385, softGB 17.5 hardGB 24.9 LD 21.8 softFB 14.5 hardFB 10.7 PU 10.7
+     fifth 5:  15.8 % of its bip, LA  15.03, EV 91.5, wOBA 0.463, softGB 15.0 hardGB 26.0 LD 22.1 softFB 16.9 hardFB 11.0 PU  8.9
+  tercile 2 (AA 10.18): LA 13.17, mean depth 28.99 in, EV 88.3, wOBA/bip 0.370, softGB 23.5 hardGB 21.5 LD 21.4 softFB 14.9 hardFB 9.1 PU 9.7
+     fifth 1:  20.3 % of its bip, LA   0.92, EV 85.2, wOBA 0.359, softGB 35.4 hardGB 29.1 LD 19.9 softFB 11.0 hardFB  2.5 PU  2.1
+     fifth 2:  21.7 % of its bip, LA   9.65, EV 84.6, wOBA 0.296, softGB 31.8 hardGB 18.4 LD 21.0 softFB 17.1 hardFB  4.1 PU  7.6
+     fifth 3:  22.8 % of its bip, LA  18.44, EV 89.7, wOBA 0.347, softGB 18.5 hardGB 18.5 LD 21.7 softFB 15.2 hardFB 12.5 PU 13.6
+     fifth 4:  21.4 % of its bip, LA  18.63, EV 91.4, wOBA 0.405, softGB 15.6 hardGB 20.8 LD 22.0 softFB 14.5 hardFB 13.7 PU 13.5
+     fifth 5:  13.8 % of its bip, LA  19.56, EV 91.7, wOBA 0.489, softGB 13.1 hardGB 21.1 LD 22.6 softFB 17.1 hardFB 13.8 PU 12.3
+  tercile 3 (AA 13.65): LA 17.03, mean depth 28.46 in, EV 87.6, wOBA/bip 0.359, softGB 22.2 hardGB 17.3 LD 21.4 softFB 16.4 hardFB 10.3 PU 12.4
+     fifth 1:  22.3 % of its bip, LA   5.04, EV 85.0, wOBA 0.355, softGB 33.0 hardGB 25.0 LD 21.7 softFB 13.5 hardFB  3.6 PU  3.1
+     fifth 2:  22.7 % of its bip, LA  13.52, EV 84.3, wOBA 0.285, softGB 29.2 hardGB 14.7 LD 21.9 softFB 19.2 hardFB  5.4 PU  9.7
+     fifth 3:  22.8 % of its bip, LA  22.76, EV 89.2, wOBA 0.343, softGB 17.1 hardGB 13.9 LD 21.5 softFB 16.2 hardFB 14.4 PU 17.0
+     fifth 4:  19.9 % of its bip, LA  23.16, EV 90.7, wOBA 0.400, softGB 14.5 hardGB 16.5 LD 20.6 softFB 15.2 hardFB 15.7 PU 17.5
+     fifth 5:  12.3 % of its bip, LA  24.77, EV 90.5, wOBA 0.470, softGB 11.6 hardGB 15.7 LD 21.3 softFB 19.0 hardFB 15.1 PU 17.3
+  high - low tercile by fifth: dLA (per degree of AA), d pop-up pts, d share pts, d wOBA/bip
+     fifth 1:   8.18 (1.19)    1.7    3.8  0.002
+     fifth 2:   7.70 (1.12)    3.4    2.0  -0.022
+     fifth 3:   7.99 (1.16)    5.8    0.1  0.001
+     fifth 4:   8.59 (1.25)    6.8   -2.4  0.015
+     fifth 5:   9.74 (1.42)    8.5   -3.6  0.007

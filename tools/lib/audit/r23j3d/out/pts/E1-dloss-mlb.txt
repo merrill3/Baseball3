@@ -1,0 +1,6 @@
+point: C3 + tools/lib/audit/r23j3d/out/set/E1-dloss-mlb.json { "SWING": { "depthLoss": { "at": [-1.73, 18, 25.75, 29.95, 34.25, 40, 67.59], "mul": [1.261, 1.025, 0.9686, 1.003, 1.023, 1.019, 0.998] } } }
+season 2027 (seed 1): 2431 games, 733951 pitches, 73.0 s
+season 2028 (seed 2): 2430 games, 730355 pitches, 70.8 s
+season 2029 (seed 3): 2432 games, 740403 pitches, 73.7 s
+point.js: 384809 balls in play with terms; unmatched {"align":0,"rv":120,"terms":0,"skipped":62744}
+team-games 14586; runs 4.757, HR 1.276 a team-game; mean LA 13.37 (384809 balls in play)

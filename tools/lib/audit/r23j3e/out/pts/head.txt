@@ -1,0 +1,2 @@
+point: head 
+season 2027 (seed 1): 2432 games, 733494 pitches, 111.3 s

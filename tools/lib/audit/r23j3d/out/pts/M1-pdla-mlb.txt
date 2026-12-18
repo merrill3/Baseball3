@@ -1,0 +1,6 @@
+point: C3 + tools/lib/audit/r23j3d/out/set/M1-pdla-mlb.json {"SWING":{"pathDepthLA":{"at":[19,25.7,29.95,34.25,40],"mul":[1.55,1.33,1.1,0.86,0.16]}}}
+season 2027 (seed 1): 2431 games, 726117 pitches, 72.1 s
+season 2028 (seed 2): 2430 games, 727624 pitches, 72.8 s
+season 2029 (seed 3): 2430 games, 737489 pitches, 73.2 s
+point.js: 382909 balls in play with terms; unmatched {"align":0,"rv":105,"terms":0,"skipped":61422}
+team-games 14582; runs 4.539, HR 1.203 a team-game; mean LA 13.45 (382909 balls in play)
