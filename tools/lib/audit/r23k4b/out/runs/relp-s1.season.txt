@@ -1,0 +1,97 @@
+Season of league 1: 2430 games (0 tiebreakers), 107.1 s in one process (the league built in 1541 ms); the season as JSON 2.25 MB
+League: runs 4.44 a team-game, .244 / .315 / .402, HR 1.19, ERA 4.05, FIP constant 3.27, wOBA scale 1.245
+  UL East    NSH 92-70  ATL 87-75  PHI 81-81  ORL 78-84  NYB 67-95
+  UL Central DET 84-78  MI 80-82  CHE 69-93  WI 66-96  IND 64-98
+  UL West    MTL 98-64  SEA 95-67  LA4 85-77  PHX 82-80  SF 68-94
+  DL East    NYC 91-71  VA 86-76  TOR 82-80  PA 80-82  BOS 76-86
+  DL Central DAK 90-72  OKC 85-77  OH 84-78  CHD 83-79  AUS 67-95
+  DL West    NM 93-69  SLC 91-71  LAT 91-71  LV 69-93  SD 66-96
+  wins: most 98, fewest 64, sd 9.8 [MLB about 12]; postseason {"UL":{"division":["NSH","DET","MTL"],"wild":["SEA","ATL","LA4"]},"DL":{"division":["NYC","DAK","NM"],"wild":["SLC","LAT","VA"]}}
+Realism (DESIGN.md sections 7 and 8; MLB leader ranges are Claude's rough reading of 2021-2025; checks nothing):
+  League:
+    Runs a team-game                                 4.44  [4.35-4.55 (MLB 2022-2026 4.28-4.62)]
+    AVG                                              .244  [.243-.248]
+    OBP (with hit batters)                           .315  [.312-.320]
+    SLG                                              .402  [.395-.414]
+    WAR, all players                                 1000  [about 1,000 a 2,430 games (section 8)]
+    Hitters' share of WAR (%)                          57  [about 57 (section 8)]
+    The overall against WAR, regulars (r)            0.60  [one season's luck included (MLB year to year about 0.5-0.6)]
+    The overall against WAR, starters (r)            0.72  [one season's luck included]
+    Team wins, standard deviation                     9.8  [MLB 2015-2025 about 12]  near
+  UL Hitters:
+    Qualified hitters                                 102  [MLB about 65 a league (regulars rest)]  off
+    Batting champion                                 .306  [.330-.350 (section 7)]  off
+    .300 hitters                                        1  [5-10 (section 7)]  off
+    Regulars under .240 (more than at .300)            46  [more than the .300 hitters]
+    .600 SLG hitters                                    0  [1-2, maybe 3-4 (section 7)]  off
+    Home run leader                                    38  [MLB 45-60]  off
+    RBI leader                                        119  [MLB 120-145]  near
+    Runs leader                                       126  [MLB 115-135]
+    Hits leader                                       195  [MLB 190-215]
+    Stolen base leader                                 50  [MLB 45-70]
+  UL Pitchers:
+    Starters with K% 28+ (qualified, 10+ starts)       10  [1-2, maybe 3-4 (section 7)]  off
+    ERA leader (qualified starters)                  2.61  [MLB 2.0-2.8]
+    Qualified pitchers                                 22  [22-29 a league (MLB 2022-2026 44-58)]
+    Qualified, ERA under 3.00                           4  [2-10 a league (MLB 5-19)]
+    Qualified, ERA 5.00 or more                         0  [0-3 a league (MLB 1-5)]
+    K-BB% leader (qualified starters)                26.0  [MLB about 22-28]
+    Wins leader                                        17  [MLB 16-20]
+    Strikeout leader                                  258  [MLB 230-290]
+    Saves leader                                       39  [MLB 38-50]
+    Holds leader                                       29  [MLB 30-40]  near
+  UL Workload:
+    Top starter's innings                           205.7  [under about 210 (section 8)]
+    Busiest reliever's innings                       78.0  [60-80 (section 8)]
+    Most games by a reliever                           77  [at most about 75 (section 8)]  near
+    Relievers used a team (5 or fewer starts)        12.7  [MLB about 20+ (with the minors)]
+  UL Injuries:
+    Injured-list stints a team                       21.2  [about 17 (Claude's estimate for the 26; MLB about 27 all told)]  near
+    Days on the injured lists a team                  808  [about 950 (Claude's estimate; MLB about 1,470 all told)]
+    Pitchers' share of the stints (%)                  56  [MLB about 55-60]
+    Day-to-day knocks a team                         12.7  [no public counts (Claude's about 12)]
+  UL WAR:
+    Best hitter's WAR                                 8.1  [MVP about 8-10, nobody much past 11 (section 8)]
+    Best pitcher's WAR                                6.2  [MLB about 6-8 (Claude's rough reading)]
+    Regulars (400+ PA) at 5+ WAR (%)                  7.9  [MLB about 9 (section 10)]
+    Best reliever's WAR (no leverage yet)             2.0  [MLB about 2-3 with leverage]
+  DL Hitters:
+    Qualified hitters                                 108  [MLB about 65 a league (regulars rest)]  off
+    Batting champion                                 .353  [.330-.350 (section 7)]  near
+    .300 hitters                                        4  [5-10 (section 7)]  near
+    Regulars under .240 (more than at .300)            42  [more than the .300 hitters]
+    .600 SLG hitters                                    0  [1-2, maybe 3-4 (section 7)]  off
+    Home run leader                                    50  [MLB 45-60]
+    RBI leader                                        109  [MLB 120-145]  off
+    Runs leader                                       132  [MLB 115-135]
+    Hits leader                                       214  [MLB 190-215]
+    Stolen base leader                                 62  [MLB 45-70]
+  DL Pitchers:
+    Starters with K% 28+ (qualified, 10+ starts)        5  [1-2, maybe 3-4 (section 7)]  off
+    ERA leader (qualified starters)                  2.43  [MLB 2.0-2.8]
+    Qualified pitchers                                 22  [22-29 a league (MLB 2022-2026 44-58)]
+    Qualified, ERA under 3.00                          12  [2-10 a league (MLB 5-19)]  off
+    Qualified, ERA 5.00 or more                         3  [0-3 a league (MLB 1-5)]
+    K-BB% leader (qualified starters)                32.5  [MLB about 22-28]  off
+    Wins leader                                        19  [MLB 16-20]
+    Strikeout leader                                  284  [MLB 230-290]
+    Saves leader                                       44  [MLB 38-50]
+    Holds leader                                       33  [MLB 30-40]
+  DL Workload:
+    Top starter's innings                           201.0  [under about 210 (section 8)]
+    Busiest reliever's innings                       88.3  [60-80 (section 8)]  off
+    Most games by a reliever                           84  [at most about 75 (section 8)]  off
+    Relievers used a team (5 or fewer starts)        12.7  [MLB about 20+ (with the minors)]
+  DL Injuries:
+    Injured-list stints a team                       15.7  [about 17 (Claude's estimate for the 26; MLB about 27 all told)]
+    Days on the injured lists a team                  651  [about 950 (Claude's estimate; MLB about 1,470 all told)]  off
+    Pitchers' share of the stints (%)                  63  [MLB about 55-60]
+    Day-to-day knocks a team                         10.9  [no public counts (Claude's about 12)]
+  DL WAR:
+    Best hitter's WAR                                 7.2  [MVP about 8-10, nobody much past 11 (section 8)]  off
+    Best pitcher's WAR                                7.2  [MLB about 6-8 (Claude's rough reading)]
+    Regulars (400+ PA) at 5+ WAR (%)                  8.7  [MLB about 9 (section 10)]
+    Best reliever's WAR (no leverage yet)             1.7  [MLB about 2-3 with leverage]
+
+1 problem(s):
+  a season took 107.1 s (the cap is 90 s, owner's choice, Dec 12)
