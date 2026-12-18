@@ -1,0 +1,5 @@
+season 2027 (seed 1): 2430 games, 729760 pitches, 89.2 s
+season 2028 (seed 2): 2430 games, 729793 pitches, 72.8 s
+pass 1: 2227 player-seasons
+pass 2: 1459553 pitches -> /tmp/batladder-q0aVPI/tables/players.json.gz
+batladder: 0 pitches unmatched, 82 without a run value
