@@ -1,0 +1,8 @@
+K % 24.8 (551391 PA)
+  FF: whiffs a swing 23.4 %, pitches 32.1 %, K ended on it 28.3 %
+  SI: whiffs a swing 22.3 %, pitches 16.2 %, K ended on it 13.8 %
+  FC: whiffs a swing 26.2 %, pitches 9.0 %, K ended on it 8.6 %
+  SL: whiffs a swing 33.1 %, pitches 21.7 %, K ended on it 25.1 %
+  CU: whiffs a swing 34.0 %, pitches 7.1 %, K ended on it 8.4 %
+  CH: whiffs a swing 32.2 %, pitches 10.0 %, K ended on it 11.4 %
+  FS: whiffs a swing 32.7 %, pitches 3.8 %, K ended on it 4.4 %

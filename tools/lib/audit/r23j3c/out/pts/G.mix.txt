@@ -1,0 +1,25 @@
+balls in play 359523, team-games 14582 (24.66 a team-game)
+all              LA  13.57 (SD 30.4)  EV 88.6  softGB 24.2  hardGB 24.0  LD 20.1  softFB 11.7  hardFB  7.5  PU 12.5
+  a team-game: softGB 5.958  hardGB 5.919  LD 4.964  softFB 2.891  hardFB 1.841  PU 3.083
+by contact depth fifth, deep -> out front (edges -5 / 23.51 / 27.98 / 31.92 / 36.58 / 71.59; 359523 with depth): share, then as above
+  -5..23.51      LA  10.81 (SD 25.1)  EV 85.2  softGB 30.1  hardGB 20.9  LD 23.2  softFB 13.3  hardFB  5.5  PU  7.0  (19.9 %)
+  23.51..27.98   LA  11.35 (SD 30.4)  EV 84.6  softGB 32.8  hardGB 19.0  LD 19.7  softFB 13.4  hardFB  3.7  PU 11.3  (21.7 %)
+  27.98..31.92   LA  12.87 (SD 31.9)  EV 89.9  softGB 22.4  hardGB 27.1  LD 19.2  softFB 10.4  hardFB  7.8  PU 13.2  (22.6 %)
+  31.92..36.58   LA  14.38 (SD 32.0)  EV 91.8  softGB 18.6  hardGB 28.7  LD 19.2  softFB  9.7  hardFB  9.6  PU 14.3  (21.3 %)
+  36.58..71.59   LA  20.52 (SD 31.0)  EV 92.1  softGB 14.1  hardGB 24.1  LD 19.3  softFB 12.2  hardFB 12.1  PU 18.2  (14.6 %)
+by exit speed (mph): share, then as above
+  0-70           LA  10.12 (SD 41.5)  EV 58.7  softGB 54.5  hardGB  0.0  LD 11.1  softFB 14.2  hardFB  0.0  PU 20.3  (9.5 %)
+  70-80          LA  13.40 (SD 41.1)  EV 75.6  softGB 52.3  hardGB  0.0  LD 10.4  softFB 14.2  hardFB  0.0  PU 23.0  (13.8 %)
+  80-90          LA  15.60 (SD 33.1)  EV 85.3  softGB 47.6  hardGB  0.0  LD 15.4  softFB 19.6  hardFB  0.0  PU 17.4  (24.8 %)
+  90-95          LA  14.48 (SD 26.0)  EV 92.5  softGB  0.0  hardGB 45.9  LD 22.0  softFB 22.2  hardFB  0.0  PU  9.9  (16.0 %)
+  95-100         LA  13.34 (SD 22.0)  EV 97.4  softGB  0.0  hardGB 46.1  LD 26.3  softFB  0.0  hardFB 21.6  PU  6.0  (15.5 %)
+  100-105        LA  12.64 (SD 19.5)  EV 102.2  softGB  0.0  hardGB 46.2  LD 29.2  softFB  0.0  hardFB 20.9  PU  3.7  (11.4 %)
+  105-           LA  11.82 (SD 17.2)  EV 109.2  softGB  0.0  hardGB 46.8  LD 32.1  softFB  0.0  hardFB 19.2  PU  1.9  (9.1 %)
+by pitch type: share of balls in play, then as above
+  FF             LA  19.11 (SD 25.3)  EV 88.0  softGB 21.7  hardGB 16.0  LD 25.2  softFB 14.8  hardFB 10.2  PU 12.2  (34.3 %)  PU a team-game 1.033
+  SI             LA   3.90 (SD 25.8)  EV 88.2  softGB 30.2  hardGB 33.0  LD 17.3  softFB 10.5  hardFB  3.6  PU  5.4  (18.2 %)  PU a team-game 0.242
+  FC             LA  15.87 (SD 30.4)  EV 88.9  softGB 23.1  hardGB 22.8  LD 20.0  softFB 11.5  hardFB  8.0  PU 14.7  (9.6 %)  PU a team-game 0.348
+  SL             LA  14.27 (SD 33.6)  EV 88.9  softGB 23.7  hardGB 25.0  LD 18.0  softFB 10.3  hardFB  7.3  PU 15.7  (19.0 %)  PU a team-game 0.735
+  CU             LA  15.69 (SD 39.5)  EV 89.5  softGB 21.3  hardGB 26.3  LD 16.2  softFB  8.4  hardFB  7.6  PU 20.2  (6.5 %)  PU a team-game 0.326
+  CH             LA   9.44 (SD 33.6)  EV 89.2  softGB 25.1  hardGB 30.4  LD 16.4  softFB  9.4  hardFB  5.7  PU 13.1  (9.1 %)  PU a team-game 0.293
+  FS             LA   5.66 (SD 36.0)  EV 89.3  softGB 26.2  hardGB 34.0  LD 13.7  softFB  8.5  hardFB  4.6  PU 13.0  (3.3 %)  PU a team-game 0.106

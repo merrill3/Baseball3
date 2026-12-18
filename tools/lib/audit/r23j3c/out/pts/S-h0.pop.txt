@@ -1,0 +1,53 @@
+league means (all balls in play): base 10.35  lin 0.72  curve 4.53  h 0.00  dla 0.00  n 0.07
+all: 378250 balls in play, pop-ups 14.8 % (met under: all 51.5 %, pop-ups 100.0 %)
+   term means, pop-ups (all): base 10.8 (10.4)  lin 28.8 (0.7)  curve 31.4 (4.5)  h 0.0 (0.0)  dla 0.0 (0.0)  n 3.5 (0.1)
+   sent up by (largest push over the league mean): base 0.1  lin 61.7  curve 34.4  h 0.0  dla 0.0  n 3.8
+   pop-up share with the term at its league mean: base 14.4  lin 3.8  curve 4.5  h 14.8  dla 14.8  n 14.1  curve at 0 2.4
+FF: 125485 balls in play, pop-ups 12.7 % (met under: all 49.8 %, pop-ups 100.0 %)
+   term means, pop-ups (all): base 17.0 (16.3)  lin 24.8 (-0.0)  curve 19.4 (2.6)  h 0.0 (0.0)  dla 0.0 (0.0)  n 5.0 (0.1)
+   sent up by (largest push over the league mean): base 0.4  lin 88.0  curve 4.5  h 0.0  dla 0.0  n 7.1
+   pop-up share with the term at its league mean: base 9.4  lin 2.6  curve 7.0  h 12.7  dla 12.7  n 11.7  curve at 0 4.2
+SI: 79317 balls in play, pop-ups 12.8 % (met under: all 48.1 %, pop-ups 100.0 %)
+   term means, pop-ups (all): base 4.6 (4.2)  lin 31.3 (-0.7)  curve 38.5 (4.5)  h 0.0 (0.0)  dla 0.0 (0.0)  n 3.0 (0.1)
+   sent up by (largest push over the league mean): base 0.0  lin 44.4  curve 53.6  h 0.0  dla 0.0  n 2.0
+   pop-up share with the term at its league mean: base 14.9  lin 3.5  curve 1.6  h 12.8  dla 12.8  n 12.3  curve at 0 0.7
+FC: 36441 balls in play, pop-ups 17.0 % (met under: all 53.5 %, pop-ups 100.0 %)
+   term means, pop-ups (all): base 11.7 (11.2)  lin 28.8 (1.5)  curve 30.4 (5.0)  h 0.0 (0.0)  dla 0.0 (0.0)  n 3.0 (-0.0)
+   sent up by (largest push over the league mean): base 0.0  lin 60.0  curve 36.7  h 0.0  dla 0.0  n 3.2
+   pop-up share with the term at its league mean: base 16.4  lin 4.9  curve 5.1  h 17.0  dla 17.0  n 16.4  curve at 0 2.5
+SL: 68737 balls in play, pop-ups 17.1 % (met under: all 54.2 %, pop-ups 100.0 %)
+   term means, pop-ups (all): base 10.6 (10.1)  lin 29.2 (1.8)  curve 31.8 (5.4)  h 0.0 (0.0)  dla 0.0 (0.0)  n 3.0 (0.1)
+   sent up by (largest push over the league mean): base 0.0  lin 57.6  curve 39.6  h 0.0  dla 0.0  n 2.8
+   pop-up share with the term at its league mean: base 17.0  lin 5.0  curve 4.4  h 17.1  dla 17.1  n 16.5  curve at 0 2.1
+CU: 23682 balls in play, pop-ups 22.6 % (met under: all 56.5 %, pop-ups 100.0 %)
+   term means, pop-ups (all): base 9.5 (9.1)  lin 32.9 (3.2)  curve 49.2 (10.0)  h 0.0 (0.0)  dla 0.0 (0.0)  n 1.7 (-0.1)
+   sent up by (largest push over the league mean): base 0.0  lin 41.0  curve 57.5  h 0.0  dla 0.0  n 1.6
+   pop-up share with the term at its league mean: base 22.8  lin 6.4  curve 3.5  h 22.6  dla 22.6  n 21.9  curve at 0 1.6
+CH: 33153 balls in play, pop-ups 15.1 % (met under: all 53.8 %, pop-ups 100.0 %)
+   term means, pop-ups (all): base 6.4 (5.9)  lin 30.2 (1.6)  curve 34.6 (5.4)  h 0.0 (0.0)  dla 0.0 (0.0)  n 3.1 (0.1)
+   sent up by (largest push over the league mean): base 0.0  lin 51.0  curve 46.3  h 0.0  dla 0.0  n 2.6
+   pop-up share with the term at its league mean: base 17.1  lin 3.8  curve 2.6  h 15.1  dla 15.1  n 14.6  curve at 0 1.1
+FS: 11435 balls in play, pop-ups 13.7 % (met under: all 55.3 %, pop-ups 100.0 %)
+   term means, pop-ups (all): base 2.4 (2.0)  lin 30.7 (2.3)  curve 35.6 (5.6)  h 0.0 (0.0)  dla 0.0 (0.0)  n 3.8 (0.2)
+   sent up by (largest push over the league mean): base 0.0  lin 48.8  curve 49.0  h 0.0  dla 0.0  n 2.2
+   pop-up share with the term at its league mean: base 17.3  lin 3.1  curve 1.7  h 13.7  dla 13.7  n 13.0  curve at 0 0.7
+depth -5..23.51 (20.5 %): 77417 balls in play, pop-ups 9.0 % (met under: all 43.2 %, pop-ups 100.0 %)
+   term means, pop-ups (all): base 12.1 (11.7)  lin 27.1 (-2.5)  curve 25.8 (2.0)  h 0.0 (0.0)  dla 0.0 (0.0)  n 5.3 (0.2)
+   sent up by (largest push over the league mean): base 0.2  lin 69.1  curve 24.1  h 0.0  dla 0.0  n 6.6
+   pop-up share with the term at its league mean: base 8.1  lin 2.2  curve 3.7  h 9.0  dla 9.0  n 8.2  curve at 0 2.1
+depth 23.51..27.98 (21.7 %): 82145 balls in play, pop-ups 13.7 % (met under: all 46.9 %, pop-ups 100.0 %)
+   term means, pop-ups (all): base 11.1 (10.7)  lin 29.2 (-1.3)  curve 32.7 (3.8)  h 0.0 (0.0)  dla 0.0 (0.0)  n 3.6 (0.2)
+   sent up by (largest push over the league mean): base 0.2  lin 58.3  curve 37.9  h 0.0  dla 0.0  n 3.7
+   pop-up share with the term at its league mean: base 13.1  lin 4.3  curve 4.4  h 13.7  dla 13.7  n 13.1  curve at 0 2.5
+depth 27.98..31.92 (22.4 %): 84600 balls in play, pop-ups 15.2 % (met under: all 50.7 %, pop-ups 100.0 %)
+   term means, pop-ups (all): base 10.7 (10.1)  lin 29.3 (0.3)  curve 33.4 (4.7)  h 0.0 (0.0)  dla 0.0 (0.0)  n 2.9 (-0.0)
+   sent up by (largest push over the league mean): base 0.1  lin 58.1  curve 38.6  h 0.0  dla 0.0  n 3.3
+   pop-up share with the term at its league mean: base 14.7  lin 4.2  curve 4.3  h 15.2  dla 15.2  n 14.7  curve at 0 2.2
+depth 31.92..36.58 (21.1 %): 79631 balls in play, pop-ups 16.4 % (met under: all 54.7 %, pop-ups 100.0 %)
+   term means, pop-ups (all): base 10.4 (9.7)  lin 29.3 (2.0)  curve 33.3 (5.5)  h 0.0 (0.0)  dla 0.0 (0.0)  n 2.8 (-0.0)
+   sent up by (largest push over the league mean): base 0.1  lin 59.6  curve 37.3  h 0.0  dla 0.0  n 3.0
+   pop-up share with the term at its league mean: base 16.3  lin 4.1  curve 4.3  h 16.4  dla 16.4  n 15.8  curve at 0 2.2
+depth 36.58..71.59 (14.4 %): 54457 balls in play, pop-ups 21.5 % (met under: all 66.9 %, pop-ups 100.0 %)
+   term means, pop-ups (all): base 10.0 (9.2)  lin 28.2 (7.1)  curve 29.0 (7.7)  h 0.0 (0.0)  dla 0.0 (0.0)  n 3.7 (0.1)
+   sent up by (largest push over the league mean): base 0.0  lin 66.9  curve 29.3  h 0.0  dla 0.0  n 3.7
+   pop-up share with the term at its league mean: base 21.8  lin 4.3  curve 6.3  h 21.5  dla 21.5  n 20.5  curve at 0 3.1

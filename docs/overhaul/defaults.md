@@ -42,3 +42,8 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | R2.3v: "worth showing" bars: 0.02 runs a team-game per SD; descriptive SB ≥ 0.7 and y2y r ≥ 0.5; labels kappa ≥ 0.4 | k1's rating floor, 0.05 per +10 | state 278 | |
 | Dec 18 | C | R2.3v: cluster bootstrap over pitchers / batters; floors 15 / 25 / 20 / 30 a half (distance / penalty / cell / batter) | a bootstrap over units | state 278 | |
 | Dec 18 | C | R2.3v: k1's `mlb.js` exported (module guard) so v reuses its path, cuts and residuals | copy the code | state 278 | |
+| Dec 18 | S | j3c's mix = the run ledger's six groups (pop-ups 50°+, soft fly < 95 mph) | Statcast's `bb_type` labels | state 265 | |
+| Dec 18 | S | `depthLA` knots at MLB's balls-in-play depth fifths, fitted offline to the mean LA by fifth | fly-ball fifths; fit the whole distribution | state 265 | |
+| Dec 18 | S | In j3c's combos `depthLA` sets the mean LA; `attack` stays at G's 10.35 | refit `attack` too | state 265 | |
+| Dec 18 | S | j3c's C3 adds `offUnder` 1.00 so runs and HR land with no hold | stop at C2 (runs 4.67, HR 1.28) | state 265 | |
+| Dec 18 | C | s2's reach emulated in j3c's tweak (base `pitch.js` untouched); each lever swept once each way, three seeds | port s2's code; a grid | state 265 | |
