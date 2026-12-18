@@ -126,8 +126,9 @@
     // read sets his swing choice (look), his timing (cpuTiming) and where his bat goes (expect), so a breaking ball he chases
     // because he took it for a fastball is the one he misses.
     // R2.3j3a (off unless PITCH.devRead is set): Gate 1's read per pitch, the unread share grows with how far this throw's break
-    // strays from his usual for the type (the scatter draw's size, inches; docs/overhaul/phase2-r23.md 6.3 item 1a).
-    const read = r.chance(readChance(w, move, sc ? Math.hypot(sc.v, sc.h) : 0));
+    // strays from his usual for the type (the scatter draw's size, inches; docs/overhaul/phase2-r23.md 6.3 item 1a, round 2).
+    const dev = sc ? Math.hypot(sc.v, sc.h) : null;
+    const read = r.chance(readChance(w, move, dev, a.type));
     // The approach angles (R2.1d): as thrown, and the type's norm's at this speed and spot (what the hitter expects; dvaa above 0: flatter).
     const ap = approach(speed, w.p.pit.ext, w.p.pit.relZ, -mirror * w.p.pit.relX, x, z, br.ivb, -mirror * br.hb);
     const nr = normRelease(), nb = T().MOVE.model[a.type] ? T().moveModel(a.type, speed, nr.armAngle, nr.ext) : [0, 0];
@@ -139,6 +140,7 @@
       // right-hander, as seen from the catcher), rpm and spin efficiency; q and move as the hooks read them.
       hx: -mirror * br.hb, vz: br.ivb, rpm: br.rpm, eff: br.eff, q: q,
       move: move, shape: w.p.pit.shapes[a.type] || 0, throws: w.throws, fade: d, read: read,
+      ...(T().PITCH.devRead && dev !== null ? { dev: Math.round(dev * 1000) / 1000 } : {}), // R2.3j3a: this throw's break off his usual (in)
       // Approach angles (R2.1d), degrees: vaa below 0 (downward), haa toward his glove side + (flipped for a left-hander, as
       // Statcast's); dvaa the vaa against his type's norm's at this speed and spot (above 0: flatter).
       vaa: ap.vaa, haa: mirror * ap.haa, dvaa: ap.vaa - an.vaa,
@@ -214,10 +216,13 @@
   // The chance he picks up a pitch of this move (its movement against its type's norm, 1 at the norm; R2.1c, was the grade). A
   // better pitch is harder to pick up (Session 13, step 1.5 task 4): the share he doesn't read grows by PITCH.moveHide of itself
   // per 1 of move (a straight line, so a population of mixed pitches averages out about as an average one does).
-  // R2.3j3a (off unless PITCH.devRead is set): the unread share x (1 + devRead x dev), dev this throw's break off his usual (inches).
-  function readChance(w, move, dev) {
-    const g = move === undefined ? 1 : move, dr = T().PITCH.devRead;
-    return clamp(1 - (1 - readOf(w).rec) * Math.max(0, 1 + T().PITCH.moveHide * (g - 1)) * (dr && dev ? 1 + dr * dev : 1), 0, 0.98);
+  // R2.3j3a (off unless PITCH.devRead is set; round 2, centred): the unread share x (1 + devRead x (dev - PITCH.devMean[type])), dev
+  // this throw's break off his usual (inches), devMean the league's mean for the type, so the league's unread level is kept. A throw
+  // with no scatter draw (dev null) is read as before.
+  function readChance(w, move, dev, type) {
+    const g = move === undefined ? 1 : move, P = T().PITCH, dr = P.devRead;
+    const by = dr && dev !== null && dev !== undefined ? Math.max(0, 1 + dr * (dev - ((P.devMean && P.devMean[type]) || 0))) : 1;
+    return clamp(1 - (1 - readOf(w).rec) * Math.max(0, 1 + P.moveHide * (g - 1)) * by, 0, 0.98);
   }
 
   // How far an unread pitch of this move fools him, against an average one: 1 + PITCH.moveSurprise x (move - 1), at

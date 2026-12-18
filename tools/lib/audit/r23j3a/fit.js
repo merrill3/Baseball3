@@ -39,7 +39,7 @@ async function balls(dir) {
     if (t.la >= 25 && t.la <= 50) out.push(t); // every measure here reads fly balls only
   }, { cols: ['inplay', 'bunt', 'launch_speed', 'launch_angle', 'hc_x', 'hc_y', 'stand', 'events', 'spray'] });
   process.stderr.write('fit.js: ' + out.length + ' balls in play matched (' + at + ' of ' + T.length + ' terms; ' + miss + ' rows skipped)\n');
-  return { B: out, tune };
+  return { B: out, tune, tmAll: T.map((t) => t.tm).filter(fin) };
 }
 
 function nm(f, x0, step, iters) {
@@ -93,7 +93,7 @@ const show = (m) => '  opposite ' + (100 * m.oppo).toFixed(1) + ' % (100+ ' + (1
     const map = { tm, depth: mlb.depthQ.slice().reverse() };
     fs.writeFileSync(process.argv[5], JSON.stringify(map) + '\n'); console.log(JSON.stringify(map)); return;
   }
-  const { B, tune } = await balls(process.argv[3]);
+  const { B, tune, tmAll } = await balls(process.argv[3]);
   const map = JSON.parse(fs.readFileSync(process.argv[4], 'utf8'));
   const base = { map, pull: null, sprayLA: tune.SWING.sprayLA, loss: null, lateLoss: tune.SWING.lateLoss };
   console.log('the point (sprayPerMs x tm, mapped depth):'); console.log(show(measure(B, tune, base)));
@@ -141,6 +141,30 @@ const show = (m) => '  opposite ' + (100 * m.oppo).toFixed(1) + ' % (100+ ' + (1
     const res = { at: MLB_EDGES, deg: deg.map((v) => Math.round(v * 100) / 100), sprayLA: Math.round(s * 1000) / 1000 };
     const m = measure(B, tune, Object.assign({}, base, { pull: res, sprayLA: res.sprayLA }));
     console.log('fit: ' + JSON.stringify(res)); console.log(show(m));
+    const j = arg('json', null); if (j) fs.writeFileSync(j, JSON.stringify(Object.assign(res, { measure: m }), null, 1) + '\n');
+  }
+  if (cmd === 'shape') {
+    // Round 2 (the architect, state.md 263): depthLoss as a shape. Fitted on MLB's exit speed by depth fifth relative to its mean
+    // (the five fifths' plain mean, MLB's and the engine's alike), then divided by its mean over every ball in play (their mapped
+    // depths), so the league's mean multiplier is 1. No 100+ term (a level). Claude's default: squared gaps in points of the mean.
+    const P = JSON.parse(fs.readFileSync(process.argv[5], 'utf8')), ll = Number(arg('lateLoss', String(tune.SWING.lateLoss)));
+    const s0 = Object.assign({}, base, { pull: P, sprayLA: P.sprayLA, lateLoss: ll });
+    const mT = T_EV.reduce((a, v) => a + v, 0) / 5;
+    const rel = (m) => { const me = m.bins.reduce((a, b) => a + b.ev, 0) / 5; return m.bins.map((b) => b.ev / me); };
+    console.log('with the pull fit, lateLoss ' + ll + ', no depth loss:'); console.log(show(measure(B, tune, s0)));
+    const J = (x) => { const r = rel(measure(B, tune, Object.assign({}, s0, { loss: { at: MLB_EDGES, mul: x.concat([1]) } }))); return r.reduce((a, v, i) => a + (100 * (v - T_EV[i] / mT)) ** 2, 0); };
+    let best = null;
+    for (const st of [[0.92, 0.95, 0.97, 0.99, 0.99], [0.95, 0.97, 0.98, 1, 0.97], [0.88, 0.93, 0.96, 0.98, 1]]) {
+      const r = nm(J, st, st.map(() => 0.03), 400), r2 = nm(J, r.x, r.x.map(() => 0.005), 300);
+      console.log('  start ' + st.join(',') + ': J ' + r2.f.toFixed(4) + ' at ' + r2.x.map((v) => v.toFixed(4)).join(', '));
+      if (!best || r2.f < best.f) best = r2;
+    }
+    const raw = best.x.concat([1]), map2 = s0.map;
+    const mean = tmAll.reduce((a, t) => a + knots(MLB_EDGES, raw, knots(map2.tm, map2.depth, t)), 0) / tmAll.length;
+    const res = { at: MLB_EDGES, mul: raw.map((v) => Math.round(v / mean * 10000) / 10000), lateLoss: ll, raw: raw.map((v) => Math.round(v * 10000) / 10000), meanRaw: mean, J: best.f };
+    const m = measure(B, tune, Object.assign({}, s0, { loss: res }));
+    console.log('fit (renormalized by ' + mean.toFixed(4) + ' over ' + tmAll.length + ' balls in play): ' + JSON.stringify(res)); console.log(show(m));
+    console.log('  relative EV by fifth: ' + rel(m).map((v, i) => v.toFixed(4) + '/' + (T_EV[i] / mT).toFixed(4)).join('  '));
     const j = arg('json', null); if (j) fs.writeFileSync(j, JSON.stringify(Object.assign(res, { measure: m }), null, 1) + '\n');
   }
   if (cmd === 'loss') {

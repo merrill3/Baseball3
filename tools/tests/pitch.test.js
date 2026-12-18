@@ -499,12 +499,16 @@ module.exports = function (t) {
     assert.ok(ev(true) < ev(false) * 0.85, 'deep loses exit speed');
   });
 
-  t.test('Gate 1 read per pitch: off without PITCH.devRead; with it a pitch that strays from the usual is read less', () => {
-    // scat: the throw's break scatter (FF's multiplier 1), or none ({}): with no scatter a pitch strays 0 in and devRead changes nothing.
-    const share = (dr, scat) => { const e = setup({ pit: { scat: scat ? { FF: 1 } : {} } }, 'devread'); if (dr) e.B3.tune.PITCH.devRead = dr;
-      let k = 0; for (let i = 0; i < 4000; i++) if (!e.B3.pitch.throw(e.g, MID).read) k++; return k / 4000; };
-    assert.strictEqual(share(0.5, false), share(0, false), 'no scatter, no change');
-    assert.ok(share(0.5, true) > share(0, true) + 0.03, 'more unread: ' + share(0.5, true).toFixed(3) + ' against ' + share(0, true).toFixed(3));
+  t.test('Gate 1 read per pitch (centred): off without PITCH.devRead; with it a pitch that strays more than the type\'s mean is read less', () => {
+    // scat: the throw's break scatter (FF's multiplier 1), or none ({}): with no scatter devRead changes nothing.
+    const run = (dr, scat) => { const e = setup({ pit: { scat: scat ? { FF: 1 } : {} } }, 'devread'); if (dr) { e.B3.tune.PITCH.devRead = dr; e.B3.tune.PITCH.devMean = { FF: 1.5 }; }
+      return Array.from({ length: 4000 }, () => e.B3.pitch.throw(e.g, MID)); };
+    const unread = (ps) => ps.filter((p) => !p.read).length / ps.length;
+    assert.strictEqual(unread(run(0.5, false)), unread(run(0, false)), 'no scatter, no change');
+    for (const p of run(0, true)) assert.strictEqual(p.dev, undefined, 'no dev on the pitch while off');
+    const on = run(0.5, true), mean = on.reduce((a, p) => a + p.dev, 0) / on.length;
+    const far = on.filter((p) => p.dev > mean), near = on.filter((p) => p.dev <= mean);
+    assert.ok(unread(far) > unread(near) + 0.03, 'a far throw is read less: ' + unread(far).toFixed(3) + ' against ' + unread(near).toFixed(3));
   });
 
   t.test('the same seed gives the same pitches and swings', () => {
