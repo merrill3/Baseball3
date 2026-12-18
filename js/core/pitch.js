@@ -62,6 +62,23 @@
 
   // Familiarity (Session 17): his read and timing against a pitcher he has already faced `seen` times this game, as
   // multipliers on the share of pitches he doesn't pick up, his *when* spread and the exit speed he loses to a mishit.
+  // R2.3j3a (docs/overhaul/phase2-r23.md 6.3 item 1a; every part off while its key is absent from B3.tune): y at x on the straight
+  // lines through the knots (xs ascending), flat past the ends.
+  function knots(xs, ys, x) {
+    if (x <= xs[0]) return ys[0];
+    const n = xs.length - 1;
+    if (x >= xs[n]) return ys[n];
+    let i = 1;
+    while (xs[i] < x) i++;
+    return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]);
+  }
+  // Contact depth (inches, MLB's intercept_ball_minus_batter_pos_y_inches: out front is large) from the *when* error tm (ms, late above 0),
+  // by SWING.depthMap { tm: [ascending], depth: [descending] }, the engine's and MLB's balls-in-play quantiles; null with no table.
+  function depthOf(tm) {
+    const D = T().SWING.depthMap;
+    return D ? knots(D.tm, D.depth, tm) : null;
+  }
+
   function familiar(w) {
     const F = T().PITCH.familiar, pts = F.points * (w.seen || 0);
     return { unread: Math.pow(F.unread, pts), timingSd: Math.pow(F.timingSd, pts), square: Math.pow(F.square, pts) };
@@ -108,7 +125,9 @@
     // Does the hitter pick this pitch up? (step 1.5 task 4: one read per pitch, his read share being the chance.) The same
     // read sets his swing choice (look), his timing (cpuTiming) and where his bat goes (expect), so a breaking ball he chases
     // because he took it for a fastball is the one he misses.
-    const read = r.chance(readChance(w, move));
+    // R2.3j3a (off unless PITCH.devRead is set): Gate 1's read per pitch, the unread share grows with how far this throw's break
+    // strays from his usual for the type (the scatter draw's size, inches; docs/overhaul/phase2-r23.md 6.3 item 1a).
+    const read = r.chance(readChance(w, move, sc ? Math.hypot(sc.v, sc.h) : 0));
     // The approach angles (R2.1d): as thrown, and the type's norm's at this speed and spot (what the hitter expects; dvaa above 0: flatter).
     const ap = approach(speed, w.p.pit.ext, w.p.pit.relZ, -mirror * w.p.pit.relX, x, z, br.ivb, -mirror * br.hb);
     const nr = normRelease(), nb = T().MOVE.model[a.type] ? T().moveModel(a.type, speed, nr.armAngle, nr.ext) : [0, 0];
@@ -195,9 +214,10 @@
   // The chance he picks up a pitch of this move (its movement against its type's norm, 1 at the norm; R2.1c, was the grade). A
   // better pitch is harder to pick up (Session 13, step 1.5 task 4): the share he doesn't read grows by PITCH.moveHide of itself
   // per 1 of move (a straight line, so a population of mixed pitches averages out about as an average one does).
-  function readChance(w, move) {
-    const g = move === undefined ? 1 : move;
-    return clamp(1 - (1 - readOf(w).rec) * Math.max(0, 1 + T().PITCH.moveHide * (g - 1)), 0, 0.98);
+  // R2.3j3a (off unless PITCH.devRead is set): the unread share x (1 + devRead x dev), dev this throw's break off his usual (inches).
+  function readChance(w, move, dev) {
+    const g = move === undefined ? 1 : move, dr = T().PITCH.devRead;
+    return clamp(1 - (1 - readOf(w).rec) * Math.max(0, 1 + T().PITCH.moveHide * (g - 1)) * (dr && dev ? 1 + dr * dev : 1), 0, 0.98);
   }
 
   // How far an unread pitch of this move fools him, against an average one: 1 + PITCH.moveSurprise x (move - 1), at
@@ -377,11 +397,13 @@
     // inches from the batter and falls off both ways (B3.tune.SWING.bar).
     const inside = w.bats === 'R' ? -pitch.x : pitch.x; // feet toward the batter
     const B = S.bar;
+    // R2.3j3a: this contact's depth, and the exit speed it keeps (SWING.depthLoss { at: [depths ascending], mul: [...] }, 1 out front).
+    const depth = depthOf(tm), dLoss = depth !== null && S.depthLoss ? knots(S.depthLoss.at, S.depthLoss.mul, depth) : 1;
     // nBar and nEv are this contact's two random parts (where on the barrel, and the exit speed's own noise).
     const evOf = (nBar, nEv) => {
       const barErr = B.perFt * inside + B.perMs * tm + nBar;
       const lossBar = Math.min(0.9, sq * B.loss * Math.pow(Math.abs(barErr) / 10, B.pow) * (barErr > 0 ? B.jam : 1));
-      return top * (1 - lossOff) * (1 - lossBar) * (1 - sq * S.timeLoss * v * v * (v > 0 ? 1 + S.lateLoss : 1)) * (1 - S.locLoss * away) + nEv;
+      return top * (1 - lossOff) * (1 - lossBar) * (1 - sq * S.timeLoss * v * v * (v > 0 ? 1 + S.lateLoss : 1)) * (1 - S.locLoss * away) * dLoss + nEv;
     };
     // A foul back or away (Session 33, step 2.1d item 1: squared-up % counted as Savant counts it, per bat contact with fouls)
     // gets its exit speed too, worked out with both random parts at their middle (no extra random draws, so games play out
@@ -410,13 +432,18 @@
     // tilted bat, up to sprayCap degrees of lift either way (Session 22: the spray fit, B3.tune.SWING).
     // A squared-up ball goes where the bat points (timing); a mishit squirts more (step 1.5: sprayBase).
     const noise = w.b.bat.sprayNoise * (S.sprayBase + (1 - S.sprayBase) * Math.min(1, Math.abs(u)));
-    const pull = S.pullAt0 - S.pathPull * path + S.sprayPerMs * tm - S.insidePull * inside + S.sprayLA * clamp(lift, 0, S.sprayCap) + S.sprayTop * clamp(lift, -S.sprayCap, 0) +
+    // R2.3j3a: with a depth table and SWING.depthPull { at: [depths ascending], deg: [...] }, the depth curve sends the ball (degrees
+    // toward the opposite field) in place of sprayPerMs x tm.
+    const byTime = depth !== null && S.depthPull ? knots(S.depthPull.at, S.depthPull.deg, depth) : S.sprayPerMs * tm;
+    const pull = S.pullAt0 - S.pathPull * path + byTime - S.insidePull * inside + S.sprayLA * clamp(lift, 0, S.sprayCap) + S.sprayTop * clamp(lift, -S.sprayCap, 0) +
       S.sprayAng * clamp(la - S.sprayMid, -30, 30) + r.normal(0, noise);
     const sp = w.bats === 'R' ? pull : -pull;
     // pull: degrees toward his pull side (minus: the opposite field); a sliced ball's sidespin costs it some carry and a low pulled
     // one's topspin makes it dive (B3.ball.flight; step 1.5 and Session 23; it was slice, the opposite-field part only).
     out.contact = { ev: Math.round(Math.max(20, ev) * 10) / 10, la: Math.round(clamp(la, -80, 89) * 10) / 10, sp: Math.round(sp * 10) / 10,
       pull: Math.round(-pull * 10) / 10,
+      // R2.3j3a: the contact depth (inches), only with the depth table on.
+      ...(depth !== null ? { depth: Math.round(depth * 10) / 10 } : {}),
       // R2.3f5 (owner's choice, Dec 14: a mishit slows the batter out of the box): mis, the share of this swing's most exit speed
       // (top) the ball lost to the mishit (off center, along the bat, timing, location, the noise), 0 to 1. B3.ball reads it for the
       // batter's start (BALL.mishitBox); a real ball with no swing maps its exit speed over BALL.mishitTop instead.
