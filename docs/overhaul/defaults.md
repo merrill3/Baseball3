@@ -35,3 +35,7 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | C | The season-time gate not judged on the Duet machine (base reads 129 s there); `--skip-time` | read 99–126 s against 90 | state 252 | |
 | Dec 18 | C | j3a round 2's forms: `depthLoss` a shape (mean 1), `devRead` centred | air-only loss; uncentred read | state 263, 266 | |
 | Dec 18 | S | s2's `ldLean` dropped (breaks tag-ups, barely moves liner double-ups); HR rule kept strict, so s2 folds into j3b if it misses | fix the lean's timing now; loosen HR for the interim | state 264 | |
+| Dec 18 | S | k1b reads the pairing rate on H3's definition (MLB 21.3 %); k2's true-30-ft reading gives MLB 14.7 % | re-target k2 at 14.7 % and stop | state 272 | |
+| Dec 18 | S | k1b compares engine and MLB through the engine's flight formula (MLB 19.9 %); the 1.4-pt formula residual is named, not fixed | calibrate the formula to Statcast's path first | state 272 | |
+| Dec 18 | S | k1b doesn't sweep release consistency (the engine's one release point is already perfectly consistent; MLB's offsets only lower the share) | build a per-type release lever | state 272 | |
+| Dec 18 | C | k1b's choice lever is k2's rejection for every pitcher alike; the aim lever moves non-fastball targets only | weight by Game Calling; move both halfway | state 272 | |
