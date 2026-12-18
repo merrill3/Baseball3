@@ -1,0 +1,290 @@
+{
+ "seeds": {},
+ "parts": [
+  {
+   "id": "wp_tg",
+   "name": "WP a team-game",
+   "by_seed": [
+    0.2906,
+    0.2654,
+    0.3021
+   ],
+   "x1.75": {
+    "band": [
+     0.2513,
+     0.3388
+    ],
+    "pass": true
+   },
+   "x1.15": {
+    "band": [
+     0.2663,
+     0.3238
+    ],
+    "pass": false
+   }
+  },
+  {
+   "id": "pb_tg",
+   "name": "PB a team-game",
+   "by_seed": [
+    0.0514,
+    0.0582,
+    0.0558
+   ],
+   "x1.75": {
+    "band": [
+     0.015,
+     0.085
+    ],
+    "pass": true
+   },
+   "x1.15": {
+    "band": [
+     0.027,
+     0.073
+    ],
+    "pass": true
+   }
+  },
+  {
+   "id": "bkpoe_tg",
+   "name": "balks + pickoff errors",
+   "by_seed": [
+    0.0717,
+    0.0681,
+    0.063
+   ],
+   "x1.75": {
+    "band": [
+     0.035,
+     0.105
+    ],
+    "pass": true
+   },
+   "x1.15": {
+    "band": [
+     0.047,
+     0.093
+    ],
+    "pass": true
+   }
+  },
+  {
+   "id": "roe_tg",
+   "name": "ROE",
+   "by_seed": [
+    0.2148,
+    0.2286,
+    0.2189
+   ],
+   "x1.75": {
+    "band": [
+     0.185,
+     0.255
+    ],
+    "pass": true
+   },
+   "x1.15": {
+    "band": [
+     0.197,
+     0.243
+    ],
+    "pass": true
+   }
+  },
+  {
+   "id": "adv_tg",
+   "name": "advance-only errors",
+   "by_seed": [
+    0.1504,
+    0.146,
+    0.1578
+   ],
+   "x1.75": {
+    "band": [
+     0.08,
+     0.22
+    ],
+    "pass": true
+   },
+   "x1.15": {
+    "band": [
+     0.104,
+     0.196
+    ],
+    "pass": true
+   }
+  },
+  {
+   "id": "errors_tg",
+   "name": "total errors",
+   "by_seed": [
+    0.3987,
+    0.4075,
+    0.4072
+   ],
+   "x1.75": {
+    "band": [
+     0.3912,
+     0.4788
+    ],
+    "pass": true
+   },
+   "x1.15": {
+    "band": [
+     0.4063,
+     0.4637
+    ],
+    "pass": false
+   }
+  },
+  {
+   "id": "earned_share",
+   "name": "earned share",
+   "by_seed": [
+    0.9395,
+    0.9406,
+    0.9335
+   ],
+   "x1.75": {
+    "band": [
+     0.8975,
+     0.9325
+    ],
+    "pass": false
+   },
+   "x1.15": {
+    "band": [
+     0.9035,
+     0.9265
+    ],
+    "pass": false
+   }
+  },
+  {
+   "id": "runs_tg",
+   "name": "runs a team-game",
+   "by_seed": [
+    4.4644,
+    4.3914,
+    4.4344
+   ],
+   "x1.75": {
+    "band": [
+     4.1875,
+     4.7125
+    ],
+    "pass": true
+   },
+   "x1.15": {
+    "band": [
+     4.2775,
+     4.6225
+    ],
+    "pass": true
+   }
+  },
+  {
+   "id": "hr_tg",
+   "name": "HR a team-game",
+   "by_seed": [
+    1.1821,
+    1.1945,
+    1.1331
+   ],
+   "x1.75": {
+    "band": [
+     1.0175,
+     1.2625
+    ],
+    "pass": true
+   },
+   "x1.15": "drift (driftcheck)"
+  }
+ ],
+ "ledger": {
+  "x1.75": {
+   "bar": 0.0875,
+   "misses": []
+  },
+  "x1.15": {
+   "bar": 0.0575,
+   "misses": []
+  },
+  "largest_moves": [
+   {
+    "id": "total.rate",
+    "move": -0.1359,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "total.adv",
+    "move": 0.1289,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "roll.GB.rate",
+    "move": -0.1146,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "class.GB_E.rate",
+    "move": -0.0943,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "group.soft grounders (<90 mph, <10 deg).conversion",
+    "move": -0.0742,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "roll.GB.advance",
+    "move": 0.0519,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "group.hard grounders (90+, <10).conversion",
+    "move": -0.0486,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "class.GB_out.rate",
+    "move": -0.0469,
+    "exempt": false,
+    "drift": false
+   },
+   {
+    "id": "roll.LD.context",
+    "move": -0.0443,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "class.GB_DP.rate",
+    "move": 0.0362,
+    "exempt": false,
+    "drift": false
+   },
+   {
+    "id": "class.K.rate",
+    "move": 0.0357,
+    "exempt": false,
+    "drift": false
+   },
+   {
+    "id": "roll.strikeouts.rate",
+    "move": 0.0357,
+    "exempt": true,
+    "drift": false
+   }
+  ]
+ }
+}
