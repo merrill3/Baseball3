@@ -23,7 +23,7 @@ const hook = (B3) => {
   const res = B3.pitch.resolve;
   B3.pitch.resolve = function () {
     const o = res.apply(this, arguments);
-    if (o.r === 'X') buf.push(o._t || null);
+    if (o.r === 'X') buf.push(o._t ? Object.assign(o._t, { ev: o.contact.ev, la: o.contact.la }) : null);
     return o;
   };
   const sim = B3.game.sim;
@@ -31,7 +31,11 @@ const hook = (B3) => {
   return (e, r, pa) => {
     const x = extraBL(e, r, pa);
     if (e.r === 'X') {
-      const t = buf[at++];
+      // matched by the contact's own exit speed and angle (a ball in the air that lands foul leaves a term with no ball in play, and a
+      // bunt a ball in play with no term), so a skipped term never shifts the rows after it
+      let j = at; while (j < buf.length && !(buf[j] && buf[j].ev === e.ev && buf[j].la === e.la)) j++;
+      const t = j < buf.length ? buf[j] : null;
+      if (t) { bad.skipped = (bad.skipped || 0) + (j - at); at = j + 1; }
       if (!t) bad.terms++;
       else {
         if (t.depth !== null && t.depth !== undefined) x.intercept_ball_minus_batter_pos_y_inches = Math.round(t.depth * 100) / 100;
