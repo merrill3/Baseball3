@@ -10,11 +10,13 @@ const path = require('path');
 
 const dir = process.argv[2], mlb = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
 const arg = (k, d) => { const a = process.argv.find((s) => s.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
-const lambda = parseFloat(arg('lambda', '0.05'));
+const lambda = parseFloat(arg('lambda', '0.05')), cu = parseFloat(arg('cu', '1')), tg = parseFloat(arg('tg', '0'));
+// --cu=R: the under-side curve scaled by R offline (curve is linear in launchCurveUnder; a ball met under carries curve = lift - lin),
+// exit speed and the rest held as played. --tg=N: team-games, to print the predicted mix a team-game (offline, after the new curve).
 const E = mlb.edges, tgt = mlb.depth.map((b) => b.la);
 const rows = fs.readFileSync(path.join(dir, 'terms.tsv'), 'utf8').trim().split('\n');
 const head = rows.shift().split('\t'), ix = Object.fromEntries(head.map((k, i) => [k, i]));
-const B = rows.map((l) => l.split('\t')).filter((c) => c[ix.depth] !== '').map((c) => ({ d: +c[ix.depth], la: +c[ix.la] - (+c[ix.dla] || 0) }));
+const B = rows.map((l) => l.split('\t')).filter((c) => c[ix.depth] !== '').map((c) => ({ d: +c[ix.depth], ev: +c[ix.ev], la: +c[ix.la] - (+c[ix.dla] || 0) + (+c[ix.under] ? (+c[ix.curve]) * (cu - 1) : 0) }));
 const K = E.length; // knots at the edges
 const basis = (x) => { const w = new Array(K).fill(0); if (x <= E[0]) { w[0] = 1; return w; } if (x >= E[K - 1]) { w[K - 1] = 1; return w; }
   let i = 1; while (E[i] < x) i++; const t = (x - E[i - 1]) / (E[i] - E[i - 1]); w[i - 1] = 1 - t; w[i] = t; return w; };
@@ -39,4 +41,9 @@ console.log('  depthLA deg ' + deg.join(' / '));
 console.log('  mean LA by fifth, before (no depthLA): ' + m0.map((x) => x.toFixed(2)).join(' / '));
 console.log('  after (offline): ' + fit.map((x) => x.toFixed(2)).join(' / ') + '   MLB ' + tgt.map((x) => x.toFixed(2)).join(' / '));
 console.log('  overall mean LA ' + mean.toFixed(2) + ' -> ' + meanNew.toFixed(2) + ' (MLB ' + mlb.all.la.toFixed(2) + ')');
+const grp = (ev, la) => la < 10 ? (ev < 90 ? 0 : 1) : la < 25 ? 2 : la < 50 ? (ev < 95 ? 3 : 4) : 5;
+const mixOf = (f) => { const c = new Array(6).fill(0); for (const o of B) c[grp(o.ev, f(o))]++; return c.map((x) => tg ? (x / tg).toFixed(3) : (100 * x / B.length).toFixed(1)); };
+const nm = 'softGB hardGB LD softFB hardFB PU'.split(' ');
+console.log('  mix ' + (tg ? 'a team-game' : '%') + ' (offline; ' + nm.join(' ') + '): no depthLA ' + mixOf((o) => o.la).join(' ') + ' | with the fit ' +
+  mixOf((o) => o.la + basis(o.d).reduce((a, x, k) => a + x * deg[k], 0)).join(' '));
 const j = arg('json', null); if (j) fs.writeFileSync(j, JSON.stringify({ at: E, deg }) + '\n');
