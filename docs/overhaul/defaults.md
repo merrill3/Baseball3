@@ -101,6 +101,12 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | j3b's one fitted lever is E1's strength (a blend of C3's and E1's depth loss) | a hold | state 298 | |
 | Dec 18 | S | The outfield 15 ft deeper ships in j3b, named, not fitted | its own fidelity packet | state 297 | |
 | Dec 18 | S | Overnight, Opus medium packets go to cloud sessions the architect starts | wait for the owner to paste them in Duet | state 298 | |
+| Dec 18 | S | j3b's fit stops at its bound t = 0 (runs 4.50 / 4.46 there), not carried below it | a negative t (a second lever in effect) | state 302 | |
+| Dec 18 | S | j3b's closest point is t = 0 (closest on every failed part and the runs) | report K1 (t = 1) as written | state 302 | |
+| Dec 18 | S | `PIT.soft` stays 0.89: d3's soft-1 test not run, since nothing ships and the paired worth is −1.23 / −1.49 | run a soft-1 variant anyway | state 302 | |
+| Dec 18 | S | j3b's ledger part read against the starting head's ledger (the before), not the pinned base | the pinned base (an older head) | state 302 | |
+| Dec 18 | C | j3b: `depthLoss` blended on the union of C3's and E1's knots (exact C3 at t = 0, E1 at t = 1) | E1's knots only (loses C3's kinks at t = 0) | state 302 | |
+| Dec 18 | C | j3b: the rule's cache measures from `measure.js` on cache v2 2024–26 pooled (whiffs by type, GIDP, pop-ups, hard fly balls, opposite HR, pull share; flydir's 15° cuts); the fit's runs from `seasontest.js` | s1's and n1's quoted numbers | state 302 | |
 | Dec 18 | — | The noise check: a pre-set rule the unchanged engine fails more than 1 in 10 is widened (equally, MLB intervals never narrowed) before the packet runs: **owner's choice** | rules as tight as written | charter 5.6, state 299 | owner's choice |
 | Dec 18 | — | A lever for each gated target a mechanism moves, each named and MLB-fitted: **owner's choice** | one fitted lever a packet | charter 5.7, state 299 | owner's choice |
 | Dec 18 | S | Packets that failed an unchecked rule (r2, the k4 re-run) re-run on fresh seeds under the checked rule, not re-judged on their shown numbers | re-judge the same runs | charter 5.8, state 299 | |

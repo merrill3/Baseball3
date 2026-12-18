@@ -1,0 +1,3 @@
+season 2027 (seed 1): 2430 games, 729760 pitches, 103.0 s
+season 2028 (seed 2): 2430 games, 729793 pitches, 75.0 s
+season 2029 (seed 3): 2432 games, 737327 pitches, 73.9 s
