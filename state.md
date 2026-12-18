@@ -3737,3 +3737,12 @@ Aim moves breaking balls out of the zone and the engine's batters don't chase th
 **Gates:** `node tools/test.js` 297 pass; `gametest 1000 7` checksum 405e6d40; nothing in `js/` or `tune.js` changed. **Tests changed:** none. Tools: `tools/lib/audit/r23k1b/` (`mlb.js`, `engine.js`, `analyse.js`, `tweak.js`, `sweep.sh`; outputs in `out/`).
 
 **Hand-off:** the architect picks the lever: choice 1.1 (matches the number now, not MLB's mechanism) or location by type (MLB's mechanism; a packet that moves breaking balls glove-side and refits chase and zone so walks hold). Then k2 re-runs Craftiness and Game Calling on it.
+
+## 284. The architect's reading of j3d; the yardstick first (Dec 18, 2026; `claude/r23j3d-lift` @ 4202eb4, tools only, not merged yet; report 271, run in Duet)
+- **j3d found three causes of Lift's −3.32 at C3** (no single lever fixes it; the best alone is −0.20):
+  1. **Pull's fouls, about 2.6 of the 3.3:** `pathPull` (3.88° a SD, the owner's fit) sends a lifter's pulled fly balls foul, and the strikeouts follow (K +3.98 a 600 PA).
+  2. **Where the hard contact sits:** MLB's launch angle falls as exit speed rises (17.7° → 11.5°, 90 → 105+ mph); the engine's doesn't (13.9 → 14.6). C3's hottest contact is out front, where `depthLA` lifts it.
+  3. **The surface past 40°:** hard high fly balls carry less (105+ mph at 40–45°: HR 34 % [48]) and are pulled less (54 % [76]).
+  Refuted: j3c's uniform offset by depth; `pathSd`.
+- **Ruling (agreeing with the packet's channel note): route (3) first, the yardstick (j3e).** j3d's worth is the *paired* measure (the same hitter at ±1 SD), while MLB's 3.79 is *across hitters*; d5's like-for-like gate is the curve's slope (1.9 ± 1.0, `lift.js`). j3e reads that curve at today's head, C3, E1 and K1, against MLB's, read the same way. It's cheap, and part of the gap may be the measure.
+- **Then:** if the curve passes at C3 or K1, j3b ships that point with an on-list hold, and the paired worth is reported, not gated. If it doesn't, the choice is between j3d's route (1), which touches `pathPull`, **the owner's fit, so the owner is asked**, and route (2), a fly-ball surface packet. Either way, j3b stays held until then (270 ruling 1).
