@@ -4,8 +4,8 @@
 const fs = require('fs');
 const path = require('path');
 const D = path.join(__dirname, 'out', 'grid'), LD = path.join(__dirname, 'out', 'lift');
-const names = fs.readdirSync(D).filter((f) => /^m\d+s[\d.]+\.txt$/.test(f)).map((f) => f.slice(0, -4)).filter((n) => fs.existsSync(path.join(D, n + '.ledger.json')))
-  .sort((a, b) => { const p = (n) => n.match(/m(\d+)s([\d.]+)/).slice(1).map(Number); const [am, as] = p(a), [bm, bs] = p(b); return am - bm || bs - as; });
+const names = fs.readdirSync(D).filter((f) => /^(m\d+s[\d.]+|h\w+)\.txt$/.test(f)).map((f) => f.slice(0, -4)).filter((n) => fs.existsSync(path.join(D, n + '.ledger.json')))
+  .sort((a, b) => { const p = (n) => (n.match(/m(\d+)s([\d.]+)/) || [0, 99, 0]).slice(1).map(Number); const [am, as] = p(a), [bm, bs] = p(b); return am - bm || bs - as; });
 const num = (re, s) => { const m = s.match(re); return m ? Number(m[1]) : null; };
 const parts = (j) => {
   const r = j.rolled, sum = (k) => r[k].rate + r[k].context + r[k].advance, g = (n) => j.groups.find((x) => x.group.startsWith(n));
@@ -33,7 +33,7 @@ const base = rows.find((r) => r.n === 'm0s2.25');
 const f = (x, d) => (x === null || x === undefined || !Number.isFinite(x) ? '-' : x.toFixed(d));
 const sg = (x, d) => (x === null || !Number.isFinite(x) ? '-' : (x >= 0 ? '+' : '') + x.toFixed(d));
 const md = process.argv.includes('--md');
-const line = (cells) => (md ? '| ' + cells.join(' | ') + ' |' : cells.map((c, i) => String(c).padStart(i ? 8 : 12)).join(''));
+const line = (cells) => (md ? '| ' + cells.join(' | ') + ' |' : cells.map((c, i) => String(c).padStart(i ? 10 : 12)).join(''));
 console.log(line(['point', 'misLate', 'sprayLA', 'runs', 'HR', 'mean LA', 'oppo %', 'oppo HR %', '(95+)', 'oppo 100+', 'slope', 'worth s1/s2', 'misread EV', 'whiff', 'lift-sent %']));
 if (md) console.log('|' + '---|'.repeat(15));
 for (const r of rows) {

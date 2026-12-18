@@ -2475,3 +2475,135 @@ The review is done on `claude/r23-final-review` (nothing merged). For the archit
 - **Wave A (seven packets in parallel, cloud sessions, Opus medium):** R2.3i the ledger gate (in `driftcheck.js`); j1 Gate 1 and Lift measured; j2 the slice's form fitted; k1 Craftiness and Game Calling measured; n1 the fielding gaps measured; s1 the sinker and the hooks per type measured; m zone intent (ships `zoneK`, deletes `PIT.aim`). Report sections pre-assigned: 243–249; reviews from 250.
 - **Wave B (written out after wave A's reviews):** j3 Gate 1 and Lift shipped; s2 + n2 the strikeouts and the fielding on one run budget, with no hold; k2 Craftiness and Game Calling built; double plays only if n1 finds a clean lever. Then one fresh session runs the final review and the mid-point review together.
 - **Left for the owner, later (blocks nothing):** errors that only give runners an extra base; wild pitches, passed balls and balks; a per-hitter spray direction.
+
+## 244. R2.3j1: Gate 1 and Lift, measured (Dec 18, 2026; branch `claude/r23j1-gate1` from `claude/optimistic-rubin-5osy34` at `223b557`; a cloud packet session, Opus medium)
+- **Result: measuring only. Nothing changed in `js/` or `tune.js`.** Today's two levers don't reach MLB's shape at any point on the grid:
+  - **The misread-depth term (`misLate`) barely does anything.** At 5–20 ms the runs move −0.03 to −0.06, the opposite share +0.5 to +1.5 points, and the engine's per-pitch misread slope stays at 0 (MLB: −0.13 mph a inch).
+  - **`sprayLA` sets the opposite share (35 % at about 1.2–1.3), but it doesn't fix the opposite fly balls' quality.** Their HR rate stays at 12.8–14.8 % (gate 5.0 ± 2.5) and their 100+ mph share at 16.5–18.5 % (MLB 8.0 %). Lift's worth stays near 0.
+  - **What MLB shows instead (new):** a ball goes the other way because it was met **deep** (late). Opposite-field fly balls are met 10 in deeper than pulled ones; the deepest fifth goes 77 % the other way at 85 mph, and the most out-front fifth only 4.9 %. A misread pitch comes off softer and draws more whiffs, but it doesn't go the other way. In the engine, the direction barely follows timing (60.7 % → 28.1 % across the same fifths), and the lateness costs the opposite fly balls almost no exit speed.
+  - **Proposed point: `misLate` 5 ms, `sprayLA` 1.2 (d4b's), `deception` deleted.** At that point d5's rule would still fail on the opposite HR rate and the slope, as at d4b. Choosing a lever for the depth link is the architect's call (stop rule 3's spirit: no lever choice in a medium packet).
+- **Tools** (`tools/lib/audit/r23j1/`; outputs in `out/`):
+  - `perpitch.js`: (a)–(c) on either cache.
+  - `tweak.js`: a `B3_TWEAK` module. It re-evaluates a patched copy of `pitch.js`, held in memory only, in the sandbox: `deception` deleted, `misLate` added to `cpuTiming` on an unread pitch, and the pull formula's terms kept on the swing's result.
+  - `point.js`: three engine seasons, seeds 1–3, with batladder's hook plus the terms, written to `terms.tsv`.
+  - `terms.js`: the per-ball split.
+  - `grid.sh` / `rungrid.sh`: one point / the whole grid.
+  - `liftworth.js` / `runlift.sh`: the paired Lift worth, swingpath's measure for ±1 SD only.
+  - `table.js`: writes `out/grid-table.txt|md` and `out/grid.json`.
+  - **The harness reproduces today exactly:** m0s2.25 gives runs 4.444, HR 1.178, mean LA 14.54, opposite 43.3 % with 17.8 % HR (d4b's base), and Lift's worth 0.77 / −0.16 (d4b's).
+  - Cache v2 was downloaded per the runbook (2,141,219 rows, hashes ok).
+
+**(a) The misread proxy, MLB 2024–26** (`out/mlb-perpitch.txt`; 1.93M pitches). The break's distance from the pitcher-season's usual for the type, with every outcome residualized by type × location (5 × 5, mirrored for the batter's side) × count:
+- **Exit speed −0.126 ± 0.015 mph a inch** (+0.16 at the closest tenth, −0.54 at the farthest, as in 219b).
+- **Whiff per swing +0.35 ± 0.03 points a inch** (−0.66 → +1.35).
+- Launch angle −0.06 ± 0.03°. **Opposite share −0.04 ± 0.05 (none)**; pulled +0.14 ± 0.05. Chase −0.12.
+- By type, EV a inch: FF −0.29, FS −0.18, ST −0.14, SI −0.13, CU −0.10, SL −0.09, CH −0.01, FC +0.09.
+- **The engine on the same measure** (`out/base-perpitch.txt`, every grid point in `out/grid/*.perpitch.txt`): EV **+0.02 ± 0.01** a inch, whiff **−0.38** a inch, and every grid point stays inside +0.00 to +0.06 and −0.30 to −0.40.
+- **Why:** the engine's read is a draw on the move (`readChance`), not on the break's distance from usual. A hung pitch (less move) is read more and a sharp one less, so the magnitude of the deviation carries no read signal. `misLate` acts on the unread draw, so it can't create this slope. Unread against read fly balls' EV: −0.1 mph today, −0.3 to −0.6 at 15–20 ms.
+
+**(b) The tunnel proxy, MLB** (H3's early path, the 20 ft point; pitches of a different type than the one before, 1.03M):
+- **Chase −1.36 ± 0.01 points an inch** of distance: +8.4 points at the closest tenth (under 2.6 in), −10.9 at the farthest.
+- Whiff per swing +0.18 an inch (−1.8 at the closest tenth).
+- Exit speed −0.005 ± 0.008 (none). Opposite share −0.07 ± 0.03.
+- After a same-type pitch (reference): EV −0.32, whiff +1.31, chase +1.12.
+- Read: a tunnel moves chase (the swing decision), not contact quality. The chase residual may still carry the sequence's location pattern beyond the 5 × 5 cells (descriptive, as H3). No engine side: the engine cache has no release point or path.
+
+**(c) MLB's opposite-field fly balls (25–50°, 89,831 fly balls; opposite 35.2 %):**
+- **By exit speed:** <85 mph 35.0 %, 85–90 17.8 %, 90–95 22.0 %, 95–100 17.3 % (HR 8.2 %), 100–105 7.0 % (HR 38.3 %), 105+ 1.0 % (HR 81.8 %). **100+ mph: 8.0 %.**
+- **Mean EV:** opposite / center / pulled 86.7 / 90.7 / 92.6.
+- **Contact depth** (`intercept_ball_minus_batter_pos_y_inches`, 86,270 with it): mean pulled 36.9, center 31.7, **opposite 26.6 in**. By depth fifth, deep to out front:
+
+  | depth (in) | opposite | pulled | EV | opposite EV (100+ share) |
+  |---|---|---|---|---|
+  | −2–26 | **77.0 %** | 2.9 % | **85.0** | 85.6 (7.2 %) |
+  | 26–29 | 51.1 | 9.6 | 88.6 | 88.1 (8.9) |
+  | 29–33 | 30.3 | 20.8 | 91.1 | 88.3 (8.8) |
+  | 33–37 | 13.6 | 39.8 | 93.3 | 87.3 (8.1) |
+  | 37–68 | 4.9 | 68.4 | 90.9 | 76.2 (1.5) |
+
+- **Bat speed:** opposite fly balls 70.65 mph, pulled 72.89 (−2.2).
+- Attack direction moves the share only 31 → 40 % across its fifths (the mirroring sign is unverified; reported, not used).
+- **The engine today** (same tool, depth from batladder's hook, DEPTH0 − timing × speed): opposite 24.4 in, pulled 44.8. By fifth, opposite 60.7 / 47.7 / 42.3 / 37.4 / 28.1 %. EV 88.5 / 94.9 / 95.4 / 93.7 / 87.5. The engine's depths spread about 4× wider. The opposite flies' 100+ share is 19.5 / 28.9 / 24.8 / 16.9 / 6.9 %. Bat speed opposite 71.00, pulled 71.05.
+- **Read:** in MLB the direction follows the depth steeply, and the deepest contact is soft. In the engine the direction follows timing weakly, and lateness costs a fly ball little.
+
+**The engine, per ball: which term sent the opposite fly balls** (`terms.js`, today; launch spray more than 15° the other way, 39.0 % of fly balls; the landing-based share in flydir is 43.3 %):
+
+| term | sends (largest push) | EV | 100+ | HR | without it, opposite share |
+|---|---|---|---|---|---|
+| `sprayLA × lift` (met under) | **72.5 %** | 91.9 | 26.4 % | 18.1 % | **12.8 %** |
+| `sprayPerMs × tm` (late) | 15.1 % | 91.5 | 27.0 % | 18.4 % | 36.6 % |
+| noise | 11.5 % | 92.1 | 27.5 % | 20.2 % | 37.4 % |
+| inside | 0.8 % | 91.8 | 26.3 % | 17.1 % | 38.0 % |
+| `pathPull` | 0.0 % | | | | 38.9 % |
+
+- Mean pushes on the opposite fly balls: lift +47.4°, noise +7.8, timing +7.1, inside +2.4, path +0.4, against `pullAt0` −17.
+- **Every source comes off equally hard** (91.5–92.1 mph). By timing, the opposite fly balls' EV is 90.3 / 92.1 / 92.2 / 92.2 / 91.5 from early to late (20+ ms late: 63.8 % opposite).
+- Unread pitches are 14.8 % of fly balls and 13.1 % of the opposite ones.
+
+**The grid** (each point: 3 engine seasons, seeds 1–3; `deception` deleted at every point, which plays identically, since it was pinned at 1; worth = (runs at Lift +1 SD − at −1 SD) ÷ their mean-LA gap × 4.7°, seeds 1 / 2, run at 7 points):
+
+| misLate / sprayLA | runs | HR | mean LA | opposite % | its HR % (95+) | opposite 100+ | slope | worth | misread EV a inch |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 / 2.25 (today) | 4.444 | 1.178 | 14.54 | 43.3 | 17.8 (43.6) | 20.5 | 0.3 | 0.77 / −0.16 | +0.02 |
+| 0 / 1.5 | 4.172 | 1.137 | 16.81 | 36.7 | 14.8 (39.6) | 18.5 | −0.4 | 0.17 / 0.50 | +0.04 |
+| 0 / 1.0 | 4.007 | 1.094 | 17.51 | 29.7 | 13.6 (37.9) | 17.8 | 0.2 | 0.04 / – | +0.03 |
+| 0 / 0.5 | 4.030 | 1.118 | 17.40 | 22.7 | 13.7 (38.4) | 18.2 | 0.8 | | +0.05 |
+| 5 / 2.25 | 4.417 | 1.167 | 14.28 | 43.8 | 18.0 (43.9) | 20.9 | 1.6 | | +0.02 |
+| 5 / 1.5 | 4.164 | 1.129 | 16.47 | 37.2 | 14.7 (39.5) | 18.2 | 0.7 | | +0.04 |
+| 5 / 1.0 | 4.084 | 1.118 | 17.27 | 30.5 | 13.9 (38.7) | 17.9 | 0.7 | | +0.02 |
+| 5 / 0.5 | 4.030 | 1.105 | 17.28 | 23.0 | 13.4 (37.4) | 17.8 | 1.2 | | +0.04 |
+| 10 / 2.25 | 4.393 | 1.146 | 14.07 | 43.9 | 17.7 (43.3) | 20.7 | 1.6 | | +0.04 |
+| 10 / 1.5 | 4.136 | 1.106 | 16.45 | 37.8 | 14.7 (39.5) | 18.4 | 0.4 | −0.48 / 0.08 | +0.05 |
+| 10 / 1.0 | 4.049 | 1.101 | 17.20 | 30.7 | 13.6 (38.1) | 17.6 | −0.1 | | +0.03 |
+| 10 / 0.5 | 3.968 | 1.095 | 17.20 | 23.4 | 13.5 (37.9) | 17.3 | 1.3 | | +0.03 |
+| 15 / 2.25 | 4.382 | 1.136 | 13.95 | 44.8 | 17.5 (43.8) | 20.4 | 1.3 | | +0.05 |
+| 15 / 1.5 | 4.142 | 1.110 | 16.25 | 38.0 | 14.5 (39.4) | 18.1 | 1.2 | | +0.05 |
+| 15 / 1.0 | 4.047 | 1.081 | 16.95 | 31.0 | 13.7 (39.4) | 17.2 | 0.6 | | +0.06 |
+| 15 / 0.5 | 4.037 | 1.104 | 17.09 | 24.0 | 13.6 (38.4) | 17.6 | 0.3 | | +0.00 |
+| 20 / 2.25 | 4.384 | 1.135 | 13.80 | 44.8 | 17.6 (43.8) | 20.5 | 1.5 | 0.43 / 0.85 | +0.02 |
+| 20 / 1.5 | 4.122 | 1.094 | 16.03 | 38.4 | 14.3 (38.9) | 17.8 | 1.1 | 0.11 / 0.25 | +0.05 |
+| 20 / 1.0 | 4.015 | 1.072 | 16.86 | 31.5 | 13.4 (38.0) | 16.9 | 1.1 | | +0.03 |
+| 20 / 0.5 | 4.030 | 1.086 | 16.94 | 24.3 | 12.8 (37.6) | 16.5 | 0.1 | | +0.03 |
+| MLB / gate | 4.3–4.6 | 1.07–1.21 | 13.4 ± 0.7 | 35 | 5.0 ± 2.5 (19.3) | 8.0 | 1.9 ± 1.0 | | −0.13 |
+
+- **Noise:** the slope moves about ±0.5 between neighbouring points (as at d4b), and the worth up to 1 run between seeds. Neither lever shows a trend in either.
+- **The ledger** (`out/grid-table.txt`, moves against today, runs a team-game; * past 0.05): every `sprayLA` cut moves the same parts.
+  - At 1.5: strikeouts **+0.25** (fewer opposite slices fouled, so more balls in play), fly balls −0.21, pop-ups −0.17, liners −0.07, walks −0.10, count −0.18, quality −0.08. Conversion −0.13 (hard fly balls −0.08). Gap −0.27.
+  - At 1.0: strikeouts +0.31 to +0.34, fly balls −0.25 to −0.30, pop-ups −0.21 to −0.23, conversion −0.17 to −0.21.
+  - `misLate` alone (sprayLA 2.25) moves no part past 0.05: the gap −0.03 to −0.07, the count −0.03 to −0.08.
+  - So the ledger predicts: cutting `sprayLA` to about 1.2 moves strikeouts about +0.28 (half the K excess's runs come back), fly balls and pop-ups about −0.4 together, and the gap about −0.35.
+- **The `offLoss` hold each point would need:** measured at 5 / 1.5 with `offLoss` 0.25, runs 4.164 → **4.492** (3.64 runs per unit). A straight line back to today's 4.444 (Claude's default) gives:
+  - **0.27–0.30 at `sprayLA` 1.5**, 0.22–0.25 at 1.0 and 0.5, 0.32–0.33 at 2.25 with `misLate` 10–20.
+  - **At the held 5 / 1.5 point, HR is 1.270 (past the gate's 1.21)**, the opposite fly balls' HR rate 17.4 % and the mean LA 16.27, with the slope unchanged (0.3). d4b's finding stands: the hold hardens the mishits that go the other way.
+
+**Proposed point (not shipped; j3's to ship or not, the architect's to choose):**
+- **`deception` deleted** (the engine plays identically).
+- **`misLate` 5 ms.**
+  - The anchor: 219b's 1.1 in deeper contact at the far break tenth against the near one is about 0.75 ms at the plate (1.47 in a ms at 93 mph).
+  - If the far tenth is 15–30 points more often unread, that's 2.5–5 ms.
+  - Larger values buy nothing measured: the slope, the opposite share and the misread slope stay flat to 20 ms, and the runs fall 0.06.
+- **`sprayLA` 1.2:** d4b's combined point with `attack` 10.35. The grid puts 35 % on the landing measure between 1.5 (37 %) and 1.0 (30 %), and the mean LA rise (+2 to +3°) needs `attack` about −3.7°, as d4b found.
+- **What the point doesn't reach** (d5's rule): the opposite HR rate (about 14 % expected against 5.0 ± 2.5), the slope (about 0.5–1 against 1.9 ± 1.0), and HR if `offLoss` holds the runs.
+- **The gap is the depth link:** MLB sends a ball the other way by meeting it deep, softly. The engine sends it by meeting it under, hard. A Gate 1 term on the unread draw can't carry this, because the unread draw isn't the per-pitch misread MLB shows.
+- **The candidates for the architect** (named, not chosen; each needs a mechanism):
+  1. The pull from timing, steepened toward MLB's depth table (`sprayPerMs`, with the timing spread in depth units checked: the engine's is about 4× MLB's), with `sprayLA` cut in step.
+  2. A late swing's exit-speed loss, aimed at the opposite fly balls' 100+ share (`timeLoss` / `lateLoss`, which today leave 20+ ms-late fly balls at 91.5 mph against MLB's deepest fifth at 85).
+  3. Gate 1 read from the pitch's break deviation per pitch, not the unread draw, for MLB's −0.13 mph and +0.35 whiff points a inch.
+
+- **Gates:** `node tools/test.js`: **all tests passed (282)**. No engine change, so `gametest.js`, the ladders, `seasontest.js` and the drift guard weren't run (as at d4b). The browser checks are the architect's.
+- **Tests changed:** none.
+- **Decisions (Claude's defaults):**
+  - The strata (type × 5 × 5 mirrored location × count) and the chase definition (a swing at Savant's shadow-out, chase or waste zones).
+  - A pitcher-season-type's usual break needs 100+ pitches (219b).
+  - `misLate` added after `cpuTiming`'s rounding, on every unread pitch, change-ups included (the plan's wording; an unread change-up is also early through `foolTime`, and the two add).
+  - The patched `pitch.js` lives in memory only (`tweak.js`, with an anchor check), so the grid runs on the engine as it is.
+  - The term split credits each ball to its largest push the other way. The opposite share is shown on both measures (launch 39.0 %, landing 43.3 %).
+  - The Lift worth at 7 points, not 20 (2 × 137 s a point); the rest of the grid shows no trend that would need it.
+  - The hold from one measured slope (3.64 runs per unit of `offLoss`), interpolated linearly.
+  - The engine caches deleted after each point (scratch).
+- **A note on the session:** the container restarted once mid-grid. The 15 finished points were kept; the four lost ones (m20s1.5 / 1.0 / 0.5 and their Lift runs) were re-run.
+- **Hand-off:** `claude/r23j1-gate1` is pushed; nothing is merged. The architect reviews. Open items:
+  1. The grid's two levers can't pass d5's rule. The opposite fly balls stay too hard (16.5–18.5 % at 100+ against 8.0 %), whatever `misLate` and `sprayLA` do.
+  2. MLB's mechanism is contact depth (late = the other way, and soft at the deepest). That's the architect's choice of mechanism, from the three candidates above.
+  3. Gate 1's per-pitch read: MLB's misread is a per-pitch break-deviation effect (EV −0.13 mph, whiffs +0.35 points a inch), with no direction effect. The engine's unread draw shows none of it.
+  4. Cutting `sprayLA` gives back strikeout runs (+0.25 to +0.34 in the ledger) as the fly balls and pop-ups give runs up. j3 and s2 share that budget.

@@ -1,7 +1,7 @@
 point: misLate=20,sprayLA=1.5
-season 2027 (seed 1): 2431 games, 701223 pitches, 68.8 s
-season 2028 (seed 2): 2432 games, 701738 pitches, 71.1 s
-season 2029 (seed 3): 2431 games, 706846 pitches, 68.5 s
+season 2027 (seed 1): 2431 games, 701223 pitches, 99.6 s
+season 2028 (seed 2): 2432 games, 701738 pitches, 102.7 s
+season 2029 (seed 3): 2431 games, 706846 pitches, 93.2 s
 point.js: 372870 balls in play with terms; unmatched {"align":0,"rv":78,"terms":0}
 team-games 14588; runs 4.122, HR 1.094 a team-game; mean LA 16.03 (372870 balls in play)
 pull    22.0 % of flies; EV 93.0, 95+ 51.5 %, HR 28.9 %; HR on 95+ 54.3 %
