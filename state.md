@@ -3805,3 +3805,8 @@ k3 done: Craftiness is gone from the game, the Library, the Reference and saves 
   - **Pitchers' contact suppression (G-SOFT 0.02 [0.27]):** a check in j3b's review, after `PIT.soft` retires and Gate 1's read ships. A packet only if it's still flat.
   - **Starters pulled early (about 4 innings at 80–90 pitches) and the busiest reliever's 97 innings:** a check in j3b's review, after the strikeout fix. A packet only if they're still off.
   - **Team wins spread too narrow (SD about 7 [about 12]):** R2.4's plan (the stars; how ratings combine). It's noted there first.
+
+## 291. The architect's reading of j3e: route (2) first, the low-power hitters' fly balls (Dec 18, 2026; `claude/r23j3e-yardstick` @ cae02f0, tools only, not merged yet; report 285, run in Duet)
+- **j3e:** like for like (d5's gate, the cross-hitter slope), **no point passes**: MLB +1.94 [0.9, 3.1]; head +0.21, C3 −0.87, E1 +0.21, K1 −0.04. The paired worth reads 0.7–2.5 below the curve, but the curve itself is short too. **The shortfall is the low-power tercile:** MLB +2.34, the engine −0.62 to −2.30 everywhere, −0.88 already at today's head. The middle and high terciles are inside at the head. Also: the engine's peaks sit at or below its own mean LA, and C3 and E1 narrow the hitters' LA spread (3.75 against MLB's 4.45).
+- **Ruling (agreeing with the packet's channel note): route (2) first, as j3f** (`phase2-r23.md` 6.3 item 1f). The low-power lifters already lose runs before `pathPull` matters, so the fly-ball surface (where a weak hitter's balls in the air land, and what the fielders do with them) is the first suspect. `pathPull`, the owner's fit, stays untouched; route (1) is asked of the owner only if j3f's set can't close the gap.
+- **j3b stays held** (270 ruling 1).
