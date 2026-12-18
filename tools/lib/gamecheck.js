@@ -101,26 +101,6 @@ function check(g, B3) {
         if (e.res === 'SF') saw('sac fly');
         if (e.res === 'FC') saw("fielder's choice");
         if (e.res === 'E') saw('reached on error');
-        // R2.3r2: an error that only gives the runners a base keeps the play's code (a hit, or a force play's relay: FC).
-        // The batter takes one base past the hit's (or second on the relay); the charged fielder is on the field.
-        if (e.err) {
-          const POS = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'];
-          if (POS.indexOf(e.err.pos) < 0 || (e.err.pos !== 'P' && !g.teams[ft].byPos[e.err.pos])) bad('an error charged to no fielder on the field');
-          if (e.err.bases !== 1) bad('an advance-only error of ' + e.err.bases + ' bases');
-          if (!Array.isArray(e.err.r) || !e.err.r.length) bad('an advance-only error that moved no one');
-          const HB = { '1B': 1, '2B': 2, '3B': 3 };
-          if (HB[e.res]) {
-            if (['LF', 'CF', 'RF'].indexOf(e.err.pos) < 0) bad('an error on a hit charged to an infielder');
-            const at = e.bs.indexOf(e.b) + 1, scored = e.sc.some((x) => x.r === e.b);
-            const walkoff = g.result && g.result.reason === 'walkoff' && !log.slice(k + 1).some((x) => x.e === 'pa'); // bases not kept
-            if (e.err.r.indexOf(e.b) < 0 || (!walkoff && !(at === HB[e.res] + 1 || (HB[e.res] === 3 && scored)))) bad('a ' + e.res + ' with an error, the batter not one base past it');
-            saw('error on a hit, runners advance');
-          } else if (e.res === 'FC') {
-            if (e.out !== 1) bad('an error on a relay with ' + e.out + ' outs');
-            saw('error on a relay, runners advance');
-          } else bad('an advance-only error on a ' + e.res);
-          for (const id of e.err.r) if (id !== e.b && g.teams[bt].lineup.indexOf(id) < 0) bad('an error advanced a runner not on the batting team');
-        }
         if (e.res === 'HR') saw('home run');
         if (e.tag) saw(e.tag.ok ? 'tag-up safe' : 'tag-up out');
         if (e.res === 'DP' && e.o === 3) saw('inning-ending double play');
@@ -289,12 +269,6 @@ function decisionChecks(B3, g, bad, saw) {
       if (p.BS) saw('a blown save');
       if (p.HLD) saw('a hold');
     });
-    // R2.3r2: the box's errors are the log's: every reached on error plus every advance-only error, on the fielding side.
-    const errs = g.log.filter((e) => e.e === 'pa' && e.h === 1 - side).reduce((a, e) => a + (e.res === 'E' ? 1 : 0) + (e.err ? 1 : 0), 0);
-    if (t.E !== errs) bad('team ' + side + ': the box has ' + t.E + ' errors, the log ' + errs);
-    let fe = 0;
-    for (const f of t.fielding) fe += f.E;
-    if (fe !== errs) bad('team ' + side + ': the fielding lines have ' + fe + ' errors, the log ' + errs);
     let outs = 0, po = 0;
     for (const p of t.pitching) outs += p.outs;
     for (const f of t.fielding) po += f.PO;

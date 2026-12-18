@@ -1,0 +1,33 @@
+{
+ "seeds": [
+  "2"
+ ],
+ "tweak": "/home/user/runs/fit/adv0.02.js",
+ "seasons": [
+  {
+   "seed": "2",
+   "games": 2430,
+   "team_games": 4860,
+   "roe_tg": 0.2288,
+   "adv_tg": 0.1381,
+   "adv_hit_tg": 0.1315,
+   "adv_relay_tg": 0.0066,
+   "errors_tg": 0.3669,
+   "runs_tg": 4.3189,
+   "earned_share": 0.9382,
+   "unearned_tg": 0.2671,
+   "rbi_tg": 4.2582,
+   "errors_by_pos_tg": {
+    "1B": 0.0335,
+    "2B": 0.051,
+    "3B": 0.056,
+    "C": 0.0021,
+    "CF": 0.0632,
+    "LF": 0.0442,
+    "P": 0.0105,
+    "RF": 0.0358,
+    "SS": 0.0706
+   }
+  }
+ ]
+}

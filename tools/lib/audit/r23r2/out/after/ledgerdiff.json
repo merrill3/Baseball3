@@ -1,0 +1,1222 @@
+{
+ "bar": 0.05,
+ "pass": false,
+ "rows": [
+  {
+   "id": "total.rate",
+   "before": 0.09714936677855396,
+   "after": -0.022667624368096075,
+   "move": -0.11981699114665004,
+   "exempt": true,
+   "over": true
+  },
+  {
+   "id": "roll.GB.rate",
+   "before": 0.2747491982719884,
+   "after": 0.16125479897149894,
+   "move": -0.11349439930048946,
+   "exempt": false,
+   "over": true
+  },
+  {
+   "id": "class.GB_E.rate",
+   "before": 0.09778397885640018,
+   "after": 0.007779344776674631,
+   "move": -0.09000463407972555,
+   "exempt": true,
+   "over": true
+  },
+  {
+   "id": "group.hard grounders (90+, <10).conversion",
+   "before": 0.03255714939932289,
+   "after": -0.03102692213731581,
+   "move": -0.0635840715366387,
+   "exempt": false,
+   "over": true
+  },
+  {
+   "id": "total.adv",
+   "before": -0.11169809696621653,
+   "after": -0.05159305908000955,
+   "move": 0.06010503788620698,
+   "exempt": true,
+   "over": true
+  },
+  {
+   "id": "group.soft grounders (<90 mph, <10 deg).conversion",
+   "before": 0.1263175511338056,
+   "after": 0.06980869565049241,
+   "move": -0.05650885548331319,
+   "exempt": false,
+   "over": true
+  },
+  {
+   "id": "total.ctx",
+   "before": 0.041068957510378694,
+   "after": -0.008424817793446802,
+   "move": -0.049493775303825496,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "roll.LD.context",
+   "before": 0.04960270069494645,
+   "after": 0.008091465435542428,
+   "move": -0.04151123525940402,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.GB_out.rate",
+   "before": 0.05668756495778935,
+   "after": 0.018220087158633727,
+   "move": -0.038467477799155624,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.GB.advance",
+   "before": -0.09811633524980451,
+   "after": -0.06206520338401307,
+   "move": 0.03605113186579144,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.K.context",
+   "before": -0.06587861033243335,
+   "after": -0.03591789572332095,
+   "move": 0.0299607146091124,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.strikeouts.context",
+   "before": -0.06587861033243335,
+   "after": -0.03591789572332095,
+   "move": 0.0299607146091124,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.GB.context",
+   "before": -0.01076474929533357,
+   "after": -0.0374235059826795,
+   "move": -0.026658756687345932,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_1B.context",
+   "before": -0.0006587447153149225,
+   "after": -0.021587091916727308,
+   "move": -0.020928347201412387,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_2B.context",
+   "before": 0.04301814555409351,
+   "after": 0.022323450573303986,
+   "move": -0.020694694980789522,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.K.rate",
+   "before": -0.30454385520841515,
+   "after": -0.284496032208994,
+   "move": 0.02004782299942115,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.strikeouts.rate",
+   "before": -0.30454385520841515,
+   "after": -0.284496032208994,
+   "move": 0.02004782299942115,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.LD.advance",
+   "before": -0.011167684428113374,
+   "after": 0.008592725091665377,
+   "move": 0.01976040951977875,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.walks + HBP.context",
+   "before": 0.06314011022655118,
+   "after": 0.0462643107378284,
+   "move": -0.01687579948872278,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_HR.context",
+   "before": 0.02640644582021608,
+   "after": 0.010609923779737714,
+   "move": -0.015796522040478364,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.BB.context",
+   "before": 0.0638849654225972,
+   "after": 0.048436653429381665,
+   "move": -0.01544831199321553,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_E.rate",
+   "before": 0.014334093379070408,
+   "after": -0.0010546062954469363,
+   "move": -0.015388699674517343,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.GB_1B.advance",
+   "before": -0.034508174880370335,
+   "after": -0.020034319289007643,
+   "move": 0.014473855591362692,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "group.fly balls 25-50 deg, 95+ mph.quality",
+   "before": -0.051012656963994464,
+   "after": -0.0370273935663974,
+   "move": 0.013985263397597064,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "group.pop-ups (50+ deg).conversion",
+   "before": -0.02709685930750283,
+   "after": -0.040536961180649644,
+   "move": -0.013440101873146815,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.GB_E.advance",
+   "before": -0.023041229305875398,
+   "after": -0.009831299116797145,
+   "move": 0.013209930189078253,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.GB_1B.context",
+   "before": -0.010771390406362652,
+   "after": -0.023221011946174513,
+   "move": -0.012449621539811861,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "group.liners (10-25 deg).conversion",
+   "before": 0.2164399891476705,
+   "after": 0.204128057622887,
+   "move": -0.012311931524783493,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.GB_DP.rate",
+   "before": -0.13443965575224423,
+   "after": -0.12245363204352158,
+   "move": 0.011986023708722648,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_1B.advance",
+   "before": -0.01162507705736955,
+   "after": -0.00009751675592919206,
+   "move": 0.011527560301440358,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.GB_E.context",
+   "before": 0.021079647239295632,
+   "after": 0.009642227829074708,
+   "move": -0.011437419410220924,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "group.fly balls 25-50 deg, <95 mph.conversion",
+   "before": -0.027625972521277686,
+   "after": -0.03852676697764845,
+   "move": -0.010900794456370766,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.walks + HBP.rate",
+   "before": 0.07873477781435918,
+   "after": 0.06797002666703554,
+   "move": -0.010764751147323642,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_HR.rate",
+   "before": -0.2186188042934598,
+   "after": -0.20797225003746947,
+   "move": 0.010646554255990343,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.PU.context",
+   "before": -0.011825948186337124,
+   "after": -0.0014017088110159074,
+   "move": 0.010424239375321217,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_E.rate",
+   "before": 0.011005548125061762,
+   "after": 0.0010104951050263194,
+   "move": -0.009995053020035442,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "group.fly balls 25-50 deg, 95+ mph.count",
+   "before": -0.040904644717518125,
+   "after": -0.050740518011669566,
+   "move": -0.009835873294151441,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_out.context",
+   "before": -0.017365805368318506,
+   "after": -0.007888813016586595,
+   "move": 0.009476992351731911,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "group.liners (10-25 deg).quality",
+   "before": -0.08451737900742629,
+   "after": -0.07536347465223256,
+   "move": 0.009153904355193726,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_out.context",
+   "before": -0.009276354190753063,
+   "after": -0.0006131513932315097,
+   "move": 0.008663202797521554,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_2B.advance",
+   "before": 0.010820298364758944,
+   "after": 0.019435698206212645,
+   "move": 0.008615399841453701,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "roll.PU.rate",
+   "before": -0.2404773476860366,
+   "after": -0.24886263427340746,
+   "move": -0.008385286587370866,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_HR.rate",
+   "before": 0.24250339322464878,
+   "after": 0.2502315694117149,
+   "move": 0.007728176187066144,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.LD.rate",
+   "before": 0.31992418285239727,
+   "after": 0.31234193066179994,
+   "move": -0.007582252190597327,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.GB_2B.context",
+   "before": 0.009541242292087434,
+   "after": 0.0024190529161392423,
+   "move": -0.007122189375948192,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_E.rate",
+   "before": 0.005951974911776095,
+   "after": -0.0011234164908652939,
+   "move": -0.007075391402641389,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.BB.rate",
+   "before": 0.10175994494009193,
+   "after": 0.0948293965989134,
+   "move": -0.006930548341178525,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.GB_out.advance",
+   "before": -0.03145487578635278,
+   "after": -0.02538108101930676,
+   "move": 0.006073794767046021,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_3B.rate",
+   "before": 0.006853487300247519,
+   "after": 0.0013988558917459668,
+   "move": -0.005454631408501552,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.FB.context",
+   "before": 0.017768680287787886,
+   "after": 0.012470878003499365,
+   "move": -0.005297802284288521,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "innings",
+   "before": 0.02225816737604901,
+   "after": 0.027303390676711732,
+   "move": 0.005045223300662722,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "group.pop-ups (50+ deg).count",
+   "before": -0.011938062195968732,
+   "after": -0.007420582959797383,
+   "move": 0.0045174792361713486,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "group.liners (10-25 deg).count",
+   "before": 0.05137568152580893,
+   "after": 0.046951456504783634,
+   "move": -0.0044242250210252965,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "group.hard grounders (90+, <10).quality",
+   "before": 0.07488597449227963,
+   "after": 0.07886880607497544,
+   "move": 0.003982831582695814,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.HBP.rate",
+   "before": 0.00028525614474510783,
+   "after": -0.003548946661400017,
+   "move": -0.0038342028061451247,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.GB_out.context",
+   "before": -0.02976938397514307,
+   "after": -0.025968236675348647,
+   "move": 0.003801147299794423,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_out.rate",
+   "before": 0.3560459545120263,
+   "after": 0.35963084836505343,
+   "move": 0.003584893853027127,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_3B.context",
+   "before": 0.015837701128667593,
+   "after": 0.012580494035200045,
+   "move": -0.0032572070934675477,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.FB.advance",
+   "before": -0.0018770437209027519,
+   "after": 0.0013401987772046178,
+   "move": 0.00321724249810737,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "group.soft grounders (<90 mph, <10 deg).count",
+   "before": -0.04485071034427825,
+   "after": -0.0418069750676901,
+   "move": 0.003043735276588147,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "group.fly balls 25-50 deg, 95+ mph.conversion",
+   "before": 0.11349275364883826,
+   "after": 0.11622570014217559,
+   "move": 0.0027329464933373293,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_2B.rate",
+   "before": -0.08313010677875529,
+   "after": -0.08580654748825603,
+   "move": -0.002676440709500738,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_out.context",
+   "before": -0.014458680990866078,
+   "after": -0.011947084740130934,
+   "move": 0.002511596250735144,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.cut_off_(runner_out).rate",
+   "before": -0.008461442354965465,
+   "after": -0.005976996571423104,
+   "move": 0.0024844457835423604,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.cut.rate",
+   "before": -0.008461442354965465,
+   "after": -0.005976996571423104,
+   "move": 0.0024844457835423604,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_3B.rate",
+   "before": -0.0006461344478951751,
+   "after": 0.0017930724008329744,
+   "move": 0.0024392068487281496,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_E.advance",
+   "before": -0.002454941221670197,
+   "after": -0.00029615028928326863,
+   "move": 0.0021587909323869284,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "roll.FB.rate",
+   "before": 0.0185254909300171,
+   "after": 0.01640292022618486,
+   "move": -0.0021225707038322397,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_1B.rate",
+   "before": -0.12023955492772503,
+   "after": -0.12231741000981633,
+   "move": -0.0020778550820912955,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_E.context",
+   "before": -0.0025886563632187038,
+   "after": -0.0006653525301519441,
+   "move": 0.0019233038330667596,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.GB_2B.rate",
+   "before": 0.047914212154872536,
+   "after": 0.049816198377458334,
+   "move": 0.0019019862225857984,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.GB_1B.rate",
+   "before": 0.20557888987397605,
+   "after": 0.20729830542796926,
+   "move": 0.0017194155539932143,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_E.context",
+   "before": -0.0024164356698309964,
+   "after": -0.0007177597151606316,
+   "move": 0.0016986759546703649,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.GB_2B.advance",
+   "before": 0.00023538107713392701,
+   "after": 0.0018072600900827037,
+   "move": 0.0015718790129487766,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.HBP.context",
+   "before": -0.000744855196046017,
+   "after": -0.0021723426915532668,
+   "move": -0.0014274874955072497,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "group.fly balls 25-50 deg, <95 mph.count",
+   "before": 0.1300593647140626,
+   "after": 0.1312781614715428,
+   "move": 0.0012187967574802117,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_out.rate",
+   "before": 0.0722579208847614,
+   "after": 0.07106272300634862,
+   "move": -0.001195197878412782,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_3B.advance",
+   "before": -0.004048263968026581,
+   "after": -0.002881395648111751,
+   "move": 0.0011668683199148296,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.FB_1B.advance",
+   "before": 0.002378750415113512,
+   "after": 0.003498928733248208,
+   "move": 0.001120178318134696,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.PU_E.advance",
+   "before": -0.0010530377347308772,
+   "after": -0.000014238555347135083,
+   "move": 0.0010387991793837422,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.LD_E.context",
+   "before": -0.001477347169167675,
+   "after": -0.00047748925265677896,
+   "move": 0.000999857916510896,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "roll.PU.advance",
+   "before": 0.0006745591449332415,
+   "after": 0.0016421757981678036,
+   "move": 0.0009676166532345621,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_out.rate",
+   "before": -0.24264011483699435,
+   "after": -0.2417335564123762,
+   "move": 0.000906558424618148,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_E.advance",
+   "before": 0.000976732982067217,
+   "after": 0.00007880247282410082,
+   "move": -0.0008979305092431161,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "group.fly balls 25-50 deg, <95 mph.quality",
+   "before": -0.022543322948303496,
+   "after": -0.021662507848728765,
+   "move": 0.0008808150995747305,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.GB_DP.advance",
+   "before": -0.010951557846647524,
+   "after": -0.010096155438795548,
+   "move": 0.000855402407851976,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_3B.context",
+   "before": 0.0050152670721265785,
+   "after": 0.004174407086118158,
+   "move": -0.0008408599860084201,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_2B.advance",
+   "before": 0.004733950828440047,
+   "after": 0.005572658007751485,
+   "move": 0.0008387071793114374,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.FB_1B.rate",
+   "before": -0.06563028989997666,
+   "after": -0.06642924104675244,
+   "move": -0.0007989511467757782,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_out.advance",
+   "before": -0.007058623565298363,
+   "after": -0.007844067003418994,
+   "move": -0.0007854434381206312,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.GB_3B.context",
+   "before": -0.00098024724581693,
+   "after": -0.00023993038338412584,
+   "move": 0.0007403168624328042,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_3B.advance",
+   "before": 0.0009233418081084838,
+   "after": 0.00018449637362640637,
+   "move": -0.0007388454344820774,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.LD_DP.rate",
+   "before": 0.04228305347807099,
+   "after": 0.04300558847551997,
+   "move": 0.0007225349974489814,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_out.advance",
+   "before": -0.007059658012248761,
+   "after": -0.00774159474564406,
+   "move": -0.0006819367333952987,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.GB_3B.rate",
+   "before": 0.0013348008013560138,
+   "after": 0.0007050878944460608,
+   "move": -0.000629712906909953,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_1B.rate",
+   "before": -0.009521698644530755,
+   "after": -0.008901575534851078,
+   "move": 0.000620123109679677,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.walks + HBP.advance",
+   "before": -0.0014059350756624584,
+   "after": -0.0007940203600016568,
+   "move": 0.0006119147156608015,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_out.advance",
+   "before": 0.0016387432849195476,
+   "after": 0.0010406367526940889,
+   "move": -0.0005981065322254587,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.BB.advance",
+   "before": -0.0014182936639475859,
+   "after": -0.000861961170720751,
+   "move": 0.0005563324932268349,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.K.advance",
+   "before": 0.0001943423633331603,
+   "after": -0.0003089350030327482,
+   "move": -0.0005032773663659084,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.strikeouts.advance",
+   "before": 0.0001943423633331603,
+   "after": -0.0003089350030327482,
+   "move": -0.0005032773663659084,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_HR.advance",
+   "before": -0.0003618842470594695,
+   "after": 0.00012186069750584719,
+   "move": 0.0004837449445653167,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.cut_off_(runner_out).context",
+   "before": -0.0009732258848027659,
+   "after": -0.0005083614533006421,
+   "move": 0.0004648644315021238,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.cut.context",
+   "before": -0.0009732258848027659,
+   "after": -0.0005083614533006421,
+   "move": 0.0004648644315021238,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "group.hard grounders (90+, <10).count",
+   "before": 0.0001197108755085004,
+   "after": -0.00033291729544532,
+   "move": -0.00045262817095382044,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_1B.context",
+   "before": -0.0029320232688808926,
+   "after": -0.003328459415587153,
+   "move": -0.00039643614670626043,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_HR.advance",
+   "before": 0.00006854949273375377,
+   "after": 0.00041068577703137483,
+   "move": 0.0003421362842976211,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_2B.context",
+   "before": 0.009228127924832848,
+   "after": 0.009569172099969185,
+   "move": 0.0003410441751363364,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "group.pop-ups (50+ deg).quality",
+   "before": -0.018843603513714165,
+   "after": -0.018509992165394725,
+   "move": 0.0003336113483194403,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_2B.rate",
+   "before": 0.07031390798061748,
+   "after": 0.07008402037715207,
+   "move": -0.0002298876034654146,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_1B.advance",
+   "before": 0.000020304102010817488,
+   "after": 0.00021441958710071048,
+   "move": 0.000194115485089893,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.GB_DP.context",
+   "before": 0.00013538280060601567,
+   "after": -0.00005560772298616513,
+   "move": -0.0001909905235921808,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.GB_3B.advance",
+   "before": 0.0016041214923076016,
+   "after": 0.0014703913898113262,
+   "move": -0.00013373010249627545,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.LD_HR.advance",
+   "before": -0.0003408198614987947,
+   "after": -0.00021056837788718786,
+   "move": 0.00013025148361160683,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_DP.context",
+   "before": -0.0000682780208542462,
+   "after": -0.00019508565866081565,
+   "move": -0.00012680763780656943,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_2B.rate",
+   "before": -0.0023267995487616915,
+   "after": -0.0022437146503948993,
+   "move": 0.00008308489836679218,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_DP.rate",
+   "before": 0.01617077845900732,
+   "after": 0.016241644328223323,
+   "move": 0.00007086586921600455,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.HBP.advance",
+   "before": 0.000012358588285127434,
+   "after": 0.00006794081071909418,
+   "move": 0.00005558222243396675,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "running",
+   "before": -0.09812160866788823,
+   "after": -0.09806724645831315,
+   "move": 0.000054362209575081755,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_1B.context",
+   "before": -0.00008198918033017698,
+   "after": -0.000029940812175527913,
+   "move": 0.000052048368154649074,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.FB_DP.advance",
+   "before": -0.000036603291586367,
+   "after": 0,
+   "move": 0.000036603291586367,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "group.soft grounders (<90 mph, <10 deg).quality",
+   "before": -0.0525320071661976,
+   "after": -0.052507418135092576,
+   "move": 0.00002458903110502675,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_HR.context",
+   "before": 0.00740990490838827,
+   "after": 0.007394272395214234,
+   "move": -0.00001563251317403605,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_2B.context",
+   "before": -0.00005116914542288812,
+   "after": -0.000040856890448238185,
+   "move": 0.000010312254974649933,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_2B.advance",
+   "before": 1.1415783773908245e-20,
+   "after": -0.000009327763311235603,
+   "move": -0.000009327763311235615,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.FB_DP.context",
+   "before": 0.000005324471030478786,
+   "after": 0,
+   "move": -0.000005324471030478786,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.LD_DP.advance",
+   "before": 0.00010806867725375191,
+   "after": 0.00011177219797575611,
+   "move": 0.0000037035207220042,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.cut_off_(runner_out).advance",
+   "before": 1.690563419078072e-16,
+   "after": 1.2210245614012068e-16,
+   "move": -4.695388576768652e-17,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.cut.advance",
+   "before": 1.690563419078072e-16,
+   "after": 1.2210245614012068e-16,
+   "move": -4.695388576768652e-17,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.other.rate",
+   "before": -0.05210816278576471,
+   "after": -0.05210816278576471,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.other.context",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.other.advance",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.IBB.rate",
+   "before": -0.02331042327047785,
+   "after": -0.02331042327047785,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.IBB.context",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.IBB.advance",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.bunt.rate",
+   "before": 0.010806524944973884,
+   "after": 0.010806524944973884,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.bunt.context",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.bunt.advance",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_DP.rate",
+   "before": 0.003164797772475164,
+   "after": 0.003164797772475164,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_DP.context",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_DP.advance",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_3B.rate",
+   "before": -0.0001590805532867328,
+   "after": -0.0001590805532867328,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_3B.context",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_3B.advance",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": true,
+   "over": false
+  },
+  {
+   "id": "class.GB_HR.rate",
+   "before": -0.00011059262016147838,
+   "after": -0.00011059262016147838,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.GB_HR.context",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.GB_HR.advance",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_HR.rate",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "class.PU_HR.context",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.bunts / other.rate",
+   "before": -0.04130163784079083,
+   "after": -0.04130163784079083,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.bunts / other.context",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  },
+  {
+   "id": "roll.bunts / other.advance",
+   "before": 0,
+   "after": 0,
+   "move": 0,
+   "exempt": false,
+   "over": false
+  }
+ ]
+}

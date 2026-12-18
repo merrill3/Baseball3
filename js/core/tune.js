@@ -1119,16 +1119,12 @@
     backstop: 55       // feet behind home plate to the backstop
   };
 
-  // Errors (Hands sets the multiplier). About 0.5 errors a team-game was the target (DESIGN.md section 7); R2.3r2 (state.md 300)
-  // aims at MLB's 0.42-0.46: reached on error 0.20-0.24 and errors that only give the runners a base 0.11-0.19 a team-game.
-  // ground, throw and fly are R2.3r1's ratios applied to the older values (named, not fitted: grounders 2.1x MLB, flies about 4x).
+  // Errors (Hands sets the multiplier). About 0.5 errors a team-game is the target (DESIGN.md section 7).
   const ERR = {
-    ground: 0.01536,   // a fumbled ground ball (0.032 x 0.48, R2.3r2)
-    throw: 0.00864,    // a wild throw, per 100 ft of throw (0.018 x 0.48, R2.3r2)
-    fly: 0.00225,      // a dropped fly ball or line drive (0.009 x 0.25, R2.3r2)
-    hard: 2,           // multiplier on a diving or running play
-    adv: 0.0224,       // R2.3r2: an outfielder misplays a hit (the runners and the batter take a base more), x Hands; fitted on seeds 1-2 to 0.15 a team-game
-    advIn: 0.5         // R2.3r2: the same on a force play's relay, as a share of adv (named, not fitted)
+    ground: 0.032,     // a fumbled ground ball
+    throw: 0.018,      // a wild throw, per 100 ft of throw
+    fly: 0.009,        // a dropped fly ball or line drive
+    hard: 2            // multiplier on a diving or running play
   };
 
   // Steals: the runner against the pitcher's delivery, the pitch's flight and the catcher's throw.

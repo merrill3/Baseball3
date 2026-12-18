@@ -71,7 +71,6 @@
           else if (e.res === 'FC') { b.AB++; b.FC++; }
           else if (e.res === 'E') { b.AB++; b.ROE++; def.E++; def.errors.push(e.fl === 'P' ? e.p : g.teams[1 - e.h].byPos[e.fl]); }
           else if (e.res === 'SF') b.SF++;
-          if (e.err) { def.E++; def.errors.push(e.err.pos === 'P' ? e.p : g.teams[1 - e.h].byPos[e.err.pos]); } // R2.3r2: no ROE
           for (const s of e.sc) {
             bat[s.r].R++; off.R++;
             pit[s.p].R++;
@@ -132,7 +131,6 @@
         if (e.po) for (const pos of e.po) rows[who(pos)].PO++;
         if (e.a) for (const pos of e.a) rows[who(pos)].A++;
         if (e.res === 'E') rows[who(e.fl)].E++;
-        if (e.err) rows[who(e.err.pos)].E++; // R2.3r2: an error that only gave the runners a base
       } else if (e.e === 'cs') {
         rows[who('C')].A++;
         rows[who(CS_COVER[e.from])].PO++;
@@ -334,11 +332,6 @@
     let line = who + ' ' + s + '.';
     if (e.tag && !e.tag.ok) line += ' ' + name(g, e.tag.r) + ' is thrown out tagging from ' + BASE[e.tag.from] + '.';
     else if (e.tag && e.tag.ok && e.tag.from < 3) line += ' ' + name(g, e.tag.r) + ' tags up and takes ' + BASE[e.tag.from + 1] + '.';
-    // R2.3r2: an error that only gave the runners a base (Claude's default wording, R2.3t's form).
-    if (e.err && e.err.r.length) {
-      line += ' ' + list(e.err.r.map((id) => name(g, id))) + (e.err.r.length > 1 ? ' advance' : ' advances') + ' on an error by the ' +
-        (ROLE[e.err.pos] || B3.data.POS_NAME[e.err.pos] || e.err.pos) + '.';
-    }
     const runners = e.sc.filter((x) => !(e.res === 'HR' && x.r === e.b));
     if (runners.length) line += ' ' + list(runners.map((x) => name(g, x.r))) + (runners.length > 1 ? ' score.' : ' scores.');
     if (e.rbi && e.res !== 'HR') line += ' (' + e.rbi + ' RBI)';

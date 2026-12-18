@@ -530,25 +530,15 @@
     const scorers = [];
     for (let i = 2; i >= 0; i--) if (before[i] && dest[i] === 4) scorers.push({ runner: before[i], from: i + 1 });
     if (br && play.batter === 4) scorers.push({ runner: br, from: 0 });
-    // R2.3r2 (state.md 300): an error that only gives the runners an extra base (play.err, on a hit or a force play's relay)
-    // keeps the play's code. A run that scores only by the error's base is unearned (rule 9.16) and drives in no one; the
-    // error takes away no out, so g.eOuts doesn't count it.
-    const byErr = (from) => !!(play.err && play.err.scored.indexOf(from) >= 0);
-    let errRuns = 0;
     if (runsCount) {
       for (const s of scorers) {
         if (g.walkoff && play.code !== 'HR') break;
-        scoreRun(g, pa, s.runner, play.code === 'E' || byErr(s.from));
-        if (byErr(s.from)) errRuns++;
+        scoreRun(g, pa, s.runner, play.code === 'E');
         if (g.walkoff && winFrom === null) winFrom = s.from;
       }
     }
     // RBI on every run except on a double play or an error (Claude's default for errors).
-    if (play.code !== 'DP' && play.code !== 'E') pa.rbi = pa.sc.length - errRuns;
-    if (play.err) {
-      const ids = play.err.adv.map((from) => (from === 0 ? pa.b : before[from - 1].id));
-      pa.err = { pos: play.err.pos, bases: play.err.bases, r: ids };
-    }
+    if (play.code !== 'DP' && play.code !== 'E') pa.rbi = pa.sc.length;
     // Sac fly: a runner tags from third and scores on a fly or a line drive to the outfield.
     if (tag && tag.ok && tag.from === 2 && runsCount &&
         (play.code === 'FO' || (play.code === 'LO' && B3.data.OUTFIELD.indexOf(play.fielder) >= 0))) pa.res = 'SF';
