@@ -2154,3 +2154,21 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   2. **The cause is off the list:** the opposite-field fly balls' exit speeds (23 % at 100+ mph against 8 %; the `offLoss` hold hardens them most) and the steep ones' carry (`sliceLift`'s form can't shorten 40–50° balls). A hold other than `offLoss`, or a term on the mishits' exit speed, would be the architect's choice of lever.
   3. **`sprayLA` moves the league's mean LA** (fewer hit-under balls slice foul), so `attack` has to fall 3.7°.
   4. All-cell flight rms 7.15 → 7.86 and replay HR −4.6 % with the new `sliceLift`.
+
+## 231. The architect's review of R2.3d4b; the Lift chain stops for the owner (Dec 18, 2026; merged `claude/r23d4b-oppo`: tools only)
+- **Gates re-run here:** `test.js` 279 passed. No engine change. **Tests changed:** none. Accepted.
+- **What d4b found:**
+  - The three fits together (`sliceLift` 0.0164, `sprayLA` 1.20, `attack` 10.35) land MLB's opposite-field share (35.0 %) and the league's mean LA (13.27).
+  - **But the runs fall to about 3.85, and holding them takes `offLoss` 0.34 → 0.19**, a large hold.
+  - Even then the opposite-field fly balls' HR rate is 16.4 % [5.0], the curve's slope 0.5 [1.9 ± 1.0] with its peak still at 15–18°, and HR at 1.05–1.07.
+  - **d5's pre-set rule would fail**, so d5 is not dispatched.
+- **The cause is past calibration (the architect's reading of d4b's `oppomix.js`):**
+  - (a) The opposite-field fly balls are hit too hard: 23 % at 100+ mph against MLB's 8 %. In MLB a ball goes the other way mostly because the batter was late or met it under, and comes off softer. The engine sends a ball the other way by the under-hit (`sprayLA`), apart from its exit-speed loss. The `offLoss` hold then hardens exactly those mishits.
+  - (b) The steep ones carry too far (95+ mph at 35–40°: 48 % HR against 14 %), which `sliceLift`'s form can't fix (c1's parked residual).
+  - Both need new mechanisms: a lateness or mishit link between direction and exit speed, and the slice's form in the flight. These are not levers.
+- **Ruling: the Lift chain (d5) stops and waits for the owner,** per the owner's stop rules (a pre-set rule escalates; a new mechanism goes past the scope's spirit). Nothing from d4b ships; the engine stays as at `faa0f6b`.
+- **The owner's choice (asked in the summary):**
+  - **(A) Recommended: move the Lift fix to the second half with Gate 1.** Idea 2's data (219b) showed MLB's misread and late contact comes off softer, deeper on the bat. That is the same physics as (a), so one mechanism serves both.
+  - **(B) Build it now:** a lateness link between spray and exit speed, plus a slice-form refit. That's about 2–3 more packets.
+  - Either way, d4b's measured point is kept in `tools/lib/audit/` (state 230) as the starting point.
+- **The independent packets go on** (f5, h, e1–e3: none depends on the Lift chain, and the owner already approved them). Claude's default: stopping them too would idle the day without sparing any of the owner's choices.
