@@ -58,9 +58,9 @@
 
   function fast(type) { return type === 'FF' || type === 'SI' || type === 'FC'; }
 
-  // One plan (type and target) as the CPU always chose it (R2.3k2 moved it out of cpu.pitch, unchanged).
-  function plan(d, g) {
-    const P = C().pitch, r = g.rng, Z = B3.data.ZONE;
+  // One plan (type and target) as the CPU always chose it (R2.3k2 moved it out of cpu.pitch, unchanged but for r, the random stream).
+  function plan(d, g, r) {
+    const P = C().pitch, Z = B3.data.ZONE;
     const pit = g.teams[d.side].inp[d.pitcher].pit;
     const w = d.pitches.map((t) => {
       let x = (P.use[t] || 1) * B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t])); // by its movement (Session 30: per type; Session 34: below and above average; R2.1c: q, was the grade; R2.1d: as the hooks read it at the norm's release and the mean park, his own draws in)
@@ -168,14 +168,17 @@
       // the same random numbers as before.
       const K = B3.tune.RATE.craft, w = B3.pitch.who(g), pit = w.p.pit;
       const zc = K.choice ? (pit.craft || 0) + K.call * ((w.c && w.c.fld && w.c.fld.call) || 0) * (pit.craftLow ? 1 : 0.5) : 0;
+      // The first plan comes from the game's random numbers as always; the test and any later plans from a stream seeded by the
+      // game's state (it draws nothing from the game's), so the rest of the pitch (its scatter, the read, the swing) draws the same
+      // numbers whatever the choice (Claude's default: paired replays stay paired, tools/lib/value.js).
       const prev = g.balls === 0 && g.strikes === 0 ? null : g.tun;
-      if (!zc || !prev) return plan(d, g);
-      const cz = K.choice * zc, top = Math.max(0, cz);
-      let a = null;
-      for (let i = 0; i < K.tries; i++) {
-        a = plan(d, g);
+      let a = plan(d, g, g.rng);
+      if (!zc || !prev) return a;
+      const cz = K.choice * zc, top = Math.max(0, cz), side = B3.rng.create('craft:' + g.rng.save().join(','));
+      for (let i = 1; i <= K.tries; i++) {
         const m = B3.pitch.matchOf(g, a.type, B3.pitch.plannedPath(w, a));
-        if (g.rng.chance(Math.exp(cz * m - top))) return a;
+        if (side.chance(Math.exp(cz * m - top)) || i === K.tries) return a;
+        a = plan(d, g, side);
       }
       return a;
     },

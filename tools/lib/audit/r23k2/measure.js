@@ -6,6 +6,7 @@
 //           the previous pitch: same type / matched (<= 5.213 in, MLB's tercile cut) / middle / unmatched (> 8.747 in); each group's
 //           chase (a swing at R2.3k1's attack zones chase and waste) less its expected from the type x count x attack-zone stratum, in
 //           points (MLB 2024: +1.12 / +4.27 / +0.84 / -4.23; r23k1/out/mlb.json).
+//   league  as grad on a season of a generated league (--seed: the league's), its own players' ratings.
 //   excess  the choice excess at each Craftiness (--levels=20,35,50,65,80; every pitcher there, catchers at --gc=50, or at each level
 //           of --gclevels with pitchers at --craft): the matched share of second pitches less that of the same pitches after a
 //           random previous pitch of the same pitcher (shuffled), points; the slope per z (12.2 points) is the spread of a league
@@ -89,6 +90,11 @@ function main() {
   if (mode === 'grad') {
     const log = []; logger(B3, log); play(B3, games, seed, null);
     res.pitches = log.length; res.groups = grad(log); res.excess = excess(log, seed);
+  } else if (mode === 'league') {
+    // A season of a generated league (seasontest's: B3.league.create, B3.season.sim), its pitchers' own Craftiness and catchers'.
+    const log = []; logger(B3, log);
+    const L = B3.league.create(seed), S = B3.season.create(L, {}); B3.season.sim(L, S);
+    res.pitches = log.length; res.groups = grad(log); res.excess = excess(log, seed);
   } else if (mode === 'excess') {
     const log = []; logger(B3, log);
     const lv = arg('gclevels') ? arg('gclevels').split(',').map(Number) : arg('levels', '20,35,50,65,80').split(',').map(Number), gcMode = !!arg('gclevels');
@@ -104,15 +110,16 @@ function main() {
   } else if (mode === 'worth') {
     const id = (p, tag) => 50 + 12.2 * B3.ratings.idZ(p, tag);
     const staff = (dc, dg) => (p, kind, pos) => { if (kind === 'pitcher') p.ratings.craftiness = Math.round(id(p, 'craftiness') + dc); if (pos === 'C') p.ratings.gameCalling = Math.round(id(p, 'gameCalling') + dg); };
-    const s = V.sample(B3, games, 'k2w:' + seed, staff(0, 0));
-    const base = V.measure(B3, s, staff(0, 0), { keep: true });
-    const one = (set) => {
-      const m = V.measure(B3, s, set, { keep: true }), n = m.vals.length;
-      let mean = 0, sd = 0; for (let i = 0; i < n; i++) mean += m.vals[i] - base.vals[i]; mean /= n; for (let i = 0; i < n; i++) sd += (m.vals[i] - base.vals[i] - mean) ** 2; sd = Math.sqrt(sd / (n - 1));
-      const rate = (mm, a, b) => 100 * mm.counts[a] / mm.counts[b];
-      return { per10: sig(-V.runs(s, base, m)), se: sig(sd / Math.sqrt(n) * s.paPerTeamGame), dK_pts: sig(rate(m, 'K', 'pa') - rate(base, 'K', 'pa')), dBB_pts: sig(rate(m, 'BB', 'pa') - rate(base, 'BB', 'pa')), dChase_pts: sig(rate(m, 'ozsw', 'oz') - rate(base, 'ozsw', 'oz')) };
+    // Central differences (Claude's default: the choice re-draws pitches, so pairs part often and +10 alone is noise-bound): every
+    // pitcher's (catcher's) rating -delta and +delta against the same staff, per +10 = the run gap / (2 delta / 10).
+    const D = Number(arg('delta', '15')), s = V.sample(B3, games, 'k2w:' + seed, staff(0, 0));
+    const one = (lo, hi) => {
+      const a = V.measure(B3, s, lo, { keep: true }), b = V.measure(B3, s, hi, { keep: true }), n = a.vals.length;
+      let mean = 0, sd = 0; for (let i = 0; i < n; i++) mean += a.vals[i] - b.vals[i]; mean /= n; for (let i = 0; i < n; i++) sd += (a.vals[i] - b.vals[i] - mean) ** 2; sd = Math.sqrt(sd / (n - 1));
+      const rate = (mm, x, y) => 100 * mm.counts[x] / mm.counts[y], f = 10 / (2 * D);
+      return { per10: sig(V.runs(s, b, a) * f), se: sig(sd / Math.sqrt(n) * s.paPerTeamGame * f), n, dK_pts_per10: sig((rate(b, 'K', 'pa') - rate(a, 'K', 'pa')) * f), dBB_pts_per10: sig((rate(b, 'BB', 'pa') - rate(a, 'BB', 'pa')) * f), dChase_pts_per10: sig((rate(b, 'ozsw', 'oz') - rate(a, 'ozsw', 'oz')) * f) };
     };
-    res.pas = base.n; res.craftiness = one(staff(10, 0)); res.gameCalling = one(staff(0, 10));
+    res.delta = D; res.craftiness = one(staff(-D, 0), staff(D, 0)); res.gameCalling = one(staff(0, -D), staff(0, D));
   } else throw new Error('mode: grad, excess or worth');
   res.runtime_s = Math.round((Date.now() - t0) / 1000);
   if (out) fs.writeFileSync(out, JSON.stringify(res, null, 1));

@@ -1,0 +1,160 @@
+{
+ "mode": "excess",
+ "games": 600,
+ "seed": "1",
+ "knobs": {
+  "tunnel": 0.25,
+  "choice": 2,
+  "pay": 0,
+  "call": 0
+ },
+ "levels": [
+  {
+   "level": 20,
+   "n": 136636,
+   "matched_pct": 6.603,
+   "shuffled_pct": 10.69,
+   "excess_pts": -4.09,
+   "groups": {
+    "same": {
+     "share": 0.3174,
+     "chase_pct": 19.1,
+     "chase_pts": -0.446
+    },
+    "matched": {
+     "share": 0.06603,
+     "chase_pct": 26.99,
+     "chase_pts": 4.867
+    },
+    "middle": {
+     "share": 0.1483,
+     "chase_pct": 24.29,
+     "chase_pts": 2.465
+    },
+    "unmatched": {
+     "share": 0.4682,
+     "chase_pct": 19.02,
+     "chase_pts": -0.8362
+    }
+   }
+  },
+  {
+   "level": 35,
+   "n": 136575,
+   "matched_pct": 7.851,
+   "shuffled_pct": 10.96,
+   "excess_pts": -3.113,
+   "groups": {
+    "same": {
+     "share": 0.3086,
+     "chase_pct": 20.14,
+     "chase_pts": -0.1825
+    },
+    "matched": {
+     "share": 0.07851,
+     "chase_pct": 28.2,
+     "chase_pts": 5.293
+    },
+    "middle": {
+     "share": 0.1525,
+     "chase_pct": 25.92,
+     "chase_pts": 3.419
+    },
+    "unmatched": {
+     "share": 0.4604,
+     "chase_pct": 18.95,
+     "chase_pts": -1.414
+    }
+   }
+  },
+  {
+   "level": 50,
+   "n": 136634,
+   "matched_pct": 11.08,
+   "shuffled_pct": 11.16,
+   "excess_pts": -0.08051,
+   "groups": {
+    "same": {
+     "share": 0.2911,
+     "chase_pct": 20.16,
+     "chase_pts": -0.1024
+    },
+    "matched": {
+     "share": 0.1108,
+     "chase_pct": 28.81,
+     "chase_pts": 6.221
+    },
+    "middle": {
+     "share": 0.1593,
+     "chase_pct": 24.03,
+     "chase_pts": 1.834
+    },
+    "unmatched": {
+     "share": 0.4388,
+     "chase_pct": 18.66,
+     "chase_pts": -1.58
+    }
+   }
+  },
+  {
+   "level": 65,
+   "n": 135467,
+   "matched_pct": 19.24,
+   "shuffled_pct": 11.84,
+   "excess_pts": 7.405,
+   "groups": {
+    "same": {
+     "share": 0.2461,
+     "chase_pct": 20.58,
+     "chase_pts": -0.5042
+    },
+    "matched": {
+     "share": 0.1924,
+     "chase_pct": 28.16,
+     "chase_pts": 4.463
+    },
+    "middle": {
+     "share": 0.1738,
+     "chase_pct": 23.71,
+     "chase_pts": 1.456
+    },
+    "unmatched": {
+     "share": 0.3876,
+     "chase_pct": 18.87,
+     "chase_pts": -1.918
+    }
+   }
+  },
+  {
+   "level": 80,
+   "n": 135529,
+   "matched_pct": 19.35,
+   "shuffled_pct": 11.97,
+   "excess_pts": 7.376,
+   "groups": {
+    "same": {
+     "share": 0.2497,
+     "chase_pct": 20.38,
+     "chase_pts": -0.9204
+    },
+    "matched": {
+     "share": 0.1935,
+     "chase_pct": 28.27,
+     "chase_pts": 4.463
+    },
+    "middle": {
+     "share": 0.1711,
+     "chase_pct": 24.11,
+     "chase_pts": 1.718
+    },
+    "unmatched": {
+     "share": 0.3858,
+     "chase_pct": 19.55,
+     "chase_pts": -1.811
+    }
+   }
+  }
+ ],
+ "slope_pts_per_z": 2.721,
+ "runtime_s": 90
+}

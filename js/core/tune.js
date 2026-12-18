@@ -100,9 +100,11 @@
     gaps: null,        // speed gaps under his fastball, mph, per type (Session 34: his change-up's); a missing type throws at its
                        // share of his fastball (B3.data.PITCH's v)
     putAway: null,     // the put-away pitch (his best-graded type); null: the CPU picks by pitch type
-    aim: 0             // tendency (R2.3m: Zone Intent, (v - 50) / 50 x RATE.zoneK; below 0 nibbles, above 0 attacks): the CPU's pitch
+    aim: 0,            // tendency (R2.3m: Zone Intent, (v - 50) / 50 x RATE.zoneK; below 0 nibbles, above 0 attacks): the CPU's pitch
                        // targets (B3.tune.CPU.pitch aimZone, aimSide, inset, nibble). 0 only for a pitcher without ratings, as
                        // BAT.aggressiveness (the retired Aim's pin at 0, R2.0b-R2.3, is gone)
+    craft: 0,          // Craftiness (R2.3k2): (rating - 50) / RATE.tend.sd, read by the CPU's pitch choice and the tunnel's payoff
+    craftLow: false    // Craftiness under 50 (the catcher's call counts in full, RATE.craft)
   };
   const STAMINA = { SP: 82, LR: 50, other: 28 }; // placeholder Stamina by role, in pitches (Session 17: SP was 88, 92 before Session 16)
 
@@ -111,6 +113,7 @@
   // A fielder's ratings are graded against his position (step 1.4, Claude's default): Range and Arm at
   // the average (50) give the position's own first step and arm in POS.
   const FLD = {
+    call: 0,           // Game Calling (R2.3k2): (rating - 50) / RATE.tend.sd, a catcher's, read by the CPU's pitch choice (RATE.craft)
     react: null,       // first step, seconds before he moves after contact (null: his position's, in POS)
     first: 1,          // Range: multiplier on that first step (below 1 is quicker)
     route: 0.915,      // Range: share of his top speed he keeps on the way to the ball (the route)

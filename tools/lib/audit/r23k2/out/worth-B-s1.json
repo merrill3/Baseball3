@@ -1,0 +1,29 @@
+{
+ "mode": "worth",
+ "games": 2000,
+ "seed": "1",
+ "knobs": {
+  "tunnel": 0.17,
+  "choice": 1.2,
+  "pay": 1,
+  "call": 1.5
+ },
+ "delta": 15,
+ "craftiness": {
+  "per10": 0.03475,
+  "se": 0.01395,
+  "n": 153789,
+  "dK_pts_per10": 0.06435,
+  "dBB_pts_per10": -0.122,
+  "dChase_pts_per10": 0.1954
+ },
+ "gameCalling": {
+  "per10": 0.03881,
+  "se": 0.01364,
+  "n": 153789,
+  "dK_pts_per10": 0.06728,
+  "dBB_pts_per10": -0.1029,
+  "dChase_pts_per10": 0.074
+ },
+ "runtime_s": 317
+}

@@ -1,0 +1,41 @@
+{
+ "mode": "grad",
+ "games": 1000,
+ "seed": "1",
+ "knobs": {
+  "tunnel": 0,
+  "choice": 0,
+  "pay": 0,
+  "call": 0
+ },
+ "pitches": 304485,
+ "groups": {
+  "same": {
+   "share": 0.2909,
+   "chase_pct": 19.89,
+   "chase_pts": -0.2981
+  },
+  "matched": {
+   "share": 0.1121,
+   "chase_pct": 26.59,
+   "chase_pts": 3.879
+  },
+  "middle": {
+   "share": 0.1622,
+   "chase_pct": 24.06,
+   "chase_pts": 2.01
+  },
+  "unmatched": {
+   "share": 0.4349,
+   "chase_pct": 18.97,
+   "chase_pts": -1.148
+  }
+ },
+ "excess": {
+  "n": 227423,
+  "matched_pct": 11.21,
+  "shuffled_pct": 11.25,
+  "excess_pts": -0.04661
+ },
+ "runtime_s": 22
+}

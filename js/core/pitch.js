@@ -100,12 +100,14 @@
 
   // A pitch's early path (R2.3k2, the tunnel; docs/overhaul/phase2-r23.md 6.3 item 3b): where it is 20 ft past the 50 ft mark (y = 30
   // ft from the plate's point, as MLB's H3), [x, z] feet, from the release (ext ft out, rz up, rx catcher's right), the spot where
-  // it crosses (x, z) and its break (ivb up, hx catcher's right, inches; gravity on the vertical over the flight at the mean speed),
-  // bent off the straight line as -break x s(1 - s) at the share s of the distance (R2.3k1's hook's form). Draws no random numbers.
+  // it crosses (x, z) and its break (ivb up, hx catcher's right, inches), on the engine's own flight (approach: the break built over
+  // PITCH.approach.breakFt feet, so its steady push over the whole flight is the break x (flight / that part)^2, and gravity; the
+  // mean speed): with a steady push the path bends off the straight line by -push x s(1 - s) at the share s of the distance (Claude's
+  // default; R2.3k1's hook had the break without the flight's factor). Draws no random numbers.
   function earlyPath(speed, ext, rz, rx, x, z, ivb, hx) {
-    const yr = 60.5 - (ext === undefined ? T().PIT.ext : ext), yp = 17 / 12;
-    const tt = (yr - yp) / (speed * 1.4667 * T().PITCH.avgSpeedShare), s = (yr - 30) / (yr - yp);
-    const bx = hx / 12, bv = ivb / 12 - 16.087 * tt * tt;
+    const A = T().PITCH.approach, yr = 60.5 - (ext === undefined ? T().PIT.ext : ext), D = yr - A.frontFt;
+    const t = D / (speed * MPH * T().PITCH.avgSpeedShare), s = (yr - 30) / D, f = 1 / Math.pow(Math.min(1, (A.breakFt - A.frontFt) / D), 2);
+    const bx = f * hx / 12, bv = f * ivb / 12 - 0.5 * A.g * t * t;
     return [rx + s * (x - rx) - bx * s * (1 - s), rz + s * (z - rz) - bv * s * (1 - s)];
   }
   // How closely an early path matches the PA's previous pitch's (R2.3k2): max(0, 1 - distance / PITCH.tunnelCut), 0 for the PA's
