@@ -16,3 +16,6 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | Whiffs that barely depend on location: logged for a later pitch-location pass | a packet now | state 251 | |
 | Dec 18 | C | Game Calling for old saves drawn from the player's id | a flat 50 | 6.4 #6 | |
 | Dec 18 | C | The slice's form: cos (`sliceLift` 0.0226, `slicePow` 2.43) | the linear form with a cutoff | state 250 | |
+| Dec 18 | C | Game Calling kept in `INERT`, outside the defense cap, until k2 | in `DEF` now (its extra would scale the others) | state 254 | |
+| Dec 18 | C | Game Calling's draw: 50 + 12.2 × a z from the id, no tier lean, for new and old leagues | Framing's tier lean for new players only | state 254 | |
+| Dec 18 | C | Version-2 saves keep today's shape check when read (version 3 only adds a rating) | check after the upgrade only | state 254 | |
