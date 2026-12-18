@@ -3700,3 +3700,40 @@ What each lever does:
 **Calibration and tooling defaults (C):** `depthMap` on in the base point only to give each ball a mapped depth (it plays identically: checksum unchanged); the lever table's Lift worth uses seeds 1–2 (`heightLA` 20: seed 1 only); `perpitch.js` not run (not asked).
 
 **Hand-off:** j3b ships the depth link, s2 and the fix together with no hold, starting from C3 (`out/set/C3.json`: G + s2 + `launchCurveUnder` 0.166 + `depthLA` + `offUnder` 1.00; runs 4.49, HR 1.18, LA 13.5, pop-ups 2.68). Before it can pass d5's rule it needs `depthPull` re-fitted after `depthLA` (opposite share 29.3 → 35.1 %; inferred: that may also move the opposite fly balls' HR rate, which wasn't tested), and a ruling on Lift's worth (−3.3 here), which no lever on this list fixes. Soft grounders (+0.9) and liner home runs (+0.19) are the mix's remaining parts, for the architect to place.
+
+## 272. R2.3k1b: why the engine's pitches tunnel half as often as MLB's, measured (Dec 18, 2026; Duet; branch `claude/r23k1b-pairs`; ruling 2 of 270; ships nothing)
+**Defaults that shape scope** (charter 5; also in `docs/overhaul/defaults.md`):
+- **S: H3's definition is the yardstick** (release + the early path from 50 to 30 ft), on which MLB 2024 is 21.3 %. k2's 10.7 % read the pitch's true position at 30 ft from release; on that reading MLB is 14.7 %. Option not taken: re-target k2 at 14.7 % and stop.
+- **S: like-for-like through one formula.** Engine and MLB compared through the engine's flight formula fed MLB's release, plate spot and break: MLB 19.9 % (the other 1.4 pts is the formula against Statcast's fitted path, rms 1.7 in; named, not fixed). The lever target stays 21.3 % on the engine's formula, as asked. Option: calibrate the formula to Statcast's path first.
+- **S: release consistency isn't swept.** The engine throws every type from one release point (perfect consistency); MLB's per-type offsets (SL −1.4 in x, CH −1.2 in z, scatter 2.2 / 1.3 in) only *lower* the share (−0.9 pt of different-type pairs). Option: build a per-type release lever (it can't raise the share).
+- **C:** the choice lever is k2's rejection for every pitcher alike (≤20 plans, side RNG stream), not Game Calling-weighted. The aim lever moves each non-fastball target by W × (its planned push − the primary fastball's); the fastball stays. Pair shares on seed 1's season (seed 2 repeats the named points); the ledger is seeds 1–3 pooled.
+
+**(a) Matched share by definition** (all second pitches of a PA; MLB 2024 / 2025 / 2026; engine base seeds 1 / 2):
+| | MLB | engine |
+|---|---|---|
+| H3 (Statcast path) | 21.3 / 21.6 / 22.8 | — |
+| H3, engine formula | 19.9 / 20.0 / 20.8 | 16.6 / 16.8 |
+| true 30 ft (k2's) | 14.7 / 14.7 / 15.2 | 10.7 / 10.9 |
+Same-type pairs: MLB 35.8 %, engine 37.6 %. Of different-type pairs (formula): MLB 31.0, engine 26.6. Top pairs, matched % of the pair (MLB H3 / MLB formula / engine): FF>SL 35.8 / 34.5 / 26.4; FF>CH 31.4 / 34.4 / 33.5; FF>CU 31.6 / 24.7 / 15.4; SI>SL 38.1 / 35.2 / 20.0; FF>FC 38.0 / 36.3 / 29.8. Shuffling each PA's pitches within the pitcher's arsenal leaves both leagues' shares about unchanged (MLB 19.2, engine 16.7): **MLB's share comes from the arsenal and where each type is located, not from sequencing.**
+
+**(b) Where the gap comes from** (different-type pairs, formula; MLB's term swapped into the engine, shared pairs): the plate spot by type +4.9 pts (glove-side x alone +4.0, z +0.8; its spread +1.1), release −0.9 (the engine's zero spread helps it), early break −0.4, velocity and gravity ~0, the pitch mix ~0 (the engine on MLB's mix 26.5; MLB on the engine's 32.5). All terms together: 31.4 against MLB's 31.0. **The root: the engine aims each type independent of its break,** so breaking balls aren't put down and glove-side of the fastball's spot as MLB's are (FF>SL spot gap, early-path units: x 0.0 [MLB +1.7], z −2.1 [−4.8]). Break by type matches MLB.
+
+**(c) Each fix alone** (H3 formula share; k2's; runs/team-game, K, BB per team-game; seeds 1–3 ledger; MLB 4.456, K 8.41, BB 3.09):
+| point | H3 | k2's | runs | K | BB | ledger parts vs base |
+|---|---|---|---|---|---|---|
+| base | 16.6 | 10.7 | 4.407 | 9.52 | 3.40 | — |
+| choice 1 | 20.9 | 14.2 | 4.420 | 9.50 | 3.35 | all within 0.01 |
+| **choice 1.1** | **21.3 (s2 21.4)** | **14.6 (s2 14.7)** | 4.354 | 9.48 | 3.33 | outcome −0.043, base-out −0.022 |
+| choice 2 | 26.0 | 18.5 | 4.357 | 9.44 | 3.34 | outcome −0.035, base-out −0.029 |
+| aim 0.25 | 19.4 | 12.9 | 4.844 | 9.58 | 4.75 | outcome +0.37 |
+| aim 0.5 | 21.6 | 14.8 | 5.957 | 9.59 | 7.23 | outcome +1.19, base-out +0.39 |
+| aim 0.5 x only | 19.9 (s2 20.2) | 13.3 | 4.623 | 9.70 | 4.13 | outcome +0.19 |
+| aim 0.5 z only | 18.0 | 11.9 | 5.612 | 9.51 | 6.46 | outcome +0.96 |
+| breakFt 36 | 13.1 | 7.9 | 4.417 | 9.54 | 3.39 | within 0.015 |
+Aim moves breaking balls out of the zone and the engine's batters don't chase them, so walks double; down (z) costs most. breakFt moves the share the wrong way (48 not run: the early break barely differs from MLB's).
+
+**(d) Lever set to 21.3 %: the next-pitch choice at strength 1.1, alone.** It reaches 21.3 % on seeds 1 and 2 and also lands k2's reading on MLB's (14.6 against 14.7); runs −0.05 (choice 1 gave +0.01, so inside the dice), K −0.04, BB −0.07, no ledger part past 0.05; same-type pairs fall to 34.5 % (MLB 35.8). **Caveat:** it reaches the number by a mechanism MLB doesn't show (sequencing), and by pair it overshoots FF>CH (41 against 34) while FF>CU stays low (18 against 25). MLB's own mechanism, location by type (aim, x only, 0.5), reaches 19.9 % (the like-for-like target) at +0.22 runs and +0.73 BB; it needs the zone and chase calibration to follow before it can ship.
+
+**Gates:** `node tools/test.js` 297 pass; `gametest 1000 7` checksum 405e6d40; nothing in `js/` or `tune.js` changed. **Tests changed:** none. Tools: `tools/lib/audit/r23k1b/` (`mlb.js`, `engine.js`, `analyse.js`, `tweak.js`, `sweep.sh`; outputs in `out/`).
+
+**Hand-off:** the architect picks the lever: choice 1.1 (matches the number now, not MLB's mechanism) or location by type (MLB's mechanism; a packet that moves breaking balls glove-side and refits chase and zone so walks hold). Then k2 re-runs Craftiness and Game Calling on it.

@@ -47,3 +47,7 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | In j3c's combos `depthLA` sets the mean LA; `attack` stays at G's 10.35 | refit `attack` too | state 265 | |
 | Dec 18 | S | j3c's C3 adds `offUnder` 1.00 so runs and HR land with no hold | stop at C2 (runs 4.67, HR 1.28) | state 265 | |
 | Dec 18 | C | s2's reach emulated in j3c's tweak (base `pitch.js` untouched); each lever swept once each way, three seeds | port s2's code; a grid | state 265 | |
+| Dec 18 | S | k1b reads the pairing rate on H3's definition (MLB 21.3 %); k2's true-30-ft reading gives MLB 14.7 % | re-target k2 at 14.7 % and stop | state 272 | |
+| Dec 18 | S | k1b compares engine and MLB through the engine's flight formula (MLB 19.9 %); the 1.4-pt formula residual is named, not fixed | calibrate the formula to Statcast's path first | state 272 | |
+| Dec 18 | S | k1b doesn't sweep release consistency (the engine's one release point is already perfectly consistent; MLB's offsets only lower the share) | build a per-type release lever | state 272 | |
+| Dec 18 | C | k1b's choice lever is k2's rejection for every pitcher alike; the aim lever moves non-fastball targets only | weight by Game Calling; move both halfway | state 272 | |
