@@ -1,0 +1,587 @@
+{
+ "seeds": [
+  "1",
+  "2",
+  "3"
+ ],
+ "seasons": [
+  {
+   "seed": "1",
+   "games": 2432,
+   "team_games": 4864,
+   "roe_tg": 0.5109,
+   "e_tg": 0.5109,
+   "roe_per_bip": 0.0205,
+   "runs_tg": 4.366,
+   "earned_share": 0.9126,
+   "unearned_tg": {
+    "roe_batter": 0.1277,
+    "placed": 0.0792,
+    "other": 0.1748
+   },
+   "sb_tg": 0.6355,
+   "cs_tg": 0.1949,
+   "adv_tg": 0.0101,
+   "placed_tg": 0.1435,
+   "by_fielder_kind": {
+    "1B|fly": {
+     "ch": 173,
+     "roe": 2,
+     "per_chance": 0.0116
+    },
+    "1B|ground": {
+     "ch": 7230,
+     "roe": 300,
+     "per_chance": 0.0415
+    },
+    "1B|line": {
+     "ch": 260,
+     "roe": 7,
+     "per_chance": 0.0269
+    },
+    "1B|popup": {
+     "ch": 4085,
+     "roe": 43,
+     "per_chance": 0.0105
+    },
+    "2B|fly": {
+     "ch": 474,
+     "roe": 10,
+     "per_chance": 0.0211
+    },
+    "2B|ground": {
+     "ch": 11027,
+     "roe": 486,
+     "per_chance": 0.0441
+    },
+    "2B|line": {
+     "ch": 932,
+     "roe": 8,
+     "per_chance": 0.0086
+    },
+    "2B|popup": {
+     "ch": 530,
+     "roe": 6,
+     "per_chance": 0.0113
+    },
+    "3B|fly": {
+     "ch": 138,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "3B|ground": {
+     "ch": 10567,
+     "roe": 561,
+     "per_chance": 0.0531
+    },
+    "3B|line": {
+     "ch": 321,
+     "roe": 10,
+     "per_chance": 0.0312
+    },
+    "3B|popup": {
+     "ch": 1834,
+     "roe": 20,
+     "per_chance": 0.0109
+    },
+    "CF|fly": {
+     "ch": 9030,
+     "roe": 67,
+     "per_chance": 0.0074
+    },
+    "CF|ground": {
+     "ch": 4872,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "CF|line": {
+     "ch": 11721,
+     "roe": 29,
+     "per_chance": 0.0025
+    },
+    "CF|popup": {
+     "ch": 447,
+     "roe": 5,
+     "per_chance": 0.0112
+    },
+    "C|ground": {
+     "ch": 92,
+     "roe": 7,
+     "per_chance": 0.0761
+    },
+    "C|line": {
+     "ch": 1,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "C|popup": {
+     "ch": 3177,
+     "roe": 25,
+     "per_chance": 0.0079
+    },
+    "LF|fly": {
+     "ch": 6586,
+     "roe": 36,
+     "per_chance": 0.0055
+    },
+    "LF|ground": {
+     "ch": 3671,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "LF|line": {
+     "ch": 7299,
+     "roe": 14,
+     "per_chance": 0.0019
+    },
+    "LF|popup": {
+     "ch": 1220,
+     "roe": 9,
+     "per_chance": 0.0074
+    },
+    "P|fly": {
+     "ch": 104,
+     "roe": 3,
+     "per_chance": 0.0288
+    },
+    "P|ground": {
+     "ch": 2487,
+     "roe": 113,
+     "per_chance": 0.0454
+    },
+    "P|line": {
+     "ch": 159,
+     "roe": 5,
+     "per_chance": 0.0314
+    },
+    "P|popup": {
+     "ch": 49,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "RF|fly": {
+     "ch": 7218,
+     "roe": 29,
+     "per_chance": 0.004
+    },
+    "RF|ground": {
+     "ch": 2996,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "RF|line": {
+     "ch": 6268,
+     "roe": 11,
+     "per_chance": 0.0018
+    },
+    "RF|popup": {
+     "ch": 1726,
+     "roe": 8,
+     "per_chance": 0.0046
+    },
+    "SS|fly": {
+     "ch": 430,
+     "roe": 3,
+     "per_chance": 0.007
+    },
+    "SS|ground": {
+     "ch": 12719,
+     "roe": 656,
+     "per_chance": 0.0516
+    },
+    "SS|line": {
+     "ch": 977,
+     "roe": 10,
+     "per_chance": 0.0102
+    },
+    "SS|popup": {
+     "ch": 118,
+     "roe": 2,
+     "per_chance": 0.0169
+    }
+   }
+  },
+  {
+   "seed": "2",
+   "games": 2431,
+   "team_games": 4862,
+   "roe_tg": 0.4969,
+   "e_tg": 0.4969,
+   "roe_per_bip": 0.0199,
+   "runs_tg": 4.5518,
+   "earned_share": 0.9138,
+   "unearned_tg": {
+    "roe_batter": 0.1327,
+    "placed": 0.0782,
+    "other": 0.1814
+   },
+   "sb_tg": 0.6547,
+   "cs_tg": 0.1937,
+   "adv_tg": 0.0111,
+   "placed_tg": 0.151,
+   "by_fielder_kind": {
+    "1B|fly": {
+     "ch": 179,
+     "roe": 3,
+     "per_chance": 0.0168
+    },
+    "1B|ground": {
+     "ch": 7348,
+     "roe": 285,
+     "per_chance": 0.0388
+    },
+    "1B|line": {
+     "ch": 276,
+     "roe": 5,
+     "per_chance": 0.0181
+    },
+    "1B|popup": {
+     "ch": 4036,
+     "roe": 31,
+     "per_chance": 0.0077
+    },
+    "2B|fly": {
+     "ch": 496,
+     "roe": 3,
+     "per_chance": 0.006
+    },
+    "2B|ground": {
+     "ch": 10860,
+     "roe": 542,
+     "per_chance": 0.0499
+    },
+    "2B|line": {
+     "ch": 899,
+     "roe": 9,
+     "per_chance": 0.01
+    },
+    "2B|popup": {
+     "ch": 543,
+     "roe": 6,
+     "per_chance": 0.011
+    },
+    "3B|fly": {
+     "ch": 138,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "3B|ground": {
+     "ch": 10601,
+     "roe": 502,
+     "per_chance": 0.0474
+    },
+    "3B|line": {
+     "ch": 327,
+     "roe": 9,
+     "per_chance": 0.0275
+    },
+    "3B|popup": {
+     "ch": 1876,
+     "roe": 20,
+     "per_chance": 0.0107
+    },
+    "CF|fly": {
+     "ch": 9068,
+     "roe": 73,
+     "per_chance": 0.0081
+    },
+    "CF|ground": {
+     "ch": 5098,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "CF|line": {
+     "ch": 11741,
+     "roe": 27,
+     "per_chance": 0.0023
+    },
+    "CF|popup": {
+     "ch": 482,
+     "roe": 6,
+     "per_chance": 0.0124
+    },
+    "C|ground": {
+     "ch": 113,
+     "roe": 5,
+     "per_chance": 0.0442
+    },
+    "C|popup": {
+     "ch": 3006,
+     "roe": 21,
+     "per_chance": 0.007
+    },
+    "LF|fly": {
+     "ch": 6637,
+     "roe": 46,
+     "per_chance": 0.0069
+    },
+    "LF|ground": {
+     "ch": 3648,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "LF|line": {
+     "ch": 7491,
+     "roe": 16,
+     "per_chance": 0.0021
+    },
+    "LF|popup": {
+     "ch": 1274,
+     "roe": 12,
+     "per_chance": 0.0094
+    },
+    "P|fly": {
+     "ch": 89,
+     "roe": 4,
+     "per_chance": 0.0449
+    },
+    "P|ground": {
+     "ch": 2485,
+     "roe": 101,
+     "per_chance": 0.0406
+    },
+    "P|line": {
+     "ch": 140,
+     "roe": 5,
+     "per_chance": 0.0357
+    },
+    "P|popup": {
+     "ch": 51,
+     "roe": 1,
+     "per_chance": 0.0196
+    },
+    "RF|fly": {
+     "ch": 7222,
+     "roe": 35,
+     "per_chance": 0.0048
+    },
+    "RF|ground": {
+     "ch": 3077,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "RF|line": {
+     "ch": 6444,
+     "roe": 16,
+     "per_chance": 0.0025
+    },
+    "RF|popup": {
+     "ch": 1810,
+     "roe": 10,
+     "per_chance": 0.0055
+    },
+    "SS|fly": {
+     "ch": 386,
+     "roe": 3,
+     "per_chance": 0.0078
+    },
+    "SS|ground": {
+     "ch": 12740,
+     "roe": 613,
+     "per_chance": 0.0481
+    },
+    "SS|line": {
+     "ch": 925,
+     "roe": 4,
+     "per_chance": 0.0043
+    },
+    "SS|popup": {
+     "ch": 123,
+     "roe": 3,
+     "per_chance": 0.0244
+    }
+   }
+  },
+  {
+   "seed": "3",
+   "games": 2431,
+   "team_games": 4862,
+   "roe_tg": 0.4901,
+   "e_tg": 0.4901,
+   "roe_per_bip": 0.0198,
+   "runs_tg": 4.4148,
+   "earned_share": 0.9108,
+   "unearned_tg": {
+    "roe_batter": 0.1366,
+    "placed": 0.0749,
+    "other": 0.1824
+   },
+   "sb_tg": 0.7522,
+   "cs_tg": 0.1794,
+   "adv_tg": 0.0099,
+   "placed_tg": 0.1456,
+   "by_fielder_kind": {
+    "1B|fly": {
+     "ch": 180,
+     "roe": 4,
+     "per_chance": 0.0222
+    },
+    "1B|ground": {
+     "ch": 7696,
+     "roe": 315,
+     "per_chance": 0.0409
+    },
+    "1B|line": {
+     "ch": 302,
+     "roe": 6,
+     "per_chance": 0.0199
+    },
+    "1B|popup": {
+     "ch": 3774,
+     "roe": 31,
+     "per_chance": 0.0082
+    },
+    "2B|fly": {
+     "ch": 443,
+     "roe": 4,
+     "per_chance": 0.009
+    },
+    "2B|ground": {
+     "ch": 11143,
+     "roe": 437,
+     "per_chance": 0.0392
+    },
+    "2B|line": {
+     "ch": 901,
+     "roe": 8,
+     "per_chance": 0.0089
+    },
+    "2B|popup": {
+     "ch": 540,
+     "roe": 6,
+     "per_chance": 0.0111
+    },
+    "3B|fly": {
+     "ch": 138,
+     "roe": 6,
+     "per_chance": 0.0435
+    },
+    "3B|ground": {
+     "ch": 10223,
+     "roe": 568,
+     "per_chance": 0.0556
+    },
+    "3B|line": {
+     "ch": 329,
+     "roe": 10,
+     "per_chance": 0.0304
+    },
+    "3B|popup": {
+     "ch": 2024,
+     "roe": 22,
+     "per_chance": 0.0109
+    },
+    "CF|fly": {
+     "ch": 9155,
+     "roe": 63,
+     "per_chance": 0.0069
+    },
+    "CF|ground": {
+     "ch": 4792,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "CF|line": {
+     "ch": 11546,
+     "roe": 31,
+     "per_chance": 0.0027
+    },
+    "CF|popup": {
+     "ch": 391,
+     "roe": 2,
+     "per_chance": 0.0051
+    },
+    "C|ground": {
+     "ch": 119,
+     "roe": 7,
+     "per_chance": 0.0588
+    },
+    "C|popup": {
+     "ch": 3051,
+     "roe": 27,
+     "per_chance": 0.0088
+    },
+    "LF|fly": {
+     "ch": 6744,
+     "roe": 41,
+     "per_chance": 0.0061
+    },
+    "LF|ground": {
+     "ch": 3470,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "LF|line": {
+     "ch": 7397,
+     "roe": 20,
+     "per_chance": 0.0027
+    },
+    "LF|popup": {
+     "ch": 1242,
+     "roe": 14,
+     "per_chance": 0.0113
+    },
+    "P|fly": {
+     "ch": 96,
+     "roe": 2,
+     "per_chance": 0.0208
+    },
+    "P|ground": {
+     "ch": 2482,
+     "roe": 87,
+     "per_chance": 0.0351
+    },
+    "P|line": {
+     "ch": 162,
+     "roe": 5,
+     "per_chance": 0.0309
+    },
+    "P|popup": {
+     "ch": 44,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "RF|fly": {
+     "ch": 7147,
+     "roe": 33,
+     "per_chance": 0.0046
+    },
+    "RF|ground": {
+     "ch": 3005,
+     "roe": 0,
+     "per_chance": 0
+    },
+    "RF|line": {
+     "ch": 6483,
+     "roe": 11,
+     "per_chance": 0.0017
+    },
+    "RF|popup": {
+     "ch": 1711,
+     "roe": 11,
+     "per_chance": 0.0064
+    },
+    "SS|fly": {
+     "ch": 480,
+     "roe": 1,
+     "per_chance": 0.0021
+    },
+    "SS|ground": {
+     "ch": 12199,
+     "roe": 606,
+     "per_chance": 0.0497
+    },
+    "SS|line": {
+     "ch": 1023,
+     "roe": 5,
+     "per_chance": 0.0049
+    },
+    "SS|popup": {
+     "ch": 144,
+     "roe": 0,
+     "per_chance": 0
+    }
+   }
+  }
+ ]
+}

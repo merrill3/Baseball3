@@ -3805,3 +3805,127 @@ k3 done: Craftiness is gone from the game, the Library, the Reference and saves 
   - **Pitchers' contact suppression (G-SOFT 0.02 [0.27]):** a check in j3b's review, after `PIT.soft` retires and Gate 1's read ships. A packet only if it's still flat.
   - **Starters pulled early (about 4 innings at 80–90 pitches) and the busiest reliever's 97 innings:** a check in j3b's review, after the strikeout fix. A packet only if they're still off.
   - **Team wins spread too narrow (SD about 7 [about 12]):** R2.4's plan (the stars; how ratings combine). It's noted there first.
+
+## 290. R2.3r1: errors, wild pitches, passed balls and balks measured against MLB (Dec 18, 2026; Duet; branch `claude/r23r1-errors`; 6.3 item 1e; ships nothing)
+**Defaults that shape scope** (charter 5; also in `docs/overhaul/defaults.md`):
+- **S: wild pitches, passed balls and balks are inferred from the runners' bases between pitches.** The cache has no play text or fielder columns, and the stats API was refused here. Every count in (b)–(d) is an excess of runner advances over steal-type pitches, not a logged event. Option not taken: get the play-by-play feed first (exact WP, PB and balk counts per pitch).
+- **S: r3's targets are B-Ref's totals, and the location numbers give the shape.** The location estimate doesn't reach B-Ref's level (0.21–0.23 a team-game in the wild region, 0.28–0.32 across all non-core pitches, against 0.34–0.35). Option: target the inferred level.
+- **S: the catcher and pitcher reads use a wider wild region, W1 (ADDED AFTER THE FIRST LOOK).** The pre-registered region (cells over 5× the steal baseline) holds 0.09 of the 0.34 a team-game, and no catcher reaches the floors in it. W1 is the same rule at 1×, chosen on 2025 the same way, with the same floors and seed. Both are reported. Option: report on W alone (the catcher's part unmeasurable).
+- **S: the total-errors target is MLB's 0.42–0.45 a team-game, not 289's "about 0.5".** Option: keep 0.5 (the engine's level now).
+- **S: balks can't be split from pickoff-throw errors.** They're one between-pitch bucket, handed to r3 whole. Option: split them by a guessed ratio.
+- **C:**
+  - The fielder comes from spray (the pre-registered angle and distance rule), since there's no fielder column.
+  - Cells need 30 live steps.
+  - Pitcher- and catcher-adjusted means are leave-one-out (the other side's mean on steps without this pairing, 20 at least).
+  - BB% and zone% are counted from the pitches (zone = the cache's heart or shadowIn).
+  - Ball four's forced advances follow the force chain.
+
+**Method** (pre-registered in `tools/lib/audit/r23r1/mlb.js` before any number, c3a0d14; execution details fixed before the first run; additions marked in the code):
+- A "step" is two pitches in a row in the same PA, with each runner followed by id.
+- The **steal baseline** is the advance rate on core pitches (|x| ≤ 1, 1.5 ≤ z ≤ 3.5 ft), by base occupancy.
+- **Excess** = advances minus that baseline. Runs are counted through runledger's RE24.
+- Dead-ball steps (after a foul) give the between-pitch bucket.
+- Last pitches give dropped-third-strike reaches and ball-four extra advances.
+- Engine: the same file run on the engine cache (seeds 1–3), and `r23r1/engine.js` for errors by fielder and earned runs.
+
+### (a) Errors
+| a team-game | MLB 2024 / 2025 / 2026 | engine seeds 1 / 2 / 3 |
+|---|---|---|
+| Errors in total (B-Ref) | 0.45 / 0.42 / 0.44 | 0.51 / 0.50 / 0.49 (all ROE) |
+| Reached on error (cache; B-Ref 0.232 / 0.209 / 0.216) | **0.229 / 0.208 / 0.214** | **0.511 / 0.497 / 0.490** |
+| Errors not putting the batter on (E − ROE) | 0.221 / 0.212 / 0.226 | 0 |
+| … catcher's interference (B-Ref XI) | 0.021 / 0.018 / 0.017 | 0 |
+| … a runner 2+ bases on a steal-type pitch (throws on steals) | 0.012 / 0.011 / 0.018 | 0 |
+| … the between-pitch bucket (balks + pickoff-throw errors, upper bound) | 0.082 / 0.061 / 0.062 | 0 |
+| … **left: batted-ball errors that only advance runners (r2's build)** | **0.11–0.19 / 0.12–0.18 / 0.13–0.19** | 0 |
+| Earned share of runs | .911–.923 (DESIGN.md, cited) | .913 / .914 / .911 |
+
+- **ROE by batted-ball kind** (per 1,000 balls in play, MLB pooled vs engine pooled):
+  - Grounders 17.8 vs 37.1 (2.1×)
+  - Flies 1.6 vs 6.5
+  - Liners 1.3 vs 3.3
+  - Pop-ups 2.6 vs 8.7
+- **Ground-ball ROE by infielder** (per 1,000 grounders). MLB, inferred from spray: 3B 25.9, SS 20.8, P 17.4, 1B 13.9, 2B 10.9. Engine, by its own fielder: 40–52 at every spot. The order matches MLB's (left side and pitcher higher), but the two fielder labels aren't the same, so read only the ratios.
+- **Engine's unearned runs:** 0.38–0.40 a team-game. Of those, 0.13 are ROE batters scoring and 0.08 are the placed runner.
+
+### (b) Wild pitches, passed balls and balks (MLB; the engine has none)
+| a team-game | 2024 / 2025 / 2026 |
+|---|---|
+| B-Ref WP + PB | 0.35 / 0.34 / 0.34 (WP 0.30 / 0.29 / 0.29, PB 0.05) |
+| All live advances (SB + WP + PB + the rest) | 1.06 / 1.04 / 1.01 (engine 0.56 / 0.57 / 0.65) |
+| Excess over non-core pitches | 0.30 / 0.31 / 0.26 events; 0.068 / 0.075 / 0.064 runs |
+| … pre-registered W (5×; 25 cells, 0.9–1.1 % of pitches) | 0.088 / 0.093 / 0.092 events (total with last pitches 0.10) |
+| … W1 (1×; 64 cells, 5.8–6.2 % of pitches; ADDED) | 0.203 / 0.216 / 0.196 events, 0.048 / 0.052 / 0.047 runs (total 0.21–0.23) |
+| Dropped third strike, batter reaches (includes E2) | 0.010 / 0.011 / 0.010 |
+| Between-pitch bucket (balks + pickoff-throw errors) | 0.082 / 0.061 / 0.062 events, 0.019 / 0.014 / 0.014 runs; 81–86 % move every runner one base |
+
+- **Where the extra advances happen** (r3's location form; ADDED). This is the chance per non-core pitch with runners on, MLB pooled.
+  - Rows are depth below sz_bot; columns are how far wide (|x| − 0.83 ft).
+
+  | below the zone | over the plate | 0–0.5 ft off | 0.5–1 | 1–1.5 | ≥ 1.5 |
+  |---|---|---|---|---|---|
+  | more than 1.5 ft below | 11.7 % | 13.7 % | 16.7 % | 22.3 % | 31.4 % |
+  | 1 to 1.5 ft below | 2.7 % | 3.8 % | 5.4 % | 7.0 % | 14.0 % |
+  | 0.5 to 1 ft below | 0.1 % | 0.6 % | 2.0 % | 5.3 % | 12.8 % |
+  | 0 to 0.5 ft below | 0 | 0 | 0.4 % | 2.4 % | 8.5 % |
+  | at or above sz_bot | 0.3 % | 0.2 % | 0.5 % | 2.0 % | 9.0 % |
+
+  - **MLB's chances on the engine's own pitches give 0.226 / 0.229 / 0.226 a team-game.** On MLB's own pitches they give 0.285 / 0.276 / 0.317. The engine throws as many low pitches over the plate as MLB does, or more, but far fewer low-and-wide ones: in the deepest row, the ≥ 1.5 ft cell is 0.002 vs 0.040 steps a team-game.
+- **Passed balls can't be told apart by location.** Pitches a catcher could catch (z ≥ 1, |x| ≤ 1.5) carry only 1–3 % of the excess, against B-Ref's PB share of 15 %. So PB is the scorer's label on the same wild pitches.
+- **Blocking.** `blocked_ball` marks a *successful* block: blocked non-core pitches show no excess (−0.004 a step), and unblocked ones show +0.017. 27–28 % of W1 pitches are blocked.
+- **By pitch type** (per W1 step, 2025): FS 9.9 %, SI 8.3 %, CH 7.7 %, FF 7.0 %, FC 6.6 %, CU 6.4 %, SL 5.8 %, ST 4.7 %. Mostly location, with a small type spread.
+- **By count:** flat (4–7 %).
+- **Who moves on the excess:** 1→2 is 50 %, 2→3 20 %, both runners 15 %, and a run scores in about 11 %. Each excess advance is worth 0.24–0.26 runs.
+
+### (c) The catcher's part (W1; pre-registered floors 80 W steps a half, 160 a season; 150/300 for the blocked share)
+- **Advances, pitcher-adjusted:** split-half r 0.25 [0.03, 0.46] (SB 0.40), year to year 0.34 [0.08, 0.57], so stable in events.
+  - In runs, year to year is 0.33 [−0.02, 0.68], so not stable by the rule.
+  - **Size: 0.012 [0.005, 0.017] runs a team-game per +10**, under the pre-set 0.025.
+  - That's about ±2.4 runs a season for one SD, in line with Savant's ±3 and year-to-year r 0.39 (DESIGN, session 37).
+- **Blocked share:** split-half SB 0.66 [0.49, 0.77], year to year 0.13 [−0.18, 0.41], so not stable.
+- **Links** (catcher-seasons):
+  - Excess vs framing: r −0.26 [−0.41, −0.09]. Better framers allow fewer advances, but it's under the |r| ≥ 0.3 bar.
+  - Excess vs pop time: 0.05. Vs arm: −0.03.
+  - Blocked share vs any of the three: |r| ≤ 0.05.
+- On the pre-registered W, no catcher reaches the floors.
+- **Pre-set rule's answer: blocking is league-wide.**
+
+### (d) The pitcher's part
+- **Wild-location share** (W1 pitches ÷ all pitches): split-half SB 0.87 [0.85, 0.89], year to year 0.73 [0.69, 0.77]. Stable: it's the pitcher's own, set by where they throw.
+  - True SD is 1.8 points of share, about 0.012 runs a team-game per +10.
+  - Links: vs BB% r 0.37, vs zone% r −0.55.
+- **The pitcher's excess per W step (catcher-adjusted)** never reaches the floors (60 W steps a half) on either region. So by the pre-set rule, **the WP chance per wild pitch is league-wide.** Per W1 step by BB thirds it runs 5.4 / 5.6 / 6.5 %, which is flat.
+- **The engine's share must follow MLB's by BB% thirds. It doesn't, yet:**
+
+| W share by BB% thirds (low / mid / high) | W1 | pre-registered W |
+|---|---|---|
+| MLB | 5.3 / 5.9 / 6.9 % (1.3×) | 0.83 / 0.99 / 1.26 % (1.5×) |
+| engine | 2.7 / 3.7 / 5.0 % (1.8×) | 0.19 / 0.36 / 0.61 % (3.2×) |
+| engine by Command thirds (low / mid / high) | 5.2 / 4.1 / 2.5 % | 0.75 / 0.40 / 0.10 % (7×) |
+
+- Engine W share vs BB% r 0.65 (MLB 0.37); vs Command r −0.84. The engine's year to year isn't meaningful, because each seed is a different league.
+
+### Proposed inputs
+- **r2 (errors that only advance runners):**
+  - Bring ROE to **0.21–0.23 a team-game**: grounders ×0.48 (`ERR.ground` 0.032 → about 0.015, `ERR.throw` 0.018 → about 0.0087; no data splits fumble from throw), flies ×0.25 (`ERR.fly` 0.009 → about 0.0023), liners and pop-ups through the same fly path. Then fit on the ledger.
+  - Add **0.11–0.19 (midpoint 0.15) advance-only errors a team-game on batted balls**: throws on hits and force plays, and fumbles that let runners or the batter take an extra base. Total errors then land at **0.42–0.45**.
+  - **Keep the earned share in .911–.923.** Cutting ROE removes about 0.07 unearned runs a team-game, so the new errors have to supply unearned runs through rule 9.16.
+  - XI (0.02) and steal throws (0.01–0.02) are optional extras.
+- **r3 (wild pitches, passed balls, balks):**
+  - Target **WP 0.29–0.30 and PB 0.05 a team-game**.
+  - The chance comes from the location grid above (league-wide; no pitcher term).
+  - PB is a 15 % share of those events, chosen by the catcher's roll and not by location.
+  - Blocking is league-wide. A floor-sized catcher term (0.012 per +10) is the architect's call, tied to a receiving rating if one exists (framing r −0.26).
+  - The engine's wild-location tail needs widening low-and-wide. Then MLB's grid on its pitches should give about 0.28–0.32 (now 0.23). Its Command slope should flatten to MLB's ~1.3–1.5× across BB thirds (now 1.8–3.2×; 2–7× by Command).
+  - Add balks plus pickoff-throw errors at **0.06–0.08 events, 0.014–0.019 runs a team-game**, about 85 % moving every runner one base.
+  - Dropped third strikes: 0.010 a team-game.
+  - Together this closes most of the ledger's running gap (MLB 0.123 vs engine 0.025 runs a team-game).
+
+**Gates:** `node tools/test.js` all passed; `gametest.js 1000 7` checksum 405e6d40; nothing in `js/` or `tune.js` changed. **Tests changed:** none. Tools: `tools/lib/audit/r23r1/` (`mlb.js`, `engine.js`; outputs `out/r23r1.json`, `out/engine.json`).
+
+**Caveats:**
+- Everything in (b)–(d) is inferred from runners' bases. Runs can be credited to a steal when it's really a wild pitch, and the other way round: the steal baseline uses core pitches, and runners steal more on breaking balls, so part of the non-core excess is steal mix.
+- The fielder rule is spray-based, so per-position rates are approximate.
+- The W1 region and the location grid were added after the first look.
+
+**Hand-off:** the architect sets r2 and r3 from the inputs above. r2 fits `ERR` down to ROE 0.22 and builds advance-only errors to total 0.44, with the earned share as a gate. r3 builds WP and PB from the location grid at B-Ref's totals, plus the balk bucket, after the wild-location tail is widened and flattened against Command, and decides whether the catcher gets a floor-sized term.
