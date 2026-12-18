@@ -3798,3 +3798,10 @@ k3 done: Craftiness is gone from the game, the Library, the Reference and saves 
 - **Gates re-run here:** `test.js` **304 passed**; `gametest.js 1000 7` all checks passed, **checksum 405e6d40** (identical: nothing played changed); `boot-check.js`, `player-page-check.js` and `library-check.js` passed. **Tests changed** (dropping Craftiness only): `ratings.test.js` (a contract row and two fixtures), `players.test.js` (the draw loop), `save.test.js` (reads version 4), `player-page-check.js` (adds Craftiness to the retired words). Accepted.
 - **Kept:** Craftiness's random draw is drawn and discarded, so every league is drawn exactly as before; the audit tools and the Savant prototype keep their mentions (history).
 - **The proposed doc text applied** (Docs version 311): ARCHITECTURE.md's saving line (versions 3 and 4) and the drift guard's ledger step (R2.3i's proposal). DESIGN.md section 10's ratings update waits for R2.5's rewrite, which already owns that section; the scratch is recorded here and in the charter's amendment.
+
+## 289. The owner's choice: errors and wild pitches built in R2.3; the other gaps placed (Dec 18, 2026)
+- **Owner's choice: build both in R2.3.** (1) **Errors that only give runners an extra base** (DESIGN.md section 1's "later"), so reached-on-error falls to MLB's 0.22 a team-game while the total errors stay about 0.5. (2) **Wild pitches, passed balls and balks**, new events in the game. Measured first (r1, `phase2-r23.md` 6.3 item 1e), then built (r2 the errors, r3 the wild pitches, passed balls and balks), each with the run ledger.
+- **The other gaps, placed (the owner left the timing to Claude; Claude's defaults):**
+  - **Pitchers' contact suppression (G-SOFT 0.02 [0.27]):** a check in j3b's review, after `PIT.soft` retires and Gate 1's read ships. A packet only if it's still flat.
+  - **Starters pulled early (about 4 innings at 80–90 pitches) and the busiest reliever's 97 innings:** a check in j3b's review, after the strikeout fix. A packet only if they're still off.
+  - **Team wins spread too narrow (SD about 7 [about 12]):** R2.4's plan (the stars; how ratings combine). It's noted there first.
