@@ -345,7 +345,12 @@
     // R2.2f (spec 2, charter rule 3; the weights Claude's default until R2.5's influence map measures them): Bat Control, a display
     // rollup of Contact, Barrel and Launch, not stored and not in the overall. Weighted by MLB's value per +10 rating points
     // (spec 2: Contact's zone contact 0.16, Barrel's squared-up 0.41, Launch 0.10, of 0.67; the architect's plan check, item 9).
-    batControl: { contact: 0.24, barrel: 0.61, launch: 0.15 }
+    batControl: { contact: 0.24, barrel: 0.61, launch: 0.15 },
+    // Craftiness and Game Calling (R2.3k2, phase2-r23.md 6.3 item 3b (ii)-(iii); z = (rating - 50) / tend.sd). The CPU's pitch choice
+    // takes a plan (type and target) whose planned early path matches the previous pitch's x exp(choice x zc x match) as often,
+    // zc = Craftiness z + call x Game Calling z x (1 under Craftiness 50, else 0.5) (the charter's asymmetric catcher form), by
+    // rejection over at most tries plans; the tunnel's payoff x max(0, 1 + pay x Craftiness z). 0: off.
+    craft: { choice: 0, pay: 0, call: 0, tries: 20 }
   };
 
   // ---- Physics and rules numbers ----
@@ -413,7 +418,13 @@
     // to a hitter's own spread):
     moveHide: 2.5,     // the share of pitches a hitter doesn't pick up: x (1 + moveHide x (move - 1)), at least 0 (a better
                        // pitch is harder to read; at Mastery 99, move 1.46, he misses reading 2.15x as many)
-    moveSurprise: 1.5  // how far an unread pitch fools him: x (1 + moveSurprise x (move - 1)), at least 0 (B3.pitch fool)
+    moveSurprise: 1.5, // how far an unread pitch fools him: x (1 + moveSurprise x (move - 1)), at least 0 (B3.pitch fool)
+    // The league's tunnel term (R2.3k2, docs/overhaul/phase2-r23.md 6.3 item 3b (i)): a pitch whose early path (its spot 20 ft past
+    // the 50 ft mark, B3.pitch earlyPath) lies within tunnelCut feet of the PA's previous pitch's has its chase (a swing at a pitch
+    // off the plate) x (1 + tunnel x match), match = max(0, 1 - distance / tunnelCut). tunnelCut is MLB's lowest tercile of
+    // different-type pairs (H3, 5.2 in); tunnel 0: off (no random draw, play as before).
+    tunnel: 0,
+    tunnelCut: 5.2 / 12
   };
 
   // Movement from spin (R2.1c, docs/overhaul/phase2-r21.md section 2; Claude's defaults where not said). Each pitch's induced

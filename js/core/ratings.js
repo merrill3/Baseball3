@@ -289,6 +289,7 @@
     for (const k in rate.pit) pit[k] = hook(T.PIT[k], rate.pit[k], e[rate.pit[k][0]]);
     for (const k in rate.fld) fld[k] = hook(T.FLD[k], rate.fld[k], e[rate.fld[k][0]]);
     for (const k in rate.run) run[k] = hook(T.RUN[k], rate.run[k], e[rate.run[k][0]]);
+    fld.call = has(player.ratings, 'gameCalling') ? tendZ(ratingOf(player, 'gameCalling')) : 0;
     // R2.2c: his hidden timing (from his id; outside the ratings, so no rating moves it).
     const tz = timingOf(player);
     bat.timingLean = T.TIMING.lean * tz.l;
@@ -303,6 +304,11 @@
     if (has(player.ratings, 'stamina')) pit.stamina = stamina(e.stamina);
     // His Spin (R2.1c): a z, the share of every type's rpm spread that is his (B3.tune.MOVE).
     pit.spin = (ratingOf(player, 'spin') - AVG) / T.MOVE.spinPoints;
+    // Craftiness (R2.3k2): a z as rated (outside the groups and the cap, as the physical ratings; Claude's default), read by the CPU's
+    // pitch choice (B3.manager) and the tunnel's payoff (B3.pitch). Game Calling the same for a catcher (fld.call; 0 for a player
+    // without one, so a non-catcher behind the plate calls as an average one: Claude's default).
+    pit.craft = has(player.ratings, 'craftiness') ? tendZ(ratingOf(player, 'craftiness')) : 0;
+    pit.craftLow = has(player.ratings, 'craftiness') && ratingOf(player, 'craftiness') < AVG;
     // The arsenal: each pitch's movement against its type's norm (inches on its quality line: Mastery's and Spin's), his own draws,
     // extra drop per type, and the put-away pitch.
     const pitches = Array.isArray(player.pitches) ? player.pitches : [];

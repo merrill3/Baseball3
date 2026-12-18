@@ -98,6 +98,35 @@
   // The share of release speed this hitter feels from this pitcher (R2.1b: perceived speed, his extension; B3.tune.releaseOf).
   function feel(w) { return w.p.pit.perc === undefined ? 1 : w.p.pit.perc; }
 
+  // A pitch's early path (R2.3k2, the tunnel; docs/overhaul/phase2-r23.md 6.3 item 3b): where it is 20 ft past the 50 ft mark (y = 30
+  // ft from the plate's point, as MLB's H3), [x, z] feet, from the release (ext ft out, rz up, rx catcher's right), the spot where
+  // it crosses (x, z) and its break (ivb up, hx catcher's right, inches; gravity on the vertical over the flight at the mean speed),
+  // bent off the straight line as -break x s(1 - s) at the share s of the distance (R2.3k1's hook's form). Draws no random numbers.
+  function earlyPath(speed, ext, rz, rx, x, z, ivb, hx) {
+    const yr = 60.5 - (ext === undefined ? T().PIT.ext : ext), yp = 17 / 12;
+    const tt = (yr - yp) / (speed * 1.4667 * T().PITCH.avgSpeedShare), s = (yr - 30) / (yr - yp);
+    const bx = hx / 12, bv = ivb / 12 - 16.087 * tt * tt;
+    return [rx + s * (x - rx) - bx * s * (1 - s), rz + s * (z - rz) - bv * s * (1 - s)];
+  }
+  // How closely an early path matches the PA's previous pitch's (R2.3k2): max(0, 1 - distance / PITCH.tunnelCut), 0 for the PA's
+  // first pitch or the same type (MLB's H3 grouped tunnels by different-type pairs). prev = g.tun: { type, ep } of the last pitch
+  // thrown, kept only within the PA (a PA's first pitch comes at 0-0, and every pitch after it moves the count or ends the PA).
+  function matchOf(g, type, ep) {
+    const pv = g.balls === 0 && g.strikes === 0 ? null : g.tun;
+    if (!pv || !ep || pv.type === type) return 0;
+    return Math.max(0, 1 - Math.hypot(ep[0] - pv.ep[0], ep[1] - pv.ep[1]) / T().PITCH.tunnelCut);
+  }
+  // A pitch's PLANNED early path (R2.3k2, the CPU's choice): to the target (a.x, a.z) at his speed for the type with the type's norm
+  // break at his arm angle and extension (B3.tune.moveModel), as R2.3k1's hook. null for a type with no model.
+  function plannedPath(w, a) {
+    const pit = w.p.pit, type = B3.data.PITCH[a.type];
+    if (!type || !T().MOVE.model[a.type]) return null;
+    const mirror = w.throws === 'L' ? -1 : 1, ext = pit.ext === undefined ? T().PIT.ext : pit.ext;
+    const gap = pit.gaps ? pit.gaps[a.type] : undefined, speed = gap === undefined ? pit.velo * type.v : pit.velo - gap;
+    const b = T().moveModel(a.type, speed, pit.armAngle, ext);
+    return earlyPath(speed, ext, pit.relZ === undefined ? 6 : pit.relZ, -mirror * (pit.relX || 0), a.x, a.z, b[0], -mirror * b[1]);
+  }
+
   function throwPitch(g, a) {
     const r = g.rng, P = T().PITCH, w = who(g);
     const type = B3.data.PITCH[a.type];
@@ -133,6 +162,10 @@
     const ap = approach(speed, w.p.pit.ext, w.p.pit.relZ, -mirror * w.p.pit.relX, x, z, br.ivb, -mirror * br.hb);
     const nr = normRelease(), nb = T().MOVE.model[a.type] ? T().moveModel(a.type, speed, nr.armAngle, nr.ext) : [0, 0];
     const an = approach(speed, nr.ext, nr.relZ, -mirror * nr.relX, x, z, nb[0], -mirror * nb[1]);
+    // The tunnel (R2.3k2): this throw's early path and its match with the PA's previous pitch's; then it becomes the previous.
+    const ep = earlyPath(speed, w.p.pit.ext, w.p.pit.relZ, -mirror * w.p.pit.relX, x, z, br.ivb, -mirror * br.hb);
+    const tm = matchOf(g, a.type, ep);
+    g.tun = { type: a.type, ep: ep };
     return {
       type: a.type, speed: speed, x: x, z: z, zone: B3.data.inZone(x, z),
       ms: Math.round(flightMs(speed, w.p.pit.ext)),
@@ -145,7 +178,8 @@
       // Statcast's); dvaa the vaa against his type's norm's at this speed and spot (above 0: flatter).
       vaa: ap.vaa, haa: mirror * ap.haa, dvaa: ap.vaa - an.vaa,
       // The release (R2.1b): extension ft, height ft, side ft to the catcher's right (a right-hander's arm side is minus x).
-      ext: w.p.pit.ext, rz: w.p.pit.relZ, rx: -mirror * w.p.pit.relX
+      ext: w.p.pit.ext, rz: w.p.pit.relZ, rx: -mirror * w.p.pit.relX,
+      ep: ep, tm: tm // R2.3k2: the early path [x, z] ft and its match with the previous pitch's (0 to 1)
     };
   }
 
@@ -531,12 +565,14 @@
     // / 30 inside, 44 / 32 / 22 away; the engine had them alike, 49 / 36 / 24 and 48 / 36 / 23).
     let side = 0;
     if (C.side && Math.abs(pitch.x) > B3.data.ZONE.halfWidth) side = ((w.bats === 'R' ? -pitch.x : pitch.x) > 0 ? C.side.inside : -C.side.away);
-    return { x: x, z: z, edge: B3.data.zoneEdge(x, z) + lay - w.b.bat.judgeLean - rush - side + g.rng.normal(0, sd) };
+    const mean = B3.data.zoneEdge(x, z) + lay - w.b.bat.judgeLean - rush - side;
+    return { x: x, z: z, edge: mean + g.rng.normal(0, sd), mean: mean, sd: sd }; // R2.3k2: mean and sd for the tunnel's chase
   }
 
   B3.pitch = {
     look: look,
     throw: throwPitch,
+    earlyPath: earlyPath, plannedPath: plannedPath, matchOf: matchOf,
     call: call,
     resolve: resolve,
     quality: quality,
