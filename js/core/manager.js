@@ -120,7 +120,7 @@
   function tunnel(g, pitch, seen, line) {
     const k = B3.tune.PITCH.tunnel;
     if (!k || pitch.zone || !(pitch.tm > 0)) return false;
-    const pay = Math.max(0, 1 + B3.tune.RATE.craft.pay * (B3.pitch.who(g).p.pit.craft || 0));
+    const kp = B3.tune.RATE.craft.pay, pay = kp ? Math.max(0, 1 + kp * B3.pitch.craftOf(g).z) : 1;
     const P = B3.league.pnorm((line - seen.mean) / seen.sd), lift = Math.min(1, P * (1 + k * pitch.tm * pay));
     return P < 1 && lift > P && g.rng.chance((lift - P) / (1 - P));
   }
@@ -166,8 +166,8 @@
       // pitch's is taken x exp(choice x zc x match) as often, by rejection (accept x exp(choice x zc x match - max(0, choice x zc)),
       // at most craft.tries plans, then the last). zc 0 (an average pitcher with an average caller) or no previous pitch: one plan,
       // the same random numbers as before.
-      const K = B3.tune.RATE.craft, w = B3.pitch.who(g), pit = w.p.pit;
-      const zc = K.choice ? (pit.craft || 0) + K.call * ((w.c && w.c.fld && w.c.fld.call) || 0) * (pit.craftLow ? 1 : 0.5) : 0;
+      const K = B3.tune.RATE.craft, w = B3.pitch.who(g), cf = K.choice ? B3.pitch.craftOf(g) : null;
+      const zc = cf ? cf.z + K.call * cf.call * (cf.low ? 1 : 0.5) : 0;
       // The first plan comes from the game's random numbers as always; the test and any later plans from a stream seeded by the
       // game's state (it draws nothing from the game's), so the rest of the pitch (its scatter, the read, the swing) draws the same
       // numbers whatever the choice (Claude's default: paired replays stay paired, tools/lib/value.js).

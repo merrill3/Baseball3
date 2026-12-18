@@ -35,3 +35,8 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | C | The season-time gate not judged on the Duet machine (base reads 129 s there); `--skip-time` | read 99–126 s against 90 | state 252 | |
 | Dec 18 | C | j3a round 2's forms: `depthLoss` a shape (mean 1), `devRead` centred | air-only loss; uncentred read | state 263, 266 | |
 | Dec 18 | S | s2's `ldLean` dropped (breaks tag-ups, barely moves liner double-ups); HR rule kept strict, so s2 folds into j3b if it misses | fix the lean's timing now; loosen HR for the interim | state 264 | |
+| Dec 18 | S | The early path on the engine's own flight (break built over `approach.breakFt`, so x (flight / that part)^2), thrown values | k1's hook form (break with no flight factor) | state 267 | |
+| Dec 18 | S | The tunnel term acts on pitches off the rulebook zone (the engine's chase) that the look would take | the attack zones chase and waste only | state 267 | |
+| Dec 18 | S | The choice by rejection over whole plans (type and target), the first plan from the game's stream, the test and later plans from a side stream seeded by its state | type weights only; all draws from the game's stream | state 267 | |
+| Dec 18 | C | Craftiness and Game Calling as z = (rating - 50) / 12.2, read from the stored ratings at the pitch (not the inputs, so the rating contract stays untouched while off); a non-catcher behind the plate calls as 50 | hooks in the inputs | state 267 | |
+| Dec 18 | C | Worth measured on staffs spread as a league's (Craftiness and Game Calling from each id), ±15 central differences, 4 seeds × 2,000 games | +10 alone on average staffs | state 267 | |

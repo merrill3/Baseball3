@@ -3512,3 +3512,53 @@ Seven miss → pass flips (`L1.launch.la_sd`, `B1.json gb`, `speedCost.zone_cont
 - **The remaining gap is the batted-ball mix:** pop-ups +0.4 and 95+ mph fly balls −0.5 a team-game. It's the same excess s2 makes worse (264).
 - **The owner's choice (asked this session): measure first.** j3c measures the mix (`phase2-r23.md` 6.3 item 1b). Then **one packet ships the depth link, s2 and j3c's fix together, with no run hold.** The other choices were shipping partial now with a hold, or accepting Lift as is.
 - **Merged:** j3a's four mechanisms in `pitch.js`, each off while its key is absent (`test.js` and `gametest.js` re-run here: below). `PITCH.devMean` is a new per-type key, measured.
+
+## 267. R2.3k2: Craftiness and Game Calling built, measured, shipped nothing (Dec 18, 2026; branch `claude/r23k2-craft` from `claude/optimistic-rubin-5osy34` at `350d959`; a Duet thread, Opus medium; ships nothing)
+**Defaults that shape scope** (Claude's defaults; also in `docs/overhaul/defaults.md`):
+- **The early path is the engine's own flight**, from the thrown pitch: the break built over `PITCH.approach.breakFt` (so its steady push over the whole flight is the break × (flight / that part)², about 1.69×) and gravity, bent off the straight line by −push × s(1 − s). Option not taken: k1's hook form (no flight factor). Both give the same picture below.
+- **The tunnel acts on pitches off the rulebook zone that the look would take** (the engine's chase): swung at with the chance that lifts the chase from P to P × (1 + `tunnel` × match × max(0, 1 + `pay` × Craftiness z)), P from the look's mean and sd against the line. Option not taken: attack zones chase and waste only.
+- **The choice is rejection over whole plans** (type and target), accept × exp(`choice` × zc × match − max(0, `choice` × zc)), at most 20 plans. The first plan comes from the game's stream; the test and any later plans from a side stream seeded by its state, so the rest of the pitch draws the same numbers and paired replays stay paired. Option not taken: weights on types only.
+- **Both ratings as z = (rating − 50) / 12.2, read from the stored ratings at the pitch** (`B3.pitch.craftOf`), not through the inputs, so the rating contract's tests (inert until priced) stay untouched while nothing ships. A non-catcher behind the plate calls as a 50.
+- **Worth measured on staffs spread like a league's** (each pitcher's Craftiness and each catcher's Game Calling from the player's id), by ±15 central differences on 4 seeds × 2,000 games. +10 alone was noise-bound (SE 0.03–0.04), because the choice re-draws pitches and pairs part.
+
+**Result: the pre-set rule fails on three of its four parts, so nothing ships.** The engine code is on the branch with every knob at 0 (`PITCH.tunnel` 0, `RATE.craft` 0). Play is identical to the "before": `gametest.js 1000 7` checksum **405e6d40**, all checks passed; `seasontest.js --seed=1` line identical to the before's (timing aside). `craftiness` and `gameCalling` stay in `INERT`; `overall.js` and the Reference are untouched.
+
+**(i) The tunnel gradient** (`tools/lib/audit/r23k2/measure.js league`, one season of league seed 1, 733,494 pitches; MLB's cuts 5.213 / 8.747 in; chase residual points against type × count × attack zone):
+
+| | same | matched | middle | unmatched |
+|---|---|---|---|---|
+| MLB 2024 (share of second pitches) | +1.12 (35.8 %) | **+4.27** (21.3 %) | +0.84 (21.6 %) | **−4.23** (21.4 %) |
+| engine, `tunnel` 0 | +0.29 (37.6 %) | +2.99 (10.7 %) | +1.82 (15.0 %) | −1.39 (36.7 %) |
+| engine, `tunnel` 0.25 | +0.30 | +4.89 | +1.61 | −1.70 |
+
+- **`tunnel` 0.17 lands the matched side (+4.3); the unmatched side then sits near −1.6, 2.6 points short of MLB's (the rule needs −3.2 or below).**
+- The term lifts matched pitches only, so the unmatched side moves about 0.2 points per point on the matched side. On average teams (1,000 games): matched +3.9 / +6.4 / +12.1 at 0 / 0.5 / 1.5, unmatched −1.6 / −2.1 / −2.8. No single value fits both sides.
+- **The engine's different-type pairs tunnel half as often as MLB's** (matched 10.7 % of second pitches against 21.3 %; unmatched 36.7 % against 21.4 %).
+
+**(ii) Craftiness's choice** (`measure.js excess`, 600 games a level, every pitcher at the level): `choice` 1.2 gives a slope of **2.35 points a z** (MLB's true SD 2.38). Excess at Craftiness 20 / 35 / 50 / 65 / 80: −3.2 / −2.2 / −0.1 / +3.7 / +8.3. (`choice` 0.5 / 1 / 2: 0.95 / 2.04 / 2.72; 20 plans saturate above 2.)
+
+**(iii) Game Calling's choice:** `callW` 0.45 gives 0.50 points a z with pitchers at 50 (weight 0.5), about 0.75 across a league's staff (weight 0.75 on average; MLB 0.80).
+
+**Worth, runs a team-game per +10 (pitching side's gain; `tunnel` 0.17, `choice` 1.2):**
+
+| | Craftiness | Game Calling |
+|---|---|---|
+| A: `pay` 0, `callW` 0.45 (MLB's spreads) | 0.016 ± 0.008 | 0.014 ± 0.005 |
+| B: `pay` 1, `callW` 1.5 | 0.012 ± 0.007 | 0.014 ± 0.007 |
+| C: `pay` 4, `callW` 4 | **0.029 ± 0.006** | **0.025 ± 0.007** |
+| rule | 0.04–0.08 | 0.04–0.08 |
+
+- **Craftiness stays under 0.04 even at `pay` 4**, where every pitcher under about 47 already gets no tunnel payoff (the max(0, …) floor), so more `pay` buys little.
+- **Game Calling can't reach 0.04 with the choice alone.** At `callW` 4 its spread is about 5× MLB's 0.8 points, and it still reads 0.025.
+- Chase moves about +0.1 to +0.3 points per +10; K and BB barely move (K +0.01 to +0.07, BB −0.03 to −0.16 points per +10).
+
+**For the architect (not decided here):**
+1. **The unmatched side needs a second lever.** Options: a chase cut on clearly unmatched pitches, or the target restated as the matched side only.
+2. **The engine's planned targets tunnel half as often as MLB's.** The choice and payoff work on a thin base.
+3. **The 0.05 floors aren't reachable through the chase alone at MLB's gradient.** Options: let the tunnel reach whiffs or contact (j3's ground), or price both ratings at their measured worth (about 0.015 a +10) and drop the floor for these two. For Game Calling, the charter's floor and MLB's 0.8-point spread conflict outright under a choice-only form.
+
+**Moved:** nothing in play. **Tests changed:** none. **Gates:** `test.js` all 297 passed (as the before); `gametest.js 1000 7` checksum 405e6d40, all checks passed; `seasontest.js --seed=1` line identical to the before's. With play identical, the ladders, ledger and driftcheck weren't re-run; the before's numbers (seeds 1–3: runs 4.37 / 4.55 / 4.41) stand.
+
+**Tools** (`tools/lib/audit/r23k2/`): `measure.js` (modes `grad`, `league`, `excess`, `worth`), its outputs in `out/`. **The engine code** (all off): `pitch.js` `earlyPath`, `plannedPath`, `matchOf`, `look`'s mean and sd, each pitch's `ep` and `tm`, `craftOf`; `game.js` `pitchDone` keeps `g.tun`; `manager.js` `plan`, the choice in `cpu.pitch`, `tunnel` in `cpu.swing`; `tune.js` `PITCH.tunnel`, `PITCH.tunnelCut`, `RATE.craft`.
+
+**Hand-off:** don't merge the engine code as a ship; it's inert plumbing for whichever packet takes the architect's choice on items 1–3. The browser checks are the architect's.

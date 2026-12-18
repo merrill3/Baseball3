@@ -313,6 +313,7 @@
 
   function pitchDone(g, a, out) {
     const f = fld(g), p = g.pitch;
+    if (p.ep) g.tun = { type: p.type, ep: p.ep }; // R2.3k2: the PA's previous pitch, for the tunnel (B3.pitch matchOf)
     f.live[f.pitcher].pitches++;
     g.halfPitches++;
     const ev = { e: 'pitch', p: f.pitcher, b: batterId(g), t: p.type, v: p.speed, x: round2(p.x), z: round2(p.z), c: g.balls + '-' + g.strikes, r: out.r };

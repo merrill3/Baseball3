@@ -129,6 +129,16 @@
     return earlyPath(speed, ext, pit.relZ === undefined ? 6 : pit.relZ, -mirror * (pit.relX || 0), a.x, a.z, b[0], -mirror * b[1]);
   }
 
+  // Craftiness and Game Calling as the engine reads them (R2.3k2; read from the stored ratings at the pitch, not the inputs, so
+  // the rating contract is untouched while they're off): { z, low } the pitcher's Craftiness z = (rating - 50) / RATE.tend.sd and
+  // whether it's under 50, call the catcher's Game Calling z (0 without one: a non-catcher behind the plate calls as a 50).
+  function craftOf(g) {
+    const f = g.teams[1 - g.half], sd = T().RATE.tend.sd, rt = (id) => (f.players[id] && f.players[id].ratings) || {};
+    const p = rt(f.pitcher), c = rt(f.byPos.C), has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    const cr = has(p, 'craftiness') ? p.craftiness : 50;
+    return { z: (cr - 50) / sd, low: cr < 50, call: has(c, 'gameCalling') ? (c.gameCalling - 50) / sd : 0 };
+  }
+
   function throwPitch(g, a) {
     const r = g.rng, P = T().PITCH, w = who(g);
     const type = B3.data.PITCH[a.type];
@@ -166,8 +176,7 @@
     const an = approach(speed, nr.ext, nr.relZ, -mirror * nr.relX, x, z, nb[0], -mirror * nb[1]);
     // The tunnel (R2.3k2): this throw's early path and its match with the PA's previous pitch's; then it becomes the previous.
     const ep = earlyPath(speed, w.p.pit.ext, w.p.pit.relZ, -mirror * w.p.pit.relX, x, z, br.ivb, -mirror * br.hb);
-    const tm = matchOf(g, a.type, ep);
-    g.tun = { type: a.type, ep: ep };
+    const tm = matchOf(g, a.type, ep); // the game keeps this pitch as the previous one (game.js pitchDone: g.tun)
     return {
       type: a.type, speed: speed, x: x, z: z, zone: B3.data.inZone(x, z),
       ms: Math.round(flightMs(speed, w.p.pit.ext)),
@@ -574,7 +583,7 @@
   B3.pitch = {
     look: look,
     throw: throwPitch,
-    earlyPath: earlyPath, plannedPath: plannedPath, matchOf: matchOf,
+    earlyPath: earlyPath, plannedPath: plannedPath, matchOf: matchOf, craftOf: craftOf,
     call: call,
     resolve: resolve,
     quality: quality,
