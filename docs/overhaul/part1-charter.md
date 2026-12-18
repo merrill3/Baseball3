@@ -90,3 +90,4 @@ Part of the anti-drift anchor: the *way* Claude decides is fixed here, so its de
 2. **One running list** (owner's choice): every default goes into `docs/overhaul/defaults.md` with its date, its tier, where it's recorded, and a mark (keep / changed / revisit), so the owner can review them in one sitting.
 3. **Tie-breakers** (Claude's default, written down): prefer what MLB's data or the run ledger favours over what's easier to build; fewer new keys; the reversible option; never a level fix (such as `offLoss`) that hides one type's error.
 4. **Rules before data** (Claude's default): any choice between options that waits on a measurement gets its pre-set rule written before the measurement comes in.
+5. **The charter check** (Claude's default, Dec 18): every plan check, and every packet that writes a mechanism, reads this file's Decision Ledger against the plan first, so a locked decision isn't missed (the catcher's Craftiness form was nearly missed in R2.3's plan).
