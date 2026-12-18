@@ -56,4 +56,10 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | C | k3: `STEPS[3]` deletes Craftiness from every player in the five org lists, not only pitchers | pitchers only | state 276 | |
 | Dec 18 | C | k3: the version-3 test reads a stored save written by the version-3 game (`fixtures/save-v3.json.gz`, 212 KB) | build a version-3 save in the test from version 2 + `STEPS[2]` | state 276 | |
 | Dec 18 | C | k3: `player-page-check.js` counts Craftiness among its retired words (stricter) | only stop expecting it | state 276 | |
+| Dec 18 | S | r1: wild pitches, passed balls and balks inferred from runners' bases between pitches (no play text; stats API refused) | get the play-by-play feed first | state 290 | |
+| Dec 18 | S | r1: r3's WP + PB targets are B-Ref's totals (0.29 + 0.05); the location numbers give only the shape | target the inferred level (0.21–0.32) | state 290 | |
+| Dec 18 | S | r1: catcher and pitcher reads on W1 (1× the steal baseline, added after the first look); the pre-registered 5× region reported beside it | report on the 5× region alone (catcher unmeasurable) | state 290 | |
+| Dec 18 | S | r1: total-errors target is MLB's 0.42–0.45 a team-game, not 289's "about 0.5" | keep 0.5 | state 290 | |
+| Dec 18 | S | r1: balks and pickoff-throw errors stay one between-pitch bucket for r3 | split by a guessed ratio | state 290 | |
+| Dec 18 | C | r1: fielder from spray; 30-step cells; leave-one-out pitcher/catcher adjustment; BB% and zone% counted from the pitches | — | state 290 | |
 | Dec 18 | — | **The fourth tier, "Decided while you were away"** (major but reversible; a pre-set rule or written fork; Phase 2 branch only; never an owner's choice or what a player sees): **owner's choice, yes as written** (`state.md` 294) | keep three tiers | charter 5.1 | owner's choice |

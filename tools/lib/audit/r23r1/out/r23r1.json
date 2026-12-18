@@ -1,0 +1,5509 @@
+{
+ "method": "pre-registered at the top of this file (commit c3a0d14)",
+ "mlb": {
+  "league": [
+   {
+    "year": 2024,
+    "games": 2429,
+    "team_games": 4858,
+    "pitches": 711899,
+    "steps": {
+     "runner_steps": 224254,
+     "live": 167101,
+     "dead": 56549,
+     "out_live": 540,
+     "out_dead": 64,
+     "odd_dropped": 2,
+     "gap_dropped": 0
+    },
+    "baseline": {
+     "core_adv_rate_mean": 0.02275,
+     "by_occ": [
+      {
+       "occ": 1,
+       "n": 29757,
+       "adv": 0.03377,
+       "rv": 0.00466
+      },
+      {
+       "occ": 2,
+       "n": 11009,
+       "adv": 0.01063,
+       "rv": 0.002169
+      },
+      {
+       "occ": 3,
+       "n": 10107,
+       "adv": 0.009993,
+       "rv": 0.002941
+      },
+      {
+       "occ": 4,
+       "n": 3125,
+       "adv": 0.00128,
+       "rv": 0.0009669
+      },
+      {
+       "occ": 5,
+       "n": 4082,
+       "adv": 0.05243,
+       "rv": 0.008202
+      },
+      {
+       "occ": 6,
+       "n": 2479,
+       "adv": 0.00121,
+       "rv": 0.0007197
+      },
+      {
+       "occ": 7,
+       "n": 3144,
+       "adv": 0.00159,
+       "rv": 0.001138
+      }
+     ]
+    },
+    "live": {
+     "W_steps_tg": 0.5694,
+     "W_excess_events_tg": 0.08752,
+     "W_excess_runs_tg": 0.02075,
+     "W_excess_per_step": 0.1537,
+     "W_runs_per_excess_event": 0.2371,
+     "noncore_excess_events_tg": 0.2977,
+     "noncore_excess_runs_tg": 0.06827,
+     "pb_like_share_of_W_excess": 0.006641,
+     "W_steps_blocked_share": 0.7484,
+     "by": {
+      "type": {
+       "SL": {
+        "n": 857,
+        "excess": 108.6,
+        "per_step": 0.1267
+       },
+       "CU": {
+        "n": 671,
+        "excess": 101,
+        "per_step": 0.1506
+       },
+       "CH": {
+        "n": 357,
+        "excess": 79.49,
+        "per_step": 0.2227
+       },
+       "FS": {
+        "n": 234,
+        "excess": 46.35,
+        "per_step": 0.1981
+       },
+       "ST": {
+        "n": 350,
+        "excess": 37.11,
+        "per_step": 0.106
+       },
+       "FC": {
+        "n": 117,
+        "excess": 18.55,
+        "per_step": 0.1585
+       },
+       "FF": {
+        "n": 119,
+        "excess": 15.28,
+        "per_step": 0.1284
+       },
+       "SI": {
+        "n": 48,
+        "excess": 15.08,
+        "per_step": 0.3142
+       },
+       "oth": {
+        "n": 13,
+        "excess": 3.719,
+        "per_step": 0.286
+       }
+      },
+      "count": {
+       "1-2": {
+        "n": 553,
+        "excess": 85.94,
+        "per_step": 0.1554
+       },
+       "0-0": {
+        "n": 449,
+        "excess": 72.71,
+        "per_step": 0.1619
+       },
+       "0-2": {
+        "n": 547,
+        "excess": 69.81,
+        "per_step": 0.1276
+       },
+       "0-1": {
+        "n": 426,
+        "excess": 56.01,
+        "per_step": 0.1315
+       },
+       "2-2": {
+        "n": 283,
+        "excess": 51.61,
+        "per_step": 0.1824
+       },
+       "1-1": {
+        "n": 246,
+        "excess": 40.98,
+        "per_step": 0.1666
+       },
+       "1-0": {
+        "n": 156,
+        "excess": 26.86,
+        "per_step": 0.1722
+       },
+       "2-1": {
+        "n": 70,
+        "excess": 11.92,
+        "per_step": 0.1702
+       },
+       "2-0": {
+        "n": 34,
+        "excess": 8.378,
+        "per_step": 0.2464
+       },
+       "3-1": {
+        "n": 2,
+        "excess": 0.9649,
+        "per_step": 0.4825
+       }
+      },
+      "depth_below_sz_bot": {
+       "<-1.5": {
+        "n": 2036,
+        "excess": 363.4,
+        "per_step": 0.1785
+       },
+       "-1.5..-1": {
+        "n": 409,
+        "excess": 36.95,
+        "per_step": 0.09033
+       },
+       "-1..-0.5": {
+        "n": 98,
+        "excess": 12.01,
+        "per_step": 0.1226
+       },
+       ">=0 (above sz_bot)": {
+        "n": 139,
+        "excess": 7.716,
+        "per_step": 0.05551
+       },
+       "-0.5..0": {
+        "n": 84,
+        "excess": 5.123,
+        "per_step": 0.06098
+       }
+      },
+      "how_far_wide": {
+       "over the plate": {
+        "n": 793,
+        "excess": 133.6,
+        "per_step": 0.1685
+       },
+       "0-0.5 ft off": {
+        "n": 580,
+        "excess": 88.38,
+        "per_step": 0.1524
+       },
+       "0.5-1": {
+        "n": 502,
+        "excess": 81.67,
+        "per_step": 0.1627
+       },
+       "1-1.5": {
+        "n": 448,
+        "excess": 72.06,
+        "per_step": 0.1608
+       },
+       ">=1.5": {
+        "n": 443,
+        "excess": 49.48,
+        "per_step": 0.1117
+       }
+      }
+     },
+     "patterns": [
+      {
+       "pattern": "1-2",
+       "excess": 191,
+       "share": 0.4492
+      },
+      {
+       "pattern": "2-3",
+       "excess": 106,
+       "share": 0.2494
+      },
+      {
+       "pattern": "1-2,2-3",
+       "excess": 62.55,
+       "share": 0.1471
+      },
+      {
+       "pattern": "3-H",
+       "excess": 20.63,
+       "share": 0.04851
+      },
+      {
+       "pattern": "1-2,3-H",
+       "excess": 15.57,
+       "share": 0.03661
+      },
+      {
+       "pattern": "1-2,2-3,3-H",
+       "excess": 13.77,
+       "share": 0.0324
+      },
+      {
+       "pattern": "2-3,3-H",
+       "excess": 11.82,
+       "share": 0.02779
+      },
+      {
+       "pattern": "1-3",
+       "excess": 2.452,
+       "share": 0.005768
+      },
+      {
+       "pattern": "1-3,2-H,3-H",
+       "excess": 1,
+       "share": 0.002352
+      },
+      {
+       "pattern": "1-3,3-H",
+       "excess": 0.7398,
+       "share": 0.00174
+      }
+     ]
+    },
+    "steal_core_two_bases_tg": 0.01173,
+    "grid_noncore": {
+     "-0.5..0 | 0-0.5 ft off": {
+      "steps_tg": 1.147,
+      "excess_per_step": 0.0001307,
+      "runs_per_step": 0.0003395,
+      "blocked_share": 0.01095,
+      "n": 5573
+     },
+     "-0.5..0 | 0.5-1": {
+      "steps_tg": 0.5994,
+      "excess_per_step": 0.002302,
+      "runs_per_step": -0.0004914,
+      "blocked_share": 0.01511,
+      "n": 2912
+     },
+     "-0.5..0 | 1-1.5": {
+      "steps_tg": 0.196,
+      "excess_per_step": 0.0194,
+      "runs_per_step": 0.006983,
+      "blocked_share": 0.01891,
+      "n": 952
+     },
+     "-0.5..0 | >=1.5": {
+      "steps_tg": 0.05599,
+      "excess_per_step": 0.05497,
+      "runs_per_step": 0.008798,
+      "blocked_share": 0.04412,
+      "n": 272
+     },
+     "-0.5..0 | over the plate": {
+      "steps_tg": 2.222,
+      "excess_per_step": -0.0008633,
+      "runs_per_step": -0.0002583,
+      "blocked_share": 0.009541,
+      "n": 10795
+     },
+     "-1..-0.5 | 0-0.5 ft off": {
+      "steps_tg": 0.7384,
+      "excess_per_step": 0.004251,
+      "runs_per_step": 0.001547,
+      "blocked_share": 0.3178,
+      "n": 3587
+     },
+     "-1..-0.5 | 0.5-1": {
+      "steps_tg": 0.4088,
+      "excess_per_step": 0.02653,
+      "runs_per_step": 0.006015,
+      "blocked_share": 0.3369,
+      "n": 1986
+     },
+     "-1..-0.5 | 1-1.5": {
+      "steps_tg": 0.1472,
+      "excess_per_step": 0.04836,
+      "runs_per_step": 0.01027,
+      "blocked_share": 0.3734,
+      "n": 715
+     },
+     "-1..-0.5 | >=1.5": {
+      "steps_tg": 0.05146,
+      "excess_per_step": 0.1275,
+      "runs_per_step": 0.04377,
+      "blocked_share": 0.392,
+      "n": 250
+     },
+     "-1..-0.5 | over the plate": {
+      "steps_tg": 1.868,
+      "excess_per_step": 0.001565,
+      "runs_per_step": 0.0005718,
+      "blocked_share": 0.3041,
+      "n": 9074
+     },
+     "-1.5..-1 | 0-0.5 ft off": {
+      "steps_tg": 0.3602,
+      "excess_per_step": 0.04326,
+      "runs_per_step": 0.009526,
+      "blocked_share": 0.88,
+      "n": 1750
+     },
+     "-1.5..-1 | 0.5-1": {
+      "steps_tg": 0.2131,
+      "excess_per_step": 0.06732,
+      "runs_per_step": 0.0138,
+      "blocked_share": 0.8705,
+      "n": 1035
+     },
+     "-1.5..-1 | 1-1.5": {
+      "steps_tg": 0.09819,
+      "excess_per_step": 0.06569,
+      "runs_per_step": 0.01191,
+      "blocked_share": 0.8742,
+      "n": 477
+     },
+     "-1.5..-1 | >=1.5": {
+      "steps_tg": 0.04508,
+      "excess_per_step": 0.1206,
+      "runs_per_step": 0.02839,
+      "blocked_share": 0.8402,
+      "n": 219
+     },
+     "-1.5..-1 | over the plate": {
+      "steps_tg": 0.7878,
+      "excess_per_step": 0.0347,
+      "runs_per_step": 0.008247,
+      "blocked_share": 0.8905,
+      "n": 3827
+     },
+     "<-1.5 | 0-0.5 ft off": {
+      "steps_tg": 0.1927,
+      "excess_per_step": 0.1262,
+      "runs_per_step": 0.02898,
+      "blocked_share": 0.8568,
+      "n": 936
+     },
+     "<-1.5 | 0.5-1": {
+      "steps_tg": 0.1392,
+      "excess_per_step": 0.1618,
+      "runs_per_step": 0.04496,
+      "blocked_share": 0.8166,
+      "n": 676
+     },
+     "<-1.5 | 1-1.5": {
+      "steps_tg": 0.06772,
+      "excess_per_step": 0.2567,
+      "runs_per_step": 0.06456,
+      "blocked_share": 0.7447,
+      "n": 329
+     },
+     "<-1.5 | >=1.5": {
+      "steps_tg": 0.04035,
+      "excess_per_step": 0.3055,
+      "runs_per_step": 0.09189,
+      "blocked_share": 0.7092,
+      "n": 196
+     },
+     "<-1.5 | over the plate": {
+      "steps_tg": 0.3355,
+      "excess_per_step": 0.1388,
+      "runs_per_step": 0.02847,
+      "blocked_share": 0.8472,
+      "n": 1630
+     },
+     ">=0 (above sz_bot) | 0-0.5 ft off": {
+      "steps_tg": 4.205,
+      "excess_per_step": 0.002857,
+      "runs_per_step": 0.0006659,
+      "blocked_share": 0.0006853,
+      "n": 20430
+     },
+     ">=0 (above sz_bot) | 0.5-1": {
+      "steps_tg": 2.88,
+      "excess_per_step": 0.005721,
+      "runs_per_step": 0.001057,
+      "blocked_share": 0.0003574,
+      "n": 13991
+     },
+     ">=0 (above sz_bot) | 1-1.5": {
+      "steps_tg": 0.7972,
+      "excess_per_step": 0.01794,
+      "runs_per_step": 0.003598,
+      "blocked_share": 0.001807,
+      "n": 3873
+     },
+     ">=0 (above sz_bot) | >=1.5": {
+      "steps_tg": 0.2011,
+      "excess_per_step": 0.07199,
+      "runs_per_step": 0.01495,
+      "blocked_share": 0.005118,
+      "n": 977
+     },
+     ">=0 (above sz_bot) | over the plate": {
+      "steps_tg": 3.486,
+      "excess_per_step": 0.003174,
+      "runs_per_step": 0.0005582,
+      "blocked_share": 0.0007085,
+      "n": 16936
+     }
+    },
+    "noncore_by_blocked": {
+     "not_blocked": {
+      "steps_tg": 18.24,
+      "excess_per_step": 0.01719
+     },
+     "blocked": {
+      "steps_tg": 3.043,
+      "excess_per_step": -0.005239
+     }
+    },
+    "live_adv_events_tg": 1.059,
+    "between_pitch": {
+     "dead_steps": 56549,
+     "adv_rate": 0.001768,
+     "events_tg": 0.08163,
+     "every_runner_one_base_share": 0.81,
+     "runs_tg": 0.01917
+    },
+    "last_pitch": {
+     "walks_in_W": 176,
+     "walk_extra_rate_W": 0.06818,
+     "walk_extra_rate_outside": 0.02048,
+     "walk_excess_tg": 0.001728,
+     "k_reached_tg": 0.01009,
+     "k_reached_in_W_share": 0.2041
+    },
+    "wp_pb_estimate_tg": 0.09934,
+    "W_pitch_share": 0.009906,
+    "W_pitches_tg": 1.452,
+    "W_pitches_blocked_share": 0.3294,
+    "roe": {
+     "tg": 0.2289,
+     "on_bip_tg": 0.2289,
+     "no_spray": 0,
+     "by_fielder_kind": {
+      "RF": {
+       "FB": {
+        "ch": 10848,
+        "roe": 18,
+        "per_1000": 1.659
+       },
+       "LD": {
+        "ch": 8566,
+        "roe": 7,
+        "per_1000": 0.8172
+       },
+       "PU": {
+        "ch": 321,
+        "roe": 4,
+        "per_1000": 12.46
+       }
+      },
+      "3B": {
+       "GB": {
+        "ch": 11334,
+        "roe": 306,
+        "per_1000": 27
+       },
+       "PU": {
+        "ch": 1688,
+        "roe": 6,
+        "per_1000": 3.555
+       },
+       "LD": {
+        "ch": 650,
+        "roe": 4,
+        "per_1000": 6.154
+       },
+       "FB": {
+        "ch": 56,
+        "roe": 1,
+        "per_1000": 17.86
+       }
+      },
+      "SS": {
+       "GB": {
+        "ch": 16115,
+        "roe": 353,
+        "per_1000": 21.91
+       },
+       "PU": {
+        "ch": 1177,
+        "roe": 1,
+        "per_1000": 0.8496
+       },
+       "LD": {
+        "ch": 926,
+        "roe": 2,
+        "per_1000": 2.16
+       },
+       "FB": {
+        "ch": 60,
+        "roe": 0,
+        "per_1000": 0
+       }
+      },
+      "1B": {
+       "GB": {
+        "ch": 13046,
+        "roe": 202,
+        "per_1000": 15.48
+       },
+       "LD": {
+        "ch": 696,
+        "roe": 3,
+        "per_1000": 4.31
+       },
+       "PU": {
+        "ch": 2411,
+        "roe": 4,
+        "per_1000": 1.659
+       },
+       "FB": {
+        "ch": 71,
+        "roe": 1,
+        "per_1000": 14.08
+       }
+      },
+      "CF": {
+       "FB": {
+        "ch": 11522,
+        "roe": 20,
+        "per_1000": 1.736
+       },
+       "LD": {
+        "ch": 8998,
+        "roe": 8,
+        "per_1000": 0.8891
+       },
+       "PU": {
+        "ch": 390,
+        "roe": 0,
+        "per_1000": 0
+       }
+      },
+      "2B": {
+       "GB": {
+        "ch": 11834,
+        "roe": 122,
+        "per_1000": 10.31
+       },
+       "PU": {
+        "ch": 1073,
+        "roe": 5,
+        "per_1000": 4.66
+       },
+       "LD": {
+        "ch": 940,
+        "roe": 3,
+        "per_1000": 3.191
+       },
+       "FB": {
+        "ch": 55,
+        "roe": 0,
+        "per_1000": 0
+       }
+      },
+      "LF": {
+       "LD": {
+        "ch": 8628,
+        "roe": 5,
+        "per_1000": 0.5795
+       },
+       "FB": {
+        "ch": 10152,
+        "roe": 19,
+        "per_1000": 1.872
+       },
+       "PU": {
+        "ch": 303,
+        "roe": 3,
+        "per_1000": 9.901
+       }
+      },
+      "unk": {
+       "FB": {
+        "ch": 37,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "LD": {
+        "ch": 4,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "GB": {
+        "ch": 6,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "unk": {
+        "ch": 5,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "PU": {
+        "ch": 1,
+        "roe": 0,
+        "per_1000": 0
+       }
+      },
+      "P": {
+       "GB": {
+        "ch": 751,
+        "roe": 11,
+        "per_1000": 14.65
+       },
+       "LD": {
+        "ch": 62,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "PU": {
+        "ch": 37,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "FB": {
+        "ch": 30,
+        "roe": 0,
+        "per_1000": 0
+       }
+      },
+      "C": {
+       "PU": {
+        "ch": 1414,
+        "roe": 4,
+        "per_1000": 2.829
+       }
+      }
+     }
+    }
+   },
+   {
+    "year": 2025,
+    "games": 2430,
+    "team_games": 4860,
+    "pitches": 712528,
+    "steps": {
+     "runner_steps": 226028,
+     "live": 169480,
+     "dead": 55918,
+     "out_live": 572,
+     "out_dead": 58,
+     "odd_dropped": 7,
+     "gap_dropped": 0
+    },
+    "baseline": {
+     "core_adv_rate_mean": 0.02147,
+     "by_occ": [
+      {
+       "occ": 1,
+       "n": 30799,
+       "adv": 0.03312,
+       "rv": 0.004606
+      },
+      {
+       "occ": 2,
+       "n": 11392,
+       "adv": 0.008954,
+       "rv": 0.001712
+      },
+      {
+       "occ": 3,
+       "n": 10600,
+       "adv": 0.008585,
+       "rv": 0.002693
+      },
+      {
+       "occ": 4,
+       "n": 3194,
+       "adv": 0.0003131,
+       "rv": 0.0001066
+      },
+      {
+       "occ": 5,
+       "n": 4241,
+       "adv": 0.04692,
+       "rv": 0.006112
+      },
+      {
+       "occ": 6,
+       "n": 2569,
+       "adv": 0.001557,
+       "rv": 0.0009502
+      },
+      {
+       "occ": 7,
+       "n": 3307,
+       "adv": 0.0006048,
+       "rv": 0.0004806
+      }
+     ]
+    },
+    "live": {
+     "W_steps_tg": 0.5436,
+     "W_excess_events_tg": 0.093,
+     "W_excess_runs_tg": 0.02322,
+     "W_excess_per_step": 0.1711,
+     "W_runs_per_excess_event": 0.2497,
+     "noncore_excess_events_tg": 0.3052,
+     "noncore_excess_runs_tg": 0.0747,
+     "pb_like_share_of_W_excess": 0.009613,
+     "W_steps_blocked_share": 0.7449,
+     "by": {
+      "type": {
+       "SL": {
+        "n": 727,
+        "excess": 106,
+        "per_step": 0.1458
+       },
+       "CU": {
+        "n": 724,
+        "excess": 101.9,
+        "per_step": 0.1407
+       },
+       "CH": {
+        "n": 362,
+        "excess": 93.76,
+        "per_step": 0.259
+       },
+       "FS": {
+        "n": 244,
+        "excess": 58.54,
+        "per_step": 0.2399
+       },
+       "ST": {
+        "n": 364,
+        "excess": 40,
+        "per_step": 0.1099
+       },
+       "SI": {
+        "n": 67,
+        "excess": 19.54,
+        "per_step": 0.2917
+       },
+       "FF": {
+        "n": 77,
+        "excess": 17.42,
+        "per_step": 0.2262
+       },
+       "FC": {
+        "n": 70,
+        "excess": 12.96,
+        "per_step": 0.1851
+       },
+       "oth": {
+        "n": 7,
+        "excess": 1.848,
+        "per_step": 0.2641
+       }
+      },
+      "count": {
+       "0-0": {
+        "n": 428,
+        "excess": 89.65,
+        "per_step": 0.2095
+       },
+       "1-2": {
+        "n": 544,
+        "excess": 88.96,
+        "per_step": 0.1635
+       },
+       "0-2": {
+        "n": 556,
+        "excess": 87.21,
+        "per_step": 0.1568
+       },
+       "0-1": {
+        "n": 381,
+        "excess": 75.26,
+        "per_step": 0.1975
+       },
+       "2-2": {
+        "n": 285,
+        "excess": 38.31,
+        "per_step": 0.1344
+       },
+       "1-1": {
+        "n": 220,
+        "excess": 35.93,
+        "per_step": 0.1633
+       },
+       "1-0": {
+        "n": 135,
+        "excess": 22.52,
+        "per_step": 0.1668
+       },
+       "2-1": {
+        "n": 66,
+        "excess": 9.457,
+        "per_step": 0.1433
+       },
+       "2-0": {
+        "n": 26,
+        "excess": 4.678,
+        "per_step": 0.1799
+       },
+       "3-1": {
+        "n": 1,
+        "excess": -0.008954,
+        "per_step": -0.008954
+       }
+      },
+      "depth_below_sz_bot": {
+       "<-1.5": {
+        "n": 2058,
+        "excess": 381.9,
+        "per_step": 0.1856
+       },
+       "-1.5..-1": {
+        "n": 309,
+        "excess": 33.55,
+        "per_step": 0.1086
+       },
+       ">=0 (above sz_bot)": {
+        "n": 107,
+        "excess": 14.52,
+        "per_step": 0.1357
+       },
+       "-1..-0.5": {
+        "n": 101,
+        "excess": 14.19,
+        "per_step": 0.1404
+       },
+       "-0.5..0": {
+        "n": 67,
+        "excess": 7.768,
+        "per_step": 0.1159
+       }
+      },
+      "how_far_wide": {
+       "over the plate": {
+        "n": 864,
+        "excess": 124,
+        "per_step": 0.1435
+       },
+       "0-0.5 ft off": {
+        "n": 592,
+        "excess": 111.8,
+        "per_step": 0.1889
+       },
+       "0.5-1": {
+        "n": 431,
+        "excess": 89.78,
+        "per_step": 0.2083
+       },
+       "1-1.5": {
+        "n": 376,
+        "excess": 63.54,
+        "per_step": 0.169
+       },
+       ">=1.5": {
+        "n": 379,
+        "excess": 62.81,
+        "per_step": 0.1657
+       }
+      }
+     },
+     "patterns": [
+      {
+       "pattern": "1-2",
+       "excess": 206,
+       "share": 0.4558
+      },
+      {
+       "pattern": "2-3",
+       "excess": 99.21,
+       "share": 0.2195
+      },
+      {
+       "pattern": "1-2,2-3",
+       "excess": 69.25,
+       "share": 0.1532
+      },
+      {
+       "pattern": "1-2,3-H",
+       "excess": 19.81,
+       "share": 0.04383
+      },
+      {
+       "pattern": "3-H",
+       "excess": 18.95,
+       "share": 0.04192
+      },
+      {
+       "pattern": "1-2,2-3,3-H",
+       "excess": 16.92,
+       "share": 0.03743
+      },
+      {
+       "pattern": "2-3,3-H",
+       "excess": 15.76,
+       "share": 0.03488
+      },
+      {
+       "pattern": "2-H",
+       "excess": 2.902,
+       "share": 0.00642
+      },
+      {
+       "pattern": "1-3",
+       "excess": 2.767,
+       "share": 0.006123
+      },
+      {
+       "pattern": "1-3,3-H",
+       "excess": 0.7326,
+       "share": 0.001621
+      }
+     ]
+    },
+    "steal_core_two_bases_tg": 0.01132,
+    "grid_noncore": {
+     "-0.5..0 | 0-0.5 ft off": {
+      "steps_tg": 1.105,
+      "excess_per_step": 0.002229,
+      "runs_per_step": 0.0007139,
+      "blocked_share": 0.01434,
+      "n": 5369
+     },
+     "-0.5..0 | 0.5-1": {
+      "steps_tg": 0.5815,
+      "excess_per_step": 0.009077,
+      "runs_per_step": 0.001315,
+      "blocked_share": 0.01769,
+      "n": 2826
+     },
+     "-0.5..0 | 1-1.5": {
+      "steps_tg": 0.18,
+      "excess_per_step": 0.02383,
+      "runs_per_step": 0.00246,
+      "blocked_share": 0.02971,
+      "n": 875
+     },
+     "-0.5..0 | >=1.5": {
+      "steps_tg": 0.04877,
+      "excess_per_step": 0.0948,
+      "runs_per_step": 0.02382,
+      "blocked_share": 0.05063,
+      "n": 237
+     },
+     "-0.5..0 | over the plate": {
+      "steps_tg": 2.223,
+      "excess_per_step": -0.001096,
+      "runs_per_step": -0.0002112,
+      "blocked_share": 0.01286,
+      "n": 10806
+     },
+     "-1..-0.5 | 0-0.5 ft off": {
+      "steps_tg": 0.7615,
+      "excess_per_step": 0.007835,
+      "runs_per_step": 0.001897,
+      "blocked_share": 0.3323,
+      "n": 3701
+     },
+     "-1..-0.5 | 0.5-1": {
+      "steps_tg": 0.3765,
+      "excess_per_step": 0.02252,
+      "runs_per_step": 0.004458,
+      "blocked_share": 0.3443,
+      "n": 1830
+     },
+     "-1..-0.5 | 1-1.5": {
+      "steps_tg": 0.1352,
+      "excess_per_step": 0.06142,
+      "runs_per_step": 0.01388,
+      "blocked_share": 0.344,
+      "n": 657
+     },
+     "-1..-0.5 | >=1.5": {
+      "steps_tg": 0.05082,
+      "excess_per_step": 0.1314,
+      "runs_per_step": 0.0268,
+      "blocked_share": 0.4453,
+      "n": 247
+     },
+     "-1..-0.5 | over the plate": {
+      "steps_tg": 1.913,
+      "excess_per_step": 0.001722,
+      "runs_per_step": 0.000364,
+      "blocked_share": 0.313,
+      "n": 9296
+     },
+     "-1.5..-1 | 0-0.5 ft off": {
+      "steps_tg": 0.3426,
+      "excess_per_step": 0.04023,
+      "runs_per_step": 0.009046,
+      "blocked_share": 0.9063,
+      "n": 1665
+     },
+     "-1.5..-1 | 0.5-1": {
+      "steps_tg": 0.2111,
+      "excess_per_step": 0.04789,
+      "runs_per_step": 0.0109,
+      "blocked_share": 0.8947,
+      "n": 1026
+     },
+     "-1.5..-1 | 1-1.5": {
+      "steps_tg": 0.08004,
+      "excess_per_step": 0.06819,
+      "runs_per_step": 0.01512,
+      "blocked_share": 0.8792,
+      "n": 389
+     },
+     "-1.5..-1 | >=1.5": {
+      "steps_tg": 0.03786,
+      "excess_per_step": 0.1339,
+      "runs_per_step": 0.036,
+      "blocked_share": 0.837,
+      "n": 184
+     },
+     "-1.5..-1 | over the plate": {
+      "steps_tg": 0.8068,
+      "excess_per_step": 0.03157,
+      "runs_per_step": 0.006903,
+      "blocked_share": 0.9059,
+      "n": 3921
+     },
+     "<-1.5 | 0-0.5 ft off": {
+      "steps_tg": 0.1979,
+      "excess_per_step": 0.1469,
+      "runs_per_step": 0.0344,
+      "blocked_share": 0.8347,
+      "n": 962
+     },
+     "<-1.5 | 0.5-1": {
+      "steps_tg": 0.1263,
+      "excess_per_step": 0.1901,
+      "runs_per_step": 0.04865,
+      "blocked_share": 0.8029,
+      "n": 614
+     },
+     "<-1.5 | 1-1.5": {
+      "steps_tg": 0.06481,
+      "excess_per_step": 0.2664,
+      "runs_per_step": 0.07509,
+      "blocked_share": 0.7175,
+      "n": 315
+     },
+     "<-1.5 | >=1.5": {
+      "steps_tg": 0.03292,
+      "excess_per_step": 0.3428,
+      "runs_per_step": 0.1075,
+      "blocked_share": 0.6438,
+      "n": 160
+     },
+     "<-1.5 | over the plate": {
+      "steps_tg": 0.3467,
+      "excess_per_step": 0.1163,
+      "runs_per_step": 0.03053,
+      "blocked_share": 0.8694,
+      "n": 1685
+     },
+     ">=0 (above sz_bot) | 0-0.5 ft off": {
+      "steps_tg": 4.286,
+      "excess_per_step": 0.003116,
+      "runs_per_step": 0.0007276,
+      "blocked_share": 0.0004321,
+      "n": 20829
+     },
+     ">=0 (above sz_bot) | 0.5-1": {
+      "steps_tg": 2.805,
+      "excess_per_step": 0.004804,
+      "runs_per_step": 0.001334,
+      "blocked_share": 0.0007335,
+      "n": 13634
+     },
+     ">=0 (above sz_bot) | 1-1.5": {
+      "steps_tg": 0.7695,
+      "excess_per_step": 0.02067,
+      "runs_per_step": 0.00541,
+      "blocked_share": 0.001872,
+      "n": 3740
+     },
+     ">=0 (above sz_bot) | >=1.5": {
+      "steps_tg": 0.1893,
+      "excess_per_step": 0.09857,
+      "runs_per_step": 0.0275,
+      "blocked_share": 0.005435,
+      "n": 920
+     },
+     ">=0 (above sz_bot) | over the plate": {
+      "steps_tg": 3.599,
+      "excess_per_step": 0.004172,
+      "runs_per_step": 0.0008988,
+      "blocked_share": 0.0003431,
+      "n": 17490
+     }
+    },
+    "noncore_by_blocked": {
+     "not_blocked": {
+      "steps_tg": 18.18,
+      "excess_per_step": 0.01743
+     },
+     "blocked": {
+      "steps_tg": 3.089,
+      "excess_per_step": -0.003788
+     }
+    },
+    "live_adv_events_tg": 1.035,
+    "between_pitch": {
+     "dead_steps": 55918,
+     "adv_rate": 0.001305,
+     "events_tg": 0.06072,
+     "every_runner_one_base_share": 0.863,
+     "runs_tg": 0.01356
+    },
+    "last_pitch": {
+     "walks_in_W": 158,
+     "walk_extra_rate_W": 0.06962,
+     "walk_extra_rate_outside": 0.01865,
+     "walk_excess_tg": 0.001657,
+     "k_reached_tg": 0.01091,
+     "k_reached_in_W_share": 0.1698
+    },
+    "wp_pb_estimate_tg": 0.1056,
+    "W_pitch_share": 0.009391,
+    "W_pitches_tg": 1.377,
+    "W_pitches_blocked_share": 0.3351,
+    "roe": {
+     "tg": 0.2078,
+     "on_bip_tg": 0.2078,
+     "no_spray": 0,
+     "by_fielder_kind": {
+      "RF": {
+       "LD": {
+        "ch": 8853,
+        "roe": 13,
+        "per_1000": 1.468
+       },
+       "FB": {
+        "ch": 11038,
+        "roe": 17,
+        "per_1000": 1.54
+       },
+       "PU": {
+        "ch": 325,
+        "roe": 3,
+        "per_1000": 9.231
+       }
+      },
+      "SS": {
+       "GB": {
+        "ch": 15781,
+        "roe": 312,
+        "per_1000": 19.77
+       },
+       "PU": {
+        "ch": 1243,
+        "roe": 4,
+        "per_1000": 3.218
+       },
+       "LD": {
+        "ch": 920,
+        "roe": 4,
+        "per_1000": 4.348
+       },
+       "FB": {
+        "ch": 55,
+        "roe": 0,
+        "per_1000": 0
+       }
+      },
+      "3B": {
+       "GB": {
+        "ch": 11198,
+        "roe": 265,
+        "per_1000": 23.66
+       },
+       "PU": {
+        "ch": 1666,
+        "roe": 4,
+        "per_1000": 2.401
+       },
+       "LD": {
+        "ch": 662,
+        "roe": 4,
+        "per_1000": 6.042
+       },
+       "FB": {
+        "ch": 77,
+        "roe": 1,
+        "per_1000": 12.99
+       }
+      },
+      "1B": {
+       "GB": {
+        "ch": 13297,
+        "roe": 174,
+        "per_1000": 13.09
+       },
+       "PU": {
+        "ch": 2349,
+        "roe": 2,
+        "per_1000": 0.8514
+       },
+       "FB": {
+        "ch": 63,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "LD": {
+        "ch": 737,
+        "roe": 3,
+        "per_1000": 4.071
+       }
+      },
+      "LF": {
+       "FB": {
+        "ch": 10275,
+        "roe": 17,
+        "per_1000": 1.655
+       },
+       "LD": {
+        "ch": 8729,
+        "roe": 11,
+        "per_1000": 1.26
+       },
+       "PU": {
+        "ch": 235,
+        "roe": 1,
+        "per_1000": 4.255
+       }
+      },
+      "CF": {
+       "FB": {
+        "ch": 11639,
+        "roe": 12,
+        "per_1000": 1.031
+       },
+       "LD": {
+        "ch": 8925,
+        "roe": 9,
+        "per_1000": 1.008
+       },
+       "PU": {
+        "ch": 404,
+        "roe": 1,
+        "per_1000": 2.475
+       }
+      },
+      "2B": {
+       "GB": {
+        "ch": 11970,
+        "roe": 134,
+        "per_1000": 11.19
+       },
+       "LD": {
+        "ch": 964,
+        "roe": 3,
+        "per_1000": 3.112
+       },
+       "PU": {
+        "ch": 1090,
+        "roe": 2,
+        "per_1000": 1.835
+       },
+       "FB": {
+        "ch": 73,
+        "roe": 1,
+        "per_1000": 13.7
+       }
+      },
+      "C": {
+       "PU": {
+        "ch": 1460,
+        "roe": 4,
+        "per_1000": 2.74
+       }
+      },
+      "P": {
+       "GB": {
+        "ch": 661,
+        "roe": 9,
+        "per_1000": 13.62
+       },
+       "LD": {
+        "ch": 80,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "PU": {
+        "ch": 46,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "FB": {
+        "ch": 27,
+        "roe": 0,
+        "per_1000": 0
+       }
+      },
+      "unk": {
+       "FB": {
+        "ch": 34,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "GB": {
+        "ch": 13,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "unk": {
+        "ch": 8,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "LD": {
+        "ch": 2,
+        "roe": 0,
+        "per_1000": 0
+       }
+      }
+     }
+    }
+   },
+   {
+    "year": 2026,
+    "games": 2429,
+    "team_games": 4858,
+    "pitches": 716792,
+    "steps": {
+     "runner_steps": 229595,
+     "live": 171420,
+     "dead": 57578,
+     "out_live": 531,
+     "out_dead": 66,
+     "odd_dropped": 4,
+     "gap_dropped": 0
+    },
+    "baseline": {
+     "core_adv_rate_mean": 0.0218,
+     "by_occ": [
+      {
+       "occ": 1,
+       "n": 31535,
+       "adv": 0.03326,
+       "rv": 0.00477
+      },
+      {
+       "occ": 2,
+       "n": 11155,
+       "adv": 0.009323,
+       "rv": 0.001792
+      },
+      {
+       "occ": 3,
+       "n": 10737,
+       "adv": 0.009034,
+       "rv": 0.002594
+      },
+      {
+       "occ": 4,
+       "n": 3127,
+       "adv": 0.0006396,
+       "rv": 0.0003505
+      },
+      {
+       "occ": 5,
+       "n": 4252,
+       "adv": 0.04939,
+       "rv": 0.008198
+      },
+      {
+       "occ": 6,
+       "n": 2607,
+       "adv": 0.0007672,
+       "rv": 0.0005631
+      },
+      {
+       "occ": 7,
+       "n": 3749,
+       "adv": 0,
+       "rv": 0
+      }
+     ]
+    },
+    "live": {
+     "W_steps_tg": 0.662,
+     "W_excess_events_tg": 0.09221,
+     "W_excess_runs_tg": 0.02392,
+     "W_excess_per_step": 0.1393,
+     "W_runs_per_excess_event": 0.2594,
+     "noncore_excess_events_tg": 0.2643,
+     "noncore_excess_runs_tg": 0.06373,
+     "pb_like_share_of_W_excess": 0.007067,
+     "W_steps_blocked_share": 0.7674,
+     "by": {
+      "type": {
+       "SL": {
+        "n": 865,
+        "excess": 131.7,
+        "per_step": 0.1523
+       },
+       "CH": {
+        "n": 524,
+        "excess": 102.5,
+        "per_step": 0.1956
+       },
+       "CU": {
+        "n": 757,
+        "excess": 84.01,
+        "per_step": 0.111
+       },
+       "ST": {
+        "n": 503,
+        "excess": 53.97,
+        "per_step": 0.1073
+       },
+       "FS": {
+        "n": 303,
+        "excess": 39.38,
+        "per_step": 0.13
+       },
+       "FF": {
+        "n": 93,
+        "excess": 16.06,
+        "per_step": 0.1727
+       },
+       "SI": {
+        "n": 63,
+        "excess": 10.63,
+        "per_step": 0.1688
+       },
+       "FC": {
+        "n": 93,
+        "excess": 10.06,
+        "per_step": 0.1082
+       },
+       "oth": {
+        "n": 15,
+        "excess": -0.3933,
+        "per_step": -0.02622
+       }
+      },
+      "count": {
+       "1-2": {
+        "n": 672,
+        "excess": 98.98,
+        "per_step": 0.1473
+       },
+       "0-0": {
+        "n": 557,
+        "excess": 79.01,
+        "per_step": 0.1419
+       },
+       "0-2": {
+        "n": 608,
+        "excess": 76.74,
+        "per_step": 0.1262
+       },
+       "0-1": {
+        "n": 486,
+        "excess": 72.01,
+        "per_step": 0.1482
+       },
+       "2-2": {
+        "n": 340,
+        "excess": 42.75,
+        "per_step": 0.1257
+       },
+       "1-1": {
+        "n": 236,
+        "excess": 39.35,
+        "per_step": 0.1667
+       },
+       "1-0": {
+        "n": 183,
+        "excess": 20.59,
+        "per_step": 0.1125
+       },
+       "2-1": {
+        "n": 90,
+        "excess": 11.3,
+        "per_step": 0.1255
+       },
+       "2-0": {
+        "n": 43,
+        "excess": 6.247,
+        "per_step": 0.1453
+       },
+       "3-1": {
+        "n": 1,
+        "excess": 0.9667,
+        "per_step": 0.9667
+       }
+      },
+      "depth_below_sz_bot": {
+       "<-1.5": {
+        "n": 2655,
+        "excess": 381.7,
+        "per_step": 0.1438
+       },
+       "-1.5..-1": {
+        "n": 290,
+        "excess": 37.25,
+        "per_step": 0.1285
+       },
+       "-1..-0.5": {
+        "n": 86,
+        "excess": 12.49,
+        "per_step": 0.1453
+       },
+       ">=0 (above sz_bot)": {
+        "n": 122,
+        "excess": 8.55,
+        "per_step": 0.07008
+       },
+       "-0.5..0": {
+        "n": 63,
+        "excess": 7.897,
+        "per_step": 0.1254
+       }
+      },
+      "how_far_wide": {
+       "over the plate": {
+        "n": 1079,
+        "excess": 120.7,
+        "per_step": 0.1119
+       },
+       "0-0.5 ft off": {
+        "n": 696,
+        "excess": 111.8,
+        "per_step": 0.1606
+       },
+       "0.5-1": {
+        "n": 556,
+        "excess": 84.16,
+        "per_step": 0.1514
+       },
+       ">=1.5": {
+        "n": 410,
+        "excess": 70.53,
+        "per_step": 0.172
+       },
+       "1-1.5": {
+        "n": 475,
+        "excess": 60.77,
+        "per_step": 0.1279
+       }
+      }
+     },
+     "patterns": [
+      {
+       "pattern": "1-2",
+       "excess": 205,
+       "share": 0.4576
+      },
+      {
+       "pattern": "2-3",
+       "excess": 82.13,
+       "share": 0.1834
+      },
+      {
+       "pattern": "1-2,2-3",
+       "excess": 76.29,
+       "share": 0.1703
+      },
+      {
+       "pattern": "1-2,3-H",
+       "excess": 27.42,
+       "share": 0.06121
+      },
+      {
+       "pattern": "3-H",
+       "excess": 19.88,
+       "share": 0.04439
+      },
+      {
+       "pattern": "1-2,2-3,3-H",
+       "excess": 19,
+       "share": 0.04242
+      },
+      {
+       "pattern": "2-3,3-H",
+       "excess": 9.935,
+       "share": 0.02218
+      },
+      {
+       "pattern": "1-3",
+       "excess": 4.748,
+       "share": 0.0106
+      },
+      {
+       "pattern": "2-H",
+       "excess": 2.655,
+       "share": 0.005928
+      },
+      {
+       "pattern": "1-3,3-H",
+       "excess": 1.419,
+       "share": 0.003167
+      }
+     ]
+    },
+    "steal_core_two_bases_tg": 0.0175,
+    "grid_noncore": {
+     "-0.5..0 | 0-0.5 ft off": {
+      "steps_tg": 1.14,
+      "excess_per_step": -0.004315,
+      "runs_per_step": -0.0009461,
+      "blocked_share": 0.006501,
+      "n": 5538
+     },
+     "-0.5..0 | 0.5-1": {
+      "steps_tg": 0.5737,
+      "excess_per_step": 0.0006361,
+      "runs_per_step": 0.00009843,
+      "blocked_share": 0.01363,
+      "n": 2787
+     },
+     "-0.5..0 | 1-1.5": {
+      "steps_tg": 0.1789,
+      "excess_per_step": 0.02777,
+      "runs_per_step": 0.008338,
+      "blocked_share": 0.01956,
+      "n": 869
+     },
+     "-0.5..0 | >=1.5": {
+      "steps_tg": 0.05126,
+      "excess_per_step": 0.108,
+      "runs_per_step": 0.02492,
+      "blocked_share": 0.03213,
+      "n": 249
+     },
+     "-0.5..0 | over the plate": {
+      "steps_tg": 2.354,
+      "excess_per_step": -0.001548,
+      "runs_per_step": -0.0002482,
+      "blocked_share": 0.005596,
+      "n": 11436
+     },
+     "-1..-0.5 | 0-0.5 ft off": {
+      "steps_tg": 0.8285,
+      "excess_per_step": 0.004535,
+      "runs_per_step": 0.0004717,
+      "blocked_share": 0.1739,
+      "n": 4025
+     },
+     "-1..-0.5 | 0.5-1": {
+      "steps_tg": 0.4117,
+      "excess_per_step": 0.01083,
+      "runs_per_step": 0.002748,
+      "blocked_share": 0.222,
+      "n": 2000
+     },
+     "-1..-0.5 | 1-1.5": {
+      "steps_tg": 0.1394,
+      "excess_per_step": 0.05088,
+      "runs_per_step": 0.008254,
+      "blocked_share": 0.192,
+      "n": 677
+     },
+     "-1..-0.5 | >=1.5": {
+      "steps_tg": 0.0527,
+      "excess_per_step": 0.1264,
+      "runs_per_step": 0.046,
+      "blocked_share": 0.2305,
+      "n": 256
+     },
+     "-1..-0.5 | over the plate": {
+      "steps_tg": 2.116,
+      "excess_per_step": -0.00029,
+      "runs_per_step": -0.0000902,
+      "blocked_share": 0.1699,
+      "n": 10281
+     },
+     "-1.5..-1 | 0-0.5 ft off": {
+      "steps_tg": 0.4275,
+      "excess_per_step": 0.03096,
+      "runs_per_step": 0.007537,
+      "blocked_share": 0.8936,
+      "n": 2077
+     },
+     "-1.5..-1 | 0.5-1": {
+      "steps_tg": 0.2408,
+      "excess_per_step": 0.04713,
+      "runs_per_step": 0.009381,
+      "blocked_share": 0.8769,
+      "n": 1170
+     },
+     "-1.5..-1 | 1-1.5": {
+      "steps_tg": 0.08687,
+      "excess_per_step": 0.07758,
+      "runs_per_step": 0.0126,
+      "blocked_share": 0.8483,
+      "n": 422
+     },
+     "-1.5..-1 | >=1.5": {
+      "steps_tg": 0.04055,
+      "excess_per_step": 0.1672,
+      "runs_per_step": 0.05076,
+      "blocked_share": 0.7563,
+      "n": 197
+     },
+     "-1.5..-1 | over the plate": {
+      "steps_tg": 0.9271,
+      "excess_per_step": 0.01534,
+      "runs_per_step": 0.003292,
+      "blocked_share": 0.8903,
+      "n": 4504
+     },
+     "<-1.5 | 0-0.5 ft off": {
+      "steps_tg": 0.24,
+      "excess_per_step": 0.1366,
+      "runs_per_step": 0.02903,
+      "blocked_share": 0.8482,
+      "n": 1166
+     },
+     "<-1.5 | 0.5-1": {
+      "steps_tg": 0.1682,
+      "excess_per_step": 0.1546,
+      "runs_per_step": 0.04829,
+      "blocked_share": 0.8262,
+      "n": 817
+     },
+     "<-1.5 | 1-1.5": {
+      "steps_tg": 0.08893,
+      "excess_per_step": 0.1657,
+      "runs_per_step": 0.03514,
+      "blocked_share": 0.7963,
+      "n": 432
+     },
+     "<-1.5 | >=1.5": {
+      "steps_tg": 0.04652,
+      "excess_per_step": 0.3005,
+      "runs_per_step": 0.08801,
+      "blocked_share": 0.6549,
+      "n": 226
+     },
+     "<-1.5 | over the plate": {
+      "steps_tg": 0.4506,
+      "excess_per_step": 0.1011,
+      "runs_per_step": 0.02328,
+      "blocked_share": 0.8794,
+      "n": 2189
+     },
+     ">=0 (above sz_bot) | 0-0.5 ft off": {
+      "steps_tg": 4.068,
+      "excess_per_step": 0.0002645,
+      "runs_per_step": -0.00005619,
+      "blocked_share": 0.0005061,
+      "n": 19760
+     },
+     ">=0 (above sz_bot) | 0.5-1": {
+      "steps_tg": 2.621,
+      "excess_per_step": 0.004488,
+      "runs_per_step": 0.001286,
+      "blocked_share": 0.0005498,
+      "n": 12731
+     },
+     ">=0 (above sz_bot) | 1-1.5": {
+      "steps_tg": 0.7192,
+      "excess_per_step": 0.0219,
+      "runs_per_step": 0.004733,
+      "blocked_share": 0.002862,
+      "n": 3494
+     },
+     ">=0 (above sz_bot) | >=1.5": {
+      "steps_tg": 0.182,
+      "excess_per_step": 0.1023,
+      "runs_per_step": 0.02451,
+      "blocked_share": 0.002262,
+      "n": 884
+     },
+     ">=0 (above sz_bot) | over the plate": {
+      "steps_tg": 3.308,
+      "excess_per_step": 0.002434,
+      "runs_per_step": 0.000657,
+      "blocked_share": 0.0003733,
+      "n": 16071
+     }
+    },
+    "noncore_by_blocked": {
+     "not_blocked": {
+      "steps_tg": 18.42,
+      "excess_per_step": 0.01557
+     },
+     "blocked": {
+      "steps_tg": 3.038,
+      "excess_per_step": -0.007414
+     }
+    },
+    "live_adv_events_tg": 1.013,
+    "between_pitch": {
+     "dead_steps": 57578,
+     "adv_rate": 0.001303,
+     "events_tg": 0.06156,
+     "every_runner_one_base_share": 0.8267,
+     "runs_tg": 0.01393
+    },
+    "last_pitch": {
+     "walks_in_W": 196,
+     "walk_extra_rate_W": 0.05612,
+     "walk_extra_rate_outside": 0.01881,
+     "walk_excess_tg": 0.001505,
+     "k_reached_tg": 0.01029,
+     "k_reached_in_W_share": 0.22
+    },
+    "wp_pb_estimate_tg": 0.104,
+    "W_pitch_share": 0.01116,
+    "W_pitches_tg": 1.646,
+    "W_pitches_blocked_share": 0.3503,
+    "roe": {
+     "tg": 0.2143,
+     "on_bip_tg": 0.2143,
+     "no_spray": 0,
+     "by_fielder_kind": {
+      "SS": {
+       "PU": {
+        "ch": 1309,
+        "roe": 4,
+        "per_1000": 3.056
+       },
+       "GB": {
+        "ch": 15150,
+        "roe": 315,
+        "per_1000": 20.79
+       },
+       "LD": {
+        "ch": 911,
+        "roe": 1,
+        "per_1000": 1.098
+       },
+       "FB": {
+        "ch": 50,
+        "roe": 0,
+        "per_1000": 0
+       }
+      },
+      "RF": {
+       "LD": {
+        "ch": 8826,
+        "roe": 6,
+        "per_1000": 0.6798
+       },
+       "FB": {
+        "ch": 10907,
+        "roe": 14,
+        "per_1000": 1.284
+       },
+       "PU": {
+        "ch": 315,
+        "roe": 2,
+        "per_1000": 6.349
+       }
+      },
+      "2B": {
+       "GB": {
+        "ch": 12446,
+        "roe": 139,
+        "per_1000": 11.17
+       },
+       "LD": {
+        "ch": 932,
+        "roe": 1,
+        "per_1000": 1.073
+       },
+       "PU": {
+        "ch": 1114,
+        "roe": 1,
+        "per_1000": 0.8977
+       },
+       "FB": {
+        "ch": 48,
+        "roe": 0,
+        "per_1000": 0
+       }
+      },
+      "1B": {
+       "PU": {
+        "ch": 2258,
+        "roe": 1,
+        "per_1000": 0.4429
+       },
+       "GB": {
+        "ch": 14149,
+        "roe": 185,
+        "per_1000": 13.08
+       },
+       "LD": {
+        "ch": 751,
+        "roe": 1,
+        "per_1000": 1.332
+       },
+       "FB": {
+        "ch": 62,
+        "roe": 0,
+        "per_1000": 0
+       }
+      },
+      "LF": {
+       "FB": {
+        "ch": 10513,
+        "roe": 19,
+        "per_1000": 1.807
+       },
+       "LD": {
+        "ch": 8384,
+        "roe": 12,
+        "per_1000": 1.431
+       },
+       "PU": {
+        "ch": 258,
+        "roe": 3,
+        "per_1000": 11.63
+       }
+      },
+      "CF": {
+       "LD": {
+        "ch": 8881,
+        "roe": 7,
+        "per_1000": 0.7882
+       },
+       "FB": {
+        "ch": 11575,
+        "roe": 17,
+        "per_1000": 1.469
+       },
+       "PU": {
+        "ch": 392,
+        "roe": 2,
+        "per_1000": 5.102
+       }
+      },
+      "3B": {
+       "GB": {
+        "ch": 10388,
+        "roe": 283,
+        "per_1000": 27.24
+       },
+       "PU": {
+        "ch": 1840,
+        "roe": 2,
+        "per_1000": 1.087
+       },
+       "LD": {
+        "ch": 637,
+        "roe": 2,
+        "per_1000": 3.14
+       },
+       "FB": {
+        "ch": 72,
+        "roe": 0,
+        "per_1000": 0
+       }
+      },
+      "C": {
+       "PU": {
+        "ch": 1592,
+        "roe": 6,
+        "per_1000": 3.769
+       }
+      },
+      "P": {
+       "GB": {
+        "ch": 656,
+        "roe": 16,
+        "per_1000": 24.39
+       },
+       "PU": {
+        "ch": 51,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "LD": {
+        "ch": 58,
+        "roe": 2,
+        "per_1000": 34.48
+       },
+       "FB": {
+        "ch": 24,
+        "roe": 0,
+        "per_1000": 0
+       }
+      },
+      "unk": {
+       "FB": {
+        "ch": 48,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "GB": {
+        "ch": 10,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "unk": {
+        "ch": 6,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "LD": {
+        "ch": 6,
+        "roe": 0,
+        "per_1000": 0
+       },
+       "PU": {
+        "ch": 1,
+        "roe": 0,
+        "per_1000": 0
+       }
+      }
+     }
+    }
+   }
+  ],
+  "W_cells": [
+   "x -3.0, z 2.0",
+   "x -2.5, z -0.5",
+   "x -2.5, z 0.0",
+   "x -2.0, z -0.5",
+   "x -1.5, z -1.0",
+   "x -1.0, z -1.0",
+   "x -0.5, z -1.0",
+   "x 0.0, z -1.0",
+   "x 0.0, z -0.5",
+   "x 0.5, z <-1",
+   "x 0.5, z -1.0",
+   "x 0.5, z -0.5",
+   "x 1.0, z <-1",
+   "x 1.0, z -1.0",
+   "x 1.0, z -0.5",
+   "x 1.0, z 5.0",
+   "x 1.5, z -1.0",
+   "x 1.5, z -0.5",
+   "x 1.5, z 4.5",
+   "x 2.0, z -0.5",
+   "x 2.0, z 0.0",
+   "x 2.5, z -0.5",
+   "x 2.5, z 0.0",
+   "x 2.5, z 0.5",
+   "x 2.5, z 1.0"
+  ],
+  "W_table_2025": [
+   {
+    "cell": "x 2.5, z -0.5",
+    "n": 30,
+    "excess_per_step": 0.4152
+   },
+   {
+    "cell": "x 1.0, z <-1",
+    "n": 41,
+    "excess_per_step": 0.3721
+   },
+   {
+    "cell": "x -2.5, z -0.5",
+    "n": 36,
+    "excess_per_step": 0.3138
+   },
+   {
+    "cell": "x -1.0, z -1.0",
+    "n": 59,
+    "excess_per_step": 0.2887
+   },
+   {
+    "cell": "x 1.0, z -1.0",
+    "n": 101,
+    "excess_per_step": 0.2874
+   },
+   {
+    "cell": "x 0.5, z -1.0",
+    "n": 95,
+    "excess_per_step": 0.2741
+   },
+   {
+    "cell": "x 1.5, z -1.0",
+    "n": 59,
+    "excess_per_step": 0.2696
+   },
+   {
+    "cell": "x -1.5, z -1.0",
+    "n": 47,
+    "excess_per_step": 0.2362
+   },
+   {
+    "cell": "x 0.0, z -1.0",
+    "n": 87,
+    "excess_per_step": 0.2226
+   },
+   {
+    "cell": "x 2.0, z -0.5",
+    "n": 87,
+    "excess_per_step": 0.2118
+   },
+   {
+    "cell": "x 1.5, z -0.5",
+    "n": 184,
+    "excess_per_step": 0.1921
+   },
+   {
+    "cell": "x 0.5, z <-1",
+    "n": 45,
+    "excess_per_step": 0.1838
+   },
+   {
+    "cell": "x -2.0, z -0.5",
+    "n": 90,
+    "excess_per_step": 0.1604
+   },
+   {
+    "cell": "x 1.0, z -0.5",
+    "n": 308,
+    "excess_per_step": 0.148
+   },
+   {
+    "cell": "x 2.5, z 0.0",
+    "n": 61,
+    "excess_per_step": 0.1453
+   },
+   {
+    "cell": "x -3.0, z 2.0",
+    "n": 36,
+    "excess_per_step": 0.1419
+   },
+   {
+    "cell": "x 2.5, z 1.0",
+    "n": 78,
+    "excess_per_step": 0.1345
+   },
+   {
+    "cell": "x 2.5, z 0.5",
+    "n": 92,
+    "excess_per_step": 0.1336
+   },
+   {
+    "cell": "x 1.0, z 5.0",
+    "n": 33,
+    "excess_per_step": 0.1317
+   },
+   {
+    "cell": "x 0.5, z -0.5",
+    "n": 402,
+    "excess_per_step": 0.1283
+   },
+   {
+    "cell": "x 0.0, z -0.5",
+    "n": 320,
+    "excess_per_step": 0.1218
+   },
+   {
+    "cell": "x 1.5, z 4.5",
+    "n": 35,
+    "excess_per_step": 0.1184
+   },
+   {
+    "cell": "x 2.0, z 0.0",
+    "n": 181,
+    "excess_per_step": 0.1179
+   },
+   {
+    "cell": "x -2.5, z 0.0",
+    "n": 66,
+    "excess_per_step": 0.1152
+   },
+   {
+    "cell": "x -0.5, z -1.0",
+    "n": 69,
+    "excess_per_step": 0.111
+   },
+   {
+    "cell": "x -2.5, z 4.5",
+    "n": 49,
+    "excess_per_step": 0.1001
+   },
+   {
+    "cell": "x -1.0, z -0.5",
+    "n": 210,
+    "excess_per_step": 0.09412
+   },
+   {
+    "cell": "x -2.0, z 0.0",
+    "n": 170,
+    "excess_per_step": 0.08924
+   },
+   {
+    "cell": "x 2.0, z 0.5",
+    "n": 304,
+    "excess_per_step": 0.08651
+   },
+   {
+    "cell": "x -0.5, z -0.5",
+    "n": 246,
+    "excess_per_step": 0.0861
+   },
+   {
+    "cell": "x -1.5, z -0.5",
+    "n": 122,
+    "excess_per_step": 0.07641
+   },
+   {
+    "cell": "x 2.5, z 2.0",
+    "n": 43,
+    "excess_per_step": 0.07303
+   },
+   {
+    "cell": "x 1.5, z 0.0",
+    "n": 464,
+    "excess_per_step": 0.06839
+   },
+   {
+    "cell": "x 0.5, z 0.0",
+    "n": 1053,
+    "excess_per_step": 0.06248
+   },
+   {
+    "cell": "x -1.5, z 0.0",
+    "n": 350,
+    "excess_per_step": 0.06169
+   },
+   {
+    "cell": "x -2.5, z 0.5",
+    "n": 112,
+    "excess_per_step": 0.06011
+   },
+   {
+    "cell": "x 2.0, z 2.0",
+    "n": 280,
+    "excess_per_step": 0.05858
+   },
+   {
+    "cell": "x -1.5, z 5.0",
+    "n": 91,
+    "excess_per_step": 0.0545
+   },
+   {
+    "cell": "x 2.0, z 1.0",
+    "n": 378,
+    "excess_per_step": 0.04979
+   },
+   {
+    "cell": "x 2.0, z 3.5",
+    "n": 70,
+    "excess_per_step": 0.04885
+   }
+  ],
+  "catcher": {
+   "excess_events": {
+    "split_half": null,
+    "year_to_year": null,
+    "stable": false
+   },
+   "excess_events_pitcher_adj": {
+    "split_half": null,
+    "year_to_year": null,
+    "stable": false
+   },
+   "excess_runs_pitcher_adj": {
+    "split_half": null,
+    "year_to_year": null,
+    "stable": false
+   },
+   "blocked_share": {
+    "split_half": null,
+    "year_to_year": null,
+    "stable": false
+   },
+   "size_per10_tg": null,
+   "size_per10_tg_ci": null,
+   "links": {
+    "excess_vs_framing": null,
+    "excess_vs_pop": null,
+    "excess_vs_arm": null,
+    "blocked_vs_framing": null,
+    "blocked_vs_pop": null,
+    "blocked_vs_arm": null,
+    "excess_vs_blocked": null
+   },
+   "rule": "league-wide blocking (catcher excess not stable or under 0.025 per +10)"
+  },
+  "pitcher": {
+   "W_share": {
+    "split_half": {
+     "n": 1140,
+     "r": 0.699,
+     "r_ci": [
+      0.6595,
+      0.7335
+     ],
+     "sb": 0.8228,
+     "sb_ci": [
+      0.7948,
+      0.8462
+     ],
+     "obs_sd": 0.007559,
+     "true_sd": 0.006238,
+     "true_sd_ci": [
+      0.005765,
+      0.006686
+     ]
+    },
+    "year_to_year": {
+     "n": 566,
+     "r": 0.696,
+     "r_ci": [
+      0.6306,
+      0.7452
+     ]
+    },
+    "stable": true
+   },
+   "excess_events_catcher_adj": {
+    "split_half": null,
+    "year_to_year": null,
+    "stable": false
+   },
+   "excess_runs_catcher_adj": {
+    "split_half": null,
+    "year_to_year": null,
+    "stable": false
+   },
+   "size_per10_tg": {
+    "W_share": 0.01144,
+    "excess": null
+   }
+  },
+  "pitcher_links": {
+   "seasons": 1292,
+   "W_share_vs_BB": {
+    "n": 1292,
+    "r": 0.268,
+    "ci": [
+     0.2053,
+     0.3231
+    ]
+   },
+   "W_share_vs_zone": {
+    "n": 1292,
+    "r": -0.3929,
+    "ci": [
+     -0.4393,
+     -0.3479
+    ]
+   },
+   "W_share_by_BB_thirds": [
+    {
+     "n": 430,
+     "key_range": [
+      0.01111,
+      0.06977
+     ],
+     "value": 0.008309
+    },
+    {
+     "n": 431,
+     "key_range": [
+      0.06977,
+      0.0916
+     ],
+     "value": 0.009944
+    },
+    {
+     "n": 431,
+     "key_range": [
+      0.09184,
+      0.2069
+     ],
+     "value": 0.01262
+    }
+   ],
+   "excess_per_W_step_by_BB_thirds": [
+    {
+     "n": 402,
+     "key_range": [
+      0.01111,
+      0.07018
+     ],
+     "value": 0.1583
+    },
+    {
+     "n": 402,
+     "key_range": [
+      0.07018,
+      0.09205
+     ],
+     "value": 0.1399
+    },
+    {
+     "n": 402,
+     "key_range": [
+      0.09213,
+      0.2069
+     ],
+     "value": 0.1572
+    }
+   ]
+  },
+  "W_steps_with_runners_tg": 0.5917,
+  "pitches_tg": 146.9,
+  "runs_per_W_pitch_excess": 0.01523
+ },
+ "bref": [
+  {
+   "year": 2026,
+   "E": 0.44,
+   "WP": 0.29,
+   "PB": 0.05,
+   "SB": 0.68,
+   "CS": 0.2,
+   "PO": 0.08,
+   "RG": 4.48
+  },
+  {
+   "year": 2025,
+   "E": 0.42,
+   "WP": 0.29,
+   "PB": 0.05,
+   "SB": 0.71,
+   "CS": 0.2,
+   "PO": 0.08,
+   "RG": 4.45
+  },
+  {
+   "year": 2024,
+   "E": 0.45,
+   "WP": 0.3,
+   "PB": 0.05,
+   "SB": 0.74,
+   "CS": 0.2,
+   "PO": 0.07,
+   "RG": 4.39
+  },
+  {
+   "year": 2023,
+   "E": 0.44,
+   "WP": 0.33,
+   "PB": 0.05,
+   "SB": 0.72,
+   "CS": 0.18,
+   "PO": 0.07,
+   "RG": 4.62
+  },
+  {
+   "year": 2022,
+   "E": 0.45,
+   "WP": 0.33,
+   "PB": 0.05,
+   "SB": 0.51,
+   "CS": 0.17,
+   "PO": 0.06,
+   "RG": 4.28
+  },
+  {
+   "year": 2021,
+   "E": 0.46,
+   "WP": 0.38,
+   "PB": 0.07,
+   "SB": 0.46,
+   "CS": 0.15,
+   "PO": 0.06,
+   "RG": 4.53
+  },
+  {
+   "year": 2020,
+   "E": 0.51,
+   "WP": 0.38,
+   "PB": 0.08,
+   "SB": 0.49,
+   "CS": 0.16,
+   "PO": 0.07,
+   "RG": 4.65
+  },
+  {
+   "year": 2019,
+   "E": 0.5,
+   "WP": 0.37,
+   "PB": 0.07,
+   "SB": 0.47,
+   "CS": 0.17,
+   "PO": 0.07,
+   "RG": 4.83
+  },
+  {
+   "year": 2018,
+   "E": 0.48,
+   "WP": 0.38,
+   "PB": 0.08,
+   "SB": 0.51,
+   "CS": 0.2,
+   "PO": 0.07,
+   "RG": 4.45
+  },
+  {
+   "year": 2017,
+   "E": 0.49,
+   "WP": 0.37,
+   "PB": 0.08,
+   "SB": 0.52,
+   "CS": 0.19,
+   "PO": 0.07,
+   "RG": 4.65
+  },
+  {
+   "year": 2016,
+   "E": 0.49,
+   "WP": 0.37,
+   "PB": 0.08,
+   "SB": 0.52,
+   "CS": 0.21,
+   "PO": 0.07,
+   "RG": 4.48
+  },
+  {
+   "year": 2015,
+   "E": 0.49,
+   "WP": 0.36,
+   "PB": 0.07,
+   "SB": 0.52,
+   "CS": 0.22,
+   "PO": 0.08,
+   "RG": 4.25
+  },
+  {
+   "year": 2014,
+   "E": 0.5,
+   "WP": 0.35,
+   "PB": 0.07,
+   "SB": 0.57,
+   "CS": 0.21,
+   "PO": 0.08,
+   "RG": 4.07
+  },
+  {
+   "year": 2013,
+   "E": 0.48,
+   "WP": 0.36,
+   "PB": 0.07,
+   "SB": 0.55,
+   "CS": 0.21,
+   "PO": 0.07,
+   "RG": 4.17
+  },
+  {
+   "year": 2012,
+   "E": 0.53,
+   "WP": 0.32,
+   "PB": 0.08,
+   "SB": 0.66,
+   "CS": 0.23,
+   "PO": 0.09,
+   "RG": 4.32
+  },
+  {
+   "year": 2011,
+   "E": 0.53,
+   "WP": 0.32,
+   "PB": 0.07,
+   "SB": 0.67,
+   "CS": 0.26,
+   "PO": 0.09,
+   "RG": 4.28
+  },
+  {
+   "year": 2010,
+   "E": 0.53,
+   "WP": 0.34,
+   "PB": 0.06,
+   "SB": 0.61,
+   "CS": 0.23,
+   "PO": 0.08,
+   "RG": 4.38
+  },
+  {
+   "year": 2009,
+   "E": 0.5,
+   "WP": 0.33,
+   "PB": 0.06,
+   "SB": 0.61,
+   "CS": 0.23,
+   "PO": 0.08,
+   "RG": 4.61
+  },
+  {
+   "year": 2008,
+   "E": 0.51,
+   "WP": 0.32,
+   "PB": 0.06,
+   "SB": 0.58,
+   "CS": 0.21,
+   "PO": 0.07,
+   "RG": 4.65
+  },
+  {
+   "year": 2007,
+   "E": 0.51,
+   "WP": 0.31,
+   "PB": 0.07,
+   "SB": 0.6,
+   "CS": 0.21,
+   "PO": 0.07,
+   "RG": 4.8
+  },
+  {
+   "year": 2006,
+   "E": 0.53,
+   "WP": 0.31,
+   "PB": 0.07,
+   "SB": 0.57,
+   "CS": 0.23,
+   "PO": 0.07,
+   "RG": 4.86
+  },
+  {
+   "year": 2005,
+   "E": 0.53,
+   "WP": 0.3,
+   "PB": 0.06,
+   "SB": 0.53,
+   "CS": 0.22,
+   "PO": 0.08,
+   "RG": 4.59
+  },
+  {
+   "year": 2004,
+   "E": 0.65,
+   "WP": 0.3,
+   "PB": 0.07,
+   "SB": 0.53,
+   "CS": 0.23,
+   "PO": 0.07,
+   "RG": 4.81
+  },
+  {
+   "year": 2003,
+   "E": 0.65,
+   "WP": 0.32,
+   "PB": 0.07,
+   "SB": 0.53,
+   "CS": 0.23,
+   "PO": 0.08,
+   "RG": 4.73
+  },
+  {
+   "year": 2002,
+   "E": 0.66,
+   "WP": 0.31,
+   "PB": 0.08,
+   "SB": 0.57,
+   "CS": 0.26,
+   "PO": 0.08,
+   "RG": 4.62
+  },
+  {
+   "year": 2001,
+   "E": 0.69,
+   "WP": 0.31,
+   "PB": 0.07,
+   "SB": 0.64,
+   "CS": 0.29,
+   "PO": 0.09,
+   "RG": 4.78
+  },
+  {
+   "year": 2000,
+   "E": 0.71,
+   "WP": 0.31,
+   "PB": 0.07,
+   "SB": 0.6,
+   "CS": 0.27,
+   "PO": 0.08,
+   "RG": 5.14
+  }
+ ],
+ "bref_baserun": [
+  {
+   "year": 2024,
+   "ROE": 1127,
+   "bases_taken": 4103,
+   "POCS": 160,
+   "pickoffs": 358
+  },
+  {
+   "year": 2025,
+   "ROE": 1018,
+   "bases_taken": 4142,
+   "POCS": 168,
+   "pickoffs": 379
+  },
+  {
+   "year": 2026,
+   "ROE": 1048,
+   "bases_taken": 4088,
+   "POCS": 155,
+   "pickoffs": 386
+  }
+ ],
+ "mlb_W1": {
+  "league": [
+   {
+    "year": 2024,
+    "live": {
+     "W_steps_tg": 3.385,
+     "W_excess_events_tg": 0.2029,
+     "W_excess_runs_tg": 0.04806,
+     "W_excess_per_step": 0.05995,
+     "pb_like_share_of_W_excess": 0.02446,
+     "W_steps_blocked_share": 0.5771,
+     "by": {
+      "type": {
+       "SL": {
+        "n": 4373,
+        "excess": 237.3,
+        "per_step": 0.05427
+       },
+       "CU": {
+        "n": 2718,
+        "excess": 206.1,
+        "per_step": 0.07585
+       },
+       "CH": {
+        "n": 2458,
+        "excess": 167.9,
+        "per_step": 0.06829
+       },
+       "ST": {
+        "n": 2001,
+        "excess": 89.23,
+        "per_step": 0.04459
+       },
+       "FF": {
+        "n": 1873,
+        "excess": 86.29,
+        "per_step": 0.04607
+       },
+       "FS": {
+        "n": 1011,
+        "excess": 83.95,
+        "per_step": 0.08303
+       },
+       "SI": {
+        "n": 908,
+        "excess": 62.15,
+        "per_step": 0.06845
+       },
+       "FC": {
+        "n": 1004,
+        "excess": 48.01,
+        "per_step": 0.04782
+       },
+       "oth": {
+        "n": 96,
+        "excess": 4.784,
+        "per_step": 0.04984
+       }
+      },
+      "count": {
+       "0-0": {
+        "n": 3541,
+        "excess": 200.4,
+        "per_step": 0.0566
+       },
+       "1-2": {
+        "n": 2698,
+        "excess": 179.9,
+        "per_step": 0.06667
+       },
+       "0-2": {
+        "n": 2370,
+        "excess": 146.2,
+        "per_step": 0.06169
+       },
+       "0-1": {
+        "n": 2610,
+        "excess": 136.6,
+        "per_step": 0.05235
+       },
+       "2-2": {
+        "n": 1489,
+        "excess": 105.3,
+        "per_step": 0.07071
+       },
+       "1-1": {
+        "n": 1619,
+        "excess": 80.14,
+        "per_step": 0.0495
+       },
+       "1-0": {
+        "n": 1182,
+        "excess": 76.1,
+        "per_step": 0.06438
+       },
+       "2-1": {
+        "n": 613,
+        "excess": 38.61,
+        "per_step": 0.06298
+       },
+       "2-0": {
+        "n": 307,
+        "excess": 21.7,
+        "per_step": 0.07069
+       },
+       "3-1": {
+        "n": 13,
+        "excess": 0.8268,
+        "per_step": 0.0636
+       }
+      },
+      "depth_below_sz_bot": {
+       "<-1.5": {
+        "n": 3432,
+        "excess": 488.9,
+        "per_step": 0.1424
+       },
+       "-1.5..-1": {
+        "n": 5642,
+        "excess": 293.6,
+        "per_step": 0.05204
+       },
+       "-1..-0.5": {
+        "n": 3287,
+        "excess": 99.1,
+        "per_step": 0.03015
+       },
+       ">=0 (above sz_bot)": {
+        "n": 3323,
+        "excess": 84.94,
+        "per_step": 0.02556
+       },
+       "-0.5..0": {
+        "n": 758,
+        "excess": 19.24,
+        "per_step": 0.02538
+       }
+      },
+      "how_far_wide": {
+       "over the plate": {
+        "n": 4659,
+        "excess": 338.5,
+        "per_step": 0.07266
+       },
+       "0.5-1": {
+        "n": 3897,
+        "excess": 218.2,
+        "per_step": 0.056
+       },
+       "0-0.5 ft off": {
+        "n": 3752,
+        "excess": 196.4,
+        "per_step": 0.05234
+       },
+       "1-1.5": {
+        "n": 3043,
+        "excess": 150.6,
+        "per_step": 0.04951
+       },
+       ">=1.5": {
+        "n": 1091,
+        "excess": 81.99,
+        "per_step": 0.07516
+       }
+      }
+     },
+     "patterns": [
+      {
+       "pattern": "1-2",
+       "excess": 477.8,
+       "share": 0.4847
+      },
+      {
+       "pattern": "2-3",
+       "excess": 201.1,
+       "share": 0.204
+      },
+      {
+       "pattern": "1-2,2-3",
+       "excess": 148.4,
+       "share": 0.1506
+      },
+      {
+       "pattern": "3-H",
+       "excess": 44.9,
+       "share": 0.04555
+      },
+      {
+       "pattern": "1-2,2-3,3-H",
+       "excess": 33.67,
+       "share": 0.03415
+      },
+      {
+       "pattern": "1-2,3-H",
+       "excess": 31.29,
+       "share": 0.03174
+      },
+      {
+       "pattern": "2-3,3-H",
+       "excess": 28.95,
+       "share": 0.02937
+      },
+      {
+       "pattern": "1-3",
+       "excess": 12.44,
+       "share": 0.01262
+      },
+      {
+       "pattern": "2-H",
+       "excess": 3.113,
+       "share": 0.003158
+      },
+      {
+       "pattern": "1-3,2-H,3-H",
+       "excess": 2,
+       "share": 0.002029
+      }
+     ]
+    },
+    "last_pitch": {
+     "walks_in_W": 1477,
+     "walk_extra_rate_W": 0.04401,
+     "walk_extra_rate_outside": 0.01843,
+     "walk_excess_tg": 0.007775,
+     "k_reached_tg": 0.01009,
+     "k_reached_in_W_share": 0.5102
+    },
+    "wp_pb_estimate_tg": 0.2208,
+    "W_pitch_share": 0.0605,
+    "W_pitches_tg": 8.865,
+    "W_pitches_blocked_share": 0.2679
+   },
+   {
+    "year": 2025,
+    "live": {
+     "W_steps_tg": 3.271,
+     "W_excess_events_tg": 0.2157,
+     "W_excess_runs_tg": 0.05161,
+     "W_excess_per_step": 0.06594,
+     "pb_like_share_of_W_excess": 0.02814,
+     "W_steps_blocked_share": 0.5861,
+     "by": {
+      "type": {
+       "SL": {
+        "n": 4013,
+        "excess": 231.4,
+        "per_step": 0.05766
+       },
+       "CH": {
+        "n": 2421,
+        "excess": 185.6,
+        "per_step": 0.07666
+       },
+       "CU": {
+        "n": 2844,
+        "excess": 180.6,
+        "per_step": 0.0635
+       },
+       "FF": {
+        "n": 1748,
+        "excess": 123.2,
+        "per_step": 0.07046
+       },
+       "FS": {
+        "n": 1036,
+        "excess": 102.2,
+        "per_step": 0.0987
+       },
+       "ST": {
+        "n": 2122,
+        "excess": 100.2,
+        "per_step": 0.04724
+       },
+       "SI": {
+        "n": 868,
+        "excess": 71.71,
+        "per_step": 0.08262
+       },
+       "FC": {
+        "n": 754,
+        "excess": 49.42,
+        "per_step": 0.06555
+       },
+       "oth": {
+        "n": 93,
+        "excess": 3.984,
+        "per_step": 0.04284
+       }
+      },
+      "count": {
+       "0-0": {
+        "n": 3338,
+        "excess": 221.6,
+        "per_step": 0.06639
+       },
+       "0-2": {
+        "n": 2448,
+        "excess": 182.3,
+        "per_step": 0.07445
+       },
+       "1-2": {
+        "n": 2644,
+        "excess": 179.3,
+        "per_step": 0.06781
+       },
+       "0-1": {
+        "n": 2444,
+        "excess": 167.5,
+        "per_step": 0.06853
+       },
+       "1-1": {
+        "n": 1511,
+        "excess": 98.6,
+        "per_step": 0.06525
+       },
+       "2-2": {
+        "n": 1490,
+        "excess": 95.42,
+        "per_step": 0.06404
+       },
+       "1-0": {
+        "n": 1123,
+        "excess": 60.49,
+        "per_step": 0.05386
+       },
+       "2-1": {
+        "n": 573,
+        "excess": 24.08,
+        "per_step": 0.04203
+       },
+       "2-0": {
+        "n": 316,
+        "excess": 18.3,
+        "per_step": 0.05792
+       },
+       "3-0": {
+        "n": 2,
+        "excess": 0.9579,
+        "per_step": 0.479
+       },
+       "3-1": {
+        "n": 10,
+        "excess": -0.1506,
+        "per_step": -0.01506
+       }
+      },
+      "depth_below_sz_bot": {
+       "<-1.5": {
+        "n": 3469,
+        "excess": 498.2,
+        "per_step": 0.1436
+       },
+       "-1.5..-1": {
+        "n": 5344,
+        "excess": 259,
+        "per_step": 0.04846
+       },
+       ">=0 (above sz_bot)": {
+        "n": 3278,
+        "excess": 131.3,
+        "per_step": 0.04007
+       },
+       "-1..-0.5": {
+        "n": 3146,
+        "excess": 130.6,
+        "per_step": 0.04152
+       },
+       "-0.5..0": {
+        "n": 662,
+        "excess": 29.22,
+        "per_step": 0.04414
+       }
+      },
+      "how_far_wide": {
+       "over the plate": {
+        "n": 4685,
+        "excess": 311.4,
+        "per_step": 0.06646
+       },
+       "0-0.5 ft off": {
+        "n": 3685,
+        "excess": 235,
+        "per_step": 0.06378
+       },
+       "0.5-1": {
+        "n": 3764,
+        "excess": 214.4,
+        "per_step": 0.05696
+       },
+       "1-1.5": {
+        "n": 2799,
+        "excess": 179,
+        "per_step": 0.06396
+       },
+       ">=1.5": {
+        "n": 966,
+        "excess": 108.5,
+        "per_step": 0.1123
+       }
+      }
+     },
+     "patterns": [
+      {
+       "pattern": "1-2",
+       "excess": 523.9,
+       "share": 0.4998
+      },
+      {
+       "pattern": "2-3",
+       "excess": 209.9,
+       "share": 0.2002
+      },
+      {
+       "pattern": "1-2,2-3",
+       "excess": 159.1,
+       "share": 0.1517
+      },
+      {
+       "pattern": "1-2,3-H",
+       "excess": 38.8,
+       "share": 0.03702
+      },
+      {
+       "pattern": "3-H",
+       "excess": 38.7,
+       "share": 0.03691
+      },
+      {
+       "pattern": "1-2,2-3,3-H",
+       "excess": 34.5,
+       "share": 0.03291
+      },
+      {
+       "pattern": "2-3,3-H",
+       "excess": 29.7,
+       "share": 0.02833
+      },
+      {
+       "pattern": "1-3",
+       "excess": 6.977,
+       "share": 0.006655
+      },
+      {
+       "pattern": "2-H",
+       "excess": 3.459,
+       "share": 0.003299
+      },
+      {
+       "pattern": "1-3,3-H",
+       "excess": 2.326,
+       "share": 0.002219
+      }
+     ]
+    },
+    "last_pitch": {
+     "walks_in_W": 1370,
+     "walk_extra_rate_W": 0.03139,
+     "walk_extra_rate_outside": 0.01795,
+     "walk_excess_tg": 0.003787,
+     "k_reached_tg": 0.01091,
+     "k_reached_in_W_share": 0.5283
+    },
+    "wp_pb_estimate_tg": 0.2304,
+    "W_pitch_share": 0.05765,
+    "W_pitches_tg": 8.452,
+    "W_pitches_blocked_share": 0.2749
+   },
+   {
+    "year": 2026,
+    "live": {
+     "W_steps_tg": 3.549,
+     "W_excess_events_tg": 0.1959,
+     "W_excess_runs_tg": 0.04712,
+     "W_excess_per_step": 0.05519,
+     "pb_like_share_of_W_excess": 0.01636,
+     "W_steps_blocked_share": 0.5985,
+     "by": {
+      "type": {
+       "SL": {
+        "n": 4069,
+        "excess": 243.6,
+        "per_step": 0.05986
+       },
+       "CH": {
+        "n": 3082,
+        "excess": 185.5,
+        "per_step": 0.06018
+       },
+       "CU": {
+        "n": 2890,
+        "excess": 140.6,
+        "per_step": 0.04864
+       },
+       "ST": {
+        "n": 2531,
+        "excess": 134,
+        "per_step": 0.05296
+       },
+       "FF": {
+        "n": 1582,
+        "excess": 87.27,
+        "per_step": 0.05517
+       },
+       "FS": {
+        "n": 1196,
+        "excess": 64.5,
+        "per_step": 0.05393
+       },
+       "SI": {
+        "n": 967,
+        "excess": 59.54,
+        "per_step": 0.06157
+       },
+       "FC": {
+        "n": 810,
+        "excess": 37.81,
+        "per_step": 0.04668
+       },
+       "oth": {
+        "n": 113,
+        "excess": -1.366,
+        "per_step": -0.01209
+       }
+      },
+      "count": {
+       "0-0": {
+        "n": 3618,
+        "excess": 195.5,
+        "per_step": 0.05403
+       },
+       "1-2": {
+        "n": 2792,
+        "excess": 169.5,
+        "per_step": 0.06071
+       },
+       "0-1": {
+        "n": 2729,
+        "excess": 155.2,
+        "per_step": 0.05687
+       },
+       "0-2": {
+        "n": 2514,
+        "excess": 141.1,
+        "per_step": 0.05615
+       },
+       "2-2": {
+        "n": 1622,
+        "excess": 90.81,
+        "per_step": 0.05599
+       },
+       "1-1": {
+        "n": 1618,
+        "excess": 87.8,
+        "per_step": 0.05426
+       },
+       "1-0": {
+        "n": 1338,
+        "excess": 67.5,
+        "per_step": 0.05045
+       },
+       "2-1": {
+        "n": 631,
+        "excess": 24.8,
+        "per_step": 0.03931
+       },
+       "2-0": {
+        "n": 363,
+        "excess": 18.55,
+        "per_step": 0.05109
+       },
+       "3-1": {
+        "n": 13,
+        "excess": 0.7209,
+        "per_step": 0.05545
+       },
+       "3-0": {
+        "n": 2,
+        "excess": -0.04259,
+        "per_step": -0.02129
+       }
+      },
+      "depth_below_sz_bot": {
+       "<-1.5": {
+        "n": 4412,
+        "excess": 523.2,
+        "per_step": 0.1186
+       },
+       "-1.5..-1": {
+        "n": 6275,
+        "excess": 230.1,
+        "per_step": 0.03667
+       },
+       ">=0 (above sz_bot)": {
+        "n": 2911,
+        "excess": 82.94,
+        "per_step": 0.02849
+       },
+       "-1..-0.5": {
+        "n": 3084,
+        "excess": 81.26,
+        "per_step": 0.02635
+       },
+       "-0.5..0": {
+        "n": 558,
+        "excess": 33.93,
+        "per_step": 0.06082
+       }
+      },
+      "how_far_wide": {
+       "over the plate": {
+        "n": 5387,
+        "excess": 261,
+        "per_step": 0.04845
+       },
+       "0-0.5 ft off": {
+        "n": 4069,
+        "excess": 216.5,
+        "per_step": 0.0532
+       },
+       "0.5-1": {
+        "n": 4053,
+        "excess": 207.8,
+        "per_step": 0.05128
+       },
+       "1-1.5": {
+        "n": 2768,
+        "excess": 154.9,
+        "per_step": 0.05596
+       },
+       ">=1.5": {
+        "n": 963,
+        "excess": 111.2,
+        "per_step": 0.1155
+       }
+      }
+     },
+     "patterns": [
+      {
+       "pattern": "1-2",
+       "excess": 466,
+       "share": 0.4897
+      },
+      {
+       "pattern": "2-3",
+       "excess": 178.3,
+       "share": 0.1874
+      },
+      {
+       "pattern": "1-2,2-3",
+       "excess": 161.8,
+       "share": 0.17
+      },
+      {
+       "pattern": "1-2,3-H",
+       "excess": 41.69,
+       "share": 0.04382
+      },
+      {
+       "pattern": "1-2,2-3,3-H",
+       "excess": 37,
+       "share": 0.03889
+      },
+      {
+       "pattern": "3-H",
+       "excess": 34.37,
+       "share": 0.03612
+      },
+      {
+       "pattern": "2-3,3-H",
+       "excess": 25.64,
+       "share": 0.02695
+      },
+      {
+       "pattern": "1-3",
+       "excess": 4.494,
+       "share": 0.004723
+      },
+      {
+       "pattern": "2-H",
+       "excess": 2.266,
+       "share": 0.002382
+      },
+      {
+       "pattern": "1-2,2-H,3-H",
+       "excess": 1,
+       "share": 0.001051
+      }
+     ]
+    },
+    "last_pitch": {
+     "walks_in_W": 1492,
+     "walk_extra_rate_W": 0.03016,
+     "walk_extra_rate_outside": 0.01814,
+     "walk_excess_tg": 0.003692,
+     "k_reached_tg": 0.01029,
+     "k_reached_in_W_share": 0.62
+    },
+    "wp_pb_estimate_tg": 0.2098,
+    "W_pitch_share": 0.06242,
+    "W_pitches_tg": 9.21,
+    "W_pitches_blocked_share": 0.2843
+   }
+  ],
+  "W_cells": 64,
+  "catcher": {
+   "excess_events": {
+    "split_half": {
+     "n": 83,
+     "r": 0.1572,
+     "r_ci": [
+      -0.0943,
+      0.3914
+     ],
+     "sb": 0.2717,
+     "sb_ci": [
+      -0.2082,
+      0.5626
+     ],
+     "obs_sd": 0.02997,
+     "true_sd": 0.01121,
+     "true_sd_ci": [
+      0,
+      0.01803
+     ]
+    },
+    "year_to_year": {
+     "n": 38,
+     "r": 0.1828,
+     "r_ci": [
+      -0.09992,
+      0.4365
+     ]
+    },
+    "stable": false
+   },
+   "excess_events_pitcher_adj": {
+    "split_half": {
+     "n": 83,
+     "r": 0.2512,
+     "r_ci": [
+      0.02925,
+      0.4595
+     ],
+     "sb": 0.4015,
+     "sb_ci": [
+      0.05683,
+      0.6297
+     ],
+     "obs_sd": 0.03275,
+     "true_sd": 0.01506,
+     "true_sd_ci": [
+      0.004983,
+      0.02086
+     ]
+    },
+    "year_to_year": {
+     "n": 38,
+     "r": 0.3405,
+     "r_ci": [
+      0.08497,
+      0.5713
+     ]
+    },
+    "stable": true
+   },
+   "excess_runs_pitcher_adj": {
+    "split_half": {
+     "n": 83,
+     "r": 0.2428,
+     "r_ci": [
+      0.04041,
+      0.4156
+     ],
+     "sb": 0.3908,
+     "sb_ci": [
+      0.07768,
+      0.5872
+     ],
+     "obs_sd": 0.00889,
+     "true_sd": 0.004364,
+     "true_sd_ci": [
+      0.001684,
+      0.006029
+     ]
+    },
+    "year_to_year": {
+     "n": 38,
+     "r": 0.3309,
+     "r_ci": [
+      -0.01889,
+      0.6758
+     ]
+    },
+    "stable": false
+   },
+   "blocked_share": {
+    "split_half": {
+     "n": 113,
+     "r": 0.496,
+     "r_ci": [
+      0.3233,
+      0.6203
+     ],
+     "sb": 0.6631,
+     "sb_ci": [
+      0.4886,
+      0.7657
+     ],
+     "obs_sd": 0.04362,
+     "true_sd": 0.03003,
+     "true_sd_ci": [
+      0.02254,
+      0.03586
+     ]
+    },
+    "year_to_year": {
+     "n": 59,
+     "r": 0.1306,
+     "r_ci": [
+      -0.1753,
+      0.4123
+     ]
+    },
+    "stable": false
+   },
+   "size_per10_tg": 0.01217,
+   "size_per10_tg_ci": [
+    0.004695,
+    0.01681
+   ],
+   "links": {
+    "excess_vs_framing": {
+     "n": 91,
+     "r": -0.26,
+     "ci": [
+      -0.4088,
+      -0.08689
+     ]
+    },
+    "excess_vs_pop": {
+     "n": 92,
+     "r": 0.04568,
+     "ci": [
+      -0.1429,
+      0.2478
+     ]
+    },
+    "excess_vs_arm": {
+     "n": 92,
+     "r": -0.02631,
+     "ci": [
+      -0.2374,
+      0.1845
+     ]
+    },
+    "blocked_vs_framing": {
+     "n": 124,
+     "r": -0.04609,
+     "ci": [
+      -0.2168,
+      0.1237
+     ]
+    },
+    "blocked_vs_pop": {
+     "n": 125,
+     "r": -0.05217,
+     "ci": [
+      -0.2248,
+      0.1225
+     ]
+    },
+    "blocked_vs_arm": {
+     "n": 125,
+     "r": 0.03187,
+     "ci": [
+      -0.1547,
+      0.233
+     ]
+    },
+    "excess_vs_blocked": {
+     "n": 92,
+     "r": -0.109,
+     "ci": [
+      -0.2936,
+      0.08577
+     ]
+    }
+   },
+   "rule": "league-wide blocking (catcher excess not stable or under 0.025 per +10)"
+  },
+  "pitcher": {
+   "W_share": {
+    "split_half": {
+     "n": 1140,
+     "r": 0.7677,
+     "r_ci": [
+      0.7408,
+      0.7953
+     ],
+     "sb": 0.8686,
+     "sb_ci": [
+      0.8511,
+      0.886
+     ],
+     "obs_sd": 0.0209,
+     "true_sd": 0.01827,
+     "true_sd_ci": [
+      0.01733,
+      0.0193
+     ]
+    },
+    "year_to_year": {
+     "n": 566,
+     "r": 0.7335,
+     "r_ci": [
+      0.6917,
+      0.772
+     ]
+    },
+    "stable": true
+   },
+   "excess_events_catcher_adj": {
+    "split_half": null,
+    "year_to_year": null,
+    "stable": false
+   },
+   "excess_runs_catcher_adj": {
+    "split_half": null,
+    "year_to_year": null,
+    "stable": false
+   },
+   "size_per10_tg": {
+    "W_share": 0.0122,
+    "excess": null
+   }
+  },
+  "pitcher_links": {
+   "seasons": 1292,
+   "W_share_vs_BB": {
+    "n": 1292,
+    "r": 0.3671,
+    "ci": [
+     0.3115,
+     0.413
+    ]
+   },
+   "W_share_vs_zone": {
+    "n": 1292,
+    "r": -0.5496,
+    "ci": [
+     -0.5912,
+     -0.5074
+    ]
+   },
+   "W_share_by_BB_thirds": [
+    {
+     "n": 430,
+     "key_range": [
+      0.01111,
+      0.06977
+     ],
+     "value": 0.05276
+    },
+    {
+     "n": 431,
+     "key_range": [
+      0.06977,
+      0.0916
+     ],
+     "value": 0.05931
+    },
+    {
+     "n": 431,
+     "key_range": [
+      0.09184,
+      0.2069
+     ],
+     "value": 0.0689
+    }
+   ],
+   "excess_per_W_step_by_BB_thirds": [
+    {
+     "n": 430,
+     "key_range": [
+      0.01111,
+      0.06977
+     ],
+     "value": 0.05376
+    },
+    {
+     "n": 431,
+     "key_range": [
+      0.06977,
+      0.0916
+     ],
+     "value": 0.05632
+    },
+    {
+     "n": 431,
+     "key_range": [
+      0.09184,
+      0.2069
+     ],
+     "value": 0.06522
+    }
+   ]
+  },
+  "W_steps_with_runners_tg": 3.402,
+  "runs_per_W_pitch_excess": 0.005548
+ },
+ "engine": {
+  "league": [
+   {
+    "year": 2027,
+    "games": 2432,
+    "team_games": 4864,
+    "pitches": 733494,
+    "steps": {
+     "runner_steps": 247463,
+     "live": 184942,
+     "dead": 61881,
+     "out_live": 640,
+     "out_dead": 0,
+     "odd_dropped": 0,
+     "gap_dropped": 0
+    },
+    "baseline": {
+     "core_adv_rate_mean": 0.01477,
+     "by_occ": [
+      {
+       "occ": 1,
+       "n": 34468,
+       "adv": 0.0244,
+       "rv": 0.003739
+      },
+      {
+       "occ": 2,
+       "n": 13493,
+       "adv": 0.006596,
+       "rv": 0.001052
+      },
+      {
+       "occ": 3,
+       "n": 12490,
+       "adv": 0.005845,
+       "rv": 0.001787
+      },
+      {
+       "occ": 4,
+       "n": 3331,
+       "adv": 0,
+       "rv": 0
+      },
+      {
+       "occ": 5,
+       "n": 5312,
+       "adv": 0.02353,
+       "rv": 0.002797
+      },
+      {
+       "occ": 6,
+       "n": 2881,
+       "adv": 0,
+       "rv": 0
+      },
+      {
+       "occ": 7,
+       "n": 4420,
+       "adv": 0,
+       "rv": 0
+      }
+     ]
+    },
+    "live": {
+     "W_steps_tg": 0.2453,
+     "W_excess_events_tg": 0.0005948,
+     "W_excess_runs_tg": 0.0001494,
+     "W_excess_per_step": 0.002425,
+     "W_runs_per_excess_event": 0.2511,
+     "noncore_excess_events_tg": 0.0002933,
+     "noncore_excess_runs_tg": 0.001301,
+     "pb_like_share_of_W_excess": -0.1028,
+     "W_steps_blocked_share": 0,
+     "by": {
+      "type": {
+       "CH": {
+        "n": 130,
+        "excess": 2.988,
+        "per_step": 0.02299
+       },
+       "SI": {
+        "n": 197,
+        "excess": 1.054,
+        "per_step": 0.00535
+       },
+       "FF": {
+        "n": 205,
+        "excess": 0.3103,
+        "per_step": 0.001514
+       },
+       "CU": {
+        "n": 126,
+        "excess": 0.2619,
+        "per_step": 0.002078
+       },
+       "FC": {
+        "n": 76,
+        "excess": -0.1365,
+        "per_step": -0.001795
+       },
+       "SL": {
+        "n": 370,
+        "excess": -0.1944,
+        "per_step": -0.0005254
+       },
+       "FS": {
+        "n": 89,
+        "excess": -1.391,
+        "per_step": -0.01563
+       }
+      },
+      "count": {
+       "0-0": {
+        "n": 88,
+        "excess": 3.838,
+        "per_step": 0.04362
+       },
+       "2-2": {
+        "n": 161,
+        "excess": 0.818,
+        "per_step": 0.005081
+       },
+       "0-2": {
+        "n": 356,
+        "excess": 0.7924,
+        "per_step": 0.002226
+       },
+       "1-2": {
+        "n": 413,
+        "excess": 0.07926,
+        "per_step": 0.0001919
+       },
+       "2-0": {
+        "n": 16,
+        "excess": -0.2243,
+        "per_step": -0.01402
+       },
+       "2-1": {
+        "n": 19,
+        "excess": -0.2694,
+        "per_step": -0.01418
+       },
+       "1-0": {
+        "n": 27,
+        "excess": -0.4285,
+        "per_step": -0.01587
+       },
+       "0-1": {
+        "n": 55,
+        "excess": -0.7506,
+        "per_step": -0.01365
+       },
+       "1-1": {
+        "n": 58,
+        "excess": -0.9622,
+        "per_step": -0.01659
+       }
+      },
+      "depth_below_sz_bot": {
+       "<-1.5": {
+        "n": 1082,
+        "excess": 2.543,
+        "per_step": 0.002351
+       },
+       ">=0 (above sz_bot)": {
+        "n": 83,
+        "excess": 0.8115,
+        "per_step": 0.009777
+       },
+       "-0.5..0": {
+        "n": 6,
+        "excess": -0.09073,
+        "per_step": -0.01512
+       },
+       "-1..-0.5": {
+        "n": 7,
+        "excess": -0.1286,
+        "per_step": -0.01837
+       },
+       "-1.5..-1": {
+        "n": 15,
+        "excess": -0.2426,
+        "per_step": -0.01617
+       }
+      },
+      "how_far_wide": {
+       "over the plate": {
+        "n": 767,
+        "excess": 4.073,
+        "per_step": 0.00531
+       },
+       "1-1.5": {
+        "n": 36,
+        "excess": 0.5134,
+        "per_step": 0.01426
+       },
+       ">=1.5": {
+        "n": 62,
+        "excess": 0.1019,
+        "per_step": 0.001644
+       },
+       "0.5-1": {
+        "n": 89,
+        "excess": -0.2832,
+        "per_step": -0.003182
+       },
+       "0-0.5 ft off": {
+        "n": 239,
+        "excess": -1.512,
+        "per_step": -0.006326
+       }
+      }
+     },
+     "patterns": [
+      {
+       "pattern": "2-3",
+       "excess": 4.602,
+       "share": 1.591
+      },
+      {
+       "pattern": "1-2,2-3",
+       "excess": 0.8135,
+       "share": 0.2812
+      },
+      {
+       "pattern": "1-2",
+       "excess": -2.522,
+       "share": -0.8719
+      }
+     ]
+    },
+    "steal_core_two_bases_tg": 0,
+    "grid_noncore": {
+     "-0.5..0 | 0-0.5 ft off": {
+      "steps_tg": 0.9659,
+      "excess_per_step": 0.0003552,
+      "runs_per_step": -0.000009156,
+      "blocked_share": 0,
+      "n": 4698
+     },
+     "-0.5..0 | 0.5-1": {
+      "steps_tg": 0.4533,
+      "excess_per_step": -0.002639,
+      "runs_per_step": -0.0005025,
+      "blocked_share": 0,
+      "n": 2205
+     },
+     "-0.5..0 | 1-1.5": {
+      "steps_tg": 0.1069,
+      "excess_per_step": -0.00504,
+      "runs_per_step": -0.0004116,
+      "blocked_share": 0,
+      "n": 520
+     },
+     "-0.5..0 | >=1.5": {
+      "steps_tg": 0.02693,
+      "excess_per_step": 0.002237,
+      "runs_per_step": -0.0005268,
+      "blocked_share": 0,
+      "n": 131
+     },
+     "-0.5..0 | over the plate": {
+      "steps_tg": 2.829,
+      "excess_per_step": 0.0002434,
+      "runs_per_step": 0.00003254,
+      "blocked_share": 0,
+      "n": 13760
+     },
+     "-1..-0.5 | 0-0.5 ft off": {
+      "steps_tg": 0.9198,
+      "excess_per_step": 0.0023,
+      "runs_per_step": 0.0002548,
+      "blocked_share": 0,
+      "n": 4474
+     },
+     "-1..-0.5 | 0.5-1": {
+      "steps_tg": 0.2627,
+      "excess_per_step": 0.001962,
+      "runs_per_step": 0.0008722,
+      "blocked_share": 0,
+      "n": 1278
+     },
+     "-1..-0.5 | 1-1.5": {
+      "steps_tg": 0.05572,
+      "excess_per_step": -0.00055,
+      "runs_per_step": 0.0003276,
+      "blocked_share": 0,
+      "n": 271
+     },
+     "-1..-0.5 | >=1.5": {
+      "steps_tg": 0.007401,
+      "excess_per_step": -0.01416,
+      "runs_per_step": -0.002305,
+      "blocked_share": 0,
+      "n": 36
+     },
+     "-1..-0.5 | over the plate": {
+      "steps_tg": 4.19,
+      "excess_per_step": -0.0009488,
+      "runs_per_step": -0.0000689,
+      "blocked_share": 0,
+      "n": 20380
+     },
+     "-1.5..-1 | 0-0.5 ft off": {
+      "steps_tg": 0.3608,
+      "excess_per_step": -0.001535,
+      "runs_per_step": -0.0008798,
+      "blocked_share": 0,
+      "n": 1755
+     },
+     "-1.5..-1 | 0.5-1": {
+      "steps_tg": 0.09375,
+      "excess_per_step": -0.007336,
+      "runs_per_step": -0.001145,
+      "blocked_share": 0,
+      "n": 456
+     },
+     "-1.5..-1 | 1-1.5": {
+      "steps_tg": 0.01768,
+      "excess_per_step": -0.01431,
+      "runs_per_step": -0.002248,
+      "blocked_share": 0,
+      "n": 86
+     },
+     "-1.5..-1 | >=1.5": {
+      "steps_tg": 0.003701,
+      "excess_per_step": 0.09386,
+      "runs_per_step": 0.01715,
+      "blocked_share": 0,
+      "n": 18
+     },
+     "-1.5..-1 | over the plate": {
+      "steps_tg": 1.588,
+      "excess_per_step": 0.0005034,
+      "runs_per_step": 0.0003062,
+      "blocked_share": 0,
+      "n": 7723
+     },
+     "<-1.5 | 0-0.5 ft off": {
+      "steps_tg": 0.1229,
+      "excess_per_step": 0.0005122,
+      "runs_per_step": 0.00005233,
+      "blocked_share": 0,
+      "n": 598
+     },
+     "<-1.5 | 0.5-1": {
+      "steps_tg": 0.0331,
+      "excess_per_step": -0.01444,
+      "runs_per_step": -0.002318,
+      "blocked_share": 0,
+      "n": 161
+     },
+     "<-1.5 | 1-1.5": {
+      "steps_tg": 0.007813,
+      "excess_per_step": 0.01136,
+      "runs_per_step": 0.005165,
+      "blocked_share": 0,
+      "n": 38
+     },
+     "<-1.5 | >=1.5": {
+      "steps_tg": 0.002262,
+      "excess_per_step": -0.01167,
+      "runs_per_step": -0.002038,
+      "blocked_share": 0,
+      "n": 11
+     },
+     "<-1.5 | over the plate": {
+      "steps_tg": 0.4955,
+      "excess_per_step": 0.002529,
+      "runs_per_step": 0.0006616,
+      "blocked_share": 0,
+      "n": 2410
+     },
+     ">=0 (above sz_bot) | 0-0.5 ft off": {
+      "steps_tg": 3.141,
+      "excess_per_step": -0.0002033,
+      "runs_per_step": -0.00001521,
+      "blocked_share": 0,
+      "n": 15280
+     },
+     ">=0 (above sz_bot) | 0.5-1": {
+      "steps_tg": 2.272,
+      "excess_per_step": 0.002081,
+      "runs_per_step": 0.0003508,
+      "blocked_share": 0,
+      "n": 11050
+     },
+     ">=0 (above sz_bot) | 1-1.5": {
+      "steps_tg": 0.631,
+      "excess_per_step": -0.0009377,
+      "runs_per_step": 0.000237,
+      "blocked_share": 0,
+      "n": 3069
+     },
+     ">=0 (above sz_bot) | >=1.5": {
+      "steps_tg": 0.1443,
+      "excess_per_step": 0.004946,
+      "runs_per_step": 0.001865,
+      "blocked_share": 0,
+      "n": 702
+     },
+     ">=0 (above sz_bot) | over the plate": {
+      "steps_tg": 3.585,
+      "excess_per_step": -0.0006546,
+      "runs_per_step": -0.00006099,
+      "blocked_share": 0,
+      "n": 17437
+     }
+    },
+    "noncore_by_blocked": {
+     "not_blocked": {
+      "steps_tg": 22.32,
+      "excess_per_step": 0.00001314
+     },
+     "blocked": {
+      "steps_tg": 0,
+      "excess_per_step": null
+     }
+    },
+    "live_adv_events_tg": 0.5578,
+    "between_pitch": {
+     "dead_steps": 61881,
+     "adv_rate": 0,
+     "events_tg": 0,
+     "every_runner_one_base_share": null,
+     "runs_tg": 0
+    },
+    "last_pitch": {
+     "walks_in_W": 139,
+     "walk_extra_rate_W": 0,
+     "walk_extra_rate_outside": 0.0006775,
+     "walk_excess_tg": -0.00001936,
+     "k_reached_tg": 0,
+     "k_reached_in_W_share": null
+    },
+    "wp_pb_estimate_tg": 0.0005754,
+    "W_pitch_share": 0.003763,
+    "W_pitches_tg": 0.5674,
+    "W_pitches_blocked_share": 0,
+    "roe": {
+     "tg": 0.5109,
+     "on_bip_tg": 0.5109,
+     "no_spray": 2485,
+     "by_fielder_kind": {
+      "unk": {
+       "GB": {
+        "ch": 55661,
+        "roe": 2123,
+        "per_1000": 38.14
+       },
+       "LD": {
+        "ch": 27938,
+        "roe": 94,
+        "per_1000": 3.365
+       },
+       "PU": {
+        "ch": 13186,
+        "roe": 118,
+        "per_1000": 8.949
+       },
+       "FB": {
+        "ch": 24153,
+        "roe": 150,
+        "per_1000": 6.21
+       }
+      }
+     }
+    }
+   },
+   {
+    "year": 2028,
+    "games": 2431,
+    "team_games": 4862,
+    "pitches": 736468,
+    "steps": {
+     "runner_steps": 249718,
+     "live": 186430,
+     "dead": 62684,
+     "out_live": 604,
+     "out_dead": 0,
+     "odd_dropped": 0,
+     "gap_dropped": 0
+    },
+    "baseline": {
+     "core_adv_rate_mean": 0.01464,
+     "by_occ": [
+      {
+       "occ": 1,
+       "n": 34341,
+       "adv": 0.02417,
+       "rv": 0.003691
+      },
+      {
+       "occ": 2,
+       "n": 13678,
+       "adv": 0.006945,
+       "rv": 0.001418
+      },
+      {
+       "occ": 3,
+       "n": 12572,
+       "adv": 0.006204,
+       "rv": 0.002096
+      },
+      {
+       "occ": 4,
+       "n": 3504,
+       "adv": 0,
+       "rv": 0
+      },
+      {
+       "occ": 5,
+       "n": 5396,
+       "adv": 0.02279,
+       "rv": 0.002848
+      },
+      {
+       "occ": 6,
+       "n": 2868,
+       "adv": 0,
+       "rv": 0
+      },
+      {
+       "occ": 7,
+       "n": 4532,
+       "adv": 0,
+       "rv": 0
+      }
+     ]
+    },
+    "live": {
+     "W_steps_tg": 0.2544,
+     "W_excess_events_tg": -0.0003621,
+     "W_excess_runs_tg": 0.00008814,
+     "W_excess_per_step": -0.001423,
+     "W_runs_per_excess_event": -0.2434,
+     "noncore_excess_events_tg": 0.007568,
+     "noncore_excess_runs_tg": -0.00001103,
+     "pb_like_share_of_W_excess": 0.1382,
+     "W_steps_blocked_share": 0,
+     "by": {
+      "type": {
+       "SI": {
+        "n": 249,
+        "excess": 1.566,
+        "per_step": 0.006291
+       },
+       "SL": {
+        "n": 347,
+        "excess": 0.316,
+        "per_step": 0.0009106
+       },
+       "FS": {
+        "n": 75,
+        "excess": 0.05466,
+        "per_step": 0.0007288
+       },
+       "CU": {
+        "n": 86,
+        "excess": -0.2648,
+        "per_step": -0.003079
+       },
+       "CH": {
+        "n": 184,
+        "excess": -0.5797,
+        "per_step": -0.003151
+       },
+       "FC": {
+        "n": 64,
+        "excess": -0.7055,
+        "per_step": -0.01102
+       },
+       "FF": {
+        "n": 232,
+        "excess": -2.147,
+        "per_step": -0.009256
+       }
+      },
+      "count": {
+       "1-2": {
+        "n": 412,
+        "excess": 1.367,
+        "per_step": 0.003319
+       },
+       "0-1": {
+        "n": 57,
+        "excess": 0.09513,
+        "per_step": 0.001669
+       },
+       "2-0": {
+        "n": 12,
+        "excess": -0.15,
+        "per_step": -0.0125
+       },
+       "0-0": {
+        "n": 86,
+        "excess": -0.1623,
+        "per_step": -0.001887
+       },
+       "2-1": {
+        "n": 18,
+        "excess": -0.1922,
+        "per_step": -0.01068
+       },
+       "1-0": {
+        "n": 27,
+        "excess": -0.2772,
+        "per_step": -0.01027
+       },
+       "1-1": {
+        "n": 28,
+        "excess": -0.4386,
+        "per_step": -0.01566
+       },
+       "2-2": {
+        "n": 197,
+        "excess": -0.6325,
+        "per_step": -0.003211
+       },
+       "0-2": {
+        "n": 400,
+        "excess": -1.37,
+        "per_step": -0.003426
+       }
+      },
+      "depth_below_sz_bot": {
+       "-1.5..-1": {
+        "n": 22,
+        "excess": 0.7456,
+        "per_step": 0.03389
+       },
+       "-1..-0.5": {
+        "n": 5,
+        "excess": -0.09393,
+        "per_step": -0.01879
+       },
+       "-0.5..0": {
+        "n": 14,
+        "excess": -0.1768,
+        "per_step": -0.01263
+       },
+       ">=0 (above sz_bot)": {
+        "n": 85,
+        "excess": -1.079,
+        "per_step": -0.0127
+       },
+       "<-1.5": {
+        "n": 1111,
+        "excess": -1.156,
+        "per_step": -0.00104
+       }
+      },
+      "how_far_wide": {
+       "over the plate": {
+        "n": 842,
+        "excess": 1.484,
+        "per_step": 0.001762
+       },
+       "0.5-1": {
+        "n": 59,
+        "excess": 0.2781,
+        "per_step": 0.004713
+       },
+       ">=1.5": {
+        "n": 74,
+        "excess": -0.009632,
+        "per_step": -0.0001302
+       },
+       "1-1.5": {
+        "n": 37,
+        "excess": -0.4153,
+        "per_step": -0.01123
+       },
+       "0-0.5 ft off": {
+        "n": 225,
+        "excess": -3.097,
+        "per_step": -0.01377
+       }
+      }
+     },
+     "patterns": [
+      {
+       "pattern": "1-2",
+       "excess": 0.2596,
+       "share": -0.1474
+      },
+      {
+       "pattern": "2-3",
+       "excess": -0.7294,
+       "share": 0.4144
+      },
+      {
+       "pattern": "1-2,2-3",
+       "excess": -1.29,
+       "share": 0.7331
+      }
+     ]
+    },
+    "steal_core_two_bases_tg": 0,
+    "grid_noncore": {
+     "-0.5..0 | 0-0.5 ft off": {
+      "steps_tg": 0.9632,
+      "excess_per_step": 0.001665,
+      "runs_per_step": 0.00004683,
+      "blocked_share": 0,
+      "n": 4683
+     },
+     "-0.5..0 | 0.5-1": {
+      "steps_tg": 0.47,
+      "excess_per_step": -0.003937,
+      "runs_per_step": -0.000413,
+      "blocked_share": 0,
+      "n": 2285
+     },
+     "-0.5..0 | 1-1.5": {
+      "steps_tg": 0.1191,
+      "excess_per_step": 0.003601,
+      "runs_per_step": 0.0008646,
+      "blocked_share": 0,
+      "n": 579
+     },
+     "-0.5..0 | >=1.5": {
+      "steps_tg": 0.01995,
+      "excess_per_step": -0.01527,
+      "runs_per_step": -0.002548,
+      "blocked_share": 0,
+      "n": 97
+     },
+     "-0.5..0 | over the plate": {
+      "steps_tg": 2.854,
+      "excess_per_step": 0.001011,
+      "runs_per_step": 0.0001884,
+      "blocked_share": 0,
+      "n": 13878
+     },
+     "-1..-0.5 | 0-0.5 ft off": {
+      "steps_tg": 0.9305,
+      "excess_per_step": -0.001491,
+      "runs_per_step": -0.0003635,
+      "blocked_share": 0,
+      "n": 4524
+     },
+     "-1..-0.5 | 0.5-1": {
+      "steps_tg": 0.2744,
+      "excess_per_step": -0.001621,
+      "runs_per_step": -0.000476,
+      "blocked_share": 0,
+      "n": 1334
+     },
+     "-1..-0.5 | 1-1.5": {
+      "steps_tg": 0.06006,
+      "excess_per_step": -0.007877,
+      "runs_per_step": -0.001282,
+      "blocked_share": 0,
+      "n": 292
+     },
+     "-1..-0.5 | >=1.5": {
+      "steps_tg": 0.008844,
+      "excess_per_step": -0.01361,
+      "runs_per_step": -0.002208,
+      "blocked_share": 0,
+      "n": 43
+     },
+     "-1..-0.5 | over the plate": {
+      "steps_tg": 4.206,
+      "excess_per_step": -0.001183,
+      "runs_per_step": -0.000232,
+      "blocked_share": 0,
+      "n": 20448
+     },
+     "-1.5..-1 | 0-0.5 ft off": {
+      "steps_tg": 0.3544,
+      "excess_per_step": 0.007905,
+      "runs_per_step": 0.0007861,
+      "blocked_share": 0,
+      "n": 1723
+     },
+     "-1.5..-1 | 0.5-1": {
+      "steps_tg": 0.09482,
+      "excess_per_step": 0.0008576,
+      "runs_per_step": 0.00008937,
+      "blocked_share": 0,
+      "n": 461
+     },
+     "-1.5..-1 | 1-1.5": {
+      "steps_tg": 0.01728,
+      "excess_per_step": -0.01283,
+      "runs_per_step": -0.002242,
+      "blocked_share": 0,
+      "n": 84
+     },
+     "-1.5..-1 | >=1.5": {
+      "steps_tg": 0.002468,
+      "excess_per_step": 0.07101,
+      "runs_per_step": 0.01702,
+      "blocked_share": 0,
+      "n": 12
+     },
+     "-1.5..-1 | over the plate": {
+      "steps_tg": 1.575,
+      "excess_per_step": 0.001816,
+      "runs_per_step": 0.0002024,
+      "blocked_share": 0,
+      "n": 7657
+     },
+     "<-1.5 | 0-0.5 ft off": {
+      "steps_tg": 0.1261,
+      "excess_per_step": -0.003848,
+      "runs_per_step": -0.0008396,
+      "blocked_share": 0,
+      "n": 613
+     },
+     "<-1.5 | 0.5-1": {
+      "steps_tg": 0.03126,
+      "excess_per_step": 0.01303,
+      "runs_per_step": 0.004504,
+      "blocked_share": 0,
+      "n": 152
+     },
+     "<-1.5 | 1-1.5": {
+      "steps_tg": 0.006787,
+      "excess_per_step": -0.01225,
+      "runs_per_step": -0.002128,
+      "blocked_share": 0,
+      "n": 33
+     },
+     "<-1.5 | >=1.5": {
+      "steps_tg": 0.00144,
+      "excess_per_step": -0.01381,
+      "runs_per_step": -0.002562,
+      "blocked_share": 0,
+      "n": 7
+     },
+     "<-1.5 | over the plate": {
+      "steps_tg": 0.5125,
+      "excess_per_step": -0.001407,
+      "runs_per_step": -0.0001553,
+      "blocked_share": 0,
+      "n": 2492
+     },
+     ">=0 (above sz_bot) | 0-0.5 ft off": {
+      "steps_tg": 3.205,
+      "excess_per_step": 0.000731,
+      "runs_per_step": 0.0000342,
+      "blocked_share": 0,
+      "n": 15581
+     },
+     ">=0 (above sz_bot) | 0.5-1": {
+      "steps_tg": 2.288,
+      "excess_per_step": -0.0007306,
+      "runs_per_step": -0.0003983,
+      "blocked_share": 0,
+      "n": 11126
+     },
+     ">=0 (above sz_bot) | 1-1.5": {
+      "steps_tg": 0.6466,
+      "excess_per_step": 0.004248,
+      "runs_per_step": 0.0007338,
+      "blocked_share": 0,
+      "n": 3144
+     },
+     ">=0 (above sz_bot) | >=1.5": {
+      "steps_tg": 0.1534,
+      "excess_per_step": 0.0009616,
+      "runs_per_step": 0.000171,
+      "blocked_share": 0,
+      "n": 746
+     },
+     ">=0 (above sz_bot) | over the plate": {
+      "steps_tg": 3.609,
+      "excess_per_step": 0.001065,
+      "runs_per_step": 0.0002339,
+      "blocked_share": 0,
+      "n": 17545
+     }
+    },
+    "noncore_by_blocked": {
+     "not_blocked": {
+      "steps_tg": 22.53,
+      "excess_per_step": 0.0003359
+     },
+     "blocked": {
+      "steps_tg": 0,
+      "excess_per_step": null
+     }
+    },
+    "live_adv_events_tg": 0.566,
+    "between_pitch": {
+     "dead_steps": 62684,
+     "adv_rate": 0,
+     "events_tg": 0,
+     "every_runner_one_base_share": null,
+     "runs_tg": 0
+    },
+    "last_pitch": {
+     "walks_in_W": 133,
+     "walk_extra_rate_W": 0,
+     "walk_extra_rate_outside": 0.0006128,
+     "walk_excess_tg": -0.00001676,
+     "k_reached_tg": 0,
+     "k_reached_in_W_share": null
+    },
+    "wp_pb_estimate_tg": -0.0003788,
+    "W_pitch_share": 0.003854,
+    "W_pitches_tg": 0.5837,
+    "W_pitches_blocked_share": 0,
+    "roe": {
+     "tg": 0.4969,
+     "on_bip_tg": 0.4969,
+     "no_spray": 2416,
+     "by_fielder_kind": {
+      "unk": {
+       "GB": {
+        "ch": 55970,
+        "roe": 2048,
+        "per_1000": 36.59
+       },
+       "FB": {
+        "ch": 24215,
+        "roe": 167,
+        "per_1000": 6.897
+       },
+       "PU": {
+        "ch": 13201,
+        "roe": 110,
+        "per_1000": 8.333
+       },
+       "LD": {
+        "ch": 28243,
+        "roe": 91,
+        "per_1000": 3.222
+       }
+      }
+     }
+    }
+   },
+   {
+    "year": 2029,
+    "games": 2431,
+    "team_games": 4862,
+    "pitches": 740582,
+    "steps": {
+     "runner_steps": 249786,
+     "live": 187351,
+     "dead": 61861,
+     "out_live": 574,
+     "out_dead": 0,
+     "odd_dropped": 0,
+     "gap_dropped": 0
+    },
+    "baseline": {
+     "core_adv_rate_mean": 0.01732,
+     "by_occ": [
+      {
+       "occ": 1,
+       "n": 34711,
+       "adv": 0.02835,
+       "rv": 0.004273
+      },
+      {
+       "occ": 2,
+       "n": 13762,
+       "adv": 0.009083,
+       "rv": 0.001868
+      },
+      {
+       "occ": 3,
+       "n": 12703,
+       "adv": 0.006376,
+       "rv": 0.00196
+      },
+      {
+       "occ": 4,
+       "n": 3621,
+       "adv": 0,
+       "rv": 0
+      },
+      {
+       "occ": 5,
+       "n": 5059,
+       "adv": 0.02985,
+       "rv": 0.003585
+      },
+      {
+       "occ": 6,
+       "n": 2879,
+       "adv": 0,
+       "rv": 0
+      },
+      {
+       "occ": 7,
+       "n": 4699,
+       "adv": 0,
+       "rv": 0
+      }
+     ]
+    },
+    "live": {
+     "W_steps_tg": 0.2614,
+     "W_excess_events_tg": -0.002003,
+     "W_excess_runs_tg": -0.0002977,
+     "W_excess_per_step": -0.007662,
+     "W_runs_per_excess_event": 0.1486,
+     "noncore_excess_events_tg": -0.009091,
+     "noncore_excess_runs_tg": -0.0006141,
+     "pb_like_share_of_W_excess": 0.01935,
+     "W_steps_blocked_share": 0,
+     "by": {
+      "type": {
+       "CH": {
+        "n": 180,
+        "excess": 2.025,
+        "per_step": 0.01125
+       },
+       "FC": {
+        "n": 69,
+        "excess": -0.2059,
+        "per_step": -0.002984
+       },
+       "FS": {
+        "n": 51,
+        "excess": -0.8561,
+        "per_step": -0.01679
+       },
+       "CU": {
+        "n": 113,
+        "excess": -0.8642,
+        "per_step": -0.007648
+       },
+       "SI": {
+        "n": 195,
+        "excess": -1.938,
+        "per_step": -0.009937
+       },
+       "FF": {
+        "n": 274,
+        "excess": -2.435,
+        "per_step": -0.008885
+       },
+       "SL": {
+        "n": 389,
+        "excess": -5.464,
+        "per_step": -0.01405
+       }
+      },
+      "count": {
+       "0-1": {
+        "n": 68,
+        "excess": 1.796,
+        "per_step": 0.0264
+       },
+       "1-0": {
+        "n": 45,
+        "excess": 1.399,
+        "per_step": 0.0311
+       },
+       "2-0": {
+        "n": 11,
+        "excess": 0.8173,
+        "per_step": 0.0743
+       },
+       "2-1": {
+        "n": 22,
+        "excess": -0.281,
+        "per_step": -0.01277
+       },
+       "1-1": {
+        "n": 52,
+        "excess": -0.9259,
+        "per_step": -0.01781
+       },
+       "2-2": {
+        "n": 166,
+        "excess": -1.587,
+        "per_step": -0.009562
+       },
+       "0-0": {
+        "n": 105,
+        "excess": -1.759,
+        "per_step": -0.01675
+       },
+       "1-2": {
+        "n": 421,
+        "excess": -3.677,
+        "per_step": -0.008735
+       },
+       "0-2": {
+        "n": 381,
+        "excess": -5.52,
+        "per_step": -0.01449
+       }
+      },
+      "depth_below_sz_bot": {
+       "-1.5..-1": {
+        "n": 17,
+        "excess": 0.6377,
+        "per_step": 0.03751
+       },
+       "-1..-0.5": {
+        "n": 8,
+        "excess": -0.1316,
+        "per_step": -0.01644
+       },
+       "-0.5..0": {
+        "n": 9,
+        "excess": -0.1855,
+        "per_step": -0.02062
+       },
+       ">=0 (above sz_bot)": {
+        "n": 90,
+        "excess": -1.562,
+        "per_step": -0.01736
+       },
+       "<-1.5": {
+        "n": 1147,
+        "excess": -8.497,
+        "per_step": -0.007408
+       }
+      },
+      "how_far_wide": {
+       "1-1.5": {
+        "n": 49,
+        "excess": 1.086,
+        "per_step": 0.02216
+       },
+       "0.5-1": {
+        "n": 84,
+        "excess": -1.295,
+        "per_step": -0.01541
+       },
+       ">=1.5": {
+        "n": 79,
+        "excess": -1.47,
+        "per_step": -0.01861
+       },
+       "0-0.5 ft off": {
+        "n": 228,
+        "excess": -2.477,
+        "per_step": -0.01087
+       },
+       "over the plate": {
+        "n": 831,
+        "excess": -5.582,
+        "per_step": -0.006717
+       }
+      }
+     },
+     "patterns": [
+      {
+       "pattern": "1-2,2-3",
+       "excess": 0.527,
+       "share": -0.05412
+      },
+      {
+       "pattern": "2-3",
+       "excess": -1.826,
+       "share": 0.1875
+      },
+      {
+       "pattern": "1-2",
+       "excess": -8.439,
+       "share": 0.8666
+      }
+     ]
+    },
+    "steal_core_two_bases_tg": 0,
+    "grid_noncore": {
+     "-0.5..0 | 0-0.5 ft off": {
+      "steps_tg": 0.9696,
+      "excess_per_step": -0.003346,
+      "runs_per_step": -0.0004417,
+      "blocked_share": 0,
+      "n": 4714
+     },
+     "-0.5..0 | 0.5-1": {
+      "steps_tg": 0.4451,
+      "excess_per_step": -0.00137,
+      "runs_per_step": -0.00009826,
+      "blocked_share": 0,
+      "n": 2164
+     },
+     "-0.5..0 | 1-1.5": {
+      "steps_tg": 0.1148,
+      "excess_per_step": -0.00108,
+      "runs_per_step": -0.00001772,
+      "blocked_share": 0,
+      "n": 558
+     },
+     "-0.5..0 | >=1.5": {
+      "steps_tg": 0.02139,
+      "excess_per_step": -0.01756,
+      "runs_per_step": -0.002793,
+      "blocked_share": 0,
+      "n": 104
+     },
+     "-0.5..0 | over the plate": {
+      "steps_tg": 2.855,
+      "excess_per_step": -0.0002813,
+      "runs_per_step": 0.0001912,
+      "blocked_share": 0,
+      "n": 13879
+     },
+     "-1..-0.5 | 0-0.5 ft off": {
+      "steps_tg": 0.9352,
+      "excess_per_step": 0.001586,
+      "runs_per_step": 0.0002193,
+      "blocked_share": 0,
+      "n": 4547
+     },
+     "-1..-0.5 | 0.5-1": {
+      "steps_tg": 0.275,
+      "excess_per_step": -0.001703,
+      "runs_per_step": -0.0006537,
+      "blocked_share": 0,
+      "n": 1337
+     },
+     "-1..-0.5 | 1-1.5": {
+      "steps_tg": 0.0545,
+      "excess_per_step": -0.001517,
+      "runs_per_step": -0.0008973,
+      "blocked_share": 0,
+      "n": 265
+     },
+     "-1..-0.5 | >=1.5": {
+      "steps_tg": 0.01213,
+      "excess_per_step": 0.0002407,
+      "runs_per_step": 0.001224,
+      "blocked_share": 0,
+      "n": 59
+     },
+     "-1..-0.5 | over the plate": {
+      "steps_tg": 4.154,
+      "excess_per_step": -0.0006317,
+      "runs_per_step": -0.0001233,
+      "blocked_share": 0,
+      "n": 20196
+     },
+     "-1.5..-1 | 0-0.5 ft off": {
+      "steps_tg": 0.3638,
+      "excess_per_step": -0.003659,
+      "runs_per_step": -0.0004306,
+      "blocked_share": 0,
+      "n": 1769
+     },
+     "-1.5..-1 | 0.5-1": {
+      "steps_tg": 0.0905,
+      "excess_per_step": -0.005347,
+      "runs_per_step": -0.0009971,
+      "blocked_share": 0,
+      "n": 440
+     },
+     "-1.5..-1 | 1-1.5": {
+      "steps_tg": 0.01728,
+      "excess_per_step": 0.005713,
+      "runs_per_step": -0.0004209,
+      "blocked_share": 0,
+      "n": 84
+     },
+     "-1.5..-1 | >=1.5": {
+      "steps_tg": 0.004319,
+      "excess_per_step": -0.01423,
+      "runs_per_step": -0.002383,
+      "blocked_share": 0,
+      "n": 21
+     },
+     "-1.5..-1 | over the plate": {
+      "steps_tg": 1.519,
+      "excess_per_step": 0.000773,
+      "runs_per_step": 0.0001149,
+      "blocked_share": 0,
+      "n": 7387
+     },
+     "<-1.5 | 0-0.5 ft off": {
+      "steps_tg": 0.1129,
+      "excess_per_step": -0.004901,
+      "runs_per_step": -0.001365,
+      "blocked_share": 0,
+      "n": 549
+     },
+     "<-1.5 | 0.5-1": {
+      "steps_tg": 0.03209,
+      "excess_per_step": -0.009862,
+      "runs_per_step": -0.001196,
+      "blocked_share": 0,
+      "n": 156
+     },
+     "<-1.5 | 1-1.5": {
+      "steps_tg": 0.00761,
+      "excess_per_step": 0.0103,
+      "runs_per_step": 0.009331,
+      "blocked_share": 0,
+      "n": 37
+     },
+     "<-1.5 | >=1.5": {
+      "steps_tg": 0.003702,
+      "excess_per_step": -0.0174,
+      "runs_per_step": -0.002766,
+      "blocked_share": 0,
+      "n": 18
+     },
+     "<-1.5 | over the plate": {
+      "steps_tg": 0.4955,
+      "excess_per_step": 0.0005172,
+      "runs_per_step": 0.000379,
+      "blocked_share": 0,
+      "n": 2409
+     },
+     ">=0 (above sz_bot) | 0-0.5 ft off": {
+      "steps_tg": 3.282,
+      "excess_per_step": 0.0003678,
+      "runs_per_step": 0.00003383,
+      "blocked_share": 0,
+      "n": 15959
+     },
+     ">=0 (above sz_bot) | 0.5-1": {
+      "steps_tg": 2.327,
+      "excess_per_step": 0.0009654,
+      "runs_per_step": 0.0001422,
+      "blocked_share": 0,
+      "n": 11312
+     },
+     ">=0 (above sz_bot) | 1-1.5": {
+      "steps_tg": 0.645,
+      "excess_per_step": 0.0006111,
+      "runs_per_step": 0.0002481,
+      "blocked_share": 0,
+      "n": 3136
+     },
+     ">=0 (above sz_bot) | >=1.5": {
+      "steps_tg": 0.1588,
+      "excess_per_step": -0.00589,
+      "runs_per_step": -0.0004226,
+      "blocked_share": 0,
+      "n": 772
+     },
+     ">=0 (above sz_bot) | over the plate": {
+      "steps_tg": 3.711,
+      "excess_per_step": -0.001066,
+      "runs_per_step": -0.0001634,
+      "blocked_share": 0,
+      "n": 18045
+     }
+    },
+    "noncore_by_blocked": {
+     "not_blocked": {
+      "steps_tg": 22.61,
+      "excess_per_step": -0.0004021
+     },
+     "blocked": {
+      "steps_tg": 0,
+      "excess_per_step": null
+     }
+    },
+    "live_adv_events_tg": 0.6543,
+    "between_pitch": {
+     "dead_steps": 61861,
+     "adv_rate": 0,
+     "events_tg": 0,
+     "every_runner_one_base_share": null,
+     "runs_tg": 0
+    },
+    "last_pitch": {
+     "walks_in_W": 139,
+     "walk_extra_rate_W": 0,
+     "walk_extra_rate_outside": 0.00108,
+     "walk_excess_tg": -0.00003088,
+     "k_reached_tg": 0,
+     "k_reached_in_W_share": null
+    },
+    "wp_pb_estimate_tg": -0.002034,
+    "W_pitch_share": 0.0038,
+    "W_pitches_tg": 0.5788,
+    "W_pitches_blocked_share": 0,
+    "roe": {
+     "tg": 0.4901,
+     "on_bip_tg": 0.4901,
+     "no_spray": 2383,
+     "by_fielder_kind": {
+      "unk": {
+       "PU": {
+        "ch": 12921,
+        "roe": 113,
+        "per_1000": 8.745
+       },
+       "GB": {
+        "ch": 55129,
+        "roe": 2020,
+        "per_1000": 36.64
+       },
+       "FB": {
+        "ch": 24383,
+        "roe": 154,
+        "per_1000": 6.316
+       },
+       "LD": {
+        "ch": 28143,
+        "roe": 96,
+        "per_1000": 3.411
+       }
+      }
+     }
+    }
+   }
+  ],
+  "pitcher": {
+   "W_share": {
+    "split_half": {
+     "n": 1357,
+     "r": 0.5076,
+     "r_ci": [
+      0.4621,
+      0.5537
+     ],
+     "sb": 0.6734,
+     "sb_ci": [
+      0.6321,
+      0.7128
+     ],
+     "obs_sd": 0.0042,
+     "true_sd": 0.003006,
+     "true_sd_ci": [
+      0.002791,
+      0.003202
+     ]
+    },
+    "year_to_year": {
+     "n": 904,
+     "r": 0.08513,
+     "r_ci": [
+      0.02203,
+      0.1422
+     ]
+    },
+    "stable": true
+   },
+   "excess_events_catcher_adj": {
+    "split_half": null,
+    "year_to_year": null,
+    "stable": false
+   },
+   "excess_runs_catcher_adj": {
+    "split_half": null,
+    "year_to_year": null,
+    "stable": false
+   },
+   "size_per10_tg": {
+    "W_share": -0.00001245,
+    "excess": null
+   }
+  },
+  "pitcher_links": {
+   "seasons": 1562,
+   "W_share_vs_BB": {
+    "n": 1562,
+    "r": 0.5121,
+    "ci": [
+     0.4737,
+     0.5484
+    ]
+   },
+   "W_share_vs_zone": {
+    "n": 1562,
+    "r": -0.4604,
+    "ci": [
+     -0.4948,
+     -0.4234
+    ]
+   },
+   "W_share_by_BB_thirds": [
+    {
+     "n": 520,
+     "key_range": [
+      0.01176,
+      0.07583
+     ],
+     "value": 0.001891
+    },
+    {
+     "n": 521,
+     "key_range": [
+      0.07584,
+      0.1034
+     ],
+     "value": 0.003621
+    },
+    {
+     "n": 521,
+     "key_range": [
+      0.1034,
+      0.2143
+     ],
+     "value": 0.006068
+    }
+   ],
+   "excess_per_W_step_by_BB_thirds": [
+    {
+     "n": 374,
+     "key_range": [
+      0.02158,
+      0.08432
+     ],
+     "value": -0.003781
+    },
+    {
+     "n": 374,
+     "key_range": [
+      0.08437,
+      0.1098
+     ],
+     "value": 0.00008443
+    },
+    {
+     "n": 374,
+     "key_range": [
+      0.1098,
+      0.2143
+     ],
+     "value": -0.006229
+    }
+   ],
+   "W_share_vs_command": {
+    "n": 1562,
+    "r": -0.7732,
+    "ci": [
+     -0.7918,
+     -0.7529
+    ]
+   },
+   "W_share_by_command_thirds": [
+    {
+     "n": 520,
+     "key_range": [
+      2,
+      43
+     ],
+     "value": 0.007475
+    },
+    {
+     "n": 521,
+     "key_range": [
+      43,
+      54
+     ],
+     "value": 0.003981
+    },
+    {
+     "n": 521,
+     "key_range": [
+      54,
+      90
+     ],
+     "value": 0.00104
+    }
+   ]
+  },
+  "W_steps_with_runners_tg": 0.2537,
+  "pitches_tg": 151.5
+ },
+ "engine_W1": {
+  "W_pitch_share": [
+   0.03775,
+   0.03824,
+   0.03695
+  ],
+  "W_steps_tg": [
+   2.313,
+   2.36,
+   2.293
+  ],
+  "pitcher": {
+   "W_share": {
+    "split_half": {
+     "n": 1357,
+     "r": 0.7407,
+     "r_ci": [
+      0.7141,
+      0.7629
+     ],
+     "sb": 0.851,
+     "sb_ci": [
+      0.8332,
+      0.8655
+     ],
+     "obs_sd": 0.01548,
+     "true_sd": 0.01358,
+     "true_sd_ci": [
+      0.013,
+      0.01417
+     ]
+    },
+    "year_to_year": {
+     "n": 904,
+     "r": 0.1497,
+     "r_ci": [
+      0.0834,
+      0.2067
+     ]
+    },
+    "stable": true
+   },
+   "excess_events_catcher_adj": {
+    "split_half": null,
+    "year_to_year": null,
+    "stable": false
+   },
+   "excess_runs_catcher_adj": {
+    "split_half": null,
+    "year_to_year": null,
+    "stable": false
+   },
+   "size_per10_tg": {
+    "W_share": -0.00005454,
+    "excess": null
+   }
+  },
+  "pitcher_links": {
+   "seasons": 1562,
+   "W_share_vs_BB": {
+    "n": 1562,
+    "r": 0.6549,
+    "ci": [
+     0.6229,
+     0.6804
+    ]
+   },
+   "W_share_vs_zone": {
+    "n": 1562,
+    "r": -0.6221,
+    "ci": [
+     -0.6519,
+     -0.5925
+    ]
+   },
+   "W_share_by_BB_thirds": [
+    {
+     "n": 520,
+     "key_range": [
+      0.01176,
+      0.07583
+     ],
+     "value": 0.02705
+    },
+    {
+     "n": 521,
+     "key_range": [
+      0.07584,
+      0.1034
+     ],
+     "value": 0.03743
+    },
+    {
+     "n": 521,
+     "key_range": [
+      0.1034,
+      0.2143
+     ],
+     "value": 0.04966
+    }
+   ],
+   "excess_per_W_step_by_BB_thirds": [
+    {
+     "n": 520,
+     "key_range": [
+      0.01176,
+      0.07584
+     ],
+     "value": -0.001704
+    },
+    {
+     "n": 520,
+     "key_range": [
+      0.07589,
+      0.1034
+     ],
+     "value": -0.000266
+    },
+    {
+     "n": 521,
+     "key_range": [
+      0.1034,
+      0.2143
+     ],
+     "value": 0.0003836
+    }
+   ],
+   "W_share_vs_command": {
+    "n": 1562,
+    "r": -0.8357,
+    "ci": [
+     -0.8518,
+     -0.818
+    ]
+   },
+   "W_share_by_command_thirds": [
+    {
+     "n": 520,
+     "key_range": [
+      2,
+      43
+     ],
+     "value": 0.0518
+    },
+    {
+     "n": 521,
+     "key_range": [
+      43,
+      54
+     ],
+     "value": 0.04144
+    },
+    {
+     "n": 521,
+     "key_range": [
+      54,
+      90
+     ],
+     "value": 0.02453
+    }
+   ]
+  }
+ },
+ "engine_at_mlb_chance": [
+  {
+   "year": 2027,
+   "wp_pb_tg": 0.2257
+  },
+  {
+   "year": 2028,
+   "wp_pb_tg": 0.2285
+  },
+  {
+   "year": 2029,
+   "wp_pb_tg": 0.2258
+  }
+ ],
+ "mlb_at_own_chance": [
+  {
+   "year": 2024,
+   "wp_pb_tg": 0.285
+  },
+  {
+   "year": 2025,
+   "wp_pb_tg": 0.2756
+  },
+  {
+   "year": 2026,
+   "wp_pb_tg": 0.3169
+  }
+ ]
+}
