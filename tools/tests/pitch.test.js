@@ -479,6 +479,38 @@ module.exports = function (t) {
     for (const x of inPlay(trial(off, MID, 'cpu', 600))) assert.strictEqual(x.r.contact.spinZ, 0);
   });
 
+  // R2.3j3a (docs/overhaul/phase2-r23.md 6.3 item 1a): the depth link, off until its keys are set in B3.tune.
+  t.test('the depth link: off without its keys; a late swing met deep goes the other way and softer', () => {
+    const off = inPlay(trial(setup({}, 'depth'), MID, 'cpu', 600));
+    for (const x of off) assert.strictEqual(x.r.contact.depth, undefined);
+    const on = (pull, loss) => {
+      const env = setup({}, 'depth'), S = env.B3.tune.SWING, at = [0, 25, 30, 35, 40, 60];
+      S.depthMap = { tm: [-60, 0, 60], depth: [60, 30, 0] };
+      if (pull) S.depthPull = { at, deg: [40, 40, 40, -40, -40, -40] };
+      if (loss) S.depthLoss = { at, mul: [0.8, 0.8, 0.8, 1, 1, 1] };
+      return env;
+    };
+    const one = (env, tm) => { for (;;) { const p = env.B3.pitch.throw(env.g, MID), r = env.B3.pitch.resolve(env.g, p, { swing: true, timing: tm }); if (r.contact) return r.contact; } };
+    near(one(on(false, false), 30).depth, 15, 1e-9, 'the depth table (30 ms late: 15 in)');
+    near(one(on(false, false), -30).depth, 45, 1e-9, 'the depth table (30 ms early: 45 in)');
+    const dir = (tm) => avg(Array.from({ length: 300 }, () => 0).map(((env) => () => one(env, tm).pull)(on(true, false))));
+    assert.ok(dir(20) < dir(-20) - 40, 'deep goes the other way: pull ' + dir(20).toFixed(1) + ' against ' + dir(-20).toFixed(1));
+    const ev = (loss) => avg(Array.from({ length: 300 }, () => 0).map(((env) => () => one(env, 20).ev)(on(false, loss))));
+    assert.ok(ev(true) < ev(false) * 0.85, 'deep loses exit speed');
+  });
+
+  t.test('Gate 1 read per pitch (centred): off without PITCH.devRead; with it a pitch that strays more than the type\'s mean is read less', () => {
+    // scat: the throw's break scatter (FF's multiplier 1), or none ({}): with no scatter devRead changes nothing.
+    const run = (dr, scat) => { const e = setup({ pit: { scat: scat ? { FF: 1 } : {} } }, 'devread'); if (dr) { e.B3.tune.PITCH.devRead = dr; e.B3.tune.PITCH.devMean = { FF: 1.5 }; }
+      return Array.from({ length: 4000 }, () => e.B3.pitch.throw(e.g, MID)); };
+    const unread = (ps) => ps.filter((p) => !p.read).length / ps.length;
+    assert.strictEqual(unread(run(0.5, false)), unread(run(0, false)), 'no scatter, no change');
+    for (const p of run(0, true)) assert.strictEqual(p.dev, undefined, 'no dev on the pitch while off');
+    const on = run(0.5, true), mean = on.reduce((a, p) => a + p.dev, 0) / on.length;
+    const far = on.filter((p) => p.dev > mean), near = on.filter((p) => p.dev <= mean);
+    assert.ok(unread(far) > unread(near) + 0.03, 'a far throw is read less: ' + unread(far).toFixed(3) + ' against ' + unread(near).toFixed(3));
+  });
+
   t.test('the same seed gives the same pitches and swings', () => {
     const a = trial(setup({}, 'same'), { type: 'CH', x: 0.2, z: 2 }, 'cpu', 300);
     const b = trial(setup({}, 'same'), { type: 'CH', x: 0.2, z: 2 }, 'cpu', 300);

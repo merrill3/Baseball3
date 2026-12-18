@@ -1,0 +1,33 @@
+fly balls (25-50 deg) 72699; opposite 43.3 %, EV 90.2, 100+ mph 20.5 %, HR 17.8 %
+mean term (deg toward the opposite field): all fly balls / opposite ones
+  base     -17.00  -17.00
+  path      -0.55   -0.04
+  tm        -2.30    3.07
+  inside    -0.08    1.08
+  lift      32.21   42.91
+  top       -0.27   -0.11
+  ang        0.00    0.00
+  noise     -3.80    0.97
+the term that sent them (largest push the other way): share of the opposite fly balls, their EV, 100+ mph share, HR rate, read share, mean timing (ms)
+  path      0
+  tm       14.0 %   EV 87.6   100+ 20.5 %   HR 18.7 %   read 82.6 %   timing 32.3
+  inside    0.8 %   EV 87.9   100+ 22.9 %   HR 17.1 %   read 81.7 %   timing 5.4
+  lift     77.0 %   EV 90.1   100+ 18.4 %   HR 15.7 %   read 87.3 %   timing -2.3
+  top       0
+  ang       0
+  noise     8.3 %   EV 96.2   100+ 40.6 %   HR 36.4 %   read 84.6 %   timing 1.5
+still opposite without the term (share of all fly balls; today 43.3 %):
+  without path   43.9 %
+  without tm     43.3 %
+  without inside 42.9 %
+  without lift   5.9 %
+  without top    43.6 %
+  without ang    43.3 %
+  without noise  45.8 %
+opposite fly balls by timing (ms; above 0 late): share, EV
+  -200..-20   10.6 %  EV 83.1   (oppo share of the bin 27.4 %)
+  -20..-5     23.9 %  EV 90.9   (oppo share of the bin 37.5 %)
+  -5..5       20.6 %  EV 93.6   (oppo share of the bin 43.5 %)
+  5..20       25.2 %  EV 93.3   (oppo share of the bin 49.7 %)
+  20..200     19.7 %  EV 85.9   (oppo share of the bin 65.4 %)
+unread pitches: share of all fly balls 14.8 %, of opposite ones 13.6 %; EV of unread / read fly balls 90.7 / 92.2

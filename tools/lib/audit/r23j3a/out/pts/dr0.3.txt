@@ -1,0 +1,35 @@
+point: tools/lib/audit/r23j3a/out/set/dr0.3.json {"PITCH":{"devRead":0.3}}
+season 2027 (seed 1): 2431 games, 717910 pitches, 55.7 s
+season 2028 (seed 2): 2435 games, 720248 pitches, 56.4 s
+season 2029 (seed 3): 2432 games, 720980 pitches, 57.8 s
+point.js: 342673 balls in play with terms; unmatched {"align":0,"rv":77,"terms":0}
+team-games 14596; runs 3.921, HR 1.086 a team-game; mean LA 14.05 (342673 balls in play)
+pull    20.2 % of flies; EV 93.3, 95+ 53.5 %, HR 31.0 %; HR on 95+ 56.3 %
+center  36.9 % of flies; EV 92.6, 95+ 50.7 %, HR 10.9 %; HR on 95+ 21.4 %
+oppo    42.9 % of flies; EV 89.9, 95+ 39.2 %, HR 17.5 %; HR on 95+ 43.6 %
+hitter-seasons (150+ balls in play, 300+ PA): 863
+all           n  863 mean LA 14.2 SD 4.6 | wOBA per SD of mean LA 0.0012 (about 0.6 runs per 600 PA)
+   wOBA by mean LA <6 | 6-9 | 9-12 | 12-15 | 15-18 | 18-21 | 21+ : 0.272 (27) | 0.297 (96) | 0.303 (160) | 0.304 (206) | 0.302 (194) | 0.302 (121) | 0.294 (59)
+opposite-field fly balls 29398
+  EV 0-85        27.0 % of oppo flies, HR 0.0 %
+  EV 85-95       33.8 % of oppo flies, HR 1.1 %
+  EV 95-100      18.8 % of oppo flies, HR 19.7 %
+  EV 100-105     13.2 % of oppo flies, HR 56.1 %
+  EV 105-200      7.2 % of oppo flies, HR 83.0 %
+  95+, LA 25-30  11.0 % of oppo flies, HR 52.2 %
+  95+, LA 30-35   9.4 % of oppo flies, HR 59.7 %
+  95+, LA 35-40   8.1 % of oppo flies, HR 48.4 %
+  95+, LA 40-51  10.7 % of oppo flies, HR 17.2 %
+  95+, oppo 15-25 14.7 % of oppo flies, HR 27.5 %
+  95+, oppo 25-35 13.3 % of oppo flies, HR 42.4 %
+  95+, oppo 35-99 11.2 % of oppo flies, HR 66.4 %
+balls in play 342673; with depth 342673; with timing 342673
+  depth quantiles (in): -92.31 -16.56 -5.56 1.74 7.49 12.34 16.5 20.36 23.7 27.68 30.58 33.54 36.64 39.91 43.41 46.99 51.07 55.78 61.7 70.54 137.63
+  timing quantiles (ms): -77 -30 -24 -19 -16 -13 -10 -8 -5 -3 -1 1 4 6 9 12 15 19 24 31 79
+fly balls (25-50 deg) 68459: opposite 42.9 %, pulled 20.2 %; opposite EV 89.9, 100+ 20.4 %, HR 17.5 % (95+ 43.6 %)
+by contact depth (edges -1.73 / 25.62 / 29.3 / 32.78 / 37.1 / 67.59; 68459 fly balls with depth): share, opposite, pulled, EV, opposite EV (100+), opposite HR
+  -1.73..25.62   39.0 %  oppo  54.6  pulled  10.4  EV 91.4  oppo EV 90.3 (23.6)  HR 21.1
+  25.62..29.3     6.0 %  oppo  43.0  pulled  18.4  EV 95.5  oppo EV 93.7 (27.9)  HR 23.2
+  29.3..32.78     4.1 %  oppo  41.6  pulled  19.1  EV 95.3  oppo EV 93.1 (27.4)  HR 21.3
+  32.78..37.1     6.5 %  oppo  42.9  pulled  20.1  EV 95.2  oppo EV 93.0 (25.1)  HR 20.3
+  37.1..67.59    44.3 %  oppo  32.8  pulled  29.1  EV 90.3  oppo EV 87.6 (12.7)  HR 10.1
