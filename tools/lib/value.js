@@ -109,7 +109,7 @@ function measure(B3, s, set, opts) {
     f.live[sn.pitcher] = copyLive(sn.live);
     for (const b of g.bases) if (b && !f.live[b.resp]) f.live[b.resp] = freshLive();
     g.pending = { kind: 'change', side: 1 - sn.h, pitcher: sn.pitcher, bullpen: [] };
-    let k = 0, seen = 0, pa = null;
+    let k = 0, seen = 0, pa = null, lastX = null;
     for (;;) {
       const d = g.pending;
       let a;
@@ -126,7 +126,7 @@ function measure(B3, s, set, opts) {
           if (B3.data.inZone(e.x, e.z)) { counts.z++; if (swung) counts.zsw++; if (e.r === 'S') counts.zwh++; } else { counts.oz++; if (swung) counts.ozsw++; }
           if (e.r === 'S') counts.whiff++; else if (e.r === 'F') counts.foul++;
           else if (e.r === 'X' && e.ev !== undefined) { counts.bip++; counts.ev += e.ev; if (e.ev >= 95) counts.hard++; }
-          if (e.r === 'X' && e.la !== undefined) { counts.la += e.la; counts.laN++; } // R2.2e: the mean launch angle (tools/swingpath.js)
+          if (e.r === 'X' && e.la !== undefined) { counts.la += e.la; counts.laN++; lastX = e; } // R2.2e: the mean launch angle (tools/swingpath.js)
         } else if (e.e === 'sb') counts.sb++;
         else if (e.e === 'cs') counts.cs++;
       }
@@ -144,6 +144,7 @@ function measure(B3, s, set, opts) {
     sum += v; sumSq += v * v;
     side[sn.h][0] += v; side[sn.h][1]++;
     if (vals) vals[n - from] = v;
+    if (opts.onPA) opts.onPA(n, pa, lastX, v); // R2.3d4 (Claude's default): each replayed plate appearance, its end and its last ball in play
   }
   const n = to - from;
   return { value: sum / n, n: n, counts: counts, sum: sum, sumSq: sumSq, vals: vals,

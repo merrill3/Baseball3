@@ -1,0 +1,3 @@
+pull    28.5 % of flies; EV 92.6, 95+ 52.2 %, HR 34.7 %; HR on 95+ 64.7 %
+center  36.4 % of flies; EV 90.7, 95+ 44.2 %, HR 7.6 %; HR on 95+ 17.3 %
+oppo    35.1 % of flies; EV 86.7, 95+ 25.2 %, HR 5.0 %; HR on 95+ 19.3 %
