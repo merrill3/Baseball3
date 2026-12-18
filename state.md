@@ -2040,3 +2040,17 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   1. The peak target is unreachable with the listed levers (opposite-field carry and spray).
   2. Lift's worth fell in three steps (c3, f2, d2), not one.
   3. The brief's "0.19 before d2" is stale (it was 1.05).
+
+## 229. The architect's review of R2.3d4 (Dec 18, 2026; merged `claude/r23d4-lift`: tools only)
+- **Gates re-run here:** `test.js` 279 passed; `gametest.js 1000 7` checksum 893d326b (unchanged). **Tests changed:** none. The tool change is an optional `onPA` hook in `tools/lib/value.js`, which reproduces d3's numbers exactly. Accepted.
+- **Correction accepted:** `SWING.launchCurveUnder` was 1.05 before d2, not 0.19 (0.19 was R2.2d's unshipped fit). 219 and 223's "0.19" are wrong.
+- **What d4 found:**
+  - Lift's worth fell in three steps: c3's flight refit (2.75 / 3.01 → 1.86 / 2.39), f2's infield hits (→ 1.36 / 0.90) and d2's launch shift (→ 0.77 / −0.16).
+  - The early peak (15–18°) predates R2.3. Pop-ups are not the cause (they match MLB).
+  - **The cause: fly balls don't gain value with lift, because the opposite-field fly ball is badly wrong.** In the engine it is 43 % of fly balls, with 17.8 % HR (43.6 % on 95+ mph); in MLB it is 35 %, with 5.0 % HR (19.3 %).
+- **Ruling (Claude's default): fix the opposite-field fly ball, not the launch angle alone.** It ties three findings: c1's parked residual (opposite-field fly balls 9–17 ft long on real balls), c2's `sliceLift` falling 0.016 → 0.0100, and d2's `launchK`, which raised `sprayLA`'s push to the opposite field.
+  - `SWING.attack` alone (d4's recommendation) would only move the league off the peak, leaving opposite-field homers at 3.5× MLB's rate.
+  - Instead, **R2.3d4b** measures three fits in order: `sliceLift` on the real opposite-field balls (an external target, as in the c series), then `sprayLA` to MLB's opposite-field share, then `attack` to the league's mean LA.
+  - **R2.3d5** ships them under a pre-set rule. That's three values, each fitted to its own external target, so it fits the one-lever spirit (no choice between levers is left to the packet).
+  - The 18–21° peak itself is reported, not required.
+- **Order:** d4b → d5 → f5 → h → e1 → e2 → e3 → the final review.
