@@ -3170,3 +3170,86 @@ R2.3n1 is done on `claude/r23n1-fielding` (not merged). Nothing shipped; three o
   3. `devRead` can't reach MLB's exit-speed slope (−0.13), and it turns the chase slope the wrong way.
   4. The engine's fly balls lean deep (29 % in MLB's deepest fifth at F, against 20 %): the launch angle doesn't follow depth as MLB's does.
   5. j1's term split (244) needs a re-read on aligned rows.
+
+### Round 2 (Dec 18, 2026; the architect's text in `phase2-r23.md` 6.3 item 1a and `state.md` 263; same branch; ships nothing)
+**Defaults that shape scope** (Claude's defaults):
+- **`PITCH.devMean`** (new, per type) holds "the type's mean dev": the league's mean scatter size over one engine season (seed 1; `devmean.js`). In inches: FF 2.291, SI 2.513, FC 2.825, SL 2.789, CU 2.788, CH 3.008, FS 3.582. A throw with no scatter draw is read as before.
+- **The shape's "relative to its mean"** is the plain mean of the five fifths, for MLB and the engine alike. The renormalization averages the multiplier over every ball in play at its mapped depth (355,531 balls), as the text says.
+- **The shape has no 100+ term** (that's a level). The 100+ share is reported.
+- **Steps 1–2 are round 1's** (the table, and the curve at `sprayLA` 1.475): the new order leaves them unchanged.
+- **The pitch carries `dev`** only while `devRead` is on, for the tools and the test, as the contact's `depth`.
+
+**Result: the level mostly comes back, and the shape holds.** At G (below), with no hold:
+- runs **3.91**, HR **0.95** (round 1: 2.57, 0.48); K % **24.8** (base 24.9; round 1 29.1)
+- opposite 35.3 %, mean LA 13.62, whiff slope +0.34 an inch
+- **The opposite fly balls stay too hard:** HR 11.5 % (gate 5.0 ± 2.5), 100+ 12.4 % [8.0]. That's because the shape keeps the league's level, and the engine's fly balls are about 1 mph harder than MLB's at every depth.
+- **Lift's slope 0.3** (gate 1.9 ± 1.0), peak 12–15; paired worth 0.56 / 0.50.
+- **Either named hold lands runs and HR in their gates, but neither lands the opposite HR rate or the slope.** d5's rule would still fail on those two.
+
+**The fit, in the new order:**
+- **(1) The table** and **(2) `depthPull`:** round 1's, unchanged (`out/depthmap.json`, `out/pull-fit.json`, `sprayLA` 1.475).
+- **(3) `devRead` centred**, with the table and the curve on: the whiff slope is +0.31 at 0.2, +0.88 at 0.4, **+0.34 at 0.21 (chosen; MLB +0.35)**. The runs hold: 4.21 / 4.27 / 4.18 (the same point without `devRead` plays about 4.2).
+  - The exit-speed slope is +0.01 / −0.04 / 0.00 (MLB −0.13). It moves only at 0.4, where whiffs overshoot, so it **stays out of this knob's reach**.
+  - The chase slope stays the wrong way: +0.47 at 0.21 [MLB −0.12].
+- **(4) `depthLoss` as a shape** (`fit.js shape`, on the point with 1–3 on), `lateLoss` 0: raw 1.1788 / 0.8726 / 0.9401 / 0.9359 / 1.0229 / 1, mean over all balls in play 0.9477, so **mul 1.2439 / 0.9208 / 0.992 / 0.9876 / 1.0794 / 1.0552**.
+  - The relative exit speed by fifth matches MLB's exactly: 0.947 / 0.987 / 1.015 / 1.039 / 1.013.
+  - With `lateLoss` 0.47: mul 1.2955 / 0.9187 / 0.9898 / 0.9844 / 1.0771 / 1.0488.
+- **(5) `sprayLA` × `attack`**, a 2 × 2 grid (0.9 / 0.4 × 11.5 / 10.5):
+  - opposite 37.6 · 36.9 · 32.5 · 32.3 %; mean LA 13.45 · 14.55 · 13.71 · 14.78; runs 3.97 · 3.98 · 3.88 · 3.90.
+  - Interpolated: **`sprayLA` 0.66, `attack` 10.35 (G).**
+
+| (3 seasons, seeds 1–3) | base | round 1 F | **round 2 G** | G + `offLoss` 0.20 | G + `collision` 0.25 | MLB / gate |
+|---|---|---|---|---|---|---|
+| runs · HR a team-game | 4.444 · 1.178 | 2.570 · 0.484 | **3.914 · 0.951** | 4.400 · 1.167 | 4.985 · 1.473 | 4.3–4.6 · 1.07–1.21 |
+| mean LA | 14.54 | 13.62 | **13.62** | 13.19 | 13.66 | 13.4 ± 0.7 |
+| fly balls opposite · pulled | 43.3 · 19.8 % | 35.3 · 28.6 | **35.3 · 28.6** | 34.5 · 29.0 | 35.3 · 28.3 | 35.1 · 28.5 |
+| opposite flies: HR (95+) · 100+ | 17.8 (43.6) · 20.5 % | 5.9 (33.3) · 5.5 | **11.5 (40.6) · 12.4** | 14.9 (40.2) · 17.1 | 18.5 (46.5) · 21.1 | 5.0 ± 2.5 (19.3) · 8.0 |
+| opposite by depth fifth | 58.5 · 46.3 · 42.0 · 37.6 · 29.5 | 69.7 · 42.6 · 23.7 · 11.4 · 2.8 | **70.5 · 43.2 · 23.9 · 11.4 · 2.6** | | | 77.0 · 50.9 · 30.2 · 13.5 · 4.9 |
+| fly-ball EV by fifth | 89.8 · 95.1 · 95.6 · 94.2 · 88.1 | 82.6 · 86.6 · 88.6 · 90.6 · 87.5 | **85.9 · 89.4 · 92.3 · 94.5 · 91.9** | 87.8 · 91.6 · 94.6 · 96.9 · 95.1 | | 85.0 · 88.6 · 91.1 · 93.3 · 90.9 |
+| per pitch, an inch: EV · whiff · chase | +0.02 · −0.38 · −0.15 | +0.03 · +0.31 · +0.65 | **+0.03 · +0.34 · +0.60** | +0.01 · +0.33 · +0.48 | +0.03 · +0.30 · +0.48 | −0.13 · +0.35 · −0.12 |
+| Lift: slope · peak bin | 0.3 · 15–18 | 0.0 · 12–15 | **0.3 · 12–15** | 0.5 · 12–15 | 1.5 · 21+ | 1.9 ± 1.0 · 18–21 |
+| paired Lift worth, seeds 1 / 2 | 0.77 / −0.16 | −0.45 / −0.06 | **0.56 / 0.50** | | | 3.79 [1.86–5.81] |
+| K % | 24.9 | 29.1 | **24.8** | | | 22.3 |
+
+- **Whiffs a swing at G** [MLB]: FF 23.3 [21.8], SI 22.2 [13.6], FC 25.9 [22.8], SL 33.3 [32.7], CU 33.8 [31.6], CH 31.9 [31.0], FS 33.0 [34.4]. These are the base's within 0.3 points: the centred read keeps the type levels.
+- **The ledger at G** (`out/pts/G.ledger.txt`; runs a team-game against MLB, base → G): fly balls +0.05 → **−0.29**, pop-ups −0.25 → **−0.36**, strikeouts −0.36 → −0.32, grounders +0.18 → **+0.29**, liners +0.34 → +0.11, walks +0.11 → +0.10.
+  - Contact: 95+ mph fly balls 2.37 → **1.84** [2.45]; pop-ups 2.71 → **3.10** [2.66]; liners 5.83 → 5.00 [5.62]; grounders soft 5.69 → 5.97, hard 5.75 → 5.93.
+  - Total count +0.10 → −0.54, quality −0.14 → +0.02, conversion +0.42 → +0.39.
+  - What's lost now is the batted-ball mix (more pop-ups and grounders, fewer hard fly balls and liners), not exit speed. That fits j1's ledger prediction for a `sprayLA` cut (fly balls and pop-ups about −0.4).
+
+**The holds each named lever would need** (straight lines through G and one probe; reported, not used):
+- **`offLoss` 0.34 → 0.20** lands runs at **4.400** and HR at **1.167** (both inside).
+  - But the opposite flies' HR is 14.9 % and their 100+ share 17.1 %, and the slope is 0.5. It hardens the mishits, as d4b found.
+- **`collision` 0.2277 → about 0.238** (0.25 gave 4.99 runs, 1.47 HR): about 4.40 runs and **1.19 HR**, with the opposite HR about 14.7 % (interpolated).
+  - The slope reaches 1.5 at 0.25, so somewhere near 1 at the hold (not measured).
+- **Neither brings the opposite fly balls' HR rate near 5 %.** Both raise the whole league's exit speed, and the opposite flies are already 1 mph hot in the shape's level. **d5's rule would still fail on the opposite HR rate and probably the slope.**
+
+**(iv) j1's term split, re-read on aligned rows** (`termsj1.js` with j1's `tweak.js`, matched by the contact; `out/termsj1.txt`; today's engine). j1's finding stands, and is stronger:
+- **Which term sends the opposite fly balls:** `sprayLA × lift` (met under) **77.0 %** (j1: 72.5), timing 14.0 % (15.1), noise 8.3 % (11.5), inside 0.8 %.
+- **Without the met-under term** only **5.9 %** of fly balls go the other way (j1: 12.8).
+- **One correction:** the sources don't all come off equally hard, as j1's misaligned rows showed. The timing-sent ones are 87.6 mph (100+ 20.5 %), the met-under ones 90.1 (18.4 %), the noise-sent ones 96.2 (40.6 %).
+- By timing, the opposite flies' EV is 83.1 / 90.9 / 93.6 / 93.3 / **85.9** from early to late (20+ ms late: 65.4 % opposite). Unread against read fly balls: 90.7 / 92.2 mph.
+
+**Proposed values (round 2; not shipped):**
+- `SWING.depthMap` and `depthPull`: round 1's.
+- `PITCH.devRead` **0.21** with `PITCH.devMean` = `out/devmean.json`.
+- `SWING.depthLoss` mul **1.2439 / 0.9208 / 0.992 / 0.9876 / 1.0794 / 1.0552**, with `lateLoss` 0.
+- `sprayLA` **0.66**, `attack` **10.35**.
+- Hold, if one is named: `offLoss` 0.20, or `collision` about 0.238.
+
+**What's still open** (the architect's):
+1. **The opposite fly balls' HR rate** (11.5 % at G; 14–15 % at either hold). The shape keeps the league's level, so the engine's hot fly balls stay hot at every depth (+0.9 to +1.2 mph).
+2. **Lift's slope** (0.3; the peak at 12–15).
+3. The per-pitch exit-speed slope and chase sign (`devRead` can't reach them).
+4. The run gap is now in the batted-ball mix: pop-ups +0.4, 95+ fly balls −0.5 a team-game.
+
+**Round 2's gates:**
+- `node tools/test.js`: **all tests passed (290)**. The `devRead` test is rewritten for the centred form, not loosened: it now also asserts that a far throw is read less than a near one, and that no `dev` appears while off.
+- `node tools/gametest.js 1000 7`: **checksum 893d326b**, all checks passed, with every key absent.
+- Nothing ships, so `seasontest.js`, the ladders and the drift guard weren't re-run. The browser checks are the architect's.
+
+**Tests changed:** none loosened. The round 1 `devRead` test (added by this packet) is replaced by the centred form's test, which asserts more.
+
+**Tools added:** `devmean.js`, `termsj1.js`, and `fit.js shape`.
+
+**Hand-off:** `claude/r23j3a-depth` is pushed; nothing is merged. The architect reviews round 2.

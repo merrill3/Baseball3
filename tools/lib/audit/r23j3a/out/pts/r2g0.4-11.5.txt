@@ -1,1 +1,35 @@
 point: tools/lib/audit/r23j3a/out/set/r2g0.4-11.5.json {"SWING":{"depthMap":{"tm":[-76,-29,-23,-19,-15,-12,-10,-7,-5,-3,-1,2,4,6,9,12,15,19,24,31,78],"depth":[71.59,43.08,40.09,38.12,36.58,35.25,34.04,32.95,31.92,30.92,29.94,28.96,27.98,26.97,25.92,24.77,23.51,22.05,20.2,17.43,-5]},"depthPull":{"at":[-1.73,25.62,29.3,32.78,37.1,67.59],"deg":[75.69,32.61,4.39,-0.99,-29.36,-86.96]},"sprayLA":0.4,"depthLoss":{"at":[-1.73,25.62,29.3,32.78,37.1,67.59],"mul":[1.2439,0.9208,0.992,0.9876,1.0794,1.0552]},"lateLoss":0,"attack":11.5},"PITCH":{"devRead":0.21,"devMean":{"FC":2.825,"CU":2.788,"CH":3.008,"FF":2.291,"SI":2.513,"FS":3.582,"SL":2.789}}}
+season 2027 (seed 1): 2430 games, 724578 pitches, 59.4 s
+season 2028 (seed 2): 2434 games, 722310 pitches, 66.1 s
+season 2029 (seed 3): 2432 games, 727016 pitches, 69.1 s
+point.js: 360871 balls in play with terms; unmatched {"align":0,"rv":106,"terms":0,"skipped":58239}
+team-games 14592; runs 3.904, HR 0.985 a team-game; mean LA 14.78 (360871 balls in play)
+pull    30.9 % of flies; EV 93.2, 95+ 51.2 %, HR 28.1 %; HR on 95+ 53.4 %
+center  36.7 % of flies; EV 90.0, 95+ 38.3 %, HR 6.6 %; HR on 95+ 17.1 %
+oppo    32.3 % of flies; EV 87.6, 95+ 27.9 %, HR 11.7 %; HR on 95+ 41.1 %
+hitter-seasons (150+ balls in play, 300+ PA): 878
+all           n  878 mean LA 14.8 SD 3.9 | wOBA per SD of mean LA 0.0006 (about 0.3 runs per 600 PA)
+   wOBA by mean LA <6 | 6-9 | 9-12 | 12-15 | 15-18 | 18-21 | 21+ : 0.299 (9) | 0.297 (57) | 0.298 (149) | 0.299 (242) | 0.305 (237) | 0.299 (127) | 0.297 (57)
+opposite-field fly balls 23207
+  EV 0-85        34.3 % of oppo flies, HR 0.0 %
+  EV 85-95       37.8 % of oppo flies, HR 0.8 %
+  EV 95-100      15.0 % of oppo flies, HR 18.9 %
+  EV 100-105      8.4 % of oppo flies, HR 56.1 %
+  EV 105-200      4.5 % of oppo flies, HR 86.8 %
+  95+, LA 25-30   9.3 % of oppo flies, HR 47.3 %
+  95+, LA 30-35   7.3 % of oppo flies, HR 55.9 %
+  95+, LA 35-40   5.0 % of oppo flies, HR 43.1 %
+  95+, LA 40-51   6.3 % of oppo flies, HR 12.7 %
+  95+, oppo 15-25 10.9 % of oppo flies, HR 23.1 %
+  95+, oppo 25-35  9.4 % of oppo flies, HR 40.6 %
+  95+, oppo 35-99  7.6 % of oppo flies, HR 67.5 %
+balls in play 360871; with depth 360871; with timing 360871
+  depth quantiles (in): -5 17.43 20.2 21.68 23.15 24.35 25.54 26.27 26.97 27.98 28.96 29.61 30.43 31.42 32.44 33.31 34.64 35.69 37.35 40.09 67.34
+  timing quantiles (ms): -69 -23 -17 -13 -11 -8 -6 -4 -2 0 2 4 6 8 10 13 16 20 24 31 80
+fly balls (25-50 deg) 71781: opposite 32.3 %, pulled 30.9 %; opposite EV 87.6, 100+ 12.9 %, HR 11.7 % (95+ 41.1 %)
+by contact depth (edges -1.73 / 25.62 / 29.3 / 32.78 / 37.1 / 67.59; 71781 fly balls with depth): share, opposite, pulled, EV, opposite EV (100+), opposite HR
+  -1.73..25.62   31.8 %  oppo  65.8  pulled   3.6  EV 85.9  oppo EV 86.7 (12.4)  HR 12.6
+  25.62..29.3    20.0 %  oppo  35.1  pulled  17.8  EV 89.7  oppo EV 88.8 (10.6)  HR 8.9
+  29.3..32.78    17.0 %  oppo  16.7  pulled  34.5  EV 92.6  oppo EV 90.5 (18.5)  HR 11.9
+  32.78..37.1    18.5 %  oppo   7.3  pulled  55.5  EV 94.7  oppo EV 89.6 (19.6)  HR 12.8
+  37.1..67.59    12.7 %  oppo   1.4  pulled  79.4  EV 92.1  oppo EV 83.0 (17.6)  HR 8.0
