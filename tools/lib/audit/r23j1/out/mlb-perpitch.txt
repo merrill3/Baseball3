@@ -1,0 +1,47 @@
+pitches 2126614
+
+(a) THE MISREAD PROXY: the break away from the pitcher-season-type usual (1931308 pitches; residuals against type x location x count; whiff, chase, pull and oppo in points)
+  tenth  inches         EV      LA    pull   oppo  flyOppo  whiff  chase   n(BIP)
+     1  0.00-0.90      +0.16  +0.22  -0.18  +0.22  +0.69  -0.66  +0.05    34800
+     2  0.90-1.32      +0.15  +0.54  -0.57  +0.38  +0.51  -0.24  +0.31    34462
+     3  1.32-1.69      +0.15  -0.20  -0.03  +0.01  +0.25  -0.25  +0.40    34392
+     4  1.69-2.04      -0.00  +0.07  -0.23  -0.15  -0.83  -0.05  +0.43    34011
+     5  2.04-2.40      +0.06  +0.04  -0.48  +0.39  -0.38  -0.07  +0.59    33994
+     6  2.40-2.80      +0.01  -0.12  +0.34  -0.26  +0.53  +0.17  +0.26    33707
+     7  2.80-3.28      -0.13  -0.21  +0.01  -0.30  -0.56  +0.19  +0.31    33440
+     8  3.28-3.89      -0.12  -0.23  +0.11  +0.27  +0.52  +0.35  +0.38    33252
+     9  3.89-4.87      -0.20  -0.58  +0.16  +0.05  +0.69  +0.67  +0.03    32661
+    10  4.87-40.29     -0.54  -0.02  +0.40  -0.11  -0.34  +1.35  -0.38    31065
+  slope a inches: ev -0.126 +- 0.015, la -0.061 +- 0.029, pull 0.142 +- 0.051, oppo -0.038 +- 0.046, flyOppo -0.084 +- 0.099, whiff 0.350 +- 0.025, chase -0.116 +- 0.025
+  EV slope a inch by type: FF -0.290 (104248), SI -0.130 (65384), FC 0.085 (27308), SL -0.087 (44581), ST -0.143 (22805), CU -0.101 (23516), CH -0.012 (37206), FS -0.179 (10736)
+
+(b) THE TUNNEL PROXY: the early-path distance from the previous pitch, different type only (1029879 pitches; residuals against type x location x count; whiff, chase, pull and oppo in points)
+  tenth  inches         EV      LA    pull   oppo  flyOppo  whiff  chase   n(BIP)
+     1  0.01-2.63      +0.20  +0.37  -0.72  +0.25  +0.90  -1.77  +8.36    25182
+     2  2.63-3.84      +0.22  +0.07  -0.12  -0.48  -0.09  -1.31  +6.96    24390
+     3  3.84-4.86      +0.16  +0.37  +0.06  -0.18  +0.94  -1.16  +5.14    23727
+     4  4.86-5.85      +0.18  +0.18  -0.40  +0.20  -0.12  -0.97  +3.94    22853
+     5  5.85-6.85      +0.10  -0.07  -0.57  -0.19  -0.12  -0.62  +1.78    21960
+     6  6.85-7.92      +0.12  -0.03  +0.41  -0.31  +0.27  -0.62  +0.52    20913
+     7  7.92-9.15      +0.12  +0.11  +0.43  -0.23  -0.50  -0.35  -1.70    19720
+     8  9.15-10.69     +0.23  +0.28  +0.82  -0.84  -0.83  -0.09  -3.95    17957
+     9  10.69-13.01    +0.14  +0.66  +1.01  -0.86  -1.70  +0.32  -7.00    15609
+    10  13.01-65.33    +0.14  +0.09  +1.34  -0.74  -1.08  +0.81 -10.87    11649
+  slope a inches: ev -0.005 +- 0.008, la 0.005 +- 0.016, pull 0.148 +- 0.029, oppo -0.069 +- 0.026, flyOppo -0.169 +- 0.056, whiff 0.181 +- 0.015, chase -1.358 +- 0.013
+  after a same-type pitch (reference): ev -0.32, la -0.39, oppo 0.56, whiff 1.31, chase 1.12
+
+(c) FLY BALLS (25-50 deg) 89831; opposite 35.2 %
+  opposite fly balls by exit speed: 0-85 35.0 % (oppo share of the bin 42.6, HR 0.0); 85-90 17.8 % (oppo share of the bin 46.2, HR 0.0); 90-95 22.0 % (oppo share of the bin 43.5, HR 0.7); 95-100 17.3 % (oppo share of the bin 32.0, HR 8.2); 100-105 7.0 % (oppo share of the bin 17.4, HR 38.3); 105-130 1.0 % (oppo share of the bin 5.1, HR 81.8)
+  opposite fly balls at 100+ mph: 8.0 %; mean EV oppo / center / pulled 86.7 / 90.7 / 92.6
+  contact depth (in, intercept y; 86270 fly balls with it): mean pulled / center / oppo 36.85 / 31.72 / 26.63
+  by contact depth fifth (deep -> out front): -1.7..25.6 oppo 77.0 %, pulled 2.9 %, EV 85.0, oppo EV 85.6 (100+ 7.2 %)
+    25.6..29.3 oppo 51.1 %, pulled 9.6 %, EV 88.6, oppo EV 88.1 (100+ 8.9 %)
+    29.3..32.8 oppo 30.3 %, pulled 20.8 %, EV 91.1, oppo EV 88.3 (100+ 8.8 %)
+    32.8..37.1 oppo 13.6 %, pulled 39.8 %, EV 93.3, oppo EV 87.3 (100+ 8.1 %)
+    37.1..67.6 oppo 4.9 %, pulled 68.4 %, EV 90.9, oppo EV 76.2 (100+ 1.5 %)
+  by attack direction fifth (mirrored for side): -179.8..-9.6 oppo 30.7 %, oppo EV 84.5; -9.6..-3.2 oppo 34.5 %, oppo EV 87.3; -3.2..2.4 oppo 33.3 %, oppo EV 87.8; 2.4..8.7 oppo 38.0 %, oppo EV 87.9; 8.7..179.7 oppo 40.3 %, oppo EV 85.8
+  bat speed: oppo fly balls 70.65, pulled 72.89 mph
+
+real	0m52.168s
+user	0m47.193s
+sys	0m3.752s
