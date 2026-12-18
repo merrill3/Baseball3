@@ -17,7 +17,7 @@
     - **Their problems:** the other 29 clubs' visible problems; you get what you want by solving theirs.
     - **The wall:** the next six seasons of control years, contracts and free agency on one board; the decision is timing.
     - **Your record:** a visible list of how you've dealt with players, which agents and players cite. It needs MLB research first, and may shrink to what the evidence supports.
-- **Sequential tab overhauls** (Dec 18): this is too big for one session, so the gameplay overhaul runs as one tab overhaul after another, each in its own sessions. The order is not decided yet.
+- **Sequential tab overhauls** (Dec 18): this is too big for one session, so the gameplay overhaul runs as one tab overhaul after another, each in its own sessions. **Order (owner's choice, Dec 18): Player Development, then Manage Team, then Front Office.** The talk resumes after the engine and ratings overhaul (milestone R) is finished.
 
 ## Parked
 - **"Where the scout sits":** choosing which club or series your advance scout watches. It could become its own tab once minor and foreign leagues exist. That would make a fourth tab.
