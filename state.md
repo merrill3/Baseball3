@@ -3512,3 +3512,10 @@ Seven miss → pass flips (`L1.launch.la_sd`, `B1.json gb`, `speedCost.zone_cont
 - **The remaining gap is the batted-ball mix:** pop-ups +0.4 and 95+ mph fly balls −0.5 a team-game. It's the same excess s2 makes worse (264).
 - **The owner's choice (asked this session): measure first.** j3c measures the mix (`phase2-r23.md` 6.3 item 1b). Then **one packet ships the depth link, s2 and j3c's fix together, with no run hold.** The other choices were shipping partial now with a hold, or accepting Lift as is.
 - **Merged:** j3a's four mechanisms in `pitch.js`, each off while its key is absent (`test.js` and `gametest.js` re-run here: below). `PITCH.devMean` is a new per-type key, measured.
+
+## 269. The architect's ruling on s2's re-run (Dec 18, 2026; `claude/r23s2-reach` not merged; its point kept as `tools/lib/audit/r23s2/tweaks/rerun.js`)
+- **The re-run missed on one number only:** HR seed 3 1.223 (cap 1.21; mean 1.210). Everything else passes: whiffs by type within 0.56 points of MLB's, K 22.52 %, runs 4.56 / 4.52 / 4.65, GIDP 0.683, liner doubles 1.012, the tag-up test.
+- **Ruling (pre-set, 264 ruling 3): s2 ships nothing and folds into j3b.** HR gets no lever of its own, and the cap isn't changed after the data. j3b ships the depth link, which lowers HR (j3a point G: 0.95 with no hold), with s2's point and j3c's fix, and reads runs and HR once.
+- **The ledger reading:** `group.PU`, `group.softGB` and `group.hardGB` count inside their rolls, as the classes do. Accepted.
+- **Pop-ups (the real issue):** 2.67 → 3.28 a team-game [MLB 1.80]. The rise is mostly the sinker (0.17 → 0.54 [0.20]), and the breaking balls were already 2–4× MLB's (SL 0.68 [0.25], CU 0.35 [0.07]). **j3c is measuring exactly this**, so its lever set must cover the sinker and the breaking balls, by type.
+- **Logged:** n1's liner-lean hook stays off with its return timing unfixed. Liner double plays are 0.002 a team-game [0.052], for the later fielding pass.
