@@ -1,0 +1,117 @@
+MLB balls in play of 827 hitter-seasons: 276772 replayed; 9876 Denver home balls and 121 with no direction kept real; 15790 called foul by the engine kept real
+
+low power (266 hitter-seasons): slope real +2.34, replayed +2.82; wOBA real 0.305, replayed 0.304
+  group: share %, hit rate real / replayed %, value real / replayed, slope part real / replayed
+  soft GB (<10, <90)       22.8   16.8 /  16.1  0.154 / 0.144  -3.62 / -2.89
+  hard GB (<10, 90+)       20.7   36.5 /  35.3  0.337 / 0.327  -4.04 / -3.22
+  soft LD (10-25, <95)     12.1   61.5 /  69.6  0.578 / 0.650  -1.18 / -1.32
+  hard LD (10-25, 95+)     10.2   64.4 /  66.7  0.726 / 0.732  +2.10 / +2.20
+  weak FB (25-50, <80)      5.2   32.3 /  34.5  0.299 / 0.338  +0.36 / +0.21
+  mid FB (25-50, 80-95)    11.2    4.6 /   4.9  0.064 / 0.062  +0.25 / +0.01
+  hard FB (25-50, 95+)      7.4   41.4 /  35.9  0.782 / 0.687  +6.25 / +5.75
+  pop-up (50+)             10.4    1.5 /   0.4  0.015 / 0.005  +0.13 / -0.01
+
+middle power (285 hitter-seasons): slope real +2.48, replayed +2.19; wOBA real 0.313, replayed 0.319
+  group: share %, hit rate real / replayed %, value real / replayed, slope part real / replayed
+  soft GB (<10, <90)       20.2   14.8 /  15.5  0.135 / 0.139  -2.06 / -2.18
+  hard GB (<10, 90+)       22.5   37.7 /  38.2  0.348 / 0.354  -4.52 / -3.88
+  soft LD (10-25, <95)      9.6   61.8 /  69.5  0.579 / 0.647  -0.78 / -0.94
+  hard LD (10-25, 95+)     12.8   65.5 /  67.1  0.769 / 0.773  +0.12 / +0.48
+  weak FB (25-50, <80)      4.3   36.8 /  37.2  0.342 / 0.365  +0.24 / +0.10
+  mid FB (25-50, 80-95)     9.8    4.4 /   5.3  0.059 / 0.068  +0.24 / +0.16
+  hard FB (25-50, 95+)     10.3   42.9 /  41.0  0.821 / 0.800  +6.48 / +5.80
+  pop-up (50+)             10.4    1.5 /   0.3  0.016 / 0.003  +0.11 / -0.02
+
+high power (276 hitter-seasons): slope real +1.78, replayed +1.37; wOBA real 0.337, replayed 0.346
+  group: share %, hit rate real / replayed %, value real / replayed, slope part real / replayed
+  soft GB (<10, <90)       19.2   15.4 /  15.4  0.139 / 0.137  -1.51 / -1.49
+  hard GB (<10, 90+)       24.9   38.9 /  39.9  0.360 / 0.373  -4.61 / -4.53
+  soft LD (10-25, <95)      8.1   63.8 /  69.9  0.595 / 0.650  -0.00 / -0.02
+  hard LD (10-25, 95+)     14.0   69.0 /  69.1  0.855 / 0.848  -0.68 / -0.16
+  weak FB (25-50, <80)      3.5   37.0 /  36.2  0.344 / 0.354  +0.36 / +0.19
+  mid FB (25-50, 80-95)     8.1    4.7 /   5.6  0.062 / 0.070  +0.26 / -0.00
+  hard FB (25-50, 95+)     12.0   46.6 /  48.5  0.896 / 0.959  +6.41 / +5.94
+  pop-up (50+)             10.2    1.7 /   0.4  0.017 / 0.004  +0.16 / +0.03
+
+all (827 hitter-seasons): slope real +1.94, replayed +1.87; wOBA real 0.319, replayed 0.323
+  group: share %, hit rate real / replayed %, value real / replayed, slope part real / replayed
+  soft GB (<10, <90)       20.7   15.7 /  15.7  0.143 / 0.140  -2.43 / -2.19
+  hard GB (<10, 90+)       22.7   37.8 /  37.9  0.349 / 0.353  -4.43 / -3.91
+  soft LD (10-25, <95)      9.9   62.2 /  69.7  0.583 / 0.649  -0.64 / -0.73
+  hard LD (10-25, 95+)     12.4   66.6 /  67.8  0.791 / 0.791  +0.46 / +0.80
+  weak FB (25-50, <80)      4.3   35.1 /  35.9  0.326 / 0.351  +0.34 / +0.18
+  mid FB (25-50, 80-95)     9.7    4.5 /   5.2  0.062 / 0.066  +0.25 / +0.07
+  hard FB (25-50, 95+)      9.9   44.1 /  42.8  0.842 / 0.838  +6.27 / +5.66
+  pop-up (50+)             10.3    1.6 /   0.4  0.016 / 0.004  +0.14 / +0.00
+
+bloops (60-80 mph, 15-35 deg), low-power hitters: 3690 balls, hit rate real 65.1 %, replayed 66.3 %
+  by direction (pull / center / oppo): 62.0/63.5 (1133)  64.8/62.3 (1399)  68.4/73.9 (1158)
+  by real distance (ft): n, hit rate real / replayed %, distance real / engine flight
+    0-150       158   36.1 /  48.1  135 / 143
+    150-175     395   53.9 /  54.4  163 / 165
+    175-200     661   82.6 /  57.2  188 / 185
+    200-225     752   97.7 /  72.6  212 / 206
+    225-250     835   78.4 /  85.5  237 / 230
+    250-275     685   28.0 /  64.7  261 / 253
+    275-300     201    2.0 /  36.8  282 / 269
+    300-          3    0.0 /  33.3  307 / 274
+
+bloops (60-80 mph, 15-35 deg), all hitters: 9686 balls, hit rate real 67.0 %, replayed 67.6 %
+  by direction (pull / center / oppo): 62.0/60.9 (2841)  66.3/66.1 (3713)  72.2/75.6 (3132)
+  by real distance (ft): n, hit rate real / replayed %, distance real / engine flight
+    0-150       432   32.9 /  49.3  136 / 145
+    150-175    1017   54.6 /  55.1  164 / 167
+    175-200    1638   84.4 /  59.0  188 / 186
+    200-225    2013   97.4 /  75.8  212 / 207
+    225-250    2170   82.3 /  86.3  237 / 231
+    250-275    1840   34.3 /  65.1  261 / 253
+    275-300     570    4.9 /  37.5  282 / 269
+    300-          6    0.0 /  33.3  305 / 275
+
+weak fly balls (25-50 deg, <80 mph), low-power hitters: 4403 balls, hit rate real 30.1 %, replayed 32.5 %
+  by direction (pull / center / oppo): 28.2/25.3 (1044)  33.2/38.1 (1631)  28.4/31.7 (1728)
+  by real distance (ft): n, hit rate real / replayed %, distance real / engine flight
+    0-150       318   20.4 /  21.4  102 / 100
+    150-175     244   13.9 /   8.6  164 / 161
+    175-200     445   36.9 /  26.5  188 / 187
+    200-225     825   50.9 /  28.8  213 / 213
+    225-250    1224   40.8 /  40.3  237 / 236
+    250-275    1069   13.1 /  38.8  261 / 256
+    275-300     274    1.1 /  28.5  282 / 269
+    300-          4    0.0 /  25.0  306 / 274
+
+weak fly balls (25-50 deg, <80 mph), all hitters: 11368 balls, hit rate real 32.7 %, replayed 33.5 %
+  by direction (pull / center / oppo): 26.9/22.2 (2665)  35.3/40.6 (4147)  33.7/33.7 (4556)
+  by real distance (ft): n, hit rate real / replayed %, distance real / engine flight
+    0-150       754   17.4 /  19.1  105 / 103
+    150-175     612   19.4 /  13.7  164 / 162
+    175-200    1119   37.7 /  27.4  189 / 189
+    200-225    2129   54.0 /  33.0  213 / 214
+    225-250    3135   44.2 /  39.5  237 / 237
+    250-275    2832   17.1 /  39.4  261 / 256
+    275-300     778    3.2 /  27.5  282 / 269
+    300-          8    0.0 /  25.0  305 / 274
+
+soft liners (10-25 deg, 80-95 mph), low-power hitters: 6866 balls, hit rate real 59.5 %, replayed 71.9 %
+  by direction (pull / center / oppo): 62.6/69.0 (2214)  59.4/75.6 (2399)  56.7/70.8 (2253)
+  by real distance (ft): n, hit rate real / replayed %, distance real / engine flight
+    0-150       293   41.6 /  67.6  138 / 152
+    150-175     516   58.5 /  74.6  163 / 171
+    175-200     689   86.1 /  82.1  188 / 191
+    200-225     875   99.7 /  94.5  212 / 213
+    225-250    1062   96.7 /  95.5  237 / 236
+    250-275    1128   63.3 /  78.4  262 / 258
+    275-300    1070   29.1 /  57.0  287 / 280
+    300-       1230   12.0 /  36.5  319 / 306
+
+soft liners (10-25 deg, 80-95 mph), all hitters: 17338 balls, hit rate real 60.7 %, replayed 71.5 %
+  by direction (pull / center / oppo): 63.8/68.7 (6090)  60.0/76.0 (6015)  57.8/69.5 (5233)
+  by real distance (ft): n, hit rate real / replayed %, distance real / engine flight
+    0-150       833   46.7 /  63.1  138 / 151
+    150-175    1433   59.0 /  75.0  163 / 170
+    175-200    1881   86.7 /  84.4  188 / 192
+    200-225    2146   99.9 /  95.0  212 / 213
+    225-250    2513   97.5 /  95.2  237 / 236
+    250-275    2854   68.2 /  78.4  262 / 258
+    275-300    2664   29.2 /  56.3  287 / 281
+    300-       3010   11.2 /  34.3  319 / 307

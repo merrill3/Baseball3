@@ -60,6 +60,11 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | C | k3: `STEPS[3]` deletes Craftiness from every player in the five org lists, not only pitchers | pitchers only | state 276 | |
 | Dec 18 | C | k3: the version-3 test reads a stored save written by the version-3 game (`fixtures/save-v3.json.gz`, 212 KB) | build a version-3 save in the test from version 2 + `STEPS[2]` | state 276 | |
 | Dec 18 | C | k3: `player-page-check.js` counts Craftiness among its retired words (stricter) | only stop expecting it | state 276 | |
+| Dec 18 | S | j3f: the levers swept from today's head, the set run on the head (two seed sets) and once at K1 | sweep at K1 (its runs already over the band) | state 292 | |
+| Dec 18 | S | j3f: a fielding or carry lever judged on the paired replay of the engine's own balls, the seasons kept for runs, HR and the ledger (seasons move 0.6 between seed sets) | more seasons a point (about 12) | state 292 | |
+| Dec 18 | S | j3f: the read and the carry emulated as per-play multipliers (outfielders' first step, `BALL.lift`) on balls under 80 mph at 15–50°; depth moves the three outfielders along their angles | a carry curve by exit speed | state 292 | |
+| Dec 18 | S | j3f: direction pull / center / opposite at ±15°, Savant's spray for MLB, the engine's `spray` column for the engine | finer direction bins | state 292 | |
+| Dec 18 | C | j3f: seed set 4–6 as the noise check; slopes from `r23j3e/curve.js`; the ledger gap from `runledger.js`'s RE identity; the engine's spray at face value (no grounder correction) | — | state 292 | |
 | Dec 18 | S | r1: wild pitches, passed balls and balks inferred from runners' bases between pitches (no play text; stats API refused) | get the play-by-play feed first | state 290 | |
 | Dec 18 | S | r1: r3's WP + PB targets are B-Ref's totals (0.29 + 0.05); the location numbers give only the shape | target the inferred level (0.21–0.32) | state 290 | |
 | Dec 18 | S | r1: catcher and pitcher reads on W1 (1× the steal baseline, added after the first look); the pre-registered 5× region reported beside it | report on the 5× region alone (catcher unmeasurable) | state 290 | |

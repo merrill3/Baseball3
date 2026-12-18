@@ -1,0 +1,6 @@
+point: set1-s4 base head levers {"ofDepth":15,"softCarry":{"ev":80,"laLo":15,"laHi":50,"mul":1.15}}
+season 2027 (seed 4): 2430 games, 732275 pitches, 78.3 s
+season 2028 (seed 5): 2432 games, 739599 pitches, 84.2 s
+season 2029 (seed 6): 2431 games, 739990 pitches, 80.2 s
+point.js: 0 balls in play with terms; unmatched {"align":0,"rv":99,"terms":365601}
+team-games 14586; runs 4.493, HR 1.229 a team-game; mean LA 14.88 (365601 balls in play)

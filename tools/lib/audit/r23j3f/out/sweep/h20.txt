@@ -1,0 +1,6 @@
+point: h20 base head levers {"SWING":{"heightLA":20}}
+season 2027 (seed 1): 2432 games, 723605 pitches, 84.6 s
+season 2028 (seed 2): 2432 games, 725134 pitches, 75.8 s
+season 2029 (seed 3): 2431 games, 731690 pitches, 78.6 s
+point.js: 0 balls in play with terms; unmatched {"align":0,"rv":114,"terms":359727}
+team-games 14590; runs 4.081, HR 1.093 a team-game; mean LA 13.26 (359727 balls in play)
