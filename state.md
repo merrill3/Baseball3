@@ -2464,3 +2464,7 @@ The review is done on `claude/r23-final-review` (nothing merged). For the archit
   - **Closed by the stopping rule:** runs, AVG, BB %.
   - **Open, each measured with its tool:** HR (just over MLB's top), K % (the sinker), Lift, pull, infield hits (center tappers), liner doubles (the bounce), G-SOFT, .300 hitters, fly-ball exit speed, errors, soft fly balls, double plays, wild pitches.
 - **Waiting for the owner:** the Lift chain (A, recommended: with Gate 1 in the second half; or B, build now). Optional: `SWING.radius` 2.97 for the K level now (238). Never merged to `main`.
+
+## 241. The owner's Lift choice (Dec 18, 2026)
+- **Owner's choice: A.** The Lift fix moves to R2.3's second half, built with Gate 1: late or misread contact comes off softer and goes the other way, which serves both. The opposite-field fly ball's exit speed and the slice's form are on the second half's list (231). d4b's measured point (230) is the starting point.
+- **R2.3's first half is done.** Next: a new architect session plans R2.3's second half.
