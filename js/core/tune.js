@@ -922,6 +922,12 @@
   };
 
   // Ball flight, fielding, throws and running (M1 step 1.2 task 7).
+  // Off keys (R2.3i, the final review's finding 9; comments only): live code that changes nothing at today's values, kept on
+  // purpose for the later fielding pass (state.md 218a, 233). They are not calibration: don't read them as fitted.
+  //   onRunCap 1000          no cap on the infielder's off-balance cost (ball.js still takes the min() on every throw)
+  //   mishitBox 0            no mishit slowing the batter out of the box (R2.3f5's mechanism, built and off), so
+  //   mishitMid, mishitTop   are read by nothing that matters while mishitBox is 0
+  //   contact.mis            worked out on every contact (pitch.js) for mishitBox; nothing reads it while mishitBox is 0
   const BALL = {
     // Session 21 (step 1.5 task 6, Claude's default): drag, dragPow, lift and liftFull refitted on 4,296 real air balls (Statcast,
     // 12 Wednesdays of 2024, 10-70 degrees and 70+ mph, each one's own exit speed, launch angle and spray through this flight):

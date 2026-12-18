@@ -218,4 +218,134 @@ module.exports = function (t) {
     const seed = D.reshuffle(b, [other], { x: 2, floorRel: 0.01, floorAbs: 0.001, league: { mode: 'seed' } });
     assert.strictEqual(seed.kinds.league.total, 3 * at3.kinds.league.total);
   });
+
+  // R2.3i: the run ledger as a gate. A made-up runledger JSON (the fields tools/runledger.js writes that the guard reads).
+  const ledgerJson = (o) => {
+    o = o || {};
+    const d = o.d || 0, gb = o.gb || 0, ld = o.ld || 0;
+    const classes = [
+      { cls: 'K', rate: -0.31 + d, context: -0.05, advance: 0.001 },
+      { cls: 'GB 1B', rate: 0.22 + gb, context: -0.013, advance: -0.037 },
+      { cls: 'LD 1B', rate: -0.14 + ld, context: 0.004, advance: -0.013 }
+    ];
+    if (o.rare) classes.push({ cls: 'LD DP', rate: o.rare, context: 0, advance: 0 });
+    const roll = {};
+    for (const c of classes) { const k = c.cls === 'K' ? 'strikeouts' : c.cls.split(' ')[0]; roll[k] = roll[k] || { rate: 0, context: 0, advance: 0 }; for (const f of ['rate', 'context', 'advance']) roll[k][f] += c[f]; }
+    const tot = classes.reduce((a, c) => ({ rate: a.rate + c.rate, ctx: a.ctx + c.context, adv: a.adv + c.advance }), { rate: 0, ctx: 0, adv: 0 });
+    return { inputs: { mlb: 'm', engine: 'e', years: null }, teamGames: { mlb: 14576, engine: o.tg || 4862 }, runs: { mlb_re: 4.456, eng_re: 4.456 - 0.08 + d + gb + ld + (o.rare || 0) },
+      innings: { part: 0.025 + d / 10 }, running: { part: -0.107 }, totals: tot, classes: classes, rolled: roll,
+      groups: [{ group: 'liners (10-25 deg)', count: 0.05, quality: -0.02, conversion: 0.12 + ld }, { group: 'soft grounders (<90 mph, <10 deg)', count: 0.01, quality: 0.0, conversion: 0.2 + gb }] };
+  };
+  // Nine seasons (one a seed) with small noise, and the pooled ledger of seeds 1-3.
+  const noise = [0.004, -0.003, 0.002, -0.005, 0.001, 0.003, -0.002, 0.005, -0.004];
+  const seasons9 = () => noise.map((e, i) => D.makeLedger(ledgerJson({ d: e, gb: -e / 2, ld: e / 3 }), [String(i + 1)]));
+  const pooled = (o) => D.makeLedger(ledgerJson(Object.assign({ d: 0.001, gb: -0.0005, ld: 0.001 / 3, tg: 3 * 4862 }, o || {})));
+  const lbase = () => D.withLedger(D.withLeague(base(), nine(), LR, 'nine'), seasons9(), pooled(), {}, 'ledger');
+
+  t.test('the ledger\'s parts: totals, rolled, classes and groups, in runs a team-game', () => {
+    const p = D.ledgerParts(ledgerJson());
+    assert.ok(Math.abs(p['total|gap'] + 0.08) < 1e-12);
+    assert.strictEqual(p['total|running'], -0.107);
+    assert.strictEqual(p['class.GB_1B|rate'], 0.22);
+    assert.ok(Math.abs(p['roll.K|sum'] - (-0.31 - 0.05 + 0.001)) < 1e-12);
+    assert.strictEqual(p['group.LD|conversion'], 0.12);
+    assert.ok(Math.abs(p['total|conversion'] - 0.32) < 1e-12);
+  });
+
+  t.test('the ledger base: one value a part, the SD across the nine seasons, the pooled ledger as the base value; the rest kept', () => {
+    const old = D.withLeague(base(), nine(), LR, 'nine'), b = lbase();
+    const v = b.values['ledger|class.K|rate'];
+    assert.ok(Math.abs(v.sd - sdOf(noise)) < 1e-12);
+    assert.ok(Math.abs(v.base - (-0.31 + 0.001)) < 1e-12);
+    assert.ok(Math.abs(D.ledgerBand(v, { x: 3.5, floorRel: 0.04, floorAbs: 0.001, runSeeds: ['1', '2', '3'] }) - 3.5 * v.sd * Math.sqrt(2 / 3)) < 1e-12);
+    assert.strictEqual(b.values['ledger|total|running'].sd, 0); // the same every season: the floor
+    assert.deepStrictEqual(b.values['league|league.runs'], old.values['league|league.runs']);
+    assert.deepStrictEqual(b.seeds.ledger, ['1', '2', '3', '4', '5', '6', '7', '8', '9']);
+    assert.strictEqual(b.ledger_rule.cap, 0.05);
+    assert.throws(() => D.withLedger(old, seasons9().slice(1), null, {}), /run seed 1/);
+    assert.throws(() => D.withLedger(old, [pooled()], null, {}), /one season/);
+    // Without the pooled ledger the base value is the mean of the run seeds' seasons.
+    const m = D.withLedger(old, seasons9(), null, {});
+    assert.ok(Math.abs(m.values['ledger|class.K|rate'].base - (-0.31 + (0.004 - 0.003 + 0.002) / 3)) < 1e-12);
+  });
+
+  t.test('the ledger gate: noise passes; an unnamed move fails; a named one passes; a part over 0.05 runs is flagged inside its band', () => {
+    const b = lbase(), rest = (l) => D.makeRun(after().bat, after().pitch, [season(1, 4.35, 1.18, 81), season(2, 4.39, 1.18, 83), season(3, 4.38, 1.15, 87)], l);
+    const quiet = D.compare(b, rest(pooled({ d: 0.003 })), [], { skipTime: true });
+    assert.deepStrictEqual(quiet.moves.filter((m) => !m.machine), [], JSON.stringify(quiet.moves));
+    assert.ok(quiet.ok, D.text(quiet, b));
+    // The strikeouts move 0.03 runs (past the band, under the cap): flagged, unnamed; the grounders' singles 0.03 too, named.
+    const r = D.compare(b, rest(pooled({ d: 0.03, gb: 0.03 })), ['class.GB_1B'], { skipTime: true });
+    const keys = r.moves.filter((m) => !m.machine).map((m) => m.key + (m.named ? ' named' : ''));
+    assert.ok(keys.indexOf('ledger|class.K|rate') >= 0 && keys.indexOf('ledger|class.GB_1B|rate named') >= 0, keys.join('; '));
+    assert.ok(!r.ok);
+    assert.ok(/UNNAMED .* ledger class\.K rate/.test(D.text(r, b)));
+    assert.ok(D.compare(b, rest(pooled({ d: 0.03, gb: 0.03 })), ['roll.K', 'roll.GB', 'class.K', 'class.GB_1B', 'total', 'group.softGB'], { skipTime: true }).ok);
+    // A rare class (sd 0, absent in every base season: 0 there) moving 0.04: its floor (0.001) flags it.
+    const rare = D.compare(b, rest(pooled({ rare: 0.04 })), [], { skipTime: true });
+    assert.ok(rare.moves.some((m) => m.key === 'ledger|total|gap' || m.key === 'ledger|total|rate'));
+    assert.ok(rare.fresh.indexOf('ledger|class.LD_DP|rate') >= 0, rare.fresh.join(';'));
+    // The cap: a wide band (a noisy part) with a move of 0.06, inside it.
+    const wide = JSON.parse(JSON.stringify(b)); wide.values['ledger|class.LD_1B|rate'].sd = 0.05; // band 3.5 x 0.05 x 0.816 = 0.143
+    const c = D.compare(wide, rest(pooled({ ld: 0.06 })), ['total', 'group.LD', 'roll.LD|sum', 'roll.LD|rate'], { skipTime: true });
+    const cm = c.moves.find((m) => m.key === 'ledger|class.LD_1B|rate');
+    assert.ok(cm && cm.cap && !cm.named, JSON.stringify(c.moves));
+    assert.ok(Math.abs(cm.x - Math.abs(cm.move) / 0.05) < 1e-9 && Math.abs(cm.move - (0.06 - 0.001 / 3)) < 1e-12);
+    assert.ok(/over the 0.05 runs cap/.test(D.text(c, wide)));
+    assert.ok(D.compare(wide, rest(pooled({ ld: 0.04 })), ['total', 'group.LD', 'roll.LD', 'class.LD_1B.rate'], { skipTime: true }).ok); // named as row.field
+    assert.ok(!D.compare(wide, rest(pooled({ ld: 0.04 })), ['total', 'group.LD', 'roll.LD'], { skipTime: true }).moves.some((m) => m.key === 'ledger|class.LD_1B|rate')); // 0.04: inside band and cap
+  });
+
+  t.test('the ledger gate: a run without the ledger, on other seeds or with one season\'s team-games is not compared', () => {
+    const b = lbase(), seas = [season(1, 4.35, 1.18, 81), season(2, 4.39, 1.18, 83), season(3, 4.38, 1.15, 87)];
+    const none = D.compare(b, D.makeRun(after().bat, after().pitch, seas), [], { skipTime: true });
+    assert.ok(!none.ok && none.unnamed === 0 && /run ledger not in the run/.test(none.skipped.join(';')));
+    assert.ok(D.compare(b, D.makeRun(after().bat, after().pitch, seas), [], { skipTime: true, partial: true }).ok);
+    const other = D.compare(b, D.makeRun(after().bat, after().pitch, seas, D.makeLedger(ledgerJson({ tg: 3 * 4862 }), ['4', '5', '6'])), [], { skipTime: true });
+    assert.ok(/on seeds 4,5,6/.test(other.skipped.join(';')));
+    const one = D.compare(b, D.makeRun(after().bat, after().pitch, seas, ledgerJson({ tg: 4862 })), [], { skipTime: true });
+    assert.ok(/team-games/.test(one.skipped.join(';')), one.skipped.join(';'));
+  });
+
+  t.test('the reshuffle test counts the ledger, and the cap apart', () => {
+    const b = lbase(), seas = [season(10, 4.35, 1.18, 30), season(11, 4.39, 1.18, 30), season(12, 4.38, 1.15, 30)];
+    const other = D.makeRun(null, null, seas, D.makeLedger(ledgerJson({ d: 0.03, tg: 3 * 4862 }), ['10', '11', '12']));
+    assert.deepStrictEqual(D.relabel(b, other).ledger.seeds, ['1', '2', '3']);
+    const r = D.reshuffle(b, [other]);
+    assert.ok(r.kinds.ledger.flagged >= 1, JSON.stringify(r.kinds));
+    assert.strictEqual(r.kinds.ledger.total, Object.keys(b.values).filter((k) => b.values[k].src === 'ledger').length);
+    const wide = D.reshuffle(b, [other], Object.assign({}, D.RULE, { ledger: { x: 1000, cap: Infinity } }));
+    assert.strictEqual((wide.kinds.ledger || {}).flagged || 0, 0);
+    const capOnly = D.reshuffle(b, [other], Object.assign({}, D.RULE, { ledger: { x: 1000, cap: 0.02 } }));
+    assert.ok(capOnly.kinds.cap.flagged >= 1 && capOnly.kinds.cap.flagged === capOnly.kinds.ledger.flagged, JSON.stringify(capOnly.kinds));
+  });
+
+  t.test('the CLI: ledger re-pins a base; a run with --ledger passes on noise and exits 1 on an unnamed ledger move', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'drift-'));
+    try {
+      const f = (n, o) => { const p = path.join(dir, n); fs.writeFileSync(p, JSON.stringify(o)); return p; };
+      const tool = path.join(__dirname, '..', 'driftcheck.js');
+      const run = (args) => spawnSync(process.execPath, [tool].concat(args), { encoding: 'utf8' });
+      const B0 = f('base.json', D.withLeague(base(), nine(), LR, 'nine'));
+      const files = noise.map((e, i) => f('ledger-s' + (i + 1) + '-n1.json', ledgerJson({ d: e, gb: -e / 2, ld: e / 3 })));
+      const ref = f('ledger-s1-n3.json', ledgerJson({ d: 0.001, gb: -0.0005, ld: 0.001 / 3, tg: 3 * 4862 }));
+      const B = path.join(dir, 'b2.json');
+      const made = run(['ledger', B0, '--ledger=' + files.join(','), '--ledger-ref=' + ref, '--out=' + B]);
+      assert.strictEqual(made.status, 0, made.stdout + made.stderr);
+      assert.deepStrictEqual(JSON.parse(fs.readFileSync(B, 'utf8')).seeds.ledger, ['1', '2', '3', '4', '5', '6', '7', '8', '9']);
+      const lad = ['--bat=' + f('bat.json', after().bat), '--pitch=' + f('pitch.json', after().pitch), '--season=' + ['s1', 's2', 's3'].map((n, i) => f(n + '.json', season(i + 1, [4.35, 4.39, 4.38][i], [1.18, 1.18, 1.15][i], 80))).join(','), '--skip-time'];
+      const ok = run([B, '--ledger=' + ref].concat(lad));
+      assert.strictEqual(ok.status, 0, ok.stdout + ok.stderr);
+      const moved = f('moved-ledger.json', ledgerJson({ d: 0.04, tg: 3 * 4862 }));
+      const bad = run([B, '--ledger=' + moved].concat(lad));
+      assert.strictEqual(bad.status, 1, bad.stdout);
+      assert.ok(/UNNAMED .*ledger class\.K rate/.test(bad.stdout), bad.stdout);
+      assert.strictEqual(run([B].concat(lad)).status, 1); // the ledger is part of the gate
+      const sh = run(['reshuffle', B, f('r.json', D.makeRun(null, null, [], D.makeLedger(ledgerJson({ tg: 3 * 4862 })))), '--ledger-cap=0.05,inf']);
+      assert.strictEqual(sh.status, 0, sh.stdout + sh.stderr);
+      assert.ok(/ledger x 3.5 .*cap 0.05.*\n.*cap Infinity/.test(sh.stdout), sh.stdout);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 };
