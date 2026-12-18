@@ -13,7 +13,11 @@
 - **The seeds of each tab** (Dec 18):
   - **Player Development:** the Lab, grown into the career version (look after 4–5 young players across several winters, one change each winter).
   - **Manage Team:** the Series Plan (a plan for attacking the other club's hitters each series) together with "The ones you let go" (the 40-man squeeze, with castoffs followed wherever they go).
-  - **Front Office:** not chosen yet. Fresh ideas are being proposed.
+  - **Front Office:** all three of the fresh ideas (Dec 18):
+    - **Their problems:** the other 29 clubs' visible problems; you get what you want by solving theirs.
+    - **The wall:** the next six seasons of control years, contracts and free agency on one board; the decision is timing.
+    - **Your record:** a visible list of how you've dealt with players, which agents and players cite. It needs MLB research first, and may shrink to what the evidence supports.
+- **Sequential tab overhauls** (Dec 18): this is too big for one session, so the gameplay overhaul runs as one tab overhaul after another, each in its own sessions. The order is not decided yet.
 
 ## Parked
 - **"Where the scout sits":** choosing which club or series your advance scout watches. It could become its own tab once minor and foreign leagues exist. That would make a fourth tab.
@@ -23,4 +27,4 @@
 - **"The long bet"** (contracts as signed forecasts).
 
 ## Prototypes
-- `CONTRACT.md` (da95237) was written for Lab, Park and Plan as a contest of ideas. It is **on hold**: the prototypes now test each tab's core, so the contract will be revised once the Front Office seed is picked. The scheduled build check (`trig_01XG7AuHkTfzVUQz5CkUvdzP`) is paused.
+- `CONTRACT.md` (da95237) was written for Lab, Park and Plan as a contest of ideas. It is **replaced in spirit**: each tab overhaul writes its own prototype brief, keeping the contract's shared rules (where to build, the rough look, one sitting, the pillars, what each session delivers, how the owner judges). The scheduled build check was deleted (Dec 18). Nothing has been built.
