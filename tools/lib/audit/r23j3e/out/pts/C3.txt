@@ -1,2 +1,6 @@
 point: C3 (C3 + nothing)
 season 2027 (seed 1): 2432 games, 729628 pitches, 117.5 s
+season 2028 (seed 2): 2431 games, 729086 pitches, 123.6 s
+season 2029 (seed 3): 2431 games, 737388 pitches, 108.3 s
+point.js: 382426 balls in play with terms; unmatched {"align":0,"rv":120,"terms":0,"skipped":62662}
+team-games 14588; runs 4.490, HR 1.176 a team-game; mean LA 13.48 (382426 balls in play)

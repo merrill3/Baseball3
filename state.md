@@ -3746,3 +3746,38 @@ Aim moves breaking balls out of the zone and the engine's batters don't chase th
   Refuted: j3c's uniform offset by depth; `pathSd`.
 - **Ruling (agreeing with the packet's channel note): route (3) first, the yardstick (j3e).** j3d's worth is the *paired* measure (the same hitter at ±1 SD), while MLB's 3.79 is *across hitters*; d5's like-for-like gate is the curve's slope (1.9 ± 1.0, `lift.js`). j3e reads that curve at today's head, C3, E1 and K1, against MLB's, read the same way. It's cheap, and part of the gap may be the measure.
 - **Then:** if the curve passes at C3 or K1, j3b ships that point with an on-list hold, and the paired worth is reported, not gated. If it doesn't, the choice is between j3d's route (1), which touches `pathPull`, **the owner's fit, so the owner is asked**, and route (2), a fly-ball surface packet. Either way, j3b stays held until then (270 ruling 1).
+
+## 285. R2.3j3e: Lift's yardstick, re-checked (Dec 18, 2026; branch `claude/r23j3e-yardstick` from `claude/optimistic-rubin-5osy34` at `9158fbd`; a Duet thread session, Opus medium; ships nothing)
+**Defaults that shape scope** (Claude's defaults; each changes what the architect rules on):
+- **The verdict is on d5's gate as written:** the overall cross-hitter slope (`r23-ideas/lift.js`'s hitter-seasons and unit, runs a 600 PA per SD of the hitters' mean LA) inside 1.9 ± 1.0. The terciles, the within-tercile slope and the slope with EV p90 held are read beside it, on both sides. Option not taken: gate on the within-tercile or EV-held slope (MLB 2.21 / 1.88); the verdict is the same either way.
+- **Each cache is read per its own hitters' SD** (lift.js's unit), with the slope per MLB's SD (4.45°) beside it in `out/curve/*.txt`. Option not taken: MLB's SD throughout (it moves C3 to −1.02, nothing else by more than 0.15; same verdict).
+- **Paired worth:** C3, E1 and K1 come from j3d's `out/split/` (not re-run; the seasons here reproduce j3d's runs and HR to the third decimal). **Today's head was run fresh** (`r23j1/liftworth.js`, no tweak, seeds 1–2), because j3c's table has it as "not run". Option not taken: re-run all four.
+
+**Result: no point puts Lift's curve inside MLB's 1.9 ± 1.0.** The best are today's head and E1 at **+0.21** (95 % up to 1.3); C3 is −0.87, K1 −0.04. Read within terciles or with exit speed held, the best is +0.57 (head). So the like-for-like yardstick doesn't rescue C3 or K1: by 284's rule, j3b stays held and the route choice stands. Nothing ships: nothing in `js/` or `tune.js`; `gametest.js 1000 7` checksum 405e6d40, all checks passed; `test.js` all 301 passed.
+
+**The table** (`table.js`, `out/table.md`; engine: three seasons, seeds 1–3; ✓ = inside 0.9–2.9; runs and HR a team-game; pop-ups a team-game, the ledger's 50°+ group; paired worth = mean of seeds 1–2):
+
+| point | slope, all [95 %] | low power | middle | high | within terciles | EV p90 held | peak bin (quadratic) | hitters' mean LA / SD | runs | HR | K % | pop-ups | paired worth (s1 / s2) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **MLB 2024–26** | **+1.94** [0.9, 3.1] | +2.34 | +2.48 | +1.78 | +2.21 | +1.88 | 18–21° (29.7) | 13.42 / 4.45 | 4.3–4.6 | 1.07–1.21 | 22–23 | 2.66 | 3.79 [1.86–5.81] |
+| head | +0.21 [−0.9, 1.3] | −0.88 | +1.35 ✓ | +1.07 ✓ | +0.51 | +0.57 | 12–15° (15.0) | 14.43 / 4.78 | 4.444 | 1.162 | 24.9 | 2.70 | −0.51 (−0.43 / −0.59) |
+| C3 | −0.87 [−1.9, 0.2] | −2.30 | +0.53 | +0.45 | −0.39 | −0.31 | 6–9° (12.1) | 13.53 / 3.75 | 4.490 | 1.176 | 22.4 | 2.68 | −3.32 (−3.72 / −2.92) |
+| E1 | +0.21 [−0.8, 1.3] | −0.62 | +0.77 | +0.44 | +0.23 | +0.27 | 15–18° (14.1) | 13.36 / 3.79 | 4.757 | 1.276 | 22.3 | 2.68 | −1.19 (−1.06 / −1.32) |
+| K1 | −0.04 [−1.2, 1.0] | −0.81 | +0.46 | +0.54 | +0.06 | +0.23 | 9–12° (13.4) | 13.40 / 4.18 | 4.694 | 1.263 | 22.3 | 2.67 | −0.67 (−0.48 / −0.86) |
+
+MLB's hitter-seasons: 827; the engine's 877–887 a point. MLB's wOBA by mean LA (<6 / 6–9 / … / 21+): .310 / .317 / .321 / .320 / .326 / .330 / .325, as 223b. Every bin row is in `out/curve/*.txt`.
+
+**What it says:**
+1. **The measure matters, but it isn't the gap.** The paired worth sits below the curve's slope at every point (by 0.7 to 2.5 runs), so it is the harsher reading in the engine. It isn't a fixed scaling: MLB's own pair runs the other way (worth 3.79, slope 1.94). Read like for like, every point is still 1 to 2.8 runs short of MLB's 1.94, and none reaches the band's floor.
+2. **The two yardsticks rank the points differently.** On the curve, head and E1 tie (+0.21) and K1 (−0.04) is no better than the head; on the paired worth, the head (−0.51) is best and C3 worst. C3 is last on both.
+3. **The low-power hitters are where it fails.** In MLB they gain most from lift (+2.34); in the engine they lose at every point (−0.62 to −2.30). The middle and high terciles sit near MLB's at the head (+1.35, +1.07, both inside) and just under the band at C3, E1 and K1 (+0.44 to +0.77). Inferred, not measured here: this is j3d's Lift-side pop-ups and soft fly balls (271 (a): pop-ups +10.1 a 600 PA, soft fly balls −3.05), which cost a hitter without the power to carry them most.
+4. **The peak sits too early.** MLB's best bin is 18–21° and its curve is still rising at the league's mean (13.4°; the quadratic's vertex, 29.7°, is past the data). The engine's peaks sit at or below its own mean (12–15° at the head, 6–9° at C3, 15–18° at E1, 9–12° at K1), so for most hitters more lift doesn't pay. j3c's `depthLA` points (C3, K1) peak earliest.
+5. **The spread:** C3 and E1 narrow the hitters' mean LA (SD 3.75–3.79 against MLB's 4.45 and the head's 4.78); K1 sits between (4.18).
+
+**Tools** (`tools/lib/audit/r23j3e/`): `curve.js` (lift.js's hitter-seasons, plus bootstrap intervals, the terciles, the within-tercile and EV-held slopes, the peak; either cache), `seasons.sh` (one point's three seasons under j3d's tweak, kept for the curve), `table.js` (the table). j3d's tools and settings brought in unchanged (`tools/lib/audit/r23j3d/`, from `claude/r23j3d-lift` @ 4202eb4). Outputs in `out/curve/`, `out/pts/`, `out/lift/`, `out/table.md`.
+
+**Tests changed:** none. **Gates on the head:** `test.js` all 301 passed; `gametest.js 1000 7` checksum 405e6d40, all checks passed. No engine file changed, so `seasontest.js` and the ladders weren't run. The browser checks are the architect's.
+
+**Calibration and tooling defaults (C):** slope intervals from 1,000 seeded hitter-season bootstrap draws; the partial slope holds EV p90 (lift.js's power measure; holding mean EV instead gives MLB +1.00 [0.1, 1.9], since a hitter's mean EV moves with their LA); the peak is the 3° bin with the highest wOBA among bins of 8+ hitters, with a PA-weighted quadratic's vertex beside it; K % is strikeouts a PA from the cache's events.
+
+**Hand-off:** for the architect: the curve fails at every point, so by 284's rule j3b stays held and the choice is between route (1), `pathPull` (the owner's fit; the owner is asked), and route (2), a fly-ball surface packet. The tercile split is new evidence for that choice: the shortfall is mostly the low-power hitters.

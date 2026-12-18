@@ -1,2 +1,6 @@
 point: E1-dloss-mlb (C3 + tools/lib/audit/r23j3d/out/set/E1-dloss-mlb.json)
 season 2027 (seed 1): 2431 games, 733951 pitches, 118.3 s
+season 2028 (seed 2): 2430 games, 730355 pitches, 127.3 s
+season 2029 (seed 3): 2432 games, 740403 pitches, 110.1 s
+point.js: 384809 balls in play with terms; unmatched {"align":0,"rv":120,"terms":0,"skipped":62744}
+team-games 14586; runs 4.757, HR 1.276 a team-game; mean LA 13.37 (384809 balls in play)

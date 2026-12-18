@@ -51,3 +51,7 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | k1b compares engine and MLB through the engine's flight formula (MLB 19.9 %); the 1.4-pt formula residual is named, not fixed | calibrate the formula to Statcast's path first | state 272 | |
 | Dec 18 | S | k1b doesn't sweep release consistency (the engine's one release point is already perfectly consistent; MLB's offsets only lower the share) | build a per-type release lever | state 272 | |
 | Dec 18 | C | k1b's choice lever is k2's rejection for every pitcher alike; the aim lever moves non-fastball targets only | weight by Game Calling; move both halfway | state 272 | |
+| Dec 18 | S | j3e's verdict on d5's gate as written (overall cross-hitter slope 1.9 ± 1.0); terciles, within-tercile and EV-held slopes read beside it | gate on the within-tercile or EV-held slope | state 285 | |
+| Dec 18 | S | j3e reads each cache per its own hitters' SD (lift.js's unit), per MLB SD beside it | MLB's SD throughout | state 285 | |
+| Dec 18 | S | j3e takes C3 / E1 / K1's paired worth from j3d's splits; only today's head is run fresh | re-run all four | state 285 | |
+| Dec 18 | C | j3e: 1,000-draw seeded bootstrap; partial slope holds EV p90 (mean EV beside it); peak = best 3° bin (8+ hitters) plus a quadratic vertex | other holds or peak forms | state 285 | |
