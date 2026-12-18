@@ -1,0 +1,1 @@
+point: misLate=20,sprayLA=0.5
