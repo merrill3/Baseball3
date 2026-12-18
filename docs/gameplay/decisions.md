@@ -1,5 +1,7 @@
 # Design session decisions (Dec 15–18, 2026)
 
+*Read `charter.md` first. This file is the running record of the owner's decisions; the charter holds the rules that don't change.*
+
 *The design session's running record of the owner's decisions on finding the game. They aren't in DESIGN.md or `docs/plan.md` yet. The backlog item they change lives on the overhaul branch (`claude/optimistic-rubin-5osy34`, `docs/plan.md` backlog, Docs 278), so it gets updated when this branch meets that one, with the owner's OK.*
 
 ## Decided (owner's choices)
@@ -27,4 +29,4 @@
 - **"The long bet"** (contracts as signed forecasts).
 
 ## Prototypes
-- `CONTRACT.md` (da95237) was written for Lab, Park and Plan as a contest of ideas. It is **replaced in spirit**: each tab overhaul writes its own prototype brief, keeping the contract's shared rules (where to build, the rough look, one sitting, the pillars, what each session delivers, how the owner judges). The scheduled build check was deleted (Dec 18). Nothing has been built.
+- `prototype-contract.md` (first written as `docs/design/proto/CONTRACT.md`, da95237) was written for Lab, Park and Plan as a contest of ideas. It is **replaced in spirit**: each tab overhaul writes its own prototype brief, keeping the contract's shared rules (where to build, the rough look, one sitting, the pillars, what each session delivers, how the owner judges). The scheduled build check was deleted (Dec 18). Nothing has been built.

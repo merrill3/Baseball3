@@ -1,6 +1,6 @@
 # Finding the game: the prototype contract
 
-*Written Dec 18, 2026 by the design session. The owner chose to find what makes Diamond Dash a game by playing three throwaway prototypes, built in three separate sessions at the same time, after the ratings overhaul's wave A (owner's choices, Dec 18). Everything else here is Claude's default unless marked.*
+*Read `charter.md` first. Written Dec 18, 2026 by the design session. The owner chose to find what makes Diamond Dash a game by playing three throwaway prototypes, built in three separate sessions at the same time, after the ratings overhaul's wave A (owner's choices, Dec 18). Everything else here is Claude's default unless marked.*
 
 All three prototypes follow this contract, so that you compare the ideas, not how polished each one is. A prototype is a question in a form you can play, not a feature. None of them is merged into the game.
 
