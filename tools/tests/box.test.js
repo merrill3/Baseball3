@@ -24,7 +24,7 @@ function checkBox(B3, g) {
     // Hits.
     const hits = mine.filter((e) => ['1B', '2B', '3B', 'HR'].indexOf(e.res) >= 0).length;
     want(t.H === hits && sum(t.batting, 'H') === hits && sum(opp.pitching, 'H') === hits, side + ': hits');
-    want(opp.E === pas.filter((e) => e.h === side && e.res === 'E').length, side + ': errors');
+    want(opp.E === pas.filter((e) => e.h === side && (e.res === 'E' || e.err)).length, side + ': errors'); // R2.3r2: and advance-only errors
     // Outs as innings pitched: the other team's pitchers got every out this team made.
     const outsMade = halves.filter((e) => e.h === side).reduce((a, e) => a + e.outs, 0);
     want(sum(opp.pitching, 'outs') === outsMade, side + ': pitchers\' outs ' + sum(opp.pitching, 'outs') + ' vs outs made ' + outsMade);
