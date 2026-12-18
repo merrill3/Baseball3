@@ -1,0 +1,13 @@
+opposite-field fly balls 31456
+  EV 0-85        25.9 % of oppo flies, HR 0.0 %
+  EV 85-95       34.0 % of oppo flies, HR 1.0 %
+  EV 95-100      19.6 % of oppo flies, HR 20.1 %
+  EV 100-105     13.1 % of oppo flies, HR 55.7 %
+  EV 105-200      7.4 % of oppo flies, HR 84.3 %
+  95+, LA 25-30  11.0 % of oppo flies, HR 51.7 %
+  95+, LA 30-35   9.6 % of oppo flies, HR 60.8 %
+  95+, LA 35-40   8.0 % of oppo flies, HR 49.6 %
+  95+, LA 40-51  11.4 % of oppo flies, HR 17.0 %
+  95+, oppo 15-25 14.8 % of oppo flies, HR 26.7 %
+  95+, oppo 25-35 13.4 % of oppo flies, HR 42.1 %
+  95+, oppo 35-99 11.9 % of oppo flies, HR 66.4 %
