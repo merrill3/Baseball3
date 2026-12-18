@@ -261,4 +261,4 @@ async function run(o) {
   console.log('G-SCAT ' + g1 + ' (2026 ' + g1r + '), G-AIM ' + g2.verdict + '; wrote ' + w.json + ' and ' + w.brief);
 }
 
-module.exports = { run, analyse, GATES, scatGate, aimGate, SEED };
+module.exports = { run, analyse, GATES, scatGate, aimGate, SEED, gather, aimRows, fitResid }; // R2.3m: gather, aimRows, fitResid for tools/lib/audit/r23m

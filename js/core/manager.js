@@ -106,22 +106,26 @@
       const type = d.pitches[r.weighted(w)];
       // Aim (Session 16): a nibbler throws fewer strikes when ahead or even, an attacker more; with three balls both aim as
       // Balanced does (MLB 2024-2025: the zone % a pitcher's walks don't explain shows up ahead and even, not with three balls).
+      // From R2.3m aim is continuous, from the hidden Zone Intent (B3.ratings, RATE.zoneK): aim -1 / 0 / 1 play exactly as the old
+      // Nibbler / Balanced / Attacker, with straight lines between and past them (aimSide's Nibbler or Attacker column by the sign).
       const aim = d.balls === 3 ? 0 : pit.aim || 0;
+      const lean = (rows, j) => (aim < 0 ? rows[1][j] * (1 + aim) - aim * rows[0][j] : rows[1][j] * (1 - aim) + aim * rows[2][j]);
       const sdr = pit.commandSd / B3.tune.PIT.commandSd;
       const aimBy = (q) => Math.min(q[2], Math.max(q[1], Math.pow(sdr, q[0])));
       // A nibbler's balls follow his Command (Session 34, step 2.1e item 1b, owner's choice: nibbling pays with good Command): his
       // targets off the plate are x (his scatter / the average's) to P.nibble as well, so at Command 60 he aims as before, a sharp
       // nibbler just off the edge (chased more, sometimes called a strike) and a wild one farther off (more balls). Built on the
       // targets off the plate only: on the targets in the zone too, the same payoff took the league's edge % farther past MLB's.
-      const cm = aimBy(P.commandAim), co = aimBy(P.commandOff || P.commandAim) * (aim < 0 && P.nibble ? Math.pow(sdr, P.nibble) : 1);
+      // R2.3m: the payoff scales with how far he nibbles, the power x -aim (aim -1 is the old Nibbler's).
+      const cm = aimBy(P.commandAim), co = aimBy(P.commandOff || P.commandAim) * (aim < 0 && P.nibble ? Math.pow(sdr, -aim * P.nibble) : 1);
       const away = B3.pitch.who(g).bats === 'L' ? -1 : 1; // the side of the plate away from the batter
       const low = r.chance(P.low[type]);
       // First-pitch strikes (Session 34, step 2.1e item 3, owner's choice: Command's new job): on 0-0 a sharp pitcher aims in the
       // zone more often (he trusts himself to hit a spot there), a wild one less, by P.first x (1 - his scatter / the average's).
       const first = d.balls === 0 && d.strikes === 0 ? (P.first || 0) * (1 - sdr) : 0;
-      if (r.chance(P.zone[d.balls][d.strikes] + aim * P.aimSide[aim + 1] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
+      if (r.chance(P.zone[d.balls][d.strikes] + aim * P.aimSide[aim < 0 ? 0 : 2] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
         // His targets follow his Command (step 1.4): sharper command aims nearer the edges, inside and out.
-        const inset = P.inset[aim + 1].map((x) => x * cm), gr = d.balls === 3 ? P.groove : 0;
+        const inset = [lean(P.inset, 0) * cm, lean(P.inset, 1) * cm], gr = d.balls === 3 ? P.groove : 0;
         const side = r.chance(0.55) ? away : -away;
         const x = side * (Z.halfWidth - r.range(inset[0], inset[1]) - gr);
         const dz = r.range(inset[0], inset[1]) + gr;

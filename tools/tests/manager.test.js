@@ -23,6 +23,7 @@ function setup(opts, seed) {
   if (opts.agg) b.tendencies.aggressiveness = { Patient: 35, Balanced: 50, Aggressive: 65 }[opts.agg];
   if (opts.arsenal) Object.assign(p.arsenal, opts.arsenal);
   if (opts.bats) b.bats = opts.bats;
+  if (opts.zoneIntent) p.tendencies.zoneIntent = opts.zoneIntent; // R2.3m
   // R2.1f: each throw's break scatter off unless a test asks for it (tools/tests/scatter.test.js checks it), so these tests see one mechanism.
   if (!opts.scatter) p.sim = Object.assign({}, p.sim, { pit: Object.assign({ scat: {} }, p.sim && p.sim.pit) });
   const g = B3.game.create(Object.assign(t, { type: 'regular', rng: B3.rng.create(seed || 'manager test') }));
@@ -176,6 +177,29 @@ module.exports = function (t) {
   t.test('the neutral aim: every rated pitcher picks as the placeholder pitcher does', () => {
     const base = picks(setup(), 1, 1, 3000), rated = picks(setup({ pit: { command: 50 } }), 1, 1, 3000);
     near(base.zone, rated.zone, 0.03, 'zone share');
+  });
+
+  t.test('zone intent (R2.3m): aim is continuous; -1 / 0 / 1 throw the old Nibbler / Balanced / Attacker zone rates, in between on a line', () => {
+    const P = setup().B3.tune.CPU.pitch;
+    const K = setup().B3.tune.RATE.zoneK;
+    const zoneAt = (aim, b, s) => picks(setup({ zoneIntent: 50 + 50 * aim / K }), b, s, 12000).zone;
+    const base = zoneAt(0, 1, 1), lo = zoneAt(-1, 1, 1), half = zoneAt(-0.5, 1, 1), hi = zoneAt(1, 1, 1);
+    near(lo - base, -P.aimSide[0] * P.aimZone[1][1], 0.015, 'nibbler (aim -1) at 1-1');
+    near(hi - base, P.aimSide[2] * P.aimZone[1][1], 0.015, 'attacker (aim 1) at 1-1');
+    near(half - base, -0.5 * P.aimSide[0] * P.aimZone[1][1], 0.015, 'aim -0.5: half the nibbler');
+    // With three balls every pitcher aims as Balanced: the same picks, pitch for pitch, at any Zone Intent.
+    const same = (zi) => { const env = setup({ zoneIntent: zi }, 'three balls'); return picks(env, 3, 1, 2000); };
+    assert.deepStrictEqual(same(10), same(50), 'three balls');
+    assert.deepStrictEqual(same(90), same(50), 'three balls');
+  });
+
+  t.test('zone intent (R2.3m): the nibble payoff scales with -aim; a sharp nibbler aims nearer the edge off the plate, an attacker as Balanced', () => {
+    const P = setup().B3.tune.CPU.pitch, K = setup().B3.tune.RATE.zoneK;
+    const offAt = (aim, command) => picks(setup({ zoneIntent: 50 + 50 * aim / K, pit: { command } }), 1, 1, 12000).off;
+    assert.ok(P.nibble > 0, 'the payoff is on');
+    const b = offAt(0, 85), n1 = offAt(-1, 85), nh = offAt(-0.5, 85), a1 = offAt(1, 85);
+    assert.ok(n1 < nh - 0.005 && nh < b - 0.005, 'sharp: nibbler ' + n1 + ' < half ' + nh + ' < balanced ' + b);
+    near(a1, b, 0.012, 'an attacker aims off the plate as Balanced');
   });
 
   t.test('put-aways (Session 18): with two strikes the CPU buries some pitches a foot or more off the plate, more with fewer balls', () => {

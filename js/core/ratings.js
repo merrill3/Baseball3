@@ -20,8 +20,9 @@
 // The key reset (the ratings overhaul's R2.0b, Dec 11, 2026; docs/overhaul/phase2-r20.md and spec.md sections 2-3): Contact
 // and Timing became Barrel (owner's choice, spec 6.1), Recognition Vision, a pitch's grade its Mastery; Deception, the Aim
 // tendency and the five pair synergies are gone (owner's choices, spec 6.2 and section 3), their hooks at today's neutral
-// (pit.deception 1, pit.aim 0, Balanced; pit.soft pinned at 0.89, B3.tune.PIT) until R2.3 gives their jobs to the physics. Stored keys still without a hook:
-// Craftiness and the hidden tendency Zone Intent (R2.3's second half); Spin, Extension and Arm Slot are live since R2.1.
+// (pit.deception 1; pit.soft pinned at 0.89, B3.tune.PIT) until R2.3 gives their jobs to the physics; Aim's pit.aim is set from the
+// hidden tendency Zone Intent from R2.3m (continuous, RATE.zoneK). Stored key still without a hook: Craftiness (R2.3's second half);
+// Spin, Extension and Arm Slot are live since R2.1.
 // R2.2s (owner's choice, Dec 12: the Contact / Barrel split, amending spec 6.1): Barrel splits in two stored ratings. Contact (bat to
 // ball) keeps the spatial *where* error (contactSd), Barrel's share of the timing spread (timingSd) and handling velocity (timingTop);
 // Barrel (quality of contact) keeps squaring up (square). With Barrel = Contact a player plays exactly as one Barrel did before.
@@ -35,7 +36,7 @@
 //                                               ground-ball tilt) for each of his pitch types
 //   tendencies  hitters { aggressiveness, swingPath }, pitchers { armSlot, zoneIntent }: each 1-99, 50 the middle
 //               (Balanced, Level; armSlot low is sidearm). Aggressiveness and Swing Path reach the engine continuously
-//               (R2.2e: SDs from 50, tendZ below; R2.0b-R2.2d read them through three buckets, bucket below). Extension and Arm Slot set the release point (R2.1b, B3.tune.releaseOf); Zone Intent has no hook yet.
+//               (R2.2e: SDs from 50, tendZ below; R2.0b-R2.2d read them through three buckets, bucket below). Extension and Arm Slot set the release point (R2.1b, B3.tune.releaseOf); Zone Intent sets pit.aim (R2.3m, RATE.zoneK).
 // Each rating sets the inputs for its one job and nothing else; the scales are B3.tune.RATE. Range and
 // Arm are graded against the fielder's position: at the average he has his position's first step and arm
 // (B3.tune.POS); Range multiplies the first step (fld.first) and Arm adds mph (fld.armPlus). Framing
@@ -282,7 +283,9 @@
     bat.timingCons = Math.exp(T.TIMING.cons * tz.c);
     bat.aggressiveness = tendZ(tendencyOf(player, 'aggressiveness'));
     bat.swingPath = tendZ(tendencyOf(player, 'swingPath'));
-    for (const k of PITCHER_TEND) tendencyOf(player, k); // checked (Zone Intent has no hook until R2.3)
+    for (const k of PITCHER_TEND) tendencyOf(player, k); // checked
+    // Zone Intent (R2.3m): the CPU's aim, continuous; -1 / 0 / 1 play as the old Nibbler / Balanced / Attacker (B3.tune.CPU.pitch).
+    pit.aim = (tendencyOf(player, 'zoneIntent') - AVG) / 50 * rate.zoneK;
     // The release point (R2.1b): Extension and Arm Slot, and his spot on the rubber (from his id; derived, never saved).
     Object.assign(pit, T.releaseOf(ratingOf(player, 'extension'), tendencyOf(player, 'armSlot'), rubberZ(player)));
     if (has(player.ratings, 'stamina')) pit.stamina = stamina(e.stamina);

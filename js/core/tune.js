@@ -100,7 +100,9 @@
     gaps: null,        // speed gaps under his fastball, mph, per type (Session 34: his change-up's); a missing type throws at its
                        // share of his fastball (B3.data.PITCH's v)
     putAway: null,     // the put-away pitch (his best-graded type); null: the CPU picks by pitch type
-    aim: 0             // the retired Aim tendency (-1 Nibbler, 0 Balanced, 1 Attacker): the CPU's pitch targets; pinned at 0 from R2.0b until zone intent (R2.3)
+    aim: 0             // tendency (R2.3m: Zone Intent, (v - 50) / 50 x RATE.zoneK; below 0 nibbles, above 0 attacks): the CPU's pitch
+                       // targets (B3.tune.CPU.pitch aimZone, aimSide, inset, nibble). 0 only for a pitcher without ratings, as
+                       // BAT.aggressiveness (the retired Aim's pin at 0, R2.0b-R2.3, is gone)
   };
   const STAMINA = { SP: 82, LR: 50, other: 28 }; // placeholder Stamina by role, in pitches (Session 17: SP was 88, 92 before Session 16)
 
@@ -332,6 +334,12 @@
     // R2.2e: the engine reads the tendencies continuously, (v - 50) / sd (GEN.sd's 12.2: one SD of the draw); `bucket` above
     // stays only for the words in the tools (genleague.js) and tests.
     tend: { sd: 12.2 },
+    // Zone Intent (R2.3m; spec row 44, G-AIM; the mechanism phase2-r23.md 6.2): the hidden tendency as the CPU's aim, continuous,
+    // pit.aim = (zoneIntent - 50) / 50 x zoneK (B3.ratings.hooks). B3.tune.CPU.pitch reads aim -1 / 0 / 1 exactly as the old
+    // Nibbler / Balanced / Attacker (aimZone x aimSide, the insets, the nibble payoff) and straight lines between and past them.
+    // zoneK fitted so the engine's per-pitcher zone % beyond mix, count, walks, spread and stuff (P4's G-AIM residual) has MLB's
+    // spread: see state.md 249 for the fit.
+    zoneK: 2.5,
     // R2.2f (spec 2, charter rule 3; the weights Claude's default until R2.5's influence map measures them): Bat Control, a display
     // rollup of Contact, Barrel and Launch, not stored and not in the overall. Weighted by MLB's value per +10 rating points
     // (spec 2: Contact's zone contact 0.16, Barrel's squared-up 0.41, Launch 0.10, of 0.67; the architect's plan check, item 9).
