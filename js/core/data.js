@@ -49,7 +49,9 @@
     pos: {
       P: [0, 56], C: [0, -3],
       '1B': polar(104, 33), '2B': polar(148, 14), SS: polar(148, -13), '3B': polar(104, -32),
-      LF: polar(282, -31), CF: polar(325, 0), RF: polar(282, 31)
+      // R2.3j3b (j3f, state.md 292 and 297 ruling 5; the architect's named setting, not fitted): the outfield 15 ft deeper along its
+      // own angles (was LF and RF 282, CF 325): MLB's outfielders let the shallow soft fly balls drop and catch the deep ones.
+      LF: polar(297, -31), CF: polar(340, 0), RF: polar(297, 31)
     },
     // Degrees fielders shift toward a batter's pull side. Session 23 (Claude's default): the outfield refitted on Statcast 2024's
     // air balls (10-50 degrees, not home runs, 12 Wednesdays), on hits and total bases by direction x distance, on who fielded them

@@ -1,2 +1,5 @@
 season 2027 (seed 1): 2432 games, 732229 pitches, 58.8 s
 season 2028 (seed 2): 2434 games, 728125 pitches, 61.2 s
+season 2029 (seed 3): 2431 games, 738971 pitches, 62.1 s
+team-games 14594; runs 4.694, HR 1.263 a team-game; mean LA 13.31 (383504 balls in play)
+DONE
