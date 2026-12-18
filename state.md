@@ -3921,7 +3921,7 @@ k3 done: Craftiness is gone from the game, the Library, the Reference and saves 
   - Dropped third strikes: 0.010 a team-game.
   - Together this closes most of the ledger's running gap (MLB 0.123 vs engine 0.025 runs a team-game).
 
-**Gates:** `node tools/test.js` all passed; `gametest.js 1000 7` checksum 405e6d40; nothing in `js/` or `tune.js` changed. **Tests changed:** none. Tools: `tools/lib/audit/r23r1/` (`mlb.js`, `engine.js`; outputs `out/r23r1.json`, `out/engine.json`).
+**Gates:** `node tools/test.js` 304 passed; `gametest.js 1000 7` all checks passed, checksum 405e6d40; nothing in `js/` or `tune.js` changed. **Tests changed:** none. Tools: `tools/lib/audit/r23r1/` (`mlb.js`, `engine.js`; outputs `out/r23r1.json`, `out/engine.json`).
 
 **Caveats:**
 - Everything in (b)–(d) is inferred from runners' bases. Runs can be credited to a steal when it's really a wild pitch, and the other way round: the steal baseline uses core pitches, and runners steal more on breaking balls, so part of the non-core excess is steal mix.
