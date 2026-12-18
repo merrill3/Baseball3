@@ -26,3 +26,10 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | C | Game Calling kept in `INERT`, outside the defense cap, until k2 | in `DEF` now (its extra would scale the others) | state 254 | |
 | Dec 18 | C | Game Calling's draw: 50 + 12.2 × a z from the id, no tier lean, for new and old leagues | Framing's tier lean for new players only | state 254 | |
 | Dec 18 | C | Version-2 saves keep today's shape check when read (version 3 only adds a rating) | check after the upgrade only | state 254 | |
+| Dec 18 | S | `MOVE.spinType` scales Spin's on-line effect at the type's norm (a fixed size a type); the release-dependent part stays | a weight on the pitcher's own break, or an inches-per-z key a type | state 252 | |
+| Dec 18 | S | FS's `scType` at 0, the floor (its hanger row +0.16, inside MLB's interval) | a negative weight | state 252 | |
+| Dec 18 | S | `spinType` also enters `moveExpect` (the CPU's pitch values) and the thrown break | the hook alone | state 252 | |
+| Dec 18 | C | SL's `scType` 0.13 from a three-seed fit (0.35 against MLB 0.33; 0.19 read 0.43) | 0.19 | state 252 | |
+| Dec 18 | C | `spinQ` (Mastery's variance split) unchanged by `spinType` | refit it | state 252 | |
+| Dec 18 | C | The scatter test runs with `MOVE.scType` empty (R2.1f's mechanism at full weight) | lower its 0.03 margin | state 252 | |
+| Dec 18 | C | The season-time gate not judged on the Duet machine (base reads 129 s there); `--skip-time` | read 99–126 s against 90 | state 252 | |

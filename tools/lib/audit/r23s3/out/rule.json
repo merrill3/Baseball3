@@ -1,0 +1,136 @@
+{
+ "checks": [
+  {
+   "name": "hanger SL",
+   "value": 0.35,
+   "lo": -0.345,
+   "hi": 1.012,
+   "pass": true
+  },
+  {
+   "name": "hanger FS",
+   "value": 0.164,
+   "lo": -2.198,
+   "hi": 1.605,
+   "pass": true
+  },
+  {
+   "name": "Spin FC in a z",
+   "value": 0.62,
+   "lo": 0.47,
+   "hi": 0.77,
+   "pass": true
+  },
+  {
+   "name": "Spin FS in a z",
+   "value": -0.37,
+   "lo": -0.52,
+   "hi": -0.22,
+   "pass": true
+  },
+  {
+   "name": "league.runs move (band 0.161)",
+   "value": 0.001,
+   "lo": -0.1611,
+   "hi": 0.1611,
+   "pass": true
+  },
+  {
+   "name": "league.k_pct move (band 0.717)",
+   "value": -0.0948,
+   "lo": -0.7166,
+   "hi": 0.7166,
+   "pass": true
+  },
+  {
+   "name": "largest ledger part move (total|count)",
+   "value": -0.0258,
+   "lo": -0.05,
+   "hi": 0.05,
+   "pass": true
+  }
+ ],
+ "league.runs": {
+  "base": 4.4436,
+  "after": 4.4446
+ },
+ "league.k_pct": {
+  "base": 24.8823,
+  "after": 24.7875
+ },
+ "ledger": [
+  {
+   "part": "total|count",
+   "base": 0.1017,
+   "after": 0.076,
+   "move": -0.0258
+  },
+  {
+   "part": "total|conversion",
+   "base": 0.4153,
+   "after": 0.4351,
+   "move": 0.0198
+  },
+  {
+   "part": "group.softGB|conversion",
+   "base": 0.1139,
+   "after": 0.1327,
+   "move": 0.0188
+  },
+  {
+   "part": "group.LD|conversion",
+   "base": 0.1961,
+   "after": 0.2147,
+   "move": 0.0186
+  },
+  {
+   "part": "roll.FB|rate",
+   "base": 0.0387,
+   "after": 0.0205,
+   "move": -0.0183
+  },
+  {
+   "part": "roll.BB|sum",
+   "base": 0.1118,
+   "after": 0.1297,
+   "move": 0.0179
+  },
+  {
+   "part": "roll.FB|sum",
+   "base": 0.0481,
+   "after": 0.0332,
+   "move": -0.0149
+  },
+  {
+   "part": "class.FB_HR|rate",
+   "base": -0.1964,
+   "after": -0.2092,
+   "move": -0.0128
+  },
+  {
+   "part": "group.LD|count",
+   "base": 0.0662,
+   "after": 0.0545,
+   "move": -0.0117
+  },
+  {
+   "part": "class.BB|rate",
+   "base": 0.0837,
+   "after": 0.0951,
+   "move": 0.0113
+  },
+  {
+   "part": "total|rate",
+   "base": 0.0976,
+   "after": 0.1087,
+   "move": 0.0111
+  },
+  {
+   "part": "group.hardGB|conversion",
+   "base": 0.0401,
+   "after": 0.0291,
+   "move": -0.011
+  }
+ ],
+ "ship": true
+}

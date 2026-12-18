@@ -25,6 +25,9 @@ module.exports = function (t) {
   });
 
   t.test('the scatter moves outcomes: a pitch\'s least-breaking tenth is whiffed at less than its most-breaking tenth', () => {
+    // R2.3s3 set the slider's hook weight on its scatter to MOVE.scType.SL (state.md 252); this test checks R2.1f's mechanism at full
+    // weight, so the slider's weight is set back to 1 here (hooks-type.test.js checks the weights).
+    const sc0 = T.MOVE.scType; T.MOVE.scType = {};
     const g = game('hanger'), rows = [];
     for (let i = 0; i < 8000; i++) {
       const p = B3.pitch.throw(g, { type: 'SL', x: 0.4, z: 2.2 });
@@ -34,6 +37,7 @@ module.exports = function (t) {
     rows.sort((a, b) => a[0] - b[0]);
     const n = rows.length / 10, rate = (a) => a.reduce((x, y) => x + y[1], 0) / a.length;
     const lo = rate(rows.slice(0, n)), hi = rate(rows.slice(-n));
+    T.MOVE.scType = sc0;
     assert.ok(hi > lo + 0.03, 'whiffs: hanging tenth ' + lo.toFixed(3) + ', sharp tenth ' + hi.toFixed(3));
   });
 

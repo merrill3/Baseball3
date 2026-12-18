@@ -162,9 +162,11 @@
     const b = T().moveModel(type, speed, pit.armAngle, pit.ext), o = own || { v: 0, h: 0, s: 0 };
     const sp = K.spinRel * (pit.spin || 0), qm = q - K.spinQ * (pit.spin || 0), air = T().airBreak(g.park ? g.park.elevation : undefined);
     const e = T().effBreak(type, o), s = sc || { v: 0, h: 0 };
+    // R2.3s3: Spin's norm part on the quality line x MOVE.spinType (B3.tune.spinExtra; 0 at 1, today's), its off-line part as before.
+    const so = T().spinExtra(type, sp);
     return {
-      ivb: air * (b[0] * (1 + sp) + qm * K.dv + K.ev * (o.v || 0) + e[0] + s.v),
-      hb: air * (b[1] * (1 + sp) + qm * K.dh + K.eh * (o.h || 0) + e[1] + s.h),
+      ivb: air * (b[0] * (1 + sp) + (qm + so) * K.dv + K.ev * (o.v || 0) + e[0] + s.v),
+      hb: air * (b[1] * (1 + sp) + (qm + so) * K.dh + K.eh * (o.h || 0) + e[1] + s.h),
       rpm: Math.max(M.rpmFloor || 0, b[2] * (1 + sp) + K.es * (o.s || 0) - M.fadeSpin * d), // R2.2s: MOVE.rpmFloor
       eff: T().effOf(type, o),
       q: T().moveHook(type, b, qm, sp, o, air, sc)

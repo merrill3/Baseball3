@@ -482,7 +482,18 @@
       FC: { v: 2.277, h: 2.151, r: 0.342, k: 0.138 }, SL: { v: 2.416, h: 2.085, r: 0.207, k: 0.204 },
       CU: { v: 2.144, h: 2.236, r: 0.027, k: 0.148 }, CH: { v: 2.566, h: 2.31, r: -0.083, k: 0.191 },
       FS: { v: 3.038, h: 2.918, r: 0.05, k: 0.171 }
-    }
+    },
+    // R2.3s3 (phase2-r23.md 6.3 item 4; state.md 251, 252): two per-type weights in the hooks, 1 (today's) for a type not listed.
+    // scType: the share of a throw's own scatter (sc) the hooks read. The break still scatters as thrown; only how much a hung or
+    //   extra-sharp throw plays as one changes. Fitted so the hanger rows (pitchladder R21f.hanger, seeds 1-3, runs per 100 pitches,
+    //   least-breaking tenth less most-breaking within the pitcher) land on MLB 2025's: SL 0.33 [-0.35, 1.01], FS -0.21 [-2.20, 1.61].
+    // spinType: the type's own Spin effect on the quality line, spinRel x the norm's break on the line (today's at 1), is scaled by it,
+    //   in the hooks and in the break as thrown; the part that comes from his own speed and release (the break there less the norm's)
+    //   and the off-line part of Spin's break are unchanged. So the cutter's extra spin moves it along its line (more cut) and the
+    //   splitter's toward the fastball, as MLB's pitcher-seasons do (r23s3/spin.js: in a Spin z, FC +0.62, FS -0.37, MLB's in / SD x
+    //   spinLoad). FS's norm has almost no break on its line (-0.07 in), so its factor is large; spinQ (Mastery's share) is unchanged.
+    scType: { SL: 0.13, FS: 0 },
+    spinType: { FC: -4.04, FS: 42.5 }
   };
   // A type's model at a speed, arm angle and extension: [ivb, hb, rpm].
   function moveModel(type, speed, arm, ext) {
@@ -568,9 +579,20 @@
   // qm: Mastery's inches (less the fade); sp: Spin's share of the break (spinRel x z); own: his own draws; air: the park's multiplier.
   // Worked out on the line (the thrown inches less the norm, projected), so at Spin 50, no own draws and the mean park it is qm exactly.
   // R2.1f: sc, this throw's own scatter { v, h } inches (B3.pitch draws it), counts the same way: a hanger plays as one.
+  // R2.3s3: x MOVE.scType on the scatter's share; Spin's norm part x MOVE.spinType (spinExtra; 1 for a type not listed: today's).
   function moveHook(type, b, qm, sp, own, air, sc) {
-    const K = moveType(type), bd = b[0] * K.dv + b[1] * K.dh;
-    return air * (qm + sp * bd + moveOwn(type, own) + (sc ? sc.v * K.dv + sc.h * K.dh : 0)) + (air - 1) * bd;
+    const K = moveType(type), bd = b[0] * K.dv + b[1] * K.dh, w = scW(type);
+    return air * (qm + sp * bd + spinExtra(type, sp) + moveOwn(type, own) + (sc ? w * (sc.v * K.dv + sc.h * K.dh) : 0)) + (air - 1) * bd;
+  }
+  function scW(type) { const w = MOVE.scType && MOVE.scType[type]; return Number.isFinite(w) ? w : 1; }
+  function spinW(type) { const w = MOVE.spinType && MOVE.spinType[type]; return Number.isFinite(w) ? w : 1; }
+  // R2.3s3: the inches on the quality line MOVE.spinType adds to Spin's part (sp = spinRel x his z): (spinType - 1) x sp x the norm's
+  // break on the line, the same at every release; 0 at spinType 1.
+  function spinExtra(type, sp) {
+    const w = spinW(type);
+    if (w === 1 || !sp) return 0;
+    const K = moveType(type);
+    return (w - 1) * sp * (K.norm[0] * K.dv + K.norm[1] * K.dh);
   }
   // His own draws' inches on the type's quality line (R2.1d: they now count in the hooks; R2.1f: his own efficiency's with them).
   function moveOwn(type, own) {
@@ -583,7 +605,7 @@
   // splitter is a little below 0 where spinQ held it at 0), and his own draws.
   function moveExpect(type, q, spin, own) {
     const K = moveType(type), bd = K.norm[0] * K.dv + K.norm[1] * K.dh;
-    return (q || 0) + (K.spinRel * bd - K.spinQ) * (spin || 0) + moveOwn(type, own);
+    return (q || 0) + (K.spinRel * bd * spinW(type) - K.spinQ) * (spin || 0) + moveOwn(type, own);
   }
   // A park's break multiplier: its air density against the league's mean park's (BALL.air's ref and height, unscaled: k is the
   // owner's size for the ball's flight), to MOVE.air. P2's models are the league's, so the mean park is 1.
@@ -1322,7 +1344,7 @@
 
   B3.tune = {
     BAT: BAT, PIT: PIT, STAMINA: STAMINA, FLD: FLD, POS: POS, RUN: RUN, BALL: BALL, ERR: ERR, STEAL: STEAL,
-    PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, moveHook: moveHook, moveOwn: moveOwn, moveExpect: moveExpect, airBreak: airBreak, effOf: effOf, effBreak: effBreak, scatterOf: scatterOf, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
+    PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, moveHook: moveHook, spinW: spinW, spinExtra: spinExtra, moveOwn: moveOwn, moveExpect: moveExpect, airBreak: airBreak, effOf: effOf, effBreak: effBreak, scatterOf: scatterOf, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
     inputs: inputs
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

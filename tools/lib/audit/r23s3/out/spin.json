@@ -1,0 +1,177 @@
+{
+ "FF": {
+  "n": 1479,
+  "mlb": {
+   "line": {
+    "r": 0.135,
+    "slope": 0.276
+   },
+   "v": {
+    "r": 0.385,
+    "slope": 0.633
+   },
+   "h": {
+    "r": -0.246,
+    "slope": -0.648
+   }
+  },
+  "engine": {
+   "inchesPerZ": 0.672,
+   "movePerZ": 0.055,
+   "target": 0.182,
+   "spinQ": 0.672,
+   "unit": 12.29
+  },
+  "mlbMovePerZ": 0.022
+ },
+ "SI": {
+  "n": 909,
+  "mlb": {
+   "line": {
+    "r": -0.248,
+    "slope": -0.529
+   },
+   "v": {
+    "r": 0.247,
+    "slope": 0.613
+   },
+   "h": {
+    "r": -0.092,
+    "slope": -0.151
+   }
+  },
+  "engine": {
+   "inchesPerZ": 0.176,
+   "movePerZ": 0.012,
+   "target": -0.349,
+   "spinQ": 0.176,
+   "unit": 14.662
+  },
+  "mlbMovePerZ": -0.036
+ },
+ "FC": {
+  "n": 518,
+  "mlb": {
+   "line": {
+    "r": 0.374,
+    "slope": 0.936
+   },
+   "v": {
+    "r": -0.147,
+    "slope": -0.396
+   },
+   "h": {
+    "r": -0.473,
+    "slope": -0.873
+   }
+  },
+  "engine": {
+   "inchesPerZ": 0.62,
+   "movePerZ": 0.042,
+   "target": 0.617,
+   "spinQ": 0,
+   "unit": 14.746
+  },
+  "mlbMovePerZ": 0.063
+ },
+ "SL": {
+  "n": 1339,
+  "mlb": {
+   "line": {
+    "r": 0.522,
+    "slope": 2.005
+   },
+   "v": {
+    "r": -0.167,
+    "slope": -0.518
+   },
+   "h": {
+    "r": -0.543,
+    "slope": -2.484
+   }
+  },
+  "engine": {
+   "inchesPerZ": 0.076,
+   "movePerZ": 0.004,
+   "target": 1.323,
+   "spinQ": 0.076,
+   "unit": 21.131
+  },
+  "mlbMovePerZ": 0.095
+ },
+ "CU": {
+  "n": 550,
+  "mlb": {
+   "line": {
+    "r": 0.589,
+    "slope": 2.448
+   },
+   "v": {
+    "r": -0.439,
+    "slope": -1.725
+   },
+   "h": {
+    "r": -0.547,
+    "slope": -1.801
+   }
+  },
+  "engine": {
+   "inchesPerZ": 0.899,
+   "movePerZ": 0.024,
+   "target": 1.616,
+   "spinQ": 0.899,
+   "unit": 37.409
+  },
+  "mlbMovePerZ": 0.065
+ },
+ "CH": {
+  "n": 683,
+  "mlb": {
+   "line": {
+    "r": -0.033,
+    "slope": -0.084
+   },
+   "v": {
+    "r": 0.277,
+    "slope": 0.828
+   },
+   "h": {
+    "r": 0.555,
+    "slope": 1.241
+   }
+  },
+  "engine": {
+   "inchesPerZ": 0.274,
+   "movePerZ": 0.014,
+   "target": -0.055,
+   "spinQ": 0.274,
+   "unit": 19.121
+  },
+  "mlbMovePerZ": -0.004
+ },
+ "FS": {
+  "n": 193,
+  "mlb": {
+   "line": {
+    "r": -0.232,
+    "slope": -0.561
+   },
+   "v": {
+    "r": 0.372,
+    "slope": 0.978
+   },
+   "h": {
+    "r": 0.635,
+    "slope": 1.68
+   }
+  },
+  "engine": {
+   "inchesPerZ": -0.37,
+   "movePerZ": -0.019,
+   "target": -0.37,
+   "spinQ": 0,
+   "unit": 19.711
+  },
+  "mlbMovePerZ": -0.028
+ }
+}
