@@ -33,3 +33,7 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | C | `spinQ` (Mastery's variance split) unchanged by `spinType` | refit it | state 252 | |
 | Dec 18 | C | The scatter test runs with `MOVE.scType` empty (R2.1f's mechanism at full weight) | lower its 0.03 margin | state 252 | |
 | Dec 18 | C | The season-time gate not judged on the Duet machine (base reads 129 s there); `--skip-time` | read 99–126 s against 90 | state 252 | |
+| Dec 18 | S | s2 stopped, nothing shipped: the reach read stays in `pitch.js`, inert (absent = 1); the candidate kept as a tweak file | revert `pitch.js` too | state 257 | |
+| Dec 18 | C | s2's drift "before" is `base-r23.json`'s bands with values from a run on the starting head (`r23s2/rebase.js`) | compare against `base-r23.json` (predates s3 and m) | state 257 | |
+| Dec 18 | S | s2 ran the full after gates on the candidate after the tag-up stop showed, so the rest of the rule is read | end at the failing test | state 257 | |
+| Dec 18 | C | s2's reach fit stopped at two points (p1 within 0.38 of MLB on every type, seeds 1–3) | a third point | state 257 | |
