@@ -1,0 +1,18 @@
+# Claude's defaults: the running list
+
+The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: **C** calibration and tooling, **S** scope-shaping. Questions for what a player sees go to the owner, so they aren't listed here. Mark: keep / changed / revisit (the owner's, once reviewed; blank until then). Earlier defaults stay where they were recorded (`state.md`, the phase plans); this list starts with R2.3's second half.
+
+| Date | Tier | Default | Option not taken | Where | Mark |
+|---|---|---|---|---|---|
+| Dec 18 | S | Wave A runs seven packets at once; report sections pre-assigned | one at a time (slower) | phase2-r23 6.4 #2 | |
+| Dec 18 | S | Zone intent ships without a measuring packet first (one size, one MLB target, a pre-set rule) | measure, then ship (one more packet) | 6.4 #3 | |
+| Dec 18 | S | The Lift fix moves the opposite-field push to late or misread contact; `offLoss` isn't the hold | `offLoss` hold, as d4b needed | 6.4 #4 | |
+| Dec 18 | S | The sinker and the fielding gaps ship on one run budget with no hold | ship apart, hold the runs between | 6.4 #5 | |
+| Dec 18 | S | Errors with extra bases, wild pitches and a hitter's spray direction stay off R2.3 for the owner | build them now | 6.4 #7 | |
+| Dec 18 | S | The final review and the mid-point review are one session | two sessions (more independent) | 6.4 #8 | |
+| Dec 18 | S | The 35–50° opposite-field residual is logged, not a packet (needs a new term) | a sidespin drag term in R2.3 | state 250 | |
+| Dec 18 | S | A reach per type is the sinker's lever, inside the plan (not a new mechanism) | e1's league-wide `radius` 2.97 | state 251 | |
+| Dec 18 | S | The hangers and Spin per type get their own small packet (s3), apart from the run budget | fold them into s2 | state 251 | |
+| Dec 18 | S | Whiffs that barely depend on location: logged for a later pitch-location pass | a packet now | state 251 | |
+| Dec 18 | C | Game Calling for old saves drawn from the player's id | a flat 50 | 6.4 #6 | |
+| Dec 18 | C | The slice's form: cos (`sliceLift` 0.0226, `slicePow` 2.43) | the linear form with a cutoff | state 250 | |
