@@ -4136,3 +4136,67 @@ Tables (runs a 600 PA per SD of mean LA, point and 95 % interval, 1,000 bootstra
 - **j3b written** (`phase2-r23.md` 6.3 item 1h; report 302): G + s2 + C3 + K1 + the outfield 15 ft deeper, built into the engine; the one fitted lever is E1's strength (K1 ran 4.69, so the depth loss is blended back toward C3's until runs land), no run hold. **Opus medium, cloud** (the owner is away overnight; Claude's default, S).
 - **The walks–lift tie** (MLB r +0.21) goes to R2.4's plan, as 297 ruling 4 said; and the K–lift tie (+0.21) with it, since the engine shows neither (Claude's default, S).
 - **Conflict note:** j3b and the k4 re-run both touch `pitch.js` (the swing; the release). Whichever merges second has its gates re-run by the architect on the combined head.
+
+## 302. R2.3j3b: Gate 1, the mix and Lift at K1, built and judged; the pre-set rule fails at every t, so nothing ships (Dec 18, 2026; branch `claude/r23j3b-ship` from `claude/optimistic-rubin-5osy34` at `cbd658e`; a cloud session, Opus medium; `phase2-r23.md` 6.3 item 1h)
+**Defaults that shape scope** (Claude's defaults; each in `docs/overhaul/defaults.md`):
+- **The fit stops at its bound, t = 0, and isn't carried below it.** At t = 0 (C3's depth loss) runs on seeds 1–2 are already 4.50 / 4.46 (mean 4.48, target 4.45), so no t in 0–1 lands lower. Option not taken: a negative t (less exit speed than C3's table), which is off the packet's range and would be a second lever in effect.
+- **The closest point is t = 0.** It is the closest on every part that failed (the opposite fly balls' HR rises with t: 8.1 / 10.5 / 12.9 % at t = 0 / 0.5 / 1) and on the runs. Option not taken: report t = 1 (K1 as written).
+- **`PIT.soft` stays (0.89).** d3's rule (Lift's paired worth inside [1.86, 5.81] on seeds 1 and 2) wasn't run at a soft-1 point: nothing ships, and the paired worth at the closest point is −1.23 / −1.49 with soft 0.89, far from the interval. Option not taken: a soft-1 variant of the closest point (about 20 minutes, it couldn't change the outcome).
+- **The ledger part of the rule is read against the "before" (the starting head's ledger, seeds 1–3, same tool), not the pinned base.** Option not taken: the pinned base (`base-r23.json`, an older head); both are shown in the drift check.
+- **Flag for the architect (not decided): the rule's ledger list and its K % gate conflict.** K % must fall from 24.9 to 22.0–23.0, which moves `class.K` rate by +0.24 (toward MLB), but `class.K` isn't on the list, so the ledger part fails at any point that passes the K % gate. Read literally (not loosened), it fails here too.
+
+**Decided while you were away:** none. Shipping nothing is the pre-set rule's own outcome.
+
+**Result: nothing ships.** `js/` and `tune.js` are back to the starting head (`git diff cbd658e -- js tools/tests` is empty). At every t the rule fails on two parts: **the opposite-field fly balls' HR rate** (t = 0: 8.42 / 8.20 / 7.64 % by seed, cap 7.5) and **the ledger** (seven class parts off the list move more than 0.05). Everything else passes at t = 0, including the new Lift gate (balls-in-play slope −0.32, inside MLB's [−1.11, +0.90]). The closest point's engine is kept as `tools/lib/audit/r23j3b/out/closest/engine.patch` (`git apply` on `cbd658e`), with its measures beside it.
+
+**The build** (in `js/` and `tune.js`, no `B3_TWEAK`; now reverted, kept in the patch):
+- (i) point G (`r23j3c/out/set/G.json`): `SWING.depthMap`, `depthPull`, `depthLoss`, `sprayLA` 0.66, `lateLoss` 0, `attack` 10.35; `PITCH.devRead` 0.21 and `devMean`; **`PIT.deception` deleted** (and its factor in `pitch.js` `readOf`; it was pinned at 1, so play is unchanged by it).
+- (ii) s2: `TYPE[t].reach` (FF 1.039, SI 1.303, FC 1.083, SL 1.01, CU 1.052, CH 1.022, FS 0.951; the bat's reach `SWING.radius` × it in `resolve`), `BALL.grassOn` 0.6, `grassFrom` 150, `pivot` 0.65 (was 0.45); no `ldLean`.
+- (iii) C3: `launchCurveUnder` 0.166, `SWING.depthLA` (built: degrees added to the launch angle by depth, before the noise draw, as j3c's tweak did), `offUnder` 1.
+- (iv) K1: `pathPull` 1.938 (**owner's choice**, halved), `SWING.pathDepth` 0.5 (built: Swing Path moves the depth's own terms 0.5 in a SD out front, as j3d's tweak did; the timing error is untouched), `depthLoss` the blend below.
+- (v) `FIELD.pos` LF / RF 282 → 297 ft, CF 325 → 340 ft, angles kept (`data.js`).
+- **K1 reproduced exactly before the outfield was moved** (t = 1, three engine seasons, seeds 1–3): runs 4.694, HR 1.263, mean LA 13.31, 383,504 balls in play, and the same pitch counts each season as j3f's K1 run (732,229 / 728,125 / 738,971). `out/repro/`.
+
+**The fit.** `depthLoss = C3's + t × (E1's − C3's)`; the two tables have different knots, so both curves are read on the union of their knots (`blend.js`: C3's curve exactly at t = 0, E1's at t = 1). Swept t = 0 / 0.5 / 1 with every other part built in (`tweak-t.js` sets only this lever). Runs (seasontest) seeds 1 / 2: t = 0 4.502 / 4.461; t = 0.5 4.556 / 4.556; t = 1 4.679 / 4.630. **t = 0**, the bound.
+
+**The rule, by seed** (`out/table.md`; seasontest seeds 1–3 and the engine cache's three seasons, which are the same games; MLB 2024–26 from `measure.js` on cache v2):
+
+| part | rule | before (head) | **t = 0** s1 / s2 / s3 | t = 0.5 (all) | t = 1 (all) | t = 0 |
+|---|---|---|---|---|---|---|
+| runs | 4.3–4.6 each seed | 4.366 / 4.552 / 4.415 | 4.502 / 4.461 / 4.527 | 4.556 / 4.556 / **4.732** | **4.679 / 4.630 / 4.683** | pass |
+| HR | 1.07–1.21 | 1.160 / 1.184 / 1.141 | 1.178 / 1.200 / 1.113 | 1.206 / **1.229** / 1.197 | **1.261 / 1.257 / 1.226** | pass |
+| mean LA | 13.4 ± 0.7 | 14.50 / 14.43 / 14.47 | 13.41 / 13.51 / 13.25 | 13.36 | 13.31 | pass |
+| Lift's balls-in-play slope (all) | in [−1.11, +0.90] | +0.16 | **−0.32** [−1.45, +0.87] | — | (K1 −0.34) | pass |
+| opposite fly balls' HR | 5.0 ± 2.5 % | 17.84 / 17.47 / 17.12 | **8.42 / 8.20 / 7.64** | 10.45 | 12.85 | **fail** |
+| K % | 22.0–23.0 | 24.89 / 24.82 / 24.98 | 22.42 / 22.53 / 22.08 | 22.23 | 22.41 | pass |
+| whiffs a swing by type | MLB ± 1.0 | SI +8.5, FC +3.3 | largest gap 0.59 (CU) | 0.57 | 0.75 | pass |
+| GIDP a team-game | 0.62–0.70 | 0.821 / 0.838 / 0.811 | 0.666 / 0.674 / 0.662 | 0.670 | 0.667 | pass |
+| pop-ups a team-game | 2.66 ± 0.4 | 2.72 / 2.72 / 2.67 | 2.71 / 2.67 / 2.67 | 2.70 | 2.68 | pass |
+| 95+ mph fly balls a team-game | 2.45 ± 0.4 | 2.34 / 2.37 / 2.35 | 2.35 / 2.37 / 2.27 | 2.42 | 2.48 | pass |
+| ledger: parts > 0.05 off the list | none | — | **7** | not run | not run | **fail** |
+
+Whiffs a swing (seeds 1–3; FF / SI / FC / SL / CU / CH / FS): MLB 21.8 / 13.6 / 22.8 / 32.7 / 31.6 / 31.0 / 34.4 (s1's 248 numbers within 0.1); t = 0 21.8 / 13.4 / 22.8 / 32.5 / 32.2 / 31.3 / 34.4; before 23.2 / 22.1 / 26.1 / 33.5 / 33.5 / 32.2 / 32.7.
+
+**What failed, and why:**
+- **The opposite fly balls' HR rate.** It falls from 17.5 % at the head to 8.1 % at t = 0, but not to 7.5 %. Every point that adds E1's depth loss raises it (t = 1: 12.9 %; K1 without the outfield: 12.5 %), since both tables give the deepest contact (the opposite field) about 1.25× exit speed, and E1 also lifts the 18–26 in band. G alone was 11.5 % and C3 8.7 % (j3c). No t closes it; it needs a lever on the deep end's exit speed, which isn't this packet's.
+- **The ledger** (`ledgercheck.js` against the before; `out/judge/ledgercheck-t0.txt`). Off the list: `class.FB_out` rate +0.356 → +0.051 (toward MLB), `class.LD_2B` +0.070 → −0.186 (away: fewer liner doubles), `class.K` −0.305 → −0.063 (toward; the K % gate needs it, see the flag above), `class.LD_1B` −0.120 → +0.023 (toward), `class.GB_1B` +0.206 → +0.342 (away: more grounder singles), `class.FB_1B` −0.066 → −0.003 (toward), `class.LD_3B` +0.007 → −0.050 (away). On the list and moved: 23 parts (`roll.FB`, `roll.GB`, `roll.K`, `roll.LD`, the groups, `class.GB_DP` and the totals); `total.gap` −0.049 → +0.011.
+
+**Reported, not gated (t = 0):**
+- **Lift's whole slope:** +0.22 [−0.81, +1.31] (head +0.21; MLB +1.94); the rest (walks, HBP) +0.54. **Paired worth** (`r23j3d/split.js`, 2,000 games): −1.23 (seed 1) and −1.49 (seed 2) runs per 4.7°; Lift +1 SD −1.96 / −1.86 runs a 600 PA, Ground-ball −1 SD +0.09 / +0.64. **The low tercile's balls-in-play slope:** −1.39 [−3.25, +0.65] (head −0.98; MLB +0.13). `out/judge/split-t0.txt`, `paired-t0.s1.txt`, `.s2.txt`; the head's split in `out/before/split.txt`.
+- **The hard fly balls' pull share** (95+ mph, 25–50°, more than 15° to the pull side, of those with a direction; flydir's cut): 43.6 % (head 23.3; MLB 37.4 on the same cut). j3f's 28.5 against 45.1 used another cut; on this one the head is short and t = 0 is past MLB.
+- **Bloops and weak fly balls** (the low tercile, j3f's `cells.js`): bloops (60–80 mph, 15–35°) hit .637 (MLB .669); weak fly balls (25–50°, under 80 mph) hit .261 (MLB .323). j3f's head: .575 and .228.
+- **Doubles and triples fall out of MLB's range (not in the rule; flagged):** doubles 1.29 / 1.33 / 1.33 a team-game (head 1.60–1.67; MLB 1.54–1.69), triples 0.05 (head 0.14; MLB 0.13–0.15). The deeper outfield and `grassOn` together; DESIGN's Session 66 note saw the same with deeper corners (1.08).
+- **The 289 checks:** G-SOFT split-half SB −0.056 [−0.346, +0.164], true SD 0 (head −0.134, 0; MLB 0.269, 0.51): still flat. Starters' innings a start 5.27 / 5.26 / 5.15 and pitches a start 87.6 / 87.4 / 86.2 (head 5.24 / 5.21 / 5.18 and 87.3 / 87.5 / 87.2). The busiest reliever's innings (UL / DL) 86.7 / 77.0, 79.3 / 80.3, 83.7 / 96.3 (head 96.7 / 94.0, 73.0 / 86.7, 87.0 / 89.3; section 8's 60–80).
+- **The drift check** at t = 0 against the before isn't possible as written (`driftcheck.js` compares against a base); against the pinned base (`out/closest/drift-vs-base.txt`): 123 values past their bands (unnamed: nothing ships), the before itself shows 9 (`out/before/drift-vs-base.txt`). The largest: the attack angle −3.7° at every tier (the plane, `attack` 10.35), the run ledger's parts above, doubles −0.31, triples −0.09, K % −2.5, `ev.fb_minus_gb` 4.16 → 2.43, max exit speed p95 −0.7. Ladders (seed 1): bat 72 / 30 / 5 → 75 / 27 / 5, pitch 109 / 25 / 8 → 110 / 24 / 8. Pass → miss at t = 0 (against the base): `B1.json sweet`, `ev.la over 50`, `L1.timing.sq_swing`, `G-SQ residual`, `foul.sq_ratio` (the depth loss evens the exit speed, so squared-up shares move), `speedCost.whiff (links off)`, `X3 FF_popup_gap`, `X3 SI_popup_flat` (`launchCurveUnder` 0.166: fewer pop-ups), `R21f.hanger.FF`, `.FC` (the reach per type). Not shipped, so not fixed.
+- **`gametest.js 1000 7` at t = 0:** all checks passed, checksum **9cc1c19a** (the head's 405e6d40). **`test.js` at the build:** 5 of 304 failed, each because a default it assumes is now on (listed so a later ship knows): `bridge.test.js` (the fixture needs j3b's keys set back, as its pin list does for every fit), `pitch.test.js` "the *when* error" (a 40 ms late swing now loses 3.7 mph, not 4+, as MLB's depth curve replaces `lateLoss`), "the depth link: off without its keys" and "Gate 1 read per pitch: off without `devRead`" (the keys are on by default now), `ratings.test.js` NEUTRAL_PIT (`deception` deleted). **Tests changed: none** (nothing ships; no test file was edited).
+- **Season times:** the t = 0 seasons ran beside other jobs (86 / 57 / 59 s), not alone; the before ran 52–58 s the same way. Not re-timed (nothing ships).
+
+**Gates on the branch head** (js as `cbd658e`): `gametest.js 1000 7` checksum 405e6d40 expected (`out/gametest-head.txt`); `test.js` unchanged code. The browser checks are the architect's.
+
+**What would unblock it (for the architect; none of it decided here):** (1) a lever on the deep contact's exit speed (the depth tables' first knot, about 1.25× in both C3 and E1), or the opposite fly balls' carry, for the HR rate; (2) the ledger list with `class.K` (and whichever class parts the architect accepts as toward MLB) named; (3) the doubles and triples drop, before or with the outfield depth.
+
+**Tools** (`tools/lib/audit/r23j3b/`): `drift.sh` (one drift run: ladders, seasontest 1–3, cache, ledger, `driftcheck make`), `blend.js` (the fitted lever's table), `tweak-t.js` (sets only that lever, for the sweep), `sweep.sh` (one t), `rest.sh` (the closest point's measures), `measure.js` (the rule's cache measures by season), `ledgercheck.js` (the rule's ledger part), `table.js`. Outputs in `out/` (`before/`, `repro/`, `sweep/`, `judge/`, `closest/`, `mlb/`, `table.md`).
+
+**Claude's defaults (C):** the depth loss blended on the union of the two tables' knots; the runs for the fit read from `seasontest.js` (the gate's own measure; the cache's three seasons are the same games, to the digit); MLB's whiffs by type, GIDP, pop-ups, hard fly balls, the opposite fly balls' HR and the pull share from `measure.js` on cache v2 2024–26 pooled (s1's whiffs agree within 0.1; GIDP 0.650, n1's 0.657); flydir's direction cuts (15°); the before made in a separate worktree at `cbd658e` so the build couldn't touch it; the mean LA from the cache (no bunts), by season.
+
+**Hand-off:** for the architect: nothing to merge in `js/`; the tools, outputs and the closest point's patch are on `claude/r23j3b-ship`. The next step is the architect's: the fork above (a deep-contact lever, the ledger list, the doubles). `docs/plan.md`'s Stopped at line isn't edited (the packets' rule); proposed: "j3b: nothing shipped (state.md 302): the opposite fly balls' HR 8.1 % at t = 0 and the ledger list; the architect re-plans."
