@@ -67,3 +67,13 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | r1: balks and pickoff-throw errors stay one between-pitch bucket for r3 | split by a guessed ratio | state 290 | |
 | Dec 18 | C | r1: fielder from spray; 30-step cells; leave-one-out pitcher/catcher adjustment; BB% and zone% counted from the pitches | — | state 290 | |
 | Dec 18 | — | **The fourth tier, "Decided while you were away"** (major but reversible; a pre-set rule or written fork; Phase 2 branch only; never an owner's choice or what a player sees): **owner's choice, yes as written** (`state.md` 294) | keep three tiers | charter 5.1 | owner's choice |
+| Dec 18 | A | k4c: 3f's fork taken (A at MLB's measured link failed, so k4b's named point was built and judged); it failed too, so nothing shipped | stop after A | state 301 | |
+| Dec 18 | S | k4c: one `relc` for both axes (1.05 reads +0.23 / +0.17), fitted before the zone fit | a `relc` per axis | state 301 | |
+| Dec 18 | S | k4c: the zone scale fitted to the before's zone % only, never to BB % | fit inside the zone band to land BB too | state 301 | |
+| Dec 18 | S | k4c: nothing passed, so the build is kept as `r23k4c/build.patch`, not in `js/` with its keys off | ship the build with every key off | state 301 | |
+| Dec 18 | S | k4c: one extra point (B at zone ×1.70) run as information only, never shippable | no extra point | state 301 | |
+| Dec 18 | C | k4c: per pitcher × type release and spot offsets drawn from the player's id, new and old leagues alike; no save change | draw and store at creation | state 301 | |
+| Dec 18 | C | k4c: per-throw release draw and the aim drift from the game's dice; drift once per pitcher × type per game, x only | one drift per pitcher per game | state 301 | |
+| Dec 18 | C | k4c: release offsets for every type but the four-seamer; `relc` moves the plate by the offset less the type's mean | offsets on the four-seamer too | state 301 | |
+| Dec 18 | C | k4c: k4's rule read per seed (seeds 1 and 2 each), BB within 0.38 of the before's three-seed mean, ledger as k4b read it; driftcheck's stricter 0.31 reported beside it | a seed-pooled reading | state 301 | |
+| Dec 18 | C | k4c: no ladders on the points (a ship gate, and nothing ships); the before's ladders made | ladders on every point | state 301 | |

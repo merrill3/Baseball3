@@ -11,7 +11,7 @@
 //   ledger     no rolled part (rate, context, advance) of a group other than strikeouts and walks moves more than 0.05 runs a
 //              team-game against the before (k4b's reading of "no ledger part over 0.05 except roll.BB and roll.K")
 const fs = require('fs'), path = require('path');
-const D = process.argv[2], names = process.argv.slice(3);
+const D = process.argv[2], names = process.argv.slice(3).filter((a) => !a.startsWith('--'));
 const j = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 function load(n) {
