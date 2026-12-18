@@ -1,7 +1,7 @@
 {
  "seed": "2",
  "tweak": null,
- "seconds": 58.936,
+ "seconds": 64.133,
  "n": 312,
  "league": {
   "runs": 4.413,
@@ -28,6 +28,43 @@
   "glanceSw": 25.3,
   "gbFoulSw": 5.941,
   "airFoulSw": 7.326,
+  "whiffByType": {
+   "CH": {
+    "whiff": 32.731,
+    "miss": 31.9,
+    "sw": 34298
+   },
+   "SL": {
+    "whiff": 33.75,
+    "miss": 33.8,
+    "sw": 73523
+   },
+   "FF": {
+    "whiff": 23.37,
+    "miss": 21.9,
+    "sw": 120247
+   },
+   "FC": {
+    "whiff": 26.213,
+    "miss": 23.7,
+    "sw": 32103
+   },
+   "SI": {
+    "whiff": 22.584,
+    "miss": 13.5,
+    "sw": 61388
+   },
+   "CU": {
+    "whiff": 33.881,
+    "miss": 33,
+    "sw": 21652
+   },
+   "FS": {
+    "whiff": 33.163,
+    "miss": 35.1,
+    "sw": 14073
+   }
+  },
   "gbFoulShare": 27.548,
   "gbFoulPulled": 92.377,
   "gbFairPull": 48.659

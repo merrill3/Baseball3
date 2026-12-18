@@ -2252,3 +2252,99 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
 - **Ruling 1: the architect's premise was wrong, owned.** Idea 4 assumed the outfielders run to the landing spot. `B3.ball.firstToBall` already sends each fielder to the first reachable point after the landing. The routes are right, and the gap is the ball after it lands: a liner's first bounce keeps `bounceOn` 0.72 of its speed (about 67 ft/s) on the outfield grass. `bounceOn` is also the grounders' rolling limit, so it can't simply move (0.55 overshoots: 2.3 / 12.2 / 59.8 %).
 - **Ruling 2: the scope cap applies** (section 5, item 5: after f5 and h, new gaps are logged, not turned into packets). A first-bounce term for the outfield grass is a new mechanism, so it's **logged for the later fielding pass**, beside the center tappers (233). Both are measured, with their tools (`tools/lib/audit/r23-ideas/eng4h.js`, `tools/mishitfit.js`, `tools/infield.js`).
 - **Next:** R2.3e1 (the pull spread and the strikeout level, diagnosed). The engine is unchanged since `faa0f6b`, so the drift base stands.
+
+## 236. R2.3e1: the pull spread and the strikeouts, diagnosed (Dec 18, 2026; branch `claude/r23e1-diagnose` from `claude/optimistic-rubin-5osy34` at `b976f07`; a cloud packet session, Opus medium)
+- **Result: measuring only. Nothing changed in `js/` or `tune.js`.** Neither gap passes section 5's stopping rule, so both stay open. **Pull:** the narrow spread comes from the hitters' own spray direction: their true pull spread is about 0.4× MLB's. Pulled grounders going foul and `sprayNoise` aren't the cause. No allowed lever closes it on its own. **Strikeouts:** a level offset in the whiffs, not Contact's spread. About 70 % of it is the sinker's whiff rate (22.5 % against MLB's 13.5). The fewer .300 hitters follow from the K level.
+- **The tool:** `tools/lib/audit/r23-ideas/e1diag.js` reads one seeded season's game logs. It takes batter-seasons with 250+ PA. Pull is B1's definition: spray more than 15° to the pull side over fair balls in play, on the engine's launch spray. It also gives the league line (`leagueline.js`), whiffs by count and by pitch type, the fouls split three ways and the AVG / BABIP spreads. Each sweep point is a `B3_TWEAK` file in `tools/lib/audit/e1/tweaks/`, one lever per file. Every point ran on seeds 1 and 2 (the base also on 3). Outputs are in `tools/lib/audit/e1/out/` (`out-v1/` holds four early points from before the AVG fields were added). `node tools/lib/audit/e1/table.js` prints the table.
+- **Noise:** across the base's seeds, width moves ±0.035×, K ±0.3 points and runs ±0.05. A two-seed mean is about ±0.025×, ±0.2 and ±0.04. Smaller moves are noise.
+
+### Gap 1: the pull spread
+- **The stopping rule (before any fix): not closed.** Pull median 34.7 / 34.7 / 35.2 on seeds 1–3. Width 0.54 / 0.58 / 0.61× (drift base: 0.58–0.63×). MLB's own measures agree with each other: `real.js` 2024–26 29.55–49.45 (n 951), B1 2025 30.05–49.59, the ledger 29.93–50.0, all within 0.6 points of width and medians 39.2–40.0. The engine misses by about 9 points of width and 5 of median. **The ladder row misses on its median** (34.8 under MLB's p25 35.8). Its width passes the 0.5× bar, but only just.
+- **Where it narrows (base, seed 1):**
+  - **The hitters' own spread is the gap.** The observed SD of pull % is 3.2 points; binomial noise is 2.6 of that, so the hitters' own (true) SD is **1.9–2.1**. MLB: observed 5.93 (B1), binomial about 2.6, true about **5.3**. The engine has about 0.4× MLB's true spread. Noise isn't what's short.
+  - **What sets it.** Pull % per SD of each trait: Swing Path +1.5 points (SD 0.97), timing lean −0.49 a ms (SD 2.6 ms), the hitter's `sprayNoise` −0.31 a degree. Together that gives a true SD of about 2.1, which matches the measured 2.1.
+  - **Swing Path cancels itself.** Inside each batted-ball type, +1 SD of Swing Path pulls 4.1 (grounders) / 5.1 (liners) / 4.1 (fly balls) points more. But it also moves 7.2 points of balls from grounders (49 % pulled) to air balls (20–35 %). Net: +1.5 a SD, about 0.34 points a degree of mean LA [MLB +0.8 a degree, `tune.js`'s note].
+  - **MLB's driver, for comparison** (B1): attack direction, SD 4.2° across hitters, split-half r 0.97, year to year 0.83–0.86, r with pull % 0.68 (0.80 disattenuated). The engine's only per-hitter direction is Swing Path's `pathPull`, which is tied to lift.
+  - **Pulled grounders going foul: not where the width narrows.** 27.7 % of grounders go outside the lines, and 93 % of those are pulled. Counting them back as fair balls raises the median 34.7 → 43.7 but the width only 0.56 → 0.61×. They cost mean, not width, and the foul line is a rule, not a lever.
+  - **The mean gap is in the air balls.** Pulled share by type: grounders **48.9** [MLB 49], liners 34.9, fly balls **19.6** [27], pop-ups 2.8 [MLB: 57 % of pop-ups go the other way]. The fly balls drift to the opposite field through `SWING.sprayLA`, the same mechanism as d4b's opposite-field fly ball (230–231).
+
+| lever (alone; seeds 1–2) | pull p50 | width (× MLB 19.9) | true SD | pulled GB / LD / FB % | GB foul % | runs (Δ) | K (Δ) |
+|---|---|---|---|---|---|---|---|
+| base | 34.7 | 0.56 | 2.10 | 48.9 / 34.9 / 19.6 | 27.7 | 4.414 | 25.06 |
+| `BAT.sprayNoise` 23 → 17 | 36.2 | 0.59 | 2.46 | 52.5 / 35.1 / 18.8 | 25.0 | +0.03 | −0.94 |
+| `BAT.sprayNoise` 23 → 29 | 34.0 | 0.54 | 1.88 | 46.9 / 34.4 / 21.6 | 30.9 | −0.07 | +1.04 |
+| `SWING.sprayBase` 0.78 → 0.60 | 35.5 | 0.58 | 2.38 | 50.4 / 35.3 / 19.4 | 26.4 | +0.08 | −0.74 |
+| `SWING.sprayTop` 0.41 → 0 | 32.7 | 0.59 | 2.43 | 44.0 / 33.6 / 20.0 | 21.4 | −0.03 | −1.08 |
+| `SWING.sprayPerMs` 1.05 → 1.5 | 34.1 | 0.58 | 2.21 | 46.6 / 34.9 / 21.9 | 34.6 | −0.08 | +2.07 |
+| `TIMING.lean` 2.5 → 5 ms | 34.8 | 0.70 | 3.43 | 48.8 / 35.2 / 19.9 | 28.3 | −0.06 | +0.27 |
+| `SWING.sprayLA` 2.25 → 1.2 | 37.2 | 0.66 | 3.14 | 50.2 / 38.8 / 26.2 | 28.1 | **−0.34** | **−2.07** |
+| `SWING.pathPull` × 2 (**off-limits**, measured only) | 34.9 | 0.75 | 3.87 | 48.4 / 35.3 / 20.6 | 28.2 | −0.05 | +0.14 |
+| hidden pull lean, SD 4° (new; emulated) | 35.2 | 0.64 | 2.93 | 49.4 / 35.0 / 20.1 | 28.3 | −0.07 | +0.05 |
+| hidden pull lean, SD 6° | 35.1 | 0.76 | 3.76 | 49.3 / 35.7 / 20.3 | 28.7 | −0.07 | +0.10 |
+| hidden pull lean, SD 9° | 35.1 | **0.88** | 4.68 | 49.0 / 34.9 / 20.3 | 29.4 | **−0.00** | +0.15 |
+
+  MLB: median 39.2–40.0, true SD about 5.3. The hidden lean is a tweak that adds N(0, s) degrees to `pullAt0` per batter, from a hash of the id, so no game random numbers are drawn. It stands in for a mechanism that doesn't exist yet.
+- **My read (the architect names the lever):**
+  - **Width.** No allowed lever closes it alone. `pathPull` would (0.75× at 2×), but it's Swing Path's size (the owner's choice, R2.2e). `TIMING.lean` gives 0.70× at 5 ms, but lean is sized to MLB's contact-depth spread (`tune.js` 902), so doubling it would break `L1.timing.depth_mean`. `sprayLA` gives 0.66× but costs 0.34 runs, and it's the Lift chain the owner has parked (231). The noise levers move the width by 0.03× or less.
+  - **The lever with the fewest side effects is new:** a hidden per-hitter spray direction, independent of Swing Path, as MLB's attack direction is. At SD 9° it reaches 0.88×, with runs unchanged and K +0.15. About 10–11° would reach 1.0× (the gain shrinks with size). It's a new mechanism, so it runs into the scope cap (section 5 item 5). Whether e2 may build it is the architect's call, and maybe the owner's.
+  - **The mean (−5 points):** the data name `sprayLA`, the fly balls' pull. That's d4b's lever, parked with the Lift chain. `sprayNoise` 17 adds +1.5, but it does it through the grounders, which already match MLB, so it's the wrong place.
+
+### Gap 2: the strikeouts and the .300 hitters
+- **The stopping rule (before any fix): not closed.** League K% 24.41–25.09 on the drift base's 9 seeds (25.03 / 25.09 / 24.52 here), against MLB 2024–26's 22.15–22.58. .300 hitters 0–5 a league (mean 2.7 DL, 3.9 UL), against 5–10.
+- **A level offset, not a spread error:**
+  - Batter K% p5 / p50 / p95 runs 15.1 / 24.8 / 36.5 against MLB 12.2 / 21.8 / 31.9. That's +3 at every percentile, with a width of 1.09× (inside the ladder's bars).
+  - Contact's spread lever (`RATE.bat.contactSd` 0.88 → 0.92 a step) narrows the width to 0.91× and moves K only −0.8.
+  - Whiffs per swing run **27.5 against MLB 25.3** (`real.js` 2025 sample; 24.65 is the hitters' mean). That's 28.1 / 26.5 before / with two strikes [25.9 / 24.5]. The two-strike step (−1.6 against −1.4) is right, so the two-strike shortening isn't the cause.
+  - Per swing, the engine has whiffs +2.2, fouls 38.6 [37.7] and in play 33.9 [37.0].
+- **Where the whiffs are: the fastballs, mostly the sinker** (seeds 1–2, whiff per swing against each type's MLB rate, `TYPE.miss`): FF 23.4 [21.9], **SI 22.5 [13.5]**, FC 26.1 [23.7], SL 33.7 [33.8], CU 33.7 [33.0], CH 32.3 [31.9], FS 33.1 [35.1].
+  - Weighted by swings, the excess over `TYPE.miss` is 2.21 points, the whole gap. The sinker gives 1.54 of it (17 % of swings), FF 0.52 and FC 0.23.
+  - The ladder agrees: whiff p50 26.4–26.9 [25.0], fastball whiff 22.3–23.0 [19.55], breaking 32.5–33.4 [32.16], off-speed 32.4–33.2 [32.07].
+- **The .300 hitters follow the K level.** BABIP's spread is 0.98× MLB's (p50 .302 [.291], p95 .356 [.350]), and AVG's p95 (250+ PA) is .291 [.295]. Every lever that cuts K raises them (4.3–5.5 a league), and none widens AVG.
+- **Fouls feed K too:** a foul with fewer than two strikes is a strike. Per 100 swings: 25.3 glancing, 6.0 grounders outside the lines, 7.3 air balls outside the lines. That's why the spray levers move K (`sprayLA` −2.07, `sprayTop` −1.08, `sprayNoise` 17 −0.94).
+
+| lever (alone; seeds 1–2) | K (Δ) | BB | .300 / league | AVG | runs (Δ) | HR | batter K p5 / p50 / p95 (width) | whiff / swing | before / with 2 strikes | fouls / swing | in play / swing |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| base | 25.06 | 8.67 | 3.0 | .242 | 4.414 | 1.18 | 15.1 / 24.8 / 36.5 (1.09×) | 27.5 | 28.1 / 26.5 | 38.6 | 33.9 |
+| `SWING.radius` 2.75 → 2.90 | 23.09 (−1.97) | 8.66 | 3.0 | .245 | +0.03 | 1.19 | 13.3 / 22.8 / 34.1 (1.06×) | 25.6 | 26.2 / 24.6 | 39.1 | 35.3 |
+| `SWING.radius` → 2.95 | 22.73 (−2.33) | 8.55 | 4.8 | .246 | +0.09 | 1.23 | 13.0 / 22.1 / 32.9 (1.01×) | 25.0 | 25.5 / 24.1 | 39.3 | 35.7 |
+| `SWING.radius` → 3.00 | 21.92 (−3.14) | 8.56 | 4.3 | .248 | +0.17 | 1.23 | 12.8 / 21.4 / 31.7 (0.96×) | 24.1 | 24.6 / 23.3 | 39.6 | 36.3 |
+| `BAT.contactSd` 1.30 → 1.20 | 24.05 (−1.01) | 8.56 | 4.5 | .247 | +0.10 | 1.20 | 15.0 / 23.4 / 35.4 (1.03×) | 26.6 | 27.0 / 25.8 | 38.5 | 34.9 |
+| Contact's step 0.88 → 0.92 (spread) | 24.26 (−0.80) | 8.62 | 4.0 | .245 | +0.08 | 1.21 | 15.5 / 23.9 / 33.3 (0.91×) | 26.8 | 27.5 / 25.6 | 38.8 | 34.4 |
+| `SWING.twoStrike[0]` 0.80 → 0.70 | 22.29 (−2.78) | 8.88 | 8.5 | .254 | **+0.38** | 1.24 | 13.4 / 21.8 / 32.7 (0.98×) | 26.0 | 28.1 / **22.5** | 38.9 | 35.1 |
+| `SWING.foulBack` 0.575 → 0.62 | 23.55 (−1.51) | 8.33 | 4.8 | .244 | +0.01 | 1.22 | 14.4 / 22.9 / 34.4 (1.01×) | 27.4 | 28.0 / 26.5 | **36.7** | 35.9 |
+| `SWING.sprayLA` 2.25 → 1.2 | 22.99 (−2.07) | 8.09 | 1.0 | .235 | **−0.34** | 1.12 | 13.4 / 22.7 / 33.5 (1.02×) | 27.6 | 28.2 / 26.6 | 35.6 | 36.8 |
+| `SWING.sprayTop` 0.41 → 0 | 23.98 (−1.08) | 8.34 | 5.3 | .245 | −0.03 | 1.16 | 14.5 / 23.6 / 36.1 (1.09×) | 27.5 | 28.1 / 26.5 | 37.0 | 35.4 |
+| `BAT.sprayNoise` 23 → 17 | 24.12 (−0.94) | 8.56 | 3.0 | .246 | +0.03 | 1.18 | 14.7 / 23.9 / 35.8 (1.07×) | 27.4 | 28.0 / 26.4 | 37.5 | 35.1 |
+| `TYPE.SI.surprise` 0.12 → 0.06 | 24.92 (−0.14) | 8.57 | 4.3 | .243 | −0.02 | 1.16 | — | 27.4 (SI 21.6) | 28.1 / 26.4 | | |
+| `TYPE.SI.bite` 0.15 → 0 | 25.03 (−0.03) | 8.77 | 5.5 | .243 | +0.02 | 1.20 | — | 27.5 (SI 22.5) | 28.1 / 26.4 | | |
+| `TYPE.SI.moveSd` → [0, 0] | 24.89 (−0.17) | 8.67 | 3.8 | .244 | +0.00 | 1.18 | — | 27.4 (SI 22.2) | 28.1 / 26.2 | | |
+| `SWING.vaa.in` 0.45 → 0 (fastballs) | 24.75 (−0.31) | 8.71 | 2.0 | .243 | +0.01 | 1.21 | — | 27.3 (SI 22.1) | 27.9 / 26.3 | | |
+| `SWING.veloSd` 2.7 → 2.0 | 24.93 (−0.13) | 8.68 | 4.3 | .242 | −0.05 | 1.18 | — | 27.4 (SI 22.3) | 28.0 / 26.4 | | |
+| `SWING.shapeSd[0]` 0.09 → 0.25 | 24.25 (−0.81) | 8.66 | 4.3 | .246 | **+0.14** | 1.22 | — | (SI 21.7, every type about −1) | | | |
+
+  MLB: K 22.15–22.58, BB 8.17–8.88, .300 hitters 5–10 a league, AVG .243–.245, runs 4.39–4.48, batter K 12.2 / 21.8 / 31.9, whiffs 25.3, 25.9 / 24.5, fouls 37.7, in play 37.0. At `radius` 2.95 (seed 1) the types read FF 20.9, SI 20.0, FC 23.1, SL 31.2, CU 31.9, CH 29.1, FS 31.4: every type falls about 2.5.
+- **My read (the architect names the lever):**
+  - **The lever with the fewest side effects: `SWING.radius` about 2.97** (2.95 → 22.73, 3.00 → 21.92; 2.97 should land near 22.4). Per K point it costs about 0.04 runs, against 0.10 for `BAT.contactSd` and 0.14 for the two-strike share. It keeps BB, the whiff step by count, K's width (1.0×) and AVG's spread. The .300 hitters rise to about 4.5–5. Runs rise about +0.12, so e3 needs a named hold (`offLoss`, the usual one).
+  - **Its side effect:** it lowers every pitch type alike. Breaking and off-speed whiffs, on target today, fall 1–4 points under their MLB rates (CH 29.1 [31.9], FS 31.4 [35.1]), while the sinker stays 6.5 high. The off-speed ladder's median (33.2 → about 30.5) stays inside MLB's 25–75 (26.6–37.4).
+  - **The cleaner fix would be the sinker's own whiffs.** But no existing knob moves them more than 0.9 points (its surprise, bite and life, the approach angle, velocity, the shape's counterweight). The engine has no per-type contact spread: SI and FF come out alike (22.5 / 23.4) because the base where-spread dominates the small `bite` term. A per-type spread factor would be a new mechanism, so it's past the scope cap. That's the architect's call.
+  - **Rejected:** the two-strike share (it breaks the whiff step by count, 22.5 with two strikes against 24.5, and costs +0.38 runs); `foulBack` (it fixes K through too few fouls, 36.7 against 37.7, and leaves the whiffs 2 high); Contact's step (it's the spread, which is already right); `sprayLA` (−0.34 runs, the parked Lift chain).
+- **Both gaps share one lever.** `sprayLA` 1.2 moves the pull mean +2.5 and the width to 0.66×, and cuts K by 2.07, because fewer high balls slice foul. But it costs 0.34 runs, and it's the Lift chain the owner is deciding on (231). Noted for that decision; it isn't a recommendation here.
+- **The two drift moves (221, 225), read: noise, not the K gap.** Off-speed whiff p50 +0.44 and chase when ahead p95 +1.47 were flagged against the old base's tight bands (0.28 and 0.98). On the re-pinned base (`faa0f6b`, seeds 1–3) the same rows read 33.16 / 32.59 / 32.35 and 42.15 / 41.14 / 41.17. The seed-to-seed spread (0.81 and 1.01) is as large as the moves, and seed 1 is the high one in both, so the old single-seed reference was off. d2 changed no swing decision. Neither row is part of the K level: off-speed whiffs sit 0.7 over MLB, the sinker 9.
+- **Gates:** `test.js` **282 passed**. No engine change, so `gametest.js`, the seasons, the ladders and the drift guard weren't re-run (Claude's default, as d3). Checksum 893d326b stands. The browser checks are the architect's (Duet has no browser).
+- **Tests changed:** none.
+- **Decisions (Claude's defaults):**
+  - The tool reads the game logs directly rather than the cache export: a season takes 55 s, against about 200 s through the export.
+  - Its definitions: 250+ PA; pull on the launch spray, as the engine's cache writes it; off-speed as CH / FS / FO / SC for its own split (the ladder's class includes breaking balls); the binomial split of the pull SD.
+  - The width ratio is taken against `real.js`'s 19.9 (2024–26, n 951).
+  - One season per seed and point; seeds 1–2 for every lever, 1–3 for the base.
+  - The swept sizes. The hidden pull lean is emulated in a tweak (the batter id hashed, no game random numbers).
+  - MLB's true pull SD (5.3) is estimated from B1's observed 5.93 less a binomial 2.6.
+  - The radius for K 22.4 (about 2.97) is interpolated, not run.
+- **For the architect:**
+  1. Pull: allow a new per-hitter spray direction (SD 9–11°) in e2, or accept the width (it passes the ladder's 0.5× bar) and leave the median miss to the Lift-chain decision (`sprayLA`).
+  2. K: `SWING.radius` about 2.97 plus a named `offLoss` hold in e3, or a sinker-specific mechanism (past the scope cap).
+  3. The sinker's 22.5 % whiffs [13.5] are worth a line in the second half's list, whatever e3 ships.
+- **Commits:** `e1diag.js` (step 1), its AVG and fouls fields, the sweeps and table (step 2), the per-type sweeps, and this section.
+
+## 237. Hand-off for the next session
+R2.3e1 is done on `claude/r23e1-diagnose` (measure only; nothing merged). The architect reviews section 236 and names e2's and e3's levers. Open: (1) pull width needs a new mechanism or an accepted miss; (2) K's single lever is `SWING.radius` ≈ 2.97 with an `offLoss` hold, or a sinker-specific fix; (3) the engine is unchanged since `faa0f6b`, so the drift base stands.

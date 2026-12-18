@@ -40,6 +40,7 @@ B3.game.sim = function (o) {
       if (sw) {
         lg.sw++; h.sw++; if (s === 2) lg.sw2++; else lg.sw0++;
         const cls = OFF.has(e.t) ? 'off' : BRK.has(e.t) ? 'brk' : 'fb'; lg[cls + 'Sw']++; if (cls === 'off') h.offSw++;
+        const ty = (lg.ty = lg.ty || {})[e.t] = lg.ty[e.t] || { sw: 0, wh: 0 }; ty.sw++; if (e.r === 'S') ty.wh++;
         if (e.r === 'S') { lg.wh++; h.wh++; lg[cls + 'Wh']++; if (cls === 'off') h.offWh++; if (s === 2) lg.wh2++; else lg.wh0++; }
         if (e.r === 'F') { lg.foul++; if (s === 2) lg.foul2++; }
         if (e.r === 'X') { lg.ip++; if (s === 2) lg.ip2++; }
@@ -113,6 +114,7 @@ const out = {
     whiff2: 100 * lg.wh2 / lg.sw2, whiff01: 100 * lg.wh0 / lg.sw0, foul2: 100 * lg.foul2 / lg.sw2, swing2: 100 * lg.sw2 / lg.pit2,
     offWh: 100 * lg.offWh / lg.offSw, brkWh: 100 * lg.brkWh / lg.brkSw, fbWh: 100 * lg.fbWh / lg.fbSw,
     glanceSw: 100 * lg.glance / lg.sw, gbFoulSw: 100 * lg.gbFoul / lg.sw, airFoulSw: 100 * lg.airFoul / lg.sw,
+    whiffByType: Object.fromEntries(Object.entries(lg.ty).map(([t, v]) => [t, { whiff: 100 * v.wh / v.sw, miss: B3.tune.TYPE[t] ? B3.tune.TYPE[t].miss : null, sw: v.sw }])),
     gbFoulShare: 100 * lg.gbFoul / (lg.gbFoul + lg.gbFair), gbFoulPulled: 100 * lg.gbFoulPull / Math.max(1, lg.gbFoul), gbFairPull: 100 * lg.gbFairPull / lg.gbFair },
   pull: Object.assign(pctl(pullP), { sdObs: Math.sqrt(vObs), sdBinom: Math.sqrt(binom), sdTrue: Math.sqrt(Math.max(0, vObs - binom)), meanIp: mean(hs.map((h) => h.ip)) }),
   pullFix: pctl(pullFix),
