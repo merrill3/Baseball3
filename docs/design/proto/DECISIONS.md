@@ -1,0 +1,26 @@
+# Design session decisions (Dec 15–18, 2026)
+
+*The design session's running record of the owner's decisions on finding the game. They aren't in DESIGN.md or `docs/plan.md` yet. The backlog item they change lives on the overhaul branch (`claude/optimistic-rubin-5osy34`, `docs/plan.md` backlog, Docs 278), so it gets updated when this branch meets that one, with the owner's OK.*
+
+## Decided (owner's choices)
+- **The design overhaul becomes a gameplay overhaul** (Dec 18). It will later be split into one overhaul per tab. The process starts by finding the game, not by drawing screens.
+- **How to find the game:** a small audit of today's core tasks, then playable prototypes. Paper plans and studying other games are only filler if needed (Dec 18).
+- **What's open to change:** everything the player sees, including the Dec 12 navigation and screens and the brainstorm file. What stays: the pillars' principles (no hidden meters, real causes only, no difficulty setting, no grinding, the phone size limits, a realistic world) and CLAUDE.md's hard rules (Dec 18).
+- **The brainstorm file** (Dec 15) is an input, not the source of truth (Dec 18).
+- **The winter's six chapters are reopened** (Dec 18). The owner doesn't like the chapter system. The winter's shape is undecided.
+- **A shared league for friends** is a second mode, after the release. Single-player comes first, and CPU clubs fill the rest. Hosting is parked (Dec 18).
+- **Ideas must be fundamentally different from each other**, not variations of one (Dec 18).
+- **The seeds of each tab** (Dec 18):
+  - **Player Development:** the Lab, grown into the career version (look after 4–5 young players across several winters, one change each winter).
+  - **Manage Team:** the Series Plan (a plan for attacking the other club's hitters each series) together with "The ones you let go" (the 40-man squeeze, with castoffs followed wherever they go).
+  - **Front Office:** not chosen yet. Fresh ideas are being proposed.
+
+## Parked
+- **"Where the scout sits":** choosing which club or series your advance scout watches. It could become its own tab once minor and foreign leagues exist. That would make a fourth tab.
+
+## Dropped
+- **"Built for the park"** as a core idea.
+- **"The long bet"** (contracts as signed forecasts).
+
+## Prototypes
+- `CONTRACT.md` (da95237) was written for Lab, Park and Plan as a contest of ideas. It is **on hold**: the prototypes now test each tab's core, so the contract will be revised once the Front Office seed is picked. The scheduled build check (`trig_01XG7AuHkTfzVUQz5CkUvdzP`) is paused.
