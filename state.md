@@ -3558,3 +3558,8 @@ Seven miss → pass flips (`L1.launch.la_sd`, `B1.json gb`, `speedCost.zone_cont
 ## 277. The owner's choices on showing the tunnel (Dec 18, 2026)
 - **Adopted (owner's choice):** (3) chase after the fastball in the per-pitch arsenal stats (M4 step 4.3); (4) a side-view flight chart, tied to the Savant-style player page (backlog item 17).
 - **Not adopted as written:** (1) the pitch card's tunnel grade and (2) the scout's line ("a bit drab"). The owner asked for livelier versions; the ideas are in the architect's reply, for the owner to pick from. Nothing is built before R2.3's tunnel physics is calibrated (k1b, k2).
+
+## 279. The owner's choices on the tunnel's livelier views; checked against MLB first (Dec 18, 2026)
+- **Kept by the owner (for the design and gameplay overhaul; nothing is built in R2.3):** (1) **tells as a dugout weapon**: a pitch that separates early has a *tell*, the hitting coach scouts it, and a "Sit on the tell" call makes batters lay off it more but react a little slower to the rest (your own pitchers' tells can be used against you); (3) **the pairing map** on the Savant-style page (pitches as nodes, arrows by frequency, green tunnels and red tells); (4) **a "nastiest pairs" leaderboard** in the Library; (5) **hitters who read tells** (a Vision-linked scout line, and they sit on tells better).
+- **The owner is opposed to (2), the live ghost path on the pitch plot.** The architect pushed back for a light version only, a play-by-play line ("lays off the curveball, picked up the tell") so the dugout call's payoff can be seen, or else a post-game line. The owner decides.
+- **First: 1, 3 and 5 checked against cache v2** (owner's request): R2.3v, `phase2-r23.md` 6.3 item 1c, report as 278.
