@@ -33,3 +33,5 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | C | `spinQ` (Mastery's variance split) unchanged by `spinType` | refit it | state 252 | |
 | Dec 18 | C | The scatter test runs with `MOVE.scType` empty (R2.1f's mechanism at full weight) | lower its 0.03 margin | state 252 | |
 | Dec 18 | C | The season-time gate not judged on the Duet machine (base reads 129 s there); `--skip-time` | read 99–126 s against 90 | state 252 | |
+| Dec 18 | C | j3a round 2's forms: `depthLoss` a shape (mean 1), `devRead` centred | air-only loss; uncentred read | state 263, 266 | |
+| Dec 18 | S | s2's `ldLean` dropped (breaks tag-ups, barely moves liner double-ups); HR rule kept strict, so s2 folds into j3b if it misses | fix the lean's timing now; loosen HR for the interim | state 264 | |

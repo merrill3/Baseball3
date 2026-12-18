@@ -3505,3 +3505,10 @@ Seven miss → pass flips (`L1.launch.la_sd`, `B1.json gb`, `speedCost.zone_cont
 **Tools added:** `devmean.js`, `termsj1.js`, and `fit.js shape`.
 
 **Hand-off:** `claude/r23j3a-depth` is pushed; nothing is merged. The architect reviews round 2.
+
+## 266. j3a round 2 read; the owner's choice: measure the mix first (Dec 18, 2026; merged `claude/r23j3a-depth`: the four mechanisms built off)
+- **Round 2 (259):** `devRead` 0.21 centred, `depthLoss` as a shape, `sprayLA` 0.66, `attack` 10.35 (point G). With no hold: runs 3.91, HR 0.95, K 24.8 % (level kept), opposite 35.3 %, by depth fifth 70.5 / 43.2 / 23.9 / 11.4 / 2.6 [77 / 51 / 30 / 13.5 / 4.9], whiff slope +0.34 [+0.35]. Still missing: the opposite fly balls' HR 11.5 % [5.0 ± 2.5] and 100+ 12.4 % [8.0], Lift's slope 0.3 [1.9 ± 1.0] (worth 0.56 / 0.50), the misread EV slope +0.00 [−0.13], and the chase slope the wrong way. A hold (`collision` about 0.238) gives runs 4.40 and HR 1.19 but leaves the opposite HR at 14.7 %.
+- **The aligned term split:** met-under sends 77.0 % of the opposite fly balls (j1 said 72.5 %); without it, 5.9 % go the other way (not 12.8). By source, timing-sent come off at 87.6 mph, met-under 90.1, noise-sent 96.2. 258's reading stands.
+- **The remaining gap is the batted-ball mix:** pop-ups +0.4 and 95+ mph fly balls −0.5 a team-game. It's the same excess s2 makes worse (264).
+- **The owner's choice (asked this session): measure first.** j3c measures the mix (`phase2-r23.md` 6.3 item 1b). Then **one packet ships the depth link, s2 and j3c's fix together, with no run hold.** The other choices were shipping partial now with a hold, or accepting Lift as is.
+- **Merged:** j3a's four mechanisms in `pitch.js`, each off while its key is absent (`test.js` and `gametest.js` re-run here: below). `PITCH.devMean` is a new per-type key, measured.
