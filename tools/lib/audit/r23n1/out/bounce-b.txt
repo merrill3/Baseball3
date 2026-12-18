@@ -1,0 +1,5 @@
+off   share 7.7 / 19.5 / 58.4% (real 9.6 / 14.9 / 56.9)  pickup 1B 56/38/34  2B 118/82/56  in-park gap hits 0.0052 TB 0.0146  liners 0.0089/0.0164  other air -0.0020/-0.0013  w/ball 0.06259
+0.65  share 4.9 / 16.2 / 55.4% (real 9.6 / 14.9 / 56.9)  pickup 1B 54/37/33  2B 107/72/51  in-park gap hits 0.0052 TB 0.0105  liners 0.0089/0.0123  other air -0.0020/-0.0013  w/ball 0.06151  runs/tg -0.027
+0.55  share 2.9 / 12.0 / 51.4% (real 9.6 / 14.9 / 56.9)  pickup 1B 50/34/31  2B 104/59/43  in-park gap hits 0.0052 TB 0.0057  liners 0.0089/0.0076  other air -0.0020/-0.0013  w/ball 0.06024  runs/tg -0.059
+0.45  share 2.3 / 8.8 / 46.0% (real 9.6 / 14.9 / 56.9)  pickup 1B 47/31/28  2B 109/50/35  in-park gap hits 0.0052 TB 0.0021  liners 0.0089/0.0042  other air -0.0020/-0.0013  w/ball 0.05930  runs/tg -0.082
+0.35  share 2.2 / 7.2 / 40.1% (real 9.6 / 14.9 / 56.9)  pickup 1B 45/28/25  2B 114/47/27  in-park gap hits 0.0052 TB -0.0005  liners 0.0089/0.0017  other air -0.0020/-0.0014  w/ball 0.05859  runs/tg -0.100

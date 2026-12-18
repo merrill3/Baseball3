@@ -1,0 +1,4 @@
+BALL.dare 0.08: 61952 balls; mean RE24 engine -0.1283, real -0.1025 (gap -0.0258, -0.134 runs a team-game); DP 10868 / real 8939
+BALL.dare 0: 61952 balls; mean RE24 engine -0.1269, real -0.1025 (gap -0.0244, -0.126 runs a team-game); DP 10885 / real 8939; vs first point 0.007 runs a team-game
+BALL.dare -0.1: 61952 balls; mean RE24 engine -0.1257, real -0.1025 (gap -0.0233, -0.120 runs a team-game); DP 10929 / real 8939; vs first point 0.013 runs a team-game
+BALL.dare 0.2: 61952 balls; mean RE24 engine -0.1311, real -0.1025 (gap -0.0286, -0.148 runs a team-game); DP 10861 / real 8939; vs first point -0.014 runs a team-game

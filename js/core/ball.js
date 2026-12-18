@@ -122,11 +122,15 @@
       }
       if (h <= 0) {
         h = 0;
+        const first = !land;
         if (!land) { land = { t: t, r: r, x: r * ux, y: r * uy }; if (r < 0) fair = false; }
         if (hr || !fair) { keep(); break; } // out of play
         // A bounce's friction takes forward speed in step with the downward speed, at most down to the rolling limit
         // (bounceOn; Session 21: every bounce took that share, so a skimming grounder slowed as much as a steep chop).
-        const kept = Math.max(B.bounceOn, 1 - B.bounceFric * (1 + B.bounceUp) * Math.abs(vh) / Math.max(1, Math.abs(vr)));
+        // R2.3n1 (measuring only, off: the key is absent from tune.js): BALL.grassOn, a floor of its own for an air ball's first
+        // bounce on the outfield grass (launched at 10+ degrees, landing BALL.grassFrom ft or more from home).
+        const floor = first && B.grassOn !== undefined && c.la >= 10 && r >= B.grassFrom ? B.grassOn : B.bounceOn;
+        const kept = Math.max(floor, 1 - B.bounceFric * (1 + B.bounceUp) * Math.abs(vh) / Math.max(1, Math.abs(vr)));
         vh = -vh * B.bounceUp; vr *= kept;
         if (vh < B.rolling) break; // it rolls from here
       }
@@ -575,7 +579,10 @@
     for (let i = 2; i >= 0; i--) {
       const rn = off.runners[i];
       if (!rn) { runners[i] = null; continue; }
-      if (!rn.going) {
+      // R2.3n1 (measuring only, off: BALL.ldLean is absent from tune.js): on a caught line drive a runner who isn't going has
+      // leaned BALL.ldLean ft past his secondary lead by the catch and must get back against a throw, as a going runner does.
+      const lean = !rn.going && B.ldLean !== undefined && bb === 'line';
+      if (!rn.going && !lean) {
         runners[i] = i + 1;
         // Back to the bag to tag (runTrack stops his shuffle and runs him back; never before the catch).
         // A tag-up leaves from the bag only once he is back on it.
@@ -585,8 +592,8 @@
         continue;
       }
       // He sees the catch, stops and turns back.
-      const sAt = Math.min(rn.s0 + rn.run.speed * Math.max(0, tc - rn.run.read), 88);
-      const tBack = tc + 0.3 + runTime(sAt, rn.run.speed, 0);
+      const sAt = lean ? rn.s0 + B.ldLean : Math.min(rn.s0 + rn.run.speed * Math.max(0, tc - rn.run.read), 88);
+      const tBack = lean ? tc + backTime(rn, sAt, rn.v0) : tc + 0.3 + runTime(sAt, rn.run.speed, 0);
       back[i] = tBack;
       const tr = S.runner(rn, pathPt(rn.from, rn.s0));
       S.put(tr.path, tc, pathPt(rn.from, sAt));
@@ -712,7 +719,7 @@
     if (twoOut) {
       for (const o of options) if (o.force && o.margin > choice.margin) choice = o;
     } else {
-      for (const o of options) if (o.margin > 0.12 && (choice === first || o.b > choice.b)) choice = o;
+      for (const o of options) if (o.margin > (B.leadMargin !== undefined ? B.leadMargin : 0.12) && (choice === first || o.b > choice.b)) choice = o; // R2.3n1: leadMargin, a test-only key (absent = 0.12)
     }
     // A wild throw: the out isn't made and everyone moves up.
     const throwD = dist(P0, base(choice.b));

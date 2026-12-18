@@ -1,0 +1,16 @@
+pivot 0.45 0 1--: lead out eng 0.482 real 0.557; relay success eng 0.859 real 0.604; batter out at first, runner to 2nd eng 0.240 real 0.132
+pivot 0.45 1 1--: lead out eng 0.487 real 0.546; relay success eng 0.848 real 0.620; batter out at first, runner to 2nd eng 0.243 real 0.151
+pivot 0.55 0 1--: lead out eng 0.482 real 0.557; relay success eng 0.786 real 0.604; batter out at first, runner to 2nd eng 0.240 real 0.132
+pivot 0.55 1 1--: lead out eng 0.487 real 0.546; relay success eng 0.775 real 0.620; batter out at first, runner to 2nd eng 0.243 real 0.151
+pivot 0.65 0 1--: lead out eng 0.482 real 0.557; relay success eng 0.695 real 0.604; batter out at first, runner to 2nd eng 0.240 real 0.132
+pivot 0.65 1 1--: lead out eng 0.487 real 0.546; relay success eng 0.687 real 0.620; batter out at first, runner to 2nd eng 0.243 real 0.151
+pivot 0.75 0 1--: lead out eng 0.482 real 0.557; relay success eng 0.592 real 0.604; batter out at first, runner to 2nd eng 0.240 real 0.132
+pivot 0.75 1 1--: lead out eng 0.487 real 0.546; relay success eng 0.589 real 0.620; batter out at first, runner to 2nd eng 0.243 real 0.151
+pivot 0.85 0 1--: lead out eng 0.482 real 0.557; relay success eng 0.490 real 0.604; batter out at first, runner to 2nd eng 0.240 real 0.132
+pivot 0.85 1 1--: lead out eng 0.487 real 0.546; relay success eng 0.491 real 0.620; batter out at first, runner to 2nd eng 0.243 real 0.151
+pivot .65 + leadMargin 0.12 0 1--: lead out eng 0.482 real 0.557; relay success eng 0.695 real 0.604; batter out at first, runner to 2nd eng 0.240 real 0.132
+pivot .65 + leadMargin 0.12 1 1--: lead out eng 0.487 real 0.546; relay success eng 0.687 real 0.620; batter out at first, runner to 2nd eng 0.243 real 0.151
+pivot .65 + leadMargin 0 0 1--: lead out eng 0.514 real 0.557; relay success eng 0.651 real 0.604; batter out at first, runner to 2nd eng 0.195 real 0.132
+pivot .65 + leadMargin 0 1 1--: lead out eng 0.519 real 0.546; relay success eng 0.645 real 0.620; batter out at first, runner to 2nd eng 0.198 real 0.151
+pivot .65 + leadMargin -0.05 0 1--: lead out eng 0.521 real 0.557; relay success eng 0.642 real 0.604; batter out at first, runner to 2nd eng 0.177 real 0.132
+pivot .65 + leadMargin -0.05 1 1--: lead out eng 0.529 real 0.546; relay success eng 0.633 real 0.620; batter out at first, runner to 2nd eng 0.178 real 0.151

@@ -1,0 +1,4 @@
+BALL.leadMargin 0.12: 61952 balls; mean RE24 engine -0.1283, real -0.1025 (gap -0.0258, -0.134 runs a team-game); DP 10868 / real 8939
+BALL.leadMargin 0.05: 61952 balls; mean RE24 engine -0.1259, real -0.1025 (gap -0.0234, -0.121 runs a team-game); DP 10858 / real 8939; vs first point 0.013 runs a team-game
+BALL.leadMargin 0: 61952 balls; mean RE24 engine -0.1217, real -0.1025 (gap -0.0192, -0.099 runs a team-game); DP 10782 / real 8939; vs first point 0.034 runs a team-game
+BALL.leadMargin -0.05: 61952 balls; mean RE24 engine -0.1150, real -0.1025 (gap -0.0126, -0.065 runs a team-game); DP 10663 / real 8939; vs first point 0.069 runs a team-game

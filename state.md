@@ -2811,3 +2811,116 @@ k1 is done on `claude/r23k1-craft` (nothing merged). For the architect: **k2 siz
 - **Ruling 2, `total.gap` and the cap (Claude's default):** `total.gap` is the league's runs again, and its dice noise alone reaches 0.07. So when it's the only part flagged and `league.runs` sits inside its band, the reviewer reads it as dice. A packet still names it under "Moved", with that sentence. No code change. The rule stays as written, so the tool stays strict.
 - **Ruling 3, re-pinning after wave A:** m (and later s3) re-pin the base on their merged heads with `driftcheck.js ledger` (i's `ledgers.sh`, about 12 minutes). The measuring packets started from `223b557` need no re-pin, because they ship nothing.
 - **Proposed doc text** (ARCHITECTURE.md, the testing section) is carried to the next doc commit.
+
+## 247. R2.3n1: the fielding gaps, measured (Dec 18, 2026; branch `claude/r23n1-fielding` from `claude/optimistic-rubin-5osy34` at `223b557`; a cloud packet session, Opus medium; measuring only)
+- **Result: a table, nothing shipped.** The engine plays as at `223b557`: three **test-only keys, off by default** (absent from `tune.js`), were added to `js/core/ball.js` so the sweeps could run: `BALL.grassOn` / `grassFrom` (a liner's first bounce on the grass), `BALL.ldLean` (a runner checked against a throw back on a caught liner) and `BALL.leadMargin` (the defense's "sure out" margin for the lead runner, today a literal 0.12). With them absent: `gametest.js 1000 7` checksum **893d326b** (unchanged). With all on (`tweaks/allon.js`), `gametest.js 300 7` still passes every rule (checksum 577788c2). Like `onRunCap` and `mishitBox`, they're for the architect to keep or revert (Claude's default, flagged).
+- **Tools (new, `tools/lib/audit/r23n1/`):** `bounce.js` (a), `tappers.js` (b), `states.js` (c, d: MLB against an engine cache by base-out state), `rr.js` (c, d: **MLB's own batted balls with their real runners and outs, replayed through the engine**, common random numbers, valued with MLB's RE24), `ldiff.js` (ledger parts against the base), `pas.js`, `weights.js`, `tweaks/` (the B3_TWEAK points), `out/` (every result).
+- **Ledger units = runs a team-game.** Two measures: (1) **the replay**, which is precise (the same balls at every point), on bases-empty balls (a, b: conversion only) or on balls with men on (c, d); scaled by the engine's balls of that kind a team-game (5.17 grounders and 2.64 liners with men on; 25.8 balls in play). (2) **Engine seasons** (`audit.js engine-cache --seasons=3 --seed=1`, B3_TWEAK) through `runledger.js`, which catch runner and knock-on effects but are noisy: **the base on seeds 4–6 against 1–3 moves runs +0.090 and single parts by up to ±0.04**. So a season move under about 0.05 isn't resolved; the structural counts (GIDP, liner doubles) are. Base ledger: reproduces 239 (gap −0.050; GB DP 0.839 [0.657]; LD 2B 1.131 [1.031]).
+
+### (a) The liner's first bounce (`BALL.grassOn`: the floor of an air ball's first bounce, 10°+, landing 150 ft+; `bounceOn` 0.72 untouched)
+`bounce.js`: every 2024–26 ball (Denver out), 357k; the bands are 2024 liners landing 180–330 ft that were real 1B/2B (219b's/eng4's balls), the share = engine doubles over those balls (the replay's no-carry-draw convention, so the base reads 7.7 / 19.5 / 58.4 %, not eng4's 8.5 / 22.6 / 70.7, which drew a carry spread).
+
+| grassOn | doubles share by band (real 9.6 / 14.9 / 56.9) | pickup − landing, doubles (MLB 74 / 45 / 27) | liners' in-park gap hits / TB | runs, replay | runs, seasons |
+|---|---|---|---|---|---|
+| off (0.72) | 7.7 / 19.5 / 58.4 | 118 / 82 / 56 | +.0089 / +.0164 | — | — |
+| 0.65 | 4.9 / 16.2 / 55.4 | 107 / 72 / 51 | +.0089 / +.0123 | −0.027 | |
+| **0.60** | 3.6 / **14.0** / 53.7 | 105 / 65 / 47 | +.0089 / +.0097 | **−0.045** | **−0.076** (LD 2B 1.131 → **1.001** [1.031]; liners' conversion +0.196 → +0.172) |
+| 0.55 | 2.9 / 12.0 / 51.4 | 104 / 59 / 43 | +.0089 / +.0076 | −0.059 | |
+| 0.50 | 2.6 / 10.3 / 48.9 | 106 / 54 / 39 | +.0089 / +.0057 | −0.072 | |
+
+- **Read:** the middle band fits near 0.60 and the deep band near 0.67; the short band can't (it falls from 7.7 to 3.6 against 9.6). The bounce takes **extra bases only**: the liners' in-park **hit** gap (+.0089, the bigger half of the liners' +0.20 conversion) doesn't move at any point. So the bounce is worth about −0.05 runs (replay) to −0.08 (seasons, inside the noise of the difference) of the liners' +0.20; the rest is liners falling for hits, not rolling. `grassFrom` 150 ft (the infield dirt's edge) is Claude's default; not swept.
+
+### (b) The center tappers (f4's `onRunCap` and f5's `mishitBox`, re-read on today's engine)
+`tappers.js`, the same 357k balls, bases empty. Slow rollers under 70 mph, hits per ball by direction (real **.234 / .089 / .133** opposite / center / pulled):
+
+| point | engine opp / **center** / pull | soft grounders' gap (bar ±.003) | all in-park hits / TB | runs, replay | runs, seasons |
+|---|---|---|---|---|---|
+| base | .188 / **.290** / .145 | +.0001 | +.0052 / +.0146 | — | — |
+| `mishitBox` 1.0 | .077 / .214 / .060 | −.0077 | −.0005 / +.0106 | −0.082 | |
+| `mishitBox` 1.4 (f5's best) | .054 / .186 / .042 | −.0097 | −.0011 / +.0110 | −0.086 | **−0.123** (GB 1B −0.22 a team-game; soft grounders' conversion +0.114 → −0.041) |
+| `onRun` 0.27, cap 2 (f4's best) | .151 / .152 / .078 | −.0067 | −.0007 / +.0086 | −0.098 | **−0.006** (GB 1B −0.19, but **GIDP −0.207**: the capped cost slows the DP feed too) |
+| `onRun` 0.225, cap 2 | .116 / .095 / .049 | −.0114 | −.0071 / +.0023 | −0.205 | |
+
+- Infield hits a team-game (f4/f5's seed-1 seasons, same points, not re-run): base 0.92, `mishitBox` 1.4 about 0.77, `onRun` 0.27 : 2 0.81 [0.80–0.86].
+- **Read: unchanged from 232–233.** Neither keys on direction, so the side rollers (already low) fall faster than the center ones. A new finding: **the race lever and the double plays are tied.** f4's cap takes 0.21 GIDP a team-game off, nearly all of (c)'s excess, and its runs net to zero in the seasons. So a later packet can't size the tappers and the double plays apart.
+
+### (c) Double plays (GIDP 0.839 a team-game [0.657], +28 %)
+`states.js`, the engine's 3 seasons against MLB 2024–26:
+- **Where the +28 % comes from (log shares):** opportunities (a runner on first, under two outs) 7.39 against 6.94 a team-game, **+6 %** (more men on: walks and singles, not fielding); ground balls per opportunity .307 against .296, **+4 %**; **GIDP per ground ball .370 against .319, +15 %**.
+- **The grounders' direction:** the engine's go up the middle far more (pulled / center / opposite **49 / 38 / 13 %** against MLB's **60 / 23 / 17**; the pull spread's gap, 236). GIDP per grounder by direction: engine .404 / .352 / .292, MLB .327 / .390 / .196. MLB's rates on the engine's direction mix give +4 % only.
+- **The same balls (`rr.js`):** MLB's 61,952 grounders with men on, replayed with their real runners and outs. The engine turns **0.413 DP a ball where MLB turned 0.339** (runner on first, one out; 0.414 / 0.335 with none out), so most of the excess is the fielding, not the ball mix. With a runner on first:
+
+  | | engine | MLB (same balls) |
+  |---|---|---|
+  | the lead runner forced (DP or force at second) | .48 | .55 |
+  | of those, the relay also gets the batter | **.85** | **.61** |
+  | the batter out at first, the runner to second | .24 | .13–.15 |
+
+  The engine takes the lead runner less often, and when it does, the relay almost never fails.
+- **The named causes, checked against the code:**
+  - **The pivot's time:** `BALL.pivot` 0.45 s (fitted to nothing since Session 20).
+  - **The batter's time to first:** `batterBox` is fitted to Savant's home to first; raising it adds DPs (below), so it isn't the cause.
+  - **The infield's depth with a man on first:** the engine has none (`defense()` places the infield the same in every state). MLB's double-play depth would add DPs, not take them away.
+  - **The share of grounders to the middle:** above, +4 % at most.
+  - **The lead-runner choice:** a literal 0.12 s "sure out" margin (`ball.js` `groundBall`); MLB's defense takes the lead runner more often.
+- **Line-drive double-ups (0.004 a team-game [0.052]):** read from the code, **a runner who isn't going is never thrown at after a catch.** `caughtBall` sends him back to the bag at the catch, and only a going runner (a steal or hit-and-run) can be doubled off. So no runner ever freezes or leans on a liner. Also: the engine labels a caught liner's double-up a lineout ("LO"), so the cache and the ledger can't count those (the box text's "grounds into a double play" for the going-runner case is 239's finding 10).
+- **The levers, each alone:**
+
+  | lever | DP (same balls; real 8,939) | runs, replay | runs, seasons |
+  |---|---|---|---|
+  | `pivot` 0.45 (base) | 10,868 | — | — |
+  | `pivot` 0.55 | 9,778 | +0.046 | |
+  | **`pivot` 0.65** | **8,485** (relay success .69 against .61) | **+0.101** | **+0.060** (**GIDP 0.839 → 0.658** [0.657]; GB out +0.23 a team-game) |
+  | `pivot` 0.75 | 7,125 (.59) | +0.156 | |
+  | `leadMargin` 0 (pivot 0.45) | 10,782 | +0.034 | −0.018 (noise) |
+  | `leadMargin` 0 with `pivot` 0.65 | 8,222 (lead runner .51–.52 [.55], relay .65 [.61]) | +0.039 on top of the pivot; **the same-ball gap closes (+0.007)** | |
+  | `batterBox` 0.6 / 0.7 | 11,466 / 11,950 | −0.073 / −0.146 | |
+  | `ldLean` (liners, from the secondary lead + lean ft) | liner double-ups 136 → 915 (0 ft), 771 (−5), **628 (−10)** [real 673] | −0.029 (0), −0.024 (−5), −0.020 (−10) | −0.075 at −8 (mostly noise: the replay says about −0.02) |
+
+  - **Read:** `pivot` is the clean single lever. At 0.63–0.65 it puts the double plays on MLB's, on the same balls and in the seasons, worth about **+0.06 to +0.10 runs** (it gives the runs back that the excess DPs took). With `leadMargin` 0, the lead-runner share and the relay both move toward MLB's, and the same-ball run gap closes. A liner lean of about −8 ft matches MLB's liner double-ups and is worth only about −0.02.
+
+### (d) Runners on grounders (the ledger's advancement −0.11: GB 1B −0.035, GB out −0.031, GB E −0.023, GB DP −0.012)
+`states.js` (whole seasons) and `rr.js` (the same balls), by outs × bases (MLB's share first):
+
+| state, ball | MLB | engine | read |
+|---|---|---|---|
+| 1 on, 0–1 out, GB out | force at second (batter safe) .55 / .51; batter out at first, runner to second .37 / .43 | .29 / .28; .70 / .72 | the engine throws to first (the lead-runner choice, (c)) |
+| 2nd only, 1 out, GB single | runner scores .42, holds at third .42 | .21, .77 | the runner on second rarely scores on a grounder single |
+| 2nd and 3rd, 1 out, GB (same balls) | both score .14 | .04 | the same |
+| 3rd, 1 out, GB (same balls) | batter out, run scores .20; batter safe, run scores .34; **runner out at home .12** | .43; .27; **0** | the engine never throws home on a grounder: runners go only when safe, and the defense always takes the sure out at first |
+| 2nd only, 0 out, GB (same balls) | runner to third .44; batter safe, runner to third .12 | .55; .21 | more productive outs and infield hits |
+
+- **The levers, each alone (replay, grounders with men on):** `dare` 0.08 → 0 / −0.1 / 0.2: +0.007 / +0.013 / −0.014. `dareShift` 0 → ±0.1 / ±0.2: −0.042 to +0.003. `frontSp` 5 → −15 / −45: +0.006 / +0.009. `leadMargin` 0: +0.034. **None moves the advancement part by more than 0.05.** The gap is in decisions no key controls: the runner on second scoring on an infield-side single, and the defense's choice of base (never home on a grounder, rarely the lead runner). A later fielding pass would need a mechanism, not a size. The pivot moves the GB part most (+0.06), but through the DP rate, not the advancement.
+
+### Lever summary, ledger units (runs a team-game; one lever at a time)
+| gap | lever (test hook or key), point | its MLB target there | runs, replay | runs, seasons (noise ±0.05–0.09) | clean? |
+|---|---|---|---|---|---|
+| liner doubles | `grassOn` 0.60 (new) | middle band 14.0 [14.9]; LD 2B 1.00 [1.03] | −0.045 | −0.076 | yes for extra bases; leaves the liners' hits |
+| center tappers | `mishitBox` 1.4 | .186 [.089] | −0.086 | −0.123 | no (sides collapse; 232) |
+| center tappers | `onRun` 0.27 : cap 2 | .152 [.089] | −0.098 | −0.006 | no (sides collapse; also takes 0.21 GIDP off) |
+| GIDP | `pivot` 0.65 | 0.658 [0.657] | +0.101 | +0.060 | **yes** |
+| lead runner / FC | `leadMargin` 0 (new) | lead out .51 [.55] | +0.034 (+0.039 with pivot) | −0.018 | small |
+| liner double-ups | `ldLean` −8 (new) | ≈ real count | −0.02 | (noise) | yes, small |
+| runners on grounders | `dare`, `dareShift`, `frontSp` | — | ≤ ±0.04 | — | no lever |
+
+- **For wave B's run budget (s2 + n2):** `grassOn` about −0.05 to −0.08 and `pivot` about +0.06 to +0.10 nearly cancel. The center tappers have no clean lever, and the advancement gap (−0.11) has none either. **Proposed (not decided):** n2 = `grassOn` about 0.60 and `pivot` about 0.65 (each a new or existing single number, with a measured target), `leadMargin` 0 if a third is allowed, the tappers left logged. Claude's default, for the architect.
+
+### Gates
+- `test.js` **all tests passed (282)**; `gametest.js 1000 7` all checks passed, checksum **893d326b** (unchanged; the hooks are off).
+- `seasontest.js` seeds 1 / 2 / 3: runs **4.42 / 4.41 / 4.50**, HR **1.19 / 1.17 / 1.17**, all checks passed, **37.3 / 39.3 / 37.9 s** (three at once). Identical to 239.
+- Ladders and the drift guard: not re-run. The engine is identical by checksum and season lines, so the base stands.
+- Browser checks: the architect's (`ball.js` changed only behind keys that are absent).
+- **Tests changed:** none (no test added: the hooks are measuring code, off).
+
+### Claude's defaults
+- The three test-only hooks in `ball.js` (off when absent). Their shapes:
+  - `grassOn`: the first bounce only, air balls of 10°+ landing at `grassFrom` 150 ft or more.
+  - `ldLean`: a non-going runner on a caught liner, `s0 + ldLean` ft off, returning with `backTime`, against the same throw check a going runner gets.
+  - `leadMargin`: replaces the literal 0.12.
+- The run effect read two ways (the replay as the precise one; the seasons for runner and knock-on effects), and the noise taken from one second base run on seeds 4–6 rather than more seed sets (time).
+- `rr.js`'s scope: MLB's grounders and liners with men on, average test teams, the real runners as lineup players at the placeholder speed, tag-ups left to the engine (not used: grounders and liners only).
+- The direction cut (±15° toward the pull side, Statcast's plain spray angle) for both sides in `states.js`; `rr.js` uses replay.js's grounder squeeze (0.95).
+- The proposed n2 points above, which are a reading of the tables, not a decision.
+
+### Hand-off
+R2.3n1 is done on `claude/r23n1-fielding` (not merged). Nothing shipped; three off hooks are in `ball.js`. The clean levers: `pivot` about 0.65 (GIDP onto MLB's, about +0.06 to +0.10 runs) and a first-bounce floor `grassOn` about 0.60 (liner doubles onto MLB's, about −0.05 to −0.08). The center tappers and the runners on grounders have no clean lever, and the f4 cap is tied to the double plays. Next: the architect's review (section 250 on), then wave B's s2 + n2 budget.

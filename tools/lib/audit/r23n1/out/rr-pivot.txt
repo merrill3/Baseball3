@@ -1,0 +1,5 @@
+BALL.pivot 0.45: 61952 balls; mean RE24 engine -0.1283, real -0.1025 (gap -0.0258, -0.134 runs a team-game); DP 10868 / real 8939
+BALL.pivot 0.55: 61952 balls; mean RE24 engine -0.1194, real -0.1025 (gap -0.0169, -0.087 runs a team-game); DP 9778 / real 8939; vs first point 0.046 runs a team-game
+BALL.pivot 0.65: 61952 balls; mean RE24 engine -0.1088, real -0.1025 (gap -0.0064, -0.033 runs a team-game); DP 8485 / real 8939; vs first point 0.101 runs a team-game
+BALL.pivot 0.75: 61952 balls; mean RE24 engine -0.0981, real -0.1025 (gap 0.0044, 0.023 runs a team-game); DP 7125 / real 8939; vs first point 0.156 runs a team-game
+BALL.pivot 0.85: 61952 balls; mean RE24 engine -0.0878, real -0.1025 (gap 0.0147, 0.076 runs a team-game); DP 5785 / real 8939; vs first point 0.209 runs a team-game

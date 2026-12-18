@@ -1,0 +1,6 @@
+off                      <70 mph opp / center / pull: real 0.234 / 0.089 / 0.133, engine 0.188 / 0.290 / 0.145; soft gb gap 0.0001, hard 0.0011; all in-park hits 0.0052 TB 0.0146
+tweaks/mishit10.js       <70 mph opp / center / pull: real 0.234 / 0.089 / 0.133, engine 0.077 / 0.214 / 0.060; soft gb gap -0.0077, hard 0.0038; all in-park hits -0.0005 TB 0.0106; runs/tg -0.082
+tweaks/mishit14.js       <70 mph opp / center / pull: real 0.234 / 0.089 / 0.133, engine 0.054 / 0.186 / 0.042; soft gb gap -0.0097, hard 0.0053; all in-park hits -0.0011 TB 0.0110; runs/tg -0.086
+tweaks/oncap.js          <70 mph opp / center / pull: real 0.234 / 0.089 / 0.133, engine 0.151 / 0.152 / 0.078; soft gb gap -0.0067, hard 0.0023; all in-park hits -0.0007 TB 0.0086; runs/tg -0.098
+tweaks/oncap45.js        <70 mph opp / center / pull: real 0.234 / 0.089 / 0.133, engine 0.116 / 0.095 / 0.049; soft gb gap -0.0114, hard 0.0007; all in-park hits -0.0071 TB 0.0023; runs/tg -0.205
+tweaks/combo.js          <70 mph opp / center / pull: real 0.234 / 0.089 / 0.133, engine 0.052 / 0.049 / 0.020; soft gb gap -0.0140, hard 0.0037; all in-park hits -0.0071 TB 0.0034; runs/tg -0.196
