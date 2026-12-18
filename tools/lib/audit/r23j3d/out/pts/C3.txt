@@ -1,0 +1,2 @@
+point: C3 (r23j3c/out/set/C3.json), j3c's tweak; cache played by r23j3c/point.js
+team-games 14588; runs 4.490, HR 1.176 a team-game; mean LA 13.48 (382426 balls in play)
