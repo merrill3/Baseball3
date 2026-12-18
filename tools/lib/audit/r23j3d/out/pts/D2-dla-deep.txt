@@ -1,0 +1,6 @@
+point: C3 + tools/lib/audit/r23j3d/out/set/D2-dla-deep.json {"SWING":{"depthLA":{"at":[-5,23.51,27.98,31.92,36.58,71.59],"deg":[-21.36,-3.77,8.69,0,0,0]}}}
+season 2027 (seed 1): 2432 games, 730267 pitches, 82.7 s
+season 2028 (seed 2): 2431 games, 730584 pitches, 77.6 s
+season 2029 (seed 3): 2432 games, 743339 pitches, 73.0 s
+point.js: 383330 balls in play with terms; unmatched {"align":0,"rv":110,"terms":0,"skipped":57212}
+team-games 14590; runs 4.360, HR 0.934 a team-game; mean LA 10.26 (383330 balls in play)

@@ -1,0 +1,6 @@
+point: C3 + tools/lib/audit/r23j3d/out/set/D1-dla-half.json {"SWING":{"depthLA":{"at":[-5,23.51,27.98,31.92,36.58,71.59],"deg":[-10.68,-1.885,4.345,4.935,2.19,-1.23]}}}
+season 2027 (seed 1): 2430 games, 733008 pitches, 84.3 s
+season 2028 (seed 2): 2431 games, 734733 pitches, 78.1 s
+season 2029 (seed 3): 2430 games, 737587 pitches, 74.1 s
+point.js: 382910 balls in play with terms; unmatched {"align":0,"rv":104,"terms":0,"skipped":61137}
+team-games 14582; runs 4.472, HR 1.050 a team-game; mean LA 11.66 (382910 balls in play)
