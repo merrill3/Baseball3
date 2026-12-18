@@ -2214,3 +2214,10 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - Keeping the mechanism at 0 (above, flagged).
 - **Not run:** the browser checks (the architect's; `contact.mis` is a new field on the contact object, nothing in `js/ui/` reads it). Ladders (nothing shipped). `parks.js`, `calibrate.js`.
 - **Hand-off:** R2.3f5 done on `claude/r23f5-mishit` (not merged). The mishit delay doesn't pass the pre-set rule, so nothing ships; the infield-hit excess stays the known gap 218a accepted. Next is R2.3h after the architect's review.
+
+## 233. The architect's review of R2.3f5 (Dec 18, 2026; merged `claude/r23f5-mishit`: the mechanism built and off, the engine unchanged)
+- **Gates re-run here:** `test.js` 282 passed (3 new tests); `gametest.js 1000 7` checksum 893d326b (unchanged); the three browser checks passed. **Tests changed:** none. Accepted.
+- **Ruling 1: nothing ships, per the pre-set rule.** The infield-hit excess stays a known gap (0.92 a team-game [0.83]; center tappers .29 [.089]).
+- **Ruling 2, the finding is the useful part:** the excess is about direction, not speed. MLB's hits on tappers under 70 mph are .089 up the middle, .133 pulled and .234 the other way. The engine's are .290 / .145 / .188. A slower batter can't fix that: it kills the side rollers first. The cause is how the middle is covered (the pitcher fields only 46 %, the middle infielders charge about 30 ft; f3). That's for the later fielding pass, with the liner doubles if h doesn't close them.
+- **Ruling 3: the off mechanism is kept** (`contact.mis`, `BALL.mishitBox` 0), as `onRunCap` was, so the later fielding pass can combine it with a direction term. Claude's default. Two such off keys are now in `tune.js`, and the final review lists them.
+- **Next:** R2.3h (outfielders cut liners off), then e1–e3. The engine is unchanged since `faa0f6b`, so the drift base stands.
