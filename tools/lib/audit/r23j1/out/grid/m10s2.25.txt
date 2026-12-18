@@ -1,0 +1,58 @@
+point: misLate=10,sprayLA=2.25
+season 2027 (seed 1): 2432 games, 732405 pitches, 64.8 s
+season 2028 (seed 2): 2431 games, 734234 pitches, 63.5 s
+season 2029 (seed 3): 2431 games, 734030 pitches, 64.5 s
+point.js: 365080 balls in play with terms; unmatched {"align":0,"rv":97,"terms":0}
+team-games 14588; runs 4.393, HR 1.146 a team-game; mean LA 14.07 (365080 balls in play)
+pull    19.4 % of flies; EV 93.9, 95+ 55.3 %, HR 31.8 %; HR on 95+ 56.2 %
+center  36.7 % of flies; EV 92.9, 95+ 51.5 %, HR 11.0 %; HR on 95+ 21.3 %
+oppo    43.9 % of flies; EV 90.1, 95+ 40.1 %, HR 17.7 %; HR on 95+ 43.3 %
+hitter-seasons (150+ balls in play, 300+ PA): 870
+all           n  870 mean LA 14.0 SD 4.7 | wOBA per SD of mean LA 0.0033 (about 1.6 runs per 600 PA)
+   wOBA by mean LA <6 | 6-9 | 9-12 | 12-15 | 15-18 | 18-21 | 21+ : 0.297 (37) | 0.310 (87) | 0.314 (171) | 0.321 (211) | 0.323 (199) | 0.315 (102) | 0.314 (63)
+opposite-field fly balls 31408
+  EV 0-85        26.4 % of oppo flies, HR 0.0 %
+  EV 85-95       33.6 % of oppo flies, HR 1.0 %
+  EV 95-100      19.4 % of oppo flies, HR 19.6 %
+  EV 100-105     13.3 % of oppo flies, HR 54.8 %
+  EV 105-200      7.4 % of oppo flies, HR 85.2 %
+  95+, LA 25-30  11.2 % of oppo flies, HR 51.0 %
+  95+, LA 30-35   9.7 % of oppo flies, HR 60.2 %
+  95+, LA 35-40   8.0 % of oppo flies, HR 49.5 %
+  95+, LA 40-51  11.1 % of oppo flies, HR 16.1 %
+  95+, oppo 15-25 14.6 % of oppo flies, HR 27.2 %
+  95+, oppo 25-35 13.5 % of oppo flies, HR 41.3 %
+  95+, oppo 35-99 12.0 % of oppo flies, HR 65.2 %
+fly balls (25-50 deg) 71468; opposite 39.9 %, EV 91.6, 100+ mph 26.3 %, HR 17.9 %
+mean term (deg toward the opposite field): all fly balls / opposite ones
+  base     -17.00  -17.00
+  path       0.04    0.27
+  tm         1.26    8.18
+  inside     1.06    2.41
+  lift      24.28   46.54
+  top       -2.64   -0.74
+  ang        0.00    0.00
+  noise      1.50    7.46
+the term that sent them (largest push the other way): share of the opposite fly balls, their EV, 100+ mph share, HR rate, read share, mean timing (ms)
+  path      0.0 %   EV 98.3   100+ 0.0 %   HR 0.0 %   read 100.0 %   timing 9.0
+  tm       16.7 %   EV 91.3   100+ 25.8 %   HR 18.4 %   read 76.1 %   timing 34.9
+  inside    0.9 %   EV 91.3   100+ 27.4 %   HR 20.2 %   read 76.2 %   timing 7.2
+  lift     70.8 %   EV 91.6   100+ 26.2 %   HR 17.5 %   read 87.6 %   timing 1.6
+  top       0
+  ang       0
+  noise    11.6 %   EV 91.9   100+ 28.1 %   HR 19.5 %   read 85.0 %   timing 6.6
+still opposite without the term (share of all fly balls; today 39.9 %):
+  without path   39.7 %
+  without tm     36.3 %
+  without inside 38.7 %
+  without lift   13.7 %
+  without top    42.1 %
+  without ang    39.9 %
+  without noise  38.1 %
+opposite fly balls by timing (ms; above 0 late): share, EV
+  -200..-20    6.6 %  EV 90.2   (oppo share of the bin 21.2 %)
+  -20..-5     19.7 %  EV 91.6   (oppo share of the bin 31.2 %)
+  -5..5       19.1 %  EV 92.2   (oppo share of the bin 36.4 %)
+  5..20       27.1 %  EV 91.9   (oppo share of the bin 44.3 %)
+  20..200     27.5 %  EV 91.3   (oppo share of the bin 64.4 %)
+unread pitches: share of all fly balls 15.1 %, of opposite ones 14.7 %; EV of unread / read fly balls 91.6 / 91.9

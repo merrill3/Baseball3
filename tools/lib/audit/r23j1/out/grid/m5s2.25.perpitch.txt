@@ -1,0 +1,29 @@
+pitches 2200066
+
+(a) THE MISREAD PROXY: the break away from the pitcher-season-type usual (2172157 pitches; residuals against type x location x count; whiff, chase, pull and oppo in points)
+  tenth  inches         EV      LA    pull   oppo  flyOppo  whiff  chase   n(BIP)
+     1  0.00-0.94      +0.03  +0.08  +0.09  -0.13  -0.63  +0.66  +0.39    35673
+     2  0.94-1.38      +0.04  -0.09  +0.46  +0.06  +0.38  +0.14  +0.12    36081
+     3  1.38-1.75      +0.02  +0.17  -0.34  +0.13  +0.29  +0.21  +0.17    36032
+     4  1.75-2.11      -0.14  -0.26  +0.06  -0.12  +0.79  +0.27  +0.18    35961
+     5  2.11-2.47      -0.01  +0.05  -0.12  -0.11  -0.78  +0.37  +0.12    35712
+     6  2.47-2.86      -0.06  +0.02  +0.01  -0.22  -0.56  +0.34  +0.13    36035
+     7  2.86-3.31      +0.06  -0.03  +0.01  -0.08  +0.13  +0.13  +0.04    36037
+     8  3.31-3.89      -0.06  -0.02  +0.31  -0.10  -0.47  -0.14  +0.04    36287
+     9  3.89-4.77      +0.03  -0.09  -0.26  +0.39  +0.66  -0.63  -0.22    36076
+    10  4.77-36.60     +0.08  +0.19  -0.20  +0.23  +0.72  -1.04  -0.69    35870
+  slope a inches: ev 0.016 +- 0.014, la 0.016 +- 0.029, pull -0.075 +- 0.050, oppo 0.050 +- 0.048, flyOppo 0.077 +- 0.118, whiff -0.327 +- 0.027, chase -0.218 +- 0.026
+  EV slope a inch by type: FF -0.067 (121341), SI -0.008 (63736), FC 0.023 (34623), SL 0.095 (71644), CU 0.098 (23525), CH 0.014 (32676), FS -0.003 (12219)
+
+(b) the tunnel proxy: no release point or path in this cache
+
+(c) FLY BALLS (25-50 deg) 72071; opposite 43.8 %
+  opposite fly balls by exit speed: 0-85 26.3 % (oppo share of the bin 51.2, HR 0.0); 85-90 14.7 % (oppo share of the bin 51.5, HR 0.0); 90-95 18.9 % (oppo share of the bin 46.7, HR 1.8); 95-100 19.3 % (oppo share of the bin 41.7, HR 20.3); 100-105 13.4 % (oppo share of the bin 36.6, HR 55.4); 105-130 7.5 % (oppo share of the bin 29.6, HR 84.4)
+  opposite fly balls at 100+ mph: 20.9 %; mean EV oppo / center / pulled 90.1 / 92.9 / 93.7
+  contact depth (in, intercept y; 72071 fly balls with it): mean pulled / center / oppo 45.05 / 32.60 / 23.45
+  by contact depth fifth (deep -> out front): -87.8..8.5 oppo 62.3 %, pulled 6.3 %, EV 88.0, oppo EV 87.7 (100+ 19.4 %)
+    8.5..26.1 oppo 48.2 %, pulled 13.1 %, EV 94.9, oppo EV 93.9 (100+ 30.3 %)
+    26.1..39.3 oppo 42.6 %, pulled 19.1 %, EV 95.3, oppo EV 93.2 (100+ 25.6 %)
+    39.3..54.2 oppo 37.4 %, pulled 25.0 %, EV 93.5, oppo EV 90.5 (100+ 16.6 %)
+    54.2..125.1 oppo 28.6 %, pulled 34.1 %, EV 87.6, oppo EV 84.0 (100+ 6.6 %)
+  bat speed: oppo fly balls 71.05, pulled 71.03 mph
