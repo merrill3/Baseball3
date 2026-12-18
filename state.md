@@ -2246,3 +2246,9 @@ R2.2e (section 183) and R2.2f (this) wait for one review: merge `claude/r22e-con
   - Testing the route's two free parts (hop height, the missed-dive cost) as the only honest route variants, and the two physics keys as information only.
   - The share as the architect's (doubles ÷ engine 1B+2B), the same balls and game as `eng4.js`.
 - **Hand-off:** R2.3h done on `claude/r23h-liners`: nothing shipped, the engine unchanged. The liner-doubles gap is in the post-landing physics (the bounce floor and the roll), not the route. Next: the architect's ruling (a physics packet for the first bounce on outfield grass, or the gap stays known), then e1–e3.
+
+## 235. The architect's review of R2.3h; the scope cap reached (Dec 18, 2026; merged `claude/r23h-liners`: a tool only)
+- **Gates re-run here:** `test.js` 282 passed. No engine change (checksum 893d326b stands). **Tests changed:** none. Accepted.
+- **Ruling 1: the architect's premise was wrong, owned.** Idea 4 assumed the outfielders run to the landing spot. `B3.ball.firstToBall` already sends each fielder to the first reachable point after the landing. The routes are right, and the gap is the ball after it lands: a liner's first bounce keeps `bounceOn` 0.72 of its speed (about 67 ft/s) on the outfield grass. `bounceOn` is also the grounders' rolling limit, so it can't simply move (0.55 overshoots: 2.3 / 12.2 / 59.8 %).
+- **Ruling 2: the scope cap applies** (section 5, item 5: after f5 and h, new gaps are logged, not turned into packets). A first-bounce term for the outfield grass is a new mechanism, so it's **logged for the later fielding pass**, beside the center tappers (233). Both are measured, with their tools (`tools/lib/audit/r23-ideas/eng4h.js`, `tools/mishitfit.js`, `tools/infield.js`).
+- **Next:** R2.3e1 (the pull spread and the strikeout level, diagnosed). The engine is unchanged since `faa0f6b`, so the drift base stands.
