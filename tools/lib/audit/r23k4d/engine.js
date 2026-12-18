@@ -21,10 +21,13 @@ function run(seed) {
   const sw = new Int8Array(cap).fill(-1), zn = new Int8Array(cap).fill(-1), iz = new Int8Array(cap).fill(-1);
   const T = B3.tune.PITCH, F = { breakFt: T.approach.breakFt, frontFt: T.approach.frontFt, g: T.approach.g, avgSpeedShare: T.avgSpeedShare };
   const throw0 = B3.pitch.throw, resolve0 = B3.pitch.resolve, pits = new Map(); let pa = 0, num = 0;
-  const cg = { n: [0, 0], z: [0, 0], pa: [0, 0], bb: [0, 0] }; let seen = [0, 0];
-  const close = (walk) => { for (let k = 0; k < 2; k++) if (seen[k]) { cg.pa[k]++; if (walk) cg.bb[k]++; } seen = [0, 0]; };
+  // A PA is counted in a group when any of its pitches came in a count of that group (MLB's reading in mlb-count.js), and it is
+  // closed when the next PA's first pitch comes (so every PA that saw a pitch is counted once, whatever ended it); a walk is a ball
+  // taken at three balls.
+  const cg = { n: [0, 0], z: [0, 0], pa: [0, 0], bb: [0, 0] }; let seen = [0, 0], walked = false;
+  const close = () => { for (let k = 0; k < 2; k++) if (seen[k]) { cg.pa[k]++; if (walked) cg.bb[k]++; } seen = [0, 0]; walked = false; };
   B3.pitch.throw = function (g, a) {
-    if (g.balls === 0 && g.strikes === 0) { pa++; num = 0; seen = [0, 0]; }
+    if (g.balls === 0 && g.strikes === 0) { close(); pa++; num = 0; }
     num++;
     const out = throw0(g, a), w = B3.pitch.who(g), t = C.typeIndex(a.type);
     const id = g.teams[1 - g.half].pitcher; let p = pits.get(id); if (p === undefined) { p = pits.size; pits.set(id, p); }
@@ -37,12 +40,10 @@ function run(seed) {
     const r = resolve0(g, pitch, swing), i = g.__k4bi, k = g.__k4dg, inz = B3.data.inZone(pitch.x, pitch.z);
     if (i !== undefined && i >= 0) { sw[i] = swing && swing.swing ? 1 : 0; zn[i] = ZN[Z.attack(pitch.x, pitch.z, 3.5 - pad, 1.6 + pad)]; iz[i] = inz ? 1 : 0; g.__k4bi = -1; }
     if (k !== undefined) { cg.n[k]++; if (inz) cg.z[k]++; seen[k] = 1; }
-    // the PA ends: a walk (ball at three balls), or any other end (a strikeout, a hit by pitch, a ball in play)
-    if (r && r.r === 'B' && g.__k4db === 3) close(true);
-    else if (r && (r.r === 'H' || r.r === 'X' || ((r.r === 'S' || r.r === 'C') && g.__k4ds === 2))) close(false);
+    if (r && r.r === 'B' && g.__k4db === 3) walked = true;
     return r;
   };
-  const t0 = Date.now(), Lg = B3.league.create(seed), SS = B3.season.create(Lg, {}); B3.season.sim(Lg, SS);
+  const t0 = Date.now(), Lg = B3.league.create(seed), SS = B3.season.create(Lg, {}); B3.season.sim(Lg, SS); close();
   return { B3, S, sw, zn, iz, cg, simS: (Date.now() - t0) / 1000 };
 }
 

@@ -169,25 +169,6 @@
     return out;
   }
 
-  // His own release and plate-spot offsets for a type (R2.3k4c, docs/overhaul/phase2-r23.md 6.3 item 3f (i) and (iv); Claude's default,
-  // as residOf: from his id, so new and old leagues alike, never saved, no random draw from the league's stream): { rx, rz, sx, sz }
-  // independent normal z's, scaled in B3.pitch by B3.tune.PITCH.relType x relt (the release) and CPU.pitch.spotSd (the spot). 0s without an id.
-  // Drawn once per pitcher and type (R2.3k4d, state.md 301's time cost: four id hashes at every ratings build were 5-10 % of a
-  // season): kept in PLACE by id and type, read-only after. A pure function of the id, so the cache never goes stale.
-  const PLACE = new Map(), NOPLACE = Object.freeze({ rx: 0, rz: 0, sx: 0, sz: 0 });
-  function placeOf(player, type) {
-    const id = player.id;
-    if (id === undefined || id === null) return NOPLACE;
-    const key = String(id) + '|' + type;
-    let out = PLACE.get(key);
-    if (!out) {
-      out = {};
-      for (const k of ['rx', 'rz', 'sx', 'sz']) out[k] = rubberZ({ id: String(id) + '|' + type + '|place|' + k }, true);
-      PLACE.set(key, Object.freeze(out));
-    }
-    return out;
-  }
-
   // His hidden timing (R2.2c, spec 6.1, owner's choice; Claude's default, as residOf: from his id, never saved, not in the overall,
   // not shown): { l, c } independent normal z's for his early / late lean and his timing consistency (B3.tune.TIMING.lean, cons).
   // Both 0 without an id.
@@ -327,12 +308,11 @@
     // extra drop per type, and the put-away pitch.
     const pitches = Array.isArray(player.pitches) ? player.pitches : [];
     if (pitches.length) {
-      pit.q = {}; pit.resid = {}; pit.shapes = {}; pit.gaps = {}; pit.scat = {}; pit.place = {};
+      pit.q = {}; pit.resid = {}; pit.shapes = {}; pit.gaps = {}; pit.scat = {};
       const arsenal = player.arsenal || {};
       for (const type of pitches) {
         pit.q[type] = masteryQ(type, e.mastery[type]) + spinQ(type, pit.spin);
         pit.resid[type] = residOf(player, type);
-        pit.place[type] = placeOf(player, type); // R2.3k4c: his own release and spot offsets for the type (B3.pitch's place)
         pit.scat[type] = T.scatterOf(type, steps('mastery', e.mastery[type])); // R2.1f: Mastery tightens each throw's scatter
         const shape = has(arsenal, type) && has(arsenal[type], 'shape') ? arsenal[type].shape : 0;
         if (typeof shape !== 'number' || !(shape >= -1 && shape <= 1)) fail((player.id || 'player') + ' ' + type + ' shape must be from -1 to 1, not ' + shape);

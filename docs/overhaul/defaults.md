@@ -105,3 +105,13 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | — | A lever for each gated target a mechanism moves, each named and MLB-fitted: **owner's choice** | one fitted lever a packet | charter 5.7, state 299 | owner's choice |
 | Dec 18 | S | Packets that failed an unchecked rule (r2, the k4 re-run) re-run on fresh seeds under the checked rule, not re-judged on their shown numbers | re-judge the same runs | charter 5.8, state 299 | |
 | Dec 18 | C | The noise check: at least six seed sets, the whole rule at once, bands widened by one common factor | per-gate checks | charter 5.6 | |
+| Dec 18 | S | k4d: "the same zone definition" = the engine's zone box on `plate_x` / `plate_z`, written before any MLB number was read; Savant's attack zone shown as information | the attack zone | state 310 | |
+| Dec 18 | S | k4d: MLB's count-group targets from 2024, cache v2 (2025, 2026 beside them) | a three-year mean | state 310 | |
+| Dec 18 | S | k4d: `relc` kept at 1.05 (reads +0.23 / +0.16 at the clean SDs, inside MLB's ± 0.04) | refit it | state 310 | |
+| Dec 18 | S | k4d: the behind-count scale at its ceiling (every cell at the 0.98 cap) for the closest point, since no value reaches MLB's zone % | stop before any point | state 310 | |
+| Dec 18 | S | k4d: nothing passed, so the build is kept as `tools/lib/audit/r23k4d/build.patch`, nothing in `js/` | ship it keys off | state 310 | |
+| Dec 18 | C | k4d noise check: six cyclic triples of seeds 4–9, each read as seeds 1–3; matched share and gap SD re-centred on the before's own values; six sets, so none may fail | six disjoint triples | state 310 | |
+| Dec 18 | C | k4d: the widened factor applies to every band, the time cap included; runs and HR widened around their centres | widen all but the time cap | state 310 | |
+| Dec 18 | C | k4d: a PA counts in a count group when any of its pitches came in it (MLB and engine alike) | the last pitch's count | state 310 | |
+| Dec 18 | C | k4d: offsets drawn lazily, a memo of frozen draws per pitcher id × type in `ratings.js` | store them on the player | state 310 | |
+| Dec 18 | A | k4d: four seed-1 calibration runs read before the widened rule was committed; the factor comes only from the head's seeds 4–9 | noise check first | state 310 | decided while you were away |

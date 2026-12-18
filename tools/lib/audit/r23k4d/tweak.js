@@ -1,5 +1,5 @@
 'use strict';
-// R2.3k4d (state.md 310): the fit's settings, as a B3_TWEAK (tools/lib/load.js), on the build in js/ (k4c's build.patch applied,
+// R2.3k4d (state.md 310): the fit's settings, as a B3_TWEAK (tools/lib/load.js), on the build (`git apply tools/lib/audit/r23k4d/build.patch` first: k4c's build.patch,
 // the offsets drawn lazily, CPU.pitch.zoneScale by count group; every key off by default, so play is the starting head's).
 // B3_K4D = 'name=value,...':
 //   set=1     every part on with its measured input: PITCH.relType from THIS packet's step 0a (r23k4d/out/rel-type.json, the clean

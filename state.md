@@ -4256,7 +4256,20 @@ Tables (runs a 600 PA per SD of mean LA, point and 95 % interval, 1,000 bootstra
 - **k4d written** (`phase2-r23.md` 6.3 item 3g; report 310): k4c's build, the clean SDs with `relt` 1, the link at MLB's measure, the noise check as step 0, the two count-group zone scales, the time cap, lazy draws. Opus medium. Options not taken: k4b's `relt` 0.7 (a fit, where a measurement is now possible); one zone scale with a wider band (loosening).
 - **k2 still waits for k4** (its chase gradient is read on k4's pitches).
 
-## 310. R2.3k4d: location by type, third run (Dec 18, 2026; branch `claude/r23k4d-location` from `claude/optimistic-rubin-5osy34` at `a32c233`; a Duet thread session, Opus medium; `phase2-r23.md` 6.3 item 3g; ruling 307)
+## 310. R2.3k4d: location by type, third run; the behind-count zone scale can't reach MLB's zone %, so the rule fails and nothing ships (Dec 18, 2026; branch `claude/r23k4d-location` from `claude/optimistic-rubin-5osy34` at `a32c233`; a Duet thread session, Opus medium; `phase2-r23.md` 6.3 item 3g; ruling 307)
+### Defaults that shape scope
+| Tier | Default | Option not taken |
+|---|---|---|
+| S | "The same zone definition" read as the engine's own zone box (x within ± 0.83 ft, z 1.6–3.5 ft, on `plate_x` / `plate_z`), written in `mlb-count.js`'s header before any MLB number was read. Savant's attack zone (heart + shadow-in on each batter's own zone) is shown as information only | the attack zone (chosen after seeing it matches the before: charter 5.8) |
+| S | MLB's targets from 2024 (the year the packet names), cache v2; 2025 and 2026 shown beside them | a three-year mean |
+| S | `relc` kept at k4c's 1.05: at the clean SDs and the fit it reads +0.23 / +0.16 (x / z) on seed 1, inside ± 0.04 of MLB's +0.22 / +0.19, so no refit | refit it anyway |
+| S | The behind-count scale, which can't reach its target, set at its ceiling (every behind cell at the 0.98 cap, `zb` 3) for the closest point; the even-or-ahead scale fitted to MLB's 44.56 (`za` 1.426) | stop before any point |
+| S | Nothing passed, so nothing in `js/`: the build (k4c's patch, the lazy offsets, the two scales, the ratings test) is kept as `tools/lib/audit/r23k4d/build.patch` | ship the build with every key off |
+| C | The noise check's seed sets: the six cyclic triples of seeds 4–9, each read as seeds 1–3, judged against the before; matched share and gap SD re-centred on the before's own seed values (their targets are the gaps the packet closes); with six sets, "at most 1 in 10" means none fails | six disjoint triples (18 more seeds) |
+| C | The widened factor applies to every band, the time cap included (+3 % → +5.2 %) | widen all but the time cap |
+| C | Runs and HR bands widened around their centres (4.45, 1.14) | widen only the side that failed |
+| C | PAs counted in a count group when any pitch came in it; a walk is a ball at three balls; same reading for MLB and the engine | PAs by their last pitch's count |
+| C | Offsets drawn lazily: one `Map` of frozen draws per pitcher id × type in `ratings.js` `placeOf`, so each is drawn once a run | store them on the player |
 ### The rule after the noise check (step 0b; written and committed before the fit is judged)
 The unchanged head (`a32c233`) on seeds 4–9, six seed sets (the cyclic triples (4,5,6) (5,6,7) (6,7,8) (7,8,9) (8,9,4) (9,4,5), each read as seeds 1–3), judged whole against the before (the head on seeds 1–3) by `tools/lib/audit/r23k4d/judge.js noise`. The rule as written fails all six sets (each needs its bands × 1.02 to 1.73). The cause is HR: seeds 5 and 6 read 1.260 / 1.261, over the 1.21 cap, on the unchanged engine; next is the ledger's fly-ball rate (up to 0.071 against 0.05). With six sets, "fails at most 1 in 10" means none fails, so every band is widened by the one factor **F = 1.73** (the smallest that passes all six). The widened rule:
 | part | as written | widened (× 1.73) |
@@ -4271,3 +4284,47 @@ The unchanged head (`a32c233`) on seeds 4–9, six seed sets (the cyclic triples
 | ledger: any part but `roll.BB` / `roll.K` | 0.05 | 0.087 |
 | season's time, seed 1 (runs made alone) | before's + 3 % | before's + 5.2 % |
 Largest need per part over the six sets (bands to pass): HR 1.73, ledger 1.43, runs 0.95, zone 0.68, BB 0.63, matched 0.31, gap 0.27, chase 0.11. Matched share and gap SD, whose targets the unchanged engine misses by design, are judged on their spread only (re-centred on the before's own seed-1 / seed-2 values, same half-widths); the time part is read from alone runs, so it isn't in the six sets and widens with the rest. `WP.scale` isn't a lever here: r2 + r3 hasn't merged (no `WP` in `tune.js` at `a32c233`).
+### Decided while you were away
+- **Calibration runs read before the widened rule was committed** (tier A). To find the behind scale's range I ran four seed-1 engine points (`za` = `zb` at 1.5, 1.6, 1.7, and `za` 1.385 / `zb` at the cap) and read their zone %, BB % by group, matched share and gap before step 0b's rule was written. The widening is computed only from the head's seeds 4–9 (`judge.js noise`), which none of those runs touch, and the factor (1.73) comes from HR on seeds 5 and 6, so nothing seen could move it. **Option not taken:** run the noise check first, then calibrate. **To reverse:** re-run the check; it is deterministic and gives the same F.
+- **Stop at the closest point, not a stop before the fit** (tier A): the behind scale can't reach MLB's zone %, which is stop rule 1 (a gate that can't be met inside the packet's own job) and rule 3 (a hold needs a lever off the list). I still ran the closest point whole on seeds 1–3, because the packet asks for it. **To reverse:** nothing to reverse; nothing shipped.
+### Result: the rule fails at the closest point; nothing shipped in `js/`
+**Step 0a, the clean release SDs** (`relsd.js`, `out/relsd.json`, `out/rel-type.json`; pitcher-season × type with 30+ pitches of the type and 30+ four-seamers, offsets against the same pitcher-season's four-seamer, x mirrored for left-handers, inches; true SD = √(observed var − mean within-pitcher var / n); the three seasons' mean). The clean SDs are k4b's (state 287) to ±0.01 in every type: the sampling noise is 1–2 % of the observed SD (a split-half check by odd / even game reads 2–5 % lower, the same story).
+| type | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|
+| clean SD x / z | 1.88 / 1.22 | 1.74 / 1.23 | 1.82 / 1.42 | 2.09 / 1.80 | 1.94 / 1.59 | 1.80 / 1.67 | 2.27 / 1.48 |
+So 307's reading of A's overshoot (sampling noise in the SDs) doesn't hold. What does: **a pitcher's offsets are correlated across his types** (r between two non-four-seam types' offsets +0.49 / +0.46 in 2024, +0.37 / +0.47 in 2025, +0.42 / +0.50 in 2026, x / z), while the build draws each type on its own. The gap between two types then has variance 2σ²(1 − ρ) in MLB and 2σ² in the engine, √(1 / (1 − 0.45)) ≈ 1.35× MLB's: A's 1.37× in x.
+
+**The time:** with the offsets drawn once per pitcher × type (a memo in `ratings.js`), the build plays seed 1 in 51.3 / 51.4 s every key on (alone; the head 50.0 / 50.5 s in the same sitting, 51.2 s earlier), +2.1 % against the before's mean of that sitting: inside +3 %. Every key off: `gametest 1000 7` all checks passed, checksum **405e6d40** (the head's), and seed 1 plays the head's runs exactly (4.366).
+
+**Zone % and BB % by count group** (engine on seed 1; PAs counted in a group when any pitch came in it; MLB from cache v2 by `mlb-count.js`):
+| | zone % even or ahead | zone % behind | league zone % | BB % in PAs that reach behind | BB % all PAs | PAs reaching behind |
+|---|---|---|---|---|---|---|
+| MLB 2024, engine's box (2025 / 2026) | **44.56** (45.24 / 45.10) | **54.83** (56.11 / 55.78) | 47.23 (48.10 / 47.94) | 16.45 (16.72 / 17.62) | 7.91 (8.11 / 8.60) | 48.1 % |
+| MLB 2024, attack zone (information) | 46.92 | 57.28 | 49.62 | | | |
+| before (`a32c233`) | 46.67 | 57.16 | 49.45 | 18.01 | 8.82 | 48.9 % |
+| build, `za` = `zb` = 1.5 / 1.6 / 1.7 | 45.95 / 47.21 / 48.39 | 52.97 / 52.89 / 53.08 | 47.86 / 48.69 / 49.58 | | | |
+| **closest point**: build, `za` 1.426, `zb` at the cap | 44.69 | **53.29** | 47.16 | 20.83 | 10.74 | 51.6 % |
+**The finding:** under the build's scatter the behind-count zone % stops at about 53.2 however far `zb` goes. The behind cells (0.63–0.73) reach the 0.98 cap by `zb` ≈ 1.5, and past that the scatter (spot spread, drift, release) carries the rest out of the box. MLB's 54.83 can't be reached, nor the before's 57.16. MLB's pitchers miss less when behind than the build lets them. The before also matches MLB's attack zone (46.67 / 57.16 against 46.92 / 57.28), not its box (2.1–2.3 points over in both groups); so the engine's zone table was fitted on the attack zone, and on the box the packet's two targets also sit 2.2 below the before, against the ±0.3 zone gate.
+
+**The closest point judged** (`judge.js point`, every band × 1.73 and as written):
+| part | widened band | closest point | need (× band) |
+|---|---|---|---|
+| matched share s1 / s2 | 17.30–22.50 | 17.44 / 17.54 | pass (1.64) |
+| gap SD s1 x / z | 5.34–5.92 / 5.66–6.28 | 5.90 / 6.17 | pass (1.60) |
+| league zone % | 49.45 ± 0.52 | **47.16** | **fail (7.65)** |
+| BB % | 8.90 ± 0.66 | **10.82** | **fail (5.04)** |
+| chase % | 28.63 ± 3.88 | 28.34 | pass (0.13) |
+| runs s1 / s2 / s3 | 4.19–4.71 | **4.79 / 4.78 / 4.78** | **fail (2.28)** |
+| HR | 1.019–1.261 | 1.17 / 1.19 / 1.11 | pass (0.65) |
+| ledger | 0.087 | GB rate −0.042 | pass (0.84) |
+| time, seed 1 | +5.2 % | +2.1 % | pass |
+K % 24.68 (before 24.90). For reference, k4c's B (single scale 1.66) failed walks alone at 9.29, and A at 9.46: holding the league zone % at the before's keeps walks near, but then the behind group's zone % can't be MLB's either way.
+
+**k4c's tables at the closest point** (seed 1): the spot gaps by type pair now sit on MLB's means (FF>SL x 1.7 / z −4.1 against MLB 1.7 / −4.8; SI>SL 2.8 / −2.0 against 3.2 / −2.3; FF>CH −2.1 / −4.6 against −1.5 / −5.2; the before has 0 / −2.1-ish everywhere); the tunnel's chase readings matched / unmatched +2.43 / −1.30 (s1), +2.35 / −1.42 (s2) against the before's +2.98 / −1.35 and MLB's +4.27 / −4.23. Files: `out/` (runs), `tools/lib/audit/r23k4c/tables.js`.
+
+### Tests changed (in the kept patch only; `js/` and the tests are the head's on this branch)
+- `tools/tests/ratings.test.js`: "no ratings, or every rating at 50, gives exactly the placeholder inputs" lists the fields drawn from the player's id (`BY_ID`); `place` (the build's release and spot offsets) is added there, since it comes from the id like `relX`, `resid` and `scat`. Before: `['relX', 'resid', 'scat']`; after: `['relX', 'resid', 'scat', 'place']`. Not noise: a new by-id field, the same kind as the others. A new test beside it checks the offsets: from the id, the same at any ratings, drawn once and kept, own draw per type and pitcher, zeros with no id, the same after a fresh load. With the patch applied, `node tools/test.js`: all tests passed (305; the head has 304).
+
+### Hand-off (for the architect)
+- **Nothing to merge in `js/`.** `tools/lib/audit/r23k4d/build.patch` is k4c's build plus the lazy offsets (time fixed) and `CPU.pitch.zoneScale` by count group.
+- **Suggestions, my picks first:** (1) a behind-count spread lever: MLB's plate-spot spread by count (k4c measured it, 301) built into the build's spot spread, so the miss shrinks when behind, then the two zone scales fitted as written; this is a lever off k4d's list, so it needs a new packet. (2) Draw a pitcher's type offsets from one shared z plus a type part, ρ ≈ 0.45 from cache v2, which should close A's 1.37× gap without `relt` < 1. (3) Settle the zone definition: the engine's table reads MLB's attack zone; targets on the box sit 2.2 under the before, so the ±0.3 zone gate and box targets can't both hold. (4) The noise check's F 1.73 comes from HR alone (the head reads 1.26 on seeds 5 and 6); the HR band may want its own reading before the next rule.
