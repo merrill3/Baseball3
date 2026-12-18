@@ -1,0 +1,6 @@
+point: set1-K1 base K1 levers {"ofDepth":15,"softCarry":{"ev":80,"laLo":15,"laHi":50,"mul":1.15}}
+season 2027 (seed 1): 2431 games, 731463 pitches, 80.7 s
+season 2028 (seed 2): 2432 games, 733414 pitches, 81.1 s
+season 2029 (seed 3): 2430 games, 739813 pitches, 81.8 s
+point.js: 384377 balls in play with terms; unmatched {"align":0,"rv":121,"terms":0,"skipped":63062}
+team-games 14586; runs 4.663, HR 1.255 a team-game; mean LA 13.27 (384377 balls in play)

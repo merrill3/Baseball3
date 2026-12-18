@@ -1,0 +1,6 @@
+point: cu90 base head levers {"SWING":{"launchCurveUnder":0.9}}
+season 2027 (seed 1): 2431 games, 727015 pitches, 82.9 s
+season 2028 (seed 2): 2430 games, 724537 pitches, 77.7 s
+season 2029 (seed 3): 2432 games, 733283 pitches, 80.5 s
+point.js: 0 balls in play with terms; unmatched {"align":0,"rv":107,"terms":360126}
+team-games 14586; runs 4.167, HR 1.122 a team-game; mean LA 16.48 (360126 balls in play)

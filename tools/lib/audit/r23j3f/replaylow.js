@@ -2,6 +2,8 @@
 // R2.3j3f (b) and (c): MLB's own balls in play through the engine's flight and fielders (tools/replay.js's field(): average fielders,
 // the standard park, each ball with its batter's side, bases empty, common random numbers, one play a ball), read per hitter-season.
 //   node replaylow.js --mlb=CACHE [--tweak=FILE] [--json=FILE] [--years=2024,2025,2026]
+//   --mlb may also be an engine cache: its balls then go in at their own spray angle (no hit coordinates), so a fielding or carry lever
+//   can be read on the engine's own balls, paired (the same balls with and without it).
 // (b) for each power tercile: hit rate and value a ball by group, real / replayed, and the slope (lift.js's unit) with every ball
 //     at its replayed result, so "where the balls go" (the same balls) is held and only "what the engine's flight and fielders do
 //     with them" moves; the replayed slope split by group as cells.js splits it.
@@ -26,8 +28,10 @@ const TB = { '1B': 1, '2B': 2, '3B': 3, HR: 4 };
   for (const h of D.hs) for (const b of h.balls) {
     b.eb = b.b; // replayed bases, the real ones until replayed
     if (b.home === 'COL') { kept++; continue; }
-    if (b.hcx === null || b.hcx === undefined) { noDir++; continue; }
-    const rb = R.ballOf(b.ev, b.la, b.hcx, b.hcy, b.stand, b.res, b.dist); rb.src = b; list.push(rb);
+    const own = (b.hcx === null || b.hcx === undefined) && b.spray !== null; // an engine cache: its own spray angle, as played
+    if (!own && (b.hcx === null || b.hcx === undefined)) { noDir++; continue; }
+    const rb = own ? { ev: b.ev, la: b.la, stand: b.stand, res: b.res, dist: b.dist, sp: b.spray } : R.ballOf(b.ev, b.la, b.hcx, b.hcy, b.stand, b.res, b.dist);
+    rb.src = b; list.push(rb);
   }
   let fouls = 0;
   R.field(B3, list, 1, { crn: true, onPlay: (rb, play) => { rb.src.eb = TB[play.code] || 0; rb.src.done = true; } });

@@ -1,0 +1,69 @@
+MLB balls in play of 887 hitter-seasons: 317835 replayed; 0 Denver home balls and 0 with no direction kept real; 654 called foul by the engine kept real
+
+low power (292 hitter-seasons): slope real -0.88, replayed -0.91; wOBA real 0.305, replayed 0.300
+  group: share %, hit rate real / replayed %, value real / replayed, slope part real / replayed
+  soft GB (<10, <90)       24.7   17.1 /  16.6  0.151 / 0.146  -2.02 / -2.06
+  hard GB (<10, 90+)       20.3   38.0 /  38.1  0.353 / 0.349  -3.94 / -4.03
+  soft LD (10-25, <95)     12.5   63.4 /  67.3  0.588 / 0.614  +0.36 / +0.27
+  hard LD (10-25, 95+)     11.1   66.6 /  64.8  0.782 / 0.724  +0.62 / +0.59
+  weak FB (25-50, <80)      3.4   22.8 /  28.4  0.213 / 0.275  +0.30 / +0.34
+  mid FB (25-50, 80-95)     8.8    5.1 /   3.9  0.068 / 0.050  +0.19 / +0.13
+  hard FB (25-50, 95+)      8.1   40.5 /  37.7  0.765 / 0.737  +3.51 / +3.73
+  pop-up (50+)             11.1    0.1 /   0.1  0.001 / 0.002  +0.00 / +0.00
+
+middle power (284 hitter-seasons): slope real +1.35, replayed +1.06; wOBA real 0.314, replayed 0.310
+  group: share %, hit rate real / replayed %, value real / replayed, slope part real / replayed
+  soft GB (<10, <90)       22.5   16.6 /  16.4  0.147 / 0.145  -1.71 / -1.59
+  hard GB (<10, 90+)       23.9   38.8 /  38.4  0.361 / 0.354  -4.32 / -4.27
+  soft LD (10-25, <95)     10.1   63.9 /  68.6  0.592 / 0.626  +0.52 / +0.55
+  hard LD (10-25, 95+)     12.9   67.4 /  65.5  0.812 / 0.752  +1.98 / +1.66
+  weak FB (25-50, <80)      2.7   23.8 /  29.5  0.222 / 0.283  +0.10 / +0.06
+  mid FB (25-50, 80-95)     7.6    4.7 /   4.0  0.065 / 0.053  +0.28 / +0.17
+  hard FB (25-50, 95+)      9.6   44.0 /  42.6  0.842 / 0.842  +5.14 / +5.10
+  pop-up (50+)             10.6    0.1 /   0.1  0.001 / 0.001  +0.01 / +0.01
+
+high power (311 hitter-seasons): slope real +1.07, replayed +0.89; wOBA real 0.329, replayed 0.325
+  group: share %, hit rate real / replayed %, value real / replayed, slope part real / replayed
+  soft GB (<10, <90)       20.3   16.6 /  16.7  0.147 / 0.147  -1.40 / -1.54
+  hard GB (<10, 90+)       26.0   40.0 /  40.0  0.373 / 0.370  -4.99 / -4.58
+  soft LD (10-25, <95)      8.7   64.1 /  68.8  0.594 / 0.625  -0.12 / -0.21
+  hard LD (10-25, 95+)     14.6   69.4 /  66.6  0.863 / 0.795  +1.23 / +0.81
+  weak FB (25-50, <80)      2.4   22.4 /  29.5  0.210 / 0.289  +0.17 / +0.17
+  mid FB (25-50, 80-95)     6.4    5.4 /   4.0  0.071 / 0.052  +0.08 / +0.15
+  hard FB (25-50, 95+)     11.0   49.2 /  48.2  0.949 / 0.956  +5.15 / +5.11
+  pop-up (50+)             10.6    0.0 /   0.1  0.000 / 0.001  +0.00 / +0.01
+
+all (887 hitter-seasons): slope real +0.21, replayed +0.03; wOBA real 0.316, replayed 0.312
+  group: share %, hit rate real / replayed %, value real / replayed, slope part real / replayed
+  soft GB (<10, <90)       22.5   16.8 /  16.5  0.149 / 0.146  -1.59 / -1.62
+  hard GB (<10, 90+)       23.4   39.0 /  38.9  0.363 / 0.359  -4.55 / -4.42
+  soft LD (10-25, <95)     10.4   63.8 /  68.1  0.591 / 0.621  +0.53 / +0.49
+  hard LD (10-25, 95+)     12.9   68.0 /  65.7  0.823 / 0.761  +1.04 / +0.80
+  weak FB (25-50, <80)      2.8   23.0 /  29.1  0.215 / 0.281  +0.22 / +0.22
+  mid FB (25-50, 80-95)     7.6    5.0 /   4.0  0.068 / 0.052  +0.20 / +0.17
+  hard FB (25-50, 95+)      9.6   45.0 /  43.4  0.862 / 0.857  +4.31 / +4.33
+  pop-up (50+)             10.7    0.1 /   0.1  0.001 / 0.001  +0.00 / +0.01
+
+bloops (60-80 mph, 15-35 deg), low-power hitters: 0 balls, hit rate real NaN %, replayed NaN %
+  by direction (pull / center / oppo): NaN/NaN (0)  NaN/NaN (0)  NaN/NaN (0)
+  by real distance (ft): n, hit rate real / replayed %, distance real / engine flight
+
+bloops (60-80 mph, 15-35 deg), all hitters: 0 balls, hit rate real NaN %, replayed NaN %
+  by direction (pull / center / oppo): NaN/NaN (0)  NaN/NaN (0)  NaN/NaN (0)
+  by real distance (ft): n, hit rate real / replayed %, distance real / engine flight
+
+weak fly balls (25-50 deg, <80 mph), low-power hitters: 0 balls, hit rate real NaN %, replayed NaN %
+  by direction (pull / center / oppo): NaN/NaN (0)  NaN/NaN (0)  NaN/NaN (0)
+  by real distance (ft): n, hit rate real / replayed %, distance real / engine flight
+
+weak fly balls (25-50 deg, <80 mph), all hitters: 0 balls, hit rate real NaN %, replayed NaN %
+  by direction (pull / center / oppo): NaN/NaN (0)  NaN/NaN (0)  NaN/NaN (0)
+  by real distance (ft): n, hit rate real / replayed %, distance real / engine flight
+
+soft liners (10-25 deg, 80-95 mph), low-power hitters: 0 balls, hit rate real NaN %, replayed NaN %
+  by direction (pull / center / oppo): NaN/NaN (0)  NaN/NaN (0)  NaN/NaN (0)
+  by real distance (ft): n, hit rate real / replayed %, distance real / engine flight
+
+soft liners (10-25 deg, 80-95 mph), all hitters: 0 balls, hit rate real NaN %, replayed NaN %
+  by direction (pull / center / oppo): NaN/NaN (0)  NaN/NaN (0)  NaN/NaN (0)
+  by real distance (ft): n, hit rate real / replayed %, distance real / engine flight

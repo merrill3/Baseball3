@@ -1,0 +1,13 @@
+per SD of the hitters' mean LA: walk+HBP rate (pts), K rate (pts), balls in play a PA (pts), value a ball in play (wOBA pts), walks' slope (runs a 600 PA); then the tercile's means
+cache        low     BB +0.67  K +0.86  BIP/PA -1.53  con +7.8  walks' slope +2.24  | BB 9.0 K 17.9 LA 13.3 n 266
+cache        middle  BB +0.81  K +1.71  BIP/PA -2.52  con +13.0  walks' slope +2.71  | BB 9.3 K 22.4 LA 13.9 n 285
+cache        high    BB +0.43  K +1.16  BIP/PA -1.58  con +10.9  walks' slope +1.43  | BB 10.0 K 24.4 LA 13.1 n 276
+head         low     BB +0.03  K +0.18  BIP/PA -0.21  con -2.0  walks' slope +0.11  | BB 9.5 K 21.0 LA 15.0 n 292
+head         middle  BB -0.20  K +0.26  BIP/PA -0.06  con +6.7  walks' slope -0.66  | BB 9.9 K 25.0 LA 14.2 n 284
+head         high    BB +0.29  K +0.48  BIP/PA -0.77  con +5.6  walks' slope +0.98  | BB 10.7 K 28.2 LA 14.2 n 311
+K1-combo     low     BB +0.03  K -0.36  BIP/PA +0.33  con -4.0  walks' slope +0.10  | BB 9.5 K 18.5 LA 13.6 n 284
+K1-combo     middle  BB -0.09  K +0.36  BIP/PA -0.27  con +3.4  walks' slope -0.29  | BB 9.5 K 22.2 LA 13.3 n 298
+K1-combo     high    BB +0.36  K +0.37  BIP/PA -0.73  con +2.5  walks' slope +1.21  | BB 10.7 K 25.8 LA 13.4 n 300
+head-s4      low     BB +0.18  K +0.24  BIP/PA -0.43  con -3.7  walks' slope +0.62  | BB 9.2 K 20.1 LA 15.0 n 277
+head-s4      middle  BB -0.06  K +0.14  BIP/PA -0.08  con +2.7  walks' slope -0.22  | BB 9.8 K 24.6 LA 14.7 n 306
+head-s4      high    BB +0.07  K +0.20  BIP/PA -0.28  con +7.6  walks' slope +0.25  | BB 10.5 K 28.3 LA 15.2 n 293

@@ -53,7 +53,7 @@ async function load(dir, opts) {
         m.ev.push(r.launch_speed);
         const pull = sprayOf(r);
         m.balls.push({ ev: r.launch_speed, la: r.launch_angle, pull: pull, dir: dirOf(pull), stand: r.stand, res: r.events,
-          b: BASES[r.events] || 0, w: W[r.events] || 0, hcx: r.hc_x, hcy: r.hc_y, dist: r.hit_distance_sc === undefined ? null : r.hit_distance_sc,
+          b: BASES[r.events] || 0, w: W[r.events] || 0, hcx: r.hc_x, hcy: r.hc_y, spray: r.spray === undefined ? null : r.spray, dist: r.hit_distance_sc === undefined ? null : r.hit_distance_sc,
           home: r.home_team });
       }
     }
