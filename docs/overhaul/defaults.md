@@ -20,3 +20,6 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | n1's off hooks stay in `ball.js`; `grassOn` and `ldLean` ship in s2, `leadMargin` stays off | revert the hooks | state 256 | |
 | Dec 18 | S | The center tappers, runners on grounders and liners falling in are logged for a later fielding pass | packets now | state 256 | |
 | Dec 18 | C | `total.gap` flagged alone with the runs inside their band is read as dice (still named) | a code exemption | state 255 | |
+| Dec 18 | S | The Lift fix = contact depth from timing (direction and exit speed by depth, fitted to MLB's depth fifths) + Gate 1's read per pitch from the break's deviation; all j1's three candidates, each on its own MLB target | one candidate alone; `misLate` / `sprayLA` only (can't pass d5's rule) | state 258 | |
+| Dec 18 | S | j3 split into j3a (build off and fit) and j3b (ship) | one packet | state 258 | |
+| Dec 18 | C | The depth is a quantile map of timing to MLB's depth (the engine's timing spread is about 4× MLB's in depth units), so the whiffs aren't touched | narrowing the timing spread | state 258 | |
