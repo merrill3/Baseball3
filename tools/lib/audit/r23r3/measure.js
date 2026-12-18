@@ -1,0 +1,89 @@
+// R2.3r3, the pre-set rule's measures on seeded seasons (phase2-r23.md 6.3 item 1j; state.md 304). Built on r2's measure.js:
+// plays the regular season of each seed in the sandbox (loadCore, the same league and season seasontest.js plays) and reads
+// every game's log:
+// - ROE (pa.res 'E'), advance-only errors (pa.err, r2), pickoff-throw errors (e 'poe'), total errors = the three;
+// - wild pitches ('wp'), passed balls ('pb'), balks ('bk'), dropped third strikes the batter reached on (pa.k3);
+// - runs, earned runs, the earned share, unearned runs by source (ROE, advance-only, PB, POE, the placed runner, other),
+//   HR, and runs scored on the between-pitch events;
+// - WP + PB by base-out state (bases occupied before) and by the pitch's location cell (r1's grid), and how far runners move.
+// Usage: node tools/lib/audit/r23r3/measure.js [--seeds=1,2,3] [--out=FILE]   (B3_TWEAK applies, as in every tool)
+'use strict';
+const fs = require('fs');
+const { loadCore } = require('../../load');
+
+function arg(k, d) { const a = process.argv.find((s) => s.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; }
+const seeds = arg('seeds', '1,2,3').split(',');
+const out = arg('out', null);
+const HIT = { '1B': 1, '2B': 1, '3B': 1, HR: 1 };
+const BETWEEN = { wp: 1, pb: 1, bk: 1, poe: 1 };
+const DEPTH = (z) => { const d = z - 1.6; return d < -1.5 ? '<-1.5' : d < -1 ? '-1.5..-1' : d < -0.5 ? '-1..-0.5' : d < 0 ? '-0.5..0' : '>=0'; };
+const WIDE = (x) => { const w = Math.abs(x) - 0.83; return w < 0 ? 'over' : w < 0.5 ? '0-0.5' : w < 1 ? '0.5-1' : w < 1.5 ? '1-1.5' : '>=1.5'; };
+const res = { seeds: seeds, tweak: process.env.B3_TWEAK || null, seasons: [] };
+for (const seed of seeds) {
+  const B3 = loadCore();
+  const L = B3.league.create(seed), S = B3.season.create(L, { user: null });
+  const t = { games: 0, roe: 0, advHit: 0, advRelay: 0, runs: 0, er: 0, hr: 0, byPos: {}, wp: 0, pb: 0, bk: 0, poe: 0, k3: 0,
+    betweenRuns: 0, moved: 0, unearned: {}, byState: {}, byCell: {} };
+  const sim = B3.game.sim;
+  B3.game.sim = function (o) {
+    const g = sim.apply(this, arguments);
+    if (o.type !== 'regular') return g;
+    t.games++;
+    // who reached how: an unearned run's source is the reason its runner's run lost its earned mark
+    const how = {};
+    let lastPitch = null;
+    for (const e of g.log) {
+      if (e.e === 'pitch') { lastPitch = e; continue; }
+      if (e.e === 'placed') { how[e.r] = 'placed'; continue; }
+      if (BETWEEN[e.e]) {
+        t[e.e]++;
+        if (e.e === 'poe') t.byPos.P = (t.byPos.P || 0) + 1;
+        t.moved += (e.mv || []).length;
+        if (e.e === 'wp' || e.e === 'pb') {
+          const occ = String(e.bs || '');
+          t.byState[occ] = (t.byState[occ] || 0) + 1;
+          if (lastPitch) { const c = DEPTH(lastPitch.z) + ' | ' + WIDE(lastPitch.x); t.byCell[c] = (t.byCell[c] || 0) + 1; }
+        }
+        for (const s of e.sc || []) {
+          t.runs++; t.betweenRuns++;
+          if (s.er) t.er++; else { const k = e.e === 'pb' ? 'PB' : e.e === 'poe' ? 'POE' : how[s.r] || 'other'; t.unearned[k] = (t.unearned[k] || 0) + 1; }
+        }
+        continue;
+      }
+      if (e.e !== 'pa') continue;
+      if (e.res === 'E') { t.roe++; t.byPos[e.fl] = (t.byPos[e.fl] || 0) + 1; how[e.b] = 'ROE'; }
+      if (e.k3) t.k3++;
+      if (e.res === 'HR') t.hr++;
+      if (e.err) {
+        if (HIT[e.res]) t.advHit++; else t.advRelay++;
+        t.byPos[e.err.pos] = (t.byPos[e.err.pos] || 0) + 1;
+      }
+      for (const s of e.sc) {
+        t.runs++;
+        if (s.er) t.er++;
+        else { const k = how[s.r] || (e.err ? 'adv' : 'other'); t.unearned[k] = (t.unearned[k] || 0) + 1; }
+      }
+    }
+    return g;
+  };
+  B3.season.sim(L, S);
+  const tg = 2 * t.games;
+  const per = (x) => +(x / tg).toFixed(4);
+  const adv = t.advHit + t.advRelay;
+  const perObj = (o) => { const r = {}; for (const k of Object.keys(o).sort()) r[k] = per(o[k]); return r; };
+  const r = { seed: seed, games: t.games, team_games: tg, roe_tg: per(t.roe), adv_tg: per(adv), adv_hit_tg: per(t.advHit),
+    adv_relay_tg: per(t.advRelay), poe_tg: per(t.poe), errors_tg: per(t.roe + adv + t.poe),
+    wp_tg: per(t.wp), pb_tg: per(t.pb), wppb_tg: per(t.wp + t.pb), bk_tg: per(t.bk), bkpoe_tg: per(t.bk + t.poe), k3_tg: per(t.k3),
+    runs_tg: per(t.runs), hr_tg: per(t.hr), earned_share: +(t.er / t.runs).toFixed(4), unearned_tg: per(t.runs - t.er),
+    unearned_by_source_tg: perObj(t.unearned), between_runs_tg: per(t.betweenRuns),
+    runners_moved_per_event: (t.wp + t.pb + t.bk + t.poe) ? +(t.moved / (t.wp + t.pb + t.bk + t.poe)).toFixed(3) : null,
+    errors_by_pos_tg: perObj(t.byPos), wppb_by_bases_tg: perObj(t.byState), wppb_by_cell_tg: perObj(t.byCell) };
+  res.seasons.push(r);
+  console.log('seed ' + seed + ': WP ' + r.wp_tg + ', PB ' + r.pb_tg + ', BK ' + r.bk_tg + ', POE ' + r.poe_tg + ', K3 ' + r.k3_tg +
+    ', ROE ' + r.roe_tg + ', adv ' + r.adv_tg + ', errors ' + r.errors_tg + ', runs ' + r.runs_tg + ', HR ' + r.hr_tg +
+    ', earned ' + r.earned_share + ' a team-game');
+}
+if (out) {
+  fs.mkdirSync(require('path').dirname(out), { recursive: true });
+  fs.writeFileSync(out, JSON.stringify(res, null, 1) + '\n');
+}

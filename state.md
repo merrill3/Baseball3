@@ -4255,3 +4255,40 @@ Tables (runs a 600 PA per SD of mean LA, point and 95 % interval, 1,000 bootstra
 - **Its options, ruled:** (2) accepting B's walks as noise is **refused**: it's loosening after the data (charter 5.8), however small the miss. (1) and (3) are **both taken**, because each is now a rule: (1) A's overshoot traces to an input, the across-pitcher release SDs still carrying sampling noise (A's between-pitcher gap 1.37× / 1.22× MLB's), so it's re-measured clean before anything is fitted; (3) the mechanism moves zone % and walks, so by charter 5.7 it gets one lever per target, here **two zone scales by count group, each fitted to MLB's zone % in that group** (measured targets; walks stay a gate). k4c's count tables show why that's the right second knob: the engine's plate spread is 10–20 % too narrow at 0-0, even and behind, and a little wide ahead.
 - **k4d written** (`phase2-r23.md` 6.3 item 3g; report 310): k4c's build, the clean SDs with `relt` 1, the link at MLB's measure, the noise check as step 0, the two count-group zone scales, the time cap, lazy draws. Opus medium. Options not taken: k4b's `relt` 0.7 (a fit, where a measurement is now possible); one zone scale with a wider band (loosening).
 - **k2 still waits for k4** (its chase gradient is read on k4's pitches).
+
+## 304. R2.3r3: wild pitches, passed balls, balks and pickoff errors, built on r2's candidate and judged with it (Dec 18, 2026; branch `claude/r23r3-wildpitch` from `claude/optimistic-rubin-5osy34` at `a32c233`; a Duet thread session, Opus medium; `phase2-r23.md` 6.3 item 1j; ruling 306)
+
+### Defaults that shape scope
+- **The noise check's trials (Claude's default, S):** 20 trials, every triple of seeds 4–9; a trial fails if any part fails on any of its three seeds, or the triple's ledger (the mean of its three one-season ledgers, which equals a pooled three-season ledger since the parts are per-season sums over equal team-games) moves a part outside 306's exempt list by more than the bar against r2's before (`r23r2/out/before/ledger.json`, seeds 1–3 on `2e9bffa`; `js/` and the ladder, seasontest, ledger and engine tools are byte-identical between `2e9bffa` and `a32c233`). Option not taken: six single seeds read one at a time.
+- **Parts the unchanged engine can't show (Claude's default, S):** WP, PB, balks + pickoff errors and advance-only errors are 0 on the head, and ROE and total errors sit at the head's 0.49 (r2 cut them). For those "new" parts each seed is read as the band's centre plus its deviation from the six-seed mean (× √(6/5)), so their noise counts and their level doesn't. Runs, HR and the earned share are read as they are. Option not taken: leave the new parts out of the check.
+- **The widening drives off HR (flagged for the architect):** the head's HR on seeds 4–9 averages 1.225 a team-game (seeds 5 and 6: 1.260, 1.261), above the 1.07–1.21 band, and `class.FB_HR.rate` is what trips the ledger. That is the engine's HR level on fresh seeds, not spread; but 5.6 widens on whatever the unchanged engine fails, so the factor stands as computed. Option not taken: a separate HR factor (5.6 says one common factor).
+- **The balk share is measured (B-Ref league totals, Dec 18):** balks 197 (2024, 4,858 team-games), 181 (2025, 4,860), 157 (2026, 4,858): 535 in 14,576 = **0.0367 a team-game, 0.52 of the 0.07 bucket**; the rest, 0.033, is pickoff-throw errors (E-1). B-Ref's wild pitches over the same seasons: 4,291 = 0.294 a team-game, inside the WP band.
+
+### Step 0: the noise check and the widened rule (written and committed before anything was built)
+r2's candidate (`tools/lib/audit/r23r2/candidate.patch`, `ERR.adv` 0.0224) is applied as commit `5b0e9f1`. The noise runs are on the unchanged head `a32c233` (without r2 or r3), seeds 4–9, one regular season each (`tools/lib/audit/r23r3/noise.sh`, `measure.js`, `noise.js`; the numbers in `out/noise.json`).
+
+| seed | ROE | errors | earned share | runs | HR |
+|---|---|---|---|---|---|
+| 4 | 0.495 | 0.495 | .909 | 4.425 | 1.195 |
+| 5 | 0.492 | 0.492 | .912 | 4.592 | 1.260 |
+| 6 | 0.512 | 0.512 | .914 | 4.527 | 1.261 |
+| 7 | 0.487 | 0.487 | .914 | 4.510 | 1.215 |
+| 8 | 0.505 | 0.505 | .912 | 4.469 | 1.206 |
+| 9 | 0.474 | 0.474 | .917 | 4.514 | 1.211 |
+
+Fail rate at 306's rule as written: **20 of 20 trials** (HR on seeds 5, 6, 7, 9; ROE's spread on seed 9; `class.FB_HR.rate` in the ledger). By factor: 19 of 20 at ×1.10, 16 of 20 from ×1.15 to ×1.70 (HR seeds 5 and 6), **0 of 20 at ×1.75**. The smallest factor with at most 1 in 10 failing is **×1.75**, applied to every band's half-width around its centre (MLB intervals never narrowed):
+
+| part (seeds 1–3, each seed) | 306 | widened (×1.75) |
+|---|---|---|
+| WP a team-game | 0.27–0.32 | **0.251–0.339** |
+| PB | 0.03–0.07 | **0.015–0.085** |
+| balks + pickoff errors | 0.05–0.09 | **0.035–0.105** |
+| ROE | 0.20–0.24 | **0.185–0.255** |
+| advance-only errors | 0.11–0.19 | **0.080–0.220** |
+| total errors (ROE + advance-only + pickoff) | 0.41–0.46 | **0.391–0.479** |
+| earned share | .905–.925 | **.8975–.9325** |
+| runs a team-game | 4.3–4.6 | **4.1875–4.7125** |
+| HR a team-game | 1.07–1.21 | **1.0175–1.2625** |
+| ledger: a part outside the exempt list moving more than | 0.05 | **0.0875** |
+
+Unchanged: the exempt list (`class.*_E`, every `roll.*` and `group.*` conversion containing them, the hit classes' advancement, the running part, the total), gametest 1000 7 with every check passing (a checksum change named), and 306's fork: if everything passes but the earned share (above .9325), nothing ships and the report gives unearned runs a team-game by source (ROE, advance-only, PB, pickoff errors, placed runner). This rule is final for the judging (5.8).
