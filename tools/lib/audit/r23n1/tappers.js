@@ -28,7 +28,7 @@ const dir = argv.find((s) => !s.startsWith('--'));
       ws += W.of(w, b.la, play.code); wn++;
       if (b.ev >= 70 || b.la >= 10) return;
       const k = c.pull < -15 ? 0 : c.pull > 15 ? 2 : 1, x = roll[k];
-      x.n++; if (/single|double|triple/.test(b.res)) x.r++; if (/^(1B|2B|3B)$/.test(play.code)) x.e++;
+      x.n++; if (/^(single|double|triple)$/.test(b.res)) x.r++; if (/^(1B|2B|3B)$/.test(play.code)) x.e++;
     } });
     const ip = R.inPark(F.t), gg = R.groupGaps(F);
     const row = { point: pt, roll: roll.map((x) => ({ n: x.n, real: x.r / x.n, eng: x.e / x.n })), soft: gg[0].dh, hard: gg[1].dh, all: ip.eh - ip.rh, tb: ip.etb - ip.rtb, w: ws / wn };
