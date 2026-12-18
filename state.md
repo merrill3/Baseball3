@@ -2476,3 +2476,55 @@ The review is done on `claude/r23-final-review` (nothing merged). For the archit
 - **Wave B (written out after wave A's reviews):** j3 Gate 1 and Lift shipped; s2 + n2 the strikeouts and the fielding on one run budget, with no hold; k2 Craftiness and Game Calling built; double plays only if n1 finds a clean lever. Then one fresh session runs the final review and the mid-point review together.
 - **Left for the owner, later (blocks nothing):** errors that only give runners an extra base; wild pitches, passed balls and balks; a per-hitter spray direction.
 - **Owner (after the plan): "I follow your decisions, keep going"**, and packets may use Sonnet where the task is simple or needs little review (owner's choice; `phase2-r23.md` 6.4 item 9).
+
+## 245. R2.3j2: the slice's form, fitted (Dec 18, 2026; branch `claude/r23j2-slice` from `claude/optimistic-rubin-5osy34` at `223b557`; a cloud packet session, Opus medium)
+- **Result: measuring only. Nothing changed in `js/` or `tune.js`.** Both named forms beat today's flat `sliceLift` and d4b's 0.0164 on the opposite cells. They are nearly tied, and **`cos` is slightly better on every measure, so it's the pick: `sliceLift × cos(LA)^k` with `sliceLift` 0.0226, `k` 2.43** (the two proposed values). The form fixes the steep balls (50–70°: +9 → +0.6 ft). **It does not fix 35–50°** (+11.7 → +11.1 ft). Distance there barely responds to the slice's lift, so no slice form can reach it (below).
+- **Tool** (`tools/lib/audit/r23j2/sliceform.js`; outputs in `tools/lib/audit/r23j2/out/`):
+  - `fit CACHE --form=lin|cos [--obj=dist]` fits the two numbers jointly.
+  - `report CACHE --fits=...` scores today, d4b's 0.0164 and the fits with 5 × 3 nodes, and prints every opposite cell.
+  - The form lives only in the tool. Per ball it passes `sliceLift × g(LA)` into `flightfit.js`'s `airFlight`, which is unchanged.
+  - Cache v2 downloaded per the runbook. The baseline reproduces d4b's: opposite held-out rms 9.06, opposite HR 2,575 [1,719], all-cell rms 7.15 (`out/check-today.txt`).
+- **Method (d4b's, so the numbers compare):**
+  - The balls: `flightfit.js`'s `readBalls` (55,290 opposite-field air balls; train 44,239, held out 11,051, every fifth game).
+  - The carry spread by quadrature (3 × 3 nodes in the search, 5 × 3 in the report). Every other flight constant held at c3's.
+  - The objective: the opposite cells' rms² + (100 × their HR gap)², on the train balls.
+  - The search: Nelder-Mead, about 45 evaluations per form, from 0.016 and a middle shape. Both converged (J flat to 0.5 over the last 10 evaluations).
+
+| (5 × 3 nodes) | today (flat 0.0100) | d4b (flat 0.0164) | lin: 0.0277, fall to 0 at `sliceTop` 70.6° | **cos: 0.0226 × cos(LA)^2.43** |
+|---|---|---|---|---|
+| search J (train, 3 × 3) | 2,711 | 148 | 79.3 | **77.1** |
+| opposite cells' rms, train · held out (ft) | 10.04 · 9.06 | 11.62 · 10.24 | 8.88 · 8.50 | **8.75 · 8.34** |
+| opposite mean gap (ft), all | +7.0 | +5.0 | −0.0 | **+0.3** |
+| mean gap at 10–30° · 35–50° · 50–70° | +2.9 · +11.7 · +8.7 | −4.4 · +12.4 · +17.3 | −8.2 · +11.2 · +0.4 | **−7.6 · +11.1 · +0.6** |
+| opposite HR, engine [real] | 2,575 [1,719] +49.8 % | 1,715 −0.2 % | 1,708 −0.6 % | **1,714 −0.3 %** |
+| opposite HR rate: every air ball · 95+ (real 3.11 · 9.06 %) | 4.66 · 13.34 | 3.10 · 9.13 | 3.09 · 9.01 | **3.10 · 9.04** |
+| d4b's fly balls 25–50°: all · 95+ (real 5.65 · 18.86 %) | 8.58 · 28.09 | 6.12 · 20.71 | 6.28 · 21.05 | **6.29 · 21.07** |
+| center cells' rms (ft) | 5.40 | 5.79 | 5.95 | 5.95 |
+| all 116 cells' rms (ft) | 7.15 | 7.86 | 6.88 | **6.82** |
+| all HR [15,143 real] | 15,407 +1.7 % | 14,446 −4.6 % | 14,414 −4.8 % | 14,422 −4.8 % |
+
+- **The distance-only optimum** (cos, no HR term; `out/fit-cos-dist.*`) is 0.0202 × cos^4.60, with opposite cell rms **7.74** but opposite HR **+35.9 %**. The flat form's distance-only rms was 10.0, so the angle term helps the distances too. The HR term pulls the low balls short, as with d4b.
+- **Every opposite cell** is in `out/report.txt` (gap and HR for all four candidates). Main moves today → cos:
+  - 50–70° comes to about 0 at every exit speed (85 mph: +9.9 → +0.7; 100: +14.8 → +3.3).
+  - 6° gets shorter (100 mph: +13.4 → +6.0).
+  - 10–25° goes 5–12 ft short (95 mph 20°: +1.3 → −11.4).
+  - **35–40° is unmoved** (95 mph 35°: +15.2 → +14.6; 100 mph 35°: +16.4 → +16.5).
+- **Why 35–50° can't be reached by a slice form:** at 35–40° the slice's lift barely changes the distance. More lift raises the ball as much as it pushes it back. Every candidate leaves those cells within ±1 ft, while flat 0.0164 moves them by −2.5 to +5. The residual there is about +11 to +16 ft. It is c1's parked residual (opposite-field fly balls 9–17 ft long at 35–50°). This packet didn't break the center and pulled cells out by angle. It would need a term that costs distance at those angles, such as extra drag on a sliced ball (sidespin) or a slice-dependent `liftFull`. That's a new term, the architect's choice, and outside this row.
+- **Side effects for j3 to carry:**
+  - **All HR −4.8 %.** Today's +1.7 % was the opposite excess hiding a −4.4 % shortfall on the pulled and center balls. So once the opposite field is right, the league's HR level drops unless something else holds it. That matches d4b's HR fall (230 step 4).
+  - **The center cells' rms 5.40 → 5.95.** Center-left balls (0–15° toward the opposite side) get the larger low-angle slice too.
+- **Proposed values (not shipped; for j3):** `BALL.sliceLift` **0.0226**, with a new `BALL.slicePow` **2.43** (Claude's default name). Form in `ball.js` 99: `B.sliceLift × Math.pow(Math.cos(c.la × D2R), B.slicePow) × max(0, −side)`. The fallback, if j3 prefers a cutoff: lin, `sliceLift` 0.0277 with `sliceTop` 70.6.
+- **Gates:** `node tools/test.js`: **all tests passed (282)**. There was no engine change, so `gametest.js`, `seasontest.js`, the ladders and the drift guard weren't run (as d4b). The browser checks are the architect's.
+- **Tests changed:** none.
+- **Decisions (Claude's defaults):**
+  - **cos picked over lin:** it is better by a small margin on train, held out, all cells and J, and it needs no kink or cutoff angle.
+  - d4b's balls, cells, quadrature and objective, unchanged, so the numbers compare with 230.
+  - The objective on the opposite cells only (the row's measure). The center cells' rise is reported, not fitted.
+  - Nelder-Mead from 0.016 and a middle shape. `sliceTop` floored at 10° and `k` at 0.
+  - Rounding: `sliceLift` to 4 decimals (`flightfit.js`'s `rounded`), `k` to 2, `sliceTop` to 0.1°.
+  - The proposed key name `slicePow`.
+  - The distance-only fit run for cos only, as a comparison.
+- **Hand-off:** `claude/r23j2-slice` is pushed; nothing is merged. The architect reviews. For j3:
+  1. The slice form: cos, `sliceLift` 0.0226, `slicePow` 2.43.
+  2. Expect the league's HR to fall about 5 % from the flight alone.
+  3. The 35–50° opposite residual (+11 ft) is left for a different term, if wanted.
