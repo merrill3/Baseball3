@@ -3115,3 +3115,8 @@ R2.3n1 is done on `claude/r23n1-fielding` (not merged). Nothing shipped; three o
 
 ### Hand-off
 k2a done and inert: `gameCalling` is stored, drawn from the id, saved (version 3), shown and in the Reference, with nothing played changed. Next: the architect's review (and the three browser checks); then R2.3k2 moves `gameCalling` (and `craftiness`) off `INERT`, prices both in `overall.js` and drops the Reference's "for now" sentence.
+
+## 260. The architect's review of R2.3k2a (Dec 18, 2026; merged `claude/r23k2a-calling`; run in Duet)
+- **Gates re-run here:** `test.js` **290 passed**. `gametest.js 1000 7`: all checks passed, **checksum 893d326b** (identical: nothing played changed). The browser checks, the architect's: `boot-check.js`, `player-page-check.js` and `library-check.js` all passed. (A first `test.js` run here failed 2 tests because the merge landed while it ran, mixing old and new files. The clean re-run passes.) **Tests changed:** two `ratings.test.js` assertions now include the new catcher-only key beside Framing (extended, not loosened); the rest are additions. Accepted.
+- **Kept:** the Reference's "for now it doesn't change how a game plays" sentence (true while inert; k2 removes it, as Craftiness's). The draw: 50 + 12.2 × a z from the id, no tier lean; saves version 3.
+- **Next for Game Calling:** k2, after j3a names the tunnel term's place (the chase decision only, 258).
