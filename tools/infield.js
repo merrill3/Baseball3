@@ -63,7 +63,9 @@ const LEVERS = {
   // R2.3f4 (state.md 216): the capped cost, fitted jointly. These two SET the value (the number after the colon is the value,
   // not a factor): 'onRunAt:0.05+onRunCapAt:12' plays onRun 0.05 s a foot for at most 12 ft past onRunFree.
   onRunAt: { what: 'BALL.onRun set to the value given', tune: (B3, v) => { B3.tune.BALL.onRun = v; } },
-  onRunCapAt: { what: 'BALL.onRunCap set to the value given (feet)', tune: (B3, v) => { B3.tune.BALL.onRunCap = v; } }
+  onRunCapAt: { what: 'BALL.onRunCap set to the value given (feet)', tune: (B3, v) => { B3.tune.BALL.onRunCap = v; } },
+  // R2.3f5 (state.md 232): the mishit's delay out of the box, set (seconds per unit of mishit loss above BALL.mishitMid).
+  mishitAt: { what: 'BALL.mishitBox set to the value given', tune: (B3, v) => { B3.tune.BALL.mishitBox = v; } }
 };
 
 function balls() { return JSON.parse(fs.readFileSync(process.env.INFIELD_BALLS, 'utf8')); }

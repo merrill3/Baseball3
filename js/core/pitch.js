@@ -416,6 +416,10 @@
     // one's topspin makes it dive (B3.ball.flight; step 1.5 and Session 23; it was slice, the opposite-field part only).
     out.contact = { ev: Math.round(Math.max(20, ev) * 10) / 10, la: Math.round(clamp(la, -80, 89) * 10) / 10, sp: Math.round(sp * 10) / 10,
       pull: Math.round(-pull * 10) / 10,
+      // R2.3f5 (owner's choice, Dec 14: a mishit slows the batter out of the box): mis, the share of this swing's most exit speed
+      // (top) the ball lost to the mishit (off center, along the bat, timing, location, the noise), 0 to 1. B3.ball reads it for the
+      // batter's start (BALL.mishitBox); a real ball with no swing maps its exit speed over BALL.mishitTop instead.
+      mis: Math.round(clamp(1 - ev / top, 0, 1) * 1000) / 1000,
       // R2.3c3 (the architect's choice, state.md 202): the carry spread, drawn into the contact so B3.ball.flight stays the same
       // for a given contact. spinZ: this ball's backspin draw (BALL.spinSd; Claude's default: no draw, so no random number, when
       // spinSd is 0); airZ: the day's air, the game's one draw (B3.game).

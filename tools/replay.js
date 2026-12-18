@@ -150,7 +150,8 @@ function add(x, r, e) {
 //   to first (BALL.lefty) and the fielders' shade toward the right side count, and the ball keeps its own direction; 'mirror' is
 //   the old way (every ball with a right-handed batter, a left-handed batter's ball mirrored). A ball with no side is right-handed.
 // opts.crn: each ball's play draws from its own generator (seeded by its index and rep), so two runs with different constants
-//   see the same random numbers. opts.prep(g, B3): called on each game before the balls (inputs for a sweep). opts.onPlay(b,
+//   see the same random numbers. opts.mis(b): the ball's mishit loss (contact.mis; R2.3f5), else B3.ball maps its exit speed.
+//   opts.prep(g, B3): called on each game before the balls (inputs for a sweep). opts.onPlay(b,
 //   play, contact): called after each fair play.
 function field(B3, balls, reps, opts) {
   opts = opts || {};
@@ -171,6 +172,7 @@ function field(B3, balls, reps, opts) {
       g.bases = [null, null, null]; g.outs = 0;
       if (opts.crn) g.rng = B3.rng.create('rpb:' + bi + ':' + k);
       const contact = { ev: b.ev, la: b.la, sp: sp, pull: pull, spinZ: 0, airZ: 0 }; // R2.3c3: no carry draws
+      if (opts.mis) contact.mis = opts.mis(b); // R2.3f5: a mapped mishit loss of the fit's own shape (tools/mishitfit.js)
       const play = B3.ball.inPlay(g, contact, null);
       if (play.foul) continue;
       const e = TB[play.code] || 0, r = TB[b.res] || 0;
