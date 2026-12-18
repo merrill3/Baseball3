@@ -1,6 +1,6 @@
 #!/bin/bash
 # R2.3k4c (state.md 301): one point's runs. Usage: tools/lib/audit/r23k4c/point.sh MLB_CACHE OUTDIR NAME [ladders]
-# Play comes from js/ as it stands (the build) plus any B3_TWEAK in the environment (r23k4c/tweak.js: relt / relc / zone scale
+# Play comes from js/ as it stands (apply build.patch first for the build) plus any B3_TWEAK in the environment (r23k4c/tweak.js: relt / relc / zone scale
 # overrides for the fit). Each point: k4b's engine.js on seeds 1 and 2 (the H3 matched share, the scatter and pair spreads with
 # the term correlations, k4's spots, zone %, chase %, k2's tunnel chase), seasontest seeds 1-3 (the league line), the run ledger
 # (engine-cache seasons on seeds 1-3 against cache v2), and with 'ladders' both ladders on seed 1 and tools/driftcheck.js make.

@@ -58,15 +58,6 @@
 
   function fast(type) { return type === 'FF' || type === 'SI' || type === 'FC'; }
 
-  // Location by type (R2.3k4, built in R2.3k4c; B3.tune.CPU.pitch.typeSpot): the type's target moved toward where MLB aims it
-  // against the four-seamer, x toward the pitcher's glove side (mirrored for a left-hander). No draw; off while typeSpot is null.
-  function spot(g, a) {
-    const S = C().pitch.typeSpot, o = S ? S[a.type] : null;
-    if (!o) return a;
-    const glove = B3.pitch.who(g).throws === 'L' ? -1 : 1; // a right-hander's glove side is +x (the catcher's view)
-    return { type: a.type, x: a.x + glove * o.x, z: a.z + o.z };
-  }
-
   const cpu = {
     // Changes only between batters: the starter by the hook, a reliever when tired, hit hard or done with his role, and
     // the closer for a save spot.
@@ -132,13 +123,13 @@
       // First-pitch strikes (Session 34, step 2.1e item 3, owner's choice: Command's new job): on 0-0 a sharp pitcher aims in the
       // zone more often (he trusts himself to hit a spot there), a wild one less, by P.first x (1 - his scatter / the average's).
       const first = d.balls === 0 && d.strikes === 0 ? (P.first || 0) * (1 - sdr) : 0;
-      if (r.chance((P.zoneScale && P.zoneScale !== 1 ? Math.min(0.98, P.zone[d.balls][d.strikes] * P.zoneScale) : P.zone[d.balls][d.strikes]) + aim * P.aimSide[aim < 0 ? 0 : 2] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
+      if (r.chance(P.zone[d.balls][d.strikes] + aim * P.aimSide[aim < 0 ? 0 : 2] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
         // His targets follow his Command (step 1.4): sharper command aims nearer the edges, inside and out.
         const inset = [lean(P.inset, 0) * cm, lean(P.inset, 1) * cm], gr = d.balls === 3 ? P.groove : 0;
         const side = r.chance(0.55) ? away : -away;
         const x = side * (Z.halfWidth - r.range(inset[0], inset[1]) - gr);
         const dz = r.range(inset[0], inset[1]) + gr;
-        return spot(g, { type: type, x: x, z: low ? Z.bottom + dz : Z.top - dz });
+        return { type: type, x: x, z: low ? Z.bottom + dz : Z.top - dz };
       }
       // With two strikes he sometimes buries the put-away pitch well off the plate (Session 18, bury and buryOff).
       const buried = d.strikes === 2 && r.chance(P.bury[d.balls]);
@@ -152,10 +143,10 @@
       // often, a wild one less, so hit batters follow walks only as weakly as MLB's do, r 0.10) x insideCount[ahead in the count ? 1 :
       // 0] (he comes inside mostly when ahead, where a ball seldom becomes a walk).
       const inside = P.inside ? P.inside * Math.pow(sdr, -(P.insideCommand || 0)) * (P.insideCount ? P.insideCount[d.strikes > d.balls ? 1 : 0] : 1) : 0;
-      if (!buried && inside > 0 && r.chance(inside)) return spot(g, { type: type, x: -away * (Z.halfWidth + r.range(P.insideOff[0], P.insideOff[1])), z: r.range(P.insideZ[0], P.insideZ[1]) });
-      if (low) return spot(g, { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off });
-      if (r.chance(0.5)) return spot(g, { type: type, x: r.range(-0.5, 0.5), z: Z.top + off });
-      return spot(g, { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) });
+      if (!buried && inside > 0 && r.chance(inside)) return { type: type, x: -away * (Z.halfWidth + r.range(P.insideOff[0], P.insideOff[1])), z: r.range(P.insideZ[0], P.insideZ[1]) };
+      if (low) return { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off };
+      if (r.chance(0.5)) return { type: type, x: r.range(-0.5, 0.5), z: Z.top + off };
+      return { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) };
     },
 
     // Swing or take: unless he is taking all the way, he swings when the pitch looks to cross inside his line for the count

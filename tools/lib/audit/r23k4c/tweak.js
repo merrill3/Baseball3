@@ -1,11 +1,12 @@
 'use strict';
-// R2.3k4c (state.md 301): the fit's settings, as a B3_TWEAK (tools/lib/load.js), on top of the build in js/ (pitch.js place,
-// manager.js spot). B3_K4C = 'name=value,...':
+// R2.3k4c (state.md 301): the fit's settings, as a B3_TWEAK (tools/lib/load.js), on top of the build (pitch.js place,
+// manager.js spot). Nothing shipped, so the build is NOT in js/: apply it first with `git apply tools/lib/audit/r23k4c/build.patch`
+// (made against 23c020c; with every key off it plays identically, gametest 405e6d40). B3_K4C = 'name=value,...':
 //   set=1     turns every part on with its measured input: PITCH.relType (r23k4b/out/rel-type.json), PITCH.relThrow 1.2 / 0.8 in
 //             (k4b's), CPU.pitch.typeSpot (r23k4/spot-values.js, residual form), CPU.pitch.spotSd x spts (r23k4b/out/spot-spread.json),
 //             CPU.pitch.drift 3.5 in on x (k4b's).
 //   relt, relc, spts   PITCH.relt, PITCH.relc, the spot spread's share (default 1, 0, 1).
-//   relcx, relcz       a per-axis relc (only if one value can't read MLB's link on both axes: the pre-set fallback).
+//   relcx, relcz       a per-axis relc: the pre-set fallback, never needed (one relc read both axes) and not built.
 //   zs        CPU.pitch.zoneScale (the one fitted lever).
 //   relx, relz, driftx  the per-throw release draw and the drift, inches (defaults 1.2, 0.8, 3.5).
 const path = require('path');

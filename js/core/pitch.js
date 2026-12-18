@@ -107,10 +107,7 @@
     // Now and then a wild pitcher badly misses his spot (Session 34): the chance grows with how much wider his scatter is than average.
     const wild = P.wild && P.wild.share && sd > T().PIT.commandSd ? Math.min(P.wild.max, P.wild.share * Math.pow(sd / T().PIT.commandSd - 1, P.wild.power)) : 0;
     if (wild > 0 && r.chance(wild)) sd *= P.wild.size;
-    // R2.3k4c: where this throw leaves the hand and the plate spot's shift that follows from it (place: off while its keys are off).
-    const pl = place(g, w, a.type, r);
-    const x = a.x + pl.x + r.normal(0, sd), z = a.z + pl.z + r.normal(0, sd);
-    const relX = w.p.pit.relX - pl.rx, relZ = w.p.pit.relZ + pl.rz; // his release for this throw (relX is to his arm side)
+    const x = a.x + r.normal(0, sd), z = a.z + r.normal(0, sd);
     // A change-up with its own speed gap (Session 34) comes in that many mph under his fastball; other pitches at their type's share.
     const gap = w.p.pit.gaps ? w.p.pit.gaps[a.type] : undefined;
     // R2.1c: the type's own speed for him (MOVE.speedSd, a fixed offset from his id: the league's slider and curve speeds spread).
@@ -133,7 +130,7 @@
     const dev = sc ? Math.hypot(sc.v, sc.h) : null;
     const read = r.chance(readChance(w, move, dev, a.type));
     // The approach angles (R2.1d): as thrown, and the type's norm's at this speed and spot (what the hitter expects; dvaa above 0: flatter).
-    const ap = approach(speed, w.p.pit.ext, relZ, -mirror * relX, x, z, br.ivb, -mirror * br.hb);
+    const ap = approach(speed, w.p.pit.ext, w.p.pit.relZ, -mirror * w.p.pit.relX, x, z, br.ivb, -mirror * br.hb);
     const nr = normRelease(), nb = T().MOVE.model[a.type] ? T().moveModel(a.type, speed, nr.armAngle, nr.ext) : [0, 0];
     const an = approach(speed, nr.ext, nr.relZ, -mirror * nr.relX, x, z, nb[0], -mirror * nb[1]);
     return {
@@ -148,35 +145,8 @@
       // Statcast's); dvaa the vaa against his type's norm's at this speed and spot (above 0: flatter).
       vaa: ap.vaa, haa: mirror * ap.haa, dvaa: ap.vaa - an.vaa,
       // The release (R2.1b): extension ft, height ft, side ft to the catcher's right (a right-hander's arm side is minus x).
-      ext: w.p.pit.ext, rz: relZ, rx: -mirror * relX
+      ext: w.p.pit.ext, rz: w.p.pit.relZ, rx: -mirror * w.p.pit.relX
     };
-  }
-
-  // Where a throw leaves the hand, and the plate spot's shift (R2.3k4c, docs/overhaul/phase2-r23.md 6.3 item 3f: k4b's set built,
-  // state.md 287 and 301). Feet; x toward his glove side (mirrored for a left-hander), z up. { x, z } is added to the target before
-  // Command's scatter; { rx, rz } moves his release for this throw only (the approach angles and the release the hitter sees follow).
-  //   (i)   his own release offset for the type: PITCH.relType's mean + relt x its across-pitcher SD x his own z (B3.ratings' place);
-  //   (ii)  this throw's own release draw, PITCH.relThrow (the game's stream);
-  //   (iii) the plate follows the release offset less the type's mean, x PITCH.relc;
-  //   (iv)  the type spot's spread across pitchers, CPU.pitch.spotSd x his own z;
-  //   (v)   a per-game aim drift, CPU.pitch.drift, drawn at his first throw of the type in the game (kept on his game state, live.drift).
-  // Each part is off while its key is off, and draws nothing then.
-  function place(g, w, type, r) {
-    const P = T().PITCH, C = T().CPU.pitch, own = w.p.pit.place ? w.p.pit.place[type] : null, glove = w.throws === 'L' ? -1 : 1;
-    let ox = 0, oz = 0, mx = 0, mz = 0, dx = 0, dz = 0;
-    const R = P.relType && own ? P.relType[type] : null;
-    if (R) { mx = R.dx / 12; mz = R.dz / 12; ox += mx + P.relt * R.sdx / 12 * own.rx; oz += mz + P.relt * R.sdz / 12 * own.rz; }
-    if (P.relThrow) { if (P.relThrow.x) ox += r.normal(0, P.relThrow.x / 12); if (P.relThrow.z) oz += r.normal(0, P.relThrow.z / 12); }
-    const S = C.spotSd && own ? C.spotSd[type] : null;
-    if (S) { dx += glove * S.x * own.sx; dz += S.z * own.sz; }
-    if (C.drift && w.live) {
-      const D = w.live.drift || (w.live.drift = {});
-      let o = D[type];
-      if (!o) o = D[type] = [C.drift.x ? r.normal(0, C.drift.x / 12) : 0, C.drift.z ? r.normal(0, C.drift.z / 12) : 0];
-      dx += glove * o[0]; dz += o[1];
-    }
-    if (P.relc) { dx += glove * P.relc * (ox - mx); dz += P.relc * (oz - mz); }
-    return { x: dx, z: dz, rx: ox, rz: oz };
   }
 
   // The approach angles (R2.1d), degrees, at the plate's front: from the release (ext ft, rz up, rx catcher's right), to where the
