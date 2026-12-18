@@ -2811,3 +2811,68 @@ k1 is done on `claude/r23k1-craft` (nothing merged). For the architect: **k2 siz
 - **Ruling 2, `total.gap` and the cap (Claude's default):** `total.gap` is the league's runs again, and its dice noise alone reaches 0.07. So when it's the only part flagged and `league.runs` sits inside its band, the reviewer reads it as dice. A packet still names it under "Moved", with that sentence. No code change. The rule stays as written, so the tool stays strict.
 - **Ruling 3, re-pinning after wave A:** m (and later s3) re-pin the base on their merged heads with `driftcheck.js ledger` (i's `ledgers.sh`, about 12 minutes). The measuring packets started from `223b557` need no re-pin, because they ship nothing.
 - **Proposed doc text** (ARCHITECTURE.md, the testing section) is carried to the next doc commit.
+
+## 252. R2.3s3: the hangers and Spin per type, fitted and shipped (Dec 18, 2026; branch `claude/r23s3-hooks` from `claude/optimistic-rubin-5osy34`, started at `08e6953`, rebased onto `9ca2bb1` to run R2.3i's ledger gate; a Duet thread session)
+
+### Defaults that shape scope
+- **`MOVE.spinType` scales Spin's on-line effect at the type's norm, not the pitcher's own break (Claude's default).** The hook's Spin term is `spinRel × spin z × bd`, where `bd` is the break on line at the pitcher's own speed and release. A weight on that whole term (the first form tried) gave FS × 42.5 on every splitter's own break and threw FS breaks far out of range (`pitchcard` failed on p305's FS). So the weight acts on a fixed size per type: the extra is `(spinType − 1) × spin z × the norm's break on line` (`spinExtra`), and the release-dependent part stays as today. *Option not taken:* a weight on the local break, or an absolute inches-per-z key per type (a new kind of key).
+- **FS's `scType` sits at 0, the floor (Claude's default).** FS's hanger row wants about −0.21 and lands at +0.16 at weight 0; a weight below 0 would turn the throw scatter around (a missed spot would add break), which has no baseball meaning. +0.16 is inside MLB's interval, so the rule passes without it. *Option not taken:* a negative weight.
+- **One Spin reading everywhere (Claude's default):** `spinType` also enters `moveExpect` (the CPU's pitch values, so the pitch mix moves a little) and the thrown break in `pitch.breakOf` (the ball moves as the hook reads it). *Option not taken:* the hook alone (the ball and the hook would disagree on FC and FS).
+
+### Result: ships. Every part of the pre-set rule passes.
+| part of the rule | after | needed |
+|---|---|---|
+| hanger SL (seeds 1–3 mean) | +0.350 | MLB [−0.345, 1.012] |
+| hanger FS | +0.164 | MLB [−2.198, 1.605] |
+| Spin FC, in a z | +0.620 | +0.62 ± 0.15 |
+| Spin FS, in a z | −0.370 | −0.37 ± 0.15 |
+| runs, mean of seeds 1–3 | 4.444 → 4.445 (+0.001) | band ±0.161 |
+| K %, mean of seeds 1–3 | 24.88 → 24.79 (−0.09) | band ±0.717 |
+| largest ledger part move (`total|count`) | −0.026 | ±0.05 |
+
+`tools/lib/audit/r23s3/rule.js` reads all of it in one place (`out/rule.json`). The next ledger moves: `total|conversion` +0.020, `group.softGB|conversion` +0.019, `group.LD|conversion` +0.019, `roll.FB|rate` −0.018; none is flagged by the drift guard.
+
+### The mechanism (`js/core/tune.js`, `js/core/pitch.js`)
+- `MOVE.scType: { SL: 0.13, FS: 0 }` multiplies the throw scatter's share inside `moveHook`; a type not listed keeps 1 (today's).
+- `MOVE.spinType: { FC: −4.04, FS: 42.5 }` sets Spin's on-line effect per type as a multiple of today's at the norm; a type not listed keeps 1. FC's today is −0.154 in a z (×−4.04 → +0.62); FS's is −0.0087 (×42.5 → −0.37). The size per type is spinRel × the norm's break on line, so FS's large weight is a small break times a small spinRel, not a large scale on anything a pitcher owns.
+- `pitch.breakOf` adds the same Spin extra to the thrown break; the scatter still moves the ball fully (only the hook's read of it is weighted), and the off-line Spin part is unchanged. `spinQ` (Mastery's variance split) is unchanged.
+
+### The fit (pitchladder hanger rows, runs per 100 pitches, seeds 1–3)
+| point | all | FF | SI | FC | SL | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 1.23 | 1.65 | 1.27 | 0.18 | 0.33 | 0.99 | 1.43 | −0.21 |
+| base | 1.56 | 1.54 | 1.38 | 1.24 | 1.91 | 0.89 | 1.76 | 1.96 |
+| shipped (SL 0.13, FS 0) | 1.24 | 1.74 | 1.44 | 0.87 | 0.35 | 1.35 | 1.92 | 0.16 |
+| SL 0.19, FS 0 | 1.31 | 1.80 | 1.52 | 1.39 | 0.43 | 1.67 | 1.58 | −0.13 |
+
+Shipped seeds: SL 0.09 / 0.32 / 0.64, FS −0.13 / 0.47 / 0.16 (three-seed means move ±0.2–0.3 on SL and ±0.5 on FS and the untouched types, s1's widths). SL 0.13 is the point nearest MLB's 0.33. Spin (`r23s3/spin.js`, cache v2): FC engine 0.620 against target 0.617, FS −0.370 against −0.370 (target = MLB's slope × the engine's spin load, as s1 read it).
+
+### Gates (section 2)
+- `test.js`: all tests passed (291; 288 + the 3 new).
+- `gametest.js 1000 7`: all checks passed; checksum `405e6d40` (base `893d326b`: the hooks and the pitch mix change the dice stream, expected).
+- `seasontest` seeds 1 / 2 / 3: runs 4.41 / 4.44 / 4.49 (mean 4.45), HR 1.18 / 1.19 / 1.15, .243/.316/.400, .244/.316/.404, .243/.318/.401. **Time:** 98.8 / 119.4 / 125.6 s on this machine, but the base code runs seed 1 in 129 s here (39 s on the architect's container), so the 90 s gate can't be read here; the drift check ran with `--skip-time`. For the architect: re-time on your container.
+- `batladder --links=both` seed 1: 71 / 31 / 5 (base 71 / 31 / 5). `pitchladder` seed 1: 112 / 22 / 8 (base 107 / 27 / 8).
+- Run ledger: `audit.js engine-cache --seasons=3 --seed=1`, `runledger.js`, `driftcheck.js ... --ledger=L`: no ledger part flagged (above).
+- Drift guard against `base-r23.json` with `--ledger`, `--skip-time` and `--named-file` on this section: exit 0 (three moves past band, all named below; 13 verdicts changed, every pass → miss has a line below).
+- Browser checks are the architect's.
+
+### Moved
+- `R21f.hanger.SL` 1.91 → 0.35, `R21f.hanger.FS` 1.96 → 0.16, `R21f.hanger.all` 1.56 → 1.24 (all three miss → pass: the fit). The other hanger rows move inside their three-seed noise (FF +0.20, SI +0.06, CU +0.46, CH +0.16) except `R21f.hanger.FC` 1.24 → 0.87, toward MLB's 0.18 (Spin's new sign).
+- Spin's engine effect per z: FC −0.15 → +0.62, FS −0.01 → −0.37 (s1's `spin.js` rows).
+- `R2.3b vision.whiff.m.high` p5 18.97 → 19.70 (band 0.28; base seeds 18.97–19.01), `R2.3b vision.chase.brk` p95 43.32 → 42.41 (band 0.56), `R21f.eff.CU` p5 42.30 → 39.12 (band 1.89). These are real, not dice (the base seeds agree to 0.3): the hooks' break changes on FC, SL and FS change which batters whiff and chase most against moving pitches, and the CPU's pitch values (`moveExpect` with `spinType`) shift the pitch mix, which moves the weakest curveballs' effectiveness. I didn't trace each further; none has an MLB verdict.
+- Verdicts that flipped miss → pass: `B1.json gb`, `L1.raw_power.speedCost.la_sd`, `L1.movement.hb_SI`, `R21f.eff_link.FC_h`, `R21f.eff_link.CU_v`, `R21f.eff_link.CU_h`, and the three hanger rows.
+- Verdicts that flipped pass → miss, each inside its noise band (the value moved less than its band; the verdict sat at MLB's edge): `G-SQ residual` 0.427 → 0.366 (band 0.49; base seeds 0.36–0.43); `L1.raw_power.effort.ev` 0.639 → 0.647 (band 0.119); `X3 FF_popup_gap` 2.97 → 1.72 (band 2.26); `R21f.eff_link.FS_v` 0.138 → 0.146 (band 0.147; FS's hook no longer reads the scatter, so a small move here is expected).
+- `gametest` checksum `893d326b` → `405e6d40`.
+- Ledger: `total|count` −0.026, `total|conversion` +0.020 (under the cap, not flagged).
+
+### Tests changed
+- `tools/tests/scatter.test.js`, "the scatter moves outcomes…": the test now sets `MOVE.scType = {}` while it runs (and restores it), so it checks R2.1f's mechanism at full weight. **Before:** with SL at 0.13 it failed (hanging tenth 0.351 against sharp 0.349; it needs hanging > sharp + 0.03), because this packet deliberately shrinks SL's hook read of the scatter. **After:** passes. The base code passes it unchanged. Nothing was widened: the 0.03 margin and the sample stay as they were; the test now isolates the mechanism it was written for.
+- Added `tools/tests/hooks-type.test.js` (3 tests): the weights left out reproduce the old hook (to 1e-12); `scType` SL between 0 and 0.5 and FS 0, the hook reads w × scatter, FS hooks don't vary throw to throw while the ball still scatters; `spinType` FC / FS land within 0.15 of +0.62 / −0.37 in a z, a high-Spin cutter moves more than a low one, and `spinExtra`'s formula.
+
+### Claude's defaults (also in `docs/overhaul/defaults.md`)
+- The three above, plus: SL 0.13 from the three-seed fit (0.19 read 0.43); `spinQ` unchanged; the scatter test pinned rather than its margin changed; the season-time gate not judged on this machine (base 129 s here); rebased onto `9ca2bb1` so the ledger gate runs against the current base.
+
+### Tools (`tools/lib/audit/r23s3/`)
+`tweak.js` (a B3_TWEAK reading `R23S3_SC` / `R23S3_SPIN` like `SL:0.2,FS:0`), `fit.sh` (pitchladder seeds per point), `hangtab.js` (the hanger table), `spin.js` (s1's, with `spinType` and the target), `rule.js` (the pre-set rule). Outputs in `out/` (the hanger runs, `spin.json`, `after.json`, `rule.json`).
+
+**Hand-off:** R2.3s3 is done on `claude/r23s3-hooks` (ships `MOVE.scType` and `MOVE.spinType`; nothing merged). For the architect: review, re-time `seasontest` seeds 1–3 on your container (this machine reads the base at 129 s), run the browser checks, merge, and re-pin the drift base on the merged head with `driftcheck.js ledger` (ruling 3 of 255). Open beside it: FS's hanger row sits at +0.16 against MLB's −0.21 (inside the interval, at the weight's floor), and CU's row went up 0.46 (within noise, worth a look after the re-pin).

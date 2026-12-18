@@ -16,3 +16,10 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | Whiffs that barely depend on location: logged for a later pitch-location pass | a packet now | state 251 | |
 | Dec 18 | C | Game Calling for old saves drawn from the player's id | a flat 50 | 6.4 #6 | |
 | Dec 18 | C | The slice's form: cos (`sliceLift` 0.0226, `slicePow` 2.43) | the linear form with a cutoff | state 250 | |
+| Dec 18 | S | `MOVE.spinType` scales Spin's on-line effect at the type's norm (a fixed size a type); the release-dependent part stays | a weight on the pitcher's own break, or an inches-per-z key a type | state 252 | |
+| Dec 18 | S | FS's `scType` at 0, the floor (its hanger row +0.16, inside MLB's interval) | a negative weight | state 252 | |
+| Dec 18 | S | `spinType` also enters `moveExpect` (the CPU's pitch values) and the thrown break | the hook alone | state 252 | |
+| Dec 18 | C | SL's `scType` 0.13 from a three-seed fit (0.35 against MLB 0.33; 0.19 read 0.43) | 0.19 | state 252 | |
+| Dec 18 | C | `spinQ` (Mastery's variance split) unchanged by `spinType` | refit it | state 252 | |
+| Dec 18 | C | The scatter test runs with `MOVE.scType` empty (R2.1f's mechanism at full weight) | lower its 0.03 margin | state 252 | |
+| Dec 18 | C | The season-time gate not judged on the Duet machine (base reads 129 s there); `--skip-time` | read 99–126 s against 90 | state 252 | |
