@@ -3074,3 +3074,99 @@ R2.3n1 is done on `claude/r23n1-fielding` (not merged). Nothing shipped; three o
   4. **Gate 1 read per pitch:** the unread share grows with how far this pitch's break strays from the pitcher's usual for its type, fitted to MLB's −0.13 mph and +0.35 whiff points an inch. `deception` is deleted.
 - **Order:** j3a builds all four behind keys that are off (checksum unchanged), fits each to its target, and ships nothing. j3b ships j3a's point with the slice's cos form, `attack` for the mean LA and `PIT.soft` by d3's carry-over, on top of s2, under d5's rule and the ledger. Cloud, Opus medium.
 - **The tunnel** (j1's (b)): in MLB it moves the chase (−1.36 points an inch), not the contact. k2's tunnel term acts on the chase decision only (`look`), not on the contact.
+
+## 259. R2.3j3a: the depth link and Gate 1's read, built off and fitted (Dec 18, 2026; branch `claude/r23j3a-depth` from `claude/optimistic-rubin-5osy34` at `d6e1b22`; a cloud packet session, Opus medium; ships nothing)
+**Defaults that shape scope** (Claude's defaults; each changes what j3b gets):
+- **`deception` is not deleted here.** Deleting `PIT.deception` changes two tests (`ratings.test.js` NEUTRAL_PIT, `pitch.test.js` 294), and a packet that ships nothing shouldn't touch them. It's pinned at 1 (its off value), and j3b deletes it, as its line in 6.3 says.
+- **`lateLoss` is a tune setting, not a switch inside `depthLoss`.** The fitted point sets it to 0 (the plan's text), and the fit is reported at both 0 and 0.47.
+- **The direction fit runs to the best fifths, not to a fixed point.** The plan's order (curve, then `sprayLA` alone for 35 %) repeated keeps moving `sprayLA` down. I stopped at the round where the fifths' fit was best (J 14.6), below.
+- **Fit and targets on fly balls (25–50°) by MLB's depth fifths.** These are j1's (c) numbers, like with like. Engine balls are binned by MLB's fixed fifth edges, not the engine's own fifths.
+- **The candidate holds were probed once each at the final point** (`offLoss` 0.14 and `collision` 0.30). They are reported, not used.
+
+**Result: the four mechanisms are built in `js/core/pitch.js`, each off while its key is absent. With all keys absent the engine is identical: `gametest.js 1000 7` checksum 893d326b, all checks passed.** At the fitted point the depth link lands MLB's shape: direction and exit speed by depth, the opposite fly balls' quality, the per-pitch whiff slope, the overall opposite share and the mean LA. **But runs fall to 2.57 and HR to 0.48 a team-game with no hold, and neither candidate lever can hold them cleanly.** Lift's worth doesn't come back (slope 0.0, paired worth −0.45 / −0.06). The level is the architect's call (stop rule 3's spirit).
+
+**The mechanism** (`pitch.js`; keys only through `B3_TWEAK`, none in `tune.js`):
+1. `SWING.depthMap { tm[21], depth[21] }`: the *when* error (ms) maps to contact depth (in) through straight lines between quantiles, flat past the ends (`depthOf`). The contact carries `depth` only when the table is on.
+2. `SWING.depthPull { at[6], deg[6] }`: with the table on, it replaces `sprayPerMs × tm` in the pull formula (degrees toward the opposite field).
+3. `SWING.depthLoss { at[6], mul[6] }`: a multiplier on exit speed inside `evOf`, beside `timeLoss` (fouls' counted exit speed too).
+4. `PITCH.devRead`: `readChance` multiplies the unread share by `1 + devRead × dev`, where `dev` is this throw's scatter draw in inches (`hypot(sc.v, sc.h)`; 0 when the pitcher has no scatter).
+
+**The fit (in the plan's order):**
+- **(1) The table** (`out/depthmap.json`): the engine's balls-in-play timing quantiles (seeds 1–3, the base; −76 … 78 ms) against MLB's depth quantiles (2024–26, 351,902 balls in play with depth; 71.6 … −5.0 in), late = deep.
+- **(2) `depthPull`** at knots −1.73 / 25.62 / 29.3 / 32.78 / 37.1 / 67.59 (MLB's fly-ball depth fifths' edges): **75.69 / 32.61 / 4.39 / −0.99 / −29.36 / −86.96°**.
+  - Fitted offline (`fit.js`: each ball replayed in place) with knots held within ±90°.
+  - Round by round: J (squared gaps, points) 110 → 56 → 36 → 24 → 19 → 15.2 → **14.6** → 15.1 → 15.7 → 17.5, with `sprayLA` at that round 2.25 → … → 1.53 → 1.48 → 1.43.
+  - I took the round with the lowest J (Claude's default, above).
+- **`sprayLA` for 35.1 % with that curve: 1.475.**
+- **(3) `depthLoss`** (`lateLoss` 0): **1.1297 / 0.8984 / 0.9574 / 0.947 / 1.0384 / 1** (`lateLoss` 0.47: 1.1761 / 0.9002 / 0.957 / 0.9474 / 1.0383 / 1).
+  - Offline, every fifth's exit speed lands on MLB's to 0.1 mph, and the opposite fly balls' 100+ share is 8.0 %.
+  - The deepest knot sits above 1. Few balls reach it (the table's deep end), and it offsets the steep fall to 0.898 at 25.6 in.
+- **(4) `devRead`:** the whiff slope (an inch) is −0.38 / −0.05 / +0.27 / **+0.33** at 0 / 0.1 / 0.3 / **0.35**, so **0.35** (MLB +0.35).
+  - **The exit-speed slope doesn't move** (+0.01 to +0.03 at every value, MLB −0.13). That target is out of this knob's reach.
+- **Then `sprayLA` × `attack`** on a 2 × 2 grid (0.9 / 0.4 × 11.5 / 10.5), interpolated: **`sprayLA` 0.67, `attack` 10.7 (point F).**
+
+| (3 seasons, seeds 1–3) | base | A: 1–3 | B: A + `devRead` | **F: B + `sprayLA` 0.67, `attack` 10.7** | MLB / gate |
+|---|---|---|---|---|---|
+| runs · HR a team-game | 4.444 · 1.178 | 3.153 · 0.663 | 2.767 · 0.608 | **2.570 · 0.484** | 4.3–4.6 · 1.07–1.21 |
+| mean LA | 14.54 | 16.25 | 15.80 | **13.62** | 13.4 ± 0.7 |
+| fly balls opposite · pulled | 43.3 · 19.8 % | 40.6 · 23.9 | 40.4 · 24.2 | **35.3 · 28.6** | 35.1 · 28.5 |
+| opposite fly balls: HR (95+) · 100+ | 17.8 (43.6) · 20.5 % | 7.4 (32.7) · 7.7 | 7.3 (32.9) · 7.3 | **5.9 (33.3) · 5.5** | 5.0 ± 2.5 (19.3) · 8.0 |
+| opposite by depth fifth, deep → front | 58.5 · 46.3 · 42.0 · 37.6 · 29.5 (mapped) | 73.4 · 52.9 · 37.7 · 24.8 · 10.4 | 73.6 · 52.1 · 37.5 · 24.6 · 10.1 | **69.7 · 42.6 · 23.7 · 11.4 · 2.8** | 77.0 · 50.9 · 30.2 · 13.5 · 4.9 |
+| pulled by fifth | 8.1 · 15.8 · 19.9 · 24.2 · 32.6 | 2.5 · 10.5 · 19.9 · 33.0 · 54.5 | | **2.6 · 13.4 · 27.4 · 48.1 · 73.9** | 2.9 · 9.6 · 21.0 · 39.8 · 68.4 |
+| fly-ball EV by fifth | 89.8 · 95.1 · 95.6 · 94.2 · 88.1 | 84.2 · 88.2 · 90.1 · 92.0 · 89.3 | 83.9 · 88.2 · 90.0 · 91.9 · 88.5 | **82.6 · 86.6 · 88.6 · 90.6 · 87.5** | 85.0 · 88.6 · 91.1 · 93.3 · 90.9 |
+| fly balls' share by fifth | 26 · 17 · 15 · 19 · 23 % | 24 · 18 · 17 · 21 · 20 | | 29 · 19 · 17 · 19 · 16 | 20 each |
+| per pitch, an inch: EV · whiff · chase | +0.02 · −0.38 · −0.15 | +0.02 · −0.39 · −0.16 | +0.04 · +0.35 · +0.58 | **+0.03 · +0.31 · +0.65** | −0.13 · +0.35 · −0.12 |
+| Lift: slope (runs / 600 PA / SD) · peak bin | 0.3 · 15–18 | −1.7 | −0.2 | **0.0 · 12–15** | 1.9 ± 1.0 · 18–21 |
+| paired Lift worth, seeds 1 / 2 | 0.77 / −0.16 (d4b) | | | **−0.45 / −0.06** | 3.79 [1.86–5.81] |
+
+- The base column's by-fifth rows are the engine today, binned by the mapped depth (offline). Engine depth today has no meaning by itself (j1).
+- **K % 24.9 → 29.1** (MLB 22.3; `ktype.js`). Whiffs a swing at F against base [MLB]: FF 23.4 / 23.3 [21.8], SI 24.1 / 22.1 [13.6], FC 27.7 / 26.0 [22.8], SL 40.2 / 33.3 [32.7], CU 41.5 / 33.8 [31.6], CH 38.8 / 32.2 [31.0], FS 41.6 / 33.0 [34.4]. The depth link alone (A) moves K by +0.8; `devRead` moves the rest.
+- **The ledger at F** (`out/pts/F.ledger.txt`; runs a team-game against MLB, base → F):
+  - fly balls +0.05 → **−0.76**; strikeouts −0.36 → **−0.58**; liners +0.34 → −0.31; pop-ups −0.25 → −0.26; grounders +0.18 → +0.06; walks +0.11 → −0.10.
+  - Contact: 95+ mph fly balls 2.37 → **1.12 a team-game** [2.45] (count −0.54); liners 5.83 → 4.58 [5.62]; hard grounders 5.75 → 4.21 [5.75]; soft grounders 5.69 → 6.65 [5.35]. Total count +0.10 → −1.05.
+
+**Why the runs fall (read from A, B, F):**
+- (a) **`depthLoss` softens every ball, not only fly balls.** It was fitted on fly balls, but it acts on every contact, so hard grounders and liners lose speed too (A: −1.29 runs).
+- (b) **It was fitted on the base engine's fly balls.** At F, `devRead`'s extra misreads and the lower `sprayLA` and `attack` leave every fifth 2.4–3.4 mph under MLB's (offline it was within 0.1).
+- (c) **`devRead` raises the league's unread share, not only its slope** (B: −0.39 runs, K +3 points). It multiplies the unread share by 1 + 0.35 × (scatter, about 1–3 in), so on average 1.4–2×, and breaking balls are read much less (SL whiffs 33 → 40 %). Its chase slope goes the wrong way: +0.65 against MLB's −0.12, because an unread pitch is chased more (`look`).
+
+**The holds each candidate lever would need** (one probe each at F, straight lines; reported, not used):
+- **`offLoss`** 0.34 → 0.14: runs 2.570 → 2.985 (2.1 runs a unit). Reaching 4.40 needs `offLoss` about −0.54, **below 0, so out of reach.** The probe's opposite 100+ share is 9.0 % and HR 0.65.
+- **`collision`** (the squared-up lever, d1's) 0.2277 → 0.30: runs 5.41, HR **1.92**. 4.40 needs about **0.274**, with HR about **1.41 (past 1.21)**. The curve is convex, so this is rough. The opposite fly balls' HR rate goes to 27 % at 0.30.
+- **Neither holds the runs inside the HR gate.** That fits the read above: the level has to come back where it was lost (the exit-speed level and the misread level), not through a general lever.
+
+**Proposed values (not shipped; for the architect and j3b):**
+- `SWING.depthMap` = `out/depthmap.json`.
+- `SWING.depthPull` = { at: −1.73, 25.62, 29.3, 32.78, 37.1, 67.59; deg: 75.69, 32.61, 4.39, −0.99, −29.36, −86.96 }.
+- `SWING.depthLoss` = { same at; mul: 1.1297, 0.8984, 0.9574, 0.947, 1.0384, 1 }, with `lateLoss` 0.
+- `PITCH.devRead` 0.35. `sprayLA` 0.67, `attack` 10.7.
+- **Two forms, named, not chosen** (each would be the architect's choice of mechanism):
+  - (i) `depthLoss` normalized to keep the league's mean exit speed: a shape, not a level. Or apply it to balls in the air only.
+  - (ii) `devRead` centred on the pitcher's mean scatter (`1 + devRead × (dev − E[dev])`), so it moves the slope and not the read's level.
+  - Both target the two level losses above, and neither needs a new lever.
+
+**A finding about j1's tools:** j1's `point.js` (and mine at first) matched the swing's terms to cache rows by order only. In 3 seasons, **77,641** terms belong to air balls that land foul, so every later row in a game is shifted. j1's term split (244, "which term sent the opposite fly balls": `sprayLA × lift` 72.5 %) was read on misaligned rows and should be re-read. j1's other tables (perpitch, flydir, the grid) read the cache alone and aren't affected. Mine now match by the contact's exit speed and angle (`point.js`).
+
+- **Tools** (`tools/lib/audit/r23j3a/`; outputs in `out/`):
+  - `tweak.js` (B3_TWEAK; B3_J3A = settings JSON; in-memory terms patch)
+  - `point.js` (3 seasons + terms, matched by contact)
+  - `depthtab.js` (depth quantiles and fly balls by depth fifth, either cache)
+  - `fit.js` (`map`, `pull`, `iterate`, `loss`: the offline fits)
+  - `ktype.js` (K and whiffs by type)
+  - `run.sh` (a point and every measure), `lift.sh` (the paired Lift worth)
+  - Settings in `out/set/`, points in `out/pts/`. Cache v2 downloaded per the runbook (2,141,219 rows, hashes ok). The base reproduces j1 / d4b (opposite 43.3 % with 17.8 % HR).
+- **Gates:**
+  - `node tools/test.js`: **all tests passed (290)**.
+  - `node tools/gametest.js 1000 7`: **checksum 893d326b**, all checks passed.
+  - With every key absent the engine is identical (the checksum), so `seasontest.js`, the ladders and the drift guard weren't re-run (nothing ships).
+  - The browser checks are the architect's.
+- **Tests changed:** none loosened. **Two added** (`pitch.test.js`):
+  - the depth link (no `depth` without the keys; the table's mapping; deep goes the other way and softer);
+  - Gate 1 per pitch (no change without scatter; more unread with it).
+- **Decisions (Claude's defaults):** the five scope defaults above; `dev` as the scatter draw's size; knots bounded ±90°; Nelder-Mead from 2–3 starts; the objectives (squared share gaps in points; squared EV gaps in mph plus the 100+ gap in points); the 2 × 2 grid with linear interpolation; one probe per hold; the engine caches deleted after each point.
+- **Hand-off:** `claude/r23j3a-depth` is pushed; nothing is merged. The architect reviews. Open items:
+  1. **The shape lands, the level doesn't.** Runs 2.57 and HR 0.48 at F with no hold. `offLoss` can't hold it, and `collision` holds it only at HR about 1.41.
+  2. The two level losses and the forms that would avoid them: (i) `depthLoss` as a shape or air-only; (ii) `devRead` centred.
+  3. `devRead` can't reach MLB's exit-speed slope (−0.13), and it turns the chase slope the wrong way.
+  4. The engine's fly balls lean deep (29 % in MLB's deepest fifth at F, against 20 %): the launch angle doesn't follow depth as MLB's does.
+  5. j1's term split (244) needs a re-read on aligned rows.
