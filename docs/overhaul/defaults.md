@@ -16,3 +16,7 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | Whiffs that barely depend on location: logged for a later pitch-location pass | a packet now | state 251 | |
 | Dec 18 | C | Game Calling for old saves drawn from the player's id | a flat 50 | 6.4 #6 | |
 | Dec 18 | C | The slice's form: cos (`sliceLift` 0.0226, `slicePow` 2.43) | the linear form with a cutoff | state 250 | |
+| Dec 18 | S | s2 (strikeouts and fielding) runs before j3 (Lift), with an interim runs band of 4.3–4.7, and the runs are read as one after j3 | j3 first with a hold that s2 then undoes | state 256 | |
+| Dec 18 | S | n1's off hooks stay in `ball.js`; `grassOn` and `ldLean` ship in s2, `leadMargin` stays off | revert the hooks | state 256 | |
+| Dec 18 | S | The center tappers, runners on grounders and liners falling in are logged for a later fielding pass | packets now | state 256 | |
+| Dec 18 | C | `total.gap` flagged alone with the runs inside their band is read as dice (still named) | a code exemption | state 255 | |
