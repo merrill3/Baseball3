@@ -324,16 +324,19 @@
     g.pitch = null;
     const steal = g.steal;
     g.steal = null;
+    // The plate appearance goes on after this pitch (R2.3r3: only then can a balk or pickoff throw come before the next one).
+    const open = out.r === 'F' || (out.r === 'B' && g.balls < 3) || ((out.r === 'C' || out.r === 'S') && g.strikes < 2);
     switch (out.r) {
       case 'B': // ball
         g.balls++;
-        if (g.balls === 4) walk(g, steal, p); else runSteal(g, steal, p);
+        if (g.balls === 4) walk(g, steal, p);
+        else if (!wildPitch(g, p)) runSteal(g, steal, p); // a wild pitch or passed ball moves the runners instead (R2.3r3)
         break;
       case 'C': // called strike
       case 'S': // swinging strike
         g.strikes++;
-        if (g.strikes === 3) strikeout(g); // no dropped third strike (Claude's default)
-        runSteal(g, steal, p);
+        if (g.strikes === 3) { if (!droppedThird(g, p)) { strikeout(g); runSteal(g, steal, p); } } // R2.3r3: strike three in the dirt
+        else if (!wildPitch(g, p)) runSteal(g, steal, p);
         break;
       case 'F': // foul: runners go back
         if (g.strikes < 2) g.strikes++;
@@ -347,6 +350,76 @@
       default:
         fail('the pitch result must be B, C, S, F, X or H, not ' + out.r);
     }
+    if (open) betweenPitches(g);
+  }
+
+  // ---- Wild pitches, passed balls, balks, pickoff-throw errors, the dropped third strike (R2.3r3; B3.tune.WP) ----
+
+  function wpCell(p) {
+    const W = B3.tune.WP;
+    if (Math.abs(p.x) <= 1 && p.z >= 1.5 && p.z <= 3.5) return null; // the core: a pitch the catcher always holds
+    const d = p.z - W.szBot, w = Math.abs(p.x) - B3.data.ZONE.halfWidth;
+    let row = 0, col = 0;
+    while (row < W.depth.length && d >= W.depth[row]) row++;
+    while (col < W.wide.length && w >= W.wide[col]) col++;
+    return [row, col];
+  }
+
+  function anyOn(g) { return !!(g.bases[0] || g.bases[1] || g.bases[2]); }
+
+  // Every runner moves up one base, the runner on third scores. unearned: the runs are unearned (a passed ball, an error).
+  function moveAll(g, ev, unearned) {
+    const b = g.bases, sc = { sc: [] };
+    ev.bs = b.map((r) => (r ? r.id : null));
+    if (b[2]) scoreRun(g, sc, b[2], unearned);
+    b[2] = b[1]; b[1] = b[0]; b[0] = null;
+    ev.to = b.map((r) => (r ? r.id : null));
+    ev.sc = sc.sc;
+    emit(g, ev);
+  }
+
+  // After a ball or a strike that doesn't end the plate appearance: a wild pitch or a passed ball, by where the pitch went.
+  function wildPitch(g, p) {
+    const W = B3.tune.WP;
+    if (!W || !W.scale || !anyOn(g) || g.outs >= 3) return false;
+    const cell = wpCell(p);
+    if (!cell) return false;
+    const chance = W.grid[cell[0]][cell[1]] * W.scale;
+    if (!chance || !g.rng.chance(chance)) return false;
+    const f = fld(g), pb = g.rng.chance(W.pbShare);
+    moveAll(g, pb ? { e: 'pb', p: f.pitcher, c: f.byPos.C } : { e: 'wp', p: f.pitcher }, pb);
+    return true;
+  }
+
+  // Between pitches of a plate appearance with runners on: a balk (earned) or a pickoff throw that gets away (E-1, unearned).
+  function betweenPitches(g) {
+    const W = B3.tune.WP;
+    if (!W || !W.bk || !anyOn(g) || g.outs >= 3 || g.walkoff || g.over || g.pending) return;
+    if (!g.rng.chance(W.bk)) return;
+    const f = fld(g), balk = g.rng.chance(W.bkShare);
+    moveAll(g, { e: balk ? 'bk' : 'poe', p: f.pitcher }, !balk);
+  }
+
+  // Strike three in the dirt with first open or two out: it gets by the catcher and the batter takes first (forced runners
+  // move up). A strikeout for the pitcher and the batter, no out. Claude's default: the dirt is the grid's two lowest rows.
+  function droppedThird(g, p) {
+    const W = B3.tune.WP;
+    if (!W || !W.k3 || (g.bases[0] && g.outs < 2)) return false;
+    if (p.z - W.szBot >= W.depth[1]) return false;
+    if (!g.rng.chance(W.k3)) return false;
+    const pa = newPA(g, 'K');
+    pa.k3 = 1;
+    const b = g.bases;
+    if (b[0]) {
+      if (b[1]) {
+        if (b[2]) scoreRun(g, pa, b[2]);
+        b[2] = b[1];
+      }
+      b[1] = b[0];
+    }
+    b[0] = { id: pa.b, resp: pa.p, earned: true };
+    finishPA(g, pa);
+    return true;
   }
 
   function newPA(g, res) {

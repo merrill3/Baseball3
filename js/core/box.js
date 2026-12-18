@@ -17,7 +17,7 @@
   const HIT = { '1B': 1, '2B': 2, '3B': 3, HR: 4 };
   const OUT_IN_PLAY = { GO: 1, FO: 1, LO: 1, PO: 1 };
   const BAT_KEYS = ['PA', 'AB', 'R', 'H', '2B', '3B', 'HR', 'RBI', 'BB', 'HBP', 'K', 'SB', 'CS', 'SF', 'GIDP', 'FC', 'ROE', 'OUT'];
-  const PIT_KEYS = ['outs', 'BF', 'P', 'S', 'H', 'R', 'ER', 'BB', 'HBP', 'K', 'HR'];
+  const PIT_KEYS = ['outs', 'BF', 'P', 'S', 'H', 'R', 'ER', 'BB', 'HBP', 'K', 'HR', 'WP', 'BK']; // WP, BK: R2.3r3
 
   function ip(outs) { return Math.floor(outs / 3) + '.' + (outs % 3); }
 
@@ -81,6 +81,18 @@
         }
         case 'sb': bat[e.r].SB++; break;
         case 'cs': bat[e.r].CS++; pit[e.p].outs++; break;
+        // R2.3r3: a wild pitch, passed ball, balk or pickoff throw that gets away; every runner took a base. A pickoff throw's
+        // error is the pitcher's (E-1); the passed ball is the catcher's (his fielding line).
+        case 'wp': case 'pb': case 'bk': case 'poe':
+          if (e.e === 'wp') pit[e.p].WP++;
+          if (e.e === 'bk') pit[e.p].BK++;
+          if (e.e === 'poe') { def.E++; def.errors.push(e.p); }
+          for (const s of e.sc) {
+            bat[s.r].R++; off.R++;
+            pit[s.p].R++;
+            if (s.er) pit[s.p].ER++;
+          }
+          break;
         case 'half': line[e.h][e.i - 1] = e.runs; off.LOB += e.lob; break;
         default: break; // placed, sub, adv, end
       }
@@ -111,12 +123,13 @@
   // ---- Fielding (Session 38) ----
   // A line for each fielder (lineup players but the DH, and each pitcher): outs he was in the field for, putouts, assists,
   // errors. Credits come from each ball in play's pa.po and pa.a (B3.game, from the play script); a strikeout is the
-  // catcher's putout; caught stealing is the catcher's assist and the putout of the cover man (B3.ball's: second base
+  // catcher's putout (not one that got by him: R2.3r3); a passed ball is the catcher's PB and a pickoff throw that gets away the
+  // pitcher's error; caught stealing is the catcher's assist and the putout of the cover man (B3.ball's: second base
   // SS, third base 3B, home the pitcher); a pitcher's credits go to the one on the mound.
   const CS_COVER = { 1: 'SS', 2: '3B', 3: 'P' }; // by the base the runner left
   function fielding(g, side, box) {
     const t = g.teams[side], rows = {}, list = [];
-    const row = (id, pos) => { if (!rows[id]) { rows[id] = { id: id, pos: pos, outs: 0, PO: 0, A: 0, E: 0 }; list.push(rows[id]); } return rows[id]; };
+    const row = (id, pos) => { if (!rows[id]) { rows[id] = { id: id, pos: pos, outs: 0, PO: 0, A: 0, E: 0, PB: 0 }; list.push(rows[id]); } return rows[id]; };
     for (const id of t.lineup) if (t.pos[id] !== 'DH') row(id, t.pos[id]);
     for (const p of box.pitching) row(p.id, 'P').outs = p.outs;
     let total = 0;
@@ -128,7 +141,7 @@
       if (e.e === 'sub' && e.side === side) { cur = e.in; continue; }
       if (e.h === side) continue; // his team batting
       if (e.e === 'pa') {
-        if (e.res === 'K') rows[who('C')].PO++;
+        if (e.res === 'K' && !e.k3) rows[who('C')].PO++;
         if (e.po) for (const pos of e.po) rows[who(pos)].PO++;
         if (e.a) for (const pos of e.a) rows[who(pos)].A++;
         if (e.res === 'E') rows[who(e.fl)].E++;
@@ -136,7 +149,8 @@
       } else if (e.e === 'cs') {
         rows[who('C')].A++;
         rows[who(CS_COVER[e.from])].PO++;
-      }
+      } else if (e.e === 'pb') rows[who('C')].PB++;
+      else if (e.e === 'poe') rows[who('P')].E++;
     }
     return list;
   }
@@ -185,6 +199,15 @@
           bases = e.bs.slice();
           break;
         }
+        case 'wp': case 'pb': case 'bk': case 'poe': // R2.3r3: runs and bases from between pitches
+          for (const r of e.sc) {
+            score[e.h]++;
+            const d = score[e.h] - score[1 - e.h];
+            if (d === 1) take[e.h] = { rec: cur[e.h], charged: r.p };
+            if (d === 0) { const en = entry[cur[1 - e.h]]; if (en && en.sit && !en.blown) { en.blown = true; out.BS.push(cur[1 - e.h]); } }
+          }
+          bases = e.to.slice();
+          break;
         case 'sb': bases[e.from] = bases[e.from - 1]; bases[e.from - 1] = null; break;
         case 'cs': outs[e.p] = (outs[e.p] || 0) + 1; bases[e.from - 1] = null; break;
         case 'adv': bases[e.to - 1] = bases[e.from - 1]; bases[e.from - 1] = null; break;
@@ -287,6 +310,15 @@
       for (const p of t.pitching) {
         out.push(nameCell(p.name, LABEL_W) + pad(p.IP, 5) + ['H', 'R', 'ER', 'BB', 'K', 'HR'].map((k) => pad(p[k], 4)).join('') + pad(p.P + '-' + p.S, 7));
       }
+      // R2.3r3: wild pitches and balks by the pitchers, passed balls by the catcher; a line only when there are any.
+      const notes = [];
+      for (const k of ['WP', 'BK']) {
+        const who = t.pitching.filter((p) => p[k]).map((p) => p.name + (p[k] > 1 ? ' ' + p[k] : ''));
+        if (who.length) notes.push(k + ': ' + who.join(', '));
+      }
+      const pbs = (t.fielding || []).filter((f) => f.PB).map((f) => name(g, f.id) + (f.PB > 1 ? ' ' + f.PB : ''));
+      if (pbs.length) notes.push('PB: ' + pbs.join(', '));
+      if (notes.length) out.push(notes.join('. ') + '.');
     }
     return out.join('\n');
   }
@@ -320,7 +352,10 @@
       case 'HR': s = 'homers to ' + dir + (e.sc.length === 4 ? ' (grand slam)' : ''); break;
       case 'BB': s = 'walks'; break;
       case 'HBP': s = 'is hit by a pitch'; break;
-      case 'K': s = 'strikes out ' + (lastPitch && lastPitch.r === 'C' ? 'looking' : 'swinging'); break;
+      case 'K':
+        s = 'strikes out ' + (lastPitch && lastPitch.r === 'C' ? 'looking' : 'swinging');
+        if (e.k3) s += '. Strike three gets by the catcher; ' + who + ' reaches first'; // R2.3r3
+        break;
       case 'GO': s = 'grounds out to ' + pos; break;
       case 'FO': case 'LO': case 'PO':
         s = e.out >= 2 ? multiPlay(e, CAUGHT_VERB[e.res], pos) : CAUGHT_VERB[e.res] + ' out to ' + pos;
@@ -343,6 +378,14 @@
     if (runners.length) line += ' ' + list(runners.map((x) => name(g, x.r))) + (runners.length > 1 ? ' score.' : ' scores.');
     if (e.rbi && e.res !== 'HR') line += ' (' + e.rbi + ' RBI)';
     return line;
+  }
+
+  // R2.3r3: what happened between pitches, and where each runner went (Claude's default wording; no pronouns).
+  const MOVE = { wp: 'Wild pitch', pb: 'Passed ball', bk: 'Balk', poe: 'Pickoff throw gets away' };
+  function moveText(g, e) {
+    const went = [];
+    for (let k = 2; k >= 0; k--) if (e.bs[k]) went.push(name(g, e.bs[k]) + (k === 2 ? ' scores' : ' to ' + BASE[k + 2]));
+    return MOVE[e.e] + '; ' + list(went) + '.';
   }
 
   function plays(g) {
@@ -371,6 +414,10 @@
         case 'sb': out.push('  ' + name(g, e.r) + ' steals ' + BASE[e.from + 1] + '.'); break;
         case 'cs': out.push('  ' + name(g, e.r) + ' is caught stealing ' + BASE[e.from + 1] + '.'); break;
         case 'adv': out.push('  ' + name(g, e.r) + ' takes ' + BASE[e.to] + ' on the throw.'); break;
+        case 'wp': case 'pb': case 'bk': case 'poe':
+          score[e.h] += e.sc.length;
+          out.push('  ' + moveText(g, e) + (e.sc.length ? ' ' + T[0].code + ' ' + score[0] + ', ' + T[1].code + ' ' + score[1] + '.' : ''));
+          break;
         case 'half':
           out.push('  ' + e.runs + (e.runs === 1 ? ' run' : ' runs') + ', ' + e.lob + ' left on base.');
           break;

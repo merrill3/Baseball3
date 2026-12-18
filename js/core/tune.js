@@ -1131,6 +1131,34 @@
     advIn: 0.5         // R2.3r2: the same on a force play's relay, as a share of adv (named, not fitted)
   };
 
+  // R2.3r3 (phase2-r23.md 6.3 item 1j): wild pitches, passed balls, balks, pickoff-throw errors and the dropped third strike.
+  // After a pitch with a runner on that isn't put in play and doesn't end the plate appearance (a ball, a called or swinging
+  // strike), a wild pitch or passed ball has chance grid(depth, wide) x scale, league-wide. The grid is r1's MLB excess
+  // advance per pitch with runners on (state.md 290, tools/lib/audit/r23r1/out/r23r1.json grid_noncore, 2024-26 pooled,
+  // negatives clipped to 0), by depth below the zone's bottom as the statcast export reads it (szBot) and distance wide of
+  // the plate (|x| - 0.83); the core (|x| <= 1, 1.5 <= z <= 3.5) has none. Every runner moves one base. pbShare of them are
+  // passed balls (unearned runs), the rest wild pitches. After any pitch that leaves the plate appearance open, with runners
+  // on, a balk or pickoff-throw error (every runner one base) has chance bk; bkShare of them are balks (earned), the rest
+  // pickoff-throw errors (E-1, unearned). Strike three in the dirt (the grid's two lowest rows) with first open or two out
+  // gets by the catcher with chance k3, and the batter takes first. No draws while a chance is 0, so old seeds replay.
+  const WP = {
+    scale: 0,          // x the grid: fitted on seeds 1-2 to B-Ref's WP + PB, 0.34 a team-game
+    pbShare: 0.15,     // passed balls' share of WP + PB (B-Ref 2024-26; named, not fitted)
+    bk: 0,             // balks + pickoff-throw errors, per pitch with runners on: fitted on seeds 1-2 to 0.07 a team-game
+    bkShare: 0.52,     // balks' share of that (B-Ref 2024-26: 535 balks in 14,576 team-games = 0.0367; measured, named)
+    k3: 0,             // strike three in the dirt that gets by: fitted on seeds 1-2 to 0.010 a team-game
+    szBot: 1.7208,     // the zone's bottom as the export writes sz_bot (ZONE.bottom + the ball's radius), feet
+    depth: [-1.5, -1, -0.5, 0],          // row edges: depth (z - szBot) under -1.5, -1.5..-1, -1..-0.5, -0.5..0, 0 and up
+    wide: [0, 0.5, 1, 1.5],              // column edges: |x| - 0.83 under 0 (over the plate), 0-0.5, 0.5-1, 1-1.5, 1.5 and up
+    grid: [
+      [0.11692, 0.13666, 0.16726, 0.22300, 0.31381],
+      [0.02658, 0.03769, 0.05384, 0.07034, 0.13998],
+      [0.00095, 0.00552, 0.01987, 0.05338, 0.12841],
+      [0, 0, 0.00400, 0.02354, 0.08484],
+      [0.00328, 0.00211, 0.00502, 0.02010, 0.09042]
+    ]
+  };
+
   // Steals: the runner against the pitcher's delivery, the pitch's flight and the catcher's throw.
   const STEAL = {
     delivery: 1.05,    // seconds from the pitcher's first move to release (from the stretch)
@@ -1357,7 +1385,7 @@
   }
 
   B3.tune = {
-    BAT: BAT, PIT: PIT, STAMINA: STAMINA, FLD: FLD, POS: POS, RUN: RUN, BALL: BALL, ERR: ERR, STEAL: STEAL,
+    BAT: BAT, PIT: PIT, STAMINA: STAMINA, FLD: FLD, POS: POS, RUN: RUN, BALL: BALL, ERR: ERR, WP: WP, STEAL: STEAL,
     PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, moveHook: moveHook, spinW: spinW, spinExtra: spinExtra, moveOwn: moveOwn, moveExpect: moveExpect, airBreak: airBreak, effOf: effOf, effBreak: effBreak, scatterOf: scatterOf, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
     inputs: inputs
   };
