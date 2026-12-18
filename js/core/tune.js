@@ -84,6 +84,8 @@
     // R2.1c (Claude's default, the architect's ask: the league back to the middle of 4.3-4.6 by the end of R2.1c): 0.95 -> 0.93.
     // Over seeds 1-3 R2.1b had left 4.33 (seed 2 at 4.25); R2.1c's movement at 0.95 gave 4.43 / 4.29 / 4.38 (4.37), at 0.94
     // 4.43 / 4.32 / 4.31 (4.35, the seasons' noise), at 0.93 4.49 / 4.38 / 4.39 (4.42).
+    // Status (R2.3's final review, state.md 239-240): one league-wide constant since R2.0b, not a pitcher's skill; spec section 3
+    // removes it; R2.3d3's paired test kept it (state.md 223); its removal moves to R2.3's second half with Gate 1.
     soft: 0.89,        // R2.2d2 (Claude's default, stop rule 3: R2.2's running total 0.02 of 0.02): 0.89, was 0.91: the extra pop-ups
                        // (launchCurveUnder) are outs; seeds 1-3 runs about 4.33 -> 4.41, AVG .241 -> .244. R2.1d: 0.93 -> 0.91 (runs: the flat-fastball term and the hooks reading own draws took the three seasons from 4.42 to 4.31 at soft 0.93 and vaa.in 1.0; at vaa.in 0.45, 0.91 gives 4.52, 4.35, 4.44; 0.89 to 0.92 move the mean about 0.04 a 0.01). Retired with Deception in R2.0b, pinned (see above; Session 19, owner's choice: the pitchers' contact skill): multiplier on the exit speed
                        // a hitter loses to a mishit against him, off center or mistimed (above 1: he is squared up less;

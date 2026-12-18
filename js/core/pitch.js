@@ -352,8 +352,9 @@
     const away = Math.max(0, B3.data.zoneEdge(pitch.x, pitch.z) + S.edgeFrom);
     // Off center (step 1.5): the loss grows with the *where* error to offPow, a little less under the ball than over it.
     // Timing squares it up (Session 11, owner's choice): bat.square scales both losses (1 for an average hitter).
-    // and a hitter who has faced him already squares him up a little better; a deceptive pitcher is squared up less (Session 19,
-    // owner's choice: Deception carries the pitchers' contact skill, pit.soft)
+    // and a hitter who has faced him already squares him up a little better. pit.soft was Deception's contact skill (Session 19);
+    // Deception is retired (spec section 3, owner's choice), so since R2.0b it is one league-wide constant (B3.tune.PIT.soft), a
+    // level, not a skill; its removal waits for R2.3's second half with Gate 1 (state.md 223, 231)
     const sq = w.b.bat.square * familiar(w).square * w.p.pit.soft;
     // Off the plate (Session 21) an off-center hit loses more: x (1 + chaseOff x feet outside the zone), so a chased pitch is
     // mostly met weakly while a squared-up one still comes off hard (Statcast 2024: 0.4-0.7 ft off, 74.3 mph on average and

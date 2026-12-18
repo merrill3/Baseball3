@@ -2441,3 +2441,26 @@ R2.3e1 is done on `claude/r23e1-diagnose` (measure only; nothing merged). The ar
 
 ### Hand-off
 The review is done on `claude/r23-final-review` (nothing merged). For the architect: findings 1–2 for the owner's summary; 3, 5 and 6 as new logged gaps; 9's comment fixes in the second half's first packet; `runledger.js` into the second half's gates.
+
+## 240. The architect's acceptance of the final review; R2.3's first half stops for the owner (Dec 18, 2026; merged `claude/r23-final-review`: tools and state only)
+- **The review (state.md 239, a fresh session):**
+  - Gates all pass. Test integrity across R2.3: additions only, nothing loosened. The scope cap held.
+  - The 2026 holdout holds for every shipped fit: flight constants move ≤ 3 %, `onRun` 0.0354 / 0.0375, held-out gap −.002; d2's targets move ≤ 0.6 mph across seasons.
+  - The run ledger (`tools/runledger.js`, new) is built.
+- **Accepted, all four findings:**
+  1. **Lift is the open owner's choice**, as 231 said: the curve's slope −0.48 to 0.68 against MLB's 1.17–2.80, mean LA 14.4–14.8 against 13.3–13.6. The first half isn't called done until the owner picks A or B.
+  2. **The runs are right partly for the wrong reasons.** The ledger's pooled gap is −0.05, made of:
+     - too many strikeouts −0.36;
+     - no wild pitches, passed balls or balks −0.10;
+     - weaker contact −0.14;
+     - balls becoming runs more often +0.42 (liners +0.20, hard fly balls +0.12, soft grounders +0.11);
+     - reached on error +0.13.
+
+     **Adopted for the second half (Claude's default):** `runledger.js` joins the gates. The sinker-whiff fix is planned together with the liner bounce and the center tappers, so the strikeouts' runs come back where the balls in play give them up, not through an `offLoss` hold.
+  3. **New logged gaps (scope cap, no packets):** reached on error 2.3× MLB (0.51 against 0.22 a team-game); too few soft fly balls (2.61 against 3.62 a team-game at 25–50° under 95 mph); double plays +28 %, with almost no line-drive double-ups; no wild pitches, passed balls or balks.
+  4. **Stale comments fixed here** (comments only; checksum 893d326b unchanged, `test.js` 282, `boot-check.js` passed): `pitch.js`'s `pit.soft` note, `tune.js`'s soft status, `ratings.js`'s list of stored keys without a hook.
+- **Where R2.3's first half ends:**
+  - **Shipped:** the flight and carry spread, the infield race, the launch shift, the roster fix.
+  - **Closed by the stopping rule:** runs, AVG, BB %.
+  - **Open, each measured with its tool:** HR (just over MLB's top), K % (the sinker), Lift, pull, infield hits (center tappers), liner doubles (the bounce), G-SOFT, .300 hitters, fly-ball exit speed, errors, soft fly balls, double plays, wild pitches.
+- **Waiting for the owner:** the Lift chain (A, recommended: with Gate 1 in the second half; or B, build now). Optional: `SWING.radius` 2.97 for the K level now (238). Never merged to `main`.
