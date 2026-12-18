@@ -1,0 +1,714 @@
+{
+ "built": "2026-12-18",
+ "manifest": "sha256:42567543c00ed1492165b2706ecb19d3fb146dbe9a62d923ced8abbaab6b34b7",
+ "floors": {
+  "half": 60,
+  "halfOut": 40,
+  "halfSw": 40,
+  "season": 120,
+  "cHalf": 1500,
+  "cSeason": 3000
+ },
+ "seasons": {
+  "2024": {
+   "pitches": 711899,
+   "games": 2429,
+   "ppg": 146.5,
+   "catcher_kept_share": 0.7367,
+   "groups": {
+    "same": {
+     "n": 187473,
+     "rv_per100": 0.2497,
+     "chase_pts": 1.115,
+     "whiff_pts": 1.239
+    },
+    "matched": {
+     "n": 111530,
+     "rv_per100": 0.09932,
+     "chase_pts": 4.272,
+     "whiff_pts": -1.142
+    },
+    "middle": {
+     "n": 112951,
+     "rv_per100": -0.0646,
+     "chase_pts": 0.8388,
+     "whiff_pts": -0.3748
+    },
+    "unmatched": {
+     "n": 112329,
+     "rv_per100": -0.4571,
+     "chase_pts": -4.232,
+     "whiff_pts": -0.4827
+    }
+   },
+   "choice": {
+    "pairs_per_pitch": 0.7365,
+    "matched_minus_rest_rv_per100": 0.1265,
+    "pairs_with_draws": 523444,
+    "league_excess_pts": -0.05034
+   },
+   "frame_check": {
+    "catchers": 55,
+    "of_savant": 58,
+    "r_takes_vs_savant_called": 0.8132,
+    "ratio": 0.8018
+   }
+  },
+  "2025": {
+   "pitches": 712528,
+   "games": 2430,
+   "ppg": 146.6,
+   "catcher_kept_share": 0.7312,
+   "groups": {
+    "same": {
+     "n": 185278,
+     "rv_per100": 0.3318,
+     "chase_pts": 1.291,
+     "whiff_pts": 1.41
+    },
+    "matched": {
+     "n": 113359,
+     "rv_per100": 0.1027,
+     "chase_pts": 4.266,
+     "whiff_pts": -0.8677
+    },
+    "middle": {
+     "n": 113358,
+     "rv_per100": -0.05331,
+     "chase_pts": 0.7128,
+     "whiff_pts": -0.6539
+    },
+    "unmatched": {
+     "n": 113357,
+     "rv_per100": -0.6012,
+     "chase_pts": -4.28,
+     "whiff_pts": -0.8233
+    }
+   },
+   "choice": {
+    "pairs_per_pitch": 0.7373,
+    "matched_minus_rest_rv_per100": 0.1313,
+    "pairs_with_draws": 524474,
+    "league_excess_pts": -0.1566
+   },
+   "frame_check": {
+    "catchers": 55,
+    "of_savant": 57,
+    "r_takes_vs_savant_called": 0.8486,
+    "ratio": 0.7963
+   }
+  },
+  "2026": {
+   "pitches": 716792,
+   "games": 2429,
+   "ppg": 147.5,
+   "catcher_kept_share": 0.694,
+   "groups": {
+    "same": {
+     "n": 175528,
+     "rv_per100": 0.2801,
+     "chase_pts": 1.201,
+     "whiff_pts": 1.48
+    },
+    "matched": {
+     "n": 120245,
+     "rv_per100": 0.1967,
+     "chase_pts": 4.496,
+     "whiff_pts": -0.7935
+    },
+    "middle": {
+     "n": 117685,
+     "rv_per100": -0.07006,
+     "chase_pts": 0.6727,
+     "whiff_pts": -0.7247
+    },
+    "unmatched": {
+     "n": 115065,
+     "rv_per100": -0.57,
+     "chase_pts": -4.529,
+     "whiff_pts": -0.7024
+    }
+   },
+   "choice": {
+    "pairs_per_pitch": 0.7373,
+    "matched_minus_rest_rv_per100": 0.2552,
+    "pairs_with_draws": 527466,
+    "league_excess_pts": 0.09868
+   },
+   "frame_check": {
+    "catchers": 54,
+    "of_savant": 56,
+    "r_takes_vs_savant_called": 0.7768,
+    "ratio": 0.7416
+   }
+  }
+ },
+ "cuts": [
+  5.213,
+  8.747
+ ],
+ "pitcher": {
+  "ch": {
+   "split_half": {
+    "n": 228,
+    "r": 0.06798,
+    "r_ci": [
+     -0.05002,
+     0.1868
+    ],
+    "sb": 0.1273,
+    "sb_ci": [
+     -0.1053,
+     0.3148
+    ],
+    "obs_sd": 6.958,
+    "true_sd": 1.845,
+    "true_sd_ci": [
+     0,
+     3.047
+    ]
+   },
+   "year_to_year": {
+    "n": 128,
+    "r": 0.1853,
+    "r_ci": [
+     -0.0117,
+     0.3478
+    ],
+    "sb": 0.3126,
+    "sb_ci": [
+     -0.02367,
+     0.5161
+    ],
+    "obs_sd": 5.105,
+    "true_sd": 2.303,
+    "true_sd_ci": [
+     0,
+     3.246
+    ]
+   }
+  },
+  "wh": {
+   "split_half": {
+    "n": 457,
+    "r": 0.007298,
+    "r_ci": [
+     -0.09161,
+     0.1138
+    ],
+    "sb": 0.01449,
+    "sb_ci": [
+     -0.2017,
+     0.2043
+    ],
+    "obs_sd": 6.535,
+    "true_sd": 0.5443,
+    "true_sd_ci": [
+     0,
+     2.17
+    ]
+   },
+   "year_to_year": {
+    "n": 223,
+    "r": 0.07396,
+    "r_ci": [
+     -0.04075,
+     0.1862
+    ],
+    "sb": 0.1377,
+    "sb_ci": [
+     -0.08497,
+     0.314
+    ],
+    "obs_sd": 4.092,
+    "true_sd": 1.093,
+    "true_sd_ci": [
+     0,
+     1.781
+    ]
+   }
+  },
+  "rv": {
+   "split_half": {
+    "n": 695,
+    "r": 0.08909,
+    "r_ci": [
+     0.01766,
+     0.1688
+    ],
+    "sb": 0.1636,
+    "sb_ci": [
+     0.0347,
+     0.2889
+    ],
+    "obs_sd": 0.02954,
+    "true_sd": 0.008651,
+    "true_sd_ci": [
+     0.003797,
+     0.01189
+    ]
+   },
+   "year_to_year": {
+    "n": 337,
+    "r": 0.03618,
+    "r_ci": [
+     -0.06631,
+     0.1418
+    ],
+    "sb": 0.06983,
+    "sb_ci": [
+     -0.142,
+     0.2484
+    ],
+    "obs_sd": 0.0203,
+    "true_sd": 0.003913,
+    "true_sd_ci": [
+     0,
+     0.007905
+    ]
+   }
+  },
+  "V": {
+   "split_half": {
+    "n": 695,
+    "r": 0.07745,
+    "r_ci": [
+     -0.0006877,
+     0.1486
+    ],
+    "sb": 0.1438,
+    "sb_ci": [
+     -0.001376,
+     0.2588
+    ],
+    "obs_sd": 0.7592,
+    "true_sd": 0.204,
+    "true_sd_ci": [
+     0,
+     0.2861
+    ]
+   },
+   "year_to_year": {
+    "n": 337,
+    "r": 0.05154,
+    "r_ci": [
+     -0.05249,
+     0.154
+    ],
+    "sb": 0.09802,
+    "sb_ci": [
+     -0.1108,
+     0.2669
+    ],
+    "obs_sd": 0.503,
+    "true_sd": 0.1184,
+    "true_sd_ci": [
+     0,
+     0.2049
+    ]
+   }
+  },
+  "share": {
+   "split_half": {
+    "n": 1140,
+    "r": 0.824,
+    "r_ci": [
+     0.8025,
+     0.8444
+    ],
+    "sb": 0.9035,
+    "sb_ci": [
+     0.8904,
+     0.9156
+    ],
+    "obs_sd": 0.03628,
+    "true_sd": 0.03355,
+    "true_sd_ci": [
+     0.03209,
+     0.03502
+    ]
+   },
+   "year_to_year": {
+    "n": 566,
+    "r": 0.7641,
+    "r_ci": [
+     0.7299,
+     0.7948
+    ],
+    "sb": 0.8663,
+    "sb_ci": [
+     0.8439,
+     0.8857
+    ],
+    "obs_sd": 0.03438,
+    "true_sd": 0.03115,
+    "true_sd_ci": [
+     0.02914,
+     0.03323
+    ]
+   }
+  },
+  "choice_excess": {
+   "split_half": {
+    "n": 877,
+    "r": 0.6065,
+    "r_ci": [
+     0.5549,
+     0.6572
+    ],
+    "sb": 0.7551,
+    "sb_ci": [
+     0.7137,
+     0.7931
+    ],
+    "obs_sd": 2.995,
+    "true_sd": 2.382,
+    "true_sd_ci": [
+     2.176,
+     2.585
+    ]
+   },
+   "year_to_year": {
+    "n": 430,
+    "r": 0.5264,
+    "r_ci": [
+     0.423,
+     0.6161
+    ],
+    "sb": 0.6897,
+    "sb_ci": [
+     0.5945,
+     0.7625
+    ],
+    "obs_sd": 2.629,
+    "true_sd": 1.972,
+    "true_sd_ci": [
+     1.659,
+     2.28
+    ]
+   }
+  }
+ },
+ "catcher_pairing": {
+  "ch": {
+   "split_half": {
+    "n": 179,
+    "r": -0.006529,
+    "r_ci": [
+     -0.1874,
+     0.1592
+    ],
+    "sb": -0.01314,
+    "sb_ci": [
+     -0.4611,
+     0.2746
+    ],
+    "obs_sd": 3.849,
+    "true_sd": 0,
+    "true_sd_ci": [
+     0,
+     1.458
+    ]
+   },
+   "year_to_year": {
+    "n": 94,
+    "r": -0.01815,
+    "r_ci": [
+     -0.2407,
+     0.2013
+    ],
+    "sb": -0.03696,
+    "sb_ci": [
+     -0.6339,
+     0.3352
+    ],
+    "obs_sd": 2.649,
+    "true_sd": 0,
+    "true_sd_ci": [
+     0,
+     1.219
+    ]
+   }
+  },
+  "wh": {
+   "split_half": {
+    "n": 205,
+    "r": 0.0772,
+    "r_ci": [
+     -0.107,
+     0.2633
+    ],
+    "sb": 0.1433,
+    "sb_ci": [
+     -0.2398,
+     0.4169
+    ],
+    "obs_sd": 3.711,
+    "true_sd": 0.9824,
+    "true_sd_ci": [
+     0,
+     1.796
+    ]
+   },
+   "year_to_year": {
+    "n": 109,
+    "r": -0.04496,
+    "r_ci": [
+     -0.2786,
+     0.219
+    ],
+    "sb": -0.09416,
+    "sb_ci": [
+     -0.7725,
+     0.3593
+    ],
+    "obs_sd": 2.415,
+    "true_sd": 0,
+    "true_sd_ci": [
+     0,
+     1.168
+    ]
+   }
+  },
+  "rv": {
+   "split_half": {
+    "n": 219,
+    "r": -0.0746,
+    "r_ci": [
+     -0.2225,
+     0.07595
+    ],
+    "sb": -0.1612,
+    "sb_ci": [
+     -0.5723,
+     0.1412
+    ],
+    "obs_sd": 0.01437,
+    "true_sd": 0,
+    "true_sd_ci": [
+     0,
+     0.004148
+    ]
+   },
+   "year_to_year": {
+    "n": 115,
+    "r": 0.02764,
+    "r_ci": [
+     -0.1349,
+     0.1955
+    ],
+    "sb": 0.0538,
+    "sb_ci": [
+     -0.3118,
+     0.3271
+    ],
+    "obs_sd": 0.009184,
+    "true_sd": 0.001651,
+    "true_sd_ci": [
+     0,
+     0.004211
+    ]
+   }
+  },
+  "V": {
+   "split_half": {
+    "n": 219,
+    "r": -0.04966,
+    "r_ci": [
+     -0.2069,
+     0.08613
+    ],
+    "sb": -0.1045,
+    "sb_ci": [
+     -0.5217,
+     0.1586
+    ],
+    "obs_sd": 0.3407,
+    "true_sd": 0,
+    "true_sd_ci": [
+     0,
+     0.1007
+    ]
+   },
+   "year_to_year": {
+    "n": 115,
+    "r": 0.0505,
+    "r_ci": [
+     -0.1126,
+     0.218
+    ],
+    "sb": 0.09614,
+    "sb_ci": [
+     -0.2537,
+     0.3579
+    ],
+    "obs_sd": 0.2075,
+    "true_sd": 0.05369,
+    "true_sd_ci": [
+     0,
+     0.109
+    ]
+   }
+  },
+  "share": {
+   "split_half": {
+    "n": 229,
+    "r": 0.7364,
+    "r_ci": [
+     0.6616,
+     0.794
+    ],
+    "sb": 0.8482,
+    "sb_ci": [
+     0.7964,
+     0.8852
+    ],
+    "obs_sd": 0.01936,
+    "true_sd": 0.01598,
+    "true_sd_ci": [
+     0.01422,
+     0.01775
+    ]
+   },
+   "year_to_year": {
+    "n": 118,
+    "r": 0.5214,
+    "r_ci": [
+     0.3827,
+     0.6489
+    ],
+    "sb": 0.6855,
+    "sb_ci": [
+     0.5535,
+     0.7871
+    ],
+    "obs_sd": 0.0176,
+    "true_sd": 0.01285,
+    "true_sd_ci": [
+     0.01014,
+     0.01504
+    ]
+   }
+  },
+  "choice_excess": {
+   "split_half": {
+    "n": 220,
+    "r": 0.3944,
+    "r_ci": [
+     0.2614,
+     0.5314
+    ],
+    "sb": 0.5657,
+    "sb_ci": [
+     0.4144,
+     0.694
+    ],
+    "obs_sd": 1.262,
+    "true_sd": 0.8043,
+    "true_sd_ci": [
+     0.6325,
+     0.9756
+    ]
+   },
+   "year_to_year": {
+    "n": 115,
+    "r": 0.438,
+    "r_ci": [
+     0.2621,
+     0.5801
+    ],
+    "sb": 0.6092,
+    "sb_ci": [
+     0.4153,
+     0.7343
+    ],
+    "obs_sd": 0.9532,
+    "true_sd": 0.6373,
+    "true_sd_ci": [
+     0.4298,
+     0.8095
+    ]
+   }
+  }
+ },
+ "catcher_calling": {
+  "split_half": {
+   "n": 159,
+   "r": 0.06952,
+   "r_ci": [
+    -0.07283,
+    0.2051
+   ],
+   "sb": 0.13,
+   "sb_ci": [
+    -0.1571,
+    0.3404
+   ],
+   "obs_sd": 0.8461,
+   "true_sd": 0.2154,
+   "true_sd_ci": [
+    0,
+    0.3854
+   ]
+  },
+  "year_to_year": {
+   "n": 82,
+   "r": -0.02008,
+   "r_ci": [
+    -0.2288,
+    0.2038
+   ],
+   "sb": -0.04098,
+   "sb_ci": [
+    -0.5934,
+    0.3386
+   ],
+   "obs_sd": 0.6246,
+   "true_sd": 0,
+   "true_sd_ci": [
+    0,
+    0.2848
+   ]
+  },
+  "unit": "runs per 100 pitches (count and pitcher-season taken out; takes cell-valued)"
+ },
+ "choice_conv_runs_per_point": 0.001853,
+ "sizes": {
+  "craftiness_choice": {
+   "stable": true,
+   "per10_split": 0.003618,
+   "per10_y2y": 0.002897,
+   "use": 0.05,
+   "rule": "stable: the true SD, at least the floor"
+  },
+  "game_calling_choice": {
+   "stable": true,
+   "per10_split": 0.001222,
+   "per10_y2y": 0.0009582,
+   "use": 0.05,
+   "rule": "stable: the true SD, at least the floor"
+  },
+  "craftiness_pairing_V": {
+   "stable": false,
+   "per10_split": 0.1672,
+   "per10_y2y": 0.0936,
+   "use": 0.05,
+   "rule": "noise: the floor (spec 6.4)"
+  },
+  "game_calling_pairing_V": {
+   "stable": false,
+   "per10_split": 0,
+   "per10_y2y": 0.03822,
+   "use": 0.05,
+   "rule": "noise: the floor (spec 6.4)"
+  },
+  "game_calling_mix": {
+   "stable": false,
+   "per10_split": 0.2594,
+   "per10_y2y": 0,
+   "use": 0.05,
+   "rule": "noise: the floor (spec 6.4)"
+  }
+ },
+ "runtime_s": 51
+}
