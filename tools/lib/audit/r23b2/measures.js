@@ -106,6 +106,8 @@ M.all = function (apps0) {
   const r = b1.ranks(T);
   out.workload = { busiest: r.busiest, busiest_ip_mean: r.busiest_mean, most_games_mean: r.most_g_mean, rank_ip: r.rows.map((x) => +x.ip.toFixed(1)), rank_g: r.rows.map((x) => +x.g.toFixed(1)),
     top3_ip: mean(r.rows.slice(0, 3).map((x) => x.ip)), top3_g: mean(r.rows.slice(0, 3).map((x) => x.g)), relievers_used: r.relievers_used };
+  const rs = b1.rest(T).rows.slice(0, 3); // the top three's rest (fix (e): the workload beside innings and games)
+  out.workload.b2b_top3_pct = mean(rs.map((x) => x.b2b_pct)); out.workload.three_in_four_top3_pct = mean(rs.map((x) => x.three_in_four_pct));
   return out;
 };
 
@@ -119,7 +121,7 @@ M.headline = function (o) {
     li_all: t(o.all.mean_li), four_outs_all: o.all.four_outs_pct, lead13_7p_all: o.all.lead13_7p_pct, outs_per_app: t(o.all.outs_per_app),
     closer_save9_share_pct: o.save9 ? t(o.save9.per_team_game, 3) : null,
     busiest_ip: t(o.workload.busiest_ip_mean, 1), busiest_range: o.workload.busiest.map((x) => x.ip).join('/'), most_games: t(o.workload.most_games_mean, 1),
-    top3_ip: t(o.workload.top3_ip, 1), top3_g: t(o.workload.top3_g, 1)
+    top3_ip: t(o.workload.top3_ip, 1), top3_g: t(o.workload.top3_g, 1), b2b_top3: t(o.workload.b2b_top3_pct, 1), three4_top3: t(o.workload.three_in_four_top3_pct, 1)
   };
 };
 

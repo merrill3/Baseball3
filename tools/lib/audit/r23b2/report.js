@@ -124,11 +124,25 @@ function points(names) {
     rows.push([n, f1(h.li_rank1, 2), f1(h.li_rank2, 2), f1(h.li_rank3, 2), f1(h.lead13_7p_rank1), f1(h.four_outs_rank1), f1(D, 2), f1(h.busiest_ip) + ' (' + h.busiest_range + ')', f1(h.most_games), f1(h.top3_ip) + ' / ' + f1(h.top3_g),
       f1(mean(sIP), 2) + ' / ' + f1(mean(sP)) + (r3 ? '' : ' R3 fails'), f1(mean(rr), 2) + (r4 ? '' : ' R4 fails'), f1(res[n].reliever_era, 2), f1(h.four_outs_all), status]);
   }
-  rows.unshift(['MLB', f1(mlb.li_rank1, 2), f1(mlb.li_rank2, 2), f1(mlb.li_rank3, 2), f1(mlb.lead13_7p_rank1), f1(mlb.four_outs_rank1), '', f1(mlb.busiest_ip) + ' (' + mlb.busiest_range + ')', f1(mlb.most_games), f1(mlb.top3_ip) + ' / ' + f1(mlb.top3_g), '', '', '', f1(mlb.four_outs_all), '']);
+  rows.unshift(['MLB', f1(mlb.li_rank1, 2), f1(mlb.li_rank2, 2), f1(mlb.li_rank3, 2), f1(mlb.lead13_7p_rank1), f1(mlb.four_outs_rank1), '', f1(mlb.busiest_ip) + ' (' + mlb.busiest_range + ')', f1(mlb.most_games), f1(mlb.top3_ip) + ' / ' + f1(mlb.top3_g) + ' (b2b ' + f1(mlb.b2b_top3) + '%, 3-in-4 ' + f1(mlb.three4_top3) + '%)', '', '', '', f1(mlb.four_outs_all), '']);
   rows.splice(1, 0, ['band (+-)'].concat(KEYS.map((k) => f1(band[k], 2)), ['', '84-96', '<= 75', '', '', '', '', '', '']));
   const md = tableRows('Each point, seeds 25-30 pooled (LI = mean entry leverage; lead13 = share of rank 1\'s entries in the 7th+ with a lead of 1-3, %; 4+ = rank 1\'s share of 4+-out outings, %; D = distance in bands)',
     ['point', 'LI r1', 'LI r2', 'LI r3', 'lead 1-3 7th+ r1 %', '4+ outs r1 %', 'D', 'busiest ip (12 lg-seasons)', 'most games', 'top-3 ip / games', 'starters ip / pitches', 'runs', 'RP ERA', '4+ outs all %', 'rule'], rows);
-  fs.writeFileSync(path.join(OUT, 'points.md'), md + '\n'); fs.writeFileSync(path.join(OUT, 'points.json'), JSON.stringify({ mlb, band, res }, null, 1));
+  // b1's seeds 1-3 beside (fix (f)): the same measures and bands, R3 and R4 against the head's on the same seeds
+  const hr13 = {}; for (const sd0 of OLD) hr13[sd0] = readRun('head', sd0).line;
+  const rows13 = [];
+  for (const n of ['head'].concat(names)) {
+    const P = pooled(n, OLD);
+    if (P.runs.length < OLD.length) continue;
+    const o = M.all(P.apps), h = M.headline(o), z = KEYS.map((k) => (h[k] - mlb[k]) / band[k]);
+    const r3 = P.runs.every((r, i) => Math.abs(r.line.starter_ip_per_start - hr13[OLD[i]].starter_ip_per_start) <= 0.10 && Math.abs(r.line.starter_pitches_per_start - hr13[OLD[i]].starter_pitches_per_start) <= 1.5);
+    const r4 = P.runs.every((r) => r.line.runs_per_team_game >= 4.3 && r.line.runs_per_team_game <= 4.6);
+    rows13.push([n, f1(h.li_rank1, 2), f1(h.li_rank2, 2), f1(h.li_rank3, 2), f1(h.lead13_7p_rank1), f1(h.four_outs_rank1), f1(Math.sqrt(mean(z.map((x) => x * x))), 2), f1(h.busiest_ip) + ' (' + h.busiest_range + ')', f1(h.most_games), f1(h.top3_ip) + ' / ' + f1(h.top3_g),
+      f1(mean(P.runs.map((r) => r.line.starter_ip_per_start)), 2) + ' / ' + f1(mean(P.runs.map((r) => r.line.starter_pitches_per_start))) + (r3 ? '' : ' R3 fails'), f1(mean(P.runs.map((r) => r.line.runs_per_team_game)), 2) + (r4 ? '' : ' R4 fails'), f1(mean(P.runs.map((r) => r.line.reliever_era)), 2), z.every((x) => Math.abs(x) <= 1) ? 'pattern within bands' : '']);
+  }
+  const md2 = tableRows("b1's seeds 1-3 beside (the same bands; read as the independent look: the points were chosen on 25-30)", ['point', 'LI r1', 'LI r2', 'LI r3', 'lead 1-3 7th+ r1 %', '4+ outs r1 %', 'D', 'busiest ip (6 lg-seasons)', 'most games', 'top-3 ip / games', 'starters ip / pitches', 'runs', 'RP ERA', 'pattern'], rows13);
+  console.log(md2);
+  fs.writeFileSync(path.join(OUT, 'points.md'), md + '\n\n' + md2 + '\n'); fs.writeFileSync(path.join(OUT, 'points.json'), JSON.stringify({ mlb, band, res }, null, 1));
   console.log(md);
 }
 
