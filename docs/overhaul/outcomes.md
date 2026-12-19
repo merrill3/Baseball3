@@ -1,0 +1,24 @@
+# Packet outcomes (the routine's T4; owner's choice, Dec 19, 2026, `state.md` 333)
+
+One row per packet. **Cause classes:** pass; **real miss** (the engine can't do what MLB does: a good outcome, with what it taught); **spec error** (the architect's rule or inputs were wrong); **known limit** (a limit an earlier report had already shown); **noise** (a seed-sized miss or pass); **process** (a process rule misfired); **measure** (a measuring packet: ships nothing by design). "Should have caught" names the routine step that would have stopped a wasted failure. Read at each hand-off for both drifts: wasted failures, and over-correction (charter 5.12).
+
+| Packet | Report | Kind | Outcome | Cause class | What it taught | Should have caught | Architect's prediction | Owner's prediction |
+|---|---|---|---|---|---|---|---|---|
+| r1 | 290 | measure | targets for r2, r3 | measure | errors 2.3× MLB's ROE; WP/PB location grid; blocking league-wide | — | — | — |
+| k4b | 287 | measure | a lever set | measure | the engine's spread is narrow for named reasons | — | — | — |
+| j3f | 292 | measure | no lever closes Lift | measure | the Lift slope's gap is mostly walks | — | — | — |
+| j3g | 305 | measure | slope split | measure | MLB's Lift slope is walks; in-play ≈ 0 | — | — | — |
+| j3b | 302 | ship | nothing shipped | real miss + spec error | opposite-field HR from deep contact (real); ledger list against the K gate (spec); doubles not gated (spec) | plan review item 3; R6 | — | — |
+| r2 | 300 | ship | nothing shipped | spec error + real miss | total-errors bar belonged to r2 + r3; ledger rollups; earned share (real) | plan review items 1, 3 | — | — |
+| k4c | 301 | ship | nothing shipped | spec error (input) | linked offsets, not sampling noise (307's guess) | R3 | — | — |
+| r3 | 304 | ship | nothing shipped | real miss | the earned-run rule's gap (found by r4) | — | — | — |
+| k4d | 310 | ship | nothing shipped | spec error + known limit | the zone definition; the behind cell cap | plan review item 2 | — | fails on walks (right) |
+| r4 | 314 | measure | branch 1 | measure | the scoring rule misses carried-forward help | — | — | branch 2 (wrong; reasoning sound) |
+| k4e | 315 | ship | stopped at its stop | known limit | k4d's cap, made worse by MLB's spread | reach check; R2 | — | — |
+| j3b2 | 316 | ship | nothing shipped | real miss (+ process) | bloops and triples pull one lever apart; the noise check absorbed a level | R6; R4 | — | — |
+| k4m | 320 | measure | branch 1 | measure | MLB's type gaps shrink 46–48 % when behind | — | — | yes, closer (right) |
+| k4f | 326 | ship | stopped at its stop | known limit | the zone model can't reach MLB's behind zone % with MLB's spreads; k4 closed | R2 | — | — |
+| j3t | 324 | measure | running | | | | | runners not trying for third |
+| r5 | 321 | ship | running | | | | earned share likely still above its cap | — |
+| b1 | 327 | measure | running | | | | | — |
+| k2 (2nd) | 330 | ship | running | | | | chase gradients land; GC 0.01–0.02 / +10; risk K/BB drift | — |

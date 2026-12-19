@@ -179,3 +179,7 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | S | k4 closed after five runs; the head's locations stay, the pairing shortfall logged | a sixth run on the cap or relc | state 329 | |
 | Dec 19 | S | k2's tunnel term centred so the league's chase is unchanged; its asymmetric form reads the arsenal's expected matching (no memory across games) | an uncentred term with a BB lever; a per-pitcher history | state 331 | |
 | Dec 19 | S | The noise check re-centres every part on the unchanged engine's mean (spread only) | widen to absorb the start's level | charter 5.6, state 323 | |
+| Dec 19 | — | The packet routine R1–R6 (charter 5.11), R5 in its softer form: **owner's choice** | — | state 333 | owner's choice |
+| Dec 19 | — | Failure allowed, bending not; the outcomes log read for over-correction (charter 5.12): **owner's choice** | — | state 333 | owner's choice |
+| Dec 19 | — | Every routine packet in the cloud: **owner's choice** | Duet | state 333 | owner's choice |
+| Dec 19 | S | T1 after the current queue; T2 now; T3 by the architect, not a packet | all at once | routine.md 8 | |

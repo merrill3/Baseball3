@@ -1,6 +1,6 @@
 # The packet routine: why packets failed, and how to stop wasting them
 
-Draft, Dec 19, 2026 (architect session 2; `state.md` 332). **Nothing here is adopted until the owner marks it.** Each proposal says whether it's a rule (for the charter), a tool (built by a packet) or a habit (the architect's).
+Dec 19, 2026 (architect session 2; drafted in `state.md` 332, **adopted by the owner in 333**: all six rules, R5 in its softer form, in `part1-charter.md` 5.11; the guard against over-adjusting in 5.12; T1 after the current queue, T2 now, T3 by the architect, T4 started. Every routine packet runs in the cloud: owner's choice).
 
 ## 1. The goal
 
@@ -39,7 +39,7 @@ Already adopted: the noise check (5.6), a lever per moved target (5.7), no loose
 
 **R4. A new process rule gets a dry run** (fixes D). Before a rule about rules is adopted, it is replayed on one or two finished packets' data. The noise check, replayed on r2's seeds, would have shown the HR level on day one.
 
-**R5. A pass must replicate** (fixes G). A packet that passes on seeds 1–3 is re-judged on seeds 4–6 before the architect merges it. A level part must pass on both; a spread part is read on the six together. This costs one extra set of seasons per *passing* packet only.
+**R5. A pass must replicate** (fixes G). A packet that passes on seeds 1–3 is re-judged on seeds 4–6 before the architect merges it. A level part must pass on both; a spread part is read on the six together (the softer form, adopted). This costs one extra set of seasons per *passing* packet only.
 
 **R6. Side effects are listed** (fixes F). The plan review's item 3 gains a step: the coupling map (T2) lists every gated number the levers have moved in past sweeps; each is gated, given a lever, or named as expected to stay put.
 
@@ -73,3 +73,14 @@ One Opus medium packet builds it from the judges r3, k4d, k4e and j3b2 already w
 - **Structural limits are still found by running into them**, just sooner (the reach check), and only once (R2).
 - **The engine's coupling is real:** fixing one number will keep moving others. The coupling map makes that visible; it doesn't remove it.
 - **Real misses will still happen,** and should. The goal is that they're the only misses.
+
+## 7. Not over-adjusting (owner's choice, 333; charter 5.12)
+
+The goal isn't zero failures. A packet that fails because the engine can't do what MLB does is the system working, and it's recorded as a good outcome with what it taught. The routine never loosens a rule, drops a gate, skips a measurement or withholds a mechanism to avoid a failure. The outcomes log is also read for the opposite drift: packets that all pass easily, or goals closed after one miss.
+
+## 8. The routine's packets (all in the cloud: owner's choice)
+
+- **T2, the coupling map** (Sonnet, now; report `state.md` 334): compile `tools/lib/audit/coupling/coupling.json` and a readable `coupling.md` from every sweep already run (k4b, k4c–k4f, j3c, j3d, j3f, j3b, j3b2, r3's fits, s1, n1 and any other `tools/lib/audit/r23*/out/` sweep): for each lever, each gated number it moved, the size per unit of the lever, the head it was measured on and the report. Plus `tools/lib/audit/coupling/append.js`, so a packet adds its own sweeps. Stale entries (an older head) are marked, not dropped. Tools only.
+- **T1, one rule format and one judge** (Opus medium, after the current queue: r5, b1, k2, j3t; report then assigned): `tools/lib/audit/rule/` with the JSON rule schema, `lint`, `noise` (spread only, from the base kit) and `judge`, built from r3's, k4d's, k4e's and j3b2's judges, and checked by re-judging those four packets' outputs to the same verdicts.
+- **T3, the pinned base kit:** made by the architect after each merge that changes play.
+- **T4, the outcomes log:** `docs/overhaul/outcomes.md`, kept by the architect.
