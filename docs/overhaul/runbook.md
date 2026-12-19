@@ -197,3 +197,11 @@ gh api -X POST repos/merrill3/baseball3/actions/workflows/audit-fetch.yml/dispat
 
    The merge stops if the three seasons were reduced with different columns (all three must come from R2.3a's code).
 3. **Getting v2:** as "Getting the cache" above, with `audit-cache-v2` in place of `audit-cache-v1`. `node tools/replay.js --cache=$CACHE` needs v2: on a v1 cache it stops with "needs audit-cache-v2". The packets that ran on v1 (B1 to X4, the ladders) read the same columns from v2, so either release serves them.
+
+## v3 (Dec 19, 2026): seasons 2021–2023, published as `audit-cache-v3`
+
+Earlier seasons for year-to-year reads (aging, a pitcher's seam effect repeating, M6's growth curves), **not** calibration targets: 2023 brought the shift ban, the pitch clock and bigger bases, so the engine's targets stay 2024–26 (Claude's default, `state.md` 392). 2020 (60 games) is left out. Same columns as v2; Savant's 2021 day file was checked to carry every column the reducer requires (`state.md` 392).
+
+1. **Three season runs**, from `claude/optimistic-rubin-5osy34` (pick it in "Use workflow from"): Actions → **Audit fetch** → Run workflow, set **sc2021**, then **sc2022**, then **sc2023** (the concurrency group queues them; about 40 minutes each; no chat usage).
+2. **Publish:** set **publish**, run_ids = the three runs' IDs, tag **`audit-cache-v3`**. v1 and v2 stay as they are.
+3. **Using it:** download it into its own folder (the REST line in "Getting the cache", with the tag `audit-cache-v3`), e.g. `~/b3-audit/cache-v3`, and read it beside v2.

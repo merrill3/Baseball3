@@ -14,10 +14,10 @@ on:
   workflow_dispatch:
     inputs:
       set:
-        description: 'Source set: smoke (a trial: 3 days + one leaderboard of each kind), sc2024 / sc2025 / sc2026 (every Statcast pitch, Mar 15 to Oct 5), lb (leaderboards), mlbapi (players with debut dates); publish (put the artifacts of the runs in run_ids into the Release named in tag)'
+        description: 'Source set: smoke (a trial: 3 days + one leaderboard of each kind), sc2024 / sc2025 / sc2026 (every Statcast pitch, Mar 15 to Oct 5; sc2021-sc2023 for cache v3, earlier seasons), lb (leaderboards), mlbapi (players with debut dates); publish (put the artifacts of the runs in run_ids into the Release named in tag)'
         required: true
         type: choice
-        options: [smoke, sc2024, sc2025, sc2026, lb, mlbapi, publish]
+        options: [smoke, sc2024, sc2025, sc2026, sc2021, sc2022, sc2023, lb, mlbapi, publish]
       retention_days:
         description: 'Days GitHub keeps the artifact (1-90; not used by publish)'
         required: true
@@ -29,7 +29,7 @@ on:
         type: string
         default: ''
       tag:
-        description: 'publish only: the Release to publish into (audit-cache-v2 for R2.3; audit-cache-v1 is refused unless overwrite_v1 is ticked)'
+        description: 'publish only: the Release to publish into (audit-cache-v2 for R2.3; audit-cache-v3 for the 2021-2023 runs; audit-cache-v1 is refused unless overwrite_v1 is ticked)'
         required: false
         type: string
         default: audit-cache-v2

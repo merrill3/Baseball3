@@ -1,7 +1,7 @@
 // The ratings overhaul's source registry (Phase 1 packet A2; docs/overhaul/phase1-plan.md sections 5 and 7).
 // Each set is a list of { file, url, kind, fmt, required } for the shell's curl loop (tools/audit.js urls) and the
 // smoke test (tools/audit.js smoke). Node never fetches: the downloads stay outside the repo.
-// Sets: sc2024 / sc2025 / sc2026 (Statcast search, pitch level, one request a day, Mar 15 to Oct 5; empty days are fine),
+// Sets: sc2024 / sc2025 / sc2026 (and sc2021-sc2023 for cache v3) (Statcast search, pitch level, one request a day, Mar 15 to Oct 5; empty days are fine),
 // lb (realdata.js's leaderboards plus arm angles, active spin and the bat-tracking swing path), fg (FanGraphs pitch
 // models), mlbapi (MLB Stats API players with debut dates), smoke (one file of every kind).
 'use strict';
@@ -84,6 +84,8 @@ function smoke(dir) {
 
 const SETS = {
   sc2024: (dir) => sc(dir, 2024), sc2025: (dir) => sc(dir, 2025), sc2026: (dir) => sc(dir, 2026),
+  // Cache v3 (Dec 19, 2026; state.md 392): earlier seasons for year-to-year reads (aging, repeatability), not calibration targets.
+  sc2021: (dir) => sc(dir, 2021), sc2022: (dir) => sc(dir, 2022), sc2023: (dir) => sc(dir, 2023),
   lb, fg, mlbapi, smoke,
 };
 
