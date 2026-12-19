@@ -66,7 +66,7 @@ function rows(B3, L, S) {
     add(lg, 'Pitchers', 'Saves leader', maxBy(allp, (r) => r.line.SV), f0, 'MLB 38-50', 38, 50);
     add(lg, 'Pitchers', 'Holds leader', maxBy(allp, (r) => r.line.HLD), f0, 'MLB 30-40', 30, 40);
     add(lg, 'Workload', 'Top starter\'s innings', maxBy(sp, (r) => r.rate.ip), f1, 'under about 210 (section 8)', null, 210);
-    add(lg, 'Workload', 'Busiest reliever\'s innings', maxBy(rp, (r) => r.rate.ip), f1, '60-80 (section 8)', 60, 80);
+    add(lg, 'Workload', 'Busiest reliever\'s innings', maxBy(rp, (r) => r.rate.ip), f1, '84-96 (section 8; MLB 2024-26, owner\'s choice Dec 19)', 84, 96);
     add(lg, 'Workload', 'Most games by a reliever', maxBy(rp, (r) => r.line.G), f0, 'at most about 75 (section 8)', null, 75);
     const nT = L.teams.filter((t) => t.league === lg).length, mine = (id) => { const t = L.byId(S.pit[id] ? S.pit[id].team : S.bat[id] ? S.bat[id].team : null); return t && t.league === lg; };
     add(lg, 'Workload', 'Relievers used a team (5 or fewer starts)', rp.length / nT + allp.filter((r) => r.line.GS > 0 && r.line.GS <= 5 && r.line.G > r.line.GS).length / nT, f1, 'MLB about 20+ (with the minors)', null, null);

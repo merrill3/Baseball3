@@ -1,4 +1,4 @@
-**Docs version: 318** (2026-12-19): owner's choices: the reach check and the plan review before every packet or wave (`state.md` 331; charter 5.9–5.10); k4 closed (329). Earlier notes: `docs/archive/docs-versions.md`.
+**Docs version: 319** (2026-12-19): DESIGN.md section 8: the busiest reliever's target is MLB's 84–96 innings (owner's choice, `state.md` 342). Earlier notes: `docs/archive/docs-versions.md`.
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan
