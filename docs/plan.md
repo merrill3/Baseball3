@@ -1,4 +1,4 @@
-**Docs version: 320** (2026-12-19): DESIGN.md section 8's busiest-reliever target (owner's choice, `state.md` 342); a flagged backlog item: heavy reliever workload must cost something (owner's direction, 343). Earlier notes: `docs/archive/docs-versions.md`.
+**Docs version: 321** (2026-12-19): the heavy-reliever-workload direction also in DESIGN.md section 8, with a read-first rule for any packet on workload, fatigue, injuries or the bullpen (owner's direction, `state.md` 343). Earlier notes: `docs/archive/docs-versions.md`.
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan

@@ -205,3 +205,4 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | S | T1 after the current queue; T2 now; T3 by the architect, not a packet | all at once | routine.md 8 | |
 | Dec 19 | — | The busiest reliever's target is MLB's 84–96 innings, replacing section 8's 60–80: **owner's choice** | keep 60–80 | DESIGN.md 8, state 342 | owner's choice |
 | Dec 19 | S | No bullpen packet in R2.3: the rank curve is roster churn (franchise work), the usage pattern a later manager pass | lengthen middle relievers' outings | state 342 | |
+| Dec 19 | — | 🚩 Heavy reliever workload must cost something (lost stuff and/or fatigue and injury risk), sized by design, not data; any packet on workload, fatigue, injuries or the bullpen reads it first: **owner's direction** | free innings at MLB's usage | DESIGN.md 8, plan.md backlog, state 343 | owner's choice |
