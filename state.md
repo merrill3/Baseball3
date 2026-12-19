@@ -4694,6 +4694,90 @@ Readings (Claude's defaults, in `judge.js`'s header, written before step 0 ran):
 - **Why it can't close:** every part of the build (location by type, spot offsets, drift, release link) moves pitches off their targets; the zone scales rise to win the zone back, which narrows the spread; widening it again throws the behind pitches out, and the behind cells have no room left.
 - **The thread's pushback (shown on the owner's copy as "hj's side note"; it was the Duet thread's own):** the head already matches MLB's attack zone and spread, so does this build earn a fifth run at all? **A fair question, and now a fork (Claude's default, S, flagged).** k4's purpose is the tunnel's pairing rate (the head's matched share 16.6 % against MLB's 19.9 %), which feeds k2. **k4m** (`phase2-r23.md` 6.3 item 3i; Sonnet, cloud; report 320) measures whether MLB's pitchers shrink their type gaps when behind (the one mechanism that could free the behind group) and which build part throws the behind pitches out. **If MLB's gaps shrink enough,** k4f builds that measured count shape; **else k4 stops**, the head's location stays, the shortfall is logged for the pitch-location pass, and **k2 runs on the head**. Option not taken: a fifth build now, without the measurement.
 
+## 320. R2.3k4m: location by count, measured; both halves of the fork's test pass, so it points to a fifth run (k4f) (Dec 19, 2026; branch `claude/r23k4m-count` from `claude/optimistic-rubin-5osy34` at `f5e5596`; a cloud session, Sonnet; `phase2-r23.md` 6.3 item 3i; ruling 319; tools only, ships nothing, no lever named)
+### Defaults that shape scope
+| Tier | Default | Option not taken |
+|---|---|---|
+| S | **The fork's first half is read literally:** the weighted mean distance of each type's gap to the same pitcher-season's four-seamer in the same count group, behind against even and ahead pooled ("ea"; 0-0 left out of it, as the packet names "even or ahead"). The noise-corrected reading and the readings against 0-0, even, ahead and 0-0 + even + ahead are printed beside it; every reading but "against 0-0" passes (it doesn't name 0-0) | judge on the noise-corrected rms; on 0-0 + even + ahead |
+| S | **The fork's second half is read on the engine's own zone box** (`B3.data.inZone`, k4d's and k4e's zone) with location by type and the spot offsets switched off together, from k4e's point q2 (its fit point, seed 1; run on seeds 1 and 2); the parts alone, and the same runs from the build with its levers at 1, are beside it | the attack-zone bins as the judge (they are printed) |
+| S | **The shortfall is read against MLB's `formH3` matched share (2024: 19.94, the packet's 19.9), not `h3` (21.27).** My header named `h3`; I corrected it after the first (e) table (the header says so) | the `h3` benchmark |
+| C | No lever is named, as the packet asks. Where a number could be read as one (the count shape of the gaps), it is given as a measurement | a recommended k4f lever |
+### Decided while you were away
+- Nothing beyond the defaults above and the table below.
+### The fork's answer (the numbers are below)
+- **First half (MLB's gaps by count): passes.** The mean type gap behind is **46–48 % smaller than even-or-ahead** (2024 / 2025 / 2026: 0.457 / 0.479 / 0.477; pitcher-bootstrap 95 % intervals 0.44–0.49), bar 25 %. It passes on every reading the packet names (vs even 0.52–0.54, vs ahead 0.33–0.35, vs 0-0 + even + ahead 0.36–0.38, noise-corrected the same to 0.003). **Read the shape before building on it:** the gap is not small *behind* so much as large *with strikes*: 0-0 8.4 in, even 16.8, ahead 12.0, behind 8.1 (2024). Behind is the same as 0-0 (the shrink against 0-0 is only 0.04–0.08). Mostly z (the break types sit 7–15 in under the four-seamer).
+- **Second half (the build's extra behind-count misses): passes.** Location by type and the spot offsets switched off together put back **0.90–0.91 of the extra at q2** (9.2–9.3 of 10.2–10.3 points of behind pitches; located again at levers 1: **0.64** of 14.7–14.9). Location by type alone: 0.61–0.66 at q2, 0.49–0.51 at levers 1. The spot offsets alone are small (0.16–0.18; 0.09–0.11), the drift 0.22–0.24 (0.16–0.17), the release link 0.13–0.16 (0.12).
+- **So the numbers point to the fork's first branch: a fifth run builds a measured count shape (k4f)**, with the caveats in "What the architect should weigh" below. This is my reading of the written test; the ruling is the architect's.
+### Tables (MLB cache v2, 2024–26; the engine seeds 1–2 on the head, k4e's point q2 and the parts-off runs; `tools/lib/audit/r23k4m/out/tables.md` has all of them)
+**(a) The type gap by count group, inches** (units = pitcher-season × type with 15+ pitches of the type and the four-seamer in each of the four groups; weight = the unit's pitches; raw / noise-corrected)
+| | units | 0-0 | even | ahead | behind | ea | shrink vs ea (raw) [95 %] | vs even | vs ahead | vs 0-0 + ea |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MLB 2024 | 1045 | 8.44 / 8.80 | 16.83 / 17.63 | 12.05 / 12.65 | 8.11 / 8.52 | 14.94 / 15.69 | 0.457 [0.442, 0.471] | 0.518 | 0.327 | 0.358 |
+| MLB 2025 | 1085 | 8.39 / 8.77 | 16.76 / 17.54 | 11.82 / 12.41 | 7.73 / 8.15 | 14.84 / 15.57 | 0.479 [0.464, 0.494] | 0.539 | 0.346 | 0.383 |
+| MLB 2026 | 1135 | 7.90 / 8.34 | 16.18 / 17.14 | 11.44 / 12.08 | 7.48 / 7.90 | 14.31 / 15.18 | 0.477 [0.463, 0.491] | 0.537 | 0.346 | 0.379 |
+| the head s1 | 881 | 5.37 | 5.80 | 5.98 | 5.14 | 5.75 | 0.106 [0.078, 0.131] | 0.114 | 0.140 | 0.075 |
+| the head s2 | 912 | 5.30 | 5.80 | 5.98 | 5.12 | 5.76 | 0.111 [0.084, 0.135] | 0.118 | 0.144 | 0.076 |
+| q2 s1 | 888 | 10.44 | 11.58 | 11.07 | 10.50 | 11.33 | 0.074 [0.065, 0.086] | 0.094 | 0.052 | 0.044 |
+| q2 s2 | 919 | 10.50 | 11.50 | 10.99 | 10.50 | 11.25 | 0.066 [0.055, 0.078] | 0.087 | 0.044 | 0.040 |
+- By type, the shrink vs ea runs 0.39 (SI) to 0.52 (CU) in MLB (FC 0.46, SL 0.49, ST 0.51, CH 0.46, FS 0.42); the engine head's is 0.08–0.16 for each. MLB's gap is mostly z (mean dz 0-0 −6.9, even −15.3, ahead −10.6, behind −6.6; dx within ±2). In MLB the ratios to ea (14.7 in, 2024–26 mean) are 0-0 0.56, even 1.13, ahead 0.80, behind 0.53.
+- The head and the build q2 have **no count shape in the gaps at all** (5.1–6.0 in on the head, 10.4–11.6 on q2, across groups); q2's 10.4–11.6 and the head's 5.1–6.0 sit against MLB's 7.9–16.8 (the pooled mean over the four groups is about 12).
+**(b) The within-pitcher plate-spot SD (in; px and pz pooled, pitch-weighted)**
+| | 0-0 | even | ahead | behind | behind ÷ mean(even, ahead) |
+|---|---|---|---|---|---|
+| MLB 2024 / 2025 / 2026 | 9.42 / 9.31 / 9.36 | 9.47 / 9.41 / 9.46 | 9.96 / 9.90 / 9.94 | 8.90 / 8.83 / 8.88 | 0.916 / 0.915 / 0.915 |
+| the head s1 / s2 | 9.11 / 9.10 | 9.78 / 9.77 | 11.10 / 11.13 | 8.98 / 8.98 | 0.860 |
+| q2 s1 / s2 | 9.40 / 9.39 | 9.10 / 9.08 | 9.61 / 9.64 | 9.10 / 9.10 | 0.972 |
+- MLB's spread behind is 8.4 % smaller than the mean of even and ahead, every year. The head's behind spread is on MLB's (8.98 against 8.90); its **ahead** is 11 % too wide (11.1 against 9.96), and q2's count multipliers flatten the shape (its behind is 2 % wide). By type (tables file) every MLB type is 3–5 % narrower behind than at 0-0; the head's is 0–2 % for each type it throws.
+**(c) The build's behind-count pitches outside the engine's zone** (`out-of-zone %` behind = 100 − zone %; the head 42.84 / 42.91; extra = the build's less the head's)
+| run (seed 1; seed 2 within 0.5) | zone % behind | part returned (pts) | share of the extra |
+|---|---|---|---|
+| build, levers at 1 | 42.30 | extra 14.86 | – |
+| q2 (zone scales 1.7 / cap, count multipliers) | 46.97 | extra 10.19 | – |
+| q2, location by type off | 53.21 | 6.24 | 0.61 (s2 0.66) |
+| q2, spot offsets off | 48.56 | 1.59 | 0.16 (0.18) |
+| q2, drift off | 49.42 | 2.45 | 0.24 (0.22) |
+| q2, release link off | 48.28 | 1.31 | 0.13 (0.16) |
+| **q2, location by type + spot offsets off** | 56.22 | 9.24 | **0.91 (0.90)** |
+| q2, all four off | 62.27 | 15.30 | 1.50 (1.51) |
+| levers at 1, location by type off | 49.56 | 7.26 | 0.49 (0.51) |
+| levers at 1, spot offsets / drift / release link off | 43.66 / 44.84 / 44.14 | 1.36 / 2.54 / 1.84 | 0.09 / 0.17 / 0.12 (0.11 / 0.16 / 0.12) |
+| **levers at 1, location by type + spot off** | 51.77 | 9.48 | **0.64 (0.64)** |
+| levers at 1, all four off | 57.36 | 15.06 | 1.01 (1.01) |
+- At q2 the parts sum to more than the build's extra only because q2's zone scales were fitted for the build (with all four off the zone scales alone put 62.3 % in the zone, 5 above the head's): the levers-at-1 rows are the clean reading, and there the four parts account for the whole of the extra (1.01). The parts overlap (type + spot 0.64 against 0.49 + 0.09).
+- Where the pitches go (Savant's bins, behind group, seed 1): the head 33.1 heart / 24.1 shadow-in / 18.9 shadow-out / 19.4 chase / 4.6 waste; q2 24.9 / 22.0 / 19.5 / 23.8 / **9.9** (waste doubled); all four off 35.7 / 26.6 / 19.2 / 15.6 / 3.0.
+**(d) The between-pitcher part of the pair gap, in (k4b's measure; x / z)** MLB 2024 / 25 / 26: gap 2.058 / 2.061 / 1.990 and 2.067 / 2.179 / 2.072; release term 1.05 / 0.93, plate-spot term 1.40 / 1.64, break term 1.17 / 1.28 (2024)
+| (seed 1) | gap x | gap z | release r x / z | plate spot l x / z | break b x / z |
+|---|---|---|---|---|---|
+| the head | 1.27 | 1.54 | 0 / 0 | 0.54 / 0.70 | 1.14 / 1.29 |
+| build, levers at 1 | 2.83 | 2.78 | 1.21 / 0.94 | 1.60 / 1.77 | 1.22 / 1.37 |
+| q2 | 2.76 | 2.71 | 1.20 / 0.95 | 1.58 / 1.77 | 1.17 / 1.29 |
+| q2, location by type off | 2.83 | 2.74 | 1.20 / 0.95 | 1.63 / 1.80 | 1.16 / 1.29 |
+| q2, spot offsets off | 2.60 | 2.34 | 1.21 / 0.95 | 1.21 / 1.01 | 1.15 / 1.30 |
+| q2, drift off | 2.74 | 2.73 | 1.20 / 0.96 | 1.55 / 1.77 | 1.16 / 1.31 |
+| **q2, release link off** | **2.09** | **2.28** | 1.20 / 0.94 | 1.28 / 1.54 | 1.18 / 1.31 |
+| q2, location by type + spot off | 2.64 | 2.30 | 1.20 / 0.94 | 1.26 / 1.04 | 1.14 / 1.27 |
+| q2, all four off | 1.78 | 1.81 | 1.20 / 0.94 | 0.55 / 0.66 | 1.16 / 1.29 |
+- Against MLB (2.06 / 2.07), q2 is 0.70 / 0.64 over. **The release link alone takes it to 2.09 / 2.28** (0.66 / 0.43 in: 0.95 and 0.67 of the excess); the spot offsets alone take it to 2.60 / 2.34 (0.16 / 0.37 in: 0.22 and 0.58 of the excess); location by type and the drift add nothing (±0.1). So the parts that put the behind pitches out of the zone (location by type) and the parts that make the between-pitcher gap too wide (the release link, the spot offsets) are **different parts**. With the release link off, the between part is 1.6 % over MLB's on x and 10.3 % over on z (k4e's rule band is ± 10 %: x inside, z just outside); seed 2 the same (2.08 / 2.36). The release term itself is 1.20 / 0.95 against MLB's 1.05 / 0.93 (seed 1, any run).
+**(e) The matched share by count group** (matched pairs ÷ all pairs; the pair's second pitch's count; a second pitch is never at 0-0, so that column is empty; the pair share of each group in the last three)
+| | even | ahead | behind | all | pair share even / ahead / behind |
+|---|---|---|---|---|---|
+| MLB 2024 formH3 (the 19.9 target) / h3 | 21.36 / 23.21 | 20.83 / 22.14 | 17.69 / 18.44 | **19.94** / 21.27 | 40.2 / 24.8 / 35.0 |
+| MLB 2025 / 2026 formH3 | 21.53 / 22.53 | 20.91 / 21.47 | 17.74 / 18.30 | 20.04 / 20.76 | 39.8 / 24.8 / 35.4; 39.6 / 24.6 / 35.8 |
+| the head s1 / s2 | 17.35 / 17.40 | 16.16 / 16.46 | 16.00 / 16.36 | 16.58 / 16.80 | 40.2 / 24.3 / 35.4 |
+| q2 s1 / s2 | 18.42 / 18.56 | 17.76 / 17.84 | 16.23 / 16.29 | 17.37 / 17.46 | 37.0 / 21.7 / 41.3 |
+- **The head's shortfall against MLB 2024 formH3 is 3.36 points (seed 1; 3.14 on seed 2), all of it rate** (mix −0.01): **even −1.61, ahead −1.14, behind −0.60** (as matched-share gaps: −4.0, −4.7, **−1.7** points). So **about 82 % of the shortfall sits in even and ahead counts, and the behind group is nearest MLB's (16.0 against 17.7)**. Against 2025 and 2026 (formH3 20.0, 20.8) it is 3.5 and 4.2 (MLB's own rate drifts up). By the first pitch's count (2024 h3, head s1): MLB 21.7 / 19.0 / 22.2 / 22.9 (0-0, even, ahead, behind), head 17.8 / 14.0 / 16.0 / 18.5.
+- q2 closes 0.8 of the points overall and moves the pair mix (behind pairs 35.4 → 41.3 % of all: the behind pitches cost it more walks, k4e's tables).
+### What the architect should weigh (information, no lever)
+1. The measured count shape is **a z shape that follows the strikes**, and behind sits at 0-0's level; a build that scales the behind gap down would be matching 0-0, not a shrink from it. The engine's gaps are flat by count in both the head and the build (the head about 5.5 in, MLB's 7.7–16.8).
+2. The part that throws behind pitches out of the box, location by type, is the same part the shape would scale; the release link (the between-pitcher excess) and the spot offsets are not the ones the count shape reaches.
+3. The head's matched-share shortfall is in even and ahead counts, where MLB's gaps are largest and the head's flattest (even 5.8 against MLB's 16.8). Behind, where a count shape could free zone, the head is within 1.7 points of MLB's matched share already.
+4. Not measured here: whether the engine's own aim (the zone table by count, the chase and waste targets) already carries a count shape on the off-zone pitches that the type offsets would double up on; the build's behind waste share (9.9 % against the head's 4.6 %) hints that it does.
+### Gates
+`js/` is untouched: the branch's `js/` is `f5e5596`'s (`git diff f5e5596 HEAD -- js` is empty); build.patch was applied only in a scratch worktree. `node tools/test.js`: all tests passed (304; the build's 305 includes its own added assertion, which the patch carries and this branch doesn't). `node tools/gametest.js 1000 7`: all checks passed, checksum **405e6d40** (the starting head's, as k4e recorded). No seasons or ladders: nothing was changed in `js/`, so there is no after to compare.
+**Tools:** `tools/lib/audit/r23k4m/` (`measure.js` the shared readers with the pre-registration at the top, `mlb.js` the cache pass, `engine.js` one engine season, `tweak.js` the parts switches, `runs.sh`, `tables.js`; outputs in `out/`: `mlb.json`, `runs/` (32 engine runs), `tables.md`). Reused: k1b's `common.js`, k4b's `scatter.js` and `mlb.js` (the pitch store code is its `season()`), k4d's `engine.js` run(), k4e's `tweak.js` and q2's settings. Check against earlier work: MLB's (b) matches k4e's targets (9.42 / 9.47 / 9.96 / 8.90 in 2024), and my q2 seed-1 run reproduces k4e's (241,150 behind pitches, zone 46.97 %).
+**Method notes, for honesty:** the method header of `measure.js` was written before the first MLB number was read, but its first commit came after that run, so the git history can't show the order; one correction was made after the first (e) table (the 19.9 % is `formH3`, not `h3`; the header says so). The extra `l1` runs (the parts off from the build with levers at 1) were added after the first (c) table was read, to take q2's fitted levers out of the share; both sets are shown. Nothing was loosened or deleted; no test changed.
+**Hand-off (for the architect):** nothing to merge in `js/`; this report and the tools. By the written fork the numbers point to k4f; points 1–4 above are what to weigh when writing it. The gates are in the section above.
+
 ## 322. r5 written (Dec 19, 2026; architect session 2; the owner asked the architect to write it)
 - **r5** (`phase2-r23.md` 6.3 item 1m; report 321; Opus medium in Duet): the earned-run rule in `game.js` carries an error's, a passed ball's and a pickoff error's help forward under 9.16(a), fixes r4's over-flag, and is checked against r4's `rescore.js` as the answer key (disagreement under 0.2 %), built on r3's candidate with its fitted values. r2 + r3 + r5 are judged together on **fresh seeds 10–12** under r3's corrected table (charter 5.8: a failed packet re-runs on fresh seeds). Claude's defaults (S): no refit of r3's levers (a scoring fix moves no event rates); where the packet thinks the oracle is wrong against 9.16's text, the architect rules (option not taken: the packet decides alone). The fork, set now: if only the earned share misses, the next step is r4's third branch (the unbuilt errors) plus the base-state check.
 
@@ -4702,3 +4786,9 @@ Readings (Claude's defaults, in `judge.js`'s header, written before step 0 ran):
 - **A flaw in the noise check, found here (Claude's default, S, flagged):** j3b2's step 0 ran on its own starting point, which sits near the edges of K %, the whiffs and mean LA by construction, so the check widened every band ×2.05 to absorb that **level** (FS whiffs passed at 1.54 against a written ±1.0). 308 handled a level in a part the packet doesn't move; this is the same thing in parts it does move. **Rule from now (charter 5.6 "Spread, not the start's level"):** each part is re-centred on the unchanged engine's six-set mean, so the check measures spread only. j3b2's verdict doesn't change (it fails on triples either way). r5's table (r3's ×1.15, which already read the new parts as spread) stands.
 - **Also flagged:** seeds 4–9 run hotter than seeds 1–3 on the same engine (runs 4.63 against 4.38; HR 1.236 against 1.10). Every gate on seeds 1–3 has been on a cool sample. Noted for the final review's re-pin; no rule changed yet.
 - **Next: j3t** (`phase2-r23.md` 6.3 item 1n; Sonnet, cloud; report 324): where MLB's triples come from and what stops the engine's, with the corner and center field depths apart, the wall bounce, the track roll and the send rule swept alone. Option not taken: a second outfield lever without the measurement (2: a measuring packet before every mechanism).
+
+## 325. The architect's review of k4m; k4f written (Dec 19, 2026; architect session 2; merged `claude/r23k4m-count` @ c36063b, tools only)
+- **k4m accepted** (report 320; Sonnet, cloud). **MLB's pitchers pull their off-speed pitches toward the fastball when behind:** the mean type gap is 46–48 % smaller behind than even-or-ahead (0-0 8.4 in, even 16.8, ahead 12.0, behind 8.1; mostly vertical). The head and k4e's build have no count shape at all. Location by type plus the spot offsets cause 0.64–0.91 of the build's extra behind-count misses. The release link and the spot offsets, not location by type, widen the between-pitcher gap. The head's matched-share shortfall sits mostly in even and ahead counts.
+- **The fork (319): branch 1, a fifth run.** Both halves pass (gap shrink 0.46–0.48 against the 0.25 bar; 0.64–0.91 against 0.5).
+- **The owner's prediction ("yes, they pull them closer, and rely on fastballs more"): right on both.** The fastball lean was already in the engine (`manager.js`'s behind weight); the aim shape wasn't.
+- **k4f written** (`phase2-r23.md` 6.3 item 3j; report 326; Opus medium in Duet): k4e's build plus `typeSpot` × MLB's measured count factor per type (set, not fitted), the zone scales and count spreads refit, and a new lever, `spotSd`'s scale fitted to MLB's between-pitcher gap (charter 5.7: the gap was the one target with no lever in k4e). Claude's defaults (S): per-type count factors where k4m's tables have them (option not taken: the pooled four); `spotSd` as the between-gap lever rather than the release link (option not taken: a lower `relc`, which would leave MLB's measured link).
