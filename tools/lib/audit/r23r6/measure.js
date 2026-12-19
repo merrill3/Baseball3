@@ -147,6 +147,7 @@ for (const seed of seeds) {
     errors_r5def_tg: per(t.roe + adv + t.poe), sb_tg: per(t.sb), cs_tg: per(t.cs), sb_pct: +(t.sb / (t.sb + t.cs)).toFixed(4),
     sbe_per_sb: t.sb ? +(t.sbe / t.sb).toFixed(4) : null,
     earned_share_team: +(t.te / t.runs).toFixed(4), earned_share_pitchers: +(t.er / t.runs).toFixed(4),
+    counts: { runs: t.runs, earned_team: t.te, earned_pitchers: t.er, ci: t.ci, sbe: t.sbe, roe: t.roe, adv: adv, poe: t.poe, sb: t.sb, cs: t.cs }, earned_share_team_exact: t.te / t.runs,
     wp_tg: per(t.wp), pb_tg: per(t.pb), wppb_tg: per(t.wp + t.pb), bk_tg: per(t.bk), bkpoe_tg: per(t.bk + t.poe), k3_tg: per(t.k3),
     runs_tg: per(t.runs), hr_tg: per(t.hr), earned_share: +(t.er / t.runs).toFixed(4), unearned_tg: per(t.runs - t.te), unearned_pitchers_tg: per(t.runs - t.er),
     unearned_by_source_tg: perObj(t.unearned), between_runs_tg: per(t.betweenRuns),
