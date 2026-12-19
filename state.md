@@ -4890,3 +4890,27 @@ k4e's rule (3h), unchanged, judged by `tools/lib/audit/r23k4f/judge.js` (k4e's p
   5. **Levels:** none of k2's gated parts sits outside its band on the head (HR is judged as drift, 308).
   6. **State and saves:** the first draft read a pitcher's last 200 pairs (memory across games, a save change). **Fixed:** the asymmetric form reads the pitcher's arsenal's expected matched-choice rate, fixed per pitcher. Shown change: Game Calling gains an effect (owner's choices 273, 274); the Library, player page and Reference are the architect's browser checks.
   7. **Prediction (the architect's):** the chase gradients land; Game Calling reads about 0.01–0.02 runs per +10. **Main risk:** K % or BB % drifting past their bands through the whiffs and contact on matched pitches, which the centring doesn't cover.
+
+## 330. R2.3k2b: the tunnel term on both sides, and Game Calling, on the head's pitch locations (Dec 19, 2026; branch `claude/r23k2b-tunnel` from `claude/optimistic-rubin-5osy34` at `2f04c36`; a Duet thread session, Opus medium; `phase2-r23.md` 6.3 item 3k; ruling 329, plan review 331)
+### Defaults that shape scope
+*(filled in as the packet goes; each also in `docs/overhaul/defaults.md`)*
+### The rule after the noise check (step 0; written and committed before the build and the fit)
+The packet's rule (6.3 item 3k), judged by `tools/lib/audit/r23k2b/judge.js` (the header lists every part, its reading and its seeds). The noise check: the unchanged head on seeds 4–9 as six seed sets (the cyclic triples (4,5,6) … (9,4,5), each read as seeds 1–3), **every part re-centred on the six sets' own mean** (charter 5.6, "Spread, not the start's level", 323). HR and `class.FB_HR` stay drift (308), against the before on seeds 1–3, outside the factor.
+- **The seeds 4–9 runs are k4d's** (`tools/lib/audit/r23k4d/out/noise/`, made on `a32c233`), as k4e and k4f used them: `js/` is identical from `a32c233` to this branch's start (`git diff a32c233 2f04c36 -- js` is empty). k4d's `engine.js` already reads k2's tunnel measure (the matched and unmatched chase residuals), so no new runs were needed for it.
+- **The catcher's choice-excess SD has no spread on the unchanged engine:** Game Calling plays nothing there, and `callsd.js` plays its three levels on the same league and the same games, so every level reads the same and the slope is exactly 0 on every set. It is left out of the factor and judged as written (Claude's default, C).
+- **Result: F = 1.00, no widening.** Largest need by part: runs 0.57, bb 0.43, ledger 0.38, hit 0.37, k 0.30, miss 0.20 (`out/noise.json`, `out/noise.txt`).
+
+| part | the rule (F = 1) |
+|---|---|
+| matched chase residual, seed 1 and seed 2 | MLB's +4.27 ± 1.0 (3.27–5.27) |
+| unmatched chase residual, seed 1 and seed 2 | MLB's −4.23 ± 1.0 (−5.23 to −3.23) |
+| the catcher's choice-excess SD, seed 1 and seed 2 | MLB's 0.80 ± 25 % (0.60–1.00) |
+| runs, each of seeds 1–3 | 4.3–4.6 |
+| K %, mean of seeds 1–3 | the before's ± 0.7165 (the drift guard's band) |
+| BB %, mean of seeds 1–3 | the before's ± 0.3120 (the drift guard's band) |
+| ledger: any rolled part but strikeouts and walks + HBP (FB read without FB HR) | 0.05 against the before |
+| season's time, seed 1 (alone runs) | the before's + 3 % |
+| `gametest.js 1000 7` | all checks passed |
+| Game Calling's paired worth per +10 | reported, not gated (owner's choice, 273) |
+| HR (drift) | mean of seeds 1–3 within 0.1034 of the before's mean |
+| `class.FB_HR` (drift) | rate / context / advance within the guard's ledger band and its 0.05 cap |
