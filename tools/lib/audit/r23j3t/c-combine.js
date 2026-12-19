@@ -22,7 +22,7 @@ const J = (n) => JSON.parse(fs.readFileSync(path.join(dir, n + '.json'), 'utf8')
 const vec = (n) => { const j = J(n), ss = ['s1', 's2', 's3'].map((k) => j.seasons[k]); const b = j.hitters.bloops;
   return { t: ss.map((s) => s.triples), d: ss.map((s) => s.doubles), r: ss.map((s) => s.runs), h: ss.map((s) => s.hr), b: [b.s1, b.s2, b.s3] }; };
 const base = vec('base');
-const files = fs.readdirSync(dir).filter((x) => x.endsWith('.json')).map((x) => x.slice(0, -5)).filter((n) => n !== 'base');
+const files = fs.readdirSync(dir).filter((x) => x.endsWith('.json')).map((x) => x.slice(0, -5)).filter((n) => /^(of|wb|ro|db|turn|judge)/.test(n) && !/_456$/.test(n)); // the alone-sweep grid only (not verify*, info*, base456)
 const FAM = (n) => (n.startsWith('of') ? 'D' : n.startsWith('wb') ? 'W' : n.startsWith('ro') && n !== 'rog6' ? 'R' : n === 'rog6' ? 'G' : 'S');
 const NEWKEYS = (n) => (n.startsWith('of') ? 2 : n.startsWith('ro') && n !== 'rog6' ? 1 : n.startsWith('db') ? 1 : 0);
 // the move as a share of the lever's own swept range, from the base value

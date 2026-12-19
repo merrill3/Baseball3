@@ -1,0 +1,24 @@
+                                s4      s5      s6   pooled
+runs a team-game             4.431   4.523   4.578    4.510
+HR                           1.119   1.155   1.182    1.152
+doubles                      1.566   1.603   1.617    1.595
+triples                      0.133   0.143   0.130    0.136
+mean LA                      13.46   13.84   14.16    13.82
+K %                          22.13   22.24   22.42    22.26
+GIDP                         0.633   0.637   0.601    0.624
+pop-ups                      2.665   2.723   2.748    2.712
+95+ fly balls                2.272   2.298   2.321    2.297
+opposite FB HR %              6.02    6.48    6.64     6.38
+opposite FB 100+ %            7.86    7.52    7.96     7.78
+95+ FB pull %                 45.6    45.0    45.8     45.4
+whiff FF                      21.6    22.0    21.9     21.8
+whiff SI                      13.3    13.0    13.0     13.1
+whiff FC                      22.8    22.3    23.0     22.7
+whiff SL                      32.5    32.5    32.6     32.5
+whiff CU                      31.3    33.1    32.1     32.2
+whiff CH                      31.2    30.9    31.0     31.1
+whiff FS                      33.8    34.8    35.8     34.8
+hitter-seasons 872 (low tercile 288): in-play slope -0.74, whole -0.17, low in-play -2.48
+low tercile bloops hit: s4 0.638, s5 0.654, s6 0.630, all 0.640
+low tercile weak FB hit: s4 0.263, s5 0.260, s6 0.261, all 0.261
+vars: B3_WB=0.1 B3_DB3=-0.4 B3_ROG=6; seeds 4 5 6
