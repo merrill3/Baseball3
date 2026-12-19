@@ -1,0 +1,396 @@
+season 2027 (seed 1): 2432 games, 733494 pitches, 193.0 s
+season 2028 (seed 2): 2431 games, 736468 pitches, 94.8 s
+pass 1: 2213 player-seasons
+pass 2: 1469962 pitches -> /tmp/batladder-xXs1DY/tables/players.json.gz
+batladder: 0 pitches unmatched, 95 without a run value
+season 2027 (seed 1): 2430 games, 728033 pitches, 96.3 s
+season 2028 (seed 2): 2431 games, 730607 pitches, 99.9 s
+pass 1: 2231 player-seasons
+pass 2: 1458640 pitches -> /tmp/batladder-VlOOfs/tables/players.json.gz
+batladder: 0 pitches unmatched, 70 without a run value
+Batter ladders (R2.2a): 2 season(s) from seed 1, 4860 games, 697 batter-seasons; links both
+
+== B1: the batter ladders (batter-seasons, B1's filter: 250+ PA or 300+ competitive swings)
+pass      L1.contact.zone_contact: zone contact, %
+          engine 70.61 / 77.78 / 82.21 / 85.8 / 90.61  (width 1.18x)  (n 697)
+          MLB    74.33 / 79.8 / 83.41 / 86.86 / 91.28  (n 1107)
+pass      L1.contact.whiff: whiffs per swing, %
+          engine 17.21 / 22.89 / 26.75 / 31.7 / 38.59  (width 1.07x)  (n 697)
+          MLB    14.67 / 20.8 / 25 / 29.47 / 34.65  (n 1107)
+pass      L1.contact.fb_whiff: whiffs per swing at fastballs and the rest (not off-speed), %
+          engine 12.5 / 18.83 / 22.61 / 27.45 / 35.59  (width 1.14x)  (n 697)
+          MLB    9.57 / 15.29 / 19.55 / 23.43 / 29.83  (n 1107)
+pass      L1.vision.off_whiff: whiffs per swing at off-speed, %
+          engine 21.04 / 27.95 / 32.7 / 37.74 / 44.97  (width 0.98x)  (n 697)
+          MLB    19.31 / 26.61 / 32.07 / 37.37 / 43.82  (n 1107)
+pass      L1.vision.brk_whiff: whiffs per swing at breaking balls, %
+          engine 20.16 / 28.07 / 33.46 / 38.35 / 45.87  (width 1.03x)  (n 697)
+          MLB    19.01 / 26.83 / 32.16 / 37.25 / 43.91  (n 1107)
+pass      L1.raw_power.bat_speed: mean bat speed, competitive swings, mph
+          engine 67.48 / 70.5 / 71.92 / 73.34 / 76.17  (width 0.99x)  (n 697)
+          MLB    67.3 / 69.98 / 71.73 / 73.46 / 76.07  (n 1107)
+pass      L1.raw_power.bat_speed_p90: 90th-percentile bat speed, mph
+          engine 72 / 75 / 76.5 / 78 / 80.5  (width 0.94x)  (n 697)
+          MLB    72 / 74.5 / 76.5 / 78 / 81  (n 1107)
+pass      L1.raw_power.ev: mean exit speed, balls in play, mph
+          engine 85.52 / 87.96 / 89.35 / 90.78 / 93.02  (width 0.83x)  (n 697)
+          MLB    83.62 / 86.75 / 88.59 / 90.28 / 92.63  (n 1107)
+pass      L1.raw_power.ev_p90: 90th-percentile exit speed, mph
+          engine 101 / 103 / 105 / 106 / 108  (width 0.78x)  (n 697)
+          MLB    100 / 103 / 104 / 106 / 109  (n 1107)
+pass      L1.raw_power.maxev: mean of max(EV, 88), mph
+          engine 92.15 / 93.43 / 94.19 / 95 / 96.53  (width 0.92x)  (n 697)
+          MLB    91.88 / 93.11 / 94.07 / 95.06 / 96.64  (n 1107)
+pass      L1.raw_power.blast: blasts per contact, %
+          engine 6.95 / 10.53 / 12.81 / 15.01 / 19.46  (width 0.8x)  (n 697)
+          MLB    5.86 / 10.2 / 13.13 / 16.57 / 21.41  (n 1107)
+pass      L1.swing_path.la: mean launch angle, deg
+          engine 6.6 / 11.11 / 14.43 / 17.8 / 22.63  (width 1.04x)  (n 697)
+          MLB    5.56 / 10.44 / 13.38 / 16.49 / 20.99  (n 1107)
+miss      L1.launch.la_sd: launch-angle spread (SD), deg
+          engine 22.91 / 26.56 / 28.7 / 31.14 / 34.46  (width 1.61x)  (n 697)
+          MLB    24.91 / 27.04 / 28.45 / 29.86 / 32.09  (n 1107)
+pass      L1.launch.vwe_sd: vertical where-error: SD of LA less attack angle, deg [engine plane: SWING.attack + pathLA x Swing Path, one per hitter; so it equals the LA spread]
+          engine 22.91 / 26.56 / 28.7 / 31.14 / 34.46  (width 1.49x)  (n 697)
+          MLB    23.79 / 26.11 / 27.63 / 29.02 / 31.52  (n 1107)
+info      L1.launch.popup: pop-ups per ball in play, % (info: Statcast's bb_type; counted as R2.2d2 la.over50)
+          engine 5.19 / 8.26 / 10.61 / 13.49 / 18.21  (width 1.37x)  (n 697)
+          MLB    2.98 / 5.07 / 6.94 / 9.08 / 12.5  (n 1107)
+pass      B1.json gb: ground balls per ball in play, % (out/B1.json's pooled ladder)
+          engine 34.05 / 40.2 / 46.03 / 51.26 / 58.98  (width 1.26x)  (n 697)
+          MLB    31.75 / 37.28 / 41.67 / 46.08 / 51.48  (n 362)
+pass      B1.json sweet: sweet spot (LA 8-32) per ball in play, % (out/B1.json's pooled ladder)
+          engine 26.64 / 31.09 / 34.36 / 37.5 / 42.34  (width 1.31x)  (n 697)
+          MLB    30.1 / 33.57 / 35.79 / 38.21 / 42.08  (n 362)
+miss      L1.swing_path.pull: pull per ball in play, %
+          engine 28.91 / 32.68 / 35 / 37.19 / 41.21  (width 0.61x)  (n 697)
+          MLB    29.93 / 35.82 / 39.74 / 44.11 / 50  (n 1107)
+pass      L1.discipline.chase: chase (swings out of the zone), %
+          engine 20.23 / 25.06 / 28.54 / 32.54 / 39.55  (width 0.99x)  (n 697)
+          MLB    19.98 / 24.98 / 29 / 33.03 / 39.56  (n 1107)
+pass      L1.aggressiveness.zone_swing: zone swing, %
+          engine 59.34 / 64.74 / 69.06 / 73.91 / 79.72  (width 1.09x)  (n 697)
+          MLB    57.86 / 63.79 / 67.38 / 71.08 / 76.52  (n 1107)
+miss      L1.vision.gap: off-speed chase less fastball chase, pts
+          engine -7.38 / -2.73 / 0.46 / 3.67 / 9.56  (width 0.85x)  (n 697)
+          MLB    -3.19 / 2.58 / 6.94 / 11.13 / 16.82  (n 1107)
+pass      L1.discipline.swing_take: swing/take value, runs per 100 pitches [scored with MLB 2025's run value by count and result]
+          engine -1.1 / -0.4 / 0.14 / 0.63 / 1.28  (width 0.93x)  (n 697)
+          MLB    -1.41 / -0.58 / -0.06 / 0.48 / 1.14  (n 1107)
+miss      L1.swing_path.attack_angle: mean attack angle, deg [engine plane: SWING.attack + pathLA x Swing Path, one per hitter]
+          engine 8.83 / 11.98 / 13.81 / 16.17 / 19.32  (width 0.91x)  (n 697)
+          MLB    4.26 / 7.77 / 9.84 / 12.22 / 15.76  (n 1107)
+not built L1.launch.aa_sd: attack-angle spread within a hitter, deg
+          engine not built (one plane per hitter)  (n 0)
+          MLB    7.67 / 8.8 / 9.67 / 10.62 / 11.89
+not built L1.launch.ideal_aa: share of swings with attack angle 5-20, %
+          engine not built (one plane per hitter)  (n 0)
+          MLB    38.16 / 45.82 / 50.84 / 56.26 / 63.79
+not built L1.contact.miss_dist: miss distance on whiffs, in
+          engine not built (no bat-to-ball distance)  (n 0)
+          MLB    1.92 / 2.61 / 3.05 / 3.52 / 4.28
+not built L1.contact.lateral_sd: lateral contact point SD, in
+          engine not built (no lateral contact point)  (n 0)
+          MLB    5.68 / 6.05 / 6.35 / 6.64 / 7.06
+
+== Exit speed by batted-ball type (R2.2d2; MLB: Statcast 2024-2026, every ball in play, the architect's cache, state.md 176)
+miss      R2.2d2 ev.la under 10: mean exit speed, launch angle under 10 deg, mph (pass within 1)
+          engine 87.97  (n 111631)
+          MLB    86.5
+pass      R2.2d2 ev.la 10-25: mean exit speed, launch angle 10-25 deg, mph (pass within 1)
+          engine 93.56  (n 56181)
+          MLB    93.4
+miss      R2.2d2 ev.la 25-50: mean exit speed, launch angle 25-50 deg, mph (pass within 1)
+          engine 91.89  (n 48285)
+          MLB    90
+pass      R2.2d2 ev.la over 50: mean exit speed, launch angle over 50 deg, mph (pass within 1)
+          engine 81.39  (n 26470)
+          MLB    82
+info      R2.2d2 ev.type ground_ball: mean exit speed, ground balls (Statcast's bb_type; engine: its launch-angle band), mph
+          engine 87.97 (3.07)  (n 111631)
+          MLB    84.9
+info      R2.2d2 ev.type line_drive: mean exit speed, line drives (Statcast's bb_type; engine: its launch-angle band), mph
+          engine 93.56 (-0.24)  (n 56181)
+          MLB    93.8
+info      R2.2d2 ev.type fly_ball: mean exit speed, fly balls (Statcast's bb_type; engine: its launch-angle band), mph
+          engine 91.88 (-0.22)  (n 48368)
+          MLB    92.1
+info      R2.2d2 ev.type popup: mean exit speed, pop-ups (Statcast's bb_type; engine: its launch-angle band), mph
+          engine 81.37 (4.47)  (n 26387)
+          MLB    76.9
+info      R2.2d2 ev.fb_minus_gb: fly balls' edge over ground balls, mph (by type; by band MLB 3.5)
+          engine 3.92  (n 242567)
+          MLB    7.2
+info      R2.2d2 la.shares: shares of balls in play by band, under 10 / 10-25 / 25-50 / over 50, % (MLB: by type, as the architect listed them)
+          engine 46.02 / 23.16 / 19.91 / 10.91  (n 242567)
+          MLB    43.8 / 22 / 23.8 / 10.4
+pass      R2.2d2 la.over50: balls in play over 50 deg, % (pass within 1.5 points; beside L1.launch.popup, Statcast's bb_type pop-up)
+          engine 10.91  (n 242567)
+          MLB    10.4
+pass      R2.2d2 la.p90: the league's 90th-percentile launch angle, deg (pass within 2)
+          engine 52.4  (n 242567)
+          MLB    51
+
+== Squared-up
+pass      L1.contact.sq_contact: squared-up per contact, Savant's way (plate speed, fouls counted), %
+          engine 27.87 / 31.21 / 33.33 / 35.72 / 39.38  (width 0.84x)  (n 697)
+          MLB    25.99 / 29.9 / 32.63 / 35.42 / 39.74  (n 1107)
+pass      L1.timing.sq_contact: squared-up per tracked contact, B1's way (release speed), %
+          engine 35.82 / 39.87 / 42.93 / 46.12 / 51.29  (width 0.84x)  (n 697)
+          MLB    33.82 / 38.85 / 42.62 / 46.32 / 52.25  (n 1107)
+pass      L1.timing.sq_swing: squared-up contacts per competitive swing, %
+          engine 23.56 / 28.89 / 32.17 / 35.89 / 42.01  (width 0.95x)  (n 697)
+          MLB    21.9 / 26.25 / 30.08 / 34.12 / 41.34  (n 1107)
+miss      G-SQ residual: squared-up's residual after bat speed, zone contact, vwe_sd, timing_sd and depth (B2's model on the engine's columns), split-half SB, mean of seasons
+          engine 0.36 [0.116, 0.529]  (n 697)
+          MLB    0.509 [0.397, 0.603]  (n 362)
+miss      G-SQ worth: +-1 SD of that residual in runs per 600 PA (engine: the same season; MLB: the next)
+          engine 5.206  (n 663)
+          MLB    2.267 [0.291, 4.395]  (n 264)
+
+== R2.2s: Contact and Barrel apart (batter-seasons, B2's columns, seasons pooled; MLB: the architect's reading of the cache, 772 hitter-seasons 2024-2026)
+miss      R2.2s r.zc_sq: r of zone contact with squared-up (Savant's way), raw
+          engine 0.618  (n 697)
+          MLB    0.47
+miss      R2.2s r.zc_sq.held: r of zone contact with squared-up, bat speed held (partial r)
+          engine 0.411  (n 697)
+          MLB    0.12
+pass      R2.2s r.zc_lasd: r of zone contact with LA spread (vwe_sd), raw (bat speed held: MLB 0.04)
+          engine -0.048  (n 697)
+          MLB    -0.01
+info      R2.2s r.zc_lasd.held: r of zone contact with LA spread, bat speed held (info)
+          engine -0.05  (n 697)
+          MLB    0.04
+info      R2.2s r.sq_lasd: r of squared-up with LA spread (info; R2.4 may need a Barrel-Launch link)
+          engine -0.344  (n 697)
+          MLB    -0.21
+info      R2.2e r.zc_fsq: r of zone contact with squared-up per fair ball, raw (info)
+          engine 0.221  (n 697)
+          MLB    0.2
+miss      R2.2e r.zc_fsq.held: r of zone contact with squared-up per fair ball, bat speed held (contact,barrel's fit)
+          engine -0.003  (n 697)
+          MLB    -0.16
+pass      R2.2e foul.sq_ratio: fouls squared up (the exit-speed rule) over fair balls squared up, league; engine 27.46 % of 250961 fouls against 70.92 % of fair balls
+          engine 0.387  (n 477136)
+          MLB    0.37 (24.4 / 65.4)
+
+== Timing (engine depth: 29.2 in less timing ms x plate speed)
+pass      L1.timing.depth_mean: mean contact depth, in [the league level is MLB's by construction; the spread is the engine's]
+          engine 23.44 / 27.31 / 29.54 / 32.09 / 35.69  (width 1.12x)  (n 697)
+          MLB    23.83 / 27.03 / 29.2 / 31.31 / 34.76  (n 1107)
+miss      L1.timing.timing_sd: timing consistency: SD of depth after location, speed and type, in
+          engine 25.33 / 26.5 / 27.33 / 28.3 / 29.7  (width 2.41x)  (n 697)
+          MLB    6.33 / 6.79 / 7.11 / 7.5 / 8.14  (n 1107)
+pass      L1.timing.timing_sd relative: timing consistency relative to the median hitter's (each hitter's timing_sd / the median)
+          engine 0.93 / 0.97 / 1 / 1.04 / 1.09  (width 0.63x)  (n 697)
+          MLB    0.89 / 0.95 / 1 / 1.05 / 1.14  (n 1107)
+info      R2.2c hidden timing draw: each hitter's hidden early / late lean and consistency (B3.tune.TIMING; worth: node tools/timingdraw.js, gate +-1 run per 600 PA)
+          engine lean 2.5 ms SD, consistency 0.045 (SD of its log); depth and consistency rows above  (n 0)
+          MLB    spec 6.1
+
+== B3: Raw Power's costs (engine seasons pooled, B3's code)
+pass      L1.raw_power.effort.whiff: effort: within-batter whiff, adjusted (per SD of the swing's bat speed)
+          engine 0.674 [0.567, 0.784]  (n 697)
+          MLB    0.48 [0.197, 0.762]
+miss      L1.raw_power.effort.sq_timed: effort: within-batter squared-up, depth held (per SD)
+          engine -2.876 [-3.032, -2.721]  (n 697)
+          MLB    -0.784 [-1.108, -0.458]  (n 362)
+pass      L1.raw_power.effort.ev: effort: within-batter exit speed, adjusted (per mph of the swing's bat speed)
+          engine 0.625 [0.608, 0.642]  (n 697)
+          MLB    0.616 [0.588, 0.645]
+miss      L1.raw_power.speedCost.whiff: speedCost: across hitters, whiff % (per mph of mean bat speed)
+          engine 1.798 [1.673, 1.925]  (n 697)
+          MLB    1.369 [1.183, 1.566]
+miss      L1.raw_power.speedCost.zone_contact: speedCost: across hitters, zone contact % (per mph)
+          engine -1.762 [-1.88, -1.635]  (n 697)
+          MLB    -0.997 [-1.151, -0.834]  (n 362)
+miss      L1.raw_power.speedCost.sq_contact: speedCost: across hitters, squared-up % (B1's way) (per mph)
+          engine -1.189 [-1.312, -1.066]  (n 697)
+          MLB    -1.561 [-1.715, -1.376]  (n 362)
+pass      L1.raw_power.speedCost.la_sd: speedCost: across hitters, LA spread, attack angle held [engine plane: SWING.attack + pathLA x Swing Path, one per hitter] (per mph)
+          engine 0.026 [-0.077, 0.123]  (n 697)
+          MLB    0.089 [0.007, 0.165]  (n 362)
+not built L1.raw_power.speedCost.miss_dist: speedCost: across hitters, miss distance
+          engine not built (no bat-to-ball distance)  (n 0)
+          MLB    0.072 [0.049, 0.096]
+miss      L1.raw_power.barrelCost.ev: barrelCost: across hitters, mean exit speed (per mph)
+          engine 0.738 [0.695, 0.781]  (n 697)
+          MLB    0.645 [0.581, 0.719]  (n 362)
+pass      L1.raw_power.barrelCost.ev_p90: barrelCost: across hitters, 90th-percentile exit speed (per mph)
+          engine 0.851 [0.825, 0.878]  (n 697)
+          MLB    0.854 [0.804, 0.899]  (n 362)
+pass      L1.raw_power.twoStrike.bat: twoStrike: bat speed, every swing, adjusted (per two strikes)
+          engine -0.998 [-1.016, -0.979]  (n 697)
+          MLB    -1.026 [-1.13, -0.923]  (n 362)
+miss      L1.raw_power.twoStrike.whiff: twoStrike: whiff points, adjusted (per two strikes)
+          engine -6.779 [-6.985, -6.591]  (n 697)
+          MLB    -5.921 [-6.346, -5.524]  (n 362)
+miss      L1.raw_power.twoStrike.ev: twoStrike: exit speed in play, adjusted (per two strikes)
+          engine -0.891 [-1.016, -0.766]  (n 697)
+          MLB    0.604 [0.372, 0.821]  (n 362)
+miss      L1.raw_power.batSd: within-batter SD of competitive-swing bat speed, mph (300+ competitive swings)
+          engine 3.14 / 3.23 / 3.29 / 3.36 / 3.44  (width 0.21x)  (n 697)
+          MLB    3.15 / 3.55 / 3.83 / 4.13 / 4.59  (n 362)
+miss      L1.raw_power.batCap: a competitive swing's bat-speed z (own mean and SD): p1 / p5 / p50 / p95 / p99 (pass: p95 and p99 within 10%)
+          engine -1.81 / -1.49 / -0.07 / 1.77 / 2.49  (max 3.1)  (n 617948)
+          MLB    -2.12 / -1.7 / 0.04 / 1.56 / 2.45  (n 261715)
+
+== B4: tendencies (tiers 10 / 30 / 70 / 90)
+pass      L1.aggressiveness.zone_swing.tiers: zone swing, %
+          engine 61.57 / 65.56 / 73.04 / 77.46  (width 1.08x)  (n 697)
+          MLB    59.85 / 64.71 / 70.16 / 74.53  (n 1107)
+pass      L1.aggressiveness.fp_swing.tiers: first-pitch swing, %
+          engine 19.76 / 26.49 / 37.66 / 46.64  (width 1.25x)  (n 697)
+          MLB    20.82 / 27.2 / 36.47 / 42.25  (n 1107)
+pass      L1.swing_path.la.tiers: mean launch angle, deg
+          engine 8.72 / 11.87 / 17.13 / 20.64  (width 1.02x)  (n 697)
+          MLB    7.46 / 11.2 / 15.76 / 19.2  (n 1107)
+pass      L1.swing_path.pull.tiers: pull, %
+          engine 30.45 / 33.2 / 36.67 / 39.79  (width 0.61x)  (n 697)
+          MLB    32.46 / 36.72 / 43.12 / 47.86  (n 1107)
+miss      L1.swing_path.attack_angle.tiers: mean attack angle, deg [engine plane: SWING.attack + pathLA x Swing Path, one per hitter]
+          engine 10.14 / 12.45 / 15.91 / 18.01  (width 0.9x)  (n 697)
+          MLB    5.76 / 8.21 / 11.66 / 14.53  (n 1107)
+pass      R2.2e bb: walks per PA, %, batter-seasons with 250+ PA (MLB: tools/lib/real.js, Savant 2024-2026)
+          engine 4.93 / 6.91 / 8.87 / 10.69 / 13.41  (width 0.94x)  (n 616)
+          MLB    4.2 / 6.4 / 8.2 / 10.5 / 13.2  (n 951)
+pass      R2.2e k: strikeouts per PA, %, batter-seasons with 250+ PA (MLB: tools/lib/real.js)
+          engine 15.22 / 20.21 / 24.19 / 28.82 / 36.64  (width 1.09x)  (n 616)
+          MLB    12.2 / 17.6 / 21.8 / 26 / 31.9  (n 951)
+pass      G-AGG: r of zone swing with chase, batter-seasons (GEN.aggLean's target)
+          engine 0.558 [0.496, 0.614]  (n 697)
+          MLB    0.532 [0.451, 0.606]  (n 362)
+miss      B4-SWPATH C1 bat: Swing Path's worth: runs per 600 PA per SD of mean LA, middle bat-speed tercile (out/B4.json; R2.2e sizes Lift to about +3.8)
+          engine 1.029 [-1.181, 3.31]  (n 232)
+          MLB    3.79 [1.86, 5.81]  (n 368)
+miss      B4-SWPATH C1 sprint: the same, middle sprint tercile [engine: the Speed rating's middle tercile]
+          engine -0.128 [-2.509, 2.531]  (n 236)
+          MLB    3.9 [1.94, 5.81]  (n 362)
+
+== Generation links (E2)
+miss      L1.contact.zone_contact_x_bat_speed: r of zone contact with bat speed, batter-seasons
+          engine -0.706  (n 697)
+          MLB    -0.433 / -0.588 / -0.573 (2024 / 25 / 26)
+pass      L1.contact.zone_contact_x_bat_speed (links off): r of zone contact with bat speed, batter-seasons (links off)
+          engine -0.478  (n 704)
+          MLB    -0.433 / -0.588 / -0.573 (2024 / 25 / 26)
+miss      L1.raw_power.speedCost.whiff (links off): speedCost, links off: whiff % (per mph of mean bat speed)
+          engine 1.17 [0.992, 1.349]  (n 704)
+          MLB    1.369 [1.183, 1.566]
+pass      L1.raw_power.speedCost.zone_contact (links off): speedCost, links off: zone contact % (per mph)
+          engine -1.076 [-1.228, -0.916]  (n 704)
+          MLB    -0.997 [-1.151, -0.834]  (n 362)
+miss      L1.raw_power.speedCost.sq_contact (links off): speedCost, links off: squared-up % (per mph)
+          engine -1.03 [-1.144, -0.902]  (n 704)
+          MLB    -1.561 [-1.715, -1.376]  (n 362)
+pass      L1.raw_power.speedCost.la_sd (links off): speedCost, links off: LA spread, attack angle held (per mph)
+          engine 0.023 [-0.074, 0.121]  (n 704)
+          MLB    0.089 [0.007, 0.165]  (n 362)
+miss      L1.raw_power.barrelCost.ev (links off): barrelCost, links off: mean exit speed (per mph)
+          engine 0.735 [0.695, 0.776]  (n 704)
+          MLB    0.645 [0.581, 0.719]  (n 362)
+pass      L1.raw_power.barrelCost.ev_p90 (links off): barrelCost, links off: 90th-percentile exit speed (per mph)
+          engine 0.87 [0.843, 0.898]  (n 704)
+          MLB    0.854 [0.804, 0.899]  (n 362)
+
+== Bat Control
+info      R2.2f bat_control.r: r of Bat Control (the rollup of Contact, Barrel and Launch) with runs per 600 PA (info)
+          engine 0.218  (n 697)
+          MLB    -
+info      R2.2f bat_control.runs10: runs per 600 PA per +10 Bat Control (info; the spread of Bat Control is narrower than a rating's, as a weighted mean)
+          engine 4.784  (n 697)
+          MLB    -
+
+== R2.3b: Vision (whiff and chase by pitch class; whiff by count, by platoon and against the pitch's break; batter-seasons, B1's filter)
+pass      R2.3b vision.whiff.fb: whiffs per swing at fastballs (FF SI FC), %
+          engine 12.5 / 18.83 / 22.61 / 27.45 / 35.59  (width 1.13x)  (n 697)
+          MLB    9.49 / 15.38 / 19.63 / 23.54 / 29.95  (n 1107)
+pass      R2.3b vision.whiff.brk: whiffs per swing at breaking balls (SL ST SV CU KC CS), %
+          engine 20.16 / 28.07 / 33.46 / 38.35 / 45.87  (width 1.03x)  (n 697)
+          MLB    19.01 / 26.83 / 32.16 / 37.25 / 43.91  (n 1107)
+pass      R2.3b vision.whiff.off: whiffs per swing at off-speed (CH FS FO SC), %
+          engine 18.44 / 26.71 / 31.44 / 37.27 / 45.55  (width 0.87x)  (n 696)
+          MLB    16.3 / 24.84 / 31.55 / 38.06 / 47.43  (n 1104)
+pass      R2.3b vision.chase.fb: chase (swings per out-of-zone pitch) at fastballs, %
+          engine 20.84 / 24.69 / 28.07 / 31.98 / 38.95  (width 0.87x)  (n 697)
+          MLB    15.94 / 21.3 / 25.49 / 29.69 / 36.78  (n 1107)
+pass      R2.3b vision.chase.brk: chase (swings per out-of-zone pitch) at breaking balls, %
+          engine 18.02 / 24.32 / 29.3 / 34.62 / 42.25  (width 0.96x)  (n 697)
+          MLB    19.55 / 26.07 / 31 / 36.12 / 44.67  (n 1107)
+miss      R2.3b vision.chase.off: chase (swings per out-of-zone pitch) at off-speed, %
+          engine 17.62 / 23.77 / 28.63 / 33.99 / 42.37  (width 0.93x)  (n 697)
+          MLB    22.47 / 29.47 / 34.29 / 40.2 / 49.2  (n 1105)
+pass      R2.3b vision.whiff.ahead: whiffs per swing, batter ahead in the count, %
+          engine 14.4 / 20.53 / 24.43 / 29.02 / 36.9  (width 1.11x)  (n 697)
+          MLB    12.13 / 17.82 / 21.92 / 26.39 / 32.44  (n 1107)
+pass      R2.3b vision.whiff.even: whiffs per swing, even count, %
+          engine 16.62 / 22.48 / 26.58 / 31.34 / 39  (width 1.06x)  (n 697)
+          MLB    14.36 / 20.69 / 25.2 / 29.79 / 35.53  (n 1107)
+pass      R2.3b vision.whiff.behind: whiffs per swing, batter behind in the count, %
+          engine 18.99 / 24.75 / 28.94 / 34.11 / 41.62  (width 0.96x)  (n 697)
+          MLB    15.44 / 22.18 / 27.13 / 32.23 / 39.12  (n 1107)
+pass      R2.3b vision.whiff.two: whiffs per swing, two strikes, %
+          engine 16.11 / 21.39 / 25.59 / 30.04 / 37.17  (width 0.95x)  (n 697)
+          MLB    13.58 / 19.5 / 24.35 / 28.79 / 35.65  (n 1107)
+pass      R2.3b vision.whiff.same: whiffs per swing, same hand as the pitcher, %
+          engine 18.29 / 23.78 / 28.07 / 32.43 / 40.26  (width 1x)  (n 625)
+          MLB    14.99 / 21.43 / 26.11 / 30.49 / 36.88  (n 989)
+pass      R2.3b vision.whiff.opp: whiffs per swing, opposite hand, %
+          engine 15.6 / 21.38 / 25.32 / 30.23 / 37.81  (width 1x)  (n 697)
+          MLB    13.55 / 20.08 / 24.57 / 29.14 / 35.76  (n 1107)
+pass      R2.3b vision.whiff.m.low: whiffs per swing at pitches in their type's lowest third of total break (the season's terciles), %
+          engine 14.5 / 20.21 / 24.52 / 28.81 / 36.38  (width 1x)  (n 697)
+          MLB    13.33 / 19.89 / 24.29 / 28.81 / 35.3  (n 1107)
+pass      R2.3b vision.whiff.m.mid: whiffs per swing at pitches in their type's middle third of total break (the season's terciles), %
+          engine 16.77 / 22.22 / 26.37 / 31.18 / 38.55  (width 1.03x)  (n 697)
+          MLB    13.9 / 20.1 / 24.62 / 29.25 / 35.04  (n 1107)
+pass      R2.3b vision.whiff.m.high: whiffs per swing at pitches in their type's highest third of total break (the season's terciles), %
+          engine 19.51 / 25.07 / 29.66 / 34.2 / 41.87  (width 0.98x)  (n 697)
+          MLB    14.76 / 21.74 / 26.4 / 30.69 / 37.7  (n 1107)
+miss      R2.3b vision.read.spread: the read against movement: high-break whiff per swing less low-break, points
+          engine -1.19 / 2.64 / 5.27 / 7.64 / 11.36  (width 0.81x)  (n 697)
+          MLB    -5.51 / -0.79 / 1.92 / 4.84 / 9.9  (n 1107)
+
+== R2.3b: Discipline (zone swing and chase by count and by platoon; take value; batter-seasons, B1's filter)
+pass      R2.3b discipline.zone_swing.ahead: zone swing, batter ahead in the count, %
+          engine 61.82 / 66.67 / 70.82 / 75.62 / 81.83  (width 0.8x)  (n 697)
+          MLB    55.42 / 62.97 / 67.82 / 72.69 / 80.5  (n 1107)
+pass      R2.3b discipline.zone_swing.even: zone swing, even count, %
+          engine 46.76 / 54.11 / 60.15 / 66.89 / 75.16  (width 1.22x)  (n 697)
+          MLB    47.99 / 54.99 / 60.07 / 65.21 / 71.32  (n 1107)
+pass      R2.3b discipline.zone_swing.behind: zone swing, batter behind in the count, %
+          engine 77.31 / 81.4 / 84.1 / 86.41 / 89.63  (width 0.68x)  (n 697)
+          MLB    71.43 / 77.47 / 81.57 / 85.28 / 89.57  (n 1107)
+pass      R2.3b discipline.zone_swing.two: zone swing, two strikes, %
+          engine 86.44 / 88.99 / 90.46 / 92.15 / 94.41  (width 0.55x)  (n 697)
+          MLB    80.88 / 85.98 / 89.03 / 91.55 / 95.26  (n 1107)
+pass      R2.3b discipline.zone_swing.same: zone swing, same hand as the pitcher, %
+          engine 59.61 / 65.03 / 69.29 / 74.19 / 80.61  (width 0.95x)  (n 625)
+          MLB    54.47 / 61.66 / 66.03 / 70.49 / 76.47  (n 992)
+pass      R2.3b discipline.zone_swing.opp: zone swing, opposite hand, %
+          engine 59.1 / 64.27 / 68.89 / 73.79 / 80.34  (width 1.05x)  (n 697)
+          MLB    58.26 / 64.28 / 68.06 / 72.21 / 78.55  (n 1107)
+pass      R2.3b discipline.chase.ahead: chase, batter ahead in the count, %
+          engine 17.55 / 23.12 / 27.41 / 31.64 / 39.82  (width 0.93x)  (n 696)
+          MLB    18.13 / 23.5 / 28.34 / 33.33 / 42.05  (n 1107)
+pass      R2.3b discipline.chase.even: chase, even count, %
+          engine 16.4 / 20.9 / 24.62 / 28.96 / 36.57  (width 1.04x)  (n 697)
+          MLB    17.08 / 21.56 / 25.4 / 29.41 / 36.44  (n 1107)
+pass      R2.3b discipline.chase.behind: chase, batter behind in the count, %
+          engine 25.2 / 30.39 / 33.78 / 37.94 / 43.94  (width 0.75x)  (n 697)
+          MLB    22.01 / 28.22 / 33.06 / 38.73 / 46.89  (n 1107)
+pass      R2.3b discipline.chase.two: chase, two strikes, %
+          engine 31.33 / 35.71 / 39.49 / 43.17 / 48.46  (width 0.66x)  (n 697)
+          MLB    27.83 / 33.87 / 38.93 / 44.77 / 53.7  (n 1107)
+pass      R2.3b discipline.chase.same: chase, same hand as the pitcher, %
+          engine 20.71 / 25.6 / 29.03 / 33.43 / 40.11  (width 0.9x)  (n 625)
+          MLB    19.89 / 25.21 / 29.6 / 33.87 / 41.43  (n 991)
+pass      R2.3b discipline.chase.opp: chase, opposite hand, %
+          engine 18.78 / 24.28 / 27.78 / 32.25 / 39.71  (width 0.96x)  (n 697)
+          MLB    19.09 / 24.12 / 28.5 / 33.01 / 40.82  (n 1107)
+pass      R2.3b discipline.take_value: take value, runs per 100 takes (delta_run_exp, the batter's view)
+          engine 1.48 / 1.86 / 2.17 / 2.53 / 2.99  (width 0.85x)  (n 697)
+          MLB    1.2 / 1.68 / 2.03 / 2.39 / 2.98  (n 1107)
+
+72 pass, 30 miss, 5 not built
+batladder: 743 s
