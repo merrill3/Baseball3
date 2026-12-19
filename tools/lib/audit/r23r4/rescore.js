@@ -36,6 +36,15 @@
 //  9. Sources of an unearned run, in this order (so they sum): "placed" / "roe" (the runner isn't in R), "after3", "pb" / "poe" / "adv"
 //     (aided by that kind; the kind of the last aid), "held" (held back by a runner ahead who was aided).
 //
+// REVISION (after the first run's aggregate was seen; bugs, disclosed): (1) a walk-off hit leaves the batter off the bases in the log, and the
+// first version scored that batter as out: a batter is out only when `res` is an out result (GO FO LO PO SF SH DP, or K without k3).
+// (2) A runner who scored in the actual world but not in R stayed on a base in R and blocked later runners ("held" was 2,518 runs): R-runners
+// are now pushed ahead instead (a trailing runner's R position can't reach the base of the runner ahead; the runner ahead moves up and may score
+// in R). (3) Because who scores can swap between the two worlds, the comparison is by earned-run COUNT on each play and half-inning
+// (earned = the runs R scores, capped at the actual runs), not run by run; the per-run reasons are labelled afterwards. The conventions 1-9
+// are unchanged. (The "benefit of the doubt to the pitcher" of 9.16(a) favours UNEARNED when a run is in doubt; strict ROE and the delta
+// model of convention 1 read it that way, the primary's ROE play reads it the other way: both are run, the report gives both.)
+//
 // rescore(events, opts) takes the log's events of ONE half-inning (the pa, wp, pb, bk, poe, sb, cs and placed events in order; pitch, sub
 // and half events are ignored) and returns a list { i, r, earned, why } with one entry per run, i the event's index in `events`, r the
 // runner. It reads only: e.e, b, res, out, sc[].r, bs, to, from, r, base, err.{bases,r}, k3. It never reads sc[].er.
@@ -50,6 +59,8 @@ function rescore(events, opts) {
   const lastAid = new Map();             // runner -> the kind of the last aid ('adv' | 'pb' | 'poe' | 'held')
   const absent = new Map();              // a runner not in R -> 'placed' | 'roe'
   let ro = 0, done = false;
+  const abase = new Map();               // actual base of every runner after the last event (0 = gone), the tie-break for the order in R
+  const setAct = (bs, scored) => { for (const k of [...abase.keys()]) abase.set(k, scored.has(k) ? 4 : 0); bs.forEach((id, k) => { if (id) abase.set(id, k + 1); }); };
 
   // actual destination (0 out, 1..3 base, 4 home) of every runner and batter after an event, from `after` (ids on the bases) and `scoredIds`
   const destOf = (id, after, scored) => (scored.has(id) ? 4 : (after.indexOf(id) >= 0 ? after.indexOf(id) + 1 : 0));
@@ -70,27 +81,44 @@ function rescore(events, opts) {
     }
     return out;
   }
-  const settle = (scoredR) => {                           // runners at 4+ score in R; hold runners behind
-    const ids = [...rp.keys()].sort((x, y) => rp.get(y) - rp.get(x));
-    for (const id of ids) if (rp.get(id) >= 4) { scoredR.add(id); rp.delete(id); }
-    const left = [...rp.keys()].sort((x, y) => rp.get(y) - rp.get(x));
-    for (let k = 1; k < left.length; k++) {
-      const ahead = rp.get(left[k - 1]);
-      if (rp.get(left[k]) >= ahead) { rp.set(left[k], ahead - 1); lastAid.set(left[k], 'held'); }
-    }
+  const settle = (scoredR) => {                           // runners at 4+ score in R; a runner ahead is pushed up by one behind him
+    const ord = () => [...rp.keys()].sort((x, y) => (rp.get(y) - rp.get(x)) || ((abase.get(y) || 0) - (abase.get(x) || 0)));
+    let ids = ord();
+    for (let k = ids.length - 1; k >= 1; k--) if (rp.get(ids[k]) >= rp.get(ids[k - 1])) rp.set(ids[k - 1], rp.get(ids[k]) + 1);
+    for (const id of ord()) if (rp.get(id) >= 4) { scoredR.add(id); rp.delete(id); }
   };
 
+  // one play's runs: the earned count is what R scored (nothing after R's third out or on a voiding play), capped at the actual runs;
+  // each actual scorer gets a label by identity first (absent / unknown / after3 / aided), then the earned flags go to as many as R's count
+  function emit(idx, e, sR, wasDone, voidPlay, before) {
+    const sc = e.sc || []; if (!sc.length) return;
+    const noEarned = wasDone || voidPlay;
+    const labelled = sc.map((s) => {
+      let why = null;
+      if (absent.has(s.r)) why = absent.get(s.r);
+      else if (s.r !== e.b && before.indexOf(s.r) < 0) why = 'unknown';
+      else if (noEarned) why = 'after3';
+      else if (!sR.has(s.r)) why = lastAid.get(s.r) || (e.e === 'pa' ? 'adv' : e.e);
+      return { r: s.r, why };
+    });
+    let nE = noEarned ? 0 : Math.min(sR.size, sc.length);
+    // earned flags to the scorers that have no reason first
+    const order = labelled.map((x, n) => n).sort((a, b) => (labelled[a].why ? 1 : 0) - (labelled[b].why ? 1 : 0));
+    const earned = new Set(order.slice(0, nE));
+    labelled.forEach((x, n) => { const ok = earned.has(n); runs.push({ i: idx, r: x.r, earned: ok, why: ok ? null : (x.why || (lastAid.get(x.r)) || (e.e === 'pa' ? 'adv' : e.e)) }); });
+  }
+
   events.forEach((e, idx) => {
-    if (e.e === 'placed') { act[e.base - 1] = e.r; absent.set(e.r, 'placed'); return; }
+    if (e.e === 'placed') { act[e.base - 1] = e.r; absent.set(e.r, 'placed'); abase.set(e.r, e.base); return; }
     if (e.e === 'sb') {
       if (rp.has(e.r)) rp.set(e.r, Math.min(3, rp.get(e.r) + 1));
-      if (e.from < 3) { act[e.from] = e.r; } act[e.from - 1] = null;
+      if (e.from < 3) { act[e.from] = e.r; abase.set(e.r, e.from + 1); } else abase.set(e.r, 4); act[e.from - 1] = null;
       const lead = rp.get(e.r); if (lead !== undefined) settle(new Set());
       return;
     }
     if (e.e === 'cs') {
       if (rp.has(e.r)) { rp.delete(e.r); ro++; if (ro >= 3) done = true; }
-      act[e.from - 1] = null; return;
+      act[e.from - 1] = null; abase.set(e.r, 0); return;
     }
     if (e.e === 'wp' || e.e === 'bk' || e.e === 'pb' || e.e === 'poe') {
       const before = e.bs, after = e.to, scored = new Set((e.sc || []).map((s) => s.r));
@@ -99,16 +127,9 @@ function rescore(events, opts) {
       const wasDone = done;
       const m = move(before, after, scored, aid);
       if (m.runnerOuts) { ro += m.runnerOuts; if (ro >= 3) done = true; }
-      const sR = new Set(); settle(sR);
-      for (const s of e.sc || []) {
-        let why = null, earned = false;
-        if (absent.has(s.r)) why = absent.get(s.r);
-        else if (before.indexOf(s.r) < 0) why = 'unknown';
-        else if (wasDone) why = 'after3';
-        else if (!sR.has(s.r)) why = lastAid.get(s.r) || e.e;
-        else earned = true;
-        runs.push({ i: idx, r: s.r, earned, why });
-      }
+      const sR = new Set(); setAct(after, scored); settle(sR);
+      emit(idx, e, sR, wasDone, false, before);
+      setAct(after, scored);
       act = after.slice(); return;
     }
     if (e.e !== 'pa') return;
@@ -127,7 +148,8 @@ function rescore(events, opts) {
     const bd = destOf(e.b, after, scored);
     let batterOutR = false;
     if (batterIsOutInR) { batterOutR = true; absent.set(e.b, 'roe'); }
-    else if (bd === 0) batterOutR = true;                 // put out in the actual world
+    else if (bd === 0 && /^(GO|FO|LO|PO|SF|SH|DP|K)$/.test(e.res)) batterOutR = true;   // put out in the actual world
+    else if (bd === 0) rp.set(e.b, 1);                    // a walk-off hit: the log clears the bases
     else if (bd >= 1) {
       const a = (e.err && (e.err.r || []).indexOf(e.b) >= 0) ? (e.err.bases || 1) : 0;
       if (a) lastAid.set(e.b, 'adv');
@@ -138,17 +160,9 @@ function rescore(events, opts) {
     // the actual-world outs beyond these were made on runners not in R (ignored)
     const voidPlay = (ro + rOuts >= 3) && (batterOutR || e.res === 'DP' || e.res === 'FC' || (m.runnerOuts > 0 && !/^(1B|2B|3B|HR|BB|HBP)$/.test(e.res)));
     ro += rOuts; if (ro >= 3) done = true;
-    const sR = new Set(); settle(sR);
-    for (const s of e.sc || []) {
-      let why = null, earned = false;
-      if (absent.has(s.r)) why = absent.get(s.r);
-      else if (s.r !== e.b && before.indexOf(s.r) < 0) why = 'unknown';
-      else if (wasDone) why = 'after3';
-      else if (voidPlay) why = 'after3';
-      else if (!sR.has(s.r)) why = lastAid.get(s.r) || 'adv';
-      else earned = true;
-      runs.push({ i: idx, r: s.r, earned, why });
-    }
+    const sR = new Set(); setAct(after, scored); settle(sR);
+    emit(idx, e, sR, wasDone, voidPlay, before);
+    setAct(after, scored);
     act = after;
   });
   return runs;
