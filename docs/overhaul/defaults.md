@@ -226,3 +226,4 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | — | j3b3's exit if triples are the only miss: ship with the shortfall logged: **owner's choice** | close the goal | state 349 | owner's choice |
 | Dec 19 | — | The busiest reliever's target MLB's 84–96 confirmed: **owner's choice** | revert to 60–80 | state 349 | owner's choice |
 | Dec 19 | — | A bullpen-roles measuring packet in R2.3 now (siding with the independent review over the architect): **owner's choice** | after R2.3 | state 349 | owner's choice |
+| Dec 19 | — | k2 closed for R2.3 as a measurement; the tunnel and Game Calling's choice reopen with k4 in the pitch-location pass; Game Calling stays inert: **owner's choice** | restate the target; reopen k4 now | state 351 | owner's choice |
