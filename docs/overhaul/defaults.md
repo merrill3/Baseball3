@@ -252,6 +252,10 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | — | The finish line: at most 8 more packets to finish R, then ship what passes and log the rest: **owner's choice** | no cap | state 354 | owner's choice |
 | Dec 19 | S | Counting: packets dispatched from now; b2, second readers, independent reviews and the merge don't count; a failed packet counts | count b2 and readers | state 354 | |
 | Dec 19 | — | R2.3 ends early: at most 2–3 more packets; R2.4 and R2.5 not rushed or capped (replaces the 8-packet line): **owner's choice** | the 8-packet cap | state 355 | owner's choice |
+| Dec 19 | S | j3s: the Speed property judged on Session 20's yardstick (`runningdefense.js`'s speed part, MLB +0.34 a ft/s), by a rule committed before the data | a new speed-tercile cut from cache v2 | state 360 | |
+| Dec 19 | S | j3s: the rule's lenient reading (within 2 SE of MLB *or* no further than the head's); it fails both | MLB ± 2 SE alone | state 360 | |
+| Dec 19 | S | j3s: stopped at the Speed finding; the re-check (25–30, 22–24, browser checks) not run, seeds kept fresh | run it for information | state 360 | |
+| Dec 19 | S | j3s: the five pinned tests updated in the kept `tests.patch`, not in `tools/tests/` (nothing ships); the *when* error test restated from the squarest timing, flagged | commit them on their own | state 360 | |
 | Dec 19 | S | k4o's "build" = k4f's point e (the fit's last point); the head beside; a corrected-factor variant ("buildfix") beside, never in its place (k4m's even / ahead labels are swapped) | k4f's other points; silent correction | state 358 | |
 | Dec 19 | S | k4o's probe target = MLB's chase / waste split by count, each of `chase`, `buryOff`, `insideOff` alone and the three scaled together per group | the waste share of all pitches as the target | state 358 | |
 | Dec 19 | S | The fork's "a point" = any point of the sweep: literal branch (ii); points that keep every group's split within 3 points: (ii-0). Both printed, the architect rules | choosing one after the fact | state 358 | |

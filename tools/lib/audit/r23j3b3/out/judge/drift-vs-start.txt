@@ -1,0 +1,44 @@
+the drift check against out/runs/before-start (the pinned base's bands, the before's values; seeds 19, 20, 21 as the league slots 1-3):
+Drift check against the base (R2.3g's review (state.md 227): claude/optimistic-rubin-5osy34 at faa0f6b (engine as R2.3d2 + g's roster fix; checksum 893d326b); ladders seeds 1-3, the league line seeds 1-9; season times on the architect's container, one job at a time; the run ledger (R2.3i, state.md 243): runledger.js on one engine season a seed, seeds 1-9, against audit-cache-v2 (2024-2026), the base value the pooled seeds 1-3 ledger, at 223b557 (engine as faa0f6b))
+  bat ladder: before 72 / 30 / 5, after 77 / 25 / 5 (pass / miss / not built)
+  pitch ladder: before 113 / 21 / 8, after 111 / 23 / 8 (pass / miss / not built)
+  run ledger on seasons 1, 2, 3, 4, 5, 6, 7, 8, 9 (one a seed): band = 4 x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds 1, 2, 3 compared; a value the same on every season: max(4% of the base, 0.001); any part moving more than 0.05 runs a team-game is flagged unless named
+
+22 value(s) moved past their noise band, largest first (x = the move over its band):
+  UNNAMED 564593363410742.8x  ledger class.PU_3B rate: -0.000159 -> -0.000106 (+0.0000530, band 9.39e-20)
+  UNNAMED   15.6x  league league.seconds mean of seeds 1,2,3: 76.862 -> 52.417 (-24.445, band 1.568)  [the machine's time: compare on the same machine; not counted (--skip-time)]
+  UNNAMED    3.1x  league league.triples mean of seeds 1,2,3: 0.0656 -> 0.136 (+0.0707, band 0.0225)
+  UNNAMED    3.0x  bat R2.3b discipline.chase.ahead p50: 27.130 -> 26.510 (-0.620, band 0.210)
+  UNNAMED    2.3x  ledger class.LD_3B rate: -0.0308 -> 0.0222 (+0.0530, band 0.0226)
+  UNNAMED    1.6x  ledger class.FB_3B rate: -0.0324 -> -0.0164 (+0.0160, band 0.00981)
+  UNNAMED    1.4x  bat R2.3b vision.read.spread p5: -0.330 -> -0.830 (-0.500, band 0.350)
+  UNNAMED    1.4x  bat R2.3b discipline.chase.opp p50: 27.840 -> 27.650 (-0.190, band 0.140)
+  UNNAMED    1.3x  ledger class.FB_out advance: -0.0307 -> -0.0253 (+0.00546, band 0.00408)
+  UNNAMED    1.3x  pitch R21f.scatter.SL_v n: 431.0 -> 440.0 (+9.000, band 7.000)
+  UNNAMED    1.3x  pitch R21f.scatter.SL_h n: 431.0 -> 440.0 (+9.000, band 7.000)
+  UNNAMED    1.3x  bat B1.json sweet width: 1.070 -> 1.160 (+0.0900, band 0.0700)
+  UNNAMED    1.2x  pitch R21f.eff.CU p5: 39.360 -> 41.660 (+2.300, band 1.890)
+  UNNAMED    1.2x  bat B4-SWPATH C1 bat hi: 1.037 -> 6.614 (+5.577, band 4.592)
+  UNNAMED    1.2x  pitch L1.movement.hb_SL p25: -5.730 -> -5.560 (+0.170, band 0.140)
+  UNNAMED    1.2x  bat R2.3b discipline.chase.same p95: 39.080 -> 40.240 (+1.160, band 0.980)
+  UNNAMED    1.2x  bat R2.3b discipline.zone_swing.behind p5: 77.870 -> 77.220 (-0.650, band 0.560)
+  UNNAMED    1.2x  ledger total conversion: 0.370 -> 0.428 (+0.0579, band 0.0563)
+  UNNAMED    1.1x  bat R2.3b vision.whiff.m.high p5: 17.380 -> 17.700 (+0.320, band 0.280)
+  UNNAMED    1.0x  league real.UL Qualified, ERA under 3.00 mean of seeds 1,2,3: 4.333 -> 1.000 (-3.333, band 3.230)
+  UNNAMED    1.0x  ledger total rate: 0.205 -> 0.256 (+0.0510, band 0.208)  [inside its band, over the 0.05 runs cap]
+  UNNAMED    1.0x  bat L1.discipline.swing_take p5: -1.140 -> -1.070 (+0.0700, band 0.0700)
+
+Verdicts that changed (11; each pass -> miss needs a line in the report):
+  bat|L1.raw_power.maxev: miss -> pass
+  bat|R2.2d2 ev.la under 10: miss -> pass
+  bat|G-SQ residual: miss -> pass
+  bat|R2.2e r.zc_fsq.held: miss -> pass
+  bat|B4-SWPATH C1 bat: miss -> pass
+  pitch|X3 FF_popup_middle: pass -> miss
+  pitch|X3 SI_whiff_middle: miss -> pass
+  pitch|X3 SI_whiff_gap: pass -> miss
+  pitch|R21f.eff_link.CU_v: pass -> miss
+  pitch|R21f.hanger.FC: pass -> miss
+  pitch|R21f.hanger.CH: miss -> pass
+
+21 unnamed move(s): explain each in the report or report it as a miss

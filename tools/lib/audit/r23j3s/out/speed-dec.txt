@@ -1,0 +1,4 @@
+head    infield hits 2.83 / 4.88 % of BIP, slope +0.466 +- 0.016; DP 4.28 / 2.67 %
+headCB  infield hits 2.84 / 4.84 % of BIP, slope +0.456 +- 0.016; DP 3.43 / 2.03 %
+combHB  infield hits 3.25 / 6.34 % of BIP, slope +0.701 +- 0.017; DP 3.95 / 2.31 %
+comb    infield hits 3.37 / 6.36 % of BIP, slope +0.681 +- 0.017; DP 3.20 / 1.85 %
