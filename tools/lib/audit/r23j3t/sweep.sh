@@ -15,3 +15,5 @@ P "rog6" "B3_ROG=6"
 for d in 0 -0.2 -0.4 -0.8; do P "db$d" "B3_DB=$d"; done
 for t in 0.06 0; do P "turn$t" "B3_TURN=$t"; done
 for j in 0.3 0.6; do P "judge$j" "B3_JUDGE=$j"; done
+# AMENDMENT 1 (added after L4's first numbers: dareBat also moves the stretch to second, so doubles rose with it): the same rule for third only
+for d in 0 -0.2 -0.4 -0.6 -0.8; do P "db3_$d" "B3_DB3=$d"; done

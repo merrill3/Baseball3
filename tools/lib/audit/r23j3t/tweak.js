@@ -10,6 +10,6 @@ module.exports = (B3) => {
   const set = (v, o, k) => { if (e[v] !== undefined && e[v] !== '') o[k] = parseFloat(e[v]); };
   set('B3_OFC', T.BALL, 'ofDeepCorner'); set('B3_OFF', T.BALL, 'ofDeepCF'); set('B3_WB', T.BALL, 'wallBack');
   set('B3_RO', T.BALL, 'rollDecelOF'); set('B3_ROG', T.BALL, 'rollDecel'); set('B3_DB', T.BALL, 'dareBat');
-  set('B3_TURN', T.BALL, 'turn'); set('B3_JUDGE', T.RUN, 'judge');
+  set('B3_DB3', T.BALL, 'dareBat3'); set('B3_TURN', T.BALL, 'turn'); set('B3_JUDGE', T.RUN, 'judge');
   return B3;
 };

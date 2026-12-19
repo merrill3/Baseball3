@@ -25,6 +25,9 @@
 //        (they run hotter: runs 4.63, HR 1.236 on seeds 4-9, 323; not judged);
 //     3. a lever that moves a part off the packet's list (anything besides triples, doubles, bloops, runs, HR here) more than 0.05 on a
 //        ledger part is flagged, not excluded (the ledger is read by the shipping packet).
+//   AMENDMENT 1 (after L4's first numbers; the first sweep's results are unchanged and stay in the table): BALL.dareBat moves the stretch to
+//   second as well as third (doubles rose with it), so a third-only variant, BALL.dareBat3 (scratch key), is swept alone on the same
+//   grid -0.8 / -0.6 / -0.4 / -0.2 / 0, judged by the same rule. It is one more point on L4, not a new lever.
 //   No lever is shipped; the set is named with its grid values and the verification run.
 'use strict';
 const fs = require('fs');
