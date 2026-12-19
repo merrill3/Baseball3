@@ -50,10 +50,11 @@ function addArm(arm, lever, from, to, point, seeds) {
 for (const [lv, lo, hi, v0] of SINGLES) for (const v of [lo, hi]) addArm(lv + '@' + v, LEVER_ID[lv], v0, v, null);
 const extra = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : [];
 for (const e of extra) addArm(e.arm, e.lever, null, null, e.point, e.seeds);
+const C = JSON.parse(fs.readFileSync(path.join(__dirname, "../coupling/coupling.json"), "utf8")); // ids already in the map are not re-added (a re-run with --replace)
 const out = {
   sweep: { id: 'c1', report: '394', head: '1418ecd', checksum: '709832db', seeds: '73-75', base: 'the head (1418ecd) on the same seeds', source: 'tools/lib/audit/r24c1/out/' },
-  new_numbers: Object.entries(NEW_NUM).map(([id, label]) => ({ id, label, unit: '', gate: 'c1 target (phase2-r24.md 2.1, 2.2a)', source: 'state 394' })),
-  new_levers: NEW_LEVERS.map(([id, label, kind, unit]) => ({ id, label, kind, unit, owner_choice: false })),
+  new_numbers: Object.entries(NEW_NUM).filter(([id]) => !C.gated_numbers[id]).map(([id, label]) => ({ id, label, unit: '', gate: 'c1 target (phase2-r24.md 2.1, 2.2a)', source: 'state 394' })),
+  new_levers: NEW_LEVERS.filter(([id]) => !C.levers[id]).map(([id, label, kind, unit]) => ({ id, label, kind, unit, owner_choice: false })),
   rows
 };
 fs.writeFileSync(path.join(OUT, 'coupling-rows.json'), JSON.stringify(out, null, 1) + '\n');

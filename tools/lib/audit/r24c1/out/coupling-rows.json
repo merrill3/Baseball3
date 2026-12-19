@@ -8,234 +8,8 @@
   "base": "the head (1418ecd) on the same seeds",
   "source": "tools/lib/audit/r24c1/out/"
  },
- "new_numbers": [
-  {
-   "id": "gb_pull",
-   "label": "grounders pulled, % of fair balls (fielded angle)",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "gb_ctr",
-   "label": "grounders to center, % of fair balls (fielded angle)",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "gb_opp",
-   "label": "grounders to the opposite field, % of fair balls (fielded angle)",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "gb_ev_95_105",
-   "label": "grounders 95-105 mph, % of fair balls",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "ifh_level",
-   "label": "infield hits % of balls in play at Speed 50 (speed.js)",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "ifh_slope",
-   "label": "infield hits: points a ft/s, Speed 30 to 70 (speed.js)",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "hr_la_lt20",
-   "label": "HR a team-game, LA < 20",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "hr_la_20_25",
-   "label": "HR a team-game, LA 20-25",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "hr_la_25_30",
-   "label": "HR a team-game, LA 25-30",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "hr_la_30_35",
-   "label": "HR a team-game, LA 30-35",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "hr_la_35p",
-   "label": "HR a team-game, LA 35+",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "hardfb_pull",
-   "label": "95+ fly balls pulled, % (spray)",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "weakfb_hit_c1",
-   "label": "low tercile weak fly balls hit rate (cut fixed at the head's)",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "bloop_hit_c1",
-   "label": "low tercile bloops hit rate (cut fixed at the head's)",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "ledger.group.liners.conv",
-   "label": "ledger: liners' conversion part (runs a team-game)",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  },
-  {
-   "id": "ledger.group.hardFB.conv",
-   "label": "ledger: 95+ fly balls' conversion part (runs a team-game)",
-   "unit": "",
-   "gate": "c1 target (phase2-r24.md 2.1, 2.2a)",
-   "source": "state 394"
-  }
- ],
- "new_levers": [
-  {
-   "id": "SWING.depthPull.s",
-   "label": "the depth link's spray table, factor s on its degrees (c1)",
-   "kind": "tune",
-   "unit": "s",
-   "owner_choice": false
-  },
-  {
-   "id": "SWING.sprayTop",
-   "label": "sprayTop (topped balls pulled)",
-   "kind": "tune",
-   "unit": "deg/deg",
-   "owner_choice": false
-  },
-  {
-   "id": "SWING.pullAt0",
-   "label": "pullAt0 (a perfectly timed swing's spray)",
-   "kind": "tune",
-   "unit": "deg",
-   "owner_choice": false
-  },
-  {
-   "id": "SWING.sprayAng",
-   "label": "sprayAng (spray by launch angle)",
-   "kind": "tune",
-   "unit": "deg/deg",
-   "owner_choice": false
-  },
-  {
-   "id": "TYPE.reach.s",
-   "label": "TYPE reach, all types: 1 + s (r - 1) (c1)",
-   "kind": "tune",
-   "unit": "s",
-   "owner_choice": false
-  },
-  {
-   "id": "SWING.depthLoss.s",
-   "label": "depthLoss mul and depthDeep: 1 + s (m - 1) (c1)",
-   "kind": "tune",
-   "unit": "s",
-   "owner_choice": false
-  },
-  {
-   "id": "SWING.depthLA.s",
-   "label": "depthLA degrees x s (c1)",
-   "kind": "tune",
-   "unit": "s",
-   "owner_choice": false
-  },
-  {
-   "id": "SWING.launchCurve",
-   "label": "launchCurve (the over-the-ball side)",
-   "kind": "tune",
-   "unit": "1/deg2",
-   "owner_choice": false
-  },
-  {
-   "id": "BAT.launchSd",
-   "label": "BAT.launchSd (launch noise)",
-   "kind": "tune",
-   "unit": "deg",
-   "owner_choice": false
-  },
-  {
-   "id": "BALL.liftFull",
-   "label": "BALL.liftFull (full backspin lift angle)",
-   "kind": "tune",
-   "unit": "deg",
-   "owner_choice": false
-  },
-  {
-   "id": "POS.inf.react",
-   "label": "the four infielders' first step x f (c1)",
-   "kind": "tune",
-   "unit": "x",
-   "owner_choice": false
-  },
-  {
-   "id": "POS.inf.xfer",
-   "label": "the four infielders' catch-to-throw x f (c1)",
-   "kind": "tune",
-   "unit": "x",
-   "owner_choice": false
-  },
-  {
-   "id": "BALL.wallBack",
-   "label": "BALL.wallBack (speed kept off the wall)",
-   "kind": "tune",
-   "unit": "share",
-   "owner_choice": false
-  },
-  {
-   "id": "BALL.ofDeep+grassOn.s",
-   "label": "ofDeep 15 s with grassOn 0.72 + s 0.28, capped at 1 (c1)",
-   "kind": "tune",
-   "unit": "s",
-   "owner_choice": false
-  },
-  {
-   "id": "POINT.c1pair",
-   "label": "c1's pair arms (two levers at their bounds)",
-   "kind": "combo",
-   "unit": "",
-   "owner_choice": false
-  },
-  {
-   "id": "POINT.c1confirm",
-   "label": "c1's confirm arm (the solve's point)",
-   "kind": "combo",
-   "unit": "",
-   "owner_choice": false
-  }
- ],
+ "new_numbers": [],
+ "new_levers": [],
  "rows": [
   {
    "lever": "SWING.attack",
@@ -9960,6 +9734,578 @@
    "source": "tools/lib/audit/r24c1/out/arms/ofDeep@1.5/",
    "from": 1,
    "to": 1.5
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "gb_pull",
+   "before": 16.30322,
+   "after": 19.10238,
+   "delta": 2.79916,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "gb_ctr",
+   "before": 16.76136,
+   "after": 16.53894,
+   "delta": -0.22242,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "gb_opp",
+   "before": 12.38281,
+   "after": 8.17004,
+   "delta": -4.21277,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "gb_ev_95_105",
+   "before": 9.58868,
+   "after": 9.7798,
+   "delta": 0.19112,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "ifh_level",
+   "before": 4.38457,
+   "after": 3.24042,
+   "delta": -1.14415,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "ifh_slope",
+   "before": 0.71826,
+   "after": 0.44975,
+   "delta": -0.26851,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hr_la_lt20",
+   "before": 0.0353,
+   "after": 0.0255,
+   "delta": -0.0098,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hr_la_20_25",
+   "before": 0.23773,
+   "after": 0.21504,
+   "delta": -0.02269,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hr_la_25_30",
+   "before": 0.37085,
+   "after": 0.35611,
+   "delta": -0.01474,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hr_la_30_35",
+   "before": 0.30333,
+   "after": 0.31382,
+   "delta": 0.01049,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hr_la_35p",
+   "before": 0.19057,
+   "after": 0.20791,
+   "delta": 0.01734,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hardfb_pull",
+   "before": 44.49879,
+   "after": 36.47817,
+   "delta": -8.02062,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "opp_fb_hr",
+   "before": 7.07935,
+   "after": 7.87228,
+   "delta": 0.79293,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "weakfb_hit_c1",
+   "before": 0.26323,
+   "after": 0.28109,
+   "delta": 0.01786,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "bloop_hit_c1",
+   "before": 0.64292,
+   "after": 0.6461,
+   "delta": 0.00318,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "ledger.group.softGB.conv",
+   "before": 0.15869,
+   "after": 0.02344,
+   "delta": -0.13525,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "ledger.group.hardGB.conv",
+   "before": 0.08737,
+   "after": -0.05412,
+   "delta": -0.14149,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "ledger.group.liners.conv",
+   "before": 0.27332,
+   "after": 0.27292,
+   "delta": -0.0004,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "ledger.group.hardFB.conv",
+   "before": -0.13835,
+   "after": -0.15912,
+   "delta": -0.02077,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "runs",
+   "before": 4.54075,
+   "after": 4.44883,
+   "delta": -0.09192,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hr",
+   "before": 1.13778,
+   "after": 1.11838,
+   "delta": -0.0194,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "k_pct",
+   "before": 22.53057,
+   "after": 22.89906,
+   "delta": 0.36849,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "bb_pct",
+   "before": 8.79345,
+   "after": 8.91953,
+   "delta": 0.12608,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "doubles",
+   "before": 1.55704,
+   "after": 1.67657,
+   "delta": 0.11953,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "triples",
+   "before": 0.14807,
+   "after": 0.15238,
+   "delta": 0.00431,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "gidp",
+   "before": 0.60818,
+   "after": 0.64957,
+   "delta": 0.04139,
+   "seeds": "73-75",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), seeds 73-75",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "gb_pull",
+   "before": 16.33693,
+   "after": 18.96912,
+   "delta": 2.63219,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "gb_ctr",
+   "before": 16.55596,
+   "after": 16.3636,
+   "delta": -0.19236,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "gb_opp",
+   "before": 12.23396,
+   "after": 8.03444,
+   "delta": -4.19952,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "gb_ev_95_105",
+   "before": 9.44964,
+   "after": 9.74581,
+   "delta": 0.29617,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "ifh_level",
+   "before": 4.3604,
+   "after": 3.29412,
+   "delta": -1.06628,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "ifh_slope",
+   "before": 0.7413,
+   "after": 0.45367,
+   "delta": -0.28763,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hr_la_lt20",
+   "before": 0.03647,
+   "after": 0.02344,
+   "delta": -0.01303,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hr_la_20_25",
+   "before": 0.24147,
+   "after": 0.21841,
+   "delta": -0.02306,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hr_la_25_30",
+   "before": 0.37283,
+   "after": 0.3676,
+   "delta": -0.00523,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hr_la_30_35",
+   "before": 0.30557,
+   "after": 0.30791,
+   "delta": 0.00234,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hr_la_35p",
+   "before": 0.18909,
+   "after": 0.2069,
+   "delta": 0.01781,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hardfb_pull",
+   "before": 44.81779,
+   "after": 37.05019,
+   "delta": -7.7676,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "opp_fb_hr",
+   "before": 6.75864,
+   "after": 7.66869,
+   "delta": 0.91005,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "weakfb_hit_c1",
+   "before": 0.26349,
+   "after": 0.30899,
+   "delta": 0.0455,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "bloop_hit_c1",
+   "before": 0.63834,
+   "after": 0.65665,
+   "delta": 0.01831,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "ledger.group.softGB.conv",
+   "before": 0.14819,
+   "after": 0.02624,
+   "delta": -0.12195,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "ledger.group.hardGB.conv",
+   "before": 0.06369,
+   "after": -0.06062,
+   "delta": -0.12431,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "ledger.group.liners.conv",
+   "before": 0.25671,
+   "after": 0.25464,
+   "delta": -0.00207,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "ledger.group.hardFB.conv",
+   "before": -0.16091,
+   "after": -0.15403,
+   "delta": 0.00688,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "runs",
+   "before": 4.46801,
+   "after": 4.3502,
+   "delta": -0.11781,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "hr",
+   "before": 1.14542,
+   "after": 1.12425,
+   "delta": -0.02117,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "k_pct",
+   "before": 23.01284,
+   "after": 23.52998,
+   "delta": 0.51714,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "bb_pct",
+   "before": 8.88319,
+   "after": 8.75817,
+   "delta": -0.12502,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "doubles",
+   "before": 1.54491,
+   "after": 1.67126,
+   "delta": 0.12635,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "triples",
+   "before": 0.12642,
+   "after": 0.13857,
+   "delta": 0.01215,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
+  },
+  {
+   "lever": "POINT.c1confirm",
+   "number": "gidp",
+   "before": 0.62299,
+   "after": 0.63912,
+   "delta": 0.01613,
+   "seeds": "91-93",
+   "source": "tools/lib/audit/r24c1/out/arms/depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15/",
+   "point": "the confirm arm (solve point), fresh seeds 91-93",
+   "step": "depthPull@0.8161+sprayLA@0.99+sprayTop@0.615+pathPull@0.969+sprayAng@0.25+reach@0.6569+depthLoss@0.9002+launchCurveUnder@0.1777+launchSd@11.59+liftFull@48.5+infReact@0.8994+infXfer@0.9148+wallBack@0.15"
   },
   {
    "lever": "POINT.c1pair",
