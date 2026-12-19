@@ -30,13 +30,6 @@ module.exports = function (t) {
     // R2.3c3's per-ball carry draw set back too (BALL.spinSd 0: no draw, so the random numbers run as before; the bridge checks
     // the movement alone).
     B3.tune.BALL.spinSd = 0;
-    // R2.3j3b's Gate 1, mix and Lift keys (shipped with j3b3 in R2.3j3s, state.md 360) set back too, as the other fits: the depth link
-    // off (depthMap, depthPull, depthLoss, depthDeep, depthLA; pathDepth 0), lateLoss and sprayLA back to their values before it,
-    // pathPull back to 5 / THIRDS (3.876), Gate 1's per-pitch read off (devRead) and every type's reach back to 1 (the swing's radius as
-    // before). The bridge checks the movement alone.
-    Object.assign(B3.tune.SWING, { depthMap: undefined, depthPull: undefined, depthLoss: undefined, depthDeep: undefined, depthLA: undefined, pathDepth: 0, lateLoss: 0.47, sprayLA: 2.25, pathPull: 5 / 1.29 });
-    B3.tune.PITCH.devRead = undefined;
-    for (const type in B3.tune.TYPE) B3.tune.TYPE[type].reach = 1;
     // (Through JSON, as the fixture was saved: a missing contact's numbers read null.)
     const res = JSON.parse(JSON.stringify(bridge.run(B3, { norm: true, soft: 0.95, move: (B, type, L) => B.ratings.masteryQ(type, B.ratings.curve(L)) })));
     assert.strictEqual(res.pitches.length, fixture.pitches.length, 'the same pitches');

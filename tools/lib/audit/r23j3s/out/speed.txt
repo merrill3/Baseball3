@@ -1,0 +1,7 @@
+head  adapt 0.7  Speed 30 (25.00 ft/s) 2.83%  70 (29.40) 4.88%  slope +0.466 +- 0.016 points a ft/s  (6000 games a cell)
+head  adapt 0    Speed 30 (25.00 ft/s) 1.71%  70 (29.40) 6.44%  slope +1.075 +- 0.016 points a ft/s  (6000 games a cell)
+comb  adapt 0.7  Speed 30 (25.00 ft/s) 3.37%  70 (29.40) 6.36%  slope +0.681 +- 0.017 points a ft/s  (6000 games a cell)
+comb  adapt 0    Speed 30 (25.00 ft/s) 2.09%  70 (29.40) 8.01%  slope +1.346 +- 0.018 points a ft/s  (6000 games a cell)
+head: flat / adapted 2.31 +- 0.09; adapted vs MLB 0.34: +0.126
+comb: flat / adapted 1.98 +- 0.06; adapted vs MLB 0.34: +0.341
+combined - head adapted slope: 0.215 +- 0.024

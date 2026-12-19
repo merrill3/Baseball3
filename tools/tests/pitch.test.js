@@ -233,12 +233,7 @@ module.exports = function (t) {
       assert.ok(pullSign * avg(late.map((x) => x.r.contact.sp)) < -10, bats + ' takes a late swing the other way');
     }
     const ev = (tm) => avg(inPlay(trial(setup(), MID, tm)).map((x) => x.r.contact.ev));
-    // R2.3j3s (state.md 360, "Tests changed"): with the depth link on (j3b3's point), the squarest contact is a little out front, as
-    // MLB's exit speed by contact depth peaks in its fourth fifth (85.0 / 88.6 / 91.1 / 93.3 / 90.9 mph), not at the when error's 0 ms.
-    // So the 4 mph fall-off is read from the best of -20 / -10 / 0 ms (was from 0 ms; same 4 mph), and out front beats deep, as MLB's.
-    const best = Math.max(ev(-20), ev(-10), ev(0));
-    assert.ok(best > ev(-40) + 4 && best > ev(40) + 4, 'exit speed falls off with bad timing');
-    assert.ok(ev(-20) > ev(20) + 4, 'met out front harder than met deep (MLB: fourth depth fifth 93.3 against the second 88.6)');
+    assert.ok(ev(0) > ev(-40) + 4 && ev(0) > ev(40) + 4, 'exit speed falls off with bad timing');
     const env = setup();
     assert.ok(trial(env, MID, env.B3.tune.SWING.missMs + 1, 300).every((x) => x.r.r === 'S'), 'too early or late misses');
     // Timing squares it up (Session 11, owner's choice): bat.square scales the exit speed lost to a mishit, not the whiffs.
@@ -486,16 +481,10 @@ module.exports = function (t) {
 
   // R2.3j3a (docs/overhaul/phase2-r23.md 6.3 item 1a): the depth link, off until its keys are set in B3.tune.
   t.test('the depth link: off without its keys; a late swing met deep goes the other way and softer', () => {
-    // R2.3j3s (state.md 360, "Tests changed"): the keys ship on (j3b3's point), so "off" sets them off here, and the shipped default
-    // is pinned on: every contact carries its depth. The tables below start from all of them off, as this test was written.
-    const offEnv = (seed) => { const env = setup({}, seed), S = env.B3.tune.SWING;
-      Object.assign(S, { depthMap: undefined, depthPull: undefined, depthLoss: undefined, depthDeep: undefined, depthLA: undefined, pathDepth: 0 }); return env; };
-    const off = inPlay(trial(offEnv('depth'), MID, 'cpu', 600));
+    const off = inPlay(trial(setup({}, 'depth'), MID, 'cpu', 600));
     for (const x of off) assert.strictEqual(x.r.contact.depth, undefined);
-    const dflt = inPlay(trial(setup({}, 'depth'), MID, 'cpu', 600));
-    assert.ok(dflt.length > 0 && dflt.every((x) => Number.isFinite(x.r.contact.depth)), 'on by default (shipped): every contact has its depth');
     const on = (pull, loss) => {
-      const env = offEnv('depth'), S = env.B3.tune.SWING, at = [0, 25, 30, 35, 40, 60];
+      const env = setup({}, 'depth'), S = env.B3.tune.SWING, at = [0, 25, 30, 35, 40, 60];
       S.depthMap = { tm: [-60, 0, 60], depth: [60, 30, 0] };
       if (pull) S.depthPull = { at, deg: [40, 40, 40, -40, -40, -40] };
       if (loss) S.depthLoss = { at, mul: [0.8, 0.8, 0.8, 1, 1, 1] };
@@ -512,12 +501,8 @@ module.exports = function (t) {
 
   t.test('Gate 1 read per pitch (centred): off without PITCH.devRead; with it a pitch that strays more than the type\'s mean is read less', () => {
     // scat: the throw's break scatter (FF's multiplier 1), or none ({}): with no scatter devRead changes nothing.
-    // R2.3j3s (state.md 360, "Tests changed"): devRead ships on (0.21, j3b3's point), so dr 0 sets it off here (was: left as the default,
-    // which was off), and the shipped default is pinned on: a scattered throw carries its dev.
-    const run = (dr, scat) => { const e = setup({ pit: { scat: scat ? { FF: 1 } : {} } }, 'devread'); if (dr) { e.B3.tune.PITCH.devRead = dr; e.B3.tune.PITCH.devMean = { FF: 1.5 }; } else e.B3.tune.PITCH.devRead = undefined;
+    const run = (dr, scat) => { const e = setup({ pit: { scat: scat ? { FF: 1 } : {} } }, 'devread'); if (dr) { e.B3.tune.PITCH.devRead = dr; e.B3.tune.PITCH.devMean = { FF: 1.5 }; }
       return Array.from({ length: 4000 }, () => e.B3.pitch.throw(e.g, MID)); };
-    { const e = setup({ pit: { scat: { FF: 1 } } }, 'devread'); assert.ok(e.B3.tune.PITCH.devRead > 0, 'on by default (shipped)');
-      const ps = Array.from({ length: 200 }, () => e.B3.pitch.throw(e.g, MID)); assert.ok(ps.every((p) => Number.isFinite(p.dev)), 'every scattered throw has its dev by default'); }
     const unread = (ps) => ps.filter((p) => !p.read).length / ps.length;
     assert.strictEqual(unread(run(0.5, false)), unread(run(0, false)), 'no scatter, no change');
     for (const p of run(0, true)) assert.strictEqual(p.dev, undefined, 'no dev on the pitch while off');
