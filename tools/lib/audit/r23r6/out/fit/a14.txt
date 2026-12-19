@@ -1,0 +1,1 @@
+seed 14: WP 0.2947, PB 0.0502, BK 0.0395, POE 0.0319, K3 0.0078, ROE 0.2077, adv 0.1491, CI 0.0177, SBE 0.0121, errors 0.4186, runs 4.5119, HR 1.1826, earned (team) 0.9257 (pitchers 0.9265), SB 0.7125 CS 0.182 SB% 0.7965, key v2 vs team 0 of 21937 (0 %), vs pitchers 0.073 %

@@ -1132,8 +1132,8 @@
     // R2.3r6 (state.md 337): catcher's interference, a chance per plate appearance at the batter's first swing (fitted on
     // seeds 13-14 to B-Ref's XI, 0.019 a team-game, r1 290), and the catcher's throw getting away on a steal that was safe,
     // a chance per such throw (fitted on seeds 13-14 to 0.010 a team-game, a measured ceiling, r6 fix (b))
-    ci: 0.00059,
-    stealThrow: 0.017
+    ci: 0.00057,       // fitted: at 0.00059, seeds 13 / 14 gave 0.0220 / 0.0177 (mean 0.01985), scaled to 0.019 (linear in the chance)
+    stealThrow: 0.016  // fitted: at 0.017, seeds 13 / 14 gave 0.0090 / 0.0121 (mean 0.01055), scaled to 0.010
   };
 
   // R2.3r3 (phase2-r23.md 6.3 item 1j): wild pitches, passed balls, balks, pickoff-throw errors and the dropped third strike.
