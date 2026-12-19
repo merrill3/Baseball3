@@ -308,3 +308,4 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | S | `PIT.soft`'s re-check goes to R2.5 (a level constant, after generation) | R2.4 | phase2-r24 3.1 | |
 | Dec 19 | S | T1 (rule format and judge) built before R2.4's first shipping packet | keep hand-written judges | phase2-r24 3.1 | |
 | Dec 19 | C | R2.4m's fork: the seam part is shown only if it repeats year to year at r ≥ 0.5 | another threshold | phase2-r24 3.2 | |
+| Dec 19 | S | Mastery stays the movement's quality (in R2.4a: the spin-to-shape skill, efficiency and seams); consistency stays a small term. Measured: consistency predicts whiffs r −0.17 to +0.12 with shape held; rise-for-slot +0.26, VAA +0.45 | Mastery as consistency (the Dec 13 suggestion) | state 388 | |
