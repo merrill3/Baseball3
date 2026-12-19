@@ -1,0 +1,102 @@
+league.seconds  71.6057  65.4257  -6.18  1.5684  3.94
+league.errors  0.4925  0.4381  -0.0544  0.0283  1.92
+real.UL K-BB% leader (qualified starters)  28.6003  34.3223  5.722  5.001  1.14
+real.UL Most games by a reliever  68.3333  76.6667  8.3333  15.3229  0.54
+league.cs  0.1896  0.1768  -0.0128  0.0236  0.54
+real.DL Holds leader  31  28.6667  -2.3333  4.5435  0.51
+league.slg600  0.6667  0  -0.6667  1.4289  0.47
+real.DL Batting champion  0.3146  0.3318  0.0173  0.0385  0.45
+league.era  4.0835  4.1665  0.083  0.1852  0.45
+real.UL ERA leader (qualified starters)  2.3979  2.1103  -0.2876  0.6958  0.41
+real.DL Busiest reliever's innings  82.7778  76.6667  -6.1111  14.9794  0.41
+real.UL Busiest reliever's innings  86.1111  95.6667  9.5556  23.9001  0.40
+league.avg  0.2424  0.2438  0.0014  0.0034  0.40
+real.both AVG  0.2424  0.2438  0.0014  0.0034  0.40
+real.UL Top starter's innings  209.6667  202.5556  -7.1111  19.0225  0.37
+real.UL Stolen base leader  53  45.6667  -7.3333  19.8391  0.37
+league.runs  4.4384  4.4967  0.0583  0.1611  0.36
+real.both Runs a team-game  4.4384  4.4967  0.0583  0.1611  0.36
+league.save_mb  2.2057  2.2908  0.0851  0.2368  0.36
+real.DL Regulars under .240 (more than at .300)  36  33  -3  8.5467  0.35
+real.DL Home run leader  45  41.3333  -3.6667  10.6714  0.34
+real.DL Strikeout leader  285.3333  266.6667  -18.6667  54.5866  0.34
+real.DL Most games by a reliever  70.6667  66.6667  -4  12.1897  0.33
+league.hr_leader_5  40  37.6667  -2.3333  7.9699  0.29
+league.pitches_per_pa  3.9607  3.9681  0.0074  0.0254  0.29
+real.UL Regulars under .240 (more than at .300)  40.3333  37  -3.3333  11.5199  0.29
+real.UL Qualified pitchers  23.3333  20.3333  -3  10.3805  0.29
+real.UL Runs leader  123.3333  116.3333  -7  25.0131  0.28
+league.k_pct  24.9365  25.12  0.1835  0.7166  0.26
+real.both The overall against WAR, starters (r)  0.7647  0.7355  -0.0292  0.1154  0.25
+league.triples  0.1476  0.1419  -0.0057  0.0225  0.25
+real.both Team wins, standard deviation  8.8778  8.2027  -0.6751  2.684  0.25
+real.DL Qualified, ERA under 3.00  4.6667  3.3333  -1.3333  5.3463  0.25
+real.UL Strikeout leader  266.6667  278.3333  11.6667  48.2112  0.24
+real.DL Qualified hitters  95.3333  98  2.6667  11.2307  0.24
+league.starter_pitches_per_start  88.1989  87.9227  -0.2762  1.1697  0.24
+real.UL .600 SLG hitters  0.3333  0  -0.3333  1.4289  0.23
+real.DL .600 SLG hitters  0.3333  0  -0.3333  1.4289  0.23
+real.DL Qualified pitchers  22.6667  20  -2.6667  11.6082  0.23
+real.UL Starters with K% 28+ (qualified, 10+ starts)  5  4  -1  4.5185  0.22
+real.UL Relievers used a team (5 or fewer starts)  12.5333  12.4  -0.1333  0.6132  0.22
+league.pitches  151.3482  150.993  -0.3552  1.6383  0.22
+real.DL RBI leader  123.6667  116.3333  -7.3333  34.2862  0.21
+league.hr_leader_3  42.6667  41  -1.6667  7.7972  0.21
+league.hr_leader_4  41.6667  40  -1.6667  8.0548  0.21
+real.DL Best reliever's WAR (no leverage yet)  1.9186  1.8104  -0.1082  0.5263  0.21
+real.UL RBI leader  118  123.6667  5.6667  27.7436  0.20
+league.obp  0.3171  0.318  0.0009  0.0045  0.20
+real.both OBP (with hit batters)  0.3171  0.318  0.0009  0.0045  0.20
+real.UL Wins leader  16.3333  17.6667  1.3333  6.8526  0.19
+league.doubles  1.6383  1.628  -0.0103  0.0539  0.19
+real.DL Runs leader  130  126  -4  20.9026  0.19
+real.UL Qualified hitters  98  96  -2  10.7982  0.19
+real.UL .300 hitters  2.6667  3.6667  1  5.6154  0.18
+real.UL Hits leader  190.3333  197.3333  7  39.9856  0.18
+real.UL Saves leader  42.6667  40.3333  -2.3333  13.6887  0.17
+real.DL Hits leader  204.3333  210.6667  6.3333  38.0317  0.17
+real.UL Batting champion  0.3233  0.3163  -0.0069  0.042  0.17
+league.sb  0.6776  0.6572  -0.0204  0.1305  0.16
+real.UL Holds leader  28.6667  27.6667  -1  6.5132  0.15
+real.DL Injured-list stints a team  21.3333  20.5333  -0.8  5.3614  0.15
+real.DL Regulars (400+ PA) at 5+ WAR (%)  7.9217  7.2821  -0.6396  4.3748  0.15
+league.hbp_pct  1.0736  1.0636  -0.0101  0.0739  0.14
+real.both Hitters' share of WAR (%)  57  57  0  0  0.14
+real.DL Best hitter's WAR  9.4014  8.9103  -0.4911  3.6426  0.13
+real.UL Day-to-day knocks a team  12.8444  12.5111  -0.3333  2.484  0.13
+real.UL Days on the injured lists a team  832.8222  813.6444  -19.1778  146.5336  0.13
+real.DL .300 hitters  4.6667  4  -0.6667  5.1519  0.13
+real.DL Starters with K% 28+ (qualified, 10+ starts)  7.6667  8.3333  0.6667  5.1519  0.13
+real.DL Stolen base leader  51.3333  47.6667  -3.6667  28.5058  0.13
+real.DL K-BB% leader (qualified starters)  32.4593  33.9854  1.5261  12.1686  0.13
+real.DL Best pitcher's WAR  7.4319  7.0428  -0.3891  3.2391  0.12
+league.bb_pct  8.9365  8.9012  -0.0353  0.3119  0.11
+real.DL Qualified, ERA 5.00 or more  1.6667  1.3333  -0.3333  3.0123  0.11
+league.hr  1.1876  1.1774  -0.0103  0.1034  0.10
+real.both WAR, all players  1000.5487  1000.4115  -0.1372  1.4536  0.09
+league.starter_ip_share  59.0133  58.8992  -0.1141  1.2273  0.09
+real.UL Home run leader  45.6667  47.6667  2  22.5472  0.09
+real.DL Pitchers' share of the stints (%)  57.257  57.9033  0.6463  7.3193  0.09
+real.UL Best pitcher's WAR  6.2532  6.4853  0.2321  2.7358  0.08
+real.DL Days on the injured lists a team  876.4889  856.5111  -19.9778  252.8812  0.08
+real.DL Saves leader  40.6667  40  -0.6667  8.5732  0.08
+real.DL Top starter's innings  202.1111  200.3333  -1.7778  24.9086  0.07
+real.DL Day-to-day knocks a team  12.5556  12.7333  0.1778  2.5454  0.07
+real.UL Regulars (400+ PA) at 5+ WAR (%)  9.8836  10.2735  0.3899  6.7759  0.06
+real.UL Injured-list stints a team  19.3556  19.5333  0.1778  3.1676  0.06
+league.slg  0.4031  0.4036  0.0005  0.0121  0.04
+real.both SLG  0.4031  0.4036  0.0005  0.0121  0.04
+league.starter_ip_per_start  5.2596  5.2561  -0.0035  0.1047  0.03
+real.UL Best hitter's WAR  7.8205  7.9674  0.1469  4.502  0.03
+league.era_sd_starters  0.7996  0.8091  0.0096  0.349  0.03
+league.era_sd_qualified  0.7996  0.8091  0.0096  0.349  0.03
+real.UL Pitchers' share of the stints (%)  57.6657  57.4616  -0.2041  7.6964  0.03
+real.DL ERA leader (qualified starters)  2.2631  2.2932  0.0301  1.1362  0.03
+real.both The overall against WAR, regulars (r)  0.5606  0.5555  -0.0051  0.1996  0.03
+real.DL Relievers used a team (5 or fewer starts)  12.5333  12.5111  -0.0222  0.9382  0.02
+real.UL Best reliever's WAR (no leverage yet)  1.9387  1.951  0.0122  1.0819  0.01
+real.DL Wins leader  16.3333  16.3333  0  4.6909  0.00
+league.hr_leader_1  47.6667  47.6667  0  16.2148  0.00
+real.UL Qualified, ERA under 3.00  3.3333  3.3333  0  3.2304  0.00
+league.hr_leader_2  44  44  0  6.9675  0.00
+real.UL Qualified, ERA 5.00 or more  1.6667  1.6667  0  4.2866  0.00

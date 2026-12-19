@@ -1,0 +1,1 @@
+seed 18: WP 0, PB 0, BK 0, POE 0, K3 0, ROE 0.4959, adv 0, errors 0.4959, runs 4.4544, HR 1.1595, earned 0.9123, oracle disagree 277 of 21666 (1.279 %)
