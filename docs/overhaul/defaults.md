@@ -215,6 +215,12 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | — | Failure allowed, bending not; the outcomes log read for over-correction (charter 5.12): **owner's choice** | — | state 333 | owner's choice |
 | Dec 19 | — | Every routine packet in the cloud: **owner's choice** | Duet | state 333 | owner's choice |
 | Dec 19 | S | T1 after the current queue; T2 now; T3 by the architect, not a packet | all at once | routine.md 8 | |
+| Dec 19 | S | T2 compiled from the reports' printed numbers and tables, nothing re-run; a row is one gated number moved by one lever change on one head | re-read every sweep's raw out/ files | state 334 | |
+| Dec 19 | S | Stale = js/ at the row's head differs from the checkout (or the checksum differs when the head is gone); stale rows kept and marked | mark by date | state 334 | |
+| Dec 19 | S | per_unit only for one numeric key moved alone; combos (POINT.*) carry delta only; no extrapolation or fitted slope | a fitted slope per lever | state 334 | |
+| Dec 19 | S | Two sweeps that disagree are both kept; sweeps with different bases (S, C3, the head) are separate sweeps, never merged | one merged figure per lever | state 334 | |
+| Dec 19 | S | Whiffs, hangers and ledger parts are gated numbers in the map (89 numbers), not only the nine named in the packet | the packet's nine | state 334 | |
+| Dec 19 | C | j3d read from `claude/r23j3d-lift` as a git object (state 271), not merged; its output files not re-checked against the report | merge the branch | state 334 | |
 | Dec 19 | S | r6: fix (h) reads "not equal" (B-Ref NYY 2024 team ER 604 vs its pitchers' 607), so the earned-share gate reads the team-level count; the engine gains a `te` flag per run | gate on the pitchers' count | state 337 | |
 | Dec 19 | S | r6: total errors judged on r3's corrected 0.4063–0.4637 (the stricter); the packet's written 0.474 printed beside | the written 0.474 | state 337 | |
 | Dec 19 | S | r6: the steal-throw error moves the runner thrown at one base and any runners ahead of it in a row one each; nobody else | every runner moves | state 337 | |
