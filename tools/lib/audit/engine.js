@@ -66,11 +66,11 @@ const blank = (v) => (v === undefined || v === null ? '' : v);
 function gameLines(g, ctx) {
   const T = g.teams, home = T[1].code || T[1].id, log = g.log;
   const P = (id) => T[0].players[id] || T[1].players[id];
-  const lines = [], pc = {}, prior = {}, seen = {}, score = [0, 0], batted = {}, pitched = {};
-  let inn = 0, half = -1, outs = 0, bases = [null, null, null], ab = 0, pn = 0, open = false;
+  const rows = [], pc = {}, prior = {}, seen = {}, score = [0, 0], batted = {}, pitched = {};
+  let lastRow = -1, inn = 0, half = -1, outs = 0, bases = [null, null, null], ab = 0, pn = 0, open = false;
   for (let i = 0; i < log.length; i++) {
     const e = log[i];
-    if (e.i !== inn || e.h !== half) { inn = e.i; half = e.h; outs = 0; bases = [null, null, null]; open = false; }
+    if (e.i !== inn || e.h !== half) { inn = e.i; half = e.h; outs = 0; bases = [null, null, null]; open = false; lastRow = -1; }
     if (e.e === 'placed') bases[e.base - 1] = e.r;
     else if (e.e === 'sb') {
       if (bases[e.from - 1] !== e.r) ctx.bad.bases++;
@@ -82,6 +82,16 @@ function gameLines(g, ctx) {
     } else if (e.e === 'adv') {
       if (bases[e.from - 1] !== e.r) ctx.bad.bases++;
       bases[e.to - 1] = e.r; bases[e.from - 1] = null;
+    } else if (e.e === 'wp' || e.e === 'pb' || e.e === 'bk' || e.e === 'poe' || e.e === 'sbe') {
+      // R2.4t: the between-pitch events (moveAll / stealError): bases move, runs go on the pitch they followed
+      if (JSON.stringify(e.bs) !== JSON.stringify(bases.map((r) => r || null))) ctx.bad.bases++;
+      bases = e.to.slice();
+      const n = e.sc.length;
+      if (n) {
+        if (lastRow < 0) ctx.bad.order++;
+        else { const row = rows[lastRow], pi = row.length - 3; row[pi] = Number(row[pi]) + n; } // post_bat_score sits before the speed and timing columns
+        score[half] += n;
+      }
     } else if (e.e === 'pa') {
       if (log[i - 1].e !== 'pitch' || log[i - 1].b !== e.b) ctx.bad.order++;
       for (const s of e.sc) if (s.r !== e.b && bases.indexOf(s.r) < 0) ctx.bad.bases++;
@@ -110,15 +120,16 @@ function gameLines(g, ctx) {
       if (ctx.extra) Object.assign(r, ctx.extra(e, r, pa)); // R2.2a (tools/batladder.js): extra columns the engine can fill, MLB-named
       const k = e.p;
       const before = score[e.h];
-      lines.push(PITCH_REQUIRED.map((col) => String(blank(r[col]))).concat(reduce.derive(r), [pc[k] || 0,
-        before, before + (pa ? pa.sc.length : 0), blank(e.sp), blank(e.tm)]).join('\t'));
+      lastRow = rows.length;
+      rows.push(PITCH_REQUIRED.map((col) => String(blank(r[col]))).concat(reduce.derive(r), [pc[k] || 0,
+        before, before + (pa ? pa.sc.length : 0), blank(e.sp), blank(e.tm)]));
       pc[k] = (pc[k] || 0) + 1;
       batted[e.b] = true; pitched[e.p] = true;
     }
   }
   for (const id in batted) ctx.last.bat[id] = ctx.day;
   for (const id in pitched) ctx.last.pit[id] = ctx.day;
-  return lines;
+  return rows.map((r) => r.join('\t'));
 }
 
 function commit() {
