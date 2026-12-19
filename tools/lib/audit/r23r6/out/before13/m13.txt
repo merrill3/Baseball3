@@ -1,0 +1,1 @@
+seed 13: WP 0, PB 0, BK 0, POE 0, K3 0, ROE 0.4817, adv 0, errors 0.4817, runs 4.4383, HR 1.1891, earned 0.9097, oracle disagree 244 of 21570 (1.131 %)
