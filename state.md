@@ -5319,3 +5319,8 @@ At MLB's unmatched −4.23 the matched side reads +5.0 to +5.7 with no boost at 
 ## 353. b2's second reader answered (Dec 19, 2026; after the pause; b2 not dispatched)
 - **R1 (`docs/overhaul/reviews/b2-reader.md`):** (d)'s sweep couldn't answer its question (the existing knobs only end outings; the entry pattern is `pickReliever`'s else-branch by construction); no win-expectancy source existed; roles were labels, not use; the 🚩 workload line was missing from the outputs; seeds 25–30 must stay read-only; and my plan review's cause ("the outs cap and rest rule") was wrong. All fixed in `phase2-r23.md` 1s "b2's fixes" (a)–(f): an empirical WE table from the cache, roles by use, the cause stated as measured, a measure-only leverage-ordered entry prototype for reach, the workload line on every point, seeds 25–30 read only.
 - **b2 waits for next week's session to dispatch** (the owner paused, 352).
+
+## 354. The owner's choice: a finish line for the ratings overhaul (Dec 19, 2026)
+- **Owner's choice:** "at most 8 more packets to finish R, then ship what passes and log the rest." The owner also said the work feels like diminishing returns and invited push-back.
+- **Counting (Claude's default, S; told to the owner):** packets dispatched from now on count; b2 (already running), the second readers, the independent reviews and the merge into `main` don't. A packet that fails still counts.
+- **The architect's proposed budget** (for the owner's OK; below in the report).

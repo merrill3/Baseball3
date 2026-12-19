@@ -227,3 +227,5 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | — | The busiest reliever's target MLB's 84–96 confirmed: **owner's choice** | revert to 60–80 | state 349 | owner's choice |
 | Dec 19 | — | A bullpen-roles measuring packet in R2.3 now (siding with the independent review over the architect): **owner's choice** | after R2.3 | state 349 | owner's choice |
 | Dec 19 | — | k2 closed for R2.3 as a measurement; the tunnel and Game Calling's choice reopen with k4 in the pitch-location pass; Game Calling stays inert: **owner's choice** | restate the target; reopen k4 now | state 351 | owner's choice |
+| Dec 19 | — | The finish line: at most 8 more packets to finish R, then ship what passes and log the rest: **owner's choice** | no cap | state 354 | owner's choice |
+| Dec 19 | S | Counting: packets dispatched from now; b2, second readers, independent reviews and the merge don't count; a failed packet counts | count b2 and readers | state 354 | |
