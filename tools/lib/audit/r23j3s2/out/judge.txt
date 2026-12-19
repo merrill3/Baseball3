@@ -1,0 +1,35 @@
+1. runs, seeds s25, s26, s27, s28, s29, s30: 4.503 / 4.436 / 4.422 / 4.416 / 4.294 / 4.291; mean 4.394 [4.3-4.6] pass
+   HR beside it: 1.159 / 1.140 / 1.147 / 1.155 / 1.131 / 1.118; mean 1.142 (read)
+2. earned share (team), seeds 22-27: 0.9155 / 0.9183 / 0.9165 / 0.9172 / 0.9077 / 0.9149; mean 0.9150 [.9035-.9265] pass (pooled count 0.9150, read)
+   total errors: 0.437 / 0.446 / 0.429 / 0.433 / 0.475 / 0.457; mean 0.4462 [0.4063-0.4637] pass
+   (read) pitchers' earned share 0.9167 / 0.9194 / 0.9175 / 0.9182 / 0.9094 / 0.9157; runs 4.451 / 4.514 / 4.445 / 4.609 / 4.537 / 4.525
+3. j3b3's parts, seeds 22 / 23 / 24 (j3b3's point before | head, read)
+   HR a team-game                  1.049-1.231  1.137 / 1.161 / 1.142  pass  (1.166 / 1.153 / 1.155 | 1.203 / 1.233 / 1.209)
+   mean LA                         12.49-14.31  13.78 / 13.58 / 13.53  pass  (13.85 / 13.71 / 13.76 | 14.97 / 14.83 / 14.69)
+   opposite fly balls' HR %        1.75-8.25  6.56 / 6.86 / 6.99  pass  (7.04 / 6.76 / 6.56 | 18.74 / 18.41 / 18.05)
+   K %                             21.85-23.15  22.69 / 22.79 / 22.39  pass  (22.64 / 22.76 / 22.25 | 25.06 / 25.02 / 25.00)
+   GIDP a team-game                0.608-0.712  0.614 / 0.628 / 0.639  pass  (0.621 / 0.658 / 0.667 | 0.786 / 0.783 / 0.788)
+   pop-ups a team-game             2.140-3.180  2.709 / 2.625 / 2.701  pass  (2.741 / 2.684 / 2.763 | 2.733 / 2.696 / 2.714)
+   95+ mph fly balls a team-game   1.930-2.970  2.295 / 2.295 / 2.260  pass  (2.328 / 2.277 / 2.284 | 2.426 / 2.418 / 2.398)
+   doubles a team-game             1.518-1.712  1.542 / 1.510 / 1.531  FAIL  (1.581 / 1.554 / 1.537 | 1.632 / 1.608 / 1.649)
+   triples a team-game             0.101-0.179  0.131 / 0.129 / 0.127  read: inside  (0.136 / 0.129 / 0.121 | 0.142 / 0.127 / 0.131)
+   low tercile bloops' hit rate    0.630-0.708  0.655 / 0.655 / 0.638  read: inside  (0.673 / 0.637 / 0.633 | 0.583 / 0.590 / 0.570)
+   Lift's in-play slope (pooled)      -1.41 to +1.20  -0.37  pass  (-0.08 | -0.60)
+   whiffs a swing by type, drift against j3b3's point (triple means; j3b3's step-0 bands; head read):
+     whiffFF  22.45 -> 22.56 (+0.11; band 1.37; MLB 21.76; head 23.91)  pass
+     whiffSI  13.69 -> 13.77 (+0.07; band 1.08; MLB 13.59; head 22.51)  pass
+     whiffFC  23.62 -> 23.53 (-0.09; band 1.61; MLB 22.82; head 26.81)  pass
+     whiffSL  32.89 -> 32.77 (-0.13; band 1.23; MLB 32.70; head 33.52)  pass
+     whiffCU  32.66 -> 32.66 (-0.00; band 0.77; MLB 31.58; head 34.47)  pass
+     whiffCH  30.81 -> 31.04 (+0.24; band 1.30; MLB 31.01; head 31.71)  pass
+     whiffFS  34.46 -> 34.76 (+0.30; band 1.68; MLB 34.41; head 32.72)  pass
+4. read: the ledger's fix (e), rate against the head (head -> j3b3's point -> combined):
+     class.GB_out|rate   0.039 -> 0.014 -> -0.024  toward
+     class.FB_HR|rate    -0.163 -> -0.247 -> -0.247  away
+     class.GB_1B|rate    0.172 -> 0.255 -> 0.255  away
+     class.LD_out|rate   0.075 -> 0.122 -> 0.127  away
+   off the list past 0.065 against the head: class.FB_HR|rate -0.084, class.GB_1B|rate +0.083
+   against j3b3's point past 0.05: total|rate -0.164, total|conversion -0.155, total|advance +0.137, roll.GB|rate -0.121, roll.GB|sum -0.100, class.GB_E|rate -0.095, group.softGB|conversion -0.078, roll.K|sum +0.077, roll.GB|advance +0.053
+   runs on 22-24 (read): 4.358 / 4.408 / 4.348  GIDP/DP read above
+
+verdict (the Node parts above): FAIL (doubles)
