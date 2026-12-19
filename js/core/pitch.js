@@ -410,7 +410,11 @@
     // R2.3j3b (j3d's K1, M3): Swing Path moves the contact SWING.pathDepth inches out front a SD (Lift meets the ball earlier, as
     // MLB's lifters do), for the depth's own terms only (depthLoss, depthLA, depthPull and the recorded depth); the timing error,
     // so whiffs, fouls and the timing loss, is untouched.
-    const d0 = depthOf(tm), depth = d0 === null ? null : d0 + S.pathDepth * (w.b.bat.swingPath || 0), dLoss = depth !== null && S.depthLoss ? knots(S.depthLoss.at, S.depthLoss.mul, depth) : 1;
+    // R2.3j3b2 (depthDeep, the architect's named lever, phase2-r23.md 6.3 item 1l): SWING.depthDeep, when set, is the exit speed kept at
+    // the depth loss's deepest knot (the opposite-field end) in place of depthLoss.mul[0], straight to the next knot as before.
+    const d0 = depthOf(tm), depth = d0 === null ? null : d0 + S.pathDepth * (w.b.bat.swingPath || 0), DL = S.depthLoss;
+    const dLoss = depth === null || !DL ? 1 : S.depthDeep !== undefined && depth < DL.at[1]
+      ? knots([DL.at[0], DL.at[1]], [S.depthDeep, DL.mul[1]], depth) : knots(DL.at, DL.mul, depth);
     // nBar and nEv are this contact's two random parts (where on the barrel, and the exit speed's own noise).
     const evOf = (nBar, nEv) => {
       const barErr = B.perFt * inside + B.perMs * tm + nBar;

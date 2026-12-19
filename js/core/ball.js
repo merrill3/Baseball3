@@ -178,6 +178,8 @@
         const d = (B3.data.OUTFIELD.indexOf(pos) >= 0 ? F.shade.outfield : F.shade.infield) * pull;
         let r = len(at[0], at[1]);
         const a = Math.atan2(at[0], at[1]) / D2R + d;
+        // R2.3j3b2 (the architect's named lever, phase2-r23.md 6.3 item 1l): the outfielders BALL.ofDeep ft deeper along their own angles.
+        if (B3.data.OUTFIELD.indexOf(pos) >= 0 && T().BALL.ofDeep) r += T().BALL.ofDeep;
         // With a runner on second, outfielders play a little shallower to cut down the run at home (Session 7).
         if (B3.data.OUTFIELD.indexOf(pos) >= 0 && g.bases[1]) r -= T().BALL.ofIn;
         // In a park, outfielders play a share of the fence's difference from the standard park's deeper or shallower

@@ -923,6 +923,9 @@
     // depthLoss: C3's + t x (E1's - C3's), knot by knot (tools/lib/audit/r23j3b/blend.js), t the one fitted lever (runs at 4.45 on
     // seeds 1-2, t in 0-1): t = 0, the bound (seeds 1-2 4.50 / 4.46 at t = 0), so C3's table (j3c).
     depthLoss: { at: [-1.73, 25.62, 29.3, 32.78, 37.1, 67.59], mul: [1.2439, 0.9208, 0.992, 0.9876, 1.0794, 1.0552] },
+    // R2.3j3b2 (the architect's named lever, phase2-r23.md 6.3 item 1l; fitted to the opposite fly balls' 100+ mph share, MLB 8.0 %):
+    // the exit speed kept at depthLoss's deepest knot, in place of its mul[0] (C3's 1.2439, kept above for the record; pitch.js).
+    depthDeep: 1.2439,
     depthLA: { at: [-5, 23.51, 27.98, 31.92, 36.58, 71.59], deg: [-21.36, -3.77, 8.69, 9.87, 4.38, -2.46] },
     // swingPath (+1 Lift, -1 Ground-ball), degrees added to his launch angle (real: the 15th and 85th percentiles of
     // hitters' average launch angle sit about 4.5 degrees from the median), degrees of spray toward his pull side
@@ -1045,6 +1048,9 @@
     // (launched at 10+ degrees, landing grassFrom ft or more from home) keeps grassOn of its forward speed (ball.js).
     grassOn: 0.6,
     grassFrom: 150,
+    // R2.3j3b2 (the architect's named lever, phase2-r23.md 6.3 item 1l; fitted in 0-15 to the low power tercile's bloops' hit rate,
+    // MLB .669): feet the outfielders play deeper along their own angles than B3.data.FIELD.pos (j3b's closest point: 15).
+    ofDeep: 15,
     bounceOn: 0.72,    // share of the forward speed kept on a bounce (step 1.5, was 0.78: hard grounders reach fielders
                        // as often as Statcast's do)
     bounceFric: 1.07,  // friction on a bounce (Session 21, Claude's default): the forward speed lost is bounceFric x (1 + bounceUp) x
