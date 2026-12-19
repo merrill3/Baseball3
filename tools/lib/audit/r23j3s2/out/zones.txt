@@ -1,0 +1,3 @@
+combined       triples 0.129 a team-game; left line 0.001 (0 %), left gap 0.032 (25 %), center 0.005 (4 %), right gap 0.091 (70 %), right line 0.001 (1 %)
+j3b3point      triples 0.129 a team-game; left line 0.000 (0 %), left gap 0.031 (24 %), center 0.006 (4 %), right gap 0.091 (70 %), right line 0.001 (1 %)
+head           triples 0.134 a team-game; left line 0.001 (1 %), left gap 0.032 (24 %), center 0.005 (4 %), right gap 0.094 (70 %), right line 0.001 (1 %)

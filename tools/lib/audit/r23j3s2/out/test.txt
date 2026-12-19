@@ -1,0 +1,327 @@
+ok    anchor: the scale: B3.ratings.AVG is 50, the bounds 1-99, Stamina on the same scale
+ok    anchor: every rating - 10 gives the 60-anchored Stamina, fielding and running inputs (fixtures/anchor60.json, to 1e-12)
+ok    anchor: a missing rating is average: 50, Stamina's too
+ok    audit: approach angles match a hand calculation
+ok    audit: breaks: inches, arm side positive for both hands
+ok    audit: attack zones as realbuild.js attackOnly reads them
+ok    audit: the fixture reduces to the expected rows, sorted, text fields dropped
+ok    audit: derived values: breaks, angles, zones, count, flags
+ok    audit: pitch counts per pitcher and game, through a pitching change
+ok    audit: the manifest: rows per day, blanks, hashes, types; the gzip is deterministic
+ok    audit: the reader round-trips every kept raw value
+ok    audit: replay.js --cache reads the same balls in play as the raw days, filters them, and refuses a v1 cache
+ok    audit: check passes a good output and refuses each kind of bad one
+ok    audit: the ledger lists every gate once and its rulings change only the verdicts they name
+ok    ball: flight: 100 mph at 28 degrees carries about 383 ft (Session 23: Statcast 2024, 30 balls at 98.5-101.5 mph and 26-30 degrees within 15 degrees of center: 382.6 ft); carry grows with exit speed; a low pulled liner dives
+ok    ball: home runs only over the wall; every other fair ball stays inside the fence
+ok    ball: foul flies are caught only in foul ground, fair balls only in fair ground
+ok    ball: Range (first step and route) turns more balls in play into outs
+ok    ball: Hands: fewer errors; a quick release turns more double plays
+ok    ball: R2.3r2: an outfielder's error on a hit moves the batter and every runner one base more; the hit stays a hit
+ok    ball: Arm: more runners thrown out and fewer extra bases taken
+ok    ball: steals: catcher Arm and quick release against the runner's Speed and jump
+FAIL  ball: Speed: more infield hits and more extra bases
+      the infield adjusts to the runner: 0.197 is not more than 0.214 by 0
+ok    ball: Baserunning: a quick read takes extra bases; good judgment avoids outs on the bases
+ok    ball: runners going on the pitch get their jump, and are doubled off on a catch
+ok    box: innings pitched as text
+ok    box: box totals match the game over 600 games of every type
+ok    box: planted mistakes in the log show up in the box checks
+ok    box: the printed box score and play-by-play cover the whole game
+ok    boxtext: an error names the fielder by role, for every position
+ok    boxtext: a double play is worded by its batted ball
+ok    boxtext: the name column never runs into the position or the numbers
+ok    boxtext: no he / him / his / "a man" in the box score or the play-by-play
+ok    bridge: a pitch at its type's norm plays exactly as grade 1 did, and each Mastery point as it did
+ok    bridge: R2.1d: the hooks read the break as thrown: his own draws on the quality line, and the park's thin air
+ok    carryfit: no spread is the plain flight; a spread makes the home run a share near the fence
+ok    carryfit: the quadrature spread matches sampled draws
+ok    carrysplit: the nested split finds known park, game and ball SDs
+ok    carrysplit: the fine bins take a systematic part out and keep the spread
+ok    carrysplit: the one-way split finds a known group SD
+ok    color: contrast and readable fills (WCAG)
+ok    color: every team's tokens pass the contrast checks in both schemes
+ok    color: the house colors (no team picked) pass too
+ok    color: css/style.css carries B3.color.PAPER's values in both schemes
+ok    color: teams: all 30 have their city facts (latitude, longitude, time zone) and a scene
+ok    core: core scripts load in Node and define B3
+ok    core: save names are unique to Baseball3
+ok    decisions-scoring: decisions: the starter wins with 5+ innings, the closer saves a lead of 3 or less over an inning
+ok    decisions-scoring: decisions: a starter short of 5 innings gives the win to the reliever with the most outs
+ok    decisions-scoring: decisions: a blown save, then the pitcher of record when his team retakes the lead wins
+ok    decisions-scoring: decisions: the loss goes to the pitcher charged with the go-ahead run; the tying run on deck makes a save
+ok    decisions-scoring: decisions: three innings to finish a big lead is a save; a tie has no decisions
+ok    decisions-scoring: fielding: putouts equal outs, credits only on the field, generated games
+ok    decisions: a scripted player answers every choice for one side through B3.game.play
+ok    decisions: the same game driven by hand, one answer at a time, as the UI will
+ok    decisions: a bad answer is refused and leaves the decision waiting
+ok    decisions: the runner on first can go only with the runner on second when second is taken
+ok    decisions: the CPU answers every decision, for every game type
+ok    driftcheck: fields: a row's numbers named by its shape
+ok    driftcheck: the band: twice the range across seeds, with a floor for identical rows
+ok    driftcheck: noise alone is no drift
+ok    driftcheck: a named move passes; an unnamed move fails, largest first
+ok    driftcheck: a missing row, a changed shape and a flipped verdict are reported; a skipped source fails without --partial
+ok    driftcheck: the season's time counts unless --skip-time
+ok    driftcheck: the band rule: a base keeps its rule; rebanded works the bands out again from the seeds it keeps
+ok    driftcheck: the reshuffle test: other seeds relabelled as the base's, the share of values flagged under each rule
+ok    driftcheck: the CLI exits 1 on an unnamed move, 0 when it is named or on noise
+ok    driftcheck: the league line on nine seeds: one value a measure, its SD; the ladders kept as they were
+ok    driftcheck: the league line on nine seeds: the run seeds' mean against the base's on those seeds; noise passes, a move fails
+ok    driftcheck: the reshuffle test on a league base: other seeds relabelled as the run seeds; sweeping the league rule
+ok    driftcheck: the ledger's parts: totals, rolled, classes and groups, in runs a team-game
+ok    driftcheck: the ledger base: one value a part, the SD across the nine seasons, the pooled ledger as the base value; the rest kept
+ok    driftcheck: the ledger gate: noise passes; an unnamed move fails; a named one passes; a part over 0.05 runs is flagged inside its band
+ok    driftcheck: the ledger gate: a run without the ledger, on other seeds or with one season's team-games is not compared
+ok    driftcheck: the reshuffle test counts the ledger, and the cap apart
+ok    driftcheck: the CLI: ledger re-pins a base; a run with --ledger passes on noise and exits 1 on an unnamed ledger move
+ok    earned: planted half-inning, A: a run scores, then a runner is thrown out for the third out on the hit (r4's over-flag): earned
+ok    earned: planted half-inning, B: a run scores on the batter's error (the batter is the out; the strict reading, R2.3r6: the runners hold, so the run is unearned), then a sac fly is R's third out
+ok    earned: planted half-inning, C: the runner who reached on an error is caught stealing (not an out in R), then a two-out double: earned
+ok    earned: planted half-inning, D (adv): an outfielder's error moves the runner to third; a single scores the runner, who would have stopped at third: unearned
+ok    earned: planted half-inning, D (pb): a passed ball moves the runner to second; a single scores the runner: unearned
+ok    earned: planted half-inning, D (poe): a pickoff throw gets away and the runner takes second; a single scores the runner: unearned
+ok    earned: planted half-inning, D (wp): a wild pitch is no error: the runner it moves scores earned on a single
+ok    earned: planted half-inning, D (after3): the fielder's choice is R's third out (the error took one), so the home run's runs are all unearned; the walk's run too (the strict reading, R2.3r6: the runner held on the error play)
+ok    earned: planted half-inning, the placed runner of extra innings scores unearned (9.16(g)); the batters behind the runner score earned
+ok    earned: planted half-inning, a batter who reached on an error is outside R only that time up: batting again in the half, the batter can score earned
+ok    earned: planted half-inning, a dropped third strike is the pitcher's (a wild pitch's): the batter who reached on it scores earned
+ok    earned: planted half-inning, on a walk-off the runners left on base are not out: the winning sac fly's run is earned (key v2 agrees)
+ok    earned: planted half-inning, 9.16(i), a reliever gets no benefit from the errors before entering: the reliever's runs after R's third out are earned to the reliever, not to the team (the key's team-level count: unearned)
+ok    earned: planted half-inning, catcher's interference: the batter is an out in R and outside it; the runner it forces to second holds in R, so a single scores the runner unearned; the interference's own runner is never earned
+ok    earned: planted half-inning, catcher's interference with two out is R's third out: a home run behind it is all unearned
+ok    earned: planted half-inning, a steal throw that gets away takes the runner to third; a sac fly scores the runner: unearned (the help is the error's)
+ok    earned: planted half-inning, a steal throw that gets away scores the runner from third, unearned; the batter's home run later is earned
+ok    earned: planted half-inning, the strict reading on a walk-off: the batter reaches on an error and the runner from third scores: unearned
+ok    earned: real games: the box's ER equals the log's earned runs by pitcher, the log repeats under earnedHalf, ERA from ER
+ok    fieldfit: the score reads hits and total bases per in-park ball, cells weighted alike
+ok    fieldfit: each ball draws from its own generator: the same inputs give the same counts
+ok    flightfit: airFlight lands where B3.ball.flight does, home runs and wall balls included, under several sets of constants
+ok    flightfit: R2.3c3: a contact's carry draws fly as airFlight's air and spin multipliers; no draw is z = 0; the spin floor is 0
+ok    flightfit: nelderMead and golden find a known minimum; rounded keeps tune.js-style precision
+ok    game: 1,500 seeded games of every type end correctly with every invariant holding
+ok    game: two runs with the same seed give identical output; another seed differs
+ok    game: create refuses bad setups
+ok    game: a walk-off hit counts only the winning run and only the bases that run moved
+ok    game: a walk-off home run counts every run
+ok    game: a bases-loaded walk forces in a run with an RBI; home ahead after the top of the 9th does not bat
+ok    game: a hit batter (Session 37) takes first; only forced runners move up, and a runner stealing on the pitch goes back
+ok    game: earned runs: unearned when the runner reached on an error; the runners hold on the error play (the strict reading, R2.3r6)
+ok    game: earned runs: unearned once the inning would have ended without the errors (Session 64, rule 9.16)
+ok    game: runs do not count on a double play that makes the third out
+ok    game: a tag-up from third scores a sac fly; a runner thrown out tagging is an out
+ok    game: caught stealing for the third out: the same batter leads off the next inning
+ok    game: a pitcher brought in before an extra inning's first pitch takes over the placed runner
+ok    game: extra innings by game type
+ok    game: the mercy rule: Quick Game, 9 innings, a 10-run lead once the trailing team has batted 7 times
+ok    game: the checker catches planted mistakes
+ok    home: calendar: Opening Day is Thursday, March 25, 2027, and every day's weekday matches the schedule's
+ok    home: calendar: the All-Star break is Monday, July 12 to Thursday, July 15; the last day is Sunday, September 26
+ok    home: calendar: dayOf round-trips, month ends and "a month later" (the calendar month, clamped at short months)
+ok    home: calendar: first pitches are 7:05 PM on weeknights, 4:05 PM on Saturdays and 1:35 PM on Sundays
+ok    home: home: content on Opening Day, an off day, mid-season, the All-Star break and after the last game
+ok    home: home: news finds milestones, feats and streaks in the kept box scores
+ok    hooks-type: weights left out are 1: the hook and the break as thrown are exactly the code before R2.3s3
+ok    hooks-type: scType: a slider's and a splitter's hooks read their scatter at their weight; the break still scatters as thrown
+ok    hooks-type: spinType: FC's and FS's Spin moves them along their lines as MLB's does, in the hook (and so in the break as thrown)
+ok    injury: injury: the lists follow the length (day-to-day 1-5 days, 10-day for hitters, 15-day for pitchers, 60-day from 60)
+ok    injury: injury: the hidden proneness is fixed by the seed and the id, and averages about 1
+ok    injury: injury: over 45 days the injured don't play, the 26 stay full, fill-ins go down, the option clock holds
+ok    jersey: every team, light and dark: each color rule reads (the number 3:1, text 4.5:1)
+ok    jersey: the dark alternate is the team's, taken down to night; the rules for weak outlines and one brightness
+ok    jersey: the numerals: ten digits, set side by side, 162 wider than 96, unknown characters skipped
+ok    league: teams: 2 leagues of 3 divisions of 5, unique ids and names, mutual rivals in the other league, invented nicknames
+ok    league: parks: fences from line to line, mild variety except the odd five, real elevations
+ok    league: the engine with a park: no park is the standard park; walls, fences and thin air change where a ball ends
+ok    league: a new league: 30 organizations of 40, unique players, the schedule
+ok    league: the starting balance: a few teams expected near 95-100 wins and a few near 60-65; the team overall
+ok    league: roles by profile: the rotation ace first, wild flamethrowers to the bullpen; a game's team is one the engine takes
+ok    library: the day's numbers are cached until a game is played or a move is made
+ok    library: every table and column set: one row a player, every column filled or missing, sorted better first, missing last
+ok    library: filters: team, league, position, qualified and reserves
+ok    library: a table's address parts round-trip; batting and pitching are qualified unless "all"
+ok    library: cells as text
+ok    library: standings: divisions, the wild card with its cut line, the whole league
+ok    library: scores: the latest day by default, your game first, the days around it; a game kept in full or not
+ok    library: leaders: B3.stats' categories plus WAR; each links to its full table sorted by it, whose top row is the leader
+ok    library: a page for every player and every team
+ok    library: moves: newest first, the bullpen shuttle left out unless asked, in the same words as Manage Team's alerts
+ok    library: the injured now, and search by name
+ok    library: a pitcher's location grid counts every pitch, and a hitter has none
+ok    library: every column and rating names a Reference address
+ok    library: SIERA (Session 61): in the pitching diagnostics, the league's by batters faced equals its ERA, a plausible spread
+ok    libstats: means, spread and quantiles
+ok    libstats: Pearson, Spearman and partial r on fixed vectors
+ok    libstats: OLS on an exact line, then with noise (standard errors and R²)
+ok    libstats: a logistic fit on B3.rng-made data recovers its slope within 10%
+ok    libstats: reliability, the year-to-year join, disattenuation and log5
+ok    libstats: bootstrap and permutation are seeded (same seed, same answer)
+ok    libstats: autocorrelation by lag beats the shuffle null only when it is there
+ok    libstats: a binned 2-D table with counts and intervals
+ok    libstats: csv reads whole files and streams plain and gzipped ones
+ok    manage: manage: before a game the areas rank on paper only, and nothing breaks
+ok    manage: manage: 60 days in: ranks 1-30 cover every team once, the record against the runs, items well formed
+ok    manage: manage: today's preview changes nothing, matches the next game, and shows the staff's cover on your card
+ok    manager: swing or take: strikes down the middle get swung at, balls far off get taken; the count matters
+ok    manager: two strikes (Session 18): he judges where the pitch crosses more roughly and sometimes freezes on a strike
+ok    manager: Vision: unread break makes a pitch off the plate look like a strike
+ok    manager: Discipline: fewer chases, and a sharper line between strikes and balls
+ok    manager: Aggressiveness: aggressive hitters swing more, most of all early in the count, and expand more with poor Discipline
+ok    manager: the pitch: poorer Mastery gets thrown less (Session 34: a better one about as often as its type usually is), the put-away pitch with two strikes, fastballs when behind
+ok    manager: the neutral aim: every rated pitcher picks as the placeholder pitcher does
+ok    manager: zone intent (R2.3m): aim is continuous; -1 / 0 / 1 throw the old Nibbler / Balanced / Attacker zone rates, in between on a line
+ok    manager: zone intent (R2.3m): the nibble payoff scales with -aim; a sharp nibbler aims nearer the edge off the plate, an attacker as Balanced
+ok    manager: put-aways (Session 18): with two strikes the CPU buries some pitches a foot or more off the plate, more with fewer balls
+ok    manager: the buried pitch follows Command (Session 36, C2): with two strikes a sharp pitcher buries fewer a foot or more off the plate, a wild one as many
+ok    manager: a harder thrower rushes the hitter (Session 36, V1): he chases a pitch just off the plate more against more Velocity
+ok    manager: first-pitch strikes (Session 34): on 0-0 a sharp pitcher aims in the zone more often, a wild one less; later counts alike
+ok    manager: Command (Session 14): a sharp pitcher aims nearer the edges, in the zone and off it; a wild one deeper in the zone, but no farther off the plate
+ok    manager: the starter's hook (Session 17): his pitch count against his Stamina, rarely a fourth time through, trouble this inning, total runs only a little (Session 67)
+ok    manager: the cruising leash (Session 67, the owner's choice): fewer runs than the league's rate keep a starter longer, more pull him sooner; a veteran's longer leash is longer still
+ok    manager: starters deeper in games (Session 17): the fade and the hook against MLB 2024, measured as tools/realstarters.js does
+ok    manager: Stamina in games: a starter's pitches per start follow real starters' (5th, 50th, 95th percentiles 76, 87, 95)
+ok    manager: steals: the runner judges his odds (Speed, Baserunning against the catcher) and goes only when they are good
+ok    manager: tag-ups: runners tag on deep catches and hold on shallow ones; faster runners tag more
+ok    manager: simulated games stay sane with rated teams and with average teams
+ok    mishit: mishitOf: the contact's own loss, else 1 - ev / mishitTop, clipped to 0-1
+ok    mishit: a swing's contact carries its mishit loss (0-1)
+ok    mishit: mishitBox: slower out of the box on mishit tappers only
+ok    overall: the league's average player is 50: regulars at each position and starters, and a player with his position's average ratings about that
+ok    overall: every rating counts by its worth: a better rating never lowers the overall, and the job decides how much
+ok    overall: the overall is a whole number from 20 to 99, the same each time, and leaves the player unchanged
+ok    overall: the Arsenal number is a grade: every pitch at a grade reads that grade, weighted toward his best
+ok    overall: potential on the overall's scale: above the overall for the young, below it for the old
+ok    overall: a generated league: regulars, starters and relievers about 50 in the middle, real stars and holes, closers the best
+ok    pinstripes: all 30 teams pass every contrast check, by day and by night
+ok    pinstripes: the tokens: every name is the style's own, every color a color
+ok    pinstripes: wins are never the faint ones: the colors swap only when the first can't stand on the cloth
+ok    pinstripes: a team's last ten in its own inks
+ok    pitch: pitch speed and movement by type; a left-hander mirrors the break
+ok    pitch: a change-up's speed gap (Session 34): it comes in that many mph under his fastball, and a bigger gap is missed more
+ok    pitch: Command scatters pitches around the target; his fade (Session 17) widens it, costs speed and flattens his pitches
+ok    pitch: familiarity (Session 17): a hitter who has faced this pitcher already reads him, times him and squares him up a little better
+ok    pitch: the game counts each batter's times against each pitcher
+ok    pitch: hit by pitch (Session 37): a taken pitch far inside hits the batter by MLB's chance; one away or swung at never does
+ok    pitch: contact quality from Contact to Timing (Session 37): Contact sets whiffs, hardly exit speed; Timing's square sets exit speed
+ok    pitch: the umpire: strikes down the middle, balls well outside, either way at the edge; Framing moves the edge
+ok    pitch: the *where* error: Contact sets whiffs; over the ball is a ground ball, under it a fly ball
+ok    pitch: the *when* error: early pulls, late goes the other way, perfect timing hits hardest, far off misses
+ok    pitch: Raw Power sets exit speed at a cost in accuracy; Launch sets the launch-angle band and spray
+ok    pitch: Swing path (Session 11): Lift raises the launch angle and pulls more, Ground-ball the reverse; a Lift swing misses a little more
+ok    pitch: Vision: reading pitches means fewer whiffs on breaking balls
+ok    pitch: Velocity: faster pitches make CPU hitters late and less consistent; Contact sets where lateness starts (Session 11)
+ok    pitch: pitch movement and shapes (grades until R2.1c): more break, more whiffs; a ground-ball shape, more ground balls
+ok    pitch: fastballs (Session 19): a better four-seamer or sinker is harder to put the bat on, a flat one easier
+ok    pitch: a foul back or away has an exit speed (Session 33, Savant's squared-up count) and draws no random numbers for it
+ok    pitch: Velocity (Session 13): a harder thrower's pitches are harder to put the bat on, his off-speed ones too
+ok    pitch: Recognition's lay-off (Session 33): a read breaking ball off the plate looks farther off, a fastball or a strike does not
+ok    pitch: pitch movement (Session 13, grades until R2.1c): a better pitch is harder to pick up and fools more when he misses it
+ok    pitch: handedness: switch hitters bat opposite the pitcher; a small platoon edge
+ok    pitch: pitch functions change nothing in the game but its random draws
+ok    pitch: the quality offset (R2.2s): it maps inside its band, keeps the order, short-circuits at Contact 50 and draws nothing
+ok    pitch: R2.3c3: the carry draws: the day's air drawn once at the game's start, off the game's own stream; each contact draws its spin
+ok    pitch: the depth link: off without its keys; a late swing met deep goes the other way and softer
+ok    pitch: Gate 1 read per pitch (centred): off without PITCH.devRead; with it a pitch that strays more than the type's mean is read less
+ok    pitch: the same seed gives the same pitches and swings
+ok    pitchcard: every pitcher has a card: one row a pitch, numbers in MLB's range, the league's mark for each type; hitters have none
+ok    pitchcard: the chart is the catcher's view: a left-hander's pitches mirror a right-hander's, ride and break the same
+ok    pitchcard: Spin raises every pitch's rpm; Mastery moves a pitch along its type's line; a higher slot rides more
+ok    pitchcard: slot names run from sidearm to over the top; the median slot reads Three-quarters; the rings are the owner's
+ok    pitchcard: R2.1f: a season's sample per pitch (the same each time, around the usual pitch, about MLB's throw-to-throw spread); Gyro is the pitcher's own
+ok    pitchcard: the legend's numbers (R2.1g): each pitch's usual share sums to 100, fastballs lead a typical mix, the league's speed is MLB's median for the type
+ok    pitchcard: the Library's player page carries the card for a pitcher and none for a hitter
+ok    players: the same seed gives the same players; another seed others
+ok    players: a squad is 40 players by tier, with unique ids and names, each one the engine takes
+ok    players: ratings spread as the test population: 50 +- 12.2, the hitters trade-off links, Command against stuff
+ok    players: Aggressiveness (Session 33; 1-99 from R2.0b): its buckets 1 : 2 : 1, and with GEN.aggLean low Discipline leans Aggressive from the same one draw
+ok    players: positions: Speed and Raw Power lean by position, catchers frame, about 1 hitter in 20 plays both sides
+ok    players: Game Calling: catchers only, a fixed draw from the player's id (no rng), spread like Framing's
+ok    players: hands, ages and potential
+ok    players: arsenals: sizes by role, a fastball first, then a breaking or off-speed pitch; shapes; the pitchers' tendencies
+ok    players: names: varied lists, unique in a league, never a real MLB player's
+ok    players: bad options are refused
+ok    ratings: no ratings, or every rating at 50, gives exactly the placeholder inputs
+ok    ratings: each rating moves its own hooks the right way, and no others
+ok    ratings: the contract: every key stepped 50 -> 70 alone moves exactly its live hooks, and nothing else
+ok    ratings: the contract matches B3.ratings: the same keys, groups and kinds
+ok    ratings: unknown rating, tendency and arsenal keys are refused, old names included
+ok    ratings: guards: no old key in js/ as a rating or arsenal key; every generated player carries exactly the contract's keys; the pinned hooks are neutral
+ok    ratings: Range and Arm are graded against the position; defense and running share their own cap
+ok    ratings: the hidden timing draw (R2.2c): from his id, independent of his ratings and of each other, sized by TIMING.lean and cons
+ok    ratings: the steep curve past 75 (85 before the 50 anchor), and the capped combination bonus
+ok    ratings: Stamina sets the pitches before fatigue, one scale for every role
+ok    ratings: the arsenal: Mastery adds inches against the norm, shapes add drop, the put-away pitch is the best Mastery
+ok    ratings: tendencies map to the hooks; bad ratings, Mastery, shapes and tendencies are refused
+ok    ratings: Bat Control (R2.2f): the display rollup of Contact, Barrel and Launch: not stored, no hook, on the player page after Launch
+ok    ratings: games use the ratings: rated teams play, and their inputs come from their ratings
+ok    reference: every column's Reference address and every main-page term has an entry
+ok    reference: every entry has its parts, a unique address, and links that land
+ok    reference: get, shelf and all agree; all is A to Z
+ok    reference: a stat's league value this season, when a franchise is loaded
+ok    replay: field: a right-handed batter plays the same with and without the side; a left-handed one runs to first quicker
+ok    replay: field: the groups and the sides add up to the totals, and the group gaps to the in-park gap
+ok    rng: the same seed gives the same sequence; different seeds differ
+ok    rng: the same seed gives the same sequence after a save and restore
+ok    rng: a bad state or seed is refused
+ok    rng: draws look uniform and normal
+ok    rng: Math.random throws in the Node sandbox (a planted call is caught)
+ok    rules: every script tag points at a file that exists
+ok    rules: no ES modules in index.html
+ok    rules: load order: js/core, then js/view, then js/ui, with boot.js last
+ok    rules: every file in js/ is loaded by index.html
+ok    rules: no import/export, fetch or workers in js/
+ok    rules: js/core never touches the DOM, browser storage or Math.random
+ok    save: save: a saved and loaded franchise plays on exactly as the original (league, rosters, injuries, results)
+ok    save: save: refusals with plain messages (not a save, Baseball1, newer, damaged)
+ok    save: save: the upgrade steps run in order from the save's version, on a copy
+ok    save: save: a version-1 save (before the ratings overhaul) is refused as preOverhaul
+ok    save: save: the stored version-2 save loads (through any upgrade steps) and plays on
+ok    save: save: STEPS[2] gives a version-2 save's catchers Game Calling, from the id, and changes nothing else
+ok    save: save: STEPS[3] takes Craftiness from every pitcher of a version-3 save, and changes nothing else
+ok    save: save: the stored version-3 save, upgraded, plays on (its pitchers pitch with no Craftiness)
+ok    save: save: Craftiness is an unknown rating now (refused, not silently read)
+ok    scatter: each throw breaks its own way, about MLB's within-pitcher spread, and the hooks read it
+ok    scatter: the scatter moves outcomes: a pitch's least-breaking tenth is whiffed at less than its most-breaking tenth
+ok    scatter: Mastery tightens the scatter (a polished pitch repeats); the league's mean square stays MLB's
+ok    scatter: a pitcher's own efficiency: drawn from MLB's spread by type, moving the break as MLB's does, out of his own draws
+ok    scatter: his own draws are independent of each other (R2.1f: the id hash finished with fmix32)
+ok    schedule: the owner's mix: 2,430 games, 162 and 81 at home each, the pairs' counts and home splits
+ok    schedule: series: 2-4 games on consecutive days at one park, numbered, with the right kind
+ok    schedule: the calendar: 183-188 days, a 4-day break 55-60% of the way, no team twice on a day
+ok    schedule: off days: stretches within 20 days, no more than 3 off in a row outside the break, 18-25 each
+ok    schedule: homestands and road trips are mostly 2-4 series long
+ok    schedule: the same seed gives the same schedule; another seed another; each make() well under a second
+ok    schedule: other teams can be given; a league of the wrong shape is refused
+ok    script: every play script is continuous and agrees with its result (300 games, frequent steals and tag-ups)
+ok    script: the checks catch a broken script
+ok    season: season: a few days add up (records, the season lines against the box scores) and repeat from the seed
+ok    season: season: plain data; a copy through JSON plays on exactly as the original
+ok    season: season: sim stops before a day the stop test picks, and sim to a day plays the days before it
+ok    season: season: standings: divisions in order, GB, the wild card line
+ok    season: season: a two-way division tie is one game, at the team ahead on the tiebreaks; wild cards fill in order
+ok    season: season: a three-way tie for the last wild card is a ladder of two games; a tie for spots all get is not played
+ok    sky: each city's sunset, as in reality (June 25)
+ok    sky: the moment: phases, the stadium's hours, the moon
+ok    sky: the sky's text reads 4.5:1 at every hour, every month, in every city
+ok    sky: every team's tokens on the night pass the contrast checks
+ok    staff: staff: position moves follow DESIGN.md section 5 (down the ladder, 2B <-> 3B, outfield swaps, catchers only catch)
+ok    staff: staff: 30 days keep the rest rules (no reliever 3 days in a row, rest after long outings, starters 4 days apart), valid lineups
+ok    staff: staff: the day's roles come from the rested arms; catchers rest most
+ok    staff: staff: a team short of healthy pitchers signs replacements within the 40-man roster, and releases them when the 60-day list empties (Session 44)
+ok    staff: staff: back from the 60-day list with every signed player hurt, the 40-man roster still holds 40 (R2.3g, seasontest seed 8 ORL)
+ok    staff: staff: the preview of a game team changes nothing in the season
+ok    staff: staff: the weekly job check leaves no bench player 8+ points better at a regular's position
+ok    staff: staff: your lineup cards by the starter's hand, your bench order for a sub, and the staff's cover when a man is hurt
+ok    staff: staff: your rotation and bullpen order stay yours; an injured starter's turn is covered and his spot kept
+ok    staff: staff: moves by hand keep the rules (26, 13 pitchers, the option clock, two catchers) and make Roster moves yours
+ok    staff: staff: a starter back in the rotation as the staff's cover can trade jobs again (each man once; the games play on)
+ok    staff: staff: with Roster moves yours, a fill-in for the injured never takes the roster past 26 (14 hitters stay)
+ok    staff: staff: a month of random hand moves with every part yours plays on and keeps the rules (each man once, 26, 13 pitchers)
+ok    stats: stats: a batting line's rates
+ok    stats: stats: a pitching line's rates
+ok    stats: stats: the league's wOBA is its OBP and its FIP its ERA; leaders by league and overall, rates only qualified
+ok    v2parity: compareMonth: differing cells by column, numbers as numbers, pitches in one release only, hit_distance_sc blanks
+ok    war: war: the bins cover the field (12 sectors x 4 types x 3 tiers) and the table has one row each
+ok    war: war: 20 days: hitters 570 and pitchers 430 wins a 2,430 games, each league centered, fielding centered by position
+
+1 of 324 tests failed
