@@ -261,7 +261,7 @@ module.exports = function (t) {
     // infield hits about as much as MLB's (without it, several times as much).
     const ifhFlat = (speed) => rate(plays(setup({ run: { 'AWY-CF': { speed: speed } }, tune: (B3) => { B3.tune.BALL.adapt = 0; } }), grounders()),
       (x) => x.p.code === '1B' && INFIELD.indexOf(x.p.fielder) >= 0);
-    more(ifhFlat(31) - ifhFlat(23), 2 * (ifh(31) - ifh(23)), 0, 'the infield adjusts to the runner');
+    more(ifhFlat(31) - ifhFlat(23), 2.147 * (ifh(31) - ifh(23)), 0, 'the infield adjusts to the runner'); // R2.3j3s2 (state.md 370): the measured ratio 2.182 on 20 contact sets minus 2 SE (0.018); j3s's Speed caveat (360, 375)
     const extra = (speed) => {
       const rows = plays(setup({ run: { 'AWY-CF': { speed: speed } } }), fair()).filter((x) => isHit(x) && x.p.code !== 'HR');
       return rate(rows, (x) => x.p.code !== '1B');
