@@ -258,7 +258,7 @@ module.exports = function (t) {
     const ifh = (speed) => rate(plays(setup({ run: { 'AWY-CF': { speed: speed } } }), grounders()), (x) => x.p.code === '1B' && INFIELD.indexOf(x.p.fielder) >= 0);
     more(ifh(31), ifh(23), 0.01, 'infield hits');
     // Session 20: the infield makes up BALL.adapt of a batter's time to first against the average batter's, so Speed moves
-    // infield hits about as much as MLB's (without it, several times as much).
+    // infield hits less than without it (Session 20 sized it to MLB's; since R2.3j3b3 Speed moves infield hits about 2x MLB's, j3s 360, a logged caveat for the contact pass, state.md 381; this test guards only the ratio).
     // R2.3j3s2 (owner's choice, state.md 377): the property is read on the mean of 20 contact sets ('ball contacts K n', K = 1..20,
     // j3s's measure 2), not on this file's one set, which is the lowest of the 20 on the combined engine (1.98 against a mean of 2.18).
     // The bar stays Session 20's: the flat effect at least 2x the adapted one.

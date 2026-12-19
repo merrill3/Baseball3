@@ -291,3 +291,9 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | C | x2: the kit also holds `league/` (earned share, errors, GIDP, doubles, triples per seed, MLB on cache v2) and `seeds1-3/` (the head on the old base's seeds, drift check against base-r23) | only the item's runs | state 379 | |
 | Dec 19 | C | x2: the ledger base is six one-season ledgers (58–63) with the pooled 58:3 ledger as the base value, base-r23's form | one pooled ledger (no spread) | state 379 | |
 | Dec 19 | C | x2: the drift check against base-r23 is reported as counts and the biggest moves, not mapped row by row to r6's and j3b3's reports (base-r23 dates from state 291) | map every row | state 379 | |
+| Dec 19 | — | j3b3 ships with its caveats; the contact pass first after R2.3: **owner's choice** | don't ship; one more build | state 375 | owner's choice |
+| Dec 19 | — | j3b3 shipped: doubles judged on the three-seed mean (R5); the Speed test on the mean of 20 contact sets at the 2× bar: **owner's choice** (the final review calls the Speed test loosened in effect, after the data) | keep the per-seed read | state 377, 381 | owner's choice |
+| Dec 19 | S | x2 without a second reader (no rule or verdict) | a reader on a tooling run | state 378 | |
+| Dec 19 | C | x2: ladders on all six seeds; ladder band 4.7 × the range; run seeds 58–60; the kit holds more than listed; the ledger's spread from six one-season ledgers | (each in 379) | state 379 | |
+| Dec 19 | C | The reshuffle test of `base-r24.json` owed to the final review (run there: 0.56 % overall, the league line 4 %) | run it in x2 | state 380, 381 | |
+| Dec 19 | S | The R2.3 final review's findings logged in the backlog; the tools fix (`engine.js`'s between-pitch events) before the contact pass; the contact pass widened | packets now | state 381 | |
