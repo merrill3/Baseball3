@@ -4488,7 +4488,19 @@ MLB's earned share .905–.925 at 4.4 runs means 0.33–0.42 unearned a team-gam
 - Both Opus medium in Duet (the owner runs them). Report numbers: r4 314, k4e 315, j3b2 316.
 
 ## 315. R2.3k4e: location by type, fourth run: linked offsets, the spread by count, the attack zone (Dec 19, 2026; branch `claude/r23k4e-location` from `claude/optimistic-rubin-5osy34` at `10472aa`; a Duet thread session, Opus medium; `phase2-r23.md` 6.3 item 3h; ruling 312, written in 317)
-*(In progress. This first part, the widened rule, is committed before any fit is judged; the result and the rest of the defaults follow.)*
+### Defaults that shape scope
+| Tier | Default | Option not taken |
+|---|---|---|
+| S | ρ measured per kind: the release offsets' (+0.428 x / +0.478 z) link the release, the plate spot's (+0.342 / +0.416) link the spot offsets (`relrho.js`, sampling noise out, 2024–26 mean; written before the first number was read) | the release's ρ for both kinds |
+| S | The stop taken as the packet writes it: the behind group can't reach MLB's attack-zone % under the 0.98 cell cap once its spread is at MLB's, so the fit stopped there: no seeds 1–3, no ladders, no closest point judged | fit and judge a closest point anyway (as k4d did) |
+| S | Nothing passed, so nothing in `js/`: the build (k4d's patch, the linked offsets, `PITCH.countSd`) is kept as `tools/lib/audit/r23k4e/build.patch`; every key off plays as the head (`gametest 1000 7` checksum 405e6d40) | ship the build with every key off |
+| C | The noise check reads k4d's seeds 4–9 runs: `js/` is identical at `10472aa`, and the fresh before and a fresh seed-4 run match k4d's exactly | re-run seeds 4–9 (same numbers, about 15 minutes of runs) |
+| C | One `relc` for both axes, at the point where the two axes miss MLB's link by the same amount (1.35: +0.243 / +0.167 against +0.22 / +0.19), set with every fitted lever at 1 | the smallest `relc` inside ± 0.04 (about 1.2, z on the edge); a `relc` per axis |
+| C | The spread target: per count group, the within-pitcher plate-spot SD (k4b's `byCount`), px and pz pooled over axes and types, pitch-weighted (`spread.js`) | a per-type or per-axis fit |
+| C | Zone % read on the engine's own zone (`B3.data.inZone`), against MLB's attack-zone %; the ledger's FB group read without the FB HR class (judged as drift) | Savant's attack zone recomputed on the engine's pitches |
+| C | The linked offsets drawn from the id like the others: a shared z per pitcher and axis (`cx cz` release, `kx kz` spot), the same for every type, mixed in `B3.pitch` as √ρ × shared + √(1 − ρ) × own; ρ read at the throw, so the id cache never holds a stale mix | mix at draw time in `placeOf` |
+### Decided while you were away
+- Nothing. The stop is the packet's own written rule.
 ### The rule after the noise check (step 0; written and committed before the fit)
 The unchanged head on seeds 4–9, six seed sets (the cyclic triples (4,5,6) (5,6,7) (6,7,8) (7,8,9) (8,9,4) (9,4,5), each read as seeds 1–3), judged whole against the before (the head on seeds 1–3, made fresh here) by `tools/lib/audit/r23k4e/judge.js noise`. **HR and `class.FB_HR` are judged as drift** (charter 5.6 "Level, not noise"; state.md 308) and left out of the factor. Matched share, gap SD and the gap's between-pitcher part, whose MLB targets the unchanged engine misses by design, are judged on their spread only (re-centred on the before's own values, same half-widths), as k4d did. The time part comes from alone runs and widens with the rest.
 - **The seeds 4–9 runs are k4d's** (`tools/lib/audit/r23k4d/out/noise/`, made on `a32c233`): `js/` is identical at `10472aa` (`git diff a32c233 10472aa -- js/` is empty), and the engine is deterministic: this packet's fresh before matches k4d's before in every rule input (engine seeds 1–2, seasons 1–3, the ledger), and a fresh seed-4 engine run matches k4d's `h4-s4.json` exactly.
@@ -4509,3 +4521,43 @@ The unchanged head on seeds 4–9, six seed sets (the cyclic triples (4,5,6) (5,
 | `class.FB_HR` (drift) | rate / context / advance within the guard's ledger band and its 0.05 cap | not widened |
 
 Readings (Claude's defaults, in `judge.js`'s header, written before step 0 ran): zone % is the engine's own zone (`B3.data.inZone`), the definition its table was fitted on, which reads MLB's attack zone (312); the between-pitcher part is k4b's `pairSpread` 'between' (pitcher × pair cells with 10+ pairs); the FB group of the ledger is read without the FB HR class, which is judged as drift.
+### Result: the behind group hits the cell cap; the fit stops, nothing ships in `js/`
+**ρ by axis and year** (`out/relrho.json`; pairs of non-four-seam types of one pitcher-season, 30+ pitches each; sampling noise out; the raw r beside it is within 0.01 everywhere):
+
+| | 2024 | 2025 | 2026 | mean (the build's input) |
+|---|---|---|---|---|
+| release x / z | +0.495 / +0.466 | +0.368 / +0.472 | +0.421 / +0.496 | **+0.428 / +0.478** |
+| plate spot x / z | +0.374 / +0.388 | +0.313 / +0.406 | +0.339 / +0.455 | **+0.342 / +0.416** |
+
+**`relc`** (seed 1, every fitted lever at 1; the link is the pair gap's release-to-plate r): 0.9 → +0.166 / +0.115; 1.05 (k4d's) → +0.187 / +0.132 (z outside ± 0.04 once the offsets are linked); 1.2 → +0.217 / +0.150; **1.35 → +0.243 / +0.167**; 1.5 → +0.265 / +0.182.
+
+**The fit** (seed 1; `out/fit/`, settings in `out/fit/fit-settings.txt`). Spread is the engine's pooled within-pitcher plate-spot SD over MLB 2024's in each group (MLB 9.42 / 9.47 / 9.96 / 8.90 in for 0-0 / even / ahead / behind); zone % on the engine's zone, targets MLB 2024's attack zone:
+
+| point | `za` / `zb` | `countSd` 0-0 / even / ahead / behind | spread ratio 0-0 / even / ahead / behind | zone % even-ahead [46.92] | zone % behind [57.28] | between part x / z [2.06 / 2.07] |
+|---|---|---|---|---|---|---|
+| before (head) | – | – | 0.967 / 1.032 / 1.115 / 1.009 | 46.67 | 57.16 | 1.27 / 1.54 |
+| build, levers at 1 | 1 / 1 | 1 | 1.050 / 1.093 / 1.161 / 1.103 | 36.50 | 42.30 | 2.83 / 2.78 |
+| pA | 1.4 / cap | 1 | 0.889 / 0.975 / 1.079 / 0.889 | 44.06 | 52.44 | 2.75 / 2.74 |
+| pB | 1.4 / cap | 0.95 / 0.92 / 0.86 / 0.90 | 0.868 / 0.947 / 1.040 / 0.844 | 45.38 | 54.58 | 2.81 / 2.73 |
+| pC | 1.6 / cap | as pB | 0.812 / 0.886 / 1.002 / 0.842 | 48.54 | 54.27 | 2.79 / 2.72 |
+| pD | 1.3 / 1.6 | as pB | 0.901 / 0.974 / 1.058 / 0.846 | 43.69 | 54.85 | 2.77 / 2.72 |
+| q3 | 1.5 / cap | 1.33 / 1.16 / 0.79 / 1.15 | 1.023 / 1.019 / 1.007 / 0.976 | 43.11 | 49.10 | 2.80 / 2.70 |
+| q1 | 1.5 / cap | 1.33 / 1.16 / 0.79 / 1.25 | 1.028 / 1.021 / 1.004 / 1.041 | 43.06 | 46.35 | 2.78 / 2.72 |
+| q2 | 1.7 / cap | as q1 | 0.998 / 0.961 / 0.965 / 1.022 | 45.58 | 46.97 | 2.76 / 2.71 |
+| q4 | 1.6 / cap | 1.25 / 1.10 / 0.80 / 1.35 | 0.967 / 0.966 / 0.989 / 1.091 | 45.40 | 44.20 | 2.78 / 2.70 |
+
+("cap" = `zb` 3: every behind cell at 0.98; `zb` ≥ 1.56 already caps them all, which pD against pB shows.)
+- **The stop:** with every behind cell at the cap, the behind group's zone % falls as its spread comes up to MLB's: 54.6 at a spread 0.84× MLB's, 49.1 at 0.98×, about **48 at 1.00×** (q3 to q1), against MLB's **57.28**. So the two behind targets can't both be met under the cap: about 9 points short. Reaching 57.28 under the cap would need the behind spread near 0.77× MLB's. As the packet says, the cap isn't raised here.
+- **Why:** the build's own parts (location by type, the spot offsets, the drift, the release link) move the pitches off their targets, so the zone scales must rise to win back the zone; higher scales put more targets in the zone, which narrows the spread (pA: 0.89× at 0-0 and behind with every multiplier at 1); widening it back with `countSd` throws the behind pitches out of the box again, and the behind cells have no room left. The unchanged engine sits on MLB's attack-zone % in both groups (46.67 / 57.16 against 46.92 / 57.28) and within 3 % of MLB's spread at 0-0, even and behind (11 % wide ahead): it's the build's added miss distance that the behind cells can't absorb.
+- **The even-or-ahead group looks reachable** (q2 45.58 at `za` 1.7 with its spreads near MLB's; the 0-0 cell itself caps at `za` 1.61), but wasn't fitted to the end once the stop held.
+- **The between-pitcher part, for the architect:** linking the offsets brings it down from k4d's 2.99 / 2.90 (2.56 / 2.56 at `relc` 0.9, 2.61 / 2.64 at 1.05), but at MLB's link (`relc` 1.35) it reads **2.76–2.83 / 2.70–2.78, 1.34× MLB's** in every probe: past the ± 10 % part whatever the zone and spread levers do. The release link adds between-pitcher plate spread as `relc` rises, so ρ alone doesn't close it.
+- **Matched share and gap SD in the probes** (information): matched 16.8–18.9 % (the rule's band 18.38–21.42 needs the zone scales up), gap 5.65–6.06 / 5.82–6.25.
+
+**Gates** (`js/` untouched: the branch's `js/` is `10472aa`'s): with `build.patch` applied, `node tools/test.js` all 305 passed; every key off, `gametest.js 1000 7` all checks passed, checksum **405e6d40** (the head's). The before's ladders: batladder 72 pass / 30 miss / 5 not built, pitchladder 109 / 25 / 8 (as k4c's and k4d's). No after, no season times (nothing was judged). **Tests changed** (in the kept patch only): `tools/tests/ratings.test.js`, k4d's offsets test: the keys per type go from `rx rz sx sz` to `rx rz sx sz cx cz kx kz`, and a new assertion checks the four shared z's are the same for every type a pitcher throws (with no id, all eight are 0). Not noise: new by-id fields of the same kind; nothing loosened. **Moved:** nothing.
+
+**Tools:** `tools/lib/audit/r23k4e/` (`relrho.js`, `judge.js`, `spread.js`, `show.sh`, `fitrun.sh`, `tweak.js`, `build.patch`; outputs in `out/`: `relrho.json`, `noise.json`, `runs/` (the before, the `relc` runs), `fit/`).
+
+**Hand-off (for the architect):**
+- **Nothing to merge in `js/`.** `build.patch` is k4d's build plus the linked offsets (`PITCH.relRho`, `CPU.pitch.spotRho`) and Command's scatter by count group (`PITCH.countSd`).
+- **Suggestions, my pick first:** (1) a measuring packet before a fifth run: MLB's type spot gaps and within-pitcher spread **by count group** (do MLB's pitchers shrink their type gaps when behind?), and the engine's behind-count misses split by the build's parts (location by type, spot offsets, drift, release link), so the part that throws behind-count pitches out of the box gets a measured count shape instead of a bigger zone scale; (2) the architect's ruling on the cap (raise it above 0.98, or let behind-count targets ignore the type's off-zone offset); (3) the between-pitcher part: re-read `spotSd`'s residual on the linked build (k4b set it as MLB's minus the engine's at k4's point, before the release link and the drift added their own between-pitcher spread). (1) is my pick because both the cap and the between part are symptoms of the build adding miss distance the engine's targets weren't made for.
+

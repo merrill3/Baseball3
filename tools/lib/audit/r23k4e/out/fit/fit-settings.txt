@@ -1,0 +1,8 @@
+pC set=1,relc=1.35,za=1.6,zb=3,m0=0.95,me=0.92,ma=0.86,mb=0.9
+pB set=1,relc=1.35,za=1.4,zb=3,m0=0.95,me=0.92,ma=0.86,mb=0.9
+pD set=1,relc=1.35,za=1.3,zb=1.6,m0=0.95,me=0.92,ma=0.86,mb=0.9
+pA set=1,relc=1.35,za=1.4,zb=3
+q2 set=1,relc=1.35,za=1.7,zb=3,m0=1.33,me=1.16,ma=0.79,mb=1.25
+q3 set=1,relc=1.35,za=1.5,zb=3,m0=1.33,me=1.16,ma=0.79,mb=1.15
+q1 set=1,relc=1.35,za=1.5,zb=3,m0=1.33,me=1.16,ma=0.79,mb=1.25
+q4 set=1,relc=1.35,za=1.6,zb=3,m0=1.25,me=1.1,ma=0.8,mb=1.35

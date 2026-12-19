@@ -131,3 +131,11 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | Dropped third strike: a third strike more than 1 ft under the zone, first open or two outs; the batter's later run is earned | any third strike in the dirt | state 304 | |
 | Dec 18 | S | PB on the catcher's fielding line and the box note; a pickoff-throw error is E-1 on the pitcher's line | a separate line | state 304 | |
 | Dec 18 | S | r3 gives the unearned-runs-by-source table though 306's fork doesn't strictly apply (WP seed 2 and total errors seed 1 also miss under ×1.15) | leave it out | state 304 | |
+| Dec 19 | S | k4e: ρ measured per kind (release +0.43 x / +0.48 z links the release offsets; plate spot +0.34 / +0.42 links the spot offsets), sampling noise out, 2024-26 mean | the release's ρ for both | state 315 | |
+| Dec 19 | S | k4e: the packet's stop taken when the behind group hit the 0.98 cell cap at MLB's spread (about 48 % against 57.28); no seeds 1-3 judged, no closest point | judge a closest point anyway | state 315 | |
+| Dec 19 | S | k4e: nothing in `js/`; the build kept as `tools/lib/audit/r23k4e/build.patch` (keys off: checksum 405e6d40) | ship the build with keys off | state 315 | |
+| Dec 19 | C | k4e: the noise check reads k4d's seeds 4-9 runs (`js/` identical, determinism checked on the before and seed 4) | re-run seeds 4-9 | state 315 | |
+| Dec 19 | C | k4e: one `relc` (1.35) at the point where both axes miss MLB's link equally, every lever at 1 | the smallest passing `relc`; one per axis | state 315 | |
+| Dec 19 | C | k4e: spread target = the within-pitcher plate-spot SD by count group, px and pz pooled over axes and types, pitch-weighted | per type or per axis | state 315 | |
+| Dec 19 | C | k4e: zone % on the engine's own zone against MLB's attack zone; the ledger's FB group read without FB HR (drift) | the attack zone recomputed on the engine | state 315 | |
+| Dec 19 | C | k4e: shared z per pitcher and axis drawn from the id, mixed at the throw by ρ (no stale mix in the id cache) | mix at draw time | state 315 | |
