@@ -6263,3 +6263,26 @@ The fork's reading is (ii) with (iii)'s condition also met. The reachable part o
 - **The packet:** measure and prototype (sandbox only) the three causes c1 named: (A) the exit-speed tails, (B) grounders' spray by exit speed, (C) liners' catch; a fork per part ((i) a key, (ii) a prototype → a mechanism in c2, (iii) a named limit) and a joint check. Opus medium, **a Duet thread** (the owner's rule); branch `claude/r24c1b-shape`.
 - **The plan review (5.10):** (1) earlier reports: c1's limits and cells (394); R2.2s's exit-speed-by-type work (the collision and squared-up keys were fitted there; c1b's bound rule keeps them inside their fitted numbers); b2's sandbox prototype as the pattern; (2) definitions: c1's reader and bands reused, so both sides match; bat speed from the cache's `bat_speed` against the engine's swing speed (same unit, the sweet spot's speed, R2.2a); (3) the rule against itself: a measure; each part's fork covers every outcome; (4) reach: what this packet is for; (5) levels: K % (23.0 on 91–93) and GIDP (0.62) already outside; triples 0.148 on 73–75 a hair over; "held" is c1's never-worse rule; (6) no state or save change; (7) **prediction (the architect's):** (A) no swept key compresses the top tail without moving the mean (branch (ii): a prototype reaches 110+ and 95–105, and pulls the HR launch mix most of the way); (B) branch (ii): the ramp lands grounders' pull with K % held; (C) the liners' extra hits are short liners dropping in front of outfielders: branch (i) through an outfield reaction or depth key. **Main risk:** (A)'s prototype also lowers runs and HR (the 110+ balls carry the HRs), needing a second lever c2 must name.
 - **R1:** a Sonnet cloud reader (`docs/overhaul/reviews/c1b-reader.md`, branch `claude/r24c1b-reader`, pointer section 399) before the prompt goes to the owner.
+
+## 399. c1b's second reader (report) (Dec 19, 2026; Sonnet cloud reader, R1; `docs/overhaul/reviews/c1b-reader.md`; branch `claude/r24c1b-reader`; nothing run, docs only)
+1. B: MLB's grounder pull is a hump (67 % at 75–80, 53 % at 105+), the head rises to 75 % at 110+; an added "ramp, flat above" overshoots. Fit a two-sided shift to the by-bin table.
+2. B: denominators differ (share of the speed bin vs % of fair balls); pulled grounders cross into foul (K %, pitches per PA).
+3. A: bat speed isn't like for like (engine's on every swing vs Savant's competitive swings; terciles undefined). Fix the cut at MLB's; read EV by swing-level bat-speed bin.
+4. A: no band for the histogram; two parameters on two shares has no residual. Bands per bin, fit a residual.
+5. C: the cache has no fielder or hang time, so "who catches" is engine-only; MLB side is EV × direction cells.
+6. C: "LD" must be the LA band on both sides.
+7. Keys are `SWING.*`, not `BAT.*`; `locLoss` is 0 (no ±50 % range); `collision` and `offLoss` were set by runs holds.
+8. A: missing shape keys: `offPow`, `bar.pow` / `bar.loss`, `batCap`, `PIT.soft`.
+9. A: a top-only cap leaves the 80–95 excess and lowers the mean; make a mean-preserving contraction the primary form.
+10. A, B: patching `resolve`'s output leaves `mis`, fouls' `ev` and `pull` inconsistent; patch a loaded copy and repeat the runner check.
+11. C: the catch is deterministic above margin 0.35 s; `reach` / route / outfield react also catch hard fly balls (`lg_hard_fb` already −0.138) and move doubles: the predicted wrong sign. Sweep unswept keys, with hard FB and doubles as co-targets.
+12. A → B → C interact through the EV mix: read C by EV bin and sweep it also on A's arm; fix the order.
+13. Forks: no decidability or targets pre-set for A and C; fork on effect size when under-powered.
+14. The pooled SE doesn't exist for the new measures: pool over c1b's arms.
+15. 91–93 was c1's judge: choose variants on 73–75, read 91–93 once per part and once jointly, label "second use".
+16. The joint check has no pass rule or prediction: write the sum-of-parts prediction, its own SE and a threshold.
+17. Seed strings and cache reuse: reuse the head only if the patched runner check holds.
+18. Unread numbers the prototypes move: mean EV, hard-hit, barrel, squared-up, max EV ladders, by-type EV, `mis`; `babip_gb`, runs, DP, fouls; doubles, triples, assists.
+19. Charter: part C's mid-packet addition lets the numbers pick the prototype; pre-write the pattern → action map and the templates.
+20. One key a target, the prototype on the same rule.
+21. Label: "which balls the bat makes" is measured as cells, not as cause.
