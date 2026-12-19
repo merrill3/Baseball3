@@ -259,9 +259,25 @@ module.exports = function (t) {
     more(ifh(31), ifh(23), 0.01, 'infield hits');
     // Session 20: the infield makes up BALL.adapt of a batter's time to first against the average batter's, so Speed moves
     // infield hits about as much as MLB's (without it, several times as much).
-    const ifhFlat = (speed) => rate(plays(setup({ run: { 'AWY-CF': { speed: speed } }, tune: (B3) => { B3.tune.BALL.adapt = 0; } }), grounders()),
+    // R2.3j3s2 (owner's choice, state.md 377): the property is read on the mean of 20 contact sets ('ball contacts K n', K = 1..20,
+    // j3s's measure 2), not on this file's one set, which is the lowest of the 20 on the combined engine (1.98 against a mean of 2.18).
+    // The bar stays Session 20's: the flat effect at least 2x the adapted one.
+    const setGrounders = (k) => {
+      const B3 = loadCore();
+      const out = [];
+      const inPlay = B3.ball.inPlay;
+      B3.ball.inPlay = function (g, c, steal) { out.push({ ev: c.ev, la: c.la, sp: c.sp, pull: c.pull }); return inPlay(g, c, steal); };
+      for (let n = 0; n < 120; n++) B3.game.sim(Object.assign(pair(), { type: 'regular', rng: B3.rng.create('ball contacts ' + k + ' ' + n) }));
+      return out.filter((c) => Math.abs(c.sp) <= 45 && c.la < 10);
+    };
+    const ifhOn = (list, speed, flat) => rate(plays(setup({ run: { 'AWY-CF': { speed: speed } }, tune: flat ? (B3) => { B3.tune.BALL.adapt = 0; } : undefined }), list),
       (x) => x.p.code === '1B' && INFIELD.indexOf(x.p.fielder) >= 0);
-    more(ifhFlat(31) - ifhFlat(23), 2 * (ifh(31) - ifh(23)), 0, 'the infield adjusts to the runner');
+    let ratioSum = 0;
+    for (let k = 1; k <= 20; k++) {
+      const list = setGrounders(k);
+      ratioSum += (ifhOn(list, 31, true) - ifhOn(list, 23, true)) / (ifhOn(list, 31, false) - ifhOn(list, 23, false));
+    }
+    more(ratioSum / 20, 2, 0, 'the infield adjusts to the runner (the mean of 20 contact sets)');
     const extra = (speed) => {
       const rows = plays(setup({ run: { 'AWY-CF': { speed: speed } } }), fair()).filter((x) => isHit(x) && x.p.code !== 'HR');
       return rate(rows, (x) => x.p.code !== '1B');
