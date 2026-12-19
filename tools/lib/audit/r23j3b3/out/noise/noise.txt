@@ -1,0 +1,41 @@
+step 0: the unchanged engine (j3b2's closest point), seeds 10, 11, 12, 13, 14, 15, one season a seed (spread only: parts re-centred on the six-seed mean)
+part                                   s10     s11     s12     s13     s14     s15    mean  band
+HR a team-game                       1.148   1.137   1.175   1.121   1.133   1.132   1.141  1.07-1.21
+mean LA                             13.391  13.923  13.545  13.671  13.562  13.689  13.630  12.7-14.1
+opposite fly balls' HR %             6.950   5.970   6.756   6.147   5.983   6.626   6.405  2.5-7.5
+K %                                 22.298  22.342  22.862  22.265  23.115  22.322  22.534  22-23
+GIDP a team-game                     0.619   0.630   0.627   0.624   0.602   0.635   0.623  0.62-0.7
+pop-ups a team-game                  2.669   2.661   2.670   2.705   2.638   2.691   2.672  2.26-3.06
+95+ mph fly balls a team-game        2.260   2.252   2.312   2.222   2.264   2.270   2.263  2.05-2.85
+doubles a team-game                  1.619   1.649   1.614   1.622   1.608   1.610   1.620  1.54-1.69
+triples a team-game                  0.071   0.067   0.064   0.079   0.075   0.065   0.070  0.11-0.17
+low tercile bloops' hit rate         0.644   0.639   0.618   0.659   0.627   0.644   0.639  0.639-0.699
+runs a team-game                     4.427   4.442   4.481   4.472   4.487   4.452   4.460  4.3-4.6 on the mean of 25-30 (absolute, not widened)
+Lift's balls-in-play slope by trial: -0.24 -1.01 -0.87 -0.76 0.02 0.14 0.30 -0.60 -0.47 -0.35 -0.81 -0.67 -0.55 -1.39 -1.30 -1.16 -0.41 -0.29 -0.16 -0.88; mean -0.57
+
+the rule as written (f = 1): 10 of 20 trials fail; misses: {"kPct@14":10}
+the widened rule: f = 1.3, 0 of 20 fail; misses: {}
+
+the rule to judge seeds 19-21 (and 22-24) by:
+  HR a team-game                    1.07-1.21  ->  1.049-1.231
+  mean LA                           12.7-14.1  ->  12.490-14.310
+  opposite fly balls' HR %          2.5-7.5  ->  1.750-8.250
+  K %                               22-23  ->  21.850-23.150
+  GIDP a team-game                  0.62-0.7  ->  0.608-0.712
+  pop-ups a team-game               2.26-3.06  ->  2.140-3.180
+  95+ mph fly balls a team-game     2.05-2.85  ->  1.930-2.970
+  doubles a team-game               1.54-1.69  ->  1.518-1.712
+  triples a team-game               0.11-0.17  ->  0.101-0.179
+  low tercile bloops' hit rate      0.639-0.699  ->  0.630-0.708
+  Lift's balls-in-play slope        -1.11-0.9  ->  -1.412-1.202
+  runs a team-game, mean of seeds 25-30: 4.3-4.6 (absolute)
+  the ledger bar (off the list): 0.0650
+  levels, drift against the start on the same three seeds (3.5 x SD x sqrt(2/3)):
+    whiffFF    SD 0.478  band +/-1.367  (six-seed mean 21.96, MLB 21.76)
+    whiffSI    SD 0.377  band +/-1.076  (six-seed mean 13.62, MLB 13.59)
+    whiffFC    SD 0.562  band +/-1.606  (six-seed mean 22.95, MLB 22.82)
+    whiffSL    SD 0.430  band +/-1.229  (six-seed mean 32.98, MLB 32.70)
+    whiffCU    SD 0.269  band +/-0.768  (six-seed mean 32.94, MLB 31.58)
+    whiffCH    SD 0.454  band +/-1.296  (six-seed mean 31.34, MLB 31.01)
+    whiffFS    SD 0.589  band +/-1.683  (six-seed mean 34.78, MLB 34.41)
+  HR read as drift against the start (read, not gated): +/-0.054
