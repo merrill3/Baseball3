@@ -35,6 +35,11 @@
 // on all six seeds, reference seed 58, band 4.7 x the range (the 7 x of three seeds, scaled to six); the league line the mean of
 // run seeds 58, 59, 60, band 3.5 x SD x sqrt(2/3); the ledger one season a seed, the pooled ledger of 58-60 compared. A packet on
 // this head runs the same seeds, or reuses tools/lib/audit/drift/kit-709832db/ as its before; its README says how).
+// R2.4t (state.md 384): the ledger rows re-made on the fixed exporter (engine.js replays wp/pb/bk/poe/sbe; the ladders and the
+// league line did not move) and the ledger band widened to 7 x the SD x sqrt(2/3) (cap 0.05 and floors the same); the league line
+// stays at 3.5 x (no multiplier up to 6 brought its share under 1 % alone: 3.96 % at 3.5, 1.49 % at 5 and 6); the ladders 4.7 x.
+// Whole base on seeds 64-69 (never fitted, never judged on): 0.42 %. Ledgers of the base: kit-709832db/ledger-*.json; the old
+// ones: kit-709832db/ledger-pre-fix/; the reshuffle's files: kit-709832db/reshuffle/.
 // The one before it: tools/lib/audit/drift/base-r23.json (kept as history; R2.3x's runs; re-pinned in R2.3c1 step 0 with the band 7x the range
 // and a 4% floor, on claude/optimistic-rubin-5osy34 at c266f72; its league line re-based in R2.3c2 step 0 on seasontest seeds
 // 1-9, band 3.5x the SD, the mean of seeds 1-3 compared, at 65c2d58); the architect re-pins it after each merged packet.

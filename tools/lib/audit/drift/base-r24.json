@@ -2,7 +2,7 @@
  "tool": "driftbase",
  "version": 1,
  "ref_seed": "58",
- "note": "R2.4t: ledger re-made on the fixed exporter (cache v2, exporter replays wp/pb/bk/poe/sbe)",
+ "note": "R2.4t: ledger re-made on the fixed exporter; ledger band widened to 7 x (reshuffle on seeds 64-69); league line stays 3.5 x",
  "rule": "band = 4.7 x the range across the base seeds; a value the same on every seed: max(4% of the base, 0.001); ladders on seed 58. league line on seeds 58, 59, 60, 61, 62, 63: band = 3.5 x the SD across them x sqrt(2 / the run seeds), compared as the mean of the run seeds 58, 59, 60; a value the same on every seed: max(4% of the base, 0.001)",
  "band_rule": {
   "x": 4.7,
@@ -2044,7 +2044,7 @@
   ]
  },
  "ledger_rule": {
-  "x": 4,
+  "x": 7,
   "floor_rel": 0.04,
   "floor_abs": 0.001,
   "cap": 0.05,
@@ -2056,6 +2056,6 @@
   "years": null,
   "season_team_games": 4862.666666666667,
   "ref": "pooled",
-  "text": "run ledger on seasons 58, 59, 60, 61, 62, 63 (one a seed): band = 4 x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds 58, 59, 60 compared; a value the same on every season: max(4% of the base, 0.001); any part moving more than 0.05 runs a team-game is flagged unless named"
+  "text": "run ledger on seasons 58, 59, 60, 61, 62, 63 (one a seed): band = 7 x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds 58, 59, 60 compared; a value the same on every season: max(4% of the base, 0.001); any part moving more than 0.05 runs a team-game is flagged unless named"
  }
 }
