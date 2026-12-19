@@ -1,0 +1,1 @@
+{"seed":"2","matched":0.1746,"zone":45.9,"countGroups":{"even-ahead":{"pitches":541350,"zone_pct":45.51805671007666,"pa":197655,"bb_pct":13.979914497482987},"behind":{"pitches":242982,"zone_pct":46.750376571104034,"pa":106271,"bb_pct":26.001449125349342}},"byGroupZone":["45.66","44.71","46.67","46.75"],"runtime_s":49}

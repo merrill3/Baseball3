@@ -33,8 +33,8 @@
 //   count group is the count of its SECOND pitch (the pitch whose type is chosen); the first pitch's group is printed beside it.
 //   Matched share = matched pairs (different types, gap within CUT[0] = 5.213 in) over ALL pairs of the group (k1b's reading: the
 //   19.9 % and 16.6 %); matched share of different-type pairs and the same-type share beside it. MLB is read on H3's own path
-//   ('h3', the benchmark) and on the engine's formula ('formH3', like for like); the engine on 'formH3'. The shortfall (engine less MLB
-//   'h3', in points) is split into a RATE part (sum over groups of the engine's pair share x the matched-share difference) and a MIX
+//   ('h3') and on the engine's formula ('formH3', like for like); the engine on 'formH3'. The shortfall (engine less MLB, in points)
+//   is split into a RATE part (sum over groups of the engine's pair share x the matched-share difference) and a MIX
 //   part (the pair share's difference x MLB's matched share), per group.
 const C = require('../r23k1b/common');
 const SC = require('../r23k4b/scatter');
