@@ -1,0 +1,23 @@
+                               s19     s20     s21   pooled
+runs a team-game             4.539   4.577   4.414    4.510
+HR                           1.115   1.167   1.163    1.148
+doubles                      1.622   1.610   1.564    1.598
+triples                      0.067   0.066   0.063    0.066
+mean LA                      13.53   13.72   13.58    13.61
+K %                          22.07   22.23   22.63    22.31
+GIDP                         0.637   0.652   0.630    0.639
+pop-ups                      2.731   2.652   2.697    2.693
+95+ fly balls                2.200   2.278   2.278    2.252
+opposite FB HR %              6.20    6.26    6.47     6.31
+opposite FB 100+ %            7.51    7.65    8.04     7.73
+95+ FB pull %                 46.0    45.8    45.3     45.7
+whiff FF                      22.0    22.6    22.3     22.3
+whiff SI                      13.3    13.3    14.0     13.5
+whiff FC                      22.7    23.4    22.9     23.0
+whiff SL                      32.6    32.7    33.1     32.8
+whiff CU                      32.5    31.4    32.4     32.1
+whiff CH                      31.5    30.5    31.2     31.1
+whiff FS                      33.5    34.2    34.5     34.0
+hitter-seasons 872 (low tercile 285): in-play slope -0.29, whole 0.64, low in-play 0.48
+low tercile bloops hit: s19 0.642, s20 0.645, s21 0.650, all 0.646
+low tercile weak FB hit: s19 0.247, s20 0.279, s21 0.258, all 0.261
