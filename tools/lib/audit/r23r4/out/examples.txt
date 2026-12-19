@@ -1,0 +1,187 @@
+--- D. mine unearned (pb), engine earned (game 25, inning 4, half 1; scorer p886)
+   PO p892 (out 1) bases -,-,-
+   GO p884 (out 2) bases -,-,-
+   1B p886 (out 2) bases 886,-,-
+   pb 
+   1B p890 (out 2) bases 890,-,-  RUNS 886 earned
+   GO p885 (out 3) bases -,890,-
+--- D. mine unearned (after3), engine earned (game 38, inning 8, half 0; scorer p1092)
+   K p1088 (out 1) bases -,-,-
+   E p1089 (out 1) bases 1089,-,-
+   PO p1084 (out 2) bases 1089,-,-
+   1B p1092 (out 2) bases 1092,1089,-
+   1B p1083 (out 2) bases 1083,1092,1089
+   1B p1085 (out 2) bases 1085,1083,1092  RUNS 1089 unearned
+   1B p1113 (out 2) bases 1113,1085,1083  RUNS 1092 earned
+   K p1081 (out 3) bases 1113,1085,1083
+--- A. mine earned, engine unearned, no error or placed runner in the half (game 39, inning 4, half 1; scorer p846)
+   GO p845 (out 1) bases -,-,-
+   1B p842 (out 1) bases 842,-,-
+   FC p846 (out 2) bases 846,-,-
+   1B p841 (out 2) bases 841,846,-
+   2B p851 (out 3) bases -,851,-  RUNS 846 unearned
+--- D. mine unearned (adv), engine earned (game 41, inning 3, half 1; scorer p925)
+   K p927 (out 1) bases -,-,-
+   1B p925 (out 1) bases 925,-,-
+   1B+err1 p926 (out 1) bases -,926,925
+   1B p922 (out 1) bases 922,-,926  RUNS 925 earned
+   DP p929 (out 3) bases -,-,926
+--- D. mine unearned (pb), engine earned (game 47, inning 4, half 1; scorer p1162)
+   1B p1164 (out 0) bases 1164,-,-
+   2B p1165 (out 0) bases -,1165,1164
+   1B p1161 (out 0) bases 1161,-,1165  RUNS 1164 earned
+   sb p1161
+   1B p1162 (out 0) bases 1162,-,1161  RUNS 1165 earned
+   SF p1169 (out 1) bases 1162,-,-  RUNS 1161 earned
+   sb p1162
+   pb 
+   K p1171 (out 2) bases -,-,1162
+   wp   RUNS 1162 earned
+   BB p1168 (out 2) bases 1168,-,-
+   FC p1173 (out 3) bases 1173,-,-
+--- D. mine unearned (poe), engine earned (game 68, inning 2, half 0; scorer p121)
+   3B p128 (out 0) bases -,-,128
+   1B p121 (out 0) bases 121,-,-  RUNS 128 earned
+   PO p126 (out 1) bases 121,-,-
+   FO p122 (out 2) bases 121,-,-
+   1B p125 (out 2) bases 125,121,-
+   poe 
+   1B p127 (out 2) bases 127,-,125  RUNS 121 earned
+   1B p124 (out 2) bases 124,127,-  RUNS 125 earned
+   LO p147 (out 3) bases 124,127,-
+--- D. mine unearned (poe), engine earned (game 68, inning 7, half 0; scorer p123)
+   PO p124 (out 1) bases -,-,-
+   GO p147 (out 2) bases -,-,-
+   BB p123 (out 2) bases 123,-,-
+   poe 
+   1B p128 (out 2) bases 128,-,-  RUNS 123 earned
+   GO p121 (out 3) bases -,128,-
+--- B. mine earned, engine unearned, scored on a ROE play (game 78, inning 10, half 0; scorer p46)
+   placed p44
+   2B p69 (out 0) bases -,69,-  RUNS 44 unearned
+   FO p45 (out 1) bases -,69,-
+   BB p46 (out 1) bases 46,69,-
+   2B p42 (out 1) bases -,42,46  RUNS 69 earned
+   E p73 (out 1) bases 73,-,42  RUNS 46 unearned
+   DP p49 (out 3) bases -,-,42
+--- D. mine unearned (adv), engine earned (game 89, inning 5, half 1; scorer p604)
+   K p606 (out 1) bases -,-,-
+   PO p607 (out 2) bases -,-,-
+   1B+err1 p604 (out 2) bases -,604,-
+   2B p608 (out 2) bases -,608,-  RUNS 604 earned
+   PO p609 (out 3) bases -,608,-
+--- D. mine unearned (adv), engine earned (game 98, inning 7, half 1; scorer p570)
+   LO p571 (out 1) bases -,-,-
+   BB p568 (out 1) bases 568,-,-
+   1B p565 (out 1) bases 565,568,-
+   1B p567 (out 1) bases 567,565,568
+   2B+err1 p570 (out 1) bases -,-,570  RUNS 568 earned, 565 earned, 567 earned
+   LO p562 (out 2) bases -,-,570
+   2B p573 (out 2) bases -,573,-  RUNS 570 earned
+   BB p564 (out 2) bases 564,573,-
+   sb p573
+   sb p564
+   1B p569 (out 2) bases 569,-,-  RUNS 573 earned, 564 earned
+   GO p571 (out 3) bases -,569,-
+--- D. mine unearned (pb), engine earned (game 106, inning 5, half 0; scorer p285)
+   1B p285 (out 0) bases 285,-,-
+   wp 
+   pb 
+   GO p313 (out 1) bases -,-,-  RUNS 285 earned
+   FO p287 (out 2) bases -,-,-
+   K p283 (out 3) bases -,-,-
+--- D. mine unearned (after3), engine earned (game 110, inning 9, half 0; scorer p1173)
+   K p1161 (out 1) bases -,-,-
+   1B p1162 (out 1) bases 1162,-,-
+   E p1169 (out 1) bases 1169,1162,-
+   1B p1171 (out 1) bases 1171,1169,1162
+   BB p1168 (out 1) bases 1168,1171,1169  RUNS 1162 earned
+   FC p1173 (out 2) bases 1173,-,1171  RUNS 1169 unearned
+   HR p1167 (out 2) bases -,-,-  RUNS 1171 unearned, 1173 earned, 1167 earned
+   LO p1164 (out 3) bases -,-,-
+--- D. mine unearned (after3), engine earned (game 110, inning 9, half 0; scorer p1167)
+   K p1161 (out 1) bases -,-,-
+   1B p1162 (out 1) bases 1162,-,-
+   E p1169 (out 1) bases 1169,1162,-
+   1B p1171 (out 1) bases 1171,1169,1162
+   BB p1168 (out 1) bases 1168,1171,1169  RUNS 1162 earned
+   FC p1173 (out 2) bases 1173,-,1171  RUNS 1169 unearned
+   HR p1167 (out 2) bases -,-,-  RUNS 1171 unearned, 1173 earned, 1167 earned
+   LO p1164 (out 3) bases -,-,-
+--- B. mine earned, engine unearned, scored on a ROE play (game 115, inning 7, half 0; scorer p208)
+   LO p203 (out 1) bases -,-,-
+   1B p208 (out 1) bases 208,-,-
+   2B p201 (out 1) bases -,201,208
+   E p204 (out 1) bases -,204,201  RUNS 208 unearned
+   SF p209 (out 2) bases -,204,-  RUNS 201 unearned
+   GO p205 (out 3) bases -,-,204
+--- C. mine earned, engine unearned, other (game 135, inning 5, half 0; scorer p286)
+   E p309 (out 0) bases -,309,-
+   1B p308 (out 0) bases 308,-,-  RUNS 309 unearned
+   FC p286 (out 1) bases 286,-,-
+   2B p313 (out 1) bases -,313,286
+   BB p290 (out 1) bases 290,313,286
+   1B p287 (out 2) bases 287,290,-  RUNS 286 unearned
+   1B p283 (out 2) bases 283,287,290
+   K p293 (out 3) bases 283,287,290
+--- C. mine earned, engine unearned, other (game 135, inning 8, half 1; scorer p1128)
+   GO p1123 (out 1) bases -,-,-
+   HR p1124 (out 1) bases -,-,-  RUNS 1124 earned
+   HR p1151 (out 1) bases -,-,-  RUNS 1151 earned
+   E p1127 (out 1) bases 1127,-,-
+   cs p1127
+   BB p1128 (out 2) bases 1128,-,-
+   BB p1121 (out 2) bases 1121,1128,-
+   2B p1122 (out 2) bases -,1122,1121  RUNS 1128 unearned
+   LO p1125 (out 3) bases -,1122,1121
+--- A. mine earned, engine unearned, no error or placed runner in the half (game 151, inning 8, half 1; scorer p486)
+   1B p486 (out 0) bases 486,-,-
+   PO p489 (out 1) bases 486,-,-
+   K p483 (out 2) bases 486,-,-
+   BB p484 (out 2) bases 484,486,-
+   2B p513 (out 3) bases -,513,-  RUNS 486 unearned
+--- A. mine earned, engine unearned, no error or placed runner in the half (game 158, inning 1, half 1; scorer p248)
+   GO p241 (out 1) bases -,-,-
+   1B p248 (out 1) bases 248,-,-
+   BB p242 (out 1) bases 242,248,-
+   GO p246 (out 2) bases -,242,248
+   1B p243 (out 3) bases 243,-,-  RUNS 248 unearned
+--- D. mine unearned (poe), engine earned (game 196, inning 3, half 0; scorer p768)
+   FO p763 (out 1) bases -,-,-
+   2B p768 (out 1) bases -,768,-
+   poe 
+   SF p767 (out 2) bases -,-,-  RUNS 768 earned
+   GO p793 (out 3) bases -,-,-
+--- B. mine earned, engine unearned, scored on a ROE play (game 250, inning 5, half 0; scorer p490)
+   FO p491 (out 1) bases -,-,-
+   1B p490 (out 1) bases 490,-,-
+   1B p486 (out 1) bases 486,-,490
+   BB p489 (out 1) bases 489,486,490
+   E p483 (out 1) bases 483,489,486  RUNS 490 unearned
+   K p484 (out 2) bases 483,489,486
+   K p513 (out 3) bases 483,489,486
+--- C. mine earned, engine unearned, other (game 362, inning 3, half 1; scorer p490)
+   E p507 (out 0) bases 507,-,-
+   2B p490 (out 0) bases -,490,507
+   BB p486 (out 0) bases 486,490,507
+   BB p489 (out 0) bases 489,486,490  RUNS 507 unearned
+   K p483 (out 1) bases 489,486,490
+   1B p484 (out 2) bases 484,489,-  RUNS 490 unearned
+   K p513 (out 3) bases 484,489,-
+--- D. mine unearned (roe), engine earned (game 2264, inning 4, half 1; scorer p408)
+   1B p406 (out 0) bases 406,-,-
+   1B p404 (out 0) bases 404,-,406
+   E p408 (out 0) bases 408,404,-  RUNS 406 unearned
+   LO p413 (out 1) bases 408,-,404
+   2B p402 (out 1) bases -,402,-  RUNS 404 earned, 408 unearned
+   1B p412 (out 1) bases 412,-,402
+   HBP p427 (out 1) bases 427,412,402
+   1B p405 (out 1) bases 405,427,-  RUNS 402 earned, 412 earned
+   1B p403 (out 1) bases 403,405,-  RUNS 427 earned
+   2B p406 (out 1) bases -,406,403  RUNS 405 earned
+   SF p404 (out 2) bases -,406,-  RUNS 403 unearned
+   BB p408 (out 2) bases 408,406,-
+   HR p413 (out 2) bases -,-,-  RUNS 406 earned, 408 earned, 413 earned
+   1B p402 (out 2) bases 402,-,-
+   1B p412 (out 2) bases 412,-,402
+   GO p427 (out 3) bases -,412,-

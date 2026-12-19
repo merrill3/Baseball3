@@ -1,0 +1,3 @@
+seed 1: 2433 games, runs 4.464, unearned 0.270, errors 0.399, primary disagree 480 of 21724 (41 s)
+seed 1:1: 2430 games, runs 4.477, unearned 0.277, errors 0.415, primary disagree 457 of 21756 (43 s)
+seed 1:2: 2430 games, runs 4.397, unearned 0.274, errors 0.403, primary disagree 465 of 21371 (43 s)

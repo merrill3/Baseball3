@@ -1,0 +1,84 @@
+# (b) errors by outs: ROE (engine) / field_error (MLB), a team-game
+outs | MLB PA/TG | MLB field_error/TG | share | per 1000 PA | engine PA/TG | engine ROE/TG | share | per 1000 PA | engine advance-only/TG | engine pickoff errors/TG
+0 | 13.01 | 0.0767 | 35.3% | 5.90 | 13.11 | 0.0760 | 33.8% | 5.80 | 0.0528 | 0.0078
+1 | 12.51 | 0.0680 | 31.3% | 5.44 | 12.53 | 0.0755 | 33.5% | 6.02 | 0.0530 | 0.0123
+2 | 12.23 | 0.0723 | 33.3% | 5.91 | 12.34 | 0.0735 | 32.7% | 5.96 | 0.0450 | 0.0140
+all | 37.75 | 0.2170 |  | 5.75 | 37.98 | 0.2251 |  |  | 0.1508 | 0.0340
+
+# (b) by base state (occupied bases) within outs: per 1000 PA, MLB / engine, and team-game rates
+outs bases | MLB PA/TG | MLB fe/TG | MLB per 1000 PA | engine PA/TG | engine ROE/TG | engine per 1000 PA
+0 --- | 9.187 | 0.0635 | 6.91 | 9.198 | 0.0542 | 5.89
+0 --3 | 0.083 | 0.0005 | 6.65 | 0.088 | 0.0005 | 5.20
+0 -2- | 0.731 | 0.0043 | 5.91 | 0.808 | 0.0046 | 5.65
+0 -23 | 0.135 | 0.0012 | 8.61 | 0.125 | 0.0005 | 3.65
+0 1-- | 2.006 | 0.0052 | 2.60 | 2.059 | 0.0116 | 5.62
+0 1-3 | 0.175 | 0.0003 | 1.96 | 0.184 | 0.0010 | 5.47
+0 12- | 0.541 | 0.0014 | 2.66 | 0.507 | 0.0027 | 5.37
+0 123 | 0.153 | 0.0002 | 1.34 | 0.146 | 0.0011 | 7.53
+1 --- | 6.732 | 0.0465 | 6.91 | 6.681 | 0.0411 | 6.16
+1 --3 | 0.337 | 0.0017 | 5.10 | 0.318 | 0.0019 | 6.11
+1 -2- | 1.050 | 0.0079 | 7.51 | 1.216 | 0.0067 | 5.54
+1 -23 | 0.330 | 0.0015 | 4.58 | 0.284 | 0.0020 | 7.01
+1 1-- | 2.442 | 0.0065 | 2.67 | 2.466 | 0.0145 | 5.89
+1 1-3 | 0.381 | 0.0010 | 2.52 | 0.369 | 0.0023 | 6.13
+1 12- | 0.910 | 0.0021 | 2.34 | 0.881 | 0.0048 | 5.42
+1 123 | 0.327 | 0.0008 | 2.31 | 0.318 | 0.0021 | 6.69
+2 --- | 5.395 | 0.0344 | 6.38 | 5.310 | 0.0318 | 5.98
+2 --3 | 0.543 | 0.0030 | 5.56 | 0.579 | 0.0034 | 5.96
+2 -2- | 1.394 | 0.0098 | 7.04 | 1.442 | 0.0088 | 6.07
+2 -23 | 0.402 | 0.0022 | 5.47 | 0.363 | 0.0025 | 6.92
+2 1-- | 2.477 | 0.0117 | 4.71 | 2.571 | 0.0152 | 5.91
+2 1-3 | 0.503 | 0.0028 | 5.60 | 0.517 | 0.0031 | 5.92
+2 12- | 1.111 | 0.0051 | 4.63 | 1.116 | 0.0059 | 5.32
+2 123 | 0.402 | 0.0032 | 8.01 | 0.438 | 0.0029 | 6.57
+
+# MLB catcher_interf a team-game: 0.0185 (269 in 7288 games); extra innings: MLB games reaching the 10th 8.7%, extra half-innings 0.1218 a team-game; engine 9.6%, 0.1387
+
+# (c) the re-scoring against the engine's earned flags (9 seasons: 195267 runs)
+variant | runs | mine earned, engine unearned | mine unearned, engine earned | disagree % (all halves) | disagree % (one-pitcher halves)
+primary | 195267 | 1022 | 3114 | 2.12 | 2.14
+strictROE | 195267 | 594 | 3628 | 2.16 | 2.16
+k3AsPB | 195267 | 1021 | 3285 | 2.21 | 2.23
+lenient | 195267 | 1247 | 2284 | 1.81 | 1.83
+
+disagreements of the primary, by kind (runs; a team-game):
+  mine unearned (adv), engine earned: 1984 (0.0453)
+  mine earned, engine unearned: scored on a ROE play: 482 (0.0110)
+  mine unearned (pb), engine earned: 447 (0.0102)
+  mine earned, engine unearned: no error or placed runner in the half: 369 (0.0084)
+  mine unearned (after3), engine earned: 364 (0.0083)
+  mine unearned (poe), engine earned: 305 (0.0070)
+  mine earned, engine unearned: other (an error in the half): 171 (0.0039)
+  mine unearned (wp), engine earned: 10 (0.0002)
+  mine unearned (roe), engine earned: 4 (0.0001)
+
+# (d) unearned runs per error
+MLB (B-Ref 2024-26): unearned 0.369 a team-game, errors 0.439, (R-ER)/E 0.841 (team-season SD 0.138, p10-p90 0.682-1.045)
+engine (candidate, 9 seasons): unearned 0.275 a team-game, errors 0.410 (ROE 0.225, advance-only 0.151, pickoff 0.034), unearned per error 0.671, runs 4.461
+engine earned share 0.9384; MLB 0.9165 (approx)
+engine's own unearned runs by the re-scoring's source, a team-game and per error:
+  placed: 0.0772  (0.188 per error)
+  after3: 0.0641  (0.156 per error)
+  roe: 0.0628  (0.153 per error)
+  adv: 0.0283  (0.069 per error)
+  mine earned: 0.0233  (0.057 per error)
+  pb: 0.0119  (0.029 per error)
+  poe: 0.0072  (0.018 per error)
+the re-scoring's own unearned runs by source (primary), a team-game: total 0.3227
+  placed: 0.0772
+  adv: 0.0736
+  after3: 0.0724
+  roe: 0.0629
+  pb: 0.0222
+  poe: 0.0142
+  wp: 0.0002
+
+# (b) by outs and first base occupied (per 1000 PA; MLB field_error / engine ROE; team-game rates in brackets)
+outs 0, first empty   : MLB 6.86 [0.0695], engine 5.84 [0.0597]
+outs 0, first occupied: MLB 2.51 [0.0072], engine 5.66 [0.0164]
+outs 1, first empty   : MLB 6.82 [0.0576], engine 6.10 [0.0518]
+outs 1, first occupied: MLB 2.55 [0.0104], engine 5.87 [0.0237]
+outs 2, first empty   : MLB 6.40 [0.0495], engine 6.04 [0.0465]
+outs 2, first occupied: MLB 5.08 [0.0228], engine 5.83 [0.0271]
+first occupied, all outs: MLB 0.0404 a team-game (3.54 per 1000 PA); engine 0.0671 (5.80)
+first empty, all outs:    MLB 0.1766 a team-game (6.71 per 1000 PA); engine 0.1579 (5.98)
