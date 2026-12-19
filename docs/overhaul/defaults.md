@@ -304,3 +304,7 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | S | The contact pass as measure-then-ship: c1 (levers' reach, the coupling rows) then c2 (ship) | a shipping packet with a hand-worked reach check | state 385 | |
 | Dec 19 | S | c1's levers: attack, depthPull, sprayLA, sprayTop, pullAt0, reach, depthLoss + depthDeep, depthLA, launchCurveUnder, the low-angle carry, an infield fielding key, wallBack; two pair arms by a pre-set rule; one confirm arm | the j3m parts only | phase2-r24 2.2 | |
 | Dec 19 | C | c1 on Opus medium; bands MLB's 2024–26 range (widened to pooled ± bootstrap SE where narrower); seeds sweep 73–75, noise 79–84, judge 85–90 | Sonnet; pooled ± 2 SE | state 385 | |
+| Dec 19 | S | R2.4's order m → a → b → c → d (movement before the sweeper; generation before the Overall) | generation first | phase2-r24 3.2, state 387 | |
+| Dec 19 | S | `PIT.soft`'s re-check goes to R2.5 (a level constant, after generation) | R2.4 | phase2-r24 3.1 | |
+| Dec 19 | S | T1 (rule format and judge) built before R2.4's first shipping packet | keep hand-written judges | phase2-r24 3.1 | |
+| Dec 19 | C | R2.4m's fork: the seam part is shown only if it repeats year to year at r ≥ 0.5 | another threshold | phase2-r24 3.2 | |

@@ -1,9 +1,9 @@
-**Docs version: 331** (2026-12-19): R2.4t (the tools fix) written and dispatched (`state.md` 383; `docs/overhaul/phase2-r24.md`); Stopped at. Earlier notes: `docs/archive/docs-versions.md`.
+**Docs version: 332** (2026-12-19): R2.4t out; the contact pass planned (c1, its reader out); R2.4 outlined (`state.md` 383–387; `docs/overhaul/phase2-r24.md`); Stopped at. Earlier notes: `docs/archive/docs-versions.md`.
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan
 
-**Stopped at:** **R2.4t out** (Dec 19, 2026; architect session 3, `state.md` 383; Phase 2 branch `claude/optimistic-rubin-5osy34`, never `main`). **R2.4t** (the tools fix: `engine.js` replays the between-pitch events, `base-r24.json`'s ledger rows re-pinned, the league and ledger bands widened to their own 1 %) is running on `claude/r24t-exporter` (Sonnet, cloud; report 384). **Next, in order:** review R2.4t; (2) 🚩 the contact pass, planned from R2.4t's fixed ledger with the full routine (`phase2-r24.md` 2; report 385 on); (3) R2.4's plan. Head checksum **709832db**, `test.js` 324. Earlier Stopped at lines: `docs/archive/stopped-at-history.md`.
+**Stopped at:** **R2.4t and c1's reader out** (Dec 19, 2026; architect session 3, `state.md` 383–387; plan `docs/overhaul/phase2-r24.md`; Phase 2 branch `claude/optimistic-rubin-5osy34`, never `main`). **Running (cloud, Sonnet):** R2.4t, the tools fix (`claude/r24t-exporter`, report 384); c1's second reader (`claude/r24c1-reader`, 386). **Next, in order:** review and merge R2.4t (re-pin checked); answer c1's reader and dispatch **c1** (the contact levers measured, Opus medium; `phase2-r24.md` 2.2); then c2 (the contact pass's shipping packet) from c1's fork; then R2.4 (outlined in `phase2-r24.md` 3; **needs the owner:** spin + seams and Mastery's role, before R2.4m/a). Head checksum **709832db**, `test.js` 324. Earlier Stopped at lines: `docs/archive/stopped-at-history.md`.
 
 This file is the hand-off between the owner's planning chats and the coding sessions. It holds the roadmap and detailed plans for only the next 1–2 milestones (owner's choice).
 

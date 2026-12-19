@@ -80,6 +80,24 @@ Two **pair arms** after the singles, chosen by a rule written in `fork.md` befor
 ### 2.3 c2 (written after c1's report)
 A shipping packet from c1's fork, with the full routine: the plan review (5.10), the coupling rows, the reach check from c1, R1, predictions, the noise check on 79–84, the judge on 85–90 (R5: level parts on the six-seed mean), the ledger on the fixed exporter. It counts as strike 1 of the contact goal.
 
-## 3. R2.4 (planned after the contact pass)
+## 3. R2.4: spin and seams, the sweeper, generation and the Overall (the outline; each packet written in full, with the routine, before its dispatch)
 
-Not written yet.
+The roadmap's row R (`docs/plan.md`): "R2.4a–c spin and seams, the sweeper, generation and the Overall", then R2.5 (layered calibration, the independent review, the merge into `main`). R2.4 starts after the contact pass ships or closes.
+
+### 3.1 Plan check against the code (docs version 331; light, the architect, Dec 19)
+1. **`GEN.hitLinks`** still holds Session 31's sizes (`players.js` 55: `contact,rawPower` −0.5, `contact,vision` −0.4, `contact,discipline` −0.35). **Owner's choice** (`spec.md` 82): cut to MLB's size, fitted to zone contact × bat speed −0.43 to −0.59 (the physics alone gives −0.53, E2). Not built: R2.4c.
+2. **No sweeper:** the engine has seven types (FF SI FC SL CU CH FS); MLB's sweepers sit inside SL in every fitted table (`tune.js` 635, 1291). R2.4b splits ST out: its movement, usage, whiff and run value from cache v2, a pitch card entry, generation of who throws one. **The type's name on screen** ("Sweeper", ST) is the standard one; no other shown change.
+3. **Movement is a fitted blend** (speed, arm angle, extension, a Spin nudge, Mastery, a small efficiency link, a hidden per-pitcher draw: `pitch.js` 119–177). The ⚠️ proposal (backlog item 19, the owner's "emphasize it", Dec 13) builds it as spin (Magnus, from active spin) + a measured seam part. **It changes an owner's choice** ("Movement = Spin + Mastery", Dec 11): Mastery would keep the pitch's consistency (scatter, hung pitches) and leave the movement's size to Spin, efficiency and the seams. **Needs the owner** before R2.4a is written (asked at this session's end).
+4. **The Overall** (`overall.js`): Barrel's table split by MLB's parts as R2.2's stopgap; Lift's edge not priced (and Lift's run value is about nil on the head, 381 finding 7); Speed and Baserunning at no floor; relievers on their own scale. R2.4d re-prices it on the shipped engine's paired worths.
+5. **Carried here by the final review (381):** the league too even (team wins SD 7–9 against MLB's about 12; few .600 SLG and .300 hitters): R2.4c, with the stars (HR leaders about 41 against 45–60, R2.2's note). `PIT.soft` 0.89 (d3's rule never re-run on the shipped point): **R2.5** (Claude's default: a level constant belongs with the layered calibration, after generation moves the talent). Lift's worth (a shown tendency with no run value): R2.4d prices what it has; the contact pass (c1's arms read Lift's slope) says whether a lever brings it back.
+6. **The routine's T1** (one rule format and one judge; adopted, "after the current queue", 333) is still unbuilt. **Claude's default (S):** build it before R2.4's first shipping packet (it can run beside c1: tools only, its own folder); option not taken: keep hand-written judges.
+
+### 3.2 The packets, in order (each a goal of its own for R2's count)
+- **R2.4m, the seam gap measured** (measure, Sonnet): Savant's spin-direction leaderboard (spin-based against observed axis, per pitcher and type; `baseballsavant.mlb.com` is allowed), its definition checked against the cache's `spin_axis`; the seam deviation by type, its spread across pitchers, and whether it repeats for the same pitcher year to year (split halves, seasons). **The fork (pre-set):** repeats (r ≥ 0.5 year to year) → a shown per-pitch seam part is possible; doesn't → hidden noise only. Only if the owner says yes to spin + seams.
+- **R2.4a, movement as spin + seams** (ship, Opus): active spin to inches by one flattening curve, the seam part from R2.4m, efficiency made real; held: each type's movement spread, the hung-pitch gaps, the pitch ladder (no pass lost). Depends on the owner's answer.
+- **R2.4b, the sweeper** (ship, Opus medium): ST split from SL in the fitted tables (movement, whiff, chase, usage by arm angle), generation of arsenals with it, the pitch card. Held: SL's own numbers on MLB's SL-without-ST.
+- **R2.4c, generation** (ship, Opus medium): `GEN.hitLinks` cut to MLB's size (the owner's choice), then the talent's tails (stars: HR leaders, .600 SLG, .300 hitters) and the teams' spread (wins SD about 12), each against MLB's 2024–26 seasons; the gates re-read on six fresh seeds.
+- **R2.4d, the Overall re-priced** (ship, Sonnet or Opus medium by size): every rating's paired worth on the shipped engine (`tools/lib/value.js`), Contact and Barrel apart, Lift's edge, Speed and Baserunning, relievers.
+- **Then** the R2.4 final review (one independent Opus session) and R2.5.
+
+**Order (Claude's default, S):** m (if yes) → a → b → c → d: movement first because the sweeper is defined by its movement, generation before the Overall because the Overall prices the generated players. Option not taken: generation first (it waits on nothing, but the Overall would be priced twice).
