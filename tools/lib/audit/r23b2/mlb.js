@@ -76,7 +76,7 @@ function build(raw) {
       cur.dre += r.delta_run_exp || 0;
       if (!A[r.pitcher + ':' + fs0]) {
         A[r.pitcher + ':' + fs0] = { lg: y + '-' + (AL.has(team[fs0]) ? 'AL' : 'NL'), team: team[fs0], id: String(r.pitcher), y, day: d, gi: Number(pk),
-          start: order[fs0].length === 0, outs: 0, pitches: 0, entryInn: r.inning, exitInn: r.inning, margin: score[fs0] - score[bs],
+          start: order[fs0].length === 0, ord: order[fs0].length, outs: 0, pitches: 0, entryInn: r.inning, exitInn: r.inning, margin: score[fs0] - score[bs],
           e: { inn: r.inning, half: bs, outs: r.outs_when_up, bases, mh: score[1] - score[0] } };
         order[fs0].push(r.pitcher);
       }
