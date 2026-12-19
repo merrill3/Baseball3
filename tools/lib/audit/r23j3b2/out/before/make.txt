@@ -1,1 +1,1 @@
-run written: /home/claude/baseball3/tools/lib/audit/r23j3b2/out/before/run.json
+run written: tools/lib/audit/r23j3b2/out/before/run.json

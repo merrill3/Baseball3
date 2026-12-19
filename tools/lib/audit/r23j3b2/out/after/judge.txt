@@ -1,0 +1,54 @@
+R2.3j3b2 judgement: seeds 1-3, the widened rule (f = 2.05; HR on its band as written)
+
+| part | widened band | s1 | s2 | s3 | before s1 / s2 / s3 | widened | as written |
+|---|---|---|---|---|---|---|---|
+| runs a team-game | 4.142 to 4.757 | 4.377 | 4.360 | 4.422 | 4.366 / 4.552 / 4.415 | pass | pass |
+| HR a team-game | 1.070 to 1.210 (as written) | 1.103 | 1.111 | 1.095 | 1.160 / 1.184 / 1.141 | pass | pass |
+| mean LA | 11.96 to 14.83 | 13.29 | 13.47 | 13.41 | 14.50 / 14.43 / 14.47 | pass | pass |
+| opposite fly balls' HR % | -0.13 to 10.13 | 6.33 | 6.05 | 6.36 | 17.84 / 17.47 / 17.12 | pass | pass |
+| K % | 21.48 to 23.52 | 22.52 | 22.40 | 22.19 | 24.89 / 24.82 / 24.98 | pass | pass |
+| FF whiffs a swing | 19.71 to 23.81 | 21.88 | 21.85 | 21.75 | 23.12 / 23.31 / 23.23 | pass | pass |
+| SI whiffs a swing | 11.54 to 15.64 | 13.81 | 13.37 | 12.66 | 22.54 / 22.23 / 21.49 | pass | pass |
+| FC whiffs a swing | 20.77 to 24.87 | 22.88 | 22.72 | 22.28 | 26.34 / 25.60 / 26.26 | pass | pass |
+| SL whiffs a swing | 30.65 to 34.75 | 32.97 | 32.92 | 32.46 | 33.69 / 33.60 / 33.16 | pass | pass |
+| CU whiffs a swing | 29.53 to 33.63 | 31.95 | 32.05 | 32.00 | 33.89 / 33.12 / 33.47 | pass | pass |
+| CH whiffs a swing | 28.96 to 33.06 | 31.08 | 31.17 | 30.95 | 31.89 / 32.43 / 32.20 | pass | pass |
+| FS whiffs a swing | 32.36 to 36.46 | 34.46 | 34.91 | 32.87 | 32.42 / 32.90 / 32.72 | pass | fail |
+| GIDP a team-game | 0.578 to 0.742 | 0.622 | 0.642 | 0.646 | 0.821 / 0.838 / 0.811 | pass | pass |
+| pop-ups a team-game | 1.840 to 3.480 | 2.706 | 2.706 | 2.614 | 2.718 / 2.725 / 2.665 | pass | pass |
+| 95+ mph fly balls a team-game | 1.630 to 3.270 | 2.237 | 2.247 | 2.231 | 2.337 / 2.368 / 2.351 | pass | pass |
+| doubles a team-game | 1.461 to 1.769 | 1.592 | 1.594 | 1.612 | 1.598 / 1.667 / 1.602 | pass | pass |
+| triples a team-game | 0.079 to 0.202 | 0.064 | 0.072 | 0.075 | 0.135 / 0.146 / 0.151 | **fail** | fail |
+| low tercile bloops' hit rate | 0.608 to 0.730 | 0.636 | 0.651 | 0.633 | 0.572 / 0.588 / 0.565 | pass | fail |
+| Lift's balls-in-play slope | -2.17 to 1.96 | (pooled) -0.36 |  |  | 0.16 | pass | pass |
+
+the ledger (seeds 1-3 pooled against the before): parts moving more than 0.05 (the bar as written); widened bar 0.1025
+  on list  total|count                  0.084 ->  -0.423  (-0.507)
+  on list  roll.FB|sum                  0.034 ->  -0.324  (-0.359)
+  on list  total|quality               -0.155 ->   0.172  (+0.327)
+  on list  roll.FB|rate                 0.019 ->  -0.282  (-0.301)
+  on list  class.FB_out|rate            0.356 ->   0.057  (-0.299)
+  on list  group.hardFB|conversion      0.113 ->  -0.157  (-0.270)
+  on list  class.K|rate                -0.305 ->  -0.054  (+0.251)
+  on list  roll.K|sum                  -0.370 ->  -0.133  (+0.237)
+  on list  group.softFB|count           0.130 ->  -0.055  (-0.185)
+  on list  group.softGB|count          -0.045 ->  -0.219  (-0.174)
+  on list  group.hardFB|quality        -0.051 ->   0.103  (+0.154)
+  on list  class.GB_DP|rate            -0.134 ->   0.017  (+0.151)
+  on list  group.softGB|quality        -0.053 ->   0.073  (+0.125)
+  on list  group.softGB|conversion      0.126 ->   0.241  (+0.114)
+  on list  roll.GB|sum                  0.166 ->   0.280  (+0.114)
+  on list  roll.GB|rate                 0.275 ->   0.377  (+0.102)
+  on list  group.LD|count               0.051 ->  -0.043  (-0.094)
+  OFF LIST class.GB_out|rate            0.057 ->  -0.027  (-0.084)
+  OFF LIST class.FB_HR|rate            -0.219 ->  -0.292  (-0.074)
+  on list  group.hardGB|conversion      0.033 ->   0.099  (+0.066)
+  on list  class.FB_1B|rate            -0.066 ->  -0.000  (+0.065)
+  OFF LIST class.GB_1B|rate             0.206 ->   0.262  (+0.056)
+  on list  total|gap                   -0.049 ->  -0.104  (-0.054)
+  OFF LIST class.LD_out|rate            0.072 ->   0.123  (+0.051)
+off the list over 0.05: 4; over the widened bar: 0
+
+HR beside it on seeds 4-6 (the same engine): s4 1.133, s5 1.186, s6 1.161
+
+verdict: FAIL (triples)

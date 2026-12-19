@@ -2,10 +2,10 @@ Drift check against the base (R2.3g's review (state.md 227): claude/optimistic-r
   bat ladder: before 71 / 31 / 5, after 72 / 30 / 5 (pass / miss / not built)
   pitch ladder: before 107 / 27 / 8, after 109 / 25 / 8 (pass / miss / not built)
   run ledger on seasons 1, 2, 3, 4, 5, 6, 7, 8, 9 (one a seed): band = 4 x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds 1, 2, 3 compared; a value the same on every season: max(4% of the base, 0.001); any part moving more than 0.05 runs a team-game is flagged unless named
-  NOT COMPARED: the run ledger has 4862.666666666667 engine team-games, not 3 seasons' (about 14589)
 
-10 value(s) moved past their noise band, largest first (x = the move over its band):
+11 value(s) moved past their noise band, largest first (x = the move over its band):
   UNNAMED   11.4x  league league.seconds mean of seeds 1,2,3: 38.889 -> 56.764 (+17.874, band 1.568)  [the machine's time: compare on the same machine; not counted (--skip-time)]
+  UNNAMED    2.7x  ledger class.cut_off_runner_out advance: 1.50e-16 -> 3.30e-17 (-1.17e-16, band 4.31e-17)
   UNNAMED    2.0x  bat R2.3b discipline.chase.ahead p50: 26.980 -> 27.410 (+0.430, band 0.210)
   UNNAMED    1.9x  bat R2.3b vision.whiff.m.high p5: 18.970 -> 19.510 (+0.540, band 0.280)
   UNNAMED    1.9x  bat R2.3b vision.chase.brk p95: 43.320 -> 42.250 (-1.070, band 0.560)
@@ -37,4 +37,4 @@ Verdicts that changed (19; each pass -> miss needs a line in the report):
   pitch|R21f.hanger.SL: miss -> pass
   pitch|R21f.hanger.FS: miss -> pass
 
-9 unnamed move(s): explain each in the report or report it as a miss
+10 unnamed move(s): explain each in the report or report it as a miss

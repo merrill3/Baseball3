@@ -208,10 +208,9 @@
     const L = T().PLATOON;
     const opp = w.bats !== w.throws ? 1 : -1;
     return {
-      // Having faced this pitcher already this game multiplies the share not read (Session 17: familiarity, a few points of
-      // Recognition a time). R2.3j3b: the pinned pit.deception hook (1 since R2.0b) is deleted; Gate 1's read is the throw's
-      // break off the pitcher's usual (readChance, PITCH.devRead).
-      rec: clamp(1 - (1 - w.b.bat.recognition) * familiar(w).unread + L.recognition * opp, 0, 0.98),
+      // Deception multiplies the share he doesn't read (step 1.4: the mirror of Recognition, which shrinks it), and so does
+      // having faced him already this game (Session 17: familiarity, a few points of Recognition a time).
+      rec: clamp(1 - (1 - w.b.bat.recognition) * w.p.pit.deception * familiar(w).unread + L.recognition * opp, 0, 0.98),
       contactSd: w.b.bat.contactSd * (1 - L.contactSd * opp)
     };
   }
@@ -347,8 +346,7 @@
     const out = { r: 'S', off: Math.round(off * 100) / 100, bat: Math.round(bat * 10) / 10 };
     // A mistimed swing meets the ball with less of the bat in its path (the arc is off), so it misses more.
     const v = tm / S.missMs;
-    // R2.3j3b (s2's reach per type, state.md 257): the bat's reach x TYPE[t].reach, the fair core growing with it.
-    const radius = S.radius * T().TYPE[pitch.type].reach * Math.max(0, 1 - S.timeRadius * v * v);
+    const radius = S.radius * Math.max(0, 1 - S.timeRadius * v * v);
     if (Math.abs(tm) > S.missMs || Math.abs(off) > radius) return out; // whiff
     // Glancing contact is fouled back. The faster the pitch, the more of it goes back (step 1.5 task 4: on a glancing hit the
     // ball keeps much of its own speed toward the catcher), so the fair core narrows as (foulRef / speed)^foulPow.
@@ -407,14 +405,7 @@
     const inside = w.bats === 'R' ? -pitch.x : pitch.x; // feet toward the batter
     const B = S.bar;
     // R2.3j3a: this contact's depth, and the exit speed it keeps (SWING.depthLoss { at: [depths ascending], mul: [...] }, 1 out front).
-    // R2.3j3b (j3d's K1, M3): Swing Path moves the contact SWING.pathDepth inches out front a SD (Lift meets the ball earlier, as
-    // MLB's lifters do), for the depth's own terms only (depthLoss, depthLA, depthPull and the recorded depth); the timing error,
-    // so whiffs, fouls and the timing loss, is untouched.
-    // R2.3j3b2 (depthDeep, the architect's named lever, phase2-r23.md 6.3 item 1l): SWING.depthDeep, when set, is the exit speed kept at
-    // the depth loss's deepest knot (the opposite-field end) in place of depthLoss.mul[0], straight to the next knot as before.
-    const d0 = depthOf(tm), depth = d0 === null ? null : d0 + S.pathDepth * (w.b.bat.swingPath || 0), DL = S.depthLoss;
-    const dLoss = depth === null || !DL ? 1 : S.depthDeep !== undefined && depth < DL.at[1]
-      ? knots([DL.at[0], DL.at[1]], [S.depthDeep, DL.mul[1]], depth) : knots(DL.at, DL.mul, depth);
+    const depth = depthOf(tm), dLoss = depth !== null && S.depthLoss ? knots(S.depthLoss.at, S.depthLoss.mul, depth) : 1;
     // nBar and nEv are this contact's two random parts (where on the barrel, and the exit speed's own noise).
     const evOf = (nBar, nEv) => {
       const barErr = B.perFt * inside + B.perMs * tm + nBar;
@@ -442,10 +433,7 @@
     // A squared-up ball leaves near the swing's plane; a mishit's angle scatters more (Session 23: SWING.launchBase, the share of his
     // launch noise on a dead-center hit, growing to all of it at the glancing edge, as the spray's sprayBase).
     const lq = S.launchBase + (1 - S.launchBase) * Math.min(1, Math.abs(uLA));
-    // R2.3j3b (j3c's C3): SWING.depthLA { at: [depths ascending], deg: [...] } adds degrees by the contact's depth (MLB's launch
-    // angle by depth fifth: a ball met deep comes off flatter, one out front higher).
-    const dLA = depth !== null && S.depthLA ? knots(S.depthLA.at, S.depthLA.deg, depth) : 0;
-    const la = S.attack + S.pathLA * path + T().TYPE[pitch.type].lift - (pitch.shape || 0) + lift + S.heightLA * (pitch.z - 2.55) + dLA + r.normal(0, w.b.bat.launchSd * lq);
+    const la = S.attack + S.pathLA * path + T().TYPE[pitch.type].lift - (pitch.shape || 0) + lift + S.heightLA * (pitch.z - 2.55) + r.normal(0, w.b.bat.launchSd * lq);
     // Spray: worked out for the pull side (minus), then turned for the batter's side.
     // A ball hit under the center drifts the other way (step 1.5); one topped over it is pulled (Session 21: sprayTop), as off a
     // tilted bat, up to sprayCap degrees of lift either way (Session 22: the spray fit, B3.tune.SWING).

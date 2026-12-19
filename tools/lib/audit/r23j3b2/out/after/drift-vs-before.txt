@@ -1,0 +1,160 @@
+the drift check against the before (the pinned base's bands, the before's values):
+Drift check against the base (R2.3g's review (state.md 227): claude/optimistic-rubin-5osy34 at faa0f6b (engine as R2.3d2 + g's roster fix; checksum 893d326b); ladders seeds 1-3, the league line seeds 1-9; season times on the architect's container, one job at a time; the run ledger (R2.3i, state.md 243): runledger.js on one engine season a seed, seeds 1-9, against audit-cache-v2 (2024-2026), the base value the pooled seeds 1-3 ledger, at 223b557 (engine as faa0f6b))
+  bat ladder: before 72 / 30 / 5, after 72 / 30 / 5 (pass / miss / not built)
+  pitch ladder: before 109 / 25 / 8, after 113 / 21 / 8 (pass / miss / not built)
+  run ledger on seasons 1, 2, 3, 4, 5, 6, 7, 8, 9 (one a seed): band = 4 x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds 1, 2, 3 compared; a value the same on every season: max(4% of the base, 0.001); any part moving more than 0.05 runs a team-game is flagged unless named
+
+129 value(s) moved past their noise band, largest first (x = the move over its band):
+  UNNAMED   10.7x  ledger group.softGB quality: -0.0525 -> 0.0729 (+0.125, band 0.0118)
+  UNNAMED   10.1x  ledger total count: 0.0839 -> -0.423 (-0.507, band 0.0977)
+  UNNAMED   10.0x  bat L1.raw_power.maxev p95: 96.530 -> 95.130 (-1.400, band 0.140)
+  UNNAMED    9.1x  ledger group.PU quality: -0.0188 -> 0.00335 (+0.0222, band 0.00245)
+  UNNAMED    7.6x  bat R2.3b vision.whiff.m.high p5: 19.510 -> 17.380 (-2.130, band 0.280)
+  UNNAMED    7.6x  bat L1.swing_path.attack_angle p75: 16.170 -> 12.450 (-3.720, band 0.490)
+  UNNAMED    7.2x  ledger roll.FB sum: 0.0344 -> -0.324 (-0.359, band 0.0969)
+  UNNAMED    7.1x  ledger class.FB_1B advance: 0.00238 -> 0.00868 (+0.00630, band 0.000891)
+  UNNAMED    6.7x  ledger group.softFB count: 0.130 -> -0.0548 (-0.185, band 0.0274)
+  UNNAMED    6.5x  ledger total quality: -0.155 -> 0.172 (+0.327, band 0.0753)
+  UNNAMED    6.5x  bat L1.swing_path.pull.tiers t30: 33.200 -> 32.290 (-0.910, band 0.140)
+  UNNAMED    6.4x  bat L1.swing_path.attack_angle.tiers t70: 15.910 -> 11.920 (-3.990, band 0.626)
+  UNNAMED    6.1x  ledger group.softGB count: -0.0449 -> -0.219 (-0.174, band 0.0284)
+  UNNAMED    6.1x  ledger group.hardFB conversion: 0.113 -> -0.157 (-0.270, band 0.0445)
+  UNNAMED    6.0x  ledger roll.FB rate: 0.0185 -> -0.282 (-0.301, band 0.100)
+  UNNAMED    6.0x  ledger class.FB_out rate: 0.356 -> 0.0574 (-0.299, band 0.0598)
+  UNNAMED    6.0x  bat L1.raw_power.ev p95: 93.020 -> 90.520 (-2.500, band 0.420)
+  UNNAMED    5.8x  bat L1.raw_power.maxev p50: 94.190 -> 92.980 (-1.210, band 0.210)
+  UNNAMED    5.0x  ledger class.K rate: -0.305 -> -0.0536 (+0.251, band 0.0747)
+  UNNAMED    4.8x  ledger class.FB_out advance: -0.00706 -> -0.0264 (-0.0194, band 0.00408)
+  UNNAMED    4.7x  ledger roll.K sum: -0.370 -> -0.133 (+0.237, band 0.0802)
+  UNNAMED    3.8x  ledger group.hardFB quality: -0.0510 -> 0.103 (+0.154, band 0.0405)
+  UNNAMED    3.7x  ledger class.FB_1B rate: -0.0656 -> -0.000223 (+0.0654, band 0.0175)
+  UNNAMED    3.7x  bat L1.raw_power.ev p50: 89.350 -> 86.780 (-2.570, band 0.700)
+  UNNAMED    3.5x  league league.k_pct mean of seeds 1,2,3: 24.898 -> 22.369 (-2.529, band 0.717)
+  UNNAMED    3.4x  bat B1.json sweet width: 1.310 -> 1.070 (-0.240, band 0.0700)
+  UNNAMED    3.3x  league league.triples mean of seeds 1,2,3: 0.144 -> 0.0704 (-0.0734, band 0.0225)
+  UNNAMED    3.2x  bat L1.raw_power.blast width: 0.800 -> 0.700 (-0.100, band 0.0312)
+  UNNAMED    3.1x  bat L1.raw_power.maxev p75: 95.000 -> 93.710 (-1.290, band 0.420)
+  UNNAMED    3.0x  bat L1.swing_path.la.tiers t90: 20.640 -> 18.730 (-1.910, band 0.630)
+  UNNAMED    3.0x  ledger class.GB_DP rate: -0.134 -> 0.0168 (+0.151, band 0.0549)
+  UNNAMED    3.0x  ledger class.FB_3B rate: -0.000646 -> -0.0299 (-0.0293, band 0.00981)
+  UNNAMED    2.9x  ledger group.hardGB count: 0.000120 -> -0.0146 (-0.0147, band 0.00513)
+  UNNAMED    2.7x  bat R2.2d2 la.shares v3: 19.910 -> 23.920 (+4.010, band 1.470)
+  UNNAMED    2.7x  bat R2.3b vision.whiff.m.mid p5: 16.770 -> 14.320 (-2.450, band 0.910)
+  UNNAMED    2.7x  bat B1.json gb p95: 58.980 -> 54.480 (-4.500, band 1.680)
+  UNNAMED    2.6x  league league.pitches_per_pa mean of seeds 1,2,3: 3.963 -> 3.896 (-0.0670, band 0.0254)
+  UNNAMED    2.6x  bat R2.2e foul.sq_ratio value: 0.387 -> 0.459 (+0.0720, band 0.0280)
+  UNNAMED    2.5x  ledger group.softGB conversion: 0.126 -> 0.241 (+0.114, band 0.0453)
+  UNNAMED    2.5x  ledger class.GB_2B advance: 0.000236 -> -0.0104 (-0.0106, band 0.00423)
+  UNNAMED    2.5x  bat R2.2d2 ev.la 25-50 value: 91.890 -> 88.760 (-3.130, band 1.260)
+  UNNAMED    2.5x  bat R2.2d2 ev.type fly_ball value: 91.880 -> 88.750 (-3.130, band 1.260)
+  UNNAMED    2.5x  bat R2.2d2 ev.type fly_ball paren: -0.220 -> -3.350 (-3.130, band 1.260)
+  UNNAMED    2.5x  bat R2.3b vision.read.spread p5: -1.190 -> -0.330 (+0.860, band 0.350)
+  UNNAMED    2.4x  ledger class.GB_out advance: -0.0315 -> -0.0548 (-0.0234, band 0.00961)
+  UNNAMED    2.4x  pitch X3 SI_whiff_middle value: 25.660 -> 16.635 (-9.025, band 3.766)
+  UNNAMED    2.4x  ledger roll.FB advance: -0.00188 -> -0.0232 (-0.0213, band 0.00893)
+  UNNAMED    2.3x  ledger roll.GB sum: 0.166 -> 0.280 (+0.114, band 0.0978)
+  UNNAMED    2.3x  bat L1.contact.sq_contact p95: 39.380 -> 36.070 (-3.310, band 1.470)
+  UNNAMED    2.2x  ledger class.FB_2B rate: -0.0831 -> -0.0546 (+0.0285, band 0.0128)
+  UNNAMED    2.2x  bat L1.raw_power.ev p25: 87.960 -> 85.470 (-2.490, band 1.120)
+  UNNAMED    2.2x  ledger class.LD_1B advance: -0.0116 -> 0.00552 (+0.0171, band 0.00783)
+  UNNAMED    2.2x  ledger class.GB_1B advance: -0.0345 -> -0.00856 (+0.0259, band 0.0118)
+  UNNAMED    2.1x  bat L1.swing_path.attack_angle p5: 8.830 -> 5.100 (-3.730, band 1.750)
+  UNNAMED    2.0x  bat L1.swing_path.attack_angle p25: 11.980 -> 8.250 (-3.730, band 1.820)
+  UNNAMED    2.0x  bat L1.swing_path.attack_angle.tiers t90: 18.010 -> 14.280 (-3.730, band 1.820)
+  UNNAMED    2.0x  ledger roll.GB rate: 0.275 -> 0.377 (+0.102, band 0.0916)
+  UNNAMED    2.0x  ledger class.LD_out rate: 0.0723 -> 0.123 (+0.0508, band 0.0249)
+  UNNAMED    2.0x  bat L1.swing_path.attack_angle.tiers t30: 12.450 -> 8.780 (-3.670, band 1.820)
+  UNNAMED    2.0x  ledger group.PU conversion: -0.0271 -> -0.0445 (-0.0174, band 0.00873)
+  UNNAMED    2.0x  pitch X3 SI_popup_middle value: 2.348 -> 4.657 (+2.309, band 1.162)
+  UNNAMED    2.0x  bat L1.swing_path.attack_angle p50: 13.810 -> 10.090 (-3.720, band 1.890)
+  UNNAMED    1.9x  bat R2.2d2 ev.la under 10 value: 87.970 -> 85.110 (-2.860, band 1.470)
+  UNNAMED    1.9x  bat R2.2d2 ev.type ground_ball value: 87.970 -> 85.110 (-2.860, band 1.470)
+  UNNAMED    1.9x  bat R2.2d2 ev.type ground_ball paren: 3.070 -> 0.210 (-2.860, band 1.470)
+  UNNAMED    1.9x  league league.seconds mean of seeds 1,2,3: 56.764 -> 53.716 (-3.048, band 1.568)  [the machine's time: compare on the same machine; not counted (--skip-time)]
+  UNNAMED    1.9x  bat B1.json gb p75: 51.260 -> 49.240 (-2.020, band 1.050)
+  UNNAMED    1.9x  ledger roll.FB context: 0.0178 -> -0.0185 (-0.0363, band 0.0190)
+  UNNAMED    1.9x  ledger group.LD count: 0.0514 -> -0.0426 (-0.0940, band 0.0619)
+  UNNAMED    1.9x  bat R2.3b discipline.zone_swing.two width: 0.550 -> 0.590 (+0.0400, band 0.0216)
+  UNNAMED    1.8x  bat L1.swing_path.attack_angle p95: 19.320 -> 15.600 (-3.720, band 2.030)
+  UNNAMED    1.8x  bat L1.raw_power.ev p75: 90.780 -> 88.230 (-2.550, band 1.400)
+  UNNAMED    1.8x  bat R2.2d2 ev.type fly_ball n: 48368.0 -> 60911.0 (+12543.0, band 7112.0)
+  UNNAMED    1.7x  bat R2.2d2 ev.la 25-50 n: 48285.0 -> 60752.0 (+12467.0, band 7154.0)
+  UNNAMED    1.7x  bat L1.swing_path.la.tiers t30: 11.870 -> 11.140 (-0.730, band 0.420)
+  UNNAMED    1.7x  ledger class.GB_3B rate: 0.00134 -> -0.0111 (-0.0124, band 0.00720)
+  UNNAMED    1.7x  bat R2.3b discipline.take_value p5: 1.480 -> 1.360 (-0.120, band 0.0700)
+  UNNAMED    1.7x  bat L1.contact.sq_contact p75: 35.720 -> 32.640 (-3.080, band 1.820)
+  UNNAMED    1.7x  ledger class.FB_2B advance: 0.00473 -> -0.00186 (-0.00659, band 0.00394)
+  UNNAMED    1.7x  ledger class.GB_out rate: 0.0567 -> -0.0269 (-0.0835, band 0.0612)
+  UNNAMED    1.6x  bat R2.2d2 ev.type popup value: 81.370 -> 79.180 (-2.190, band 1.330)
+  UNNAMED    1.6x  bat R2.2d2 ev.type popup paren: 4.470 -> 2.280 (-2.190, band 1.330)
+  UNNAMED    1.6x  bat B1.json gb width: 1.260 -> 1.030 (-0.230, band 0.140)
+  UNNAMED    1.6x  bat R2.2d2 ev.la over 50 value: 81.390 -> 79.210 (-2.180, band 1.330)
+  UNNAMED    1.6x  bat L1.contact.sq_contact p5: 27.870 -> 24.370 (-3.500, band 2.170)
+  UNNAMED    1.5x  ledger class.LD_3B rate: 0.00685 -> -0.0276 (-0.0345, band 0.0226)
+  UNNAMED    1.5x  ledger class.FB_HR rate: -0.219 -> -0.292 (-0.0738, band 0.120)  [inside its band, over the 0.05 runs cap]
+  UNNAMED    1.5x  bat R2.2d2 ev.type line_drive paren: -0.240 -> -1.980 (-1.740, band 1.190)
+  UNNAMED    1.5x  bat R2.2d2 ev.la 10-25 value: 93.560 -> 91.820 (-1.740, band 1.190)
+  UNNAMED    1.5x  bat R2.2d2 ev.type line_drive value: 93.560 -> 91.820 (-1.740, band 1.190)
+  UNNAMED    1.4x  bat L1.timing.sq_contact p75: 46.120 -> 44.000 (-2.120, band 1.470)
+  UNNAMED    1.4x  bat L1.raw_power.maxev p25: 93.430 -> 92.370 (-1.060, band 0.770)
+  UNNAMED    1.4x  bat R2.2d2 la.shares v2: 23.160 -> 20.860 (-2.300, band 1.680)
+  UNNAMED    1.4x  ledger group.softFB conversion: -0.0276 -> 0.00638 (+0.0340, band 0.0249)
+  UNNAMED    1.4x  ledger class.PU_2B rate: -0.00233 -> -0.00175 (+0.000581, band 0.000429)
+  UNNAMED    1.4x  bat R2.3b vision.whiff.behind p5: 18.990 -> 17.380 (-1.610, band 1.190)
+  UNNAMED    1.3x  bat R2.3b discipline.chase.ahead p50: 27.410 -> 27.130 (-0.280, band 0.210)
+  UNNAMED    1.3x  ledger group.hardGB conversion: 0.0326 -> 0.0988 (+0.0662, band 0.0671)  [inside its band, over the 0.05 runs cap]
+  UNNAMED    1.3x  bat R2.2d2 la.shares v4: 10.910 -> 10.360 (-0.550, band 0.420)
+  UNNAMED    1.3x  bat R2.2d2 la.over50 value: 10.910 -> 10.360 (-0.550, band 0.420)
+  UNNAMED    1.3x  bat R2.2d2 ev.la under 10 n: 111631.0 -> 113962.0 (+2331.0, band 1799.0)
+  UNNAMED    1.3x  bat R2.2d2 ev.type ground_ball n: 111631.0 -> 113962.0 (+2331.0, band 1799.0)
+  UNNAMED    1.3x  ledger class.PU_1B rate: -0.00952 -> -0.00788 (+0.00164, band 0.00128)
+  UNNAMED    1.3x  pitch X3 SI_popup_gap value: 0.0750 -> 1.971 (+1.896, band 1.512)
+  UNNAMED    1.2x  bat L1.raw_power.ev p5: 85.520 -> 83.090 (-2.430, band 1.960)
+  UNNAMED    1.2x  bat L1.raw_power.maxev p5: 92.150 -> 91.290 (-0.860, band 0.700)
+  UNNAMED    1.2x  bat L1.contact.whiff p5: 17.210 -> 15.490 (-1.720, band 1.400)
+  UNNAMED    1.2x  ledger group.hardGB quality: 0.0749 -> 0.0600 (-0.0149, band 0.0122)
+  UNNAMED    1.2x  ledger class.FB_E rate: 0.0143 -> 0.0212 (+0.00682, band 0.00561)
+  UNNAMED    1.2x  bat L1.raw_power.twoStrike.whiff hi: -6.591 -> -6.150 (+0.441, band 0.364)
+  UNNAMED    1.2x  pitch X3 SI_popup_flat value: 3.035 -> 5.922 (+2.887, band 2.415)
+  UNNAMED    1.2x  bat L1.contact.sq_contact p50: 33.330 -> 30.260 (-3.070, band 2.590)
+  UNNAMED    1.2x  bat R2.2e k p5: 15.220 -> 13.420 (-1.800, band 1.540)
+  UNNAMED    1.2x  bat L1.raw_power.blast p25: 10.530 -> 11.180 (+0.650, band 0.560)
+  UNNAMED    1.1x  bat R2.3b vision.whiff.opp p50: 25.320 -> 23.330 (-1.990, band 1.750)
+  UNNAMED    1.1x  ledger class.GB_1B rate: 0.206 -> 0.262 (+0.0560, band 0.0583)  [inside its band, over the 0.05 runs cap]
+  UNNAMED    1.1x  ledger class.LD_2B advance: 0.0108 -> -0.00202 (-0.0128, band 0.0116)
+  UNNAMED    1.1x  league real.UL Starters with K% 28+ (qualified, 10+ starts) mean of seeds 1,2,3: 7.000 -> 2.000 (-5.000, band 4.518)
+  UNNAMED    1.1x  bat R2.3b vision.whiff.m.mid p95: 38.550 -> 35.840 (-2.710, band 2.450)
+  UNNAMED    1.1x  ledger class.FB_out context: -0.0174 -> -0.0372 (-0.0198, band 0.0181)
+  UNNAMED    1.1x  bat L1.swing_path.pull p25: 32.680 -> 31.610 (-1.070, band 0.980)
+  UNNAMED    1.1x  ledger total gap: -0.0493 -> -0.104 (-0.0544, band 0.191)  [inside its band, over the 0.05 runs cap]
+  UNNAMED    1.1x  bat R2.3b discipline.chase.same p95: 40.110 -> 39.080 (-1.030, band 0.980)
+  UNNAMED    1.0x  league league.hbp_pct mean of seeds 1,2,3: 1.091 -> 1.015 (-0.0761, band 0.0739)
+  UNNAMED    1.0x  league league.pitches mean of seeds 1,2,3: 151.5 -> 149.8 (-1.682, band 1.638)
+  UNNAMED    1.0x  bat L1.contact.sq_contact p25: 31.210 -> 27.990 (-3.220, band 3.150)
+  UNNAMED    1.0x  bat L1.swing_path.attack_angle.tiers t10: 10.140 -> 6.420 (-3.720, band 3.640)
+  UNNAMED    1.0x  bat L1.contact.zone_contact p95: 90.610 -> 91.950 (+1.340, band 1.330)
+  UNNAMED    1.0x  bat R2.3b discipline.zone_swing.behind p5: 77.310 -> 77.870 (+0.560, band 0.560)
+
+Verdicts that changed (20; each pass -> miss needs a line in the report):
+  bat|L1.raw_power.maxev: pass -> miss
+  bat|L1.launch.la_sd: miss -> pass
+  bat|B1.json sweet: pass -> miss
+  bat|L1.swing_path.attack_angle: miss -> pass
+  bat|R2.2d2 ev.la 10-25: pass -> miss
+  bat|R2.2d2 ev.la over 50: pass -> miss
+  bat|G-SQ worth: miss -> pass
+  bat|R2.2e foul.sq_ratio: pass -> miss
+  bat|L1.raw_power.barrelCost.ev: miss -> pass
+  bat|L1.swing_path.pull.tiers: pass -> miss
+  bat|L1.swing_path.attack_angle.tiers: miss -> pass
+  bat|L1.raw_power.barrelCost.ev (links off): miss -> pass
+  pitch|X3 SI_whiff_steep: miss -> pass
+  pitch|X3 SI_whiff_flat: miss -> pass
+  pitch|X3 SI_popup_flat: pass -> miss
+  pitch|R21f.eff_link.FS_h: miss -> pass
+  pitch|R21f.halves.CU: miss -> pass
+  pitch|R21f.hanger.FF: miss -> pass
+  pitch|R21f.hanger.CH: pass -> miss
+  pitch|P5.ev_D.sb: miss -> pass
+
+128 unnamed move(s): explain each in the report or report it as a miss

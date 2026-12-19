@@ -131,3 +131,16 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 18 | S | Dropped third strike: a third strike more than 1 ft under the zone, first open or two outs; the batter's later run is earned | any third strike in the dirt | state 304 | |
 | Dec 18 | S | PB on the catcher's fielding line and the box note; a pickoff-throw error is E-1 on the pitcher's line | a separate line | state 304 | |
 | Dec 18 | S | r3 gives the unearned-runs-by-source table though 306's fork doesn't strictly apply (WP seed 2 and total errors seed 1 also miss under ×1.15) | leave it out | state 304 | |
+| Dec 19 | S | j3b2 step 0's "unchanged engine" = j3b's closest point (the packet's starting engine), not the head | the head `10472aa` (would measure j3b's move, not the rule's noise) | state 316 | |
+| Dec 19 | S | j3b2: HR left out of the common factor as a level (1.236 on seeds 4–9) and judged on its band as written, 1.07–1.21, on each of seeds 1–3, seeds 4–6 beside it | widen HR's band by the factor too (would pass the unchanged level) | state 316 | |
+| Dec 19 | S | j3b2: the runs' level on seeds 4–9 (4.63) flagged, not decided; runs read centred as a moved part | treat runs as a level | state 316 | |
+| Dec 19 | S | j3b2: the fit made on seeds 4–7, so seeds 1–3 judge out of sample | fit on seeds 1–3 | state 316 | |
+| Dec 19 | S | j3b2: the outfield offset at the top of its range (15 ft), the bloops under MLB's everywhere in 0–15 | past 15 ft (off the range) | state 316 | |
+| Dec 19 | S | j3b2: `grassOn` lands on 1.0, its physical ceiling (the doubles fit put it there) | let it pass 1 | state 316 | |
+| Dec 19 | S | j3b2: the doubles target is the packet's 1.61 (cache v2 2024–26 reads 1.579) | fit to 1.579 | state 316 | |
+| Dec 19 | S | j3b2: nothing ships (triples); the fitted point kept as `r23j3b2/out/closest/engine.patch` on `10472aa` | — (the rule's outcome) | state 316 | |
+| Dec 19 | S | j3b2: two information points (offset 7.5 and 0, seeds 4–7) run after the judgement, not judged, no refit | leave them out | state 316 | |
+| Dec 19 | C | j3b2 noise trials: all 20 triples of seeds 4–9; the ledger between disjoint triples; moved parts centred × √(6/5); season parts per seed, slope and ledger pooled | six cyclic triples; per-seed ledger | state 316 | |
+| Dec 19 | C | j3b2: one-season caches and ledgers, pooled by the mean of parts; bloops' terciles cut on the three seeds' pooled hitter-seasons | three-season caches | state 316 | |
+| Dec 19 | C | j3b2: `depthDeep` overrides one knot of `depthLoss` (no renormalisation); `ofDeep` applied in `ball.js` defense with `FIELD.pos` back at 282 / 325 | renormalise the table; move `FIELD.pos` | state 316 | |
+| Dec 19 | C | j3b2: the fit stepped by hand (secant on depthDeep and grassOn), MLB targets from cache v2 2024–26 pooled | a grid | state 316 | |
