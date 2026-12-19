@@ -47,8 +47,14 @@ function ledgerMisses(B, A, f) {
   }
   return out.sort((x, y) => Math.abs(y.d) - Math.abs(x.d));
 }
+// fix (e) as written (word for word): each of the four named classes must move toward MLB's value against the head (their rate, the field
+// j3b2 reported them by), else a stop, whatever the size of the move. Corrected here from step 0's softer reading (past the bar only),
+// before any number of the fitted point on a judged seed was read: a stricter rule, never a looser one.
+function namedToward(B, A) {
+  return ['GB_out', 'FB_HR', 'GB_1B', 'LD_out'].map((c) => { const k = 'class.' + c + '|rate', b = B[k] || 0, a = A[k] || 0; return { k, before: b, after: a, d: a - b, toward: Math.abs(a) < Math.abs(b) }; });
+}
 const meanParts = (list) => { const o = {}; for (const p of list) for (const k in p) o[k] = (o[k] || 0) + p[k] / list.length; return o; };
 function band(p, f) { const c = (p.lo + p.hi) / 2, h = (p.hi - p.lo) / 2 * (f || 1); return [c - h, c + h]; }
 function pass(p, x, f) { const [lo, hi] = band(p, f); return Number.isFinite(x) && x >= lo - 1e-9 && x <= hi + 1e-9; }
 const sd = (xs) => { const m = xs.reduce((a, x) => a + x, 0) / xs.length; return Math.sqrt(xs.reduce((a, x) => a + (x - m) * (x - m), 0) / (xs.length - 1)); };
-module.exports = { MLB, TYPES, PARTS, POOLED, RUNS, LEVELS, DRIFT_X, LEDGER_BAR, allowed, NAMED, judged, ledgerMisses, meanParts, band, pass, sd };
+module.exports = { namedToward, MLB, TYPES, PARTS, POOLED, RUNS, LEVELS, DRIFT_X, LEDGER_BAR, allowed, NAMED, judged, ledgerMisses, meanParts, band, pass, sd };
