@@ -1,0 +1,272 @@
+diff --git a/js/core/manager.js b/js/core/manager.js
+index fd57e03..77688f5 100644
+--- a/js/core/manager.js
++++ b/js/core/manager.js
+@@ -58,6 +58,22 @@
+ 
+   function fast(type) { return type === 'FF' || type === 'SI' || type === 'FC'; }
+ 
++  // Location by type (R2.3k4, built in R2.3k4c; B3.tune.CPU.pitch.typeSpot): the type's target moved toward where MLB aims it
++  // against the four-seamer, x toward the pitcher's glove side (mirrored for a left-hander). No draw; off while typeSpot is null.
++  function spot(g, a) {
++    const S = C().pitch.typeSpot, o = S ? S[a.type] : null;
++    if (!o) return a;
++    const glove = B3.pitch.who(g).throws === 'L' ? -1 : 1; // a right-hander's glove side is +x (the catcher's view)
++    return { type: a.type, x: a.x + glove * o.x, z: a.z + o.z };
++  }
++
++  // The zone table's chance in a count, x its count group's fitted scale (R2.3k4d: CPU.pitch.zoneScale [even or ahead, behind],
++  // at most 0.98; [1, 1] = the table as it stands).
++  function zoneAt(P, balls, strikes) {
++    const z = P.zone[balls][strikes], s = P.zoneScale ? P.zoneScale[balls > strikes ? 1 : 0] : 1;
++    return s === 1 ? z : Math.min(0.98, z * s);
++  }
++
+   const cpu = {
+     // Changes only between batters: the starter by the hook, a reliever when tired, hit hard or done with his role, and
+     // the closer for a save spot.
+@@ -123,13 +139,13 @@
+       // First-pitch strikes (Session 34, step 2.1e item 3, owner's choice: Command's new job): on 0-0 a sharp pitcher aims in the
+       // zone more often (he trusts himself to hit a spot there), a wild one less, by P.first x (1 - his scatter / the average's).
+       const first = d.balls === 0 && d.strikes === 0 ? (P.first || 0) * (1 - sdr) : 0;
+-      if (r.chance(P.zone[d.balls][d.strikes] + aim * P.aimSide[aim < 0 ? 0 : 2] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
++      if (r.chance(zoneAt(P, d.balls, d.strikes) + aim * P.aimSide[aim < 0 ? 0 : 2] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
+         // His targets follow his Command (step 1.4): sharper command aims nearer the edges, inside and out.
+         const inset = [lean(P.inset, 0) * cm, lean(P.inset, 1) * cm], gr = d.balls === 3 ? P.groove : 0;
+         const side = r.chance(0.55) ? away : -away;
+         const x = side * (Z.halfWidth - r.range(inset[0], inset[1]) - gr);
+         const dz = r.range(inset[0], inset[1]) + gr;
+-        return { type: type, x: x, z: low ? Z.bottom + dz : Z.top - dz };
++        return spot(g, { type: type, x: x, z: low ? Z.bottom + dz : Z.top - dz });
+       }
+       // With two strikes he sometimes buries the put-away pitch well off the plate (Session 18, bury and buryOff).
+       const buried = d.strikes === 2 && r.chance(P.bury[d.balls]);
+@@ -143,10 +159,10 @@
+       // often, a wild one less, so hit batters follow walks only as weakly as MLB's do, r 0.10) x insideCount[ahead in the count ? 1 :
+       // 0] (he comes inside mostly when ahead, where a ball seldom becomes a walk).
+       const inside = P.inside ? P.inside * Math.pow(sdr, -(P.insideCommand || 0)) * (P.insideCount ? P.insideCount[d.strikes > d.balls ? 1 : 0] : 1) : 0;
+-      if (!buried && inside > 0 && r.chance(inside)) return { type: type, x: -away * (Z.halfWidth + r.range(P.insideOff[0], P.insideOff[1])), z: r.range(P.insideZ[0], P.insideZ[1]) };
+-      if (low) return { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off };
+-      if (r.chance(0.5)) return { type: type, x: r.range(-0.5, 0.5), z: Z.top + off };
+-      return { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) };
++      if (!buried && inside > 0 && r.chance(inside)) return spot(g, { type: type, x: -away * (Z.halfWidth + r.range(P.insideOff[0], P.insideOff[1])), z: r.range(P.insideZ[0], P.insideZ[1]) });
++      if (low) return spot(g, { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off });
++      if (r.chance(0.5)) return spot(g, { type: type, x: r.range(-0.5, 0.5), z: Z.top + off });
++      return spot(g, { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) });
+     },
+ 
+     // Swing or take: unless he is taking all the way, he swings when the pitch looks to cross inside his line for the count
+diff --git a/js/core/pitch.js b/js/core/pitch.js
+index 380cc40..8beffd4 100644
+--- a/js/core/pitch.js
++++ b/js/core/pitch.js
+@@ -107,7 +107,10 @@
+     // Now and then a wild pitcher badly misses his spot (Session 34): the chance grows with how much wider his scatter is than average.
+     const wild = P.wild && P.wild.share && sd > T().PIT.commandSd ? Math.min(P.wild.max, P.wild.share * Math.pow(sd / T().PIT.commandSd - 1, P.wild.power)) : 0;
+     if (wild > 0 && r.chance(wild)) sd *= P.wild.size;
+-    const x = a.x + r.normal(0, sd), z = a.z + r.normal(0, sd);
++    // R2.3k4c: where this throw leaves the hand and the plate spot's shift that follows from it (place: off while its keys are off).
++    const pl = place(g, w, a.type, r);
++    const x = a.x + pl.x + r.normal(0, sd), z = a.z + pl.z + r.normal(0, sd);
++    const relX = w.p.pit.relX - pl.rx, relZ = w.p.pit.relZ + pl.rz; // his release for this throw (relX is to his arm side)
+     // A change-up with its own speed gap (Session 34) comes in that many mph under his fastball; other pitches at their type's share.
+     const gap = w.p.pit.gaps ? w.p.pit.gaps[a.type] : undefined;
+     // R2.1c: the type's own speed for him (MOVE.speedSd, a fixed offset from his id: the league's slider and curve speeds spread).
+@@ -130,7 +133,7 @@
+     const dev = sc ? Math.hypot(sc.v, sc.h) : null;
+     const read = r.chance(readChance(w, move, dev, a.type));
+     // The approach angles (R2.1d): as thrown, and the type's norm's at this speed and spot (what the hitter expects; dvaa above 0: flatter).
+-    const ap = approach(speed, w.p.pit.ext, w.p.pit.relZ, -mirror * w.p.pit.relX, x, z, br.ivb, -mirror * br.hb);
++    const ap = approach(speed, w.p.pit.ext, relZ, -mirror * relX, x, z, br.ivb, -mirror * br.hb);
+     const nr = normRelease(), nb = T().MOVE.model[a.type] ? T().moveModel(a.type, speed, nr.armAngle, nr.ext) : [0, 0];
+     const an = approach(speed, nr.ext, nr.relZ, -mirror * nr.relX, x, z, nb[0], -mirror * nb[1]);
+     return {
+@@ -145,10 +148,37 @@
+       // Statcast's); dvaa the vaa against his type's norm's at this speed and spot (above 0: flatter).
+       vaa: ap.vaa, haa: mirror * ap.haa, dvaa: ap.vaa - an.vaa,
+       // The release (R2.1b): extension ft, height ft, side ft to the catcher's right (a right-hander's arm side is minus x).
+-      ext: w.p.pit.ext, rz: w.p.pit.relZ, rx: -mirror * w.p.pit.relX
++      ext: w.p.pit.ext, rz: relZ, rx: -mirror * relX
+     };
+   }
+ 
++  // Where a throw leaves the hand, and the plate spot's shift (R2.3k4c, docs/overhaul/phase2-r23.md 6.3 item 3f: k4b's set built,
++  // state.md 287 and 301). Feet; x toward his glove side (mirrored for a left-hander), z up. { x, z } is added to the target before
++  // Command's scatter; { rx, rz } moves his release for this throw only (the approach angles and the release the hitter sees follow).
++  //   (i)   his own release offset for the type: PITCH.relType's mean + relt x its across-pitcher SD x his own z (B3.ratings' place);
++  //   (ii)  this throw's own release draw, PITCH.relThrow (the game's stream);
++  //   (iii) the plate follows the release offset less the type's mean, x PITCH.relc;
++  //   (iv)  the type spot's spread across pitchers, CPU.pitch.spotSd x his own z;
++  //   (v)   a per-game aim drift, CPU.pitch.drift, drawn at his first throw of the type in the game (kept on his game state, live.drift).
++  // Each part is off while its key is off, and draws nothing then.
++  function place(g, w, type, r) {
++    const P = T().PITCH, C = T().CPU.pitch, own = w.p.pit.place ? w.p.pit.place[type] : null, glove = w.throws === 'L' ? -1 : 1;
++    let ox = 0, oz = 0, mx = 0, mz = 0, dx = 0, dz = 0;
++    const R = P.relType && own ? P.relType[type] : null;
++    if (R) { mx = R.dx / 12; mz = R.dz / 12; ox += mx + P.relt * R.sdx / 12 * own.rx; oz += mz + P.relt * R.sdz / 12 * own.rz; }
++    if (P.relThrow) { if (P.relThrow.x) ox += r.normal(0, P.relThrow.x / 12); if (P.relThrow.z) oz += r.normal(0, P.relThrow.z / 12); }
++    const S = C.spotSd && own ? C.spotSd[type] : null;
++    if (S) { dx += glove * S.x * own.sx; dz += S.z * own.sz; }
++    if (C.drift && w.live) {
++      const D = w.live.drift || (w.live.drift = {});
++      let o = D[type];
++      if (!o) o = D[type] = [C.drift.x ? r.normal(0, C.drift.x / 12) : 0, C.drift.z ? r.normal(0, C.drift.z / 12) : 0];
++      dx += glove * o[0]; dz += o[1];
++    }
++    if (P.relc) { dx += glove * P.relc * (ox - mx); dz += P.relc * (oz - mz); }
++    return { x: dx, z: dz, rx: ox, rz: oz };
++  }
++
+   // The approach angles (R2.1d), degrees, at the plate's front: from the release (ext ft, rz up, rx catcher's right), to where the
+   // pitch crosses (x, z), its induced break (ivb up, hx catcher's right, inches) built over PITCH.approach.breakFt feet and gravity
+   // over the flight, at the flight's mean speed (PITCH.avgSpeedShare) and its end speed for the forward part. { vaa, haa }.
+diff --git a/js/core/ratings.js b/js/core/ratings.js
+index 586cfa6..05a85e1 100644
+--- a/js/core/ratings.js
++++ b/js/core/ratings.js
+@@ -169,6 +169,25 @@
+     return out;
+   }
+ 
++  // His own release and plate-spot offsets for a type (R2.3k4c, docs/overhaul/phase2-r23.md 6.3 item 3f (i) and (iv); Claude's default,
++  // as residOf: from his id, so new and old leagues alike, never saved, no random draw from the league's stream): { rx, rz, sx, sz }
++  // independent normal z's, scaled in B3.pitch by B3.tune.PITCH.relType x relt (the release) and CPU.pitch.spotSd (the spot). 0s without an id.
++  // Drawn once per pitcher and type (R2.3k4d, state.md 301's time cost: four id hashes at every ratings build were 5-10 % of a
++  // season): kept in PLACE by id and type, read-only after. A pure function of the id, so the cache never goes stale.
++  const PLACE = new Map(), NOPLACE = Object.freeze({ rx: 0, rz: 0, sx: 0, sz: 0 });
++  function placeOf(player, type) {
++    const id = player.id;
++    if (id === undefined || id === null) return NOPLACE;
++    const key = String(id) + '|' + type;
++    let out = PLACE.get(key);
++    if (!out) {
++      out = {};
++      for (const k of ['rx', 'rz', 'sx', 'sz']) out[k] = rubberZ({ id: String(id) + '|' + type + '|place|' + k }, true);
++      PLACE.set(key, Object.freeze(out));
++    }
++    return out;
++  }
++
+   // His hidden timing (R2.2c, spec 6.1, owner's choice; Claude's default, as residOf: from his id, never saved, not in the overall,
+   // not shown): { l, c } independent normal z's for his early / late lean and his timing consistency (B3.tune.TIMING.lean, cons).
+   // Both 0 without an id.
+@@ -308,11 +327,12 @@
+     // extra drop per type, and the put-away pitch.
+     const pitches = Array.isArray(player.pitches) ? player.pitches : [];
+     if (pitches.length) {
+-      pit.q = {}; pit.resid = {}; pit.shapes = {}; pit.gaps = {}; pit.scat = {};
++      pit.q = {}; pit.resid = {}; pit.shapes = {}; pit.gaps = {}; pit.scat = {}; pit.place = {};
+       const arsenal = player.arsenal || {};
+       for (const type of pitches) {
+         pit.q[type] = masteryQ(type, e.mastery[type]) + spinQ(type, pit.spin);
+         pit.resid[type] = residOf(player, type);
++        pit.place[type] = placeOf(player, type); // R2.3k4c: his own release and spot offsets for the type (B3.pitch's place)
+         pit.scat[type] = T.scatterOf(type, steps('mastery', e.mastery[type])); // R2.1f: Mastery tightens each throw's scatter
+         const shape = has(arsenal, type) && has(arsenal[type], 'shape') ? arsenal[type].shape : 0;
+         if (typeof shape !== 'number' || !(shape >= -1 && shape <= 1)) fail((player.id || 'player') + ' ' + type + ' shape must be from -1 to 1, not ' + shape);
+diff --git a/js/core/tune.js b/js/core/tune.js
+index 660d3d9..3f26b9f 100644
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -95,6 +95,7 @@
+                        // its Mastery and his Spin (0 average; was grades, the movement multiplier)
+     spin: 0,           // R2.1c: Spin as a z, (Spin - 50) / MOVE.spinPoints (his rpm and the Spin part of every pitch's break)
+     resid: null,       // R2.1c: per type, his own draws from his id { v, h, s, spd } (normal z's; derived, never saved); R2.1f: e (his spin efficiency)
++    place: null,       // R2.3k4c: per type, his own release and spot offset z's from his id { rx, rz, sx, sz } (derived, never saved; B3.pitch's place)
+     scat: null,        // R2.1f: per type, Mastery's multiplier on each throw's break scatter (B3.tune.scatterOf; a missing type: no scatter)
+     shapes: null,      // pitch shapes: degrees taken off the launch angle per type (+ ground-ball tilt, - fly-ball tilt)
+     gaps: null,        // speed gaps under his fastball, mph, per type (Session 34: his change-up's); a missing type throws at its
+@@ -366,6 +367,22 @@
+     // drawn once a game when he throws his first pitch, mph added to his fastball and so to every pitch he throws. 0.66 with the
+     // fade's own day-to-day wobble (0.15) makes 0.68. Claude's default.
+     daySd: 0.66,
++    // Where each throw leaves the hand and where it goes (R2.3k4c, docs/overhaul/phase2-r23.md 6.3 item 3f; k4b's set built,
++    // state.md 287; B3.pitch's place). Off while relType, relThrow and relc are null or 0. Inches; x toward his glove side
++    // (mirrored for a left-hander), z up.
++    //   relType  per type, MLB's mean release offset against the same pitcher-season's four-seamer (dx, dz) and its true SD across
++    //            pitchers (sdx, sdz): cache v2 2024-26, the three seasons' mean (tools/lib/audit/r23k4b/out/rel-type.json). A pitcher's
++    //            own offset for a type = the mean + relt x the SD x his own z (B3.ratings, from his id: derived, never saved).
++    //   relt     the across-pitcher SD's share (1 = MLB's measure).
++    //   relThrow each throw's own release draw, SD (MLB's pitch-to-pitch release spread, rx 1.0-1.1, rz 0.64-0.76 in; k4b's 1.2 / 0.8
++    //            with the engine's other spreads).
++    //   relc     the plate spot follows his release offset (his own and this throw's, less the type's mean) by this share: MLB's
++    //            release and plate terms of a pitch-to-pitch gap correlate +0.22 x, +0.19 z (k4b, cache v2 2024-26); set so the
++    //            engine's read the same on seed 1 (state.md 301).
++    relType: null,
++    relt: 0,
++    relThrow: null,
++    relc: 0,
+     contactFt: 3.4,    // the ideal contact point, feet in front of the plate's tip
+     avgSpeedShare: 0.92, // average speed over the flight, as a share of release speed (drag)
+     // R2.1d: the approach angles (B3.pitch.approach; Claude's defaults). The induced break is taken as built over the last breakFt
+@@ -1230,6 +1247,24 @@
+       // Session 37 (step 2.1h item 1): every count +0.008 (was [[0.601, 0.425, 0.254], [0.622, 0.517, 0.343], [0.668, 0.649, 0.492], [0.718, 0.678, 0.676]]), taking back the walks the pitches
+       // inside added (league BB 8.5 -> 8.2-8.3% on generated teams).
+       zone: [[0.609, 0.433, 0.262], [0.630, 0.525, 0.351], [0.676, 0.657, 0.500], [0.726, 0.686, 0.684]],
++      // R2.3k4d (state.md 310; phase2-r23.md 6.3 item 3g): the zone table's two fitted scales by count group, [even or ahead of the
++      // pitcher (balls <= strikes), behind (balls > strikes, so every 3-ball count)], every cell of the group x its scale (at most
++      // 0.98), each fitted so the engine's zone % in that group is MLB 2024's (cache v2, the engine's zone box on plate_x / plate_z;
++      // charter 5.7: one lever per moved target, walks a gate). [1, 1] = off. (k4c's single scale, state.md 301, is replaced.)
++      zoneScale: [1, 1],
++      // Location by type (R2.3k4, 6.3 item 3d; built in R2.3k4c): each type's target moved by { x, z } ft, x toward the pitcher's glove side
++      // (mirrored for a left-hander), z up, in the zone and off the plate alike. MLB's type gap (each type's mean plate spot less the same
++      // pitcher-season's four-seamer, cache v2 2024-26, pitch-weighted) less the engine's own gap without it (k4's residual form,
++      // tools/lib/audit/r23k4/spot-values.js). null = off.
++      typeSpot: null,
++      // The type spot's spread across pitchers (R2.3k4c, 6.3 item 3f (iv)): his own offset per type = spotSd x his own z (from his id),
++      // ft; spotSd = sqrt(MLB's true between-pitcher SD of the type's spot gap^2 - the engine's at k4's point^2) (k4b,
++      // tools/lib/audit/r23k4b/out/spot-spread.json). null = off.
++      spotSd: null,
++      // A per-game aim drift (R2.3k4c, 6.3 item 3f (v)): inches, SD, a fixed offset per pitcher x type for one game (drawn at his first
++      // throw of that type in the game), x glove side. MLB's season spread of the plate spot is wider than its pitch-to-pitch spread
++      // (the aim moves from game to game; k4b 287 (a)). null = off.
++      drift: null,
+       // Targets in the zone added by Aim, by balls and strikes, per step (Attacker +1, Nibbler -1; none with three balls).
+       // Session 16 (was one number per style, all 0): fitted so Attacker and Nibbler sit as far from Balanced, count by count, as
+       // MLB's top and bottom thirds of pitchers by the zone % their walks don't explain (2024-2025, 566 pitcher-seasons with 250+
+@@ -1340,6 +1375,7 @@
+     pit.q = Object.assign({}, pit.q || {});
+     pit.resid = Object.assign({}, pit.resid || {});
+     pit.scat = Object.assign({}, pit.scat || {});
++    pit.place = Object.assign({}, pit.place || {});
+     pit.shapes = Object.assign({}, pit.shapes || {});
+     pit.gaps = Object.assign({}, pit.gaps || {});
+     return {
+diff --git a/tools/tests/ratings.test.js b/tools/tests/ratings.test.js
+index e8f04dd..aa4ca3c 100644
+--- a/tools/tests/ratings.test.js
++++ b/tools/tests/ratings.test.js
+@@ -59,7 +59,9 @@ const LIVE_NOW = (k) => ['R2.0b', 'R2.1b', 'R2.1c', 'R2.3m'].indexOf(CONTRACT[k]
+ // ratings; the placeholder comparisons below leave it out (the contract test steps one player's keys, so it checks relX there).
+ // R2.1c: his own draws per pitch type (pit.resid) come from his id the same way. R2.1f: pit.scat, Mastery's scatter multiplier
+ // per pitch type (B3.tune.scatterOf), exists only for a rated pitcher's arsenal (the placeholder has no pitches to scatter).
+-const BY_ID = ['relX', 'resid', 'scat'];
++// R2.3k4d: pit.place, his own release and spot offsets per type (B3.ratings.placeOf), comes from his id the same way; it's
++// checked on its own below (same id, same values; an id-less player gets zeros).
++const BY_ID = ['relX', 'resid', 'scat', 'place'];
+ // R2.2c: a hitter's hidden timing (bat.timingLean, bat.timingCons) comes from his id too (B3.ratings.timingOf), so it is left out
+ // of the placeholder comparisons and checked on its own below.
+ const BAT_BY_ID = ['timingLean', 'timingCons'];
+@@ -304,6 +306,22 @@ module.exports = function (t) {
+     near(r, 0, 0.06, 'lean x consistency r');
+   });
+ 
++  t.test('the release and spot offsets per type (R2.3k4d): from his id, the same whatever his ratings, drawn once and kept', () => {
++    const B3 = loadCore();
++    const a = B3.ratings.inputs(pitcher()).pit.place, b = B3.ratings.inputs(pitcher({ command: 80, stamina: 30 })).pit.place;
++    for (const t of ['FF', 'SL', 'CH', 'CU']) {
++      assert.deepStrictEqual(Object.keys(a[t]).sort(), ['rx', 'rz', 'sx', 'sz'], t + ' keys');
++      assert.strictEqual(a[t], b[t], t + ' kept: the same object on the second build');
++      for (const k of ['rx', 'rz', 'sx', 'sz']) assert.ok(Number.isFinite(a[t][k]) && a[t][k] !== 0, t + ' ' + k + ' drawn');
++    }
++    assert.notDeepStrictEqual(a.SL, a.CH, 'each type its own draw');
++    assert.notDeepStrictEqual(a.SL, B3.ratings.inputs(pitcher({}, { id: 'Q' })).pit.place.SL, 'each pitcher his own draw');
++    const none = B3.ratings.inputs(pitcher({}, { id: undefined })).pit.place;
++    for (const t of ['FF', 'SL']) assert.deepStrictEqual(Object.assign({}, none[t]), { rx: 0, rz: 0, sx: 0, sz: 0 }, t + ' no id: zeros');
++    // a fresh load draws the same values (a pure function of the id)
++    assert.deepStrictEqual(Object.assign({}, loadCore().ratings.inputs(pitcher()).pit.place.SL), Object.assign({}, a.SL), 'same id, same values');
++  });
++
+   t.test('the steep curve past 75 (85 before the 50 anchor), and the capped combination bonus', () => {
+     const B3 = loadCore();
+     assert.strictEqual(B3.ratings.curve(30), 30);
