@@ -149,7 +149,9 @@
     // R2.3j3b3 (the architect's named lever, phase2-r23.md 6.3 item 1q; j3t's scratch key, state.md 324, made real): seconds of margin
     // the batter-runner wants before stretching to third only (ball.js hit(): the stretch to second keeps BALL.dare). A league setting,
     // not a rating hook (ratings.js reads only RATE.run's keys). At BALL.dare's 0.08 it plays as before.
-    dareBat3: 0.08
+    // Fitted on seeds 1-6 to triples (MLB 0.137 a team-game, cache v2 2024-26): -0.395 (0.140 there). A negative margin: the batter goes
+    // for third on a ball the throw beats by up to about 0.4 s, never thrown out stretching (M1's rule).
+    dareBat3: -0.395
   };
 
   // ---- Ratings to hook inputs (M1 step 1.3; B3.ratings) ----
@@ -930,7 +932,9 @@
     // R2.3j3b2 (the architect's named lever, phase2-r23.md 6.3 item 1l; fitted to the opposite fly balls' 100+ mph share, MLB 8.0 %):
     // the exit speed kept at depthLoss's deepest knot, in place of its mul[0] (C3's 1.2439, kept above for the record; pitch.js).
     // 0.975, was C3's 1.2439: fitted on seeds 4-7 (7.99 % there).
-    depthDeep: 0.975,
+    // R2.3j3b3 (the architect's named lever, 6.3 item 1q): 1.04, was 0.975 (j3b2), refitted on seeds 1-6 to the opposite fly balls'
+    // 100+ mph share (MLB 7.96 %, cache v2 2024-26): 8.21 % there.
+    depthDeep: 1.04,
     depthLA: { at: [-5, 23.51, 27.98, 31.92, 36.58, 71.59], deg: [-21.36, -3.77, 8.69, 9.87, 4.38, -2.46] },
     // swingPath (+1 Lift, -1 Ground-ball), degrees added to his launch angle (real: the 15th and 85th percentiles of
     // hitters' average launch angle sit about 4.5 degrees from the median), degrees of spray toward his pull side
@@ -1058,6 +1062,7 @@
     // R2.3j3b2 (the architect's named lever, phase2-r23.md 6.3 item 1l; fitted in 0-15 to the low power tercile's bloops' hit rate,
     // MLB .669): feet the outfielders play deeper along their own angles than B3.data.FIELD.pos. 15, the range's top: the bloops stay
     // under MLB's there (.633 on seeds 4-7), and deeper lets more drop (j3f: .575 at 0).
+    // R2.3j3b3 (6.3 item 1q, the range 0-15 ft, fix (b)): refitted to the bloops on seeds 1-6, still at the top: .639 there at 15 ft.
     ofDeep: 15,
     bounceOn: 0.72,    // share of the forward speed kept on a bounce (step 1.5, was 0.78: hard grounders reach fielders
                        // as often as Statcast's do)
@@ -1070,7 +1075,8 @@
                        // Savant's own pull shares say; tools/replay.js): hits .318 of them [.317], total bases .499 [.507], the
                        // error by exit speed and launch angle about half what it was
     rolling: 4,        // ft/s of bounce below which the ball rolls (slowing at a steady rate)
-    rollDecel: 9,      // ft/s per second a rolling ball slows (grass)
+    rollDecel: 9.2,    // ft/s per second a rolling ball slows (grass). R2.3j3b3 (the architect's named lever, 6.3 item 1q): 9.2, was 9, fitted on
+                       // seeds 1-6 to doubles (MLB 1.579 a team-game, j3b2's measure on cache v2): 1.575 there
     wallBack: 0.1,     // share of speed a ball keeps bouncing off the wall. R2.3j3b3 (the architect's named setting, 6.3 item 1q; j3t's, state.md 324): 0.1, was 0.2
     maxTime: 12,       // seconds: a guard
     reach: 8.3,        // feet: a fielder can catch a ball this high (with a reach or jump; Session 21: was 8)
@@ -1117,7 +1123,8 @@
                        // seconds added to the batter's start per unit of the ball's mishit loss above mishitMid (B3.ball.mishitOf)
     mishitMid: 0.181,  // ... the mishit loss of MLB's average ground ball in play (2024-2026, mapped at mishitTop), where the start stays batterBox
     mishitTop: 106,    // ... mph: a real ball's exit speed maps to its loss as 1 - ev / mishitTop (the engine's mean top over its balls in play, 105.9)
-    pivot: 0.65,       // R2.3j3b (s2, state.md 257; the architect's named setting): 0.65, was 0.45. Seconds for the pivot man to catch and throw on a double play
+    pivot: 0.63,       // R2.3j3b3 (the architect's named lever, 6.3 item 1q): 0.63, fitted on seeds 1-6 to GIDP (MLB 0.650, j3b2's measure): 0.653.
+                       // R2.3j3b (s2, state.md 257; the architect's named setting): 0.65, was 0.45. Seconds for the pivot man to catch and throw on a double play
     onRun: 0.036,      // R2.3f2 (the architect's named lever, state.md 212; the value Claude's default, fitted): 0.036, was 0.02 (x1.80):
                        // fitted on tools/replay.js's soft grounders (under 90 mph, under 10 degrees; every 2024-2026 ball in
                        // audit-cache-v2, Denver out, each with its batter's side, common random numbers) to MLB's in-park hits
