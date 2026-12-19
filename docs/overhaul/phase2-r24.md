@@ -24,9 +24,61 @@ Dec 19, 2026 (architect session 3; based on docs version 330; Phase 2 branch `cl
 
 **Report** `state.md` **384**, the usual form: "Defaults that shape scope" at the top; what was made; the gates; read and report; tests changed. The completion message says only "report pushed" (`routine.md` 9).
 
-## 2. The contact pass (planned after R2.4t's report; `state.md` 385 on)
+## 2. The contact pass (the 🚩 backlog item; owner's choice, `state.md` 375; widened by the final review, 381)
 
-Not written yet: it plans from R2.4t's fixed ledger (step 7), with the full routine (the plan review, the coupling map, R1, fresh seeds).
+**The goal** (one goal for R2's strike count, 0 strikes so far): the engine's batted balls land, carry and convert like MLB's in the places a player sees them (the spray dots, M4b) and the run ledger names, without the offsetting errors the final review found. Two packets: **c1 measures** (the levers' reach on every contact target, the coupling rows the map lacks), **c2 ships** (written after c1, from its numbers). c1 is not a shipping attempt.
+
+### 2.1 The targets (*measured*: j3m 372, the final review 381; MLB 2024–26 from cache v2)
+
+| id | measure (definition: the script that computes it) | MLB | head (seeds) |
+|---|---|---|---|
+| `gb_dir` | grounders (LA < 10) pull / center / opposite, % of fair balls, ±15° on the batter's side, Savant `hc_x`/`hc_y` against the engine's `sp` (`r23j3m/run.js`, `mlb.js`) | 25.4 / 11.2 / 7.3 | 16.6 / 16.1 / 11.4 (combined engine, j3m) |
+| `gb_ev` | grounders by exit speed, % of fair balls: < 80, 80–95, 95–105, 105+ (same scripts) | 95–105: 17.0 | 95–105: 11.1 |
+| `ifh` | infield hits, % of balls in play at Speed 50 (level) and the slope a ft/s (30 against 70) (`r23j3s/speed.js`) | about 2.6; 0.30–0.34 | 4.30; 0.70 (j3m, combined) |
+| `hr_bb` | HR a team-game off line drives and off fly balls (Statcast `bb_type`), **and** HR by launch angle band (< 20, 20–25, 25–30, 30–35, 35+), label-free, because the two sides label `bb_type` differently (plan review item 2) | LD 0.095 | LD 0.285 (381) |
+| `hardfb_pull` | 95+ mph fly balls (LA 25–50) pulled, % (`r23j3b2/measure.js`, `hardFBPull`) | 36.8–38.6 | 45.7 |
+| `opp_fb_hr` | opposite-field fly balls' HR % (same script) | 4.9–5.4 | 6.8 |
+| `weakfb_hit`, `bloop_hit` | the low power tercile's weak fly balls (25–50°, < 80 mph) and bloops (60–80 mph, 15–35°) hit rate (same script) | .316–.327; .666–.673 | .264; .642 |
+| ledger | GB 1B, LD HR, FB HR, LD out rate parts; the label-free conversion groups (soft and hard grounders, liners, hard fly balls) (`runledger.js`, **on R2.4t's fixed exporter**) | 0 by construction | +0.27, +0.26, −0.27, +0.12 (381, before the fix; R2.4t restates them) |
+
+**Watched, not targets** (each will be named in c2 as gated with a lever, held, or expected to stay put: R6): runs, HR, AVG, OBP, SLG, BABIP, doubles, triples, K %, BB %, GIDP (grounders' direction moves double plays), errors and ROE (grounders' share and hardness move them), the earned share, mean LA, pop-ups, `wallBack`'s rows (below).
+
+### 2.2 c1: the contact levers measured (Opus medium, cloud; tools only, ships nothing; report assigned at dispatch)
+
+**Starts after R2.4t merges** (its ledger runs need the fixed exporter). **Seeds** (charter 5.13; Claude's default, 383): the sweep on **73, 74, 75**; c2's fit may reuse them; **79–84** are reserved for c2's noise check and **85–90** for its judge; nothing here reads 79–90. Check `state.md` and `tools/lib/audit/` for any use of 73–90 first.
+
+**Step 0 (before any sweep number):** write `tools/lib/audit/r24c1/fork.md`: the lever list with each lever's range, the measures by id (2.1), the noise estimate's method, and the fork below. Commit it.
+
+**Step 1, MLB:** every 2.1 measure by season (2024, 2025, 2026) and pooled, from cache v2 (`runbook.md`; hashes verified). The band of each target is MLB's three-season range, widened to the pooled value ± its bootstrap SE where the range is narrower (Claude's default).
+
+**Step 2, the head:** every 2.1 measure and every watched number on seeds 73–75 (three one-season engine caches, `seasontest.js` on the same seeds, `speed.js` for `ifh`, one pooled ledger `73:3`), with the seed spread.
+
+**Step 3, the sweep:** each lever below set alone to two values (its low and high bound, both stated with a reason in `fork.md` before the run), the rest at the head; every measure read as in step 2. **The levers** (each with why it's on the list; every causal claim a *hypothesis* unless a report is named):
+- `SWING.attack` (*measured*, j3m: 72 % of j3b3's added infield-hit level, grows the 70–90 band);
+- the depth link's spray, `SWING.depthPull` (scaled as a whole) and `SWING.sprayLA` (*measured*, j3m: two thirds of the Speed slope; *hypothesis*: it sends grounders opposite);
+- `SWING.sprayTop` (*hypothesis*: topped balls pulled, so grounders' pull without the fly balls') and `SWING.pullAt0` (*hypothesis*: both pulls together, the contrast arm);
+- TYPE `reach` (all types scaled together) (*measured*, j3m: 49 % of the infield-hit level);
+- `SWING.depthLoss` with `depthDeep` (*measured*, j3m: the 70–90 band −2.28) and `SWING.depthLA`;
+- `SWING.launchCurveUnder` (*measured*, j3m: −0.41 band; pop-ups, j3c);
+- the flight's carry for low-angle balls (*hypothesis* for the LD HR / FB HR swap: liners carry too far, or the hard ones come off too low): the backspin's lift (`BALL` spin / lift keys that scale carry by launch angle; c1 names the keys from `ball.js` 77–121 and `pitch.js` 471) and `BALL.dragPow`;
+- the infield's own fielding of grounders (*hypothesis*: the head's infield-hit level was already 1.35× before j3b3, `state.md` 360, so part of it is the fielders, not the balls): the one or two keys that set an infielder's first step or throw on a grounder (c1 names them from `ball.js`);
+- `BALL.wallBack` (shipped at 0.1, a value chosen after j3t's data: the final review's "lever laundering"): what it moves (doubles, triples, HR off the wall, the ledger's FB 2B), so c2 can fit it to a named target or keep it with a written reason.
+Two **pair arms** after the singles, chosen by a rule written in `fork.md` before the singles are read (the two levers with the largest effect on the two most-missed targets that pull in different directions). **Per arm:** three seasons (73–75) and `speed.js` at the game count `fork.md` sets (j3m's SEs as the guide); paired differences (common random numbers), SE from the three seeds.
+
+**Step 4, the coupling rows:** append every arm to `tools/lib/audit/coupling/coupling.json` with `append.js` (new gated-number ids for 2.1's measures, the definitions above), on the head 709832db; re-render `coupling.md`.
+
+**Step 5, the reach table and the fork:** for every target, the per-unit effect of each lever (± SE), and a least-squares solve of the linear model for the point that brings every target to its band's centre with the watched numbers held (runs, HR, K %, BB %, doubles, triples, GIDP inside their bands), within the levers' bounds; then **one confirm arm** at that point on 73–75 (how far the built point lands from the linear prediction). **The fork (pre-set):**
+- **(i) all reachable:** every target inside its band at the confirm arm, each with one lever named for it (5.7): c2 ships that lever set, judged fresh.
+- **(ii) part reachable:** the confirm arm lands some targets and not others, or a target's best lever is out of bounds: c2 builds the reachable part; each unreachable target is a named limit (what would reach it: a mechanism, named, not built), logged in the backlog.
+- **(iii) not additive:** the confirm arm misses the linear prediction by more than 2 SE on two or more targets: c2's plan is written from the arms, with fewer levers, and the architect says why.
+**Read and report (not gated):** grounders' and fly balls' direction by exit speed (5 mph) for MLB and the head; the HR rate by launch angle × exit speed cell for both (where the engine's HRs come from); what each lever does to the time a season takes.
+
+**Gates (all must hold):** `js/` and `tune.js` unchanged at the end (arms set in the sandbox, as j3m's `arms.js`); `test.js` all tests passed; `gametest.js 1000 7` checksum 709832db; `fork.md` committed before the first sweep number (its commit before the first `out/` commit).
+
+**Files:** `tools/lib/audit/r24c1/` (`fork.md`, the arm runner, the measure, `out/`); `coupling.json` and `coupling.md`. Report in `state.md` in the usual form; the completion message "report pushed".
+
+### 2.3 c2 (written after c1's report)
+A shipping packet from c1's fork, with the full routine: the plan review (5.10), the coupling rows, the reach check from c1, R1, predictions, the noise check on 79–84, the judge on 85–90 (R5: level parts on the six-seed mean), the ledger on the fixed exporter. It counts as strike 1 of the contact goal.
 
 ## 3. R2.4 (planned after the contact pass)
 

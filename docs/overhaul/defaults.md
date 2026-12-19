@@ -301,3 +301,6 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | S | R2.4t: the league line's and ledger's drift bands widened at this re-pin, each kind to its own 1 % on the reshuffle (seeds 64–69), the smallest multiplier, never narrower | a later packet | state 383 | |
 | Dec 19 | S | Seeds 64–69 become noise seeds (R2.4t's reshuffle) and aren't judged on again; new packets' seeds from 73 on (64–72 read by the final review) | fresh seeds for the reshuffle (73–78) | state 383 | |
 | Dec 19 | C | R2.4t on Sonnet, no second reader (a tooling packet: 378's default kept); branches `claude/r24*`, the watcher's `PAT` | Opus; a reader | state 383 | |
+| Dec 19 | S | The contact pass as measure-then-ship: c1 (levers' reach, the coupling rows) then c2 (ship) | a shipping packet with a hand-worked reach check | state 385 | |
+| Dec 19 | S | c1's levers: attack, depthPull, sprayLA, sprayTop, pullAt0, reach, depthLoss + depthDeep, depthLA, launchCurveUnder, the low-angle carry, an infield fielding key, wallBack; two pair arms by a pre-set rule; one confirm arm | the j3m parts only | phase2-r24 2.2 | |
+| Dec 19 | C | c1 on Opus medium; bands MLB's 2024–26 range (widened to pooled ± bootstrap SE where narrower); seeds sweep 73–75, noise 79–84, judge 85–90 | Sonnet; pooled ± 2 SE | state 385 | |
