@@ -1,0 +1,1 @@
+ladders s58 on the fixed exporter vs kit: every value equal but .meta.seconds (492 vs 443); driftcheck --partial: 0 moved

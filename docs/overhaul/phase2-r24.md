@@ -75,7 +75,7 @@ Two **pair arms** after the singles, chosen by a rule written in `fork.md` befor
 
 **Gates (all must hold):** `js/` and `tune.js` unchanged at the end (arms set in the sandbox, as j3m's `arms.js`); `test.js` all tests passed; `gametest.js 1000 7` checksum 709832db; `fork.md` committed before the first sweep number (its commit before the first `out/` commit).
 
-**Files:** `tools/lib/audit/r24c1/` (`fork.md`, the arm runner, the measure, `out/`); `coupling.json` and `coupling.md`. Report in `state.md` in the usual form; the completion message "report pushed".
+**Files:** `tools/lib/audit/r24c1/` (`fork.md`, the arm runner, the measure, `out/`); `coupling.json` and `coupling.md`. Report in `state.md` **394** in the usual form; the completion message "report pushed".
 
 ### 2.2a c1's fixes from the second reader (`docs/overhaul/reviews/c1-reader.md`, `state.md` 386, answered in 389; these override 2.1–2.2 where they differ)
 **Measures**

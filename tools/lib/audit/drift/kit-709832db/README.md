@@ -9,13 +9,15 @@
 | `bat-s58..s63.json/.txt` | batter ladders, `--links=both`, two seasons from each seed | `batladder.js --links=both --seed=S --json` |
 | `pitch-s58..s63.json/.txt` | pitch ladders, one season | `pitchladder.js --seed=S --json` |
 | `season-s58..s63.json/.txt` | six seasons, the league line | `seasontest.js --seed=S --json` |
-| `ledger-s58-n3.json/.txt` | the run ledger on an engine cache of three seasons (seeds 58, 59, 60) against cache v2: the **pooled ref** | `r23i/ledgers.sh` job `58:3` |
-| `ledger-s58..s63-n1.json/.txt` | the ledger, one season a seed (the ledger base's spread) | `ledgers.sh` jobs `S:1` |
+| `ledger-s58-n3.json/.txt` | the run ledger on an engine cache of three seasons (seeds 58, 59, 60) against cache v2: the **pooled ref**. **Re-made in R2.4t (`state.md` 384) on the fixed exporter** (it replays wp/pb/bk/poe/sbe: the score columns now read 4.472 against transitions 4.529; the running row 0.138 against MLB's 0.123) | `r23i/ledgers.sh` job `58:3` |
+| `ledger-s58..s63-n1.json/.txt` | the ledger, one season a seed (the ledger base's spread); re-made in R2.4t | `ledgers.sh` jobs `S:1` |
+| `ledger-pre-fix/` | x2's ledgers from the old exporter (history; the between-pitch runs were missing) | `ledgers.sh`, R2.3x2 |
+| `reshuffle/` | R2.4t's two reshuffle runs on seeds 64–66 and 67–69 (ladders on 64 and 67, six seasons, ledgers `64:3`, `67:3`; `run-*.json`) and `reshuffle.txt` (the tables) | `driftcheck.js make` / `reshuffle` |
 | `league/` | per seed: `mS.json` (`r23r6/measure.js`: errors, earned share, SB), `bS.json` (`r23j3b2/measure.js`: GIDP, doubles, triples, K %); `mlb.json` MLB's on cache v2 by year | `r23x2/league.sh` |
 | `league-summary.md/.json` | the six seeds' league line against MLB and seeds 1–3 | `r23x2/summary.js` |
 | `seeds1-3/` | the head on the old base's seeds (ladders seed 1, seasons 1–3, ledger 1:3) and its drift check against `base-r23.json` (`drift-vs-r23.txt/.json`) | `r23x2/head13.sh` |
 
-The base itself is `../base-r24.json`: ladders on all six seeds (reference seed **58**, band 4.7 × the range: the 7 × of base-r23's three seeds, scaled by the expected range of six samples against three, 2.53 / 1.69), the league line on all six (band 3.5 × SD × sqrt(2/3), the mean of **run seeds 58, 59, 60** compared), the ledger one season a seed (band 4 × SD × sqrt(2/3)), floors as base-r23's (4 %, 0.001). `driftcheck.js` of the kit's own reference run against it reads 0 moves (the self-check).
+The ladders and the league line here are unchanged by R2.4t (the fixed exporter gave the same ladder values on seed 58). The base itself is `../base-r24.json`: ladders on all six seeds (reference seed **58**, band 4.7 × the range: the 7 × of base-r23's three seeds, scaled by the expected range of six samples against three, 2.53 / 1.69), the league line on all six (band 3.5 × SD × sqrt(2/3), the mean of **run seeds 58, 59, 60** compared), the ledger one season a seed (band **7** × SD × sqrt(2/3) since R2.4t, was 4), floors as base-r23's (4 %, 0.001). `driftcheck.js` of the kit's own reference run against it reads 0 moves (the self-check).
 
 ## How a packet reuses it
 - **The before:** read these files instead of re-running the engine. A packet that only needs "the head's value" takes it from `season-sN.json` (`.line`), the ladders' JSON or `league/`. Nothing here depends on the packet's branch; stale the moment `js/` changes play (a new checksum from `gametest.js 1000 7`): then the architect (or a packet like x2) makes a new kit.
