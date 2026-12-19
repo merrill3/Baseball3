@@ -211,3 +211,6 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | C | A one-page "rules changed" note at every hand-off | none | routine.md 9, state 348 | |
 | Dec 19 | C | A packet's completion message says only "report pushed"; step 0 committed before the build | verdicts in the message | phase2-r23 2, routine.md 9 | |
 | Dec 19 | C | The extra-inning rate read beside r6 and in L1 | not read | routine.md 9 | |
+| Dec 19 | — | j3b3's exit if triples are the only miss: ship with the shortfall logged: **owner's choice** | close the goal | state 349 | owner's choice |
+| Dec 19 | — | The busiest reliever's target MLB's 84–96 confirmed: **owner's choice** | revert to 60–80 | state 349 | owner's choice |
+| Dec 19 | — | A bullpen-roles measuring packet in R2.3 now (siding with the independent review over the architect): **owner's choice** | after R2.3 | state 349 | owner's choice |
