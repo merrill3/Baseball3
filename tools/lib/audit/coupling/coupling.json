@@ -1,8 +1,8 @@
 {
  "version": 1,
  "built_on": {
-  "head": "78249b2",
-  "checksum": "5792572f"
+  "head": "607a243",
+  "checksum": "709832db"
  },
  "how_to_read": "levers[id].entries are rows; a row is one gated number moved by one lever change on one head. delta = after - before; per_unit only for one numeric key moved alone. stale = js/ at the row's head differs from built_on.head (or the checksum differs when the head is gone). See compile.js and schema.js for the method; append.js adds rows.",
  "heads": {
