@@ -4793,5 +4793,88 @@ Readings (Claude's defaults, in `judge.js`'s header, written before step 0 ran):
 - **The owner's prediction ("yes, they pull them closer, and rely on fastballs more"): right on both.** The fastball lean was already in the engine (`manager.js`'s behind weight); the aim shape wasn't.
 - **k4f written** (`phase2-r23.md` 6.3 item 3j; report 326; Opus medium in Duet): k4e's build plus `typeSpot` × MLB's measured count factor per type (set, not fitted), the zone scales and count spreads refit, and a new lever, `spotSd`'s scale fitted to MLB's between-pitcher gap (charter 5.7: the gap was the one target with no lever in k4e). Claude's defaults (S): per-type count factors where k4m's tables have them (option not taken: the pooled four); `spotSd` as the between-gap lever rather than the release link (option not taken: a lower `relc`, which would leave MLB's measured link).
 
+## 326. R2.3k4f: location by type, fifth run: the type gaps shaped by count (Dec 19, 2026; branch `claude/r23k4f-location` from `claude/optimistic-rubin-5osy34` at `246020a`; a Duet thread session, Opus medium; `phase2-r23.md` 6.3 item 3j; ruling 325)
+### Defaults that shape scope
+| Tier | Default | Option not taken |
+|---|---|---|
+| S | **The stop taken as the packet writes it:** with every behind cell at the 0.98 cap and the behind spread at MLB's, the behind group's zone % reaches 51.7 (`spotSd` scale 1) or 54.3 (scale 0) against MLB's 57.28, so the fit stopped there: no seeds 1–3, no after ladders, no closest point judged | fit the rest and judge a closest point anyway |
+| S | Nothing passed, so nothing in `js/`: the build (k4e's patch plus `CPU.pitch.typeSpotCount`) is kept as `tools/lib/audit/r23k4f/build.patch`; every key off plays as the head (`gametest 1000 7` checksum 405e6d40) | ship the build with every key off |
+| S | The count factor multiplies k4's residual `typeSpot` offset (the packet's words: "each type's `typeSpot` offset × a count factor"), x and z alike | scale MLB's whole type gap (the raw offset), or z only |
+| C | Count factors per type = the type's gap in the group ÷ its even-and-ahead gap, each the 2024–26 mean of k4m's raw distances (`out/count-factors.json`; the pooled four reproduce 0.561 / 1.129 / 0.801 / 0.529) | the mean of per-year ratios; the noise-corrected distances |
+| C | The noise check's centre: per-seed parts (matched, runs) pooled over positions (the seeds 4–9 mean); each rolled ledger part on its own six-set mean | a centre per position in the triple |
+| C | `spotSd`'s scale as one multiplier on both axes, applied in the tweak (no new engine key; a shipped value would be written into `spotSd` itself) | a new tune key; a scale per axis |
+| C | The seeds 4–9 runs are k4d's (`js/` identical from `a32c233`); the fit probes start from k4e's q2 levers with the count factors added | re-run seeds 4–9 (same numbers); start from the levers at 1 |
+### Decided while you were away
+- Nothing. The stop is the packet's own written rule.
+### The rule after the noise check (step 0; written and committed before the fit)
+k4e's rule (3h), unchanged, judged by `tools/lib/audit/r23k4f/judge.js` (k4e's parts and readings; the header lists them). The noise check: the unchanged head on seeds 4–9 as six seed sets (the cyclic triples (4,5,6) … (9,4,5), each read as seeds 1–3), **every part re-centred on the six sets' own mean** (charter 5.6 "Spread, not the start's level", 323): per-seed values (matched, runs) against the seeds 4–9 mean, gap and between against their six-set mean (relative half-widths kept), zone, BB and chase set-means against their six-set mean, each rolled ledger part against its six-set mean. HR and `class.FB_HR` stay drift (308), against the before on seeds 1–3, outside the factor.
+- **The seeds 4–9 runs are k4d's** (`tools/lib/audit/r23k4d/out/noise/`, made on `a32c233`), as k4e used: `js/` is identical from `a32c233` to this branch's start (`git diff a32c233 246020a -- js` is empty). The fresh before made here (`out/runs/before-*`) matches k4e's before exactly (seasons 1–3, engine seeds 1–2, the ledger).
+- **Result: F = 1.00, no widening.** Largest need by part: runs 0.57, between 0.44, zone 0.41, ledger 0.38, BB 0.35, matched 0.22, gap 0.19, chase 0.11 (`out/noise.json`). Re-centring takes the old ×1.01 (k4e's, from the LD rate against the before) down to no factor.
+| part | the rule (F = 1) |
+|---|---|
+| H3 matched share, seed 1 and seed 2 | 19.9 ± 1.5 % (18.4–21.4) |
+| pair-gap SD, seed 1 (x / z) | MLB's 5.626 / 5.970 ± 3 % (5.46–5.79 / 5.79–6.15) |
+| the gap's between-pitcher part, seed 1 (x / z) | MLB's 2.058 / 2.067 ± 10 % (1.85–2.26 / 1.86–2.27) |
+| league zone % (the engine's zone), mean of seeds 1–2 | the before's 49.45 ± 0.3 |
+| BB %, mean of seeds 1–3 | the before's 8.90 ± 0.38 |
+| chase %, mean of seeds 1–2 | the before's 28.63 ± 2.24 |
+| runs, each of seeds 1–3 | 4.3–4.6 |
+| ledger: any rolled part but strikeouts and walks + HBP (FB read without FB HR) | 0.05 against the before |
+| season's time, seed 1 (alone runs) | the before's + 3 % |
+| HR (drift) | mean of seeds 1–3 within 0.1034 of the before's mean (1.162) |
+| `class.FB_HR` (drift) | rate / context / advance within the guard's ledger band and its 0.05 cap |
+| the stop | if the behind group can't reach MLB's attack-zone % (57.28) with its spread at MLB's under the 0.98 cell cap, stop and report |
+### Result: the behind group still hits the cell cap; the fit stops, nothing ships in `js/`
+**The count factors** (`out/count-factors.json`; [0-0, even, ahead, behind], MLB's gap in the group ÷ its even-and-ahead gap, 2024–26):
+| type | 0-0 | even | ahead | behind |
+|---|---|---|---|---|
+| SI | 0.695 | 1.109 | 0.839 | 0.613 |
+| FC | 0.633 | 1.151 | 0.796 | 0.537 |
+| SL | 0.546 | 1.137 | 0.788 | 0.513 |
+| ST | 0.501 | 1.134 | 0.778 | 0.494 |
+| CU | 0.476 | 1.138 | 0.776 | 0.478 |
+| CH | 0.573 | 1.116 | 0.823 | 0.544 |
+| FS | 0.565 | 1.113 | 0.822 | 0.580 |
+| pooled (check) | 0.561 | 1.129 | 0.801 | 0.529 |
+**The fit** (seed 1; `out/fit/`, settings in `out/fit/fit-settings.txt`; every probe: k4e's set, `relc` 1.35, the count factors on). Spread = the pooled within-pitcher plate-spot SD over MLB 2024's per group (9.42 / 9.47 / 9.96 / 8.90 in); zone % on the engine's zone against MLB 2024's attack zone:
+| point | `za` / `zb` | `countSd` 0-0 / even / ahead / behind | `spotSd` scale | spread ratio 0-0 / even / ahead / behind | zone % even-ahead [46.92] | zone % behind [57.28] | between x / z [2.06 / 2.07] | matched |
+|---|---|---|---|---|---|---|---|---|
+| before (head) | – | – | – | 0.967 / 1.032 / 1.115 / 1.009 | 46.67 | 57.16 | 1.27 / 1.54 | 16.58 |
+| k4e's q2 (no count factors) | 1.7 / cap | 1.33 / 1.16 / 0.79 / 1.25 | 1 | 0.998 / 0.961 / 0.965 / 1.022 | 45.58 | 46.97 | 2.76 / 2.71 | 17.37 |
+| d | 1 / 1 | 1 | 1 | 1.033 / 1.087 / 1.155 / 1.087 | 37.90 | 45.97 | 2.79 / 2.77 | 14.90 |
+| a | 1.7 / cap | 1.33 / 1.16 / 0.79 / 1.25 | 1 | 0.993 / 0.957 / 0.962 / 1.020 | 47.30 | 50.39 | 2.81 / 2.73 | 16.76 |
+| e | 1.7 / cap | … / 1.21 | 1 | 0.992 / 0.961 / 0.966 / **0.997** | 46.97 | **51.70** | 2.79 / 2.69 | 16.97 |
+| g | 1.7 / cap | … / 1.10 | 1 | 0.991 / 0.960 / 0.963 / 0.940 | 47.31 | 54.77 | 2.79 / 2.75 | 17.05 |
+| c | 1.7 / cap | … / 1.00 | 1 | 0.989 / 0.958 / 0.964 / 0.890 | 47.02 | 57.29 | 2.78 / 2.71 | 17.42 |
+| b | 1.7 / cap | … / 1.25 | 0 | 0.992 / 0.959 / 0.968 / 1.021 | 48.16 | 52.50 | 2.61 / 2.36 | 17.22 |
+| f | 1.7 / cap | … / 1.21 | 0 | 0.988 / 0.957 / 0.963 / **0.993** | 48.38 | **54.28** | 2.65 / 2.33 | 17.22 |
+("cap" = `zb` 3: every behind cell at 0.98, as k4e found from `zb` 1.56 up. "…" = 0-0 / even / ahead as in a.)
+- **The stop:** at MLB's behind spread (0.99–1.00×) with every behind cell capped, the behind zone % is **51.7** with the spot offsets at their full spread and **54.3** with them off altogether, against **57.28**: 5.6 and 3.0 points short. The count factors moved it about **+4.7 points** from k4e's (47.0 at q2), but 57.28 is reached only at a behind spread of **0.89×** MLB's (point c; k4e needed 0.77×). The cap isn't raised here.
+- **The even-or-ahead group fits** (e: 46.97 against 46.92, with its three spreads at 0.96–0.99×).
+- **The between-pitcher part can't reach MLB's on `spotSd` alone:** with the spot offsets off entirely (scale 0) it reads **2.61–2.65 / 2.33–2.36**, 27–29 % over MLB's on x and 13–14 % on z (the rule's ± 10 %). The rest is the release link at `relc` 1.35 (k4m (d): 0.95 of the x excess). So even with the cap lifted, `spotSd`'s scale couldn't meet its target; that's a second miss of the same kind as k4e's.
+**The type gaps and the matched share by count at point e** (k4m's `engine.js` and measures on the build, seed 1; `out/k4m/e-s1.json`):
+| | 0-0 | even | ahead | behind | ea | shrink vs ea |
+|---|---|---|---|---|---|---|
+| type gap, in: MLB 2024–26 | 8.24 | 16.59 | 11.77 | 7.77 | 14.70 | 0.47 |
+| the head (k4m) | 5.37 | 5.80 | 5.98 | 5.14 | 5.75 | 0.11 |
+| k4e's q2 (k4m) | 10.44 | 11.58 | 11.07 | 10.50 | 11.33 | 0.07 |
+| **e** | **8.31** | **10.38** | **11.72** | **8.09** | **10.80** | **0.25** |
+| matched share, %: MLB 2024 formH3 | – | 21.36 | 20.83 | 17.69 | 19.94 (all) | |
+| the head s1 | – | 17.35 | 16.16 | 16.00 | 16.58 | |
+| **e** | – | **18.27** | **17.62** | **15.28** | **16.97** | |
+- The build now carries a count shape (0-0, ahead and behind sit on MLB's within 0.3 in), **except even counts: 10.4 against MLB's 16.6**. The factor scales k4's *residual* offset, so a type whose engine gap is flat (the head's 5.8 in at even) can't reach MLB's even gap with a factor of 1.11–1.15 on the residual alone; a factor on MLB's whole gap would. That's the "Defaults" row on the residual form, for the architect.
+- By type at e (in, 0-0 / even / ahead / behind): SI 6.86 / 7.72 / 7.87 / 6.51, FC 6.37 / 6.80 / 8.16 / 5.97, SL 8.69 / 11.08 / 13.06 / 8.56, CU 8.84 / 11.52 / 12.41 / 8.46, CH 9.50 / 12.50 / 13.86 / 9.28, FS 9.80 / 13.07 / 13.85 / 9.97 (MLB: tables.md (a) by type).
+- The matched share stays short in every group (16.97 against 19.9); the build's behind pairs fall to 15.3 (the head 16.0).
+**Gates** (`js/` untouched: the branch's `js/` is `246020a`'s): with `build.patch` applied, `node tools/test.js` all 305 passed; every key off, `gametest.js 1000 7` all checks passed, checksum **405e6d40** (the head's). The before (fresh, matching k4e's): batladder 72 pass / 30 miss / 5 not built, pitchladder as k4e's before. No after, no season times (nothing was judged). The browser checks are the architect's (Duet has no browser). **Tests changed:** none beyond k4e's kept patch (its offsets test, as in 315). **Moved:** nothing.
+**Tools:** `tools/lib/audit/r23k4f/` (`countfactors.js`, `tweak.js` (B3_K4F, over k4e's tweak), `judge.js` (k4e's rule, the noise check re-centred), `fitrun.sh`, `show.sh`, `build.patch`; outputs in `out/`: `count-factors.json`, `noise.json`, `runs/` (the before), `fit/`, `k4m/`).
+**Hand-off (for the architect):**
+- **Nothing to merge in `js/`.** `build.patch` is k4e's build plus `CPU.pitch.typeSpotCount` (per type, in `manager.js`'s `spot()`; null = off).
+- **Suggestions, my pick first:** (1) **close k4 here**, by 319's else-branch in spirit: the head's location stays (it already sits on MLB's attack zone and spread), the matched-share shortfall (3.3 points, mostly even and ahead counts) is logged for the pitch-location pass, and **k2 runs on the head**. Five runs have left two misses the packet's levers can't reach: the behind cap (3–6 points) and the between part (the release link). (2) If k4 goes on: a ruling on two things together, the cap (or letting behind targets drop the type's off-zone offset) and a lower `relc` for the between part (it leaves MLB's measured link, 325's option not taken). (3) The factor on MLB's whole gap instead of the residual, which would lift the even-count gap (10.4 against 16.6) and with it the matched share where the shortfall sits; it adds behind misses only through the factor 0.53, so the cap question stays.
+
 ## 328. b1 written (Dec 19, 2026; architect session 2; the owner asked for a Duet packet beside r5 and k4f)
 - **b1, the bullpen's workload, measured** (`phase2-r23.md` 6.3 item 1o; report 327; Opus medium in Duet; tools only). By 289's rule (a packet if the busiest reliever is still off after j3b): it is, at 71–92 innings [60–80]. It measures MLB's reliever usage by rank, rest and role against the head's, finds what the engine's busiest relievers do that MLB's don't, and sweeps the bullpen rules alone. Independent of the physics packets (manager code only). Claude's defaults (S): measure before a lever (option not taken: cap the busiest reliever's innings directly, a level fix); the starters' innings and pitches held as a gate in the named set.
+
+## 329. The architect's review of k4f; k4 closed; k2 written (Dec 19, 2026; architect session 2; merged `claude/r23k4f-location` @ feea03e, tools and the build patch only)
+- **k4f accepted; nothing ships** (report 326). It stopped at its written stop: with MLB's count factors the behind zone % rose about 4.7 points but reaches 51.7–54.3 [57.28]; MLB's 57.28 needs a behind spread of 0.89× MLB's, against MLB's own measured 1.0. `spotSd` can't meet the between-pitcher gap (at 0 it reads 2.61 / 2.34 [2.06 / 2.07]); the release link is the rest. Noise check ×1.00 once re-centred (323 working as meant).
+- **Ruling (Claude's default, S, flagged at the top of the report): k4 is closed, the packet's pick (1).** Five runs found the same structural limit: with MLB's measured spreads, links and aims built in, the engine's zone model can't reach MLB's behind-count zone % under its cell cap. The other picks change a measured input to fit (a lower `relc`, against MLB's link; a narrower behind spread, against MLB's spread) or raise the cap: each is fitting to the gate, against tie-breaker 1. **The head's location stays** (it already matches MLB's attack zone and spread by count); **the pairing shortfall** (matched share 16.6 % against 19.9) and the missing count shape in the type gaps are logged for the pitch-location pass, with k4b–k4f's builds kept as patches. Option not taken: a sixth run on the cap or `relc`. **How to reverse:** apply `tools/lib/audit/r23k4f/build.patch` and rule on the cap.
+- **k2 written** (`phase2-r23.md` 6.3 item 3k; report 330; Opus medium in Duet): the tunnel term on both sides (`tunnelHit`, `tunnelMiss`, one lever per MLB residual) and Game Calling in its asymmetric form against the league's average sequencing (owner's choices 273, 274), on the head's locations. r3's `WP.scale` isn't refit here (k4 changed no locations).

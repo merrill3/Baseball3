@@ -1,0 +1,7 @@
+c s1 set=1,relc=1.35,cf=1,za=1.7,zb=3,m0=1.33,me=1.16,ma=0.79,mb=1.0,ss=1
+b s1 set=1,relc=1.35,cf=1,za=1.7,zb=3,m0=1.33,me=1.16,ma=0.79,mb=1.25,ss=0
+a s1 set=1,relc=1.35,cf=1,za=1.7,zb=3,m0=1.33,me=1.16,ma=0.79,mb=1.25,ss=1
+d s1 set=1,relc=1.35,cf=1,za=1,zb=1,ss=1
+f s1 set=1,relc=1.35,cf=1,za=1.7,zb=3,m0=1.33,me=1.16,ma=0.79,mb=1.21,ss=0
+g s1 set=1,relc=1.35,cf=1,za=1.7,zb=3,m0=1.33,me=1.16,ma=0.79,mb=1.1,ss=1
+e s1 set=1,relc=1.35,cf=1,za=1.7,zb=3,m0=1.33,me=1.16,ma=0.79,mb=1.21,ss=1
