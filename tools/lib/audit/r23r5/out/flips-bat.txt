@@ -1,0 +1,17 @@
+G-SQ residual: miss -> pass  (squared-up's residual after bat speed, zone contact, vwe_sd, timing_sd and depth (B2's model on the engine's columns), split-half SB, mean of seasons)
+    MLB 0.509 [0.397, 0.603]
+    before 0.374 [0.092, 0.578]
+    after  0.43 [0.21, 0.587]
+G-SQ worth: miss -> pass  (+-1 SD of that residual in runs per 600 PA (engine: the same season; MLB: the next))
+    MLB 2.267 [0.291, 4.395]
+    before 5.446
+    after  3.266
+R2.2s r.zc_sq: miss -> pass  (r of zone contact with squared-up (Savant's way), raw)
+    MLB 0.47
+    before 0.586
+    after  0.526
+L1.raw_power.speedCost.whiff (links off): pass -> miss  (speedCost, links off: whiff % (per mph of mean bat speed))
+    MLB 1.369 [1.183, 1.566]
+    before 1.189 [1.011, 1.357]
+    after  1.161 [0.98, 1.336]
+4 flips of 120 rows

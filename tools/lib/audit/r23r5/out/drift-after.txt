@@ -1,0 +1,44 @@
+Drift check against the base (R2.3g's review (state.md 227): claude/optimistic-rubin-5osy34 at faa0f6b (engine as R2.3d2 + g's roster fix; checksum 893d326b); ladders seeds 1-3, the league line seeds 1-9; season times on the architect's container, one job at a time; the run ledger (R2.3i, state.md 243): runledger.js on one engine season a seed, seeds 1-9, against audit-cache-v2 (2024-2026), the base value the pooled seeds 1-3 ledger, at 223b557 (engine as faa0f6b))
+  run ledger on seasons 1, 2, 3, 4, 5, 6, 7, 8, 9 (one a seed): band = 4 x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds 1, 2, 3 compared; a value the same on every season: max(4% of the base, 0.001); any part moving more than 0.05 runs a team-game is flagged unless named
+  NOT COMPARED: bat ladder ran on seed 10, the base compares seed 1
+  NOT COMPARED: pitch ladder ran on seed 10, the base compares seed 1
+  NOT COMPARED: season seed 1 not in the run
+  NOT COMPARED: season seed 2 not in the run
+  NOT COMPARED: season seed 3 not in the run
+
+33 value(s) moved past their noise band, largest first (x = the move over its band):
+  UNNAMED 15913598020481.1x  ledger class.cut_off_runner_out advance: 1.50e-16 -> -0.000686 (-0.000686, band 4.31e-17)
+  UNNAMED    6.9x  ledger class.GB_E rate: 0.100 -> 0.00121 (-0.0991, band 0.0143)
+  UNNAMED    6.0x  ledger class.K advance: 0.00106 -> 0.0241 (+0.0230, band 0.00384)
+  UNNAMED    4.6x  ledger roll.BB advance: -0.00121 -> 0.00895 (+0.0102, band 0.00218)
+  UNNAMED    4.4x  ledger class.BB advance: -0.00139 -> 0.00834 (+0.00973, band 0.00223)
+  UNNAMED    3.8x  ledger total advance: -0.109 -> 0.0274 (+0.136, band 0.0354)
+  UNNAMED    3.3x  ledger class.LD_1B advance: -0.0127 -> 0.0128 (+0.0255, band 0.00783)
+  UNNAMED    3.1x  ledger class.FB_E rate: 0.0153 -> -0.00183 (-0.0172, band 0.00561)
+  UNNAMED    3.0x  ledger total conversion: 0.415 -> 0.268 (-0.148, band 0.0563)
+  UNNAMED    2.6x  ledger roll.GB advance: -0.0972 -> -0.0442 (+0.0530, band 0.0201)
+  UNNAMED    2.5x  ledger class.LD_E rate: 0.00479 -> -0.00105 (-0.00585, band 0.00232)
+  UNNAMED    2.5x  ledger class.PU_E rate: 0.0131 -> 0.00133 (-0.0118, band 0.00468)
+  UNNAMED    2.3x  ledger class.GB_E advance: -0.0228 -> -0.00926 (+0.0136, band 0.00577)
+  UNNAMED    2.2x  ledger class.FB_1B advance: 0.00268 -> 0.00462 (+0.00194, band 0.000891)
+  UNNAMED    2.1x  ledger class.GB_out advance: -0.0305 -> -0.0101 (+0.0205, band 0.00961)
+  UNNAMED    2.1x  ledger group.PU conversion: -0.0229 -> -0.0415 (-0.0186, band 0.00873)
+  UNNAMED    2.0x  ledger roll.LD advance: -0.0120 -> 0.0258 (+0.0378, band 0.0191)
+  UNNAMED    1.9x  ledger total rate: 0.0976 -> 0.00231 (-0.0953, band 0.208)  [inside its band, over the 0.05 runs cap]
+  UNNAMED    1.8x  ledger roll.GB rate: 0.277 -> 0.188 (-0.0886, band 0.0916)  [inside its band, over the 0.05 runs cap]
+  UNNAMED    1.6x  ledger class.FB_out advance: -0.00784 -> -0.00132 (+0.00652, band 0.00408)
+  UNNAMED    1.6x  ledger class.GB_1B advance: -0.0352 -> -0.0166 (+0.0186, band 0.0118)
+  UNNAMED    1.6x  ledger class.HBP advance: 0.000180 -> 0.000612 (+0.000432, band 0.000275)
+  UNNAMED    1.5x  ledger class.PU_E context: -0.00382 -> -0.000905 (+0.00292, band 0.00190)
+  UNNAMED    1.5x  ledger class.LD_out context: -0.0172 -> -0.00752 (+0.00963, band 0.00664)
+  UNNAMED    1.4x  ledger class.LD_out advance: -0.00764 -> -0.000680 (+0.00696, band 0.00492)
+  UNNAMED    1.4x  ledger class.GB_DP rate: -0.147 -> -0.0787 (+0.0681, band 0.0549)
+  UNNAMED    1.3x  ledger group.softGB conversion: 0.114 -> 0.0539 (-0.0600, band 0.0453)
+  UNNAMED    1.3x  ledger class.GB_E context: 0.0203 -> 0.00791 (-0.0124, band 0.00949)
+  UNNAMED    1.1x  ledger roll.GB sum: 0.175 -> 0.119 (-0.0562, band 0.0978)  [inside its band, over the 0.05 runs cap]
+  UNNAMED    1.1x  ledger total quality: -0.135 -> -0.0793 (+0.0553, band 0.0753)  [inside its band, over the 0.05 runs cap]
+  UNNAMED    1.1x  ledger roll.FB advance: -0.00206 -> 0.00779 (+0.00985, band 0.00893)
+  UNNAMED    1.1x  ledger class.FB_E advance: -0.00240 -> -0.000275 (+0.00213, band 0.00195)
+  UNNAMED    1.1x  ledger group.hardGB conversion: 0.0401 -> -0.0142 (-0.0543, band 0.0671)  [inside its band, over the 0.05 runs cap]
+
+33 unnamed move(s): explain each in the report or report it as a miss

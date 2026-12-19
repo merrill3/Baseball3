@@ -1,0 +1,29 @@
+P6.sep.fe.whiff.2025: pass -> miss  (G-SEP: secondaries' whiff per swing per mph of the day's fastball, own speed held, within pitcher and type)
+    MLB 0.017 [0.013, 0.022]
+    before 0.018 [0.012, 0.023]
+    after  0.012 [0.006, 0.017]
+L1.movement.vaa_SI: miss -> pass  (mean vertical approach angle of SI, deg)
+    MLB -6.68 / -6.11 / -5.78 / -5.49 / -5.04
+    before -6.95 / -6.41 / -6.12 / -5.75 / -5.33  (width 0.98x)
+    after  -6.95 / -6.42 / -6.09 / -5.76 / -5.32  (width 0.99x)
+X3 FF_popup_gap: miss -> pass  (four-seamers up: flat minus steep, points)
+    MLB 3.7
+    before 2.107
+    after  3.942
+X3 SI_whiff_gap: pass -> miss  (sinkers down: flat minus steep, points)
+    MLB -4.9
+    before -4.816
+    after  -3.151
+R21f.eff_link.FC_h: miss -> pass  (FC arm-side break per point of efficiency (rpm held), in, across pitcher-seasons)
+    MLB 0.024
+    before 0.031
+    after  0.025
+R21f.halves.CU: miss -> pass  (CU scatter's split-half r across pitchers (odd and even games, log 2-D SD; MLB raw r, partial 0.828))
+    MLB 0.843
+    before 0.398
+    after  0.874
+R21f.hanger.CU: miss -> pass  (CU: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 0.848))
+    MLB 0.991 [0.099, 1.95]
+    before -0.441 [-1.343, 0.467]
+    after  1.137 [0.034, 2.03]
+7 flips of 142 rows

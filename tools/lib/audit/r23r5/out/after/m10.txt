@@ -1,0 +1,1 @@
+seed 10: WP 0.2923, PB 0.0529, BK 0.0356, POE 0.0325, K3 0.0113, ROE 0.2131, adv 0.1456, errors 0.3912, runs 4.4494, HR 1.1853, earned 0.9298, oracle disagree 22 of 21633 (0.102 %)
