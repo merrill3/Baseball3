@@ -1,0 +1,25 @@
+root /home/claude/baseball3  BALL.adapt 0.7
+set	grounders	adapted	flat	ratio
+"ball contacts "	2651	0.0996	0.1969	1.977
+"ball contacts 1 "	2715	0.0961	0.1985	2.065
+"ball contacts 2 "	2701	0.0922	0.1988	2.157
+"ball contacts 3 "	2732	0.0893	0.1925	2.156
+"ball contacts 4 "	2662	0.0902	0.1890	2.096
+"ball contacts 5 "	2716	0.0828	0.1889	2.280
+"ball contacts 6 "	2685	0.0778	0.1784	2.292
+"ball contacts 7 "	2703	0.0936	0.1920	2.051
+"ball contacts 8 "	2722	0.0845	0.1844	2.183
+"ball contacts 9 "	2713	0.0807	0.1836	2.274
+"ball contacts 10 "	2706	0.0876	0.1984	2.266
+"ball contacts 11 "	2639	0.0917	0.1906	2.079
+"ball contacts 12 "	2817	0.0902	0.1885	2.091
+"ball contacts 13 "	2636	0.0933	0.1976	2.118
+"ball contacts 14 "	2787	0.0875	0.1948	2.225
+"ball contacts 15 "	2698	0.0834	0.1875	2.249
+"ball contacts 16 "	2719	0.0864	0.1905	2.204
+"ball contacts 17 "	2653	0.0871	0.1915	2.199
+"ball contacts 18 "	2660	0.0853	0.1940	2.273
+"ball contacts 19 "	2667	0.0926	0.1984	2.142
+"ball contacts 20 "	2738	0.0840	0.1888	2.248
+20 sets: mean 2.182, SD 0.080, SE 0.018, mean - 2 SE 2.147
+the test's own set: ratio 1.977

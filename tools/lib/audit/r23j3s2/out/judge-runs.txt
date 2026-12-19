@@ -1,0 +1,4 @@
+1. runs, seeds s25, s26, s27, s28, s29, s30: 4.503 / 4.436 / 4.422 / 4.416 / 4.294 / 4.291; mean 4.394 [4.3-4.6] pass
+   HR beside it: 1.159 / 1.140 / 1.147 / 1.155 / 1.131 / 1.118; mean 1.142 (read)
+
+verdict (the Node parts above): every gated part passes

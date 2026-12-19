@@ -1,0 +1,1 @@
+seed 27: WP 0.2923, PB 0.0541, BK 0.0337, POE 0.0391, K3 0.0084, ROE 0.2326, adv 0.1547, CI 0.0204, SBE 0.0101, errors 0.4568, runs 4.5247, HR 1.1473, earned (team) 0.9149 (pitchers 0.9157), SB 0.6512 CS 0.1742 SB% 0.7889, key v2 vs team 1 of 21999 (0.005 %), vs pitchers 0.091 %

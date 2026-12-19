@@ -1,0 +1,25 @@
+root /tmp/head329  BALL.adapt 0.7
+set	grounders	adapted	flat	ratio
+"ball contacts "	2706	0.0684	0.1693	2.476
+"ball contacts 1 "	2759	0.0750	0.1660	2.213
+"ball contacts 2 "	2774	0.0739	0.1629	2.205
+"ball contacts 3 "	2689	0.0695	0.1543	2.219
+"ball contacts 4 "	2765	0.0799	0.1765	2.208
+"ball contacts 5 "	2628	0.0803	0.1572	1.957
+"ball contacts 6 "	2672	0.0749	0.1624	2.170
+"ball contacts 7 "	2705	0.0717	0.1616	2.253
+"ball contacts 8 "	2612	0.0781	0.1734	2.221
+"ball contacts 9 "	2750	0.0676	0.1524	2.253
+"ball contacts 10 "	2778	0.0745	0.1692	2.271
+"ball contacts 11 "	2689	0.0785	0.1703	2.171
+"ball contacts 12 "	2668	0.0723	0.1687	2.332
+"ball contacts 13 "	2657	0.0805	0.1577	1.958
+"ball contacts 14 "	2677	0.0766	0.1726	2.254
+"ball contacts 15 "	2757	0.0627	0.1509	2.405
+"ball contacts 16 "	2650	0.0777	0.1642	2.112
+"ball contacts 17 "	2663	0.0706	0.1581	2.239
+"ball contacts 18 "	2629	0.0841	0.1696	2.018
+"ball contacts 19 "	2742	0.0766	0.1681	2.195
+"ball contacts 20 "	2707	0.0698	0.1651	2.365
+20 sets: mean 2.201, SD 0.118, SE 0.026, mean - 2 SE 2.148
+the test's own set: ratio 2.476
