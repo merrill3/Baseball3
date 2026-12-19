@@ -18,8 +18,7 @@ function lineOf(B3, g, pa) {
   const pas = g.log.filter((e) => e.e === 'pa');
   const k = pas.indexOf(pa);
   const lines = plays.filter((l) => /^ {2}/.test(l) && !/^ {2}(Pitching change|\d+ runs?,)/.test(l) &&
-    !/ (starts the inning on second base|steals \w+|is caught stealing \w+|takes \w+ on the throw)\.$/.test(l) &&
-    !/^ {2}(Wild pitch|Passed ball|Balk|Pickoff throw gets away); /.test(l)); // R2.3r3: the runners' moves between pitches
+    !/ (starts the inning on second base|steals \w+|is caught stealing \w+|takes \w+ on the throw)\.$/.test(l));
   return lines[k];
 }
 

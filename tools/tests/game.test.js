@@ -144,18 +144,16 @@ module.exports = function (t) {
     assert.strictEqual(g.log.filter((e) => e.e === 'pitch' && e.r === 'H').length, 3);
   });
 
-  t.test('earned runs: unearned when the runner reached on an error; a runner keeps the move made on the error play (R2.3r5)', () => {
+  t.test('earned runs: unearned when the runner reached on an error or scored on an error play', () => {
     const err = (g) => ({ code: 'E', bb: 'ground', fielder: 'SS', caught: false, batter: 1, runners: up(1)(g) });
     const g = playGame(scripted({
       '1.0': [single, double, 'K', 'K', 'K'],     // the runner on first scores on the double: earned
-      // single; single moves the runner to third; the runner scores on the batter's error: earned under the answer key's
-      // primary reading (R2.3r5, state.md 321: the batter is the out, the others keep their moves; for the architect's ruling)
-      '2.0': [single, single2, err, 'K', 'K', 'K'],
+      '2.0': [single, single2, err, 'K', 'K', 'K'], // single; single moves him to third; he scores on the error: unearned
       '3.0': [err, double, 'K', 'K', 'K']           // he reached on an error and scores on a hit: unearned
     }), { type: 'regular' });
     const runs = (i) => pas(g, i, 0).flatMap((e) => e.sc);
     eq(runs(1).map((x) => x.er), [1]);
-    eq(runs(2).map((x) => x.er), [1]);
+    eq(runs(2).map((x) => x.er), [0]);
     eq(runs(3).map((x) => x.er), [0]);
     assert.strictEqual(pas(g, 2, 0)[2].rbi, 0, 'no RBI on an error');
   });
