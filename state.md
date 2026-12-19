@@ -5959,3 +5959,53 @@ Seeds 22-30 now read. My pick: rule the Speed bound (mean - 3 SD -> 1.9, j3s's f
 ## 378. x2 written: the drift base re-pinned and the base kit (Dec 19, 2026; closing R2.3)
 - **x2** (`phase2-r23.md` 6.3 item 1z; report 379; Sonnet, cloud; tools only): a new drift base (`base-r24.json`) on the head (709832db) from six fresh seeds 58–63 (charter 5.13: off seeds 1–3), the pinned base kit for this head (T3), and the league line against MLB's and against seeds 1–3.
 - **Claude's default (S, flagged): no second reader for this packet.** It has no rule, lever or verdict to get wrong, only runs to make and keep; R1 is for packets that judge. Option not taken: a reader on a pure tooling run. The owner can overrule; noted in the "rules changed" note at the hand-off.
+
+## 379. R2.3x2: the drift base re-pinned on the head 709832db (`base-r24.json`) and the pinned base kit (Dec 19, 2026; branch `claude/r23x2-repin` from `claude/optimistic-rubin-5osy34` at `50d17df`; a cloud session, Sonnet; `phase2-r23.md` 6.3 item 1z; `routine.md` T3; tools only, ships nothing; `js/` and `tune.js` untouched)
+
+### Defaults that shape scope (Claude's defaults; each also in `docs/overhaul/defaults.md`)
+1. **(S) The ladders are run on all six seeds, not only seed 58.** The item says "ladders (seed 58)", but a band is spread, and one ladder has none (only the floor). So `bat` / `pitch` ladders ran on 58–63 (reference seed 58, the seed a packet's ladders run on), as `base-r23.json`'s three. Option not taken: seed 58 only (every ladder band would be the 4 % floor: far too tight against seed noise).
+2. **(S) The ladder band is 4.7 × the six seeds' range** (base-r23: 7 × the range of three). The expected range of six samples is 2.53 SD against 1.69 for three, so 7 × 1.69 / 2.53 = 4.7 keeps the same band in SDs. **Not reshuffle-tested:** the 1 % rule (charter 5.6; c1's reshuffle test) needs runs on seeds the base never played, which this packet did not make. **For the architect:** run `driftcheck.js reshuffle` on the new base before relying on the ladders' bands. Option not taken: 7 × on six seeds (about 50 % wider than the tested sensitivity), or a self-made reshuffle (more runs than the item).
+3. **(S) The run seeds of the new base are 58, 59, 60** (league mean of those three compared; the ledger pooled 58–60), not 1–3. A packet on this head runs the base's seeds so its numbers compare to the base's own; **consequence: seeds 58–63 are no longer fresh for a judge** once a packet's after is compared on them (charter 5.13 asks each packet to name its fit and judge seeds apart). Option not taken: run seeds 1–3 again (the cool-seed question below says they run a little cool, and they were fitted on).
+4. **(C) The kit holds more than the item's list:** `league/` (earned share, errors, SB, GIDP, doubles, triples, K % per seed, the numbers the season line lacks) and `seeds1-3/` (the head on the old base's seeds, the drift check against `base-r23.json`). Option not taken: only the item's runs (the report's table could not be rebuilt).
+5. **(C) The ledger's spread is six one-season ledgers (seeds 58–63) with the pooled three-season ledger of 58–60 as the base value**, the form base-r23 uses (`ledger` subcommand). The MLB side is cache v2, hashes verified (2,141,219 rows), audit-cache-v2 downloaded per `runbook.md`.
+6. **(C) No second reader** (state 378's default, kept). **Seeds 58–63 checked:** no use as a seed in `state.md` or `tools/lib/audit/` (only `r23j3m/run.js` noting "seeds 58+ are untouched"), so the item's seeds stand.
+
+### What was made
+- **`tools/lib/audit/drift/base-r24.json`** (`driftcheck.js base`, then `league` and `ledger`): 1,432 values (bat 617, pitch 555, league 102, ledger 158). Ladders on six seeds, reference seed 58, band 4.7 × range; the league line one value per measure with the SD across 58–63, the mean of run seeds 58–60 compared, band 3.5 × SD × sqrt(2/3); the ledger band 4 × SD × sqrt(2/3) with the 0.05 cap; floors 4 % / 0.001 as base-r23. **Spread only** (charter 5.6): the bands read the six seeds' spread, never a level. `base-r23.json` stays as history. **Self-check:** the kit's own reference run (ladders 58, seasons 58–60, pooled ledger) against the new base reads **0 values moved, no unnamed drift, exit 0**.
+- **`driftcheck.js`'s "latest base" comment** now points at `base-r24.json` (comment only; the file's logic untouched).
+- **The kit `tools/lib/audit/drift/kit-709832db/`** (1.7 MB, with its README: the head, the seeds, how to reuse): ladders, seasons, ledgers, `league/`, `league-summary.md`, `seeds1-3/`. **Tools** in `tools/lib/audit/r23x2/`: `make.sh` (the six seeds' jobs), `head13.sh` (the old seeds), `league.sh` (the extra measures), `summary.js` (the table). Season times are loaded times (three jobs at once on 4 cores; 47–52 s a season here, the base's `league.seconds` 49.4); compare only on the same load or with `--skip-time`.
+- **Ladder verdicts, seed 58:** batter **73 pass / 29 miss / 5 not built**, pitch **110 / 24 / 8** (the base's counts). Across the six seeds the batter ladder reads 73 / 69 / 73 / 74 / 72 / 71 pass (miss 29–33).
+
+### Read and report (not gated)
+**The six seeds' league line against MLB's and against seeds 1–3** (`league-summary.md`; MLB from cache v2 2024–26 or the target bands of DESIGN.md 7; SD across the six seeds):
+
+| measure | 58 | 59 | 60 | 61 | 62 | 63 | mean | SD | seeds 1–3 | gap | in SDs | MLB / target |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| runs a team-game | 4.530 | 4.500 | 4.390 | 4.453 | 4.499 | 4.557 | **4.488** | 0.060 | 4.454 | +0.034 | 0.6 | 4.28–4.62 |
+| HR | 1.156 | 1.152 | 1.132 | 1.151 | 1.141 | 1.166 | **1.149** | 0.012 | 1.120 | +0.030 | 2.5 | 1.07–1.21 |
+| K % | 21.85 | 22.84 | 22.60 | 22.52 | 22.72 | 21.93 | **22.41** | 0.42 | 22.39 | +0.02 | 0.1 | 22.27 |
+| BB % | 8.50 | 8.58 | 8.47 | 8.46 | 8.34 | 8.59 | **8.49** | 0.09 | 8.63 | −0.14 | −1.5 | about 8 |
+| AVG | .2491 | .2458 | .2472 | .2474 | .2483 | .2498 | **.2479** | .0014 | .2452 | +.0027 | 1.9 | .243–.248 |
+| OBP | .3194 | .3168 | .3173 | .3175 | .3174 | .3205 | **.3182** | .0015 | .3167 | +.0014 | 1.0 | .312–.320 |
+| SLG | .4048 | .4006 | .3981 | .4009 | .4008 | .4057 | **.4018** | .0029 | .3959 | +.0059 | 2.1 | .395–.414 |
+| doubles | 1.589 | 1.563 | 1.535 | 1.535 | 1.557 | 1.592 | **1.562** | 0.025 | 1.527 | +0.035 | 1.4 | 1.579 |
+| triples | 0.151 | 0.147 | 0.126 | 0.137 | 0.135 | 0.138 | **0.139** | 0.009 | 0.139 | −0.001 | −0.1 | 0.137 |
+| errors | 0.424 | 0.457 | 0.438 | 0.427 | 0.448 | 0.428 | **0.437** | 0.013 | 0.461 | −0.024 | −1.9 | 0.41–0.46 |
+| earned share (team) | .9163 | .9172 | .9187 | .9210 | .9170 | .9140 | **.9174** | .0024 | .9141 | +.0033 | 1.4 | .905–.925 |
+| GIDP | 0.628 | 0.580 | 0.625 | 0.636 | 0.617 | 0.626 | **0.619** | 0.020 | 0.622 | −0.003 | −0.2 | 0.650 |
+| SB | 0.631 | 0.698 | 0.594 | 0.610 | 0.637 | 0.675 | **0.641** | 0.039 | 0.659 | −0.019 | −0.5 | (attempts 0.9) |
+| SB + CS | 0.803 | 0.882 | 0.760 | 0.799 | 0.806 | 0.857 | **0.818** | 0.044 | 0.842 | −0.025 | −0.6 | about 0.9, 78 % safe |
+
+- **Every part sits inside its band or target on the six-seed mean**, and **all six seeds' runs are in 4.3–4.6** (4.390–4.557). Misses read plainly: **AVG** .2479 is .0001 above its band's top (.248; the mean is a rounding away); **GIDP** 0.619 against MLB's 0.650 (−0.031, 1.5 SD); **doubles** 1.562 against 1.579 and **K %** 22.41 against 22.27, both inside noise; **SB + CS** 0.82 against the 0.9 attempts (DESIGN.md 7's older line, not a gated target); SB % 78.3 on target.
+- **The cool-seed question (state 323):** seeds 1–3 do run a little cooler than 58–63 on this head, but far less than 323 saw (runs 4.38 against 4.63 on seeds 4–9, then): **runs +0.034 (0.6 SD), HR +0.030 (2.5 SD, 1.120 against 1.149), AVG +.0027, SLG +.0059 (2 SD)**; K %, triples, GIDP, steals the same. So the gates on seeds 1–3 were on a sample about 0.03 runs and 0.03 HR cool, not the 0.25 runs of 323; HR on seeds 1–3 (1.12) and on fresh seeds (1.15) both sit inside 1.07–1.21. No rule changes from this; the final review can read it.
+- **The head against `base-r23.json`** (`seeds1-3/drift-vs-r23.txt`; the head run on the old base's seeds: ladders seed 1, seasons 1–3, ledger 1:3): **147 values move past their bands** (ledger 68, batter ladder 69, league 6, pitch ladder 4), **bat 71 / 31 / 5 → 77 / 25 / 5, pitch 107 / 27 / 8 → 114 / 20 / 8** (33 verdict flips, listed in the file). League: K % 24.88 → 22.39, doubles 1.630 → 1.527, errors 0.508 → 0.461, pitches a game 151.1 → 148.9, pitches per PA 3.952 → 3.898 (the seconds, 38.9 → 72.4, are load). **These cannot all be named by r6's and j3b3's reports:** `base-r23.json` was last re-pinned at `09f8720` (state 291), so it measures everything since (j3f through j3b3, r2–r6, about 85 sections), not r6 and j3b3 alone. The R6 and j3b3 reports name their own rows (errors, the earned share, K %, whiffs, doubles, the ledger classes); the rest of the 147 is earlier packets' and was named in theirs. **A miss against the item's wording, reported:** I did not map each row to a report. The architect's re-pin after each merge, which this packet makes now, is what stops this from growing.
+- The three biggest ledger moves (`class.other rate`, `class.cut_off_runner_out advance`) have bands near 0 (a part the same on every base season, band 2.4e-17), which makes them look like thousands of ×; they are the floor's artefact on near-zero parts (r6's new rows), read as "new", not drift.
+
+### Gates and tests changed
+- **Branch head (`js/` unchanged):** `node tools/test.js` all tests passed (324); `node tools/gametest.js 1000 7` all checks passed, **checksum 709832db**. (Gates at the final commit; see the hand-off.) `seasontest.js` and both ladders are the kit's own runs; no `js/` change, so the browser checks are the architect's and unchanged.
+- **Tests changed:** none.
+
+### Proposed docs text
+None needed (the plan, DESIGN and the other four docs unchanged; no Docs version bump). `routine.md` section 4 (T3) may say "made once per head by x2's `r23x2/make.sh`, `head13.sh`, `league.sh`" and name `kit-709832db/README.md`. The architect re-pins after each merge: `base-r24.json` is the file to re-pin (`driftcheck.js base`, then `league`, then `ledger`; `make.sh` makes the inputs).
+
+**Hand-off (state 379):** branch **`claude/r23x2-repin`**, not merged (the architect merges). Next: the architect's reshuffle test on `base-r24.json` (default 2 above), then the final and mid-point review.
