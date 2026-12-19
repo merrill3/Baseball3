@@ -145,13 +145,7 @@
     read: 0.2,         // Baserunning: seconds to read a ball in play and break
     jump: 0.12,        // Baserunning: seconds lost on the jump when stealing
     judge: 0.14,       // Baserunning: seconds of error when he judges an extra base (lower is better)
-    lead: 0,           // Baserunning: feet added to his lead off every base, and when he steals (step 1.4)
-    // R2.3j3b3 (the architect's named lever, phase2-r23.md 6.3 item 1q; j3t's scratch key, state.md 324, made real): seconds of margin
-    // the batter-runner wants before stretching to third only (ball.js hit(): the stretch to second keeps BALL.dare). A league setting,
-    // not a rating hook (ratings.js reads only RATE.run's keys). At BALL.dare's 0.08 it plays as before.
-    // Fitted on seeds 1-6 to triples (MLB 0.137 a team-game, cache v2 2024-26): -0.395 (0.140 there). A negative margin: the batter goes
-    // for third on a ball the throw beats by up to about 0.4 s, never thrown out stretching (M1's rule).
-    dareBat3: -0.395
+    lead: 0            // Baserunning: feet added to his lead off every base, and when he steals (step 1.4)
   };
 
   // ---- Ratings to hook inputs (M1 step 1.3; B3.ratings) ----
@@ -1152,6 +1146,13 @@
                        // judge a throw (step 1.4: so a strong arm throws out runners who test it, not only holds them)
     dare: 0.08,        // seconds of margin a runner wants before taking an extra base: one number for every
                        // runner, not a player trait (owner's choice, Session 3)
+    // R2.3j3b3 (the architect's named lever, phase2-r23.md 6.3 item 1q; j3t's scratch key, state.md 324, made real): seconds of margin
+    // the batter-runner wants before stretching to third only (ball.js hit(): the stretch to second keeps BALL.dare). A league setting,
+    // not a rating hook. At BALL.dare's 0.08 it plays as before.
+    // Fitted on seeds 1-6 to triples (MLB 0.137 a team-game, cache v2 2024-26): -0.395 (0.140 there). A negative margin: the batter goes
+    // for third on a ball the throw beats by up to about 0.4 s, never thrown out stretching (M1's rule).
+    // R2.3j3s (6.3 item 1v): moved here from RUN.dareBat3, so it stays out of every player's run inputs (ratings copy RUN's keys).
+    dareBat3: -0.395,
     // Break-even chance of being safe for taking third (3) or home (4) on a hit, by outs (0, 1, 2), from a
     // run-expectancy table: an out at third or home costs a lot with nobody out, little with two out
     // (Session 7; the rule by base and outs is the owner's choice, Session 8; the rates are Claude's default).
