@@ -61,6 +61,7 @@ function check(g, B3) {
         else if (e.r === 'C' || e.r === 'S') strikes++;
         else if (e.r === 'F') { if (strikes < 2) strikes++; }
         else if (e.r === 'H') { if (e.tm !== undefined) bad('a batter hit by a pitch he swung at'); } // Session 37
+        else if (e.r === 'I') { if (e.tm === undefined) bad('catcher\'s interference without a swing'); } // R2.3r6
         else if (e.r !== 'X') bad('unknown pitch result ' + e.r);
         if (balls > 4 || strikes > 3) bad('count went past 4 balls or 3 strikes');
         break;
@@ -81,14 +82,17 @@ function check(g, B3) {
           }
           if (e.res === 'K' && !((last.r === 'C' || last.r === 'S') && strikes === 3)) bad('a strikeout without strike three');
           if ((e.res === 'HBP') !== (last.r === 'H')) bad('a hit batter and the pitch that hit him disagree');
-          if (e.res !== 'BB' && e.res !== 'K' && e.res !== 'HBP' && last.r !== 'X') bad('a ball-in-play result after a pitch not in play');
+          if ((e.res === 'CI') !== (last.r === 'I')) bad('catcher\'s interference and its pitch disagree'); // R2.3r6
+          if (e.res !== 'BB' && e.res !== 'K' && e.res !== 'HBP' && e.res !== 'CI' && last.r !== 'X') bad('a ball-in-play result after a pitch not in play');
           if ((e.res === 'BB') !== (balls === 4) || (e.res === 'K') !== (strikes === 3)) bad('count and result disagree');
         }
         // A walk or a hit batter (Session 37): the batter on first, only forced runners move up, no outs, a run only with the
         // bases loaded (the runners before it: the last base state the log shows, after any steals since).
-        if (e.res === 'BB' || e.res === 'HBP') {
+        if (e.res === 'BB' || e.res === 'HBP' || e.res === 'CI') { // R2.3r6: catcher's interference the same way
           if (e.out !== 0) bad('a ' + e.res + ' with an out');
           if (e.bs[0] !== e.b) bad('a ' + e.res + ' without the batter on first');
+          if (e.res === 'CI') { if (e.fl !== 'C' || e.err) bad('catcher\'s interference not charged to the catcher alone'); saw('catcher\'s interference'); }
+          if (e.res === 'CI' && e.sc.length) saw('catcher\'s interference with the bases loaded');
           if (e.res === 'HBP') saw('hit by pitch');
           if (e.res === 'HBP' && e.sc.length) saw('hit by pitch with the bases loaded');
         }
@@ -164,6 +168,36 @@ function check(g, B3) {
         bases = e.to.slice();
         saw({ wp: 'wild pitch', pb: 'passed ball', bk: 'balk', poe: 'pickoff throw error' }[e.e]);
         if (e.sc.length) saw('run scores between pitches');
+        break;
+      }
+      // R2.3r6: the catcher's throw on a stolen base gets away, right after that steal: the runner thrown at takes exactly one
+      // more base, the runners on the bases ahead of it (in a row) one each, nobody else moves; E-2 on the fielding team's
+      // catcher; its runs are never earned on the play (the earned-run rule takes the help away).
+      case 'sbe': {
+        let j0 = k - 1; // the steals of this pitch (a double steal logs the lead runner first), right before it
+        while (j0 >= 0 && log[j0].e === 'sb' && log[j0].r !== e.r) j0--;
+        if (j0 < 0 || log[j0].e !== 'sb' || log[j0].r !== e.r) bad('a steal throw error not right after that runner\'s steal');
+        if (e.p !== pitcher[ft]) bad('sbe charged to ' + e.p + ', but ' + pitcher[ft] + ' is pitching');
+        if (e.c !== g.teams[ft].byPos.C) bad('a steal throw error charged to ' + e.c + ', not the catcher');
+        if (!Array.isArray(e.bs) || e.bs.join() !== bases.join()) bad('sbe: bases ' + JSON.stringify(e.bs) + ', the log has ' + JSON.stringify(bases));
+        const at = bases.indexOf(e.r), want = bases.slice(), home = [];
+        if (at < 0) bad('a steal throw error on a runner not on base');
+        else {
+          let j = at;
+          while (j + 1 <= 2 && bases[j + 1]) j++;
+          for (let m = j; m >= at; m--) { if (m === 2) home.push(bases[2]); else want[m + 1] = want[m]; want[m] = null; }
+        }
+        if (!Array.isArray(e.to) || e.to.join() !== want.join()) bad('sbe moves the runners other than one base each from the runner thrown at');
+        if (e.sc.map((x) => x.r).join() !== home.join()) bad('sbe scores ' + JSON.stringify(e.sc) + ', expected ' + JSON.stringify(home));
+        if (e.sc.some((x) => x.er || x.te)) bad('an earned run on a steal throw error');
+        for (const s of e.sc) {
+          score[bt]++; cur.runs++;
+          L(s.p).runs++;
+          if (usedSeq[ft].indexOf(s.p) < 0) bad('a run charged to ' + s.p + ', who has not pitched');
+        }
+        bases = e.to.slice();
+        saw('steal throw error');
+        if (e.sc.length) saw('run scores on a steal throw error');
         break;
       }
       case 'cs':
@@ -289,6 +323,9 @@ function check(g, B3) {
     if (extra && !R.placedRunner) saw('extra innings, no runner on second');
   }
 
+  // R2.3r6: the team-level earned flag (no reliever clause) never marks a run the pitchers' count leaves unearned.
+  for (const e of log) for (const x of e.sc || []) if (x.te && !x.er) bad('a run earned for the team but not for its pitcher');
+
   // The engine's own counters agree with the log.
   for (const t of [0, 1]) {
     const used = g.teams[t].used;
@@ -330,7 +367,8 @@ function decisionChecks(B3, g, bad, saw) {
     });
     // R2.3r2: the box's errors are the log's: every reached on error plus every advance-only error, on the fielding side.
     // R2.3r3: plus every pickoff throw that got away (E-1); the box's WP, BK and PB are the log's too.
-    const errs = g.log.filter((e) => e.h === 1 - side && (e.e === 'pa' || e.e === 'poe')).reduce((a, e) => a + (e.e === 'poe' ? 1 : (e.res === 'E' ? 1 : 0) + (e.err ? 1 : 0)), 0);
+    // R2.3r6: plus catcher's interference and steal throws that got away (E-2)
+    const errs = g.log.filter((e) => e.h === 1 - side && (e.e === 'pa' || e.e === 'poe' || e.e === 'sbe')).reduce((a, e) => a + (e.e !== 'pa' ? 1 : (e.res === 'E' || e.res === 'CI' ? 1 : 0) + (e.err ? 1 : 0)), 0);
     const n = (k) => g.log.filter((e) => e.e === k && e.h === 1 - side).length;
     const sum = (rows, k) => rows.reduce((a, r) => a + (r[k] || 0), 0);
     if (sum(t.pitching, 'WP') !== n('wp') || sum(t.pitching, 'BK') !== n('bk') || sum(t.fielding, 'PB') !== n('pb')) bad('team ' + side + ': the box WP / BK / PB differ from the log');

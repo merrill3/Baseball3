@@ -269,6 +269,14 @@
         if (!isObj(a) || typeof a.swing !== 'boolean') fail('swing: answer { swing: false } or { swing: true, timing: ms }');
         if (a.swing && !Number.isFinite(a.timing)) fail('swing: a swing needs a timing in ms');
         g.pending = null;
+        // R2.3r6: catcher's interference, one chance a plate appearance (ERR.ci), at the batter's first swing of it: the bat
+        // meets the catcher's glove, the batter is awarded first (an error on the catcher). Claude's default: a plate
+        // appearance with no swing has none (Statcast logs the pitch as a foul, so the batter swung).
+        if (a.swing && !g.paSwung) {
+          g.paSwung = 1;
+          const ci = B3.tune.ERR.ci;
+          if (ci && g.rng.chance(ci)) { pitchDone(g, a, { r: 'I' }); if (!g.pending) settle(g); break; }
+        }
         const out = B3.pitch.resolve(g, g.pitch, a);
         if (out.r === 'X') {
           const play = B3.ball.inPlay(g, out.contact, g.steal);
@@ -347,8 +355,11 @@
       case 'H': // hit by the pitch (Session 37): the ball is dead, so runners who were stealing go back unless forced
         award(g, 'HBP');
         break;
+      case 'I': // R2.3r6: catcher's interference: the ball is dead, the batter takes first, forced runners move up (as HBP)
+        award(g, 'CI');
+        break;
       default:
-        fail('the pitch result must be B, C, S, F, X or H, not ' + out.r);
+        fail('the pitch result must be B, C, S, F, X, H or I, not ' + out.r);
     }
     if (open) betweenPitches(g);
   }
@@ -432,6 +443,7 @@
     const b = bat(g), f = fld(g);
     pa.o = g.outs;
     pa.bs = g.bases.map((r) => (r ? r.id : null));
+    g.paSwung = 0; // R2.3r6: the next plate appearance's first swing can be catcher's interference
     emit(g, pa);
     const live = f.live[pa.p];
     live.bf++;
@@ -450,7 +462,7 @@
   function scoreRun(g, pa, runner) {
     g.score[g.half]++;
     g.halfRuns++;
-    pa.sc.push({ r: runner.id, p: runner.resp, er: 0 });
+    pa.sc.push({ r: runner.id, p: runner.resp, er: 0, te: 0 });
     fld(g).live[runner.resp].runs++;
     if (g.half === 1 && g.inning >= g.rules.innings && g.score[1] > g.score[0]) g.walkoff = true;
   }
@@ -464,8 +476,11 @@
   //    away gave the runner (9.16(c): a run helped on by one is unearned unless R scores it anyway). Hits, walks, outs,
   //    steals, wild pitches and balks move R's runners as they moved the real ones. Two runners can't share a base in R: a
   //    runner caught up from behind pushes the one ahead (who may score in R).
-  //  - A batter who reaches on a fielding error is out in R and is not in it (9.16(a)(3)): that batter's run is never earned.
-  //    The other runners keep their real moves on that play (the answer key's primary reading). The placed runner of extra
+  //  - A batter who reaches on a fielding error or on catcher's interference is out in R (counted toward R's third out) and
+  //    is not in it (9.16(b)): that plate appearance's run is never earned (a batter up again in the half starts afresh).
+  //    R2.3r6, the strict reading (the architect's ruling, state.md 335 ruling 1; Claude's default to keep it flat, with no
+  //    "certain advance" exception): on that play the other runners hold their bases in R, since the batter is out in
+  //    errorless play and nothing forces them (9.16's benefit of the doubt to the pitcher). The placed runner of extra
   //    innings is not in R either (9.16(g)), and an out made on a runner outside R isn't an out in R.
   //  - A batter who reaches on a dropped third strike is in R (a wild pitch's: the pitcher's responsibility).
   //  - Once R has three outs, every later run of the half is unearned. On the play that makes R's third out, its runs are
@@ -476,7 +491,11 @@
   //    outs; the trailing runner who moves up when the lead runner is caught stealing ('adv') moves up in R too.
   //  - 9.16(i), kept from Session 64: a reliever gets no benefit from the errors made before entering. For a run charged to a
   //    reliever, R's outs count without the batters who reached on errors before the reliever came in.
-  const ER_EVENTS = { pa: 1, wp: 1, pb: 1, bk: 1, poe: 1, sb: 1, cs: 1, adv: 1, placed: 1, sub: 1 };
+  //  - R2.3r6: each run also gets a team-level flag (te), the same reconstruction without 9.16(i)'s reliever clause: the
+  //    team's earned runs as Baseball-Reference counts them (its team ER isn't the pitchers' sum: state.md 337, fix (h)).
+  //    A steal throw that gets away ('sbe') helps like a pickoff throw that gets away.
+  const ER_EVENTS = { pa: 1, wp: 1, pb: 1, bk: 1, poe: 1, sbe: 1, sb: 1, cs: 1, adv: 1, placed: 1, sub: 1 };
+  const ROE_RES = { E: 1, CI: 1 }; // R2.3r6: the batter is out in R, the play's other runners hold
   const R_OUT_RES = { GO: 1, FO: 1, LO: 1, PO: 1, SF: 1, SH: 1, DP: 1, K: 1 };
   const NOT_VOID_RES = { '1B': 1, '2B': 1, '3B': 1, HR: 1, BB: 1, HBP: 1 };
 
@@ -543,7 +562,8 @@
     const outsBefore = E.outs;
     // the help each runner got (bases): an error's extra base, a passed ball's or a pickoff error's whole move
     const aid = {};
-    if (e.e === 'pb' || e.e === 'poe') for (let k = 0; k < 3; k++) { const id = before[k]; if (id) aid[id] = dest(id) - (k + 1); }
+    if (e.e === 'pb' || e.e === 'poe' || e.e === 'sbe') for (let k = 0; k < 3; k++) { const id = before[k]; if (id) aid[id] = dest(id) - (k + 1); }
+    if (!between && ROE_RES[e.res]) for (let k = 0; k < 3; k++) { const id = before[k]; if (id && dest(id) > 0) aid[id] = dest(id) - (k + 1); } // the strict reading
     if (e.err) for (const id of e.err.r || []) if (id !== e.b) aid[id] = (aid[id] || 0) + (e.err.bases || 1);
     let runnerOuts = 0;
     for (let k = 0; k < 3; k++) {
@@ -559,7 +579,7 @@
     let batterOut = false;
     if (!between) {
       const bd = dest(e.b);
-      if (e.res === 'E') { batterOut = true; E.out[e.b] = 'roe'; E.eOuts++; }
+      if (ROE_RES[e.res]) { batterOut = true; E.out[e.b] = 'roe'; E.eOuts++; }
       else if (bd === 0 && R_OUT_RES[e.res]) batterOut = true;
       else if (bd <= 0) E.rp[e.b] = 1; // a walk-off hit: the log leaves the batter off the bases
       else E.rp[e.b] = Math.max(1, bd - ((e.err && (e.err.r || []).indexOf(e.b) >= 0) ? (e.err.bases || 1) : 0));
@@ -581,14 +601,14 @@
         const lost = E.eIn[p] === undefined ? 0 : Math.min(E.eIn[p], outsBefore);
         return outsBefore - lost >= 3 || (voids && outsBefore - lost + playOuts >= 3);
       };
-      let n = 0;
-      for (const s of sc) s.er = 0;
+      const doneTeam = outsBefore >= 3 || (voids && outsBefore + playOuts >= 3); // R2.3r6: the team-level count, no 9.16(i)
+      let n = 0, nt = 0;
+      for (const s of sc) { s.er = 0; s.te = 0; }
       for (const k of order) {
         const s = sc[k];
-        if (n >= Math.min(nR, sc.length)) break;
         if (!own(s)) continue;
-        if (doneFor(s.p)) continue;
-        s.er = 1; n++;
+        if (n < Math.min(nR, sc.length) && !doneFor(s.p)) { s.er = 1; n++; }
+        if (nt < Math.min(nR, sc.length) && !doneTeam) { s.te = 1; nt++; }
       }
     }
     E.act = after.slice();
@@ -606,9 +626,11 @@
     runSteal(g, steal, pitch); // a runner who wasn't forced can still be thrown out
   }
 
-  // A walk (BB) or a hit batter (HBP, Session 37): the batter takes first and forced runners move up.
+  // A walk (BB) or a hit batter (HBP, Session 37): the batter takes first and forced runners move up. R2.3r6: catcher's
+  // interference (CI) the same way: a plate appearance with no at-bat, an error on the catcher (fl 'C'), never ROE's branch.
   function award(g, res) {
     const pa = newPA(g, res);
+    if (res === 'CI') pa.fl = 'C';
     const b = g.bases;
     if (b[0]) {
       if (b[1]) {
@@ -635,6 +657,9 @@
         g.bases[s.from + 1] = s.runner;
         emit(g, { e: 'sb', r: s.runner.id, from: s.from + 1, p: f.pitcher });
       }
+      // R2.3r6: the catcher's throw on a steal that was safe gets away (ERR.stealThrow a throw; caught stealing unchanged)
+      const st = B3.tune.ERR.stealThrow;
+      if (st && g.outs < 3 && !g.walkoff && g.rng.chance(st)) stealError(g, lead.runner);
     } else {
       g.bases[lead.from] = null;
       addOuts(g, 1);
@@ -647,6 +672,26 @@
         }
       }
     }
+  }
+
+  // R2.3r6: the throw on a stolen base gets away (E-2): the runner thrown at takes one more base (third scores), and a runner
+  // on the base it takes moves up one ahead of it (Claude's default: nobody else moves). Logged as 'sbe' with the bases before
+  // and after (bs, to) and its runs, like a pickoff throw that gets away; its help is the earned-run rule's (a run on it is
+  // unearned unless the reconstruction scores the runner anyway).
+  function stealError(g, runner) {
+    const b = g.bases, k = b.indexOf(runner);
+    if (k < 0) return;
+    const f = fld(g), ev = { e: 'sbe', r: runner.id, p: f.pitcher, c: f.byPos.C }, sc = { sc: [] };
+    ev.bs = b.map((r) => (r ? r.id : null));
+    let j = k;
+    while (j + 1 <= 2 && b[j + 1]) j++; // the run of occupied bases ahead of the runner, each pushed one base
+    for (let m = j; m >= k; m--) {
+      if (m === 2) scoreRun(g, sc, b[2]); else b[m + 1] = b[m];
+      b[m] = null;
+    }
+    ev.to = b.map((r) => (r ? r.id : null));
+    ev.sc = sc.sc;
+    emit(g, ev);
   }
 
   // ---- Balls in play ----

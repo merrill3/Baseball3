@@ -16,7 +16,7 @@
 
   const HIT = { '1B': 1, '2B': 2, '3B': 3, HR: 4 };
   const OUT_IN_PLAY = { GO: 1, FO: 1, LO: 1, PO: 1 };
-  const BAT_KEYS = ['PA', 'AB', 'R', 'H', '2B', '3B', 'HR', 'RBI', 'BB', 'HBP', 'K', 'SB', 'CS', 'SF', 'GIDP', 'FC', 'ROE', 'OUT'];
+  const BAT_KEYS = ['PA', 'AB', 'R', 'H', '2B', '3B', 'HR', 'RBI', 'BB', 'HBP', 'K', 'SB', 'CS', 'SF', 'GIDP', 'FC', 'ROE', 'OUT', 'CI']; // CI: R2.3r6 (not a season stat)
   const PIT_KEYS = ['outs', 'BF', 'P', 'S', 'H', 'R', 'ER', 'BB', 'HBP', 'K', 'HR', 'WP', 'BK']; // WP, BK: R2.3r3
 
   function ip(outs) { return Math.floor(outs / 3) + '.' + (outs % 3); }
@@ -71,6 +71,7 @@
           else if (e.res === 'FC') { b.AB++; b.FC++; }
           else if (e.res === 'E') { b.AB++; b.ROE++; def.E++; def.errors.push(e.fl === 'P' ? e.p : g.teams[1 - e.h].byPos[e.fl]); }
           else if (e.res === 'SF') b.SF++;
+          else if (e.res === 'CI') { b.CI++; def.E++; def.errors.push(g.teams[1 - e.h].byPos.C); } // R2.3r6: a PA, no AB, E-2
           if (e.err) { def.E++; def.errors.push(e.err.pos === 'P' ? e.p : g.teams[1 - e.h].byPos[e.err.pos]); } // R2.3r2: no ROE
           for (const s of e.sc) {
             bat[s.r].R++; off.R++;
@@ -83,10 +84,11 @@
         case 'cs': bat[e.r].CS++; pit[e.p].outs++; break;
         // R2.3r3: a wild pitch, passed ball, balk or pickoff throw that gets away; every runner took a base. A pickoff throw's
         // error is the pitcher's (E-1); the passed ball is the catcher's (his fielding line).
-        case 'wp': case 'pb': case 'bk': case 'poe':
+        case 'wp': case 'pb': case 'bk': case 'poe': case 'sbe':
           if (e.e === 'wp') pit[e.p].WP++;
           if (e.e === 'bk') pit[e.p].BK++;
           if (e.e === 'poe') { def.E++; def.errors.push(e.p); }
+          if (e.e === 'sbe') { def.E++; def.errors.push(e.c); } // R2.3r6: the catcher's throw on a steal got away
           for (const s of e.sc) {
             bat[s.r].R++; off.R++;
             pit[s.p].R++;
@@ -146,11 +148,13 @@
         if (e.a) for (const pos of e.a) rows[who(pos)].A++;
         if (e.res === 'E') rows[who(e.fl)].E++;
         if (e.err) rows[who(e.err.pos)].E++; // R2.3r2: an error that only gave the runners a base
+        if (e.res === 'CI') rows[who('C')].E++; // R2.3r6: catcher's interference
       } else if (e.e === 'cs') {
         rows[who('C')].A++;
         rows[who(CS_COVER[e.from])].PO++;
       } else if (e.e === 'pb') rows[who('C')].PB++;
       else if (e.e === 'poe') rows[who('P')].E++;
+      else if (e.e === 'sbe') rows[who('C')].E++; // R2.3r6
     }
     return list;
   }
@@ -199,7 +203,7 @@
           bases = e.bs.slice();
           break;
         }
-        case 'wp': case 'pb': case 'bk': case 'poe': // R2.3r3: runs and bases from between pitches
+        case 'wp': case 'pb': case 'bk': case 'poe': case 'sbe': // R2.3r3: runs and bases from between pitches (R2.3r6: sbe)
           for (const r of e.sc) {
             score[e.h]++;
             const d = score[e.h] - score[1 - e.h];
@@ -363,10 +367,11 @@
       case 'DP': s = multiPlay(e, BB_VERB[e.bb] || 'grounds', pos); break;
       case 'FC': s = 'reaches on a fielder\'s choice, ' + pos; break;
       case 'E': s = 'reaches on an error by the ' + (ROLE[e.fl] || pos); break;
+      case 'CI': s = null; break; // R2.3r6: worded below
       case 'SF': s = 'hits a sacrifice fly to ' + pos; break;
       default: s = e.res;
     }
-    let line = who + ' ' + s + '.';
+    let line = s === null ? 'Catcher\'s interference; ' + who + ' to first.' : who + ' ' + s + '.';
     if (e.tag && !e.tag.ok) line += ' ' + name(g, e.tag.r) + ' is thrown out tagging from ' + BASE[e.tag.from] + '.';
     else if (e.tag && e.tag.ok && e.tag.from < 3) line += ' ' + name(g, e.tag.r) + ' tags up and takes ' + BASE[e.tag.from + 1] + '.';
     // R2.3r2: an error that only gave the runners a base (Claude's default wording, R2.3t's form).
@@ -418,6 +423,17 @@
           score[e.h] += e.sc.length;
           out.push('  ' + moveText(g, e) + (e.sc.length ? ' ' + T[0].code + ' ' + score[0] + ', ' + T[1].code + ' ' + score[1] + '.' : ''));
           break;
+        case 'sbe': { // R2.3r6: joined to the steal's line: "... steals second and takes third on the throwing error."
+          score[e.h] += e.sc.length;
+          const k = e.bs.indexOf(e.r), more = [];
+          for (let m = k + 1; m <= 2 && e.bs[m]; m++) more.push(name(g, e.bs[m]) + (m === 2 ? ' scores' : ' to ' + BASE[m + 2]));
+          const tail = (k === 2 ? ' and scores on the throwing error' : ' and takes ' + BASE[k + 2] + ' on the throwing error') +
+            (more.length ? '; ' + list(more) : '') + '.' + (e.sc.length ? ' ' + T[0].code + ' ' + score[0] + ', ' + T[1].code + ' ' + score[1] + '.' : '');
+          const prev = out[out.length - 1];
+          if (prev && prev.endsWith(' steals ' + BASE[k + 1] + '.')) out[out.length - 1] = prev.slice(0, -1) + tail;
+          else out.push('  ' + name(g, e.r) + tail.replace(/^ and /, ' '));
+          break;
+        }
         case 'half':
           out.push('  ' + e.runs + (e.runs === 1 ? ' run' : ' runs') + ', ' + e.lob + ' left on base.');
           break;

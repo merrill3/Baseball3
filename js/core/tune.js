@@ -1128,7 +1128,12 @@
     fly: 0.00225,      // a dropped fly ball or line drive (0.009 x 0.25, R2.3r2)
     hard: 2,           // multiplier on a diving or running play
     adv: 0.0224,       // R2.3r2: an outfielder misplays a hit (the runners and the batter take a base more), x Hands; fitted on seeds 1-2 to 0.15 a team-game
-    advIn: 0.5         // R2.3r2: the same on a force play's relay, as a share of adv (named, not fitted)
+    advIn: 0.5,        // R2.3r2: the same on a force play's relay, as a share of adv (named, not fitted)
+    // R2.3r6 (state.md 337): catcher's interference, a chance per plate appearance at the batter's first swing (fitted on
+    // seeds 13-14 to B-Ref's XI, 0.019 a team-game, r1 290), and the catcher's throw getting away on a steal that was safe,
+    // a chance per such throw (fitted on seeds 13-14 to 0.010 a team-game, a measured ceiling, r6 fix (b))
+    ci: 0.00059,
+    stealThrow: 0.017
   };
 
   // R2.3r3 (phase2-r23.md 6.3 item 1j): wild pitches, passed balls, balks, pickoff-throw errors and the dropped third strike.

@@ -23,8 +23,8 @@ const cache = require('./cache');
 
 const ENGINE = ['bat_score', 'post_bat_score', 'spray', 'timing']; // engine-only: score before / after the pitch, spray angle, timing
 const COLUMNS = reduce.COLUMNS.concat(ENGINE);
-const DESC = { B: 'ball', C: 'called_strike', S: 'swinging_strike', F: 'foul', X: 'hit_into_play', H: 'hit_by_pitch' };
-const TYPE = { B: 'B', H: 'B', C: 'S', S: 'S', F: 'S', X: 'X' };
+const DESC = { B: 'ball', C: 'called_strike', S: 'swinging_strike', F: 'foul', X: 'hit_into_play', H: 'hit_by_pitch', I: 'foul' }; // I: R2.3r6, catcher's interference (Statcast logs a foul)
+const TYPE = { B: 'B', H: 'B', C: 'S', S: 'S', F: 'S', X: 'X', I: 'S' };
 const BBT = { ground: 'ground_ball', line: 'line_drive', fly: 'fly_ball', popup: 'popup' };
 const OUTS = { GO: 1, FO: 1, LO: 1, PO: 1 };
 
@@ -40,6 +40,7 @@ function event(pa) {
   if (r === 'HR') return 'home_run';
   if (r === 'SF') return 'sac_fly';
   if (r === 'E') return 'field_error';
+  if (r === 'CI') return 'catcher_interf'; // R2.3r6
   if (r === 'DP') return pa.bb === 'ground' ? 'grounded_into_double_play' : 'double_play';
   if (r === 'FC') return pa.out > 0 ? 'fielders_choice_out' : 'fielders_choice';
   if (OUTS[r]) return 'field_out';

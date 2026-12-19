@@ -25,7 +25,8 @@ function checkBox(B3, g) {
     const hits = mine.filter((e) => ['1B', '2B', '3B', 'HR'].indexOf(e.res) >= 0).length;
     want(t.H === hits && sum(t.batting, 'H') === hits && sum(opp.pitching, 'H') === hits, side + ': hits');
     want(opp.E === pas.filter((e) => e.h === side && (e.res === 'E' || e.err)).length +
-      g.log.filter((e) => e.e === 'poe' && e.h === side).length, side + ': errors'); // R2.3r2: and advance-only errors; R2.3r3: and pickoff-throw errors
+      g.log.filter((e) => e.e === 'poe' && e.h === side).length + pas.filter((e) => e.h === side && e.res === 'CI').length +
+      g.log.filter((e) => e.e === 'sbe' && e.h === side).length, side + ': errors'); // R2.3r2: and advance-only errors; R2.3r3: and pickoff-throw errors; R2.3r6: and catcher's interference and steal throws (E-2)
     // Outs as innings pitched: the other team's pitchers got every out this team made.
     const outsMade = halves.filter((e) => e.h === side).reduce((a, e) => a + e.outs, 0);
     want(sum(opp.pitching, 'outs') === outsMade, side + ': pitchers\' outs ' + sum(opp.pitching, 'outs') + ' vs outs made ' + outsMade);
@@ -38,9 +39,9 @@ function checkBox(B3, g) {
     want(t.PA === mine.length && sum(t.batting, 'PA') === mine.length && sum(opp.pitching, 'BF') === mine.length, side + ': PA count');
     for (const b of t.batting) {
       const singles = b.H - b['2B'] - b['3B'] - b.HR;
-      const outcomes = singles + b['2B'] + b['3B'] + b.HR + b.BB + b.HBP + b.K + b.OUT + b.GIDP + b.FC + b.ROE + b.SF;
+      const outcomes = singles + b['2B'] + b['3B'] + b.HR + b.BB + b.HBP + b.K + b.OUT + b.GIDP + b.FC + b.ROE + b.SF + b.CI; // R2.3r6: + CI
       want(b.PA === outcomes, b.id + ': PA ' + b.PA + ' vs outcomes ' + outcomes);
-      want(b.PA === b.AB + b.BB + b.HBP + b.SF, b.id + ': PA vs AB + BB + HBP + SF');
+      want(b.PA === b.AB + b.BB + b.HBP + b.SF + b.CI, b.id + ': PA vs AB + BB + HBP + SF + CI'); // R2.3r6: catcher's interference is a PA with no AB
       want(b.AB === b.H + b.K + b.OUT + b.GIDP + b.FC + b.ROE, b.id + ': AB vs its outcomes');
       want(singles >= 0, b.id + ': negative singles');
     }
