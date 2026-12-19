@@ -174,3 +174,8 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | C | k4f: the noise check's centre is the six sets' own mean, per-seed parts pooled over positions, each ledger part on its own mean | a centre per position | state 326 | |
 | Dec 19 | C | k4f: `spotSd`'s scale as one multiplier on both axes, in the tweak (no new engine key) | a new tune key; per-axis scales | state 326 | |
 | Dec 19 | C | k4f: seeds 4–9 runs reused from k4d (`js/` identical); fit probes start from k4e's q2 levers with the count factors added | re-run seeds 4–9; start at levers 1 | state 326 | |
+| Dec 19 | — | The reach check before a shipping packet: **owner's choice** | none | charter 5.9, state 331 | owner's choice |
+| Dec 19 | — | A seven-item plan review before every packet or wave: **owner's choice** | none | charter 5.10, state 331 | owner's choice |
+| Dec 19 | S | k4 closed after five runs; the head's locations stay, the pairing shortfall logged | a sixth run on the cap or relc | state 329 | |
+| Dec 19 | S | k2's tunnel term centred so the league's chase is unchanged; its asymmetric form reads the arsenal's expected matching (no memory across games) | an uncentred term with a BB lever; a per-pitcher history | state 331 | |
+| Dec 19 | S | The noise check re-centres every part on the unchanged engine's mean (spread only) | widen to absorb the start's level | charter 5.6, state 323 | |

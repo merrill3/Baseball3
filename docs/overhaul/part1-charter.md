@@ -97,4 +97,14 @@ Part of the anti-drift anchor: the *way* Claude decides is fixed here, so its de
 7. **A lever for each moved target** (owner's choice, Dec 18, 2026; `state.md` 299): when a mechanism is expected to move more than one gated target (zone % and walks; errors and runs), the rule names **one fitted lever per such target**, each a named key fitted to an MLB number, all listed before the data. Tie-breaker 3 still holds: never a level fix (such as `offLoss`) that hides one type's error, and a hold still has to be on the packet's list.
 8. **No loosening after the data** (5.4, restated): a rule that has seen a packet's numbers isn't changed for that packet. A packet that failed an older, unchecked rule is re-run on fresh seeds under the checked rule, not re-judged on the numbers it already showed.
 
+9. **The reach check** (owner's choice, Dec 19, 2026; `state.md` 331): before a shipping packet goes out, every fitted lever is put at its bounds (one seed is enough), or, when the mechanism isn't built yet, its reach is worked out from measured numbers, and every target must lie inside what the levers can reach. A target out of reach turns the packet into a measuring packet first. The check also lists every gated number the mechanism will move, so each gets a lever or a named reason it won't move (5.7).
+10. **The plan review before every packet or wave** (owner's choice, Dec 19, 2026; `state.md` 331): before a packet or a wave is dispatched, the architect walks this list and records the answers in the `state.md` section that writes the packet:
+    1. **Earlier reports:** does any earlier report already show a target out of reach, a cause refuted, or a limit hit? (k4e repeated k4d's cap.)
+    2. **Definitions:** does every target use the definition the engine was fitted on? (k4d's zone box against the engine's attack zone.)
+    3. **The rule against itself:** can a point pass every gate at once? (j3b's K % gate against its ledger list.) Is each gated number either moved with a lever or named as unmoved?
+    4. **The reach check** (5.9).
+    5. **Levels:** does any gated part already sit outside its band on the starting engine (5.6's level rules)?
+    6. **State and saves:** does the mechanism need memory across games, a save change or a shown change? (Each is named, or designed out.)
+    7. **A prediction:** the architect's expected outcome and the main risk, one line each, written before dispatch (the owner may add one: the practice plan), so the review can be checked against the result.
+
 *Amendment (owner's choice, Dec 18, 2026; `state.md` 274): **Craftiness is scratched** as a rating (MLB shows a sequencing style but no payoff). The league-wide tunnel physics stays. The catcher's part lives on as its own rating, Game Calling, at its measured worth. Tunneling as a learned skill goes to player development (M6).*
