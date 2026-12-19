@@ -4980,3 +4980,15 @@ k4e's rule (3h), unchanged, judged by `tools/lib/audit/r23k4f/judge.js` (k4e's p
 - **So the answer key is corrected to the text** (`rescore.js` v2 in the next packet: the strict reading, walk-offs, ROE runners never earned, a team-level count beside the pitchers'), and the earned share is judged on the team-level count.
 - **Classed as a spec error** (outcomes log): the architect named r4's key the answer key without a second reader checking its conventions against 9.16. R1 would have caught convention 2 (r4 had flagged it itself).
 - **Two strikes (R2):** the errors-and-earned-share goal has had three shipping attempts (r2, r3, r5), two of them before R2 existed. A fourth build needs the owner's OK. **Proposed (r6):** the strict reading and the corrected key, catcher's interference and steal-throw errors (r4's third branch; what total errors still lacks), all on r5's candidate, judged on fresh seeds 13–15 with the team-level earned share; the plan review and R1 first.
+
+## 336. r6 written; its plan review (Dec 19, 2026; architect session 2; the owner's OK for a fourth build, R2)
+- **r6** (`phase2-r23.md` 6.3 item 1p; report 337; Opus medium, cloud): r5's candidate plus the strict reading, the answer key v2 (the four readings ruled in 335; a team-level count), catcher's interference and steal-throw errors (r4's third branch), judged on fresh seeds 13–15, R5 on 16–18.
+- **The plan review (5.10):**
+  1. **Earlier reports:** r5 under the strict reading read .920–.925 on seeds 10–12 (inside the band); total errors sat at 0.403, the floor, short by the unbuilt errors (about 0.03). r1 measured XI 0.017–0.021 and steal throws 0.011–0.018. No limit hit before.
+  2. **Definitions:** the earned share on B-Ref's team-level ER (335 ruling 2), not the pitchers' sum; total errors = ROE + advance-only + pickoff + CI + steal-throw.
+  3. **The rule against itself:** XI and steal errors add runners and a few runs (about +0.01 a team-game), inside runs' band; they add unearned runs (each run they cause is unearned), moving the earned share down slightly (toward the band). Nothing contradicts. Gated numbers they move: total errors, earned share, runs (gated); the ledger's running part (exempt, as r3's).
+  4. **Reach:** two rate levers, each a chance per event with the target a small fraction of events: in reach.
+  5. **Levels:** none outside a band on the starting point (r5's before on seeds 10–12: earned share .910–.915, inside).
+  6. **State and saves:** no memory across games; no save change; shown changes: box lines and play-by-play (the architect's browser checks).
+  7. **Prediction (architect):** passes; earned share about .918–.924, total errors about 0.43. **Main risk:** the team-level count implementation disagreeing with key v2 by more than 0.2 % on an edge case (walk-off, extra innings).
+- **R1, the second reader:** a Sonnet cloud session reads r6 against 9.16, r4, r5 and the charter before dispatch (below); its findings and the architect's answers are added here before r6 goes out.
