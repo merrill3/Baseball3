@@ -43,7 +43,7 @@ Dec 19, 2026 (architect session 3; based on docs version 330; Phase 2 branch `cl
 
 **Watched, not targets** (each will be named in c2 as gated with a lever, held, or expected to stay put: R6): runs, HR, AVG, OBP, SLG, BABIP, doubles, triples, K %, BB %, GIDP (grounders' direction moves double plays), errors and ROE (grounders' share and hardness move them), the earned share, mean LA, pop-ups, `wallBack`'s rows (below).
 
-### 2.2 c1: the contact levers measured (Opus medium, cloud; tools only, ships nothing; report assigned at dispatch)
+### 2.2 c1: the contact levers measured (Opus medium, a Duet thread session (owner's rule, Dec 19: Opus medium work goes to Duet); tools only, ships nothing; report assigned at dispatch)
 
 **Starts after R2.4t merges** (its ledger runs need the fixed exporter). **Seeds** (charter 5.13; Claude's default, 383): the sweep on **73, 74, 75**; c2's fit may reuse them; **79–84** are reserved for c2's noise check and **85–90** for its judge; nothing here reads 79–90. Check `state.md` and `tools/lib/audit/` for any use of 73–90 first.
 
