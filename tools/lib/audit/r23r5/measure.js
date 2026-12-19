@@ -31,12 +31,14 @@ for (const seed of seeds) {
   const L = B3.league.create(seed), S = B3.season.create(L, { user: null });
   const t = { games: 0, roe: 0, advHit: 0, advRelay: 0, runs: 0, er: 0, hr: 0, byPos: {}, wp: 0, pb: 0, bk: 0, poe: 0, k3: 0,
     betweenRuns: 0, moved: 0, unearned: {}, byState: {}, byCell: {}, steps: {}, stepsAll: 0,
-    oRuns: 0, oDis: 0, oMineE: 0, oMineU: 0, oKinds: {}, oEx: [], oCount: 0, oWhy: {}, oAbsentE: 0, onePitRuns: 0, onePitDis: 0 };
+    oRuns: 0, oDis: 0, oMineE: 0, oMineU: 0, oKinds: {}, oEx: [], oCount: 0, oWhy: {}, oAbsentE: 0, onePitRuns: 0, onePitDis: 0, oStrictRuns: 0, oStrictE: 0, oPrimE: 0 };
   const line = (e) => e.e === 'pa' ? e.res + (e.k3 ? '(k3)' : '') + (e.err ? '+err' + e.err.bases : '') + ' ' + e.b + ' (out ' + e.o + ') bases ' + e.bs.map((x) => x ? x.slice(1) : '-').join(',') + (e.sc.length ? '  RUNS ' + e.sc.map((s) => s.r.slice(1) + ' [' + s.p.slice(1) + ']' + (s.er ? ' earned' : ' unearned')).join(', ') : '')
     : e.e + ' ' + (e.r || '') + (e.sc && e.sc.length ? '  RUNS ' + e.sc.map((s) => s.r.slice(1) + (s.er ? ' earned' : ' unearned')).join(', ') : '');
   const oracle = (evs, gameNo, walkoff) => {
     if (!evs.length) return;
     const mine = rescore(evs), eng = [];
+    for (const v of rescore(evs, { strictROE: true })) { t.oStrictRuns++; if (v.earned) t.oStrictE++; }
+    for (const v of mine) if (v.earned) t.oPrimE++;
     evs.forEach((e, idx) => (e.sc || []).forEach((s) => eng.push({ i: idx, r: s.r, er: !!s.er })));
     if (mine.length !== eng.length) { t.oCount++; return; }
     const pits = new Set(evs.map((e) => e.p).filter((x) => x)), one = pits.size <= 1;
@@ -134,7 +136,8 @@ for (const seed of seeds) {
     errors_by_pos_tg: perObj(t.byPos),
     oracle: { runs: t.oRuns, disagree: t.oDis, disagree_pct: +(100 * t.oDis / t.oRuns).toFixed(3), key_earned_engine_unearned: t.oMineE, key_unearned_engine_earned: t.oMineU,
       one_pitcher_runs: t.onePitRuns, one_pitcher_disagree_pct: +(100 * t.onePitDis / t.onePitRuns).toFixed(3), count_mismatch_halves: t.oCount,
-      key_earned_runner_outside_R: t.oAbsentE, by_kind: t.oKinds, examples: t.oEx },
+      key_earned_runner_outside_R: t.oAbsentE, key_earned_share: +(t.oPrimE / t.oRuns).toFixed(4),
+      key_strictROE_earned_share: +(t.oStrictE / t.oStrictRuns).toFixed(4), by_kind: t.oKinds, examples: t.oEx },
     unearned_by_rescore_tg: perObj(t.oWhy), unearned_per_error: +((t.runs - t.er) / (t.roe + adv + t.poe)).toFixed(4), wppb_by_bases_tg: perObj(t.byState), wppb_by_cell_tg: perObj(t.byCell), steps_by_cell_tg: perObj(t.steps), steps_tg: per(t.stepsAll) };
   res.seasons.push(r);
   console.log('seed ' + seed + ': WP ' + r.wp_tg + ', PB ' + r.pb_tg + ', BK ' + r.bk_tg + ', POE ' + r.poe_tg + ', K3 ' + r.k3_tg +
