@@ -1,0 +1,4 @@
+MLB-2024-26    triples 0.137 a team-game; left line 0.010 (7 %), left gap 0.012 (9 %), center 0.032 (24 %), right gap 0.033 (24 %), right line 0.050 (36 %); no spray 1
+head           triples 0.150 a team-game; left line 0.001 (1 %), left gap 0.035 (23 %), center 0.007 (5 %), right gap 0.106 (71 %), right line 0.001 (1 %)
+start          triples 0.066 a team-game; left line 0.000 (0 %), left gap 0.016 (25 %), center 0.004 (6 %), right gap 0.045 (69 %), right line 0.000 (0 %)
+point          triples 0.136 a team-game; left line 0.000 (0 %), left gap 0.032 (24 %), center 0.005 (4 %), right gap 0.097 (71 %), right line 0.001 (1 %)

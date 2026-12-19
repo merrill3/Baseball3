@@ -49,8 +49,6 @@
     pos: {
       P: [0, 56], C: [0, -3],
       '1B': polar(104, 33), '2B': polar(148, 14), SS: polar(148, -13), '3B': polar(104, -32),
-      // R2.3j3b2: the outfielders' depth offset is BALL.ofDeep (feet along their own angles, B3.ball defense), so these are the
-      // Session 23 spots again (j3b had moved them 15 ft deeper here).
       LF: polar(282, -31), CF: polar(325, 0), RF: polar(282, 31)
     },
     // Degrees fielders shift toward a batter's pull side. Session 23 (Claude's default): the outfield refitted on Statcast 2024's

@@ -1,0 +1,62 @@
+R2.3j3b3 judgement on seeds 19, 20, 21: the rule widened by step 0's f = 1.3 (spread only)
+
+| part | band (as written) | s19 | s20 | s21 | start 19 / 20 / 21 | head 19 / 20 / 21 | verdict | as written |
+|---|---|---|---|---|---|---|---|---|
+| HR a team-game | 1.049–1.231 (1.07–1.21) | 1.111 | 1.152 | 1.148 | 1.115 / 1.167 / 1.163 | 1.145 / 1.191 / 1.229 | pass | pass |
+| mean LA | 12.49–14.31 (12.7–14.1) | 13.73 | 13.65 | 13.45 | 13.53 / 13.72 / 13.58 | 14.78 / 14.73 / 14.73 | pass | pass |
+| opposite fly balls' HR % | 1.75–8.25 (2.5–7.5) | 6.21 | 6.65 | 6.93 | 6.20 / 6.26 / 6.47 | 16.86 / 17.88 / 18.10 | pass | pass |
+| K % | 21.85–23.15 (22–23) | 22.03 | 22.39 | 22.68 | 22.07 / 22.23 / 22.63 | 24.56 / 24.84 / 24.93 | pass | pass |
+| GIDP a team-game | 0.608–0.712 (0.62–0.7) | 0.663 | 0.657 | 0.651 | 0.637 / 0.652 / 0.630 | 0.820 / 0.868 / 0.833 | pass | pass |
+| pop-ups a team-game | 2.140–3.180 (2.26–3.06) | 2.757 | 2.670 | 2.635 | 2.731 / 2.652 / 2.697 | 2.798 / 2.715 / 2.710 | pass | pass |
+| 95+ mph fly balls a team-game | 1.930–2.970 (2.05–2.85) | 2.247 | 2.308 | 2.309 | 2.200 / 2.278 / 2.278 | 2.312 / 2.362 / 2.383 | pass | pass |
+| doubles a team-game | 1.518–1.712 (1.54–1.69) | 1.582 | 1.588 | 1.559 | 1.622 / 1.610 / 1.564 | 1.607 / 1.621 / 1.656 | pass | pass |
+| triples a team-game | 0.101–0.179 (0.11–0.17) | 0.134 | 0.140 | 0.135 | 0.067 / 0.066 / 0.063 | 0.158 / 0.146 / 0.145 | pass | pass |
+| low tercile bloops' hit rate | 0.630–0.708 (0.639–0.699) | 0.633 | 0.645 | 0.636 | 0.640 / 0.651 / 0.646 | 0.567 / 0.543 / 0.563 | pass | fail |
+| Lift's balls-in-play slope (pooled) | -1.41 to 1.20 (-1.11 to 0.9) | -1.11 |  |  | -0.29 | 0.24 | pass | fail |
+
+levels (fix (f)): whiffs a swing by type, the triple's mean against the start's on the same seeds (band from step 0: 3.5 x SD x sqrt(2/3))
+  whiffFF   22.30 -> 22.34 (+0.04; band 1.37; MLB 21.76)  pass
+  whiffSI   13.51 -> 13.66 (+0.15; band 1.08; MLB 13.59)  pass
+  whiffFC   23.00 -> 22.71 (-0.29; band 1.61; MLB 22.82)  pass
+  whiffSL   32.83 -> 32.87 (+0.04; band 1.23; MLB 32.70)  pass
+  whiffCU   32.11 -> 32.13 (+0.02; band 0.77; MLB 31.58)  pass
+  whiffCH   31.10 -> 30.82 (-0.28; band 1.30; MLB 31.01)  pass
+  whiffFS   34.04 -> 33.76 (-0.28; band 1.68; MLB 34.41)  pass
+
+HR read as drift against the start (fix (g); read, not gated): 1.148 -> 1.137 (-0.011; band 0.054) inside
+runs on these seeds (read; the gate is on 25-30): 4.535 / 4.555 / 4.511 (start 4.539 / 4.577 / 4.414)
+
+the ledger (seeds pooled, against the head on the same seeds): parts past the widened bar 0.0650 (as written 0.05: 25 past, 3 off the list)
+  on the list        total|count                    0.083 ->   -0.352  (-0.436)
+  on the list        roll.FB|sum                    0.042 ->   -0.287  (-0.329)
+  on the list        class.FB_out|rate              0.346 ->    0.051  (-0.295)
+  on the list        total|quality                 -0.101 ->    0.189  (+0.291)
+  on the list        roll.FB|rate                   0.032 ->   -0.253  (-0.285)
+  on the list        group.hardFB|conversion        0.116 ->   -0.155  (-0.270)
+  on the list        class.K|rate                  -0.300 ->   -0.065  (+0.235)
+  on the list        roll.K|sum                    -0.383 ->   -0.163  (+0.220)
+  on the list        group.softFB|count             0.123 ->   -0.055  (-0.178)
+  on the list        roll.GB|sum                    0.170 ->    0.331  (+0.161)
+  on the list        class.GB_DP|rate              -0.148 ->    0.000  (+0.149)
+  on the list        roll.GB|rate                   0.271 ->    0.419  (+0.148)
+  on the list        group.hardFB|quality          -0.024 ->    0.117  (+0.142)
+  on the list        group.softGB|count            -0.039 ->   -0.178  (-0.139)
+  on the list        group.softGB|quality          -0.050 ->    0.060  (+0.110)
+  on the list        total|rate                     0.148 ->    0.256  (+0.108)
+  on the list        group.softGB|conversion        0.115 ->    0.218  (+0.103)
+  on the list        group.hardGB|conversion        0.024 ->    0.123  (+0.099)
+  on the list        group.LD|count                 0.062 ->   -0.033  (-0.095)
+  NAMED, AWAY       class.GB_1B|rate               0.191 ->    0.284  (+0.092)  FAIL
+  on the list        group.LD|conversion            0.204 ->    0.285  (+0.081)
+  on the list        class.FB_1B|rate              -0.067 ->   -0.001  (+0.067)
+  fix (e), as written: the four named classes must each move toward MLB (rate, against the head; head -> start -> point):
+    class.GB_out|rate   0.074 -> -0.008 -> 0.009  toward
+    class.FB_HR|rate    -0.195 -> -0.245 -> -0.256  AWAY: FAIL
+    class.GB_1B|rate    0.191 -> 0.251 -> 0.284  AWAY: FAIL
+    class.LD_out|rate   0.068 -> 0.118 -> 0.123  AWAY: FAIL
+  against the start (read): total|conversion +0.058, class.LD_3B|rate +0.053, total|rate +0.051
+
+the run level (owner's gate): runs on s25, s26, s27, s28, s29, s30: 4.526 / 4.473 / 4.517 / 4.544 / 4.465 / 4.464; mean 4.498 [4.3-4.6 absolute] pass
+HR beside it: 1.150 / 1.106 / 1.154 / 1.133 / 1.154 / 1.137; mean 1.139 (read)
+
+verdict: FAIL (ledger, ledger-named(FB_HR,GB_1B,LD_out))
