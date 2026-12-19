@@ -16,8 +16,8 @@
 
   const HIT = { '1B': 1, '2B': 2, '3B': 3, HR: 4 };
   const OUT_IN_PLAY = { GO: 1, FO: 1, LO: 1, PO: 1 };
-  const BAT_KEYS = ['PA', 'AB', 'R', 'H', '2B', '3B', 'HR', 'RBI', 'BB', 'HBP', 'K', 'SB', 'CS', 'SF', 'GIDP', 'FC', 'ROE', 'OUT'];
-  const PIT_KEYS = ['outs', 'BF', 'P', 'S', 'H', 'R', 'ER', 'BB', 'HBP', 'K', 'HR'];
+  const BAT_KEYS = ['PA', 'AB', 'R', 'H', '2B', '3B', 'HR', 'RBI', 'BB', 'HBP', 'K', 'SB', 'CS', 'SF', 'GIDP', 'FC', 'ROE', 'OUT', 'CI']; // CI: R2.3r6 (not a season stat)
+  const PIT_KEYS = ['outs', 'BF', 'P', 'S', 'H', 'R', 'ER', 'BB', 'HBP', 'K', 'HR', 'WP', 'BK']; // WP, BK: R2.3r3
 
   function ip(outs) { return Math.floor(outs / 3) + '.' + (outs % 3); }
 
@@ -71,6 +71,8 @@
           else if (e.res === 'FC') { b.AB++; b.FC++; }
           else if (e.res === 'E') { b.AB++; b.ROE++; def.E++; def.errors.push(e.fl === 'P' ? e.p : g.teams[1 - e.h].byPos[e.fl]); }
           else if (e.res === 'SF') b.SF++;
+          else if (e.res === 'CI') { b.CI++; def.E++; def.errors.push(g.teams[1 - e.h].byPos.C); } // R2.3r6: a PA, no AB, E-2
+          if (e.err) { def.E++; def.errors.push(e.err.pos === 'P' ? e.p : g.teams[1 - e.h].byPos[e.err.pos]); } // R2.3r2: no ROE
           for (const s of e.sc) {
             bat[s.r].R++; off.R++;
             pit[s.p].R++;
@@ -80,6 +82,19 @@
         }
         case 'sb': bat[e.r].SB++; break;
         case 'cs': bat[e.r].CS++; pit[e.p].outs++; break;
+        // R2.3r3: a wild pitch, passed ball, balk or pickoff throw that gets away; every runner took a base. A pickoff throw's
+        // error is the pitcher's (E-1); the passed ball is the catcher's (his fielding line).
+        case 'wp': case 'pb': case 'bk': case 'poe': case 'sbe':
+          if (e.e === 'wp') pit[e.p].WP++;
+          if (e.e === 'bk') pit[e.p].BK++;
+          if (e.e === 'poe') { def.E++; def.errors.push(e.p); }
+          if (e.e === 'sbe') { def.E++; def.errors.push(e.c); } // R2.3r6: the catcher's throw on a steal got away
+          for (const s of e.sc) {
+            bat[s.r].R++; off.R++;
+            pit[s.p].R++;
+            if (s.er) pit[s.p].ER++;
+          }
+          break;
         case 'half': line[e.h][e.i - 1] = e.runs; off.LOB += e.lob; break;
         default: break; // placed, sub, adv, end
       }
@@ -110,12 +125,13 @@
   // ---- Fielding (Session 38) ----
   // A line for each fielder (lineup players but the DH, and each pitcher): outs he was in the field for, putouts, assists,
   // errors. Credits come from each ball in play's pa.po and pa.a (B3.game, from the play script); a strikeout is the
-  // catcher's putout; caught stealing is the catcher's assist and the putout of the cover man (B3.ball's: second base
+  // catcher's putout (not one that got by him: R2.3r3); a passed ball is the catcher's PB and a pickoff throw that gets away the
+  // pitcher's error; caught stealing is the catcher's assist and the putout of the cover man (B3.ball's: second base
   // SS, third base 3B, home the pitcher); a pitcher's credits go to the one on the mound.
   const CS_COVER = { 1: 'SS', 2: '3B', 3: 'P' }; // by the base the runner left
   function fielding(g, side, box) {
     const t = g.teams[side], rows = {}, list = [];
-    const row = (id, pos) => { if (!rows[id]) { rows[id] = { id: id, pos: pos, outs: 0, PO: 0, A: 0, E: 0 }; list.push(rows[id]); } return rows[id]; };
+    const row = (id, pos) => { if (!rows[id]) { rows[id] = { id: id, pos: pos, outs: 0, PO: 0, A: 0, E: 0, PB: 0 }; list.push(rows[id]); } return rows[id]; };
     for (const id of t.lineup) if (t.pos[id] !== 'DH') row(id, t.pos[id]);
     for (const p of box.pitching) row(p.id, 'P').outs = p.outs;
     let total = 0;
@@ -127,14 +143,18 @@
       if (e.e === 'sub' && e.side === side) { cur = e.in; continue; }
       if (e.h === side) continue; // his team batting
       if (e.e === 'pa') {
-        if (e.res === 'K') rows[who('C')].PO++;
+        if (e.res === 'K' && !e.k3) rows[who('C')].PO++;
         if (e.po) for (const pos of e.po) rows[who(pos)].PO++;
         if (e.a) for (const pos of e.a) rows[who(pos)].A++;
         if (e.res === 'E') rows[who(e.fl)].E++;
+        if (e.err) rows[who(e.err.pos)].E++; // R2.3r2: an error that only gave the runners a base
+        if (e.res === 'CI') rows[who('C')].E++; // R2.3r6: catcher's interference
       } else if (e.e === 'cs') {
         rows[who('C')].A++;
         rows[who(CS_COVER[e.from])].PO++;
-      }
+      } else if (e.e === 'pb') rows[who('C')].PB++;
+      else if (e.e === 'poe') rows[who('P')].E++;
+      else if (e.e === 'sbe') rows[who('C')].E++; // R2.3r6
     }
     return list;
   }
@@ -183,6 +203,15 @@
           bases = e.bs.slice();
           break;
         }
+        case 'wp': case 'pb': case 'bk': case 'poe': case 'sbe': // R2.3r3: runs and bases from between pitches (R2.3r6: sbe)
+          for (const r of e.sc) {
+            score[e.h]++;
+            const d = score[e.h] - score[1 - e.h];
+            if (d === 1) take[e.h] = { rec: cur[e.h], charged: r.p };
+            if (d === 0) { const en = entry[cur[1 - e.h]]; if (en && en.sit && !en.blown) { en.blown = true; out.BS.push(cur[1 - e.h]); } }
+          }
+          bases = e.to.slice();
+          break;
         case 'sb': bases[e.from] = bases[e.from - 1]; bases[e.from - 1] = null; break;
         case 'cs': outs[e.p] = (outs[e.p] || 0) + 1; bases[e.from - 1] = null; break;
         case 'adv': bases[e.to - 1] = bases[e.from - 1]; bases[e.from - 1] = null; break;
@@ -285,6 +314,15 @@
       for (const p of t.pitching) {
         out.push(nameCell(p.name, LABEL_W) + pad(p.IP, 5) + ['H', 'R', 'ER', 'BB', 'K', 'HR'].map((k) => pad(p[k], 4)).join('') + pad(p.P + '-' + p.S, 7));
       }
+      // R2.3r3: wild pitches and balks by the pitchers, passed balls by the catcher; a line only when there are any.
+      const notes = [];
+      for (const k of ['WP', 'BK']) {
+        const who = t.pitching.filter((p) => p[k]).map((p) => p.name + (p[k] > 1 ? ' ' + p[k] : ''));
+        if (who.length) notes.push(k + ': ' + who.join(', '));
+      }
+      const pbs = (t.fielding || []).filter((f) => f.PB).map((f) => name(g, f.id) + (f.PB > 1 ? ' ' + f.PB : ''));
+      if (pbs.length) notes.push('PB: ' + pbs.join(', '));
+      if (notes.length) out.push(notes.join('. ') + '.');
     }
     return out.join('\n');
   }
@@ -318,7 +356,10 @@
       case 'HR': s = 'homers to ' + dir + (e.sc.length === 4 ? ' (grand slam)' : ''); break;
       case 'BB': s = 'walks'; break;
       case 'HBP': s = 'is hit by a pitch'; break;
-      case 'K': s = 'strikes out ' + (lastPitch && lastPitch.r === 'C' ? 'looking' : 'swinging'); break;
+      case 'K':
+        s = 'strikes out ' + (lastPitch && lastPitch.r === 'C' ? 'looking' : 'swinging');
+        if (e.k3) s += '. Strike three gets by the catcher; ' + who + ' reaches first'; // R2.3r3
+        break;
       case 'GO': s = 'grounds out to ' + pos; break;
       case 'FO': case 'LO': case 'PO':
         s = e.out >= 2 ? multiPlay(e, CAUGHT_VERB[e.res], pos) : CAUGHT_VERB[e.res] + ' out to ' + pos;
@@ -326,16 +367,30 @@
       case 'DP': s = multiPlay(e, BB_VERB[e.bb] || 'grounds', pos); break;
       case 'FC': s = 'reaches on a fielder\'s choice, ' + pos; break;
       case 'E': s = 'reaches on an error by the ' + (ROLE[e.fl] || pos); break;
+      case 'CI': s = null; break; // R2.3r6: worded below
       case 'SF': s = 'hits a sacrifice fly to ' + pos; break;
       default: s = e.res;
     }
-    let line = who + ' ' + s + '.';
+    let line = s === null ? 'Catcher\'s interference; ' + who + ' to first.' : who + ' ' + s + '.';
     if (e.tag && !e.tag.ok) line += ' ' + name(g, e.tag.r) + ' is thrown out tagging from ' + BASE[e.tag.from] + '.';
     else if (e.tag && e.tag.ok && e.tag.from < 3) line += ' ' + name(g, e.tag.r) + ' tags up and takes ' + BASE[e.tag.from + 1] + '.';
+    // R2.3r2: an error that only gave the runners a base (Claude's default wording, R2.3t's form).
+    if (e.err && e.err.r.length) {
+      line += ' ' + list(e.err.r.map((id) => name(g, id))) + (e.err.r.length > 1 ? ' advance' : ' advances') + ' on an error by the ' +
+        (ROLE[e.err.pos] || B3.data.POS_NAME[e.err.pos] || e.err.pos) + '.';
+    }
     const runners = e.sc.filter((x) => !(e.res === 'HR' && x.r === e.b));
     if (runners.length) line += ' ' + list(runners.map((x) => name(g, x.r))) + (runners.length > 1 ? ' score.' : ' scores.');
     if (e.rbi && e.res !== 'HR') line += ' (' + e.rbi + ' RBI)';
     return line;
+  }
+
+  // R2.3r3: what happened between pitches, and where each runner went (Claude's default wording; no pronouns).
+  const MOVE = { wp: 'Wild pitch', pb: 'Passed ball', bk: 'Balk', poe: 'Pickoff throw gets away' };
+  function moveText(g, e) {
+    const went = [];
+    for (let k = 2; k >= 0; k--) if (e.bs[k]) went.push(name(g, e.bs[k]) + (k === 2 ? ' scores' : ' to ' + BASE[k + 2]));
+    return MOVE[e.e] + '; ' + list(went) + '.';
   }
 
   function plays(g) {
@@ -364,6 +419,21 @@
         case 'sb': out.push('  ' + name(g, e.r) + ' steals ' + BASE[e.from + 1] + '.'); break;
         case 'cs': out.push('  ' + name(g, e.r) + ' is caught stealing ' + BASE[e.from + 1] + '.'); break;
         case 'adv': out.push('  ' + name(g, e.r) + ' takes ' + BASE[e.to] + ' on the throw.'); break;
+        case 'wp': case 'pb': case 'bk': case 'poe':
+          score[e.h] += e.sc.length;
+          out.push('  ' + moveText(g, e) + (e.sc.length ? ' ' + T[0].code + ' ' + score[0] + ', ' + T[1].code + ' ' + score[1] + '.' : ''));
+          break;
+        case 'sbe': { // R2.3r6: joined to the steal's line: "... steals second and takes third on the throwing error."
+          score[e.h] += e.sc.length;
+          const k = e.bs.indexOf(e.r), more = [];
+          for (let m = k + 1; m <= 2 && e.bs[m]; m++) more.push(name(g, e.bs[m]) + (m === 2 ? ' scores' : ' to ' + BASE[m + 2]));
+          const tail = (k === 2 ? ' and scores on the throwing error' : ' and takes ' + BASE[k + 2] + ' on the throwing error') +
+            (more.length ? '; ' + list(more) : '') + '.' + (e.sc.length ? ' ' + T[0].code + ' ' + score[0] + ', ' + T[1].code + ' ' + score[1] + '.' : '');
+          const prev = out[out.length - 1];
+          if (prev && prev.endsWith(' steals ' + BASE[k + 1] + '.')) out[out.length - 1] = prev.slice(0, -1) + tail;
+          else out.push('  ' + name(g, e.r) + tail.replace(/^ and /, ' '));
+          break;
+        }
         case 'half':
           out.push('  ' + e.runs + (e.runs === 1 ? ' run' : ' runs') + ', ' + e.lob + ' left on base.');
           break;

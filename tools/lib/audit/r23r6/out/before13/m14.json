@@ -1,0 +1,375 @@
+{
+ "seeds": [
+  "14"
+ ],
+ "tweak": null,
+ "seasons": [
+  {
+   "seed": "14",
+   "games": 2430,
+   "team_games": 4860,
+   "roe_tg": 0.4914,
+   "adv_tg": 0,
+   "adv_hit_tg": 0,
+   "adv_relay_tg": 0,
+   "poe_tg": 0,
+   "errors_tg": 0.4914,
+   "wp_tg": 0,
+   "pb_tg": 0,
+   "wppb_tg": 0,
+   "bk_tg": 0,
+   "bkpoe_tg": 0,
+   "k3_tg": 0,
+   "runs_tg": 4.5016,
+   "hr_tg": 1.1953,
+   "earned_share": 0.9156,
+   "unearned_tg": 0.38,
+   "unearned_by_source_tg": {
+    "ROE": 0.1422,
+    "other": 0.1691,
+    "placed": 0.0687
+   },
+   "between_runs_tg": 0,
+   "runners_moved_per_event": null,
+   "errors_by_pos_tg": {
+    "1B": 0.0644,
+    "2B": 0.1056,
+    "3B": 0.1107,
+    "C": 0.0066,
+    "CF": 0.02,
+    "LF": 0.0136,
+    "P": 0.0204,
+    "RF": 0.0142,
+    "SS": 0.136
+   },
+   "oracle": {
+    "runs": 21878,
+    "disagree": 267,
+    "disagree_pct": 1.22,
+    "key_earned_engine_unearned": 210,
+    "key_unearned_engine_earned": 57,
+    "one_pitcher_runs": 12896,
+    "one_pitcher_disagree_pct": 0.969,
+    "count_mismatch_halves": 0,
+    "key_earned_runner_outside_R": 0,
+    "key_earned_share": 0.9226,
+    "key_strictROE_earned_share": 0.9105,
+    "by_kind": {
+     "key earned, engine unearned": 122,
+     "key unearned (after3), engine earned: more than one pitcher": 51,
+     "key unearned (roe), engine earned: more than one pitcher": 2,
+     "key earned, engine unearned: more than one pitcher": 87,
+     "key unearned (after3), engine earned: the walk-off play": 4,
+     "key earned, engine unearned: an adv event in the half": 1
+    },
+    "examples": [
+     {
+      "kind": "key earned, engine unearned",
+      "game": 11,
+      "inning": 1,
+      "half": 0,
+      "scorer": "p805",
+      "story": [
+       "BB p805 (out 0) bases 805,-,-",
+       "1B p812 (out 0) bases 812,805,-",
+       "BB p801 (out 0) bases 801,812,805",
+       "E p811 (out 0) bases 811,801,812  RUNS 805 [855] unearned",
+       "SF p802 (out 1) bases 811,801,-  RUNS 812 [855] earned",
+       "GO p807 (out 2) bases -,811,801",
+       "GO p808 (out 3) bases -,-,811"
+      ]
+     },
+     {
+      "kind": "key earned, engine unearned",
+      "game": 26,
+      "inning": 9,
+      "half": 1,
+      "scorer": "p845",
+      "story": [
+       "1B p847 (out 0) bases 847,-,-",
+       "2B p845 (out 0) bases -,845,847",
+       "GO p843 (out 1) bases -,-,845  RUNS 847 [825] earned",
+       "E p870 (out 1) bases 870,-,-  RUNS 845 [825] unearned",
+       "LO p848 (out 2) bases 870,-,-",
+       "1B p842 (out 2) bases 842,-,870",
+       "FO p849 (out 3) bases 842,-,870"
+      ]
+     },
+     {
+      "kind": "key unearned (after3), engine earned: more than one pitcher",
+      "game": 46,
+      "inning": 7,
+      "half": 1,
+      "scorer": "p328",
+      "story": [
+       "1B p321 (out 0) bases 321,-,-",
+       "E p329 (out 0) bases 329,321,-",
+       "1B p323 (out 0) bases 323,329,-  RUNS 321 [278] earned",
+       "2B p347 (out 0) bases -,347,-  RUNS 329 [278] unearned, 323 [278] earned",
+       "HR p325 (out 0) bases -,-,-  RUNS 347 [278] earned, 325 [264] earned",
+       "2B p328 (out 0) bases -,328,-",
+       "BB p333 (out 0) bases 333,328,-",
+       "GO p327 (out 1) bases -,333,328",
+       "PO p324 (out 2) bases -,333,328",
+       "1B p321 (out 2) bases 321,-,-  RUNS 328 [264] earned, 333 [264] earned",
+       "1B p329 (out 2) bases 329,-,321",
+       "3B p323 (out 2) bases -,-,323  RUNS 321 [264] earned, 329 [266] earned",
+       "1B p347 (out 2) bases 347,-,-  RUNS 323 [266] earned",
+       "LO p325 (out 3) bases 347,-,-"
+      ]
+     },
+     {
+      "kind": "key unearned (after3), engine earned: more than one pitcher",
+      "game": 46,
+      "inning": 7,
+      "half": 1,
+      "scorer": "p333",
+      "story": [
+       "1B p321 (out 0) bases 321,-,-",
+       "E p329 (out 0) bases 329,321,-",
+       "1B p323 (out 0) bases 323,329,-  RUNS 321 [278] earned",
+       "2B p347 (out 0) bases -,347,-  RUNS 329 [278] unearned, 323 [278] earned",
+       "HR p325 (out 0) bases -,-,-  RUNS 347 [278] earned, 325 [264] earned",
+       "2B p328 (out 0) bases -,328,-",
+       "BB p333 (out 0) bases 333,328,-",
+       "GO p327 (out 1) bases -,333,328",
+       "PO p324 (out 2) bases -,333,328",
+       "1B p321 (out 2) bases 321,-,-  RUNS 328 [264] earned, 333 [264] earned",
+       "1B p329 (out 2) bases 329,-,321",
+       "3B p323 (out 2) bases -,-,323  RUNS 321 [264] earned, 329 [266] earned",
+       "1B p347 (out 2) bases 347,-,-  RUNS 323 [266] earned",
+       "LO p325 (out 3) bases 347,-,-"
+      ]
+     },
+     {
+      "kind": "key unearned (after3), engine earned: more than one pitcher",
+      "game": 46,
+      "inning": 7,
+      "half": 1,
+      "scorer": "p321",
+      "story": [
+       "1B p321 (out 0) bases 321,-,-",
+       "E p329 (out 0) bases 329,321,-",
+       "1B p323 (out 0) bases 323,329,-  RUNS 321 [278] earned",
+       "2B p347 (out 0) bases -,347,-  RUNS 329 [278] unearned, 323 [278] earned",
+       "HR p325 (out 0) bases -,-,-  RUNS 347 [278] earned, 325 [264] earned",
+       "2B p328 (out 0) bases -,328,-",
+       "BB p333 (out 0) bases 333,328,-",
+       "GO p327 (out 1) bases -,333,328",
+       "PO p324 (out 2) bases -,333,328",
+       "1B p321 (out 2) bases 321,-,-  RUNS 328 [264] earned, 333 [264] earned",
+       "1B p329 (out 2) bases 329,-,321",
+       "3B p323 (out 2) bases -,-,323  RUNS 321 [264] earned, 329 [266] earned",
+       "1B p347 (out 2) bases 347,-,-  RUNS 323 [266] earned",
+       "LO p325 (out 3) bases 347,-,-"
+      ]
+     },
+     {
+      "kind": "key unearned (roe), engine earned: more than one pitcher",
+      "game": 46,
+      "inning": 7,
+      "half": 1,
+      "scorer": "p329",
+      "story": [
+       "1B p321 (out 0) bases 321,-,-",
+       "E p329 (out 0) bases 329,321,-",
+       "1B p323 (out 0) bases 323,329,-  RUNS 321 [278] earned",
+       "2B p347 (out 0) bases -,347,-  RUNS 329 [278] unearned, 323 [278] earned",
+       "HR p325 (out 0) bases -,-,-  RUNS 347 [278] earned, 325 [264] earned",
+       "2B p328 (out 0) bases -,328,-",
+       "BB p333 (out 0) bases 333,328,-",
+       "GO p327 (out 1) bases -,333,328",
+       "PO p324 (out 2) bases -,333,328",
+       "1B p321 (out 2) bases 321,-,-  RUNS 328 [264] earned, 333 [264] earned",
+       "1B p329 (out 2) bases 329,-,321",
+       "3B p323 (out 2) bases -,-,323  RUNS 321 [264] earned, 329 [266] earned",
+       "1B p347 (out 2) bases 347,-,-  RUNS 323 [266] earned",
+       "LO p325 (out 3) bases 347,-,-"
+      ]
+     },
+     {
+      "kind": "key earned, engine unearned",
+      "game": 48,
+      "inning": 3,
+      "half": 0,
+      "scorer": "p125",
+      "story": [
+       "BB p124 (out 0) bases 124,-,-",
+       "E p126 (out 0) bases 126,124,-",
+       "1B p125 (out 0) bases 125,126,-  RUNS 124 [515] earned",
+       "1B p131 (out 0) bases 131,125,126",
+       "GO p121 (out 1) bases -,131,125  RUNS 126 [515] unearned",
+       "1B p129 (out 2) bases 129,-,-  RUNS 125 [515] unearned",
+       "GO p127 (out 3) bases -,129,-"
+      ]
+     },
+     {
+      "kind": "key earned, engine unearned: more than one pitcher",
+      "game": 118,
+      "inning": 4,
+      "half": 0,
+      "scorer": "p286",
+      "story": [
+       "GO p290 (out 1) bases -,-,-",
+       "1B p283 (out 1) bases 283,-,-",
+       "1B p286 (out 1) bases 286,283,-",
+       "FO p284 (out 2) bases 286,283,-",
+       "1B p289 (out 2) bases 289,286,-  RUNS 283 [54] earned",
+       "BB p285 (out 2) bases 285,289,286",
+       "3B p287 (out 3) bases -,-,287  RUNS 286 [54] unearned, 289 [54] unearned"
+      ]
+     },
+     {
+      "kind": "key earned, engine unearned: more than one pitcher",
+      "game": 118,
+      "inning": 4,
+      "half": 0,
+      "scorer": "p289",
+      "story": [
+       "GO p290 (out 1) bases -,-,-",
+       "1B p283 (out 1) bases 283,-,-",
+       "1B p286 (out 1) bases 286,283,-",
+       "FO p284 (out 2) bases 286,283,-",
+       "1B p289 (out 2) bases 289,286,-  RUNS 283 [54] earned",
+       "BB p285 (out 2) bases 285,289,286",
+       "3B p287 (out 3) bases -,-,287  RUNS 286 [54] unearned, 289 [54] unearned"
+      ]
+     },
+     {
+      "kind": "key earned, engine unearned: more than one pitcher",
+      "game": 158,
+      "inning": 9,
+      "half": 1,
+      "scorer": "p247",
+      "story": [
+       "GO p250 (out 1) bases -,-,-",
+       "1B p247 (out 1) bases 247,-,-",
+       "1B p246 (out 1) bases 246,-,247",
+       "HBP p242 (out 1) bases 242,246,247",
+       "E p245 (out 1) bases 245,242,246  RUNS 247 [554] unearned",
+       "1B p243 (out 1) bases 243,245,-  RUNS 246 [554] earned, 242 [554] earned",
+       "K p252 (out 2) bases 243,245,-",
+       "K p248 (out 3) bases 243,245,-"
+      ]
+     },
+     {
+      "kind": "key unearned (after3), engine earned: the walk-off play",
+      "game": 201,
+      "inning": 9,
+      "half": 1,
+      "scorer": "p812",
+      "story": [
+       "BB p805 (out 0) bases 805,-,-",
+       "FC p812 (out 1) bases 812,-,-",
+       "BB p801 (out 1) bases 801,812,-",
+       "BB p811 (out 1) bases 811,801,812",
+       "SF p802 (out 2) bases -,-,-  RUNS 812 [62] earned"
+      ]
+     },
+     {
+      "kind": "key unearned (after3), engine earned: the walk-off play",
+      "game": 413,
+      "inning": 10,
+      "half": 1,
+      "scorer": "p888",
+      "story": [
+       "placed p889",
+       "K p882 (out 1) bases -,889,-",
+       "1B p888 (out 1) bases 888,-,889",
+       "1B p887 (out 1) bases 887,-,888  RUNS 889 [944] unearned",
+       "BB p892 (out 1) bases 892,887,888",
+       "GO p885 (out 2) bases -,-,-  RUNS 888 [944] earned"
+      ]
+     },
+     {
+      "kind": "key earned, engine unearned: an adv event in the half",
+      "game": 1007,
+      "inning": 8,
+      "half": 0,
+      "scorer": "p927",
+      "story": [
+       "E p922 (out 0) bases 922,-,-",
+       "BB p929 (out 0) bases 929,922,-",
+       "cs p922",
+       "adv p929",
+       "2B p927 (out 1) bases -,927,-  RUNS 929 [659] earned",
+       "K p950 (out 2) bases -,927,-",
+       "HR p947 (out 2) bases -,-,-  RUNS 927 [659] unearned, 947 [666] earned",
+       "K p933 (out 3) bases -,-,-"
+      ]
+     },
+     {
+      "kind": "key unearned (after3), engine earned: the walk-off play",
+      "game": 1813,
+      "inning": 9,
+      "half": 1,
+      "scorer": "p989",
+      "story": [
+       "1B p989 (out 0) bases 989,-,-",
+       "2B p993 (out 0) bases -,993,989",
+       "PO p971 (out 1) bases -,993,989",
+       "GO p972 (out 2) bases -,-,-  RUNS 989 [380] earned"
+      ]
+     },
+     {
+      "kind": "key unearned (roe), engine earned: more than one pitcher",
+      "game": 2285,
+      "inning": 5,
+      "half": 0,
+      "scorer": "p573",
+      "story": [
+       "E p573 (out 0) bases 573,-,-",
+       "BB p565 (out 0) bases 565,573,-",
+       "HR p564 (out 0) bases -,-,-  RUNS 573 [916] unearned, 565 [916] earned, 564 [916] earned",
+       "2B p561 (out 0) bases -,561,-",
+       "1B p590 (out 0) bases 590,-,-  RUNS 561 [916] earned",
+       "K p569 (out 1) bases 590,-,-",
+       "K p568 (out 2) bases 590,-,-",
+       "BB p563 (out 2) bases 563,590,-",
+       "HR p562 (out 2) bases -,-,-  RUNS 590 [916] unearned, 563 [899] earned, 562 [899] earned",
+       "HR p573 (out 2) bases -,-,-  RUNS 573 [899] earned",
+       "HR p565 (out 2) bases -,-,-  RUNS 565 [915] earned",
+       "GO p564 (out 3) bases -,-,-"
+      ]
+     }
+    ]
+   },
+   "unearned_by_rescore_tg": {
+    "after3": 0.1416,
+    "placed": 0.0687,
+    "roe": 0.1383
+   },
+   "unearned_per_error": 0.7735,
+   "wppb_by_bases_tg": {},
+   "wppb_by_cell_tg": {},
+   "steps_by_cell_tg": {
+    "-0.5..0 | 0-0.5": 1.2321,
+    "-0.5..0 | 0.5-1": 0.472,
+    "-0.5..0 | 1-1.5": 0.1097,
+    "-0.5..0 | >=1.5": 0.0253,
+    "-0.5..0 | over": 5.0597,
+    "-1..-0.5 | 0-0.5": 0.956,
+    "-1..-0.5 | 0.5-1": 0.2743,
+    "-1..-0.5 | 1-1.5": 0.0584,
+    "-1..-0.5 | >=1.5": 0.0099,
+    "-1..-0.5 | over": 4.223,
+    "-1.5..-1 | 0-0.5": 0.3623,
+    "-1.5..-1 | 0.5-1": 0.0928,
+    "-1.5..-1 | 1-1.5": 0.0171,
+    "-1.5..-1 | >=1.5": 0.0049,
+    "-1.5..-1 | over": 1.5459,
+    "<-1.5 | 0-0.5": 0.1302,
+    "<-1.5 | 0.5-1": 0.0286,
+    "<-1.5 | 1-1.5": 0.0076,
+    "<-1.5 | >=1.5": 0.0047,
+    "<-1.5 | over": 0.5066,
+    ">=0 | 0-0.5": 5.0796,
+    ">=0 | 0.5-1": 2.3422,
+    ">=0 | 1-1.5": 0.6691,
+    ">=0 | >=1.5": 0.166,
+    ">=0 | over": 15.7288
+   },
+   "steps_tg": 39.107
+  }
+ ]
+}

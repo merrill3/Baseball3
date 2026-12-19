@@ -215,6 +215,16 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | — | Failure allowed, bending not; the outcomes log read for over-correction (charter 5.12): **owner's choice** | — | state 333 | owner's choice |
 | Dec 19 | — | Every routine packet in the cloud: **owner's choice** | Duet | state 333 | owner's choice |
 | Dec 19 | S | T1 after the current queue; T2 now; T3 by the architect, not a packet | all at once | routine.md 8 | |
+| Dec 19 | S | r6: fix (h) reads "not equal" (B-Ref NYY 2024 team ER 604 vs its pitchers' 607), so the earned-share gate reads the team-level count; the engine gains a `te` flag per run | gate on the pitchers' count | state 337 | |
+| Dec 19 | S | r6: total errors judged on r3's corrected 0.4063–0.4637 (the stricter); the packet's written 0.474 printed beside | the written 0.474 | state 337 | |
+| Dec 19 | S | r6: the steal-throw error moves the runner thrown at one base and any runners ahead of it in a row one each; nobody else | every runner moves | state 337 | |
+| Dec 19 | S | r6: catcher's interference rolled once per plate appearance, at the batter's first swing (none without a swing) | at the first pitch, swing or not | state 337 | |
+| Dec 19 | S | r6: `ERR.ci` and `ERR.stealThrow` fitted by a one-point linear scale on seeds 13–14, not refitted | a second fit run on the same seeds | state 337 | |
+| Dec 19 | C | r6: the CI pitch logged with result `I` (exported as Statcast's foul, event `catcher_interf`); the box's batting key `CI` (a PA, no AB; not a season stat) | a pitch code shared with fouls | state 337 | |
+| Dec 19 | C | r6: the steal throw logged as event `sbe` after its pitch's steals; its play-by-play joined to the steal's line | a field on the `sb` event | state 337 | |
+| Dec 19 | C | r6: both new chances flat (no Hands, no catcher rating) | × Hands as the other errors | state 337 | |
+| Dec 19 | C | r6: the strict reading flat, no "certain advance" exception (fix (e)) | an exception for certain advances | state 337 | |
+| Dec 19 | C | r6: key v2 compared run by run in log order against the team flags; the pitchers' flags beside it as information | count-level comparison | state 337 | |
 | Dec 19 | — | The busiest reliever's target is MLB's 84–96 innings, replacing section 8's 60–80: **owner's choice** | keep 60–80 | DESIGN.md 8, state 342 | owner's choice |
 | Dec 19 | S | No bullpen packet in R2.3: the rank curve is roster churn (franchise work), the usage pattern a later manager pass | lengthen middle relievers' outings | state 342 | |
 | Dec 19 | — | 🚩 Heavy reliever workload must cost something (lost stuff and/or fatigue and injury risk), sized by design, not data; any packet on workload, fatigue, injuries or the bullpen reads it first: **owner's direction** | free innings at MLB's usage | DESIGN.md 8, plan.md backlog, state 343 | owner's choice |
@@ -229,3 +239,4 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | — | k2 closed for R2.3 as a measurement; the tunnel and Game Calling's choice reopen with k4 in the pitch-location pass; Game Calling stays inert: **owner's choice** | restate the target; reopen k4 now | state 351 | owner's choice |
 | Dec 19 | — | The finish line: at most 8 more packets to finish R, then ship what passes and log the rest: **owner's choice** | no cap | state 354 | owner's choice |
 | Dec 19 | S | Counting: packets dispatched from now; b2, second readers, independent reviews and the merge don't count; a failed packet counts | count b2 and readers | state 354 | |
+| Dec 19 | — | R2.3 ends early: at most 2–3 more packets; R2.4 and R2.5 not rushed or capped (replaces the 8-packet line): **owner's choice** | the 8-packet cap | state 355 | owner's choice |

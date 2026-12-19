@@ -144,11 +144,13 @@ module.exports = function (t) {
     assert.strictEqual(g.log.filter((e) => e.e === 'pitch' && e.r === 'H').length, 3);
   });
 
-  t.test('earned runs: unearned when the runner reached on an error or scored on an error play', () => {
+  t.test('earned runs: unearned when the runner reached on an error; the runners hold on the error play (the strict reading, R2.3r6)', () => {
     const err = (g) => ({ code: 'E', bb: 'ground', fielder: 'SS', caught: false, batter: 1, runners: up(1)(g) });
     const g = playGame(scripted({
       '1.0': [single, double, 'K', 'K', 'K'],     // the runner on first scores on the double: earned
-      '2.0': [single, single2, err, 'K', 'K', 'K'], // single; single moves him to third; he scores on the error: unearned
+      // single; single moves the runner to third; the runner scores on the batter's error: unearned (the strict reading, the
+      // architect's ruling in state.md 335: the batter is the out in errorless play, so nothing forces the runner home)
+      '2.0': [single, single2, err, 'K', 'K', 'K'],
       '3.0': [err, double, 'K', 'K', 'K']           // he reached on an error and scores on a hit: unearned
     }), { type: 'regular' });
     const runs = (i) => pas(g, i, 0).flatMap((e) => e.sc);

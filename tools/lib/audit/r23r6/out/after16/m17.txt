@@ -1,0 +1,1 @@
+seed 17: WP 0.2949, PB 0.0496, BK 0.0418, POE 0.034, K3 0.0091, ROE 0.2195, adv 0.157, CI 0.0191, SBE 0.0123, errors 0.442, runs 4.4679, HR 1.1712, earned (team) 0.9144 (pitchers 0.9158), SB 0.7228 CS 0.1733 SB% 0.8067, key v2 vs team 0 of 21714 (0 %), vs pitchers 0.138 %
