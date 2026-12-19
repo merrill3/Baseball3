@@ -5055,3 +5055,15 @@ k4e's rule (3h), unchanged, judged by `tools/lib/audit/r23k4f/judge.js` (k4e's p
 - **No list lever works alone; the passing set was found after the data** (`wallBack` 0.1 + `dareBat3` −0.4 + `rollDecel` 6: triples .142–.151, doubles 1.57–1.61, bloops .649, on seeds 1–3 and 4–6). The packet's own named set passed only under j3b2's widened rule, which 323 ruled absorbed a level, so it doesn't count. **The post-hoc set is a hypothesis (R3)** and is judged on fresh seeds.
 - **Logged:** the engine's added triples land in the gaps, while MLB's right-line and park-driven triples stay near 0 in the engine (park geometry: the corners). A zone and park measuring packet goes to the pitch- and park-location list, not this one.
 - **Proposed: j3b3** (`phase2-r23.md` 6.3 item 1q; report 340): j3b2's point plus the three, one lever per target (`rollDecel` → doubles, freeing `grassOn` back to 0.60; `dareBat3` → triples), on fresh seeds 19–21, R5 on 22–24. **R2: the j3b goal has had two builds (j3b, j3b2); this is a third, so it needs the owner's OK.** The plan review and R1's second reader follow the OK.
+
+## 341. j3b3: the owner's OK (R2); its plan review (Dec 19, 2026; architect session 2)
+- **Owner's OK for a third build of the j3b goal** (R2).
+- **The plan review (5.10):**
+  1. **Earlier reports:** j3b2 left the outfield offset at its 15 ft bound with bloops .633–.651 [.669 ± .03]; j3t's passing set read .649. **Fix:** the offset's range widens to 0–25 ft. j3b2's point read HR 1.236 on seeds 4–9 (step 0) against 1.10–1.11 on 1–3.
+  2. **Definitions:** bloops on j3f's low-tercile cut; triples and doubles a team-game as j3t's MLB 2024–26 (0.137, 1.61); the opposite fly balls' 100+ share as j3a's.
+  3. **The rule against itself:** `dareBat3` turns doubles into triples (about −0.07 doubles), `rollDecel` adds doubles and about +0.06 runs; each has its own target, and runs (4.36–4.42 at j3b2's point) have room. No contradiction found.
+  4. **Reach:** `rollDecel` and `dareBat3` each moved their numbers past target in j3t's sweeps; the bloops are the marginal one (fixed by the wider range, at some cost to triples, which `dareBat3` then carries).
+  5. **Levels: HR is the risk.** The packet moves HR, so it's judged as a band on fresh seeds; j3b2's point read 1.236 on seeds 4–9, above 1.21. If the fresh seeds run like 4–9, HR fails, and that is a **real miss** (the engine's HR level), not to be rescued (5.12).
+  6. **State and saves:** `RUN.dareBat3` and `BALL.rollDecel` are tune keys; no save change; no shown change beyond the stats.
+  7. **Prediction (architect):** triples and doubles land; **about even odds overall**, the main risks HR on fresh seeds and the bloops.
+- **R1, the second reader:** dispatched (Sonnet, cloud).
