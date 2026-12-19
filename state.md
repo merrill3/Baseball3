@@ -6002,7 +6002,7 @@ Seeds 22-30 now read. My pick: rule the Speed bound (mean - 3 SD -> 1.9, j3s's f
 - The three biggest ledger moves (`class.other rate`, `class.cut_off_runner_out advance`) have bands near 0 (a part the same on every base season, band 2.4e-17), which makes them look like thousands of ×; they are the floor's artefact on parts that are near zero on every base season (the base's band is then 2e-17), not drift; not traced to a packet.
 
 ### Gates and tests changed
-- **Branch head (`js/` unchanged):** `node tools/test.js` all tests passed (324); `node tools/gametest.js 1000 7` all checks passed, **checksum 709832db**. (Gates at the final commit; see the hand-off.) `seasontest.js` and both ladders are the kit's own runs; no `js/` change, so the browser checks are the architect's and unchanged.
+- **Branch head (`js/` unchanged):** `node tools/test.js` all tests passed (324); `node tools/gametest.js 1000 7` all checks passed, **checksum 709832db**. (Run on the branch head after the last tool edit; `js/` is identical to `50d17df`'s.) `seasontest.js` and both ladders are the kit's own runs; no `js/` change, so the browser checks are the architect's and unchanged.
 - **Tests changed:** none.
 
 ### Proposed docs text
