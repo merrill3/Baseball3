@@ -4486,3 +4486,26 @@ MLB's earned share .905–.925 at 4.4 runs means 0.33–0.42 unearned a team-gam
 - **k4e** (`phase2-r23.md` 6.3 item 3h; report 315): k4d's build plus its three findings: offsets linked across a pitcher's types (ρ measured from cache v2), the Command scatter by count group fitted to MLB's within-pitcher spread by count, and both zone scales fitted to MLB's **attack-zone** % (the engine's own definition; 312). Six fitted levers, each with an MLB target (charter 5.7); ρ and `relc` set to measurements first. If the behind group still hits k4d's cell cap, the packet stops and reports it (the cap isn't raised inside a packet). Claude's defaults (S): four count groups (0-0, even, ahead, behind), the option not taken one spread multiplier; a between-pitcher gap check (±10 %) added to the rule, since that's where A failed.
 - **j3b2** (6.3 item 1l; report 316): from j3b's closest point, three fixes: `depthDeep` (the depth loss's opposite-field end) fitted to MLB's opposite fly balls' 100+ share (8.0 %); the outfield offset fitted to the bloops' hit rate and `grassOn` to MLB's doubles (one lever per target); the ledger list now names `class.K` and the three classes j3b moved toward MLB, and keeps the three that moved away off it. Claude's defaults (S): the outfield offset free in 0–15 ft rather than fixed at +15 (297's setting cost doubles: 309); HR stays a band, not drift, because this packet moves it.
 - Both Opus medium in Duet (the owner runs them). Report numbers: r4 314, k4e 315, j3b2 316.
+
+## 315. R2.3k4e: location by type, fourth run: linked offsets, the spread by count, the attack zone (Dec 19, 2026; branch `claude/r23k4e-location` from `claude/optimistic-rubin-5osy34` at `10472aa`; a Duet thread session, Opus medium; `phase2-r23.md` 6.3 item 3h; ruling 312, written in 317)
+*(In progress. This first part, the widened rule, is committed before any fit is judged; the result and the rest of the defaults follow.)*
+### The rule after the noise check (step 0; written and committed before the fit)
+The unchanged head on seeds 4–9, six seed sets (the cyclic triples (4,5,6) (5,6,7) (6,7,8) (7,8,9) (8,9,4) (9,4,5), each read as seeds 1–3), judged whole against the before (the head on seeds 1–3, made fresh here) by `tools/lib/audit/r23k4e/judge.js noise`. **HR and `class.FB_HR` are judged as drift** (charter 5.6 "Level, not noise"; state.md 308) and left out of the factor. Matched share, gap SD and the gap's between-pitcher part, whose MLB targets the unchanged engine misses by design, are judged on their spread only (re-centred on the before's own values, same half-widths), as k4d did. The time part comes from alone runs and widens with the rest.
+- **The seeds 4–9 runs are k4d's** (`tools/lib/audit/r23k4d/out/noise/`, made on `a32c233`): `js/` is identical at `10472aa` (`git diff a32c233 10472aa -- js/` is empty), and the engine is deterministic: this packet's fresh before matches k4d's before in every rule input (engine seeds 1–2, seasons 1–3, the ledger), and a fresh seed-4 engine run matches k4d's `h4-s4.json` exactly.
+- **Result: the factor F = 1.01**, from one part: the ledger's LD rate, 0.051 on set (5,6,7) against 0.05. Every other part passes as written (largest needs: runs 0.95, between 0.68, zone 0.68, BB 0.63, matched 0.31, gap 0.27, chase 0.11). The drift parts on the noise sets, for information: HR (mean of three against the before's mean, band 0.1034) up to 0.81 of its band (the engine's HR level on seeds 4–9, 1.20–1.26, as 308 found); FB HR's rate up to 1.69 of its band (the guard's 0.05 cap), from the same level. On the packet's own judging the drift parts compare the same seeds 1–3, so that level doesn't enter.
+
+| part | as written | widened (× 1.01) |
+|---|---|---|
+| H3 matched share, seed 1 and seed 2 | 19.9 ± 1.5 % | 19.9 ± 1.52 % (18.38–21.42) |
+| pair-gap SD, seed 1 (x / z) | MLB's 5.63 / 5.97 ± 3 % | ± 3.03 % (5.46–5.80 / 5.79–6.15) |
+| the gap's between-pitcher part, seed 1 (x / z) | MLB's 2.058 / 2.067 ± 10 % | ± 10.1 % (1.85–2.27 / 1.86–2.28) |
+| league zone % (the engine's zone, whose table reads MLB's attack zone), mean of seeds 1–2 | the before's 49.45 ± 0.3 | ± 0.303 (49.15–49.75) |
+| BB %, mean of seeds 1–3 | the before's 8.90 ± 0.38 | ± 0.384 (8.52–9.29) |
+| chase %, mean of seeds 1–2 | the before's 28.63 ± 2.24 | ± 2.26 |
+| runs, each of seeds 1–3 | 4.3–4.6 | 4.298–4.602 |
+| ledger: any rolled part but strikeouts and walks + HBP (FB read without FB HR) | 0.05 | 0.0505 |
+| season's time, seed 1 (alone runs) | before's + 3 % | before's + 3.03 % |
+| HR (drift) | mean of seeds 1–3 within the drift guard's league band of the before's mean (3.5 × SD × √(2/3) = 0.1034) | not widened |
+| `class.FB_HR` (drift) | rate / context / advance within the guard's ledger band and its 0.05 cap | not widened |
+
+Readings (Claude's defaults, in `judge.js`'s header, written before step 0 ran): zone % is the engine's own zone (`B3.data.inZone`), the definition its table was fitted on, which reads MLB's attack zone (312); the between-pitcher part is k4b's `pairSpread` 'between' (pitcher × pair cells with 10+ pairs); the FB group of the ledger is read without the FB HR class, which is judged as drift.
