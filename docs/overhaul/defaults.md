@@ -239,6 +239,17 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | C | A one-page "rules changed" note at every hand-off | none | routine.md 9, state 348 | |
 | Dec 19 | C | A packet's completion message says only "report pushed"; step 0 committed before the build | verdicts in the message | phase2-r23 2, routine.md 9 | |
 | Dec 19 | C | The extra-inning rate read beside r6 and in L1 | not read | routine.md 9 | |
+| Dec 19 | S | j3b3: two befores on seeds 19–21: the start (j3b2's closest point) for the levels (whiffs, HR drift), the head for the ledger (fix (e)'s classes are moves against the head) and the main drift check | one before for everything | state 340 | |
+| Dec 19 | S | j3b3: fix (e) judged word for word (each named class toward MLB against the head, any size), tightened from step 0's softer code before any judged number of the point; same verdict either way | step 0's past-the-bar reading | state 340 | |
+| Dec 19 | C | j3b3 seeds: noise 10–15, fit 1–6, judge 19–21, run level 25–30 (charter 5.13) | noise on 4–9 (j3b2's fit seeds) | state 340 | |
+| Dec 19 | C | j3b3 step 0: every per-seed and pooled part re-centred; runs and the whiffs out of the factor; HR in it (f = 1.3) | HR's band unwidened | state 340 | |
+| Dec 19 | S | j3b3: all seven whiff types judged as drift against the start (fix (f)) | FS and CU as levels, the rest on ±1.0 | state 340 | |
+| Dec 19 | C | j3b3: HR as drift against the start read, not gated (fix (g): "the band stays") | gate it | state 340 | |
+| Dec 19 | C | j3b3: GIDP fitted to 0.650 (j3b2's measure on cache v2, fix (c)) | (b)'s 0.655 | state 340 | |
+| Dec 19 | C | j3b3: the outfield offset left at its 15 ft bound (bloops .639; MLB's .669 out of reach) | past 15 ft | state 340 | |
+| Dec 19 | C | j3b3: seeds 22–24 not run (R5 re-judges only a pass) | run them for information | state 340 | |
+| Dec 19 | S | j3b3: nothing ships; the owner's exit (a) doesn't apply (the miss is the ledger, not triples) | ship with the ledger miss logged | state 340 | |
+| Dec 19 | C | j3b3 flag: `RUN.dareBat3` is copied into every player's run inputs (anchor.test.js fails); a ship updates the fixture or keeps it out | move it to BALL | state 340 | |
 | Dec 19 | — | j3b3's exit if triples are the only miss: ship with the shortfall logged: **owner's choice** | close the goal | state 349 | owner's choice |
 | Dec 19 | — | The busiest reliever's target MLB's 84–96 confirmed: **owner's choice** | revert to 60–80 | state 349 | owner's choice |
 | Dec 19 | — | A bullpen-roles measuring packet in R2.3 now (siding with the independent review over the architect): **owner's choice** | after R2.3 | state 349 | owner's choice |
