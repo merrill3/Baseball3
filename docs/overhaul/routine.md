@@ -84,3 +84,9 @@ The goal isn't zero failures. A packet that fails because the engine can't do wh
 - **T1, one rule format and one judge** (Opus medium, after the current queue: r5, b1, k2, j3t; report then assigned): `tools/lib/audit/rule/` with the JSON rule schema, `lint`, `noise` (spread only, from the base kit) and `judge`, built from r3's, k4d's, k4e's and j3b2's judges, and checked by re-judging those four packets' outputs to the same verdicts.
 - **T3, the pinned base kit:** made by the architect after each merge that changes play.
 - **T4, the outcomes log:** `docs/overhaul/outcomes.md`, kept by the architect.
+
+## 9. Claude's defaults added after the independent review (Dec 19; `state.md` 348)
+
+- **A "rules changed" note at every hand-off:** one page listing each rule, gate or definition changed since the last hand-off, why, whether it made a rule stricter or looser, and whether it came before or after which packet's data.
+- **The packet template:** a packet's completion message says only "report pushed", with no verdict or numbers (so the architect's checks, such as the noise check, are done before the result is seen); step 0 (the noise check) stays committed by the packet before its build.
+- **Read, not gated:** the engine's extra-inning rate (extra-inning games and placed runners a team-game) against MLB's, in r6's review (the architect reads it) and L1's report.

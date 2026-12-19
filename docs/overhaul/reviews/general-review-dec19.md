@@ -13,7 +13,7 @@
 | k2 second run | head | the tunnel both sides, Game Calling | running; likely fails (unmatched bins) |
 
 - **Left in R2.3's second half** (`phase2-r23.md` 6.3): j3b's ship (via j3t, then j3b3), r6, k2, then the drift-base re-pin and the final + mid-point review (one fresh session). b1 (the bullpen) found a roster question, not a manager lever.
-- **Open placed gaps (289):** team wins spread (R2.4's plan); G-SOFT (now passes split-half, true SD 0.31 [0.51]); starters' innings (fine); the busiest reliever (the 60–80 target was the architect's stale number; b1: 88 against MLB's 89).
+- **Open placed gaps (289):** team wins spread (R2.4's plan); G-SOFT (now passes split-half, true SD 0.31 [0.51]); starters' innings (fine); the busiest reliever (b1: 88 innings against MLB's 89; the 60–80 target was the owner's, proposal row 59, a default the owner marked Keep, so re-pointing it is the owner's decision: asked in 342 and again in 348; corrected after the independent review).
 
 ## Part 2: the patches pile-up
 

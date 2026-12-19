@@ -92,6 +92,8 @@ The owner's rule: split the Opus-high packets into smaller Opus-medium ones that
 - Label each small decision "Claude's default" in the commit message and in `state.md`.
 - **Test integrity (owner's choice, Dec 13):** a packet never loosens a test to pass it: no wider tolerance or bar, no catch-all `try`, no bigger sample, no removed assertion. The only exception is a test named in the report under its own heading **"Tests changed"**, with the before and after, the evidence (the base code's own result on several seeds) and why it is noise and not drift. The architect accepts or reverts each one. A real drift is reported as a miss, not absorbed.
 
+**The completion message** (Claude's default, Dec 19; `state.md` 348): when a packet finishes, its message to the architect (or the owner's relay) says only "report pushed" and the branch, with no verdict or numbers; the report holds them.
+
 ### Stop rules (any one ends the packet)
 1. A gate fails and can't be fixed cleanly inside the packet's own job.
 2. A change would alter an owner's choice (DESIGN.md 10, `spec.md` 6, `phase1-plan.md` 9, or a code comment marked "owner's choice"). **`BALL.live` stays 1 and the park carry (`BALL.air.k`) doesn't move** (owner's choices, Sessions 64 and 31).

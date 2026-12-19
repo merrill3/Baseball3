@@ -5206,3 +5206,8 @@ b1 done, nothing shipped, nothing named. Next (the architect's): the owner's que
   - **Also r3** (304): judged on seeds 1–3, where its levers were fitted on 1–2: it would have been invalid (it failed anyway).
   - **So no past verdict changes, but two passes that counted wouldn't have, and the rule would have shown the run level's problem a day earlier.** Adopted (charter 5.13).
 - **R5 reworded** (owner's choice): level parts judged once on the mean of six fresh seeds, not on each triple; per-seed parts read on all six.
+
+## 348. Claude's defaults after the independent review; the logs corrected (Dec 19, 2026)
+- **Claude's defaults (the owner's items 3–6):** a one-page "rules changed" note at every hand-off; the packet template's completion message says only "report pushed" (no verdict numbers), with step 0 committed before the build (`phase2-r23.md` section 2; `routine.md` 9); the extra-inning rate read beside r6 (the architect, at review) and in L1; j3b3's report names the tag-up test (in its run-level addendum, 346).
+- **Logs corrected:** `outcomes.md` (r5's total-errors miss is a known limit, not noise; b1's row says the 60–80 target was the owner's); `general-review-dec19.md` part 1 (the 60–80 target was the owner's, proposal row 59, marked Keep, not "the architect's stale number").
+- **The unanswered questions, assumed (told to the owner):** the review's other guards (post-failure changes to the owner, outside grading, minor-gate path and budget) **not adopted now**, left for the owner to mark with the rest of the review; Lift's near-zero swing value until R2.4 **left as it is**, flagged; reporting: the "rules changed" note at each hand-off, no daily digest yet.
