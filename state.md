@@ -5883,3 +5883,69 @@ Combined / head: level 1.21, slope 1.47. (Session 20's yardstick with HBP and CI
 ## 376. j3s2's second reader answered; j3b3's report merged (Dec 19, 2026)
 - **j3b3's report (340) is now in `state.md`** (merged from `claude/r23j3b3-ship`: tools, report, its closest patch; no `js/`). I had reviewed it from the branch but not merged it, so j3s2 had no source for "j3b3's table": the reader's first catch.
 - **R1 (`docs/overhaul/reviews/j3s2b-reader.md`) fixes** (`phase2-r23.md` 1x, "j3s2's fixes" (1)–(5)): j3b3's parts and bands named, with triples, bloops and the ledger clause non-blocking (the owner's caveats); **the earned share and total errors judged as level parts on the mean of six fresh seeds 22–27** (R5 reworded), not per seed (r6's seed 15 sat at the cap); runs read first and once; **the Speed test's restated margin bounded** (the measured ratio minus 2 SE, one number, diff attached), and the *when* error test's restatement confirmed as accepted (369): the only two allowed; a failed patch apply or an unexpected checksum (not 709832db) stops it.
+
+## 370. R2.3j3s2: j3b3 on top of r6, the re-check; runs, the earned share and total errors pass, but doubles miss on seed 23 (1.510 against 1.518) and the Speed test's restated line fails on its own fixture, so nothing ships (Dec 19, 2026; branch `claude/r23j3s2-ship` from `claude/optimistic-rubin-5osy34` at `329711b`; a Duet thread session, Opus medium; `phase2-r23.md` 6.3 item 1x with "j3s2's fixes from the second reader" (1)–(5); not merged: the architect merges)
+### Defaults that shape scope (each also in `docs/overhaul/defaults.md`)
+- **S: the whiffs' "combined engine's start" read as j3b3's own point** (its closest patch on its own base, `claude/r23j3b3-ship` @ `c931fd9`, `gametest.js` c13087da): the j3b3 half the combined engine starts from, without r6 (which touches no pitch or swing); written in `rule.md` before any judged seed. Option not taken: the head (r6 without j3b3), against which j3b's mechanisms move the whiffs on purpose (its values printed beside, read).
+- **S: the re-check run in full after the restated Speed line was seen to fail on its fixture** (the packet's order: restate, then the re-check; `test.js` is one of the re-check's gates, judged in its place). No lever moves, so the numbers stand for the same `js/` whatever the architect rules on the test. Option not taken: stop at the restatement and keep seeds 22–30 fresh (as j3s did).
+- **S: nothing ships, so `js/` and `tools/tests/` stay the head's;** the combined engine is kept as `tools/lib/audit/r23j3s2/out/closest/engine.patch` (byte-identical to j3s's) and `tests.patch` (j3s's plus the restated Speed line), each `git apply` on `329711b`. Option not taken: leave the combined engine in `js/`.
+- **Decided while you were away:** none.
+### Step 1: the patches and the checksum (fix (5))
+j3s's `engine.patch` and `tests.patch` (made on `0891283`) applied cleanly on `329711b` with `git apply`; `gametest.js 1000 7` all checks passed, checksum **709832db** (expected 709832db). Commit `ea8f039` (step 1), `out/step1.txt`.
+### Step 2: the Speed test's ratio, and its failing line restated (fix (4))
+j3s's measure 2 (`speedratio.js`: the test's own method, 120 games a contact set, grounders, `BALL.adapt` 0.7 against 0, 31 against 23 ft/s; seed strings `ball contacts K n`, K = 1..20; the fielding game `ball test` as the test):
+| engine | 20 sets: mean ratio (flat / adapted) | SD | SE | the test's own set |
+|---|---|---|---|---|
+| combined | **2.182** | 0.080 | 0.018 | **1.977** (flat 0.1969, adapted 0.0996) |
+| head (`329711b`) | 2.201 | 0.118 | 0.026 | 2.476 |
+**The margin as fix (4) writes it: 2.182 − 2 × 0.018 = 2.147.** The line, before and after (`out/ball-test.diff`):
+```
+-    more(ifhFlat(31) - ifhFlat(23), 2 * (ifh(31) - ifh(23)), 0, 'the infield adjusts to the runner');
++    more(ifhFlat(31) - ifhFlat(23), 2.147 * (ifh(31) - ifh(23)), 0, 'the infield adjusts to the runner'); // R2.3j3s2 (state.md 370): the measured ratio 2.182 on 20 contact sets minus 2 SE (0.018); j3s's Speed caveat (360, 375)
+```
+No other line in the file touched. **It fails on its own fixture:** 0.197 against 2.147 × 0.0996 = 0.214. The SE is the mean's over 20 sets (0.018), so the bound sits above the old bar 2, while the fixture's own set is 2.6 SD below the 20-set mean (lower than all 20). The second reader's "about 1.8" took j3s's ±0.06 (the 6,000-game slope runs) as the spread. **What the measure says beside it:** on 20 contact sets the ratio is the head's (2.18 against 2.20, inside 1 SE of the difference), so on this test's yardstick the flat / adapted ratio didn't move; the old line fails only because the fixture's set is a low draw. (j3s's 6,000-game slopes, 360, are the measure that moved: the adapted slope +0.681 against +0.466.)
+### The re-check (rule `tools/lib/audit/r23j3s2/rule.md`, committed in `cb3cabb` before any judged seed; `judge.js`; `out/judge.txt`)
+| part | band | values | verdict |
+|---|---|---|---|
+| **runs, mean of seeds 25–30** (read first, once) | 4.3–4.6 | 4.503 / 4.436 / 4.422 / 4.416 / 4.294 / 4.291 → **4.394** | pass |
+| HR beside it (read) | | 1.159 / 1.140 / 1.147 / 1.155 / 1.131 / 1.118 → 1.142 | |
+| **earned share (team), mean of 22–27** | .9035–.9265 | .9155 / .9183 / .9165 / .9172 / .9077 / .9149 → **.9150** (pooled count .9150) | pass |
+| **total errors, mean of 22–27** | 0.4063–0.4637 | 0.437 / 0.446 / 0.429 / 0.433 / 0.475 / 0.457 → **0.4462** | pass |
+| HR, seeds 22 / 23 / 24 | 1.049–1.231 | 1.137 / 1.161 / 1.142 | pass |
+| mean LA | 12.49–14.31 | 13.78 / 13.58 / 13.53 | pass |
+| opposite fly balls' HR % | 1.75–8.25 | 6.56 / 6.86 / 6.99 | pass |
+| K % | 21.85–23.15 | 22.69 / 22.79 / 22.39 | pass |
+| GIDP | 0.608–0.712 | 0.614 / 0.628 / 0.639 | pass |
+| pop-ups | 2.14–3.18 | 2.709 / 2.625 / 2.701 | pass |
+| 95+ mph fly balls | 1.93–2.97 | 2.295 / 2.295 / 2.260 | pass |
+| **doubles** | 1.518–1.712 | 1.542 / **1.510** / 1.531 | **fail (seed 23)** |
+| Lift's in-play slope (pooled) | −1.41 to +1.20 | −0.37 | pass |
+| whiffs a swing, drift against j3b3's point (triple means; j3b3's step-0 bands) | FF ±1.37, SI ±1.08, FC ±1.61, SL ±1.23, CU ±0.77, CH ±1.30, FS ±1.68 | +0.11 / +0.07 / −0.09 / −0.13 / −0.00 / +0.24 / +0.30 | pass |
+| `gametest.js 1000 7` | all checks, 709832db | all checks passed, **709832db** | pass |
+| **`test.js`** | all pass | **1 of 324 fails:** `ball` "Speed: more infield hits and more extra bases" (the restated line, above); `bridge`, `pitch` ×3, `ratings` pass with `tests.patch` | **fail** |
+| the browser checks (`boot-check`, `sim-check`, `manage-check`, `player-page-check`) | | not run: this session has Playwright but no Chromium binary | the architect's |
+**Verdict: nothing ships.** Two gated misses: doubles on seed 23 (by 0.008), and `test.js` (the restated line). Everything else passes, the run level and r6's two level parts with room (runs 4.394, the earned share .9150, errors 0.446).
+**The doubles, beside (read):** j3b3's point on the same seeds 1.581 / 1.554 / 1.537; the head (r6) 1.632 / 1.608 / 1.649. The combined engine sits 0.030 a team-game under j3b3's point on 22–24 (mean). **Cause not measured** (R3): r6's mechanisms don't touch the ball, so a shift of the season's random draws is the plain hypothesis; j3b3's own point is also near the edge on seed 24 (1.537). j3b3's fit landed doubles at 1.575 on seeds 1–6 (340), 0.057 above the band's lower edge.
+### Read, not blocking (the owner's accepted caveats; seeds 22–24 unless named)
+- **Triples:** 0.131 / 0.129 / 0.127 (j3b3's widened band 0.101–0.179: inside). **By zone** (`zones.js`, j3t's bins): left line .001 (0 %), left gap .032 (25 %), center .005 (4 %), **right gap .091 (70 %)**, right line .001 (1 %); j3b3's point the same to the third digit; the head .134 with the same 70 % in the right gap (MLB 7 / 9 / 24 / 24 / 36 %, 340).
+- **Bloops** (low tercile): .655 / .655 / .638 (band .630–.708: inside; MLB .669).
+- **The ledger's fix (e)** (rate against the head on 22–24; head → j3b3's point → combined): `GB_out` .039 → .014 → −.024 toward; **`FB_HR` −.163 → −.247 → −.247 away; `GB_1B` .172 → .255 → .255 away; `LD_out` .075 → .122 → .127 away** (the three classes j3b3 named, 340). Off the list past 0.065 against the head: `FB_HR` −0.084, `GB_1B` +0.083. Against j3b3's point past 0.05: the `total` and `roll.GB` parts and `class.GB_E` −0.095 (r6's ROE cut, as r6 predicted), `roll.K` +0.077.
+- **Double plays:** GIDP 0.614 / 0.628 / 0.639 (inside; MLB 0.650 on j3b2's measure; the head 0.79).
+- **Infield hits and grounders:** not re-measured. The combined `js/` is the one j3s and j3m measured (`engine.patch` byte-identical): infield hits 4.30 % of balls in play at Speed 50 against the head's 3.54 and MLB's about 2.6; Speed's slope +0.696 a ft/s against the head's +0.473 and MLB's +0.34 (372 (e)); grounders pull / center / opposite 16.6 / 16.1 / 11.4 % of fair balls against MLB's 25.4 / 11.2 / 7.3, and 95–105 mph grounders 11.1 % against 17.0 (372 (a)).
+- **Runs on 22–24** (read): 4.358 / 4.408 / 4.348. r6's measure plays the season from `league.create` and reads 4.451–4.609 on 22–27 (another count of the same seasons' runs; not gated).
+### Seeds
+Fit seeds: none (no lever). Judged: 25–30 (runs), 22–27 (the level parts), 22–24 (the per-seed parts); the noise bands are j3b3's (seeds 10–15). **Seeds 22–30 are now read:** any re-judgement of this engine needs fresh seeds (31+; j3m used 55–57).
+### Tools (`tools/lib/audit/r23j3s2/`)
+`speedratio.js` (fix (4)'s measure), `rule.md` (the rule, committed first), `judge.js`, `run.sh` (one-season engine caches, `r23j3b2/measure.js`, ledgers against cache v2); `out/` (`step1.txt`, `speedratio-*.txt`, `ball-test.diff`, `ball-test-after.txt`, `runs/` (runs25, after22, j3b3pt22, head22), `lvl/` (r6's measure on 22–27), `judge.txt`, `judge.json`, `judge-*.txt`, `zones.txt`, `gametest.txt`, `test.txt`, `closest/`). Cache `audit-cache-v2` fetched as the runbook says (2,141,219 rows, hashes ok).
+**Claude's defaults (C):** the level parts' "mean" is the mean of the six seeds' values (the pooled count printed beside, identical here to the fourth digit); the head's 20-set Speed ratio measured beside the combined one; the caveats on infield hits and grounders cited from 360 and 372 (the same `js/`), not re-run; no ladders or drift check (not on 1x's re-check list).
+### Hand-off
+Nothing to merge in `js/`. **For the architect, two rulings:** **(1) the Speed line's bound:** fix (4)'s "ratio minus 2 SE" lands at 2.147, above the old bar, and the fixture's own set reads 1.977; on 20 sets the combined ratio equals the head's (2.18 / 2.20), so the line fails on a low draw, not a moved ratio. Options, my pick first: (a) a bound on the spread of one set, as j3s's rule wrote it (the 20-set mean minus 3 SD = 1.94, rounded down to 0.1: **1.9**, which the fixture passes); (b) keep 2 and accept the fixture's 1.977 as noise under "Tests changed"; (c) change the fixture's contact set (not allowed by fix (4) as written). **(2) Doubles on seed 23 (1.510 against 1.518):** a per-seed miss by 0.008 on a part j3b3 fitted; j3b3's own point sits at 1.537 on seed 24. Options: (a) a re-check on fresh seeds (31–36, the per-seed parts on 31–33) once (1) is ruled, which under R2 is j3b3's ship-prep again, not a new build; (b) the owner adds doubles to the accepted caveats (an owner's choice); (c) j3b3 closes with r6 alone shipped. My pick: (a), with the Speed bound ruled first, since the miss is 0.008 on one seed of three and runs, the earned share and errors pass with room. Proposed `docs/plan.md` Stopped at line: "j3s2: nothing shipped (state.md 370): runs 4.39 on 25–30, the earned share .915 and errors 0.446 on 22–27 pass; doubles miss on seed 23 (1.510 [1.518]) and the restated Speed line fails on its fixture (bound 2.147, fixture 1.977); the architect rules."
+### Copy for the architect
+```
+R2.3j3s2 (state.md 370), claude/r23j3s2-ship: NOTHING SHIPS. js/ = 329711b's; combined engine kept as r23j3s2/out/closest/engine.patch (= j3s's) + tests.patch.
+Patches applied clean on 329711b; gametest 709832db as expected.
+Fix (4): Speed ratio on 20 contact sets 2.182 (SD .080, SE .018; head 2.201); bound = 2.147; the test's own set reads 1.977 -> the restated line FAILS (0.197 vs 0.214). The 20-set ratio didn't move vs the head; the fixture is a low draw (2.6 SD under the mean). The "about 1.8" estimate used j3s's slope SE.
+Re-check (rule.md committed before data): runs 25-30 mean 4.394 PASS (HR 1.142); earned share (team) 22-27 mean .9150 PASS; total errors 0.4462 PASS; 22-24: HR, LA, opp FB HR, K%, GIDP, pop-ups, 95+ FB, Lift slope (-0.37), whiffs (drift vs j3b3's point) all PASS; DOUBLES 1.542 / 1.510 / 1.531 -> FAIL on s23 (band 1.518-1.712; j3b3's point 1.581/1.554/1.537 on the same seeds). test.js 1 of 324 fails (the restated line). Browser checks not run (no Chromium here).
+Read: triples .127-.131, right gap 70%; bloops .638-.655; ledger FB_HR / GB_1B / LD_out away (as 340), GB_out toward.
+Seeds 22-30 now read. My pick: rule the Speed bound (mean - 3 SD -> 1.9, j3s's form), then one re-check on fresh seeds 31-36.
+```
