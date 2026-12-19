@@ -1,9 +1,9 @@
-**Docs version: 330** (2026-12-19): R2.3 done (`state.md` 382); the 9.16 strict reading marked the owner's choice (DESIGN.md 2); Stopped at. Earlier notes: `docs/archive/docs-versions.md`.
+**Docs version: 331** (2026-12-19): R2.4t (the tools fix) written and dispatched (`state.md` 383; `docs/overhaul/phase2-r24.md`); Stopped at. Earlier notes: `docs/archive/docs-versions.md`.
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan
 
-**Stopped at:** **R2.3 done** (Dec 19, 2026; hand-off `state.md` 382; Phase 2 branch `claude/optimistic-rubin-5osy34`, mirrored on `claude/hopeful-dijkstra-ozzl2n`, never `main`). **Shipped in R2.3's second half:** r2 + r3 + r5 + r6 (errors, wild pitches, passed balls, balks, CI, steal throws, the earned-run rule) and j3b3 (Gate 1, the batted-ball mix, Lift); checksum **709832db**, `test.js` 324; drift base `base-r24.json`; the final review `docs/overhaul/reviews/r23-final-review.md` answered (381). **Next, in order:** (1) the tools fix (`tools/lib/audit/engine.js`: replay the between-pitch events, re-pin the ledger rows); (2) 🚩 the contact pass (backlog: grounders' direction and hardness, infield hits, the LD / FB home-run mix, hard fly balls' pull, weak fly balls); (3) R2.4. Earlier Stopped at lines: `docs/archive/stopped-at-history.md`.
+**Stopped at:** **R2.4t out** (Dec 19, 2026; architect session 3, `state.md` 383; Phase 2 branch `claude/optimistic-rubin-5osy34`, never `main`). **R2.4t** (the tools fix: `engine.js` replays the between-pitch events, `base-r24.json`'s ledger rows re-pinned, the league and ledger bands widened to their own 1 %) is running on `claude/r24t-exporter` (Sonnet, cloud; report 384). **Next, in order:** review R2.4t; (2) 🚩 the contact pass, planned from R2.4t's fixed ledger with the full routine (`phase2-r24.md` 2; report 385 on); (3) R2.4's plan. Head checksum **709832db**, `test.js` 324. Earlier Stopped at lines: `docs/archive/stopped-at-history.md`.
 
 This file is the hand-off between the owner's planning chats and the coding sessions. It holds the roadmap and detailed plans for only the next 1–2 milestones (owner's choice).
 

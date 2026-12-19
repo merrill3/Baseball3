@@ -298,3 +298,6 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | C | The reshuffle test of `base-r24.json` owed to the final review (run there: 0.56 % overall, the league line 4 %) | run it in x2 | state 380, 381 | |
 | Dec 19 | S | The R2.3 final review's findings logged in the backlog; the tools fix (`engine.js`'s between-pitch events) before the contact pass; the contact pass widened | packets now | state 381 | |
 | Dec 19 | — | Earned runs on the strict reading of 9.16 (runners on the batter's-error play hold in the reconstruction): **owner's choice** | the looser reading | DESIGN.md 2, state 382 | owner's choice |
+| Dec 19 | S | R2.4t: the league line's and ledger's drift bands widened at this re-pin, each kind to its own 1 % on the reshuffle (seeds 64–69), the smallest multiplier, never narrower | a later packet | state 383 | |
+| Dec 19 | S | Seeds 64–69 become noise seeds (R2.4t's reshuffle) and aren't judged on again; new packets' seeds from 73 on (64–72 read by the final review) | fresh seeds for the reshuffle (73–78) | state 383 | |
+| Dec 19 | C | R2.4t on Sonnet, no second reader (a tooling packet: 378's default kept); branches `claude/r24*`, the watcher's `PAT` | Opus; a reader | state 383 | |
