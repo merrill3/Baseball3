@@ -1,0 +1,2 @@
+season 2027 (seed 58): 2431 games, 723022 pitches, 54.8 s
+STOP: parity fails; wrote tools/lib/audit/out/A5.json and docs/overhaul/briefs/A5-engine.md
