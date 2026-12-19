@@ -893,7 +893,9 @@
       const nb = bTo + 1;
       if (nb >= aheadEnd && nb < 4) break;
       const margin = tBall(nb, true) + B.tag - bAt(nb);
-      if (margin > B.dare * 0.5 && margin + g.rng.normal(0, bt.run.judge) > B.dare) bTo = nb; else break;
+      // R2.3j3b3 (6.3 item 1q): the stretch to third has its own margin, RUN.dareBat3 (j3t's scratch dareBat3 made a real key).
+      const dB = nb === 3 && T().RUN.dareBat3 !== undefined ? T().RUN.dareBat3 : B.dare;
+      if (margin > dB * 0.5 && margin + g.rng.normal(0, bt.run.judge) > dB) bTo = nb; else break;
     }
     // The throw: to the runner with the closest play, if there is one.
     let target = null;

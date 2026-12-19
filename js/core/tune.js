@@ -145,7 +145,11 @@
     read: 0.2,         // Baserunning: seconds to read a ball in play and break
     jump: 0.12,        // Baserunning: seconds lost on the jump when stealing
     judge: 0.14,       // Baserunning: seconds of error when he judges an extra base (lower is better)
-    lead: 0            // Baserunning: feet added to his lead off every base, and when he steals (step 1.4)
+    lead: 0,           // Baserunning: feet added to his lead off every base, and when he steals (step 1.4)
+    // R2.3j3b3 (the architect's named lever, phase2-r23.md 6.3 item 1q; j3t's scratch key, state.md 324, made real): seconds of margin
+    // the batter-runner wants before stretching to third only (ball.js hit(): the stretch to second keeps BALL.dare). A league setting,
+    // not a rating hook (ratings.js reads only RATE.run's keys). At BALL.dare's 0.08 it plays as before.
+    dareBat3: 0.08
   };
 
   // ---- Ratings to hook inputs (M1 step 1.3; B3.ratings) ----
@@ -1067,7 +1071,7 @@
                        // error by exit speed and launch angle about half what it was
     rolling: 4,        // ft/s of bounce below which the ball rolls (slowing at a steady rate)
     rollDecel: 9,      // ft/s per second a rolling ball slows (grass)
-    wallBack: 0.2,     // share of speed a ball keeps bouncing off the wall
+    wallBack: 0.1,     // share of speed a ball keeps bouncing off the wall. R2.3j3b3 (the architect's named setting, 6.3 item 1q; j3t's, state.md 324): 0.1, was 0.2
     maxTime: 12,       // seconds: a guard
     reach: 8.3,        // feet: a fielder can catch a ball this high (with a reach or jump; Session 21: was 8)
     glove: 4.4,        // feet: a fielder gets a ball this far from where he stands (arm, glove, lean; Session 21: was 4)
