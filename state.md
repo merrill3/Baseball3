@@ -5755,5 +5755,66 @@ k2b's rule (6.3 item 3k) with the two chase targets replaced: matched `formH3` +
 - **Counting (Claude's default, S, told to the owner):** j3m is R2.3's third and last of the owner's 2–3 (k4o, k2r, j3m); it's a measurement, not ship-prep.
 - **The plan review (short):** (1) j3s's numbers and R1's; j3d's crossing method; (2) Savant's spray and Session 20's yardstick, the cache's sprint speed absent (the speed slope from the engine's lineups against MLB's table); (3)–(4) measure only; (5) seeds 55–57 fresh, read only; (6) no state change; (7) **prediction:** mostly **the balls** (branch (i)): the 70–90 band is j3b's depth link sending more mid-speed balls into the ground, and the engine's fielders handle MLB's own grounders near MLB's rate. **R1:** a short second reader before dispatch.
 
+## 372. R2.3j3m: the infield hits, measured (report; Dec 19, 2026; Sonnet, cloud; tools only, nothing shipped)
+
+**Defaults that shape scope (Claude's; all added to `docs/overhaul/defaults.md`):**
+1. **Arms beyond the packet's list:** the packet named depthLoss, depthLA, launchCurveUnder, offUnder, K1 (pathPull, pathDepth). I added `attack`, `depthPull` (depthPull + depthMap deleted, `sprayLA` back to 2.25), `lateLoss`, TYPE `reach`, `devRead` and a `ballkeys` arm (rollDecel, wallBack, ofDeep, grassOn), the rest of j3b's changes that touch the contact. Without `attack` and `depthPull` the answer would have been misread (they carry the fork).
+2. **Two pair arms, after reading the singles** (`fork.md` addendum, written before any pair number): `attack+reach` (top two on level) and `attack+depthPull` (top two on slope). The rule said "the top two singles"; there are two metrics.
+3. **When the level and the slope disagree, the weaker share governs** (written in `fork.md`).
+4. **The grounders' spray uses neither GBS factor** (pull / center / opposite at ±15° on the batter's side, Savant `hc_x` / `hc_y`, the engine's `sp`, minus = left field in both).
+5. **G = 3,000 games a cell, seeds 55–57** (`j3m-s<seed>-L<Speed>:<n>` strings; 58+ untouched); SE = SD over the 3 seeds / √3, paired SEs for differences (common random numbers).
+6. **Both yardsticks read** (speed.js: HBP and CI out; Session 20: in); they agree to 0.01 everywhere, so tables show the first and the second is in `out/summary.txt`.
+
+**Method and files:** `tools/lib/audit/r23j3m/` (`arms.js` sets each part back to the head's value, read from the head's own tune, not retyped; `run.js`; `mlb.js`; `sum.js`; `fork.md` written first; `out/summary.txt`, `out/runs/`). Combined engine = j3s's `closest/engine.patch` applied in a scratch worktree (removed); the head arm is the branch's own `js/`. Cache `audit-cache-v2` 2024–26: 337,031 fair balls in play with an exit speed, launch angle and hit coordinates.
+
+**The check that the arms add up:** `alloff` (every contact part back) lands at 88 % / 108 % of the added excess (level +0.76, slope +0.22 points a ft/s) and `alloff_ball` (plus the ball keys) at 100 % / 102 %, so the parts account for the combined engine's difference and the shares below are read against comb − head. The ball keys (rollDecel, wallBack, ofDeep, grassOn) are worth 10 % of the level and 4 % of the slope alone (within 1 SE of zero).
+
+**(e) Speed's slope** (speed.js yardstick, 25.00 / 27.50 / 29.40 ft/s; infield hits % of balls in play at 50):
+
+| engine | level at 50 | slope a ft/s (30 vs 70) | band 70–90 % of fair |
+|---|---|---|---|
+| MLB (FanGraphs + Savant, 2.10–3.58 % over 24.9–29.8 ft/s) | about 2.6 | 0.30 end to end, 0.34 fitted | 14.2 (14.7 / 13.9 / 14.2 by season) |
+| head | 3.54 ± 0.04 | 0.473 ± 0.010 | 18.53 |
+| combined | 4.30 ± 0.05 | 0.696 ± 0.014 | 19.60 |
+
+Combined / head: level 1.21, slope 1.47. (Session 20's yardstick with HBP and CI in: 4.23 / 0.685 and 3.48 / 0.466.)
+
+**(d) Which j3b part, set back to its head value alone** (change from the combined engine, ± paired SE; share = fraction of the combined − head excess removed; the band's change in points of fair balls):
+
+| part set back | level | slope | band |
+|---|---|---|---|
+| attack (10.35 → 14.076) | −0.54 ± 0.05 (72 %) | −0.099 ± 0.025 (45 %) | −1.73 ± 0.14 |
+| reach (TYPE reach → 1) | −0.37 ± 0.07 (49 %) | −0.059 ± 0.012 (26 %) | −0.18 ± 0.13 |
+| depthPull (depth spray off, sprayLA 2.25) | **+0.55** ± 0.08 (−73 %) | −0.144 ± 0.019 (65 %) | −0.12 ± 0.14 |
+| depthLA | **+0.58** ± 0.07 (−76 %) | −0.008 ± 0.009 | **+0.36** ± 0.04 |
+| depthLoss (+ depthDeep) | −0.15 ± 0.08 (20 %) | −0.044 ± 0.010 (20 %) | **−2.28** ± 0.05 |
+| launchCurveUnder | −0.14 ± 0.01 (18 %) | −0.009 ± 0.005 | −0.41 ± 0.09 |
+| offUnder | +0.02 ± 0.10 | +0.012 ± 0.008 | −0.24 ± 0.07 |
+| lateLoss | +0.10 ± 0.05 | +0.004 ± 0.002 | +0.18 ± 0.04 |
+| devRead | −0.02 ± 0.07 | +0.007 ± 0.024 | −0.10 ± 0.03 |
+| ballkeys | −0.08 ± 0.06 (10 %) | −0.008 ± 0.017 | −0.08 ± 0.15 |
+| pathPull, pathDepth | 0 (exactly) | 0 | 0 |
+| **attack + reach** | −0.92 ± 0.09 (122 %) | −0.115 ± 0.036 (52 %) | −2.01 ± 0.10 |
+| **attack + depthPull** | −0.18 ± 0.06 (24 %) | −0.209 ± 0.030 (94 %) | −1.80 ± 0.07 |
+
+**Which parts grow the 70–90 band** (setting back lowers it by ≥ 1 point and ≥ 2 SE): `attack` (−1.73) and `depthLoss` (−2.28). Of these only `attack` also removes ≥ 1/3 of the infield-hit excess; `depthLoss` takes the band down 2.3 points and the level only 20 %, so the band is not the infield-hit cause by itself. (The band is also high in the head: 18.5 against MLB's 14.2.)
+
+**(a) Grounders (la < 10) by exit speed × direction, % of fair balls** (full 5 mph table in `out/summary.txt`):
+
+| | MLB | head | combined |
+|---|---|---|---|
+| all grounders | 43.9 | 46.9 | 44.1 |
+| pull / center / opposite | 25.4 / 11.2 / 7.3 | 24.2 / 17.2 / 5.5 | **16.6** / 16.1 / **11.4** |
+| 70–90 mph: pull / center / opposite | 9.2 / 3.1 / 2.0 | 9.9 / 6.5 / 2.1 | 6.5 / 7.6 / 5.5 |
+| 95–105 mph (all directions) | 17.0 | 15.6 | 11.1 |
+
+**Two things the tables say beyond the fork:** (1) the combined engine's grounders are **less pulled and far more opposite-field** than MLB's and the head's (the depth link's spray), and it lost its hard grounders (95–105 mph 11.1 against MLB's 17.0, the head's 15.6) while it kept the soft ones: the same band, more of it soft and sprayed wide. (2) Even the head's grounders are **center-heavy** (17.2 % of fair balls against MLB's 11.2 %). Neither is a cause the infield-hit level could be tied to by this packet (no `hit_location`), so they are reported, not claimed.
+
+**The fork (`fork.md`, pre-set):** no single part or pair removes ≥ 2/3 of the excess in **both** level and slope; `attack` alone removes 72 % of the level and 45 % of the slope, `attack + reach` 122 % and 52 %; `attack + depthPull` 24 % and 94 % (the weaker governs: 52 %, 45 %, 24 %). **`attack` and `attack + reach` both clear a third on both metrics (and neither reaches two thirds on both); `attack + depthPull` does not (its level share is 24 %).** So the numbers point to **branch (iii)**, between: `attack` (j3a's mean-launch refit, 14.076 → 10.35) is the largest single piece (and the only one that also grows the band), `reach` is a second piece (49 % of the level, 26 % of the slope), and `depthPull`'s spray carries about two thirds of the slope while its removal *raises* the level (the head's grounders then sit in the middle). **The owner rules:** ship j3b3 with the caveat now, or wait for a build that puts `attack`, `reach` and the depth link's spray together (named, not built).
+
+**What the measure can't say:** (1) pathPull and pathDepth read exactly zero because the average test lineup's Swing Path is 0 (both terms multiply it); K1's own part on a spread lineup needs another arm. (2) `alloff` is at 88 % on the level (−0.66 of −0.76): about 0.1 comes from the patch's other code (reach's scaling, the rest). (3) `no_depthPull` also switches the depth off for the other terms (depthMap deleted): it is "the depth link's spray and its depth map off". (4) No MLB infield-hit cell level was measured (dropped by the reader's fixes). (5) The 3,000-game cells give a slope SE of about 0.01–0.025: the 45 % and 52 % shares carry about ±10 % each.
+
+**Gates:** `js/` and `tune.js` unchanged (the starting head's). `node tools/test.js`: all tests passed (324). `node tools/gametest.js 1000 7`: all checks passed, checksum **5792572f** (the head's).
+
 ## 373. j3m's second reader answered (Dec 19, 2026)
 - **R1 (`docs/overhaul/reviews/j3m-reader.md`):** the crossing couldn't split balls from fielders (the cache has no `hit_location`, fielder or sprint speed; the replay's fielders were fitted to MLB's balls, so it would land on "the balls" by construction); the fork had no numbers; (d) needed thresholds, an all-off arm and head values; direction and seeds needed pinning; the excess in question was ambiguous (the head's 1.35× is pre-existing). **Fixed** (`phase2-r23.md` 1y, "j3m's fixes"): the question narrows to what j3b3 adds; (b)'s MLB side and the crossing dropped; the attribution sets each j3b part back to its head value alone, with all-off and all-on arms and a pre-set "grows the band" rule; the fork in numbers (two thirds / one third of j3b3's added excess); Speed's slope read both ways, no fit; seeds mapped, 58+ fresh. **My prediction (371, "mostly the balls") rested on the crossing, now dropped;** restated: one j3b part (the depth link) removes most of j3b3's added excess, branch (i).
