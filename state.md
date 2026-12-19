@@ -4792,3 +4792,25 @@ Readings (Claude's defaults, in `judge.js`'s header, written before step 0 ran):
 - **The fork (319): branch 1, a fifth run.** Both halves pass (gap shrink 0.46–0.48 against the 0.25 bar; 0.64–0.91 against 0.5).
 - **The owner's prediction ("yes, they pull them closer, and rely on fastballs more"): right on both.** The fastball lean was already in the engine (`manager.js`'s behind weight); the aim shape wasn't.
 - **k4f written** (`phase2-r23.md` 6.3 item 3j; report 326; Opus medium in Duet): k4e's build plus `typeSpot` × MLB's measured count factor per type (set, not fitted), the zone scales and count spreads refit, and a new lever, `spotSd`'s scale fitted to MLB's between-pitcher gap (charter 5.7: the gap was the one target with no lever in k4e). Claude's defaults (S): per-type count factors where k4m's tables have them (option not taken: the pooled four); `spotSd` as the between-gap lever rather than the release link (option not taken: a lower `relc`, which would leave MLB's measured link).
+
+## 326. R2.3k4f: location by type, fifth run: the type gaps shaped by count (Dec 19, 2026; branch `claude/r23k4f-location` from `claude/optimistic-rubin-5osy34` at `246020a`; a Duet thread session, Opus medium; `phase2-r23.md` 6.3 item 3j; ruling 325)
+*(In progress: this first part, the rule after the noise check, is written and committed before the fit.)*
+### The rule after the noise check (step 0; written and committed before the fit)
+k4e's rule (3h), unchanged, judged by `tools/lib/audit/r23k4f/judge.js` (k4e's parts and readings; the header lists them). The noise check: the unchanged head on seeds 4–9 as six seed sets (the cyclic triples (4,5,6) … (9,4,5), each read as seeds 1–3), **every part re-centred on the six sets' own mean** (charter 5.6 "Spread, not the start's level", 323): per-seed values (matched, runs) against the seeds 4–9 mean, gap and between against their six-set mean (relative half-widths kept), zone, BB and chase set-means against their six-set mean, each rolled ledger part against its six-set mean. HR and `class.FB_HR` stay drift (308), against the before on seeds 1–3, outside the factor.
+- **The seeds 4–9 runs are k4d's** (`tools/lib/audit/r23k4d/out/noise/`, made on `a32c233`), as k4e used: `js/` is identical from `a32c233` to this branch's start (`git diff a32c233 246020a -- js` is empty). The fresh before made here (`out/runs/before-*`) matches k4e's before exactly (seasons 1–3, engine seeds 1–2, the ledger).
+- **Result: F = 1.00, no widening.** Largest need by part: runs 0.57, between 0.44, zone 0.41, ledger 0.38, BB 0.35, matched 0.22, gap 0.19, chase 0.11 (`out/noise.json`). Re-centring takes the old ×1.01 (k4e's, from the LD rate against the before) down to no factor.
+
+| part | the rule (F = 1) |
+|---|---|
+| H3 matched share, seed 1 and seed 2 | 19.9 ± 1.5 % (18.4–21.4) |
+| pair-gap SD, seed 1 (x / z) | MLB's 5.626 / 5.970 ± 3 % (5.46–5.79 / 5.79–6.15) |
+| the gap's between-pitcher part, seed 1 (x / z) | MLB's 2.058 / 2.067 ± 10 % (1.85–2.26 / 1.86–2.27) |
+| league zone % (the engine's zone), mean of seeds 1–2 | the before's 49.45 ± 0.3 |
+| BB %, mean of seeds 1–3 | the before's 8.90 ± 0.38 |
+| chase %, mean of seeds 1–2 | the before's 28.63 ± 2.24 |
+| runs, each of seeds 1–3 | 4.3–4.6 |
+| ledger: any rolled part but strikeouts and walks + HBP (FB read without FB HR) | 0.05 against the before |
+| season's time, seed 1 (alone runs) | the before's + 3 % |
+| HR (drift) | mean of seeds 1–3 within 0.1034 of the before's mean (1.162) |
+| `class.FB_HR` (drift) | rate / context / advance within the guard's ledger band and its 0.05 cap |
+| the stop | if the behind group can't reach MLB's attack-zone % (57.28) with its spread at MLB's under the 0.98 cell cap, stop and report |

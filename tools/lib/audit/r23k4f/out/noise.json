@@ -1,0 +1,412 @@
+{
+ "centre": {
+  "matched": 16.721666666666668,
+  "gap": [
+   4.9995,
+   6.292166666666667
+  ],
+  "between": [
+   1.3275,
+   1.5768333333333333
+  ],
+  "zone": 49.53666666666667,
+  "bb": 8.7984887246002,
+  "chase": 28.621666666666666,
+  "runs": 4.50619069057689,
+  "ledger": {
+   "FB(ex HR) rate": 0.23231550151159128,
+   "FB(ex HR) context": -0.00936882656186013,
+   "FB(ex HR) advance": 0.001486132423636031,
+   "LD rate": 0.35775125814964803,
+   "LD context": 0.02976905267343054,
+   "LD advance": -0.013298851711441685,
+   "PU rate": -0.24573173411714921,
+   "PU context": -0.010361020535777398,
+   "PU advance": 0.0006748026375913847,
+   "GB rate": 0.2801084188160315,
+   "GB context": -0.011936294412992493,
+   "GB advance": -0.09286844463224997,
+   "bunts / other rate": -0.04130163784079083,
+   "bunts / other context": 0,
+   "bunts / other advance": 0,
+   "cut rate": -0.006481164799150636,
+   "cut context": -0.0008118576797194211,
+   "cut advance": 1.3782546271608024e-16
+  }
+ },
+ "sets": [
+  {
+   "set": [
+    4,
+    5,
+    6
+   ],
+   "need": 0.5727638172066978,
+   "parts": {
+    "matched": {
+     "need": 0.21888888888888877,
+     "val": "17.05 / 16.56 [centre 16.72]",
+     "drift": false
+    },
+    "gap": {
+     "need": 0.07667433410007604,
+     "val": "4.99 / 6.29 [centre 5.00 / 6.29]",
+     "drift": false
+    },
+    "between": {
+     "need": 0.26741359264348397,
+     "val": "1.33 / 1.62 [centre 1.327 / 1.577]",
+     "drift": false
+    },
+    "zone": {
+     "need": 0.1111111111111048,
+     "val": "49.57 [centre 49.54]",
+     "drift": false
+    },
+    "bb": {
+     "need": 0.07013078426404593,
+     "val": "8.77 [centre 8.80]",
+     "drift": false
+    },
+    "chase": {
+     "need": 0.11011904761904738,
+     "val": "28.38 [centre 28.62]",
+     "drift": false
+    },
+    "runs": {
+     "need": 0.5727638172066978,
+     "val": "4.425 / 4.592 / 4.527 [centre 4.506]",
+     "drift": false
+    },
+    "ledger": {
+     "need": 0.31414622655938695,
+     "val": "FB(ex HR) rate -0.016",
+     "drift": false
+    },
+    "hr": {
+     "need": 0.7457542451043222,
+     "val": "mean 1.239 [before 1.162, band 0.1034; seeds 1.195 / 1.260 / 1.261 against 1.07-1.21]",
+     "drift": true
+    },
+    "fbhr": {
+     "need": 1.5262056957804537,
+     "val": "FB HR rate 0.0763 (band 0.0500)",
+     "drift": true
+    }
+   }
+  },
+  {
+   "set": [
+    5,
+    6,
+    7
+   ],
+   "need": 0.5727638172066978,
+   "parts": {
+    "matched": {
+     "need": 0.10777777777777924,
+     "val": "16.56 / 16.68 [centre 16.72]",
+     "drift": false
+    },
+    "gap": {
+     "need": 0.09667633430009796,
+     "val": "5.01 / 6.28 [centre 5.00 / 6.29]",
+     "drift": false
+    },
+    "between": {
+     "need": 0.24482109227871973,
+     "val": "1.29 / 1.55 [centre 1.327 / 1.577]",
+     "drift": false
+    },
+    "zone": {
+     "need": 0.038888888888877204,
+     "val": "49.53 [centre 49.54]",
+     "drift": false
+    },
+    "bb": {
+     "need": 0.17703449275086164,
+     "val": "8.87 [centre 8.80]",
+     "drift": false
+    },
+    "chase": {
+     "need": 0.08333333333333208,
+     "val": "28.44 [centre 28.62]",
+     "drift": false
+    },
+    "runs": {
+     "need": 0.5727638172066978,
+     "val": "4.592 / 4.527 / 4.510 [centre 4.506]",
+     "drift": false
+    },
+    "ledger": {
+     "need": 0.25631372726386825,
+     "val": "LD rate +0.013",
+     "drift": false
+    },
+    "hr": {
+     "need": 0.8094074089462003,
+     "val": "mean 1.245 [before 1.162, band 0.1034; seeds 1.260 / 1.261 / 1.215 against 1.07-1.21]",
+     "drift": true
+    },
+    "fbhr": {
+     "need": 1.6884088595988516,
+     "val": "FB HR rate 0.0844 (band 0.0500)",
+     "drift": true
+    }
+   }
+  },
+  {
+   "set": [
+    6,
+    7,
+    8
+   ],
+   "need": 0.348930083605509,
+   "parts": {
+    "matched": {
+     "need": 0.16111111111111143,
+     "val": "16.68 / 16.48 [centre 16.72]",
+     "drift": false
+    },
+    "gap": {
+     "need": 0.05209299040252654,
+     "val": "5.00 / 6.30 [centre 5.00 / 6.29]",
+     "drift": false
+    },
+    "between": {
+     "need": 0.07909604519774183,
+     "val": "1.34 / 1.58 [centre 1.327 / 1.577]",
+     "drift": false
+    },
+    "zone": {
+     "need": 0.055555555555576085,
+     "val": "49.52 [centre 49.54]",
+     "drift": false
+    },
+    "bb": {
+     "need": 0.348930083605509,
+     "val": "8.67 [centre 8.80]",
+     "drift": false
+    },
+    "chase": {
+     "need": 0.019345238095237947,
+     "val": "28.66 [centre 28.62]",
+     "drift": false
+    },
+    "runs": {
+     "need": 0.24703258738502618,
+     "val": "4.527 / 4.510 / 4.469 [centre 4.506]",
+     "drift": false
+    },
+    "ledger": {
+     "need": 0.31970128573175494,
+     "val": "GB rate +0.016",
+     "drift": false
+    },
+    "hr": {
+     "need": 0.6363770882015153,
+     "val": "mean 1.227 [before 1.162, band 0.1034; seeds 1.261 / 1.215 / 1.206 against 1.07-1.21]",
+     "drift": true
+    },
+    "fbhr": {
+     "need": 1.1993953792457113,
+     "val": "FB HR rate 0.0600 (band 0.0500)",
+     "drift": true
+    }
+   }
+  },
+  {
+   "set": [
+    7,
+    8,
+    9
+   ],
+   "need": 0.43652890814924405,
+   "parts": {
+    "matched": {
+     "need": 0.16111111111111143,
+     "val": "16.48 / 16.90 [centre 16.72]",
+     "drift": false
+    },
+    "gap": {
+     "need": 0.04333766710004443,
+     "val": "4.99 / 6.30 [centre 5.00 / 6.29]",
+     "drift": false
+    },
+    "between": {
+     "need": 0.43652890814924405,
+     "val": "1.30 / 1.51 [centre 1.327 / 1.577]",
+     "drift": false
+    },
+    "zone": {
+     "need": 0.4111111111110925,
+     "val": "49.66 [centre 49.54]",
+     "drift": false
+    },
+    "bb": {
+     "need": 0.0701307842640506,
+     "val": "8.83 [centre 8.80]",
+     "drift": false
+    },
+    "chase": {
+     "need": 0.06845238095238054,
+     "val": "28.77 [centre 28.62]",
+     "drift": false
+    },
+    "runs": {
+     "need": 0.24703258738502618,
+     "val": "4.510 / 4.469 / 4.514 [centre 4.506]",
+     "drift": false
+    },
+    "ledger": {
+     "need": 0.2061748611822961,
+     "val": "FB(ex HR) rate +0.010",
+     "drift": false
+    },
+    "hr": {
+     "need": 0.47636697413545515,
+     "val": "mean 1.211 [before 1.162, band 0.1034; seeds 1.215 / 1.206 / 1.211 against 1.07-1.21]",
+     "drift": true
+    },
+    "fbhr": {
+     "need": 0.8236620321573629,
+     "val": "FB HR rate 0.0412 (band 0.0500)",
+     "drift": true
+    }
+   }
+  },
+  {
+   "set": [
+    8,
+    9,
+    4
+   ],
+   "need": 0.5405853994563614,
+   "parts": {
+    "matched": {
+     "need": 0.11888888888888971,
+     "val": "16.90 / 16.66 [centre 16.72]",
+     "drift": false
+    },
+    "gap": {
+     "need": 0.19001900190019166,
+     "val": "4.97 / 6.28 [centre 5.00 / 6.29]",
+     "drift": false
+    },
+    "between": {
+     "need": 0.2927808899693485,
+     "val": "1.34 / 1.62 [centre 1.327 / 1.577]",
+     "drift": false
+    },
+    "zone": {
+     "need": 0.0555555555555524,
+     "val": "49.52 [centre 49.54]",
+     "drift": false
+    },
+    "bb": {
+     "need": 0.17703449275086164,
+     "val": "8.73 [centre 8.80]",
+     "drift": false
+    },
+    "chase": {
+     "need": 0.09077380952380944,
+     "val": "28.82 [centre 28.62]",
+     "drift": false
+    },
+    "runs": {
+     "need": 0.5405853994563614,
+     "val": "4.469 / 4.514 / 4.425 [centre 4.506]",
+     "drift": false
+    },
+    "ledger": {
+     "need": 0.3816371323950951,
+     "val": "LD rate -0.019",
+     "drift": false
+    },
+    "hr": {
+     "need": 0.412713810293577,
+     "val": "mean 1.204 [before 1.162, band 0.1034; seeds 1.206 / 1.211 / 1.195 against 1.07-1.21]",
+     "drift": true
+    },
+    "fbhr": {
+     "need": 0.5812781875518341,
+     "val": "FB HR rate 0.0291 (band 0.0500)",
+     "drift": true
+    }
+   }
+  },
+  {
+   "set": [
+    9,
+    4,
+    5
+   ],
+   "need": 0.5727638172066978,
+   "parts": {
+    "matched": {
+     "need": 0.21888888888888877,
+     "val": "16.66 / 17.05 [centre 16.72]",
+     "drift": false
+    },
+    "gap": {
+     "need": 0.17668433510017087,
+     "val": "5.03 / 6.31 [centre 5.00 / 6.29]",
+     "drift": false
+    },
+    "between": {
+     "need": 0.22222222222222365,
+     "val": "1.36 / 1.57 [centre 1.327 / 1.577]",
+     "drift": false
+    },
+    "zone": {
+     "need": 0.372222222222239,
+     "val": "49.42 [centre 49.54]",
+     "drift": false
+    },
+    "bb": {
+     "need": 0.34893008360551364,
+     "val": "8.93 [centre 8.80]",
+     "drift": false
+    },
+    "chase": {
+     "need": 0.014880952380953119,
+     "val": "28.66 [centre 28.62]",
+     "drift": false
+    },
+    "runs": {
+     "need": 0.5727638172066978,
+     "val": "4.514 / 4.425 / 4.592 [centre 4.506]",
+     "drift": false
+    },
+    "ledger": {
+     "need": 0.19729621928923358,
+     "val": "GB rate -0.010",
+     "drift": false
+    },
+    "hr": {
+     "need": 0.5857441310382621,
+     "val": "mean 1.222 [before 1.162, band 0.1034; seeds 1.211 / 1.195 / 1.260 against 1.07-1.21]",
+     "drift": true
+    },
+    "fbhr": {
+     "need": 0.6468156928235003,
+     "val": "FB HR rate 0.0323 (band 0.0500)",
+     "drift": true
+    }
+   }
+  }
+ ],
+ "by": {
+  "matched": 0.21888888888888877,
+  "gap": 0.19001900190019166,
+  "between": 0.43652890814924405,
+  "zone": 0.4111111111110925,
+  "bb": 0.34893008360551364,
+  "chase": 0.11011904761904738,
+  "runs": 0.5727638172066978,
+  "ledger": 0.3816371323950951,
+  "hr": 0.8094074089462003,
+  "fbhr": 1.6884088595988516
+ },
+ "F": 1
+}
