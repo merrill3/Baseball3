@@ -1,0 +1,5 @@
+2. earned share (team), seeds 22-27: 0.9155 / 0.9183 / 0.9165 / 0.9172 / 0.9077 / 0.9149; mean 0.9150 [.9035-.9265] pass (pooled count 0.9150, read)
+   total errors: 0.437 / 0.446 / 0.429 / 0.433 / 0.475 / 0.457; mean 0.4462 [0.4063-0.4637] pass
+   (read) pitchers' earned share 0.9167 / 0.9194 / 0.9175 / 0.9182 / 0.9094 / 0.9157; runs 4.451 / 4.514 / 4.445 / 4.609 / 4.537 / 4.525
+
+verdict (the Node parts above): every gated part passes

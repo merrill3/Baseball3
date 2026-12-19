@@ -1,0 +1,1 @@
+seed 25: WP 0.3104, PB 0.0574, BK 0.0374, POE 0.0345, K3 0.0082, ROE 0.2235, adv 0.1431, CI 0.0206, SBE 0.0117, errors 0.4334, runs 4.6086, HR 1.1587, earned (team) 0.9172 (pitchers 0.9182), SB 0.7163 CS 0.1881 SB% 0.792, key v2 vs team 0 of 22416 (0 %), vs pitchers 0.107 %
