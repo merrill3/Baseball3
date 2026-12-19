@@ -1,0 +1,868 @@
+{
+ "res": {
+  "2024": {
+   "teams": 30,
+   "teamGames": 4858,
+   "RA": 21343,
+   "ER": 19508,
+   "E": 2204,
+   "unearned": 1835,
+   "perError": 0.8325771324863884,
+   "unearnedPerTG": 0.3777274598600247,
+   "errorsPerTG": 0.453684643886373,
+   "runsPerTG": 4.393371757925072,
+   "earnedShare": 0.9140233331771541,
+   "spread": {
+    "n": 30,
+    "mean": 0.8359666956617187,
+    "sd": 0.135319740609414,
+    "min": 0.5421686746987951,
+    "max": 1.0795454545454546,
+    "p10": 0.6282051282051282,
+    "p90": 1.0410958904109588
+   },
+   "spreadUnearnedPerTG": {
+    "n": 30,
+    "mean": 0.3777036525828797,
+    "sd": 0.07738914522356709,
+    "min": 0.2777777777777778,
+    "max": 0.5864197530864198,
+    "p10": 0.29012345679012347,
+    "p90": 0.4876543209876543
+   },
+   "spreadE": {
+    "n": 30,
+    "mean": 0.45369220151828843,
+    "sd": 0.06507292907738825,
+    "min": 0.32098765432098764,
+    "max": 0.6296296296296297,
+    "p10": 0.35185185185185186,
+    "p90": 0.5308641975308642
+   }
+  },
+  "2025": {
+   "teams": 30,
+   "teamGames": 4860,
+   "RA": 21614,
+   "ER": 19869,
+   "E": 2061,
+   "unearned": 1745,
+   "perError": 0.8466763706938379,
+   "unearnedPerTG": 0.35905349794238683,
+   "errorsPerTG": 0.42407407407407405,
+   "runsPerTG": 4.447325102880659,
+   "earnedShare": 0.9192652910150828,
+   "spread": {
+    "n": 30,
+    "mean": 0.8567148937130309,
+    "sd": 0.13352132039058787,
+    "min": 0.6463414634146342,
+    "max": 1.1818181818181819,
+    "p10": 0.6842105263157895,
+    "p90": 1.0746268656716418
+   },
+   "spreadUnearnedPerTG": {
+    "n": 30,
+    "mean": 0.3590534979423869,
+    "sd": 0.07672432419380922,
+    "min": 0.2345679012345679,
+    "max": 0.5432098765432098,
+    "p10": 0.25308641975308643,
+    "p90": 0.46296296296296297
+   },
+   "spreadE": {
+    "n": 30,
+    "mean": 0.42407407407407405,
+    "sd": 0.08809347416564008,
+    "min": 0.2716049382716049,
+    "max": 0.5987654320987654,
+    "p10": 0.2962962962962963,
+    "p90": 0.5185185185185185
+   }
+  },
+  "2026": {
+   "teams": 30,
+   "teamGames": 4858,
+   "RA": 21769,
+   "ER": 19966,
+   "E": 2136,
+   "unearned": 1803,
+   "perError": 0.8441011235955056,
+   "unearnedPerTG": 0.3711403869905311,
+   "errorsPerTG": 0.43968711403869903,
+   "runsPerTG": 4.481062165500206,
+   "earnedShare": 0.9171758004501814,
+   "spread": {
+    "n": 30,
+    "mean": 0.8491269973681661,
+    "sd": 0.1474723077028329,
+    "min": 0.6181818181818182,
+    "max": 1.150943396226415,
+    "p10": 0.6818181818181818,
+    "p90": 1.064516129032258
+   },
+   "spreadUnearnedPerTG": {
+    "n": 30,
+    "mean": 0.37120875188508046,
+    "sd": 0.07978120357702528,
+    "min": 0.20987654320987653,
+    "max": 0.5590062111801242,
+    "p10": 0.25308641975308643,
+    "p90": 0.4567901234567901
+   },
+   "spreadE": {
+    "n": 30,
+    "mean": 0.43971321217698023,
+    "sd": 0.07824079127026266,
+    "min": 0.32098765432098764,
+    "max": 0.5987654320987654,
+    "p10": 0.3395061728395062,
+    "p90": 0.5617283950617284
+   }
+  },
+  "all": {
+   "teamSeasons": 90,
+   "teamGames": 14576,
+   "perError": 0.8409623496328699,
+   "unearnedPerTG": 0.36930570801317236,
+   "errorsPerTG": 0.4391465422612514,
+   "spread": {
+    "n": 90,
+    "mean": 0.8472695289143051,
+    "sd": 0.1376099690872761,
+    "min": 0.5421686746987951,
+    "max": 1.1818181818181819,
+    "p10": 0.6818181818181818,
+    "p90": 1.044776119402985
+   }
+  }
+ },
+ "out": {
+  "2024": [
+   {
+    "team": "Arizona Diamondbacks",
+    "G": 162,
+    "RS": 886,
+    "RA": 788,
+    "ER": 741,
+    "E": 52
+   },
+   {
+    "team": "Atlanta Braves",
+    "G": 162,
+    "RS": 704,
+    "RA": 607,
+    "ER": 559,
+    "E": 57
+   },
+   {
+    "team": "Baltimore Orioles",
+    "G": 162,
+    "RS": 786,
+    "RA": 699,
+    "ER": 632,
+    "E": 76
+   },
+   {
+    "team": "Boston Red Sox",
+    "G": 162,
+    "RS": 751,
+    "RA": 747,
+    "ER": 652,
+    "E": 88
+   },
+   {
+    "team": "Chicago Cubs",
+    "G": 162,
+    "RS": 736,
+    "RA": 669,
+    "ER": 602,
+    "E": 66
+   },
+   {
+    "team": "Chicago White Sox",
+    "G": 162,
+    "RS": 507,
+    "RA": 813,
+    "ER": 737,
+    "E": 73
+   },
+   {
+    "team": "Cincinnati Reds",
+    "G": 162,
+    "RS": 699,
+    "RA": 694,
+    "ER": 649,
+    "E": 83
+   },
+   {
+    "team": "Cleveland Guardians",
+    "G": 161,
+    "RS": 708,
+    "RA": 621,
+    "ER": 572,
+    "E": 78
+   },
+   {
+    "team": "Colorado Rockies",
+    "G": 162,
+    "RS": 682,
+    "RA": 929,
+    "ER": 867,
+    "E": 63
+   },
+   {
+    "team": "Detroit Tigers",
+    "G": 162,
+    "RS": 682,
+    "RA": 642,
+    "ER": 581,
+    "E": 70
+   },
+   {
+    "team": "Houston Astros",
+    "G": 161,
+    "RS": 740,
+    "RA": 649,
+    "ER": 595,
+    "E": 74
+   },
+   {
+    "team": "Kansas City Royals",
+    "G": 162,
+    "RS": 735,
+    "RA": 644,
+    "ER": 596,
+    "E": 70
+   },
+   {
+    "team": "Los Angeles Angels",
+    "G": 162,
+    "RS": 635,
+    "RA": 797,
+    "ER": 725,
+    "E": 81
+   },
+   {
+    "team": "Los Angeles Dodgers",
+    "G": 162,
+    "RS": 842,
+    "RA": 686,
+    "ER": 626,
+    "E": 74
+   },
+   {
+    "team": "Miami Marlins",
+    "G": 162,
+    "RS": 637,
+    "RA": 841,
+    "ER": 755,
+    "E": 102
+   },
+   {
+    "team": "Milwaukee Brewers",
+    "G": 162,
+    "RS": 777,
+    "RA": 641,
+    "ER": 586,
+    "E": 83
+   },
+   {
+    "team": "Minnesota Twins",
+    "G": 162,
+    "RS": 742,
+    "RA": 735,
+    "ER": 682,
+    "E": 63
+   },
+   {
+    "team": "New York Mets",
+    "G": 162,
+    "RS": 768,
+    "RA": 697,
+    "ER": 634,
+    "E": 81
+   },
+   {
+    "team": "New York Yankees",
+    "G": 162,
+    "RS": 815,
+    "RA": 668,
+    "ER": 604,
+    "E": 86
+   },
+   {
+    "team": "Oakland Athletics",
+    "G": 162,
+    "RS": 643,
+    "RA": 764,
+    "ER": 698,
+    "E": 70
+   },
+   {
+    "team": "Philadelphia Phillies",
+    "G": 162,
+    "RS": 784,
+    "RA": 671,
+    "ER": 617,
+    "E": 73
+   },
+   {
+    "team": "Pittsburgh Pirates",
+    "G": 162,
+    "RS": 665,
+    "RA": 739,
+    "ER": 664,
+    "E": 76
+   },
+   {
+    "team": "San Diego Padres",
+    "G": 162,
+    "RS": 760,
+    "RA": 669,
+    "ER": 617,
+    "E": 65
+   },
+   {
+    "team": "Seattle Mariners",
+    "G": 162,
+    "RS": 676,
+    "RA": 607,
+    "ER": 556,
+    "E": 63
+   },
+   {
+    "team": "San Francisco Giants",
+    "G": 162,
+    "RS": 693,
+    "RA": 699,
+    "ER": 653,
+    "E": 74
+   },
+   {
+    "team": "St. Louis Cardinals",
+    "G": 162,
+    "RS": 672,
+    "RA": 719,
+    "ER": 648,
+    "E": 67
+   },
+   {
+    "team": "Tampa Bay Rays",
+    "G": 162,
+    "RS": 604,
+    "RA": 663,
+    "ER": 604,
+    "E": 74
+   },
+   {
+    "team": "Texas Rangers",
+    "G": 162,
+    "RS": 683,
+    "RA": 738,
+    "ER": 690,
+    "E": 57
+   },
+   {
+    "team": "Toronto Blue Jays",
+    "G": 162,
+    "RS": 671,
+    "RA": 743,
+    "ER": 681,
+    "E": 81
+   },
+   {
+    "team": "Washington Nationals",
+    "G": 162,
+    "RS": 660,
+    "RA": 764,
+    "ER": 685,
+    "E": 84
+   }
+  ],
+  "2025": [
+   {
+    "team": "Arizona Diamondbacks",
+    "G": 162,
+    "RS": 791,
+    "RA": 785,
+    "ER": 721,
+    "E": 77
+   },
+   {
+    "team": "Athletics",
+    "G": 162,
+    "RS": 733,
+    "RA": 817,
+    "ER": 750,
+    "E": 75
+   },
+   {
+    "team": "Atlanta Braves",
+    "G": 162,
+    "RS": 724,
+    "RA": 734,
+    "ER": 696,
+    "E": 45
+   },
+   {
+    "team": "Baltimore Orioles",
+    "G": 162,
+    "RS": 677,
+    "RA": 788,
+    "ER": 733,
+    "E": 71
+   },
+   {
+    "team": "Boston Red Sox",
+    "G": 162,
+    "RS": 786,
+    "RA": 676,
+    "ER": 596,
+    "E": 97
+   },
+   {
+    "team": "Chicago Cubs",
+    "G": 162,
+    "RS": 793,
+    "RA": 649,
+    "ER": 605,
+    "E": 51
+   },
+   {
+    "team": "Chicago White Sox",
+    "G": 162,
+    "RS": 647,
+    "RA": 742,
+    "ER": 671,
+    "E": 81
+   },
+   {
+    "team": "Cincinnati Reds",
+    "G": 162,
+    "RS": 716,
+    "RA": 681,
+    "ER": 616,
+    "E": 72
+   },
+   {
+    "team": "Cleveland Guardians",
+    "G": 162,
+    "RS": 643,
+    "RA": 649,
+    "ER": 593,
+    "E": 81
+   },
+   {
+    "team": "Colorado Rockies",
+    "G": 162,
+    "RS": 597,
+    "RA": 1021,
+    "ER": 933,
+    "E": 94
+   },
+   {
+    "team": "Detroit Tigers",
+    "G": 162,
+    "RS": 758,
+    "RA": 691,
+    "ER": 630,
+    "E": 68
+   },
+   {
+    "team": "Houston Astros",
+    "G": 162,
+    "RS": 686,
+    "RA": 665,
+    "ER": 619,
+    "E": 56
+   },
+   {
+    "team": "Kansas City Royals",
+    "G": 162,
+    "RS": 651,
+    "RA": 637,
+    "ER": 596,
+    "E": 48
+   },
+   {
+    "team": "Los Angeles Angels",
+    "G": 162,
+    "RS": 673,
+    "RA": 837,
+    "ER": 777,
+    "E": 82
+   },
+   {
+    "team": "Los Angeles Dodgers",
+    "G": 162,
+    "RS": 825,
+    "RA": 683,
+    "ER": 633,
+    "E": 49
+   },
+   {
+    "team": "Miami Marlins",
+    "G": 162,
+    "RS": 709,
+    "RA": 798,
+    "ER": 737,
+    "E": 74
+   },
+   {
+    "team": "Milwaukee Brewers",
+    "G": 162,
+    "RS": 806,
+    "RA": 634,
+    "ER": 574,
+    "E": 62
+   },
+   {
+    "team": "Minnesota Twins",
+    "G": 162,
+    "RS": 678,
+    "RA": 773,
+    "ER": 721,
+    "E": 76
+   },
+   {
+    "team": "New York Mets",
+    "G": 162,
+    "RS": 766,
+    "RA": 715,
+    "ER": 641,
+    "E": 74
+   },
+   {
+    "team": "New York Yankees",
+    "G": 162,
+    "RS": 849,
+    "RA": 685,
+    "ER": 625,
+    "E": 84
+   },
+   {
+    "team": "Philadelphia Phillies",
+    "G": 162,
+    "RS": 778,
+    "RA": 648,
+    "ER": 607,
+    "E": 51
+   },
+   {
+    "team": "Pittsburgh Pirates",
+    "G": 162,
+    "RS": 583,
+    "RA": 645,
+    "ER": 598,
+    "E": 55
+   },
+   {
+    "team": "San Diego Padres",
+    "G": 162,
+    "RS": 702,
+    "RA": 621,
+    "ER": 578,
+    "E": 65
+   },
+   {
+    "team": "Seattle Mariners",
+    "G": 162,
+    "RS": 766,
+    "RA": 694,
+    "ER": 629,
+    "E": 55
+   },
+   {
+    "team": "San Francisco Giants",
+    "G": 162,
+    "RS": 705,
+    "RA": 684,
+    "ER": 609,
+    "E": 77
+   },
+   {
+    "team": "St. Louis Cardinals",
+    "G": 162,
+    "RS": 689,
+    "RA": 754,
+    "ER": 682,
+    "E": 67
+   },
+   {
+    "team": "Tampa Bay Rays",
+    "G": 162,
+    "RS": 714,
+    "RA": 683,
+    "ER": 627,
+    "E": 73
+   },
+   {
+    "team": "Texas Rangers",
+    "G": 162,
+    "RS": 684,
+    "RA": 605,
+    "ER": 557,
+    "E": 44
+   },
+   {
+    "team": "Toronto Blue Jays",
+    "G": 162,
+    "RS": 798,
+    "RA": 721,
+    "ER": 669,
+    "E": 75
+   },
+   {
+    "team": "Washington Nationals",
+    "G": 162,
+    "RS": 687,
+    "RA": 899,
+    "ER": 846,
+    "E": 82
+   }
+  ],
+  "2026": [
+   {
+    "team": "Arizona Diamondbacks",
+    "G": 162,
+    "RS": 739,
+    "RA": 730,
+    "ER": 669,
+    "E": 53
+   },
+   {
+    "team": "Athletics",
+    "G": 162,
+    "RS": 699,
+    "RA": 937,
+    "ER": 875,
+    "E": 61
+   },
+   {
+    "team": "Atlanta Braves",
+    "G": 162,
+    "RS": 742,
+    "RA": 626,
+    "ER": 580,
+    "E": 60
+   },
+   {
+    "team": "Baltimore Orioles",
+    "G": 161,
+    "RS": 718,
+    "RA": 739,
+    "ER": 649,
+    "E": 80
+   },
+   {
+    "team": "Boston Red Sox",
+    "G": 162,
+    "RS": 689,
+    "RA": 611,
+    "ER": 566,
+    "E": 66
+   },
+   {
+    "team": "Chicago Cubs",
+    "G": 162,
+    "RS": 850,
+    "RA": 703,
+    "ER": 662,
+    "E": 52
+   },
+   {
+    "team": "Chicago White Sox",
+    "G": 162,
+    "RS": 776,
+    "RA": 720,
+    "ER": 660,
+    "E": 66
+   },
+   {
+    "team": "Cincinnati Reds",
+    "G": 162,
+    "RS": 666,
+    "RA": 826,
+    "ER": 770,
+    "E": 77
+   },
+   {
+    "team": "Cleveland Guardians",
+    "G": 162,
+    "RS": 678,
+    "RA": 667,
+    "ER": 602,
+    "E": 70
+   },
+   {
+    "team": "Colorado Rockies",
+    "G": 162,
+    "RS": 752,
+    "RA": 944,
+    "ER": 883,
+    "E": 84
+   },
+   {
+    "team": "Detroit Tigers",
+    "G": 162,
+    "RS": 723,
+    "RA": 652,
+    "ER": 584,
+    "E": 68
+   },
+   {
+    "team": "Houston Astros",
+    "G": 162,
+    "RS": 734,
+    "RA": 766,
+    "ER": 711,
+    "E": 57
+   },
+   {
+    "team": "Kansas City Royals",
+    "G": 162,
+    "RS": 690,
+    "RA": 810,
+    "ER": 755,
+    "E": 65
+   },
+   {
+    "team": "Los Angeles Angels",
+    "G": 162,
+    "RS": 655,
+    "RA": 752,
+    "ER": 682,
+    "E": 75
+   },
+   {
+    "team": "Los Angeles Dodgers",
+    "G": 162,
+    "RS": 801,
+    "RA": 600,
+    "ER": 566,
+    "E": 55
+   },
+   {
+    "team": "Miami Marlins",
+    "G": 162,
+    "RS": 715,
+    "RA": 712,
+    "ER": 649,
+    "E": 91
+   },
+   {
+    "team": "Milwaukee Brewers",
+    "G": 162,
+    "RS": 832,
+    "RA": 618,
+    "ER": 565,
+    "E": 64
+   },
+   {
+    "team": "Minnesota Twins",
+    "G": 162,
+    "RS": 739,
+    "RA": 797,
+    "ER": 727,
+    "E": 67
+   },
+   {
+    "team": "New York Mets",
+    "G": 162,
+    "RS": 699,
+    "RA": 731,
+    "ER": 665,
+    "E": 77
+   },
+   {
+    "team": "New York Yankees",
+    "G": 161,
+    "RS": 739,
+    "RA": 601,
+    "ER": 518,
+    "E": 82
+   },
+   {
+    "team": "Philadelphia Phillies",
+    "G": 162,
+    "RS": 713,
+    "RA": 698,
+    "ER": 646,
+    "E": 70
+   },
+   {
+    "team": "Pittsburgh Pirates",
+    "G": 162,
+    "RS": 767,
+    "RA": 739,
+    "ER": 665,
+    "E": 82
+   },
+   {
+    "team": "San Diego Padres",
+    "G": 162,
+    "RS": 722,
+    "RA": 681,
+    "ER": 636,
+    "E": 56
+   },
+   {
+    "team": "Seattle Mariners",
+    "G": 162,
+    "RS": 664,
+    "RA": 722,
+    "ER": 668,
+    "E": 74
+   },
+   {
+    "team": "San Francisco Giants",
+    "G": 162,
+    "RS": 669,
+    "RA": 760,
+    "ER": 688,
+    "E": 97
+   },
+   {
+    "team": "St. Louis Cardinals",
+    "G": 162,
+    "RS": 720,
+    "RA": 749,
+    "ER": 683,
+    "E": 62
+   },
+   {
+    "team": "Tampa Bay Rays",
+    "G": 162,
+    "RS": 736,
+    "RA": 650,
+    "ER": 594,
+    "E": 82
+   },
+   {
+    "team": "Texas Rangers",
+    "G": 162,
+    "RS": 673,
+    "RA": 719,
+    "ER": 681,
+    "E": 59
+   },
+   {
+    "team": "Toronto Blue Jays",
+    "G": 162,
+    "RS": 648,
+    "RA": 694,
+    "ER": 622,
+    "E": 91
+   },
+   {
+    "team": "Washington Nationals",
+    "G": 162,
+    "RS": 821,
+    "RA": 815,
+    "ER": 745,
+    "E": 93
+   }
+  ]
+ }
+}
