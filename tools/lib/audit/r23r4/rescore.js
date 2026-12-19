@@ -33,6 +33,8 @@
 //     An actual out of a runner who isn't in R is not.
 //  8. R's third out: every run afterwards in the half-inning is unearned ("after3"). On the play that makes R's third out, its runs are void
 //     (unearned) if the out is the batter's or a force; if a runner was tagged out on a hit, a walk or a steal the runs before the out count.
+//  VARIANT "lenient" (convention 1 relaxed): an aided runner whose actual run scored on a hit counts as scoring in R if he was on 2nd or 3rd in R, and on an out
+//     if he was on 3rd (he would have scored anyway); a home run scores every runner (all variants).
 //  9. Sources of an unearned run, in this order (so they sum): "placed" / "roe" (the runner isn't in R), "after3", "pb" / "poe" / "adv"
 //     (aided by that kind; the kind of the last aid), "held" (held back by a runner ahead who was aided).
 //
@@ -66,7 +68,7 @@ function rescore(events, opts) {
   const destOf = (id, after, scored) => (scored.has(id) ? 4 : (after.indexOf(id) >= 0 ? after.indexOf(id) + 1 : 0));
 
   // move runners in R by their actual move; aid[id] = bases of help; returns the ids that scored in R and the R outs among the runners
-  function move(before, after, scored, aid, batterId) {
+  function move(before, after, scored, aid, e) {
     const out = { scoredR: new Set(), runnerOuts: 0, ids: [] };
     for (let k = 0; k < 3; k++) {
       const id = before[k]; if (!id) continue;
@@ -76,6 +78,11 @@ function rescore(events, opts) {
       const a = aid[id] || 0;
       if (a) lastAid.set(id, aid.kind || 'adv');
       let np = rp.get(id) + (d - from) - a;
+      if (e && e.res === 'HR') np = 4;                    // a home run scores every runner, aided or not (the run is earned)
+      else if (opts.lenient && d === 4 && e && e.e === 'pa' && np < 4) {   // VARIANT "lenient": the aided runner would have scored anyway from 2nd on a hit, from 3rd on an out
+        const hit = /^(1B|2B|3B)$/.test(e.res), r0 = rp.get(id);
+        if ((hit && r0 >= 2) || (!hit && r0 >= 3)) np = 4;
+      }
       if (np < 1) np = 1;
       rp.set(id, np);
     }
@@ -125,7 +132,7 @@ function rescore(events, opts) {
       const aid = { kind: e.e };
       if (e.e === 'pb' || e.e === 'poe') for (let k = 0; k < 3; k++) { const id = before[k]; if (!id) continue; aid[id] = destOf(id, after, scored) - (k + 1); }
       const wasDone = done;
-      const m = move(before, after, scored, aid);
+      const m = move(before, after, scored, aid, e);
       if (m.runnerOuts) { ro += m.runnerOuts; if (ro >= 3) done = true; }
       const sR = new Set(); setAct(after, scored); settle(sR);
       emit(idx, e, sR, wasDone, false, before);
@@ -143,7 +150,7 @@ function rescore(events, opts) {
     const batterIsOutInR = roePlay || (k3Play && k3AsPB);
     if (roePlay && strictROE) { aid.kind = 'roe'; for (let k = 0; k < 3; k++) { const id = before[k]; if (id) aid[id] = destOf(id, after, scored) - (k + 1); } }
     if (e.err) for (const id of e.err.r || []) if (id !== e.b) aid[id] = (aid[id] || 0) + (e.err.bases || 1);
-    const m = move(before, after, scored, aid);
+    const m = move(before, after, scored, aid, e);
     // the batter
     const bd = destOf(e.b, after, scored);
     let batterOutR = false;

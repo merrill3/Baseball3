@@ -20,7 +20,7 @@ function arg(k, d) { const a = process.argv.find((s) => s.startsWith('--' + k + 
 const root = arg('root', path.resolve(__dirname, '../../../..')), seed = arg('seed', '1'), nSeasons = +arg('seasons', 3), out = arg('out', null);
 const { loadCore } = require(path.join(root, 'tools/lib/load'));
 const stKey = (bs, outs) => outs + ' ' + (bs.map((x, k) => (x ? k + 1 : '-')).join(''));
-const VARIANTS = { primary: {}, strictROE: { strictROE: true }, k3AsPB: { k3AsPB: true } };
+const VARIANTS = { primary: {}, strictROE: { strictROE: true }, k3AsPB: { k3AsPB: true }, lenient: { lenient: true } };
 
 function newAcc() {
   return { games: 0, extraGames: 0, extraHalves: 0, halves: 0, pa: {}, roe: {}, adv: {}, poe: {}, runs: 0, unearned: 0, er: {},
@@ -59,6 +59,12 @@ for (let k = 0; k < nSeasons; k++) {
           if (vn === 'primary') {
             if (!en.er) A.engUnearnedByMyWhy[m.earned ? 'mine earned' : m.why] = (A.engUnearnedByMyWhy[m.earned ? 'mine earned' : m.why] || 0) + 1;
             if (!m.earned) A.unearnedByWhy[m.why] = (A.unearnedByWhy[m.why] || 0) + 1;
+            if (dis) {
+              const play = evs[m.i];
+              const halfErr = evs.some((x) => x.res === 'E' || x.err || x.e === 'pb' || x.e === 'poe' || x.e === 'placed');
+              const k = m.earned ? (!halfErr ? 'mine earned, engine unearned: no error or placed runner in the half' : play.res === 'E' ? 'mine earned, engine unearned: scored on a ROE play' : 'mine earned, engine unearned: other (an error in the half)') : 'mine unearned (' + m.why + '), engine earned';
+              A.disBy = A.disBy || {}; A.disBy[k] = (A.disBy[k] || 0) + 1;
+            }
             if (dis && A.examples.length < 8 && one) A.examples.push({ game: A.games, inning: evs[0].i, half: evs[0].h, mine: m, engine: en,
               story: evs.map((e) => e.e === 'pa' ? e.res + (e.err ? '+err(' + e.err.bases + ')' : '') + ' ' + e.b + ' o' + e.o + ' ' + JSON.stringify(e.bs.map((x) => x ? x.slice(1) : '-')) + (e.sc.length ? ' sc:' + e.sc.map((s) => s.r.slice(1) + (s.er ? 'E' : 'u')).join(',') : '')
                 : e.e + ' ' + (e.r || '') + (e.sc && e.sc.length ? ' sc:' + e.sc.map((s) => s.r.slice(1) + (s.er ? 'E' : 'u')).join(',') : '')) });

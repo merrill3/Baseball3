@@ -109,59 +109,46 @@
    "var": {
     "primary": {
      "runs": 21724,
-     "mineE_engU": 124,
-     "mineU_engE": 728,
+     "mineE_engU": 125,
+     "mineU_engE": 355,
      "both": 0,
      "runs1p": 13029,
-     "d1p": 466,
-     "mineE_engU_1p": 69,
-     "mineU_engE_1p": 397
+     "d1p": 277,
+     "mineE_engU_1p": 70,
+     "mineU_engE_1p": 207
     },
     "strictROE": {
      "runs": 21724,
-     "mineE_engU": 58,
-     "mineU_engE": 820,
+     "mineE_engU": 72,
+     "mineU_engE": 400,
      "both": 0,
      "runs1p": 13029,
-     "d1p": 476,
-     "mineE_engU_1p": 35,
-     "mineU_engE_1p": 441
+     "d1p": 278,
+     "mineE_engU_1p": 43,
+     "mineU_engE_1p": 235
     },
     "k3AsPB": {
      "runs": 21724,
-     "mineE_engU": 124,
-     "mineU_engE": 758,
+     "mineE_engU": 125,
+     "mineU_engE": 385,
      "both": 0,
      "runs1p": 13029,
-     "d1p": 480,
-     "mineE_engU_1p": 69,
-     "mineU_engE_1p": 411
+     "d1p": 291,
+     "mineE_engU_1p": 70,
+     "mineU_engE_1p": 221
+    },
+    "lenient": {
+     "runs": 21724,
+     "mineE_engU": 152,
+     "mineU_engE": 266,
+     "both": 0,
+     "runs1p": 13029,
+     "d1p": 233,
+     "mineE_engU_1p": 85,
+     "mineU_engE_1p": 148
     }
    },
    "examples": [
-    {
-     "game": 6,
-     "inning": 9,
-     "half": 1,
-     "mine": {
-      "i": 4,
-      "r": "p648",
-      "earned": false,
-      "why": "after3"
-     },
-     "engine": {
-      "i": 4,
-      "r": "p648",
-      "er": true
-     },
-     "story": [
-      "BB p648 o0 [\"648\",\"-\",\"-\"]",
-      "K p644 o1 [\"648\",\"-\",\"-\"]",
-      "sb p648",
-      "GO p642 o2 [\"-\",\"-\",\"648\"]",
-      "1B p669 o2 [\"-\",\"-\",\"-\"] sc:648E"
-     ]
-    },
     {
      "game": 25,
      "inning": 4,
@@ -257,54 +244,6 @@
      ]
     },
     {
-     "game": 69,
-     "inning": 4,
-     "half": 0,
-     "mine": {
-      "i": 3,
-      "r": "p441",
-      "earned": false,
-      "why": "held"
-     },
-     "engine": {
-      "i": 3,
-      "r": "p441",
-      "er": true
-     },
-     "story": [
-      "1B p448 o0 [\"448\",\"-\",\"-\"]",
-      "2B+err(1) p441 o0 [\"-\",\"-\",\"441\"] sc:448u",
-      "PO p472 o1 [\"-\",\"-\",\"441\"]",
-      "GO p446 o2 [\"-\",\"-\",\"-\"] sc:441E",
-      "K p443 o3 [\"-\",\"-\",\"-\"]"
-     ]
-    },
-    {
-     "game": 73,
-     "inning": 8,
-     "half": 0,
-     "mine": {
-      "i": 5,
-      "r": "p4",
-      "earned": false,
-      "why": "held"
-     },
-     "engine": {
-      "i": 5,
-      "r": "p4",
-      "er": true
-     },
-     "story": [
-      "BB p3 o0 [\"3\",\"-\",\"-\"]",
-      "K p2 o1 [\"3\",\"-\",\"-\"]",
-      "K p9 o2 [\"3\",\"-\",\"-\"]",
-      "2B p4 o2 [\"-\",\"4\",\"3\"]",
-      "pb  sc:3u",
-      "2B p5 o2 [\"-\",\"5\",\"-\"] sc:4E",
-      "GO p10 o3 [\"-\",\"-\",\"5\"]"
-     ]
-    },
-    {
      "game": 89,
      "inning": 5,
      "half": 1,
@@ -326,26 +265,96 @@
       "2B p608 o2 [\"-\",\"608\",\"-\"] sc:604E",
       "PO p609 o3 [\"-\",\"608\",\"-\"]"
      ]
+    },
+    {
+     "game": 106,
+     "inning": 5,
+     "half": 0,
+     "mine": {
+      "i": 3,
+      "r": "p285",
+      "earned": false,
+      "why": "pb"
+     },
+     "engine": {
+      "i": 3,
+      "r": "p285",
+      "er": true
+     },
+     "story": [
+      "1B p285 o0 [\"285\",\"-\",\"-\"]",
+      "wp ",
+      "pb ",
+      "GO p313 o1 [\"-\",\"-\",\"-\"] sc:285E",
+      "FO p287 o2 [\"-\",\"-\",\"-\"]",
+      "K p283 o3 [\"-\",\"-\",\"-\"]"
+     ]
+    },
+    {
+     "game": 108,
+     "inning": 7,
+     "half": 0,
+     "mine": {
+      "i": 2,
+      "r": "p3",
+      "earned": false,
+      "why": "adv"
+     },
+     "engine": {
+      "i": 2,
+      "r": "p3",
+      "er": true
+     },
+     "story": [
+      "1B+err(1) p3 o0 [\"-\",\"3\",\"-\"]",
+      "GO p2 o1 [\"-\",\"-\",\"3\"]",
+      "1B p9 o1 [\"9\",\"-\",\"-\"] sc:3E",
+      "BB p4 o1 [\"4\",\"9\",\"-\"]",
+      "FO p5 o2 [\"4\",\"9\",\"-\"]",
+      "GO p32 o3 [\"-\",\"4\",\"9\"]"
+     ]
+    },
+    {
+     "game": 115,
+     "inning": 7,
+     "half": 0,
+     "mine": {
+      "i": 3,
+      "r": "p208",
+      "earned": true,
+      "why": null
+     },
+     "engine": {
+      "i": 3,
+      "r": "p208",
+      "er": false
+     },
+     "story": [
+      "LO p203 o1 [\"-\",\"-\",\"-\"]",
+      "1B p208 o1 [\"208\",\"-\",\"-\"]",
+      "2B p201 o1 [\"-\",\"201\",\"208\"]",
+      "E p204 o1 [\"-\",\"204\",\"201\"] sc:208u",
+      "SF p209 o2 [\"-\",\"204\",\"-\"] sc:201u",
+      "GO p205 o3 [\"-\",\"-\",\"204\"]"
+     ]
     }
    ],
    "unearnedByWhy": {
-    "placed": 416,
-    "after3": 352,
-    "roe": 292,
-    "adv": 382,
-    "pb": 136,
-    "poe": 83,
-    "held": 257
+    "placed": 414,
+    "after3": 313,
+    "roe": 291,
+    "adv": 341,
+    "pb": 113,
+    "poe": 72
    },
    "engUnearnedByMyWhy": {
     "placed": 414,
-    "after3": 269,
+    "after3": 268,
     "roe": 290,
-    "adv": 116,
+    "adv": 117,
     "poe": 38,
-    "mine earned": 124,
-    "pb": 62,
-    "held": 1
+    "mine earned": 125,
+    "pb": 62
    },
    "placedRuns": 0,
    "sbHome": 0,
@@ -355,7 +364,17 @@
    "poeN": 163,
    "pitcherChange": 4844,
    "seed": "1",
-   "ms": 42219,
+   "disBy": {
+    "mine unearned (pb), engine earned": 51,
+    "mine unearned (after3), engine earned": 45,
+    "mine earned, engine unearned: no error or placed runner in the half": 48,
+    "mine unearned (adv), engine earned": 224,
+    "mine unearned (poe), engine earned": 34,
+    "mine earned, engine unearned: scored on a ROE play": 57,
+    "mine earned, engine unearned: other (an error in the half)": 20,
+    "mine unearned (roe), engine earned": 1
+   },
+   "ms": 41322,
    "team_games": 4866
   },
   {
@@ -468,33 +487,43 @@
    "var": {
     "primary": {
      "runs": 21756,
-     "mineE_engU": 102,
-     "mineU_engE": 729,
+     "mineE_engU": 109,
+     "mineU_engE": 348,
      "both": 0,
      "runs1p": 13093,
-     "d1p": 446,
-     "mineE_engU_1p": 61,
-     "mineU_engE_1p": 385
+     "d1p": 260,
+     "mineE_engU_1p": 62,
+     "mineU_engE_1p": 198
     },
     "strictROE": {
      "runs": 21756,
-     "mineE_engU": 45,
-     "mineU_engE": 838,
+     "mineE_engU": 61,
+     "mineU_engE": 404,
      "both": 0,
      "runs1p": 13093,
-     "d1p": 464,
-     "mineE_engU_1p": 34,
-     "mineU_engE_1p": 430
+     "d1p": 264,
+     "mineE_engU_1p": 38,
+     "mineU_engE_1p": 226
     },
     "k3AsPB": {
      "runs": 21756,
-     "mineE_engU": 101,
-     "mineU_engE": 738,
+     "mineE_engU": 108,
+     "mineU_engE": 357,
      "both": 0,
      "runs1p": 13093,
-     "d1p": 452,
-     "mineE_engU_1p": 60,
-     "mineU_engE_1p": 392
+     "d1p": 266,
+     "mineE_engU_1p": 61,
+     "mineU_engE_1p": 205
+    },
+    "lenient": {
+     "runs": 21756,
+     "mineE_engU": 140,
+     "mineU_engE": 256,
+     "both": 0,
+     "runs1p": 13093,
+     "d1p": 228,
+     "mineE_engU_1p": 86,
+     "mineU_engE_1p": 142
     }
    },
    "examples": [
@@ -567,28 +596,6 @@
       "K p962 o1 [\"-\",\"966\",\"-\"]",
       "1B p963 o1 [\"963\",\"-\",\"966\"]",
       "GO p964 o2 [\"-\",\"-\",\"-\"] sc:966E"
-     ]
-    },
-    {
-     "game": 33,
-     "inning": 9,
-     "half": 1,
-     "mine": {
-      "i": 3,
-      "r": "p127",
-      "earned": false,
-      "why": "after3"
-     },
-     "engine": {
-      "i": 3,
-      "r": "p127",
-      "er": true
-     },
-     "story": [
-      "1B p127 o0 [\"127\",\"-\",\"-\"]",
-      "HBP p124 o0 [\"124\",\"127\",\"-\"]",
-      "K p121 o1 [\"124\",\"127\",\"-\"]",
-      "2B p125 o1 [\"-\",\"-\",\"-\"] sc:127E"
      ]
     },
     {
@@ -686,26 +693,49 @@
       "BB p366 o2 [\"366\",\"-\",\"368\"]",
       "3B p365 o3 [\"-\",\"-\",\"365\"] sc:368u"
      ]
+    },
+    {
+     "game": 39,
+     "inning": 1,
+     "half": 1,
+     "mine": {
+      "i": 6,
+      "r": "p489",
+      "earned": true,
+      "why": null
+     },
+     "engine": {
+      "i": 6,
+      "r": "p489",
+      "er": false
+     },
+     "story": [
+      "2B p486 o0 [\"-\",\"486\",\"-\"]",
+      "1B p485 o0 [\"485\",\"-\",\"486\"]",
+      "BB p489 o0 [\"489\",\"485\",\"486\"]",
+      "1B p488 o0 [\"488\",\"-\",\"489\"] sc:486E,485E",
+      "DP p483 o2 [\"-\",\"-\",\"489\"]",
+      "BB p491 o2 [\"491\",\"-\",\"489\"]",
+      "1B p481 o3 [\"481\",\"-\",\"-\"] sc:489u"
+     ]
     }
    ],
    "unearnedByWhy": {
-    "adv": 386,
-    "after3": 427,
-    "placed": 371,
-    "roe": 315,
-    "pb": 118,
-    "poe": 74,
-    "held": 284
+    "adv": 365,
+    "after3": 382,
+    "placed": 370,
+    "roe": 314,
+    "pb": 95,
+    "poe": 61
    },
    "engUnearnedByMyWhy": {
     "adv": 136,
-    "mine earned": 102,
+    "mine earned": 109,
     "after3": 339,
     "placed": 370,
-    "roe": 313,
+    "roe": 312,
     "pb": 50,
-    "poe": 32,
-    "held": 6
+    "poe": 32
    },
    "placedRuns": 0,
    "sbHome": 0,
@@ -715,7 +745,17 @@
    "poeN": 152,
    "pitcherChange": 4811,
    "seed": "1:1",
-   "ms": 44737,
+   "disBy": {
+    "mine earned, engine unearned: scored on a ROE play": 55,
+    "mine earned, engine unearned: no error or placed runner in the half": 37,
+    "mine unearned (pb), engine earned": 45,
+    "mine unearned (poe), engine earned": 29,
+    "mine unearned (after3), engine earned": 43,
+    "mine unearned (adv), engine earned": 229,
+    "mine unearned (roe), engine earned": 2,
+    "mine earned, engine unearned: other (an error in the half)": 17
+   },
+   "ms": 42799,
    "team_games": 4860
   },
   {
@@ -829,33 +869,43 @@
    "var": {
     "primary": {
      "runs": 21371,
-     "mineE_engU": 87,
-     "mineU_engE": 779,
+     "mineE_engU": 94,
+     "mineU_engE": 371,
      "both": 0,
      "runs1p": 12636,
-     "d1p": 486,
-     "mineE_engU_1p": 54,
-     "mineU_engE_1p": 432
+     "d1p": 280,
+     "mineE_engU_1p": 58,
+     "mineU_engE_1p": 222
     },
     "strictROE": {
      "runs": 21371,
-     "mineE_engU": 42,
-     "mineU_engE": 895,
+     "mineE_engU": 60,
+     "mineU_engE": 434,
      "both": 0,
      "runs1p": 12636,
-     "d1p": 503,
-     "mineE_engU_1p": 30,
-     "mineU_engE_1p": 473
+     "d1p": 288,
+     "mineE_engU_1p": 35,
+     "mineU_engE_1p": 253
     },
     "k3AsPB": {
      "runs": 21371,
-     "mineE_engU": 87,
-     "mineU_engE": 802,
+     "mineE_engU": 94,
+     "mineU_engE": 395,
      "both": 0,
      "runs1p": 12636,
-     "d1p": 499,
-     "mineE_engU_1p": 54,
-     "mineU_engE_1p": 445
+     "d1p": 293,
+     "mineE_engU_1p": 58,
+     "mineU_engE_1p": 235
+    },
+    "lenient": {
+     "runs": 21371,
+     "mineE_engU": 119,
+     "mineU_engE": 262,
+     "both": 0,
+     "runs1p": 12636,
+     "d1p": 232,
+     "mineE_engU_1p": 76,
+     "mineU_engE_1p": 156
     }
    },
    "examples": [
@@ -930,87 +980,6 @@
      ]
     },
     {
-     "game": 15,
-     "inning": 1,
-     "half": 0,
-     "mine": {
-      "i": 5,
-      "r": "p925",
-      "earned": false,
-      "why": "poe"
-     },
-     "engine": {
-      "i": 5,
-      "r": "p925",
-      "er": true
-     },
-     "story": [
-      "K p927 o1 [\"-\",\"-\",\"-\"]",
-      "BB p925 o1 [\"925\",\"-\",\"-\"]",
-      "BB p926 o1 [\"926\",\"925\",\"-\"]",
-      "poe ",
-      "BB p922 o1 [\"922\",\"926\",\"925\"]",
-      "2B p950 o1 [\"-\",\"950\",\"-\"] sc:925E,926E,922E",
-      "K p923 o2 [\"-\",\"950\",\"-\"]",
-      "1B p928 o2 [\"928\",\"-\",\"950\"]",
-      "K p929 o3 [\"928\",\"-\",\"950\"]"
-     ]
-    },
-    {
-     "game": 15,
-     "inning": 1,
-     "half": 0,
-     "mine": {
-      "i": 5,
-      "r": "p926",
-      "earned": false,
-      "why": "held"
-     },
-     "engine": {
-      "i": 5,
-      "r": "p926",
-      "er": true
-     },
-     "story": [
-      "K p927 o1 [\"-\",\"-\",\"-\"]",
-      "BB p925 o1 [\"925\",\"-\",\"-\"]",
-      "BB p926 o1 [\"926\",\"925\",\"-\"]",
-      "poe ",
-      "BB p922 o1 [\"922\",\"926\",\"925\"]",
-      "2B p950 o1 [\"-\",\"950\",\"-\"] sc:925E,926E,922E",
-      "K p923 o2 [\"-\",\"950\",\"-\"]",
-      "1B p928 o2 [\"928\",\"-\",\"950\"]",
-      "K p929 o3 [\"928\",\"-\",\"950\"]"
-     ]
-    },
-    {
-     "game": 15,
-     "inning": 1,
-     "half": 0,
-     "mine": {
-      "i": 5,
-      "r": "p922",
-      "earned": false,
-      "why": "held"
-     },
-     "engine": {
-      "i": 5,
-      "r": "p922",
-      "er": true
-     },
-     "story": [
-      "K p927 o1 [\"-\",\"-\",\"-\"]",
-      "BB p925 o1 [\"925\",\"-\",\"-\"]",
-      "BB p926 o1 [\"926\",\"925\",\"-\"]",
-      "poe ",
-      "BB p922 o1 [\"922\",\"926\",\"925\"]",
-      "2B p950 o1 [\"-\",\"950\",\"-\"] sc:925E,926E,922E",
-      "K p923 o2 [\"-\",\"950\",\"-\"]",
-      "1B p928 o2 [\"928\",\"-\",\"950\"]",
-      "K p929 o3 [\"928\",\"-\",\"950\"]"
-     ]
-    },
-    {
      "game": 23,
      "inning": 8,
      "half": 1,
@@ -1038,51 +1007,116 @@
      ]
     },
     {
-     "game": 30,
-     "inning": 3,
-     "half": 1,
+     "game": 39,
+     "inning": 8,
+     "half": 0,
      "mine": {
-      "i": 3,
-      "r": "p1161",
-      "earned": false,
-      "why": "adv"
+      "i": 4,
+      "r": "p531",
+      "earned": true,
+      "why": null
      },
      "engine": {
-      "i": 3,
-      "r": "p1161",
+      "i": 4,
+      "r": "p531",
+      "er": false
+     },
+     "story": [
+      "FO p526 o1 [\"-\",\"-\",\"-\"]",
+      "K p527 o2 [\"-\",\"-\",\"-\"]",
+      "1B p531 o2 [\"531\",\"-\",\"-\"]",
+      "2B p529 o2 [\"-\",\"529\",\"531\"]",
+      "1B p552 o3 [\"552\",\"-\",\"-\"] sc:531u"
+     ]
+    },
+    {
+     "game": 42,
+     "inning": 9,
+     "half": 1,
+     "mine": {
+      "i": 5,
+      "r": "p687",
+      "earned": false,
+      "why": "pb"
+     },
+     "engine": {
+      "i": 5,
+      "r": "p687",
       "er": true
      },
      "story": [
-      "1B+err(1) p1161 o0 [\"-\",\"1161\",\"-\"]",
-      "1B p1168 o0 [\"1168\",\"-\",\"1161\"]",
-      "BB p1163 o0 [\"1163\",\"1168\",\"1161\"]",
-      "1B p1162 o0 [\"1162\",\"1163\",\"1168\"] sc:1161E",
-      "PO p1169 o1 [\"1162\",\"1163\",\"1168\"]",
-      "1B p1165 o1 [\"1165\",\"1162\",\"1163\"] sc:1168E",
-      "SF p1166 o2 [\"1165\",\"1162\",\"-\"] sc:1163E",
-      "BB p1167 o2 [\"1167\",\"1165\",\"1162\"]",
-      "FO p1171 o3 [\"1167\",\"1165\",\"1162\"]"
+      "GO p688 o1 [\"-\",\"-\",\"-\"]",
+      "HBP p692 o1 [\"692\",\"-\",\"-\"]",
+      "K p689 o2 [\"692\",\"-\",\"-\"]",
+      "BB p687 o2 [\"687\",\"692\",\"-\"]",
+      "pb ",
+      "1B p685 o2 [\"-\",\"-\",\"-\"] sc:692E,687E"
+     ]
+    },
+    {
+     "game": 50,
+     "inning": 4,
+     "half": 0,
+     "mine": {
+      "i": 1,
+      "r": "p1130",
+      "earned": true,
+      "why": null
+     },
+     "engine": {
+      "i": 1,
+      "r": "p1130",
+      "er": false
+     },
+     "story": [
+      "2B p1130 o0 [\"-\",\"1130\",\"-\"]",
+      "E p1131 o0 [\"-\",\"1131\",\"-\"] sc:1130u",
+      "GO p1124 o1 [\"-\",\"-\",\"1131\"]",
+      "PO p1129 o2 [\"-\",\"-\",\"1131\"]",
+      "pb  sc:1131u",
+      "LO p1128 o3 [\"-\",\"-\",\"-\"]"
+     ]
+    },
+    {
+     "game": 69,
+     "inning": 6,
+     "half": 1,
+     "mine": {
+      "i": 2,
+      "r": "p768",
+      "earned": true,
+      "why": null
+     },
+     "engine": {
+      "i": 2,
+      "r": "p768",
+      "er": false
+     },
+     "story": [
+      "K p764 o1 [\"-\",\"-\",\"-\"]",
+      "2B p768 o1 [\"-\",\"768\",\"-\"]",
+      "E p766 o1 [\"766\",\"-\",\"-\"] sc:768u",
+      "FO p765 o2 [\"766\",\"-\",\"-\"]",
+      "K p763 o3 [\"766\",\"-\",\"-\"]"
      ]
     }
    ],
    "unearnedByWhy": {
-    "adv": 430,
-    "pb": 113,
-    "after3": 408,
-    "poe": 91,
-    "roe": 300,
-    "held": 302,
-    "placed": 382
+    "poe": 74,
+    "roe": 299,
+    "after3": 362,
+    "adv": 400,
+    "pb": 95,
+    "placed": 381
    },
    "engUnearnedByMyWhy": {
     "poe": 41,
-    "roe": 299,
+    "roe": 298,
     "after3": 314,
-    "mine earned": 87,
-    "adv": 151,
+    "mine earned": 94,
+    "adv": 150,
     "placed": 381,
-    "pb": 56,
-    "held": 5
+    "pb": 56
    },
    "placedRuns": 0,
    "sbHome": 0,
@@ -1092,7 +1126,17 @@
    "poeN": 172,
    "pitcherChange": 4681,
    "seed": "1:2",
-   "ms": 43204,
+   "disBy": {
+    "mine unearned (adv), engine earned": 250,
+    "mine earned, engine unearned: scored on a ROE play": 42,
+    "mine unearned (pb), engine earned": 39,
+    "mine earned, engine unearned: no error or placed runner in the half": 34,
+    "mine unearned (after3), engine earned": 48,
+    "mine unearned (poe), engine earned": 33,
+    "mine earned, engine unearned: other (an error in the half)": 18,
+    "mine unearned (roe), engine earned": 1
+   },
+   "ms": 42582,
    "team_games": 4860
   }
  ]
