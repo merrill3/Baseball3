@@ -52,11 +52,14 @@ async function main() {
     const { S, X, skipped } = await season(dir, y, pits), P = C.pairs(S), A = L.accumulate(S, X, P, NP);
     if (pits.size > NP) throw new Error('more pitchers than ' + NP);
     sum(tot, A);
-    res.years[y] = { pitches: S.n, skipped, pairs: P.length, groups: L.pooled(A), detail: L.detail(S, X, P) };
+    // information only: the same pair classes on MLB's real early path ('h3', k1's benchmark): unmatched / all pairs, all and second pitch chase or waste
+    const hh = { n: 0, unm: 0, cw: 0, cwUnm: 0, matched: 0 };
+    for (const i of P) { const d = C.dist(S, 'h3', i, i - 1); if (!Number.isFinite(d) || X.band[i] < 0) continue; hh.n++; const u = S.t[i] !== S.t[i - 1] && d > C.CUT[1]; if (u) hh.unm++; if (S.t[i] !== S.t[i - 1] && d <= C.CUT[0]) hh.matched++; if (X.band[i] >= 3) { hh.cw++; if (u) hh.cwUnm++; } }
+    res.years[y] = { pitches: S.n, skipped, pairs: P.length, groups: L.pooled(A), detail: L.detail(S, X, P), h3: { unm: 100 * hh.unm / hh.n, cwUnm: 100 * hh.cwUnm / hh.cw, matched: 100 * hh.matched / hh.n } };
     console.error(y, S.n, 'pitches', Math.round((Date.now() - t0) / 1000) + ' s');
   }
   res.pooled = { groups: L.pooled(tot), pitchers: pits.size };
-  const KEYS = ['zone', 'heart', 'shadowOut', 'chase', 'waste', 'split', 'med', 'q1', 'q3', 'cwUnm', 'unm', 'unmDiff', 'matched', 'chasePct'];
+  const KEYS = ['zone', 'heart', 'shadowIn', 'shadowOut', 'chase', 'waste', 'split', 'med', 'q1', 'q3', 'cwUnm', 'unm', 'unmDiff', 'matched', 'chasePct'];
   res.interval = L.bootstrap(tot, KEYS, L.GA, BOOT); // 95 % pitcher-bootstrap; the seasons' min / max are added by fork.js
   res.runtime_s = Math.round((Date.now() - t0) / 1000);
   if (arg('json')) fs.writeFileSync(arg('json'), JSON.stringify(res, null, 1));
