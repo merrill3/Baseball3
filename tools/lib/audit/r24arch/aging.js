@@ -1,12 +1,14 @@
 // The architect's aging test (state.md 390, written before the data): the delta method on cache v2, pitcher x type, consecutive seasons.
-// node aging.js CACHE
+// node aging.js CACHE [CACHE ...] [--adj]   (--adj, state.md 395: each transition's all-pairs weighted mean change is removed first,
+// so a league-wide year shift isn't read as aging; written before v3's numbers were seen)
 'use strict';
 const cache = require('../cache');
 const SIZE = { FF: (r) => [r.ivb, r.hb], SI: (r) => [r.hb, -r.ivb], FC: (r) => [-r.hb, r.ivb], SL: (r) => [-r.hb, -r.ivb], ST: (r) => [-r.hb, -r.ivb], CU: (r) => [-r.ivb, -r.hb], KC: (r) => [-r.ivb, -r.hb], CH: (r) => [-r.ivb, r.hb], FS: (r) => [-r.ivb, r.hb] };
 const G = new Map(), P = new Map();
 const mk = () => ({ n: 0, v: 0, aa: 0, naa: 0, iv: 0, iv2: 0, hb: 0, hb2: 0, rx: 0, rx2: 0, rz: 0, rz2: 0, nr: 0, inz: 0, heart: 0, nz: 0, chase: 0, out: 0, osw: 0, sw: 0, wh: 0, xw: 0, nxw: 0, re: 0, nre: 0, age: 0, nage: 0 });
 (async () => {
-  await cache.each(process.argv[2], (r) => {
+  const DIRS = process.argv.slice(2).filter((a) => !a.startsWith('--')), ADJ = process.argv.includes('--adj');
+  for (const DIR of DIRS) await cache.each(DIR, (r) => {
     if (!SIZE[r.pitch_type] || r.ivb === null || r.hb === null || r.release_speed === null) return;
     const y = +r.game_date.slice(0, 4), k = r.pitcher + '|' + y + '|' + r.pitch_type;
     let g = G.get(k); if (!g) G.set(k, g = Object.assign(mk(), { p: r.pitcher, y, t: r.pitch_type }));
@@ -43,6 +45,8 @@ const mk = () => ({ n: 0, v: 0, aa: 0, naa: 0, iv: 0, iv2: 0, hb: 0, hb2: 0, rx:
   }
   const by = new Map(); for (const r of rows) by.set(r.p + '|' + r.t + '|' + r.y, r);
   const pairs = []; for (const r of rows) { const nx = by.get(r.p + '|' + r.t + '|' + (r.y + 1)); if (nx) pairs.push({ a: r, b: nx, w: Math.min(r.n, nx.n) }); }
+  const M0 = ['velo', 'slot', 's1slot', 's2slot', 'moveSD', 'relSD', 'inZone', 'heart', 'chaseBand', 'usage', 'types', 'whiff', 'chaseRate', 'xwOBAcon', 'rv100'];
+  if (ADJ) { const ys = [...new Set(pairs.map((q) => q.a.y))]; for (const y of ys) for (const m of M0) { let s = 0, w = 0; for (const q of pairs) if (q.a.y === y) { const d = q.b[m] - q.a[m]; if (Number.isFinite(d)) { s += q.w * d; w += q.w; } } const mu = s / w; for (const q of pairs) if (q.a.y === y && Number.isFinite(q.b[m])) { q.b = Object.assign({}, q.b); q.b[m] -= mu; } } }
   const M = ['velo', 'slot', 's1slot', 's2slot', 'moveSD', 'relSD', 'inZone', 'heart', 'chaseBand', 'usage', 'types', 'whiff', 'chaseRate', 'xwOBAcon', 'rv100'];
   const BINS = [[0, 24.99, '<=24'], [25, 26.99, '25-26'], [27, 28.99, '27-28'], [29, 30.99, '29-30'], [31, 32.99, '31-32'], [33, 99, '33+']];
   // bootstrap by pitcher
