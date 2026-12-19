@@ -68,6 +68,12 @@ P('\n### (d) Where the engine\'s targets come from: the branch shares of all pit
 for (const v of ['head', 'build']) { P('\n**' + v + '**'); P(row(['group', 'zone', 'inside', 'bury', 'chase', 'of waste: zone', 'inside', 'bury', 'chase', 'of chase: zone', 'inside', 'bury', 'chase', 'target med: inside', 'bury', 'chase'])); P(row(Array(16).fill('---')));
   for (const g of ['even', 'ahead', 'behind', 'all', '0-0']) { const b = (k) => mean(E[v].map((r) => r.branch[g][k[0]][k[1]])), w = (band, br) => mean(E[v].map((r) => r.branch[g].ofBand[band][br])), tm = (br) => mean(E[v].map((r) => r.branch[g].targetMed[br]));
     P(row([g].concat(['zone', 'inside', 'bury', 'chase'].map((br) => f(b(['share', br]), 1)), ['zone', 'inside', 'bury', 'chase'].map((br) => f(w('waste', br), 1)), ['zone', 'inside', 'bury', 'chase'].map((br) => f(w('chase', br), 1)), ['inside', 'bury', 'chase'].map((br) => f(tm(br), 2))))); } }
+
+// added after the first read (Claude's default, named in the report): where the pitches whose TARGET is in the zone land (the build's zone % is lost
+// here, not to the off-plate targets), by group, head and build (seeds 31-36 mean)
+P('\n### Pitches aimed in the zone: the share that lands in the zone (heart + shadowIn), and the share of all pitches aimed in the zone');
+P(row(['group', 'head: aimed in zone %', 'head: lands in zone %', 'build: aimed in zone %', 'build: lands in zone %', 'buildfix: lands in zone %'])); P(row(Array(6).fill('---')));
+for (const g of ['0-0', 'even', 'ahead', 'behind', 'all']) { const z = (v) => mean(E[v].map((r) => r.branch[g].land.zone.heart + r.branch[g].land.zone.shadowIn)), a = (v) => mean(E[v].map((r) => r.branch[g].share.zone)); P(row([g, f(a('head'), 1), f(z('head'), 1), f(a('build'), 1), f(z('build'), 1), f(z('buildfix'), 1)])); }
 // league
 P('\n### League line (seeds 31-36 mean ± SD)');
 P(row(['variant', 'runs', 'K %', 'BB %', 'chase % (engine zone u>1)', 'swing %', 'pitches / PA'])); P(row(Array(7).fill('---')));
@@ -83,15 +89,16 @@ const PD = path.join(D, 'probe'); let probe = [];
 if (fs.existsSync(PD)) probe = fs.readdirSync(PD).filter((n) => /\.json$/.test(n)).map((n) => ({ name: n.replace('.json', ''), r: J(path.join(PD, n)) }));
 const base = probe.find((p) => p.name === 'build-s45');
 P('\n### The fork, step 2: the probe on seed 45 (fitted here only)');
-let halfZ = false, halfM = false, both = false, rows = [];
+let halfZ = false, halfM = false, both = false, rows = [], kHz = false, kHm = false, kBoth = false;
 if (base) {
   const bz = base.r.groups.behind.zone, bm = base.r.groups.all.cwUnm, mz = mlb('behind', 'zone').v, mm = mlb('all', 'cwUnm').v, sdz = eng('build', 'behind', 'zone').sd, sdm = eng('build', 'all', 'cwUnm').sd;
   P('build on seed 45: behind zone ' + f(bz) + ' (MLB ' + f(mz) + ', build seed SD ' + f(sdz) + '), chase-and-waste unmatched ' + f(bm, 1) + ' (MLB ' + f(mm, 1) + ', build seed SD ' + f(sdm, 1) + ')');
   P(row(['point', 'behind zone %', 'share of the gap', 'cwUnm %', 'share of the gap', 'unm % (all pairs)', 'behind waste %', 'behind med ft', 'split by group 0-0/even/ahead/behind (MLB ' + L.G.map((g) => f(mlb(g, 'split').v, 1)).join('/') + ')', 'BB %', 'chase %', 'K %', 'runs'])); P(row(Array(13).fill('---')));
   for (const p of probe) {
     const r = p.r, z = r.groups.behind.zone, m = r.groups.all.cwUnm, fz = (z - bz) / (mz - bz), fm = (m - bm) / (mm - bm), hz = fz >= 0.5 && Math.abs(z - bz) > 2 * sdz, hm = fm >= 0.5 && Math.abs(m - bm) > 2 * sdm;
-    rows.push({ name: p.name, hz, hm }); if (p.name !== 'build-s45' && !/^head/.test(p.name)) { halfZ = halfZ || hz; halfM = halfM || hm; both = both || (hz && hm); }
-    P(row([p.name, f(z), f(fz, 2) + (hz ? ' ✓' : ''), f(m, 1), f(fm, 2) + (hm ? ' ✓' : ''), f(r.groups.all.unm, 1), f(r.groups.behind.waste), f(r.groups.behind.med, 3), L.G.map((g) => f(r.groups[g].split, 1)).join('/'), f(r.line.bb_pct), f(r.groups.all.chasePct), f(r.line.k_pct), f(r.line.runs, 3)]));
+    const kept = L.G.every((g) => Math.abs(r.groups[g].split - mlb(g, 'split').v) <= 3); // added after the first read (Claude's default): the point keeps every group's chase / waste split within 3 points of MLB's
+    rows.push({ name: p.name, hz, hm, kept }); if (kept && p.name !== 'build-s45' && !/^head/.test(p.name)) { kHz = kHz || hz; kHm = kHm || hm; kBoth = kBoth || (hz && hm); } if (p.name !== 'build-s45' && !/^head/.test(p.name)) { halfZ = halfZ || hz; halfM = halfM || hm; both = both || (hz && hm); }
+    P(row([p.name, f(z), f(fz, 2) + (hz ? ' ✓' : ''), f(m, 1), f(fm, 2) + (hm ? ' ✓' : ''), f(r.groups.all.unm, 1), f(r.groups.behind.waste), f(r.groups.behind.med, 3), L.G.map((g) => f(r.groups[g].split, 1)).join('/'), f(r.line.bb_pct), f(r.groups.all.chasePct), f(r.line.k_pct), f(r.line.runs, 3)].concat(kept ? ['kept'] : [])));
   }
 }
 const farther = FO['build|behind'], cwE = eng('build', 'all', 'cwUnm').m, cwM = mlb('all', 'cwUnm');
@@ -99,4 +106,5 @@ let branch;
 if (farther) branch = both ? '(i)' : (halfZ !== halfM ? '(ii) (only the ' + (halfZ ? 'behind zone %' : 'mismatched share') + ' reaches halfway)' : '(ii-0) (neither reaches halfway)');
 else branch = cwE > cwM.hi ? '(iii-b)' : '(iii-a)';
 P('\n**Fork: build farther out behind = ' + (farther ? 'YES' : 'no') + '; probe halfway: zone ' + halfZ + ', mismatch ' + halfM + ', both at one point ' + both + '; build all-counts cwUnm ' + f(cwE, 1) + ' vs MLB hi ' + f(cwM.hi, 1) + ' → branch ' + branch + '**');
+P('Added after the first read: restricted to the points that keep every group\'s split within 3 points of MLB\'s (kept): zone halfway ' + kHz + ', mismatch halfway ' + kHm + ', both ' + kBoth + ' → ' + (farther ? (kBoth ? '(i)' : kHz !== kHm ? '(ii)' : '(ii-0)') : branch));
 if (opt.md) fs.writeFileSync(opt.md, out.join('\n') + '\n');

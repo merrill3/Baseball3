@@ -1,0 +1,1 @@
+{"seed":"45","runs":4.819,"bb":10.36,"k":23.87,"behindZone":51.94,"behindWaste":6.33,"behindMed":0.359,"cwUnm":30.8,"unm":24.9,"bad":0,"nanPairs":0,"s":79}

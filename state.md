@@ -5418,3 +5418,98 @@ Shipped on the branch, not merged: `claude/r23r6-errors`; `js/` holds r2 + r3 + 
 - **R1's main finding changes the question:** **the head's behind-count zone % already matches MLB's** (57.16 against 57.28) and its waste share is 4.6 %; the 52–54 cap belongs to the location-by-type builds (k4d–k4f), whose scatter pushed pitches past the 0.98 cell cap (k4d's measured cause), not to chase distance on the head. So **the owner's two stuck items are one:** location by type (what tunneling needs) breaks the behind-count zone. k4o now reads k4f's build with the head beside it, and asks why the build's out-of-zone pitches miss MLB's and whether location by type can keep MLB's zone and waste shares by count.
 - **Also fixed** (`phase2-r23.md` 1u, "k4o's fixes" (1)–(8)): per-pitch zones for MLB, the engine's box, band-by-band comparison; the probe sweeps `chase`, `buryOff` and `insideOff` (chase alone can't reach waste); the probe fitted on seed 45, seeds 31–36 read only; pairs compared band by band and by first band and type pair on `formH3`; thresholds from MLB's season spread and a pitcher bootstrap; the fork's (iii) split into "nearer" and "bands right, type spots off"; two-strike counts apart with n; the engine hook's columns checked first.
 - **My plan review missed (1):** the screenshot's "stuck" line (52–54 behind) described the builds, and I carried it into k4o as if it were the head. Logged.
+
+## 358. R2.3k4o: where out-of-zone pitches go, by count (Dec 19, 2026; branch `claude/r23k4o-zone` from `claude/optimistic-rubin-5osy34` at `0891283`; a cloud session, Sonnet; `phase2-r23.md` 6.3 item 1u with "k4o's fixes" (1)–(8); tools only, ships nothing; no lever named)
+### Defaults that shape scope
+| Tier | Default | Option not taken |
+|---|---|---|
+| S | **"The build" = k4f's point e** (`set=1,relc=1.35,cf=1,za=1.7,zb=3,m0=1.33,me=1.16,ma=0.79,mb=1.21,ss=1`: the fit's last point, the one its type-gap tables read), on `build.patch` in a scratch worktree; the head beside it. | k4f's other points; the build at the levers at 1 |
+| S | **A third engine variant, "buildfix", read beside the build** (never in its place): k4m's `measure.js` names k4b's `cgOf` indexes `['0-0','even','ahead','behind']` but `cgOf` returns 1 = ahead, 2 = even, so k4m's tables (and k4f's `count-factors.json`, made from them) have even and ahead swapped. `build.patch` applies the factors in true order, so the build's even and ahead counts carry each other's factor. buildfix swaps the two columns back (`B3_K4O fix=1`). | silently correcting the build; ignoring it |
+| S | **The probe's target = MLB's chase / waste split by count** (waste ÷ (chase + waste), 2024–26 pooled: 24.1 / 27.2 / 33.9 / 21.4 for 0-0 / even / ahead / behind), each knob fitted alone (`chase`, `buryOff`, `insideOff`) and the three scaled together by one factor per group. | a target on the waste share of all pitches; one factor for all groups |
+| S | **The fork's reading of "a point"**: any point of the sweep. Read literally it gives (ii); a reading added after the numbers (points that keep every group's split within 3 points of MLB's) gives (ii-0). Both printed; the architect rules. | picking one after the fact |
+| C | MLB's interval = the union of a 1,000-draw pitcher bootstrap and the three seasons' min and max; "farther out" = the seeds 31–36 mean above MLB's upper bound and 5 of 6 seeds above. The mismatched share is read like with like on `formH3` on both sides (unmatched over all pairs, k2b's form); MLB's real path (`h3`) is information. | the 2024 value alone; the real path against the formula |
+| C | Distance off the edge = the one side farthest past, in feet (not a corner's hypotenuse), a 0.02 ft histogram; zone % = heart + shadowIn on both sides; the engine's box 1.6–3.5 (k4d's). | the engine's `inZone` (printed beside: no gap above 0.1) |
+| C | The response runs were extended down once (0.3, 0.2, 0.15) after the first fit showed the targets under the tested factors; the zone-aimed landing table and the split-kept reading were added after the first read (named). | stopping at the first grid |
+
+### The answer
+**Do the engine's out-of-zone pitches land farther off the plate than MLB's, most of all behind? The head: no. The build: yes, and the cause is not the off-plate targets.** The probe on the knobs the packet names moves the behind zone % **−0.13 to +0.13 of the way** to MLB's (51.7 → 52.4 at the floor, where the knobs are at 5 % of their range); the build's zone shortfall is the **scatter on pitches aimed in the zone**: 94 % of the build's behind targets are in the zone, and only 54 % of them land in it (the head: 65 % aimed, 76 % land in it). The mismatched pairs are not doubled on the same measure for both sides (below).
+**The fork (written in `mlb.js`'s and `fork.js`'s headers before any number was read), as the numbers fall:** the build is **farther out** behind (waste 6.86 % against MLB's upper bound 5.79, median 0.366 ft against 0.342; 6 of 6 seeds on each). The probe: the behind zone % never reaches halfway at any point; the mismatched share (chase-and-waste second pitches) reaches halfway at **one** point, `all3` at a uniform factor 0.15 (30.6 % against the build's 32.4, MLB 28.8; 6 build seed SDs), which also takes the ahead counts' chase / waste split to 20.1 against MLB's 33.9 (the build's 33.9 already matched). **Literal branch: (ii)** (only the mismatch moves). **With the points that keep every group's split within 3 points of MLB's: (ii-0)** (neither moves; the fitted points move the mismatch −0.06 to 0.03 of the gap, the floor 0.14). The behind zone % is the lever in the packet's title, and it doesn't move. My pick: **(ii-0)**; the architect rules.
+The head, for the record, **is not farther out**: waste 4.57 % behind (MLB 5.03 [4.50–5.79]), 7.33 % overall (8.69 [7.82–9.89]); its behind median distance is 0.008 ft (0.1 in) over MLB's upper bound on 6 of 6 seeds, the only "yes" in the head's rows. So the **hypothesis is refuted for the head and holds for the build**, and the build's cause is the spread of the aimed-in-zone pitches.
+
+### (a) The share in each band by count group (seeds 31–36 mean; MLB 2024–26 pooled [interval]; ▲▼ = outside the interval)
+| group | zone % MLB | head | build | buildfix | waste % MLB | head | build | buildfix | median off the edge (ft) MLB | head | build | buildfix |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0-0 | 53.77 [52.17–55.16] | 54.66 | 49.11 ▼ | 49.04 ▼ | 6.41 [5.70–7.19] | 4.81 ▼ | 8.06 ▲ | 8.07 ▲ | 0.362 | 0.360 | 0.389 ▲ | 0.389 ▲ |
+| even | 48.10 [46.15–49.62] | 48.28 | 45.13 ▼ | 48.31 | 8.64 [7.79–9.88] | 6.89 ▼ | 11.34 ▲ | 9.24 | 0.405 | 0.400 | 0.446 ▲ | 0.409 |
+| ahead | 39.24 [37.36–40.49] | 38.80 | 46.27 ▲ | 43.55 ▲ | 13.95 [12.64–15.95] | 12.14 ▼ | 12.10 ▼ | 14.27 | 0.493 | 0.476 ▼ | 0.473 ▼ | 0.509 ▲ |
+| behind | 57.19 [55.68–58.61] | 57.14 | **51.80 ▼** | 51.85 ▼ | 5.03 [4.50–5.79] | 4.57 | **6.86 ▲** | 6.82 ▲ | 0.338 [0.331–0.342] | 0.350 ▲ | **0.366 ▲** | 0.366 ▲ |
+| all | 49.33 | 49.40 | 48.40 | 48.12 | 8.69 | 7.33 ▼ | 9.44 | 9.72 | 0.406 | 0.405 | 0.415 | 0.419 |
+Seed SDs are 0.05–0.5 (zone) and 0.001–0.005 ft (median); the full tables (heart, shadow, chase, quartiles, the 12 count cells with their n, the 8 types, the four sides) are in `tools/lib/audit/r23k4o/out/tables.md`. Cells (n MLB / head): 0-2 144,746 / 53,068, 1-2 208,719 / 71,784, 2-2 177,301 / 60,089, 3-2 107,374 / 36,857. **Behind with two strikes (3-2)**: zone 58.15 MLB / 59.07 head / 52.28 build; waste 4.83 / 5.12 / 6.89. The build's zone % misses MLB's in 11 of 12 cells: under it in 0-0, 1-0, 1-1, 2-0, 2-1, 2-2, 3-0, 3-1 and 3-2 (by 2.0 to 10.6 points: behind-count cells 5.4–10.6 but 3-2's 5.9), over it in 0-1, 0-2 and 1-2 (by 6.4 to 8.0).
+**The head's chase and waste split by count is under MLB's** (waste ÷ (chase + waste) 18.6 / 21.8 / 29.3 / 19.0 against 24.1 / 27.2 / 33.9 / 21.4): the head's off-plate pitches sit nearer the edge than MLB's, not farther. The build's split is over it (26.1 / 31.8 / 33.9 / 24.4).
+**By type (behind, waste %; MLB / head / build):** FF 3.33 / 3.72 / 3.05, SI 3.69 / 3.45 / 5.76, FC 4.08 / 3.36 / 5.60, SL 6.75 / 6.17 / 10.76, CU 8.79 / 5.89 / 9.80, CH 7.86 / 5.75 / 10.87, FS 9.32 / 5.88 / 11.98 (ST is not in the engine). The build raises the sinker's, cutter's and slider's waste share to 1.7× the head's; the head's curveball, changeup and splitter waste is short of MLB's by 27–37 %.
+**Sides:** MLB's out-of-zone pitches are 16.4 % inside, 32.9 % away, 18.6 % high, 32.6 % low; the head 14.7 / 22.3 / 16.7 / 46.3 (low is over by 14 points, away under by 10); the build 22.2 / 25.4 / 10.7 / 41.7.
+
+### (b) The heart share by count group
+MLB: **0-0 29.91, even 25.72, ahead 19.79, behind 32.36** (as a share of the pitches in the zone: 55.6 / 53.5 / 50.4 / 56.6 %). **Yes, MLB's pitchers aim more over the middle when behind** (+6.6 points over even; 3.1 points more of the zone's share than at even). The head 30.86 / 26.31 / 20.10 / 32.94 (inside every interval); the build 26.34 / 23.97 / 25.47 / 28.22 (behind 3.1 under MLB's lower bound, ahead 4.9 over its upper).
+
+### (c) The pairs (formH3 on both sides; unmatched = over 8.747 in, a share of all pairs; matched = 5.213 in or under)
+| second pitch in | share of pairs MLB / head / build | unmatched % MLB / head / build | matched % MLB / head / build |
+|---|---|---|---|
+| all pairs | 100 | 24.3 / 26.2 / 25.9 | 20.2 / 16.7 / 17.0 |
+| heart | 25.7 / 26.2 / 26.2 | 21.0 / 20.4 / 20.6 | 21.7 / 20.2 / 19.5 |
+| shadowIn | 22.1 / 21.5 / 22.0 | 22.0 / 22.8 / 22.9 | 21.4 / 18.8 / 18.4 |
+| shadowOut | 19.6 / 19.5 / 19.1 | 23.4 / 25.6 / 25.3 | 20.7 / 17.1 / 17.4 |
+| chase | 23.1 / 24.7 / 22.9 | 26.3 / 30.9 / 29.5 | 19.2 / 14.0 / 15.3 |
+| waste | 9.5 / 8.2 / 9.9 | 34.9 / 40.8 / 39.6 | 15.0 / 7.8 / 9.9 |
+| chase or waste | 32.6 / 32.9 / 32.8 | **28.8 / 33.3 / 32.6** (interval 28.4–29.3) | 18.0 / 12.4 / 13.7 |
+- **The doubling does not reproduce on one measure for both sides.** k2b's "42 % against 21 %" put the engine's share among chase and waste second pitches against MLB's share among all second pitches on the real path (MLB `h3` all pairs 21.4 here; on `formH3` 24.3). On `formH3` both sides, the engine's chase-and-waste second pitches are **33.3 % unmatched (head) against MLB's 28.8 %**, 4.5 points over, not 21 over; unmatched over different-type pairs only: 52.7 against 42.7. (MLB's real-path chase-and-waste share: 29.5.) The matched share is the larger gap: 16.7 against 20.2 (MLB `formH3` 19.94 on 2024 alone).
+- **The engine's mismatches come from the type spots, not the bands.** Band by band the engine sits on MLB's second-pitch bands (shares within 1.5 points); the gap grows with the *first* pitch too: 1st chase 30.5 / 1st waste 40.2 against MLB's 26.1 / 35.5; **Z>Z pairs are less unmatched in the engine (13.9 against 18.4)**, and every pair with a chase or waste pitch more unmatched (Z>W 40.5 against 33.0, W>Z 39.5 against 33.5, C>C 33.9 against 29.9). By type pair (second pitch chase or waste, unmatched share of different-type pairs; MLB / head): FF>SL 34.7 / 48.1, SL>FF 45.9 / 58.5, FF>CU 37.6 / 54.9, CU>FF 48.4 / 69.5, SI>SL 29.9 / 53.3, CH>FF 49.6 / 52.5, FF>CH 43.0 / 40.8. The pairs that break are the fastball ↔ breaking-ball pairs (k1b's root: the plate spot by type).
+- **By count (second pitch chase or waste, unmatched %; MLB / head / build):** even 31.1 / 33.3 / 31.0, ahead 26.7 / 33.4 / 32.0, **behind 31.0 / 33.4 / 34.3**. The build puts 10.9 % of all pairs behind with a chase or waste second pitch (MLB 8.3 %, head 8.5 %): its extra behind waste lands in the pairs.
+
+### (d) Where the engine's off-plate targets come from (seeds 31–36 mean; branch read from the order of the draws in `pitch()`)
+| group | head: targets in zone / inside / bury / chase (% of pitches) | head: waste landings from chase / bury / inside / zone targets (%) | build: targets in zone / inside / bury / chase | build: waste landings from chase / bury / inside / zone targets |
+|---|---|---|---|---|
+| behind | 65.0 / 1.6 / 0.3 / 33.1 | 78.7 / 5.2 / 8.7 / 7.4 | 93.6 / 0.3 / 0.1 / 6.0 | 26.8 / 0.7 / 1.6 / **71.0** |
+| even | 49.1 / 2.3 / 1.6 / 47.1 | 71.8 / 16.5 / 8.2 / 3.5 | 84.6 / 0.7 / 0.5 / 14.2 | 45.4 / 3.7 / 2.4 / **48.4** |
+| ahead | 34.7 / 13.9 / 5.3 / 46.1 | 39.6 / 31.0 / 28.1 / 1.3 | 59.7 / 8.4 / 3.9 / 28.0 | 46.4 / 24.7 / 21.7 / 7.1 |
+| all | 51.8 / 5.4 / 2.0 / 40.8 | 59.1 / 19.1 / 18.4 / 3.4 | 82.2 / 2.7 / 1.2 / 13.8 | 37.2 / 10.2 / 9.3 / **43.4** |
+- The head's waste pitches behind come 79 % from the **chase targets** (median target 0.29 ft off the edge: the waste band starts at 0.8–0.95 ft, so those are pitches thrown wild by the scatter), 5 % from the bury rule (1.3 ft), 9 % from the inside rule (0.47 ft).
+- **In the build, 71 % of the behind waste pitches come from targets aimed in the zone**: its spread (MLB's, with the release link and the spot offsets) carries a pitch aimed at a corner past the waste edge. That is the doubling in the behind waste share (4.6 → 6.9): the scatter, not the aim off the plate. The build's targets in the zone are 93.6 % behind (the 0.98 cap).
+- **Pitches aimed in the zone that land in it:** head 76 % in every group; build 51 / 51 / 68 / 54 % (0-0 / even / ahead / behind); buildfix 51 / 54 / 63 / 54 %.
+
+### (e) The probe on the knobs, seed 45 only (the build at seed 45: behind zone 51.67, chase-and-waste unmatched 32.4, BB 11.3, runs 5.16)
+Splits (chase / waste, by group; MLB 24.1 / 27.2 / 33.9 / 21.4) and the behind zone % at each point (`out/probe/`, `out/probe-fit.json`):
+| point (factor on the group's knob) | behind zone % | chase-and-waste unmatched % | splits 0-0 / even / ahead / behind | behind waste % | BB % | chase % | K % | runs |
+|---|---|---|---|---|---|---|---|---|
+| build | 51.67 | 32.4 | 26.4 / 32.4 / 33.9 / 24.7 | 7.01 | 11.34 | 28.10 | 23.44 | 5.163 |
+| `chase` ×0.3 (all groups) | 52.03 | 32.0 | 25.1 / 29.5 / 30.5 / 23.2 | 6.45 | 10.45 | 29.06 | 23.44 | 4.938 |
+| `chase` ×2.4 | 50.98 | 34.6 | 29.7 / 38.2 / 46.7 / 28.3 | 8.34 | 12.63 | 26.01 | 22.63 | 5.546 |
+| `buryOff` ×0.3 / ×1.5 | 51.83 / 51.78 | 31.9 / 32.9 | 26.6 / 31.2 / 29.0 / 24.6 | 6.93 / 7.01 | 10.96 / 11.13 | 28.69 / 27.96 | 23.54 / 23.25 | 4.981 / 5.161 |
+| `insideOff` ×0.2 / ×2 | 51.89 / 51.90 | 32.2 / 33.0 | 26.1 / 31.9 / 31.6 / 24.2 | 6.84 / 6.98 | 11.06 / 11.14 | 28.42 / 27.73 | 23.53 / 22.79 | 5.009 / 5.238 |
+| all three ×0.15 | 52.14 | 30.6 | 24.8 / 28.5 / 20.1 / 22.8 | 6.29 | 10.12 | 30.00 | 23.65 | 4.769 |
+| all three ×2.2 | 51.13 | 35.7 | 29.5 / 38.3 / 51.0 / 28.0 | 8.18 | 12.58 | 25.39 | 21.62 | 5.835 |
+| **fitted, each alone:** `chase` 0.3/0.3/1/0.3 | 52.06 | 32.4 | 25.5 / 29.3 / 34.2 / 23.3 | 6.47 | 10.68 | 28.56 | 23.48 | 4.958 |
+| `buryOff` 1/0.3/1/0.3 | 51.93 | 32.4 | 26.3 / 31.4 / 33.7 / 24.0 | 6.78 | 11.17 | 28.12 | 23.45 | 5.071 |
+| `insideOff` 0.2/0.2/1/0.2 | 52.01 | 32.6 | 26.3 / 31.9 / 33.8 / 24.0 | 6.78 | 11.13 | 28.17 | 23.32 | 4.990 |
+| **fitted, together** 0.15/0.15/1/0.15 | 52.21 | 32.3 | 24.9 / 28.5 / 34.0 / 22.7 | 6.28 | 10.48 | 28.75 | 23.54 | 4.955 |
+| floor: all three 0.05/0.05/1/0.05 | 52.40 | 31.9 | 24.7 / 27.7 / 34.1 / 22.3 | 6.11 | 10.50 | 28.75 | 24.01 | 4.831 |
+- **The target is out of reach on `chase`, `buryOff` and `insideOff`, together or alone:** the split bottoms at 22.3 behind (MLB 21.4) and 24.7 at 0-0 (24.1) with the knobs at 5 % of their range; every fit hit the lower end of its tested factors (3 of 4 groups clamped, the ahead group was already at MLB's). The residual is the scatter: with every off-plate target pulled to the edge, the behind waste share is still 6.1 % (MLB 5.03).
+- **`buryOff` alone barely moves anything** (it acts only with two strikes); `insideOff` the same; `chase` is the lever the probe can use, and it moves the behind zone % by 0.4 points at ×0.3.
+- **Halfway test (`fork.js`):** behind zone % never reaches halfway (largest 0.13 of the gap, at the floor; the head, at 57.08, is the point the build is trying to reach). The mismatch reaches 0.51 of the gap at `all3` ×0.15 (30.6) and 0.43 at ×0.3; the fitted points reach −0.06 to 0.03, the floor 0.14. The build's seed SDs: zone 0.19, mismatch 0.3.
+- **BB % and runs at every point sit over the head's** (BB 8.94, runs 4.46 on seeds 31–36): the build itself is at BB 11.24 and runs 5.00 (seeds 31–36; the head 8.94 and 4.46; buildfix 11.04 / 4.94). The probe's lowest-runs point (all three ×0.15, runs 4.77) is still 0.21 over the head's seed 45 (4.56).
+
+### The league line and the checks (seeds 31–36 mean ± SD)
+| | runs | K % | BB % | chase % | swing % | pitches / PA |
+|---|---|---|---|---|---|---|
+| head | 4.464 ± 0.079 | 25.07 ± 0.47 | 8.94 ± 0.23 | 28.57 ± 0.45 | 48.44 | 3.962 |
+| build | 5.002 ± 0.056 | 24.15 ± 0.40 | 11.24 ± 0.29 | 28.25 ± 0.49 | 48.04 | 3.938 |
+| buildfix | 4.938 ± 0.050 | 24.29 ± 0.42 | 11.04 ± 0.22 | 28.17 ± 0.51 | 47.88 | 3.959 |
+| MLB | | | | 29.08 [28.19–30.44] | 47.8 | |
+**Fix 8's check (run first):** the engine's log carries the release (rx, rz, ext), speed, break (hx, ivb), plate spot and target on every pitch; the engine has no velocity or acceleration columns, and its early path is k1b's formula on those (the same `formH3` as MLB's formula side). 0 pitches with a non-finite value, 0 pairs with a non-finite distance, the branch logged on all 732,619 pitches of seed 45.
+**Gates:** `js/` and `tune.js` are the starting head's (`git diff 0891283 -- js` empty). `node tools/test.js`: GATES_TEST. `node tools/gametest.js 1000 7`: all checks passed, checksum **5792572f** (the head's; k4f's 405e6d40 was the head before r6). Browser checks are the architect's. **Tests changed:** none. **Moved:** nothing played.
+**Tools** (`tools/lib/audit/r23k4o/`): `lib.js` (the shared reader and the pre-registration), `mlb.js` (cache v2, bootstrap), `engine.js` (the logging hook), `tweak.js` (`B3_K4O`: `ch`, `bo`, `io` by count group, `fix`), `fork.js` (the tables and the fork), `probefit.js`, `probe.sh`, `runs.sh`, `one.sh`; outputs in `out/` (`mlb.json`, `tables/`, `probe/`, `probe-fit.json`, `tables.md`). The build's scratch worktree is rebuilt with `git apply tools/lib/audit/r23k4f/build.patch` on the head; the tools are copied in.
+### Hand-off (for the architect)
+- **Nothing to merge in `js/`.** Branch (ii-0) is my reading (literal (ii) in the table above): off-plate targets aren't the cause; k4f's build loses its zone % to the scatter on pitches aimed in the zone (54 % land in it behind), which the chase / bury / inside knobs can't touch.
+- **For the pitch-location pass (logged, not built):** (1) the head already matches MLB's zone % and waste share by count (behind 57.14 / 4.57); its misses are **the type spots** (the fastball-to-breaking-ball pairs: matched 16.7 against 20.2, chase-and-waste second pitches 33.3 % unmatched against 28.8) and the off-plate sides (low 46 % against 33). (2) The build's count factors have **even and ahead swapped** (a labeling error in k4m's tables); corrected, the build's ahead zone % is still 43.6 against MLB's 39.2 and its behind zone % does not change. (3) The behind zone % and the spread are tied: k4f's fit needed the behind spread at 0.89× MLB's to reach 57.28.
+- **Seeds:** 45 was the only seed the probe was fitted on; 31–36 were read once for the tables and are **not fresh** any more for the build or the head (the tables are read-only readings, but a judgement on them later should use new seeds).
+- Sync the project's copies after the architect merges the report (state.md and defaults.md only).
