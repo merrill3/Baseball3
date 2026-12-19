@@ -23,6 +23,12 @@
 //      the engine caught or fielded in the infield (no hook), the balls that reached the outfield hit code with m3 under dare / 2
 //      (can't go), the balls with m3 between dare / 2 and dare + 2 judge (a coin), and m3 over that (goes). The same for the MLB doubles
 //      (their P(3B) is the engine's over-sending, a check on the other side).
+//   B6 (added after B1-B5's first read, before B6's numbers were seen): the MLB triples by zone (ground balls under 10 degrees / air
+//      balls; direction bins as in a: LF line, LF gap, center, RF gap, RF line): the balls, the engine's mean P of each result
+//      (single, double, triple, home run, out/other), the share with no outfield-hit code (caught or fielded by the infield), and, for
+//      the outfield hits, the mean pickup distance, the wall's share, tp, thr3, bA3 and m3. And the same by the real ball's distance
+//      against the engine's fence at its spray (fence - Statcast distance: under 0 / 0-15 / 15-40 / 40+ ft), so what the wall does
+//      to those balls can be read.
 'use strict';
 const fs = require('fs');
 const L = require('./lib');
@@ -155,6 +161,30 @@ const med = (xs) => (xs.length ? L.quantile(xs, 0.5) : NaN);
       for (const [gn, lab] of [['nodiag', 'caught, or fielded in the infield (no outfield hit)'], ['cant', 'outfield hit, margin at third < ' + dare / 2 + ' s (cannot go)'], ['coin', 'margin ' + dare / 2 + ' to ' + (dare + 2 * judge).toFixed(2) + ' s (a coin)'], ['goes', 'margin over ' + (dare + 2 * judge).toFixed(2) + ' s (goes)']]) {
         console.log('      ' + lab.padEnd(58) + (g[gn][0] + '').padStart(6) + ' (' + L.f(100 * g[gn][0] / tot, 1) + ' %)  mean P(3B) ' + L.f(g[gn][1] / Math.max(1, g[gn][0])));
       }
+    }
+    console.log('');
+  }
+
+  // B6
+  for (const key of ['C', 'H']) {
+    const e = E[key];
+    const DIRS = [-30, -12, 12, 30], dl = ['LF line', 'LF gap', 'center', 'RF gap', 'RF line'];
+    const FEN = [0, 15, 40], fl = ['past the fence', '0-15 ft short', '15-40 short', '40+ short'];
+    const B3 = require('../../load').loadCore();
+    const zones = [];
+    for (const [tn, tf] of [['ground', (b) => b.la < 10], ['air', (b) => b.la >= 10]]) {
+      for (let d = 0; d < 5; d++) zones.push([tn + ' ' + dl[d], (b) => tf(b) && bin(b.sp, DIRS) === d]);
+    }
+    for (let k = 0; k < 4; k++) zones.push(['air, ' + fl[k], (b) => b.la >= 10 && b.dist !== null && bin(B3.data.fenceAt(Math.max(-45, Math.min(45, b.sp))) - b.dist, FEN) === k]);
+    console.log('B6 (' + (key === 'C' ? 'closest point' : 'head') + '). The MLB triples by zone: balls | engine mean P single, double, triple, HR, out | no outfield hit % | (outfield hits) pick ft, wall %, tp, thr3, bA3, m3');
+    for (const [nm, fz] of zones) {
+      const idx = []; for (let i = 0; i < N; i++) if (balls[i].res === 'triple' && fz(balls[i])) idx.push(i);
+      if (idx.length < 15) continue;
+      const pm = [0, 1, 2, 3, 4].map((k) => L.f(idx.reduce((s, i) => s + P(e, i, k), 0) / idx.length, 2)).join(' ');
+      const dg = idx.filter((i) => e.diag[i]);
+      const av = (fn) => L.mean(dg.map((i) => e.diag[i].s[fn] / e.diag[i].n));
+      console.log('   ' + nm.padEnd(26) + (idx.length + '').padStart(5) + '  ' + pm + '  ' + L.f(100 * (1 - dg.length / idx.length), 0).padStart(4) + ' %   ' +
+        L.f(av('pick'), 0).padStart(4) + L.f(100 * av('wall'), 0).padStart(5) + L.f(av('tp'), 2).padStart(6) + L.f(av('thr3'), 2).padStart(6) + L.f(av('bA3'), 2).padStart(7) + L.f(av('m3'), 2).padStart(7));
     }
     console.log('');
   }
