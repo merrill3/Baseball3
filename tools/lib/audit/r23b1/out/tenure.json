@@ -1,0 +1,463 @@
+{
+ "mlb": [
+  {
+   "rank": "1",
+   "relievers": 90,
+   "tenure_share": 0.969,
+   "full_season_pct": 97.8,
+   "ip_per_30_days_on_hand": 11.8,
+   "reserve_apps_pct": null,
+   "day_role_pct": null
+  },
+  {
+   "rank": "2",
+   "relievers": 90,
+   "tenure_share": 0.946,
+   "full_season_pct": 93.3,
+   "ip_per_30_days_on_hand": 11,
+   "reserve_apps_pct": null,
+   "day_role_pct": null
+  },
+  {
+   "rank": "3",
+   "relievers": 90,
+   "tenure_share": 0.91,
+   "full_season_pct": 78.9,
+   "ip_per_30_days_on_hand": 10.6,
+   "reserve_apps_pct": null,
+   "day_role_pct": null
+  },
+  {
+   "rank": "4",
+   "relievers": 90,
+   "tenure_share": 0.871,
+   "full_season_pct": 70,
+   "ip_per_30_days_on_hand": 10.1,
+   "reserve_apps_pct": null,
+   "day_role_pct": null
+  },
+  {
+   "rank": "5",
+   "relievers": 90,
+   "tenure_share": 0.797,
+   "full_season_pct": 52.2,
+   "ip_per_30_days_on_hand": 10.2,
+   "reserve_apps_pct": null,
+   "day_role_pct": null
+  },
+  {
+   "rank": "6",
+   "relievers": 90,
+   "tenure_share": 0.751,
+   "full_season_pct": 41.1,
+   "ip_per_30_days_on_hand": 9.8,
+   "reserve_apps_pct": null,
+   "day_role_pct": null
+  },
+  {
+   "rank": "7",
+   "relievers": 90,
+   "tenure_share": 0.73,
+   "full_season_pct": 37.8,
+   "ip_per_30_days_on_hand": 8.7,
+   "reserve_apps_pct": null,
+   "day_role_pct": null
+  },
+  {
+   "rank": "8",
+   "relievers": 90,
+   "tenure_share": 0.627,
+   "full_season_pct": 26.7,
+   "ip_per_30_days_on_hand": 9.1,
+   "reserve_apps_pct": null,
+   "day_role_pct": null
+  },
+  {
+   "rank": "9+",
+   "relievers": 1750,
+   "tenure_share": 0.232,
+   "full_season_pct": 4.6,
+   "ip_per_30_days_on_hand": 20.9,
+   "reserve_apps_pct": null,
+   "day_role_pct": null
+  }
+ ],
+ "engine": {
+  "s1": [
+   {
+    "rank": "1",
+    "relievers": 30,
+    "tenure_share": 0.973,
+    "full_season_pct": 100,
+    "ip_per_30_days_on_hand": 11.2,
+    "reserve_apps_pct": 69.4,
+    "day_role_pct": {
+     "MR": 72.9,
+     "SU": 11.2,
+     "CL": 15.8
+    }
+   },
+   {
+    "rank": "2",
+    "relievers": 30,
+    "tenure_share": 0.969,
+    "full_season_pct": 100,
+    "ip_per_30_days_on_hand": 10.2,
+    "reserve_apps_pct": 46,
+    "day_role_pct": {
+     "MR": 63.1,
+     "SU": 20.8,
+     "CL": 14.1,
+     "LR": 2
+    }
+   },
+   {
+    "rank": "3",
+    "relievers": 30,
+    "tenure_share": 0.958,
+    "full_season_pct": 96.7,
+    "ip_per_30_days_on_hand": 9.7,
+    "reserve_apps_pct": 31.3,
+    "day_role_pct": {
+     "MR": 44.9,
+     "SU": 32.8,
+     "CL": 22.3
+    }
+   },
+   {
+    "rank": "4",
+    "relievers": 30,
+    "tenure_share": 0.972,
+    "full_season_pct": 100,
+    "ip_per_30_days_on_hand": 8.8,
+    "reserve_apps_pct": 28.3,
+    "day_role_pct": {
+     "MR": 34.6,
+     "SU": 38.5,
+     "CL": 20.8,
+     "LR": 6
+    }
+   },
+   {
+    "rank": "5",
+    "relievers": 30,
+    "tenure_share": 0.96,
+    "full_season_pct": 100,
+    "ip_per_30_days_on_hand": 8.5,
+    "reserve_apps_pct": 32.9,
+    "day_role_pct": {
+     "MR": 51.7,
+     "SU": 32.3,
+     "CL": 13.6,
+     "LR": 2.4
+    }
+   },
+   {
+    "rank": "6",
+    "relievers": 30,
+    "tenure_share": 0.944,
+    "full_season_pct": 93.3,
+    "ip_per_30_days_on_hand": 8.2,
+    "reserve_apps_pct": 23.8,
+    "day_role_pct": {
+     "SU": 33.8,
+     "CL": 14,
+     "MR": 49.1,
+     "LR": 3.1
+    }
+   },
+   {
+    "rank": "7",
+    "relievers": 30,
+    "tenure_share": 0.956,
+    "full_season_pct": 96.7,
+    "ip_per_30_days_on_hand": 7.4,
+    "reserve_apps_pct": 20.3,
+    "day_role_pct": {
+     "MR": 55.5,
+     "SU": 30.2,
+     "CL": 14.4
+    }
+   },
+   {
+    "rank": "8",
+    "relievers": 30,
+    "tenure_share": 0.897,
+    "full_season_pct": 90,
+    "ip_per_30_days_on_hand": 7.5,
+    "reserve_apps_pct": 18.9,
+    "day_role_pct": {
+     "LR": 21.1,
+     "MR": 46.4,
+     "SU": 27.3,
+     "CL": 5.2
+    }
+   },
+   {
+    "rank": "9+",
+    "relievers": 215,
+    "tenure_share": 0.65,
+    "full_season_pct": 50.7,
+    "ip_per_30_days_on_hand": 8.8,
+    "reserve_apps_pct": 36.3,
+    "day_role_pct": {
+     "CL": 9,
+     "SU": 16.1,
+     "LR": 21.5,
+     "MR": 53.4
+    }
+   }
+  ],
+  "s2": [
+   {
+    "rank": "1",
+    "relievers": 30,
+    "tenure_share": 0.963,
+    "full_season_pct": 96.7,
+    "ip_per_30_days_on_hand": 11.1,
+    "reserve_apps_pct": 66.2,
+    "day_role_pct": {
+     "MR": 76.9,
+     "CL": 12.2,
+     "SU": 10.9
+    }
+   },
+   {
+    "rank": "2",
+    "relievers": 30,
+    "tenure_share": 0.967,
+    "full_season_pct": 100,
+    "ip_per_30_days_on_hand": 10.1,
+    "reserve_apps_pct": 31.6,
+    "day_role_pct": {
+     "MR": 70.1,
+     "SU": 12.5,
+     "CL": 17.4
+    }
+   },
+   {
+    "rank": "3",
+    "relievers": 30,
+    "tenure_share": 0.977,
+    "full_season_pct": 100,
+    "ip_per_30_days_on_hand": 9.4,
+    "reserve_apps_pct": 32.4,
+    "day_role_pct": {
+     "CL": 22.8,
+     "SU": 33.3,
+     "MR": 41.9,
+     "LR": 2
+    }
+   },
+   {
+    "rank": "4",
+    "relievers": 30,
+    "tenure_share": 0.961,
+    "full_season_pct": 100,
+    "ip_per_30_days_on_hand": 9.1,
+    "reserve_apps_pct": 37.3,
+    "day_role_pct": {
+     "SU": 34.6,
+     "CL": 7.1,
+     "MR": 56.4,
+     "LR": 1.9
+    }
+   },
+   {
+    "rank": "5",
+    "relievers": 30,
+    "tenure_share": 0.961,
+    "full_season_pct": 96.7,
+    "ip_per_30_days_on_hand": 8.6,
+    "reserve_apps_pct": 29.2,
+    "day_role_pct": {
+     "SU": 34.1,
+     "MR": 45.4,
+     "CL": 20.4
+    }
+   },
+   {
+    "rank": "6",
+    "relievers": 30,
+    "tenure_share": 0.957,
+    "full_season_pct": 100,
+    "ip_per_30_days_on_hand": 8.2,
+    "reserve_apps_pct": 30.3,
+    "day_role_pct": {
+     "LR": 2.1,
+     "MR": 52.9,
+     "SU": 26.9,
+     "CL": 18
+    }
+   },
+   {
+    "rank": "7",
+    "relievers": 30,
+    "tenure_share": 0.924,
+    "full_season_pct": 93.3,
+    "ip_per_30_days_on_hand": 8,
+    "reserve_apps_pct": 19.4,
+    "day_role_pct": {
+     "MR": 49.2,
+     "SU": 27.4,
+     "CL": 15.1,
+     "LR": 8.3
+    }
+   },
+   {
+    "rank": "8",
+    "relievers": 30,
+    "tenure_share": 0.963,
+    "full_season_pct": 96.7,
+    "ip_per_30_days_on_hand": 7.3,
+    "reserve_apps_pct": 11.2,
+    "day_role_pct": {
+     "MR": 34.6,
+     "SU": 49.3,
+     "CL": 6.7,
+     "LR": 9.4
+    }
+   },
+   {
+    "rank": "9+",
+    "relievers": 225,
+    "tenure_share": 0.647,
+    "full_season_pct": 55.1,
+    "ip_per_30_days_on_hand": 9.3,
+    "reserve_apps_pct": 41.4,
+    "day_role_pct": {
+     "MR": 51.6,
+     "LR": 22.6,
+     "SU": 16.9,
+     "CL": 8.9
+    }
+   }
+  ],
+  "s3": [
+   {
+    "rank": "1",
+    "relievers": 30,
+    "tenure_share": 0.972,
+    "full_season_pct": 100,
+    "ip_per_30_days_on_hand": 11.6,
+    "reserve_apps_pct": 68,
+    "day_role_pct": {
+     "MR": 83.4,
+     "SU": 10.2,
+     "CL": 4.2,
+     "LR": 2.2
+    }
+   },
+   {
+    "rank": "2",
+    "relievers": 30,
+    "tenure_share": 0.968,
+    "full_season_pct": 100,
+    "ip_per_30_days_on_hand": 10.2,
+    "reserve_apps_pct": 31.5,
+    "day_role_pct": {
+     "MR": 63.5,
+     "SU": 25,
+     "CL": 11.5
+    }
+   },
+   {
+    "rank": "3",
+    "relievers": 30,
+    "tenure_share": 0.967,
+    "full_season_pct": 100,
+    "ip_per_30_days_on_hand": 9.5,
+    "reserve_apps_pct": 33.7,
+    "day_role_pct": {
+     "SU": 41.9,
+     "CL": 14.1,
+     "MR": 44
+    }
+   },
+   {
+    "rank": "4",
+    "relievers": 30,
+    "tenure_share": 0.954,
+    "full_season_pct": 96.7,
+    "ip_per_30_days_on_hand": 9.1,
+    "reserve_apps_pct": 32.6,
+    "day_role_pct": {
+     "CL": 33.3,
+     "SU": 17.9,
+     "MR": 46.8,
+     "LR": 2
+    }
+   },
+   {
+    "rank": "5",
+    "relievers": 30,
+    "tenure_share": 0.974,
+    "full_season_pct": 100,
+    "ip_per_30_days_on_hand": 8.5,
+    "reserve_apps_pct": 25.5,
+    "day_role_pct": {
+     "MR": 56.9,
+     "SU": 30.4,
+     "CL": 10.1,
+     "LR": 2.6
+    }
+   },
+   {
+    "rank": "6",
+    "relievers": 30,
+    "tenure_share": 0.953,
+    "full_season_pct": 96.7,
+    "ip_per_30_days_on_hand": 8.2,
+    "reserve_apps_pct": 33.8,
+    "day_role_pct": {
+     "MR": 56,
+     "SU": 25.4,
+     "CL": 14.6,
+     "LR": 4
+    }
+   },
+   {
+    "rank": "7",
+    "relievers": 30,
+    "tenure_share": 0.929,
+    "full_season_pct": 86.7,
+    "ip_per_30_days_on_hand": 7.9,
+    "reserve_apps_pct": 29.9,
+    "day_role_pct": {
+     "SU": 32.5,
+     "CL": 30.6,
+     "MR": 33,
+     "LR": 3.9
+    }
+   },
+   {
+    "rank": "8",
+    "relievers": 30,
+    "tenure_share": 0.938,
+    "full_season_pct": 96.7,
+    "ip_per_30_days_on_hand": 7.4,
+    "reserve_apps_pct": 20.5,
+    "day_role_pct": {
+     "MR": 49.5,
+     "SU": 29.7,
+     "LR": 12.3,
+     "CL": 8.6
+    }
+   },
+   {
+    "rank": "9+",
+    "relievers": 237,
+    "tenure_share": 0.618,
+    "full_season_pct": 51.9,
+    "ip_per_30_days_on_hand": 9.9,
+    "reserve_apps_pct": 35.7,
+    "day_role_pct": {
+     "MR": 51.7,
+     "LR": 21.6,
+     "SU": 20.4,
+     "CL": 6.3
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,1656 @@
+{
+ "target": [
+  71.1,
+  64,
+  59.2,
+  53.8,
+  49.3,
+  43.4,
+  37.2,
+  31.7
+ ],
+ "band": [
+  3.1,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3
+ ],
+ "headSeeds": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "rows": [
+  {
+   "name": "keeptop1+fresh1+onein-cl+midrest0",
+   "owner": false,
+   "D": 1.477,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    71,
+    63,
+    58.2,
+    54.1,
+    50.4,
+    46.9,
+    44,
+    41.5
+   ],
+   "busiest": [
+    81.3,
+    91,
+    98.7,
+    91.7,
+    89.7,
+    85
+   ],
+   "most_g": [
+    64,
+    75,
+    61,
+    61,
+    75,
+    64
+   ],
+   "starter_ip": [
+    5.25,
+    5.22,
+    5.14
+   ],
+   "starter_p": [
+    87.5,
+    87.5,
+    86.9
+   ],
+   "runs": [
+    4.36,
+    4.44,
+    4.46
+   ],
+   "reliever_era": 4.082,
+   "starter_era": 4.021,
+   "reserve_share": 40.033,
+   "relievers_used": 15.6,
+   "b2b_pct": 10.2,
+   "three_in_four_pct": 6.7,
+   "four_outs_pct": 54.1
+  },
+  {
+   "name": "keeptop1+midrest0",
+   "owner": false,
+   "D": 1.477,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    70.3,
+    62,
+    56.7,
+    52.9,
+    50.3,
+    46.5,
+    43.8,
+    41.2
+   ],
+   "busiest": [
+    84.7,
+    97.3,
+    75.7,
+    86.7,
+    93,
+    90.7
+   ],
+   "most_g": [
+    66,
+    82,
+    64,
+    65,
+    75,
+    73
+   ],
+   "starter_ip": [
+    5.23,
+    5.27,
+    5.11
+   ],
+   "starter_p": [
+    87.3,
+    88.2,
+    86.3
+   ],
+   "runs": [
+    4.39,
+    4.4,
+    4.54
+   ],
+   "reliever_era": 4.05,
+   "starter_era": 4.079,
+   "reserve_share": 40.061,
+   "relievers_used": 16,
+   "b2b_pct": 14.4,
+   "three_in_four_pct": 8.3,
+   "four_outs_pct": 46.6
+  },
+  {
+   "name": "keeptop1+onein-cl+midrest0",
+   "owner": false,
+   "D": 1.488,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    69.3,
+    62.2,
+    57.1,
+    52.9,
+    50.1,
+    47.1,
+    44,
+    41.1
+   ],
+   "busiest": [
+    80,
+    85,
+    83.3,
+    90,
+    85.7,
+    93
+   ],
+   "most_g": [
+    66,
+    68,
+    61,
+    64,
+    74,
+    64
+   ],
+   "starter_ip": [
+    5.26,
+    5.24,
+    5.15
+   ],
+   "starter_p": [
+    87.3,
+    87.6,
+    86.8
+   ],
+   "runs": [
+    4.36,
+    4.4,
+    4.45
+   ],
+   "reliever_era": 4.086,
+   "starter_era": 4.013,
+   "reserve_share": 40.053,
+   "relievers_used": 15.7,
+   "b2b_pct": 12.5,
+   "three_in_four_pct": 6.9,
+   "four_outs_pct": 53.8
+  },
+  {
+   "name": "keeptop1+onein-cl",
+   "owner": false,
+   "D": 1.575,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    70.9,
+    62.2,
+    57.5,
+    53.4,
+    50.4,
+    47.4,
+    44.6,
+    41.8
+   ],
+   "busiest": [
+    96.3,
+    85,
+    82.3,
+    86.3,
+    100.3,
+    96
+   ],
+   "most_g": [
+    85,
+    81,
+    68,
+    69,
+    78,
+    76
+   ],
+   "starter_ip": [
+    5.24,
+    5.25,
+    5.12
+   ],
+   "starter_p": [
+    87.3,
+    87.8,
+    86.4
+   ],
+   "runs": [
+    4.35,
+    4.48,
+    4.51
+   ],
+   "reliever_era": 4.155,
+   "starter_era": 4.031,
+   "reserve_share": 40.118,
+   "relievers_used": 15.7,
+   "b2b_pct": 14.1,
+   "three_in_four_pct": 8.1,
+   "four_outs_pct": 48.2
+  },
+  {
+   "name": "keeptop1",
+   "owner": false,
+   "D": 1.582,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    68.9,
+    61.8,
+    56.7,
+    52.6,
+    50,
+    47.4,
+    44.2,
+    41.6
+   ],
+   "busiest": [
+    89.3,
+    117.3,
+    82.7,
+    78,
+    97.3,
+    80.3
+   ],
+   "most_g": [
+    69,
+    73,
+    66,
+    72,
+    77,
+    67
+   ],
+   "starter_ip": [
+    5.27,
+    5.24,
+    5.14
+   ],
+   "starter_p": [
+    87.5,
+    87.7,
+    86.7
+   ],
+   "runs": [
+    4.41,
+    4.46,
+    4.47
+   ],
+   "reliever_era": 4.069,
+   "starter_era": 4.105,
+   "reserve_share": 39.679,
+   "relievers_used": 15.6,
+   "b2b_pct": 16.5,
+   "three_in_four_pct": 9.8,
+   "four_outs_pct": 39
+  },
+  {
+   "name": "keeptop1+fresh1",
+   "owner": false,
+   "D": 1.582,
+   "R1": false,
+   "R2": false,
+   "R3": false,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    69.6,
+    62,
+    56.6,
+    52.9,
+    49.8,
+    47.2,
+    44.5,
+    41.6
+   ],
+   "busiest": [
+    88,
+    79,
+    83,
+    84,
+    97.3,
+    89.3
+   ],
+   "most_g": [
+    70,
+    69,
+    78,
+    79,
+    74,
+    66
+   ],
+   "starter_ip": [
+    5.26,
+    5.32,
+    5.13
+   ],
+   "starter_p": [
+    87.4,
+    88.5,
+    86.8
+   ],
+   "runs": [
+    4.36,
+    4.32,
+    4.51
+   ],
+   "reliever_era": 4.004,
+   "starter_era": 4.035,
+   "reserve_share": 38.904,
+   "relievers_used": 15.7,
+   "b2b_pct": 13.8,
+   "three_in_four_pct": 10.4,
+   "four_outs_pct": 39.1
+  },
+  {
+   "name": "keeptop1+fresh1+onein-cl",
+   "owner": false,
+   "D": 1.59,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    68.2,
+    61.1,
+    57,
+    53.4,
+    50.5,
+    47.5,
+    44.4,
+    41.3
+   ],
+   "busiest": [
+    90.7,
+    92.3,
+    79.7,
+    79.3,
+    82.7,
+    90.3
+   ],
+   "most_g": [
+    68,
+    69,
+    63,
+    63,
+    77,
+    76
+   ],
+   "starter_ip": [
+    5.21,
+    5.28,
+    5.16
+   ],
+   "starter_p": [
+    87.2,
+    88,
+    86.7
+   ],
+   "runs": [
+    4.42,
+    4.35,
+    4.44
+   ],
+   "reliever_era": 4.051,
+   "starter_era": 4.058,
+   "reserve_share": 38.99,
+   "relievers_used": 15.8,
+   "b2b_pct": 11.3,
+   "three_in_four_pct": 7.9,
+   "four_outs_pct": 48.1
+  },
+  {
+   "name": "fresh1",
+   "owner": false,
+   "D": 1.638,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    69.2,
+    62.1,
+    58,
+    54.1,
+    51.1,
+    48.3,
+    45.1,
+    41.5
+   ],
+   "busiest": [
+    87.3,
+    75,
+    81.7,
+    92,
+    82.7,
+    82
+   ],
+   "most_g": [
+    75,
+    74,
+    76,
+    83,
+    76,
+    67
+   ],
+   "starter_ip": [
+    5.27,
+    5.23,
+    5.14
+   ],
+   "starter_p": [
+    87.3,
+    87.7,
+    86.9
+   ],
+   "runs": [
+    4.35,
+    4.39,
+    4.41
+   ],
+   "reliever_era": 3.973,
+   "starter_era": 4.067,
+   "reserve_share": 37.271,
+   "relievers_used": 15.6,
+   "b2b_pct": 13.6,
+   "three_in_four_pct": 10.3,
+   "four_outs_pct": 38.7
+  },
+  {
+   "name": "onein-cl",
+   "owner": false,
+   "D": 1.709,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    67.7,
+    60.9,
+    57.1,
+    53.8,
+    50.5,
+    47.9,
+    44.9,
+    42
+   ],
+   "busiest": [
+    78.3,
+    94.3,
+    84.7,
+    80,
+    80.7,
+    80.7
+   ],
+   "most_g": [
+    67,
+    70,
+    70,
+    67,
+    83,
+    69
+   ],
+   "starter_ip": [
+    5.29,
+    5.22,
+    5.14
+   ],
+   "starter_p": [
+    87.8,
+    87.6,
+    86.7
+   ],
+   "runs": [
+    4.35,
+    4.45,
+    4.38
+   ],
+   "reliever_era": 4.044,
+   "starter_era": 4.008,
+   "reserve_share": 37.509,
+   "relievers_used": 15.5,
+   "b2b_pct": 14.1,
+   "three_in_four_pct": 8.1,
+   "four_outs_pct": 48
+  },
+  {
+   "name": "keeptop5",
+   "owner": false,
+   "D": 1.763,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    79.4,
+    68.4,
+    58.9,
+    55.1,
+    51.3,
+    47.5,
+    43.4,
+    40.5
+   ],
+   "busiest": [
+    95,
+    94.3,
+    96,
+    86.7,
+    95.7,
+    100.3
+   ],
+   "most_g": [
+    81,
+    77,
+    71,
+    67,
+    77,
+    80
+   ],
+   "starter_ip": [
+    5.2,
+    5.27,
+    5.1
+   ],
+   "starter_p": [
+    87.3,
+    88.1,
+    86.2
+   ],
+   "runs": [
+    4.39,
+    4.38,
+    4.43
+   ],
+   "reliever_era": 3.971,
+   "starter_era": 4.085,
+   "reserve_share": 33.706,
+   "relievers_used": 15.5,
+   "b2b_pct": 16.7,
+   "three_in_four_pct": 9.8,
+   "four_outs_pct": 38.8
+  },
+  {
+   "name": "midrest0",
+   "owner": false,
+   "D": 1.765,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    68,
+    61.4,
+    56.6,
+    53.7,
+    50.6,
+    48,
+    45.6,
+    42.2
+   ],
+   "busiest": [
+    97.3,
+    90,
+    83.3,
+    85.7,
+    85,
+    89.7
+   ],
+   "most_g": [
+    73,
+    67,
+    65,
+    61,
+    77,
+    61
+   ],
+   "starter_ip": [
+    5.28,
+    5.25,
+    5.11
+   ],
+   "starter_p": [
+    87.5,
+    88,
+    86.3
+   ],
+   "runs": [
+    4.39,
+    4.38,
+    4.48
+   ],
+   "reliever_era": 4.082,
+   "starter_era": 4.027,
+   "reserve_share": 38.65,
+   "relievers_used": 15.6,
+   "b2b_pct": 14.2,
+   "three_in_four_pct": 8.3,
+   "four_outs_pct": 46.3
+  },
+  {
+   "name": "head",
+   "owner": false,
+   "D": 1.783,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    67.8,
+    60.7,
+    57.2,
+    53.6,
+    51,
+    48.1,
+    45,
+    42.6
+   ],
+   "busiest": [
+    94,
+    96.7,
+    86.7,
+    73,
+    89.3,
+    87
+   ],
+   "most_g": [
+    72,
+    70,
+    68,
+    74,
+    84,
+    82
+   ],
+   "starter_ip": [
+    5.24,
+    5.21,
+    5.18
+   ],
+   "starter_p": [
+    87.3,
+    87.5,
+    87.2
+   ],
+   "runs": [
+    4.37,
+    4.55,
+    4.41
+   ],
+   "reliever_era": 4.08,
+   "starter_era": 4.105,
+   "reserve_share": 38.952,
+   "relievers_used": 15.5,
+   "b2b_pct": 16.4,
+   "three_in_four_pct": 10.1,
+   "four_outs_pct": 38.8
+  },
+  {
+   "name": "mid9",
+   "owner": false,
+   "D": 1.807,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    68.5,
+    61.4,
+    57.1,
+    53.8,
+    51.1,
+    48,
+    45.5,
+    42.9
+   ],
+   "busiest": [
+    86,
+    82.7,
+    87.3,
+    81.3,
+    89.3,
+    89
+   ],
+   "most_g": [
+    75,
+    74,
+    80,
+    70,
+    80,
+    73
+   ],
+   "starter_ip": [
+    5.23,
+    5.24,
+    5.12
+   ],
+   "starter_p": [
+    87.2,
+    87.6,
+    86.6
+   ],
+   "runs": [
+    4.44,
+    4.47,
+    4.41
+   ],
+   "reliever_era": 3.984,
+   "starter_era": 4.133,
+   "reserve_share": 38.204,
+   "relievers_used": 15.7,
+   "b2b_pct": 15.8,
+   "three_in_four_pct": 9.4,
+   "four_outs_pct": 38.3
+  },
+  {
+   "name": "minpen5",
+   "owner": false,
+   "D": 1.819,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    69,
+    61.6,
+    57.2,
+    54,
+    51.2,
+    48.4,
+    45.7,
+    42.8
+   ],
+   "busiest": [
+    77.3,
+    90.3,
+    82,
+    95,
+    89.3,
+    86
+   ],
+   "most_g": [
+    76,
+    67,
+    69,
+    81,
+    78,
+    70
+   ],
+   "starter_ip": [
+    5.25,
+    5.21,
+    5.14
+   ],
+   "starter_p": [
+    87.4,
+    87.3,
+    86.7
+   ],
+   "runs": [
+    4.34,
+    4.44,
+    4.42
+   ],
+   "reliever_era": 4.047,
+   "starter_era": 4.064,
+   "reserve_share": 38.317,
+   "relievers_used": 15.6,
+   "b2b_pct": 17.2,
+   "three_in_four_pct": 10.6,
+   "four_outs_pct": 38.9
+  },
+  {
+   "name": "reliever080",
+   "owner": false,
+   "D": 1.831,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    67.6,
+    61,
+    57.4,
+    54.3,
+    51.6,
+    49.1,
+    45.7,
+    42.1
+   ],
+   "busiest": [
+    84.7,
+    85,
+    86,
+    80.7,
+    80,
+    91.3
+   ],
+   "most_g": [
+    83,
+    81,
+    83,
+    75,
+    87,
+    74
+   ],
+   "starter_ip": [
+    5.23,
+    5.26,
+    5.18
+   ],
+   "starter_p": [
+    87.3,
+    88.3,
+    87
+   ],
+   "runs": [
+    4.4,
+    4.43,
+    4.41
+   ],
+   "reliever_era": 4.05,
+   "starter_era": 4.072,
+   "reserve_share": 37.366,
+   "relievers_used": 15.6,
+   "b2b_pct": 17.4,
+   "three_in_four_pct": 11.4,
+   "four_outs_pct": 37.7
+  },
+  {
+   "name": "reliever120",
+   "owner": false,
+   "D": 1.835,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    67.6,
+    61.2,
+    57,
+    53.8,
+    51.2,
+    48.6,
+    45.8,
+    42.4
+   ],
+   "busiest": [
+    85.3,
+    81.3,
+    92.3,
+    84.7,
+    82,
+    83.3
+   ],
+   "most_g": [
+    70,
+    73,
+    67,
+    70,
+    73,
+    65
+   ],
+   "starter_ip": [
+    5.26,
+    5.25,
+    5.14
+   ],
+   "starter_p": [
+    87.6,
+    87.9,
+    86.3
+   ],
+   "runs": [
+    4.41,
+    4.47,
+    4.49
+   ],
+   "reliever_era": 4.069,
+   "starter_era": 4.106,
+   "reserve_share": 38.345,
+   "relievers_used": 15.8,
+   "b2b_pct": 16.1,
+   "three_in_four_pct": 9.3,
+   "four_outs_pct": 39.2
+  },
+  {
+   "name": "runs4",
+   "owner": false,
+   "D": 1.839,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    67.8,
+    60.9,
+    57.3,
+    54.2,
+    51.2,
+    48.5,
+    45.8,
+    42.5
+   ],
+   "busiest": [
+    90.3,
+    98.7,
+    86.7,
+    92.3,
+    90.3,
+    93
+   ],
+   "most_g": [
+    80,
+    77,
+    70,
+    64,
+    79,
+    79
+   ],
+   "starter_ip": [
+    5.22,
+    5.23,
+    5.15
+   ],
+   "starter_p": [
+    86.9,
+    87.4,
+    87.1
+   ],
+   "runs": [
+    4.43,
+    4.4,
+    4.48
+   ],
+   "reliever_era": 4.034,
+   "starter_era": 4.078,
+   "reserve_share": 38.352,
+   "relievers_used": 15.5,
+   "b2b_pct": 15.8,
+   "three_in_four_pct": 9.4,
+   "four_outs_pct": 39.1
+  },
+  {
+   "name": "fresh6",
+   "owner": false,
+   "D": 1.855,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    68,
+    60.4,
+    55.9,
+    53,
+    50.3,
+    47.9,
+    45.3,
+    43
+   ],
+   "busiest": [
+    86,
+    86.3,
+    89.7,
+    84.3,
+    80.7,
+    86.3
+   ],
+   "most_g": [
+    69,
+    66,
+    83,
+    69,
+    71,
+    76
+   ],
+   "starter_ip": [
+    5.26,
+    5.23,
+    5.14
+   ],
+   "starter_p": [
+    87.7,
+    87.9,
+    86.7
+   ],
+   "runs": [
+    4.43,
+    4.46,
+    4.4
+   ],
+   "reliever_era": 4.059,
+   "starter_era": 4.084,
+   "reserve_share": 37.904,
+   "relievers_used": 15.6,
+   "b2b_pct": 17.9,
+   "three_in_four_pct": 12,
+   "four_outs_pct": 38.6
+  },
+  {
+   "name": "onein-all",
+   "owner": false,
+   "D": 1.899,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    65.3,
+    60,
+    56.4,
+    53.5,
+    50.7,
+    48,
+    45.3,
+    42.5
+   ],
+   "busiest": [
+    78.7,
+    91.3,
+    75,
+    72,
+    80.7,
+    77.3
+   ],
+   "most_g": [
+    75,
+    90,
+    76,
+    70,
+    85,
+    76
+   ],
+   "starter_ip": [
+    5.21,
+    5.29,
+    5.17
+   ],
+   "starter_p": [
+    86.9,
+    88.5,
+    87
+   ],
+   "runs": [
+    4.45,
+    4.44,
+    4.42
+   ],
+   "reliever_era": 4.091,
+   "starter_era": 4.069,
+   "reserve_share": 36.639,
+   "relievers_used": 16,
+   "b2b_pct": 24,
+   "three_in_four_pct": 17.5,
+   "four_outs_pct": 18
+  },
+  {
+   "name": "shuttle2",
+   "owner": false,
+   "D": 1.916,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    66.9,
+    60.2,
+    56,
+    53.5,
+    50.8,
+    48.2,
+    45.4,
+    43.1
+   ],
+   "busiest": [
+    82.3,
+    92.7,
+    75.3,
+    75.3,
+    85,
+    88.7
+   ],
+   "most_g": [
+    73,
+    79,
+    70,
+    64,
+    76,
+    66
+   ],
+   "starter_ip": [
+    5.22,
+    5.22,
+    5.17
+   ],
+   "starter_p": [
+    86.9,
+    88,
+    86.9
+   ],
+   "runs": [
+    4.45,
+    4.47,
+    4.46
+   ],
+   "reliever_era": 4.065,
+   "starter_era": 4.073,
+   "reserve_share": 37.651,
+   "relievers_used": 15.6,
+   "b2b_pct": 16.3,
+   "three_in_four_pct": 10.1,
+   "four_outs_pct": 39.1
+  },
+  {
+   "name": "midrest24",
+   "owner": false,
+   "D": 1.946,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": false,
+   "pass": false,
+   "ranks": [
+    65.8,
+    60.3,
+    57,
+    53.8,
+    51.2,
+    48.7,
+    45.7,
+    42.8
+   ],
+   "busiest": [
+    96,
+    77,
+    78,
+    71.7,
+    80,
+    88.7
+   ],
+   "most_g": [
+    69,
+    72,
+    72,
+    70,
+    85,
+    79
+   ],
+   "starter_ip": [
+    5.25,
+    5.29,
+    5.15
+   ],
+   "starter_p": [
+    87.4,
+    88.1,
+    86.7
+   ],
+   "runs": [
+    4.39,
+    4.3,
+    4.47
+   ],
+   "reliever_era": 4.02,
+   "starter_era": 4.012,
+   "reserve_share": 36.029,
+   "relievers_used": 15.6,
+   "b2b_pct": 21.5,
+   "three_in_four_pct": 14.7,
+   "four_outs_pct": 24.9
+  },
+  {
+   "name": "mid3",
+   "owner": false,
+   "D": 1.957,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    66,
+    61.1,
+    57.3,
+    54,
+    51.2,
+    48.9,
+    46.2,
+    42.9
+   ],
+   "busiest": [
+    70,
+    72.7,
+    76,
+    73,
+    81.7,
+    81.7
+   ],
+   "most_g": [
+    74,
+    75,
+    76,
+    77,
+    87,
+    83
+   ],
+   "starter_ip": [
+    5.24,
+    5.29,
+    5.12
+   ],
+   "starter_p": [
+    87.5,
+    88.2,
+    86.5
+   ],
+   "runs": [
+    4.36,
+    4.41,
+    4.41
+   ],
+   "reliever_era": 3.968,
+   "starter_era": 4.058,
+   "reserve_share": 35.226,
+   "relievers_used": 15.6,
+   "b2b_pct": 26.2,
+   "three_in_four_pct": 20.4,
+   "four_outs_pct": 10.7
+  },
+  {
+   "name": "runs2",
+   "owner": false,
+   "D": 1.972,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    65.8,
+    60.2,
+    56.4,
+    53.5,
+    50.4,
+    48.2,
+    45.9,
+    43.2
+   ],
+   "busiest": [
+    77,
+    86,
+    76,
+    76.3,
+    90,
+    82
+   ],
+   "most_g": [
+    83,
+    72,
+    65,
+    68,
+    89,
+    69
+   ],
+   "starter_ip": [
+    5.24,
+    5.25,
+    5.16
+   ],
+   "starter_p": [
+    87.3,
+    88.1,
+    87
+   ],
+   "runs": [
+    4.42,
+    4.41,
+    4.43
+   ],
+   "reliever_era": 4.042,
+   "starter_era": 4.054,
+   "reserve_share": 38.027,
+   "relievers_used": 15.8,
+   "b2b_pct": 18.4,
+   "three_in_four_pct": 11.9,
+   "four_outs_pct": 37.7
+  },
+  {
+   "name": "pen-loose",
+   "owner": true,
+   "D": 2.055,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    77,
+    67.5,
+    60.5,
+    56.1,
+    52.6,
+    49.6,
+    46.1,
+    42.7
+   ],
+   "busiest": [
+    96.7,
+    100.3,
+    90.7,
+    96.7,
+    96,
+    101
+   ],
+   "most_g": [
+    78,
+    80,
+    86,
+    81,
+    88,
+    82
+   ],
+   "starter_ip": [
+    5.27,
+    5.26,
+    5.2
+   ],
+   "starter_p": [
+    87.3,
+    88.2,
+    87
+   ],
+   "runs": [
+    4.32,
+    4.43,
+    4.42
+   ],
+   "reliever_era": 4.04,
+   "starter_era": 4.029,
+   "reserve_share": 34.497,
+   "relievers_used": 15.3,
+   "b2b_pct": 24.7,
+   "three_in_four_pct": 14.7,
+   "four_outs_pct": 37.2
+  },
+  {
+   "name": "pen-strict",
+   "owner": true,
+   "D": 2.086,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    63.1,
+    58,
+    54.9,
+    52.3,
+    50.3,
+    47.9,
+    45,
+    42.5
+   ],
+   "busiest": [
+    76,
+    86.7,
+    84.3,
+    72.3,
+    76,
+    73.3
+   ],
+   "most_g": [
+    64,
+    63,
+    63,
+    57,
+    71,
+    65
+   ],
+   "starter_ip": [
+    5.25,
+    5.25,
+    5.16
+   ],
+   "starter_p": [
+    87.7,
+    88.2,
+    87.1
+   ],
+   "runs": [
+    4.51,
+    4.49,
+    4.47
+   ],
+   "reliever_era": 4.173,
+   "starter_era": 4.099,
+   "reserve_share": 38.92,
+   "relievers_used": 15.9,
+   "b2b_pct": 8.5,
+   "three_in_four_pct": 4.6,
+   "four_outs_pct": 39.4
+  },
+  {
+   "name": "inrow1",
+   "owner": true,
+   "D": 2.17,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    63.7,
+    57.9,
+    54.5,
+    52,
+    49.7,
+    48,
+    45.8,
+    43.2
+   ],
+   "busiest": [
+    80.7,
+    79.7,
+    79,
+    76.3,
+    84.7,
+    79.7
+   ],
+   "most_g": [
+    57,
+    61,
+    61,
+    68,
+    66,
+    63
+   ],
+   "starter_ip": [
+    5.27,
+    5.24,
+    5.16
+   ],
+   "starter_p": [
+    87.7,
+    87.8,
+    86.9
+   ],
+   "runs": [
+    4.47,
+    4.51,
+    4.4
+   ],
+   "reliever_era": 4.203,
+   "starter_era": 4.026,
+   "reserve_share": 38.656,
+   "relievers_used": 15.7,
+   "b2b_pct": 0,
+   "three_in_four_pct": 0,
+   "four_outs_pct": 39.3
+  },
+  {
+   "name": "worn2",
+   "owner": false,
+   "D": 2.7,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    81.6,
+    70.8,
+    64.6,
+    59.8,
+    55.3,
+    51,
+    47.4,
+    42.3
+   ],
+   "busiest": [
+    100,
+    96,
+    89,
+    102,
+    103,
+    97.3
+   ],
+   "most_g": [
+    74,
+    82,
+    91,
+    77,
+    77,
+    75
+   ],
+   "starter_ip": [
+    5.27,
+    5.25,
+    5.14
+   ],
+   "starter_p": [
+    87.6,
+    87.8,
+    86.7
+   ],
+   "runs": [
+    4.34,
+    4.47,
+    4.37
+   ],
+   "reliever_era": 3.95,
+   "starter_era": 4.106,
+   "reserve_share": 30.069,
+   "relievers_used": 14.2,
+   "b2b_pct": 17.1,
+   "three_in_four_pct": 10.8,
+   "four_outs_pct": 37.2
+  },
+  {
+   "name": "shuttle0",
+   "owner": false,
+   "D": 4.848,
+   "R1": false,
+   "R2": false,
+   "R3": true,
+   "R4": true,
+   "pass": false,
+   "ranks": [
+    93.3,
+    83.2,
+    74.8,
+    65.9,
+    58.4,
+    53.6,
+    49.3,
+    43.6
+   ],
+   "busiest": [
+    98.7,
+    108.7,
+    108,
+    109.7,
+    103,
+    109.7
+   ],
+   "most_g": [
+    79,
+    89,
+    86,
+    85,
+    83,
+    82
+   ],
+   "starter_ip": [
+    5.24,
+    5.24,
+    5.16
+   ],
+   "starter_p": [
+    87.5,
+    87.9,
+    87.1
+   ],
+   "runs": [
+    4.31,
+    4.32,
+    4.35
+   ],
+   "reliever_era": 3.865,
+   "starter_era": 4.059,
+   "reserve_share": 23.07,
+   "relievers_used": 11.5,
+   "b2b_pct": 17.3,
+   "three_in_four_pct": 11.9,
+   "four_outs_pct": 38
+  }
+ ]
+}

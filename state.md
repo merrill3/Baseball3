@@ -4996,6 +4996,112 @@ k4e's rule (3h), unchanged, judged by `tools/lib/audit/r23k4f/judge.js` (k4e's p
 ## 328. b1 written (Dec 19, 2026; architect session 2; the owner asked for a Duet packet beside r5 and k4f)
 - **b1, the bullpen's workload, measured** (`phase2-r23.md` 6.3 item 1o; report 327; Opus medium in Duet; tools only). By 289's rule (a packet if the busiest reliever is still off after j3b): it is, at 71–92 innings [60–80]. It measures MLB's reliever usage by rank, rest and role against the head's, finds what the engine's busiest relievers do that MLB's don't, and sweeps the bullpen rules alone. Independent of the physics packets (manager code only). Claude's defaults (S): measure before a lever (option not taken: cap the busiest reliever's innings directly, a level fix); the starters' innings and pitches held as a gate in the named set.
 
+## 327. R2.3b1: the bullpen's workload, measured; the busiest reliever already sits on MLB's, the curve is flatter, and no bullpen rule fixes its bottom (Dec 19, 2026; branch `claude/r23b1-bullpen` from `claude/optimistic-rubin-5osy34` at `fb58554`; a Duet thread session, Opus medium; `phase2-r23.md` 6.3 item 1o; ruling 328; tools only, ships nothing, nothing named)
+### Defaults that shape scope
+| Tier | Default | Option not taken |
+|---|---|---|
+| S | **The rule's R2 (DESIGN.md section 8's busiest reliever 60–80 innings) was written before the data and is kept as written (charter 5.8), although MLB itself fails it:** MLB 2024–26's busiest reliever is 84–96 innings in all 6 league-seasons (mean 88.7). So no point can pass R2 by matching MLB. Reported, not loosened. **Needs the owner:** section 8's target is row [59] of the confirmed proposal (an owner's choice); MLB's own number sits above it | re-point R2 to MLB's 84–96 after the data (a loosening after the data) |
+| S | A reliever appearance = any pitcher but the team's first that game (an opener's bulk man is relief on both sides); ranks by relief innings only; the closer and setup man are defined by use, the same on both sides (most 9th-inning entries with a lead of 1–3; most 8th-inning ones), and the engine's day roles are shown apart | rank by all innings; the engine's own CL/SU labels against MLB's saves |
+| S | MLB's score margins are rebuilt from the cache's base-out states (cache v2 has no score column): a run on a half's last play is lost, so late margins read a touch low. B-Ref's reliever tables were not needed (and `baseball-reference.com` is refused by this session's network) | fetch B-Ref's or FanGraphs' tables for the margins |
+| S | The owner's-choice rest rules (`staff.REST.pen`, `REST.inRow`: DESIGN.md section 8) were swept as measurements only and kept out of any named set | treat them as levers |
+| S | **Nothing named:** no combination passes R1 (ranks 6–8 stay 41–49 innings at every point against MLB's 32–43). The closest set by the rule's distance is given, with why it moves away from MLB's usage | name the closest set anyway |
+| S | `tenure.js` was added after the sweep (said so in its header), to read why ranks 6–8 sit high; it is a diagnosis, not part of the rule | stop at the sweep's tables |
+| C | Bands: each rank's = max(MLB's three seasons' range, 2 × the head's seed SD on seeds 1–6, 3 innings) (all came out 3.0–3.1); R3 = starters' innings ±0.10 and pitches ±1.5 a start of the head's on each seed; R4 = runs 4.3–4.6 a seed. Two points per lever; greedy combinations up to 4 levers | other band forms |
+### Decided while you were away
+- Nothing.
+### The answer
+- **The busiest reliever is not off against MLB.** MLB 2024–26 (cache v2, 7,288 games): the busiest reliever of each league-season 84 / 90 / 90 / 85 / 96 / 87 innings (mean 88.7), the most relief games 77–81. The head (seeds 1–3, UL and DL): 73–97 innings (mean 87.8), the most games 68–84 (mean 75.0). The "71–92 [60–80]" in 289 and 328 is a gap against section 8's target, not against MLB.
+- **What is off is the shape of the usage, not the busiest arm's total:** (1) the rank curve is flatter (the top 3 about 2–3 innings short, ranks 6–8 5–11 long); (2) relief outings are longer (4+ outs 38.8 % against 24.6 %; 1.2 innings an appearance against 1.03–1.15) and the top ranks pitch less often (55 games against 62 at rank 1); (3) **the engine's busiest reliever is a multi-inning middle man** (78 % of its days as MR; half its entries trailing, 19 % before the 6th, 43 % of outings 4+ outs) where MLB's is a late-inning arm (37 % with a lead of 1–3, 30 % trailing, 10 % before the 6th, 27 % 4+ outs); (4) roles are stiffer (the use-defined closer takes 69 % of the 9th-inning lead-1–3 entries, MLB 58 %; the setup man 43 %, MLB 33 %); (5) rest: fewer outings on 2 days' rest (16.5 % against 22.6 %), more on 3+ (39.8 % against 31.2 %); (6) **relievers used a team-season 15.5 against 27.4**, and the engine's ranks 6–8 appear across 92–97 % of the season against MLB's 27–41 %.
+- **No bullpen rule moves the curve's bottom.** Every one of the 21 points, alone or combined, leaves ranks 6–8 at 41–49 innings. The top moves (`MOVES.keepTop` 1, `worn` 2, `shuttles` 0 raise it), the bottom doesn't. The tenure check says why: MLB's ranks 5–8 are mostly part-season arms (52 / 41 / 38 / 27 % span 80 %+ of the season; injuries, options, trades), the engine's are full-season (97–99 %), at a lower rate while on hand (7.4–8.5 innings a 30 days against MLB's 8.7–10.2). The bottom is a roster-turnover gap, not a usage rule.
+### Tables (MLB = cache v2 2024–26 pooled; the engine = the head, seeds 1–3 pooled; `tools/lib/audit/r23b1/out/`)
+**(a) Relievers ranked by innings within each team-season (innings / games / innings a game)**
+| Rank | MLB | the head |
+|---|---|---|
+| 1 | 71.1 / 62.0 / 1.15 | 67.8 / 55.0 / 1.23 |
+| 2 | 64.0 / 59.8 / 1.07 | 60.7 / 49.9 / 1.22 |
+| 3 | 59.2 / 57.4 / 1.03 | 57.2 / 48.7 / 1.17 |
+| 4 | 53.8 / 51.1 / 1.05 | 53.6 / 45.2 / 1.19 |
+| 5 | 49.3 / 46.8 / 1.05 | 51.0 / 44.5 / 1.15 |
+| 6 | 43.4 / 40.1 / 1.08 | 48.1 / 40.1 / 1.20 |
+| 7 | 37.2 / 33.8 / 1.10 | 45.0 / 38.0 / 1.19 |
+| 8 | 31.7 / 27.6 / 1.15 | 42.6 / 33.9 / 1.26 |
+- MLB's seasons at ranks 1–8: 2024 70.1 / 62.5 / 58.9 / 53.9 / 49.1 / 43.4 / 38.9 / 33.1; 2025 71.6 / 64.4 / 59.5 / 53.3 / 49.1 / 42.9 / 36.0 / 30.9; 2026 71.6 / 65.1 / 59.1 / 54.1 / 49.7 / 43.8 / 36.7 / 31.1. Ranks 9+ take 31.8 % of relief innings (head 29.1 %); relief is 41.9 % of all innings (41.6 %); relievers used a team-season 27.4 (15.5; MLB's count includes position players who pitched).
+**(b) Rest before a relief appearance, by rank: rest 0 / 1 / 2 / 3+ days, % (rest 0 = back-to-back) / three-in-four %**
+| Rank | MLB | the head |
+|---|---|---|
+| 1 | 19.0 / 30.5 / 23.5 / 27.0 / 12.4 | 18.2 / 35.0 / 17.9 / 29.0 / 14.6 |
+| 2 | 19.0 / 30.4 / 24.5 / 26.1 / 11.7 | 17.6 / 31.9 / 17.5 / 32.9 / 12.8 |
+| 3 | 19.7 / 30.7 / 22.9 / 26.7 / 12.2 | 17.0 / 29.5 / 17.2 / 36.3 / 10.4 |
+| 5 | 18.6 / 30.1 / 23.5 / 27.8 / 12.3 | 18.3 / 27.4 / 17.7 / 36.6 / 11.6 |
+| 8 | 16.0 / 28.4 / 22.1 / 33.4 / 9.4 | 15.9 / 24.2 / 14.6 / 45.3 / 8.1 |
+| 9+ | 14.4 / 26.4 / 20.8 / 38.3 / 7.5 | 13.9 / 22.5 / 14.9 / 48.7 / 6.9 |
+| all | 17.4 / 28.9 / 22.6 / 31.2 / 10.3 | 16.4 / 27.3 / 16.5 / 39.8 / 10.1 |
+- mlb.js's rest agrees with Savant's `pitcher_days_since_prev_game` on 99.9 % of relief appearances (45,556 of 45,593).
+**(c) Relief innings by entry inning × margin, % of all relief innings (trail 4+ / trail 1–3 / tied / lead 1–3 / lead 4+)**
+| Entry | MLB | the head |
+|---|---|---|
+| 1–5 | 5.4 / 6.2 / 3.4 / 3.2 / 0.8 | 6.0 / 6.6 / 1.9 / 2.8 / 0.8 |
+| 6 | 3.3 / 5.3 / 2.0 / 4.1 / 1.9 | 4.0 / 6.6 / 2.5 / 4.8 / 2.2 |
+| 7 | 3.8 / 6.6 / 2.7 / 6.0 / 3.6 | 4.3 / 7.1 / 2.2 / 4.8 / 4.0 |
+| 8 | 3.3 / 5.7 / 2.6 / 6.6 / 4.6 | 3.3 / 4.7 / 2.2 / 5.4 / 4.9 |
+| 9 | 1.4 / 2.5 / 2.2 / 5.9 / 4.4 | 1.2 / 1.7 / 2.8 / 6.8 / 3.0 |
+| 10+ | 0.0 / 0.1 / 1.7 / 0.6 / 0.1 | 0.0 / 0.1 / 2.4 / 0.7 / 0.1 |
+- The closer's share of the team's 9th-inning entries with a lead of 1–3: MLB 57.9 %, head 69.1 %; tied 9ths 32.2 / 44.8 %; the setup man's share of 8th-inning lead-1–3 entries 32.7 / 42.7 %. Multi-inning outings: 4+ outs 24.6 / 38.8 %, spanning 2+ innings 28.7 / 42.5 %; at ranks 1 / 2 / 3: MLB 27.4 / 22.0 / 17.0 %, head 42.7 / 38.7 / 32.6 %.
+**(d) Each team's busiest reliever (rank 1), MLB against the head**
+| | MLB | the head |
+|---|---|---|
+| games a season | 62.0 | 55.0 |
+| innings a game | 1.15 | 1.23 |
+| outings of 4+ outs | 27.4 % | 42.7 % |
+| entering before the 6th / in the 9th | 10.0 / 20.2 % | 19.3 / 19.7 % |
+| entering with a lead of 1–3 / trailing | 37.3 / 29.7 % | 20.8 / 50.1 % |
+| back-to-back | 19.0 % | 18.2 % |
+| day roles (the engine) | — | MR 77.7 %, CL 10.7 %, SU the rest |
+- **The reserve shuttle:** pitchers not on the opening-day active roster throw 38–40 % of the head's relief innings (seeds 1–3: 39.5 / 38.3 / 39.0 %), with 42–47 shuttle recalls a team-season; 66–69 % of the busiest relievers' appearances are by such arms. **Tenure** (`tenure.js`; share of a rank's relievers whose appearances span 80 %+ of the team-season, ranks 1–8 / 9+): MLB 98 / 93 / 79 / 70 / 52 / 41 / 38 / 27 / 5 %; head 99 / 100 / 99 / 99 / 99 / 97 / 92 / 94 / 53 %. Innings a 30 days of span: MLB 11.8 / 11.0 / 10.6 / 10.1 / 10.2 / 9.8 / 8.7 / 9.1; head 11.3 / 10.2 / 9.5 / 9.0 / 8.5 / 8.2 / 7.8 / 7.4.
+**(e) Each lever alone, then the rule's combinations (seeds 1–3; ranks 1–8 pooled; MLB 71.1 / 64.0 / 59.2 / 53.8 / 49.3 / 43.4 / 37.2 / 31.7; band 3.0–3.1 each)**
+| Point | D | ranks 1–8 | busiest (6 lg-seasons) | starters IP / pitches (s1/s2/s3) | runs | RP ERA | 4+ outs % |
+|---|---|---|---|---|---|---|---|
+| head | 1.78 | 67.8 60.7 57.2 53.6 51.0 48.1 45.0 42.6 | 73–97 | 5.24/5.21/5.18, 87.3/87.5/87.2 | 4.37/4.55/4.41 | 4.08 | 38.8 |
+| `MOVES.keepTop` 1 | 1.58 | 68.9 61.8 56.7 52.6 50.0 47.4 44.2 41.6 | 78–117 | 5.27/5.24/5.14, 87.5/87.7/86.7 | 4.41/4.46/4.47 | 4.07 | 39.0 |
+| `REST.fresh` 1 | 1.64 | 69.2 62.1 58.0 54.1 51.1 48.3 45.1 41.5 | 75–92 | 5.27/5.23/5.14, 87.3/87.7/86.9 | 4.35/4.39/4.41 | 3.97 | 38.7 |
+| `pull.oneInning` [CL] | 1.71 | 67.7 60.9 57.1 53.8 50.5 47.9 44.9 42.0 | 78–94 | 5.29/5.22/5.14, 87.8/87.6/86.7 | 4.35/4.45/4.38 | 4.04 | 48.0 |
+| `MOVES.keepTop` 5 | 1.76 | 79.4 68.4 58.9 55.1 51.3 47.5 43.4 40.5 | 87–100 | 5.20/5.27/5.10, 87.3/88.1/86.2 | 4.39/4.38/4.43 | 3.97 | 38.8 |
+| `pull.middleRest` 0 | 1.76 | 68.0 61.4 56.6 53.7 50.6 48.0 45.6 42.2 | 83–97 | 5.28/5.25/5.11, 87.5/88.0/86.3 | 4.39/4.38/4.48 | 4.08 | 46.3 |
+| `pull.middleOuts` 9 | 1.81 | 68.5 61.4 57.1 53.8 51.1 48.0 45.5 42.9 | 81–89 | 5.23/5.24/5.12, 87.2/87.6/86.6 | 4.44/4.47/4.41 | 3.98 | 38.3 |
+| `REST.minPen` 5 | 1.82 | 69.0 61.6 57.2 54.0 51.2 48.4 45.7 42.8 | 77–95 | 5.25/5.21/5.14, 87.4/87.3/86.7 | 4.34/4.44/4.42 | 4.05 | 38.9 |
+| `pull.reliever` 0.8 | 1.83 | 67.6 61.0 57.4 54.3 51.6 49.1 45.7 42.1 | 80–91 | 5.23/5.26/5.18, 87.3/88.3/87.0 | 4.40/4.43/4.41 | 4.05 | 37.7 |
+| `pull.reliever` 1.2 | 1.83 | 67.6 61.2 57.0 53.8 51.2 48.6 45.8 42.4 | 81–92 | 5.26/5.25/5.14, 87.6/87.9/86.3 | 4.41/4.47/4.49 | 4.07 | 39.2 |
+| `pull.relieverRuns` 4 | 1.84 | 67.8 60.9 57.3 54.2 51.2 48.5 45.8 42.5 | 87–99 | 5.22/5.23/5.15, 86.9/87.4/87.1 | 4.43/4.40/4.48 | 4.03 | 39.1 |
+| `REST.fresh` 6 | 1.85 | 68.0 60.4 55.9 53.0 50.3 47.9 45.3 43.0 | 81–90 | 5.26/5.23/5.14, 87.7/87.9/86.7 | 4.43/4.46/4.40 | 4.06 | 38.6 |
+| `pull.oneInning` [CL, SU, MR] | 1.90 | 65.3 60.0 56.4 53.5 50.7 48.0 45.3 42.5 | 72–91 | 5.21/5.29/5.17, 86.9/88.5/87.0 | 4.45/4.44/4.42 | 4.09 | 18.0 |
+| `MOVES.shuttles` 2 | 1.92 | 66.9 60.2 56.0 53.5 50.8 48.2 45.4 43.1 | 75–93 | 5.22/5.22/5.17, 86.9/88.0/86.9 | 4.45/4.47/4.46 | 4.07 | 39.1 |
+| `pull.middleRest` 24 | 1.95 | 65.8 60.3 57.0 53.8 51.2 48.7 45.7 42.8 | 72–96 | 5.25/5.29/5.15, 87.4/88.1/86.7 | 4.39/**4.30**/4.47 | 4.02 | 24.9 |
+| `pull.middleOuts` 3 | 1.96 | 66.0 61.1 57.3 54.0 51.2 48.9 46.2 42.9 | 70–82 | 5.24/5.29/5.12, 87.5/88.2/86.5 | 4.36/4.41/4.41 | 3.97 | 10.7 |
+| `pull.relieverRuns` 2 | 1.97 | 65.8 60.2 56.4 53.5 50.4 48.2 45.9 43.2 | 76–90 | 5.24/5.25/5.16, 87.3/88.1/87.0 | 4.42/4.41/4.43 | 4.04 | 37.7 |
+| `REST.pen` looser (owner's choice) | 2.06 | 77.0 67.5 60.5 56.1 52.6 49.6 46.1 42.7 | 91–101 | 5.27/5.26/5.20, 87.3/88.2/87.0 | 4.32/4.43/4.42 | 4.04 | 37.2 |
+| `REST.pen` stricter (owner's choice) | 2.09 | 63.1 58.0 54.9 52.3 50.3 47.9 45.0 42.5 | 72–87 | 5.25/5.25/5.16, 87.7/88.2/87.1 | 4.51/4.49/4.47 | 4.17 | 39.4 |
+| `REST.inRow` 1 (owner's choice) | 2.17 | 63.7 57.9 54.5 52.0 49.7 48.0 45.8 43.2 | 76–85 | 5.27/5.24/5.16, 87.7/87.8/86.9 | 4.47/4.51/4.40 | 4.20 | 39.3 |
+| `MOVES.worn` 2 | 2.70 | 81.6 70.8 64.6 59.8 55.3 51.0 47.4 42.3 | 89–103 | 5.27/5.25/5.14, 87.6/87.8/86.7 | 4.34/4.47/4.37 | 3.95 | 37.2 |
+| `MOVES.shuttles` 0 | 4.85 | 93.3 83.2 74.8 65.9 58.4 53.6 49.3 43.6 | 99–110 | 5.24/5.24/5.16, 87.5/87.9/87.1 | 4.31/4.32/4.35 | 3.87 | 38.0 |
+| keepTop 1 + fresh 1 | 1.58 | 69.6 62.0 56.6 52.9 49.8 47.2 44.5 41.6 | 79–97 | 5.26/**5.32**/5.13 (R3 fails), 87.4/88.5/86.8 | 4.36/4.32/4.51 | 4.00 | 39.1 |
+| keepTop 1 + oneInning [CL] | 1.57 | 70.9 62.2 57.5 53.4 50.4 47.4 44.6 41.8 | 82–100 | 5.24/5.25/5.12, 87.3/87.8/86.4 | 4.35/4.48/4.51 | 4.16 | 48.2 |
+| **keepTop 1 + oneInning [CL] + middleRest 0** (the rule's chain; closest) | 1.49 | 69.3 62.2 57.1 52.9 50.1 47.1 44.0 41.1 | 80–93 | 5.26/5.24/5.15, 87.3/87.6/86.8 | 4.36/4.40/4.45 | 4.09 | 53.8 |
+| keepTop 1 + middleRest 0 (beside the chain) | 1.48 | 70.3 62.0 56.7 52.9 50.3 46.5 43.8 41.2 | 76–97 | 5.23/5.27/5.11, 87.3/88.2/86.3 | 4.39/4.40/4.54 | 4.05 | 46.6 |
+| keepTop 1 + fresh 1 + oneInning [CL] + middleRest 0 | 1.48 | 71.0 63.0 58.2 54.1 50.4 46.9 44.0 41.5 | 81–99 | 5.25/5.22/5.14, 87.5/87.5/86.9 | 4.36/4.44/4.46 | 4.08 | 54.1 |
+- Every point keeps the starters (R3) except keepTop 1 + fresh 1, and the runs (R4) except middleRest 24 (4.30 on seed 2). None passes R1 (ranks 6–8) or R2 (the 60–80 band; MLB's own 84–96 fails it too). **The rule's chain** (greedy, a lever added while D falls): keepTop 1 (1.58) → + fresh 1 doesn't lower D and fails R3 → + oneInning [CL] (1.57) → + middleRest 0 (1.49); no fourth lever left (keepTop 5 is the same lever). D's last steps (0.01) are within noise.
+- **Why the closest set is not a fix:** it lowers D by stretching the middle men's outings: the busiest relievers' 4+-out share goes from 39–49 % to 63–70 % (MLB 27 %), and its entries move further from MLB's late-inning profile (lead 1–3 at rank 1, seeds 1–3: 20.8 % → 17.3 %; MLB 37.3 %). It reaches the top of the curve by the wrong route.
+- **One lever that matches a single target:** `pull.middleOuts` sets outing length almost alone: the 4+-out share is 10.7 % at 3, 38.8 % at 6 and 38.3 % at 9 (MLB 24.6 %, between 3 and 6), with the rank curve barely moved. A measurement only.
+### What the architect should weigh
+1. **289's item can close on MLB's number, if the owner agrees:** the engine's busiest reliever (mean 87.8, range 73–97) matches MLB 2024–26's (88.7, 84–96). Section 8's 60–80 target (proposal row [59], owner's choice) is below MLB's; re-pointing it is the owner's.
+2. **If the curve's shape matters, the gap is not in the bullpen rules:** the bottom comes from roster turnover (relievers used 15.5 against 27.4; ranks 5–8 full-season arms), the top from role-based usage (MLB's busiest is a late-inning lead arm, the engine's a multi-inning middle man). Both are mechanisms, not keys: a measuring packet on reliever turnover (injuries, options by performance) and one on who gets the leverage innings would come first.
+3. Outing length alone (`middleOuts` between 3 and 6) is the one clean single-target lever found; it doesn't touch the rank curve.
+### Gates
+`js/` and `tune.js` untouched (`git diff fb58554 HEAD -- js` is empty); every sweep point came in through `B3_TWEAK` (`tools/lib/audit/r23b1/tweaks/`, `set.js` for combinations). `node tools/gametest.js 1000 7`: all checks passed, checksum **405e6d40** (the starting head's, as k4e and k4m recorded). `node tools/test.js`: all tests passed (304). engine.js plays the season seasontest plays (its head runs give starters 5.24 / 5.21 / 5.18 innings and 87.3 / 87.5 / 87.2 pitches a start on seeds 1–3, j3b's head numbers); its run check (every run through a pa's `sc`) missed 0 games. No ladders or season gates: nothing in `js/` changed, so there is no after. The browser checks are the architect's (Duet has no browser). **Tests changed:** none. **Moved:** nothing.
+### Tools (`tools/lib/audit/r23b1/`, each with its method at the top, written before its numbers)
+`measures.js` (the tables, both sides), `mlb.js CACHE` (cache v2 → appearances), `engine.js --seed=N` (a seeded season, `afterGame` read-only), `sweep.js run NAMES | judge` (the points and the pre-set rule), `tenure.js CACHE` (added after the sweep), `tweaks/` (one file a point). Outputs in `out/` (`mlb.json`, `runs/`, `judge.json`, `judge.txt`, `tenure.json`).
+### Hand-off
+b1 done, nothing shipped, nothing named. Next (the architect's): the owner's question on section 8's target against MLB's 84–96; then, only if the curve's shape should match, a measuring packet on reliever turnover and leverage use before any build.
+
 ## 329. The architect's review of k4f; k4 closed; k2 written (Dec 19, 2026; architect session 2; merged `claude/r23k4f-location` @ feea03e, tools and the build patch only)
 - **k4f accepted; nothing ships** (report 326). It stopped at its written stop: with MLB's count factors the behind zone % rose about 4.7 points but reaches 51.7–54.3 [57.28]; MLB's 57.28 needs a behind spread of 0.89× MLB's, against MLB's own measured 1.0. `spotSd` can't meet the between-pitcher gap (at 0 it reads 2.61 / 2.34 [2.06 / 2.07]); the release link is the rest. Noise check ×1.00 once re-centred (323 working as meant).
 - **Ruling (Claude's default, S, flagged at the top of the report): k4 is closed, the packet's pick (1).** Five runs found the same structural limit: with MLB's measured spreads, links and aims built in, the engine's zone model can't reach MLB's behind-count zone % under its cell cap. The other picks change a measured input to fit (a lower `relc`, against MLB's link; a narrower behind spread, against MLB's spread) or raise the cap: each is fitting to the gate, against tie-breaker 1. **The head's location stays** (it already matches MLB's attack zone and spread by count); **the pairing shortfall** (matched share 16.6 % against 19.9) and the missing count shape in the type gaps are logged for the pitch-location pass, with k4b–k4f's builds kept as patches. Option not taken: a sixth run on the cap or `relc`. **How to reverse:** apply `tools/lib/audit/r23k4f/build.patch` and rule on the cap.
@@ -5067,3 +5173,8 @@ k4e's rule (3h), unchanged, judged by `tools/lib/audit/r23k4f/judge.js` (k4e's p
   6. **State and saves:** `RUN.dareBat3` and `BALL.rollDecel` are tune keys; no save change; no shown change beyond the stats.
   7. **Prediction (architect):** triples and doubles land; **about even odds overall**, the main risks HR on fresh seeds and the bloops.
 - **R1, the second reader:** dispatched (Sonnet, cloud).
+
+## 342. The architect's review of b1 (Dec 19, 2026; architect session 2; merged `claude/r23b1-bullpen` @ eae3c1b, tools only)
+- **b1 accepted** (report 327). **The busiest reliever matches MLB's** (87.8 innings, 73–97 by seed, against MLB 2024–26's 88.7, 84–96). **DESIGN.md section 8's target (60–80, confirmed Nov 20, from general knowledge before the data era) sits below MLB's own numbers**: the gap 289 placed was the target's, not the engine's. The engine's rank curve is flatter (ranks 6–8 at 48 / 45 / 43 innings against 43 / 37 / 32), because MLB's bottom arms are part-season (IL, options): 27.4 relievers a team-season against the engine's 15.5. 21 bullpen settings and 6 combinations don't fix it, by design. The engine's busiest arm is a long middle reliever entering behind; MLB's is a late-inning arm with a lead; outings past one inning 39 % against 25 %.
+- **Rulings (Claude's defaults, S):** no bullpen packet in R2.3. **The rank curve's shape is roster churn**, logged for the franchise's roster and transactions work (call-ups, the IL, options). **The usage pattern** (who pitches with a lead; multi-inning outings) is logged for a later manager pass, measured first (high-leverage assignment). Option not taken: lengthen middle relievers' outings to flatten the curve (b1's closest combination, a level fix).
+- **For the owner:** section 8's 60–80 target is the owner's (confirmed Nov 20). Asked whether to replace it with MLB's 2024–26 measure.
