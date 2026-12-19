@@ -103,8 +103,37 @@ Two **pair arms** after the singles, chosen by a rule written in `fork.md` befor
 **Read beside (R1-20):** pitches per PA, foul share; errors, ROE, DP, BABIP, the earned share; triples, outfield assists; the GB / LD / FB / PU mix and each type's BABIP; platoon splits; the `ball` Speed test's ratio; a season's time. Each named in c2 as gated, held or expected to stay put.
 **Charter and tools:** (R1-22) seed prefixes new (`c1-s73…`), written in `fork.md`; (R1-23) every *hypothesis* above is restated in the report as *measured* or dropped; (R1-24) coupling rows: `head` = c1's starting commit, `checksum` 709832db; (R1-26) one arm runner that applies the arm in its own sandbox and calls `engine.js`'s `exportSeasons` (its `hook`), checked first: the head through the runner reproduces gametest's checksum and seed 73's parity line.
 
-### 2.3 c2 (written after c1's report)
-A shipping packet from c1's fork, with the full routine: the plan review (5.10), the coupling rows, the reach check from c1, R1, predictions, the noise check on 79–84, the judge on 85–90 (R5: level parts on the six-seed mean), the ledger on the fixed exporter. It counts as strike 1 of the contact goal.
+### 2.3 c1b: the contact's shape, three mechanisms measured (Opus medium, a Duet thread (owner's rule); tools only, ships nothing; report `state.md` **398**)
+
+**Why** (*measured*, c1, `state.md` 394, 396): the swept keys can't do the contact pass even together (branch (ii), and (iii)'s additivity test fired on fresh seeds). c1 named three limits with one root, the shape of the contact itself: **(A) the exit-speed tails** (too few 95–105 mph balls, too many 110+: grounders at 110+ 3,472 against MLB's 2,217 over the same games; air balls at 110+ give 0.252 HR a team-game against 0.100, while a ball's HR chance per speed × angle cell is near MLB's); **(B) grounders' spray by speed** (MLB pulls 39 % of grounders under 55 mph rising to 67 % at 75–80; the head 31–33 % flat to 95 mph); **(C) liners' catch** (LD BABIP .662 against .627, +0.27 runs; no swept key moves it by 0.15 runs). c1b measures each and prototypes a fix **in the sandbox only** (as b2's `protolib.js`), so c2 can ship mechanisms and levers together. Not a shipping attempt.
+
+**Reuse:** c1's runner, reader and bands (`tools/lib/audit/r24c1/`: `run.js`, `arms.js`, `measure.js`, `speed.js`, `bands.json`, the pooled-SE rule, the decidability rule); seeds: fit / sweep **73–75**, fresh check **91–93** (the head's numbers on both exist in c1's `out/`); 79–90 stay c2's; seed strings `c1b-s<seed>…`.
+
+**Step 0:** `tools/lib/audit/r24c1b/fork.md` before any number: each part's measure, the prototype's form and its one or two parameters with bounds, the targets by id from c1's `bands.json` (plus the exit-speed histogram below), and the fork. Commit it.
+
+**(A) The exit-speed tails.**
+1. *The target:* exit speed by launch-angle band (< 10, 10–25, 25–50, 50+) in 5 mph bins, MLB (cache v2, pooled 2024–26, by season beside) against the head (73–75), as shares of balls in play; and the same split by the batter's bat-speed tercile (cache `bat_speed`; the engine's own swing speed), so a tail is placed in the hitters or in the contact.
+2. *What makes the tails in the engine:* read `pitch.js`'s exit-speed path (the bat speed and its swing spread `BAT.batSd`, `square` / Barrel, `collision`, `offLoss`, `timeLoss`, `locLoss`, `evSd`, the squared-up share) and **sweep the keys c1 didn't** (`batSd`, `collision`, `offLoss`, `timeLoss`, `evSd`; each ±50 % or its fitted number's band, c1's bound rule), reading the histogram's tails (95–105, 110+) and the held numbers.
+3. *A prototype if no key reaches:* one sandbox term that compresses the top of the exit-speed distribution (for example, the collision efficiency falling off above a speed, or the squared-up share capped by bat speed), its form written in `fork.md` before it runs, one or two parameters fitted on 73–75 to the 95–105 and 110+ shares, then read on 91–93: the HR-by-launch-angle bands, hard grounders, the liners' and hard fly balls' conversion, runs, HR, K %, doubles.
+
+**(B) Grounders' spray by exit speed.**
+1. *The target:* pull / center / opposite of grounders by exit speed (5 mph bins) and by launch angle within grounders (< −10, −10–0, 0–10), MLB against the head (c1's fielded angle and `sp` agree within 0.1).
+2. *A prototype:* one sandbox term adding pull to a grounder by its exit speed (a ramp from MLB's under-55 level to its 75–80 level, flat above), applied after the spray so fly balls and the foul line are untouched; its form and bounds in `fork.md`; fitted on 73–75 to the three grounder shares, read on 91–93 with K %, the foul share, GIDP, errors and ROE, infield hits (`speed.js`), and the ledger's grounder groups.
+
+**(C) Liners' catch.**
+1. *Where the liners' extra hits fall:* line drives (10–25°) by exit speed × direction × hang time (or distance) cell, the hit rate MLB against the head, and who catches them in the engine (the replay's fielder): infield or outfield, in front or behind.
+2. *What sets it:* the outfielders' and infielders' catch on a liner (`FLD` / `POS` reaction and route keys, `BALL.reach` the catch height, the liner's flight), each swept as c1 swept, reading the liners' BABIP and the ledger's liners group; a prototype only if a measured cause has no key (named in `fork.md` after part 1's numbers, before part 2 runs: the one place this packet adds to `fork.md` mid-way, committed before part 2's first number).
+
+**The fork (pre-set, per part):** **(i)** a key reaches the part's targets on 91–93 with the held numbers held or moved toward their bands → c2 fits that key; **(ii)** only the prototype reaches → c2 builds that mechanism in `js/` (its form from c1b); **(iii)** neither → the part is a named limit, logged, and c2 ships without it. Then **the joint check:** the chosen keys and prototypes of all three parts together, one arm on 73–75 and 91–93, to show whether they add (the targets read against each part alone). The held numbers: runs, HR, K %, BB %, doubles, triples, GIDP, the earned share ("held" = at the head's value or moved toward its band, c1's rule).
+
+**Read and report:** what each part does to infield hits and their Speed slope, the opposite-field fly balls' HR %, weak fly balls and bloops, pitches per PA, and a season's time; every claim labelled *measured* or *hypothesis* (R3).
+
+**Gates:** `js/` and `tune.js` unchanged at the end; `test.js` all tests passed; `gametest.js 1000 7` checksum 709832db; `fork.md` committed before the first `out/` commit (and part C's addition before its part 2's first number).
+
+**Files:** `tools/lib/audit/r24c1b/` (`fork.md`, the prototypes as sandbox patches, the runners, `out/`); coupling rows for every arm (`append.js`, head = c1b's starting commit, checksum 709832db). Report in `state.md` **398**; the completion message "report pushed".
+
+### 2.4 c2 (written after c1b's report)
+A shipping packet from c1 and c1b's forks: the mechanisms c1b's branch (ii) names, built in `js/`, with the keys from its branch (i) and c1's reachable keys, each with one target (5.7), with the full routine: the plan review (5.10), the coupling rows, the reach check from c1 / c1b, R1, predictions, the noise check on 79–84, the judge on 85–90 (R5: level parts on the six-seed mean), the ledger on the fixed exporter. It counts as strike 1 of the contact goal.
 
 ## 3. R2.4: spin and seams, the sweeper, generation and the Overall (the outline; each packet written in full, with the routine, before its dispatch)
 
