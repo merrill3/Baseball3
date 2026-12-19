@@ -18,7 +18,7 @@ One row per packet. **Cause classes:** pass; **real miss** (the engine can't do 
 | j3b2 | 316 | ship | nothing shipped | real miss (+ process) | bloops and triples pull one lever apart; the noise check absorbed a level | R6; R4 | — | — |
 | k4m | 320 | measure | branch 1 | measure | MLB's type gaps shrink 46–48 % when behind | — | — | yes, closer (right) |
 | k4f | 326 | ship | stopped at its stop | known limit | the zone model can't reach MLB's behind zone % with MLB's spreads; k4 closed | R2 | — | — |
-| j3t | 324 | measure | running | | | | | runners not trying for third |
+| j3t | 324 | measure | a lever set | measure | the engine's fielders reach MLB's triples 1.6 s sooner (66 % the ball, 25 % the runner, 9 % the throw); MLB's triples are park- and right-line-heavy | — | — | runners not trying for third (partly: the lever that works is the send, but the cause is mostly the ball) |
 | r5 | 321 | ship | nothing shipped | spec error (the answer key's reading) + noise | the earned-run rule fixed and tested; the key's primary reading on the batter's-error play is against 9.16's text | R1 (a second reader on the key) | earned share likely still above its cap (right) | — |
 | b1 | 327 | measure | running | | | | | — |
 | k2 (2nd) | 330 | ship | running | | | | chase gradients land; GC 0.01–0.02 / +10; risk K/BB drift | — |

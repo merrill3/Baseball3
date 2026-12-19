@@ -1,0 +1,116 @@
+R2.3j3t (b): the engine's play of MLB's balls (cache v2 2024-2026, 370549 balls, 14576 team-games, 6 reps each, real sprint speeds).
+closest point: ofDeep 15, grassOn 1; head: ofDeep 0, grassOn undefined
+
+B1. A team-game (MLB / closest point / head):
+   triples   0.137 / 0.032 / 0.096
+   doubles   1.577 / 1.668 / 1.549
+   home runs 1.136 / 1.100 / 1.101
+   singles   5.346 / 5.120 / 5.091
+   foul in the engine (closest): 5.68 % of replays
+
+B2. MLB's result -> the engine's mean P of each result (closest point | head); rows MLB:
+   MLB result   balls     single   double   triple home runout/other  |   single   double   triple home runout/other
+   single       77921      0.553    0.089    0.001    0.002    0.325  |    0.564    0.059    0.003    0.002    0.342
+   double       22990      0.144    0.374    0.004    0.061    0.233  |    0.162    0.376    0.013    0.061    0.204
+   triple        1993      0.113    0.309    0.017    0.098    0.311  |    0.121    0.301    0.038    0.099    0.291
+   home run     16554      0.002    0.046    0.005    0.733    0.167  |    0.001    0.071    0.010    0.734    0.137
+   out/other   251091      0.111    0.030    0.001    0.009    0.797  |    0.105    0.030    0.003    0.009    0.801
+
+B3a. Direction x distance (Statcast distance) (triples per 1,000 balls: MLB / closest / head)
+                             <200              200-250              250-300              300-350              350-400                 400+
+   LF line            1.3/0.0/0.0          2.3/0.0/0.0          5.4/0.0/0.0          3.4/0.0/0.0          5.9/0.0/0.0          0.0/0.0/0.0
+   LF gap             0.1/0.0/0.2          0.6/0.2/0.7          3.5/0.4/2.6          4.5/1.3/7.5        14.6/4.9/16.5         4.2/6.6/12.3
+   center             0.1/0.0/0.0          1.2/0.0/0.0          5.3/0.0/0.1          5.0/0.3/0.7         16.2/0.3/1.4         42.8/1.0/4.0
+   RF gap             0.3/1.1/3.8          3.4/5.3/5.8         8.6/7.1/15.6        12.1/9.2/35.4       35.3/23.1/68.8       16.2/13.1/23.3
+   RF line            6.1/0.0/0.0         17.3/0.0/0.0         16.1/0.0/0.0         19.5/0.1/0.3         17.5/0.0/0.1          0.0/0.0/0.0
+
+B3b. Sprint speed tercile x side (cuts 26.80 / 28.00 ft/s) (triples per 1,000 balls: MLB / closest / head)
+                         R batter             L batter
+   slow               1.8/0.0/0.2          3.1/0.1/0.4
+   middle             3.9/0.2/1.3          6.5/0.5/2.1
+   fast               6.0/2.9/8.9         11.8/3.5/8.7
+
+B3c. The ball's type x direction (triples per 1,000 balls: MLB / closest / head)
+                          LF line               LF gap               center               RF gap              RF line
+   ground <10          1.5/0.0/0.0          0.1/0.0/0.3          0.3/0.0/0.0          0.5/1.3/4.7          5.8/0.0/0.0
+   liner 10-25          4.9/0.0/0.0          6.7/0.9/5.1         12.6/0.3/1.1       17.5/10.3/29.5         27.5/0.0/0.1
+   fly 25-50          3.0/0.0/0.0          3.7/2.8/8.0          6.6/0.2/0.6        9.7/10.6/28.0         11.2/0.0/0.1
+   pop 50+            0.3/0.0/0.0          0.0/0.0/0.0          0.2/0.0/0.0          0.0/0.0/0.0          0.3/0.0/0.0
+
+   triples by the ball's type, share % (ground / liner / fly / pop), MLB: 13.2 / 56.0 / 30.4 / 0.4; closest: 8.8 / 40.5 / 50.8 / 0.0; head: 11.5 / 42.4 / 46.1 / 0.0
+   and a team-game: MLB 0.018 / 0.077 / 0.042 / 0.001; closest 0.003 / 0.013 / 0.016 / 0.000; head 0.011 / 0.041 / 0.044 / 0.000
+
+B4 (closest point). The stretch: balls that reached the outfield hit code (a ball in the diag: 102506 of 370549 balls).
+   class                 pos    balls  pick ft  wall%  tp s   rd s  thr3 s  bA3 s   m3 s  spd ft/s  to 3rd %
+   MLB 3B / engine 3B   all       43     376    100   5.79   1.17   3.92   10.58   0.418    29.25       78
+   MLB 3B / engine 3B   CF        29     377    100   5.81   1.15   3.98   10.58   0.479    29.25       78
+   MLB 3B / engine 2B   all      676     363     98   4.83   1.17   3.79   10.98  -1.069    28.13        0
+   MLB 3B / engine 2B   LF        63     355     97   4.93   1.19   3.22   10.99  -1.534    28.24        0
+   MLB 3B / engine 2B   CF       338     380    100   4.95   1.15   3.86   11.03  -0.954    28.02        0
+   MLB 3B / engine 2B   RF       275     342     97   4.66   1.19   3.85   10.93  -1.105    28.25        0
+   MLB 3B / engine 1B   all      241     290     90   3.30   1.00   3.03   11.13  -3.689    27.79        0
+   MLB 3B / engine 1B   LF        40     272     90   3.23   0.95   2.23   11.01  -4.477    28.14        0
+   MLB 3B / engine 1B   CF        75     316     95   3.24   0.93   3.07   11.14  -3.782    27.74        0
+   MLB 3B / engine 1B   RF       126     280     87   3.35   1.05   3.25   11.16  -3.383    27.71        0
+   MLB 2B / engine 2B   all     9302     357     98   4.73   1.18   3.54   11.25  -1.679    27.48        0
+   MLB 2B / engine 2B   LF      3277     343     98   4.60   1.20   3.04   11.23  -2.271    27.63        0
+   MLB 2B / engine 2B   CF      3466     378     99   4.94   1.15   3.76   11.28  -1.310    27.39        0
+   MLB 2B / engine 2B   RF      2555     346     99   4.61   1.20   3.88   11.23  -1.420    27.41        0
+   MLB 2B / engine 3B   all      118     375    100   5.77   1.17   3.91   10.70   0.281    28.99       74
+   MLB 2B / engine 3B   CF        71     375    100   5.79   1.15   3.98   10.75   0.291    28.84       75
+   MLB 2B / engine 3B   RF        33     375    100   5.54   1.20   3.94   10.52   0.282    29.48       75
+   MLB 1B / engine 1B   all    44242     277     69   3.25   0.92   2.67   11.32  -4.360    27.30        0
+   MLB 1B / engine 1B   LF     13271     265     73   3.08   0.95   2.19   11.32  -4.987    27.32        0
+   MLB 1B / engine 1B   CF     17177     298     67   3.51   0.88   2.86   11.31  -3.950    27.31        0
+   MLB 1B / engine 1B   RF     13166     266     72   3.10   0.95   2.96   11.32  -4.185    27.26        0
+
+B4 (head). The stretch: balls that reached the outfield hit code (a ball in the diag: 101819 of 370549 balls).
+   class                 pos    balls  pick ft  wall%  tp s   rd s  thr3 s  bA3 s   m3 s  spd ft/s  to 3rd %
+   MLB 3B / engine 3B   all       92     377    100   5.87   1.17   3.95   10.68   0.426    28.98       78
+   MLB 3B / engine 3B   CF        56     379    100   5.89   1.15   3.99   10.68   0.469    28.99       82
+   MLB 3B / engine 3B   RF        31     372    100   5.74   1.20   3.95   10.68   0.330    28.98       71
+   MLB 3B / engine 2B   all      645     361     94   4.98   1.17   3.77   11.00  -0.951    28.08        1
+   MLB 3B / engine 2B   LF        55     356     96   5.12   1.20   3.21   10.97  -1.323    28.28        1
+   MLB 3B / engine 2B   CF       335     378     95   5.13   1.15   3.82   11.03  -0.820    28.01        1
+   MLB 3B / engine 2B   RF       255     340     92   4.77   1.20   3.84   10.97  -1.043    28.15        0
+   MLB 3B / engine 1B   all      261     282     58   3.32   1.03   2.96   11.09  -3.669    27.88        0
+   MLB 3B / engine 1B   LF        34     263     65   3.29   1.02   2.13   10.94  -4.385    28.36        0
+   MLB 3B / engine 1B   CF        93     309     46   3.32   0.99   3.00   11.15  -3.714    27.73        0
+   MLB 3B / engine 1B   RF       134     269     64   3.32   1.06   3.14   11.09  -3.456    27.87        0
+   MLB 2B / engine 2B   all     9328     357     95   4.94   1.18   3.54   11.29  -1.509    27.38        0
+   MLB 2B / engine 2B   LF      3219     344     97   4.80   1.20   3.04   11.26  -2.104    27.52        0
+   MLB 2B / engine 2B   CF      3592     376     93   5.16   1.15   3.73   11.31  -1.146    27.32        0
+   MLB 2B / engine 2B   RF      2514     346     97   4.81   1.20   3.89   11.29  -1.266    27.27        0
+   MLB 2B / engine 3B   all      380     377    100   5.86   1.17   3.92   10.75   0.323    28.85       76
+   MLB 2B / engine 3B   LF        40     378    100   6.19   1.20   3.54   10.77   0.274    28.89       68
+   MLB 2B / engine 3B   CF       213     379    100   5.85   1.15   3.97   10.76   0.327    28.83       77
+   MLB 2B / engine 3B   RF       127     375    100   5.77   1.20   3.96   10.73   0.330    28.86       78
+   MLB 1B / engine 1B   all    45451     264     39   3.21   0.92   2.53   11.31  -4.531    27.31        0
+   MLB 1B / engine 1B   LF     13592     252     42   3.03   0.95   2.06   11.32  -5.155    27.34        0
+   MLB 1B / engine 1B   CF     17828     284     36   3.47   0.88   2.71   11.31  -4.128    27.32        0
+   MLB 1B / engine 1B   RF     13394     253     42   3.05   0.96   2.82   11.31  -4.365    27.28        0
+
+B5 (closest point). Where the MLB triples' (and doubles') engine P(3B) is lost, by what the engine did with the ball:
+   MLB triples: 1993 balls, mean P(3B) 0.017
+      caught, or fielded in the infield (no outfield hit)         1033 (51.8 %)  mean P(3B) 0.000
+      outfield hit, margin at third < 0.04 s (cannot go)           913 (45.8 %)  mean P(3B) 0.000
+      margin 0.04 to 0.36 s (a coin)                                27 (1.4 %)  mean P(3B) 0.648
+      margin over 0.36 s (goes)                                     20 (1.0 %)  mean P(3B) 0.825
+   MLB doubles: 22990 balls, mean P(3B) 0.004
+      caught, or fielded in the infield (no outfield hit)        10060 (43.8 %)  mean P(3B) 0.000
+      outfield hit, margin at third < 0.04 s (cannot go)         12791 (55.6 %)  mean P(3B) 0.000
+      margin 0.04 to 0.36 s (a coin)                               112 (0.5 %)  mean P(3B) 0.613
+      margin over 0.36 s (goes)                                     27 (0.1 %)  mean P(3B) 0.864
+
+B5 (head). Where the MLB triples' (and doubles') engine P(3B) is lost, by what the engine did with the ball:
+   MLB triples: 1993 balls, mean P(3B) 0.038
+      caught, or fielded in the infield (no outfield hit)          995 (49.9 %)  mean P(3B) 0.000
+      outfield hit, margin at third < 0.04 s (cannot go)           890 (44.7 %)  mean P(3B) 0.000
+      margin 0.04 to 0.36 s (a coin)                                62 (3.1 %)  mean P(3B) 0.570
+      margin over 0.36 s (goes)                                     46 (2.3 %)  mean P(3B) 0.866
+   MLB doubles: 22990 balls, mean P(3B) 0.013
+      caught, or fielded in the infield (no outfield hit)         9305 (40.5 %)  mean P(3B) 0.000
+      outfield hit, margin at third < 0.04 s (cannot go)         13266 (57.7 %)  mean P(3B) 0.000
+      margin 0.04 to 0.36 s (a coin)                               291 (1.3 %)  mean P(3B) 0.673
+      margin over 0.36 s (goes)                                    128 (0.6 %)  mean P(3B) 0.816
+
