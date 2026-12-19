@@ -1,0 +1,299 @@
+{
+ "moves": [
+  {
+   "key": "league|league.seconds",
+   "src": "league",
+   "row": "league.seconds",
+   "field": "mean of seeds 1,2,3",
+   "base": 38.88933333333333,
+   "after": 210.95566666666664,
+   "move": 172.06633333333332,
+   "band": 1.5684403316907098,
+   "x": 109.70537409469276,
+   "named": false,
+   "machine": true
+  },
+  {
+   "key": "bat|R2.3b vision.chase.brk|p95",
+   "src": "bat",
+   "row": "R2.3b vision.chase.brk",
+   "field": "p95",
+   "base": 43.32,
+   "after": 42.18,
+   "move": -1.1400000000000006,
+   "band": 0.5599999999999881,
+   "x": 2.03571428571433,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b discipline.chase.opp|p50",
+   "src": "bat",
+   "row": "R2.3b discipline.chase.opp",
+   "field": "p50",
+   "base": 27.87,
+   "after": 28.1,
+   "move": 0.23000000000000043,
+   "band": 0.13999999999999702,
+   "x": 1.642857142857181,
+   "named": false
+  },
+  {
+   "key": "bat|L1.swing_path.pull.tiers|t30",
+   "src": "bat",
+   "row": "L1.swing_path.pull.tiers",
+   "field": "t30",
+   "base": 33.13,
+   "after": 33.33,
+   "move": 0.19999999999999574,
+   "band": 0.14000000000002188,
+   "x": 1.4285714285711748,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b discipline.zone_swing.two|width",
+   "src": "bat",
+   "row": "R2.3b discipline.zone_swing.two",
+   "field": "width",
+   "base": 0.54,
+   "after": 0.57,
+   "move": 0.029999999999999916,
+   "band": 0.0216,
+   "x": 1.3888888888888848,
+   "named": false
+  },
+  {
+   "key": "pitch|R21f.eff.CU|p5",
+   "src": "pitch",
+   "row": "R21f.eff.CU",
+   "field": "p5",
+   "base": 42.3,
+   "after": 39.71,
+   "move": -2.5899999999999963,
+   "band": 1.8900000000000219,
+   "x": 1.3703703703703525,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b vision.whiff.m.high|p5",
+   "src": "bat",
+   "row": "R2.3b vision.whiff.m.high",
+   "field": "p5",
+   "base": 18.97,
+   "after": 19.33,
+   "move": 0.35999999999999943,
+   "band": 0.2800000000000189,
+   "x": 1.285714285714197,
+   "named": false
+  },
+  {
+   "key": "pitch|L1.movement.haa_CU|p5",
+   "src": "pitch",
+   "row": "L1.movement.haa_CU",
+   "field": "p5",
+   "base": 1.88,
+   "after": 1.62,
+   "move": -0.2599999999999998,
+   "band": 0.2100000000000002,
+   "x": 1.238095238095236,
+   "named": false
+  },
+  {
+   "key": "bat|L1.vision.gap|p50",
+   "src": "bat",
+   "row": "L1.vision.gap",
+   "field": "p50",
+   "base": 0.78,
+   "after": 0.01,
+   "move": -0.77,
+   "band": 0.6999999999999998,
+   "x": 1.1000000000000003,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b vision.read.spread|p5",
+   "src": "bat",
+   "row": "R2.3b vision.read.spread",
+   "field": "p5",
+   "base": -0.68,
+   "after": -1.06,
+   "move": -0.38,
+   "band": 0.34999999999999953,
+   "x": 1.0857142857142872,
+   "named": false
+  },
+  {
+   "key": "ledger|class.HBP|context",
+   "src": "ledger",
+   "row": "class.HBP",
+   "field": "context",
+   "base": -0.002908866370631772,
+   "after": 0.0015005685849127039,
+   "move": 0.004409434955544476,
+   "band": 0.004283155336308451,
+   "x": 1.0294828483491012,
+   "cap": false,
+   "named": false
+  },
+  {
+   "key": "ledger|class.LD_HR|advance",
+   "src": "ledger",
+   "row": "class.LD_HR",
+   "field": "advance",
+   "base": -0.00007065534340321452,
+   "after": -0.0006202005024022059,
+   "move": -0.0005495451589989914,
+   "band": 0.0005381868776454713,
+   "x": 1.0211047162710687,
+   "cap": false,
+   "named": false
+  }
+ ],
+ "missing": [],
+ "shape": [],
+ "fresh": [],
+ "flips": [
+  {
+   "row": "bat|B1.json gb",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "bat|G-SQ residual",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "bat|L1.raw_power.speedCost.zone_contact (links off)",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "bat|L1.raw_power.speedCost.la_sd (links off)",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|P6.sep.fe.whiff.2025",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|L1.movement.hb_SI",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|X3 FF_popup_steep",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|X3 SI_whiff_gap",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|X3 SI_popup_flat",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|X3 SI_popup_gap",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.eff_link.FC_h",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.eff_link.CU_v",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.eff_link.CU_h",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.eff_link.FS_v",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.halves.CH",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.all",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.FC",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.SL",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.FS",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  }
+ ],
+ "skipped": [],
+ "counts": {
+  "bat": {
+   "before": {
+    "pass": 71,
+    "miss": 31,
+    "nb": 5
+   },
+   "after": {
+    "pass": 73,
+    "miss": 29,
+    "nb": 5
+   }
+  },
+  "pitch": {
+   "before": {
+    "pass": 107,
+    "miss": 27,
+    "nb": 8
+   },
+   "after": {
+    "pass": 112,
+    "miss": 22,
+    "nb": 8
+   }
+  }
+ },
+ "unnamed": 11,
+ "ok": false
+}

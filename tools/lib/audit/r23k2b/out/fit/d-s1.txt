@@ -1,0 +1,1 @@
+{"matched":0.1663,"gap":[5,6.299],"zone":49.48,"chase":28.38,"countGroups":{"even-ahead":{"pitches":536444,"zone_pct":46.68259874283243,"pa":185093,"bb_pct":8.89066577342201},"behind":{"pitches":194316,"zone_pct":57.18520348298647,"pa":90645,"bb_pct":18.154338352915218}},"runtime_s":71}

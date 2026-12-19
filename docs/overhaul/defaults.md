@@ -179,3 +179,15 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 19 | S | k4 closed after five runs; the head's locations stay, the pairing shortfall logged | a sixth run on the cap or relc | state 329 | |
 | Dec 19 | S | k2's tunnel term centred so the league's chase is unchanged; its asymmetric form reads the arsenal's expected matching (no memory across games) | an uncentred term with a BB lever; a per-pitcher history | state 331 | |
 | Dec 19 | S | The noise check re-centres every part on the unchanged engine's mean (spread only) | widen to absorb the start's level | charter 5.6, state 323 | |
+| Dec 19 | S | k2b: nothing ships (the matched chase residual +5.58 on seed 1 against 3.27–5.27); the build kept as a patch | ship with the matched side out | state 330 | |
+| Dec 19 | S | k2b: `tunnelHit` held at its floor 0 (the fit asked for less than 0, a tunnel that cuts chase) | a negative `tunnelHit` | state 330 | |
+| Dec 19 | S | k2b: no compromise point fitted to the gate (`tunnelMiss` 0.32 sits inside both bands but leaves MLB's −4.23) | judge that point | state 330 | |
+| Dec 19 | S | k2b: the time miss (+29 %) reported with its cause and an unjudged fix (`speed.patch`, +4.5 %) | re-judge with the fix | state 330 | |
+| Dec 19 | S | k2b: Game Calling's choice by rejection over whole plans (R2.3k2's form) | weights on the types only | state 330 | |
+| Dec 19 | S | k2b: the norm covers every pitch the term may act on, same-type and middle pairs included, weighted by the chase chance | divide only matched and unmatched pitches | state 330 | |
+| Dec 19 | C | k2b: the arsenal's expected matched-choice rate from the planned paths aimed at the zone's middle; `callLeague` its mean over league seed 1's staffs (0.0303) | a simulated plan mix per pitcher | state 330 | |
+| Dec 19 | C | k2b: Game Calling read as rated, in `B3.ratings.CALL`, outside the groups and the cap | add it to `DEF` and the cap | state 330 | |
+| Dec 19 | C | k2b: the catchers' choice-excess SD from three Game Calling levels on one league (slope × the catchers' z spread), judged on seeds 1 and 2 | per-catcher excess by split halves | state 330 | |
+| Dec 19 | C | k2b: Game Calling priced at the pooled paired worth, 0.0089 per +10 (SE 0.0071) | price at 0 as noise | state 330 | |
+| Dec 19 | C | k2b: the fits on league seed 1 only; seeds 2–3 read only in the judgment | fit on seeds 1–2 | state 330 | |
+| Dec 19 | C | k2b: the noise check reads k4d's seeds 4–9 runs; the catcher SD, with no spread on the unchanged engine, stays out of the factor | new seeds 4–9 runs | state 330 | |

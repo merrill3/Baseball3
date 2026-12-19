@@ -4893,7 +4893,21 @@ k4e's rule (3h), unchanged, judged by `tools/lib/audit/r23k4f/judge.js` (k4e's p
 
 ## 330. R2.3k2b: the tunnel term on both sides, and Game Calling, on the head's pitch locations (Dec 19, 2026; branch `claude/r23k2b-tunnel` from `claude/optimistic-rubin-5osy34` at `2f04c36`; a Duet thread session, Opus medium; `phase2-r23.md` 6.3 item 3k; ruling 329, plan review 331)
 ### Defaults that shape scope
-*(filled in as the packet goes; each also in `docs/overhaul/defaults.md`)*
+| Tier | Default | Option not taken |
+|---|---|---|
+| S | **Nothing ships:** the rule fails on the matched chase residual (seed 1 +5.58 against 3.27–5.27; seed 2 +5.05 passes), so `js/` is as it was and the build is kept as `tools/lib/audit/r23k2b/build.patch` | ship with the matched side out |
+| S | **`tunnelHit` held at its floor, 0.** The fit wanted it below 0: with the engine's pair mix the centred penalty alone lifts the matched residual past MLB's +4.27. A negative `tunnelHit` would make a matched early path cut the chase, against H3 and k1 | let the lever go negative |
+| S | **No compromise point fitted to the gate.** A smaller `tunnelMiss` (0.32: matched +5.19, unmatched −3.51 on seed 1) sits inside both bands, but it leaves MLB's −4.23 to fit the rule, as 329 ruled against for k4 | judge that point instead |
+| S | **The time miss is reported with its cause and a fix, not re-judged:** +29 % on seed 1, almost all from Game Calling's side stream (a string-seeded generator each pitch). `speed.patch` (a side stream from the game's state, the planned paths cached per pitcher) measures +4.5 %, still over +3 % | re-judge the whole rule with the fix |
+| S | Game Calling's choice is R2.3k2's rejection over whole plans (type and target), weighted `exp(callW × gcZ × lift × match)` on each plan's planned early path | weights on the types only (the packet's words; a type's path depends on its target, so a type-only weight dilutes the match) |
+| S | The centring's norm covers every pitch the term may act on (off the plate, a previous pitch in the PA), same-type and middle pairs included (factor 1 / `tunnelNorm`), weighted by the chase chance | divide only the matched and unmatched pitches (the league's chase would move) |
+| C | The arsenal's expected matched-choice rate = Σ over type pairs a ≠ b of uₐ u_b × match, the planned early paths aimed at the zone's middle, u the CPU's usual shares; `callLeague` = its mean over league seed 1's 390 starters and relievers (0.0303; median 0) | a simulated plan mix per pitcher |
+| C | Game Calling read as rated (z = (rating − 50) / 12.2) in a list of its own (`B3.ratings.CALL`), outside the groups and the defense cap, like the physical ratings | add it to `DEF` and the cap |
+| C | The catcher's choice-excess SD = the league's choice excess at Game Calling 26 / 50 / 74 for every catcher (the same league and games), its slope per z × the league's catchers' own z spread (0.957); judged on seeds 1 and 2 | per-catcher excess, split halves |
+| C | Game Calling's worth from paired replays on average teams, every catcher at 35 against 65, 4 seeds × 2,000 games; priced at the pooled 0.0089 per +10 (SE 0.0071) | price at 0 as noise |
+| C | The fits on league seed 1 only (as k4f); seeds 2–3 were read only in the judgment | fit on seeds 1–2 |
+### Decided while you were away
+- Nothing. The rule decided the ship.
 ### The rule after the noise check (step 0; written and committed before the build and the fit)
 The packet's rule (6.3 item 3k), judged by `tools/lib/audit/r23k2b/judge.js` (the header lists every part, its reading and its seeds). The noise check: the unchanged head on seeds 4–9 as six seed sets (the cyclic triples (4,5,6) … (9,4,5), each read as seeds 1–3), **every part re-centred on the six sets' own mean** (charter 5.6, "Spread, not the start's level", 323). HR and `class.FB_HR` stay drift (308), against the before on seeds 1–3, outside the factor.
 - **The seeds 4–9 runs are k4d's** (`tools/lib/audit/r23k4d/out/noise/`, made on `a32c233`), as k4e and k4f used them: `js/` is identical from `a32c233` to this branch's start (`git diff a32c233 2f04c36 -- js` is empty). k4d's `engine.js` already reads k2's tunnel measure (the matched and unmatched chase residuals), so no new runs were needed for it.
@@ -4914,3 +4928,60 @@ The packet's rule (6.3 item 3k), judged by `tools/lib/audit/r23k2b/judge.js` (th
 | Game Calling's paired worth per +10 | reported, not gated (owner's choice, 273) |
 | HR (drift) | mean of seeds 1–3 within 0.1034 of the before's mean |
 | `class.FB_HR` (drift) | rate / context / advance within the guard's ledger band and its 0.05 cap |
+### Result: the matched side misses on seed 1; nothing ships in `js/`
+**The fitted point** (league seed 1; `out/fit/`, settings in `out/fit/fit-settings.txt`): `tunnelHit` **0** (its floor), `tunnelMiss` **0.42**, `tunnelNorm` **0.915** (realized 0.912–0.914), `callW` **0.66**, `callLeague` 0.0303 (measured before the fit).
+
+**The judgment** (`judge.js point`, `out/judge-fit.json`; F = 1):
+| part | before | the fitted point | rule | |
+|---|---|---|---|---|
+| matched chase residual, seed 1 / 2 | +2.98 / +3.13 | **+5.58** / +5.05 | 3.27–5.27 | **FAIL** (seed 1) |
+| unmatched chase residual, seed 1 / 2 | −1.35 / −1.35 | −4.28 / −4.17 | −5.23 to −3.23 | pass |
+| catcher choice-excess SD, seed 1 / 2 | 0 | 0.815 / 0.756 | 0.60–1.00 | pass |
+| runs, seeds 1 / 2 / 3 | 4.37 / 4.55 / 4.41 | 4.40 / 4.43 / 4.54 | 4.3–4.6 | pass |
+| K %, mean of 1–3 | 24.90 | 24.82 | ± 0.7165 | pass |
+| BB %, mean of 1–3 | 8.90 | 8.98 | ± 0.3120 | pass |
+| ledger, largest rolled part | | LD context −0.019 | 0.05 | pass |
+| season's time, seed 1 (alone) | 59.2 s | **76.2 s (+29 %)** | + 3 % | **FAIL** |
+| `gametest.js 1000 7` | 405e6d40 | 4585eab5, all checks passed | all checks | pass |
+| HR (drift), mean of 1–3 | 1.162 | 1.168 | ± 0.1034 | pass |
+| `class.FB_HR` (drift) | | rate +0.0075 | band 0.05 | pass |
+
+**Why the matched side can't come down (the reach, measured):** 42 % of the engine's chase and waste pitches after a first pitch are unmatched (37 % of all its second pitches, against MLB's 21.4 %). The residual is the swing less its type × count × zone stratum's mean, so when the penalty cuts the unmatched pitches' chase, every stratum's mean drops and every other group's residual rises with it. With `tunnelHit` 0, the probes on seed 1 (`out/fit/`):
+| `tunnelMiss` | matched | middle | same | unmatched | realized norm |
+|---|---|---|---|---|---|
+| 0 (the before) | +2.98 | +1.83 | +0.34 | −1.35 | 1 |
+| 0.32 | +5.19 | | | −3.51 | 0.935 |
+| 0.425 | +5.40 | | | −4.19 | 0.914 |
+| 0.431 | +5.03 | | | −4.26 | 0.912 |
+| 0.431, `callW` 0.66 | +5.66 | | | −4.43 | 0.913 |
+| 0.5 | +6.17 | +4.74 | +2.60 | −4.74 | 0.899 |
+| MLB 2024 | +4.27 | +0.84 | +1.12 | −4.23 | |
+At MLB's unmatched −4.23 the matched side reads +5.0 to +5.7 with no boost at all (one season's sampling noise on it is about ±0.3), so `tunnelHit`'s fit asks for a value below 0. The plan review (331 item 1) named the wider unmatched bin as a risk; it is the binding one. The same coupling pushes the middle group to +3.9 to +4.3 (MLB +0.84) and the same-type pairs to +2.2 to +2.3 (MLB +1.12): the term's gradient comes out as one step between unmatched and everything else, not MLB's ramp.
+
+**The gradient by distance group, seed 1** (`pairs.js`, the engine's own early path; points against each stratum; shares of second pitches):
+| group | share before → fit | chase before → fit | whiff a swing before → fit | MLB 2024 chase / whiff |
+|---|---|---|---|---|
+| same type | 37.5 → 37.1 % | +0.34 → +2.28 | +0.50 → +0.65 | +1.12 / +1.24 |
+| matched | 10.7 → 11.1 % | +2.76 → +5.56 | −0.84 → −0.58 | +4.27 / −1.14 |
+| middle | 14.8 → 14.9 % | +2.10 → +3.93 | −0.75 → −0.71 | +0.84 / −0.37 |
+| unmatched | 37.0 → 36.9 % | −1.46 → −4.32 | +0.08 → −0.19 | −4.23 / −0.48 |
+**By pitch pair** (seed 1, the most common different-type pairs; chase residual all / matched / unmatched, before → fit): SL>FF −0.59 → −2.19 (m +4.40 → +3.01, u −0.74 → −4.18); FF>SL −0.42 → −1.18 (m +3.40 → +5.09, u −1.89 → −5.74); SL>SI −0.27 → −2.41 (m +4.36 → +9.28, u −1.74 → −5.13); SI>SL −0.13 → −1.71 (m +3.59 → +7.97, u −2.11 → −5.67); FF>CH −0.35 → +0.66 (m +1.08 → +6.02, u −2.16 → −3.49); CH>FF −0.76 → −1.18; FC>FF 0.00 → −1.73; FF>FC −0.06 → −0.41; FF>CU −0.45 → −0.49 (m −0.45 → +6.87); CU>FF −0.94 → −4.25. Whiffs move by under a point a pair except FC>FF (−0.71 → +0.96) and FF>CU (+0.99 → −0.24). Every pair in `out/pairs/fit-s1.json`. (MLB's per-pair table isn't in the earlier outputs; MLB's groups are k1's.)
+
+**Game Calling:**
+- **The catchers' choice excess** (`callsd.js`, league seed 1): `callW` 0.45 / 0.66 / 0.72 give a slope of 0.53 / 0.85 / 0.92 points a z, SD 0.51 / **0.81** / 0.88 [MLB 0.80]. At the judged point the excess runs −1.36 / −0.14 / +1.98 points at Game Calling 26 / 50 / 74 (the matched share 9.1 / 10.7 / 13.0 %).
+- **Worth per +10** (`worth.js`, paired replays, every catcher at 35 against 65; the pitching side's gain): seeds 1–4 +0.0215 / +0.0101 / −0.0135 / +0.0176, each SE about 0.014; **pooled +0.0089 ± 0.0071** runs a team-game. K +0.03, BB −0.06, chase +0.07 points per +10. The architect's prediction was 0.01–0.02 (331 item 7).
+- **The catchers' overall** (`catchers.js`, league seed 1's 90 catchers, Game Calling 19–84, priced at 0.0089 per +10 against Game Calling at 50): 50 change, by −3 to +3 (−3: 1, −2: 3, −1: 19, +1: 21, +2: 4, +3: 2); the largest a regular, OKC's catcher at 84, 53 → 56.
+- **The Reference entry** (in the patch): "Game Calling is a catcher's knack for calling a game: which pitch comes next. A good caller asks for pitches that start on the same path as the one before, so the batter can't tell them apart early and chases more; it helps most with a pitcher whose pitches seldom line up on their own. Only catchers have it. Its effect is small: 10 points are worth about 1.4 runs over a season."
+
+**The time:** seed 1 alone, the before 59.2 s, the fitted point 76.2 s. The tunnel term alone (`callW` 0) 60.4 s (+2 %); Game Calling alone 74.9 s. A profile of the season: 12.4 s in `B3.rng.create` (541,693 string-seeded side streams, one a pitch where the catcher isn't a 50). `speed.patch` (the side stream restored from the game's state with no string hash; the planned paths' speed and break cached per pitcher) runs 61.8 s (+4.5 %). It changes the side stream's numbers, so it isn't judged here.
+
+**Gates** (`js/` untouched on the branch; the build judged from the patch applied in a worktree): `node tools/test.js` on the build: all 304 passed (after the anchor test below; the first run failed only there). `gametest.js 1000 7`: every key off, checksum **405e6d40** (the head's); the fitted point, all checks passed, checksum **4585eab5** (changed by the tunnel's and Game Calling's draws). Ladders on seed 1, before → fitted point: bat **72 / 30 / 5 → 73 / 29 / 5**, pitch **109 / 25 / 8 → 112 / 22 / 8**. Pass → miss: `L1.raw_power.speedCost.la_sd`, `P6.sep.fe.whiff.2025`, `X3 SI_popup_flat`, `R21f.halves.CH`, `R21f.hanger.FC` (the chase mix moves the pitch-pair and whiff rows; not traced one by one, as nothing ships); miss → pass: `G-SQ worth`, `speedCost.whiff (links off)`, `X3 FF_popup_gap`, `FF_popup_steep`, `SI_popup_gap`, `R21f.eff_link.FS_h`, `.FC_h`, `R21f.halves.CU`, `R21f.hanger.FF`. Drift check against the pinned base (`out/runs/*.drift-vs-base.txt`): the fitted point moves 11 values past their bands (time aside), the largest `vision.chase.brk p95` −1.14 (2.0×); the before moves 9. The browser checks (the Library's Call column, the player page, the Reference) are the architect's (Duet has no browser).
+
+**Tests changed** (in the patch only; not in `js/`'s tests on the branch): the contract test (`ratings.test.js`: Game Calling's row live with the hook `fld.call`, `B3.ratings.CALL` in place of `INERT_DEF`) and `overall.test.js` (Game Calling pays a catcher, and nothing at shortstop, in place of "inert and unpriced"), and `anchor.test.js` (the 60-anchored fixture predates `fld.call`: it is checked to be 0 for the fixture's players, none of whom carries Game Calling, and the rest compared to 1e-12 as before). All three follow the contract this packet changes; none loosens a bar. **Moved:** nothing in play on the branch.
+
+**Tools** (`tools/lib/audit/r23k2b/`): `judge.js` (the rule, the noise check), `point.sh`, `time.sh`, `probe.sh` and `tweak.js` (the fit, B3_K2B, with the realized norm), `callsd.js` (the catchers' choice-excess SD; `league` mode: `callLeague`), `worth.js`, `pairs.js`, `catchers.js`, `build.patch` (the judged build), `speed.patch` (the time fix, not judged). Outputs in `out/` (`noise.*`, `runs/` (the before, the fitted point, the times, the drift checks), `fit/`, `pairs/`, `judge-fit.json`, `catchers-s1.json`).
+
+**Hand-off (for the architect):**
+- **Nothing to merge in `js/`.** `build.patch` holds the centred tunnel term (`PITCH.tunnelHit` / `tunnelMiss` / `tunnelNorm` / `tunnelCut`), Game Calling's choice (`PITCH.callW` / `callLeague` / `callTries`), `gameCalling` live (`B3.ratings.CALL`, `fld.call`), its price in `overall.js`, the Reference entry and the two tests, at the fitted values.
+- **Suggestions, my pick first:** (1) **restate the matched target against the engine's own pair mix** before a third try: the residual depends on the other groups' shares, and the engine's unmatched bin is half again MLB's, so MLB's +4.27 / −4.23 pair can't be met together by any non-negative boost. A target read as the matched-minus-unmatched gap (MLB 8.50; the fitted point 9.86 / 9.22), or residuals re-weighted to MLB's pair mix, is like for like. (2) Ship the tunnel term alone with `tunnelHit` 0 and a rule on the gap, and Game Calling after `speed.patch` is judged (Game Calling passes its own parts). (3) Leave the tunnel's chase where the head has it (half of MLB's gradient from location alone, k1) and ship Game Calling only, which then has no payoff to act on (its worth comes through the tunnel's chase).
+- **The time** must be fixed in any version that ships Game Calling: `speed.patch` takes it from +29 % to +4.5 %; the rest is the extra plans.

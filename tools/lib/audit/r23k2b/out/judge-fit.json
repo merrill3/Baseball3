@@ -1,0 +1,51 @@
+{
+ "F": 1,
+ "parts": {
+  "hit": {
+   "need": 1.3110000000000008,
+   "val": "5.58 / 5.05 [centre 4.27 +- 1]",
+   "drift": false
+  },
+  "miss": {
+   "need": 0.05800000000000072,
+   "val": "-4.28 / -4.17 [centre -4.23 +- 1]",
+   "drift": false
+  },
+  "call": {
+   "need": 0.21850000000000036,
+   "val": "0.815 / 0.756 [centre 0.800 +- 0.2]",
+   "drift": false
+  },
+  "runs": {
+   "need": 0.5854226606384454,
+   "val": "4.401 / 4.429 / 4.538 [centre 4.450 +- 0.15]",
+   "drift": false
+  },
+  "k": {
+   "need": 0.10421099322383685,
+   "val": "24.82 [centre 24.90 +- 0.7166]",
+   "drift": false
+  },
+  "bb": {
+   "need": 0.2508263248759098,
+   "val": "8.98 [centre 8.90 +- 0.3119]",
+   "drift": false
+  },
+  "ledger": {
+   "need": 0.38655593521957365,
+   "val": "LD context -0.019",
+   "drift": false
+  },
+  "hr": {
+   "need": 0.05901456574158306,
+   "val": "mean 1.168 [before 1.162, band 0.1034; seeds 1.186 / 1.165 / 1.152]",
+   "drift": true
+  },
+  "fbhr": {
+   "need": 0.1507328605694891,
+   "val": "FB HR rate 0.0075 (band 0.0500)",
+   "drift": true
+  }
+ },
+ "pass": false
+}

@@ -1,0 +1,69 @@
+{
+ "catchers": 90,
+ "changed": 50,
+ "min": -3,
+ "max": 3,
+ "hist": {
+  "0": 40,
+  "1": 21,
+  "2": 4,
+  "3": 2,
+  "-3": 1,
+  "-1": 19,
+  "-2": 3
+ },
+ "gcRange": [
+  19,
+  84
+ ],
+ "extremes": [
+  {
+   "team": "NYB",
+   "slot": "reserves",
+   "gc": 19,
+   "now": 29,
+   "at50": 32,
+   "d": -3
+  },
+  {
+   "team": "NYC",
+   "slot": "bench",
+   "gc": 33,
+   "now": 22,
+   "at50": 24,
+   "d": -2
+  },
+  {
+   "team": "TOR",
+   "slot": "reserves",
+   "gc": 25,
+   "now": 28,
+   "at50": 30,
+   "d": -2
+  },
+  {
+   "team": "CHD",
+   "slot": "bench",
+   "gc": 75,
+   "now": 42,
+   "at50": 40,
+   "d": 2
+  },
+  {
+   "team": "IND",
+   "slot": "reserves",
+   "gc": 78,
+   "now": 35,
+   "at50": 32,
+   "d": 3
+  },
+  {
+   "team": "OKC",
+   "slot": "regulars",
+   "gc": 84,
+   "now": 56,
+   "at50": 53,
+   "d": 3
+  }
+ ]
+}

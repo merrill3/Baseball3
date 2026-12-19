@@ -188,6 +188,33 @@ index fd57e03..481873c 100644
        return { swing: true, timing: B3.pitch.cpuTiming(g, g.pitch) };
      },
  
+diff --git a/js/core/overall.js b/js/core/overall.js
+index 22b7603..b3f1973 100644
+--- a/js/core/overall.js
++++ b/js/core/overall.js
+@@ -82,7 +82,11 @@
+       arm: { C: 0.24, '1B': 0.014, '2B': 0.075, '3B': 0.085, SS: 0.164, LF: 0.111, CF: 0.18, RF: 0.12 },
+       speed: { C: 0, '1B': -0.002, '2B': 0.109, '3B': 0.005, SS: 0.076, LF: 0.221, CF: 0.332, RF: 0.242 }
+     },
+-    framing: [[1, -0.1493], [10, -0.1291], [20, -0.1067], [30, -0.0727], [40, -0.0351], [50, 0], [60, 0.035], [70, 0.0652], [81.25, 0.1094], [98.8, 0.1749]]
++    framing: [[1, -0.1493], [10, -0.1291], [20, -0.1067], [30, -0.0727], [40, -0.0351], [50, 0], [60, 0.035], [70, 0.0652], [81.25, 0.1094], [98.8, 0.1749]],
++    // Game Calling (R2.3k2b; owner's choice 273: priced at its measured worth, no floor): one catcher, read as rated (its hook is a
++    // straight line in the rating, B3.tune.PITCH.callW). 0.0089 runs a team-game per +10, the pitching side's gain, from paired
++    // replays (tools/lib/audit/r23k2b/worth.js: average teams, every catcher at 35 and 65, 4 seeds x 2,000 games; SE 0.0071).
++    gameCalling: [[1, -0.0436], [50, 0], [99, 0.0436]]
+   };
+ 
+   const SEASON = {
+@@ -300,7 +304,8 @@
+       for (const k of FLD) out[k] = T.pos[k][pos] * at(T.fld[k], e[k]);
+       out.speed += T.pos.speed[pos] * at(T.fld.speed, e.speed);
+       if (pos === 'C') out.framing = at(T.framing, e.framing);
+-      // Game Calling (R2.3k2a) is inert and priced at 0 here: R2.3k2 gives it a part at its worth.
++      // Game Calling (R2.3k2b): as rated (outside the curve and the cap, B3.ratings.CALL), 50 without one stored.
++      if (pos === 'C') out.gameCalling = at(T.gameCalling, p.ratings && p.ratings.gameCalling !== undefined ? p.ratings.gameCalling : B3.ratings.AVG);
+     }
+     return out;
+   }
 diff --git a/js/core/pitch.js b/js/core/pitch.js
 index 380cc40..269252b 100644
 --- a/js/core/pitch.js
@@ -370,8 +397,28 @@ index 586cfa6..fbd785d 100644
      AVG: AVG, MIN: MIN, MAX: MAX,
      inputs: inputs,
      hooks: hooks,
+diff --git a/js/core/reference.js b/js/core/reference.js
+index 70ff49d..ab323d1 100644
+--- a/js/core/reference.js
++++ b/js/core/reference.js
+@@ -90,11 +90,11 @@
+   rating('framing', 'Framing', 'A catcher\'s knack for getting borderline pitches called strikes.',
+     'Framing is the catcher\'s skill at presenting borderline pitches so they are called strikes. Only catchers have it, and it counts in their WAR as framing runs.',
+     null, [], ['stats/framing-runs']);
+-  // R2.3k2a (owner's choice, Dec 18: Game Calling is its own shown catcher rating, unmeasured, at the floor). The words are the
+-  // architect's (Claude's default); the last sentence, while the rating is inert, is this packet's (Claude's default). R2.3k3: the link to Craftiness's
+-  // entry went with Craftiness (owner's choice, Dec 18).
++  // R2.3k2a (owner's choice, Dec 18: Game Calling is its own shown catcher rating). The first sentence is the architect's (Claude's
++  // default); R2.3k2b's words say what it does and how much (0.0089 runs a team-game per +10, x about 155 games; Claude's default).
++  // R2.3k3: the link to Craftiness's entry went with Craftiness (owner's choice, Dec 18).
+   rating('gamecalling', 'Game Calling', 'A catcher\'s knack for calling a game: which pitch comes next.',
+-    'Game Calling is a catcher\'s knack for calling a game: which pitch comes next. It helps a pitcher with less feel for sequencing most. It is not measured against MLB: public data has no good measure of it, so it counts for a small, fixed amount. Only catchers have it. For now Game Calling is kept and shown but does not change how a game plays; the next step of the ratings overhaul gives it its work.',
++    'Game Calling is a catcher\'s knack for calling a game: which pitch comes next. A good caller asks for pitches that start on the same path as the one before, so the batter can\'t tell them apart early and chases more; it helps most with a pitcher whose pitches seldom line up on their own. Only catchers have it. Its effect is small: 10 points are worth about 1.4 runs over a season.',
+     null, ['ratings/framing'], []);
+   rating('velocity', 'Velocity', 'Fastball speed: late swings, weak contact and strikeouts.',
+     'Velocity is fastball speed in real miles per hour. It attacks the hitter\'s timing: more late swings, weaker and opposite-field contact, and strikeouts as real velocity gives them.',
 diff --git a/js/core/tune.js b/js/core/tune.js
-index 660d3d9..d90a57d 100644
+index 660d3d9..2f9c67e 100644
 --- a/js/core/tune.js
 +++ b/js/core/tune.js
 @@ -118,7 +118,8 @@
@@ -384,7 +431,7 @@ index 660d3d9..d90a57d 100644
    };
    // Position values: [react s, arm mph, catch-to-throw s]. Shortstops and center fielders start quickest. Arms (Session 20):
    // Savant's 2024-2026 medians where step 1.4's were more than 1 mph off (1B 74.7, SS 83.5, LF 86.6); the catcher stays at 80
-@@ -413,7 +414,27 @@
+@@ -413,7 +414,33 @@
      // to a hitter's own spread):
      moveHide: 2.5,     // the share of pitches a hitter doesn't pick up: x (1 + moveHide x (move - 1)), at least 0 (a better
                         // pitch is harder to read; at Mastery 99, move 1.46, he misses reading 2.15x as many)
@@ -398,21 +445,60 @@ index 660d3d9..d90a57d 100644
 +    // previous pitch in the PA), weighted by the chase chance, fitted once with the levers so the league's chase is unchanged. Each
 +    // lever is fitted to one MLB number (charter 5.7; cache v2 2024, k1's measure by type x count x attack zone): tunnelHit to the
 +    // matched pitches' chase residual (+4.27 points), tunnelMiss to the unmatched pitches' (-4.23). 0 / 0 / 1: off (no draw).
++    // Fitted on league seed 1 (R2.3k2b, state.md 330): tunnelHit sits at its floor, 0 (the centred penalty alone lifts the matched
++    // pitches' residual to about +5.0 to +5.7 against MLB's +4.27; the fit asked for less than 0, a tunnel that cuts chase, against
++    // H3); tunnelMiss 0.42 (-4.2 to -4.4 against -4.23); tunnelNorm 0.915 (its realized value at that point: 0.912-0.914).
 +    tunnelHit: 0,
-+    tunnelMiss: 0,
-+    tunnelNorm: 1,
++    tunnelMiss: 0.42,
++    tunnelNorm: 0.915,
 +    tunnelCut: [5.2 / 12, 8.75 / 12],
 +    // Game Calling (R2.3k2b, 6.3 item 3k (ii); owner's choices 273, 274): the CPU's pitch choice takes a plan (type and target) whose
 +    // planned early path matches the previous pitch's x exp(callW x gcZ x lift x match) as often (gcZ the catcher's Game Calling z,
 +    // fld.call; lift 1 for a pitcher whose arsenal's expected matched-choice rate (B3.pitch arsenalMatch) is under callLeague, else
 +    // 0.5), by rejection over at most callTries plans. callW is fitted so the catchers' choice-excess spread is MLB's (k1: 0.80
 +    // points). callLeague: the mean of arsenalMatch over a generated league's pitchers (league seed 1), measured once. 0: off.
-+    callW: 0,
++    // Fitted on league seed 1 (state.md 330; tools/lib/audit/r23k2b/callsd.js): 0.45 / 0.66 / 0.72 give 0.51 / 0.81 / 0.88 points.
++    // callLeague: league seed 1's 390 starters and relievers, mean 0.0303 (median 0: most arsenals have no type pair that matches
++    // when aimed at the same spot).
++    callW: 0.66,
 +    callLeague: 0.0303,
 +    callTries: 20
    };
  
    // Movement from spin (R2.1c, docs/overhaul/phase2-r21.md section 2; Claude's defaults where not said). Each pitch's induced
+diff --git a/tools/tests/anchor.test.js b/tools/tests/anchor.test.js
+index 23f78a7..54e63bb 100644
+--- a/tools/tests/anchor.test.js
++++ b/tools/tests/anchor.test.js
+@@ -72,7 +72,12 @@ module.exports = function (t) {
+       }
+       const r = player.ratings || {};
+       if (!q.pitches && !(r.speed > 60 && r.baserunning > 60)) {
+-        for (const side of ['fld', 'run']) { const d = diff(inp[side], old.inputs[side], player.id + ' ' + side); assert.ok(!d, d); }
++        // R2.3k2b: fld.call (Game Calling's z) is newer than the 60-anchored code; no fixture player carries Game Calling, so it is
++        // checked to be 0 and the rest compared as before.
++        const fld = Object.assign({}, inp.fld);
++        assert.strictEqual(fld.call, (q.ratings && q.ratings.gameCalling !== undefined ? (q.ratings.gameCalling - 50) / 12.2 : 0), player.id + ' fld.call');
++        delete fld.call;
++        for (const side of ['fld', 'run']) { const d = diff(side === 'fld' ? fld : inp[side], old.inputs[side], player.id + ' ' + side); assert.ok(!d, d); }
+         hit++;
+       }
+     }
+diff --git a/tools/tests/overall.test.js b/tools/tests/overall.test.js
+index 48998ca..a4e3c98 100644
+--- a/tools/tests/overall.test.js
++++ b/tools/tests/overall.test.js
+@@ -67,7 +67,9 @@ module.exports = function (t) {
+     assert.strictEqual(gain('DH', 'arm'), 0);
+     assert.ok(gain('C', 'framing') > 0);
+     assert.strictEqual(gain('SS', 'framing'), 0);
+-    assert.strictEqual(gain('C', 'gameCalling'), 0, 'Game Calling is inert and unpriced until R2.3k2');
++    // R2.3k2b: Game Calling is priced at its measured worth, for a catcher only (owner's choice 273).
++    assert.ok(gain('C', 'gameCalling') > 0, 'Game Calling pays a catcher');
++    assert.strictEqual(gain('SS', 'gameCalling'), 0, 'and no one else');
+     assert.ok(gain('DH', 'speed') > 0 && gain('CF', 'speed') > gain('DH', 'speed'), 'Speed runs everywhere, fields too in center');
+     // Stamina counts for a starter, not for a reliever.
+     assert.ok(runs(pitcher('SP', { stamina: 70 })) > runs(pitcher('SP', { stamina: 50 })));
 diff --git a/tools/tests/ratings.test.js b/tools/tests/ratings.test.js
 index e8f04dd..22c032e 100644
 --- a/tools/tests/ratings.test.js
