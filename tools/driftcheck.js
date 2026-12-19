@@ -31,7 +31,11 @@
 //   run; seeds 1, 2 and 3 for a base), node tools/seasontest.js --seed=S --json=F (seeds 1-3; twice each for a base).
 // --named-file: the row ids one a line, or every `backticked` id in the file. --partial: compare only what the run holds.
 // --skip-time: a season's time on another machine than the base's is not counted (it is still printed).
-// The latest base: tools/lib/audit/drift/base-r23.json (R2.3x's runs; re-pinned in R2.3c1 step 0 with the band 7x the range
+// The latest base: tools/lib/audit/drift/base-r24.json (R2.3x2, state.md 379: the head 709832db, r6 + j3b3, on seeds 58-63; ladders
+// on all six seeds, reference seed 58, band 4.7 x the range (the 7 x of three seeds, scaled to six); the league line the mean of
+// run seeds 58, 59, 60, band 3.5 x SD x sqrt(2/3); the ledger one season a seed, the pooled ledger of 58-60 compared. A packet on
+// this head runs the same seeds, or reuses tools/lib/audit/drift/kit-709832db/ as its before; its README says how).
+// The one before it: tools/lib/audit/drift/base-r23.json (kept as history; R2.3x's runs; re-pinned in R2.3c1 step 0 with the band 7x the range
 // and a 4% floor, on claude/optimistic-rubin-5osy34 at c266f72; its league line re-based in R2.3c2 step 0 on seasontest seeds
 // 1-9, band 3.5x the SD, the mean of seeds 1-3 compared, at 65c2d58); the architect re-pins it after each merged packet.
 // A packet still runs seasontest seeds 1-3 only; the base's seeds 4-9 feed the SD. Re-pin the league line with
