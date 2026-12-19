@@ -178,6 +178,8 @@
         const d = (B3.data.OUTFIELD.indexOf(pos) >= 0 ? F.shade.outfield : F.shade.infield) * pull;
         let r = len(at[0], at[1]);
         const a = Math.atan2(at[0], at[1]) / D2R + d;
+        // R2.3j3b2 (the architect's named lever, phase2-r23.md 6.3 item 1l): the outfielders BALL.ofDeep ft deeper along their own angles.
+        if (B3.data.OUTFIELD.indexOf(pos) >= 0 && T().BALL.ofDeep) r += T().BALL.ofDeep;
         // With a runner on second, outfielders play a little shallower to cut down the run at home (Session 7).
         if (B3.data.OUTFIELD.indexOf(pos) >= 0 && g.bases[1]) r -= T().BALL.ofIn;
         // In a park, outfielders play a share of the fence's difference from the standard park's deeper or shallower
@@ -911,7 +913,9 @@
       const nb = bTo + 1;
       if (nb >= aheadEnd && nb < 4) break;
       const margin = tBall(nb, true) + B.tag - bAt(nb);
-      if (margin > B.dare * 0.5 && margin + g.rng.normal(0, bt.run.judge) > B.dare) bTo = nb; else break;
+      // R2.3j3b3 (6.3 item 1q): the stretch to third has its own margin, RUN.dareBat3 (j3t's scratch dareBat3 made a real key).
+      const dB = nb === 3 && T().RUN.dareBat3 !== undefined ? T().RUN.dareBat3 : B.dare;
+      if (margin > dB * 0.5 && margin + g.rng.normal(0, bt.run.judge) > dB) bTo = nb; else break;
     }
     // The throw: to the runner with the closest play, if there is one.
     let target = null;

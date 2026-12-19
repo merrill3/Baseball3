@@ -1,0 +1,23 @@
+                              2024    2025    2026   pooled
+runs a team-game             0.000   0.000   0.000    0.000
+HR                           1.122   1.163   1.148    1.144
+doubles                      1.600   1.594   1.542    1.579
+triples                      0.143   0.129   0.138    0.137
+mean LA                      13.00   13.09   13.42    13.17
+K %                          22.54   22.18   22.10    22.27
+GIDP                         0.663   0.640   0.646    0.650
+pop-ups                      2.611   2.636   2.724    2.657
+95+ fly balls                2.384   2.556   2.415    2.452
+opposite FB HR %              4.86    5.43    5.31     5.20
+opposite FB 100+ %            7.50    8.76    7.63     7.96
+95+ FB pull %                 36.9    36.8    38.6     37.4
+whiff FF                      21.9    21.6    21.8     21.8
+whiff SI                      13.5    13.8    13.5     13.6
+whiff FC                      23.4    22.3    22.7     22.8
+whiff SL                      33.0    32.5    32.5     32.7
+whiff CU                      31.5    32.0    31.2     31.6
+whiff CH                      30.8    30.9    31.3     31.0
+whiff FS                      34.2    34.6    34.4     34.4
+hitter-seasons 827 (low tercile 266): in-play slope -0.10, whole 1.94, low in-play 0.13
+low tercile bloops hit: 2024 0.668, 2025 0.673, 2026 0.666, all 0.669
+low tercile weak FB hit: 2024 0.327, 2025 0.327, 2026 0.316, all 0.323
