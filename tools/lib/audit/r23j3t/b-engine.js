@@ -17,6 +17,11 @@
 //   arrival at third (bA3: box + the run + two turns) and second (bA2), the margin at third (tB3 + tag - bA3), whether a wall was
 //   touched, the ball's landing and stopping distance, and the result base (bTo). The batter's rule: he goes to the next base when
 //   margin > BALL.dare / 2 and margin + N(0, his judge) > BALL.dare.
+//   AMENDMENT 1 (made after the first b run showed it; the first run's numbers are kept in out/b-unclamped.txt): the plain spray
+//   formula gives angles past 45 degrees for real fair balls near the lines (Statcast's coordinates are approximate), and the engine
+//   calls those foul: replay.js's field() drops them (5.7 % of balls, 43 % of 2025's real air triples hit past 30 degrees to
+//   right). The balls here are all fair in MLB, so the spray is clamped to +-44.5 degrees (Claude's default); the foul replays that
+//   remain are counted.
 //   Output: a JSON of per-ball arrays (same order in every tree: the cache's own order), summarised by b-compare.js.
 'use strict';
 const fs = require('fs');
@@ -51,7 +56,8 @@ const L = require('./lib');
     const bt = g.teams[g.half];
     const spd = sprint.get(b.year + '|' + b.batter);
     bt.inp[idOf[side]].run.speed = spd !== undefined ? spd : B3.tune.RUN.speed;
-    const contact = { ev: b.ev, la: b.la, sp: b.sp, pull: side === 'L' ? b.sp : -b.sp, spinZ: 0, airZ: 0 };
+    const sp = Math.max(-44.5, Math.min(44.5, b.sp));
+    const contact = { ev: b.ev, la: b.la, sp: sp, pull: side === 'L' ? sp : -sp, spinZ: 0, airZ: 0 };
     let dg = null;
     for (let k = 0; k < reps; k++) {
       g.bases = [null, null, null]; g.outs = 0;
