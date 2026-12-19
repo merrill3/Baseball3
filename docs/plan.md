@@ -1,4 +1,4 @@
-**Docs version: 323** (2026-12-19): the hand-off (`state.md` 352); Stopped at: paused until next week; k2 closed (351). Earlier notes: `docs/archive/docs-versions.md`.
+**Docs version: 324** (2026-12-19): r2 + r3 + r5 + r6 shipped (`state.md` 337, 356); DESIGN.md sections 1 and 7 (errors, wild pitches, passed balls, balks, CI, steal throws; the earned-run rule). Earlier notes: `docs/archive/docs-versions.md`.
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan
