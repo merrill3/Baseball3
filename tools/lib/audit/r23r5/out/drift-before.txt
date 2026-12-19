@@ -1,0 +1,11 @@
+Drift check against the base (R2.3g's review (state.md 227): claude/optimistic-rubin-5osy34 at faa0f6b (engine as R2.3d2 + g's roster fix; checksum 893d326b); ladders seeds 1-3, the league line seeds 1-9; season times on the architect's container, one job at a time; the run ledger (R2.3i, state.md 243): runledger.js on one engine season a seed, seeds 1-9, against audit-cache-v2 (2024-2026), the base value the pooled seeds 1-3 ledger, at 223b557 (engine as faa0f6b))
+  run ledger on seasons 1, 2, 3, 4, 5, 6, 7, 8, 9 (one a seed): band = 4 x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds 1, 2, 3 compared; a value the same on every season: max(4% of the base, 0.001); any part moving more than 0.05 runs a team-game is flagged unless named
+  NOT COMPARED: bat ladder ran on seed 10, the base compares seed 1
+  NOT COMPARED: pitch ladder ran on seed 10, the base compares seed 1
+  NOT COMPARED: season seed 1 not in the run
+  NOT COMPARED: season seed 2 not in the run
+  NOT COMPARED: season seed 3 not in the run
+
+0 value(s) moved past their noise band.
+
+no unnamed drift

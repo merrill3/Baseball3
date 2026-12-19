@@ -19,6 +19,6 @@ One row per packet. **Cause classes:** pass; **real miss** (the engine can't do 
 | k4m | 320 | measure | branch 1 | measure | MLB's type gaps shrink 46–48 % when behind | — | — | yes, closer (right) |
 | k4f | 326 | ship | stopped at its stop | known limit | the zone model can't reach MLB's behind zone % with MLB's spreads; k4 closed | R2 | — | — |
 | j3t | 324 | measure | running | | | | | runners not trying for third |
-| r5 | 321 | ship | running | | | | earned share likely still above its cap | — |
+| r5 | 321 | ship | nothing shipped | spec error (the answer key's reading) + noise | the earned-run rule fixed and tested; the key's primary reading on the batter's-error play is against 9.16's text | R1 (a second reader on the key) | earned share likely still above its cap (right) | — |
 | b1 | 327 | measure | running | | | | | — |
 | k2 (2nd) | 330 | ship | running | | | | chase gradients land; GC 0.01–0.02 / +10; risk K/BB drift | — |

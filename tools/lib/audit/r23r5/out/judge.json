@@ -1,0 +1,346 @@
+{
+ "seeds": [
+  10,
+  11,
+  12
+ ],
+ "factor": 1.15,
+ "parts": [
+  {
+   "id": "wp_tg",
+   "name": "WP a team-game",
+   "by_seed": [
+    0.2923,
+    0.3027,
+    0.2821
+   ],
+   "band": [
+    0.2663,
+    0.3238
+   ],
+   "pass": true,
+   "before": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "pb_tg",
+   "name": "PB a team-game",
+   "by_seed": [
+    0.0529,
+    0.0526,
+    0.0467
+   ],
+   "band": [
+    0.027,
+    0.073
+   ],
+   "pass": true,
+   "before": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bkpoe_tg",
+   "name": "balks + pickoff errors",
+   "by_seed": [
+    0.0681,
+    0.0738,
+    0.0679
+   ],
+   "band": [
+    0.047,
+    0.093
+   ],
+   "pass": true,
+   "before": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "roe_tg",
+   "name": "ROE",
+   "by_seed": [
+    0.2131,
+    0.217,
+    0.2218
+   ],
+   "band": [
+    0.197,
+    0.243
+   ],
+   "pass": true,
+   "before": [
+    0.494,
+    0.4831,
+    0.486
+   ]
+  },
+  {
+   "id": "adv_tg",
+   "name": "advance-only errors",
+   "by_seed": [
+    0.1456,
+    0.1517,
+    0.1603
+   ],
+   "band": [
+    0.104,
+    0.196
+   ],
+   "pass": true,
+   "before": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "errors_tg",
+   "name": "total errors",
+   "by_seed": [
+    0.3912,
+    0.4051,
+    0.4142
+   ],
+   "band": [
+    0.4063,
+    0.4637
+   ],
+   "pass": false,
+   "before": [
+    0.494,
+    0.4831,
+    0.486
+   ]
+  },
+  {
+   "id": "earned_share",
+   "name": "earned share",
+   "by_seed": [
+    0.9298,
+    0.9264,
+    0.9319
+   ],
+   "band": [
+    0.9035,
+    0.9265
+   ],
+   "pass": false,
+   "before": [
+    0.915,
+    0.9102,
+    0.9125
+   ]
+  },
+  {
+   "id": "runs_tg",
+   "name": "runs a team-game",
+   "by_seed": [
+    4.4494,
+    4.5275,
+    4.458
+   ],
+   "band": [
+    4.2775,
+    4.6225
+   ],
+   "pass": true,
+   "before": [
+    4.4389,
+    4.5292,
+    4.4399
+   ]
+  }
+ ],
+ "hr": {
+  "after": [
+   1.1853,
+   1.2172,
+   1.2381
+  ],
+  "before": [
+   1.1805,
+   1.1935,
+   1.2075
+  ],
+  "after_mean": 1.2135333333333334,
+  "before_mean": 1.1938333333333333,
+  "band": 0.10344123909180813,
+  "move": 0.01970000000000005,
+  "pass": true
+ },
+ "ledger": {
+  "bar": 0.0575,
+  "misses": [],
+  "fb_hr": [
+   {
+    "id": "class.FB_HR.rate",
+    "before": -0.18705750999315912,
+    "after": -0.15870726224432127,
+    "move": 0.028350247748837848,
+    "band": 0.1195265683925832,
+    "pass": true
+   },
+   {
+    "id": "class.FB_HR.context",
+    "before": 0.023189723341453423,
+    "after": 0.0007242148588845156,
+    "move": -0.022465508482568907,
+    "band": 0.02327878888353998,
+    "pass": true
+   },
+   {
+    "id": "class.FB_HR.advance",
+    "before": 0.000008407672288127956,
+    "after": -0.0000037821699626779144,
+    "move": -0.000012189842250805871,
+    "band": 0.0016726631824258795,
+    "pass": true
+   }
+  ],
+  "largest": [
+   {
+    "id": "total.adv",
+    "move": 0.1302,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "total.rate",
+    "move": -0.1149,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "roll.GB.rate",
+    "move": -0.1003,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "class.GB_E.rate",
+    "move": -0.0925,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "group.soft grounders (<90 mph, <10 deg).conversion",
+    "move": -0.0674,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "roll.GB.advance",
+    "move": 0.0498,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "group.hard grounders (90+, <10).conversion",
+    "move": -0.0438,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "class.GB_DP.rate",
+    "move": 0.0419,
+    "exempt": false,
+    "drift": false
+   },
+   {
+    "id": "total.ctx",
+    "move": -0.0344,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "roll.LD.advance",
+    "move": 0.0323,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "group.fly balls 25-50 deg, 95+ mph.conversion",
+    "move": -0.0306,
+    "exempt": true,
+    "drift": false
+   },
+   {
+    "id": "class.GB_out.rate",
+    "move": -0.0305,
+    "exempt": false,
+    "drift": false
+   },
+   {
+    "id": "class.K.context",
+    "move": 0.0291,
+    "exempt": false,
+    "drift": false
+   },
+   {
+    "id": "roll.strikeouts.context",
+    "move": 0.0291,
+    "exempt": true,
+    "drift": false
+   }
+  ],
+  "pass": true
+ },
+ "key": [
+  {
+   "seed": 10,
+   "runs": 21633,
+   "disagree": 22,
+   "pct": 0.102,
+   "pass": true,
+   "one_pitcher_pct": 0.031,
+   "disputed": 20,
+   "rest": 2,
+   "rest_pct": 0.009,
+   "by_kind": {
+    "key unearned (after3), engine earned: the walk-off play": 5,
+    "key unearned (after3), engine earned: more than one pitcher": 15,
+    "key earned, engine unearned: a runner outside R": 2
+   }
+  },
+  {
+   "seed": 11,
+   "runs": 22031,
+   "disagree": 32,
+   "pct": 0.145,
+   "pass": true,
+   "one_pitcher_pct": 0.03,
+   "disputed": 31,
+   "rest": 1,
+   "rest_pct": 0.005,
+   "by_kind": {
+    "key unearned (after3), engine earned: more than one pitcher": 26,
+    "key earned, engine unearned: a runner outside R": 1,
+    "key unearned (after3), engine earned: the walk-off play": 5
+   }
+  },
+  {
+   "seed": 12,
+   "runs": 21666,
+   "disagree": 28,
+   "pct": 0.129,
+   "pass": true,
+   "one_pitcher_pct": 0.023,
+   "disputed": 28,
+   "rest": 0,
+   "rest_pct": 0,
+   "by_kind": {
+    "key unearned (after3), engine earned: more than one pitcher": 25,
+    "key unearned (after3), engine earned: the walk-off play": 3
+   }
+  }
+ ],
+ "verdict": "misses: total errors, earned share"
+}
