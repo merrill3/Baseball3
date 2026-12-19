@@ -1,0 +1,39 @@
+diff --git a/js/core/ball.js b/js/core/ball.js
+index 0364922..285c659 100644
+--- a/js/core/ball.js
++++ b/js/core/ball.js
+@@ -138,7 +138,8 @@
+     }
+     if (fair && !hr) {
+       // Rolling: speed falls at rollDecel until it stops (or reaches the wall and dies there).
+-      const a = B.rollDecel, v0 = Math.abs(vr), sign = vr < 0 ? -1 : 1;
++      // R2.3j3t (scratch only, never in js/): rollDecelOF, the roll's deceleration for a ball that rolls 150+ ft from home.
++      const a = B.rollDecelOF !== undefined && r >= B.grassFrom ? B.rollDecelOF : B.rollDecel, v0 = Math.abs(vr), sign = vr < 0 ? -1 : 1;
+       const tStop = v0 / a, r0 = r, t0 = t;
+       const at = (tt) => r0 + sign * (v0 * tt - a * tt * tt / 2);
+       let end = tStop, rEnd = at(tStop);
+@@ -893,7 +894,9 @@
+       const nb = bTo + 1;
+       if (nb >= aheadEnd && nb < 4) break;
+       const margin = tBall(nb, true) + B.tag - bAt(nb);
+-      if (margin > B.dare * 0.5 && margin + g.rng.normal(0, bt.run.judge) > B.dare) bTo = nb; else break;
++      // R2.3j3t (scratch only): dareBat, the batter-runner's own stretch margin (B.dare when absent).
++      const dB = B.dareBat !== undefined ? B.dareBat : B.dare;
++      if (margin > dB * 0.5 && margin + g.rng.normal(0, bt.run.judge) > dB) bTo = nb; else break;
+     }
+     // The throw: to the runner with the closest play, if there is one.
+     let target = null;
+@@ -939,6 +942,13 @@
+       runsCount = plans.every((pl, j) => !pl || j === outIdx || pl.to !== 4 || pl.at(4) < outT);
+     }
+     runTrack(S, bt, bt.box, bAt, bTo, null);
++    // R2.3j3t (scratch only): a read-only hook on the batter-runner's stretch (draws nothing).
++    if (B3.ballDbg) {
++      B3.ballDbg({ pos: fd.pos, tp: tp, landT: landT, landR: path.land ? path.land.r : null, wallT: path.wall ? path.wall.t : null,
++        stopR: path.stop ? path.stop.r : null, rP: dist(pp, base(0)), charged: !!charged, ready: ready, xfer: fd.xfer, arm: fd.arm,
++        d3: dist(pp, base(3)), d2: dist(pp, base(2)), tB2: tBall(2, true), tB3: tBall(3, true), cv3: cover(D, 3, [fd.pos]).t,
++        bA2: bAt(2), bA3: bAt(3), box: bt.box, speed: bt.run.speed, judge: bt.run.judge, bTo: bTo, aheadEnd: aheadEnd, inAir: !!inAir });
++    }
+     const code = ['', '1B', '2B', '3B', 'HR'][bTo];
+     const extra = {};
+     if (runsCount !== undefined) extra.runsCount = runsCount;
