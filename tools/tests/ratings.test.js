@@ -53,7 +53,10 @@ const CONTRACT = {
   zoneIntent:     { kind: 'tendency', of: 'pitcher', group: 'hidden', live: 'R2.3m', hooks: { 'pit.aim': 1 } }
 };
 const RETIRED = ['timing', 'recognition', 'deception', 'aim', 'grade'];
-const NEUTRAL_PIT = { deception: 1, soft: 0.89 }; // the engine's pinned hooks until R2.3 (soft: R2.0b's default 0.95, R2.1c's 0.93, R2.1d's 0.91, R2.2d2's 0.89; aim: Zone Intent's from R2.3m)
+const NEUTRAL_PIT = { soft: 0.89 }; // the engine's pinned hooks until R2.3 (soft: R2.0b's default 0.95, R2.1c's 0.93, R2.1d's 0.91, R2.2d2's 0.89; aim: Zone Intent's from R2.3m)
+// R2.3j3s (state.md 360, "Tests changed"): pit.deception (pinned at 1 until R2.3) is deleted with Gate 1's read per pitch (R2.3j3a's
+// point G, shipped with j3b3): it is pinned absent now (was pinned at 1).
+const DELETED_PIT = ['deception'];
 const LIVE_NOW = (k) => ['R2.0b', 'R2.1b', 'R2.1c', 'R2.3m'].indexOf(CONTRACT[k].live) >= 0;
 // R2.1b: a pitcher's spot on the rubber comes from his id (B3.ratings, rubberZ), so pit.relX differs between players with the same
 // ratings; the placeholder comparisons below leave it out (the contract test steps one player's keys, so it checks relX there).
@@ -254,6 +257,7 @@ module.exports = function (t) {
         for (const ty of p.pitches) assert.ok('mastery' in p.arsenal[ty], p.id + ' ' + ty + ' mastery');
         const hk = B3.ratings.inputs(p).pit;
         for (const h in NEUTRAL_PIT) assert.strictEqual(hk[h], NEUTRAL_PIT[h], p.id + ' pit.' + h);
+        for (const h of DELETED_PIT) assert.strictEqual(hk[h], undefined, p.id + ' pit.' + h + ' deleted');
       } else nH++;
     }
     assert.ok(nP > 40 && nH > 60, 'enough players: ' + nP + ' pitchers, ' + nH + ' others');
@@ -261,6 +265,7 @@ module.exports = function (t) {
     for (const v of [1, 30, 50, 70, 99]) {
       const hk = B3.ratings.inputs(pitcher({ velocity: v, command: v, stamina: v, spin: v, extension: v }, { tendencies: { armSlot: v, zoneIntent: v } })).pit;
       for (const h in NEUTRAL_PIT) assert.strictEqual(hk[h], NEUTRAL_PIT[h], 'pit.' + h + ' at ' + v);
+      for (const h of DELETED_PIT) assert.strictEqual(hk[h], undefined, 'pit.' + h + ' deleted at ' + v);
     }
   });
 
