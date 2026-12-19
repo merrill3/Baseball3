@@ -177,9 +177,38 @@ module.exports = function (t) {
     const errors = (h) => rate(plays(setup({ fld: { all: { hands: h } } }), list), (x) => x.p.code === 'E');
     const sure = errors(0.4), avg = errors(1), stone = errors(2.5);
     assert.ok(sure < avg * 0.6 && stone > avg * 1.8, 'errors scale with Hands: ' + [sure, avg, stone].map((x) => x.toFixed(4)).join(', '));
-    near(avg * 100, 2, 0.7, 'about 2% of fair balls in play are errors (about 1.3% of plate appearances)');
+    // R2.3r2 (state.md 300, Tests changed): reaching on an error cut by name (grounders and throws x0.48, flies x0.25), so
+    // about 0.95% of fair balls in play, with the old bar's share of slack (0.7 of 2 -> 0.33 of 0.95). Was 2 +- 0.7.
+    near(avg * 100, 0.95, 0.33, 'about 0.95% of fair balls in play are reached on errors (r1, state.md 290: MLB 0.21-0.23 a team-game)');
     const dp = (rel) => rate(plays(setup({ fld: { all: { release: rel } }, bases: ['AWY-SS', null, null] }), grounders()), (x) => x.p.code === 'DP');
     more(dp(0.15), dp(0), 0.02, 'double plays with a quick release');
+  });
+
+  t.test('R2.3r2: an outfielder\'s error on a hit moves the batter and every runner one base more; the hit stays a hit', () => {
+    const list = fair();
+    const on = (B3) => { B3.tune.ERR.adv = 1; };
+    const off = plays(setup({ tune: (B3) => { B3.tune.ERR.adv = 0; }, bases: ['AWY-SS', null, null] }), list);
+    const withErr = plays(setup({ tune: on, fld: { all: { hands: 1 } }, bases: ['AWY-SS', null, null] }), list);
+    let n = 0;
+    for (const x of withErr) {
+      if (!x.p.err || x.p.code === 'FC') continue; // a relay's error, below
+      n++;
+      assert.ok(['LF', 'CF', 'RF'].indexOf(x.p.err.pos) >= 0 && x.p.err.pos === x.p.fielder, 'only the outfielder who fielded the hit');
+      assert.ok(['1B', '2B', '3B'].indexOf(x.p.code) >= 0, 'the play keeps a hit code: ' + x.p.code);
+      const hb = ['', '1B', '2B', '3B'].indexOf(x.p.code);
+      assert.ok(x.p.batter === hb + 1, 'the batter one base past the hit: ' + x.p.code + ' to ' + x.p.batter);
+      assert.ok(x.p.err.adv.indexOf(0) >= 0 && (x.p.err.adv.indexOf(1) >= 0 || x.p.runners[0] === 4), 'the batter and the runner listed (unless the runner had already scored)');
+      assert.ok(x.p.runners[0] > x.p.batter || x.p.runners[0] === 4, 'no one passes the runner ahead');
+    }
+    assert.ok(n > 100, 'errors on outfield hits with ERR.adv at 1: ' + n);
+    assert.ok(off.every((x) => !x.p.err), 'no advance-only error without ERR.adv');
+    // The relay: with a runner on first, a ground-ball force with a relay throw that goes astray stands as a fielder's choice.
+    const rel = plays(setup({ tune: on, bases: ['AWY-SS', null, null] }), grounders()).filter((x) => x.p.err && INFIELD.indexOf(x.p.err.pos) >= 0);
+    assert.ok(rel.length > 20, 'relay errors: ' + rel.length);
+    for (const x of rel) {
+      assert.ok(x.p.code === 'FC' && INFIELD.indexOf(x.p.err.pos) >= 0, 'a relay error is an infielder\'s, on a fielder\'s choice: ' + x.p.code + ' ' + x.p.err.pos);
+      assert.ok(x.p.batter === 2, 'the batter takes second on the relay error');
+    }
   });
 
   t.test('Arm: more runners thrown out and fewer extra bases taken', () => {
