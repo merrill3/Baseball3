@@ -1,0 +1,273 @@
+{
+ "moves": [
+  {
+   "key": "league|league.seconds",
+   "src": "league",
+   "row": "league.seconds",
+   "field": "mean of seeds 1,2,3",
+   "base": 38.88933333333333,
+   "after": 135.10266666666666,
+   "move": 96.21333333333334,
+   "band": 1.5684403316907098,
+   "x": 61.34331755522991,
+   "named": false,
+   "machine": true
+  },
+  {
+   "key": "bat|R2.3b discipline.chase.ahead|p50",
+   "src": "bat",
+   "row": "R2.3b discipline.chase.ahead",
+   "field": "p50",
+   "base": 26.98,
+   "after": 27.41,
+   "move": 0.4299999999999997,
+   "band": 0.21000000000000796,
+   "x": 2.047619047618969,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b vision.whiff.m.high|p5",
+   "src": "bat",
+   "row": "R2.3b vision.whiff.m.high",
+   "field": "p5",
+   "base": 18.97,
+   "after": 19.51,
+   "move": 0.5400000000000027,
+   "band": 0.2800000000000189,
+   "x": 1.928571428571308,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b vision.chase.brk|p95",
+   "src": "bat",
+   "row": "R2.3b vision.chase.brk",
+   "field": "p95",
+   "base": 43.32,
+   "after": 42.25,
+   "move": -1.0700000000000003,
+   "band": 0.5599999999999881,
+   "x": 1.9107142857143269,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b discipline.take_value|p5",
+   "src": "bat",
+   "row": "R2.3b discipline.take_value",
+   "field": "p5",
+   "base": 1.36,
+   "after": 1.48,
+   "move": 0.11999999999999988,
+   "band": 0.07000000000000006,
+   "x": 1.714285714285711,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b vision.read.spread|p5",
+   "src": "bat",
+   "row": "R2.3b vision.read.spread",
+   "field": "p5",
+   "base": -0.68,
+   "after": -1.19,
+   "move": -0.5099999999999999,
+   "band": 0.34999999999999953,
+   "x": 1.4571428571428588,
+   "named": false
+  },
+  {
+   "key": "pitch|R21f.eff.CU|p5",
+   "src": "pitch",
+   "row": "R21f.eff.CU",
+   "field": "p5",
+   "base": 42.3,
+   "after": 39.62,
+   "move": -2.6799999999999997,
+   "band": 1.8900000000000219,
+   "x": 1.4179894179894015,
+   "named": false
+  },
+  {
+   "key": "pitch|L1.movement.haa_CU|p5",
+   "src": "pitch",
+   "row": "L1.movement.haa_CU",
+   "field": "p5",
+   "base": 1.88,
+   "after": 1.61,
+   "move": -0.2699999999999998,
+   "band": 0.2100000000000002,
+   "x": 1.2857142857142836,
+   "named": false
+  },
+  {
+   "key": "bat|R2.3b discipline.chase.same|p95",
+   "src": "bat",
+   "row": "R2.3b discipline.chase.same",
+   "field": "p95",
+   "base": 41.37,
+   "after": 40.11,
+   "move": -1.259999999999998,
+   "band": 0.980000000000004,
+   "x": 1.2857142857142785,
+   "named": false
+  },
+  {
+   "key": "bat|B1.json sweet|width",
+   "src": "bat",
+   "row": "B1.json sweet",
+   "field": "width",
+   "base": 1.23,
+   "after": 1.31,
+   "move": 0.08000000000000007,
+   "band": 0.07000000000000006,
+   "x": 1.1428571428571428,
+   "named": false
+  }
+ ],
+ "missing": [],
+ "shape": [],
+ "fresh": [],
+ "flips": [
+  {
+   "row": "bat|B1.json gb",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "bat|G-SQ residual",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "bat|G-SQ worth",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "bat|L1.raw_power.speedCost.la_sd",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "bat|L1.raw_power.speedCost.whiff (links off)",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "bat|L1.raw_power.speedCost.zone_contact (links off)",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "bat|L1.raw_power.speedCost.la_sd (links off)",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|L1.movement.hb_SI",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|X3 FF_popup_gap",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|X3 SI_whiff_gap",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.eff_link.CU_v",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.eff_link.CU_h",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.eff_link.FS_v",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.eff_link.FS_h",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.halves.CU",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.all",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.FF",
+   "before": "pass",
+   "after": "miss",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.SL",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  },
+  {
+   "row": "pitch|R21f.hanger.FS",
+   "before": "miss",
+   "after": "pass",
+   "named": false
+  }
+ ],
+ "skipped": [],
+ "counts": {
+  "bat": {
+   "before": {
+    "pass": 71,
+    "miss": 31,
+    "nb": 5
+   },
+   "after": {
+    "pass": 72,
+    "miss": 30,
+    "nb": 5
+   }
+  },
+  "pitch": {
+   "before": {
+    "pass": 107,
+    "miss": 27,
+    "nb": 8
+   },
+   "after": {
+    "pass": 109,
+    "miss": 25,
+    "nb": 8
+   }
+  }
+ },
+ "unnamed": 9,
+ "ok": false
+}

@@ -1,0 +1,38 @@
+{
+ "seed": "1",
+ "levels": [
+  {
+   "level": 26,
+   "n": 547300,
+   "matched_pct": 9.125,
+   "shuffled_pct": 10.61,
+   "excess_pts": -1.482
+  },
+  {
+   "level": 50,
+   "n": 546400,
+   "matched_pct": 10.69,
+   "shuffled_pct": 10.68,
+   "excess_pts": 0.01519
+  },
+  {
+   "level": 74,
+   "n": 546000,
+   "matched_pct": 13.23,
+   "shuffled_pct": 11.09,
+   "excess_pts": 2.143
+  }
+ ],
+ "slope_pts_per_z": 0.9213,
+ "catchers": 90,
+ "sdZ": 0.9568,
+ "sd": 0.8815,
+ "knobs": {
+  "callW": 0.72,
+  "callLeague": 0.0303,
+  "tunnelHit": 0,
+  "tunnelMiss": 0.431,
+  "tunnelNorm": 0.913
+ },
+ "runtime_s": 223
+}

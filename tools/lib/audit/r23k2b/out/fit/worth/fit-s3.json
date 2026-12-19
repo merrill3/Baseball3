@@ -1,0 +1,19 @@
+{
+ "games": 2000,
+ "seed": "3",
+ "delta": 15,
+ "knobs": {
+  "tunnelHit": 0,
+  "tunnelMiss": 0.42,
+  "tunnelNorm": 0.915,
+  "callW": 0.66,
+  "callLeague": 0.0303
+ },
+ "per10": -0.01349,
+ "se": 0.01423,
+ "n": 154401,
+ "dK_pts_per10": -0.02042,
+ "dBB_pts_per10": -0.04737,
+ "dChase_pts_per10": 0.03644,
+ "runtime_s": 159
+}

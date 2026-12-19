@@ -1,0 +1,49 @@
+diff --git a/js/core/manager.js b/js/core/manager.js
+index 481873c..e56664e 100644
+--- a/js/core/manager.js
++++ b/js/core/manager.js
+@@ -129,7 +129,8 @@
+     const f = g.teams[d.side], c = f.inp[f.byPos.C], gc = c && c.fld ? c.fld.call || 0 : 0;
+     if (!gc) return a;
+     const pi = f.inp[d.pitcher], lift = B3.pitch.arsenalMatch(pi, d.pitches) < K.callLeague ? 1 : 0.5;
+-    const cz = K.callW * gc * lift, top = Math.max(0, cz), w = B3.pitch.who(g), side = B3.rng.create('call:' + g.rng.save().join(','));
++    const cz = K.callW * gc * lift, top = Math.max(0, cz), w = B3.pitch.who(g), sv = g.rng.save(), side = B3.rng.restore([sv[0] ^ 0x9e3779b9, sv[1] ^ 0x85ebca6b, sv[2] ^ 0xc2b2ae35, sv[3] ^ 0x27d4eb2f].map((x) => x >>> 0));
++    for (let i = 0; i < 4; i++) side.uint32(); // mix: a side stream from the game's state with no string hash (R2.3k2b's speed fix)
+     let p = a;
+     for (let i = 1; i <= K.callTries; i++) {
+       const m = B3.pitch.matchOf(pv, p.type, B3.pitch.plannedPath(w, p));
+diff --git a/js/core/pitch.js b/js/core/pitch.js
+index 269252b..322030a 100644
+--- a/js/core/pitch.js
++++ b/js/core/pitch.js
+@@ -132,13 +132,24 @@
+   function tunnel(pitch) { return pitch.tun && tunnelOn() ? tunnelRaw(pitch) / (T().PITCH.tunnelNorm || 1) : 1; }
+   // A plan's PLANNED early path (R2.3k2b, Game Calling's choice): to the target (a.x, a.z) at his speed for the type with the type's
+   // norm break at his arm angle and extension (B3.tune.moveModel). null for a type with no model.
++  const planCache = new WeakMap(); // per pitcher's inputs: type -> [speed, ext, ivb, hb] (fixed for a pitcher)
+   function plannedPath(w, a) {
+-    const pit = w.p.pit, type = B3.data.PITCH[a.type];
+-    if (!type || !T().MOVE.model[a.type]) return null;
+-    const mirror = w.throws === 'L' ? -1 : 1, ext = pit.ext === undefined ? T().PIT.ext : pit.ext;
+-    const gap = pit.gaps ? pit.gaps[a.type] : undefined, speed = gap === undefined ? pit.velo * type.v : pit.velo - gap;
+-    const b = T().moveModel(a.type, speed, pit.armAngle, ext);
+-    return earlyPath(speed, ext, pit.relZ, -mirror * (pit.relX || 0), a.x, a.z, b[0], -mirror * b[1]);
++    const pit = w.p.pit;
++    let pc = planCache.get(pit); if (!pc) { pc = {}; planCache.set(pit, pc); }
++    let q = pc[a.type];
++    if (q === undefined) {
++      const type = B3.data.PITCH[a.type];
++      if (!type || !T().MOVE.model[a.type]) q = null;
++      else {
++        const ext = pit.ext === undefined ? T().PIT.ext : pit.ext, gap = pit.gaps ? pit.gaps[a.type] : undefined, speed = gap === undefined ? pit.velo * type.v : pit.velo - gap;
++        const b = T().moveModel(a.type, speed, pit.armAngle, ext);
++        q = [speed, ext, b[0], b[1]];
++      }
++      pc[a.type] = q;
++    }
++    if (!q) return null;
++    const mirror = w.throws === 'L' ? -1 : 1;
++    return earlyPath(q[0], q[1], pit.relZ, -mirror * (pit.relX || 0), a.x, a.z, q[2], -mirror * q[3]);
+   }
+   // A pitcher's arsenal's expected matched-choice rate (R2.3k2b, Game Calling's asymmetric form; the plan review, state.md 331): the
+   // chance that two pitches drawn by his usual shares (CPU.pitch.use x his movement's pull) are different types whose planned early

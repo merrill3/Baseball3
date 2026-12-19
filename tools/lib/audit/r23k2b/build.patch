@@ -1,0 +1,539 @@
+diff --git a/js/core/game.js b/js/core/game.js
+index 0ef800f..610c95d 100644
+--- a/js/core/game.js
++++ b/js/core/game.js
+@@ -313,6 +313,7 @@
+ 
+   function pitchDone(g, a, out) {
+     const f = fld(g), p = g.pitch;
++    if (p.ep) g.tun = { type: p.type, ep: p.ep }; // R2.3k2b: the PA's previous pitch, for the tunnel (B3.pitch prevPitch)
+     f.live[f.pitcher].pitches++;
+     g.halfPitches++;
+     const ev = { e: 'pitch', p: f.pitcher, b: batterId(g), t: p.type, v: p.speed, x: round2(p.x), z: round2(p.z), c: g.balls + '-' + g.strikes, r: out.r };
+diff --git a/js/core/manager.js b/js/core/manager.js
+index fd57e03..481873c 100644
+--- a/js/core/manager.js
++++ b/js/core/manager.js
+@@ -58,6 +58,101 @@
+ 
+   function fast(type) { return type === 'FF' || type === 'SI' || type === 'FC'; }
+ 
++  // One plan (type and target) as the CPU always chose it (R2.3k2b moved it out of cpu.pitch unchanged, but for r, the random
++  // stream: the game's, or Game Calling's side stream for its later plans).
++  function plan(d, g, r) {
++    const P = C().pitch, Z = B3.data.ZONE;
++    const pit = g.teams[d.side].inp[d.pitcher].pit;
++    const w = d.pitches.map((t) => {
++      let x = (P.use[t] || 1) * B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t])); // by its movement (Session 30: per type; Session 34: below and above average; R2.1c: q, was the grade; R2.1d: as the hooks read it at the norm's release and the mean park, his own draws in)
++      if (fast(t) && d.balls - d.strikes >= 2) x *= P.behind;
++      if (d.strikes === 2 && t === pit.putAway) x *= P.putAway;
++      return x;
++    });
++    const type = d.pitches[r.weighted(w)];
++    // Aim (Session 16): a nibbler throws fewer strikes when ahead or even, an attacker more; with three balls both aim as
++    // Balanced does (MLB 2024-2025: the zone % a pitcher's walks don't explain shows up ahead and even, not with three balls).
++    // From R2.3m aim is continuous, from the hidden Zone Intent (B3.ratings, RATE.zoneK): aim -1 / 0 / 1 play exactly as the old
++    // Nibbler / Balanced / Attacker, with straight lines between and past them (aimSide's Nibbler or Attacker column by the sign).
++    const aim = d.balls === 3 ? 0 : pit.aim || 0;
++    const lean = (rows, j) => (aim < 0 ? rows[1][j] * (1 + aim) - aim * rows[0][j] : rows[1][j] * (1 - aim) + aim * rows[2][j]);
++    const sdr = pit.commandSd / B3.tune.PIT.commandSd;
++    const aimBy = (q) => Math.min(q[2], Math.max(q[1], Math.pow(sdr, q[0])));
++    // A nibbler's balls follow his Command (Session 34, step 2.1e item 1b, owner's choice: nibbling pays with good Command): his
++    // targets off the plate are x (his scatter / the average's) to P.nibble as well, so at Command 60 he aims as before, a sharp
++    // nibbler just off the edge (chased more, sometimes called a strike) and a wild one farther off (more balls). Built on the
++    // targets off the plate only: on the targets in the zone too, the same payoff took the league's edge % farther past MLB's.
++    // R2.3m: the payoff scales with how far he nibbles, the power x -aim (aim -1 is the old Nibbler's).
++    const cm = aimBy(P.commandAim), co = aimBy(P.commandOff || P.commandAim) * (aim < 0 && P.nibble ? Math.pow(sdr, -aim * P.nibble) : 1);
++    const away = B3.pitch.who(g).bats === 'L' ? -1 : 1; // the side of the plate away from the batter
++    const low = r.chance(P.low[type]);
++    // First-pitch strikes (Session 34, step 2.1e item 3, owner's choice: Command's new job): on 0-0 a sharp pitcher aims in the
++    // zone more often (he trusts himself to hit a spot there), a wild one less, by P.first x (1 - his scatter / the average's).
++    const first = d.balls === 0 && d.strikes === 0 ? (P.first || 0) * (1 - sdr) : 0;
++    if (r.chance(P.zone[d.balls][d.strikes] + aim * P.aimSide[aim < 0 ? 0 : 2] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
++      // His targets follow his Command (step 1.4): sharper command aims nearer the edges, inside and out.
++      const inset = [lean(P.inset, 0) * cm, lean(P.inset, 1) * cm], gr = d.balls === 3 ? P.groove : 0;
++      const side = r.chance(0.55) ? away : -away;
++      const x = side * (Z.halfWidth - r.range(inset[0], inset[1]) - gr);
++      const dz = r.range(inset[0], inset[1]) + gr;
++      return { type: type, x: x, z: low ? Z.bottom + dz : Z.top - dz };
++    }
++    // With two strikes he sometimes buries the put-away pitch well off the plate (Session 18, bury and buryOff).
++    const buried = d.strikes === 2 && r.chance(P.bury[d.balls]);
++    // From Session 36 (step 2.1g item 5, C2, owner's choice) the buried pitch's distance follows his Command, x (his scatter / the
++    // average's) to P.buryCommand: a sharp pitcher buries it in the chase band, a wild one far off (or, by his scatter, back over).
++    const off = buried ? r.range(P.buryOff[0], P.buryOff[1]) * (P.buryCommand ? Math.pow(sdr, P.buryCommand) : 1) : r.range(P.chase[0], P.chase[1]) * co;
++    // Inside, off the batter's side of the plate (Session 37, step 2.1h item 1, owner's choice C-b, hit batters; the sizes Claude's
++    // defaults): a share of the targets off the plate that aren't buried, at any height, so MLB's spread of pitches inside reaches
++    // the batter (12 Statcast days: 1.4% of pitches cross 1.6+ ft inside; the engine had 0.14%, all from scatter, so every hit
++    // batter came from wildness). The share x (his scatter / the average's)^-insideCommand (a sharp pitcher pitches inside more
++    // often, a wild one less, so hit batters follow walks only as weakly as MLB's do, r 0.10) x insideCount[ahead in the count ? 1 :
++    // 0] (he comes inside mostly when ahead, where a ball seldom becomes a walk).
++    const inside = P.inside ? P.inside * Math.pow(sdr, -(P.insideCommand || 0)) * (P.insideCount ? P.insideCount[d.strikes > d.balls ? 1 : 0] : 1) : 0;
++    if (!buried && inside > 0 && r.chance(inside)) return { type: type, x: -away * (Z.halfWidth + r.range(P.insideOff[0], P.insideOff[1])), z: r.range(P.insideZ[0], P.insideZ[1]) };
++    if (low) return { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off };
++    if (r.chance(0.5)) return { type: type, x: r.range(-0.5, 0.5), z: Z.top + off };
++    return { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) };
++  }
++
++  // Game Calling's choice (R2.3k2b, phase2-r23.md 6.3 item 3k (ii); owner's choices 273, 274): with a previous pitch in the PA, a plan
++  // whose planned early path matches it is taken x exp(cz x match) as often, cz = PITCH.callW x the catcher's Game Calling z x lift
++  // (1 if the pitcher's arsenal matches less than the league's, B3.pitch.arsenalMatch against PITCH.callLeague, else 0.5), by
++  // rejection: accept x exp(cz x match - max(0, cz)), at most PITCH.callTries plans, then the last. The first plan comes from the
++  // game's random numbers as always; the test and any later plans from a side stream seeded by the game's state, so the rest of the
++  // pitch draws the same numbers whatever the choice (R2.3k2's form; paired replays stay paired). cz 0: one plan, as before.
++  function calledPlan(d, g) {
++    const K = B3.tune.PITCH, a = plan(d, g, g.rng);
++    if (!K.callW) return a;
++    const pv = B3.pitch.prevPitch(g);
++    if (!pv) return a;
++    const f = g.teams[d.side], c = f.inp[f.byPos.C], gc = c && c.fld ? c.fld.call || 0 : 0;
++    if (!gc) return a;
++    const pi = f.inp[d.pitcher], lift = B3.pitch.arsenalMatch(pi, d.pitches) < K.callLeague ? 1 : 0.5;
++    const cz = K.callW * gc * lift, top = Math.max(0, cz), w = B3.pitch.who(g), side = B3.rng.create('call:' + g.rng.save().join(','));
++    let p = a;
++    for (let i = 1; i <= K.callTries; i++) {
++      const m = B3.pitch.matchOf(pv, p.type, B3.pitch.plannedPath(w, p));
++      if (i === K.callTries || side.chance(Math.exp(cz * m - top))) return p;
++      p = plan(d, g, side);
++    }
++    return p;
++  }
++
++  // The tunnel's chase (R2.3k2b, 6.3 item 3k (i)): on a pitch off the plate with a previous pitch in the PA, his chance to swing from
++  // the look (P, its mean and sd against his line) becomes P x the tunnel's factor (B3.pitch.tunnel): a take turns into a swing with
++  // the chance (min(1, P x f) - P) / (1 - P) when f > 1, a swing into a take with the chance 1 - f when f < 1. Draws a random number
++  // only then; returns the swing.
++  function tunnelSwing(g, pitch, seen, line, swing) {
++    if (pitch.zone || !pitch.tun) return swing;
++    const f = B3.pitch.tunnel(pitch);
++    if (f === 1) return swing;
++    const P = B3.league.pnorm((line - seen.mean) / seen.sd);
++    pitch.chP = P; // for the audit (tools/lib/audit/r23k2b): the chase chance before the factor
++    if (f > 1) return swing || (P < 1 && g.rng.chance((Math.min(1, P * f) - P) / (1 - P)));
++    return swing && !g.rng.chance(1 - f);
++  }
++
+   const cpu = {
+     // Changes only between batters: the starter by the hook, a reliever when tired, hit hard or done with his role, and
+     // the closer for a save spot.
+@@ -94,60 +189,7 @@
+     // strikes. The target: in the zone by a chance set by the count and Aim (a nibbler throws fewer strikes when ahead or
+     // even and works the corners, an attacker more and toward the middle), else off the plate (low for pitches that sink or break;
+     // with two strikes sometimes buried well off it).
+-    pitch: function (d, g) {
+-      const P = C().pitch, r = g.rng, Z = B3.data.ZONE;
+-      const pit = g.teams[d.side].inp[d.pitcher].pit;
+-      const w = d.pitches.map((t) => {
+-        let x = (P.use[t] || 1) * B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t])); // by its movement (Session 30: per type; Session 34: below and above average; R2.1c: q, was the grade; R2.1d: as the hooks read it at the norm's release and the mean park, his own draws in)
+-        if (fast(t) && d.balls - d.strikes >= 2) x *= P.behind;
+-        if (d.strikes === 2 && t === pit.putAway) x *= P.putAway;
+-        return x;
+-      });
+-      const type = d.pitches[r.weighted(w)];
+-      // Aim (Session 16): a nibbler throws fewer strikes when ahead or even, an attacker more; with three balls both aim as
+-      // Balanced does (MLB 2024-2025: the zone % a pitcher's walks don't explain shows up ahead and even, not with three balls).
+-      // From R2.3m aim is continuous, from the hidden Zone Intent (B3.ratings, RATE.zoneK): aim -1 / 0 / 1 play exactly as the old
+-      // Nibbler / Balanced / Attacker, with straight lines between and past them (aimSide's Nibbler or Attacker column by the sign).
+-      const aim = d.balls === 3 ? 0 : pit.aim || 0;
+-      const lean = (rows, j) => (aim < 0 ? rows[1][j] * (1 + aim) - aim * rows[0][j] : rows[1][j] * (1 - aim) + aim * rows[2][j]);
+-      const sdr = pit.commandSd / B3.tune.PIT.commandSd;
+-      const aimBy = (q) => Math.min(q[2], Math.max(q[1], Math.pow(sdr, q[0])));
+-      // A nibbler's balls follow his Command (Session 34, step 2.1e item 1b, owner's choice: nibbling pays with good Command): his
+-      // targets off the plate are x (his scatter / the average's) to P.nibble as well, so at Command 60 he aims as before, a sharp
+-      // nibbler just off the edge (chased more, sometimes called a strike) and a wild one farther off (more balls). Built on the
+-      // targets off the plate only: on the targets in the zone too, the same payoff took the league's edge % farther past MLB's.
+-      // R2.3m: the payoff scales with how far he nibbles, the power x -aim (aim -1 is the old Nibbler's).
+-      const cm = aimBy(P.commandAim), co = aimBy(P.commandOff || P.commandAim) * (aim < 0 && P.nibble ? Math.pow(sdr, -aim * P.nibble) : 1);
+-      const away = B3.pitch.who(g).bats === 'L' ? -1 : 1; // the side of the plate away from the batter
+-      const low = r.chance(P.low[type]);
+-      // First-pitch strikes (Session 34, step 2.1e item 3, owner's choice: Command's new job): on 0-0 a sharp pitcher aims in the
+-      // zone more often (he trusts himself to hit a spot there), a wild one less, by P.first x (1 - his scatter / the average's).
+-      const first = d.balls === 0 && d.strikes === 0 ? (P.first || 0) * (1 - sdr) : 0;
+-      if (r.chance(P.zone[d.balls][d.strikes] + aim * P.aimSide[aim < 0 ? 0 : 2] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
+-        // His targets follow his Command (step 1.4): sharper command aims nearer the edges, inside and out.
+-        const inset = [lean(P.inset, 0) * cm, lean(P.inset, 1) * cm], gr = d.balls === 3 ? P.groove : 0;
+-        const side = r.chance(0.55) ? away : -away;
+-        const x = side * (Z.halfWidth - r.range(inset[0], inset[1]) - gr);
+-        const dz = r.range(inset[0], inset[1]) + gr;
+-        return { type: type, x: x, z: low ? Z.bottom + dz : Z.top - dz };
+-      }
+-      // With two strikes he sometimes buries the put-away pitch well off the plate (Session 18, bury and buryOff).
+-      const buried = d.strikes === 2 && r.chance(P.bury[d.balls]);
+-      // From Session 36 (step 2.1g item 5, C2, owner's choice) the buried pitch's distance follows his Command, x (his scatter / the
+-      // average's) to P.buryCommand: a sharp pitcher buries it in the chase band, a wild one far off (or, by his scatter, back over).
+-      const off = buried ? r.range(P.buryOff[0], P.buryOff[1]) * (P.buryCommand ? Math.pow(sdr, P.buryCommand) : 1) : r.range(P.chase[0], P.chase[1]) * co;
+-      // Inside, off the batter's side of the plate (Session 37, step 2.1h item 1, owner's choice C-b, hit batters; the sizes Claude's
+-      // defaults): a share of the targets off the plate that aren't buried, at any height, so MLB's spread of pitches inside reaches
+-      // the batter (12 Statcast days: 1.4% of pitches cross 1.6+ ft inside; the engine had 0.14%, all from scatter, so every hit
+-      // batter came from wildness). The share x (his scatter / the average's)^-insideCommand (a sharp pitcher pitches inside more
+-      // often, a wild one less, so hit batters follow walks only as weakly as MLB's do, r 0.10) x insideCount[ahead in the count ? 1 :
+-      // 0] (he comes inside mostly when ahead, where a ball seldom becomes a walk).
+-      const inside = P.inside ? P.inside * Math.pow(sdr, -(P.insideCommand || 0)) * (P.insideCount ? P.insideCount[d.strikes > d.balls ? 1 : 0] : 1) : 0;
+-      if (!buried && inside > 0 && r.chance(inside)) return { type: type, x: -away * (Z.halfWidth + r.range(P.insideOff[0], P.insideOff[1])), z: r.range(P.insideZ[0], P.insideZ[1]) };
+-      if (low) return { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off };
+-      if (r.chance(0.5)) return { type: type, x: r.range(-0.5, 0.5), z: Z.top + off };
+-      return { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) };
+-    },
++    pitch: function (d, g) { return calledPlan(d, g); },
+ 
+     // Swing or take: unless he is taking all the way, he swings when the pitch looks to cross inside his line for the count
+     // (B3.pitch.look: Recognition, Deception, Discipline), moved out by Aggressiveness. The timing is
+@@ -164,7 +206,8 @@
+       // mostly skips the blind takes. So Aggressive pays off with good Discipline, and Patient is the
+       // safer style for poor Discipline (owner's choice).
+       const line = S.line[d.balls][k] + agg * S.agg[k] * bat.judgeLean / B3.tune.BAT.judgeLean;
+-      if (B3.pitch.look(g, g.pitch).edge >= line) return { swing: false };
++      const seen = B3.pitch.look(g, g.pitch);
++      if (!tunnelSwing(g, g.pitch, seen, line, seen.edge < line)) return { swing: false };
+       return { swing: true, timing: B3.pitch.cpuTiming(g, g.pitch) };
+     },
+ 
+diff --git a/js/core/overall.js b/js/core/overall.js
+index 22b7603..b3f1973 100644
+--- a/js/core/overall.js
++++ b/js/core/overall.js
+@@ -82,7 +82,11 @@
+       arm: { C: 0.24, '1B': 0.014, '2B': 0.075, '3B': 0.085, SS: 0.164, LF: 0.111, CF: 0.18, RF: 0.12 },
+       speed: { C: 0, '1B': -0.002, '2B': 0.109, '3B': 0.005, SS: 0.076, LF: 0.221, CF: 0.332, RF: 0.242 }
+     },
+-    framing: [[1, -0.1493], [10, -0.1291], [20, -0.1067], [30, -0.0727], [40, -0.0351], [50, 0], [60, 0.035], [70, 0.0652], [81.25, 0.1094], [98.8, 0.1749]]
++    framing: [[1, -0.1493], [10, -0.1291], [20, -0.1067], [30, -0.0727], [40, -0.0351], [50, 0], [60, 0.035], [70, 0.0652], [81.25, 0.1094], [98.8, 0.1749]],
++    // Game Calling (R2.3k2b; owner's choice 273: priced at its measured worth, no floor): one catcher, read as rated (its hook is a
++    // straight line in the rating, B3.tune.PITCH.callW). 0.0089 runs a team-game per +10, the pitching side's gain, from paired
++    // replays (tools/lib/audit/r23k2b/worth.js: average teams, every catcher at 35 and 65, 4 seeds x 2,000 games; SE 0.0071).
++    gameCalling: [[1, -0.0436], [50, 0], [99, 0.0436]]
+   };
+ 
+   const SEASON = {
+@@ -300,7 +304,8 @@
+       for (const k of FLD) out[k] = T.pos[k][pos] * at(T.fld[k], e[k]);
+       out.speed += T.pos.speed[pos] * at(T.fld.speed, e.speed);
+       if (pos === 'C') out.framing = at(T.framing, e.framing);
+-      // Game Calling (R2.3k2a) is inert and priced at 0 here: R2.3k2 gives it a part at its worth.
++      // Game Calling (R2.3k2b): as rated (outside the curve and the cap, B3.ratings.CALL), 50 without one stored.
++      if (pos === 'C') out.gameCalling = at(T.gameCalling, p.ratings && p.ratings.gameCalling !== undefined ? p.ratings.gameCalling : B3.ratings.AVG);
+     }
+     return out;
+   }
+diff --git a/js/core/pitch.js b/js/core/pitch.js
+index 380cc40..269252b 100644
+--- a/js/core/pitch.js
++++ b/js/core/pitch.js
+@@ -98,6 +98,66 @@
+   // The share of release speed this hitter feels from this pitcher (R2.1b: perceived speed, his extension; B3.tune.releaseOf).
+   function feel(w) { return w.p.pit.perc === undefined ? 1 : w.p.pit.perc; }
+ 
++  // A pitch's early path (R2.3k2b, the tunnel; phase2-r23.md 6.3 item 3k; R2.3k2's form): where it is 20 ft past the 50 ft mark (y =
++  // 30 ft from the plate's point, as MLB's H3), [x, z] feet, from the release (ext ft out, rz up, rx catcher's right), the spot where
++  // it crosses (x, z) and its break (ivb up, hx catcher's right, inches), on the engine's own flight (the break built over
++  // PITCH.approach.breakFt, so its steady push over the whole flight is the break x (flight / that part)^2, and gravity, at the mean
++  // speed): with a steady push the path bends off the straight line by -push x s(1 - s) at the share s of the distance. The same
++  // formula as the audit's 'form30' (tools/lib/audit/r23k1b/common.js). Draws no random numbers.
++  function earlyPath(speed, ext, rz, rx, x, z, ivb, hx) {
++    const A = T().PITCH.approach, yr = 60.5 - (ext === undefined ? T().PIT.ext : ext), D = yr - A.frontFt;
++    const t = D / (speed * MPH * T().PITCH.avgSpeedShare), s = (yr - 30) / D, f = 1 / Math.pow(Math.min(1, (A.breakFt - A.frontFt) / D), 2);
++    const bx = f * hx / 12, bv = f * ivb / 12 - 0.5 * A.g * t * t;
++    return [(rx || 0) + s * (x - (rx || 0)) - bx * s * (1 - s), (rz === undefined ? 6 : rz) + s * (z - (rz === undefined ? 6 : rz)) - bv * s * (1 - s)];
++  }
++  // The PA's previous pitch (R2.3k2b): g.tun { type, ep } as game.js keeps it (pitchDone), null at 0-0 (a PA's first pitch: every
++  // pitch after it moves the count or ends the PA). Kept in the game only, never saved.
++  function prevPitch(g) { return g.balls === 0 && g.strikes === 0 ? null : g.tun || null; }
++  // How closely an early path matches the previous pitch's (R2.3k2b): max(0, 1 - distance / tunnelCut[0]); 0 for none or the same type
++  // (MLB's H3 groups tunnels by different-type pairs).
++  function matchOf(pv, type, ep) {
++    if (!pv || !ep || pv.type === type) return 0;
++    return Math.max(0, 1 - Math.hypot(ep[0] - pv.ep[0], ep[1] - pv.ep[1]) / T().PITCH.tunnelCut[0]);
++  }
++  // The tunnel's factor on this pitch's chase (R2.3k2b): (1 + tunnelHit x match) x (1 - tunnelMiss x miss) / tunnelNorm on every pitch
++  // with a previous pitch in the PA (the same type: 1 / tunnelNorm), 1 for a PA's first pitch or with the term off.
++  function tunnelRaw(pitch) {
++    const P = T().PITCH, tn = pitch.tun;
++    if (!tn || tn.same) return 1;
++    const c0 = 12 * P.tunnelCut[0], c1 = 12 * P.tunnelCut[1]; // inches, as tn.d
++    const m = Math.max(0, 1 - tn.d / c0), mi = tn.d > c1 ? Math.min(1, (tn.d - c1) / c1) : 0;
++    return (1 + (P.tunnelHit || 0) * m) * (1 - (P.tunnelMiss || 0) * mi);
++  }
++  function tunnelOn() { const P = T().PITCH; return !!(P.tunnelHit || P.tunnelMiss || (P.tunnelNorm && P.tunnelNorm !== 1)); }
++  function tunnel(pitch) { return pitch.tun && tunnelOn() ? tunnelRaw(pitch) / (T().PITCH.tunnelNorm || 1) : 1; }
++  // A plan's PLANNED early path (R2.3k2b, Game Calling's choice): to the target (a.x, a.z) at his speed for the type with the type's
++  // norm break at his arm angle and extension (B3.tune.moveModel). null for a type with no model.
++  function plannedPath(w, a) {
++    const pit = w.p.pit, type = B3.data.PITCH[a.type];
++    if (!type || !T().MOVE.model[a.type]) return null;
++    const mirror = w.throws === 'L' ? -1 : 1, ext = pit.ext === undefined ? T().PIT.ext : pit.ext;
++    const gap = pit.gaps ? pit.gaps[a.type] : undefined, speed = gap === undefined ? pit.velo * type.v : pit.velo - gap;
++    const b = T().moveModel(a.type, speed, pit.armAngle, ext);
++    return earlyPath(speed, ext, pit.relZ, -mirror * (pit.relX || 0), a.x, a.z, b[0], -mirror * b[1]);
++  }
++  // A pitcher's arsenal's expected matched-choice rate (R2.3k2b, Game Calling's asymmetric form; the plan review, state.md 331): the
++  // chance that two pitches drawn by his usual shares (CPU.pitch.use x his movement's pull) are different types whose planned early
++  // paths, aimed at the same spot (the zone's middle), match, weighted by the match: sum over a != b of u_a u_b match_ab. A fixed
++  // number per pitcher (his types, speeds, arm angle and release), no memory across games, no save change; cached on his inputs.
++  const arsenalCache = new WeakMap();
++  function arsenalMatch(inp, pitches) {
++    const pit = inp.pit;
++    if (arsenalCache.has(pit)) return arsenalCache.get(pit);
++    const P = T().CPU.pitch, Z = B3.data.ZONE, w = { p: inp, throws: inp.throws }, mid = { x: 0, z: (Z.bottom + Z.top) / 2 };
++    const ts = pitches.filter((t) => T().MOVE.model[t]);
++    const u = ts.map((t) => (P.use[t] || 1) * B3.ratings.usePull(t, T().moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t])));
++    const su = u.reduce((x, y) => x + y, 0) || 1, ep = ts.map((t) => plannedPath(w, { type: t, x: mid.x, z: mid.z }));
++    let e = 0;
++    for (let i = 0; i < ts.length; i++) for (let k = 0; k < ts.length; k++) if (i !== k) e += (u[i] / su) * (u[k] / su) * matchOf({ type: ts[i], ep: ep[i] }, ts[k], ep[k]);
++    arsenalCache.set(pit, e);
++    return e;
++  }
++
+   function throwPitch(g, a) {
+     const r = g.rng, P = T().PITCH, w = who(g);
+     const type = B3.data.PITCH[a.type];
+@@ -133,6 +193,10 @@
+     const ap = approach(speed, w.p.pit.ext, w.p.pit.relZ, -mirror * w.p.pit.relX, x, z, br.ivb, -mirror * br.hb);
+     const nr = normRelease(), nb = T().MOVE.model[a.type] ? T().moveModel(a.type, speed, nr.armAngle, nr.ext) : [0, 0];
+     const an = approach(speed, nr.ext, nr.relZ, -mirror * nr.relX, x, z, nb[0], -mirror * nb[1]);
++    // The tunnel (R2.3k2b): this throw's early path and its distance (in) from the PA's previous pitch's; game.js pitchDone then keeps
++    // it as the previous one (g.tun).
++    const ep = earlyPath(speed, w.p.pit.ext, w.p.pit.relZ, -mirror * w.p.pit.relX, x, z, br.ivb, -mirror * br.hb), pv = prevPitch(g);
++    const tun = pv ? { d: 12 * Math.hypot(ep[0] - pv.ep[0], ep[1] - pv.ep[1]), same: pv.type === a.type } : null;
+     return {
+       type: a.type, speed: speed, x: x, z: z, zone: B3.data.inZone(x, z),
+       ms: Math.round(flightMs(speed, w.p.pit.ext)),
+@@ -145,7 +209,8 @@
+       // Statcast's); dvaa the vaa against his type's norm's at this speed and spot (above 0: flatter).
+       vaa: ap.vaa, haa: mirror * ap.haa, dvaa: ap.vaa - an.vaa,
+       // The release (R2.1b): extension ft, height ft, side ft to the catcher's right (a right-hander's arm side is minus x).
+-      ext: w.p.pit.ext, rz: w.p.pit.relZ, rx: -mirror * w.p.pit.relX
++      ext: w.p.pit.ext, rz: w.p.pit.relZ, rx: -mirror * w.p.pit.relX,
++      ep: ep, tun: tun // R2.3k2b: the early path [x, z] ft, and { d in, same type } against the PA's previous pitch (null: none)
+     };
+   }
+ 
+@@ -531,12 +596,15 @@
+     // / 30 inside, 44 / 32 / 22 away; the engine had them alike, 49 / 36 / 24 and 48 / 36 / 23).
+     let side = 0;
+     if (C.side && Math.abs(pitch.x) > B3.data.ZONE.halfWidth) side = ((w.bats === 'R' ? -pitch.x : pitch.x) > 0 ? C.side.inside : -C.side.away);
+-    return { x: x, z: z, edge: B3.data.zoneEdge(x, z) + lay - w.b.bat.judgeLean - rush - side + g.rng.normal(0, sd) };
++    const mean = B3.data.zoneEdge(x, z) + lay - w.b.bat.judgeLean - rush - side;
++    return { x: x, z: z, edge: mean + g.rng.normal(0, sd), mean: mean, sd: sd }; // R2.3k2b: mean and sd for the tunnel's chase
+   }
+ 
+   B3.pitch = {
+     look: look,
+     throw: throwPitch,
++    earlyPath: earlyPath, prevPitch: prevPitch, matchOf: matchOf, tunnel: tunnel, tunnelRaw: tunnelRaw, tunnelOn: tunnelOn,
++    plannedPath: plannedPath, arsenalMatch: arsenalMatch,
+     call: call,
+     resolve: resolve,
+     quality: quality,
+diff --git a/js/core/ratings.js b/js/core/ratings.js
+index 586cfa6..fbd785d 100644
+--- a/js/core/ratings.js
++++ b/js/core/ratings.js
+@@ -15,7 +15,8 @@
+ //                                 leaguers are drawn at 50 +- 12.2, so 20 is about the worst; B3.players, B3.league and
+ //                                 B3.overall clip to them). Stamina is on the same scale from R2.0b (an average starter 50,
+ //                                 relievers about 10-20; it kept its own, an average starter 60, through R2.0a)
+-//   B3.ratings.HIT, PIT, DEF      the live ratings by group (each has hooks); INERT the stored ratings with no hook yet;
++//   B3.ratings.HIT, PIT, DEF      the live ratings by group (each has hooks); CALL Game Calling (live, read as rated, outside the
++//                                 groups and the cap; R2.3k2b); INERT the stored ratings with no hook yet (none from R2.3k2b);
+ //   ALL, TENDENCIES               every stored rating; the tendencies (HITTER_TEND, PITCHER_TEND by who carries them)
+ //
+ // The key reset (the ratings overhaul's R2.0b, Dec 11, 2026; docs/overhaul/phase2-r20.md and spec.md sections 2-3): Contact
+@@ -24,7 +25,7 @@
+ // (pit.deception 1; pit.soft pinned at 0.89, B3.tune.PIT) until R2.3 gives their jobs to the physics; Aim's pit.aim is set from the
+ // hidden tendency Zone Intent from R2.3m (continuous, RATE.zoneK). Spin, Extension and Arm Slot are live since R2.1.
+ // R2.3k2a (owner's choice, Dec 18: the catcher's game calling is its own shown catcher rating): Game Calling (catchers only, like
+-// Framing) is stored and inert until R2.3k2 gives it its work.
++// Framing) is stored and inert until R2.3k2 gives it its work. R2.3k2b gives it: the CPU's pitch choice (B3.tune.PITCH.callW).
+ // R2.3k3 (owner's choice, Dec 18; state.md 274): Craftiness is scratched as a rating (MLB shows a sequencing style but no payoff);
+ // the key is gone from every list here, and B3.save.STEPS[3] takes it out of older saves.
+ // R2.2s (owner's choice, Dec 12: the Contact / Barrel split, amending spec 6.1): Barrel splits in two stored ratings. Contact (bat to
+@@ -34,7 +35,7 @@
+ // A player can carry (every part optional; anything missing is average, AVG):
+ //   ratings     { contact, barrel, launch, rawPower, vision, discipline,            hitting,
+ //                 velocity, command, stamina, spin, extension,                      pitching,
+-//                 range, hands, arm, framing, gameCalling, speed, baserunning }    defense and running (gameCalling inert)
++//                 range, hands, arm, framing, gameCalling, speed, baserunning }    defense and running (gameCalling outside the cap)
+ //                                                                                  (DESIGN.md section 10), 1-99
+ //   arsenal     { FF: { mastery, shape, gap }, ... }   a mastery (1-99) and a shape (-1 fly-ball tilt to +1
+ //                                               ground-ball tilt) for each of his pitch types
+@@ -63,8 +64,11 @@
+   const PHYS = ['extension', 'spin'];
+   // Stored with no hook yet (R2.0b): outside the groups and the cap, so they can't move anything until their step. Game Calling
+   // (R2.3k2a) is a catcher's rating, kept here and not in DEF, so it stays out of the defense cap until R2.3k2 (Claude's default).
+-  const INERT = ['gameCalling'];
+-  const ALL = HIT.concat(PIT, ['stamina'], PHYS, INERT, DEF);
++  // R2.3k2b: Game Calling is live (the CPU's pitch choice, B3.tune.PITCH.callW), read as rated like the physical ones, outside the
++  // groups and the cap (Claude's default: a catcher's pitch calling isn't a fielding skill the defense cap shares); none stays inert.
++  const CALL = ['gameCalling'];
++  const INERT = [];
++  const ALL = HIT.concat(PIT, ['stamina'], PHYS, CALL, INERT, DEF);
+   const HITTER_TEND = ['aggressiveness', 'swingPath'];
+   const PITCHER_TEND = ['armSlot', 'zoneIntent'];
+   const TENDENCIES = HITTER_TEND.concat(PITCHER_TEND);
+@@ -224,7 +228,7 @@
+     out.stamina = st + extra(st);
+     out.putAway = g.pa;
+     // The release and inert ratings are checked (a bad one is refused); outside the cap.
+-    for (const k of PHYS.concat(INERT)) ratingOf(player, k);
++    for (const k of PHYS.concat(CALL, INERT)) ratingOf(player, k);
+     return out;
+   }
+ 
+@@ -299,6 +303,8 @@
+     for (const k of PITCHER_TEND) tendencyOf(player, k); // checked
+     // Zone Intent (R2.3m): the CPU's aim, continuous; -1 / 0 / 1 play as the old Nibbler / Balanced / Attacker (B3.tune.CPU.pitch).
+     pit.aim = (tendencyOf(player, 'zoneIntent') - AVG) / 50 * rate.zoneK;
++    // Game Calling (R2.3k2b): its z as rated (a non-catcher has none stored, so an average 50 and z 0).
++    fld.call = (ratingOf(player, 'gameCalling') - AVG) / rate.tend.sd;
+     // The release point (R2.1b): Extension and Arm Slot, and his spot on the rubber (from his id; derived, never saved).
+     Object.assign(pit, T.releaseOf(ratingOf(player, 'extension'), tendencyOf(player, 'armSlot'), rubberZ(player)));
+     if (has(player.ratings, 'stamina')) pit.stamina = stamina(e.stamina);
+@@ -368,7 +374,7 @@
+   function inputs(player) { return B3.tune.inputs(player, hooks(player)); }
+ 
+   B3.ratings = {
+-    HIT: HIT, JOINT: JOINT, PIT: PIT, DEF: DEF, PHYS: PHYS, INERT: INERT, ALL: ALL, TENDENCIES: TENDENCIES, HITTER_TEND: HITTER_TEND, PITCHER_TEND: PITCHER_TEND,
++    HIT: HIT, JOINT: JOINT, PIT: PIT, DEF: DEF, PHYS: PHYS, CALL: CALL, INERT: INERT, ALL: ALL, TENDENCIES: TENDENCIES, HITTER_TEND: HITTER_TEND, PITCHER_TEND: PITCHER_TEND,
+     AVG: AVG, MIN: MIN, MAX: MAX,
+     inputs: inputs,
+     hooks: hooks,
+diff --git a/js/core/reference.js b/js/core/reference.js
+index 70ff49d..ab323d1 100644
+--- a/js/core/reference.js
++++ b/js/core/reference.js
+@@ -90,11 +90,11 @@
+   rating('framing', 'Framing', 'A catcher\'s knack for getting borderline pitches called strikes.',
+     'Framing is the catcher\'s skill at presenting borderline pitches so they are called strikes. Only catchers have it, and it counts in their WAR as framing runs.',
+     null, [], ['stats/framing-runs']);
+-  // R2.3k2a (owner's choice, Dec 18: Game Calling is its own shown catcher rating, unmeasured, at the floor). The words are the
+-  // architect's (Claude's default); the last sentence, while the rating is inert, is this packet's (Claude's default). R2.3k3: the link to Craftiness's
+-  // entry went with Craftiness (owner's choice, Dec 18).
++  // R2.3k2a (owner's choice, Dec 18: Game Calling is its own shown catcher rating). The first sentence is the architect's (Claude's
++  // default); R2.3k2b's words say what it does and how much (0.0089 runs a team-game per +10, x about 155 games; Claude's default).
++  // R2.3k3: the link to Craftiness's entry went with Craftiness (owner's choice, Dec 18).
+   rating('gamecalling', 'Game Calling', 'A catcher\'s knack for calling a game: which pitch comes next.',
+-    'Game Calling is a catcher\'s knack for calling a game: which pitch comes next. It helps a pitcher with less feel for sequencing most. It is not measured against MLB: public data has no good measure of it, so it counts for a small, fixed amount. Only catchers have it. For now Game Calling is kept and shown but does not change how a game plays; the next step of the ratings overhaul gives it its work.',
++    'Game Calling is a catcher\'s knack for calling a game: which pitch comes next. A good caller asks for pitches that start on the same path as the one before, so the batter can\'t tell them apart early and chases more; it helps most with a pitcher whose pitches seldom line up on their own. Only catchers have it. Its effect is small: 10 points are worth about 1.4 runs over a season.',
+     null, ['ratings/framing'], []);
+   rating('velocity', 'Velocity', 'Fastball speed: late swings, weak contact and strikeouts.',
+     'Velocity is fastball speed in real miles per hour. It attacks the hitter\'s timing: more late swings, weaker and opposite-field contact, and strikeouts as real velocity gives them.',
+diff --git a/js/core/tune.js b/js/core/tune.js
+index 660d3d9..2f9c67e 100644
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -118,7 +118,8 @@
+     release: 0,        // Hands: seconds taken off every catch-and-throw (quick release; double-play pivots)
+     arm: null,         // throw speed in mph (null: his position's, in POS)
+     armPlus: 0,        // Arm: mph added to that throw speed
+-    framing: 0         // Framing (catchers): feet the borderline edge of the zone moves toward strikes
++    framing: 0,        // Framing (catchers): feet the borderline edge of the zone moves toward strikes
++    call: 0            // Game Calling (catchers; R2.3k2b): its z, (rating - 50) / RATE.tend.sd, read as rated (B3.tune.PITCH.callW)
+   };
+   // Position values: [react s, arm mph, catch-to-throw s]. Shortstops and center fielders start quickest. Arms (Session 20):
+   // Savant's 2024-2026 medians where step 1.4's were more than 1 mph off (1B 74.7, SS 83.5, LF 86.6); the catcher stays at 80
+@@ -413,7 +414,33 @@
+     // to a hitter's own spread):
+     moveHide: 2.5,     // the share of pitches a hitter doesn't pick up: x (1 + moveHide x (move - 1)), at least 0 (a better
+                        // pitch is harder to read; at Mastery 99, move 1.46, he misses reading 2.15x as many)
+-    moveSurprise: 1.5  // how far an unread pitch fools him: x (1 + moveSurprise x (move - 1)), at least 0 (B3.pitch fool)
++    moveSurprise: 1.5, // how far an unread pitch fools him: x (1 + moveSurprise x (move - 1)), at least 0 (B3.pitch fool)
++    // The tunnel, both sides (R2.3k2b, docs/overhaul/phase2-r23.md 6.3 item 3k; state.md 330). A pitch's early path is its spot 20 ft
++    // past the 50 ft mark (y = 30 ft, as MLB's H3; B3.pitch earlyPath); d its distance from the PA's previous pitch's (a different
++    // type). The chase (a swing at a pitch off the plate) x (1 + tunnelHit x match) x (1 - tunnelMiss x miss) / tunnelNorm, match =
++    // max(0, 1 - d / tunnelCut[0]), miss = min(1, (d - tunnelCut[1]) / tunnelCut[1]) past the far tercile. tunnelCut: H3's terciles of
++    // different-type pairs (5.2 / 8.75 in). tunnelNorm: the raw factor's mean over every pitch it may act on (off the plate, with a
++    // previous pitch in the PA), weighted by the chase chance, fitted once with the levers so the league's chase is unchanged. Each
++    // lever is fitted to one MLB number (charter 5.7; cache v2 2024, k1's measure by type x count x attack zone): tunnelHit to the
++    // matched pitches' chase residual (+4.27 points), tunnelMiss to the unmatched pitches' (-4.23). 0 / 0 / 1: off (no draw).
++    // Fitted on league seed 1 (R2.3k2b, state.md 330): tunnelHit sits at its floor, 0 (the centred penalty alone lifts the matched
++    // pitches' residual to about +5.0 to +5.7 against MLB's +4.27; the fit asked for less than 0, a tunnel that cuts chase, against
++    // H3); tunnelMiss 0.42 (-4.2 to -4.4 against -4.23); tunnelNorm 0.915 (its realized value at that point: 0.912-0.914).
++    tunnelHit: 0,
++    tunnelMiss: 0.42,
++    tunnelNorm: 0.915,
++    tunnelCut: [5.2 / 12, 8.75 / 12],
++    // Game Calling (R2.3k2b, 6.3 item 3k (ii); owner's choices 273, 274): the CPU's pitch choice takes a plan (type and target) whose
++    // planned early path matches the previous pitch's x exp(callW x gcZ x lift x match) as often (gcZ the catcher's Game Calling z,
++    // fld.call; lift 1 for a pitcher whose arsenal's expected matched-choice rate (B3.pitch arsenalMatch) is under callLeague, else
++    // 0.5), by rejection over at most callTries plans. callW is fitted so the catchers' choice-excess spread is MLB's (k1: 0.80
++    // points). callLeague: the mean of arsenalMatch over a generated league's pitchers (league seed 1), measured once. 0: off.
++    // Fitted on league seed 1 (state.md 330; tools/lib/audit/r23k2b/callsd.js): 0.45 / 0.66 / 0.72 give 0.51 / 0.81 / 0.88 points.
++    // callLeague: league seed 1's 390 starters and relievers, mean 0.0303 (median 0: most arsenals have no type pair that matches
++    // when aimed at the same spot).
++    callW: 0.66,
++    callLeague: 0.0303,
++    callTries: 20
+   };
+ 
+   // Movement from spin (R2.1c, docs/overhaul/phase2-r21.md section 2; Claude's defaults where not said). Each pitch's induced
+diff --git a/tools/tests/anchor.test.js b/tools/tests/anchor.test.js
+index 23f78a7..54e63bb 100644
+--- a/tools/tests/anchor.test.js
++++ b/tools/tests/anchor.test.js
+@@ -72,7 +72,12 @@ module.exports = function (t) {
+       }
+       const r = player.ratings || {};
+       if (!q.pitches && !(r.speed > 60 && r.baserunning > 60)) {
+-        for (const side of ['fld', 'run']) { const d = diff(inp[side], old.inputs[side], player.id + ' ' + side); assert.ok(!d, d); }
++        // R2.3k2b: fld.call (Game Calling's z) is newer than the 60-anchored code; no fixture player carries Game Calling, so it is
++        // checked to be 0 and the rest compared as before.
++        const fld = Object.assign({}, inp.fld);
++        assert.strictEqual(fld.call, (q.ratings && q.ratings.gameCalling !== undefined ? (q.ratings.gameCalling - 50) / 12.2 : 0), player.id + ' fld.call');
++        delete fld.call;
++        for (const side of ['fld', 'run']) { const d = diff(side === 'fld' ? fld : inp[side], old.inputs[side], player.id + ' ' + side); assert.ok(!d, d); }
+         hit++;
+       }
+     }
+diff --git a/tools/tests/overall.test.js b/tools/tests/overall.test.js
+index 48998ca..a4e3c98 100644
+--- a/tools/tests/overall.test.js
++++ b/tools/tests/overall.test.js
+@@ -67,7 +67,9 @@ module.exports = function (t) {
+     assert.strictEqual(gain('DH', 'arm'), 0);
+     assert.ok(gain('C', 'framing') > 0);
+     assert.strictEqual(gain('SS', 'framing'), 0);
+-    assert.strictEqual(gain('C', 'gameCalling'), 0, 'Game Calling is inert and unpriced until R2.3k2');
++    // R2.3k2b: Game Calling is priced at its measured worth, for a catcher only (owner's choice 273).
++    assert.ok(gain('C', 'gameCalling') > 0, 'Game Calling pays a catcher');
++    assert.strictEqual(gain('SS', 'gameCalling'), 0, 'and no one else');
+     assert.ok(gain('DH', 'speed') > 0 && gain('CF', 'speed') > gain('DH', 'speed'), 'Speed runs everywhere, fields too in center');
+     // Stamina counts for a starter, not for a reliever.
+     assert.ok(runs(pitcher('SP', { stamina: 70 })) > runs(pitcher('SP', { stamina: 50 })));
+diff --git a/tools/tests/ratings.test.js b/tools/tests/ratings.test.js
+index e8f04dd..22c032e 100644
+--- a/tools/tests/ratings.test.js
++++ b/tools/tests/ratings.test.js
+@@ -43,7 +43,7 @@ const CONTRACT = {
+   framing:        { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'fld.framing': 1 } },
+   // R2.3k2a (owner's choice, Dec 18): Game Calling, a catcher's rating like Framing, stored and inert (in B3.ratings.INERT, outside
+   // the defense cap) until R2.3k2.
+-  gameCalling:    { kind: 'rating', of: 'any', group: 'defense', live: 'R2.3', hooks: {} },
++  gameCalling:    { kind: 'rating', of: 'any', group: 'defense', live: 'R2.3k2b', hooks: { 'fld.call': 1 } },
+   speed:          { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'run.speed': 1 } },
+   baserunning:    { kind: 'rating', of: 'any', group: 'defense', live: 'R2.0b', hooks: { 'run.read': -1, 'run.jump': -1, 'run.judge': -1, 'run.lead': 1 } },
+   // tendencies (read through today's three buckets until R2.2)
+@@ -54,7 +54,7 @@ const CONTRACT = {
+ };
+ const RETIRED = ['timing', 'recognition', 'deception', 'aim', 'grade'];
+ const NEUTRAL_PIT = { deception: 1, soft: 0.89 }; // the engine's pinned hooks until R2.3 (soft: R2.0b's default 0.95, R2.1c's 0.93, R2.1d's 0.91, R2.2d2's 0.89; aim: Zone Intent's from R2.3m)
+-const LIVE_NOW = (k) => ['R2.0b', 'R2.1b', 'R2.1c', 'R2.3m'].indexOf(CONTRACT[k].live) >= 0;
++const LIVE_NOW = (k) => ['R2.0b', 'R2.1b', 'R2.1c', 'R2.3m', 'R2.3k2b'].indexOf(CONTRACT[k].live) >= 0;
+ // R2.1b: a pitcher's spot on the rubber comes from his id (B3.ratings, rubberZ), so pit.relX differs between players with the same
+ // ratings; the placeholder comparisons below leave it out (the contract test steps one player's keys, so it checks relX there).
+ // R2.1c: his own draws per pitch type (pit.resid) come from his id the same way. R2.1f: pit.scat, Mastery's scatter multiplier
+@@ -181,10 +181,11 @@ module.exports = function (t) {
+     assert.deepStrictEqual(mine((k) => CONTRACT[k].kind === 'rating'), A(B3.ratings.ALL).sort());
+     assert.deepStrictEqual(mine((k) => CONTRACT[k].kind === 'tendency'), A(B3.ratings.TENDENCIES).sort());
+     assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'hitting'), A(B3.ratings.HIT).sort());
+-    // R2.3k2a: INERT holds a defense key (Game Calling, kept out of DEF's cap until R2.3k2); R2.3k3 took its pitching key (Craftiness).
+-    const INERT_DEF = ['gameCalling'];
+-    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'defense'), A(B3.ratings.DEF).concat(INERT_DEF).sort());
+-    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'pitching'), A(B3.ratings.PIT).concat(['stamina'], A(B3.ratings.PHYS), A(B3.ratings.INERT).filter((k) => INERT_DEF.indexOf(k) < 0)).sort());
++    // R2.3k2b: Game Calling is live in CALL (a defense key read as rated, outside DEF's cap; it was in INERT from R2.3k2a); R2.3k3 took
++    // INERT's pitching key (Craftiness), so INERT is empty.
++    assert.deepStrictEqual(A(B3.ratings.CALL), ['gameCalling']);
++    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'defense'), A(B3.ratings.DEF).concat(A(B3.ratings.CALL)).sort());
++    assert.deepStrictEqual(mine((k) => CONTRACT[k].group === 'pitching'), A(B3.ratings.PIT).concat(['stamina'], A(B3.ratings.PHYS), A(B3.ratings.INERT)).sort());
+     assert.deepStrictEqual(A(B3.ratings.INERT).sort(), mine((k) => CONTRACT[k].kind === 'rating' && !LIVE_NOW(k) ).sort());
+     assert.strictEqual(B3.ratings.MIN, 1); assert.strictEqual(B3.ratings.MAX, 99);
+   });

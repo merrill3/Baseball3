@@ -1,0 +1,39 @@
+Drift check against the base (R2.3g's review (state.md 227): claude/optimistic-rubin-5osy34 at faa0f6b (engine as R2.3d2 + g's roster fix; checksum 893d326b); ladders seeds 1-3, the league line seeds 1-9; season times on the architect's container, one job at a time; the run ledger (R2.3i, state.md 243): runledger.js on one engine season a seed, seeds 1-9, against audit-cache-v2 (2024-2026), the base value the pooled seeds 1-3 ledger, at 223b557 (engine as faa0f6b))
+  bat ladder: before 71 / 31 / 5, after 72 / 30 / 5 (pass / miss / not built)
+  pitch ladder: before 107 / 27 / 8, after 109 / 25 / 8 (pass / miss / not built)
+  run ledger on seasons 1, 2, 3, 4, 5, 6, 7, 8, 9 (one a seed): band = 4 x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds 1, 2, 3 compared; a value the same on every season: max(4% of the base, 0.001); any part moving more than 0.05 runs a team-game is flagged unless named
+
+10 value(s) moved past their noise band, largest first (x = the move over its band):
+  UNNAMED   61.3x  league league.seconds mean of seeds 1,2,3: 38.889 -> 135.1 (+96.213, band 1.568)  [the machine's time: compare on the same machine; not counted (--skip-time)]
+  UNNAMED    2.0x  bat R2.3b discipline.chase.ahead p50: 26.980 -> 27.410 (+0.430, band 0.210)
+  UNNAMED    1.9x  bat R2.3b vision.whiff.m.high p5: 18.970 -> 19.510 (+0.540, band 0.280)
+  UNNAMED    1.9x  bat R2.3b vision.chase.brk p95: 43.320 -> 42.250 (-1.070, band 0.560)
+  UNNAMED    1.7x  bat R2.3b discipline.take_value p5: 1.360 -> 1.480 (+0.120, band 0.0700)
+  UNNAMED    1.5x  bat R2.3b vision.read.spread p5: -0.680 -> -1.190 (-0.510, band 0.350)
+  UNNAMED    1.4x  pitch R21f.eff.CU p5: 42.300 -> 39.620 (-2.680, band 1.890)
+  UNNAMED    1.3x  pitch L1.movement.haa_CU p5: 1.880 -> 1.610 (-0.270, band 0.210)
+  UNNAMED    1.3x  bat R2.3b discipline.chase.same p95: 41.370 -> 40.110 (-1.260, band 0.980)
+  UNNAMED    1.1x  bat B1.json sweet width: 1.230 -> 1.310 (+0.0800, band 0.0700)
+
+Verdicts that changed (19; each pass -> miss needs a line in the report):
+  bat|B1.json gb: miss -> pass
+  bat|G-SQ residual: pass -> miss
+  bat|G-SQ worth: pass -> miss
+  bat|L1.raw_power.speedCost.la_sd: miss -> pass
+  bat|L1.raw_power.speedCost.whiff (links off): pass -> miss
+  bat|L1.raw_power.speedCost.zone_contact (links off): miss -> pass
+  bat|L1.raw_power.speedCost.la_sd (links off): miss -> pass
+  pitch|L1.movement.hb_SI: miss -> pass
+  pitch|X3 FF_popup_gap: pass -> miss
+  pitch|X3 SI_whiff_gap: miss -> pass
+  pitch|R21f.eff_link.CU_v: miss -> pass
+  pitch|R21f.eff_link.CU_h: miss -> pass
+  pitch|R21f.eff_link.FS_v: pass -> miss
+  pitch|R21f.eff_link.FS_h: pass -> miss
+  pitch|R21f.halves.CU: pass -> miss
+  pitch|R21f.hanger.all: miss -> pass
+  pitch|R21f.hanger.FF: pass -> miss
+  pitch|R21f.hanger.SL: miss -> pass
+  pitch|R21f.hanger.FS: miss -> pass
+
+9 unnamed move(s): explain each in the report or report it as a miss
