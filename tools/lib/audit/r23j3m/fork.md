@@ -28,3 +28,11 @@ THE FORK, with numbers (pre-set):
  instead, with both denominators shown.
 Also read, not gated: DP rate, runs. A negative share (a part's back-off raises the excess) is reported as it is.
 No lever is shipped; js/ and tune.js on the branch are untouched.
+
+## Addendum, after the single arms were read and before any pair arm was (Claude's default)
+Singles read: the combined engine's excess over the head (level +0.76, slope +0.22 points a ft/s on the speed.js yardstick). 'alloff' lands
+on the head (88 % / 108 % of the excess), so the parts sum to it and the shares are read against comb - head. No single part removed
+2/3 of both. The pair rule ("the top two singles") is applied to each metric, so two pairs run, seeds 55-57, G = 3000:
+'no_attack+reach' (top two on level: 72 %, 49 %) and 'no_attack+depthPull' (top two on slope: depthPull 65 %, attack 45 %).
+No_pathPull and no_pathDepth read exactly 0: the average test lineup's Swing Path is 0 (a pathPull / pathDepth term is a x swingPath
+term), so the average pair can't see them; said in the report, not a finding about those parts.
