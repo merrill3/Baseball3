@@ -6629,3 +6629,10 @@ None.
 
 ### Branch and next prompt
 Branch `claude/r24c2m-spread`. Next: the architect reads this, writes the two choices for the owner (ship T1's bug fix with a ceiling, or close goal A), and merges nothing until the owner's OK.
+
+## 406. c2m merged and reviewed; goal A's two choices to the owner (Dec 20, 2026; the architect, session 3)
+- **Merged** `claude/r24c2m-spread` (head 6c1a67c), clean; tools only; `node tools/test.js audit` passes. The packet's gates: test.js 325, gametest 709832db, `fork.md` before any number, the runner check exact on 73–75, seeds 73–75 only.
+- **Review (light):** the fork was read as pre-set: branch (iii), no reach. Every transform number is labelled; HR and doubles are estimates (not replayed), labelled.
+- **What it settles (*measured*):** no tried mechanism fills 95–105 without lifting 110+ and the maxima; the narrower swing ceiling is mostly the within-hitter bat-speed spread (an upper bound on MLB's side) and a quarter the hitters' spread; and **the engine's fast swings make less contact while MLB's make more** (a reversed slope; `speedCost` / `effort` were fitted in R2.2b to across-hitter whiffs, not to swing-level contact). T1 (the timing-driven losses made speed-neutral) closes 60 % of the pitch-speed slope but only 28 % of the FF − CH gap.
+- **My prediction (404, revised: branch (ii)) was wrong:** nothing reaches at any mix.
+- **The owner's two choices** (terminal, as pre-set): ship the bug fix alone (T1 with a knee; R_A −10 to −19 %, hard-hit up, 95–105 about +0.9 at best, the pitch-type order still wrong, HR estimated to rise), or close goal A with its limits named. **Architect's recommendation: close goal A**, carrying two findings forward: the fast-swing contact slope (to R2.4c's generation and R2.5's review) and the 75–95 pile-up (to c3).
