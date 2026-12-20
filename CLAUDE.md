@@ -9,6 +9,7 @@ Diamond Dash (working title, owner's choice) is a browser baseball game built fr
 4. `ARCHITECTURE.md`: folders, load order, the engine and saving designs, testing.
 5. `README.md`: how to open the game and run the tests.
 6. `docs/proposal.md`: the Session 1 proposal the owner confirmed (history; the reasons behind DESIGN.md).
+7. **Gameplay overhaul sessions** (owner's choice, Dec 18, 2026): read `docs/gameplay/charter.md` first, then `docs/gameplay/decisions.md`. The charter holds the owner's ground rules for that overhaul (the pillars, fun before realism before usage, the research rules, the guards against drift, how each tab overhaul runs), and it wins over any planning chat's hand-off.
 
 `node tools/docs-index.js` prints every doc's headings with line numbers (`--grep=word`, `--depth=N`, or name files), so you can read one part with an offset instead of a whole file.
 

@@ -1,4 +1,4 @@
-**Docs version: 334** (2026-12-19): c1 merged (`state.md` 394, 396); cache v3 published and the aging test on 2021–26 (395); c1b written and its reader answered (397–400); Stopped at. Earlier notes: `docs/archive/docs-versions.md`.
+**Docs version: 335** (2026-12-20): merged the gameplay overhaul's branch `claude/zen-bohr-ozsh2n` (`docs/gameplay/`: charter, decisions, prototype contract; CLAUDE.md's pointer; owner's OK); Home styles cut to three full themes (owner's choice, backlog). Before: c1 merged (`state.md` 394, 396); cache v3 published; c1b written and its reader answered (397–400). Earlier notes: `docs/archive/docs-versions.md`.
 <!-- Coding sessions: add 1 to this number, and update the date and note, in any commit that changes README.md, ARCHITECTURE.md, DESIGN.md, CLAUDE.md or docs/plan.md. The planning chat uses it to detect stale copies. -->
 
 # Diamond Dash (Baseball3): plan
