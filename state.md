@@ -6291,3 +6291,126 @@ The fork's reading is (ii) with (iii)'s condition also met. The reachable part o
 - **All 21 findings accepted** (`phase2-r24.md` 2.3a, overriding 2.3). The eight that decided readability: B's term as a by-speed map that pulls soft grounders **and pushes hard ones back** (MLB's pull is a hump, 53 % at 105+, and the head already over-pulls 110+: my "flat above" ramp would have made it worse) (1); bat speed like for like, competitive swings and MLB's cut points (3); C's MLB side is exit speed × direction only, no fielder or hang time (5); prototypes patch the loaded source, not `resolve`'s output (10); C's catch keys also catch hard fly balls, already too many outs, so hard fly balls and doubles are co-targets (11); decidability per part (13); the joint check's pass rule (16); C's mid-packet choice made a pre-written map (19).
 - **My errors it caught:** B's ramp had the wrong shape above 100 mph (I read c1's "flat to 95" and missed the head's 110+ rise); A's example prototype was a top-only cap where the data ask for a contraction (my own main risk said so); C's prediction ("an outfield key") had the wrong sign on hard fly balls; A's keys named in the wrong namespace and missing the shape keys (`offPow`, the bar's `pow`, `batCap`). Same class as before: plans written from a summary, not the tables.
 - **Predictions restated:** A, branch (ii) (a contraction reaches the 95–105 and 110+ cells; a shape key gets part way); B, branch (ii) (the map lands the by-speed pull with K % held); C, after A's arm about half the liners' excess is gone (the 110+ liners), the rest branch (iii) or a small `catchAt` move. **c1b goes to the owner for Duet** (Opus medium); report 398.
+
+## 398. R2.4c1b: the contact's shape, three mechanisms measured; all three parts read branch (iii) (Dec 20, 2026; branch `claude/r24c1b-shape` from `claude/optimistic-rubin-5osy34` at `b92debc`; a Duet thread session, Opus medium; `phase2-r24.md` 2.3 with 2.3a; tools only, ships nothing; `js/` and `tune.js` untouched)
+
+### Defaults that shape scope (all Claude's defaults)
+- **`fork.md` amendment 1, before the head's reads:** the reader's smoke test on seed 73 showed part C's category (a) "over the infield" (height > 8.3 ft where the liner crosses the middle infielders' depth) took 20,748 of 25,024 fair liners, so the outfield rows could never be chosen; (a) became 8.3–9.8 ft (the balls a higher `BALL.reach` could catch). Committed (1a32dc8) before step 2. Option not taken: keep the rule as written (row A by construction).
+- **A's base for B and C when A reads (iii):** `fork.md` 4.4 says "the arm with the smaller R_A among the two"; no key reached on 73–75, so no key point was run as an arm, and the base is the only arm the rule names, the cap prototype `pAcap@102.5`. Option not taken: run batSd's best point (2.42, a linear prediction of R_A 2,661 against the cap's measured 2,597) as an extra arm, or base B and C on the head.
+- **Held with noise:** a held number "breaks" only when it ends outside its band and moved away (or out) by more than 2 pooled SE (`fork.md` 3). Option not taken: c1's "never worse" with no noise margin (every arm would break something by noise alone).
+- **Part B fitted offline, then one arm:** the map's three knots were fitted on A's arm's recorded contacts (the fair test included), then run as one arm; its measured R_B (3,030) was below the model's (3,224), so no refit. No spray key re-swept (c1's sweep stands, 394). Option not taken: a grid of map arms in the engine.
+- **Part C, two rows (C and D) by the map:** five keys on both bases (20 arms); with no key and no template grid point reaching, C's 91–93 batch carried the template point nearest the liners' band (`tC_ofLD@0.6`, BABIP .624 on 73–75). Option not taken: no 91–93 read for C.
+- **The joint check:** all three parts read (iii), so the fork's joint arm is empty (R1-16) and there is **no joint verdict**. The joint rule was still run, **as a read**, on the three parts' prototype points together (cap + map + liner template; one 91–93 read). Option not taken: skip it.
+- **One read-only arm outside the bounds:** `collision` 0.2133 + `offLoss` 0.0754, the linear model's two-key point for both tails (offLoss below its 0.17 bound), on 73–75 only; no fork reads it. Option not taken: leave it as an untested hypothesis.
+- **Prototype forms:** the contraction's m = the head's mean EV by LA group on 73–75 (85.53 / 92.14 / 88.92 / 78.86, fouls 87.05); the cap halves the speed above c (one parameter). Option not taken: m = the ball's own `top` (not mean-preserving).
+- **The season's time** (four runs at once) is read, not trusted.
+- **No "decided while you were away" items:** every branch is the pre-set fork's reading.
+
+### What was made (`tools/lib/audit/r24c1b/`)
+- `fork.md` (step 0, `bd61a91`, before any number; amendment 1 at `1a32dc8`; the first `out/` commit is `2fc3fa3`; part C's row commit `b22a088` before part C's part 2's first number).
+- `proto.js` (the patched `pitch.js` held in memory: `ev2 = A(ev, la)` after the launch angle, read by the contact's `ev` and `mis` and by the foul's `out.ev`; the grounder shift before `sp` and the fair test; part C's templates as `B3.ball.inPlay` hooks on liners only; all off when `B3.tune._c1b` is absent), `run.js` (one arm, one season through `exportSeasons`, with side files: each ball's fielded angle, first-touch fielder and point, the fielder's start, the height at the middle infielders' depth, hang time, the flight's landing distance, `mis`; every contact with fouls), `balls.js` (the new reader, both sides; competitive swings; bootstrap by batter-season), `speed.js` (game strings `c1b-s<seed>-L<Speed>:<n>`), `batch.js`, `lib.js`, `step2.js`, `partA.js`, `forkA.js`, `partB.js`, `forkB.js`, `partC1.js`, `partC.js`, `forkC.js`, `joint.js`, `coupling-rows.js`.
+- `out/`: `runner-check.json`, `mlb-balls.json`, `mlb-ter.json`, `head.json`, `step2.md`, `protoA-means.json`, `partA.md/json`, `forkA.md/json`, `partB-fit-*.json`, `partB.md/json`, `forkB.md/json`, `partC1-*.json`, `partC-row.md`, `partC.md/json`, `partC-templates.md/json`, `forkC.md/json`, `joint.md/json`, `coupling-rows.json`, `gates.md`, `arms/<arm>/` (per seed: league line, ledger, c1's raw read, c1b's ball read; Speed).
+- **The runner check (R1-10, R1-17):** the head through the patched path (terms off) on seed 73 reproduces c1's head league line (all 102 values equal) and parity (cache runs 21,622 = the season's; PA, K, BB equal); every season's `checks` 0. No c1 run reused; the head re-run on 73–75 and 91–93.
+- **Coupling rows:** sweep `c1b`, head `b92debc`, checksum 709832db: **1,122 rows** (every key arm on its base, the prototypes, templates, the read arm and the joint read, on 73–75 and 91–93 where run), 4 new gated numbers, 17 new levers; `coupling.md` re-rendered.
+- 61 arms, 177 seasons, 27 Speed jobs.
+
+### The gates
+- `git diff b92debc -- js` empty; `tune.js` unchanged.
+- `node tools/test.js`: all tests passed (325; none added or changed).
+- `node tools/gametest.js 1000 7`: all checks passed, **checksum 709832db**.
+- `fork.md` before the first `out/` commit; part C's row commit before its part 2's first number.
+- Seeds: choices on 73–75 only; 91–93 read once for A (the head and the cap point), once for B (the map's arm), once for C (the template point) and once for the joint read, each labelled "second use of 91–93"; 79–90 never read (and `c1b-` unused before, grep).
+
+### Step 2: MLB (cache v2) and the head (73–75) (`out/step2.md`; *measured*)
+| part | target | MLB band | head (SE) | powered | std. miss |
+|---|---|---|---|---|---|
+| A | `ev_95_105` (% of balls in play) | 30.10–30.94 | 24.01 (0.07) | yes | −15.4 |
+| A | `ev_110p` | 1.37–1.83 | 2.65 (0.03) | yes | +4.6 |
+| A | `gb_ev_95_105` (% of fair, c1) | 13.45–13.70 | 9.59 (0.03) | yes | −31.0 |
+| B | `gb_pull` / `gb_ctr` / `gb_opp` (c1) | 25.16–25.54 / 11.09–11.30 / 6.95–7.40 | 16.30 / 16.76 / 12.38 | yes / **under** / yes | −46.7 / +52.4 / +23.0 |
+| C | `babip_ld` (LA 10–25) / `lg_liners` | .624–.629 / −.054–.040 | .662 / +.273 | yes / yes | +13.8 / +6.0 |
+| C co | `lg_hard_fb` / doubles | −.065–.047 / 1.542–1.600 | −.138 / 1.557 | yes / yes | −2.3 / −0.5 |
+Held: runs 4.54, HR 1.138, K % 22.53, BB % 8.79, doubles 1.557, triples 0.148 (over), GIDP 0.608 (under), earned share .918. R_A 2,984 over 54 cells (28 under-powered); R_B 10,933 over 26; R_C 590 over 20.
+**The histogram (*measured*):** the head's grounders pile up at 75–95 mph (5.5 / 6.5 / 6.8 % of balls in play at 80–85 / 85–90 / 90–95 against MLB's 3.7 / 4.5 / 5.6) and are short at 95–110 (5.7 / 3.7 / 1.8 against 6.6 / 6.4 / 3.3); liners and fly balls the same way; every LA group is heavy at 115+ (0.23 / 0.26 / 0.15 against 0.04 / 0.05 / 0.01). A thin 95–110 middle with a fat 110+ top, not too wide a spread around the mean.
+
+### Part A: the exit-speed tails — branch (iii)
+**The keys (`out/partA.md`; low → high arm, 73–75; pooled SE over 24 single arms, 48 df: ev_95_105 0.11, ev_110p 0.04):**
+| key | Δ ev_95_105 | Δ ev_110p | Δ runs | Δ HR | best point (solve range) | R_A there |
+|---|---|---|---|---|---|---|
+| `SWING.collision` 0.114 / 0.342 | +21.36 | +33.13 | +9.85 | +5.25 | 0.2277 (0.2152–0.2277, runs) | 2,984 |
+| `SWING.offLoss` 0.17 / 0.51 | −10.11 | −1.35 | −0.98 | −0.47 | 0.3264 (runs) | 2,749 |
+| `SWING.offPow` 1.125 / 3.375 | +13.45 | +2.69 | +1.56 | +0.84 | 2.34 (HR) | 2,859 |
+| `PIT.soft` 0.445 / 1.335 | −21.51 | −3.81 | −2.52 | −1.21 | 0.877 (runs) | 2,820 |
+| `SWING.bar.loss` 0.0675 / 0.2025 | −9.17 | −1.58 | −1.22 | −0.57 | 0.130 (runs) | 2,869 |
+| `SWING.bar.pow` 0.9 / 2.7 | +5.18 | +1.98 | +0.82 | +0.49 | 1.845 | 2,978 |
+| `SWING.batSd` 1.9 / 5.7 | −3.28 | +2.25 | +0.30 | +0.18 | 2.42 | 2,661 |
+| `SWING.timeLoss` 0.1225 / 0.3675 | −1.31 | −0.50 | −0.21 | −0.10 | 0.156 | 2,847 |
+| `SWING.evSd` 1.25 / 3.75 | −1.03 | +0.78 | +0.13 | +0.07 | 1.25 | 2,898 |
+| `SWING.batCap` 1.25 / 3.75 | −0.09 | +0.43 | +0.15 | +0.05 | 3.75 | 2,967 |
+| `SWING.locLoss` 0 / 0.02 | −1.38 | −0.54 | −0.21 | −0.11 | 0 | 2,984 |
+**No key reaches** (*measured*): every level key (collision, offLoss, offPow, soft, bar.loss, bar.pow) moves both tails the **same** way, and runs close each fitted key within a few percent of its head; the spread keys (batSd, evSd, batCap) move them opposite ways but by a point or less. The best single key point (batSd 2.42) leaves R_A at 2,661 (−11 %).
+**The prototypes (73–75):** the mean-preserving contraction makes the shape **worse** at every k (k 0.80 / 0.85 / 0.90 / 0.95: R_A 5,962 / 4,496 / 3,735 / 3,213; ev_95_105 23.4–24.1, never up; HR 0.78–1.06, runs 3.88–4.37): pulling 100–105 balls toward an 87–92 mph mean empties the bin it should fill. The top-only cap (c 100 / 105 / 110: R_A 2,813 / 2,812 / 3,246) is better; its refined point **c 102.5** has the smallest R_A of all arms (2,597): ev_95_105 27.04, ev_110p 0.31, gb_ev_95_105 10.63; HR 0.990 (broken), runs 4.32. It reaches neither band (95–105 half way, effect 0.47; 110+ overshoots to below MLB's), so no runs companion (the rule asks for one only when the targets are reached).
+**A's 91–93 batch (second use of 91–93):** the cap point: ev_95_105 23.97 → 27.09 (±0.11), ev_110p 2.78 → 0.30, gb_ev_95_105 9.45 → 10.63; R_A 2,916 → 2,541; runs 4.47 → 4.22, HR 1.145 → 1.007, doubles 1.545 → 1.506 (all three broken). **Branch (iii): a named limit.**
+**What it located (*measured*, `out/forkA.md`):**
+- **The tail is in the contact, not the hitters.** By the swing's own bat speed (competitive swings, 2 mph bins), the engine's share of balls at 110+ is 2–10× MLB's at every bat speed (70–72 mph 1.1 % against 0.1; 74–76: 4.3 against 1.6; 80–82: 15.3 against 9.6), and its 95–105 share is 5–9 points short from 66 to 84 mph; mean EV at a given bat speed is about 1.5–2.5 mph under MLB's from 68 to 80 mph and over it above 82. By the hitter's bat-speed tercile (MLB's cut points 70.51 / 72.65 mph), the low and middle terciles hit 1.3 % and 2.5 % of their balls at 110+ against MLB's 0.1 % and 0.6 %. (Competitive swings at 75+ mph: head 24.4 %, MLB 24.9 %: the swing speeds match.)
+- **The tail is in squared-up contact.** The read arm (`collision` 0.2133 + `offLoss` 0.0754, 73–75): ev_95_105 24.0 → 32.0 and hard-hit 31.9 → 41.0 %, but ev_110p 2.65 → **2.74** (the linear model said 1.60), squared-up 41.6 → 69.5 % (MLB 43.0), runs 4.97, HR 1.28, R_A 11,010: lowering the off-center loss fills the middle and leaves the top where it is.
+- **Exit speed by pitch type runs backwards:** four-seamers 86.0 mph (MLB 90.9), sinkers 86.7 (89.4); changeups 88.2 (86.1), splitters 88.4 (86.7), curves 88.5 (87.5).
+- Read beside: hard-hit 31.9 % (MLB 39.8), barrel 6.5 (7.3), squared-up 41.6 (43.0), max EV a hitter-season 118.1 (111.2), fouls' EV 71.1 (76.5; 95+ 14.7 % against 7.7).
+
+### Part B: grounders' spray by exit speed — branch (iii)
+**The map** (on A's arm, 73–75): knots 60 / 85 / 110 mph = **+21° / +30° / +26.5°** toward the pull side (s2 at its bound; the fit wanted more pull everywhere, not less above 100). R_B 11,153 → 3,030 on 73–75.
+| | `gb_pull` | `gb_ctr` | `gb_opp` | K % | BB % | GIDP | runs | grounders foul by the line |
+|---|---|---|---|---|---|---|---|---|
+| A's arm, 73–75 | 16.27 | 16.73 | 12.43 | 22.59 | 8.84 | 0.606 | 4.32 | 33.3 % |
+| + map, 73–75 | 18.86 | 14.90 | 4.87 | 25.20 | 9.76 | 0.484 | 4.12 | 49.7 % |
+| A's arm, 91–93 (second use) | 16.22 | 16.60 | 12.40 | 22.96 | 8.89 | 0.622 | 4.22 | 33.7 % |
+| + map, 91–93 (second use) | 18.60 | 14.84 | 4.94 | 25.55 | 9.85 | 0.498 | 4.11 | 50.0 % |
+By bin, the map lifts the pulled share of fair grounders from 31–33 % to 46–50 % at 55–95 mph (MLB 47–67 %), cuts the opposite share from 27–32 % to 12–14 % (MLB 13–23 %), and leaves center at 38–41 % (MLB 20–30 %); 110+ goes to 89.5 % pulled (MLB 53). **Branch (iii)** (`gb_pull` 26 % of the way; K %, BB %, GIDP and runs broken). *Measured:* a third of the head's grounder contacts already go foul past the line; a pull shift sends half of them foul, and the fair ones' center share doesn't move.
+
+### Part C: liners' catch — branch (iii)
+**Part 1 (73–75; `out/partC-row.md`):** the head's liners make about **1,635 extra hits a season** over MLB's rates in the same cells, all at 80–100 mph to center and the opposite field (90–95 center .711 against .528; 80–90 opposite .775 against .653); pulled 95–110 mph liners convert **less** than MLB's (100–105 pulled .666 against .732). Split by the engine's own touch: **outfield in front 63 %, outfield behind 34 %**, over the infield 3 %, infield 0, 105+ mph 0.1 %. On A's arm the excess is the same (1,662): the cap takes none of it. **Rows C and D** (commit `b22a088`).
+**The keys (low → high arm, 73–75; pooled SE 80 df: babip_ld 0.0022, doubles 0.013):**
+| key | on A's arm: Δ babip_ld / Δ doubles / Δ lg_hard_fb / Δ runs | on the head: Δ babip_ld / Δ doubles |
+|---|---|---|
+| `ofReact` f 0.5 / 1.5 | +.087 / +1.00 / +.100 / +1.04 | +.092 / +1.00 |
+| `FLD.route` 0.83 / 1.0 | −.051 / −0.76 / −.093 / −1.28 | −.052 / −0.74 |
+| `BALL.catchAt` .0225 / .0675 | +.008 / +0.05 / +.012 / +0.15 | +.011 / +0.02 |
+| `ofDeep` s 0.5 / 1.5 | +.022 / +0.14 / −.051 / +0.12 | +.020 / +0.15 |
+| `BALL.catchSd` .045 / .135 | +.002 / +0.00 / −.008 / −0.01 | +.002 / −0.01 |
+**No key reaches:** each key that catches more liners takes doubles down 11–15 times as fast (ofReact: −0.032 BABIP costs about −0.37 doubles) and hard fly balls' outs up.
+**The templates (liners only, A's arm, 73–75):** first step on liners × f 0.6 / 0.8 / 0.9: BABIP .624 / .645 / .653, doubles 1.310 / 1.427 / 1.481, runs 4.13 / 4.21 / 4.26, `lg_hard_fb` unchanged (−.121 to −.115); route behind × 1.05 / 1.10 / 1.15: BABIP .657 / .650 / .642, doubles 1.51 / 1.49 / 1.45. None reaches (doubles away everywhere). **C's 91–93 batch (second use):** `tC_ofLD@0.6` against A's arm: BABIP .660 → .625 (in band), `lg_liners` .261 → .054, doubles 1.506 → 1.311, triples .133 → .099, runs 4.22 → 4.06. **Branch (iii).** *Measured:* the liner-only template keeps the hard fly balls' ledger where it was (the reader's worry, item 11, is avoided by the template, not by any key), but the liners' extra hits include doubles the league's total leans on.
+
+### The joint check (`out/joint.md`)
+**No joint verdict:** all three parts are branch (iii), so the fork's joint arm is empty (R1-16). **The rule run as a read** on the three prototype points together (`pAcap@102.5+pB@21,30,26.5+tC_ofLD@0.6`): on 73–75, 0 of 9 targets miss the sum-of-parts prediction by more than 2 SE; on **91–93 (second use), 4 of 9 miss** (ev_95_105 z +2.7, ev_110p −2.0, gb_pull −4.5, gb_opp +3.2), every held number but the earned share is broken (runs 3.83, HR 1.04, K % 25.8, doubles 1.29): **"does not add"** by the rule. *Hypothesis:* the 91–93 misses follow each part's own seed-to-seed change (the map's pull gain +2.38 on 91–93 against +2.59 on 73–75), not an interaction; the parts' targets added exactly on their fit seeds.
+
+### Named limits (what would reach each; mechanisms named, not built)
+1. **A, the exit-speed tails:** no key or form here separates the two tails. *Measured:* the excess 110+ comes at every bat speed and survives a lower off-center loss, so it sits in squared-up contact; level keys move both tails together. *Mechanism (hypothesis):* the squared-up ceiling itself, the most a swing gives at a given bat and pitch speed (`top`, `collision`'s pitch-speed share, the noise above it), checked against MLB's exit speed by bat speed and by pitch speed; the backwards fastball / off-speed split points the same way (MLB's fastballs come off 3–5 mph harder than the engine's; its off-speed 1–2 mph softer). A cap at 102.5 mph is the best shape tried (both tails half way, HR −0.14 that a second lever would have to give back).
+2. **B, grounders' pull by speed:** a pull shift can't reach: the head's grounders are spread so wide that a third already go foul and the fair ones sit 38–41 % in the center band at every speed. *Mechanism (hypothesis):* a narrower grounder spray (the depth curve's spread on low balls), so the center mass moves to the pull side without crossing the line; the shift alone costs K % +2.6, BB % +1.0, GIDP −0.12.
+3. **C, liners' catch:** keys and liner templates can reach the liners' BABIP (the first-step template lands it on fresh seeds), but the 1,600 extra liner hits carry about 0.24 doubles a team-game the league needs. *Mechanism (hypothesis):* the liners' catch together with more doubles elsewhere (fly balls' hits: `lg_hard_fb` −.13 to −.16, too many outs), not the liners alone.
+
+### The architect's predictions (400) against the results
+A, branch (ii) through a contraction: **no** (iii); the contraction is the wrong shape (it empties 95–105), and the cap, the contrast form, does better. B, branch (ii): **no** (iii); the map lifts pull per bin but sends half the grounders foul (K % +2.6). C, "after A's arm about half the liners' excess is gone (the 110+ liners)": **no**, the excess is at 80–100 mph and A's arm takes none of it; "the rest (iii) or a small `catchAt` move": (iii) yes; `catchAt` moves BABIP .008 over its whole range.
+
+### The hypotheses, restated (R3)
+- "Which balls the bat makes" (the tails): **measured** as cells at every bat speed and by tercile (the contact, not the hitters' spread); the cause inside the contact is still a **hypothesis** (the squared-up ceiling), now narrowed by the read arm (not the off-center loss).
+- "Mean-preserving or top-only": **measured**, top-only fits better (R_A 2,597 against 3,213 at best).
+- "C's excess is A's tail": **refuted** (0.1 % at 105+).
+- "Outfield keys also catch hard fly balls" (reader 11): **measured** for every key on both bases; the liner-only template avoids it.
+
+### Read and report (not gated; 73–75 unless said)
+| | head | A cap | A + B map | A + C template | joint read |
+|---|---|---|---|---|---|
+| infield hits % / Speed slope | 4.36 / 0.674 | 4.42 / 0.684 | 3.76 / 0.438 | — | 3.67 / 0.474 |
+| opposite-field FB HR % | 7.08 | 6.50 | 6.61 | 6.76 | 6.35 |
+| weak FB / bloops hit rate | .263 / .643 | .257 / .639 | .257 / .637 | .259 / .625 | .266 / .629 |
+| pitches per PA | 3.906 | 3.909 | 4.097 | 3.910 | 4.088 |
+| errors / ROE / DP | .439 / .222 / .610 | .449 / .233 / .608 | .406 / .195 / .485 | .453 / .239 / .618 | .395 / .202 / .504 |
+| barrel % / hard-hit % | 6.52 / 31.9 | 5.52 / 31.8 | 6.18 / 30.6 | 5.56 / 31.9 | 6.27 / 30.7 |
+| a season's seconds (not trusted) | 119 | 111 | 97 | 144 | 92 |
+Bands: infield hits 2.52–2.96, slope 0.30–0.34 (B moves both toward them); opposite FB HR 4.86–5.43; weak FB .319–.330, bloops .661–.676. The batting ladders' Barrel and Raw Power rows were not re-run (no part reached; a cap or ceiling change would need c2's refit of the ladders' steps). Liners by distance (MLB `hit_distance_sc` against the engine's landing point) are in `mlb-balls.json` and the arms' ball reads, read only (definitions differ).
+
+### Tests changed
+None.
+
+### For the architect
+All three parts read (iii): no key, prototype or template here ships as is, and c2 can't be the planned "mechanisms + levers" packet without a new mechanism step. What c1b adds to c1's map (*measured*): the 110+ tail sits in squared-up contact at every bat speed (not the off-center loss, not the hitters' spread), the fastball / off-speed exit speeds run backwards, the grounders' problem is their spray's width (a third foul past the line), and the liners' extra hits are 80–100 mph balls in front of and behind the outfielders whose doubles the league total needs. `docs/plan.md`, `DESIGN.md` and `defaults.md` are not edited (the packet's rule); the defaults above are for `defaults.md`.
