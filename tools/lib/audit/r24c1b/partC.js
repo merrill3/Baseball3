@@ -14,7 +14,8 @@ const cellsC = HD.cells.C;
 const RC = (m) => cellsC.reduce((s, c) => s + ((m[c.id] - c.centre) / c.w) ** 2, 0);
 const TGT = ['babip_ld', 'lg_liners'], CO = ['lg_hard_fb', 'doubles'], HELD = PA.HELD;
 const READ = ['babip', 'runs', 'triples', 'babip_fb', 'babip_pu', 'lg_soft_gb', 'lg_hard_gb', 'weakfb_hit', 'bloop_hit', 'errors', 'sb', 'seconds', 'hr'];
-const armOn = (base, kv) => (base === 'head' ? kv : base + '+' + kv);
+const NAME = { 'route@1': 'route@1.0' };
+const armOn = (base, kv) => { kv = NAME[kv] || kv; return base === 'head' ? kv : base + '+' + kv; };
 // the pooled SE over every c1b single arm (part A's keys and grids on the head; part C's keys on both bases, paired with their base)
 function pooled(k) {
   let ss = 0, df = 0;
