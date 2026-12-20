@@ -1,0 +1,54 @@
+# R1 second reader: c2, the squared-up ceiling (`phase2-r24.md` 2.4; `state.md` 402)
+
+Read: 2.4, `state.md` 398, 401, 402, `routine.md`, charter 5, `pitch.js` 325–435, the SWING and TIMING keys, c1b's `out/` (step2, partA, forkA) and `balls.js` / `fork.md`. Read only; nothing run. Items marked *derived* are arithmetic on c1b's published numbers.
+
+## Blockers
+
+**R1-1 (blocker): criterion 2 is out of reach, and 402 item 4's reach check is wrong.** Item 4 says M1 reaches 110+ and "the rest" of 95–105 comes from M2. But c1b's cap family (`partA.md` 30–33) is a *trade-off curve*, not a range:
+
+| cap c | ev_95_105 | ev_110p |
+|---|---|---|
+| 100 | 29.17 | 0.11 |
+| 102.5 | 27.04 | 0.31 |
+| 105 | 23.96 | 0.69 |
+| 110 | 24.02 | 2.66 |
+
+Any cap that puts 110+ inside 1.37–1.83 (c about 107–108) gives **no 95–105 gain** (about 24.0). The +3.0 exists only where 110+ is killed. So M2 must supply the whole +4.5 (28.5 − 24.0), not "the rest".
+*Derived* (step2 histogram, summed over LA groups: 90–95 15.5 %, 95–100 14.1, 100–105 9.9): a +4 mph shift of every ball adds at most about +4.5 to 95–105. On only FF/SI (about half the balls, mean 86, so less mass near 91–101) it adds about +1.7 to +2.2; +3 mph adds about +1.7. M2 also *lowers* CH / FS / CU (88 → about 86), which removes mass from the bin. Net: criterion 2 (28.5) is not reachable with the named mechanisms.
+**Fix:** add a pre-set stop to step 1 (before any `js/` change): replay M1 (c1b's cap form, c about 107.5) and M2 (shift each type's EV to MLB's conditional mean) as *counterfactual transforms on the logged balls*, the way c1b's `proto.js` did. If the best joint point cannot show 95–105 ≥ 28.5 with 110+ in band, c2 stops as a measuring packet. The fork's stop covers only "neither H holds", not "both hold and the target is out of reach" (5.9). Do **not** lower 28.5 (5.12); make the reach check decide.
+
+**R1-2 (blocker): H1's test is arithmetic, not a test.** `evOf` = `top × Π(1−losses) + nEv`. So "EV > top × (1 − losses) before noise" is *exactly* "nEv > 0". That holds for about half of all balls and, by selection on a steep tail, for most 110+ balls (an engine with no ceiling problem passes). The ≥ 50 % threshold can't fail. It also isn't a ceiling: `top × (1 − losses)` is not the most the swing can give.
+**Fix:** define the ceiling as the physical one, `top` with no losses (Statcast's `1.23·bat + 0.23·release` on MLB's side, which `balls.js` 84 already uses for squared-up). Test (a) the share of 110+ balls with EV > ceiling, and the EV / ceiling distribution's upper tail (p99, share ≥ 0.95), **on both sides** (cache v2 has `bat_speed`, `release_speed`, `launch_speed`); (b) the counterfactual 110+ share with `nEv` set to 0 (*derived*: the evSd key moves 110+ by only +0.78 across its whole range, so zero noise gives about 1.9, still over the band's 1.83). Pre-set H1 as "the noise-free 110+ share is inside the band, or the EV / ceiling tail is MLB's".
+
+**R1-3 (blocker): M1's "noise one-sided" form has almost no reach, and the "soft knee on top" form is not what c1b measured.** The one-sided noise at its most (kept share 0) is the evSd key's effect, at most about −0.8 on 110+ and about +0.5 on 95–105 (partA, evSd row). The 402 reach statement borrows the cap's (EV after losses and launch angle, `proto.js` 26, 46) reach for a form ("`top` itself is the cap") that applies *before* the multiplicative losses. Those behave differently: a cap on `top` lowers every high-bat ball's mean, not just the tail.
+**Fix:** `fork.md` fixes M1's form as c1b's (a knee on the final EV, after the launch angle, applied to fouls' `out.ev` as `proto.js` did), because that is the only form with measured reach. State where it sits in `pitch.js` (line 420–436: `ev` is read by `out.contact` and `mis`; `mis` feeds nothing while `mishitBox` is 0). Drop the noise-only form or label it a diagnostic.
+
+## Fixes
+
+**R1-4 (fix): H2's candidate list misses the likely cause and the timing loss can't carry ≥ 50 %.** The gap to explain is large: engine FF − CH = −2.2 mph, MLB +4.8 (unconditional), so about 7 mph. The collision term alone gives FF +2 over CH at equal bat (0.2277 × 0.9 × 10 mph). *Derived* from c1b's sweep: the timeLoss key's whole range (×3) moves 95–105 by −1.3 and 110+ by −0.5, roughly 1 mph of mean EV, so removing its speed dependence moves FF − CH by 1–2 mph at most. The pitch-speed-dependent terms the plan doesn't list: (i) the *where* spread grows with `velo^veloSd` (2.7) and `life` (`expect`, 270–290), and the quality map (`quality`, 335) sends fair offsets onto N(mean, sd50) inside the band, so a higher-spread FF puts more mass near the band edge and so more off-center loss; (ii) `fair` narrows as (88 / typical)^2.5, which sets `u = offQ / fair`; (iii) `bar.perMs × tm` and `depthLoss` (both through `tm`, whose spread grows (speed / 92)^3, `TIMING.sdPow`); (iv) the location terms (`chaseOff`, `locLoss`) by type.
+**Fix:** step 1 logs every factor for each ball (the plan does), and the plan's fork (b) must say how a *multiplicative* chain is attributed (log-share of the FF − CH difference per factor, with the selection term, the different subset of contacts each type puts in play, reported as its own line). Add (i)–(iv) to M2's candidates. Also say now that if the dominant term is (i) or (ii), M2 can't be "independent of pitch speed": the same spread sets whiffs, fouls and K % (`veloSd` was fitted to MLB's whiffs, tune 728), and the packet goes to the "M1 only, named limit" branch rather than touching it.
+
+**R1-5 (fix): the criterion-3 benchmark is undefined: "loss that should depend on speed" against "shouldn't".** MLB's off-speed EV is lower partly through real timing and approach-angle effects, and hitters swing slower at off-speed pitches (fixing bat speed removes that part). No one has computed MLB's *conditional* order: c1b's table (forkA) is unconditional, so "FF and SI above CH, FS, CU" is an assumption (SI vs CU, FS vs CH at fixed bat speed are unknown). The slope of EV on release speed in cache v2 is estimable (`launch_speed ~ bat_speed + release_speed`) but is biased low by selection (balls in play, fast pitches mishit and fouled more), pitch type and location mix, and release speed is collinear with type.
+**Fix:** (1) pre-set the benchmark as *efficiency* = EV / (1.23·bat + 0.23·release) by pitch type (and by release-speed bin within a type), computed identically on both sides, balls in play; M2 targets the engine's efficiency gap to MLB's, not a physical slope. (2) Fit M2 to two numbers, the *within-type* slope (across pitchers' speeds) and the *between-type* gap, since the gap holds type effects (ride, VAA, timing) that are not pitch speed. (3) Write the MLB conditional order into step 1's output before criterion 3 is judged; if SI or CU at fixed bat speed is not above CH in MLB, criterion 3 is rewritten before the data (`fork.md`, pre-data). (4) A "should depend on speed" loss is any whose MLB-side counterpart (timing/efficiency by speed bin) shows a slope; the rest is the engine's.
+
+**R1-6 (fix): the 95–105 gate and the pitch-type gate have no lever of their own, and levers run out.** Levers named: M1 param (110+), M2 param (FF − CH), `collision` (runs), `bar.pow` (HR). `ev_95_105`, R_A, max EV and doubles are outcomes of those four. `bar.pow` is coupled: +1.1 on 110+ per unit (partA: +1.98 over a 1.8 range) while the cap needs 110+ at 1.37–1.83. The steps are solvable (M1 → 110+, `bar.pow` → HR, iterated) but `collision` for runs moves 95–105 (+21 over its range) and 110+ at once, so runs and the tails are one fit, not two.
+**Fix:** state the fit as a 3-parameter solve on 73–75 (M1, `bar.pow`, `collision` against 110+, HR, runs; M2 against the type gap) with the order written, and the stop if `collision` leaves its measured bounds (0.114–0.342).
+
+**R1-7 (fix): criterion 4's definition differs.** c1b's `maxev_mean` (`balls.js` 160) is the mean of hitters' season maxima, hitters with 300+ PA; 2.4 says "mean of the top 10". The engine's 118.1 and MLB's 111.2 were read the first way. A hitter's maximum also depends on balls in play per season, which differs by sample.
+**Fix:** use `maxev_mean` as c1b defined it, 300+ PA. *Derived*: the c=105 knee gives about 111.5 and c=107.5 about 112.8 (118 − the half above c), so ±2 holds only for c at most about 108; note it as a constraint on M1's c alongside 110+.
+
+**R1-8 (fix): seed misuse risks.** (a) Fit seeds for steps 3's `calibrate.js --part=fit`, `base-r24.json` and the re-pinning are not named; if any uses 79–90, the judge is spoiled (charter 13). (b) 91–93 has already been read twice for the cap in c1b ("second use"); a third read is not independent, so the "second read" in 2.4 should be a *fresh* set. (c) Criterion 1 needs the head's R_A on 85–90, which is a read of the judge seeds on the unchanged engine; say it is made once, with the noise check's engine (79–84) *not* reused. (d) The weights in R_A are fixed at the head's 73–75 SE (`step2.js` 19), so the 60 % ratio is stable; but 28 of 54 cells are under-powered, so name R_A's judge-seed floor (head vs head on 79–84) to prove 60 % is above noise.
+**Fix:** write all four lines into `fork.md` and `state.md` 403.
+
+## Notes
+
+**R1-9 (note): numbers moved that nobody gates.** Barrel % (cap: 6.52 → 5.52, MLB 7.3, away), hard-hit % (31.9 against 39.8; M2 should raise it), fouls' EV and foul_95 (a foul's `out.ev` goes through the same function; 14.7 against 7.7), opposite-field FB HR % (7.08 → 6.50, band 4.86–5.43, toward), infield hits and the Speed slope (grounders' EV), pitches per PA, a season's time. They are in "read, not gated"; add barrel % and the hard-hit share to the *held-or-toward* list (they are MLB-banded) so M2's expected rise doesn't count as a pass by default.
+
+**R1-10 (note): triples and GIDP are "held" at the head's value but one is over band and one under**; the 2-SE rule treats a move toward the band as passing, which M2 (faster fastballs) may do by accident. Fine, but report them.
+
+**R1-11 (note): doubles.** The plan's hypothesis (doubles follow the 95–105 fill) is unsupported: the cap at 100 *lowered* doubles (1.53) and 102.5 held 1.549; M2 moves liners' EV by type. Not a blocker, but doubles are gated in 5 and have no lever, so expect a report, not a fit.
+
+**R1-12 (note): the engine's type set has no ST, SV, KC** (forkA table), so criterion 3 covers FF, SI, FC, SL, CU, CH, FS only; write that.
+
+## Verdict
+Do not dispatch as written. R1-1 to R1-3 mean the packet as specified cannot pass criterion 2 and its first fork is vacuous. Fixes: redefine H1 (R1-2); fix M1 to c1b's form (R1-3); add the counterfactual reach stop to step 1 (R1-1); add the efficiency benchmark and the missing H2 candidates (R1-4, R1-5). The plan keeps its gates (5.12); it gains a decisive early stop.
