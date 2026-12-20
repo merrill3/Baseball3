@@ -1,0 +1,9 @@
+season pAcap@102.5 91
+season pAcap@102.5 92
+season pAcap@102.5 93
+speed pAcap@102.5 73
+speed pAcap@102.5 74
+speed pAcap@102.5 75
+speed pAcap@102.5 91
+speed pAcap@102.5 92
+speed pAcap@102.5 93

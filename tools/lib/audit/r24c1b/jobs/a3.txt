@@ -1,0 +1,9 @@
+season pAcap@102.5 73
+season pAcap@102.5 74
+season pAcap@102.5 75
+season head 91
+season head 92
+season head 93
+speed head 91
+speed head 92
+speed head 93
