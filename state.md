@@ -6436,3 +6436,86 @@ All three parts read (iii): no key, prototype or template here ships as is, and 
 - **Next:** R1 second reader (a Sonnet cloud session), then its findings answered here, then the Duet prompt to the owner.
 - **R1 answered** (`docs/overhaul/reviews/c2-reader.md`; the reader pushed it onto the Phase 2 branch directly, `55a8cc8`, a review file only): **all 12 findings accepted**, written as `phase2-r24.md` 2.4b. The three blockers: my reach check was wrong (R1-1: c1b's cap is a trade-off curve, so a cap that puts 110+ in band adds about nothing at 95–105; M2 must supply nearly all of the +4.5, and the reader's arithmetic says it likely can't); H1's test was arithmetic (R1-2: it was just `nEv` > 0); M1's noise-only form has almost no reach (R1-3). Fixes: a counterfactual reach stop in step 1 (transforms on logged balls) before any `js/` change; H1 against the physical ceiling on both sides; M1 = c1b's knee; the efficiency benchmark and more H2 candidates; one 3-parameter solve; c1b's `maxev_mean`; fresh second-read seeds 97–99.
 - **Prediction, revised:** c2 most likely **stops at step 1's reach check as a measuring packet** (no strike), with H1 true and H2's dominant term the speed-driven *where* spread, which can't be changed without moving whiffs. Then goal A needs a mechanism that moves the 80–95 pile-up itself (the spread of losses, not the ceiling). **Main risk:** the step 1 logging and counterfactuals are a big build for one packet.
+
+## 403. R2.4c2: the squared-up ceiling; step 1's reach stop fires, so c2 is a measuring packet (no strike) (Dec 20, 2026; branch `claude/r24c2-ceiling` from `claude/optimistic-rubin-5osy34` at `df9ea3d`; a Duet thread session, Opus medium; `phase2-r24.md` 2.4 with 2.4b; tools only, ships nothing; `js/` and `tune.js` untouched)
+
+### Defaults that shape scope (all Claude's defaults)
+- **The reach stop is read on the buildable set** (`fork.md` 7): H1 holds and H2 doesn't, so the set is M1 alone (c1b's knee). The full M1 × M2 grid misses too (best 24.66), so the branch doesn't hinge on this rule. Option not taken: read the stop on the whole grid whatever H2 says.
+- **H1 (b) compares the engine's EV / `top` with MLB's EV / C** (2.4b R1-2 read literally: each side's own physical ceiling). The engine's EV / C, the same formula on both sides, is beside and also above MLB's (10.92 % against 10.63 %, difference 0.29 against 2 SE 0.26), so (b) holds either way. Option not taken: the formula on both sides as the test.
+- **H2 asks one term at ≥ 0.5 of the gap** (2.4 fork b as 2.4b defines it). The three timing-driven terms (depth 0.31, bar 0.15, time 0.05) together explain 0.50; this is a read, not a decision. Option not taken: count them as one loss (it would not change the branch: M2 at full strength doesn't reach).
+- **"At fixed bat speed"** = direct standardization to MLB's competitive balls-in-play bat-speed mix, 2 mph bins 60–86, cells with n ≥ 30, the same weights on both sides. Option not taken: a regression on bat speed.
+- **M2's transform** moves each type's mean efficiency to MLB's per 2 mph bat bin (bins merged toward 72 mph until both sides have 200 balls), λ 0–1. Option not taken: also matching the within-type release-speed slope in the transform (it is the step-2 fit's second number, not the reach's).
+- **"What would reach", after the fork's answer** (`12576db`): six more transform families on the same logged balls (each loss shrunk, the noise removed, a soft ceiling on EV / `top`) and the efficiency distribution. Read only, not pre-set, no fork reads them. Option not taken: stop at the grid.
+- **Coupling rows:** the head is the only engine arm (no lever moved, no row); the reach check's transform points went in as 30 POINT rows of two new emulated levers (`PROTO.c2.knee`, `PROTO.c2.effMLB`) on `ev_95_105`, `ev_110p` and `hard_hit_pct` only, each `approx` with the note that it is a transform, not an engine arm. Option not taken: no rows.
+- **Not run (the stop fired):** steps 2 and 3, the solve, seeds 97–99, the noise check and the judge (79–90 never read), `calibrate.js`, the ladders, the drift kit, `seasontest.js`, `boot-check.js` (`js/` unchanged).
+- **No "decided while you were away" items:** the branch is the pre-set fork's reading.
+
+### What was made (`tools/lib/audit/r24c2/`)
+- `fork.md` (step 0, `2caf966`, before any number); step 1's fork answer `12576db` (`out/fork1.md`, `out/step1.json`), before any `js/` change (there is none); the reads after it in the next commit.
+- `proto.js` (the patched `pitch.js` held in memory: `evOf` stores `top`, `along`, the five factors, the off-center loss without its location part, `nEv`, u, `fair`, tm, `outside`; no draw added, no value changed), `run.js` (one arm, one season through `exportSeasons`, with a parts side file per contact, fouls in), `check.js`, `ev.js` (one reader for both sides: balls in play with bat and release speed, the competitive filter, joined parts), `step1.js` (T1–T6, H1, H2, MLB's order written first, the reach grid, the branch), `render1.js`, `diag.js`, `effhist.js`, `coupling-rows.js`.
+- `out/`: `runner-check.json`, `step1-mlb.json` (written before any engine file was read), `step1.json`, `step1.md`, `fork1.md`, `diag.md/json`, `effhist.md/json`, `coupling-rows.json`.
+- **The runner check:** the head through c2's patched path on 73, 74 and 75 reproduces c1b's head line on each seed (all 102 values equal), parity holds (seed 73: runs 21,622), `checks` 0, every contact matched (261–263 k a season), and on every logged contact `top × Π factors + nEv` rounds to the recorded exit speed (0 mismatches).
+
+### The gates
+- `git diff df9ea3d -- js` empty; `tune.js` unchanged.
+- `node tools/test.js`: all tests passed (325; none added or changed).
+- `node tools/gametest.js 1000 7`: all checks passed, **checksum 709832db**.
+- `fork.md` (`2caf966`) before the first `out/` commit (`12576db`); step 1's fork answered at `12576db`.
+- Seeds: 73–75 only. 97–99 and 79–90 not read (97–99 and the `c2-` prefix checked unused by grep first).
+
+### Step 1, MLB against the head (*measured*; `out/step1.md`)
+**Exit speed by type at fixed bat speed** (competitive balls in play; mph, SE):
+| | FF | SI | FC | SL | CU | CH | FS |
+|---|---|---|---|---|---|---|---|
+| MLB | 92.10 (0.06) | 90.13 (0.09) | 88.51 | 88.59 | 88.77 | 86.83 (0.09) | 87.61 |
+| head | 87.10 (0.04) | 87.75 (0.06) | 88.84 | 89.04 | 89.69 | 89.39 (0.08) | 89.57 |
+- **MLB's conditional order** (written to `step1-mlb.json` before the engine was read): FF > SI > CU > SL > FC > FS > CH. All six criterion-3 pairs are more than 2 SE from 0 in MLB, each with FF or SI above (FF − CH 5.26 ± 0.09, SI − CU 1.36 ± 0.14), so criterion 3 stands as 2.4 wrote it. The head has every one of them backwards (FF − CH −2.29).
+- **Efficiency** (EV / (1.23 bat + 0.23 release)): MLB FF 0.835, CH 0.801; the head FF 0.792, CH 0.826. Within a type, efficiency falls with release speed on both sides, MLB −0.0013 a mph (SE 0.00007), the head −0.0024.
+- **EV on release speed at fixed bat speed:** MLB +0.214 a mph (SE 0.004; squared-up +0.143); the head **−0.166** (squared-up +0.034), against its own formula's +0.205. In the engine, a faster pitch comes off *slower* at the same bat speed.
+- **The ceiling's shape (T3):** at every bat-speed bin from 62 mph up, the head's p99 is 1–3 mph over MLB's and its max 0–6 mph over (`step1.md`).
+
+**H1, the ceiling leaks: holds** (by (b)).
+- (a) the noise-free 110+ share (nEv = 0 on the logged balls) is **2.24 %**, outside 1.37–1.83 (the head 2.65; noise-free 95–105 24.39). Does not hold: the noise makes about 0.4 of the 1.1-point excess.
+- (b) balls at ≥ 0.95 of the ceiling: the head **16.50 %** (EV / `top`, SE 0.08) against MLB **10.63 %** (EV / C, SE 0.11); 5.9 points, 2 SE = 0.26. Holds.
+- Beside: of the 110+ balls, 65.8 % are above the engine's own `top` (41.9 % above C), against MLB's 3.2 % above C; EV / ceiling p99 1.047 against 0.995.
+
+**H2, the pitch-speed share lost in the losses: does not hold** (the rule: one term ≥ 0.5 of the gap).
+Standardized Δ log efficiency, FF − CH: MLB +0.0463, the head −0.0458; gap G = 0.0921 (about 8 mph at this speed). The head's FF − CH by term:
+| ceil | offLoc | offU | bar | time | loc | depth | noise | selection |
+|---|---|---|---|---|---|---|---|---|
+| −0.0014 | +0.0028 | −0.0015 | −0.0134 | −0.0046 | 0 | **−0.0282** | +0.0006 | +0.0002 |
+| share of G: 0.015 | −0.030 | 0.017 | 0.146 | 0.050 | 0 | **0.306** | −0.006 | |
+*Measured:* the speed-driven *where* spread through `u` (offU) carries almost none of it (0.017); **the depth loss carries the most** (0.31), then the bar's timing part (0.15) and the timing loss (0.05): the three losses that read tm, whose spread grows with pitch speed (`TIMING.sdPow`), together 0.50 of the gap. The same three terms lead every pair (FF − FS, FF − CU, SI − CH). The reader's and the architect's guess (the where spread, 402) is **refuted**.
+
+### The counterfactual reach check: the stop fires (*measured on transforms*; `out/step1.md`)
+| point | ev_95_105 | ev_110p | maxev_mean | R_A | hard-hit | FF − CH |
+|---|---|---|---|---|---|---|
+| the head | 24.01 | 2.65 | 118.1 | 2,984 | 31.9 | −2.29 |
+| **M1 (buildable), best: c 107.5** | **24.01** | 1.39 | 112.8 | 2,819 | 31.9 | −2.25 |
+| M1 c 102.5 / 100 (110+ under band) | 27.17 / 29.26 | 0.29 / 0.10 | 110.3 / 109.1 | 2,638 / 2,804 | | |
+| M2 alone, λ 1 | 24.62 | 5.00 | 122.0 | 3,627 | 36.6 | +5.13 |
+| best of M1 × M2: λ 0.75, c 105.5 | 24.66 | 1.41 | 113.1 | 2,513 | 35.4 | +2.99 |
+Needed: `ev_95_105` ≥ 28.5 with 110+ in 1.37–1.83 and `maxev_mean` within 2 of 111.2. **No point of the grid reaches** (c1b's knee is a trade-off curve, and above c 105 it adds nothing at 95–105, R1-1; M2 lifts fastballs and drops off-speed balls by type, which moves mass to 110+ more than into 95–105). **Branch: a measuring packet, no strike** (goal A's two strikes unused).
+
+### What would reach (read only, after the fork's answer; `out/diag.md`, `out/effhist.md`; transforms, *hypothesis* for how the engine would play)
+- **Only a higher level reaches 28.5**, and every such point breaks the histogram's shape: the off-center loss at 0.8 of itself with M2 and a knee at 104 gives 28.62 (110+ 1.39, hard-hit 39.8, barrel 8.4 against MLB's 7.3, mean EV 89.6 against 88.6) but R_A only 2,504 (−16 %, the pass rule asks −40 %); the timing-driven losses at 0.7 of themselves with a knee at 108 give 29.74 with R_A 3,081 (up); all losses at 0.8: 30.26 with R_A 3,977. The noise removed (any share) and a soft ceiling on EV / `top` (a 0.85–1.05) give at most 26.5.
+- **The efficiency distribution** (EV / C, competitive balls in play) is close to MLB's below 0.9 (head 0.808 mean against 0.820), but the head has **23.5 % in 0.90–1.00 against MLB's 29.4 %**, 2.6 % above 1.0 against 0.6 %, and twice MLB's share below 0.5. The swings' ceilings are narrower than MLB's too: C ≥ 115 for 12.2 % of the head's balls against 16.2 % (105–110: 36.0 against 30.7), with the same mean bat speed (71.8 against 72.1).
+- **So (*hypothesis*, from the reads):** the missing 95–105 balls are the well-hit balls of fast swings on fast pitches: the engine loses too much on them through the tm-driven losses (depth, bar, timing), and spreads its squared-up balls past the ceiling instead of just under it. A strike-2 mechanism would (1) make the depth and timing losses not grow with pitch speed (the term H2 names, with MLB's +0.21 slope and the FF − CH gap as its two numbers), together with (2) a ceiling relative to each swing's own `top` (not an mph knee), and (3) a look at why the engine's swing-ceiling C is narrower than MLB's (the bat × release spread). The transforms say (1) and (2) alone don't reach 28.5; whether they reach with (3) is not measured.
+
+### The architect's predictions (402, revised) against the results
+"c2 most likely stops at step 1's reach check as a measuring packet (no strike)": **yes**. "H1 true": **yes**, by (b); (a) fails (noise-free 2.24, the reader's derived 1.9 was close). "H2's dominant term the speed-driven where spread": **no** (0.017 of the gap); it is the depth loss (0.31), with the bar's and the timing loss's tm parts, 0.50 together, so H2 fails the one-term rule but a pitch-speed-driven loss is named. "Goal A needs a mechanism that moves the 80–95 pile-up itself (the spread of losses, not the ceiling)": partly; the efficiency read puts the shortfall at 0.90–1.00 of the ceiling, the fast-swing, fast-pitch, well-hit balls.
+
+### The hypotheses, restated (R3)
+- H1 "the ceiling leaks": **measured**, holds by the tail (16.5 % against 10.6 % at ≥ 0.95 of the ceiling; 66 % of 110+ balls over `top`); the noise alone is not the whole 110+ excess (2.24 noise-free).
+- H2 "the pitch-speed share is lost in the losses": **measured**: the loss is real (EV falls with release speed at fixed bat speed, −0.17 against MLB's +0.21) and sits in the tm-driven losses, but no single term reaches half the gap.
+- "M2 supplies the +4.5 at 95–105" (402's first reach): **refuted** (+0.6 at most).
+- "The where spread reverses the order" (402 revised, R1-4): **refuted** (offU 0.017).
+
+### Read and report
+Hard-hit 31.9 % (MLB 39.8), barrel 6.52 (7.3), mean EV 87.0 (88.6), max EV a hitter-season 118.1 (111.2): unchanged from c1b (same engine). The B and C reads (grounder spray by EV, liners' BABIP) are c1b's (no engine change). The batting ladders were not re-run (no engine change).
+
+### Tests changed
+None.
+
+### For the architect
+c2 stopped at the pre-set reach check: the knee alone gives 24.0 at 95–105 with 110+ in band, and the knee with every type moved to MLB's efficiency gives 24.7. Goal A has no strike. Step 1 changes the picture in two ways (*measured*): the pitch-type order runs backwards because the **depth, bar and timing losses grow with pitch speed** (the engine's exit speed falls 0.17 mph a mph of release speed at fixed bat speed, MLB's rises 0.21), not because of the where spread; and the 95–105 shortfall is a **shortage of balls at 0.90–1.00 of the ceiling** with an excess above it. No transform tried reaches 28.5 without raising the whole level and breaking the histogram. A strike-2 packet would need the tm-driven losses made speed-neutral, a ceiling relative to `top`, and a check of the swing-ceiling's spread together, with its own reach check first. `docs/plan.md`, `DESIGN.md` and `defaults.md` are not edited (the packet's rule); the defaults above are for `defaults.md`.
