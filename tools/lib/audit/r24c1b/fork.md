@@ -179,7 +179,7 @@ Arms on 73–75 at both ends of each bound (one arm for `locLoss`, whose low end
 **The excess:** in each `ldc` cell, excess = n_head × (rate_head − rate_MLB), on the arm part C reads first (the head; and A's chosen
 arm, read beside); cells with excess ≤ 0 add nothing. Each positive cell's excess is split over **its hits** by their engine-only
 category, in proportion: **(a) over the infield** (the hit's height > 8.3 ft crossing the middle infielders' depth, and not touched
-by an infielder), **(b) infield** (first touched by an infielder), **(c) outfield in front**, **(d) outfield behind** (the
+by an infielder; 8.3–9.8 ft, amendment 1), **(b) infield** (first touched by an infielder), **(c) outfield in front**, **(d) outfield behind** (the
 outfield touch "at" goes half to each), **(e) at 105+ mph** (the cell's EV ≥ 105, whatever its category, counted first).
 **The row chosen:** if (e) holds ≥ 50 % of the total excess → **row E: A's tail, no C work** (C's sweep still runs on A's arm, as
 2.3a asks, to read whether the excess is gone). Otherwise the row with the largest share among (a)–(d); **a second row** also if its
@@ -241,3 +241,12 @@ and steals read beside from the league line.
 7. The gates: `git diff b92debc -- js` empty (and `tune.js` unchanged); `node tools/test.js` all tests passed; `node
    tools/gametest.js 1000 7` checksum 709832db; this file's commit before the first `out/` commit, and the row commit before part
    C's part 2's first number.
+
+## Amendment 1 (Dec 20, before any c1b measure was read for a choice; committed before the head's reads)
+The reader's smoke test on the head's seed 73 (the tool check, not a step-2 read) showed that category (a) as written in 6.1 and
+6.2 ("over the infield": height > 8.3 ft where the path crosses the middle infielders' start distance, no infield touch) takes
+nearly every outfield liner (20,748 of the 25,024 fair liners that season), because a 10–25° liner is far above 8.3 ft at 140–150
+ft; so the outfield rows could never be chosen. **Fixed (Claude's default):** (a) is a liner that crosses the middle infielders'
+depth **between 8.3 and 9.8 ft** (above today's `BALL.reach` and within the reach key's high arm, the balls a higher reach could
+catch) with no infield touch; a liner higher than 9.8 ft there is classed by its first touch like any other (infield, outfield in
+front / behind / at). No other rule changes; this is the only use of that test's numbers.
