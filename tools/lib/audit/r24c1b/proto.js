@@ -5,6 +5,8 @@
 // both read B3.tune._c1b and are off (A returns its input, B returns 0) when it is absent, so the head plays exactly as the engine.
 // Part C's templates are hooks on B3.ball.inPlay: for a contact with 10 <= LA < 25 only, a fielder value is scaled for that play
 // and restored after it (no random draw).
+//   C templates: reachLD (BALL.reach + v on a liner's play), infLD / ofLD (those fielders' first step x v), backLD (outfielders' route x v
+//   on a liner landing behind their mean start distance).
 //   B3.tune._c1b = { A: { k, m: [m_lt10, m_10_25, m_25_50, m_50p], mAll } | { cap }, B: { s: [s60, s85, s110] }, C: { t, v } }
 'use strict';
 const fs = require('fs');
@@ -68,6 +70,11 @@ function installC(B3) {
     if (P.t === 'reachLD') set(T.BALL, 'reach', T.BALL.reach + P.v);
     else if (P.t === 'infLD') for (const p of INF) set(T.POS[p], 0, T.POS[p][0] * P.v);
     else if (P.t === 'ofLD') for (const p of OF) set(T.POS[p], 0, T.POS[p][0] * P.v);
+    else if (P.t === 'backLD') { // a liner landing behind the outfielders' mean start distance: their route speed x f for this play
+      const fp = B3.ball.flight(c, g.park), F = B3.data.FIELD.pos;
+      const r0 = OF.reduce((a, p) => a + Math.hypot(F[p][0], F[p][1]), 0) / 3 + (T.BALL.ofDeep || 0);
+      if (fp && fp.land && fp.land.r > r0) { const t = g.teams[1 - g.half]; for (const p of OF) { const id = t.byPos[p], fld = t.inp[id] && t.inp[id].fld; if (fld) set(fld, 'route', fld.route * P.v); } }
+    }
     else throw new Error('r24c1b proto: unknown template ' + P.t);
     try { return ip.apply(this, arguments); } finally { for (let i = saved.length - 1; i >= 0; i--) saved[i][0][saved[i][1]] = saved[i][2]; }
   };
