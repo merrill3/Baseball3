@@ -1,0 +1,6 @@
+season pAcap@102.5+pB@21,30,26.5 91
+season pAcap@102.5+pB@21,30,26.5 92
+season pAcap@102.5+pB@21,30,26.5 93
+speed pAcap@102.5+pB@21,30,26.5 91
+speed pAcap@102.5+pB@21,30,26.5 92
+speed pAcap@102.5+pB@21,30,26.5 93
