@@ -1,0 +1,26 @@
+{
+ "what": "the head through c1b run.js (patched pitch.js, terms off) on seed 73 against c1 head s73 league line",
+ "compared": 102,
+ "differ": [],
+ "parity": {
+  "cache": {
+   "games": 2433,
+   "R": 21622,
+   "PA": 185194,
+   "K": 42166,
+   "BB": 15824
+  },
+  "season": {
+   "games": 2433,
+   "R": 21622,
+   "PA": 185194,
+   "K": 42166,
+   "BB": 15824
+  },
+  "checks": {
+   "bases": 0,
+   "outs": 0,
+   "order": 0
+  }
+ }
+}
