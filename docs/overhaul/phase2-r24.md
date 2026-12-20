@@ -156,8 +156,51 @@ Two **pair arms** after the singles, chosen by a rule written in `fork.md` befor
 - (R1-17) No c1 run reused unless the runner check holds; seed strings `c1b-s<seed>…`. (R1-20) **The smallest set that reaches a target; one key a target**; a prototype competes on the same rule.
 **Read beside (R1-18):** A: mean EV, hard-hit %, barrel %, squared-up %, max EV per hitter, EV by pitch type, `mis`, fouls' exit speeds, weak fly balls and bloops, every EV-based ledger group, and the batting ladders' Barrel and Raw Power rows (a contraction changes every hitter's ladder: c2 would refit the steps). B: `babip_gb`, runs, DP by route, the fair / foul split, pitches per PA, ROE. C: doubles, triples, outfield assists, the hard-fly and pop-up ledger groups, tag-ups and steals that read catch times.
 
-### 2.4 c2 (written after c1b's report)
-A shipping packet from c1 and c1b's forks: the mechanisms c1b's branch (ii) names, built in `js/`, with the keys from its branch (i) and c1's reachable keys, each with one target (5.7), with the full routine: the plan review (5.10), the coupling rows, the reach check from c1 / c1b, R1, predictions, the noise check on 79–84, the judge on 85–90 (R5: level parts on the six-seed mean), the ledger on the fixed exporter. It counts as strike 1 of the contact goal.
+### 2.4 c2: the squared-up ceiling (goal A, the exit-speed tails; strike 1; Opus medium, a Duet thread (owner's rule); diagnose in the sandbox, then ship; report `state.md` **403**)
+
+**Why** (*measured*, c1b, `state.md` 398, 401): the contact pass split into three goals (Claude's default, flagged; `defaults.md` Dec 20), and A goes first. c1b located the tails **in the contact, not the hitters**:
+- at every competitive bat speed from 66 mph up, the engine's share of balls at 110+ is 1.6–11× MLB's, and its 95–105 share is 3–9 points short; mean EV at a bat speed is 1.4–2.4 mph under MLB's at 68–80 mph and over it above 82;
+- **exit speed by pitch type runs backwards:** FF 86.0 (MLB 90.9), SI 86.7 (89.4); CH 88.2 (86.1), FS 88.4 (86.7), CU 88.5 (87.5);
+- the max EV of a hitter-season is 118.1 (MLB 111.2); squared-up 41.6 % (43.0) is near MLB's, so the problem is not how often the ball is squared up but **what a squared-up ball gives**;
+- lowering the off-center loss fills 95–105 but leaves 110+ (the read arm); a top-only cap at 102.5 takes 110+ to 0.31 % (below MLB's band) and fills 95–105 only half way (27.0 against 30.1–30.9), breaking HR (0.99), runs (4.32) and doubles.
+
+**The engine today** (`pitch.js` 375–420): `top = along × (collision × pitch speed × plateShare + (1 + collision) × bat)`, then the losses multiply it down (off-center `offLoss` to `offPow` × `square` × `soft` × familiarity × `chaseOff`; along the bat `bar`; the depth's `depthLoss`; timing `timeLoss`; the edge), and noise (`bar.sd`, `evSd`) is added on both sides of the result. The ceiling is not a ceiling: noise can carry a squared-up ball above the most the swing can give, and nothing in the losses depends on the pitch's speed except through the timing error.
+
+**Two hypotheses (R3: *hypotheses*, to be measured in step 1 before anything is built):**
+- **H1, the ceiling leaks:** the noise above `top` makes the 110+ tail and the 118 mph maxima; MLB's exit speed sits under a hard physical ceiling for a given bat and pitch speed.
+- **H2, the pitch-speed share is lost in the losses:** the formula's pitch-speed term exists, but some loss grows with pitch speed (timing, perceived speed, the depth) and more than cancels it, so fastballs come off softer. Fixing it shifts the fastballs' and sinkers' balls (about half of all balls in play) up by several mph: *reach (worked out, hypothesis)*: a +3 to +5 mph shift on FF / SI balls moves mass from the 80–95 pile-up into 95–105, the bin the cap alone could not fill.
+
+**Step 0:** `tools/lib/audit/r24c2/fork.md`, committed before any number: the decomposition's measures, the two mechanisms' forms and parameters with bounds, the targets and bands, the levers (one per moved target), the fork below, and the predictions. Reuse c1b's runner, reader, bands and histogram (`tools/lib/audit/r24c1b/`; c1's `bands.json`); seed strings `c2-s<seed>…`.
+
+**Step 1, the decomposition (sandbox, 73–75; c1b's seeds, already used for choosing):**
+1. **MLB's side (cache v2):** exit speed on competitive swings by bat speed (2 mph) × pitch speed at release (2 mph) for squared-up and all contact; the slope of exit speed on pitch speed at fixed bat speed (MLB's `q × plateShare`, to compare with the engine's `collision × 0.9`); the 99th percentile and max by bat-speed bin (the ceiling's shape); exit speed by pitch type at fixed bat speed.
+2. **The engine's side:** each contact's `top`, every loss factor, the noise drawn and the final EV, logged through the patched `pitch.js` copy (c1b's `proto.js` way, R1-10); the same tables. **Which term reverses the pitch-type order** (the loss with the largest FF-minus-CH difference) and **how much of 110+ sits above `top`** (noise over the ceiling) are the two answers.
+3. **The decomposition's fork (pre-set):** (a) H1 holds if ≥ 50 % of 110+ balls have EV > `top` × (1 − their losses) before noise, i.e. the noise carried them; (b) H2 holds if one named loss explains ≥ 50 % of the FF − CH gap from MLB's at fixed bat speed. **Neither holds → stop: c2 becomes a measuring packet that names the limit** (not a strike; goal A's two strikes stay unused) and reports what the decomposition found.
+
+**Step 2, the mechanisms (built in `js/core/pitch.js` and `tune.js`, only those step 1 supports):**
+- **M1, a one-sided ceiling** (if H1): the noise is taken below `top` only (one parameter: the share of the noise's spread kept above `top`, 0 → 1, the head 1), or `top` itself is the cap with a soft knee (one parameter: the knee's width in mph). The form is chosen in `fork.md`, not after the data.
+- **M2, the pitch-speed share restored** (if H2): the named loss is made independent of pitch speed by MLB's measured rule (for example, the timing loss read against the pitch's *perceived* time rather than its speed, or the depth loss in time not feet), one parameter at most, fitted to **MLB's EV-on-pitch-speed slope at fixed bat speed** (step 1's table), never to the histogram.
+- **One lever per moved target (5.7), named now:** the 110+ share → M1's parameter; EV by pitch type (FF − CH) → M2's parameter; **runs → `SWING.collision`** (the formula's own constant, which sets the level of every squared-up ball, so it hides no one type's error, tie-breaker 3); **HR → `SWING.bar.pow`** (the barrel's top: c1b's sweep moves HR +0.49 across its range with the 110+ tail moving +1.98, so it is fitted after M1); **doubles → not given a lever:** *hypothesis* they follow the 95–105 fill (c1b's cap broke them by emptying 100–110); if they break, it is reported, not fitted. `PIT.soft` is **not** a lever (R2.5 retires it).
+
+**Step 3, the refit and the gates (ship):**
+- `node tools/calibrate.js --part=fit` (the rating steps: a ceiling changes Barrel's and Raw Power's worth), then `node tools/calibrate.js`; `test.js`, `gametest.js 1000 7` (a new checksum, recorded), `seasontest.js`, `boot-check.js`.
+- The batting ladders (`tools/batladder.js`): Barrel and Raw Power rows re-read; the pitch ladders' EV columns.
+- The drift base: `base-r24.json`'s ledger and league rows read on the shipped engine; rows that move are re-pinned in c2's commit with the reason, ladders never re-pinned without the reshuffle rule (R2.4t's rules).
+
+**The pass rule (pre-set; judged on the six-seed mean of 85–90, R5; the noise check first on 79–84 with the unchanged engine, 5.6, widening bands if it fails the whole rule more than 1 in 10):**
+1. **R_A** (c1b's weighted residual over the histogram's cells) at most **60 %** of the head's on the judge seeds (head 2,984 on 73–75; the cap reached 87 %);
+2. `ev_110p` inside its band (1.37–1.83) and `ev_95_105` at least **28.5** (≥ 75 % of the way from 24.0 to 30.1);
+3. **the pitch-type order right:** FF and SI above CH, FS and CU at fixed bat speed, and the FF − CH gap within ±1.5 mph of MLB's;
+4. max EV per hitter-season (mean of the top 10) within 2 mph of MLB's;
+5. **held:** runs 4.3–4.6, HR in its band, K %, BB %, doubles, triples, GIDP, the earned share at the head's value or moved toward their bands (c1b's 2-pooled-SE rule); the ledger's EV-based groups not moved away by more than 2 SE.
+**The fork:** all five → ship (goal A done); 1, 2 and 5 but not 3 → ship M1 only and log the pitch-type order as a named limit for R2.5 (not a strike if M2 was never built); any of 1, 2 or 5 fails → **strike 1**, the engine left at the head, and c2's report names what the next attempt (strike 2) would change. A third build needs the owner's OK (R2).
+
+**Read and report (not gated):** B's and C's targets on the shipped engine (grounder spray by EV, liners' BABIP by cell, `lg_hard_fb`), so c3 and c4 are planned from the new contact; hard-hit %, barrel %, squared-up %, fouls' EV, weak fly balls and bloops, opposite-field FB HR %, infield hits and their Speed slope, pitches per PA, a season's time.
+
+**Gates:** `fork.md` before the first `out/` commit; step 1's fork answered before any `js/` change (its commit hash quoted in the report); seeds: choices on 73–75 (and 91–93 for a second read, labelled), noise 79–84, judge 85–90 read once; 79–90 never used for a choice. Coupling rows for every arm (head = c2's starting commit). Report in `state.md` **403**; the completion message "report pushed".
+
+### 2.4a c3 and c4 (written after c2's report)
+c3 = B, a narrower grounder spray (the depth curve's spread on low balls, c1b's named mechanism); c4 = C, the liners' catch with the doubles moved elsewhere, or folded into R2.5 if c2 and c3 leave it small. Each with the full routine, and its own two strikes.
 
 ## 3. R2.4: spin and seams, the sweeper, generation and the Overall (the outline; each packet written in full, with the routine, before its dispatch)
 
