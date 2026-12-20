@@ -213,6 +213,36 @@ Two **pair arms** after the singles, chosen by a rule written in `fork.md` befor
 - (R1-8) **Seeds:** the second read uses fresh seeds **97–99** (`c2-s97…`), not 91–93 (already read twice); `calibrate.js --part=fit` and the drift kit keep their own fixed seeds (never 79–90); the head's R_A on 85–90 is read once with the judge; R_A's noise floor (head against head on 79–84) is reported, to show 60 % is above noise.
 - (R1-9) **Held or toward their bands, added to criterion 5:** barrel % and hard-hit %. (R1-10, R1-11) Triples (over) and GIDP (under) reported as they move; doubles have no lever, so a break is reported, not fitted.
 
+### 2.4c c2m: the swing ceiling's spread and the joint reach (goal A; measure, ships nothing; Sonnet, a cloud session (Claude's default: a tightly specified read on c2's own tools); report `state.md` **405**)
+
+**Why** (*measured*, c2, `state.md` 403, 404; the owner's choice, Dec 20: "measure once more" before any build for goal A): c2's reach stop fired with no strike. What it left open: (1) the swing ceiling C = 1.23 × bat + 0.23 × release is **narrower in the engine than in MLB** with the same mean bat speed (balls in play with C ≥ 115: 12.2 % against 16.2 %; 105–110: 36.0 against 30.7); (2) the engine is **short at 0.90–1.00 of the ceiling** (23.5 % against 29.4 %) and over it above 1.0 (2.6 against 0.6); (3) the pitch-type order runs backwards through the three losses that read the timing error (depth 0.31, bar 0.15, time 0.05 of the FF − CH gap). c2's transforms reached at most 24.7 at 95–105 (28.5 needed) without the spread of C. c2m asks whether all three together can reach, and what makes C narrow.
+
+**Reuse:** c2's patched runner and reader (`tools/lib/audit/r24c2/`: `proto.js`, `run.js`, `ev.js`, `step1.js`), its logged parts, its bands; c1b's histogram and R_A. **Seeds 73–75 only** (seed strings `c2m-s<seed>…` if a re-run is needed; c2's logs may be reused if its runner check reproduces); 79–99 not read.
+
+**Step 0:** `tools/lib/audit/r24c2m/fork.md`, committed before any number: the measures, the three transforms and their parameter grids, the reach rule and the fork below.
+
+**Part 1, what makes C narrow** (both sides, competitive swings, *measured*):
+1. Bat speed per swing: its distribution (2 mph bins) on all competitive swings, on contact (fair and foul), on balls in play; and its within-hitter spread (each swing's bat speed minus the hitter-season's mean), on the same three sets.
+2. The contact rate (contact per swing) by swing bat speed, absolute and within hitter: does the engine let fewer fast swings make contact than MLB?
+3. Release speed of balls in play by pitch type, and C's spread split into its bat and pitch parts (variance shares).
+4. **The answer, in one line per candidate:** the swing's own spread (`BAT.batSd`, `SWING.batCap`), the fast swing's contact cost (`SWING.speedCost`, `effort`), the hitters' spread (the ratings' bat speed), the pitch speeds; each with its share of C's narrower top.
+
+**Part 2, the joint reach check** (transforms on the logged balls, 73–75):
+- **T1, the timing-driven losses made speed-neutral:** depth, the bar's timing part and the timing loss evaluated with the timing error scaled to the league's mean pitch speed (so each loss keeps its average size but no longer grows with pitch speed); λ 0 → 1 (0.25 steps).
+- **T2, a ceiling relative to each swing's `top`:** a soft knee on EV / `top` at a ∈ {0.95, 0.98, 1.00, 1.02}, the excess above a halved (c2's family).
+- **T3, C's spread matched to MLB's:** balls reweighted by C bin (1 mph) so the engine's C distribution is MLB's (an upper bound on what fixing the spread can do), μ 0 → 1 (0.25 steps, the weight's power).
+- The grid T1 × T2 × T3, each point read on `ev_95_105`, `ev_110p`, `maxev_mean`, R_A, hard-hit %, barrel %, mean EV and FF − CH at fixed bat speed (c2's standardization).
+
+**The fork (pre-set):** the reach rule is c2's: `ev_95_105` ≥ 28.5, `ev_110p` in 1.37–1.83, `maxev_mean` within 2 mph of MLB's, and R_A at most 60 % of the head's.
+- **(i) A point with T3 at μ 0 reaches** (T1 and T2 alone): c2b builds T1 and T2 in `js/` (strike 1, full routine).
+- **(ii) Points reach only with T3 > 0, and part 1 names one cause with ≥ 50 % of C's narrower top that is a key:** c2b builds T1 and T2 and fits that key to MLB's C spread (strike 1).
+- **(iii) Points reach only with T3 > 0, and the cause is not one key** (the hitters' spread, or several): c2m names the mechanism; the architect writes it up for the owner before any build.
+- **(iv) No point reaches, even at T3 μ 1:** goal A's 95–105 target is out of reach for these mechanisms. The architect then puts two choices to the owner: ship the bug fix alone (T1 + T2, gated on the pitch-type order, MLB's +0.21 slope, 110+ and `maxev_mean`, with 95–105 logged as a named limit), or close goal A.
+
+**Read and report:** the efficiency distribution (c2's table) at the chosen point; doubles and HR through the transforms (*hypothesis*: transforms don't replay the ball's flight, so HR and doubles are estimated from each ball's c1b cell rate and labelled so); every claim *measured* or *hypothesis*.
+
+**Gates:** `js/` and `tune.js` unchanged; `node tools/test.js` all tests passed; `gametest.js 1000 7` checksum 709832db; `fork.md` before the first `out/` commit. Report `state.md` **405**; the completion message "report pushed".
+
 ### 2.4a c3 and c4 (written after c2's report)
 c3 = B, a narrower grounder spray (the depth curve's spread on low balls, c1b's named mechanism); c4 = C, the liners' catch with the doubles moved elsewhere, or folded into R2.5 if c2 and c3 leave it small. Each with the full routine, and its own two strikes.
 

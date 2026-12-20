@@ -6525,3 +6525,13 @@ c2 stopped at the pre-set reach check: the knee alone gives 24.0 at 95–105 wit
 - **Review (light):** the runner check is exact (every contact's `top × factors + nEv` equals its recorded EV); MLB's conditional order was written before the engine was read; the reach grid and the after-fork reads are labelled transforms, not engine arms. The stop fired as pre-set. **No strike on goal A.**
 - **What it settles (*measured*):** the pitch-type order runs backwards because the losses that read the timing error (depth, bar, timing) grow with pitch speed: at fixed bat speed the engine's EV falls 0.17 mph a mph of release speed, MLB's rises 0.21. The 95–105 shortfall is a shortage of balls at 0.90–1.00 of the ceiling with an excess above it. My revised prediction (stop, H1 true) was right; my H2 guess (the where spread) was wrong.
 - **Next:** the owner's call on goal A's next step (asked Dec 20).
+- **The owner's choice (Dec 20):** "measure once more" (over shipping the bug fix alone or closing goal A). **c2m written** (`phase2-r24.md` 2.4c; Sonnet cloud, Claude's default; report 405).
+
+**c2m's plan review (charter 5.10):**
+1. **Earlier reports:** c2 (403) showed T1-like (M2) and T2-like (the knee) transforms reach 24.7 at best; c2m adds T3 and keeps c2's rule, so a "no" is possible and pre-set (iv).
+2. **Definitions:** C, efficiency, the competitive filter and fixed bat speed are c2's, the same on both sides.
+3. **The rule against itself:** the reach rule is c2's; R_A ≤ 60 % and 110+ in band were met together by no c2 point, so the grid must show a point, not assume one.
+4. **Reach:** this packet is the reach check (transforms, mechanism not built). T3 is an upper bound by construction (a reweight).
+5. **Levels:** unchanged from c2 (GIDP under, triples over; not read here).
+6. **State and saves:** none; ships nothing.
+7. **Prediction (the architect):** part 1 finds C's narrower top in the swing's own spread (`batCap`, which caps the hardest swing at 2.5 SD, and the fast swings' contact cost), and the grid reaches only with T3 > 0, branch (ii) or (iii). **Main risk:** T3's reweight changes which hitters and pitches the balls come from, so it moves FF − CH and the histogram's other cells in ways the transforms can't separate from the spread itself. **The owner may add a prediction before the report (the practice plan).**
