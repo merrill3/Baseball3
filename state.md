@@ -6312,7 +6312,7 @@ The fork's reading is (ii) with (iii)'s condition also met. The reachable part o
 - `out/`: `runner-check.json`, `mlb-balls.json`, `mlb-ter.json`, `head.json`, `step2.md`, `protoA-means.json`, `partA.md/json`, `forkA.md/json`, `partB-fit-*.json`, `partB.md/json`, `forkB.md/json`, `partC1-*.json`, `partC-row.md`, `partC.md/json`, `partC-templates.md/json`, `forkC.md/json`, `joint.md/json`, `coupling-rows.json`, `gates.md`, `arms/<arm>/` (per seed: league line, ledger, c1's raw read, c1b's ball read; Speed).
 - **The runner check (R1-10, R1-17):** the head through the patched path (terms off) on seed 73 reproduces c1's head league line (all 102 values equal) and parity (cache runs 21,622 = the season's; PA, K, BB equal); every season's `checks` 0. No c1 run reused; the head re-run on 73–75 and 91–93.
 - **Coupling rows:** sweep `c1b`, head `b92debc`, checksum 709832db: **1,122 rows** (every key arm on its base, the prototypes, templates, the read arm and the joint read, on 73–75 and 91–93 where run), 4 new gated numbers, 17 new levers; `coupling.md` re-rendered.
-- 61 arms, 177 seasons, 27 Speed jobs.
+- 59 arms (the head included), 192 seasons, 24 Speed jobs.
 
 ### The gates
 - `git diff b92debc -- js` empty; `tune.js` unchanged.
