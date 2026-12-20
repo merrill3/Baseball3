@@ -6538,3 +6538,94 @@ c2 stopped at the pre-set reach check: the knee alone gives 24.0 at 95–105 wit
 - **c2m's R1 answered** (`docs/overhaul/reviews/c2m-reader.md`, merged from `claude/r24c2m-reader`): **all 10 findings accepted**, written as `phase2-r24.md` 2.4d. The three blockers: the R_A ≤ 60 % gate could not pass by any top-end transform (69 % of R_A sits below 95 mph, R1-1), so R_A is reported with its floor, not gated; T1 can't be a timing rescale on logged contacts (R1-2), so it is a factor transform; c2's logs aren't committed (R1-3), so the head is re-run. T2 dropped (c2 answered it); T3 is a bat-speed reweight within type; part 1 is variance components; the fork is terminal (no further measuring), with branch (ii) sending 95–105 to R2.4c's generation work if the hitters' spread is the cause.
 - **What R1 changed in my picture:** most of the exit-speed histogram's misfit is the 75–95 mph pile-up, not the tails; and at fixed bat speed the engine's top is already above MLB's, so the narrower swing ceiling is a mix question (hitters' spread, contact selection), likely generation's (R2.4c), not contact physics.
 - **Prediction, revised:** part 1 puts most of the narrower C in contact selection and the hitters' spread; T1 alone doesn't reach; branch (ii). **Main risk:** MLB's tracking noise makes the between-hitter test the only clean one, and it may be too small to decide.
+
+## 405. R2.4c2m: the swing ceiling's spread and the joint reach; no point reaches, the fork reads (iii) (Dec 20, 2026; branch `claude/r24c2m-spread` from `claude/optimistic-rubin-5osy34`; a Sonnet cloud session; `phase2-r24.md` 2.4c with 2.4d; tools only, ships nothing; `js/` and `tune.js` untouched)
+
+### Defaults that shape scope (all Claude's defaults)
+- **R_A is reported, not a gate** (2.4d R1-1 as written). Its floor (every cell at EV ≥ 95 made perfect) is **2,053 = 69 % of the head** (*derived* from `head.json`, reproduced in `fork.md` 3).
+- **No new logging field.** T1 is a factor transform (2.4d R1-2), so c2's logged parts suffice; the extra fields 2.4d lists were only for a real timing rescale, which is not run. Option not taken: a new runner.
+- **T1's form:** per 2 mph release-speed bin (bins under 200 balls merged toward the league-mean bin, 88–90), each factor (`dLoss`, `fTime`, `fBar`) raised to p = (1 − λ) + λ × m_ref / m_b so the bin's mean log factor moves a share λ toward the reference bin's; where |m_b| < 0.003 or the sign differs, p = 1 (8 of 51 bin-factors), p clamped to [0.25, 4]. Option not taken: a log-shift.
+- **Contact** = fair ball, foul or foul tip (foul tip counts as contact in MLB; bunts out). Hitter-seasons need **≥ 300 tracked swings** (counted before the competitive cut); MLB 1,155 of 1,982, engine 1,074 of 1,527 (a seed's season each).
+- **The gap's four components** are defined on swings S (between, within), the balls-in-play-minus-swings difference (contact selection) and the pitch part (release variance and covariance), `fork.md` 4.4.
+- **A side read with c1b's knee** (not in the fork, because T2's absence means 110+ cannot come down inside the grid). The branch below reads the pre-set grid only.
+- **HR and doubles** are not replayed; *hypothesis*, estimated from the head's own rate per (EV 1 mph, LA 4°) cell, smoothed to a parent cell.
+- **Not touched:** `docs/plan.md` (so no Docs version change); no coupling rows (no lever point added); no bootstrap on the grid points (they are point reads; c2's SE for ev_95_105-type shares is about 0.1, far under the 2.65 shortfall).
+
+### The gates
+`git diff` of `js/` and `tune.js` against the base: empty. `node tools/test.js`: all tests passed (325). `node tools/gametest.js 1000 7`: all checks passed, **checksum 709832db**. `fork.md` (commit "step 0") before the first `out/` file. Seeds 73–75 only; 79–99 not read.
+
+### Step 2: the re-run and the runner check
+Cache v2 downloaded (2,141,219 rows, hashes ok). The head re-run on 73, 74, 75 through c2's `run.js` (57 s a season). **The runner check passes** (`out/runner-check.json`): every one of the 102 line values equals c1b's head line on each seed, parity holds, `checks` 0, every contact matched (261,397 / 262,682 / 262,695), `top × Π factors + nEv` = EV for every contact. The head's reads reproduce c2's: ev_95_105 24.01, ev_110p 2.65, maxev_mean 118.14, R_A 2,984, hard-hit 31.9, FF − CH −2.29.
+
+### Part 1: what makes C narrow (*measured*; `out/part1.json`)
+Competitive swings, hitter-seasons with ≥ 300 swings. SD in mph of bat speed.
+| set | MLB mean | total | between | within | engine mean | total | between | within |
+|---|---|---|---|---|---|---|---|---|
+| all tracked swings, no cut | 70.03 | 8.16 | 2.71 | **7.70** | 71.61 | 4.53 | 2.45 | **3.81** |
+| competitive swings (S) | 71.85 | 4.73 | **2.70** | 3.89 | 72.24 | 4.11 | **2.43** | 3.31 |
+| contact (K) | 71.81 | 4.79 | 2.75 | 3.93 | 72.05 | 4.10 | 2.39 | 3.34 |
+| balls in play (P) | 72.17 | 4.75 | 2.77 | 3.86 | 71.90 | 4.12 | 2.37 | 3.37 |
+- **Caveats (*measured* and stated):** MLB's tracked share of swings is 94.7 % (balls in play), 96.8 % (fouls), 96.9 % (whiffs), 97.1 % (foul tips): coverage is high but not complete, and which swings lack a speed is not random-checkable here; the engine's is 100 %. **MLB's within-hitter SD is an upper bound** (Statcast's tracking error adds variance the engine's exact speeds lack; the cache cannot separate it). Without the competitive cut MLB's within-hitter SD is 7.70 against the engine's 3.81: MLB has a long slow-swing tail (checks, bunt-like and mistimed swings) that the engine has no counterpart for; with the cut it is 3.89 against 3.31. **The between-hitter spread is immune to the noise:** 2.70 against 2.43, a gap of 0.27 (SE 0.09, about 3 SE). So the engine's hitters do differ less in mean bat speed.
+- **Release speed of balls in play:** MLB mean 89.57, SD 6.07, covariance with bat speed −0.17; engine 89.23, SD 5.27, covariance 0.00.
+- **Var(C | P):** MLB 35.98 (SD 6.00), engine 27.14 (SD 5.21); mean C 109.37 against 108.96. Share of balls with C ≥ 115: **16.64 % against 12.70 %**; 110–115: 30.20 against 28.30; 105–110: 30.51 against 35.97; under 105: 22.65 against 23.03.
+- **The gap ΔVar(C) = 8.84 (SE 0.73), in components (mph², *measured*):**
+| component | size | SE | share |
+|---|---|---|---|
+| (a) between-hitter (swings) | 2.11 | 0.70 | **24 % (SE 6)** |
+| (b) within-hitter (swings; MLB's an upper bound) | 6.26 | 0.14 | **71 %** |
+| (c) contact selection (P minus S) | 0.09 | 0.15 | 1 % |
+| (d) the pitch (release variance and covariance) | 0.38 | 0.06 | 4 % |
+- **Counterfactuals on the engine's balls in play (labelled counterfactuals, not arms): P(C ≥ 115), engine 12.70, MLB 16.64.** The hitters' (between) SD scaled to MLB's: 13.34 (closes 16 % of the gap); the within-hitter SD scaled to MLB's: 15.17 (63 %); both: 15.69 (76 %).
+- **Contact rate by bat speed (*measured*, `out/part1.json` `rates`).** MLB's contact per swing is **flat then rising** with swing speed (78–79 % at 70–78 mph, 80 % at 80, 84–87 % at 82–86; within the hitter +6 mph: 83.6 %, +8: 90 %), and its balls in play per swing rise from 34–36 % at 62–68 to 45–48 % at 82–86. The engine's **fall**: 75.8 % at 70, 71.8 at 76, 66.4 at 82, 58.6 at 86 (within the hitter flat: 75 → 74); its ball-in-play rate per swing falls from 40 % at 66 to 26 % at 86. So **the engine penalizes its fast swings' contact and MLB rewards them**, and the engine's mean bat speed on balls in play is 0.34 mph under its swings' (71.90 against 72.24), MLB's 0.32 over (72.17 against 71.85). (The slowest within-hitter bins of the engine read 100 % contact: the competitive rule keeps a slow swing only if it hit ≥ 90 mph, so that is the filter, not the engine.)
+- **The answer, per candidate (*hypothesis* for the keys; *measured* for the components).** A key is "named" only if it maps to one component; no key arm was run.
+  - **The swing's own spread** (`BAT.batSd`, `SWING.batCap`): maps to (b), 71 % of the narrower C, but that share rests on MLB's within-hitter SD, an upper bound; `batCap` touches only the top 0.6 % of swings (*derived*, R1-6) and cannot carry the C ≥ 115 gap. **The fast swing's contact cost** (`speedCost`, `effort`): maps to (b) and to the mean of (c), not to its variance (c is 1 %); the measured contact-rate slope is the opposite of MLB's. **The hitters' spread** (the ratings' bat speed): maps to (a), 24 %. **The pitch speeds:** (d), 4 %.
+  - **No key meets "one component with ≥ 50 % that the data can't blame on tracking noise":** the largest component is within-hitter, and its MLB figure is the one the noise inflates. The part that is immune to the noise (between-hitter) is a quarter.
+- c2 had shown the engine's top at fixed bat speed is not narrower (p99 1–3 mph above MLB's). This part says the narrower C is mostly the **within-hitter spread of bat speed** (to the extent that MLB's figure is real) and, secondarily, the hitters' spread, with the pitch and contact selection (as variance) small.
+
+### Part 2: the T1 × T3 grid (all *transforms on logged balls*; `out/part2.json`)
+**T1 is a factor transform, not a timing change:** it does not change which swings make contact, the whiff/foul/fair call, the quality map or the launch angle. **T3 is an upper bound on a *mix*, not on a mechanism**, and leaves FF − CH unchanged by construction (stated, not read) and `maxev_mean` unchanged (the T1 value). MLB for reference: ev_95_105 30.49, ev_110p 1.56, maxev_mean 111.19, hard-hit 39.8, barrel 7.31, mean EV 88.63. Every "reaches" below is a read on the search seeds 73–75.
+| λ (T1) | μ (T3) | ev_95_105 | ev_110p | maxev_mean | R_A (% of head) | hard-hit | barrel | mean EV | FF − CH | slope |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 (head) | 24.01 | 2.65 | 118.1 | 2,984 (100) | 31.9 | 6.52 | 87.05 | −2.29 | −0.166 |
+| 0 | 1 | 24.06 | 3.16 | 118.1 | 2,928 (98) | 32.9 | 6.95 | 87.35 | −2.29 | |
+| 0.5 | 0 | 24.87 | 2.83 | 119.3 | 2,684 (90) | 33.2 | 6.82 | 87.53 | −1.23 | −0.053 |
+| 1 | 0 | **25.85** | 3.21 | 123.1 | 2,360 (79) | 35.0 | 7.28 | 88.03 | −0.16 | +0.062 |
+| 1 | 1 | 25.64 | 3.77 | 123.1 | 2,455 (82) | 35.8 | 7.73 | 88.34 | −0.16 | |
+(25 points in `out/part2.json`; the grid is nearly flat in μ at every λ.)
+- **No point reaches** (`ev_95_105` ≥ 28.5 with 110+ in 1.37–1.83 and `maxev_mean` within 2 of 111.2). **The best `ev_95_105` is 25.85** (λ 1, μ 0): 2.65 short of 28.5, with 110+ at 3.21 (the band tops at 1.83) and `maxev_mean` 123.1 (111.2 ± 2). No point has 110+ inside its band at all (2.65 to 3.77): every transform that lifts 95–105 lifts 110+ and the maxima with it, and T2 is dropped.
+- **T1 alone** (μ 0): +1.84 at 95–105, +0.56 at 110+, +5 mph in the max EV at λ 1; the pitch-speed slope of EV at fixed bat speed goes from −0.166 to **+0.062** (MLB +0.214: closes 60 % of that gap) and **FF − CH from −2.29 to −0.16 (MLB +5.26: closes 28 % of the gap; the order is still not MLB's)**. So the depth, bar and timing factors' speed trend is a real part of the reversed order but not all of it, and not the whole slope. R_A falls to 79 % of the head (the fall is not split above and below 95 here; measured as a total).
+- **T3** (the bat-speed mix to MLB's within type, C ≥ 115 from 11.43 to 14.56 % on these competitive balls) moves 95–105 by −0.2 to +0.06 and raises 110+ by 0.5 to 0.6: the extra fast swings land at 110+, not at 95–105 (R1-4's sign, *measured*).
+- **The side read** (not in the fork; the knee c on top, best point with 110+ in band and `maxev_mean` within 2 of MLB's): **no point reaches either.** The best 95–105 is **24.89** (λ 0.5, μ 0.5, c 107, 110+ 1.48, max 113.1, R_A 2,417 = 81 %); for λ ≥ 0.75 no knee in 100–115 puts the maxima within 2 of MLB's and 110+ in its band at once (none qualifies).
+- **The efficiency distribution** (EV / C, competitive balls in play, 0.1 bins): the head has **23.5 %** at 0.9–1.0 against MLB's **29.4 %**, 2.6 % above 1.0 against 0.6 %; at the joint corner λ 1, μ 1 (no reaching point exists; the corner is the nearest) it has **26.9 %** at 0.9–1.0 and 3.1 % above 1.0 (2.8 at 1.0–1.1, 0.3 above 1.1). The transforms close about half of the 0.9–1.0 shortfall and make the overshoot slightly worse.
+- **HR and doubles (*hypothesis*: not replayed; estimated from the head's own cell rates).** HR per 1,000 balls in play: head 44.0, λ 1 μ 0: 48.4, λ 1 μ 1: 51.3. Doubles: 60.2, 62.9, 63.8. Both rise with the transform, in the direction that breaks HR (c1b's band) before it helps anything.
+- **The 75–95 pile-up is its own finding** (R_A's floor, 2,053 = 69 %; the grid's best R_A is 79 %, 2,360): no top-end transform reaches it. It belongs to c3, the owner and the generation work.
+
+### The fork (2.4d R1-8, R1-10), answered
+- **The smallest T3 share at which a point reaches: none.** T1 at its best (λ 1) with T3 at μ 1 still has 95–105 at 25.64.
+- **(i) fails** (T1 alone, μ 0, does not reach). **(ii) fails on both of its conditions:** nothing reaches at any μ, and part 1 puts 24 % (SE 6), not ≥ 50 %, of the narrower C in the between-hitter spread. **Branch (iii): no reach.** The owner gets two choices, no further measuring packet: (1) **ship the bug fix alone** (T1's mechanism: the depth, bar and timing factors made independent of pitch speed, c2b's step), or (2) **close goal A**.
+
+### What it means for the next step (the architect's to write up for the owner)
+- **If the owner takes "ship the bug fix alone"**, the gate is c2's list (the pitch-type order, MLB's +0.21 slope, 110+, `maxev_mean`), and the measured cost is that **T1 raises 110+ and the maxima as it fixes the slope**, so it needs a ceiling beside it (c1b's knee; in the side read at λ ≤ 0.5 a knee near 107 keeps 110+ in band and the max under 113.1) and cannot reach the order (FF − CH −0.16 at λ 1). It buys R_A −10 to −21 %, hard-hit +0.6 to +3.1 and mean EV +0.2 to +1.0, **not** 95–105 (24.0 → 24.9 at best with the knee).
+- **If the owner closes goal A**, the targets are named limits: 95–105 (24 against 30.5), the pitch-type order (−2.3 against +5.3), and the 75–95 pile-up.
+- **What would reach is not in these mechanisms** (c2's `diag.md` and this packet agree): only a higher level of the whole exit-speed chain reaches 28.5, and it breaks the histogram's shape; the squared-up balls' efficiency (the 0.9–1.0 band) would need the engine's *within-hitter* bat-speed spread and its fast-swing contact rate to resemble MLB's, which is the hitters' generation (R2.4c), not a swing-ceiling key.
+
+### The hypotheses, restated (R3)
+- "T1 and T2 alone reach" (2.4c (i)): **measured, refuted** (T1's best 95–105 is 25.85; T2 was already answered by c2).
+- "C is narrower in the engine through the hitters' spread and contact selection" (the architect's prediction, 404): **partly**: the between-hitter spread is narrower (3 SE) but carries 24 %; contact selection as variance is 1 %; the largest component is within-hitter (71 %), the one MLB's tracking noise inflates. (As a mean effect, the engine's fast swings make less contact, MLB's more.)
+- "`batCap` carries the C ≥ 115 gap": **refuted by arithmetic** (touches the top 0.6 % of swings).
+- "Branch (ii)" (404's revised prediction): **no**: nothing reaches.
+
+### What was made (`tools/lib/audit/r24c2m/`)
+`fork.md` (step 0), `part1.js` (variance components, contact rates, coverage, counterfactuals, 200-draw hitter-season bootstrap), `part2.js` (T1, T3, the grid, the side read, the efficiency distribution, HR/2B estimates), `out/runner-check.json`, `out/part1.json`, `out/part2.json`. Reused unchanged: `r24c2/run.js`, `check.js`, `ev.js`, `r24c1b/out/head.json`, `r24c2/out/step1-mlb.json`'s W. The head runs live outside the repo (`/root/c2m/work`).
+
+### Not run
+Steps 2 and 3 of c2, any engine arm, a key arm, seeds 79–99, `calibrate.js`, `seasontest.js`, `boot-check.js` (nothing in `js/` changed). Coupling rows: none (no lever point).
+
+### Tests changed
+None.
+
+### How the owner can test it
+`node tools/lib/audit/r24c2m/part1.js /root/b3-audit/cache /root/c2m/work/head-73 ...` and `part2.js` (same arguments) rebuild `out/` from the cache and the three head runs (`node tools/lib/audit/r24c2/run.js head SEED DIR`); both need cache v2 (`runbook.md`).
+
+### Branch and next prompt
+Branch `claude/r24c2m-spread`. Next: the architect reads this, writes the two choices for the owner (ship T1's bug fix with a ceiling, or close goal A), and merges nothing until the owner's OK.
