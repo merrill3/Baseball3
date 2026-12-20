@@ -1,0 +1,13 @@
+1500 games, 115382 PA replayed; one PA's run value SD 0.482, so one player's noise is about 11.8 runs per 600 PA, 5.9 per 150 PA
+base: K 22.0%, BB 9.1%, HR 2.46%, whiff/swing 24.2%, mean LA 14.1, hard-hit 32.9%
+condition                               runs/600  x season noise  K pts  BB pts  HR pts  whiff pts  LA deg  hard pts
+P  Spin +12                                 -0.6           0.05  +0.4   -0.1  -0.02      +0.5   +0.1     -0.0
+P  Velocity +12 (growth, for scale)         -4.7           0.40  +3.5   +0.1  -0.15      +2.6   -0.4     -0.0
+P  Command +12 (growth, for scale)          -6.3           0.53  +1.0   -1.8  +0.00      -0.0   +0.1     +0.2
+P  Mastery +12, every pitch                 -7.3           0.62  +3.0   -0.7  -0.16      +3.3   -0.0     -0.4
+P  Mastery +12, slider only                 -2.3           0.19  +1.0   -0.2  -0.04      +1.1   +0.0     -0.1
+P  Arm Slot +12 (higher)                    +0.5           0.05  +0.1   +0.0  +0.01      +0.0   -0.2     +0.0
+P  Arm Slot -12 (lower)                     +0.9           0.08  -0.0   +0.0  -0.00      -0.0   +0.3     -0.0
+P  Extension +12                            -2.1           0.18  +1.2   +0.0  -0.10      +0.9   -0.0     -0.3
+P  Shape +1 every pitch (ground-ball)       +4.6           0.39  -2.5   -0.2  -0.66      -2.8   -6.2     +0.6
+P  Shape -1 every pitch (fly-ball)          -3.0           0.26  -0.1   -0.1  +0.59      -0.0   +6.1     -0.0
