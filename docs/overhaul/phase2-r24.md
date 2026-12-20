@@ -243,6 +243,20 @@ Two **pair arms** after the singles, chosen by a rule written in `fork.md` befor
 
 **Gates:** `js/` and `tune.js` unchanged; `node tools/test.js` all tests passed; `gametest.js 1000 7` checksum 709832db; `fork.md` before the first `out/` commit. Report `state.md` **405**; the completion message "report pushed".
 
+### 2.4d c2m's fixes from the second reader (`docs/overhaul/reviews/c2m-reader.md`, answered in `state.md` 404; these override 2.4c where they differ)
+- (R1-1) **R_A is reported, not a reach gate**, with its floor printed first (every cell at ≥ 95 mph made perfect: about 69 % of the head, *derived*), because 69 % of R_A sits below 95 mph (grounders at 75–95, fly balls at 85–95) where no top-end transform reaches. **The reach rule:** `ev_95_105` ≥ 28.5, `ev_110p` in 1.37–1.83, `maxev_mean` within 2 mph of MLB's. (My 2.4c called this "c2's rule" while adding R_A to it: wrong.) The 75–95 pile-up is reported as its own finding for c3 and the owner.
+- (R1-3) **Step 0 re-runs the head on 73–75** with c2's `run.js` (the logs and cache v2 are not committed: download v2 per `runbook.md`, then the runner check against c1b's head line), adding the fields below.
+- (R1-2) **T1 is a factor transform, not a timing change:** per release-speed bin and per factor (`dLoss`, `fTime`, `fBar`), each factor raised to the power that gives the bin the league-mean-speed bin's mean log factor (λ the share, 0 → 1). It does not change which swings make contact; say so beside every T1 number.
+- (R1-5) **T2 is dropped** (c2's `diag.md` answered it: a soft ceiling on EV / `top` gives at most 26.5; `top` is not a ceiling where `dLoss` > 1).
+- (R1-4) **T3 reweights the swing's bat speed** (2 mph bins) **within pitch type** and within the competitive filter, weights capped and smoothed in thin bins; FF − CH at fixed bat speed is unchanged by construction (not read); `maxev_mean` is unchanged (a max is not a weighted mean). T3 is labelled an upper bound on a *mix*, not on a mechanism.
+- (R1-6, R1-9) **Part 1 is variance components** of C on balls in play: between hitters, within a hitter, contact selection (the bat-speed mix of swings against that of balls in play), and pitch speed, both sides. c2 already shows the engine's top at a fixed bat speed is not narrower (p99 1–3 mph above MLB's), so part 1 looks at the hitters' spread and contact selection first. A key is "named" only if it maps to exactly one component; **no key arm is run** (that would be c2b's step).
+- (R1-7) **MLB's swing data:** coverage by outcome reported; hitter-seasons with ≥ 300 tracked swings; the within-hitter SD with and without the competitive cut; MLB's within-hitter figure labelled an upper bound (tracking noise). A "narrower" conclusion is named only if it holds for the **between-hitter** spread.
+- (R1-8, R1-10) **The fork, terminal (the owner's last measuring step):** report the smallest T3 share at which a point reaches (with T1 at its best).
+  - **(i) T1 alone reaches:** c2b builds T1's mechanism (strike 1).
+  - **(ii) Reaching needs T3, and part 1 puts ≥ 50 % of the narrower C in the between-hitter spread:** goal A's 95–105 moves to **R2.4c (generation: the talent's tails)**; c2b ships T1's bug fix now, gated on the pitch-type order, MLB's +0.21 slope, 110+ and `maxev_mean`.
+  - **(iii) Anything else, including no reach:** the owner gets two choices: ship the bug fix alone (as in ii) or close goal A. No further measuring packet.
+  - Every "reaches" is a read on the search seeds (73–75), labelled so; the test is c2b's on 97–99.
+
 ### 2.4a c3 and c4 (written after c2's report)
 c3 = B, a narrower grounder spray (the depth curve's spread on low balls, c1b's named mechanism); c4 = C, the liners' catch with the doubles moved elsewhere, or folded into R2.5 if c2 and c3 leave it small. Each with the full routine, and its own two strikes.
 
