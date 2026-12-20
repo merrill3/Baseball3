@@ -6636,3 +6636,18 @@ Branch `claude/r24c2m-spread`. Next: the architect reads this, writes the two ch
 - **What it settles (*measured*):** no tried mechanism fills 95–105 without lifting 110+ and the maxima; the narrower swing ceiling is mostly the within-hitter bat-speed spread (an upper bound on MLB's side) and a quarter the hitters' spread; and **the engine's fast swings make less contact while MLB's make more** (a reversed slope; `speedCost` / `effort` were fitted in R2.2b to across-hitter whiffs, not to swing-level contact). T1 (the timing-driven losses made speed-neutral) closes 60 % of the pitch-speed slope but only 28 % of the FF − CH gap.
 - **My prediction (404, revised: branch (ii)) was wrong:** nothing reaches at any mix.
 - **The owner's two choices** (terminal, as pre-set): ship the bug fix alone (T1 with a knee; R_A −10 to −19 %, hard-hit up, 95–105 about +0.9 at best, the pitch-type order still wrong, HR estimated to rise), or close goal A with its limits named. **Architect's recommendation: close goal A**, carrying two findings forward: the fast-swing contact slope (to R2.4c's generation and R2.5's review) and the 75–95 pile-up (to c3).
+
+## 407. Goal A closed (Dec 20, 2026; the owner's choice)
+- **The owner closed goal A** (over shipping the bug fix alone). Named limits: `ev_95_105` 24.0 (MLB 30.5), the pitch-type order at fixed bat speed (FF − CH −2.3 against +5.3; EV falls 0.17 mph a mph of pitch speed, MLB rises 0.21), the 75–95 mph pile-up (69 % of R_A). Carried forward: **the fast-swing contact slope** (the engine's contact falls with swing speed, MLB's rises) to R2.4c (generation) and R2.5's independent review; **the 75–95 pile-up** to c3 (grounders are most of it). No strike was used.
+- **Next:** c3 (goal B, the grounders' spray), written with the routine and a reach stop on transforms before any build (the lesson of c2 and c2m).
+
+## 408. c3 written: the grounders' spray (Dec 20, 2026; the architect, session 3; plan `phase2-r24.md` 2.6)
+**The plan review (charter 5.10):**
+1. **Earlier reports:** c1b (398) showed a pull shift can't reach (26 %) and sends half the grounders foul; c3 therefore measures the spread by term and checks reach on transforms first (the stop), and a build narrows the spread rather than shifting it.
+2. **Definitions:** fair grounders' spray from `hc_x` / `hc_y` (c1's definition, checked against the engine's fielded angle in c1b within 0.1); MLB's fouls carry no direction, so the spread is compared fair against fair and the fair share is its own target.
+3. **The rule against itself:** turning fouls fair moves K %, BB % and pitches per PA, which are held, not fitted; c1b's map moved them the other way (more fouls). The step-1 estimate shows the size before any build; if it says a held number must break, that is reported at the stop.
+4. **The reach check:** step 1's transforms, with a terminal stop.
+5. **Levels:** infield hits sit at about 1.5× MLB's and their Speed slope 2×; GIDP under its band, triples over.
+6. **State and saves:** none; nothing new shown (the spray dots come with M4b).
+7. **Prediction (the architect):** the depth term carries most of the excess spread (the depth curve spans about 160°); narrowing it reaches the three shares with the fair share near MLB's, and infield hits fall toward their band; the risk is K %, which falls as fouls turn fair (a strike-1 failure on "held"). **The owner may add a prediction (the practice plan).**
+- **Next:** R1 second reader (Sonnet cloud), its findings answered here, then the Duet prompt to the owner.

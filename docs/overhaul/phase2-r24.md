@@ -257,8 +257,38 @@ Two **pair arms** after the singles, chosen by a rule written in `fork.md` befor
   - **(iii) Anything else, including no reach:** the owner gets two choices: ship the bug fix alone (as in ii) or close goal A. No further measuring packet.
   - Every "reaches" is a read on the search seeds (73–75), labelled so; the test is c2b's on 97–99.
 
-### 2.4a c3 and c4 (written after c2's report)
-c3 = B, a narrower grounder spray (the depth curve's spread on low balls, c1b's named mechanism); c4 = C, the liners' catch with the doubles moved elsewhere, or folded into R2.5 if c2 and c3 leave it small. Each with the full routine, and its own two strikes.
+### 2.5 Goal A closed (the owner's choice, Dec 20; `state.md` 407)
+Named limits: `ev_95_105` 24.0 (MLB 30.5), the pitch-type order (FF − CH −2.3 against +5.3), the 75–95 pile-up (69 % of R_A). Carried: the fast-swing contact slope (the engine's contact falls with swing speed, MLB's rises: c2m, 405) to R2.4c and R2.5's review; the 75–95 pile-up to c3.
+
+### 2.6 c3: the grounders' spray (goal B, strike 1; Opus medium, a Duet thread (owner's rule); a reach check on transforms first, then ship; report `state.md` **409**)
+
+**Why** (*measured*, c1, c1b `state.md` 394, 398; the owner's gate, Dec 19: grounder direction, hardness and infield hits, visible as the game screen's spray dots, M4b): the head's fair grounders are pull / center / opposite **16.3 / 16.8 / 12.4 %** of fair balls against MLB's **25.2–25.5 / 11.1–11.3 / 7.0–7.4**; **a third of grounder contacts go foul past the line** (33.7 %); infield hits run 4.3 % with a Speed slope of 0.64–0.67 (MLB 2.5–3.0 % and 0.30–0.34). c1b's pull map moved `gb_pull` only 26 % of the way and sent half the grounders foul (K % +2.6, BB % +0.9, GIDP −0.12): **the spray is too wide, not only centered wrong**. c1b named the mechanism (*hypothesis*): a narrower grounder spray, the depth curve's spread on low balls.
+
+**The engine today** (`pitch.js` 453–470): `pull = pullAt0 − pathPull·path + byTime − insidePull·inside + sprayLA·lift⁺ + sprayTop·lift⁻ + sprayAng·(la − sprayMid) + N(0, noise)`; `byTime` is the depth curve `SWING.depthPull` (+75.7° at the deepest knot to −87.0° at the most out front, `tune.js` 922), so the contact depth's spread (from the timing error) is a spray spread; the noise is `sprayNoise` 23° × (`sprayBase` 0.78 → 1 at the glancing edge). A ground ball with |sp| > `foulLine` is a foul.
+
+**Step 0:** `tools/lib/audit/r24c3/fork.md` before any number: the decomposition's measures, the transforms and grids, the reach rule, the mechanism candidates with their parameters and bounds, one lever per moved target, the fork, the seed plan and the predictions. Reuse c1b's runner, reader and bands, and c2's patched-runner way of logging (`proto.js`), extended to log each grounder's spray terms (no new draw).
+
+**Step 1 (sandbox, seeds 73–75, the head re-run with the runner check):**
+1. **MLB's side (cache v2):** grounders (LA < 10) on competitive swings: the fair share of grounder contacts (fouls with LA < 10 against fair ones; Statcast has EV and LA on fouls, not their direction); fair grounders' spray angle (from `hc_x`, `hc_y`, c1's definition) by EV bin (5 mph) and by LA band (< −10, −10–0, 0–10): its mean and SD by bin.
+2. **The engine's side:** the same tables, fouls with their spray, and each grounder's spray terms (the depth term, the noise, inside, the LA terms, the path term). **The decomposition:** the variance of grounder spray by term, and which term carries the excess over MLB's SD (fair grounders, by EV bin; MLB's SD of fair grounders is a lower bound on the whole spread, since foul grounders lose their direction; compare like with like: the engine's fair grounders against MLB's).
+3. **The reach check (transforms on the logged grounders):** **N**, each grounder's spray pulled toward its bin's center by a share ν (0 → 0.6), by term (the depth term alone, the noise alone, both), and **S**, c1b's pull map (λ 0 → 1); the grid N × S. A grounder that ends inside the lines turns fair; one pushed past `foulLine` turns foul. Read: `gb_pull`, `gb_ctr`, `gb_opp`, the fair share of grounder contacts, MLB's SD by bin. *Hypothesis* (not replayed): what a foul turned fair does to the PA (K %, BB %, pitches per PA), estimated from the head's own count-to-outcome rates.
+4. **The reach stop (pre-set):** the best point must put all three grounder shares inside their bands and the fair share of grounder contacts within 2 SE of MLB's. **If no point reaches, c3 stops as a measuring packet (no strike)** and names what would reach; then, as with goal A, the owner gets two choices (build what step 1 names, or close goal B). No further measuring packet.
+
+**Step 2 (only if the stop doesn't fire): the mechanism in `js/core/pitch.js` and `tune.js`.** The narrowing is built on the term step 1 names (for the depth term: the depth curve's knots flattened toward the center by a share, or the depth's spread on low balls narrowed; for the noise: a grounder-specific `sprayNoise` share), its form chosen in `fork.md` before the data, one parameter. **One lever per moved target (5.7), named now:** `gb_pull` (the center) → `SWING.pullAt0`'s grounder part or the map's level (one parameter); the spread → the mechanism's share; **infield hits and their Speed slope** → *hypothesis*: they fall as grounders leave the opposite side and center; if the band isn't reached, `BALL.ifhit`-side keys are named in `fork.md` from c1's sweep (`infXfer`, c1's infield-hit lever); **runs → `SWING.collision`** (c2's level key; tie-breaker 3 holds: it hides no one type's error). K %, BB %, pitches per PA and GIDP are **held**, not fitted (a foul turned fair moves them: the report shows by how much).
+
+**Step 3 (ship):** `calibrate.js --part=fit` then `calibrate.js`; `test.js`; `gametest.js 1000 7` (the new checksum recorded); `seasontest.js`; `boot-check.js`; the batting ladders (Swing Path and the spray rows); the drift kit (`base-r24.json` rows that move re-pinned with the reason, R2.4t's rules).
+
+**The pass rule (pre-set; the noise check first on 79–84 with the unchanged engine, 5.6; judged on the six-seed mean of 85–90, R5):**
+1. `gb_pull`, `gb_ctr`, `gb_opp` each inside its band (or ≥ 75 % of the way with the other two inside);
+2. the fair share of grounder contacts within 2 SE of MLB's;
+3. infield hits and their Speed slope moved toward their bands by at least half the miss;
+4. **held** (c1b's 2-pooled-SE rule): runs 4.3–4.6, HR, K %, BB %, doubles, triples, GIDP, pitches per PA, the earned share; the ledger's grounder groups not moved away by more than 2 SE.
+**The fork:** all four → ship (goal B done); 1, 2 and 4 but not 3 → ship, and infield hits logged as a named limit for R2.5; 1, 2 or 4 fails → **strike 1**, the engine left at the head, the report names what strike 2 would change. A third build needs the owner's OK (R2).
+
+**Seeds:** step 1 and the fit on 73–75; a second read on **97–99** (fresh); noise 79–84; judge 85–90 read once. Coupling rows for every arm. **Read and report (not gated):** grounders' EV (the 75–95 pile-up, carried from goal A), the ledger's GB 1B class (+0.27), DP by route, errors and ROE, opposite-field FB HR %, the liners' BABIP (c4's start). Report `state.md` **409**; the completion message "report pushed".
+
+### 2.7 c4 (written after c3's report)
+C, the liners' catch with the doubles moved elsewhere (c1b's named mechanism), or folded into R2.5 if c3 leaves it small; with the full routine and its own two strikes.
 
 ## 3. R2.4: spin and seams, the sweeper, generation and the Overall (the outline; each packet written in full, with the routine, before its dispatch)
 
