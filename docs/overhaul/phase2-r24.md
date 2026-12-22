@@ -311,3 +311,34 @@ The roadmap's row R (`docs/plan.md`): "R2.4a–c spin and seams, the sweeper, ge
 - **Then** the R2.4 final review (one independent Opus session) and R2.5.
 
 **Order (Claude's default, S):** m (if yes) → a → b → c → d: movement first because the sweeper is defined by its movement, generation before the Overall because the Overall prices the generated players. Option not taken: generation first (it waits on nothing, but the Overall would be priced twice).
+
+### 3.3 R2.4m: the seam gap measured (measure, ships nothing; Sonnet, a cloud session; branch `claude/r24m-seam`; report `state.md` **411**)
+
+**Why.** R2.4a needs numbers for "movement = spin + seams": how much of a pitch's movement spin explains, how much is left, whether the rest belongs to the pitcher, and whether hitters miss it more. The architect's premise check (`state.md` 410, *measured* on 2024–26) already answers the outline's first fork (the gap repeats, r ≥ 0.5 for every type), so this packet reproduces that and answers the harder questions. **What was seen before this plan is named in 410; the tests that decide are on data not yet looked at (2021–23 whiffs).**
+
+**Definitions (fixed):**
+- **Board:** Savant's `leaderboard/spin-direction-pitches?year=Y&min=50&pitch_type=ALL&pov=Pit&csv=true`, 2021–2026. `pitch_type=ALL` is needed: without it the board returns four-seamers only. Types FF SI FC SL ST CU CH FS (KC is inside CU on the board; the cache keeps KC apart, so join CU to CU + KC pooled).
+- **Measured axis** = `hawkeye_measured`; it equals 360° − the cache's `spin_axis` (the board is the pitcher's view, the cache the catcher's; median difference 1.8°). **Movement axis** = `movement_inferred`. Seam angle = movement − measured, wrapped to ±180°, sign flipped for left-handers.
+- **Seam inches (across)** = hypot(ivb, hb) × sin(seam angle): the part of the movement at right angles to the spin's push. It needs no lift curve. **Along** = hypot(ivb, hb) × cos(seam angle).
+- **The cache's `hb` is already arm side + for both hands** (`zones.breaks`): never flip it again.
+- Unit: a pitcher-season-type with ≥ 50 pitches on the board and in the cache; whiffs need ≥ 80 swings. Every interval is a 95 % bootstrap over pitchers (1,000 draws).
+
+**Part 1, the gap by type** (v2 + v3): mean, SD across pitchers and p10 / p90 of the seam angle and the seam inches; then the seam inches' residual after active spin, arm angle (and its square) and velocity, within type; year-to-year r of both (adjacent seasons, pooled), and three seasons apart.
+
+**Part 2, the spin curve:** along inches = K × S / (S + s0), S = active spin (rad/s) × ball radius / release speed (ft/s), K and s0 shared by all types, fitted on 2024–25 and read on 2026. Report each type's mean residual, its SD, and R² in all. Then the same with one factor a type.
+
+**Part 3, does the gap fool hitters?** Within type, the partial r of whiff % with the seam inches, holding velocity, ivb, hb, arm angle (and its square) and active spin; on v2 (seen) and on **v3, 2021–23 (not yet looked at: the deciding read)**. One table, both, with intervals.
+
+**Part 4, the four-seamer's value, engine against MLB** (state 388's two numbers): partial r of whiff % with ivb (velocity and arm angle held; MLB +0.26) and with VAA (velocity held; MLB +0.45). Engine: seeds **101, 102, 103**, one season each. **The engine export leaves ivb, hb, arm angle, VAA and spin blank** and the game log doesn't keep them: fill them through `exportSeasons`' `hook` → `ctx.extra`, as `tools/batladder.js` does (`breakOf` / the thrown pitch's `vz`, `hx`, `vaa`, `eff`, `rpm`; `pit.armAngle`). First check on one game that every row is filled and the signs match MLB's (four-seam ivb about +16, hb arm side +, VAA about −5). Same ≥ 250 pitches and ≥ 80 swings as 388, and the engine's year-one spread of ivb, VAA and arm angle beside MLB's, because a narrower spread alone lowers r.
+
+**The fork (pre-set; each line read on its own):**
+1. **Per type:** the residual seam inches repeat at r ≥ 0.5 (interval's low end ≥ 0.4) → R2.4a may give that type a pitcher-owned seam part; otherwise it is hidden noise for that type.
+2. **One curve is enough** if every type's mean residual is within 1.0 in on 2026; otherwise R2.4a uses the per-type factor.
+3. **The gap has its own whiff value** for a type only if v3's interval excludes 0 **and** its sign matches v2's; otherwise the seam part only moves inches in R2.4a and gets no whiff term. Eight types are read, so one lone pass near the edge is reported as such.
+4. **The engine under-values fastball shape** if its interval lies wholly below MLB's for ivb or VAA → a target for R2.4a; otherwise R2.4a leaves it alone.
+
+**Limits to state:** the seam angle's inferred axis rests on the same movement as the inches, so low-spin sliders' angles are noisy (read inches, not degrees); mislabelled pitch types; correlation isn't cause: a whiff link is a *hypothesis* about deception, never "measured" as one.
+
+**Gates:** `js/` unchanged; `node tools/test.js` prints `all tests passed`; `node tools/gametest.js 1000 7` prints `all checks passed`, checksum 709832db; the fork copied to `tools/lib/audit/r24m/fork.md` and committed before any `out/` file; scripts re-runnable from the committed code (raw board files stay out of git). No strike is at stake.
+
+**Plan review (5.10), in short:** gates can all pass (nothing ships); no target to reach; no gated number moves; no lever; definitions checked against the data (410); fit 2024–25, read 2026 and v3; no known limit repeated. **Prediction (the architect):** 1 passes for every type, the sweeper weakest; 2 fails (sliders and sweepers off by more than 1 in); 3 holds for the sinker and slider at most; 4 VAA is under-valued. **Main risk:** part 3's holds don't remove a pitch-type label effect.

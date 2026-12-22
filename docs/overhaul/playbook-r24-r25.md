@@ -1,4 +1,6 @@
-# The playbook: R2.4 to the end of R2.5, one Duet thread a step
+# The playbook: R2.4 to the end of R2.5, step by step
+
+**Changed Dec 22, 2026 (owner's choice, `state.md` 410): every step runs as a cloud session the architect dispatches; nothing is pasted into Duet.** The architect plans each step, runs its second reader, reviews and merges; a packet session only builds or measures on its own branch. So rule 2's delegated merge, rules 3, 4 and 12 and the "paste" wording below no longer apply to packet sessions; the other shared rules and each step's scope stand.
 
 *Written Dec 20, 2026 by the architect (session 3), `state.md` 409. Claude's default, flagged to the owner: with the weekly usage limit near, each step runs as one Duet thread that does the architect's job and the builder's. The owner only pastes prompts and answers the stops. Every step's detail is in `phase2-r24.md` section 3 and the charter; this file holds the shared rules (section 0), the prompts (section 1) and what to paste next (section 2).*
 
@@ -16,7 +18,7 @@
 11. **Stop and ask the owner** (end the thread with a line starting **OWNER:**, one short question with two or three options and your pick) for: a third build of a goal; changing or dropping an owner's choice (`defaults.md` rows marked owner's choice, DESIGN.md); anything a player sees that isn't decided; the merge into `main`. Otherwise decide, label it Claude's default, and go on.
 12. **The thread's last message:** what was done (two or three lines), the fork's branch, any OWNER question, and **"Next: paste prompt <ID>"** from section 2.
 
-## 1. The prompts (paste one into a new Duet thread)
+## 1. The prompts (now each step's brief)
 
 **P-M: R2.4m, the seam gap measured** (a measuring packet)
 > Baseball3 ratings overhaul, step R2.4m (the seam gap measured). Read `docs/overhaul/playbook-r24-r25.md` section 0 and follow it. The step is `phase2-r24.md` 3.2's first bullet (Savant's spin-direction leaderboard against the cache's `spin_axis`; the seam deviation by type, its spread across pitchers and whether it repeats year to year, using caches v2 and v3 (`runbook.md`); the fork: r ≥ 0.5 → a shown per-pitch seam part is possible, else hidden noise only; also the fastball's value against rise-for-slot and VAA, engine and MLB). Tools only, ships nothing. Branch `claude/r24m-seam`. End with the playbook's last message.

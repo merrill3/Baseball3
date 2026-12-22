@@ -11,7 +11,7 @@ const G = new Map();
     if (!TYPES[r.pitch_type] || r.ivb === null || r.hb === null || r.release_speed === null) return;
     const y = r.game_date.slice(0, 4), k = r.pitcher + '|' + y + '|' + r.pitch_type;
     let g = G.get(k); if (!g) G.set(k, g = { p: r.pitcher, y, t: r.pitch_type, R: r.p_throws, n: 0, iv: 0, iv2: 0, hb: 0, hb2: 0, v: 0, rx: 0, rx2: 0, rz: 0, rz2: 0, px: 0, px2: 0, pz: 0, pz2: 0, sw: 0, wh: 0, re: 0, nre: 0, sp: 0, nsp: 0, pz12: 0, npz: 0, aa: 0, naa: 0, va: 0, nva: 0 });
-    const hb = r.p_throws === 'R' ? r.hb : -r.hb; // + arm side
+    const hb = r.hb; // the cache's hb is already arm side + for both hands (state.md 410 fixed a second flip here)
     g.n++; g.iv += r.ivb; g.iv2 += r.ivb * r.ivb; g.hb += hb; g.hb2 += hb * hb; g.v += r.release_speed;
     if (r.release_pos_x !== null) { const x = r.p_throws === 'R' ? r.release_pos_x : -r.release_pos_x; g.rx += x; g.rx2 += x * x; g.rz += r.release_pos_z; g.rz2 += r.release_pos_z ** 2; }
     if (r.plate_x !== null) { g.px += r.plate_x; g.px2 += r.plate_x ** 2; g.pz += r.plate_z; g.pz2 += r.plate_z ** 2; }
