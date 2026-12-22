@@ -7297,3 +7297,83 @@ Spin's worth is kept or a little higher. Efficiency's falls by about 40 %, but t
 - **It serves adjusting too (419):** a changed spin rate now moves the ball.
 - **Not read by a second reader:** `spinRide` itself, added after the third read. The 80 % check stands before the try.
 - **Dispatched** to the same session: 3.4f, report 431. **Movement, try 2 of 2,** used only if the judge is played.
+
+## 431. R2.4a, try 2: stopped before the judge; the best point has a 42 % chance to pass, and the rule itself holds it under 80 % (Dec 22, 2026; a cloud session on `claude/r24a-spin2`)
+**Result: stopped under 80 %.** Two points were played on all 21 seasons (104-124). The second has every line inside its band when all 21 are read together, but only a **42.3 %** chance to pass on six fresh seasons. The judge was not played: **125-136 are unread, no strike, movement stays at try 1 of 2 used.** `js/` and the tests are the head's (709832db).
+
+**Scope defaults**
+1. **Stopped after two of five points.** No lever can bring it to 80 %: the lines no lever moves pass together 53.9 % of the time, and with every line but CH's hanger put at the middle of its band the chance is still 59.0 %. Option not taken: three more rounds for a few points.
+2. "Five rounds" was read as five points with the start as the first, the stricter reading (`fork3.md` section 4).
+3. The architect's design is **not** what fails. What to change in the rule is the architect's call; options are below, all computed after the result.
+
+**The design works** (*measured*, all 21 seasons; a fitted read, not a judged one)
+| Four-seamer | Head | Round 1 (the start) | Round 2 | MLB | Band |
+|---|---|---|---|---|---|
+| 10 ride, inches an SD of spin rate | 0.355 | 0.572 | **0.581** | 0.59 | 0.44 to 0.74 |
+| 8 whiffs an SD of spin rate | 0.74 | 0.84 | **0.98** | 0.93 | 0.72 to 1.23 |
+| 8b the same, break held | -0.01 | 0.34 | **0.37** | 0.27 | 0.04 to 0.52 |
+| 9 efficiency | 2.38 | 0.83 | **1.08** | 0.21 | -0.10 to 1.21 |
+| 1 ride | 1.78 | 0.88 | **1.04** | 0.92 | 0.75 to 1.12 |
+| 6 hanger FF | 1.45 | 1.25 | **1.28** | – | 1.182 to 2.076 |
+| 8, 8b and 9 together, chance | – | 89.8 % | 89.6 % | – | – |
+
+- `spinRide` 0.25 lands on MLB's ride per SD of spin at once. 8 and 8b now both sit inside, which `build.patch` could not do.
+- Levers: round 1 is `fork3.md`'s start. Round 2: f .27 (was .15) and `spinPlay.FF` .0155 (was .0145), to lift the four-seam hanger and 8. Both have `spinRide.FF` .25, `play.FF` .07, `mMid` from the 21 seasons, and `playC` SI .009, FC -.002, SL .011, CU -.028, CH .026, FS .002. League whiff % by type is within 0.17 of the head's.
+- CH's hanger reads 2.38 on the 21 seasons (head 2.36), against 2.63 on the judge's twelve: 428's miss looks like luck (*hypothesis*).
+
+**The chance to pass** (10,000 trials, `out/chance.txt`)
+| | Round 1 | Round 2 |
+|---|---|---|
+| **every season-read line at once** | 27.0 % | **42.3 %** |
+| only the lines no lever moves | 41.9 % | 53.9 % |
+| every line but CH's hanger at the middle of its band | 60.9 % | 59.0 % |
+
+**What holds round 2 down** (each line alone; 104 lines are judged at once)
+| Line | Passes | Why |
+|---|---|---|
+| 3c as played, FS ride / CH ride | 89.5 % / 91.9 % | FS: noise (few splitters). CH: a steady -0.19 in, explained below |
+| 6 hanger FF / CH (twelve seasons) | 90.0 % / 91.9 % | FF sits 0.09 above its low edge; CH has no lever |
+| 3b CH, FF, CU, FS ride | 90.4 to 94.5 % | the band is 2 standard errors |
+| 3a FF, CH, CU, FS ride | 93.7 to 94.6 % | the same |
+| 1 ride / 8b / 9 / 8 | 93.2 / 93.3 / 96.8 / 97.6 % | f and `spinPlay` pull them against each other |
+
+- **A 2-standard-error band can't pass 80 % when several stand side by side.** Resampling the 21 seasons first widens the spread by about 13 %, so even a perfectly centred line passes only about 92 % of the time. Four types have such a band, on both 3a and 3b.
+- **3a says little about the build here.** It is worked out from formulas, and once `mMid` is centred it only measures which pitchers a league has.
+- **CH's -0.19 in is not a bug** (*measured* at round 1, where it reads -0.21): for the same pitchers under the head's pitch weights the shift is +0.03 ± 0.04. The rest comes from usage: the CPU's mix sees the seam inches, so a changeup that sinks more is thrown more.
+
+**What would change the chance** (round 2; *computed after the result, not proposals for a band*)
+| Left out | Chance |
+|---|---|
+| 3a and 3b | 52.5 % |
+| 3c | 48.1 % |
+| the hangers | 50.0 % |
+| 3a, 3b and 3c | 61.5 % |
+| 3a, 3b, 3c and the hangers | 74.3 % |
+| nothing, but the sets drawn once, not from a resampled 21 | 57.6 % |
+
+| Seasons in the judge, every band as wide as now | Chance |
+|---|---|
+| 6 (now) | 42.3 % |
+| 12 | 70.6 % |
+| **18** | **81.9 %** |
+| 24 | 87.0 % |
+
+**No single line is the problem, and dropping lines isn't enough. More judge seasons are.** My recommendation: **judge round 2's point on 18 fresh seasons with no band changed.** It loosens nothing for a bad build: each line keeps its width and only the luck shrinks. It costs about 25 minutes of play for head, build and the zeroed runs. Two cautions: 81.9 % is close to the 80 % line and optimistic, since the point was fitted on these seasons; and the size of the judge is part of the rule, so changing it after this result needs the architect's ruling and a second reader.
+
+**Gates outside the seasons, at round 2** (`fork3.md` asks for them before a judge; read for the record)
+| Gate | Head | Round 2 | |
+|---|---|---|---|
+| 5 Mastery's worth, `r24a-104` to `-109` | 0.453 ± 0.014 | 0.416 ± 0.020 (-8 %) | pass (within 20 %) |
+| 5 direction, 7 types | – | CH +0.9, SI +1.1, SL +4.9, FF +7.1, FC +8.4, CU +12.2, FS +12.5 | pass |
+| Spin's worth (not gated) | 0.096 ± 0.008 | 0.090 ± 0.014 | |
+| efficiency's worth (not gated) | 0.073 ± 0.012 | 0.055 ± 0.009 | |
+| `test.js` / `gametest.js 1000 7` | pass | all 331 pass / pass, b86fb88a | |
+
+**`spinRide`, checked before the fit** (it had no second reader): at 0 the games are `build.patch`'s own (64473da7). More spin gives more ride: +0.325 in for a draw of +1.3 at 0.25. The pitch, its usual hook, `moveOwn`, the CPU's mix and the pitch card see the same inches. The spread budget holds: 1.647 in at 0 and at 0.35. No fault found.
+
+**The architect's predictions:** 8 near 0.86 and 8b near 0.33: right at round 1 (0.84 and 0.34). In 3.4e, "if a line keeps the chance under 80 %, it is CH's hanger": wrong, it is many lines at once.
+
+**Files:** `fork3.md` (the rule), `chance.py` (the chance; on the judged seasons it gives `gates.py`'s numbers), `formula.js`, `mmid.js`, `out/bands3.txt`, `out/chance.txt`, `point-T1.json`, `point-T2.json`. **`build2.patch`** is round 2 as code with its tests, on the head; it plays the same 1,000 games as the point that was read. Its tests differ from `build.patch`'s in `movement.test.js` only: the budget counts `spinRide`, and the spin draw now adds its ride.
+**Not run:** the judge, the ladders, a season's time, `seasontest.js` and `boot-check.js` on this point.
+**Not verified:** the chance is optimistic, because the point is fitted on the same seasons.
+**Not touched:** DESIGN.md, ARCHITECTURE.md (nothing shipped), `docs/plan.md` (the architect's).
