@@ -7194,3 +7194,77 @@ Swing path goes past the brief, which allows changes only for numbers the packet
 - **Ruling: the noise rule uses each line's measured paired noise, so the common factor is 1.1.** The build and the head share seeds, players and draws, so treating them as independent (the head's noise x 1.41) was wrong. The change narrows the judge's bands (1.1, not 1.55), so it can't help a bad build pass. Its weak side: the paired noise comes from three leagues (104-106), and two lines pair badly (CH hb, FC ivb).
 - **The Swing path test change is accepted:** the same claim on more, paired swings. It goes past the brief and is listed as such.
 - **Next, the same session:** `build.patch` applied, the judge once, every gate, the fork. No other stop is left before the judge. Report **428**. **Movement, try 1 of 2.**
+
+## 428. R2.4a at the judge: four lines miss; nothing ships; movement has used try 1 of 2 (Dec 22, 2026; a cloud session on `claude/r24a-spin2`)
+**Result: missed.** The build was judged once on 113-118 (the changeup's hanger on 113-124), with no refit. Four lines miss: **3a and 3b for the splitter's ride, 8b (spin rate with the break held), and the changeup's hanger.** Every other gate passes. `js/` and the tests are the head's again (709832db); the build stays as `tools/lib/audit/r24a2/build.patch`.
+
+**Scope defaults**
+1. The factor 1.1 and every band it gives were written in `fork2.md` section 8 and pushed before the first judge seed. No missed line has a widened band.
+2. Four misses are counted, though 3a and 3b are one cause seen twice.
+3. After the verdict I read seeds 119-124 for gates 8, 8b and 9 too, and 3a season by season, only to explain the misses. **Those seeds are now spent for the next try,** like 113-118.
+
+**The misses**
+| Gate | Build | Band | Over by | Head |
+|---|---|---|---|---|
+| 3a the build's own shift, FS ride | **-0.078 in** | 0.05 | 0.028 in | 0 by definition |
+| 3b own draws zeroed, FS ride | **-0.059 in** (noise 0.080; by the zeroed head's weights -0.040, inside) | 0.05 | 0.009 in | 0 by definition |
+| 8b spin rate, break held, whiff points an SD | **+0.58** ± 0.09 | 0.04 to 0.52 | 0.06 | +0.12, passes |
+| 6 hanger CH, runs per 100 pitches, twelve seeds | **2.634** ± 0.141 | at most 2.51 | 0.12 | 2.253 ± 0.128, passes |
+
+**Why**
+- **3a and 3b, the splitter: the line is tighter than its own luck** (*measured*). 3a has no pitch noise, but it depends on which pitchers throw splitters in a league, and few do. Over the fifteen leagues 104-118 the shift runs from -0.37 to +0.19 in, seed SD 0.151, so a six-league mean moves by **0.062 in** against a band of 0.05. A perfectly centred build would miss about 4 times in 10. The noise check left 3a out by its own rule, so nothing warned of it. The fifteen-league mean is -0.053 ± 0.039, so the centre may also be a little off. 3b is the same shift plus scatter; its rest is +0.020, so **no bug**.
+- **8b: the fitted link is close to the limit, and the judge drew high** (*measured*). The build reads 0.39 on the fitting seeds, 0.58 on the judge and 0.44 on 119-124; the mean over the 21 seasons is **0.46**, against MLB's middle of about 0.28. At that level six seeds would miss about 1 time in 5 (*estimate*). A smaller `spinPlay` would lower it, but would also lower gate 8, whose 21-season mean is 0.83 against a low end of 0.72.
+- **CH's hanger: not settled.** The build is 0.38 ± 0.20 above the head on the twelve seeds, but 0.01 ± 0.07 on the fitting seasons. The miss is under one standard error. Whether the seam part or Mastery's smaller inches raise it is not known. The lever kept for it (g, the changeup's `usualSd`) was never used, because the fitting seeds read under 2.7.
+
+**Every gate** (113-118; full lines in `out/judge.txt`)
+| Gate | Build | Head | Band | |
+|---|---|---|---|---|
+| 1 ride | +0.90 | +1.81 | 0.75 to 1.12 | pass |
+| 2 spread FF / SI / FC | 4.79 / 3.54 / 6.15 | 5.83 / 3.28 / 4.43 | 4.00-5.58 / 2.98-4.31 / 4.62-7.05 | pass |
+| 2 spread SL / CU / CH / FS | 7.24 / 6.90 / 6.68 / 9.20 | 6.74 / 5.56 / 6.65 / 6.36 | 6.45-9.01 / 6.03-8.41 / 5.89-8.21 / 6.78-10.57 | pass |
+| 3 SD of break, 14 lines | largest CU hb +7.1 % (inside 2 standard errors); the rest within 4.9 % | – | 5.5 % or 2.2 SE | pass |
+| 3 pitch share, 7 types | largest +0.23 points (SI) | – | 0.5 | pass |
+| **3a own shift, 14 lines** | **FS ivb -0.078**; the rest at most 0.044 (FC hb) | – | 0.05 in | **miss** |
+| **3b draws zeroed, 14 lines** | **FS ivb -0.059**; the rest at most 0.038 (FC ivb) | – | 0.05 in | **miss** |
+| 3b's rest, 14 lines | at most 0.023 (FS hb) | – | 0.05 in | pass |
+| 3c as played, 14 lines | largest CH ivb -0.249 | – | 0.30 in or 2 SE | pass |
+| 4 seam slope FF / SL | +0.53 / -0.82 | -0.04 / -0.10 | 0.39 to 0.97 / -1.13 to -0.55 | pass |
+| 5 Mastery's worth | 0.490 ± 0.020 (+2 %) | 0.481 ± 0.008 | within 20 % | pass |
+| 5 direction, 7 types | CH +1.0, SI +1.1, SL +5.0, FF +7.2, FC +8.6, CU +12.0, FS +12.4 | – | above 0 | pass |
+| 6 runs / HR / K % | 4.498 / 1.145 / 22.41 | 4.476 / 1.134 / 22.24 | 4.285-4.615 / 1.040-1.240 / 21.785-23.215 | pass |
+| 6 BB % / whiff % / BABIP, less the head | +0.055 / +0.138 / -0.0003 | – | 0.3025 / 0.9848 / 0.0057 | pass |
+| 6 hanger all / FF / SI | 1.166 / 1.269 / 1.352 | 1.129 / 1.409 / 1.247 | 0.953-1.503 / 1.182-2.076 / 0.656-1.810 | pass |
+| 6 hanger SL / CU / FS | 0.326 / 1.373 / 0.332 | 0.340 / 1.380 / 0.206 | -0.345-1.012 / 0.099-1.950 / -2.198-1.605 | pass |
+| **6 hanger CH, 113-124** | **2.634** | 2.253 | at most 2.51 | **miss** |
+| 6 the ladders and drift check, seed 58 | 0 values past their band, named or not | – | at most 1 % | pass |
+| 7 `test.js`, `gametest.js 1000 7`, `boot-check.js` | pass (426, the same code) | pass | – | pass |
+| 7 `seasontest.js`, seeds 1, 2, 3 | all checks pass | – | – | pass |
+| 7 a season's time | 66.7 s (+4.0 %) | 64.1 s | at most +5 % | pass |
+| 8 spin rate | +0.97 | +0.93 | 0.72 to 1.23 | pass |
+| **8b with the break held** | **+0.58** | +0.12 | 0.04 to 0.52 | **miss** |
+| 9 efficiency | +0.91 | +2.32 | -0.10 to 1.21 | pass |
+
+**The head itself fails** 1, 9, both of 4, and 2's spread for FC, CU and FS (4.43, 5.56 and 6.36, each below the band shown). The build fixes all of these on fresh seeds. It loses 8b and CH's hanger, which the head passes.
+
+**Named movers** (paired worth, runs a team-game a z, the judge's six samples, on the judged build)
+| | Head | Build |
+|---|---|---|
+| Mastery | 0.481 ± 0.008 | 0.490 ± 0.020 |
+| Spin | 0.073 ± 0.008 | 0.093 ± 0.007 |
+| efficiency | 0.056 ± 0.013 | 0.033 ± 0.012 |
+
+Spin's worth is kept or a little higher. Efficiency's falls by about 40 %, but the difference (0.023) is only about 1.3 standard errors.
+
+**Read, not gated** (build, head): four-seam approach-angle slope 2.73, 8.45; sinker ride slope -0.52, -0.50; K % spread 5.41, 5.15; a starter's pitches 87.2, 87.3; CH whiff % +0.84 and FC +0.39 less the head, the other types within 0.43; launch angle by type within 0.24°. Hanger FC (printed) 1.258, 1.146. In the ladders 14 rows changed verdict on one seed, 9 to pass and 5 to miss, none past its noise band (`out/drift.txt`).
+
+**Changed tests:** as listed in 426, all in `build.patch`, none on the branch. Swing path goes past the brief and was accepted in 427.
+**The architect's calls:** the thin lines named in 425 were the four-seam hanger, spin rate, the four-seam seam slope and the splitter's 3a. The splitter's 3a missed; the other three passed. 8b and CH's hanger were not named.
+
+**For try 2 (suggested, not decided)**
+1. Give 3a and 3b a band from their own noise, per type, or centre `mMid` on many leagues. As written, the splitter's line is close to a coin toss.
+2. Fit 8 and 8b together on more seeds than three. They pull against each other: `spinPlay` has little room between 8's low end and 8b's top.
+3. Read CH's hanger on at least twelve fitting seeds before choosing g.
+4. Put every gate line through the noise check, also the ones that look free of noise.
+
+**Not verified:** what raises CH's hanger; whether a smaller `spinPlay` clears both 8 and 8b; the run ledger (`driftcheck.js` was run with `--partial`, ladders only, as `fork.md` asks).
+**Not touched:** DESIGN.md, ARCHITECTURE.md (nothing shipped), `docs/plan.md` (the architect's).
