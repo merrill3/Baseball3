@@ -524,3 +524,9 @@ Same design, same session and branch as 3.4d (`claude/r24a-spin2`), report `stat
 - One pooled read of all 24, once. No look at part of them first, no more seasons after.
 - Before it: the ladders, a season's time, `seasontest.js`, `boot-check.js` on the build. A miss there is a miss.
 - The rest of the fork as before. A miss = try 2 used, and the third-try rule applies.
+
+**3.4g's edits from the fourth read** (all accepted):
+- **`r24a2/fork4.md` holds every line's band as a number,** taken from round 2's 104-124 run as `fork3.md` defines them for six seasons (gate 2 by type, 3's SDs in %, 3c in inches, 3a and 3b by line, BB %, whiff % and BABIP), and a judge script loads those numbers: it works out no band or standard error from the judged seasons, doesn't rescale by the number of seasons, reads CH's hanger on all 24, and has gate 10. Both are committed, and the script tried on 104-124, before seed 125 is played.
+- The clause "the wider of the fixed width and 24-season standard errors" is dropped: the fixed width counts.
+- Gate 5's replays stay on `r24a-125` to `-130`.
+- The report names the weak lines: efficiency (its band lets five times MLB's worth pass), gate 2's "no farther than the head", and 3a on the splitter.
