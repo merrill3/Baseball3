@@ -1,0 +1,51 @@
+joined units 14232 {2021: 2266, 2022: 2255, 2023: 2309, 2024: 2361, 2025: 2492, 2026: 2549}
+v2 2024-26 FF n=1169 pitchers 629 | A: r 0.090 [0.026, 0.152] half 0.063 slope 0.62 [0.18, 1.05] R2(across) 0.497 | B: r 0.108 [0.045, 0.170] half 0.063 slope 0.76 [0.31, 1.18] R2(across) 0.53
+v2 2024-26 SI n=658 pitchers 375 | A: r 0.192 [0.062, 0.318] half 0.128 slope 0.67 [0.22, 1.11] R2(across) 0.635 | B: r 0.133 [0.012, 0.243] half 0.115 slope 0.46 [0.05, 0.83] R2(across) 0.682
+v2 2024-26 FC n=372 pitchers 233 | A: r -0.083 [-0.180, 0.046] half 0.113 slope -0.34 [-0.84, 0.20] R2(across) 0.131 | B: r 0.027 [-0.077, 0.137] half 0.107 slope 0.12 [-0.41, 0.78] R2(across) 0.402
+v2 2024-26 SL n=634 pitchers 376 | A: r -0.228 [-0.314, -0.138] half 0.088 slope -0.91 [-1.27, -0.54] R2(across) 0.287 | B: r -0.135 [-0.228, -0.034] half 0.097 slope -0.65 [-1.11, -0.17] R2(across) 0.547
+v2 2024-26 ST n=358 pitchers 221 | A: r -0.013 [-0.119, 0.114] half 0.116 slope -0.09 [-0.80, 0.81] R2(across) 0.494 | B: r 0.001 [-0.118, 0.136] half 0.127 slope 0.01 [-0.89, 1.01] R2(across) 0.556
+v2 2024-26 CU n=319 pitchers 190 | A: r -0.096 [-0.247, 0.043] half 0.145 slope -0.45 [-1.14, 0.20] R2(across) 0.491 | B: r -0.085 [-0.233, 0.070] half 0.151 slope -0.45 [-1.19, 0.38] R2(across) 0.619
+v2 2024-26 CH n=477 pitchers 280 | A: r 0.136 [0.009, 0.258] half 0.125 slope 0.52 [0.03, 1.02] R2(across) 0.433 | B: r 0.095 [-0.026, 0.219] half 0.123 slope 0.39 [-0.11, 0.90] R2(across) 0.514
+v2 2024-26 FS n=145 pitchers 80 | A: r 0.233 [0.022, 0.414] half 0.196 slope 1.65 [0.17, 2.81] R2(across) 0.686 | B: r 0.187 [-0.030, 0.383] half 0.207 slope 1.44 [-0.27, 2.90] R2(across) 0.743
+v3 2021-23 FF n=1215 pitchers 671 | A: r 0.143 [0.079, 0.205] half 0.063 slope 0.84 [0.48, 1.21] R2(across) 0.45 | B: r 0.142 [0.076, 0.204] half 0.064 slope 0.86 [0.48, 1.27] R2(across) 0.498
+v3 2021-23 SI n=618 pitchers 347 | A: r 0.043 [-0.086, 0.160] half 0.123 slope 0.16 [-0.33, 0.57] R2(across) 0.66 | B: r 0.017 [-0.101, 0.152] half 0.126 slope 0.06 [-0.38, 0.55] R2(across) 0.708
+v3 2021-23 FC n=333 pitchers 194 | A: r -0.162 [-0.305, -0.008] half 0.149 slope -0.95 [-1.78, -0.05] R2(across) 0.434 | B: r -0.106 [-0.239, 0.038] half 0.139 slope -0.66 [-1.60, 0.24] R2(across) 0.559
+v3 2021-23 SL n=712 pitchers 415 | A: r -0.232 [-0.304, -0.151] half 0.077 slope -0.87 [-1.16, -0.57] R2(across) 0.375 | B: r -0.197 [-0.277, -0.110] half 0.083 slope -0.88 [-1.25, -0.49] R2(across) 0.566
+v3 2021-23 ST n=197 pitchers 126 | A: r 0.026 [-0.140, 0.162] half 0.151 slope 0.17 [-0.99, 1.04] R2(across) 0.488 | B: r -0.033 [-0.197, 0.116] half 0.156 slope -0.23 [-1.47, 0.79] R2(across) 0.597
+v3 2021-23 CU n=367 pitchers 209 | A: r -0.069 [-0.185, 0.050] half 0.117 slope -0.35 [-0.93, 0.24] R2(across) 0.575 | B: r -0.041 [-0.159, 0.074] half 0.117 slope -0.24 [-0.98, 0.45] R2(across) 0.714
+v3 2021-23 CH n=508 pitchers 298 | A: r 0.114 [-0.006, 0.238] half 0.122 slope 0.39 [-0.02, 0.82] R2(across) 0.398 | B: r 0.081 [-0.041, 0.204] half 0.122 slope 0.28 [-0.14, 0.73] R2(across) 0.444
+v3 2021-23 FS n=82 pitchers 49 | A: r 0.296 [0.034, 0.516] half 0.241 slope 2.09 [0.26, 3.76] R2(across) 0.71 | B: r 0.267 [-0.047, 0.509] half 0.278 slope 1.82 [-0.35, 3.76] R2(across) 0.746
+2021 FF n=426 pitchers 426 | A: r 0.138 [0.056, 0.222] half 0.083 slope 0.79 [0.33, 1.29] R2(across) 0.429 | B: r 0.130 [0.040, 0.219] half 0.09 slope 0.76 [0.24, 1.29] R2(across) 0.474
+2021 SI n=196 pitchers 196 | A: r 0.032 [-0.112, 0.176] half 0.144 slope 0.12 [-0.41, 0.73] R2(across) 0.675 | B: r -0.050 [-0.193, 0.147] half 0.17 slope -0.19 [-0.71, 0.60] R2(across) 0.738
+2021 FC n=100 pitchers 100 | A: r -0.244 [-0.451, 0.002] half 0.226 slope -1.34 [-2.73, 0.01] R2(across) 0.429 | B: r -0.111 [-0.298, 0.074] half 0.186 slope -0.63 [-2.08, 0.41] R2(across) 0.563
+2021 SL n=253 pitchers 253 | A: r -0.311 [-0.409, -0.203] half 0.103 slope -1.19 [-1.59, -0.77] R2(across) 0.495 | B: r -0.278 [-0.375, -0.165] half 0.105 slope -1.18 [-1.62, -0.70] R2(across) 0.598
+2021 ST n=37 pitchers 37 | A: r -0.044 [-0.449, 0.336] half 0.392 slope -0.34 [-3.45, 2.79] R2(across) 0.695 | B: r 0.007 [-0.505, 0.475] half 0.49 slope 0.06 [-4.06, 4.37] R2(across) 0.742
+2021 CU n=121 pitchers 121 | A: r -0.023 [-0.178, 0.117] half 0.147 slope -0.11 [-0.87, 0.60] R2(across) 0.58 | B: r 0.013 [-0.150, 0.158] half 0.154 slope 0.08 [-0.92, 0.97] R2(across) 0.731
+2021 CH n=174 pitchers 174 | A: r 0.156 [-0.013, 0.339] half 0.176 slope 0.50 [-0.04, 1.16] R2(across) 0.387 | B: r 0.171 [0.007, 0.337] half 0.165 slope 0.55 [0.02, 1.18] R2(across) 0.433
+2021 FS n=24 pitchers 24 | A: r 0.488 [-0.005, 0.903] half 0.454 slope 2.49 [-0.04, 5.02] R2(across) 0.702 | B: r 0.517 [-0.999, 1.000] half 1.0 slope 2.97 [-5.81, 16.43] R2(across) 0.802
+2022 FF n=393 pitchers 393 | A: r 0.111 [0.021, 0.205] half 0.092 slope 0.61 [0.12, 1.11] R2(across) 0.488 | B: r 0.115 [0.024, 0.211] half 0.094 slope 0.66 [0.14, 1.21] R2(across) 0.539
+2022 SI n=214 pitchers 214 | A: r 0.112 [-0.085, 0.290] half 0.187 slope 0.43 [-0.32, 1.12] R2(across) 0.688 | B: r 0.097 [-0.103, 0.280] half 0.191 slope 0.36 [-0.37, 1.04] R2(across) 0.719
+2022 FC n=110 pitchers 110 | A: r -0.054 [-0.356, 0.196] half 0.276 slope -0.32 [-2.11, 1.29] R2(across) 0.452 | B: r -0.084 [-0.364, 0.154] half 0.259 slope -0.52 [-2.25, 1.15] R2(across) 0.542
+2022 SL n=231 pitchers 231 | A: r -0.226 [-0.334, -0.116] half 0.109 slope -0.83 [-1.34, -0.42] R2(across) 0.319 | B: r -0.141 [-0.273, -0.027] half 0.123 slope -0.67 [-1.35, -0.12] R2(across) 0.615
+2022 ST n=72 pitchers 72 | A: r -0.056 [-0.241, 0.119] half 0.18 slope -0.33 [-1.57, 0.73] R2(across) 0.503 | B: r -0.105 [-0.342, 0.112] half 0.227 slope -0.78 [-2.52, 0.92] R2(across) 0.695
+2022 CU n=130 pitchers 130 | A: r -0.102 [-0.258, 0.073] half 0.166 slope -0.52 [-1.30, 0.39] R2(across) 0.588 | B: r -0.065 [-0.231, 0.124] half 0.178 slope -0.41 [-1.50, 0.84] R2(across) 0.747
+2022 CH n=166 pitchers 166 | A: r 0.049 [-0.107, 0.216] half 0.161 slope 0.18 [-0.43, 0.79] R2(across) 0.45 | B: r -0.005 [-0.162, 0.168] half 0.165 slope -0.02 [-0.63, 0.65] R2(across) 0.503
+2022 FS n=24 pitchers 24 | A: r 0.471 [0.076, 0.814] half 0.369 slope 3.51 [0.49, 8.55] R2(across) 0.733 | B: r 0.510 [-1.000, 1.000] half 1.0 slope 4.01 [-14.20, 20.61] R2(across) 0.83
+2023 FF n=396 pitchers 396 | A: r 0.183 [0.088, 0.270] half 0.091 slope 1.17 [0.55, 1.79] R2(across) 0.44 | B: r 0.186 [0.089, 0.280] half 0.096 slope 1.26 [0.56, 1.99] R2(across) 0.507
+2023 SI n=208 pitchers 208 | A: r -0.018 [-0.203, 0.180] half 0.192 slope -0.06 [-0.76, 0.63] R2(across) 0.653 | B: r 0.000 [-0.154, 0.220] half 0.187 slope 0.00 [-0.60, 0.77] R2(across) 0.714
+2023 FC n=123 pitchers 123 | A: r -0.246 [-0.405, -0.004] half 0.2 slope -1.54 [-2.78, -0.03] R2(across) 0.505 | B: r -0.148 [-0.291, 0.082] half 0.187 slope -1.00 [-2.19, 0.57] R2(across) 0.662
+2023 SL n=228 pitchers 228 | A: r -0.143 [-0.274, -0.014] half 0.13 slope -0.56 [-1.04, -0.05] R2(across) 0.355 | B: r -0.146 [-0.280, 0.004] half 0.142 slope -0.69 [-1.31, 0.02] R2(across) 0.566
+2023 ST n=88 pitchers 88 | A: r -0.021 [-0.266, 0.184] half 0.225 slope -0.15 [-2.03, 1.35] R2(across) 0.568 | B: r -0.060 [-0.347, 0.165] half 0.256 slope -0.44 [-2.71, 1.16] R2(across) 0.593
+2023 CU n=116 pitchers 116 | A: r -0.062 [-0.241, 0.104] half 0.173 slope -0.31 [-1.28, 0.53] R2(across) 0.579 | B: r -0.094 [-0.264, 0.092] half 0.178 slope -0.57 [-1.71, 0.61] R2(across) 0.729
+2023 CH n=168 pitchers 168 | A: r 0.131 [-0.033, 0.291] half 0.162 slope 0.44 [-0.11, 1.03] R2(across) 0.388 | B: r 0.087 [-0.071, 0.261] half 0.166 slope 0.30 [-0.25, 0.94] R2(across) 0.453
+2023 FS n=34 pitchers 34 | A: r 0.101 [-0.332, 0.473] half 0.402 slope 0.76 [-2.66, 3.84] R2(across) 0.788 | B: r 0.124 [-0.491, 0.651] half 0.571 slope 0.88 [-3.40, 5.36] R2(across) 0.843
+
+fork line 3:
+FF passes half-width 0.064
+SI no whiff value half-width 0.126
+FC no whiff value half-width 0.149
+SL passes half-width 0.083
+ST not decidable half-width 0.156
+CU no whiff value half-width 0.117
+CH no whiff value half-width 0.122
+FS not decidable half-width 0.278
