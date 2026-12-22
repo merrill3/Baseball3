@@ -89,7 +89,6 @@ module.exports = function (t) {
       for (const side of ['fld', 'run']) assert.deepStrictEqual(a[side], b[side], id + ' ' + side);
       for (const k in a.pit) {
         if (k === 'q') assert.ok(Object.values(a.pit.q).every((x) => x === 0), id + ' q');
-        else if (k === 'mz') assert.ok(Object.values(a.pit.mz).every((x) => x === 0), id + ' mz'); // R2.4a: his Mastery for the unseen quality, 0 at 50
         else if (k === 'shapes') assert.ok(Object.values(a.pit.shapes).every((x) => x === 0), id + ' shapes');
         else if (k === 'gaps') assert.ok(Object.values(a.pit.gaps).every((x) => x === 8.1), id + ' gaps'); // Session 34: the average change-up's gap
         else if (k !== 'putAway' && BY_ID.indexOf(k) < 0) assert.deepStrictEqual(a.pit[k], b.pit[k], id + ' pit.' + k);

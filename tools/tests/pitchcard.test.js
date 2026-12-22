@@ -49,7 +49,7 @@ module.exports = function (reg) {
     r.league.forEach((m, i) => assert.ok(Math.abs(m.x + l.league[i].x) < 1e-9, m.code + ' league mark mirrored'));
   });
 
-  t('Spin raises every pitch\'s rpm; Mastery moves a pitch along its type\'s line (not the four-seamer: R2.4a); a higher slot rides more', () => {
+  t('Spin raises every pitch\'s rpm; Mastery moves a pitch along its type\'s line; a higher slot rides more', () => {
     const p = pitchers().find((x) => x.pitches.indexOf('FF') >= 0) || pitchers()[0];
     const lo = C.of(clone(p, (q) => { q.ratings.spin = 30; })), hi = C.of(clone(p, (q) => { q.ratings.spin = 70; }));
     lo.pitches.forEach((x, i) => assert.ok(hi.pitches[i].rpm > x.rpm, x.code + ' rpm rises with Spin'));
@@ -58,9 +58,7 @@ module.exports = function (reg) {
       const a = C.of(clone(p, (q) => { q.arsenal[code].mastery = 30; })).pitches.find((x) => x.code === code);
       const b = C.of(clone(p, (q) => { q.arsenal[code].mastery = 70; })).pitches.find((x) => x.code === code);
       const along = (x) => x.ride * K.dv + x.brk * K.dh;
-      // R2.4a: Mastery adds no inches to a four-seamer (MOVE.mIn.FF 0): there it is the unseen quality alone.
-      if (B3.tune.MOVE.mIn[code] === 0) assert.ok(Math.abs(along(b) - along(a)) < 0.05, code + ' keeps its break at any Mastery');
-      else assert.ok(along(b) > along(a) + 0.5, code + ' moves along its line with Mastery');
+      assert.ok(along(b) > along(a) + 0.5, code + ' moves along its line with Mastery');
     }
     if (p.pitches.indexOf('FF') >= 0) {
       const ff = (slot) => C.of(clone(p, (q) => { q.tendencies.armSlot = slot; })).pitches.find((x) => x.code === 'FF');
