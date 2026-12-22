@@ -162,4 +162,12 @@ if __name__ == '__main__':
     cen = {k: inside(v, mid(k)) for k, v in Q.items()}
     print(f'every line but CH\'s hanger at the middle of its band: {100*np.all(list(cen.values()), axis=0).mean():.1f} %; without CH\'s hanger {100*np.all([v for k, v in cen.items() if not k.startswith("6 hanger CH")], axis=0).mean():.1f} %')
     print('  the lines that hold that down, each alone, %: ' + ', '.join(f'{k} {100*cen[k].mean():.1f}' for k in sorted(cen, key=lambda k: cen[k].mean())[:12]))
+    # Diagnosis only (after the rule): the share with whole groups of lines left out, and with the sets drawn once (no resampling of the 21 first).
+    drop = {'3a, 3b (and its rest)': ('3a', '3b'), '3c': ('3c',), "3's SD lines": ('3 SD',), 'the hangers': ('6 hanger',), '3a, 3b, 3c': ('3a', '3b', '3c'), '3a, 3b, 3c and the hangers': ('3a', '3b', '3c', '6 hanger'), 'all of 3': ('3',)}
+    print('the chance without: ' + '; '.join(f"{n} {100*np.all([v for k, v in ok.items() if not k.startswith(g)], axis=0).mean():.1f} %" for n, g in drop.items()))
+    s6, m6 = rng.integers(0, S, (N, 6)), rng.integers(0, S, (N, 6))
+    print(f'the chance with the sets drawn once: {100*np.all([inside(v) for v in judge(H, B, V, SE, M, c(s6), c(s6) + c(m6)).values()], axis=0).mean():.1f} %')
+    print(f'{len(ok)} lines, one of them printed only; the chance with more seasons in the judge, every band as wide as on six: ' + '; '.join(
+        f"{n} seasons {100*np.all([inside(v) for v in judge(H, B, V, SE, M, w, w).values()], axis=0).mean():.1f} %" for n in (12, 18, 24)
+        for w in [c(np.take_along_axis(first, rng.integers(0, S, (N, n)), 1))]))
     print('whiff % by type, build less head: ' + ', '.join(f"{t} {stats(B, one)['lg ' + t][0] - stats(H, one)['lg ' + t][0]:+.2f}" for t in R.TYPES))
