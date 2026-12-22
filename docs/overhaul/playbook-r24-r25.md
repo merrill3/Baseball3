@@ -44,6 +44,8 @@
 **P-FIX: a fix step from a review** (repeatable)
 > Baseball3 ratings overhaul: the fix step for the latest review's blockers (`state.md`, the newest review section). Read `docs/overhaul/playbook-r24-r25.md` section 0 and follow it. Fix only the blockers listed (each a small packet of its own if it changes the engine: plan, reader, reach, build, gates); notes go to `docs/plan.md`'s backlog. Branch `claude/r24-fix<N>`. End with the playbook's last message.
 
+*(Dec 22: P-25 is replaced by the steps in `phase2-r25.md`, a draft.)*
+
 **P-25: R2.5, layered calibration** (ship; strike 1. Strike 2: P-A2's wording, "R2.5", branch `claude/r25-calib2`)
 > Baseball3 ratings overhaul, step R2.5 (layered calibration), strike 1. Read `docs/overhaul/playbook-r24-r25.md` section 0 and follow it. The step is R2.5 in `docs/overhaul/phase1-plan.md` (layered calibration and its targets) and `docs/plan.md`'s roadmap row R, with: `PIT.soft` 0.89 retired or re-fitted (`phase2-r24.md` 3.1 item 5); **the pitch-type guardrail** (MLB's run value per 100 pitches by type, and ground balls / liners / fly balls / popups' run values, each within a band set before the run: a stop, not a note; `phase1-plan.md` 317); **goal C folded in** (the liners' BABIP .662 against .627, c1b `state.md` 398 part C: the liner-only first-step template reached BABIP but cost doubles; the doubles must come from elsewhere); goals A and B's named limits read and reported, not gated (`phase2-r24.md` 2.5, `state.md` 409); the logged misses from `docs/plan.md`'s backlog ("Logged by the R2.3 final review") read and either fitted or named. Branch `claude/r25-calib`. End with the playbook's last message.
 
