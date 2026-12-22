@@ -7466,3 +7466,11 @@ Spin's worth is kept or a little higher. Efficiency's falls by about 40 %, but t
 
 **Seeds spent:** 104-148. **Not verified:** the cause of the changeup's rise; the run ledger (ladders only, as `fork.md` asks).
 **Not touched:** DESIGN.md, ARCHITECTURE.md (nothing shipped), `docs/plan.md` (the architect's).
+
+## 435. Movement's second try missed on one line; the third-try rule starts with a measuring pass (Dec 22, 2026; the architect, session 3)
+- **434 merged. Movement: 2 of 2 tries used.** 103 of 104 season lines pass on 24 fresh seasons, and every gate outside the seasons; ten lines the head fails come inside. The changeup's hanger misses, 2.564 against 2.51.
+- **My errors in it:** I called try 1's changeup miss mostly luck (432) and told the owner so. Over 45 seasons the build does raise it, by about 0.15. The 87 % chance rested on seasons that read this line low, and the one line known to have no lever was the one that failed: that should have been a stop, not a note.
+- **What the rule asks first** (5.11 R2): why it misses, *measured*, for both failures. **Two of try 1's three causes are measured and gone** (the splitter's centring, Spin's link). The changeup's isn't: no one knows why it rises.
+- **The doors, as things stand:** A's first half is met (one named part still misses). Its second half (a measured cause, a named fix, the reach shown) isn't, so **no door is open and no build starts.** The measuring pass is `phase2-r24.md` 3.4h, same session, report 436.
+- **Lesson, for the charter at R's review:** a line without a lever that sits near its limit is a stop before the judge.
+- **Not an option:** moving the 2.51 line (5.12), though 2.564 is within one standard error of it.

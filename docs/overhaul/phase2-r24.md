@@ -530,3 +530,13 @@ Same design, same session and branch as 3.4d (`claude/r24a-spin2`), report `stat
 - The clause "the wider of the fixed width and 24-season standard errors" is dropped: the fixed width counts.
 - Gate 5's replays stay on `r24a-125` to `-130`.
 - The report names the weak lines: efficiency (its band lets five times MLB's worth pass), gate 2's "no farther than the head", and 3a on the splitter.
+
+### 3.4h The measuring pass after two failed tries (charter 5.11 R2; `state.md` 435). Nothing ships and no try is at stake
+**Question:** why does a hanging changeup cost more in the build than at the head (+0.146 +- 0.066 over 45 seasons), and is there a lever that undoes it without losing anything else?
+**Start:** `r24a2/build2.patch`. **Seeds:** 104-148 only, all spent, salted by seed, the same for every arm. The rule and the reading are written to `tools/lib/audit/r24a3/fork.md` before any number.
+**Arms,** each the build with one changeup part put back, its own draw refilled to the held spread, `playC.CH` refitted to the head's changeup whiff % (one step), on all 45 seasons:
+1. `seam.CH` 0. 2. `seam.CH` 0 and `mIn.CH` at the head's size (both don't fit the spread together). 3. `play.CH` 0. 4. The CPU's mix blind to the changeup's seam inches (`moveExpect`). 5. All of them (a control: must read the head's 2.33 within noise). 6. The build with `playC.CH` at -0.002 (is it the level?).
+**Reads:** the CH hanger paired with the build and with the head, mean and standard error; its two tenths apart (the least-breaking and the most-breaking tenth, runs per 100 pitches, whiffs, chases, balls, hard contact), since a rise can come from either end; who throws the changeups (Mastery, usual break); the changeup's other lines (spread, SDs, share).
+**A sharper read, if the 45 can't tell:** the same changeup replayed hung and sharp with everything else and the random numbers equal, for the league's own changeup pitchers, build against head.
+**A lever counts** only if it is shown to move the hanger: the paired effect at least 2 standard errors, or the replay's. Then the reach: with it, the chance to pass (`chance.py`, all 45 seasons, a judge of 24, all lines at once) is **85 % or more**. The bands don't move, CH's 2.51 included.
+**Forks, for the architect to apply:** a named, measured cause + a lever that works + the reach shown -> door A. A cause but no lever in this design -> door B needs a different mechanism shown in a sandbox. Neither -> door C.
