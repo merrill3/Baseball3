@@ -7377,3 +7377,10 @@ Spin's worth is kept or a little higher. Efficiency's falls by about 40 %, but t
 **Not run:** the judge, the ladders, a season's time, `seasontest.js` and `boot-check.js` on this point.
 **Not verified:** the chance is optimistic, because the point is fitted on the same seasons.
 **Not touched:** DESIGN.md, ARCHITECTURE.md (nothing shipped), `docs/plan.md` (the architect's).
+
+## 432. Try 2 stopped under 80 %: the judge was too short, not the build too poor (Dec 22, 2026; the architect, session 3)
+- **431 merged; no strike; `js/` is the head's; 125-136 unread.** Taken from the report, not re-run by me: every line inside its band on the 21 fitting seasons, and the 42.3 %.
+- **The design now fits MLB on the four-seamer** (21 fitting seasons, not judged): ride per SD of spin rate 0.58 in (MLB 0.59), whiffs per SD of spin rate 0.98 (0.93), with the break held 0.37 (0.27), an inch of ride 1.04 (0.92); efficiency 1.08 (0.21), still high, from 2.38.
+- **Why a good build would fail:** 104 lines at once on six seasons; lines with a 2-standard-error band miss about 8 % of the time each when perfectly centred. This also explains part of try 1's miss: the changeup's hanger reads 2.38 over 21 seasons, the head's 2.36.
+- **Ruling: the judge plays 24 seasons, every band as wide as now** (3.4g). Not a loosening: the widths stay and only the luck shrinks, so a build that is truly off fails more surely than on six. Estimated chance 87 % (optimistic: the point was fitted on those seasons). 24, not the 18 the report recommends, because 81.9 % sits on the line. **The rule changes after a result,** so the second reader checks it, and reads `spinRide`, before the judge (433). The judge's report: 434.
+- **For the charter at R's review** (proposal): before any judge, the chance that a good build passes is worked out, and the number of judge seasons is set from it.

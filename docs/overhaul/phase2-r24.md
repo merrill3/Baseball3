@@ -516,3 +516,11 @@ Same design, same session and branch as 3.4d (`claude/r24a-spin2`), report `stat
 **The chance to pass, defined:** each round's point is played on all 21 salted seasons, both sides, 3b's zeroed runs too. Each of 10,000 trials first resamples the 21 seasons (the fitted point's own error), then draws six (twelve for CH's hanger) from those **with replacement**, the same seeds for build and head; pooled statistics are worked out again on each set's units, not averaged over seasons. Bands are fixed first. **80 % or more, all season-read gates at once,** and the 80 % doesn't move. Printed: by line, and 8, 8b and 9 together. At most five fitting rounds; to save time a round may be read on 8 seasons first, but the decision is on all 21.
 
 **Judge:** 125-130, the changeup's hanger 125-136, once.
+
+### 3.4g Try 2's judge: 24 seasons (after `state.md` 431 and 432; for the second reader, then the judge)
+- **The point is round 2's, `r24a2/build2.patch`,** with no further fitting.
+- **The judge is 24 fresh seasons, 125-148,** head and build on the same seeds, salted by seed, each with its zeroed-draws season for 3b. CH's hanger reads the same 24. Never read before.
+- **Every band is a number and stays as wide as in `fork3.md`,** also where it was worked out as 2 standard errors of six seasons. No band is worked out again from the 24. Where a rule says "or inside 2 standard errors" (gates 2, 3's SDs and 3c), the wider of the fixed width and **24-season** standard errors counts, so those lines get tighter, never looser.
+- One pooled read of all 24, once. No look at part of them first, no more seasons after.
+- Before it: the ladders, a season's time, `seasontest.js`, `boot-check.js` on the build. A miss there is a miss.
+- The rest of the fork as before. A miss = try 2 used, and the third-try rule applies.
