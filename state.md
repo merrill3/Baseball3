@@ -6673,3 +6673,12 @@ Branch `claude/r24c2m-spread`. Next: the architect reads this, writes the two ch
 - **Report:** `docs/overhaul/reviews/r24m-reader.md` (Sonnet, cloud, read only): 1 blocker, 6 fixes, 1 note. **All accepted;** the plan's fixes are `phase2-r24.md` 3.3a: the engine's VAA aggregated in a wrapper (the export would drop it), the non-circular active spin column, curved shape held too, season means removed, "not decidable" for small types, slopes beside r, three more reads for R2.4a.
 - **Dispatched** as a Sonnet cloud session on `claude/r24m-seam` (Claude's default: a tightly specified read); report 412.
 - **The toys** (owner, Dec 22; built in the owner's Duet channel, branch `claude/toys`, commit 9a51362, unmerged): opened at 390×844, no page errors. Logged as backlog item 21. This session runs to the end of R, then hands off to a new architect session (owner's choice).
+
+## 413. The third-try rule (Dec 22, 2026; the architect, session 3; 412 is R2.4m's report)
+- **Owner's choice:** rules for third tries in place of the owner's permission: a different approach, or keep going when the goal is attainable. **The rule:** `part1-charter.md` 5.11 R2 (doors A, B, C; its wording and numbers are Claude's default).
+- **What it can't do:** guarantee a fix. It guarantees that a third build starts only with evidence that it can work.
+- **The dry run (R4), read from `outcomes.md` and the reports, nothing re-run; the architect's judgment:**
+  - *Location by type (k4c, k4d, then k4e, k4f):* k4d had hit the cell cap and k4e repeated it, k4f met the zone model's limit. Neither had a reach check that passed, so **door C: both blocked**. Two packets saved.
+  - *Errors (r2, r5, then r6):* the remaining miss had a named, measured cause (the answer key's reading, the unbuilt errors) → **door A: allowed**. r6 shipped.
+  - *Gate 1, the mix and Lift (j3b, j3b2, then j3b3):* one named part left (the triples) → **door A: allowed, if its reach check passed**. j3b3 passed every season part and shipped by the owner's choice after a ledger clause failed.
+- **Strike counts now:** movement (R2.4a) 0 of 2, sweeper 0, generation 0, the Overall 0, R2.5 0.
