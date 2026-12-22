@@ -60,3 +60,19 @@ MLB: 0.93 [0.72, 1.23]. So 420's engine column is on the wrong scale, and a buil
 4. **Note: the limits under salt.** Head CH read 2.31 on all three draw sets; builds 2.21, 2.41, 2.37. CH's 2.51 holds. The thin line is SL's seam: -1.06, -1.12, -1.12 against -1.13. A real risk at the judge; leave it.
 
 5. **Note:** the reach check reads the formula line on 104-106, where it is zero by construction. It is no evidence there.
+
+## Third read: 3.4e
+
+**Verdict: go after edits** (1-4). As planned, the run will probably stop below 80 % (finding 3): no strike, but know it going in.
+
+1. **Fix: `h` is wired wrongly unless added, and has little reach.** The split is generic in `pitch.js`, but `build.patch` gives CH no `usualSd`: lowering `moveSd` alone also scales the usual changeup. With `usualSd: [0.5, 0]` added (*measured here*, 12 spent seeds, unsalted): hanger 2.31 at h 1, 2.34 at h 0.5, difference **+0.03 ± 0.20**. No quarter drop. The hang also costs through `bite`, `fool` (surprise, chase) and the read, all on `pitch.move`; at 2 in, `moveSd` is only about 5 % of spread. **Change:** drop `h`. CH needs none: with build about head (428, fitting seasons) it passes about 9 in 10 (*estimate*).
+
+2. **Fix: 3a/3b band.** A widening, but 5.8 allows it: the noise check never covered these lines. Only noisy lines move (FS ivb to about 0.12). **Change:** "cap 0.15 in; 3b uses 3a's standard error per line; all 14 bands written in `fork3.md` before the judge; 3b's rest stays 0.05". The fitting-league 3a mean is zero by construction after item 3 of the plan: not evidence.
+
+3. **Fix: gates 8/8b/9 limit the chance to about 0.7** (*hypothesis*: slopes from 420 and 422, SE 0.09 from 428). `spinPlay` moves 8 and 8b alike, about 0.04 per 0.001. Only `f` separates them, about +0.03 on 8 per 0.1, and it raises 9 about 0.15. At 21-season means (8 0.83, 8b 0.46), no setting is more than about 1.2 SE from both edges; at f .30, 9 reads about 1.18 of 1.21. `spinPlay` 0.006 fails gate 8. **Change:** compute the share at `build.patch`'s point first, before any fitting round, and report 8, 8b, 9 jointly. Don't move the 80 % after seeing it.
+
+4. **Fix: the 80 % check is undefined where it matters.** **Change:** "Each round's final point is played on all 21 salted seasons, both sides. Each of 10,000 trials first resamples the 21 seasons (the fitted mean's own error), then draws six (twelve for CH) **with replacement**; the same seeds for build and head. Pooled statistics are recomputed on each set's units, not averaged by season. Bands are fixed beforehand. 3b is included (zeroed runs on 21)." Without replacement, 12 of 21 understates CH's error by about a third. Drop "with each season left out": undefined.
+
+5. **Note: 125-136.** No earlier use found (grep of `state.md`, `docs/`, `tools/lib/audit/`); only 3.4e names them.
+
+6. **Note:** 107-112 are now fitting seeds. Write that the factor stays 1.1 and isn't recomputed.
