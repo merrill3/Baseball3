@@ -31,6 +31,9 @@
 - **A scorebook style** (Dec 20): pencil on graph paper with box-score marks, as a later fourth Home style.
 - **"Where the scout sits":** choosing which club or series your advance scout watches. It could become its own tab once minor and foreign leagues exist. That would make a fourth tab.
 
+- **Rendered pictures from Blender** (Dec 22, the owner asked for a test and loved it): a night view of the Bodegas' park built from its real fences and walls, wide and phone (`docs/design/renders/`, with its script). A candidate look for the skyline Home style; the design pass decides.
+- **Ideas offered with it** (Claude's, Dec 22, none decided or tested): sound; a picture of every club's park; a ball the owner can turn in the Lab; a few short highlight clips; cards to share; an icon on the phone's home screen.
+
 ## Dropped
 - **"Built for the park"** as a core idea.
 - **"The long bet"** (contracts as signed forecasts).
