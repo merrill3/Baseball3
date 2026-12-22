@@ -5,7 +5,15 @@
 const engine = require('../../engine'), fs = require('fs');
 const [seed, dir, out] = [Number(process.argv[2]), process.argv[3], process.argv[4]];
 const G = {};
+// ARM (env): a sandbox change to B3.tune, for example ARM=vaa,life (none: the engine as it is). Seams: vaa = the approach angle off for FF; life = FF moveSd off;
+// bite = FF's bite no longer grows with its move; hide = the read no longer falls with any pitch's move.
+const ARM = (process.env.ARM || '').split(',');
 function hook(B3) {
+  const T = B3.tune;
+  if (ARM.includes('vaa')) T.SWING.vaa.types.FF = 0;
+  if (ARM.includes('life')) T.TYPE.FF.moveSd = [0, 0];
+  if (ARM.includes('hide')) T.PITCH.moveHide = 0;
+  if (ARM.includes('bite')) T.TYPE.FF.bite = 0;
   let regular = false;
   const res = B3.pitch.resolve, sim = B3.game.sim;
   B3.game.sim = function (o) { regular = o.type === 'regular'; return sim.apply(this, arguments); };

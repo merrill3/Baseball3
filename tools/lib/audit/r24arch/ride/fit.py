@@ -27,3 +27,7 @@ print('pitchers',len(R))
 show('as R2.4m part 4 (ivb; velo, arm):',['ivb'],[g('ivb'),g('v'),g('aa')])
 nm=['efficiency','Mastery in','Spin z','own side','velo','arm','ext']; c=[g(x) for x in('eff','qm','spin','ownh','v','aa','ext')]
 show('by source:',nm,c); show('ivb by source:',nm,c,'ivb'); show('move by source:',nm,c,'move'); show('vaa by source:',nm,c,'vaa')
+import math
+wt=[r for r in R]; m={s:sum(r['wh'] for r in R if r['s']==s)/sum(r['s']==s for r in R) for s in {r['s'] for r in R}}
+v=sum((r['wh']-m[r['s']])**2 for r in R)/len(R); nz=sum(r['wh']*(100-r['wh'])/r['sw'] for r in R)/len(R)
+print(f"FF whiff %: mean {sum(m.values())/len(m):.1f}, SD across pitchers {math.sqrt(v):.2f}, less sampling noise {math.sqrt(max(0,v-nz)):.2f}")
