@@ -1,0 +1,3 @@
+as committed, sqrt(2): outside at 1 43.5 %, at 1.5 10.22 %; factor 1.55
+each line's own measured ratio (paired.txt): outside at 1 13.0 %, at 1.5 1.56 %; factor 1.1
+1.0 on every line: outside at 1 13.4 %, at 1.5 0.90 %; factor 1.1

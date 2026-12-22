@@ -1,0 +1,16 @@
+9 pairs of seasons. SD between units, head and build: the head's seed SD, the SD of build less head, their ratio (the rule takes 1.41), the correlation
+  FF ivb: 0.063  0.049  0.79  0.72
+  FF hb: 0.120  0.087  0.73  0.74
+  SI ivb: 0.160  0.090  0.56  0.83
+  SI hb: 0.089  0.084  0.94  0.56
+  FC ivb: 0.098  0.129  1.32  0.21
+  FC hb: 0.163  0.134  0.82  0.61
+  SL ivb: 0.095  0.071  0.75  0.66
+  SL hb: 0.098  0.049  0.50  0.87
+  CU ivb: 0.436  0.260  0.60  0.83
+  CU hb: 0.318  0.283  0.89  0.54
+  CH ivb: 0.251  0.317  1.26  0.01
+  CH hb: 0.096  0.242  2.52  -0.41
+  FS ivb: 0.598  0.352  0.59  0.81
+  FS hb: 0.177  0.088  0.50  0.95
+ratio: median 0.77, largest 2.52

@@ -72,10 +72,13 @@ def thrown(HJ, BJ, t):  # fork2.md 3c: the mean over all pitches thrown, build l
     return d(a.sum(axis=0)), np.array([d(np.tensordot(w, a, 1)) for w in W]).std(axis=0)
 
 
-def zeroed(HJ, BJ, t):  # fork2.md 3b: the same pitcher and type on both sides, weighted by the head's pitches; its noise from the spread over pitchers
-    a = pairs(HJ, BJ, t)
-    a = a[(a[:, 0, 0] > 0) & (a[:, 1, 0] > 0)]
-    d, w = a[:, 1, 1:] / a[:, 1, :1] - a[:, 0, 1:] / a[:, 0, :1], a[:, 0, 0] / a[:, 0, 0].sum()
+def zeroed(HJ, BJ, t, W=None):  # fork2.md 3b: the same pitcher and type on both sides; weights: the normal head's pitches (W; the ruling, section 7), or without W the zeroed head's; noise from the spread over pitchers
+    n = {u['id']: u['n'] for j in W or HJ for u in j['units'] if u['t'] == t}
+    ids = sorted({u['id'] for js in (HJ, BJ) for j in js for u in j['units'] if u['t'] == t})
+    a, w = pairs(HJ, BJ, t), np.array([n.get(i, 0) for i in ids], float)
+    keep = (a[:, 0, 0] > 0) & (a[:, 1, 0] > 0)
+    a, w = a[keep], w[keep] / w[keep].sum()
+    d = a[:, 1, 1:] / a[:, 1, :1] - a[:, 0, 1:] / a[:, 0, :1]
     m = w @ d
     return m, np.sqrt((w ** 2) @ (d - m) ** 2)
 
@@ -103,9 +106,9 @@ def judge(M, H, B, HJ, BJ, f=1.0, own=None, Z=None):  # f: the noise check's fac
                 out.append((f'3a own shift {t} {k}', f"{own[t][i]:+.3f} in [0.05]", ok(abs(own[t][i]) <= .05)))
                 out.append((f'3c as played {t} {k}', f"{v[i]:+.3f} +- {e[i]:.3f} in [{max(.30, 2*e[i]):.2f}]", ok(abs(v[i]) <= max(.30, 2 * e[i]))))
         if Z is not None:
-            v, e = zeroed(*Z, t)
+            (v, e), (z, _) = zeroed(*Z, t, HJ), zeroed(*Z, t)
             for i, k in enumerate(('ivb', 'hb')):
-                out.append((f'3b zeroed draws {t} {k}', f"{v[i]:+.3f} in, noise {e[i]:.3f} [0.05]", ok(abs(v[i]) <= .05)))
+                out.append((f'3b zeroed draws {t} {k}', f"{v[i]:+.3f} in, noise {e[i]:.3f} [0.05] (the zeroed head's weights, not judged: {z[i]:+.3f})", ok(abs(v[i]) <= .05)))
         x = B['mix'][t] - H['mix'][t]
         out.append((f'3 mix {t}', f"{B['mix'][t]:.2f} % ({x:+.2f}) [0.5]", ok(abs(x) <= .5)))
     inside('4 seam FF', B['seam FF'], H['seam FF'], .39, .97)

@@ -7121,3 +7121,70 @@ The 0.027 and 0.014 are from `zero.js`, which leaves out the few pitchers not in
 - **Made stricter in return:** at the judge, 3b also needs that rest (played less formula) within 0.05 in on every line, which doesn't depend on the weights.
 - So the reach check has passed on all three sets of draws. The build starts from `r24a2/candidate2.patch`, no refit. Report **426**. **From here a miss counts: movement, try 1 of 2.**
 - **Thin lines to watch:** the four-seam hanger, spin rate's low end, the four-seamer's seam slope, 3a for the splitter.
+
+## 426. R2.4a: the build is made and its tests pass; the noise check stops it before the judge; nothing ships and no strike (Dec 22, 2026; a cloud session on `claude/r24a-spin2`)
+**Result: a noise stop.** On the unchanged engine, seeds 107-112, salted, the whole rule leaves its bands 42.8 % of the time. The common factor that brings that under 1 in 10 is **1.55; `fork.md` section 6 stops the run over 1.5.** The judge was not played: seeds 113-124 are unread. By `fork.md` section 7 a noise stop is no strike, so **movement stays at 0 of 2 tries**. `js/` is the head's (checksum 709832db).
+
+**Scope defaults**
+1. **The stop is taken as written, though it is close.** At 1.5 the share is 10.22 % over all 46,656 possible sets of six seeds, and 10.2 to 10.5 % in five other draws of 10,000. So it isn't luck of the draw, and the wording has one reading.
+2. **`js/` and the tests go back to the head;** the whole build (code, new tests, changed tests) is kept as `tools/lib/audit/r24a2/build.patch`. Option not taken: leaving an unjudged build on the branch.
+
+**What drives it** (*measured*, `out/noise.txt`): gate 3's SD lines, above all the curve and the sinker.
+| Line (SD between units) | Outside at factor 1 | Half-width, in | Head's seed SD, in |
+|---|---|---|---|
+| CU ivb | 19.7 % | 0.443 | 0.591 |
+| SI ivb | 16.0 % | 0.215 | 0.265 |
+| CU hb | 13.2 % | 0.418 | 0.493 |
+| CH ivb | 8.9 % | 0.283 | 0.292 |
+| FS ivb | 5.6 % | 0.497 | 0.440 |
+| every other line | at most 3.8 % | | |
+| MLB's intervals together (1, 4, 8, 8b, 9), never widened | 0.5 % | | |
+
+The curve is noisier than in the first run's check on the same seeds (ivb 0.373 then, 0.591 now). That run wasn't salted, so its seeds shared their own draws (*hypothesis* for the cause).
+
+**The rule probably overstates this noise.** It counts a build-less-head line as √2 (1.41) times the head's seed noise, as if the two sides were independent. They share seeds, players and own draws. *Measured* on the nine pairs of seasons from the reach check (104-106, three sets of draws; `out/paired.txt`):
+- The noise of build less head is **0.77 times** the head's seed SD at the median: CU ivb 0.60, SI ivb 0.56, CU hb 0.89.
+- Two lines are not well paired: CH hb 2.52 and FC ivb 1.32. CH ivb is 1.26.
+- With each line's own ratio in place of 1.41 the factor would be **1.1** (13.0 % outside at factor 1); with 1.0 on every line, also 1.1 (`out/exact.txt`).
+- Limits: three leagues, not nine independent ones, and the seeds the build was fitted on. This was computed after the stop and changes no verdict.
+
+**What the architect has to decide:** whether gate 3's SD lines in the noise check use the measured paired noise instead of √2. My recommendation is yes. It makes the judge **stricter**, not looser: the bands would widen by 1.1, not 1.55. No judge seed has been seen. If yes, the next session applies `build.patch` and goes straight to the judge.
+
+**The build** (point N, `candidate2.patch`, no refit), all run on it:
+| Check | Result |
+|---|---|
+| `test.js`, file by file, with 6 new tests | all pass |
+| `gametest.js 1000 7` | pass, checksum 64473da7 |
+| `seasontest.js`, seed 1 | pass |
+| `e2e/boot-check.js`, both sizes | pass |
+
+**Changed tests** (all in `build.patch`; new: `movement.test.js`)
+| Test | Change | Why |
+|---|---|---|
+| `bridge` 1 | sets this packet's levers to off, as it does for earlier fits | it pins the bridge before them |
+| `bridge` 2 | the norm at Mastery 50 may sit `(1 - mk) x mid` off, under 0.25 in | Mastery's inches are centred on the pitches thrown |
+| `pitch`, fade and break | works back through Mastery's new share; the four-seamer's inches come from its own draws | Mastery adds none there |
+| `pitch`, fastballs | also checks the four-seamer's `usualSd` | a new lever |
+| `pitch`, Swing path | **pins nothing this packet moves:** the same assertion on 20,000 paired swings, not 8,000 unpaired | it failed on luck (0.163 against 0.161). On 150,000 swings the gap is 0.23 points on the head and 0.19 on the build, error 0.13; the paired form passes on both |
+| `pitchcard` | the four-seamer keeps its break at any Mastery | same reason |
+| `ratings` | Mastery's unseen quality is 0 at 50 | new part |
+| `scatter` | the independence test covers the seam draw | new draw |
+| `manager` | "about as often" is the mean over 12 ids, same 0.03 | `fork.md` section 4, planned |
+
+Swing path goes past the brief, which allows changes only for numbers the packet moves on purpose; the architect should accept or refuse it.
+
+**Every gate**
+| Gate | Value | |
+|---|---|---|
+| Noise check | factor 1.55, limit 1.5 | **stop** |
+| 7, tests | above | pass |
+| 7, a season's time | | not run |
+| 1 to 6, 8, 9 on 113-124 | | not run; the last read is 424's, on fitting seeds |
+| 6, the ladders and the drift check | | not run |
+
+**Named movers** (paired worth, runs a z, 104-106; not re-read since 422 and 424): Mastery 0.446 at the head, 0.434 at N; Spin 0.095 and 0.095, efficiency 0.081 and 0.017, both at the earlier point P2, not at N.
+**The architect's prediction** that this run reaches the judge: wrong again, this time on the noise rule.
+
+**Tools:** `gates.py` now weights 3b by the normal head's pitches (425) and prints the other weighting beside it; on 104-106 it gives -0.017 in for the splitter's ride, as `zero.js` did. 3b's rest line is `zero.js`'s second column. New: `noise.py`, `paired.py`, `exact.py`.
+**Checks on the branch as pushed:** `gametest.js 1000 7` passes, 709832db; `js/` and `tools/tests/` have no difference from the head; its last full test run is 422's.
+**Not touched:** DESIGN.md, ARCHITECTURE.md (nothing shipped), `docs/plan.md` (the architect's).

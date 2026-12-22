@@ -1,0 +1,25 @@
+the whole rule on the unchanged engine leaves its bands 42.8 % of the time; the common factor: 1.55
+  3 SD CU ivb: 19.7 % outside at factor 1, half-width 0.443, seed SD 0.591
+  3 SD SI ivb: 16.0 % outside at factor 1, half-width 0.215, seed SD 0.265
+  3 SD CU hb: 13.2 % outside at factor 1, half-width 0.418, seed SD 0.493
+  3 SD CH ivb: 8.9 % outside at factor 1, half-width 0.283, seed SD 0.292
+  3 SD FS ivb: 5.6 % outside at factor 1, half-width 0.497, seed SD 0.440
+  3 SD SL hb: 3.8 % outside at factor 1, half-width 0.129, seed SD 0.106
+  3 SD FF hb: 3.7 % outside at factor 1, half-width 0.172, seed SD 0.147
+  3 SD SI hb: 1.6 % outside at factor 1, half-width 0.154, seed SD 0.109
+  3 SD FS hb: 1.6 % outside at factor 1, half-width 0.340, seed SD 0.246
+  3 SD FC hb: 1.1 % outside at factor 1, half-width 0.162, seed SD 0.116
+  3 SD FF ivb: 0.9 % outside at factor 1, half-width 0.126, seed SD 0.089
+  8 spin rate: 0.4 % outside at factor 1, half-width 0.255, seed SD 0.222
+  6 league.bb_pct: 0.4 % outside at factor 1, half-width 0.275, seed SD 0.175
+  6 whiff: 0.3 % outside at factor 1, half-width 0.895, seed SD 0.520
+  3 SD CH hb: 0.2 % outside at factor 1, half-width 0.175, seed SD 0.104
+  8b spin rate, break held: 0.1 % outside at factor 1, half-width 0.240, seed SD 0.159
+MLB's intervals alone (1, 4, 8, 8b, 9), never widened: 0.5 %
+  hanger all (printed only): mean 1.24, seed SD 0.14, half-width 0.27
+  hanger FF (printed only): mean 1.50, seed SD 0.17, half-width 0.45
+  hanger SI (printed only): mean 1.24, seed SD 0.31, half-width 0.58
+  hanger SL (printed only): mean 0.51, seed SD 0.27, half-width 0.68
+  hanger CU (printed only): mean 1.25, seed SD 0.52, half-width 0.93
+  hanger FS (printed only): mean -0.16, seed SD 0.33, half-width 1.90
+drift bands: league.bb_pct 0.2750, whiff 0.8953, babip 0.0052
