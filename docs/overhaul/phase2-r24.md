@@ -352,3 +352,42 @@ The roadmap's row R (`docs/plan.md`): "R2.4a–c spin and seams, the sweeper, ge
 6. **Part 4 also reads slopes:** whiff points per inch of ivb and per degree of VAA, same holds, MLB recomputed here with its interval. Fork line 4 fires only if **both** the r and the slope lie wholly below MLB's interval (no overlap).
 7. **Three more reads for R2.4a:** the correlation of the same pitcher's seam part (residual inches) between types; the along-inches residual's year-to-year r; each type's correlation of the seam inches with active spin and velocity.
 8. Fork line 1 reproduces seen data (410); the report says so.
+
+### 3.4 R2.4a: movement with a seam part, and Mastery's unseen quality (ship; goal "movement", **try 1 of 2**; Opus, a cloud session; branch `claude/r24a-spin`; report `state.md` **418**)
+
+**The owner's choice (Dec 22, `state.md` 416):** Mastery carries the pitch quality that doesn't show as movement. It still adds some inches; two pitches that move alike can play differently, and the better-mastered one gets more whiffs. No new rating. This amends "Movement = Spin + Mastery" (Dec 11).
+
+**Why** (*measured*, 412, 414 to 416): four-seam ride moves the engine's whiffs 2.45 points an inch against MLB's 0.91 (2024-26) and 1.16 (2021-23); almost all of it is `TYPE.FF.moveSd`, fitted in Session 19 so whiffs spread like MLB's. In MLB, speed and shape explain only 10 to 36 % of the whiff spread between pitchers of a type, in both three-season sets, and most of the rest repeats. The seam part is the pitcher's own for all eight types and has its own whiff link for FF and SL only.
+
+**The build (`js/core/tune.js`, `pitch.js`, `ratings.js`; constants in `B3.tune`, each with its source):**
+1. **The seam part.** One draw a pitcher and type from the player's id (`B3.ratings.residOf`, never saved): inches across the type's usual movement direction (norm [ivb, hb] turned 90 degrees, R2.4m's sign), mean 0 (the type's model already holds the mean seam part), SD = R2.4m's residual SD by type (FF 0.96, SI 1.59, FC 1.32, SL 2.45, CU 2.28, CH 2.28, FS 1.88; the engine's SL still holds sweepers, so SL's is re-read on SL + ST pooled). Draws are independent between types (412: near zero but SI-CH +.27, a named limit).
+2. **Where its room comes from.** Each type's total spread (`MOVE.model.sd`) is held: the seam part comes first out of the own draws (`ev`, `eh`), then out of Mastery's inches. Mastery's inches are what is left. **`unit` must stay at today's values** (it is worked out from Mastery's step today, so a smaller step would silently make every other inch count more).
+3. **Mastery's unseen quality,** `MOVE.play[type]`: the *where* spread x exp(play x Mastery's z), z in the league's SDs of its steps, mean-centred so the league's whiffs don't move. No inches, no draw.
+4. **Movement's own whiff effect** cut to MLB's: `TYPE.moveSd` for FF (then SI if its slope is off by the same test).
+5. **The seam whiff term,** FF and SL only: a small factor on the same spread, + for FF and - for SL in R2.4m's sign, fitted to MLB's slope with ivb and hb held.
+6. **`B3.tune.moveParts(type, ...)`** returns a pitch's spin inches and seam inches from R2.4m's per-type law, for later screens and the Player Development lab. **No screen or game text changes in this packet:** showing the split is an undecided product choice.
+7. The current `effLink` stays (measured directly on pitcher-seasons); swapping it for the spin law isn't needed. Default.
+
+**Step 0, before any `js/` change (the reach check, 5.9):**
+- MLB's targets on 2021-26 pooled (season means removed, intervals over pitchers), by type: whiff SD between pitchers less sampling noise; whiff points an inch of ivb and of hb (velocity, arm angle and the other axis held); the seam slopes for FF and SL (+ST pooled for SL). SL pooled with ST everywhere, as the engine's SL.
+- The same reads on the head, seeds 104-106, all seven types.
+- In a sandbox (the hook of `r24arch/ride/ride.js`), items 1 to 5 at their first fitted values on seed 104. **Reach stop:** if no setting puts gates 1, 2 and 3 inside together, stop as a measuring packet (no strike) and name what would reach.
+
+**Gates (all on judged seeds; level parts on the six-seed mean, R5):**
+1. **Ride:** FF whiff points an inch of ivb inside MLB's pooled interval.
+2. **Spread:** each type's whiff SD between pitchers (less noise) within 15 % of MLB's; for a type outside at the head, no farther from MLB than the head.
+3. **Movement held:** each type's SD of ivb and of hb between pitchers within 5 % of the head's; the means within 0.2 in.
+4. **Seams:** the seam part's SD by type within 10 % of its target; the FF and SL seam slopes inside MLB's intervals; no other type gets a term.
+5. **Mastery's worth:** a Mastery z's runs effect, paired, within 20 % of the head's, and two equal-moving pitches with Mastery 40 and 70 differ in whiffs in the right direction for all seven types.
+6. **The league:** runs, HR, K %, BB %, whiff %, BABIP by the bands and the noise check of charter 5.6; the ladders and the hung-pitch gaps lose no pass they have at the head.
+7. **Tests and cost:** `test.js` (new tests for items 1 to 3 and 6, tests changed only where the design changed, each named), `gametest.js 1000 7`, `seasontest.js`, `e2e/boot-check.js`; a season's time at most 5 % over the head's.
+
+**Expected to move, named (R6):** Spin's and efficiency's worth on four-seamers falls with gate 1 (R2.4d re-prices it; report both, paired); the VAA slope (1.6x MLB's) should fall too, read only; K % spread between pitchers is read. If the league's level moves, the only lever is `play`'s and `moveSd`'s centring, never another key.
+
+**The fork:** all seven pass -> ship on the branch for the architect's merge. Gate 1, 3, 4, 5, 6 and 7 pass but 2 misses for one or two types -> not shipped, reported to the architect as try 1 used, with the named part. Anything else -> try 1 used, `js/` left at the head, and the report says what try 2 would change.
+
+**Seeds:** fit 104-106; noise check 107-112; judge 113-118, read once. 101-103 were diagnostics.
+
+**Outliers (backlog item 22), read only:** MLB's and the build's share of pitchers beyond 2.5 SD by type and axis. No gate and no lever.
+
+**Prediction (the architect):** gates 1 and 3 to 5 pass; gate 2 is the risk (CH and CU, whose hidden draws are smallest); K % drifts about 0.3 points before centring. **Main risk:** `play` and `moveSd` both act on one spread, so Mastery's worth (5) and the spread (2) pull against each other.
