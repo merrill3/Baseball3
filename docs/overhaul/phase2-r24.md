@@ -420,3 +420,27 @@ The roadmap's row R (`docs/plan.md`): "R2.4a–c spin and seams, the sweeper, ge
 **Named movers (R6), read and reported, not gated:** Spin's and efficiency's worth; starters' innings and Stamina; the pitch mix; SI's and FC's launch angle; the VAA slope; K % spread; the ledger. **Existing saves:** pitchers' shown ride and break shift a little, because the draws come from the id. Flagged to the owner; no text changes.
 
 **The fork, simpler:** all seven gates pass -> ship on the branch for the architect's merge. Any miss on the judged seeds -> try 1 used, `js/` left at the head, and the report gives what missed, by how much and why (R2's rule needs all three). The reach stop -> no strike.
+
+### 3.4b R2.4a, the re-run (after the reach stop, `state.md` 418 and 420; overrides 3.4 and 3.4a where they differ)
+Still **movement, try 1 of 2**: the first run never read a judge seed. Opus, medium, cloud, branch `claude/r24a-spin2`, report `state.md` **422** (421 answers the reader). **These gates were changed after the first run's results were seen**, so the second reader checks each one for loosening.
+
+**Start** from `tools/lib/audit/r24a/candidate.patch` (point E). Two changes, four-seamer only:
+1. **`mIn.FF` = 0:** Mastery adds no inches to the four-seamer; the own draws take the room. Its quality there is all `play`. (With Mastery on the ride, its unseen quality reads as ride, and Spin has to be cut to fit.)
+2. **`MOVE.spinPlay.FF`:** Spin's own small link, the *where* spread x exp(spinPlay x Spin's z), beside `playOf`. No other type.
+
+**Levers, fitted on 104-106:** f 0 to 0.4; `play.FF` 0.05 to 0.10; `spinPlay.FF` 0 to 0.03; k as before; `playC` for level. Every other type stays at E's values, except the changeup: its own `usualSd` split may be used if its hanger row needs it. Start: f 0.1, play .07, spinPlay .015.
+
+**Gates that change:**
+- **3, the means:** on the **same pitchers** on both sides (units in both leagues on a seed), 0.2 in as before. The SDs stay on all units.
+- **6, the hanger rows:** inside MLB's interval, as before; **or**, only for a row where the head's own six-seed mean is within one seed-SD-of-the-mean of the limit, the build's paired difference from the head on the same six seeds is no worse than 2 of its standard errors and the row is no more than 0.15 past the limit. Seeds 113-118, build and head.
+- **New 8, Spin:** four-seam whiff points per SD of spin (velocity and arm angle held) inside MLB's 0.72 to 1.23.
+- **New 9, efficiency:** the same per SD of spin efficiency (spin held too): no farther from MLB's 0.21 than 1.0 (the head is 2.4 away).
+- **Noise check:** gate 3's means are left out of the common widening factor (the same-pitcher read replaces it); the noise of 8 and 9 is included. If the factor still passes 1.5, stop and report before the judge.
+- Gates 1, 2, 4, 5 and 7 are unchanged; gate 5's direction by type must be run.
+
+**The reach check** is one point: if the start, after at most four fitting rounds, passes 1 to 6, 8 and 9 on 104-106, build and judge on 113-118. Otherwise the reach stop.
+
+**Tests:** the 9 that fail with the candidate are worked through one by one; a test may be changed only where it pins a number this packet moves on purpose, each listed with why. **The manager's rule** (a better slider is thrown at least as often as usual, Session 34) must hold in the code, not by changing its test.
+
+**Prediction (the architect):** 1, 3, 4, 5, 8 and 9 pass; gate 2 on the four-seamer is the risk (it reads high when f rises), then the changeup's hanger row.
+

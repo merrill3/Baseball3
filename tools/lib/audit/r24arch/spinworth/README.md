@@ -1,0 +1,3 @@
+The architect's check of Spin's worth (`state.md` 420). MLB: `node mlb.js DIR/m2.json CACHE_V2`, `node mlb.js DIR/m3.json CACHE_V3`; Savant's spin-direction boards `sd_YEAR.csv` (as `r24m/fork.md`) in `DIR/../spin/`.
+Engine: a copy of the repo + `r24a/candidate.patch` (+ `spinplay.patch` for V3 and V4, with `T.MOVE.spinPlay = L.spinPlay` added to `tweak.js`), seasons by `r24a/season.js` into `DIR/out/POINT-SEED.json`. Read: `python3 -I read.py DIR H E V1 V2 V3 V4`.
+Points (what differs from the packet's E): V1 mIn.FF 0, f .2, play.FF .08; V2 the same, f .4; V3 f 0 + spinPlay.FF .03; V4 f .2 + spinPlay.FF .02. H is the head. H, E, V1, V2 on 104-106; V3, V4 on 104-105.

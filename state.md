@@ -6960,3 +6960,23 @@ Spreads (SD) MLB / engine: ivb 2.26 / 2.41 in, VAA 0.46 / 0.4°, arm angle 11.37
   - No screen: the Lab's design stays with the Player Development sessions after R.
   - **Order: m, a, b, then e, then c and d:** after the sweeper (all pitch types exist), before generation (which may give players their own stances) and the Overall.
 - **R2.4a is not changed.** Its form suits this: a natural draw that an adjustment can later be added to. Its session was asked to keep the draw and its use apart (structure only; no gate, number or scope changes).
+
+## 420. R2.4a's reach stop reviewed; what Spin is worth in MLB; the re-run planned (Dec 22, 2026; the architect, session 3)
+- **418 merged; no strike.** `js/` is unchanged. Taken from the report, not re-run by me: the gates table, the tests. Read again by me on seeds 104-106: point E's ride slope (0.98), the hanger rows (all 1.04, FF 1.26, CH 2.39), runs 4.43.
+- **What the report flagged and no gate held: Spin.** *Measured* (`r24arch/spinworth/`), four-seam whiff points per SD, velocity and arm angle held:
+
+| | Spin | Spin efficiency (spin held) | Ride, an inch | Whiff spread |
+|---|---|---|---|---|
+| **MLB 2021-26** | **0.93 [0.72, 1.23]** | **0.21 [-0.10, 0.50]** | 0.92 [0.74, 1.07] | 4.79 |
+| The head | 1.04 | 2.58 | 1.83 | 6.23 |
+| E (the packet's) | **0.33** | 0.70 | 0.98 | 4.61 |
+| V1: no Mastery inches, f .2 | 0.52 | 1.10 | 0.93 | 5.19 |
+| V2: the same, f .4 | 0.61 | 1.40 | 1.11 | 5.57 |
+| V3: f 0, Spin's own link .03 (2 seeds) | 1.47 | 0.61 | 0.81 | 5.13 |
+| V4: f .2, Spin's own link .02 (2 seeds) | 1.13 | 0.88 | 1.00 | 5.40 |
+
+- **So:** E would have passed its gates with Spin at about a third of MLB's worth. Efficiency's fall is right: the engine over-values it about twelve times on the four-seamer. MLB's two halves agree (Spin 1.07 and 0.78; efficiency 0.22 and 0.19). With ride and run held as well, spin keeps 0.27 [0.04, 0.52] (borderline: another draw of the bootstrap touched 0), which is why its own link is small.
+- **One season misled me:** V1 read 0.74 for Spin on seed 104 and 0.52 on three seeds. The owner was told the first number and then the correction.
+- **Paired worth, runs a z, two seeds** (Spin / efficiency / Mastery): head 0.099 / 0.079 / 0.453; E 0.034 / -0.054 / 0.477; V1 0.036 / 0.007 / 0.548; V2 0.102 / 0.050 / 0.454; SE about 0.02 to 0.04. V3 and V4 not priced.
+- **Flag for the owner (Claude's default):** Mastery stops adding rise to the four-seamer; there it is the unseen quality only. On every other pitch it still adds movement. It follows the owner's choice of Dec 22, and goes one step further.
+- **The re-run:** `phase2-r24.md` 3.4b, still try 1 of 2. Two gates changed after results were seen (the curve's mean on the same pitchers; the hanger rows' noise) and two were added (Spin, efficiency), so a second reader checks them for loosening first (421).

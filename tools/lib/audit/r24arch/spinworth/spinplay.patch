@@ -1,0 +1,11 @@
+--- a/js/core/pitch.js
++++ b/js/core/pitch.js
+@@ -299,7 +299,7 @@
+     // throw's part over it keeps moveSd, so a hung four-seamer costs what it did while its usual ride is worth MLB's.
+     const us = pitch.usual === undefined ? gr : pitch.usual, pw = (x, e) => Math.pow(x, e[x < 1 ? 0 : 1]);
+     const life = (kind.moveSd ? pw(gr, kind.moveSd) * (kind.usualSd ? pw(us, kind.usualSd) / pw(us, kind.moveSd) : 1) : 1) *
+-      T().playOf(pitch.type, w.p.pit.mz && w.p.pit.mz[pitch.type], w.p.pit.resid && w.p.pit.resid[pitch.type]);
++      T().playOf(pitch.type, w.p.pit.mz && w.p.pit.mz[pitch.type], w.p.pit.resid && w.p.pit.resid[pitch.type]) * Math.exp(((T().MOVE.spinPlay || {})[pitch.type] || 0) * (w.p.pit.spin || 0));
+     // Session 33 (step 2.1d item 2, owner's choice: Contact's parts split up): an off-speed pitch's late break is tracked by
+     // Recognition (bat.track), not Contact; Contact keeps the location part and the fastballs' bite.
+     const mb = kind.breaking ? w.b.bat.track : m;
