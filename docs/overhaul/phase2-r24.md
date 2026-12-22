@@ -482,3 +482,22 @@ Same session and branch as 3.4c's run (`claude/r24a-spin2`), report `state.md` *
 - **One last fitting round before the reach check, on 104-106 over the three sets of draws of 422** (as they are, and the two salted ones), to bring thin lines toward the middle: `seamPlay.SL` (reads -1.06, -1.12, -1.12 against -1.13; MLB -0.86), `spinPlay.FF` (0.86, 0.76, 0.78 against 0.72; 8b's ceiling 0.52 limits it) and `playC`. Nothing else moves. The reach check then passes only if the point passes on **all three** sets, FC's and CH's hanger rows printed as before.
 
 **The ruling on 3b (`state.md` 425):** "the head's pitches" = the normal head's, as `fork.md` defines head. At the judge 3b also needs the rest (`zero.js`: played less formula) within 0.05 in on every line. The build goes on from `r24a2/candidate2.patch`; report **426**.
+
+### 3.4e R2.4a, try 2 of 2 (after the judged miss, `state.md` 428 and 429)
+Same design, same session and branch as 3.4d (`claude/r24a-spin2`), report `state.md` **431** (430 answers the reader). Start: `tools/lib/audit/r24a2/build.patch`. `fork.md`, `fork2.md` and the rulings stand, but for what follows; it goes into `tools/lib/audit/r24a2/fork3.md` before any new number.
+
+**The fitting seeds are now 104 to 124** (21 seasons, all spent; salted by seed). **The judge is new: 125-130, the changeup's hanger 125-136.** Never read before the judge.
+
+**What moves:**
+1. **The changeup's hang:** `TYPE.CH.moveSd` = h x [0.5, 0], h 0.5 to 1, with `usualSd` held at [0.5, 0], so only this throw's scatter changes. (The lever g in 3.4c can't touch a hang at all: it scales a pitcher's usual movement. The architect's error.)
+2. **Spin through the ride, less through its own link:** f 0.15 to 0.30 and `spinPlay.FF` 0.006 to 0.0165, fitted together on gates 1, 2, 8, 8b and 9.
+3. **`mMid` centred on the pitches thrown in all 21 seasons,** not three.
+4. `playC` for level; `play.FF` 0.05 to 0.08 if gate 2 or 5 needs it. Nothing else.
+
+**Gates that change (after a judged miss, so said plainly):** only **3a and 3b**. Band: 0.05 in, or 2 standard errors of a six-league mean of that line (from the 21 leagues' seed SD) where that is wider; 3b's rest line stays at 0.05 without exception. Reason: on the splitter a perfectly centred build misses the old line about four times in ten. **Unchanged: 8, 8b, CH's 2.51 and every other line,** though three of the four misses were on or next to them.
+
+**New, before the judge: the chance to pass.** From the 21 fitting seasons, 10,000 sets of six (twelve for CH's hanger) drawn at random, build and head paired; the share of sets that passes **every** season-read gate at once. The judge is played only if that is **80 % or more**. Up to five fitting rounds. Below 80 % after them: stop, no strike, and report which lines hold it down. The share is optimistic (fitted on those seasons); print it by line as well, and with each season left out of the fit's own target where that is cheap.
+
+**Then** the judge once, all gates, the fork as before. A miss is try 2 used; the third-try rule (charter 5.11 R2) then applies.
+
+**Prediction (the architect):** 8b and CH's hanger can both be centred; the price is efficiency nearer its top (about 1.0 of 1.21) and the ride near 0.97. If a line keeps the chance under 80 %, it is CH's hanger.

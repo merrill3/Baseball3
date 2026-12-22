@@ -7268,3 +7268,13 @@ Spin's worth is kept or a little higher. Efficiency's falls by about 40 %, but t
 
 **Not verified:** what raises CH's hanger; whether a smaller `spinPlay` clears both 8 and 8b; the run ledger (`driftcheck.js` was run with `--partial`, ladders only, as `fork.md` asks).
 **Not touched:** DESIGN.md, ARCHITECTURE.md (nothing shipped), `docs/plan.md` (the architect's).
+
+## 429. R2.4a's judged miss reviewed; try 2 planned (Dec 22, 2026; the architect, session 3)
+- **428 merged: a real miss. Movement has used try 1 of 2.** `js/` and the tests are the head's.
+- **What the judge confirmed on fresh seeds:** the ride (0.90, MLB 0.92; the head 1.81), the whiff spreads of all seven types, both seam slopes, efficiency (0.91 from 2.32), Mastery's and Spin's worth, the league line, no ladder drift. The head fails seven of those lines.
+- **The four misses, three causes:**
+  1. *The splitter's centring (3a, 3b):* the line was tighter than its own luck. The architect wrote 0.05 in without putting it through the noise check.
+  2. *Spin with the break held (8b), 0.58 against 0.52:* its own link does too much of Spin's work. It averages 0.46 over 21 seasons, too near the edge to pass reliably.
+  3. *The changeup's hang, 2.63 against 2.51:* **the lever set aside for it can't move it** (*measured* from the formula: the cost of a 2 in hang is the same at g 1, 0.5 and 0; with the scatter part x 0.7 it falls by about a quarter to a third). The architect's error, caught by neither reader.
+- **What that says about the process:** three seeds were too few to see lines that sit near an edge, and nothing asked how likely a pass was before the try was spent. So try 2 fits on 21 seasons and needs an estimated 80 % chance to pass first. Claude's default; to be proposed for the charter at R's review if it works here.
+- **The plan:** `phase2-r24.md` 3.4e. One pair of lines (3a, 3b) gets a noise band; 8b and the hanger keep theirs. The second reader checks it first (430).
