@@ -76,3 +76,19 @@ MLB: 0.93 [0.72, 1.23]. So 420's engine column is on the wrong scale, and a buil
 5. **Note: 125-136.** No earlier use found (grep of `state.md`, `docs/`, `tools/lib/audit/`); only 3.4e names them.
 
 6. **Note:** 107-112 are now fitting seeds. Write that the factor stays 1.1 and isn't recomputed.
+
+## Fourth read: 3.4g
+
+**Verdict: go after edit 1** (the judge has no tool that applies 3.4g); 2-3 are wording. All *read* from code; nothing replayed.
+
+1. **Blocker: write the bands and the judge script first.** Neither tool fits. `gates.py` holds 3a/3b at a flat 0.05 (FS needs 0.140), has no gate 10 or CH 2.51 line, recomputes 2, 3-SD and 3c from the judged seasons, and scales the BB %, whiff % and BABIP bands by `sqrt(6/n)`, **halving them** at 24. `chance.py`'s `judge()` has the right lines, but works out its standard errors from whatever seasons it is given, and reads CH on 6 + 6. **Change:** print every band as a number from round 2's 104-124 run into `fork4.md` (gate 2's per type, 3-SD's in %, 3c's in inches); the judge script loads them, reads CH on all 24, and doesn't rescale. Commit before seed 125.
+
+2. **Fix: drop "the wider of the fixed width and 24-season standard errors".** 24-season errors are about half of six's, so the clause never binds; 3c invites a narrower misreading. The widths are unchanged and no line is looser; none is narrower either. Keep gate 5 on `r24a-125` to `-130`.
+
+3. **Note: the 87 %** is computed rightly: 21 resampled, then 24 with replacement, widths held, CH on the same 24. Optimistic as said.
+
+**`spinRide` is sound.** More spin gives more ride; `sr²` comes out of the vertical own draw; `breakOf`, both hooks (`moveOwn`), `moveExpect` and the card all carry it; other types have `sr` = 0.
+
+**Could an off build pass? Yes. Weakest: gate 9**, [-0.10, 1.21] against MLB's 0.21 [-0.10, 0.50]: the build's 1.08, five times MLB's, passes about surely on 24. Next: gate 2's "no farther than the head" (FS could read 11 against 8.68) and 3a's FS ride (a real 0.12 in passes). Don't change them now; say so in the report.
+
+**125-148 are unused** (grep: only the plan and `fork3.md` name them as a judge; 125-136 unread).
