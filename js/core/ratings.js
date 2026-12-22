@@ -163,9 +163,9 @@
   // All 0 without an id (e too: the type's median efficiency).
   function residOf(player, type) {
     const id = player.id;
-    if (id === undefined || id === null) return { v: 0, h: 0, s: 0, spd: 0, e: 0 };
+    if (id === undefined || id === null) return { v: 0, h: 0, s: 0, spd: 0, e: 0, m: 0 };
     const out = {};
-    for (const k of ['v', 'h', 's', 'spd', 'e']) out[k] = rubberZ({ id: String(id) + '|' + type + '|' + k }, true);
+    for (const k of ['v', 'h', 's', 'spd', 'e', 'm']) out[k] = rubberZ({ id: String(id) + '|' + type + '|' + k }, true);
     return out;
   }
 
@@ -308,12 +308,13 @@
     // extra drop per type, and the put-away pitch.
     const pitches = Array.isArray(player.pitches) ? player.pitches : [];
     if (pitches.length) {
-      pit.q = {}; pit.resid = {}; pit.shapes = {}; pit.gaps = {}; pit.scat = {};
+      pit.q = {}; pit.resid = {}; pit.shapes = {}; pit.gaps = {}; pit.scat = {}; pit.mz = {};
       const arsenal = player.arsenal || {};
       for (const type of pitches) {
         pit.q[type] = masteryQ(type, e.mastery[type]) + spinQ(type, pit.spin);
         pit.resid[type] = residOf(player, type);
         pit.scat[type] = T.scatterOf(type, steps('mastery', e.mastery[type])); // R2.1f: Mastery tightens each throw's scatter
+        pit.mz[type] = steps('mastery', e.mastery[type]) / (T.MOVE.stepsSd[type] || 1); // R2.4a: for his unseen quality (B3.tune.playOf)
         const shape = has(arsenal, type) && has(arsenal[type], 'shape') ? arsenal[type].shape : 0;
         if (typeof shape !== 'number' || !(shape >= -1 && shape <= 1)) fail((player.id || 'player') + ' ' + type + ' shape must be from -1 to 1, not ' + shape);
         pit.shapes[type] = rate.shape * shape;
