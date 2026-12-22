@@ -1,0 +1,52 @@
+R2.4a: noise, read after the reach stop with the unchanged engine only (seeds 107-112; placebo.py adds 104-106).
+The first part is fork.md's noise check as written: it takes two sides as independent leagues, so it overstates same-seed differences.
+
+the whole rule on the unchanged engine leaves its bands 87.5 % of the time; the common factor: 2.75
+  3 mean FS hb: 53.9 % outside at factor 1, half-width 0.200, seed SD 0.532
+  3 mean CU hb: 41.7 % outside at factor 1, half-width 0.200, seed SD 0.432
+  3 mean FS ivb: 38.1 % outside at factor 1, half-width 0.200, seed SD 0.397
+  3 mean FC hb: 28.2 % outside at factor 1, half-width 0.200, seed SD 0.315
+  3 mean CH ivb: 27.2 % outside at factor 1, half-width 0.200, seed SD 0.315
+  3 mean CH hb: 25.9 % outside at factor 1, half-width 0.200, seed SD 0.308
+  3 mean CU ivb: 25.1 % outside at factor 1, half-width 0.200, seed SD 0.297
+  3 SD SI ivb: 16.3 % outside at factor 1, half-width 0.214, seed SD 0.248
+  3 mean SI ivb: 9.5 % outside at factor 1, half-width 0.200, seed SD 0.202
+  3 mean SI hb: 9.5 % outside at factor 1, half-width 0.200, seed SD 0.208
+  3 SD SL ivb: 9.1 % outside at factor 1, half-width 0.158, seed SD 0.165
+  3 SD FC hb: 4.4 % outside at factor 1, half-width 0.178, seed SD 0.158
+  3 SD SL hb: 4.3 % outside at factor 1, half-width 0.130, seed SD 0.115
+  3 SD SI hb: 4.1 % outside at factor 1, half-width 0.143, seed SD 0.121
+  3 mean FC ivb: 4.0 % outside at factor 1, half-width 0.200, seed SD 0.171
+  3 mean SL ivb: 3.6 % outside at factor 1, half-width 0.200, seed SD 0.171
+  3 SD FS hb: 3.4 % outside at factor 1, half-width 0.354, seed SD 0.293
+  3 SD CU ivb: 2.2 % outside at factor 1, half-width 0.465, seed SD 0.373
+  3 mean FF hb: 1.5 % outside at factor 1, half-width 0.200, seed SD 0.144
+  3 SD FS ivb: 1.2 % outside at factor 1, half-width 0.477, seed SD 0.343
+  3 SD FC ivb: 1.2 % outside at factor 1, half-width 0.214, seed SD 0.153
+  3 SD FF ivb: 0.9 % outside at factor 1, half-width 0.129, seed SD 0.088
+  3 SD CU hb: 0.8 % outside at factor 1, half-width 0.346, seed SD 0.230
+  3 SD FF hb: 0.8 % outside at factor 1, half-width 0.168, seed SD 0.113
+  3 mean SL hb: 0.7 % outside at factor 1, half-width 0.200, seed SD 0.132
+  3 SD CH ivb: 0.3 % outside at factor 1, half-width 0.278, seed SD 0.165
+drift bands (3.5 SD sqrt(2/6)): league.bb_pct 0.2750, whiff 0.8953, babip 0.0052
+
+the unchanged engine against itself, 3 seeds against 3, every ordered split of 9 seeds (1680):
+  gate 3 means pass 2 %, gate 3 SDs 60 %, hanger rows 45 %, all of them together 0 %
+  lines missed most: mean FS hb 67 %, mean FS ivb 48 %, hanger CH 32 %, mean SI ivb 30 %, hanger FC 30 %, mean FC hb 27 %, mean CU ivb 27 %, mean SI hb 24 %, mean CU hb 21 %, mean CH ivb 16 %
+hanger rows by seed, the head: all mean 1.12, seed SD 0.14; FF mean 1.39, seed SD 0.22; SI mean 1.13, seed SD 0.18; FC mean 1.28, seed SD 0.32; SL mean 0.28, seed SD 0.22; CU mean 1.37, seed SD 0.50; CH mean 2.31, seed SD 0.37; FS mean 0.16, seed SD 0.52
+the near-identical points pooled (12 seasons) less the head (9 seasons, and its 104-106 alone):
+  FF ivb: mean +0.02 (+0.05), SD -1.0 % (-1.9 %)
+  FF hb: mean +0.08 (+0.02), SD +1.7 % (+2.2 %)
+  SI ivb: mean -0.09 (-0.00), SD -2.6 % (-0.8 %)
+  SI hb: mean +0.15 (+0.03), SD -2.1 % (-1.0 %)
+  FC ivb: mean +0.02 (-0.01), SD -4.0 % (-1.9 %)
+  FC hb: mean +0.06 (-0.07), SD +1.1 % (+1.9 %)
+  SL ivb: mean +0.02 (+0.02), SD -0.0 % (+0.2 %)
+  SL hb: mean -0.09 (-0.01), SD +0.5 % (+1.7 %)
+  CU ivb: mean +0.17 (+0.08), SD +1.9 % (+3.2 %)
+  CU hb: mean -0.10 (+0.04), SD -4.7 % (+0.5 %)
+  CH ivb: mean -0.03 (+0.05), SD -2.9 % (+0.7 %)
+  CH hb: mean +0.02 (-0.05), SD -0.0 % (-2.0 %)
+  FS ivb: mean +0.02 (-0.12), SD -6.4 % (-7.1 %)
+  FS hb: mean -0.23 (+0.02), SD -8.4 % (-4.8 %)
+  hangers: all 1.10 (seed SD 0.15), FF 1.31 (seed SD 0.21), SI 1.21 (seed SD 0.37), FC 1.26 (seed SD 0.48), SL 0.23 (seed SD 0.23), CU 1.31 (seed SD 0.58), CH 2.50 (seed SD 0.44), FS 0.11 (seed SD 0.46)

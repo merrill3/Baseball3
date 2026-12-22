@@ -1,0 +1,206 @@
+--- a/js/core/pitch.js
++++ b/js/core/pitch.js
+@@ -120,7 +120,7 @@
+     // R2.1f: this throw's own break scatter (B3.tune.MOVE.scatter, tightened by his Mastery: pit.scat), the hung pitch and the sharp one.
+     const sc = scatter(r, a.type, w.p.pit.scat ? w.p.pit.scat[a.type] : undefined);
+     const br = breakOf(g, w, a.type, speed, q0, d, own, sc);
+-    const q = br.q, move = T().moveOf(a.type, q);
++    const q = br.q, move = T().moveOf(a.type, q), usual = T().moveOf(a.type, br.qu);
+     const mirror = w.throws === 'L' ? -1 : 1;
+     // Does the hitter pick this pitch up? (step 1.5 task 4: one read per pitch, his read share being the chance.) The same
+     // read sets his swing choice (look), his timing (cpuTiming) and where his bat goes (expect), so a breaking ball he chases
+@@ -139,7 +139,7 @@
+       // Movement as thrown (R2.1c): induced vertical break up and horizontal break, inches (hx minus to his arm side for a
+       // right-hander, as seen from the catcher), rpm and spin efficiency; q and move as the hooks read them.
+       hx: -mirror * br.hb, vz: br.ivb, rpm: br.rpm, eff: br.eff, q: q,
+-      move: move, shape: w.p.pit.shapes[a.type] || 0, throws: w.throws, fade: d, read: read,
++      move: move, usual: usual, shape: w.p.pit.shapes[a.type] || 0, throws: w.throws, fade: d, read: read,
+       ...(T().PITCH.devRead && dev !== null ? { dev: Math.round(dev * 1000) / 1000 } : {}), // R2.3j3a: this throw's break off his usual (in)
+       // Approach angles (R2.1d), degrees: vaa below 0 (downward), haa toward his glove side + (flipped for a left-hander, as
+       // Statcast's); dvaa the vaa against his type's norm's at this speed and spot (above 0: flatter).
+@@ -179,18 +179,21 @@
+   // type's norm on its line, what the hooks read; B3.tune.moveHook) }. Draws nothing.
+   function breakOf(g, w, type, speed, q, d, own, sc) {
+     const M = T().MOVE, K = T().moveType(type), pit = w.p.pit;
+-    if (!M.model[type]) return { ivb: 0, hb: 0, rpm: 0, eff: 0, q: q };
++    if (!M.model[type]) return { ivb: 0, hb: 0, rpm: 0, eff: 0, q: q, qu: q };
+     const b = T().moveModel(type, speed, pit.armAngle, pit.ext), o = own || { v: 0, h: 0, s: 0 };
+-    const sp = K.spinRel * (pit.spin || 0), qm = q - K.spinQ * (pit.spin || 0), air = T().airBreak(g.park ? g.park.elevation : undefined);
++    const sp = K.spinRel * (pit.spin || 0), qr = q - K.spinQ * (pit.spin || 0), air = T().airBreak(g.park ? g.park.elevation : undefined);
+     const e = T().effBreak(type, o), s = sc || { v: 0, h: 0 };
+     // R2.3s3: Spin's norm part on the quality line x MOVE.spinType (B3.tune.spinExtra; 0 at 1, today's), its off-line part as before.
+     const so = T().spinExtra(type, sp);
++    // R2.4a: Mastery's own inches are its steps' x mk, about the league's mean (MOVE.mIn, mMid); what the fade d takes off (in q already) keeps its full size.
++    const qm = qr + (K.mk - 1) * (qr + T().PITCH.fade.mastery * K.step * (d || 0) - K.mid), z = o.m || 0;
+     return {
+-      ivb: air * (b[0] * (1 + sp) + (qm + so) * K.dv + K.ev * (o.v || 0) + e[0] + s.v),
+-      hb: air * (b[1] * (1 + sp) + (qm + so) * K.dh + K.eh * (o.h || 0) + e[1] + s.h),
++      ivb: air * (b[0] * (1 + sp) + (qm + so) * K.dv + K.ev * (o.v || 0) + K.smV * z + e[0] + s.v),
++      hb: air * (b[1] * (1 + sp) + (qm + so) * K.dh + K.eh * (o.h || 0) + K.smH * z + e[1] + s.h),
+       rpm: Math.max(M.rpmFloor || 0, b[2] * (1 + sp) + K.es * (o.s || 0) - M.fadeSpin * d), // R2.2s: MOVE.rpmFloor
+       eff: T().effOf(type, o),
+-      q: T().moveHook(type, b, qm, sp, o, air, sc)
++      q: T().moveHook(type, b, qm, sp, o, air, sc),
++      qu: T().moveHook(type, b, qm, sp, o, air, null) // R2.4a: the same without this throw's scatter (his usual pitch)
+     };
+   }
+ 
+@@ -292,7 +295,11 @@
+     // [below average, above average]: an elite fastball stands out more than a flat one falls behind (MLB's four-seam whiffs
+     // spread further above the median than below it).
+     const gr = pitch.move === undefined ? 1 : pitch.move;
+-    const life = kind.moveSd ? Math.pow(gr, kind.moveSd[gr < 1 ? 0 : 1]) : 1;
++    // R2.4a: where a type has usualSd, the pitcher's usual move (this throw's without its scatter) works through usualSd, and only this
++    // throw's part over it keeps moveSd, so a hung four-seamer costs what it did while its usual ride is worth MLB's.
++    const us = pitch.usual === undefined ? gr : pitch.usual, pw = (x, e) => Math.pow(x, e[x < 1 ? 0 : 1]);
++    const life = (kind.moveSd ? pw(gr, kind.moveSd) * (kind.usualSd ? pw(us, kind.usualSd) / pw(us, kind.moveSd) : 1) : 1) *
++      T().playOf(pitch.type, w.p.pit.mz && w.p.pit.mz[pitch.type], w.p.pit.resid && w.p.pit.resid[pitch.type]);
+     // Session 33 (step 2.1d item 2, owner's choice: Contact's parts split up): an off-speed pitch's late break is tracked by
+     // Recognition (bat.track), not Contact; Contact keeps the location part and the fastballs' bite.
+     const mb = kind.breaking ? w.b.bat.track : m;
+--- a/js/core/ratings.js
++++ b/js/core/ratings.js
+@@ -163,9 +163,9 @@
+   // All 0 without an id (e too: the type's median efficiency).
+   function residOf(player, type) {
+     const id = player.id;
+-    if (id === undefined || id === null) return { v: 0, h: 0, s: 0, spd: 0, e: 0 };
++    if (id === undefined || id === null) return { v: 0, h: 0, s: 0, spd: 0, e: 0, m: 0 };
+     const out = {};
+-    for (const k of ['v', 'h', 's', 'spd', 'e']) out[k] = rubberZ({ id: String(id) + '|' + type + '|' + k }, true);
++    for (const k of ['v', 'h', 's', 'spd', 'e', 'm']) out[k] = rubberZ({ id: String(id) + '|' + type + '|' + k }, true);
+     return out;
+   }
+ 
+@@ -308,12 +308,13 @@
+     // extra drop per type, and the put-away pitch.
+     const pitches = Array.isArray(player.pitches) ? player.pitches : [];
+     if (pitches.length) {
+-      pit.q = {}; pit.resid = {}; pit.shapes = {}; pit.gaps = {}; pit.scat = {};
++      pit.q = {}; pit.resid = {}; pit.shapes = {}; pit.gaps = {}; pit.scat = {}; pit.mz = {};
+       const arsenal = player.arsenal || {};
+       for (const type of pitches) {
+         pit.q[type] = masteryQ(type, e.mastery[type]) + spinQ(type, pit.spin);
+         pit.resid[type] = residOf(player, type);
+         pit.scat[type] = T.scatterOf(type, steps('mastery', e.mastery[type])); // R2.1f: Mastery tightens each throw's scatter
++        pit.mz[type] = steps('mastery', e.mastery[type]) / (T.MOVE.stepsSd[type] || 1); // R2.4a: for his unseen quality (B3.tune.playOf)
+         const shape = has(arsenal, type) && has(arsenal[type], 'shape') ? arsenal[type].shape : 0;
+         if (typeof shape !== 'number' || !(shape >= -1 && shape <= 1)) fail((player.id || 'player') + ' ' + type + ' shape must be from -1 to 1, not ' + shape);
+         pit.shapes[type] = rate.shape * shape;
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -95,6 +95,7 @@
+                        // its Mastery and his Spin (0 average; was grades, the movement multiplier)
+     spin: 0,           // R2.1c: Spin as a z, (Spin - 50) / MOVE.spinPoints (his rpm and the Spin part of every pitch's break)
+     resid: null,       // R2.1c: per type, his own draws from his id { v, h, s, spd } (normal z's; derived, never saved); R2.1f: e (his spin efficiency)
++    mz: null,          // R2.4a: per type, his Mastery in the league's SDs of its steps, for his unseen quality (B3.tune.playOf)
+     scat: null,        // R2.1f: per type, Mastery's multiplier on each throw's break scatter (B3.tune.scatterOf; a missing type: no scatter)
+     shapes: null,      // pitch shapes: degrees taken off the launch angle per type (+ ground-ball tilt, - fly-ball tilt)
+     gaps: null,        // speed gaps under his fastball, mph, per type (Session 34: his change-up's); a missing type throws at its
+@@ -509,7 +510,27 @@
+     //   splitter's toward the fastball, as MLB's pitcher-seasons do (r23s3/spin.js: in a Spin z, FC +0.62, FS -0.37, MLB's in / SD x
+     //   spinLoad). FS's norm has almost no break on its line (-0.07 in), so its factor is large; spinQ (Mastery's share) is unchanged.
+     scType: { SL: 0.13, FS: 0 },
+-    spinType: { FC: -4.04, FS: 42.5 }
++    spinType: { FC: -4.04, FS: 42.5 },
++    // R2.4a (state.md 418; phase2-r24.md 3.4 and 3.4a). A type's pitcher-to-pitcher break spread (model's sd) is shared out by axis in
++    // this order: Spin and efficiency as before, the seam part, Mastery's inches, and his own draw takes what is left.
++    // seam: the seam part's SD, inches at right angles to the type's usual break ([ivb, arm-side hb] turned: + is [hb, -ivb] / its
++    //   length, R2.4m's sign), from his id (B3.ratings.residOf's m; never saved). Sizes: MLB 2021-26, what spin, slot and speed don't
++    //   explain (state.md 412); SL is the slider alone. A seam inch is an inch: the break, the hooks and the approach angle read it.
++    // mIn: the SD of Mastery's own inches on the quality line (step and unit keep their sizes for the fade, the pitch mix and the hooks).
++    // mMid: the league's mean Mastery in those SDs (every pitch type of three generated leagues, seeds 104-106): Mastery's inches shrink
++    //   toward it, not toward 50, so a type's league-average break stays where it was.
++    // play: Mastery's unseen quality (owner's choice, Dec 22, 2026; sizes Claude's defaults): the *where* spread x exp(play x mz - playC),
++    //   mz his Mastery in the league's SDs of its steps. No inches. playC: the only level key, a constant a type.
++    // seamPlay: the *where* spread x exp(seamPlay x seam inches), FF and SL only (the two types whose seam part has its own whiff link).
++    seam: { FF: 0.96, SI: 1.59, FC: 1.32, SL: 2.45, CU: 2.28, CH: 2.28, FS: 1.88 },
++    mIn: { FF: 0.5, SI: 1.71, FC: 1.58, SL: 2, CU: 2.3, CH: 1.28, FS: 1.2 },
++    mMid: { FF: -0.19, SI: -0.17, FC: -0.33, SL: -0.18, CU: -0.35, CH: -0.22, FS: -0.26 },
++    play: { FF: 0.055, SI: 0.02, FC: 0.1, SL: 0.072, CU: 0.115, CH: 0.025, FS: 0.15 },
++    playC: { FF: -0.039, SI: 0.008, FC: -0.006, SL: 0.006, CU: -0.027, CH: -0.002, FS: 0.003 },
++    seamPlay: { FF: 0.02, SL: -0.028 },
++    // spinLaw: R2.4m's law (state.md 412): inches along the spin's push = k x S / (S + s0), S = efficiency x rpm x 2 pi / 60 x the ball's
++    //   radius (ft) / its speed (ft/s); MLB 2024-25, read on 2026 (moveParts below).
++    spinLaw: { s0: 10.338, k: { FF: 982.4, SI: 972.4, FC: 750.1, SL: 692.9, CU: 735.0, CH: 954.9, FS: 977.1 } }
+   };
+   // A type's model at a speed, arm angle and extension: [ivb, hb, rpm].
+   function moveModel(type, speed, arm, ext) {
+@@ -528,7 +549,7 @@
+   }
+   function moveTypeOf(type) {
+     const M = MOVE, A = M.at;
+-    if (!M.model[type]) return { norm: [0, 0, 0], dv: 0, dh: 0, step: 0, unit: 1, spinQ: 0, spinRel: 0, ev: 0, eh: 0, es: 0 };
++    if (!M.model[type]) return { norm: [0, 0, 0], dv: 0, dh: 0, step: 0, unit: 1, spinQ: 0, spinRel: 0, ev: 0, eh: 0, es: 0, mk: 1, mid: 0, sm: 0, smV: 0, smH: 0 };
+     const b = moveModel(type, A.speed[type], A.arm, A.ext), sd = M.model[type].sd;
+     let dv = b[0], dh = b[1];
+     if (type !== 'FF') { const f = moveModel('FF', A.speed.FF, A.arm, A.ext); dv -= f[0]; dh -= f[1]; }
+@@ -547,9 +568,14 @@
+     const ef = effStats(type), lk = M.effLink[type] || [0, 0];
+     const cap = (x, own) => (ef.sd > 0 ? Math.sign(x) * Math.min(Math.abs(x), M.effCap * own / ef.sd) : 0);
+     const efV = cap(lk[0], ev0), efH = cap(lk[1], eh0);
++    // R2.4a: the seam part's inches a z by axis (smV, smH), Mastery's inches as a share of its steps' (mk), and his own draws refilled.
++    const nb = Math.hypot(b[0], b[1]), sm = (M.seam && M.seam[type]) || 0, smV = sm * b[1] / nb, smH = -sm * b[0] / nb;
++    const mSd = step * M.stepsSd[type], mIn = M.mIn && Number.isFinite(M.mIn[type]) ? M.mIn[type] : mSd, mk = mSd > 0 ? mIn / mSd : 1;
++    const left = (v, s, e, d, m) => v - s * s - e * e * ef.sd * ef.sd - m * m - mIn * mIn * d * d; // an axis's variance left for his own draw
++    const rv = left(vv, sv, efV, dv, smV), rh = left(vh, sh, efH, dh, smH);
+     return {
+       norm: b, dv: dv, dh: dh, step: step, unit: unit, spinQ: spinQ, spinRel: spinRel,
+-      ev: Math.sqrt(Math.max(0, ev0 * ev0 - efV * efV * ef.sd * ef.sd)), eh: Math.sqrt(Math.max(0, eh0 * eh0 - efH * efH * ef.sd * ef.sd)),
++      ev: Math.sqrt(Math.max(0, rv)), eh: Math.sqrt(Math.max(0, rh)), rv: rv, rh: rh, mk: mk, mid: mSd * ((M.mMid && M.mMid[type]) || 0), sm: sm, smV: smV, smH: smH,
+       es: M.ownLoad * sd[2],
+       efV: efV, efH: efH, effMean: ef.mean, effSd: ef.sd
+     };
+@@ -614,8 +640,25 @@
+   function moveOwn(type, own) {
+     if (!own) return 0;
+     const K = moveType(type), e = effBreak(type, own);
+-    return (K.ev * (own.v || 0) + e[0]) * K.dv + (K.eh * (own.h || 0) + e[1]) * K.dh;
++    const m = own.m || 0; // R2.4a: the seam part counts as thrown
++    return (K.ev * (own.v || 0) + K.smV * m + e[0]) * K.dv + (K.eh * (own.h || 0) + K.smH * m + e[1]) * K.dh;
+   }
++  // R2.4a: Mastery's unseen quality and the seam part's whiff link, as one factor on the *where* spread: mz his Mastery in the
++  // league's SDs of its steps (0 without one), own his own draws. 1 for a type outside MOVE.
++  function playOf(type, mz, own) {
++    const M = MOVE, p = M.play[type];
++    if (p === undefined) return 1;
++    return Math.exp(p * (mz || 0) - M.playC[type] + (M.seamPlay[type] || 0) * M.seam[type] * ((own && own.m) || 0));
++  }
++  // R2.4a: a pitch's break split in two by R2.4m's law { spin, seam } inches (spin: along the spin's push, from rpm, efficiency 0-1 and
++  // mph; seam: at right angles to it, from his own draw plus the type's usual seam part). For later screens and tools; nothing in play reads it.
++  function moveParts(type, rpm, eff, mph, own) {
++    const L = MOVE.spinLaw, k = L.k[type];
++    if (!k) return { spin: 0, seam: 0 };
++    const S = eff * rpm * 2 * Math.PI / 60 * (1.45 / 12) / (mph * 5280 / 3600);
++    return { spin: k * S / (S + L.s0), seam: SEAM_MEAN[type] + MOVE.seam[type] * ((own && own.m) || 0) };
++  }
++  const SEAM_MEAN = { FF: 1.80, SI: -6.98, FC: 3.56, SL: 1.21, CU: 0.88, CH: -4.14, FS: -4.58 }; // MLB 2021-26 (state.md 412)
+   // A pitch's hook inches expected at the type's norm release and speed and the mean park, for the CPU's pitch mix (usePull): q (his
+   // rating's, Mastery's and Spin's at spinQ), Spin's part taken as thrown (spinRel x the norm's break on the line, which for a cutter or
+   // splitter is a little below 0 where spinQ held it at 0), and his own draws.
+@@ -677,7 +720,7 @@
+     // surprise 0.15 (an unread pitch now carries the whole surprise, a read one none), so the whiffs by type and zone
+     // follow MLB's. Session 13 (the grades' reach): the curve's surprise 0.085 (was 0.15: its drop against a fastball is
+     // 26 in, so an unread curve was nearly always missed; MLB's curve whiff at an average grade, 32.8%).
+-    FF: { bite: 0.65, surprise: 0.12, lift: 6, miss: 21.9, chase: 0.7, moveSd: [0.3, 0.8], reach: 1.039 },
++    FF: { bite: 0.65, surprise: 0.12, lift: 6, miss: 21.9, chase: 0.7, moveSd: [0.3, 0.8], usualSd: [0, 0], reach: 1.039 },
+     SI: { bite: 0.15, surprise: 0.12, lift: -6, miss: 13.5, chase: 0.7, moveSd: [0.15, 0.3], reach: 1.303 },
+     FC: { bite: 1.05, surprise: 0.12, lift: 1, miss: 23.7, chase: 0.7, reach: 1.083 },
+     SL: { bite: 0.64, surprise: 0.15, lift: 0, miss: 33.8, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.01 },
+@@ -1429,6 +1472,7 @@
+     pit.q = Object.assign({}, pit.q || {});
+     pit.resid = Object.assign({}, pit.resid || {});
+     pit.scat = Object.assign({}, pit.scat || {});
++    pit.mz = Object.assign({}, pit.mz || {});
+     pit.shapes = Object.assign({}, pit.shapes || {});
+     pit.gaps = Object.assign({}, pit.gaps || {});
+     return {
+@@ -1443,7 +1487,7 @@
+ 
+   B3.tune = {
+     BAT: BAT, PIT: PIT, STAMINA: STAMINA, FLD: FLD, POS: POS, RUN: RUN, BALL: BALL, ERR: ERR, WP: WP, STEAL: STEAL,
+-    PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, moveHook: moveHook, spinW: spinW, spinExtra: spinExtra, moveOwn: moveOwn, moveExpect: moveExpect, airBreak: airBreak, effOf: effOf, effBreak: effBreak, scatterOf: scatterOf, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
++    PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, moveHook: moveHook, spinW: spinW, spinExtra: spinExtra, moveOwn: moveOwn, moveExpect: moveExpect, playOf: playOf, moveParts: moveParts, airBreak: airBreak, effOf: effOf, effBreak: effBreak, scatterOf: scatterOf, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
+     inputs: inputs
+   };
+ })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -6885,6 +6885,69 @@ Spreads (SD) MLB / engine: ivb 2.26 / 2.41 in, VAA 0.46 / 0.4°, arm angle 11.37
 - **Fixes:** 6 to 10 accepted as proposed or close to it. **4 and 5 answered another way:** the reader offered to keep the seam part out of the hooks and the approach angle; instead a seam inch counts like any thrown inch (R2.1d's rule), and the FF and SL term is fitted with ivb and hb held on both sides, so it isn't counted twice. Notes 11 and 12 accepted.
 - **Dispatched:** Opus, medium effort, cloud, `claude/r24a-spin`; report 418. **Movement: try 1 of 2** (it counts only if the build goes to its judged seeds; the reach stop is no strike).
 
+## 418. R2.4a: the reach stop; nothing ships and no strike (Dec 22, 2026; a cloud session on `claude/r24a-spin`)
+**Result: the reach stop fired at step 0.** After the grid and the six extra rounds the rule allows, no point passed gates 1, 2, 3, 5 and the hanger rows together on seeds 104–106. So `js/` is unchanged, the judge seeds 113–118 were never read, and **movement stays at 0 of 2 tries**. The four parts of the design do reach MLB: every one of the six rounds passed gates 1, 2, 4 and 5. What stopped them were two lines, each missed by a small amount and in some rounds only: **the curve's mean break (gate 3) and the changeup's hanger row (gate 6)**. Both lines are mostly noise at three seeds (below). I judged them as written.
+
+**Scope defaults first** (Claude's defaults; rule in `tools/lib/audit/r24a/fork.md`, committed before any number)
+1. **What "can't all pass" means:** the grid, its best two points on 105 and 106, then at most six more rounds; a point must pass every line itself, never an average of points. Option not taken: going on until one passes, which here would mostly pick a lucky draw.
+2. **`playC` (the plan's c) is fitted to each type's whiff level at the head**, not only to a mean factor of 1, because the other parts move the level too.
+3. **`MOVE.mMid`, a constant the plan lacks:** Mastery's smaller inches shrink toward the league's mean Mastery (−0.17 to −0.35 SD by type), not toward 50. Without it the types' average break moved 0.2 to 0.5 in. It was added after the two grid points and before round 1, and it is **not in `fork.md`'s lever table**.
+4. The hanger rows of the reach check are read on the seasons 104–106 (the gate itself would use 58–63). Gate 6's bands and the ladders' exemption list are in `fork.md`; neither was used.
+5. **Reads after the stop** are labelled so. They use the unchanged engine on 107–112 and the points already played; the build was never read on a new seed.
+
+**The gates at the nearest point (E), seeds 104–106** (*measured*; a fitted read, not a judged one)
+| Gate | Head | Point E | Band | |
+|---|---|---|---|---|
+| 1 four-seam ride, whiff points an inch | 1.83 | **0.98** | 0.75 to 1.12 (MLB 0.92) | pass |
+| 2 whiff spread FF / SI | 6.23 / 3.43 | 4.61 / 3.58 | MLB 4.79 / 3.64 | pass |
+| 2 FC / SL | 4.01 / 6.77 | 6.05 / 6.83 | MLB 5.83 / 7.73 | pass |
+| 2 CU / CH / FS | 5.99 / 6.38 / 5.83 | 7.27 / 6.82 / 8.81 | MLB 7.22 / 7.05 / 8.68 | pass |
+| 3 break's SD, 14 lines | – | −6.0 to +10.4 % | 5 %, or inside 2 SE (used for CU ivb +10.4 %, CH hb −6.0 %) | pass |
+| 3 break's mean, 14 lines | – | within 0.14 in | 0.2 in | pass |
+| 4 seam slope FF / SL | none | +0.55 / −0.87 | 0.39 to 0.97 / −1.13 to −0.55 | pass |
+| 5 Mastery's worth, runs a z (3 seeds of 6) | 0.446 | 0.497 (+11 %) | within 20 % | pass |
+| 5 direction by type | – | – | whiffs up for all seven | not run |
+| 6 hanger rows inside at the head: all, FF, SI, SL, CU, FS | inside | inside | MLB's intervals | pass |
+| **6 hanger row CH** | 2.32 | **2.39** | at most 2.359 | **miss by 0.03** |
+| 6 runs / HR / K % | 4.507 / 1.147 / 22.42 | 4.431 / 1.119 / 22.42 | 4.3–4.6 / 1.049–1.231 / 21.85–23.15 | pass |
+| 6 ladders; 7 a season's time | – | – | – | not run (no build) |
+
+**All six rounds** (`out/reach.txt` has every lever and line; A and B are the grid's two points, without `mMid`, and both missed gate 3's means)
+| Point | Ride | Mastery's worth | CH hanger | Missed |
+|---|---|---|---|---|
+| C | 0.82 | 0.481 | 2.47 | CU side mean +0.21 in; CH hanger |
+| D | 0.79 | 0.416 | 1.97 | CU ivb mean +0.33 in |
+| **E** | 0.98 | 0.497 | 2.39 | CH hanger |
+| F | 0.98 | 0.501 | 2.35 | CU ivb mean +0.28 in |
+| G | 1.01 | 0.481 | 2.53 | CH hanger |
+| H | 0.94 | 0.414 | 2.74 | CU side mean +0.41 in; CH hanger |
+
+**What missed, by how much and why**
+- **The curve's mean break** (0.21 to 0.41 in against 0.2). *Measured:* it is **who gets counted**, not the ball. For the same pitcher and pitch on both sides, the average point's mean break is within 0.07 in of the head's for all seven types and both axes (CU +0.05 and +0.01). The gate reads every pitcher over 250 pitches and 80 swings, and that group changes when games change. For CU its mean moves by 0.13 to 0.15 in (SD) from point to point.
+- **The changeup's hanger row** (limit 2.359). *Measured:* the unchanged engine sits at the limit already: 2.32 on 104–106, 2.31 over nine seeds (seed SD 0.37). The six points average 2.41 with an SD of 0.25. D and E have the same changeup `mIn` and `play` and read 1.97 and 2.39. Whether the build adds a little (+0.1) isn't settled by this.
+- **The gates as I wrote them are too tight for their noise.** *Measured:* `fork.md`'s noise check on 107–112 has the unchanged engine leaving its own bands **87.5 %** of the time, nearly all on gate 3's means; the common factor would be **2.75**. That check treats the two sides as separate leagues, so it overstates the noise for same-seed comparisons; the same-pitcher read above is the fair one. Between unlike leagues, three seeds against three, the unchanged engine keeps its hanger rows 45 % of the time.
+
+**What would reach** (for the architect; no band was changed here)
+1. **Gate 3's means on the same pitchers** on both sides. The six points' average passes on 104–106 with 0.07 in at most (*measured*).
+2. **The CH hanger row against the head on the same seeds, with a noise band,** or more seeds. At the 58–63 mean the head reads 2.200, a little more room; the build wasn't read there. If the row must have real room, the changeup needs its own lever (its `moveSd`, as the four-seamer's was split; *hypothesis*, not tried).
+3. With those two definitions, E would have no missed line on 104–106. **That is not proof it would pass a judge:** E is the best of several looks on its own fitting seeds.
+
+**Named movers at E against the head** (*measured*, 104–106)
+- **Spin's worth falls by more than half:** 0.042 ± 0.015 runs a z, from 0.100 ± 0.016. **Efficiency's goes to nothing:** −0.029 ± 0.022, from 0.074 ± 0.022. Mastery's 0.497, from 0.446. **This is the design question to settle before a re-run:** with f = 0 the four-seamer's usual ride no longer works through `moveSd` at all, so the whole rating Spin is left with little to do. No gate guards it.
+- **VAA slope:** 3.2 from 9.1; MLB 5.2 [4.5, 5.8]. It goes from too strong to too weak.
+- Sinker's ride slope −0.60 from −0.62 (MLB −0.02 [−0.26, 0.20]): not touched. Launch angle: SI −0.07, FC +0.44 degrees. Pitch mix: within 0.25 points a type. Starters' pitches 87.1 from 87.2 (Stamina itself not read). K % spread between pitchers 5.39 from 5.54. The ledger: not read.
+- **Outliers** (share beyond 2.5 SD): the build doesn't add MLB's tails. The sinker 1.3 / 1.1 % (ivb / hb; MLB 2.5 / 2.6), the cutter 0.9 / 1.3 (2.5 / 1.9), the changeup's side 0.3 (1.6). The four-seamer 1.5 / 1.7 (1.7 / 1.6) is right.
+
+**What the levers do** (*measured* on the grid, seed 104, a rough straight-line fit): the ride slope is about 0.52 + 1.33 f + 12.9 × `play` × `mIn.FF` + 5.2 k. So MLB's slope needs **f at or near 0 and `mIn.FF` about 0.4 to 0.8**. The slider and curve `mIn` must stay at or under 2.62 and 2.56: the reader's 2.63 and 2.57 make a variance slightly negative.
+
+**The architect's predictions:** never judged; on the fitting seeds: gates 1, 4 and 5 pass: **right**. Gate 3 passes: **wrong** in four of six rounds, by the counting above. Gate 2 is the risk (CH, CU): **wrong**, it passed in every round. K % drifts 0.3: not seen after centring (0.00 at E). `play` and `moveSd` pull against each other: **partly**; worth stayed within 7 % under to 12 % over the head's in all six.
+
+**Kept for a re-run:** `tools/lib/audit/r24a/candidate.patch` (the full `js/core/` build at E; `git apply` on this head) and the tools beside it. On a copy, 9 existing tests fail with it: bridge 2, ratings 1 (`pit.mz` is new), pitch 4, manager 1, color 1 (that one only because the copy had no `css/`). I didn't work through them one by one; most pin today's inches. **Look at the manager's:** a better slider (Mastery 75) is no longer thrown "about as often" as its type usually is (Session 34's rule). No new tests were written.
+
+**Not verified:** gate 5's direction by type; Mastery's worth on six seeds; the ladders, the ledger and the season's time with the build; the hanger rows on 58–63; what Spin's lower worth does to pitchers' values and salaries.
+**Checks on the branch:** `git diff` in `js/` empty; `test.js` all 325 pass (run by file); `gametest.js 1000 7` passes, checksum 709832db; `boot-check.js` passes. `seasontest.js` wasn't run (no `js/` change). DESIGN.md, ARCHITECTURE.md and `docs/plan.md` untouched, so the Docs version stays.
+**To re-run:** `out/reach.txt` holds the levers; `season.js`, `worth.js` (seasons, paired worths), `gates.py`, `points.py`, `noise.py`, `placebo.py` (reads); caches as in `runbook.md`.
+
 ## 419. Adjusting is a key part of the game: the engine step it needs (Dec 22, 2026; the architect, session 3; 418 is R2.4a's report)
 - **Owner's direction (Dec 22):** "I want adjusting, like in duets toys of spin lab and batting practice, to be a key part of the game. The engine needs to be able to facilitate that."
 - **Read with the decided rules** (`docs/gameplay/decisions.md`): the owner adjusts, the engine plays it out (watch and manage: no manual batting or pitching); big leaguers get trade-offs only, the farm trade-offs plus a growth focus.
