@@ -7188,3 +7188,9 @@ Swing path goes past the brief, which allows changes only for numbers the packet
 **Tools:** `gates.py` now weights 3b by the normal head's pitches (425) and prints the other weighting beside it; on 104-106 it gives -0.017 in for the splitter's ride, as `zero.js` did. 3b's rest line is `zero.js`'s second column. New: `noise.py`, `paired.py`, `exact.py`.
 **Checks on the branch as pushed:** `gametest.js 1000 7` passes, 709832db; `js/` and `tools/tests/` have no difference from the head; its last full test run is 422's.
 **Not touched:** DESIGN.md, ARCHITECTURE.md (nothing shipped), `docs/plan.md` (the architect's).
+
+## 427. The noise stop answered: the measured paired noise, factor 1.1; straight to the judge (Dec 22, 2026; the architect, session 3)
+- **426 merged; no strike; `js/` and the tests are the head's.** Taken from the report: the build's test results.
+- **Ruling: the noise rule uses each line's measured paired noise, so the common factor is 1.1.** The build and the head share seeds, players and draws, so treating them as independent (the head's noise x 1.41) was wrong. The change narrows the judge's bands (1.1, not 1.55), so it can't help a bad build pass. Its weak side: the paired noise comes from three leagues (104-106), and two lines pair badly (CH hb, FC ivb).
+- **The Swing path test change is accepted:** the same claim on more, paired swings. It goes past the brief and is listed as such.
+- **Next, the same session:** `build.patch` applied, the judge once, every gate, the fork. No other stop is left before the judge. Report **428**. **Movement, try 1 of 2.**
