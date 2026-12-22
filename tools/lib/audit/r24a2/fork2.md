@@ -45,3 +45,13 @@ As `fork.md` section 6, on salted seasons. 3a, 3b and 3c are left out of it, as 
 - **No refit:** the build is `candidate2.patch` as it is.
 - For the rest of this packet, a wording with two readings: the one the committed definitions support, both printed; if they don't decide it, the
   stricter one counts and is said.
+
+## 8. The noise factor and its bands (`state.md` 427; written before any judge seed)
+The noise rule uses each line's measured paired noise (`out/paired.txt`), so the common factor is **1.1** (`out/exact.txt`). `gates.py` runs with `FACTOR=1.1`:
+- **2, spread:** 1.1 x the wider of 15 % of MLB's SD and 2 standard errors of the difference.
+- **3, SD of break:** within **5.5 %** of the head's, or 2.2 standard errors of the difference (said when used).
+- **6, the league:** runs **4.285 to 4.615**, HR **1.040 to 1.240**, K % **21.785 to 23.215**; build less head on six seeds: BB % **0.3025**, whiff % **0.9848**,
+  BABIP **0.0057**.
+- **Not widened:** MLB's intervals (1, 4, 8, 8b, 9, the hanger rows with CH's 2.51), 3a, 3b and its rest, 3c, the pitch shares, gate 5, the ladders, time.
+- **(D)** Gate 5's six samples are not salted (section 2). Spin's and efficiency's worths are read on the same six, not gated.
+- The judged code is `build.patch`; the salted copies differ from it in `residOf`'s two salt lines only.
