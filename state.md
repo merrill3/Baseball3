@@ -6682,3 +6682,12 @@ Branch `claude/r24c2m-spread`. Next: the architect reads this, writes the two ch
   - *Errors (r2, r5, then r6):* the remaining miss had a named, measured cause (the answer key's reading, the unbuilt errors) → **door A: allowed**. r6 shipped.
   - *Gate 1, the mix and Lift (j3b, j3b2, then j3b3):* one named part left (the triples) → **door A: allowed, if its reach check passed**. j3b3 passed every season part and shipped by the owner's choice after a ledger clause failed.
 - **Strike counts now:** movement (R2.4a) 0 of 2, sweeper 0, generation 0, the Overall 0, R2.5 0.
+
+## 414. The premise check for R2.4a: fastball ride is worth too much; where the hidden draws are (Dec 22, 2026; the architect, session 3)
+- **Why:** R2.4m's part 4 (its report is 412) read the engine's four-seam ride at 2.5 whiff points an inch against MLB's 0.84. That could have been ratings that travel with ride. **Checked** (`tools/lib/audit/r24arch/ride/`; engine seeds 101-103, 1,167 pitcher-seasons, diagnostic only), *measured*:
+  - **Ride itself does it.** Spin efficiency's own draw (from the player's id, tied to no rating) moves whiffs +6.2 for +1.1 in of ride; Mastery's inches +2.28 each. So the ratings don't explain it.
+  - **MLB, 2024-26:** 0.91 [0.66, 1.16] an inch across pitchers; **the same pitcher from one season to the next 1.14 [0.47, 1.68]** (velocity, arm angle and run held). The engine's 2.49 +/- 0.07 is outside both.
+  - *Hypothesis:* the ride counts twice, through `move` (the quality line, several hooks) and through the approach angle (`SWING.vaa`, R2.1d). R2.4a's plan tests it by switching each off in a sandbox.
+- **The hidden own draws are smaller than I told the owner.** `moveType` gives Mastery first call on the spread, so the own draw is **0 in one direction** for FF (up-down), SI (side), CU (up-down) and CH (side); it is 1 to 2 in elsewhere, for example SL 2.09 / 1.31. A pitcher-owned seam part can't be carved from hidden luck alone in those types: part must come from Mastery's or Spin's share. That fits 388 (Mastery as turning spin into shape), but it is the plan's main design question.
+- **Side effect to gate:** cutting ride's worth narrows the spread between pitchers (K %, whiffs), which other parts would have to carry.
+- **The owner's idea, logged as backlog item 22:** outlier pitches, after general MLB is matched. R2.4a's plan reads MLB's tails beside the engine's so the build doesn't cut them off.
