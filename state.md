@@ -6980,3 +6980,11 @@ Spreads (SD) MLB / engine: ivb 2.26 / 2.41 in, VAA 0.46 / 0.4°, arm angle 11.37
 - **Paired worth, runs a z, two seeds** (Spin / efficiency / Mastery): head 0.099 / 0.079 / 0.453; E 0.034 / -0.054 / 0.477; V1 0.036 / 0.007 / 0.548; V2 0.102 / 0.050 / 0.454; SE about 0.02 to 0.04. V3 and V4 not priced.
 - **Flag for the owner (Claude's default):** Mastery stops adding rise to the four-seamer; there it is the unseen quality only. On every other pitch it still adds movement. It follows the owner's choice of Dec 22, and goes one step further.
 - **The re-run:** `phase2-r24.md` 3.4b, still try 1 of 2. Two gates changed after results were seen (the curve's mean on the same pitchers; the hanger rows' noise) and two were added (Spin, efficiency), so a second reader checks them for loosening first (421).
+
+## 421. The re-run's second reader answered (Dec 22, 2026; the architect, session 3)
+- **Report:** `docs/overhaul/reviews/r24a2-reader.md` (Sonnet, cloud): 3 blockers, 5 fixes, 3 notes. The plan's changes: `phase2-r24.md` 3.4c.
+- **Correction to 420:** its engine columns for Spin are per SD of the Spin **rating**, MLB's per SD of **spin rate**. On spin rate (the reader's measure, seeds 104-106) the head reads **0.79** and E **0.20**, against MLB's 0.93 [0.72, 1.23]. The finding stands and is stronger; V1 to V4 were not re-read on this scale, so **no tested point is known to pass the new gate 8**. The reach check decides.
+- **The loosening question:** gate 3 fair, and tightened (0.10 in, plus the pitch shares). **Gate 6 was a loosening** (a row's status hung on the judge seeds' head value): now fixed rows and limits. 8 re-measured, 8b added; 9 gets two sides.
+- **Answered another way:** the changeup's second line (build less head at most +0.20) is printed, not gated: with a paired SD near 1.0 its error is about 0.29 on twelve seeds. The 2.51 line is kept as proposed. Spin's link goes on the pitch's spin rate (the reader's alternative), which also serves R2.4e.
+- **For later:** R2.4b must refit the slider's levers when the sweepers leave it.
+- **Dispatched:** Opus, medium, cloud, `claude/r24a-spin2`, report 422. **Movement: still try 1 of 2.**

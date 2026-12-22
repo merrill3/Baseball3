@@ -444,3 +444,24 @@ Still **movement, try 1 of 2**: the first run never read a judge seed. Opus, med
 
 **Prediction (the architect):** 1, 3, 4, 5, 8 and 9 pass; gate 2 on the four-seamer is the risk (it reads high when f rises), then the changeup's hanger row.
 
+### 3.4c The re-run's fixes from its second reader (`docs/overhaul/reviews/r24a2-reader.md`, answered in `state.md` 421; overrides 3.4b)
+**Levers, all defined, fitted on 104-106:**
+- `TYPE.FF.usualSd` = f x [0.3, 0.8], f 0 to 0.4 (start 0.1). `TYPE.CH.usualSd` = g x [0.5, 0], g 0 to 1 (start 1, today's).
+- `mIn.FF` = 0. `play.FF` 0.05 to 0.08 (start .07). `seamPlay` FF 0 to 0.15, SL -0.15 to 0 (start at E's). `playC` by type for the level, as in `fork.md`.
+- **`MOVE.spinPlay.FF`, 0 to 0.05 (start .03), works on the pitch's own spin rate, not the rating:** z = (Spin's part + the own spin draw, in rpm) / the type's rpm SD in `MOVE.model`, without the fade. MLB's number is about spin rate, and an adjusted spin rate (R2.4e) will then count by itself. The *where* spread x exp(spinPlay x z).
+
+**Gates (the rest as `fork.md` and 3.4b):**
+- **1:** MLB's interval is `out/mlb.txt`'s, 0.75 to 1.12.
+- **3, means:** the same pitchers, within **0.10 in**. And each type's share of pitches within 0.5 points of the head's.
+- **5:** worth within 20 %, and all seven directions run.
+- **6, hanger rows, fixed now; no row's status depends on a judge seed's head value:** all, FF, SI, SL, CU and FS inside MLB's interval on 113-118. FC isn't judged (printed). **CH: the build at most 2.51 on twelve seeds, 113-124** (the head's nine-seed 2.31 + 0.20). The build less the head is printed, not gated: its noise is about 0.29 on twelve seeds, so a line at +0.20 would fail an unchanged engine one time in four.
+- **8, spin rate:** four-seam whiff points per SD of the unit's **mean rpm** (velocity, arm angle held) inside 0.72 to 1.23. `season.js` writes `rpm`.
+- **8b:** the same with ivb and hb held too, inside 0.04 to 0.52.
+- **9, efficiency:** per SD, spin rate held, inside **-0.10 to 1.21** (MLB's low end; its value + 1.0: Claude's default).
+- **Noise check** on 107-112 without gate 3's means, with 8, 8b and 9. MLB's intervals (1, 4, 8, 8b, 9) are never widened. Factor over 1.5: stop and report.
+
+**The reach check on 104-106:** gates 1, 2, 3, 4, 5 (worth and directions), 8, 8b, 9, the league line and the hanger rows but CH and FC. Not the ladders. CH is printed; above 2.7 there, use g. At most four fitting rounds.
+
+**The manager's test** (a Mastery-75 slider thrown "about as often": within 0.03; the candidate reads 0.032): first read it over 12 fixture ids on the head and on the build. Mean difference inside 0.03 on the build: the test is changed to that mean with the same 0.03, listed as a test change. Outside: the CPU mix's `moveExpect` leaves the seam part out, and the mix is read again.
+
+**Seeds:** fit 104-106, noise 107-112, judge 113-118, CH's hanger also 119-124.
