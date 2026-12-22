@@ -1,0 +1,301 @@
+R2.4a, on to the judge: the last fitting round and the reach check (fork2.md). Copies outside git; js/ untouched; 104-106; 1,000 bootstrap draws.
+Point N (candidate2.patch): P2 + the new mMid; seamPlay.SL -.023 (was -.028), spinPlay.FF .0165 (.016), playC FF -.028 SI .006 FC -.011 SL .005 CU -.025 CH -.002 FS .017
+
+== N, own draws as they are (with gate 3b, the zeroed draws)
+1 ride | +0.89 +- 0.07 (head +1.83) [+0.75, +1.12] | pass
+2 spread FF | 4.97 (head 6.23, MLB 4.79) band 4.07-5.51 | pass
+2 spread SI | 3.30 (head 3.43, MLB 3.64) band 3.01-4.28 | pass
+2 spread FC | 5.96 (head 4.01, MLB 5.83) band 4.67-7.00 | pass
+2 spread SL | 7.20 (head 6.77, MLB 7.73) band 6.57-8.89 | pass
+2 spread CU | 6.77 (head 5.99, MLB 7.22) band 6.07-8.37 | pass
+2 spread CH | 7.38 (head 6.38, MLB 7.05) band 5.99-8.11 | pass
+2 spread FS | 9.40 (head 5.83, MLB 8.68) band 6.80-10.56 | pass
+3 SD FF ivb | 2.46 / 2.54 (-3.2 %) | pass
+3 SD FF hb | 3.45 / 3.33 (+3.6 %) | pass
+3a own shift FF ivb | -0.000 in [0.05] | pass
+3c as played FF ivb | +0.210 +- 0.072 in [0.30] | pass
+3a own shift FF hb | -0.000 in [0.05] | pass
+3c as played FF hb | +0.017 +- 0.049 in [0.30] | pass
+3b zeroed draws FF ivb | -0.014 in, noise 0.047 [0.05] | pass
+3b zeroed draws FF hb | -0.017 in, noise 0.023 [0.05] | pass
+3 mix FF | 32.54 % (+0.09) [0.5] | pass
+3 SD SI ivb | 3.51 / 3.64 (-3.4 %) | pass
+3 SD SI hb | 2.09 / 2.11 (-0.6 %) | pass
+3a own shift SI ivb | +0.000 in [0.05] | pass
+3c as played SI ivb | -0.020 +- 0.066 in [0.30] | pass
+3a own shift SI hb | -0.000 in [0.05] | pass
+3c as played SI hb | +0.098 +- 0.044 in [0.30] | pass
+3b zeroed draws SI ivb | +0.001 in, noise 0.012 [0.05] | pass
+3b zeroed draws SI hb | +0.009 in, noise 0.012 [0.05] | pass
+3 mix SI | 16.13 % (-0.01) [0.5] | pass
+3 SD FC ivb | 2.67 / 2.81 (-4.9 %) | pass
+3 SD FC hb | 2.16 / 2.20 (-1.9 %) | pass
+3a own shift FC ivb | +0.000 in [0.05] | pass
+3c as played FC ivb | -0.018 +- 0.063 in [0.30] | pass
+3a own shift FC hb | +0.000 in [0.05] | pass
+3c as played FC hb | -0.196 +- 0.092 in [0.30] | pass
+3b zeroed draws FC ivb | +0.020 in, noise 0.017 [0.05] | pass
+3b zeroed draws FC hb | +0.011 in, noise 0.021 [0.05] | pass
+3 mix FC | 8.78 % (+0.05) [0.5] | pass
+3 SD SL ivb | 3.01 / 3.07 (-2.0 %) | pass
+3 SD SL hb | 2.55 / 2.58 (-1.1 %) | pass
+3a own shift SL ivb | -0.000 in [0.05] | pass
+3c as played SL ivb | -0.109 +- 0.080 in [0.30] | pass
+3a own shift SL hb | -0.000 in [0.05] | pass
+3c as played SL hb | -0.151 +- 0.045 in [0.30] | pass
+3b zeroed draws SL ivb | +0.023 in, noise 0.021 [0.05] | pass
+3b zeroed draws SL hb | +0.016 in, noise 0.019 [0.05] | pass
+3 mix SL | 22.47 % (+0.30) [0.5] | pass
+3 SD CU ivb | 4.01 / 3.86 (+3.9 %) | pass
+3 SD CU hb | 3.99 / 3.92 (+1.6 %) | pass
+3a own shift CU ivb | -0.000 in [0.05] | pass
+3c as played CU ivb | -0.075 +- 0.096 in [0.30] | pass
+3a own shift CU hb | -0.000 in [0.05] | pass
+3c as played CU hb | +0.084 +- 0.093 in [0.30] | pass
+3b zeroed draws CU ivb | -0.005 in, noise 0.031 [0.05] | pass
+3b zeroed draws CU hb | +0.001 in, noise 0.023 [0.05] | pass
+3 mix CU | 7.35 % (-0.10) [0.5] | pass
+3 SD CH ivb | 3.43 / 3.44 (-0.2 %) | pass
+3 SD CH hb | 2.24 / 2.32 (-3.6 %) | pass
+3a own shift CH ivb | +0.000 in [0.05] | pass
+3c as played CH ivb | -0.142 +- 0.108 in [0.30] | pass
+3a own shift CH hb | -0.000 in [0.05] | pass
+3c as played CH hb | +0.092 +- 0.064 in [0.30] | pass
+3b zeroed draws CH ivb | +0.025 in, noise 0.046 [0.05] | pass
+3b zeroed draws CH hb | -0.020 in, noise 0.028 [0.05] | pass
+3 mix CH | 9.26 % (-0.26) [0.5] | pass
+3 SD FS ivb | 3.45 / 3.62 (-4.6 %) | pass
+3 SD FS hb | 2.45 / 2.50 (-1.8 %) | pass
+3a own shift FS ivb | +0.000 in [0.05] | pass
+3c as played FS ivb | -0.350 +- 0.244 in [0.49] | pass
+3a own shift FS hb | -0.000 in [0.05] | pass
+3c as played FS hb | +0.123 +- 0.111 in [0.30] | pass
+3b zeroed draws FS ivb | +0.084 in, noise 0.097 [0.05] | MISS
+3b zeroed draws FS hb | -0.019 in, noise 0.028 [0.05] | pass
+3 mix FS | 3.48 % (-0.07) [0.5] | pass
+4 seam FF | +0.43 +- 0.15 (head +0.06) [+0.39, +0.97] | pass
+4 seam SL | -0.81 +- 0.10 (head +0.09) [-1.13, -0.55] | pass
+6 hanger all | 1.102 (head 1.123) [0.953, 1.503] | pass
+6 hanger FF | 1.220 (head 1.306) [1.182, 2.076] | pass
+6 hanger SI | 1.251 (head 1.222) [0.656, 1.81] | pass
+6 hanger SL | 0.399 (head 0.215) [-0.345, 1.012] | pass
+6 hanger CU | 0.872 (head 1.293) [0.099, 1.95] | pass
+6 hanger FS | 0.318 (head 0.495) [-2.198, 1.605] | pass
+6 hanger CH | 2.353 (head 2.323) | printed
+6 hanger FC | 1.496 (head 1.584) | printed
+6 league.runs | 4.476 (head 4.507) [4.300, 4.600] | pass
+6 league.hr | 1.130 (head 1.147) [1.049, 1.231] | pass
+6 league.k_pct | 22.658 (head 22.420) [21.850, 23.150] | pass
+6 league.bb_pct | 8.6158 (less the head +0.0543) [0.3889] | pass
+6 whiff | 24.9200 (less the head +0.1224) [1.2661] | pass
+6 babip | 0.2962 (less the head +0.0001) [0.0074] | pass
+8 spin rate | +0.77 +- 0.13 (head +0.79) [+0.72, +1.23] | pass
+8b spin rate, break held | +0.36 +- 0.13 (head +0.03) [+0.04, +0.52] | pass
+9 efficiency | +0.94 +- 0.12 (head +2.56) [-0.10, +1.21] | pass
+N: missed 3b zeroed draws FS ivb
+whiff % by type (less the head): FF 21.80 (-0.10), SI 13.40 (+0.17), FC 22.57 (+0.03), SL 33.26 (+0.25), CU 32.69 (+0.30), CH 31.96 (+0.39), FS 34.29 (+0.48)
+mean launch angle less the head: FF +0.18, SI -0.14, FC +0.38, SL -0.15, CU -0.30, CH -0.18, FS -0.60
+read: VAA 3.01 (head 9.05), SI ride -0.57 (head -0.62), K % SD 5.50 (head 5.54), SP pitches 87.1 (87.2)
+beyond 2.5 SD, % (build / MLB): FF ivb 1.6/1.7, FF hb 1.3/1.6, SI ivb 1.4/2.5, SI hb 0.9/2.6, FC ivb 0.9/2.5, FC hb 1.5/1.9, SL ivb 1.8/1.1, SL hb 1.4/2.7, CU ivb 0.9/0.8, CU hb 1.3/0.8, CH ivb 1.8/1.9, CH hb 0.3/1.6, FS ivb 0.8/1.3, FS hb 0.0/0.0
+CH hanger by seed, build / head: 104 2.07/1.82, 105 2.30/2.36, 106 2.69/2.79
+
+== N, own draws salt1-
+1 ride | +0.94 +- 0.08 (head +1.80) [+0.75, +1.12] | pass
+2 spread FF | 5.00 (head 6.24, MLB 4.79) band 4.07-5.51 | pass
+2 spread SI | 3.67 (head 3.42, MLB 3.64) band 3.00-4.29 | pass
+2 spread FC | 5.81 (head 4.26, MLB 5.83) band 4.68-6.98 | pass
+2 spread SL | 7.28 (head 6.59, MLB 7.73) band 6.57-8.89 | pass
+2 spread CU | 6.98 (head 5.97, MLB 7.22) band 6.12-8.32 | pass
+2 spread CH | 6.91 (head 7.07, MLB 7.05) band 5.99-8.11 | pass
+2 spread FS | 8.34 (head 6.35, MLB 8.68) band 6.93-10.42 | pass
+3 SD FF ivb | 2.52 / 2.52 (-0.1 %) | pass
+3 SD FF hb | 3.42 / 3.30 (+3.8 %) | pass
+3a own shift FF ivb | -0.009 in [0.05] | pass
+3c as played FF ivb | +0.169 +- 0.066 in [0.30] | pass
+3a own shift FF hb | -0.005 in [0.05] | pass
+3c as played FF hb | +0.011 +- 0.052 in [0.30] | pass
+3 mix FF | 32.36 % (+0.21) [0.5] | pass
+3 SD SI ivb | 3.52 / 3.57 (-1.3 %) | pass
+3 SD SI hb | 2.09 / 2.13 (-1.6 %) | pass
+3a own shift SI ivb | -0.000 in [0.05] | pass
+3c as played SI ivb | +0.029 +- 0.072 in [0.30] | pass
+3a own shift SI hb | +0.000 in [0.05] | pass
+3c as played SI hb | +0.019 +- 0.046 in [0.30] | pass
+3 mix SI | 16.05 % (-0.38) [0.5] | pass
+3 SD FC ivb | 2.72 / 2.71 (+0.4 %) | pass
+3 SD FC hb | 2.17 / 2.19 (-0.8 %) | pass
+3a own shift FC ivb | -0.003 in [0.05] | pass
+3c as played FC ivb | -0.135 +- 0.069 in [0.30] | pass
+3a own shift FC hb | -0.004 in [0.05] | pass
+3c as played FC hb | -0.080 +- 0.093 in [0.30] | pass
+3 mix FC | 9.02 % (+0.27) [0.5] | pass
+3 SD SL ivb | 3.02 / 3.07 (-1.7 %) | pass
+3 SD SL hb | 2.52 / 2.59 (-2.9 %) | pass
+3a own shift SL ivb | -0.002 in [0.05] | pass
+3c as played SL ivb | -0.132 +- 0.084 in [0.30] | pass
+3a own shift SL hb | -0.002 in [0.05] | pass
+3c as played SL hb | -0.063 +- 0.046 in [0.30] | pass
+3 mix SL | 22.04 % (-0.06) [0.5] | pass
+3 SD CU ivb | 4.06 / 4.02 (+1.2 %) | pass
+3 SD CU hb | 3.84 / 3.51 (+9.2 %) [inside 2 SE] | pass
+3a own shift CU ivb | -0.016 in [0.05] | pass
+3c as played CU ivb | -0.230 +- 0.101 in [0.30] | pass
+3a own shift CU hb | -0.011 in [0.05] | pass
+3c as played CU hb | +0.123 +- 0.090 in [0.30] | pass
+3 mix CU | 7.62 % (+0.12) [0.5] | pass
+3 SD CH ivb | 3.57 / 3.68 (-3.0 %) | pass
+3 SD CH hb | 2.41 / 2.36 (+2.3 %) | pass
+3a own shift CH ivb | +0.020 in [0.05] | pass
+3c as played CH ivb | -0.050 +- 0.115 in [0.30] | pass
+3a own shift CH hb | -0.011 in [0.05] | pass
+3c as played CH hb | +0.049 +- 0.071 in [0.30] | pass
+3 mix CH | 9.35 % (-0.31) [0.5] | pass
+3 SD FS ivb | 3.57 / 3.76 (-4.9 %) | pass
+3 SD FS hb | 2.79 / 2.79 (-0.3 %) | pass
+3a own shift FS ivb | +0.048 in [0.05] | pass
+3c as played FS ivb | -0.015 +- 0.242 in [0.48] | pass
+3a own shift FS hb | -0.011 in [0.05] | pass
+3c as played FS hb | +0.106 +- 0.143 in [0.30] | pass
+3 mix FS | 3.57 % (+0.15) [0.5] | pass
+4 seam FF | +0.75 +- 0.15 (head +0.05) [+0.39, +0.97] | pass
+4 seam SL | -0.80 +- 0.10 (head -0.02) [-1.13, -0.55] | pass
+6 hanger all | 1.179 (head 1.064) [0.953, 1.503] | pass
+6 hanger FF | 1.510 (head 1.450) [1.182, 2.076] | pass
+6 hanger SI | 1.372 (head 1.269) [0.656, 1.81] | pass
+6 hanger SL | 0.445 (head 0.216) [-0.345, 1.012] | pass
+6 hanger CU | 1.532 (head 1.135) [0.099, 1.95] | pass
+6 hanger FS | -0.286 (head 0.166) [-2.198, 1.605] | pass
+6 hanger CH | 2.181 (head 2.307) | printed
+6 hanger FC | 0.850 (head 0.446) | printed
+6 league.runs | 4.477 (head 4.491) [4.300, 4.600] | pass
+6 league.hr | 1.147 (head 1.120) [1.049, 1.231] | pass
+6 league.k_pct | 22.312 (head 22.187) [21.850, 23.150] | pass
+6 league.bb_pct | 8.5597 (less the head -0.0572) [0.3889] | pass
+6 whiff | 24.6793 (less the head +0.1747) [1.2661] | pass
+6 babip | 0.2948 (less the head -0.0018) [0.0074] | pass
+8 spin rate | +0.82 +- 0.12 (head +0.57) [+0.72, +1.23] | pass
+8b spin rate, break held | +0.40 +- 0.12 (head -0.05) [+0.04, +0.52] | pass
+9 efficiency | +0.95 +- 0.12 (head +2.33) [-0.10, +1.21] | pass
+Ns1: missed none
+whiff % by type (less the head): FF 21.63 (-0.03), SI 13.31 (+0.15), FC 22.33 (-0.04), SL 32.69 (+0.51), CU 33.03 (+0.26), CH 31.72 (+0.19), FS 33.11 (-0.52)
+mean launch angle less the head: FF +0.42, SI +0.02, FC +0.20, SL -0.05, CU +0.31, CH -0.16, FS -0.25
+read: VAA 3.06 (head 8.91), SI ride -0.61 (head -0.44), K % SD 5.33 (head 5.38), SP pitches 87.0 (86.9)
+beyond 2.5 SD, % (build / MLB): FF ivb 1.8/1.7, FF hb 2.0/1.6, SI ivb 1.4/2.5, SI hb 0.8/2.6, FC ivb 1.5/2.5, FC hb 0.6/1.9, SL ivb 0.7/1.1, SL hb 1.2/2.7, CU ivb 3.2/0.8, CU hb 1.2/0.8, CH ivb 1.2/1.9, CH hb 0.6/1.6, FS ivb 0.8/1.3, FS hb 3.0/0.0
+CH hanger by seed, build / head: 104 2.32/2.28, 105 2.07/2.42, 106 2.16/2.22
+
+== N, own draws salt2-
+1 ride | +0.88 +- 0.07 (head +1.79) [+0.75, +1.12] | pass
+2 spread FF | 5.03 (head 6.16, MLB 4.79) band 4.07-5.51 | pass
+2 spread SI | 3.60 (head 3.35, MLB 3.64) band 2.98-4.31 | pass
+2 spread FC | 5.99 (head 4.00, MLB 5.83) band 4.69-6.97 | pass
+2 spread SL | 7.07 (head 6.93, MLB 7.73) band 6.57-8.89 | pass
+2 spread CU | 6.80 (head 5.64, MLB 7.22) band 6.14-8.31 | pass
+2 spread CH | 6.76 (head 6.57, MLB 7.05) band 5.99-8.11 | pass
+2 spread FS | 10.33 (head 6.50, MLB 8.68) band 6.66-10.70 | pass
+3 SD FF ivb | 2.50 / 2.55 (-1.7 %) | pass
+3 SD FF hb | 3.45 / 3.46 (-0.5 %) | pass
+3a own shift FF ivb | -0.005 in [0.05] | pass
+3c as played FF ivb | +0.057 +- 0.070 in [0.30] | pass
+3a own shift FF hb | -0.002 in [0.05] | pass
+3c as played FF hb | +0.034 +- 0.056 in [0.30] | pass
+3 mix FF | 32.15 % (-0.23) [0.5] | pass
+3 SD SI ivb | 3.64 / 3.73 (-2.4 %) | pass
+3 SD SI hb | 2.11 / 2.14 (-1.0 %) | pass
+3a own shift SI ivb | -0.000 in [0.05] | pass
+3c as played SI ivb | -0.054 +- 0.072 in [0.30] | pass
+3a own shift SI hb | +0.000 in [0.05] | pass
+3c as played SI hb | +0.068 +- 0.046 in [0.30] | pass
+3 mix SI | 16.17 % (+0.02) [0.5] | pass
+3 SD FC ivb | 2.51 / 2.63 (-4.6 %) | pass
+3 SD FC hb | 2.18 / 2.26 (-3.4 %) | pass
+3a own shift FC ivb | +0.002 in [0.05] | pass
+3c as played FC ivb | +0.003 +- 0.059 in [0.30] | pass
+3a own shift FC hb | +0.002 in [0.05] | pass
+3c as played FC hb | -0.112 +- 0.092 in [0.30] | pass
+3 mix FC | 8.88 % (+0.04) [0.5] | pass
+3 SD SL ivb | 3.04 / 3.01 (+1.0 %) | pass
+3 SD SL hb | 2.52 / 2.51 (+0.3 %) | pass
+3a own shift SL ivb | +0.006 in [0.05] | pass
+3c as played SL ivb | -0.101 +- 0.084 in [0.30] | pass
+3a own shift SL hb | +0.005 in [0.05] | pass
+3c as played SL hb | -0.133 +- 0.045 in [0.30] | pass
+3 mix SL | 22.36 % (+0.17) [0.5] | pass
+3 SD CU ivb | 4.31 / 3.96 (+8.9 %) [inside 2 SE] | pass
+3 SD CU hb | 3.98 / 4.01 (-0.7 %) | pass
+3a own shift CU ivb | -0.002 in [0.05] | pass
+3c as played CU ivb | -0.070 +- 0.099 in [0.30] | pass
+3a own shift CU hb | -0.001 in [0.05] | pass
+3c as played CU hb | -0.059 +- 0.082 in [0.30] | pass
+3 mix CU | 7.59 % (+0.23) [0.5] | pass
+3 SD CH ivb | 3.57 / 3.75 (-4.8 %) | pass
+3 SD CH hb | 2.26 / 2.35 (-3.6 %) | pass
+3a own shift CH ivb | +0.018 in [0.05] | pass
+3c as played CH ivb | -0.133 +- 0.108 in [0.30] | pass
+3a own shift CH hb | -0.010 in [0.05] | pass
+3c as played CH hb | +0.057 +- 0.065 in [0.30] | pass
+3 mix CH | 9.42 % (-0.22) [0.5] | pass
+3 SD FS ivb | 3.89 / 3.76 (+3.4 %) | pass
+3 SD FS hb | 2.65 / 2.64 (+0.4 %) | pass
+3a own shift FS ivb | +0.027 in [0.05] | pass
+3c as played FS ivb | -0.341 +- 0.234 in [0.47] | pass
+3a own shift FS hb | -0.006 in [0.05] | pass
+3c as played FS hb | +0.004 +- 0.105 in [0.30] | pass
+3 mix FS | 3.42 % (-0.01) [0.5] | pass
+4 seam FF | +0.59 +- 0.16 (head +0.04) [+0.39, +0.97] | pass
+4 seam SL | -0.99 +- 0.10 (head -0.03) [-1.13, -0.55] | pass
+6 hanger all | 0.988 (head 1.055) [0.953, 1.503] | pass
+6 hanger FF | 1.200 (head 1.521) [1.182, 2.076] | pass
+6 hanger SI | 1.018 (head 0.961) [0.656, 1.81] | pass
+6 hanger SL | 0.187 (head 0.030) [-0.345, 1.012] | pass
+6 hanger CU | 1.141 (head 1.075) [0.099, 1.95] | pass
+6 hanger FS | 0.144 (head 0.486) [-2.198, 1.605] | pass
+6 hanger CH | 2.431 (head 2.314) | printed
+6 hanger FC | 1.101 (head 1.060) | printed
+6 league.runs | 4.537 (head 4.472) [4.300, 4.600] | pass
+6 league.hr | 1.170 (head 1.126) [1.049, 1.231] | pass
+6 league.k_pct | 22.315 (head 22.343) [21.850, 23.150] | pass
+6 league.bb_pct | 8.5934 (less the head +0.0665) [0.3889] | pass
+6 whiff | 24.7269 (less the head +0.0753) [1.2661] | pass
+6 babip | 0.2960 (less the head -0.0000) [0.0074] | pass
+8 spin rate | +0.77 +- 0.13 (head +0.72) [+0.72, +1.23] | pass
+8b spin rate, break held | +0.43 +- 0.12 (head -0.03) [+0.04, +0.52] | pass
+9 efficiency | +1.03 +- 0.13 (head +2.50) [-0.10, +1.21] | pass
+Ns2: missed none
+whiff % by type (less the head): FF 21.69 (-0.14), SI 13.26 (+0.07), FC 22.19 (-0.21), SL 32.79 (+0.10), CU 32.44 (+0.12), CH 31.91 (+0.61), FS 34.73 (+0.63)
+mean launch angle less the head: FF +0.18, SI +0.23, FC +0.13, SL -0.04, CU +0.07, CH -0.12, FS -0.16
+read: VAA 3.53 (head 9.06), SI ride -0.49 (head -0.57), K % SD 5.43 (head 5.49), SP pitches 86.9 (87.1)
+beyond 2.5 SD, % (build / MLB): FF ivb 2.1/1.7, FF hb 1.0/1.6, SI ivb 1.1/2.5, SI hb 1.3/2.6, FC ivb 1.8/2.5, FC hb 1.2/1.9, SL ivb 1.3/1.1, SL hb 0.9/2.7, CU ivb 2.0/0.8, CU hb 1.2/0.8, CH ivb 0.3/1.9, CH hb 0.6/1.6, FS ivb 0.8/1.3, FS hb 0.8/0.0
+CH hanger by seed, build / head: 104 2.57/2.74, 105 2.26/1.99, 106 2.46/2.21
+
+== Gate 3b taken apart (zero.js)
+played = formula + rest (rest's noise from the throws' scatter alone) | the zeroed head's pitches as weights | the real head's pitches as weights
+  FF ivb: -0.024 = -0.023 + -0.001 (0.003) | -0.001 = -0.000 + -0.001 (0.003)
+  FF hb : -0.015 = -0.012 + -0.003 (0.004) | -0.003 = -0.000 + -0.003 (0.004)
+  SI ivb: -0.001 = -0.003 + 0.003 (0.005) | 0.001 = 0.000 + 0.001 (0.006)
+  SI hb : 0.006 = 0.004 + 0.003 (0.005) | 0.006 = -0.000 + 0.006 (0.005)
+  FC ivb: 0.013 = 0.001 + 0.012 (0.008) | 0.005 = 0.000 + 0.005 (0.009)
+  FC hb : 0.005 = 0.001 + 0.004 (0.007) | 0.007 = 0.000 + 0.007 (0.008)
+  SL ivb: 0.012 = 0.014 + -0.001 (0.005) | -0.003 = -0.000 + -0.003 (0.006)
+  SL hb : 0.005 = 0.012 + -0.006 (0.004) | -0.006 = -0.000 + -0.006 (0.005)
+  CU ivb: -0.004 = -0.017 + 0.013 (0.008) | 0.014 = -0.000 + 0.014 (0.009)
+  CU hb : 0.000 = -0.012 + 0.012 (0.008) | 0.003 = -0.000 + 0.003 (0.009)
+  CH ivb: 0.027 = 0.025 + 0.002 (0.009) | -0.004 = 0.000 + -0.004 (0.009)
+  CH hb : -0.021 = -0.015 + -0.006 (0.008) | -0.004 = -0.000 + -0.004 (0.008)
+  FS ivb: 0.084 = 0.105 + -0.021 (0.016) | -0.017 = 0.000 + -0.017 (0.021)
+  FS hb : -0.019 = -0.025 + 0.006 (0.016) | 0.003 = -0.000 + 0.003 (0.020)
+
+== Gate 5: direction (12,000 pitches a cell) and paired worth
+FF whiffs a swing 40: 22.11, 70: 29.30 (7.19, 6807 swings) | ivb -0.003 in apart | scatter equal: 7.04 pass
+SI whiffs a swing 40: 12.72, 70: 13.77 (1.05, 6895 swings) | ivb 0.002 in apart | scatter equal: 1.43 pass
+FC whiffs a swing 40: 17.38, 70: 25.93 (8.55, 6662 swings) | ivb 0.006 in apart | scatter equal: 8.66 pass
+SL whiffs a swing 40: 28.84, 70: 33.86 (5.02, 6966 swings) | ivb 0.007 in apart | scatter equal: 6.59 pass
+CU whiffs a swing 40: 18.12, 70: 30.16 (12.03, 6781 swings) | ivb -0.001 in apart | scatter equal: 13.49 pass
+CH whiffs a swing 40: 25.27, 70: 26.27 (0.99, 6920 swings) | ivb 0.017 in apart | scatter equal: 2.04 pass
+FS whiffs a swing 40: 27.53, 70: 39.90 (12.37, 6905 swings) | ivb 0.003 in apart | scatter equal: 13.98 pass
+direction: pass 
+head mastery 104 runs a z 0.405 +- 0.038 whiff 2.92
+head mastery 106 runs a z 0.487 +- 0.037 whiff 2.98
+head mastery 105 runs a z 0.447 +- 0.036 whiff 2.93
+final mastery 104 runs a z 0.474 +- 0.035 whiff 3.09
+final mastery 105 runs a z 0.419 +- 0.033 whiff 3.18
+final mastery 106 runs a z 0.409 +- 0.033 whiff 3.18

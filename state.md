@@ -7065,3 +7065,52 @@ Spreads (SD) MLB / engine: ivb 2.26 / 2.41 in, VAA 0.46 / 0.4°, arm angle 11.37
 - **Hidden draws repeat in every league** (*measured* on seeds 501 and 502): all 1,200 players share their ids with another league's, so `p18` is a different player with the same hidden traits each time (break, spin, efficiency, release, timing, Game Calling's draw). Ratings and names do differ. For play: a small thing, but every new franchise deals the same hidden hand. For the overhaul: seeds average own draws less than they seem to; earlier verdicts that lean on them weren't re-checked.
 - **Its fix goes into R2.4e** (Claude's default), where natural draws get a saved form anyway: a new league gets its own salt; a saved league without one keeps today's draws, so no existing player changes. Until then packets that judge own draws use the salted copies.
 - **The reader's second read (19:24 UTC): go,** with two edits, both in 3.4d: a play with own draws zeroed beside the formula line, and the salt defined (`residOf` only). It checked the new `mMid` on 107-112: at most 0.028 in. Added by the architect: one last fitting round over three sets of draws, because the slider's seam slope and the four-seamer's spin line sit near their limits, and the reach check must pass on all three. The build session goes on (report 424): **movement, try 1 of 2, and this run is meant to reach the judge.**
+
+## 424. R2.4a, on to the judge: a third reach stop, on one gate line that can be read two ways; nothing ships and no strike (Dec 22, 2026; a cloud session on `claude/r24a-spin2`)
+**Result: a reach stop.** After the last fitting round, the new point (N) passes every reach line on all three sets of own draws, and Mastery's worth and all seven directions. One new line misses: **3b, own draws zeroed, the splitter's ride: +0.084 in against 0.05.** The miss comes from how the line is weighted, not from the build. `js/` is unchanged; no seed from 107 on was played; **movement stays at 0 of 2 tries**.
+
+**One ruling decides it (first scope default).** `fork2.md`'s 3b says "weighted by the head's pitches", and that can be two heads:
+
+| Weights | Splitter's ride | The other 13 lines | 3b |
+|---|---|---|---|
+| **the zeroed head's** pitches (my code, written before the result; judged so) | **+0.084 in** | at most 0.027 | **miss** |
+| **the normal head's** pitches (as 3a) | -0.017 in | at most 0.014 | pass |
+
+The 0.027 and 0.014 are from `zero.js`, which leaves out the few pitchers not in their league at the start; `gates.py` reads the others at most 0.025. `fork.md` defines "head" as the unchanged engine on the same seeds, which speaks for the second reading. I saw both numbers before noticing the two meanings, so I didn't pick the one that passes.
+
+**Why it misses** (*measured*, `zero.js`): the difference splits into Mastery's part from the formula and a rest where a wrong sign, norm or constant would show. For the splitter's ride that is +0.105 and -0.021 (scatter noise 0.016). **The rest is at most 0.021 in on all 14 lines, so the line finds no bug.** `mMid` is centred on who throws splitters in the normal league; with draws zeroed, a slightly different group throws them. The splitter shows it because few pitchers throw one.
+
+**Scope defaults**
+1. 3b judged by the code as it stood, above. Option not taken: the normal head's weights.
+2. The levers of the last round were set from P2's nine seasons and played once. The salt is the seed and a dash. `fork2.md` marks both.
+
+**The last fitting round:** `seamPlay.SL` -.023 (was -.028), `spinPlay.FF` .0165 (.016), `playC` FF -.028, SI .006, FC -.011, SL .005, CU -.025, CH -.002, FS .017, on the new `mMid`.
+
+**The reach check, 104-106** (*measured*; a fitted read, not a judged one)
+| Gate | As they are | `salt1-` | `salt2-` | Band | |
+|---|---|---|---|---|---|
+| 1 ride | 0.89 | 0.94 | 0.88 | 0.75 to 1.12 | pass |
+| 2 whiff spread, 7 types | inside | inside | inside | 15 % or 2 SE | pass |
+| 3 break's SD (14 lines), pitch share (7) | inside | inside | inside | 5 % or 2 SE; 0.5 points | pass |
+| 3a the build's own shift | 0 (by construction) | at most 0.048 (FS ivb) | at most 0.027 | 0.05 in | pass |
+| **3b own draws zeroed** | **FS ivb +0.084**; the rest at most 0.025 | – | – | 0.05 in | **miss** |
+| 3c as played, largest | FS ivb -0.35 (of 0.49) | CU ivb -0.23 | FS ivb -0.34 (of 0.47) | 0.30 in or 2 SE | pass |
+| 4 seam slope FF | +0.43 | +0.75 | +0.59 | 0.39 to 0.97 | pass |
+| 4 seam slope SL | -0.81 | -0.80 | -0.99 | -1.13 to -0.55 | pass |
+| 6 hanger all / FF | 1.10 / 1.22 | 1.18 / 1.51 | 0.99 / 1.20 | 0.953 to 1.503 / 1.182 to 2.076 | pass |
+| 6 hanger SI, SL, CU, FS | inside | inside | inside | MLB's intervals | pass |
+| 6 hanger CH (printed) | 2.35 | 2.18 | 2.43 | 2.51 on twelve seeds | not judged |
+| 6 runs, HR, K %, BB %, whiff %, BABIP | inside | inside | inside | `fork.md` | pass |
+| 8 spin rate | 0.77 | 0.82 | 0.77 | 0.72 to 1.23 | pass |
+| 8b with the break held | 0.36 | 0.40 | 0.43 | 0.04 to 0.52 | pass |
+| 9 efficiency | 0.94 | 0.95 | 1.03 | -0.10 to 1.21 | pass |
+| 5 Mastery's worth, runs a z (3 samples) | 0.434, the head 0.446 (-3 %) | – | – | within 20 % | pass |
+| 5 direction, 7 types | +1.0 (CH) to +12.4 (FS) whiff points | – | – | above 0 | pass |
+
+**Thin lines for a judge:** the four-seam hanger (1.20 and 1.22 against 1.182), spin rate (0.77 twice against 0.72), the four-seam seam slope once (0.43 against 0.39), and 3a for the splitter (0.048 against 0.05 on one draw set). The slider's seam slope has room now.
+
+**If the ruling is the normal head's weights,** nothing needs re-running here: the reach check has passed and the build can start from `tools/lib/audit/r24a2/candidate2.patch`. If it is the zeroed head's, the splitter's line needs a new form or a wider band, because no allowed lever moves it.
+
+**Not run:** the build and its tests, the noise check, the judge, the ladders, a season's time. No old test was changed. Named movers (Spin's and efficiency's paired worth) weren't re-read at N; P2's are in 422.
+**Checks:** `git diff` in `js/` against the head is empty; the last full test run is 422's, on the same `js/`. DESIGN.md and ARCHITECTURE.md untouched.
+**To re-run:** `salted.sh` makes a copy take `SALT` and `ZERO`; `own.js` (3a), `gates.py` with `OWN=` and `ZERO=` (3a to 3c), `zero.js`; everything read is in `out/reach2.txt`.

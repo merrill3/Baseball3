@@ -54,7 +54,33 @@ def same(HJ, BJ, t, k):  # the same pitcher and type, a unit on both sides of a 
     return float(np.mean(d)), len(d)
 
 
-def judge(M, H, B, HJ, BJ, f=1.0):  # f: the noise check's factor, never on MLB's intervals
+def pairs(HJ, BJ, t):  # every pitcher of the type: (pitches, sum of ivb, sum of hb) on the head and the build, by seed + id
+    o = {}
+    for i, js in enumerate((HJ, BJ)):
+        for j in js:
+            for u in j['units']:
+                if u['t'] == t:
+                    o.setdefault(u['id'], np.zeros((2, 3)))[i] = (u['n'], u['n'] * u['ivb'], u['n'] * u['hb'])
+    return np.array([o[k] for k in sorted(o)])
+
+
+def thrown(HJ, BJ, t):  # fork2.md 3c: the mean over all pitches thrown, build less head, and its error (the same pitchers drawn on both sides)
+    a = pairs(HJ, BJ, t)
+    d = lambda x: x[1, 1:] / x[1, 0] - x[0, 1:] / x[0, 0]
+    rng = np.random.default_rng(20261222)
+    W = rng.multinomial(len(a), np.ones(len(a)) / len(a), D)
+    return d(a.sum(axis=0)), np.array([d(np.tensordot(w, a, 1)) for w in W]).std(axis=0)
+
+
+def zeroed(HJ, BJ, t):  # fork2.md 3b: the same pitcher and type on both sides, weighted by the head's pitches; its noise from the spread over pitchers
+    a = pairs(HJ, BJ, t)
+    a = a[(a[:, 0, 0] > 0) & (a[:, 1, 0] > 0)]
+    d, w = a[:, 1, 1:] / a[:, 1, :1] - a[:, 0, 1:] / a[:, 0, :1], a[:, 0, 0] / a[:, 0, 0].sum()
+    m = w @ d
+    return m, np.sqrt((w ** 2) @ (d - m) ** 2)
+
+
+def judge(M, H, B, HJ, BJ, f=1.0, own=None, Z=None):  # f: the noise check's factor, never on MLB's intervals
     out, ok, n = [], lambda x: 'pass' if x else 'MISS', len(BJ)
     inside = lambda name, b, h, lo, hi: out.append((name, f"{b['b']:+.2f} +- {b['se']:.2f} (head {h['b']:+.2f}) [{lo:+.2f}, {hi:+.2f}]", ok(lo <= b['b'] <= hi)))
     inside('1 ride', B['ride'], H['ride'], .75, 1.12)
@@ -69,7 +95,17 @@ def judge(M, H, B, HJ, BJ, f=1.0):  # f: the noise check's factor, never on MLB'
             r, se, (dm, c) = b['sd'] / h['sd'] - 1, math.hypot(b['se'], h['se']), same(HJ, BJ, t, k)
             s5, s2 = abs(r) <= .05 * f, abs(b['sd'] - h['sd']) <= 2 * f * se
             out.append((f'3 SD {t} {k}', f"{b['sd']:.2f} / {h['sd']:.2f} ({100*r:+.1f} %)" + (' [inside 2 SE]' if s2 and not s5 else ''), ok(s5 or s2)))
-            out.append((f'3 mean {t} {k}', f"{dm:+.3f} in over {c} [0.10] (all units {b['mean']-h['mean']:+.2f})", ok(abs(dm) <= .10)))
+            if own is None:  # fork.md's line; fork2.md replaces it by the three below
+                out.append((f'3 mean {t} {k}', f"{dm:+.3f} in over {c} [0.10] (all units {b['mean']-h['mean']:+.2f})", ok(abs(dm) <= .10)))
+        if own is not None:
+            v, e = thrown(HJ, BJ, t)
+            for i, k in enumerate(('ivb', 'hb')):
+                out.append((f'3a own shift {t} {k}', f"{own[t][i]:+.3f} in [0.05]", ok(abs(own[t][i]) <= .05)))
+                out.append((f'3c as played {t} {k}', f"{v[i]:+.3f} +- {e[i]:.3f} in [{max(.30, 2*e[i]):.2f}]", ok(abs(v[i]) <= max(.30, 2 * e[i]))))
+        if Z is not None:
+            v, e = zeroed(*Z, t)
+            for i, k in enumerate(('ivb', 'hb')):
+                out.append((f'3b zeroed draws {t} {k}', f"{v[i]:+.3f} in, noise {e[i]:.3f} [0.05]", ok(abs(v[i]) <= .05)))
         x = B['mix'][t] - H['mix'][t]
         out.append((f'3 mix {t}', f"{B['mix'][t]:.2f} % ({x:+.2f}) [0.5]", ok(abs(x) <= .5)))
     inside('4 seam FF', B['seam FF'], H['seam FF'], .39, .97)
@@ -92,9 +128,11 @@ def judge(M, H, B, HJ, BJ, f=1.0):  # f: the noise check's factor, never on MLB'
 if __name__ == '__main__':
     M, d, hn, bn, seeds = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5].split(',')
     HJ, BJ = [[json.load(open(f'{d}/{n}-{s}.json')) for s in seeds] for n in (hn, bn)]
+    own = json.load(open(os.environ['OWN'])) if 'OWN' in os.environ else None  # own.js's table: fork2.md 3a (turns on 3a and 3c)
+    Z = [[json.load(open(f'{d}/{n}-{s}.json')) for s in seeds] for n in os.environ['ZERO'].split(',')] if 'ZERO' in os.environ else None  # HEAD,BUILD played with no own draws: 3b
     with Pool(4) as pool:
         H, B = side(HJ, pool), side(BJ, pool)
-    J = judge(M, H, B, HJ, BJ, float(os.environ.get('FACTOR', '1')))
+    J = judge(M, H, B, HJ, BJ, float(os.environ.get('FACTOR', '1')), own, Z)
     for x in J:
         print(' | '.join(x))
     print(f"{bn}: missed " + ('; '.join(x[0] for x in J if x[2] == 'MISS') or 'none'))

@@ -7,6 +7,8 @@ module.exports = (B3) => {
   if (L.f !== undefined) T.TYPE.FF.usualSd = [0.3 * L.f, 0.8 * L.f];
   if (L.g !== undefined) T.TYPE.CH.usualSd = [0.5 * L.g, 0];
   T.moveClear();
+  if (process.env.SALT) B3.SALT = process.env.SALT; // read by residOf on the sandbox copies only (salted.sh)
+  if (process.env.ZERO) B3.ZERO = true;
   const G = globalThis.__r24a = { B3, mz: {} };
   const cr = B3.season.create;
   B3.season.create = function (Lg) { const S = cr.apply(this, arguments); G.L = Lg; G.S = S; return S; };
