@@ -37,3 +37,11 @@ As `fork.md` section 6, on salted seasons. 3a, 3b and 3c are left out of it, as 
 ## 6. The judge
 113-118 salted, build and head, once, no refit; CH's hanger row on 113-124; gate 5 on the six samples `r24a-113` to `r24a-118`. All of `fork.md` section
 4 with the lines above. **The fork is `fork.md` section 7's:** all pass -> ship on the branch; any miss -> try 1 used, `js/` back at the head, each miss explained.
+
+## 7. The architect's ruling on 3b, and one line more (`state.md` 425; written before the build and before any seed from 107 on)
+- **3b's weights are the normal head's pitches** (on the judge: the salted head's, 113-118), as 3a's: `fork.md` section 4 defines "head". No band moves. By it the
+  reach check of 424 passed (the splitter's ride -0.017 in; all 14 lines inside).
+- **Added, 3b's rest:** the zeroed-draws difference less the formula's part under the same weights (`zero.js`) is within **0.05 in** on every line too.
+- **No refit:** the build is `candidate2.patch` as it is.
+- For the rest of this packet, a wording with two readings: the one the committed definitions support, both printed; if they don't decide it, the
+  stricter one counts and is said.
