@@ -7389,3 +7389,80 @@ Spin's worth is kept or a little higher. Efficiency's falls by about 40 %, but t
 - **Go after edits, all accepted** (3.4g's edits): the bands become fixed numbers in `fork4.md` with a judge script tried beforehand, because neither tool applied 3.4g as written (one would have halved three bands). The reader found `spinRide` sound, the 87 % rightly worked out, and 125-148 unused.
 - **Its answer to "could an off build pass": yes, on efficiency.** The band's top is 1.21, MLB reads 0.21 [-0.10, 0.50], the build about 1.08. So a pass here does **not** mean efficiency matches MLB: it is about half as far off as today. A follow-up, not a gate change now: what is left of it goes to R2.4d or the R2.4 review (Claude's default).
 - **Dispatched** to the same session, report 434. **Movement, try 2 of 2: used once the judge plays.**
+
+## 434. R2.4a, try 2 judged: 103 of 104 season lines pass, the changeup's hanger misses; nothing ships, movement's second try is used (Dec 22, 2026; a cloud session on `claude/r24a-spin2`)
+**Result: missed, on one line.** The changeup's hanger reads **2.564** runs per 100 pitches against at most **2.51**, 0.054 over. Every other gate passes. The judge was played once, on 24 fresh seasons (125-148), and read once, with every band fixed and pushed beforehand (`fork4.md`). `js/` and the tests are the head's again (709832db). The build stays as `tools/lib/audit/r24a2/build2.patch`.
+
+**Scope defaults**
+1. **The miss is judged as written, though it is small and alone.** No season was added and no band looked at again.
+2. After the verdict I pooled the changeup's hanger with the fitting seasons, only to explain the miss.
+3. The ladders' one unnamed value counts as a pass, because the gate allows 1 % of the values compared and this is 1 of 1,172 (0.09 %).
+
+**The miss**
+| | Build | Head | Build less head, paired |
+|---|---|---|---|
+| **The judge, 125-148** | **2.564 ± 0.088** | 2.308 ± 0.072 (passes) | **+0.256 ± 0.083** |
+| Round 2 on 104-124 (CH was not fitted) | 2.375 ± 0.058 | 2.355 ± 0.090 | +0.020 ± 0.101 |
+| the same build on all 45 | 2.476 ± 0.055 | 2.330 ± 0.056 | +0.146 ± 0.066 |
+
+- **The build probably does make a hanging changeup cost a little more** (*measured*: +0.15 ± 0.07 over 45 seasons, about 2 standard errors). Try 1 read +0.38 ± 0.20 with nearly the same changeup.
+- **A correction to 431,** which called 428's miss luck: that was wrong, or at most half right. The fitting seasons read low for the build.
+- **The level sits on the limit.** At 2.48 with a limit of 2.51, sets of 24 drawn from the 45 seasons go over in 32 %, against 0.7 % for the head. So the estimated 87 % chance to pass was too high: it was built on seasons where this line read 0.1 lower.
+- **The limit is a guard on the head, not MLB's edge.** 2.51 is the head's 2.31 plus 0.20 (3.4c). MLB's interval ends at 2.359, and the head already sits near that.
+- **Why it rises is not known** (*not measured*). The changeup's changes are the seam part (2.28 in), Mastery's smaller inches (1.28) and its unseen quality (.025). The two levers tried in the plans, g and h, don't move a hang (429, 430).
+
+**Every gate** (all 104 lines with their bands: `out/judge2.txt`)
+| Gate | Build | Head | Band | |
+|---|---|---|---|---|
+| 1 ride | 1.058 | 1.736 | 0.75 to 1.12 | pass |
+| 8 spin rate | 1.035 | 0.824 | 0.72 to 1.23 | pass |
+| 8b the same, break held | 0.420 | 0.017 | 0.04 to 0.52 | pass |
+| 9 efficiency | 0.979 | 2.334 | -0.10 to 1.21 | pass |
+| 10 ride per SD of spin, in | 0.578 | 0.381 | 0.44 to 0.74 | pass |
+| 4 seam slope FF / SL | 0.455 / -0.952 | -0.042 / 0.024 | 0.39 to 0.97 / -1.13 to -0.55 | pass |
+| 2 spread FF / SI / FC | 4.92 / 3.62 / 6.13 | 5.85 / 3.48 / 4.34 | 4.00-5.58 / 2.98-4.31 / 4.62-7.05 | pass |
+| 2 spread SL / CU / CH / FS | 7.23 / 6.44 / 6.83 / 8.92 | 6.82 / 5.38 / 6.44 / 6.34 | 6.46-9.01 / 6.03-8.42 / 5.89-8.21 / 6.82-10.53 | pass |
+| 3 SD of break, 14 lines | largest CU ivb +6.1 % (band 11.7); FF +1.6 % at most (band 5.5) | – | by type | pass |
+| 3 pitch share, 7 types | largest -0.14 points (FF) | – | 0.5 | pass |
+| 3a own shift, 14 lines | largest FS ivb +0.101 (band 0.140); the rest at most 0.030 | – | by line | pass |
+| 3b own draws zeroed, 14 lines | largest FS ivb +0.115 (band 0.140); the rest at most 0.036 | – | by line | pass |
+| 3b's rest, 14 lines | at most 0.015 | – | 0.05 | pass |
+| 3c as played, 14 lines | largest CH ivb -0.214 | – | 0.30 (FS ivb 0.324) | pass |
+| 5 Mastery's worth, `r24a-125` to `-130` | 0.454 ± 0.025 (-9.6 %) | 0.503 ± 0.015 | within 20 % | pass |
+| 5 direction, 7 types | CH +0.9, SI +1.1, SL +4.9, FF +7.1, FC +8.4, CU +12.2, FS +12.5 | – | above 0 | pass |
+| 6 runs / HR / K % | 4.531 / 1.147 / 22.40 | 4.511 / 1.136 / 22.42 | 4.285-4.615 / 1.040-1.240 / 21.785-23.215 | pass |
+| 6 BB % / whiff % / BABIP, less the head | -0.022 / +0.021 / +0.0002 | – | 0.3025 / 0.985 / 0.0057 | pass |
+| 6 hanger all / FF / SI | 1.099 / 1.305 / 1.163 | 1.151 / 1.401 / 1.262 | 0.953-1.503 / 1.182-2.076 / 0.656-1.810 | pass |
+| 6 hanger SL / CU / FS | 0.342 / 1.249 / -0.237 | 0.339 / 1.188 / 0.276 | -0.345-1.012 / 0.099-1.950 / -2.198-1.605 | pass |
+| **6 hanger CH** | **2.564** | 2.308 | at most 2.51 | **miss** |
+| 6 ladders and drift check, seed 58 | 1 unnamed value of 1,172 (0.09 %) | – | at most 1 % | pass |
+| 7 all tests (331) / `gametest.js 1000 7` | pass / pass, b86fb88a | pass | – | pass |
+| 7 `seasontest.js` seeds 1-3 / `boot-check.js` | pass / pass | – | – | pass |
+| 7 a season's time, median of three | 56.1 s (+0.7 %) | 55.7 s | at most +5 % | pass |
+
+**The head itself is outside** ten of these lines: 1, 8b, 9, 10, both of 4, and the spread of FF, FC, CU and FS. The build brings all ten inside, now on fresh seasons. It loses one the head passes.
+
+**The ladder value that moved** (`out/drift2.txt`): `R2.3b vision.read.spread` p75, high-break whiffs less low-break, 8.10 to 6.20 points (MLB 4.84). Expected: ride is worth less, and it moves toward MLB. Verdicts that changed on one seed, pass to miss, all inside their noise bands: `L1.raw_power.maxev`, `R2.2d2 ev.la under 10`, `L1.raw_power.barrelCost.ev`, `L1.contact.zone_contact_x_bat_speed (links off)`, `R21f.hanger.FF`, `R21f.hanger.FC`, `P5.ev_D.sd_true`. Nine went from miss to pass.
+
+**Named movers** (paired worth, runs a team-game a z, six samples)
+| | Head | Build |
+|---|---|---|
+| Mastery | 0.503 ± 0.015 | 0.454 ± 0.025 |
+| Spin | 0.089 ± 0.016 | 0.089 ± 0.010 |
+| efficiency | 0.026 ± 0.011 | 0.030 ± 0.006 |
+
+**Read, not gated** (build, head): approach-angle slope 3.79, 8.41; sinker ride slope -0.62, -0.55; K % spread 5.33, 5.28; a starter's pitches 87.3, 87.4; hanger FC 1.213, 1.264; whiff % by type within 0.30 of the head's but FS +0.63; launch angle by type within 0.16°; gate 10 with the other SD 0.551, 0.364.
+
+**What the passes don't prove**
+- **Efficiency (9)** passes at 0.98 against MLB's 0.21: nearly five times MLB's worth. It is less than half the head's, not right.
+- **Gate 2's "no farther than the head"** could let a type pass outside its band. **It wasn't used:** all seven are inside their own bands.
+- **3a on the splitter's ride** passes at +0.10 in, inside a band of 0.14. A real shift of that size can't be ruled out.
+- The four-seamer's seam slope (0.455 against 0.39) and its ride slope (1.058 against 1.12) are inside but near an edge.
+
+**Changed tests:** as in 426 and 431, all in `build2.patch`, none on the branch.
+**The architect's predictions:** the 87 % chance to pass: missed on the one line with no lever. In 3.4e, "if a line keeps the chance under 80 %, it is CH's hanger": right about the line that failed the judge.
+
+**What comes next is the charter's third-try rule (5.11, R2),** the architect's to apply; both failures' misses, sizes and causes are here and in 428. What it needs first, suggested: **measure why a hanging changeup costs more in the build**, by switching the changeup's seam part, `mIn` and `play` back one at a time on spent seasons, on 24 or more a side (its paired error is about 0.08 on 24). By the same rule the limit can't be loosened.
+
+**Seeds spent:** 104-148. **Not verified:** the cause of the changeup's rise; the run ledger (ladders only, as `fork.md` asks).
+**Not touched:** DESIGN.md, ARCHITECTURE.md (nothing shipped), `docs/plan.md` (the architect's).

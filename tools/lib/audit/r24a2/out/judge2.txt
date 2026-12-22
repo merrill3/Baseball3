@@ -1,0 +1,141 @@
+1 ride | +1.058 | head +1.736 | [+0.750, +1.120] | pass
+8 spin rate | +1.035 | head +0.824 | [+0.720, +1.230] | pass
+8b spin rate, break held | +0.420 | head +0.017 | [+0.040, +0.520] | pass
+9 efficiency | +0.979 | head +2.334 | [-0.100, +1.210] | pass
+10 ride per SD of spin | +0.578 | head +0.381 | [+0.440, +0.740] | pass
+4 seam FF | +0.455 | head -0.042 | [+0.390, +0.970] | pass
+4 seam SL | -0.952 | head +0.024 | [-1.130, -0.550] | pass
+2 spread FF | +4.924 | head +5.850 | [+4.000, +5.581] | pass
+3 SD FF ivb | -1.047 | head +2.514 | [-5.500, +5.500] | pass
+3a FF ivb | +0.003 | head +0.000 | [-0.064, +0.064] | pass
+3b FF ivb | +0.004 | head +0.000 | [-0.064, +0.064] | pass
+3b rest FF ivb | -0.001 | head -0.000 | [-0.050, +0.050] | pass
+3c FF ivb | +0.090 | head +0.000 | [-0.300, +0.300] | pass
+3 SD FF hb | +1.593 | head +3.413 | [-5.500, +5.500] | pass
+3a FF hb | +0.002 | head +0.000 | [-0.050, +0.050] | pass
+3b FF hb | +0.002 | head +0.000 | [-0.050, +0.050] | pass
+3b rest FF hb | -0.003 | head -0.000 | [-0.050, +0.050] | pass
+3c FF hb | -0.002 | head -0.000 | [-0.300, +0.300] | pass
+3 mix FF | -0.141 | head -0.000 | [-0.500, +0.500] | pass
+2 spread SI | +3.622 | head +3.478 | [+2.978, +4.311] | pass
+3 SD SI ivb | -0.317 | head +3.714 | [-6.300, +6.300] | pass
+3a SI ivb | -0.002 | head -0.000 | [-0.050, +0.050] | pass
+3b SI ivb | +0.002 | head +0.000 | [-0.050, +0.050] | pass
+3b rest SI ivb | +0.002 | head +0.000 | [-0.050, +0.050] | pass
+3c SI ivb | -0.076 | head -0.000 | [-0.300, +0.300] | pass
+3 SD SI hb | +0.331 | head +2.259 | [-6.630, +6.630] | pass
+3a SI hb | +0.002 | head +0.000 | [-0.050, +0.050] | pass
+3b SI hb | -0.001 | head -0.000 | [-0.050, +0.050] | pass
+3b rest SI hb | -0.003 | head -0.000 | [-0.050, +0.050] | pass
+3c SI hb | +0.078 | head +0.000 | [-0.300, +0.300] | pass
+3 mix SI | +0.051 | head +0.000 | [-0.500, +0.500] | pass
+2 spread FC | +6.126 | head +4.340 | [+4.618, +7.048] | pass
+3 SD FC ivb | +0.743 | head +2.834 | [-8.610, +8.610] | pass
+3a FC ivb | +0.011 | head +0.000 | [-0.050, +0.050] | pass
+3b FC ivb | +0.005 | head +0.000 | [-0.050, +0.050] | pass
+3b rest FC ivb | -0.004 | head -0.000 | [-0.050, +0.050] | pass
+3c FC ivb | -0.013 | head -0.000 | [-0.300, +0.300] | pass
+3 SD FC hb | +0.494 | head +2.202 | [-8.940, +8.940] | pass
+3a FC hb | +0.014 | head +0.000 | [-0.050, +0.050] | pass
+3b FC hb | +0.010 | head +0.000 | [-0.050, +0.050] | pass
+3b rest FC hb | -0.002 | head -0.000 | [-0.050, +0.050] | pass
+3c FC hb | -0.015 | head -0.000 | [-0.300, +0.300] | pass
+3 mix FC | +0.111 | head +0.000 | [-0.500, +0.500] | pass
+2 spread SL | +7.227 | head +6.822 | [+6.455, +9.006] | pass
+3 SD SL ivb | -0.966 | head +3.035 | [-5.500, +5.500] | pass
+3a SL ivb | +0.007 | head +0.000 | [-0.050, +0.050] | pass
+3b SL ivb | +0.010 | head +0.000 | [-0.050, +0.050] | pass
+3b rest SL ivb | +0.004 | head +0.000 | [-0.050, +0.050] | pass
+3c SL ivb | -0.100 | head -0.000 | [-0.300, +0.300] | pass
+3 SD SL hb | -0.580 | head +2.544 | [-5.500, +5.500] | pass
+3a SL hb | +0.006 | head +0.000 | [-0.050, +0.050] | pass
+3b SL hb | +0.006 | head +0.000 | [-0.050, +0.050] | pass
+3b rest SL hb | +0.002 | head +0.000 | [-0.050, +0.050] | pass
+3c SL hb | -0.103 | head -0.000 | [-0.300, +0.300] | pass
+3 mix SL | -0.078 | head -0.000 | [-0.500, +0.500] | pass
+2 spread CU | +6.444 | head +5.384 | [+6.031, +8.415] | pass
+3 SD CU ivb | +6.144 | head +3.852 | [-11.690, +11.690] | pass
+3a CU ivb | +0.030 | head +0.000 | [-0.052, +0.052] | pass
+3b CU ivb | +0.036 | head +0.000 | [-0.052, +0.052] | pass
+3b rest CU ivb | +0.007 | head +0.000 | [-0.050, +0.050] | pass
+3c CU ivb | -0.018 | head -0.000 | [-0.300, +0.300] | pass
+3 SD CU hb | +3.303 | head +3.868 | [-10.370, +10.370] | pass
+3a CU hb | +0.021 | head +0.000 | [-0.050, +0.050] | pass
+3b CU hb | +0.020 | head +0.000 | [-0.050, +0.050] | pass
+3b rest CU hb | +0.001 | head +0.000 | [-0.050, +0.050] | pass
+3c CU hb | +0.058 | head +0.000 | [-0.300, +0.300] | pass
+3 mix CU | +0.092 | head +0.000 | [-0.500, +0.500] | pass
+2 spread CH | +6.827 | head +6.441 | [+5.887, +8.213] | pass
+3 SD CH ivb | -1.337 | head +3.766 | [-8.330, +8.330] | pass
+3a CH ivb | -0.017 | head -0.000 | [-0.057, +0.057] | pass
+3b CH ivb | -0.017 | head -0.000 | [-0.057, +0.057] | pass
+3b rest CH ivb | +0.003 | head +0.000 | [-0.050, +0.050] | pass
+3c CH ivb | -0.214 | head -0.000 | [-0.300, +0.300] | pass
+3 SD CH hb | -0.127 | head +2.251 | [-8.190, +8.190] | pass
+3a CH hb | +0.010 | head +0.000 | [-0.050, +0.050] | pass
+3b CH hb | +0.009 | head +0.000 | [-0.050, +0.050] | pass
+3b rest CH hb | -0.001 | head -0.000 | [-0.050, +0.050] | pass
+3c CH hb | +0.106 | head +0.000 | [-0.300, +0.300] | pass
+3 mix CH | -0.076 | head -0.000 | [-0.500, +0.500] | pass
+2 spread FS | +8.916 | head +6.336 | [+6.820, +10.533] | pass
+3 SD FS ivb | -2.540 | head +3.690 | [-14.060, +14.060] | pass
+3a FS ivb | +0.101 | head +0.000 | [-0.140, +0.140] | pass
+3b FS ivb | +0.115 | head +0.000 | [-0.140, +0.140] | pass
+3b rest FS ivb | +0.015 | head +0.000 | [-0.050, +0.050] | pass
+3c FS ivb | -0.133 | head -0.000 | [-0.324, +0.324] | pass
+3 SD FS hb | +2.105 | head +2.677 | [-13.540, +13.540] | pass
+3a FS hb | -0.024 | head -0.000 | [-0.050, +0.050] | pass
+3b FS hb | -0.024 | head -0.000 | [-0.050, +0.050] | pass
+3b rest FS hb | +0.000 | head +0.000 | [-0.050, +0.050] | pass
+3c FS hb | +0.008 | head +0.000 | [-0.300, +0.300] | pass
+3 mix FS | +0.041 | head +0.000 | [-0.500, +0.500] | pass
+6 hanger all | +1.099 | head +1.151 | [+0.953, +1.503] | pass
+6 hanger FF | +1.305 | head +1.401 | [+1.182, +2.076] | pass
+6 hanger SI | +1.163 | head +1.262 | [+0.656, +1.810] | pass
+6 hanger SL | +0.342 | head +0.339 | [-0.345, +1.012] | pass
+6 hanger CU | +1.249 | head +1.188 | [+0.099, +1.950] | pass
+6 hanger FS | -0.237 | head +0.276 | [-2.198, +1.605] | pass
+6 hanger CH | +2.564 | head +2.308 | [, +2.510] | MISS
+6 league.runs | +4.531 | head +4.511 | [+4.285, +4.615] | pass
+6 league.hr | +1.147 | head +1.136 | [+1.040, +1.240] | pass
+6 league.k_pct | +22.403 | head +22.415 | [+21.785, +23.215] | pass
+6 league.bb_pct | -0.022 | head -0.000 | [-0.302, +0.302] | pass
+6 whiff | +0.021 | head +0.000 | [-0.985, +0.985] | pass
+6 babip | +0.0002 | head +0.0000 | [-0.0057, +0.0057] | pass
+
+24 seasons, 104 lines. MISSED: 6 hanger CH
+the head outside the same band: 1 ride; 8b spin rate, break held; 9 efficiency; 10 ride per SD of spin; 4 seam FF; 4 seam SL; 2 spread FF; 2 spread FC; 2 spread CU; 2 spread FS
+read: gate 10 with the other SD 0.551 (head 0.364)
+whiff % by type, build less head: FF +0.02, SI -0.03, FC -0.06, SL -0.02, CU +0.30, CH -0.11, FS +0.63
+launch angle, build less head: FF +0.12, SI +0.06, FC +0.05, SL -0.15, CU -0.01, CH -0.02, FS -0.16
+VAA slope 3.79 (head 8.41), SI ride slope -0.62 (head -0.55), K % SD 5.33 (head 5.28), SP pitches 87.3 (head 87.4), hanger FC 1.213 (head 1.264)
+CH hanger by season, build / head: 2.82/2.20 2.14/2.11 3.56/2.92 2.67/2.31 3.38/2.77 2.66/2.04 2.80/2.28 2.68/2.42 2.28/2.15 2.57/1.98 2.58/2.28 3.11/2.60 2.47/2.71 2.15/1.67 2.47/2.13 2.09/1.92 2.81/2.58 2.67/2.77 1.93/1.76 2.83/2.56 2.19/2.34 1.67/2.84 2.41/2.28 2.59/1.79
+
+== gate 5: paired worth, runs a team-game a z, r24a-125 to -130 (spin and efficiency are read, not gated)
+mastery head  0.5025 +- 0.0147 0.568 0.466 0.514 0.489 0.502 0.477
+mastery build 0.4541 +- 0.0248 0.403 0.398 0.469 0.563 0.431 0.461
+  build against head -9.6 %
+spin head  0.0885 +- 0.0159 0.154 0.054 0.084 0.064 0.060 0.115
+spin build 0.0889 +- 0.0100 0.082 0.112 0.044 0.096 0.094 0.107
+  build against head +0.5 %
+eff head  0.0258 +- 0.0109 0.061 -0.020 0.020 0.038 0.022 0.034
+eff build 0.0301 +- 0.0055 0.013 0.034 0.014 0.044 0.042 0.034
+  build against head +16.8 %
+
+== gate 5: direction
+FF whiffs a swing 40: 22.14, 70: 29.29 (7.14, 6824 swings) | ivb -0.003 in apart | scatter equal: 7.16 pass
+SI whiffs a swing 40: 12.56, 70: 13.62 (1.06, 6886 swings) | ivb 0.002 in apart | scatter equal: 1.48 pass
+FC whiffs a swing 40: 17.11, 70: 25.55 (8.44, 6664 swings) | ivb 0.006 in apart | scatter equal: 8.72 pass
+SL whiffs a swing 40: 28.61, 70: 33.48 (4.87, 6966 swings) | ivb 0.007 in apart | scatter equal: 6.38 pass
+CU whiffs a swing 40: 18.12, 70: 30.32 (12.19, 6781 swings) | ivb -0.001 in apart | scatter equal: 13.50 pass
+CH whiffs a swing 40: 24.26, 70: 25.19 (0.93, 6918 swings) | ivb 0.017 in apart | scatter equal: 1.81 pass
+FS whiffs a swing 40: 28.05, 70: 40.53 (12.47, 6905 swings) | ivb 0.003 in apart | scatter equal: 14.16 pass
+direction: pass 
+
+== why: the changeup's hanger, build | head | build less head, paired by season (after the verdict)
+  judge 125-148: 2.564 +- 0.088 | 2.308 +- 0.072 | 0.256 +- 0.083
+  round 2, 104-124 (fitting seasons, CH not fitted): 2.375 +- 0.058 | 2.355 +- 0.090 | 0.020 +- 0.101
+  round 1, 104-124: 2.331 +- 0.099 | 2.355 +- 0.090 | -0.024 +- 0.113
+  try 1, 113-124: 2.634 +- 0.141 | 2.253 +- 0.128 | 0.381 +- 0.197
+  the same build on all 45 seasons: 2.476 +- 0.055 | 2.330 +- 0.056 | 0.146 +- 0.066
+  sets of 24 drawn from the 45: over 2.51 in 32 %; the head: 0.7 %

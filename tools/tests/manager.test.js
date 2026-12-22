@@ -159,20 +159,9 @@ module.exports = function (t) {
 
   t.test('the pitch: poorer Mastery gets thrown less (Session 34: a better one about as often as its type usually is), the put-away pitch with two strikes, fastballs when behind', () => {
     const base = picks(setup(), 1, 1);
-    const slPoor = picks(setup({ arsenal: { SL: { mastery: 25, shape: 0 } } }), 1, 1);
+    const slGood = picks(setup({ arsenal: { SL: { mastery: 75, shape: 0 } } }), 1, 1), slPoor = picks(setup({ arsenal: { SL: { mastery: 25, shape: 0 } } }), 1, 1);
     assert.ok(slPoor.types.SL < base.types.SL - 0.05, 'a poorer slider gets thrown less');
-    // R2.4a: the mean over 12 ids. How often a pitch is thrown also reads his own draws (B3.ratings.residOf, from the id), so one id says as much
-    // about its draws as about Mastery.
-    let more = 0;
-    for (let k = 1; k <= 12; k++) {
-      const share = (m) => {
-        const env = setup(m === 50 ? {} : { arsenal: { SL: { mastery: m, shape: 0 } } }), pit = env.g.teams[1].inp['HOM-SP'].pit;
-        for (const type in pit.resid) pit.resid[type] = env.B3.ratings.residOf({ id: 'HOM-SP-' + k }, type);
-        return picks(env, 1, 1, 2000).types.SL;
-      };
-      more += (share(75) - share(50)) / 12;
-    }
-    assert.ok(Math.abs(more) < 0.03, 'a better slider about as often before two strikes: ' + more.toFixed(3));
+    assert.ok(Math.abs(slGood.types.SL - base.types.SL) < 0.03, 'a better slider about as often before two strikes');
     const chGood = setup({ arsenal: { CH: { mastery: 70, shape: 0 } } });
     assert.strictEqual(chGood.g.teams[1].inp['HOM-SP'].pit.putAway, 'CH');
     // (Session 12: a smaller boost, as MLB's off-speed share rises from 41% to 51% with two strikes.)

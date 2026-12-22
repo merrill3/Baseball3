@@ -43,10 +43,7 @@ const rate = (rows, f) => rows.filter(f).length / rows.length;
 const inPlay = (rows) => rows.filter((x) => x.r.contact);
 const MID = { type: 'FF', x: 0, z: 2.55 };
 // R2.1c: a pitch's inches against its type's norm that play as the old grade g (B3.tune.moveOf's unit).
-// R2.4a: Mastery's inches on the ball are its steps' x mk about the league's mean (MOVE.mIn, mMid), so the rating's inches are worked back
-// from the ones wanted. The four-seamer takes none from Mastery (mk 0), so its inches come from his own draws, along its line (ownFor).
-const qFor = (type, g) => { const K = loadCore().tune.moveType(type); return K.mk ? ((g - 1) * K.unit - (1 - K.mk) * K.mid) / K.mk : 0; }; // (with resid {}: R2.1d's hooks read his own draws too)
-const ownFor = (type, g) => { const K = loadCore().tune.moveType(type), x = (g - 1) * K.unit - (1 - K.mk) * K.mid; return K.mk ? {} : { [type]: { v: x * K.dv / K.ev, h: x * K.dh / K.eh } }; };
+const qFor = (type, g) => (g - 1) * loadCore().tune.moveType(type).unit; // (with resid {}: R2.1d's hooks read his own draws too)
 
 module.exports = function (t) {
   t.test('pitch speed and movement by type; a left-hander mirrors the break', () => {
@@ -124,9 +121,9 @@ module.exports = function (t) {
     near(sd(late.map((x) => x.p.x)) / sd(fresh.map((x) => x.p.x)), Math.exp(F.command * d), 0.06, 'scatter growth');
     tired.g.teams[1].inp['HOM-SP'].pit.resid = {}; // R2.1d: his own draws now count in the hooks; off, to see the fade alone
     const sl = tired.B3.pitch.throw(tired.g, { type: 'SL', x: 0, z: 2.5 });
-    const K = tired.B3.tune.moveType('SL'), sl0 = 1 + (1 - K.mk) * K.mid / K.unit; // R2.4a: a Mastery-50 slider's move, fresh (its inches shrink toward the league's mean)
-    near(sl.move, sl0 - F.mastery * K.step * d / K.unit, 1e-9, 'the slider flattens (a lower move, Mastery\'s points at its type\'s step: Session 30, R2.1c)');
-    near(sl.move, sl0 - 0.0123 * 0.957 * d, 1e-9, 'a point of fade is still the old grade point');
+    const K = tired.B3.tune.moveType('SL');
+    near(sl.move, 1 - F.mastery * K.step * d / K.unit, 1e-9, 'the slider flattens (a lower move, Mastery\'s points at its type\'s step: Session 30, R2.1c)');
+    near(sl.move, 1 - 0.0123 * 0.957 * d, 1e-9, 'a point of fade is still the old grade point');
   });
 
   t.test('familiarity (Session 17): a hitter who has faced this pitcher already reads him, times him and squares him up a little better', () => {
@@ -287,17 +284,10 @@ module.exports = function (t) {
     // R2.2e: continuous, in SDs; +-THIRDS (1.29) is the old Lift / Ground-ball buckets' mean hitter.
     const lift = rows(1.29), level = rows(0), gb = rows(-1.29);
     const la = (r) => avg(inPlay(r).map((x) => x.r.contact.la)), pull = (r) => -avg(inPlay(r).map((x) => x.r.contact.sp));
-    // (R2.4a: the whiffs on 20,000 paired swings, each pitch from the same random numbers: the gap, about 0.2 points, is under the noise of
-    // 8,000 unpaired ones.)
-    const whiff = (swingPath) => {
-      const env = setup({ bats: 'R', bat: { swingPath } }), { B3, g } = env; let n = 0;
-      for (let i = 0; i < 20000; i++) { g.rng = B3.rng.create('lift ' + i); if (B3.pitch.resolve(g, B3.pitch.throw(g, MID), { swing: true, timing: 0 }).r === 'S') n++; }
-      return n / 20000;
-    };
-    const wl = whiff(1.29), wg = whiff(-1.29);
+    const whiff = (r) => rate(r, (x) => x.r.r === 'S');
     assert.ok(la(lift) > la(level) + 2.5 && la(gb) < la(level) - 2.5, 'launch angle: ' + [la(gb), la(level), la(lift)].map((x) => x.toFixed(1)).join(' / '));
     assert.ok(pull(lift) > pull(level) + 2.5 && pull(gb) < pull(level) - 2.5, 'pull: ' + [pull(gb), pull(level), pull(lift)].map((x) => x.toFixed(1)).join(' / '));
-    assert.ok(wl > wg, 'whiffs: ' + wg.toFixed(4) + ' against ' + wl.toFixed(4));
+    assert.ok(whiff(lift) > whiff(gb), 'whiffs: ' + whiff(gb).toFixed(3) + ' against ' + whiff(lift).toFixed(3));
   });
 
   t.test('Vision: reading pitches means fewer whiffs on breaking balls', () => {
@@ -331,11 +321,11 @@ module.exports = function (t) {
   t.test('pitch movement and shapes (grades until R2.1c): more break, more whiffs; a ground-ball shape, more ground balls', () => {
     const whiff = (grade) => rate(trial(setup({ pit: { resid: {}, q: { SL: qFor('SL', grade) } } }), { type: 'SL', x: 0.3, z: 2.3 }, 'cpu'), (x) => x.r.r === 'S');
     assert.ok(whiff(1.4) > whiff(0.7) + 0.04, 'a better slider misses more bats');
-    // R2.1c: the inches move the break along the slider's quality line, away from his four-seamer (R2.4a: Mastery's at the share mk).
+    // R2.1c: the inches move the break along the slider's quality line, away from his four-seamer.
     const thrown = (q) => { const env = setup({ pit: { resid: {}, q: { SL: q } } }); return env.B3.pitch.throw(env.g, { type: 'SL', x: 0, z: 2.5 }); };
     const K = loadCore().tune.moveType('SL'), p0 = thrown(0), p2 = thrown(2);
-    near(p2.vz - p0.vz, 2 * K.mk * K.dv, 1e-9, 'the inches move the break: up and down');
-    near(-(p2.hx - p0.hx), 2 * K.mk * K.dh, 1e-9, 'the inches move the break: across (a right-hander\'s arm side is minus x)');
+    near(p2.vz - p0.vz, 2 * K.dv, 1e-9, 'the inches move the break: up and down');
+    near(-(p2.hx - p0.hx), 2 * K.dh, 1e-9, 'the inches move the break: across (a right-hander\'s arm side is minus x)');
     const la = (shape) => avg(inPlay(trial(setup({ pit: { shapes: { FF: shape } } }), MID, 0)).map((x) => x.r.contact.la));
     assert.ok(la(4) < la(-4) - 3, 'a sinking shape lowers the launch angle');
   });
@@ -343,10 +333,10 @@ module.exports = function (t) {
   t.test('fastballs (Session 19): a better four-seamer or sinker is harder to put the bat on, a flat one easier', () => {
     const TY = loadCore().tune.TYPE;
     // The spread against the same pitch without the effect (the grade also widens it through the bite).
-    const sdAt = (type, grade, off, usual) => { // usual: his usual pitch's move (R2.4a), the average unless said
+    const sdAt = (type, grade, off) => {
       const env = setup({ pit: { resid: {}, q: { [type]: qFor(type, grade) } } });
-      if (off) { env.B3.tune.TYPE[type].moveSd = [0, 0]; if (env.B3.tune.TYPE[type].usualSd) env.B3.tune.TYPE[type].usualSd = [0, 0]; }
-      return env.B3.pitch.expect(env.g, Object.assign({ move: grade, usual: usual || 1, read: true }, MID, { type: type })).sd;
+      if (off) env.B3.tune.TYPE[type].moveSd = [0, 0];
+      return env.B3.pitch.expect(env.g, Object.assign({ move: grade, read: true }, MID, { type: type })).sd;
     };
     for (const type of ['FF', 'SI']) {
       const k = TY[type].moveSd;
@@ -355,11 +345,6 @@ module.exports = function (t) {
       near(sdAt(type, 0.7, false) / sdAt(type, 0.7, true), Math.pow(0.7, k[0]), 1e-9, type + ' below average');
       assert.ok(k[1] > k[0], type + ': an elite one stands out more than a flat one falls behind');
     }
-    // R2.4a: a four-seamer's usual ride works through its own, lower exponents; only the throw's part over it keeps moveSd.
-    const u = TY.FF.usualSd;
-    assert.ok(u[0] > 0 && u[1] > u[0] && u[1] < TY.FF.moveSd[1]);
-    near(sdAt('FF', 1.3, false, 1.3) / sdAt('FF', 1.3, true, 1.3), Math.pow(1.3, u[1]), 1e-9, 'a usual ride above average');
-    near(sdAt('FF', 0.7, false, 0.7) / sdAt('FF', 0.7, true, 0.7), Math.pow(0.7, u[0]), 1e-9, 'a usual ride below average');
     // Session 30: an off-speed pitch below an average grade is easier to put the bat on too; above average it keeps its own grade effects.
     for (const type of ['SL', 'CU', 'CH', 'FS']) {
       const k = TY[type].moveSd;
@@ -367,7 +352,7 @@ module.exports = function (t) {
       near(sdAt(type, 1.3, false), sdAt(type, 1.3, true), 1e-12, type + ' above average');
       near(sdAt(type, 0.7, false) / sdAt(type, 0.7, true), Math.pow(0.7, k[0]), 1e-9, type + ' below average');
     }
-    const whiff = (grade) => rate(trial(setup({ pit: { resid: ownFor('FF', grade), q: {} } }), MID, 'cpu'), (x) => x.r.r === 'S');
+    const whiff = (grade) => rate(trial(setup({ pit: { resid: {}, q: { FF: qFor('FF', grade) } } }), MID, 'cpu'), (x) => x.r.r === 'S');
     assert.ok(whiff(1.35) > whiff(0.7) + 0.04, 'a riding four-seamer misses more bats: ' + whiff(1.35).toFixed(3) + ' against ' + whiff(0.7).toFixed(3));
   });
 

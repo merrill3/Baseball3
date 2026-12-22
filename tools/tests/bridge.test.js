@@ -37,9 +37,6 @@ module.exports = function (t) {
     Object.assign(B3.tune.SWING, { depthMap: undefined, depthPull: undefined, depthLoss: undefined, depthDeep: undefined, depthLA: undefined, pathDepth: 0, lateLoss: 0.47, sprayLA: 2.25, pathPull: 5 / 1.29 });
     B3.tune.PITCH.devRead = undefined;
     for (const type in B3.tune.TYPE) B3.tune.TYPE[type].reach = 1;
-    // R2.4a set back too: no seam part, Mastery's inches its steps' in full (mIn), no unseen quality (play, with the seam's and the spin's
-    // links) and the four-seamer's usual ride through moveSd (usualSd).
-    Object.assign(B3.tune.MOVE, { seam: {}, mIn: {}, mMid: {}, play: {} }); B3.tune.TYPE.FF.usualSd = undefined; B3.tune.moveClear();
     // (Through JSON, as the fixture was saved: a missing contact's numbers read null.)
     const res = JSON.parse(JSON.stringify(bridge.run(B3, { norm: true, soft: 0.95, move: (B, type, L) => B.ratings.masteryQ(type, B.ratings.curve(L)) })));
     assert.strictEqual(res.pitches.length, fixture.pitches.length, 'the same pitches');
@@ -71,9 +68,7 @@ module.exports = function (t) {
     assert.ok(changed > base.pitches.length / 2, 'his own draws now change most pitches\' move (' + changed + ')');
     // The park's thin air takes break away, so the four-seamer at 5,280 ft plays below its norm and its move below 1.
     const thin = pitchAt({ id: 'THIN', elevation: 5280 }), mean = pitchAt(null);
-    // R2.4a: Mastery's inches shrink toward the league's mean (MOVE.mMid), so at Mastery 50 the four-seamer sits that far off its norm.
-    const K = T.moveType('FF'), q0 = (1 - K.mk) * K.mid;
-    assert.ok(Math.abs(q0) < 0.25 && Math.abs(mean.q - q0) < 1e-9 && Math.abs(mean.move - 1 - q0 / K.unit) < 1e-9, 'at the mean park, Spin and Mastery 50 and no own draws: the norm');
+    assert.ok(Math.abs(mean.q) < 1e-9 && mean.move === 1, 'at the mean park, Spin and Mastery 50 and no own draws: the norm');
     assert.ok(thin.q < -1 && thin.move < 0.95, 'thin air: q ' + thin.q + ', move ' + thin.move);
     assert.ok(Math.abs(thin.vz / mean.vz - T.airBreak(5280)) < 1e-6, 'the break scales by the air');
   });

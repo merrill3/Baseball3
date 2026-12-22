@@ -71,7 +71,7 @@ module.exports = function (t) {
   });
 
   t.test('his own draws are independent of each other (R2.1f: the id hash finished with fmix32)', () => {
-    const ks = ['v', 'h', 's', 'spd', 'e', 'm'], D = {}; ks.forEach((k) => { D[k] = []; });
+    const ks = ['v', 'h', 's', 'spd', 'e'], D = {}; ks.forEach((k) => { D[k] = []; });
     for (let i = 0; i < 3000; i++) { const r = B3.ratings.residOf({ id: 'p' + i }, 'SI'); ks.forEach((k) => D[k].push(r[k])); }
     const corr = (a, b) => { const n = a.length, ma = a.reduce((x, y) => x + y) / n, mb = b.reduce((x, y) => x + y) / n; let s = 0, sa = 0, sb = 0; for (let i = 0; i < n; i++) { s += (a[i] - ma) * (b[i] - mb); sa += (a[i] - ma) ** 2; sb += (b[i] - mb) ** 2; } return s / Math.sqrt(sa * sb); };
     for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++) assert.ok(Math.abs(corr(D[ks[i]], D[ks[j]])) < 0.08, ks[i] + ' ' + ks[j]);
