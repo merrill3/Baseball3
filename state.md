@@ -7114,3 +7114,10 @@ The 0.027 and 0.014 are from `zero.js`, which leaves out the few pitchers not in
 **Not run:** the build and its tests, the noise check, the judge, the ladders, a season's time. No old test was changed. Named movers (Spin's and efficiency's paired worth) weren't re-read at N; P2's are in 422.
 **Checks:** `git diff` in `js/` against the head is empty; the last full test run is 422's, on the same `js/`. DESIGN.md and ARCHITECTURE.md untouched.
 **To re-run:** `salted.sh` makes a copy take `SALT` and `ZERO`; `own.js` (3a), `gates.py` with `OWN=` and `ZERO=` (3a to 3c), `zero.js`; everything read is in `out/reach2.txt`.
+
+## 425. The ruling on gate 3b: the reach check has passed; the build goes to the judge (Dec 22, 2026; the architect, session 3)
+- **424 merged.** Point N misses one line, 3b (own draws zeroed), only when the splitter is weighted by the zeroed head's pitches (+0.084 in); by the normal head's it reads -0.017 and all 14 lines pass.
+- **Ruling: the normal head's pitches.** `fork.md` section 4, committed before any number, defines "head" as the unchanged engine on the same seeds; 3a uses the same weights. No band moves. **Said plainly: the ruling was made with both numbers known.** What supports it apart from the wording: the rest that a bug would show in is at most 0.021 in under either weighting.
+- **Made stricter in return:** at the judge, 3b also needs that rest (played less formula) within 0.05 in on every line, which doesn't depend on the weights.
+- So the reach check has passed on all three sets of draws. The build starts from `r24a2/candidate2.patch`, no refit. Report **426**. **From here a miss counts: movement, try 1 of 2.**
+- **Thin lines to watch:** the four-seam hanger, spin rate's low end, the four-seamer's seam slope, 3a for the splitter.

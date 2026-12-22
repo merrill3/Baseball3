@@ -480,3 +480,5 @@ Same session and branch as 3.4c's run (`claude/r24a-spin2`), report `state.md` *
 - **The salt:** `residOf` only, prefix = the seed; `season.js` with `SALT` = that seed on both sides, or its seam read takes the wrong draws. Gate 5's replays aren't salted.
 - `tune.js`'s comment on `mMid` is brought up to date.
 - **One last fitting round before the reach check, on 104-106 over the three sets of draws of 422** (as they are, and the two salted ones), to bring thin lines toward the middle: `seamPlay.SL` (reads -1.06, -1.12, -1.12 against -1.13; MLB -0.86), `spinPlay.FF` (0.86, 0.76, 0.78 against 0.72; 8b's ceiling 0.52 limits it) and `playC`. Nothing else moves. The reach check then passes only if the point passes on **all three** sets, FC's and CH's hanger rows printed as before.
+
+**The ruling on 3b (`state.md` 425):** "the head's pitches" = the normal head's, as `fork.md` defines head. At the judge 3b also needs the rest (`zero.js`: played less formula) within 0.05 in on every line. The build goes on from `r24a2/candidate2.patch`; report **426**.
