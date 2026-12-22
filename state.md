@@ -6884,3 +6884,16 @@ Spreads (SD) MLB / engine: ivb 2.26 / 2.41 in, VAA 0.46 / 0.4°, arm angle 11.37
 - **The blockers, all accepted:** (1) cutting `moveSd` also cut the hung fastball's cost (hanger FF 1.16 to 0.37, the row fails): the usual move and the throw's scatter now have separate exponents. (2) Mastery holds 80 % of the four-seamer's ride variance, so its unseen quality would read as ride: Mastery's inches get their own size, small on FF. (3) The spread budget left some axes short and could go negative: a new order with a refill on each axis, and the slider-only seam size.
 - **Fixes:** 6 to 10 accepted as proposed or close to it. **4 and 5 answered another way:** the reader offered to keep the seam part out of the hooks and the approach angle; instead a seam inch counts like any thrown inch (R2.1d's rule), and the FF and SL term is fitted with ivb and hb held on both sides, so it isn't counted twice. Notes 11 and 12 accepted.
 - **Dispatched:** Opus, medium effort, cloud, `claude/r24a-spin`; report 418. **Movement: try 1 of 2** (it counts only if the build goes to its judged seeds; the reach stop is no strike).
+
+## 419. Adjusting is a key part of the game: the engine step it needs (Dec 22, 2026; the architect, session 3; 418 is R2.4a's report)
+- **Owner's direction (Dec 22):** "I want adjusting, like in duets toys of spin lab and batting practice, to be a key part of the game. The engine needs to be able to facilitate that."
+- **Read with the decided rules** (`docs/gameplay/decisions.md`): the owner adjusts, the engine plays it out (watch and manage: no manual batting or pitching); big leaguers get trade-offs only, the farm trade-offs plus a growth focus.
+- **What the engine can take today (read from the code):** a hitter's Swing Path and Aggressiveness; a pitcher's Arm Slot, zone intent, pitch shape and pitch mix.
+- **What is locked:** a pitch's own spin efficiency, spin, break and (after R2.4a) seam part come only from the player's id (`ratings.js` `residOf`), so nothing can change them and nothing is saved. **There is no stance at all** (width, open or closed, hands, knee bend), and no bat choice.
+- **Added: R2.4e, the adjustable inputs** (Claude's default for its form and place; to be planned with the full routine):
+  - A saved adjustment for a player, and for each pitch, **added on top of** the player's natural draw: efficiency, spin axis and grip (the seam part) for pitches; stance and swing path for hitters.
+  - With no adjustment set, every game plays exactly as before (the same checksum): the first gate.
+  - Each adjustment moves the ball or the bat through the physics that exist, with its cost sized on MLB data where MLB has it (for example the same pitcher's year-to-year changes; hitters' stance data is to be checked for), and labelled as a design choice where it doesn't.
+  - No screen: the Lab's design stays with the Player Development sessions after R.
+  - **Order: m, a, b, then e, then c and d:** after the sweeper (all pitch types exist), before generation (which may give players their own stances) and the Overall.
+- **R2.4a is not changed.** Its form suits this: a natural draw that an adjustment can later be added to. Its session was asked to keep the draw and its use apart (structure only; no gate, number or scope changes).
