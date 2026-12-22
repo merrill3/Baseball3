@@ -6988,3 +6988,72 @@ Spreads (SD) MLB / engine: ivb 2.26 / 2.41 in, VAA 0.46 / 0.4°, arm angle 11.37
 - **Answered another way:** the changeup's second line (build less head at most +0.20) is printed, not gated: with a paired SD near 1.0 its error is about 0.29 on twelve seeds. The 2.51 line is kept as proposed. Spin's link goes on the pitch's spin rate (the reader's alternative), which also serves R2.4e.
 - **For later:** R2.4b must refit the slider's levers when the sweepers leave it.
 - **Dispatched:** Opus, medium, cloud, `claude/r24a-spin2`, report 422. **Movement: still try 1 of 2.**
+
+## 422. R2.4a, the re-run: the reach stop again, on one line; nothing ships and no strike (Dec 22, 2026; a cloud session on `claude/r24a-spin2`)
+**Result: a reach stop.** The build now passes **every gate the reach check reads except one line: gate 3's mean break "on the same pitchers"** (0.10 in). No lever in this packet can move that line, and a build that shifted nothing would often miss it too. So `js/` is unchanged, the noise check and the judge (113-124) were never run, and **movement stays at 0 of 2 tries**. I judged the line as written.
+
+**Scope defaults first** (Claude's defaults; the rule is `tools/lib/audit/r24a2/fork.md`, committed before any number)
+1. **How I wrote gate 3's mean line decides the outcome, so check this one first.** 3.4b says "the same pitchers on both sides (units in both leagues on a seed)". A unit in these packets is 250+ pitches and 80+ swings, so `fork.md` asks for that on both sides. The 0.07 in the 0.10 band was set from (418) was read another way: **any** pitcher who threw the type, with no minimum. Read that way, the nearest point has **no miss at all** on 104-106. I saw this only after the numbers, so I didn't switch.
+2. **I stopped after two of the four fitting rounds.** The last misses are on SL, CU, CH and FS, whose levers the packet fixes; more rounds would have re-rolled the games until a line fell inside. Option not taken: rounds 3 and 4.
+3. **After the stop I read four things as diagnostics only:** the mean line four ways, the same point on two other sets of own draws, the manager's read, and the old tests on a copy. None used a noise or judge seed.
+
+**The gates at the nearest point (P2), seeds 104-106** (*measured*; a fitted read, not a judged one)
+| Gate | Head | P2 | Band | |
+|---|---|---|---|---|
+| 1 four-seam ride, whiff points an inch | 1.83 | 0.89 | 0.75 to 1.12 | pass |
+| 2 whiff spread FF / SI | 6.23 / 3.43 | 4.82 / 3.76 | MLB 4.79 / 3.64 | pass |
+| 2 FC / SL | 4.01 / 6.77 | 5.96 / 7.16 | MLB 5.83 / 7.73 | pass |
+| 2 CU / CH / FS | 5.99 / 6.38 / 5.83 | 6.96 / 6.93 / 9.09 | MLB 7.22 / 7.05 / 8.68 | pass |
+| 3 break's SD, 14 lines | – | -9.0 to +6.2 % | 5 %, or 2 SE (used for CU ivb +6.2, CH hb -9.0, FS hb -5.0) | pass |
+| **3 break's mean, same pitchers, 14 lines** | – | **SL ivb +0.13, CU hb +0.21, CH ivb +0.17, FS ivb +0.11 in;** the other ten within 0.10 | 0.10 in | **miss, by 0.01 to 0.11** |
+| 3 pitch mix | – | within 0.30 points | 0.5 | pass |
+| 4 seam slope FF / SL | none | +0.60 / -1.06 | 0.39 to 0.97 / -1.13 to -0.55 | pass |
+| 5 Mastery's worth, runs a z (3 of 6 samples) | 0.446 | 0.495 (+11 %) | within 20 % | pass |
+| 5 direction, Mastery 70 over 40, equal movement | – | FF +7.2, SI +0.9, FC +8.2, SL +5.3, CU +12.2, CH +1.2, FS +12.5 whiff points | above 0 | pass |
+| 6 runs / HR / K % | 4.507 / 1.147 / 22.42 | 4.516 / 1.132 / 22.43 | 4.3–4.6 / 1.049–1.231 / 21.85–23.15 | pass |
+| 6 BB % / whiff % / BABIP less the head | – | +0.005 / 0.000 / +0.0006 | 0.389 / 1.266 / 0.0074 (three seeds) | pass |
+| 6 hanger all / FF / SI | 1.12 / 1.31 / 1.22 | 1.07 / 1.35 / 1.29 | MLB's intervals | pass |
+| 6 hanger SL / CU / FS | 0.22 / 1.29 / 0.50 | 0.27 / 0.87 / 0.04 | MLB's intervals | pass |
+| 6 hanger CH / FC (printed) | 2.32 / 1.58 | 2.21 / 1.22 | CH: 2.51 on twelve seeds | not judged |
+| 8 spin rate, whiff points an SD | 0.79 | 0.86 | 0.72 to 1.23 | pass |
+| 8b with the break held | 0.03 | 0.45 | 0.04 to 0.52 | pass |
+| 9 efficiency, whiff points an SD | 2.56 | 0.97 | -0.10 to 1.21 | pass |
+| 6 ladders; 7 tests and a season's time; the noise check | – | – | – | not run (no build) |
+
+**The levers.** All three points use `mIn.FF` 0, `play.FF` .07 and g 1 (the changeup's lever wasn't needed).
+| Point | f | `spinPlay.FF` | `seamPlay.FF` | Missed |
+|---|---|---|---|---|
+| P0, the start | .10 | .030 | .020 | seam FF 0.98; spin rate 1.40; with the break held 1.03; means FC, SL, CU, CH |
+| P1, round 1 | .15 | .016 | .014 | means FC, SL, CU, CH (two) only |
+| **P2, round 2** | .15 | .016 | .018 | means SL, CU, CH, FS only |
+
+**What missed, by how much and why** (`out/means.txt`)
+- **It isn't this packet's levers.** *Measured:* three misses come back in all three points (SL ivb +0.11 / +0.14 / +0.13, CU hb +0.29 / +0.31 / +0.21, CH ivb +0.15 / +0.15 / +0.17).
+- **Part is luck.** *Measured:* one pitcher's break moves by up to 2.6 in (SD) because the draws are shared out anew, so the mean over 163 curves or 225 changeups has a standard error of 0.12 to 0.17 in on three seeds. The band is 0.10.
+- **Part is real, for this group only.** *Measured* on three different sets of own draws: the changeup's ivb +0.17, +0.38, +0.28 and hb -0.09, -0.21, -0.27; the curve's hb +0.21, +0.30, +0.17. Pitchers who throw 250 changeups have better Mastery than the league's average, and its inches are smaller in the build, so their changeups move a little less. **What the league throws hardly moves:** over every changeup thrown, +0.02, +0.15, +0.07 in up and -0.03, -0.09, -0.10 across.
+- **New, and wider than this packet: fresh seeds don't bring fresh own draws.** *Measured:* every league numbers its players `p1`, `p2` and so on, and own draws come from that id alone, so `p17`'s slider has the same hidden draws in every league. The 1,031 four-seam units on 104-106 are only 550 ids. So six seeds average these draws out less than they seem to, any noise check misses part of it, and every new franchise starts with the same hidden draws by id. Which older verdicts this touches wasn't checked.
+
+**Does the rest hold on other draws?** *Measured,* P2 on two other sets of own draws, same seeds, no refit: **every other season line passes both times** (ride 0.99 and 0.89; spin rate 0.76 and 0.78; with the break held 0.35 and 0.43; efficiency 0.86 and 1.00). Thin margins: the slider's seam slope -1.12 twice against a limit of -1.13, the four-seam hanger 1.197 once against 1.182, and spin rate near its low end.
+
+**What would reach** (for the architect; no band was changed here)
+1. **Say which "same pitchers" gate 3 means.** Any pitcher of the type (418's read): P2 has 0 misses of 14 on 104-106, but 2 of 14 on each of the other two draw sets, so 0.10 is tight there too.
+2. **Give the line a noise clause** as the SD line has (0.10 in or 2 standard errors). On the unit reading that still fails the changeup and curve on some draws, because part of their shift is real.
+3. **Not recommended: re-centring `mMid` on the pitchers who throw the type.** It would fix this group and push what the league throws off by about as much (*hypothesis*, from the split above).
+4. My pick: 1 and 2 together, a third reader's look, then the noise check and the judge on P2 as it stands. Its patch is ready: `tools/lib/audit/r24a2/candidate.patch`. **P2 was fitted on 104-106, so this is not proof it passes a judge.**
+
+**Named movers, P2 against the head** (*measured*, 104-106)
+- **Spin's paired worth is kept:** 0.095 runs a z, from 0.095 (standard error about 0.014 each). The first run's point E had 0.042.
+- **Efficiency's nearly goes:** 0.017 from 0.081 (about 0.019 each). In whiffs an SD it reads 0.97 from 2.56 (MLB 0.21).
+- **Mastery's:** 0.495 from 0.446.
+- VAA slope 3.1 from 9.1 (MLB 5.2 [4.5, 5.8]): too weak now, as at E. Sinker's ride slope -0.59 from -0.62, untouched.
+- Launch angle: SI -0.07, FC +0.54 degrees; FS -0.80, not named beforehand. K % spread 5.42 from 5.54. Starters' pitches 87.0 from 87.2.
+- **Outliers** (beyond 2.5 SD): still fewer than MLB's for the sinker (1.5 / 1.6 % against 2.5 / 2.6), the cutter's ivb (0.9 against 2.5) and the changeup's side (0.3 against 1.6).
+
+**Tests: none changed, because nothing shipped.** On a copy with P2, 9 existing tests fail: bridge 2, pitch 4, pitchcard 1, ratings 1, manager 1. A build would still have to work through them.
+- **The manager's test** over the 12 ids: a Mastery-75 slider is thrown +0.010 more often on P2 and +0.008 on the head. Both are inside 0.03, so by 3.4c the test would become that mean and the mix stays as it is.
+
+**The architect's prediction** (on the fitting seeds only): 1, 4, 5, 8 and 9 pass: **right**. 3 passes: **wrong**. Gate 2 on the four-seamer as the risk: **wrong**, 4.82 against MLB's 4.79. The changeup's hanger next: **not seen**, 2.21.
+
+**Not verified:** anything on 107-124; the noise factor (the second reader's 1.30 stands unchecked); the ladders, the ledger and a season's time with the build; Mastery's worth on six samples; how the pitchers' Overall and salaries move.
+**Checks on the branch:** `git diff` in `js/` empty; `test.js` run file by file, all pass; `gametest.js 1000 7` passes, checksum 709832db; `boot-check.js` passes. `seasontest.js` wasn't run (no `js/` change). DESIGN.md, ARCHITECTURE.md and `docs/plan.md` untouched, so the Docs version stays.
+**To re-run:** `tools/lib/audit/r24a2/`: `season.js`, `worth.js`, `direction.js`, `manager.js`; reads `gates.py`, `means.py`, `shift.js`; levers and every line in `out/reach.txt`.
