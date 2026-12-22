@@ -1,0 +1,204 @@
+R2.4a, the re-run: gate 3's mean line taken apart (after the reach check; seeds 104-106; the draws' sets are diagnostic copies, SALT).
+
+== means.py: four readings, the draws as they are and two other sets
+sets: head:P2 heads1:P2s1 heads2:P2s2 | in each cell, a set a number; (SE) the first set's standard error over pitchers
+  FF ivb: both -0.02 +0.02 -0.20 (0.07) | any +0.06 +0.10 -0.14 (0.06) | units +0.06 +0.04 -0.14 (0.11) | thrown +0.02 +0.04 -0.09
+  FF hb: both -0.04 -0.05 -0.02 (0.04) | any +0.00 +0.04 +0.06 (0.03) | units +0.04 -0.03 +0.02 (0.14) | thrown -0.02 -0.11 -0.04
+  SI ivb: both +0.00 +0.00 -0.02 (0.06) | any +0.01 +0.04 +0.04 (0.05) | units +0.10 +0.03 -0.07 (0.20) | thrown +0.01 +0.07 -0.02
+  SI hb: both +0.01 -0.02 +0.01 (0.04) | any +0.02 -0.04 -0.03 (0.03) | units +0.03 +0.06 +0.03 (0.12) | thrown +0.04 -0.02 +0.00
+  FC ivb: both +0.00 -0.02 +0.01 (0.03) | any -0.01 +0.00 -0.01 (0.03) | units -0.06 +0.06 -0.10 (0.22) | thrown -0.12 -0.04 -0.04
+  FC hb: both -0.07 -0.03 -0.00 (0.10) | any -0.07 -0.01 -0.06 (0.07) | units -0.15 -0.10 -0.05 (0.17) | thrown -0.21 -0.02 -0.08
+  SL ivb: both +0.13 +0.05 -0.01 (0.09) | any +0.03 +0.03 -0.08 (0.07) | units +0.12 +0.09 -0.20 (0.15) | thrown -0.00 +0.02 -0.09
+  SL hb: both +0.04 +0.04 +0.02 (0.04) | any -0.01 +0.02 -0.04 (0.03) | units -0.07 -0.05 -0.05 (0.12) | thrown -0.03 -0.03 -0.06
+  CU ivb: both +0.10 -0.06 +0.13 (0.15) | any +0.04 -0.08 +0.04 (0.07) | units +0.21 -0.27 -0.19 (0.37) | thrown +0.11 -0.12 +0.01
+  CU hb: both +0.21 +0.30 +0.17 (0.12) | any +0.04 +0.06 -0.02 (0.07) | units +0.37 +0.38 +0.10 (0.36) | thrown +0.25 +0.18 +0.00
+  CH ivb: both +0.17 +0.38 +0.28 (0.17) | any +0.07 +0.22 +0.08 (0.09) | units +0.03 +0.02 +0.05 (0.27) | thrown +0.02 +0.15 +0.07
+  CH hb: both -0.09 -0.21 -0.27 (0.09) | any -0.04 -0.10 -0.08 (0.05) | units -0.00 -0.08 -0.10 (0.17) | thrown -0.03 -0.09 -0.10
+  FS ivb: both +0.11 +0.11 -0.16 (0.23) | any -0.04 +0.04 -0.17 (0.19) | units -0.06 -0.01 -0.50 (0.44) | thrown -0.16 -0.13 -0.29
+  FS hb: both -0.02 -0.05 +0.03 (0.06) | any -0.01 -0.01 +0.03 (0.05) | units -0.13 -0.14 -0.16 (0.31) | thrown -0.05 +0.02 -0.17
+lines of 14 past 0.10 in: both 4 4 6 | any 0 2 2 | units 6 4 5 | thrown 5 5 3
+
+== shift.js: Mastery's part and the draws' part
+seeds 104,105,106, units on both sides (3 pitchers not found in their league's start): played | Mastery's part, systematic | the draws' part | its SD from luck alone for this many pitchers (each id counted once) | r, formula to played | distinct ids of units
+  FF ivb: -0.024 | -0.119 | 0.099 | 0.067 | 0.995 | 550 of 1031
+  FF hb : -0.030 | -0.059 | 0.028 | 0.039 | 0.989 | 550 of 1031
+  SI ivb: 0.003 | 0.051 | -0.050 | 0.081 | 0.990 | 368 of 512
+  SI hb : 0.014 | -0.054 | 0.068 | 0.047 | 0.967 | 368 of 512
+  FC ivb: 0.001 | 0.041 | -0.038 | 0.030 | 0.929 | 194 of 264
+  FC hb : -0.072 | 0.054 | -0.123 | 0.112 | 0.989 | 194 of 264
+  SL ivb: 0.126 | 0.133 | -0.018 | 0.126 | 0.995 | 432 of 701
+  SL hb : 0.036 | 0.113 | -0.081 | 0.052 | 0.987 | 432 of 701
+  CU ivb: 0.097 | 0.152 | -0.065 | 0.168 | 0.989 | 141 of 163
+  CU hb : 0.211 | 0.107 | 0.087 | 0.141 | 0.984 | 141 of 163
+  CH ivb: 0.167 | 0.442 | -0.269 | 0.171 | 0.992 | 185 of 225
+  CH hb : -0.093 | -0.261 | 0.168 | 0.096 | 0.984 | 185 of 225
+  FS ivb: 0.111 | 0.230 | -0.159 | 0.192 | 0.988 | 109 of 117
+  FS hb : -0.023 | -0.055 | 0.033 | 0.044 | 0.948 | 109 of 117
+seeds 104,105,106, units on both sides (2 pitchers not found in their league's start): played | Mastery's part, systematic | the draws' part | its SD from luck alone for this many pitchers (each id counted once) | r, formula to played | distinct ids of units
+  FF ivb: 0.017 | -0.121 | 0.141 | 0.067 | 0.995 | 543 of 1053
+  FF hb : -0.051 | -0.060 | 0.014 | 0.039 | 0.987 | 543 of 1053
+  SI ivb: 0.004 | 0.050 | -0.052 | 0.079 | 0.989 | 389 of 533
+  SI hb : -0.023 | -0.053 | 0.038 | 0.046 | 0.968 | 389 of 533
+  FC ivb: -0.021 | 0.046 | -0.035 | 0.030 | 0.931 | 201 of 265
+  FC hb : -0.030 | 0.061 | -0.088 | 0.110 | 0.989 | 201 of 265
+  SL ivb: 0.051 | 0.131 | -0.071 | 0.126 | 0.995 | 429 of 698
+  SL hb : 0.039 | 0.111 | -0.067 | 0.052 | 0.988 | 429 of 698
+  CU ivb: -0.058 | 0.159 | -0.225 | 0.168 | 0.991 | 142 of 173
+  CU hb : 0.302 | 0.113 | 0.209 | 0.141 | 0.988 | 142 of 173
+  CH ivb: 0.376 | 0.474 | -0.098 | 0.170 | 0.992 | 193 of 241
+  CH hb : -0.207 | -0.280 | 0.094 | 0.096 | 0.988 | 193 of 241
+  FS ivb: 0.111 | 0.203 | -0.060 | 0.189 | 0.986 | 110 of 117
+  FS hb : -0.047 | -0.049 | -0.026 | 0.044 | 0.914 | 110 of 117
+seeds 104,105,106, units on both sides (7 pitchers not found in their league's start): played | Mastery's part, systematic | the draws' part | its SD from luck alone for this many pitchers (each id counted once) | r, formula to played | distinct ids of units
+  FF ivb: -0.207 | -0.157 | -0.052 | 0.067 | 0.994 | 544 of 1032
+  FF hb : -0.017 | -0.078 | 0.066 | 0.039 | 0.987 | 544 of 1032
+  SI ivb: -0.016 | 0.052 | -0.067 | 0.081 | 0.991 | 370 of 521
+  SI hb : 0.006 | -0.056 | 0.070 | 0.047 | 0.975 | 370 of 521
+  FC ivb: 0.006 | 0.044 | -0.043 | 0.030 | 0.941 | 197 of 270
+  FC hb : -0.004 | 0.058 | -0.073 | 0.111 | 0.989 | 197 of 270
+  SL ivb: 0.008 | 0.149 | -0.158 | 0.126 | 0.995 | 429 of 699
+  SL hb : 0.031 | 0.127 | -0.097 | 0.051 | 0.988 | 429 of 699
+  CU ivb: 0.133 | 0.167 | -0.027 | 0.160 | 0.990 | 156 of 182
+  CU hb : 0.168 | 0.118 | 0.042 | 0.134 | 0.987 | 156 of 182
+  CH ivb: 0.276 | 0.449 | -0.178 | 0.166 | 0.993 | 200 of 249
+  CH hb : -0.265 | -0.265 | -0.003 | 0.093 | 0.986 | 200 of 249
+  FS ivb: -0.155 | 0.234 | -0.382 | 0.197 | 0.980 | 100 of 105
+  FS hb : 0.030 | -0.056 | 0.075 | 0.046 | 0.893 | 100 of 105
+
+== P2 on the two other sets of own draws, 200 bootstrap draws
+-- set 1
+1 ride | +0.99 +- 0.07 (head +1.80) [+0.75, +1.12] | pass
+2 spread FF | 4.83 (head 6.24, MLB 4.79) band 4.07-5.51 | pass
+2 spread SI | 3.73 (head 3.42, MLB 3.64) band 2.98-4.31 | pass
+2 spread FC | 5.65 (head 4.26, MLB 5.83) band 4.61-7.06 | pass
+2 spread SL | 6.92 (head 6.59, MLB 7.73) band 6.57-8.89 | pass
+2 spread CU | 6.96 (head 5.97, MLB 7.22) band 6.14-8.31 | pass
+2 spread CH | 7.23 (head 7.07, MLB 7.05) band 5.99-8.11 | pass
+2 spread FS | 8.72 (head 6.35, MLB 8.68) band 6.89-10.46 | pass
+3 SD FF ivb | 2.51 / 2.52 (-0.4 %) | pass
+3 mean FF ivb | +0.015 in over 1055 [0.10] (all units +0.04) | pass
+3 SD FF hb | 3.44 / 3.30 (+4.2 %) | pass
+3 mean FF hb | -0.053 in over 1055 [0.10] (all units -0.03) | pass
+3 mix FF | 32.40 % (+0.25) [0.5] | pass
+3 SD SI ivb | 3.65 / 3.57 (+2.4 %) | pass
+3 mean SI ivb | +0.004 in over 533 [0.10] (all units +0.03) | pass
+3 SD SI hb | 2.11 / 2.13 (-0.7 %) | pass
+3 mean SI hb | -0.023 in over 533 [0.10] (all units +0.06) | pass
+3 mix SI | 16.14 % (-0.29) [0.5] | pass
+3 SD FC ivb | 2.80 / 2.71 (+3.6 %) | pass
+3 mean FC ivb | -0.021 in over 265 [0.10] (all units +0.06) | pass
+3 SD FC hb | 2.07 / 2.19 (-5.3 %) [inside 2 SE] | pass
+3 mean FC hb | -0.030 in over 265 [0.10] (all units -0.10) | pass
+3 mix FC | 8.81 % (+0.06) [0.5] | pass
+3 SD SL ivb | 3.00 / 3.07 (-2.4 %) | pass
+3 mean SL ivb | +0.051 in over 698 [0.10] (all units +0.09) | pass
+3 SD SL hb | 2.52 / 2.59 (-2.6 %) | pass
+3 mean SL hb | +0.039 in over 698 [0.10] (all units -0.05) | pass
+3 mix SL | 22.10 % (-0.00) [0.5] | pass
+3 SD CU ivb | 3.87 / 4.02 (-3.5 %) | pass
+3 mean CU ivb | -0.058 in over 173 [0.10] (all units -0.27) | pass
+3 SD CU hb | 3.84 / 3.51 (+9.2 %) [inside 2 SE] | pass
+3 mean CU hb | +0.302 in over 173 [0.10] (all units +0.38) | MISS
+3 mix CU | 7.55 % (+0.05) [0.5] | pass
+3 SD CH ivb | 3.48 / 3.68 (-5.2 %) [inside 2 SE] | pass
+3 mean CH ivb | +0.376 in over 241 [0.10] (all units +0.02) | MISS
+3 SD CH hb | 2.37 / 2.36 (+0.5 %) | pass
+3 mean CH hb | -0.207 in over 241 [0.10] (all units -0.08) | MISS
+3 mix CH | 9.46 % (-0.20) [0.5] | pass
+3 SD FS ivb | 3.59 / 3.76 (-4.5 %) | pass
+3 mean FS ivb | +0.111 in over 117 [0.10] (all units -0.01) | MISS
+3 SD FS hb | 2.82 / 2.79 (+0.8 %) | pass
+3 mean FS hb | -0.047 in over 117 [0.10] (all units -0.14) | pass
+3 mix FS | 3.55 % (+0.14) [0.5] | pass
+4 seam FF | +0.77 +- 0.15 (head +0.05) [+0.39, +0.97] | pass
+4 seam SL | -1.12 +- 0.08 (head -0.02) [-1.13, -0.55] | pass
+6 hanger all | 1.068 (head 1.064) [0.953, 1.503] | pass
+6 hanger FF | 1.197 (head 1.450) [1.182, 2.076] | pass
+6 hanger SI | 1.287 (head 1.269) [0.656, 1.81] | pass
+6 hanger SL | 0.295 (head 0.216) [-0.345, 1.012] | pass
+6 hanger CU | 1.120 (head 1.135) [0.099, 1.95] | pass
+6 hanger FS | 0.043 (head 0.166) [-2.198, 1.605] | pass
+6 hanger CH | 2.411 (head 2.307) | printed
+6 hanger FC | 1.255 (head 0.446) | printed
+6 league.runs | 4.532 (head 4.491) [4.300, 4.600] | pass
+6 league.hr | 1.126 (head 1.120) [1.049, 1.231] | pass
+6 league.k_pct | 22.367 (head 22.187) [21.850, 23.150] | pass
+6 league.bb_pct | 8.6449 (less the head +0.0281) [0.3889] | pass
+6 whiff | 24.6292 (less the head +0.1246) [1.2661] | pass
+6 babip | 0.2972 (less the head +0.0006) [0.0074] | pass
+8 spin rate | +0.76 +- 0.12 (head +0.57) [+0.72, +1.23] | pass
+8b spin rate, break held | +0.35 +- 0.11 (head -0.05) [+0.04, +0.52] | pass
+9 efficiency | +0.86 +- 0.13 (head +2.33) [-0.10, +1.21] | pass
+P2s1: missed 3 mean CU hb; 3 mean CH ivb; 3 mean CH hb; 3 mean FS ivb
+whiff % by type (less the head): FF 21.80 (+0.14), SI 13.05 (-0.11), FC 22.13 (-0.23), SL 32.60 (+0.42), CU 32.93 (+0.15), CH 31.33 (-0.20), FS 33.91 (+0.29)
+CH hanger by seed, build / head: 104 2.27/2.28, 105 2.20/2.42, 106 2.76/2.22
+-- set 2
+1 ride | +0.89 +- 0.07 (head +1.79) [+0.75, +1.12] | pass
+2 spread FF | 4.86 (head 6.16, MLB 4.79) band 4.07-5.51 | pass
+2 spread SI | 3.59 (head 3.35, MLB 3.64) band 2.99-4.30 | pass
+2 spread FC | 5.69 (head 4.00, MLB 5.83) band 4.63-7.04 | pass
+2 spread SL | 6.87 (head 6.93, MLB 7.73) band 6.57-8.89 | pass
+2 spread CU | 6.85 (head 5.64, MLB 7.22) band 6.14-8.31 | pass
+2 spread CH | 6.80 (head 6.57, MLB 7.05) band 5.99-8.11 | pass
+2 spread FS | 9.76 (head 6.50, MLB 8.68) band 6.72-10.63 | pass
+3 SD FF ivb | 2.51 / 2.55 (-1.4 %) | pass
+3 mean FF ivb | -0.204 in over 1038 [0.10] (all units -0.14) | MISS
+3 SD FF hb | 3.43 / 3.46 (-0.9 %) | pass
+3 mean FF hb | -0.021 in over 1038 [0.10] (all units +0.02) | pass
+3 mix FF | 32.27 % (-0.12) [0.5] | pass
+3 SD SI ivb | 3.67 / 3.73 (-1.7 %) | pass
+3 mean SI ivb | -0.016 in over 521 [0.10] (all units -0.07) | pass
+3 SD SI hb | 2.12 / 2.14 (-0.8 %) | pass
+3 mean SI hb | +0.006 in over 521 [0.10] (all units +0.03) | pass
+3 mix SI | 16.11 % (-0.04) [0.5] | pass
+3 SD FC ivb | 2.51 / 2.63 (-4.7 %) | pass
+3 mean FC ivb | +0.006 in over 270 [0.10] (all units -0.10) | pass
+3 SD FC hb | 2.17 / 2.26 (-3.9 %) | pass
+3 mean FC hb | -0.004 in over 270 [0.10] (all units -0.05) | pass
+3 mix FC | 8.96 % (+0.11) [0.5] | pass
+3 SD SL ivb | 3.05 / 3.01 (+1.4 %) | pass
+3 mean SL ivb | -0.005 in over 700 [0.10] (all units -0.20) | pass
+3 SD SL hb | 2.48 / 2.51 (-0.9 %) | pass
+3 mean SL hb | +0.023 in over 700 [0.10] (all units -0.05) | pass
+3 mix SL | 22.38 % (+0.19) [0.5] | pass
+3 SD CU ivb | 4.21 / 3.96 (+6.3 %) [inside 2 SE] | pass
+3 mean CU ivb | +0.133 in over 182 [0.10] (all units -0.19) | MISS
+3 SD CU hb | 4.00 / 4.01 (-0.2 %) | pass
+3 mean CU hb | +0.168 in over 182 [0.10] (all units +0.10) | MISS
+3 mix CU | 7.63 % (+0.27) [0.5] | pass
+3 SD CH ivb | 3.65 / 3.75 (-2.6 %) | pass
+3 mean CH ivb | +0.276 in over 249 [0.10] (all units +0.05) | MISS
+3 SD CH hb | 2.34 / 2.35 (-0.4 %) | pass
+3 mean CH hb | -0.265 in over 249 [0.10] (all units -0.10) | MISS
+3 mix CH | 9.37 % (-0.27) [0.5] | pass
+3 SD FS ivb | 3.76 / 3.76 (+0.1 %) | pass
+3 mean FS ivb | -0.155 in over 105 [0.10] (all units -0.50) | MISS
+3 SD FS hb | 2.62 / 2.64 (-0.5 %) | pass
+3 mean FS hb | +0.030 in over 105 [0.10] (all units -0.16) | pass
+3 mix FS | 3.29 % (-0.14) [0.5] | pass
+4 seam FF | +0.58 +- 0.16 (head +0.04) [+0.39, +0.97] | pass
+4 seam SL | -1.12 +- 0.09 (head -0.03) [-1.13, -0.55] | pass
+6 hanger all | 1.141 (head 1.055) [0.953, 1.503] | pass
+6 hanger FF | 1.432 (head 1.521) [1.182, 2.076] | pass
+6 hanger SI | 1.112 (head 0.961) [0.656, 1.81] | pass
+6 hanger SL | 0.539 (head 0.030) [-0.345, 1.012] | pass
+6 hanger CU | 1.351 (head 1.075) [0.099, 1.95] | pass
+6 hanger FS | -0.037 (head 0.486) [-2.198, 1.605] | pass
+6 hanger CH | 2.370 (head 2.314) | printed
+6 hanger FC | 0.837 (head 1.060) | printed
+6 league.runs | 4.515 (head 4.472) [4.300, 4.600] | pass
+6 league.hr | 1.145 (head 1.126) [1.049, 1.231] | pass
+6 league.k_pct | 22.489 (head 22.343) [21.850, 23.150] | pass
+6 league.bb_pct | 8.6014 (less the head +0.0746) [0.3889] | pass
+6 whiff | 24.8130 (less the head +0.1614) [1.2661] | pass
+6 babip | 0.2976 (less the head +0.0016) [0.0074] | pass
+8 spin rate | +0.78 +- 0.13 (head +0.72) [+0.72, +1.23] | pass
+8b spin rate, break held | +0.43 +- 0.12 (head -0.03) [+0.04, +0.52] | pass
+9 efficiency | +1.00 +- 0.12 (head +2.50) [-0.10, +1.21] | pass
+P2s2: missed 3 mean FF ivb; 3 mean CU ivb; 3 mean CU hb; 3 mean CH ivb; 3 mean CH hb; 3 mean FS ivb
+whiff % by type (less the head): FF 21.91 (+0.07), SI 13.27 (+0.08), FC 22.41 (+0.00), SL 32.92 (+0.24), CU 32.92 (+0.61), CH 31.57 (+0.27), FS 33.94 (-0.16)
+CH hanger by seed, build / head: 104 2.02/2.74, 105 2.55/1.99, 106 2.54/2.21
+
+== The manager's read, 12 fixture ids (manager.js)
+head Mastery 75 less 50, the slider's share at 1-1, by id: 0.000 0.000 0.047 0.000 0.004 0.000 0.000 0.007 0.042 0.000 0.000 0.000 | mean 0.0083 inside 0.03
+final Mastery 75 less 50, the slider's share at 1-1, by id: 0.000 0.009 0.029 0.017 0.053 0.000 0.000 0.000 0.015 0.000 0.000 0.000 | mean 0.0103 inside 0.03

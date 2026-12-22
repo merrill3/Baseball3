@@ -1,0 +1,136 @@
+R2.4a, the re-run: the reach check on 104-106 (fork.md section 5). Copies of the repo outside git; js/ untouched. All reads 1,000 bootstrap draws.
+
+== Levers (what isn't listed: r24a/candidate.patch's point E; mIn.FF 0 in all; g 1; play.FF .07 in all)
+P0 (the start) {"f":0.1,"spinPlay":{"FF":0.03},"seamPlay":{"FF":0.02}}
+P1 (round 1) {"f":0.15,"spinPlay":{"FF":0.016},"seamPlay":{"FF":0.014},"playC":{"FF":-0.034,"SL":-0.003,"CU":-0.032,"CH":-0.011,"FS":0.015,"FC":-0.009}}
+P2 (round 2) {"f":0.15,"spinPlay":{"FF":0.016},"seamPlay":{"FF":0.018},"playC":{"FF":-0.033,"SL":-0.003,"CU":-0.031,"CH":-0.006,"FS":0.01,"FC":-0.011,"SI":0.006}}
+
+== The points
+P0: missed 3 mean FC hb; 3 mean SL ivb; 3 mean CU hb; 3 mean CH ivb; 4 seam FF; 8 spin rate; 8b spin rate, break held
+P1: missed 3 mean FC hb; 3 mean SL ivb; 3 mean CU hb; 3 mean CH ivb; 3 mean CH hb
+P2: missed 3 mean SL ivb; 3 mean CU hb; 3 mean CH ivb; 3 mean FS ivb
+
+== P0, the season lines a lever moved
+1 ride | +0.89 +- 0.07 (head +1.83) [+0.75, +1.12] | pass
+2 spread FF | 5.06 (head 6.23, MLB 4.79) band 4.07-5.51 | pass
+4 seam FF | +0.98 +- 0.15 (head +0.06) [+0.39, +0.97] | MISS
+4 seam SL | -0.99 +- 0.10 (head +0.09) [-1.13, -0.55] | pass
+8 spin rate | +1.40 +- 0.13 (head +0.79) [+0.72, +1.23] | MISS
+8b spin rate, break held | +1.03 +- 0.12 (head +0.03) [+0.04, +0.52] | MISS
+9 efficiency | +0.92 +- 0.12 (head +2.56) [-0.10, +1.21] | pass
+whiff % by type (less the head): FF 22.10 (+0.20), SI 13.25 (+0.03), FC 22.41 (-0.13), SL 32.62 (-0.39), CU 32.16 (-0.23), CH 31.18 (-0.40), FS 34.37 (+0.56)
+
+== P1, the same
+1 ride | +0.94 +- 0.07 (head +1.83) [+0.75, +1.12] | pass
+2 spread FF | 4.82 (head 6.23, MLB 4.79) band 4.07-5.51 | pass
+4 seam FF | +0.43 +- 0.15 (head +0.06) [+0.39, +0.97] | pass
+4 seam SL | -0.99 +- 0.09 (head +0.09) [-1.13, -0.55] | pass
+8 spin rate | +0.83 +- 0.13 (head +0.79) [+0.72, +1.23] | pass
+8b spin rate, break held | +0.45 +- 0.12 (head +0.03) [+0.04, +0.52] | pass
+9 efficiency | +1.05 +- 0.13 (head +2.56) [-0.10, +1.21] | pass
+whiff % by type (less the head): FF 21.95 (+0.05), SI 13.11 (-0.12), FC 22.42 (-0.11), SL 33.02 (+0.01), CU 32.41 (+0.03), CH 31.81 (+0.24), FS 33.53 (-0.27)
+
+== P2, every season line
+1 ride | +0.89 +- 0.07 (head +1.83) [+0.75, +1.12] | pass
+2 spread FF | 4.82 (head 6.23, MLB 4.79) band 4.07-5.51 | pass
+2 spread SI | 3.76 (head 3.43, MLB 3.64) band 3.01-4.28 | pass
+2 spread FC | 5.96 (head 4.01, MLB 5.83) band 4.68-6.99 | pass
+2 spread SL | 7.16 (head 6.77, MLB 7.73) band 6.57-8.89 | pass
+2 spread CU | 6.96 (head 5.99, MLB 7.22) band 6.13-8.31 | pass
+2 spread CH | 6.93 (head 6.38, MLB 7.05) band 5.99-8.11 | pass
+2 spread FS | 9.09 (head 5.83, MLB 8.68) band 6.78-10.57 | pass
+3 SD FF ivb | 2.51 / 2.54 (-1.2 %) | pass
+3 mean FF ivb | -0.016 in over 1034 [0.10] (all units +0.06) | pass
+3 SD FF hb | 3.40 / 3.33 (+2.3 %) | pass
+3 mean FF hb | -0.038 in over 1034 [0.10] (all units +0.04) | pass
+3 mix FF | 32.75 % (+0.30) [0.5] | pass
+3 SD SI ivb | 3.53 / 3.64 (-3.1 %) | pass
+3 mean SI ivb | +0.003 in over 512 [0.10] (all units +0.10) | pass
+3 SD SI hb | 2.08 / 2.11 (-1.2 %) | pass
+3 mean SI hb | +0.014 in over 512 [0.10] (all units +0.03) | pass
+3 mix SI | 16.09 % (-0.05) [0.5] | pass
+3 SD FC ivb | 2.75 / 2.81 (-2.2 %) | pass
+3 mean FC ivb | +0.001 in over 264 [0.10] (all units -0.06) | pass
+3 SD FC hb | 2.21 / 2.20 (+0.1 %) | pass
+3 mean FC hb | -0.072 in over 264 [0.10] (all units -0.15) | pass
+3 mix FC | 8.92 % (+0.18) [0.5] | pass
+3 SD SL ivb | 3.09 / 3.07 (+0.6 %) | pass
+3 mean SL ivb | +0.126 in over 701 [0.10] (all units +0.12) | MISS
+3 SD SL hb | 2.56 / 2.58 (-0.9 %) | pass
+3 mean SL hb | +0.036 in over 701 [0.10] (all units -0.07) | pass
+3 mix SL | 22.04 % (-0.12) [0.5] | pass
+3 SD CU ivb | 4.10 / 3.86 (+6.2 %) [inside 2 SE] | pass
+3 mean CU ivb | +0.097 in over 163 [0.10] (all units +0.21) | pass
+3 SD CU hb | 3.93 / 3.92 (+0.1 %) | pass
+3 mean CU hb | +0.211 in over 163 [0.10] (all units +0.37) | MISS
+3 mix CU | 7.40 % (-0.05) [0.5] | pass
+3 SD CH ivb | 3.45 / 3.44 (+0.2 %) | pass
+3 mean CH ivb | +0.167 in over 225 [0.10] (all units +0.03) | MISS
+3 SD CH hb | 2.11 / 2.32 (-9.0 %) [inside 2 SE] | pass
+3 mean CH hb | -0.093 in over 225 [0.10] (all units -0.00) | pass
+3 mix CH | 9.36 % (-0.16) [0.5] | pass
+3 SD FS ivb | 3.49 / 3.62 (-3.7 %) | pass
+3 mean FS ivb | +0.111 in over 117 [0.10] (all units -0.06) | MISS
+3 SD FS hb | 2.37 / 2.50 (-5.0 %) [inside 2 SE] | pass
+3 mean FS hb | -0.023 in over 117 [0.10] (all units -0.13) | pass
+3 mix FS | 3.44 % (-0.11) [0.5] | pass
+4 seam FF | +0.60 +- 0.14 (head +0.06) [+0.39, +0.97] | pass
+4 seam SL | -1.06 +- 0.10 (head +0.09) [-1.13, -0.55] | pass
+6 hanger all | 1.073 (head 1.123) [0.953, 1.503] | pass
+6 hanger FF | 1.352 (head 1.306) [1.182, 2.076] | pass
+6 hanger SI | 1.288 (head 1.222) [0.656, 1.81] | pass
+6 hanger SL | 0.266 (head 0.215) [-0.345, 1.012] | pass
+6 hanger CU | 0.870 (head 1.293) [0.099, 1.95] | pass
+6 hanger FS | 0.038 (head 0.495) [-2.198, 1.605] | pass
+6 hanger CH | 2.213 (head 2.323) | printed
+6 hanger FC | 1.220 (head 1.584) | printed
+6 league.runs | 4.516 (head 4.507) [4.300, 4.600] | pass
+6 league.hr | 1.132 (head 1.147) [1.049, 1.231] | pass
+6 league.k_pct | 22.433 (head 22.420) [21.850, 23.150] | pass
+6 league.bb_pct | 8.5665 (less the head +0.0050) [0.3889] | pass
+6 whiff | 24.7973 (less the head -0.0003) [1.2661] | pass
+6 babip | 0.2967 (less the head +0.0006) [0.0074] | pass
+8 spin rate | +0.86 +- 0.14 (head +0.79) [+0.72, +1.23] | pass
+8b spin rate, break held | +0.45 +- 0.13 (head +0.03) [+0.04, +0.52] | pass
+9 efficiency | +0.97 +- 0.12 (head +2.56) [-0.10, +1.21] | pass
+P2: missed 3 mean SL ivb; 3 mean CU hb; 3 mean CH ivb; 3 mean FS ivb
+whiff % by type (less the head): FF 21.90 (+0.00), SI 13.24 (+0.02), FC 22.70 (+0.16), SL 33.07 (+0.06), CU 32.18 (-0.21), CH 31.60 (+0.03), FS 34.33 (+0.53)
+mean launch angle less the head: FF +0.01, SI -0.07, FC +0.54, SL -0.03, CU -0.26, CH +0.05, FS -0.80
+read: VAA 3.06 (head 9.05), SI ride -0.59 (head -0.62), K % SD 5.42 (head 5.54), SP pitches 87.0 (87.2)
+beyond 2.5 SD, % (build / MLB): FF ivb 1.5/1.7, FF hb 1.3/1.6, SI ivb 1.5/2.5, SI hb 1.6/2.6, FC ivb 0.9/2.5, FC hb 1.2/1.9, SL ivb 1.5/1.1, SL hb 1.8/2.7, CU ivb 2.0/0.8, CU hb 1.2/0.8, CH ivb 1.2/1.9, CH hb 0.3/1.6, FS ivb 0.8/1.3, FS hb 0.0/0.0
+CH hanger by seed, build / head: 104 2.19/1.82, 105 2.09/2.36, 106 2.36/2.79
+
+== P2, gate 5's direction (12,000 pitches a cell)
+FF whiffs a swing 40: 22.12, 70: 29.36 (7.24, 6780 swings) | ivb -0.003 in apart | scatter equal: 7.05 pass
+SI whiffs a swing 40: 12.42, 70: 13.36 (0.94, 6866 swings) | ivb 0.002 in apart | scatter equal: 1.57 pass
+FC whiffs a swing 40: 17.49, 70: 25.73 (8.24, 6655 swings) | ivb 0.006 in apart | scatter equal: 8.63 pass
+SL whiffs a swing 40: 28.58, 70: 33.90 (5.32, 6955 swings) | ivb 0.007 in apart | scatter equal: 6.65 pass
+CU whiffs a swing 40: 17.89, 70: 30.11 (12.22, 6779 swings) | ivb -0.001 in apart | scatter equal: 13.51 pass
+CH whiffs a swing 40: 24.30, 70: 25.52 (1.22, 6881 swings) | ivb 0.017 in apart | scatter equal: 1.99 pass
+FS whiffs a swing 40: 27.27, 70: 39.82 (12.54, 6882 swings) | ivb 0.003 in apart | scatter equal: 14.26 pass
+direction: pass 
+
+== Paired worths, runs a team-game a z (build = P2; the first log's build = P1)
+P1:
+head mastery 104 runs a z 0.405 +- 0.038 whiff 2.92
+build mastery 104 runs a z 0.477 +- 0.035 whiff 3.13
+head mastery 106 runs a z 0.487 +- 0.037 whiff 2.98
+head mastery 105 runs a z 0.447 +- 0.036 whiff 2.93
+build mastery 105 runs a z 0.425 +- 0.033 whiff 3.16
+build mastery 106 runs a z 0.472 +- 0.034 whiff 3.22
+P2:
+build mastery 104 runs a z 0.519 +- 0.036 whiff 3.10
+build mastery 106 runs a z 0.492 +- 0.034 whiff 3.13
+build mastery 105 runs a z 0.473 +- 0.033 whiff 3.15
+head spin 104 runs a z 0.106 +- 0.025 whiff 0.47
+head spin 105 runs a z 0.095 +- 0.023 whiff 0.43
+build spin 104 runs a z 0.106 +- 0.023 whiff 0.46
+build spin 105 runs a z 0.108 +- 0.022 whiff 0.50
+head spin 106 runs a z 0.083 +- 0.024 whiff 0.49
+head eff 104 runs a z 0.062 +- 0.034 whiff 0.34
+build spin 106 runs a z 0.070 +- 0.023 whiff 0.49
+head eff 105 runs a z 0.089 +- 0.032 whiff 0.37
+build eff 104 runs a z 0.005 +- 0.034 whiff 0.08
+build eff 105 runs a z 0.046 +- 0.031 whiff 0.10
+head eff 106 runs a z 0.091 +- 0.033 whiff 0.40
+build eff 106 runs a z 0.001 +- 0.032 whiff 0.12
