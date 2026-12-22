@@ -1,0 +1,126 @@
+R2.4a step 0, the reach check on 104-106 (fork.md section 4). Copies of js/core outside git (candidate.patch with the levers below).
+
+== The levers (what a point leaves out is candidate.patch's own: mIn SI 1.71, FC 1.58, CH 1.28)
+A {"mIn":{"FF":0.4,"SL":2.62,"CU":2.56},"f":0,"play":{"FF":0.055,"SI":0.02,"FC":0.1,"SL":0.075,"CU":0.125,"CH":0.025,"FS":0.17},"playC":{"FF":-0.03,"SI":0,"FC":-0.01,"SL":-0.005,"CU":-0.04,"CH":0.03,"FS":0.02},"seamPlay":{"FF":0.022,"SL":-0.036}}
+B {"mIn":{"FF":0.8,"SL":2.62,"CU":2.56},"f":0,"play":{"FF":0.03,"SI":0.02,"FC":0.1,"SL":0.075,"CU":0.125,"CH":0.025,"FS":0.17},"playC":{"FF":-0.03,"SI":0,"FC":-0.01,"SL":-0.005,"CU":-0.04,"CH":0.03,"FS":0.02},"seamPlay":{"FF":0.022,"SL":-0.036}}
+C {"mIn":{"FF":0.4,"SL":2.1,"CU":2.1,"FS":1.2},"f":0,"play":{"FF":0.052,"SI":0.02,"FC":0.095,"SL":0.065,"CU":0.125,"CH":0.025,"FS":0.15},"playC":{"FF":-0.035,"SI":0.01,"FC":-0.007,"SL":0.001,"CU":-0.028,"CH":0.008,"FS":0.01},"seamPlay":{"FF":0.02,"SL":-0.03}}
+D {"mIn":{"FF":0.4,"SL":1.8,"CU":2.5,"FS":1.2},"f":0,"play":{"FF":0.055,"SI":0.02,"FC":0.095,"SL":0.073,"CU":0.115,"CH":0.025,"FS":0.145},"playC":{"FF":-0.037,"SI":0.007,"FC":-0.007,"SL":0.003,"CU":-0.028,"CH":0.003,"FS":0.01},"seamPlay":{"FF":0.02,"SL":-0.03}}
+E {"mIn":{"FF":0.5,"SL":2,"CU":2.3,"FS":1.2},"f":0,"play":{"FF":0.055,"SI":0.02,"FC":0.1,"SL":0.072,"CU":0.115,"CH":0.025,"FS":0.15},"playC":{"FF":-0.039,"SI":0.008,"FC":-0.006,"SL":0.006,"CU":-0.027,"CH":-0.002,"FS":0.003},"seamPlay":{"FF":0.02,"SL":-0.028}}
+F {"mIn":{"FF":0.5,"SL":2,"CU":2.3,"CH":1.2,"FS":1.2},"f":0,"play":{"FF":0.055,"SI":0.02,"FC":0.095,"SL":0.078,"CU":0.112,"CH":0.035,"FS":0.145},"playC":{"FF":-0.04,"SI":0.009,"FC":-0.007,"SL":0.009,"CU":-0.027,"CH":-0.003,"FS":0.004},"seamPlay":{"FF":0.021,"SL":-0.027}}
+G {"mIn":{"FF":0.5,"SL":2,"CU":2.15,"CH":1.2,"FS":1.2},"f":0,"play":{"FF":0.055,"SI":0.02,"FC":0.097,"SL":0.075,"CU":0.12,"CH":0.03,"FS":0.147},"playC":{"FF":-0.04,"SI":0.01,"FC":-0.006,"SL":0.016,"CU":-0.028,"CH":-0.004,"FS":0.005},"seamPlay":{"FF":0.021,"SL":-0.027}}
+H {"mIn":{"FF":0.5,"SL":2,"CU":2.15,"CH":1.28,"FS":1.2},"f":0,"play":{"FF":0.055,"SI":0.02,"FC":0.097,"SL":0.077,"CU":0.12,"CH":0.025,"FS":0.147},"playC":{"FF":-0.041,"SI":0.011,"FC":-0.003,"SL":0.026,"CU":-0.029,"CH":-0.002,"FS":0},"seamPlay":{"FF":0.02,"SL":-0.027}}
+
+== The grid on seed 104 (mIn.FF x f; before the league-mean centring mMid)
+mIn.FF 0.4 f 0: g0.4-0.json ride 0.90±0.10 FF n385 p0.050 b+1.60 sd4.22/4.79 sm1.03,-0.22 
+mIn.FF 0.4 f 0.25: g0.4-0.25.json ride 1.29±0.07 FF n378 p0.030 b+1.25 sd4.38/4.79 sm1.03,-0.21 
+mIn.FF 0.4 f 0.5: g0.4-0.5.json ride 1.68±0.11 FF n373 p0.070 b+2.81 sd5.19/4.79 sm1.02,-0.20 
+mIn.FF 0.8 f 0: g0.8-0.json ride 1.06±0.08 FF n370 p0.030 b+1.09 sd3.97/4.79 sm1.02,-0.20 
+mIn.FF 0.8 f 0.25: g0.8-0.25.json ride 1.74±0.13 FF n372 p0.070 b+2.82 sd5.19/4.79 sm1.03,-0.24 
+mIn.FF 0.8 f 0.5: g0.8-0.5.json ride 2.00±0.12 FF n358 p0.050 b+2.68 sd5.44/4.79 sm1.03,-0.19 
+mIn.FF 1.2 f 0: g1.2-0.json ride 1.94±0.10 FF n370 p0.070 b+3.01 sd5.16/4.79 sm1.05,-0.22 
+mIn.FF 1.2 f 0.25: g1.2-0.25.json ride 1.87±0.14 FF n383 p0.050 b+2.54 sd5.06/4.79 sm1.04,-0.19 
+mIn.FF 1.2 f 0.5: g1.2-0.5.json ride 1.89±0.11 FF n371 p0.030 b+2.30 sd5.12/4.79 sm1.03,-0.19 
+
+== The six rounds against the head
+C: ride 0.82, seam FF +0.67 SL -0.82, Mastery's worth 0.481 (3 seeds), CH hanger 2.47, runs 4.541, K % 22.37 | missed: 3 CU hb SD 3.97 / 3.92 (+1.2 %), mean +0.21; 6 hanger CH 2.47 (head 2.32) [0.526, 2.359]
+D: ride 0.79, seam FF +0.72 SL -1.04, Mastery's worth 0.416 (3 seeds), CH hanger 1.97, runs 4.523, K % 22.43 | missed: 3 CU ivb SD 4.27 / 3.86 (+10.8 %), mean +0.33 [inside 2 SE]
+E: ride 0.98, seam FF +0.55 SL -0.87, Mastery's worth 0.497 (3 seeds), CH hanger 2.39, runs 4.431, K % 22.42 | missed: 6 hanger CH 2.39 (head 2.32) [0.526, 2.359]
+F: ride 0.98, seam FF +0.66 SL -0.94, Mastery's worth 0.501 (3 seeds), CH hanger 2.35, runs 4.513, K % 22.41 | missed: 3 CU ivb SD 4.26 / 3.86 (+10.6 %), mean +0.28 [inside 2 SE]
+G: ride 1.01, seam FF +0.77 SL -0.91, Mastery's worth 0.481 (3 seeds), CH hanger 2.53, runs 4.487, K % 22.49 | missed: 6 hanger CH 2.53 (head 2.32) [0.526, 2.359]
+H: ride 0.94, seam FF +0.70 SL -0.98, Mastery's worth 0.414 (3 seeds), CH hanger 2.74, runs 4.493, K % 22.42 | missed: 3 CU hb SD 3.90 / 3.92 (-0.7 %), mean +0.41; 6 hanger CH 2.74 (head 2.32) [0.526, 2.359]
+CH hanger over the points: mean 2.41, SD 0.25 (three seeds each); the head 2.32; the limit 2.359
+mean break less the head, the average point: the same pitchers on both sides | all units, as gate 3 reads it (SD between points)
+  FF ivb: +0.04 (0.01) | +0.07 (0.03), about 1298 pitchers
+  FF hb: +0.02 (0.01) | -0.00 (0.03), about 1298 pitchers
+  SI ivb: +0.01 (0.02) | -0.00 (0.07), about 898 pitchers
+  SI hb: +0.02 (0.01) | +0.05 (0.04), about 898 pitchers
+  FC ivb: -0.01 (0.00) | +0.00 (0.09), about 469 pitchers
+  FC hb: -0.07 (0.01) | -0.13 (0.03), about 469 pitchers
+  SL ivb: +0.03 (0.01) | +0.02 (0.03), about 1290 pitchers
+  SL hb: -0.00 (0.01) | -0.10 (0.02), about 1290 pitchers
+  CU ivb: +0.05 (0.01) | +0.16 (0.13), about 751 pitchers
+  CU hb: +0.01 (0.01) | +0.15 (0.15), about 751 pitchers
+  CH ivb: +0.06 (0.02) | +0.06 (0.05), about 824 pitchers
+  CH hb: -0.04 (0.01) | +0.05 (0.04), about 824 pitchers
+  FS ivb: -0.06 (0.02) | -0.09 (0.08), about 159 pitchers
+  FS hb: -0.01 (0.01) | -0.06 (0.04), about 159 pitchers
+
+== The nearest point, E, every line (1,000 draws)
+1 ride | 0.98 +- 0.06 (head 1.83) [0.75, 1.12] | pass
+2 spread FF | 4.61 (head 6.23, MLB 4.79) band 4.07-5.51 | pass
+2 spread SI | 3.58 (head 3.43, MLB 3.64) band 3.00-4.29 | pass
+2 spread FC | 6.05 (head 4.01, MLB 5.83) band 4.66-7.00 | pass
+2 spread SL | 6.83 (head 6.77, MLB 7.73) band 6.57-8.89 | pass
+2 spread CU | 7.27 (head 5.99, MLB 7.22) band 6.14-8.31 | pass
+2 spread CH | 6.82 (head 6.38, MLB 7.05) band 5.99-8.11 | pass
+2 spread FS | 8.81 (head 5.83, MLB 8.68) band 6.82-10.54 | pass
+3 FF ivb | SD 2.46 / 2.54 (-3.4 %), mean +0.10 | pass
+3 FF hb | SD 3.41 / 3.33 (+2.5 %), mean +0.02 | pass
+3 SI ivb | SD 3.51 / 3.64 (-3.5 %), mean -0.03 | pass
+3 SI hb | SD 2.04 / 2.11 (-3.1 %), mean +0.09 | pass
+3 FC ivb | SD 2.67 / 2.81 (-4.8 %), mean -0.03 | pass
+3 FC hb | SD 2.25 / 2.20 (+2.0 %), mean -0.13 | pass
+3 SL ivb | SD 3.01 / 3.07 (-2.0 %), mean +0.01 | pass
+3 SL hb | SD 2.51 / 2.58 (-2.6 %), mean -0.12 | pass
+3 CU ivb | SD 4.26 / 3.86 (+10.4 %), mean +0.14 [inside 2 SE] | pass
+3 CU hb | SD 3.91 / 3.92 (-0.3 %), mean +0.11 | pass
+3 CH ivb | SD 3.50 / 3.44 (+1.7 %), mean +0.10 | pass
+3 CH hb | SD 2.19 / 2.32 (-6.0 %), mean +0.02 [inside 2 SE] | pass
+3 FS ivb | SD 3.64 / 3.62 (+0.5 %), mean +0.04 | pass
+3 FS hb | SD 2.39 / 2.50 (-4.4 %), mean -0.09 | pass
+4 seam FF | +0.55 +- 0.14 [+0.39, +0.97] | pass
+4 seam SL | -0.87 +- 0.10 [-1.13, -0.55] | pass
+6 hanger all | 1.04 (head 1.12) [0.953, 1.503] | pass
+6 hanger FF | 1.26 (head 1.31) [1.182, 2.076] | pass
+6 hanger SI | 1.33 (head 1.22) [0.656, 1.81] | pass
+6 hanger FC | 1.18 (head 1.58) [-0.766, 1.221] | head outside
+6 hanger SL | 0.12 (head 0.22) [-0.345, 1.012] | pass
+6 hanger CU | 0.92 (head 1.29) [0.099, 1.95] | pass
+6 hanger CH | 2.39 (head 2.32) [0.526, 2.359] | MISS
+6 hanger FS | 0.31 (head 0.50) [-2.198, 1.605] | pass
+6 league.runs | 4.431 (head 4.507) [4.3, 4.6] | pass
+6 league.hr | 1.119 (head 1.147) [1.049, 1.231] | pass
+6 league.k_pct | 22.420 (head 22.420) [21.85, 23.15] | pass
+6 league.bb_pct | 8.6248 (head 8.5615, +0.0633) | drift
+6 whiff | 24.7353 (head 24.7976, -0.0624) | drift
+6 babip | 0.2955 (head 0.2961, -0.0006) | drift
+whiff % by type (less the head): FF 22.03 (+0.13), SI 13.13 (-0.10), FC 22.64 (+0.10), SL 32.74 (-0.27), CU 32.37 (-0.02), CH 31.67 (+0.10), FS 33.65 (-0.15)
+mean LA less the head: FF +0.06, SI -0.07, FC +0.44, SL -0.04, CU -0.10, CH +0.09, FS -0.48 | mix less the head: FF +0.13, SI +0.14, FC +0.06, SL -0.25, CU +0.03, CH -0.13, FS +0.02
+read: VAA 3.18 (head 9.05), SI ride -0.60 (head -0.62), K % SD 5.39 (head 5.54), SP pitches 87.1 (87.2)
+beyond 2.5 SD, % (build / MLB): FF ivb 1.5/1.7, FF hb 1.7/1.6, SI ivb 1.3/2.5, SI hb 1.1/2.6, FC ivb 0.9/2.5, FC hb 1.3/1.9, SL ivb 1.6/1.1, SL hb 1.7/2.7, CU ivb 1.2/0.8, CU hb 0.8/0.8, CH ivb 1.8/1.9, CH hb 0.3/1.6, FS ivb 0.8/1.3, FS hb 0.0/0.0
+seam SD: FF 0.95, SI 1.49, FC 1.43, SL 2.46, CU 2.22, CH 2.39, FS 1.95 | seam slopes read: FF +0.55, SI -0.19, FC -1.91, SL -0.87, CU -1.17, CH -0.41, FS +1.58
+
+== Paired worths, runs a team-game a z
+sand mastery 104 runs a z 0.514 +- 0.038 whiff 3.50
+sand mastery 104 runs a z 0.498 +- 0.039 whiff 3.30
+sand mastery 104 runs a z 0.510 +- 0.037 whiff 3.05
+head mastery 106 runs a z 0.494 +- 0.040 whiff 2.98
+sand mastery 106 runs a z 0.475 +- 0.036 whiff 3.13
+sand mastery 105 runs a z 0.457 +- 0.036 whiff 3.10
+sand mastery 104 runs a z 0.417 +- 0.037 whiff 2.98
+sand mastery 105 runs a z 0.399 +- 0.035 whiff 2.90
+sand mastery 106 runs a z 0.433 +- 0.035 whiff 3.03
+sand mastery 104 runs a z 0.533 +- 0.038 whiff 3.06
+sand mastery 105 runs a z 0.469 +- 0.036 whiff 3.13
+sand mastery 106 runs a z 0.489 +- 0.036 whiff 3.19
+sand mastery 104 runs a z 0.561 +- 0.039 whiff 3.18
+sand mastery 105 runs a z 0.485 +- 0.035 whiff 3.10
+sand mastery 106 runs a z 0.457 +- 0.036 whiff 3.15
+sand mastery 104 runs a z 0.537 +- 0.038 whiff 3.10
+sand mastery 105 runs a z 0.419 +- 0.035 whiff 3.17
+sand mastery 106 runs a z 0.486 +- 0.037 whiff 3.13
+sand mastery 104 runs a z 0.415 +- 0.038 whiff 3.06
+sand mastery 105 runs a z 0.401 +- 0.035 whiff 3.13
+sand mastery 106 runs a z 0.426 +- 0.036 whiff 3.28
+head eff 104 runs a z 0.061 +- 0.040 whiff 0.40
+head spin 104 runs a z 0.121 +- 0.029 whiff 0.49
+sand spin 104 runs a z 0.032 +- 0.028 whiff 0.27
+sand eff 104 runs a z -0.086 +- 0.039 whiff 0.07
+head eff 105 runs a z 0.083 +- 0.037 whiff 0.40
+head spin 105 runs a z 0.097 +- 0.026 whiff 0.44
+sand eff 105 runs a z 0.030 +- 0.036 whiff 0.07
+sand spin 105 runs a z 0.068 +- 0.025 whiff 0.34
+sand spin 106 runs a z 0.027 +- 0.026 whiff 0.27
+head spin 106 runs a z 0.082 +- 0.027 whiff 0.49
+head eff 106 runs a z 0.076 +- 0.038 whiff 0.38
+sand eff 106 runs a z -0.030 +- 0.038 whiff 0.08
