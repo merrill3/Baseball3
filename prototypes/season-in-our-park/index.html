@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>His season in our park</title>
+<meta name="claude:search" content="A Diamond Dash prototype that replays a baseball hitter's season in other ballparks. Pick a hitter and a park and watch his batted balls on a night-game spray chart: the fence reshapes, home runs appear or vanish, and the line of stats updates. Tap any ball to see its flight against both walls. Like a Statcast spray chart or a park factor tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1512;--band:#101d19;--panel:#13231e;--line:#24392f;--ink:#f1efe7;--soft:#a9b8b0;--mute:#71857b;
+  --grass:#163a28;--grass2:#1a4430;--dirt:#5d4331;--chalk:#f3f1ea;--wall:#2f7c59;--stand:#0f1c18;
+  --hr:#fff1cf;--gain:#6fe3ff;--lose:#ff6a4d;--d2:#9cc8ff;--d3:#d3b4ff;--d1:#d7e0db;
+  --cond:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;--body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gain);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
+header{background:radial-gradient(120% 140% at 50% -40%,#1f4a36 0,var(--band) 55%);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:18px;padding-bottom:14px}
+.brand{font:600 15px var(--cond);color:var(--soft);margin:0 0 2px}
+h1{font:700 clamp(34px,7vw,52px)/1.02 var(--cond);margin:0}
+.sub{color:var(--soft);margin:6px 0 0;max-width:62ch;font-size:16px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.who button{background:#0f1c18;border:1px solid var(--line);border-radius:12px;padding:9px 10px;text-align:left;cursor:pointer;min-height:44px}
+.who button[aria-pressed=true]{border-color:var(--ink);background:#183128}
+.who b{display:block;font:600 18px/1.1 var(--cond)}
+.who span{display:block;color:var(--soft);font-size:13px;line-height:1.3;margin-top:2px}
+.who .k{display:none}@media(min-width:640px){.who .k{display:block}}
+.note{color:var(--mute);font-size:13px;margin:10px 0 0}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-top:14px;padding-bottom:28px}
+@media(min-width:900px){main .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.side{grid-column:2;grid-row:1/span 6}}
+.find{font:600 clamp(22px,4.4vw,30px)/1.15 var(--cond);margin:0}
+.find em{font-style:normal;color:var(--gain)}.find i{font-style:normal;color:var(--lose)}
+.parks{position:relative}
+.rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}
+.chip{flex:none;scroll-snap-align:start;width:148px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px 9px;text-align:left;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 8px;align-items:center}
+.chip[aria-pressed=true]{border-color:var(--gain);background:#14302a}
+.chip svg{grid-row:1/span 2;width:44px;height:36px}
+.chip b{font:600 16px/1.1 var(--cond);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip span{font:500 13px/1.2 var(--body);color:var(--soft)}
+.chip .up{color:var(--gain)}.chip .dn{color:var(--lose)}
+.chip .home{color:var(--hr)}
+.railnav{display:flex;gap:6px;justify-content:flex-end;margin-top:-2px}
+.railnav button{width:44px;height:36px;border-radius:10px;background:var(--panel);border:1px solid var(--line);cursor:pointer;font-size:18px}
+.field{position:relative;background:var(--stand);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.field svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.tag{padding:10px 14px 0;font-size:14px;color:var(--soft);line-height:1.35}
+.tag b{font:700 22px/1 var(--cond);color:var(--ink);margin-right:4px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0 14px 10px;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0e1b17;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.board div{padding:8px 6px 9px;text-align:center;border-left:1px solid var(--line)}
+.board div:first-child{border-left:0}
+.board small{display:block;font-size:13px;color:var(--soft)}
+.board b{display:block;font:700 clamp(24px,5.5vw,34px)/1.05 var(--cond)}
+.board span{display:block;font:600 13px var(--body);color:var(--mute)}
+.board .up{color:var(--gain)}.board .dn{color:var(--lose)}
+.ctrls{display:grid;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#0d1915;border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:8px;min-height:40px;cursor:pointer;color:var(--soft);font-weight:500}
+.seg button[aria-pressed=true]{background:#24443a;color:var(--ink)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row label{font-size:15px;color:var(--soft)}
+.row output{font:600 18px var(--cond);min-width:5ch}
+input[type=range]{flex:1 1 160px;accent-color:var(--gain);height:32px}
+.play{border:0;border-radius:12px;background:var(--ink);color:#0b1512;font:700 18px var(--cond);min-height:46px;padding:0 18px;cursor:pointer}
+.play[aria-pressed=true]{background:var(--gain)}
+.thru{font-size:15px;color:var(--soft)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.panel h2{font:600 22px/1.1 var(--cond);margin:0 0 6px}
+.panel p{margin:4px 0;color:var(--soft)}
+.panel p b{color:var(--ink);font-weight:600}
+#wallv{display:block;width:100%;height:170px;margin-top:6px}
+.chg{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:360px;overflow-y:auto}
+.chg button{width:100%;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;background:#0f1c18;border:1px solid transparent;border-radius:10px;padding:8px 10px;text-align:left;cursor:pointer;min-height:44px}
+.chg button[aria-current=true]{border-color:var(--ink)}
+.chg i{width:10px;height:10px;border-radius:50%}
+.chg span{font-size:15px}.chg small{color:var(--mute);font-size:13px;white-space:nowrap}
+.bars{display:grid;gap:6px}
+.bars button{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;background:none;border:0;padding:4px 0;cursor:pointer;text-align:left;min-height:36px}
+.bars em{font-style:normal;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars s{display:block;height:14px;border-radius:4px;background:#2c4a3e;text-decoration:none}
+.bars .here s{background:var(--gain)}.bars .home s{background:var(--hr)}
+.bars b{font:600 18px var(--cond);text-align:right}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{padding-top:14px;padding-bottom:22px}
+/* the chart */
+.b{transition:transform .75s cubic-bezier(.3,.7,.2,1),opacity .35s}
+.b.off{opacity:0;pointer-events:none}
+.b circle{stroke-width:0}
+.o-out circle{fill:var(--chalk);opacity:.22}
+.o-1B circle{fill:var(--d1);opacity:.75}
+.o-2B circle{fill:var(--d2)}.o-3B circle{fill:var(--d3)}
+.o-HR circle{fill:var(--hr)}
+.c-gain circle{fill:var(--gain);opacity:1}
+.c-lose circle{fill:none;stroke:var(--lose);stroke-width:2.6;opacity:1}
+.c-up circle{stroke:var(--gain);stroke-width:2;opacity:1}
+.c-down circle{stroke:var(--lose);stroke-width:2;opacity:1}
+.sel circle{stroke:#fff;stroke-width:3.5;opacity:1}
+.ring{fill:none;stroke:var(--gain);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:ring 1.1s ease-out forwards}
+.ring.l{stroke:var(--lose)}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(3.2);opacity:0}}
+.lbl{font:600 24px var(--cond);fill:var(--chalk);opacity:.85}
+.lbl.w{fill:var(--gain);opacity:1}
+@media(prefers-reduced-motion:reduce){.b{transition:none}.ring{display:none}}
+@media(max-width:420px){.chip{width:136px}.board div{padding-inline:3px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="brand">Diamond Dash park lab</p>
+    <h1>His season in our park</h1>
+    <p class="sub">Every ball he put in play last year, replayed against another park's walls. A park effect, not a forecast.</p>
+    <div class="who" id="who" role="group" aria-label="Hitter"></div>
+    <p class="note">Made-up hitters and quick prototype physics, not the game's engine. The parks are the league's own.</p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <p class="find" id="find" aria-live="polite"></p>
+    <div class="parks">
+      <div class="rail" id="rail" role="group" aria-label="Replay in this park" tabindex="0"></div>
+      <div class="railnav"><button id="prev" aria-label="Previous parks">‹</button><button id="next" aria-label="More parks">›</button></div>
+    </div>
+    <div class="field" id="fieldbox">
+      <div class="tag"><b id="pname"></b> <span id="pnote"></span></div>
+      <svg id="field" viewBox="-350 -486 700 512" role="img" aria-label="Spray chart of every batted ball in the chosen park"></svg>
+      <div class="legend"><span><i style="background:var(--gain)"></i>Homer gained</span><span><i style="border:2px solid var(--lose)"></i>Homer lost</span><span><i style="background:var(--hr)"></i>Homer</span><span><i style="background:var(--d2)"></i>Double or triple</span><span><i style="border:2px dashed var(--hr);border-radius:0;height:0;width:14px"></i>His home fence</span></div>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="ctrls">
+      <div class="seg" role="group" aria-label="Which balls">
+        <button id="s-all" aria-pressed="true">All balls</button><button id="s-air" aria-pressed="false">In the air</button><button id="s-chg" aria-pressed="false">Changed only</button>
+      </div>
+      <div class="row"><label for="ev">Exit velo at least</label><input type="range" id="ev" min="40" max="110" step="1" value="40"><output id="evo">Any</output></div>
+      <div class="row"><button class="play" id="play" aria-pressed="false">Replay the season</button><span class="thru" id="thru"></span></div>
+    </div>
+    <div class="side">
+      <section class="panel" id="detail" aria-live="polite"></section>
+      <section class="panel" style="margin-top:14px">
+        <h2 id="chgh">What changes</h2>
+        <ul class="chg" id="chg"></ul>
+      </section>
+      <section class="panel" style="margin-top:14px">
+        <h2>Home runs in every park</h2>
+        <div class="bars" id="bars"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">Fence and wall shapes come from Diamond Dash's park list, including the odd five. Thin air at Mesa Field adds about 3% carry. Ground balls play the same everywhere; only balls in the air feel the park.</div></footer>
+<script src="model.js"></script>
+<script>
+{
+const D = window.DD, P = D.PARKS, $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S = { h: 'marlow', p: 'corner', show: 'all', ev: 40, sel: null, prog: 1 };
+const VAL = { out: 0, '1B': 1, '2B': 2, '3B': 3, HR: 4 };
+const WORD = { out: 'Out', '1B': 'Single', '2B': 'Double', '3B': 'Triple', HR: 'Home run' };
+const cache = {};
+function data(hid) {
+  if (cache[hid]) return cache[hid];
+  const h = D.HITTERS.find(x => x.id === hid), balls = D.season(h), res = {}, lines = {};
+  for (const p of P) { res[p.id] = balls.map(b => D.play(b, p)); lines[p.id] = D.line(h, res[p.id]); }
+  return cache[hid] = { h, balls, res, lines };
+}
+const park = id => P.find(p => p.id === id);
+const f3 = x => x.toFixed(3).replace(/^0/, '');
+const sgn = (x, f) => (x > 0 ? '+' : x < 0 ? '−' : '±') + f(Math.abs(x));
+function xy(r, sp) { const a = sp * Math.PI / 180; return [r * Math.sin(a), -r * Math.cos(a)]; }
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+const SPS = Array.from({ length: 91 }, (_, i) => i - 45);
+const lop = p => Math.round(Math.max(...SPS.map(s => Math.abs(D.fenceAt(p, s) - D.fenceAt(p, -s)))));
+
+/* ---- the field, drawn once; the fence, walls and stands are rebuilt as they morph ---- */
+const svg = $('field');
+svg.innerHTML = `<defs>
+  <pattern id="mow" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="34" height="34" fill="var(--grass)"/><rect width="17" height="34" fill="var(--grass2)"/></pattern>
+  <radialGradient id="glowL" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-340 -470) scale(520)"><stop offset="0" stop-color="#fff6dc" stop-opacity=".22"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowR" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(340 -470) scale(520)"><stop offset="0" stop-color="#e8f4ff" stop-opacity=".18"/><stop offset="1" stop-color="#e8f4ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="seat" x1="0" y1="-480" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22362f"/><stop offset="1" stop-color="#15251f"/></linearGradient>
+  <clipPath id="fair"><path id="fairp"/></clipPath>
+</defs>
+<rect x="-350" y="-486" width="700" height="512" fill="var(--stand)"/>
+<path id="stands" fill="url(#seat)"/><g id="rows" fill="none" stroke="#3a554a" stroke-width="2" stroke-dasharray="3 5" opacity=".7"></g>
+<path id="track" fill="#4a3a2c"/>
+<path id="grass" fill="url(#mow)"/>
+<g clip-path="url(#fair)"><circle cx="0" cy="-60.5" r="95" fill="var(--dirt)"/></g>
+<circle cx="0" cy="0" r="13" fill="var(--dirt)"/>
+<path d="M0 -14 L49.6 -63.6 L0 -113.3 L-49.6 -63.6Z" fill="var(--grass2)"/>
+<circle cx="0" cy="-60.5" r="9" fill="var(--dirt)"/>
+<g fill="var(--chalk)"><rect x="61" y="-66" width="5" height="5" transform="rotate(45 63.6 -63.6)"/><rect x="-2.5" y="-130" width="5" height="5" transform="rotate(45 0 -127.5)"/><rect x="-66" y="-66" width="5" height="5" transform="rotate(45 -63.6 -63.6)"/><path d="M-3 0h6v3l-3 3l-3-3z"/></g>
+<g id="fouls" stroke="var(--chalk)" stroke-width="2" opacity=".8"></g>
+<g id="walls" stroke-linecap="round"></g>
+<path id="ghost" fill="none" stroke="var(--hr)" stroke-width="2.4" stroke-dasharray="7 7" opacity=".7"/>
+<g id="lbls"></g>
+<rect x="-350" y="-486" width="700" height="512" fill="url(#glowL)" pointer-events="none"/>
+<rect x="-350" y="-486" width="700" height="512" fill="url(#glowR)" pointer-events="none"/>
+<g id="balls"></g>`;
+
+function fencePts(rs, off) { return SPS.map((s, i) => xy(rs[i] + (off || 0), s)); }
+const pathOf = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+let shownR = null, shownW = null, anim = 0;
+function drawFence(rs, ws) {
+  const f = fencePts(rs);
+  $('grass').setAttribute('d', 'M0 0L' + pathOf(f).slice(1) + 'Z');
+  $('fairp').setAttribute('d', 'M0 0L' + pathOf(f).slice(1) + 'Z');
+  const t = fencePts(rs, -16);
+  $('track').setAttribute('d', pathOf(f) + 'L' + pathOf(t.slice().reverse()).slice(1) + 'Z');
+  const o1 = fencePts(rs, 14), o2 = fencePts(rs.map(r => Math.max(r + 70, 470)), 0);
+  $('stands').setAttribute('d', pathOf(o1) + 'L' + pathOf(o2.slice().reverse()).slice(1) + 'Z');
+  $('rows').innerHTML = [30, 46, 62].map(o => `<path d="${pathOf(fencePts(rs, o))}"/>`).join('');
+  $('fouls').innerHTML = `<line x1="0" y1="0" x2="${f[0][0]}" y2="${f[0][1]}"/><line x1="0" y1="0" x2="${f[90][0]}" y2="${f[90][1]}"/>`;
+  let w = '';
+  for (let i = 0; i < 90; i++) {
+    const a = xy(rs[i] + 4 + ws[i] * 0.35, SPS[i]), b = xy(rs[i + 1] + 4 + ws[i + 1] * 0.35, SPS[i + 1]);
+    w += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="var(--wall)" stroke-width="${(4 + ws[i] * 0.7).toFixed(1)}"/>`;
+  }
+  w += `<path d="${pathOf(f)}" fill="none" stroke="#bfe8d2" stroke-width="1.6" opacity=".9"/>`;
+  $('walls').innerHTML = w;
+}
+function morphTo(p) {
+  const rs = SPS.map(s => D.fenceAt(p, s)), ws = SPS.map(s => D.wallAt(p, s));
+  if (!shownR || reduce) { shownR = rs; shownW = ws; drawFence(rs, ws); return; }
+  const r0 = shownR.slice(), w0 = shownW.slice(), t0 = performance.now(), id = ++anim;
+  const step = now => {
+    if (id !== anim) return;
+    const k = Math.min(1, (now - t0) / 700), e = 1 - (1 - k) ** 3;
+    shownR = r0.map((r, i) => r + (rs[i] - r) * e); shownW = w0.map((w, i) => w + (ws[i] - w) * e);
+    drawFence(shownR, shownW);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function labels(p) {
+  const pts = [-45, -25, 0, 25, 45].map(s => [s, D.fenceAt(p, s)]);
+  if (p.id === 'loop') pts.splice(3, 0, [18, D.fenceAt(p, 18)]);
+  let out = pts.map(([s, r]) => { const q = xy(r - 40, s); return `<text class="lbl" x="${q[0].toFixed(0)}" y="${(q[1] + 8).toFixed(0)}" text-anchor="middle">${Math.round(r)}</text>`; }).join('');
+  const tall = SPS.filter(s => D.wallAt(p, s) >= 12);
+  if (tall.length) {
+    const s = tall[Math.floor(tall.length / 2)], q = xy(D.fenceAt(p, s) + 40, s);
+    out += `<text class="lbl w" x="${Math.min(300, q[0]).toFixed(0)}" y="${Math.max(-458, q[1] - 4).toFixed(0)}" text-anchor="middle">${Math.round(D.wallAt(p, s))} ft wall</text>`;
+  }
+  $('lbls').innerHTML = out;
+}
+function ghost() {
+  const d = data(S.h), hp = park(d.h.home);
+  if (S.p === hp.id) { $('ghost').setAttribute('d', ''); return; }
+  $('ghost').setAttribute('d', pathOf(fencePts(SPS.map(s => D.fenceAt(hp, s)))));
+}
+
+/* ---- balls ---- */
+let nodes = [], nodesFor = null;
+function change(a, b) {
+  if (a.o === b.o) return '';
+  if (b.o === 'HR') return 'gain';
+  if (a.o === 'HR') return 'lose';
+  return VAL[b.o] > VAL[a.o] ? 'up' : 'down';
+}
+function buildBalls() {
+  const d = data(S.h), g = $('balls');
+  g.innerHTML = '';
+  nodes = d.balls.map(b => { const n = el('g', { class: 'b' }, g); el('circle', { r: 6 }, n); n.dataset.i = b.i; return n; });
+  nodesFor = S.h;
+}
+function visible(b, c) {
+  if (b.i > S.prog * data(S.h).balls.length) return false;
+  if (b.ev < S.ev) return false;
+  if (S.show === 'air' && b.la < 10) return false;
+  if (S.show === 'chg' && !c) return false;
+  return true;
+}
+function placeBalls(pulse) {
+  const d = data(S.h), home = d.res[d.h.home], cur = d.res[S.p];
+  d.balls.forEach((b, i) => {
+    const n = nodes[i], r = cur[i], c = change(home[i], r), q = xy(r.r, b.sp);
+    n.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`;
+    n.setAttribute('class', `b o-${r.o}${c ? ' c-' + c : ''}${S.sel === i ? ' sel' : ''}${visible(b, c) ? '' : ' off'}`);
+    n.firstChild.setAttribute('r', r.o === 'HR' || c ? 7.6 : 6);
+    if (pulse && !reduce && (c === 'gain' || c === 'lose') && visible(b, c)) {
+      const ring = el('circle', { class: 'ring' + (c === 'lose' ? ' l' : ''), r: 7 }, n);
+      setTimeout(() => ring.remove(), 1300);
+    }
+  });
+  // the selected ball and homers draw on top
+  const g = $('balls');
+  nodes.forEach((n, i) => { if (cur[i].o === 'HR' || change(home[i], cur[i])) g.appendChild(n); });
+  if (S.sel != null) g.appendChild(nodes[S.sel]);
+}
+
+/* ---- text ---- */
+function headline() {
+  const d = data(S.h), h = d.h, hp = park(h.home), p = park(S.p), a = d.lines[h.home], b = d.lines[S.p];
+  const first = h.name.split(' ')[0];
+  if (S.p === h.home) return `${h.name}'s season as it happened at ${hp.name}: <em>${a.c.HR} homers</em> and a ${f3(a.woba)} wOBA. Pick a park to replay it.`;
+  const dh = b.c.HR - a.c.HR, dx = (b.c['2B'] + b.c['3B']) - (a.c['2B'] + a.c['3B']), dw = b.woba - a.woba;
+  const hrPart = dh === 0 ? `${first} keeps all ${a.c.HR} homers` : dh > 0 ? `${first}'s ${a.c.HR} homers become <em>${b.c.HR}</em>` : `${first}'s ${a.c.HR} homers shrink to <i>${b.c.HR}</i>`;
+  const xPart = dx === 0 ? '' : `, with ${Math.abs(dx)} ${dx > 0 ? 'more' : 'fewer'} doubles and triples`;
+  const wTxt = Math.abs(dw) < 0.0005 ? 'his wOBA holds' : `his wOBA ${dw > 0 ? 'climbs' : 'drops'} <${dw > 0 ? 'em' : 'i'}>${f3(Math.abs(dw))}</${dw > 0 ? 'em' : 'i'}>`;
+  return `At ${p.name}, ${hrPart}${xPart}, and ${wTxt}.`;
+}
+function board(line, base) {
+  const it = [['HR', line.c.HR, base.c.HR, x => x], ['2B + 3B', line.c['2B'] + line.c['3B'], base.c['2B'] + base.c['3B'], x => x],
+    ['AVG', line.avg, base.avg, f3], ['SLG', line.slg, base.slg, f3], ['wOBA', line.woba, base.woba, f3]];
+  return it.map(([k, v, b0, f]) => {
+    const dv = v - b0, cls = Math.abs(dv) < 1e-9 ? '' : dv > 0 ? 'up' : 'dn';
+    return `<div><small>${k}</small><b class="${cls}">${f(v)}</b><span>${S.p === data(S.h).h.home || !cls ? 'at home' : sgn(dv, f)}</span></div>`;
+  }).join('');
+}
+function runningLine() {
+  const d = data(S.h), n = Math.floor(S.prog * d.balls.length);
+  const part = f => Object.assign({}, d.h, { pa: Math.max(1, Math.round(d.h.pa * f)), bb: Math.round(d.h.bb * f), hbp: Math.round(d.h.hbp * f) });
+  const f = n / d.balls.length;
+  return [D.line(part(f), d.res[S.p].slice(0, n + 1)), D.line(part(f), d.res[d.h.home].slice(0, n + 1))];
+}
+function describe(r, b, p) {
+  let w = WORD[r.o];
+  if (r.wall) w += ' off the wall';
+  if (r.o === 'HR') w += r.h != null ? `, clears the ${Math.round(r.W)}-foot wall by ${Math.max(1, Math.round(r.h - r.W))} ft` : '';
+  if (r.o === 'out' && r.air && r.F - r.D < 22) w = 'Caught at the warning track';
+  if (r.o === 'out' && b.la > 50) w = 'Popped up';
+  if (!r.air) w += r.o === 'out' ? ' on the ground' : ' through the infield';
+  return w;
+}
+function detail() {
+  const box = $('detail'), d = data(S.h);
+  if (S.sel == null) {
+    box.innerHTML = `<h2>Tap any ball</h2><p>You'll see how far it flew, how high it was at the fence, and what it was in both parks. The dashed line on the field is his home park's fence.</p><svg id="wallv"></svg>`;
+    return;
+  }
+  const b = d.balls[S.sel], hp = park(d.h.home), p = park(S.p), a = d.res[hp.id][S.sel], r = d.res[p.id][S.sel];
+  const dist = r.air ? `${Math.round(r.D)} ft` : 'on the ground';
+  box.innerHTML = `<h2>${b.date}: ${b.ev} mph at ${b.la}°</h2>
+    <p>${dist}, toward ${b.sp < -15 ? 'left' : b.sp > 15 ? 'right' : 'center'} field</p>
+    <p>At ${hp.name}: <b>${describe(a, b, hp)}</b></p>
+    ${p.id !== hp.id ? `<p>At ${p.name}: <b>${describe(r, b, p)}</b></p>` : ''}
+    <svg id="wallv" aria-label="Side view of the ball's flight against both walls"></svg>`;
+  wallView(b, a, r, hp, p);
+}
+function wallView(b, a, r, hp, p) {
+  const s = $('wallv'), W = s.clientWidth || 320, H = 170;
+  s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  if (!r.air) { s.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="var(--soft)" font-size="14">A ground ball: the walls never come into it.</text>`; return; }
+  const D0 = a.D, xmax = Math.max(r.D, r.F, a.F) + 30;
+  const peak = Math.max(...Array.from({ length: 40 }, (_, i) => D.heightAt(b.la, r.D, r.D * i / 40)), r.W, a.W, 20);
+  const ymax = peak * 1.15, X = x => 10 + (W - 20) * x / xmax, Y = y => H - 22 - (H - 40) * y / ymax;
+  let h = `<line x1="${X(0)}" y1="${Y(0)}" x2="${W - 6}" y2="${Y(0)}" stroke="#3b5a4c" stroke-width="2"/>`;
+  const wall = (F, Wt, cls) => `<rect x="${X(F) - 3}" y="${Y(Wt)}" width="6" height="${Y(0) - Y(Wt)}" fill="${cls}" rx="1"/>`;
+  if (hp.id !== p.id) h += `<g opacity=".5">${wall(a.F, a.W, 'var(--hr)')}</g><text x="${X(a.F)}" y="${Y(0) + 15}" text-anchor="middle" fill="var(--hr)" font-size="13" opacity=".8">${Math.round(a.F)}</text>`;
+  h += wall(r.F, r.W, 'var(--wall)') + `<text x="${X(r.F)}" y="${Y(0) + 15}" text-anchor="middle" fill="var(--soft)" font-size="13">${Math.round(r.F)}</text>`;
+  const end = r.o === 'HR' ? r.D : Math.min(r.D, r.F);
+  const pts = Array.from({ length: 50 }, (_, i) => { const x = end * i / 49; return `${X(x).toFixed(1)},${Y(D.heightAt(b.la, r.D, x)).toFixed(1)}`; });
+  const col = r.o === 'HR' ? 'var(--gain)' : r.wall ? 'var(--lose)' : 'var(--chalk)';
+  h += `<polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/>`;
+  const last = pts[pts.length - 1].split(',');
+  h += `<circle cx="${last[0]}" cy="${last[1]}" r="5" fill="${col}"/>`;
+  if (r.h != null) h += `<text x="${Math.min(W - 70, X(r.F) + 8)}" y="${Math.max(14, Y(r.h) - 8)}" fill="var(--ink)" font-size="13">${Math.round(r.h)} ft up at the wall</text>`;
+  s.innerHTML = h;
+}
+function changes() {
+  const d = data(S.h), hp = d.h.home, home = d.res[hp], cur = d.res[S.p];
+  const list = d.balls.map((b, i) => ({ b, i, c: change(home[i], cur[i]) })).filter(x => x.c);
+  const order = { gain: 0, lose: 1, up: 2, down: 3 }, col = { gain: 'var(--gain)', lose: 'var(--lose)', up: 'var(--d2)', down: '#8a6a60' };
+  list.sort((x, y) => order[x.c] - order[y.c] || y.b.ev - x.b.ev);
+  $('chgh').textContent = S.p === hp ? 'What changes' : `What changes: ${list.length} of ${d.balls.length} balls`;
+  $('chg').innerHTML = S.p === hp ? '<li><p>Nothing yet: this is his home park. Pick another park above.</p></li>' :
+    list.map(x => `<li><button data-i="${x.i}" aria-current="${S.sel === x.i}"><i style="background:${col[x.c]}"></i><span>${WORD[home[x.i].o]} → ${WORD[cur[x.i].o]}</span><small>${x.b.date} · ${x.b.ev} mph</small></button></li>`).join('');
+}
+function bars() {
+  const d = data(S.h), mx = Math.max(...P.map(p => d.lines[p.id].c.HR));
+  $('bars').innerHTML = P.slice().sort((a, b) => d.lines[b.id].c.HR - d.lines[a.id].c.HR).map(p =>
+    `<button data-p="${p.id}" class="${p.id === S.p ? 'here' : p.id === d.h.home ? 'home' : ''}"><em>${p.name}${p.id === d.h.home ? ' (home)' : ''}</em><s style="width:${(100 * d.lines[p.id].c.HR / mx).toFixed(1)}%"></s><b>${d.lines[p.id].c.HR}</b></button>`).join('');
+}
+function mini(p) {
+  const pts = SPS.filter(s => s % 5 === 0).map(s => xy(D.fenceAt(p, s), s));
+  return `<svg viewBox="-330 -450 660 470" aria-hidden="true"><path d="M0 0L${pts.map(q => q[0].toFixed(0) + ' ' + q[1].toFixed(0)).join('L')}Z" fill="#1f5a3d" stroke="#bfe8d2" stroke-width="14" stroke-linejoin="round"/></svg>`;
+}
+function rail() {
+  const d = data(S.h), base = d.lines[d.h.home].c.HR;
+  $('rail').innerHTML = P.map(p => {
+    const hr = d.lines[p.id].c.HR, dv = hr - base, home = p.id === d.h.home;
+    return `<button class="chip" data-p="${p.id}" aria-pressed="${p.id === S.p}">${mini(p)}<b>${p.name}</b><span>${hr} HR ${home ? '<span class="home">home</span>' : `<span class="${dv > 0 ? 'up' : dv < 0 ? 'dn' : ''}">${sgn(dv, x => x)}</span>`}</span></button>`;
+  }).join('');
+}
+function who() {
+  $('who').innerHTML = D.HITTERS.map(h => `<button data-h="${h.id}" aria-pressed="${h.id === S.h}"><b>${h.name}</b><span>Bats ${h.bats}, ${h.pos}</span><span class="k">${h.kind}</span><span>Home: ${park(h.home).name}</span></button>`).join('');
+}
+function scoreboard() {
+  const d = data(S.h);
+  const [cur, base] = S.prog < 1 ? runningLine() : [d.lines[S.p], d.lines[d.h.home]];
+  $('board').innerHTML = board(cur, base);
+}
+
+function render(o) {
+  o = o || {};
+  const d = data(S.h), p = park(S.p);
+  if (nodesFor !== S.h) buildBalls();
+  who(); rail(); bars(); changes(); detail(); scoreboard();
+  $('find').innerHTML = headline();
+  $('pname').textContent = p.name;
+  const lp = lop(p);
+  $('pnote').textContent = `${p.team}: ${p.note}. ${lp < 8 ? 'Nearly a mirror' : `Lopsided by up to ${lp} ft`}${p.elev > 2000 ? `, ${p.elev.toLocaleString()} ft up` : ''}.`;
+  morphTo(p); labels(p); ghost(); placeBalls(o.pulse);
+  try { window.claude?.hot?.snapshot?.(() => ({ h: S.h, p: S.p, show: S.show, ev: S.ev })); } catch (e) {}
+}
+
+/* ---- events ---- */
+$('who').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.h = b.dataset.h; S.sel = null; S.prog = 1; const h = data(S.h).h; if (S.p === h.home) S.p = P.find(p => p.id !== h.home).id; render({ pulse: true }); });
+function pickPark(id) { if (id === S.p) return; S.p = id; render({ pulse: true }); }
+$('rail').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) pickPark(b.dataset.p); });
+$('bars').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickPark(b.dataset.p); });
+$('chg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.sel = +b.dataset.i; render(); $('fieldbox').scrollIntoView?.({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); });
+const step = dir => { const r = $('rail'), w = r.querySelector('.chip')?.offsetWidth || 150; r.scrollBy({ left: dir * (w + 8) * 2, behavior: reduce ? 'auto' : 'smooth' }); };
+$('prev').addEventListener('click', () => step(-1)); $('next').addEventListener('click', () => step(1));
+$('rail').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
+for (const [id, v] of [['s-all', 'all'], ['s-air', 'air'], ['s-chg', 'chg']]) $(id).addEventListener('click', () => {
+  S.show = v; for (const k of ['s-all', 's-air', 's-chg']) $(k).setAttribute('aria-pressed', k === id); placeBalls(false);
+});
+$('ev').addEventListener('input', e => { S.ev = +e.target.value; $('evo').textContent = S.ev > 40 ? S.ev + ' mph' : 'Any'; placeBalls(false); });
+svg.addEventListener('click', e => {
+  const m = svg.getScreenCTM(); if (!m) return;
+  const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+  const d = data(S.h), cur = d.res[S.p], home = d.res[d.h.home];
+  let best = null, bd = 18 * 18;
+  d.balls.forEach((b, i) => {
+    if (!visible(b, change(home[i], cur[i]))) return;
+    const q = xy(cur[i].r, b.sp), dd = (q[0] - pt.x) ** 2 + (q[1] - pt.y) ** 2;
+    if (dd < bd) { bd = dd; best = i; }
+  });
+  S.sel = best; detail(); changes(); placeBalls(false);
+});
+let playing = 0;
+$('play').addEventListener('click', () => {
+  const btn = $('play');
+  if (playing) { playing = 0; S.prog = 1; btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Replay the season'; $('thru').textContent = ''; placeBalls(false); scoreboard(); return; }
+  const d = data(S.h), t0 = performance.now(), dur = reduce ? 1 : 6000, id = playing = performance.now();
+  btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Stop';
+  const tick = now => {
+    if (playing !== id) return;
+    S.prog = Math.min(1, (now - t0) / dur);
+    const n = Math.min(d.balls.length - 1, Math.floor(S.prog * d.balls.length));
+    $('thru').textContent = S.prog < 1 ? `Through ${d.balls[n].date}` : 'Full season';
+    placeBalls(false); scoreboard();
+    if (S.prog < 1) requestAnimationFrame(tick); else { playing = 0; btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Replay the season'; }
+  };
+  S.prog = 0; placeBalls(false); requestAnimationFrame(tick);
+});
+const sizer = new ResizeObserver(() => { if (S.sel != null) detail(); });
+sizer.observe($('detail'));
+
+function start(saved) {
+  saved = saved || {};
+  if (D.HITTERS.some(h => h.id === saved.h)) S.h = saved.h;
+  if (P.some(p => p.id === saved.p)) S.p = saved.p;
+  if (['all', 'air', 'chg'].includes(saved.show)) { S.show = saved.show; for (const [k, v] of [['s-all', 'all'], ['s-air', 'air'], ['s-chg', 'chg']]) $(k).setAttribute('aria-pressed', v === S.show); }
+  if (saved.ev >= 40 && saved.ev <= 110) { S.ev = saved.ev; $('ev').value = S.ev; $('evo').textContent = S.ev > 40 ? S.ev + ' mph' : 'Any'; }
+  // open on the season's longest homer that the new park takes away or adds, so the tool starts mid-use
+  const d = data(S.h), home = d.res[d.h.home], cur = d.res[S.p];
+  let pick = null;
+  d.balls.forEach((b, i) => { const c = change(home[i], cur[i]); if ((c === 'gain' || c === 'lose') && (pick == null || b.ev > d.balls[pick].ev)) pick = i; });
+  S.sel = pick;
+  render({ pulse: true });
+  requestAnimationFrame(() => { const c = $('rail').querySelector('[aria-pressed=true]'); if (c) $('rail').scrollLeft = c.offsetLeft - 8; });
+}
+try { window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {}); } catch (e) { start({}); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin lab</title>
+<meta name="claude:search" content="A Diamond Dash prototype where you build a baseball pitch: pick a pitch type, dial spin rate, spin axis on a clock face, spin efficiency, velocity and arm slot, and watch the spinning seams and the ball's flight from the catcher's view and the side. A movement plot shows league clouds, a card names and grades your pitch, a tunnel mode overlays two pitches to see where they split, and you can save a pitcher's arsenal of up to four pitches, pitch an inning against invented hitters with a count and box line, and get a scouting report. Like a pitch design lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1512;--band:#101d19;--panel:#13231e;--line:#24392f;--ink:#f1efe7;--soft:#a9b8b0;--mute:#71857b;
+  --gain:#6fe3ff;--lose:#ff6a4d;--hr:#fff1cf;--pc:#ff6b4f;
+  --cond:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;--body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gain);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left,0px)) 0 max(14px,env(safe-area-inset-right,0px))}
+header{background:radial-gradient(120% 140% at 50% -40%,#1f4a36 0,var(--band) 55%);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:16px;padding-bottom:10px}
+.brand{font:600 15px var(--cond);color:var(--soft);margin:0 0 2px}
+h1{font:700 clamp(34px,7vw,52px)/1.02 var(--cond);margin:0}
+.sub{color:var(--soft);margin:6px 0 0;max-width:62ch}
+.rail{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 6px;scrollbar-width:thin}
+.chip{flex:none;scroll-snap-align:start;background:#0f1c18;border:1px solid var(--line);border-radius:12px;padding:7px 12px 8px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font:600 17px/1 var(--cond)}
+.chip i{width:10px;height:10px;border-radius:50%;flex:none}
+.chip[aria-pressed=true]{border-color:var(--ink);background:#183128}
+.chip.surp{border-style:dashed;color:var(--hr)}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-top:12px;padding-bottom:26px}
+@media(min-width:900px){main .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.side{grid-column:2;grid-row:1/span 5}.left{grid-column:1}}
+.left,.side{display:grid;gap:12px}
+.find{font:600 clamp(21px,4.4vw,28px)/1.15 var(--cond);margin:0}
+.find em{font-style:normal;color:var(--gain)}
+.stage{position:relative;background:#07100d;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+@media(max-width:899px) and (min-height:620px){.stage{position:sticky;top:6px;z-index:4;box-shadow:0 10px 24px #000a}}
+#cv{display:block;width:100%;height:min(68vw,37vh,460px);touch-action:manipulation}
+@media(min-width:900px){#cv{height:440px}}
+.stag{position:absolute;left:12px;top:9px;font:600 15px var(--cond);color:var(--soft);pointer-events:none}
+.stag b{color:var(--ink)}
+.sbar{position:absolute;right:8px;top:7px;display:flex;gap:6px}
+.sbar button{background:#0b1512cc;border:1px solid var(--line);border-radius:10px;min-height:36px;padding:0 10px;cursor:pointer;font:600 15px var(--cond)}
+.sbar button[aria-pressed=true]{border-color:var(--gain);color:var(--gain)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#0e1b17;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.board div{padding:8px 4px 9px;text-align:center;border-left:1px solid var(--line)}
+.board div:first-child{border-left:0}
+.board small{display:block;font-size:13px;color:var(--soft)}
+.board b{display:block;font:700 clamp(23px,5.5vw,32px)/1.05 var(--cond)}
+.board span{display:block;font:500 13px/1.25 var(--body);color:var(--mute)}
+.board .up{color:var(--gain)}.board .dn{color:var(--lose)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.panel h2{font:600 22px/1.1 var(--cond);margin:0 0 6px}
+.panel p{margin:4px 0;color:var(--soft)}
+.panel p b{color:var(--ink);font-weight:600}
+.ctrls{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:560px){.ctrls{grid-template-columns:240px minmax(0,1fr);align-items:center}}
+.dialbox{position:relative;width:240px;height:240px;margin:0 auto}
+.dialbox canvas{position:absolute;left:50%;top:50%;width:128px;height:128px;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
+#dial{position:absolute;inset:0;width:240px;height:240px;touch-action:none;cursor:grab;border-radius:50%}
+#dial:active{cursor:grabbing}
+.dialcap{text-align:center;color:var(--soft);font-size:14px;margin-top:2px}
+.dialcap b{font:700 22px var(--cond);color:var(--ink);margin-right:4px}
+.sl{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center}
+.row label{font-size:15px;color:var(--soft)}
+.row output{font:600 19px var(--cond);text-align:right}
+.row output small{font:500 13px var(--body);color:var(--mute);margin-left:4px}
+.row input{grid-column:1/-1}
+input[type=range]{width:100%;accent-color:var(--pc);height:30px;margin:0}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#0d1915;border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:8px;min-height:40px;cursor:pointer;color:var(--soft);font-weight:500}
+.seg button[aria-pressed=true]{background:#24443a;color:var(--ink)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hint{color:var(--mute);font-size:13px;margin:0}
+.hint button{background:none;border:0;color:var(--gain);padding:0;cursor:pointer;text-decoration:underline;font-size:13px;min-height:0}
+.card{position:relative;overflow:hidden}
+.card .kind{font:600 15px var(--cond);color:var(--soft);margin:0}
+.card .nm{font:700 clamp(34px,8vw,46px)/1 var(--cond);margin:2px 0 0;color:var(--pc)}
+.card .subl{color:var(--ink);margin:4px 0 0}
+.nick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.nick q{font:600 22px var(--cond);color:var(--hr);quotes:'“' '”'}
+.btn{background:#0f1c18;border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer;font:600 16px var(--cond)}
+.btn.main{background:var(--ink);color:#0b1512;border-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.scale{margin-top:10px}
+.scale .tr{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,#3a2622,#2c4a3e 45%,#2f6b56 70%,#6fe3ff)}
+.scale .mk{position:absolute;top:-5px;width:6px;height:22px;border-radius:3px;background:var(--ink);transform:translateX(-50%);transition:left .4s}
+.scale .lb{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.stats div{background:#0e1b17;border-radius:10px;padding:8px 10px}
+.stats small{display:block;color:var(--soft);font-size:13px}
+.stats b{font:700 28px/1.05 var(--cond)}
+.stats span{color:var(--soft);font-size:14px;margin-left:4px}
+#mv{display:block;width:100%;height:auto;touch-action:manipulation}
+#mv text{font-family:var(--cond)}
+#sv{display:block;width:100%;height:190px}
+.tun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.tun div{background:#0e1b17;border-radius:10px;padding:8px}
+.tun small{display:block;color:var(--soft);font-size:13px;line-height:1.25}
+.tun b{font:700 26px/1.1 var(--cond)}
+.verdict{font:600 19px/1.2 var(--cond);color:var(--hr);margin:10px 0 0}
+body[data-mode=duel] .b-only{display:none}body:not([data-mode=duel]) .d-only{display:none}
+.mode button{min-height:46px;font:600 18px var(--cond)}
+.ars .ah{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ars .ah p{margin:0;color:var(--soft)}.ars .ah b{color:var(--ink);font:700 21px var(--cond)}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(min-width:560px){.slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.slot{background:#0f1c18;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:7px 10px;text-align:left;cursor:pointer;min-height:56px}
+.slot[aria-pressed=true]{border-color:var(--ink);border-left-color:var(--c);background:#183128}
+.slot b{display:block;font:600 18px/1.1 var(--cond);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.slot span{font-size:13px;color:var(--soft)}
+.slot.add{border:1px dashed var(--line);color:var(--hr);display:grid;place-items:center;font:600 17px var(--cond)}
+.cnt{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.cnt>div{display:flex;align-items:center;gap:6px}
+.cnt .k{font:600 15px var(--cond);color:var(--soft)}
+.cnt .v{font:700 22px var(--cond)}
+.dots i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #3b5a4c;margin-right:3px;vertical-align:-1px}
+.dots.b i.on{background:#7fe38c;border-color:#7fe38c}.dots.s i.on{background:#ff6a4d;border-color:#ff6a4d}.dots.o i.on{background:#ffb547;border-color:#ffb547}
+.dgrid{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:12px;margin-top:10px;align-items:start}
+#aim{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointer}
+.pbtns{display:grid;gap:6px}
+.pb{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;background:#0f1c18;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;min-height:50px;padding:4px 10px;cursor:pointer;text-align:left;width:100%}
+.pb b{font:600 19px/1.15 var(--cond)}.pb span{color:var(--soft);font-size:13px;line-height:1.25}
+.pb:disabled{opacity:.45;cursor:default}
+.lab{font:600 15px var(--cond);color:var(--soft);margin:0 0 4px}
+.box{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.box li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#0f1c18;border-radius:10px;padding:7px 10px}
+.box b{font:600 17px var(--cond)}.box small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.box .r{font:700 19px var(--cond);text-align:right}
+.box .g{color:#7fe38c}.box .bad{color:var(--lose)}
+.ln{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center;background:#0e1b17;border-radius:10px;margin:6px 0 10px}
+.ln div{padding:6px 2px}.ln small{display:block;font-size:13px;color:var(--soft)}.ln b{font:700 24px var(--cond)}
+.scout .fv{display:flex;align-items:center;gap:12px;margin:6px 0 8px}.scout .fv b{font:700 60px/1 var(--cond);color:var(--hr)}
+.scout .fv span{color:var(--soft);line-height:1.3}.scout .fv span em{display:block;font:600 20px var(--cond);color:var(--ink);font-style:normal}
+.prow{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;margin:5px 0}
+.prow em{font-style:normal;font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.prow em small{color:var(--mute);font-size:13px;margin-left:4px}
+.prow s{display:block;height:12px;border-radius:4px;text-decoration:none}.prow b{font:600 19px var(--cond);text-align:right}
+.quote{font:600 21px/1.25 var(--cond);color:var(--ink);border-left:4px solid var(--hr);padding-left:12px;margin:12px 0 4px}
+.quote small{display:block;font:500 14px var(--body);color:var(--mute);margin-top:4px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.swap .left>*:not(.stage):not(.mode),body.swap .side>*{animation:rise .38s cubic-bezier(.2,.7,.2,1) both}
+body.swap .side>*:nth-child(2),body.swap .left>*:nth-child(4){animation-delay:.05s}body.swap .side>*:nth-child(3){animation-delay:.1s}
+@media(prefers-reduced-motion:reduce){body.swap .left>*,body.swap .side>*{animation:none}}
+.pb:not(:disabled):active{transform:scale(.97)}.pb{transition:transform .12s}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{padding-top:14px;padding-bottom:22px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="brand">Diamond Dash spin lab</p>
+    <h1>Build a pitch</h1>
+    <p class="sub">Spin it, tilt it, throw it. Build a pitcher's arsenal, then find out if it gets real hitters out.</p>
+    <div class="rail b-only" id="types" role="group" aria-label="Start from a pitch type"></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="left">
+      <div class="seg mode" role="group" aria-label="Mode"><button id="mB" aria-pressed="true">Build pitches</button><button id="mD" aria-pressed="false">Face hitters</button></div>
+      <p class="find" id="find" aria-live="polite"></p>
+      <section class="panel ars b-only" id="ars" aria-label="Your pitcher's arsenal"></section>
+      <div class="stage">
+        <canvas id="cv" aria-label="The pitch's flight from behind the plate"></canvas>
+        <div class="stag" id="stag"><b>Catcher's view</b></div>
+        <div class="sbar"><button id="slow" aria-pressed="true">Slow-mo</button><button id="again" class="b-only">Throw</button></div>
+      </div>
+      <section class="panel d-only" id="duel" aria-label="The at-bat">
+        <div class="cnt" id="cnt"></div>
+        <div class="dgrid">
+          <div><p class="lab">1. Tap where to aim</p><svg id="aim" viewBox="0 0 160 184" role="img" aria-label="Aim: the strike zone and just off it, from the catcher's view"></svg></div>
+          <div><p class="lab">2. Pick a pitch to throw</p><div id="pbtns" class="pbtns"></div></div>
+        </div>
+        <p class="hint" id="dhint" style="margin-top:8px"></p>
+      </section>
+      <div class="board b-only" id="board"></div>
+      <section class="panel ctrls b-only" aria-label="Shape the pitch">
+        <div>
+          <div class="dialbox">
+            <canvas id="ball" width="256" height="256" aria-hidden="true"></canvas>
+            <svg id="dial" viewBox="-120 -120 240 240" role="slider" tabindex="0" aria-label="Spin axis, as a clock face from the pitcher's view" aria-valuemin="0" aria-valuemax="719"></svg>
+          </div>
+          <p class="dialcap" id="dialcap"></p>
+        </div>
+        <div class="sl">
+          <div class="row"><label for="spin">Spin rate</label><output id="spino"></output><input type="range" id="spin" min="0" max="3400" step="10"></div>
+          <div class="row"><label for="eff">Spin efficiency</label><output id="effo"></output><input type="range" id="eff" min="0" max="100" step="1"></div>
+          <div class="row"><label for="velo">Velocity</label><output id="veloo"></output><input type="range" id="velo" min="65" max="104" step="0.5"></div>
+          <div class="row"><label for="slot">Arm slot</label><output id="sloto"></output><input type="range" id="slot" min="0" max="90" step="1"></div>
+          <div class="pair">
+            <div class="seg" role="group" aria-label="Grip"><button id="g4" aria-pressed="true">4-seam grip</button><button id="g2" aria-pressed="false">2-seam grip</button></div>
+            <div class="seg" role="group" aria-label="Throws"><button id="hR" aria-pressed="true">Righty</button><button id="hL" aria-pressed="false">Lefty</button></div>
+          </div>
+          <p class="hint" id="hint"></p>
+        </div>
+      </section>
+    </div>
+    <div class="side">
+      <section class="panel card b-only" id="card" aria-live="polite"></section>
+      <section class="panel d-only" id="boxp"></section>
+      <section class="panel b-only">
+        <h2>Where it lives</h2>
+        <p>Movement against the league's usual pitches. Tap a cloud to start from it.</p>
+        <svg id="mv" viewBox="-27 -27 54 54" role="img" aria-label="Movement plot: horizontal break against induced vertical break, with league clouds"></svg>
+      </section>
+      <section class="panel b-only">
+        <h2>From the side</h2>
+        <p id="svcap"></p>
+        <svg id="sv" aria-label="Side view of the flight, with a spinless ball for comparison"></svg>
+      </section>
+      <section class="panel b-only" id="tunnel"></section>
+      <section class="panel scout" id="scout" aria-live="polite"></section>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">Prototype physics for fun, not the Diamond Dash engine: movement grows with active spin and shrinks with speed, a 2-seam grip adds a little seam-shifted wake, and the league clouds are typical right-handed values. Grades and whiff rates are rough guesses. Drop the spin below 500 rpm and see what happens.</div></footer>
+<script src="model.js"></script>
+<script src="duel.js"></script>
+<script>
+{
+const M = window.SPIN, $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D2R = Math.PI / 180, SLOWSPIN = 30;
+const preset = (id, slot) => { const t = M.TYPE[id]; return { type: id, spin: t.spin, tilt: t.tilt, eff: t.eff, velo: t.v, seams: t.seams, aim: t.aim.slice() }; };
+const S = Object.assign(preset('FF'), { hand: 'R', slot: 45, slow: true, nick: 0, tunnel: false, partner: null, partnerPinned: false, throwN: 1, ars: [], act: -1, pname: '', mode: 'build', du: null });
+let F = null, J = null, PF = null, PJ = null, trail = [];
+
+/* ---- helpers ---- */
+const r1 = x => (Math.round(x * 10) / 10).toFixed(1).replace('-0.0', '0.0');
+const sgn = x => (x > 0.05 ? '+' : x < -0.05 ? '−' : '±') + r1(Math.abs(x));
+const tiltShown = () => S.hand === 'L' ? (12 - S.tilt + 12) % 12 : S.tilt;
+const clock = h => { let m = Math.round(((h % 12) + 12) % 12 * 60); let hh = Math.floor(m / 60), mm = m % 60; if (hh === 0) hh = 12; return hh + ':' + String(mm).padStart(2, '0'); };
+const color = id => (M.TYPE[id] || { color: '#e9e2c8' }).color;
+const slotWord = s => s < 15 ? 'over the top' : s < 35 ? 'high three-quarter' : s < 58 ? 'three-quarter' : s < 76 ? 'low three-quarter' : 'sidearm';
+function mul(A, B) { const C = []; for (let i = 0; i < 3; i++) { C[i] = []; for (let j = 0; j < 3; j++) C[i][j] = A[i][0] * B[0][j] + A[i][1] * B[1][j] + A[i][2] * B[2][j]; } return C; }
+function rot(a, th) { const [x, y, z] = a, c = Math.cos(th), s = Math.sin(th), C = 1 - c; return [[c + x * x * C, x * y * C - z * s, x * z * C + y * s], [y * x * C + z * s, c + y * y * C, y * z * C - x * s], [z * x * C - y * s, z * y * C + x * s, c + z * z * C]]; }
+function align(a, b) { const d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; let c = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; const l = Math.hypot(...c); if (l < 1e-6) return d > 0 ? rot([1, 0, 0], 0) : rot([1, 0, 0], Math.PI); c = c.map(v => v / l); return rot(c, Math.acos(Math.max(-1, Math.min(1, d)))); }
+const ap = (R, p) => [R[0][0] * p[0] + R[0][1] * p[1] + R[0][2] * p[2], R[1][0] * p[0] + R[1][1] * p[1] + R[1][2] * p[2], R[2][0] * p[0] + R[2][1] * p[1] + R[2][2] * p[2]];
+
+/* ---- the model, recomputed on every change ---- */
+let ALIGN = null, PALIGN = null;
+function compute() {
+  F = M.flight(S, S.hand, S.slot, S.throwN); J = M.judge(F, S);
+  ALIGN = mul(rot(F.axis, 0.6), align(M.SEAM_AXIS[S.seams], F.axis));
+  if (!S.partnerPinned) S.partner = preset(S.type === 'FF' ? 'CH' : 'FF');
+  PF = M.flight(S.partner, S.hand, S.slot, S.throwN + 7); PJ = M.judge(PF, S.partner);
+  PALIGN = mul(rot(PF.axis, 0.6), align(M.SEAM_AXIS[S.partner.seams], PF.axis));
+  document.documentElement.style.setProperty('--pc', color(J.id));
+}
+
+/* ---- the spinning ball ---- */
+let phi = 0, pphi = 0;
+function drawBall(ctx, x, y, r, R, axis, ang, view, pin) {
+  const W = rot(axis, ang), Rt = mul(W, R);
+  const P = view === 'P' ? p => [-p[0], -p[2], p[1]] : p => [p[0], -p[2], -p[1]];
+  if (pin) { const a = P(axis), L = r * 1.5; ctx.strokeStyle = '#ffffff55'; ctx.lineWidth = Math.max(2, r * 0.05); ctx.beginPath(); const s = a[2] < 0 ? 1 : -1; ctx.moveTo(x, y); ctx.lineTo(x + s * a[0] * L, y + s * a[1] * L); ctx.stroke(); }
+  const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
+  g.addColorStop(0, '#fffdf6'); g.addColorStop(0.65, '#efe9da'); g.addColorStop(1, '#b9b1a0');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  const pts = M.SEAM.map(p => P(ap(Rt, p)));
+  ctx.strokeStyle = '#c8322a'; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(1, r * 0.055);
+  ctx.beginPath();
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    if (a[2] > 0.02 && b[2] > 0.02) { ctx.moveTo(x + a[0] * r, y + a[1] * r); ctx.lineTo(x + b[0] * r, y + b[1] * r); }
+  }
+  ctx.stroke();
+  if (r > 20) { // stitches
+    ctx.lineWidth = Math.max(1, r * 0.03); ctx.beginPath();
+    for (let i = 0; i < pts.length; i += 3) {
+      const a = pts[i], b = pts[(i + 1) % pts.length]; if (a[2] < 0.12) continue;
+      const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, k = r * 0.075;
+      const cx = x + a[0] * r, cy = y + a[1] * r;
+      ctx.moveTo(cx + nx * k, cy + ny * k); ctx.lineTo(cx - dx / l * k * 0.6, cy - dy / l * k * 0.6); ctx.lineTo(cx - nx * k, cy - ny * k);
+    }
+    ctx.stroke();
+  }
+  // a soft rim shade so the sphere reads
+  const sh = ctx.createRadialGradient(x, y, r * 0.7, x, y, r);
+  sh.addColorStop(0, '#0000'); sh.addColorStop(1, '#0003'); ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  if (pin) { const a = P(axis), L = r * 1.5, s = a[2] >= 0 ? 1 : -1; ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, r * 0.05); ctx.beginPath(); ctx.moveTo(x + s * a[0] * r * 0.98, y + s * a[1] * r * 0.98); ctx.lineTo(x + s * a[0] * L, y + s * a[1] * L); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x + s * a[0] * L, y + s * a[1] * L, Math.max(3, r * 0.06), 0, 7); ctx.fill(); }
+}
+
+/* ---- the dial ---- */
+const dial = $('dial');
+function dialSVG() {
+  let h = `<circle r="112" fill="#0e1b17" stroke="#24392f" stroke-width="2"/>`;
+  for (let i = 0; i < 60; i++) { const a = i * 6 * D2R, big = i % 5 === 0, r0 = big ? 98 : 103; h += `<line x1="${(Math.sin(a) * r0).toFixed(1)}" y1="${(-Math.cos(a) * r0).toFixed(1)}" x2="${(Math.sin(a) * 108).toFixed(1)}" y2="${(-Math.cos(a) * 108).toFixed(1)}" stroke="${big ? '#a9b8b0' : '#3b5a4c'}" stroke-width="${big ? 2 : 1}"/>`; }
+  for (let i = 1; i <= 12; i++) { const a = i * 30 * D2R; h += `<text x="${(Math.sin(a) * 86).toFixed(1)}" y="${(-Math.cos(a) * 86 + 5).toFixed(1)}" text-anchor="middle" fill="#a9b8b0" font-size="15" font-family="Barlow Condensed,sans-serif" font-weight="600">${i}</text>`; }
+  h += `<g id="dhand"><line id="dline" x1="0" y1="-68" x2="0" y2="-100" stroke="var(--pc)" stroke-width="5" stroke-linecap="round"/><circle id="dknob" cy="-104" r="11" fill="var(--pc)" stroke="#0b1512" stroke-width="3"/></g>`;
+  h += `<text x="0" y="-38" text-anchor="middle" fill="#71857b" font-size="11" font-family="Barlow,sans-serif" id="dside1"></text>`;
+  dial.innerHTML = h;
+}
+function setDial() {
+  const t = tiltShown(), a = t * 30;
+  $('dhand').setAttribute('transform', `rotate(${a.toFixed(2)})`);
+  const mag = Math.hypot(F.hb, F.ivb), len = Math.max(4, Math.min(34, mag * 1.6));
+  $('dline').setAttribute('y1', (-66).toFixed(0)); $('dline').setAttribute('y2', (-66 - len).toFixed(0));
+  dial.setAttribute('aria-valuenow', Math.round(t * 60)); dial.setAttribute('aria-valuetext', clock(t));
+  const dir = [];
+  if (Math.abs(F.ivb) > 1.5) dir.push(F.ivb > 0 ? 'rides up' : 'dives');
+  if (Math.abs(F.hb) > 1.5) dir.push(`runs to his ${F.hb > 0 ? 'arm' : 'glove'} side`);
+  $('dialcap').innerHTML = `<b>${clock(t)}</b> tilt · ${S.spin < 500 ? 'barely spins' : dir.join(' and ') || 'hardly moves'}`;
+}
+let dragging = false;
+function dialFrom(e) {
+  const r = dial.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+  let h = (Math.atan2(x, -y) / D2R / 30 + 12) % 12; h = Math.round(h * 12) / 12;
+  S.tilt = S.hand === 'L' ? (12 - h) % 12 : h; changed('tilt');
+}
+dial.addEventListener('pointerdown', e => { dragging = true; dial.setPointerCapture(e.pointerId); dialFrom(e); });
+dial.addEventListener('pointermove', e => { if (dragging) dialFrom(e); });
+dial.addEventListener('pointerup', () => { dragging = false; });
+dial.addEventListener('keydown', e => {
+  const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!k) return; e.preventDefault();
+  const step = (S.hand === 'L' ? -k : k) / 12; S.tilt = ((S.tilt + step) % 12 + 12) % 12; changed('tilt');
+});
+
+/* ---- catcher's view ---- */
+const cv = $('cv'), ctx = cv.getContext('2d'), bg = document.createElement('canvas'), bgLab = document.createElement('canvas');
+let W = 0, H = 0, DPR = 1, f = 1, yh = 0, cam = [0, -7, 2.55];
+function proj(p) { const d = p[1] - cam[1]; return [W / 2 + f * (p[0] - cam[0]) / d, yh - f * (p[2] - cam[2]) / d, f / d]; }
+function poly(c, pts, fill) { c.beginPath(); pts.forEach((p, i) => { const q = proj(p); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.closePath(); c.fillStyle = fill; c.fill(); }
+function circlePts(cx, cy, r, n, ymin) { const o = []; for (let i = 0; i <= n; i++) { const a = 2 * Math.PI * i / n, y = cy + r * Math.cos(a); o.push([cx + r * Math.sin(a), Math.max(ymin, y), 0]); } return o; }
+function sizeCanvas() {
+  const r = cv.getBoundingClientRect(); DPR = Math.min(2, devicePixelRatio || 1);
+  W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; bg.width = bgLab.width = cv.width; bg.height = bgLab.height = cv.height;
+  f = Math.min(1.45 * W, 1.7 * H); yh = H * 0.46;
+  drawTunnel(bgLab.getContext('2d'));
+  const c = bg.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  // sky and stands
+  const sky = c.createLinearGradient(0, 0, 0, yh); sky.addColorStop(0, '#040908'); sky.addColorStop(0.7, '#0f2019'); sky.addColorStop(1, '#1b3328');
+  c.fillStyle = sky; c.fillRect(0, 0, W, yh + 2);
+  // the crowd: a dim band of seats with a few colors
+  const wallTop = yh - f * 9 / 407;
+  for (let i = 0; i < 260; i++) { const x = Math.random() * W, y = wallTop - 4 - Math.random() * (wallTop * 0.55); c.fillStyle = ['#2a3d35', '#33473f', '#3d3328', '#283a4a', '#41302f'][i % 5]; c.fillRect(x, y, 2, 2); }
+  // light towers with beams
+  for (const sx of [-1, 1]) {
+    const lx = W / 2 + sx * W * 0.43, ly = H * 0.06, bw = Math.max(26, W * 0.08);
+    c.strokeStyle = '#25382f'; c.lineWidth = 3; c.beginPath(); c.moveTo(lx, ly); c.lineTo(lx + sx * 6, wallTop); c.stroke();
+    const beam = c.createLinearGradient(lx, ly, W / 2, yh + 30); beam.addColorStop(0, '#fff6dc30'); beam.addColorStop(1, '#fff6dc00');
+    c.fillStyle = beam; c.beginPath(); c.moveTo(lx - bw / 2, ly); c.lineTo(lx + bw / 2, ly); c.lineTo(W / 2 + sx * W * 0.05, yh + 40); c.lineTo(W / 2 - sx * W * 0.35, yh + 40); c.closePath(); c.fill();
+    const g = c.createRadialGradient(lx, ly, 0, lx, ly, W * 0.4); g.addColorStop(0, '#fff6dc40'); g.addColorStop(1, '#fff6dc00'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#16241f'; c.fillRect(lx - bw / 2 - 2, ly - 8, bw + 4, 14);
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) { c.fillStyle = '#fffbea'; c.beginPath(); c.arc(lx - bw / 2 + 3 + i * (bw - 6) / 5, ly - 4 + j * 6, 1.8, 0, 7); c.fill(); }
+  }
+  c.fillStyle = '#1d3a2d'; c.fillRect(0, wallTop, W, f * 9 / 407 + 1);
+  // grass with mowing stripes
+  c.fillStyle = '#163a28'; c.fillRect(0, yh, W, H - yh);
+  for (let x = -80; x < 80; x += 8) if ((x / 8) % 2 === 0) poly(c, [[x, -4, 0], [x + 8, -4, 0], [x + 8, 420, 0], [x, 420, 0]], '#1a4430');
+  poly(c, circlePts(0, 60.5, 95, 90, -4), '#5d4331');
+  poly(c, [[0, 0, 0], [63.6, 63.6, 0], [0, 127.3, 0], [-63.6, 63.6, 0]].map(p => p), '#174029');
+  poly(c, circlePts(0, 59.5, 9, 40, -4), '#6a4c37');
+  poly(c, [[-1, 60.4, 0.8], [1, 60.4, 0.8], [1, 60.6, 0.8], [-1, 60.6, 0.8]], '#f3f1ea');
+  poly(c, circlePts(0, 0, 13, 40, -4.5), '#5d4331');
+  // foul lines and plate
+  c.strokeStyle = '#f3f1eacc'; c.lineWidth = 2;
+  for (const s of [-1, 1]) { const a = proj([s * 1.2, 1.2, 0]), b = proj([s * 300, 300, 0]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  poly(c, [[-0.71, 1.42, 0], [0.71, 1.42, 0], [0.71, 0.71, 0], [0, 0, 0], [-0.71, 0.71, 0]], '#f3f1ea');
+  // haze over the field
+  const hz = c.createLinearGradient(0, yh - 30, 0, yh + 50); hz.addColorStop(0, '#cfe8dc00'); hz.addColorStop(0.5, '#cfe8dc12'); hz.addColorStop(1, '#cfe8dc00'); c.fillStyle = hz; c.fillRect(0, yh - 30, W, 80);
+  zone(c);
+}
+// a strike zone, drawn on either scene
+function zone(c) {
+  const z0 = proj([-0.83, 0.7, 3.5]), z1 = proj([0.83, 0.7, 1.6]);
+  c.fillStyle = '#ffffff08'; c.fillRect(z0[0], z0[1], z1[0] - z0[0], z1[1] - z0[1]);
+  c.strokeStyle = '#ffffff2a'; c.lineWidth = 1;
+  for (let i = 1; i < 3; i++) { const x = z0[0] + (z1[0] - z0[0]) * i / 3, y = z0[1] + (z1[1] - z0[1]) * i / 3; c.beginPath(); c.moveTo(x, z0[1]); c.lineTo(x, z1[1]); c.moveTo(z0[0], y); c.lineTo(z1[0], y); c.stroke(); }
+  c.strokeStyle = '#f3f1eab0'; c.lineWidth = 2; c.strokeRect(z0[0], z0[1], z1[0] - z0[0], z1[1] - z0[1]);
+}
+// the build scene: an indoor pitching tunnel with netting, turf and overhead lights
+function drawTunnel(c) {
+  c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const XW = 7, ZC = 11.5, Y0 = -4.5, Y1 = 68;
+  c.fillStyle = '#0a1311'; c.fillRect(0, 0, W, H);
+  const pl = (pts, fill) => poly(c, pts, fill);
+  // back wall, side walls, ceiling, floor
+  pl([[-XW, Y1, 0], [XW, Y1, 0], [XW, Y1, ZC], [-XW, Y1, ZC]], '#111d19');
+  pl([[-XW, Y0, 0], [-XW, Y1, 0], [-XW, Y1, ZC], [-XW, Y0, ZC]], '#0f1a17');
+  pl([[XW, Y0, 0], [XW, Y1, 0], [XW, Y1, ZC], [XW, Y0, ZC]], '#0f1a17');
+  pl([[-XW, Y0, ZC], [XW, Y0, ZC], [XW, Y1, ZC], [-XW, Y1, ZC]], '#0c1513');
+  pl([[-XW, Y0, 0], [XW, Y0, 0], [XW, Y1, 0], [-XW, Y1, 0]], '#1e6a3f');
+  // turf stripes and the lane
+  for (let y = Y0; y < Y1; y += 6) if (Math.round((y - Y0) / 6) % 2 === 0) pl([[-XW, y, 0], [XW, y, 0], [XW, y + 6, 0], [-XW, y + 6, 0]], '#21733f');
+  pl([[-2.2, 2, 0], [2.2, 2, 0], [2.2, 56, 0], [-2.2, 56, 0]], '#1a5e37');
+  // overhead lights and their pools on the turf
+  for (const y of [6, 22, 38, 54]) {
+    pl([[-1.6, y, ZC - 0.05], [1.6, y, ZC - 0.05], [1.6, y + 1.2, ZC - 0.05], [-1.6, y + 1.2, ZC - 0.05]], '#fffbea');
+    const q = proj([0, y + 0.6, 0]), g = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], q[2] * 7);
+    g.addColorStop(0, '#fff6dc2e'); g.addColorStop(1, '#fff6dc00'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  }
+  // portable mound and plate
+  pl(circlePts(0, 59.5, 6, 40, -4), '#6a4c37');
+  pl([[-1, 60.4, 0.6], [1, 60.4, 0.6], [1, 60.6, 0.6], [-1, 60.6, 0.6]], '#f3f1ea');
+  pl([[-0.71, 1.42, 0], [0.71, 1.42, 0], [0.71, 0.71, 0], [0, 0, 0], [-0.71, 0.71, 0]], '#f3f1ea');
+  // netting: a mesh on every wall
+  c.strokeStyle = '#c9d6cf26'; c.lineWidth = 1;
+  const seg = (a, b) => { const p = proj(a), q = proj(b); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); };
+  for (let z = 0.75; z < ZC; z += 0.75) for (const x of [-XW, XW]) seg([x, Y0, z], [x, Y1, z]);
+  for (let x = -XW + 0.75; x < XW; x += 0.75) seg([x, Y0, ZC], [x, Y1, ZC]);
+  for (let y = Y0 + 1.5; y < Y1; y += 1.5) { seg([-XW, y, 0], [-XW, y, ZC]); seg([XW, y, 0], [XW, y, ZC]); seg([-XW, y, ZC], [XW, y, ZC]); }
+  for (let x = -XW; x <= XW; x += 0.75) seg([x, Y1, 0], [x, Y1, ZC]);
+  for (let z = 0; z <= ZC; z += 0.75) seg([-XW, Y1, z], [XW, Y1, z]);
+  // the frame posts and a padded sign on the back net
+  c.strokeStyle = '#2f4a40'; c.lineWidth = 3;
+  for (const y of [Y0 + 0.5, 20, 44]) { seg([-XW, y, 0], [-XW, y, ZC]); seg([XW, y, 0], [XW, y, ZC]); seg([-XW, y, ZC], [XW, y, ZC]); }
+  zone(c);
+}
+
+/* ---- visual effects: particles, rings, the mitt, flashes, shake ---- */
+const FX = { parts: [], rings: [], mitt: null, shake: 0, flash: 0, twinkles: [], queue: [], modeAt: -1e9, from: null, dt: 0.016, arrived: -1 };
+const MAXP = 220, rnd = (a, b) => a + Math.random() * (b - a);
+function spawn(o) { if (reduce || FX.parts.length >= MAXP) return; FX.parts.push(o); }
+function burst(x, y, n, o) {
+  for (let i = 0; i < n; i++) {
+    const a = o.spread ? (o.a0 || 0) + (Math.random() - 0.5) * o.spread : Math.random() * Math.PI * 2, sp = o.sp * rnd(0.35, 1.15);
+    spawn({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: o.g || 0, life: 0, max: o.life * rnd(0.6, 1.2), col: o.cols[i % o.cols.length], size: o.size * rnd(0.6, 1.4), kind: o.kind || 'dot', rot: rnd(0, 6), vr: rnd(-12, 12), drag: o.drag ?? 0.985 });
+  }
+}
+function ring(x, y, r0, r1, col, life, w) { if (!reduce) FX.rings.push({ x, y, r0, r1, col, life: 0, max: life, w }); }
+function later(ms, fn) { FX.queue.push({ at: performance.now() + ms, fn }); }
+function fireworks(n) {
+  for (let i = 0; i < n; i++) later(250 + i * 380, () => {
+    const x = rnd(W * 0.2, W * 0.8), y = rnd(H * 0.08, H * 0.3), cols = [['#ff6b4f', '#fff1cf'], ['#6fe3ff', '#ffffff'], ['#ffb547', '#fff1cf'], ['#bf8cff', '#7fe38c']][i % 4];
+    burst(x, y, 34, { sp: 150, life: 1.1, size: 2.2, cols, g: 70, drag: 0.97, kind: 'spark' }); ring(x, y, 2, 46, cols[0], 0.6, 3);
+  });
+}
+function paintBg(now, scene) {
+  let ox = 0, oy = 0;
+  if (FX.shake > 0.2 && !reduce) { ox = rnd(-1, 1) * FX.shake; oy = rnd(-1, 1) * FX.shake; FX.shake *= 0.86; } else FX.shake = 0;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const k = Math.min(1, (now - FX.modeAt) / 420);
+  if (k < 1 && FX.from && FX.from !== scene) { ctx.drawImage(FX.from, ox * DPR, oy * DPR); ctx.globalAlpha = k; }
+  ctx.drawImage(scene, ox * DPR, oy * DPR); ctx.globalAlpha = 1;
+  ctx.setTransform(DPR, 0, 0, DPR, ox * DPR, oy * DPR);
+  if (scene === bg && !reduce) { // camera flashes in the stands
+    if (Math.random() < 0.12 && FX.twinkles.length < 10) FX.twinkles.push({ x: rnd(0, W), y: rnd(H * 0.12, yh - f * 9 / 407 - 6), life: 0 });
+    FX.twinkles = FX.twinkles.filter(t => { t.life += FX.dt; if (t.life > 0.35) return false; const a = 1 - t.life / 0.35; ctx.fillStyle = `rgba(255,252,235,${a})`; ctx.fillRect(t.x - 2, t.y - 0.5, 4, 1); ctx.fillRect(t.x - 0.5, t.y - 2, 1, 4); return true; });
+  }
+}
+function drawMitt(now) {
+  const m = FX.mitt; if (!m) return;
+  const age = (now - m.t0) / 1000; if (age > 1.2) { FX.mitt = null; return; }
+  const pop = reduce ? 1 : age < 0.14 ? 1 + 0.2 * Math.sin(age / 0.14 * Math.PI) : 1, r = m.r * pop;
+  ctx.save(); ctx.translate(m.x, m.y + (age < 0.14 && !reduce ? age * 30 : 0)); ctx.globalAlpha = age > 0.9 ? (1.2 - age) / 0.3 : 1;
+  const g = ctx.createRadialGradient(-r * 0.3, -r * 0.4, r * 0.1, 0, 0, r * 1.25); g.addColorStop(0, '#b98250'); g.addColorStop(1, '#4b2a14');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, r, r * 1.08, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(r * 0.92, r * 0.2, r * 0.36, r * 0.58, -0.5, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#2a170a'; ctx.lineWidth = Math.max(1, r * 0.06);
+  for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(i * r * 0.33, -r * 0.95); ctx.quadraticCurveTo(i * r * 0.36, -r * 0.3, i * r * 0.28, r * 0.25); ctx.stroke(); }
+  ctx.fillStyle = '#3a200e'; ctx.fillRect(-r * 0.58, r * 0.55, r * 1.16, r * 0.3);
+  ctx.strokeStyle = '#d9b98a'; ctx.lineWidth = Math.max(1, r * 0.04); ctx.setLineDash([r * 0.09, r * 0.09]); ctx.beginPath(); ctx.moveTo(-r * 0.52, r * 0.7); ctx.lineTo(r * 0.52, r * 0.7); ctx.stroke(); ctx.setLineDash([]);
+  ctx.restore();
+}
+function drawFX(now) {
+  const dt = FX.dt;
+  FX.queue = FX.queue.filter(q => { if (now >= q.at) { q.fn(); return false; } return true; });
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  FX.rings = FX.rings.filter(r => { r.life += dt; const k = r.life / r.max; if (k >= 1) return false; ctx.globalAlpha = (1 - k) * 0.9; ctx.strokeStyle = r.col; ctx.lineWidth = r.w * (1 - k) + 0.5; ctx.beginPath(); ctx.arc(r.x, r.y, r.r0 + (r.r1 - r.r0) * (1 - (1 - k) ** 3), 0, 7); ctx.stroke(); return true; });
+  ctx.globalCompositeOperation = 'source-over';
+  FX.parts = FX.parts.filter(p => {
+    p.life += dt; if (p.life >= p.max) return false;
+    p.vx *= p.drag; p.vy = p.vy * p.drag + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+    const k = 1 - p.life / p.max; ctx.globalAlpha = Math.min(1, k * 1.6); ctx.fillStyle = p.col;
+    if (p.kind === 'conf') { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillRect(-p.size / 2, -p.size / 4, p.size, Math.max(1, p.size / 2 * Math.abs(Math.cos(p.rot * 2)))); ctx.restore(); }
+    else if (p.kind === 'spark') { ctx.strokeStyle = p.col; ctx.lineWidth = Math.max(0.6, p.size * k); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 0.035, p.y - p.vy * 0.035); ctx.stroke(); }
+    else if (p.kind === 'dust') { ctx.globalAlpha = k * 0.4; ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (1.8 - k), 0, 7); ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(p.x, p.y, p.size * k + 0.5, 0, 7); ctx.fill(); }
+    return true;
+  });
+  ctx.restore();
+  if (FX.flash > 0 && !reduce) { ctx.fillStyle = `rgba(255,248,225,${FX.flash.toFixed(3)})`; ctx.fillRect(-20, -20, W + 40, H + 40); FX.flash = Math.max(0, FX.flash - dt * 1.4); }
+}
+// a glowing, spin-colored streak behind the ball
+function streak(fl, t, col, al) {
+  const n = 14, pts = [];
+  for (let i = 0; i <= n; i++) pts.push(proj(fl.pos(Math.max(0, t - 0.1 * (1 - i / n)))));
+  ctx.save(); ctx.lineCap = 'round';
+  if (!reduce) {
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 1; i < pts.length; i++) { const k = i / n; ctx.globalAlpha = 0.14 * k * al; ctx.strokeStyle = col; ctx.lineWidth = Math.max(3, pts[i][2] * 0.6 * k); ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke(); }
+    const q = pts[n], gl = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], Math.max(8, q[2] * 0.5));
+    gl.addColorStop(0, col + '88'); gl.addColorStop(1, col + '00'); ctx.globalAlpha = al; ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(8, q[2] * 0.5), 0, 7); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  for (let i = 1; i < pts.length; i++) { const k = i / n; ctx.globalAlpha = 0.7 * k * al; ctx.strokeStyle = i > n - 3 ? '#fffaf0' : col; ctx.lineWidth = Math.max(1, pts[i][2] * 0.2 * k); ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke(); }
+  ctx.restore();
+}
+function mittAt(p, soft) {
+  const q = proj(p), m = { x: q[0], y: q[1], r: Math.max(14, 0.5 * f / 6.2), t0: performance.now() };
+  FX.mitt = m;
+  ring(q[0], q[1], m.r * 0.6, m.r * 2.1, soft ? '#a9b8b0' : '#ffffff', 0.45, soft ? 2 : 4);
+  if (!soft) burst(q[0], q[1] + m.r * 0.4, 14, { sp: 70, life: 0.7, size: 5, cols: ['#c9a27a', '#a88560', '#e3cfb0'], g: -20, kind: 'dust', drag: 0.93 });
+}
+
+let t0 = performance.now(), last = t0;
+const HOLD = 1.5;
+function flightDur(T) { return S.slow ? T * 6 : T; }
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; FX.dt = dt;
+  if (!reduce) { phi += 2 * Math.PI * (S.spin / 60) / SLOWSPIN * dt; pphi += 2 * Math.PI * (S.partner.spin / 60) / SLOWSPIN * dt; }
+  // the dial's ball
+  const bc = $('ball').getContext('2d'); bc.setTransform(1, 0, 0, 1, 0, 0); bc.clearRect(0, 0, 256, 256);
+  drawBall(bc, 128, 128, 84, ALIGN, F.axis, phi, 'P', true);
+  if (S.mode === 'duel') { drawDuel(now); requestAnimationFrame(frame); return; }
+  // the flight
+  const Tm = Math.max(F.T, S.tunnel ? PF.T : 0), dur = flightDur(Tm), el = (now - t0) / 1000;
+  let tt = reduce ? Tm : Math.min(Tm, el / dur * Tm);
+  if (!reduce && el > dur + HOLD) { t0 = now; S.throwN++; if (F.knuck) compute(); tt = 0; }
+  draw(tt, now);
+  requestAnimationFrame(frame);
+}
+function pathOf(fl, upto, n) { const o = []; for (let i = 0; i <= n; i++) o.push(proj(fl.pos(upto * i / n))); return o; }
+function line(pts, col, w, dash) { ctx.setLineDash(dash || []); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.setLineDash([]); }
+function draw(tt, now) {
+  paintBg(now, bgLab);
+  const rel = proj([F.rel.x, F.rel.y, F.rel.z]);
+  // arm slot: shoulder to hand
+  const sh = proj([F.rel.x * 0.28, F.rel.y + 0.6, 5.1]);
+  ctx.strokeStyle = '#f1efe755'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.lineTo(rel[0], rel[1]); ctx.stroke();
+  ctx.fillStyle = '#f1efe733'; ctx.beginPath(); ctx.arc(sh[0], sh[1] - 4, 3.4, 0, 7); ctx.fill();
+  const glow = ctx.createRadialGradient(rel[0], rel[1], 0, rel[0], rel[1], 16); glow.addColorStop(0, '#fff6dcaa'); glow.addColorStop(1, '#fff6dc00'); ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(rel[0], rel[1], 16, 0, 7); ctx.fill();
+  const pitches = S.tunnel ? [[PF, PALIGN, pphi, color(PJ.id), 0.75], [F, ALIGN, phi, color(J.id), 1]] : [[F, ALIGN, phi, color(J.id), 1]];
+  // guide paths
+  for (const [fl, , , col] of pitches) { const pts = pathOf(fl, fl.T, 40); ctx.globalAlpha = 0.22; line(pts, col, 2); ctx.globalAlpha = 1; }
+  const done = tt >= F.T - 1e-6;
+  // the spinless ghost, once the real ball has arrived
+  if (done) {
+    const g = proj(F.gEnd), e = proj(F.end);
+    line(pathOf({ pos: F.ghost }, F.T, 30), '#fff1cf55', 1.5, [5, 6]);
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = '#fff1cfaa'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(g[0], g[1], Math.max(4, 0.12 * g[2]), 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#fff1cf'; ctx.font = '600 14px "Barlow Condensed",sans-serif'; ctx.textAlign = 'center';
+    const gy = Math.min(H - 8, g[1] + Math.max(4, 0.12 * g[2]) + 15); ctx.fillText('no spin', g[0], gy);
+    // arrow: what the spin did
+    const dx = e[0] - g[0], dy = e[1] - g[1], L = Math.hypot(dx, dy);
+    if (L > 14) {
+      const ux = dx / L, uy = dy / L, sx = g[0] + ux * 8, sy = g[1] + uy * 8, ex = e[0] - ux * 12, ey = e[1] - uy * 12;
+      ctx.strokeStyle = color(J.id); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.fillStyle = color(J.id); ctx.beginPath(); ctx.moveTo(ex + ux * 6, ey + uy * 6); ctx.lineTo(ex - ux * 6 - uy * 6, ey - uy * 6 + ux * 6); ctx.lineTo(ex - ux * 6 + uy * 6, ey - uy * 6 - ux * 6); ctx.closePath(); ctx.fill();
+      const moved = Math.hypot(F.end[0] - F.gEnd[0], F.end[2] - F.gEnd[2]) * 12;
+      ctx.fillStyle = '#f1efe7'; ctx.font = '700 17px "Barlow Condensed",sans-serif';
+      let nx = -uy, ny = ux; if (ny > 0) { nx = -nx; ny = -ny; }
+      const mx = (sx + ex) / 2 + nx * 18, my = (sy + ey) / 2 + ny * 18 + 5;
+      ctx.fillText(`spin moved it ${Math.round(moved)} in`, Math.max(60, Math.min(W - 60, mx)), Math.max(30, Math.min(H - 10, my)));
+    }
+  }
+  // the balls and their trails
+  for (const [fl, R, ang, col, al] of pitches) {
+    const t = Math.min(tt, fl.T);
+    if (tt < fl.T + 0.12) streak(fl, t, col, al);
+    ctx.globalAlpha = al;
+    const q = proj(fl.pos(t)), rr = Math.max(2.5, 0.121 * q[2]);
+    drawBall(ctx, q[0], q[1], rr, R, fl.axis, ang, 'C', false);
+    ctx.globalAlpha = 1;
+  }
+  // the ball hits the back net: a ripple where it lands
+  if (done && FX.arrived !== S.throwN) { FX.arrived = S.throwN; const e = proj(F.end); ring(e[0], e[1], 4, 34, color(J.id), 0.6, 3); ring(e[0], e[1], 2, 20, '#ffffff', 0.4, 2); }
+  // tunnel: where the hitter must decide
+  if (S.tunnel) {
+    const a = proj(F.at(M.DECIDE)), b = proj(PF.at(M.DECIDE));
+    const seen = tt >= Math.min(F.tAt(M.DECIDE), PF.tAt(M.DECIDE));
+    if (seen) {
+      ctx.strokeStyle = '#fff1cf'; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
+      const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, rr = Math.max(10, Math.hypot(a[0] - b[0], a[1] - b[1]) / 2 + 8);
+      ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#fff1cf'; ctx.font = '600 14px "Barlow Condensed",sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('hitter decides here', Math.min(W - 110, cx + rr + 6), cy + 4);
+    }
+  }
+  drawFX(now);
+}
+
+/* ---- movement plot ---- */
+const mv = $('mv');
+function mvSVG() {
+  let h = `<rect x="-27" y="-27" width="54" height="54" fill="#0e1b17" rx="2"/>`;
+  for (const g of [-20, -10, 10, 20]) h += `<line x1="${g}" y1="-25" x2="${g}" y2="25" stroke="#1f332b" stroke-width=".15"/><line x1="-25" y1="${g}" x2="25" y2="${g}" stroke="#1f332b" stroke-width=".15"/>`;
+  h += `<line x1="0" y1="-25" x2="0" y2="25" stroke="#3b5a4c" stroke-width=".22"/><line x1="-25" y1="0" x2="25" y2="0" stroke="#3b5a4c" stroke-width=".22"/>`;
+  for (const g of [-20, -10, 10, 20]) h += `<text x="${g}" y="26.2" fill="#71857b" font-size="1.9" text-anchor="middle">${Math.abs(g)}</text><text x="-26.2" y="${-g + 0.6}" fill="#71857b" font-size="1.9" text-anchor="start">${g}</text>`;
+  h += `<text x="24.6" y="23.6" fill="#a9b8b0" font-size="2" text-anchor="end">arm side →</text><text x="-24.6" y="23.6" fill="#a9b8b0" font-size="2">← glove side</text><text x="0.8" y="-24.4" fill="#a9b8b0" font-size="2">rides up ↑ in</text><text x="0.8" y="24.4" fill="#a9b8b0" font-size="2">dives ↓</text>`;
+  for (const t of M.TYPES) h += `<g class="cl" data-t="${t.id}" style="cursor:pointer"><ellipse cx="${t.c.hb}" cy="${-t.c.ivb}" rx="${t.c.sh * 1.5}" ry="${t.c.sv * 1.5}" fill="${t.color}" fill-opacity=".16" stroke="${t.color}" stroke-opacity=".55" stroke-width=".2"/><text x="${t.c.hb}" y="${-t.c.ivb + 0.7}" text-anchor="middle" fill="${t.color}" font-size="2.1" font-weight="600">${t.short}</text></g>`;
+  h += `<g id="mtrail"></g><g id="mpart"></g><g id="mdot"></g>`;
+  mv.innerHTML = h;
+}
+const clampP = v => Math.max(-25, Math.min(25, v));
+function mvUpdate() {
+  trail.push([F.hb, F.ivb]); if (trail.length > 18) trail.shift();
+  $('mtrail').innerHTML = trail.slice(0, -1).map((p, i) => `<circle cx="${clampP(p[0]).toFixed(2)}" cy="${clampP(-p[1]).toFixed(2)}" r="${(0.35 + 0.5 * i / trail.length).toFixed(2)}" fill="var(--pc)" opacity="${(0.12 + 0.5 * i / trail.length).toFixed(2)}"/>`).join('');
+  $('mpart').innerHTML = S.tunnel ? `<circle cx="${clampP(PF.hb).toFixed(2)}" cy="${clampP(-PF.ivb).toFixed(2)}" r="1.1" fill="none" stroke="${color(PJ.id)}" stroke-width=".45"/><text x="${clampP(PF.hb).toFixed(2)}" y="${(clampP(-PF.ivb) - 1.7).toFixed(2)}" text-anchor="middle" fill="#f1efe7" font-size="1.8">partner</text>` : '';
+  const x = clampP(F.hb), y = clampP(-F.ivb);
+  $('mdot').innerHTML = `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2.6" fill="var(--pc)" opacity=".25"/><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1.25" fill="var(--pc)" stroke="#fff" stroke-width=".35"/><text x="${(x + 1.9).toFixed(2)}" y="${(y + 0.7).toFixed(2)}" fill="#fff" font-size="2.2" font-weight="700">${x > 18 ? '' : 'you'}</text>`;
+}
+mv.addEventListener('click', e => { const g = e.target.closest('.cl'); if (g) pick(g.dataset.t); });
+
+/* ---- side view ---- */
+const sv = $('sv');
+function svDraw() {
+  if (!F) return;
+  const Wd = sv.clientWidth || 340, Hd = 190; sv.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`);
+  const y0 = F.rel.y, X = y => 14 + (Wd - 40) * (1 - y / (y0 + 1)), Z = z => Hd - 24 - (Hd - 44) * z / 7.4;
+  let h = `<rect x="0" y="0" width="${Wd}" height="${Hd}" fill="#0e1b17" rx="10"/>`;
+  h += `<path d="M${X(66)} ${Z(0)} Q${X(60.5)} ${Z(0.95)} ${X(55)} ${Z(0)}Z" fill="#5d4331"/><line x1="0" y1="${Z(0)}" x2="${Wd}" y2="${Z(0)}" stroke="#3b5a4c" stroke-width="2"/>`;
+  h += `<rect x="${X(0.7) - 4}" y="${Z(3.5)}" width="8" height="${Z(1.6) - Z(3.5)}" fill="#ffffff14" stroke="#f3f1ea99" stroke-width="1.5"/>`;
+  h += `<text x="${X(0)}" y="${Hd - 6}" text-anchor="end" fill="#71857b" font-size="13">plate</text><text x="${X(y0)}" y="${Hd - 6}" text-anchor="middle" fill="#71857b" font-size="13">release</text>`;
+  const dx = X(M.DECIDE);
+  h += `<line x1="${dx}" y1="${Z(7.2)}" x2="${dx}" y2="${Z(0)}" stroke="#fff1cf66" stroke-dasharray="4 4"/><text x="${dx + 4}" y="${Z(6.8)}" fill="#fff1cfaa" font-size="13">hitter decides</text>`;
+  const path = (fn, T) => Array.from({ length: 41 }, (_, i) => { const p = fn(T * i / 40); return `${X(p[1]).toFixed(1)},${Z(p[2]).toFixed(1)}`; }).join(' ');
+  h += `<polyline points="${path(F.ghost, F.T)}" fill="none" stroke="#fff1cf88" stroke-width="2" stroke-dasharray="5 5"/>`;
+  if (S.tunnel) h += `<polyline points="${path(PF.pos, PF.T)}" fill="none" stroke="${color(PJ.id)}" stroke-width="2.5" opacity=".6"/>`;
+  h += `<polyline points="${path(F.pos, F.T)}" fill="none" stroke="var(--pc)" stroke-width="3.2" stroke-linecap="round"/>`;
+  const e = F.end, g = F.gEnd, ex = X(0) + 10;
+  h += `<circle cx="${X(0)}" cy="${Z(e[2])}" r="5" fill="var(--pc)"/><circle cx="${X(0)}" cy="${Z(g[2])}" r="5" fill="none" stroke="#fff1cf" stroke-dasharray="2 2"/>`;
+  h += `<line x1="${ex}" y1="${Z(g[2])}" x2="${ex}" y2="${Z(e[2])}" stroke="#f1efe7" stroke-width="1.5"/>`;
+  sv.innerHTML = h;
+  const dz = (e[2] - g[2]) * 12;
+  $('svcap').innerHTML = Math.abs(dz) < 2 ? 'Spin barely changes its height: it falls almost like a spinless ball.' : `Next to a spinless ball (dashed), spin ${dz > 0 ? 'holds it up' : 'drags it down'} <b>${Math.round(Math.abs(dz))} in</b> by the time it reaches the plate.`;
+}
+new ResizeObserver(() => svDraw()).observe(sv);
+
+/* ---- text panels ---- */
+function board() {
+  const t = M.TYPE[J.id], c = t ? t.c : null;
+  const cell = (k, v, unit, d, note) => `<div><small>${k}</small><b class="${d == null ? '' : d > 0.5 ? 'up' : d < -0.5 ? 'dn' : ''}">${v}</b><span>${note}</span></div>`;
+  const vs = c ? `vs ${t.short.toLowerCase()}` : '';
+  $('board').innerHTML =
+    cell('Rise (IVB)', r1(F.ivb), 'in', c ? F.ivb - c.ivb : null, c ? `${sgn(F.ivb - c.ivb)} ${vs}` : 'inches') +
+    cell('Break (HB)', r1(Math.abs(F.hb)), 'in', null, `in, ${F.hb >= 0 ? 'arm' : 'glove'} side`) +
+    cell('Active spin', Math.round(F.active).toLocaleString(), 'rpm', null, `of ${S.spin.toLocaleString()} rpm`) +
+    cell('Approach', r1(F.vaa) + '°', '', null, F.vaa > -4.6 ? 'flat, hard to lift' : F.vaa < -8 ? 'steep, diving' : 'normal angle');
+}
+function headline() {
+  if (S.spin < 500) return `Your knuckleball barely spins, so every throw wanders somewhere new. Watch it dance on the way in.`;
+  const v = F.ivb >= 0 ? `holds up ${r1(F.ivb)} in` : `drops ${r1(-F.ivb)} in extra`;
+  const hz = Math.abs(F.hb) < 1 ? 'with almost no side break' : `and moves ${r1(Math.abs(F.hb))} in to the ${F.hb > 0 ? 'arm' : 'glove'} side`;
+  return `Your ${J.name.toLowerCase()} ${v} ${hz} at ${S.velo} mph: <em>grade ${J.grade}</em>, ${gradeWord(J.grade)}.`;
+}
+const gradeWord = g => g >= 75 ? 'elite' : g >= 68 ? 'plus-plus' : g >= 58 ? 'plus' : g >= 53 ? 'above average' : g >= 47 ? 'average' : g >= 42 ? 'fringy' : 'below average';
+function card() {
+  const nick = M.nickname(F, S, S.nick);
+  $('card').innerHTML = `<p class="kind">Your pitch reads as</p>
+    <p class="nm">${J.name}</p>
+    <p class="subl">${J.sub}</p>
+    <div class="nick"><q>${nick}</q><button class="btn" id="renm">Another name</button></div>
+    <div class="scale" aria-label="Stuff grade ${J.grade} on the 20 to 80 scale"><div class="tr"><div class="mk" style="left:${((J.grade - 20) / 60 * 100).toFixed(1)}%"></div></div><div class="lb"><span>20</span><span>50 average</span><span>80</span></div></div>
+    <div class="stats"><div><small>Stuff grade</small><b>${J.grade}</b><span>${gradeWord(J.grade)}</span></div><div><small>Whiff rate, roughly</small><b>${J.whiff}%</b><span>of swings</span></div></div>
+    <div class="btns"><button class="btn" id="pin">${S.tunnel && S.partnerPinned ? 'Replace the partner' : 'Pin as tunnel partner'}</button><button class="btn" id="surp2">Surprise me</button>${S.act >= 0 && S.ars.length > 1 ? '<button class="btn" id="rmv">Remove from arsenal</button>' : ''}</div>`;
+  $('renm').onclick = () => { S.nick++; card(); save(); };
+  $('pin').onclick = pinPartner; $('surp2').onclick = surprise; if ($('rmv')) $('rmv').onclick = removeActive;
+}
+function tunnelPanel() {
+  const box = $('tunnel');
+  if (!S.tunnel) {
+    box.innerHTML = `<h2>Tunnel mode</h2><p>Hitters have to commit about ${M.DECIDE} ft before the plate. A great pair of pitches looks the same until then and splits after. Throw yours beside a partner and see.</p><div class="btns"><button class="btn main" id="ton">Turn on tunnel mode</button></div>`;
+    $('ton').onclick = () => { S.tunnel = true; restart(); render(); };
+    return;
+  }
+  const a = F.at(M.DECIDE), b = PF.at(M.DECIDE), dec = Math.hypot(a[0] - b[0], a[2] - b[2]) * 12, pl = Math.hypot(F.end[0] - PF.end[0], F.end[2] - PF.end[2]) * 12;
+  const gap = Math.abs(F.T - PF.T) * 1000;
+  const verdict = dec < 4 && pl > 14 ? 'Twins until it is too late. That is an elite tunnel.' : dec < 6.5 && pl > 10 ? 'A good tunnel: the hitter has to guess.' : pl < 8 ? 'They end up close together, so the hitter barely has to adjust.' : 'They split early: a sharp hitter can tell them apart.';
+  box.innerHTML = `<h2>Tunnel mode</h2><p>Beside your pitch: <b style="color:${color(PJ.id)}">${S.partnerPinned ? 'your pinned ' + PJ.name.toLowerCase() : 'a stock ' + PJ.name.toLowerCase()}</b>, same arm slot, aimed at its usual spot.</p>
+    <div class="tun"><div><small>Apart at the decision point</small><b>${r1(dec)} in</b></div><div><small>Apart at the plate</small><b>${r1(pl)} in</b></div><div><small>Arrival gap</small><b>${Math.round(gap)} ms</b></div></div>
+    <p class="verdict">${verdict}</p>
+    <div class="btns"><button class="btn" id="swap">Swap the two</button><button class="btn" id="pin2">Pin this pitch as partner</button><button class="btn" id="toff">Turn off</button></div>`;
+  $('swap').onclick = () => { S.act = -1; const cur = { type: S.type, spin: S.spin, tilt: S.tilt, eff: S.eff, velo: S.velo, seams: S.seams, aim: S.aim.slice() }; Object.assign(S, S.partner); S.partner = cur; S.partnerPinned = true; trail = []; syncInputs(); restart(); render(); };
+  $('pin2').onclick = pinPartner;
+  $('toff').onclick = () => { S.tunnel = false; restart(); render(); };
+}
+function pinPartner() { S.act = -1; S.partner = { type: J.id, spin: S.spin, tilt: S.tilt, eff: S.eff, velo: S.velo, seams: S.seams, aim: S.aim.slice() }; S.partnerPinned = true; S.tunnel = true; const other = J.id === 'FF' || J.id === 'SI' ? 'SL' : 'FF'; Object.assign(S, preset(other)); trail = []; syncInputs(); restart(); render(); $('tunnel').scrollIntoView?.({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); }
+function typesRail() {
+  $('types').innerHTML = M.TYPES.map(t => `<button class="chip" data-t="${t.id}" aria-pressed="${S.type === t.id}"><i style="background:${t.color}"></i>${t.name}</button>`).join('') + `<button class="chip surp" id="surp">Surprise me</button>`;
+}
+$('types').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'surp') surprise(); else pick(b.dataset.t); });
+
+
+/* ==== the arsenal ==== */
+const DL = window.DUEL, LS = 'spinlab-arsenal-v1';
+const params = p => ({ type: p.type, spin: p.spin, tilt: p.tilt, eff: p.eff, velo: p.velo, seams: p.seams, aim: p.aim.slice() });
+function judged(p) { const fl = M.flight(p, S.hand, S.slot, 3); const j = M.judge(fl, p); return { fl, j }; }
+function arsenalPanel() {
+  const items = S.ars.map((p, i) => { const { fl, j } = judged(p); return `<button class="slot" data-i="${i}" aria-pressed="${S.mode === 'build' && S.act === i}" style="--c:${color(j.id)}"><b>${j.name}</b><span>${p.velo} mph · grade ${j.grade}</span></button>`; }).join('');
+  const add = S.ars.length < 4 ? `<button class="slot add" id="addp">${S.act < 0 && S.mode === 'build' ? '+ Add this pitch' : '+ Add a pitch'}</button>` : '';
+  const H = S.hand === 'L' ? 'LHP' : 'RHP';
+  $('ars').innerHTML = `<div class="ah"><p>Your pitcher <b>${S.pname}</b> · ${H}, ${slotWord(S.slot)}</p><button class="btn" id="rer">New name</button></div>
+    <div class="slots">${items}${add}</div>
+    <p class="hint" style="margin-top:8px">${S.mode === 'build' ? (S.act >= 0 ? 'Changes save into the highlighted pitch. Up to four pitches.' : 'Tap a pitch to edit it, or add the one you are building.') : 'Switch back to Build pitches to tweak any of these.'}</p>`;
+}
+$('ars').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'rer') { S.pname = DL.pitcherName(Math.random); render(); return; }
+  if (b.id === 'addp' && S.act < 0 && S.mode === 'build') { S.ars.push(params(S)); S.act = S.ars.length - 1; }
+  else if (b.id === 'addp') {
+    const have = new Set(S.ars.map(p => judged(p).j.id));
+    const next = ['FF', 'SL', 'CH', 'CU', 'SI', 'ST', 'FC', 'FS'].find(t => !have.has(t)) || 'FF';
+    S.ars.push(params(preset(next))); S.act = S.ars.length - 1;
+  } else { S.act = +b.dataset.i; }
+  if (S.mode !== 'build') setMode('build');
+  Object.assign(S, params(S.ars[S.act])); trail = []; syncInputs(); restart(); render();
+});
+function removeActive() { if (S.act < 0 || S.ars.length <= 1) return; S.ars.splice(S.act, 1); S.act = Math.min(S.act, S.ars.length - 1); Object.assign(S, params(S.ars[S.act])); trail = []; syncInputs(); restart(); render(); }
+
+/* ==== the duel ==== */
+const AX = [-1.3, -0.56, 0, 0.56, 1.3], AZ = [4.05, 3.18, 2.55, 1.92, 1.05];
+const newDuel = () => ({ bi: 0, balls: 0, strikes: 0, outs: 0, bases: [false, false, false], runs: 0, pitches: 0, pa: [], cur: [], prev: null, streak: 0, line: { bf: 0, h: 0, r: 0, bb: 0, k: 0 }, over: false, aim: [2, 3], narr: '' });
+let DA = null; // the pitch in the air
+function batter() { return DL.BATTERS[S.du.bi % DL.BATTERS.length]; }
+function aimSVG() {
+  const du = S.du, b = batter();
+  const cx = [14, 44, 80, 116, 146], cy = [14, 50, 86, 122, 158], cw = [28, 36, 36, 36, 28], ch = [28, 36, 36, 36, 28];
+  let h = '';
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+    const zone = r > 0 && r < 4 && c > 0 && c < 4, on = du.aim[0] === c && du.aim[1] === r;
+    h += `<rect data-c="${c}" data-r="${r}" x="${cx[c] - cw[c] / 2 + 1}" y="${cy[r] - ch[r] / 2 + 1}" width="${cw[c] - 2}" height="${ch[r] - 2}" rx="4" fill="${on ? 'var(--pc)' : zone ? '#1d3a2d' : '#0c1814'}" fill-opacity="${on ? 0.6 : 1}" stroke="${on ? '#fff' : zone ? 'none' : '#2c4a3e'}" stroke-width="${on ? 2 : 1}" stroke-dasharray="${on || zone ? '' : '3 3'}"/>`;
+  }
+  h += `<rect x="26" y="32" width="108" height="108" fill="none" stroke="#f3f1eab0" stroke-width="2" pointer-events="none"/>`;
+  // this at-bat's pitches so far, where they actually crossed
+  const X = x => 80 + x / 0.56 * 36, Y = z => 86 - (z - 2.55) / 0.63 * 36;
+  du.cur.forEach((p, i) => { const x = Math.max(4, Math.min(156, X(p.x))), y = Math.max(4, Math.min(180, Y(p.z))); h += `<g pointer-events="none"><circle cx="${x}" cy="${y}" r="8" fill="${p.col}" stroke="#0b1512" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1512" font-family="Barlow,sans-serif">${i + 1}</text></g>`; });
+  const side = b.bats === 'R' ? 2 : 152;
+  h += `<text x="${side}" y="180" text-anchor="${b.bats === 'R' ? 'start' : 'end'}" font-size="11" fill="#71857b" font-family="Barlow,sans-serif">${b.bats === 'R' ? '← he stands here' : 'he stands here →'}</text>`;
+  $('aim').innerHTML = h;
+}
+$('aim').addEventListener('click', e => { const r = e.target.closest('rect[data-c]'); if (!r) return; S.du.aim = [+r.dataset.c, +r.dataset.r]; aimSVG(); save(); });
+function duelPanel() {
+  const du = S.du, b = batter(), dots = (n, m, cls) => `<span class="dots ${cls}">${Array.from({ length: m }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
+  const base = (on, x, y) => `<rect x="${x}" y="${y}" width="10" height="10" transform="rotate(45 ${x + 5} ${y + 5})" fill="${on ? '#ffb547' : 'none'}" stroke="${on ? '#ffb547' : '#3b5a4c'}" stroke-width="2"/>`;
+  $('cnt').innerHTML = `<div><span class="k">Balls</span>${dots(du.balls, 3, 'b')}</div><div><span class="k">Strikes</span>${dots(du.strikes, 2, 's')}</div><div><span class="k">Outs</span>${dots(du.outs, 2, 'o')}</div>
+    <div><svg width="44" height="34" viewBox="0 0 44 34" aria-label="Runners">${base(du.bases[1], 17, 2)}${base(du.bases[2], 4, 15)}${base(du.bases[0], 30, 15)}</svg></div>
+    <div><span class="k">Runs</span><span class="v">${du.runs}</span></div><div><span class="k">Pitches</span><span class="v">${du.pitches}</span></div>`;
+  const busy = !!DA || du.over;
+  $('pbtns').innerHTML = S.ars.map((p, i) => { const { j } = judged(p); const last = du.prev && du.prev.i === i; return `<button class="pb" data-i="${i}" style="--c:${color(j.id)}" ${busy ? 'disabled' : ''}><b>${j.name}</b><span>${p.velo} mph${last ? ` · ${du.streak >= 1 ? 'seen twice in a row' : 'he just saw it'}` : ''}</span></button>`; }).join('') +
+    (du.over ? `<button class="btn main" id="again2">Pitch another inning</button>` : '');
+  if (du.over) $('again2').onclick = () => { S.du = newDuel(); S.du.narr = intro(); render(); };
+  const tip = du.prev ? `Tip: a pitch that looks like your last one at the decision point, then splits, fools him. A big speed gap upsets his timing too. Throwing the same pitch again makes it easier to read.` : `Tip: start with anything. From the second pitch on, how each pitch tunnels off the one before decides how fooled he is.`;
+  $('dhint').textContent = tip;
+  aimSVG();
+}
+function intro() { const b = batter(); return `${b.name} steps in, a ${b.bats === 'R' ? 'righty' : 'lefty'} ${b.pos} who ${b.note}.`; }
+function boxPanel() {
+  const du = S.du, L = du.line, ip = Math.floor(du.outs / 3) + '.' + (du.outs % 3);
+  const cls = r => /^(K|Out)/.test(r) ? 'g' : 'bad';
+  $('boxp').innerHTML = `<h2>Box line</h2>
+    <div class="ln"><div><small>IP</small><b>${du.over && du.outs === 3 ? '1.0' : '0.' + du.outs}</b></div><div><small>H</small><b>${L.h}</b></div><div><small>R</small><b>${L.r}</b></div><div><small>BB</small><b>${L.bb}</b></div><div><small>K</small><b>${L.k}</b></div><div><small>Pitches</small><b>${du.pitches}</b></div></div>
+    <p class="hint" style="margin:0 0 6px">B ball · C called strike · S swinging strike · F foul · X in play</p><ul class="box">${du.pa.length ? du.pa.slice().reverse().map(p => `<li><div><b>${p.name}</b><small>${p.seq}</small></div><span class="r ${cls(p.short)}">${p.short}</span></li>`).join('') : '<li><div><b>No batters yet</b><small>Aim, pick a pitch, and throw.</small></div></li>'}</ul>`;
+}
+function throwDuel(i) {
+  const du = S.du; if (DA || du.over) return;
+  const p = S.ars[i], L = S.hand === 'L', gauss = () => { let u = 0; for (let k = 0; k < 4; k++) u += Math.random(); return (u - 2) * 0.866; };
+  const sd = p.spin < 500 ? 0.32 : 0.19;
+  const tx = AX[du.aim[0]] + gauss() * sd, tz = AZ[du.aim[1]] + gauss() * sd;
+  const seed = Math.floor(Math.random() * 1000) + 1;
+  const thrown = Object.assign(params(p), { aim: [tx * (L ? -1 : 1), tz] });
+  const fl = M.flight(thrown, S.hand, S.slot, seed), j = M.judge(fl, p);
+  let dec = 0.22, decSep = 0, plateSep = 0, dv = 0;
+  const streak = du.prev && du.prev.i === i ? du.streak + 1 : 0;
+  if (du.prev) {
+    const pp = S.ars[du.prev.i] || p, pf = M.flight(Object.assign(params(pp), { aim: du.prev.aim }), S.hand, S.slot, du.prev.seed);
+    const a = fl.at(M.DECIDE), b2 = pf.at(M.DECIDE); decSep = Math.hypot(a[0] - b2[0], a[2] - b2[2]) * 12; plateSep = Math.hypot(fl.end[0] - pf.end[0], fl.end[2] - pf.end[2]) * 12; dv = Math.abs(p.velo - pp.velo);
+    dec = DL.deception({ decSep, plateSep, dv }, true, streak);
+  }
+  const ev = DL.resolve({ x: fl.end[0], z: fl.end[2], grade: j.grade, whiff: j.whiff, dec, fastball: j.id === 'FF' || j.id === 'SI', knuck: p.spin < 500 }, batter(), du, Math.random);
+  const Rm = mul(rot(fl.axis, 0.6), align(M.SEAM_AXIS[p.seams], fl.axis));
+  DA = { i, fl, j, ev, dec, decSep, plateSep, streak, R: Rm, col: color(j.id), spin: p.spin, t0: performance.now(), done: false, aim: thrown.aim, seed, bat: batter() };
+  du.pitches++; duelPanel();
+}
+const WORDK = { called: 'Called strike', ball: 'Ball', whiff: 'Swing and a miss', foul: 'Foul ball' };
+function settle() {
+  const du = S.du, a = DA, ev = a.ev, b = a.bat;
+  du.cur.push({ x: a.fl.end[0], z: a.fl.end[2], col: a.col, k: ev.kind });
+  const hit = proj(a.fl.end);
+  if (ev.kind === 'called' || ev.kind === 'whiff') mittAt(a.fl.end, false);
+  else if (ev.kind === 'ball') mittAt(a.fl.end, true);
+  else { // bat on ball: a crack of light
+    const hard = (ev.EV || 80) >= 95;
+    ring(hit[0], hit[1], 3, hard ? 80 : 44, '#ffffff', 0.35, hard ? 5 : 3); ring(hit[0], hit[1], 2, hard ? 120 : 60, '#fff1cf', 0.55, 2);
+    burst(hit[0], hit[1], hard ? 30 : 12, { sp: hard ? 320 : 180, life: 0.45, size: 2.4, cols: ['#ffffff', '#fff1cf', '#ffb547'], kind: 'spark', drag: 0.93 });
+    FX.shake = hard ? 9 : 3; FX.flash = ev.res === 'HR' ? 0.4 : hard ? 0.16 : 0;
+    if (ev.res === 'HR') fireworks(5);
+  }
+  const seqTag = { called: 'C', ball: 'B', whiff: 'S', foul: 'F', play: 'X' }[ev.kind];
+  du.seq = (du.seq || '') + seqTag;
+  du.prev = { i: a.i, aim: a.aim, seed: a.seed }; du.streak = a.streak;
+  let why = '';
+  if (ev.swing && !ev.inZ && ev.kind !== 'play') why = ' He chased it.';
+  if (a.dec >= 0.55 && (ev.kind === 'whiff' || (ev.swing && !ev.inZ))) why += ` Your tunnel fooled him: ${r1(a.decSep)} in apart when he decided, ${Math.round(a.plateSep)} in at the plate.`;
+  else if (a.streak >= 1 && ev.swing && ev.kind !== 'whiff') why += ' He had seen that pitch already.';
+  let end = null, short = '';
+  if (ev.kind === 'ball') { du.balls++; if (du.balls === 4) { end = 'Walk'; short = 'BB'; } }
+  else if (ev.kind === 'called' || ev.kind === 'whiff') { du.strikes++; if (du.strikes === 3) { end = ev.kind === 'called' ? 'Strikeout looking' : 'Strikeout swinging'; short = ev.kind === 'called' ? 'K, looking' : 'K'; } }
+  else if (ev.kind === 'foul') { if (du.strikes < 2) du.strikes++; }
+  let text = '';
+  a.label = end ? (end.startsWith('Strike') ? 'Strike three!' : 'Ball four') : WORDK[ev.kind];
+  if (ev.kind === 'play') {
+    text = DL.playText(ev); end = text; short = { out: 'Out', '1B': '1B', '2B': '2B', '3B': '3B', HR: 'HR' }[ev.res];
+    a.label = { out: 'Out', '1B': 'Single', '2B': 'Double', '3B': 'Triple', HR: 'Home run!' }[ev.res];
+  }
+  if (end && end.startsWith('Strikeout')) {
+    burst(W / 2, H * 0.18, 70, { sp: 260, life: 1.6, size: 7, cols: ['#6fe3ff', '#ff6b4f', '#ffb547', '#7fe38c', '#bf8cff', '#fff1cf'], g: 260, kind: 'conf', drag: 0.975, spread: Math.PI * 0.9, a0: -Math.PI / 2 });
+  }
+  if (end) {
+    du.line.bf++;
+    let runs = 0;
+    if (short === 'BB') { du.line.bb++; runs = DL.advance(du.bases, 'BB'); }
+    else if (short.startsWith('K')) { du.line.k++; du.outs++; }
+    else if (short === 'Out') du.outs++;
+    else { du.line.h++; runs = DL.advance(du.bases, ev.res); }
+    du.runs += runs; du.line.r += runs;
+    du.pa.push({ name: b.name, seq: du.seq.split('').join(' ') + (ev.kind === 'play' ? ` · ${ev.EV} mph, ${ev.LA}°` : ''), res: end, short: short + (runs ? ` (+${runs})` : '') });
+    const runTxt = runs ? ` ${runs === 1 ? 'A run scores' : runs + ' runs score'}.` : '';
+    du.balls = 0; du.strikes = 0; du.cur = []; du.seq = ''; du.prev = null; du.streak = 0; du.bi++;
+    if (du.outs >= 3) { du.over = true; du.narr = `${end}.${runTxt}${why} That's three outs. Scroll down for your scouting report.`; }
+    else if (du.line.bf >= 8) { du.over = true; du.narr = `${end}.${runTxt} The manager is walking out to get you. Rough inning! Tweak the arsenal and try again.`; }
+    else du.narr = `${end}.${runTxt}${why} Next up: ${intro()}`;
+  } else du.narr = `${WORDK[ev.kind]}.${why} Count ${du.balls}-${du.strikes}.`;
+  render();
+  if (du.over && du.outs >= 3) setTimeout(() => $('scout').scrollIntoView?.({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 900);
+}
+
+/* the batter, drawn from behind the plate */
+function drawBatter(b, swing) {
+  const s = b.bats === 'R' ? -1 : 1, bx = s * 2.75, y = 0.9;
+  const P = (x, z) => proj([x, y, z]);
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalAlpha = 0.93;
+  const body = '#1a2d26', rim = '#6fe3ff40';
+  const seg = (a, c, w) => { const p = P(a[0], a[1]), q = P(c[0], c[1]); ctx.lineWidth = w * p[2]; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); };
+  const parts = [[[bx - 0.55, 0], [bx - 0.3, 2.6], 0.5], [[bx + 0.55, 0], [bx + 0.3, 2.6], 0.5], [[bx, 2.6], [bx - s * 0.1, 4.6], 1.15]];
+  ctx.lineCap = 'butt';
+  for (const pass of [[rim, 0.14], [body, 0]]) { ctx.strokeStyle = pass[0]; for (const [a, c, w] of parts) seg(a, c, w + pass[1]); }
+  ctx.lineCap = 'round';
+  const hd = P(bx - s * 0.15, 5.35); ctx.fillStyle = body; ctx.strokeStyle = rim; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(hd[0], hd[1], 0.42 * hd[2], 0, 7); ctx.fill(); ctx.stroke();
+  // hands and bat
+  let hx = bx - s * 0.75, hz = 4.0, th = s > 0 ? 75 : 105; // degrees in the x-z plane, from +x
+  if (swing) {
+    const k = swing.k, tz = swing.z + (swing.miss || 0);
+    hx = bx - s * 0.75 + (s * -1) * 0.9 * Math.min(1, k) * 1; hz = 4.0 + (tz + 0.25 - 4.0) * Math.min(1, k);
+    const a0 = s > 0 ? 75 : 105, a1 = s > 0 ? 180 + 8 : -8, a2 = s > 0 ? 250 : -70;
+    th = k <= 1 ? a0 + (a1 - a0) * k : a1 + (a2 - a1) * Math.min(1, k - 1);
+  }
+  ctx.strokeStyle = body; seg([bx, 4.4], [hx, hz], 0.34);
+  const t = th * D2R, tip = [hx + Math.cos(t) * 2.8, hz + Math.sin(t) * 2.8];
+  const p = P(hx, hz), q = P(tip[0], tip[1]);
+  ctx.strokeStyle = '#c9a36b'; ctx.lineWidth = 0.2 * p[2]; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+  ctx.restore();
+}
+function drawDuel(now) {
+  paintBg(now, bg);
+  const du = S.du, b = DA ? DA.bat : batter();
+  // this at-bat's earlier pitches, where they crossed
+  du.cur.forEach((p, i) => { const q = proj([p.x, 0, p.z]); ctx.fillStyle = p.col; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.arc(q[0], q[1], 9, 0, 7); ctx.fill(); ctx.globalAlpha = 1; ctx.fillStyle = '#0b1512'; ctx.font = '700 12px Barlow,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(i + 1, q[0], q[1] + 4); });
+  // aim marker
+  const am = proj([AX[du.aim[0]], 0, AZ[du.aim[1]]]);
+  ctx.strokeStyle = '#ffffff99'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.arc(am[0], am[1], 12, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  let swing = null;
+  if (DA) {
+    const a = DA, fl = a.fl, T = fl.T, slowK = S.slow ? 3.5 : 1, el = (now - a.t0) / 1000 / slowK;
+    const t = Math.min(T, el);
+    if (a.ev.swing) { const ts = T - 0.15; if (el > ts) swing = { k: (el - ts) / 0.15, z: fl.end[2], miss: a.ev.kind === 'whiff' ? (a.ev.under ? -0.45 : 0.45) : 0 }; }
+    const rel = proj([fl.rel.x, fl.rel.y, fl.rel.z]);
+    const glow = ctx.createRadialGradient(rel[0], rel[1], 0, rel[0], rel[1], 14); glow.addColorStop(0, '#fff6dcaa'); glow.addColorStop(1, '#fff6dc00'); ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(rel[0], rel[1], 14, 0, 7); ctx.fill();
+    const contact = a.ev.kind === 'play' || a.ev.kind === 'foul';
+    if (!contact && el > T) { /* caught: the mitt has it */ }
+    else if (!(contact && el > T)) {
+      streak(fl, t, a.col, 1);
+      const q = proj(fl.pos(t)); a.phi = (a.phi || 0) + 0.25;
+      drawBall(ctx, q[0], q[1], Math.max(2.5, 0.121 * q[2]), a.R, fl.axis, a.phi, 'C', false);
+    } else {
+      // off the bat
+      const u = el - T, ev = a.ev, e0 = fl.end;
+      const sp = (ev.kind === 'foul' ? (Math.random() < 0.5 ? 1 : 1) * 0 + 180 : ev.spray) * D2R, la = (ev.kind === 'foul' ? 55 : ev.LA) * D2R;
+      const d = (ev.EV || 80) * 1.467 * u * 0.85;
+      const x = e0[0] + Math.sin(sp) * d * Math.cos(la), y = 0.7 + Math.cos(sp) * d * Math.cos(la), z = Math.max(0.12, e0[2] + d * Math.sin(la) - 16 * u * u);
+      if (ev.kind === 'foul') { const q = proj([e0[0] + u * 6, Math.max(-5, 0.7 - u * 14), e0[2] + u * 22]); if (q[1] > -20) drawBall(ctx, q[0], q[1], Math.max(2.5, 0.121 * q[2]), a.R, fl.axis, 0, 'C', false); }
+      else {
+        const q = proj([x, Math.max(0.8, y), z]), q0 = proj([e0[0] + Math.sin(sp) * d * 0.8 * Math.cos(la), Math.max(0.8, 0.7 + Math.cos(sp) * d * 0.8 * Math.cos(la)), Math.max(0.12, e0[2] + d * 0.8 * Math.sin(la) - 16 * (u * 0.8) ** 2)]);
+        ctx.globalAlpha = Math.max(0, 0.5 - u / 3); ctx.strokeStyle = '#fff1cf'; ctx.lineWidth = Math.max(1, 0.1 * q[2]); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+        ctx.globalAlpha = Math.max(0, 1 - u / 2.2); drawBall(ctx, q[0], q[1], Math.max(2, 0.121 * q[2]), a.R, fl.axis, 0, 'C', false); ctx.globalAlpha = 1;
+      }
+    }
+    if (el > T + 0.02 && !a.done) { a.done = true; a.doneAt = now; settle(); }
+    if (a.done) {
+      const age = (now - a.doneAt) / 1000;
+      if (age > 1.9) { DA = null; duelPanel(); }
+      else {
+        const big = /three|four|Home run|Double|Triple|Single/.test(a.label);
+        ctx.globalAlpha = Math.min(1, (1.9 - age) * 2); ctx.textAlign = 'center';
+        ctx.font = `700 ${big ? 40 : 30}px "Barlow Condensed",sans-serif`; ctx.lineWidth = 6; ctx.strokeStyle = '#0b1512';
+        const col = /Ball|Single|Double|Triple|Home/.test(a.label) ? '#ff6a4d' : a.label === 'Foul ball' ? '#fff1cf' : '#6fe3ff';
+        const y0 = H * 0.2 + Math.min(1, age * 4) * 8;
+        ctx.strokeText(a.label, W / 2, y0); ctx.fillStyle = col; ctx.fillText(a.label, W / 2, y0);
+        if (a.ev.kind === 'play') { ctx.font = '600 16px Barlow,sans-serif'; ctx.lineWidth = 4; const t2 = `${a.ev.EV} mph, ${a.ev.LA}°`; ctx.strokeText(t2, W / 2, y0 + 22); ctx.fillStyle = '#f1efe7'; ctx.fillText(t2, W / 2, y0 + 22); }
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+  drawBatter(b, swing && swing.k < 2.2 ? swing : null);
+  drawMitt(now);
+  // a big K for a strikeout: backwards when he watched strike three go by
+  if (DA && DA.done && /three/.test(DA.label)) {
+    const age = (now - DA.doneAt) / 1000, al = Math.max(0, Math.min(0.32, (1.8 - age) * 0.4));
+    ctx.save(); ctx.globalAlpha = al; ctx.fillStyle = '#6fe3ff'; ctx.font = `700 ${Math.round(H * 0.62)}px "Barlow Condensed",sans-serif`; ctx.textAlign = 'center';
+    ctx.translate(W / 2, H * 0.72); if (DA.ev.kind === 'called') ctx.scale(-1, 1); ctx.fillText('K', 0, 0); ctx.restore();
+  }
+  drawFX(now);
+}
+function setMode(m) {
+  if (m !== S.mode) { FX.from = S.mode === 'duel' ? bg : bgLab; FX.modeAt = performance.now(); FX.parts = []; FX.rings = []; FX.mitt = null; document.body.classList.remove('swap'); void document.body.offsetWidth; document.body.classList.add('swap'); }
+  S.mode = m; outputs(); document.body.dataset.mode = m;
+  $('mB').setAttribute('aria-pressed', m === 'build'); $('mD').setAttribute('aria-pressed', m === 'duel');
+  if (m === 'duel') { DA = null; if (!S.du || !S.du.narr) { S.du = newDuel(); S.du.narr = intro(); } }
+  else if (S.act < 0 && S.ars.length) { /* keep editing what is on screen */ }
+  restart(); render();
+}
+$('mB').addEventListener('click', () => setMode('build'));
+$('mD').addEventListener('click', () => setMode('duel'));
+$('pbtns').addEventListener('click', e => { const b = e.target.closest('.pb'); if (b) throwDuel(+b.dataset.i); });
+
+/* ==== the scout ==== */
+function scoutPanel() {
+  const ps = S.ars.map(p => { const { fl, j } = judged(p); return { name: j.name, sub: j.sub, grade: j.grade, velo: p.velo, color: color(j.id), fl }; });
+  const pairs = [];
+  for (let a = 0; a < ps.length; a++) for (let b = a + 1; b < ps.length; b++) {
+    const A = ps[a].fl, B = ps[b].fl, x = A.at(M.DECIDE), y = B.at(M.DECIDE);
+    pairs.push({ a: ps[a].name, b: ps[b].name, dec: Math.hypot(x[0] - y[0], x[2] - y[2]) * 12, plate: Math.hypot(A.end[0] - B.end[0], A.end[2] - B.end[2]) * 12 });
+  }
+  const line = S.du && S.du.line.bf ? S.du.line : null;
+  const sc = DL.scout(ps, pairs, line, S.pname, S.hand);
+  if (!sc) { $('scout').innerHTML = ''; return; }
+  const du = S.du;
+  $('scout').innerHTML = `<h2>Scouting report</h2>
+    <div class="fv"><b>${sc.fv}</b><span><em>${sc.role}</em>${sc.title}. Overall grade on the 20 to 80 scale.</span></div>
+    ${ps.map(p => `<div class="prow"><em>${p.name}<small>${p.velo}</small></em><s style="width:${((p.grade - 20) / 60 * 100).toFixed(0)}%;background:${p.color}"></s><b>${p.grade}</b></div>`).join('')}
+    ${sc.best ? `<p>Best pairing: <b>${sc.best.a} and ${sc.best.b}</b>, ${r1(sc.best.dec)} in apart when the hitter decides, ${Math.round(sc.best.plate)} in at the plate.</p>` : '<p>Add a second pitch to find his best pairing.</p>'}
+    ${line ? `<p>Tryout inning: <b>${du.over && du.outs === 3 ? '1.0' : '0.' + du.outs} IP, ${line.h} H, ${line.r} R, ${line.bb} BB, ${line.k} K</b> on ${du.pitches} pitches.</p>` : ''}
+    <p class="quote">“${sc.quote}”<small>An invented scout's notes</small></p>`;
+}
+
+/* ---- inputs ---- */
+function syncInputs() {
+  $('spin').value = S.spin; $('eff').value = Math.round(S.eff * 100); $('velo').value = S.velo; $('slot').value = S.slot;
+  for (const [id, v] of [['g4', 4], ['g2', 2]]) $(id).setAttribute('aria-pressed', S.seams === v);
+  for (const [id, v] of [['hR', 'R'], ['hL', 'L']]) $(id).setAttribute('aria-pressed', S.hand === v);
+}
+function outputs() {
+  $('spino').innerHTML = `${S.spin.toLocaleString()}<small>rpm</small>`;
+  const gy = Math.round(Math.acos(Math.max(0, Math.min(1, S.eff))) / D2R);
+  $('effo').innerHTML = `${Math.round(S.eff * 100)}%<small>${gy}° gyro</small>`;
+  $('veloo').innerHTML = `${S.velo}<small>mph</small>`;
+  $('sloto').innerHTML = `${S.slot}°<small>${slotWord(S.slot)}</small>`;
+  const nt = M.naturalTilt(S.slot), ntShown = S.hand === 'L' ? 12 - nt : nt;
+  $('hint').innerHTML = `A ${slotWord(S.slot)} arm tends to spin a fastball near ${clock(ntShown)}. <button id="match">Use ${clock(ntShown)}</button>`;
+  $('match').onclick = () => { S.tilt = Math.round(nt * 12) / 12 % 12; changed('tilt'); };
+  $('stag').innerHTML = `<b>Catcher's view</b> · ${S.hand === 'L' ? 'lefty' : 'righty'}, ${S.slow ? (S.mode === 'duel' ? 'slowed down' : 'slowed 6×') : 'real speed'}`;
+}
+for (const id of ['spin', 'eff', 'velo', 'slot']) $(id).addEventListener('input', e => {
+  const v = +e.target.value; if (id === 'eff') S.eff = v / 100; else S[id] = v; changed(id);
+});
+for (const [id, v] of [['g4', 4], ['g2', 2]]) $(id).addEventListener('click', () => { S.seams = v; syncInputs(); changed('seams'); });
+for (const [id, v] of [['hR', 'R'], ['hL', 'L']]) $(id).addEventListener('click', () => { if (S.hand === v) return; S.hand = v; syncInputs(); trail = []; changed('hand'); restart(); });
+$('slow').addEventListener('click', () => { S.slow = !S.slow; $('slow').setAttribute('aria-pressed', S.slow); $('slow').textContent = S.slow ? 'Slow-mo' : 'Real speed'; restart(); outputs(); save(); });
+$('again').addEventListener('click', () => { S.throwN++; compute(); restart(); });
+
+function pick(id) { const keep = { hand: S.hand, slot: S.slot }; Object.assign(S, preset(id), keep); S.nick = 0; trail = []; syncInputs(); restart(); render(); }
+function surprise() {
+  const R = (a, b) => a + Math.random() * (b - a);
+  const t = M.TYPES[Math.floor(Math.random() * M.TYPES.length)];
+  Object.assign(S, preset(t.id));
+  if (Math.random() < 0.1) { S.spin = Math.round(R(80, 380) / 10) * 10; S.velo = Math.round(R(68, 78) * 2) / 2; S.eff = 0.5; S.aim = [0, 2.4]; }
+  else { S.spin = Math.round(Math.max(800, Math.min(3400, S.spin + R(-350, 450))) / 10) * 10; S.tilt = ((S.tilt + R(-1.2, 1.2)) % 12 + 12) % 12; S.tilt = Math.round(S.tilt * 12) / 12; S.eff = Math.round(Math.max(0.05, Math.min(1, S.eff + R(-0.25, 0.25))) * 100) / 100; S.velo = Math.round(Math.max(65, Math.min(104, S.velo + R(-4, 5))) * 2) / 2; }
+  S.slot = Math.round(R(8, 85)); S.nick = Math.floor(Math.random() * 5); trail = [];
+  syncInputs(); restart(); render();
+}
+let raf = 0;
+function changed(what) {
+  // keep the type label honest: the classifier names what you built
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { render(); });
+}
+function restart() { t0 = performance.now(); }
+
+function render() {
+  compute();
+  if (S.mode === 'build' && S.act >= 0 && S.ars[S.act]) S.ars[S.act] = params(S);
+  outputs(); setDial(); board(); card(); tunnelPanel(); mvUpdate(); svDraw();
+  arsenalPanel(); scoutPanel();
+  if (S.mode === 'duel') { duelPanel(); boxPanel(); $('find').textContent = S.du.narr; }
+  else $('find').innerHTML = headline();
+  try { localStorage.setItem(LS, JSON.stringify({ ars: S.ars, pname: S.pname, hand: S.hand, slot: S.slot })); } catch (e) {}
+  for (const b of $('types').querySelectorAll('.chip[data-t]')) b.setAttribute('aria-pressed', b.dataset.t === J.id);
+  save();
+}
+function save() { try { window.claude?.hot?.snapshot?.(() => ({ v: 2, type: S.type, spin: S.spin, tilt: S.tilt, eff: S.eff, velo: S.velo, seams: S.seams, aim: S.aim, hand: S.hand, slot: S.slot, slow: S.slow, nick: S.nick, tunnel: S.tunnel, partner: S.partner, partnerPinned: S.partnerPinned, ars: S.ars, act: S.act, pname: S.pname, mode: S.mode, du: S.du })); } catch (e) {} }
+
+function start(saved) {
+  saved = saved || {};
+  if (saved.v === 1 || saved.v === 2) {
+    for (const k of ['type', 'spin', 'tilt', 'eff', 'velo', 'seams', 'aim', 'hand', 'slot', 'slow', 'nick', 'tunnel', 'partner', 'partnerPinned', 'ars', 'act', 'pname', 'mode', 'du']) if (saved[k] != null) S[k] = saved[k];
+    $('slow').setAttribute('aria-pressed', S.slow); $('slow').textContent = S.slow ? 'Slow-mo' : 'Real speed';
+  } else {
+    // open mid-use: a sweeper paired with a fastball, the classic tunnel
+    Object.assign(S, preset('ST')); S.tunnel = true; S.partner = preset('FF'); S.partnerPinned = true;
+    let kept = null; try { kept = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) {}
+    if (kept && Array.isArray(kept.ars) && kept.ars.length) { S.ars = kept.ars.slice(0, 4); S.pname = kept.pname || ''; if (kept.hand === 'L' || kept.hand === 'R') S.hand = kept.hand; if (kept.slot >= 0 && kept.slot <= 90) S.slot = kept.slot; }
+    else { S.ars = [params(preset('FF')), params(preset('ST')), params(preset('CH'))]; S.act = 1; }
+  }
+  if (!S.ars.length) S.ars = [params(preset('FF'))];
+  if (!S.pname) S.pname = DL.pitcherName(Math.random);
+  if (S.act >= S.ars.length) S.act = -1;
+  if (S.mode === 'duel' && !S.du) S.du = newDuel();
+  if (S.du && !S.du.narr) S.du.narr = intro();
+  document.body.dataset.mode = S.mode; $('mB').setAttribute('aria-pressed', S.mode === 'build'); $('mD').setAttribute('aria-pressed', S.mode === 'duel');
+  dialSVG(); mvSVG(); typesRail(); syncInputs(); sizeCanvas(); render();
+  new ResizeObserver(() => sizeCanvas()).observe(cv);
+  requestAnimationFrame(frame);
+}
+try { window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {}); } catch (e) { start({}); }
+}
+</script>
+</body>
+</html>
