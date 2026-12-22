@@ -312,7 +312,7 @@ The roadmap's row R (`docs/plan.md`): "R2.4a–c spin and seams, the sweeper, ge
 
 **Order (Claude's default, S):** m (if yes) → a → b → c → d: movement first because the sweeper is defined by its movement, generation before the Overall because the Overall prices the generated players. Option not taken: generation first (it waits on nothing, but the Overall would be priced twice).
 
-### 3.3 R2.4m: the seam gap measured (measure, ships nothing; Sonnet, a cloud session; branch `claude/r24m-seam`; report `state.md` **411**)
+### 3.3 R2.4m: the seam gap measured (measure, ships nothing; Sonnet, a cloud session; branch `claude/r24m-seam`; report `state.md` **412**; read with 3.3a)
 
 **Why.** R2.4a needs numbers for "movement = spin + seams": how much of a pitch's movement spin explains, how much is left, whether the rest belongs to the pitcher, and whether hitters miss it more. The architect's premise check (`state.md` 410, *measured* on 2024–26) already answers the outline's first fork (the gap repeats, r ≥ 0.5 for every type), so this packet reproduces that and answers the harder questions. **What was seen before this plan is named in 410; the tests that decide are on data not yet looked at (2021–23 whiffs).**
 
@@ -342,3 +342,13 @@ The roadmap's row R (`docs/plan.md`): "R2.4a–c spin and seams, the sweeper, ge
 **Gates:** `js/` unchanged; `node tools/test.js` prints `all tests passed`; `node tools/gametest.js 1000 7` prints `all checks passed`, checksum 709832db; the fork copied to `tools/lib/audit/r24m/fork.md` and committed before any `out/` file; scripts re-runnable from the committed code (raw board files stay out of git). No strike is at stake.
 
 **Plan review (5.10), in short:** gates can all pass (nothing ships); no target to reach; no gated number moves; no lever; definitions checked against the data (410); fit 2024–25, read 2026 and v3; no known limit repeated. **Prediction (the architect):** 1 passes for every type, the sweeper weakest; 2 fails (sliders and sweepers off by more than 1 in); 3 holds for the sinker and slider at most; 4 VAA is under-valued. **Main risk:** part 3's holds don't remove a pitch-type label effect.
+
+### 3.3a R2.4m's fixes from the second reader (`docs/overhaul/reviews/r24m-reader.md`, answered in `state.md` 411; these override 3.3 where they differ)
+1. **Part 4's engine side** doesn't go through the export's rows: `vaa` is derived there from columns the engine leaves blank, so a filled value is dropped. Aggregate per pitcher-season-type inside a wrapper in `exportSeasons`' `hook` (each pitch's `vaa`, `vz`, `hx`, speed, `pit.armAngle`, swing and whiff from the result), and write one small table a season. One call: `seasons: 3, seed: 101` (three calls into one folder would overwrite each other). `engine.js` stays unchanged.
+2. **Active spin is the board's `active_spin`** (0–1), never `alan_active_spin_pct` (worked out from movement: circular). S = active_spin × spin_rate × 2π/60 × (1.45/12) / (release_speed × 5280/3600), spin rate and speed from the board.
+3. **Part 3 has two hold sets:** A, 3.3's; B, A plus ivb², hb², ivb × hb, ivb × arm angle, hb × arm angle. Fork line 3 fires only if a type passes on **both**. Print the R² of the seam inches on each set.
+4. **Season terms:** remove each type × season's mean from every variable in parts 1, 3 and 4 (both sides) before any r. Print v3 also by season (2021 holds the sticky-substance crackdown).
+5. **Too few pitchers is its own answer:** print n and the interval's half-width; over .15, a type that doesn't pass reads "not decidable", not "no whiff value".
+6. **Part 4 also reads slopes:** whiff points per inch of ivb and per degree of VAA, same holds, MLB recomputed here with its interval. Fork line 4 fires only if **both** the r and the slope lie wholly below MLB's interval (no overlap).
+7. **Three more reads for R2.4a:** the correlation of the same pitcher's seam part (residual inches) between types; the along-inches residual's year-to-year r; each type's correlation of the seam inches with active spin and velocity.
+8. Fork line 1 reproduces seen data (410); the report says so.

@@ -6668,3 +6668,8 @@ Branch `claude/r24c2m-spread`. Next: the architect reads this, writes the two ch
 - **A correction to 388:** `r24arch/mastery.js` flipped `hb` for left-handers although the cache's `hb` is already arm side + for both. Re-run with the fix: consistency against whiffs SL .06, CU .09, CH −.18, FF −.08 (were .07, .12, −.17, −.03), against run value −.11 to −.03 (were −.08 to +.01); rise-for-slot .26 and VAA .45 unchanged. **388's conclusion holds.** The script is fixed.
 - **Found for the engine side:** the engine export leaves ivb, hb, arm angle, VAA and spin blank; the plan fills them through the exporter's hook.
 - **Plan:** `phase2-r24.md` 3.3 (fork, definitions, plan review, prediction). Next: the second reader, its answers here, then dispatch (report 411).
+
+## 411. R2.4m's second reader answered (Dec 22, 2026; the architect, session 3)
+- **Report:** `docs/overhaul/reviews/r24m-reader.md` (Sonnet, cloud, read only): 1 blocker, 6 fixes, 1 note. **All accepted;** the plan's fixes are `phase2-r24.md` 3.3a: the engine's VAA aggregated in a wrapper (the export would drop it), the non-circular active spin column, curved shape held too, season means removed, "not decidable" for small types, slopes beside r, three more reads for R2.4a.
+- **Dispatched** as a Sonnet cloud session on `claude/r24m-seam` (Claude's default: a tightly specified read); report 412.
+- **The toys** (owner, Dec 22; built in the owner's Duet channel, branch `claude/toys`, commit 9a51362, unmerged): opened at 390×844, no page errors. Logged as backlog item 21. This session runs to the end of R, then hands off to a new architect session (owner's choice).
