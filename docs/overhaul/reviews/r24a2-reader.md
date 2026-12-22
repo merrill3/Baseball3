@@ -42,3 +42,21 @@ MLB: 0.93 [0.72, 1.23]. So 420's engine column is on the wrong scale, and a buil
 10. **Note: 420's ride interval** reads [0.74, 1.07]; the gate's is [0.75, 1.12] (`out/mlb.txt`). Gate on the latter.
 
 11. **Note: side effects.** R2.4b must refit SL's `mIn`, `play`, `playC`, `seamPlay` when sweepers leave it. R2.4e: a rating-based `spinPlay` won't respond to a per-pitch rpm adjustment.
+
+## Second read: 3.4d
+
+**Verdict: go, after writing edits 1 and 2 into `fork2.md`.** No blocker.
+
+**The formula is right** (*read*): `breakOf` scales `qr + fade` = Mastery's steps by `mk - 1` about `mid`, as `sys.js` does; the fade cancels. Left out: the seam part and refilled own draws (mean zero over draws, not in any one set of ids), the CPU mix's selection on those draws, and park air (negligible).
+
+**It passes elsewhere** (*measured*: `sys.js`, new `mMid`, my head seasons): by pitches thrown, at most 0.028 in on 107-112 (triples: 0.047).
+
+1. **Fix: the 0.05 line cannot see other shifts.** It recomputes only `mk` and `mid`, and `mMid` was set by the same formula. A changed norm, quality line, constant or sign passes it; only the 0.30 in check remains. **Change:** add "both sides also played with own draws zeroed (`residOf` all 0, efficiency at the median) on 113-118: same pitcher and type, weighted by the head's pitches, each axis within 0.05 in". If it reads high from scatter noise, report that; don't widen it.
+
+2. **Fix: "salt" is undefined.** 423 lists break, spin, efficiency, release, timing and Game Calling; the P2s copies salted `residOf` (per `season.js`'s comment). **Change:** "`residOf` only, prefix = the seed; `season.js` runs with `SALT` = that seed on both sides", or its seam read takes the wrong draws and gate 4 is garbage. Say whether gate 5's replays are salted.
+
+3. **Note: `mMid`.** Only `breakOf` reads `mid`, so nothing else breaks. It moves mean breaks by up to 0.2 in; the one `playC` refit covers level. Update `tune.js`'s "every pitch type" comment.
+
+4. **Note: the limits under salt.** Head CH read 2.31 on all three draw sets; builds 2.21, 2.41, 2.37. CH's 2.51 holds. The thin line is SL's seam: -1.06, -1.12, -1.12 against -1.13. A real risk at the judge; leave it.
+
+5. **Note:** the reach check reads the formula line on 104-106, where it is zero by construction. It is no evidence there.
