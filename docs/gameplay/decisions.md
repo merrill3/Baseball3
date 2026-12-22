@@ -32,7 +32,8 @@
 - **"Where the scout sits":** choosing which club or series your advance scout watches. It could become its own tab once minor and foreign leagues exist. That would make a fourth tab.
 
 - **Rendered pictures from Blender** (Dec 22, the owner asked for a test and loved it): a night view of the Bodegas' park built from its real fences and walls, wide and phone (`docs/design/renders/`, with its script). A candidate look for the skyline Home style; the design pass decides.
-- **Ideas offered with it** (Claude's, Dec 22, none decided or tested): sound; a picture of every club's park; a ball the owner can turn in the Lab; a few short highlight clips; cards to share; an icon on the phone's home screen.
+- **Picked by the owner from the ideas offered with it** (Dec 22; to be designed after milestone R, nothing built): **the ball you can spin** (in the Lab: turn it, change the grip, see the seams move; goes with adjusting, R2.4e), **sound** (bat, mitt, a crowd that follows the moment) and **a picture of every club's park**.
+- **Offered, not picked** (Claude's, Dec 22): a few short highlight clips; cards to share; an icon on the phone's home screen.
 
 ## Dropped
 - **"Built for the park"** as a core idea.
