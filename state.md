@@ -7278,3 +7278,22 @@ Spin's worth is kept or a little higher. Efficiency's falls by about 40 %, but t
   3. *The changeup's hang, 2.63 against 2.51:* **the lever set aside for it can't move it** (*measured* from the formula: the cost of a 2 in hang is the same at g 1, 0.5 and 0; with the scatter part x 0.7 it falls by about a quarter to a third). The architect's error, caught by neither reader.
 - **What that says about the process:** three seeds were too few to see lines that sit near an edge, and nothing asked how likely a pass was before the try was spent. So try 2 fits on 21 seasons and needs an estimated 80 % chance to pass first. Claude's default; to be proposed for the charter at R's review if it works here.
 - **The plan:** `phase2-r24.md` 3.4e. One pair of lines (3a, 3b) gets a noise band; 8b and the hanger keep theirs. The second reader checks it first (430).
+
+## 430. Try 2's plan after the third read: the own spin draw never moved the ball (Dec 22, 2026; the architect, session 3)
+- **The reader's third read:** go after edits; all accepted. **A correction to 429:** the new changeup lever h doesn't work either (*the reader's measurement*, 12 seeds: h 0.5 less h 1 = +0.03 +- 0.20). 429's "falls by about a quarter to a third" was one factor of the hang's cost, not the whole. There is no lever for it; the reader puts its chance to pass at about 9 in 10 as built. The owner was told and then corrected.
+- **Its warning:** 8 and 8b can't both sit clear of their edges with f and `spinPlay` alone; about 70 % at best (*hypothesis*).
+- **Why, found and tested** (*measured*, six seasons a side): a pitch's spin rate is the rating's part plus an own draw, and **the own draw changed only the number shown, never the ball.** So spin carried too little ride, and its own link had to make up for it.
+
+| Four-seamer | MLB 2021-26 | As built | With the draw moving the ball (0.25 in), link .011 |
+|---|---|---|---|
+| Ride, inches per SD of spin rate | **0.59** | 0.38 | **0.58** |
+| 8, whiffs per SD of spin rate | 0.97 | 0.81 | 0.72 |
+| 8b, the same with the break held | 0.32 | 0.45 | 0.19 |
+| 9, efficiency | 0.21 | 0.94 | 1.02 |
+| 1, ride | 0.92 | 0.82 | 0.84 |
+
+- So the link can go back up to about .0145 (about +0.14 on both, *estimate*): 8 near 0.86 and 8b near 0.33, both well inside. **That point hasn't been played.** The run per SD of spin has the wrong sign in the engine at both points (+0.2 to +0.3 in, MLB -0.68): left, noted for later.
+- MLB's 0.97 and 0.32 here are this read's own (0.93 and 0.27 with 420's units); the gates keep 420's intervals.
+- **It serves adjusting too (419):** a changed spin rate now moves the ball.
+- **Not read by a second reader:** `spinRide` itself, added after the third read. The 80 % check stands before the try.
+- **Dispatched** to the same session: 3.4f, report 431. **Movement, try 2 of 2,** used only if the judge is played.

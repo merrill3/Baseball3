@@ -1,0 +1,3 @@
+MLB {'n': 1916.0, 'g1 ride': 0.92, 'g8': 0.97, 'g8b': 0.32, 'rise per SD rpm': 0.59, 'run per SD rpm': -0.68, 'SD ivb': 2.26, 'spread': 4.81}
+N 6 {'n': 2304.0, 'g1 ride': 0.82, 'g8': 0.81, 'g8b': 0.45, 'rise per SD rpm': 0.38, 'run per SD rpm': 0.29, 'SD ivb': 2.43, 'g9': 0.94, 'spread': 4.74}
+R 6 {'n': 2293.0, 'g1 ride': 0.84, 'g8': 0.72, 'g8b': 0.19, 'rise per SD rpm': 0.58, 'run per SD rpm': 0.21, 'SD ivb': 2.41, 'g9': 1.02, 'spread': 4.81}

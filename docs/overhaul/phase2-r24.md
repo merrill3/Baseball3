@@ -501,3 +501,18 @@ Same design, same session and branch as 3.4d (`claude/r24a-spin2`), report `stat
 **Then** the judge once, all gates, the fork as before. A miss is try 2 used; the third-try rule (charter 5.11 R2) then applies.
 
 **Prediction (the architect):** 8b and CH's hanger can both be centred; the price is efficiency nearer its top (about 1.0 of 1.21) and the ride near 0.97. If a line keeps the chance under 80 %, it is CH's hanger.
+
+### 3.4f Try 2's final form (after the third read and `state.md` 430; overrides 3.4e where they differ)
+**Levers:**
+1. **`h` is dropped,** and so is g: neither moves a hanging changeup by a measurable amount. CH stays as built.
+2. **New, `MOVE.spinRide.FF`: the pitch's own spin draw moves the ball.** Inches of ride a z of the draw `s` (today that draw changes the shown spin rate and nothing else), taken out of the own vertical draw's room, counted in the break, the hooks (`moveOwn`) and the budget test. Start 0.25, range 0.15 to 0.35, fitted to **MLB's 0.59 in of ride per SD of spin rate** (velocity, arm angle held). `r24arch/spinworth/spinride.patch` has it.
+3. `spinPlay.FF` 0.010 to 0.0165 (start .0145); f 0.10 to 0.30 (start as built); `play.FF` .05 to .08; `mMid` on the pitches thrown in the 21 seasons; `playC` for level.
+
+**Gates:** as 3.4e, with
+- **3a, 3b:** 2 standard errors where wider than 0.05, **never over 0.15 in**; 3b uses 3a's standard error; all 14 bands written in `fork3.md` before the judge; 3b's rest stays 0.05. (On the fitting leagues 3a is zero by construction: no evidence.)
+- **New 10:** ride per SD of spin rate inside 0.59 +- 0.15 in.
+- The noise factor stays 1.1 and isn't computed again.
+
+**The chance to pass, defined:** each round's point is played on all 21 salted seasons, both sides, 3b's zeroed runs too. Each of 10,000 trials first resamples the 21 seasons (the fitted point's own error), then draws six (twelve for CH's hanger) from those **with replacement**, the same seeds for build and head; pooled statistics are worked out again on each set's units, not averaged over seasons. Bands are fixed first. **80 % or more, all season-read gates at once,** and the 80 % doesn't move. Printed: by line, and 8, 8b and 9 together. At most five fitting rounds; to save time a round may be read on 8 seasons first, but the decision is on all 21.
+
+**Judge:** 125-130, the changeup's hanger 125-136, once.

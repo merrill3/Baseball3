@@ -1,0 +1,44 @@
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -534,6 +534,7 @@
+     spinPlay: { FF: 0.0165 },
+     // spinLaw: R2.4m's law (state.md 412): inches along the spin's push = k x S / (S + s0), S = efficiency x rpm x 2 pi / 60 x the ball's
+     //   radius (ft) / its speed (ft/s); MLB 2024-25, read on 2026 (moveParts below).
++    spinRide: { FF: 0 },
+     spinLaw: { s0: 10.338, k: { FF: 982.4, SI: 972.4, FC: 750.1, SL: 692.9, CU: 735.0, CH: 954.9, FS: 977.1 } }
+   };
+   // A type's model at a speed, arm angle and extension: [ivb, hb, rpm].
+@@ -576,10 +577,11 @@
+     const nb = Math.hypot(b[0], b[1]), sm = (M.seam && M.seam[type]) || 0, smV = sm * b[1] / nb, smH = -sm * b[0] / nb;
+     const mSd = step * M.stepsSd[type], mIn = M.mIn && Number.isFinite(M.mIn[type]) ? M.mIn[type] : mSd, mk = mSd > 0 ? mIn / mSd : 1;
+     const left = (v, s, e, d, m) => v - s * s - e * e * ef.sd * ef.sd - m * m - mIn * mIn * d * d; // an axis's variance left for his own draw
+-    const rv = left(vv, sv, efV, dv, smV), rh = left(vh, sh, efH, dh, smH);
++    const sr = (M.spinRide && M.spinRide[type]) || 0;
++    const rv = left(vv, sv, efV, dv, smV) - sr * sr, rh = left(vh, sh, efH, dh, smH);
+     return {
+       norm: b, dv: dv, dh: dh, step: step, unit: unit, spinQ: spinQ, spinRel: spinRel,
+-      ev: Math.sqrt(Math.max(0, rv)), eh: Math.sqrt(Math.max(0, rh)), rv: rv, rh: rh, mk: mk, mid: mSd * ((M.mMid && M.mMid[type]) || 0), sm: sm, smV: smV, smH: smH,
++      ev: Math.sqrt(Math.max(0, rv)), eh: Math.sqrt(Math.max(0, rh)), rv: rv, rh: rh, sr: sr, mk: mk, mid: mSd * ((M.mMid && M.mMid[type]) || 0), sm: sm, smV: smV, smH: smH,
+       es: M.ownLoad * sd[2],
+       efV: efV, efH: efH, effMean: ef.mean, effSd: ef.sd
+     };
+@@ -645,7 +647,7 @@
+     if (!own) return 0;
+     const K = moveType(type), e = effBreak(type, own);
+     const m = own.m || 0; // R2.4a: the seam part counts as thrown
+-    return (K.ev * (own.v || 0) + K.smV * m + e[0]) * K.dv + (K.eh * (own.h || 0) + K.smH * m + e[1]) * K.dh;
++    return (K.ev * (own.v || 0) + (K.sr || 0) * (own.s || 0) + K.smV * m + e[0]) * K.dv + (K.eh * (own.h || 0) + K.smH * m + e[1]) * K.dh;
+   }
+   // R2.4a: Mastery's unseen quality and the seam part's whiff link, as one factor on the *where* spread: mz his Mastery in the
+   // league's SDs of its steps (0 without one), own his own draws. 1 for a type outside MOVE.
+--- a/js/core/pitch.js
++++ b/js/core/pitch.js
+@@ -188,7 +188,7 @@
+     // R2.4a: Mastery's own inches are its steps' x mk, about the league's mean (MOVE.mIn, mMid); what the fade d takes off (in q already) keeps its full size.
+     const qm = qr + (K.mk - 1) * (qr + T().PITCH.fade.mastery * K.step * (d || 0) - K.mid), z = o.m || 0;
+     return {
+-      ivb: air * (b[0] * (1 + sp) + (qm + so) * K.dv + K.ev * (o.v || 0) + K.smV * z + e[0] + s.v),
++      ivb: air * (b[0] * (1 + sp) + (qm + so) * K.dv + K.ev * (o.v || 0) + (K.sr || 0) * (o.s || 0) + K.smV * z + e[0] + s.v),
+       hb: air * (b[1] * (1 + sp) + (qm + so) * K.dh + K.eh * (o.h || 0) + K.smH * z + e[1] + s.h),
+       rpm: Math.max(M.rpmFloor || 0, b[2] * (1 + sp) + K.es * (o.s || 0) - M.fadeSpin * d), // R2.2s: MOVE.rpmFloor
+       sz: (b[2] * sp + K.es * (o.s || 0)) / M.model[type].sd[2], // R2.4a: its spin rate over the model's, in the type's SDs, without the fade (B3.tune.playOf)
