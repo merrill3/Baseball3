@@ -1,6 +1,6 @@
 # R2.4m: the fork and definitions, copied before any number (phase2-r24.md 3.3 as changed by 3.3a; 3.3a wins where they differ)
 
-### 3.3 R2.4m: the seam gap measured (measure, ships nothing; Sonnet, a cloud session; branch `claude/r24m-seam`; report `state.md` **412**; read with 3.3a)
+### 3.3 R2.4m: the seam gap measured (measure, ships nothing; a cloud session; branch `claude/r24m-seam`; report `state.md` **412**; read with 3.3a)
 
 **Why.** R2.4a needs numbers for "movement = spin + seams": how much of a pitch's movement spin explains, how much is left, whether the rest belongs to the pitcher, and whether hitters miss it more. The architect's premise check (`state.md` 410, *measured* on 2024–26) already answers the outline's first fork (the gap repeats, r ≥ 0.5 for every type), so this packet reproduces that and answers the harder questions. **What was seen before this plan is named in 410; the tests that decide are on data not yet looked at (2021–23 whiffs).**
 
