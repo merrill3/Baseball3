@@ -1,0 +1,8 @@
+FF mMid -0.097 (build.patch -0.097) seed SD of the z 0.054 | 3a seed SD, in: ivb 0.079 hb 0.039 | six-league SE 0.032 0.016 | band ivb 0.064 hb 0.050
+SI mMid -0.053 (build.patch -0.012) seed SD of the z 0.068 | 3a seed SD, in: ivb 0.016 hb 0.017 | six-league SE 0.007 0.007 | band ivb 0.050 hb 0.050
+FC mMid -0.140 (build.patch -0.203) seed SD of the z 0.085 | 3a seed SD, in: ivb 0.024 hb 0.032 | six-league SE 0.010 0.013 | band ivb 0.050 hb 0.050
+SL mMid -0.053 (build.patch -0.037) seed SD of the z 0.053 | 3a seed SD, in: ivb 0.035 hb 0.030 | six-league SE 0.014 0.012 | band ivb 0.050 hb 0.050
+CU mMid -0.253 (build.patch -0.245) seed SD of the z 0.081 | 3a seed SD, in: ivb 0.064 hb 0.045 | six-league SE 0.026 0.018 | band ivb 0.052 hb 0.050
+CH mMid -0.072 (build.patch -0.059) seed SD of the z 0.056 | 3a seed SD, in: ivb 0.069 hb 0.041 | six-league SE 0.028 0.017 | band ivb 0.057 hb 0.050
+FS mMid -0.143 (build.patch -0.142) seed SD of the z 0.152 | 3a seed SD, in: ivb 0.172 hb 0.041 | six-league SE 0.070 0.017 | band ivb 0.140 hb 0.050
+mMid: {"FF":-0.097,"SI":-0.053,"FC":-0.14,"SL":-0.053,"CU":-0.253,"CH":-0.072,"FS":-0.143}

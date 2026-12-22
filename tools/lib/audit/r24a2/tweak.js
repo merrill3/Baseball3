@@ -3,7 +3,7 @@
 const path = require('path');
 module.exports = (B3) => {
   const L = JSON.parse(process.env.LEVERS || '{}'), T = B3.tune;
-  for (const k of ['mIn', 'play', 'playC', 'seamPlay', 'spinPlay', 'seam']) if (L[k] && T.MOVE[k]) Object.assign(T.MOVE[k], L[k]);
+  for (const k of ['mIn', 'play', 'playC', 'seamPlay', 'spinPlay', 'spinRide', 'mMid', 'seam']) if (L[k] && T.MOVE[k]) Object.assign(T.MOVE[k], L[k]);
   if (L.f !== undefined) T.TYPE.FF.usualSd = [0.3 * L.f, 0.8 * L.f];
   if (L.g !== undefined) T.TYPE.CH.usualSd = [0.5 * L.g, 0];
   T.moveClear();
