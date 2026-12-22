@@ -353,7 +353,7 @@ The roadmap's row R (`docs/plan.md`): "R2.4a–c spin and seams, the sweeper, ge
 7. **Three more reads for R2.4a:** the correlation of the same pitcher's seam part (residual inches) between types; the along-inches residual's year-to-year r; each type's correlation of the seam inches with active spin and velocity.
 8. Fork line 1 reproduces seen data (410); the report says so.
 
-### 3.4 R2.4a: movement with a seam part, and Mastery's unseen quality (ship; goal "movement", **try 1 of 2**; Opus, a cloud session; branch `claude/r24a-spin`; report `state.md` **418**)
+### 3.4 R2.4a: movement with a seam part, and Mastery's unseen quality (ship; goal "movement", **try 1 of 2**; Opus, a cloud session; branch `claude/r24a-spin`; report `state.md` **418**; read with 3.4a)
 
 **The owner's choice (Dec 22, `state.md` 416):** Mastery carries the pitch quality that doesn't show as movement. It still adds some inches; two pitches that move alike can play differently, and the better-mastered one gets more whiffs. No new rating. This amends "Movement = Spin + Mastery" (Dec 11).
 
@@ -391,3 +391,31 @@ The roadmap's row R (`docs/plan.md`): "R2.4a–c spin and seams, the sweeper, ge
 **Outliers (backlog item 22), read only:** MLB's and the build's share of pitchers beyond 2.5 SD by type and axis. No gate and no lever.
 
 **Prediction (the architect):** gates 1 and 3 to 5 pass; gate 2 is the risk (CH and CU, whose hidden draws are smallest); K % drifts about 0.3 points before centring. **Main risk:** `play` and `moveSd` both act on one spread, so Mastery's worth (5) and the spread (2) pull against each other.
+
+### 3.4a R2.4a's fixes from the second reader (`docs/overhaul/reviews/r24a-reader.md`, answered in `state.md` 417; these override 3.4 where they differ)
+**The spread budget (blockers 2 and 3; replaces 3.4 item 2).** By type and axis, in this order: Spin and efficiency as today; the seam part at its SD; **Mastery's inches at a chosen SD `MOVE.mIn[type]`**, on the quality line, never above "the most that fits" in the reader's table (FF 1.57, SI 1.71, FC 1.58, SL 2.63, CU 2.57, CH 1.28, FS 1.44); then **each axis's own draw is refilled** so that the axis's total is today's `sd`. Every variance must be at least 0 (a test). Start at the most that fits, FF at 0.8 (range 0.4 to 1.57): on the four-seamer Mastery holds 80 % of the ride's variance today, so its unseen quality would read as ride.
+
+**The seam part.**
+- SL uses the slider-only 2.45. The sweeper is R2.4b's; no SL + ST pooling anywhere in this packet.
+- The vector for +1 in, in [ivb, arm-side hb]: [hb_n, -ivb_n] / |n|, n the type's norm. A test pins its sign against R2.4m's formula.
+- **A seam inch is an inch:** it is thrown, so it counts in `moveHook` and in the approach angle like any other inch (R2.1d's rule: the hooks read the break as thrown). The FF and SL seam term is what is left **with ivb and hb held**, on both sides, so it isn't a second count. "No other type gets a term" (gate 4) means no separate seam term.
+
+**Movement's whiff effect on the four-seamer (blocker 1; replaces 3.4 item 4).** `moveSd` is split in two: the pitcher's **usual** move (this throw's break less its scatter) gets its own, lower exponents, fitted to gate 1; **this throw's scatter** against the usual keeps today's [0.3, 0.8], so a hung fastball costs what it costs now. FF only; SI's slope is read.
+
+**`step`, `unit` and what reads them (fix 6).** `step` and `unit` keep today's values and today's readers (fatigue's loss, `usePull`, the CPU's mix, the card's mix). Mastery's thrown inches come from the new `mIn`; `q`'s rating part is scaled to them only where the ball's break and its hook are worked out.
+
+**`play` (fix 10).** `pit.mz[type]` = the Mastery steps over `stepsSd`, as `scatterOf` reads them, set beside `pit.scat`; fatigue doesn't touch it. The factor is exp(play x mz - c), c one constant a type so that the league's mean factor is 1 on generated leagues (seeds 104-106). **`c` is the only level key.**
+
+**Step 0 (fix 7):** run on an edited copy of `js/core/` outside git, not through a hook. Grid on seed 104: `mIn.FF` 0.4 / 0.8 / 1.2; the usual exponents at 0 / 0.25 / 0.5 of today's; `play` solved for gate 2 at each. The best two points are read on 105 and 106. **The reach stop covers gates 1, 2, 3, 5 and the hanger rows of 6.** If they can't all pass, stop with no strike.
+
+**Gates, changed:**
+- **1:** MLB recomputed on 2021-26 with velocity, arm angle and hb held; print it before any engine number.
+- **2:** foul tips dropped from MLB's whiffs (the engine has none); 80 swings and 250 pitches on both sides; the band is 15 % or 2 standard errors of the difference (bootstrap over pitchers), whichever is wider.
+- **4:** the engine's seam inches are the draw itself; the SD line is a build test, the slopes are the gate.
+- **5:** a Mastery z on **every** pitch of the arsenal at once, paired, within 20 % of the head's runs; by type only the direction is gated, the sizes reported.
+- **6:** the ladders judged with `tools/driftcheck.js` against the pinned base and its own rule, on the base's seeds; exempt and reported: the Spin and movement rows gate 1 moves. **The hanger rows are not exempt.**
+- **3:** a "within 5 %" miss inside 2 standard errors is a pass, and is said.
+
+**Named movers (R6), read and reported, not gated:** Spin's and efficiency's worth; starters' innings and Stamina; the pitch mix; SI's and FC's launch angle; the VAA slope; K % spread; the ledger. **Existing saves:** pitchers' shown ride and break shift a little, because the draws come from the id. Flagged to the owner; no text changes.
+
+**The fork, simpler:** all seven gates pass -> ship on the branch for the architect's merge. Any miss on the judged seeds -> try 1 used, `js/` left at the head, and the report gives what missed, by how much and why (R2's rule needs all three). The reach stop -> no strike.
