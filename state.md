@@ -6674,6 +6674,178 @@ Branch `claude/r24c2m-spread`. Next: the architect reads this, writes the two ch
 - **Dispatched** as a Sonnet cloud session on `claude/r24m-seam` (Claude's default: a tightly specified read); report 412.
 - **The toys** (owner, Dec 22; built in the owner's Duet channel, branch `claude/toys`, commit 9a51362, unmerged): opened at 390×844, no page errors. Logged as backlog item 21. This session runs to the end of R, then hands off to a new architect session (owner's choice).
 
+## 412. R2.4m done: the seam gap measured (Dec 22, 2026; branch `claude/r24m-seam`; measuring only, `js/` unchanged)
+
+**Scope defaults first (Claude's defaults; details in `tools/lib/audit/r24m/fork.md`, committed before any number):**
+- Season means removed by type × season in parts 1, 3 and 4; bootstrap over pitchers, 1,000 draws, season means not refitted. Board `CU` = cache `CU` + `KC`; other board codes (SV, FO, KN, SC) dropped.
+- Part 4's MLB side is 2024–26 four-seamers (as 388). Engine whiffs have no foul tips and miss catcher's-interference swings.
+- **Changed after the first part-2 run (disclosed):** s0 came out at the search's top end, so the grid was extended to 1000 and a linear-limit check added; the "per-type factor" is now the ratio of slopes (K/s0), because K_type / K mixes two different s0. Part 3's code did not change between its v2 run and the one v3 run.
+- **Outside the fork's wording:** part 4 found the engine **over**-values four-seam shape. The fork only asks about under-valuing, so this is recorded, not ruled on.
+
+**Fork results in plain words**
+1. **Repeat: passes for all eight types.** The seam inches left after spin, arm slot and velocity repeat year to year at r ≥ 0.63 with every interval's low end above 0.4 (the weakest is the sweeper, 0.63 [0.55, 0.69]). This reproduces seen data (410) on 2024–26.
+2. **One curve is not enough.** On 2026 the one-curve mean residual is over 1.0 in for FF, FC, SL, ST and CU (curveball −3.5 in). R2.4a uses the per-type factor, which brings every type within 0.4 in.
+3. **Own whiff value: the four-seamer and the slider only** (on 2021–23, both hold sets, same sign as 2024–26). SI, FC, CU and CH: no whiff value. **ST and FS: not decidable** (half-width over 0.15; the cutter's 0.149 only just counts as decided). So the seam part gets a whiff term for FF and SL and only moves inches for the rest. These are two passes among eight reads, neither lone nor near the edge; the whiff link is a **hypothesis** about deception, not proof of it.
+4. **Fastball shape is not under-valued, neither for rise nor for approach angle.** The engine is the other way: its interval lies wholly above MLB's for both r and slope (rise slope 2.45 against 0.84 whiff points per inch). R2.4a leaves "under-valued" alone; whether to weaken the engine's rise effect is the architect's call.
+
+**Part 1, the gap by type** (2021–26 pooled, *measured*). Seam angle in degrees; seam inches = movement × sin(angle). Sign: positive = the movement is turned **counterclockwise** from the spin's push, with the pitcher's arm side to the right and up at the top.
+
+| Type | units / pitchers | angle mean [95 %], SD, p10 / p90 | inches mean [95 %] | SD [95 %] | p10 / p90 | SD after season means | SD after spin, slot, slot², velocity [95 %] | R² of those |
+|---|---|---|---|---|---|---|---|---|
+| FF | 3533 / 1324 | 6.2 [5.9, 6.4], 4.7, 1.2 / 11.8 | 1.80 [1.74, 1.86] | 1.18 [1.13, 1.23] | 0.39 / 3.25 | 1.18 | 0.96 [0.90, 1.02] | 0.34 |
+| SI | 2178 / 865 | -24.0 [-24.5, -23.4], 7.9, -33.2 / -14.8 | -6.98 [-7.12, -6.83] | 1.94 [1.74, 2.14] | -8.92 / -4.71 | 1.93 | 1.59 [1.41, 1.77] | 0.32 |
+| FC | 1197 / 538 | 26.3 [25.4, 27.2], 11.3, 14.4 / 37.4 | 3.56 [3.44, 3.67] | 1.41 [1.23, 1.59] | 1.91 / 4.88 | 1.41 | 1.32 [1.15, 1.49] | 0.12 |
+| SL | 2404 / 991 | 18.6 [17.1, 20.1], 24.7, -20.5 / 43.3 | 1.21 [1.03, 1.38] | 2.68 [2.52, 2.83] | -3.16 / 3.94 | 2.67 | 2.45 [2.31, 2.59] | 0.16 |
+| ST | 1070 / 443 | -20.7 [-21.3, -20.2], 6.2, -27.4 / -13.3 | -5.01 [-5.15, -4.87] | 1.59 [1.48, 1.70] | -6.95 / -3.08 | 1.58 | 1.50 [1.39, 1.62] | 0.10 |
+| CU | 1525 / 616 | 5.8 [4.7, 6.8], 12.8, -10.7 / 21.8 | 0.88 [0.69, 1.07] | 2.33 [2.17, 2.49] | -2.60 / 3.50 | 2.32 | 2.28 [2.09, 2.45] | 0.04 |
+| CH | 1943 / 774 | -16.4 [-17.3, -15.6], 11.7, -31.4 / -1.1 | -4.14 [-4.35, -3.93] | 2.80 [2.68, 2.93] | -7.53 / -0.34 | 2.77 | 2.28 [2.16, 2.41] | 0.32 |
+| FS | 382 / 155 | -23.9 [-25.4, -22.3], 10.8, -35.0 / -9.2 | -4.58 [-4.88, -4.25] | 2.03 [1.88, 2.17] | -7.14 / -1.59 | 2.02 | 1.88 [1.73, 2.02] | 0.13 |
+
+Low-spin sliders' and curveballs' angles are noisy (the SL angle SD is 25°); read inches.
+
+**Year to year** (r, season means removed; adjacent seasons pooled, and three seasons apart; *measured*):
+
+| Type | inches, 1 season (n) | inches, 3 seasons (n) | residual, 1 season (n) | residual, 3 seasons (n) | residual 1 season, 2024–26 only |
+|---|---|---|---|---|---|
+| FF | 0.79 [0.77, 0.82] (2009) | 0.67 [0.61, 0.72] (799) | 0.68 [0.64, 0.72] (2009) | 0.50 [0.43, 0.57] (799) | 0.67 [0.62, 0.72] (803) |
+| SI | 0.88 [0.84, 0.91] (1186) | 0.78 [0.68, 0.85] (478) | 0.83 [0.77, 0.87] (1186) | 0.66 [0.53, 0.77] (478) | 0.81 [0.73, 0.87] (501) |
+| FC | 0.76 [0.68, 0.83] (585) | 0.43 [0.30, 0.56] (198) | 0.72 [0.63, 0.80] (585) | 0.32 [0.18, 0.45] (198) | 0.77 [0.60, 0.87] (259) |
+| SL | 0.82 [0.77, 0.86] (1259) | 0.73 [0.63, 0.81] (461) | 0.81 [0.76, 0.85] (1259) | 0.72 [0.62, 0.79] (461) | 0.83 [0.77, 0.87] (500) |
+| ST | 0.66 [0.60, 0.72] (563) | 0.47 [0.32, 0.61] (197) | 0.63 [0.55, 0.69] (563) | 0.41 [0.27, 0.55] (197) | 0.65 [0.56, 0.72] (309) |
+| CU | 0.91 [0.88, 0.93] (806) | 0.79 [0.70, 0.85] (312) | 0.91 [0.88, 0.93] (806) | 0.78 [0.69, 0.85] (312) | 0.90 [0.84, 0.93] (319) |
+| CH | 0.88 [0.86, 0.90] (1044) | 0.72 [0.65, 0.79] (421) | 0.82 [0.78, 0.85] (1044) | 0.63 [0.54, 0.71] (421) | 0.81 [0.74, 0.86] (395) |
+| FS | 0.81 [0.73, 0.86] (213) | 0.66 [0.49, 0.80] (75) | 0.77 [0.67, 0.84] (213) | 0.63 [0.50, 0.76] (75) | 0.70 [0.57, 0.80] (112) |
+
+The fork reads adjacent seasons. Three apart, FC (0.32) and ST (0.41) fall under 0.5: the cutter's seam part drifts.
+
+**Part 2, the spin curve** (fit on 2024–25, 4853 units; read on 2026, 2549; *measured*). along = K × S / (S + s0), S = active_spin × spin_rate × 2π/60 × (1.45/12) / (speed × 5280/3600).
+- One curve: **K 1256.6, s0 14.291**, R² 0.836 on 2026. S runs near 0.1–0.2, far below s0, so **the curve is a straight line in practice:** along ≈ 86.8 × S gives R² 0.836, and the curve's squared error on the fit is 0.04 % lower than the line's. K and s0 are not separately identified; only K/s0 = 87.9 is.
+- Per type: **s0 10.338** shared, R² 0.932 on 2026.
+
+| Type | 2026 n | one curve: mean residual, in [95 %] | SD | per type: mean residual [95 %] | SD | K_type | slope K/s0 | factor on the one curve | mean S |
+|---|---|---|---|---|---|---|---|---|---|
+| FF | 597 | 1.11 [1.03, 1.19] | 0.99 | -0.12 [-0.20, -0.05] | 0.95 | 982.4 | 95.0 | 1.081 | 0.187 |
+| SI | 424 | 0.83 [0.72, 0.95] | 1.21 | -0.15 [-0.26, -0.03] | 1.18 | 972.4 | 94.1 | 1.070 | 0.173 |
+| FC | 240 | -1.83 [-1.94, -1.70] | 0.95 | -0.18 [-0.30, -0.04] | 1.01 | 750.1 | 72.6 | 0.825 | 0.106 |
+| SL | 387 | -1.85 [-2.02, -1.69] | 1.61 | -0.26 [-0.43, -0.10] | 1.62 | 692.9 | 67.0 | 0.762 | 0.081 |
+| ST | 256 | 1.28 [1.07, 1.49] | 1.74 | 0.39 [0.17, 0.61] | 1.84 | 981.0 | 94.9 | 1.079 | 0.138 |
+| CU | 246 | -3.49 [-3.64, -3.31] | 1.37 | -0.20 [-0.37, -0.00] | 1.41 | 735.0 | 71.1 | 0.809 | 0.193 |
+| CH | 321 | 0.71 [0.55, 0.86] | 1.40 | 0.09 [-0.06, 0.25] | 1.44 | 954.9 | 92.4 | 1.051 | 0.160 |
+| FS | 78 | 0.93 [0.62, 1.25] | 1.47 | 0.25 [-0.08, 0.57] | 1.54 | 977.1 | 94.5 | 1.075 | 0.110 |
+
+The factors fall in two groups: FF, SI, ST, CH, FS about 1.05–1.08; FC, SL, CU about 0.76–0.83. Why is a **hypothesis** (the measured axis or active spin on gyro-heavy and top-spin pitches).
+
+**3.3a item 7, three reads for R2.4a** (*measured*).
+
+(b) The along-inches residual repeats year to year (season means removed, adjacent seasons):
+
+| Type | n | one curve | per type |
+|---|---|---|---|
+| FF | 2009 | 0.74 [0.70, 0.78] | 0.72 [0.68, 0.76] |
+| SI | 1186 | 0.82 [0.78, 0.85] | 0.81 [0.77, 0.85] |
+| FC | 585 | 0.67 [0.56, 0.76] | 0.72 [0.60, 0.81] |
+| SL | 1259 | 0.76 [0.71, 0.80] | 0.79 [0.74, 0.83] |
+| ST | 563 | 0.75 [0.69, 0.80] | 0.76 [0.70, 0.81] |
+| CU | 806 | 0.82 [0.77, 0.86] | 0.80 [0.76, 0.84] |
+| CH | 1044 | 0.79 [0.75, 0.82] | 0.79 [0.75, 0.82] |
+| FS | 213 | 0.73 [0.62, 0.80] | 0.74 [0.64, 0.81] |
+
+(c) The seam inches (season means removed) against the same pitch's active spin, spin rate and velocity:
+
+| Type | active spin | spin rate | velocity |
+|---|---|---|---|
+| FF | -0.58 [-0.62, -0.53] | 0.18 [0.13, 0.23] | -0.16 [-0.21, -0.11] |
+| SI | 0.54 [0.48, 0.61] | -0.07 [-0.13, -0.01] | 0.00 [-0.06, 0.08] |
+| FC | 0.34 [0.27, 0.40] | -0.05 [-0.13, 0.05] | 0.10 [0.02, 0.17] |
+| SL | -0.14 [-0.22, -0.06] | -0.19 [-0.25, -0.12] | 0.37 [0.31, 0.43] |
+| ST | -0.17 [-0.28, -0.06] | -0.33 [-0.41, -0.23] | -0.16 [-0.26, -0.05] |
+| CU | -0.14 [-0.22, -0.06] | -0.07 [-0.15, 0.02] | 0.11 [0.03, 0.19] |
+| CH | 0.45 [0.39, 0.52] | 0.11 [0.04, 0.19] | -0.38 [-0.44, -0.32] |
+| FS | -0.00 [-0.15, 0.18] | -0.69 [-0.77, -0.60] | -0.31 [-0.43, -0.17] |
+
+(a) The same pitcher's seam part (part 1's residual) between two types, same season, r [95 %] (n pitcher-seasons):
+
+| | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|
+| FF | -0.14 [-0.20, -0.07] (1582) | 0.12 [0.04, 0.20] (955) | -0.01 [-0.07, 0.05] (2078) | -0.07 [-0.15, 0.01] (876) | -0.06 [-0.14, 0.00] (1375) | -0.09 [-0.16, -0.02] (1733) | 0.12 [-0.00, 0.24] (347) |
+| SI |  | -0.07 [-0.17, 0.03] (750) | -0.08 [-0.16, 0.00] (1238) | 0.12 [0.01, 0.22] (729) | -0.06 [-0.18, 0.06] (865) | 0.27 [0.19, 0.35] (1174) | 0.01 [-0.25, 0.27] (202) |
+| FC |  |  | 0.08 [-0.05, 0.23] (424) | -0.11 [-0.23, 0.01] (440) | 0.09 [-0.01, 0.19] (569) | -0.04 [-0.12, 0.03] (647) | 0.10 [-0.11, 0.29] (126) |
+| SL |  |  |  | -0.13 [-0.25, -0.00] (308) | 0.08 [-0.01, 0.17] (856) | -0.04 [-0.12, 0.05] (1154) | -0.22 [-0.38, -0.01] (233) |
+| ST |  |  |  |  | 0.05 [-0.12, 0.22] (367) | 0.02 [-0.10, 0.14] (520) | 0.01 [-0.19, 0.29] (108) |
+| CU |  |  |  |  |  | -0.00 [-0.10, 0.10] (909) | 0.05 [-0.14, 0.24] (160) |
+| CH |  |  |  |  |  |  | -0.14 [-0.55, 0.21] (21) |
+
+Mostly near zero: **each type is nearly its own draw.** The exceptions that exclude 0: SI–CH +0.27 (the only one of any size), SL–FS −0.22 (n 233), FF–SI −0.14, SL–ST −0.13, SI–ST +0.12, FF–FC +0.12, FF–CH −0.09, FF–SL about 0. With 28 pairs, the small ones may be chance.
+
+**Part 3, does the gap fool hitters?** Partial r of whiff % with the seam inches within type (units with 80+ swings; season means removed). Set A: velocity, ivb, hb, arm angle, arm angle², active spin. Set B: A + ivb², hb², ivb × hb, ivb × arm angle, hb × arm angle. Slope = whiff points per seam inch. v2 = 2024–26 (seen), v3 = 2021–23 (the deciding read, run once). *Measured* correlations; any causal reading is a hypothesis.
+
+| Type | data | n / pitchers | A: r [95 %] | A: slope | B: r [95 %] | B: slope | R² of seam inches on A / B | half-width A / B |
+|---|---|---|---|---|---|---|---|---|
+| FF | v2 | 1169 / 629 | 0.090 [0.026, 0.152] | 0.62 [0.18, 1.05] | 0.108 [0.045, 0.170] | 0.76 [0.31, 1.18] | 0.50 / 0.53 | 0.063 / 0.063 |
+| FF | **v3** | 1215 / 671 | 0.143 [0.079, 0.205] | 0.84 [0.48, 1.21] | 0.142 [0.076, 0.204] | 0.86 [0.48, 1.27] | 0.45 / 0.50 | 0.063 / 0.064 |
+| SI | v2 | 658 / 375 | 0.192 [0.062, 0.318] | 0.67 [0.22, 1.11] | 0.133 [0.012, 0.243] | 0.46 [0.05, 0.83] | 0.64 / 0.68 | 0.128 / 0.115 |
+| SI | **v3** | 618 / 347 | 0.043 [-0.086, 0.160] | 0.16 [-0.33, 0.57] | 0.017 [-0.101, 0.152] | 0.06 [-0.38, 0.55] | 0.66 / 0.71 | 0.123 / 0.126 |
+| FC | v2 | 372 / 233 | -0.083 [-0.180, 0.046] | -0.34 [-0.84, 0.20] | 0.027 [-0.077, 0.137] | 0.12 [-0.41, 0.78] | 0.13 / 0.40 | 0.113 / 0.107 |
+| FC | **v3** | 333 / 194 | -0.162 [-0.305, -0.008] | -0.95 [-1.78, -0.05] | -0.106 [-0.239, 0.038] | -0.66 [-1.60, 0.24] | 0.43 / 0.56 | 0.149 / 0.139 |
+| SL | v2 | 634 / 376 | -0.228 [-0.314, -0.138] | -0.91 [-1.27, -0.54] | -0.135 [-0.228, -0.034] | -0.65 [-1.11, -0.17] | 0.29 / 0.55 | 0.088 / 0.097 |
+| SL | **v3** | 712 / 415 | -0.232 [-0.304, -0.151] | -0.87 [-1.16, -0.57] | -0.197 [-0.277, -0.110] | -0.88 [-1.25, -0.49] | 0.38 / 0.57 | 0.077 / 0.083 |
+| ST | v2 | 358 / 221 | -0.013 [-0.119, 0.114] | -0.09 [-0.80, 0.81] | 0.001 [-0.118, 0.136] | 0.01 [-0.89, 1.01] | 0.49 / 0.56 | 0.116 / 0.127 |
+| ST | **v3** | 197 / 126 | 0.026 [-0.140, 0.162] | 0.17 [-0.99, 1.04] | -0.033 [-0.197, 0.116] | -0.23 [-1.47, 0.79] | 0.49 / 0.60 | 0.151 / 0.156 |
+| CU | v2 | 319 / 190 | -0.096 [-0.247, 0.043] | -0.45 [-1.14, 0.20] | -0.085 [-0.233, 0.070] | -0.45 [-1.19, 0.38] | 0.49 / 0.62 | 0.145 / 0.151 |
+| CU | **v3** | 367 / 209 | -0.069 [-0.185, 0.050] | -0.35 [-0.93, 0.24] | -0.041 [-0.159, 0.074] | -0.24 [-0.98, 0.45] | 0.57 / 0.71 | 0.117 / 0.117 |
+| CH | v2 | 477 / 280 | 0.136 [0.009, 0.258] | 0.52 [0.03, 1.02] | 0.095 [-0.026, 0.219] | 0.39 [-0.11, 0.90] | 0.43 / 0.51 | 0.125 / 0.123 |
+| CH | **v3** | 508 / 298 | 0.114 [-0.006, 0.238] | 0.39 [-0.02, 0.82] | 0.081 [-0.041, 0.204] | 0.28 [-0.14, 0.73] | 0.40 / 0.44 | 0.122 / 0.122 |
+| FS | v2 | 145 / 80 | 0.233 [0.022, 0.414] | 1.65 [0.17, 2.81] | 0.187 [-0.030, 0.383] | 1.44 [-0.27, 2.90] | 0.69 / 0.74 | 0.196 / 0.207 |
+| FS | **v3** | 82 / 49 | 0.296 [0.034, 0.516] | 2.09 [0.26, 3.76] | 0.267 [-0.047, 0.509] | 1.82 [-0.35, 3.76] | 0.71 / 0.75 | 0.241 / 0.278 |
+
+**Fork line 3:** FF passes; SI no whiff value; FC no whiff value; SL passes; ST not decidable; CU no whiff value; CH no whiff value; FS not decidable. FC and FS each pass on set A and fail on set B (the curved-shape holds), which is why B was added.
+
+v3 by season, r on set A / set B (half-widths are wide; 2021 holds the sticky-substance crackdown):
+
+| Type | 2021 (n) | 2022 (n) | 2023 (n) |
+|---|---|---|---|
+| FF | 0.14 / 0.13 (426) | 0.11 / 0.12 (393) | 0.18 / 0.19 (396) |
+| SI | 0.03 / -0.05 (196) | 0.11 / 0.10 (214) | -0.02 / 0.00 (208) |
+| FC | -0.24 / -0.11 (100) | -0.05 / -0.08 (110) | -0.25 / -0.15 (123) |
+| SL | -0.31 / -0.28 (253) | -0.23 / -0.14 (231) | -0.14 / -0.15 (228) |
+| ST | -0.04 / 0.01 (37) | -0.06 / -0.10 (72) | -0.02 / -0.06 (88) |
+| CU | -0.02 / 0.01 (121) | -0.10 / -0.07 (130) | -0.06 / -0.09 (116) |
+| CH | 0.16 / 0.17 (174) | 0.05 / -0.01 (166) | 0.13 / 0.09 (168) |
+| FS | 0.49 / 0.52 (24) | 0.47 / 0.51 (24) | 0.10 / 0.12 (34) |
+
+FF and SL keep their sign every season. The 2021 and 2022 FS set-B intervals are meaningless (n 24, 11 holds).
+
+**Part 4, the four-seamer's value** (250+ pitches, 80+ swings; holds: rise with velocity and arm angle, VAA with velocity; engine seeds 101–103, one call, 2,431–2,432 games a season, no blank rows; *measured*).
+
+| | n / pitchers | rise (ivb): r | rise: whiff points per inch | VAA: r | VAA: whiff points per degree |
+|---|---|---|---|---|---|
+| MLB 2024–26 | 928 / 508 | 0.259 [0.188, 0.327] | 0.84 [0.59, 1.10] | 0.448 [0.383, 0.507] | 5.49 [4.63, 6.34] |
+| engine | 1167 / 1167 (pitcher-seasons) | 0.758 [0.732, 0.784] | 2.45 [2.32, 2.58] | 0.573 [0.531, 0.613] | 8.96 [8.16, 9.76] |
+
+Spreads (SD) MLB / engine: ivb 2.26 / 2.41 in, VAA 0.46 / 0.4°, arm angle 11.37 / 11.12°, velocity 2.26 / 2.33. Means: ivb 15.79 / 15.4, VAA -4.69 / -4.63, velocity 94.61 / 93.32, whiff 21.78 / 21.59 %, r(ivb, arm angle) 0.7 / 0.68. MLB reproduces 388 (+0.26, +0.45). The spreads are close, so the engine's higher r and slope are not a spread artifact. Its r of 0.76 probably also reflects fewer sources of whiffs than MLB has (**hypothesis**); the slope is the fairer comparison, and it is 2.9× MLB's for rise and 1.6× for VAA.
+
+**The numbers R2.4a needs, in one place** (all *measured*)
+- **Along:** along = K_type × S / (S + 10.338); K: FF 982.4, SI 972.4, FC 750.1, SL 692.9, ST 981.0, CU 735.0, CH 954.9, FS 977.1. In practice along ≈ slope × S with the slopes in part 2's table. The leftover along SD by type is part 2's "per type SD" (0.95–1.84 in), and it repeats at r 0.72–0.81.
+- **Seam part, mean / SD in inches** (raw mean; SD after spin, slot and velocity): FF 1.8 / 0.96; SI -7.0 / 1.59; FC 3.6 / 1.32; SL 1.2 / 2.45; ST -5.0 / 1.50; CU 0.9 / 2.28; CH -4.1 / 2.28; FS -4.6 / 1.88.
+- **Its repeat** (residual, one season): FF 0.68, SI 0.83, FC 0.72, SL 0.81, ST 0.63, CU 0.91, CH 0.82, FS 0.77.
+- **Between types:** near zero except SI–CH +0.27 (table above); **with spin and velocity:** table (c) (largest: FS with spin rate −0.69, FF with active spin −0.58, SI with active spin +0.54).
+- **Whiff term, FF and SL only** (v3): FF +0.84 [0.48, 1.21] (A) / +0.86 [0.48, 1.27] (B) points per inch; SL −0.87 [−1.16, −0.57] / −0.88 [−1.25, −0.49] (positive inches = counterclockwise, as above). These hold ivb and hb fixed, so they are not "more movement helps".
+
+**The architect's predictions**
+1. *Passes for every type, the sweeper weakest:* **right** (ST's residual repeat, 0.63, is the lowest).
+2. *Fails, sliders and sweepers off by more than 1 in:* **right** that it fails, and SL (−1.85) and ST (+1.28) are off; but CU (−3.49) is the worst, and FC and FF also miss.
+3. *Holds for the sinker and slider at most:* **half right:** the slider passes; the sinker does not (v3 r 0.04 and 0.02); the four-seamer passes, not predicted.
+4. *VAA is under-valued:* **wrong** (the engine over-values it, and rise more).
+
+**Limits**
+- The seam angle's inferred axis comes from the same movement as the inches, so low-spin angles are noisy.
+- Mislabelled pitch types; the held shape terms explain 0.13–0.75 of the seam inches' variance, so a partial r is read on what is left, and a pitch-type label effect isn't ruled out (the plan's main risk).
+- Correlation is not cause. A whiff link is a hypothesis about deception.
+- Board means and cache means are joined on season, pitcher and type; 14,232 units joined (2021–26).
+- The engine has no seam part, so part 4 reads its current rise and VAA effects only.
+
+**Gates:** `git diff` in `js/` empty; `node tools/test.js` all tests passed (325); `node tools/gametest.js 1000 7` all checks passed, checksum 709832db. **To re-run** (scripts in `tools/lib/audit/r24m/`; raw board and cache files are outside git): download v2 and v3 (`runbook.md`), the six board CSVs as `sd_YYYY.csv` (URL in 3.3), then `node units.js units.json CACHE CACHE_V3`, `node engine4.js SCRATCH` (about 4 minutes), `python3 -I analyze.py units.json BOARDDIR 1|2|4` and `3 --v3`.
+
 ## 413. The third-try rule (Dec 22, 2026; the architect, session 3; 412 is R2.4m's report)
 - **Owner's choice:** rules for third tries in place of the owner's permission: a different approach, or keep going when the goal is attainable. **The rule:** `part1-charter.md` 5.11 R2 (doors A, B, C; its wording and numbers are Claude's default).
 - **What it can't do:** guarantee a fix. It guarantees that a third build starts only with evidence that it can work.
