@@ -349,3 +349,5 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 22 | S | R2.4a try 2 counted as a miss on one line of 104 (the changeup's hanger, 0.054 over), as the rule says; `js/` back to the head, `build2.patch` kept | ship with the miss named; play more seasons | state 434 | Claude's default (nothing shipped) |
 | Dec 22 | S | After movement's second miss: a measuring pass on the changeup's hang before any door opens; the third build needs an 85 % chance to pass over 45 seasons | a third build at once; the 2.51 line moved | state 435; phase2-r24 3.4h | Claude's default (under the owner's third-try rule) |
 | Dec 22 | S | Movement gets one measuring pass after its second miss; without a cause and a way forward it closes (door C) | measuring until a cause is found | state 435 | Claude's default |
+| Dec 22 | — | The Overall's re-pricing moves from R2.4d into R2.5c; R's final review runs at extra high effort: **owner's choice** | priced in R2.4 and again after R2.5's levels; high | phase2-r25 | owner's choice |
+| Dec 22 | C | The R2.4 review runs at high effort | medium; extra high | phase2-r25 | Claude's default |

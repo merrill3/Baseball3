@@ -12,11 +12,11 @@
 | **R2.5m, the scoreboard** | Every target in the ledger (331 rows) read once on the shipped R2.4 engine. Each miss sorted: **level** (an existing dial fixes it), **mechanism** (no dial does), **known limit** (closed before) or **noise**. Nothing is changed | measure | medium |
 | **R2.5a, liners and doubles** | Goal C (owner's choice: folded in here). Liners fall in too often, .662 against MLB's .627, and the league leans on them for its doubles (398, 409: read again in m, since R2.4 moves it) | ship, own two tries | medium |
 | **R2.5b, the levels** | `PIT.soft` (0.89) retired or refitted, then runs, HR, K, BB and the run value by pitch type and by batted-ball type, fitted **together, once** | ship, own two tries | medium |
-| **R2.5c, what ratings are worth** | The influence map (each rating stepped alone, every stat's response, beside MLB), then the Overall priced on it | ship, own two tries | medium |
+| **R2.5c, what ratings are worth** | The influence map (each rating stepped alone, every stat's response, beside MLB), then the Overall priced on it, once (R2.4d moved here: owner's choice, Dec 22; its content is `phase2-r24.md` 3.1 item 4 and 3.2's R2.4d bullet) | ship, own two tries | medium |
 | **R2.5d, the book** | DESIGN.md 10.4 to 10.11 rewritten to what was built; ARCHITECTURE.md; the named limits in one list | docs | medium |
-| **R's final review**, fixes, the owner's OK, `main` | `phase1-plan.md` row 2 | review | high (owner's choice, Dec 12); extra high proposed Dec 22, not answered |
+| **R's final review**, fixes, the owner's OK, `main` | `phase1-plan.md` row 2 | review | extra high (owner's choice, Dec 22; it was high, Dec 12) |
 
-**Why this order:** a changes how balls land, so the levels come after it; the levels change what every rating is worth, so the worth comes after them. **Open, the owner's to decide (order of the milestone):** R2.4d prices the Overall before a and b move the engine, so it would be priced twice. Proposal: move R2.4d into R2.5c.
+**Why this order:** a changes how balls land, so the levels come after it; the levels change what every rating is worth, so the worth comes after them. The Overall is priced here and not in R2.4, because a and b would move it again (owner's choice, Dec 22). Until then it keeps today's stopgaps, so R2.4c's generation must not be tuned on it.
 
 ## 2. The stops (`spec.md` section 9, signed off by the owner, Dec 11)
 Runs 4.3 to 4.6 a team-game; each rating's worth inside MLB's interval or at the floor; run value by pitch type and by batted-ball type; Stuff and Location r about -0.1; the strikeout mix by time through the order; Velocity's whiff and K slopes; the batter ladders. All other rows are read and reported. **Dropping a stop is the owner's call.**
