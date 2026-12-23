@@ -8938,3 +8938,10 @@ Today's engine, the half-way build and bad builds A and B: **0 %** each at 24. `
 
 **How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04/rule.json --trial=122-127 --dir=tools/lib/audit/r24-04/reader/seasons` (add `--build=zone --dir=.../seasons-zone` for the variant, with the head's files copied in).
 **Next:** the architect rules on point 1, then the build (474).
+
+### 473a. The second reader's points ruled on; the build sent, try 1 of 2 (Dec 23, 2026; the architect, session 3; Claude's defaults, before any judge season)
+- **472a's reason is withdrawn.** Walks don't fall because pitchers choose like MLB's; they fall because the strike table by count (`CPU.pitch.zone`, fitted with the old mix) now counts the fastballs a second time. With strikes by count held, walks stay at 8.85. 472a's **limits** stay: they let no bad build in, and the reader agrees. The paired change is printed beside the line.
+- **The build stays as tried.** The reader's one-line fix (`reader/zone-levers.json`) isn't put in: strikes by count belong to step 4b, the very next step, which fits where pitches are aimed. **Until then the engine throws about 3 points too many strikes at 3-0 and 2 to 3 too few at 0-2 and 1-2: known, and named.**
+- **For 4b** (map, section 3): refit `CPU.pitch.zone` with the new mix first; walks probably return to about 8.8 (*hypothesis*); its guards on walks and strikeouts are read against MLB, not against step 4's walks.
+- **The two commands are corrected** in `rule.json` and `mkrule.js`. DESIGN.md's line on the CPU's pitch changes with the build.
+- **The owner's prediction, "Walks go down":** right on the number, twelve and then six unseen seasons; what the owner was told as the cause was wrong and is put right.

@@ -49,3 +49,4 @@ Runs, HR, K %, BB %, whiffs by type and role, BABIP, use by type and role, arsen
 - **Tests to add with the build** (472's list): the batter's side, the runners' factor, times through for a starter and none for a reliever, the usual mix adding to 1 and matching what is thrown, `mix` 8 x 2 x 12 and positive.
 - **Text to change with it:** DESIGN.md's rule on fastballs when behind, the Library's if it names it.
 - **Before the build: a second reader** (473), on seasons 122 to 127.
+- **The reader (473): READY WITH CHANGES;** ruled on in 473a. Nothing in the patch changes. Two guards' commands are corrected in `rule.json`. The strike table (`CPU.pitch.zone`) is **not** touched here; it is 4b's.
