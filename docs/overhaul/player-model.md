@@ -26,13 +26,16 @@
 | Swing tilt and swing length | neither | measured by MLB; tilt goes with attack angle only at r 0.32, so Swing Path doesn't stand for it |
 | Delivery: leg lift, tempo, arm path, how low, the finish | art only | not built; needs references (card 5) |
 | Height, build, looks | art only | the engine has none |
+| How hard this swing is (its bat speed against the batter's own average) | engine, swing by swing (`SWING.batSd` 3.8 mph) | in the game; the art follows it, never draws its own (the owner's question, Dec 23) |
+| How hard this pitch is thrown (its speed against the pitcher's usual) | engine | **not built:** pitches vary by 0.7 mph at random (`speedSd`), no effort behind it; comes with the injury pass, after R (`state.md` 468a). The art shows nothing until then |
+| Arm stress | neither | **not decided** (open question 4); if ever built, an engine estimate from the pitcher's usual speed and how far above it a pitch is, never read off the drawing, never a simulation (468b) |
 | Injury proneness | engine, hidden | in the game; tied to nothing seen |
 
 ## 3. Open, for the talks with the owner (in this order)
 1. ~~Does how a player moves change results, or only show them?~~ **Answered (owner's choice, Dec 23): "I wanna do C"**: it only shows who they are, unless real data proves an effect; and only "if it was [not] destructive to game mechanics and realism". See section 4.
 2. **May a player change how they move** (a new stance, a lower arm slot), and what does it cost? With the talk on adjusting, before R's step 8.
 3. **Do height and build become real traits** that a player page shows and other things follow (release height, reach)?
-4. **What hints of injury does the player see** beyond a drop in speed? With the bullpen and injury pass, after R.
+4. **What hints of injury does the player see** beyond a drop in speed? With the bullpen and injury pass, after R. The owner (Dec 23): "im curious if we can make the batter and pitcher animations relate with engine stuff like how hard the bat is swung and how much torque is applied to the elbow when throwing". Between pitchers, speed says little about elbow torque (R2 0.08) and within one pitcher nearly everything (0.96; Slowik 2019, from a search summary, paper not opened): so it could only ever be told against a pitcher's own usual.
 
 *For each talk the architect brings what MLB's data can and can't say first.* Known so far: arm angle, extension, release point, bat speed, attack angle, swing length, tilt, contact depth and stance are measured in public data; arm path, leg lift, tempo and joint load are not. **Stance and results, MLB 2026** (the graphics architect's read, 209 batter-sides, not re-run here): width and openness are close to unrelated to bat speed (r 0.05), attack angle and tilt (0.08 or less). That is between hitters; it doesn't say what one hitter gains by changing a stance.
 
