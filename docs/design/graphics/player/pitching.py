@@ -1,0 +1,46 @@
+# The pitch: one plain delivery, joint by joint over time. motion.py hands it on as motion.pitch(t, ...); audit_pitch.py checks it as drawn.
+# Frame: as in motion.py. The rubber's front edge is y=0, the plate is far along +y; the mound falls an inch a foot. Seconds from release.
+# Where it comes from: landing (-.145) to release from the studies audit_pitch.py lists; before and after, the middle of what three real deliveries share, measured from side-view clips
+# (spans in ../log.md, card 5), so nobody's own. By eye, because a side view cannot show it: how far the leg and foot swing out to the side, how far hips and chest turn away in the leg lift, the last steps after +.5 s.
+from skeleton import *
+PITCH_STYLE=dict(slot=0,kick=0)                # slot: degrees above (+) or below (-) three-quarters; extra leg kick, inches
+def ground(y): return -max(0.,y-6)/12
+SQ=1.2                                         # the back foot's ball on the rubber, y
+def ball_(ax,ay,az,yaw,p):                     # where the ball of the foot is when the ankle is there (az: inches above where a flat foot has it)
+    f=face(yaw); c,s=math.cos(p*D),math.sin(p*D); q=np.array([ax,ay,az+ANK])+f*(BALL*c-ANK*s)-Z*(ANK*c+BALL*s); return q
+def air(*k): return [(t,*ball_(x,y+SQ,z,w,p)) for t,x,y,z,w,p in k]        # keys of a foot in the air: time, ankle x, forward of the back ankle, up, where the toe points, heel up
+FL=[(-.98,.2,12,1.2,2,12),(-.88,1.5,8,8,-4,28),(-.78,6,2.5,18,-10,34),(-.7,11,-.5,26,-14,34),(-.64,12.5,-1.5,28.5,-15,33),(-.58,12.3,-1.8,25.5,-14,30),(-.5,10,.5,14.5,-8,24),(-.44,8,5.5,7.8,0,16),(-.38,6.5,14,4,12,7),(-.32,5,25,2.4,26,-1),(-.26,3.6,38,1.4,44,-7),(-.2,2.2,50.5,-.6,62,-9)]      # the front leg: up, back under the body, then out late and low
+BL=[(-.05,3.5,12,4.6,54,50),(0,3.6,15.5,8.2,66,66),(.05,4.2,18.5,12.3,78,80),(.1,5.4,22,16.5,88,90),(.16,7.8,30,18.8,94,92),(.22,11,41.5,17.2,96,84),(.29,13.6,55.5,13.4,95,64),(.36,14.3,66.5,12.2,94,52),(.42,14.6,71.8,7,93,31),(.48,14.4,74.6,2.2,92,12)]        # the back leg: off the rubber, up behind, past the front foot
+LB=65.2; BE=(14.,81.)
+PI=dict(t0=-1.75,t1=1.1,
+ pelvis=tr((-1.75,-.5,7.4,37),(-1.4,-.5,7.2,37),(-1.15,-.7,6,37),(-.95,-1,4.6,37.2),(-.8,-1.2,4.9,37.6),(-.68,-1.4,6.6,37.7),(-.6,-1.6,8.4,37.1),(-.5,-2,11,35.3),(-.4,-2.2,14.6,32.2),(-.3,-2.2,20.4,28.4),(-.2,-2,29.6,24.5),(-.145,-1.8,35.8,22.9),(-.1,-1.6,39.2,22.8),(-.05,-1.5,41.6,23.8),(0,-1.4,43.6,26),(.05,-1.2,45.6,28.4),(.1,-.8,47.8,30),(.2,.4,52.6,31.1),(.3,1.8,57.2,31.1),(.4,3.2,61,30.6),(.5,4.4,64,29.5),(.65,5.6,67.6,28.6),(.85,6.4,70.6,29.4),(1.1,6.8,71.3,29.9)),
+ py=tr((-1.75,0),(-1.1,-1),(-.9,-8),(-.75,-16),(-.62,-20),(-.5,-19),(-.4,-14),(-.3,-5),(-.22,8),(-.175,20),(-.145,33),(-.12,44.5),(-.1,58.2),(-.08,72),(-.05,87),(0,94.5),(.07,98),(.15,105),(.25,117),(.35,127),(.45,130),(.6,126),(.8,114),(1.1,103)),
+ ty=tr((-1.75,0),(-1.1,-2),(-.9,-10),(-.75,-19),(-.62,-25),(-.5,-28),(-.4,-28),(-.3,-26),(-.2,-22),(-.17,-20),(-.145,-15),(-.12,-4.5),(-.1,8.5),(-.08,25.5),(-.06,43.5),(-.04,60),(-.02,73.5),(0,84.5),(.03,99),(.07,115),(.13,132),(.22,147),(.32,152),(.45,149),(.6,138),(.8,121),(1.1,106)),
+ lean=tr((-1.75,3,0),(-1.2,3,-.5),(-.95,3.5,-2),(-.75,4,-3),(-.6,5,-4),(-.5,6,-6.5),(-.4,6.5,-11),(-.3,5.5,-15.5),(-.24,4,-15),(-.19,2,-11.5),(-.145,-2,-5),(-.1,-8,5),(-.05,-18,22),(0,-25,36),(.05,-26,43),(.1,-24.5,46.5),(.17,-19,47),(.25,-13,44.5),(.35,-7,38),(.45,-3,30),(.6,0,20),(.8,1,12),(1.1,1.5,8)),
+ roll=tr((-1.75,0),(-1,0),(-.7,3),(-.4,2),(-.2,0),(-.09,0),(0,-4),(.12,-5),(.3,-5),(.6,-1),(1.1,0)),          # the shoulder line off square to the spine, front side up. At release next to none: the lean alone tips it, as in the studies
+ ff=tr((-1.75,5,14,ground(14)),(-1.06,5,14,ground(14)),*air(*FL),(-.145,1.5,LB,ground(LB)),(1.1,1.5,LB,ground(LB)),f=Pch),
+ fy=tr((-1.75,0),(-1.06,0),*[(k[0],k[4]) for k in FL],(-.145,76),(-.1,80),(1.1,80),f=Pch), fp=tr((-1.75,0),(-1.06,0),*[(k[0],k[5]) for k in FL],(-.145,-6),(-.105,0),(1.1,0),f=Pch),
+ bf=tr((-1.75,5.2,SQ,0),(-.2,5.2,SQ,0),(-.145,5.1,6,.2),(-.09,4.8,11.2,.5),*air(*BL),(.54,*BE,ground(BE[1])),(1.1,*BE,ground(BE[1])),f=Pch),
+ by=tr((-1.75,0),(-.36,0),(-.28,5),(-.2,18),(-.145,31),(-.09,45),*[(k[0],k[4]) for k in BL],(.53,91),(1.1,90),f=Pch), bp=tr((-1.75,0),(-.36,0),(-.28,5),(-.2,15),(-.145,25),(-.09,39),*[(k[0],k[5]) for k in BL],(.55,0),(1.1,0),f=Pch),
+ # hands together: place from the shoulders' middle, along (front, up, front side). They come up with the knee
+ set=tr((-1.75,8.5,-14.5,.5),(-1.15,8.5,-14.5,.5),(-1,8.8,-13,.5),(-.85,9.6,-9.6,.3),(-.7,10,-8,0),(-.6,9.8,-8.8,-.5),(-.5,9.2,-12,-1.5),(-.4,8.5,-17,-3)), split=tr((-1.75,0),(-.62,0),(-.42,1),(1.1,1),f=Pch),
+ # throwing arm: up from the ribs, forward, laid back (90 hand up, 180 all the way back), elbow bend
+ thr=tr((-.62,24,8,-45,62),(-.52,22,-6,-48,44),(-.42,36,-20,-42,26),(-.34,55,-27,-24,30),(-.27,73,-27,8,48),(-.2,86,-23,34,74),(-.145,93,-17,56,91),(-.115,94,-13,84,96),(-.085,94,-8,128,98),(-.06,94,-3,160,97),(-.045,94,0,172,93),(-.027,95,3,177,84),(-.013,96,5.5,173,56),(0,96.5,9.5,137,28.5),(.01,95.5,14.5,69,20.5),(.022,93,21,24,18),(.04,91.5,32,4,18),(.07,86,50,-2,22),(.11,77,70,-3,28),(.16,66,86,-4,34),(.24,53,97,-6,42),(.35,40,90,-8,48),(.5,28,64,-10,56),(.7,18,36,-12,64),(1.1,12,20,-14,70)),
+ glv=tr((-.62,26,20,-20,70),(-.52,44,26,-20,58),(-.42,66,26,-22,42),(-.32,82,24,-20,33),(-.23,86,21,-10,38),(-.145,80,20,8,58),(-.09,68,12,24,84),(-.04,54,-2,34,108),(0,44,-13,38,120),(.06,34,-22,40,124),(.15,29,-25,38,120),(.3,30,-20,28,108),(.5,30,-6,14,92),(.75,24,10,4,82),(1.1,18,18,0,78)))
+def arm(J,s,a):                                # an arm from its angles, in the chest's own frame
+    e,h,x,b=np.asarray(a)*D; u,f=J['up'],J['sf']; o=J['sl']*(1 if s=='F' else -1); o1=o*math.cos(h)+f*math.sin(h); f1=f*math.cos(h)-o*math.sin(h); ua=o1*math.sin(e)-u*math.cos(e); w=o1*math.cos(e)+u*math.sin(e); p=f1*math.cos(x)+w*math.sin(x); return ua,ua*math.cos(b)+p*math.sin(b)
+TURN,SOFT=74,14                                # how far the head turns from the chest, degrees; near the end the eyes do the rest
+CHIN=tr((-1.75,0),(-.2,0),(-.1,.3),(0,.9),(.12,1),(.3,.9),(.6,.4),(1.1,.1),f=Pch)      # the head comes down and forward as the arm comes through
+def head(J,t):
+    u,f=J['up'],J['sf']; k=CHIN(t); n=unit(u*(.86-.06*k)+f*(.2+.34*k)+Z*(.14-.04*k)); J['neck']=n; J['head']=J['sc']+n*9; to=unit(np.array([0,700,30.])-J['head']); g=lambda v:v-u*(v@u); a=math.degrees(math.atan2(np.cross(g(f),g(to))@u,g(f)@g(to)))
+    x=(TURN-abs(a))/SOFT; b=math.copysign(TURN-SOFT*math.log1p(math.exp(np.clip(x,-40,40))),a) if x<40 else a; d=(b-a)*D; J['look']=unit(to*math.cos(d)+np.cross(u,to)*math.sin(d)+u*(u@to)*(1-math.cos(d)))
+def pitch(t,**st):
+    S=PI; q={**PITCH_STYLE,**st}; sw=step(t,-.2,-.03)*(1-step(t,.15,.5)); kk=step(t,-1.,-.68)*(1-step(t,-.62,-.44)); sl=q['slot']
+    J=body(S['pelvis'](t),S['py'](t),S['ty'](t),*(S['lean'](t)+np.array([-.75*sl,-.1*abs(sl)])*sw),S['roll'](t)); py=S['py'](t); ff=S['ff'](t)+np.array([.75,.1,.9])*q['kick']*kk; up=np.clip((ff[2]-3)/14,0,1)
+    legs(J,(ff,S['fy'](t),S['fp'](t)),(S['bf'](t).copy(),S['by'](t),S['bp'](t)),unit(face(S['fy'](t)*.5+py*.5)+Z*1.6*up),unit(face(S['by'](t)*.6+py*.4)))
+    u,l,f=J['up'],J['sl'],J['sf']; k=S['split'](t); a=S['set'](min(t,-.4)); c=J['sc']+f*a[0]+u*a[1]+l*a[2]
+    for s,sg,key in(('B',-1,'thr'),('F',1,'glv')):
+        A=J['sh'+s]; hand=c+l*sg*1.3; w=hand+unit(A-hand+sg*l*4-u*3)*PALM; el,_=ik(A,w,UARM,FARM,unit(-.8*u+sg*.75*l-.2*f)); u1,v1=unit(el-A),unit(w-el); u2,v2=arm(J,s,S[key](max(t,-.62))+(np.array([.3*sl*sw,0,0,0]) if s=='B' else 0)); U=unit(u1*(1-k)+u2*k); V=unit(v1*(1-k)+v2*k); h1=unit(hand-w)
+        J['elb'+s]=A+U*UARM; J['wr'+s]=J['elb'+s]+V*FARM; flick=0 if s=='F' else -.55*step(t,-.16,-.06)*(1-step(t,-.04,.005))+.5*step(t,-.01,.03)*(1-step(t,.06,.4))      # the hand lies back, then snaps over
+        J['hand'+s]=J['wr'+s]+unit(h1*(1-k)+k*unit(V+flick*f))*PALM
+    J['miss']+=[0,0]; head(J,t); J['ball']=J['handB']+unit(J['handB']-J['wrB'])*2.2 if t<=0 else None; return J
