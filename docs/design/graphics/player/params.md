@@ -1,0 +1,26 @@
+# Swing settings
+Made by `python params.py > params.md`; change the numbers in `params.py`. "Usual" covers about two players in three.
+
+| Setting | What it does | Unit | Plain hitter | Usual | Limits | Basis |
+|---|---|---|---|---|---|---|
+| `bar` | Front elbow in the load: how much straighter than the study's 72 degrees of bend | degrees | 0 | -12 to 12 | -12 to 35 | average Miami 2011, professional hitters; its spread is 9 at contact, widened here by judgement |
+| `fold` | Back elbow in the load: more (+) or less (-) bent than the study's 128 | degrees | 0 | -6 to 2 | -15 to 5 | average Miami 2011, professional hitters; spread by judgement (8 at contact) |
+| `gather` | Coil: how far hips and chest wind up (1 = hips 15, chest 27 degrees back) | times | 1 | 0.7 to 1.3 | 0.3 to 2 | Miami: 21 and 22; Welch 1995: 28 and 52; spread by judgement |
+| `sep` | Hips ahead of the chest at most (.05 = 25 degrees, .4 = 34, .9 = 49) | setting | 0.4 | 0.2 to 0.6 | 0.05 to 0.9 | Miami 18, Welch's professionals 33, Morishita's college hitter 54 |
+| `back` | Extra lean onto the back leg before the stride | inches | 0 | 0 to 2.5 | 0 to 6 | the study's own drift back is always in; the extra is from the owner's stills |
+| `shift` | Extra drive onto the front leg | inches | 0 | -0.8 to 0.8 | -1.5 to 3 | 0 = Miami 2011, professional hitters; spread by judgement |
+| `stride` | Stride longer or shorter | inches | 0 | -0.9 to 1.9 | -2.5 to 3.5 | plain 40% of height, measured 42%, Miami 2011, professional hitters; spread by judgement |
+| `kick` | Leg kick higher than plain | inches | 0 | 0 to 5 | 0 to 8 | by eye, from the owner's stills |
+| `crouch` | Lower stance | inches | 0 | -1 to 3 | -1.2 to 6 | by eye |
+| `wide` | Wider stance | inches | 0 | -3 to 3 | -5 to 4 | by eye |
+| `open` | Front foot pulled away from the plate | inches | 0 | 0 to 5 | 0 to 10 | by eye |
+| `hands` | Hands held higher | inches | 0 | -1 to 2.5 | -1 to 5 | by eye |
+| `dip` | Hands drop and come back up as the leg lifts (1 = about 5 inches in all) | times | 0 | 0 to 0.7 | 0 to 1.2 | the owner's stills; the study's average has 1.4 inches |
+| `bat` | Bat held flatter (+) or more upright (-) | degrees | 0 | -8 to 8 | -20 to 13 | by eye |
+| `wrap` | Bat tipped toward the pitcher behind the head | degrees | 0 | -3 to 7 | -4 to 11 | by eye |
+| `waggle` | Bat waggle while waiting | times | 1 | 0.6 to 1.4 | 0.2 to 2 | by eye |
+| `toe` | Front toe lifts after contact | degrees | 20 | 14 to 26 | 5 to 35 | the owner's stills |
+| `sink` | Hips drop through contact (a deep finish) | inches | 0 | 0 to 1.6 | 0 to 3 | by eye |
+| `onehand` | Lets the top hand go in the finish | share of hitters | 0 | 70% of hitters | 0 to 1 | the owner's choice; 12 of 17 professionals in a 2019 study (from a search summary) |
+| `attack` | Barrel rises through the ball | degrees | 10.2 | 6.9 to 13.5 | set by the engine | from the engine's Swing Path; Baseball Savant 2025, 209 regulars |
+| `batspeed` | Bat speed | mph | 71.8 | 69.1 to 74.3 | set by the engine | from the engine; Statcast 2025 |

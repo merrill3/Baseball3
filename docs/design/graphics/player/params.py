@@ -1,0 +1,35 @@
+# Every swing setting in one place: what it does, the plain hitter's value, how much players differ, its limits, and where the numbers come from.
+# players.py from_engine() draws from this list, so changing a number here changes every generated hitter.   python params.py > params.md
+# (what it does, unit, plain, average, spread, lowest, highest, basis). plain: the plain hitter in motion.py; average and spread: a normal draw, cut at the limits.
+MIAMI='Miami 2011, professional hitters'
+PARAMS=dict(
+ bar=('Front elbow in the load: how much straighter than the study\'s 72 degrees of bend','degrees',0,0,12,-12,35,f'average {MIAMI}; its spread is 9 at contact, widened here by judgement'),
+ fold=('Back elbow in the load: more (+) or less (-) bent than the study\'s 128','degrees',0,-2,4,-15,5,f'average {MIAMI}; spread by judgement (8 at contact)'),
+ gather=('Coil: how far hips and chest wind up (1 = hips 15, chest 27 degrees back)','times',1,1,.3,.3,2,'Miami: 21 and 22; Welch 1995: 28 and 52; spread by judgement'),
+ sep=('Hips ahead of the chest at most (.05 = 25 degrees, .4 = 34, .9 = 49)','setting',.4,.4,.2,.05,.9,'Miami 18, Welch\'s professionals 33, Morishita\'s college hitter 54'),
+ back=('Extra lean onto the back leg before the stride','inches',0,1,1.5,0,6,'the study\'s own drift back is always in; the extra is from the owner\'s stills'),
+ shift=('Extra drive onto the front leg','inches',0,0,.8,-1.5,3,f'0 = {MIAMI}; spread by judgement'),
+ stride=('Stride longer or shorter','inches',0,.5,1.4,-2.5,3.5,f'plain 40% of height, measured 42%, {MIAMI}; spread by judgement'),
+ kick=('Leg kick higher than plain','inches',0,1,4,0,8,'by eye, from the owner\'s stills'),
+ crouch=('Lower stance','inches',0,1,2,-1.2,6,'by eye'),
+ wide=('Wider stance','inches',0,0,3,-5,4,'by eye'),
+ open=('Front foot pulled away from the plate','inches',0,1,4,0,10,'by eye'),
+ hands=('Hands held higher','inches',0,.6,1.9,-1,5,'by eye'),
+ dip=('Hands drop and come back up as the leg lifts (1 = about 5 inches in all)','times',0,.3,.4,0,1.2,'the owner\'s stills; the study\'s average has 1.4 inches'),
+ bat=('Bat held flatter (+) or more upright (-)','degrees',0,0,8,-20,13,'by eye'),
+ wrap=('Bat tipped toward the pitcher behind the head','degrees',0,2,5,-4,11,'by eye'),
+ waggle=('Bat waggle while waiting','times',1,1,.4,.2,2,'by eye'),
+ toe=('Front toe lifts after contact','degrees',20,20,6,5,35,'the owner\'s stills'),
+ sink=('Hips drop through contact (a deep finish)','inches',0,.3,1.3,0,3,'by eye'),
+ onehand=('Lets the top hand go in the finish','share of hitters',0,.7,0,0,1,'the owner\'s choice; 12 of 17 professionals in a 2019 study (from a search summary)'),
+ attack=('Barrel rises through the ball','degrees',10.2,10.2,3.3,None,None,'from the engine\'s Swing Path; Baseball Savant 2025, 209 regulars'),
+ batspeed=('Bat speed','mph',71.8,71.7,2.6,None,None,'from the engine; Statcast 2025'))
+def draw(r):                                   # one hitter's own settings; r: a random.Random of the player's id
+    o={}
+    for k,(_,_,_,m,sd,a,b,_) in PARAMS.items():
+        if a is not None: o[k]=int(r.random()<m) if k=='onehand' else min(b,max(a,r.gauss(m,sd)))
+    return o
+if __name__=='__main__':
+    f=lambda x:'engine' if x is None else f'{x:g}'
+    print('# Swing settings\nMade by `python params.py > params.md`; change the numbers in `params.py`. "Usual" covers about two players in three.\n\n| Setting | What it does | Unit | Plain hitter | Usual | Limits | Basis |\n|---|---|---|---|---|---|---|')
+    for k,(w,u,p,m,sd,a,b,s) in PARAMS.items(): us=f'{m:.0%} of hitters' if k=='onehand' else f'{max(m-sd,a if a is not None else -99):.3g} to {min(m+sd,b if b is not None else 999):.3g}'; print(f'| `{k}` | {w} | {u} | {f(p)} | {us} | {"set by the engine" if a is None else f"{f(a)} to {f(b)}"} | {s} |')

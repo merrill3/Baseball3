@@ -35,6 +35,8 @@
 2. The same poses in the full uniform.
 3. The live page moving, on the owner's phone (a new private link or the same one updated).
 
+**After look 1** (the owner, Dec 23): "Also, the neck shoulder part for the athletes are wayy too buff". Measured on commit 7448aba: from the top of the head down to the shoulder tip real men have 12.4 to 13.1 in, ours 9.3 to 10.6, so the flesh on the shoulders sits 2 to 3.5 in too high and buries the neck (worst on the slugger). Shoulder width is right. Fixed and shown in grey before the uniform goes on.
+
 **Rounds:** at most two tries on one look before asking the architect. Show the owner pictures or motion and one plain question.
 **Done when:** the owner sees nothing inhuman in the six poses or in motion; joint places match the motion data within .1 in; the page shapes a figure in no more than about twice today's time (2.8 ms on the cloud computer) and says its download size; no script errors at 390x844 and 1280x800.
 **Work only in** `live/` (and this card's log lines in `live/log.md`). `player/` belongs to the swing session, which is still fixing the front shoulder and elbow: the arms and finish in today's motion data are the old ones, so don't judge or fix them. New motion data comes in later through `export.py`.
