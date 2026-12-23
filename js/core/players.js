@@ -118,6 +118,12 @@
     second: { SP: { SL: 12, CU: 5, CH: 7, FS: 0.8 }, RP: { SL: 12, CU: 3.5, CH: 3.5, FS: 1 } },
     rest: { SP: { SL: 8, CU: 5, CH: 7, FS: 0.6, FC: 4.5, FF: 4, SI: 3.5 }, RP: { SL: 6, CU: 4, CH: 3, FS: 1, FC: 4, FF: 3, SI: 3 } },
     lefty: { CH: 1.4 },  // left-handers throw more change-ups
+    // Who throws a sweeper (R2.4b; Claude's default; owner's choice, Dec 23, 2026: arsenal sizes follow MLB's, so it comes on top of the
+    // other pitches). Drawn from the player's id (B3.ratings.idZ), so no other draw of a league moves. By role, of those with a slider:
+    // swap it for a sweeper, or have both; of those without one: give one. x the arm angle's factor (slot: [under these degrees,
+    // factor]) and the left-handers' (left). Fitted on 30 leagues to MLB 2025 (tools/lib/audit/r24b2). null: no sweepers.
+    sweeper: { SP: { swap: 0.146, both: 0.244, give: 0.556, left: 0.75 }, RP: { swap: 0.046, both: 0.19, give: 0.643, left: 1 },
+      slot: [[25, 1.57], [35, 1.33], [45, 0.88], [200, 0.66]], max: { SP: 6, RP: 4 } },
     // Handedness (owner's choice, Session 3; the shares Claude's, about MLB's): batters 58% right, 32% left, 10% switch;
     // pitchers 72% right. Catchers and infielders but first basemen throw right; a left-handed batter throws left 60%.
     bats: { R: 58, L: 32, S: 10 },
@@ -317,7 +323,8 @@
     const rp = role !== 'SP';
     const v = {}, A = avg();
     const gOff = GEN.roleGrades ? GEN.roleGrades[rp ? 'RP' : 'SP'] : 0;
-    for (const k of keys) v[k] = clip(A + level + (k.startsWith('g:') ? gOff : 0) + GEN.sd * (k.startsWith('g:') ? GEN.masterySd[k.slice(2)] || 1 : 1) * z[k]);
+    const masteryAt = (k, n) => clip(A + level + gOff + GEN.sd * (GEN.masterySd[k.slice(2)] || 1) * n);
+    for (const k of keys) v[k] = k.startsWith('g:') ? masteryAt(k, z[k]) : clip(A + level + GEN.sd * z[k]);
     v.velocity = clip(A + level + (rp ? GEN.relieverVelocity : 0) + GEN.fade.velocity * (meanFade() - fadeOf(p.age)) + GEN.sd * z.velocity);
     const cOff = GEN.roleCommand ? GEN.roleCommand[rp ? 'RP' : 'SP'] : 0;
     v.command = clip(A + level + cOff + GEN.sd * z.command);
@@ -326,10 +333,10 @@
       stamina: Math.round(Math.max(st[2], Math.min(st[3], rng.normal(st[0], st[1])))) };
     // Shapes: his own tilt shared by his pitches, plus each pitch's own.
     const own = rng.normal(0, 1);
+    const shapeAt = (n) => Math.round(Math.max(-1, Math.min(1, GEN.shapeSd * (Math.sqrt(GEN.shapeOwn) * own + Math.sqrt(1 - GEN.shapeOwn) * n))) * 10) / 10;
     p.arsenal = {};
     for (const t of p.pitches) {
-      const zz = Math.sqrt(GEN.shapeOwn) * own + Math.sqrt(1 - GEN.shapeOwn) * rng.normal(0, 1);
-      p.arsenal[t] = { mastery: v['g:' + t], shape: Math.round(Math.max(-1, Math.min(1, GEN.shapeSd * zz)) * 10) / 10 };
+      p.arsenal[t] = { mastery: v['g:' + t], shape: shapeAt(rng.normal(0, 1)) };
     }
     p.potential = potentialOf(rng, p.age);
     // His change-up's speed gap under his fastball, mph (Session 34, step 2.1e item 8, owner's choice: a change-up works better the
@@ -341,7 +348,43 @@
     rng.normal(0, 1); // Craftiness's draw, discarded
     p.tendencies = {};
     for (const k of GEN.pitcherTend) p.tendencies[k] = tend(rng.normal(0, 1));
+    addSweeper(p, rp, (n) => masteryAt('g:ST', vg * z.velocity + Math.sqrt(1 - vg * vg) * n), shapeAt);
     return p;
+  }
+
+  // A sweeper for some pitchers (R2.4b; GEN.sweeper). mastery(z) and shape(z) give an added one its own Mastery and shape from a normal,
+  // as any other pitch's; a swapped one is the slider's draw. With the arsenal full it takes the place of a pitch that is neither the
+  // first nor the slider.
+  function addSweeper(p, rp, mastery, shape) {
+    const W = GEN.sweeper;
+    if (!W) return;
+    const kind = rp ? 'RP' : 'SP', c = W[kind], uni = (tag) => normalCdf(B3.ratings.idZ(p, tag));
+    const angle = B3.tune.releaseOf(p.ratings.extension, p.tendencies.armSlot, 0).armAngle;
+    // The left-handers' factor keeps the role's share: divided by the league's mean of it.
+    const m = W.slot.find((s) => angle < s[0])[1] * (p.throws === 'L' ? c.left : 1) / (1 - GEN.pitcherL * (1 - c.left));
+    const u = uni('sweeper') / m, i = p.pitches.indexOf('SL');
+    if (i >= 0 && u < c.swap) {
+      p.pitches[i] = 'ST';
+      p.arsenal.ST = p.arsenal.SL;
+      delete p.arsenal.SL;
+      return;
+    }
+    if (u >= (i >= 0 ? c.swap + c.both : c.give)) return;
+    if (p.pitches.length >= W.max[kind]) {
+      const free = p.pitches.filter((t, j) => j > 0 && t !== 'SL');
+      const drop = free[Math.min(free.length - 1, Math.floor(uni('sweeperAt') * free.length))];
+      p.pitches.splice(p.pitches.indexOf(drop), 1);
+      delete p.arsenal[drop];
+    }
+    p.pitches.push('ST');
+    p.arsenal.ST = { mastery: mastery(B3.ratings.idZ(p, 'sweeperMastery')), shape: shape(B3.ratings.idZ(p, 'sweeperShape')) };
+  }
+
+  // The share of a standard normal below z (Abramowitz and Stegun 26.2.17).
+  function normalCdf(z) {
+    const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
+    const c = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return z > 0 ? 1 - c : c;
   }
 
   // Game Calling (R2.3k2a; owner's choice, Dec 18: a catcher's own shown rating, inert until R2.3k2). Drawn from the player's id

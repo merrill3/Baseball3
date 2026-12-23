@@ -92,7 +92,7 @@ function main() {
   out.push('\nArsenals');
   for (const [lab, list] of [['starters', tiers.starters], ['relievers', tiers.relievers]]) {
     out.push('  ' + lab.padEnd(10) + 'sizes ' + shares(count(list, (p) => p.pitches.length), list.length) + '; has: ' +
-      ['FF', 'SI', 'FC', 'SL', 'CU', 'CH', 'FS'].map((t) => t + ' ' + pct(list.filter((p) => p.pitches.indexOf(t) >= 0).length, list.length)).join(' '));
+      ['FF', 'SI', 'FC', 'SL', 'ST', 'CU', 'CH', 'FS'].map((t) => t + ' ' + pct(list.filter((p) => p.pitches.indexOf(t) >= 0).length, list.length)).join(' '));
   }
   out.push('  [owner: starters 3-6, mostly 4, 6 very rarely; relievers 2-4, mostly 2, 4 very rarely. MLB 2024 about: four-seam 85%, slider or sweeper 80%, change-up 60%, sinker 50%, curve 45%, cutter 35%, splitter 10% of pitchers]');
 

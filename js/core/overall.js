@@ -146,8 +146,8 @@
     // alone r 0.79); was kinds [0.637, 0.070, 0.293], scale 0.93, types FF -1.18, SI -0.184, FC 0.386, SL 0.834, CU 0.784, CH 0.686,
     // FS 0.79.
     scale: 0.904,
-    types: { FF: -0.983, SI: -0.299, FC: 0.45, SL: 0.781, CU: 0.67, CH: 0.612, FS: 0.445 },
-    groups: { fastball: ['FF', 'SI', 'FC'], breaking: ['SL', 'CU'], offspeed: ['CH', 'FS'] }
+    types: { FF: -0.983, SI: -0.299, FC: 0.45, SL: 0.781, ST: 0.781, CU: 0.67, CH: 0.612, FS: 0.445 },
+    groups: { fastball: ['FF', 'SI', 'FC'], breaking: ['SL', 'ST', 'CU'], offspeed: ['CH', 'FS'] }
   };
 
   // The league's average players (tools/overall.js --part=base: the mean of a large generated league, B3.players): a

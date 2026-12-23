@@ -416,7 +416,7 @@
     // league's mean for the type (so the league's read level is kept): a throw that strays further from the usual fools more
     // (MLB: -0.13 mph and +0.35 whiff points an inch).
     devRead: 0.21,
-    devMean: { FC: 2.825, CU: 2.788, CH: 3.008, FF: 2.291, SI: 2.513, FS: 3.582, SL: 2.789 },
+    devMean: { FC: 2.825, CU: 2.788, CH: 3.008, FF: 2.291, SI: 2.513, FS: 3.582, SL: 2.789, ST: 3.61 },
     moveHide: 2.5,     // the share of pitches a hitter doesn't pick up: x (1 + moveHide x (move - 1)), at least 0 (a better
                        // pitch is harder to read; at Mastery 99, move 1.46, he misses reading 2.15x as many)
     moveSurprise: 1.5  // how far an unread pitch fools him: x (1 + moveSurprise x (move - 1)), at least 0 (B3.pitch fool)
@@ -470,17 +470,18 @@
       SI: { v: [-23.333, 0.135, 0.24, 0, 1.642], h: [13.975, 0.092, -0.119, -0.003, -0.472], s: [593.134, 17.475, -0.614, -0.006, -1.399], sd: [2.532, 1.683, 129.32] },
       FC: { v: [-25.751, 0.355, 0.006, -0.001, 0.304], h: [-14.616, 0.188, -0.097, 0, -0.088], s: [1646.99, 16.708, 0.259, -0.03, -117.517], sd: [2.851, 1.828, 168.56] },
       SL: { v: [-28.189, 0.296, -0.043, 0.001, 0.92], h: [-17.348, 0.203, 0.016, -0.001, -0.756], s: [2546.49, 8.576, -0.53, -0.001, -130.196], sd: [3.07, 2.567, 203.89] },
+      ST: { v: [0.532, -0.056, -0.103, -0.001, 1.32], h: [-28.982, 0.155, -0.017, -0.001, 0.512], s: [1749.877, 26.526, 0.878, 0.041, -215.97], sd: [2.899, 2.482, 214.354] },
       CU: { v: [-21.601, 0.201, -0.207, 0.002, 0.607], h: [-55.246, 0.471, 0.206, 0.001, -0.066], s: [3267.76, 7.729, -3.596, 0.171, -185.609], sd: [3.578, 2.968, 253.6] },
       CH: { v: [5.582, -0.132, 0.22, 0, 0.4], h: [14.192, 0.047, -0.083, 0, -0.145], s: [1728.33, 4.821, -1.817, 0.062, -46.977], sd: [2.933, 2.088, 285.44] },
       FS: { v: [-15.553, 0.092, 0.211, 0.002, 0.344], h: [8.808, 0.209, -0.049, -0.003, -2.096], s: [-1271.92, 45.596, -6.451, 0.008, -164.138], sd: [2.568, 2.377, 257.86] }
     },
-    at: { speed: { FF: 94.39, SI: 93.76, FC: 89.65, SL: 86.39, CU: 79.82, CH: 86.26, FS: 84.95 }, arm: 38.78, ext: 6.48 },
-    stepsSd: { FF: 1.113, SI: 1.172, FC: 1.157, SL: 1.182, CU: 0.837, CH: 1.121, FS: 1.025 },
-    eff: { FF: 0.913, SI: 0.868, FC: 0.467, SL: 0.313, CU: 0.726, CH: 0.911, FS: 0.861 },
+    at: { speed: { FF: 94.39, SI: 93.76, FC: 89.65, SL: 86.39, ST: 82.46, CU: 79.82, CH: 86.26, FS: 84.95 }, arm: 38.78, ext: 6.48 },
+    stepsSd: { FF: 1.113, SI: 1.172, FC: 1.157, SL: 1.182, ST: 1.182, CU: 0.837, CH: 1.121, FS: 1.025 },
+    eff: { FF: 0.913, SI: 0.868, FC: 0.467, SL: 0.313, ST: 0.502, CU: 0.726, CH: 0.911, FS: 0.861 },
     spinPoints: 12.2, spinLoad: 0.66, ownLoad: 0.75, cap: 0.8,
-    bridge: { step: 0.12, type: { SL: 0.957, CU: 0.869, CH: 1.06, FS: 0.974 } }, // the old grade's step (RATE.mastery.step x TYPE.gradeStep)
+    bridge: { step: 0.12, type: { SL: 0.957, ST: 0.957, CU: 0.869, CH: 1.06, FS: 0.974 } }, // the old grade's step (RATE.mastery.step x TYPE.gradeStep)
     min: 0.3,
-    speedSd: { SL: 1.5, CU: 2.8 },
+    speedSd: { SL: 1.5, ST: 1.75, CU: 2.8 },
     air: 1.1,
     fadeSpin: 2,
     // R2.2s (Claude's default): the least rpm a pitch shows, so the models' low tail (a slow splitter with low Spin and a low own rpm draw
@@ -488,14 +489,14 @@
     // shown and logged changes.
     rpmFloor: 600,
     effP: {
-      FF: [72.67, 84.8, 91.3, 95.8, 99.1], SI: [69.29, 79.78, 86.75, 92.8, 98], FC: [24.28, 37.65, 46.7, 55.4, 66.63], SL: [15.81, 23.53, 31.3, 39.18, 50.2],
+      FF: [72.67, 84.8, 91.3, 95.8, 99.1], SI: [69.29, 79.78, 86.75, 92.8, 98], FC: [24.28, 37.65, 46.7, 55.4, 66.63], SL: [15.81, 23.53, 31.3, 39.18, 50.2], ST: [33.55, 43.48, 50.2, 57.33, 67.72],
       CU: [41.7, 61.4, 72.6, 82.18, 93.5], CH: [68.72, 83.1, 91.1, 96.5, 99.1], FS: [65.5, 77.83, 86.05, 91.95, 96.95]
     },
-    effLink: { FF: [0.105, 0.253], SI: [0.162, 0.09], FC: [0.181, 0.024], SL: [0.051, -0.111], CU: [-0.174, -0.058], CH: [0.164, 0.106], FS: [0.111, 0.091] },
+    effLink: { FF: [0.105, 0.253], SI: [0.162, 0.09], FC: [0.181, 0.024], SL: [0.051, -0.111], ST: [-0.132, -0.147], CU: [-0.174, -0.058], CH: [0.164, 0.106], FS: [0.111, 0.091] },
     effCap: 1,
     scatter: {
       FF: { v: 1.566, h: 2.079, r: -0.106, k: 0.087 }, SI: { v: 2.071, h: 1.925, r: -0.145, k: 0.121 },
-      FC: { v: 2.277, h: 2.151, r: 0.342, k: 0.138 }, SL: { v: 2.416, h: 2.085, r: 0.207, k: 0.204 },
+      FC: { v: 2.277, h: 2.151, r: 0.342, k: 0.138 }, SL: { v: 2.416, h: 2.085, r: 0.207, k: 0.204 }, ST: { v: 2.781, h: 2.957, r: 0.15, k: 0.112 },
       CU: { v: 2.144, h: 2.236, r: 0.027, k: 0.148 }, CH: { v: 2.566, h: 2.31, r: -0.083, k: 0.191 },
       FS: { v: 3.038, h: 2.918, r: 0.05, k: 0.171 }
     },
@@ -508,7 +509,7 @@
     //   and the off-line part of Spin's break are unchanged. So the cutter's extra spin moves it along its line (more cut) and the
     //   splitter's toward the fastball, as MLB's pitcher-seasons do (r23s3/spin.js: in a Spin z, FC +0.62, FS -0.37, MLB's in / SD x
     //   spinLoad). FS's norm has almost no break on its line (-0.07 in), so its factor is large; spinQ (Mastery's share) is unchanged.
-    scType: { SL: 0.13, FS: 0 },
+    scType: { SL: 0.13, ST: 0.13, FS: 0 },
     spinType: { FC: -4.04, FS: 42.5 }
   };
   // A type's model at a speed, arm angle and extension: [ivb, hb, rpm].
@@ -681,6 +682,9 @@
     SI: { bite: 0.15, surprise: 0.12, lift: -6, miss: 13.5, chase: 0.7, moveSd: [0.15, 0.3], reach: 1.303 },
     FC: { bite: 1.05, surprise: 0.12, lift: 1, miss: 23.7, chase: 0.7, reach: 1.083 },
     SL: { bite: 0.64, surprise: 0.15, lift: 0, miss: 33.8, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.01 },
+    // R2.4b: the sweeper is the slider's row with its own whiffs (reach) and platoon edge (side: x both PLATOON numbers, 1 for a type
+    // without one; MLB 2025's whiffs a swing, same side less opposite: sweepers 6.5 points, sliders 3.3).
+    ST: { bite: 0.64, surprise: 0.15, lift: 0, miss: 31.9, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.085, side: 1.9 },
     CU: { bite: 0.52, surprise: 0.085, lift: -1, miss: 33.0, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.052 },
     // Session 34 (step 2.1e item 8, owner's choice: the change-up's speed gap as a new job): gapDrop 1.16 (an unread change-up ends
     // that many inches lower a mph of gap beyond 8.1, before the surprise's share), surprise 0.15 -> 0.22 and gradeStep 1.174 -> 1.06
@@ -1293,7 +1297,7 @@
       // CH 7.4, CU 5.6, FC 11.3%; now 9.1, 6.6, 8.8 [9.0, 6.3, 8.0]) and a pitcher with a curve throws it 14.5% of the time when 50+ PA
       // end on it (was 13.4 [MLB 19.2]): with too few curves thrown only the best reached 50 PA, which stretched the league's curve
       // whiff past MLB's.
-      use: { FF: 2.5, SI: 1.45, FC: 1.8, SL: 1.6, CU: 0.8, CH: 0.95, FS: 2.5 },
+      use: { FF: 2.38, SI: 1.45, FC: 1.7, SL: 1.1, ST: 1.06, CU: 0.84, CH: 1.01, FS: 2.5 },
       // Better pitches get thrown more: weight x e^(moveUse x u), u = Mastery steps of inches on the quality line (B3.ratings.usePull;
       // R2.1c, was gradeUse on the grade's steps, the same number at Spin 50). Session 34 (step 2.1e
       // item 5, owner's choice: the double payoff checked against MLB): [below an average grade, above it], was 0.3 both ways. MLB's
@@ -1335,7 +1339,7 @@
       // 15th and 85th percentiles (46.1, 52.7). The cost: ahead in the count his gap is about 1.5x MLB's low third's.
       aimSide: [1.5, 0, 1],
       // Targets in the zone added by pitch type (step 1.5 task 4: MLB 2024 zone % 55.0 for fastballs, 42.5 for off-speed).
-      zoneType: { FF: 0.08, SI: 0.08, FC: 0.08, SL: -0.135, CU: -0.135, CH: -0.135, FS: -0.135 },
+      zoneType: { FF: 0.08, SI: 0.08, FC: 0.08, SL: -0.135, ST: -0.135, CU: -0.135, CH: -0.135, FS: -0.135 },
       // Targets in the zone: feet inside the nearest side and top or bottom, by Aim (Nibbler, Balanced,
       // Attacker). A nibbler works the corners; an attacker comes in toward the middle.
       // Session 14: +0.04 (MLB's attack zones). Session 16: the styles half as far from Balanced (was [0.28, 0.76] and
@@ -1382,7 +1386,7 @@
       // every level, inside pitches being farther off than the other targets) a level shift the zone table takes back, not a change
       // in Command's walk ladder.
       inside: 0.11, insideCommand: 1, insideCount: [0.4, 2.0], insideOff: [0.1, 0.8], insideZ: [1.0, 3.8],
-      low: { FF: 0.4, SI: 0.75, FC: 0.55, SL: 0.7, CU: 0.8, CH: 0.8, FS: 0.85 } // share of targets kept low, by type
+      low: { FF: 0.4, SI: 0.75, FC: 0.55, SL: 0.7, ST: 0.7, CU: 0.8, CH: 0.8, FS: 0.85 } // share of targets kept low, by type
     },
     pull: {
       // The starter's hook (Session 17, the owner's Session 16 choice: MLB-like; replaces Session 16's rules, out at 11 pitches

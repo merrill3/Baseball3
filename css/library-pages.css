@@ -154,7 +154,7 @@ a.lp-q:hover { border-color: var(--accent); color: var(--accent); }
 
 /* The pitch card (R2.1e; js/ui/library-pages.js pitchCard; Claude's default look). Each pitch type's color is its own, the same
    in light and dark (mid tones that read on both papers); the chart's lines use the shared tokens. */
-.lp-pc-FF { --pc: #d4503e; } .lp-pc-SI { --pc: #e0892b; } .lp-pc-FC { --pc: #9b6b3c; } .lp-pc-SL { --pc: #3a8bd6; }
+.lp-pc-FF { --pc: #d4503e; } .lp-pc-SI { --pc: #e0892b; } .lp-pc-FC { --pc: #9b6b3c; } .lp-pc-SL { --pc: #3a8bd6; } .lp-pc-ST { --pc: #d1569f; }
 .lp-pc-CU { --pc: #7d62d4; } .lp-pc-CH { --pc: #2f9e68; } .lp-pc-FS { --pc: #1a9ea3; }
 .lp-pc { margin-bottom: 12px; }
 .lp-pc-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; margin: 0 0 10px; }
