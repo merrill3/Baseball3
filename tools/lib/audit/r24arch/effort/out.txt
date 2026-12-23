@@ -1,0 +1,12 @@
+A. speed over own norm, mph
+  starters  {(0, 0): np.float64(-0.26), (0, 1): np.float64(0.11), (1, 0): np.float64(0.49), (1, 1): np.float64(0.66)} (two strikes, scoring position)
+  relievers {(0, 0): np.float64(-0.18), (0, 1): np.float64(-0.02), (1, 0): np.float64(0.35), (1, 1): np.float64(0.44)} (two strikes, scoring position)
+B. an outing 1 mph above own norm (speed from half the fastballs, results from the other half):
+  starters  whiffs, points +1.62 [+1.39, +1.89] | in the zone, points +0.93 [+0.73, +1.15] | runs saved per 100 +0.34 [+0.25, +0.43]
+  relievers whiffs, points +1.59 [+1.35, +1.82] | in the zone, points +1.97 [+1.73, +2.19] | runs saved per 100 +0.34 [+0.25, +0.43]
+C. 1 mph hotter in pitches 1-20: later speed (61-90) moves +0.53 [+0.51, +0.55] | change from 21-40 to 61-90 -0.15 [-0.16, -0.14]
+D. outings 27625 pitchers 509 long absences 432
+  starters  absences per 100 outings: {'slow third': 2.79, 'middle': 2.04, 'hard third': 1.77} mean mph {'slow third': 91.1, 'middle': 93.5, 'hard third': 95.9}
+     odds x: a harder thrower by 1 mph 0.95 [0.88, 1.03] | this outing 1 mph above own norm 0.72 [0.58, 0.90] | a year older 0.97 [0.92, 1.01] | 20 more pitches 0.35 [0.31, 0.40] | 1,000 more pitches this season 1.02 [0.85, 1.24]
+  relievers absences per 100 outings: {'slow third': 1.37, 'middle': 1.21, 'hard third': 0.64} mean mph {'slow third': 91.2, 'middle': 94.8, 'hard third': 97.4}
+     odds x: a harder thrower by 1 mph 0.92 [0.84, 0.99] | this outing 1 mph above own norm 0.98 [0.81, 1.19] | a year older 0.94 [0.86, 1.00] | 20 more pitches 1.84 [1.52, 2.14] | 1,000 more pitches this season 0.81 [0.53, 1.44]
