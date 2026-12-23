@@ -66,10 +66,10 @@ _g=np.linspace(-1.2,.8,2001); _w=step(_g,-.34,-.17)*(1-step(_g,.12,.3)); _W=np.c
 SWEET=SW['hand'](0)+(lambda a,e:np.array([math.cos(a)*math.cos(e),math.sin(a)*math.cos(e),math.sin(e)]))(*(SW['bat'](0)*D))*23
 def pace(t,mph): return t+(mph/LAB-1)*float(np.interp(t,_g,_W))     # a faster swing runs the same measured motion quicker from the front foot's landing to the finish
 def turn(v,a): c,s=math.cos(a*D),math.sin(a*D); return np.array([v[0]*c-v[1]*s,v[0]*s+v[1]*c,v[2]])
-def clear(J,h,b,R=7.3):                          # the bat never goes through the helmet or the neck: it slides round them, on the side away from the plate
+def clear(J,h,b):                          # the bat never goes through the helmet or the neck: it slides round them, on the side away from the plate
     hd=J['sc']+nape(J)*NECK+Z*1.1
     for _ in range(4):
-        for c in(J['sc']-J['sf']*1.,.5*(hd+J['sc']),hd):
+        for c,R in((J['sc']-J['sf']*1.,5.6),(.5*(hd+J['sc']),5.6),(hd,7.1)):
             s=(c-h)@b; p=h+b*np.clip(s,3,28)-c; d=np.linalg.norm(p); x=(R-d)/.35; g=.35*(math.log1p(math.exp(x)) if x<30 else x)
             if g>1e-3: p=unit(p); p=p-J['up']*min(0,p@J['up'])*1.9; b=unit(b*max(s,3)+unit(p+np.array([-.6,0,.7]))*g)      # always up and behind, never down into the back
     return b
@@ -79,7 +79,7 @@ CX,CZ=float(os.environ.get('CX',-.2)),float(os.environ.get('CZ',.9))
 def swing(t,**st):
     S=SW; q={**SWING_STYLE,**st}; q['bat']=min(q['bat'],11-1.1*max(0,q['crouch']));      # a crouched hitter leans the back into the bat: no room for a very flat one
     t=pace(t,q['batspeed']); w=1-step(t,-.3,-.08); wf=1-step(t,-.6,-.24); hp=math.exp(-((t+.47)/.13)**2) if t<-.47 else 1-step(t,-.47,-.23)
-    sp=q['load']*q['sep']; g=q['gather']; bump=lambda a,m,b:step(t,a,m)*(1-step(t,m,b)); cc=q['load']*step(t,-.85,-.42)*(1-step(t,-.32,-.02))*(1+.25*(g-1))*(1+.15*sp); ch=q['load']*step(t,-.85,-.45)*(1-step(t,-.33,-.16))*(1+.5*(g-1))+(S['py'](t)-S['py'](t+sp*.1*step(t,-.42,-.27)*(1-step(t,-.26,.03))))/8      # the hips open first (they start before the foot is down) while the chest and hands stay back
+    sp=q['load']*q['sep']; g=q['gather']; bump=lambda a,m,b:step(t,a,m)*(1-step(t,m,b)); cc=q['load']*step(t,-.85,-.42)*(1-step(t,-.32,-.02))*(1+.65*(g-1))*(1+.15*sp); ch=q['load']*step(t,-.85,-.45)*(1-step(t,-.33,-.16))*(1+.5*(g-1))+(S['py'](t)-S['py'](t+sp*.1*step(t,-.42,-.27)*(1-step(t,-.26,.03))))/8      # the hips open first (they start before the foot is down) while the chest and hands stay back
     back=q['load']*step(t,-.88,-.54)*(1-step(t,-.52,-.14))
     fwd=q['shift']*(step(t,-.22,.04)+.35*step(t,.3,.75)); pc=S['pelvis'](t)+[0,fwd,.13*q['shift']*(step(t,-.13,.02)-.7*step(t,.1,.4))]+[0,.45*q['waggle']*(1-step(t,-.85,-.55))*math.sin(3.4*(t+.7)),0]+[0,-q['back']*back,-.5*back]+[0,-.35*q['sink']*step(t,-.08,.12),-q['sink']*step(t,-.08,.12)]+[0,0,-q['crouch']*(.9+.1*w)-.10*max(0,q['wide'])*w]+np.array([0,-.12,0])*max(0,q['kick'])*hp; ln=S['lean'](t)+[q['crouch']*1.6,0]
     ty=S['ty'](t)+q['open']*1.1*wf-22*cc-(1-q['onehand'])*TWO(t); J=body(pc,S['py'](t)+q['open']*1.3*wf-8*ch,ty,*ln,S['roll'](t)-7*back,S['obl'](t),1); py=S['py'](t)+q['open']*1.3*wf-8*ch; ff=S['ff'](t)+np.array([0,q['stride'],0])*(1-wf)+np.array([-q['open'],q['wide'],0])*wf+np.array([1.5+.55*q['kick'],-.45*q['kick'],q['kick']])*hp*(q['kick']!=0); kup=np.clip((ff[2]-5)/12,0,1)
