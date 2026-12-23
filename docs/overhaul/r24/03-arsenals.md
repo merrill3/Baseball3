@@ -53,3 +53,14 @@ The patch goes into `js/` with its tests; the rule file is frozen; the judge pla
 **Predictions (the architect):** gates 1 to 5 land easily, being draws; 6 needs item 5; runs move less than 0.05; the save grows by 3 to 5 %; the hard guard is relievers' whiffs by type, since a reliever's added third and fourth pitches come with a full Mastery while MLB's are the lesser ones. If so, a Mastery step down by a pitch's rank at birth is the honest lever, fitted on MLB's whiffs by rank.
 
 - **The owner's prediction (before the trial, Dec 23):** relievers' strikeouts about the same: "the extra pitches are worse but they surprise batters".
+
+## A pitcher's lesser pitches are worse, but by less than they look (*measured*, `r24arch/rank/`, MLB 2024-26, against the same type, side, count and role)
+| Whiffs a swing, points | 1st | 2nd | 3rd | 4th | 5th |
+|---|---|---|---|---|---|
+| Relievers, ranked by this season's use | +0.6 | +0.7 | -1.5 | -2.1 | -4.8 |
+| Relievers, ranked by **last** season's use | +0.4 | +0.7 | -0.0 | -0.9 | -2.5 [-4.9, -0.1] |
+| Starters, this season's | +0.4 | +1.2 | -0.6 | -1.2 | -2.9 |
+| Starters, **last** season's | +0.3 | +1.2 | -0.4 | -0.9 | -1.5 [-2.7, -0.4] |
+
+- The first way mixes cause with luck: a pitch that goes badly gets thrown less that same season. **The second way sizes the Mastery step by rank** if gates or guards need it; a trial that uses it may refine it (pitchers with both seasons only, so relievers' 5th rests on 69).
+- `moveUse` already makes our better pitches the more used ones, so part of this gap exists in the engine: read the engine's own table the same way first, and add only what is missing.
