@@ -1,0 +1,8 @@
+head, seed 59 verdicts changed 14 of 262 | pass to miss 9
+head, seed 60 verdicts changed 19 of 262 | pass to miss 10
+head, seed 61 verdicts changed 18 of 262 | pass to miss 8
+head, seed 62 verdicts changed 8 of 262 | pass to miss 4
+head, seed 63 verdicts changed 17 of 262 | pass to miss 9
+build, seed 58 verdicts changed 17 of 262 | pass to miss 8
+pass to miss: bat|L1.raw_power.barrelCost.ev; bat|L1.contact.zone_contact_x_bat_speed (links off); pitch|L1.mastery.FS_v_sd; pitch|R21f.eff_link.SL_v; pitch|R21f.eff_link.CU_v; pitch|R21f.hanger.FC; pitch|P5.ev_D.sb; pitch|P5.ev_D.sd_true
+ladder values compared 1172

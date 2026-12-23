@@ -1,0 +1,51 @@
+Drift check against the base (R2.4t: ledger re-made on the fixed exporter; ledger band widened to 7 x (reshuffle on seeds 64-69); league line stays 3.5 x)
+  bat ladder: before 73 / 29 / 5, after 73 / 29 / 5 (pass / miss / not built)
+  pitch ladder: before 110 / 24 / 8, after 121 / 24 / 0 (pass / miss / not built)
+  run ledger on seasons 58, 59, 60, 61, 62, 63 (one a seed): band = 7 x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds 58, 59, 60 compared; a value the same on every season: max(4% of the base, 0.001); any part moving more than 0.05 runs a team-game is flagged unless named
+  NOT COMPARED: season seed 58 not in the run
+  NOT COMPARED: season seed 59 not in the run
+  NOT COMPARED: season seed 60 not in the run
+  NOT COMPARED: the run ledger not in the run
+
+0 value(s) moved past their noise band.
+
+Rows whose shape changed (8):
+  UNNAMED pitch|L1.movement.spd_ST: "not built (the engine has no ST)" -> "# / # / # / # / #  (width #x)"
+  UNNAMED pitch|L1.movement.spin_ST: "not built (the engine has no ST)" -> "# / # / # / # / #  (width #x)"
+  UNNAMED pitch|L1.movement.ivb_ST: "not built (the engine has no ST)" -> "# / # / # / # / #  (width #x)"
+  UNNAMED pitch|L1.movement.hb_ST: "not built (the engine has no ST)" -> "# / # / # / # / #  (width #x)"
+  UNNAMED pitch|L1.movement.vaa_ST: "not built (the engine has no ST)" -> "# / # / # / # / #  (width #x)"
+  UNNAMED pitch|L1.movement.haa_ST: "not built (the engine has no ST)" -> "# / # / # / # / #  (width #x)"
+  UNNAMED pitch|L1.mastery.ST_v_sd: "not built (the engine has no ST)" -> "#"
+  UNNAMED pitch|L1.mastery.ST_h_sd: "not built (the engine has no ST)" -> "#"
+
+Verdicts that changed (25; each pass -> miss needs a line in the report):
+  bat|R2.2d2 ev.la 25-50: miss -> pass
+  bat|L1.raw_power.barrelCost.ev: pass -> miss
+  bat|L1.swing_path.pull.tiers: miss -> pass
+  bat|L1.contact.zone_contact_x_bat_speed (links off): pass -> miss
+  pitch|P6.across.whiff.2025: miss -> pass
+  pitch|L1.movement.spd_ST: not built -> pass
+  pitch|L1.movement.spin_ST: not built -> pass
+  pitch|L1.movement.ivb_ST: not built -> pass
+  pitch|L1.movement.hb_ST: not built -> pass
+  pitch|L1.movement.vaa_ST: not built -> miss
+  pitch|L1.movement.haa_ST: not built -> pass
+  pitch|L1.movement.haa_CH: miss -> pass
+  pitch|L1.mastery.ST_v_sd: not built -> pass
+  pitch|L1.mastery.ST_h_sd: not built -> pass
+  pitch|L1.mastery.FS_v_sd: pass -> miss
+  pitch|X3 SI_whiff_middle: miss -> pass
+  pitch|X3 SI_popup_gap: miss -> pass
+  pitch|R21f.eff_link.FC_h: miss -> pass
+  pitch|R21f.eff_link.SL_v: pass -> miss
+  pitch|R21f.eff_link.CU_v: pass -> miss
+  pitch|R21f.hanger.FC: pass -> miss
+  pitch|R21f.hanger.CU: miss -> pass
+  pitch|R21f.hanger.CH: miss -> pass
+  pitch|P5.ev_D.sb: pass -> miss
+  pitch|P5.ev_D.sd_true: pass -> miss
+
+New in the run, not in the base (3; not checked): pitch|R21f.scatter.ST_v, pitch|R21f.scatter.ST_h, pitch|R21f.eff.ST
+
+8 unnamed move(s): explain each in the report or report it as a miss
