@@ -25,13 +25,15 @@
 5. "It looks weird" is enough. Finding out why is our job.
 
 ## The pieces
+**After piece 5, graphics halts** (the owner, Dec 23, 2026: "After pitching is done, let's halt graphics"). Start nothing after it (2c, 4, the last page of 8, or anything else) until the owner says so.
+
 | # | Piece | Status |
 |---|---|---|
 | 1 | The ball | **in gold** (owner, Dec 23: "keep this ball ... Looking beyond my expectations so far!") |
 | 2 | The player, first session: one swing, one windup, the body | **handed over and merged** (f309034, Dec 23; three faults fixed, load now follows the studies, swing settings in `player/params.py`). The owner, Dec 23: "Yup, combine them and start the parks": the swing goes onto the live body (`live/export.py`) and is judged there, moving |
 | 2b | **Players drawn live, a small test** (`cards/02b-live.md`) | **done** and merged (owner, Dec 23: "done well"). **60 pictures a second on the owner's phone** ("Oh 60 pictures a second BTW"). It carries on as card 3 |
 | 2c | **The stance after MLB's data** (`cards/02c-stance.md`) | after 5 (the owner, Dec 23: "Yup, do the pitchers before the batting stances") |
-| 3 | **The body, hips first** (`cards/03-body.md`) | **running**: look 1 (the shape) has the owner's yes, "Yes, add the uniform"; "Neck looks right"; the uniform and the new swing are on the live page, the owner on look 3: "For batters, back arm glitches into body a bit, otherwise fine"; that arm is the last fix, moved up: the owner asked for a new session because the render is "kinda inhuman, especially at the hips". **Done** Dec 23, merged at 90e7d9a: "Back arm looks fixed", then "Wrists look fixed, start pitching again". Left for later: a small step behind a sharply bent knee, a faint crease at the slugger's wrist, sleeves that don't flatten |
+| 3 | **The body, hips first** (`cards/03-body.md`) | **done**: look 1 (the shape) has the owner's yes, "Yes, add the uniform"; "Neck looks right"; the uniform and the new swing are on the live page, the owner on look 3: "For batters, back arm glitches into body a bit, otherwise fine", moved up: the owner asked for a new session because the render is "kinda inhuman, especially at the hips". **Done** Dec 23, merged at 90e7d9a: "Back arm looks fixed", then "Wrists look fixed, start pitching again". Left for later: a small step behind a sharply bent knee, a faint crease at the slugger's wrist, sleeves that don't flatten |
 | 4 | **Swings:** the one great one, then the different types (`cards/04-swings.md`) | after 5 |
 | 5 | **Deliveries: pitching, on its own** (`cards/05-deliveries.md`) | **started** Dec 23, before 2c and 4 (the owner: "Yup, do the pitchers before the batting stances"); three clips measured (`log.md` on `claude/graphics-05-pitching`); **running again** Dec 23: "Wrists look fixed, start pitching again" |
 | 6 | Linked to the engine's numbers | outline below |
