@@ -133,7 +133,7 @@ The tip is now 1.2 to 1.4 in above its joint (.7 on the sparkplug), cloth counte
 **Still wrong:** a small step behind a sharply bent knee; the back arm still sinks a little into the ribs at contact; pants on the trim side. The pitcher's stiff motion and far-turned head are card 5's.
 **The owner said, through the architect:** "For batters, back arm glitches into body a bit, otherwise fine"
 
-## Back arm at contact (Dec 23, 2026), NOT FINISHED: the swing's elbow path has to give first
+## Back arm at contact (Dec 23, 2026), first try: the swing's elbow path has to give first
 **Measured skin to skin** (sleeve and shirt taken off, every 10 ms from -.2 to +.3 s), the outer half of the back upper arm into the trunk. Nearer the armpit they touch anyway, so that part isn't counted. Before, then with the flesh pressed in by at most 1 in:
 
 | | deepest near contact | after pressing | elbow itself, before and after | later |
@@ -147,3 +147,10 @@ It comes and goes fast (slugger 0.8 in at -.04, 4.6 at +.02, 2.6 at +.04) but no
 A slimmer slugger (chest and belly as before look 3) still overlaps by 4.4 in, so the added bulk is not the cause.
 **Built, in `body.js` (`press`):** the shirt and side give way under the arm, up to 2.2 in (about 1.2 of cloth and air, 1 of flesh). By eye it looks much better, but it raises the largest jerk to .9 to 1.5 in, so it needs smoothing once the motion is fixed. **Not on the owner's page.** The sleeve does not flatten yet.
 `node body-arm.js` prints the depth cloth to cloth. The step behind the bent knee is not touched.
+
+## Back arm at contact, fixed (Dec 23, 2026), with the swing from 77987be
+**Given:** `body-arm.jpg` (before and after, 10 ms past contact) and the same private page (726 KB, 367 KB zipped).
+**What moved:** the swing session swung the back elbow out and slid the back shoulder forward. On the body, the press is now gentle: at most 1.6 in with cloth, only low on the side, away from the armpit.
+**Measured skin to skin, outer half of the back upper arm, -.2 to +.8 s, before and after:** plain 2.7 to 1.0, slugger 5.1 to 1.5 (for about 20 ms at +.02), sparkplug 3.5 to .9, kicker 2.2 to .9. Elbow and forearm at most .2. Largest jerk of a cloth point .35 to .52 in, about the same as with no press. No script errors at either size, 1.0 ms a figure on the cloud computer.
+**Still wrong:** slugger still .5 in past the 1 in aimed for, for that moment; the sleeve doesn't flatten; a faint straight crease high on the slugger's side; the step behind a sharply bent knee. The back wrist's extra twist (0 to 40 ms) doesn't show at normal size; not judged from close up. Not tried on a phone.
+**The owner said:** (waiting)

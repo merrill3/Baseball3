@@ -1,7 +1,7 @@
-// How deep the batter's back arm sinks into the shirt, every 10 ms from landing to .3 s after contact: node body-arm.js [all]
+// How deep the batter's back arm sinks into the shirt, every 10 ms from landing to .8 s after contact: node body-arm.js [all]
 // Depth is cloth into cloth, measured against the nearest point of the shirt's trunk and its outward direction. Under the cloth, skin sits about 1.2 in further apart (sleeve and shirt together)
 const{V,M}=require('./body-widths.js'),B=eval('('+require('fs').readFileSync(__dirname+'/view.js','utf8').match(/BUILD=({.*?}})/)[1]+')');
-function depths(w,t0=-.2,t1=.3,dt=.01){const b=V.sculpt.make(B[w],{}),at=M.track(V.players[w].swing,V.moves.swing),P=new Float32Array(b.n*3),N=new Float32Array(b.n*3),R=window.LIVE.body,out=[],T=[],A=[[],[],[]];
+function depths(w,t0=-.2,t1=.8,dt=.01){const b=V.sculpt.make(B[w],{}),at=M.track(V.players[w].swing,V.moves.swing),P=new Float32Array(b.n*3),N=new Float32Array(b.n*3),R=window.LIVE.body,out=[],T=[],A=[[],[],[]];
  for(let v=0;v<b.n;v++){if(b.kind[v]===2&&b.part[v]===4&&b.rest[v*3+2]<17.5)T.push(v);if(b.sewn[v*3]>0){const u=b.along[v];if((b.kind[v]===2&&u>.35)||b.kind[v]===5)A[u<.75?0:u<1.2?1:2].push(v)}}
  for(let t=t0;t<=t1+1e-9;t+=dt){const J=M.joints(at(t),V.points,'swing');b.solve(J,V.sculpt.tip(J,'swing',t));b.skin(P,N);const r=A.map(L=>{let m=0,w=-1;for(const v of L){let best=1e9,q=0;const x=P[v*3],y=P[v*3+1],z=P[v*3+2];for(const s of T){const d=(P[s*3]-x)**2+(P[s*3+1]-y)**2+(P[s*3+2]-z)**2;if(d<best){best=d;q=s}}if(best<49){const d=-((x-P[q*3])*N[q*3]+(y-P[q*3+1])*N[q*3+1]+(z-P[q*3+2])*N[q*3+2]);if(d>m){m=d;w=v}}}return m});out.push([t,...r])}return out}
 module.exports={depths,B};

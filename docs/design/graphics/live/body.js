@@ -16,7 +16,7 @@ function tip(J,move,t){
 }
 // the middle line of the neck: up out of the chest first, then over to the head
 function neckAt(J,t){const a=add(add(J.sc,J.up,-2.5),J.sf,-.2),m=add(add(J.sc,J.up,2.2),J.sf,-.1),e=add(add(J.head,J.neck,-2.3),J.look,-.9);return mix(mix(a,m,t),mix(m,e,t),t)}
-const SQUASH=2.2;      // about 1.2 of cloth and air, and 1 of flesh
+const SQUASH=1.6;      // about 1.2 of cloth and air, the rest flesh
 let raw;const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function load(){const B=window.LIVE.body,n=B.n,m=B.mid,h=(n+m)/2,K=B.per,kn=B.spine.length,both=(t,flip)=>{const o=new Float32Array(n*3);o.set(t);for(let i=h;i<n;i++)for(let j=0;j<3;j++)o[i*3+j]=(j?1:-1)*t[(i-h+m)*3+j];return o},swap=b=>b<kn||b>kn+17?b:b<kn+9?b+9:b-9,b0=bytes(B.b),w0=bytes(B.w),b=new Uint8Array(n*K),w=new Float32Array(n*K);
   for(let i=0;i<n;i++){const k=i<h?i:i-h+m;for(let j=0;j<K;j++){b[i*K+j]=i<h?b0[k*K+j]:swap(b0[k*K+j]);w[i*K+j]=w0[k*K+j]/255}}
@@ -71,7 +71,7 @@ function make(dials,wear={}){
     for(const v of trunk){const i=v*3,ex=-N[i],ey=-N[i+1],ez=-N[i+2];let m=0;
       for(const[a,d,L,r0,r1,lo]of S){const x=P[i]-a[0],y=P[i+1]-a[1],z=P[i+2]-a[2],h=x*d[0]+y*d[1]+z*d[2],t=h/L;if(t<lo||t>1.12||x*x+y*y+z*z>400)continue;const g=ex*d[0]+ey*d[1]+ez*d[2],px=x-d[0]*h,py=y-d[1]*h,pz=z-d[2]*h,qx=ex-d[0]*g,qy=ey-d[1]*g,qz=ez-d[2]*g,rr=r0+(r1-r0)*clamp(t,0,1),A=qx*qx+qy*qy+qz*qz,b2=px*qx+py*qy+pz*qz,C=px*px+py*py+pz*pz-rr*rr,D2=b2*b2-A*C;if(A<.2||D2<=0)continue;
         const q=Math.sqrt(D2),near=(-b2-q)/A;let e=(-b2+q)/A;if(e<=0||near>3)continue;e*=ss(A,.2,.8)*(1-ss(near,0,3))*ss(t,lo,lo+.2)*(1-ss(t,1,1.12));if(e>m)m=e}
-      if(m>0){m=m*m/(m+.3);m=SQUASH*Math.tanh(m/SQUASH)*(1-ss(R.p[i+2],12.5,16.5))*ss(R.p[i+2],4.8,6.5);P[i]+=ex*m;P[i+1]+=ey*m;P[i+2]+=ez*m;any=true}}
+      if(m>0){m=m*m/(m+.3);m=SQUASH*Math.tanh(m/SQUASH)*(1-ss(R.p[i+2],10,14))*ss(R.p[i+2],4.8,6.5);P[i]+=ex*m;P[i+1]+=ey*m;P[i+2]+=ez*m;any=true}}
     return any}
   return M;
 }
