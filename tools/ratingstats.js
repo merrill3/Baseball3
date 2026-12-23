@@ -423,13 +423,13 @@ function stats(a) {
     heartWcon: az('w', 'heart'), edgeWcon: az('w', 'shadow') });
   out.edgeGapEV = out.heartEV - out.edgeEV; out.edgeGapHard = out.heartHard - out.edgeHard; out.edgeGapWcon = out.heartWcon - out.edgeWcon;
   // Whiff % by pitch type, when 50+ plate appearances end on the type (as Savant's arsenal table).
-  for (const t of ['FF', 'SI', 'FC', 'SL', 'CU', 'CH', 'FS']) out['whiff' + t] = (a.paBy[t] || 0) >= 50 ? pc(a.byWhiff[t] || 0, a.bySw[t]) : NaN;
+  for (const t of ['FF', 'SI', 'FC', 'SL', 'ST', 'CU', 'CH', 'FS']) out['whiff' + t] = (a.paBy[t] || 0) >= 50 ? pc(a.byWhiff[t] || 0, a.bySw[t]) : NaN;
   // Session 34 (step 2.1e item 5): his breaking and off-speed pitches' usage (share of his pitches) and whiff, 50+ PA ending on each.
   // Session 34 (step 2.1e item 8): his change-up's gap under the faster of his four-seam and sinker, as Savant measures it.
   const sp = (t) => (a.nBy[t] ? a.vBy[t] / a.nBy[t] : 0);
   out.fbTop = Math.max(sp('FF'), sp('SI'));
   out.chGap = (a.paBy.CH || 0) >= 50 && out.fbTop > 0 && a.nBy.CH ? out.fbTop - sp('CH') : NaN;
-  out.offUse = ['SL', 'CU', 'CH', 'FS'].filter((t) => (a.paBy[t] || 0) >= 50 && a.bySw[t]).map((t) => ({ t: t, use: pc(a.nBy[t] || 0, a.n), whiff: pc(a.byWhiff[t] || 0, a.bySw[t]) }));
+  out.offUse = ['SL', 'ST', 'CU', 'CH', 'FS'].filter((t) => (a.paBy[t] || 0) >= 50 && a.bySw[t]).map((t) => ({ t: t, use: pc(a.nBy[t] || 0, a.n), whiff: pc(a.byWhiff[t] || 0, a.bySw[t]) }));
   return out;
 }
 
@@ -474,7 +474,7 @@ function usageReport(seasons, real) {
   const out = { groups: groups, perWhiff: sxy / sxx, bestShare: best / groups, byType: {} };
   const qs = (xs, p) => { const v = xs.slice().sort((a, b) => a - b); return v.length ? v[Math.min(v.length - 1, Math.floor(p * v.length))] : NaN; };
   const line = [];
-  for (const t of ['SL', 'CU', 'CH', 'FS']) {
+  for (const t of ['SL', 'ST', 'CU', 'CH', 'FS']) {
     const xs = rows.filter((x) => x.g === t).map((x) => x.use), rr = real.pct['type.' + t + '.usage'] || {};
     out.byType[t] = [qs(xs, 0.05), qs(xs, 0.5), qs(xs, 0.95)];
     line.push(t + ' ' + out.byType[t].map((x) => fmt(x, 1)).join(' / ') + ' [' + [rr.p5, rr.p50, rr.p95].map((x) => fmt(x, 1)).join(' / ') + ']');

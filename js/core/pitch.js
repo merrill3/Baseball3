@@ -204,9 +204,10 @@
   }
 
   // The hitter's read of this pitch: recognition against the pitcher's deception, plus the platoon edge and familiarity.
-  function readOf(w) {
-    const L = T().PLATOON;
-    const opp = w.bats !== w.throws ? 1 : -1;
+  // R2.4b (G-PLAT): the edge x the pitch type's TYPE.side (1 without one, or without a type).
+  function readOf(w, type) {
+    const L = T().PLATOON, k = type ? T().TYPE[type].side : 1;
+    const opp = (w.bats !== w.throws ? 1 : -1) * (k === undefined ? 1 : k);
     return {
       // Having faced this pitcher already this game multiplies the share not read (Session 17: familiarity, a few points of
       // Recognition a time). R2.3j3b: the pinned pit.deception hook (1 since R2.0b) is deleted; Gate 1's read is the throw's
@@ -225,7 +226,7 @@
   function readChance(w, move, dev, type) {
     const g = move === undefined ? 1 : move, P = T().PITCH, dr = P.devRead;
     const by = dr && dev !== null && dev !== undefined ? Math.max(0, 1 + dr * (dev - ((P.devMean && P.devMean[type]) || 0))) : 1;
-    return clamp(1 - (1 - readOf(w).rec) * Math.max(0, 1 + P.moveHide * (g - 1)) * by, 0, 0.98);
+    return clamp(1 - (1 - readOf(w, type).rec) * Math.max(0, 1 + P.moveHide * (g - 1)) * by, 0, 0.98);
   }
 
   // How far an unread pitch of this move fools him, against an average one: 1 + PITCH.moveSurprise x (move - 1), at
@@ -240,13 +241,13 @@
   // How much of this pitch he misses reading: 1 if he didn't pick it up (he takes it for a fastball), 0 if he did. A pitch
   // without a read (a test's hand-made pitch) counts as his average: the share he doesn't read.
   function unread(w, pitch) {
-    return pitch.read === undefined ? 1 - readChance(w, pitch.move) : pitch.read ? 0 : 1;
+    return pitch.read === undefined ? 1 - readChance(w, pitch.move, undefined, pitch.type) : pitch.read ? 0 : 1;
   }
 
   // The *where* error's mean and spread for this pitch, in inches (above 0: the bat passes over the ball).
   function expect(g, pitch) {
     const w = who(g), S = T().SWING, kind = T().TYPE[pitch.type];
-    const read = readOf(w);
+    const read = readOf(w, pitch.type);
     // A pitch he doesn't read he expects to move like a fastball. The pitch's real movement against that is the
     // surprise; only its vertical part moves the bat's height.
     // The surprise is the type's own movement (step 1.4: not the move's extra, which would only move the

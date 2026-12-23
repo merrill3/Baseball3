@@ -7808,6 +7808,86 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - *Measured* in scratch: with the sweeper added on top, one lever point puts gates 1-6 and runs, HR and K inside on six salted seasons (104-109).
 - Blockers: gate 7 fails as built (relievers 49 % with a sweeper); the pass rule can't reach 85 % as worded; Mastery's / Spin's guard has no measure and fails in runs on both on hand; old saves' slider use falls 22.3 to 17.3 %.
 
+## 445. R2.4b, the sweeper ships, try 1 of 2: PASSED (Dec 23, 2026; a cloud session on `claude/r24b-sweeper`)
+
+**Result: shipped on the branch.** The judge was played once, on 12 fresh seasons (149-160), with every band pushed beforehand; all 28 lines are inside. `js/` holds the sweeper (`gametest.js 1000 7` checksum **265673ac**, was 709832db). Not merged.
+
+**Read these first**
+1. **The closest line is the sweeper's speed: 81.56 mph against a floor of 81.49** (MLB 82.52). It read 81.71 on the 45 fitting seasons. It has no lever in this packet and can't be called MLB's: it passes by the packet's quarter-gap allowance.
+2. **A decision about the ladder guard.** The packet says at most 1 % of the values may "change verdict"; `fork.md` read that, before any season, as `r24a2` did: values outside their noise band. **None of 1,172 is.** Counting pass / miss verdicts instead, 16 of 262 rows change, 8 of them from pass to miss. The unchanged head changes 8 to 19 (4 to 10 from pass to miss) just by playing another seed, so I read it as noise.
+3. **One test was reworded:** the CPU must throw a poor slider less. It asked for 0.05 less share, set when sliders were 23 % of the test starter's pitches; they are now 17 %. It now asks for the same drop as a ratio (at most 0.785 of the base). The pull itself is unchanged, x 0.751 on both.
+
+**Defaults that shape scope (Claude's default)**
+- The judge is 12 seasons, the shortest length with 85 % (95.0 %). *Not taken:* 24 (99.2 %).
+- Two fitting rounds of the four allowed. *Not taken:* more rounds to bring cutters and curves nearer MLB's use; that is steps 3 and 4 of the map.
+- `overall.js` prices a sweeper as a slider, because the pricing tool's fixed list has no sweeper. *Not taken:* editing the tool (R2.5c prices everything again).
+
+**What was built**
+- **The type ST,** "sweeper", from 441's patch: movement, spin, scatter, speed, its color on the pitch card.
+- **Who throws one** (`players.js`, `GEN.sweeper`, `addSweeper`): drawn from the player's id, on top of the other pitches up to 6 (starters) or 4 (relievers). At the limit it takes the place of a pitch that is neither the first nor the slider. An added one has its own Mastery and shape; a swapped one is the slider's. `RP.both` 0.39 → 0.19; the other shares are 441's.
+- **Platoon by type** (`pitch.js` `readOf`, `TYPE[t].side`): a factor on both `PLATOON` numbers, 1 for a type without one. Only ST has one.
+- **Levers at the end:** `use` FF 2.38, SI 1.45, FC 1.70, SL 1.10, ST 1.06, CU 0.84, CH 1.01, FS 2.5; reach ST 1.093, CU 1.044 (was 1.052), SL 1.01 (unmoved); ST `side` 2.05.
+- **With `GEN.sweeper` off and the old weights** the checksum is 709832db and a generated league is identical to the head's.
+
+**Gates** (judge, 149-160; MLB 2025)
+
+| | Line | Build | Head | MLB | Must be inside |
+|---|---|---|---|---|---|
+| 1 | ST speed; ride; side | 81.56; 0.92; -13.36 | – | 82.52; 0.74; -13.81 | 81.49-83.55; 0.15-1.60; -16.32 to -11.30 |
+| 2 | ST whiff / swing | 31.78 | – | 31.66 | 30.46-32.86 |
+| 3 | SL whiff / swing | 32.77 | 32.64 | 33.13 | 32.05-34.12 |
+| 4 | Use, ST; SL | 8.02; 14.69 | 0; 22.20 | 7.7; 14.4 | 6.8-8.7; 13.3-15.6 |
+| 5 | Use, FF; SI; FC | 31.59; 15.93; 8.57 | 32.41; 15.88; 8.77 | 32.0; 15.6; 7.5 | 31.09-32.91; 14.82-16.38; 5.73-9.27 |
+| 5 | Use, CU; CH; FS | 7.55; 10.23; 3.41 | 7.38; 9.86; 3.50 | 9.0; 10.4; 3.4 | 6.88-11.12; 9.36-11.44; 2.80-4.00 |
+| 6 | ST whiff, same side less opposite | 6.71 | – | 6.50 | 4.61-8.35 |
+| 7 | Has a sweeper: starters; relievers; slider too, of all | 42.9; 36.9; 15.8 % | – | 42.2; 37.3; 15.9 | 36.5-48.7; 32.1-42.9; 12.9-19.2 |
+
+Gate 7 is 30 leagues with no games; the SD between leagues is 2.3, 2.2 and 1.0 points (ids repeat, so no standard error).
+
+**Guards**
+
+| Line | Build | Head | Limit |
+|---|---|---|---|
+| Runs; HR; K % | 4.54; 1.156; 22.41 | 4.50; 1.138; 22.55 | 4.285-4.615; 1.04-1.24; 21.79-23.21 |
+| BB %; BABIP; whiff, all pitches | 8.94; .2945; 25.01 | 8.84; .2952; 25.02 | head ± 0.30; .0057; 0.98 |
+| Whiff, FF; SI; FC | 22.27; 13.52; 23.12 | 22.33; 13.50; 23.06 | head ± 0.5 |
+| Whiff, CU; CH; FS | 32.43; 31.15; 34.44 | 32.41; 31.52; 34.73 | head ± 0.5; 0.5; 0.65 |
+| Run value / 100, SL; ST | 0.115; 0.086 | 0.094 (SL) | at most 0.169; 0.297 |
+| Mastery's worth, runs a z, build / head | 0.498 / 0.489 = 1.02 [0.98, 1.06] | | not wholly outside 0.80-1.20 |
+| Spin's worth, the same | 0.106 / 0.100 = 1.06 [0.92, 1.22] | | the same |
+| Ladder values outside their noise band | 0 of 1,172 | – | 1 % |
+| Tests; `gametest`; `seasontest` 1-3; `boot-check` | 341 pass; pass; pass; pass | – | pass |
+| A season's time, median of three | 54.1 s (+0.4 %) | 53.8 s | +5 % |
+
+**Read and named, not gated**
+- **ST's exit speed 88.4 mph** (MLB 85.9), hard-hit 36.2 % (32.1): goal A's closed limit. Launch angle 18.0 (18.3), ground balls 38.9 (36.1).
+- **Chase and called strikes are low for both,** as the head's slider's are: ST 28.3 (29.9) and 25.9 (29.7); SL 28.5 (31.9) and 25.6 (28.1).
+- **Run value, same side less opposite:** ST -0.74 (MLB -0.74), SL -0.43 (-0.33).
+- **Use by role:** starters SL 12.7, ST 7.7; relievers 17.5 and 8.5. **By side** it hardly moves (ST 8.2 % to the same side, 7.8 to the other; MLB 11.3 and 5.2): step 4's.
+- **The Overall** (12 leagues): with a sweeper, starters 47.2 → 47.9, relievers 47.1 → 48.8; without one 47.1 → 46.7 and 47.5 → 46.7. The roles of 6 to 10 % of relievers change, because roles go by the Overall.
+- **Arsenal sizes** are now 4.43 (starters) and 2.85 (relievers); MLB 4.9 and 3.9 (step 3).
+- **Spin moves more whiffs:** x 1.15 [1.10, 1.21] over generated staffs, though not more runs than can be told. `r24b/worth.js`'s test staffs hold no sweeper: `out/worth-test-staffs.txt`.
+- **The season's JSON** is 2.30 MB (2.17). Old saves: no player changes; the version 2 and 3 test saves load and play on.
+- **The hanger rows have none for the sweeper** (the pitch ladder doesn't make one): step 5 will need it.
+
+**The runs:** round 1 on 104-124 (90.7 % at 12 seasons), round 2 on 104-148 (80.6 % at six, 95.0 at 12, 99.2 at 24). Files: `tools/lib/audit/r24b2/` (`fork.md`, `bands.json`, `out/`). **Seeds spent: 149-160.** 161-172 are unread.
+
+**Changed tests:** `players.test.js` (the size rule now allows for the sweeper on top; Session 2's sizes are checked with sweepers off; a new test of the draws), `pitch.test.js` (new: the edge by type), `manager.test.js` (above).
+
+**What isn't verified**
+- The sweeper's `TYPE` row is still the slider's but for whiffs and side: bite, surprise, lift and chase are copies (441).
+- The worth guard's leagues and the noise bands come from spent seeds; the chance to pass was read on the seasons the levers were fitted on.
+- `calibrate.js` and the drift check's league line and run ledger weren't run (`fork.md`: ladders only).
+- `tools/e2e/save-check.js` fails, on the head too: it still expects save version 2. Not touched.
+
+**For the next step**
+- The base kit (`drift/base-r24.json`, `kit-709832db`) is stale once this merges: the architect re-pins it.
+- Once sweepers go mostly to the same side, their whiffs rise about 1 point (444): refit `TYPE.ST.reach` in step 4. Only 1.1 points are free under gate 2's top.
+- Bigger arsenals (step 3) will move every `use` weight again.
+- Every league repeats the same ids, so much the same slots get sweepers, with the same Mastery draw (step 8's salt).
+
+**How to test:** open `index.html`, start a new franchise, and look for a pitcher with a sweeper in the Library: the pitch card shows it in pink.
+
 ## 446. The changeup's hang has a dial after all; the owner is asked whether movement reopens (Dec 23, 2026; the architect, session 3; 444 is the reader's report and 445 the sweeper's)
 - **The owner asked** what is up with hanging changeups: the status quo, why it failed, what later runs change, what can be done.
 - **My error, and a big one: "no lever" was wrong** (429, 430, 433 to 439). `MOVE.scType`, the share of a throw's own scatter the hooks read, was built for exactly this row and is already set for the slider (0.13) and the splitter (0) since R2.3s3 (251, 252). The changeup was left at 1. 429 even noted that the hang falls by a quarter to a third with the scatter part at 0.7, and didn't draw the conclusion. Three readers didn't name it either.
@@ -7891,3 +7971,10 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **The owner asked** whether anything else can run alongside the sweeper, with a hard pushback if results would suffer.
 - **Yes for one:** step 2's MLB half (`r24/02-mix-measured.md`; Sonnet; branch `claude/r24-02-mix`; report 454). It has its own machine, reads no engine number and changes no `js/`.
 - **No for the rest:** two builds at once (each is fitted on the engine the other changes); step 2's engine half and step 5 (they need the sweeper in); the shared judge (it learns from the sweeper's judge, about an hour away). The aging table could run but nothing waits for it.
+
+## 456. The sweeper reviewed and merged into the work branch (Dec 23, 2026; the architect, session 3)
+- **Checked:** the whole `js/` diff read; the bands were pushed at 09:03, half an hour before the judge's result; the judge re-run from the stored seasons gives no miss; two judge seasons (149, 150) replayed on the merged code are identical to the stored ones; `gametest.js 1000 7` all checks passed (checksum 265673ac), `boot-check.js` no console errors, all 341 tests pass (run by file, four at a time: 3 minutes).
+- **Its three questions, ruled:** (1) the ladder guard counted by noise bands stands: it was fixed before any season, and the pass-to-miss count is what the unchanged head does between seeds. (2) The manager test's ratio (0.785) is the old demand (0.183 of 0.233) rewritten, not a softer one. (3) `e2e/save-check.js` expects save version 2 and fails on the head too: a small fix, put in the map.
+- **The closest line, the sweeper's speed** (81.56 against a floor of 81.49, MLB 82.5): real and about 1 mph slow. It goes to step 3, which redraws who throws what.
+- **Relievers' roles go by the Overall,** and a sweeper adds 1.8 points there, so 6 to 10 % of them changed roles. Watched in step 3, priced in R2.5c.
+- **The owner asked about seam-shifted wake:** the engine has no seam mechanism today; a hidden per-pitcher draw holds what seams would add. The seam part is in the saved movement build (step 7), from 412's numbers.

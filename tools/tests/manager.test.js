@@ -160,7 +160,9 @@ module.exports = function (t) {
   t.test('the pitch: poorer Mastery gets thrown less (Session 34: a better one about as often as its type usually is), the put-away pitch with two strikes, fastballs when behind', () => {
     const base = picks(setup(), 1, 1);
     const slGood = picks(setup({ arsenal: { SL: { mastery: 75, shape: 0 } } }), 1, 1), slPoor = picks(setup({ arsenal: { SL: { mastery: 25, shape: 0 } } }), 1, 1);
-    assert.ok(slPoor.types.SL < base.types.SL - 0.05, 'a poorer slider gets thrown less');
+    // R2.4b: the same demand as a share of the slider's own use (was 0.05 off a use of 0.233; sliders are thrown less now that sweepers
+    // are a type of their own, 0.172; the pull itself is unchanged, x 0.751).
+    assert.ok(slPoor.types.SL < 0.785 * base.types.SL, 'a poorer slider gets thrown less');
     assert.ok(Math.abs(slGood.types.SL - base.types.SL) < 0.03, 'a better slider about as often before two strikes');
     const chGood = setup({ arsenal: { CH: { mastery: 70, shape: 0 } } });
     assert.strictEqual(chGood.g.teams[1].inp['HOM-SP'].pit.putAway, 'CH');

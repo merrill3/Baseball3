@@ -1,0 +1,7 @@
+SP n 7189 ST 42.9 (SD over leagues 2.3) SL 70.0 both 20.9 size 4.43
+  has FF 79.5 SI 60.2 FC 46.3 SL 70.0 ST 42.9 CU 60.1 CH 73.8 FS 10.2 | ST by hand L 34.5 R 46.3
+RP n 10811 ST 36.9 (SD over leagues 2.2) SL 63.2 both 12.5 size 2.85
+  has FF 68.4 SI 41.5 FC 12.4 SL 63.2 ST 36.9 CU 26.8 CH 27.5 FS 7.9 | ST by hand L 37.1 R 36.8
+slider too, of all pitchers 15.8 (SD 1.0)
+ST by arm angle under 25 60.4, 25-35 51.3, 35-45 34.7, 45+ 26.2
+sweeper Mastery, mean 46.6 overall SP 47.1 RP 47.4

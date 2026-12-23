@@ -8,7 +8,7 @@
 | # | Step | The one question | Kind | Old name | Status |
 |---|---|---|---|---|---|
 | | **A. The missing pitch** | | | | |
-| 1 | The sweeper | Does it fly, miss bats and split by side like MLB's? | ship | R2.4b, 3.7 | sent, try 1 of 2 (3.7 with 3.7a) |
+| 1 | The sweeper | Does it fly, miss bats and split by side like MLB's? | ship | R2.4b, 3.7 | **done, shipped on try 1** (445, 456) |
 | 1b | One shared judge | Can one tool test any step's rule before the step is sent? (tools only) | tooling | the routine's T1 | next; written from the sweeper's judge |
 | | **B. What gets thrown** | | | | |
 | 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | MLB's half sent beside step 1 (`02-mix-measured.md`); the engine's half after the sweeper |
@@ -67,6 +67,11 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | Fastballs down 4.3 points with runners in scoring position (`spec.md` 52, signed off, never built) | X3 | 2, 4 |
 | The sinker's platoon factor (X3's other pass) | 442 | 2, 4 |
 | Batters' familiarity when pitchers own more pitches; Mastery over more pitches; the Arsenal number | 443 | 3 |
+| The sweeper is about 1 mph slow (81.6 against 82.5) | 445 | 3 |
+| Relievers' roles go by the Overall, which likes a sweeper (+1.8) | 445 | 3 (watched), R2.5c |
+| The pitch ladder makes no sweeper, so its hanger can't be read | 445 | 5 |
+| `e2e/save-check.js` expects save version 2 | 445 | 1b (small fix beside it) |
+| The base kit is pinned to the old engine | 445 | 1b, before step 3 |
 | Mastery worth more on a sweeper than a slider | 441 | 6 |
 | The sweeper's whiffs rise about 1 point once it goes mostly to same-side batters: refit `TYPE.ST.reach` | 444 | 4 |
 | Pitchers given a sweeper gain Overall (relievers +1.8) | 444 | R2.5c |

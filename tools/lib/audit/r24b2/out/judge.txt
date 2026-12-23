@@ -1,0 +1,30 @@
+1 ST speed | 81.56 | head 0.00 | [81.49, 83.55] | pass
+1 ST ride | 0.92 | head 0.00 | [0.15, 1.60] | pass
+1 ST side | -13.36 | head 0.00 | [-16.32, -11.30] | pass
+2 ST whiff | 31.78 | head 0.00 | [30.46, 32.86] | pass
+3 SL whiff | 32.77 | head 32.64 | [32.05, 34.12] | pass
+4 use ST | 8.02 | head 0.00 | [6.80, 8.70] | pass
+4 use SL | 14.69 | head 22.20 | [13.30, 15.60] | pass
+6 ST platoon | 6.71 | head 0.00 | [4.61, 8.35] | pass
+g runs | 4.54 | head 4.50 | [4.29, 4.62] | pass
+g HR | 1.156 | head 1.138 | [1.040, 1.240] | pass
+g K% | 22.41 | head 22.55 | [21.79, 23.21] | pass
+g BB% | 8.94 | head 8.84 | [8.54, 9.14] | pass
+g whiff | 25.01 | head 25.02 | [24.04, 26.01] | pass
+g BABIP | 0.2945 | head 0.2952 | [0.2895, 0.3009] | pass
+g whiff FF | 22.27 | head 22.33 | [21.83, 22.83] | pass
+g whiff SI | 13.52 | head 13.50 | [13.00, 14.00] | pass
+g whiff FC | 23.12 | head 23.06 | [22.56, 23.56] | pass
+g whiff CU | 32.43 | head 32.41 | [31.91, 32.91] | pass
+g whiff CH | 31.15 | head 31.52 | [31.02, 32.02] | pass
+g whiff FS | 34.44 | head 34.73 | [34.08, 35.38] | pass
+5 use FF | 31.59 | head 32.41 | [31.09, 32.91] | pass
+5 use SI | 15.93 | head 15.88 | [14.82, 16.38] | pass
+5 use FC | 8.57 | head 8.77 | [5.73, 9.27] | pass
+5 use CU | 7.55 | head 7.38 | [6.88, 11.12] | pass
+5 use CH | 10.23 | head 9.86 | [9.36, 11.44] | pass
+5 use FS | 3.41 | head 3.50 | [2.80, 4.00] | pass
+g rv SL | 0.115 | head 0.094 | [-0.399, 0.169] | pass
+g rv ST | 0.086 | head 0.094 | [-0.427, 0.297] | pass
+
+12 seasons 149-160. MISSED: none

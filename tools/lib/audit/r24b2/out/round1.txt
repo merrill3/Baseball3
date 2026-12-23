@@ -1,0 +1,34 @@
+21 seasons 104-124, b1 against head. alone: the chance of that line, two-stage, at 6 / 12 / 24
+1 ST speed        81.80  head     0.00  [81.49, 83.55]  in    98.6  99.9 100.0
+1 ST ride          0.98  head     0.00  [0.15, 1.60]  in   100.0 100.0 100.0
+1 ST side        -13.31  head     0.00  [-16.32, -11.30]  in   100.0 100.0 100.0
+2 ST whiff        31.95  head     0.00  [30.46, 32.86]  in    99.9 100.0 100.0
+3 SL whiff        32.87  head    32.65  [32.05, 34.12]  in    99.9 100.0 100.0
+4 use ST           7.75  head     0.00  [6.80, 8.70]  in   100.0 100.0 100.0
+4 use SL          14.63  head    22.05  [13.30, 15.60]  in   100.0 100.0 100.0
+6 ST platoon       6.02  head     0.00  [4.61, 8.35]  in   100.0 100.0 100.0
+g runs             4.50  head     4.51  [4.29, 4.62]  in   100.0 100.0 100.0
+g HR              1.144  head    1.139  [1.040, 1.240]  in   100.0 100.0 100.0
+g K%              22.27  head    22.33  [21.79, 23.21]  in   100.0 100.0 100.0
+g BB%              8.73  head     8.71  [8.40, 9.01]  in   100.0 100.0 100.0
+g whiff           24.82  head    24.78  [23.80, 25.77]  in   100.0 100.0 100.0
+g BABIP          0.2938  head   0.2960  [0.2902, 0.3017]  in   100.0 100.0 100.0
+g whiff FF        21.93  head    21.99  [21.49, 22.49]  in   100.0 100.0 100.0
+g whiff SI        13.45  head    13.43  [12.93, 13.93]  in   100.0 100.0 100.0
+g whiff FC        22.79  head    22.62  [22.12, 23.12]  in    99.0  99.9 100.0
+g whiff CU        32.12  head    32.40  [31.90, 32.90]  in    89.1  93.7  97.0
+g whiff CH        31.31  head    31.36  [30.86, 31.86]  in    98.9  99.8 100.0
+g whiff FS        33.81  head    33.86  [33.17, 34.56]  in    92.8  97.8  99.4
+5 use FF          32.03  head    32.82  [30.68, 33.32]  in    97.3  99.4  99.9
+5 use SI          15.80  head    15.70  [15.00, 16.20]  in   100.0 100.0 100.0
+5 use FC           8.79  head     9.02  [5.48, 9.52]  in   100.0 100.0 100.0
+5 use CU           7.37  head     7.16  [6.66, 11.34]  in   100.0 100.0 100.0
+5 use CH          10.26  head     9.87  [9.37, 11.43]  in   100.0 100.0 100.0
+5 use FS           3.37  head     3.39  [2.89, 3.91]  in   100.0 100.0 100.0
+g rv SL           0.062  head    0.071  [-0.367, 0.137]  in   100.0 100.0 100.0
+g rv ST           0.022  head    0.071  [-0.421, 0.291]  in   100.0 100.0 100.0
+judge of  6: all lines 77.8 % two-stage (decides), 83.9 % direct; gates 2 to 6 97.1 %
+judge of 12: all lines 90.7 % two-stage (decides), 96.8 % direct; gates 2 to 6 99.4 %
+judge of 24: all lines 96.3 % two-stage (decides), 99.7 % direct; gates 2 to 6 99.9 %
+build less head, SD a season: runs -0.018 (0.076), hr +0.005 (0.020), k -0.060 (0.201), bb +0.029 (0.126), whiff +0.034 (0.180)
+read: SL platoon gap 3.41 (head 3.27)
