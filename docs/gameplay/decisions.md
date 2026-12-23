@@ -35,6 +35,7 @@
 - **Picked by the owner from the ideas offered with it** (Dec 22; to be designed after milestone R, nothing built): **the ball you can spin** (in the Lab: turn it, change the grip, see the seams move; goes with adjusting, R2.4e), **sound** (bat, mitt, a crowd that follows the moment) and **a picture of every club's park**.
 - **Offered, not picked** (Claude's, Dec 22): a few short highlight clips; cards to share; an icon on the phone's home screen.
 
+- **An art library is being made beside R** (owner's choice, Dec 23): the ball, one player with a swing and a windup, 30 park shapes to pick from, one finished stadium (`docs/design/graphics/brief.md`, branch `claude/graphics`). Not in the game yet.
 - **Clubs change their own ballpark** (the owner's idea, Dec 23, to be designed for the Front Office): move the fences in or out or change a wall, as a building project that suits the club's players (deeper for a pitching club, shorter in right for left-handed power). It takes up part of the dropped "Built for the park", as one feature and not a core idea (Claude's reading).
 
 ## Dropped

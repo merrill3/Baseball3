@@ -8145,3 +8145,7 @@ Mean place and spread in inches and zone height, and heart / shadow / chase / wa
 - **It loosens an earlier owner's choice** ("mild variety", Session 25) toward more variety; how much is for the owner to see and pick.
 - **Claude's defaults:** its own step, 12c, after the players and before R2.5b, because fences move home runs and doubles; the shapes are drawn beforehand from MLB's range of distances, wall heights and unevenness, invented and not copies.
 - **Clubs rebuilding their fences to suit their players** is a franchise feature: logged for the Front Office talks, not in R.
+
+### 457d. A graphics session beside R (Dec 23, 2026)
+- **Owner's choice:** a separate graphics session now, in this order: the ball, one player (a swing and a windup), sketches of 30 new park shapes, one finished stadium; the toys are to be used. This loosens "finish R first" for art only; nothing goes into the game until R ends.
+- Brief: `docs/design/graphics/brief.md`; branch `claude/graphics`; it changes nothing outside that folder and keeps its own log, so it can't touch R's results. Opus medium (Claude's default, by the owner's rule for packets).
