@@ -1,0 +1,64 @@
+1 | size SP | 4.87 | [4.81, 5.01] | MLB 4.91 | in
+1 | size RP | 3.81 | [3.73, 3.93] | MLB 3.83 | in
+2 | SP with 2 | 0.1 | [-3.7, 4.3] | MLB 0.3 | in
+2 | SP with 3 | 5.4 | [1.4, 9.4] | MLB 5.4 | in
+2 | SP with 4 | 30.8 | [25.7, 33.7] | MLB 29.7 | in
+2 | SP with 5 | 38.5 | [33.3, 41.3] | MLB 37.3 | in
+2 | SP with 6 | 21.5 | [18.7, 26.7] | MLB 22.7 | in
+2 | SP with 7 | 3.8 | [0.0, 8.0] | MLB 4.0 | in
+2 | RP with 2 | 9.5 | [5.0, 13.0] | MLB 9.0 | in
+2 | RP with 3 | 28.8 | [24.9, 32.9] | MLB 28.9 | in
+2 | RP with 4 | 37.7 | [33.0, 41.0] | MLB 37.0 | in
+2 | RP with 5 | 19.3 | [16.1, 24.1] | MLB 20.1 | in
+2 | RP with 6 | 4.5 | [0.8, 8.8] | MLB 4.8 | in
+2 | RP with 7 | 0.3 | [-3.8, 4.2] | MLB 0.2 | in
+3 | SP FF | 95.2 | [89.4, 99.4] | MLB 94.4 | in
+3 | SP SI | 71.1 | [65.7, 75.7] | MLB 70.7 | in
+3 | SP FC | 47.8 | [42.7, 52.7] | MLB 47.7 | in
+3 | SP SL | 67.4 | [63.0, 73.0] | MLB 68.0 | in
+3 | SP ST | 43.0 | [37.7, 47.7] | MLB 42.7 | in
+3 | SP CU | 70.5 | [67.3, 77.3] | MLB 72.3 | in
+3 | SP CH | 75.4 | [71.4, 81.4] | MLB 76.4 | in
+3 | SP FS | 16.9 | [12.3, 22.3] | MLB 17.3 | in
+3 | RP FF | 88.0 | [81.6, 91.6] | MLB 86.6 | in
+3 | RP SI | 64.4 | [59.8, 69.8] | MLB 64.8 | in
+3 | RP FC | 32.7 | [28.5, 38.5] | MLB 33.5 | in
+3 | RP SL | 62.9 | [60.1, 70.1] | MLB 65.1 | in
+3 | RP ST | 38.8 | [34.0, 44.0] | MLB 39.0 | in
+3 | RP CU | 32.4 | [29.0, 39.0] | MLB 34.0 | in
+3 | RP CH | 48.0 | [44.9, 54.9] | MLB 49.9 | in
+3 | RP FS | 14.0 | [9.3, 19.3] | MLB 14.3 | in
+4 | SP CH+FS | 0.16 | [0.05, 0.25] | MLB 0.15 | in
+4 | SP SL+ST | 0.70 | [0.61, 0.81] | MLB 0.71 | in
+4 | SP FC+SL | 0.70 | [0.61, 0.81] | MLB 0.71 | in
+4 | SP SI+ST | 1.14 | [1.06, 1.26] | MLB 1.16 | in
+4 | SP FC+ST | 1.28 | [1.15, 1.42] | MLB 1.29 | in
+4 | RP CH+FS | 0.09 | [-0.01, 0.19] | MLB 0.09 | in
+4 | RP SL+ST | 0.53 | [0.43, 0.63] | MLB 0.53 | in
+4 | RP FC+SL | 0.57 | [0.47, 0.67] | MLB 0.57 | in
+4 | RP SI+ST | 1.22 | [1.12, 1.32] | MLB 1.22 | in
+4 | RP FC+ST | 1.38 | [1.23, 1.52] | MLB 1.38 | in
+5 | SI on arm | -1.03 | [-1.50, -0.50] | MLB -1.00 | in
+5 | SI on ride | -0.76 | [-1.16, -0.39] | MLB -0.77 | in
+5 | ST on arm | -0.56 | [-0.80, -0.27] | MLB -0.53 | in
+read | SP n 7192, in the arsenal 4.92; expected shares 39.9 24.0 17.0 11.4 5.6 1.8; Mastery by rank 48.7 46.6 44.0 42.0 40.7; Overall 49.9, Arsenal 48.0
+read |   3 pitches: 54.9 28.7 16.3
+read |   4 pitches: 45.0 26.2 17.8 11.1
+read |   5 pitches: 38.6 23.8 17.2 12.4 8.0
+read |   6 pitches: 34.1 21.5 16.3 12.5 9.4 6.2
+read | RP n 10808, in the arsenal 3.83; expected shares 47.8 26.8 15.7 7.2 2.1 0.3; Mastery by rank 52.4 49.6 47.1 45.8 44.5; Overall 51.4, Arsenal 51.8
+read |   3 pitches: 54.0 29.2 16.8
+read |   4 pitches: 44.5 26.4 18.0 11.1
+read |   5 pitches: 38.5 23.7 17.3 12.5 8.0
+read |   6 pitches: 34.0 21.3 16.3 12.6 9.5 6.3
+read | other pairs SP FF+SI 0.98 (MLB 0.98), SI+FC 0.99 (MLB 1.09), SI+SL 0.95 (MLB 0.93), ST+CU 0.95 (MLB 0.84), SI+CH 0.99 (MLB 1.01), SL+CU 1.00 (MLB 0.99), FF+FC 1.00 (MLB 0.98)
+read | other pairs RP FF+SI 0.92 (MLB 0.94), SI+FC 0.99 (MLB 1.06), SI+SL 0.92 (MLB 0.96), ST+CU 0.92 (MLB 0.9), SI+CH 0.95 (MLB 1.08), SL+CU 1.01 (MLB 0.88), FF+FC 1.00 (MLB 0.92)
+read | slopes SI: speed, arm, spin, ride -0.02 -1.03 -0.05 -0.76
+read | slopes SL: speed, arm, spin, ride 0.32 0.43 -0.01 0.04
+read | slopes ST: speed, arm, spin, ride -0.05 -0.56 0.24 -0.14
+read | slopes FS: speed, arm, spin, ride 0.17 0.29 -0.31 0.24
+read | SP right-handed own: FF 95 (95) SI 73 (73) FC 48 (49) SL 67 (70) ST 46 (46) CU 70 (74) CH 68 (70) FS 21 (21)
+read | RP right-handed own: FF 90 (88) SI 61 (61) FC 34 (35) SL 64 (67) ST 39 (39) CU 32 (31) CH 45 (48) FS 17 (17)
+read | SP left-handed own: FF 96 (92) SI 67 (60) FC 48 (40) SL 70 (64) ST 36 (33) CU 71 (69) CH 93 (90) FS 8 (4)
+read | RP left-handed own: FF 83 (82) SI 72 (74) FC 29 (27) SL 60 (62) ST 39 (40) CU 35 (34) CH 55 (55) FS 7 (6)
+gates 1 to 5: 43 numbers, all in

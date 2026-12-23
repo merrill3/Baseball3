@@ -1,0 +1,30 @@
+rpw as played: whiffs a 100 swings, relievers 1.52 starters 0.04 ; scaled by 0.99
+  K % SP 21.92 head 21.98 build 21.92 rpw ; size 4.87 4.88
+  K % RP 23.23 head 22.99 build 24.49 rpw ; size 3.82 3.81
+  as played, six seasons, missed: g whiff SI 14.14 [12.94, 13.99]; g whiff FC 23.80 [22.06, 23.51]; g RP whiff FF 24.50 [21.94, 24.42]; g RP whiff CU 35.36 [29.04, 34.92]; g K% spread 5.68 [4.74, 5.49]
+  a judge of 12: passes 0.3 %; weakest lines g RP whiff CH 7, g whiff FC 11, g whiff FF 37, g whiff SI 38, g RP whiff FF 43, g K% spread 60, g SL whiff 72
+  a judge of 24: passes 0.1 %; weakest lines g RP whiff CH 4, g whiff FC 7, g whiff FF 34, g whiff SI 36, g RP whiff FF 42, g K% spread 64, g SL whiff 76
+bal as played: whiffs a 100 swings, relievers 1.46 starters -1.03 ; scaled by 1.03
+  K % SP 21.92 head 21.98 build 21.06 bal ; size 4.87 4.88
+  K % RP 23.23 head 22.99 build 24.44 bal ; size 3.82 3.82
+  as played, six seasons, missed: g RP whiff CU 35.75 [29.04, 34.92]; g K% spread 5.80 [4.74, 5.49]
+  a judge of 12: passes 0.8 %; weakest lines g RP whiff CH 13, g K% spread 15, g RP whiff CU 28, g RP whiff FF 57, g use RP SL 98, g RP whiff ST 98, g whiff CU 99
+  a judge of 24: passes 0.4 %; weakest lines g RP whiff CH 8, g K% spread 11, g RP whiff CU 25, g RP whiff FF 60, g use RP SL 99, g RP whiff ST 99, g whiff CU 100
+more as played: whiffs a 100 swings, relievers 0.45 starters 0.06 ; scaled by 1.00
+  K % SP 21.92 head 21.98 build 21.95 more ; size 4.87 5.79
+  K % RP 23.23 head 22.99 build 23.37 more ; size 3.82 4.79
+  as played, six seasons, missed: 6 SP #1 34.90 [36.40, 41.40]; 6 SP #2 21.99 [22.80, 27.80]; 6 RP #1 38.16 [43.50, 48.50]; 6 RP #2 25.33 [26.90, 31.90]; 6 RP #3 17.84 [12.60, 17.60]; g use SP FF 27.79 [28.07, 36.07]; g use SP SI 16.28 [13.94, 15.94]; g use SP ST 8.59 [5.77, 7.77]; g use RP SL 12.98 [14.93, 18.29]; g use RP ST 11.65 [7.39, 11.13]; g use RP CU 8.01 [5.04, 7.10]
+  a judge of 12: passes 0.0 %; weakest lines 6 SP #2 0, 6 RP #1 0, 6 RP #2 0, g use SP ST 0, g use RP SL 0, g use RP CU 0, 6 SP #1 0
+  a judge of 24: passes 0.0 %; weakest lines 6 SP #1 0, 6 SP #2 0, 6 RP #1 0, 6 RP #2 0, g use SP ST 0, g use RP SL 0, g use RP CU 0
+rpw as played: whiffs a 100 swings, relievers 1.52 starters 0.04 ; scaled by 0.66
+  K % SP 21.92 head 21.98 build 21.92 rpw ; size 4.87 4.88
+  K % RP 23.23 head 22.99 build 24.49 rpw ; size 3.82 3.81
+  as played, six seasons, missed: g whiff SI 14.14 [12.94, 13.99]; g whiff FC 23.80 [22.06, 23.51]; g RP whiff FF 24.50 [21.94, 24.42]; g RP whiff CU 35.36 [29.04, 34.92]; g K% spread 5.68 [4.74, 5.49]
+  a judge of 12: passes 17.9 %; weakest lines g whiff FC 41, g RP whiff CH 58, g whiff FF 74, g whiff SI 88, g K% spread 90, g use RP SL 95, g SL whiff 96
+  a judge of 24: passes 18.8 %; weakest lines g whiff FC 37, g RP whiff CH 60, g whiff FF 80, g whiff SI 93, g K% spread 95, g use RP SL 97, g SL whiff 98
+bal as played: whiffs a 100 swings, relievers 1.46 starters -1.03 ; scaled by 0.69
+  K % SP 21.92 head 21.98 build 21.06 bal ; size 4.87 4.88
+  K % RP 23.23 head 22.99 build 24.44 bal ; size 3.82 3.82
+  as played, six seasons, missed: g RP whiff CU 35.75 [29.04, 34.92]; g K% spread 5.80 [4.74, 5.49]
+  a judge of 12: passes 34.4 %; weakest lines g K% spread 63, g RP whiff CH 65, g RP whiff CU 86, g use RP SL 98, g whiff FC 99, g use RP SI 99, g whiff CU 100
+  a judge of 24: passes 41.9 %; weakest lines g RP whiff CH 67, g K% spread 68, g RP whiff CU 91, g use RP SL 99, g whiff FC 100, g use RP SI 100, g whiff FS 100

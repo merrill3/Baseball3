@@ -1,0 +1,6 @@
+const S=process.argv[2];const load=d=>require(d+'/tools/lib/load.js').loadCore();const H=load(S+'/head'),B=load(S+'/ub');const m=v=>v.reduce((x,y)=>x+y,0)/v.length;const L=H.league.create(104);
+const P=L.teams.flatMap(t=>[...t.org.starters,...t.org.relievers]);const h=P.map(p=>H.overall.of(p));const C=B.tune.CPU.pitch,use0=H.tune.CPU.pitch.use;
+const say=(n)=>{const d=P.map((p,i)=>B.overall.of(p)-h[i]);console.log(n.padEnd(34),'abs mean',m(d.map(Math.abs)).toFixed(2),'3 or more',(100*m(d.map(x=>Math.abs(x)>=3?1:0))).toFixed(0)+' %','max',Math.max(...d.map(Math.abs)));};
+say('all');const lk=C.liking,rl=C.relief,us=C.use;C.liking=[0,1];say('without liking');C.relief={};say('without liking, relief');C.use=use0;say('head use (should be 0)');C.liking=lk;say('liking only');
+C.relief=rl;C.use=us;let w=null;P.forEach((p,i)=>{const d=B.overall.of(p)-h[i];if(!w||Math.abs(d)>Math.abs(w.d))w={d,p,h:h[i]};});console.log('largest',w.h,'->',w.h+w.d,w.p.role,JSON.stringify(w.p.arsenal),JSON.stringify(H.overall.weights(w.p)),JSON.stringify(B.overall.weights(w.p)));
+const tops=(X)=>{const k={};for(const t of L.teams){const r=t.org.relievers.slice().sort((a,b)=>X.overall.of(b)-X.overall.of(a));k[t.id]=r[0].id;}return k;};const a=tops(H),b=tops(B);console.log('teams whose best reliever by Overall changes',Object.keys(a).filter(k=>a[k]!==b[k]).length,'of 30');
