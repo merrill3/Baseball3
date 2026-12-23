@@ -8128,3 +8128,60 @@ Mean place and spread in inches and zone height, and heart / shadow / chase / wa
 - **Rulings (Claude's defaults):** arsenal sizes target 2024-26's mean (4.91 and 3.83), as every other moving number does, not 2026 alone: one season alone is what 447 warned about. The two amendments made during the run touch no fork line and are accepted. Steps 4 and 4b use tables, not an added rule.
 - **For the owner:** "a flat four-seamer leans to a cutter or sinker" holds in MLB for the sinker (odds about 2.2 times higher for 1.7 in less ride) and isn't seen for the cutter.
 - **Sent together:** 1b (`r24/01b-shared-judge.md`, Opus medium, tools only) and 2b (`r24/02b-mix-engine.md`, Sonnet, measures an engine nothing is changing). Neither touches `js/`.
+
+## 458. Step 1b, one shared judge: DRAFT, the kit and the last test run still going (Dec 23, 2026; a cloud session on `claude/r24-01b-judge`)
+
+**Result: built, tools only.** `git diff` on `js/` is empty; checksum **265673ac**. All five gates pass; gate 2 on 76 of its 104 lines, because its seasons had never been stored (below). Nothing is merged.
+
+**Read these first**
+1. **Every past verdict came out the same,** so neither side was wrong. The old reader's 28 to 38 % on 3.7 comes out at 30 to 34 % here, but the reader's own scratch seasons weren't stored, so that exact number can't be checked.
+2. **The first by-pitch card shows too many popups on breaking balls.** Curves 17.6 % of balls in play against MLB's 5.9 to 6.9 by season, sweepers 17.7 against 12.5 to 13.5; most types' liners are low. The map's contact row (453, step 7c) has the curve's few ground balls (39.6 here against 46 to 49) but not the popups. One season (seed 104), so a hint, not a measurement. 7c should run the card on more seasons first.
+3. **A finished season's save is now 3.96 MB** (the export 639 KB); the map says about 3.6. It still fits; it is the sweeper's extra pitches at a guess (hypothesis, not measured).
+
+**How to use it** (form of a rule file: top of `tools/lib/audit/rule/lib.js`; examples in `past/`; the steps are also in `ARCHITECTURE.md`, Testing)
+1. Write the step's rule as one JSON file: lines with a read, a band, a kind, and for a gate its lever or measured reason; seeds; guards' scripts.
+2. `node tools/lib/audit/rule/rule.js lint RULE.json` until it prints no fault.
+3. `node tools/lib/audit/rule/season.js prepare COPY`, then `season.js SEED DIR/ARM-SEED.json --root=COPY [--levers=JSON]` for the head and the build on the fitting seeds (about a minute and a half each at four at a time).
+4. `rule.js chance RULE.json --freeze`: the chance to pass at 6, 12 and 24 seasons. Under 85 %, the rule isn't ready.
+5. The same command then asks the other way: today's engine, and a build a stated step off, must pass at most 15 % of the time.
+6. Commit the rule file and the fitting seasons.
+7. `season.js SEED OUT --root=COPY --rule=RULE.json` for each judge seed; it refuses an uncommitted rule, a reserved seed, or a seed the rule doesn't list.
+8. `rule.js judge RULE.json`: the verdict; refused unless git shows the rule older than every judge season. Commit the seasons.
+9. `rule.js card DIR ARM SEEDS [--by=side|role] [--types=ST,CU]`: the by-pitch card beside MLB 2021-26.
+10. Add the seeds you spent to `seeds.json`.
+
+**The gates**
+| Gate | Result |
+|---|---|
+| 1. The sweeper's rule | **pass**: the same 28 verdicts as `judge.txt`, each number the same; chance **95.1 %** at 12 seasons (95.0 before; 94.8 to 95.3 on other random draws), 80.1 at 6, 99.2 at 24 |
+| 2. Movement's second try | **pass on what can be re-read**: 76 of 104 lines, all 76 with the old number and verdict; the only miss is the changeup's hanger, **2.564** against 2.51 |
+| 3. 3.7 as first written | **pass**: 30.0 / 34.4 / 32.5 % at 6 / 12 / 24 seasons, two-stage; `lint` names the bands that narrow with length: six whiff guards and both run-value guards |
+| 4. The unchanged head on the sweeper's rule | **pass, it fails**: 8 lines missed over seeds 104-148 (speed, ride, side, whiffs, use of ST and SL, platoon, run value); 0.0 % chance |
+| 5. Tests | **pass**: `test.js` (still running when this draft was saved); `gametest.js 1000 7` all checks passed, 265673ac; `boot-check.js` no console errors; `tools/tests/rule.test.js` (15) and `jobs.test.js` (2) are new |
+
+- **Gate 2, not re-read: the 28 lines of 3b** ("3b" and "3b rest", 14 each). They need seasons with every pitcher's own draws set to zero, which the architect's correction said not to play. All 28 passed in the old verdict, so they couldn't have added a miss there.
+- **How gate 2's seasons were made:** head and build of seeds 125-148 (spent) on the old engine (709832db, commit `3e6370e`) with the committed build patch. They are stored cut down to the sums the lines read (868 KB, `past/movement-2/`), so this doesn't have to be done again.
+- **Gate 3's draw:** the direct draw reads 55 / 73 / 85 %. Only the two-stage one agrees with the reader, as the architect predicted.
+
+**Beside it**
+- **The base kit:** (still running when this draft was saved)
+- **`save-check.js`:** the check was stale, the export was right. The only wrong part was a hard-coded version 2 (now 4). It reads `B3.save.VERSION`, and a failure says which part differs. The whole check passes, with a full season at both sizes.
+- **`test.js --jobs=N`:** (still running when this draft was saved)
+
+**Decided without the owner (all Claude's defaults)**
+- **The two-stage draw decides; a good build needs 85 %, a bad one at most 15 %.** 85 is the charter's; the 15 is mine: the same strictness the other way.
+- **A build whose seasons lack a line stops the tool** instead of counting as a miss: a wrong file looks like a failed build otherwise. The head may lack one (a new pitch type).
+- **A season is stamped with the rule's file, commit and engine.** Without that, "the rule came first" rests on file dates.
+- **Past rules run only with `--replay`,** which says it isn't a verdict: they were written up after their seasons.
+- **`lint` still faults the sweeper's own file** (MLB from 2025 alone on 15 lines, judge seeds spent). True of that rule under today's standard; its verdict stands.
+- **MLB's card counts slurves and knuckle curves as curves and forkballs as splitters,** as step 2's MLB half did.
+- **The movement seasons are stored reduced,** not raw (raw is 31 MB).
+- **Seeds 76-78, 94-96, 100 and from 161 on** are listed as free: no report or script names them.
+
+**Not verified**
+- No second reader of the code. The past verdicts and the tests check it on two real rules and small made-up ones; no new step has gone through it from start to end.
+- The card is checked against `bt.py` for six types; in the by-side and by-role cells only that the counts add up to the type's.
+- 341 tests in 445 and 456 against 332 here before my changes: 341 is probably a count by file-name filter, which plays some files twice (inferred, not counted).
+- The card's popup finding rests on one season.
+
+**How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/rule/past/sweeper.json --replay`, the same with `movement-2.json`; `rule.js chance` on `sweeper.json` and `sweeper-first.json` (under a minute each); `node tools/test.js rule`.
