@@ -127,6 +127,15 @@ if (require.main === module) {
     const v = Object.values(JSON.parse(fs.readFileSync(f, 'utf8')).parks);
     if (v.length === 30) cols['ours new'] = spread(ours(v));
   }
+  // Never a copy: how close each new park comes to the nearest real one, or its mirror (average gap, ft, every 3 degrees).
+  if (fs.existsSync(f)) {
+    const R = mlb().rays, P = JSON.parse(fs.readFileSync(f, 'utf8')).parks;
+    for (const id in P) {
+      let best = 1e9;
+      for (const r of R) for (const s of [1, -1]) { let t = 0, n = 0; for (let a = -42; a <= 42; a += 3) { t += Math.abs(r(s * a) - lerp(P[id].fence, a)); n++; } best = Math.min(best, t / n); }
+      console.log(id.padEnd(5) + 'nearest real park: ' + best.toFixed(1) + ' ft away on average');
+    }
+  }
   const names = Object.keys(cols);
   console.log(''.padEnd(52) + names.map((n) => n.padEnd(24)).join('') + '\n(distances: least, average, most, spread as SD; ft)');
   for (const k of Object.keys(cols.MLB)) console.log(k.padEnd(52) + names.map((n) => [].concat(cols[n][k]).join(' / ').padEnd(24)).join(''));
