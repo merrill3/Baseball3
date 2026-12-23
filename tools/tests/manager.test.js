@@ -172,7 +172,9 @@ module.exports = function (t) {
     assert.ok(picks(chGood, 0, 2, 20000).types.CH > 1.25 * picks(chGood, 0, 0, 20000).types.CH, 'the put-away pitch with two strikes');
     const behind = picks(setup(), 3, 1), even = picks(setup(), 1, 1);
     const fb = (x) => (x.types.FF || 0) + (x.types.SI || 0) + (x.types.FC || 0); // Session 12: the test starter has a sinker too
-    assert.ok(fb(behind) > fb(even) + 0.1, 'fastballs when behind ' + fb(even) + ' -> ' + fb(behind));
+    // R2.4 step 3: the same demand as odds (was + 0.10 on a share of 0.60; the test starter throws 0.80 fastballs now). The engine's pull is x 1.8.
+    const odds = (x) => x / (1 - x);
+    assert.ok(odds(fb(behind)) > 1.55 * odds(fb(even)), 'fastballs when behind ' + fb(even) + ' -> ' + fb(behind));
     assert.ok(behind.zone > even.zone + 0.1 && picks(setup(), 0, 2).zone < even.zone - 0.1, 'the count moves the zone rate');
   });
 

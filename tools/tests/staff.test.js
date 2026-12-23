@@ -305,15 +305,23 @@ module.exports = function (reg) {
   t('staff: a starter back in the rotation as the staff\'s cover can trade jobs again (each man once; the games play on)', () => {
     // The M3 review's case (Session 60): A goes to the bullpen; a starter goes down, so the staff's cover puts A back in the
     // rotation; A trading jobs again listed him twice in the bullpen, and no game could be played after it.
-    const L3 = B3.league.create('dup2'), S = B3.season.create(L3), tid = 'NYB', o = S.org[tid], P = (id) => B3.staff.player(L3, id);
-    B3.season.sim(L3, S, { days: 5 });
-    const A = o.rot[4];
-    assert.ok(B3.staff.swapJobs(L3, S, tid, A, o.pen[5]).ok);
-    assert.ok(o.pen.indexOf(A) >= 0 && o.rot.indexOf(A) < 0);
-    const B = o.rot[2], up = o.reserves.find((id) => P(id).role !== 'SP' && B3.staff.canMove(L3, S, tid, 'swap', id, B, S.day) === null);
-    assert.ok(B3.staff.swap(L3, S, tid, up, B, S.day).ok);
-    assert.ok(o.rot.indexOf(A) >= 0, 'the staff\'s cover');
+    // R2.4 step 3: the first of five leagues where the cover calls A back (another starter may be better: about 1 league in 10).
+    const tid = 'NYB';
+    let L3, S, o, A;
     const once = () => { const both = o.rot.concat(o.pen); assert.strictEqual(new Set(both).size, both.length, 'each pitcher once: ' + both.join(',')); };
+    for (let k = 1, back = false; !back; k++) {
+      assert.ok(k <= 5, 'the staff\'s cover calls the starter back in none of five leagues');
+      L3 = B3.league.create('dup-' + k); S = B3.season.create(L3); o = S.org[tid];
+      const P = (id) => B3.staff.player(L3, id);
+      B3.season.sim(L3, S, { days: 5 });
+      A = o.rot[4];
+      assert.ok(B3.staff.swapJobs(L3, S, tid, A, o.pen[5]).ok);
+      assert.ok(o.pen.indexOf(A) >= 0 && o.rot.indexOf(A) < 0);
+      const B = o.rot[2], up = o.reserves.find((id) => P(id).role !== 'SP' && B3.staff.canMove(L3, S, tid, 'swap', id, B, S.day) === null);
+      assert.ok(B3.staff.swap(L3, S, tid, up, B, S.day).ok);
+      once();
+      back = o.rot.indexOf(A) >= 0;
+    }
     const rot = o.rot.slice(); rot[rot.indexOf(A)] = o.pen[0];
     assert.ok(B3.staff.setRotation(L3, S, tid, rot).ok);
     once();

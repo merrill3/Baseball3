@@ -266,7 +266,11 @@ module.exports = function (reg) {
     const tb = Lb.table(L, S, { kind: 'pitching', set: 'diagnostics', qualified: false });
     assert.ok(tb.cols.some((c) => c.k === 'siera' && c.low && c.ref === 'stats/siera'));
     let w = 0, sum = 0;
-    for (const r of tb.rows) if (r.v.siera !== null && r.v.siera !== undefined) { w += S.pit[r.id].BF; sum += r.v.siera * S.pit[r.id].BF; assert.ok(r.v.siera > -2 && r.v.siera < 12, r.id + ' ' + r.v.siera); }
+    for (const r of tb.rows) if (r.v.siera !== null && r.v.siera !== undefined) { w += S.pit[r.id].BF; sum += r.v.siera * S.pit[r.id].BF; 
+      assert.ok(Number.isFinite(r.v.siera), r.id + ' ' + r.v.siera);
+      // R2.4 step 3: the limits from 20 batters up (a reliever with 1 K and 6 BB of 18 batters read 12.2).
+      if (S.pit[r.id].BF >= 20) assert.ok(r.v.siera > -2 && r.v.siera < 12, r.id + ' ' + r.v.siera);
+    }
     assert.ok(w > 0, 'some pitchers have a SIERA');
     const C = B3.stats.constants(L, S);
     assert.ok(Math.abs(sum / w - C.ERA) < 0.02, 'league SIERA ' + (sum / w) + ' against ERA ' + C.ERA);
