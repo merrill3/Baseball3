@@ -1,0 +1,7 @@
+season 2027 (seed 58): 2431 games, 715749 pitches, 80.9 s
+season 2028 (seed 59): 2432 games, 711481 pitches, 83.4 s
+pass 1: 2236 player-seasons
+pass 2: 1427230 pitches -> /tmp/batladder-icTfYx/tables/players.json.gz
+batladder: 7086 pitches unmatched, 73 without a run value
+season 2027 (seed 58): 2431 games, 716632 pitches, 91.3 s
+season 2028 (seed 59): 2430 games, 714136 pitches, 87.8 s
