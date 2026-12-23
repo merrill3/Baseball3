@@ -7869,3 +7869,20 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **Written into `r24/map.md`** section 2, rules 7 (how the seasons are chosen; the test is Claude's default) and 7b (what is still asked).
 - **It settles the open question on pitch aiming (449):** if step 2 finds the aim off MLB's, step 4b goes into R. Claude's reading of the rule, told to the owner.
 - **Added the same day (owner):** "flag the rule that any big decisions that mlb data can't answer come to me for discussion between us." Flagged in `r24/map.md` 7b and in `CLAUDE.md`.
+
+## 453. Why pitch types are built, and what is measured by type besides whiffs (Dec 23, 2026; the architect, session 3)
+- **The owner asked** why pitches must be built if a pitch is its spin and grip, and why whiffs are the only measure.
+- **On types:** the ball's flight comes from speed, spin and break, but the hitter's response still has numbers per type (`TYPE`: `reach`, `bite`, `chase`, `surprise`, `lift`), fitted so each type's results land on MLB's. That is why a new type needs fitting, and why an adjusted pitch may jump when its label changes. Now a loose end for step 9.
+- **On measures** (*measured*, `r24arch/bytype/`, MLB 2024 / 2025 / 2026 against the head's six seasons, `r24b/out/seasons.txt`; hard-hit is 95+ mph):
+
+| | Exit speed, MLB | Head | Ground balls %, MLB | Head |
+|---|---|---|---|---|
+| Four-seamer | 90.6 / 91.2 / 90.1 | 85.9 | 34.6 / 33.9 / 34.1 | 37.1 |
+| Sinker | 89.1 / 89.4 / 88.7 | 86.6 | 57.0 / 57.2 / 55.7 | 59.5 |
+| Cutter | 87.9 / 88.1 / 87.3 | 87.4 | 41.0 / 40.5 / 39.2 | 40.3 |
+| Curve | 87.3 / 87.8 / 87.4 | 88.5 | 46.4 / 48.8 / 48.0 | 40.2 |
+| Changeup | 85.9 / 86.3 / 85.7 | 88.1 | 51.1 / 50.1 / 50.7 | 48.7 |
+| Splitter | 86.7 / 87.0 / 86.1 | 88.3 | 55.4 / 54.4 / 52.4 | 54.7 |
+
+- **Whiffs fit, contact by type doesn't.** I had told the owner "tuning, not building" from the whiff table alone. The exit-speed order is goal A's closed limit (407); the curve's ground balls were not on any list.
+- **So:** a by-pitch card in every ship step (`r24/map.md` 9b), both misses in the loose ends, and a talk with the owner before R2.5b.

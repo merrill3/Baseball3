@@ -44,6 +44,7 @@
 7b. **When a question comes up, the answer is to match MLB** (owner's rule, Dec 23: "my response for most of these questions will just be to match mlb"). Claude decides it so and reports it. 🚩 **Big decisions MLB's data can't answer go to the owner, to be discussed together** (owner's rule, Dec 23): how something should look, feel or play, or which of two good things to give up. Claude brings the options and a pick, and doesn't build on it until they've talked. Small ones stay Claude's (labelled). **Also still asked:** merging to `main`; a try beyond the rules; dropping or changing an owner's choice.
 8. **Step numbers never change.** A new step takes a letter (7b), so older notes stay right.
 9. **Every ship step also guards** the season's time (90 s), the save's size (about 3.6 MB) and old saves. It matters most in 1, 3, 7b and 8, which add saved data.
+9b. **The by-pitch card** (the owner's question, Dec 23: "why are we using whiffs as our only realism measure"): every ship step prints, for all eight types beside MLB's seasons: whiffs, chase, ground balls / liners / fly balls / popups, exit speed, hard-hit %, batting average against, wOBA against and run value. Read and reported; what a step gates is its own business. 7c and R2.5m judge the whole card.
 10. **After 7, steps 4's and 6's rows are read again** (movement changes both); after 12, 3's and 4's.
 
 ## 2b. Ready to send? (every ship step, from step 3 on; the owner's worry, Dec 23: "needlessly wasting packets because of bad planning")
@@ -86,6 +87,8 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | **The pitch-location pass** (never scheduled): where each type is aimed, the tunnel, and **Game Calling, which does nothing until then** (owner's choice, Dec 19) | 351, 361 | 2 reads the aim; if it is off MLB's, a step 4b in R (by the owner's match-MLB rule, Dec 23) |
 | Each pitch priced by its real shape in the Overall, efficiency included | `phase1-plan.md` 71 | R2.5c |
 | Knuckle curve, slurve and forkball as variants; the two-seamer's name (owner's choices, Dec 12 and 13) | `phase1-plan.md` 71 | after R's merge |
+| **A pitch adjusted into another type** (a slider turned into a sweeper): each type has its own hitter-response numbers in `TYPE`, so the result could jump when the label changes. Decide how the label is set from speed and movement, and that the response moves smoothly between types | 453 | 9 |
+| **Contact by pitch type:** four-seamers leave the bat at 85.9 mph (MLB 90.1 to 91.2; hard-hit 29 % against 44 to 47), curves and changeups about 1 to 2 mph too fast; curves' ground balls 40 % (MLB 46 to 49) | 453, goal A's closed limit | 7c reads it; before R2.5b, talked over with the owner |
 | The Overall, `PIT.soft`, liners and doubles | 407, 409 | R2.5 |
 | Rows fitted on 2025 alone | 447 | R2.5m |
 | One shared judge script (T1) | routine | 1b |
