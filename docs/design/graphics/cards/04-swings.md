@@ -33,9 +33,9 @@
 8. **Habits between pitches:** two or three small ones from the id (a tap of the plate, a glove tug, a slow bat circle), always in the same order.
 9. **A stance that changes:** the coach's adjustment shows on the body (hands lower, feet closer), and age slowly quiets the kick. It touches the game's design (`docs/gameplay/decisions.md`, "Adjusting"), so the owner decides it there; here the dials only have to allow it.
 
-**Not dials, the same for everyone:** planted feet, hips before chest, joint limits, the bat meeting the ball. Extremes that can't go together are held back by rule, not by luck (3 in 40 random hitters over-bend a wrist today).
+**Not dials, the same for everyone:** planted feet, hips before chest, joint limits, the bat meeting the ball. Extremes that can't go together are brought back inside the limits by card 2c's guard.
 
-**Do:** whole base motions (suggested: high leg kick, toe tap, no stride; short and flat, long and lifted; one hand or two at the finish), then the measured dials **through contact**, then small habits from the id. Each base rests on a photo series, video or measured data, named in the log; 3, 6, 7 and 8 have no source yet. Test: 200 random hitters across the full ranges, all clean in `audit.py`.
+**Do:** whole base motions (suggested: high leg kick, toe tap, no stride; short and flat, long and lifted; one hand or two at the finish), then the measured dials **through contact**, then small habits from the id. Each base rests on a photo series, video or measured data, named in the log; 3, 6, 7 and 8 have no source yet. Test: `tools/extremes.py` with every new dial added, no broken batter.
 **Looks:** 1, six batters as stick figures side by side, moving. 2, three of them with a body. 3, one clip each for the ones the owner keeps.
 **Done when:** the owner can tell the six apart with no face, uniform or number; the bat meets the ball within an inch for all; `audit.py` is clean for all six; the hands and elbows, not only the legs, clearly differ at -100 ms and at contact. Measure with `distinct.py`, run from `docs/design/graphics/`: `python ../../../tools/lib/audit/r24arch/gfx/distinct.py`.
 **Not here:** different pitch locations (piece 6).

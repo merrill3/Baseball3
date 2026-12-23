@@ -1,0 +1,44 @@
+# Do extreme dials together make a body do what no body can? Run from docs/design/graphics/player/: python ../tools/extremes.py   (about a minute on 4 processes; numpy, scipy)
+# Every dial at each end, every pair of ends, 100 batters with all dials at random ends and 100 random hitters from from_engine, through audit.py's limits.
+# 'Broken' is well past a limit (10 degrees or 1 inch) and worse than the plain batter; or a limb more than 1 inch short of its hand or foot.
+# R holds each dial's ends: change it when a dial's range changes. The last table is what random hitters come out as, to set beside MLB's.
+import os,sys,itertools,random,collections,time; sys.path.insert(0,os.getcwd()); sys.argv=['x','__none__']
+import numpy as np, math
+src=open('audit.py').read(); i=src.index("    X={k:np.array"); src=src[:i].replace(",.01); W={}",",.03); W={}")+"    W['_reach']=(max(max(J['miss']) for J in Js),0,0); return W\n"
+assert ".02); W={}" in src
+exec(src); WHO.clear()
+R=dict(crouch=(-1.2,6),wide=(-5,4),open=(0,10),hands=(-1,5),bat=(-20,13),wrap=(-4,11),kick=(0,8),onehand=(0,1),back=(2,8.5),gather=(.9,2.3),sep=(.55,1),stride=(-4,1),sink=(0,3),attack=(3.6,16.8),batspeed=(65,78))
+def job(a):
+    n,st=a; WHO[n]=dict(swing=st); return n,st,audit(n)
+def out(st):
+    f=lambda t:M.swing(t,**st); sw=lambda t:(lambda j:j['bat'][0]+j['bat'][1]*28)(f(t)); v=(sw(.001)-sw(-.001))/.002; P=np.array([sw(t) for t in np.arange(-.04,.0001,.005)]); n=np.linalg.svd(P-P.mean(0))[2][2]; s=f(-1.05); d=(s['ankF']-s['ankB'])[:2]
+    X=np.array([(lambda j:j['bat'][0]+j['bat'][1]*33.5)(f(t)) for t in np.arange(-.15,.0005,.003)])
+    return [np.linalg.norm(v)/17.6,math.degrees(math.atan2(v[2],math.hypot(v[0],v[1]))),math.degrees(math.atan2(-v[0],v[1])),math.degrees(math.acos(min(1,abs(n[2])))),np.linalg.norm(np.diff(X,axis=0),axis=1).sum()/12,np.linalg.norm(d),-math.degrees(math.atan2(d[0],d[1])),sw(0)[1]-f(-.45)['pc'][1],s['handF'][2],math.degrees(math.asin(s['bat'][1][2]))]
+if __name__=='__main__':
+    from concurrent.futures import ProcessPoolExecutor
+    t0=time.time(); rr=random.Random(4); J=[('plain',{})]
+    for k,v in R.items(): J+=[('1 %s=%s'%(k,x),{k:x}) for x in v]
+    for a,b in itertools.combinations(R,2): J+=[('2 %s=%s %s=%s'%(a,x,b,y),{a:x,b:y}) for x in R[a] for y in R[b]]
+    J+=[('c%d'%i,{k:rr.choice(v) for k,v in R.items()}) for i in range(100)]
+    g={}; exec(open('players.py').read(),dict(WHO=(g0:={}),__builtins__=__builtins__),g); fe=g['from_engine']
+    H=[('h%d'%i,fe(dict(id=i,batSpeed=rr.gauss(71.7,2.7),swingPath=rr.gauss(0,1)))['swing']) for i in range(100)]; J+=H
+    with ProcessPoolExecutor(4) as ex: A=list(ex.map(job,J,chunksize=8)); O=np.array(list(ex.map(out,[h[1] for h in H],chunksize=8)))
+    print(len(J),'bodies',round(time.time()-t0),'s')
+    P=A[0][2]; mg=lambda k:1. if any(w in k for w in('spine','head','cross','together','balance','reach')) else 10.
+    def bad(W):
+        r={}
+        for k,(v,l,t) in W.items():
+            if k=='_reach':
+                if v>1: r[k]=(v,0,t)
+                continue
+            hi=v>l; b=P[k][0] if k in P else l; ex=(v-max(b,l)) if hi else (min(b,l)-v)
+            if ex>mg(k): r[k]=(round(float(v),1),l,round(float(t),2))
+        return r
+    B={n:bad(W) for n,_,W in A}; S={n:s for n,s,_ in A}
+    print('plain over limit:',{k:round(float(v[0]),1) for k,v in P.items()})
+    for p,l in(('1','one dial at an end'),('2','two dials'),('c','all dials at ends'),('h','random hitters')):
+        N=[n for n in B if n[0]==p and n!='plain']; print(l,len(N),'broken',sum(bool(B[n]) for n in N)); c=collections.Counter(k for n in N for k in B[n]); w={k:max((B[n][k] for n in N if k in B[n]),key=lambda x:abs(x[0]-x[1])) for k in c}; [print('    %-34s %4d worst %s'%(k,v,w[k])) for k,v in c.most_common(9)]
+    one={n[2:] for n in B if n[0]=='1' and B[n]}; print('singles broken:',{n:B['1 '+n] for n in one})
+    pr=[n for n in B if n[0]=='2' and B[n] and not any(x in one for x in n[2:].split())]; print('pairs broken where each alone is fine:',len(pr)); [print('   ',n[2:],B[n]) for n in pr[:40]]
+    C=[n for n in B if n[0]=='c']; ks=list(S[C[0]]); print('all-ends: share broken by dial value'); [print('   ',k,{x:round(float(np.mean([bool(B[n]) for n in C if S[n][k]==x])),2) for x in sorted({S[n][k] for n in C})}) for k in ks]
+    print('random hitters, 1/10/50/90/99%'); [print('   %-22s'%n,np.percentile(O[:,i],[1,10,50,90,99]).round(1)) for i,n in enumerate(['bat speed','attack angle','direction, + pull','tilt','length from -150 ms','feet apart','stance, - is open','contact ahead (lift)','hands height','bat up in stance'])]

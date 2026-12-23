@@ -20,10 +20,30 @@
 | **Direction at contact, degrees to the pull side** | **6 to 8** | -9 / 2 / 13 | plain is nearer the pull end than most |
 | **Contact depth with that direction** | deep, yet pulled | deep hitters mostly go up the middle or the other way | **doesn't fit together: point 3 should cure it** |
 | **Contact point** | the same for all four | differs by 17 in | point 3 |
-| **Top hand lets go in the finish** | 45% of random hitters; the plain one keeps both on | 12 of 17 professionals (a 2019 ISBS study; small) | about 70%; ask the owner which the plain batter should do |
+| **Top hand lets go in the finish** | 45% of random hitters; the plain one keeps both on | 12 of 17 professionals (a 2019 ISBS study; small) | **70%** (the owner, Dec 23: "Yup, raise the one-handed finish to 70%") |
 The rest of the finish has no MLB numbers, only the owner's stills: hands' height, bat, lean and weight stay with them.
 
-**Do:** the three points in order; keep the bat speed, attack angle, the measured turn, and the hips-chest order and gap the owner approved. If meeting the ball further out front changes the study's joint angles at contact, say by how much. Then the finish's share of one hand.
+**Our range beside MLB's** (random hitters from `from_engine`, 1% to 99%, commit 0286790f; the owner asked, Dec 23):
+| | Ours | MLB | |
+|---|---|---|---|
+| Feet apart, in | 19 to 29 | 17 to 43 | half the range missing: point 1 |
+| Open, degrees | 1 to 23 | -5 (closed) to 50 | point 2 |
+| Contact ahead of the hips, in | 22 to 28 | 22 to 39 | the front half missing: point 3 |
+| **Direction, to the pull side** | **5 to 9** | -9 to 13 | almost no variety, and nobody goes the other way: let it follow contact depth, as MLB's does |
+| Tilt, degrees | 34 to 39 | 24 to 41 | no flat swings: card 4's dial |
+| Attack angle; bat speed; length | 4 to 18; 66 to 78; 7.4 to 8.1 | 2 to 18; 65 to 78; 6.3 to 8.2 | fine |
+
+**Can extreme dials together make a body do the impossible?** The owner asked; **yes, today** (`tools/extremes.py`, run from `player/`, about a minute):
+| Batters | Broken |
+|---|---|
+| One dial at an end | 2 of 30 (standing very tall; a flat bat) |
+| Two dials at their ends | 51 of 420 |
+| Every dial at an end | 155 of 250 |
+| Random hitters, as the game would make them | 13 of 250 |
+What breaks: a leg or arm too short to reach (up to 2.3 in), the back wrist (up to 119 degrees), the front knee folding (155), the bat into the back. Ranges are about to grow, so this gets worse unless fixed.
+**So, first of all, a guard: the body wins over the dials** (the architect's default). After the dials are added up, every pose is brought back inside the limits by the smallest change (hips lower until the legs reach, the foot lifts less, the bat turns toward what the wrist can hold), smoothly over time, as `finish.py` does for the finish. Don't shrink the ranges to hide it: that would take the variety away.
+
+**Do:** the guard, then the three points in order; keep the bat speed, attack angle, the measured turn, and the hips-chest order and gap the owner approved. If meeting the ball further out front changes the study's joint angles at contact, say by how much. Then the finish's share of one hand.
 **Looks:** 1, moving stick figures, today beside new, from the side, the pitcher and above, plus the ends of each dial. 2, one render. The owner says yes between them.
-**Done when:** the plain batter sits within 1 in or 2 degrees of MLB's middle on all three; 200 random hitters across the full ranges are clean in `audit.py`; the bat still meets the ball within an inch; the owner says yes.
+**Done when:** the plain batter sits within 1 in or 2 degrees of MLB's middle on all three; `tools/extremes.py`, with the new ranges put in, shows **no broken batter in any of its four groups**; the bat still meets the ball within an inch; the owner says yes.
 **Not here:** the other dials (card 4), pitch location (piece 6).
