@@ -141,7 +141,8 @@ def pitch(t,**st):
         A=J['sh'+s]; hand=c+l*sg*1.3; w=hand+unit(A-hand+sg*l*4-u*3)*PALM; el,_=ik(A,w,UARM,FARM,unit(-.8*u+sg*.75*l-.2*f)); u1,v1=unit(el-A),unit(w-el); u2,v2=arm(J,s,S[key](max(t,-.75))+(np.array([.3*sl*sw,0,0,0]) if s=='B' else 0)); U=unit(u1*(1-k)+u2*k); V=unit(v1*(1-k)+v2*k)
         J['elb'+s]=A+U*UARM; J['wr'+s]=J['elb'+s]+V*FARM; flick=0
         J['hand'+s]=J['wr'+s]+unit(V*(1-k)+k*(V+(.0 if s=='F' else 1)*(-.55*f*np.clip((t+.12)/.08,0,1)*np.clip(1-(t+.02)/.03,0,1)+.5*f*np.clip((t+.0)/.04,0,1)*np.clip(1-(t-.1)/.2,0,1)))+(1-k)*0*V)*PALM if k>.02 else hand
-    J['miss']+= [0,0]; neck=nape(J); J['head']=J['sc']+neck*NECK; J['look']=unit(np.array([0,700,-0.])-J['head']); J['neck']=neck
+    J['miss']+= [0,0]; neck=unit(u*.7+Z*.5+f*.1); J['head']=J['sc']+neck*9.;     # the pitcher keeps the earlier, upright neck (card 5 redoes it); nape() is a batter's
+    J['look']=unit(np.array([0,700,-0.])-J['head']); J['neck']=neck
     J['ball']=J['handB']+unit(J['handB']-J['wrB'])*2.2 if t<=0 else None; return J
 MOVES={'swing':(swing,SW),'pitch':(pitch,PI)}
 
