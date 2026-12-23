@@ -9030,3 +9030,19 @@ No old test changed. Four new ones in `manager.test.js`: the choice by side (a s
 **Decided here (Claude's defaults):** the four tests' forms and margins; the wording in DESIGN.md and ARCHITECTURE.md.
 **How to test:** open `index.html` and play an Exhibition game: a right-hander's changeups should go mostly to left-handed batters. `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04/rule.json` prints the verdict again.
 **Next:** the architect's review and the merge; then step 4b, strikes by count first.
+
+### 474a. The architect's review: accepted and merged into the work branch (Dec 23, 2026; the architect, session 3)
+- **The engine judged is the trial's:** `trial.patch` applied to its base gives the branch's `js/` exactly, but for one reworded comment in `pitchcard.js`. `rule.json` is as it was sent. The verdict re-run from the 48 stored seasons is the committed one, line for line.
+- **Replayed here on the merged code:** seasons 185 and 208 on both engines give the stored files exactly, but for the judge's stamp (a spent judge seed can't be stamped again). 353 tests pass, `gametest.js 1000 7` gives 0f63df97, `seasontest.js --seed=4` and `boot-check.js` pass. The other 44 judge seasons, worth, ladders and the time guard were not re-run here.
+- **Walks:** 8.51 beside MLB's 8.49 looks right for the wrong reason. The count table makes too many strikes at 3-0 and too few with two strikes; step 4b puts each count right, and walks will probably go back to about 8.8. The level is R2.5b's to set.
+
+## 475. Aim by pitch type isn't a new goal: 4b split, and only the strikes are built (Dec 23, 2026; the architect, session 3)
+- **What the map had wrong:** it listed step 4b, aim, at "0 of 2 tries". It is R2.3's **location by type**: four shipping runs (k4c, k4d, k4e, k4f: 301, 310, 315, 326), closed in 329, and used in 413's dry run as the example of door C. R2 says a goal can't be renamed or split to get new tries. Found while writing the brief, before anything was sent.
+- **The wall, *measured* then:** with MLB's place by type, its spreads and its links built in, zone % behind in the count stops at 51.7 to 54.3 (MLB 57.28). Most of the lost strikes were pitches aimed in the zone and scattered out of it: 71 % of the behind waste (358, 364).
+- **What is new since:** arsenals and pitch choice are now MLB's (470, 474); 454's table shows how much each type's place moves by count; 459 measured today's misses (2.5 in of place, 2.8 in of height). *Hypothesis:* choosing which side and height to aim at by type, with **today's scatter kept**, may give most of the gain without the lost strikes. The old builds changed the scatter as well.
+- **So (Claude's defaults):**
+  - **4b, strikes by count:** a new, small goal (the double count is step 4's own doing), 12 numbers, `docs/overhaul/r24/04b-strikes.md`. Its trial goes out now, report 476.
+  - **4b2, aim by type: a reach check only,** in a scratch copy: can any point reach MLB's place and height with zone % by count, walks and strikeouts in their bands? It ships nothing.
+  - 🚩 **A build of 4b2 needs the owner's OK,** asked with the reach check's numbers. If nothing reaches, it closes again with its limit named, and Game Calling and the tunnel stay waiting.
+- **What waits on it:** hanging pitches (5, 6) read where pitches end up. If 4b2 closes, they are read on today's aim.
+- **The team names job** (`docs/overhaul/r24/team-names.md`, Sonnet, report 475b) runs beside 4b's trial: it changes no play (its checksum must not move), so two engine builds never run at once.

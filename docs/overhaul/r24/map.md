@@ -13,8 +13,9 @@
 | | **B. What gets thrown** | | | | |
 | 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | **done** (454, 459, 460) |
 | 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | **done, shipped on try 1** (470, 471) |
-| 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | trial and second reader done (472, 473, 473a); **the build is out, try 1 of 2** (474) |
-| 4b | Aim | Do pitches end up where MLB's do, by type, side and count? | ship; **in** (459: place 2.5 in and height 2.8 in off, limit 1) | 351, 361 | 0 of 2 |
+| 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | **done, shipped on try 1** (474, 474a) |
+| 4b | Strikes by count | With the new mix, does each count see as many pitches in the zone as MLB's? | ship; `04b-strikes.md` | 473 | **the trial goes out next** (476); 0 of 2 |
+| 4b2 | Aim by pitch type | Can pitches end up where MLB's do by type and side **without losing the zone % behind in the count**, which stopped four builds in R2.3 (475)? | **measure only:** a reach check. 🚩 **A build needs the owner's OK** (R2: tries aren't reset) | 351, 361, 329; in by 459 (2.5 in and 2.8 in off, limit 1) | after 4b; **R2.3 used 4 tries** |
 | 4c | The platoon edge | Is facing the opposite hand worth to a hitter what it is in MLB? (ours is about half) | measure first, then ship | new, 460 | 0 of 2 |
 | | **C. How a pitch plays** | | | | |
 | 5 | Hanging pitches, measured | How much of "flat means over the middle" is only the ball dropping less? What does each type's row read once pitches are chosen right? | measure | R2.4h, 3.10 | to write |
@@ -82,7 +83,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | MLB's 2026 zone is recorded lower at the top (3.21 ft against 3.43): every height or zone row fitted across it | 454 | 5, R2.5m |
 | Arsenals still grow each year (starters 4.31 in 2021, 5.14 in 2026): the target is 2024-26's mean, 4.91 and 3.83 | 454 | 3; the trend itself is backlog 23 |
 | **Movement from spin first, seams on top** (the owner's question, Dec 23): tried in a scratch copy beside the saved build before step 7 is sent; whichever lands on MLB's movement and leaves whiffs and runs in place is the one built. Same means and spreads by type, spin's inches from 412's per-type slopes, the seam draw, and the repeating leftover (0.95 to 1.84 in) kept | 457a | 7 |
-| No lever aims a type to its own side: `manager.js` picks the side from the batter alone; four-seamers and sinkers are aimed 3.4 to 4.8 in low | 459 | 4b (a table by type, side and count group is built) |
+| No lever aims a type to its own side: `manager.js` picks the side from the batter alone; four-seamers and sinkers are aimed 3.4 to 4.8 in low | 459 | 4b2 (reach first) |
 | Choosing by side adds only .001 to .002 to the platoon edge; .019 in MLB against .010 | 459, 460 | 4c, not 4 |
 | Fewer opposite-hand matchups (48.7 % of pitches; MLB 53 to 59 %, rising) | 459, 460 | 12 (who bats left, who switches, who sits) |
 | Splitters 2.6 mph slow; four-seamers, sinkers, cutters and curves about 1 | 459 | 3 (watched), 7 |
@@ -113,12 +114,12 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | The Movement number on the player page ("waits for R2.4") | `ARCHITECTURE.md` | 7b |
 | **The aging table for M6** (owner's OK, Dec 11) | state 635 | 12b |
 | Ratings below 20 and the slots' ceilings | `phase1-plan.md` 71 | 12 |
-| **The pitch-location pass** (never scheduled): where each type is aimed, the tunnel, and **Game Calling, which does nothing until then** (owner's choice, Dec 19) | 351, 361 | 2 reads the aim; if it is off MLB's, a step 4b in R (by the owner's match-MLB rule, Dec 23) |
+| **The pitch-location pass** (never scheduled): where each type is aimed, the tunnel, and **Game Calling, which does nothing until then** (owner's choice, Dec 19) | 351, 361 | 4b2: the reach check first; a build only with the owner's OK (475). Game Calling waits for it |
 | Each pitch priced by its real shape in the Overall, efficiency included | `phase1-plan.md` 71 | R2.5c |
 | Knuckle curve, slurve and forkball as variants; the two-seamer's name (owner's choices, Dec 12 and 13) | `phase1-plan.md` 71 | after R's merge |
 | **A pitch adjusted into another type** (a slider turned into a sweeper): each type has its own hitter-response numbers in `TYPE`, so the result could jump when the label changes. Decide how the label is set from speed and movement, and that the response moves smoothly between types | 453 | 9 |
 | **Contact by pitch type:** four-seamers leave the bat at 85.9 mph (MLB 90.1 to 91.2; hard-hit 29 % against 44 to 47), curves and changeups about 1 to 2 mph too fast; curves' ground balls 40 % (MLB 46 to 49) | 453, goal A's closed limit | 7c reads it; before R2.5b, talked over with the owner |
-| **Strikes by count are counted twice since step 4:** `CPU.pitch.zone` was fitted with the old mix; 3-0 is 3.0 points over MLB's zone %, 0-2 and 1-2 are 2.1 and 2.9 under. Refit it with the new mix before the aim; walks probably go back to about 8.8, so walks and strikeouts are guarded against MLB (a start: `r24-04/reader/zone-levers.json`) | 473, 473a | **4b, first** |
+| **Strikes by count are counted twice since step 4:** `CPU.pitch.zone` was fitted with the old mix; 3-0 is 3.0 points over MLB's zone %, 0-2 and 1-2 are 2.1 and 2.9 under. Refit it with the new mix before the aim; walks probably go back to about 8.8, so walks and strikeouts are guarded against MLB (a start: `r24-04/reader/zone-levers.json`) | 473, 473a | **4b** |
 | Starters, relievers and left-handers each sit 3.8 to 5.7 % off the pooled table (two seasons): do MLB's choose differently by role and hand? | 473 | 7c reads it |
 | 🚩 **The talk on adjusting, before step 8** (rule 7b: MLB's data can't settle it): the risk when a change goes wrong, how much a player can change at once, whether a player may change how they move. Until the compact check of Dec 23 only `player-model.md`'s second open question named it, not this map | the owner, Dec 23; 419, `player-model.md` | 8 isn't sent before it |
 | The Overall, `PIT.soft`, liners and doubles | 407, 409 | R2.5 |
