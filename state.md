@@ -7637,3 +7637,58 @@ The blind mix does what it was meant to: the slope is nil wherever it is on. For
 - **What it means for adjusting (the owner's direction, 419).** On the head a pitch's own spin doesn't move the ball, and there is no seam part to change by grip. **R2.4e therefore brings its own physics for the adjustment only:** the change from a pitcher's natural pitch moves the ball by MLB's inches (`r24a2`'s and `r24m`'s measured values), and with no adjustment nothing changes. That isn't movement's goal under a new name: no league line moves, and none of the limits above is claimed fixed.
 - **R2.4b changes too:** there are no slider levers of R2.4a's to refit; it is planned from the head.
 - **Now: R2.4s, the small fix** (`phase2-r24.md` 3.5; report 440). 438 confirms from the code that the shipped game has the gap, though no season of the head has been seen to stop.
+
+## 440. R2.4s: a season no longer stops for want of a hitter (Dec 23, 2026; a cloud session on `claude/r24s-nobody`)
+
+**Fixed, and every gate passes.** The season that stopped (point P, seed 123) now plays all its games, with one emergency recall. Seasons that finished before are the same to the last pitch on the six seeds read. Not merged.
+
+**The fix** (`js/core/staff.js`, only where the season threw): with no healthy hitter on hand left for a position, (1) the best healthy reserve hitter is recalled, past the option clock, logged `{ emergency: true }`; (2) with no healthy reserve, the best day-to-day hitter on hand plays, never one on an injured list, counted in `info.sore`; (3) only then does it throw. A preview changes nothing. Header comment and ARCHITECTURE.md updated (Docs 364).
+
+**Gates**
+
+| Gate | Result |
+|---|---|
+| Checksum, `gametest.js 1000 7` | **709832db**, all checks passed; the whole output is byte-identical to the head's |
+| Six seasons, seeds 118-123, before and after | the same hash of results and of transactions on all six (below) |
+| The stopped season (point P, seed 123) | head's `staff.js`: `OKC has nobody to play DH on day 182`. Fixed: 2,430 games, one hitter recall (day 182, OKC, p949) |
+| New tests (5, in `staff.test.js`) | pass |
+| `test.js` | all tests passed (330) |
+| `seasontest.js` (seed 1) | all checks passed |
+| `boot-check.js` | passed, 0 console errors at both sizes |
+
+The tests cover: the recall by position and from the rest, past the option clock; the preview; no healthy reserve (a day-to-day hitter plays, one on the 10-day list doesn't, then the throw); your card and roster moves; the next morning at 26 on hand, 13 pitchers.
+
+| Seed | Results | Transactions (count) | Fewest hitters fit | Team-days with 10 |
+|---|---|---|---|---|
+| 118 | 05fa9e31b4cdc3d8 | 77ac767538811a70 (5027) | 10 | 3 |
+| 119 | 90d29a8dac800179 | fc808b24e4f738b2 (4917) | 11 | 0 |
+| 120 | 9e741517098ad289 | 79b184951bf2398b (4893) | 11 | 0 |
+| 121 | 35a2caf21cb451fd | aa189a0494a86421 (5179) | 10 | 2 |
+| 122 | d81e592f5e9c005a | 377353f51420545e (5123) | 10 | 2 |
+| 123 | 07f252ca42c3d187 | 72b1f03e9c6b2880 (4964) | 10 | 1 |
+
+(Each hash: the first 16 hex digits of the SHA-256 of the JSON of `S.results` or `S.moves`, after `B3.season.sim` of league seed N.)
+
+**Also read, no change**
+- **How near the head comes:** over 29,168 team-days, never 9 or fewer hitters fit to play (9 is the least that avoids the emergency), and 10 on 8 team-days.
+- **Other `fail(` in `js/core/` for want of a player:**
+  - `staff.js` `has no pitcher`: can still stop a season, but only with no pitcher on hand outside the injured lists **and** every reserve pitcher hurt, day-to-day included (`pickStarter`'s recall skips day-to-day). Far harder to reach than the hitters' case; not seen.
+  - `game.js`'s team checks (nine in the lineup, the pitcher and bullpen listed): only for a malformed team; an empty bullpen is allowed. `injury.js`, `league.js` and the rest: not about running out of players. (`names.js` can throw for want of a free name in an emergency signing, not of a player.)
+
+**Seen, left alone (outside the named place)**
+- The morning after a recall, the trim to 13 sends down the weakest extra hitter, **who can be a day-to-day one**: that loop doesn't look at injuries, though the header says nobody hurt is sent down. The pitchers' recall already meets the same loop.
+- `seasontest.js`'s "played while hurt" check would report a day-to-day player who plays in an emergency (step 2 here, or a sore pitcher today). None did on seed 1.
+
+**Not verified**
+- Step 2 (a day-to-day hitter plays) has run only in tests, never in a full season.
+- The page with a recall in it (today's preview, the transactions list) was not looked at in a browser.
+- "Unchanged" is read on six seasons and on the fact that the new code runs only where the old code threw.
+
+**Claude's defaults**
+- Step 2 picks like step 1: those who can play the position first, else anyone at the emergency cost. Ties go to the first in the list.
+- A recall or day-to-day player out of position counts in `info.outOfPos`. `info.sore` is not added to the season's `notes`, so the saved season's shape is unchanged.
+- The **Stopped at** line in `docs/plan.md` is left for the architect's merge; only the Docs version moved.
+
+**How to test**
+- `node tools/test.js staff`, `node tools/gametest.js 1000 7`, `node tools/seasontest.js`, `node tools/e2e/boot-check.js`.
+- The stopped season: copy `js/`, `tools/` and `index.html` to a scratch folder; apply `tools/lib/audit/r24a2/build2.patch` there; in its `js/core/tune.js`, have `moveExpect` pass `own && Object.assign({}, own, { m: 0 })` to `moveOwn`; run `tools/lib/audit/r24a2/salted.sh` on the copy; then run its `tools/lib/audit/r24a4/season4.js COPY 123 out.json` with `SALT=123-` and `LEVERS` set to the last line of `r24a4/out/refit-P.txt`.
