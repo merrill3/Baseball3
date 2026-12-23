@@ -1,0 +1,3 @@
+   best pitch by whiff: two strikes x 1.14 (0.00), before x 0.94 (0.00), n 543
+   best pitch by last: two strikes x 1.15 (0.01), before x 0.94 (0.00), n 535
+   best pitch by rated: two strikes x 1.48 (0.00), before x 0.83 (0.00), n 593
