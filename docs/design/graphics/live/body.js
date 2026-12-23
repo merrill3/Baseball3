@@ -15,26 +15,31 @@ function tip(J,move,t){
   const lean=Math.asin(clamp(dot(J.up,J.hf),-1,1))/D,lift=Math.max(...['F','B'].map(s=>{const d=unit(sub(J['knee'+s],J['hip'+s]));return Math.acos(clamp(-d[2],-1,1))/D*ss(dot(d,J.hf),-.1,.3)})); return .6*lean-.2*Math.max(0,lift-35);
 }
 let raw;const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-function load(){const B=window.LIVE.body,n=B.n,m=B.mid,h=(n+m)/2,K=B.per,kn=B.spine.length,both=(t,flip)=>{const o=new Float32Array(n*3);o.set(t);for(let i=h;i<n;i++)for(let j=0;j<3;j++)o[i*3+j]=(j?1:-1)*t[(i-h+m)*3+j];return o},swap=b=>b<kn?b:b<kn+9?b+9:b-9,b0=bytes(B.b),w0=bytes(B.w),b=new Uint8Array(n*K),w=new Float32Array(n*K);
+function load(){const B=window.LIVE.body,n=B.n,m=B.mid,h=(n+m)/2,K=B.per,kn=B.spine.length,both=(t,flip)=>{const o=new Float32Array(n*3);o.set(t);for(let i=h;i<n;i++)for(let j=0;j<3;j++)o[i*3+j]=(j?1:-1)*t[(i-h+m)*3+j];return o},swap=b=>b<kn||b>kn+17?b:b<kn+9?b+9:b-9,b0=bytes(B.b),w0=bytes(B.w),b=new Uint8Array(n*K),w=new Float32Array(n*K);
   for(let i=0;i<n;i++){const k=i<h?i:i-h+m;for(let j=0;j<K;j++){b[i*K+j]=i<h?b0[k*K+j]:swap(b0[k*K+j]);w[i*K+j]=w0[k*K+j]/255}}
   raw={n,K,kn,b,w,p:both(Float32Array.from(new Int16Array(bytes(B.p).buffer),v=>v*B.k)),i:new Uint16Array(bytes(B.i).buffer),d:{}}; for(const k in B.dials){const[s,t]=B.dials[k];raw.d[k]=both(Float32Array.from(new Int8Array(bytes(t).buffer),v=>v*s))} return raw}
 function make(dials){
   const R=raw||load(),B=window.LIVE.body,{n,K,kn,b,w,i:I}=R,p=R.p.slice(); for(const k in dials){const t=R.d[k];for(let i=0;i<p.length;i++)p[i]+=t[i]*dials[k]}
-  const NB=kn+18,Q=new Float64Array(NB*8); let c=0;
+  const NB=kn+19,Q=new Float64Array(NB*8); let c=0;
   const put=(q,p0,p1)=>{const o=c++*8,t=sub(p1,qr(q,p0)),d=qm([t[0],t[1],t[2],0],q);for(let i=0;i<4;i++){Q[o+i]=q[i];Q[o+4+i]=d[i]/2}};   // p0 at rest goes to p1
+  const M={n,idx:I,rest:p,solve,skin,miss:0,bones:Q};
   function solve(J,fwd){
     c=0; const rt=J.hl.map(v=>-v),u0=flat(Z,rt),th=fwd*D,up=add(u0.map(v=>v*Math.cos(th)),cross(u0,rt),Math.sin(th)),qp=frame(rt,cross(up,rt),up);
     // the chest: part of a tilt of the shoulder line is the shoulders' own, the ribs take the rest; it leans on past the line from hips to shoulders, as the top of a bent back does
     const sl=J.sl,a=Math.asin(clamp(dot(sl,J.up),-1,1)),own=clamp(a*.45,-14*D,14*D),fl=flat(sl,J.up),rib=add(fl.map(v=>v*Math.cos(a-own)),J.up,Math.sin(a-own)),cr=rib.map(v=>-v),S0=[0,B.J.F.sh[1],B.J.F.sh[2]],lean=Math.atan2(S0[1],S0[2]),uc=flat(J.up,cr),
      ex=clamp((turn(flat(up,cr),uc,cr)+lean)*.75,-35*D,35*D),cu=qr(qa(cr,ex+lean),uc),qc=frame(cr,cross(cu,cr),cu);
-    const at=B.spine.map(z=>[0,-1,z]),W=at.map((_,i)=>ss(i/(kn-1),0,1)),q=W.map(x=>slerp(qp,qc,x)),C=[add(J.pc,qr(qp,at[0]))]; for(let i=1;i<kn;i++)C.push(add(C[i-1],qr(slerp(q[i-1],q[i],.5),sub(at[i],at[i-1]))));
-    const e=sub(J.sc,add(C[kn-1],qr(qc,sub(S0,at[kn-1])))); for(let i=0;i<kn;i++)put(q[i],at[i],add(C[i],e,W[i]));     // whatever is left to reach the neck joint is shared along the spine
+    const at=B.spine.map(z=>[0,-1,z]),W=at.map((_,i)=>.5*ss(i/(kn-1),0,1)+.5*i/(kn-1)),q=W.map(x=>slerp(qp,qc,x)),C=[]; let e;
+    for(let n=0;n<4;n++){C.length=0;C.push(add(J.pc,qr(qp,at[0])));const seg=[];for(let i=1;i<kn;i++){seg.push(qr(slerp(q[i-1],q[i],.5),sub(at[i],at[i-1])));C.push(add(C[i-1],seg[i-1]))} e=sub(J.sc,add(C[kn-1],qr(qc,sub(S0,at[kn-1]))));
+      if(n<3){let v=[0,0,0];seg.forEach((g,i)=>{v=add(v,g,Math.sin((i+.5)/(kn-1)*Math.PI))});let o=cross(v,e).map(x=>x/dot(v,v));const l=len(o);if(l>1e-4){const m=Math.min(l,.07);o=unit(o);for(let i=1;i<kn-1;i++)q[i]=qm(qa(o,m*Math.sin(i/(kn-1)*Math.PI)),q[i])}}}      // the middle of the back bends until the chest arrives where the motion has it
+    for(let i=0;i<kn;i++)put(q[i],at[i],add(C[i],e,W[i]));     // whatever is left to reach the neck joint is shared along the spine
+    M.miss=len(e);
     for(const s of['F','B']){const o=B.J[s],hip=J['hip'+s],kne=J['knee'+s],sh=J['sh'+s],el=J['elb'+s];
       {const d=unit(sub(kne,hip)),g=unit(sub(J['ank'+s],kne)),x=cross(d,g),l=len(x),y=[Math.cos(J['yaw'+s]*D),Math.sin(J['yaw'+s]*D),0],side=flat(cross(unit(add(y.map(v=>v*.6),J.hf,.4)),Z),d),r=unit(mix(side,x.map(v=>-v/(l||1)),ss(l,.12,.5)));   // a bent knee says which way it faces; a straight one follows the foot
-       const a=qm(arc(qr(qp,unit(sub(o.knee,o.hip))),d),qp),b=twist(a,[1,0,0],r,d),k=qm(arc(qr(b,unit(sub(o.ank,o.knee))),g),b);put(a,o.hip,hip);put(b,o.hip,hip);put(k,o.knee,kne);put(slerp(k,twist(k,[1,0,0],cross(y,Z),g),.6),o.knee,kne)}
+       const a=qm(arc(qr(qp,unit(sub(o.knee,o.hip))),d),qp),b=twist(a,[1,0,0],r,d),k=qm(arc(qr(b,unit(sub(o.ank,o.knee))),g),b);put(a,o.hip,hip);put(b,o.knee,kne);put(k,o.knee,kne);put(slerp(k,twist(k,[1,0,0],cross(y,Z),g),.6),o.ank,J['ank'+s])}
       {const d0=unit(sub(o.elb,o.sh)),e0=unit(sub(o.wr,o.elb)),d=unit(sub(el,sh)),g=unit(sub(J['wr'+s],el)),a=qm(arc(qr(qc,d0),d),qc),n0=unit(cross(d0,e0)),x=cross(d,g),b=twist(a,n0,mix(flat(qr(a,n0),d),unit(x),ss(len(x),.1,.4)),d),k=qm(arc(qr(b,e0),g),b);
-       put(slerp(qc,a,.3),o.sh,sh);put(a,o.sh,sh);put(b,o.sh,sh);put(k,o.elb,el);put(k,o.elb,el)}
+       put(slerp(qc,a,.3),o.sh,sh);put(a,o.sh,sh);put(b,o.elb,el);put(k,o.elb,el);put(k,o.wr,J['wr'+s])}
     }
+    {const p=[0,-.4,19.4],P=add(J.sc,qr(qc,sub(p,S0))),r=sub(B.neck,p),nb=add(add(J.sc,J.up,-1),J.sf,-.3),ne=add(add(J.head,J.neck,-3.9),J.look,-1.15),h=len(sub(B.neck,S0))+1,on=add(nb,unit(sub(ne,nb)),h);put(qm(arc(qr(qc,unit(r)),unit(sub(on,P))),qc),p,P)}   // the collar stays round the neck
   }
   function skin(P,N){                             // the first n points of P and N
     for(let v=0;v<n;v++){let a=0,e=0,f=0,g=0,h=0,k=0,l=0,m=0;const o0=b[v*K]*8,x0=Q[o0],y0=Q[o0+1],z0=Q[o0+2],w0=Q[o0+3];
@@ -45,7 +50,7 @@ function make(dials){
     for(let t=0;t<I.length;t+=3){const a=I[t]*3,e=I[t+1]*3,f=I[t+2]*3,ux=P[e]-P[a],uy=P[e+1]-P[a+1],uz=P[e+2]-P[a+2],vx=P[f]-P[a],vy=P[f+1]-P[a+1],vz=P[f+2]-P[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;N[a]+=x;N[a+1]+=y;N[a+2]+=z;N[e]+=x;N[e+1]+=y;N[e+2]+=z;N[f]+=x;N[f+1]+=y;N[f+2]+=z}
     for(let v=0;v<n;v++){const i=v*3,l=1/(Math.hypot(N[i],N[i+1],N[i+2])||1);N[i]*=l;N[i+1]*=l;N[i+2]*=l}
   }
-  return{n,idx:I,rest:p,solve,skin};
+  return M;
 }
 window.LIVE.sculpt={make,tip};
 })();

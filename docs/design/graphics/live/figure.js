@@ -169,7 +169,7 @@ function Figure(L,C,move){
     place(ballM,[1,0,0],[0,1,0],[0,0,1],ballAt||[0,0,-900]);
     if(first){P=new Float32Array(pts);N=new Float32Array(nrm);first=false;build(J,ballAt,was,fwd)}
   }
-  return{L,k:L.height/74,build,get pos(){return P},get nrm(){return N},get col(){return new Float32Array(col)},get rest(){return new Float32Array(rest)},get idx(){return new Uint16Array(idx)},get verts(){return n+hard.B.length},hard,mats,tuck};
+  return{L,k:L.height/74,build,get pos(){return P},get nrm(){return N},get col(){return new Float32Array(col)},get rest(){return new Float32Array(rest)},get idx(){return new Uint16Array(idx)},get verts(){return n+hard.B.length},hard,mats,tuck,S};
 }
 window.LIVE.make={Figure,track,joints,unit,add,sub,dot,cross,mix,ss};
 })();

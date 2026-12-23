@@ -52,19 +52,31 @@ def fit(P):                                                       # a body with 
         for k,x in(('th',a),('sk',b),('ua',c),('fa',d),('cl',p+sh-j['sh'])): q=q+w[:,[G.index(k+s)]]*x
         K[s]=dict(hip=j['hip'],knee=kn,ank=an,sh=sh,elb=el,wr=wr)
     return q,K
-q,K=fit(base); tri=np.array([(f[0],f[i],f[i+1]) for f in Q for i in(1,2)])
-# bones: KN steps up the spine from pelvis to chest, then for F and B: thigh at the hip, at the knee, shank at the knee, at the ankle, shoulder, upper arm at the shoulder, at the elbow, forearm at the elbow, at the wrist
-KN=9; ZK=np.linspace(1.5,16.5,KN); B=np.zeros((N,KN+18)); z=np.interp(q[:,2],ZK,np.arange(KN)); i0=np.minimum(KN-2,z.astype(int)); fr=z-i0; r=np.arange(N); B[r,i0]+=w[:,0]*(1-fr); B[r,i0+1]+=w[:,0]*fr
+soft=None
+def drape(q):                                                     # cloth spans the seam between the legs and the seat instead of following it in
+    global soft
+    if soft is None: x,y,z=np.abs(q).T[0],q[:,1],q[:,2]; soft=((1-ss(x,.9,2.6))*ss(z,-6,-3.5)*(1-ss(z,3.,6))*np.maximum(ss(-y,.3,2),.5*ss(-z,0,2)))[:,None]
+    q=q.copy()
+    for _ in range(14): q+=soft*.6*(L@q-q)
+    return q
+fit0=fit; fit=lambda P:(lambda r:(drape(r[0]),r[1]))(fit0(P)); q,K=fit(base); tri=np.array([(f[0],f[i],f[i+1]) for f in Q for i in(1,2)])
+# bones: KN steps up the spine from pelvis to chest, then for F and B: thigh at the hip, at the knee, shank at the knee, at the ankle, shoulder, upper arm at the shoulder, at the elbow, forearm at the elbow, at the wrist; last the neck
+KN=9; ZK=np.linspace(1.5,16.5,KN); B=np.zeros((N,KN+19)); z=np.interp(q[:,2],ZK,np.arange(KN)); i0=np.minimum(KN-2,z.astype(int)); fr=z-i0; r=np.arange(N); B[r,i0]+=w[:,0]*(1-fr); B[r,i0+1]+=w[:,0]*fr
 for k,s in enumerate('FB'):
     j=K[s];b=KN+9*k
     for g,a,c,at,lo,hi in(('th','hip','knee',0,.1,.85),('sk','knee','ank',2,.1,.9),('ua','sh','elb',5,.05,.85),('fa','elb','wr',7,.1,.95)):
         t=ss((q-j[a])@(j[c]-j[a])/np.sum((j[c]-j[a])**2),lo,hi); x=w[:,G.index(g+s)]; B[:,b+at]+=x*(1-t); B[:,b+at+1]+=x*t
     B[:,b+4]+=w[:,G.index('cl'+s)]
+t=w[:,0]*ss(q[:,2]-.25*np.abs(q[:,0]),19.6,22.6)[:]; B[:,:KN]*=(1-ss(q[:,2]-.25*np.abs(q[:,0]),19.6,22.6))[:,None]; B[:,KN+18]=t      # the neck
 M=5; top=np.argsort(-B,1)[:,:M]; W=np.take_along_axis(B,top,1); W/=W.sum(1,keepdims=True); W=np.round(W*255).astype(int); W[:,0]+=255-W.sum(1)
-# the feet are inside the shoes: drop them
-sole=np.zeros(N,bool)
-for s in 'FB': d=K[s]['ank']-K[s]['knee']; sole|=((q-K[s]['knee'])@d/(d@d)>1.02)&(w[:,G.index('sk'+s)]>.5)
-tri=tri[~sole[tri].any(1)]; keep=np.unique(tri)
+# the feet are inside the shoes: drop them, at the height that cuts the cleanest ring
+def edges(t): x,c=np.unique(np.sort(np.r_[t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]],1),axis=0,return_counts=True); return x[c==1]
+def cut(t):
+    sole=np.zeros(N,bool)
+    for s in 'FB': d=K[s]['ank']-K[s]['knee']; sole|=((q-K[s]['knee'])@d/(d@d)>t)&(w[:,G.index('sk'+s)]>.5)
+    x=tri[~sole[tri].any(1)]; e=edges(x); e=e[q[e[:,0],2]<-20]; return np.linalg.norm(q[e[:,0]]-q[e[:,1]],axis=1).sum(),t,x
+tri=min((cut(t) for t in np.arange(.97,1.05,.01)),key=lambda c:c[0])[2]; keep=np.unique(tri)
+x=edges(tri); x=np.unique(x[(q[x[:,0],2]>18)&(np.abs(q[x[:,0],0])<5)]); neck=q[x].mean(0)      # the middle of the collar
 def girths(q):
     E=np.unique(np.sort(np.r_[tri[:,[0,1]],tri[:,[1,2]],tri[:,[2,0]]],1),axis=0);out={};j=K['F'];z=np.array([0,0,1.])
     def cut(o,d,g):
@@ -79,7 +91,7 @@ for n,x in girths(q).items(): print('  ',n,x)
 mid=keep[np.abs(q[keep,0])<.01]; ri=keep[q[keep,0]>=.01]; le=keep[q[keep,0]<=-.01]; far=((q[ri][:,None]*[-1,1,1]-q[le][None])**2).sum(-1); pair=far.argmin(1); print('mirror off by %.3f in'%far.min(1).max()**.5,len(mid),len(ri),len(le)); assert len(set(pair))==len(le)==len(ri)
 U_=np.r_[mid,ri,le[pair]]; H=U_[:len(mid)+len(ri)]; new=np.full(N,-1); new[U_]=range(len(U_)); b64=lambda a:base64.b64encode(a.tobytes()).decode(); k=1/700
 out=["// Made by body.py from MakeHuman's sculpted body (public domain, CC0 1.0). p: places, i: triangles, b and w: the %d bones that carry each point and how much, dials: how far each moves a point"%M,
- 'window.LIVE.body={n:%d,mid:%d,k:%.8g,per:%d,spine:%s,'%(len(U_),len(mid),k,M,json.dumps([round(float(x),3) for x in ZK])),' J:%s,'%json.dumps({s:{a:[round(float(x),3) for x in v] for a,v in K[s].items()} for s in 'FB'}),
+ 'window.LIVE.body={n:%d,mid:%d,k:%.8g,per:%d,spine:%s,neck:%s,'%(len(U_),len(mid),k,M,json.dumps([round(float(x),3) for x in ZK]),json.dumps([round(float(x),3) for x in neck])),' J:%s,'%json.dumps({s:{a:[round(float(x),3) for x in v] for a,v in K[s].items()} for s in 'FB'}),
  ' p:"%s",'%b64(np.round(q[H]/k).astype('<i2')),' i:"%s",'%b64(new[tri].astype('<u2')),' b:"%s",w:"%s",'%(b64(top[H].astype('u1')),b64(W[H].astype('u1'))),' dials:{']
 for n,d in DIALS.items():
     x=fit(base+d)[0][H]-q[H]; m=np.abs(x).max()/127; out.append('  %s:[%.6g,"%s"],'%(n,m,b64(np.round(x/m).astype('i1')))); print('   dial',n,'moves a point at most %.2f in'%(m*127))
