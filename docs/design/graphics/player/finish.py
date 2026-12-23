@@ -8,7 +8,7 @@ def ang(a,b): return math.degrees(math.acos(np.clip(unit(a)@unit(b),-1,1)))
 def seg(p,a,b): t=np.clip((p-a)@(b-a)/((b-a)@(b-a)),0,1); return np.linalg.norm(p-a-t*(b-a))
 def bdir(v): th,el=v*M.D; return np.array([math.cos(th)*math.cos(el),math.sin(th)*math.cos(el),math.sin(el)])
 BB=[[M.body(S0['pelvis'](t),S0['py'](t),S0['ty'](t)-k*M.TWO(t),*S0['lean'](t),S0['roll'](t),S0['obl'](t),1) for t in T] for k in(0,1)]; B0=BB[0]; HD=[]
-for J,t in zip(B0,T): HD.append(J['sc']+unit(J['up']*.75+M.Z*.45+J['sf']*.12)*M.NECK)
+for J,t in zip(B0,T): HD.append(J['sc']+M.nape(J)*M.NECK)
 _r=json.load(open('measured_swing.json')); TS=np.array(_r['t'])/1000; C=dict(F=_r['elbF'],B=_r['elbB']); CE=dict(F=_r['shFel'],B=_r['shBel']); ARM=float(os.environ.get('ARM',3)); GRIP=float(os.environ.get('GRIP',4)); APART=float(os.environ.get('APART',.15)); REACH=float(os.environ.get('REACH',8)); SMOOTH=float(os.environ.get('SMOOTH',30)); WBAT=float(os.environ.get('WBAT',.04)); BHOLD=float(os.environ.get('BHOLD',.1))      # the study's own elbow bends, held to until about 0.2 s
 P0=[np.concatenate([unit(S0['elbF'](t)),unit(S0['elbB'](t))]) for t in T]; H0=np.array([S0['hand'](t) for t in T]); D0=np.array([bdir(S0['bat'](t)) for t in T]); K=lambda t,a,b,x,y:x+(y-x)*M.step(t,a,b)
 def solve(two,base=None):

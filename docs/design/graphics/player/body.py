@@ -31,6 +31,7 @@ def jersey(J,L,h):
     V=Vol([J['pc'],J['sc'],J['shF'],J['shB'],J['elbF'],J['elbB']],7,h); b=L['build']; torso(V,J,L,.262,1.10,.30)
     for s,sg in(('F',1),('B',-1)):
         a,e=J['sh'+s],J['elb'+s]; up=J['up']; V.ball(a-up*.3,(2.55+.35*b),2.6); V.bone(a+J['sl']*sg*-2.5,a+(e-a)*.74,[2.7+.3*b,2.75+.35*b,2.8+.4*b,2.85+.4*b,2.95+.4*b],2.0,J['sf'],(sg*30,0,20),flat=1.)
+        V.bone(J['sc']+up*1.5+J['sl']*sg*2.0-J['sf']*.9,a-J['sl']*sg*.6+up*1.0-J['sf']*.5,[2.0+.3*b,1.75+.4*b,1.5+.4*b],2.2,J['sf'],(sg*7,0,18.3))      # the muscle that slopes from the neck down to the shoulder
     return V.mesh()
 def pants(J,L,h):
     V=Vol([J['pc'],J['sc'],J['kneeF'],J['kneeB'],J['ankF'],J['ankB']],10,h); g=L['legs']+.5*L['build']; torso(V,J,L,-.26,.27,.27)
@@ -43,8 +44,13 @@ def socks(J,L,h):
     V=Vol([J['kneeF'],J['kneeB'],J['ankF'],J['ankB']],5,h)
     for s,sg in(('F',1),('B',-1)): f=fwdleg(J,s); kn,an=J['knee'+s],J['ank'+s]; V.bone(kn+(an-kn)*.22,an,[2.2,2.4,2.1,1.6,1.45,1.5],.5,f,(0,0,-42.5),r2=[-.3,-.5,-.4,-.15,0,0])
     return V.mesh()
+def throat(J): return J['sc']-J['sf']*.5-J['up']*.5,J['head']-J['neck']*1.7-unit(J['look']*[1,1,0])*.9       # the neck runs from between the shoulders to the back of the skull
+def collar(J,L,n=48,m=10):                   # a band round the bottom of the neck, dipping at the front
+    b=L['build']; a,e=throat(J); d=unit(e-a); u=J['up']; f=unit(J['sf']-u*(J['sf']@u)); l=np.cross(f,u); c=a+d*((3.25)/(d@u)); T=np.linspace(0,2*np.pi,n,endpoint=False); q=np.linspace(0,2*np.pi,m,endpoint=False); R=3.02+.38*b; v=[]
+    for t in T: o=l*math.sin(t)*1.0+f*math.cos(t)*1.0; p=c+o*R-u*(.95*max(0,math.cos(t))**2-.25*max(0,-math.cos(t))); v+=[p+(o*math.cos(k)*.30+u*math.sin(k)*.50) for k in q]
+    v=np.array(v); return v,np.array([(i*m+j,((i+1)%n)*m+j,((i+1)%n)*m+(j+1)%m,i*m+(j+1)%m) for i in range(n) for j in range(m)]),v
 def arms(J,L,h):
-    V=Vol([J['shF'],J['shB'],J['elbF'],J['elbB'],J['wrF'],J['wrB'],J['head']],5,h); b=L['build']; n=J['neck']; V.bone(J['sc']+J['up']*.2-J['sf']*.3,J['head']-n*2.2-J['look']*.6,[2.75+.4*b,2.5+.35*b,2.45+.3*b],1.,J['sf'],(0,0,60))
+    V=Vol([J['shF'],J['shB'],J['elbF'],J['elbB'],J['wrF'],J['wrB'],J['head']],5,h); b=L['build']; n=J['neck']; V.bone(*throat(J),[3.0+.4*b,2.75+.35*b,2.6+.3*b],1.,J['sf'],(0,0,60))
     for s,sg in(('F',1),('B',-1)):
         a,e,w=J['sh'+s],J['elb'+s],J['wr'+s]; f=J['sf']; V.bone(a+(e-a)*.60,e,[1.8,1.95+.3*b,1.95+.3*b,1.8+.2*b,1.7+.1*b],.8,f,(sg*30,0,20)); V.bone(e,w,[1.7+.1*b,2.05+.25*b,1.85+.2*b,1.4+.1*b,1.2],.7,f,(sg*30,0,32),flat=1.06)
     return V.mesh()

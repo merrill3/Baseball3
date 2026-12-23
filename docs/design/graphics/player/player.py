@@ -30,7 +30,7 @@ def cloth(name,col,trim=None,belt=False,side=False,folds=.30,L=None):
     s=n('ShaderNodeSeparateXYZ'); n.link(n.co,s.inputs[0]); x,y,z=s.outputs
     band=lambda v,a,c,e=.04:n.math('MULTIPLY',n.ramp(v,a-e,a+e),n.ramp(v,c-e,c+e,1,0))
     if belt: body=n.ramp(z,3.1,3.2); cur=n.mix(n.math('MULTIPLY',band(z,3.2,9),body),cur,trim); buck=n.math('MULTIPLY',n.math('MULTIPLY',band(z,3.2,9),body),n.math('MULTIPLY',band(x,-.8,.8),n.ramp(y,2,2.1))); cur=n.mix(buck,cur,(.55,.52,.45))
-    if side: ax=n.math('ABSOLUTE',x,0); cur=n.mix(n.math('MULTIPLY',n.ramp(ax,20,20.1),n.math('MULTIPLY',band(z,28.7,34.),1.)),cur,trim); pk=n.math('MULTIPLY',band(x,-.42,.42,.03),n.ramp(y,0,.1)); cur=n.mix(n.math('MULTIPLY',pk,n.ramp(ax,.36,.39,0,1)),cur,trim); cur=n.mix(n.math('MULTIPLY',n.ramp(z,20.9,21.0),n.ramp(ax,12,12.1,1,0)),cur,trim)
+    if side: ax=n.math('ABSOLUTE',x,0); cur=n.mix(n.math('MULTIPLY',n.ramp(ax,20,20.1),n.math('MULTIPLY',band(z,28.7,34.),1.)),cur,trim); pk=n.math('MULTIPLY',band(x,-.42,.42,.03),n.ramp(y,0,.1)); cur=n.mix(n.math('MULTIPLY',pk,n.ramp(ax,.36,.39,0,1)),cur,trim); cur=n.mix(n.math('MULTIPLY',n.ramp(z,60,61),n.ramp(ax,12,12.1,1,0)),cur,trim)
     if L:
         for img,front,w,hh,z0 in zip(felt(L),(1,0),(13.,8.5),(4.65,8.5),(14.0,12.6)):
             cb=n('ShaderNodeCombineXYZ'); u=n.math('ADD',n.math('MULTIPLY',x,(1 if front else -1)*L.get('flip',1)/w),.5); n.link(u,cb.inputs[0]); n.link(n.math('ADD',n.math('MULTIPLY',n.math('SUBTRACT',z,z0),1/hh),.5),cb.inputs[1]); tx=n('ShaderNodeTexImage',image=img,extension='CLIP'); n.link(cb.outputs[0],tx.inputs[0]); sp=n('ShaderNodeSeparateColor'); n.link(tx.outputs[0],sp.inputs[0]); on=n.ramp(y,0,.05) if front else n.ramp(y,-.05,0,1,0)
@@ -61,13 +61,14 @@ class Player:
     def pose(s,t):
         s.clear(); L=s.L; J=M.MOVES[s.move][0](t,**s.st); s.J=J; gz=M.ground if s.move=='pitch' else (lambda y:0.); R=Matrix.Diagonal((s.k*s.flip,s.k,s.k,1)); add=lambda n,g,m,mt=None,sm=0:s.live.append(smooth_n(put(n,g,s.m[m],R@(mt or Matrix())),sm) if sm else put(n,g,s.m[m],R@(mt or Matrix()))); h=s.fine
         add('jersey',B.jersey(J,L,h),'jersey',None,3); add('pants',B.pants(J,L,h),'pants',None,3); add('arms',B.arms(J,L,h*.8),'sleeve' if L['sleeves'] else 'skin',None,3); add('shoes',B.shoes(J,L,h*.55,gz),'shoe',None,2)
-        if L['sleeves']: n=J['neck']; V=B.Vol([J['sc'],J['head']],4,h*.7); V.bone(J['sc']+J['up']*2-J['sf']*.3,J['head']-n*2.2-J['look']*.6,[2.65,2.55,2.5],1.); add('neck',V.mesh(),'skin',None,3)
+        add('collar',B.collar(J,L),'sleeve')
+        if L['sleeves']: n=J['neck']; V=B.Vol([J['sc'],J['head']],4,h*.7); V.bone(*B.throat(J),[2.9,2.7,2.55],1.); add('neck',V.mesh(),'skin',None,3)
         if L['highsocks']: add('socks',B.socks(J,L,h*.8),'socks',None,2)
         y=J['look']; up=unit(J['neck']*.8+Z*.4); z=unit(up-y*(up@y)); x=np.cross(y,z); F=frame(x,y,z,J['head'])
-        for k,(g,m) in s.stiff.items(): add(k,g,m,F@Matrix.Scale(1.05,4))
+        for k,(g,m) in s.stiff.items(): add(k,g,m,F@Matrix.Scale(1.12,4))
         for sx in(-1,1):
-            for q,r,m in(((sx*1.22,2.72,.20),.47,'eye'),((sx*1.20,3.06,.18),.25,'iris')): add('eye',sphere(q,r),m,F@Matrix.Scale(1.05,4))
-            V=B.Vol([(sx*.5,2.5,.4),(sx*2,3.6,1.6)],.3,.09); V.bone((sx*.62,3.22,.92),(sx*1.95,2.72,1.02),[.13,.16,.09],.1); add('brow',V.mesh(),'brow',F@Matrix.Scale(1.05,4))
+            for q,r,m in(((sx*1.22,2.72,.20),.47,'eye'),((sx*1.20,3.06,.18),.25,'iris')): add('eye',sphere(q,r),m,F@Matrix.Scale(1.12,4))
+            V=B.Vol([(sx*.5,2.5,.4),(sx*2,3.6,1.6)],.3,.09); V.bone((sx*.62,3.22,.92),(sx*1.95,2.72,1.02),[.13,.16,.09],.1); add('brow',V.mesh(),'brow',F@Matrix.Scale(1.12,4))
         fly=lambda p,v:add('ball',sphere(np.array(p)/s.k,1.45),'ball') if p[1]<900 else None       # the ball in the air, in true inches: about 90 mph in, 100 off the bat
         if s.move=='swing':
             k0,b0=M.swing(0,**s.st)['bat']; c=(k0+b0*28)*s.k+np.array([0,1.5,1.2]); q=min(t,0); p=c+(np.array([-10,-1500.,-150])*q if t<0 else np.array([-150,1650.,560])*t); fly(p,0)
