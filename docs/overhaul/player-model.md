@@ -18,8 +18,11 @@
 | Arm angle, release height and side, Extension | engine (`B3.tune.releaseOf`) | in the game; the art doesn't use Extension or release height yet |
 | Bat speed; Swing Path (shown as attack angle) | engine | in the game, used by the art |
 | Where and when the bat meets this ball (depth, direction) | engine, ball by ball | in the game; the art still has one spot for all |
-| Stance: width, open or closed, crouch, hands | art only | MLB's spread being fitted (card 2c) |
-| Leg kick, stride, bat wrap, one or two hands at the finish | art only | by eye or small studies |
+| Stance: width, open or closed, place in the box, crouch, hands | art only | MLB's spread being fitted (card 2c) |
+| Leg kick, stride, bat wrap | art only | by eye or small studies |
+| One or two hands at the finish | art only | 70 % one-handed (owner's choice, Dec 23; size from a small 2019 study, 12 of 17) |
+| Tempo of the swing, habits between pitches | art only | no source yet |
+| Swing tilt and swing length | neither | measured by MLB; tilt goes with attack angle only at r 0.32, so Swing Path doesn't stand for it |
 | Delivery: leg lift, tempo, arm path, how low, the finish | art only | not built; needs references (card 5) |
 | Height, build, looks | art only | the engine has none |
 | Injury proneness | engine, hidden | in the game; tied to nothing seen |
@@ -30,4 +33,4 @@
 3. **Do height and build become real traits** that a player page shows and other things follow (release height, reach)?
 4. **What hints of injury does the player see** beyond a drop in speed? With the bullpen and injury pass, after R.
 
-*For each talk the architect brings what MLB's data can and can't say first.* Known so far: arm angle, extension, release point, bat speed, attack angle, swing length, tilt, contact depth and stance are measured in public data; arm path, leg lift, tempo and joint load are not.
+*For each talk the architect brings what MLB's data can and can't say first.* Known so far: arm angle, extension, release point, bat speed, attack angle, swing length, tilt, contact depth and stance are measured in public data; arm path, leg lift, tempo and joint load are not. **Stance and results, MLB 2026** (the graphics architect's read, 209 batter-sides, not re-run here): width and openness are close to unrelated to bat speed (r 0.05), attack angle and tilt (0.08 or less). That is between hitters; it doesn't say what one hitter gains by changing a stance.
