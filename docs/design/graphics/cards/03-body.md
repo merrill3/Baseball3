@@ -11,6 +11,16 @@
 4. The pelvis never tips forward or back. The swing study measured it (`pelvTilt` in `player/measured_swing.json`: -11 in the stance, -25 at -200 ms, +7 at contact, +14 after) and nothing uses it. Check in the data which sign is which before using it.
 5. The thigh leaves the trunk as a pipe at a crotch that sits too high; the front of the hip does not fold.
 
+6. **Too wide** (the owner, Dec 23: "arent some of the prototypes too wide, around shoulder and hips?"). Measured by the architect in the stance, clothes on, inches at each player's own size, against ANSUR II men of about the same height and weight (clothes off; middle value, and the 95th percentile). Ours includes cloth, about an inch, and the feet are apart, so read it as a guide:
+| Player | Hips, ours (2 in above the hip joints) | Hips, real | Shoulders, ours | Shoulders, real |
+|---|---|---|---|---|
+| Plain, 74 in | 16.7 | 13.8 (14.6) | 21 | 20.4 (21.6) |
+| Slugger, 77 in | 18.6 | 14.9 (16.5) | 24.3 | 21.9 (23.4) |
+| Sparkplug, 69 in | 15.6 | 13.3 (14.1) | 19.4 | 19.8 (20.8) |
+| Kicker, 75 in | 16.7 | 13.5 (14.5) | 21 | 19.8 (20.8) |
+
+   Hips are about 2 to 4 in too wide on all four; shoulders are clearly too wide only on the slugger, a little on the kicker. Aim for the real middle value plus thin cloth, and take the same table with the new body. All four have the same shoulder joints before scaling (14.8 in apart); those stay, the flesh around them changes.
+
 **The architect's pick: change the body, don't patch it.** 2b set a stop rule: if the body made from formulas still reads as a figurine, that is its limit. It does. The head already comes from MakeHuman's sculpted human (public domain, CC0; the data folder inside the Python package `anny` 0.6.2, read by `live/face.py`). The same folder holds the whole body, skeletons, and skin weights (`rigs/standard/`, `3dobjs/base.obj`), and shape dials (`targets/`). Use only that CC0 folder; no SMPL-X.
 
 **Do:**
