@@ -1,0 +1,4 @@
+SP without n 1621 overall 47.1 -> 46.7 role changed % 0.0
+SP with ST n 1256 overall 47.2 -> 47.9 role changed % 0.0
+RP without n 2700 overall 47.5 -> 46.7 role changed % 6.4
+RP with ST n 1623 overall 47.1 -> 48.8 role changed % 10.4

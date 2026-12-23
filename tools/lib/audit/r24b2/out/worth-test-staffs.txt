@@ -1,0 +1,12 @@
+head mastery 104 SL runs a z 0.405 whiff 2.92
+final mastery 104 SL runs a z 0.457 whiff 2.96
+final spin 104 SL runs a z 0.086 whiff 0.43
+head spin 104 SL runs a z 0.106 whiff 0.47
+head mastery 105 SL runs a z 0.447 whiff 2.93
+head spin 105 SL runs a z 0.095 whiff 0.43
+final mastery 105 SL runs a z 0.391 whiff 2.98
+final spin 105 SL runs a z 0.118 whiff 0.54
+head spin 106 SL runs a z 0.083 whiff 0.49
+head mastery 106 SL runs a z 0.487 whiff 2.98
+final spin 106 SL runs a z 0.103 whiff 0.51
+final mastery 106 SL runs a z 0.504 whiff 3.03
