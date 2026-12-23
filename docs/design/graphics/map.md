@@ -20,7 +20,8 @@
 | 1 | The ball | **in gold** (owner, Dec 23: "keep this ball ... Looking beyond my expectations so far!") |
 | 2 | The player, first session: one swing, one windup, the body | third clip seen: "The swing still needs some more work". The finish is being redone, then more load and hip-chest separation; then it hands over |
 | 2b | **Players drawn live, a small test** (`cards/02b-live.md`) | started Dec 23 (the owner: "Ok let's go for it") |
-| 3 | **The body and its joints** (`cards/03-body.md`) | after 2 is handed over and 2b is answered |
+| 2c | **The stance after MLB's data** (`cards/02c-stance.md`) | next, after 2 is handed over (the owner, Dec 23: "Address the oddities first, then model stance after mlb data") |
+| 3 | **The body and its joints** (`cards/03-body.md`) | after 2c, and once 2b is answered |
 | 4 | **Swings:** the one great one, then the different types (`cards/04-swings.md`) | after 5 |
 | 5 | **Deliveries:** the same (`cards/05-deliveries.md`) | **before 4** (the owner, Dec 23: "We need more focus on pitchers tbh"); waits on 3 and on references |
 | 6 | Linked to the engine's numbers | outline below |

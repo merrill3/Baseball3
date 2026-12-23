@@ -1,4 +1,5 @@
 # Card 4: swings that differ
+*Stance width, open to closed and contact depth come before this card, in card 2c (the owner, Dec 23).*
 *Brought up to date Dec 23, 2026, after the first session's log (commit b6bb002). After card 5.*
 
 **What:** first one swing the owner loves, then 4 to 6 kinds of swing that can be told apart from a stick figure.
@@ -8,7 +9,7 @@
 **Already there, don't redo:** the load, no dead wait after the front foot lands, hips opening before the chest, two finishes (both hands, top hand let go), the front toe lifting, attack angle and bat speed as dials in real units, left-handers, `from_engine`.
 **Still one swing underneath:** the style dials fade out before contact. Between three invented players the joints now differ by 4.0 in at -100 ms and 3.9 at contact (1.9 and 1.7 before the last fixes). The gain is mostly posture, because a crouch now stays; the front knee differs most at contact (6.7 in), the front elbow least (1.9).
 
-**What the dials reach today** (measured at commit 950e9899; the owner asked, Dec 23): in the stance, feet 19 to 28 in apart, belt up to 6 in lower, bat 50 to 80 degrees up, hands 51 to 60 in high. A crouch lasts through contact. **Not adjustable yet:** a wide or narrow stance is gone by landing (all land 31.4 in apart unless `stride` says otherwise), and every bat meets the ball 29 degrees below level, whatever the player: MLB's tilt runs 23 to 41. Make both real dials here.
+**What the dials reach today** (measured at commit 950e9899; the owner asked, Dec 23): in the stance, feet 19 to 28 in apart, belt up to 6 in lower, bat 50 to 80 degrees up, hands 51 to 60 in high. A crouch lasts through contact. **Not adjustable yet:** a wide or narrow stance is gone by landing (all land 31.4 in apart unless `stride` says otherwise). Bat tilt, measured MLB's way (the swing's plane over the last 40 ms), comes out at 33 to 38 degrees and only follows the other dials (MLB 24 to 41); it has no dial of its own. (An earlier version of this card compared the bat's slope at contact, 29, with MLB's tilt: a different number.) Make both real dials here.
 
 **What real stances cover** (Baseball Savant, 2026, read Dec 23; 231 batter-sides for the stance, 519 for the swing; in the game's files no names):
 | | 1% | 10% | Middle | 90% | 99% | Ours today |
@@ -17,8 +18,8 @@
 | Stance, degrees (minus is open) | -50 | -30 | -10 | 1 | 5 | -24 to -1; never closed |
 | Off the plate, in | 20 | 24 | 27 | 30 | 32 | fixed |
 | Depth in the box, in | 17 | 24 | 28 | 32 | 34 | fixed |
-| Contact ahead of the body, in | 22 | 27 | 31 | 36 | 39 | about 18 to 25, by which moment the body is measured: **looks too deep, check** |
-| Tilt at contact, degrees | 24 | 27 | 32 | 37 | 41 | fixed at 29 |
+| Contact ahead of the body, in | 22 | 27 | 31 | 36 | 39 | 18 to 25, by which moment the hips are measured: **too deep** |
+| Tilt, degrees | 24 | 27 | 32 | 37 | 41 | 33 to 38, no dial |
 **They mix freely:** among these stance and swing numbers nearly every pair is only loosely linked (0.35 or less, over 209 batter-sides). The exception: hitters who meet the ball further out front pull it more (0.56). So free dials are true to life, and a few set types alone would not be.
 
 **The dials to have** (the architect's list; the owner asked for the whole spectrum and for creativity, Dec 23; what is picked goes first):
