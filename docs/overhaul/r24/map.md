@@ -10,23 +10,26 @@
 | | **A. The missing pitch** | | | | |
 | 1 | The sweeper | Does it fly, miss bats and split by side like MLB's? | ship | R2.4b, 3.7 | with its second reader; 0 of 2 tries |
 | | **B. What gets thrown** | | | | |
-| 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role and rank? What would it do to the platoon edge? | measure | R2.4f, 3.8 | to write |
-| 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the same ones, by role? | ship | R2.4f | 0 of 2 |
+| 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | to write |
+| 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | 0 of 2 |
 | 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | 0 of 2 |
 | | **C. How a pitch plays** | | | | |
 | 5 | Hanging pitches, measured | How much of "flat means over the middle" is only the ball dropping less? What does each type's row read once pitches are chosen right? | measure | R2.4h, 3.10 | to write |
 | 6 | Hanging pitches | Does a flat pitch end up where MLB's does, and cost what MLB's does, for all eight types? | ship | R2.4h | 0 of 2 |
 | 7 | Movement, the last try | Does the saved build pass now? | reach, then ship | R2.4a, 3.9 | 2 of 3 used |
+| 7b | Spin efficiency, a shown rating | Is each pitch's efficiency saved, shown (with the spin split bar) and worth what MLB's is? | ship | roadmap row R2.4a | 0 of 2 |
+| 7c | Whole-league check | After A to C, does the league still read like MLB's on fresh seeds? Nothing is built | measure | new | |
 | | **D. Adjusting** | | | | |
 | 8 | Saved adjustments | Can a player carry a change that is saved, and nothing moves when there is none? (Also: new leagues get their own hidden draws) | ship | R2.4e | 0 of 2 |
-| 9 | Pitch adjustments | Does a changed spin, axis or grip move the ball by MLB's inches, at a cost? | ship | R2.4e | 0 of 2 |
-| 10 | Swing adjustments | The same for stance and swing path, as far as MLB has data | ship | R2.4e | 0 of 2 |
+| 9 | Pitch adjustments | Does a changed spin, axis, grip or pitch mix do what MLB's does, at a cost? | ship | R2.4e | 0 of 2 |
+| 10 | Swing adjustments | The same for stance, swing path and aggressiveness, as far as MLB has data | ship | R2.4e | 0 of 2 |
 | | **E. The players** | | | | |
 | 11 | Hitters' ties | Are Contact, power, Vision and Discipline tied as weakly as MLB's? | ship | R2.4c | 0 of 2 |
-| 12 | Stars and clubs | Are there enough stars, and are clubs as far apart as MLB's? | ship | R2.4c | 0 of 2 |
+| 12 | Stars and clubs | Are there enough stars, hitters and pitchers, and are clubs as far apart as MLB's? | ship | R2.4c | 0 of 2 |
+| 12b | The aging table | How does each rating change with age in MLB? (a table for M6; nothing in the game changes) | measure | roadmap row R2.4 | |
 | 13 | **The R2.4 review** | Independent, high effort | review | | |
 
-**Why this order:** what is thrown changes how pitches are read (B before C); every hanger is right before movement is judged on them (6 before 7); the ball's physics is settled before anyone adjusts it (7 before D); players are generated last, on a finished engine (E). 2 and 5 may run beside a ship step; two ship steps never run at once.
+**Why this order:** what is thrown changes how pitches are read (B before C); every hanger is right before movement is judged on them (6 before 7); the ball's physics is settled before anyone adjusts it (7 before D); players are generated last, on a finished engine (E). The measure steps may run beside a ship step; two ship steps never run at once.
 
 ## 2. How big a step may be
 1. **One question, one mechanism.** At most about eight gates of its own; everything else is a guard ("not worse than before").
@@ -36,6 +39,10 @@
 5. **A step's tries aren't reset by splitting it.** B's and C's splits were made before any try was used; movement keeps its count.
 6. **Before any "no lever" claim:** the engine's per-type tables are searched and listed (446).
 7. **A noisy target comes from all six seasons,** not 2025 alone (447).
+
+8. **Step numbers never change.** A new step takes a letter (7b), so older notes stay right.
+9. **Every ship step also guards** the season's time (90 s), the save's size (about 3.6 MB) and old saves. It matters most in 1, 3, 7b and 8, which add saved data.
+10. **After 7, steps 4's and 6's rows are read again** (movement changes both); after 12, 3's and 4's.
 
 ## 3. Loose ends, each with a home (nothing is dropped by silence; the review checks this table)
 | Loose end | From | Home |
@@ -54,6 +61,14 @@
 | Outlier pitches (backlog 22) | the owner | 12 (read; built only if the owner asks) |
 | The sweeper's exit speed (goal A's closed limit) | 441 | R2.5m, named |
 | The morning trim may send down a day-to-day player | 440 | 12 (small fix beside it) |
+| **Mixes that follow a pitcher's natural shape** (owner's choice, Dec 12; a flat four-seamer leans to a cutter or sinker; unbuilt: arsenals are drawn by role only) | `phase1-plan.md` 71 | 2, 3 |
+| **Spin efficiency as a shown rating, with the spin split** (owner's choice, Dec 12; unbuilt: today a hidden draw) | `phase1-plan.md` 71 | 7b |
+| The Movement number on the player page ("waits for R2.4") | `ARCHITECTURE.md` | 7b |
+| **The aging table for M6** (owner's OK, Dec 11) | state 635 | 12b |
+| Ratings below 20 and the slots' ceilings | `phase1-plan.md` 71 | 12 |
+| **The pitch-location pass** (never scheduled): where each type is aimed, the tunnel, and **Game Calling, which does nothing until then** (owner's choice, Dec 19) | 351, 361 | 2 reads aim by batter's side; the owner then decides: a step 4b, or after R |
+| Each pitch priced by its real shape in the Overall, efficiency included | `phase1-plan.md` 71 | R2.5c |
+| Knuckle curve, slurve and forkball as variants; the two-seamer's name (owner's choices, Dec 12 and 13) | `phase1-plan.md` 71 | after R's merge |
 | The Overall, `PIT.soft`, liners and doubles | 407, 409 | R2.5 |
 | Rows fitted on 2025 alone | 447 | R2.5m |
 | One shared judge script (T1), unbuilt | routine | the review decides |

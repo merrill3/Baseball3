@@ -31,7 +31,7 @@ Runs 4.3 to 4.6 a team-game; each rating's worth inside MLB's interval or at the
 ## 4. Risks to settle in m
 - **The run value by pitch type may be out of reach** (*hypothesis*): goal A closed with four-seamers hit too softly against changeups at the same bat speed (-2.3 mph against MLB's +5.3). If m shows the stop can't be met because of that closed limit, it goes to the owner **before** b is built.
 - **a's trade:** the earlier fix reached the liners' number but cost doubles (398). They have to come from somewhere else; if m names no source, a doesn't start.
-- **Movement closed without shipping** (439): ride is worth about twice MLB's and spin efficiency about eleven times. m reads and names them as known limits. If b changes the changeup's level, one chance read on `r24a2/build2.patch` with a blind changeup is allowed (439), nothing more.
+- **Movement has one last try in R2.4** (`r24/map.md` step 7; it replaces 439's "one chance read" here). If it fails: ride is worth about twice MLB's and spin efficiency about eleven times; m reads and names both as known limits.
 - **One number, two jobs:** `PIT.soft` holds runs down today; taking it out moves all of b's levels at once.
 
 - **Targets from one season:** m lists every row whose target comes from 2025 alone and reads it on all the seasons we have (447: the splitter's hanger was fitted to the one odd year).

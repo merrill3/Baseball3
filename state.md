@@ -7842,3 +7842,10 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **What was split:** the mix (R2.4f) into measured, arsenals, pitch choice; hanging pitches (R2.4h) into measured and shipped; adjusting (R2.4e) into saving, pitches, swings; generation (R2.4c) into hitters' ties, and stars and clubs. No goal's tries were reset: none of these had used one, and movement keeps its two.
 - **Found while collecting the loose ends:** the scoring-position fastball drop (`spec.md` 52, signed off by the owner) was never built. It joins the mix.
 - **The sweeper's packet (3.7) is unchanged,** since its reader has it.
+
+## 449. R2.4's map checked against the spec, the roadmap row and the log: what was missing (Dec 23, 2026; the architect, session 3)
+- **The owner asked** for a check of what the plan omits. 448's map was built from the recent sections and `defaults.md`; it hadn't been compared with the roadmap row of Dec 11 to 13 (`phase1-plan.md` 71), where the owner's early choices for R2.4 stand.
+- **Owner's choices that had no home, checked unbuilt in the code:** arsenals that follow a pitcher's natural shape (`arsenalOf` draws by role and hand only); spin efficiency as a shown, saved rating (still a hidden draw); the aging table for M6; the pitch-location pass that Game Calling waits for.
+- **Also added:** the pitch mix and aggressiveness as adjustments (`docs/gameplay/decisions.md`); a whole-league check before adjusting; guards on time, save size and old saves; re-reads after movement and generation; fixed step numbers.
+- **A contradiction fixed:** `phase2-r25.md` still said movement was closed.
+- **For the owner after step 2:** whether the pitch-location pass goes into R or after it.
