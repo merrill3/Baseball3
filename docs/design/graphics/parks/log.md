@@ -90,12 +90,12 @@ New Mexico's first version (420 ft, 18 ft wall) gave 21 % fewer home runs, wrong
 **Left:**
 1. The owner's yes on those two. Then empty `REDRAWN` in `parks.js` and run `node parks.js` (it writes the dates; the two get that day's date by hand).
 2. Look 3: all 30 on one page (`draw.js FILE all grid`) with the spread beside MLB's; the effects for all 30 again.
-3. Where the parks are saved on GitHub: asked the architect (the owner's wish), Dec 23; suggested merging this branch into `claude/graphics-architect`.
+3. Saved here, on `claude/graphics-08-parks` (the architect's answer, Dec 23); the architect merges it into `claude/graphics-architect`.
 4. Message the architect with the commit and the owner's exact words; due before the engine's step 12c.
 
 **The architect's five suggestions (not the owner's words), and where each stands:**
 1. Vary the kind of reason; "something straight that can't move" for a handful at most. *Partly:* there are seats, a storm, wind, a hill, water, bullpens, football and no story at all, but fixed obstacles are still the most common.
 2. About 7 nearly even, about 11 clearly uneven, about half with a tall stretch. *Now 8, 18 and 16:* more uneven than suggested; the owner's words on big walls and an odd center came after the target.
-3. Montreal's 45 ft the only giant, the rest at or under 37. *Done:* the next is 32.
+3. Montreal's 45 ft the only giant, the rest at or under 37. *Replaced* by the owner's "Big walls too" (the architect agrees); the next tallest is 32.
 4. The date in `yes` for the three approved, the verdict in the log. *Done.*
 5. All 30 small on one picture. *Done:* `look2-all.jpg`.
