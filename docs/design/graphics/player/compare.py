@@ -1,4 +1,4 @@
-# Before and after as moving stick figures, side, front and from above: python compare.py OUT.mp4 BEFORE_MODULE AFTER_MODULE [who]   (true speed twice, then 6 times slower)
+# Before and after as moving stick figures, side, front and from above: python compare.py OUT.mp4 BEFORE_MODULE AFTER_MODULE [who] [moments in ms, for a .png]   (true speed twice, then 6 times slower)
 import sys,subprocess,importlib,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 out,a,b=sys.argv[1:4]; WHO={'plain':{}}; exec(open('players.py').read()); st=WHO[sys.argv[4] if len(sys.argv)>4 else 'plain'].get('swing',{})
@@ -16,7 +16,7 @@ def draw(t):
                 for s,col in(('B',(255,150,70)),('F',(110,200,255))):
                     for x,y in(('hip','knee'),('knee','ank'),('sh','elb'),('elb','wr'),('wr','hand')): L(J[x+s],J[y+s],col,9)
                     bl,yaw,_=J['foot'+s]; L(J['ank'+s],bl,col,7); L(bl,bl+M.face(yaw)*2.5,col,7)
-                L(J['pc'],J['sc'],(225,)*3,12)
+                L(J['pc'],J['sc'],(225,)*3,12); L(J['shF'],J['shB'],(240,80,80),11)
                 if lab=='from the side':     # where the hips are between the two feet
                     a_,b_=J['footB'][0],J['footF'][0]; x=q(J['pc'])[0]; d.line([(q(a_)[0],o[1]+12),(q(b_)[0],o[1]+12)],fill=(120,130,160),width=4); d.polygon([(x,o[1]+3),(x-9,o[1]+19),(x+9,o[1]+19)],fill=(90,230,120))
             else:
@@ -27,7 +27,7 @@ def draw(t):
         u=J['up']; s_=J['sl']-u*(J['sl']@u); g=np.degrees(np.arctan2(np.cross(s_,J['hl'])@u,s_@J['hl'])); d.text((W*c+12,30),name,font=f1,fill=(255,)*3); d.text((W*c+12,2*H1+h-34),f'hips ahead of shoulders: {max(0,g):.0f} degrees',font=f1,fill=(255,220,60))
     d.line([(W,0),(W,2*H1+H3)],fill=(60,70,100),width=2); d.text((2*W-150,30),f'{t*1000:.0f} ms',font=f1,fill=(180,190,220)); return im
 if out.endswith('.png'):
-    T=[-.9,-.45,-.25,-.15,-.09,-.03]; I=[draw(t).resize((480,580)) for t in T]; o=Image.new('RGB',(480*len(T),580)); [o.paste(x,(480*i,0)) for i,x in enumerate(I)]; o.save(out); sys.exit()
+    T=[float(x)/1000 for x in sys.argv[5].split(',')] if len(sys.argv)>5 else [-.9,-.45,-.25,-.15,-.09,-.03]; I=[draw(t).resize((480,580)) for t in T]; o=Image.new('RGB',(480*len(T),580)); [o.paste(x,(480*i,0)) for i,x in enumerate(I)]; o.save(out); sys.exit()
 p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{2*W}x{2*H1+H3}','-r','30','-i','-','-c:v','libx264','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
 S1=[draw(t).tobytes() for t in np.arange(-1.05,.6,1/30)]
 for _ in range(2): [p.stdin.write(x) for x in S1+[S1[-1]]*12]
