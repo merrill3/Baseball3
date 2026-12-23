@@ -1,0 +1,93 @@
+# Pitcher-seasons with 300+ pitches, 2024-26 by season; "has" = 3 % or more of the pitches. KC in CU.
+
+## 2024: share with each type, starters | relievers
+ FF  SP  92.5 [ 88.9,  95.6] n 226 | RP  86.9 [ 83.4,  90.1] n 343
+ SI  SP  63.3 [ 57.1,  69.9] n 226 | RP  61.2 [ 56.0,  66.2] n 343
+ FC  SP  44.2 [ 38.5,  51.3] n 226 | RP  31.2 [ 26.2,  36.2] n 343
+ SL  SP  66.8 [ 60.6,  73.0] n 226 | RP  63.3 [ 58.6,  68.5] n 343
+ ST  SP  39.4 [ 33.2,  45.6] n 226 | RP  35.9 [ 30.9,  40.5] n 343
+ SV  SP   3.1 [  0.9,   5.8] n 226 | RP   1.7 [  0.6,   3.2] n 343
+ CU  SP  69.9 [ 63.7,  76.1] n 226 | RP  29.7 [ 25.4,  34.7] n 343
+ CH  SP  75.7 [ 69.9,  81.0] n 226 | RP  48.1 [ 42.8,  53.4] n 343
+ FS  SP  17.3 [ 12.8,  22.1] n 226 | RP  11.4 [  8.4,  15.2] n 343
+ arsenal size (types at 3 %+): SP 4.72, RP 3.69
+
+## 2025: share with each type, starters | relievers
+ FF  SP  95.7 [ 93.0,  98.3] n 230 | RP  87.5 [ 83.7,  90.7] n 343
+ SI  SP  70.0 [ 64.3,  76.1] n 230 | RP  61.2 [ 56.0,  66.5] n 343
+ FC  SP  46.5 [ 39.6,  53.9] n 230 | RP  35.9 [ 30.9,  40.5] n 343
+ SL  SP  70.0 [ 63.5,  75.2] n 230 | RP  63.6 [ 58.9,  68.8] n 343
+ ST  SP  42.2 [ 36.5,  48.7] n 230 | RP  37.3 [ 32.1,  42.9] n 343
+ SV  SP   3.0 [  1.3,   5.7] n 230 | RP   2.0 [  0.9,   3.8] n 343
+ CU  SP  70.0 [ 63.9,  75.7] n 230 | RP  33.8 [ 29.2,  38.8] n 343
+ CH  SP  75.7 [ 70.0,  81.3] n 230 | RP  48.7 [ 43.4,  54.2] n 343
+ FS  SP  17.4 [ 13.0,  22.2] n 230 | RP  16.9 [ 13.1,  21.0] n 343
+ arsenal size (types at 3 %+): SP 4.90, RP 3.87
+
+## 2026: share with each type, starters | relievers
+ FF  SP  97.3 [ 94.5,  99.1] n 220 | RP  90.1 [ 86.6,  93.3] n 343
+ SI  SP  79.5 [ 74.1,  84.6] n 220 | RP  72.3 [ 67.3,  77.3] n 343
+ FC  SP  53.2 [ 46.4,  60.0] n 220 | RP  34.7 [ 29.7,  39.7] n 343
+ SL  SP  69.5 [ 63.2,  75.9] n 220 | RP  63.8 [ 58.6,  68.5] n 343
+ ST  SP  46.8 [ 40.4,  53.2] n 220 | RP  44.0 [ 39.1,  49.0] n 343
+ SV  SP   3.6 [  1.4,   6.4] n 220 | RP   1.7 [  0.6,   3.5] n 343
+ CU  SP  70.9 [ 65.0,  76.8] n 220 | RP  32.7 [ 27.7,  37.3] n 343
+ CH  SP  79.1 [ 74.1,  84.1] n 220 | RP  51.6 [ 46.6,  56.6] n 343
+ FS  SP  15.5 [ 10.9,  20.5] n 220 | RP  14.9 [ 11.4,  18.7] n 343
+ arsenal size (types at 3 %+): SP 5.15, RP 4.06
+
+## 2025: has ST, by role x throwing hand
+ SP R   44.0 [ 36.6,  52.0] n 175
+ SP L   36.4 [ 23.6,  49.1] n 55
+ RP R   37.3 [ 31.5,  43.2] n 241
+ RP L   37.3 [ 28.4,  47.1] n 102
+## 2025: has ST / SL, by arm slot (degrees), and hand
+ under 25  ST  62.2 [ 50.0,  73.0] n 74   SL  37.8 [ 27.0,  48.6] n 74   RHP ST  60.7 [ 48.2,  73.2] n 56   LHP ST  66.7 [ 44.4,  83.3] n 18
+ 25-35     ST  48.9 [ 40.4,  56.7] n 141   SL  61.0 [ 52.5,  68.8] n 141   RHP ST  51.0 [ 41.8,  61.2] n 98   LHP ST  44.2 [ 30.2,  58.2] n 43
+ 35-45     ST  34.0 [ 27.5,  40.5] n 200   SL  74.5 [ 68.5,  80.0] n 200   RHP ST  33.1 [ 26.1,  40.1] n 157   LHP ST  37.2 [ 23.3,  51.2] n 43
+ 45+       ST  26.6 [ 19.6,  33.5] n 158   SL  73.4 [ 66.5,  79.7] n 158   RHP ST  29.5 [ 20.0,  38.1] n 105   LHP ST  20.8 [  9.4,  32.1] n 53
+## 2025: what a pitcher with / without a sweeper also has (share of pitcher-seasons)
+ with ST     SL  40.4 [ 34.7,  47.1] n 225   CU  40.9 [ 34.7,  47.1] n 225   SL and CU  16.0 [ 11.1,  20.9] n 225   neither SL nor CU  34.7 [ 28.4,  40.4] n 225
+ without ST  SL  82.8 [ 78.7,  86.8] n 348   CU  53.2 [ 48.0,  58.6] n 348   SL and CU  41.4 [ 36.2,  46.8] n 348   neither SL nor CU   5.5 [  3.2,   7.8] n 348
+ among ST throwers: SL  40.4 [ 33.8,  46.7] n 225 ; among SL throwers: ST  24.0 [ 19.8,  28.5] n 379 ; both as share of all  15.9 [ 12.9,  19.2] n 573
+ usage of SL when thrown, SP: mean 18.0 % (p25 10.7 p75 25.3, n 161); when both thrown: SL 15.8 %, ST 12.9 % (n 47)
+ usage of SL when thrown, RP: mean 26.9 % (p25 17.0 p75 37.5, n 218); when both thrown: SL 21.3 %, ST 18.0 % (n 44)
+ usage of ST when thrown, SP: mean 16.6 % (p25 10.3 p75 21.3, n 97); when both thrown: SL 15.8 %, ST 12.9 % (n 47)
+ usage of ST when thrown, RP: mean 23.0 % (p25 14.1 p75 31.2, n 128); when both thrown: SL 21.3 %, ST 18.0 % (n 44)
+
+## 2024-26: has ST, by role x throwing hand
+ SP R   46.5 [ 40.5,  53.0] n 490
+ SP L   32.8 [ 23.0,  42.2] n 186
+ RP R   38.8 [ 34.1,  43.4] n 725
+ RP L   39.8 [ 32.3,  47.2] n 304
+## 2024-26: has ST / SL, by arm slot (degrees), and hand
+ under 25  ST  62.2 [ 53.0,  71.1] n 238   SL  41.6 [ 33.1,  50.2] n 238   RHP ST  63.4 [ 53.4,  73.1] n 164   LHP ST  59.5 [ 43.3,  74.3] n 74
+ 25-35     ST  52.7 [ 46.9,  58.9] n 406   SL  59.9 [ 53.8,  66.0] n 406   RHP ST  54.6 [ 46.4,  61.4] n 293   LHP ST  47.8 [ 36.3,  61.7] n 113
+ 35-45     ST  34.7 [ 30.0,  39.6] n 599   SL  72.0 [ 67.2,  76.3] n 599   RHP ST  34.9 [ 29.4,  40.6] n 450   LHP ST  34.2 [ 24.5,  43.9] n 149
+ 45+       ST  26.2 [ 20.8,  31.6] n 462   SL  74.9 [ 69.8,  80.1] n 462   RHP ST  28.6 [ 22.0,  35.4] n 308   LHP ST  21.4 [ 12.7,  31.1] n 154
+## 2024-26: what a pitcher with / without a sweeper also has (share of pitcher-seasons)
+ with ST     SL  40.5 [ 35.5,  45.5] n 691   CU  42.3 [ 37.0,  47.3] n 691   SL and CU  17.9 [ 14.5,  21.6] n 691   neither SL nor CU  35.2 [ 30.3,  39.7] n 691
+ without ST  SL  82.7 [ 79.7,  86.1] n 1014   CU  50.6 [ 46.3,  55.1] n 1014   SL and CU  38.7 [ 34.7,  42.7] n 1014   neither SL nor CU   5.3 [  3.4,   7.3] n 1014
+ among ST throwers: SL  40.5 [ 35.4,  45.4] n 691 ; among SL throwers: ST  25.0 [ 21.7,  28.7] n 1119 ; both as share of all  16.4 [ 14.1,  18.9] n 1705
+ usage of SL when thrown, SP: mean 18.4 % (p25 10.0 p75 25.5, n 465); when both thrown: SL 14.8 %, ST 12.4 % (n 144)
+ usage of SL when thrown, RP: mean 26.7 % (p25 16.2 p75 36.3, n 654); when both thrown: SL 19.5 %, ST 17.2 % (n 136)
+ usage of ST when thrown, SP: mean 15.7 % (p25 9.0 p75 20.4, n 289); when both thrown: SL 14.8 %, ST 12.4 % (n 144)
+ usage of ST when thrown, RP: mean 23.5 % (p25 13.4 p75 32.4, n 402); when both thrown: SL 19.5 %, ST 17.2 % (n 136)
+
+## Do pitchers with both separate them? pitcher-seasons with 50+ of each: SL less ST (mph, ride in, arm-side break in); 2024-26
+ v   mean 4.05 [3.79, 4.32]  p10 1.37 p50 3.95 p90 6.74  n 230
+ ivb mean 1.62 [1.08, 2.17]  p10 -3.73 p50 1.69 p90 6.85  n 230
+ hb  mean 9.53 [9.21, 9.89]  p10 6.40 p50 9.55 p90 12.94  n 230
+ league-wide (every unit): SL - ST v 3.76 ivb 0.65 hb 9.43
+
+## Question 4: the slurve (SV) against ST and CU (KC in CU), pitcher-seasons with 30+ pitches of the type, 2024-26
+ SV  n   42  speed 81.95 (SD 2.59)  ride -5.12 (SD 3.02)  arm-side break -11.86 (SD 3.80)
+ ST  n  810  speed 82.22 (SD 2.66)  ride 1.07 (SD 3.41)  arm-side break -13.69 (SD 2.75)
+ CU  n  862  speed 80.08 (SD 3.64)  ride -10.08 (SD 4.24)  arm-side break -8.42 (SD 4.09)
+ SL  n 1341  speed 85.99 (SD 2.61)  ride 1.71 (SD 3.32)  arm-side break -4.22 (SD 2.88)
+ SV to ST: gap over that type's SD: speed -0.10, ride -1.81, break 0.67 ; distance 1.94 [1.65, 2.27]
+ SV to CU: gap over that type's SD: speed 0.51, ride 1.17, break -0.84 ; distance 1.53 [1.31, 1.78]
+ SV to SL: gap over that type's SD: speed -1.55, ride -2.06, break -2.65 ; distance 3.70 [3.30, 4.13]
+ SV share of pitches 2024: 0.52 %
+ SV share of pitches 2025: 0.50 %
+ SV share of pitches 2026: 0.45 %
