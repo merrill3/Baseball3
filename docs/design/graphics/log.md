@@ -31,4 +31,34 @@
 **Checked:** 15 different batters: no elbow past 130 degrees, legs reach the ground (worst .8 inch short, the high kicker), all through the same ball; in 40 more, bat speed landed within 2.5 mph and attack angle within 2.4 degrees of what was asked. The plain swing at the study's own pace is within one standard deviation of it on every number but one (the bat's peak, 4 ms late).
 **Still off:** every swing meets the ball in one spot (pitch location is not a dial yet); the hands bend up to 85 degrees at the wrist for a moment just after contact; the pitcher's chest peaks about 50 ms after the hips (about 13 in one study of young pitchers).
 **Tried for more:** Wikimedia turned away most searches (too many requests); the Welch 1995 page refused; Driveline's open recordings could not be attached. Reference files stay out of the repository.
-**Next:** the owner's verdict on the clips, then stop.
+**Next:** the owner's verdict on the swing clip. Then this session ends; the order of work is now `map.md` and `cards/` on the architect's branch.
+
+## Hand-over from the first player session (Dec 23, 2026), for cards 3, 4 and 5
+**The owner's words, in order:** "swings and stance vary wildly player to player, as well as how the player himself looks"; "We need to facilitate that"; "Im opposed to just going off your general memory"; "there's no 'load' step ... There's an unnatural wait after the foot touches the ground, when the motions should be fluid. The lower body is separated from the upper, until that is translated to torso torque"; "The joints are a bit weird in the swings finish btw"; "Ideally these models would be compatible with the engine, like toggling stance and lift angle".
+**Blender:** no program to install: `python3.13 -m venv v; v/bin/pip install bpy==5.3.1 numpy scipy pillow scikit-image` in a scratch folder. It runs on the processor; set `OMP_NUM_THREADS=1` and run four at once (`--part=0/4` to `3/4` with `--threads=1`): about 16 draft frames a minute.
+**Commands** (from `player/`, with that python):
+| Script | Does |
+|---|---|
+| `fit.py`, then `finish.py` | rebuild `swing_fit.json` (seconds) and `swing_finish.json` (about 2 minutes). Keep the old files: `motion.py` cannot load without `swing_fit.json`. Never pipe them into `head`: it kills the write |
+| `motion.py check` | reach, foot slide, speeds, ours against the published numbers, and a table that finds dead moments |
+| `motion.py sticks OUT.png swing side .035 crouch=6 kick=15` | stick figures from side, front, back or top, with any dial |
+| `joints.py`, `lineup.py`, `dials.py` | the follow-through's joints; three players side by side; do the dials do what they say |
+| `player.py OUT.png swing --t=0 --who=kicker --cam=three` | a still. `--cam=side,front,back,three,glove`; `--size`, `--samples`, `--fine` for quality |
+| `player.py DIR/f.png swing --clip --part=0/4 --cam=three --size=480x540 --samples=8 --threads=1` | one quarter of a clip's frames; then `clip.py DIR OUT.mp4 480:540 900 1050` |
+
+**What the owner's photos showed** (stills from five hitters; read off the pictures by eye, so good to about 5%; H is helmet top to ground in the stance or at the leg lift; no scale or clock in them, so they give shapes and order, not speeds):
+| | A: right-handed, side | B: right-handed, very tall, side and behind | C: right-handed, upright, side | D: left-handed, side | E: right-handed, catcher's view |
+|---|---|---|---|---|---|
+| Feet apart, stance | about 32 in on our player | .49 H | .27 H | not shown | open, then closes |
+| Front foot in the leg lift | up 5 in, drawn back 8 to 10 in | up .08 H, drawn back .10 H | up .05, then .10 H, little drawing back | on its toe, then up a little; feet .33 H apart | small lift, toe turned in |
+| Feet apart, landing | about 43 in | .55 H | .57 H | .65 H | - |
+| Hands in the load | 26 in above the belt, down to 14, up to 21 | back by .18 H, staying shoulder high | from the chest back to the shoulder | high, by the ear, drifting back | high by the helmet, down, then up again |
+| Bat in the load | - | from near upright to about 40 degrees, tip over the helmet | from upright to about 55 degrees | about 40 degrees, tip over the helmet | upright, then tipped toward the pitcher |
+| Lean back | 15 at landing, 18 at contact, 31 after | about 30 just after contact | about 8 near contact, 16 after | about 22 in the finish | - |
+| Belt | down 4 in, then forward 12 | stays level | stays level | drops .15 H; the back knee almost touches the ground | - |
+| Finish | two hands, bat level behind | two hands high, bat up behind the helmet | the top hand lets go late, above the helmet; front arm nearly straight behind, bat just below level | two hands by the front shoulder, bat over the helmet | chest to the pitcher, two hands high |
+In all of them the back heel ends straight up and the hips open while the shoulders are still closed; in A, C and D the front toe lifts off the ground after contact (**ours stays flat**).
+**Tried and dropped:** differentiating the study's angle graphs (noisy; its speed graphs are integrated instead); one solver for the whole hand path (slow; moment by moment works); planting the whole front foot at the toe's touch (the dead wait); fading elbow directions by eye in the finish (an arm through the chest); weighting the jersey's cloth over the sleeve's to hide coloured patches (it was the bare arm poking through).
+**Doors that are shut:** Driveline's open recordings (attaching them was refused), the medical library (a human check), Wikimedia's files (too many requests). Do not go round them. Baseball Savant's CSV downloads work.
+**Still wrong, all together:** wrists bend up to about 85 degrees just after contact (`finish.py` starts from the measured hands and only eases into its limits); the front toe stays flat after contact; no bat waggle; one contact point for every pitch; back elbow a little too bent at contact; shoes and chest letters are plain. The pitcher: back foot slides 1.5 in, the leg lift hangs, the chest peaks 52 ms after the hips, everything before the front foot lands is by eye, and it needs reference photos first. Most style dials fade out before contact, so players share one swing and one delivery underneath (the architect measured 1.7 in between players at contact, 0.0 before the pitcher's front foot lands).
+**For new base motions:** `finish.py` is the pattern to copy: soft limits on every joint, weak pulls toward the reference, and smoothness, solved for a whole stretch of time at once.
