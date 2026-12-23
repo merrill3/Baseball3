@@ -8862,4 +8862,79 @@ The architect's: gate 1 near 2 % (1.2), runs down 0.05 to 0.10 (0.11), the sweep
 
 ## 473. Step 4's second reader (DRAFT; Dec 23, 2026; a cloud session on `claude/r24-04-reader`)
 
-READY WITH CHANGES (draft). All 69 season lines pass on seeds 122 to 127. Found so far: the walks drop (-0.36 +- 0.05) is not the choice of pitch but the strike table: `P.zone` was fitted to MLB's zone % by count under the old mix, `zoneType` adds 0.215 to a fastball's chance over another pitch's, so the new mix moves strikes by count. With strikes by count held at today's level walks are 8.85 (today 8.84). Evidence in `tools/lib/audit/r24-04/reader/`.
+**READY WITH CHANGES.** The build is sound and the judge can play as written: **all 69 season lines pass on seeds 122 to 127**, and my own count of the pitches gives the same gates. The changes are to the papers, not to `trial.patch`: **walks don't fall because pitchers choose like MLB's; they fall because the strike table is now counted on top of the new mix.** 472a's limits can stay, its reason can't, and step 4b must be told.
+
+*`js/` on this branch is unchanged. "The build" is `trial.patch`, not touched. Files: `tools/lib/audit/r24-04/reader/`. None of 185-208, 79-90 or 97-99 was played.*
+
+### Fix before the build
+1. **Rewrite 472a's reason and hand step 4b a warning.** `CPU.pitch.zone` (the chance of aiming in the zone, by count) was fitted to MLB's zone % by count with the old mix, and `zoneType` gives a fastball 0.215 more than any other pitch. MLB's zone % already holds MLB's mix. So more fastballs behind and fewer with two strikes now move strikes by count a second time.
+
+| *Measured*, 122-127 | Today | The build | The build, strikes by count held at today's |
+|---|---|---|---|
+| BB % | 8.84 | 8.48 (-0.36 ± 0.05) | **8.85** (0.00 ± 0.13) |
+| K % | 22.29 | 22.94 (+0.64 ± 0.24) | 22.75 (+0.45 ± 0.16) |
+| Runs | 4.50 | 4.40 (-0.11 ± 0.02) | 4.44 (-0.06 ± 0.02) |
+| Zone % less MLB's: 3-0, 3-1, 3-2 (122, 123) | +0.1, -1.9, -0.6 | **+3.0**, +0.3, +0.9 | -0.6, -1.9, -0.4 |
+| The same: 0-2, 1-2 | -0.4, -1.5 | **-2.1, -2.9** | -0.6, -1.5 |
+
+   - **When 4b fits aim by count, walks will probably go back to about 8.8** (*hypothesis*). A 4b guard of "this step's walks ± 0.37" would then fail a good build. Its walks and K % should be read against MLB, or against today's 8.83.
+   - **Smallest fix, if you want it here instead:** the one line `CPU.pitch.zone` in `reader/zone-levers.json`. Every line passes on 122-127 with it, and walks would pass even the guard as first written. **I advise against it now:** it is a different build with six seasons behind it, and starters' four-seamers sit near their edge (31.17 against 31.07).
+2. **Two guards' commands don't run as the rule writes them.** Use these, with `$HEAD` an unsalted copy of commit 98ab2e0 and `$HS`, `$BS` the salted copies:
+   - worth: `r24-04/worthrun.sh $HS $BS build OUT`, the same with `$HS $HS head OUT`, then `python3 tools/lib/audit/r24-03/worth.py OUT head build 104-115`;
+   - ladders: `r24-04/ladders.sh . OUT` (the rule gives no arguments).
+
+### 472a: my view
+- **The limits are fair; the reason given is wrong.** "It fails a build for moving toward MLB" assumed the choice did it. The old guard had caught a real side effect.
+- **I'd still judge with the new limits.** Walks sit 0.01 to 0.06 from MLB's, and no reading of MLB (8.20 or 8.49) puts them out. A bad build isn't let in: today's, half-way and both bad builds still pass 0 %.
+- **What the wider floor costs:** a build could lose another 0.6 to 0.7 points of walks and pass. The report should print the paired change beside the line.
+- **K % as written is right.** Read MLB's way its ceiling is 23.18 instead of 23.21, so nothing turns on it. It is the tightest level: 22.94 here.
+
+### Seeds 122 to 127
+| | Today | Build | Band |
+|---|---|---|---|
+| 1: off MLB's table, % | 26.2 | 1.0 | at most 3 |
+| 2: changeup, same / other side | 10.2 / 11.1 | 4.7 / 16.3 | 4.4 / 15.4 ± 1.5 |
+| Sinker | 16.2 / 16.2 | 21.5 / 11.2 | 21.7 / 11.5 ± 1.5 |
+| Sweeper | 7.8 / 7.7 | 10.5 / 5.0 | 11.2 / 5.2 ± 1.5 |
+| 3: best pitch, two strikes / before | not read | 1.15 / 0.95 | 1.07-1.19 / 0.88-1.00 |
+| 4: runners; 5: 2nd, 3rd time | 0.1; 0.0, 0.0 | -4.3; -6.2, -7.4 | all in |
+| Sweepers' whiffs | 31.56 | 30.95 | 30.46-32.86 |
+| Nearest its edge: relievers' four-seamers, % | | 32.00 | 29.22-32.12 |
+
+### Chance
+| Seasons read | 6 / 12 / 24 |
+|---|---|
+| 110-121, the rule as it stands | 81 / 91 / **95 %** (472's numbers) |
+| 110-127, all 18 | 82 / 93 / **97 %** |
+| 122-127 alone (six seasons: a warning about six, not the build) | 52 / 61 / 67 % |
+
+Today's engine, the half-way build and bad builds A and B: **0 %** each at 24. `lint`: no fault. The script guards aren't in these numbers.
+
+### The measures, counted again on seeds 122 and 123 (`count.js`, `read.py`, without `choice.js` or `fit.py`)
+- **Same answers:** gate 1 1.3 % (today 26.3); sides to 0.1 point; runners -4.1; times through -6.4 and -7.9 by a plainer contrast.
+- **The build throws what the patch says.** I worked every weight out again from `tune.js`: over 332 groups (side and count, runners, time through, role, hand by batter's side) what was thrown is off by chance alone (spread 1.03 and 1.01, 1 is chance; largest 2.7).
+- **Gate 1 is a check of the fit, not proof.** The 192 weights were fitted to the same 192 numbers it reads.
+- **It pools roles and hands, and that hides something:** starters alone are 3.8 % off, relievers 3.9, left-handers 5.7, right-handers 2.7 (today all about 26). Part is noise of two seasons, and part may be real in MLB, whose table isn't split. 472 says so for the table; the size is new.
+- **Fork 9 and 11 are fair.** On our own matchups the build reads 3.7 %, and the side weights come from MLB, not from the fit. Gate 2, which has no reweighting, passes too.
+
+### Worth knowing
+- **The Overall barely moves:** 2,340 pitchers, 0.17 points on average, 2 at most; the best reliever changes on 1 of 180 teams. No refit needed.
+- **An opener or a reliever who starts** gets the reliever's mix and the times-through factor; about 1 % of pitches. MLB's was read on start outings, so that fits.
+- **DESIGN.md line 608** still says "fastballs when behind". I found no such line in the Library or `reference.js`.
+- `trial.patch`'s fingerprint is 4b7f8b84a77e, the stored build seasons' 578d6ef290f8. The only difference is one reworded comment in `overall.js`.
+
+### Checked and fine
+- **Each factor is used once,** in `pitchWeight`; the manager, the Overall and the pitch card all call it. All 8 types have 2 x 12 positive numbers (0.049 to 4.763), and no weight is zero or missing.
+- **Switch hitters** bat from the other side, both hands. **The count index** is right in all 12 counts. Times through is for the game's first pitcher only.
+- **Position players never pitch** in this engine. Exhibition and postseason games use the same call (*read in the code, not counted*).
+- **The judge's order was rehearsed** in a throwaway clone with two spent seeds as "judge" seeds: rule committed, today's engine from 98ab2e0 with `DUMP`, then the build with `LAST=jhead`, then the verdict. It runs, and the missing gate 3 number on today's engine stops nothing.
+- **185 to 208 are unplayed** as far as the repository shows: not in `seeds.json`, no season file on the step's branches. Every file the judge step names exists; `js/` is the same as at 98ab2e0.
+- On the patched copy: `gametest.js 1000 7` passes (0f63df97), `boot-check.js` is clean, and an old save opens and plays on (short form). TESTLINE
+
+### Not verified
+- Worth, ladders, `gates.js`, the time guard, `seasontest.js` and the full old-save run on the build: 472's numbers stand, not re-run.
+- Whether MLB's starters, relievers and left-handers choose differently inside the table.
+- MLB's zone % by count is the 2024-25 line noted in `tune.js`, not measured again.
+
+**How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04/rule.json --trial=122-127 --dir=tools/lib/audit/r24-04/reader/seasons` (add `--build=zone --dir=.../seasons-zone` for the variant, with the head's files copied in).
+**Next:** the architect rules on point 1, then the build (474).
