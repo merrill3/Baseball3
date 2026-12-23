@@ -76,3 +76,10 @@ Mastery's and Velocity's worth (`staffs.js`'s way, leagues 104-115: fails only w
 
 ## 8. Read, not gated
 Relievers' and starters' K % before and after; whiffs by a pitch's rank, engine and MLB; the by-pitch card; splitter and sweeper speed; relievers' role changes; the Arsenal number and Overall by role; the other pairs; an old league played on under the new `use`.
+
+## 8. Written after round 3 on 104-109 and before any season of 110-115 (three rounds of five used)
+- **Two points are fixed, both played once on 110-115.** `named`: only the packet's levers (`point-named.json`, round 2). `byrole`: the same with one **new lever**, `CPU.pitch.relief`, a reliever's factor on `use` (`point-byrole.json`, round 3).
+- **Why a new lever (measured, 104-109):** with one number a type, sliders need at most 13.28 % for starters and at least 15.55 % for relievers; the engine gives 13.26 and 14.95. Moving `use` moves both the same way. With the factor all 16 lines are in.
+- **The point the rule is written for is `byrole`;** `named` is reported beside it.
+- **Still out at both on 104-109:** relievers' sweeper whiffs (33.4 against at most 32.9) and BB % (8.95 against at most 8.92). *Hypothesis:* the luck of these six leagues, which all three rounds share: generated ratings of 30 leagues are the same in both arms, and relievers' sweepers' Mastery, Velocity and Spin are too. **What 110-115 should show if so:** the difference build less head in both near nought. If relievers' sweepers stay over a point above the head's there too, the hypothesis is wrong.
+- A slip: leagues 113-128 were generated (ratings only, no games) for that check, so 113-115's ratings were seen; gates 1 to 5 read 101-130 as planned. No season of 110-115 had been finished or read.

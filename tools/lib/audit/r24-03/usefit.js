@@ -24,3 +24,7 @@ if (a.includes('--fit-liking')) { let best = null; for (let l = 0; l <= 0.8; l +
 use = solve(lk); const m = model(use, lk);
 for (const r of ROLE) console.log(r, 'use', T.map((t, i) => t + ' ' + (m[r].u[i] + off[r][i]).toFixed(1) + ' (' + MLB[r][i].toFixed(1) + ')').join(' '), '| rank misses', miss(m, r).map((x) => x.toFixed(1)).join(' '));
 const o = {}; T.forEach((t, i) => { o['CPU.pitch.use.' + t] = +use[i].toPrecision(3); }); o['CPU.pitch.liking'] = [+lk.toFixed(2), C.liking[1]]; console.log(JSON.stringify(o));
+if (a.includes('--by-role')) { // the NEW lever: each role's own numbers (`relief` = a reliever's factor on `use`)
+  const by = {}; for (const r of ROLE) { let u = use.slice(); for (let k = 0; k < 60; k++) { const g = model(u, lk)[r].u; u = u.map((x, i) => x * Math.pow(MLB[r][i] / Math.max(0.3, g[i] + off[r][i]), 0.8)); } const q = Math.exp(mean(u.map(Math.log)) - mean(use.map(Math.log))); by[r] = u.map((x) => x / q); }
+  const q = {}; for (const r of ROLE) { const m = model(by[r], lk); console.log('by role', r, T.map((t, i) => t + ' ' + (m[r].u[i] + off[r][i]).toFixed(1)).join(' '), '| rank misses', miss(m, r).map((x) => x.toFixed(1)).join(' ')); }
+  T.forEach((t, i) => { q['CPU.pitch.use.' + t] = +by.SP[i].toPrecision(3); }); T.forEach((t, i) => { q['CPU.pitch.relief.' + t] = +(by.RP[i] / by.SP[i]).toPrecision(3); }); q['CPU.pitch.liking'] = [+lk.toFixed(2), C.liking[1]]; console.log(JSON.stringify(q)); }
