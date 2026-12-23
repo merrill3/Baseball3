@@ -1,11 +1,11 @@
 // Browser check of Home in each style (M3 step 3.1 task 6, Session 46; every style from task 8, Session 47): opens
 // index.html from file:// at 1280x800 and 390x844 for each Home style (chosen as Settings stores it) and two teams (by
-// default New York Bodegas and Salt Lake Powder, whose first color is a white) and takes screenshots of Opening Day,
+// default New York Bodegas and Seattle Freeze, whose first color is a pale ice blue) and takes screenshots of Opening Day,
 // mid-season with a sim's reach lit, Sim to a date, a paper page with the header band, and the season over (the last with
 // --full). Checks: no console errors, no sideways scroll, the record and the date on Home match the season, and the text on
 // solid colors reads (4.5:1, measured from the drawn colors; text on a gradient, as on the skyline's sky, is left to the
 // Node tests of its colors). The skyline's clock is fixed (--clock, 7:30 PM by default) so its pictures repeat.
-// Usage: node tools/e2e/home-check.js [--full] [--styles=skyline,seam,pinstripes,jersey] [--teams=NYB,SLC] [--scheme=light|dark] [--clock=HH:MM] [outDir]
+// Usage: node tools/e2e/home-check.js [--full] [--styles=skyline,seam,pinstripes,jersey] [--teams=NYB,SEA] [--scheme=light|dark] [--clock=HH:MM] [outDir]
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -16,7 +16,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const a = argv.find((x) => x.startsWith('--' + k + '=')); return a ? a.split('=')[1] : d; };
 const full = argv.includes('--full');
-const TEAMS = opt('teams', 'NYB,SLC').split(',');
+const TEAMS = opt('teams', 'NYB,SEA').split(',');
 const SCHEMES = opt('scheme', 'light,dark').split(',');
 const STYLES = opt('styles', 'skyline,seam,pinstripes,jersey').split(',');
 const CLOCK = opt('clock', '19:30').split(':').reduce((a, x) => a * 60 + +x, 0);

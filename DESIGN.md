@@ -106,7 +106,7 @@ Baseball1 (merrill3/Baseball1, also called "Diamond Dash") is the reference. Its
 
 ## 6. Teams (owner's choice, Nov 28, 2026, Session 31; replaces the Nov 20 list)
 
-**The league** (owner's choice, Session 31: the owner's own list of cities, leagues and divisions; it replaces the Coast and Heartland Leagues of Nov 20, 2026). Two leagues of three divisions of five. The 16 cities that stay keep their nicknames and colors (owner's choice), except Salt Lake City, whose Brine Shrimp are replaced (owner's choice); the new nicknames, codes and colors, the state teams' home cities and which New York, Chicago and Los Angeles team keeps the old nickname are Claude's drafts, confirmed by the owner in the Session 31 summary ("yes, build it"; any one can still be changed). Montreal plays in the United West, as the owner listed it. The earlier list (Coast League: Atlantic, Gulf, Pacific; Heartland League: Lakes, Central, Desert & Mountain) is in git history (docs version 77).
+**The league** (owner's choice, Session 31: the owner's own list of cities, leagues and divisions; it replaces the Coast and Heartland Leagues of Nov 20, 2026). Two leagues of three divisions of five. **The nicknames, team colors and park names are the owner's choice (Dec 23, 2026)**; `docs/look/teams/teams.json` is the list they come from, and `docs/gameplay/decisions.md` tells the reasons. **Team ids don't change** with a new name (LA4 keeps its old code), and a league saved earlier keeps the names, colors and parks it was made with. The cities' home cities and the codes are as confirmed in Session 31. Montreal plays in the United West, as the owner listed it. The earlier list (Coast League: Atlantic, Gulf, Pacific; Heartland League: Lakes, Central, Desert & Mountain) is in git history (docs version 77), and the nicknames and colors before Dec 23, 2026 are in git history too (docs version 388). The color words below are Claude's.
 
 **United League**
 
@@ -114,49 +114,49 @@ Baseball1 (merrill3/Baseball1, also called "Diamond Dash") is the reference. Its
 |---|---|---|---|---|
 | East | New York Bodegas | NYB | awning green #1F6F43 / tabby orange #D9822B | New York |
 | East | Orlando Swans | ORL | lake teal #2E7F86 / beak orange #E8752C | Orlando |
-| East | Atlanta Peaches | ATL | peach #F4A261 / red clay #A0442B | Atlanta |
-| East | Philadelphia Jawns | PHI | pretzel brown #8A5A2B / mustard #D9A520 | Philadelphia |
+| East | Atlanta Hammers | ATL | maroon #6B1F2E / steel silver #B9C0C6 | Atlanta |
+| East | Philadelphia Bolts | PHI | navy #14264A / bolt yellow #FFD21F | Philadelphia |
 | East | Nashville Pickers | NSH | sunburst #C1661C / denim #2E4A6B | Nashville |
-| Central | Chicago Els | CHE | L-car silver #9EA3A8 / lake blue #1E5C8C | Chicago |
-| Central | Detroit Mittens | DET | steel #5A6470 / mitten red #A8322D | Detroit |
-| Central | Indianapolis Pit Crew | IND | asphalt #232323 / pace-car orange #E8682A | Indianapolis |
-| Central | Michigan Cherries | MI | cherry red #9E1B32 / pine green #2E5339 | Grand Rapids |
-| Central | Wisconsin Curds | WI | cheddar #E89B2F / dairy blue #3D6FA5 | Milwaukee |
-| West | Los Angeles 405s | LA4 | freeway green #006B3F / sign white #EEF0EA | Los Angeles |
-| West | San Francisco Sourdoughs | SF | bridge orange #C0362C / fog #B8BEC2 | San Francisco |
+| Central | Chicago Els | CHE | L-line blue #2B6CB0 / L-car silver #B9BEC4 | Chicago |
+| Central | Detroit Mustangs | DET | red #D31F2B / silver #D5D9DD | Detroit |
+| Central | Indianapolis Pit Crew | IND | black #232323 / white #F4F4F2 | Indianapolis |
+| Central | Michigan Lumberjacks | MI | forest green #2E5B38 / red #C8202F | Grand Rapids |
+| Central | Wisconsin Choppers | WI | leather brown #4F2F1F / cream #EFE3C8 | Milwaukee |
+| West | Los Angeles Condors | LA4 | condor black #26211F / red-orange #C9472B | Los Angeles |
+| West | San Francisco Redwoods | SF | forest green #23452F / redwood #A4533A | San Francisco |
 | West | Phoenix Gilas | PHX | gila orange #E07B39 / gila black #231F20 | Phoenix |
-| West | Seattle Freeze | SEA | evergreen #1D4D3A / frost blue #9FC3D6 | Seattle |
-| West | Montreal Poutine | MTL | fleur-de-lis blue #1F4E9C / fry gold #E0B13A | Montreal |
+| West | Seattle Freeze | SEA | pale ice blue #A9D5E6 / evergreen #1D4D3A | Seattle |
+| West | Montreal Owls | MTL | night blue #1B2F6E / snow white #F3F1E6 | Montreal |
 
 **Diamond League**
 
 | Division | Team | Code | Colors | Home |
 |---|---|---|---|---|
 | East | New York Cabbies | NYC | taxi yellow #F2B705 / asphalt #2B2B2B | New York |
-| East | Toronto Raccoons | TOR | raccoon gray #7A7F84 / Lake Ontario blue #2D5F8B | Toronto |
-| East | Boston Wicked | BOS | brick #8B2F23 / granite #6F7378 | Boston |
-| East | Virginia Hams | VA | smokehouse red #8C2F22 / Blue Ridge blue #4A6FA5 | Richmond |
-| East | Pennsylvania Yinzers | PA | smoke gray #4A4A48 / incline red #B23A2E | Pittsburgh |
-| Central | Chicago Deep Dish | CHD | crust gold #C98A2B / tomato red #B5302A | Chicago |
+| East | Toronto Raccoons | TOR | navy #1F3A5F / silver gray #A9AFB4 | Toronto |
+| East | Boston Harpoons | BOS | sea green #1F5F5B / sail cream #EFE6D2 | Boston |
+| East | Virginia Foxhounds | VA | hunt red #C8272D / tan #C9A56B | Richmond |
+| East | Pennsylvania Stags | PA | brown #5A3A22 / gold #E2B34B | Pittsburgh |
+| Central | Chicago Gales | CHD | sky blue #7DB8E0 / red #C8202F | Chicago |
 | Central | Austin Bats | AUS | dusk purple #4B3A6B / limestone #D8CBB0 | Austin |
 | Central | Ohio Coasters | OH | coaster red #C8352E / track steel #6D7378 | Columbus |
-| Central | Oklahoma City Twisters | OKC | storm gray #5B6470 / red dirt #A4472C | Oklahoma City |
+| Central | Oklahoma City Twisters | OKC | storm navy #2C3B50 / red dirt #D9653B | Oklahoma City |
 | Central | Dakota Pheasants | DAK | pheasant copper #A45A2A / prairie gold #D6B65A | Sioux Falls |
-| West | Los Angeles Taco Trucks | LAT | salsa red #B83A2B / lime #7DB84A | Los Angeles |
+| West | Los Angeles Riptide | LAT | deep sea blue #12355B / aqua #35C2C9 | Los Angeles |
 | West | San Diego Sea Lions | SD | cove blue #1B7BAA / beach sand #E5CB97 | San Diego |
-| West | Salt Lake Powder | SLC | salt white #EEEDE8 / Wasatch blue #3E5C8A | Salt Lake City |
-| West | Las Vegas Locals | LV | neon pink #FF3EA5 / desert night #1A1A2E | Las Vegas |
-| West | New Mexico Chiles | NM | red chile #A82F2A / turquoise #30A3A0 | Albuquerque |
+| West | Salt Lake Racers | SLC | orange #EE6A1F / navy #1D2B45 | Salt Lake City |
+| West | Las Vegas Dealers | LV | near black #1A1A22 / neon pink #FF3EA5 | Las Vegas |
+| West | New Mexico Invaders | NM | night purple #2B1F4D / alien green #7CE04A | Albuquerque |
 
-**New colors for five teams** (the owner's note, Session 48c: some teams' two colors don't go together, "like brown/blue"; which teams and the new colors are Claude's defaults): Montreal's gravy brown becomes fry gold, the 405s' sunset violet becomes sign white, Seattle drops drizzle gray for evergreen and frost blue, San Diego's kelp becomes beach sand, New Mexico's chile green becomes red chile (beside turquoise). The old colors are in git history (docs version 162); a before-and-after sheet is `docs/look/colors/swatches.png`.
+**Color rule** (Claude's, approved by the owner with the colors, Dec 23, 2026): no two teams of a division look alike.
 
-The Pennsylvania Yinzers take the dropped Pittsburgh team's nickname and colors (their home is Pittsburgh); the Salt Lake Powder keep the old colors. Codes: two-team cities add the nickname's first letter (the 405s' is the 4); state teams use the state's postal code (Dakota DAK). Claude's defaults inside the confirmed drafts.
+Codes: two-team cities add a letter (the Los Angeles teams are LA4 and LAT, after their first nicknames); state teams use the state's postal code (Dakota DAK). Claude's defaults.
 
-**Natural rivals** (owner's choice, Session 31: Claude's pairs; each team plays its rival in the other league every season, DESIGN.md section 5's schedule mix): New York Bodegas v. New York Cabbies, Chicago Els v. Chicago Deep Dish, Los Angeles 405s v. Los Angeles Taco Trucks (crosstown), Philadelphia v. Pennsylvania, Michigan v. Ohio, Detroit v. Toronto, Montreal v. Boston, San Francisco v. San Diego, Phoenix v. New Mexico, Seattle v. Salt Lake City, Atlanta v. Virginia, Nashville v. Austin, Orlando v. Las Vegas, Indianapolis v. Oklahoma City, Wisconsin v. Dakota.
+**Natural rivals** (owner's choice, Session 31: Claude's pairs; each team plays its rival in the other league every season, DESIGN.md section 5's schedule mix): New York Bodegas v. New York Cabbies, Chicago Els v. Chicago Gales, Los Angeles Condors v. Los Angeles Riptide (crosstown), Philadelphia v. Pennsylvania, Michigan v. Ohio, Detroit v. Toronto, Montreal v. Boston, San Francisco v. San Diego, Phoenix v. New Mexico, Seattle v. Salt Lake City, Atlanta v. Virginia, Nashville v. Austin, Orlando v. Las Vegas, Indianapolis v. Oklahoma City, Wisconsin v. Dakota.
 
-**Ballparks** (owner's choices, Session 31, inside Session 25's: mild variety, park effects about MLB's): every park has an invented local name (owner's choice; Claude wrote them, the owner can veto any); five parks have an odd shape (owner's choice: "five weirdly shaped parks"; which five and their shapes are Claude's drafts, confirmed in the summary); and every park's air follows its city's real elevation, so the high cities' parks carry the ball farther (owner's choice: "if you find any cities with high altitude, apply it"). New Mexico (Albuquerque, about 5,300 ft) takes the place of Denver's thin air, about +10% runs; Salt Lake City (about 4,200 ft) about +7%; Las Vegas (about 2,000 ft) about +3%; the rest 0–2%. Denver is no longer in the league. The odd five:
+**Ballparks** (owner's choices, Session 31, inside Session 25's: mild variety, park effects about MLB's): every park has an invented local name (owner's choice; Claude wrote them, and the names as they stand are the owner's choice of Dec 23, 2026); five parks have an odd shape (owner's choice: "five weirdly shaped parks"; which five and their shapes are Claude's drafts, confirmed in the summary); and every park's air follows its city's real elevation, so the high cities' parks carry the ball farther (owner's choice: "if you find any cities with high altitude, apply it"). New Mexico (Albuquerque, about 5,300 ft) takes the place of Denver's thin air, about +10% runs; Salt Lake City (about 4,200 ft) about +7%; Las Vegas (about 2,000 ft) about +3%; the rest 0–2%. Denver is no longer in the league. The odd five:
 - **New York Bodegas, The Corner Lot:** squeezed into a city block: a short right field (about 305 ft down the line) behind a very tall wall (about 30 ft).
-- **Pennsylvania Yinzers, Incline Field:** built into a hillside: a deep center field (about 425 ft) up a grassy incline.
+- **Pennsylvania Stags, Incline Field:** built into a hillside: a deep center field (about 425 ft) up a grassy incline.
 - **Chicago Els, Loop Field:** the elevated tracks cut a notch into right-center: a deep pocket there (about 420 ft) beside a short right-field line.
 - **Dakota Pheasants, The Prairie:** the biggest outfield (about 345 / 400 / 435 ft) behind a low wall: the triples park.
 - **Toronto Raccoons, The Ravine:** a triangle: straight walls from each foul pole to a deep point in dead center (about 430 ft), so the alleys are short.
@@ -170,7 +170,7 @@ The other 25 parks' names and sizes are in `js/core/teams.js` (Claude's defaults
 - **Parks in the engine:** each park has a fence by direction (points from the left-field line to the right-field line, straight lines between), a wall height (one, or by direction) and its city's elevation. A game flies every ball in the home team's park (`g.park`); with no park the engine plays the standard park (330 / 375 / 400 ft, an 8-ft wall), which is the league's average one: its air is the league's mean elevation's (806 ft), and the same games come out with or without the code (`gametest.js 1000 7` checksum unchanged). Thinner air lowers the ball's drag and its spin's lift in step: the density is exp(−k × (elevation − 806) / 27,500 ft) of the standard park's, with k 0.2. The real air (k 1) gave New Mexico +56% runs and a sea-level park −7%, far beyond MLB's (Coors Field, the highest, about +10–15% now): the engine's home runs are very sensitive to distance (a mild park 5–10 ft deeper than standard lost about 20% of its home runs), so the air is scaled to the owner's size for the thin-air park instead. Outfielders play half the fence's difference from the standard park deeper or shallower (at most 20 ft). Fielders don't run up the Incline's hill yet (it is the field view's, M4).
 - **The schedule** (built by a parallel agent, Session 24's rule, reviewed and checked here): the owner's mix exactly (13 games against each division rival, 7 against four of the other ten league teams, two from each other division, and 6 against the rest; one 3-game series against each of the 14 non-rivals in the other league; 2 + 2 against the natural rival), 81 home games each; series of 2 to 4 games (120 of four, 630 of three, 30 of two a season); a 186-day calendar: Opening Day on a Thursday (a Thursday-Sunday round), then 26 weeks of a Monday-Thursday round and a Friday-Sunday round, each team one series a round, so every team gets 20 off days (most on travel days) plus a 4-day All-Star break (days 109–112, about 59% of the way, as in MLB 2024); no team plays more than 20 days in a row or sits more than 3 days outside the break; homestands and road trips mostly of 2–4 series. About 0.02 s a schedule. No real dates yet.
 - **The league:** 30 organizations of 40 from one name context (B3.players), so no two players share a name. **The starting balance:** each team's expected wins are 81 plus its active players' wins above replacement (the overall's) against the league's mean team, counted by playing time (regulars, the rotation and the bullpen in full, the bench at a quarter); the 30 teams get targets from a bell curve with a spread of 9 wins (the normal's quantiles at the 30 places: about 100, 96, 93 at the top and 62, 66, 69 at the bottom), given in the order they were drawn (the best-drawn team the top target), and each team's ratings are shifted as the generator's `level` shifts them (hitting, pitching and grades by the shift, fielding and running by half, spread over the whole-number ratings) until its expected wins are on target, within about 0.4 wins. The draws alone already spread the teams about as much (the shifts are about ±1 point). **Roles by profile:** the rotation is the organization's five best starters by the overall as a starter (its five and its three reserve starters), ace first; a wild flamethrower (Velocity 70+, Command 40 or less) goes to the bullpen as its long man when another starter is within 5 points of him; the short relievers' roles go by overall. **The team overall:** 50 for an 81-win team plus 1.3 points a win (about 75 for 100 wins, 25 for 62). A game's lineup is the regulars by hitting value, best first, until step 2.2's managers.
-- **Measured** (`node tools/parks.js`, paired replays, 116,000 plate appearances in each park against the standard one; `node tools/leaguecheck.js --seasons=4`, league seed 1): park effects in runs, New Mexico's Mesa Field +10.8% (home runs +15%), Salt Lake's Wasatch Field +8.1%, Las Vegas +2.2%; the 25 mild parks from +2.2% (Wisconsin's Creamery Park) to −2.5% (Seattle's Drizzle Field); the odd five Toronto's Ravine +5.7% (its short alleys), the Corner Lot −3.0% (home runs −7%: the tall wall stops balls a short fence would let out), Incline Field −4.6%, Loop Field −4.8% (home runs −18%), the Prairie −5.4%; the parks' mean −0.4%. Four seasons of the league: 4.60 runs a team-game with the parks (4.63 without), each team's wins against its expected wins slope 1.02, r 0.91; a season's wins sd 11.4 [MLB 2015–2025 about 12]; 95+ wins in 19 of 120 team-seasons, 100+ in 6, 65 or fewer in 8. The first version let the rotation take the best five of the organization's eight starters (with its reserves): the league's pitching came out better than the calibrated population (4.42–4.52 runs), so reserves come up only for a wild flamethrower (2 of 150 organizations) until the CPU's roster moves (step 2.3). A season takes about 35 s in one process (about 29 s of games; Session 5 measured 25 s with rated teams): inside the owner's hard cap of 1 minute a season (owner's choice, Session 31; section 7).
+- **Measured** (`node tools/parks.js`, paired replays, 116,000 plate appearances in each park against the standard one; `node tools/leaguecheck.js --seasons=4`, league seed 1): park effects in runs, New Mexico's Arroyo Field +10.8% (home runs +15%), Salt Lake's Saltflat Park +8.1%, Las Vegas +2.2%; the 25 mild parks from +2.2% (Wisconsin's Iron Horse Park) to −2.5% (Seattle's Soundview Park); the odd five Toronto's Ravine +5.7% (its short alleys), the Corner Lot −3.0% (home runs −7%: the tall wall stops balls a short fence would let out), Incline Field −4.6%, Loop Field −4.8% (home runs −18%), the Prairie −5.4%; the parks' mean −0.4%. Four seasons of the league: 4.60 runs a team-game with the parks (4.63 without), each team's wins against its expected wins slope 1.02, r 0.91; a season's wins sd 11.4 [MLB 2015–2025 about 12]; 95+ wins in 19 of 120 team-seasons, 100+ in 6, 65 or fewer in 8. The first version let the rotation take the best five of the organization's eight starters (with its reserves): the league's pitching came out better than the calibrated population (4.42–4.52 runs), so reserves come up only for a wild flamethrower (2 of 150 organizations) until the CPU's roster moves (step 2.3). A season takes about 35 s in one process (about 29 s of games; Session 5 measured 25 s with rated teams): inside the owner's hard cap of 1 minute a season (owner's choice, Session 31; section 7).
 
 **Player names** (built in Session 27, M2 step 2.1a task 2; `js/core/names.js`; lists, shares and rules Claude's defaults unless marked):
 - **Groups:** American (63% of players: the U.S. 95%, Canada and Australia), Latin American (27%: the Dominican Republic, Venezuela, Cuba, Puerto Rico, Mexico, Colombia, Panama, Nicaragua), Japanese 2.2%, Korean 1.4%, Taiwanese 1.2%, Dutch and Caribbean 1.8% (Curaçao, Aruba, the Netherlands), Italian 1%, German 1%, Brazilian 1.4%. MLB's mix is about 72% U.S.-born, 26% Latin American and 1.5% Asian; Asia and the others get a little more for variety.

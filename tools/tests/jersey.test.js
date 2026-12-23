@@ -37,10 +37,10 @@ module.exports = function (reg) {
       assert.ok(K.lum(f) <= J.NIGHT + 1e-9, tm.id + ': ' + f);
       assert.strictEqual(J.theme(tm.colors, 'light').tokens['--jy-fabric'], '#f6f4ee');
     }
-    // Salt Lake (a white first color) keys its white outline in light; Detroit (two colors of one brightness) gets a ring.
+    // Indianapolis (a white second color) keys its white outline in light; Michigan (two colors of one brightness) gets a ring.
     const byId = (id) => B3.teams.byId(id).colors;
-    assert.ok(J.theme(byId('SLC'), 'light').info.key, 'Salt Lake: a keyline');
-    assert.ok(J.theme(byId('DET'), 'light').info.gap, 'Detroit: a ring of fabric');
+    assert.ok(J.theme(byId('IND'), 'light').info.key, 'Indianapolis: a keyline');
+    assert.ok(J.theme(byId('MI'), 'light').info.gap, 'Michigan: a ring of fabric');
     assert.strictEqual(J.theme(byId('NYB'), 'light').tokens['--jy-num-fill'], B3.color.hex(B3.color.soft('#1F6F43')), 'the Bodegas wear their green, softened');
     assert.ok(J.theme(byId('NYB'), 'light').info.fillIsFirst);
   });

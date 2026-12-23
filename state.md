@@ -9052,3 +9052,21 @@ No old test changed. Four new ones in `manager.test.js`: the choice by side (a s
 - **What "passes" means** (as put to the owner): one point meets **every** target at once. The targets are written down before the reach check plays a season; a near miss isn't a pass. If it doesn't pass, 4b2 closes with its limit named and R goes on to 4c and 5.
 - **One build, one judge.** If it fails, any further try needs the owner again.
 - **Also the owner's, the same day:** graphics stays halted for now.
+
+## 475b. The 30 teams' new names, colors and parks are in the game (Dec 23, 2026; `claude/r24-team-names`)
+
+**Changed.** `js/core/teams.js` takes every nickname, color pair and park name from `docs/look/teams/teams.json` (written by script); ids and everything else in the rows are as before. Atlanta's scene has leafy trees and no fruit; Virginia lost the smokehouse, the Gales the oven. DESIGN.md section 6 (tables, rivals, odd parks, park names; the color words are Claude's) and the comments in `teams.js`. Docs version 389. New test `tools/tests/teamnames.test.js`.
+
+**Tests whose examples moved** (they used a team's old color to show a color rule; no rule changed): the jersey keyline is now Indianapolis and the ring Michigan; the pinstripes color swap is now exactly PHI, IND, LA4, LV and NM at night (before: Salt Lake by day and Indianapolis at night) and the one-brightness pair is Michigan; the dimmed light color on the skyline is Seattle. `home-check.js` takes Seattle by default, not Salt Lake.
+
+**Checked.** `test.js` 355 passed; `gametest.js 1000 7` checksum 0f63df97; boot check; `home-check.js` and `teams-check.js` for Seattle, Las Vegas, Indianapolis and Salt Lake in all four styles, light and dark, both sizes (lowest text contrast 4.53:1, needs 4.5); `save-check.js`. No old nickname or park name is left in `js/`, `css/`, `index.html`, tests or the three docs, apart from the drawing code's own words for the smokehouse and oven (no team uses them now).
+
+**Pictures** in `docs/look/teams/shots/`: one sheet per team (mid-season; compressed, so fine detail is soft). The folder is in `.gitignore`, so they were force-added like the other shots.
+
+**Old saves** (read from the code, not tried with a real old save): a league stores each team's name, colors and park, so it keeps the old ones. The city's scene and sky come from today's `B3.teams`, so an old league shows the new scene under the old name. No migration.
+
+**For the owner or the architect, not changed:**
+- **Night jersey chips** (`jersey-chips-night-and-day.png`): the small team chip uses the raw first color, so a near-black one (Pit Crew, Dealers in the picture; likely Condors and Invaders too) almost vanishes, leaving its stripe of the second color. The team name beside it reads. Pit Crew had this before.
+- **Pinstripes at night:** five teams now swap which color marks wins (above), so their losses draw as a grayed version of the dark first color.
+
+**Not looked at:** the other 26 teams' home screens by eye (the contrast tests cover all 30).
