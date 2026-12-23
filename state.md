@@ -7781,3 +7781,19 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - SV joins CU. Color `#d1569f` for ST.
 
 **How to test:** copy `js/ tools/ css/ index.html` to two scratch folders, apply `r24b/build.patch` in one (`patch -p1`), run `r24a2/salted.sh` on both, then `SALT=104- node tools/lib/audit/r24b/season.js COPY 104 head-104.json` for each arm and seed, and `node tools/lib/audit/r24b/report.js DIR`. Worth: `[SWAP=ST] node tools/lib/audit/r24b/worth.js COPY 104 800 out.json mastery`.
+
+## 442. The sweeper's report reviewed; one owner's question on arsenal sizes; the platoon item found unbuilt (Dec 23, 2026; the architect, session 3)
+- **441 merged. The sweeper can go in as a table split** (goal "sweeper", still 0 of 2). The numbers are the packet's; I read the build patch and the tables, and re-ran none of the seasons.
+- **The one thing that needs the owner: arsenal sizes.** Today's sizes are the owner's choice from Session 2 (starters 3 to 6, mostly 4; relievers 2 to 4, mostly 2 and 4 very rarely). MLB 2024-26, my read (`r24b/arsenal-sizes.py`; pitcher-seasons of 300+ pitches, a pitch counted at 3 % of use or more; slurves and knuckle curves as curves):
+
+| | MLB mean | MLB most often | The engine's draw |
+|---|---|---|---|
+| Starters (675) | 4.91 | 5 (38 %), 4 (29), 6 (23) | about 4.1: 4 (48 %), 5 (26), 3 (22) |
+| Relievers (1,028) | 3.88 | 4 (37 %), 3 (28), 5 (21); 2 only 9 | about 2.5: 2 (55 %), 3 (37), 4 (8) |
+
+  The gap doesn't hang on the 3 % line: at 10 % of use, relievers still average 3.19 and 21 % have two.
+- **Why it matters now:** if a sweeper replaces another pitch, curves, change-ups and cutters lose 1.4 to 2.5 points of use, away from MLB's for curves (9.0 % in 2025; head 7.2, build 5.5) and change-ups (10.4; 9.6, 7.1).
+- **If the owner says MLB's sizes** (recommended): in R2.4b a sweeper is added on top wherever the pitcher has room; R2.4c's generation then sets every size. **If the owner keeps today's sizes:** the sweeper replaces a pitch, and the lost use is refitted by the mix.
+- **The platoon gap has a home.** `spec.md` 52 (signed off) lists "platoon from break side (G-PLAT)" for R2.1/R2.3; it was moved to R2.3 (`phase2-r21.md` 14) and never built: `PLATOON` is still one flat number. 3.7 builds it as one factor per pitch type, set for the sweeper only (1 for every other type, so they play as today); the sinker's, X3's other pass, is set in R2.5b if the scoreboard asks for it.
+- **The sweeper's exit speed (88.2 against 85.9 mph) is named, not gated:** exit speed by pitch type is goal A's closed limit (407).
+- **Still to write:** 3.7, once the question is answered; then its reader, then try 1.

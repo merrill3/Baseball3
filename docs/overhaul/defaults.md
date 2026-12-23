@@ -359,3 +359,5 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 23 | C | A team out of fit hitters makes an emergency recall, else plays a day-to-day hitter | count day-to-day hitters as hurt each morning (changes every season) | phase2-r24 3.5 | Claude's default |
 | Dec 23 | S | The sweeper is measured in its own packet (every table, every band, a first untuned build) before the ship packet is written | one ship packet, as first outlined | phase2-r24 3.6 | Claude's default |
 | Dec 23 | C | Slurves (0.5 % of pitches) join the sweeper or the curveball, whichever they are nearer | a type of their own | phase2-r24 3.6 | Claude's default |
+| Dec 23 | S | Platoon by pitch type (spec 52, never built) goes into the sweeper's ship packet, set for the sweeper only | leave the sweeper's platoon gap as a known miss; build it for every type now | state 442 | Claude's default |
+| Dec 23 | C | Slurves join the curveball (measured nearer: 1.53 SDs against 1.94) | the sweeper | state 441 | Claude's default |
