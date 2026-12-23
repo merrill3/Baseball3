@@ -7855,3 +7855,11 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **Answered in `phase2-r24.md` 3.7a.** Accepted: the shares refitted first, a curve lever, gate 5 and the whiff guard reworded, a worth guard with a named script, numbers written out. Different from its suggestion: old saves need no flag, because `main`'s saves are version 1 and the overhaul doesn't load them.
 - **Gate 5 and the whiff guard are looser than 3.7 wrote them.** Changed before any judge seed, because the old wording failed builds by luck alone; said here so the review can check it (charter 5.12).
 - **Sent:** Opus medium, a cloud session, branch `claude/r24b-sweeper`, try 1 of 2.
+
+## 451. Wasted packets counted, and a ready-to-send gate (Dec 23, 2026; the architect, session 3)
+- **The owner:** R needn't be done sooner; the worry is packets wasted by bad planning.
+- **Counted from `outcomes.md`:** 23 runs meant to ship since R2.3's second half. **12 ended without shipping with my planning named as a cause** ("spec error", alone or with noise or a real limit); 6 of those are movement's seven ship runs. The routine of Dec 19 (a second reader, two strikes) didn't stop them: movement came after it.
+- **Why it didn't:** the readers mostly read, and the plan's faults showed only when something was played. Movement's plan broke at a new place each run. The sweeper's reader played six seasons first and found all four faults for the price of one reader.
+- **So:** `r24/map.md` 2b, a gate before sending: a trial played, the rule tested both ways, levers listed, guards with scripts that run, targets on enough seasons, a reader who replays. A run stopped by its plan is rehearsed to the end before it goes out again; a second one goes to the owner first.
+- **The shared judge (T1) becomes step 1b** instead of waiting for the review: about ten ship steps are ahead, each of which would otherwise write its own rule and judge by hand.
+- **Not covered:** a real limit of the engine can still end a step. That is found sooner, not avoided. The sweeper went out before this gate; its reader's trial covers lines 1 and 2 except the guard on Mastery's and Spin's worth, which has never been run.

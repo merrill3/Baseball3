@@ -9,6 +9,7 @@
 |---|---|---|---|---|---|
 | | **A. The missing pitch** | | | | |
 | 1 | The sweeper | Does it fly, miss bats and split by side like MLB's? | ship | R2.4b, 3.7 | sent, try 1 of 2 (3.7 with 3.7a) |
+| 1b | One shared judge | Can one tool test any step's rule before the step is sent? (tools only) | tooling | the routine's T1 | next; written from the sweeper's judge |
 | | **B. What gets thrown** | | | | |
 | 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | to write |
 | 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | 0 of 2 |
@@ -44,6 +45,19 @@
 9. **Every ship step also guards** the season's time (90 s), the save's size (about 3.6 MB) and old saves. It matters most in 1, 3, 7b and 8, which add saved data.
 10. **After 7, steps 4's and 6's rows are read again** (movement changes both); after 12, 3's and 4's.
 
+## 2b. Ready to send? (every ship step, from step 3 on; the owner's worry, Dec 23: "needlessly wasting packets because of bad planning")
+A step isn't sent until each line has a yes with its evidence in the brief. **One no: it isn't sent.**
+1. **A trial was played:** a scratch build on six old seasons, with every gate and guard read. All of them pass together at one point.
+2. **The rule was tested both ways** on those seasons: a good build passes at least 85 % of the time, and today's engine fails it (or the gap it is meant to close is shown to be caught). A rule that fails good builds or passes bad ones is rewritten first.
+3. **Every gated number has a lever,** or a measured reason why it stays put. The per-type tables searched are listed.
+4. **Every guard names its script,** and the script has been run on today's engine.
+5. **Targets come from all the seasons that hold still,** with their intervals.
+6. **A second reader has replayed 1 and 2,** not only read the text.
+
+**When a run stops because of the plan** (not because of the engine): the whole plan is rehearsed to the end on old seasons, judge included, before it goes out again. Movement's stops were found one at a time, a run each. **A second such stop on the same step: the owner is told, with what it cost, before anything more is sent on it.**
+
+**Counted at every hand-off:** packets sent, and how many ended without shipping because of the plan (`outcomes.md`, "spec error").
+
 ## 3. Loose ends, each with a home (nothing is dropped by silence; the review checks this table)
 | Loose end | From | Home |
 |---|---|---|
@@ -73,7 +87,7 @@
 | Knuckle curve, slurve and forkball as variants; the two-seamer's name (owner's choices, Dec 12 and 13) | `phase1-plan.md` 71 | after R's merge |
 | The Overall, `PIT.soft`, liners and doubles | 407, 409 | R2.5 |
 | Rows fitted on 2025 alone | 447 | R2.5m |
-| One shared judge script (T1), unbuilt | routine | the review decides |
+| One shared judge script (T1) | routine | 1b |
 
 ## 4. Done
 The exporter fix (393) · the contact pass, goals A and B closed (407, 409) · the seam effect measured (412) · movement, two tries (428, 434) and its cause (436, 438, 446) · a season never stops for want of a hitter (440) · the sweeper measured (441)
