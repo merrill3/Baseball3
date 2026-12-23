@@ -1,7 +1,7 @@
 // A season's pitch choice as MLB's is read (R2.4 step 4): by batter's side, count, runners and time through the order. season.js stores it as
 // "choice" in a season's file. Pitcher-seasons of 300+ pitches, a pitch owned at 3 % or more, as r24-02/part4.py.
 //   O, E: [type][side x 12 + balls x 3 + strikes]  the owners' pitches there, and their pitches there x their own season use (ratio = O / E)
-//   Os, Es   the same with each side counted as often as MLB's pitchers face it (OPP): our batters are of the other side less often, and a season
+//   Os, Es   the same with each side counted as often as MLB's right- and left-handers face it (OPP): our batters are of the other side less often, and a season
 //          use over other matchups can't have MLB's ratios (r24-04/fork.md 9)
 //   risp   fastballs with a runner on second or third less bases empty, within pitcher, side and count, points (r24-02/checks.py)
 //   tto2, tto3   fastballs the 2nd and the 3rd or later time through less the 1st, start outings, side and count held, points (part4.py)
@@ -26,7 +26,7 @@ function watch(B3) {
   B3.game.sim = function (o) { W.cur = []; const g = sim.apply(this, arguments); if (o.type === 'regular') for (const x of W.cur) W.all.push(x); W.cur = []; return g; };
   return W;
 }
-const OPP = 0.563; // MLB 2024-26's share of pitches to a batter of the other side (state.md 459)
+const OPP = { R: 0.5131, L: 0.6925 }; // MLB 2024-26's share of pitches to a batter of the other side, by the pitcher's hand (r24-04/mlbread.py)
 const zero = (n) => new Float64Array(n), sum = (a) => a.reduce((x, y) => x + y, 0);
 
 // The factor k on one pitch's weight that makes its expected use the seen one: units of [N, p, n]
@@ -47,10 +47,11 @@ function read(rows, W, WT, last) {
   const q = (u) => n[u] >= 300, O = T.map(() => zero(24)), E = T.map(() => zero(24)), O2 = T.map(() => zero(24)), E2 = T.map(() => zero(24));
   for (let u = 0; u < U; u++) if (q(u)) for (let c = 0; c < 24; c++) for (let t = 0; t < 8; t++) if (own[u][t] > 0) { // O2, E2: every pitch thrown at all, as putaway.py
     O2[t][c] += C[u][c][t]; E2[t][c] += N[u][c] * own[u][t]; if (own[u][t] >= 0.03) { O[t][c] += C[u][c][t]; E[t][c] += N[u][c] * own[u][t]; } }
-  const side = [0, 0]; for (let u = 0; u < U; u++) for (let c = 0; c < 24; c++) side[c >= 12 ? 1 : 0] += N[u][c];
-  const ws = [(1 - OPP) * (side[0] + side[1]) / side[0], OPP * (side[0] + side[1]) / side[1]], Os = T.map(() => zero(24)), Es = T.map(() => zero(24));
-  for (let u = 0; u < U; u++) if (q(u)) { let nn = 0; const o = zero(8); for (let c = 0; c < 24; c++) { const w = ws[c >= 12 ? 1 : 0]; nn += w * N[u][c]; for (let t = 0; t < 8; t++) o[t] += w * C[u][c][t]; }
-    for (let c = 0; c < 24; c++) for (let t = 0; t < 8; t++) if (own[u][t] >= 0.03) { const w = ws[c >= 12 ? 1 : 0]; Os[t][c] += w * C[u][c][t]; Es[t][c] += w * N[u][c] * o[t] / nn; } }
+  const hand = ids.map(() => 'R'), side = { R: [0, 0], L: [0, 0] }; for (const x of R) hand[x.u] = x.r.throws === 'L' ? 'L' : 'R';
+  for (let u = 0; u < U; u++) for (let c = 0; c < 24; c++) side[hand[u]][c >= 12 ? 1 : 0] += N[u][c];
+  const all = (h) => side[h][0] + side[h][1], ws = {}, Os = T.map(() => zero(24)), Es = T.map(() => zero(24)); for (const h of ['R', 'L']) ws[h] = all(h) ? [(1 - OPP[h]) * all(h) / side[h][0], OPP[h] * all(h) / side[h][1]] : [1, 1];
+  for (let u = 0; u < U; u++) if (q(u)) { let nn = 0; const v = ws[hand[u]], o = zero(8); for (let c = 0; c < 24; c++) { const w = v[c >= 12 ? 1 : 0]; nn += w * N[u][c]; for (let t = 0; t < 8; t++) o[t] += w * C[u][c][t]; }
+    for (let c = 0; c < 24; c++) for (let t = 0; t < 8; t++) if (own[u][t] >= 0.03) { const w = v[c >= 12 ? 1 : 0]; Os[t][c] += w * C[u][c][t]; Es[t][c] += w * N[u][c] * o[t] / nn; } }
   const expect = (O, E) => { const m = []; for (let u = 0; u < U; u++) { m.push([]); if (q(u)) for (let c = 0; c < 24; c++) { const w = T.map((_, t) => (own[u][t] > 0 && E[t][c] > 0 ? own[u][t] * O[t][c] / E[t][c] : 0)), s = sum(w); m[u].push(w.map((x) => x / s)); } } return m; };
   // Runners: every pitcher of 250+ batters
   const cell = {}; for (const x of R) if (bf[x.u] >= 250 && x.on !== 1) { const k = x.u * 24 + x.c, a = cell[k] || (cell[k] = [0, 0, 0, 0]), i = x.on === 2 ? 0 : 2; a[i]++; if (x.t < 3) a[i + 1]++; }
@@ -68,7 +69,7 @@ function read(rows, W, WT, last) {
     best[ids[u]] = v; pick[u] = q(u) ? top(true) : undefined;
   }
   const P2 = expect(O2, E2), put = (of) => { const two = [], before = []; let k = 0; for (let u = 0; u < U; u++) { const t = q(u) ? of(u) : undefined; if (t === undefined || !(own[u][t] > 0)) continue; k++; for (let c = 0; c < 24; c++) if (N[u][c]) (c % 3 === 2 ? two : before).push([N[u][c], P2[u][c][t], C[u][c][t]]); } return { two: factor(two), before: factor(before), n: k }; };
-  const flat = (M) => M.map((x) => Array.from(x, (y) => +y.toFixed(1))), out = { O: flat(O), E: flat(E), Os: flat(Os), Es: flat(Es), opp: 100 * side[1] / (side[0] + side[1]), risp: 100 * num / den, tto2: tto(2), tto3: tto(3), put: { whiff: put((u) => pick[u]), rated: put((u) => ti[W.best[ids[u]]]) }, byTime: {} };
+  const flat = (M) => M.map((x) => Array.from(x, (y) => +y.toFixed(1))), out = { O: flat(O), E: flat(E), Os: flat(Os), Es: flat(Es), opp: 100 * (side.R[1] + side.L[1]) / (all('R') + all('L')), oppR: 100 * side.R[1] / all('R'), oppL: 100 * side.L[1] / all('L'), left: 100 * all('L') / (all('R') + all('L')), risp: 100 * num / den, tto2: tto(2), tto3: tto(3), put: { whiff: put((u) => pick[u]), rated: put((u) => ti[W.best[ids[u]]]) }, byTime: {} };
   if (last) out.put.last = put((u) => { const v = last[ids[u]]; if (!v) return undefined; const l = T.map((_, t) => t).filter((t) => v[t] !== null && own[u][t] >= 0.05); return l.length >= 2 ? l.sort((a, b) => v[b] - v[a])[0] : undefined; });
   const bt = {}; for (const x of R) if (x.tto && x.r.pa && x.r.evt !== 'sac_bunt' && x.r.evt !== 'catcher_interf') { const b = bt[x.tto] || (bt[x.tto] = [0, 0, 0]); b[0]++; b[1] += WT[x.r.evt] || 0; b[2] += x.r.k; }
   for (const k in bt) out.byTime[k] = { pa: bt[k][0], woba: bt[k][1] / bt[k][0], k: 100 * bt[k][2] / bt[k][0] };

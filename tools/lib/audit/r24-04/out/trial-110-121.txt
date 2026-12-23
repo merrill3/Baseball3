@@ -1,14 +1,14 @@
 A TRIAL on build against head, seasons 110-121: not a verdict
 
-1 table | 1.01 | head 26.32 | [0.00, 3.00] | pass
+1 table | 1.16 | head 26.31 | [0.00, 3.00] | pass
 2 CH same | 4.83 | head 10.39 | [2.86, 5.86] | pass
 2 CH opp | 16.17 | head 11.02 | [13.89, 16.89] | pass
 2 SI same | 21.24 | head 16.00 | [20.24, 23.24] | pass
 2 SI opp | 11.29 | head 16.24 | [10.02, 13.02] | pass
 2 ST same | 10.84 | head 7.95 | [9.75, 12.75] | pass
 2 ST opp | 5.01 | head 7.67 | [3.67, 6.67] | pass
-3 best, two | 1.146 | head 1.143 | [1.070, 1.190] | pass
-3 best, before | 0.950 | head 0.944 | [0.880, 1.000] | pass
+3 best, two | 1.147 | head 1.145 | [1.070, 1.190] | pass
+3 best, before | 0.954 | head 0.943 | [0.880, 1.000] | pass
 4 runners | -4.30 | head -0.05 | [-5.40, -3.40] | pass
 5 second time | -6.16 | head 0.05 | [-7.70, -4.70] | pass
 5 third time | -7.46 | head 0.05 | [-8.90, -5.90] | pass

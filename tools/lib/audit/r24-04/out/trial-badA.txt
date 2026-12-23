@@ -1,14 +1,14 @@
 A TRIAL on badA against head, seasons 110-115: not a verdict
 
-1 table | 10.85 | head 26.22 | [0.00, 3.00] | MISS
+1 table | 10.73 | head 26.21 | [0.00, 3.00] | MISS
 2 CH same | 7.08 | head 10.23 | [2.86, 5.86] | MISS
 2 CH opp | 11.02 | head 11.03 | [13.89, 16.89] | MISS
 2 SI same | 19.42 | head 15.86 | [20.24, 23.24] | MISS
 2 SI opp | 15.47 | head 16.09 | [10.02, 13.02] | MISS
 2 ST same | 9.99 | head 7.94 | [9.75, 12.75] | pass
 2 ST opp | 6.76 | head 7.55 | [3.67, 6.67] | MISS
-3 best, two | 1.136 | head 1.144 | [1.070, 1.190] | pass
-3 best, before | 0.952 | head 0.943 | [0.880, 1.000] | pass
+3 best, two | 1.141 | head 1.151 | [1.070, 1.190] | pass
+3 best, before | 0.951 | head 0.940 | [0.880, 1.000] | pass
 4 runners | -4.29 | head -0.13 | [-5.40, -3.40] | pass
 5 second time | -6.21 | head -0.09 | [-7.70, -4.70] | pass
 5 third time | -7.43 | head -0.02 | [-8.90, -5.90] | pass
