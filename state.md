@@ -7863,3 +7863,8 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **So:** `r24/map.md` 2b, a gate before sending: a trial played, the rule tested both ways, levers listed, guards with scripts that run, targets on enough seasons, a reader who replays. A run stopped by its plan is rehearsed to the end before it goes out again; a second one goes to the owner first.
 - **The shared judge (T1) becomes step 1b** instead of waiting for the review: about ten ship steps are ahead, each of which would otherwise write its own rule and judge by hand.
 - **Not covered:** a real limit of the engine can still end a step. That is found sooner, not avoided. The sweeper went out before this gate; its reader's trial covers lines 1 and 2 except the guard on Mastery's and Spin's worth, which has never been run.
+
+## 452. The owner's rule: match MLB (Dec 23, 2026; the architect, session 3)
+- **Owner's words:** "my response for most of these questions will just be to match mlb. And I trust you to decide whether to limit the dataset to 2024 to 2026 or use full 2021 to 2026 data, depending on whether its fluctuation over the years is high or low."
+- **Written into `r24/map.md`** section 2, rules 7 (how the seasons are chosen; the test is Claude's default) and 7b (what is still asked).
+- **It settles the open question on pitch aiming (449):** if step 2 finds the aim off MLB's, step 4b goes into R. Claude's reading of the rule, told to the owner.

@@ -39,8 +39,9 @@
 4. **A brief that is out isn't added to.** Anything new goes to section 3 and gets a step there.
 5. **A step's tries aren't reset by splitting it.** B's and C's splits were made before any try was used; movement keeps its count.
 6. **Before any "no lever" claim:** the engine's per-type tables are searched and listed (446).
-7. **A noisy target comes from all six seasons,** not 2025 alone (447).
+7. **Which seasons** (the owner leaves it to Claude, Dec 23, by how much a number moves over the years). Test each number: 2021-23 against 2024-26, and the trend by season. **Steady** (the two halves agree within 2 standard errors, or differ by too little to matter in play): all six seasons. **Moving:** 2024-26. **Changed by a rule** (2023's bigger bases, pitch clock and shift limits: steals, grounders, positioning): only seasons under today's rules. Never one season alone (447). The brief says which and why.
 
+7b. **When a question comes up, the answer is to match MLB** (owner's rule, Dec 23: "my response for most of these questions will just be to match mlb"). Claude decides it so and reports it. **Still asked:** merging to `main`; a try beyond the rules; dropping or changing an owner's choice; a question MLB's data can't answer.
 8. **Step numbers never change.** A new step takes a letter (7b), so older notes stay right.
 9. **Every ship step also guards** the season's time (90 s), the save's size (about 3.6 MB) and old saves. It matters most in 1, 3, 7b and 8, which add saved data.
 10. **After 7, steps 4's and 6's rows are read again** (movement changes both); after 12, 3's and 4's.
@@ -82,7 +83,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | The Movement number on the player page ("waits for R2.4") | `ARCHITECTURE.md` | 7b |
 | **The aging table for M6** (owner's OK, Dec 11) | state 635 | 12b |
 | Ratings below 20 and the slots' ceilings | `phase1-plan.md` 71 | 12 |
-| **The pitch-location pass** (never scheduled): where each type is aimed, the tunnel, and **Game Calling, which does nothing until then** (owner's choice, Dec 19) | 351, 361 | 2 reads aim by batter's side; the owner then decides: a step 4b, or after R |
+| **The pitch-location pass** (never scheduled): where each type is aimed, the tunnel, and **Game Calling, which does nothing until then** (owner's choice, Dec 19) | 351, 361 | 2 reads the aim; if it is off MLB's, a step 4b in R (by the owner's match-MLB rule, Dec 23) |
 | Each pitch priced by its real shape in the Overall, efficiency included | `phase1-plan.md` 71 | R2.5c |
 | Knuckle curve, slurve and forkball as variants; the two-seamer's name (owner's choices, Dec 12 and 13) | `phase1-plan.md` 71 | after R's merge |
 | The Overall, `PIT.soft`, liners and doubles | 407, 409 | R2.5 |
