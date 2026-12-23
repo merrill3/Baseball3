@@ -1,5 +1,5 @@
 # Card 8: 30 park shapes
-*Written Dec 23, 2026. Not started: it waits for the swing session's hand-over, so that at most two graphics sessions run at once, and for the owner's go.*
+*Written and started Dec 23, 2026 (the owner: "Yup, combine them and start the parks").*
 
 **The owner:** too many stadiums are "uniform and symmetrical compared to actual mlb". Through the ratings architect (Dec 23): "Yup, start the park shapes session once the swing is handed over", and "we need a talk on the team names, some of them are kinda weird, like taco trucks lol".
 **What:** 30 invented park shapes as flat plans, picked by the owner, and one data file. No renders.

@@ -28,7 +28,7 @@
 | # | Piece | Status |
 |---|---|---|
 | 1 | The ball | **in gold** (owner, Dec 23: "keep this ball ... Looking beyond my expectations so far!") |
-| 2 | The player, first session: one swing, one windup, the body | **handed over and merged** (f309034, Dec 23; three faults fixed, load now follows the studies, swing settings in `player/params.py`). The owner's verdict on this swing is still open. No full Blender clips: the swing goes onto the live body (`live/export.py`) once they say yes |
+| 2 | The player, first session: one swing, one windup, the body | **handed over and merged** (f309034, Dec 23; three faults fixed, load now follows the studies, swing settings in `player/params.py`). The owner, Dec 23: "Yup, combine them and start the parks": the swing goes onto the live body (`live/export.py`) and is judged there, moving |
 | 2b | **Players drawn live, a small test** (`cards/02b-live.md`) | **done** and merged (owner, Dec 23: "done well"). **60 pictures a second on the owner's phone** ("Oh 60 pictures a second BTW"). It carries on as card 3 |
 | 2c | **The stance after MLB's data** (`cards/02c-stance.md`) | after 5 (the owner, Dec 23: "Yup, do the pitchers before the batting stances") |
 | 3 | **The body, hips first** (`cards/03-body.md`) | **running**: look 1 (the shape) has the owner's yes, "Yes, add the uniform"; look 2, the uniform, is being made, moved up: the owner asked for a new session because the render is "kinda inhuman, especially at the hips" |
@@ -36,7 +36,7 @@
 | 5 | **Deliveries:** the same (`cards/05-deliveries.md`) | **next after 3**, before 2c and 4 (the owner, Dec 23: "Yup, do the pitchers before the batting stances"; "We need more focus on pitchers tbh"); starts once 2 is handed over and 3 is done, with the owner's clips |
 | 6 | Linked to the engine's numbers | outline below |
 | 7 | Uniforms and looks | outline below |
-| 8 | **30 park shapes**, to pick from (`cards/08-parks.md`) | card ready; starts when 2 is handed over (the owner's yes, through the ratings architect, Dec 23). At most two graphics sessions at once |
+| 8 | **30 park shapes**, to pick from (`cards/08-parks.md`) | **running** (the owner, Dec 23: "Yup, combine them and start the parks"). At most two graphics sessions at once |
 | 9 | One finished stadium, day and night | after 8 |
 | 10 | The other 29 parks | packets, after 9 is in gold |
 
