@@ -1,0 +1,106 @@
+ARSENALS (3 %; engine all six seasons | MLB 2024-26)
+  size SP: engine 4.40 [4.35, 4.45] n=1393 | MLB 4.91 [4.82, 5.00] n=717
+     % with 1..7 pitches, engine | MLB: 1: 0.0|0.0, 2: 0.5|0.1, 3: 14.8|5.4, 4: 40.2|29.7, 5: 33.2|37.7, 6: 11.3|22.7, 7: 0.0|4.0
+  size RP: engine 2.91 [2.87, 2.94] n=2179 | MLB 3.83 [3.75, 3.92] n=986
+     % with 1..7 pitches, engine | MLB: 1: 0.0|0.0, 2: 33.7|9.0, 3: 44.2|28.9, 4: 20.1|37.0, 5: 1.4|20.1, 6: 0.5|4.8, 7: 0.0|0.2
+  ownership, % of pitchers (gap ranked by % of the league's pitches touched), both hands:
+    RP FF: engine 69.2 [67.2, 71.1] n=2179 | MLB 87.7 [84.8, 90.7] n=986 | touches 3.94
+    SP FF: engine 78.9 [76.8, 81.0] n=1393 | MLB 95.3 [93.5, 97.0] n=717 | touches 3.69
+    RP SI: engine 42.3 [40.2, 44.5] n=2179 | MLB 64.8 [61.0, 68.9] n=986 | touches 3.60
+    RP FC: engine 14.0 [12.6, 15.5] n=2179 | MLB 33.5 [29.1, 37.8] n=986 | touches 2.42
+    RP CH: engine 29.0 [27.1, 30.9] n=2179 | MLB 48.6 [44.1, 52.6] n=986 | touches 1.83
+    SP SI: engine 59.4 [56.9, 61.7] n=1393 | MLB 70.7 [66.1, 74.9] n=717 | touches 1.70
+    SP FS: engine 9.8 [8.3, 11.4] n=1393 | MLB 17.3 [13.3, 21.5] n=717 | touches 1.43
+    RP FS: engine 8.3 [7.2, 9.6] n=2179 | MLB 14.3 [11.5, 17.1] n=986 | touches 1.01
+    SP CU: engine 61.7 [59.2, 63.9] n=1393 | MLB 71.5 [67.0, 76.1] n=717 | touches 0.83
+    SP CH: engine 71.7 [69.3, 73.7] n=1393 | MLB 76.4 [71.9, 80.5] n=717 | touches 0.47
+    RP CU: engine 27.3 [25.7, 29.2] n=2179 | MLB 32.4 [28.6, 36.5] n=986 | touches 0.41
+    SP FC: engine 46.5 [43.8, 48.9] n=1393 | MLB 47.7 [43.2, 52.3] n=717 | touches 0.18
+    RP ST: engine 37.5 [35.6, 39.5] n=2179 | MLB 39.0 [35.0, 42.9] n=986 | touches 0.13
+    SP ST: engine 43.0 [40.5, 45.4] n=1393 | MLB 42.7 [37.8, 48.4] n=717 | touches 0.03
+    RP SL: engine 63.0 [60.9, 64.7] n=2179 | MLB 63.1 [58.8, 67.3] n=986 | touches 0.01
+    SP SL: engine 69.0 [66.7, 71.5] n=1393 | MLB 69.0 [64.0, 73.4] n=717 | touches 0.01
+  by hand: SP RHP FF 79|96; SP RHP SI 59|73; SP RHP FC 47|49; SP RHP SL 67|70; SP RHP ST 47|46; SP RHP CU 63|73; SP RHP CH 69|70; SP RHP FS 10|21; SP LHP FF 78|94; SP LHP SI 60|65; SP LHP FC 45|44; SP LHP SL 73|67; SP LHP ST 33|33; SP LHP CU 59|67; SP LHP CH 78|93; SP LHP FS 10|7; RP RHP FF 70|90; RP RHP SI 41|61; RP RHP FC 15|35; RP RHP SL 64|64; RP RHP ST 38|39; RP RHP CU 27|31; RP RHP CH 28|45; RP RHP FS 8|17; RP LHP FF 66|83; RP LHP SI 46|74; RP LHP FC 12|30; RP LHP SL 62|61; RP LHP ST 37|40; RP LHP CU 28|35; RP LHP CH 32|56; RP LHP FS 8|7
+  pairs owned together, lift over independence (engine | MLB), pairs where MLB's interval leaves 1:
+    SP: FF+SI 0.82 [0.79, 0.84]|0.98, SI+FC 0.88 [0.83, 0.92]|1.09, SI+SL 0.97 [0.94, 1.00]|0.93, SI+ST 1.02 [0.97, 1.06]|1.17, FC+SL 0.97 [0.93, 1.01]|0.74, FC+ST 1.02 [0.95, 1.08]|1.18, SL+ST 0.68 [0.64, 0.73]|0.71, ST+CU 1.02 [0.97, 1.06]|0.84, CH+FS 0.95 [0.85, 1.05]|0.16
+    RP: FF+SI 0.39 [0.36, 0.43]|0.94, FF+FC 1.00 [0.94, 1.07]|0.92, SI+ST 0.99 [0.92, 1.05]|1.17, SI+CH 1.01 [0.94, 1.08]|1.08, FC+SL 1.04 [0.96, 1.12]|0.58, FC+ST 0.90 [0.77, 1.02]|1.24, SL+ST 0.55 [0.51, 0.60]|0.53, SL+CU 0.64 [0.59, 0.69]|0.88, CH+FS 0.50 [0.32, 0.67]|0.07
+RANK: mean use of 1st..6th pitch, engine | MLB
+  SP: #1 39.1|38.9, #2 24.9|25.3, #3 18.4|17.0, #4 11.9|11.0, #5 4.7|5.5, #6 1.0|2.0
+  RP: #1 53.2|46.0, #2 30.3|29.4, #3 13.2|15.1, #4 3.1|6.9, #5 0.2|2.2, #6 0.0|0.4
+CHOICE: use in the cell / the pitcher's own season use (engine | MLB), and use in points; ranked by % of the league's pitches that would move
+  SI|same|0-0      ratio 0.99 [0.98, 0.99] | 1.60 [1.56, 1.63]  use 29.4 | 37.0  n=300334|162499  touches 1.26
+  CH|same|0-0      ratio 1.01 [1.00, 1.02] | 0.20 [0.18, 0.23]  use 18.2 | 3.2  n=307319|142287  touches 1.03
+  CH|opp|0-1       ratio 1.01 [0.99, 1.02] | 1.91 [1.85, 1.98]  use 18.2 | 31.2  n=151404|99315  touches 0.58
+  FF|opp|0-0       ratio 0.99 [0.99, 1.00] | 1.13 [1.11, 1.15]  use 42.7 | 38.5  n=399832|268214  touches 0.56
+  SI|same|1-0      ratio 0.98 [0.97, 0.99] | 1.69 [1.65, 1.73]  use 29.6 | 38.9  n=111682|58370  touches 0.55
+  SL|opp|0-0       ratio 1.02 [1.01, 1.03] | 0.73 [0.70, 0.77]  use 22.2 | 15.0  n=365089|191312  touches 0.53
+  FF|same|0-1      ratio 0.99 [0.99, 1.00] | 0.75 [0.73, 0.77]  use 42.7 | 25.3  n=217110|108427  touches 0.52
+  SL|same|0-0      ratio 1.02 [1.01, 1.02] | 1.26 [1.22, 1.29]  use 22.2 | 27.1  n=376676|150782  touches 0.46
+  SI|opp|0-1       ratio 0.99 [0.99, 1.00] | 0.54 [0.51, 0.57]  use 29.5 | 12.1  n=145001|103748  touches 0.45
+  CH|opp|1-1       ratio 1.02 [1.00, 1.03] | 1.89 [1.83, 1.94]  use 18.6 | 30.8  n=114777|79651  touches 0.42
+  SL|same|0-1      ratio 1.00 [0.99, 1.01] | 1.42 [1.36, 1.46]  use 21.7 | 30.6  n=191404|77699  touches 0.40
+  FF|same|1-1      ratio 0.99 [0.98, 1.00] | 0.76 [0.74, 0.78]  use 42.7 | 25.7  n=162426|80258  touches 0.37
+  SI|opp|1-2       ratio 0.98 [0.96, 0.99] | 0.47 [0.44, 0.50]  use 29.1 | 10.4  n=104270|77832  touches 0.36
+  CH|same|0-1      ratio 1.02 [1.01, 1.03] | 0.46 [0.42, 0.50]  use 18.3 | 7.3  n=156422|73622  touches 0.36
+  CU|opp|0-0       ratio 1.02 [1.01, 1.03] | 1.40 [1.34, 1.47]  use 15.8 | 21.3  n=259913|171482  touches 0.36
+  ST|same|1-2      ratio 1.02 [1.00, 1.04] | 1.89 [1.81, 1.98]  use 19.4 | 35.8  n=91146|38124  touches 0.35
+  ST|same|0-1      ratio 1.01 [1.00, 1.03] | 1.66 [1.60, 1.73]  use 19.2 | 31.4  n=121731|51136  touches 0.35
+  FF|same|0-0      ratio 0.99 [0.98, 0.99] | 0.91 [0.89, 0.93]  use 42.4 | 30.6  n=423255|210358  touches 0.33
+  SI|same|1-1      ratio 0.98 [0.97, 0.99] | 1.40 [1.37, 1.45]  use 29.3 | 32.5  n=113619|61534  touches 0.33
+  SI|same|0-1      ratio 0.99 [0.98, 1.00] | 1.31 [1.26, 1.35]  use 29.3 | 30.4  n=151929|84065  touches 0.33
+  SL|opp|0-1       ratio 1.01 [1.00, 1.02] | 0.66 [0.63, 0.69]  use 21.9 | 13.5  n=182557|95591  touches 0.32
+  ST|same|0-2      ratio 1.03 [1.01, 1.05] | 2.15 [2.06, 2.25]  use 19.6 | 40.8  n=66498|27045  touches 0.32
+  CH|same|1-0      ratio 1.01 [1.00, 1.03] | 0.34 [0.31, 0.38]  use 18.5 | 5.4  n=114441|50973  touches 0.32
+  SI|opp|1-1       ratio 0.98 [0.97, 0.99] | 0.57 [0.54, 0.60]  use 29.3 | 12.7  n=109459|82589  touches 0.31
+  SI|opp|0-2       ratio 0.98 [0.96, 0.99] | 0.40 [0.36, 0.44]  use 29.0 | 8.9  n=77051|52486  touches 0.30
+  conditions, points of use with side and count held (engine | MLB):
+  2nd time through: fastballs (FF SI FC)       +0.07 [-0.07, +0.21] | -6.17 [-6.52, -5.82]  n=974097|465327  touches 1.41
+  runner in scoring position: fastballs (FF SI FC) -0.04 [-0.14, +0.06] | -4.08 [-4.40, -3.75]  n=1086881|480035  touches 1.02
+  3rd+ time through: fastballs (FF SI FC)      +0.06 [-0.09, +0.21] | -7.24 [-7.70, -6.80]  n=548308|247569  touches 0.93
+  same type again: FF                          +0.67 [+0.55, +0.79] | +3.19 [+2.45, +3.83]  n=1028181|477034  touches 0.60
+  same type again: SL                          +0.72 [+0.58, +0.86] | +5.09 [+4.43, +5.82]  n=476818|208721  touches 0.48
+  same type again: SI                          +0.76 [+0.61, +0.92] | +4.33 [+3.59, +5.09]  n=484970|233198  touches 0.40
+  same type again: ST                          +0.51 [+0.34, +0.66] | +4.00 [+3.14, +4.83]  n=256606|117492  touches 0.21
+  same type again: FS                          +0.37 [+0.07, +0.70] | +6.43 [+4.86, +7.89]  n=109932|47180  touches 0.15
+  same type again: CU                          +0.49 [+0.33, +0.66] | +2.91 [+2.13, +3.81]  n=239541|134352  touches 0.13
+  same type again: CH                          +0.62 [+0.46, +0.76] | +2.15 [+1.46, +2.90]  n=323774|155667  touches 0.12
+  same type again: FC                          +0.48 [+0.28, +0.67] | +1.41 [+0.36, +2.44]  n=282155|118634  touches 0.06
+  totals: sum of cell touches by type (% of league pitches): FF 3.58, SI 5.90, FC 1.98, SL 3.83, ST 2.77, CU 2.02, CH 4.93, FS 1.42
+  engine use by side (all pitches), same | opposite: FF 32.2|32.0, SI 15.6|15.9, FC 9.0|8.7, SL 14.5|14.7, ST 8.1|7.7, CU 7.5|7.4, CH 9.8|10.2, FS 3.3|3.4
+  MLB use by side (all pitches, 2024-26), same | opposite:    FF 28.0|34.4, SI 21.8|11.6, FC 7.3|8.4, SL 18.6|10.6, ST 11.3|5.2, CU 6.4|10.4, CH 4.4|15.5, FS 2.3|4.0
+AIM FORK: mean absolute miss over the 80 cells, weighted by pitches. Place = x (in), height = h (in), chase-and-waste (points). 4b goes in over 1.0 / 1.0 / 2.0.
+  MLB 2024-26, weighted by MLB    pitches: place 2.50, height 2.88, chase+waste 2.44  -> 4b goes in
+  MLB 2024-26, weighted by engine pitches: place 2.34, height 2.84, chase+waste 2.51  -> 4b goes in
+  MLB 2024-25, weighted by MLB    pitches: place 2.53, height 2.66, chase+waste 2.65  -> 4b goes in
+  MLB 2024-25, weighted by engine pitches: place 2.35, height 2.63, chase+waste 2.85  -> 4b goes in
+  MLB 2026, weighted by MLB    pitches: place 2.44, height 3.32, chase+waste 2.95  -> 4b goes in
+  MLB 2026, weighted by engine pitches: place 2.32, height 3.28, chase+waste 2.83  -> 4b goes in
+  one engine season at a time (MLB 2024-26, MLB weights), mean [min, max] over the six: place 2.50 [2.49, 2.52], height 2.88 [2.86, 2.89], chase+waste 2.47 [2.37, 2.57]
+AIM, ten largest (cell share of MLB pitches x how many limits over); engine | MLB 2024-26
+  FF|opp|two strikes       x +1.46|+1.72 in  h 0.479|0.842  chase+waste 33.9|31.2  n=196931|122004  share 5.74 %, 7.7 x limit
+  FF|same|two strikes      x -1.46|-2.48 in  h 0.478|0.800  chase+waste 33.9|30.8  n=213621|82041  share 3.86 %, 6.8 x limit
+  FF|opp|even              x +1.67|+1.23 in  h 0.504|0.667  chase+waste 23.1|23.5  n=237645|144899  share 6.82 %, 3.5 x limit
+  SL|same|two strikes      x -1.23|-8.68 in  h 0.189|0.046  chase+waste 44.7|46.6  n=101141|54977  share 2.59 %, 7.5 x limit
+  ST|same|two strikes      x -1.27|-10.91 in  h 0.193|0.113  chase+waste 44.3|50.6  n=55186|39711  share 1.87 %, 9.6 x limit
+  CH|opp|two strikes       x +0.95|+6.46 in  h 0.107|0.033  chase+waste 44.5|49.5  n=65526|57847  share 2.72 %, 5.5 x limit
+  FF|opp|ahead             x +0.39|+0.49 in  h 0.485|0.788  chase+waste 31.6|28.6  n=86395|48164  share 2.27 %, 6.4 x limit
+  SI|same|even             x -1.30|+2.32 in  h 0.273|0.433  chase+waste 23.0|23.4  n=122217|84797  share 3.99 %, 3.6 x limit
+  FF|same|even             x -1.66|-2.03 in  h 0.505|0.634  chase+waste 22.9|22.6  n=250222|90495  share 4.26 %, 2.7 x limit
+  SI|opp|two strikes       x +0.86|-0.36 in  h 0.224|0.567  chase+waste 33.8|25.7  n=94915|30790  share 1.45 %, 7.3 x limit
+  by type x side (weighted by MLB pitches), signed miss engine less MLB: place in / height in / chase+waste points
+    FF same: +0.70 / -4.01 / +1.70
+    FF opp : +0.13 / -4.76 / +0.94
+    SI same: -2.98 / -3.37 / +2.30
+    SI opp : -1.04 / -4.12 / +1.86
+    FC same: +4.77 / +0.02 / -3.93
+    FC opp : +3.29 / -3.36 / -1.87
+    SL same: +5.21 / +1.48 / +0.30
+    SL opp : +3.21 / +1.41 / +3.45
+    ST same: +6.62 / +0.45 / -2.48
+    ST opp : +2.08 / -0.17 / +4.24
+    CU same: +3.74 / +1.35 / -2.71
+    CU opp : +0.94 / +0.73 / -1.20
+    CH same: -1.66 / +1.67 / +1.16
+    CH opp : -4.17 / +0.65 / -4.08
+    FS same: -1.33 / +2.04 / -2.35
+    FS opp : -3.17 / +0.66 / -4.55
