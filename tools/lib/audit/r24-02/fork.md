@@ -35,3 +35,6 @@ The scripts reproduce, on 2024-26 and this repository's earlier definitions: sta
 
 ## Amendment to 11, after the checks' output (it changes no fork line)
 As written, 11 called the scoring-position drop a step at 2023 although 2023 moved against the gap between the halves (by season: 3.7, 4.3, 3.1, 3.6, 4.3, 5.0 points). The rule had no direction, and 2023 (a season under the new rules) sits in the older half. From here a step at 2023 also needs: the 2022 to 2023 move goes the same way as 2023-26 less 2021-22, and is at least two thirds of that difference.
+
+## Amendment to 5, before part 2 was run
+Averaging four-seamers and sinkers would let the sinker's share into "fastball speed" and "spin" (a sinker is slower and spins less), so a sinker owner would look slow and low-spin for that reason alone. Speed and spin are now the four-seamer's (20 or more thrown); without one, the sinker's plus the average four-seam less sinker gap of pitchers who have both, else the cutter's plus its gap. The gaps come from the seasons the model is fitted on.

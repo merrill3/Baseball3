@@ -5,7 +5,8 @@ year, cache, work = sys.argv[1:4]
 cols = ['game_pk','game_date','at_bat_number','pitch_number','inning','inning_topbot','batter','pitcher','stand','p_throws','balls','strikes',
         'on_1b','on_2b','on_3b','pitch_type','release_speed','release_spin_rate','arm_angle','ivb','plate_x','plate_z','sz_top','sz_bot','zone',
         'n_thruorder_pitcher','events']
-d = pd.concat([pd.read_csv(f, sep='\t', usecols=cols) for f in sorted(glob.glob(f'{cache}/pitches-{year}-*.tsv.gz'))], ignore_index=True)
+months = [pd.read_csv(f, sep='\t', usecols=cols) for f in sorted(glob.glob(f'{cache}/pitches-{year}-*.tsv.gz'))]
+d = pd.concat([m for m in months if len(m)], ignore_index=True)      # a month with no games would leave the columns untyped
 d = d.sort_values(['game_pk','at_bat_number','pitch_number'], kind='stable').reset_index(drop=True)
 # role: each team's first pitcher of the game, from the data (taken before any pitch type is left out)
 first = d.groupby(['game_pk','inning_topbot'], sort=False).pitcher.transform('first')
