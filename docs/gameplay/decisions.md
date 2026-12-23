@@ -33,7 +33,7 @@
 
 - **Rendered pictures from Blender** (Dec 22, the owner asked for a test and loved it): a night view of the Bodegas' park built from its real fences and walls, wide and phone (`docs/design/renders/`, with its script). A candidate look for the skyline Home style; the design pass decides.
 - **Picked by the owner from the ideas offered with it** (Dec 22; to be designed after milestone R, nothing built): **the ball you can spin** (in the Lab: turn it, change the grip, see the seams move; goes with adjusting, R2.4e), **sound** (bat, mitt, a crowd that follows the moment) and **a picture of every club's park**.
-- **Offered, not picked** (Claude's, Dec 22): a few short highlight clips; cards to share; an icon on the phone's home screen.
+- **Offered, not picked** (Claude's, Dec 22): a few short highlight clips; cards to share; an icon on the phone's home screen (**since picked**, owner, Dec 23, with the installable website: `docs/plan.md` step 8.2).
 
 - **An art library is being made beside R** (owner's choice, Dec 23): the ball, one player with a swing and a windup, 30 park shapes to pick from, one finished stadium (`docs/design/graphics/brief.md`, branch `claude/graphics`). Not in the game yet.
 - **Players must move differently from each other** (the owner, Dec 23): windups, deliveries and swings vary as much as stances, so a stance switch isn't enough; the models should follow the engine (stance, lift). Suggested, not decided: several whole base motions, dials from the player's own numbers (arm slot, Extension, Velocity, Swing Path, bat speed), and small habits drawn from the player's id.
