@@ -1,27 +1,31 @@
-# Card 3: the body and its joints
-*Brought up to date Dec 23, 2026, after the first session's log (commit b6bb002). Starts once the owner has judged the third swing clip and `claude/graphics` is merged into the architect's branch.*
+# Card 3: the body, from the hips out
+*Rewritten Dec 23, 2026, after the live test (2b) ended. Moved ahead of 2c because the owner asked for it.*
 
-**What:** one plain player whose body looks right in every pose the swing and the windup reach.
-**Comes in** (all in `player/`): `body.py` and `player.py` (shapes, uniform, Blender), `motion.py`, `finish.py`, `audit.py` (run it before every render), `players.py`. Read `log.md` from "Hand-over" on: it has the install line, the commands and what was tried and dropped.
-**The owner:** "the joints are a bit weird in the swings finish"; then, on the second clip, "the arms are overlapped at an inhuman angle at the finish".
-**Decided:** the player is built from shapes by script, invented, with dials for height and build.
+**The owner (Dec 23, on the live page):** "The render still looks kinda inhuman, especially at the hips. Push back when needed". On the live test itself: its work is done, "done well". Earlier: "Realistic uniforms(like creases and dirt) and proportions would be nice".
+**What:** the player drawn live gets a body that reads as human in every pose, hips first.
 
-**Already fixed, don't redo:** the front wrist after contact (up to 99 degrees, now 75 at most); arms crossed in the two-hand finish; the bat through the helmet; the high kicker's folded knee in the swing; a crouched batter growing taller.
-**Still outside the limits** (the architect's run of `audit.py`, and a first count on the pitch):
-| Where | Now | `audit.py`'s limit |
-|---|---|---|
-| Back wrist, stance and load, all four batters | 74 to 75 degrees, for up to 0.9 s | 70 |
-| Neck, as the batter's front foot lands | 89 | 85 |
-| The low croucher: bat to spine; front ankle | 5.5 in; 52 degrees | 6.5; 50 |
-| The low croucher's front elbow jolts just after contact | 168 g; the other three 43 to 60 | none set |
-| **Pitcher's neck, end of the leg lift** | **120** | 85 |
-| Pitcher's front knee in the leg lift; back knee after release | 152 to 154; 132 | 125 |
+**What is wrong now** (the architect, by eye; `03-before.jpg`, made with `node tools/poses.js OUTDIR`):
+1. The seat is one round ball stuck on behind (`figure.js`: one sphere a side, melted into a tube). It has no crease under it and no hollow at the side, and it does not change shape as the thigh lifts.
+2. The side piping runs under the seat like the edge of a diaper, breaks at the hip, and stops short on the thigh.
+3. Belt to collar is a stiff box. Pelvis and chest share one straight line (`up`), so there is no waist bend, no hollow in the lower back, and the belt always sits square to the chest.
+4. The pelvis never tips forward or back. The swing study measured it (`pelvTilt` in `player/measured_swing.json`: -11 in the stance, -25 at -200 ms, +7 at contact, +14 after) and nothing uses it. Check in the data which sign is which before using it.
+5. The thigh leaves the trunk as a pipe at a crotch that sits too high; the front of the hip does not fold.
+
+**The architect's pick: change the body, don't patch it.** 2b set a stop rule: if the body made from formulas still reads as a figurine, that is its limit. It does. The head already comes from MakeHuman's sculpted human (public domain, CC0; the data folder inside the Python package `anny` 0.6.2, read by `live/face.py`). The same folder holds the whole body, skeletons, and skin weights (`rigs/standard/`, `3dobjs/base.obj`), and shape dials (`targets/`). Use only that CC0 folder; no SMPL-X.
 
 **Do:**
-1. Joint limits from published ranges of motion, each source named (`audit.py`'s are the first session's judgement; the owner asked about them, Dec 23). If card 2c has set them already, check only what this card adds. Add the shoulders, which it doesn't check.
-2. Make `audit.py` cover the pitch, then bring every joint inside. Move a pose only as far as its joint needs: the delivery itself is remade in card 5.
-3. Elbows, knees, shoulders and wrists that keep their volume when bent; hands that hold a bat and a ball; a neck and head that sit right.
+1. The sculpted body, athletic, in the sizes 2b measured (ANSUR II, `live/log.md`), driven by our joints. Joint places from the motion stay exactly as they are: hands on the bat, feet on the ground.
+2. A pelvis that tips about the line between the two hip joints (this moves no joint), and a spine that shares bend and twist over at least three parts between pelvis and chest. Swing: the study's `pelvTilt`. Pitch: not measured; derive it from how far the thighs lift, and say so in the log.
+3. Keep volume at hips, knees, shoulders and elbows when bent (plain skin weights pinch there).
+4. The uniform on top of that body: looser than the skin, seat and thigh that fold, belt that follows the pelvis, piping that runs unbroken from belt to shoe down the outside of the leg.
+5. Height and build stay dials; the four players must stay four different bodies. Keep the faces, gear, cloth look, dirt and page the owner approved.
 
-**Looks:** 1, six hard poses in grey (load, contact, just after contact, finish, lay-back, follow-through), front and side. 2, the same poses with the uniform. 3, one still at full quality and both motions as short clips. The owner says yes between looks.
-**Done when:** no joint past its limit at any frame of either motion, for all four players (printed); `motion.py check` still matches the measured hitters and pitchers as it does today; the owner sees nothing weird in the six poses.
-**Not here:** new motions, faces, clubs' uniforms.
+**Looks, a yes from the owner between them:**
+1. Shape only: plain grey, fitted clothes, no texture. The six poses of `03-before.jpg`, old above new. Hips first: settle them before the shoulders.
+2. The same poses in the full uniform.
+3. The live page moving, on the owner's phone (a new private link or the same one updated).
+
+**Rounds:** at most two tries on one look before asking the architect. Show the owner pictures or motion and one plain question.
+**Done when:** the owner sees nothing inhuman in the six poses or in motion; joint places match the motion data within .1 in; the page shapes a figure in no more than about twice today's time (2.8 ms on the cloud computer) and says its download size; no script errors at 390x844 and 1280x800.
+**Work only in** `live/` (and this card's log lines in `live/log.md`). `player/` belongs to the swing session, which is still fixing the front shoulder and elbow: the arms and finish in today's motion data are the old ones, so don't judge or fix them. New motion data comes in later through `export.py`.
+**Not here:** new motions, clubs' uniforms, expressions. The joint limits that used to be on this card: `audit.py`'s swing items go with 2c, the pitcher's (neck 120, front knee 152 to 154, back knee 132; limits 85, 125, 125) with card 5.
