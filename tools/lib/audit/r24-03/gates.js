@@ -1,5 +1,5 @@
-// Gates 1 to 5 on 30 generated leagues (101-130, no games).  node gates.js COPY [--quiet] [--levers=JSON] [--half=HEAD_COPY]
-// "Owns": an expected share of 3 % or more, from the mix the computer throws (manager.js's weights over the kinds of count). Exit 1 on a miss.
+// Gates 1 to 5 on 30 generated leagues (101-130, no games).  node gates.js COPY [--quiet] [--smoke] [--levers=JSON] [--half=HEAD_COPY]
+// "Owns": an expected share of 3 % or more, from the mix the computer throws (manager.js's weights over the kinds of count). Exit 1 on a miss (--smoke: 0).
 // --half: every second pitcher comes from HEAD_COPY's leagues instead (the build half-way there). COPY may be unsalted (then every league repeats the own draws).
 'use strict';
 const fs = require('fs'), path = require('path'), a = process.argv.slice(2), root = a.find((x) => !x.startsWith('--')), op = (k) => (a.find((x) => x.startsWith('--' + k + '=')) || '').slice(k.length + 3), quiet = a.includes('--quiet');
@@ -47,5 +47,6 @@ if (!quiet) {
   for (const t in S) console.log('read | slopes ' + t + ': speed, arm, spin, ride ' + S[t].map((x) => x.toFixed(2)).join(' '));
   for (const [h, l] of [['R', 'right'], ['L', 'left']]) for (const r of ['SP', 'RP']) { const q = by[r].filter((p) => p.h === h); console.log('read | ' + r + ' ' + l + '-handed own: ' + T.map((t, i) => t + ' ' + (100 * mean(q.map((p) => p.own[i]))).toFixed(0) + ' (' + mlb(r + '|' + h + '|' + t + '|3', 'own').est.toFixed(0) + ')').join(' ')); }
 }
+if (a.includes('--smoke')) miss.never = true;
 console.log('gates 1 to 5: ' + rows.length + ' numbers, ' + (miss.length ? 'MISSED ' + miss.length + ': ' + miss.join('; ') : 'all in'));
-process.exit(miss.length ? 1 : 0);
+process.exit(miss.length && !miss.never ? 1 : 0);
