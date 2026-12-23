@@ -93,3 +93,5 @@ Relievers' and starters' K % before and after; whiffs by a pitch's rank, engine 
 - **What the wider bands still catch:** for each guard the shift from the head that fails 85 % of the time at the judge's length, and a build with every guard moved half its band the wrong way.
 - **The two test failures** (Hands' errors; Command's aim): the same checks on ten other samples, head and build. Real if the build fails more often.
 - **Screens:** pitch card and player page, a 6-pitch starter and a 5-pitch reliever, 1280x800 and 390x844, on the scratch copy.
+- **Refit (slope from 104-107, n 4 paired: -1.36 -0.72 -0.43 -1.48 for +0.037): `TYPE.ST.reach` = 1.122.** Written before 104-115 are played at it.
+- **Frozen on 104-115 at that value** (before 116-121): chance 69.8 / 86.8 / 94.1 % at 6 / 12 / 24; sweepers' whiffs 31.21 (aim 31.46), not refitted. Judge by the rulings, if 116-121 agree: 161-172.
