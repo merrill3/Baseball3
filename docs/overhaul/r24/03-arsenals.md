@@ -48,6 +48,8 @@ League runs, HR, K %, BB %; whiffs by type; use by type and role; the spread of 
 5. **Stop and report.** One point at which every gate and guard passes together, or which don't and why. **If no such point is found in about three hours of runs, that is the report:** the plan changes, no try is used.
 
 ## The second half: the build (after the architect and a second reader)
+**Fixed by `state.md` 465 and 466:** `trial.patch` of round 4 with `TYPE.ST.reach` 1.105; the rule file's bands as frozen; the judge on **seeds 161 to 184** (24 seasons, replacing the line below); the two tests re-sized as 466 says.
+
 The patch goes into `js/` with its tests; the rule file is frozen; the judge plays once on **seeds 161 to 172**; the usual tests; the by-pitch card; the seasons are committed.
 
 **Predictions (the architect):** gates 1 to 5 land easily, being draws; 6 needs item 5; runs move less than 0.05; the save grows by 3 to 5 %; the hard guard is relievers' whiffs by type, since a reliever's added third and fourth pitches come with a full Mastery while MLB's are the lesser ones. If so, a Mastery step down by a pitch's rank at birth is the honest lever, fitted on MLB's whiffs by rank.

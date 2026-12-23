@@ -1,0 +1,12 @@
+own | Hands n 6390 ratios 0.65 2.40 FAIL | aim 0.030 0.098 off -0.001 FAIL wild inset
+sample 1 | Hands n 6230 ratios 0.39 2.30 ok | aim 0.029 0.098 off -0.001 FAIL wild inset
+sample 2 | Hands n 6256 ratios 0.35 2.47 ok | aim 0.029 0.099 off -0.001 FAIL wild inset
+sample 3 | Hands n 6336 ratios 0.40 2.98 ok | aim 0.030 0.098 off -0.000 FAIL wild inset
+sample 4 | Hands n 6268 ratios 0.38 2.56 ok | aim 0.029 0.099 off 0.000 FAIL wild inset
+sample 5 | Hands n 6314 ratios 0.34 2.72 ok | aim 0.029 0.097 off -0.001 FAIL wild inset
+sample 6 | Hands n 6338 ratios 0.33 2.58 ok | aim 0.029 0.098 off -0.002 FAIL wild inset
+sample 7 | Hands n 6245 ratios 0.51 2.61 ok | aim 0.030 0.098 off -0.001 ok
+sample 8 | Hands n 6242 ratios 0.47 2.38 ok | aim 0.029 0.099 off -0.000 FAIL wild inset
+sample 9 | Hands n 6294 ratios 0.44 2.35 ok | aim 0.030 0.098 off -0.001 FAIL wild inset
+sample 10 | Hands n 6187 ratios 0.43 2.22 ok | aim 0.029 0.100 off -0.001 FAIL wild inset
+failed of 10 : Hands 0 aim 9 | Hands ratios sure/avg 0.402 (sd 0.059) stone/avg 2.517 (sd 0.224) | aim wild-avg 0.029 (sd 0.000) avg-sharp 0.098 (sd 0.001) off wild-avg -0.001 (sd 0.001)

@@ -8414,6 +8414,53 @@ MLB's 2024-26 side x count ratio for all eight types replaces `behind` and `putA
 - Bands frozen on the same 12 seasons they are then tried on; 110-115 are the only clean read, and only the levers were blind to them. For one check I also looked at the ratings (no games) of leagues 113-115.
 - The two small-sample test failures' cause.
 
+### Round 4 (Dec 23, 2026; the architect's rulings, `fork.md` 10): the bands widened, the sweeper refitted, six seasons this build had never played
+*Everything above this line is rounds 1 to 3. The rule file, `trial.patch` and the arm `build` are now round 4's; round 3's seasons are the arm `r3`. No judge or reserved seed played; `js/` unchanged.*
+
+**The answer: 52 of 53 lines pass on the unseen six (116-121), and one misses: sweepers' whiffs, both roles, 30.41 (head 31.77) under a floor of 30.46. The refit went too far, not the build.**
+- **What was done:** `TYPE.ST.reach` 1.093 to **1.122**, from a slope of -1.00 whiff a 100 swings for +0.037 (four paired seasons: -1.36 -0.72 -0.43 -1.48), aimed at MLB's 31.46 from 104-115's 32.24. The twelve replayed gave 31.21.
+- **Why it missed (*measured*):** on 104-115 this build's sweepers read high by luck. Over all 18 seasons at 1.122: **30.94 ± 0.47** (starters 29.74 ± 0.70, MLB 31.0; relievers 32.16 ± 0.46, MLB 31.9). MLB's 31.46 then asks for about **1.103** (*estimate*), a third of the step taken; 1.093 untouched would read about 31.7. So part of what the first three rounds called too many whiffs was noise. I didn't refit again: the ruling said once.
+- **Chance at 6 / 12 / 24:**
+
+| Seasons read | Chance | |
+|---|---|---|
+| The fitting twelve (104-115), as the ruling reads | 69.8 / **86.8** / 94.1 % | says 161-172 |
+| All eighteen (104-121), same frozen bands | 63.1 / **83.6** / 92.8 % | just short at 12 |
+| All eighteen with sweepers' whiffs moved to 1.109's level (*estimate*, not played) | 71.5 / **90.2** / 96.9 % | |
+
+- Today's engine: 0 %; every gate a step off: 0 %.
+
+**For the architect: the reach.** *Claude's pick:* 1.103, set from all eighteen seasons, and the judge on 161-172 with these bands. At 1.122 as it stands I'd not trust 12 seasons. No band needs to move for it.
+
+**Do the wider bands still catch a bad build? Yes** (`out/catch.txt`; a judge of 12, from the head):
+| Guard | Caught 85 % of the time at | | Guard | Caught at |
+|---|---|---|---|---|
+| Runs | -0.27, +0.13 | | Relievers' whiffs FF SI FC SL | -1.1 -0.7 -1.9 -2.0 |
+| HR | -0.11, +0.10 | | Relievers' whiffs ST CU CH FS | +2.3 +1.7 +1.9 +6.7 |
+| K % | -0.7, +1.1 | | Use, starters, away from MLB | 0.8 to 1.3 points |
+| BB % | ± 0.6 | | Use, relievers, away from MLB | 0.8 to 1.3 points |
+| Whiff, all | ± 1.2 | | K % between pitchers | ± 0.5 |
+| BABIP | ± .007 | | Starters' innings a start | ± 0.12 |
+| Whiff FF SI FC | ± 0.9 0.7 1.0 | | Ten busiest relievers' innings | ± 10.5 |
+| Whiff CU CH FS | ± 1.3 1.6 3.9 | | Sweeper; slider whiffs | -1.5 +1.7; -1.1 +1.5 |
+
+- **A build with every guard moved half its band the wrong way passes 2.4 %** of the time; one exactly at the head's level 96.3 %.
+- **Weak ones, plainly:** splitters' whiffs (3.9 points, 6.7 for relievers) and the busiest relievers (10 innings) would let a real change through. Splitters are 3 % of pitches.
+
+**The unseen six, build against head (n = 6, ± 95 %):** runs 4.49 (-0.01 ± 0.09), K % 22.11 against 21.91, BB % 8.70 (-0.02 ± 0.30), starters' K % 21.58 (+0.16 ± 0.49), relievers' 22.91 (+0.24 ± 0.39), so the owner's prediction still holds. First, second, third pitch: starters 40.3 24.0 17.0, relievers 45.5 27.7 16.3. Relievers' sweepers 31.92, on MLB's 31.92. Every line: `out/trial-116-121.txt`.
+
+**The two test failures: neither is real** (`testsamples.js`)
+| | Head, 10 other samples | Build | What it means |
+|---|---|---|---|
+| Hands' errors | 0 fail | 0 fail | The test's own sample was unlucky (56 errors at average Hands). Sure over average hands 0.41 and 0.40 (must be under 0.60), stone over average 2.7 and 2.5 (over 1.8). **Size:** 480 games of contacts instead of 120 (the ratio's spread falls from 0.06 to 0.02) |
+| Command's aim | **7 fail** | 9 fail | The test already fails on today's engine on most samples: its mark, 0.030, is the true value itself (0.0299 head, 0.0296 build, 64,000 picks in all). **More picks can't fix that.** The mark has to sit under the effect: 0.02 is ten standard deviations clear at today's 4,000 picks. Not changed: the architect's call |
+
+**The pitch card and the player page: everything fits,** at 1280x800 and 390x844, for a 6-pitch starter, a 5-pitch reliever and a 7-pitch starter (new: today's stop at 6). `player-page-check.js`'s own checks pass for all three (no sideways scroll, no overlapping labels, a mark, cloud, row and legend box a pitch, no console error), and I looked at the pictures (two in `out/screens/`). Two small things, neither a break: on the phone "Four-seam fastball" is cut to "Four-seam fa..." in the Arsenal bars (the label is as long today), and "Where the pitches went" wraps its six buttons over four lines.
+
+**Other checks at round 4's point:** `gametest.js 1000 7` passes; `test.js`: 6 of 349 fail, the six named above (the seventh was the copy's missing style sheet). **Not run again** (only `ST.reach` moved since): gates 1 to 5 (reach isn't in them), the worth guard, ladders, time, saves, `seasontest.js`.
+
+**Not verified:** 1.103 was never played; the slope rests on four seasons; 104-115 set both the reach and the bands; the in-game screens with bigger arsenals weren't opened.
+
 ## 461a. Does adding a pitch make the old ones harder to hit? (Dec 23, 2026; the owner's idea; the architect's test, `r24arch/surprise/`)
 - **Rules set before any result** (header of `surprise.py`): back-to-back seasons, a truly new type at 5 % or more, renamed pitches and pitchers who dropped one left out; old pitches read against the same type, side, count, role and season; last season's own value and the change in speed and movement held.
 - **No boost seen** (*measured*). 2024-26 (146 pitchers' winters with a new pitch, 494 old pitches, against 537 with no change): whiffs a swing **-0.22 points [-0.74, +0.31]**, runs saved per 100 **-0.04 [-0.18, +0.12]**. 2021-23, the same test: +0.33 [-0.41, +1.01] and -0.09 [-0.28, +0.06].
@@ -8443,3 +8490,10 @@ MLB's 2024-26 side x count ratio for all eight types replaces `behind` and `putA
 - **The architect's own planning fault:** the guards were sized for steps where head and build share a league; a step that redraws every player needs the wider ones. Rule for later steps that redraw players (11, 12): **guards are sized on unpaired noise.** The gate caught it before a try was used.
 - **Round 4** (no try used): the refit, six unseen seasons (116-121), what the wider bands still catch, two tests' failures looked into, the pitch card with bigger arsenals. Then a second reader, then the build.
 - **Predictions settled:** the owner's (relievers' K % about the same) was right: 23.02 to 23.08 (+0.06 +- 0.47). The architect's worry (relievers' extra pitches too good, a Mastery step needed) was wrong.
+
+## 466. Round 4 reviewed; the plan for step 3's build fixed; the second reader sent (Dec 23, 2026; the architect, session 3)
+- **Recomputed from the stored seasons:** sweepers' whiffs at 1.093 on 104-115 32.24, at 1.122 31.21 (paired step -1.03 +- 0.28) and 30.41 on 116-121; all 18 seasons 30.94 +- 0.47. With the twelve-season slope MLB's 31.46 asks for 1.107; 461's four-season slope says 1.103.
+- **Rulings (Claude's defaults), all before any judge season:** `TYPE.ST.reach` **1.105**, set from all 18 seasons, and not touched again. Bands as frozen in round 4. **The judge is 24 seasons, 161 to 184,** not 12: the chance on all seasons read is just short at 12 (83.6 %), and a longer judge is harder on a bad build as well as fairer to a good one.
+- **Command's aim test:** its mark (0.03) equals the true size of the effect (0.0299 on today's engine), so it passes by luck; it goes to 0.02, ten standard deviations from no effect. The effect itself doesn't change in the build (0.0296). Hands' errors: 480 games of contacts instead of 120, the same limits.
+- **Known weak guards:** splitters' whiffs (a slip under 3.9 points can pass) and the busiest relievers (10 innings). Accepted: splitters are 3 % of pitches; both are read in 7c.
+- **The second reader** (`claude/r24-03-reader`, report **467**): reads the patch for faults, plays 122 to 127 at the final setting, both arms, replays the chance. Then the build.

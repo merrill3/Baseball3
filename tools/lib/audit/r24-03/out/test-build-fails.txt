@@ -1,33 +1,23 @@
 FAIL  ball: Hands: fewer errors; a quick release turns more double plays
       errors scale with Hands: 0.0058, 0.0089, 0.0214
 ok    ball: R2.3r2: an outfielder's error on a hit moves the batter and every runner one base more; the hit stays a hit
-ok    ball: Arm: more runners thrown out and fewer extra bases taken
---
-FAIL  color: css/style.css carries B3.color.PAPER's values in both schemes
-      ENOENT: no such file or directory, open '/tmp/claude-0/s/859552237251/scratchpad/finu/css/style.css'
-ok    color: teams: all 30 have their city facts (latitude, longitude, time zone) and a scene
-ok    core: core scripts load in Node and define B3
 --
 FAIL  manager: the pitch: poorer Mastery gets thrown less (Session 34: a better one about as often as its type usually is), the put-away pitch with two strikes, fastballs when behind
       the put-away pitch with two strikes
 ok    manager: the neutral aim: every rated pitcher picks as the placeholder pitcher does
-ok    manager: zone intent (R2.3m): aim is continuous; -1 / 0 / 1 throw the old Nibbler / Balanced / Attacker zone rates, in between on a line
 --
 FAIL  manager: Command (Session 14): a sharp pitcher aims nearer the edges, in the zone and off it; a wild one deeper in the zone, but no farther off the plate
       inset 0.5350215724890145,0.5053488643846633,0.40704777064283476
 ok    manager: the starter's hook (Session 17): his pitch count against his Stamina, rarely a fourth time through, trouble this inning, total runs only a little (Session 67)
-ok    manager: the cruising leash (Session 67, the owner's choice): fewer runs than the league's rate keep a starter longer, more pull him sooner; a veteran's longer leash is longer still
 --
 FAIL  players: arsenals: sizes by role, a fastball first, then a breaking or off-speed pitch; shapes; the pitchers' tendencies
       starters 3-6
 + actual - expected
-
 --
 FAIL  players: sweepers (R2.4b): drawn from the id, so no other draw moves; on top of the arsenal within its limit, with a Mastery of its own
       none without GEN.sweeper
 ok    players: names: varied lists, unique in a league, never a real MLB player's
-ok    players: bad options are refused
+--
 FAIL  ratings: no ratings, or every rating at 50, gives exactly the placeholder inputs
       AWY-CL pit.relief
 
-true !== false

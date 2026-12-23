@@ -1,0 +1,17 @@
+// The two small-sample tests that failed on the trial build (ball: Hands; manager: Command's aim), the same checks on other samples.
+// node testsamples.js COPY [SAMPLES] [xN for the aim's picks and the contacts' games]   sample 0 is the test's own
+'use strict';
+const path = require('path'), d = path.resolve(process.argv[2]), K = +(process.argv[3] || 10), X = +(process.argv[4] || 1), { loadCore } = require(path.join(d, 'tools/lib/load.js')), TT = require(path.join(d, 'tools/lib/testteams.js'));
+const N0 = +/const N = (\d+)/.exec(require('fs').readFileSync(path.join(d, 'tools/tests/manager.test.js'), 'utf8'))[1];
+const contacts = (s) => { const B3 = loadCore(), out = [], f = B3.ball.inPlay; B3.ball.inPlay = function (g, c, st) { out.push({ ev: c.ev, la: c.la, sp: c.sp, pull: c.pull }); return f(g, c, st); }; for (let n = 0; n < 120 * X; n++) B3.game.sim(Object.assign(TT.pair(), { type: 'regular', rng: B3.rng.create('ball contacts ' + (s ? s + '/' : '') + n) })); return out.filter((c) => Math.abs(c.sp) <= 45); };
+const hands = (list, h, s) => { const B3 = loadCore(), t = TT.pair(); for (const id in t.home.players) t.home.players[id].sim = { fld: { hands: h } }; const g = B3.game.create(Object.assign(t, { type: 'regular', rng: B3.rng.create('ball test' + (s || '')) })); let e = 0; for (const c of list) { g.outs = 0; g.bases = [null, null, null]; if (B3.ball.inPlay(g, c, null).code === 'E') e++; } return e / list.length; };
+const aim = (cmd, s) => { const B3 = loadCore(), t = TT.averagePair(), p = t.home.players['HOM-SP']; if (cmd) p.ratings.command = cmd; p.sim = Object.assign({}, p.sim, { pit: Object.assign({ scat: {} }, p.sim && p.sim.pit) }); const g = B3.game.create(Object.assign(t, { type: 'regular', rng: B3.rng.create('manager test' + (s || '')) })), q = { kind: 'pitch', side: 1, pitcher: 'HOM-SP', batter: 'AWY-CF', pitches: p.pitches.slice(), balls: 1, strikes: 1 }; let z = 0, i = 0, o = 0; const n = N0 * X; for (let k = 0; k < n; k++) { const a = B3.manager.cpu.pitch(q, g), e = B3.data.zoneEdge(a.x, a.z); if (B3.data.inZone(a.x, a.z)) { z++; i -= e; } else o += e; } return { zone: z / n, inset: i / z, off: o / (n - z) }; };
+let fh = 0, fc = 0; const H = [], C = [];
+for (let s = 0; s <= K; s++) {
+  const l = contacts(s), a = hands(l, 0.4, s), b = hands(l, 1, s), c = hands(l, 2.5, s), ok = a < b * 0.6 && c > b * 1.8, w = aim(25, s), m = aim(0, s), x = aim(85, s), g1 = w.inset - m.inset, g2 = m.inset - x.inset;
+  const bad = [g1 > 0.03 ? '' : 'wild inset', g2 > 0.03 ? '' : 'sharp inset', x.off < m.off - 0.02 ? '' : 'sharp off', Math.abs(w.off - m.off) <= 0.015 ? '' : 'wild off', Math.abs(w.zone - m.zone) <= 0.03 ? '' : 'zone'].filter(Boolean);
+  if (s) { fh += !ok; fc += bad.length > 0; H.push([a / b, c / b]); C.push([g1, g2, w.off - m.off]); }
+  console.log(s ? 'sample ' + s : 'own', '| Hands n', l.length, 'ratios', (a / b).toFixed(2), (c / b).toFixed(2), ok ? 'ok' : 'FAIL', '| aim', g1.toFixed(3), g2.toFixed(3), 'off', (w.off - m.off).toFixed(3), bad.length ? 'FAIL ' + bad.join(', ') : 'ok');
+}
+const q = (v) => { const m = v.reduce((x, y) => x + y, 0) / v.length; return m.toFixed(4) + ' (sd ' + Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / (v.length - 1)).toFixed(4) + ')'; };
+console.log('failed of', K, ': Hands', fh, 'aim', fc, '| Hands ratios sure/avg', q(H.map((x) => x[0])), 'stone/avg', q(H.map((x) => x[1])), '| aim wild-avg', q(C.map((x) => x[0])), 'avg-sharp', q(C.map((x) => x[1])), 'off wild-avg', q(C.map((x) => x[2])));
