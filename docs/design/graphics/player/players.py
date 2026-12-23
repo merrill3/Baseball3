@@ -1,8 +1,8 @@
 # Invented players: each is a recipe of dials over the plain one. look: body.py's LOOK; swing and pitch: motion.py's SWING_STYLE and PITCH_STYLE.
 WHO.update(
  slugger=dict(look=dict(height=77,build=1.5,belly=1.2,legs=.8,skin=(.115,.052,.030),beard=.7,number='44',bat=(.035,.03,.03)),swing=dict(crouch=1,wide=4,hands=-2,bat=4,onehand=1,batspeed=76,back=3,gather=1.6,sep=.65,shift=1,stride=-2,bar=18,sink=2.5,attack=15),pitch=dict(slot=22)),
- sparkplug=dict(bats='L',look=dict(height=69,build=-.3,skin=(.55,.33,.23),hair=(.23,.075,.025),hairlen=1.,beard=.25,highsocks=1,number='3'),swing=dict(crouch=6,wide=2,open=9,hands=-1,bat=14,batspeed=67,gather=.8,sep=.25,stride=-.3,bar=-8,attack=6),pitch=dict(slot=-30,kick=-3)),
- kicker=dict(look=dict(height=75,build=-.6,skin=(.27,.125,.070),hairlen=.6,sleeves=1,number='21',bat=(.60,.12,.05)),swing=dict(crouch=-1.2,wide=-5,hands=5,bat=-18,wrap=10,kick=8,onehand=1,batspeed=73,back=2.5,gather=1.3,sep=.5,shift=1,stride=1,dip=1),pitch=dict(slot=12,kick=6)))
+ sparkplug=dict(bats='L',look=dict(height=69,build=-.3,skin=(.55,.33,.23),hair=(.23,.075,.025),hairlen=1.,beard=.25,highsocks=1,number='3'),swing=dict(crouch=6,wide=2,open=9,hands=0,bat=4,fold=-6,batspeed=67,gather=.8,sep=.25,stride=-.3,bar=-8,attack=6),pitch=dict(slot=-30,kick=-3)),
+ kicker=dict(look=dict(height=75,build=-.6,skin=(.27,.125,.070),hairlen=.6,sleeves=1,number='21',bat=(.60,.12,.05)),swing=dict(crouch=-1.2,wide=-5,hands=3,bat=-16,wrap=5,kick=8,onehand=1,batspeed=73,back=2.5,gather=1.3,sep=.5,shift=.5,stride=.5,dip=1),pitch=dict(slot=12,kick=6)))
 
 def from_engine(p):                            # any player of the game's own engine becomes a recipe. p holds what the engine already knows: id; bats 'L' or 'R' (the side for this pitcher); throws;
     import random,zlib,params as PR                         # batSpeed (mph, ratings.js bat.batSpeed); swingPath (bat.swingPath, SDs from Level); armAngle (degrees, tune.js releaseOf); height (inches, when there is one)

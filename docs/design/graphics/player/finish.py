@@ -23,14 +23,14 @@ def solve(two,base=None):
             r+=list((h-hb)/wh)+list((b-bb)/wb)+[(np.linalg.norm(X[i,3:6])-1)*3]
             for s,sg,p,g in(('F',1,X[i,6:9],h-b*1.75),('B',-1,X[i,9:12],h+b*1.75)):
                 r.append((np.linalg.norm(p)-1)*1.)
-                if s=='B' and not two and t>.2: el[s].append(J['shB']*0); r+=[0]*17; continue
-                M.armik(J,s,g,unit(p),b); e,w,a=J['elb'+s],J['wr'+s],J['sh'+s]; ua=unit(e-a); el[s].append(e)
+                if s=='B' and not two and t>.2: el[s].append(J['shB']*0); r+=[0]*19; continue
+                M.armik(J,s,g,unit(p),b); e,w,a=J['elb'+s],J['wr'+s],J['sh'+s]; ua=unit(e-a); sh_=a; el[s].append(e)
                 ot=K(t,.04,.2,-.35,.1); r.append(hinge(14-M.ELB(J,s))/3); lim=(K(t,.0,.1,128,125),60,ot,.0) if s=='F' else (118,60,-.72,.42)
                 r+=[hinge(M.ELB(J,s)-lim[0])/5,hinge(ang(w-e,g-w)-lim[1])/7,hinge(lim[2]-sg*ua@l)/.06,hinge(lim[3]-ua@f)/.06+hinge(ua@u-(.3 if s=='B' and t>.24 else 1))/.12,J['miss'][-1]*REACH]
                 tw,dv,fl=M.anatomy(J,s,b); q=K(t,.025,.09,0,1.); r.append((M.ELB(J,s)-np.interp(t,TS,C[s]))/K(t,.14,.27,4.5,300) if t>.02 else 0); wide=1+.35*max(0,(45-M.ELB(J,s))/45)       # a nearly straight arm can also roll at the shoulder
                 l2=unit(J['shF']-J['shB']); r.append((math.degrees(math.acos(np.clip(-ua@np.cross(f,l2),-1,1)))-np.interp(t,TS,CE[s]))/K(t,.15,.3,ARM if s=='F' else ARM*2,300) if t>.02 else 0)     # the study's upper arms, up from the ribs: the front elbow comes down slowly
                 r+=[K(t,0,.03,.3,1)*M.strain(J,s,b)/GRIP,q*hinge(dv-70)/5,q*hinge(-dv-22)/5,q*hinge(abs(fl)-40)/6]
-                r+=[hinge(8-seg(e,J['pc'],J['sc'])),hinge(7.5-seg(w,J['pc'],J['sc'])),hinge(7.8-np.linalg.norm(w-HD[i])),hinge(8-np.linalg.norm(g-HD[i])),hinge(5.5-seg(.5*(e+w),J['shF'] if s=='B' else J['shB'],J['sc']))]
+                r+=[hinge(8-seg(e,J['pc'],J['sc'])),hinge(7.5-seg(w,J['pc'],J['sc'])),hinge(7.8-np.linalg.norm(w-HD[i])),hinge(8-np.linalg.norm(g-HD[i])),hinge(6.6-seg(HD[i],e,w)),hinge(6.6-seg(HD[i],.6*sh_+.4*e,e)),hinge(5.5-seg(.5*(e+w),J['shF'] if s=='B' else J['shB'],J['sc']))]
             r+=[hinge(K(t,.14,.3,-20,7.5)-(J['elbF']-J['elbB'])@l)/1.5,hinge(K(t,.14,.3,-20,-.5)-(J['handF']-J['handB'])@l)/1.] if two else [0,0]       # side by side, not crossed
             g4=lambda s:[J['elb'+s]*(1-v)+J['wr'+s]*v for v in(.4,.6,.8,1.)]; r.append(hinge(3.4-min(np.linalg.norm(p-q) for p in g4('F') for q in g4('B')))/APART if two or t<=.2 else 0)
             r.append(hinge(5.5-np.linalg.norm(.5*(J['elbF']+J['wrF'])-.5*(J['elbB']+J['wrB']))) if two or t<=.2 else 0)

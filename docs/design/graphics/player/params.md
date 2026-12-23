@@ -9,7 +9,7 @@ Made by `python params.py > params.md`; change the numbers in `params.py`. "Usua
 | `sep` | Hips ahead of the chest at most (.05 = 25 degrees, .4 = 34, .9 = 49) | setting | 0.4 | 0.2 to 0.6 | 0.05 to 0.9 | Miami 18, Welch's professionals 33, Morishita's college hitter 54 |
 | `back` | Extra lean onto the back leg before the stride | inches | 0 | 0 to 2.5 | 0 to 6 | the study's own drift back is always in; the extra is from the owner's stills |
 | `shift` | Extra drive onto the front leg | inches | 0 | -0.8 to 0.8 | -1.5 to 3 | 0 = Miami 2011, professional hitters; spread by judgement |
-| `stride` | Stride longer or shorter | inches | 1 | -0.4 to 2.4 | -2 to 3.5 | 42% of height, Miami 2011, professional hitters; spread by judgement |
+| `stride` | Stride longer or shorter | inches | 0 | -0.9 to 1.9 | -2.5 to 3.5 | plain 40% of height, measured 42%, Miami 2011, professional hitters; spread by judgement |
 | `kick` | Leg kick higher than plain | inches | 0 | 0 to 5 | 0 to 8 | by eye, from the owner's stills |
 | `crouch` | Lower stance | inches | 0 | -1 to 3 | -1.2 to 6 | by eye |
 | `wide` | Wider stance | inches | 0 | -3 to 3 | -5 to 4 | by eye |

@@ -9,7 +9,7 @@ PARAMS=dict(
  sep=('Hips ahead of the chest at most (.05 = 25 degrees, .4 = 34, .9 = 49)','setting',.4,.4,.2,.05,.9,'Miami 18, Welch\'s professionals 33, Morishita\'s college hitter 54'),
  back=('Extra lean onto the back leg before the stride','inches',0,1,1.5,0,6,'the study\'s own drift back is always in; the extra is from the owner\'s stills'),
  shift=('Extra drive onto the front leg','inches',0,0,.8,-1.5,3,f'0 = {MIAMI}; spread by judgement'),
- stride=('Stride longer or shorter','inches',1,1,1.4,-2,3.5,f'42% of height, {MIAMI}; spread by judgement'),
+ stride=('Stride longer or shorter','inches',0,.5,1.4,-2.5,3.5,f'plain 40% of height, measured 42%, {MIAMI}; spread by judgement'),
  kick=('Leg kick higher than plain','inches',0,1,4,0,8,'by eye, from the owner\'s stills'),
  crouch=('Lower stance','inches',0,1,2,-1.2,6,'by eye'),
  wide=('Wider stance','inches',0,0,3,-5,4,'by eye'),
