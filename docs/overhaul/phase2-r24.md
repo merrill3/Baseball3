@@ -354,7 +354,7 @@ The roadmap's row R (`docs/plan.md`): "R2.4a–c spin and seams, the sweeper, ge
 7. **Three more reads for R2.4a:** the correlation of the same pitcher's seam part (residual inches) between types; the along-inches residual's year-to-year r; each type's correlation of the seam inches with active spin and velocity.
 8. Fork line 1 reproduces seen data (410); the report says so.
 
-### 3.4 R2.4a: movement with a seam part, and Mastery's unseen quality (ship; goal "movement", **try 1 of 2**; Opus, a cloud session; branch `claude/r24a-spin`; report `state.md` **418**; read with 3.4a)
+### 3.4 (closed, 439) R2.4a: movement with a seam part, and Mastery's unseen quality (ship; goal "movement", **try 1 of 2**; Opus, a cloud session; branch `claude/r24a-spin`; report `state.md` **418**; read with 3.4a)
 
 **The owner's choice (Dec 22, `state.md` 416):** Mastery carries the pitch quality that doesn't show as movement. It still adds some inches; two pitches that move alike can play differently, and the better-mastered one gets more whiffs. No new rating. This amends "Movement = Spin + Mastery" (Dec 11).
 
@@ -548,3 +548,21 @@ Same design, same session and branch as 3.4d (`claude/r24a-spin2`), report `stat
 **The bar, unchanged:** 85 % to pass a judge of 24, resampled from all 45 seasons, all 104 lines at once with 3b, bands as in `r24a2/bands.json`.
 **Also read:** each type's share slope on seam inches beside MLB's (`r24arch/seammix/`), and every line that leaves its band on the 45.
 **The end is written now:** P or Q at 85 % or more -> door A, the third and last try (its plan goes to the second reader first, then the build and a judge on 149-172). **Both under -> door C:** movement closes with its limit named, `js/` stays, R goes on to the sweeper. No more points, seasons or bars after that.
+
+**The end (`state.md` 438, 439): P 22.0 %, Q 77.7 %. Door C. Movement is closed;** 3.4 to 3.4i are history. `r24a2/build2.patch` is kept.
+
+### 3.5 R2.4s: a season never stops for want of a hitter (bug fix; Sonnet, a cloud session; branch `claude/r24s-nobody`; report `state.md` **440**)
+**The gap** (438): `gameTeam` (`js/core/staff.js` 340) won't play a day-to-day hitter, while the call-up rules (`topUp`, `healthyOf`) count that hitter as healthy. With enough day-to-day knocks at once nobody is called up and the season throws. Pitchers have an emergency recall (`pickStarter`'s `recall`); hitters don't.
+**The fix (Claude's default), only where `fail(... 'has nobody to play' ...)` stands today,** so every season that finishes today stays the same to the last pitch:
+1. An emergency recall: the best healthy reserve hitter, first those who can play the position (`moveCost` not null; by `overallAt`, or `hitValue` at DH), else the best of the rest at the emergency cost. Past the option clock, moved to `active` and logged `{ emergency: true }`, as the pitcher's is. With `opts.preview` nothing is changed or logged.
+2. No healthy reserve hitter: the best on-hand day-to-day hitter plays (never one on the injured list), as a sore pitcher may today; counted in `info`.
+3. Only then `fail`.
+Not changed: who counts as healthy each morning, the signings, the 13-of-a-kind rule, any rating or number.
+**Gates**
+- The checksum stays **709832db**, `gametest.js 1000 7`'s fingerprint is unchanged, and six head seasons (seeds 118-123) give the same results and transactions before and after (a hash of each).
+- The season that stops (438: seed 123 in `r24a4/season4.js`'s point P, on a scratch copy) finishes, with the recall in its log.
+- New tests: many day-to-day hitters → the recall, by position and by the rest; the option clock passed; the preview changes nothing; no healthy reserve → a day-to-day hitter plays; your own lineup card and your own roster moves; the morning after, the roster is legal (26 on hand, at most 13 of a kind as the rules stand).
+- All tests, `seasontest.js`, `boot-check.js`.
+**Also read, no change:** how near the head comes (over those six seasons, the fewest hitters fit to play on any team-day, and how many team-days have 9 or 10); whether any other `fail(` in `js/core/` can stop a season or a game for want of a player, one line each.
+**No second reader** (Claude's default): a bug fix with a byte-identical gate; the architect reads the diff.
+
