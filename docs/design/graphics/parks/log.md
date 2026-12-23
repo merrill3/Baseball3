@@ -45,3 +45,32 @@
 New Mexico's first version (420 ft, 18 ft wall) gave 21 % fewer home runs, wrong for the thin-air park, so it was made less deep. It still sits above the owner's target of about +10 % runs: for the engine's step 12c.
 **Least sure:** whether 45 ft is too tall (MLB's tallest is 37), and how balls off it play: the engine has never had a wall that high.
 **Owner's verdict (Dec 23, 2026):** yes to all three: "Yup, draw the rest".
+
+## Look 2: the other 27 (Dec 23, 2026; waiting for the owner)
+**The owner, before seeing them:** "Run increase are fine, part of the game. Big walls too. Like Daikin park or even the old Houston park with wonky center field". So (Claude's defaults): Pennsylvania's hillside became a notch in center that climbs to 434 ft, Toronto's triangle keeps its 440 ft, the bridge stone in New York went from 24 to 32 ft, Las Vegas's right wall from 11 to 28 ft. Ideas only, no shape taken.
+**Remake:** `node parks.js`, then `draw.js look2a.jpg NYB,NYC,ORL,PHI,NSH,CHE,DET,IND,MI rows`; `look2b.jpg WI,LA4,SF,PHX,SEA,TOR,BOS,VA,PA rows`; `look2c.jpg CHD,AUS,OH,OKC,DAK,LAT,SD,SLC,LV rows` (with `NODE_PATH` as in look 1; seconds each).
+**Reasons and histories:** in `parks.js`: `ideas` holds the three reasons, `built` says which one was drawn (1, 2 or 3), `story` is the short history. All Claude's defaults.
+**The five odd parks** keep their ideas (tight block, tracks, ravine, hillside, prairie).
+
+**Our spread now** (`measure.js`): averages within 4 ft of MLB's at all five points.
+
+| | MLB | ours before | ours new |
+|---|---|---|---|
+| parks even within 6 ft all round | 7 | 28 | 8 |
+| parks 20 ft or more uneven somewhere | 11 | 2 | 17 |
+| a wall 12 ft or more somewhere | 15 | 2 | 16 |
+| a wall 20 ft or more somewhere | 7 | 1 | 9 |
+| one wall height all round | 6 | 29 | 11 |
+| a sharp corner in the fence | 8 | 2 | 11 |
+
+- **Where it isn't MLB's:** a little wilder than MLB (more uneven parks, more tall walls, center to 440 against 415), which the owner's words above allow; more parks with one plain wall height (11 against 6).
+- **Nearest real park:** 2.5 to 10 ft away on average. The closest are the plain, nearly even ones (Dakota 2.5, Wisconsin 2.9, Nashville 3.4): any round, even field is close to some real one. None of the odd shapes was drawn from a real park.
+
+**First guess of effects** (`tools/parks.js --samples=250 --tweak=docs/design/graphics/parks/tweak.js`, in memory only, 52 s, one seed, small, so rough):
+- Runs: 25 of 30 parks within 4 % of the standard park. Highest New Mexico +18 %, Salt Lake +9 %, Toronto +7 %, Phoenix +6 %. Lowest Detroit -4 %. Average +1.1 %.
+- Home runs: Toronto +22 %, Seattle +21 %, Los Angeles (sunset) +15 % at the top; Dakota -28 %, Detroit -13 %, Chicago (tracks) -12 % at the bottom.
+- New Mexico moved between runs (+14 %, +18 %), so read these to about 4 %.
+
+**For the engine's step 12c:** Pennsylvania's slope is only drawn; the data file has distances and walls, not a hill.
+**Least sure:** Orlando, Michigan and Las Vegas are all "one side short, one side long" by a smooth curve, so they are the likeliest to feel alike.
+**Owner's verdict:** open.
