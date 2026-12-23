@@ -8336,3 +8336,8 @@ MLB's 2024-26 side x count ratio for all eight types replaces `behind` and `putA
 - **What it guards:** a verdict needs a rule committed before its seasons, unchanged since; a spent or reserved seed is refused; a build whose seasons lack a line stops it.
 - **Corrected:** 445's and 456's "341 tests" counted some files twice through a name filter; the count was 332.
 - **Step 3's first half sent** (`r24/03-arsenals.md`): a trial and its rule, no `js/` change, no try used.
+
+## 463. Graphics: a lighter packet system (Dec 23, 2026; owner's choice)
+- **Owner's choice:** one piece at a time in a fresh session from a one-page card, three looks (sketch, draft, final) with the owner's yes between, no pass chances or second readers; real packets only for repeat work once a look is settled. Order, cards and the review of the first session: `docs/design/graphics/map.md`.
+- **Reviewed:** the first graphics session stays inside its folder, remakes everything from scripts and matches the published measurements on nearly every number. **Its players hardly differ in motion:** 1.7 in apart at contact, 0.0 in before the front foot lands for pitchers.
+- Step 3's ship report takes **464**.

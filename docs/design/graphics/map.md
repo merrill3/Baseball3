@@ -1,0 +1,42 @@
+# Graphics: the map (one place for order, status and rules)
+
+*Dec 23, 2026. The owner asked "Shouldn't we do a packet system like the engine overhaul?" and said yes to this lighter one ("Yup, set it up that way"). `brief.md` keeps the rules (nothing outside this folder, nothing in the game yet, no real player's or club's likeness, no motion from general memory); this file wins on order.*
+
+## How a piece runs
+**One piece, one fresh session, one card** (`cards/NN-name.md`, a page: what it is, what comes in, what is already decided, what done means). Three looks, and the owner says yes before the next:
+| Look | What is shown | The owner decides |
+|---|---|---|
+| 1. Sketch | stick figures, flat plans, grey shapes; minutes to make | is the idea right? |
+| 2. Draft | a small, rough render or a short clip | does it look and move right? |
+| 3. Final | full quality | does it go into `gold/`? |
+
+**Measured, before anything is shown:** feet don't slide, joints stay inside their limits, the ball leaves and the bat meets where asked, file sizes at phone size. **The owner's eye decides the rest:** no pass chances, no second reader, no count of tries.
+**Every session ends with** its log entry, the exact commands, what is still wrong, and what the owner said in their words. A session that has summarized itself once finishes its look and hands over.
+**Repeat work is different:** once a look is in `gold/`, making more of it (30 parks, 30 uniforms) goes out as real packets, several at once, each compared with the gold one.
+
+## The pieces
+| # | Piece | Status |
+|---|---|---|
+| 1 | The ball | **in gold** (owner, Dec 23: "keep this ball ... Looking beyond my expectations so far!") |
+| 2 | The player, first session: one swing, one windup, the body | the owner is judging the swing; then it hands over |
+| 3 | **The body and its joints** (`cards/03-body.md`) | next |
+| 4 | **Swings:** the one great one, then the different types (`cards/04-swings.md`) | waits on 3 |
+| 5 | **Deliveries:** the same (`cards/05-deliveries.md`) | waits on 3 |
+| 6 | Linked to the engine's numbers | outline below |
+| 7 | Uniforms and looks | outline below |
+| 8 | Sketches of 30 park shapes, to pick from | `brief.md`, piece 3; can run beside 4 to 7 |
+| 9 | One finished stadium, day and night | after 8 |
+| 10 | The other 29 parks | packets, after 9 is in gold |
+
+**6, the link:** `players.py` `from_engine` exists already (batting side, bat speed, Swing Path as attack angle, arm angle). Missing: Extension, release height and side, Velocity as tempo, where the pitch is (every swing meets one spot today). Done: 20 engine players drawn from their own numbers, each releasing within an inch and meeting pitches in nine places.
+**7, the looks:** the three Home styles, the clubs' colors and `js/core/jersey.js` come in; the owner picks.
+
+## The review of the first session (Dec 23, the architect)
+- **Good:** nothing outside its folder; every piece remade from scripts; the swing sits on measured professionals on all but one number, the pitch on published averages at landing and release; no reference picture was kept.
+- **The owner's worry, measured** (`tools/lib/audit/r24arch/gfx/distinct.py`; mean distance between three invented players' joints, hips lined up):
+| | Early | Middle | Contact or release | After |
+|---|---|---|---|---|
+| Swings, inches | 5.3 in the stance | 1.9 at -100 ms | **1.7** | 7.7 in the finish |
+| Deliveries, inches | 1.6 at the leg lift | **0.0** at -400 ms | 6.8 | 2.9 |
+So batters differ in stance and finish and share one swing between; pitchers share everything but the arm's height.
+- **To fix, by card:** wrists bend up to 85 degrees just after contact (3); the pitcher's back foot slides 1.5 in, the leg stays up without moving for about half a second or more, the chest peaks 52 ms after the hips against about 13 in one study, and everything before the front foot lands is by eye (5).

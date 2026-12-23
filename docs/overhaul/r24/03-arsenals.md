@@ -1,6 +1,6 @@
 # Step 3: arsenals
 
-*Ship, **try 1 of 2**; Opus medium, a cloud session; branch `claude/r24-03-arsenals`; report `state.md` **461** (the trial) and **463** (the ship). It runs in two halves with a stop between them: the trial and its rule, then, after a second reader, the build. MLB's numbers: `state.md` 454 (`tools/lib/audit/r24-02/out/front.txt`, `part1`, `part2`, `part3`); ours: 459.*
+*Ship, **try 1 of 2**; Opus medium, a cloud session; branch `claude/r24-03-arsenals`; report `state.md` **461** (the trial) and **464** (the ship). It runs in two halves with a stop between them: the trial and its rule, then, after a second reader, the build. MLB's numbers: `state.md` 454 (`tools/lib/audit/r24-02/out/front.txt`, `part1`, `part2`, `part3`); ours: 459.*
 
 **The question.** Do pitchers own as many pitches as MLB's, and the ones that suit them, by role?
 
