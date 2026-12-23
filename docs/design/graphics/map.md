@@ -28,7 +28,7 @@
 | # | Piece | Status |
 |---|---|---|
 | 1 | The ball | **in gold** (owner, Dec 23: "keep this ball ... Looking beyond my expectations so far!") |
-| 2 | The player, first session: one swing, one windup, the body | hips-then-chest and weight shift: "Looking good" (owner, sticks). Now fixing three faults: front shoulder too high, front elbow dropping too fast, and the check that missed them; then it hands over |
+| 2 | The player, first session: one swing, one windup, the body | **handed over and merged** (f309034, Dec 23; three faults fixed, load now follows the studies, swing settings in `player/params.py`). The owner's verdict on this swing is still open. No full Blender clips: the swing goes onto the live body (`live/export.py`) once they say yes |
 | 2b | **Players drawn live, a small test** (`cards/02b-live.md`) | **done** and merged (owner, Dec 23: "done well"). **60 pictures a second on the owner's phone** ("Oh 60 pictures a second BTW"). It carries on as card 3 |
 | 2c | **The stance after MLB's data** (`cards/02c-stance.md`) | after 5 (the owner, Dec 23: "Yup, do the pitchers before the batting stances") |
 | 3 | **The body, hips first** (`cards/03-body.md`) | **running**: look 1 (the shape) has the owner's yes, "Yes, add the uniform"; look 2, the uniform, is being made, moved up: the owner asked for a new session because the render is "kinda inhuman, especially at the hips" |

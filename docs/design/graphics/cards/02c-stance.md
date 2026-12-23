@@ -54,3 +54,5 @@ What breaks: a leg or arm too short to reach (up to 2.3 in), the back wrist (up 
 **Not here:** the other dials (card 4), pitch location (piece 6). No strain or injury model: joint limits only keep drawn poses possible. Injury risk belongs to the engine, later (the ratings architect, after the owner's remark there: "I dont want us to be too involved in it, but joint strain is prolly a cause of injuries").
 
 **Joint limits to bring inside here** (moved from card 3, Dec 23): rerun `player/audit.py` after the swing session hands over and clear what is left; at commit b6bb002 it was the back wrist in the stance and load (74 to 75 degrees, limit 70), the neck as the front foot lands (89, limit 85), and the low croucher's front ankle (52, limit 50).
+
+**After the hand-over (f309034):** the ranges now live in `player/params.py`, so read the dial ends from there (`R` in `tools/extremes.py` still holds the older ones). The 70% one-handed finish is already in. Left over: 5 of 40 generated hitters with the front grip more than 30 degrees past the limit just after contact, 5 with a limb 0.8 to 1.4 in short.
