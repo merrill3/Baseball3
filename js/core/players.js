@@ -373,10 +373,9 @@
     if (p.pitches.length >= W.max[kind]) {
       const free = p.pitches.filter((t, j) => j > 0 && t !== 'SL');
       const drop = free[Math.min(free.length - 1, Math.floor(uni('sweeperAt') * free.length))];
-      p.pitches.splice(p.pitches.indexOf(drop), 1);
+      p.pitches[p.pitches.indexOf(drop)] = 'ST';
       delete p.arsenal[drop];
-    }
-    p.pitches.push('ST');
+    } else p.pitches.push('ST');
     p.arsenal.ST = { mastery: mastery(B3.ratings.idZ(p, 'sweeperMastery')), shape: shape(B3.ratings.idZ(p, 'sweeperShape')) };
   }
 

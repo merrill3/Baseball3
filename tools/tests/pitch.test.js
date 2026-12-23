@@ -146,6 +146,23 @@ module.exports = function (t) {
     assert.ok(ev(2) > ev(0) + 0.5, 'he squares the ball up better: ' + ev(2).toFixed(1) + ' against ' + ev(0).toFixed(1));
   });
 
+  t.test('the platoon edge by type (R2.4b): x TYPE.side on both numbers; a type without one has the flat edge', () => {
+    const read = (bats, type, side) => {
+      const env = setup({ bats: bats }), Ty = env.B3.tune.TYPE[type];
+      if (side !== undefined) Ty.side = side;
+      const e = env.B3.pitch.expect(env.g, { type: type, speed: 85, x: 0, z: 2.5, move: 1 });
+      return { rec: e.rec, sd: e.sd };
+    };
+    const L = setup().B3.tune.PLATOON, S = setup().B3.tune.TYPE;
+    for (const t in S) assert.strictEqual(S[t].side !== undefined, t === 'ST', t + ': only the sweeper has its own');
+    const gap = (t, s) => read('L', t, s).rec - read('R', t, s).rec; // against a right-hander
+    near(gap('SL'), 2 * L.recognition, 1e-9, 'the slider\'s flat edge');
+    near(gap('SL', 1), gap('SL'), 1e-12, '1 is the same');
+    near(gap('ST'), 2 * L.recognition * S.ST.side, 1e-9, 'the sweeper\'s');
+    near(gap('ST', 0), 0, 1e-12, '0: none');
+    assert.ok(read('R', 'ST').sd - read('L', 'ST').sd > read('R', 'SL').sd - read('L', 'SL').sd, 'same-handed batters miss it by more');
+  });
+
   t.test('the game counts each batter\'s times against each pitcher', () => {
     const B3 = loadCore();
     const g = B3.game.sim(Object.assign(pair(), { type: 'regular', rng: B3.rng.create('seen test') }));
