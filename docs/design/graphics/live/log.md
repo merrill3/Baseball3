@@ -99,3 +99,11 @@ The thighs are kept .3 in narrower than the hips. Each player's build is a few d
 **Checked by eye:** hips, seat, waist and lower back from four sides, the leg kick too; nothing tears.
 **Still wrong:** the crease under the seat is faint on a straight leg; at contact the back arm melts into the ribs (the arms there are the old motion); the front of the hip folds softly; at contact the seat stands out a little on the slugger.
 **The owner said:** "Yes, add the uniform. Although pitchers neck angle looks a bit unnatural, and the pitching motions look rigid" (the pitcher's neck and delivery are in the motion data: card 5)
+
+## Look 2 (Dec 23, 2026), the full uniform: `body2.jpg` (six poses, old above new), `body2-hips.jpg` (close up), `body2-four.jpg` (all four players)
+**How the clothes are made (Claude's defaults):** `body.py` cuts pants, shirt, belt, collar, sleeves and high socks out of the body itself along straight lines, softens them and holds them .3 to .8 in off the skin, so they follow every joint and every build. Only the right half is stored. The belt goes with the pelvis. Piping, buttons and folds are laid on the unmoved cloth, so the piping runs unbroken from belt to shoe. Old and new body share the fold drawing: folds now fade out at their edges (hard lines before). Long sleeves and high socks work.
+**Switch:** `LIVE.S.body='new'` now wears the uniform; the page still opens with the old body. `'old'` is the old body in grey.
+**Measured:** joints within .03 in, all four players, both motions (`node body-joints.js`). No script errors at 390x844 and 1280x800. Shaping a whole figure on the cloud computer, side by side: old 6.0 ms, new 1.1 ms (not a phone). `body-data.js` 142 KB, 58 KB zipped, once for everybody; 3,873 points. The widths table in look 1 is of the body without this uniform; `body-widths.js` now measures the clothes too, so do not read it against that table.
+**Checked by eye:** seat, crease, front of the hip, waist and lower back from four sides, four players.
+**Still wrong:** the collar stands away from the back of the neck at contact; the back of a strongly bent knee has a small step; at contact the back arm still melts into the ribs; the pants are on the trim side.
+**The owner said:** (waiting)

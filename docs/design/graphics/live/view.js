@@ -36,13 +36,13 @@ const SHADY=`uniform vec4 ca[13],cb[13];float dark(vec3 p,vec3 n){float o=1.;for
 const CLOTH=NOISE+`uniform vec4 bend;uniform float seed; // front knee, back knee, twist of the trunk, 
 float h1(float i,float s){return fract(sin(i*12.9898+s*78.233)*43758.5453);}
 // one set of folds running out from a pinch: a the direction 0..1, l how far out, n how many could be there (about half are), L how long
-float ray(float a,float l,float n,float s,float L){float k=(a+.012*sin(l*.55+s))*n,i=floor(k),j=mod(i,n),f=k-i-.5-(h1(j,s)-.5)*.35,w=.13+.10*h1(j,s+3.),e=L*(.45+.55*h1(j,s+5.));return step(.45,h1(j,s+7.))*exp(-f*f/(w*w))*smoothstep(.8,2.6,l)*(1.-smoothstep(e*.35,e,l));}
-float row(float x,float s,float w,float n){float i=floor(x),f=x-i;i=mod(i,n);f-=.5+(h1(i,s)-.5)*.3;return step(.4,h1(i,s+7.))*exp(-f*f/(w*w));}      // folds side by side
+float ray(float a,float l,float n,float s,float L){float k=(a+.012*sin(l*.55+s))*n,i=floor(k),j=mod(i,n),f=k-i-.5-(h1(j,s)-.5)*.35,w=.13+.10*h1(j,s+3.),e=L*(.45+.55*h1(j,s+5.));return step(.45,h1(j,s+7.))*(1.-smoothstep(.3,.5,abs(k-i-.5)))*exp(-f*f/(w*w))*smoothstep(.8,2.6,l)*(1.-smoothstep(e*.35,e,l));}
+float row(float x,float s,float w,float n){float i=floor(x),f=x-i;i=mod(i,n);float g=1.-smoothstep(.3,.5,abs(f-.5));f-=.5+(h1(i,s)-.5)*.3;return step(.4,h1(i,s+7.))*g*exp(-f*f/(w*w));}      // folds side by side
 const float PI2=6.2832;
 float seat(vec3 h){vec2 e=vec2(h.x,h.z+6.);float a=atan(e.x,e.y)/PI2+.5,l=length(e),f=smoothstep(-1.5,1.5,h.y);return ray(a,l,13.,seed,14.)*mix(.20,.36,f)*smoothstep(2.,5.5,l)+.07*ns(h*.3+seed);}
 float leg(vec3 r,float b){float k=r.z-17.,t=k/17.,an=atan(r.x,r.y);vec2 e=vec2(an*2.7,k);float a=ray(atan(e.y,e.x)/PI2+.5,length(e),11.,seed+2.,10.)*(.12+.55*b)*(1.-smoothstep(5.8,8.2,abs(e.x)));
  a+=.12*row(an/PI2*5.+.04*r.z+9.,seed+4.,.24,5.)*smoothstep(.1,.45,t)*(1.-b*.6)*(1.-smoothstep(.8,1.,t));a+=.17*row((r.z+1.1*sin(an+seed))/1.9,seed+6.,.26,97.)*smoothstep(.68,.9,t);return a+.06*ns(r*.3+seed);}
-float shirt(vec3 c){float z=c.z+14.3,tw=bend.z,an=atan(c.x,c.y)/PI2+.5;vec2 e=vec2(abs(c.x)-6.4,c.z+4.4);float s2=c.x>0.?0.:21.;float a=.33*ray(atan(e.x,-e.y)/PI2+.5,length(e),12.,seed+1.+s2+(c.y>0.?0.:5.),11.);
+float shirt(vec3 c){float z=c.z+14.3,tw=bend.z,an=atan(c.x,c.y)/PI2+.5;vec2 e=vec2(abs(c.x)-6.4,c.z+4.4);float s2=c.x>0.?0.:21.;float a=.33*ray(atan(e.x,-e.y)/PI2+.5,length(e),12.,seed+1.+s2+(c.y>0.?0.:5.),11.)*smoothstep(0.,2.5,abs(c.x));
  float i=floor(an*19.),hi=2.5+5.*h1(i,seed+8.);a+=.31*row(an*19.,seed+4.,.27,19.)*(1.-smoothstep(hi*.3,hi,z))*smoothstep(-.4,.6,z);
  a+=.26*abs(tw)*row((c.x*.75+c.z*.62*sign(tw)+1.2*sin(c.z*.25))/3.3+20.,seed+9.,.22,97.)*smoothstep(2.,-3.,c.z)*smoothstep(0.,4.,z);return a+.12*ns(c*.24+seed);}
 float slv(vec3 r){float an=atan(r.x,r.y)/PI2+.5;return .17*row(an*6.+.03*r.z,seed+11.,.25,6.)*smoothstep(12.,24.,r.z)+.10*row((r.z+1.4*sin(an*PI2+seed))/3.1,seed+12.,.24,97.)+.05*ns(r*.3);}

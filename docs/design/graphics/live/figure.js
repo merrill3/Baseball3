@@ -120,7 +120,7 @@ function Figure(L,C,move){
   const LEG=[[.45,.24,270,45,.10],[.84,.09,235,28,.07],[.84,.09,305,28,.05],[.52,.22,90,40,.09],[1.0,.06,270,30,.09],[1.13,.06,270,25,-.04],[1.30,.14,65,32,.13],[1.33,.14,125,32,.10],[1.6,.2,270,30,-.03]];LEG.keep=new Map();TORSO.keep=new Map();   // bumps that never change are worked out once
   function build(J,ballAt,was,fwd){
     n=0;bone=0;
-    if(S){ if(first){for(let i=0;i<S.n;i++){pts.push(0,0,0);nrm.push(0,0,1);const k=S.kind[i];col.push(...[C.pants,C.pants,C.jersey,C.belt,C.under,L.sleeves?C.under:C.skin,C.sock][k]);rest.push(S.on[i*3],S.on[i*3+1],S.on[i*3+2],k===5&&L.sleeves?0:S.part[i]);sewn.push(S.rest[i*3],S.rest[i*3+1],S.rest[i*3+2])}for(const i of S.idx)idx.push(i)}else{S.solve(J,fwd);S.skin(P,N)} n=S.n } const trail=k=>{if(!was)return[0,0,0];const d=sub(was[k],J[k]),l=len(d);return d.map(v=>v*1.5/(l+5))}; J.lagS=mix(trail('sc'),trail('pc'),.5); const sl=J.sl,up=J.up;
+    if(S){ if(first){for(let i=0;i<S.n;i++){pts.push(0,0,0);nrm.push(0,0,1);const k=S.kind[i];col.push(...[C.pants,C.pants,C.jersey,C.belt,C.under,L.sleeves?C.under:C.skin,C.sock][k]);rest.push(S.on[i*3],S.on[i*3+1],S.on[i*3+2],k===5&&L.sleeves?0:S.part[i]);sewn.push(S.sewn[i*3],S.sewn[i*3+1],S.sewn[i*3+2])}for(const i of S.idx)idx.push(i)}else{S.solve(J,fwd);S.skin(P,N)} n=S.n } const trail=k=>{if(!was)return[0,0,0];const d=sub(was[k],J[k]),l=len(d);return d.map(v=>v*1.5/(l+5))}; J.lagS=mix(trail('sc'),trail('pc'),.5); const sl=J.sl,up=J.up;
     if(!S){ // pants
     const hips=[trunk(J,-.2,.27,.27)],legsV=[]; const T=[-.21,-.17,-.12,-.06,0,.07,.14,.2,.25].map(t=>torsoAt(J,t,.27)); tube([tiny(T[0],.02),tiny(T[0],.6),...T],BOX,C.pants,1);
     for(const[s,q]of[['F',1],['B',-1]]){

@@ -124,16 +124,16 @@ pieces=[]
 def piece(p,kind,soften,off): p.done(); pieces.append((p,kind,soften,off(p)))
 p=Piece(leg&(arm<.5)).cut(2,4.7,-1).cut(0,HEM,-1).cut(0,HIGH)
 def off(p):
-    u,z=p.f(0),p.f(2); return np.where(z>0,lo(z,[0,3.6,4.7],[.30,.34,.30]),lo(u,[0,.3,.7,1,1.36,1.7,2.03],[.30,.42,.40,.36,.42,.52,.62]))
+    u,z=p.f(0),p.f(2); return np.where(z>0,lo(z,[0,3.6,4.7],[.30,.34,.30]),lo(u,[0,.3,.7,1,1.36,1.7,2.03],[.30,.42,.40,.40,.52,.54,.62]))
 piece(p,0,8,off)
-p=Piece(top_).cut(2,4.75,1).cut(2,5.25).cut(2,5.75).cut(2,6.4).cut(1,SLV,-1).cut(3,NK,-1)
+p=Piece(top_).cut(2,4.75,1).cut(2,5.6).cut(1,SLV,-1).cut(3,NK,-1)
 def off(p):
-    z,a,n=p.f(2),p.f(1),p.f(3); body=lo(z,[4.75,5.25,5.75,6.4,8,12,16,19],[.50,.55,.63,.71,.80,.60,.48,.40]); return np.where(a>0,np.maximum(lo(a,[0,.3,.84],[.36,.55,1.0]),0),body)*lo(n,[NK-3,NK],[1,.8])
+    z,a,n=p.f(2),p.f(1),p.f(3); body=lo(z,[4.75,5.2,5.6,7.4,9,12,16,19],[.52,.58,.62,.74,.76,.60,.48,.40]); return np.where(a>0,np.maximum(lo(a,[0,.3,.84],[.36,.55,1.0]),0),body)*lo(n,[NK-3,NK],[1,.8])
 piece(p,2,7,off)
 piece(Piece(leg&(arm<.5)).cut(2,3.65,1).cut(2,5.2,-1),3,8,lambda p:np.full(len(p.C),.62))
-piece(Piece((np.abs(q[:,0])<6)&(arm<.15)&top_).cut(3,NK-3,1).cut(3,NK+.55,-1),4,2,lambda p:np.full(len(p.C),.10)*lo(p.f(3),[NK-1,NK+.5],[0,1]))
+piece(Piece((np.abs(q[:,0])<6)&(arm<.15)&top_).cut(3,NK-1.6,1).cut(3,NK-.5).cut(3,NK+.55,-1),4,2,lambda p:lo(p.f(3),[NK-1.6,NK-.5,NK+.2],[-.9,-.5,.1]))
 piece(Piece(arm>.0).cut(1,.55,1),5,0,lambda p:np.zeros(len(p.C)))
-piece(Piece(leg&(arm<.5)).cut(0,1.22,1).cut(0,HEM,-1),6,3,lambda p:np.full(len(p.C),.10))
+piece(Piece(leg&(arm<.5)).cut(0,1.22,1).cut(0,HIGH).cut(0,HEM,-1),6,3,lambda p:lo(p.f(0),[1.22,HIGH-.02,HIGH+.05],[-.6,-.35,.10]))
 C=np.concatenate([p.C for p,*_ in pieces]); kind=np.concatenate([np.full(len(p.C),k) for p,k,*_ in pieces]); TR=[];n0=0
 for p,*_ in pieces: TR.append(p.t+n0); n0+=len(p.C)
 TR=np.concatenate(TR); fl=C@FLD
@@ -144,7 +144,7 @@ def dress(q):
 q0=dress(q); kind[(kind==0)&(fl[:,0]>HIGH+.001)]=1
 B=C@B; M=5; top=np.argsort(-B,1)[:,:M]; W=np.take_along_axis(B,top,1); W/=W.sum(1,keepdims=True); W=np.round(W*255).astype(int); W[:,0]+=255-W.sum(1)
 # the middle's points come first; the page mirrors the rest
-x=(C@q)[:,0]; mid=np.where(np.abs(x)<.01)[0]; ri=np.where(np.abs(x)>=.01)[0]; H=np.r_[mid,ri]; new=np.full(len(C),-1); new[H]=range(len(H)); full=len(mid)+2*len(ri); q0[mid,0]=0; b64=lambda a:base64.b64encode(a.tobytes()).decode(); k=1/700
+x=(C@q)[:,0]; mid=np.where(np.abs(x)<.01)[0]; ri=np.where(np.abs(x)>=.01)[0]; H=np.r_[mid,ri]; new=np.full(len(C),-1); new[H]=range(len(H)); full=len(mid)+2*len(ri); q0[mid,0]=0; t=ri[(kind[ri]==0)&(q0[ri,2]<2)]; q0[t,0]=np.maximum(q0[t,0],.12); b64=lambda a:base64.b64encode(a.tobytes()).decode(); k=1/700
 out=["// Made by body.py from MakeHuman's sculpted body (public domain, CC0 1.0). p: places, i: triangles, kind: which piece of clothing, u: how far along the leg or arm, b and w: the %d bones that carry each point and how much, dials: how far each moves a point"%M,
  'window.LIVE.body={n:%d,mid:%d,k:%.8g,per:%d,spine:%s,neck:%s,collar:%g,'%(full,len(mid),k,M,json.dumps([round(float(x),3) for x in ZK]),json.dumps([round(float(x),3) for x in neck]),NK),' J:%s,'%json.dumps({s:{a:[round(float(x),3) for x in v] for a,v in K[s].items()} for s in 'FB'}),
  ' p:"%s",'%b64(np.round(q0[H]/k).astype('<i2')),' i:"%s",'%b64(new[TR].astype('<u2')),' kind:"%s",u:"%s",'%(b64(kind[H].astype('u1')),b64(np.round(np.where(kind[H]==3,0,np.where(np.isin(kind[H],[0,1,6]),fl[H,0],np.where(kind[H]==4,-1,fl[H,1])))*5000).astype('<i2'))),' b:"%s",w:"%s",'%(b64(top[H].astype('u1')),b64(W[H].astype('u1'))),' dials:{']

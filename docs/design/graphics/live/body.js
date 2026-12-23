@@ -26,7 +26,7 @@ function make(dials,wear={}){
     part[v]=k<2?(x<0?2:3):k===2?(t>.12?(x<0?5:6):4):k===3?13:k===5?7:0; R3[v*3]=x-c[0];R3[v*3+1]=k<2?c[1]-y:y-c[1];R3[v*3+2]=L}
   const NB=kn+19,Q=new Float64Array(NB*8); let c=0;
   const put=(q,p0,p1)=>{const o=c++*8,t=sub(p1,qr(q,p0)),d=qm([t[0],t[1],t[2],0],q);for(let i=0;i<4;i++){Q[o+i]=q[i];Q[o+4+i]=d[i]/2}};   // p0 at rest goes to p1
-  const M={n,idx:I,rest:p,part,on:R3,kind,solve,skin,miss:0,bones:Q};
+  const M={n,idx:I,rest:p,sewn:R.p,part,on:R3,kind,solve,skin,miss:0,bones:Q};
   function solve(J,fwd){
     c=0; const rt=J.hl.map(v=>-v),u0=flat(Z,rt),th=fwd*D,up=add(u0.map(v=>v*Math.cos(th)),cross(u0,rt),Math.sin(th)),qp=frame(rt,cross(up,rt),up);
     // the chest: part of a tilt of the shoulder line is the shoulders' own, the ribs take the rest; it leans on past the line from hips to shoulders, as the top of a bent back does
