@@ -1,0 +1,15 @@
+runs  g worth (6 s)
+runs  g ladders (0 s)
+runs  g time (10 s)
+runs  g save (4 s)
+runs  g arsenals (33 s)
+runs  g gametest (1 s)
+runs  g tests (29 s)
+runs  g boot-check (1 s)
+runs  g seasontest (68 s)
+
+tools/lib/audit/r24-04/rule.json: 12 gates, 64 guards, 2 read   (note: more than about eight gates, map rule 1)
+note: 5 second time gives no interval for MLB's value
+note: 5 third time gives no interval for MLB's value
+
+no fault found

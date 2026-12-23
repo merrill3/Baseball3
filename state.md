@@ -8711,7 +8711,7 @@ By-pitch card, all types beside MLB's six seasons: `out/card-161-184.txt`. Scree
 - **Before step 4 (*measured*, `r24arch/putaway/`, MLB 2024-26, 576 pitchers):** a pitcher's own best pitch, by last season's whiffs, is thrown x 1.13 [1.11, 1.16] with two strikes and x 0.94 [0.93, 0.96] before, beyond its type, side and count. So the put-away pitch stays, at about 1.2 where the engine has 1.8.
 - **Step 4's trial:** `docs/overhaul/r24/04-choice.md`; reports 472 (trial), 473 (second reader), 474 (ship); judge seeds 185 to 208.
 
-## 472. DRAFT. Step 4's trial, pitch choice: every gate passes at one point; one guard misses, walks, and needs a ruling (Dec 23, 2026; a cloud session on `claude/r24-04-choice`)
+## 472. Step 4's trial, pitch choice: every gate passes at one point; one guard misses, walks, and needs a ruling (Dec 23, 2026; a cloud session on `claude/r24-04-choice`)
 
 **The computer can be made to choose by side, count and moment as MLB's pitchers do.** At the frozen point all 12 gate lines pass on twelve seasons this build had never played (110 to 121), and 54 of the 55 season guards. **The miss is walks: 8.43 % against a floor of 8.45** (today's engine 8.82, MLB 8.49). As written the rule passes a good build only a third of the time, so **it isn't ready until that guard is ruled on**; nothing else stands in the way.
 
@@ -8774,7 +8774,17 @@ By-pitch card, all types beside MLB's six seasons: `out/card-161-184.txt`. Scree
 | *Printed:* starters' / relievers' K % | 21.76 / 23.01 | 22.35 / 23.68 | +0.58 ± 0.16 / +0.67 ± 0.21 | |
 
 ### Guards by script (`$HEAD`, a kept copy of commit 98ab2e0, first)
-*(still running)*
+| Guard | Result on the build | Limit | |
+|---|---|---|---|
+| Step 3's arsenal gates 1 to 5 | 43 of 43 in (today's too) | their bands | pass |
+| Mastery's worth, build / today | 1.01 [0.97, 1.04] | not wholly outside 0.80-1.20 | pass |
+| Velocity's worth | 1.02 [0.98, 1.07] | the same | pass |
+| Ladders, seed 58, base remade on today's engine | 1 of 1,221 values moved (Vision's gap between hitters' whiffs, 1.3 x its band); two other seeds of today's engine move none | 1 % | pass |
+| A season's time, fastest of five | 66.4 to 65.2 s, **-1.8 %** (single runs 65 to 83 s: a noisy machine) | +5 % | pass |
+| An old save | opens, pitchers unchanged, plays to the season's end | | pass |
+| *Printed:* the save | 2.985 to 3.080 MB | | |
+| `test.js`; `gametest.js 1000 7`; `seasontest.js`; `boot-check.js` | 349 of 349; checksum 0f63df97; seeds 1 to 3; no console error at both sizes | all | pass |
+| `lint` | no fault, every script run | | pass |
 
 ### The chance both ways (from 110-121, two-stage)
 - **A good build:** as written 32 / 33 / 33 % at 6 / 12 / 24 seasons; walks alone are 35 % at 24, every other line is 97.6 % or more. With walks read against MLB, 81 / 91 / 95 %.
@@ -8790,7 +8800,9 @@ By-pitch card, all types beside MLB's six seasons: `out/card-161-184.txt`. Scree
 B was 1.8 on top of the table until the fit showed 1.8 to be right; changed before it played. With walks read against MLB both still pass 0 %.
 
 ### Tests on the build, every file run past its first failure (`past.js`)
-*(still running)*
+**All 349 pass, and no check fails behind another** (`past.js` lets a failed check go on; tried on a made-up test first). I had expected the "fastballs when behind" and put-away tests to fail by design; both rules hold in the build, one through the table, the other because its number stayed.
+
+**What no test covers yet, for the build to add** (suggested): the batter's side (changeups to each side), the runners' factor, the times-through factor for a starter and none for a reliever, the usual mix adding to 1 and matching what is thrown, and `mix` holding 8 x 2 x 12 positive numbers.
 
 ### What moved that wasn't expected
 - **K % +0.61, about twice the packet's +0.3.** *Hypothesis:* 459's trial had no put-away pitch and no times-through factor, and played older arsenals. **Walks -0.39 against -0.2;** 459's trial read -0.23 to -0.26.
@@ -8822,9 +8834,12 @@ B was 1.8 on top of the table until the fit showed 1.8 to be right; changed befo
 The architect's: gate 1 near 2 % (1.2), runs down 0.05 to 0.10 (0.11), the sweeper needs its refit (yes), the hard guard is BB % (**yes**), starters a little better the third time (not seen beyond the general drop). Mine: walks down 0.2 (0.39, wrong), the put-away lever near 1.25 (1.80, wrong).
 
 ### Not verified
-- The three script-made reads that rest on one machine's timing (a season's time) and no second reader of `choice.js`, `fit.py` or the patch.
+- No second reader yet of `choice.js`, `fit.py` or the patch.
+- Ladder verdicts: four checks go pass to miss (popups on sinkers, two spin-efficiency links, changeups' hangers) and eight miss to pass; one seed, causes not looked into.
 - The table is MLB's for both roles and hands together; whether relievers or left-handers choose differently inside it isn't read.
 - Gate 1's targets have no interval of their own in the rule beyond the table's cells.
 - Pitchers signed during a season were read as right-handers when 110-121 were read again (`rescore.js`); seasons played from now on know the hand.
 - The owner's own saves, and screens: the pitch card's numbers change, its layout doesn't.
-*(still running)*
+
+**How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04/rule.json --trial=110-121` prints every line again; `... chance ...` the chance. To play it: `git apply tools/lib/audit/r24-04/trial.patch` in a scratch copy, then open `index.html`.
+**Next:** the ruling on walks, then the second reader (473), then the build (474).
