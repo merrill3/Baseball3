@@ -15,7 +15,7 @@
 | 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | **done, shipped on try 1** (470, 471) |
 | 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | **done, shipped on try 1** (474, 474a) |
 | 4b | Strikes by count | With the new mix, does each count see as many pitches in the zone as MLB's? | ship; `04b-strikes.md` | 473 | **the trial goes out next** (476); 0 of 2 |
-| 4b2 | Aim by pitch type | Can pitches end up where MLB's do by type and side **without losing the zone % behind in the count**, which stopped four builds in R2.3 (475)? | **measure only:** a reach check. 🚩 **A build needs the owner's OK** (R2: tries aren't reset) | 351, 361, 329; in by 459 (2.5 in and 2.8 in off, limit 1) | after 4b; **R2.3 used 4 tries** |
+| 4b2 | Aim by pitch type | Can pitches end up where MLB's do by type and side **without losing the zone % behind in the count**, which stopped four builds in R2.3 (475)? | **measure only:** a reach check. then **one build, only if one point meets every target at once** (owner's OK, Dec 23: "Yup, build the aim step once if the measuring passes") | 351, 361, 329; in by 459 (2.5 in and 2.8 in off, limit 1) | after 4b; **R2.3 used 4 tries** |
 | 4c | The platoon edge | Is facing the opposite hand worth to a hitter what it is in MLB? (ours is about half) | measure first, then ship | new, 460 | 0 of 2 |
 | | **C. How a pitch plays** | | | | |
 | 5 | Hanging pitches, measured | How much of "flat means over the middle" is only the ball dropping less? What does each type's row read once pitches are chosen right? | measure | R2.4h, 3.10 | to write |
@@ -114,7 +114,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | The Movement number on the player page ("waits for R2.4") | `ARCHITECTURE.md` | 7b |
 | **The aging table for M6** (owner's OK, Dec 11) | state 635 | 12b |
 | Ratings below 20 and the slots' ceilings | `phase1-plan.md` 71 | 12 |
-| **The pitch-location pass** (never scheduled): where each type is aimed, the tunnel, and **Game Calling, which does nothing until then** (owner's choice, Dec 19) | 351, 361 | 4b2: the reach check first; a build only with the owner's OK (475). Game Calling waits for it |
+| **The pitch-location pass** (never scheduled): where each type is aimed, the tunnel, and **Game Calling, which does nothing until then** (owner's choice, Dec 19) | 351, 361 | 4b2: the reach check first; one build if it passes (owner's OK, 475a). Game Calling waits for it |
 | Each pitch priced by its real shape in the Overall, efficiency included | `phase1-plan.md` 71 | R2.5c |
 | Knuckle curve, slurve and forkball as variants; the two-seamer's name (owner's choices, Dec 12 and 13) | `phase1-plan.md` 71 | after R's merge |
 | **A pitch adjusted into another type** (a slider turned into a sweeper): each type has its own hitter-response numbers in `TYPE`, so the result could jump when the label changes. Decide how the label is set from speed and movement, and that the response moves smoothly between types | 453 | 9 |
