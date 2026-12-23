@@ -13,5 +13,5 @@ for (let s = 0; s <= K; s++) {
   if (s) { fh += !ok; fc += bad.length > 0; H.push([a / b, c / b]); C.push([g1, g2, w.off - m.off]); }
   console.log(s ? 'sample ' + s : 'own', '| Hands n', l.length, 'ratios', (a / b).toFixed(2), (c / b).toFixed(2), ok ? 'ok' : 'FAIL', '| aim', g1.toFixed(3), g2.toFixed(3), 'off', (w.off - m.off).toFixed(3), bad.length ? 'FAIL ' + bad.join(', ') : 'ok');
 }
-const q = (v) => { const m = v.reduce((x, y) => x + y, 0) / v.length; return m.toFixed(3) + ' (sd ' + Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / (v.length - 1)).toFixed(3) + ')'; };
+const q = (v) => { const m = v.reduce((x, y) => x + y, 0) / v.length; return m.toFixed(4) + ' (sd ' + Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / (v.length - 1)).toFixed(4) + ')'; };
 console.log('failed of', K, ': Hands', fh, 'aim', fc, '| Hands ratios sure/avg', q(H.map((x) => x[0])), 'stone/avg', q(H.map((x) => x[1])), '| aim wild-avg', q(C.map((x) => x[0])), 'avg-sharp', q(C.map((x) => x[1])), 'off wild-avg', q(C.map((x) => x[2])));

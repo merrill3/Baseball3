@@ -1,0 +1,58 @@
+A TRIAL on build against head, seasons 116-121: not a verdict
+
+6 SP #1 | 40.26 | head 38.81 | [36.40, 41.40] | pass
+6 SP #2 | 23.99 | head 25.15 | [22.80, 27.80] | pass
+6 SP #3 | 16.99 | head 18.45 | [14.60, 19.60] | pass
+6 RP #1 | 45.48 | head 53.32 | [43.50, 48.50] | pass
+6 RP #2 | 27.68 | head 30.09 | [26.90, 31.90] | pass
+6 RP #3 | 16.33 | head 13.36 | [12.60, 17.60] | pass
+g runs | 4.49 | head 4.50 | [4.29, 4.62] | pass
+g HR | 1.134 | head 1.129 | [1.040, 1.240] | pass
+g K% | 22.11 | head 21.91 | [21.79, 23.21] | pass
+g BB% | 8.70 | head 8.72 | [8.25, 9.19] | pass
+g whiff | 24.76 | head 24.54 | [23.55, 25.52] | pass
+g BABIP | 0.2944 | head 0.2933 | [0.2876, 0.2991] | pass
+g whiff FF | 22.01 | head 21.70 | [21.02, 22.38] | pass
+g whiff SI | 13.47 | head 13.41 | [12.88, 13.94] | pass
+g whiff FC | 22.76 | head 22.31 | [21.59, 23.03] | pass
+g whiff CU | 32.08 | head 31.87 | [30.90, 32.85] | pass
+g whiff CH | 31.25 | head 31.22 | [30.03, 32.42] | pass
+g whiff FS | 34.74 | head 33.51 | [30.61, 36.41] | pass
+g RP whiff FF | 23.29 | head 22.64 | [21.83, 24.53] | pass
+g RP whiff SI | 14.17 | head 13.96 | [13.40, 16.26] | pass
+g RP whiff FC | 23.29 | head 22.96 | [21.52, 26.96] | pass
+g RP whiff SL | 34.25 | head 33.72 | [32.23, 37.63] | pass
+g RP whiff ST | 31.92 | head 32.84 | [29.27, 34.57] | pass
+g RP whiff CU | 33.58 | head 33.64 | [29.08, 34.88] | pass
+g RP whiff CH | 32.46 | head 32.58 | [29.96, 34.02] | pass
+g RP whiff FS | 36.44 | head 35.81 | [31.83, 41.69] | pass
+g use SP FF | 32.24 | head 28.53 | [28.03, 36.11] | pass
+g use SP SI | 15.16 | head 15.98 | [13.40, 16.48] | pass
+g use SP FC | 8.02 | head 11.05 | [4.53, 11.55] | pass
+g use SP SL | 11.68 | head 13.30 | [10.58, 13.80] | pass
+g use SP ST | 6.63 | head 7.17 | [5.77, 7.77] | pass
+g use SP CU | 10.71 | head 8.30 | [7.80, 13.14] | pass
+g use SP CH | 12.52 | head 12.36 | [11.01, 13.01] | pass
+g use SP FS | 3.04 | head 3.30 | [2.37, 4.37] | pass
+g use RP FF | 31.67 | head 35.84 | [25.00, 36.34] | pass
+g use RP SI | 17.44 | head 17.66 | [16.38, 18.38] | pass
+g use RP FC | 7.91 | head 4.22 | [3.72, 11.58] | pass
+g use RP SL | 15.61 | head 17.24 | [15.48, 17.74] | pass
+g use RP ST | 9.67 | head 8.41 | [7.91, 10.61] | pass
+g use RP CU | 6.34 | head 5.92 | [5.07, 7.07] | pass
+g use RP CH | 8.06 | head 7.33 | [6.83, 10.37] | pass
+g use RP FS | 3.30 | head 3.40 | [2.11, 4.11] | pass
+g K% spread | 5.38 | head 5.32 | [4.95, 5.69] | pass
+g ST speed | 81.81 | head 81.86 | [81.49, 83.55] | pass
+g ST ride | 1.08 | head 0.96 | [0.15, 1.60] | pass
+g ST side | -13.33 | head -13.39 | [-16.32, -11.30] | pass
+g ST whiff | 30.41 | head 31.77 | [30.46, 32.86] | MISS
+g SL whiff | 33.01 | head 32.62 | [32.05, 34.12] | pass
+g ST platoon | 6.97 | head 6.35 | [4.61, 8.35] | pass
+g rv SL | 0.016 | head 0.086 | [-0.441, 0.211] | pass
+g rv ST | 0.169 | head 0.086 | [-0.497, 0.367] | pass
+g SP innings | 5.29 | head 5.29 | [5.19, 5.39] | pass
+g RP busiest | 85.9 | head 91.0 | [83.1, 98.9] | pass
+
+6 seasons 116-121, 53 lines. MISSED: g ST whiff
+Still to run, not read from seasons: 1-5 arsenals (`node tools/lib/audit/r24-03/gates.js .`); g worth (`tools/lib/audit/r24-03/staffs.js`); g ladders (`tools/lib/audit/r24-03/ladders.sh`); g time (`node tools/lib/audit/r24-03/cost.js . . 3`); g save (`node tools/lib/audit/r24-03/oldsave.js . .`); g tests (`node tools/test.js --jobs=4`); g gametest (`node tools/gametest.js 1000 7`); g seasontest (`node tools/seasontest.js`); g boot-check (`node tools/e2e/boot-check.js`)
