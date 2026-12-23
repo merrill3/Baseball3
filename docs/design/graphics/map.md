@@ -31,9 +31,9 @@
 | 2 | The player, first session: one swing, one windup, the body | **handed over and merged** (f309034, Dec 23; three faults fixed, load now follows the studies, swing settings in `player/params.py`). The owner, Dec 23: "Yup, combine them and start the parks": the swing goes onto the live body (`live/export.py`) and is judged there, moving |
 | 2b | **Players drawn live, a small test** (`cards/02b-live.md`) | **done** and merged (owner, Dec 23: "done well"). **60 pictures a second on the owner's phone** ("Oh 60 pictures a second BTW"). It carries on as card 3 |
 | 2c | **The stance after MLB's data** (`cards/02c-stance.md`) | after 5 (the owner, Dec 23: "Yup, do the pitchers before the batting stances") |
-| 3 | **The body, hips first** (`cards/03-body.md`) | **running**: look 1 (the shape) has the owner's yes, "Yes, add the uniform"; look 2, the uniform, is being made, moved up: the owner asked for a new session because the render is "kinda inhuman, especially at the hips" |
+| 3 | **The body, hips first** (`cards/03-body.md`) | **running**: look 1 (the shape) has the owner's yes, "Yes, add the uniform"; "Neck looks right"; the uniform and the new swing are on the live page, waiting for the owner's verdict (look 3), moved up: the owner asked for a new session because the render is "kinda inhuman, especially at the hips" |
 | 4 | **Swings:** the one great one, then the different types (`cards/04-swings.md`) | after 5 |
-| 5 | **Deliveries:** the same (`cards/05-deliveries.md`) | **next after 3**, before 2c and 4 (the owner, Dec 23: "Yup, do the pitchers before the batting stances"; "We need more focus on pitchers tbh"); starts once 2 is handed over and 3 is done, with the owner's clips |
+| 5 | **Deliveries: pitching, on its own** (`cards/05-deliveries.md`) | **started** Dec 23, before 2c and 4 (the owner: "Yup, do the pitchers before the batting stances"); waits for the owner to attach the six clips in its session |
 | 6 | Linked to the engine's numbers | outline below |
 | 7 | Uniforms and looks | outline below |
 | 8 | **30 park shapes**, to pick from (`cards/08-parks.md`) | **running** (the owner, Dec 23: "Yup, combine them and start the parks"). At most two graphics sessions at once |
