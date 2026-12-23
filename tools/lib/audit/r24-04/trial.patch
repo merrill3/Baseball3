@@ -42,7 +42,7 @@
  
 -  // The Arsenal: each pitch weighted by how often he throws it, as the CPU picks pitches (B3.tune.CPU.pitch: its type's
 -  // usual share, more for a better grade, fastballs two balls behind, the put-away pitch with two strikes), with two-strike
-+  // The Arsenal: each pitch weighted by how often he throws it, as the CPU picks pitches (B3.ratings.usualMix, over
++  // The Arsenal: each pitch weighted by how often it is thrown, as the CPU picks pitches (B3.ratings.usualMix, over
 +  // the league's sides and counts: R2.4 step 4), with two-strike
    // pitches counting twoStrike times as much (a grade's whiffs there are strikeouts; the replays can't tell 1 from 3, so it
 -  // is a light lean toward the put-away pitch). kinds: the share of pitches thrown in a normal count, two balls ahead of the
