@@ -26,3 +26,5 @@
 **Submarine: a kind of its own, for fun** (the owner, Dec 23), made last and not needed for done. The engine can't make one today: its lowest arm angle is -18 degrees.
 
 **Joint limits to bring inside here** (moved from card 3, Dec 23; the architect's count): pitcher's neck at the end of the leg lift 120 degrees (limit 85); front knee in the leg lift 152 to 154 and back knee after release 132 (limit 125). `audit.py` does not cover the pitch yet: make it, first.
+
+**From the live test (Dec 23):** the owner sent 17 pitcher and hitter photos in that session's chat (session "2b: players drawn live"; not in the repository). It read longer strides and more lean in them than our motion has. The swing session's and this card's measurements decide, not the photos alone.

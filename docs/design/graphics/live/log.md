@@ -79,7 +79,7 @@
 60 pictures a second leaves 16.7 ms each. Shaping one figure: 2.8 ms, was 5.7. This leaves out the graphics chip's own time: this computer has none, so its pictures a second mean nothing.
 **Data:** motion for one player 52 KB (about 24 KB zipped); 1,000 players about 50 MB if stored; worked out in the page from dials instead, an estimated 100 KB or less for everybody (not built). Drawing code 59 KB and the head 220 KB, once for everybody.
 **Checked:** from disk at 390x844 and 1280x800, both the page here and the one file: no errors, nothing loaded from outside, every button, step, drag, nothing off the screen. Not checked: any real phone; the page opened at its link.
-**The owner said:** (waiting)
+**The owner said:** "Thx! Your work here is done." and, to the architect, "Oh 60 pictures a second BTW".
 
 # Card 3, the body: the log
 ## Look 1 (Dec 23, 2026), shape only, plain grey: `body1.jpg` (six poses, old above new), `body1-hips.jpg` (the hips close up)
@@ -92,3 +92,4 @@
 **Checked by eye:** hips, seat, waist and lower back from four sides, the leg kick too; nothing tears.
 **Still wrong:** the crease under the seat is faint on a straight leg; at contact the back arm melts into the ribs (the arms there are the old motion); the front of the hip folds softly; all four players have the same build for now (the dials are in the data, not connected).
 **The owner said:** (waiting)
+**For the architect:** the owner's photos show longer strides and more lean than our motion; the skeleton's shoulders sit about 2 in lower than the body survey's; the owner has sent pitcher and hitter photos in this chat (not in the repository), useful for the pitch card.

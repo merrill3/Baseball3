@@ -23,7 +23,7 @@ U=lambda m,w:T('macrodetails/universal-male-young-%smuscle-%sweight'%(m,w))
 both=lambda f:(f%'l',f%'r')
 strong,normal,big,thin=U('max','average'),U('average','average'),U('max','max'),U('average','min')
 base=V+sum(T('macrodetails/%s-male-young'%k) for k in('african','asian','caucasian'))/3+.68*strong+.14*normal+.18*big
-DIALS=dict(big=big-strong,thin=thin-normal,belly=T('stomach/stomach-pregnant-incr')*.6,seat=T('buttocks/buttocks-volume-incr'),legs=T(*both('legs/%s-upperleg-muscle-incr'),*both('legs/%s-lowerleg-muscle-incr')))
+DIALS=dict(big=big-strong,thin=thin-normal,belly=T('stomach/stomach-pregnant-incr')*.6,seat=T('buttocks/buttocks-volume-incr'),hips=T('hip/hip-scale-horiz-incr'),shoulders=T(*both('arms/%s-upperarm-shoulder-muscle-incr'),*both('arms/%s-upperarm-muscle-incr')),legs=T(*both('legs/%s-upperleg-muscle-incr'),*both('legs/%s-lowerleg-muscle-incr')))
 S=3.937*1.075; to=lambda P:np.stack([-P[...,0],P[...,2],P[...,1]],-1)*S      # tenths of a metre to inches, and up to a 74-inch player
 quads=[f for n,f in FC if n=='helper-tights']; ids=np.unique(sum(quads,[])); new=np.full(len(V),-1); new[ids]=range(len(ids)); Q=np.array([[new[i] for i in f] for f in quads])
 G=['to']+[a+s for s in 'FB' for a in('th','sk','cl','ua','fa')]
