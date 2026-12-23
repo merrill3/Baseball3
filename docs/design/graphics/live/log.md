@@ -65,4 +65,18 @@
 **Why this is not the stop rule's sculpted body:** only the head; the body is still made from formulas.
 **Still wrong:** a small ridge where the head's neck meets the body's when the head turns far; the batter's helmet guard is thin seen edge-on; no expression, the face does not move or blink.
 **Checked:** all four players, before the swing or pitch and just after contact or release, from several sides; no script errors. Not checked: any real phone.
+**The owner said:** "Yes, show them moving on my phone"
+
+## Look 2 (Dec 23, 2026): the page, on the owner's phone
+**Given:** a private page only the owner can open, https://claude.ai/artifact/F6XDdfc4br2eCFnMoSnExJ, one file made by `python pack.py OUT.html` (567 KB, 300 KB zipped). `index.html` here is the same page and opens from disk.
+**Made faster, same picture (compared dot by dot, average difference 0.4 of 255):** head, hat, hands, glove, bat and ball are moved by the graphics chip; the crowd is painted once; cheaper sums where cloth parts meet; nothing hidden is painted; no drawing while paused. When a device stays under 48 pictures a second the page steps down in sharpness, and goes back if that did not help (Claude's defaults).
+**Time for the page's own work per picture, 390x844, this computer's Chromium, the middle of 14. This is not a phone:**
+| Figures | normal | slowed four times |
+|---|---|---|
+| one | 3.5 ms | 14.1 ms |
+| two | 6.7 ms | 27.9 ms |
+| four | 12.2 ms | 52.6 ms |
+60 pictures a second leaves 16.7 ms each. Shaping one figure: 2.8 ms, was 5.7. This leaves out the graphics chip's own time: this computer has none, so its pictures a second mean nothing.
+**Data:** motion for one player 52 KB (about 24 KB zipped); 1,000 players about 50 MB if stored; worked out in the page from dials instead, an estimated 100 KB or less for everybody (not built). Drawing code 59 KB and the head 220 KB, once for everybody.
+**Checked:** from disk at 390x844 and 1280x800, both the page here and the one file: no errors, nothing loaded from outside, every button, step, drag, nothing off the screen. Not checked: any real phone; the page opened at its link.
 **The owner said:** (waiting)

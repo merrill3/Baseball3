@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Players drawn live</title>
-<meta name="claude:search" content="A small test page that draws a baseball batter swinging and a pitcher throwing, live, as simple solid 3D figures on a green field. You can play at true speed or slowed, step by frame, drag to turn the camera, pick one of four invented players, and read how smoothly it runs.">
+<meta name="claude:search" content="A small test page that draws a baseball batter swinging and a pitcher throwing, live, as realistic 3D players with faces, creased uniforms and gear on a ball field. You can play at true speed or slowed, step by frame, drag to turn the camera, pick one of four invented players, and read how many pictures a second the device draws. Like a player viewer in a baseball video game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark;--ground:#13261f;--panel:#0e1c17;--key:#1f3a30;--ink:#f3efe3;--soft:#a9bdb0;--hot:#e8683a}
@@ -20,7 +20,7 @@ button[aria-pressed=true]{background:var(--ink);color:#14231d}button:disabled{op
 @media(min-width:900px){#pad{grid-template-columns:repeat(3,1fr);padding:12px 20px 18px}.time{grid-column:1/-1;grid-template-columns:auto auto 1fr auto 210px}#when{grid-column:auto;text-align:right}}
 </style></head><body>
 <div id="stage"><canvas id="cv" aria-label="The players, drawn live. Drag to turn the camera."></canvas><div id="labels"></div>
-<p id="read"><b id="fps">–</b> pictures a second<br><span id="ms">–</span> ms of work each, longest wait <span id="gap">–</span> ms</p>
+<p id="read"><b id="fps">–</b> pictures a second<br><span id="ms">–</span> ms of work each, longest wait <span id="gap">–</span> ms<br><span id="sharp"></span></p>
 <p id="sorry" hidden>This browser can't draw 3D pictures (it has no WebGL 2), so the test can't run here.</p></div>
 <div id="pad">
 <div class="time"><button id="play">Pause</button><button id="prev" aria-label="One frame back">−1</button><input id="bar" type="range" min="0" max="1000" value="0" aria-label="Moment in the motion"><button id="next" aria-label="One frame on">+1</button><span id="when"></span></div>
