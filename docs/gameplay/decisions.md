@@ -36,6 +36,8 @@
 - **Offered, not picked** (Claude's, Dec 22): a few short highlight clips; cards to share; an icon on the phone's home screen.
 
 - **An art library is being made beside R** (owner's choice, Dec 23): the ball, one player with a swing and a windup, 30 park shapes to pick from, one finished stadium (`docs/design/graphics/brief.md`, branch `claude/graphics`). Not in the game yet.
+- **Players must move differently from each other** (the owner, Dec 23): windups, deliveries and swings vary as much as stances, so a stance switch isn't enough; the models should follow the engine (stance, lift). Suggested, not decided: several whole base motions, dials from the player's own numbers (arm slot, Extension, Velocity, Swing Path, bat speed), and small habits drawn from the player's id.
+- **Submarine pitchers, a rare kind of their own** (the owner, Dec 23, "purely for funsies"): an extra delivery in the art, and later a rare pitcher in the league. The engine's lowest arm angle is -18 degrees (MLB's true submariner about -62), so the league part needs a small engine step; not in R.
 - **Clubs change their own ballpark** (the owner's idea, Dec 23, to be designed for the Front Office): move the fences in or out or change a wall, as a building project that suits the club's players (deeper for a pitching club, shorter in right for left-handed power). It takes up part of the dropped "Built for the park", as one feature and not a core idea (Claude's reading).
 
 ## Dropped
