@@ -131,4 +131,19 @@ The tip is now 1.2 to 1.4 in above its joint (.7 on the sparkplug), cloth counte
 **Neck at the new head place:** stance, load and contact from four sides on plain and slugger: chin and throat stay clear of the collar.
 **Measured:** joints within .03 in. The shirt at the pitcher's armpit used to jump 6 to 9 in for a moment at release; now 1.5 at most, when the arm snaps straight (`node body-jerks.js`). No script errors and no sideways scroll at 390x844 and 1280x800, every button. Shaping a figure 1.0 ms against 5.2 for the old body, side by side on the cloud computer. **Not measured on a phone.**
 **Still wrong:** a small step behind a sharply bent knee; the back arm still sinks a little into the ribs at contact; pants on the trim side. The pitcher's stiff motion and far-turned head are card 5's.
-**The owner said:** (waiting)
+**The owner said, through the architect:** "For batters, back arm glitches into body a bit, otherwise fine"
+
+## Back arm at contact (Dec 23, 2026), NOT FINISHED: the swing's elbow path has to give first
+**Measured skin to skin** (sleeve and shirt taken off, every 10 ms from -.2 to +.3 s), the outer half of the back upper arm into the trunk. Nearer the armpit they touch anyway, so that part isn't counted. Before, then with the flesh pressed in by at most 1 in:
+
+| | deepest near contact | after pressing | elbow itself, before and after | later |
+|---|---|---|---|---|
+| plain | 2.7 in at +.01 | 1.7 | 0, 0 | 2.1 at +.3 |
+| slugger | 5.1 at +.01 | 4.1 | 1.8, 1.0 | 1.4 at +.12 |
+| sparkplug | 3.5 at +.02 | 2.6 | .3, 0 | 2.6 at +.3 |
+| kicker | 2.2 at +.01 | 1.3 | 0, 0 | 0 |
+
+It comes and goes fast (slugger 0.8 in at -.04, 4.6 at +.02, 2.6 at +.04) but nothing flickered between frames before the press: the largest jerk of any cloth point was .3 to .5 in.
+A slimmer slugger (chest and belly as before look 3) still overlaps by 4.4 in, so the added bulk is not the cause.
+**Built, in `body.js` (`press`):** the shirt and side give way under the arm, up to 2.2 in (about 1.2 of cloth and air, 1 of flesh). By eye it looks much better, but it raises the largest jerk to .9 to 1.5 in, so it needs smoothing once the motion is fixed. **Not on the owner's page.** The sleeve does not flatten yet.
+`node body-arm.js` prints the depth cloth to cloth. The step behind the bent knee is not touched.

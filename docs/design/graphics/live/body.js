@@ -16,6 +16,7 @@ function tip(J,move,t){
 }
 // the middle line of the neck: up out of the chest first, then over to the head
 function neckAt(J,t){const a=add(add(J.sc,J.up,-2.5),J.sf,-.2),m=add(add(J.sc,J.up,2.2),J.sf,-.1),e=add(add(J.head,J.neck,-2.3),J.look,-.9);return mix(mix(a,m,t),mix(m,e,t),t)}
+const SQUASH=2.2;      // about 1.2 of cloth and air, and 1 of flesh
 let raw;const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function load(){const B=window.LIVE.body,n=B.n,m=B.mid,h=(n+m)/2,K=B.per,kn=B.spine.length,both=(t,flip)=>{const o=new Float32Array(n*3);o.set(t);for(let i=h;i<n;i++)for(let j=0;j<3;j++)o[i*3+j]=(j?1:-1)*t[(i-h+m)*3+j];return o},swap=b=>b<kn||b>kn+17?b:b<kn+9?b+9:b-9,b0=bytes(B.b),w0=bytes(B.w),b=new Uint8Array(n*K),w=new Float32Array(n*K);
   for(let i=0;i<n;i++){const k=i<h?i:i-h+m;for(let j=0;j<K;j++){b[i*K+j]=i<h?b0[k*K+j]:swap(b0[k*K+j]);w[i*K+j]=w0[k*K+j]/255}}
@@ -28,8 +29,8 @@ function make(dials,wear={}){
     part[v]=k<2?(x<0?2:3):k===2?(t>.12?(x<0?5:6):4):k===3?13:k===5?7:0; R3[v*3]=x-c[0];R3[v*3+1]=k<2?c[1]-y:y-c[1];R3[v*3+2]=L}
   const NB=kn+19,Q=new Float64Array(NB*8); let c=0;
   const put=(q,p0,p1)=>{const o=c++*8,t=sub(p1,qr(q,p0)),d=qm([t[0],t[1],t[2],0],q);for(let i=0;i<4;i++){Q[o+i]=q[i];Q[o+4+i]=d[i]/2}};   // p0 at rest goes to p1
-  const M={n,idx:I,rest:p,sewn:R.p,part,on:R3,kind,solve,skin,neckAt,miss:0,bones:Q};
-  function solve(J,fwd){
+  const M={n,idx:I,rest:p,sewn:R.p,part,on:R3,kind,along:u,solve,skin,neckAt,miss:0,bones:Q};
+  function solve(J,fwd){joints=J;
     c=0; const rt=J.hl.map(v=>-v),u0=flat(Z,rt),th=fwd*D,up=add(u0.map(v=>v*Math.cos(th)),cross(u0,rt),Math.sin(th)),qp=frame(rt,cross(up,rt),up);
     // the chest: part of a tilt of the shoulder line is the shoulders' own, the ribs take the rest; it leans on past the line from hips to shoulders, as the top of a bent back does
     const sl=J.sl,a=Math.asin(clamp(dot(sl,J.up),-1,1)),own=clamp(a*.45,-14*D,14*D),fl=flat(sl,J.up),rib=add(fl.map(v=>v*Math.cos(a-own)),J.up,Math.sin(a-own)),cr=rib.map(v=>-v),S0=[0,B.J.F.sh[1],B.J.F.sh[2]],lean=Math.atan2(S0[1],S0[2]),uc=flat(J.up,cr),
@@ -53,10 +54,25 @@ function make(dials,wear={}){
       for(let j=0;j<K;j++){let s=w[v*K+j];if(!s)continue;const o=b[v*K+j]*8;if(Q[o]*x0+Q[o+1]*y0+Q[o+2]*z0+Q[o+3]*w0<0)s=-s;a+=Q[o]*s;e+=Q[o+1]*s;f+=Q[o+2]*s;g+=Q[o+3]*s;h+=Q[o+4]*s;k+=Q[o+5]*s;l+=Q[o+6]*s;m+=Q[o+7]*s}
       const r=1/(a*a+e*e+f*f+g*g),X=p[v*3],Y=p[v*3+1],V=p[v*3+2],tx=e*V-f*Y+g*X,ty=f*X-a*V+g*Y,tz=a*Y-e*X+g*V;
       P[v*3]=X+2*r*(e*tz-f*ty+g*h-m*a+e*l-f*k);P[v*3+1]=Y+2*r*(f*tx-a*tz+g*k-m*e+f*h-a*l);P[v*3+2]=V+2*r*(a*ty-e*tx+g*l-m*f+a*k-e*h);
-      N[v*3]=N[v*3+1]=N[v*3+2]=0}
+      }
+    normals(P,N);if(press(P,N))normals(P,N);
+  }
+  function normals(P,N){
+    N.fill(0,0,n*3);
     for(let t=0;t<I.length;t+=3){const a=I[t]*3,e=I[t+1]*3,f=I[t+2]*3,ux=P[e]-P[a],uy=P[e+1]-P[a+1],uz=P[e+2]-P[a+2],vx=P[f]-P[a],vy=P[f+1]-P[a+1],vz=P[f+2]-P[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;N[a]+=x;N[a+1]+=y;N[a+2]+=z;N[e]+=x;N[e+1]+=y;N[e+2]+=z;N[f]+=x;N[f+1]+=y;N[f+2]+=z}
     for(let v=0;v<n;v++){const i=v*3,l=1/(Math.hypot(N[i],N[i+1],N[i+2])||1);N[i]*=l;N[i+1]*=l;N[i+2]*=l}
   }
+  // an arm held against the body presses the shirt and the side in: every trunk point under the arm moves straight inward until it clears the arm, at most SQUASH inches, coming and going smoothly
+  const arms=['F','B'].map((_,k)=>{const at=[[.3,.55],[.55,.85],[.9,1.1],[1.3,1.7]].map(([lo,hi])=>{let r=0,c=0;for(let v=0;v<n;v++)if((kind[v]===5||kind[v]===2)&&u[v]>=lo&&u[v]<hi&&(R.p[v*3]<0?0:1)===k){const o=B.J[k?'B':'F'],a=u[v]<1?o.sh:o.elb,d=unit(u[v]<1?sub(o.elb,o.sh):sub(o.wr,o.elb)),q=[p[v*3]-a[0],p[v*3+1]-a[1],p[v*3+2]-a[2]],h=dot(q,d);r+=Math.sqrt(Math.max(0,dot(q,q)-h*h));c++}return c?r/c:2});return at}),trunk=[];
+  for(let v=0;v<n;v++)if(kind[v]===2&&part[v]===4&&R.p[v*3+2]<18)trunk.push(v);
+  let joints;
+  function press(P,N){let any=false;const S=[];
+    ['F','B'].forEach((s,k)=>{const r=arms[k],J=joints;for(const[a,b,r0,r1,lo]of[[J['sh'+s],J['elb'+s],r[0],(r[1]+r[2])/2,.3],[J['elb'+s],J['wr'+s],r[2],r[3],-.1]]){const d=sub(b,a),L=len(d);S.push([a,d.map(x=>x/L),L,r0,r1,lo])}});
+    for(const v of trunk){const i=v*3,ex=-N[i],ey=-N[i+1],ez=-N[i+2];let m=0;
+      for(const[a,d,L,r0,r1,lo]of S){const x=P[i]-a[0],y=P[i+1]-a[1],z=P[i+2]-a[2],h=x*d[0]+y*d[1]+z*d[2],t=h/L;if(t<lo||t>1.12||x*x+y*y+z*z>400)continue;const g=ex*d[0]+ey*d[1]+ez*d[2],px=x-d[0]*h,py=y-d[1]*h,pz=z-d[2]*h,qx=ex-d[0]*g,qy=ey-d[1]*g,qz=ez-d[2]*g,rr=r0+(r1-r0)*clamp(t,0,1),A=qx*qx+qy*qy+qz*qz,b2=px*qx+py*qy+pz*qz,C=px*px+py*py+pz*pz-rr*rr,D2=b2*b2-A*C;if(A<.2||D2<=0)continue;
+        const q=Math.sqrt(D2),near=(-b2-q)/A;let e=(-b2+q)/A;if(e<=0||near>3)continue;e*=ss(A,.2,.8)*(1-ss(near,0,3))*ss(t,lo,lo+.2)*(1-ss(t,1,1.12));if(e>m)m=e}
+      if(m>0){m=m*m/(m+.3);m=SQUASH*Math.tanh(m/SQUASH)*(1-ss(R.p[i+2],12.5,16.5))*ss(R.p[i+2],4.8,6.5);P[i]+=ex*m;P[i+1]+=ey*m;P[i+2]+=ez*m;any=true}}
+    return any}
   return M;
 }
 window.LIVE.sculpt={make,tip};
