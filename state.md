@@ -7806,3 +7806,8 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **For movement's closed goal:** the mix is about to change for its own reasons, which is one of 439's two reopening facts. The one chance read on `build2.patch` comes after R2.5b (or not at all), not before: two bases would each need one.
 - **3.7 is written** and goes to its second reader (report 444), then out as **try 1 of 2** (report 445).
 - **My prediction for the reader and the log:** the levers put gates 2 to 6 inside on the second round; the line to fear is the sweeper's platoon gap, whose season-to-season SD is 0.7 against a half-width of 1.9.
+
+## 444. The second reader on 3.7: not ready, four blockers (Dec 23, 2026; a cloud session on `claude/r24b-reader`)
+- Full report: `docs/overhaul/reviews/r24b-reader.md`. No code or packet text changed.
+- *Measured* in scratch: with the sweeper added on top, one lever point puts gates 1-6 and runs, HR and K inside on six salted seasons (104-109).
+- Blockers: gate 7 fails as built (relievers 49 % with a sweeper); the pass rule can't reach 85 % as worded; Mastery's / Spin's guard has no measure and fails in runs on both on hand; old saves' slider use falls 22.3 to 17.3 %.
