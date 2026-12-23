@@ -29,7 +29,7 @@
 |---|---|---|
 | 1 | The ball | **in gold** (owner, Dec 23: "keep this ball ... Looking beyond my expectations so far!") |
 | 2 | The player, first session: one swing, one windup, the body | third clip seen: "The swing still needs some more work". The finish is being redone, then more load and hip-chest separation; then it hands over |
-| 2b | **Players drawn live, a small test** (`cards/02b-live.md`) | started Dec 23 (the owner: "Ok let's go for it") |
+| 2b | **Players drawn live, a small test** (`cards/02b-live.md`) | look 1 was "a bit too...cartoonish"; being redone |
 | 2c | **The stance after MLB's data** (`cards/02c-stance.md`) | next, after 2 is handed over (the owner, Dec 23: "Address the oddities first, then model stance after mlb data") |
 | 3 | **The body and its joints** (`cards/03-body.md`) | after 2c, and once 2b is answered |
 | 4 | **Swings:** the one great one, then the different types (`cards/04-swings.md`) | after 5 |
@@ -88,3 +88,8 @@ So the hips are still closed when the front foot lands, and the chest starts to 
 - **A fix that works on the turning** (tried in scratch, not yet on wrists and arms): start the hips' own measured turn 0.05 s early and don't take it back; let the chest go a little sooner and more slowly. Chest 1,129 (measured hitters 1,007 to 1,165); hips peak at -92 ms, then chest at -44; the most separation stays (51 against 49 degrees). Cost: 27 degrees at landing instead of 36, and the hips 83 degrees open at contact (measured 77, give or take 6).
 - **Other oddities:** the forearms still twist too far for about 0.05 s just after contact (up to about 170 degrees front, 135 back; the arms are nearly straight, so part of it is the shoulder rolling); the finish almost stops from 0.35 s on, with the front toe held up; the low croucher's bat is closer to the back than before (4.7 in, was 5.5; limit 6.5).
 - **The owner:** "Apply these fixes. Lets work on separation around foot landing." **A second recipe, passed on:** the hips run 0.08 s early at landing, easing to 0.05. Tried on all four batters with `audit.py` and `check`: the plain player goes from 36 to 40 degrees at landing, 54 at most, chest 1,128, hips peaking before the chest; bat speed and contact point unchanged. Left for the player session: the high kicker reaches 60, and the hips brake hard at contact.
+
+## Look 1 of the live test, and the app idea (Dec 23)
+**The owner, in the live test's session:** "So uh I think this style is a bit too...cartoonish? Idk. Realistic uniforms(like creases and dirt) and proportions would be nice. Im a bit worried tho bc how much data will be needed. Tell the graphics session im considering making this an app." Not a yes; that session redoes the still once.
+- **Data is not the obstacle so far** (that session's numbers): the drawing code is about 34 KB for everyone, one player's motion 52 KB (24 zipped), and nothing per player if the page works the motion out from the dials (not built). Creases and dirt can be made by code. Phone speed is the open question.
+- **The app: considered, not decided.** `DESIGN.md` says an app may come later and isn't planned. The live test already draws with the phone's graphics chip from a plain page, so realism doesn't need an app. The architect's pick: stay a web page now, keep everything working without the internet, and wrap the same page as an app later if wanted. It changes the main plan, so it is the owner's, with the ratings architect told.
