@@ -1,0 +1,43 @@
+# Writes motion-data.js: every joint of the four players, swinging and throwing, for index.html. One command takes a newer version of the motion:
+#   python export.py [commit or branch]          for example: python export.py origin/claude/graphics     (needs numpy and scipy; git fetch first)
+# It reads docs/design/graphics/player/ from that commit into a temporary folder; that branch is never changed.
+# Each player and motion is a table: one row per moment, 16-bit whole numbers, kept as base64 text. The page draws a smooth curve between rows.
+# Places in 1/100 inch, directions in 1/10000, angles in 1/50 degree. All as right-handed on a 74-inch body: the page mirrors and scales.
+import sys,os,subprocess,tempfile,base64,json,math,gzip,importlib,numpy as np
+from scipy.interpolate import CubicHermiteSpline
+REF=sys.argv[1] if len(sys.argv)>1 else 'b6bb0028'; HERE=os.path.dirname(os.path.abspath(__file__)); SRC='docs/design/graphics/player/'
+git=lambda *a:subprocess.run(['git','-C',HERE,*a],check=True,capture_output=True).stdout
+tmp=tempfile.mkdtemp(); top=git('rev-parse','--show-toplevel').decode().strip(); commit=git('-C',top,'rev-parse','--short=8',REF).decode().strip()
+for f in git('-C',top,'ls-tree','--name-only',REF,SRC).decode().split():
+    if f.endswith(('.py','.json')): open(os.path.join(tmp,os.path.basename(f)),'wb').write(git('show',f'{REF}:{f}'))
+sys.path.insert(0,tmp); sys.dont_write_bytecode=True; M=importlib.import_module('motion'); unit=M.unit
+WHO=dict(plain=dict(look={},swing={},pitch={})); exec(open(os.path.join(tmp,'players.py')).read())
+STEP,FINE,WIN=1/30,1/240,(-.2,.2)              # rows: 30 a second, 240 a second around contact and release, where a hand turns 100 degrees in a sixtieth
+def times(a,b): t=np.concatenate([np.arange(a,WIN[0]-1e-9,STEP),np.arange(WIN[0],WIN[1]+1e-9,FINE),np.arange(WIN[1]+STEP,b,STEP),[b]]); return np.round(t,5)
+PTS=['pc','sc','hipF','hipB','kneeF','kneeB','ankF','ankB','shF','shB','elbF','elbB','wrF','wrB','handF','handB','head']
+ss=lambda t,a,b:(lambda x:x*x*(3-2*x))(min(1,max(0,(t-a)/(b-a))))
+def palms(J,t,st):                             # which way the throwing palm and the glove's pocket face, blended where player.py jumps
+    f=J['sf'];u=J['up'];l=J['sl']; k=ss(t,-.45,-.3); w=ss(t,-.15,-.09)*(1-ss(t,.02,.12)); v=unit(M.speed(lambda q:M.pitch(q,**st)['handB'],min(t,-.01)))
+    b=unit(unit((f*.4-u)*(1-k)+f*k)*(1-w)+v*w); d=unit(J['handB']-J['wrB']); g1=unit(-l); g2=unit(f*.2-u); g3=unit(f*.6-u*.7); a=ss(t,-.72,-.5); c=ss(t,-.12,0); g=unit((g1*(1-a)+g2*a)*(1-c)+g3*c); e=unit(J['handF']-J['wrF'])
+    return unit(b-d*(b@d)),unit(g-e*(g@e))
+def row(move,t,st):
+    J=M.MOVES[move][0](t,**st); r=[*np.concatenate([J[k] for k in PTS])*100]
+    for s in 'FB': r+=[*J['foot'+s][0]*100,J['foot'+s][1]*50,J['foot'+s][2]*50]
+    for k in('look','sl','hl'): r+=[*J[k]*1e4]
+    if move=='swing': r+=[*J['bat'][0]*100,*J['bat'][1]*1e4,J['letgo']*1e4]
+    else: a,b=palms(J,t,st); r+=[*a*1e4,*b*1e4]
+    return np.array(r,float)
+def curve(T,V):                                # the same curve the page draws
+    d=np.gradient(V,T,axis=0,edge_order=1); return CubicHermiteSpline(T,V,d,axis=0)
+out=dict(commit=commit,points=PTS,moves={},players={}); worst={}; size={}
+for m,(fn,S) in M.MOVES.items():
+    T=times(S['t0'],S['t1']); out['moves'][m]=[float(x) for x in T]
+    for n,w in WHO.items():
+        st=w.get(m,{}); V=np.array([row(m,t,st) for t in T]); assert abs(V).max()<32767,(n,m,abs(V).max()); q=np.round(V).astype('<i2'); C=curve(T,q.astype(float))
+        mid=(T[1:]+T[:-1])/2; P=3*len(PTS); e=np.array([np.linalg.norm((C(t)[:P]-row(m,t,st)[:P]).reshape(-1,3),axis=1).max() for t in mid])/100; worst[n,m]=(e.max(),mid[e.argmax()])
+        p=out['players'].setdefault(n,dict(look={k:v for k,v in w.get('look',{}).items()},bats=w.get('bats','R'),throws=w.get('throws','R'))); p[m]=base64.b64encode(q.tobytes()).decode(); size[n]=size.get(n,0)+q.nbytes; size[n,'gz']=size.get((n,'gz'),0)+len(gzip.compress(np.diff(q,axis=0,prepend=0).astype('<i2').T.tobytes()))
+        if m=='swing': k,b=fn(0,**st)['bat']; p['contact']=[round(float(x),2) for x in k+b*28]
+        else: J=fn(0,**st); p['release']=[round(float(x),2) for x in J['handB']+unit(J['handB']-J['wrB'])*2.2]
+js='// Made by export.py from the motion at commit '+commit+'. Do not edit by hand.\nwindow.LIVE='+json.dumps(out,separators=(',',':'))+';\n'; open(os.path.join(HERE,'motion-data.js'),'w').write(js)
+print('motion at',commit,'| file',len(js),'bytes, zipped',len(gzip.compress(js.encode())),'| rows',{m:len(T) for m,T in out['moves'].items()},'of',{m:len(row(m,0,{})) for m in out['moves']},'numbers')
+for n in WHO: print(f'{n:10} {size[n]} bytes of numbers, {size[n,"gz"]} zipped; the curve is off by at most',', '.join(f'{worst[n,m][0]:.2f} in at {worst[n,m][1]*1000:.0f} ms ({m})' for m in out['moves']))
