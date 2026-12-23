@@ -7815,11 +7815,11 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 
 | The changeup's weight | Hang, runs per 100 | Runs a team-game | K % |
 |---|---|---|---|
-| 1 (today) | 2.78 | 4.52 | 22.4 |
-| 0.5 | 1.47 | 4.49 | 22.4 |
-| 0 | 0.31 | 4.47 | 22.4 |
+| 1 (today) | 2.49 ± 0.16 | 4.51 | 22.4 |
+| 0.5 | 1.53 ± 0.08 | 4.51 | 22.4 |
+| 0 | 0.14 ± 0.11 | 4.47 | 22.4 |
 
-  Three seasons a side; more in `out.txt`. Today's level over 45 seasons is 2.33 (434).
+  Six seasons a side (`out.txt`). Today's level over 45 seasons is 2.33 (434). **To watch:** the hang over all pitch types falls with it, 1.22 to 0.99 at 0.5 (MLB, six seasons: 1.25 [1.14, 1.36]).
 - **MLB, six seasons instead of one** (each season's own estimate, weighted by its error): **1.95 [1.60, 2.29]**; by season 2.33, 2.00, 2.31, 1.83, 1.43, 1.53. The gate used 2025 alone (1.43 [0.53, 2.36]). **So today's game is itself a little above MLB,** and I told the owner it was "about right": corrected.
 - **A weight of about 0.8 puts today's game on MLB's** (a line through the three points and the 45-season level; *estimate*).
 - **What it means for movement:** `build2.patch` missed on this line alone, at 2.48 over 45 seasons. The same dial would bring it to about 2.0 to 2.1 (*estimate, not played*), under the 2.51 limit and inside MLB's six-season interval. It doesn't loosen anything.
