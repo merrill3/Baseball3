@@ -55,13 +55,17 @@ function make(dials,wear={}){
       const r=1/(a*a+e*e+f*f+g*g),X=p[v*3],Y=p[v*3+1],V=p[v*3+2],tx=e*V-f*Y+g*X,ty=f*X-a*V+g*Y,tz=a*Y-e*X+g*V;
       P[v*3]=X+2*r*(e*tz-f*ty+g*h-m*a+e*l-f*k);P[v*3+1]=Y+2*r*(f*tx-a*tz+g*k-m*e+f*h-a*l);P[v*3+2]=V+2*r*(a*ty-e*tx+g*l-m*f+a*k-e*h);
       }
-    normals(P,N);if(press(P,N))normals(P,N);
+    cuffs(P);normals(P,N);if(press(P,N))normals(P,N);
   }
   function normals(P,N){
     N.fill(0,0,n*3);
     for(let t=0;t<I.length;t+=3){const a=I[t]*3,e=I[t+1]*3,f=I[t+2]*3,ux=P[e]-P[a],uy=P[e+1]-P[a+1],uz=P[e+2]-P[a+2],vx=P[f]-P[a],vy=P[f+1]-P[a+1],vz=P[f+2]-P[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;N[a]+=x;N[a+1]+=y;N[a+2]+=z;N[e]+=x;N[e+1]+=y;N[e+2]+=z;N[f]+=x;N[f+1]+=y;N[f+2]+=z}
     for(let v=0;v<n;v++){const i=v*3,l=1/(Math.hypot(N[i],N[i+1],N[i+2])||1);N[i]*=l;N[i+1]*=l;N[i+2]*=l}
   }
+  // the last inches of the forearm turn with the hand and narrow, so the cut end stays inside the glove or cuff when the wrist is bent far
+  const ends=[];for(let v=0;v<n;v++)if(kind[v]===5&&u[v]>1.72)ends.push([v,R.p[v*3]<0?'F':'B',ss(u[v],1.72,2.02)]);
+  function cuffs(P){const T={};for(const s of['F','B']){const w0=joints['wr'+s],g=unit(sub(w0,joints['elb'+s])),h=unit(sub(joints['hand'+s],w0)),l=len(cross(g,h)),t=l<1e-3?0:Math.atan2(l,dot(g,h));T[s]=[w0,l<1e-3?g:unit(cross(g,h)),Math.min(t,1.6)*.6,ss(t,.5,1.2)]}
+    for(const[v,s,f]of ends){const[w0,x,t,far]=T[s],q=qr(qa(x,t*f),[P[v*3]-w0[0],P[v*3+1]-w0[1],P[v*3+2]-w0[2]]),m=1-.18*f*far;for(let j=0;j<3;j++)P[v*3+j]=w0[j]+q[j]*m}}
   // an arm held against the body presses the shirt and the side in: every trunk point under the arm moves straight inward until it clears the arm, at most SQUASH inches, coming and going smoothly
   const arms=['F','B'].map((_,k)=>{const at=[[.3,.55],[.55,.85],[.9,1.1],[1.3,1.7]].map(([lo,hi])=>{let r=0,c=0;for(let v=0;v<n;v++)if((kind[v]===5||kind[v]===2)&&u[v]>=lo&&u[v]<hi&&(R.p[v*3]<0?0:1)===k){const o=B.J[k?'B':'F'],a=u[v]<1?o.sh:o.elb,d=unit(u[v]<1?sub(o.elb,o.sh):sub(o.wr,o.elb)),q=[p[v*3]-a[0],p[v*3+1]-a[1],p[v*3+2]-a[2]],h=dot(q,d);r+=Math.sqrt(Math.max(0,dot(q,q)-h*h));c++}return c?r/c:2});return at}),trunk=[];
   for(let v=0;v<n;v++)if(kind[v]===2&&part[v]===4&&R.p[v*3+2]<18)trunk.push(v);
