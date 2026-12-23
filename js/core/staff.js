@@ -6,7 +6,7 @@
 //                                         (pitchers' recent outings), S.start (each starter's last start), S.debt (regulars'
 //                                         rest owed)
 //   B3.staff.gameTeam(L, S, teamId, day)  the team as B3.game.create takes it for that day's game (B3.game's input plus roles:
-//                                         the day's bullpen roles, and info: { sat, subs, spot, shortRest, outOfPos } for the checks)
+//                                         the day's bullpen roles, and info: { sat, subs, spot, shortRest, outOfPos, sore } for the checks)
 //   B3.staff.startDay(L, S, day)          the morning's roster moves (step 2.3 task 4): the injured to the injured list and a
 //                                         reserve up for each, the healed back and their fill-ins down, the weekly check for
 //                                         clearly better reserves, the depth chart re-set by ability; logged in S.moves
@@ -53,6 +53,11 @@
 //   sideways, outfielders swap, infield <-> outfield only for the 1 in 20 with a cross position, only catchers catch, a
 //   catcher can play first, anyone can DH; "the exact costs are Claude's default"): MOVE.step points of Range, Hands and Arm a
 //   step down the ladder or sideways, MOVE.outfield between outfield spots, MOVE.cross at his cross position.
+// - A hitter's emergency (R2.4s, Claude's default): with no healthy hitter on hand left for a position (enough day-to-day
+//   knocks at once; the morning's rules count those as healthy, so nobody was called up), the best healthy reserve hitter
+//   is recalled, past the option clock, those who can play the position first, else anyone at MOVE.emergency (MOVE.catcher
+//   behind the plate). With no healthy reserve hitter, the best day-to-day hitter on hand plays, chosen the same way (never
+//   one on an injured list; counted in info.sore). Only then does the season stop.
 // - The batting order: the nine by hitting value, best first (as B3.league.gameTeam).
 // - Roster moves (the owner's choice, Session 39: injured spots filled from the reserves and the fill-in back down when the
 //   player returns; now and then a clearly better reserve up, and the rotation, closer and setup roles by ability; CPU teams
@@ -258,6 +263,17 @@
     return pk.sp && player(L, pk.sp).throws === 'L' ? 'L' : 'R';
   }
 
+  // The best of ids at pos: those who can play it first, else anyone at the emergency cost (a catcher's more). null: no ids.
+  function bestAt(L, ids, pos) {
+    let best = null;
+    for (const id of ids) {
+      const p = player(L, id), c = moveCost(p, pos), cost = c !== null ? c : pos === 'C' ? MOVE.catcher : MOVE.emergency;
+      const v = pos === 'DH' ? hitValue(L, p) : overallAt(L, p, pos, cost), odd = c === null;
+      if (!best || (best.odd && !odd) || (best.odd === odd && v > best.v)) best = { id: id, cost: cost, v: v, odd: odd };
+    }
+    return best;
+  }
+
   // opts: { vs: the other team's id (its starter's hand picks your lineup card), hand: 'L' | 'R' (instead of vs), preview:
   // true (change nothing: no emergency recall; B3.manage's preview of today) }.
   function gameTeam(L, S, tid, day, opts) {
@@ -265,7 +281,7 @@
     const o = S.org[tid];
     if (!o) fail('unknown team ' + tid);
     const t = L.byId(tid), P = (id) => player(L, id);
-    const info = { sat: [], subs: [], spot: null, shortRest: 0, outOfPos: 0, shortStart: 0 };
+    const info = { sat: [], subs: [], spot: null, shortRest: 0, outOfPos: 0, shortStart: 0, sore: 0 };
     const hitters = o.active.filter((id) => !P(id).pitches && o.il.indexOf(id) < 0);
     const healthy = (id) => !out(S, id, day);
     const mine = o.mine || {};
@@ -336,6 +352,17 @@
         }
         if (best && best.odd) info.outOfPos++;
         if (best && info.sat.indexOf(best.id) >= 0) info.sat.splice(info.sat.indexOf(best.id), 1); // he plays after all
+      }
+      if (!best) {
+        // No healthy hitter on hand is left (see the header): an emergency recall, else a day-to-day hitter plays.
+        best = bestAt(L, o.reserves.filter((id) => !P(id).pitches && !used[id] && healthy(id)), pos);
+        if (best) {
+          if (!opts.preview) { o.reserves.splice(o.reserves.indexOf(best.id), 1); o.active.push(best.id); log(S, day, tid, 'recall', best.id, { emergency: true }); }
+        } else {
+          best = bestAt(L, hitters.filter((id) => !used[id] && !healthy(id) && S.inj[id].list === 'DTD'), pos);
+          if (best) info.sore++;
+        }
+        if (best && best.odd) info.outOfPos++;
       }
       if (!best) fail(tid + ' has nobody to play ' + pos + ' on day ' + day);
       slot[pos] = { id: best.id, cost: best.cost }; used[best.id] = true;

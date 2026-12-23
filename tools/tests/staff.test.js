@@ -401,4 +401,91 @@ module.exports = function (reg) {
     }
     for (const k of ['jobs', 'rot', 'pen', 'card', 'bench', 'swap']) assert.ok(ok[k] > 3, 'the month made ' + k + ' moves: ' + JSON.stringify(ok));
   });
+
+  // ---- R2.4s: a season never stops for want of a hitter ----
+  // Opening Day with nobody hurt, and one team whose healthy hitters on hand are only the regulars but the shortstop.
+  const L4 = B3.league.create('staff-short'), tid = L4.teams[0].id, P = (id) => B3.staff.player(L4, id), isP = (id) => !!P(id).pitches;
+  function short(yours) {
+    const S = B3.season.create(L4, { user: tid });
+    B3.staff.startDay(L4, S, 0);
+    S.inj = {};
+    const o = S.org[tid];
+    assert.strictEqual(o.il.length, 0, 'the test needs nobody on an injured list');
+    if (yours) for (const part of B3.staff.PARTS) B3.staff.setMine(L4, S, tid, part, true);
+    for (const id in S.debt) S.debt[id] = 0;
+    const open = o.reg.SS, fit = Object.keys(o.reg).filter((pos) => pos !== 'SS').map((pos) => o.reg[pos]);
+    const hurt = (id, list) => { S.inj[id] = { name: 'test', list: list || 'DTD', days: 3, day: -1, back: 3, team: tid }; };
+    for (const id of o.active) if (!isP(id) && fit.indexOf(id) < 0) hurt(id);
+    const reserves = o.reserves.filter((id) => !isP(id));
+    const canSS = reserves.filter((id) => B3.staff.moveCost(P(id), 'SS') !== null);
+    assert.ok(canSS.length > 0 && canSS.length < reserves.length, 'the test needs reserves who can and cannot play short');
+    const best = (ids, cost) => {
+      const v = (id) => B3.staff.overallAt(L4, P(id), 'SS', cost === undefined ? B3.staff.moveCost(P(id), 'SS') : cost);
+      return ids.slice().sort((a, b) => v(b) - v(a))[0];
+    };
+    return { S: S, o: o, open: open, fit: fit, hurt: hurt, reserves: reserves, canSS: canSS, best: best };
+  }
+  const at = (gt, pos) => gt.lineup.find((x) => x.pos === pos).id;
+  const legal = (g) => B3.game.create({ away: g, home: B3.league.gameTeam(L4.teams[1], 0), type: 'regular', rng: B3.rng.create('short') });
+
+  t('staff: with too many day-to-day hitters the best reserve who can play the spot is recalled, past the option clock', () => {
+    const x = short(), up = x.best(x.canSS);
+    x.o.down[up] = -1; // sent down yesterday
+    const g = B3.staff.gameTeam(L4, x.S, tid, 0);
+    assert.strictEqual(at(g, 'SS'), up);
+    assert.ok(x.o.active.indexOf(up) >= 0 && x.o.reserves.indexOf(up) < 0, 'moved to the active roster');
+    assert.strictEqual(JSON.stringify(x.S.moves.filter((m) => m.emergency)), JSON.stringify([{ day: 0, team: tid, kind: 'recall', id: up, emergency: true }]));
+    assert.strictEqual(g.info.outOfPos, 0);
+    assert.strictEqual(g.info.sore, 0);
+    legal(g);
+  });
+
+  t('staff: with no healthy reserve who can play the spot, the best of the rest comes up at the emergency cost', () => {
+    const x = short();
+    for (const id of x.canSS) x.hurt(id);
+    const rest = x.reserves.filter((id) => x.canSS.indexOf(id) < 0), up = x.best(rest, B3.staff.MOVE.emergency);
+    const g = B3.staff.gameTeam(L4, x.S, tid, 0);
+    assert.strictEqual(at(g, 'SS'), up);
+    assert.strictEqual(g.info.subs.find((s) => s.pos === 'SS').cost, B3.staff.MOVE.emergency);
+    assert.strictEqual(g.info.outOfPos, 1);
+    assert.ok(x.S.moves.some((m) => m.emergency && m.id === up));
+    legal(g);
+  });
+
+  t('staff: the preview names the emergency recall and changes nothing', () => {
+    const x = short(), up = x.best(x.canSS), before = JSON.stringify(x.S);
+    assert.strictEqual(at(B3.staff.gameTeam(L4, x.S, tid, 0, { preview: true }), 'SS'), up);
+    assert.strictEqual(JSON.stringify(x.S), before);
+  });
+
+  t('staff: with no healthy reserve a day-to-day hitter plays (never one on an injured list); only then the season stops', () => {
+    const x = short();
+    for (const id of x.reserves) x.hurt(id);
+    const knocked = x.o.active.filter((id) => !isP(id) && x.fit.indexOf(id) < 0);
+    const listed = x.best(knocked.filter((id) => B3.staff.moveCost(P(id), 'SS') !== null));
+    x.hurt(listed, 'IL10'); x.o.il.push(listed);
+    const left = knocked.filter((id) => id !== listed), can = left.filter((id) => B3.staff.moveCost(P(id), 'SS') !== null);
+    const g = B3.staff.gameTeam(L4, x.S, tid, 0);
+    assert.strictEqual(at(g, 'SS'), can.length ? x.best(can) : x.best(left, B3.staff.MOVE.emergency));
+    assert.strictEqual(g.info.sore, 1);
+    assert.strictEqual(x.S.moves.filter((m) => m.emergency).length, 0);
+    legal(g);
+    for (const id of left) { x.hurt(id, 'IL10'); x.o.il.push(id); }
+    assert.throws(() => B3.staff.gameTeam(L4, x.S, tid, 0), /nobody to play/);
+  });
+
+  t('staff: the emergency recall works with your card and your roster moves, and the next morning\'s roster is legal', () => {
+    for (const yours of [false, true]) {
+      const x = short(yours), up = x.best(x.canSS);
+      const g = B3.staff.gameTeam(L4, x.S, tid, 0, { hand: 'R' });
+      assert.strictEqual(at(g, 'SS'), up);
+      assert.strictEqual(new Set(g.lineup.map((s) => s.id)).size, 9);
+      legal(g);
+      B3.staff.startDay(L4, x.S, 1);
+      const here = x.o.active.filter((id) => x.o.il.indexOf(id) < 0);
+      assert.strictEqual(here.length, 26, (yours ? 'yours: ' : '') + here.length + ' on hand');
+      assert.strictEqual(here.filter(isP).length, 13);
+      legal(B3.staff.gameTeam(L4, x.S, tid, 1, { hand: 'R' }));
+    }
+  });
 };
