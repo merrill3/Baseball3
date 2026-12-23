@@ -64,7 +64,8 @@ Baseball1 (merrill3/Baseball1, also called "Diamond Dash") is the reference. Its
 
 ## 4. Pitching and bullpen (confirmed Nov 20, 2026)
 - **7 pitch types:** four-seam fastball, sinker, cutter, slider, curveball, change-up, splitter. Each has its own speed, movement, effect on contact and deception [24].
-- **Arsenal size** (owner's choice, Session 2, Nov 20, 2026; replaces "3–5 for every pitcher" [25]): starters throw 3–6 pitch types (mostly 4; 6 very rarely), relievers 2–4 (mostly 2; 4 very rarely). Each pitch has its own grade and shape (section 10).
+- **Arsenal size: MLB's** (owner's choice, Dec 23, 2026; `state.md` 443): starters average about 4.9 pitches and relievers about 3.9, built in R2.4f (`docs/overhaul/phase2-r24.md` 3.8); until then the sizes below stand.
+- **Arsenal size as built** (owner's choice, Session 2, Nov 20, 2026; replaces "3–5 for every pitcher" [25]): starters throw 3–6 pitch types (mostly 4; 6 very rarely), relievers 2–4 (mostly 2; 4 very rarely). Each pitch has its own grade and shape (section 10).
 - Full league staffs in every game, Quick Game included [26].
 - Bring in a reliever between pitches (BULLPEN button or `B`). A removed pitcher can't return. The CPU changes pitchers when its pitcher tires or is hit hard [27]. (Session 17: the CPU's starter by an MLB-like hook, section 10, "Starters deeper in games".)
 - Fatigue lowers Command and velocity. The HUD shows your pitcher's energy [28] (**replaced Dec 12, owner's choice, `docs/feel/pillars.md` section 6: the Mound Visit card's live numbers instead of an energy meter**). (Session 17: a gradual fade from the first pitch lowers velocity, Command and his pitches' grades, section 10.)

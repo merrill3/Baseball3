@@ -7797,3 +7797,12 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **The platoon gap has a home.** `spec.md` 52 (signed off) lists "platoon from break side (G-PLAT)" for R2.1/R2.3; it was moved to R2.3 (`phase2-r21.md` 14) and never built: `PLATOON` is still one flat number. 3.7 builds it as one factor per pitch type, set for the sweeper only (1 for every other type, so they play as today); the sinker's, X3's other pass, is set in R2.5b if the scoreboard asks for it.
 - **The sweeper's exit speed (88.2 against 85.9 mph) is named, not gated:** exit speed by pitch type is goal A's closed limit (407).
 - **Still to write:** 3.7, once the question is answered; then its reader, then try 1.
+
+## 443. Arsenals follow MLB's sizes (owner's choice); the pitch mix is its own step; the sweeper's ship packet written (Dec 23, 2026; the architect, session 3)
+- **Owner's choice:** "A, match mlb. We'll have to reconsider pitch frequency/mix as well." It replaces Session 2's sizes (DESIGN.md section 5's line changed).
+- **I compared the mix with MLB's** (`r24b/mix.py`, `out/mix.txt`): **the computer picks pitches without looking at the batter's side,** and hardly at the count. Changeups to the same side: 9.5 % of pitches, MLB 4.4; to the other side 9.8, MLB 15.5. The numbers are in `phase2-r24.md` 3.8.
+- **New step R2.4f, arsenals and the pitch mix** (Claude's default for its form and place): after the sweeper, before the adjustable inputs. The sizes move there from R2.4c, because sizes and mix have to be fitted together.
+- **Why not first:** the sweeper has to exist before the mix is fitted, or it is fitted twice. The sweeper's gates are read by batter's side or on its own pitches, so 3.8 can hold them.
+- **For movement's closed goal:** the mix is about to change for its own reasons, which is one of 439's two reopening facts. The one chance read on `build2.patch` comes after R2.5b (or not at all), not before: two bases would each need one.
+- **3.7 is written** and goes to its second reader (report 444), then out as **try 1 of 2** (report 445).
+- **My prediction for the reader and the log:** the levers put gates 2 to 6 inside on the second round; the line to fear is the sweeper's platoon gap, whose season-to-season SD is 0.7 against a half-width of 1.9.

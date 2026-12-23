@@ -311,7 +311,7 @@ The roadmap's row R (`docs/plan.md`): "R2.4a–c spin and seams, the sweeper, ge
 - **R2.4d, the Overall re-priced: moved to R2.5c** (owner's choice, Dec 22; `phase2-r25.md`), so R2.4 ends with c (ship, Sonnet or Opus medium by size): every rating's paired worth on the shipped engine (`tools/lib/value.js`), Contact and Barrel apart, Lift's edge, Speed and Baserunning, relievers.
 - **Then** the R2.4 final review (one independent Opus session) and R2.5.
 
-**Order (Claude's default, S):** m (if yes) → a → b → e (added Dec 22) → c → d: movement first because the sweeper is defined by its movement, generation before the Overall because the Overall prices the generated players. Option not taken: generation first (it waits on nothing, but the Overall would be priced twice).
+**Order (Claude's default, S):** m (if yes) → a → b → f (added Dec 23, 3.8) → e (added Dec 22) → c → d: movement first because the sweeper is defined by its movement, generation before the Overall because the Overall prices the generated players. Option not taken: generation first (it waits on nothing, but the Overall would be priced twice).
 
 ### 3.3 R2.4m: the seam gap measured (measure, ships nothing; Sonnet, a cloud session; branch `claude/r24m-seam`; report `state.md` **412**; read with 3.3a)
 
@@ -582,4 +582,51 @@ Not changed: who counts as healthy each morning, the signings, the 13-of-a-kind 
 **Rules:** `js/` on the branch stays 709832db. Nothing is fitted to make a line pass. A number that can't be measured is written as such. The fork for 3.7, set now: if in question 6 ST's and SL's whiff, movement and usage all land within MLB's intervals or within reach of one existing lever each, 3.7 ships it as a table split; if a line has no lever, it is named and settled before 3.7 goes to its reader.
 **No second reader for this one** (Claude's default): it has no gate and ships nothing. 3.7 gets one.
 
-### 3.7 R2.4b: the sweeper ships (goal "sweeper", 0 of 2 tries; written after 441)
+### 3.7 R2.4b: the sweeper ships (goal "sweeper", **try 1 of 2**; Opus medium, a cloud session; branch `claude/r24b-sweeper`; report `state.md` **445**; read with its reader's answers)
+**Start:** `r24b/build.patch` on the head, 441's MLB tables. **Owner's choice (Dec 23): arsenal sizes follow MLB,** so a sweeper comes on top of a pitcher's pitches.
+
+**What is built**
+1. **The type ST** everywhere `r24b/list.md` names, with 441's values for its movement, spin, scatter and speed. The slurve stays with the curve. Name "sweeper", one color; the pitch card looked at in a browser at both sizes.
+2. **Who throws one,** drawn from the player's id so that no other draw of a league moves: 441's shares by role, arm slot and slider or not. **The sweeper is added,** within today's limits (starters 6, relievers 4). At the limit it replaces a pitch that is neither the first fastball nor the slider. The "swap" share (a sweeper instead of a slider) stays, so the slider's own share stays MLB's. An added sweeper gets its **own** Mastery, drawn as any other pitch's (role, tier, the Velocity link), not a copy of another pitch's. Sizes themselves are not redrawn here (3.8).
+3. **Platoon by type** (`spec.md` 52, G-PLAT): `TYPE[t].side`, a factor on both `PLATOON` numbers, 1 for every type but ST.
+4. Old saves: no change to any player; a pitcher there has no sweeper.
+5. `overall.js`: ST in the breaking group, with a value measured the way the others were if the tool does it unchanged, else the slider's (R2.5c prices it all again).
+
+**Levers, one per moved number:** `TYPE.ST.reach` (sweeper whiffs), `TYPE.SL.reach` (slider whiffs), `CPU.pitch.use` for the eight types (their use), `TYPE.ST.side` (the sweeper's platoon gap). Nothing else is tuned. If runs or walks leave their band, stop and report: there is no lever for them here.
+
+**Gates** (MLB 2025, 95 % intervals over pitchers, from 441)
+| | Line | Must be inside |
+|---|---|---|
+| 1 | ST speed, ride, side (median pitcher-season) | the interval, or a quarter of the SL-ST gap |
+| 2 | ST whiff / swing | 30.46 to 32.86 |
+| 3 | SL whiff / swing | 32.05 to 34.12 |
+| 4 | Use, % of pitches: ST; SL | 6.8 to 8.7; 13.3 to 15.6 |
+| 5 | Use, the other six | no farther from MLB 2025's (`out/mix.txt`) than the head, or within 0.5 points |
+| 6 | ST whiff, same side less opposite | 4.61 to 8.35 |
+| 7 | Who throws one, by role; with a slider too | 441's intervals (30 generated leagues) |
+
+**Guards** (must not get worse; all numbers in a file before the judge)
+- Runs, HR and K% inside `r24a2/bands.json`'s bands. BB%, BABIP and whiff % of all pitches within its bands of the head.
+- Whiff by each of the other six types: within 2 standard errors of the head at the judge's length, at least 0.5 points.
+- Run value per 100 of SL and ST: inside MLB's interval, or no farther from it than the head's slider plus 2 standard errors.
+- Mastery's and Spin's worth over the league within 20 % of the head's.
+- The ladders and the drift check: at most 1 % of the values change verdict without a named reason (ST's own and SL's are named).
+- All tests (those whose lists lack ST updated, each listed), `gametest.js 1000 7`, `seasontest.js`, `boot-check.js`, an old save plays on, a season's time at most +5 %.
+**Read and named, not gated:** ST's exit speed (goal A's closed limit), chase and called strikes (the slider misses alike today), the hanger row, use by role and by batter's side (3.8's), Mastery worth more on a sweeper than on a slider (441).
+
+**How it runs**
+1. `fork.md` first, with the bands' rules, before any season.
+2. Fit on spent seeds 104-148 (salted; at most four rounds). The first read is the reach: do the levers put gates 2 to 6 inside at once?
+3. **The chance to pass,** as in `r24a4/fork.md`: resample the fitting seasons first, then draw a judge's length; all gates and season-read guards at once. **At least 85 %.** The judge's length is 6, 12 or 24 seasons, the shortest that gets there, chosen on this read.
+4. Every band in `bands.json`, the judge script tried on a spent set, both committed and pushed. A line with no lever near its limit is settled with the architect **before** the judge.
+5. The judge, once, on fresh seeds from 149 up. Pass: `js/` ships on the branch. Miss: `js/` back to the head, the build kept as a patch, try 1 used.
+**Under 85 % after the rounds:** stop and report; no try is used.
+
+### 3.8 R2.4f: arsenals and the pitch mix (owner's direction, Dec 23: "match mlb. We'll have to reconsider pitch frequency/mix as well"; outline, written in full after 445)
+**What is wrong today** (*measured*, `r24b/mix.py`, MLB 2024-26 and the head's six seasons):
+- **The computer doesn't look at the batter's side.** Changeups are 9.5 % of pitches to the same side and 9.8 to the other; MLB 4.4 and 15.5. Sinkers 15.5 and 15.7, MLB 21.8 and 11.6. Sweepers in MLB 11.3 and 5.2; curves 6.4 and 10.4.
+- **The count barely matters:** only "behind" (more fastballs) and the put-away pitch. In MLB sinkers fall from 19 % on 0-0 to 7 on 0-2, changeups rise from 7 to 12 to 14.
+- **Arsenals are too small,** relievers' above all: 2.5 pitches against 3.9 (owner's choice now: MLB's). A pitcher's most used pitch is 43 % in MLB, then 28, 16, 9, 4.
+- **By role:** starters throw too few four-seamers (29.7 against 32.1) and too many cutters (12.0 against 8.1); relievers too many four-seamers (37.2 against 30.9) and too few curves, changeups and cutters.
+**The step:** first measured (MLB's use by type, side, count and rank of the pitch; what the platoon gaps by type do when the mix changes), then shipped: sizes and types by role in generation, the mix by side and count in the manager. The sizes move here from R2.4c. **To watch:** the platoon edge is worth more once pitchers choose by side; more pitches means more unfamiliar ones (`familiar`); Mastery is spread over more pitches; the Arsenal number.
+**Goal "mix", 0 of 2 tries. Order: b → f → e → c.**

@@ -361,3 +361,5 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 23 | C | Slurves (0.5 % of pitches) join the sweeper or the curveball, whichever they are nearer | a type of their own | phase2-r24 3.6 | Claude's default |
 | Dec 23 | S | Platoon by pitch type (spec 52, never built) goes into the sweeper's ship packet, set for the sweeper only | leave the sweeper's platoon gap as a known miss; build it for every type now | state 442 | Claude's default |
 | Dec 23 | C | Slurves join the curveball (measured nearer: 1.53 SDs against 1.94) | the sweeper | state 441 | Claude's default |
+| Dec 23 | S | R2.4f added: arsenal sizes and the pitch mix (by batter's side, count and role), after the sweeper; the sizes move there from R2.4c | sizes in R2.4c, the mix in R2.5b; before the sweeper | state 443; phase2-r24 3.8 | Claude's default (the direction is the owner's) |
+| Dec 23 | C | A sweeper is added to a pitcher's pitches within today's limits (6 and 4), else it replaces one; its Mastery is its own draw | always replace; lift the limits now | phase2-r24 3.7 | Claude's default |
