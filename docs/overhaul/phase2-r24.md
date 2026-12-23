@@ -632,9 +632,29 @@ Not changed: who counts as healthy each morning, the signings, the 13-of-a-kind 
 **The data: 2021-26, caches v3 and v2** (owner's direction, Dec 23: "We should prolly use 2021 to 2026 data"; how, Claude's default). My read by season (`r24b/mix-years.py`, 4.26 million pitches) says the seasons can't simply be pooled, because the mix is moving: sweepers 2.4 % in 2021 to 8.4 in 2026, four-seamers 35.6 to 30.8, sliders 16.7 to 13.1. So:
 - **How often each type is thrown** (the level): 2024-26, today's game.
 - **How each pitch's use changes by batter's side and by count** (the pattern): all six seasons, each season's use against its own level. Steady over the six seasons for the slider, sweeper and changeup by side. **Tested first, type by type:** a pattern that has moved (the sinker's and the curve's by side: log ratio -0.28 to -0.67 and 0.21 to 0.51) takes 2024-26 only.
-- **The changeup's hang goes in too:** `MOVE.scType.CH` from 1 to about 0.8, fitted to MLB 2021-26's 1.95 [1.60, 2.29] (`state.md` 446).
+- **The hanging pitches are not here:** all types together have their own step, 3.10.
 - **Every type by side x count (8 x 2 x 12 cells) is read,** six seasons making the thin ones (3-0, 0-2 splitters) usable.
 **Goal "mix", 0 of 2 tries. Order: b → f → e → c.**
 
 ### 3.9 R2.4a again: movement, the third and last try (owner's choice, Dec 23; `state.md` 446; written in full after R2.4f)
-`r24a2/build2.patch` rebased on the engine with the sweeper and the mix, with the changeup's hang on MLB's by `MOVE.scType.CH`. First a reach check on spent seasons (at least 85 % to pass, resampled first), its plan through the second reader, then one build and one judge on fresh seeds. The first try's gates stay; none is loosened. Under 85 %: movement closes for good. **Order now: b → f → a (third try) → e → c.**
+`r24a2/build2.patch` rebased on the engine with the sweeper and the mix, with the changeup's hang on MLB's by `MOVE.scType.CH`. First a reach check on spent seasons (at least 85 % to pass, resampled first), its plan through the second reader, then one build and one judge on fresh seeds. The first try's gates stay; none is loosened. Under 85 %: movement closes for good. **Order now: b → f → h (3.10) → a (third try) → e → c.** The hanger rows' MLB numbers change with six seasons (the splitter's above all), so 3.10 settles every hanger before this try's bands are written; the reader is asked whether any gate got easier.
+
+### 3.10 R2.4h: hanging pitches, every type (owner's direction, Dec 23: "add the check for R between hanging and bad location into the plan. Id do it for other pitches too"; outline, written in full after R2.4f)
+**1. What a flat pitch costs** (runs per 100 pitches, the flattest tenth less the sharpest, location and count held; *measured*, `r24arch/chhang/out.txt`; the game: six salted seasons of the head)
+| | MLB 2021-26 | The game | |
+|---|---|---|---|
+| Four-seamer | 1.38 [1.20, 1.57] | 1.42 ± 0.08 | fits |
+| Sinker | 1.52 [1.26, 1.78] | 1.34 ± 0.11 | fits |
+| Slider | 0.29 [0.03, 0.56] | 0.37 ± 0.11 | fits |
+| **Cutter** | 0.56 [0.18, 0.94] | 1.41 ± 0.22 | too much |
+| **Curveball** | 0.75 [0.42, 1.09] | 1.45 ± 0.17 | too much |
+| **Changeup** | 1.95 [1.60, 2.29] | 2.49 ± 0.16 (2.33 on 45 seasons) | a little too much |
+| **Splitter** | 2.34 [1.51, 3.17] (2024-26 only; by season 3.71, -0.21, 2.54) | 0.31 ± 0.12 | far too little |
+The splitter's weight was set to 0 on 2025 alone (252), the odd season out. Dials: `MOVE.scType` by type. The sweeper is read here too.
+**2. Where a flat pitch ends up** (*measured*, `r24arch/hangloc/`; 2024-26; share over the heart of the plate, flattest tenth less sharpest; 2021-23 agrees on every type)
+| CH | FS | ST | CU | SI | FC | SL | FF |
+|---|---|---|---|---|---|---|---|
+| **+13.2** | **+10.6** | +7.0 | +5.3 | +3.7 | +3.5 | +1.8 | **-3.9** |
+A flat changeup is over the heart 25 % of the time, a usual one 18, a sharp one 12; far off the plate 32 against 49. A flat four-seamer goes the other way. **The engine has no link at all:** a throw's own break never moves where it crosses.
+**The step:** a link by type from the throw's own scatter to where it crosses (height above all), league location by type held; then the weights by type refitted with it in. **They must be fitted together:** a flat changeup in the zone is also fewer balls, so the link lowers its cost where the weight raises it (MLB's changeup row is 1.12 with location free, 1.95 with it held).
+**To settle first:** how much of the link is just the ball dropping less (inches of height an inch of break), and the splitter's small sample. **Goal "hangers", 0 of 2 tries.**

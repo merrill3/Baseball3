@@ -34,5 +34,7 @@ Runs 4.3 to 4.6 a team-game; each rating's worth inside MLB's interval or at the
 - **Movement closed without shipping** (439): ride is worth about twice MLB's and spin efficiency about eleven times. m reads and names them as known limits. If b changes the changeup's level, one chance read on `r24a2/build2.patch` with a blind changeup is allowed (439), nothing more.
 - **One number, two jobs:** `PIT.soft` holds runs down today; taking it out moves all of b's levels at once.
 
+- **Targets from one season:** m lists every row whose target comes from 2025 alone and reads it on all the seasons we have (447: the splitter's hanger was fitted to the one odd year).
+
 ## 5. Finished when
 Every stop passes or has the owner's decision, the misses left over are named in one list with their sizes, the docs match the engine, the final review has no blocker, and the owner says yes to `main`.

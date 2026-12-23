@@ -7828,3 +7828,10 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **Lesson:** "no lever" is a claim and needs a search of the engine's per-type tables, listed, before it decides anything.
 - **The owner agreed to R2.4f's defaults** (443 and the data split), and gave two ideas, now backlog items 23 and 24.
 - **Owner's choice (Dec 23): movement reopens after the pitch-mix step,** as its third and last try, with the chance check at 85 % first (door A's third condition; charter 5.11 R2).
+
+## 447. Hanging pitches, every type: three others are farther off than the changeup, and flat pitches do end up over the middle (Dec 23, 2026; the architect, session 3)
+- **The owner:** "Right now we seem too focused on the change up", and asked for the check between hanging and bad location, for every type, in R's plan. Right on both: I had the other types' numbers in the same table as 446 and reported only the changeup's.
+- **The cost of a flat pitch:** four-seamer, sinker and slider fit MLB's six seasons. The cutter and curveball are punished about twice as much as MLB's, and **the splitter about an eighth** (0.31 against 2.34): its weight was fitted on 2025 alone, the one odd season.
+- **Location:** a real link in MLB, strongest for the changeup and splitter, reversed for the four-seamer, the same in 2021-23 as in 2024-26. The engine has none.
+- **New step R2.4h** (`phase2-r24.md` 3.10; Claude's default for its form and place), after the mix and before movement's last try, because that try is judged on every hanger row. The changeup's dial moves there from R2.4f.
+- **Lesson:** a target for a noisy row comes from all six seasons, not one. Every other row fitted on 2025 alone is to be listed in R2.5m.
