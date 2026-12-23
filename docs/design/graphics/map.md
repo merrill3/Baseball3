@@ -36,7 +36,7 @@
 | 5 | **Deliveries:** the same (`cards/05-deliveries.md`) | **before 4** (the owner, Dec 23: "We need more focus on pitchers tbh"); waits on 3 and on references |
 | 6 | Linked to the engine's numbers | outline below |
 | 7 | Uniforms and looks | outline below |
-| 8 | Sketches of 30 park shapes, to pick from | `brief.md`, piece 3; can run beside 4 to 7 |
+| 8 | **30 park shapes**, to pick from (`cards/08-parks.md`) | card ready; starts when 2 is handed over (the owner's yes, through the ratings architect, Dec 23). At most two graphics sessions at once |
 | 9 | One finished stadium, day and night | after 8 |
 | 10 | The other 29 parks | packets, after 9 is in gold |
 
