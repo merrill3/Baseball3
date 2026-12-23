@@ -40,11 +40,10 @@ module.exports = function (reg) {
   t('wins are never the faint ones: the colors swap only when the first can\'t stand on the cloth', () => {
     const swapped = [];
     for (const tm of B3.teams.list) for (const sc of ['light', 'dark']) if (P.theme(tm.colors, sc).swap) swapped.push(tm.id + ' ' + sc);
-    // Salt Lake's white by day, Indianapolis's asphalt at night (the proposal's decision 6).
-    assert.ok(swapped.includes('SLC light') && swapped.includes('IND dark'), swapped.join(', '));
-    assert.ok(swapped.length <= 4, swapped.join(', '));
-    // Detroit: two colors of one brightness still weave two different inks.
-    const d = P.theme(B3.teams.byId('DET').colors, 'light');
+    // The five near-black or navy first colors swap at night (the proposal's decision 6).
+    assert.deepStrictEqual(swapped.sort(), ['IND dark', 'LA4 dark', 'LV dark', 'NM dark', 'PHI dark']);
+    // Michigan: two colors of one brightness still weave two different inks.
+    const d = P.theme(B3.teams.byId('MI').colors, 'light');
     assert.notStrictEqual(d.win, d.loss);
   });
 
