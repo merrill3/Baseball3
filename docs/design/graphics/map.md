@@ -19,7 +19,7 @@
 |---|---|---|
 | 1 | The ball | **in gold** (owner, Dec 23: "keep this ball ... Looking beyond my expectations so far!") |
 | 2 | The player, first session: one swing, one windup, the body | notes are in; the third swing clip is rendering, for the owner's verdict; then it hands over |
-| 3 | **The body and its joints** (`cards/03-body.md`) | next: waits for that verdict |
+| 3 | **The body and its joints** (`cards/03-body.md`) | next: waits for that verdict and for the open question below |
 | 4 | **Swings:** the one great one, then the different types (`cards/04-swings.md`) | after 5 |
 | 5 | **Deliveries:** the same (`cards/05-deliveries.md`) | **before 4** (the owner, Dec 23: "We need more focus on pitchers tbh"); waits on 3 and on references |
 | 6 | Linked to the engine's numbers | outline below |
@@ -48,3 +48,13 @@ So batters differ in stance and finish and share one swing between; pitchers sha
 - **Better, not solved:** batters sharing one swing (4.0 in apart at -100 ms and 3.9 at contact, from 1.9 and 1.7; mostly posture).
 - **Not touched, all in card 5:** the pitcher's sliding back foot, the hanging leg, the late chest, the identical deliveries before landing.
 - **New, in card 3:** the pitcher's neck turns 120 degrees from the chest at the end of the leg lift, and the front knee folds to 152; the low croucher's front elbow jolts just after contact. `audit.py` doesn't cover the pitch, so nobody had seen the first two.
+
+## Open, for the owner: where players are seen, and how they get there (Dec 23)
+*Raised by the ratings architect. To be settled before card 3 goes out, because it decides what the body is for.* The agreed game view is a top-down field and a strike-zone plot; no close-up of a batter or pitcher is decided. Ready-made clips for hundreds of different players would be too much to store in a page that opens from disk.
+| | What | For | Against |
+|---|---|---|---|
+| a | Players drawn live in the browser from the motion scripts, with a simple body | every player moves in their own way; tiny files | a simpler look; speed on a phone not measured |
+| b | A small set of ready-made clips, by type | the best look in motion | players share clips; size grows with each type and uniform |
+| c | Finished pictures in a few places (a player page, a big moment) | the best look, small | no motion of their own |
+
+The graphics architect's pick: **a for motion, c for stills**, after a small test of a with simple shapes on a phone-sized page. Not decided; the test is a new piece, so it needs the owner's yes.
