@@ -59,7 +59,7 @@ def nails(v,g):                               # 1 on the fingernails, by place o
         q=v-a; x,y,z=(q@t)/r[0],(q@s)/r[0],(q@up)/r[0]; e=np.abs((x-.08)/.92)**2.8+np.abs(y/.78)**2.8; out=np.maximum(out,(1-K.ss(.72,1.0,e))*K.ss(.05,.3,z))
     return out
 def hand(g,m,vox=.036):
-    lo,hi=np.array([-2.8,-9.6,-13.]),np.array([3.6,1.0,2.6]); ax=[np.arange(a,b,vox,dtype='f4') for a,b in zip(lo,hi)]; D=np.empty([len(a) for a in ax],'f4')
+    lo,hi=np.array([-2.8,-9.6,-13.]),np.array([3.6,1.6,2.6]); ax=[np.arange(a,b,vox,dtype='f4') for a,b in zip(lo,hi)]; D=np.empty([len(a) for a in ax],'f4')
     for i in range(0,len(ax[0]),16): D[i:i+16]=field(np.stack(np.meshgrid(ax[0][i:i+16],ax[1],ax[2],indexing='ij'),-1),g)
     v,f,_,_=marching_cubes(gaussian_filter(D,1.1),0); v=v*vox+lo; n=nails(v,g)
     me=bpy.data.meshes.new('hand'); me.from_pydata(v.tolist(),[],f[:,::-1].tolist()); me.materials.append(m); me.polygons.foreach_set('use_smooth',np.ones(len(f),bool)); a=me.attributes.new('near','FLOAT','POINT'); a.data.foreach_set('value',n.astype('f4'))
