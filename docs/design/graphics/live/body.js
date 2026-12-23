@@ -17,12 +17,16 @@ function tip(J,move,t){
 let raw;const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function load(){const B=window.LIVE.body,n=B.n,m=B.mid,h=(n+m)/2,K=B.per,kn=B.spine.length,both=(t,flip)=>{const o=new Float32Array(n*3);o.set(t);for(let i=h;i<n;i++)for(let j=0;j<3;j++)o[i*3+j]=(j?1:-1)*t[(i-h+m)*3+j];return o},swap=b=>b<kn||b>kn+17?b:b<kn+9?b+9:b-9,b0=bytes(B.b),w0=bytes(B.w),b=new Uint8Array(n*K),w=new Float32Array(n*K);
   for(let i=0;i<n;i++){const k=i<h?i:i-h+m;for(let j=0;j<K;j++){b[i*K+j]=i<h?b0[k*K+j]:swap(b0[k*K+j]);w[i*K+j]=w0[k*K+j]/255}}
-  raw={n,K,kn,b,w,p:both(Float32Array.from(new Int16Array(bytes(B.p).buffer),v=>v*B.k)),i:new Uint16Array(bytes(B.i).buffer),d:{}}; for(const k in B.dials){const[s,t]=B.dials[k];raw.d[k]=both(Float32Array.from(new Int8Array(bytes(t).buffer),v=>v*s))} return raw}
-function make(dials){
-  const R=raw||load(),B=window.LIVE.body,{n,K,kn,b,w,i:I}=R,p=R.p.slice(); for(const k in dials){const t=R.d[k];for(let i=0;i<p.length;i++)p[i]+=t[i]*dials[k]}
+  const i0=new Uint16Array(bytes(B.i).buffer),i=new Uint16Array(i0.length*2),ot=v=>v<m?v:v+h-m; i.set(i0); for(let k=0;k<i0.length;k+=3){i[i0.length+k]=ot(i0[k]);i[i0.length+k+1]=ot(i0[k+2]);i[i0.length+k+2]=ot(i0[k+1])}
+  const k0=bytes(B.kind),u0=new Int16Array(bytes(B.u).buffer),kind=new Uint8Array(n),u=new Float32Array(n);for(let v=0;v<n;v++){const k=v<h?v:v-h+m;kind[v]=k0[k];u[v]=u0[k]/5000}
+  raw={n,h,m,K,kn,b,w,kind,u,p:both(Float32Array.from(new Int16Array(bytes(B.p).buffer),v=>v*B.k)),i,d:{}}; for(const k in B.dials){const[s,t]=B.dials[k];raw.d[k]=both(Float32Array.from(new Int8Array(bytes(t).buffer),v=>v*s))} return raw}
+function make(dials,wear={}){
+  const R=raw||load(),B=window.LIVE.body,{n,K,kn,b,w,kind,u}=R,I=R.i.filter(((_,i,a)=>{const t=i-i%3,k=Math.max(kind[a[t]],kind[a[t+1]],kind[a[t+2]]);return k===1?!wear.socks:k===6?!!wear.socks:true})),p=R.p.slice(); for(const k in dials){const t=R.d[k];for(let i=0;i<p.length;i++)p[i]+=t[i]*dials[k]}
+  const part=new Float32Array(n),R3=new Float32Array(n*3); for(let v=0;v<n;v++){const k=kind[v],x=R.p[v*3],y=R.p[v*3+1],z=R.p[v*3+2],o=B.J[x<0?'F':'B'],t=u[v],ax=(a,b,c)=>t<1?mix(a,b,t):mix(b,c,t-1);let c=[0,0,0],L=0; if(k<2||k===6){c=ax(o.hip,o.knee,o.ank);if(t<0)c=[o.hip[0],0,z];L=t*17}else if(k===5||(k===2&&t>.12)){c=ax(o.sh,o.elb,o.wr);L=k===2?17+t/.84*17:t*17}else L=k===2?23.2-(B.collar-z-.42*(y-1.2)+.5*Math.sqrt(x*x+.3)):z;
+    part[v]=k<2?(x<0?2:3):k===2?(t>.12?(x<0?5:6):4):k===3?13:k===5?7:0; R3[v*3]=x-c[0];R3[v*3+1]=k<2?c[1]-y:y-c[1];R3[v*3+2]=L}
   const NB=kn+19,Q=new Float64Array(NB*8); let c=0;
   const put=(q,p0,p1)=>{const o=c++*8,t=sub(p1,qr(q,p0)),d=qm([t[0],t[1],t[2],0],q);for(let i=0;i<4;i++){Q[o+i]=q[i];Q[o+4+i]=d[i]/2}};   // p0 at rest goes to p1
-  const M={n,idx:I,rest:p,solve,skin,miss:0,bones:Q};
+  const M={n,idx:I,rest:p,part,on:R3,kind,solve,skin,miss:0,bones:Q};
   function solve(J,fwd){
     c=0; const rt=J.hl.map(v=>-v),u0=flat(Z,rt),th=fwd*D,up=add(u0.map(v=>v*Math.cos(th)),cross(u0,rt),Math.sin(th)),qp=frame(rt,cross(up,rt),up);
     // the chest: part of a tilt of the shoulder line is the shoulders' own, the ribs take the rest; it leans on past the line from hips to shoulders, as the top of a bent back does

@@ -98,5 +98,4 @@ The thighs are kept .3 in narrower than the hips. Each player's build is a few d
 **Measured:** hips, knees, ankles, shoulders, elbows and wrists sit within .03 in of the motion, all four players, both motions, every 10 ms. `node body-joints.js`. Shaping a whole figure in the same grey, side by side on the cloud computer (not a phone): old 4.0 ms, new .6 ms; the uniform will add to that. `body-data.js` 100 KB, 46 KB zipped, once for everybody; 2,288 points.
 **Checked by eye:** hips, seat, waist and lower back from four sides, the leg kick too; nothing tears.
 **Still wrong:** the crease under the seat is faint on a straight leg; at contact the back arm melts into the ribs (the arms there are the old motion); the front of the hip folds softly; at contact the seat stands out a little on the slugger.
-**The owner said:** (waiting)
-**For the architect:** the owner's photos show longer strides and more lean than our motion; the skeleton's shoulders sit about 2 in lower than the body survey's; the owner has sent pitcher and hitter photos in this chat (not in the repository), useful for the pitch card.
+**The owner said:** "Yes, add the uniform. Although pitchers neck angle looks a bit unnatural, and the pitching motions look rigid" (the pitcher's neck and delivery are in the motion data: card 5)
