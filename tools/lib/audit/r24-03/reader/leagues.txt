@@ -1,0 +1,72 @@
+head
+   RP CHFS      5404 0.010
+   RP ars       3600 51.480
+   RP brk       3373 51.618
+   RP cmd       3600 46.004
+   RP fb        3600 51.464
+   RP fbonly    5404 0.000
+   RP n2        1906 1.000
+   RP n3        2422 1.000
+   RP n4        1073 1.000
+   RP n5        2 1.000
+   RP n6        1 1.000
+   RP nobreak   5404 0.065
+   RP off       1214 52.463
+   RP ovr       3600 50.550
+   RP raw       3600 0.402
+   RP velo      3600 55.202
+   SP CHFS      3596 0.067
+   SP ars       2250 48.056
+   SP brk       2203 48.740
+   SP cmd       2250 56.964
+   SP fb        2250 48.183
+   SP fbonly    3596 0.000
+   SP n3        478 1.000
+   SP n4        1487 1.000
+   SP n5        1209 1.000
+   SP n6        422 1.000
+   SP nobreak   3596 0.021
+   SP off       1749 48.085
+   SP ovr       2250 50.655
+   SP raw       2250 0.395
+   SP velo      2250 50.747
+build
+   RP CHFS      5403 0.006
+   RP ars       3600 51.787
+   RP brk       3383 51.613
+   RP cmd       3600 45.734
+   RP fb        3600 52.666
+   RP fbonly    5403 0.020
+   RP n2        499 1.000
+   RP n3        1531 1.000
+   RP n4        2020 1.000
+   RP n5        1062 1.000
+   RP n6        278 1.000
+   RP n7        13 1.000
+   RP nobreak   5403 0.063
+   RP off       2238 52.245
+   RP ovr       3600 51.300
+   RP raw       3600 0.469
+   RP velo      3600 55.025
+   SP CHFS      3597 0.022
+   SP ars       2250 48.116
+   SP brk       2207 48.572
+   SP cmd       2250 57.172
+   SP fb        2250 48.690
+   SP fbonly    3597 0.000
+   SP n2        1 1.000
+   SP n3        178 1.000
+   SP n4        1078 1.000
+   SP n5        1347 1.000
+   SP n6        831 1.000
+   SP n7        162 1.000
+   SP nobreak   3597 0.019
+   SP off       2048 47.959
+   SP ovr       2250 49.882
+   SP raw       2250 0.325
+   SP velo      2250 50.005
+BASE pit 0.3644 rel 0.3516 {"arsenal":1.96,"fastball":0.35,"breaking":-0.31,"offspeed":-1.27}
+old league 104 under the build: Overall change mean SP -0.27 RP 0.89 abs mean 2.14 max 18 share >=3 0.333 Arsenal abs mean 1.78 max 15
+draws a pitcher (rng.next seen): {"62":221,"63":26,"64":131,"65":117,"66":27,"67":205,"68":222,"69":65,"70":111,"71":120,"72":41,"73":190,"74":221,"75":80,"76":111,"77":121,"78":52,"79":171,"80":81,"81":32,"82":34,"83":13,"84":4,"85":3,"86":1}
+signings {"MRL n3":169,"SPL n7":17,"MRR n4":511,"SPR n5":537,"MRR n2":143,"SPR n4":425,"SPL n4":162,"MRR n3":441,"MRR n5":287,"SPL n5":212,"MRL n4":200,"SPR n6":330,"MRL n5":113,"SPR n3":90,"MRL n6":23,"SPL n6":135,"MRR n6":64,"SPR n7":67,"SPL n3":21,"MRL n2":43,"MRR n7":5,"SPL n2":2,"SPR n2":2,"MRL n7":1}
+cards fine: two-pitch 191 seven-pitch 69
