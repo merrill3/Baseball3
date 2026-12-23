@@ -10,7 +10,7 @@ guard('g runs', 'line/league.runs', [4.285, 4.615]); guard('g HR', 'line/league.
 guard('g BB%', 'line/league.bb_pct', { head: 0.3025 }); guard('g whiff', 'line/whiff', { head: 0.98483 }); guard('g BABIP', 'line/babip', { head: 0.00572 }, { digits: 4 });
 for (const t of T) if (t !== 'ST' && t !== 'SL') guard('g whiff ' + t, `types/${t}/whiff`, { head: se(0.5) });
 for (const t of T) guard('g RP whiff ' + t, `types/${t}|RP/whiff`, { mlb: m(t + '|RP', 'whiff'), no_farther: se(0.5) });
-for (const r of ['SP', 'RP']) for (const t of T) guard(`g use ${r} ${t}`, `types/${t}|${r}/usage`, { mlb: m(`${t}|${r}`, 'usage'), no_farther: 0.5, or_within: 1 }, { lever: 'CPU.pitch.use.' + t });
+for (const r of ['SP', 'RP']) for (const t of T) guard(`g use ${r} ${t}`, `types/${t}|${r}/usage`, { mlb: m(`${t}|${r}`, 'usage'), no_farther: 0.5, or_within: 1 }, { lever: (r === 'RP' ? 'CPU.pitch.relief.' : 'CPU.pitch.use.') + t });
 guard('g K% spread', 'arsenal/k_sd', { head: se(0.3) });
 guard('g ST speed', 'move/ST/v', [81.49, 83.55]); guard('g ST ride', 'move/ST/ivb', [0.15, 1.6]); guard('g ST side', 'move/ST/hb', [-16.32, -11.3]);
 guard('g ST whiff', 'types/ST/whiff', [30.46, 32.86]); guard('g SL whiff', 'types/SL/whiff', [32.05, 34.12]); guard('g ST platoon', 'types/ST|same/whiff - types/ST|opp/whiff', [4.61, 8.35]);
@@ -26,6 +26,6 @@ const rule = { schema: 'b3-rule/1', step: 'r24-03', title: 'Arsenals: as many pi
   levers: { 'GEN.arsenal.size': { new: true, for: 'sizes' }, 'GEN.arsenal.types': { new: true, for: 'ownership' }, 'GEN.arsenal.pairs': { new: true, for: 'the five pairs' }, 'GEN.arsenal.shape': { new: true, for: 'shape\'s pull' }, 'CPU.pitch.liking': { new: true, for: 'each pitcher\'s own order of use' } },
   seeds: { fit: '104-115', judge: '161-172', reserved: '79-90, 97-99' }, seasons: { dir: D + '/out/seasons', fit: { head: 'head', build: 'build' }, judge: { head: 'jhead', build: 'jbuild' } },
   sums: ['SP', 'RP'].map((r) => ({ of: T.map((t) => `types/${t}|${r}/usage`), is: 100 })), lines };
-for (const t of T) rule.levers['CPU.pitch.use.' + t] = 'use of ' + t;
+for (const t of T) { rule.levers['CPU.pitch.use.' + t] = 'use of ' + t; rule.levers['CPU.pitch.relief.' + t] = { new: true, for: 'a reliever\'s factor on use of ' + t }; }
 fs.writeFileSync(path.join(__dirname, 'rule.json'), require('../rule/rule').format(rule));
 console.log(lines.length, 'lines');

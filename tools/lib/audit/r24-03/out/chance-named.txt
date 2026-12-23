@@ -1,0 +1,58 @@
+12 seasons 104-115, named against head; 10000 trials. The chance of each line alone, two-stage, at 6 / 12 / 24 seasons
+6 SP #1             38.66  head    38.81  [36.40, 41.40]  in   100.0 100.0 100.0
+6 SP #2             24.55  head    24.98  [22.80, 27.80]  in   100.0 100.0 100.0
+6 SP #3             17.48  head    18.35  [14.60, 19.60]  in   100.0 100.0 100.0
+6 RP #1             46.37  head    53.25  [43.50, 48.50]  in   100.0 100.0 100.0
+6 RP #2             27.31  head    30.19  [26.90, 31.90]  in   100.0 100.0 100.0
+6 RP #3             16.09  head    13.17  [12.60, 17.60]  in   100.0 100.0 100.0
+g runs               4.48  head     4.52  [4.29, 4.62]  in    99.7 100.0 100.0
+g HR                1.150  head    1.146  [1.040, 1.240]  in   100.0 100.0 100.0
+g K%                22.46  head    22.35  [21.79, 23.21]  in    99.7 100.0 100.0
+g BB%                8.83  head     8.72  [8.42, 9.03]  in    87.2  91.8  94.8   no lever, under 95
+g whiff             25.11  head    24.89  [23.90, 25.87]  in    99.8 100.0 100.0
+g BABIP            0.2928  head   0.2947  [0.2890, 0.3005]  in    99.8 100.0 100.0
+g whiff FF          22.24  head    21.99  [21.48, 22.51]  in    80.9  85.5  88.9   no lever, under 95
+g whiff SI          13.37  head    13.48  [12.98, 13.98]  in    94.3  97.3  98.7
+g whiff FC          23.09  head    22.79  [22.18, 23.39]  in    84.5  90.9  94.1   no lever, under 95
+g whiff CU          32.40  head    32.53  [31.77, 33.29]  in    94.7  97.0  98.9
+g whiff CH          31.70  head    31.28  [30.62, 31.94]  in    68.8  73.0  76.3   no lever, under 95
+g whiff FS          35.09  head    33.89  [31.93, 35.85]  in    72.3  76.8  81.0   no lever, under 95
+g RP whiff FF       23.04  head    22.75  [22.10, 24.26]  in   100.0 100.0 100.0
+g RP whiff SI       13.98  head    14.11  [13.61, 16.05]  in    91.4  94.9  97.3
+g RP whiff FC       23.84  head    23.30  [22.26, 26.22]  in   100.0 100.0 100.0
+g RP whiff SL       34.33  head    34.10  [33.19, 36.67]  in   100.0 100.0 100.0
+g RP whiff ST       33.51  head    32.47  [30.17, 33.67]  in    63.5  63.2  66.0   no lever, under 95
+g RP whiff CU       33.71  head    34.35  [28.69, 35.27]  in   100.0 100.0 100.0
+g RP whiff CH       33.24  head    32.63  [30.48, 33.50]  in    68.3  71.9  73.7   no lever, under 95
+g RP whiff FS       36.89  head    35.73  [33.22, 40.30]  in   100.0 100.0 100.0
+g use SP FF         29.91  head    29.28  [28.78, 35.36]  in    93.7  97.3  98.7
+g use SP SI         14.99  head    14.59  [13.94, 15.94]  in    99.3  99.9 100.0
+g use SP FC          8.70  head    11.86  [3.72, 12.36]  in   100.0 100.0 100.0
+g use SP SL         13.07  head    12.67  [11.19, 13.19]  in    65.8  67.4  67.7
+g use SP ST          7.72  head     7.44  [5.60, 7.94]  in    72.9  74.9  77.7
+g use SP CU         11.01  head     8.44  [7.94, 13.00]  in    99.8 100.0 100.0
+g use SP CH         11.42  head    12.33  [11.01, 13.01]  in    92.3  95.2  97.5
+g use SP FS          3.16  head     3.40  [2.37, 4.37]  in   100.0 100.0 100.0
+g use RP FF         34.78  head    36.37  [24.47, 36.87]  in    99.7 100.0 100.0
+g use RP SI         17.18  head    16.78  [16.28, 18.48]  in    99.3  99.9 100.0
+g use RP FC          7.12  head     4.59  [4.09, 11.21]  in   100.0 100.0 100.0
+g use RP SL         14.64  head    17.18  [15.54, 17.68]  OUT    6.8   3.0   1.2
+g use RP ST          8.11  head     8.47  [7.97, 10.55]  in    63.6  65.7  67.7
+g use RP CU          6.10  head     6.01  [5.07, 7.07]  in   100.0 100.0 100.0
+g use RP CH          9.25  head     7.34  [6.84, 10.36]  in    99.0  99.8 100.0
+g use RP FS          2.81  head     3.26  [2.11, 4.11]  in   100.0 100.0 100.0
+g K% spread          5.49  head     5.50  [5.20, 5.80]  in    96.6  98.8  99.7
+g ST speed          81.61  head    81.76  [81.49, 83.55]  in    86.4  90.9  94.0   no lever, under 95
+g ST ride            0.95  head     0.93  [0.15, 1.60]  in   100.0 100.0 100.0
+g ST side          -13.34  head   -13.30  [-16.32, -11.30]  in   100.0 100.0 100.0
+g ST whiff          31.99  head    31.57  [30.46, 32.86]  in    96.1  98.9  99.5
+g SL whiff          33.07  head    32.93  [32.05, 34.12]  in   100.0 100.0 100.0
+g ST platoon         7.08  head     6.70  [4.61, 8.35]  in    99.8 100.0 100.0
+g rv SL             0.039  head    0.078  [-0.406, 0.176]  in    99.8 100.0 100.0
+g rv ST            -0.011  head    0.078  [-0.492, 0.362]  in   100.0 100.0 100.0
+g SP innings         5.28  head     5.28  [5.18, 5.38]  in   100.0 100.0 100.0
+g RP busiest         90.2  head     91.2  [86.6, 95.7]  in    73.1  81.1  86.8   no lever, under 95
+judge of  6: every line 0.0 % two-stage (decides), 0.0 % direct
+judge of 12: every line 0.0 % two-stage (decides), 0.0 % direct
+judge of 24: every line 0.0 % two-stage (decides), 0.0 % direct
+NOT READY: no length reaches 85 %. The lines that hold it down: g use RP SL 1, g RP whiff ST 66, g use SP SL 68, g use RP ST 68, g RP whiff CH 74
