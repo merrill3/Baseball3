@@ -26,9 +26,9 @@ def audit(n):
             if M.BEND(J,s)>20: high(f'{s} knee points away from its toe',A(np.array([kd[0],kd[1],0]),toe),55,t)
             shin=J['knee'+s]-J['ank'+s]; high(f'{s} ankle folded',A(shin,M.Z) if f[2]<5 else 0,50,t)
             hipyaw=math.degrees(math.atan2(J['hf'][1],J['hf'][0])); d=(f[1]-hipyaw+180)%360-180; high(f'{s} foot turned from hips',abs(d),62,t)
-        for s in 'FB':                         # can the forearm and wrist hold the bat like this? after contact, once the arm has re-bent
-            if t<.1 or (s=='B' and J['letgo']>.05): continue
-            tw,dv,fl=M.anatomy(J,s); high(f'{s} forearm twist after contact',abs(tw),90 if M.ELB(J,s)>40 else 120,t); high(f'{s} hand tilted along the bat',dv if dv>0 else -dv*50/25,52,t); high(f'{s} palm bent',abs(fl),50,t)
+        for s in 'FB':                         # can the forearm and wrist hold the bat like this?
+            if t<0 or (s=='B' and J['letgo']>.05): continue
+            high(f'{s} grip past what an arm can do',M.strain(J,s),8,t); fl=M.anatomy(J,s)[2]; high(f'{s} palm bent',abs(fl),50,t)
         low('forearms cross',ss(J['elbF'],J['wrF'],J['elbB'],J['wrB']),2.6,t); low('knees together',np.linalg.norm(J['kneeF']-J['kneeB']),5.5,t)
         tw=A(J['sl']-J['up']*(J['sl']@J['up']),J['hl']-J['up']*(J['hl']@J['up'])); high('chest twisted from hips',tw,50,t)
         nk=A(J['look']-M.Z*J['look'][2],J['sf']-M.Z*J['sf'][2]); high('neck turned from chest',nk,85,t)
@@ -40,4 +40,5 @@ def audit(n):
     print('\n'+n); [print(f'   {k:32} {v[0]:6.1f} (limit {v[1]}) at {v[2]*1000:5.0f} ms, for {C[k]} ms') for k,v in W.items()]
     h=X['head']; g=lambda t:int(round((t+1.05)*100)); print('   hardest shove, g:',jerk); print('   head travels: load to landing',np.round(h[g(-.18)]-h[g(-.6)],1),' landing to contact',np.round(h[g(0)]-h[g(-.18)],1),' contact to 0.2',np.round(h[g(.2)]-h[g(0)],1))
     print('   look, degrees left of the pitcher / down:',[(t,round(math.degrees(math.atan2(-Js[g(t)]['look'][0],Js[g(t)]['look'][1])),0)*-1,round(-math.degrees(math.asin(Js[g(t)]['look'][2])))) for t in(-.8,-.4,-.2,-.1,0,.1,.3)],' ball at contact is at',round(math.degrees(math.atan2(ball[0]-h[g(0)][0],ball[1]-h[g(0)][1]))),round(math.degrees(math.atan2(h[g(0)][2]-37.4,np.linalg.norm((ball-h[g(0)])[:2])))))
-for n in sys.argv[1:] or WHO: audit(n)
+if __name__=='__main__':
+    for n in sys.argv[1:] or WHO: audit(n)

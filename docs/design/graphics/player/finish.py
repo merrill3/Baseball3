@@ -15,10 +15,10 @@ def solve(two,base=None):
         X=x.reshape(N,12); out=[]; el={'F':[],'B':[]}
         for i,t in enumerate(T):
             J=dict(BB[int(two)][i]); J['miss']=[]; h,b=X[i,:3],unit(X[i,3:6]); r=[]; sh=J['shF'].copy(); l,f,u=J['sl'],J['sf'],J['up']
-            wh=K(t,.05,.22,.3,14); wb=K(t,.06,.3,.025,.9)
+            wh=K(t,.0,.04,.25,1.2)+K(t,.05,.22,0,13); wb=K(t,.0,.04,.025,.06)+K(t,.06,.3,0,.85)
             if base is not None: hb,bb=base[i,:3],unit(base[i,3:6]); wh=K(t,.12,.3,.2,14); wb=K(t,.12,.3,.02,.9)
             else: hb,bb=H0[i],D0[i]
-            wp=K(t,.0,.04,.08,9); r+=[(X[i,6+j]-P0[i][j])/wp for j in range(6)]
+            wp=K(t,.0,.03,.08,9); r+=[(X[i,6+j]-P0[i][j])/wp for j in range(6)]
             r+=list((h-hb)/wh)+list((b-bb)/wb)+[(np.linalg.norm(X[i,3:6])-1)*3]
             for s,sg,p,g in(('F',1,X[i,6:9],h-b*1.75),('B',-1,X[i,9:12],h+b*1.75)):
                 r.append((np.linalg.norm(p)-1)*1.)
@@ -27,7 +27,7 @@ def solve(two,base=None):
                 ot=K(t,.04,.2,-.35,.1); r.append(hinge(14-M.ELB(J,s))/3); lim=(K(t,.0,.1,128,125),60,ot,.0) if s=='F' else (118,60,-.72,.42)
                 r+=[hinge(M.ELB(J,s)-lim[0])/5,hinge(ang(w-e,g-w)-lim[1])/7,hinge(lim[2]-sg*ua@l)/.06,hinge(lim[3]-ua@f)/.06+hinge(ua@u-(.3 if s=='B' and t>.24 else 1))/.12,J['miss'][-1]*3]
                 tw,dv,fl=M.anatomy(J,s,b); q=K(t,.025,.09,0,1.); wide=1+.35*max(0,(45-M.ELB(J,s))/45)       # a nearly straight arm can also roll at the shoulder
-                r+=[q*hinge(abs(tw)-70*wide)/12,q*hinge(dv-52)/5,q*hinge(-dv-22)/5,q*hinge(abs(fl)-40)/6]
+                r+=[K(t,0,.03,.2,1)*M.strain(J,s,b)/6,q*hinge(dv-55)/5,q*hinge(-dv-22)/5,q*hinge(abs(fl)-40)/6]
                 r+=[hinge(8-seg(e,J['pc'],J['sc'])),hinge(7.5-seg(w,J['pc'],J['sc'])),hinge(7.8-np.linalg.norm(w-HD[i])),hinge(8-np.linalg.norm(g-HD[i])),hinge(5.5-seg(.5*(e+w),J['shF'] if s=='B' else J['shB'],J['sc']))]
             r+=[hinge(K(t,.14,.3,-20,7.5)-(J['elbF']-J['elbB'])@l)/1.5,hinge(K(t,.14,.3,-20,-.5)-(J['handF']-J['handB'])@l)/1.] if two else [0,0]       # side by side, not crossed
             g4=lambda s:[J['elb'+s]*(1-v)+J['wr'+s]*v for v in(.4,.6,.8,1.)]; r.append(hinge(3.4-min(np.linalg.norm(p-q) for p in g4('F') for q in g4('B')))/.6 if two or t<=.2 else 0)
