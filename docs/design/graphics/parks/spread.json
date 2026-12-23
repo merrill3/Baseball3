@@ -1,0 +1,122 @@
+{
+ "MLB": {
+  "parks": 30,
+  "left line": [
+   309,
+   331,
+   354,
+   10
+  ],
+  "left gap": [
+   345,
+   379,
+   408,
+   12
+  ],
+  "center": [
+   388,
+   402,
+   415,
+   6
+  ],
+  "right gap": [
+   364,
+   379,
+   411,
+   9
+  ],
+  "right line": [
+   299,
+   327,
+   351,
+   11
+  ],
+  "lines, left vs right (typical, most)": [
+   5,
+   36
+  ],
+  "gaps, left vs right (typical, most)": [
+   8,
+   34
+  ],
+  "most uneven spot in a park (typical, most)": [
+   12,
+   64
+  ],
+  "parks even within 6 ft all round": 7,
+  "parks 20+ ft uneven somewhere": 11,
+  "wall height at the 5 points (low, typical, high)": [
+   3.2,
+   7.9,
+   37.3
+  ],
+  "parks with one wall height (within 2 ft)": 6,
+  "parks with a wall 12+ ft somewhere": 15,
+  "parks with a wall 20+ ft somewhere": 7,
+  "bends of 20+ degrees a park (typical, most)": [
+   3,
+   9
+  ],
+  "parks with a sharp corner (45+ degrees)": 8
+ },
+ "ours now": {
+  "parks": 30,
+  "left line": [
+   325,
+   330,
+   340,
+   3
+  ],
+  "left gap": [
+   365,
+   382,
+   390,
+   4
+  ],
+  "center": [
+   398,
+   403,
+   440,
+   8
+  ],
+  "right gap": [
+   365,
+   383,
+   413,
+   7
+  ],
+  "right line": [
+   305,
+   328,
+   340,
+   5
+  ],
+  "lines, left vs right (typical, most)": [
+   0,
+   30
+  ],
+  "gaps, left vs right (typical, most)": [
+   0,
+   33
+  ],
+  "most uneven spot in a park (typical, most)": [
+   0,
+   40
+  ],
+  "parks even within 6 ft all round": 28,
+  "parks 20+ ft uneven somewhere": 2,
+  "wall height at the 5 points (low, typical, high)": [
+   6,
+   8,
+   26
+  ],
+  "parks with one wall height (within 2 ft)": 29,
+  "parks with a wall 12+ ft somewhere": 2,
+  "parks with a wall 20+ ft somewhere": 1,
+  "bends of 20+ degrees a park (typical, most)": [
+   3,
+   3
+  ],
+  "parks with a sharp corner (45+ degrees)": 2
+ }
+}
