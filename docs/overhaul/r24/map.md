@@ -118,7 +118,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | Knuckle curve, slurve and forkball as variants; the two-seamer's name (owner's choices, Dec 12 and 13) | `phase1-plan.md` 71 | after R's merge |
 | **A pitch adjusted into another type** (a slider turned into a sweeper): each type has its own hitter-response numbers in `TYPE`, so the result could jump when the label changes. Decide how the label is set from speed and movement, and that the response moves smoothly between types | 453 | 9 |
 | **Contact by pitch type:** four-seamers leave the bat at 85.9 mph (MLB 90.1 to 91.2; hard-hit 29 % against 44 to 47), curves and changeups about 1 to 2 mph too fast; curves' ground balls 40 % (MLB 46 to 49) | 453, goal A's closed limit | 7c reads it; before R2.5b, talked over with the owner |
-| 🚩 **The talk on adjusting, before step 8** (rule 7b: MLB's data can't settle it): the risk when a change goes wrong, how much a player can change at once, whether a player may change how they move. The owner was told of it; it stood in no file until the compact check of Dec 23 | the owner, Dec 23; 419, `player-model.md` | 8 isn't sent before it |
+| 🚩 **The talk on adjusting, before step 8** (rule 7b: MLB's data can't settle it): the risk when a change goes wrong, how much a player can change at once, whether a player may change how they move. Until the compact check of Dec 23 only `player-model.md`'s second open question named it, not this map | the owner, Dec 23; 419, `player-model.md` | 8 isn't sent before it |
 | The Overall, `PIT.soft`, liners and doubles | 407, 409 | R2.5 |
 | Rows fitted on 2025 alone | 447 | R2.5m |
 | One shared judge script (T1) | routine | 1b |
