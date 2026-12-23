@@ -12,7 +12,8 @@
   { "seeds": "91-93", "by": "the contact pass, second reads", "log": "392 to 409" },
   { "seeds": "101-103", "by": "R2.4a's plan and reader (diagnosis)", "log": "415, 417" },
   { "seeds": "104-148", "by": "R2.4a: movement's fits and both judges (113-124, 125-148); then the sweeper's fit", "log": "418 to 438, 445" },
-  { "seeds": "149-160", "by": "R2.4b, the sweeper's judge", "log": "445" }
+  { "seeds": "149-160", "by": "R2.4b, the sweeper's judge", "log": "445" },
+  { "seeds": "161-184", "by": "R2.4 step 3, the arsenals' judge", "log": "470" }
  ],
  "reserved": [
   { "seeds": "79-90", "by": "never read (kept back by the contact pass)", "log": "407" },
