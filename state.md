@@ -8713,3 +8713,8 @@ By-pitch card, all types beside MLB's six seasons: `out/card-161-184.txt`. Scree
 
 ### 471a. A fault in step 4's packet, found by its session (Dec 23, 2026; the architect)
 The packet set the put-away lever to 1.13 and 0.94, MLB's *measured* factors on a best pitch picked by noisy whiffs. The session read today's engine the same way (seasons 104-109): **1.15 and 0.94 with the lever at 1.8, so the engine already matches MLB** (*measured*, its number, not re-run here). **471's line "about 1.2 where the engine has 1.8" compares two different things and is withdrawn.** The gate keeps MLB's numbers, read MLB's way; the lever is what lands there on the new table. Also: "27 % of pitches would have to be others" (459) counts each misplaced pitch twice; it is about 13 %. *Lesson:* a lever is never set to a measured effect; the engine is read with the same measure first.
+
+### 471b. Step 4's gate 1 read over MLB's matchups; one bad build replaced (Dec 23, 2026; the architect, session 3)
+- **The trial's finding, before any build season** (its `fork.md` 9): MLB's use ratios are over MLB's matchups (56.3 % of pitches to the other side), ours are 49 %, so gate 1's 3 % can't be reached as 459 read it (3.2 to 4 at best, 0.6 with MLB's matchups). It now counts each side as often as MLB's pitchers face it; 3 % stays; the old reading is printed. **Agreed** (Claude's default), with the share taken by the pitcher's hand.
+- **Bad build B replaced:** "put-away kept at 1.8 on top of the table" is nearly the good build, since the fit lands near 1.75 (as 471a found). Suggested instead: the old "fastballs when behind" boost left on top of the table.
+- **Why our matchups are short** stays with step 12 (map, section 3); 4c reads the platoon edge.
