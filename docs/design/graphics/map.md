@@ -36,7 +36,7 @@
 | 5 | **Deliveries: pitching, on its own** (`cards/05-deliveries.md`) | **started** Dec 23, before 2c and 4 (the owner: "Yup, do the pitchers before the batting stances"); waits for the owner to attach the six clips in its session. **Paused** Dec 23 to save usage (the owner, through the ratings architect: "Yup"), until the swing fix and the body are done |
 | 6 | Linked to the engine's numbers | outline below |
 | 7 | Uniforms and looks | outline below |
-| 8 | **30 park shapes** (`cards/08-parks.md`, `parks/log.md`, data in `parks/shapes.json`) | **28 of 30 approved** Dec 23: "Yup, redraw those two and keep the rest". Salt Lake and Los Angeles (ramp) redrawn, waiting for the owner (`parks/redraw.jpg`). "Run increase are fine, part of the game. Big walls too." Merged here at 761a843; **paused** to save usage |
+| 8 | **30 park shapes** (`cards/08-parks.md`, `parks/log.md`, data in `parks/shapes.json`) | **all 30 approved** Dec 23 ("Yup, redraw those two and keep the rest", then "Yup, yes to both"; "Run increase are fine, part of the game. Big walls too."). Ready for the engine's step 12c. Left, small: one page of all 30 and a rerun of the rough effects; **paused** to save usage |
 | 9 | One finished stadium, day and night | after 8 |
 | 10 | The other 29 parks | packets, after 9 is in gold |
 
