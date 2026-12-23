@@ -73,6 +73,7 @@ def show(label, f, mlbv=None, fmt='.3f', mlbci=None):
     m = '' if mlbv is None else f'  | MLB {mlbv:{fmt}}' + (f' [{mlbci[0]:{fmt}}, {mlbci[1]:{fmt}}]' if mlbci else '')
     L.append(f'  {label:34s} ' + '; '.join(cells) + m)
 L.append('Six seasons a side (seeds 104-109, salted). "less head" = mean of the per-seed paired differences +- its 95 % half-width (t, 5 df).')
+L.append(f'n: MLB {len(M)} pitches (2024-26); engine about {len(read(sorted(glob.glob(srcs["head"] + "/s104/pitches-*.tsv.gz"))))} pitches a season, six seasons a side.')
 L.append('PLATOON edge, wOBA: opposite hand less same hand (hitters: switch hitters left out; positive = the batter gains; pitchers: wOBA allowed)')
 for who in ('hitters','pitchers'):
     for h in ('all','L','R'):

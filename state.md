@@ -8149,3 +8149,113 @@ Mean place and spread in inches and zone height, and heart / shadow / chase / wa
 ### 457d. A graphics session beside R (Dec 23, 2026)
 - **Owner's choice:** a separate graphics session now, in this order: the ball, one player (a swing and a windup), sketches of 30 new park shapes, one finished stadium; the toys are to be used. This loosens "finish R first" for art only; nothing goes into the game until R ends.
 - Brief: `docs/design/graphics/brief.md`; branch `claude/graphics`; it changes nothing outside that folder and keeps its own log, so it can't touch R's results. Opus medium (Claude's default, by the owner's rule for packets).
+
+## 459. Step 2, the engine half: our pitch choice and aim beside MLB's (Dec 23, 2026; a cloud session on `claude/r24-02b-engine`)
+
+*Measure, ships nothing. Parts, fork and limits copied before any engine number (`tools/lib/audit/r24-02b/fork.md`). Engine: the work branch with the sweeper; seeds 104-109, salted, one season each (about 713,000 pitches a season). MLB: 454's tables, 2024-26. How to re-make everything: `r24-02b/rerun.md`. `js/` unchanged; `test.js` prints `all tests passed` (332); the head's exported season has the same league line as a plain run of the same seed and salt (checked on seed 104, and the trial's on 104-106).*
+
+### The fork: **step 4b goes into R** (aim is off)
+Mean miss over the 80 cells (type x side x count group), weighted by MLB's pitches, 95 % over MLB pitchers (n = 2.13 M MLB, 4.33 M engine):
+
+| | miss | limit |
+|---|---|---|
+| place (arm side / glove side), in | **2.50** [2.44, 2.57] | 1.0 |
+| height, in | **2.84** [2.76, 2.92] | 1.0 |
+| chase-and-waste share, points | **2.44** [2.32, 2.60] | 2.0 |
+
+All three are over (measured). The same verdict weighted by the engine's pitches, on 2024-25 alone (2.53 / 2.66 / 2.65) and on 2026 alone (2.44 / 3.32 / 2.95). One engine season at a time: 2.49-2.52, 2.86-2.89, 2.37-2.57.
+
+### The ten largest gaps, ranked by the share of the league's pitches they touch, with today's levers
+**Aim** (share = the cell's share of MLB pitches; x = inches to the arm side; h = height in the zone, 0 bottom 1 top; engine | MLB; n engine | MLB in `out/gaps.txt`)
+
+| cell | x, in | h | chase+waste % | share % | lever today |
+|---|---|---|---|---|---|
+| FF opp, two strikes | +1.5 \| +1.7 | 0.48 \| 0.84 | 33.9 \| 31.2 | 5.7 | height: `low.FF` (one number, every count); chase: `bury`, `buryOff` |
+| FF same, two strikes | -1.5 \| -2.5 | 0.48 \| 0.80 | 33.9 \| 30.8 | 3.9 | the same |
+| FF opp, even | +1.7 \| +1.2 | 0.50 \| 0.67 | 23.1 \| 23.5 | 6.8 | height: `low.FF` |
+| SL same, two strikes | -1.2 \| **-8.7** | 0.19 \| 0.05 | 44.7 \| 46.6 | 2.6 | place: **none**; height: `low.SL` |
+| ST same, two strikes | -1.3 \| **-10.9** | 0.19 \| 0.11 | 44.3 \| 50.6 | 1.9 | place: **none** |
+| CH opp, two strikes | +1.0 \| **+6.5** | 0.11 \| 0.03 | 44.5 \| 49.5 | 2.7 | place: **none**; chase: `zoneType.CH`, `bury` |
+| FF opp, ahead | +0.4 \| +0.5 | 0.49 \| 0.79 | 31.6 \| 28.6 | 2.3 | `low.FF` |
+| SI same, even | -1.3 \| **+2.3** | 0.27 \| 0.43 | 23.0 \| 23.4 | 4.0 | place: **none**; height: `low.SI` |
+| FF same, even | -1.7 \| -2.0 | 0.51 \| 0.63 | 22.9 \| 22.6 | 4.3 | `low.FF` |
+| SI opp, two strikes | +0.9 \| -0.4 | 0.22 \| 0.57 | 33.8 \| 25.7 | 1.5 | `low.SI`, `bury` |
+
+By type (engine less MLB, weighted): four-seamers and sinkers aimed **3.4 to 4.8 in too low**; cutters, sliders and sweepers to same-side batters **4.8 to 6.6 in too far to the arm side**; change-ups and splitters to opposite-side batters 3 to 4 in too far to the glove side (measured). The engine's place is the same for every type: it is set by the batter's side only (`away` in `manager.js`), so there is no type term to set. **Levers searched:** `CPU.pitch` `low`, `zone`, `zoneType`, `inset`, `groove`, `chase`, `bury`, `buryOff`, `buryCommand`, `commandAim`, `commandOff`, `inside*`, `aimZone`, `aimSide`, `nibble`; `TYPE`; `GEN`. **No lever moves place by type** (measured by reading the code); height and chase have one number a type or a count, none by type x side x count.
+
+**Choice** (ratio = use in the count over the pitcher's own season use; engine | MLB; conditions in points of use with side and count held)
+
+| gap | engine \| MLB | touches % | lever today |
+|---|---|---|---|
+| fastballs, 2nd time through | +0.1 \| -6.2 pts | 1.41 | none |
+| SI same, 0-0 | 0.99 \| 1.60 | 1.26 | none |
+| CH same, 0-0 | 1.01 \| 0.20 | 1.03 | none |
+| fastballs, runner in scoring position | -0.0 \| -4.1 pts | 1.02 | none |
+| fastballs, 3rd time through | +0.1 \| -7.2 pts | 0.93 | none |
+| FF, same type again | +0.7 \| +3.2 pts | 0.60 | none |
+| CH opp, 0-1 | 1.01 \| 1.91 | 0.58 | none |
+| FF opp, 0-0 | 0.99 \| 1.13 | 0.56 | none |
+| SI same, 1-0 | 0.98 \| 1.69 | 0.55 | none |
+| SL opp, 0-0 | 1.02 \| 0.73 | 0.53 | none |
+
+**The engine's choice has no batter side at all:** use to same and opposite side is within 0.6 points for every type (CH 9.8 | 10.2; MLB 4.4 | 15.5; SI 15.6 | 15.9, MLB 21.8 | 11.6). Over all 192 type x side x count cells, **26.6 % of pitches would have to move** to match MLB's table (measured). **Levers searched:** `CPU.pitch` `use` (league level only), `moveUse`, `behind` (fastballs, three counts), `putAway` (two strikes, one pitch a pitcher); `TYPE.side` (the size of the platoon edge, not the choice); `GEN` (arsenals). None reads the batter's side, the bases, the time through the order or the last pitch.
+
+**Arsenals** (ownership at 3 %, engine | MLB 2024-26; touches = the gap x the type's use among owners x the role's share)
+
+| | engine \| MLB % | touches % | lever today |
+|---|---|---|---|
+| relievers with a four-seamer | 69 \| 88 | 3.9 | `GEN.primary`, `GEN.rest.RP` |
+| starters with a four-seamer | 79 \| 95 | 3.7 | `GEN.primary`, `GEN.rest.SP` |
+| relievers with a sinker | 42 \| 65 | 3.6 | `GEN.primary`, `GEN.rest.RP` |
+| relievers with a cutter | 14 \| 34 | 2.4 | `GEN.rest.RP` |
+| relievers with a changeup | 29 \| 49 | 1.8 | `GEN.second.RP`, `rest.RP`, `lefty` |
+| starters with a sinker | 59 \| 71 | 1.7 | `GEN.primary`, `rest.SP` |
+| starters with a splitter | 10 \| 17 | 1.4 | `GEN.second.SP`, `rest.SP` |
+| relievers with a splitter | 8 \| 14 | 1.0 | `GEN.second.RP`, `rest.RP` |
+| starters with a curve | 62 \| 72 | 0.8 | `GEN.second.SP`, `rest.SP` |
+| starters with a changeup | 72 \| 76 | 0.5 | `GEN.second.SP`, `rest.SP`, `lefty` |
+
+Sizes: starters **4.40** [4.35, 4.45] \| 4.91 [4.82, 5.00]; relievers **2.91** [2.87, 2.94] \| 3.83 [3.75, 3.92] (n = 1,393 and 2,179 engine, 717 and 986 MLB). Lever `GEN.size`. Sliders and sweepers own at MLB's shares. **Pairs** rarely held together in MLB and drawn freely here (changeup with splitter 0.95 against 0.16; cutter with slider 0.97 against 0.74): no lever (the draw has no pair weights; only the sweeper's `GEN.sweeper` governs slider with sweeper, which matches). Rank shares: starters match within 1.4 points; relievers' first pitch 53 % against 46 % (follows the smaller arsenals: hypothesis).
+
+### The trial of step 4 (scratch only; `r24-02b/trial.patch`)
+MLB's 2024-26 side x count ratio for all eight types replaces `behind` and `putAway` (no cell under 500 pitches, so no fallback was needed); `use` refitted until each type's league use was the head's within 0.15 points (3 rounds). The second build adds fastballs x **0.816** with a runner on second or third, which measures -4.35 points (MLB -4.1 here, 454's signed-off -4.4). Six seasons each on the head's seeds and salts; "paired" = per-seed difference, 95 % half-width (t, 5 df).
+
+| | head | trial | trial + scoring position | MLB 2024-26 |
+|---|---|---|---|---|
+| platoon edge, hitters (wOBA) | .010 | .012 (+.002 ± .003) | .011 (+.001 ± .001) | **.020** [.017, .024] |
+| — left-handed / right-handed | .009 / .010 | .012 / .011 | .012 / .010 | .031 / .013 |
+| platoon edge, pitchers | .010 | .011 (+.001 ± .004) | .011 (+.002 ± .002) | **.018** [.015, .022] |
+| runs a team-game | 4.50 | 4.41 (-0.09 ± 0.06) | 4.40 (-0.10 ± 0.04) | |
+| K % | 22.27 | 22.59 (+0.32 ± 0.18) | 22.65 (+0.37 ± 0.24) | |
+| BB % | 8.62 | 8.39 (-0.23 ± 0.19) | 8.36 (-0.26 ± 0.11) | |
+| HR a team-game | 1.12 | 1.13 (+0.00 ± 0.02) | 1.13 (+0.00 ± 0.02) | |
+| whiff / swing: all | 24.8 | 24.8 | 24.9 | 25.2 |
+| — sweeper | 31.7 | **32.8** (+1.1 ± 0.4) | 32.6 | 31.4 |
+| — changeup | 31.3 | 30.6 (-0.6 ± 0.3) | 30.8 | 31.0 |
+| — FF / SI / FC / SL / CU / FS | 22.0 / 13.4 / 22.7 / 32.7 / 32.3 / 33.7 | 21.7 / 13.1 / 22.8 / 32.9 / 32.3 / 33.4 | 21.7 / 13.1 / 22.8 / 32.8 / 32.5 / 33.3 | 21.8 / 13.6 / 22.8 / 33.4 / 31.6 / 34.4 |
+| season's time, s (seeds 104-106) | 61 / 65 / 59 | 60 / 64 / 59 | 63 / 63 / 57 | |
+
+- **The platoon edge hardly moves** (measured): the choice by side is MLB's in the trial (changeup 5.2 same | 14.9 opposite, MLB 4.4 | 15.5) and the edge grows by 0.001 to 0.002, where 0.008 to 0.010 is missing, and that is inside the noise. **Choosing pitches by side will not give MLB's platoon edge** on its own. Left-handed hitters are the far miss (.012 against .031). That the engine's platoon numbers (`PLATOON`, `TYPE.side`) are too small for it is a hypothesis; step 4 should not be asked to close it.
+- **Runs fall about 0.09**, with fewer walks and more strikeouts (measured). That MLB's table gives more fastballs when behind than `behind` x 1.8 did, so fewer walks, is a hypothesis.
+- **The sweeper's whiffs rise 1.1 points** (measured; 444 foresaw it: step 4 refits `TYPE.ST.reach`).
+- **The table applied as weights leaves 6.9 % of pitches to move** (from 26.6; measured). Its largest misses are SI and FF same side on 0-0. That this comes from re-summing over smaller arsenals is a hypothesis: step 4 should fit the weights to the realized table, after step 3.
+- Time through the order and "same type again" stay unbuilt in the trial (engine -0.2 to +0.7 points, MLB -7 and +1 to +6).
+
+### Also seen (measured; not asked)
+- **Fewer opposite-side matchups:** 48.7 % of the engine's pitches against MLB's 56.3 %. This also shrinks the platoon's effect on the league; why (bats' shares, lineups, pinch-hitting) isn't looked at.
+- **Speeds run slow:** FS 83.9 against 86.5 mph; FF, SI, FC, CU 0.9 to 1.3 slow (ST's 0.8 was known, 445).
+- **The head's "same type again" is +0.4 to +0.8**, not zero: that the per-pitcher put-away rule makes it is a hypothesis.
+
+### Claude's defaults and readings (details in `fork.md`)
+1. Three lists of ten (aim, choice, arsenals), since "the ten largest for arsenals, choice and aim" can be read either way; the conditions are ranked with the choice cells.
+2. The aim cells are weighted by MLB's pitches (the engine's weights give the same verdict).
+3. Step 2's shape models (part 2 of 454) weren't run on the engine: the packet's list doesn't name them.
+4. The trial removes `behind` and `putAway` entirely, since MLB's table has every count.
+5. Season's time is from three seeds, one process at a time, not six.
+6. MLB's platoon wOBA uses the plate appearance's event with one set of weights for both sides (intentional walks left out).
+
+### Not verified
+- The sorting and gaps rest on today's arsenals; step 3 changes them, so read the choice numbers for direction and size, not as step 4's final.
+- The engine's zone is one fixed zone (3.38 to 1.72 ft); MLB's is each batter's. MLB's 2026 zone is recorded lower (454): both splits reach the same verdict.
+- MLB's whiffs and use-by-side are point values (2.1 M pitches), without intervals.
+- `gametest.js` and `boot-check.js` weren't run: `js/` didn't change.

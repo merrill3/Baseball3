@@ -1,4 +1,5 @@
 Six seasons a side (seeds 104-109, salted). "less head" = mean of the per-seed paired differences +- its 95 % half-width (t, 5 df).
+n: MLB 2141219 pitches (2024-26); engine about 713192 pitches a season, six seasons a side.
 PLATOON edge, wOBA: opposite hand less same hand (hitters: switch hitters left out; positive = the batter gains; pitchers: wOBA allowed)
   hitters all (n MLB PA 484800, engine PA/season 167048) head 0.010 (sd 0.001); mix 0.012, less head +0.002 +- 0.003; mix+risp 0.011, less head +0.001 +- 0.001  | MLB 0.020 [0.017, 0.024]
   hitters L (n MLB PA 203642, engine PA/season 56536) head 0.009 (sd 0.006); mix 0.012, less head +0.003 +- 0.011; mix+risp 0.012, less head +0.003 +- 0.004  | MLB 0.031 [0.025, 0.038]

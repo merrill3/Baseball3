@@ -1,0 +1,4 @@
+Aim fork, MLB 2024-26 (n = 2125806 pitches, 1220 pitchers) against the engine's six seasons (n = 4334720), cells weighted by MLB pitches; 95 % over MLB pitchers; limits 1.0 in, 1.0 in, 2.0 points
+  place, in: 2.50 [2.44, 2.57]
+  height, in: 2.84 [2.76, 2.92]
+  chase-and-waste, points: 2.44 [2.32, 2.60]
