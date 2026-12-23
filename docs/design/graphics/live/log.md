@@ -154,4 +154,10 @@ A slimmer slugger (chest and belly as before look 3) still overlaps by 4.4 in, s
 **Measured skin to skin, outer half of the back upper arm, -.2 to +.8 s, before and after:** plain 2.7 to 1.0, slugger 5.1 to 1.5 (for about 20 ms at +.02), sparkplug 3.5 to .9, kicker 2.2 to .9. Elbow and forearm at most .2. Largest jerk of a cloth point .35 to .52 in, about the same as with no press. No script errors at either size, 1.0 ms a figure on the cloud computer.
 **Still wrong:** slugger still .5 in past the 1 in aimed for, for that moment; the sleeve doesn't flatten; a faint straight crease high on the slugger's side; the step behind a sharply bent knee. Not tried on a phone.
 **Back wrist, looked at up close:** the drawn forearm doesn't twist with the hand, so the extra twist makes no ring or pinch. The cut end of the forearm did poke out of the glove for about 20 ms at contact (it did before the new swing too): its last inches now turn with the hand and narrow.
+**The owner said:** "Back arm looks fixed. Wrists glitch for slugger and kicker. Check if that's a serious issue"
+
+## Wrists of the slugger and kicker (Dec 23, 2026)
+**Not serious:** hands, forearms and bat turn smoothly through the one-handed finish (nothing flips between frames, 1/240 s steps). It was a drawing fault: the ball that fills each wrist joint was in the glove's colour and broke through the bent wrist as a ragged black patch that moved with the arm. The two who let go show it most, since their back hand is free and in view.
+**Fixed in `figure.js`:** that ball now has the arm's skin or sleeve colour and is a little smaller. Checked up close from .12 to .5 s, two sides, and at contact. No script errors at either size.
+**Still there:** a faint crease round the slugger's wrist as the hand comes off the bat.
 **The owner said:** (waiting)
