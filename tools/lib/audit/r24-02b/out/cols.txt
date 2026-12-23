@@ -1,0 +1,60 @@
+n pitches: engine 4334720  MLB 2125806
+share of pitches to opposite-hand batters                  engine 0.487   MLB 0.563
+share of pitches by left-handed pitchers                   engine 0.288   MLB 0.281
+pitches per game                                           engine 297.2   MLB 291.7
+share on 0-0                                               engine 0.258   MLB 0.257
+share with a runner in scoring position                    engine 0.252   MLB 0.240
+share with any runner on                                   engine 0.451   MLB 0.428
+share 3rd+ time through                                    engine 0.127   MLB 0.119
+share with a previous pitch in the plate appearance        engine 0.742   MLB 0.742
+share starter outings                                      engine 0.586   MLB 0.579
+plate_x, ft, mean |x|                                      engine 0.563   MLB 0.656
+plate_z, ft, mean                                          engine 2.247   MLB 2.293
+sz_top, ft                                                 engine 3.379   MLB 3.352
+sz_bot, ft                                                 engine 1.721   MLB 1.609
+height in zone h, mean (0 bottom, 1 top)                   engine 0.317   MLB 0.394
+share heart                                                engine 0.272   MLB 0.268
+share shadow                                               engine 0.418   MLB 0.422
+share chase                                                engine 0.238   MLB 0.224
+share waste                                                engine 0.072   MLB 0.087
+FF release_speed, mph                                      engine 93.4   MLB 94.5
+SI release_speed, mph                                      engine 92.8   MLB 93.7
+FC release_speed, mph                                      engine 88.6   MLB 89.7
+SL release_speed, mph                                      engine 85.5   MLB 86.1
+ST release_speed, mph                                      engine 81.7   MLB 82.5
+CU release_speed, mph                                      engine 79.1   MLB 80.4
+CH release_speed, mph                                      engine 85.1   MLB 85.8
+FS release_speed, mph                                      engine 83.9   MLB 86.5
+arm-side x, inches (+ arm side), by hand of pitcher:
+  FF RHP                                                   engine -0.26   MLB 0.05
+  FF LHP                                                   engine 0.52   MLB -0.29
+  SI RHP                                                   engine -0.19   MLB 2.09
+  SI LHP                                                   engine 0.37   MLB 1.84
+  FC RHP                                                   engine -0.20   MLB -3.64
+  FC LHP                                                   engine 0.44   MLB -3.71
+  SL RHP                                                   engine -0.26   MLB -4.74
+  SL LHP                                                   engine 0.59   MLB -3.99
+  ST RHP                                                   engine -0.29   MLB -5.56
+  ST LHP                                                   engine 0.57   MLB -4.21
+  CU RHP                                                   engine -0.24   MLB -1.49
+  CU LHP                                                   engine 0.44   MLB -1.19
+  CH RHP                                                   engine -0.23   MLB 4.01
+  CH LHP                                                   engine 0.49   MLB 5.19
+  FS RHP                                                   engine -0.22   MLB 2.87
+  FS LHP                                                   engine 0.41   MLB 4.24
+hit batters, stand R: mean plate_x engine -1.98 ft (n=7227)
+hit batters, stand R: mean plate_x MLB -1.93 ft (n=3546)
+hit batters, stand L: mean plate_x engine +1.96 ft (n=4250)
+hit batters, stand L: mean plate_x MLB +1.99 ft (n=2520)
+called strikes of takes, heart    : engine  99.3  MLB  99.5
+called strikes of takes, shadowIn : engine  79.5  MLB  81.6
+called strikes of takes, shadowOut: engine  18.4  MLB  15.6
+called strikes of takes, chase    : engine   0.5  MLB   0.3
+called strikes of takes, waste    : engine   0.0  MLB   0.0
+league numbers, export rows against the season report (each seed):
+  104: games 2430/2430, R 21514/21514, PA 185140/185140, K 40778/40778, BB 15467/15467, pitches 713192/713192, checks {'bases': 0, 'outs': 0, 'order': 0}; runs a team-game 4.4267 against line 4.4267, K% 22.025 against 22.025
+  105: games 2432/2432, R 22279/22279, PA 186716/186716, K 42219/42219, BB 16361/16361, pitches 730107/730107, checks {'bases': 0, 'outs': 0, 'order': 0}; runs a team-game 4.5804 against line 4.5804, K% 22.611 against 22.611
+  106: games 2430/2430, R 21756/21756, PA 185414/185414, K 41695/41695, BB 15693/15693, pitches 720688/720688, checks {'bases': 0, 'outs': 0, 'order': 0}; runs a team-game 4.4765 against line 4.4765, K% 22.488 against 22.488
+  107: games 2432/2432, R 21581/21581, PA 185697/185697, K 40990/40990, BB 16250/16250, pitches 720352/720352, checks {'bases': 0, 'outs': 0, 'order': 0}; runs a team-game 4.4369 against line 4.4369, K% 22.074 against 22.074
+  108: games 2430/2430, R 22226/22226, PA 185838/185838, K 41000/41000, BB 15755/15755, pitches 719415/719415, checks {'bases': 0, 'outs': 0, 'order': 0}; runs a team-game 4.5733 against line 4.5733, K% 22.062 against 22.062
+  109: games 2433/2433, R 21979/21979, PA 186721/186721, K 41786/41786, BB 16655/16655, pitches 730966/730966, checks {'bases': 0, 'outs': 0, 'order': 0}; runs a team-game 4.5169 against line 4.5169, K% 22.379 against 22.379

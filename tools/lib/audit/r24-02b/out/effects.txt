@@ -1,0 +1,57 @@
+Six seasons a side (seeds 104-109, salted). "less head" = mean of the per-seed paired differences +- its 95 % half-width (t, 5 df).
+n: MLB 2141219 pitches (2024-26); engine about 713192 pitches a season, six seasons a side.
+PLATOON edge, wOBA: opposite hand less same hand (hitters: switch hitters left out; positive = the batter gains; pitchers: wOBA allowed)
+  hitters all (n MLB PA 484800, engine PA/season 167048) head 0.010 (sd 0.001); mix 0.012, less head +0.002 +- 0.003; mix+risp 0.011, less head +0.001 +- 0.001  | MLB 0.020 [0.017, 0.024]
+  hitters L (n MLB PA 203642, engine PA/season 56536) head 0.009 (sd 0.006); mix 0.012, less head +0.003 +- 0.011; mix+risp 0.012, less head +0.003 +- 0.004  | MLB 0.031 [0.025, 0.038]
+  hitters R (n MLB PA 281158, engine PA/season 110512) head 0.010 (sd 0.003); mix 0.011, less head +0.001 +- 0.007; mix+risp 0.010, less head -0.000 +- 0.003  | MLB 0.013 [0.008, 0.017]
+    hitters L wOBA same              head 0.308 (sd 0.004); mix 0.304, less head -0.004 +- 0.008; mix+risp 0.305, less head -0.003 +- 0.004  | MLB 0.294
+    hitters L wOBA opposite          head 0.317 (sd 0.003); mix 0.316, less head -0.001 +- 0.004; mix+risp 0.317, less head +0.000 +- 0.003  | MLB 0.325
+    hitters R wOBA same              head 0.309 (sd 0.002); mix 0.306, less head -0.002 +- 0.001; mix+risp 0.306, less head -0.003 +- 0.001  | MLB 0.304
+    hitters R wOBA opposite          head 0.319 (sd 0.003); mix 0.318, less head -0.001 +- 0.007; mix+risp 0.316, less head -0.003 +- 0.003  | MLB 0.317
+  pitchers all (n MLB PA 545613, engine PA/season 185823) head 0.010 (sd 0.002); mix 0.011, less head +0.001 +- 0.004; mix+risp 0.011, less head +0.002 +- 0.002  | MLB 0.018 [0.015, 0.022]
+  pitchers L (n MLB PA 152717, engine PA/season 53713) head 0.012 (sd 0.003); mix 0.013, less head +0.001 +- 0.004; mix+risp 0.011, less head -0.001 +- 0.003  | MLB 0.020 [0.014, 0.027]
+  pitchers R (n MLB PA 392896, engine PA/season 132109) head 0.009 (sd 0.003); mix 0.010, less head +0.001 +- 0.004; mix+risp 0.011, less head +0.003 +- 0.004  | MLB 0.017 [0.013, 0.021]
+    pitchers L wOBA same             head 0.308 (sd 0.004); mix 0.304, less head -0.004 +- 0.008; mix+risp 0.305, less head -0.003 +- 0.004  | MLB 0.294
+    pitchers L wOBA opposite         head 0.320 (sd 0.004); mix 0.317, less head -0.002 +- 0.006; mix+risp 0.316, less head -0.004 +- 0.004  | MLB 0.315
+    pitchers R wOBA same             head 0.309 (sd 0.002); mix 0.306, less head -0.002 +- 0.001; mix+risp 0.306, less head -0.003 +- 0.001  | MLB 0.304
+    pitchers R wOBA opposite         head 0.317 (sd 0.002); mix 0.317, less head -0.001 +- 0.004; mix+risp 0.317, less head -0.000 +- 0.003  | MLB 0.321
+LEAGUE line (runs = a team-game; HR = a team-game)
+  runs                               head 4.502 (sd 0.066); mix 4.414, less head -0.087 +- 0.060; mix+risp 4.403, less head -0.099 +- 0.042
+  K %                                head 22.273 (sd 0.252); mix 22.594, less head +0.320 +- 0.178; mix+risp 22.645, less head +0.372 +- 0.239
+  BB %                               head 8.621 (sd 0.220); mix 8.391, less head -0.230 +- 0.186; mix+risp 8.361, less head -0.260 +- 0.106
+  HR                                 head 1.123 (sd 0.030); mix 1.127, less head +0.004 +- 0.020; mix+risp 1.126, less head +0.003 +- 0.021
+  AVG                                head 0.247 (sd 0.001); mix 0.246, less head -0.001 +- 0.002; mix+risp 0.245, less head -0.002 +- 0.002
+  OBP                                head 0.318 (sd 0.001); mix 0.315, less head -0.003 +- 0.002; mix+risp 0.315, less head -0.003 +- 0.001
+  SLG                                head 0.398 (sd 0.003); mix 0.397, less head -0.001 +- 0.003; mix+risp 0.397, less head -0.001 +- 0.002
+  BABIP                              head 0.295 (sd 0.002); mix 0.295, less head -0.001 +- 0.002; mix+risp 0.294, less head -0.001 +- 0.002
+  pitches a team-game                head 148.581 (sd 1.341); mix 148.196, less head -0.385 +- 0.727; mix+risp 148.263, less head -0.318 +- 0.596
+  HBP %                              head 1.029 (sd 0.025); mix 1.045, less head +0.016 +- 0.036; mix+risp 1.037, less head +0.008 +- 0.043
+  pitches a PA                       head 3.886 (sd 0.024); mix 3.887, less head +0.002 +- 0.013; mix+risp 3.889, less head +0.003 +- 0.005
+WHIFF per swing, %
+  FF                                 head 21.96 (sd 0.32); mix 21.72, less head -0.24 +- 0.29; mix+risp 21.72, less head -0.24 +- 0.20  | MLB 21.76
+  SI                                 head 13.40 (sd 0.21); mix 13.13, less head -0.27 +- 0.23; mix+risp 13.14, less head -0.26 +- 0.27  | MLB 13.59
+  FC                                 head 22.72 (sd 0.37); mix 22.77, less head +0.05 +- 0.53; mix+risp 22.77, less head +0.05 +- 0.32  | MLB 22.82
+  SL                                 head 32.71 (sd 0.09); mix 32.89, less head +0.19 +- 0.44; mix+risp 32.82, less head +0.11 +- 0.13  | MLB 33.39
+  ST                                 head 31.68 (sd 0.44); mix 32.78, less head +1.10 +- 0.37; mix+risp 32.64, less head +0.97 +- 0.51  | MLB 31.36
+  CU                                 head 32.32 (sd 0.83); mix 32.25, less head -0.07 +- 0.59; mix+risp 32.45, less head +0.13 +- 0.56  | MLB 31.60
+  CH                                 head 31.27 (sd 0.42); mix 30.64, less head -0.63 +- 0.26; mix+risp 30.78, less head -0.48 +- 0.29  | MLB 31.01
+  FS                                 head 33.69 (sd 1.06); mix 33.40, less head -0.29 +- 0.88; mix+risp 33.25, less head -0.43 +- 0.35  | MLB 34.42
+  all                                head 24.78 (sd 0.19); mix 24.82, less head +0.04 +- 0.15; mix+risp 24.88, less head +0.10 +- 0.14  | MLB 25.21
+USE by side, % (same | opposite hand); MLB 2024-26
+  FF same                            head 32.2 (sd 1.1); mix 30.7, less head -1.5 +- 0.4; mix+risp 30.5, less head -1.7 +- 0.4  | MLB 28.0
+  FF opp                             head 32.0 (sd 0.7); mix 33.8, less head +1.8 +- 0.3; mix+risp 33.6, less head +1.6 +- 0.2  | MLB 34.4
+  SI same                            head 15.6 (sd 1.0); mix 18.8, less head +3.2 +- 0.4; mix+risp 18.8, less head +3.2 +- 0.3  | MLB 21.8
+  SI opp                             head 15.9 (sd 0.8); mix 12.4, less head -3.5 +- 0.3; mix+risp 12.3, less head -3.6 +- 0.4  | MLB 11.6
+  FC same                            head 9.0 (sd 0.5); mix 8.5, less head -0.5 +- 0.3; mix+risp 8.5, less head -0.5 +- 0.2  | MLB 7.3
+  FC opp                             head 8.7 (sd 0.8); mix 9.2, less head +0.5 +- 0.4; mix+risp 9.1, less head +0.4 +- 0.2  | MLB 8.4
+  SL same                            head 14.5 (sd 0.6); mix 17.4, less head +2.9 +- 0.2; mix+risp 17.8, less head +3.3 +- 0.2  | MLB 18.6
+  SL opp                             head 14.7 (sd 0.7); mix 11.4, less head -3.4 +- 0.3; mix+risp 11.6, less head -3.1 +- 0.3  | MLB 10.6
+  ST same                            head 8.1 (sd 0.4); mix 10.6, less head +2.5 +- 0.3; mix+risp 10.4, less head +2.2 +- 0.4  | MLB 11.3
+  ST opp                             head 7.7 (sd 0.4); mix 5.5, less head -2.3 +- 0.1; mix+risp 5.4, less head -2.3 +- 0.1  | MLB 5.2
+  CU same                            head 7.5 (sd 0.4); mix 6.2, less head -1.4 +- 0.2; mix+risp 6.2, less head -1.3 +- 0.2  | MLB 6.4
+  CU opp                             head 7.4 (sd 0.4); mix 8.9, less head +1.5 +- 0.2; mix+risp 8.9, less head +1.5 +- 0.2  | MLB 10.4
+  CH same                            head 9.8 (sd 0.3); mix 5.2, less head -4.5 +- 0.2; mix+risp 5.2, less head -4.6 +- 0.2  | MLB 4.4
+  CH opp                             head 10.2 (sd 0.1); mix 14.9, less head +4.7 +- 0.5; mix+risp 15.0, less head +4.8 +- 0.4  | MLB 15.5
+  FS same                            head 3.3 (sd 0.3); mix 2.5, less head -0.8 +- 0.2; mix+risp 2.7, less head -0.7 +- 0.2  | MLB 2.3
+  FS opp                             head 3.4 (sd 0.3); mix 4.0, less head +0.6 +- 0.2; mix+risp 4.1, less head +0.8 +- 0.2  | MLB 4.0
+SEASON TIME, one whole season, one process at a time (plain runs, seeds 104-106; out/timing.log): head 61 / 65 / 59 s, mix 60 / 64 / 59 s, mix+risp 63 / 63 / 57 s. No measurable change (n=3 a side).

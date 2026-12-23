@@ -11,10 +11,11 @@
 | 1 | The sweeper | Does it fly, miss bats and split by side like MLB's? | ship | R2.4b, 3.7 | **done, shipped on try 1** (445, 456) |
 | 1b | One shared judge | Can one tool test any step's rule before the step is sent? (tools only) | tooling | the routine's T1 | sent (`01b-shared-judge.md`) |
 | | **B. What gets thrown** | | | | |
-| 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | MLB's half done (454); the engine's half sent (`02b-mix-engine.md`) |
+| 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | **done** (454, 459, 460) |
 | 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | 0 of 2 |
 | 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | 0 of 2 |
-| 4b | Aim | Do pitches end up where MLB's do, by type, side and count? | ship, only if 2b's fork says it is off | 351, 361 | waits on 2b |
+| 4b | Aim | Do pitches end up where MLB's do, by type, side and count? | ship; **in** (459: place 2.5 in and height 2.8 in off, limit 1) | 351, 361 | 0 of 2 |
+| 4c | The platoon edge | Is facing the opposite hand worth to a hitter what it is in MLB? (ours is about half) | measure first, then ship | new, 460 | 0 of 2 |
 | | **C. How a pitch plays** | | | | |
 | 5 | Hanging pitches, measured | How much of "flat means over the middle" is only the ball dropping less? What does each type's row read once pitches are chosen right? | measure | R2.4h, 3.10 | to write |
 | 6 | Hanging pitches | Does a flat pitch end up where MLB's does, and cost what MLB's does, for all eight types? | ship | R2.4h | 0 of 2 |
@@ -73,6 +74,12 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | MLB's 2026 zone is recorded lower at the top (3.21 ft against 3.43): every height or zone row fitted across it | 454 | 5, R2.5m |
 | Arsenals still grow each year (starters 4.31 in 2021, 5.14 in 2026): the target is 2024-26's mean, 4.91 and 3.83 | 454 | 3; the trend itself is backlog 23 |
 | **Movement from spin first, seams on top** (the owner's question, Dec 23): tried in a scratch copy beside the saved build before step 7 is sent; whichever lands on MLB's movement and leaves whiffs and runs in place is the one built. Same means and spreads by type, spin's inches from 412's per-type slopes, the seam draw, and the repeating leftover (0.95 to 1.84 in) kept | 457a | 7 |
+| No lever aims a type to its own side: `manager.js` picks the side from the batter alone; four-seamers and sinkers are aimed 3.4 to 4.8 in low | 459 | 4b (a table by type, side and count group is built) |
+| Choosing by side adds only .001 to .002 to the platoon edge; .019 in MLB against .010 | 459, 460 | 4c, not 4 |
+| Fewer opposite-hand matchups (48.7 % of pitches; MLB 53 to 59 %, rising) | 459, 460 | 12 (who bats left, who switches, who sits) |
+| Splitters 2.6 mph slow; four-seamers, sinkers, cutters and curves about 1 | 459 | 3 (watched), 7 |
+| MLB's side x count table takes 0.09 off runs | 459 | 4 (its level guard), R2.5b |
+| Curves' popups 17.6 % of balls in play against 6 to 7 (one season, seed 104) | 458 | 7c |
 | Batters' familiarity when pitchers own more pitches; Mastery over more pitches; the Arsenal number | 443 | 3 |
 | The sweeper is about 1 mph slow (81.6 against 82.5) | 445 | 3 |
 | Relievers' roles go by the Overall, which likes a sweeper (+1.8) | 445 | 3 (watched), R2.5c |
