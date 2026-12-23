@@ -116,17 +116,15 @@
     dopa: {"velocity":[[1,-0.0636], [10,-0.0467], [20,-0.0279], [30,-0.0171], [40,-0.0089], [50,0], [60,0.0104], [70,0.0269], [81.25,0.0379], [98.8,0.0536]], "command":[[1,-0.0513], [10,-0.0386], [20,-0.0245], [30,-0.0144], [40,-0.0072], [50,0], [60,0.0147], [70,0.0252], [81.25,0.036], [98.8,0.0546]], "mastery":[[1,-0.0415], [10,-0.0382], [20,-0.0345], [30,-0.0235], [40,-0.0116], [50,0], [60,0.0199], [70,0.0436], [80.75,0.0641], [91.4,0.0867]]}
   };
 
-  // The Arsenal: each pitch weighted by how often he throws it, as the CPU picks pitches (B3.tune.CPU.pitch: its type's
-  // usual share, more for a better grade, fastballs two balls behind, the put-away pitch with two strikes), with two-strike
+  // The Arsenal: each pitch weighted by how often it is thrown, as the CPU picks pitches (B3.ratings.usualMix, over
+  // the league's sides and counts: R2.4 step 4), with two-strike
   // pitches counting twoStrike times as much (a grade's whiffs there are strikeouts; the replays can't tell 1 from 3, so it
-  // is a light lean toward the put-away pitch). kinds: the share of pitches thrown in a normal count, two balls ahead of the
-  // strikes and with two strikes (tools/overall.js --part=arsenal, average teams). For the overall (not the Arsenal number,
+  // is a light lean toward the put-away pitch). For the overall (not the Arsenal number,
   // which is grades only), his grades' runs are scaled by `scale` and each pitch adds its type's value (`types`, runs a
   // team-game for a whole staff throwing only that type, against the generated arsenals' mean): both fitted on replays of
   // generated arsenals (tools/overall.js --part=arsenal), since the pitch type stays the main driver (DESIGN.md section 10).
   const ARSENAL = {
     twoStrike: 1.5,
-    kinds: [0.637, 0.072, 0.291],
     // Session 29's fit (60 generated arsenals, 121 replayed conditions): whole arsenals r 0.991, rms 0.105 runs (grades alone
     // r 0.79: the types alone spread 0.34 runs, the grades 0.72); was scale 0.937, types FF -1.136, SI -0.141, FC 0.028,
     // SL 0.967, CU 1.445, CH 0.71, FS 1.155. Session 30's, after the pitching balance (the same 60 arsenals): r 0.981, rms
@@ -184,7 +182,6 @@
   const HIT = B3.ratings.HIT; // R2.2s (plan check item 3): the one hitting list
   const PIT = B3.ratings.PIT; // R2.2s: the one pitching list
   const FLD = ['range', 'hands', 'arm'];
-  const FAST = { FF: true, SI: true, FC: true };
 
   function fail(msg) { throw new Error('B3.overall: ' + msg); }
   function W() { if (!B3.overall.WORTH) fail('the WORTH table is missing (node tools/overall.js --part=worth)'); return B3.overall.WORTH; }
@@ -210,31 +207,14 @@
   function isPitcher(p) { return Array.isArray(p.pitches) && p.pitches.length > 0; }
 
   // ---- The Arsenal ----
-  // Each pitch's weight: his chance to throw it in each kind of count, the kinds by their share of pitches and weight.
+  // Each pitch's weight: the chance it is thrown over the league's sides and counts (B3.ratings.usualMix), two strikes counting twoStrike times.
   // { type: weight }, adding to 1.
   function weights(p, twoStrike, e) {
     if (!isPitcher(p)) return {};
     e = e || B3.ratings.effective(p);
-    const P = B3.tune.CPU.pitch, A = ARSENAL;
-    const ts = twoStrike === undefined ? A.twoStrike : twoStrike;
-    const mult = {}, own = {};
-    for (const t of p.pitches) own[t] = B3.ratings.likingOf(p, t);
-    for (const t of p.pitches) mult[t] = B3.ratings.masteryQ(t, e.mastery[t]); // Mastery's inches (R2.1c; was its grade)
-    const share = (kind) => {
-      const x = p.pitches.map((t) => {
-        let v = (P.use[t] || 1) * (p.role && p.role !== 'SP' ? P.relief[t] || 1 : 1) * B3.ratings.usePull(t, mult[t], own[t]);
-        if (kind === 1 && FAST[t]) v *= P.behind;
-        if (kind === 2 && t === e.putAway) v *= P.putAway;
-        return v;
-      });
-      const s = x.reduce((a, b) => a + b, 0);
-      return x.map((v) => v / s);
-    };
-    const kw = [A.kinds[0], A.kinds[1], A.kinds[2] * ts];
-    const tot = kw[0] + kw[1] + kw[2];
-    const sh = [share(0), share(1), share(2)];
-    const w = {};
-    p.pitches.forEach((t, i) => { w[t] = (kw[0] * sh[0][i] + kw[1] * sh[1][i] + kw[2] * sh[2][i]) / tot; });
+    const pulls = p.pitches.map((t) => B3.ratings.usePull(t, B3.ratings.masteryQ(t, e.mastery[t]), B3.ratings.likingOf(p, t))); // Mastery's inches (R2.1c)
+    const mix = B3.ratings.usualMix(p.pitches, !!p.role && p.role !== 'SP', pulls, e.putAway, twoStrike === undefined ? ARSENAL.twoStrike : twoStrike), w = {};
+    p.pitches.forEach((t, i) => { w[t] = mix[i]; });
     return w;
   }
 
