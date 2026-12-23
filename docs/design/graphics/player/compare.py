@@ -29,6 +29,7 @@ if out.endswith('.png'):
 p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{2*W}x{2*H1+H3}','-r','30','-i','-','-c:v','libx264','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
 S1=[draw(t).tobytes() for t in np.arange(-1.05,.6,1/30)]
 for _ in range(2): [p.stdin.write(x) for x in S1+[S1[-1]]*12]
-for t in np.arange(-.8,.35,1/180): p.stdin.write(draw(t).tobytes())
+for t in np.arange(-.8,.35,1/180):
+    f=draw(t).tobytes(); [p.stdin.write(f) for _ in range(45 if abs(t+.15)<1/361 else 1)]      # stop for a moment as the front foot lands
 for _ in range(20): p.stdin.write(draw(.35).tobytes())
 p.stdin.close(); p.wait()
