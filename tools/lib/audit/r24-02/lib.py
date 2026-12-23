@@ -2,7 +2,7 @@
 import json, os, numpy as np, pandas as pd
 T = ['FF','SI','FC','SL','ST','CU','CH','FS']
 YEARS = [2021, 2022, 2023, 2024, 2025, 2026]
-SETS = {'2021-23': [2021, 2022, 2023], '2024-26': [2024, 2025, 2026], '2021-26': YEARS, **{str(y): [y] for y in YEARS}}
+SETS = {'2021-22': [2021, 2022], '2023-26': [2023, 2024, 2025, 2026], '2021-23': [2021, 2022, 2023], '2024-26': [2024, 2025, 2026], '2021-26': YEARS, **{str(y): [y] for y in YEARS}}
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
 DRAWS = 400
 
@@ -61,7 +61,9 @@ def steady(samples, unit=None):
         out['class'] = 'steady'; return out
     steps = [samples[str(y + 1)][0] - samples[str(y)][0] for y in YEARS[:-1]]
     s = steps[1]; se_s = np.nanstd(samples['2023'][1:] - samples['2022'][1:], ddof=1)
-    at = np.isfinite(s) and abs(s) == np.nanmax(np.abs(steps)) and abs(s) > 2 * se_s and abs(s) >= 2 / 3 * abs(diff)
+    rule = samples['2023-26'][0] - samples['2021-22'][0]
+    at = (np.isfinite(s) and abs(s) == np.nanmax(np.abs(steps)) and abs(s) > 2 * se_s and abs(s) >= 2 / 3 * abs(diff)
+          and np.sign(s) == np.sign(rule) and abs(s) >= 2 / 3 * abs(rule))
     out['class'] = 'step at 2023' if at else 'moving'
     return out
 
