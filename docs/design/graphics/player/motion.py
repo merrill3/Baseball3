@@ -27,10 +27,13 @@ def body(pc,py,ty,lx,ly,roll,obl=0):           # pelvis place and turn, chest tu
 def legs(J,F,B,kF,kB):                         # F, B: (ball of foot, yaw, pitch)
     J['footF'],J['footB']=F,B; J['ankF'],J['ankB']=foot(*F),foot(*B); J['miss']=[]
     for s,k in(('F',kF),('B',kB)): J['knee'+s],e=ik(J['hip'+s],J['ank'+s],THIGH,SHIN,k); J['miss'].append(max(0,e))
+def anatomy(J,s,b=None):                       # what the forearm and wrist must do to hold the bat (right-handed batter): twist of the forearm from neutral (thumb up the bat, toward the bent elbow's inside),
+    e,w,h=J['elb'+s],J['wr'+s],J['hand'+s]; b=J['bat'][1] if b is None else b; f=unit(w-e); sh=J['sh'+s]-e; n=sh-f*(sh@f); th=b-f*(b@f); g=1 if s=='F' else -1     # tilt toward (+, ulnar) or away from the barrel, and palm bend; degrees
+    pal=unit(np.cross(unit(h-w),b)); return g*math.degrees(math.atan2(np.cross(n,th)@f,n@th)),math.degrees(math.asin(np.clip(f@b,-1,1))),g*math.degrees(math.asin(np.clip(f@pal,-1,1)))
 def armik(J,s,hand,pole,grip=None):
     a=J['sh'+s]; e0=unit(a-hand); k=0 if grip is None else .45*math.tanh((e0@grip)/.45); w=hand+(e0 if grip is None else unit(e0-grip*(e0@grip))*math.sqrt(1-k*k)+grip*k)*PALM;     # the wrist can cock up to about 27 degrees along the bat
     d=w-a; L=np.linalg.norm(d)
-    x=(L-(UARM+FARM-.7))/.5; g=min(3.2,.5*(math.log1p(math.exp(x)) if x<30 else x)); a=a+d/L*g; J['sh'+s]=a       # the shoulder blade reaches a little
+    x=(L-(UARM+FARM-.6))/.4; g=min(3.2,.4*(math.log1p(math.exp(x)) if x<30 else x)); a=a+d/L*g; J['sh'+s]=a       # the shoulder blade reaches a little
     J['elb'+s],e=ik(a,w,UARM,FARM,pole); J['wr'+s]=w; J['hand'+s]=hand; J['miss'].append(max(0,e))
 
 # ---------------------------------------------------------------- the swing
@@ -82,7 +85,13 @@ def swing(t,**st):
         b=clear(J,h,b)
     J['bat']=(h-b*5.0,b); u,l,f=J['up'],J['sl'],J['sf']
     go=q['onehand']*step(t,.13,.27); mix=lambda k:S[k](t)*(1-go1)+S[k+'1'](t)*go1
-    armik(J,'F',h-b*1.75,unit(turn(mix('elbF'),-22*cc)),b); g=h+b*1.75; g=g*(1-go)+(J['shB']+f*12-u*11-l*3)*go; armik(J,'B',g,unit(unit(turn(S['elbB'](t),-22*cc))*(1-go)+unit(-.7*u-.7*l-.2*f)*go),b if go<.5 else None); J['letgo']=go
+    ee=step(t,-.12,-.03)                       # the elbows' directions belong to the plain player's arms: carry them over to this player's
+    if ee:
+        J0=body(S['pelvis'](t),S['py'](t),S['ty'](t)-(1-q['onehand'])*TWO(t),*S['lean'](t),S['roll'](t),S['obl'](t)); h0=S['hand'](t); a0,e0=S['bat'](t)*D; b0=np.array([math.cos(a0)*math.cos(e0),math.sin(a0)*math.cos(e0),math.sin(e0)])
+    def pole(k,s,sg,p):
+        if not ee: return p
+        d0,d1=unit(h0+b0*1.75*sg-J0['sh'+s]),unit(h+b*1.75*sg-J['sh'+s]); v=np.cross(d0,d1); c=d0@d1; x=p-d0*(p@d0); return unit(p*(1-ee)+(x*c+np.cross(v,x)+v*(v@x)/(1+c))*ee)
+    armik(J,'F',h-b*1.75,pole('elbF','F',-1,unit(turn(mix('elbF'),-22*cc))),b); g=h+b*1.75; g=g*(1-go)+(J['shB']+f*12-u*11-l*3)*go; armik(J,'B',g,unit(pole('elbB','B',1,unit(turn(S['elbB'](t),-22*cc)))*(1-go)+unit(-.7*u-.7*l-.2*f)*go),b if go<.5 else None); J['letgo']=go
     hr=HEAD(t); dn=np.interp(t,[-.35,-.06,.03,.25],[4,34,34,-8]); look=face(90-hr)*math.cos(dn*D)-Z*math.sin(dn*D)
     neck=unit(u*.75+Z*.45+f*.12); J['head']=J['sc']+neck*NECK; J['look']=unit(look); J['neck']=neck; return J
 
