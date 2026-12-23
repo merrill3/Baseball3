@@ -80,4 +80,84 @@
 **Data:** motion for one player 52 KB (about 24 KB zipped); 1,000 players about 50 MB if stored; worked out in the page from dials instead, an estimated 100 KB or less for everybody (not built). Drawing code 59 KB and the head 220 KB, once for everybody.
 **Checked:** from disk at 390x844 and 1280x800, both the page here and the one file: no errors, nothing loaded from outside, every button, step, drag, nothing off the screen. Not checked: any real phone; the page opened at its link.
 **The owner said:** "Thx! Your work here is done." and, to the architect, "Oh 60 pictures a second BTW".
-**For the architect:** the owner's photos show longer strides and more lean than our motion; the skeleton's shoulders sit about 2 in lower than the body survey's; the owner has sent pitcher and hitter photos in this chat (not in the repository), useful for the pitch card.
+
+# Card 3, the body: the log
+## Look 1 (Dec 23, 2026), shape only, plain grey: `body1.jpg` (six poses, old above new), `body1-hips.jpg` (the hips close up), `body1-four.jpg` (all four players standing)
+**The owner asked for:** "The render still looks kinda inhuman, especially at the hips. Push back when needed"
+**Files:** `body.py` makes `body-data.js` out of MakeHuman's sculpted body (CC0, the same folder as the head; its close-fitting clothes layer, so no bare-skin detail); `body.js` lets the motion's joints carry it. The page still shows the old body; the new one is behind `LIVE.S.body='new'` (`'old'` is the old one in the same grey).
+**How it moves (Claude's defaults):** each point follows up to five of 28 bones, blended as turns, which keeps hips and knees thick. The pelvis tips about the line between the hips. Nine steps up the back share bend and twist. Part of a tilt of the shoulders is the shoulders' own (45%, at most 14 degrees). Where the motion's chest and pelvis do not fit one smooth back, the rest is shared along it as a sideways shift: up to 4 in for the worst player and moment.
+**Pelvis tip:** swing: the study's pelvTilt, now written into `motion-data.js` by `export.py` (the joints there did not change). Minus is forward: it goes with the trunk leaning forward in the stance, and plus with the trunk leaning back after contact. Pitch: not measured, our estimate: .6 of the trunk's lean, less .2 of a degree for each degree the higher thigh lifts past 35.
+**Widths** (the owner, through the architect: "arent some of the prototypes too wide, around shoulder and hips?"). Inches at each player's own size, standing with the arms down; real is the card's middle value, clothes off; ours is set to it plus .3 for the thin cloth. "Before" is the card's, taken in the stance. `node body-widths.js`:
+| Player | Hips before | Hips new | Hips real | Shoulders before | Shoulders new | Shoulders real |
+|---|---|---|---|---|---|---|
+| Plain | 16.7 | 14.1 | 13.8 | 21 | 20.7 | 20.4 |
+| Slugger | 18.6 | 15.2 | 14.9 | 24.3 | 22.2 | 21.9 |
+| Sparkplug | 15.6 | 13.6 | 13.3 | 19.4 | 20.1 | 19.8 |
+| Kicker | 16.7 | 13.8 | 13.5 | 21 | 20.1 | 19.8 |
+The thighs are kept .3 in narrower than the hips. Each player's build is a few dials in `view.js` (BUILD).
+**Measured:** hips, knees, ankles, shoulders, elbows and wrists sit within .03 in of the motion, all four players, both motions, every 10 ms. `node body-joints.js`. Shaping a whole figure in the same grey, side by side on the cloud computer (not a phone): old 4.0 ms, new .6 ms; the uniform will add to that. `body-data.js` 100 KB, 46 KB zipped, once for everybody; 2,288 points.
+**Checked by eye:** hips, seat, waist and lower back from four sides, the leg kick too; nothing tears.
+**Still wrong:** the crease under the seat is faint on a straight leg; at contact the back arm melts into the ribs (the arms there are the old motion); the front of the hip folds softly; at contact the seat stands out a little on the slugger.
+**The owner said:** "Yes, add the uniform. Although pitchers neck angle looks a bit unnatural, and the pitching motions look rigid" (the pitcher's neck and delivery are in the motion data: card 5)
+
+## Look 2 (Dec 23, 2026), the full uniform: `body2.jpg` (six poses, old above new), `body2-hips.jpg` (close up), `body2-four.jpg` (all four players)
+**How the clothes are made (Claude's defaults):** `body.py` cuts pants, shirt, belt, collar, sleeves and high socks out of the body itself along straight lines, softens them and holds them .3 to .8 in off the skin, so they follow every joint and every build. Only the right half is stored. The belt goes with the pelvis. Piping, buttons and folds are laid on the unmoved cloth, so the piping runs unbroken from belt to shoe. Old and new body share the fold drawing: folds now fade out at their edges (hard lines before). Long sleeves and high socks work.
+**Switch:** `LIVE.S.body='new'` now wears the uniform; the page still opens with the old body. `'old'` is the old body in grey.
+**Measured:** joints within .03 in, all four players, both motions (`node body-joints.js`). No script errors at 390x844 and 1280x800. Shaping a whole figure on the cloud computer, side by side: old 6.0 ms, new 1.1 ms (not a phone). `body-data.js` 142 KB, 58 KB zipped, once for everybody; 3,873 points. The widths table in look 1 is of the body without this uniform; `body-widths.js` now measures the clothes too, so do not read it against that table.
+**Checked by eye:** seat, crease, front of the hip, waist and lower back from four sides, four players.
+**Still wrong:** the collar stands away from the back of the neck at contact; the back of a strongly bent knee has a small step; at contact the back arm still melts into the ribs; the pants are on the trim side.
+**The owner said, through the architect:** "Yup, combine them and start the parks" (asked whether to put the new swing on the new body; not a detailed verdict on the uniform)
+
+### Neck and shoulders, look 1 again: `body2-neck.jpg` (head to chest, front and back, look 1 above now, plain grey; the new one has the shirt's shape on)
+**The owner said, through the architect:** "Also, the neck shoulder part for the athletes are wayy too buff"
+**Cause:** MakeHuman's strong and big bodies pile muscle on top of the shoulders: it stood 2.7 to 3.6 in above the joint at the tip and up to 5.7 in nearer the neck, which buried the neck.
+**Fix (Claude's defaults):** `body.py` gives every build the same gentle slope from neck to shoulder tip (`slope`), so no dial can pile it up again; each neck is set to the measured girth (`neck` in BUILD); the collar runs nearly straight across the back; skin no longer pokes through the sleeves.
+**Measured,** standing in the shirt, inches at each player's own size, real is the architect's middle value. `node body-widths.js`:
+| Player | Head top to shoulder tip, look 1 | Now | Real | Neck around now | Real |
+|---|---|---|---|---|---|
+| Plain | 10.2 | 11.7 | 13.0 | 15.6 | 15.6 |
+| Slugger | 9.3 | 12.0 | 12.9 | 16.8 | 16.6 |
+| Sparkplug | 10.2 | 11.3 | 12.4 | 15.6 | 15.4 |
+| Kicker | 10.6 | 11.8 | 13.1 | 15.4 | 15.2 |
+
+The tip is now 1.2 to 1.4 in above its joint (.7 on the sparkplug), cloth counted. What is left, .9 to 1.3 in, is the head sitting low on the shoulders in the motion; not touched here.
+**Checked again:** joints within .03 in, no script errors at both sizes, 145 KB and 60 KB zipped, .9 ms a figure against 4.2 for the old body.
+**The owner said:** "Neck looks right"
+
+## Look 3 (Dec 23, 2026), the live page moving: the new body, uniform and swing
+**Given:** the same private page, updated: https://claude.ai/artifact/F6XDdfc4br2eCFnMoSnExJ, made by `python pack.py OUT.html` (724 KB, 365 KB zipped; it was 567 and 300). The page now opens with the new body.
+**Motion:** `motion-data.js` from f309034 (shoulder and elbow fixed, calmer load, batter's head lower and forward). Joints not touched.
+**Changed (Claude's defaults):** the neck now curves up out of the chest and runs on inside the skull (it was a straight tube whose end showed behind the collar in the new stance); the collar follows it, so it no longer stands off at contact as much; belt loops narrower; slugger's chest and belly about an inch deeper, hips, shoulders and neck as before; no arm skin through the sleeves; a throwing arm's twist is counted past half a turn and shared along the upper arm.
+**Neck at the new head place:** stance, load and contact from four sides on plain and slugger: chin and throat stay clear of the collar.
+**Measured:** joints within .03 in. The shirt at the pitcher's armpit used to jump 6 to 9 in for a moment at release; now 1.5 at most, when the arm snaps straight (`node body-jerks.js`). No script errors and no sideways scroll at 390x844 and 1280x800, every button. Shaping a figure 1.0 ms against 5.2 for the old body, side by side on the cloud computer. **Not measured on a phone.**
+**Still wrong:** a small step behind a sharply bent knee; the back arm still sinks a little into the ribs at contact; pants on the trim side. The pitcher's stiff motion and far-turned head are card 5's.
+**The owner said, through the architect:** "For batters, back arm glitches into body a bit, otherwise fine"
+
+## Back arm at contact (Dec 23, 2026), first try: the swing's elbow path has to give first
+**Measured skin to skin** (sleeve and shirt taken off, every 10 ms from -.2 to +.3 s), the outer half of the back upper arm into the trunk. Nearer the armpit they touch anyway, so that part isn't counted. Before, then with the flesh pressed in by at most 1 in:
+
+| | deepest near contact | after pressing | elbow itself, before and after | later |
+|---|---|---|---|---|
+| plain | 2.7 in at +.01 | 1.7 | 0, 0 | 2.1 at +.3 |
+| slugger | 5.1 at +.01 | 4.1 | 1.8, 1.0 | 1.4 at +.12 |
+| sparkplug | 3.5 at +.02 | 2.6 | .3, 0 | 2.6 at +.3 |
+| kicker | 2.2 at +.01 | 1.3 | 0, 0 | 0 |
+
+It comes and goes fast (slugger 0.8 in at -.04, 4.6 at +.02, 2.6 at +.04) but nothing flickered between frames before the press: the largest jerk of any cloth point was .3 to .5 in.
+A slimmer slugger (chest and belly as before look 3) still overlaps by 4.4 in, so the added bulk is not the cause.
+**Built, in `body.js` (`press`):** the shirt and side give way under the arm, up to 2.2 in (about 1.2 of cloth and air, 1 of flesh). By eye it looks much better, but it raises the largest jerk to .9 to 1.5 in, so it needs smoothing once the motion is fixed. **Not on the owner's page.** The sleeve does not flatten yet.
+`node body-arm.js` prints the depth cloth to cloth. The step behind the bent knee is not touched.
+
+## Back arm at contact, fixed (Dec 23, 2026), with the swing from 77987be
+**Given:** `body-arm.jpg` (before and after, 10 ms past contact) and the same private page (726 KB, 367 KB zipped).
+**What moved:** the swing session swung the back elbow out and slid the back shoulder forward. On the body, the press is now gentle: at most 1.6 in with cloth, only low on the side, away from the armpit.
+**Measured skin to skin, outer half of the back upper arm, -.2 to +.8 s, before and after:** plain 2.7 to 1.0, slugger 5.1 to 1.5 (for about 20 ms at +.02), sparkplug 3.5 to .9, kicker 2.2 to .9. Elbow and forearm at most .2. Largest jerk of a cloth point .35 to .52 in, about the same as with no press. No script errors at either size, 1.0 ms a figure on the cloud computer.
+**Still wrong:** slugger still .5 in past the 1 in aimed for, for that moment; the sleeve doesn't flatten; a faint straight crease high on the slugger's side; the step behind a sharply bent knee. Not tried on a phone.
+**Back wrist, looked at up close:** the drawn forearm doesn't twist with the hand, so the extra twist makes no ring or pinch. The cut end of the forearm did poke out of the glove for about 20 ms at contact (it did before the new swing too): its last inches now turn with the hand and narrow.
+**The owner said:** "Back arm looks fixed. Wrists glitch for slugger and kicker. Check if that's a serious issue"
+
+## Wrists of the slugger and kicker (Dec 23, 2026)
+**Not serious:** hands, forearms and bat turn smoothly through the one-handed finish (nothing flips between frames, 1/240 s steps). It was a drawing fault: the ball that fills each wrist joint was in the glove's colour and broke through the bent wrist as a ragged black patch that moved with the arm. The two who let go show it most, since their back hand is free and in view.
+**Fixed in `figure.js`:** that ball now has the arm's skin or sleeve colour and is a little smaller. Checked up close from .12 to .5 s, two sides, and at contact. No script errors at either size.
+**Still there:** a faint crease round the slugger's wrist as the hand comes off the bat.
+**The owner said:** (waiting)
