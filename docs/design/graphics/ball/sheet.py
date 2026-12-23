@@ -13,7 +13,7 @@ def pin(im,point):
         if a is None:                                            # it leaves behind the edge: start where the ball's outline ends
             q=pr(sg*R*1.24); L=math.hypot(q[0]-W,q[1]-W); e=2*W*F*R/math.sqrt(CAM**2-R*R)
             if L<e*1.02: continue                                # hidden behind the ball
-             a=(W+(q[0]-W)/L*e,W+(q[1]-W)/L*e)
+            a=(W+(q[0]-W)/L*e,W+(q[1]-W)/L*e)
         b=pr(sg*R*1.24); d.line([a,b],fill=G,width=W//50); c=W//60; d.ellipse((b[0]-c,b[1]-c,b[0]+c,b[1]+c),fill=G)
         if near: c=W//45; d.ellipse((a[0]-c,a[1]-c,a[0]+c,a[1]+c),fill=G)
     return Image.alpha_composite(im.convert('RGBA'),ov.resize((W,W),Image.LANCZOS)).convert('RGB')
