@@ -112,3 +112,58 @@ The finish settles: toe down, body up. The bat stays off the croucher's spine (b
 `balance.py` prints the hips' place between the feet.
 **Still wrong, all together:** one contact point for every pitch; no fingers or face to speak of; shoes and chest letters are plain; the back wrist sits at about 75 degrees in some stances; the neck turns to 89 degrees at landing (a real one stops near 80 to 90). The pitcher: back foot slides 1.5 in, the leg lift hangs, the chest peaks 52 ms after the hips, everything before the front foot lands is by eye, and it needs reference photos first; `audit.py` does not cover the pitch yet. Most style dials fade out before contact, so players share one swing and one delivery underneath (the architect measured 1.7 in between players at contact, 0.0 before the pitcher's front foot lands).
 **For new base motions:** `finish.py` is the pattern to copy: soft limits on every joint, weak pulls toward the reference, and smoothness, solved for a whole stretch of time at once.
+
+## Card 5, look 0: how pitchers move (paused Dec 23, 2026, on the architect's word, to save usage)
+**Where it stands:** the clips are measured and the plan is below. **No motion is changed yet**, nothing has been shown, and there is no verdict from the owner. The owner attached all six clips in this session, which is the one to go on.
+
+**How the clips were measured:** a body finder (MediaPipe Pose, heavy) on Sale, Yamamoto and Verlander, 15 frames a second of the recording; the side view only, the planted foot held still, sized so that nose to ankle is 64 in. Good to about 2 to 3 in and 5 to 10 degrees; within about 50 ms of release and in the finish single values jump, because left and right get swapped. Glasnow, Rogers and Gore were run through the finder too, but their numbers are not worked out. The frames and joint tracks stay out of the repository.
+
+**The slow-down:** front foot landing and release picked by eye, to about 0.1 s of the recording; divided by 0.145 s (the time from front foot contact to release given in a review article, seen only in a search result's quote, which does not say who was measured).
+| | lands, s in the clip | release | slowed |
+|---|---|---|---|
+| Sale | 11.15 | 12.72 | 10.8 times |
+| Yamamoto | 11.50 | 12.78 | 8.8 times |
+| Verlander | 11.55 | 13.40 | 12.8 times |
+
+So every time below rests on that 0.145 s and on those three being ordinary in it.
+
+**What the three share, lowest to highest, beside ours** (inches from the back ankle, forward or up; ms from release; `?` means the finder was not to be trusted there):
+| | -800 | -600 | -500 | -400 | -300 | -200 | -145 | 0 | +100 | +200 | +400 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| hips forward | 0 to 6 | 6 to 8 | 9 to 10 | 10 to 15 | 17 to 21 | 24 to 28 | 29 to 35 | 34 to 42 | 43 to 49 | 48 to 55 | 54 to 62 |
+| ours | 1 | 8 | 15 | 21 | 27 | 34 | 37 | 43 | 47 | 49 | 50 |
+| hips up | 34 to 35 | 34 to 37 | 32 to 35 | 26 to 31 | 24 to 26 | 19 to 23 | 18 to 22 | 23 to 27 ? | 25 to 31 | 24 to 32 | 30 to 34 |
+| ours | 32 | 30 | 28 | 25 | 23 | 21 | 20 | 23 | 25 | 27 | 27 |
+| front ankle forward | -2 to 3 | -8 to 7 | -7 to 7 | 3 to 18 | 24 to 41 | 44 to 57 | 51 to 62 | planted | | | |
+| ours | 8 | 21 | 30 | 40 | 51 | 58 | 59 | | | | |
+| front ankle up | 8 to 23 | 7 to 34 | 4 to 24 | 0 to 8 | 1 to 3 | -2 to 3 | down | | | | |
+| ours | 26 | 13 | 7 | 2 | -2 | -5 | -6 | | | | |
+| back ankle forward | 0 | 0 | 0 | 0 | 0 | 0 | 0 to 4 | 11 to 22 | 16 to 22 | 20 to 47 | 51 to 88 |
+| ours | 0 | 0 | 0 | -1 | -1 | 2 | 6 | 20 | 28 | 39 | 49 |
+| back ankle up | 0 | 0 | 0 | 0 | 0 | 0 | -1 to 2 | 8 to 9 ? | 14 to 20 | 9 to 35 | 6 to 22 |
+| ours | 0 | 0 | 0 | 1 | 2 | 3 | 3 | 4 | 8 | 14 | 8 |
+| body leans to the plate, degrees | -5 to -1 | -7 to 3 | -10 to -1 | -16 to -5 | -23 to -11 | -17 to -7 | -13 to -1 | 25 to 36 ? | 31 to 49 | 23 to 44 | 15 to 48 |
+| ours | -5 | -5 | -6 | -6 | -6 | -3 | -1 | 34 | 52 | 56 | 55 |
+| nose above the shoulders' middle | 7 | 6 to 7 | 6 to 8 | 6 to 9 | 5 to 8 | 2 to 7 | 3 to 7 | 3 ? | 0 to 4 | 2 to 3 | 2 to 5 |
+| ours | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | 7 | 7 | 7 |
+
+**What that says is wrong with ours:**
+- **The leg:** theirs is at the top about 600 to 720 ms before release, about half a second before landing, and is already climbing or falling either side. Ours tops out at -1,050 and hangs, 0.9 s before landing.
+- **The stride:** their front foot stays back under the body until about -450, then swings late and fast, low over the ground from -300. Ours reaches out steadily from -900 and is 10 to 30 in ahead of theirs at -500 to -300.
+- **The hips:** theirs start later, speed up into the landing and keep going after release (54 to 62 in at +400). Ours lead by about 5 in too early, then stop at 50.
+- **The body:** theirs tips back 11 to 23 degrees at -300 as the hips go, and comes up again to about 15 by +500. Ours hardly tips back (6) and stays bent (52).
+- **The back leg:** theirs drags, flies up 20 to 35 in, then passes the front foot and lands about 72 to 85 in out. Ours lifts 14 and stops at 51.
+- **The neck:** their head comes down and forward as the arm comes through; ours stays propped 7 to 8 in above the shoulders. That is a second neck fault, beside the 120-degree turn.
+- **The hands:** for two of the three they rise with the knee (from 16 in below the shoulders to about 5) and part near -550. Ours part at about -740.
+
+**Sources found for the check:** hips turn fastest at 28 to 35% of the time from landing to release and the chest at 47 to 53% (Fortenbaugh, Fleisig and Andrews 2009, from a search result's quote, page not opened): about -100 and -72 ms, so near 28 ms apart, not the 13 of the young pitchers. Neck turn on young players, measured off the mound: about 75 to 78 degrees to one side (search result's quote). Neck bending back, professional pitchers: 69 +-11 (same). No study of the neck during a pitch was found. Published pelvis turn at landing in 157 professionals: 53 +-7 or 72 +-7 for the open and closed groups, stride 81 or 77% of height, front knee 49 or 47 degrees (PMC9720809, read in part); its zero is not ours, so don't mix them.
+
+**The shoulder line at release** (16 drawn, key 6): the key looks like the wrong one, not the drawing. Our body leans 22 degrees to the glove side there (Fleisig 23 +-10); with the chest facing the plate, shoulders square to the spine tilt about as much. Squaring them should also bring the throwing arm from 101 back to its 95. Not tried yet.
+
+**Next, in order (Claude's plan, nothing here is the owner's):**
+1. Move the shared skeleton (bone lengths, `tr`, `ik`, `foot`, `body`, `legs`, `step`) to `skeleton.py`; the pitch goes to `pitching.py`; `motion.py` imports it back, so `motion.pitch(t, ...)`, `PI`, `ground`, `MOVES` and `live/export.py` keep working, and `python motion.py check` prints the same swing.
+2. `audit_pitch.py`: the pitch as drawn against the studies, the table above and the joint limits (neck, knees, elbow, twist, sliding feet, jolts, moments when everything stops).
+3. New keys from the middle of the table. Start from a sideways set, feet about 13 in apart, since Sale and Verlander both start side-on in their clips and none of the three shows a plain rocker step square to the plate. Leg up from -1,050, top -660, landing -145, back foot down at about +500.
+4. The neck: head turn from the chest held to about 75 degrees with the eyes doing the rest; chin down and forward through release.
+5. The elbow: spread the straightening over more time after release (30 degrees at 0, about 22 at +15 ms) and keep the lay-back under 180.
+6. A moving stick figure, old beside new, true speed and slowed; look hard; then the owner.
