@@ -46,7 +46,7 @@ def socks(J,L,h):
 def arms(J,L,h):
     V=Vol([J['shF'],J['shB'],J['elbF'],J['elbB'],J['wrF'],J['wrB'],J['head']],5,h); b=L['build']; n=J['neck']; V.bone(J['sc']+J['up']*.2-J['sf']*.3,J['head']-n*2.2-J['look']*.6,[2.75+.4*b,2.5+.35*b,2.45+.3*b],1.,J['sf'],(0,0,60))
     for s,sg in(('F',1),('B',-1)):
-        a,e,w=J['sh'+s],J['elb'+s],J['wr'+s]; f=J['sf']; V.bone(a+(e-a)*.42,e,[1.8,2.1+.3*b,2.0+.3*b,1.8+.2*b,1.7+.1*b],.8,f,(sg*30,0,20)); V.bone(e,w,[1.7+.1*b,2.05+.25*b,1.85+.2*b,1.4+.1*b,1.2],.7,f,(sg*30,0,32),flat=1.06)
+        a,e,w=J['sh'+s],J['elb'+s],J['wr'+s]; f=J['sf']; V.bone(a+(e-a)*.60,e,[1.8,1.95+.3*b,1.95+.3*b,1.8+.2*b,1.7+.1*b],.8,f,(sg*30,0,20)); V.bone(e,w,[1.7+.1*b,2.05+.25*b,1.85+.2*b,1.4+.1*b,1.2],.7,f,(sg*30,0,32),flat=1.06)
     return V.mesh()
 def shoes(J,L,h,gz=lambda y:0.):
     o=[]
