@@ -1,0 +1,45 @@
+Part 6: what holds still (2021-23 against 2024-26; fork.md 11). steady = within 2 standard errors (or under 0.5 points of use / 0.5 in).
+With this many numbers, about 1 in 20 that did not change will still be called moving by chance.
+
+group                                    numbers  steady  moving  2023  thin
+part 1: sizes                                 36      15      21     0     0
+part 1: ownership                             96      54      38     4     0
+part 1: pairs (lift)                         112      91      18     3     0
+part 2: coefficients                         126     107      19     0     0
+part 3: rank shares                           52      34      18     0     0
+part 4: cell ratios                          192      88      94    10     0
+part 4: side effect                            8       3       5     0     0
+part 4: count factors                         96      42      48     6     0
+part 4: conditions                            35      18      15     2     0
+part 5: aim (recorded and fixed zone)       1280    1016     242    22     0
+checks: fastball drop                          7       4       3     0     0
+
+The step-at-2023 list, with each season 2021 to 2026. A step is measured; that the 2023 rules caused it is a hypothesis.
+  part 1: ownership | RP|all|FC|3: 23.56, 21.08, 30.77, 30.98, 35.65, 33.74
+  part 1: ownership | RP|R|FC|3: 24.81, 20.24, 31.85, 29.79, 37.61, 37.39
+  part 1: ownership | RP|all|FC|5: 22.41, 20.18, 28.11, 29.75, 31.42, 31.91
+  part 1: ownership | RP|R|FC|5: 23.66, 19.03, 29.44, 28.94, 33.33, 35.14
+  part 1: pairs (lift) | SP|FC+FS|3: 3.73, 5.49, 4.94, 6.20, 8.68, 7.73
+  part 1: pairs (lift) | RP|SL+CU|3: 19.25, 18.07, 16.57, 15.34, 19.64, 18.84
+  part 1: pairs (lift) | RP|SL+CU|5: 15.23, 14.46, 14.79, 12.58, 17.22, 15.81
+  part 4: cell ratios | FF|opp|0-0: 0.07, 0.09, 0.12, 0.12, 0.13, 0.12
+  part 4: cell ratios | SI|same|2-2: -0.04, -0.04, 0.01, 0.04, 0.03, 0.00
+  part 4: cell ratios | SI|opp|1-0: -0.02, -0.06, -0.14, -0.12, -0.18, -0.10
+  part 4: cell ratios | FC|opp|3-0: -0.49, -0.75, -0.48, -0.31, -0.30, -0.20
+  part 4: cell ratios | SL|opp|0-0: -0.46, -0.42, -0.33, -0.33, -0.33, -0.29
+  part 4: cell ratios | SL|opp|1-0: -0.48, -0.51, -0.35, -0.37, -0.33, -0.32
+  part 4: cell ratios | SL|opp|2-1: -0.31, -0.34, -0.20, -0.19, -0.17, -0.14
+  part 4: cell ratios | SL|opp|3-0: -2.25, -2.23, -1.75, -1.77, -1.53, -1.74
+  part 4: cell ratios | SL|opp|3-1: -0.73, -0.72, -0.47, -0.51, -0.36, -0.43
+  part 4: cell ratios | ST|same|3-2: 0.17, 0.12, -0.06, -0.09, -0.03, -0.10
+  part 4: count factors | FF|2-1: 0.95, 0.94, 0.91, 0.90, 0.91, 0.90
+  part 4: count factors | SL|0-2: 1.54, 1.52, 1.41, 1.41, 1.33, 1.36
+  part 4: count factors | SL|1-2: 1.50, 1.50, 1.38, 1.38, 1.30, 1.33
+  part 4: count factors | ST|3-2: 1.24, 1.37, 1.16, 1.08, 1.13, 1.09
+  part 4: count factors | CU|0-0: 1.94, 1.94, 1.76, 1.78, 1.70, 1.73
+  part 4: count factors | CU|0-1: 1.84, 1.68, 1.52, 1.54, 1.54, 1.51
+  part 4: conditions | risp|FC: 1.33, 1.70, 0.89, 0.74, 0.01, 0.06
+  part 4: conditions | risp|SL: 3.02, 3.06, 2.00, 2.05, 1.59, 1.43
+  part 5: 22 numbers, listed in part6.json
+
+2026's zone: the batter's zone as recorded changes definition in 2026. Using each batter's 2021-25 zone changes the sorting of 58 of the 480 height and zone numbers.
