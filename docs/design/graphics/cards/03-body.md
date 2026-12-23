@@ -18,7 +18,7 @@
 | Pitcher's front knee in the leg lift; back knee after release | 152 to 154; 132 | 125 |
 
 **Do:**
-1. Joint limits from published ranges of motion, each source named (`audit.py`'s are the first session's judgement). Add the shoulders, which it doesn't check.
+1. Joint limits from published ranges of motion, each source named (`audit.py`'s are the first session's judgement; the owner asked about them, Dec 23). If card 2c has set them already, check only what this card adds. Add the shoulders, which it doesn't check.
 2. Make `audit.py` cover the pitch, then bring every joint inside. Move a pose only as far as its joint needs: the delivery itself is remade in card 5.
 3. Elbows, knees, shoulders and wrists that keep their volume when bent; hands that hold a bat and a ball; a neck and head that sit right.
 

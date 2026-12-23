@@ -5,7 +5,7 @@
 import os,sys,itertools,random,collections,time; sys.path.insert(0,os.getcwd()); sys.argv=['x','__none__']
 import numpy as np, math
 src=open('audit.py').read(); i=src.index("    X={k:np.array"); src=src[:i].replace(",.01); W={}",",.03); W={}")+"    W['_reach']=(max(max(J['miss']) for J in Js),0,0); return W\n"
-assert ".02); W={}" in src
+assert ",.03); W={}" in src
 exec(src); WHO.clear()
 R=dict(crouch=(-1.2,6),wide=(-5,4),open=(0,10),hands=(-1,5),bat=(-20,13),wrap=(-4,11),kick=(0,8),onehand=(0,1),back=(2,8.5),gather=(.9,2.3),sep=(.55,1),stride=(-4,1),sink=(0,3),attack=(3.6,16.8),batspeed=(65,78))
 def job(a):
