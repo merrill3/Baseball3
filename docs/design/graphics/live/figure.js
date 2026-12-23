@@ -39,21 +39,24 @@ function sheet(f,nu,nv,wrap,col,out){         // a surface p=f(u,v); out: a poin
 }
 const join=(...m)=>{const o={P:[],N:[],I:[],C:[]};for(const a of m){const k=o.P.length;o.P.push(...a.P);o.N.push(...a.N);o.C.push(...a.C);for(const i of a.I)o.I.push(i+k)}return o};
 const CR=[2.95,3.75,3.45],CC=[0,-.45,1];
-function headMesh(L,C){
-  const W=1+.05*L.build,two=(f)=>[f(1),f(-1)],s=[ball([0,-.45,1],CR,.6),ball([0,.85,-1.5],[2.42*W,2.5,2.7],1.0),ball([0,2.5,-3.72],[.82*W,.72,.68],.7),
-   ...two(q=>bar([q*2.05*W,.05,-2.25],[q*.5,2.5,-3.9],[.52,.5],.7)),...two(q=>ball([q*1.85,1.88,-.7],[.75,.66,.62],1.0)),...two(q=>bar([q*.35,3.12,.86],[q*2.0,2.3,.86],[.30,.34,.26],.42)),
-   bar([0,3.12,.5],[0,3.92,-.92],[.24,.27,.33],.32),ball([0,3.92,-1.0],[.36,.36,.33],.16),...two(q=>ball([q*.4,3.62,-1.12],[.27,.36,.26],.14)),ball([0,2.95,-2.1],[1.05,.42,.72],.4),
-   ...two(q=>bar([q*.98,2.78,-2.12],[q*.12,3.35,-1.93],[.10,.17],.1)),...two(q=>bar([q*.90,2.80,-2.18],[q*.02,3.31,-2.37],[.12,.21],.1))];
-  const hole=[...two(q=>[.36,ball([q*1.2,3.62,.12],[.80,.86,.46],1)[1]]),...two(q=>[.08,ball([q*.19,3.8,-1.36],[.12,.2,.13],1)[1]]),[.08,bar([-.8,3.08,-2.13],[.8,3.08,-2.13],[.03,.07,.03],1)[1]],[.3,ball([0,3.42,-2.86],[.7,.34,.2],1)[1]]];
-  const eyes=[...two(q=>ball([q*1.2,2.62,.12],[.5,.5,.5],.05)),...two(q=>bar([q*.74,2.98,.12],[q*1.18,3.14,.36],[.09,.11],.08)),...two(q=>bar([q*1.18,3.14,.36],[q*1.74,2.72,.16],[.11,.09],.08)),...two(q=>bar([q*.76,2.98,.05],[q*1.2,3.06,-.14],[.07,.08],.08)),...two(q=>bar([q*1.2,3.06,-.14],[q*1.7,2.72,.08],[.08,.07],.08))];
-  const a=all(s),f=p=>{let d=a(p);for(const[k,h]of hole)d=smax(d,-h(p),k);for(const[k,h]of eyes)d=smin(d,h(p),k);return d};
-  const ears=[-1,1].map(q=>{const o=all([ball([q*2.98,-.35,.1],[.22,.62,.78],.3),ball([q*2.95,-.05,-.75],[.2,.36,.42],.3)]),h=ball([q*3.25,-.15,-.05],[.22,.34,.5],1)[1];return star(p=>smax(o(p),-h(p),.12),[q*2.9,-.3,-.2],12,14,[0,0,1],C.skin)}), g=.12+.5*L.hairlen;
+// the head is a sculpted one (face-data.js, made by face.py); a player's face is a few dials over it. Its color slot holds how open, how much lip and eye each point is; the shader has the skin
+const FACE=window.LIVE.face,bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),raw={};
+function faceMesh(L){
+  if(!raw.p){const n=FACE.n,m=FACE.mid,h=(n+m)/2,both=(t,w)=>{const o=new t.constructor(n*w);o.set(t);for(let i=h;i<n;i++)for(let j=0;j<w;j++)o[i*w+j]=(w>1&&j<1?-1:1)*t[(i-h+m)*w+j];return o};raw.p=both(new Int16Array(bytes(FACE.p).buffer),3);raw.i=new Uint16Array(bytes(FACE.i).buffer);for(const k of['open','lip','eye'])raw[k]=both(bytes(FACE[k]),1);raw.d={};for(const k in FACE.dials)raw.d[k]=[FACE.dials[k][0],both(new Int8Array(bytes(FACE.dials[k][1]).buffer),3)]}
+  const n=FACE.n,q=Float32Array.from(raw.p,v=>v*FACE.k),o=q.slice(),F=L.face||{}; for(const k in F){const[m,t]=raw.d[k],w=F[k]*m;for(let i=0;i<q.length;i++)q[i]+=t[i]*w}
+  for(let i=0;i<n;i++){const w=1-.36*ss(-o[i*3+2],4.2,5.6);q[i*3]*=w;q[i*3+1]=(q[i*3+1]+1.2)*w-1.2}   // the cut end tucks into the neck
+  if(L.beard)for(let i=0;i<n;i++){const x=Math.abs(o[i*3]),y=o[i*3+1],z=o[i*3+2];if(raw.eye[i]||z<-5)continue;const w=.17*L.beard*(1-raw.lip[i]/255)*(1-ss(z,-3.6,-2.2+.9*ss(x,.9,2.4)))*ss(y,-.4,1.4);const l=Math.hypot(q[i*3],y-.6,z+1.4)||1;q[i*3]+=q[i*3]/l*w;q[i*3+1]+=(y-.6)/l*w;q[i*3+2]+=(z+1.4)/l*w}
+  const N=new Float32Array(n*3),I=raw.i,at=i=>[q[i*3],q[i*3+1],q[i*3+2]]; for(let i=0;i<I.length;i+=3){const A=at(I[i]),c=cross(sub(at(I[i+1]),A),sub(at(I[i+2]),A));for(let j=0;j<3;j++)for(let k=0;k<3;k++)N[I[i+j]*3+k]+=c[k]}
+  const P=[],M=[],C=[],R=[];for(let i=0;i<n;i++){P.push(at(i));M.push(unit([N[i*3],N[i*3+1],N[i*3+2]]));C.push([raw.open[i]/255,raw.lip[i]/255,raw.eye[i]/255]);R.push([o[i*3],o[i*3+1],o[i*3+2]])} return{P,N:M,I:Array.from(I),C,R};
+}
+function hatMesh(L,C){ const g=.12+.5*L.hairlen;
   const dome=(gr,top,rim,col,lip,sq=1)=>sheet((u,v)=>{const b=2*Math.PI*v,cx=Math.cos(b),sy=Math.sin(b),r=[CR[0]+gr,CR[1]+gr,CR[2]+gr+top],z=rim(cx,sy),A=Math.acos(clamp((z-1)/r[2],-1,1)),q=u<=.9?u/.9:1,a=A*q,k=u<=.9?1:1-(u-.9)*10*lip;return[CC[0]+r[0]*Math.pow(Math.sin(a),sy>0?1-(1-sq)*sy:1)*cx*k,CC[1]+r[1]*Math.pow(Math.sin(a),sy>0?1-(1-sq)*sy:1)*sy*k,CC[2]+r[2]*Math.cos(a)]},14,32,true,col,[0,-.45,0]);
-  const parts=[star(f,[0,.2,-.6],50,46,[0,1,0],C.skin,1.5),...ears,dome(g,0,(x,y)=>1.35-(ss(-y,-.45,.35))*(1.9+1.9*L.hairlen),C.hair,.12)], big=C.helmet;
-  parts.push(big?dome(Math.max(.62,g+.22),.25,(x,y)=>{const back=1.3-1.7*ss(-y,.05,.5),ear=x<0?3.6*(1-ss(Math.abs(y+.02),.3,.62)):0;return Math.min(back,1.3-ear)},C.hat,.1):dome(Math.max(.34,g+.14),.0,(x,y)=>1.2-.35*ss(-y,0,1),C.hat,.09,.62));
-  const R=3.3,w=big?1:1.12,brim=(sg)=>sheet((u,v)=>{const x=(2*v-1)*R*.97,ye=3.0+2.95*w*Math.sqrt(Math.max(0,1-(x/R)**2)),y0=2.55-.09*x*x,y=y0+(Math.max(ye,y0+.05)-y0)*u;return[x,y,1.5-(big?.06:.115)*x*x-(big?.12:.17)*Math.max(0,y-3)+sg*.11*(1-u*u*u)]},6,12,false,C.brim,[0,4,sg>0?-9:12]); parts.push(brim(1),brim(-1));
-  if(big){const guard=o=>sheet((u,v)=>{const k=v*2-1,h=1.15-.35*u;return[-(3.42+o-.62*u*u),.5+2.0*u,-1.0-.55*u+k*(1.2-.35*u)*Math.sqrt(1-.97*Math.pow(u,5))]},8,8,false,C.hat,[0,1,-1.5]);parts.push(guard(.12),guard(-.05))}
-  if(L.beard){const g2=.05+.28*L.beard,a2=all([ball([0,.85,-1.5],[2.42+g2,2.5+g2,2.7+g2],1),ball([0,2.5,-3.72],[.82+g2,.72+g2,.68+g2],.7),bar([-2.2,0,-2.2],[-.5,2.55,-3.95],[.62+g2,.5+g2],.6),bar([2.2,0,-2.2],[.5,2.55,-3.95],[.62+g2,.5+g2],.6)]); parts.push(star(p=>Math.max(a2(p),p[2]+1.35+.3*clamp(p[1],0,3)),[0,.9,-2.9],12,20,[0,1,0],C.hair))}
+  const parts=[],big=C.helmet,gr=big?Math.max(.62,g+.22):Math.max(.36,g+.14),up=big?.25:.12,sq=big?1:.62;
+  if(L.hairlen>.5)parts.push(dome(g,0,(x,y)=>1.35-(ss(-y,-.25,.35))*(1.5+1.5*L.hairlen),C.hair,.12));
+  parts.push(big?dome(gr,up,(x,y)=>{const back=1.3-1.7*ss(-y,.05,.5),ear=x<0?3.6*(1-ss(Math.abs(y+.02),.3,.62)):0;return Math.min(back,1.3-ear)},C.hat,.1):dome(gr,up,(x,y)=>1.2-.55*ss(-y,-.3,1),C.hat,.06,sq));
+  // the brim starts on the hat's own edge, all along it, and bends down at the sides
+  const W=big?1.12:1.02,brim=sg=>sheet((u,v)=>{const b=Math.PI/2+(v-.5)*2*W,cx=Math.cos(b),sy=Math.sin(b),z=1.27,A=Math.sqrt(1-((z-1)/(CR[2]+gr+up))**2),k=Math.pow(A,1-(1-sq)*sy),e=(big?2.5:2.75)*Math.pow(Math.max(0,1-Math.pow(Math.abs(2*v-1),2.6)),.62)*u,x=(CR[0]+gr+.02)*k*cx*(1+.02*e),y=CC[1]+(CR[1]+gr+.02)*k*sy+e;return[x,y,z+.06-(big?.03:.062)*x*x*Math.min(1,.25+e)-(big?.10:.13)*e+sg*.07*(1-u**4)]},7,16,false,C.brim,[0,4,sg>0?-9:12]); parts.push(brim(1),brim(-1));
+  if(big){const guard=o=>sheet((u,v)=>{const k=v*2-1;return[-(3.46+o-.50*u*u),.35+2.15*u,-1.0-.55*u+k*(1.2-.35*u)*Math.sqrt(1-.97*Math.pow(u,5))]},8,8,false,C.hat,[0,1,-1.5]);parts.push(guard(.12),guard(-.05))}
   return join(...parts);
 }
 const cap=(a,b,r,c)=>star(bar(a,b,r,1)[1],mix(a,b,.5),8,10,unit(sub(b,a)),c), chain=(P,R,c)=>P.slice(1).map((p,i)=>cap(P[i],p,[R[i],R[i+1]],c));
@@ -72,7 +75,7 @@ const swell=(B,u,o)=>{for(let j=0;j<M;j++){const a=360*j/M;let s=1;for(const b o
 const side=(B,m)=>m>0?B:B.map(b=>[b[0],b[1],(540-b[2])%360,b[3],b[4]]);
 function Figure(L,C,move){
   L=Object.assign({height:74,build:0,belly:0,legs:0,hairlen:.3,beard:0,highsocks:0,sleeves:0},L);
-  const b=L.build,g=L.legs+.5*b,head=headMesh(L,C),ballM=star(ball([0,0,0],[1.45,1.45,1.45],1)[1],[0,0,0],8,12,[0,0,1],C.ball), stiff=move==='swing'?{bat:batMesh(C.bat,C.grip),h1:fist(C.glove),h2:fist(C.glove)}:{h1:throwHand(C.skin),h2:mitt(C.mitt,C.lace)};
+  const b=L.build,g=L.legs+.5*b,head=hatMesh(L,C),skull=faceMesh(L),ballM=star(ball([0,0,0],[1.45,1.45,1.45],1)[1],[0,0,0],8,12,[0,0,1],C.ball), stiff=move==='swing'?{bat:batMesh(C.bat,C.grip),h1:fist(C.glove),h2:fist(C.glove)}:{h1:throwHand(C.skin),h2:mitt(C.mitt,C.lace)};
   let P=null,N=null,n=0,first=true; const col=[],idx=[],rest=[]; const pts=[],nrm=[];
   const put=(x,y,z)=>{if(first)pts.push(x,y,z);else{P[n*3]=x;P[n*3+1]=y;P[n*3+2]=z}}, putN=(k,x,y,z)=>{if(first){nrm[k*3]=x;nrm[k*3+1]=y;nrm[k*3+2]=z}else{N[k*3]=x;N[k*3+1]=y;N[k*3+2]=z}};
   // a tube through rings {c, x, y, f}: middle, the two half-axes, and how much deeper its front half is
@@ -81,7 +84,7 @@ function Figure(L,C,move){
     const Q=first?pts:P; for(let i=0;i<k;i++){const a=s0+Math.max(0,i-1)*M,d=s0+Math.min(k-1,i+1)*M,c=R[i].c,o=i===0?sub(c,R[1].c):i===k-1?sub(c,R[k-2].c):null; for(let j=0;j<M;j++){const v=s0+i*M+j,p=(a+j)*3,q=(d+j)*3,l=(s0+i*M+(j+M-1)%M)*3,r=(s0+i*M+(j+1)%M)*3; const ux=Q[q]-Q[p],uy=Q[q+1]-Q[p+1],uz=Q[q+2]-Q[p+2],vx=Q[r]-Q[l],vy=Q[r+1]-Q[l+1],vz=Q[r+2]-Q[l+2]; let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx,m=Math.hypot(x,y,z); if(m<1e-3&&o){x=o[0];y=o[1];z=o[2];m=Math.hypot(x,y,z)||1} const e=(Q[v*3]-c[0])*x+(Q[v*3+1]-c[1])*y+(Q[v*3+2]-c[2])*z;m=(m||1)*(e<0?-1:1);putN(v,x/m,y/m,z/m)}}
     if(first)for(let i=0;i<k-1;i++)for(let j=0;j<M;j++){const q=(j+1)%M,a=s0+i*M;idx.push(a+j,a+M+j,a+M+q,a+j,a+M+q,a+q)}
   }
-  function place(m,x,y,z,o,k=1,part=0){ const s0=n,A=m.P,B=m.N; for(let i=0;i<A.length;i++){const p=A[i],q=B[i];put(o[0]+k*(x[0]*p[0]+y[0]*p[1]+z[0]*p[2]),o[1]+k*(x[1]*p[0]+y[1]*p[1]+z[1]*p[2]),o[2]+k*(x[2]*p[0]+y[2]*p[1]+z[2]*p[2]));putN(n,x[0]*q[0]+y[0]*q[1]+z[0]*q[2],x[1]*q[0]+y[1]*q[1]+z[1]*q[2],x[2]*q[0]+y[2]*q[1]+z[2]*q[2]);if(first){col.push(...m.C[i]);rest.push(p[0],p[1],p[2],part)}n++} if(first)for(const i of m.I)idx.push(i+s0) }
+  function place(m,x,y,z,o,k=1,part=0){ const s0=n,A=m.P,B=m.N; for(let i=0;i<A.length;i++){const p=A[i],q=B[i];put(o[0]+k*(x[0]*p[0]+y[0]*p[1]+z[0]*p[2]),o[1]+k*(x[1]*p[0]+y[1]*p[1]+z[1]*p[2]),o[2]+k*(x[2]*p[0]+y[2]*p[1]+z[2]*p[2]));putN(n,x[0]*q[0]+y[0]*q[1]+z[0]*q[2],x[1]*q[0]+y[1]*q[1]+z[1]*q[2],x[2]*q[0]+y[2]*q[1]+z[2]*q[2]);if(first){col.push(...m.C[i]);const r=m.R?m.R[i]:p;rest.push(r[0],r[1],r[2],part)}n++} if(first)for(const i of m.I)idx.push(i+s0) }
   // a limb a-k-e bent round its middle joint. r(u): thickness, u 0..1 to the joint, 1..2 past it; side: an axis it never lines up with; off: pushed toward the back (a calf)
   function limb(a,k,e,r,o){
     const d1=sub(k,a),d2=sub(e,k),L1=len(d1),L2=len(d2),t1=unit(d1),t2=unit(d2),h=Math.min(o.h||2.8,L1*.45,L2*.45),out=sub(t1,t2),kk=add(k,out,(o.push||.3)*h*.5),R=[],end=o.end||2,st=o.start||0; let ref=o.side;
@@ -140,12 +143,15 @@ function Figure(L,C,move){
     {const o=J.pc,u=J.up,H=len(sub(J.sc,J.pc));weld(tops,v0,5.5,(x,y,z)=>ss(((x-o[0])*u[0]+(y-o[1])*u[1]+(z-o[2])*u[2])/H,.5,.64))};
     tube([.185,.19,.196,.258,.266,.27].map((t,i)=>torsoAt(J,t,i%5?(i===1||i===4?.5:.56):.2)),BOX,C.belt,13);
     {const U=[.78,.86,.94,1.0,1.05,1.09,1.12,1.15,1.165].map((t,i)=>torsoAt(J,t,i<8?.12:-.1));tube(U,BOX,C.under)}
-    const nb=add(add(J.sc,up,-1),J.sf,-.3),ne=add(add(J.head,J.neck,-1.6),J.look,-.7); {const nx=flatTo(sl,J.neck),ny=cross(nx,J.neck),NK=[[.55,.4,52,16,.05],[.55,.4,128,16,.05],[.62,.12,90,14,.06],[.3,.3,250,40,.06],[.3,.3,290,40,.06]];tube([0,.15,.3,.45,.6,.75,.9,1].map(t=>{const k=interp(t,[0,.25,.5,1],[3.3,2.75,2.5,2.45])+.4*b;return{s:swell(NK,t,new Float32Array(M)),v:t*9,c:mix(nb,ne,t),x:nx.map(v=>v*k*.98),y:ny.map(v=>v*k)}}),ROUND,C.skin,7)}
+    const nb=add(add(J.sc,up,-1),J.sf,-.3),ne=add(add(J.head,J.neck,-3.9),J.look,-1.15); {const nx=flatTo(sl,J.neck),ny=cross(nx,J.neck),NK=[[.55,.4,52,16,.05],[.55,.4,128,16,.05],[.62,.12,90,14,.06],[.3,.3,250,40,.06],[.3,.3,290,40,.06]];tube([0,.15,.3,.45,.6,.75,.9,1].map(t=>{const k=interp(t,[0,.25,.5,1],[3.2,2.75,2.45,2.05])+.3*b;return{s:swell(NK,t,new Float32Array(M)),v:t*9,c:mix(nb,ne,t),x:nx.map(v=>v*k*.98),y:ny.map(v=>v*k)}}),ROUND,C.skin,7)}
     for(const s of['F','B']){const a=J['sh'+s],e=J['elb'+s],w=J['wr'+s],ro=.35*b,d1=unit(sub(e,a)),d2=unit(sub(w,e)),fold=Math.acos(clamp(dot(d1,d2),-1,1)),ant=flatTo(add(add(d2,d1,-dot(d1,d2)),flatTo(add(J.sf,up,.4),d1),.12),d1),hinge=cross(ant,d1),lat=dot(hinge,sl)*(s==='F'?1:-1)>0?1:-1,flex=ss(fold,.4,2);
       const mus=side([[.55,.17,90,38,.10+.15*flex],[.40,.20,232,34,.15],[.45,.22,305,34,.12],[.80,.06,270,40,-.05],[1.0,.045,270,24,.20],[1.0,.06,90,40,-.06*(1-flex)],[1.17,.17,20,32,.20],[1.26,.19,165,42,.17],[1.32,.2,262,30,.07],[1.6,.25,215,18,.04],[1.95,.05,195,24,.10]],lat);
       tube(limb(add(a,up,-.8),e,w,u=>u<1?even(u,[1.5+ro,1.95+ro,2.0+ro,1.82+.8*ro,1.6+.6*ro,1.6+.6*ro]):even(u-1,[1.6+.6*ro,1.78+.6*ro,1.74+.5*ro,1.5+.3*ro,1.22,1.08,1.1]),{side:hinge,fix:1,h:1.8,push:.95,cap:1,n1:9,n2:12,fat:mus,wide:1,deep:u=>u<1?1:1-.26*ss(u,1.35,1.95)}),ROUND,L.sleeves?C.under:C.skin,L.sleeves?0:7);const wd=unit(sub(w,e));blob(add(w,wd,.3),[1.22,0,0],[0,1.22,0],[0,0,1.22],move==='swing'?C.glove:C.skin,move==='swing'?0:7);}
     // head and hat
-    const y=J.look,z=flatTo(add(J.neck.map(v=>v*.8),Z,.4),y),x=cross(y,z); place(head,x,y,z,J.head,1.02,8);
+    const y=J.look,z=flatTo(add(J.neck.map(v=>v*.8),Z,.4),y),x=cross(y,z); const s0=n;place(skull,x,y,z,J.head,1.02,15);
+    // the head's own bit of neck bends to meet the neck below it
+    {const cb=add(add(J.head,y,-1.2),z,-5.2),d=sub(ne,nb),u=clamp(dot(sub(cb,nb),d)/dot(d,d),0,1),m=sub(add(nb,d,u),cb);if(!first)for(let i=0;i<skull.R.length;i++){const h=skull.R[i];if(h[2]>-2.4||h[1]>1.6)continue;const w=ss(-h[2],2.4,5.3)*(1-ss(h[1],.2,1.6)*(1-ss(-h[2],4.4,5))),j=(s0+i)*3;P[j]+=m[0]*w;P[j+1]+=m[1]*w;P[j+2]+=m[2]*w}}
+    place(head,x,y,z,J.head,1.02,8);
     // what the hands hold
     if(move==='swing'){
       const B=J.bat,k=unit(cross(B,[.2,.3,.9])); place(stiff.bat,k,cross(B,k),B,J.knob,1,11);

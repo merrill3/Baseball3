@@ -55,4 +55,14 @@
 | 6 | Dirt | met: one soft smear or none |
 **Checked:** all four players, both motions, six moments; nothing tears.
 **Cost on this computer (not a phone):** shaping one figure about 6 ms; 14,600 to 16,800 points. Code 52.8 KB (22.6 KB zipped); motion data unchanged.
+**The owner said:** "Tbh everything's ok but the face feels off. Everything else is prolly just angles"
+
+## Look 1, sixth version (Dec 23, 2026), the face only: `look1f.jpg` (same command), `look1f-faces.jpg` (all four players)
+**Taken as:** the body, cloth and gear are approved as they are; only the head was changed. The card lists faces under "not here"; the owner asked for this one.
+**What was wrong, by eye:** a face made of egg shapes: no real ears, lids or lips, features too close together, too much empty cheek, blotchy shade.
+**Changed (Claude's defaults):** the head is now a sculpted one: MakeHuman's (mpfb2 data, public domain, CC0 1.0, as packed in the Python package anny 0.6.2), an invented average head, no real person. `face.py` makes it into `face-data.js`. Fifteen dials (jaw, chin, cheeks, nose, brow, width and so on) give each player a face; the four players' dial values are in `view.js` (FACES). Eyes, lashes, brows, lips, hairline and beard are painted by the shader. The brim starts on the hat's own edge; the inside of the collar is dark; the neck bends between the head and the shoulders.
+**Cost:** `face-data.js` 220 KB, 75 KB zipped, once for everybody; a player adds only a few dial values. Shaping one figure on this computer (not a phone): about 6 ms, no clear change. About 1,500 more points a figure.
+**Why this is not the stop rule's sculpted body:** only the head; the body is still made from formulas.
+**Still wrong:** a small ridge where the head's neck meets the body's when the head turns far; the batter's helmet guard is thin seen edge-on; no expression, the face does not move or blink.
+**Checked:** all four players, before the swing or pitch and just after contact or release, from several sides; no script errors. Not checked: any real phone.
 **The owner said:** (waiting)
