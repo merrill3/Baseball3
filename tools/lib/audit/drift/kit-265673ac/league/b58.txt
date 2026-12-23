@@ -1,0 +1,23 @@
+                               s58   pooled
+runs a team-game             4.653    4.653
+HR                           1.160    1.160
+doubles                      1.623    1.623
+triples                      0.147    0.147
+mean LA                      13.61    13.61
+K %                          21.59    21.59
+GIDP                         0.637    0.637
+pop-ups                      2.750    2.750
+95+ fly balls                2.338    2.338
+opposite FB HR %              6.87     6.87
+opposite FB 100+ %            7.96     7.96
+95+ FB pull %                 44.7     44.7
+whiff FF                      21.5     21.5
+whiff SI                      13.4     13.4
+whiff FC                      22.5     22.5
+whiff SL                      32.2     32.2
+whiff CU                      32.7     32.7
+whiff CH                      30.7     30.7
+whiff FS                      33.2     33.2
+hitter-seasons 289 (low tercile 94): in-play slope -0.69, whole -0.90, low in-play -2.90
+low tercile bloops hit: s58 0.649, all 0.649
+low tercile weak FB hit: s58 0.255, all 0.255
