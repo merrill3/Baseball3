@@ -8138,3 +8138,10 @@ Mean place and spread in inches and zone height, and heart / shadow / chase / wa
 - **Found and fixed:** 1b's brief named three things that don't exist (movement try 2's stored seasons, a `drift/README`, and where to get MLB's raw pitches); corrected by a message to that session while it was still reading. The ready-to-send gate now checks that every named input exists, for every step, tools included. The merge 6fd4f53 was pushed with conflict markers in `outcomes.md` for two minutes (fixed in the next commit).
 - **Missing from the map, now on it:** step 4b as its own row; step 7's question with the spin-first trial; the owner's direction that heavy reliever use must cost something (it was only in the backlog).
 - **Checked and fine:** the last six merges lost no content (the lines missing are ones reworded on purpose); `js/` is untouched by both running steps; `main` is untouched since Dec 14.
+
+### 457c. The parks are too alike (Dec 23, 2026; raised by the owner)
+- **The owner:** "too many of them are uniform and symmetrical compared to actual mlb", where nearly every park is uneven by design or by later building work, often with the club's own players in mind.
+- **Measured** from `js/core/teams.js`, distance to the left against the right every 5 degrees: **28 of 30 parks are within 6 ft everywhere, 22 of them exactly even or nearly so (mean gap under 0.5 ft).** Only The Corner Lot and Loop Field are truly uneven (up to 35 and 39 ft). Most of the 30 are one shape: about 330 / 374 / 400 / 374 / 330, wall 8 to 10 ft.
+- **It loosens an earlier owner's choice** ("mild variety", Session 25) toward more variety; how much is for the owner to see and pick.
+- **Claude's defaults:** its own step, 12c, after the players and before R2.5b, because fences move home runs and doubles; the shapes are drawn beforehand from MLB's range of distances, wall heights and unevenness, invented and not copies.
+- **Clubs rebuilding their fences to suit their players** is a franchise feature: logged for the Front Office talks, not in R.

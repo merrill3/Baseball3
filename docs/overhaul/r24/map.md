@@ -29,6 +29,7 @@
 | 11 | Hitters' ties | Are Contact, power, Vision and Discipline tied as weakly as MLB's? | ship | R2.4c | 0 of 2 |
 | 12 | Stars and clubs | Are there enough stars, hitters and pitchers, and are clubs as far apart as MLB's? | ship | R2.4c | 0 of 2 |
 | 12b | The aging table | How does each rating change with age in MLB? (a table for M6; nothing in the game changes) | measure | roadmap row R2.4 | |
+| 12c | The parks' shapes | Are the 30 parks as uneven as MLB's, with park effects like MLB's? (the shapes drawn beforehand, with the owner) | ship | the owner, Dec 23 | 0 of 2 |
 | 13 | **The R2.4 review** | Independent, high effort | review | | |
 
 **Why this order:** what is thrown changes how pitches are read (B before C); every hanger is right before movement is judged on them (6 before 7); the ball's physics is settled before anyone adjusts it (7 before D); players are generated last, on a finished engine (E). A measure step may run beside a ship step **only while it reads MLB alone** or an engine that won't change under it; one such step at a time, so each gets a full check; two ship steps never run at once.
@@ -103,6 +104,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | The Overall, `PIT.soft`, liners and doubles | 407, 409 | R2.5 |
 | Rows fitted on 2025 alone | 447 | R2.5m |
 | One shared judge script (T1) | routine | 1b |
+| **28 of the 30 parks are the same on both sides within 6 ft** (measured, 457c); fences move home runs and doubles, so they are settled before R2.5b sets the levels | the owner, Dec 23 | 12c |
 | **Heavy reliever use must cost something** (owner's direction, Dec 19; not built) | `plan.md` backlog, 343 | after R, with the bullpen; R's hand-off names it |
 | The judge's seasons are committed by every ship step (try 2 of movement's weren't) | 457b | every ship step from 3 |
 
