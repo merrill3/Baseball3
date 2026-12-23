@@ -56,7 +56,6 @@
     return false;
   }
 
-  function fast(type) { return type === 'FF' || type === 'SI' || type === 'FC'; }
 
   const cpu = {
     // Changes only between batters: the starter by the hook, a reliever when tired, hit hard or done with his role, and
@@ -90,19 +89,17 @@
       return { runners: lead === 2 && g.bases[0] ? [1, 2] : [lead] };
     },
 
-    // The type: by its usual share and its movement (its grade until R2.1c); fastballs when behind, the put-away pitch with two
-    // strikes. The target: in the zone by a chance set by the count and Aim (a nibbler throws fewer strikes when ahead or
+    // The type: B3.ratings.pitchWeight (its usual share, its movement, the batter's side, the count, runners, the time through
+    // the order). The target: in the zone by a chance set by the count and Aim (a nibbler throws fewer strikes when ahead or
     // even and works the corners, an attacker more and toward the middle), else off the plate (low for pitches that sink or break;
     // with two strikes sometimes buried well off it).
     pitch: function (d, g) {
       const P = C().pitch, r = g.rng, Z = B3.data.ZONE;
       const pit = g.teams[d.side].inp[d.pitcher].pit;
-      const w = d.pitches.map((t) => {
-        let x = (P.use[t] || 1) * (pit.relief ? P.relief[t] || 1 : 1) * B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t]), pit.resid[t] && pit.resid[t].u); // by its movement (Session 30: per type; Session 34: below and above average; R2.1c: q, was the grade; R2.1d: as the hooks read it at the norm's release and the mean park, his own draws in)
-        if (fast(t) && d.balls - d.strikes >= 2) x *= P.behind;
-        if (d.strikes === 2 && t === pit.putAway) x *= P.putAway;
-        return x;
-      });
+      const who = B3.pitch.who(g), side = who.bats === who.throws ? 0 : 1, count = d.balls * 3 + d.strikes; // R2.4 step 4: the batter's side, the count,
+      // runners and the time through the order; the pitch's own pull by its movement (as the hooks read it at the norm's release and the mean park)
+      const fb = (g.bases[1] || g.bases[2] ? P.runners : 1) * (g.teams[d.side].used[0] === d.pitcher ? P.times[Math.min(who.seen, 2)] : 1);
+      const w = d.pitches.map((t) => B3.ratings.pitchWeight(t, pit.relief, B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t]), pit.resid[t] && pit.resid[t].u), t === pit.putAway, side, count, fb));
       const type = d.pitches[r.weighted(w)];
       // Aim (Session 16): a nibbler throws fewer strikes when ahead or even, an attacker more; with three balls both aim as
       // Balanced does (MLB 2024-2025: the zone % a pitcher's walks don't explain shows up ahead and even, not with three balls).

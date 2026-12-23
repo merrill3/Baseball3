@@ -1,0 +1,4 @@
+an old save from day 60 opens: pitchers unchanged; played on to day 187, phase done, runs 4.38, K 22.8 %
+head: a finished season's save 2.985 MB, exported 554 KB; a new league 0.784 MB
+build: a finished season's save 3.080 MB, exported 567 KB; a new league 0.784 MB
+exit 0

@@ -351,6 +351,31 @@
     return Math.exp((Array.isArray(gu) ? gu[u < 0 ? 0 : 1] : gu) * u + L[0] * Math.min(L[1], z || 0));
   }
 
+  // How often a pitch is thrown (R2.4 step 4): the one place a pitch's weight is worked out. pull: usePull's number; best: is it the put-away
+  // pitch; side: 0 a batter on the pitcher's own side, 1 the other; count: balls x 3 + strikes; fb: the moment's factor on fastballs.
+  function pitchWeight(type, relief, pull, best, side, count, fb) {
+    const P = B3.tune.CPU.pitch, m = P.mix[type];
+    let x = (P.use[type] || 1) * (relief ? P.relief[type] || 1 : 1) * pull * (m ? m[side][count] : 1);
+    if (best) x *= P.putAway[count % 3 === 2 ? 1 : 0];
+    if (type === 'FF' || type === 'SI' || type === 'FC') x *= fb;
+    return x;
+  }
+  // A pitcher's usual mix over the league's sides, counts and moments (B3.tune.CPU.pitch.moments), adding to 1. pulls: usePull's numbers in
+  // the pitches' order; twoStrike: how much a pitch with two strikes counts (default 1).
+  function usualMix(pitches, relief, pulls, best, twoStrike) {
+    const M = B3.tune.CPU.pitch.moments, ti = B3.tune.CPU.pitch.times, out = pitches.map(() => 0), w = pitches.map(() => 0), n = pitches.length;
+    const fb = (1 + M.runners * (B3.tune.CPU.pitch.runners - 1)) * (relief ? 1 : M.times[0] * ti[0] + M.times[1] * ti[1] + M.times[2] * ti[2]);
+    let all = 0;
+    for (let side = 0; side < 2; side++) for (let c = 0; c < 12; c++) {
+      const k = M.counts[side][c] * (c % 3 === 2 && twoStrike !== undefined ? twoStrike : 1);
+      let s = 0;
+      for (let i = 0; i < n; i++) s += w[i] = pitchWeight(pitches[i], relief, pulls[i], pitches[i] === best, side, c, fb);
+      for (let i = 0; i < n; i++) out[i] += k * w[i] / s;
+      all += k;
+    }
+    return out.map((x) => x / all);
+  }
+
   // The put-away pitch: his best type by Mastery. On a tie, the type that misses the most bats in MLB (B3.tune.TYPE's miss;
   // step 1.5 task 4: it was the type's bite, which tuning moves).
   function putAway(pitches, mastery) {
@@ -390,7 +415,7 @@
     residOf: residOf,
     timingOf: timingOf,
     idZ: idZ,
-    usePull: usePull, likingOf: likingOf,
+    usePull: usePull, likingOf: likingOf, pitchWeight: pitchWeight, usualMix: usualMix,
     putAway: putAway
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -685,7 +685,7 @@
     SL: { bite: 0.64, surprise: 0.15, lift: 0, miss: 33.8, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.01 },
     // R2.4b: the sweeper is the slider's row with its own whiffs (reach) and platoon edge (side: x both PLATOON numbers, 1 for a type
     // without one; MLB 2025's whiffs a swing, same side less opposite: sweepers 6.5 points, sliders 3.3).
-    ST: { bite: 0.64, surprise: 0.15, lift: 0, miss: 31.9, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.105, side: 2.05 },
+    ST: { bite: 0.64, surprise: 0.15, lift: 0, miss: 31.9, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.165, side: 2.05 },
     CU: { bite: 0.52, surprise: 0.085, lift: -1, miss: 33.0, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.044 },
     // Session 34 (step 2.1e item 8, owner's choice: the change-up's speed gap as a new job): gapDrop 1.16 (an unread change-up ends
     // that many inches lower a mph of gap beyond 8.1, before the surprise's share), surprise 0.15 -> 0.22 and gradeStep 1.174 -> 1.06
@@ -1300,7 +1300,7 @@
       // whiff past MLB's.
       // R2.4b (Claude's default): sweepers on their own, so SL 1.6 -> 1.1 and ST 1.06, with FF 2.5 -> 2.38, FC 1.8 -> 1.7, CU 0.8 -> 0.84,
       // CH 0.95 -> 1.01, fitted on 45 salted seasons to MLB 2025's mix (sliders 14.4 %, sweepers 7.7; tools/lib/audit/r24b2).
-      use: { FF: 2.67, SI: 1.56, FC: 1.31, SL: 1.25, ST: 1.17, CU: 1.12, CH: 1.18, FS: 1.38 },
+      use: { FF: 3.129, SI: 1.92, FC: 1.551, SL: 1.062, ST: 1.056, CU: 0.996, CH: 1.023, FS: 1.394 }, // refitted with the mix (R2.4 step 4)
       // Better pitches get thrown more: weight x e^(moveUse x u), u = Mastery steps of inches on the quality line (B3.ratings.usePull;
       // R2.1c, was gradeUse on the grade's steps, the same number at Spin 50). Session 34 (step 2.1e
       // item 5, owner's choice: the double payoff checked against MLB): [below an average grade, above it], was 0.3 both ways. MLB's
@@ -1309,16 +1309,35 @@
       // 0.038 and 51.0%, now 0.018 and 47.6%. A pitch below average stays pulled down (MLB's pitchers keep poor pitches out of their
       // arsenals or rarely throw them; at 0.12 both ways the league's change-up whiff low tail fell 3.4 points below MLB's).
       // A reliever's factor on `use` (R2.4 step 3, Claude's default): relievers throw more sliders and sweepers than starters who own them.
-      relief: { FF: 0.754, SI: 1.01, FC: 1.18, SL: 1.15, ST: 1.38, CU: 0.938, CH: 0.751, FS: 1 },
+      relief: { FF: 0.675, SI: 0.929, FC: 1.05, SL: 1.277, ST: 1.561, CU: 1.045, CH: 0.812, FS: 1 },
       moveUse: [0.3, 0],
       // A pitcher's own liking for a pitch, so arsenals have MLB's order of use (R2.4 step 3, Claude's default): weight x e^(liking[0] x z),
       // z a hidden normal from the id (B3.ratings.residOf's u), at most liking[1]: a pitch can be shunned further than favored, so the first
       // two stay close, as MLB's relievers'. Fitted on seasons 104-109 (tools/lib/audit/r24-03).
       liking: [0.6, 1],
-      behind: 1.8,         // fastballs (FF, SI, FC) x this when 2 balls ahead of the strikes (2-0, 3-0, 3-1)
-      putAway: 1.8,        // the put-away pitch x this with two strikes (Session 12, was 2.5: MLB 2024 throws 40.9% off-speed
-                           // pitches before two strikes and 50.7% with two). Session 34 (step 2.1e item 5): was 1.6; average teams'
-                           // two-strike off-speed share 48.2 -> 49.6% [50.7], before two strikes 40.0 -> 39.5 [40.9]
+      // The choice by the batter's side and the count (R2.4 step 4, Claude's default): each type's weight x mix[type][side: 0 the same as the
+      // pitcher's, 1 the other][balls x 3 + strikes]. Fitted until the realized use in each cell over the pitcher's own season use is MLB's
+      // (tools/lib/audit/r24-04; the table: state.md 454). It replaces `behind` (fastballs x 1.8 two balls behind).
+      mix: {
+        FF: [[0.896, 0.69, 0.901, 0.819, 0.684, 0.833, 1.119, 0.819, 0.813, 4.642, 1.425, 1.041], [1.091, 1.022, 1.176, 1.009, 0.963, 1.041, 1.199, 1.001, 1.002, 4.763, 1.53, 1.179]],
+        SI: [[1.739, 1.282, 0.402, 1.835, 1.378, 0.578, 2.176, 1.652, 0.891, 3.604, 2.402, 1.512], [0.67, 0.428, 0.301, 0.704, 0.454, 0.355, 1.073, 0.67, 0.441, 2.153, 1.203, 0.69]],
+        FC: [[1.143, 0.819, 0.452, 1.257, 0.812, 0.443, 1.625, 1.15, 0.521, 1.244, 1.592, 0.842], [1.148, 1.151, 0.459, 1.383, 1.187, 0.546, 1.636, 1.394, 0.718, 1.448, 1.634, 1.104]],
+        SL: [[1.292, 1.443, 1.701, 1.288, 1.319, 1.47, 0.991, 1.162, 1.209, 0.34, 0.783, 1.021], [0.626, 0.622, 0.86, 0.616, 0.672, 0.884, 0.647, 0.741, 0.847, 0.289, 0.593, 0.753]],
+        ST: [[1.244, 1.818, 2.633, 1.066, 1.535, 2.075, 0.61, 0.974, 1.494, 0.196, 0.515, 0.842], [0.618, 0.489, 0.587, 0.474, 0.528, 0.646, 0.349, 0.479, 0.664, 0.08, 0.303, 0.533]],
+        CU: [[0.693, 0.77, 1.322, 0.48, 0.742, 1.187, 0.288, 0.481, 0.938, 0.049, 0.207, 0.486], [1.452, 1.219, 1.854, 0.915, 1.175, 1.737, 0.482, 0.813, 1.43, 0.088, 0.34, 0.812]],
+        CH: [[0.214, 0.437, 0.588, 0.33, 0.518, 0.679, 0.294, 0.468, 0.726, 0.113, 0.258, 0.449], [0.973, 2.373, 1.961, 1.653, 2.291, 1.867, 1.053, 1.531, 1.64, 0.302, 0.745, 1.009]],
+        FS: [[0.269, 0.657, 1.229, 0.37, 0.733, 1.292, 0.272, 0.494, 1.01, 0.136, 0.248, 0.44], [0.697, 2.019, 2.649, 0.925, 1.796, 2.44, 0.527, 0.94, 1.74, 0.17, 0.419, 0.786]]
+      },
+      putAway: [1, 1.8],   // the pitcher's best pitch (pit.putAway) x this before two strikes and with two, on top of the mix
+      runners: 0.828,      // fastballs (FF, SI, FC) x this with a runner on second or third (spec.md 52)
+      times: [1, 0.745, 0.699], // a game's first pitcher: fastballs x this the 1st, the 2nd, the 3rd or later time a batter comes up
+      // The league's own moments, for a pitcher's usual mix (B3.ratings.usualMix: the Overall and the pitch card): the share of pitches by
+      // side and count, the share with a runner on second or third, and a starter's shares by time through the order.
+      moments: {
+        counts: [[0.129, 0.0652, 0.036, 0.0489, 0.0497, 0.049, 0.0171, 0.026, 0.0414, 0.0057, 0.0112, 0.0257],
+          [0.1276, 0.0633, 0.0338, 0.049, 0.0489, 0.0468, 0.0174, 0.0259, 0.0401, 0.0058, 0.0114, 0.0252]],
+        runners: 0.253, times: [0.399, 0.384, 0.217]
+      },
       // Chance the target is in the zone, by balls (rows) and strikes (columns), for a Balanced pitcher.
       // Session 16: fitted so average pitchers' zone % by count is MLB's (2024-2025 Statcast, every pitch: 0-0 54.4, 0-1 45.5,
       // 0-2 32.4, 1-0 55.7, 1-1 50.5, 1-2 38.2, 2-0 59.5, 2-1 56.8, 2-2 47.1, 3-0 63.2, 3-1 62.2, 3-2 58.9; the engine had the

@@ -178,6 +178,79 @@ module.exports = function (t) {
     assert.ok(behind.zone > even.zone + 0.1 && picks(setup(), 0, 2).zone < even.zone - 0.1, 'the count moves the zone rate');
   });
 
+  // ---- R2.4 step 4: the choice by the batter's side, the count and the moment (B3.ratings.pitchWeight, state.md 472) ----
+  // The exact chance of each type as the CPU weighs them, read from the draw itself. m: { on: a runner on second, seen: times this
+  // batter has been up, second: not the game's first pitcher }.
+  function chances(env, balls, strikes, m) {
+    const { B3, g } = env, P = g.teams[1].players['HOM-SP'].pitches.slice(), team = g.teams[1], live = team.live['HOM-SP'];
+    m = m || {};
+    const was = { bases: g.bases, used: team.used, seen: live.seen, weighted: g.rng.weighted };
+    let w = null;
+    g.bases = [null, m.on ? { id: 'AWY-SS' } : null, null];
+    if (m.second) team.used = ['HOM-CL', 'HOM-SP'];
+    live.seen = Object.assign({}, was.seen, { 'AWY-CF': m.seen || 0 });
+    g.rng.weighted = function (x) { if (!w) w = x.slice(); return was.weighted.apply(g.rng, arguments); };
+    try { B3.manager.cpu.pitch({ kind: 'pitch', side: 1, pitcher: 'HOM-SP', batter: 'AWY-CF', pitches: P, balls: balls, strikes: strikes }, g); }
+    finally { g.bases = was.bases; team.used = was.used; live.seen = was.seen; g.rng.weighted = was.weighted; }
+    const s = w.reduce((a, b) => a + b, 0), out = {};
+    P.forEach((t, i) => { out[t] = w[i] / s; });
+    return out;
+  }
+  const fbOf = (x) => (x.FF || 0) + (x.SI || 0) + (x.FC || 0);
+  const fbOdds = (x) => fbOf(x) / (1 - fbOf(x));
+
+  t.test('the choice by side (R2.4 step 4): changeups go to the other side, sinkers and sweepers to the same side; a switch hitter is on the other side', () => {
+    const hand = setup().g.teams[1].inp['HOM-SP'].throws, other = hand === 'R' ? 'L' : 'R';
+    const same = setup({ bats: hand }), opp = setup({ bats: other }), both = setup({ bats: 'S' });
+    const a = picks(same, 0, 0, 20000).types, b = picks(opp, 0, 0, 20000).types;
+    assert.ok(b.CH > 2 * a.CH, 'changeups thrown: same side ' + a.CH + ', other ' + b.CH);
+    assert.ok(a.SI > 1.5 * b.SI, 'sinkers thrown: same side ' + a.SI + ', other ' + b.SI);
+    assert.deepStrictEqual(chances(both, 0, 0), chances(opp, 0, 0), 'a switch hitter');
+    const m = same.B3.tune.CPU.pitch.mix;
+    for (let c = 0; c < 12; c++) assert.ok(m.CH[1][c] > m.CH[0][c] && m.SI[0][c] > m.SI[1][c] && m.ST[0][c] > m.ST[1][c], 'count ' + c);
+  });
+
+  t.test('the choice by moment (R2.4 step 4): fewer fastballs with a runner on second or third, and the 2nd and 3rd time through for the first pitcher only', () => {
+    const env = setup(), P = env.B3.tune.CPU.pitch;
+    for (const [b, s] of [[0, 0], [1, 2], [3, 1]]) {
+      const base = chances(env, b, s), by = (m) => fbOdds(chances(env, b, s, m)) / fbOdds(base), at = b + '-' + s;
+      near(by({ on: true }), P.runners, 1e-9, at + ' a runner on second');
+      near(by({ seen: 1 }), P.times[1], 1e-9, at + ' the 2nd time');
+      near(by({ seen: 2 }), P.times[2], 1e-9, at + ' the 3rd time');
+      assert.deepStrictEqual(chances(env, b, s, { seen: 3 }), chances(env, b, s, { seen: 2 }), at + ' later times count as the 3rd');
+      for (const seen of [1, 2]) assert.deepStrictEqual(chances(env, b, s, { seen: seen, second: true }), base, at + ' a reliever, seen ' + seen);
+      near(by({ on: true, seen: 1 }), P.runners * P.times[1], 1e-9, at + ' both');
+    }
+    assert.ok(P.runners < 1 && P.times[0] === 1 && P.times[1] < 1 && P.times[2] < P.times[1], 'the factors');
+  });
+
+  t.test('the usual mix (R2.4 step 4): adds to 1 and is what the CPU throws over the league\'s sides, counts and moments', () => {
+    const hand = setup().g.teams[1].inp['HOM-SP'].throws, envs = [setup({ bats: hand }), setup({ bats: hand === 'R' ? 'L' : 'R' })];
+    const { B3, g } = envs[0], pit = g.teams[1].inp['HOM-SP'].pit, types = g.teams[1].players['HOM-SP'].pitches, M = B3.tune.CPU.pitch.moments;
+    const pulls = types.map((t) => B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t]), pit.resid[t] && pit.resid[t].u));
+    const sum = (x) => x.reduce((a, b) => a + b, 0);
+    for (const relief of [false, true]) for (const two of [undefined, 1.5]) near(sum(B3.ratings.usualMix(types, relief, pulls, pit.putAway, two)), 1, 1e-9, 'adds to 1');
+    near(sum(M.counts[0]) + sum(M.counts[1]), 1, 0.002, 'the shares of pitches by side and count');
+    near(sum(M.times), 1, 0.002, 'the shares by time through');
+    const mix = B3.ratings.usualMix(types, false, pulls, pit.putAway), thrown = types.map(() => 0);
+    let all = 0;
+    for (let side = 0; side < 2; side++) for (let c = 0; c < 12; c++) for (const on of [false, true]) for (let seen = 0; seen < 3; seen++) {
+      const k = M.counts[side][c] * (on ? M.runners : 1 - M.runners) * M.times[seen], x = chances(envs[side], Math.floor(c / 3), c % 3, { on: on, seen: seen });
+      types.forEach((t, i) => { thrown[i] += k * x[t]; });
+      all += k;
+    }
+    types.forEach((t, i) => near(mix[i], thrown[i] / all, 0.005, t + ', the usual mix against what is thrown'));
+  });
+
+  t.test('the mix table (R2.4 step 4): 8 types x 2 sides x 12 counts, every number positive', () => {
+    const B3 = setup().B3, m = B3.tune.CPU.pitch.mix;
+    assert.deepStrictEqual(Object.keys(m).sort(), ['CH', 'CU', 'FC', 'FF', 'FS', 'SI', 'SL', 'ST']);
+    for (const t in m) {
+      assert.strictEqual(m[t].length, 2, t);
+      for (const row of m[t]) { assert.strictEqual(row.length, 12, t); for (const v of row) assert.ok(isFinite(v) && v > 0, t + ' ' + v); }
+    }
+  });
+
   // (R2.0c: the Aim hook's tests, Session 16 and Session 34's nibbler-follows-Command, are deleted: no rating reaches pit.aim any more
   // (the contract test pins it at 0 for every pitcher). R2.3 brings the behaviour back as zone intent.)
   t.test('the neutral aim: every rated pitcher picks as the placeholder pitcher does', () => {
