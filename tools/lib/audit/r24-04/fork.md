@@ -70,3 +70,8 @@ Arsenal gates 1 to 5 on leagues 101-130; Mastery's and Velocity's worth (fails o
 
 ## 8. What I expect (Claude)
 Gate 1 between 1 and 3 %; the put-away lever near 1.25 to give 1.13 on whiffs-picked best; the sweeper needs its refit; walks down 0.2; the Overall's Arsenal numbers move by under a point; the tests that hold fastballs when behind and the put-away share fail by design.
+
+## 9. Gate 1's reading amended, before any season of the build was played
+- **Measured, by the fit on 104-109's stored pitches of today's engine (no build season):** as 459 reads it, gate 1 can't get under about 3.2 to 4 %, whatever the weights. MLB's ratios are to a season's own use over MLB's matchups, where 56.3 % of pitches go to a batter of the other side; ours are 49 %. With our matchups MLB's own ratios don't average to one (changeups 0.91, sinkers 1.06), so no choice can hold them all. The same fit with MLB's matchups gets to 0.6 % (`floor.py`).
+- **So the ratio is read with each side counted as often as MLB's pitchers face it** (D). That asks the same question, does this pitcher choose as MLB's do in this side and count, without asking the lineups to be MLB's. The 3 % limit stays. The old reading is printed beside it. Why we have fewer opposite-side matchups isn't this step's (459 lists it as not looked at).
+- **The put-away lever: one number.** Only the ratio of the two shows in the read, so the first is 1 and the second is fitted.
