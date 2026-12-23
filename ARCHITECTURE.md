@@ -43,7 +43,7 @@ How the code is organized and the rules every file follows. Decisions about what
 | `css/style.css` | base styles with color tokens (placeholder look until the M3 design interview) |
 | `js/core/b3.js` | creates `B3`; `B3.VERSION`, `B3.NAME` (working title), `B3.SAVE` (save names) |
 | `js/ui/boot.js` | starts the page: shows the title, the version, and that the game is in development |
-| `tools/test.js` | runs every `tools/tests/*.test.js` file; prints `all tests passed` or the failures and exits 1 |
+| `tools/test.js` | runs every `tools/tests/*.test.js` file; prints `all tests passed` or the failures and exits 1; `--jobs=N` runs the files in N processes, with the same output and exit code |
 | `tools/lib/load.js` | loads the `js/core/` scripts into Node in `index.html` order |
 | `tools/tests/rules.test.js` | the hard-rule checks above |
 | `tools/tests/core.test.js` | the core scripts load in Node and define `B3` |
@@ -398,6 +398,15 @@ How the code is organized and the rules every file follows. Decisions about what
 
 ## Testing
 - `node tools/test.js`: every Node test (206 tests at Session 60, about 5 minutes). It must print `all tests passed` after every change. The Node loader (`tools/lib/load.js`) makes `Math.random` throw, so any stray call in `js/core/` fails while tests and tools run.
+- `node tools/test.js --jobs=4`: the same tests, the files in four processes (R2.4 step 1b): the same text in the same order and the same exit code. Without it nothing changed.
+- **The shared judge** (R2.4 step 1b, `state.md` 458; `tools/lib/audit/rule/`, no dependency; the form of a rule file is at the top of `lib.js`, two filled ones are in `past/`). A ship step writes its rule as one JSON file and goes through, in order:
+  1. `node tools/lib/audit/rule/rule.js lint RULE.json`: stops on every fault that would waste the step (a gate with no lever or reason; a guard whose script is missing or doesn't run; a line no season file gives; lines that can't all hold; a band that narrows with the judge's length; a spent or reserved judge seed; an MLB value from one season).
+  2. `season.js prepare COPY`, then `season.js SEED DIR/ARM-SEED.json --root=COPY [--levers=JSON]`: a salted season of the fitting seeds, for the head and the build (about 60 s each; three or four at a time).
+  3. `rule.js chance RULE.json --freeze`: the bands in standard errors become numbers in the file; the chance that every line passes at 6, 12 and 24 seasons (two-stage decides; 85 % is the bar), each line alone, and the other way: today's engine and a build a stated step off (`off`) must fail (at most 15 %).
+  4. Commit the rule. `season.js SEED OUT --root=COPY --rule=RULE.json` plays a judge seed only then, and stamps the season with the rule's version.
+  5. `rule.js judge RULE.json`: one verdict; refused if git doesn't show the rule older than every judge season. `--trial=SEEDS` prints the same table on other seasons, never as a verdict.
+  - `rule.js card DIR ARM SEEDS [--head=ARM] [--by=side|role] [--types=ST,CU]`: the by-pitch card (whiffs, chase, batted-ball mix, exit speed, hard-hit %, average, wOBA, run value) beside MLB's six seasons (`mlb-card.json`, made by `card_mlb.py`). `seeds.json` lists the spent and reserved seeds; a judge adds its own.
+  - Lines that are not plain means of seasons (pooled slopes, spreads) come from a reader program the rule names: `readers/movement.py` is the example. `tools/tests/rule.test.js` holds the past verdicts it must give again.
 - `node tools/seasontest.js`: one full season of a new league with its checks (M2 steps 2.2–2.3: records, lines, the postseason teams, the daily rosters, rest, injuries, the option clock, WAR); prints `all checks passed` (about 45 s).
 - `node tools/gametest.js 1000 7`: 1,000 seeded games of all six types, each checked by `tools/lib/gamecheck.js` (with the decisions from Session 38); prints `all checks passed` and a checksum that repeats from run to run (about 6 s with the full physics).
 - `node tools/e2e/save-check.js [--quick] [outDir]`: the saving check in the browser (step 2.4; from M3 step 3.1 through New franchise, Home's sims and ☰; from M3's review a team color with markup refused and Back after Restore from Settings); `--quick` skips the whole season (about 40 s); without it a whole season more from Home's "To the end".

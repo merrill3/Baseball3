@@ -45,6 +45,16 @@ function extern(rule, dir, head, build, seeds, sets) {
   return o;
 }
 
+// A read the build's seasons don't hold is a wrong file or a wrong rule, not a miss. The head may lack one (a new pitch type), and
+// so may the head played as the build: such a line never passes.
+function whole(rule, C, S) {
+  if (S.build === S.head) return;
+  const gone = L.seasonLines(rule).filter((l) => C[l.id] && !C[l.id].b.every(L.fin)).map((l) => l.id);
+  if (gone.length) throw new Error('the seasons of ' + S.build + ' do not hold: ' + gone.join(', '));
+  const none = L.seasonLines(rule).filter((l) => C[l.id] && L.usesHead(l) && !C[l.id].r.every(L.fin)).map((l) => l.id);
+  if (none.length) throw new Error('the seasons of ' + S.head + ' do not hold what these bands need: ' + none.join(', '));
+}
+
 // ---- lint ----
 // The engine's lever tables, to see that a lever is there.
 function leverThere(name) {
@@ -164,6 +174,7 @@ function chance(file, opt) {
   if (opt.head) F.head = opt.head; if (opt.build) F.build = opt.build;
   if (n < 6) throw new Error('fewer than six stored seasons can\'t say a chance');
   const H = L.loadSeasons(d, F.head, seeds), B = L.loadSeasons(d, F.build, seeds), C = L.columns(rule, H, B), ls = L.seasonLines(rule);
+  whole(rule, C, F);
   if (opt.freeze) {
     const J = new Set(L.seeds(rule.seeds.judge)); if (seeds.some((s) => J.has(s) || !L.seeds(rule.seeds.fit).includes(s))) throw new Error('--freeze reads the rule\'s own fitting seeds only');
     let k = 0;
@@ -236,6 +247,7 @@ function judge(file, opt) {
   } else console.log('A TRIAL on ' + S.build + ' against ' + S.head + ', seasons ' + L.ranges(seeds) + ': not a verdict\n');
   const H = L.loadSeasons(d, S.head, seeds), B = L.loadSeasons(d, S.build, seeds);
   for (const [n, js] of [['head', H], ['build', B]]) if (new Set(js.map((j) => (j.engine || '') + (j.levers || ''))).size > 1) throw new Error('the ' + n + '\'s seasons are not all of one engine and one set of levers');
+  whole(rule, L.columns(rule, H, B), S);
   const V = L.verdict(rule, H, B, extern(rule, d, S.head, S.build, seeds, [new Uint8Array(seeds.length).fill(1)])), miss = V.filter((v) => !v.ok && v.kind !== 'read');
   for (const v of V) console.log(v.id + ' | ' + num(v.b, v.digits) + ' | head ' + num(v.h, v.digits) + ' | [' + num(v.lo, v.digits) + ', ' + num(v.hi, v.digits) + '] | ' + (v.ok ? 'pass' : 'MISS') + (v.kind === 'read' ? ' (read only)' : ''));
   const S2 = rule.lines.filter((l) => l.script);
