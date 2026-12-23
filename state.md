@@ -7806,3 +7806,4 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **For movement's closed goal:** the mix is about to change for its own reasons, which is one of 439's two reopening facts. The one chance read on `build2.patch` comes after R2.5b (or not at all), not before: two bases would each need one.
 - **3.7 is written** and goes to its second reader (report 444), then out as **try 1 of 2** (report 445).
 - **My prediction for the reader and the log:** the levers put gates 2 to 6 inside on the second round; the line to fear is the sweeper's platoon gap, whose season-to-season SD is 0.7 against a half-width of 1.9.
+- **Added the same day (owner's direction): R2.4f reads 2021-26.** The league's mix moved over those seasons, so the level comes from 2024-26 and the patterns by side and count from all six where they held still (`phase2-r24.md` 3.8, `r24b/out/mix-years.txt`).

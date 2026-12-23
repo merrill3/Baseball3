@@ -363,3 +363,4 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 23 | C | Slurves join the curveball (measured nearer: 1.53 SDs against 1.94) | the sweeper | state 441 | Claude's default |
 | Dec 23 | S | R2.4f added: arsenal sizes and the pitch mix (by batter's side, count and role), after the sweeper; the sizes move there from R2.4c | sizes in R2.4c, the mix in R2.5b; before the sweeper | state 443; phase2-r24 3.8 | Claude's default (the direction is the owner's) |
 | Dec 23 | C | A sweeper is added to a pitcher's pitches within today's limits (6 and 4), else it replaces one; its Mastery is its own draw | always replace; lift the limits now | phase2-r24 3.7 | Claude's default |
+| Dec 23 | S | The pitch mix's level from 2024-26, its patterns by batter's side and count from 2021-26 where they held still | pool all six seasons; 2024-26 for everything | phase2-r24 3.8 | Claude's default (the owner asked for 2021-26 data) |
