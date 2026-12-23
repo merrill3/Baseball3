@@ -1,0 +1,8 @@
+hitter-seasons 969 pairs 491 hitters 224
+season to season r of the stance: {'width': np.float64(0.9), 'open': np.float64(0.91), 'depth': np.float64(0.89), 'off': np.float64(0.91)}
+typical change (SD): {'width': np.float64(2.7), 'open': np.float64(5.3), 'depth': np.float64(1.7), 'off': np.float64(1.1)} | moved the feet 4+ in or 8+ degrees: 97
+batspeed  width -0.17 +-0.12 | open +0.14 +-0.11 | depth +0.07 +-0.11 | off +0.01 +-0.09   (per typical change; spread between hitters 2.7)
+attack    width -0.18 +-0.17 | open -0.14 +-0.19 | depth -0.06 +-0.16 | off -0.12 +-0.13   (per typical change; spread between hitters 3.5)
+whiff     width -0.38 +-0.29 | open -0.25 +-0.31 | depth -0.02 +-0.27 | off -0.05 +-0.27   (per typical change; spread between hitters 5.8)
+ev        width -0.05 +-0.14 | open -0.00 +-0.16 | depth -0.03 +-0.15 | off +0.13 +-0.14   (per typical change; spread between hitters 2.7)
+xwoba     width -0.74 +-3.04 | open -0.63 +-2.51 | depth +0.48 +-2.35 | off +1.84 +-2.25   (per typical change; spread between hitters 34.3)
