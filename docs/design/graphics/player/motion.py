@@ -8,7 +8,7 @@
 # The pitch: keys set to the published averages of elite adult pitchers that check() lists; between those moments, and before the leg comes down, by eye.
 # By eye too: the swing's last part (after 0.2 s), the bodies' lean, and how far each style dial goes. See ../log.md.
 import numpy as np, sys, math, json, os
-from scipy.interpolate import PchipInterpolator as Pch, Akima1DInterpolator as Aki
+from scipy.interpolate import PchipInterpolator as Pch, Akima1DInterpolator as Aki, RectBivariateSpline
 D=math.pi/180
 SHIN,THIGH,HIPW,SPINE,NECK,SHW,UARM,FARM,PALM=17.,17.5,3.7,19.5,8.4,7.4,12.,10.5,3.1
 ANK=3.4; BALL=5.6                              # ankle height, and how far the ball of the foot is ahead of it
@@ -57,7 +57,7 @@ SW=dict(t0=-1.05,t1=.8,**finished())
 DIP=tr((-1.05,4),(-.82,3.6),(-.58,-1.6),(-.48,-1.8),(-.26,2.4),(-.17,2),(-.07,0),(.8,0),f=Pch)     # the hands' height through the load, inches: down as the knee lifts, up again as the foot lands (the owner's stills, about half size)
 HEAD=tr((-1.05,29),(-.34,28),(-.17,33),(-.093,41),(-.033,49),(0,47),(.05,39),(.1,29),(.2,12),(.35,2),(.62,0))    # the head's turn away from the pitcher, same study
 # Every player's own way of doing it: dials added to the plain motion. They fade out as the swing starts, so every swing still meets the ball (a crouched hitter meets it lower, by about half the crouch: at the plain height the hands would ride up beside the shoulders).
-SWING_STYLE=dict(bar=0,fold=0,dip=0,crouch=0,wide=0,open=0,hands=0,bat=0,wrap=0,kick=0,onehand=0,load=1,gather=1,sep=.4,back=0,stride=0,shift=0,sink=0,toe=20,waggle=1,attack=10.2,batspeed=71.8)   # inches lower, wider, front foot away from the plate; hands up; bat flatter (deg), wrapped (deg); extra leg kick (inches); 1 lets the top hand go; load: 0 the Miami study's small average coil, 1 the bigger one measured on pros by Welch 1995 sink: how far the hips drop through contact (a deep finish); waggle: how much the bat and hands move while waiting; toe: degrees the front toe lifts after contact; attack: degrees the barrel rises through the ball (MLB 2025, 209 regulars, Baseball Savant: 10.2 on average, 90% of them 4.7 to 15.7); (as Miami quotes it: hips 28 degrees back; its chest is 52, ours 44); gather: how far the hips, chest and hands wind up before the swing; sep: how far the hips run ahead of the chest (1: about 41 degrees as the front foot lands and 54 at most, as in Morishita's measured college hitter; Welch's professionals 33 at most); back: how far the weight shifts back first, inches (2 to 11 in the owner's stills); stride: inches longer or shorter; shift: inches the body drives onto the front leg through the swing (the study's hitters carry about four fifths of their weight there at contact); the sweet spot's speed at contact, mph (plain: the MLB average in 2025, Statcast; most hitters 67 to 76)
+SWING_STYLE=dict(bar=0,fold=0,dip=0,crouch=0,wide=0,open=0,hands=0,bat=0,wrap=0,kick=0,onehand=0,load=1,gather=1,sep=.4,back=0,stride=0,shift=0,sink=0,toe=20,waggle=1,attack=10.2,batspeed=71.8,girth=0)   # inches lower, wider, front foot away from the plate; hands up; bat flatter (deg), wrapped (deg); extra leg kick (inches); 1 lets the top hand go; load: 0 the Miami study's small average coil, 1 the bigger one measured on pros by Welch 1995 sink: how far the hips drop through contact (a deep finish); waggle: how much the bat and hands move while waiting; toe: degrees the front toe lifts after contact; attack: degrees the barrel rises through the ball (MLB 2025, 209 regulars, Baseball Savant: 10.2 on average, 90% of them 4.7 to 15.7); (as Miami quotes it: hips 28 degrees back; its chest is 52, ours 44); gather: how far the hips, chest and hands wind up before the swing; sep: how far the hips run ahead of the chest (1: about 41 degrees as the front foot lands and 54 at most, as in Morishita's measured college hitter; Welch's professionals 33 at most); back: how far the weight shifts back first, inches (2 to 11 in the owner's stills); stride: inches longer or shorter; shift: inches the body drives onto the front leg through the swing (the study's hitters carry about four fifths of their weight there at contact); the sweet spot's speed at contact, mph (plain: the MLB average in 2025, Statcast; most hitters 67 to 76)
 TWO=lambda t:18*step(t,.1,.34)                 # with both hands on, the chest stops this many degrees sooner than when the top hand lets go
 PITCH_STYLE=dict(slot=0,kick=0)                                                      # slot: degrees above (+) or below (-) three-quarters; extra leg kick, inches
 step=lambda t,a,b:(lambda x:x*x*(3-2*x))(np.clip((t-a)/(b-a),0,1))
@@ -75,9 +75,38 @@ def clear(J,h,b):                          # the bat never goes through the helm
     return b
 ARMS=(lambda d:dict(t=np.array(d['t'])/1000,**{x+s:d['sh'+s+x] for x in('az','el') for s in'FB'}))(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'measured_swing.json'))))      # its upper arms
 ELBOW=(lambda d:{s:tr(*[(a/1000,b) for a,b in zip(d['t'],d['elb'+s])]) for s in 'FB'})(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'measured_swing.json'))))      # the study's elbow bends
-CX,CZ=float(os.environ.get('CX',-.2)),float(os.environ.get('CZ',.9))
-def swing(t,**st):
-    S=SW; q={**SWING_STYLE,**st}; q['bat']=min(q['bat'],11-1.1*max(0,q['crouch']));      # a crouched hitter leans the back into the bat: no room for a very flat one
+CX,CZ=-.2,.9
+# ---- the back arm against the trunk
+_H=os.path.dirname(os.path.abspath(__file__)); _K=json.load(open(os.path.join(_H,'trunk.json'))); _KR=RectBivariateSpline(_K['z'],_K['a'],_K['plain'],kx=1,ky=1); _KB=RectBivariateSpline(_K['z'],_K['a'],_K['big'],kx=1,ky=1); _MT=json.load(open(os.path.join(_H,'measured_swing.json'))); _MT=(np.array(_MT['t'])/1000,_MT['pelvTilt'])
+def ribs(J,t):                                 # where the ribs are: the live body's own rule (body.js solve): three axes, to the back-arm side, to the front, up
+    fl=lambda a,n:unit(a-n*(a@n)); tn=lambda a,b,n:math.atan2(np.cross(a,b)@n,a@b); cl=lambda x,a,b:min(b,max(a,x)); rot=lambda v,n,a:v*math.cos(a)+np.cross(n,v)*math.sin(a)+n*(n@v)*(1-math.cos(a))
+    rt=-J['hl']; u0=fl(Z,rt); th=-np.interp(t,*_MT)*D; up=u0*math.cos(th)+np.cross(u0,rt)*math.sin(th); a=math.asin(cl(J['sl']@J['up'],-1,1)); own=cl(a*.45,-14*D,14*D); cr=-(fl(J['sl'],J['up'])*math.cos(a-own)+J['up']*math.sin(a-own))
+    lean=math.atan2(1.078,19.47); uc=fl(J['up'],cr); ex=cl((tn(fl(up,cr),uc,cr)+lean)*.75,-35*D,35*D); cu=rot(uc,cr,ex+lean); return cr,np.cross(cu,cr),cu
+def overlap(J,t,girth=0.,elb=None,ax=None):    # how deep the outer half of the back upper arm and the elbow sit in the trunk, inches, skin to skin
+    cr,cf,cu=ax or ribs(J,t); a=J['shB']; e=J['elbB'] if elb is None else elb; m=0.
+    for k in(.5,.6,.7,.8,.9,1.):
+        q=a+(e-a)*k-J['sc']; x,y,z=q@cr,q@cf+2.078,q@cu+19.47
+        if z>4: m=max(m,-1.*max(0,z-17)+float(_KR(min(z,17),np.clip(math.degrees(math.atan2(y,x)),-90,90))[0,0]+girth*_KB(min(z,17),np.clip(math.degrees(math.atan2(y,x)),-90,90))[0,0])-math.hypot(x,y)+3.0-1.1*k+.4*girth/1.8-OFF)
+    return m
+OFF=.4
+def swivel(J,ph):                              # the back elbow swung round the line from shoulder to wrist: the hand and the bat stay where they are
+    a,w,e=J['shB'],J['wrB'],J['elbB']; n=unit(w-a); c=a+n*((e-a)@n); p=e-c; return c+p*math.cos(ph*D)+np.cross(n,p)*math.sin(ph*D)
+_TK={}
+def tuck(st):                                  # how far this hitter's back elbow swings out to stay clear of the ribs, over the whole swing: at each moment the turn that costs least (overlap past .6 in against degrees of turn), then smoothed so it comes and goes gently
+    k=tuple(sorted(st.items()))
+    if k not in _TK:
+        g=st.get('girth',0.); T=np.arange(-.2,.8001,.02); P=np.arange(0,-76,-5.); W=np.zeros(len(T))
+        for i,t in enumerate(T):
+            J=swing(t,**st,raw=1); ax=ribs(J,pace(t,st.get('batspeed',71.8)))
+            if J['letgo']>.9: continue
+            c=np.array([5*max(0,overlap(J,t,g,swivel(J,p),ax)-OK)**2+(p/TURN)**2 for p in P]); j=int(c.argmin()); d=0.
+            if 0<j<len(P)-1: a,b,e=c[j-1:j+2]; d=.5*(a-e)/max(1e-6,a-2*b+e)
+            W[i]=P[j]-5*d
+        R=np.arange(-.3,.9001,.005); w=np.interp(R,T,W); n=int(.02/.005); m=np.array([w[max(0,i-n):i+n+1].min() for i in range(len(w))]); q=np.exp(-.5*(np.arange(-12,13)*.005/.018)**2); m=np.convolve(np.pad(m,12,'edge'),q/q.sum(),'valid'); _TK[k]=Aki(R,m)
+    return _TK[k]
+BLADE,B1,TURN,OK=1.2,.5,55,.6                  # inches the shoulder blade slides, the share of it done by contact, what the elbow's turn costs, the overlap let be (cloth and flesh give)
+def swing(t,raw=0,**st):
+    t0=t; S=SW; q={**SWING_STYLE,**st}; q['bat']=min(q['bat'],11-1.1*max(0,q['crouch']));      # a crouched hitter leans the back into the bat: no room for a very flat one
     t=pace(t,q['batspeed']); w=1-step(t,-.3,-.08); wf=1-step(t,-.6,-.24); hp=math.exp(-((t+.47)/.13)**2) if t<-.47 else 1-step(t,-.47,-.23)
     sp=q['load']*q['sep']; g=q['gather']; bump=lambda a,m,b:step(t,a,m)*(1-step(t,m,b)); cc=q['load']*step(t,-.85,-.42)*(1-step(t,-.32,-.02))*(1+.65*(g-1))*(1+.15*sp); ch=q['load']*step(t,-.85,-.45)*(1-step(t,-.33,-.16))*(1+.5*(g-1))+(S['py'](t)-S['py'](t+sp*.1*step(t,-.42,-.27)*(1-step(t,-.26,.03))))/8      # the hips open first (they start before the foot is down) while the chest and hands stay back
     back=q['load']*step(t,-.88,-.54)*(1-step(t,-.52,-.14))
@@ -98,6 +127,10 @@ def swing(t,**st):
             for s,sg,want in(('F',-1,ELBOW['F'](t)-q['bar']*(1-step(t,-.16,-.04))),('B',1,ELBOW['B'](t)+q['fold'])): armik(G,s,h+b*1.75*sg,J['sf'],b); r=G['wr'+s]-G['sh'+s]; d=np.linalg.norm(r); E.append((r/d,math.sqrt(UARM**2+FARM**2+2*UARM*FARM*math.cos(np.clip(want,8,135)*D))-d))
             (n1,e1),(n2,e2)=E; c=n1@n2; m=1-c*c+.02; h=h+k*(n1*(e1-c*e2)+n2*(e2-c*e1))/m*.9
         b=clear(J,h,b)
+    if t>.06:                                  # the finish belongs to the chest: a crouched or shifted hitter ends with the hands and bat where the plain one has them, seen from the chest
+        k=step(t,.06,.24); P0=body(S['pelvis'](t),S['py'](t),S['ty'](t)-(1-q['onehand'])*TWO(t),*S['lean'](t),S['roll'](t),S['obl'](t),1); fr=lambda Q:np.stack([Q['sl'],Q['sf'],np.cross(Q['sf'],Q['sl'])]); a1,e1=S['bat'](t)*D
+        h=h*(1-k)+k*(J['sc']+(fr(P0)@(S['hand'](t)-P0['sc']))@fr(J)); b=unit(b*(1-k)+k*(fr(P0)@np.array([math.cos(a1)*math.cos(e1),math.sin(a1)*math.cos(e1),math.sin(e1)]))@fr(J))
+    if t>-.13: J['shB']=J['shB']+J['sf']*BLADE*(B1*step(t,-.13,0)+(1-B1)*step(t,0,.12))*(1-q['onehand']*step(t,.2,.4))      # the back shoulder blade slides forward as that arm reaches across the chest: the collarbone turns about 10 degrees (14 cadaver shoulders, JSES International 2023, read in a search summary), an inch or so at the shoulder
     if t>0:                                    # after contact neither hand runs away from its shoulder: the arms never snap straight, whatever the build or stance
         for sg,sh,k in((1,J['shB'],1-q['onehand']*step(t,.1,.2)),(-1,J['shF'],1)): r=h+b*1.75*sg-sh; d=np.linalg.norm(r); h=h-r/d*.35*math.log1p(math.exp(min((d-27.3)/.35,30)))*step(t,0,.03)*k
     J['bat']=(h-b*5.0,b); u,l,f=J['up'],J['sl'],J['sf']
@@ -112,6 +145,7 @@ def swing(t,**st):
         az,el=(np.interp(t,ARMS['t'],ARMS[x+s])*D for x in('az','el')); u_=np.cross(f,l); return (f*math.cos(az)+l*math.sin(az))*math.sin(el)-u_*math.cos(el)
     e_=step(t,-.12,-.03); PF,PB=(unit(sty(s)*(1-e_)+unit(v)*e_) if t<-.03 else v for s,v in(('F',pole('elbF','F',-1,unit(turn(mix('elbF'),-22*cc)))),('B',pole('elbB','B',1,unit(turn(S['elbB'](t),-22*cc))))))
     armik(J,'F',h-b*1.75,PF,b); g=h+b*1.75; g=g*(1-go)+(J['shB']+f*12-u*11-l*3)*go; armik(J,'B',g,unit(PB*(1-go)+unit(-.7*u-.7*l-.2*f)*go),b if go<.5 else None); J['letgo']=go
+    if not raw and t0>-.3: J['elbB']=swivel(J,float(tuck(st)(np.clip(t0,-.3,.9))))      # and the elbow stays out of the ribs
     hr=HEAD(t); dn=np.interp(t,[-.35,-.06,.03,.25],[4,34,34,-8]); cy=math.degrees(math.atan2(J['sf'][1],J['sf'][0])); look=face(min(90-hr,cy+84) if t<.05 else 90-hr)*math.cos(dn*D)-Z*math.sin(dn*D)
     neck=nape(J); J['head']=J['sc']+neck*NECK; J['look']=unit(look); J['neck']=neck; return J
 
