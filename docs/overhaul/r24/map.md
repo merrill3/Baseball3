@@ -1,0 +1,62 @@
+# R2.4: the map (the one place for its order, status and loose ends)
+
+*Dec 23, 2026; the architect, session 3. The owner asked for it: "So that no one packet is overloaded and nothing is lost to drift, I think we should organize and structure R2.4 better to be logical, coherent, and split into reasonable packet sizes." The structure is Claude's default. `phase2-r24.md` keeps the plans and history up to the sweeper; where the two differ on order or scope, this file wins.*
+
+**What R2.4 is:** pitches, and the players who throw and hit them. R2.1 to R2.3 rebuilt how a pitch flies and how a hitter meets it. R2.4 makes the league's pitches and players look like MLB's, and lets them be adjusted. R2.5 then sets the levels and prices the ratings.
+
+## 1. The steps, in order
+| # | Step | The one question | Kind | Old name | Status |
+|---|---|---|---|---|---|
+| | **A. The missing pitch** | | | | |
+| 1 | The sweeper | Does it fly, miss bats and split by side like MLB's? | ship | R2.4b, 3.7 | with its second reader; 0 of 2 tries |
+| | **B. What gets thrown** | | | | |
+| 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role and rank? What would it do to the platoon edge? | measure | R2.4f, 3.8 | to write |
+| 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the same ones, by role? | ship | R2.4f | 0 of 2 |
+| 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | 0 of 2 |
+| | **C. How a pitch plays** | | | | |
+| 5 | Hanging pitches, measured | How much of "flat means over the middle" is only the ball dropping less? What does each type's row read once pitches are chosen right? | measure | R2.4h, 3.10 | to write |
+| 6 | Hanging pitches | Does a flat pitch end up where MLB's does, and cost what MLB's does, for all eight types? | ship | R2.4h | 0 of 2 |
+| 7 | Movement, the last try | Does the saved build pass now? | reach, then ship | R2.4a, 3.9 | 2 of 3 used |
+| | **D. Adjusting** | | | | |
+| 8 | Saved adjustments | Can a player carry a change that is saved, and nothing moves when there is none? (Also: new leagues get their own hidden draws) | ship | R2.4e | 0 of 2 |
+| 9 | Pitch adjustments | Does a changed spin, axis or grip move the ball by MLB's inches, at a cost? | ship | R2.4e | 0 of 2 |
+| 10 | Swing adjustments | The same for stance and swing path, as far as MLB has data | ship | R2.4e | 0 of 2 |
+| | **E. The players** | | | | |
+| 11 | Hitters' ties | Are Contact, power, Vision and Discipline tied as weakly as MLB's? | ship | R2.4c | 0 of 2 |
+| 12 | Stars and clubs | Are there enough stars, and are clubs as far apart as MLB's? | ship | R2.4c | 0 of 2 |
+| 13 | **The R2.4 review** | Independent, high effort | review | | |
+
+**Why this order:** what is thrown changes how pitches are read (B before C); every hanger is right before movement is judged on them (6 before 7); the ball's physics is settled before anyone adjusts it (7 before D); players are generated last, on a finished engine (E). 2 and 5 may run beside a ship step; two ship steps never run at once.
+
+## 2. How big a step may be
+1. **One question, one mechanism.** At most about eight gates of its own; everything else is a guard ("not worse than before").
+2. **Measured and shipped apart** when the numbers or the noise aren't known yet.
+3. **Its brief is one file here,** `docs/overhaul/r24/NN-name.md`, about a page: the question, what comes in, what is built, levers (one per moved number), gates, guards, what is handed on.
+4. **A brief that is out isn't added to.** Anything new goes to section 3 and gets a step there.
+5. **A step's tries aren't reset by splitting it.** B's and C's splits were made before any try was used; movement keeps its count.
+6. **Before any "no lever" claim:** the engine's per-type tables are searched and listed (446).
+7. **A noisy target comes from all six seasons,** not 2025 alone (447).
+
+## 3. Loose ends, each with a home (nothing is dropped by silence; the review checks this table)
+| Loose end | From | Home |
+|---|---|---|
+| Use by type fitted once by the sweeper, again after arsenals and after choice | 443 | 1, 3, 4 |
+| Fastballs down 4.3 points with runners in scoring position (`spec.md` 52, signed off, never built) | X3 | 2, 4 |
+| The sinker's platoon factor (X3's other pass) | 442 | 2, 4 |
+| Batters' familiarity when pitchers own more pitches; Mastery over more pitches; the Arsenal number | 443 | 3 |
+| Mastery worth more on a sweeper than a slider | 441 | 6 |
+| Weights of the hang: splitter, cutter, curve, changeup, sweeper | 446, 447 | 6 |
+| Movement's gates: MLB's hanger numbers on six seasons, none made easier | 447 | 7 |
+| Spin efficiency worth too much, ride worth too much | 434, 439 | 7; if it fails, named limits in R2.5m |
+| Hidden draws repeat in every league (a saved salt) | 423 | 8 |
+| Lift's ties to walks and strikeouts | 298 | 11 |
+| The fast-swing contact slope | 407 | 11 (read), R2.5 |
+| Outlier pitches (backlog 22) | the owner | 12 (read; built only if the owner asks) |
+| The sweeper's exit speed (goal A's closed limit) | 441 | R2.5m, named |
+| The morning trim may send down a day-to-day player | 440 | 12 (small fix beside it) |
+| The Overall, `PIT.soft`, liners and doubles | 407, 409 | R2.5 |
+| Rows fitted on 2025 alone | 447 | R2.5m |
+| One shared judge script (T1), unbuilt | routine | the review decides |
+
+## 4. Done
+The exporter fix (393) · the contact pass, goals A and B closed (407, 409) · the seam effect measured (412) · movement, two tries (428, 434) and its cause (436, 438, 446) · a season never stops for want of a hitter (440) · the sweeper measured (441)

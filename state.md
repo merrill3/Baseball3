@@ -7835,3 +7835,10 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **Location:** a real link in MLB, strongest for the changeup and splitter, reversed for the four-seamer, the same in 2021-23 as in 2024-26. The engine has none.
 - **New step R2.4h** (`phase2-r24.md` 3.10; Claude's default for its form and place), after the mix and before movement's last try, because that try is judged on every hanger row. The changeup's dial moves there from R2.4f.
 - **Lesson:** a target for a noisy row comes from all six seasons, not one. Every other row fitted on 2025 alone is to be listed in R2.5m.
+
+## 448. R2.4 reorganized into 12 small steps and a review (Dec 23, 2026; the architect, session 3)
+- **The owner asked** for a logical, coherent structure with reasonable packet sizes and nothing lost to drift.
+- **`docs/overhaul/r24/map.md` is now the one place** for R2.4's order, status, size rules and loose ends. Five groups: the missing pitch, what gets thrown, how a pitch plays, adjusting, the players.
+- **What was split:** the mix (R2.4f) into measured, arsenals, pitch choice; hanging pitches (R2.4h) into measured and shipped; adjusting (R2.4e) into saving, pitches, swings; generation (R2.4c) into hitters' ties, and stars and clubs. No goal's tries were reset: none of these had used one, and movement keeps its two.
+- **Found while collecting the loose ends:** the scoring-position fastball drop (`spec.md` 52, signed off by the owner) was never built. It joins the mix.
+- **The sweeper's packet (3.7) is unchanged,** since its reader has it.

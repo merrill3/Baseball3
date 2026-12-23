@@ -1,5 +1,7 @@
 # Phase 2 after R2.3: the tools fix, the contact pass, then R2.4
 
+**R2.4's order, status and loose ends are in [`r24/map.md`](r24/map.md) since Dec 23; it wins over this file.** Plans from step 2 on are written there, one file each.
+
 Dec 19, 2026 (architect session 3; based on docs version 330; Phase 2 branch `claude/optimistic-rubin-5osy34`, never `main`). The order is the owner's (`state.md` 375, 381–382): the tools fix, the 🚩 contact pass, then R2.4. Report sections in `state.md` are pre-assigned below. Branches for this file's packets are named `claude/r24*` (the watcher, `tools/watch-packets.sh`, follows that pattern).
 
 ## 1. R2.4t: the exporter replays the between-pitch events; the ledger rows re-pinned (Sonnet, cloud; tools only, ships nothing; report `state.md` **384**)
