@@ -7807,3 +7807,23 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **3.7 is written** and goes to its second reader (report 444), then out as **try 1 of 2** (report 445).
 - **My prediction for the reader and the log:** the levers put gates 2 to 6 inside on the second round; the line to fear is the sweeper's platoon gap, whose season-to-season SD is 0.7 against a half-width of 1.9.
 - **Added the same day (owner's direction): R2.4f reads 2021-26.** The league's mix moved over those seasons, so the level comes from 2024-26 and the patterns by side and count from all six where they held still (`phase2-r24.md` 3.8, `r24b/out/mix-years.txt`).
+
+## 446. The changeup's hang has a dial after all; the owner is asked whether movement reopens (Dec 23, 2026; the architect, session 3; 444 is the reader's report and 445 the sweeper's)
+- **The owner asked** what is up with hanging changeups: the status quo, why it failed, what later runs change, what can be done.
+- **My error, and a big one: "no lever" was wrong** (429, 430, 433 to 439). `MOVE.scType`, the share of a throw's own scatter the hooks read, was built for exactly this row and is already set for the slider (0.13) and the splitter (0) since R2.3s3 (251, 252). The changeup was left at 1. 429 even noted that the hang falls by a quarter to a third with the scatter part at 0.7, and didn't draw the conclusion. Three readers didn't name it either.
+- **Measured now** (`r24arch/chhang/`, the head, salted, seeds 104 on, same seeds a side):
+
+| The changeup's weight | Hang, runs per 100 | Runs a team-game | K % |
+|---|---|---|---|
+| 1 (today) | 2.78 | 4.52 | 22.4 |
+| 0.5 | 1.47 | 4.49 | 22.4 |
+| 0 | 0.31 | 4.47 | 22.4 |
+
+  Three seasons a side; more in `out.txt`. Today's level over 45 seasons is 2.33 (434).
+- **MLB, six seasons instead of one** (each season's own estimate, weighted by its error): **1.95 [1.60, 2.29]**; by season 2.33, 2.00, 2.31, 1.83, 1.43, 1.53. The gate used 2025 alone (1.43 [0.53, 2.36]). **So today's game is itself a little above MLB,** and I told the owner it was "about right": corrected.
+- **A weight of about 0.8 puts today's game on MLB's** (a line through the three points and the 45-season level; *estimate*).
+- **What it means for movement:** `build2.patch` missed on this line alone, at 2.48 over 45 seasons. The same dial would bring it to about 2.0 to 2.1 (*estimate, not played*), under the 2.51 limit and inside MLB's six-season interval. It doesn't loosen anything.
+- **Door C was closed on "no lever", which was false. But 3.4i said no more points after it, so reopening is put to the owner,** not taken. If yes: after R2.4f (the sweeper and the mix change what it stands on), with a chance check at 85 % first, and it is the third and last try. If no: only the dial is set.
+- **Setting the dial in the shipped game** is ordinary calibration and goes into R2.4f either way (Claude's default), because that step changes who sees changeups.
+- **Lesson:** "no lever" is a claim and needs a search of the engine's per-type tables, listed, before it decides anything.
+- **The owner agreed to R2.4f's defaults** (443 and the data split), and gave two ideas, now backlog items 23 and 24.

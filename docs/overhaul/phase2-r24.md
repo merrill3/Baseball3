@@ -632,5 +632,6 @@ Not changed: who counts as healthy each morning, the signings, the 13-of-a-kind 
 **The data: 2021-26, caches v3 and v2** (owner's direction, Dec 23: "We should prolly use 2021 to 2026 data"; how, Claude's default). My read by season (`r24b/mix-years.py`, 4.26 million pitches) says the seasons can't simply be pooled, because the mix is moving: sweepers 2.4 % in 2021 to 8.4 in 2026, four-seamers 35.6 to 30.8, sliders 16.7 to 13.1. So:
 - **How often each type is thrown** (the level): 2024-26, today's game.
 - **How each pitch's use changes by batter's side and by count** (the pattern): all six seasons, each season's use against its own level. Steady over the six seasons for the slider, sweeper and changeup by side. **Tested first, type by type:** a pattern that has moved (the sinker's and the curve's by side: log ratio -0.28 to -0.67 and 0.21 to 0.51) takes 2024-26 only.
+- **The changeup's hang goes in too:** `MOVE.scType.CH` from 1 to about 0.8, fitted to MLB 2021-26's 1.95 [1.60, 2.29] (`state.md` 446).
 - **Every type by side x count (8 x 2 x 12 cells) is read,** six seasons making the thin ones (3-0, 0-2 splitters) usable.
 **Goal "mix", 0 of 2 tries. Order: b → f → e → c.**
