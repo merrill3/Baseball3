@@ -7868,3 +7868,4 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **Owner's words:** "my response for most of these questions will just be to match mlb. And I trust you to decide whether to limit the dataset to 2024 to 2026 or use full 2021 to 2026 data, depending on whether its fluctuation over the years is high or low."
 - **Written into `r24/map.md`** section 2, rules 7 (how the seasons are chosen; the test is Claude's default) and 7b (what is still asked).
 - **It settles the open question on pitch aiming (449):** if step 2 finds the aim off MLB's, step 4b goes into R. Claude's reading of the rule, told to the owner.
+- **Added the same day (owner):** "flag the rule that any big decisions that mlb data can't answer come to me for discussion between us." Flagged in `r24/map.md` 7b and in `CLAUDE.md`.
