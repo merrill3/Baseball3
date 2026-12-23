@@ -45,7 +45,7 @@ function bands(p, f) {
   }).join('');
 }
 const clip = 'viewBox="-285 -468 570 512"';
-function plan(id, after, w) {
+function plan(id, after, w, bare) {
   const p = PARKS[id], f = after ? sample(p.fence) : sample(p.draft), o = outline(f), z = 570 / w;
   let s = `<svg width="${w}" height="${w * 512 / 570}" ${clip}>`;
   if (after) s += AROUND[id] ? AROUND[id]() : bands(p, f);
@@ -57,7 +57,7 @@ function plan(id, after, w) {
   if (after) s += `<polyline points="${P(outline(sample(p.draft)))}" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="9 7"/>`;
   for (let i = 1; i < o.length; i++) { const a = -45 + i * 0.5 - 0.25, h = after ? p.wall.find((q) => a <= q[1])[2] : p.draftWall; s += `<line x1="${o[i - 1][0]}" y1="${o[i - 1][1]}" x2="${o[i][0]}" y2="${o[i][1]}" stroke="${color(h)}" stroke-width="${h >= 30 ? 11 : h >= 12 ? 8 : 5}" stroke-linecap="round"/>`; }
   const fs = 14.5 * z * (after ? 1 : 0.8);
-  for (const a of [-41, -18, 0, 18, 41]) {
+  for (const a of bare ? [] : [-41, -18, 0, 18, 41]) {
     const e = a < -40 ? -45 : a > 40 ? 45 : a, near = Math.min(lerp(f, e), lerp(f, e - 4), lerp(f, e + 4)), q = pt(a, near - (Math.abs(a) > 40 ? 52 : 36) * (after ? 1 : 1.5));
     s += `<text x="${q[0]}" y="${q[1] + fs * 0.35}" font-size="${fs}" font-weight="700" text-anchor="middle" fill="#14261a">${Math.round(lerp(f, e))}</text>`;
   }
@@ -76,13 +76,14 @@ function strip(id, w = W - 44) {
   return s + '</svg>';
 }
 (async () => {
-  const out = process.argv[2], ids = process.argv[3].split(','), small = process.argv[4] === 'rows';
+  const out = process.argv[2], ids = (process.argv[3] === 'all' ? Object.keys(PARKS) : process.argv[3].split(',')), small = process.argv[4] === 'rows';
+  const grid = process.argv[4] === 'grid';
   const html = `<style>*{box-sizing:border-box}body{margin:0;width:${W}px;background:#f6f3ec;font:15px/1.35 "Helvetica Neue",Arial,sans-serif;color:#1c1c1c;padding:12px}
   .c{background:#fff;border-radius:12px;padding:10px 4px 12px;margin-bottom:12px}h2{margin:0 8px;font-size:20px}p{margin:2px 8px 6px;color:#444}
   .r{display:flex;align-items:flex-start}.l{font-size:13px;font-weight:700;color:#555;text-align:center}ol{margin:6px 8px 8px;padding-left:20px}li{margin:2px 0}.s{margin:0 8px}.t{font-size:13px;color:#555;margin:4px 0 0}
   .k{font-size:13px;color:#444;margin:0 4px 10px}.k b{display:inline-block;width:18px;height:6px;margin:0 4px 2px 8px;border-radius:3px}</style>
   <div class="k">Distances in feet. Wall:<b style="background:#20404f"></b>low<b style="background:#e07b1a"></b>12 ft or more<b style="background:#b3261e"></b>giant. Dashed white line: the draft.</div>` +
-    ids.map((id) => { const p = PARKS[id]; if (small) return `<div class="c" style="display:flex;margin-bottom:8px;padding:8px 6px"><div>${plan(id, true, 212)}</div><div style="font-size:13px;line-height:1.3;margin-left:6px"><b style="font-size:16px">${p.city}</b><div>${p.reason[0].toUpperCase() + p.reason.slice(1)}.</div><div style="color:#555;margin:4px 0">${p.story.join(' ')}</div>${strip(id, 176)}</div></div>`; return `<div class="c"><h2>${p.city}</h2><p>${p.reason[0].toUpperCase() + p.reason.slice(1)}.</p><div class="r"><div><div class="l">Plain draft</div>${plan(id, false, 142)}</div><div><div class="l">After its fixes</div>${plan(id, true, 254)}</div></div><ol>${p.story.map((t) => '<li>' + t + '</li>').join('')}</ol><div class="s">${strip(id)}<div class="t">The wall laid flat, left pole to right pole (height drawn double)</div></div></div>`; }).join('');
+    (grid ? '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">' : '') + ids.map((id) => { const p = PARKS[id]; if (grid) return `<div style="background:#fff;border-radius:8px;text-align:center;padding:4px 0 2px"><b style="font-size:12px">${p.city.replace('New York', 'NY').replace('Los Angeles', 'LA')}</b>${plan(id, true, 128, true)}</div>`; if (small) return `<div class="c" style="display:flex;margin-bottom:8px;padding:8px 6px"><div>${plan(id, true, 212)}</div><div style="font-size:13px;line-height:1.3;margin-left:6px"><b style="font-size:16px">${p.city}</b><div>${p.reason[0].toUpperCase() + p.reason.slice(1)}.</div><div style="color:#555;margin:4px 0">${p.story.join(' ')}</div>${strip(id, 176)}</div></div>`; return `<div class="c"><h2>${p.city}</h2><p>${p.reason[0].toUpperCase() + p.reason.slice(1)}.</p><div class="r"><div><div class="l">Plain draft</div>${plan(id, false, 142)}</div><div><div class="l">After its fixes</div>${plan(id, true, 254)}</div></div><ol>${p.story.map((t) => '<li>' + t + '</li>').join('')}</ol><div class="s">${strip(id)}<div class="t">The wall laid flat, left pole to right pole (height drawn double)</div></div></div>`; }).join('');
   const br = await chromium.launch(), pg = await br.newPage({ viewport: { width: W, height: 600 }, deviceScaleFactor: 2 });
   await pg.setContent(html); await pg.screenshot({ path: path.resolve(out), fullPage: true, type: 'jpeg', quality: 88 }); await br.close();
 })();

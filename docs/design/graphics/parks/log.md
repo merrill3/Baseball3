@@ -49,6 +49,7 @@ New Mexico's first version (420 ft, 18 ft wall) gave 21 % fewer home runs, wrong
 ## Look 2: the other 27 (Dec 23, 2026; waiting for the owner)
 **The owner, before seeing them:** "Run increase are fine, part of the game. Big walls too. Like Daikin park or even the old Houston park with wonky center field". So (Claude's defaults): Pennsylvania's hillside became a notch in center that climbs to 434 ft, Toronto's triangle keeps its 440 ft, the bridge stone in New York went from 24 to 32 ft, Las Vegas's right wall from 11 to 28 ft. Ideas only, no shape taken.
 **Remake:** `node parks.js`, then `draw.js look2a.jpg NYB,NYC,ORL,PHI,NSH,CHE,DET,IND,MI rows`; `look2b.jpg WI,LA4,SF,PHX,SEA,TOR,BOS,VA,PA rows`; `look2c.jpg CHD,AUS,OH,OKC,DAK,LAT,SD,SLC,LV rows` (with `NODE_PATH` as in look 1; seconds each).
+**All 30 on one picture** (the architect's suggestion): `draw.js look2-all.jpg all grid`.
 **Reasons and histories:** in `parks.js`: `ideas` holds the three reasons, `built` says which one was drawn (1, 2 or 3), `story` is the short history. All Claude's defaults.
 **The five odd parks** keep their ideas (tight block, tracks, ravine, hillside, prairie).
 
@@ -72,5 +73,6 @@ New Mexico's first version (420 ft, 18 ft wall) gave 21 % fewer home runs, wrong
 - New Mexico moved between runs (+14 %, +18 %), so read these to about 4 %.
 
 **For the engine's step 12c:** Pennsylvania's slope is only drawn; the data file has distances and walls, not a hill.
+**Seen on the one picture:** the closest lookalikes are Ohio and Salt Lake (a bite out of right-center; Detroit is near them) and Los Angeles (ramp) and San Francisco (a flat left side).
 **Least sure:** Orlando, Michigan and Las Vegas are all "one side short, one side long" by a smooth curve, so they are the likeliest to feel alike.
 **Owner's verdict:** open.
