@@ -25,7 +25,7 @@
 5. "It looks weird" is enough. Finding out why is our job.
 
 ## The pieces
-**After piece 5, graphics halts** (the owner, Dec 23, 2026: "After pitching is done, let's halt graphics"). Start nothing after it (2c, 4, the last page of 8, or anything else) until the owner says so.
+**After piece 5, graphics halts** (the owner, Dec 23, 2026: "After pitching is done, let's halt graphics", then "Lets stop at step1"): **piece 5 ends at look 0, one plain pitcher that moves right on the live body.** The delivery types wait too. Start nothing after it (2c, 4, the last page of 8, or anything else) until the owner says so.
 
 | # | Piece | Status |
 |---|---|---|
