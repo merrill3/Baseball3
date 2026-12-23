@@ -1,0 +1,12 @@
+Drift check against the base (R2.4 step 1b (state.md 458): the engine 265673ac (the sweeper in), seeds 58-63; base-r24's rule, unchanged)
+  bat ladder: before 74 / 28 / 5, after 74 / 28 / 5 (pass / miss / not built)
+  pitch ladder: before 119 / 26 / 0, after 119 / 26 / 0 (pass / miss / not built)
+  run ledger on seasons 58, 59, 60, 61, 62, 63 (one a seed): band = 7 x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds 58, 59, 60 compared; a value the same on every season: max(4% of the base, 0.001); any part moving more than 0.05 runs a team-game is flagged unless named
+  NOT COMPARED: season seed 58 not in the run
+  NOT COMPARED: season seed 59 not in the run
+  NOT COMPARED: season seed 60 not in the run
+  NOT COMPARED: the run ledger not in the run
+
+0 value(s) moved past their noise band.
+
+incomplete: run every source the base holds (or pass --partial)

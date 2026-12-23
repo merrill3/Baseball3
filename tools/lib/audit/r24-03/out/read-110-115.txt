@@ -1,0 +1,98 @@
+seasons 110-115, n 6
+                           head    build
+runs                      4.536    4.517   -0.019 +- 0.104 
+hr                        1.169    1.143   -0.026 +- 0.043 
+k_pct                     22.42    22.50    +0.08 +- 0.85 
+bb_pct                     8.83     8.75    -0.08 +- 0.36 
+starter_ip_per_start       5.29     5.28    -0.00 +- 0.07 
+starter_ip_share           59.3     59.2     -0.1 +- 0.7 
+era_sd_starters            0.75     0.76    +0.01 +- 0.12 
+babip                    0.2941   0.2956  +0.0014 +- 0.0015 
+whiff                     24.99    25.18    +0.19 +- 0.83 
+busiest                   92.86    89.15    -3.71 +- 6.16 
+k_sd                       5.54     5.54    -0.01 +- 0.36 
+SP K %                    22.02    22.13    +0.11 +- 0.98 
+SP K % spread              4.75     4.89    +0.14 +- 0.24 
+SP size                    4.43     4.87    +0.44 +- 0.09   MLB 4.91
+SP share #1                38.6     39.7     +1.2 +- 1.1   MLB 38.9
+SP share #2                25.0     24.4     -0.6 +- 0.4   MLB 25.3
+SP share #3                18.3     17.1     -1.2 +- 0.4   MLB 17.1
+SP share #4                12.2     11.2     -1.0 +- 0.8   MLB 11
+SP whiff #1 (n 85830)      0.81     1.13    +0.31 +- 0.31   MLB 0.3 (last season's rank)
+SP whiff #2 (n 50870)      0.53     0.31    -0.23 +- 0.38   MLB 1.2 (last season's rank)
+SP whiff #3 (n 35243)      0.09    -0.75    -0.85 +- 0.94   MLB -0.4 (last season's rank)
+SP whiff #4 (n 22920)     -2.31    -1.82    +0.49 +- 0.63   MLB -0.9 (last season's rank)
+SP whiff #5 (n 11162)     -3.65    -2.70    +0.96 +- 1.74   MLB -1.5 (last season's rank)
+RP K %                    23.03    23.07    +0.03 +- 0.79 
+RP K % spread              5.93     5.84    -0.09 +- 0.48 
+RP size                    2.92     3.85    +0.93 +- 0.07   MLB 3.83
+RP share #1                53.3     45.6     -7.7 +- 1.1   MLB 46
+RP share #2                30.1     27.9     -2.1 +- 0.4   MLB 29.4
+RP share #3                13.2     16.2     +3.0 +- 0.8   MLB 15.1
+RP share #4                 3.3      7.6     +4.4 +- 0.8   MLB 6.9
+RP whiff #1 (n 64373)      0.77     0.96    +0.18 +- 0.29   MLB 0.4 (last season's rank)
+RP whiff #2 (n 38360)      0.06    -0.21    -0.27 +- 0.58   MLB 0.7 (last season's rank)
+RP whiff #3 (n 21922)     -2.22    -1.28    +0.94 +- 0.65   MLB 0 (last season's rank)
+RP whiff #4 (n 10281)     -4.70    -1.56    +3.14 +- 1.15   MLB -0.9 (last season's rank)
+RP whiff #5 (n 2995)     -12.19    -2.41    +9.79 +- 3.91   MLB -2.5 (last season's rank)
+FF whiff                  22.02    22.18    +0.16 +- 0.77   MLB 21.9
+SI whiff                  13.55    13.46    -0.09 +- 0.47   MLB 13.7
+FC whiff                  22.84    23.24    +0.40 +- 0.72   MLB 22.9
+SL whiff                  33.14    33.39    +0.26 +- 1.23   MLB 33.5
+ST whiff                  31.45    32.65    +1.20 +- 0.98   MLB 31.5
+CU whiff                  32.73    32.69    -0.04 +- 1.07   MLB 31.7
+CH whiff                  31.29    31.58    +0.29 +- 1.20   MLB 31.1
+FS whiff                  34.08    35.04    +0.96 +- 2.97   MLB 34.5
+FF|SP whiff               21.40    21.54    +0.14 +- 0.91   MLB 20.9
+SI|SP whiff               13.08    12.96    -0.12 +- 0.56   MLB 12.7
+FC|SP whiff               22.81    22.86    +0.05 +- 0.99   MLB 22.0
+SL|SP whiff               32.10    32.47    +0.38 +- 1.42   MLB 32.1
+ST|SP whiff               30.46    31.67    +1.21 +- 0.52   MLB 31.0
+CU|SP whiff               31.79    32.11    +0.32 +- 0.88   MLB 31.6
+CH|SP whiff               30.74    30.93    +0.19 +- 1.26   MLB 30.6
+FS|SP whiff               32.94    34.02    +1.08 +- 2.66   MLB 33.0
+FF|RP whiff               22.74    23.10    +0.36 +- 0.88   MLB 23.2
+SI|RP whiff               14.13    14.05    -0.08 +- 0.49   MLB 14.8
+FC|RP whiff               22.82    23.81    +0.99 +- 0.73   MLB 24.2
+SL|RP whiff               34.22    34.39    +0.17 +- 1.57   MLB 34.9
+ST|RP whiff               32.65    33.63    +0.98 +- 1.58   MLB 31.9
+CU|RP whiff               34.49    34.26    -0.23 +- 1.53   MLB 32.0
+CH|RP whiff               32.60    32.96    +0.36 +- 1.25   MLB 32.0
+FS|RP whiff               36.03    36.64    +0.60 +- 4.29   MLB 36.8
+FF use                     32.3     32.0     -0.3 +- 1.3   MLB 31.5
+SI use                     15.2     16.0     +0.8 +- 0.8   MLB 16.0
+FC use                      8.8      8.1     -0.7 +- 0.8   MLB 7.9
+SL use                     14.5     13.6     -0.9 +- 1.0   MLB 14.0
+ST use                      7.8      7.7     -0.1 +- 0.5   MLB 7.8
+CU use                      7.4      8.9     +1.5 +- 0.9   MLB 8.6
+CH use                     10.6     10.5     -0.0 +- 0.8   MLB 10.6
+FS use                      3.3      3.1     -0.3 +- 0.5   MLB 3.3
+FF|SP use                  29.6     32.0     +2.4 +- 1.6   MLB 32.1
+SI|SP use                  14.2     14.7     +0.4 +- 1.3   MLB 14.9
+FC|SP use                  11.9      8.2     -3.7 +- 1.1   MLB 8.0
+SL|SP use                  12.5     12.0     -0.5 +- 1.3   MLB 12.2
+ST|SP use                   7.3      6.6     -0.7 +- 0.8   MLB 6.8
+CU|SP use                   8.3     11.1     +2.8 +- 1.2   MLB 10.5
+CH|SP use                  12.7     12.2     -0.5 +- 1.0   MLB 12.0
+FS|SP use                   3.5      3.2     -0.3 +- 0.8   MLB 3.4
+FF|RP use                  36.2     32.1     -4.2 +- 1.9   MLB 30.7
+SI|RP use                  16.7     17.9     +1.2 +- 1.3   MLB 17.4
+FC|RP use                   4.5      8.0     +3.5 +- 1.2   MLB 7.7
+SL|RP use                  17.2     15.8     -1.4 +- 0.9   MLB 16.6
+ST|RP use                   8.6      9.3     +0.8 +- 0.9   MLB 9.3
+CU|RP use                   6.2      5.8     -0.3 +- 0.6   MLB 6.1
+CH|RP use                   7.6      8.2     +0.6 +- 0.8   MLB 8.6
+FS|RP use                   3.0      2.8     -0.2 +- 0.8   MLB 3.1
+ST platoon                 6.96     6.60    -0.37 +- 1.28   MLB 4.61-8.35
+SL rv                     0.103    0.081   -0.022 +- 0.125 
+ST rv                     0.084   -0.019   -0.103 +- 0.209 
+FF speed                   93.5     93.4     -0.0 +- 0.2 
+SI speed                   92.8     92.8     -0.0 +- 0.3 
+FC speed                   88.5     88.6     +0.1 +- 0.3 
+SL speed                   85.5     85.6     +0.2 +- 0.3 
+ST speed                   81.8     81.6     -0.2 +- 0.3 
+CU speed                   78.9     79.0     +0.1 +- 0.5 
+CH speed                   85.2     85.1     -0.2 +- 0.2 
+FS speed                   84.3     84.2     -0.1 +- 0.3 
+ST ride                    0.87     0.90    +0.03 +- 0.31 
+ST side                  -13.32   -13.50    -0.18 +- 0.32 

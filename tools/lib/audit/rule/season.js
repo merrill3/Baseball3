@@ -1,5 +1,5 @@
 // One season of a copy of the repo, as the judge and the by-pitch card read it (R2.4 step 1b; r24b2/season.js made general): the
-// league line, every pitch type's rates by batter's side and role (the card's rows, map rule 9b), and each type's median movement.
+// league line, every pitch type's rates by batter's side and role (the card's rows, map rule 9b), each type's median movement, and the arsenals (arsenal.js).
 //   node tools/lib/audit/rule/season.js prepare COPY [FROM]      a salted copy (js, tools, index.html) of this repo, or of FROM, to play from
 //   node tools/lib/audit/rule/season.js SEED OUT.json --root=COPY [--levers='{"TYPE.ST.reach":1.085,"CPU.pitch.use.SL":1.1}'] [--rule=RULE.json] [--unsalted]
 // Salted: every pitcher's own movement draws hang on the seed ("SEED-" before the id), as every fit and judge since R2.4a. OUT is
@@ -24,7 +24,7 @@ if (process.env.B3_RULE_TWEAK) { // loaded into the engine's sandbox by tools/li
       o[last] = lev[k];
     }
     if (B3.tune.moveClear) B3.tune.moveClear();
-    const G = globalThis.__b3rule = { B3 }, cr = B3.season.create;
+    const G = globalThis.__b3rule = { B3, w: require('../../leagueline.js').watch(B3) }, cr = B3.season.create;
     B3.season.create = function (Lg) { const S = cr.apply(this, arguments); G.L = Lg; G.S = S; return S; };
   };
 } else if (pos[0] === 'prepare') prepare(path.resolve(pos[1]), path.resolve(pos[2] || HERE)); else play();
@@ -68,12 +68,14 @@ function play() {
   delete require.cache[__filename];
   const P = require(path.join(root, 'tools/pitchladder.js')), LL = require(path.join(root, 'tools/lib/leagueline.js'));
   const RV = JSON.parse(fs.readFileSync(path.join(root, 'tools/lib/audit/r21f-targets.json'), 'utf8')).rv['2025'], WT = JSON.parse(fs.readFileSync(path.join(__dirname, 'mlb-card.json'), 'utf8')).woba;
-  const { rows, bad } = P.play({ games: 2430, seed }), { B3, L: Lg, S } = globalThis.__b3rule, line = LL.line(B3, Lg, S, null, 0, 0);
+  const { rows, bad } = P.play({ games: 2430, seed }), { B3, L: Lg, S } = globalThis.__b3rule, line = LL.line(B3, Lg, S, globalThis.__b3rule.w, 0, 0);
   for (const k in line) if (k === 'league.seconds' || k === 'league.save_mb' || k.startsWith('real.') || k.startsWith('league.hr_leader')) delete line[k];
   const { types, move } = tally(rows, RV, WT), b = B3.stats.constants(Lg, S).bat;
   line.babip = (b.H - b.HR) / (b.AB - b.K - b.HR + (b.SF || 0)); line.whiff = types.all.whiff;
+  const starter = {}; for (const r of rows) if (r.start) starter[r.g + '|' + r.pid] = 1;
+  const arsenal = require('./arsenal').read(rows, starter, B3, S);
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
-  fs.writeFileSync(out, JSON.stringify({ seed, align: bad.align, engine: engineOf(root), salted, levers: opt.levers || null, rule: stamp, line, types, move }));
+  fs.writeFileSync(out, JSON.stringify({ seed, align: bad.align, engine: engineOf(root), salted, levers: opt.levers || null, rule: stamp, line, types, move, arsenal }));
   console.log(out, 'align', bad.align, 'runs', line['league.runs'].toFixed(3));
 }
 

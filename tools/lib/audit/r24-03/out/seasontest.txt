@@ -1,0 +1,18 @@
+== st-build-1
+1 problem(s):
+  a season took 120.7 s (the cap is 90 s, owner's choice, Dec 12)
+== st-build-2
+1 problem(s):
+  a season took 109.4 s (the cap is 90 s, owner's choice, Dec 12)
+== st-build-3
+1 problem(s):
+  a season took 108.0 s (the cap is 90 s, owner's choice, Dec 12)
+== st-head-1
+1 problem(s):
+  a season took 135.7 s (the cap is 90 s, owner's choice, Dec 12)
+== st-head-2
+1 problem(s):
+  a season took 139.7 s (the cap is 90 s, owner's choice, Dec 12)
+== st-head-3
+1 problem(s):
+  a season took 114.4 s (the cap is 90 s, owner's choice, Dec 12)

@@ -1,0 +1,18 @@
+season 2027 (seed 58): 2433 games, 730503 pitches, 108.0 s
+season 2028 (seed 59): 2430 games, 729065 pitches, 120.9 s
+pass 1: 2253 player-seasons
+pass 2: 1459568 pitches -> /tmp/batladder-U4Jjic/tables/players.json.gz
+batladder: 7669 pitches unmatched, 52 without a run value
+season 2027 (seed 58): 2431 games, 720327 pitches, 110.8 s
+season 2028 (seed 59): 2430 games, 719560 pitches, 100.4 s
+pass 1: 2251 player-seasons
+pass 2: 1439887 pitches -> /tmp/batladder-JfXXaP/tables/players.json.gz
+batladder: 8087 pitches unmatched, 57 without a run value
+batladder: 848 s
+Drift check against the base (R2.4 step 1b (state.md 458): the engine 265673ac (the sweeper in), seeds 58-63; base-r24's rule, unchanged)
+  bat ladder: before 74 / 28 / 5, after 74 / 28 / 5 (pass / miss / not built)
+  pitch ladder: before 119 / 26 / 0, after 119 / 26 / 0 (pass / miss / not built)
+  run ledger on seasons 58, 59, 60, 61, 62, 63 (one a seed): band = 7 x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds 58, 59, 60 compared; a value the same on every season: max(4% of the base, 0.001); any part moving more than 0.05 runs a team-game is flagged unless named
+0 value(s) moved past their noise band.
+
+incomplete: run every source the base holds (or pass --partial)

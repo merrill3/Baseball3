@@ -12,7 +12,7 @@
 | 1b | One shared judge | Can one tool test any step's rule before the step is sent? (tools only) | tooling | the routine's T1 | **done** (458, 462): `tools/lib/audit/rule/` |
 | | **B. What gets thrown** | | | | |
 | 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | **done** (454, 459, 460) |
-| 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | the trial sent (`03-arsenals.md`); 0 of 2 used |
+| 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | the trial works (461); round 4, then a reader (465); 0 of 2 used |
 | 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | 0 of 2 |
 | 4b | Aim | Do pitches end up where MLB's do, by type, side and count? | ship; **in** (459: place 2.5 in and height 2.8 in off, limit 1) | 351, 361 | 0 of 2 |
 | 4c | The platoon edge | Is facing the opposite hand worth to a hitter what it is in MLB? (ours is about half) | measure first, then ship | new, 460 | 0 of 2 |
@@ -58,6 +58,8 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 4. **Every guard names its script,** and the script has been run on today's engine. **Every file, stored season, patch and data set the brief names is checked to exist on the branch it starts from** (added Dec 23: 1b's brief named three that didn't).
 5. **Targets come from all the seasons that hold still,** with their intervals.
 6. **A second reader has replayed 1 and 2,** not only read the text.
+
+7. **If the step redraws players or the league,** head and build of one seed are two different leagues: guards are sized on unpaired noise (465; steps 11 and 12 too).
 
 **When a run stops because of the plan** (not because of the engine): the whole plan is rehearsed to the end on old seasons, judge included, before it goes out again. Movement's stops were found one at a time, a run each. **A second such stop on the same step: the owner is told, with what it cost, before anything more is sent on it.**
 

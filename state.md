@@ -8324,6 +8324,96 @@ MLB's 2024-26 side x count ratio for all eight types replaces `behind` and `putA
 - **Rulings (Claude's defaults, by the owner's match-MLB rule):** step 4b goes in, as the fork set before any number said. **A step 4c, the platoon edge,** is added: whiffs by side already fit (445), so it first measures where the missing half sits (contact quality, called pitches, walks). Matchups go to step 12.
 - **The architect's predictions (2b):** choice gaps right (changeups by side, sinkers by count); aim going in right; "the platoon edge grows by a tenth to a third" about right in size and too small to matter; "aim is off mostly for breaking balls low" **wrong:** it is off in side for breaking balls and changeups, and in height for fastballs.
 
+## 461. Step 3, arsenals, first half: the trial and its rule (Dec 23, 2026; a cloud session on `claude/r24-03-arsenals`)
+
+*Trial only: `js/` on the branch is unchanged. Plan written before any result: `tools/lib/audit/r24-03/fork.md`. The build is `trial.patch` (applies to `js/` as it stands), the numbers `fit.json` and `point-byrole.json`, the seasons `out/seasons/` (head and build, 104-115), every printed table in `out/`. Engine: today's (`gametest.js` checksum 265673ac), salted copies, one season a seed. Seeds 161-172, 79-90 and 97-99 weren't played.*
+
+### The answer: **one point puts every gate and guard inside, but the rule isn't ready to judge it**
+- **Every line is inside together,** on all 12 seasons (104-115) and on the six no fit had seen (110-115: 53 season lines, none missed); gates 1 to 5: 43 of 43 numbers; the script guards below. **It needs one lever the packet doesn't name (new): `CPU.pitch.relief`, a reliever's factor on `use`.** With the packet's levers only, relievers' sliders miss (14.6 % of pitches, at least 15.5 needed; 14.3 on the unseen six).
+- **The chance to pass is too low: 14.8 % at 6 seasons, 24.8 % at 12, 36.5 % at 24.** The packet asks for 85 % at 12.
+- **The other way works:** today's engine passes 0 % of the time, the half-way build (the two arms' seasons averaged) 0 %, both stopped by relievers' first pitch (53.3 and 49.4 %, at most 48.5). Today's engine misses 31 of gates 1 to 5's 43 numbers, the half-way build 23.
+- **Mostly it's the bands, not the build (*measured*).** A build whose whiffs, walks, strikeouts, runs and workloads average *exactly* the head's, with the engine's real season-to-season noise, passes 49.8 / 72.7 / 87.2 % at 6 / 12 / 24. New arsenals change every generated player, hitters too, so head and build of one seed are two different leagues: the pairing no longer takes the noise out, and these bands were sized in steps where it did.
+- **One line is really off centre: whiffs on relievers' sweepers,** 33.5 a 100 swings (head 32.5, MLB 31.9), +1.05 ± 0.93. Alone it passes 58 % of the time at 12. **It is inside only because its band is made from noise:** 2 SE is 1.2 points on 12 seasons; the same rule on 104-109 alone allowed 0.63, and there it was outside.
+
+**For the architect to choose (nothing was changed to pass):**
+| Choice | Chance at 6 / 12 / 24 | Note |
+|---|---|---|
+| As it stands | 14.8 / 24.8 / 36.5 % | |
+| Bands of 3 SE where the plan says 2, and BB % at the larger of 0.3025 and 3 SE | 60.5 / 78.4 / 88.2 % | 24 judge seasons would do; 161-172 are 12 |
+| 3 SE, and no line of its own for relievers' sweepers | 64.8 / 83.0 / **92.2** % | needs no new lever |
+| 3 SE, and the sweeper line brought to the head's level (with the other whiffs, BB %) | 77.0 / **90.2** / 96.0 % | an upper limit; needs a lever for that line, see below |
+
+*Claude's pick:* the third row, with 24 judge seasons (161-172 and twelve more to be named): 3 SE bands, and sweepers' whiffs judged on both roles together, as 445's band already does (32.2 of at most 32.9), since the slip is about a point on 9 % of relievers' pitches. At 12 seasons it is just short (83.0 %). No named lever fits it: the Mastery step by rank would lower the wrong pitches (relievers' third pitch already misses 1.2 fewer than the league's, MLB 0.0), and `GEN.roleGrades` would lower all eight types where five are under MLB's.
+
+### Gates and guards (12 seasons, 104-115, ± is 95 % on the paired difference, n = 12; leagues 101-130, n = 7,194 starters and 10,806 relievers)
+| | Head | Build | Band | MLB 2024-26 | |
+|---|---|---|---|---|---|
+| 1 Size, starters / relievers | 4.43 / 2.85 | **4.87 / 3.81** | 4.81-5.01 / 3.73-3.93 | 4.91 / 3.83 | in |
+| 2 Share with each size (12) | 9 out | all within 1.5 | ± 4 points | | in |
+| 3 Ownership (16) | 10 out | all within 2.5 | ± 5 points | | in |
+| 4 Pairs, five x two roles | 8 out | all within 0.03 | interval or ± 0.10 | CH+FS .15/.09, SL+ST .71/.53 | in |
+| 5 Slopes: SI on arm, SI on ride, ST on arm | 2 out | -0.99, -0.75, -0.56 | half of MLB's | -1.00, -0.77, -0.53 | in |
+| 6 Starters' 1st, 2nd, 3rd pitch, % | 38.8 25.0 18.4 | 39.6 24.3 17.2 | ± 2.5 | 38.9 25.3 17.1 | in |
+| 6 Relievers' | **53.3** 30.2 13.2 | 45.5 27.9 16.4 | ± 2.5 | 46.0 29.4 15.1 | in |
+| Runs | 4.519 | 4.514 (-0.005 ± 0.068) | 4.285-4.615 | | in |
+| HR | 1.146 | 1.152 (± 0.030) | 1.040-1.240 | | in |
+| K % | 22.35 | 22.40 (+0.06 ± 0.43) | 21.79-23.21 | | in |
+| BB % | 8.72 | 8.85 (+0.12 ± 0.25) | 8.42-9.03 | | in, tight |
+| Whiff, all; BABIP | 24.89; .2947 | 25.05; .2940 | 23.90-25.87; .2890-.3005 | | in |
+| Whiff FF SI FC CU CH FS | 22.0 13.5 22.8 32.5 31.3 33.9 | 22.1 13.4 23.0 32.4 31.5 35.0 | head ± 0.5 to 2.0 | 21.9 13.7 22.9 31.7 31.1 34.5 | in |
+| Whiff, relievers: FF SI FC SL **ST** CU CH FS | 22.8 14.1 23.3 34.1 32.5 34.4 32.6 35.7 | 23.0 14.1 23.7 34.3 **33.5** 33.9 32.9 36.6 | no farther from MLB + 2 SE | 23.2 14.8 24.2 34.9 31.9 32.0 32.0 36.8 | in; ST limit 33.7 |
+| Use, starters: FF SI FC SL ST CU CH FS | 29.3 14.6 11.9 12.7 7.4 8.4 12.3 3.4 | 31.8 15.1 8.1 12.1 6.7 10.8 12.1 3.4 | head's miss + 0.5, or 1.0 | 32.1 14.9 8.0 12.2 6.8 10.5 12.0 3.4 | in |
+| Use, relievers | 36.4 16.8 4.6 17.2 8.5 6.0 7.3 3.3 | 31.8 17.6 7.8 16.2 9.3 6.0 8.3 3.0 | the same | 30.7 17.4 7.7 16.6 9.3 6.1 8.6 3.1 | in |
+| K % between pitchers, spread | 5.50 | 5.43 (± 0.23) | 5.20-5.80 | | in |
+| Sweeper: speed, ride, side | 81.8, 0.9, -13.3 | 81.7, 0.9, -13.4 | 81.49-83.55, 0.15-1.60, -16.32 to -11.30 | | in |
+| Sweeper whiff; slider whiff; platoon | 31.6; 32.9; 6.7 | 32.2; 33.3; 6.6 | 30.46-32.86; 32.05-34.12; 4.61-8.35 | 31.5; 33.5 | in |
+| Run value a 100, SL; ST | 0.08; 0.02 | 0.08; 0.04 | up to 0.18; 0.36 | -0.27 to 0.04; -0.28 to 0.15 | in |
+| Starters' innings a start; ten busiest relievers | 5.28; 91.2 | 5.27; 89.4 | 5.18-5.38; 86.6-95.7 | | in |
+| Mastery's worth, build / head | | 1.04 [0.98, 1.11] | not wholly outside 0.80-1.20 | | pass |
+| Velocity's worth | | 1.01 [0.94, 1.08] | the same | | pass |
+| Ladder values moved, seed 58 | 0 | 2 of 1,481 (0.14 %) | at most 1 % | | pass; the moves below |
+| A season's time, median of 3 in turn | 70.5 s | 73.4 s (+4.2 %) | at most +5 % | | in, close |
+| The finished save; its export | 3.00 MB; 552 KB | 3.13 MB; 573 KB (+4.6 %) | under 5 MB (D) | | in |
+| An old save | | opens on day 60, pitchers unchanged, played to the end (runs 4.48, K 22.4 %) | | | pass |
+| `test.js` | all 349 pass | 7 of 349 fail, below | | | |
+| `gametest.js 1000 7`; `boot-check.js` | pass; pass | pass; pass | | | pass |
+| `seasontest.js` 1, 2, 3 | rules pass | rules pass | | | the 90 s cap missed by both (108 to 140 s with four jobs at once) |
+
+- **`lint`:** no fault, every guard's script run on today's engine (one note: gates 1 to 5 state no "off" build; the half-way build stands in, 23 missed). Its first run found a real one, the ladder check's command lacking `--partial`; fixed, no band touched.
+- **Ladders, the two moves:** the attack angle's tenth tier 6.42 to 5.89 (2.1 bands; hitters' own rating, so redrawn hitters: *hypothesis*), and the count of pitches in one table, 819 to 1,084 (more pitches a pitcher). **Verdicts:** 12 turned to pass, 7 to miss, none of the seven past its noise band: hitters' top exit speeds (93.18 to 93.08), exit speed at 25-50 degrees (89.02 to 88.83), whiffs across the plate (0.98 to 1.18, MLB 0.86), sweepers' and changeups' side angle of approach, the splitter's side link (0.082 to 0.049, MLB 0.091), hanging changeups (2.1 to 2.6 runs, MLB 1.4). *Hypothesis:* other pitchers and hitters, not a changed rule; one seed can't say.
+- **Tests the real build must change (Claude's reading):** three test the old way and need rewriting (arsenal sizes 3 to 6, sweepers "on top", the put-away pitch); one finds `pit.relief` missing from the placeholder inputs (a build detail); two (Hands' errors, Command's aim) compare small samples whose pitch mix changed (*hypothesis*, not chased); one is the copy's missing style sheet, not the build.
+
+### Strikeouts, before and after (the two predictions)
+| K % | Head | Build | Difference, 12 seasons | Unseen six |
+|---|---|---|---|---|
+| Starters | 21.91 | 21.96 | +0.05 ± 0.46 | +0.11 ± 0.98 |
+| Relievers | 23.02 | 23.08 | **+0.06 ± 0.47** | +0.03 ± 0.79 |
+
+- **The owner's** ("relievers' strikeouts about the same"): **right.** The extra pitches are worse, as said (relievers' 4th misses 1.7 fewer a 100 swings than the league's, the 5th 2.7), and the better ones make up for it. 461a found no surprise effect in MLB and the engine has none.
+- **The architect's:** gates 1 to 5 easy: right. 6 needs item 5: right (without it the first pitch is about 6 points low). Runs under 0.05: right (-0.005 ± 0.068). Save +3 to 5 %: right (+4.6 %), though the head's is 3.00 MB here, not 3.96. The hard guard is relievers' whiffs by type: **right about the guard, wrong about the cause and the cure.** No Mastery step by rank is needed: relievers' whiffs by rank are now +0.9 -0.2 -1.2 -1.7 -2.7 against MLB's +0.4 +0.7 0.0 -0.9 -2.5 (last season's rank), and the head's were far steeper (4th -4.6, 5th -11.0).
+
+### What moved that wasn't expected
+- **One `use` number a type can't fit both roles.** Relievers who own a sweeper or slider throw it more, a four-seamer or changeup less. The factors: FF 0.75, SI 1.01, FC 1.18, SL 1.15, ST 1.38, CU 0.94, CH 0.75, FS 1.00.
+- **Relievers' sweepers miss more bats.** *Measured* on 12 leagues without games: their owners now have a lower arm angle (33.1 against 35.4 degrees, as gate 5 asks) and a little more side and spin; Mastery and Velocity are the same. *Hypothesis:* that is part of the point; the rest may be noise. My guess before 110-115 that it was all those six leagues' luck was **wrong** (+0.98 there); the same guess for BB % was right (+0.33, then -0.08).
+- **The Overall, on leagues:** starters 50.5 to 49.8, relievers 50.4 to 51.2; Arsenal 48.1 to 48.0 and 51.4 to 51.8. So relievers gain 0.8 on the page; the baseline would want a refit in the build.
+- **Speeds don't move:** splitter 84.2 both (MLB 86.5), sweeper 81.7 (82.5). The by-pitch card (`out/card.txt`) reads as the head's.
+
+### Decisions (all Claude's defaults)
+- A whole set drawn at once, not pitch by pitch: one number, one lever.
+- The liking (size 0.6, capped at 1 above): the least that puts relievers' first two pitches right.
+- The new `relief` factor: tried because the numbers showed no named lever could do it; `named` stays stored beside it (`point-named.json`, `out/seasons/named-*`).
+- Three of the five fitting rounds used; both points fixed and pushed before 110-115 were played.
+- The rule's 19 bands in standard errors frozen on 104-115, as the plan said.
+- A save limit of 5 MB, since the packet sets none.
+- `season.js` (shared) also stores arsenal shares now; `test.js rule` passes.
+
+### Not verified
+- The build in `js/` with the owner's own saves and screens: the pitch card and player page weren't looked at.
+- Relievers' role changes: head and build have different pitchers, so no one can be followed across.
+- The half-way build is an average of the two arms' numbers, not a played engine.
+- Bands frozen on the same 12 seasons they are then tried on; 110-115 are the only clean read, and only the levers were blind to them. For one check I also looked at the ratings (no games) of leagues 113-115.
+- The two small-sample test failures' cause.
+
 ## 461a. Does adding a pitch make the old ones harder to hit? (Dec 23, 2026; the owner's idea; the architect's test, `r24arch/surprise/`)
 - **Rules set before any result** (header of `surprise.py`): back-to-back seasons, a truly new type at 5 % or more, renamed pitches and pitchers who dropped one left out; old pitches read against the same type, side, count, role and season; last season's own value and the change in speed and movement held.
 - **No boost seen** (*measured*). 2024-26 (146 pitchers' winters with a new pitch, 494 old pitches, against 537 with no change): whiffs a swing **-0.22 points [-0.74, +0.31]**, runs saved per 100 **-0.04 [-0.18, +0.12]**. 2021-23, the same test: +0.33 [-0.41, +1.01] and -0.09 [-0.28, +0.06].
@@ -8346,3 +8436,10 @@ MLB's 2024-26 side x count ratio for all eight types replaces `behind` and `putA
 - The graphics architect owns `docs/design/graphics/` from here, on `claude/graphics-architect`; hand-off in `architect.md` there. This session keeps R. The one tie: the park shapes the owner picks come back as a data file before step 12c.
 - **How the two architects talk:** files are the truth and messages point to them; each edits only its own (graphics: `docs/design/graphics/`; this one: everything of R); messages for engine questions, the park shapes, merges, engine changes that touch graphics, and the owner's words that belong to the other side. Neither's message counts as the owner's yes.
 - **Raised with the graphics architect:** where players are seen in the game (the agreed view is top-down with a strike-zone plot) and how so many different motions fit in a page with no downloads; to be settled with the owner before the body is built.
+
+## 465. Step 3's trial reviewed; one more round before the reader (Dec 23, 2026; the architect, session 3)
+- **Checked:** `js/` untouched; the patch read; runs, K % and BB % recomputed from the stored seasons agree with 461. Same-seed correlation of head and build: runs -0.15, K % -0.31, BB % -0.44, so pairing takes no noise out here, as 461 says.
+- **Rulings (Claude's defaults):** `relief` and `liking` accepted. Guards at 2 SE go to 3 SE, BB % to the larger of 0.3025 and 3 SE: **by the owner's noise check** (charter 5.6), since a build equal to the head fails about 27 % of the time at 12 seasons. **Set before the next seasons, all alike, no MLB interval moved.** Relievers' sweepers keep their line: 461 offered to drop it, but `TYPE.ST.reach` is a lever, and its refit after arsenals was planned.
+- **The architect's own planning fault:** the guards were sized for steps where head and build share a league; a step that redraws every player needs the wider ones. Rule for later steps that redraw players (11, 12): **guards are sized on unpaired noise.** The gate caught it before a try was used.
+- **Round 4** (no try used): the refit, six unseen seasons (116-121), what the wider bands still catch, two tests' failures looked into, the pitch card with bigger arsenals. Then a second reader, then the build.
+- **Predictions settled:** the owner's (relievers' K % about the same) was right: 23.02 to 23.08 (+0.06 +- 0.47). The architect's worry (relievers' extra pitches too good, a Mastery step needed) was wrong.

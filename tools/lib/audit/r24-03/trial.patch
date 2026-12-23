@@ -1,0 +1,324 @@
+diff --git a/js/core/manager.js b/js/core/manager.js
+index fd57e03..e704ee4 100644
+--- a/js/core/manager.js
++++ b/js/core/manager.js
+@@ -98,7 +98,7 @@
+       const P = C().pitch, r = g.rng, Z = B3.data.ZONE;
+       const pit = g.teams[d.side].inp[d.pitcher].pit;
+       const w = d.pitches.map((t) => {
+-        let x = (P.use[t] || 1) * B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t])); // by its movement (Session 30: per type; Session 34: below and above average; R2.1c: q, was the grade; R2.1d: as the hooks read it at the norm's release and the mean park, his own draws in)
++        let x = (P.use[t] || 1) * (pit.relief ? P.relief[t] || 1 : 1) * B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t]), pit.resid[t] && pit.resid[t].u); // by its movement (Session 30: per type; Session 34: below and above average; R2.1c: q, was the grade; R2.1d: as the hooks read it at the norm's release and the mean park, his own draws in)
+         if (fast(t) && d.balls - d.strikes >= 2) x *= P.behind;
+         if (d.strikes === 2 && t === pit.putAway) x *= P.putAway;
+         return x;
+diff --git a/js/core/overall.js b/js/core/overall.js
+index 0d34416..3aaab4f 100644
+--- a/js/core/overall.js
++++ b/js/core/overall.js
+@@ -217,11 +217,12 @@
+     e = e || B3.ratings.effective(p);
+     const P = B3.tune.CPU.pitch, A = ARSENAL;
+     const ts = twoStrike === undefined ? A.twoStrike : twoStrike;
+-    const mult = {};
++    const mult = {}, own = {};
++    for (const t of p.pitches) own[t] = B3.ratings.residOf(p, t).u;
+     for (const t of p.pitches) mult[t] = B3.ratings.masteryQ(t, e.mastery[t]); // Mastery's inches (R2.1c; was its grade)
+     const share = (kind) => {
+       const x = p.pitches.map((t) => {
+-        let v = (P.use[t] || 1) * B3.ratings.usePull(t, mult[t]);
++        let v = (P.use[t] || 1) * (p.role && p.role !== 'SP' ? P.relief[t] || 1 : 1) * B3.ratings.usePull(t, mult[t], own[t]);
+         if (kind === 1 && FAST[t]) v *= P.behind;
+         if (kind === 2 && t === e.putAway) v *= P.putAway;
+         return v;
+diff --git a/js/core/pitchcard.js b/js/core/pitchcard.js
+index 8efb05d..f4c1fb3 100644
+--- a/js/core/pitchcard.js
++++ b/js/core/pitchcard.js
+@@ -77,7 +77,7 @@
+     }
+     // His usual mix (R2.1g, Claude's default): the CPU's weights at an even count (B3.manager's pitch choice before the count terms).
+     const CP = T.CPU && T.CPU.pitch ? T.CPU.pitch : { use: {} };
+-    const wt = pitches.map((x) => (CP.use[x.code] || 1) * B3.ratings.usePull(x.code, T.moveExpect(x.code, pit.q[x.code] || 0, pit.spin, pit.resid[x.code])));
++    const wt = pitches.map((x) => (CP.use[x.code] || 1) * (pit.relief ? CP.relief[x.code] || 1 : 1) * B3.ratings.usePull(x.code, T.moveExpect(x.code, pit.q[x.code] || 0, pit.spin, pit.resid[x.code]), pit.resid[x.code] && pit.resid[x.code].u));
+     const wsum = wt.reduce((a, b) => a + b, 0) || 1;
+     pitches.forEach((x, i) => { x.use = round(100 * wt[i] / wsum, 1); x.lgSpeed = T.MOVE.at.speed[x.code] === undefined ? null : round(T.MOVE.at.speed[x.code], 1); });
+     const angle = Math.round(pit.armAngle);
+diff --git a/js/core/players.js b/js/core/players.js
+index 8374e7c..b761ef0 100644
+--- a/js/core/players.js
++++ b/js/core/players.js
+@@ -110,20 +110,22 @@
+     // R2.0b: 10 lower (Claude's default; it kept its own scale, an average starter 60, through R2.0a), the starters' bounds the
+     // scale's (were 20-99 on the old scale).
+     stamina: { SP: [50, 12.2, 1, 99], LR: [18, 1.5, 15, 22], RP: [13.5, 1.5, 10, 18] },
+-    // Arsenal sizes (owner's choice, Session 2: starters 3-6, mostly 4, 6 very rarely; relievers 2-4, mostly 2, 4 very rarely).
+-    size: { SP: { 3: 22, 4: 48, 5: 26, 6: 4 }, RP: { 2: 55, 3: 37, 4: 8 } },
+-    // Pitch types: a fastball first (four-seam or sinker), then a breaking or off-speed pitch, then any; weights from
+-    // MLB's usage (most pitchers throw a slider; starters and left-handers more change-ups).
+-    primary: { FF: 65, SI: 35 },
+-    second: { SP: { SL: 12, CU: 5, CH: 7, FS: 0.8 }, RP: { SL: 12, CU: 3.5, CH: 3.5, FS: 1 } },
+-    rest: { SP: { SL: 8, CU: 5, CH: 7, FS: 0.6, FC: 4.5, FF: 4, SI: 3.5 }, RP: { SL: 6, CU: 4, CH: 3, FS: 1, FC: 4, FF: 3, SI: 3 } },
+-    lefty: { CH: 1.4 },  // left-handers throw more change-ups
+-    // Who throws a sweeper (R2.4b; Claude's default; owner's choice, Dec 23, 2026: arsenal sizes follow MLB's, so it comes on top of the
+-    // other pitches). Drawn from the player's id (B3.ratings.idZ), so no other draw of a league moves. By role, of those with a slider:
+-    // swap it for a sweeper, or have both; of those without one: give one. x the arm angle's factor (slot: [under these degrees,
+-    // factor]) and the left-handers' (left). Fitted on 30 leagues to MLB 2025 (tools/lib/audit/r24b2). null: no sweepers.
+-    sweeper: { SP: { swap: 0.146, both: 0.244, give: 0.556, left: 0.75 }, RP: { swap: 0.046, both: 0.19, give: 0.643, left: 1 },
+-      slot: [[25, 1.57], [35, 1.33], [45, 0.88], [200, 0.66]], max: { SP: 6, RP: 4 } },
++    // Arsenals (R2.4 step 3; owner's choice, Dec 23, 2026: they follow MLB's; how is Claude's default). The size by role from MLB's shares
++    // (size). Then one whole set of that many types is drawn from every set of that size with a four-seamer or a sinker in it, each
++    // weighed by the product of its types' weights (by role and hand), its pairs' pulls (pairs, by role: the ones MLB keeps apart or
++    // together) and its types' shape pulls (shape: a log weight an MLB SD of the pitcher's four-seam speed, arm angle, four-seam spin
++    // and four-seam ride for the arm angle; only where MLB showed one on a season not fitted). Fitted on 30 leagues to MLB 2024-26's
++    // owning at 3 % of pitches (tools/lib/audit/r24-03/fitdraw.py).
++    arsenal: {
++      size: { SP: { 2: 0.1, 3: 5.4, 4: 29.7, 5: 37.7, 6: 22.7, 7: 4.4 }, RP: { 2: 9.0, 3: 28.9, 4: 37.0, 5: 20.1, 6: 4.8, 7: 0.2 } },
++      types: {
++        SP: { R: { FF: 5.01, SI: 0.482, FC: 0.717, SL: 4.18, ST: 0.174, CU: 0.786, CH: 1.76, FS: 0.573 },
++          L: { FF: 3.64, SI: 0.306, FC: 0.593, SL: 3.12, ST: 0.092, CU: 0.568, CH: 12.7, FS: 0.734 } },
++        RP: { R: { FF: 4.09, SI: 0.811, FC: 0.887, SL: 6.12, ST: 0.625, CU: 0.325, CH: 0.858, FS: 0.318 },
++          L: { FF: 3.03, SI: 1.74, FC: 0.714, SL: 5.18, ST: 0.605, CU: 0.426, CH: 1.24, FS: 0.16 } } },
++      pairs: { SP: { 'CH+FS': 0.0119, 'SL+ST': 0.272, 'FC+SL': 0.162, 'SI+ST': 2.9, 'FC+ST': 2.08 }, RP: { 'CH+FS': 0.0337, 'SL+ST': 0.137, 'FC+SL': 0.185, 'SI+ST': 2.64, 'FC+ST': 1.47 } },
++      shape: { at: [94.1, 38.1, 2280], sd: [2.46, 13.1, 146, 1.66], ride: [9.417, 0.154], SI: [0.01, -1.26, 0.03, -0.97], SL: [0.33, 0.04, 0.16, -0.15], ST: [0.02, -0.65, 0.41, -0.23], FS: [0.28, 0.14, -0.28, 0.15] }
++    },
+     // Handedness (owner's choice, Session 3; the shares Claude's, about MLB's): batters 58% right, 32% left, 10% switch;
+     // pitchers 72% right. Catchers and infielders but first basemen throw right; a left-handed batter throws left 60%.
+     bats: { R: 58, L: 32, S: 10 },
+@@ -282,18 +284,30 @@
+     return p;
+   }
+ 
+-  function arsenalOf(rng, role, throws) {
+-    const kind = role === 'SP' ? 'SP' : 'RP';
+-    const n = +pickW(rng, GEN.size[kind]);
+-    const list = [pickW(rng, GEN.primary)];
+-    const weight = (table) => {
+-      const t = {};
+-      for (const k in table) if (list.indexOf(k) < 0) t[k] = table[k] * (throws === 'L' && GEN.lefty[k] ? GEN.lefty[k] : 1);
+-      return t;
+-    };
+-    list.push(pickW(rng, weight(GEN.second[kind])));
+-    while (list.length < n) list.push(pickW(rng, weight(GEN.rest[kind])));
+-    return list;
++  const TYPES = ['FF', 'SI', 'FC', 'SL', 'ST', 'CU', 'CH', 'FS'];
++  const SETS = {}; // size -> every set of so many types with a four-seamer or a sinker in it
++  for (let m = 1; m < 256; m++) if (m & 3) { const l = TYPES.filter((t, i) => m >> i & 1); (SETS[l.length] = SETS[l.length] || []).push(l); }
++
++  // The pitcher's shape in MLB SDs, as GEN.arsenal.shape reads it: [speed, arm angle, spin, ride for the arm angle], the four-seamer's
++  // whether or not it is thrown.
++  function shapeOf(p, mastery) {
++    const S = GEN.arsenal.shape, q = { id: p.id, throws: p.throws, ratings: p.ratings, tendencies: p.tendencies, pitches: ['FF'], arsenal: { FF: { mastery: mastery, shape: 0 } } };
++    const pit = B3.ratings.hooks(q).pit, v = pit.velo * B3.data.PITCH.FF.v;
++    const b = B3.pitch.breakOf({ park: null }, { p: { pit: pit } }, 'FF', v, pit.q.FF, 0, pit.resid.FF);
++    return [(v - S.at[0]) / S.sd[0], (pit.armAngle - S.at[1]) / S.sd[1], (b.rpm - S.at[2]) / S.sd[2], (b.ivb - S.ride[0] - S.ride[1] * pit.armAngle) / S.sd[3]];
++  }
++
++  // A pitcher's pitch types (GEN.arsenal), fastballs first. x: shapeOf's.
++  function arsenalOf(rng, role, throws, x) {
++    const A = GEN.arsenal, kind = role === 'SP' ? 'SP' : 'RP', W = A.types[kind][throws], P = A.pairs[kind], w = {};
++    const sets = SETS[pickW(rng, A.size[kind])];
++    for (const t of TYPES) w[t] = W[t] * (A.shape[t] ? Math.exp(A.shape[t].reduce((s, c, i) => s + c * x[i], 0)) : 1);
++    return sets[rng.weighted(sets.map((l) => {
++      let v = 1;
++      for (const t of l) v *= w[t];
++      for (const k in P) if (l.indexOf(k.slice(0, 2)) >= 0 && l.indexOf(k.slice(3)) >= 0) v *= P[k];
++      return v;
++    }))].slice();
+   }
+ 
+   function pitcher(rng, ctx, opts) {
+@@ -301,91 +315,45 @@
+     const { tier, level } = levelOf(opts);
+     const role = opts.role || 'SP';
+     if (['SP', 'CL', 'SU', 'MR', 'LR'].indexOf(role) < 0) fail('bad role ' + role);
+-    const p = identity(rng, ctx);
++    const p = identity(rng, ctx), rp = role !== 'SP', A = avg();
+     p.age = ageOf(rng, tier, opts.age);
+     p.pos = 'P';
+     p.role = role;
+     p.throws = rng.next() < GEN.pitcherL ? 'L' : 'R';
+     p.bats = rng.next() < 0.85 ? p.throws : (p.throws === 'L' ? 'R' : 'L');
+-    p.pitches = arsenalOf(rng, role, p.throws);
+-    // Velocity, Command and a Mastery per pitch: independent normals, Command against the stuff (his Velocity and Mastery
+-    // together). (Deception, drawn here until R2.0b, is retired.)
+-    const keys = ['velocity', 'command'].concat(p.pitches.map((t) => 'g:' + t));
+-    const z = {};
+-    for (const k of keys) z[k] = rng.normal(0, 1);
+-    const vg = GEN.veloGrades;
+-    if (vg) for (const t of p.pitches) z['g:' + t] = vg * z.velocity + Math.sqrt(1 - vg * vg) * z['g:' + t];
+-    const stuff = keys.filter((k) => k === 'velocity' || k.startsWith('g:'));
+-    // His stuff as one standard normal: the sum's spread allows for the grades leaning against Velocity (veloGrades).
+-    const m = stuff.length - 1;
+-    const zs = stuff.reduce((t, k) => t + z[k], 0) / Math.sqrt(1 + m + 2 * m * vg + m * (m - 1) * vg * vg);
+-    z.command = GEN.stuffCommand * zs + Math.sqrt(1 - GEN.stuffCommand * GEN.stuffCommand) * z.command;
+-    const rp = role !== 'SP';
+-    const v = {}, A = avg();
++    // Velocity, Command and a Mastery for every type, owned or not (so the draws taken never hang on the arsenal): independent normals,
++    // Mastery leaning on Velocity (veloGrades). (Deception, drawn here until R2.0b, is retired.)
++    const z = { velocity: rng.normal(0, 1), command: rng.normal(0, 1) }, vg = GEN.veloGrades, shapeZ = {};
++    for (const t of TYPES) z['g:' + t] = vg * z.velocity + Math.sqrt(1 - vg * vg) * rng.normal(0, 1);
+     const gOff = GEN.roleGrades ? GEN.roleGrades[rp ? 'RP' : 'SP'] : 0;
+-    const masteryAt = (k, n) => clip(A + level + gOff + GEN.sd * (GEN.masterySd[k.slice(2)] || 1) * n);
+-    for (const k of keys) v[k] = k.startsWith('g:') ? masteryAt(k, z[k]) : clip(A + level + GEN.sd * z[k]);
+-    v.velocity = clip(A + level + (rp ? GEN.relieverVelocity : 0) + GEN.fade.velocity * (meanFade() - fadeOf(p.age)) + GEN.sd * z.velocity);
+-    const cOff = GEN.roleCommand ? GEN.roleCommand[rp ? 'RP' : 'SP'] : 0;
+-    v.command = clip(A + level + cOff + GEN.sd * z.command);
++    const masteryAt = (t) => clip(A + level + gOff + GEN.sd * (GEN.masterySd[t] || 1) * z['g:' + t]);
++    p.ratings = { velocity: clip(A + level + (rp ? GEN.relieverVelocity : 0) + GEN.fade.velocity * (meanFade() - fadeOf(p.age)) + GEN.sd * z.velocity), command: A }; // Command waits for the arsenal, below
+     const st = GEN.stamina[role === 'SP' ? 'SP' : role === 'LR' ? 'LR' : 'RP'];
+-    p.ratings = { velocity: v.velocity, command: v.command,
+-      stamina: Math.round(Math.max(st[2], Math.min(st[3], rng.normal(st[0], st[1])))) };
+-    // Shapes: his own tilt shared by his pitches, plus each pitch's own.
++    p.ratings.stamina = Math.round(Math.max(st[2], Math.min(st[3], rng.normal(st[0], st[1]))));
++    // Shapes: the pitcher's own tilt shared by all the pitches, plus each pitch's own.
+     const own = rng.normal(0, 1);
++    for (const t of TYPES) shapeZ[t] = rng.normal(0, 1);
+     const shapeAt = (n) => Math.round(Math.max(-1, Math.min(1, GEN.shapeSd * (Math.sqrt(GEN.shapeOwn) * own + Math.sqrt(1 - GEN.shapeOwn) * n))) * 10) / 10;
+-    p.arsenal = {};
+-    for (const t of p.pitches) {
+-      p.arsenal[t] = { mastery: v['g:' + t], shape: shapeAt(rng.normal(0, 1)) };
+-    }
+     p.potential = potentialOf(rng, p.age);
+-    // His change-up's speed gap under his fastball, mph (Session 34, step 2.1e item 8, owner's choice: a change-up works better the
+-    // slower it is than his fastball): drawn last, so his other draws stay as before.
+-    if (p.arsenal.CH && GEN.chGap) p.arsenal.CH.gap = Math.round(Math.max(GEN.chGap[2], Math.min(GEN.chGap[3], rng.normal(GEN.chGap[0], GEN.chGap[1]))) * 10) / 10;
+-    // The keys drawn on their own (R2.0b), drawn last: Spin, Extension; Arm Slot and Zone Intent (hidden). Craftiness's draw, between
+-    // Extension and the tendencies, is drawn and discarded (R2.3k3; Claude's default: the league stays identical, not merely alike).
++    // The change-up's speed gap under the fastball, mph (Session 34, step 2.1e item 8, owner's choice: a change-up works better the
++    // slower it is than the fastball).
++    const gap = GEN.chGap ? Math.round(Math.max(GEN.chGap[2], Math.min(GEN.chGap[3], rng.normal(GEN.chGap[0], GEN.chGap[1]))) * 10) / 10 : 0;
++    // The keys drawn on their own (R2.0b): Spin, Extension; Arm Slot and Zone Intent (hidden).
+     for (const k of GEN.inert) p.ratings[k] = tend(rng.normal(0, 1));
+-    rng.normal(0, 1); // Craftiness's draw, discarded
+     p.tendencies = {};
+     for (const k of GEN.pitcherTend) p.tendencies[k] = tend(rng.normal(0, 1));
+-    addSweeper(p, rp, (n) => masteryAt('g:ST', vg * z.velocity + Math.sqrt(1 - vg * vg) * n), shapeAt);
++    p.pitches = arsenalOf(rng, role, p.throws, shapeOf(p, masteryAt('FF')));
++    // The stuff as one standard normal: the sum's spread allows for the grades leaning against Velocity (veloGrades). Command leans against it.
++    const m = p.pitches.length;
++    const zs = (z.velocity + p.pitches.reduce((t, k) => t + z['g:' + k], 0)) / Math.sqrt(1 + m + 2 * m * vg + m * (m - 1) * vg * vg);
++    const cOff = GEN.roleCommand ? GEN.roleCommand[rp ? 'RP' : 'SP'] : 0;
++    p.ratings.command = clip(A + level + cOff + GEN.sd * (GEN.stuffCommand * zs + Math.sqrt(1 - GEN.stuffCommand * GEN.stuffCommand) * z.command));
++    p.arsenal = {};
++    for (const t of p.pitches) p.arsenal[t] = { mastery: masteryAt(t), shape: shapeAt(shapeZ[t]) };
++    if (p.arsenal.CH && GEN.chGap) p.arsenal.CH.gap = gap;
+     return p;
+   }
+ 
+-  // A sweeper for some pitchers (R2.4b; GEN.sweeper). mastery(z) and shape(z) give an added one its own Mastery and shape from a normal,
+-  // as any other pitch's; a swapped one is the slider's draw. With the arsenal full it takes the place of a pitch that is neither the
+-  // first nor the slider.
+-  function addSweeper(p, rp, mastery, shape) {
+-    const W = GEN.sweeper;
+-    if (!W) return;
+-    const kind = rp ? 'RP' : 'SP', c = W[kind], uni = (tag) => normalCdf(B3.ratings.idZ(p, tag));
+-    const angle = B3.tune.releaseOf(p.ratings.extension, p.tendencies.armSlot, 0).armAngle;
+-    // The left-handers' factor keeps the role's share: divided by the league's mean of it.
+-    const m = W.slot.find((s) => angle < s[0])[1] * (p.throws === 'L' ? c.left : 1) / (1 - GEN.pitcherL * (1 - c.left));
+-    const u = uni('sweeper') / m, i = p.pitches.indexOf('SL');
+-    if (i >= 0 && u < c.swap) {
+-      p.pitches[i] = 'ST';
+-      p.arsenal.ST = p.arsenal.SL;
+-      delete p.arsenal.SL;
+-      return;
+-    }
+-    if (u >= (i >= 0 ? c.swap + c.both : c.give)) return;
+-    if (p.pitches.length >= W.max[kind]) {
+-      const free = p.pitches.filter((t, j) => j > 0 && t !== 'SL');
+-      const drop = free[Math.min(free.length - 1, Math.floor(uni('sweeperAt') * free.length))];
+-      p.pitches[p.pitches.indexOf(drop)] = 'ST';
+-      delete p.arsenal[drop];
+-    } else p.pitches.push('ST');
+-    p.arsenal.ST = { mastery: mastery(B3.ratings.idZ(p, 'sweeperMastery')), shape: shape(B3.ratings.idZ(p, 'sweeperShape')) };
+-  }
+-
+-  // The share of a standard normal below z (Abramowitz and Stegun 26.2.17).
+-  function normalCdf(z) {
+-    const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
+-    const c = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+-    return z > 0 ? 1 - c : c;
+-  }
+-
+   // Game Calling (R2.3k2a; owner's choice, Dec 18: a catcher's own shown rating, inert until R2.3k2). Drawn from the player's id
+   // (B3.ratings.idZ), not the league's rng, so league generation and every game stay exactly as before, and an old save's
+   // catchers get the same value a new league would give them (B3.save.STEPS[2]). Its spread is Framing's (GEN.sd), with no
+@@ -416,5 +384,5 @@
+     return out;
+   }
+ 
+-  B3.players = { GEN: GEN, context: context, hitter: hitter, pitcher: pitcher, squad: squad, gameCallingOf: gameCallingOf };
++  B3.players = { GEN: GEN, shapeOf: shapeOf, context: context, hitter: hitter, pitcher: pitcher, squad: squad, gameCallingOf: gameCallingOf };
+ })(typeof globalThis !== 'undefined' ? globalThis : this);
+diff --git a/js/core/ratings.js b/js/core/ratings.js
+index 586cfa6..105883d 100644
+--- a/js/core/ratings.js
++++ b/js/core/ratings.js
+@@ -163,9 +163,9 @@
+   // All 0 without an id (e too: the type's median efficiency).
+   function residOf(player, type) {
+     const id = player.id;
+-    if (id === undefined || id === null) return { v: 0, h: 0, s: 0, spd: 0, e: 0 };
++    if (id === undefined || id === null) return { v: 0, h: 0, s: 0, spd: 0, e: 0, u: 0 };
+     const out = {};
+-    for (const k of ['v', 'h', 's', 'spd', 'e']) out[k] = rubberZ({ id: String(id) + '|' + type + '|' + k }, true);
++    for (const k of ['v', 'h', 's', 'spd', 'e', 'u']) out[k] = rubberZ({ id: String(id) + '|' + type + '|' + k }, true);
+     return out;
+   }
+ 
+@@ -324,6 +324,7 @@
+           pit.gaps[type] = gap;
+         }
+       }
++      pit.relief = !!player.role && player.role !== 'SP';
+       pit.putAway = e.putAway; // chosen from the Mastery as rated (before the curve and the cap)
+     }
+     return { bat: bat, pit: pit, fld: fld, run: run };
+@@ -340,9 +341,11 @@
+   }
+   // How much more (or less) often a pitch q inches off its type's norm is thrown than its type's usual share (B3.tune.CPU.pitch.moveUse,
+   // a Mastery step's worth of inches; Session 34: [below an average pitch, above it]; R2.1c: the same numbers as the grade's at Spin 50).
+-  function usePull(type, q) {
++  // z (R2.4 step 3): the pitcher's own liking for the pitch, a hidden normal from the id (residOf's u), CPU.pitch.liking.
++  function usePull(type, q, z) {
++    const L = B3.tune.CPU.pitch.liking;
+     const u = masterySteps(type, q), gu = B3.tune.CPU.pitch.moveUse;
+-    return Math.exp((Array.isArray(gu) ? gu[u < 0 ? 0 : 1] : gu) * u);
++    return Math.exp((Array.isArray(gu) ? gu[u < 0 ? 0 : 1] : gu) * u + L[0] * Math.min(L[1], z || 0));
+   }
+ 
+   // The put-away pitch: his best type by Mastery. On a tie, the type that misses the most bats in MLB (B3.tune.TYPE's miss;
+diff --git a/js/core/tune.js b/js/core/tune.js
+index 5c569df..de66ced 100644
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -99,6 +99,7 @@
+     shapes: null,      // pitch shapes: degrees taken off the launch angle per type (+ ground-ball tilt, - fly-ball tilt)
+     gaps: null,        // speed gaps under his fastball, mph, per type (Session 34: his change-up's); a missing type throws at its
+                        // share of his fastball (B3.data.PITCH's v)
++    relief: false,     // a reliever's own factor on the CPU's use (CPU.pitch.relief)
+     putAway: null,     // the put-away pitch (his best-graded type); null: the CPU picks by pitch type
+     aim: 0             // tendency (R2.3m: Zone Intent, (v - 50) / 50 x RATE.zoneK; below 0 nibbles, above 0 attacks): the CPU's pitch
+                        // targets (B3.tune.CPU.pitch aimZone, aimSide, inset, nibble). 0 only for a pitcher without ratings, as
+@@ -1299,7 +1300,7 @@
+       // whiff past MLB's.
+       // R2.4b (Claude's default): sweepers on their own, so SL 1.6 -> 1.1 and ST 1.06, with FF 2.5 -> 2.38, FC 1.8 -> 1.7, CU 0.8 -> 0.84,
+       // CH 0.95 -> 1.01, fitted on 45 salted seasons to MLB 2025's mix (sliders 14.4 %, sweepers 7.7; tools/lib/audit/r24b2).
+-      use: { FF: 2.38, SI: 1.45, FC: 1.7, SL: 1.1, ST: 1.06, CU: 0.84, CH: 1.01, FS: 2.5 },
++      use: { FF: 2.67, SI: 1.56, FC: 1.31, SL: 1.25, ST: 1.17, CU: 1.12, CH: 1.18, FS: 1.38 },
+       // Better pitches get thrown more: weight x e^(moveUse x u), u = Mastery steps of inches on the quality line (B3.ratings.usePull;
+       // R2.1c, was gradeUse on the grade's steps, the same number at Spin 50). Session 34 (step 2.1e
+       // item 5, owner's choice: the double payoff checked against MLB): [below an average grade, above it], was 0.3 both ways. MLB's
+@@ -1307,7 +1308,13 @@
+       // ending on each; Savant 2024-2026, 465), log usage +0.015 a whiff point, the best one 48.4% of them; the engine at 0.3 had
+       // 0.038 and 51.0%, now 0.018 and 47.6%. A pitch below average stays pulled down (MLB's pitchers keep poor pitches out of their
+       // arsenals or rarely throw them; at 0.12 both ways the league's change-up whiff low tail fell 3.4 points below MLB's).
++      // A reliever's factor on `use` (R2.4 step 3, Claude's default): relievers throw more sliders and sweepers than starters who own them.
++      relief: { FF: 0.754, SI: 1.01, FC: 1.18, SL: 1.15, ST: 1.38, CU: 0.938, CH: 0.751, FS: 1 },
+       moveUse: [0.3, 0],
++      // A pitcher's own liking for a pitch, so arsenals have MLB's order of use (R2.4 step 3, Claude's default): weight x e^(liking[0] x z),
++      // z a hidden normal from the id (B3.ratings.residOf's u), at most liking[1]: a pitch can be shunned further than favored, so the first
++      // two stay close, as MLB's relievers'. Fitted on seasons 104-109 (tools/lib/audit/r24-03).
++      liking: [0.6, 1],
+       behind: 1.8,         // fastballs (FF, SI, FC) x this when 2 balls ahead of the strikes (2-0, 3-0, 3-1)
+       putAway: 1.8,        // the put-away pitch x this with two strikes (Session 12, was 2.5: MLB 2024 throws 40.9% off-speed
+                            // pitches before two strikes and 50.7% with two). Session 34 (step 2.1e item 5): was 1.6; average teams'

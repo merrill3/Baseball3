@@ -1,0 +1,15 @@
+ideal build, the plan bands: judge of  6: every line 49.8 % two-stage (decides), 71.1 % direct
+ideal build, the plan bands: judge of 12: every line 72.7 % two-stage (decides), 96.1 % direct
+ideal build, the plan bands: judge of 24: every line 87.2 % two-stage (decides), 99.9 % direct
+build, 3 SE: judge of  6: every line 60.5 % two-stage (decides), 76.6 % direct
+build, 3 SE: judge of 12: every line 78.4 % two-stage (decides), 95.0 % direct
+build, 3 SE: judge of 24: every line 88.2 % two-stage (decides), 99.6 % direct
+build, 3 SE, no relievers' sweeper line: judge of  6: every line 64.8 % two-stage (decides), 81.8 % direct
+build, 3 SE, no relievers' sweeper line: judge of 12: every line 83.0 % two-stage (decides), 97.4 % direct
+build, 3 SE, no relievers' sweeper line: judge of 24: every line 92.2 % two-stage (decides), 100.0 % direct
+ideal build, 3 SE: judge of  6: every line 77.0 % two-stage (decides), 89.3 % direct
+ideal build, 3 SE: judge of 12: every line 90.2 % two-stage (decides), 98.6 % direct
+ideal build, 3 SE: judge of 24: every line 96.0 % two-stage (decides), 100.0 % direct
+build, the plan bands, no relievers' sweeper line: judge of  6: every line 25.3 % two-stage (decides), 40.5 % direct
+build, the plan bands, no relievers' sweeper line: judge of 12: every line 43.4 % two-stage (decides), 77.3 % direct
+build, the plan bands, no relievers' sweeper line: judge of 24: every line 59.4 % two-stage (decides), 94.8 % direct
