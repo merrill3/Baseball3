@@ -78,7 +78,7 @@ New Mexico's first version (420 ft, 18 ft wall) gave 21 % fewer home runs, wrong
 **Least sure:** Orlando, Michigan and Las Vegas are all "one side short, one side long" by a smooth curve, so they are the likeliest to feel alike.
 **Owner's verdict (Dec 23, 2026):** "Yup, redraw those two and keep the rest, save into github(ask the architect where), then pause". So 25 are a yes; Salt Lake and Los Angeles (ramp) were redrawn.
 
-### The two redraws (`redraw.jpg`; `draw.js redraw.jpg SLC,LA4 rows`; not yet seen by the owner)
+### The two redraws (`redraw.jpg`; `draw.js redraw.jpg SLC,LA4 rows`; the owner, Dec 23: "Yup, yes to both")
 - **Salt Lake:** the field fills a huge square city block, so the outfield is a box: three straight fences, deep corners (415 and 406), center only 390. Rough effect: runs +9 %, home runs -7 %.
 - **Los Angeles (ramp):** left field sits inside a freeway ramp's loop: a big round deep left side (to 407) behind a 14 ft wall. Rough effect: runs -5.5 %, home runs -24 %.
 - Each is at least 5.8 ft away on average from every other park of ours, and 8 ft from any real one.
@@ -86,9 +86,9 @@ New Mexico's first version (420 ft, 18 ft wall) gave 21 % fewer home runs, wrong
 ## Where this stands: paused (Dec 23, 2026)
 **Why:** the graphics architect asked for a pause to save usage, passing on that the owner agreed to it until the swing and the body are done.
 **Drawn:** all 30, in `parks.js` (the source) and `shapes.json` (the data file; checked: 30 ids, loads in Node, angles in order).
-**Owner's yes so far:** 28. Salt Lake and Los Angeles (ramp) have `yes: null` until the owner sees `redraw.jpg`.
+**Owner's yes:** all 30 (Dec 23, 2026), each dated in `shapes.json`.
 **Left:**
-1. The owner's yes on those two. Then empty `REDRAWN` in `parks.js` and run `node parks.js` (it writes the dates; the two get that day's date by hand).
+1. Done: the owner's yes on the two redraws.
 2. Look 3: all 30 on one page (`draw.js FILE all grid`) with the spread beside MLB's; the effects for all 30 again.
 3. Saved here, on `claude/graphics-08-parks` (the architect's answer, Dec 23); the architect merges it into `claude/graphics-architect`.
 4. Message the architect with the commit and the owner's exact words; due before the engine's step 12c.
