@@ -87,3 +87,20 @@ judge of  6: every line 74.5 % two-stage (decides), 86.4 % direct
 judge of 12: every line 85.4 % two-stage (decides), 96.2 % direct
 judge of 24: every line 92.0 % two-stage (decides), 99.6 % direct
 A good build passes: 12 seasons is the shortest judge with 85 %.
+
+The other way, at 12 seasons (should be under 15 %):
+today's engine (head): 0.0 %, stopped by 1 counts, 2 0-1, 2 0-2, 2 1-1, 2 1-2, 2 3-0
+1 counts         -0.70 passes 0.0 %, 0.70 passes 0.0 %
+2 0-0            51.52 passes 0.0 %, 57.52 passes 0.0 %
+2 0-1            42.58 passes 0.0 %, 48.58 passes 0.0 %
+2 0-2            29.63 passes 0.0 %, 35.63 passes 0.0 %
+2 1-0            52.80 passes 0.0 %, 58.80 passes 0.0 %
+2 1-1            47.58 passes 0.0 %, 53.58 passes 0.0 %
+2 1-2            35.10 passes 0.0 %, 41.10 passes 0.0 %
+2 2-0            56.59 passes 0.0 %, 62.59 passes 0.0 %
+2 2-1            53.94 passes 0.0 %, 59.94 passes 0.0 %
+2 2-2            44.23 passes 0.0 %, 50.23 passes 0.0 %
+2 3-0            58.35 passes 0.0 %, 68.35 passes 0.0 %
+2 3-1            59.29 passes 0.0 %, 65.29 passes 0.0 %
+2 3-2            56.03 passes 0.0 %, 62.03 passes 0.0 %
+All of them are caught.
