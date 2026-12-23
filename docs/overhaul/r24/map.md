@@ -83,7 +83,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | MLB's side x count table takes 0.09 off runs | 459 | 4 (its level guard), R2.5b |
 | Curves' popups 17.6 % of balls in play against 6 to 7 (one season, seed 104) | 458 | 7c |
 | Does owning more pitches make the others harder to hit? (the owner's idea, Dec 23) **Measured: no such effect seen in MLB** (461a), so none is built; the engine's having none is right | the owner | closed |
-| A pitcher moved between the rotation and the bullpen keeps the same speed (relievers' extra is given at birth); MLB's change for the same pitcher in both jobs is to be measured | the owner, Dec 23 | measured beside 8 or later (MLB only); built with Player Development |
+| A pitcher moved between the rotation and the bullpen keeps the same speed (relievers' extra is given at birth); MLB: +0.83 mph and +2.4 whiff points in relief for the same pitcher (468) | the owner, Dec 23 | measured; built with Player Development and the bullpen pass (effort buys speed, costs stamina and injury risk) |
 | Batters' familiarity when pitchers own more pitches; Mastery over more pitches; the Arsenal number | 443 | 3 |
 | The sweeper is about 1 mph slow (81.6 against 82.5) | 445 | 3 |
 | Relievers' roles go by the Overall, which likes a sweeper (+1.8) | 445 | 3 (watched), R2.5c |
