@@ -1,6 +1,6 @@
 # Step 3: arsenals
 
-*Ship, **try 1 of 2**; Opus medium, a cloud session; branch `claude/r24-03-arsenals`; report `state.md` **461** (the trial) and **464** (the ship). It runs in two halves with a stop between them: the trial and its rule, then, after a second reader, the build. MLB's numbers: `state.md` 454 (`tools/lib/audit/r24-02/out/front.txt`, `part1`, `part2`, `part3`); ours: 459.*
+*Ship, **try 1 of 2**; Opus medium, a cloud session; branch `claude/r24-03-arsenals`; report `state.md` **461** (the trial) and **470** (the ship). It runs in two halves with a stop between them: the trial and its rule, then, after a second reader, the build. MLB's numbers: `state.md` 454 (`tools/lib/audit/r24-02/out/front.txt`, `part1`, `part2`, `part3`); ours: 459.*
 
 **The question.** Do pitchers own as many pitches as MLB's, and the ones that suit them, by role?
 
@@ -47,10 +47,14 @@ League runs, HR, K %, BB %; whiffs by type; use by type and role; the spread of 
 4. Name every guard's script and run each on today's engine.
 5. **Stop and report.** One point at which every gate and guard passes together, or which don't and why. **If no such point is found in about three hours of runs, that is the report:** the plan changes, no try is used.
 
-## The second half: the build (after the architect and a second reader)
-**Fixed by `state.md` 465 and 466:** `trial.patch` of round 4 with `TYPE.ST.reach` 1.105; the rule file's bands as frozen; the judge on **seeds 161 to 184** (24 seasons, replacing the line below); the two tests re-sized as 466 says.
-
-The patch goes into `js/` with its tests; the rule file is frozen; the judge plays once on **seeds 161 to 172**; the usual tests; the by-pitch card; the seasons are committed.
+## The second half: the build (the architect, Dec 23, after the second reader; `state.md` 465, 466, 467, 469)
+1. **The code:** `trial.patch` into `js/`, `TYPE.ST.reach` **1.105**, and one factor on sets with only four-seamers, sinkers and cutters, so that about 0.4 % of relievers own nothing else (MLB 2024-26; ours 2.0 %), fitted on leagues 101-130 without games. If that takes any of gates 1 to 5 out, leave it out and say so. Nothing else is tuned.
+2. **`$HEAD`:** a kept copy of commit `43c7e43` (its `js/` is today's engine) outside the repository; every guard that compares names it first. Salted copies: patch first, then `season.js prepare`. **`cost.js` still compares medians:** make it compare the fastest run of each side. **Never run `mkrule.js`:** it would freeze the bands again.
+3. **Tests:** arsenal sizes and sweepers "on top": rewritten to the new draw (sizes by role from MLB's shares; a four-seamer or sinker always; who owns a sweeper by role). Placeholder inputs: `pit.relief` excepted, and its own check that it is true for relievers only. The put-away pitch: a ratio, as the slider's line there. Hands' errors: 480 games of contacts, a sample of its own, the same limits. Command's aim: the wild pitcher's mark 0.02; the sharp one's stays 0.03. **No other test is loosened;** any other failure is reported before anything is changed.
+4. **Before any judge season,** commit and push all of the above with gates 1 to 5, `lint`, and `git diff` showing `rule.json` untouched.
+5. **The judge, once: seasons 161 to 184,** head and build. Then every script guard; time last, with nothing else running. The verdict is the rule's. **A miss is a miss:** report it and stop; no second run, no band moved, `js/` left as it is on the branch.
+6. **Also printed:** starters' and relievers' K % before and after; the by-pitch card; arsenals by size; runs. `gametest.js`'s new checksum. The game's texts that name arsenal sizes (`js/core/reference.js` 193 "many relievers get by on two", DESIGN.md's arsenal lines): brought up to date, Docs version + 1.
+7. The judge's seasons are committed; `seeds.json` marks 161 to 184 and 116 to 127 as read. Screens at both sizes: a 6-pitch starter and a 5-pitch reliever. Report: `state.md` **470**. Stop; the architect reviews and merges.
 
 **Predictions (the architect):** gates 1 to 5 land easily, being draws; 6 needs item 5; runs move less than 0.05; the save grows by 3 to 5 %; the hard guard is relievers' whiffs by type, since a reliever's added third and fourth pitches come with a full Mastery while MLB's are the lesser ones. If so, a Mastery step down by a pitch's rank at birth is the honest lever, fitted on MLB's whiffs by rank.
 

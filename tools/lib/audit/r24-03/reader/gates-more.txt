@@ -1,0 +1,1 @@
+gates 1 to 5: 43 numbers, MISSED 33: size SP; size RP; SP with 3; SP with 4; SP with 5; SP with 6; SP with 7; RP with 2; RP with 3; RP with 4; RP with 5; RP with 6; RP with 7; SP SI; SP FC; SP SL; SP ST; SP CU; RP FF; RP SI; RP FC; RP ST; RP CU; RP CH; SP CH+FS; SP SL+ST; SP FC+SL; SP SI+ST; SP FC+ST; RP SL+ST; RP FC+SL; RP SI+ST; RP FC+ST

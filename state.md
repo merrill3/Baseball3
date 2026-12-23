@@ -8498,6 +8498,101 @@ MLB's 2024-26 side x count ratio for all eight types replaces `behind` and `putA
 - **Known weak guards:** splitters' whiffs (a slip under 3.9 points can pass) and the busiest relievers (10 innings). Accepted: splitters are 3 % of pitches; both are read in 7c.
 - **The second reader** (`claude/r24-03-reader`, report **467**): reads the patch for faults, plays 122 to 127 at the final setting, both arms, replays the chance. Then the build.
 
+## 467. Step 3's second reader (Dec 23, 2026; a cloud session on `claude/r24-03-reader`)
+
+**READY WITH CHANGES.** The build is sound: **all 53 season lines pass on seeds 122 to 127**, and gates 1 to 5 are all in at the final setting. The faults are in the packet around it: as written, the judge can't play its 24 seasons, and two guards compare the build with itself.
+
+*`js/` on this branch is unchanged. "The build" is `trial.patch` with `TYPE.ST.reach` 1.105. Files: `tools/lib/audit/r24-03/reader/`. None of 161-184, 79-90 or 97-99 was played.*
+
+### Fix before the build is judged
+1. **The rule file still says seeds 161 to 172** (`rule.json`, and `mkrule.js`, which would write it again). `season.js` refuses a free seed its rule doesn't list, so 173 to 184 can't be played (*read in the code, not tried*). Set 161-184 and commit it before the first judge season. With only that line changed, `lint` finds no fault, every script run.
+2. **The time and save guards name one copy twice** (`cost.js . . 3`, `oldsave.js . .`). After the build lands, `.` is the build, so the time guard compares it with itself and the "old save" is a new one. Both can pass a bad build. Name a kept copy of today's engine (commit `43c7e43`) as the first path. The worth guard's `script` is only a file name; write its full command and `worth.py`'s.
+3. **The time guard can also fail a good build.** *Measured* with the packet's own script: head 74, 101, 120 s; build 79, 90, 110 s. The medians say -10.7 %, the first pair +6.5 %, 461 says +4.2 %, and the limit is +5 %. (Two of my short scripts overlapped part of this run.) Machine noise is larger than the limit. Suggested: the fastest of five in turn, on an idle machine. A likely saving (*hypothesis*): `overall.js` now makes six hidden draws a pitch and uses one.
+4. **Six tests fail on the build, and 466 rules on only two.** The other four need their new form named first, or "all pass" gets settled while building:
+
+| Test | What it needs |
+|---|---|
+| Arsenal sizes; sweepers "on top" | Rewriting to the new draw. Both test what this step replaces |
+| Placeholder inputs | An exception for `pit.relief`, which is true for a reliever by design |
+| The put-away pitch | Its +0.04 is absolute, and the test pitcher's hidden liking changes the change-up's share. Make it a ratio, as the slider's line there already is (*hypothesis* on the cause) |
+
+### For the architect to rule on
+- **Old saves: the pitchers stay, their numbers don't.** Ratings and pitches are unchanged, but `use`, `relief` and `liking` apply to everyone. *Measured* on league 104's active pitchers: the Overall moves by 2.1 on average, by 3 or more for 31 %, by up to 11; the best reliever changes on 5 of 30 teams. Most of it is the liking. The packet's "a saved league keeps its pitchers" doesn't say this, and the owner should hear it.
+- **The Overall's baseline.** On 15 leagues starters go from 50.7 to 49.9 and relievers from 50.6 to 51.3. 461 says it "would want a refit"; 466 is silent. Decide before the judge: a refit after it would change an engine already judged, since roster moves read the Overall.
+- **Arsenals now depend on the pitch tables.** The draw reads four-seam speed and ride through `B3.tune`. *Measured*, one league: `PIT.velo` + 0.5 mph changes 43 of 361 active pitchers' pitches, the four-seamer's speed share + 1 % changes 77; today's engine, none. So in step 7 a speed or ride lever also redraws pitchers: its trials aren't paired, and gates 1 to 5 must be read again after it.
+
+### Seeds 122 to 127, both arms salted, the build at 1.105
+No line missed. Nearest its edge: whiffs on cutters. Every line with the head beside it: `reader/trial-122-127.txt`.
+
+| | Head | Build | Band |
+|---|---|---|---|
+| Runs; HR | 4.47; 1.132 | 4.47; 1.144 | 4.29-4.62; 1.040-1.240 |
+| K %; BB % | 22.44; 8.77 | 22.38; 8.84 | 21.79-23.21; 8.31-9.24 |
+| Starters' 1st, 2nd, 3rd pitch, % | 38.5 25.2 18.3 | 39.8 24.0 17.2 | ± 2.5 of 38.9 25.3 17.1 |
+| Relievers' | **52.8** 30.4 13.3 | 45.8 28.1 16.3 | ± 2.5 of 46.0 29.4 15.1 |
+| **Sweepers' whiffs, both roles** | 32.05 | **31.52** (± 0.84) | 30.46-32.86; MLB 31.5 |
+| Relievers' sweepers | 33.24 | 32.83 | 28.86-34.98; MLB 31.9 |
+| Whiffs on cutters | 22.79 | 23.08 | 22.06-23.51 |
+| K % between pitchers, spread | 5.12 | 5.35 | 4.74-5.49 |
+| Ten busiest relievers' innings | 89.6 | 91.7 | 81.7-97.5 |
+
+Relievers' K % is 23.23 on the head and 22.99 on the build: the owner's prediction holds again.
+
+### The chance: 24 seasons is enough
+| Seasons read | Reach | 6 / 12 / 24 |
+|---|---|---|
+| 104-115 | 1.122 | 69.8 / 86.8 / 94.1 % (461's numbers) |
+| 104-121 | 1.122 | 63.1 / 83.6 / 92.8 % (the same) |
+| **104-127** | **18 at 1.122, six (122-127) at 1.105** | 72.0 / 90.1 / **96.7 %** |
+| 104-127, the 18 moved to 1.105's sweeper level (*estimate*) | 1.105 | 76.6 / 92.6 / 97.7 % |
+| 122-127 alone | 1.105 | 43.7 / 55.9 / 63.5 % |
+
+- **The last row is a warning about six seasons, not about the build.** The two-stage draw resamples only those six; drawn directly they read 99.5 % at 24. Cutters' whiffs and the K % spread hold it down.
+- Today's engine passes 0 %. So does the half-way build, under the wider bands too (relievers' first pitch).
+- These chances leave out the script guards, so the whole verdict's chance is lower. Time is the risky one.
+
+### Three bad builds, each played on 122 to 127
+| Bad build | As played | Passes a judge of 24 |
+|---|---|---|
+| Relievers' whiffs +1.5, all types (their K % +1.5) | 5 lines missed | **0.1 %** |
+| The same, starters' down 1.0 to balance the league | 2 missed | **0.4 %** |
+| Everyone one pitch too many (5.79 and 4.79) | 11 missed, and 33 of gates 1 to 5's 43 numbers | **0 %** |
+
+**The rule stops all three. A slip of 1.0 gets through more often:** relievers' whiffs up a point passes 19 % of the time, the balanced one 42 %. No line reads K % by role. Suggested: print starters' and relievers' K % beside the verdict, without a gate.
+
+### Gates 1 to 5 and MLB's numbers
+- **All 43 in on leagues 101-130,** on a salted copy and on an unsalted one, which is what `gates.js .` will read. Sizes on the unsalted one: 4.92 and 3.83.
+- **The targets match 454** and its tables: sizes, shares, ownership, slopes, ranks.
+- **One soft target: cutter with sweeper.** It uses all six seasons (1.29 starters, 1.38 relievers), where 2024-26 alone reads 1.18 and 1.24. Both pitches spread over those years, so pooling can raise the lift (*hypothesis*). The bands reach low enough that it changes no verdict.
+- **Not gated: 2.0 % of relievers now own fastballs only** (108 of 5,403; none today). I found no MLB share in the stored tables.
+
+### The two test changes
+- **Hands, 480 games instead of 120: fair.** Same limits, less noise, so it is stricter on a real fault. Give it its own sample: 120 games are shared by most of `ball.test.js`, and enlarging that would slow and re-roll the others.
+- **Command's aim, 0.03 to 0.02: fair for the wild pitcher, too easy for the sharp one.** The wild gap is 0.030, so the old mark is a coin toss. The sharp gap is **0.098** and passes easily at 0.03. Lower only the first. 0.025 would still sit about five standard deviations clear and would catch a loss of a sixth.
+
+### Smaller points
+- `trial.patch` still holds 1.122. It also fails on a salted copy: patch first, then `season.js prepare`.
+- **The game's own text goes stale:** `reference.js:193` says "many relievers get by on two"; it will be 9 %. DESIGN.md's arsenal text needs the same look.
+- The liking can outweigh Mastery on the player page: one old-save starter throws a 32 four-seamer 68 % of the time and a 74 sinker 9 %. The averages match MLB, but someone will ask.
+- `relief` follows the player's own role, not the day's job, so a reliever you start keeps a reliever's mix.
+- `r24b2/gen30.js` reads `GEN.sweeper` and will stop working. It is an old step's tool.
+
+### Checked and found right
+- **Draws:** 57 or 59 random draws a pitcher after the name, by age only, never by arsenal. Today it is 34 to 58.
+- **Pitchers signed later:** 4,000 drawn, both hands, 2 to 7 pitches, each with a Mastery, and a gap where there is a change-up.
+- **Two and seven pitches:** Arsenal numbers and pitch cards are sound for 191 and 69 such pitchers. In the browser, two of each at 1280x800 and 390x844: no sideways scroll, no console error. The pitchers' ratings list, pitching and roster pages open too.
+- **Role changes:** a starter moved to long relief keeps the arsenal and takes the reliever's factor everywhere the mix is worked out.
+- **Text:** no "he", "his" or "a man" in the patch's new comments; one edited line keeps an old "his".
+- **Files:** every file, script and stored season I looked up exists. `r24arch/rank/` is under `tools/lib/audit/`, which the packet doesn't say.
+
+### Not checked
+- The worth guard, ladders, full save run, `gametest.js 1000 7` and `seasontest.js` at 1.105. `lint` ran their short forms on today's engine only; 461 has the build's, before the last `reach` change.
+- The owner's own saves; a live game's screen; a game saved halfway through.
+- Offseason prospects and free agents: I found no code that makes them yet.
+- Whether MLB has fastball-only relievers.
+
+**How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-03/rule.json --trial=122-127 --head=head --build=build --dir=tools/lib/audit/r24-03/reader/seasons`.
+
 ## 468. Starting against relieving, the same pitcher; and what injuries depend on (Dec 23, 2026; the owner's question; the architect's read, `r24arch/roles/`)
 - **Speed (*measured*, MLB 2021-26):** the same pitcher's fastball is **0.83 mph faster in relief** [0.72, 0.94] in the same season (197 pitchers; starts of 50+ pitches, relief of 35 or fewer; 0.77 to 0.90 every season, steady). Whiffs a swing **+2.4 points** [1.6, 3.3], other causes in it too (fewer times through, better matchups). *Limit:* only pitchers used in both jobs.
 - **Pacing inside a start:** in starts of 90+ pitches, fastballs are about 0.2 mph over the pitcher's own mean in the first 15 pitches and about 0.25 under at 76-90.
@@ -8522,3 +8617,15 @@ MLB's 2024-26 side x count ratio for all eight types replaces `behind` and `putA
 - **The same pitchers do keep missing time** (*measured*, MLB 2021-26, `r24arch/effort/prone.py`; 552 pairs of seasons, 307 established pitchers): a stretch of 45+ days without pitching came in **56 %** of seasons after one with such a stretch and **37 %** after one without, ratio 1.53 [1.26, 1.84]. *Limits:* a proxy for injuries (demotions and late starts are in it); it can't tell a frail body from an old injury coming back.
 - **Our hidden proneness** (`RATE.proneSd` 0.55) by itself gives about 1.30 on the same count (*estimate*, a toy calculation): inside that range, at its low end. The missing part may be that an injury itself raises the next one's chance, which the engine doesn't do.
 - **For the injury pass** (suggested): luck stays the largest part; proneness stays; a past injury raises the risk for a while.
+
+## 469. Step 3: the second reader's points ruled on; the build sent, try 1 of 2 (Dec 23, 2026; the architect, session 3)
+*The reader (467): READY WITH CHANGES; all 53 lines in on six new seasons; about a 97 % chance at 24 seasons, script guards left out. All rulings are Claude's defaults and made before any judge season.*
+- **Fixed here:** the judge's seeds are 161 to 184 in `rule.json` and `mkrule.js`; the time, save and worth guards name a kept copy of today's engine as their first path.
+- **The time guard:** the fastest of five a side, in turn, on an idle machine, at most +5 %. The same engine took 74 to 120 s in the reader's run, so a median of three measures the machine. The limit doesn't move.
+- **The tests:** the four 466 didn't name are ruled in the packet. **Command's aim: only the wild pitcher's mark goes to 0.02;** the sharp one's gap is 0.098 and stays at 0.03 (466 lowered both: too easy).
+- **Fastballs only (*measured*, `r24arch/rank/fbonly.py`):** 4 of 986 MLB reliever-seasons of 2024-26 (0.4 %), no starters; the build has 2.0 %. One factor on such sets, aimed at 0.4 %, gates 1 to 5 read again. If any gate leaves its band, the factor is dropped and that is reported.
+- **The Overall's baseline isn't refitted here.** Starters read 0.8 lower and relievers 0.7 higher on average. The judge plays the build with that in it, and R2.5c prices the Overall anew anyway.
+- **Old saves:** ratings and pitches stay; the mix, and so the Overall, moves for everyone: by 2.1 on average, by 3 or more for 31 % of active pitchers, at most 11. Told to the owner.
+- **Read, not gated:** starters' and relievers' K % beside the verdict, since a slip of a point in relievers' whiffs passes 19 to 42 % of the time.
+- **For step 7:** the arsenal draw reads the four-seamer's speed and ride, so a movement or speed lever redraws pitchers too: its trials aren't paired, and gates 1 to 5 are read again after it.
+- The ship's report is **470** (not 464).
