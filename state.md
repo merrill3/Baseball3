@@ -7758,10 +7758,10 @@ The probes are in `out/seasons/reach-*.json` and `use-*.json`.
 The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread ±3 % by handedness alone.
 
 **6. The build** (`r24b/build.patch`; tables `out/seasons.txt`, `out/worth.txt`).
-- **Generation** (30 leagues): starters SL 70 %, ST 43, both 21 (MLB 70, 42, 20); relievers 63, 37, 13 (MLB 63.6, 37.3, 12.8).
+- **Generation** (30 leagues, `gen.js COPY`): starters SL 70 %, ST 43, both 21 (MLB 70, 42, 20); relievers 63, 37, 13 (MLB 63.6, 37.3, 12.8).
 - **League, build less head** (mean of six paired differences, their SD): runs -0.02 (.08), AVG -.003 (.002), OBP -.001 (.002), SLG -.001 (.005), HR +.02 (.03), K% +0.19 (0.21), BB% +0.20 (0.07), SB +.008 (.023). Only walks and average move clearly.
 - **Whiff, run value per 100:** all pitches 25.16 (head 24.83), 0.02 (0.04). SL 32.5, +0.11 [MLB -0.12]. ST 34.5, -0.09 [MLB -0.07]. CU 32.0, -0.02. CH 30.8, +0.17. FF 21.9, +0.07.
-- **ST's contact:** launch angle 18.0 (inside), ground balls 38.7 (MLB 36.1), exit speed 88.2 (outside). Chase 28.6 (MLB 29.9), called strikes of takes 26.0 (29.7); SL misses these two by as much in the head.
+- **ST's contact:** launch angle 18.0 (inside), ground balls 38.7 (MLB 36.1), exit speed 88.2 (outside). Chase 28.6 (MLB 29.9), called strikes of takes 26.0 (29.7); the head's slider is under MLB on both too (28.9 against 31.9, 25.8 against 28.1).
 - **Mastery's and Spin's worth** (test staffs with every slider made a sweeper against the same staffs with sliders; a z is 12.2 points): Mastery 0.45 to 0.54 runs a team-game (difference +.09, SD .06) and 3.0 to 3.5 whiff points; Spin 0.10 to 0.15 runs (+.056, SD .026) and 0.5 to 0.9 whiff points. Both are worth more on a sweeper.
 
 **7. Noise** (SD between the six seasons, build; every line is in `out/seasons.txt`): runs .061, AVG .002, OBP .001, SLG .004, HR .031, K% 0.37, BB% 0.27, SB .037. ST: usage 0.7, whiff 0.43, run value .08, exit speed .05, launch angle 0.48, speed 0.29, ride 0.22, side 0.19; platoon whiff gap 0.68. SL whiff 0.48. An SD from six seasons is itself only known to within about a third.
