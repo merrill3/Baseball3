@@ -19,10 +19,12 @@
 
 **The owner said:** "keep this ball, start piece 2. Looking beyond my expectations so far!" (Dec 23, 2026)
 
-## Piece 2: the player (draft, Dec 23, 2026; stopped for references)
+## Piece 2: the player (draft, Dec 23, 2026; motion now fitted to measured players, clips rendering)
 **Owner's choices:** swings, stances and looks vary a lot from player to player, and the art must make that possible; **no motion from general memory: it needs real photos, video or measured data**.
-**Files** (`player/`): `motion.py` (both motions as numbers, with `check` and stick figures), `body.py` (the body, uniform and gear from shapes), `players.py` (invented players as recipes of dials), `player.py` (Blender: `v/bin/python player.py out.png swing --t=0 --who=kicker --cam=three`; `--clip` for every frame a clip needs).
-**Where the motion comes from now:** no photo or video. Swing: hip, chest and front-knee targets as the batting-practice toy quotes them from Escamilla 2009; the rest from general knowledge. Windup: all from general knowledge. The style dials: made up. **So both motions are placeholders until they are fitted to references.**
-**Already known to be off:** the pitcher's front knee bends 30 degrees at landing; search excerpts of studies of professionals give about 47 to 49 (not read at the source).
-**Tried for references:** the study pages and the Carnegie Mellon motion library are not reachable from this session's network; Driveline's open recordings could not be attached, and their license is non-commercial, share-alike.
-**Next:** fit both motions to the owner's photos or video, pose by pose, then render the clips. Reference pictures stay out of the repository.
+**Files** (`player/`): `measured_swing.json` (the study's average curves, read off its graphs), `fit.py` (fits the skeleton to them, writes `swing_fit.json`), `motion.py` (both motions; `check` compares them with the measurements; stick figures), `body.py` (body, uniform and gear from shapes), `players.py` (invented players as recipes of dials), `player.py` (Blender: `v/bin/python player.py out.png swing --t=0 --who=kicker --cam=three`; `--clip` for every frame a clip needs).
+**Where the swing comes from:** D. Fortenbaugh, "The Biomechanics of the Baseball Swing" (University of Miami, 2011): AA professional hitters, 1 s before contact to 0.2 s after. Hip and chest turn, hip slope, knees, travel, stride and bat follow it; the hand path is solved from its shoulder and elbow angles (they agree to about an inch). Its hitters faced 56 mph pitching, so the same motion is played faster to reach a player's bat speed: 71.8 mph for the plain player (MLB average in 2025, Statcast; most hitters 67 to 76).
+**Where the pitch comes from:** Fleisig 2010 (elite adult pitchers) at landing, layback and release; PMC9720809 and PMC10324285 for turning speeds. Between those moments it is keyed by eye.
+**By eye (Claude's defaults):** the swing after 0.2 s, back-heel height, the body's lean (after the study's drawings), the pitch before the front foot lands, how far each style dial goes.
+**Still off:** back elbow at contact 90 degrees (measured 81 +-8); the pitcher's chest peaks about 50 ms after the hips (about 13 in one study of young pitchers).
+**Tried for more:** the owner's film is still welcome. Wikimedia turned away most searches (too many requests); the Welch 1995 page refused; Driveline's open recordings could not be attached. Reference files stay out of the repository.
+**Next:** look at every fourth frame of the clips, fix, show the owner, stop.
