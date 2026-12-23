@@ -65,6 +65,7 @@ New Mexico's first version (420 ft, 18 ft wall) gave 21 % fewer home runs, wrong
 | a sharp corner in the fence | 8 | 2 | 11 |
 
 - **Where it isn't MLB's:** a little wilder than MLB (more uneven parks, more tall walls, center to 440 against 415), which the owner's words above allow; more parks with one plain wall height (11 against 6).
+- *(These counts are from before the two redraws below; `spread.json` has the latest: 8 even, 18 uneven, 10 with one wall height.)*
 - **Nearest real park:** 2.5 to 10 ft away on average. The closest are the plain, nearly even ones (Dakota 2.5, Wisconsin 2.9, Nashville 3.4): any round, even field is close to some real one. None of the odd shapes was drawn from a real park.
 
 **First guess of effects** (`tools/parks.js --samples=250 --tweak=docs/design/graphics/parks/tweak.js`, in memory only, 52 s, one seed, small, so rough):
@@ -75,21 +76,26 @@ New Mexico's first version (420 ft, 18 ft wall) gave 21 % fewer home runs, wrong
 **For the engine's step 12c:** Pennsylvania's slope is only drawn; the data file has distances and walls, not a hill.
 **Seen on the one picture:** the closest lookalikes are Ohio and Salt Lake (a bite out of right-center; Detroit is near them) and Los Angeles (ramp) and San Francisco (a flat left side).
 **Least sure:** Orlando, Michigan and Las Vegas are all "one side short, one side long" by a smooth curve, so they are the likeliest to feel alike.
-**Owner's verdict:** open.
+**Owner's verdict (Dec 23, 2026):** "Yup, redraw those two and keep the rest, save into github(ask the architect where), then pause". So 25 are a yes; Salt Lake and Los Angeles (ramp) were redrawn.
+
+### The two redraws (`redraw.jpg`; `draw.js redraw.jpg SLC,LA4 rows`; not yet seen by the owner)
+- **Salt Lake:** the field fills a huge square city block, so the outfield is a box: three straight fences, deep corners (415 and 406), center only 390. Rough effect: runs +9 %, home runs -7 %.
+- **Los Angeles (ramp):** left field sits inside a freeway ramp's loop: a big round deep left side (to 407) behind a 14 ft wall. Rough effect: runs -5.5 %, home runs -24 %.
+- Each is at least 5.8 ft away on average from every other park of ours, and 8 ft from any real one.
 
 ## Where this stands: paused (Dec 23, 2026)
 **Why:** the graphics architect asked for a pause to save usage, passing on that the owner agreed to it until the swing and the body are done.
 **Drawn:** all 30, in `parks.js` (the source) and `shapes.json` (the data file; checked: 30 ids, loads in Node, angles in order).
-**Owner's yes so far:** Montreal, Atlanta, New Mexico ("Yup, draw the rest"). The other 27 have `yes: null`; the owner has the four look 2 pictures and has not answered yet.
+**Owner's yes so far:** 28. Salt Lake and Los Angeles (ramp) have `yes: null` until the owner sees `redraw.jpg`.
 **Left:**
-1. The owner's answer on the 27. The question open with them: redraw Salt Lake and Los Angeles (ramp), the two nearest lookalikes, and keep the other 25? (Claude's pick: yes.)
-2. Make the changes, put the dates in `yes` in `parks.js`, run `node parks.js`.
-3. Look 3: all 30 on one page (`draw.js FILE all grid`) with the spread beside MLB's; run `measure.js` and the effects again.
+1. The owner's yes on those two. Then empty `REDRAWN` in `parks.js` and run `node parks.js` (it writes the dates; the two get that day's date by hand).
+2. Look 3: all 30 on one page (`draw.js FILE all grid`) with the spread beside MLB's; the effects for all 30 again.
+3. Where the parks are saved on GitHub: asked the architect (the owner's wish), Dec 23; suggested merging this branch into `claude/graphics-architect`.
 4. Message the architect with the commit and the owner's exact words; due before the engine's step 12c.
 
 **The architect's five suggestions (not the owner's words), and where each stands:**
 1. Vary the kind of reason; "something straight that can't move" for a handful at most. *Partly:* there are seats, a storm, wind, a hill, water, bullpens, football and no story at all, but fixed obstacles are still the most common.
-2. About 7 nearly even, about 11 clearly uneven, about half with a tall stretch. *Now 8, 17 and 16:* more uneven than suggested; the owner's words on big walls and an odd center came after the target.
+2. About 7 nearly even, about 11 clearly uneven, about half with a tall stretch. *Now 8, 18 and 16:* more uneven than suggested; the owner's words on big walls and an odd center came after the target.
 3. Montreal's 45 ft the only giant, the rest at or under 37. *Done:* the next is 32.
 4. The date in `yes` for the three approved, the verdict in the log. *Done.*
 5. All 30 small on one picture. *Done:* `look2-all.jpg`.

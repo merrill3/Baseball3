@@ -85,11 +85,11 @@ const PARKS = {
     reason: 'the sliding roof runs on two equal rails, so the field had to be even', draft: even(336, 369, 400), draftWall: 8,
     fence: [[-45, 336], [-25, 369, 1], [0, 400, 1], [25, 367, 1], [45, 334, 1]], wall: [[-45, 45, 8]],
     story: ['The roof sets the size: nobody can move a side.', 'Later: just 2 ft of padding on the right.'] },
-  LA4: { city: 'Los Angeles (ramp)', around: [['street', -45, -12]],
-    ideas: ['Oil wells still pumping in right.', 'A freeway ramp curves into left field.', 'A concrete river behind center.'], built: 2,
-    reason: 'a freeway ramp curves into left field', draft: even(330, 370, 401), draftWall: 8,
-    fence: [[-45, 339], [-36, 347], [-27, 354], [-19, 368], [-10, 396], [5, 402, 1], [25, 370, 1], [45, 330, 1]], wall: [[-45, -10, 16], [-10, 45, 8]],
-    story: ['The ramp can’t move: left-center caves in along its curve.', 'Later: a 16 ft wall there, to keep balls off the road.'] },
+  LA4: { city: 'Los Angeles (ramp)', around: [['street', -38, -4]],
+    ideas: ['Oil wells still pumping in right.', 'Left field sits inside the loop of a freeway ramp.', 'A concrete river behind center.'], built: 2,
+    reason: 'left field sits inside the loop of a freeway ramp', draft: even(330, 369, 400), draftWall: 8,
+    fence: [[-45, 326], [-36, 369, 1], [-25, 401, 1], [-14, 406, 1], [-4, 394, 1], [8, 398, 1], [25, 368, 1], [45, 331, 1]], wall: [[-45, -4, 14], [-4, 45, 7]],
+    story: ['The ramp can’t move, so the field grew into its loop: a big, round, deep left side.', 'Later: a 14 ft wall there, to keep balls off the road.'] },
   SF: { city: 'San Francisco', around: [['street', -45, -12]],
     ideas: ['A steep street climbs behind left.', 'A fog-horn station in right.', 'A sea wall in center.'], built: 1,
     reason: 'a steep street climbs behind left, so the wall goes up in steps', draft: even(329, 368, 400), draftWall: 8,
@@ -160,11 +160,11 @@ const PARKS = {
     reason: 'right field sits on the corner of a square old pier', draft: even(332, 369, 397), draftWall: 6,
     fence: [[-45, 336], [-25, 371, 1], [2, 391, 1], [22, 407], [45, 318]], wall: [[-45, 2, 8], [2, 45, 6]],
     story: ['The pier’s corner is the field’s corner: 407 in right-center.', 'Then it runs straight back to a short pole.'] },
-  SLC: { city: 'Salt Lake', around: [['seats', 16, 34]],
-    ideas: ['Huge city blocks, and later the bullpens moved in.', 'A snow-melt ditch in left.', 'A quarry wall in center.'], built: 1,
-    reason: 'the city’s huge blocks left room, and later the bullpens moved into right', draft: even(343, 380, 410), draftWall: 8,
-    fence: [[-45, 344], [-25, 381, 1], [0, 410, 1], [15, 398, 1], [16, 383], [34, 348], [35, 361], [45, 338]], wall: [[-45, 15.5, 8], [15.5, 34.5, 6], [34.5, 45, 8]],
-    story: ['The thin air wanted a big field, and the block had room.', 'Later: the bullpens move in front of right-center.'] },
+  SLC: { city: 'Salt Lake', around: [['street', -45, 45]],
+    ideas: ['It fills one of the city’s huge square blocks, corner to corner.', 'A snow-melt ditch in left.', 'A quarry wall in center.'], built: 1,
+    reason: 'it fills one of the city’s huge square blocks, so the outfield is a box', draft: even(340, 378, 408), draftWall: 8,
+    fence: [[-45, 346], [-20, 415], [16, 406], [45, 336]], wall: [[-45, -20, 8], [-20, 16, 11], [16, 45, 8]],
+    story: ['Three straight streets make three straight fences.', 'The gaps run into deep corners, and center is only 390.'] },
   LV: { city: 'Las Vegas', around: [['block', 20, 45]],
     ideas: ['A hotel’s laundry in left.', 'A flood basin in center.', 'A leftover wedge of land, narrow toward right.'], built: 3,
     reason: 'the last cheap lot was a wedge, narrow toward right', draft: even(332, 369, 400), draftWall: 8,
@@ -203,9 +203,11 @@ function walls(w) {
   w.forEach(([a, b, h], i) => { out.push([i ? a + 0.5 : a, h]); out.push([i < w.length - 1 ? b - 0.5 : b, h]); });
   return out;
 }
+const REDRAWN = ['SLC', 'LA4']; // new versions the owner has not seen yet
+const YES = '2026-12-23'; // the owner: "Yup, redraw those two and keep the rest"
 function shapes() {
   const o = {};
-  for (const id in PARKS) { const p = PARKS[id]; o[id] = { fence: sample(p.fence), wall: walls(p.wall), reason: p.reason, yes: p.yes }; }
+  for (const id in PARKS) { const p = PARKS[id]; o[id] = { fence: sample(p.fence), wall: walls(p.wall), reason: p.reason, yes: p.yes || (REDRAWN.includes(id) ? null : YES) }; }
   return o;
 }
 module.exports = { PARKS, sample, walls, shapes };
