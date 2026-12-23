@@ -8629,3 +8629,6 @@ Relievers' K % is 23.23 on the head and 22.99 on the build: the owner's predicti
 - **Read, not gated:** starters' and relievers' K % beside the verdict, since a slip of a point in relievers' whiffs passes 19 to 42 % of the time.
 - **For step 7:** the arsenal draw reads the four-seamer's speed and ride, so a movement or speed lever redraws pitchers too: its trials aren't paired, and gates 1 to 5 are read again after it.
 - The ship's report is **470** (not 464).
+
+### 469a. Three more tests, ruled on before the judge (Dec 23, 2026; the architect)
+The builder stopped at three failures the packet didn't name (470's draft); none is a fault of the engine, and no judge season was played. The architect read the diff, the rewritten tests and the runs on both engines. **Fastballs when behind:** odds x 1.55, the old demand (+0.10 at 60 % fastballs), against a pull of about 1.8 on both. **SIERA under 12:** for 20 or more batters faced; under that, only finite. **The staff's cover:** the first of five leagues where the case arises, failing if none does, rather than one picked league. *The architect's miss:* the packet named the tests a trial had shown failing, but one line was hidden behind an earlier failure in the same test. Later packets run each test file past its first failure.
