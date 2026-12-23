@@ -28,4 +28,18 @@
 **Cost on this computer (not a phone):** shaping one figure 8 to 9 ms, up from about 4; 12,700 to 14,500 points. Code 50.5 KB (21.6 KB zipped); motion data unchanged. Speeding it up comes with look 2.
 **Not changed:** the skeleton and its angles, which come from the motion files. Its shoulders sit about 2 in lower than the survey's: for the architect.
 **Still wrong:** the glove; the ear is a flat disc; shade on the face is blotchy up close; the shoulder nearest the camera is still a bit round; the crowd is soft blotches; hands simple; no number or lettering.
-**The owner said:** (waiting)
+**The owner said:** "Lets try a bit more. Define the goals clearly first." With 17 phone screenshots of professional hitters and pitchers. They stay out of the repository: they are news photos of real people, used only to see how bodies, cloth and light behave. No face, club, logo or number is copied.
+
+## Goals for the fifth version (Dec 23, 2026; proposed, waiting for the owner)
+**The one goal:** beside a photo, at the size a phone shows, the first thought is "a ballplayer", not "a figurine".
+| # | Goal | What the photos show | What ours does | Done when |
+|---|---|---|---|---|
+| 1 | Cloth | mostly smooth; a few long folds from the crotch, behind the knee, at the armpit and over the belt | small lumps everywhere, like crumpled paper | smooth areas are most of the cloth; every fold starts at a joint or the belt |
+| 2 | Legs | full thighs and seat, tapering hard to the knee and ankle | nearly straight tubes | the taper reads from the side and the front, checked against the survey |
+| 3 | Neck and shoulders | shoulders slope down from the neck; open V collar with an undershirt | round shoulder caps, closed round collar | one slope from neck to sleeve, no ball |
+| 4 | Head | cap sits low with a curved brim; helmet guards the cheek on the pitcher's side; faces are evenly lit and readable | plain dome, flat brim, blotchy shade | the face reads at phone size; no blotches up close |
+| 5 | Hands and gear | gloves with straps, shoes with laces, belt loops, trouser piping, a real open fielding glove | plain lumps | each is recognizable without a label |
+| 6 | Dirt | clean, or one smear on a hip, thigh or knee | patches on both knees and the shirt | one smear at most, and some players clean |
+**Not in this round:** poses and joint angles (the motion session's), lettering and logos, tattoos and jewelry, phone speed (look 2).
+**Order if time runs short:** 1, 2, 3, 4, 6, 5.
+**Stop rule:** this is the last round on this body. If it still reads as a figurine, the body built from formulas is the limit, and the choice goes to the owner and the architect: a sculpted body model (better, a bigger download) or a simpler style on purpose.
