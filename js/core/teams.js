@@ -1,9 +1,10 @@
 // The league's 30 teams (M2 step 2.1b, Session 31; DESIGN.md section 6): leagues, divisions, names, codes, colors,
 // home cities, market sizes, natural rivals and ballparks. Data only. Logic file: no DOM.
 //
-// The league, the cities, the staying nicknames, the rivals, the five odd parks and altitude by elevation are the
-// owner's choices (Session 31); the new nicknames, codes, colors and home cities were Claude's drafts, confirmed in the
-// owner's summary. Park names and the sizes of the other 25 parks are Claude's defaults (DESIGN.md section 6).
+// The league, the cities, the rivals, the five odd parks and altitude by elevation are the owner's choices (Session 31);
+// the nicknames, colors and park names are the owner's choice of Dec 23, 2026 (docs/look/teams/teams.json). The ids don't
+// change with a new name. The codes and home cities were Claude's drafts, confirmed in the owner's summary; the sizes of the
+// other 25 parks are Claude's defaults (DESIGN.md section 6).
 //
 //   B3.teams.LEAGUES                 [{ id, name, divisions: [{ id, name, teams: [ids] }] }]
 //   B3.teams.list                    every team: { id, city, name, full, league, division, colors, home, metro,
