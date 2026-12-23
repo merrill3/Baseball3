@@ -8859,3 +8859,7 @@ The architect's: gate 1 near 2 % (1.2), runs down 0.05 to 0.10 (0.11), the sweep
 - **Judge of 24 seasons,** 185 to 208, two-stage; a good build passes about 95 %.
 - **The owner's prediction, "Walks go down": right** (8.82 to 8.43, twelve unseen seasons). The architect's: direction right, size half of it.
 - **Next:** the second reader (473), then the build (474).
+
+## 473. Step 4's second reader (DRAFT; Dec 23, 2026; a cloud session on `claude/r24-04-reader`)
+
+READY WITH CHANGES (draft). All 69 season lines pass on seeds 122 to 127. Found so far: the walks drop (-0.36 +- 0.05) is not the choice of pitch but the strike table: `P.zone` was fitted to MLB's zone % by count under the old mix, `zoneType` adds 0.215 to a fastball's chance over another pitch's, so the new mix moves strikes by count. With strikes by count held at today's level walks are 8.85 (today 8.84). Evidence in `tools/lib/audit/r24-04/reader/`.
