@@ -36,7 +36,7 @@
 | 5 | **Deliveries: pitching, on its own** (`cards/05-deliveries.md`) | **started** Dec 23, before 2c and 4 (the owner: "Yup, do the pitchers before the batting stances"); waits for the owner to attach the six clips in its session |
 | 6 | Linked to the engine's numbers | outline below |
 | 7 | Uniforms and looks | outline below |
-| 8 | **30 park shapes**, to pick from (`cards/08-parks.md`) | **running** (the owner, Dec 23: "Yup, combine them and start the parks"). At most two graphics sessions at once |
+| 8 | **30 park shapes**, to pick from (`cards/08-parks.md`) | **running** (the owner, Dec 23: "Yup, combine them and start the parks"). Look 1 (Montreal, Atlanta, New Mexico) approved Dec 23: "Yup, draw the rest"; the other 27 are being drawn |
 | 9 | One finished stadium, day and night | after 8 |
 | 10 | The other 29 parks | packets, after 9 is in gold |
 
