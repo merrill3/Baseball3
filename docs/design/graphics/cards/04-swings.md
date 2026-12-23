@@ -27,7 +27,7 @@
 1. **Setup:** feet apart, open to closed, off the plate, depth in the box, knee bend, bend at the waist (separate from the knees), weight front to back, hands height and distance from the body, bat upright to flat, wrap.
 2. **Trigger:** what the front foot does (kick, toe tap, heel lift only, slide, nothing) and how high; stride length and direction (toward the plate, straight, away); hand load; separation.
 3. **Clock:** when each part starts and how long it holds: early and slow, late and sudden, a pause at the top. Nothing sets this today.
-4. **Swing:** bat speed and attack angle (read from the engine), contact depth (from the engine, ball by ball), tilt and swing length (nobody holds them yet: ask before making them traits).
+4. **Swing:** bat speed and attack angle (read from the engine), contact depth (from the engine, ball by ball), tilt (art only, MLB's own spread, linked to attack angle at about r 0.32; the engine's Swing Path is attack angle, not tilt: agreed with the ratings architect, Dec 23), swing length (nobody holds it; let it come out of the others).
 5. **Finish:** one hand or two, how high, how long it is held, falling toward the plate or staying tall.
 6. **The player's second self:** with two strikes, a shorter kick, wider feet, hands choked up; how much is each player's own. The engine already swings slower with two strikes.
 7. **Fooled or on time:** the engine works out each swing's timing error. Early: weight out front, arms ahead, a hand coming off. Late: hands jammed, body behind. A dial of the moment, not of the player.
