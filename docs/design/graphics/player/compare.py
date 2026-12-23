@@ -17,6 +17,8 @@ def draw(t):
                     for x,y in(('hip','knee'),('knee','ank'),('sh','elb'),('elb','wr'),('wr','hand')): L(J[x+s],J[y+s],col,9)
                     bl,yaw,_=J['foot'+s]; L(J['ank'+s],bl,col,7); L(bl,bl+M.face(yaw)*2.5,col,7)
                 L(J['pc'],J['sc'],(225,)*3,12)
+                if lab=='from the side':     # where the hips are between the two feet
+                    a_,b_=J['footB'][0],J['footF'][0]; x=q(J['pc'])[0]; d.line([(q(a_)[0],o[1]+12),(q(b_)[0],o[1]+12)],fill=(120,130,160),width=4); d.polygon([(x,o[1]+3),(x-9,o[1]+19),(x+9,o[1]+19)],fill=(90,230,120))
             else:
                 for s,col in(('B',(255,150,70)),('F',(110,200,255))):
                     for x,y in(('sh','elb'),('elb','hand')): L(J[x+s],J[y+s],tuple(v//2 for v in col),6)

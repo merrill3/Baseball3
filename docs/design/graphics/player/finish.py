@@ -9,32 +9,33 @@ def seg(p,a,b): t=np.clip((p-a)@(b-a)/((b-a)@(b-a)),0,1); return np.linalg.norm(
 def bdir(v): th,el=v*M.D; return np.array([math.cos(th)*math.cos(el),math.sin(th)*math.cos(el),math.sin(el)])
 BB=[[M.body(S0['pelvis'](t),S0['py'](t),S0['ty'](t)-k*M.TWO(t),*S0['lean'](t),S0['roll'](t),S0['obl'](t)) for t in T] for k in(0,1)]; B0=BB[0]; HD=[]
 for J,t in zip(B0,T): HD.append(J['sc']+unit(J['up']*.75+M.Z*.45+J['sf']*.12)*M.NECK)
+_r=json.load(open('measured_swing.json')); TS=np.array(_r['t'])/1000; C=dict(F=_r['elbF'],B=_r['elbB'])      # the study's own elbow bends, held to until about 0.2 s
 P0=[np.concatenate([unit(S0['elbF'](t)),unit(S0['elbB'](t))]) for t in T]; H0=np.array([S0['hand'](t) for t in T]); D0=np.array([bdir(S0['bat'](t)) for t in T]); K=lambda t,a,b,x,y:x+(y-x)*M.step(t,a,b)
 def solve(two,base=None):
     def res(x):
         X=x.reshape(N,12); out=[]; el={'F':[],'B':[]}
         for i,t in enumerate(T):
             J=dict(BB[int(two)][i]); J['miss']=[]; h,b=X[i,:3],unit(X[i,3:6]); r=[]; sh=J['shF'].copy(); l,f,u=J['sl'],J['sf'],J['up']
-            wh=K(t,.0,.04,.25,1.2)+K(t,.05,.22,0,13); wb=K(t,.0,.04,.025,.06)+K(t,.06,.3,0,.85)
+            wh=K(t,.0,.04,.25,1.2)+K(t,.1,.26,0,13); wb=K(t,.0,.04,.025,.06)+K(t,.06,.3,0,.85)
             if base is not None: hb,bb=base[i,:3],unit(base[i,3:6]); wh=K(t,.12,.3,.2,14); wb=K(t,.12,.3,.02,.9)
             else: hb,bb=H0[i],D0[i]
             wp=K(t,.0,.03,.08,9); r+=[(X[i,6+j]-P0[i][j])/wp for j in range(6)]
             r+=list((h-hb)/wh)+list((b-bb)/wb)+[(np.linalg.norm(X[i,3:6])-1)*3]
             for s,sg,p,g in(('F',1,X[i,6:9],h-b*1.75),('B',-1,X[i,9:12],h+b*1.75)):
                 r.append((np.linalg.norm(p)-1)*1.)
-                if s=='B' and not two and t>.2: el[s].append(J['shB']*0); r+=[0]*15; continue
+                if s=='B' and not two and t>.2: el[s].append(J['shB']*0); r+=[0]*16; continue
                 M.armik(J,s,g,unit(p),b); e,w,a=J['elb'+s],J['wr'+s],J['sh'+s]; ua=unit(e-a); el[s].append(e)
                 ot=K(t,.04,.2,-.35,.1); r.append(hinge(14-M.ELB(J,s))/3); lim=(K(t,.0,.1,128,125),60,ot,.0) if s=='F' else (118,60,-.72,.42)
                 r+=[hinge(M.ELB(J,s)-lim[0])/5,hinge(ang(w-e,g-w)-lim[1])/7,hinge(lim[2]-sg*ua@l)/.06,hinge(lim[3]-ua@f)/.06+hinge(ua@u-(.3 if s=='B' and t>.24 else 1))/.12,J['miss'][-1]*3]
-                tw,dv,fl=M.anatomy(J,s,b); q=K(t,.025,.09,0,1.); wide=1+.35*max(0,(45-M.ELB(J,s))/45)       # a nearly straight arm can also roll at the shoulder
-                r+=[K(t,0,.03,.2,1)*M.strain(J,s,b)/6,q*hinge(dv-55)/5,q*hinge(-dv-22)/5,q*hinge(abs(fl)-40)/6]
+                tw,dv,fl=M.anatomy(J,s,b); q=K(t,.025,.09,0,1.); r.append((M.ELB(J,s)-np.interp(t,TS,C[s]))/K(t,.14,.27,4.5,300) if t>.02 else 0); wide=1+.35*max(0,(45-M.ELB(J,s))/45)       # a nearly straight arm can also roll at the shoulder
+                r+=[K(t,0,.03,.3,1)*M.strain(J,s,b)/3.5,q*hinge(dv-70)/5,q*hinge(-dv-22)/5,q*hinge(abs(fl)-40)/6]
                 r+=[hinge(8-seg(e,J['pc'],J['sc'])),hinge(7.5-seg(w,J['pc'],J['sc'])),hinge(7.8-np.linalg.norm(w-HD[i])),hinge(8-np.linalg.norm(g-HD[i])),hinge(5.5-seg(.5*(e+w),J['shF'] if s=='B' else J['shB'],J['sc']))]
             r+=[hinge(K(t,.14,.3,-20,7.5)-(J['elbF']-J['elbB'])@l)/1.5,hinge(K(t,.14,.3,-20,-.5)-(J['handF']-J['handB'])@l)/1.] if two else [0,0]       # side by side, not crossed
             g4=lambda s:[J['elb'+s]*(1-v)+J['wr'+s]*v for v in(.4,.6,.8,1.)]; r.append(hinge(3.4-min(np.linalg.norm(p-q) for p in g4('F') for q in g4('B')))/.6 if two or t<=.2 else 0)
             r.append(hinge(5.5-np.linalg.norm(.5*(J['elbF']+J['wrF'])-.5*(J['elbB']+J['wrB']))) if two or t<=.2 else 0)
             k=h-b*5
             for q in(10,18,26,33): p=k+b*q; r+=[hinge(7.5-np.linalg.norm(p-HD[i]))/1.5,hinge(8.5-seg(p,J['pc'],J['sc']))/1.5,hinge(5-np.linalg.norm(p-sh))/1.5]
-            w=M.step(t,.2,.36)                                            # where the stills finish: hands beside and above the front shoulder, the bat lying back, near level
+            w=M.step(t,.25,.46)                                            # where the stills finish: hands beside and above the front shoulder, the bat lying back, near level
             dr=M.step(t,.42,.8)*3.5; goal=sh+(l*2.5+f*4+u*(6-dr*.6) if two else l*17+f*3+u*(1.5-dr)); r+=list(w*(h-goal)/(4 if two else 3)); r+=list(w*(.6 if two else 1)*(b-unit(-f*.85+l*.25+u*(.2 if t<.4 else -.1) if two else np.array([.15,-1,-.12 if t<.45 else -.5])))/.45)
             r.append(0 if two else w*(M.ELB(J,'F')-28)/15); out.append(r)
         out=np.array(out); P=np.hstack([X[:,:3],X[:,3:6]*18,np.array(el['F'])]+([np.array(el['B'])] if two else [])); q=np.maximum(.04,0)
