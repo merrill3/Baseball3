@@ -76,3 +76,20 @@ New Mexico's first version (420 ft, 18 ft wall) gave 21 % fewer home runs, wrong
 **Seen on the one picture:** the closest lookalikes are Ohio and Salt Lake (a bite out of right-center; Detroit is near them) and Los Angeles (ramp) and San Francisco (a flat left side).
 **Least sure:** Orlando, Michigan and Las Vegas are all "one side short, one side long" by a smooth curve, so they are the likeliest to feel alike.
 **Owner's verdict:** open.
+
+## Where this stands: paused (Dec 23, 2026)
+**Why:** the graphics architect asked for a pause to save usage, passing on that the owner agreed to it until the swing and the body are done.
+**Drawn:** all 30, in `parks.js` (the source) and `shapes.json` (the data file; checked: 30 ids, loads in Node, angles in order).
+**Owner's yes so far:** Montreal, Atlanta, New Mexico ("Yup, draw the rest"). The other 27 have `yes: null`; the owner has the four look 2 pictures and has not answered yet.
+**Left:**
+1. The owner's answer on the 27. The question open with them: redraw Salt Lake and Los Angeles (ramp), the two nearest lookalikes, and keep the other 25? (Claude's pick: yes.)
+2. Make the changes, put the dates in `yes` in `parks.js`, run `node parks.js`.
+3. Look 3: all 30 on one page (`draw.js FILE all grid`) with the spread beside MLB's; run `measure.js` and the effects again.
+4. Message the architect with the commit and the owner's exact words; due before the engine's step 12c.
+
+**The architect's five suggestions (not the owner's words), and where each stands:**
+1. Vary the kind of reason; "something straight that can't move" for a handful at most. *Partly:* there are seats, a storm, wind, a hill, water, bullpens, football and no story at all, but fixed obstacles are still the most common.
+2. About 7 nearly even, about 11 clearly uneven, about half with a tall stretch. *Now 8, 17 and 16:* more uneven than suggested; the owner's words on big walls and an odd center came after the target.
+3. Montreal's 45 ft the only giant, the rest at or under 37. *Done:* the next is 32.
+4. The date in `yes` for the three approved, the verdict in the log. *Done.*
+5. All 30 small on one picture. *Done:* `look2-all.jpg`.
