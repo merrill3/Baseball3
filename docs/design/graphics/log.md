@@ -184,3 +184,25 @@ So every time below rests on that 0.145 s and on those three being ordinary in i
 4. The neck: head turn from the chest held to about 75 degrees with the eyes doing the rest; chin down and forward through release.
 5. The elbow: spread the straightening over more time after release (30 degrees at 0, about 22 at +15 ms) and keep the lay-back under 180.
 6. A moving stick figure, old beside new, true speed and slowed; look hard; then the owner.
+
+## Card 5, look 0: the plain delivery put right (Dec 23, 2026; shown, waiting for the owner)
+**Given:** the pitcher on the live body, old beside new, true speed and slowed, on a private page of its own (link in the owner's chat), made by `python live/pack.py OUT.html pitch.html`.
+**Files:** `player/skeleton.py` (what swing and pitch share), `player/pitching.py` (the pitch), `player/audit_pitch.py` (its check, as drawn: `python audit_pitch.py [older folder] [slot=22 kick=6]`). `motion.pitch(t, ...)` works as before, but starts at -1.75 s, not -2.9. `live/export.py [commit] [older commit]` writes `motion-data.js` and `pitch-before.js`. The swing's lines of `motion.py check` and its tables on the page are the same to the last digit.
+**The 0.145 s from landing to release now has a source:** Dillman 1993, 29 elite college and professional pitchers, .145 +-.015 s (the mean from the abstract, the spread from a summary; both as quoted in a search).
+
+| As drawn | before | now | aim |
+|---|---|---|---|
+| neck turned from the chest, most | 120 | under 80 | 80 at most (Claude's default; about 75 to 78 to a side measured on young players) |
+| front foot within 1 in of its top | 320 ms | 70 ms | keep moving |
+| top of the leg lift | -1,050 ms | -640 | -600 to -720, clips |
+| back foot slides while planted | 2.5 in | 0 | 0 |
+| hips fastest, chest fastest, ms | -128, about -76 round its own axis | -106, -60 | about -99, -72 (Fortenbaugh 2009) |
+| shoulder line at release, glove side down | 16 | 23 | 23 +-10, square to a body leaning as in Fleisig |
+| elbow opens fastest, deg/s | 2,560 | 2,220 | 2,450 +-250 (Fleisig) |
+| most lay-back | 182 | 177 | 181 +-8, and under 180 for the shirt |
+| front knee in the lift, back knee after release | 152, 132 | both under 125 | 125 |
+| arm angle; release up, out | 37; 5.7 ft, 5.5 ft | 39; 5.8, 5.3 | MLB median 39; 5.7, 6.5 |
+**Against the three clips:** the hips, feet, lean, nose and glove rows are inside the spans or within 3 in and 6 degrees of them, but for the glove at +100 ms (7 in too far forward).
+**Claude's defaults:** the sideways start; hips and chest turn 20 to 28 degrees away in the leg lift, the foot's path to the side and the steps after +.5 s are by eye (a side view cannot show them); the head turns 74 degrees at most and the eyes do the rest; after release the head reaches forward less than the clips' numbers ask, because on the body it looked like a turtle.
+**Still off:** stride 79% of height (83 +-4, about one spread short); release 5.3 ft out, a foot short of the MLB median; the chest's fastest turn about 12 ms late; the old pitch on the page starts in mid leg lift, because its clock was longer; the slugger's sock jerks about 1 in for a moment as the leg lifts (not looked at); the kicker's front knee touches 125.6. Not tried on a phone.
+**The owner said:** (waiting)

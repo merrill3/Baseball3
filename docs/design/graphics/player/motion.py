@@ -5,7 +5,7 @@
 # Turn angles: 0 faces +x, 90 faces +y (counter-clockwise from above). Right-handed; mirror x for a left-hander.
 # Swing times count from contact, pitch times from release.
 # The swing: measured curves of professional hitters, fitted by fit.py (its header names the study), from 1 s before contact to 0.2 s after.
-# The pitch: keys set to the published averages of elite adult pitchers that check() lists; between those moments, and before the leg comes down, by eye.
+# The pitch: its own file, pitching.py, with its own check, audit_pitch.py. What check() prints of it here reads the keys; audit_pitch.py reads the drawn body, so trust that one.
 # By eye too: the swing's last part (after 0.2 s), the bodies' lean, and how far each style dial goes. See ../log.md.
 import numpy as np, sys, math, json, os
 from scipy.interpolate import PchipInterpolator as Pch, Akima1DInterpolator as Aki, RectBivariateSpline
