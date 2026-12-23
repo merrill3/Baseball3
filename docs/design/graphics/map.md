@@ -70,3 +70,9 @@ The graphics architect's pick: **a for motion, c for stills**, after a small tes
 | Gap | 2 | 7 | 13 | 17 | 24 | 26 | 15 | 2 |
 
 So the hips are still closed when the front foot lands, and the chest starts to turn about 40 ms after them: legs and chest go nearly together, as the owner sees. The averages in the study can hide this, as they hid the load. The review above called the swing good on its numbers; the owner's eye saw more.
+
+## The load-and-separation sketch, reviewed (commit 950e9899, Dec 23)
+*Joints measured every 4 ms; stick figures looked at from the side and front. The owner asked how to fix the chest's speed and for one more look at oddities.*
+- **The chest turns too fast** (1,369 degrees a second by this count, 1,470 by the player session's) **because the hips' head start is taken back before contact.** It also puts the order wrong: the chest peaks at -48 ms, the hips after it, at -32.
+- **A fix that works on the turning** (tried in scratch, not yet on wrists and arms): start the hips' own measured turn 0.05 s early and don't take it back; let the chest go a little sooner and more slowly. Chest 1,129 (measured hitters 1,007 to 1,165); hips peak at -92 ms, then chest at -44; the most separation stays (51 against 49 degrees). Cost: 27 degrees at landing instead of 36, and the hips 83 degrees open at contact (measured 77, give or take 6).
+- **Other oddities:** the forearms still twist too far for about 0.05 s just after contact (up to about 170 degrees front, 135 back; the arms are nearly straight, so part of it is the shoulder rolling); the finish almost stops from 0.35 s on, with the front toe held up; the low croucher's bat is closer to the back than before (4.7 in, was 5.5; limit 6.5).
