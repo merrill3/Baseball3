@@ -1,6 +1,6 @@
 # The graphics session's log
 
-## Piece 1: the ball (drafts shown Dec 23, 2026; waiting for the owner)
+## Piece 1: the ball (done Dec 23, 2026: the owner keeps it; full-size pictures in `gold/`)
 **Files** (`ball/`; `v` is a scratch folder outside the repository, install lines in `ball.py`; the hand also needs `scikit-image`):
 | File | Makes | Command | Time on 4 processes |
 |---|---|---|---|
@@ -17,4 +17,12 @@
 
 **Still wrong:** the hand has no knuckle creases, veins or tendons, and its joints are a little round; the slider and curve grips look alike from this side; at true speed the clip shows rings around the axis (each stitch draws its circle: expected, not checked against high-speed film).
 
-**The owner said:** (waiting)
+**The owner said:** "keep this ball, start piece 2. Looking beyond my expectations so far!" (Dec 23, 2026)
+
+## Piece 2: the player (draft, Dec 23, 2026; stopped for references)
+**Owner's choices:** swings, stances and looks vary a lot from player to player, and the art must make that possible; **no motion from general memory: it needs real photos, video or measured data**.
+**Files** (`player/`): `motion.py` (both motions as numbers, with `check` and stick figures), `body.py` (the body, uniform and gear from shapes), `players.py` (invented players as recipes of dials), `player.py` (Blender: `v/bin/python player.py out.png swing --t=0 --who=kicker --cam=three`; `--clip` for every frame a clip needs).
+**Where the motion comes from now:** no photo or video. Swing: hip, chest and front-knee targets as the batting-practice toy quotes them from Escamilla 2009; the rest from general knowledge. Windup: all from general knowledge. The style dials: made up. **So both motions are placeholders until they are fitted to references.**
+**Already known to be off:** the pitcher's front knee bends 30 degrees at landing; search excerpts of studies of professionals give about 47 to 49 (not read at the source).
+**Tried for references:** the study pages and the Carnegie Mellon motion library are not reachable from this session's network; Driveline's open recordings could not be attached, and their license is non-commercial, share-alike.
+**Next:** fit both motions to the owner's photos or video, pose by pose, then render the clips. Reference pictures stay out of the repository.

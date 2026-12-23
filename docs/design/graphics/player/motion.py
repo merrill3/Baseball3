@@ -4,7 +4,8 @@
 # Frame: both players start sideways, front (left) side toward +y, facing +x, z up. The batter's pitcher and the pitcher's plate are at +y.
 # Turn angles: 0 faces +x, 90 faces +y (counter-clockwise from above). Right-handed; mirror x for a left-hander.
 # Swing times count from contact, pitch times from release. The turns follow published motion studies as the batting-practice toy quotes them
-# (pelvis 71 and chest 48 degrees at contact, front knee nearly straight); the other key poses are set by eye and checked by the numbers.
+# (pelvis 71 and chest 48 degrees at contact, front knee nearly straight); everything else, the whole windup included,
+# is from general knowledge: a placeholder until it is fitted to real references (see ../log.md).
 import numpy as np, sys, math
 from scipy.interpolate import PchipInterpolator as Pch, Akima1DInterpolator as Aki
 D=math.pi/180
