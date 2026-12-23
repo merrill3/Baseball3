@@ -7799,7 +7799,7 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **Still to write:** 3.7, once the question is answered; then its reader, then try 1.
 
 ## 443. Arsenals follow MLB's sizes (owner's choice); the pitch mix is its own step; the sweeper's ship packet written (Dec 23, 2026; the architect, session 3)
-- **Owner's choice:** "A, match mlb. We'll have to reconsider pitch frequency/mix as well." It replaces Session 2's sizes (DESIGN.md section 5's line changed).
+- **Owner's choice:** "A, match mlb. We'll have to reconsider pitch frequency/mix as well." It replaces Session 2's sizes (DESIGN.md section 4's line changed).
 - **I compared the mix with MLB's** (`r24b/mix.py`, `out/mix.txt`): **the computer picks pitches without looking at the batter's side,** and hardly at the count. Changeups to the same side: 9.5 % of pitches, MLB 4.4; to the other side 9.8, MLB 15.5. The numbers are in `phase2-r24.md` 3.8.
 - **New step R2.4f, arsenals and the pitch mix** (Claude's default for its form and place): after the sweeper, before the adjustable inputs. The sizes move there from R2.4c, because sizes and mix have to be fitted together.
 - **Why not first:** the sweeper has to exist before the mix is fitted, or it is fitted twice. The sweeper's gates are read by batter's side or on its own pitches, so 3.8 can hold them.
