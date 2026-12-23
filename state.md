@@ -8632,3 +8632,81 @@ Relievers' K % is 23.23 on the head and 22.99 on the build: the owner's predicti
 
 ### 469a. Three more tests, ruled on before the judge (Dec 23, 2026; the architect)
 The builder stopped at three failures the packet didn't name (470's draft); none is a fault of the engine, and no judge season was played. The architect read the diff, the rewritten tests and the runs on both engines. **Fastballs when behind:** odds x 1.55, the old demand (+0.10 at 60 % fastballs), against a pull of about 1.8 on both. **SIERA under 12:** for 20 or more batters faced; under that, only finite. **The staff's cover:** the first of five leagues where the case arises, failing if none does, rather than one picked league. *The architect's miss:* the packet named the tests a trial had shown failing, but one line was hidden behind an earlier failure in the same test. Later packets run each test file past its first failure.
+
+## 470. Step 3, arsenals: SHIPS, on the first try (Dec 23, 2026; the builder, `claude/r24-03-arsenals`)
+**Every gate and guard passes: all 53 season lines on seasons 161 to 184 (24 a side, played once), gates 1 to 5, and every script guard.** The rule's bands weren't touched. Not merged; the architect reviews. Base 43c7e43 (`$HEAD`).
+
+**One thing is open: a test of the judge tool, not of the game.** Marking 161-184 as spent makes `rule.test.js:70` fail: its made-up rule uses judge seeds 160-165 and expects only 160 to be spent. The whole suite passed (349 of 349) on this engine before the judge; since then only `seeds.json` changed. The packet says to report before changing a test, so it stands failing. *Suggested:* judge seeds `160, 900-904` there, the same check (tried: it passes; not kept).
+
+### What changed in the game
+- Starters own 4.92 pitches on average (4.40 before; MLB 4.91) and relievers 3.83 (2.91; MLB 3.83), counted at 3 % of use or more. Which ones: by role, hand, pairs and the pitcher's own shape.
+- **`GEN.arsenal.fastOnly` 0.1** (new): relievers who throw only fastballs go from 2.27 % to **0.39 %** (10,806 relievers, leagues 101-130; MLB 0.4 %). Gates 1 to 5 stay 43 of 43, so it is kept.
+- `TYPE.ST.reach` 1.105. `overall.js` makes the one hidden draw a pitch it uses, not six; play is bit-identical (`gametest.js 200 7`).
+- The Library's text on pitch types; DESIGN.md 4; ARCHITECTURE.md; `cost.js` compares the fastest runs.
+
+### The judge, seasons 161-184 (paired difference, 95 %; `out/judge.txt`, `out/read-161-184.txt`)
+| | Today's engine | Build | Difference | Band or MLB |
+|---|---|---|---|---|
+| Runs a team-game; HR | 4.502; 1.144 | 4.504; 1.144 | +0.002 ± 0.048; 0.000 ± 0.016 | 4.29-4.62; 1.040-1.240 |
+| K %; BB % | 22.35; 8.83 | 22.42; 8.81 | +0.07 ± 0.28; -0.02 ± 0.13 | 21.79-23.21; 8.36-9.29 |
+| **Starters' K %** (not gated) | 21.86 | 21.88 | +0.03 ± 0.29 | |
+| **Relievers' K %** (not gated) | 23.10 | 23.24 | +0.14 ± 0.33 | |
+| Starters' 1st, 2nd, 3rd pitch, % | 38.8 25.2 18.3 | 40.1 24.3 17.0 | | MLB 38.9 25.3 17.1, ± 2.5 |
+| Relievers' | **53.0** 30.3 13.3 | 45.4 27.8 16.4 | | MLB 46.0 29.4 15.1, ± 2.5 |
+| Sweepers' whiffs | 31.79 | 31.63 | -0.17 ± 0.46 | 30.46-32.86; MLB 31.5 |
+| K % between pitchers, spread | 5.40 | 5.54 | +0.14 ± 0.13 | 5.03-5.77 |
+| Ten busiest relievers' innings | 89.0 | 89.7 | +0.8 ± 2.9 | 81.1-96.9 |
+
+- **Nearest its edge:** relievers' second pitch, 27.79 against a floor of 26.90.
+- **The owner's prediction holds** (relievers' strikeouts about the same). The architect's: runs moved less than 0.05, right; the hard guard was to be relievers' whiffs by type, and all eight passed without a Mastery step by rank.
+- **Relievers' lesser pitches now get about as many whiffs as MLB's.** Against the same type, the 4th pitch reads -1.99 (was -4.04; MLB -0.9) and the 5th -2.27 (was -11.64; MLB -2.5).
+
+### Script guards, on the build as judged
+| Guard | Result | Limit | |
+|---|---|---|---|
+| Gates 1 to 5 | 43 of 43 in | their bands | pass |
+| Mastery's worth, build / head | 1.03 [0.97, 1.10] | not wholly outside 0.80-1.20 | pass |
+| Velocity's worth | 1.02 [0.95, 1.10] | the same | pass |
+| Ladders, seed 58 | 2 of about 1,481 values moved | 1 % | pass |
+| A season's time, fastest of five, idle machine | 58.20 -> 58.76 s, **+1.0 %** | +5 % | pass |
+| Save; export | 2.996 -> 2.985 MB; 552 -> 554 KB | under 5 MB | pass |
+| An old save | opens, pitchers unchanged, plays to the season's end | | pass |
+| `test.js` | 349 of 349 before the judge; now 348 (above) | all | pass, then the seeds test |
+| `gametest.js 1000 7` | checksum **2854db45** (was 265673ac) | all | pass |
+| `seasontest.js`, seeds 1 to 3; `boot-check.js` | pass | | pass |
+
+- **Ladders, named:** the two values are Swing Path's top tenth (attack angle 6.42 -> 5.89, 2.1 times its band) and a count of pitches in thin air (819 -> 1,048). Six checks go pass to miss (exit speed at two launch angles, one whiff-by-location check, the approach angle of sweepers and change-ups, cutters' hangers) and six miss to pass. *Hypothesis:* a new league of pitchers on the one seed; the guard counts values, not verdicts.
+
+### Arsenals by size (expected share of the 1st, 2nd ... pitch, leagues 101-130)
+| Pitches | Starters | Relievers |
+|---|---|---|
+| 3 | 56 28 16 | 54 29 17 |
+| 4 | 46 26 18 11 | 45 26 18 11 |
+| 5 | 39 24 17 12 8 | 38 24 18 13 8 |
+| 6 | 34 22 16 13 9 6 | 33 22 17 13 9 6 |
+
+By-pitch card, all types beside MLB's six seasons: `out/card-161-184.txt`. Screens: `out/screens/ship-*` (a 6-pitch starter, a 5-pitch reliever, both sizes): everything fits; "Four-seam fastball" is cut short in one phone list, as before this step.
+
+### Tests changed, all by the architect's rulings (469 and the messages of Dec 23)
+- The six 467 named, in their named forms. In the new sweeper test Command isn't held fixed, since it leans against the arsenal's Mastery by design.
+- **Fastballs when behind:** odds x 1.55, the old +0.10 at 60 %. The pull is x 1.8 on both engines; the test pitcher now throws 80 % fastballs at 1-1.
+- **SIERA under 12:** from 20 batters faced; every number still checked to be finite.
+- **The staff's cover:** the first of leagues `dup-1` to `dup-5` where the starter is called back; fails if none; nobody listed twice in any.
+- The evidence: `out/three-tests.txt`.
+
+### Told plainly
+- **A false start of the judge.** The first launch named its files `head` and `build` where the rule wants `jhead` and `jbuild`. It was stopped within a minute or so, before any season finished, wrote a file or was read; then all 48 were played once.
+- **Old saves:** pitchers keep their ratings and pitches, but how often each pitch is thrown, and so the Overall, changes for everyone (467).
+- The head's worth numbers are 461's stored ones (the same engine, leagues 104-115, 60 games each).
+- Not checked: the owner's own saves; a game saved halfway through.
+
+**How to test:** open `index.html`, start a new franchise, open a few pitchers from the Library's Players page. `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-03/rule.json` prints the verdict again.
+**Next:** the architect's review, the seeds test, the merge.
+
+## 471. Step 3 reviewed and merged; step 4's trial planned (Dec 23, 2026; the architect, session 3)
+- **Checked:** the verdict printed again from the stored seasons (53 lines, none missed); seasons 163 and 178 of the build replayed from a fresh copy of the merged code, the same to the last digit; `gametest.js 1000 7` 2854db45; `boot-check.js` clean at both sizes; `rule.json` as frozen before the judge; the whole diff read; the full test suite run on the merged code.
+- **The seeds test** (`rule.test.js`): its made-up rule now asks for seeds 160 and 900 to 904, so marking a judge's seeds as spent can't break it again.
+- **The false start** (470): stopped before any season finished or was read. It doesn't count against the verdict.
+- **Score:** step 3 shipped on try 1. The planning gate caught three faults of the plan before the judge (guards sized for shared leagues, guards comparing the build with itself, unnamed tests); none cost a try. The owner's prediction was right (relievers' K % 23.10 to 23.24, +0.14 +- 0.33).
+- **Before step 4 (*measured*, `r24arch/putaway/`, MLB 2024-26, 576 pitchers):** a pitcher's own best pitch, by last season's whiffs, is thrown x 1.13 [1.11, 1.16] with two strikes and x 0.94 [0.93, 0.96] before, beyond its type, side and count. So the put-away pitch stays, at about 1.2 where the engine has 1.8.
+- **Step 4's trial:** `docs/overhaul/r24/04-choice.md`; reports 472 (trial), 473 (second reader), 474 (ship); judge seeds 185 to 208.

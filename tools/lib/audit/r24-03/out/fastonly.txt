@@ -1,0 +1,1 @@
+fastOnly 0.1 SP n 7194 owns only fastballs 0.00 %, throws only fastballs at 3 % 0.03 % | RP n 10806 owns only fastballs 0.37 %, throws only fastballs at 3 % 0.39 %

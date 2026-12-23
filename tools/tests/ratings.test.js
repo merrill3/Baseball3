@@ -91,6 +91,8 @@ module.exports = function (t) {
         if (k === 'q') assert.ok(Object.values(a.pit.q).every((x) => x === 0), id + ' q');
         else if (k === 'shapes') assert.ok(Object.values(a.pit.shapes).every((x) => x === 0), id + ' shapes');
         else if (k === 'gaps') assert.ok(Object.values(a.pit.gaps).every((x) => x === 8.1), id + ' gaps'); // Session 34: the average change-up's gap
+        // R2.4 step 3: a reliever's own mix (CPU.pitch.relief) goes by the role: true for relievers, not for starters (the placeholder).
+        else if (k === 'relief') assert.strictEqual(a.pit.relief, ['CL', 'SU', 'MR', 'LR'].indexOf(p.role) >= 0, id + ' pit.relief ' + p.role);
         else if (k !== 'putAway' && BY_ID.indexOf(k) < 0) assert.deepStrictEqual(a.pit[k], b.pit[k], id + ' pit.' + k);
       }
     }

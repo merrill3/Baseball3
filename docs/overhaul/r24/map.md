@@ -12,8 +12,8 @@
 | 1b | One shared judge | Can one tool test any step's rule before the step is sent? (tools only) | tooling | the routine's T1 | **done** (458, 462): `tools/lib/audit/rule/` |
 | | **B. What gets thrown** | | | | |
 | 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | **done** (454, 459, 460) |
-| 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | the reader says ready (467, 469); **the build is out, try 1 of 2** |
-| 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | 0 of 2 |
+| 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | **done, shipped on try 1** (470, 471) |
+| 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | the trial is out (`04-choice.md`); 0 of 2 used |
 | 4b | Aim | Do pitches end up where MLB's do, by type, side and count? | ship; **in** (459: place 2.5 in and height 2.8 in off, limit 1) | 351, 361 | 0 of 2 |
 | 4c | The platoon edge | Is facing the opposite hand worth to a hitter what it is in MLB? (ours is about half) | measure first, then ship | new, 460 | 0 of 2 |
 | | **C. How a pitch plays** | | | | |

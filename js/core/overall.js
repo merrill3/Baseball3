@@ -217,11 +217,12 @@
     e = e || B3.ratings.effective(p);
     const P = B3.tune.CPU.pitch, A = ARSENAL;
     const ts = twoStrike === undefined ? A.twoStrike : twoStrike;
-    const mult = {};
+    const mult = {}, own = {};
+    for (const t of p.pitches) own[t] = B3.ratings.likingOf(p, t);
     for (const t of p.pitches) mult[t] = B3.ratings.masteryQ(t, e.mastery[t]); // Mastery's inches (R2.1c; was its grade)
     const share = (kind) => {
       const x = p.pitches.map((t) => {
-        let v = (P.use[t] || 1) * B3.ratings.usePull(t, mult[t]);
+        let v = (P.use[t] || 1) * (p.role && p.role !== 'SP' ? P.relief[t] || 1 : 1) * B3.ratings.usePull(t, mult[t], own[t]);
         if (kind === 1 && FAST[t]) v *= P.behind;
         if (kind === 2 && t === e.putAway) v *= P.putAway;
         return v;

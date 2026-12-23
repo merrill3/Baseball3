@@ -190,7 +190,7 @@
   stat('bb-9', 'Walks per nine (BB/9)', 'Walks per nine innings.', 'Walks over a nine-inning game.', '9 × BB ÷ IP.', 'Lower is better: under 2.5 is excellent.', ['stats/bb-pct-pitching']);
   stat('hr-9', 'Home runs per nine (HR/9)', 'Home runs allowed per nine innings.', 'Home runs allowed over a nine-inning game.', '9 × HR ÷ IP.', 'Lower is better: under 0.9 is good.', ['stats/fip']);
   stat('babip-pitching', 'BABIP against', 'How often balls in play off the pitcher fall for hits.', 'Batting average on balls in play against the pitcher. It leans on the fielders and on luck, so a high one often comes down.', '(H − HR) ÷ (batters faced − K − HR − BB − HBP).', 'About .300 is usual; lower is better.', ['stats/babip']);
-  stat('pitch-types', 'Pitch types', 'How many kinds of pitches a pitcher throws.', 'The number of pitch types in the arsenal. Starters usually throw three or more; many relievers get by on two.', null, null, ['ratings/arsenal']);
+  stat('pitch-types', 'Pitch types', 'How many kinds of pitches a pitcher throws.', 'The number of pitch types in the arsenal. Starters usually throw four to six; most relievers throw three to five.', null, null, ['ratings/arsenal']);
   // Fielding.
   stat('g-fielding', 'Games in the field (G)', 'Games played in the field.', 'Games played at any position in the field (DH games don\'t count).', null, null);
   stat('innings-fielded', 'Innings in the field (Inn)', 'Innings played in the field.', 'Outs recorded while the player was in the field, ÷ 3.', null, null);

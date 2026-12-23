@@ -67,7 +67,7 @@ module.exports = (t) => {
     only(r, /can't hold together with "h"/, { a: c, h: c });
   });
   t.test('lint stops on a judge seed that is spent, reserved or fitted on, and on a band that narrows', () => {
-    only(mini({ seeds: { fit: '104-109', judge: '160-165' } }), /160 is spent/);
+    only(mini({ seeds: { fit: '104-109', judge: '160, 900-904' } }), /160 is spent/);
     only(mini({ seeds: { fit: '104-109', judge: '88-90' } }), /88-90 is reserved/);
     only(mini({ seeds: { fit: '900-905', judge: '905-910' } }), /905 is also a fitting seed/);
     only(plus({ id: 'b', kind: 'guard', read: 'types/B/whiff', band: { head: { se: 2, at: 'judge', min: 0.5 } } }), /narrows/);
