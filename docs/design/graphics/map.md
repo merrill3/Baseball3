@@ -41,6 +41,11 @@
 | 10 | The other 29 parks | packets, after 9 is in gold |
 
 **6, the link:** `players.py` `from_engine` exists already (batting side, bat speed, Swing Path as attack angle, arm angle). Missing: Extension, release height and side (all from `B3.tune.releaseOf`), each ball's contact depth and direction (the engine has both, ball by ball), Velocity as tempo, where the pitch is (every swing meets one spot today). Done: 20 engine players drawn from their own numbers, each releasing within an inch and meeting pitches in nine places.
+**Effort shown (the owner, Dec 23):** "im curious if we can make the batter and pitcher animations relate with engine stuff like how hard the bat is swung and how much torque is applied to the elbow when throwing". One way only: engine to picture.
+- *Bat, ready to use:* the engine gives every swing its own bat speed, misses too (`pitch.js` `resolve`, `bat`; about 3.8 mph either way around the batter's usual). That is only 5 % faster to the eye, so a hard swing also needs a bigger load, more separation and a wilder finish; an easy one less.
+- *Throw, half there:* each pitch has its speed, but a pitcher's own pitches differ by only about 0.7 mph; effort as such isn't in the engine yet (the ratings architect's idea, `state.md` 468a, for after R). When it is, it drives the leg drive, arm speed and finish.
+- *Elbow torque:* not worked out from our motion (parts of it are by eye, so the number would look exact and be a guess). An estimate would come from the engine: a pitcher's usual speed and how far above it this pitch is. Studies: within one pitcher speed explains nearly all of it, between pitchers almost none (Slowik 2019); about 90 N m for a professional's fastball. Whether the game has or shows such a number is the owner's, with the bullpen and injury talk.
+
 **7, the looks:** the three Home styles, the clubs' colors and `js/core/jersey.js` come in; the owner picks.
 
 ## The review of the first session (Dec 23, the architect)
