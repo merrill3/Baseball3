@@ -203,11 +203,10 @@ function walls(w) {
   w.forEach(([a, b, h], i) => { out.push([i ? a + 0.5 : a, h]); out.push([i < w.length - 1 ? b - 0.5 : b, h]); });
   return out;
 }
-const REDRAWN = ['SLC', 'LA4']; // new versions the owner has not seen yet
-const YES = '2026-12-23'; // the owner: "Yup, redraw those two and keep the rest"
+const YES = '2026-12-23'; // the owner: "Yup, redraw those two and keep the rest", then of the two: "Yup, yes to both"
 function shapes() {
   const o = {};
-  for (const id in PARKS) { const p = PARKS[id]; o[id] = { fence: sample(p.fence), wall: walls(p.wall), reason: p.reason, yes: p.yes || (REDRAWN.includes(id) ? null : YES) }; }
+  for (const id in PARKS) { const p = PARKS[id]; o[id] = { fence: sample(p.fence), wall: walls(p.wall), reason: p.reason, yes: p.yes || YES }; }
   return o;
 }
 module.exports = { PARKS, sample, walls, shapes };
