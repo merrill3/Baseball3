@@ -33,10 +33,10 @@
 | 2c | **The stance after MLB's data** (`cards/02c-stance.md`) | after 5 (the owner, Dec 23: "Yup, do the pitchers before the batting stances") |
 | 3 | **The body, hips first** (`cards/03-body.md`) | **running**: look 1 (the shape) has the owner's yes, "Yes, add the uniform"; "Neck looks right"; the uniform and the new swing are on the live page, the owner on look 3: "For batters, back arm glitches into body a bit, otherwise fine"; that arm is the last fix, moved up: the owner asked for a new session because the render is "kinda inhuman, especially at the hips" |
 | 4 | **Swings:** the one great one, then the different types (`cards/04-swings.md`) | after 5 |
-| 5 | **Deliveries: pitching, on its own** (`cards/05-deliveries.md`) | **started** Dec 23, before 2c and 4 (the owner: "Yup, do the pitchers before the batting stances"); waits for the owner to attach the six clips in its session |
+| 5 | **Deliveries: pitching, on its own** (`cards/05-deliveries.md`) | **started** Dec 23, before 2c and 4 (the owner: "Yup, do the pitchers before the batting stances"); waits for the owner to attach the six clips in its session. **Paused** Dec 23 to save usage (the owner, through the ratings architect: "Yup"), until the swing fix and the body are done |
 | 6 | Linked to the engine's numbers | outline below |
 | 7 | Uniforms and looks | outline below |
-| 8 | **30 park shapes**, to pick from (`cards/08-parks.md`) | **running** (the owner, Dec 23: "Yup, combine them and start the parks"). Look 1 (Montreal, Atlanta, New Mexico) approved Dec 23: "Yup, draw the rest"; the other 27 are being drawn |
+| 8 | **30 park shapes**, to pick from (`cards/08-parks.md`) | **running** (the owner, Dec 23: "Yup, combine them and start the parks"). Look 1 (Montreal, Atlanta, New Mexico) approved Dec 23: "Yup, draw the rest"; the other 27 are being drawn. **Paused** Dec 23 to save usage (the owner, through the ratings architect: "Yup"), until the swing fix and the body are done |
 | 9 | One finished stadium, day and night | after 8 |
 | 10 | The other 29 parks | packets, after 9 is in gold |
 
