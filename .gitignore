@@ -2,3 +2,4 @@ tools/e2e/out/
 node_modules/
 .claude/worktrees/
 docs/look/*/shots/
+__pycache__/
