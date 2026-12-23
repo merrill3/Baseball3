@@ -1,0 +1,14 @@
+P: 44 seasons, 10000 trials of 24. THE CHANCE TO PASS, all 104 lines: 22.0 % (sets drawn once, no resampling first: 25.3 %)
+  without the changeup's hanger: 29.6 %; outside on all 44: 3 mix FF
+  3 mix FF: -0.539 (head -0.000) in [-0.5, 0.5]; passes alone 35.6 %; trials 5/50/95 %: -0.732 -0.545 -0.336
+  6 hanger CH: +2.424 (head +2.323) in [None, 2.51]; passes alone 82.7 %; trials 5/50/95 %: +2.276 +2.424 +2.577
+  3 SD SL ivb: +4.280 (head +3.048) in [-5.5, 5.5]; passes alone 87.6 %; trials 5/50/95 %: +2.614 +4.280 +6.042
+  8b spin rate, break held: +0.424 (head +0.005) in [0.04, 0.52]; passes alone 96.1 %; trials 5/50/95 %: +0.336 +0.422 +0.514
+  1 ride: +1.046 (head +1.755) in [0.75, 1.12]; passes alone 99.4 %; trials 5/50/95 %: +0.997 +1.047 +1.094
+  3 SD CH ivb: +3.202 (head +3.743) in [-8.33, 8.33]; passes alone 99.5 %; trials 5/50/95 %: +0.247 +3.209 +6.357
+  4 seam FF: +0.543 (head -0.050) in [0.39, 0.97]; passes alone 99.6 %; trials 5/50/95 %: +0.445 +0.543 +0.647
+  3c FS ivb: -0.053 (head -0.000) in [-0.324, 0.324]; passes alone 99.6 %; trials 5/50/95 %: -0.217 -0.053 +0.111
+  6 hanger CH: +2.424 (head +2.323) in [None, 2.51]; passes alone 82.7 %; trials 5/50/95 %: +2.276 +2.424 +2.577
+  2 spread CH: +7.206 (head +6.472) in [5.887, 8.213]; passes alone 100.0 %; trials 5/50/95 %: +6.995 +7.203 +7.414
+  3 mix CH: +0.016 (head +0.000) in [-0.5, 0.5]; passes alone 100.0 %; trials 5/50/95 %: -0.061 +0.017 +0.094
+  6 whiff: +0.046 (head +0.000) in [-0.98483, 0.98483]; passes alone 100.0 %; trials 5/50/95 %: -0.028 +0.047 +0.121
