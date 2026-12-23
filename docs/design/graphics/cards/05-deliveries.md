@@ -1,8 +1,11 @@
 # Card 5: deliveries that differ
+*The shared rules of the engine and the art come first: `docs/overhaul/player-model.md` on branch `claude/optimistic-rubin-5osy34` (read with `git show`). Its open questions are the owner's: don't fill them in.*
 *Brought up to date Dec 23, 2026, after the first session's log (commit b6bb002). After card 3, before card 4.*
 
 **What:** first one delivery the owner loves, then 4 to 6 kinds, plus the stretch.
 **The owner:** "We need more focus on pitchers tbh. I havent even given reference photos for pitchers lol". The first session's windup had none: before the front foot lands it is by eye.
+**Waits on the owner's answer** to the shared page's first question: does how a player moves change results, or only show them?
+**Read from the engine, never drawn again here:** arm angle, Extension, release height and side (`B3.tune.releaseOf`).
 **Needs first:** references from leg lift to follow-through for at least three very different deliveries. Without them, say so and stop: no motion from general memory.
 **Comes in:** `motion.py`'s pitch; `audit.py`, covering the pitch since card 3; MLB 2026 ranges (563 pitchers, 1st / 50th / 99th percentile): arm angle 2 / 39 / 66 degrees, extension 5.4 / 6.5 / 7.3 ft, release height 4.2 / 5.7 / 6.6 ft; the owner's clips.
 

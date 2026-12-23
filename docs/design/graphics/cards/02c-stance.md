@@ -1,4 +1,5 @@
 # Card 2c: the stance after MLB's data
+*The shared rules of the engine and the art come first: `docs/overhaul/player-model.md` on branch `claude/optimistic-rubin-5osy34` (read with `git show`). Its open questions are the owner's: don't fill them in.*
 *Dec 23, 2026. The owner: "Address the oddities first, then model stance after mlb data, the three points you gave me. Check for drastic differences in the swing and finish as well if possible." Starts when the first player session has solved the oddities and handed over. Three of card 4's dials, brought forward.*
 
 **What:** the plain batter stands and meets the ball like a typical MLB hitter, and three dials reach the real range.
@@ -8,7 +9,7 @@
 |---|---|---|---|
 | **1. Feet apart** | 24 in; dial 19 to 28 | 17 / **30** / 43 | plain 30; dial 17 to 43; the width shapes the stride and landing instead of vanishing |
 | **2. Open or closed** | 1 degree open; dial to 24 open, never closed | 50 open / **10 open** / 5 closed | plain 10 open; dial over the whole range; the front foot comes back to its landing spot in the stride |
-| **3. Contact ahead of the body** (from the midpoint of the hips) | 25 in with the hips where they are at the top of the leg lift, 18 as in the stance | 22 / **31** / 39 | plain 31; a dial. First find out at which moment Savant places the hips |
+| **3. Contact ahead of the body** (from the midpoint of the hips) | 25 in with the hips where they are at the top of the leg lift, 18 as in the stance | 22 / **31** / 39 | plain 31. **An input, not a trait of the player's:** the engine decides each ball's depth and direction, and the pose follows; without a ball, 31. First find out at which moment Savant places the hips |
 
 **The architect's check of the swing and finish** (commit 02fb212d, measured MLB's way):
 | | Ours, four batters | MLB 1% / middle / 99% | |
@@ -45,7 +46,7 @@ What breaks: a leg or arm too short to reach (up to 2.3 in), the back wrist (up 
 
 **The limits themselves come before the guard,** because it enforces them. Today they are the first session's judgement, except the separation limit (from Morishita's measured hitter). Set each from a published range of motion and name it. First comparison with two common clinical tables (read from search summaries only, the tables themselves not opened): wrist bent back 60 to 70 degrees (ours 70, but ours counts bend and sideways cocking together), forearm turn 80 each way (ours 80), elbow bend 140 to 150 (ours 140), knee bend 135 to 150 (ours 125: tighter), neck turn 60 to 80 (ours 85: **looser**). Those are ordinary people, slowly, in a clinic; **use athletes' numbers where they exist** (the owner, Dec 23). The clearances (bat to back, forearm to forearm) come from our body's own thickness.
 
-**How a dial behaves with the guard** (the architect's default; the owner asked, Dec 23): every dial keeps its full range, and the guard returns the nearest pose a body can hold. **What the engine decides never gives way** (bat speed, attack angle, later contact depth), because the picture must match the result. **Looks give way first** (bat wrap, hands, kick height, then crouch and width), each by as little as it takes. The dial just changed gives way last. The function returns both what was asked and what was given, so a page can show it ("asked 43 in, got 39").
+**How a dial behaves with the guard** (the architect's default; the owner asked, Dec 23): every dial keeps its full range, and the guard returns the nearest pose a body can hold. **What the engine decides never gives way** (bat speed, attack angle, each ball's contact depth and direction), because the picture must match the result. **Looks give way first** (bat wrap, hands, kick height, then crouch and width), each by as little as it takes. The dial just changed gives way last. The function returns both what was asked and what was given, so a page can show it ("asked 43 in, got 39").
 
 **Do** (the order is the owner's: "Go with that order"): the limits, the guard, then the three points in order; keep the bat speed, attack angle, the measured turn, and the hips-chest order and gap the owner approved. If meeting the ball further out front changes the study's joint angles at contact, say by how much. Then the finish's share of one hand.
 **Looks:** 1, moving stick figures, today beside new, from the side, the pitcher and above, plus the ends of each dial. 2, one render. The owner says yes between them.

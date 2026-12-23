@@ -2,6 +2,8 @@
 
 *Dec 23, 2026. The owner asked "Shouldn't we do a packet system like the engine overhaul?" and said yes to this lighter one ("Yup, set it up that way"). `brief.md` keeps the rules (nothing outside this folder, nothing in the game yet, no real player's or club's likeness, no motion from general memory); this file wins on order.*
 
+**What a player is, and who holds each trait:** `docs/overhaul/player-model.md` on `claude/optimistic-rubin-5osy34`, kept by the ratings architect. Cards 2c, 4, 5 and piece 6 follow it. In short: the engine decides, the art shows; a trait the engine has is read from it; an art-only trait comes from the player's id; a new trait or a link to results is the owner's to decide.
+
 ## How a piece runs
 **One piece, one fresh session, one card** (`cards/NN-name.md`, a page: what it is, what comes in, what is already decided, what done means). Three looks, and the owner says yes before the next:
 | Look | What is shown | The owner decides |
@@ -30,7 +32,7 @@
 | 9 | One finished stadium, day and night | after 8 |
 | 10 | The other 29 parks | packets, after 9 is in gold |
 
-**6, the link:** `players.py` `from_engine` exists already (batting side, bat speed, Swing Path as attack angle, arm angle). Missing: Extension, release height and side, Velocity as tempo, where the pitch is (every swing meets one spot today). Done: 20 engine players drawn from their own numbers, each releasing within an inch and meeting pitches in nine places.
+**6, the link:** `players.py` `from_engine` exists already (batting side, bat speed, Swing Path as attack angle, arm angle). Missing: Extension, release height and side (all from `B3.tune.releaseOf`), each ball's contact depth and direction (the engine has both, ball by ball), Velocity as tempo, where the pitch is (every swing meets one spot today). Done: 20 engine players drawn from their own numbers, each releasing within an inch and meeting pitches in nine places.
 **7, the looks:** the three Home styles, the clubs' colors and `js/core/jersey.js` come in; the owner picks.
 
 ## The review of the first session (Dec 23, the architect)
