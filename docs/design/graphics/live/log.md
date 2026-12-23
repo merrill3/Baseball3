@@ -106,4 +106,20 @@ The thighs are kept .3 in narrower than the hips. Each player's build is a few d
 **Measured:** joints within .03 in, all four players, both motions (`node body-joints.js`). No script errors at 390x844 and 1280x800. Shaping a whole figure on the cloud computer, side by side: old 6.0 ms, new 1.1 ms (not a phone). `body-data.js` 142 KB, 58 KB zipped, once for everybody; 3,873 points. The widths table in look 1 is of the body without this uniform; `body-widths.js` now measures the clothes too, so do not read it against that table.
 **Checked by eye:** seat, crease, front of the hip, waist and lower back from four sides, four players.
 **Still wrong:** the collar stands away from the back of the neck at contact; the back of a strongly bent knee has a small step; at contact the back arm still melts into the ribs; the pants are on the trim side.
+**The owner said:** (waiting; the pictures were redone after the neck fix below)
+
+### Neck and shoulders, look 1 again: `body2-neck.jpg` (head to chest, front and back, look 1 above now, plain grey; the new one has the shirt's shape on)
+**The owner said, through the architect:** "Also, the neck shoulder part for the athletes are wayy too buff"
+**Cause:** MakeHuman's strong and big bodies pile muscle on top of the shoulders: it stood 2.7 to 3.6 in above the joint at the tip and up to 5.7 in nearer the neck, which buried the neck.
+**Fix (Claude's defaults):** `body.py` gives every build the same gentle slope from neck to shoulder tip (`slope`), so no dial can pile it up again; each neck is set to the measured girth (`neck` in BUILD); the collar runs nearly straight across the back; skin no longer pokes through the sleeves.
+**Measured,** standing in the shirt, inches at each player's own size, real is the architect's middle value. `node body-widths.js`:
+| Player | Head top to shoulder tip, look 1 | Now | Real | Neck around now | Real |
+|---|---|---|---|---|---|
+| Plain | 10.2 | 11.7 | 13.0 | 15.6 | 15.6 |
+| Slugger | 9.3 | 12.0 | 12.9 | 16.8 | 16.6 |
+| Sparkplug | 10.2 | 11.3 | 12.4 | 15.6 | 15.4 |
+| Kicker | 10.6 | 11.8 | 13.1 | 15.4 | 15.2 |
+
+The tip is now 1.2 to 1.4 in above its joint (.7 on the sparkplug), cloth counted. What is left, .9 to 1.3 in, is the head sitting low on the shoulders in the motion; not touched here.
+**Checked again:** joints within .03 in, no script errors at both sizes, 145 KB and 60 KB zipped, .9 ms a figure against 4.2 for the old body.
 **The owner said:** (waiting)

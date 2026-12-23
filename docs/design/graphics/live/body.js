@@ -21,7 +21,7 @@ function load(){const B=window.LIVE.body,n=B.n,m=B.mid,h=(n+m)/2,K=B.per,kn=B.sp
   const k0=bytes(B.kind),u0=new Int16Array(bytes(B.u).buffer),kind=new Uint8Array(n),u=new Float32Array(n);for(let v=0;v<n;v++){const k=v<h?v:v-h+m;kind[v]=k0[k];u[v]=u0[k]/5000}
   raw={n,h,m,K,kn,b,w,kind,u,p:both(Float32Array.from(new Int16Array(bytes(B.p).buffer),v=>v*B.k)),i,d:{}}; for(const k in B.dials){const[s,t]=B.dials[k];raw.d[k]=both(Float32Array.from(new Int8Array(bytes(t).buffer),v=>v*s))} return raw}
 function make(dials,wear={}){
-  const R=raw||load(),B=window.LIVE.body,{n,K,kn,b,w,kind,u}=R,I=R.i.filter(((_,i,a)=>{const t=i-i%3,k=Math.max(kind[a[t]],kind[a[t+1]],kind[a[t+2]]);return k===1?!wear.socks:k===6?!!wear.socks:true})),p=R.p.slice(); for(const k in dials){const t=R.d[k];for(let i=0;i<p.length;i++)p[i]+=t[i]*dials[k]}
+  const R=raw||load(),B=window.LIVE.body,{n,K,kn,b,w,kind,u}=R,I=R.i.filter(((_,i,a)=>{const t=i-i%3,k=Math.max(kind[a[t]],kind[a[t+1]],kind[a[t+2]]);return k===1?!wear.socks:k===6?!!wear.socks:true})),p=R.p.slice(); for(const k in dials){const t=R.d[k];if(!t)continue;for(let i=0;i<p.length;i++)p[i]+=t[i]*dials[k]}
   const part=new Float32Array(n),R3=new Float32Array(n*3); for(let v=0;v<n;v++){const k=kind[v],x=R.p[v*3],y=R.p[v*3+1],z=R.p[v*3+2],o=B.J[x<0?'F':'B'],t=u[v],ax=(a,b,c)=>t<1?mix(a,b,t):mix(b,c,t-1);let c=[0,0,0],L=0; if(k<2||k===6){c=ax(o.hip,o.knee,o.ank);if(t<0)c=[o.hip[0],0,z];L=t*17}else if(k===5||(k===2&&t>.12)){c=ax(o.sh,o.elb,o.wr);L=k===2?17+t/.84*17:t*17}else L=k===2?23.2-(B.collar-z-.42*(y-1.2)+.5*Math.sqrt(x*x+.3)):z;
     part[v]=k<2?(x<0?2:3):k===2?(t>.12?(x<0?5:6):4):k===3?13:k===5?7:0; R3[v*3]=x-c[0];R3[v*3+1]=k<2?c[1]-y:y-c[1];R3[v*3+2]=L}
   const NB=kn+19,Q=new Float64Array(NB*8); let c=0;

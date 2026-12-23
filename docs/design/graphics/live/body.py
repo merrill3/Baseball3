@@ -59,7 +59,13 @@ def drape(q):                                                     # cloth spans 
     q=q.copy()
     for _ in range(14): q+=soft*.6*(L@q-q)
     return q
-fit0=fit; fit=lambda P:(lambda r:(drape(r[0]),r[1]))(fit0(P)); q,K=fit(base); tri=np.array([(f[0],f[i],f[i+1]) for f in Q for i in(1,2)])
+SX=np.array([3,3.5,4,5,6,7,8,9]); TOP=np.array([3.4,3.05,2.6,1.95,1.6,1.45,1.35,1.0])     # how high the top of the shoulder sits above its joint, at so many inches out from the middle, arms out as here (about .5 more once they hang)
+def slope(q):                                                     # every build gets the same gentle slope from neck to shoulder tip: MakeHuman's strong and big bodies pile muscle there
+    a,b=q[e[:,0]],q[e[:,1]]; a,b=a*[-1,1,1],b*[-1,1,1]; have=[]
+    for x in SX: m=(a[:,0]-x)*(b[:,0]-x)<0; t=(x-a[m,0])/(b[m,0]-a[m,0]); have.append((a[m,2]+(b[m,2]-a[m,2])*t).max()-SC)
+    x=np.abs(q[:,0]); r=np.interp(x,np.r_[SX,11],np.r_[np.minimum(1,(TOP+LOW)/(np.array(have)+LOW)),1]); h=q[:,2]-SC+LOW; q=q.copy(); q[:,2]+=np.where(h>0,h*(r-1),0)*ss(h,0,LOW*.7); return q
+LOW=3.
+fit0=fit; fit=lambda P:(lambda r:(slope(drape(r[0])),r[1]))(fit0(P)); q,K=fit(base); tri=np.array([(f[0],f[i],f[i+1]) for f in Q for i in(1,2)])
 # bones: KN steps up the spine from pelvis to chest, then for F and B: thigh at the hip, at the knee, shank at the knee, at the ankle, shoulder, upper arm at the shoulder, at the elbow, forearm at the elbow, at the wrist; last the neck
 KN=9; ZK=np.linspace(4,17,KN)      # the belt and all below it go with the pelvis
 B=np.zeros((N,KN+19)); z=np.interp(q[:,2],ZK,np.arange(KN)); i0=np.minimum(KN-2,z.astype(int)); fr=z-i0; r=np.arange(N); B[r,i0]+=w[:,0]*(1-fr); B[r,i0+1]+=w[:,0]*fr
@@ -88,7 +94,7 @@ for s,m in(('F',q[:,0]<0),('B',q[:,0]>=0)):                      # along the leg
     for F_,a,b_,c_ in((LF,'hip','knee','ank'),(AF,'sh','elb','wr')):
         u1=(q-j[a])@(j[b_]-j[a])/np.sum((j[b_]-j[a])**2);u2=(q-j[b_])@(j[c_]-j[b_])/np.sum((j[c_]-j[b_])**2);bis=(j[b_]-j[a])/np.linalg.norm(j[b_]-j[a])+(j[c_]-j[b_])/np.linalg.norm(j[c_]-j[b_]);F_[m]=np.where((q-j[b_])@bis>0,1+np.maximum(u2,0),np.minimum(u1,1))[m]
 arm=w[:,[4,5,9,10]].sum(1); AF=np.where(arm+w[:,[3,8]].sum(1)>.05,AF,-1.)
-WA=q[:,2]+.06*q[:,1]; NE=q[:,2]+.42*(q[:,1]-1.2)-.5*np.sqrt(q[:,0]**2+.3)                  # height at the belt, and at the collar (lower in front)
+WA=q[:,2]+.06*q[:,1]; NE=q[:,2]+.42*(q[:,1]-1.2)-(.15+.35*ss(q[:,1],-.5,1.5))*np.sqrt(q[:,0]**2+.3)                  # height at the belt, and at the collar (lower in front)
 FLD=np.stack([LF,AF,WA,NE,arm],1)
 def smooth(p,n):
     for _ in range(n): p=p+.5*(L@p-p)
@@ -131,8 +137,8 @@ def off(p):
     z,a,n=p.f(2),p.f(1),p.f(3); body=lo(z,[4.75,5.2,5.6,7.4,9,12,16,19],[.52,.58,.62,.74,.76,.60,.48,.40]); return np.where(a>0,np.maximum(lo(a,[0,.3,.84],[.36,.55,1.0]),0),body)*lo(n,[NK-3,NK],[1,.8])
 piece(p,2,7,off)
 piece(Piece(leg&(arm<.5)).cut(2,3.65,1).cut(2,5.2,-1),3,8,lambda p:np.full(len(p.C),.62))
-piece(Piece((np.abs(q[:,0])<6)&(arm<.15)&top_).cut(3,NK-1.6,1).cut(3,NK-.5).cut(3,NK+.55,-1),4,2,lambda p:lo(p.f(3),[NK-1.6,NK-.5,NK+.2],[-.9,-.5,.1]))
-piece(Piece(arm>.0).cut(1,.55,1),5,0,lambda p:np.zeros(len(p.C)))
+piece(Piece((np.abs(q[:,0])<6)&(arm<.15)&top_).cut(3,NK-1.6,1).cut(3,NK-.5).cut(3,NK+.55,-1),4,2,lambda p:lo(p.f(3),[NK-1.6,NK-.5,NK+.2],[-.9,-.5,.1])-.8*(1-ss((p.C@q)[:,1],-.3,1.3)))
+piece(Piece(arm>.0).cut(1,.55,1),5,0,lambda p:lo(p.f(1),[SLV-.06,SLV+.02],[-.45,0]))
 piece(Piece(leg&(arm<.5)).cut(0,1.22,1).cut(0,HIGH).cut(0,HEM,-1),6,3,lambda p:lo(p.f(0),[1.22,HIGH-.02,HIGH+.05],[-.6,-.35,.10]))
 C=np.concatenate([p.C for p,*_ in pieces]); kind=np.concatenate([np.full(len(p.C),k) for p,k,*_ in pieces]); TR=[];n0=0
 for p,*_ in pieces: TR.append(p.t+n0); n0+=len(p.C)
