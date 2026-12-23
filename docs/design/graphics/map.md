@@ -18,8 +18,9 @@
 | # | Piece | Status |
 |---|---|---|
 | 1 | The ball | **in gold** (owner, Dec 23: "keep this ball ... Looking beyond my expectations so far!") |
-| 2 | The player, first session: one swing, one windup, the body | notes are in; the third swing clip is rendering, for the owner's verdict; then it hands over |
-| 3 | **The body and its joints** (`cards/03-body.md`) | next: waits for that verdict and for the open question below |
+| 2 | The player, first session: one swing, one windup, the body | third clip seen: "The swing still needs some more work". The finish is being redone, then more load and hip-chest separation; then it hands over |
+| 2b | **Players drawn live, a small test** (`cards/02b-live.md`) | started Dec 23 (the owner: "Ok let's go for it") |
+| 3 | **The body and its joints** (`cards/03-body.md`) | after 2 is handed over and 2b is answered |
 | 4 | **Swings:** the one great one, then the different types (`cards/04-swings.md`) | after 5 |
 | 5 | **Deliveries:** the same (`cards/05-deliveries.md`) | **before 4** (the owner, Dec 23: "We need more focus on pitchers tbh"); waits on 3 and on references |
 | 6 | Linked to the engine's numbers | outline below |
@@ -57,4 +58,15 @@ So batters differ in stance and finish and share one swing between; pitchers sha
 | b | A small set of ready-made clips, by type | the best look in motion | players share clips; size grows with each type and uniform |
 | c | Finished pictures in a few places (a player page, a big moment) | the best look, small | no motion of their own |
 
-The graphics architect's pick: **a for motion, c for stills**, after a small test of a with simple shapes on a phone-sized page. Not decided; the test is a new piece, so it needs the owner's yes.
+The graphics architect's pick: **a for motion, c for stills**, after a small test of a with simple shapes on a phone-sized page. The owner said yes to the test (Dec 23); the choice itself waits for its result.
+
+## The owner on the third swing clip (Dec 23)
+*In this session:* "The swing still needs some more work though. I told it the finish is weird, and afterwards I think we need to add a bit of load before the swing and leg- upper body separation." *In the player session, on the finish:* "Its unnatural, the arms criss-cross and the wrists would break in a real person."
+**Measured at b6bb002, the plain player** (front foot lands at about -160 ms; hips and chest in degrees, more is more open to the pitcher):
+| ms | -500 | -350 | -200 | -160 | -120 | -80 | -40 | 0 |
+|---|---|---|---|---|---|---|---|---|
+| Hips | -2 | -10 | -14 | -12 | -1 | 21 | 52 | 77 |
+| Chest | -4 | -17 | -27 | -29 | -25 | -5 | 37 | 75 |
+| Gap | 2 | 7 | 13 | 17 | 24 | 26 | 15 | 2 |
+
+So the hips are still closed when the front foot lands, and the chest starts to turn about 40 ms after them: legs and chest go nearly together, as the owner sees. The averages in the study can hide this, as they hid the load. The review above called the swing good on its numbers; the owner's eye saw more.
