@@ -8633,7 +8633,7 @@ Relievers' K % is 23.23 on the head and 22.99 on the build: the owner's predicti
 ## 470. Step 3, arsenals: SHIPS, on the first try (Dec 23, 2026; the builder, `claude/r24-03-arsenals`)
 **Every gate and guard passes: all 53 season lines on seasons 161 to 184 (24 a side, played once), gates 1 to 5, and every script guard.** The rule's bands weren't touched. Not merged; the architect reviews. Base 43c7e43 (`$HEAD`).
 
-**One thing is open: a test of the judge tool, not of the game.** Marking 161-184 as spent makes `rule.test.js:70` fail: its made-up rule uses judge seeds 160-165 and expects only 160 to be spent. The whole suite passed (349 of 349) on this engine before the judge; since then only `seeds.json` changed. The packet says to report before changing a test, so it stands failing. *Suggested:* judge seeds `160, 900-905` there, the same check.
+**One thing is open: a test of the judge tool, not of the game.** Marking 161-184 as spent makes `rule.test.js:70` fail: its made-up rule uses judge seeds 160-165 and expects only 160 to be spent. The whole suite passed (349 of 349) on this engine before the judge; since then only `seeds.json` changed. The packet says to report before changing a test, so it stands failing. *Suggested:* judge seeds `160, 900-904` there, the same check (tried: it passes; not kept).
 
 ### What changed in the game
 - Starters own 4.92 pitches on average (4.40 before; MLB 4.91) and relievers 3.83 (2.91; MLB 3.83), counted at 3 % of use or more. Which ones: by role, hand, pairs and the pitcher's own shape.
