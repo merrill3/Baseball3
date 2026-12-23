@@ -10,7 +10,8 @@ const KIT={swing:HX({jersey:'#d9d5ca',pants:'#d9d5ca',hat:'#1d3b2c',brim:'#1d3b2
 const FACES={plain:{square:.45,hollow:.45,jaw:.25,brow:.12},slugger:{a:.6,fat:.55,chin:.35,square:.4,noseW:.4,brow:.15},sparkplug:{a:-.8,b:-.8,oval:.35,hump:.35,cheek:.3,noseL:.2,brow:.1},kicker:{a:.45,b:.2,long:.45,cheek:.55,hollow:.8,noseW:-.3,brow:.12}},EYES={plain:[.075,.038,.018],slugger:[.045,.022,.011],sparkplug:[.10,.15,.13],kicker:[.05,.026,.012]};
 const NAMES=Object.keys(LV.players),figs={};
 function figure(who,move){
-  const id=who+move; if(figs[id])return figs[id]; const p=LV.players[who],L=Object.assign({face:FACES[who]},p.look),C=Object.assign({helmet:move==='swing',skin:lin(L.skin||[.40,.205,.125]),hair:lin(L.hair||[.012,.009,.008]),bat:lin(L.bat||[.62,.38,.17]),grip:hex('#2b2725'),mitt:hex('#4a3222'),lace:hex('#c79a5e'),ball:hex('#fbf8f0')},KIT[move]);
+  const id=who+move+S.body; if(figs[id])return figs[id]; const p=LV.players[who],L=Object.assign({face:FACES[who]},p.look),C=Object.assign({helmet:move==='swing',skin:lin(L.skin||[.40,.205,.125]),hair:lin(L.hair||[.012,.009,.008]),bat:lin(L.bat||[.62,.38,.17]),grip:hex('#2b2725'),mitt:hex('#4a3222'),lace:hex('#c79a5e'),ball:hex('#fbf8f0')},KIT[move]);
+  if(S.body==='new')L.sculpt={}; if(S.body){L.plain=1;for(const k of['jersey','pants','belt','under'])C[k]=hex('#a3a6aa')}   // look 1 of card 3: the body in plain grey, old and new
   const F=Figure(L,C,move),f=figs[id]={F,move,who,flip:(move==='swing'?p.bats:p.throws)==='L'?-1:1,at:track(p[move],LV.moves[move]),hit:p.contact,rel:p.release}; pose(f,0);
   f.vao=gl.createVertexArray();gl.bindVertexArray(f.vao);f.vp=buf(gl.ARRAY_BUFFER,F.pos,gl.DYNAMIC_DRAW);attr(0);f.vn=buf(gl.ARRAY_BUFFER,F.nrm,gl.DYNAMIC_DRAW);attr(1);buf(gl.ARRAY_BUFFER,F.col,gl.STATIC_DRAW);attr(2);buf(gl.ARRAY_BUFFER,F.rest,gl.STATIC_DRAW);attr(3,4);f.trim=C.trim;f.pants=C.pants;f.soil=[[0,0,.95,0],[0,.9,0,0],[0,0,0,0],[.9,0,0,0]][(NAMES.indexOf(who)+(move==='swing'?0:2))%4];f.hair=C.hair;f.skin=C.skin;f.beard=F.L.beard;f.eye=EYES[who]||EYES.plain;f.seed=NAMES.indexOf(who)*7.3+(move==='swing'?0:3.1);const ix=F.idx;buf(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);f.n=ix.length;const h=F.hard,A=a=>new Float32Array(a);f.hao=gl.createVertexArray();gl.bindVertexArray(f.hao);[h.P,h.N,h.C,h.R,h.B].forEach((a,i)=>{buf(gl.ARRAY_BUFFER,A(a),gl.STATIC_DRAW);attr(i,[3,3,3,4,1][i])});buf(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(h.I),gl.STATIC_DRAW);f.hn=h.I.length;gl.bindVertexArray(null);return f;
 }
@@ -18,7 +19,7 @@ const drawFig=(f,u)=>{gl.uniformMatrix4fv(u['B[0]'],false,f.F.mats);gl.uniform3f
 function buf(t,d,u){const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,u);return b} function attr(i,k=3){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,k,gl.FLOAT,false,0,0)}
 function pose(f,t){                            // the ball: in the hand until release, then about 90 mph; about 90 in to the bat, 100 off it
   let b=null; const k=f.F.k; if(f.move==='swing'){const v=t<0?[-10,-1500,-150]:[-150,1650,560];b=[f.hit[0]+v[0]*t/k,f.hit[1]+1.5+v[1]*t/k,f.hit[2]+1.2+v[2]*t/k];if(b[1]>900)b=[0,0,-900]}else if(t>0){b=[f.rel[0]-15*t/k,f.rel[1]+1580*t/k,f.rel[2]-60*t/k];if(b[1]>900)b=[0,0,-900]}
-  const was=joints(f.at(t-.045),LV.points,f.move);f.J=joints(f.at(t),LV.points,f.move);f.F.build(f.J,b,was);
+  const was=joints(f.at(t-.045),LV.points,f.move);f.J=joints(f.at(t),LV.points,f.move);f.F.build(f.J,b,was,window.LIVE.sculpt.tip(f.J,f.move,t));
 }
 // ---- shaders
 const LIGHT=`uniform mat4 VP,SP;uniform vec4 tile;uniform vec3 eye,sun;uniform float K;`;
@@ -120,7 +121,7 @@ function capsules(f){const J=f.J,b=f.F.L.build*.4||0,mid=add(J.pc,sub(J.sc,J.pc)
 function cloth(f,u){const J=f.J,b=s=>{const a=unit(sub(J['knee'+s],J['hip'+s])),c=unit(sub(J['ank'+s],J['knee'+s]));return Math.min(1,Math.acos(Math.max(-1,Math.min(1,dot(a,c))))/1.5)},U=J.up,fl=(a)=>unit(add(a,U,-dot(a,U))),hx=fl(J.hl),cx=fl(J.sl),tw=Math.asin(Math.max(-1,Math.min(1,dot(cross(hx,cx),U))));
   gl.uniform4f(u.bend,b('F'),b('B'),Math.max(-1,Math.min(1,tw*1.6)),0);gl.uniform1f(u.seed,f.seed);gl.uniform4fv(u.soil,f.soil);gl.uniform3fv(u.pants,f.pants.map(v=>Math.pow(v,2.2)));gl.uniform3fv(u.trim,f.trim.map(v=>Math.pow(v,2.2)));gl.uniform3fv(u.eyeC,f.eye);gl.uniform1f(u.beard,f.beard);gl.uniform3fv(u.skinC,f.skin.map(v=>Math.pow(v,2.2)));gl.uniform3fv(u.hair,f.hair.map(v=>Math.pow(v,2.2)));gl.uniformMatrix4fv(u.hipF,false,inv(hx,cross(hx,U),U,J.pc));gl.uniformMatrix4fv(u.chestF,false,inv(cx,cross(cx,U),U,J.sc))}
 // ---- state
-const S={show:'one',move:'swing',who:'plain',speed:1,play:true,t:-1.05,yaw:0,tilt:1.5}; const VIEW={side:[0,1.5],front:[66,1.5],behind:[-76,3],top:[-10,75]}; [S.yaw,S.tilt]=VIEW.side; const LAG=.42;
+const S={body:'',show:'one',move:'swing',who:'plain',speed:1,play:true,t:-1.05,yaw:0,tilt:1.5}; const VIEW={side:[0,1.5],front:[66,1.5],behind:[-76,3],top:[-10,75]}; [S.yaw,S.tilt]=VIEW.side; const LAG=.42;
 const list=()=>S.show==='one'?[figure(S.who,S.move)]:S.show==='two'?[figure(S.who,'swing'),figure(S.who,'pitch')]:NAMES.map(n=>figure(n,S.move));
 const span=()=>S.show==='two'?[-2.9,LAG+.8]:[LV.moves[S.move][0],LV.moves[S.move].at(-1)], own=(f,t)=>S.show==='two'&&f.move==='swing'?t-(S.LAG||LAG):t;
 // how sharp: up to 2 dots a point; when pictures come too slowly it steps down, never under 1, and says so

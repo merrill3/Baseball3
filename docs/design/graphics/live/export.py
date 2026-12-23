@@ -38,6 +38,7 @@ for m,(fn,S) in M.MOVES.items():
         p=out['players'].setdefault(n,dict(look={k:v for k,v in w.get('look',{}).items()},bats=w.get('bats','R'),throws=w.get('throws','R'))); p[m]=base64.b64encode(q.tobytes()).decode(); size[n]=size.get(n,0)+q.nbytes; size[n,'gz']=size.get((n,'gz'),0)+len(gzip.compress(np.diff(q,axis=0,prepend=0).astype('<i2').T.tobytes()))
         if m=='swing': k,b=fn(0,**st)['bat']; p['contact']=[round(float(x),2) for x in k+b*28]
         else: J=fn(0,**st); p['release']=[round(float(x),2) for x in J['handB']+unit(J['handB']-J['wrB'])*2.2]
+m=json.load(open(os.path.join(tmp,'measured_swing.json'))); out['tilt']=[[m['t'][i]/1000,m['pelvTilt'][i]] for i in range(0,len(m['t']),4)]      # how the pelvis tips in the swing, measured, degrees: minus is forward
 js='// Made by export.py from the motion at commit '+commit+'. Do not edit by hand.\nwindow.LIVE='+json.dumps(out,separators=(',',':'))+';\n'; open(os.path.join(HERE,'motion-data.js'),'w').write(js)
 print('motion at',commit,'| file',len(js),'bytes, zipped',len(gzip.compress(js.encode())),'| rows',{m:len(T) for m,T in out['moves'].items()},'of',{m:len(row(m,0,{})) for m in out['moves']},'numbers')
 for n in WHO: print(f'{n:10} {size[n]} bytes of numbers, {size[n,"gz"]} zipped; the curve is off by at most',', '.join(f'{worst[n,m][0]:.2f} in at {worst[n,m][1]*1000:.0f} ms ({m})' for m in out['moves']))
