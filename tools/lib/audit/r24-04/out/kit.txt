@@ -1,0 +1,13 @@
+base written: /home/user/Baseball3/tools/lib/audit/r24-04/base-r24c.json (1221 values; seeds {"bat":["58","59","60","61","62","63"],"pitch":["58","59","60","61","62","63"]})
+seed 58 against it:
+0 value(s) moved past their noise band.
+
+no unnamed drift
+seed 64 against it:
+0 value(s) moved past their noise band.
+
+no unnamed drift
+seed 67 against it:
+0 value(s) moved past their noise band.
+
+no unnamed drift
