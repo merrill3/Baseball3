@@ -83,3 +83,13 @@ Relievers' and starters' K % before and after; whiffs by a pitch's rank, engine 
 - **The point the rule is written for is `byrole`;** `named` is reported beside it.
 - **Still out at both on 104-109:** relievers' sweeper whiffs (33.4 against at most 32.9) and BB % (8.95 against at most 8.92). *Hypothesis:* the luck of these six leagues, which all three rounds share: generated ratings of 30 leagues are the same in both arms, and relievers' sweepers' Mastery, Velocity and Spin are too. **What 110-115 should show if so:** the difference build less head in both near nought. If relievers' sweepers stay over a point above the head's there too, the hypothesis is wrong.
 - A slip: leagues 113-128 were generated (ratings only, no games) for that check, so 113-115's ratings were seen; gates 1 to 5 read 101-130 as planned. No season of 110-115 had been finished or read.
+
+## 10. Round 4 (the architect's rulings, written before any season of it is played or fitted)
+- **Accepted:** `CPU.pitch.relief`, `CPU.pitch.liking`.
+- **Bands (the architect's, by charter 5.6: a rule the unchanged engine fails more than 1 time in 10 is widened before it runs, all alike):** every guard at 2 SE goes to 3 SE, and BB % to the larger of 0.3025 and 3 SE. Still "at six seasons", still never under the old least widths. Bands given as numbers (runs, HR, K %, whiff, BABIP, 445's) and those tied to MLB for the gates stay. Relievers' sweepers keep their line.
+- **One lever more:** `TYPE.ST.reach` (1.093), refitted once, aimed at MLB's 31.5 whiffs a 100 swings over both roles; nothing else moves with it. Way (D): four seasons of 104-107 at one other value give the slope against the same leagues at 1.093; the value is solved for the mean of 104-115 and rounded to three digits; then all twelve are played at it. No second fit, wherever they land.
+- **Order:** the refit on 104-115 (arm `r4`); bands frozen there; then both arms on **116-121**, seasons this build has never played (spent long ago on other engines), every line reported; `chance` at 6, 12, 24.
+- **The judge:** 161-172 if 12 seasons give 85 % or more; 161-184 if only 24 do; else stop.
+- **What the wider bands still catch:** for each guard the shift from the head that fails 85 % of the time at the judge's length, and a build with every guard moved half its band the wrong way.
+- **The two test failures** (Hands' errors; Command's aim): the same checks on ten other samples, head and build. Real if the build fails more often.
+- **Screens:** pitch card and player page, a 6-pitch starter and a 5-pitch reliever, 1280x800 and 390x844, on the scratch copy.
