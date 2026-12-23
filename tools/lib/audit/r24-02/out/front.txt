@@ -1,0 +1,130 @@
+Numbers to use. A star means all six seasons (the number held still); no star means 2024-26. Intervals: 95 % over pitchers.
+
+STEP 3. Pitches owned (mean at 3 %)
+  SP 4.91 [4.82, 5.00] n=717 (2024-26); % with 2: 0.3*, 3: 5.4, 4: 29.7, 5: 37.3*, 6: 22.7, 7: 4.0
+  RP 3.83 [3.75, 3.92] n=986 (2024-26); % with 2: 9.0, 3: 28.9, 4: 37.0, 5: 20.1, 6: 4.8, 7: 0.2*
+  Ownership, % (role and hand)          FF     SI     FC     SL     ST     CU     CH     FS
+    SP R (n 522 in 2024-26)            95.2*   72.8   49.2  69.7*   46.2  73.7*   70.3   21.3
+    SP L (n 195 in 2024-26)            92.4*  60.5*  40.0*  63.9*   33.3  68.5*  90.2*   4.2*
+    RP R (n 691 in 2024-26)            88.3*   61.1   34.9  66.5*   38.6   31.4  48.0*   17.2
+    RP L (n 295 in 2024-26)            82.4*   73.6  27.2*  61.5*   39.7  33.6*  54.9*   6.1*
+  SP use of 1st..6th pitch, %: 38.9, 25.3, 17.1*, 11.0, 5.5, 2.0
+  RP use of 1st..6th pitch, %: 46.0, 29.4, 15.1, 6.9, 2.2, 0.2*
+  Shape (only the types where shape beat role and hand on 2026). Per 1 SD; SD and ride line in part2.txt (all-six scale).
+    mean/SD: speed 94.1/2.46 mph, arm 38.1/13.1 deg, spin 2280/146 rpm, ride-for-arm 0/1.66 in (ride = FF induced break - (9.417 + 0.154 x arm angle))
+    own SI (log odds; loss -15.1 % on 2026): level 1.33, reliever -0.77*, left -0.43*, left reliever 0.87*, speed -0.03*, arm -1.00*, spin 0.01*, ride -0.77*
+    own SL (log odds; loss -4.77 % on 2026): level 0.84*, reliever -0.21*, left -0.11*, left reliever 0.08*, speed 0.31*, arm 0.41, spin -0.02*, ride 0.03
+    own ST (log odds; loss -7.1 % on 2026): level -0.13, reliever -0.44*, left -0.63*, left reliever 0.79*, speed -0.13*, arm -0.53, spin 0.26*, ride -0.12
+    own FS (log odds; loss -3.19 % on 2026): level -1.35, reliever -0.29*, left -1.52*, left reliever 0.72*, speed 0.27*, arm 0.26*, spin -0.30*, ride 0.23*
+    use FF (log of share; loss -13.96 % on 2026): level -1.24, reliever -0.01*, left 0.19*, left reliever -0.16*, speed 0.06*, arm 0.16*, spin 0.13*
+    use SI (log of share; loss -20.67 % on 2026): level -1.75*, reliever 0.18*, left -0.10*, left reliever 0.33, speed 0.10*, arm -0.16*, spin -0.18*, ride -0.12*
+    use CH (log of share; loss -6.07 % on 2026): level -2.04, reliever 0.11*, left 0.20*, left reliever -0.15*, speed -0.08*, arm 0.08, spin -0.08*, ride 0.06*
+  By role and hand only: owning FF, FC, CU, CH; use FC, SL, ST, CU, FS.
+
+STEP 4. Use in the cell / the pitcher's own season use (a table; side + count added is not enough)
+                0-0    0-1    0-2    1-0    1-1    1-2    2-0    2-1    2-2    3-0    3-1    3-2
+  FF same      0.91   0.75   0.90   0.86   0.76   0.88   1.07   0.88   0.89*  1.95*  1.26   1.09*
+  FF opp       1.13   1.00*  1.09   1.04*  0.95*  1.01   1.20   1.04*  1.01   2.10   1.41*  1.19 
+  SI same      1.60   1.31   0.49   1.69   1.40   0.69   1.85   1.61   1.02   1.75   1.92   1.52 
+  SI opp       0.86   0.54   0.40   0.88   0.57   0.47   1.24*  0.85   0.59   1.40   1.31*  0.89*
+  FC same      1.07*  0.85   0.51   1.18*  0.86   0.53   1.37   1.14*  0.63   0.62*  1.28   0.91 
+  FC opp       1.16   1.11*  0.52   1.33   1.14*  0.62   1.48   1.36   0.80   0.77   1.41   1.14*
+  SL same      1.24*  1.43*  1.57*  1.27   1.35*  1.45*  0.97   1.20   1.28*  0.19*  0.75   1.09*
+  SL opp       0.73   0.67*  0.88*  0.71   0.73*  0.94*  0.74   0.85   0.94*  0.19   0.65   0.89*
+  ST same      1.17*  1.66   2.15   1.05*  1.49   1.89   0.61*  1.02*  1.53*  0.12*  0.50*  0.93 
+  ST opp       0.78   0.62*  0.75*  0.61   0.66*  0.82*  0.45   0.63*  0.86*  0.06*  0.37   0.71*
+  CU same      0.72   0.83   1.20*  0.53   0.82*  1.15*  0.31*  0.55*  0.99*  0.03   0.21*  0.55*
+  CU opp       1.40*  1.12*  1.47*  0.94   1.10   1.45   0.53   0.86   1.30   0.06*  0.36   0.85 
+  CH same      0.22*  0.46   0.61*  0.34   0.55   0.73*  0.29   0.50   0.80*  0.06*  0.24   0.50 
+  CH opp       0.93   1.91   1.60   1.48   1.88*  1.59   0.98   1.40   1.47*  0.17*  0.69   1.00 
+  FS same      0.31*  0.73   1.13*  0.43*  0.82*  1.24*  0.31*  0.59*  1.09   0.09*  0.28*  0.54 
+  FS opp       0.81*  1.80*  1.95*  1.07*  1.69*  1.91*  0.66*  1.09*  1.60*  0.12*  0.50*  0.92*
+  Then re-sum to 1 over the pitcher's arsenal. Cell n is 2,000 or more in every pooled cell (part4.json).
+  With side and count held, points of use (condition less base):
+    runner in scoring position: FF -3.1*, SI -2.0*, FC 0.3, SL 1.7, ST 2.2*, CU 1.0*, CH 1.6, FS 3.2*, fastballs -3.9*
+    2nd time through (starters): FF -5.7, SI -1.3, FC 0.6*, SL 1.1, ST 1.6*, CU 2.0, CH 3.5*, FS 3.3*, fastballs -6.2
+    3rd+ time (starters): FF -7.0*, SI -1.4, FC 0.7*, SL 1.0, ST 1.7*, CU 2.4*, CH 4.3*, FS 4.9*, fastballs -7.4*
+    same type as the pitch before: FF 3.4*, SI 4.3, FC 1.4, SL 5.1, ST 4.0, CU 2.9, CH 2.2, FS 6.4
+    fastballs with a runner in scoring position against bases empty (spec.md 52's measure): -4.37 [-4.85, -3.89] n=332656 (2024-26)
+
+STEP 4b. Aim: x inches to the arm side / spread; height in the zone (0-1) / spread; shares heart-shadow-chase-waste %. Zone as recorded.
+  FF same ahead       x -2.0*/9.0*  h 0.72/0.48*  29*-44*-21*-6*  n 63451
+  FF same even        x -2.1*/8.7*  h 0.63/0.47*  32*-45*-18*-5*  n 200748
+  FF same behind      x -1.8*/8.4*  h 0.59/0.45*  35*-44*-17*-3  n 120854
+  FF same two strikes x -2.5*/8.8*  h 0.80/0.50*  26*-43*-23-8*  n 173422
+  FF same 3-0         x -1.1*/8.2*  h 0.56*/0.45*  37*-44*-16*-3*  n 11468
+  FF opp  ahead       x 0.5/9.2*  h 0.79/0.47*  27*-45*-22*-6*  n 48164
+  FF opp  even        x 1.1*/9.0*  h 0.66*/0.47*  32-45*-19-5  n 287709
+  FF opp  behind      x 1.0*/8.6*  h 0.61*/0.45*  35-45*-17-4  n 178940
+  FF opp  two strikes x 1.6*/9.0*  h 0.83*/0.50*  26*-43*-23*-8*  n 239594
+  FF opp  3-0         x 1.6*/8.2*  h 0.59*/0.45*  37*-44*-16*-3*  n 17117
+  SI same ahead       x 3.4/9.6*  h 0.40/0.43*  28-45*-21-6  n 26931
+  SI same even        x 2.3/9.5*  h 0.42*/0.43*  32-44*-19-5  n 84797
+  SI same behind      x 2.3*/9.1*  h 0.41/0.42*  34-45*-17-4  n 95778
+  SI same two strikes x 0.3/9.9*  h 0.43*/0.45*  31-44*-19-5  n 38651
+  SI same 3-0         x 1.2*/8.7*  h 0.45/0.42*  36*-45*-15-3*  n 4747
+  SI opp  ahead       x 2.7/10.0*  h 0.45*/0.47*  28-45*-22*-6  n 13075
+  SI opp  even        x 2.7/9.3*  h 0.43*/0.44*  31-45*-19-5  n 52761
+  SI opp  behind      x 2.7/8.7*  h 0.41*/0.42*  34-45*-17-4*  n 38832
+  SI opp  two strikes x -0.4/9.9*  h 0.56*/0.47*  30-44-20-6  n 30790
+  SI opp  3-0         x 3.1*/8.4*  h 0.44*/0.42*  36-45*-15-4*  n 5956
+  FC same ahead       x -7.9*/8.5*  h 0.37/0.50*  23*-42*-25-10*  n 17949
+  FC same even        x -5.7*/8.4*  h 0.41/0.48*  30-43*-21-6*  n 55226
+  FC same behind      x -4.9*/8.1*  h 0.41/0.46*  32*-44*-19*-4  n 34380
+  FC same two strikes x -7.5*/9.4*  h 0.39/0.56  22*-39*-25-13*  n 30545
+  FC same 3-0         x -3.5*/8.4*  h 0.44*/0.46*  34*-44*-19*-4*  n 817
+  FC opp  ahead       x -3.8/9.4*  h 0.63/0.51*  23*-45*-25*-7*  n 13052
+  FC opp  even        x -2.3/9.4*  h 0.57/0.48*  28*-45*-21*-6*  n 38605
+  FC opp  behind      x -1.9/8.8*  h 0.54/0.46*  33*-45*-18*-4*  n 26893
+  FC opp  two strikes x -1.4*/10.0*  h 0.53/0.55*  26-42-24*-8*  n 42489
+  FC opp  3-0         x -0.8*/8.7*  h 0.52*/0.45*  41-40*-16*-4*  n 1278
+  SL same ahead       x -7.7*/9.0*  h 0.11*/0.50*  21*-38*-27*-13*  n 57182
+  SL same even        x -5.4*/9.0*  h 0.23*/0.51*  27*-41*-23*-9*  n 136902
+  SL same behind      x -4.6*/8.7*  h 0.23*/0.49*  29*-42*-21-8*  n 65596
+  SL same two strikes x -8.7*/9.5*  h 0.06*/0.53*  19*-35*-28*-18*  n 123629
+  SL same 3-0         x -3.9*/8.5  h 0.31*/0.49*  30*-43*-19*-8*  n 552
+  SL opp  ahead       x -2.3/9.8*  h 0.11*/0.54*  22*-41*-26*-12*  n 13665
+  SL opp  even        x -0.6/9.5*  h 0.26*/0.52*  28*-43-22*-7  n 42523
+  SL opp  behind      x -0.8/9.1*  h 0.27*/0.50*  31-43*-20*-6  n 25643
+  SL opp  two strikes x -3.2/9.6*  h 0.01/0.55*  21*-38*-27*-15*  n 44871
+  SL opp  3-0         x -0.4*/8.2*  h 0.35*/0.48*  36*-48-17*-5*  n 596
+  ST same ahead       x -8.2*/10.2*  h 0.18*/0.48*  22*-37*-26*-15*  n 27149
+  ST same even        x -5.6*/10.2*  h 0.29*/0.48*  27*-40*-23*-10*  n 55525
+  ST same behind      x -5.0*/9.8*  h 0.29*/0.46*  29*-41-21*-9*  n 22028
+  ST same two strikes x -10.9/10.7*  h 0.11*/0.50*  17*-32-28*-23  n 39711
+  ST same 3-0         x -3.9*/9.9*  h 0.33*/0.41*  29*-49*-15*-7*  n 135  THIN
+  ST opp  ahead       x -0.4/11.0*  h 0.18*/0.49*  24*-40*-25*-11*  n 7003
+  ST opp  even        x 0.4*/10.6*  h 0.32*/0.48*  29*-41-22*-8*  n 35059
+  ST opp  behind      x -0.1*/10.1*  h 0.32*/0.46*  31*-43*-20*-7*  n 15355
+  ST opp  two strikes x -2.3*/11.0*  h 0.11*/0.52*  22*-39*-26*-13*  n 33058
+  ST opp  3-0         x -1.3*/9.7*  h 0.25*/0.41*  26*-51*-18*-6*  n 90  THIN
+  CU same ahead       x -5.2*/9.9*  h 0.07/0.57*  22*-38*-26*-15*  n 20552
+  CU same even        x -3.4*/9.6*  h 0.23*/0.57*  27*-40*-23*-11*  n 50731
+  CU same behind      x -3.3*/9.4*  h 0.21*/0.53*  28*-41*-22*-9*  n 16494
+  CU same two strikes x -6.6*/10.1*  h -0.08/0.59*  17-33*-27*-22*  n 52243
+  CU same 3-0         x -0.6*/10.1*  h 0.23*/0.59*  26*-40*-21*-13*  n 62  THIN
+  CU opp  ahead       x 0.7/9.8*  h 0.06/0.59*  20-39*-26*-15  n 14764
+  CU opp  even        x 0.8*/9.6*  h 0.24/0.58*  26*-41*-22*-10*  n 102865
+  CU opp  behind      x 0.6*/9.3*  h 0.24/0.54*  27-43*-21*-8*  n 33968
+  CU opp  two strikes x -0.9/9.9*  h -0.07/0.61*  17-35*-28-19*  n 41444
+  CU opp  3-0         x 1.0*/9.9*  h 0.31*/0.51*  26*-42*-24*-8*  n 133  THIN
+  CH same ahead       x 0.9*/9.5*  h 0.06*/0.50*  20*-41*-28*-11*  n 12799
+  CH same even        x 1.0*/9.2*  h 0.16*/0.50*  24*-43*-24*-9*  n 22756
+  CH same behind      x 1.1*/8.9*  h 0.19*/0.49*  27*-45*-22*-7*  n 16243
+  CH same two strikes x 0.4/9.5*  h -0.02/0.52*  18*-40*-29*-14*  n 18580
+  CH same 3-0         x 2.6*/10.0  h 0.33*/0.48*  30*-47*-16*-14  n 105  THIN
+  CH opp  ahead       x 6.1*/9.1*  h 0.07/0.51*  15*-41*-31*-14  n 63043
+  CH opp  even        x 4.6/9.0*  h 0.19*/0.50*  20*-43*-27*-10*  n 57711
+  CH opp  behind      x 4.3*/8.7*  h 0.21*/0.49*  23*-45*-24*-8  n 77540
+  CH opp  two strikes x 6.5/9.2*  h 0.03/0.52*  13*-38-33*-16  n 57847
+  CH opp  3-0         x 3.9*/8.9*  h 0.27*/0.50*  26*-44*-22*-7*  n 487  THIN
+  FS same ahead       x 0.1/9.2*  h -0.00*/0.54*  18*-40*-29*-14*  n 3110
+  FS same even        x 1.2*/9.0*  h 0.11*/0.54*  22*-42*-25*-10*  n 8387
+  FS same behind      x 0.6/8.8*  h 0.12*/0.51*  22*-44*-25*-9*  n 2539
+  FS same two strikes x 0.1/9.4*  h -0.07*/0.57*  16*-37*-29-17*  n 10331
+  FS same 3-0         x 0.5*/7.7*  h 0.27*/0.51*  35*-35*-24*-5*  n 37  THIN
+  FS opp  ahead       x 4.5*/9.2*  h 0.04*/0.56*  15*-39*-30*-15*  n 12857
+  FS opp  even        x 3.9*/9.0*  h 0.16*/0.54*  20*-43*-27*-11*  n 21219
+  FS opp  behind      x 3.3*/8.7*  h 0.17*/0.51*  22*-44*-24*-9*  n 11226
+  FS opp  two strikes x 4.8*/9.3*  h -0.00*/0.57*  13*-37*-32*-18*  n 27991
+  FS opp  3-0         x 2.2*/9.7  h 0.18*/0.52*  26*-45*-23*-11  n 74  THIN
