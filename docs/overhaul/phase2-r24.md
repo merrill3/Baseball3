@@ -540,3 +540,11 @@ Same design, same session and branch as 3.4d (`claude/r24a-spin2`), report `stat
 **A sharper read, if the 45 can't tell:** the same changeup replayed hung and sharp with everything else and the random numbers equal, for the league's own changeup pitchers, build against head.
 **A lever counts** only if it is shown to move the hanger: the paired effect at least 2 standard errors, or the replay's. Then the reach: with it, the chance to pass (`chance.py`, all 45 seasons, a judge of 24, all lines at once) is **85 % or more**. The bands don't move, CH's 2.51 included.
 **Forks, for the architect to apply:** a named, measured cause + a lever that works + the reach shown -> door A. A cause but no lever in this design -> door B needs a different mechanism shown in a sandbox. Neither -> door C.
+
+### 3.4i The one reach check before a third build (charter 5.11 R2, door A's third condition; `state.md` 437)
+**Nothing ships and no try is used.** Start: `r24a2/build2.patch`. Seeds 104-148 (spent), salted. Same tools as 436 (`r24a3/`), new files in `r24a4/`, the rule committed first.
+**The change, from MLB and not from the arms:** the CPU's mix doesn't see the seam part, **for any type** (`moveExpect` without the draw `m`; everything else of the pitch still seen). `playC` refitted once by the replay for every type so whiffs a swing equal the head's; `mMid` refitted once. No other lever moves.
+**Point P** = that. **Point Q, only if P is under the bar** = the same for the changeup alone (436's A4 as it stands is not Q: Q takes P's refit rule for CH, and its lines are read anew). No third point.
+**The bar, unchanged:** 85 % to pass a judge of 24, resampled from all 45 seasons, all 104 lines at once with 3b, bands as in `r24a2/bands.json`.
+**Also read:** each type's share slope on seam inches beside MLB's (`r24arch/seammix/`), and every line that leaves its band on the 45.
+**The end is written now:** P or Q at 85 % or more -> door A, the third and last try (its plan goes to the second reader first, then the build and a judge on 149-172). **Both under -> door C:** movement closes with its limit named, `js/` stays, R goes on to the sweeper. No more points, seasons or bars after that.

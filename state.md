@@ -7544,3 +7544,21 @@ The replay passed its own test (same sign, within 2 standard errors of +0.146), 
 **Files** (`tools/lib/audit/r24a3/`): `fork.md`, `season3.js`, `tweak3.js`, `replay.js`, `refit.py`, `tenths.py`, `hung.py`, `reach.py`; `out/control.txt`, `out/tenths.txt`, `out/replay.txt`, `out/reach.txt`, `out/reach-diagnosis.txt` (`out/replay-1.txt`: the first read, on fewer arms).
 **Checked:** the new season runner gives the old seasons' numbers exactly on seed 104; the control reads exactly zero on the same pitchers.
 **Seeds:** 104-148 only, all spent before. **Not touched:** `js/`, the tests, DESIGN.md, ARCHITECTURE.md, `docs/plan.md`.
+
+## 437. The doors after 436: C is not forced, A isn't open yet; one reach check decides (Dec 23, 2026; the architect, session 3)
+- **436 merged.** The cause is measured (the CPU's mix picks changeups by their seam inches; the level constant that pays for it makes hanging ones easier to hit), levers work, and the best chance is 83.3 % against my 85 %. The rise is about 0.08, not 0.15 as 435 says.
+- **The bar stays 85 %.** 83.3 % is close and the charter's own words (a point inside every band at once) are met on 45 seasons, but the bar was written before the numbers and the stricter reading counts.
+- **Does the CPU choose as MLB pitchers do? No** (*measured*, mine; `r24arch/seammix/`). Points of pitch share per inch of seam movement, spin, slot and velocity held:
+
+| Type | MLB, between pitchers | MLB, same pitcher year to year | The build (8 seasons) |
+|---|---|---|---|
+| **Changeup** | **-0.24** [-0.57, +0.08] | -0.49 [-0.78, -0.17] | **-0.77** [-0.93, -0.60] |
+| Slider | -0.80 [-1.19, -0.42] | +0.23 [-0.30, +0.70] | +1.14 [+0.96, +1.31] |
+| Sinker | +1.03 [-0.11, +1.96] | -0.75 [-1.61, +0.14] | -1.57 [-1.99, -1.16] |
+| Cutter | +0.37 [-0.49, +1.40] | +0.70 [-0.02, +1.50] | +1.28 [+0.82, +1.67] |
+| Splitter | -1.32 [-2.23, -0.39] | -0.33 [-1.44, +1.07] | -1.38 [-1.98, -0.74] |
+
+- **Reading it:** taken over all types the like-for-like MLB slope is about nil against the build's (a pooled weight near -0.1; from year-to-year changes near 0.45). So the simplest honest rule is a mix that doesn't see the seam part. The splitter is the exception between pitchers. Year to year, MLB shows a small real pull for the changeup, so blind is slightly too little there.
+- **Why this isn't the same wall:** the cause was in the build's own choice of pitches, not in the hang, and the fix comes from MLB's usage, not from the hanger.
+- **Pre-set (3.4i):** one reach check, at most two points, 45 seasons, the same bar. 85 % or more opens door A; under it door C, final. Report 438.
+- **A bug found on the way (436):** a season can stop with "nobody to play 1B" when a team runs out of healthy hitters (`staff.js` 340). Seen once in about 400 seasons, in a test arm; not checked on the head. It gets its own small fix step before R2.4b, because a player's season must never stop.

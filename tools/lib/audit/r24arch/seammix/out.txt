@@ -1,0 +1,21 @@
+MLB CH between pitchers (spin, slot, velocity held): n 1644, share points per inch of seam -0.24 [-0.57, +0.08], share SD 10.0
+MLB CH same pitcher, year to year: n 857, share points per inch of seam -0.49 [-0.78, -0.17], share SD 5.5
+MLB SI between pitchers (spin, slot, velocity held): n 1686, share points per inch of seam +1.03 [-0.11, +1.96], share SD 16.3
+MLB SI same pitcher, year to year: n 874, share points per inch of seam -0.75 [-1.61, +0.14], share SD 8.7
+MLB FC between pitchers (spin, slot, velocity held): n 963, share points per inch of seam +0.37 [-0.49, +1.40], share SD 13.5
+MLB FC same pitcher, year to year: n 467, share points per inch of seam +0.70 [-0.02, +1.50], share SD 8.2
+MLB SL between pitchers (spin, slot, velocity held): n 1764, share points per inch of seam -0.80 [-1.19, -0.42], share SD 13.7
+MLB SL same pitcher, year to year: n 886, share points per inch of seam +0.23 [-0.30, +0.70], share SD 7.9
+MLB CU between pitchers (spin, slot, velocity held): n 1340, share points per inch of seam -0.41 [-0.72, -0.09], share SD 9.8
+MLB CU same pitcher, year to year: n 708, share points per inch of seam +0.18 [-0.20, +0.64], share SD 6.0
+MLB FS between pitchers (spin, slot, velocity held): n 330, share points per inch of seam -1.32 [-2.23, -0.39], share SD 11.1
+MLB FS same pitcher, year to year: n 179, share points per inch of seam -0.33 [-1.44, +1.07], share SD 7.6
+MLB FF between pitchers (spin, slot, velocity held): n 2455, share points per inch of seam +0.30 [-0.51, +1.14], share SD 15.7
+MLB FF same pitcher, year to year: n 1320, share points per inch of seam +0.64 [-0.10, +1.33], share SD 8.4
+ENGINE CH: n 2095, share points per inch of seam -0.77 [-0.93, -0.60], share SD 9.3
+ENGINE SI: n 2195, share points per inch of seam -1.57 [-1.99, -1.16], share SD 15.6
+ENGINE FC: n 1232, share points per inch of seam +1.28 [+0.82, +1.67], share SD 9.6
+ENGINE SL: n 3220, share points per inch of seam +1.14 [+0.96, +1.31], share SD 12.9
+ENGINE CU: n 1824, share points per inch of seam -0.06 [-0.23, +0.11], share SD 8.5
+ENGINE FS: n 403, share points per inch of seam -1.38 [-1.98, -0.74], share SD 13.3
+ENGINE FF: n 3249, share points per inch of seam +0.09 [-0.47, +0.66], share SD 16.2
