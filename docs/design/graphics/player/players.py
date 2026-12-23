@@ -2,12 +2,12 @@
 WHO.update(
  slugger=dict(look=dict(height=77,build=1.5,belly=1.2,legs=.8,skin=(.115,.052,.030),beard=.7,number='44',bat=(.035,.03,.03)),swing=dict(crouch=1,wide=4,hands=-2,bat=12,onehand=1,batspeed=76,back=6,stride=-4,sink=2.5,attack=15),pitch=dict(slot=22)),
  sparkplug=dict(bats='L',look=dict(height=69,build=-.3,skin=(.55,.33,.23),hair=(.23,.075,.025),hairlen=1.,beard=.25,highsocks=1,number='3'),swing=dict(crouch=6,wide=2,open=9,hands=-1,bat=34,batspeed=67,back=2,stride=-2,attack=6),pitch=dict(slot=-30,kick=-3)),
- kicker=dict(look=dict(height=75,build=-.6,skin=(.27,.125,.070),hairlen=.6,sleeves=1,number='21',bat=(.60,.12,.05)),swing=dict(crouch=-1.2,wide=-5,hands=5,bat=-18,wrap=10,kick=15,onehand=1,batspeed=73,back=4,stride=0),pitch=dict(slot=12,kick=6)))
+ kicker=dict(look=dict(height=75,build=-.6,skin=(.27,.125,.070),hairlen=.6,sleeves=1,number='21',bat=(.60,.12,.05)),swing=dict(crouch=-1.2,wide=-5,hands=5,bat=-18,wrap=10,kick=8,onehand=1,batspeed=73,back=4,stride=0),pitch=dict(slot=12,kick=6)))
 
 def from_engine(p):                            # any player of the game's own engine becomes a recipe. p holds what the engine already knows: id; bats 'L' or 'R' (the side for this pitcher); throws;
     import random,zlib                         # batSpeed (mph, ratings.js bat.batSpeed); swingPath (bat.swingPath, SDs from Level); armAngle (degrees, tune.js releaseOf); height (inches, when there is one)
     r=random.Random(zlib.crc32(str(p['id']).encode())); g=lambda m,sd,a,b:min(b,max(a,r.gauss(m,sd))); u=r.random                    # what the engine does not hold (stance, build, looks) comes from the id: the same for life
-    h=p.get('height') or round(g(73.5,2.2,67,79)); up=g(0,12,-22,30); kick=max(0,g(1,6,-9,15)); skin=r.choice([(.55,.33,.23),(.48,.27,.18),(.40,.205,.125),(.27,.125,.070),(.17,.075,.045),(.115,.052,.030)])
+    h=p.get('height') or round(g(73.5,2.2,67,79)); up=g(0,12,-22,30); kick=max(0,g(1,4,-6,8)); skin=r.choice([(.55,.33,.23),(.48,.27,.18),(.40,.205,.125),(.27,.125,.070),(.17,.075,.045),(.115,.052,.030)])
     return dict(bats=p.get('bats','R'),throws=p.get('throws','R'),
      look=dict(height=h,build=g(.15,.6,-.8,1.6),belly=max(0,g(-.3,.7,-2,1.3)),legs=g(.1,.4,-.5,1),skin=skin,hair=r.choice([(.012,.009,.008),(.012,.009,.008),(.05,.025,.012),(.16,.08,.03)]),hairlen=g(.4,.35,.1,1.1),beard=r.choice([0,0,.25,.5,.8]),highsocks=int(u()<.25),sleeves=int(u()<.3),number=str(r.randint(1,59)),bat=r.choice([(.62,.38,.17),(.035,.03,.03),(.60,.12,.05),(.30,.15,.06)])),
      swing=dict(crouch=g(1,2,-1.2,6),wide=g(0,3,-5,4),open=max(0,g(1,4,-3,10)),hands=g(0,2.2,-3,5),bat=up,wrap=g(2,5,-4,11),kick=kick,onehand=int(u()<.45),back=g(4,2,1.5,8),stride=g(-1,1.5,-4,1),sink=max(0,g(.3,1.3,-2,3)),attack=10.2+3.3*p.get('swingPath',0),batspeed=p.get('batSpeed',71.7)),

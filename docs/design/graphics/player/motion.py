@@ -28,15 +28,16 @@ def legs(J,F,B,kF,kB):                         # F, B: (ball of foot, yaw, pitch
     J['footF'],J['footB']=F,B; J['ankF'],J['ankB']=foot(*F),foot(*B); J['miss']=[]
     for s,k in(('F',kF),('B',kB)): J['knee'+s],e=ik(J['hip'+s],J['ank'+s],THIGH,SHIN,k); J['miss'].append(max(0,e))
 def armik(J,s,hand,pole,grip=None):
-    a=J['sh'+s]; w=hand+unit((a-hand)-(0 if grip is None else grip*((a-hand)@grip)))*PALM; d=w-a; L=np.linalg.norm(d)
-    if L>UARM+FARM-.4: g=min(3.2,L-(UARM+FARM-.4)); a=a+d/L*g; J['sh'+s]=a       # the shoulder blade reaches a little
+    a=J['sh'+s]; e0=unit(a-hand); k=0 if grip is None else .45*math.tanh((e0@grip)/.45); w=hand+(e0 if grip is None else unit(e0-grip*(e0@grip))*math.sqrt(1-k*k)+grip*k)*PALM;     # the wrist can cock up to about 27 degrees along the bat
+    d=w-a; L=np.linalg.norm(d)
+    x=(L-(UARM+FARM-.7))/.5; g=min(3.2,.5*(math.log1p(math.exp(x)) if x<30 else x)); a=a+d/L*g; J['sh'+s]=a       # the shoulder blade reaches a little
     J['elb'+s],e=ik(a,w,UARM,FARM,pole); J['wr'+s]=w; J['hand'+s]=hand; J['miss'].append(max(0,e))
 
 # ---------------------------------------------------------------- the swing
 def fitted(**end):                             # the measured tracks, each carried on to its last keys (by eye) after 0.2 s
     d=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'swing_fit.json'))); t=d.pop('t'); f=lambda v:v if isinstance(v,list) else [v]
     return {k:tr(*[(a,*f(b)) for a,b in zip(t,v)],*end.get(k,())) for k,v in d.items()}
-fitted_raw=lambda:dict(fitted(pelvis=[(.34,-1.6,4,34),(.5,-1.4,3.8,33.9),(.8,-1.4,3.6,33.8)],py=[(.34,100),(.5,104),(.8,106)],ty=[(.32,146),(.45,152),(.6,154),(.8,150)],obl=[(.36,9),(.8,5)],roll=[(.36,8),(.8,3)],lean=[(.34,1,-28),(.5,-1,-24),(.8,-1,-17)],
+fitted_raw=lambda:dict(fitted(pelvis=[(.34,-1.6,4,34),(.5,-1.4,3.8,33.9),(.8,-1.4,3.6,33.8)],py=[(.34,100),(.5,104),(.8,106)],ty=[(.32,146),(.45,152),(.58,151),(.8,138)],obl=[(.36,9),(.8,5)],roll=[(.36,8),(.8,3)],lean=[(.34,8,-28),(.5,6,-24),(.8,3,-16)],
  fy=[(.34,62),(.8,66)],by=[(.34,88),(.8,90)],bp=[(.34,76),(.8,72)],hand=[(.28,-13.5,-4,53.5),(.38,-11.5,-11,57),(.5,-10.5,-13.5,57.5),(.65,-11,-13,56),(.8,-11.5,-11.5,54.5)],bat=[(.28,268,14),(.38,284,2),(.5,292,-12),(.65,290,-22),(.8,286,-28)]))
 def finished():                                # from contact on, the follow-through solved by finish.py: with both hands on, and with the top hand let go
     raw=fitted_raw(); p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'swing_finish.json')
@@ -49,25 +50,36 @@ SW=dict(t0=-1.05,t1=.8,**finished())
 DIP=tr((-1.05,4),(-.82,3.6),(-.58,-1.6),(-.48,-1.8),(-.26,2.4),(-.17,2),(-.07,0),(.8,0),f=Pch)     # the hands' height through the load, inches: down as the knee lifts, up again as the foot lands (the owner's stills, about half size)
 HEAD=tr((-1.05,29),(-.34,28),(-.17,33),(-.093,41),(-.033,49),(0,47),(.05,39),(.1,29),(.2,12),(.35,2),(.62,0))    # the head's turn away from the pitcher, same study
 # Every player's own way of doing it: dials added to the plain motion. They fade out as the swing starts, so every swing still meets the ball.
-SWING_STYLE=dict(crouch=0,wide=0,open=0,hands=0,bat=0,wrap=0,kick=0,onehand=0,load=1,back=3.5,stride=0,sink=0,toe=20,attack=10.2,batspeed=71.8)   # inches lower, wider, front foot away from the plate; hands up; bat flatter (deg), wrapped (deg); extra leg kick (inches); 1 lets the top hand go; load: 0 the Miami study's small average coil, 1 the bigger one measured on pros by Welch 1995 sink: how far the hips drop through contact (a deep finish); toe: degrees the front toe lifts after contact; attack: degrees the barrel rises through the ball (MLB 2025, 209 regulars, Baseball Savant: 10.2 on average, 90% of them 4.7 to 15.7); (as Miami quotes it: hips 28 degrees back; its chest is 52, ours 44); back: how far the weight shifts back first, inches (2 to 11 in the owner's stills); stride: inches longer or shorter; the sweet spot's speed at contact, mph (plain: the MLB average in 2025, Statcast; most hitters 67 to 76)
+SWING_STYLE=dict(crouch=0,wide=0,open=0,hands=0,bat=0,wrap=0,kick=0,onehand=0,load=1,back=3.5,stride=0,sink=0,toe=20,waggle=1,attack=10.2,batspeed=71.8)   # inches lower, wider, front foot away from the plate; hands up; bat flatter (deg), wrapped (deg); extra leg kick (inches); 1 lets the top hand go; load: 0 the Miami study's small average coil, 1 the bigger one measured on pros by Welch 1995 sink: how far the hips drop through contact (a deep finish); waggle: how much the bat and hands move while waiting; toe: degrees the front toe lifts after contact; attack: degrees the barrel rises through the ball (MLB 2025, 209 regulars, Baseball Savant: 10.2 on average, 90% of them 4.7 to 15.7); (as Miami quotes it: hips 28 degrees back; its chest is 52, ours 44); back: how far the weight shifts back first, inches (2 to 11 in the owner's stills); stride: inches longer or shorter; the sweet spot's speed at contact, mph (plain: the MLB average in 2025, Statcast; most hitters 67 to 76)
 TWO=lambda t:18*step(t,.1,.34)                 # with both hands on, the chest stops this many degrees sooner than when the top hand lets go
 PITCH_STYLE=dict(slot=0,kick=0)                                                      # slot: degrees above (+) or below (-) three-quarters; extra leg kick, inches
 step=lambda t,a,b:(lambda x:x*x*(3-2*x))(np.clip((t-a)/(b-a),0,1))
-LAB=53.2                                       # mph: the sweet spot's speed at the study's own pace (its hitters faced 56 mph pitching)
+LAB=52.5                                       # mph: the sweet spot's speed at the study's own pace (its hitters faced 56 mph pitching)
 _g=np.linspace(-1.2,.8,2001); _w=step(_g,-.34,-.17)*(1-step(_g,.12,.3)); _W=np.concatenate([[0],np.cumsum((_w[1:]+_w[:-1])/2*.001)]); _W-=np.interp(0,_g,_W)
 SWEET=SW['hand'](0)+(lambda a,e:np.array([math.cos(a)*math.cos(e),math.sin(a)*math.cos(e),math.sin(e)]))(*(SW['bat'](0)*D))*23
 def pace(t,mph): return t+(mph/LAB-1)*float(np.interp(t,_g,_W))     # a faster swing runs the same measured motion quicker from the front foot's landing to the finish
 def turn(v,a): c,s=math.cos(a*D),math.sin(a*D); return np.array([v[0]*c-v[1]*s,v[0]*s+v[1]*c,v[2]])
+def clear(J,h,b,R=6.6):                          # the bat never goes through the helmet or the neck: it slides round them, on the side away from the plate
+    hd=J['sc']+unit(J['up']*.75+Z*.45+J['sf']*.12)*NECK
+    for _ in range(3):
+        for c in(hd,.5*(hd+J['sc'])):
+            s=(c-h)@b; p=h+b*np.clip(s,3,28)-c; d=np.linalg.norm(p); x=(R-d)/.35; g=.35*(math.log1p(math.exp(x)) if x<30 else x)
+            if g>1e-3: b=unit(b*max(s,3)+unit(unit(p)+np.array([-.9,0,.35]))*g)
+    return b
 def swing(t,**st):
     S=SW; q={**SWING_STYLE,**st}; t=pace(t,q['batspeed']); w=1-step(t,-.3,-.08); wf=1-step(t,-.6,-.24); hp=math.exp(-((t+.47)/.13)**2) if t<-.47 else 1-step(t,-.47,-.23)
     cc=q['load']*step(t,-.8,-.3)*(1-step(t,-.24,-.005)); ch=q['load']*step(t,-.8,-.38)*(1-step(t,-.33,-.08)); back=q['load']*step(t,-.88,-.54)*(1-step(t,-.52,-.14))
-    pc=S['pelvis'](t)+[0,-q['back']*back,-.5*back]+[0,-.35*q['sink']*step(t,-.08,.12),-q['sink']*step(t,-.08,.12)]+[0,0,-q['crouch']*(.9+.1*w)-.10*max(0,q['wide'])*w]+np.array([0,-.12,0])*max(0,q['kick'])*hp; ln=S['lean'](t)+[q['crouch']*1.6,0]
-    ty=S['ty'](t)+q['open']*1.1*wf-22*cc-(1-q['onehand'])*TWO(t); J=body(pc,S['py'](t)+q['open']*1.3*wf-8*ch,ty,*ln,S['roll'](t)-7*back,S['obl'](t)); py=S['py'](t)+q['open']*1.3*wf-8*ch; ff=S['ff'](t)+np.array([0,q['stride'],0])*(1-wf)+np.array([-q['open'],q['wide'],0])*wf+np.array([1.5,-.45*q['kick'],q['kick']])*hp*(q['kick']!=0); kup=np.clip((ff[2]-5)/12,0,1)
+    pc=S['pelvis'](t)+[0,.45*q['waggle']*(1-step(t,-.85,-.55))*math.sin(3.4*(t+.7)),0]+[0,-q['back']*back,-.5*back]+[0,-.35*q['sink']*step(t,-.08,.12),-q['sink']*step(t,-.08,.12)]+[0,0,-q['crouch']*(.9+.1*w)-.10*max(0,q['wide'])*w]+np.array([0,-.12,0])*max(0,q['kick'])*hp; ln=S['lean'](t)+[q['crouch']*1.6,0]
+    ty=S['ty'](t)+q['open']*1.1*wf-22*cc-(1-q['onehand'])*TWO(t); J=body(pc,S['py'](t)+q['open']*1.3*wf-8*ch,ty,*ln,S['roll'](t)-7*back,S['obl'](t)); py=S['py'](t)+q['open']*1.3*wf-8*ch; ff=S['ff'](t)+np.array([0,q['stride'],0])*(1-wf)+np.array([-q['open'],q['wide'],0])*wf+np.array([1.5+.55*q['kick'],-.45*q['kick'],q['kick']])*hp*(q['kick']!=0); kup=np.clip((ff[2]-5)/12,0,1)
     toe=q['toe']*step(t,.03,.24)*(1-.35*step(t,.45,.8)); fw=face(S['fy'](t)); heel=ff-face(S['fy'](min(t,.03)))*7.6; ff=heel+fw*7.6*math.cos(toe*D)+Z*7.6*math.sin(toe*D)     # after contact the front leg is a post: the toe comes up over the heel
     legs(J,(ff,S['fy'](t),S['fp'](t)-toe),(S['bf'](t)-[0,.4*q['wide']*wf*0,0],S['by'](t),S['bp'](t)),unit(face(.5*(S['fy'](t)+py))+(.05+1.5*kup)*Z),unit(face(.5*(S['by'](t)+py))))
     go1=q['onehand']*(t>0); S={**S,**({k:(lambda t,k=k:SW[k](t)*(1-go1)+SW[k+'1'](t)*go1) for k in('hand','bat')} if go1 else {})}
-    th,el=(S['bat'](t)+np.array([-q['wrap']-9*cc/max(w,1e-6)*(w>1e-6),-q['bat']+22*(q['load']>0)*(1-step(t,-.9,-.45))])*w)*D; b=np.array([math.cos(th)*math.cos(el),math.sin(th)*math.cos(el),math.sin(el)]); h=S['hand'](t)+[0,0,(DIP(t) if q['load'] else 0)]+np.array([0,0,q['hands']-.75*q['crouch']])*w+np.array([.45*q['crouch'],0,0])*w; a=-22*cc*.75*D; o=J['sc']; h=h+(pc-S['pelvis'](t))*step(t,.02,.2); h=h+np.array([0,-q['back']*back,0]); h=o+np.array([(h-o)[0]*math.cos(a)-(h-o)[1]*math.sin(a),(h-o)[0]*math.sin(a)+(h-o)[1]*math.cos(a),(h-o)[2]]); win=(1-step(abs(t),.05,.12)) if q['attack']!=1.6 else 0
+    wg=q['waggle']*(1-step(t,-.85,-.55)); tt=t+.7
+    th,el=(S['bat'](t)+np.array([9*math.sin(6.8*tt),-6*math.cos(6.8*tt)])*wg+np.array([-q['wrap']-9*cc/max(w,1e-6)*(w>1e-6),-q['bat']+22*(q['load']>0)*(1-step(t,-.9,-.45))])*w)*D; b=np.array([math.cos(th)*math.cos(el),math.sin(th)*math.cos(el),math.sin(el)]); h=S['hand'](t)+np.array([0,.5*wg*math.sin(3.4*tt),.5*wg*math.sin(6.8*tt)])+[0,0,(DIP(t) if q['load'] else 0)]+np.array([0,0,q['hands']-.75*q['crouch']])*w+np.array([.45*q['crouch'],0,0])*w; a=-22*cc*.75*D; o=J['sc']; h=h+(pc-S['pelvis'](t))*step(t,.02,.2); h=h+np.array([0,-q['back']*back,0]); h=o+np.array([(h-o)[0]*math.cos(a)-(h-o)[1]*math.sin(a),(h-o)[0]*math.sin(a)+(h-o)[1]*math.cos(a),(h-o)[2]]); win=(1-step(abs(t),.05,.12)) if q['attack']!=1.6 else 0
     if win: dz=math.tan((q['attack']-1.6)*D)*((h+b*23)[1]-SWEET[1])*win; h=h+[0,0,.45*dz]; b=unit(b*23+[0,0,.55*dz])      # a steeper or flatter path through the same ball
+    if t<0:
+        r=h+b*1.75-J['shB']; d=np.linalg.norm(r); x=(12.2-d)/.5; h=h+unit(r+np.array([0,-4.,0]))*.5*math.log1p(math.exp(min(x,30)))*(1-step(t,-.12,-.03))      # the hands load back, clear of the shoulder: the back elbow never folds shut
+        b=clear(J,h,b)
     J['bat']=(h-b*5.0,b); u,l,f=J['up'],J['sl'],J['sf']
     go=q['onehand']*step(t,.13,.27); mix=lambda k:S[k](t)*(1-go1)+S[k+'1'](t)*go1
     armik(J,'F',h-b*1.75,unit(turn(mix('elbF'),-22*cc)),b); g=h+b*1.75; g=g*(1-go)+(J['shB']+f*12-u*11-l*3)*go; armik(J,'B',g,unit(unit(turn(S['elbB'](t),-22*cc))*(1-go)+unit(-.7*u-.7*l-.2*f)*go),b if go<.5 else None); J['letgo']=go

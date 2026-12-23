@@ -15,7 +15,7 @@ from scipy.integrate import cumulative_trapezoid as Int
 for a,v,at0 in(('pelvRot','pelvVel',77),('trunkRot','trunkVel',75),('batAz','batVel',-7)):    # turns: the study's own speed graphs added up, so the speeds are its speeds; the text's angle at contact pins them
     x=Int(savgol_filter(R[v],5,2),T,initial=0); x+=at0-np.interp(0,T,x); print(f'{a}: adding up its speed graph lands {np.abs(x-C[a]).max():.1f} deg or less from its angle graph'); C[a]=x
 keys=lambda *k:M.tr(*k)
-lean=keys((-1,24,1),(-.62,24,-3),(-.34,24,-3),(-.17,24,-5),(-.09,23,-9),(-.04,20,-14),(0,17,-20),(.05,13,-24),(.12,8,-28),(.2,4,-29))
+lean=keys((-1,24,1),(-.62,24,-3),(-.34,24,-3),(-.17,24,-5),(-.09,24,-9),(-.04,23,-14),(0,21,-20),(.05,18,-24),(.12,14,-28),(.2,11,-29))
 bp=keys((-1,0),(-.22,0),(-.12,12),(-.05,30),(0,48),(.08,68),(.2,76)); by=keys((-1,-4),(-.2,-4),(-.1,14),(0,46),(.1,70),(.2,80)); fy=keys((-1,21),(-.62,21),(-.34,27),(-.17,34),(-.09,38),(0,41),(.06,54),(.2,58))
 STR=[(-1,2,13,0),(-.78,2,13,0),(-.66,2.6,10,2.8),(-.55,3.3,7,5.7),(-.48,3.9,7.6,6.),(-.38,4.9,12.4,4.2),(-.3,5.7,17,1.8),(-.235,6.3,20,0),(.2,6.3,20,0)]; from scipy.interpolate import PchipInterpolator
 ffxy=M.tr(*STR,f=PchipInterpolator)
