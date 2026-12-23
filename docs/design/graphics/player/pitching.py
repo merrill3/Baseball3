@@ -18,7 +18,7 @@ PI=dict(t0=-1.75,t1=1.1,
  ty=tr((-1.75,0),(-1.1,-2),(-.9,-10),(-.75,-19),(-.62,-25),(-.5,-28),(-.4,-28),(-.3,-26),(-.2,-22),(-.17,-20),(-.145,-15),(-.12,-4.5),(-.1,8.5),(-.08,25.5),(-.06,43.5),(-.04,60),(-.02,73.5),(0,84.5),(.03,99),(.07,115),(.13,132),(.22,147),(.32,152),(.45,149),(.6,138),(.8,121),(1.1,106)),
  lean=tr((-1.75,3,0),(-1.2,3,-.5),(-.95,3.5,-2),(-.75,4,-3),(-.6,5,-4),(-.5,6,-6.5),(-.4,6.5,-11),(-.3,5.5,-15.5),(-.24,4,-15),(-.19,2,-11.5),(-.145,-2,-5),(-.1,-8,5),(-.05,-18,22),(0,-25,36),(.05,-26,43),(.1,-24.5,46.5),(.17,-19,47),(.25,-13,44.5),(.35,-7,38),(.45,-3,30),(.6,0,20),(.8,1,12),(1.1,1.5,8)),
  roll=tr((-1.75,0),(-1,0),(-.7,3),(-.4,2),(-.2,0),(-.09,0),(0,-4),(.12,-5),(.3,-5),(.6,-1),(1.1,0)),          # the shoulder line off square to the spine, front side up. At release next to none: the lean alone tips it, as in the studies
- ff=tr((-1.75,5,14,ground(14)),(-1.06,5,14,ground(14)),*air(*FL),(-.145,1.5,LB,ground(LB)),(1.1,1.5,LB,ground(LB)),f=Pch),
+ ff=tr((-1.75,5,14,ground(14)),(-1.06,5,14,ground(14)),(-1.02,5.2,13.8,ground(14)+.25),*air(*FL),(-.145,1.5,LB,ground(LB)),(1.1,1.5,LB,ground(LB)),f=Pch),
  fy=tr((-1.75,0),(-1.06,0),*[(k[0],k[4]) for k in FL],(-.145,76),(-.1,80),(1.1,80),f=Pch), fp=tr((-1.75,0),(-1.06,0),*[(k[0],k[5]) for k in FL],(-.145,-6),(-.105,0),(1.1,0),f=Pch),
  bf=tr((-1.75,5.2,SQ,0),(-.2,5.2,SQ,0),(-.145,5.1,6,.2),(-.09,4.8,11.2,.5),*air(*BL),(.54,*BE,ground(BE[1])),(1.1,*BE,ground(BE[1])),f=Pch),
  by=tr((-1.75,0),(-.36,0),(-.28,5),(-.2,18),(-.145,31),(-.09,45),*[(k[0],k[4]) for k in BL],(.53,91),(1.1,90),f=Pch), bp=tr((-1.75,0),(-.36,0),(-.28,5),(-.2,15),(-.145,25),(-.09,39),*[(k[0],k[5]) for k in BL],(.55,0),(1.1,0),f=Pch),
@@ -32,8 +32,8 @@ def arm(J,s,a):                                # an arm from its angles, in the 
 TURN,SOFT=74,14                                # how far the head turns from the chest, degrees; near the end the eyes do the rest
 CHIN=tr((-1.75,0),(-.2,0),(-.1,.3),(0,.9),(.12,1),(.3,.9),(.6,.4),(1.1,.1),f=Pch)      # the head comes down and forward as the arm comes through
 def head(J,t):
-    u,f=J['up'],J['sf']; k=CHIN(t); n=unit(u*(.86-.06*k)+f*(.2+.34*k)+Z*(.14-.04*k)); J['neck']=n; J['head']=J['sc']+n*9; to=unit(np.array([0,700,30.])-J['head']); g=lambda v:v-u*(v@u); a=math.degrees(math.atan2(np.cross(g(f),g(to))@u,g(f)@g(to)))
-    x=(TURN-abs(a))/SOFT; b=math.copysign(TURN-SOFT*math.log1p(math.exp(np.clip(x,-40,40))),a) if x<40 else a; d=(b-a)*D; J['look']=unit(to*math.cos(d)+np.cross(u,to)*math.sin(d)+u*(u@to)*(1-math.cos(d)))
+    u,f=J['up'],J['sf']; k=CHIN(t); n=unit(u*.86+f*(.2+.08*k)+Z*(.14+.1*k)); J['neck']=n; J['head']=J['sc']+n*(9-.7*k); to=unit(np.array([0,700,30.])-J['head']); g=lambda v:v-u*(v@u); a=math.degrees(math.atan2(np.cross(g(f),g(to))@u,g(f)@g(to)))
+    x=(TURN-abs(a))/SOFT; b=math.copysign(TURN-SOFT*math.log1p(math.exp(np.clip(x,-40,40))),a) if x<40 else a; d=(b-a)*D; J['look']=unit(to*math.cos(d)+np.cross(u,to)*math.sin(d)+u*(u@to)*(1-math.cos(d))-Z*.3*k)      # and the face tips down some 15 degrees, the eyes stay on the plate
 def pitch(t,**st):
     S=PI; q={**PITCH_STYLE,**st}; sw=step(t,-.2,-.03)*(1-step(t,.15,.5)); kk=step(t,-1.,-.68)*(1-step(t,-.62,-.44)); sl=q['slot']
     J=body(S['pelvis'](t),S['py'](t),S['ty'](t),*(S['lean'](t)+np.array([-.75*sl,-.1*abs(sl)])*sw),S['roll'](t)); py=S['py'](t); ff=S['ff'](t)+np.array([.75,.1,.9])*q['kick']*kk; up=np.clip((ff[2]-3)/14,0,1)
