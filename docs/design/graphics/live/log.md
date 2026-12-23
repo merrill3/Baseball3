@@ -15,4 +15,10 @@
 **Data:** creases, dirt and face are worked out while drawing. The code went from 34.1 KB to 40.7 KB (17.6 KB zipped), once for all players; no pictures; the motion data did not change.
 **Measured:** shaping one figure takes about 3.6 ms on this computer (not a phone). Four would take most of a 60-a-second picture's 16.7 ms, so this needs speeding up before look 2.
 **Still wrong:** the glove is lumpy and too orange; the shirt's creases are a little too even; the hat is a plain dome; the face is only good from a distance; no name or number.
+**The owner said:** "The uniform is still a bit awkward, and the characters still kinda have that figurine  feel, which i want to avoid. Sorry for being abstract, ask for clarification if needed."
+
+## Look 1, third version (Dec 23, 2026): `look1c.jpg`, same command
+**Why it read as a figurine (by eye):** seen from above like a toy on a table; an empty dark room behind; soft glossy light; nothing darker where body parts meet; clothes fitted like a shell.
+**Changed (Claude's defaults):** the camera at chest height with a normal lens; a blurred wall and crowd behind, late-afternoon sun; body parts now shade each other and the ground; the shirt hangs over a real belt, sleeves are wide and loose, trousers gather on the shoe; creases uneven, some places taut and some gathered; muscle in the forearm and calf; skin that lets a little light through; a cap with an upright front and seams, a duller helmet with an ear hole; dirtier, thinner soles.
+**Still wrong:** the glove; the ears stand out; the crowd is only soft blotches; hands are simple; a few thin dark specks where cloth parts meet; no number or lettering.
 **The owner said:** (waiting)
