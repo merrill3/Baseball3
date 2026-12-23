@@ -8860,7 +8860,7 @@ The architect's: gate 1 near 2 % (1.2), runs down 0.05 to 0.10 (0.11), the sweep
 - **The owner's prediction, "Walks go down": right** (8.82 to 8.43, twelve unseen seasons). The architect's: direction right, size half of it.
 - **Next:** the second reader (473), then the build (474).
 
-## 473. Step 4's second reader (DRAFT; Dec 23, 2026; a cloud session on `claude/r24-04-reader`)
+## 473. Step 4's second reader (Dec 23, 2026; a cloud session on `claude/r24-04-reader`)
 
 **READY WITH CHANGES.** The build is sound and the judge can play as written: **all 69 season lines pass on seeds 122 to 127**, and my own count of the pitches gives the same gates. The changes are to the papers, not to `trial.patch`: **walks don't fall because pitchers choose like MLB's; they fall because the strike table is now counted on top of the new mix.** 472a's limits can stay, its reason can't, and step 4b must be told.
 
@@ -8929,7 +8929,7 @@ Today's engine, the half-way build and bad builds A and B: **0 %** each at 24. `
 - **Position players never pitch** in this engine. Exhibition and postseason games use the same call (*read in the code, not counted*).
 - **The judge's order was rehearsed** in a throwaway clone with two spent seeds as "judge" seeds: rule committed, today's engine from 98ab2e0 with `DUMP`, then the build with `LAST=jhead`, then the verdict. It runs, and the missing gate 3 number on today's engine stops nothing.
 - **185 to 208 are unplayed** as far as the repository shows: not in `seeds.json`, no season file on the step's branches. Every file the judge step names exists; `js/` is the same as at 98ab2e0.
-- On the patched copy: `gametest.js 1000 7` passes (0f63df97), `boot-check.js` is clean, and an old save opens and plays on (short form). TESTLINE
+- On the patched copy: `gametest.js 1000 7` passes (0f63df97), `boot-check.js` is clean, and an old save opens and plays on (short form). `test.js`: all 349 pass.
 
 ### Not verified
 - Worth, ladders, `gates.js`, the time guard, `seasontest.js` and the full old-save run on the build: 472's numbers stand, not re-run.
