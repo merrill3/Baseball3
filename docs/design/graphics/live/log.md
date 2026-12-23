@@ -106,7 +106,7 @@ The thighs are kept .3 in narrower than the hips. Each player's build is a few d
 **Measured:** joints within .03 in, all four players, both motions (`node body-joints.js`). No script errors at 390x844 and 1280x800. Shaping a whole figure on the cloud computer, side by side: old 6.0 ms, new 1.1 ms (not a phone). `body-data.js` 142 KB, 58 KB zipped, once for everybody; 3,873 points. The widths table in look 1 is of the body without this uniform; `body-widths.js` now measures the clothes too, so do not read it against that table.
 **Checked by eye:** seat, crease, front of the hip, waist and lower back from four sides, four players.
 **Still wrong:** the collar stands away from the back of the neck at contact; the back of a strongly bent knee has a small step; at contact the back arm still melts into the ribs; the pants are on the trim side.
-**The owner said:** (waiting; the pictures were redone after the neck fix below)
+**The owner said, through the architect:** "Yup, combine them and start the parks" (asked whether to put the new swing on the new body; not a detailed verdict on the uniform)
 
 ### Neck and shoulders, look 1 again: `body2-neck.jpg` (head to chest, front and back, look 1 above now, plain grey; the new one has the shirt's shape on)
 **The owner said, through the architect:** "Also, the neck shoulder part for the athletes are wayy too buff"
@@ -123,3 +123,12 @@ The thighs are kept .3 in narrower than the hips. Each player's build is a few d
 The tip is now 1.2 to 1.4 in above its joint (.7 on the sparkplug), cloth counted. What is left, .9 to 1.3 in, is the head sitting low on the shoulders in the motion; not touched here.
 **Checked again:** joints within .03 in, no script errors at both sizes, 145 KB and 60 KB zipped, .9 ms a figure against 4.2 for the old body.
 **The owner said:** "Neck looks right"
+
+## Look 3 (Dec 23, 2026), the live page moving: the new body, uniform and swing
+**Given:** the same private page, updated: https://claude.ai/artifact/F6XDdfc4br2eCFnMoSnExJ, made by `python pack.py OUT.html` (724 KB, 365 KB zipped; it was 567 and 300). The page now opens with the new body.
+**Motion:** `motion-data.js` from f309034 (shoulder and elbow fixed, calmer load, batter's head lower and forward). Joints not touched.
+**Changed (Claude's defaults):** the neck now curves up out of the chest and runs on inside the skull (it was a straight tube whose end showed behind the collar in the new stance); the collar follows it, so it no longer stands off at contact as much; belt loops narrower; slugger's chest and belly about an inch deeper, hips, shoulders and neck as before; no arm skin through the sleeves; a throwing arm's twist is counted past half a turn and shared along the upper arm.
+**Neck at the new head place:** stance, load and contact from four sides on plain and slugger: chin and throat stay clear of the collar.
+**Measured:** joints within .03 in. The shirt at the pitcher's armpit used to jump 6 to 9 in for a moment at release; now 1.5 at most, when the arm snaps straight (`node body-jerks.js`). No script errors and no sideways scroll at 390x844 and 1280x800, every button. Shaping a figure 1.0 ms against 5.2 for the old body, side by side on the cloud computer. **Not measured on a phone.**
+**Still wrong:** a small step behind a sharply bent knee; the back arm still sinks a little into the ribs at contact; pants on the trim side. The pitcher's stiff motion and far-turned head are card 5's.
+**The owner said:** (waiting)

@@ -138,7 +138,7 @@ def off(p):
 piece(p,2,7,off)
 piece(Piece(leg&(arm<.5)).cut(2,3.65,1).cut(2,5.2,-1),3,8,lambda p:np.full(len(p.C),.62))
 piece(Piece((np.abs(q[:,0])<6)&(arm<.15)&top_).cut(3,NK-1.6,1).cut(3,NK-.5).cut(3,NK+.55,-1),4,2,lambda p:lo(p.f(3),[NK-1.6,NK-.5,NK+.2],[-.9,-.5,.1])-.8*(1-ss((p.C@q)[:,1],-.3,1.3)))
-piece(Piece(arm>.0).cut(1,.55,1),5,0,lambda p:lo(p.f(1),[SLV-.06,SLV+.02],[-.45,0]))
+piece(Piece(arm>.0).cut(1,SLV-.12,1),5,0,lambda p:lo(p.f(1),[SLV-.06,SLV+.02],[-.45,0]))
 piece(Piece(leg&(arm<.5)).cut(0,1.22,1).cut(0,HIGH).cut(0,HEM,-1),6,3,lambda p:lo(p.f(0),[1.22,HIGH-.02,HIGH+.05],[-.6,-.35,.10]))
 C=np.concatenate([p.C for p,*_ in pieces]); kind=np.concatenate([np.full(len(p.C),k) for p,k,*_ in pieces]); TR=[];n0=0
 for p,*_ in pieces: TR.append(p.t+n0); n0+=len(p.C)

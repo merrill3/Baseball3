@@ -150,14 +150,14 @@ function Figure(L,C,move){
     tube([.185,.19,.196,.258,.266,.27].map((t,i)=>torsoAt(J,t,i%5?(i===1||i===4?.5:.56):.2)),BOX,C.belt,13);
     {const U=[.78,.86,.94,1.0,1.05,1.09,1.12,1.15,1.165].map((t,i)=>torsoAt(J,t,i<8?.12:-.1));tube(U,BOX,C.under)}
     }
-    const nb=add(add(J.sc,up,-1),J.sf,-.3),ne=add(add(J.head,J.neck,-3.9),J.look,-1.15); {const nx=flatTo(sl,J.neck),ny=cross(nx,J.neck),NK=[[.55,.4,52,16,.05],[.55,.4,128,16,.05],[.62,.12,90,14,.06],[.3,.3,250,40,.06],[.3,.3,290,40,.06]];tube([0,.15,.3,.45,.6,.75,.9,1].map(t=>{const k=interp(t,[0,.25,.5,1],S?[.08,.02,0,-.2].map(v=>v+(L.sculpt.neck||2.4)):[3.2,2.75,2.45,2.05])+(S?0:.3)*b;return{s:swell(NK,t,new Float32Array(M)),v:t*9,c:mix(nb,ne,t),x:nx.map(v=>v*k*.98),y:ny.map(v=>v*k)}}),ROUND,C.skin,7)}
+    const nb=add(add(J.sc,up,-1),J.sf,-.3),ne=add(add(J.head,J.neck,-3.9),J.look,-1.15); {const nx=flatTo(sl,J.neck),ny=cross(nx,J.neck),NK=[[.55,.4,52,16,.05],[.55,.4,128,16,.05],[.62,.12,90,14,.06],[.3,.3,250,40,.06],[.3,.3,290,40,.06]];tube((S?[0,.15,.3,.45,.6,.72,.84,.95,1.08,1.2]:[0,.15,.3,.45,.6,.75,.9,1]).map(t=>{const k=(S?interp(t,[0,.5,.72,.84,.95,1.08,1.2],[1,1,.96,.9,.8,.6,.3]):1)*(interp(t,[0,.25,.5,1],S?[.08,.02,0,-.2].map(v=>v+(L.sculpt.neck||2.4)):[3.2,2.75,2.45,2.05])+(S?0:.3)*b);let c=mix(nb,ne,t),ax=nx,ay=ny;if(S){c=S.neckAt(J,t);const d=unit(mix(up,J.neck,Math.min(1,t*1.4)));ax=flatTo(sl,d);ay=cross(ax,d)}return{s:swell(NK,t,new Float32Array(M)),v:t*9,c,x:ax.map(v=>v*k*.98),y:ay.map(v=>v*k)}}),ROUND,C.skin,7)}
     for(const s of['F','B']){const a=J['sh'+s],e=J['elb'+s],w=J['wr'+s],ro=.35*b,d1=unit(sub(e,a)),d2=unit(sub(w,e)),fold=Math.acos(clamp(dot(d1,d2),-1,1)),ant=flatTo(add(add(d2,d1,-dot(d1,d2)),flatTo(add(J.sf,up,.4),d1),.12),d1),hinge=cross(ant,d1),lat=dot(hinge,sl)*(s==='F'?1:-1)>0?1:-1,flex=ss(fold,.4,2);
       const mus=side([[.55,.17,90,38,.10+.15*flex],[.40,.20,232,34,.15],[.45,.22,305,34,.12],[.80,.06,270,40,-.05],[1.0,.045,270,24,.20],[1.0,.06,90,40,-.06*(1-flex)],[1.17,.17,20,32,.20],[1.26,.19,165,42,.17],[1.32,.2,262,30,.07],[1.6,.25,215,18,.04],[1.95,.05,195,24,.10]],lat);
       if(!S)tube(limb(add(a,up,-.8),e,w,u=>u<1?even(u,[1.5+ro,1.95+ro,2.0+ro,1.82+.8*ro,1.6+.6*ro,1.6+.6*ro]):even(u-1,[1.6+.6*ro,1.78+.6*ro,1.74+.5*ro,1.5+.3*ro,1.22,1.08,1.1]),{side:hinge,fix:1,h:1.8,push:.95,cap:1,n1:9,n2:12,fat:mus,wide:1,deep:u=>u<1?1:1-.26*ss(u,1.35,1.95)}),ROUND,L.sleeves?C.under:C.skin,L.sleeves?0:7);const wd=unit(sub(w,e));blob(add(w,wd,.3),[1.22,0,0],[0,1.22,0],[0,0,1.22],move==='swing'?C.glove:C.skin,move==='swing'?0:7);}
     // head and hat
     const y=J.look,z=flatTo(add(J.neck.map(v=>v*.8),Z,.4),y),x=cross(y,z); place(skull,x,y,z,J.head,1.02,15);
     // the head's own bit of neck bends to meet the neck below it
-    {const cb=add(add(J.head,y,-1.2),z,-5.2),d=sub(ne,nb),u=clamp(dot(sub(cb,nb),d)/dot(d,d),0,1);tuck.set(sub(add(nb,d,u),cb))}
+    {const cb=add(add(J.head,y,-1.2),z,-5.2),d=sub(ne,nb),u=clamp(dot(sub(cb,nb),d)/dot(d,d),0,1);let on=add(nb,d,u);if(S){let m=1e9;for(let t=.5;t<1.05;t+=.05){const p=S.neckAt(J,t),q=len(sub(p,cb));if(q<m){m=q;on=p}}}tuck.set(sub(on,cb))}
     place(head,x,y,z,J.head,1.02,8);
     // what the hands hold
     if(move==='swing'){

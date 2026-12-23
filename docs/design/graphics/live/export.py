@@ -5,7 +5,7 @@
 # Places in 1/100 inch, directions in 1/10000, angles in 1/50 degree. All as right-handed on a 74-inch body: the page mirrors and scales.
 import sys,os,subprocess,tempfile,base64,json,math,gzip,importlib,numpy as np
 from scipy.interpolate import CubicHermiteSpline
-REF=sys.argv[1] if len(sys.argv)>1 else 'b6bb0028'; HERE=os.path.dirname(os.path.abspath(__file__)); SRC='docs/design/graphics/player/'
+REF=sys.argv[1] if len(sys.argv)>1 else 'f309034'; HERE=os.path.dirname(os.path.abspath(__file__)); SRC='docs/design/graphics/player/'
 git=lambda *a:subprocess.run(['git','-C',HERE,*a],check=True,capture_output=True).stdout
 tmp=tempfile.mkdtemp(); top=git('rev-parse','--show-toplevel').decode().strip(); commit=git('-C',top,'rev-parse','--short=8',REF).decode().strip()
 for f in git('-C',top,'ls-tree','--name-only',REF,SRC).decode().split():

@@ -14,6 +14,8 @@ function tip(J,move,t){
   if(move==='swing'){const T=window.LIVE.tilt,n=T.length;if(t<=T[0][0])return-T[0][1];for(let i=1;i<n;i++)if(t<=T[i][0])return-(T[i-1][1]+(T[i][1]-T[i-1][1])*(t-T[i-1][0])/(T[i][0]-T[i-1][0]));return-T[n-1][1]}
   const lean=Math.asin(clamp(dot(J.up,J.hf),-1,1))/D,lift=Math.max(...['F','B'].map(s=>{const d=unit(sub(J['knee'+s],J['hip'+s]));return Math.acos(clamp(-d[2],-1,1))/D*ss(dot(d,J.hf),-.1,.3)})); return .6*lean-.2*Math.max(0,lift-35);
 }
+// the middle line of the neck: up out of the chest first, then over to the head
+function neckAt(J,t){const a=add(add(J.sc,J.up,-2.5),J.sf,-.2),m=add(add(J.sc,J.up,2.2),J.sf,-.1),e=add(add(J.head,J.neck,-2.3),J.look,-.9);return mix(mix(a,m,t),mix(m,e,t),t)}
 let raw;const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function load(){const B=window.LIVE.body,n=B.n,m=B.mid,h=(n+m)/2,K=B.per,kn=B.spine.length,both=(t,flip)=>{const o=new Float32Array(n*3);o.set(t);for(let i=h;i<n;i++)for(let j=0;j<3;j++)o[i*3+j]=(j?1:-1)*t[(i-h+m)*3+j];return o},swap=b=>b<kn||b>kn+17?b:b<kn+9?b+9:b-9,b0=bytes(B.b),w0=bytes(B.w),b=new Uint8Array(n*K),w=new Float32Array(n*K);
   for(let i=0;i<n;i++){const k=i<h?i:i-h+m;for(let j=0;j<K;j++){b[i*K+j]=i<h?b0[k*K+j]:swap(b0[k*K+j]);w[i*K+j]=w0[k*K+j]/255}}
@@ -26,7 +28,7 @@ function make(dials,wear={}){
     part[v]=k<2?(x<0?2:3):k===2?(t>.12?(x<0?5:6):4):k===3?13:k===5?7:0; R3[v*3]=x-c[0];R3[v*3+1]=k<2?c[1]-y:y-c[1];R3[v*3+2]=L}
   const NB=kn+19,Q=new Float64Array(NB*8); let c=0;
   const put=(q,p0,p1)=>{const o=c++*8,t=sub(p1,qr(q,p0)),d=qm([t[0],t[1],t[2],0],q);for(let i=0;i<4;i++){Q[o+i]=q[i];Q[o+4+i]=d[i]/2}};   // p0 at rest goes to p1
-  const M={n,idx:I,rest:p,sewn:R.p,part,on:R3,kind,solve,skin,miss:0,bones:Q};
+  const M={n,idx:I,rest:p,sewn:R.p,part,on:R3,kind,solve,skin,neckAt,miss:0,bones:Q};
   function solve(J,fwd){
     c=0; const rt=J.hl.map(v=>-v),u0=flat(Z,rt),th=fwd*D,up=add(u0.map(v=>v*Math.cos(th)),cross(u0,rt),Math.sin(th)),qp=frame(rt,cross(up,rt),up);
     // the chest: part of a tilt of the shoulder line is the shoulders' own, the ribs take the rest; it leans on past the line from hips to shoulders, as the top of a bent back does
@@ -40,10 +42,11 @@ function make(dials,wear={}){
     for(const s of['F','B']){const o=B.J[s],hip=J['hip'+s],kne=J['knee'+s],sh=J['sh'+s],el=J['elb'+s];
       {const d=unit(sub(kne,hip)),g=unit(sub(J['ank'+s],kne)),x=cross(d,g),l=len(x),y=[Math.cos(J['yaw'+s]*D),Math.sin(J['yaw'+s]*D),0],side=flat(cross(unit(add(y.map(v=>v*.6),J.hf,.4)),Z),d),r=unit(mix(side,x.map(v=>-v/(l||1)),ss(l,.12,.5)));   // a bent knee says which way it faces; a straight one follows the foot
        const a=qm(arc(qr(qp,unit(sub(o.knee,o.hip))),d),qp),b=twist(a,[1,0,0],r,d),k=qm(arc(qr(b,unit(sub(o.ank,o.knee))),g),b);put(a,o.hip,hip);put(b,o.knee,kne);put(k,o.knee,kne);put(slerp(k,twist(k,[1,0,0],cross(y,Z),g),.6),o.ank,J['ank'+s])}
-      {const d0=unit(sub(o.elb,o.sh)),e0=unit(sub(o.wr,o.elb)),d=unit(sub(el,sh)),g=unit(sub(J['wr'+s],el)),a=qm(arc(qr(qc,d0),d),qc),n0=unit(cross(d0,e0)),x=cross(d,g),b=twist(a,n0,mix(flat(qr(a,n0),d),unit(x),ss(len(x),.1,.4)),d),k=qm(arc(qr(b,e0),g),b);
-       put(slerp(qc,a,.3),o.sh,sh);put(a,o.sh,sh);put(b,o.elb,el);put(k,o.elb,el);put(k,o.wr,J['wr'+s])}
+      {const d0=unit(sub(o.elb,o.sh)),e0=unit(sub(o.wr,o.elb)),d=unit(sub(el,sh)),g=unit(sub(J['wr'+s],el)),a=qm(arc(qr(qc,d0),d),qc),n0=unit(cross(d0,e0)),x=cross(d,g),f0=turn(flat(qr(a,n0),d),flat(x,d),d),f=(f0<-2.36?f0+2*Math.PI:f0)*ss(len(x),.06,.4),b=qm(qa(d,f),a),up2=qm(qa(d,f*.45),a),k=qm(arc(qr(b,e0),g),b);     // a throwing arm twists past half a turn, so the count runs from -135 to 225 degrees; the shoulder end takes some of it
+      
+       put(slerp(qc,a,.3),o.sh,sh);put(up2,o.sh,sh);put(b,o.elb,el);put(k,o.elb,el);put(k,o.wr,J['wr'+s])}
     }
-    {const p=[0,-.4,19.4],P=add(J.sc,qr(qc,sub(p,S0))),r=sub(B.neck,p),nb=add(add(J.sc,J.up,-1),J.sf,-.3),ne=add(add(J.head,J.neck,-3.9),J.look,-1.15),h=len(sub(B.neck,S0))+1,on=add(nb,unit(sub(ne,nb)),h);put(qm(arc(qr(qc,unit(r)),unit(sub(on,P))),qc),p,P)}   // the collar stays round the neck
+    {const p=[0,-.4,19.4],P=add(J.sc,qr(qc,sub(p,S0))),r=sub(B.neck,p),on=neckAt(J,.5);put(qm(arc(qr(qc,unit(r)),unit(sub(on,P))),qc),p,P)}   // the collar stays round the neck
   }
   function skin(P,N){                             // the first n points of P and N
     for(let v=0;v<n;v++){let a=0,e=0,f=0,g=0,h=0,k=0,l=0,m=0;const o0=b[v*K]*8,x0=Q[o0],y0=Q[o0+1],z0=Q[o0+2],w0=Q[o0+3];
