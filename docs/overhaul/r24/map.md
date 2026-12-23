@@ -11,7 +11,7 @@
 | 1 | The sweeper | Does it fly, miss bats and split by side like MLB's? | ship | R2.4b, 3.7 | sent, try 1 of 2 (3.7 with 3.7a) |
 | 1b | One shared judge | Can one tool test any step's rule before the step is sent? (tools only) | tooling | the routine's T1 | next; written from the sweeper's judge |
 | | **B. What gets thrown** | | | | |
-| 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | to write |
+| 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | MLB's half sent beside step 1 (`02-mix-measured.md`); the engine's half after the sweeper |
 | 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | 0 of 2 |
 | 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | 0 of 2 |
 | | **C. How a pitch plays** | | | | |
@@ -30,7 +30,7 @@
 | 12b | The aging table | How does each rating change with age in MLB? (a table for M6; nothing in the game changes) | measure | roadmap row R2.4 | |
 | 13 | **The R2.4 review** | Independent, high effort | review | | |
 
-**Why this order:** what is thrown changes how pitches are read (B before C); every hanger is right before movement is judged on them (6 before 7); the ball's physics is settled before anyone adjusts it (7 before D); players are generated last, on a finished engine (E). The measure steps may run beside a ship step; two ship steps never run at once.
+**Why this order:** what is thrown changes how pitches are read (B before C); every hanger is right before movement is judged on them (6 before 7); the ball's physics is settled before anyone adjusts it (7 before D); players are generated last, on a finished engine (E). A measure step may run beside a ship step **only while it reads MLB alone** or an engine that won't change under it; one such step at a time, so each gets a full check; two ship steps never run at once.
 
 ## 2. How big a step may be
 1. **One question, one mechanism.** At most about eight gates of its own; everything else is a guard ("not worse than before").

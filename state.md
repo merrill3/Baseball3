@@ -7886,3 +7886,8 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 
 - **Whiffs fit, contact by type doesn't.** I had told the owner "tuning, not building" from the whiff table alone. The exit-speed order is goal A's closed limit (407); the curve's ground balls were not on any list.
 - **So:** a by-pitch card in every ship step (`r24/map.md` 9b), both misses in the loose ends, and a talk with the owner before R2.5b.
+
+## 455. What may run at the same time (Dec 23, 2026; the architect, session 3)
+- **The owner asked** whether anything else can run alongside the sweeper, with a hard pushback if results would suffer.
+- **Yes for one:** step 2's MLB half (`r24/02-mix-measured.md`; Sonnet; branch `claude/r24-02-mix`; report 454). It has its own machine, reads no engine number and changes no `js/`.
+- **No for the rest:** two builds at once (each is fitted on the engine the other changes); step 2's engine half and step 5 (they need the sweeper in); the shared judge (it learns from the sweeper's judge, about an hour away). The aging table could run but nothing waits for it.
