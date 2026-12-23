@@ -8344,3 +8344,5 @@ MLB's 2024-26 side x count ratio for all eight types replaces `behind` and `putA
 
 ### 463a. Graphics gets its own architect session (Dec 23, 2026; owner's choice)
 - The graphics architect owns `docs/design/graphics/` from here, on `claude/graphics-architect`; hand-off in `architect.md` there. This session keeps R. The one tie: the park shapes the owner picks come back as a data file before step 12c.
+- **How the two architects talk:** files are the truth and messages point to them; each edits only its own (graphics: `docs/design/graphics/`; this one: everything of R); messages for engine questions, the park shapes, merges, engine changes that touch graphics, and the owner's words that belong to the other side. Neither's message counts as the owner's yes.
+- **Raised with the graphics architect:** where players are seen in the game (the agreed view is top-down with a strike-zone plot) and how so many different motions fit in a page with no downloads; to be settled with the owner before the body is built.
