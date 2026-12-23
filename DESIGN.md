@@ -17,7 +17,7 @@ Baseball1 (merrill3/Baseball1, also called "Diamond Dash") is the reference. Its
 ---
 
 ## 1. Goal and name
-- **Goal** (owner's choice): a public web page friends open in a browser on a phone or computer, on GitHub Pages. An app version may come later; it is not planned.
+- **Goal** (owner's choice): a public web page friends open in a browser on a phone or computer, on GitHub Pages. **A web page for now, possibly an app in the long run** (owner's choice, Dec 23, 2026). **Being a web page is no reason to limit the engine's or the graphics' complexity** (owner's choice, the same day): where a browser really can't do something the game needs, it is brought to the owner, not quietly cut. A phone's own speed and battery are limits either way, app or page (Claude's note).
 - **Working title: Diamond Dash** (owner's choice, Nov 20, 2026), the same name as Baseball1. The repo stays Baseball3, and saves use Baseball3's own keys (see ARCHITECTURE.md "Saving"), so the two games don't collide on `merrill3.github.io`.
 - **The final series is the "Diamond Series"** (Claude's default: the proposal tied the final's name to the game's name, and the name stayed Diamond Dash).
 

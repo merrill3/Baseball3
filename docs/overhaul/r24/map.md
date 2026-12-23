@@ -69,6 +69,8 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 
 **Step 7 and arsenals (469):** the arsenal draw reads four-seam speed and ride, so a lever on either redraws pitchers: size its guards on unpaired noise and read step 3's gates 1 to 5 again.
 
+**Save size (corrected Dec 23):** step 3's guard of 5 MB took the browser's small store for the limit; saves go to IndexedDB (`js/ui/store.js`), which holds far more. Step 3 passes it anyway (3.1 MB) and its rule stays frozen; **later steps print the size and don't gate on 5 MB.**
+
 ## 3. Loose ends, each with a home (nothing is dropped by silence; the review checks this table)
 | Loose end | From | Home |
 |---|---|---|

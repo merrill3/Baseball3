@@ -9,6 +9,7 @@
 4. **A trait only the art has** (stance, habits, looks) comes from the player's id, so it's the same every time. It is marked "art only" in the table until the owner decides more.
 5. **MLB's spread for every dial,** with its source and seasons; a dial with no source says "by eye".
 6. **A new trait, or a link between a trait and results, is the owner's to decide,** after a talk. Until then it isn't built on either side.
+7. **The web is no reason to simplify** the engine or the art (owner's choice, Dec 23). Size and speed are measured on a phone; when something good doesn't fit, the owner hears it before anything is cut.
 
 ## 2. Who holds what
 | Trait | Held by | State |
