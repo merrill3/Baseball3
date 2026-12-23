@@ -16,6 +16,14 @@
 **Every session ends with** its log entry, the exact commands, what is still wrong, and what the owner said in their words. A session that has summarized itself once finishes its look and hands over.
 **Repeat work is different:** once a look is in `gold/`, making more of it (30 parks, 30 uniforms) goes out as real packets, several at once, each compared with the gold one.
 
+## How to show the owner anything
+*The owner, Dec 23: "Im also worried bc I have no idea how to supervise graphics ... graphics are completely novel to me." Their eye has caught what the measurements missed (no load, the dead wait, hips and chest together, crossed arms), so make looking easy. With every picture or clip, the architect's included:*
+1. One line: what it is meant to show, and what is unfinished on purpose.
+2. Two or three plain yes-or-no things to look for ("do the feet stay put?"). No jargon.
+3. Put it beside something: the last version, or a reference the owner sent.
+4. What was measured, what was judged by eye, and what you are least sure of.
+5. "It looks weird" is enough. Finding out why is our job.
+
 ## The pieces
 | # | Piece | Status |
 |---|---|---|

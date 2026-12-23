@@ -38,4 +38,6 @@ The owner wants game graphics (player movements, stadiums), and wants the best w
 7. What the player will see is the owner's to choose. One question at a time, with a pick. Label your own choices "Claude's default".
 8. The owner watches usage: draft small and rough, get a yes on the direction, then render once in full. Commit and push after each piece and before any long render.
 
+9. Show things the way `map.md` says under "How to show the owner anything".
+
 **Log (`log.md`):** for each piece what was made, the command that remakes it, the time it took, what the owner said, what is still wrong.
