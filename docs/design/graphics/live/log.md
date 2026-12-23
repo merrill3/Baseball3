@@ -122,4 +122,4 @@ The thighs are kept .3 in narrower than the hips. Each player's build is a few d
 
 The tip is now 1.2 to 1.4 in above its joint (.7 on the sparkplug), cloth counted. What is left, .9 to 1.3 in, is the head sitting low on the shoulders in the motion; not touched here.
 **Checked again:** joints within .03 in, no script errors at both sizes, 145 KB and 60 KB zipped, .9 ms a figure against 4.2 for the old body.
-**The owner said:** (waiting)
+**The owner said:** "Neck looks right"
