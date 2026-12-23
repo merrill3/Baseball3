@@ -9,9 +9,9 @@
 |---|---|---|---|---|---|
 | | **A. The missing pitch** | | | | |
 | 1 | The sweeper | Does it fly, miss bats and split by side like MLB's? | ship | R2.4b, 3.7 | **done, shipped on try 1** (445, 456) |
-| 1b | One shared judge | Can one tool test any step's rule before the step is sent? (tools only) | tooling | the routine's T1 | next; written from the sweeper's judge |
+| 1b | One shared judge | Can one tool test any step's rule before the step is sent? (tools only) | tooling | the routine's T1 | sent (`01b-shared-judge.md`) |
 | | **B. What gets thrown** | | | | |
-| 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | MLB's half sent beside step 1 (`02-mix-measured.md`); the engine's half after the sweeper |
+| 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | MLB's half done (454); the engine's half sent (`02b-mix-engine.md`) |
 | 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | 0 of 2 |
 | 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | 0 of 2 |
 | | **C. How a pitch plays** | | | | |
@@ -66,6 +66,10 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | Use by type fitted once by the sweeper, again after arsenals and after choice | 443 | 1, 3, 4 |
 | Fastballs down 4.3 points with runners in scoring position (`spec.md` 52, signed off, never built) | X3 | 2, 4 |
 | The sinker's platoon factor (X3's other pass) | 442 | 2, 4 |
+| Changeup with splitter, slider with sweeper, cutter with slider: rarely owned together (454); arsenals drawn with these pairs | 454 | 3 |
+| Fastballs fall 6 to 7 points the 2nd and 3rd time through the order; the same pitch again is a little likelier | 454 | 4 |
+| MLB's 2026 zone is recorded lower at the top (3.21 ft against 3.43): every height or zone row fitted across it | 454 | 5, R2.5m |
+| Arsenals still grow each year (starters 4.31 in 2021, 5.14 in 2026): the target is 2024-26's mean, 4.91 and 3.83 | 454 | 3; the trend itself is backlog 23 |
 | Batters' familiarity when pitchers own more pitches; Mastery over more pitches; the Arsenal number | 443 | 3 |
 | The sweeper is about 1 mph slow (81.6 against 82.5) | 445 | 3 |
 | Relievers' roles go by the Overall, which likes a sweeper (+1.8) | 445 | 3 (watched), R2.5c |
@@ -84,7 +88,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | Outlier pitches (backlog 22) | the owner | 12 (read; built only if the owner asks) |
 | The sweeper's exit speed (goal A's closed limit) | 441 | R2.5m, named |
 | The morning trim may send down a day-to-day player | 440 | 12 (small fix beside it) |
-| **Mixes that follow a pitcher's natural shape** (owner's choice, Dec 12; a flat four-seamer leans to a cutter or sinker; unbuilt: arsenals are drawn by role only) | `phase1-plan.md` 71 | 2, 3 |
+| **Mixes that follow a pitcher's natural shape** (owner's choice, Dec 12; unbuilt: arsenals are drawn by role only; MLB shows it for owning sinkers, sliders, sweepers and splitters, not for the cutter: 454) | `phase1-plan.md` 71 | 2, 3 |
 | **Spin efficiency as a shown rating, with the spin split** (owner's choice, Dec 12; unbuilt: today a hidden draw) | `phase1-plan.md` 71 | 7b |
 | The Movement number on the player page ("waits for R2.4") | `ARCHITECTURE.md` | 7b |
 | **The aging table for M6** (owner's OK, Dec 11) | state 635 | 12b |

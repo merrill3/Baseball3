@@ -1,0 +1,323 @@
+Part 5: aim. x = inches toward the pitcher's arm side; h = height in the batter's zone (0 bottom, 1 top). Zone formula agrees with the cache on 100.00 % of pitches.
+
+The fork: type + side + count group (added, fitted type by type) against the full table, cells with 500+ pitches. Limits: 1.0 in (mean and spread), 2 points (zone shares).
+  recorded|2024-26
+     x_mean  largest 1.40 [1.27, 1.67] n=69 (CH same behind); mean 0.423 [0.388, 0.458] n=69; 5 of 69 over 1.0
+             CH same behind -1.4; FC same two strikes +1.39; ST opp behind +1.2; ST opp two strikes -1.04; FS same behind -1.0
+     x_sd    largest 0.25 [0.22, 0.52] n=69 (SI opp ahead); mean 0.053 [0.052, 0.077] n=69; 0 of 69 over 1.0
+     h_mean  largest 1.21 [1.02, 1.41] n=69 (FC same ahead); mean 0.220 [0.201, 0.254] n=69; 2 of 69 over 1.0
+             FC same ahead +1.21; SI opp two strikes -1.01
+     h_sd    largest 0.29 [0.24, 0.50] n=69 (SL opp ahead); mean 0.066 [0.061, 0.093] n=69; 0 of 69 over 1.0
+     heart   largest 1.98 [1.48, 3.35] n=69 (FC same two strikes); mean 0.348 [0.336, 0.491] n=69; 0 of 69 over 2.0
+     shadow  largest 2.03 [1.52, 2.58] n=69 (ST opp two strikes); mean 0.333 [0.321, 0.468] n=69; 1 of 69 over 2.0
+             ST opp two strikes -2.03
+     chase   largest 1.82 [0.97, 3.66] n=69 (FS same behind); mean 0.214 [0.212, 0.355] n=69; 0 of 69 over 2.0
+     waste   largest 2.84 [2.37, 3.34] n=69 (ST opp two strikes); mean 0.454 [0.421, 0.523] n=69; 1 of 69 over 2.0
+             ST opp two strikes +2.84
+  recorded|2021-26
+     x_mean  largest 1.42 [1.23, 3.40] n=72 (FC same two strikes); mean 0.429 [0.395, 0.486] n=72; 5 of 72 over 1.0
+             FC same two strikes +1.42; CH same behind -1.24; ST opp behind +1.16; FS same behind -1.04; FC opp two strikes -1.02
+     x_sd    largest 0.70 [0.40, 1.67] n=72 (SL same 3-0); mean 0.079 [0.071, 0.102] n=72; 0 of 72 over 1.0
+     h_mean  largest 1.21 [1.06, 4.54] n=72 (FC same ahead); mean 0.244 [0.222, 0.354] n=72; 3 of 72 over 1.0
+             FC same ahead +1.21; FC same 3-0 -1.17; SI opp two strikes -1.03
+     h_sd    largest 0.29 [0.23, 1.23] n=72 (SL same 3-0); mean 0.074 [0.066, 0.102] n=72; 0 of 72 over 1.0
+     heart   largest 2.76 [1.71, 11.02] n=72 (FC same 3-0); mean 0.450 [0.367, 0.656] n=72; 3 of 72 over 2.0
+             FC same 3-0 +2.76; SL same 3-0 +2.41; SL opp 3-0 -2.24
+     shadow  largest 3.43 [1.74, 6.85] n=72 (FC same 3-0); mean 0.438 [0.374, 0.603] n=72; 2 of 72 over 2.0
+             FC same 3-0 -3.43; FC opp 3-0 +2.19
+     chase   largest 1.77 [1.13, 8.10] n=72 (FS same behind); mean 0.231 [0.221, 0.433] n=72; 0 of 72 over 2.0
+     waste   largest 2.55 [2.21, 5.47] n=72 (ST opp two strikes); mean 0.455 [0.419, 0.610] n=72; 1 of 72 over 2.0
+             ST opp two strikes +2.55
+  recorded|2021-23
+     x_mean  largest 1.46 [1.32, 4.39] n=69 (FC same two strikes); mean 0.412 [0.389, 0.496] n=69; 6 of 69 over 1.0
+     x_sd    largest 0.36 [0.30, 1.02] n=69 (SI opp ahead); mean 0.070 [0.070, 0.102] n=69; 0 of 69 over 1.0
+     h_mean  largest 1.18 [1.00, 1.47] n=69 (FC same ahead); mean 0.218 [0.197, 0.265] n=69; 2 of 69 over 1.0
+     h_sd    largest 0.29 [0.26, 1.15] n=69 (SI opp ahead); mean 0.080 [0.074, 0.115] n=69; 0 of 69 over 1.0
+     heart   largest 1.46 [1.19, 15.44] n=69 (FS same behind); mean 0.354 [0.328, 0.662] n=69; 0 of 69 over 2.0
+     shadow  largest 2.21 [1.45, 6.76] n=69 (ST opp behind); mean 0.344 [0.343, 0.564] n=69; 1 of 69 over 2.0
+     chase   largest 1.56 [1.19, 9.98] n=69 (FS same behind); mean 0.288 [0.279, 0.530] n=69; 0 of 69 over 2.0
+     waste   largest 2.04 [1.66, 4.12] n=69 (ST opp two strikes); mean 0.407 [0.379, 0.524] n=69; 1 of 69 over 2.0
+  recorded|2025
+     x_mean  largest 1.27 [1.15, 1.68] n=68 (FC same two strikes); mean 0.418 [0.376, 0.479] n=68; 5 of 68 over 1.0
+     x_sd    largest 0.26 [0.26, 0.60] n=68 (ST opp ahead); mean 0.065 [0.065, 0.107] n=68; 0 of 68 over 1.0
+     h_mean  largest 1.10 [0.96, 1.41] n=68 (FC same ahead); mean 0.229 [0.212, 0.284] n=68; 2 of 68 over 1.0
+     h_sd    largest 0.39 [0.32, 0.87] n=68 (FS same ahead); mean 0.094 [0.086, 0.135] n=68; 0 of 68 over 1.0
+     heart   largest 2.06 [1.92, 4.38] n=68 (FC same two strikes); mean 0.563 [0.474, 0.763] n=68; 1 of 68 over 2.0
+     shadow  largest 1.90 [1.80, 4.51] n=68 (ST opp two strikes); mean 0.483 [0.461, 0.711] n=68; 0 of 68 over 2.0
+     chase   largest 2.57 [1.51, 5.37] n=68 (FS same behind); mean 0.407 [0.382, 0.622] n=68; 1 of 68 over 2.0
+     waste   largest 3.24 [2.58, 3.93] n=68 (ST opp two strikes); mean 0.548 [0.489, 0.673] n=68; 1 of 68 over 2.0
+  recorded|2026
+     x_mean  largest 1.56 [1.38, 2.03] n=68 (CH same behind); mean 0.432 [0.399, 0.479] n=68; 5 of 68 over 1.0
+     x_sd    largest 0.29 [0.26, 0.61] n=68 (SI same 3-0); mean 0.067 [0.067, 0.105] n=68; 0 of 68 over 1.0
+     h_mean  largest 1.31 [0.99, 1.67] n=68 (FC same ahead); mean 0.238 [0.215, 0.291] n=68; 1 of 68 over 1.0
+     h_sd    largest 0.30 [0.29, 0.80] n=68 (SL opp ahead); mean 0.076 [0.074, 0.118] n=68; 0 of 68 over 1.0
+     heart   largest 2.28 [2.07, 5.58] n=68 (FS same behind); mean 0.538 [0.504, 0.764] n=68; 2 of 68 over 2.0
+     shadow  largest 1.75 [1.61, 3.75] n=68 (ST opp two strikes); mean 0.405 [0.418, 0.664] n=68; 0 of 68 over 2.0
+     chase   largest 3.28 [2.15, 5.71] n=68 (FS same behind); mean 0.399 [0.405, 0.640] n=68; 1 of 68 over 2.0
+     waste   largest 2.07 [1.82, 3.46] n=68 (ST opp two strikes); mean 0.473 [0.423, 0.606] n=68; 1 of 68 over 2.0
+  fixed zone|2024-26
+     x_mean  largest 1.40 [1.27, 1.67] n=69 (CH same behind); mean 0.423 [0.388, 0.458] n=69; 5 of 69 over 1.0
+     x_sd    largest 0.25 [0.22, 0.52] n=69 (SI opp ahead); mean 0.053 [0.052, 0.077] n=69; 0 of 69 over 1.0
+     h_mean  largest 1.21 [1.01, 1.40] n=69 (FC same ahead); mean 0.215 [0.197, 0.250] n=69; 2 of 69 over 1.0
+     h_sd    largest 0.30 [0.25, 0.51] n=69 (SL opp ahead); mean 0.068 [0.064, 0.094] n=69; 0 of 69 over 1.0
+     heart   largest 1.92 [1.49, 3.49] n=69 (FC same two strikes); mean 0.363 [0.336, 0.502] n=69; 0 of 69 over 2.0
+     shadow  largest 2.11 [1.61, 2.64] n=69 (ST opp two strikes); mean 0.361 [0.347, 0.491] n=69; 1 of 69 over 2.0
+     chase   largest 1.93 [1.02, 3.70] n=69 (FS same behind); mean 0.227 [0.220, 0.361] n=69; 0 of 69 over 2.0
+     waste   largest 2.96 [2.53, 3.47] n=69 (ST opp two strikes); mean 0.467 [0.427, 0.525] n=69; 1 of 69 over 2.0
+  fixed zone|2021-26
+     x_mean  largest 1.42 [1.23, 3.40] n=72 (FC same two strikes); mean 0.429 [0.395, 0.486] n=72; 5 of 72 over 1.0
+             FC same two strikes +1.42; CH same behind -1.24; ST opp behind +1.16; FS same behind -1.04; FC opp two strikes -1.02
+     x_sd    largest 0.70 [0.40, 1.67] n=72 (SL same 3-0); mean 0.079 [0.071, 0.102] n=72; 0 of 72 over 1.0
+     h_mean  largest 1.21 [1.06, 4.36] n=72 (FC same ahead); mean 0.239 [0.218, 0.347] n=72; 3 of 72 over 1.0
+             FC same ahead +1.21; FC same 3-0 -1.2; SI opp two strikes -1.02
+     h_sd    largest 0.30 [0.24, 1.26] n=72 (SL same 3-0); mean 0.077 [0.068, 0.102] n=72; 0 of 72 over 1.0
+     heart   largest 2.93 [1.60, 11.49] n=72 (FC same 3-0); mean 0.451 [0.374, 0.698] n=72; 3 of 72 over 2.0
+             FC same 3-0 +2.93; SL same 3-0 +2.3; SL opp 3-0 -2.13
+     shadow  largest 2.94 [1.70, 7.46] n=72 (FC same 3-0); mean 0.461 [0.380, 0.621] n=72; 2 of 72 over 2.0
+             FC same 3-0 -2.94; SL same 3-0 -2.03
+     chase   largest 1.74 [1.15, 8.52] n=72 (FS same behind); mean 0.240 [0.230, 0.490] n=72; 0 of 72 over 2.0
+     waste   largest 2.62 [2.27, 5.52] n=72 (ST opp two strikes); mean 0.461 [0.415, 0.606] n=72; 1 of 72 over 2.0
+             ST opp two strikes +2.62
+  fixed zone|2021-23
+     x_mean  largest 1.46 [1.32, 4.39] n=69 (FC same two strikes); mean 0.412 [0.389, 0.496] n=69; 6 of 69 over 1.0
+     x_sd    largest 0.36 [0.30, 1.02] n=69 (SI opp ahead); mean 0.070 [0.070, 0.102] n=69; 0 of 69 over 1.0
+     h_mean  largest 1.19 [0.99, 1.44] n=69 (FC same ahead); mean 0.215 [0.196, 0.259] n=69; 2 of 69 over 1.0
+     h_sd    largest 0.30 [0.27, 1.23] n=69 (SI opp ahead); mean 0.077 [0.072, 0.115] n=69; 0 of 69 over 1.0
+     heart   largest 1.49 [1.20, 15.06] n=69 (FS same behind); mean 0.364 [0.346, 0.661] n=69; 0 of 69 over 2.0
+     shadow  largest 2.09 [1.41, 5.74] n=69 (ST opp behind); mean 0.361 [0.353, 0.567] n=69; 1 of 69 over 2.0
+     chase   largest 1.35 [1.20, 10.55] n=69 (FS same behind); mean 0.292 [0.277, 0.544] n=69; 0 of 69 over 2.0
+     waste   largest 2.04 [1.66, 4.32] n=69 (ST opp two strikes); mean 0.410 [0.380, 0.523] n=69; 1 of 69 over 2.0
+  fixed zone|2025
+     x_mean  largest 1.27 [1.15, 1.68] n=68 (FC same two strikes); mean 0.418 [0.376, 0.479] n=68; 5 of 68 over 1.0
+     x_sd    largest 0.26 [0.26, 0.60] n=68 (ST opp ahead); mean 0.065 [0.065, 0.107] n=68; 0 of 68 over 1.0
+     h_mean  largest 1.10 [0.95, 1.42] n=68 (FC same ahead); mean 0.229 [0.211, 0.285] n=68; 2 of 68 over 1.0
+     h_sd    largest 0.38 [0.33, 0.86] n=68 (FS same ahead); mean 0.094 [0.086, 0.134] n=68; 0 of 68 over 1.0
+     heart   largest 2.03 [1.95, 4.78] n=68 (FC same two strikes); mean 0.565 [0.480, 0.774] n=68; 1 of 68 over 2.0
+     shadow  largest 1.97 [1.76, 4.82] n=68 (ST opp two strikes); mean 0.496 [0.461, 0.730] n=68; 0 of 68 over 2.0
+     chase   largest 2.83 [1.42, 5.90] n=68 (FS same behind); mean 0.388 [0.368, 0.607] n=68; 1 of 68 over 2.0
+     waste   largest 3.32 [2.72, 4.05] n=68 (ST opp two strikes); mean 0.557 [0.494, 0.683] n=68; 2 of 68 over 2.0
+  fixed zone|2026
+     x_mean  largest 1.56 [1.38, 2.03] n=68 (CH same behind); mean 0.432 [0.399, 0.479] n=68; 5 of 68 over 1.0
+     x_sd    largest 0.29 [0.26, 0.61] n=68 (SI same 3-0); mean 0.067 [0.067, 0.105] n=68; 0 of 68 over 1.0
+     h_mean  largest 1.32 [1.00, 1.67] n=68 (FC same ahead); mean 0.239 [0.215, 0.293] n=68; 1 of 68 over 1.0
+     h_sd    largest 0.30 [0.29, 0.87] n=68 (SL opp ahead); mean 0.074 [0.072, 0.118] n=68; 0 of 68 over 1.0
+     heart   largest 2.87 [2.20, 6.15] n=68 (FS same behind); mean 0.548 [0.514, 0.765] n=68; 2 of 68 over 2.0
+     shadow  largest 1.88 [1.80, 4.43] n=68 (ST opp two strikes); mean 0.459 [0.462, 0.722] n=68; 0 of 68 over 2.0
+     chase   largest 2.90 [1.91, 5.60] n=68 (FS same behind); mean 0.405 [0.386, 0.622] n=68; 1 of 68 over 2.0
+     waste   largest 2.30 [1.87, 3.17] n=68 (ST opp two strikes); mean 0.468 [0.417, 0.596] n=68; 1 of 68 over 2.0
+
+How many of the 80 cells are steady / moving / step at 2023, recorded:
+   x_mean: steady 55, moving 20, step at 2023 5, too thin 0
+   x_sd: steady 77, moving 3, step at 2023 0, too thin 0
+   h_mean: steady 54, moving 26, step at 2023 0, too thin 0
+   h_sd: steady 79, moving 1, step at 2023 0, too thin 0
+   heart: steady 61, moving 17, step at 2023 2, too thin 0
+   shadow: steady 72, moving 7, step at 2023 1, too thin 0
+   chase: steady 62, moving 18, step at 2023 0, too thin 0
+   waste: steady 60, moving 19, step at 2023 1, too thin 0
+
+How many of the 80 cells are steady / moving / step at 2023, fixed zone:
+   x_mean: steady 55, moving 20, step at 2023 5, too thin 0
+   x_sd: steady 77, moving 3, step at 2023 0, too thin 0
+   h_mean: steady 58, moving 22, step at 2023 0, too thin 0
+   h_sd: steady 78, moving 2, step at 2023 0, too thin 0
+   heart: steady 46, moving 29, step at 2023 5, too thin 0
+   shadow: steady 74, moving 6, step at 2023 0, too thin 0
+   chase: steady 53, moving 26, step at 2023 1, too thin 0
+   waste: steady 55, moving 23, step at 2023 2, too thin 0
+
+The table, 2024-26 (recorded zone): x mean/sd in, h mean/sd (zone units), heart/shadow/chase/waste %  [n]
+  FF same
+     ahead       x  -2.16/8.78  h 0.717/0.475  zones 28.7/44.6/21.0/5.7  [29078]
+     even        x  -2.03/8.57  h 0.634/0.464  zones 32.6/44.7/18.2/4.5  [90495]
+     behind      x  -1.70/8.28  h 0.587/0.447  zones 35.8/44.6/16.3/3.3  [53351]
+     two strikes x  -2.48/8.66  h 0.800/0.500  zones 26.1/43.1/23.1/7.7  [82041]
+     3-0         x  -1.02/8.18  h 0.567/0.442  zones 37.0/44.7/15.3/3.0  [5303]
+  FF opp
+     ahead       x   0.49/9.07  h 0.788/0.475  zones 26.7/44.7/22.1/6.5  [48164]
+     even        x   1.23/8.81  h 0.667/0.466  zones 31.8/44.7/18.7/4.8  [144899]
+     behind      x   1.04/8.45  h 0.618/0.448  zones 34.9/44.8/16.8/3.5  [87547]
+     two strikes x   1.72/8.82  h 0.842/0.502  zones 26.4/42.4/23.0/8.2  [122004]
+     3-0         x   1.65/8.12  h 0.597/0.446  zones 37.3/43.7/15.8/3.1  [8622]
+  SI same
+     ahead       x   3.38/9.57  h 0.404/0.439  zones 28.4/45.1/20.9/5.6  [26931]
+     even        x   2.32/9.37  h 0.433/0.434  zones 32.4/44.2/18.6/4.8  [84797]
+     behind      x   2.06/8.92  h 0.412/0.417  zones 34.4/44.8/16.9/3.8  [49734]
+     two strikes x   0.33/9.78  h 0.444/0.446  zones 31.1/44.6/19.2/5.2  [38651]
+     3-0         x   1.48/8.70  h 0.450/0.414  zones 37.4/44.9/14.6/3.2  [2327]
+  SI opp
+     ahead       x   2.69/9.87  h 0.461/0.462  zones 27.6/44.6/21.6/6.2  [13075]
+     even        x   2.72/9.23  h 0.439/0.443  zones 31.1/45.2/18.8/4.9  [52761]
+     behind      x   2.67/8.74  h 0.419/0.423  zones 33.8/45.4/17.0/3.8  [38832]
+     two strikes x  -0.36/9.75  h 0.567/0.470  zones 30.2/44.2/19.8/5.9  [30790]
+     3-0         x   2.85/8.33  h 0.442/0.412  zones 36.3/44.9/14.9/3.8  [2906]
+  FC same
+     ahead       x  -7.69/8.64  h 0.370/0.504  zones 23.4/41.9/24.6/10.1  [8621]
+     even        x  -5.55/8.39  h 0.408/0.478  zones 29.8/43.4/20.7/6.2  [27814]
+     behind      x  -4.70/8.12  h 0.405/0.455  zones 32.7/43.9/18.9/4.5  [17316]
+     two strikes x  -7.22/9.39  h 0.394/0.560  zones 22.8/39.5/25.4/12.3  [13732]
+     3-0         x  -3.32/8.62  h 0.455/0.453  zones 35.1/41.3/20.6/3.0  [433]  THIN
+  FC opp
+     ahead       x  -3.82/9.40  h 0.626/0.515  zones 23.6/44.5/24.7/7.2  [13052]
+     even        x  -2.28/9.36  h 0.567/0.484  zones 28.6/45.2/20.7/5.5  [38605]
+     behind      x  -1.89/8.85  h 0.537/0.459  zones 32.9/45.0/18.0/4.0  [26893]
+     two strikes x  -1.11/9.80  h 0.534/0.560  zones 26.5/42.2/23.4/7.9  [20776]
+     3-0         x  -0.62/8.57  h 0.520/0.439  zones 41.5/39.2/15.3/4.0  [772]
+  SL same
+     ahead       x  -7.57/8.94  h 0.108/0.507  zones 21.6/38.0/27.0/13.4  [25422]
+     even        x  -5.35/8.87  h 0.236/0.513  zones 27.0/41.2/22.8/9.0  [61694]
+     behind      x  -4.55/8.58  h 0.237/0.495  zones 29.5/42.3/20.7/7.5  [30285]
+     two strikes x  -8.68/9.41  h 0.046/0.534  zones 18.3/35.1/28.4/18.2  [54977]
+     3-0         x  -4.04/8.49  h 0.289/0.481  zones 31.0/40.9/21.9/6.2  [242]  THIN
+  SL opp
+     ahead       x  -2.32/9.57  h 0.108/0.545  zones 21.9/40.5/26.1/11.6  [13665]
+     even        x  -0.63/9.35  h 0.261/0.521  zones 27.9/42.9/21.7/7.5  [42523]
+     behind      x  -0.78/8.83  h 0.276/0.502  zones 30.6/43.2/20.2/6.0  [25643]
+     two strikes x  -3.17/9.42  h 0.011/0.556  zones 20.4/37.8/27.0/14.7  [44871]
+     3-0         x  -0.39/8.18  h 0.375/0.489  zones 33.3/47.5/14.5/4.6  [345]  THIN
+  ST same
+     ahead       x  -8.31/10.26  h 0.175/0.482  zones 21.6/37.0/25.8/15.6  [17241]
+     even        x  -5.54/10.22  h 0.288/0.480  zones 27.2/39.8/22.7/10.4  [34272]
+     behind      x  -4.98/9.88  h 0.280/0.461  zones 29.1/40.6/21.4/8.9  [13418]
+     two strikes x -10.91/10.76  h 0.113/0.497  zones 17.2/32.2/27.7/22.9  [39711]
+     3-0         x  -5.05/9.85  h 0.278/0.395  zones 28.6/47.6/16.7/7.1  [84]  THIN
+  ST opp
+     ahead       x  -0.42/10.85  h 0.185/0.496  zones 24.7/40.1/24.6/10.6  [7003]
+     even        x   0.56/10.54  h 0.324/0.477  zones 28.9/41.5/21.8/7.9  [23768]
+     behind      x  -0.05/10.08  h 0.316/0.459  zones 31.0/42.4/19.9/6.7  [10470]
+     two strikes x  -2.25/10.96  h 0.109/0.518  zones 21.9/39.0/25.8/13.3  [20947]
+     3-0         x  -1.94/9.43  h 0.283/0.404  zones 29.0/50.7/15.9/4.3  [69]  THIN
+  CU same
+     ahead       x  -5.30/9.99  h 0.067/0.566  zones 21.4/37.4/25.6/15.5  [8593]
+     even        x  -3.35/9.73  h 0.221/0.569  zones 26.8/39.5/22.9/10.8  [20757]
+     behind      x  -3.10/9.39  h 0.206/0.527  zones 27.7/41.6/21.5/9.3  [7069]
+     two strikes x  -6.60/10.07  h -0.078/0.594  zones 17.1/32.9/27.8/22.2  [23360]
+     3-0         x   0.82/9.04  h 0.282/0.606  zones 30.0/30.0/25.0/15.0  [20]  THIN
+  CU opp
+     ahead       x   0.67/9.79  h 0.062/0.590  zones 19.8/39.2/26.0/15.0  [14764]
+     even        x   0.92/9.51  h 0.244/0.573  zones 26.0/41.6/22.4/9.9  [50142]
+     behind      x   0.83/9.31  h 0.238/0.539  zones 27.3/42.5/21.7/8.5  [17559]
+     two strikes x  -0.92/9.91  h -0.075/0.604  zones 16.8/35.2/28.1/19.9  [41444]
+     3-0         x   1.06/9.18  h 0.265/0.508  zones 28.6/36.5/28.6/6.3  [63]  THIN
+  CH same
+     ahead       x   0.67/9.34  h 0.042/0.503  zones 20.4/41.2/27.6/10.7  [5705]
+     even        x   0.73/9.16  h 0.153/0.510  zones 24.3/43.4/23.7/8.6  [9951]
+     behind      x   0.76/8.91  h 0.178/0.489  zones 26.6/44.6/21.2/7.6  [6376]
+     two strikes x   0.42/9.38  h -0.022/0.522  zones 17.7/39.2/29.3/13.8  [18580]
+     3-0         x   3.76/9.99  h 0.373/0.533  zones 25.0/45.5/15.9/13.6  [44]  THIN
+  CH opp
+     ahead       x   5.87/9.20  h 0.072/0.512  zones 14.6/40.2/31.1/14.1  [32971]
+     even        x   4.57/9.02  h 0.178/0.507  zones 20.4/43.2/26.7/9.8  [57711]
+     behind      x   4.01/8.77  h 0.204/0.491  zones 22.9/44.6/24.5/8.1  [36139]
+     two strikes x   6.46/9.32  h 0.033/0.519  zones 12.8/37.7/33.3/16.2  [57847]
+     3-0         x   3.75/8.80  h 0.280/0.504  zones 26.0/43.3/24.7/6.0  [215]  THIN
+  FS same
+     ahead       x   0.14/9.04  h -0.012/0.545  zones 17.7/40.1/28.2/14.0  [3110]
+     even        x   0.78/8.94  h 0.109/0.535  zones 23.0/41.9/25.0/10.1  [5073]
+     behind      x   0.61/8.63  h 0.111/0.506  zones 23.1/43.7/24.5/8.8  [2539]
+     two strikes x   0.12/9.23  h -0.078/0.570  zones 16.4/36.5/29.3/17.8  [10331]
+     3-0         x   1.28/7.35  h 0.248/0.505  zones 36.4/31.8/27.3/4.5  [22]  THIN
+  FS opp
+     ahead       x   4.35/9.10  h 0.034/0.559  zones 15.4/39.6/29.5/15.5  [8670]
+     even        x   3.82/9.01  h 0.161/0.543  zones 20.2/42.7/26.3/10.8  [14132]
+     behind      x   3.15/8.74  h 0.162/0.513  zones 22.5/44.2/23.8/9.5  [7344]
+     two strikes x   4.76/9.30  h -0.011/0.564  zones 13.3/36.7/32.2/17.8  [18259]
+     3-0         x   1.75/9.68  h 0.108/0.511  zones 22.7/38.6/27.3/11.4  [44]  THIN
+
+The table, 2021-26 (recorded zone): x mean/sd in, h mean/sd (zone units), heart/shadow/chase/waste %  [n]
+  FF same
+     ahead       x  -2.01/9.02  h 0.690/0.479  zones 28.6/44.4/21.2/5.8  [63451]
+     even        x  -2.09/8.70  h 0.607/0.466  zones 32.5/44.6/18.4/4.5  [200748]
+     behind      x  -1.82/8.43  h 0.567/0.450  zones 35.5/44.3/16.6/3.6  [120854]
+     two strikes x  -2.55/8.81  h 0.776/0.503  zones 26.4/43.1/22.8/7.7  [173422]
+     3-0         x  -1.15/8.24  h 0.560/0.451  zones 36.6/44.4/15.8/3.2  [11468]
+  FF opp
+     ahead       x   0.20/9.18  h 0.776/0.473  zones 26.7/44.6/22.2/6.4  [95509]
+     even        x   1.14/8.97  h 0.655/0.467  zones 31.1/44.8/19.2/4.9  [287709]
+     behind      x   1.00/8.60  h 0.610/0.450  zones 34.4/44.8/17.1/3.7  [178940]
+     two strikes x   1.64/8.97  h 0.831/0.502  zones 26.1/42.6/23.0/8.3  [239594]
+     3-0         x   1.63/8.19  h 0.591/0.449  zones 37.0/44.0/15.7/3.3  [17117]
+  SI same
+     ahead       x   3.73/9.65  h 0.391/0.434  zones 27.5/45.0/21.7/5.9  [51907]
+     even        x   2.60/9.48  h 0.422/0.432  zones 31.4/44.3/19.2/5.1  [159525]
+     behind      x   2.27/9.05  h 0.400/0.417  zones 33.4/44.8/17.7/4.0  [95778]
+     two strikes x   0.69/9.93  h 0.433/0.447  zones 30.1/44.3/20.0/5.5  [76315]
+     3-0         x   1.20/8.72  h 0.429/0.419  zones 36.4/44.8/15.7/3.1  [4747]
+  SI opp
+     ahead       x   3.02/9.96  h 0.451/0.466  zones 26.5/44.8/22.1/6.7  [26752]
+     even        x   3.23/9.25  h 0.433/0.444  zones 30.1/45.0/19.6/5.2  [107942]
+     behind      x   2.96/8.74  h 0.412/0.425  zones 33.1/45.3/17.7/3.9  [77773]
+     two strikes x   0.01/9.94  h 0.564/0.475  zones 29.5/43.6/20.7/6.3  [62704]
+     3-0         x   3.09/8.44  h 0.441/0.418  zones 35.0/45.2/16.0/3.8  [5956]
+  FC same
+     ahead       x  -7.86/8.54  h 0.323/0.502  zones 22.8/41.6/25.6/10.1  [17949]
+     even        x  -5.74/8.37  h 0.377/0.482  zones 28.9/43.4/21.4/6.4  [55226]
+     behind      x  -4.93/8.13  h 0.378/0.458  zones 32.2/43.8/19.3/4.8  [34380]
+     two strikes x  -7.49/9.38  h 0.338/0.547  zones 22.3/38.9/26.1/12.6  [30545]
+     3-0         x  -3.53/8.40  h 0.444/0.459  zones 33.7/43.8/19.0/3.5  [817]
+  FC opp
+     ahead       x  -4.40/9.40  h 0.588/0.510  zones 23.4/44.5/24.8/7.3  [25376]
+     even        x  -2.72/9.41  h 0.542/0.482  zones 28.2/45.1/21.0/5.7  [71498]
+     behind      x  -2.29/8.81  h 0.520/0.455  zones 32.6/45.2/18.2/3.9  [48505]
+     two strikes x  -1.39/10.04  h 0.487/0.553  zones 25.5/42.8/23.7/8.1  [42489]
+     3-0         x  -0.79/8.65  h 0.522/0.453  zones 38.8/40.5/16.4/4.4  [1278]
+  SL same
+     ahead       x  -7.67/9.02  h 0.107/0.503  zones 21.2/38.2/27.2/13.4  [57182]
+     even        x  -5.41/9.02  h 0.234/0.511  zones 26.8/41.1/23.0/9.2  [136902]
+     behind      x  -4.63/8.70  h 0.235/0.492  zones 29.1/42.0/21.3/7.6  [65596]
+     two strikes x  -8.74/9.53  h 0.055/0.530  zones 18.5/34.9/28.4/18.2  [123629]
+     3-0         x  -3.85/9.17  h 0.313/0.487  zones 30.4/43.3/18.7/7.6  [552]
+  SL opp
+     ahead       x  -2.70/9.78  h 0.111/0.537  zones 21.8/40.5/25.8/11.9  [29205]
+     even        x  -0.93/9.54  h 0.255/0.520  zones 27.6/42.5/22.1/7.8  [86475]
+     behind      x  -1.10/9.06  h 0.272/0.501  zones 30.1/43.0/20.5/6.5  [50442]
+     two strikes x  -3.55/9.64  h 0.030/0.553  zones 20.8/37.7/26.7/14.7  [94436]
+     3-0         x  -0.44/8.20  h 0.347/0.477  zones 36.4/42.1/16.6/4.9  [596]
+  ST same
+     ahead       x  -8.23/10.23  h 0.176/0.482  zones 22.0/36.8/25.8/15.4  [27149]
+     even        x  -5.55/10.21  h 0.287/0.484  zones 27.0/39.8/22.7/10.5  [55525]
+     behind      x  -4.98/9.85  h 0.286/0.461  zones 28.8/41.3/21.2/8.7  [22028]
+     two strikes x -10.67/10.70  h 0.114/0.498  zones 17.4/32.7/27.5/22.4  [63250]
+     3-0         x  -3.89/9.93  h 0.331/0.414  zones 28.9/48.9/14.8/7.4  [135]  THIN
+  ST opp
+     ahead       x  -0.77/10.98  h 0.179/0.490  zones 24.4/40.3/24.6/10.7  [10763]
+     even        x   0.44/10.55  h 0.319/0.477  zones 28.7/41.9/21.5/7.9  [35059]
+     behind      x  -0.09/10.09  h 0.318/0.456  zones 30.9/42.6/20.0/6.6  [15355]
+     two strikes x  -2.33/11.04  h 0.111/0.516  zones 21.8/39.2/25.6/13.4  [33058]
+     3-0         x  -1.29/9.73  h 0.248/0.405  zones 25.6/51.1/17.8/5.6  [90]  THIN
+  CU same
+     ahead       x  -5.20/9.86  h 0.082/0.570  zones 21.7/37.5/25.6/15.1  [20552]
+     even        x  -3.37/9.64  h 0.230/0.571  zones 27.0/39.6/22.7/10.6  [50731]
+     behind      x  -3.29/9.36  h 0.214/0.530  zones 27.7/41.5/21.7/9.1  [16494]
+     two strikes x  -6.58/10.08  h -0.058/0.595  zones 17.6/33.3/27.4/21.7  [52243]
+     3-0         x  -0.62/10.07  h 0.233/0.593  zones 25.8/40.3/21.0/12.9  [62]  THIN
+  CU opp
+     ahead       x   0.33/9.75  h 0.081/0.591  zones 20.9/39.1/25.7/14.4  [30970]
+     even        x   0.81/9.59  h 0.261/0.577  zones 26.4/41.4/22.3/9.9  [102865]
+     behind      x   0.65/9.31  h 0.258/0.538  zones 28.1/42.5/21.2/8.2  [33968]
+     two strikes x  -1.19/9.91  h -0.052/0.612  zones 17.7/35.5/27.5/19.4  [82211]
+     3-0         x   1.02/9.88  h 0.307/0.505  zones 26.3/42.1/24.1/7.5  [133]  THIN
+  CH same
+     ahead       x   0.95/9.47  h 0.055/0.500  zones 19.8/41.5/28.0/10.7  [12799]
+     even        x   1.02/9.24  h 0.157/0.504  zones 23.9/43.3/24.1/8.7  [22756]
+     behind      x   1.08/8.91  h 0.189/0.487  zones 26.5/44.7/21.8/7.0  [16243]
+     two strikes x   1.01/9.52  h -0.001/0.518  zones 17.7/39.7/29.0/13.5  [40563]
+     3-0         x   2.56/8.75  h 0.334/0.476  zones 30.5/46.7/16.2/6.7  [105]  THIN
+  CH opp
+     ahead       x   6.10/9.13  h 0.086/0.507  zones 14.8/40.6/31.0/13.5  [63043]
+     even        x   4.88/8.97  h 0.187/0.504  zones 20.2/43.4/26.6/9.7  [116923]
+     behind      x   4.27/8.68  h 0.210/0.487  zones 22.8/44.9/24.4/7.8  [77540]
+     two strikes x   6.73/9.25  h 0.054/0.515  zones 13.1/38.3/33.0/15.7  [112186]
+     3-0         x   3.93/8.93  h 0.274/0.500  zones 26.3/44.4/22.2/7.2  [487]  THIN
+  FS same
+     ahead       x   0.62/9.22  h -0.003/0.539  zones 17.8/40.0/28.6/13.6  [5307]
+     even        x   1.16/9.02  h 0.109/0.535  zones 22.4/42.2/25.1/10.3  [8387]
+     behind      x   1.24/8.77  h 0.123/0.508  zones 22.2/43.9/25.4/8.5  [4395]
+     two strikes x   0.56/9.36  h -0.065/0.573  zones 15.9/36.5/30.2/17.5  [17574]
+     3-0         x   0.51/7.72  h 0.267/0.509  zones 35.1/35.1/24.3/5.4  [37]  THIN
+  FS opp
+     ahead       x   4.48/9.16  h 0.042/0.556  zones 15.3/39.4/30.0/15.3  [12857]
+     even        x   3.90/9.04  h 0.157/0.541  zones 19.9/42.6/26.6/10.9  [21219]
+     behind      x   3.31/8.74  h 0.165/0.513  zones 22.2/44.2/24.2/9.4  [11226]
+     two strikes x   4.83/9.35  h -0.004/0.571  zones 13.4/36.6/31.9/18.0  [27991]
+     3-0         x   2.18/8.74  h 0.184/0.517  zones 25.7/44.6/23.0/6.8  [74]  THIN

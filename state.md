@@ -7967,6 +7967,150 @@ Gate 7 is 30 leagues with no games; the SD between leagues is 2.3, 2.2 and 1.0 p
 - **Whiffs fit, contact by type doesn't.** I had told the owner "tuning, not building" from the whiff table alone. The exit-speed order is goal A's closed limit (407); the curve's ground balls were not on any list.
 - **So:** a by-pitch card in every ship step (`r24/map.md` 9b), both misses in the loose ends, and a talk with the owner before R2.5b.
 
+## 454. Step 2, the MLB half: how pitchers choose and aim (Dec 23, 2026; a cloud session on `claude/r24-02-mix`)
+
+*Measuring only. MLB data only (2021-26, 4.26 million pitches, hashes match both manifests). `js/` unchanged, no engine season played, nothing here says whether the engine is off. Scripts and tables: `tools/lib/audit/r24-02/`.*
+
+### The fork's answers
+| Part | Line | Answer |
+|---|---|---|
+| 2 | shape against role and hand, read out of sample on 2026 | **Owning:** shape for SI, SL, ST, FS; role and hand for FF, FC, CU, CH. **Use:** shape for FF, SI, CH; role and hand for FC, SL, ST, CU, FS |
+| 4 | side + count added, within 1.0 point everywhere | **No: step 4 uses the table.** 2024-26: largest miss 4.6 points [4.0, 5.4] re-summed (9.0 as fitted), mean 1.15; 90 of 192 cells over. 2021-26 the same (4.2; 85 cells) |
+| 5 | type + side + count group added, within 1.0 in and 2 points | **No: step 4b uses the table,** but by little. 2024-26: mean place misses 1.40 in [1.27, 1.67] (5 of 69 cells over), mean height 1.21 in (2 over), shadow 2.0 and waste 2.8 points (1 each); the typical miss is 0.4 in. Spreads pass |
+
+### Read these first (Claude's defaults and surprises)
+1. **Arsenals are still growing, every season** (measured). Starters 4.31, 4.46, 4.54, 4.69, 4.90, 5.14 pitches from 2021 to 2026; relievers 3.33 to 4.01. "Moving, so 2024-26" (the owner's rule) gives 4.91 and 3.83, below 2026. If the game should match the newest season, that is a change of the rule, not of this table.
+2. **2026 measures the zone differently** (measured): `sz_top` averages 3.21 ft with half the spread of 2025's (3.43). Why (ABS) is a hypothesis. Height and zone numbers are as recorded; with each batter's 2021-25 zone instead, 58 of 480 change their steady / moving sorting. The fork's answers don't change.
+3. **The added rules fail, so both are tables** (measured). "Cells with 500+ pitches" is read on the owners' pitches in the cell for part 4 (the stricter reading) and on the type's pitches for part 5.
+4. **The scoring-position conflict is settled: both numbers are right and measured different things** (below).
+5. **Claude's defaults** (set in `fork.md` before any result, except where marked): role by outing; 300+ pitches; speed and spin from the four-seamer (**amended before part 2 ran**: averaging in sinkers would have made sinker owners look slow and low-spin); shape terms linear; "better" means the 2026 loss falls with the 95 % interval above 0; part 4's miss taken both as fitted and re-summed to 1; part 5's added rule fitted type by type and the 1.0 in put on spreads too; a "step at 2023" must also go the same way as 2023-26 against 2021-22 (**amended after the first output**, which called a zigzag a step; no fork line touched).
+
+### The numbers steps 3, 4 and 4b would use
+```
+Numbers to use. A star means all six seasons (the number held still); no star means 2024-26. Intervals: 95 % over pitchers.
+
+STEP 3. Pitches owned (mean at 3 %)
+  SP 4.91 [4.82, 5.00] n=717 (2024-26); % with 2: 0.3*, 3: 5.4, 4: 29.7, 5: 37.3*, 6: 22.7, 7: 4.0
+  RP 3.83 [3.75, 3.92] n=986 (2024-26); % with 2: 9.0, 3: 28.9, 4: 37.0, 5: 20.1, 6: 4.8, 7: 0.2*
+  Ownership, % (role and hand)          FF     SI     FC     SL     ST     CU     CH     FS
+    SP R (n 522 in 2024-26)            95.2*   72.8   49.2  69.7*   46.2  73.7*   70.3   21.3
+    SP L (n 195 in 2024-26)            92.4*  60.5*  40.0*  63.9*   33.3  68.5*  90.2*   4.2*
+    RP R (n 691 in 2024-26)            88.3*   61.1   34.9  66.5*   38.6   31.4  48.0*   17.2
+    RP L (n 295 in 2024-26)            82.4*   73.6  27.2*  61.5*   39.7  33.6*  54.9*   6.1*
+  SP use of 1st..6th pitch, %: 38.9, 25.3, 17.1*, 11.0, 5.5, 2.0
+  RP use of 1st..6th pitch, %: 46.0, 29.4, 15.1, 6.9, 2.2, 0.2*
+  Shape (only the types where shape beat role and hand on 2026). Per 1 SD; SD and ride line in part2.txt (all-six scale).
+    mean/SD: speed 94.1/2.46 mph, arm 38.1/13.1 deg, spin 2280/146 rpm, ride-for-arm 0/1.66 in (ride = FF induced break - (9.417 + 0.154 x arm angle))
+    own SI (log odds; loss -15.1 % on 2026): level 1.33, reliever -0.77*, left -0.43*, left reliever 0.87*, speed -0.03*, arm -1.00*, spin 0.01*, ride -0.77*
+    own SL (log odds; loss -4.77 % on 2026): level 0.84*, reliever -0.21*, left -0.11*, left reliever 0.08*, speed 0.31*, arm 0.41, spin -0.02*, ride 0.03
+    own ST (log odds; loss -7.1 % on 2026): level -0.13, reliever -0.44*, left -0.63*, left reliever 0.79*, speed -0.13*, arm -0.53, spin 0.26*, ride -0.12
+    own FS (log odds; loss -3.19 % on 2026): level -1.35, reliever -0.29*, left -1.52*, left reliever 0.72*, speed 0.27*, arm 0.26*, spin -0.30*, ride 0.23*
+    use FF (log of share; loss -13.96 % on 2026): level -1.24, reliever -0.01*, left 0.19*, left reliever -0.16*, speed 0.06*, arm 0.16*, spin 0.13*
+    use SI (log of share; loss -20.67 % on 2026): level -1.75*, reliever 0.18*, left -0.10*, left reliever 0.33, speed 0.10*, arm -0.16*, spin -0.18*, ride -0.12*
+    use CH (log of share; loss -6.07 % on 2026): level -2.04, reliever 0.11*, left 0.20*, left reliever -0.15*, speed -0.08*, arm 0.08, spin -0.08*, ride 0.06*
+  By role and hand only: owning FF, FC, CU, CH; use FC, SL, ST, CU, FS.
+
+STEP 4. Use in the cell / the pitcher's own season use (a table; side + count added is not enough)
+                0-0    0-1    0-2    1-0    1-1    1-2    2-0    2-1    2-2    3-0    3-1    3-2
+  FF same      0.91   0.75   0.90   0.86   0.76   0.88   1.07   0.88   0.89*  1.95*  1.26   1.09*
+  FF opp       1.13   1.00*  1.09   1.04*  0.95*  1.01   1.20   1.04*  1.01   2.10   1.41*  1.19 
+  SI same      1.60   1.31   0.49   1.69   1.40   0.69   1.85   1.61   1.02   1.75   1.92   1.52 
+  SI opp       0.86   0.54   0.40   0.88   0.57   0.47   1.24*  0.85   0.59   1.40   1.31*  0.89*
+  FC same      1.07*  0.85   0.51   1.18*  0.86   0.53   1.37   1.14*  0.63   0.62*  1.28   0.91 
+  FC opp       1.16   1.11*  0.52   1.33   1.14*  0.62   1.48   1.36   0.80   0.77   1.41   1.14*
+  SL same      1.24*  1.43*  1.57*  1.27   1.35*  1.45*  0.97   1.20   1.28*  0.19*  0.75   1.09*
+  SL opp       0.73   0.67*  0.88*  0.71   0.73*  0.94*  0.74   0.85   0.94*  0.19   0.65   0.89*
+  ST same      1.17*  1.66   2.15   1.05*  1.49   1.89   0.61*  1.02*  1.53*  0.12*  0.50*  0.93 
+  ST opp       0.78   0.62*  0.75*  0.61   0.66*  0.82*  0.45   0.63*  0.86*  0.06*  0.37   0.71*
+  CU same      0.72   0.83   1.20*  0.53   0.82*  1.15*  0.31*  0.55*  0.99*  0.03   0.21*  0.55*
+  CU opp       1.40*  1.12*  1.47*  0.94   1.10   1.45   0.53   0.86   1.30   0.06*  0.36   0.85 
+  CH same      0.22*  0.46   0.61*  0.34   0.55   0.73*  0.29   0.50   0.80*  0.06*  0.24   0.50 
+  CH opp       0.93   1.91   1.60   1.48   1.88*  1.59   0.98   1.40   1.47*  0.17*  0.69   1.00 
+  FS same      0.31*  0.73   1.13*  0.43*  0.82*  1.24*  0.31*  0.59*  1.09   0.09*  0.28*  0.54 
+  FS opp       0.81*  1.80*  1.95*  1.07*  1.69*  1.91*  0.66*  1.09*  1.60*  0.12*  0.50*  0.92*
+  Then re-sum to 1 over the pitcher's arsenal. Cell n is 2,000 or more in every pooled cell (part4.json).
+  With side and count held, points of use (condition less base):
+    runner in scoring position: FF -3.1*, SI -2.0*, FC 0.3, SL 1.7, ST 2.2*, CU 1.0*, CH 1.6, FS 3.2*, fastballs -3.9*
+    2nd time through (starters): FF -5.7, SI -1.3, FC 0.6*, SL 1.1, ST 1.6*, CU 2.0, CH 3.5*, FS 3.3*, fastballs -6.2
+    3rd+ time (starters): FF -7.0*, SI -1.4, FC 0.7*, SL 1.0, ST 1.7*, CU 2.4*, CH 4.3*, FS 4.9*, fastballs -7.4*
+    same type as the pitch before: FF 3.4*, SI 4.3, FC 1.4, SL 5.1, ST 4.0, CU 2.9, CH 2.2, FS 6.4
+    fastballs with a runner in scoring position against bases empty (spec.md 52's measure): -4.37 [-4.85, -3.89] n=332656 (2024-26)
+
+STEP 4b. Aim: the full table, type x side x count group, is tools/lib/audit/r24-02/out/front.txt (80 cells, each with its seasons; intervals in front.json).
+```
+
+---
+
+### Checks
+Reproduced on 2024-26 with the earlier definitions: starters 4.91 (n 675) and relievers 3.88 (n 1,028) pitches; changeups 4.4 % same side, 15.5 opposite; sinkers 21.8 and 11.6. (`checks.py` shows relievers 3.87: it leaves the screwball out, as the packet says; the earlier script itself gives 3.88.) With the packet's role (by outing) the 2024-26 sizes are 4.91 (717 starter seasons) and 3.83 (986 reliever seasons).
+
+**The scoring-position fastball drop.** Both come from audit X3, 2025, fastball = FF SI FC, within pitcher and count. `ledger.md`'s 2.27 is **any runner on** against bases empty (the pre-registered gate; reproduced: 2.28 [1.78, 2.81]). `spec.md` 52's 4.3 is **runner in scoring position** against bases empty (a split made after seeing the data; reproduced: 4.32 [3.69, 4.93]). A runner on first alone moves nothing (+0.09 [-0.53, 0.69]). **With side and count held, scoring position is -4.35 [-4.95, -3.73] in 2025 and -4.37 [-4.85, -3.89] in 2024-26** (n 332,656 pitches). By season 2021-26: 3.8, 4.3, 3.2, 3.7, 4.4, 5.1; sorted "moving". So a rule should use the scoring-position number, not 2.27.
+
+### Part 1: arsenals (`out/part1.*`)
+- **Sizes at 3 %, 2024-26** (at 5 %: starters 4.62, relievers 3.63). Starters: 3 pitches 5.4 %, 4 29.7, 5 37.7, 6 22.7, 7 4.0. Relievers: 2 9.0 %, 3 28.9, 4 37.0, 5 20.1, 6 4.8.
+- **Ownership:** table above. Moving: sweeper (starters 11, 19, 30, 39, 43, 46 % by season), sinker (59 to 80), cutter (32 to 53). Steady for starters: four-seamer, slider, curve. Curve's ownership is steady; its side effect (part 4) moves.
+- **Pairs** (2024-26, observed against independence; associations, not causes). Rarely together: changeup + splitter (lift 0.16 starters [0.08, 0.26], 0.07 relievers [0.02, 0.14]), slider + sweeper (0.71 [0.63, 0.79]; 0.53 [0.46, 0.61]), cutter + slider (0.74 [0.68, 0.81]; 0.58 [0.48, 0.66]). More often together: sinker + sweeper (1.17 [1.10, 1.24]), cutter + sweeper (1.18 [1.06, 1.30]). **Step 3 needs these, or independent draws will give changeup-and-splitter pitchers** (the last clause is a hypothesis about a generator not yet written).
+
+### Part 2: shape (`out/part2.*`)
+Fit 2024-25, read 2026; 562 pitcher-seasons read for owning.
+| Type | Owning: fall in loss, % (AUC base to shape) | Use among owners: fall in loss, % |
+|---|---|---|
+| FF | 1.2 (0.66 to 0.69), no | **14.0** |
+| SI | **15.1** (0.58 to 0.78) | **20.7** |
+| FC | 0.9 (0.62 to 0.64), no | -1.7, no |
+| SL | **4.8** (0.52 to 0.66) | 1.6, no |
+| ST | **7.1** (0.54 to 0.71) | 7.0, no |
+| CU | 3.6 (0.71 to 0.76), no (interval just includes 0) | -1.1, no |
+| CH | 0.4 (0.69 to 0.70), no | **6.1** |
+| FS | **3.2** (0.62 to 0.69; interval barely above 0) | 5.9, no (86 seasons) |
+
+- **The owner's example** ("a flat four-seamer leans to a cutter or sinker"): **true for the sinker, not seen for the cutter** (measured association). Per 1 SD less ride for the arm angle (1.7 in) the odds of owning a sinker are about 2.2 times higher (2021-26); per 1 SD lower arm angle (13 degrees), about 2.7 times. The cutter's ride term is 0.06 [-0.08, 0.21]; its one real term is slower fastball. Which way cause runs isn't known.
+- **Other directions:** sweeper to lower slots and more spin; slider to harder throwers; splitter to less spin, more ride, higher slot.
+- **A second split** (fit 2021-22, read 2023) calls owning better for SI, FC, SL, ST and CU, so **the cutter and curve are close to the line**, not settled.
+- At 5 % the 2026 answers are the same for every type and kind.
+
+### Part 3: rank (`out/part3.*`)
+Mean use of the 1st to 6th pitch, 2024-26: starters 38.9, 25.3, 17.0, 11.0, 5.5, 2.0; relievers 46.0, 29.4, 15.1, 6.9, 2.2, 0.4. All but the starters' 3rd and the relievers' 6th are moving (flatter every year, as arsenals grow), so **shares by arsenal size** are in the file for a generator (a 4-pitch starter: 44, 28, 17, 10; a 3-pitch reliever: 53, 32, 15).
+
+### Part 4: choice (`out/part4.*`)
+- **Side** (the rule's factor, opposite over same; log by season 2021-26): steady for slider, sweeper, splitter; moving, mostly widening, for sinker (-0.29 to -0.64), curve (0.22 to 0.47), changeup (0.96 to 1.19), four-seamer (0.07 to 0.20) and cutter.
+- **Count:** of the 192 type x side x count ratios, 88 are steady, 94 moving, 10 a step at 2023. The table above takes each on its own seasons; re-sum after.
+- **Where adding side and count fails:** the sinker (3-0, 3-1, 2-0 same side), sweeper 0-2, changeup and splitter on two strikes, four-seamer and slider in hitters' counts.
+- **Times through the order** (start outings, side and count held): fastballs -6.2 points the 2nd time and -7.4 the 3rd, against the 1st; changeups +3.5 and +4.3 (both measured; why is a hypothesis).
+- **The pitch before:** the same type again is **more** likely than the pitcher's own numbers say, by 1.4 (cutter) to 6.4 (splitter) points, and less so in 2024-26 than in 2021-23 for most types. Part of this may be day-to-day or batter-to-batter differences in a pitcher's plan rather than a choice about the last pitch (hypothesis).
+
+### Part 5: aim (`out/part5.*`)
+Mean place and spread in inches and zone height, and heart / shadow / chase / waste, for 80 cells, on recorded and fixed zones. The added rule's largest misses: changeup same side behind (-1.4 in), cutter same side two strikes (+1.4) and ahead (height +1.2), sweeper opposite behind and two strikes, sweeper two-strike waste (+2.8 points).
+
+### Part 6: what holds still (`out/part6.*`)
+| Numbers | Steady | Moving | Step at 2023 |
+|---|---|---|---|
+| Sizes (36) | 15 | 21 | 0 |
+| Ownership (96) | 54 | 38 | 4 (reliever cutter) |
+| Pairs (112) | 91 | 18 | 3 |
+| Shape coefficients (126) | 107 | 19 | 0 |
+| Rank (52) | 34 | 18 | 0 |
+| Choice: ratios, side, count (296) | 133 | 147 | 16 |
+| Runners, order, repeat (35) | 18 | 15 | 2 (cutter and slider with a runner in scoring position) |
+| Aim (1,280, both zones) | 1,016 | 242 | 22 |
+| Fastball drop (7) | 4 | 3 | 0 |
+
+- **A step at 2023 is rare and thin evidence.** The clearest run: slider to the opposite side in hitters' counts and 0-0 rose after 2022, and its put-away use fell. That the pitch clock or shift limits did it is a hypothesis; with this many numbers some look like steps by chance. **What steps 4 and 4b use is under today's rules either way** (2024-26, or six seasons where nothing moved).
+- About 1 in 20 unchanged numbers is called moving by chance.
+
+### Limits
+- Ownership at 3 % depends on Statcast's labels; the sweeper is relabelled backwards to 2021, so its growth is partly labelling (hypothesis, not measured).
+- Everything here is association. A pitcher may throw a sinker because the four-seamer is flat, or have a flat four-seamer because of how the sinker is thrown.
+- Intervals are over pitchers. In the runners / order / repeat rows the pooled side-by-count pattern is held at its point value.
+- Part 5's mean place is a mean of aim and miss together; MLB data doesn't separate the target from the throw.
+
+### Not verified
+- No second reader. Everything was re-made once from the committed scripts and matched, which checks the run, not the method.
+- The shape model is linear in four features; a curve or a pair of features might do better for FC and CU.
+- Nothing about the engine, the platoon edge or how these tables play (part 2 of this step).
+
+**How to test:** download the two releases into new folders outside the repository; `python3 -I prep.py YEAR CACHE_DIR WORK_DIR` for 2021-26 (2021-23 from v3), then `checks.py`, `parts13.py`, `part2.py`, `part4.py`, `part5.py` with `WORK_DIR`, then `part6.py` and `front.py`. About a minute in all on 4 cores.
+
 ## 455. What may run at the same time (Dec 23, 2026; the architect, session 3)
 - **The owner asked** whether anything else can run alongside the sweeper, with a hard pushback if results would suffer.
 - **Yes for one:** step 2's MLB half (`r24/02-mix-measured.md`; Sonnet; branch `claude/r24-02-mix`; report 454). It has its own machine, reads no engine number and changes no `js/`.
@@ -7978,3 +8122,9 @@ Gate 7 is 30 leagues with no games; the SD between leagues is 2.3, 2.2 and 1.0 p
 - **The closest line, the sweeper's speed** (81.56 against a floor of 81.49, MLB 82.5): real and about 1 mph slow. It goes to step 3, which redraws who throws what.
 - **Relievers' roles go by the Overall,** and a sweeper adds 1.8 points there, so 6 to 10 % of them changed roles. Watched in step 3, priced in R2.5c.
 - **The owner asked about seam-shifted wake:** the engine has no seam mechanism today; a hidden per-pitcher draw holds what seams would add. The seam part is in the saved movement build (step 7), from 412's numbers.
+
+## 457. Step 2's MLB half reviewed and merged; steps 1b and 2b sent (Dec 23, 2026; the architect, session 3)
+- **Checked with my own script** (`r24arch/step2chk/`): sizes by season agree to the hundredth for all six seasons and both roles; changeups by count to the opposite side agree; the 2026 zone top (3.21 ft, spread 0.105) agrees; the scoring-position drop has the same sign and near size by season (-2.8 to -4.5; my weights differ).
+- **Rulings (Claude's defaults):** arsenal sizes target 2024-26's mean (4.91 and 3.83), as every other moving number does, not 2026 alone: one season alone is what 447 warned about. The two amendments made during the run touch no fork line and are accepted. Steps 4 and 4b use tables, not an added rule.
+- **For the owner:** "a flat four-seamer leans to a cutter or sinker" holds in MLB for the sinker (odds about 2.2 times higher for 1.7 in less ride) and isn't seen for the cutter.
+- **Sent together:** 1b (`r24/01b-shared-judge.md`, Opus medium, tools only) and 2b (`r24/02b-mix-engine.md`, Sonnet, measures an engine nothing is changing). Neither touches `js/`.
