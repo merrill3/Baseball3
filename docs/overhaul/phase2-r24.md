@@ -624,6 +624,20 @@ Not changed: who counts as healthy each morning, the signings, the 13-of-a-kind 
 5. The judge, once, on fresh seeds from 149 up. Pass: `js/` ships on the branch. Miss: `js/` back to the head, the build kept as a patch, try 1 used.
 **Under 85 % after the rounds:** stop and report; no try is used.
 
+### 3.7a The reader's answers (report 444, `docs/overhaul/reviews/r24b-reader.md`; all eight findings accepted; **these override 3.7 where they differ**)
+1. **Who throws one:** 441's shares are targets, not inputs. `GEN.sweeper` is refitted on the 30 leagues to gate 7 **before any season** (start: `RP.both` 0.19). Gate 7: starters and relievers in 441's intervals; "a slider too", share of all pitchers: 12.9 to 19.2. The engine's "has" is "in the arsenal", reserves included. Ids repeat between leagues, so the report gives the spread over leagues, not a standard error from 30.
+2. **Curve whiffs get a lever,** `TYPE.CU.reach`, aimed at the head's own level.
+3. **Gate 5:** |build - MLB| at most |head - MLB| + 0.5, both on the same seeds; MLB is `mix.txt`'s 2025 row (FF 32.0, SI 15.6, FC 7.5, CU 9.0, CH 10.4, FS 3.4).
+4. **The six types' whiff guard:** |build - head| at most the larger of 0.5 and 2 standard errors of the paired difference **at six seasons**, whatever the judge's length. The run-value guard's standard error is the paired one too.
+5. **The first fitting point is the reader's,** which passed gates 2 to 6: `use` FF 2.38, SI 1.45, FC 1.70, SL 1.10, ST 1.06, CU 0.84, CH 1.01, FS 2.5; ST reach 1.085, side 1.9.
+6. **Mastery's and Spin's worth:** a new script on generated-league staffs (a league's own pitchers, sweepers included, each pitcher's rating moved up and down 12.2 points, paired, in **runs**), the same leagues on the head and the build. **It is a guard only where it can be read:** it fails if the whole 95 % interval of build / head lies outside 0.80 to 1.20; an interval wider than 0.4 is "not decidable", reported, no fail. Written and run on the head **before** the first fitting round. `worth.js`'s test staffs hold no sweeper: printed, never judged. **There is no lever for it, so a fail at the fit goes to the architect before the judge.**
+7. **Old saves:** no flag. `main` still writes version 1 saves, which the overhaul doesn't load (the clean reset, owner's choice), so no player holds a save this can change. Test saves must load and play on; their slider use falls from 22.3 to 17.3 %: named.
+8. **Gate 1 in numbers:** speed 81.49 to 83.55, ride 0.15 to 1.60, side -16.32 to -11.30.
+9. **The ladders and the drift check run inside the fitting rounds,** not after. `ratingstats.js`'s pitch lists get ST. If the 1 % guard fails for reasons beyond SL and ST, stop and report.
+10. **Read and named:** the Overall of pitchers given a sweeper (starters +0.8, relievers +1.8; R2.5c prices it), the ratings that shift through the balance step, the save's size (about 3.6 MB), use on test staffs.
+11. `side` reaches `readOf` and `unread()` by passing the type through; a type without one plays exactly as today (checksum with no sweeper generated and the old weights: 709832db).
+**The fork is written with these rules before any season. The gate changes above were made before any judge seed was played.**
+
 ### 3.8 R2.4f: arsenals and the pitch mix (owner's direction, Dec 23: "match mlb. We'll have to reconsider pitch frequency/mix as well"; outline, written in full after 445)
 **What is wrong today** (*measured*, `r24b/mix.py`, MLB 2024-26 and the head's six seasons):
 - **The computer doesn't look at the batter's side.** Changeups are 9.5 % of pitches to the same side and 9.8 to the other; MLB 4.4 and 15.5. Sinkers 15.5 and 15.7, MLB 21.8 and 11.6. Sweepers in MLB 11.3 and 5.2; curves 6.4 and 10.4.

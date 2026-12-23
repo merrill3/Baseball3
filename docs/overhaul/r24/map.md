@@ -8,7 +8,7 @@
 | # | Step | The one question | Kind | Old name | Status |
 |---|---|---|---|---|---|
 | | **A. The missing pitch** | | | | |
-| 1 | The sweeper | Does it fly, miss bats and split by side like MLB's? | ship | R2.4b, 3.7 | with its second reader; 0 of 2 tries |
+| 1 | The sweeper | Does it fly, miss bats and split by side like MLB's? | ship | R2.4b, 3.7 | sent, try 1 of 2 (3.7 with 3.7a) |
 | | **B. What gets thrown** | | | | |
 | 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | to write |
 | 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | 0 of 2 |
@@ -52,6 +52,8 @@
 | The sinker's platoon factor (X3's other pass) | 442 | 2, 4 |
 | Batters' familiarity when pitchers own more pitches; Mastery over more pitches; the Arsenal number | 443 | 3 |
 | Mastery worth more on a sweeper than a slider | 441 | 6 |
+| The sweeper's whiffs rise about 1 point once it goes mostly to same-side batters: refit `TYPE.ST.reach` | 444 | 4 |
+| Pitchers given a sweeper gain Overall (relievers +1.8) | 444 | R2.5c |
 | Weights of the hang: splitter, cutter, curve, changeup, sweeper | 446, 447 | 6 |
 | Movement's gates: MLB's hanger numbers on six seasons, none made easier | 447 | 7 |
 | Spin efficiency worth too much, ride worth too much | 434, 439 | 7; if it fails, named limits in R2.5m |
