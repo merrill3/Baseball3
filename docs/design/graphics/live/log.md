@@ -30,7 +30,7 @@
 **Still wrong:** the glove; the ear is a flat disc; shade on the face is blotchy up close; the shoulder nearest the camera is still a bit round; the crowd is soft blotches; hands simple; no number or lettering.
 **The owner said:** "Lets try a bit more. Define the goals clearly first." With 17 phone screenshots of professional hitters and pitchers. They stay out of the repository: they are news photos of real people, used only to see how bodies, cloth and light behave. No face, club, logo or number is copied.
 
-## Goals for the fifth version (Dec 23, 2026; proposed, waiting for the owner)
+## Goals for the fifth version (Dec 23, 2026; the owner: "Yes, go with these goals")
 **The one goal:** beside a photo, at the size a phone shows, the first thought is "a ballplayer", not "a figurine".
 | # | Goal | What the photos show | What ours does | Done when |
 |---|---|---|---|---|
@@ -43,3 +43,16 @@
 **Not in this round:** poses and joint angles (the motion session's), lettering and logos, tattoos and jewelry, phone speed (look 2).
 **Order if time runs short:** 1, 2, 3, 4, 6, 5.
 **Stop rule:** this is the last round on this body. If it still reads as a figurine, the body built from formulas is the limit, and the choice goes to the owner and the architect: a sculpted body model (better, a bigger download) or a simpler style on purpose.
+
+## Look 1, fifth version (Dec 23, 2026): `look1e.jpg`, same command; `look1e-close.jpg` (face), `look1e-more.jpg` (the slugger, and the plain player after release)
+| # | Goal | Result, by eye unless a number is given |
+|---|---|---|
+| 1 | Cloth | met: mostly smooth, folds start at the crotch, knee, armpit and belt. The batter's trousers may now be a little too smooth |
+| 2 | Legs | met: around the trousers, thigh 28 in, above the knee 18, calf 17, ankle 13; the survey's bare legs 25.5, 16.7, 16.0, 9.5 |
+| 3 | Neck and shoulders | mostly: open V collar and undershirt, no ball; the batter's near shoulder is still bulky |
+| 4 | Head | partly: brim curves, the helmet has a cheek guard, the face reads; the cap's crown is still plain, the ear flat, some patchy shade up close |
+| 5 | Gear | mostly: glove with fingers, web and laces, shoe laces, belt loops, piping, glove straps. Fingers simple; the piping has a small break at the hip |
+| 6 | Dirt | met: one soft smear or none |
+**Checked:** all four players, both motions, six moments; nothing tears.
+**Cost on this computer (not a phone):** shaping one figure about 6 ms; 14,600 to 16,800 points. Code 52.8 KB (22.6 KB zipped); motion data unchanged.
+**The owner said:** (waiting)
