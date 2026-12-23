@@ -8718,3 +8718,144 @@ The packet set the put-away lever to 1.13 and 0.94, MLB's *measured* factors on 
 - **The trial's finding, before any build season** (its `fork.md` 9): MLB's use ratios are over MLB's matchups (56.3 % of pitches to the other side), ours are 49 %, so gate 1's 3 % can't be reached as 459 read it (3.2 to 4 at best, 0.6 with MLB's matchups). It now counts each side as often as MLB's pitchers face it; 3 % stays; the old reading is printed. **Agreed** (Claude's default), with the share taken by the pitcher's hand.
 - **Bad build B replaced:** "put-away kept at 1.8 on top of the table" is nearly the good build, since the fit lands near 1.75 (as 471a found). Suggested instead: the old "fastballs when behind" boost left on top of the table.
 - **Why our matchups are short** stays with step 12 (map, section 3); 4c reads the platoon edge.
+
+## 472. Step 4's trial, pitch choice: every gate passes at one point; one guard misses, walks, and needs a ruling (Dec 23, 2026; a cloud session on `claude/r24-04-choice`)
+
+**The computer can be made to choose by side, count and moment as MLB's pitchers do.** At the frozen point all 12 gate lines pass on twelve seasons this build had never played (110 to 121), and 54 of the 55 season guards. **The miss is walks: 8.43 % against a floor of 8.45** (today's engine 8.82, MLB 8.49). As written the rule passes a good build only a third of the time, so **it isn't ready until that guard is ruled on**; nothing else stands in the way.
+
+*`js/` on this branch is unchanged. The build is `tools/lib/audit/r24-04/trial.patch`; the plan and its dated changes are `fork.md`, the rule `rule.json`. Seasons 185-208, 79-90 and 97-99 weren't played.*
+
+### For the architect to rule on
+1. **Walks.** Two readings of the guard, the same width (0.370):
+
+| | Limits | The build | Chance a good build passes at 6 / 12 / 24 | Today's engine; half-way; both bad builds |
+|---|---|---|---|---|
+| As written: today's engine ± the width | 8.45-9.19 | 8.43, **out** | 32 / 33 / **33 %** | 0; 0; 0 % |
+| No farther from MLB than today's engine plus the width | 7.79-9.19 | 8.43, in | 81 / 91 / **95 %** | 0; 0; 0 % |
+| The same, strikeouts read so too | K 21.44-23.18 | in | 84 / 93 / **97 %** | 0; 0; 0 % |
+
+   - **MLB's own, 2024, 2025, 2026** (the same count, *measured*, `mlbread.py`): **BB % 8.18, 8.41, 8.89, mean 8.49** with intentional walks, 8.20 without (7.90, 8.10, 8.59). The engine has none. **K % 22.58, 22.22, 22.14, mean 22.31.**
+   - So walks land 0.06 from MLB's with intentional walks, where today's engine is 0.33 off. Without them the build is 0.23 over and today's 0.62. **Suggested: the second reading.** A guard that says "don't change" fails a build for getting closer to MLB.
+   - **Strikeouts go the other way:** 22.25 to 22.86, from 0.06 under MLB's to 0.55 over. The guard passes (ceiling 23.21; 98 % at 24 seasons). R2.5b sets the level.
+2. **Where the walks go** (*measured*, seasons 104-109, parts of the build played alone, `split.py`; the parts weren't refitted, so read them for direction):
+
+| Step | BB % | K % |
+|---|---|---|
+| Today's engine | 8.94 | 22.17 |
+| The table by count only | **-0.69 ± 0.08** | +0.46 ± 0.22 |
+| + the batter's side | +0.05 ± 0.13 | +0.22 ± 0.20 |
+| + runners and times through | **+0.23 ± 0.16** | -0.01 ± 0.15 |
+| The build | 8.53 (-0.41 ± 0.08) | 22.85 (+0.68 ± 0.28) |
+
+   Behind in the count the build throws more fastballs, as MLB does (3-0 94 % against 66, 3-1 77 against 66, 3-2 63 against 54), and fewer with two strikes (0-2 44 against 56). The put-away number moves neither (at 1.20: walks the same, K % -0.10 ± 0.13).
+
+### Gates, seasons 110-121 (12 a side)
+| | Gate | Today | Build | Band | |
+|---|---|---|---|---|---|
+| 1 | Off MLB's table, 192 cells | 26.3 % | **1.2 %** | at most 3 | pass |
+| 2 | Changeup, same / other side | 10.4 / 11.0 | 4.8 / 16.2 | 4.4 / 15.4 ± 1.5 | pass |
+| | Sinker | 16.0 / 16.2 | 21.2 / 11.3 | 21.7 / 11.5 ± 1.5 | pass |
+| | Sweeper | 7.9 / 7.7 | 10.8 / 5.0 | 11.2 / 5.2 ± 1.5 | pass |
+| 3 | Best pitch, two strikes / before | 1.14 / 0.94 | 1.15 / 0.95 | 1.13 / 0.94 ± 0.06 | pass |
+| 4 | Fastballs, runner on second or third | 0.0 | -4.3 | -4.4 ± 1 | pass |
+| 5 | Fastballs, 2nd / 3rd time through | 0.0 / 0.0 | -6.2 / -7.5 | -6.2 / -7.4 ± 1.5 | pass |
+
+- **Gate 1 in actual pitches:** the measure counts a misplaced pitch twice, so about 13 % of pitches are the wrong ones today, **0.6 %** in the build, and the limit is 1.5 %.
+- **Gate 1's reading changed before any build season** (`fork.md` 9; by each hand, 11): each side counts as often as MLB's pitchers face it. Read the old way the build is at 3.5 % and no weights can do much better.
+- **Gate 3:** today's 1.8 already gave MLB's number. **The packet's own numbers, played, read 1.05 / 0.99 and would fail.** On the pitch the game rates best the factor is 1.48 / 0.85 (today 1.48 / 0.83).
+
+### Guards from seasons, 110-121 (paired difference, 95 %; every line in `out/trial-110-121.txt`)
+| | Today | Build | Difference | Limits |
+|---|---|---|---|---|
+| Runs a team-game | 4.51 | 4.40 | -0.11 ± 0.04 | 4.29-4.62 |
+| HR | 1.135 | 1.133 | 0.00 ± 0.02 | 1.04-1.24 |
+| K % | 22.25 | 22.86 | +0.61 ± 0.12 | 21.79-23.21 |
+| **BB %** | 8.82 | **8.43** | -0.39 ± 0.08 | 8.45-9.19 **MISS** |
+| Whiffs a swing | 24.92 | 25.08 | +0.16 ± 0.09 | ± 0.98 |
+| BABIP | .2948 | .2943 | -.0006 ± .0010 | ± .0057 |
+| Sweepers' whiffs, after the refit | 31.59 | 31.36 | -0.23 ± 0.30 | 30.46-32.86 |
+| Sliders' whiffs | 32.93 | 33.60 | +0.68 ± 0.15 | 32.05-34.12 |
+| K % between pitchers, spread | 5.40 | 5.52 | +0.12 ± 0.10 | ± 0.38 |
+| Starters' innings a start | 5.28 | 5.34 | +0.06 ± 0.02 | ± 0.10 |
+| Ten busiest relievers' innings | 90.0 | 89.4 | -0.6 ± 3.1 | ± 8.3 |
+| Whiffs by type and role; use by type and role; share of the 1st to 3rd pitch | | | | all in |
+| *Printed:* starters' / relievers' K % | 21.76 / 23.01 | 22.35 / 23.68 | +0.58 ± 0.16 / +0.67 ± 0.21 | |
+
+### Guards by script (`$HEAD`, a kept copy of commit 98ab2e0, first)
+| Guard | Result on the build | Limit | |
+|---|---|---|---|
+| Step 3's arsenal gates 1 to 5 | 43 of 43 in (today's too) | their bands | pass |
+| Mastery's worth, build / today | 1.01 [0.97, 1.04] | not wholly outside 0.80-1.20 | pass |
+| Velocity's worth | 1.02 [0.98, 1.07] | the same | pass |
+| Ladders, seed 58, base remade on today's engine | 1 of 1,221 values moved (Vision's gap between hitters' whiffs, 1.3 x its band); two other seeds of today's engine move none | 1 % | pass |
+| A season's time, fastest of five | 66.4 to 65.2 s, **-1.8 %** (single runs 65 to 83 s: a noisy machine) | +5 % | pass |
+| An old save | opens, pitchers unchanged, plays to the season's end | | pass |
+| *Printed:* the save | 2.985 to 3.080 MB | | |
+| `test.js`; `gametest.js 1000 7`; `seasontest.js`; `boot-check.js` | 349 of 349; checksum 0f63df97; seeds 1 to 3; no console error at both sizes | all | pass |
+| `lint` | no fault, every script run | | pass |
+
+### The chance both ways (from 110-121, two-stage)
+- **A good build:** as written 32 / 33 / 33 % at 6 / 12 / 24 seasons; walks alone are 35 % at 24, every other line is 97.6 % or more. With walks read against MLB, 81 / 91 / 95 %.
+- **Today's engine 0 %; the half-way build 0 %;** each gate moved by its stated step fails every time.
+- Not in these numbers: the script guards.
+
+### Two bad builds, played on 110-115
+| Bad build | Caught by | Passes a judge of 24 |
+|---|---|---|
+| **A: left-handers get the sides swapped** | 11 lines (gate 1 at 11 %, changeups, sinkers, sweepers, use, walks) | **0 %** |
+| **B: the put-away boost counted twice** (x 3.23) | gate 3 (1.29), K %, walks | **0 %** |
+
+B was 1.8 on top of the table until the fit showed 1.8 to be right; changed before it played. With walks read against MLB both still pass 0 %.
+
+### Tests on the build, every file run past its first failure (`past.js`)
+**All 349 pass, and no check fails behind another** (`past.js` lets a failed check go on; tried on a made-up test first). I had expected the "fastballs when behind" and put-away tests to fail by design; both rules hold in the build, one through the table, the other because its number stayed.
+
+**What no test covers yet, for the build to add** (suggested): the batter's side (changeups to each side), the runners' factor, the times-through factor for a starter and none for a reliever, the usual mix adding to 1 and matching what is thrown, and `mix` holding 8 x 2 x 12 positive numbers.
+
+### What moved that wasn't expected
+- **K % +0.61, about twice the packet's +0.3.** *Hypothesis:* 459's trial had no put-away pitch and no times-through factor, and played older arsenals. **Walks -0.39 against -0.2;** 459's trial read -0.23 to -0.26.
+- **The sweeper's refit was big:** its whiffs rose 1.8 points, so `TYPE.ST.reach` goes 1.105 to **1.165**. One refit, as planned.
+- **The third time through is no kinder to starters** (*measured*): wOBA .311, .317, .330 today and .308, .313, .326 in the build. The 3rd time less the 1st: +.019 ± .003 today, +.018 ± .004 in the build.
+- **The platoon edge doesn't move:** .0126 to .0127 (MLB .019; step 4c).
+
+### For steps 12 and 4c: our matchups (*measured*, `matchups.py`)
+- Pitches to a batter of the other side: **right-handers 41.7 % (MLB 51.3)**, left-handers 67 (69.3), all 49.0 (56.3). So nearly all the gap is right-handers facing too few left-handed bats.
+- With our matchups MLB's ratios average to 0.91 to 0.93 for changeups and 1.05 for sinkers instead of 1. At MLB's matchups every type averages 0.98 to 1.01.
+- **Season use is set to MLB's now, on the short matchups.** When step 12 fixes them, the same choice would move it: changeups 10.4 to 11.1 %, sinkers 16.4 to 15.6, sliders 13.7 to 13.1, four-seamers 31.6 to 32.1. `use` wants a small refit then. No gate or guard is out of reach meanwhile.
+- *Correction:* I told the architect this had no step; it has, step 12.
+
+### Decided here (all Claude's defaults)
+1. **One place for a pitch's weight:** `B3.ratings.pitchWeight`, and `usualMix` over the league's sides and counts for the Overall and the pitch card. The card shows the whole mix, not an even count's.
+2. **One put-away number** (1 before two strikes, 1.80 with two): only the ratio shows in MLB's read.
+3. **Times through counts for a game's first pitcher only,** as MLB's was read. In the Overall and the card, runners and times count at the league's average.
+4. **The levers are fitted from stored pitches, without playing;** two rounds of seasons of the five allowed.
+5. **Guard widths** come from step 3's 24 stored pairs, the larger of paired and unpaired noise, written before the build. Starters' whiffs by type are a new guard.
+6. `season.js` stores the choice in every season (`rule/choice.js`), a change to the shared judge's tools.
+7. The ladder base is remade for ladders only (`base-r24c.json`); its league and ledger parts stay step 1b's.
+
+### For the build and the judge
+- **Order:** the head's judge seasons first with a `DUMP` folder, then the build's with `LAST=jhead` (`seasons.sh`), since gate 3 needs last season's whiffs. The head has no gate 3 number then, which is fine: it only needs to fail.
+- `prepare` a salted copy after the patch, not before.
+- DESIGN.md's text on choice, and the Library's if it names the old rule, need the new one. Not looked at line by line.
+
+### Predictions
+The architect's: gate 1 near 2 % (1.2), runs down 0.05 to 0.10 (0.11), the sweeper needs its refit (yes), the hard guard is BB % (**yes**), starters a little better the third time (not seen beyond the general drop). Mine: walks down 0.2 (0.39, wrong), the put-away lever near 1.25 (1.80, wrong).
+
+### Not verified
+- No second reader yet of `choice.js`, `fit.py` or the patch.
+- Ladder verdicts: four checks go pass to miss (popups on sinkers, two spin-efficiency links, changeups' hangers) and eight miss to pass; one seed, causes not looked into.
+- The table is MLB's for both roles and hands together; whether relievers or left-handers choose differently inside it isn't read.
+- Gate 1's targets have no interval of their own in the rule beyond the table's cells.
+- Pitchers signed during a season were read as right-handers when 110-121 were read again (`rescore.js`); seasons played from now on know the hand.
+- The owner's own saves, and screens: the pitch card's numbers change, its layout doesn't.
+
+**How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04/rule.json --trial=110-121` prints every line again; `... chance ...` the chance. To play it: `git apply tools/lib/audit/r24-04/trial.patch` in a scratch copy, then open `index.html`.
+**Next:** the ruling on walks, then the second reader (473), then the build (474).
+
+### 472a. The walks guard ruled on, before any judge season (Dec 23, 2026; the architect, session 3; Claude's default under the owner's match-MLB rule)
+- **BB % is read against MLB:** no farther from MLB's 8.49 than today's engine plus the width, so about **7.79 to 9.19** (was 8.45 to 9.19; in the rule as a distance, `{mlb: 8.49, no_farther: 0.3701}`, so the limits follow the judge's own head seasons). A guard that fails a build for moving toward MLB asks the wrong question. **This changes a line after the trial missed it,** so: the build doesn't change, the reason is the owner's rule and not the miss, the new limits are judged on seasons nobody has played (185 to 208), and the trial's miss stays in 472 as a miss.
+- **Of MLB's two counts the tighter is used** (with intentional walks, 8.49). The engine has none; against 8.20 the lower limit would be 7.21.
+- **K % stays as written** (21.79 to 23.21), though the build is farther from MLB than today's engine (22.86 against 22.31). R2.5b sets both levels: noted there as "strikeouts about 0.5 high after step 4".
+- **Judge of 24 seasons,** 185 to 208, two-stage; a good build passes about 95 %.
+- **The owner's prediction, "Walks go down": right** (8.82 to 8.43, twelve unseen seasons). The architect's: direction right, size half of it.
+- **Next:** the second reader (473), then the build (474).

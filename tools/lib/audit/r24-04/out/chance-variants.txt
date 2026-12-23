@@ -1,0 +1,66 @@
+== written
+g K%                22.86  head    22.25  [21.79, 23.21]  in    93.2  96.0  97.6
+g BB%                8.43  head     8.82  [8.45, 9.19]  OUT   40.9  37.5  35.4   no lever, under 95
+g K% spread          5.52  head     5.40  [5.02, 5.78]  in   100.0 100.0 100.0
+judge of  6: every line 32.1 % two-stage (decides), 31.6 % direct
+judge of 12: every line 33.0 % two-stage (decides), 30.1 % direct
+judge of 24: every line 32.8 % two-stage (decides), 22.8 % direct
+NOT READY: no length reaches 85 %. The lines that hold it down: g BB% 35, g K% 98, g use RP SI 99, g whiff SL 99, g use SP SI 99
+today's engine (head): 0.0 %, stopped by 1 table, 2 CH same, 2 CH opp, 2 SI same, 2 SI opp, 2 ST same, 2 ST opp, 4 runners and 2 more
+All of them are caught.
+half-way:
+STOPPED: the seasons of half do not hold: 3 best, two, 3 best, before
+== bb-mlb
+g K%                22.86  head    22.25  [21.79, 23.21]  in    93.2  96.0  97.6
+g BB%                8.43  head     8.82  [7.79, 9.19]  in   100.0 100.0 100.0
+g K% spread          5.52  head     5.40  [5.02, 5.78]  in   100.0 100.0 100.0
+judge of  6: every line 80.8 % two-stage (decides), 90.2 % direct
+judge of 12: every line 90.6 % two-stage (decides), 98.5 % direct
+judge of 24: every line 95.1 % two-stage (decides), 100.0 % direct
+A good build passes: 12 seasons is the shortest judge with 85 %.
+today's engine (head): 0.0 %, stopped by 1 table, 2 CH same, 2 CH opp, 2 SI same, 2 SI opp, 2 ST same, 2 ST opp, 4 runners and 2 more
+All of them are caught.
+half-way:
+STOPPED: the seasons of half do not hold: 3 best, two, 3 best, before
+== bb-mlb-unintentional
+g K%                22.86  head    22.25  [21.79, 23.21]  in    93.2  96.0  97.6
+g BB%                8.43  head     8.82  [7.21, 9.19]  in   100.0 100.0 100.0
+g K% spread          5.52  head     5.40  [5.02, 5.78]  in   100.0 100.0 100.0
+judge of  6: every line 80.8 % two-stage (decides), 90.2 % direct
+judge of 12: every line 90.6 % two-stage (decides), 98.5 % direct
+judge of 24: every line 95.1 % two-stage (decides), 100.0 % direct
+A good build passes: 12 seasons is the shortest judge with 85 %.
+today's engine (head): 0.0 %, stopped by 1 table, 2 CH same, 2 CH opp, 2 SI same, 2 SI opp, 2 ST same, 2 ST opp, 4 runners and 2 more
+All of them are caught.
+half-way:
+STOPPED: the seasons of half do not hold: 3 best, two, 3 best, before
+== k-mlb
+g K%                22.86  head    22.25  [21.44, 23.18]  in   100.0 100.0 100.0
+g BB%                8.43  head     8.82  [8.45, 9.19]  OUT   40.9  37.5  35.4   no lever, under 95
+g K% spread          5.52  head     5.40  [5.02, 5.78]  in   100.0 100.0 100.0
+judge of  6: every line 34.5 % two-stage (decides), 33.4 % direct
+judge of 12: every line 34.8 % two-stage (decides), 30.5 % direct
+judge of 24: every line 34.1 % two-stage (decides), 22.8 % direct
+NOT READY: no length reaches 85 %. The lines that hold it down: g BB% 35, g use RP SI 99, g whiff SL 99, g use SP SI 99, g use SP CU 100
+today's engine (head): 0.0 %, stopped by 1 table, 2 CH same, 2 CH opp, 2 SI same, 2 SI opp, 2 ST same, 2 ST opp, 4 runners and 2 more
+All of them are caught.
+half-way:
+STOPPED: the seasons of half do not hold: 3 best, two, 3 best, before
+== both-mlb
+g K%                22.86  head    22.25  [21.44, 23.18]  in   100.0 100.0 100.0
+g BB%                8.43  head     8.82  [7.79, 9.19]  in   100.0 100.0 100.0
+g K% spread          5.52  head     5.40  [5.02, 5.78]  in   100.0 100.0 100.0
+judge of  6: every line 84.0 % two-stage (decides), 92.5 % direct
+judge of 12: every line 92.8 % two-stage (decides), 98.9 % direct
+judge of 24: every line 96.7 % two-stage (decides), 100.0 % direct
+A good build passes: 12 seasons is the shortest judge with 85 %.
+today's engine (head): 0.0 %, stopped by 1 table, 2 CH same, 2 CH opp, 2 SI same, 2 SI opp, 2 ST same, 2 ST opp, 4 runners and 2 more
+All of them are caught.
+half-way:
+STOPPED: the seasons of half do not hold: 3 best, two, 3 best, before
+written: half-way build passes:  0.0 % two-stage (decides), 0.0 % direct
+   badA  0.0 % two-stage (decides), 0.0 % direct badB  0.0 % two-stage (decides), 0.0 % direct
+bb-mlb: half-way build passes:  0.0 % two-stage (decides), 0.0 % direct
+   badA  0.0 % two-stage (decides), 0.0 % direct badB  0.0 % two-stage (decides), 0.0 % direct
+both-mlb: half-way build passes:  0.0 % two-stage (decides), 0.0 % direct
+   badA  0.0 % two-stage (decides), 0.0 % direct badB  0.0 % two-stage (decides), 0.0 % direct

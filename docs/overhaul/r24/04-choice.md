@@ -41,3 +41,11 @@ Runs, HR, K %, BB %, whiffs by type and role, BABIP, use by type and role, arsen
 6. **Stop and report,** which passes together and which doesn't. If no point passes within about three hours of runs, that is the report.
 
 **Predictions (the architect):** gate 1 lands near 2 %; runs fall 0.05 to 0.10; the sweeper needs its refit; the hard guard is BB %, because MLB throws more fastballs when behind than our x 1.8 does; fewer fastballs the third time through make starters a little better there. *The owner's prediction (Dec 23, before any result of this trial):* "Walks go down".
+
+## The second half (the architect, Dec 23, after the trial; `state.md` 472, 472a)
+- **The build is `tools/lib/audit/r24-04/trial.patch` as it stands,** `TYPE.ST.reach` 1.165. Nothing is retuned.
+- **The rule is `tools/lib/audit/r24-04/rule.json` with one line changed:** `g BB%` 7.79 to 9.19 (472a). The put-away gate stays; the lever is 1 and 1.80.
+- **The judge:** seasons 185 to 208, the head's first, then the build's (gate 3 needs last season's whiffs), once.
+- **Tests to add with the build** (472's list): the batter's side, the runners' factor, times through for a starter and none for a reliever, the usual mix adding to 1 and matching what is thrown, `mix` 8 x 2 x 12 and positive.
+- **Text to change with it:** DESIGN.md's rule on fastballs when behind, the Library's if it names it.
+- **Before the build: a second reader** (473), on seasons 122 to 127.

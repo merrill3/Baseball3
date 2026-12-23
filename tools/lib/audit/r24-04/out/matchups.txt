@@ -1,0 +1,8 @@
+head: other side, % of pitches: right-handers 41.8 (MLB 51.3), left-handers 67.1 (69.3), all 49.0 (56.3)
+  MLB's ratios weighted by our cells (1 = they can hold): FF 0.986 SI 1.045 FC 0.983 SL 1.035 ST 1.036 CU 0.964 CH 0.914 FS 0.946
+  the same at MLB's matchups:                             FF 1.000 SI 0.999 FC 0.995 SL 0.997 ST 0.986 CU 0.993 CH 0.978 FS 1.000
+  season use, %, now -> with MLB's matchups and the same choice: FF 31.7 -> 31.7, SI 16.1 -> 16.1, FC 7.8 -> 7.8, SL 13.8 -> 13.8, ST 7.8 -> 7.8, CU 9.0 -> 9.0, CH 10.7 -> 10.7, FS 3.1 -> 3.1
+build: other side, % of pitches: right-handers 41.6 (MLB 51.3), left-handers 67.8 (69.3), all 49.0 (56.3)
+  MLB's ratios weighted by our cells (1 = they can hold): FF 0.986 SI 1.049 FC 0.983 SL 1.040 ST 1.046 CU 0.969 CH 0.932 FS 0.953
+  the same at MLB's matchups:                             FF 0.999 SI 1.001 FC 0.995 SL 1.000 ST 0.992 CU 0.995 CH 0.987 FS 1.006
+  season use, %, now -> with MLB's matchups and the same choice: FF 31.6 -> 32.1, SI 16.4 -> 15.6, FC 7.8 -> 7.9, SL 13.7 -> 13.1, ST 8.0 -> 7.6, CU 9.1 -> 9.3, CH 10.4 -> 11.1, FS 3.1 -> 3.3

@@ -1,0 +1,224 @@
+--- a/js/core/manager.js
++++ b/js/core/manager.js
+@@ -56,7 +56,6 @@
+     return false;
+   }
+ 
+-  function fast(type) { return type === 'FF' || type === 'SI' || type === 'FC'; }
+ 
+   const cpu = {
+     // Changes only between batters: the starter by the hook, a reliever when tired, hit hard or done with his role, and
+@@ -90,19 +89,17 @@
+       return { runners: lead === 2 && g.bases[0] ? [1, 2] : [lead] };
+     },
+ 
+-    // The type: by its usual share and its movement (its grade until R2.1c); fastballs when behind, the put-away pitch with two
+-    // strikes. The target: in the zone by a chance set by the count and Aim (a nibbler throws fewer strikes when ahead or
++    // The type: B3.ratings.pitchWeight (its usual share, its movement, the batter's side, the count, runners, the time through
++    // the order). The target: in the zone by a chance set by the count and Aim (a nibbler throws fewer strikes when ahead or
+     // even and works the corners, an attacker more and toward the middle), else off the plate (low for pitches that sink or break;
+     // with two strikes sometimes buried well off it).
+     pitch: function (d, g) {
+       const P = C().pitch, r = g.rng, Z = B3.data.ZONE;
+       const pit = g.teams[d.side].inp[d.pitcher].pit;
+-      const w = d.pitches.map((t) => {
+-        let x = (P.use[t] || 1) * (pit.relief ? P.relief[t] || 1 : 1) * B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t]), pit.resid[t] && pit.resid[t].u); // by its movement (Session 30: per type; Session 34: below and above average; R2.1c: q, was the grade; R2.1d: as the hooks read it at the norm's release and the mean park, his own draws in)
+-        if (fast(t) && d.balls - d.strikes >= 2) x *= P.behind;
+-        if (d.strikes === 2 && t === pit.putAway) x *= P.putAway;
+-        return x;
+-      });
++      const who = B3.pitch.who(g), side = who.bats === who.throws ? 0 : 1, count = d.balls * 3 + d.strikes; // R2.4 step 4: the batter's side, the count,
++      // runners and the time through the order; the pitch's own pull by its movement (as the hooks read it at the norm's release and the mean park)
++      const fb = (g.bases[1] || g.bases[2] ? P.runners : 1) * (g.teams[d.side].used[0] === d.pitcher ? P.times[Math.min(who.seen, 2)] : 1);
++      const w = d.pitches.map((t) => B3.ratings.pitchWeight(t, pit.relief, B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t]), pit.resid[t] && pit.resid[t].u), t === pit.putAway, side, count, fb));
+       const type = d.pitches[r.weighted(w)];
+       // Aim (Session 16): a nibbler throws fewer strikes when ahead or even, an attacker more; with three balls both aim as
+       // Balanced does (MLB 2024-2025: the zone % a pitcher's walks don't explain shows up ahead and even, not with three balls).
+--- a/js/core/overall.js
++++ b/js/core/overall.js
+@@ -116,17 +116,15 @@
+     dopa: {"velocity":[[1,-0.0636], [10,-0.0467], [20,-0.0279], [30,-0.0171], [40,-0.0089], [50,0], [60,0.0104], [70,0.0269], [81.25,0.0379], [98.8,0.0536]], "command":[[1,-0.0513], [10,-0.0386], [20,-0.0245], [30,-0.0144], [40,-0.0072], [50,0], [60,0.0147], [70,0.0252], [81.25,0.036], [98.8,0.0546]], "mastery":[[1,-0.0415], [10,-0.0382], [20,-0.0345], [30,-0.0235], [40,-0.0116], [50,0], [60,0.0199], [70,0.0436], [80.75,0.0641], [91.4,0.0867]]}
+   };
+ 
+-  // The Arsenal: each pitch weighted by how often he throws it, as the CPU picks pitches (B3.tune.CPU.pitch: its type's
+-  // usual share, more for a better grade, fastballs two balls behind, the put-away pitch with two strikes), with two-strike
++  // The Arsenal: each pitch weighted by how often it is thrown, as the CPU picks pitches (B3.ratings.usualMix, over
++  // the league's sides and counts: R2.4 step 4), with two-strike
+   // pitches counting twoStrike times as much (a grade's whiffs there are strikeouts; the replays can't tell 1 from 3, so it
+-  // is a light lean toward the put-away pitch). kinds: the share of pitches thrown in a normal count, two balls ahead of the
+-  // strikes and with two strikes (tools/overall.js --part=arsenal, average teams). For the overall (not the Arsenal number,
++  // is a light lean toward the put-away pitch). For the overall (not the Arsenal number,
+   // which is grades only), his grades' runs are scaled by `scale` and each pitch adds its type's value (`types`, runs a
+   // team-game for a whole staff throwing only that type, against the generated arsenals' mean): both fitted on replays of
+   // generated arsenals (tools/overall.js --part=arsenal), since the pitch type stays the main driver (DESIGN.md section 10).
+   const ARSENAL = {
+     twoStrike: 1.5,
+-    kinds: [0.637, 0.072, 0.291],
+     // Session 29's fit (60 generated arsenals, 121 replayed conditions): whole arsenals r 0.991, rms 0.105 runs (grades alone
+     // r 0.79: the types alone spread 0.34 runs, the grades 0.72); was scale 0.937, types FF -1.136, SI -0.141, FC 0.028,
+     // SL 0.967, CU 1.445, CH 0.71, FS 1.155. Session 30's, after the pitching balance (the same 60 arsenals): r 0.981, rms
+@@ -184,7 +182,6 @@
+   const HIT = B3.ratings.HIT; // R2.2s (plan check item 3): the one hitting list
+   const PIT = B3.ratings.PIT; // R2.2s: the one pitching list
+   const FLD = ['range', 'hands', 'arm'];
+-  const FAST = { FF: true, SI: true, FC: true };
+ 
+   function fail(msg) { throw new Error('B3.overall: ' + msg); }
+   function W() { if (!B3.overall.WORTH) fail('the WORTH table is missing (node tools/overall.js --part=worth)'); return B3.overall.WORTH; }
+@@ -210,31 +207,14 @@
+   function isPitcher(p) { return Array.isArray(p.pitches) && p.pitches.length > 0; }
+ 
+   // ---- The Arsenal ----
+-  // Each pitch's weight: his chance to throw it in each kind of count, the kinds by their share of pitches and weight.
++  // Each pitch's weight: the chance it is thrown over the league's sides and counts (B3.ratings.usualMix), two strikes counting twoStrike times.
+   // { type: weight }, adding to 1.
+   function weights(p, twoStrike, e) {
+     if (!isPitcher(p)) return {};
+     e = e || B3.ratings.effective(p);
+-    const P = B3.tune.CPU.pitch, A = ARSENAL;
+-    const ts = twoStrike === undefined ? A.twoStrike : twoStrike;
+-    const mult = {}, own = {};
+-    for (const t of p.pitches) own[t] = B3.ratings.likingOf(p, t);
+-    for (const t of p.pitches) mult[t] = B3.ratings.masteryQ(t, e.mastery[t]); // Mastery's inches (R2.1c; was its grade)
+-    const share = (kind) => {
+-      const x = p.pitches.map((t) => {
+-        let v = (P.use[t] || 1) * (p.role && p.role !== 'SP' ? P.relief[t] || 1 : 1) * B3.ratings.usePull(t, mult[t], own[t]);
+-        if (kind === 1 && FAST[t]) v *= P.behind;
+-        if (kind === 2 && t === e.putAway) v *= P.putAway;
+-        return v;
+-      });
+-      const s = x.reduce((a, b) => a + b, 0);
+-      return x.map((v) => v / s);
+-    };
+-    const kw = [A.kinds[0], A.kinds[1], A.kinds[2] * ts];
+-    const tot = kw[0] + kw[1] + kw[2];
+-    const sh = [share(0), share(1), share(2)];
+-    const w = {};
+-    p.pitches.forEach((t, i) => { w[t] = (kw[0] * sh[0][i] + kw[1] * sh[1][i] + kw[2] * sh[2][i]) / tot; });
++    const pulls = p.pitches.map((t) => B3.ratings.usePull(t, B3.ratings.masteryQ(t, e.mastery[t]), B3.ratings.likingOf(p, t))); // Mastery's inches (R2.1c)
++    const mix = B3.ratings.usualMix(p.pitches, !!p.role && p.role !== 'SP', pulls, e.putAway, twoStrike === undefined ? ARSENAL.twoStrike : twoStrike), w = {};
++    p.pitches.forEach((t, i) => { w[t] = mix[i]; });
+     return w;
+   }
+ 
+--- a/js/core/pitchcard.js
++++ b/js/core/pitchcard.js
+@@ -75,11 +75,9 @@
+         league.push({ code: code, x: -mirror * K.norm[1], y: K.norm[0], sx: sd[1], sy: sd[0] });
+       }
+     }
+-    // His usual mix (R2.1g, Claude's default): the CPU's weights at an even count (B3.manager's pitch choice before the count terms).
+-    const CP = T.CPU && T.CPU.pitch ? T.CPU.pitch : { use: {} };
+-    const wt = pitches.map((x) => (CP.use[x.code] || 1) * (pit.relief ? CP.relief[x.code] || 1 : 1) * B3.ratings.usePull(x.code, T.moveExpect(x.code, pit.q[x.code] || 0, pit.spin, pit.resid[x.code]), pit.resid[x.code] && pit.resid[x.code].u));
+-    const wsum = wt.reduce((a, b) => a + b, 0) || 1;
+-    pitches.forEach((x, i) => { x.use = round(100 * wt[i] / wsum, 1); x.lgSpeed = T.MOVE.at.speed[x.code] === undefined ? null : round(T.MOVE.at.speed[x.code], 1); });
++    // The usual mix (R2.1g; R2.4 step 4: over the league's sides and counts, B3.ratings.usualMix).
++    const wt = B3.ratings.usualMix(pitches.map((x) => x.code), pit.relief, pitches.map((x) => B3.ratings.usePull(x.code, T.moveExpect(x.code, pit.q[x.code] || 0, pit.spin, pit.resid[x.code]), pit.resid[x.code] && pit.resid[x.code].u)), pit.putAway);
++    pitches.forEach((x, i) => { x.use = round(100 * wt[i], 1); x.lgSpeed = T.MOVE.at.speed[x.code] === undefined ? null : round(T.MOVE.at.speed[x.code], 1); });
+     const angle = Math.round(pit.armAngle);
+     return {
+       throws: inp.throws,
+--- a/js/core/ratings.js
++++ b/js/core/ratings.js
+@@ -351,6 +351,31 @@
+     return Math.exp((Array.isArray(gu) ? gu[u < 0 ? 0 : 1] : gu) * u + L[0] * Math.min(L[1], z || 0));
+   }
+ 
++  // How often a pitch is thrown (R2.4 step 4): the one place a pitch's weight is worked out. pull: usePull's number; best: is it the put-away
++  // pitch; side: 0 a batter on the pitcher's own side, 1 the other; count: balls x 3 + strikes; fb: the moment's factor on fastballs.
++  function pitchWeight(type, relief, pull, best, side, count, fb) {
++    const P = B3.tune.CPU.pitch, m = P.mix[type];
++    let x = (P.use[type] || 1) * (relief ? P.relief[type] || 1 : 1) * pull * (m ? m[side][count] : 1);
++    if (best) x *= P.putAway[count % 3 === 2 ? 1 : 0];
++    if (type === 'FF' || type === 'SI' || type === 'FC') x *= fb;
++    return x;
++  }
++  // A pitcher's usual mix over the league's sides, counts and moments (B3.tune.CPU.pitch.moments), adding to 1. pulls: usePull's numbers in
++  // the pitches' order; twoStrike: how much a pitch with two strikes counts (default 1).
++  function usualMix(pitches, relief, pulls, best, twoStrike) {
++    const M = B3.tune.CPU.pitch.moments, ti = B3.tune.CPU.pitch.times, out = pitches.map(() => 0), w = pitches.map(() => 0), n = pitches.length;
++    const fb = (1 + M.runners * (B3.tune.CPU.pitch.runners - 1)) * (relief ? 1 : M.times[0] * ti[0] + M.times[1] * ti[1] + M.times[2] * ti[2]);
++    let all = 0;
++    for (let side = 0; side < 2; side++) for (let c = 0; c < 12; c++) {
++      const k = M.counts[side][c] * (c % 3 === 2 && twoStrike !== undefined ? twoStrike : 1);
++      let s = 0;
++      for (let i = 0; i < n; i++) s += w[i] = pitchWeight(pitches[i], relief, pulls[i], pitches[i] === best, side, c, fb);
++      for (let i = 0; i < n; i++) out[i] += k * w[i] / s;
++      all += k;
++    }
++    return out.map((x) => x / all);
++  }
++
+   // The put-away pitch: his best type by Mastery. On a tie, the type that misses the most bats in MLB (B3.tune.TYPE's miss;
+   // step 1.5 task 4: it was the type's bite, which tuning moves).
+   function putAway(pitches, mastery) {
+@@ -390,7 +415,7 @@
+     residOf: residOf,
+     timingOf: timingOf,
+     idZ: idZ,
+-    usePull: usePull, likingOf: likingOf,
++    usePull: usePull, likingOf: likingOf, pitchWeight: pitchWeight, usualMix: usualMix,
+     putAway: putAway
+   };
+ })(typeof globalThis !== 'undefined' ? globalThis : this);
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -685,7 +685,7 @@
+     SL: { bite: 0.64, surprise: 0.15, lift: 0, miss: 33.8, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.01 },
+     // R2.4b: the sweeper is the slider's row with its own whiffs (reach) and platoon edge (side: x both PLATOON numbers, 1 for a type
+     // without one; MLB 2025's whiffs a swing, same side less opposite: sweepers 6.5 points, sliders 3.3).
+-    ST: { bite: 0.64, surprise: 0.15, lift: 0, miss: 31.9, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.105, side: 2.05 },
++    ST: { bite: 0.64, surprise: 0.15, lift: 0, miss: 31.9, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.165, side: 2.05 },
+     CU: { bite: 0.52, surprise: 0.085, lift: -1, miss: 33.0, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.044 },
+     // Session 34 (step 2.1e item 8, owner's choice: the change-up's speed gap as a new job): gapDrop 1.16 (an unread change-up ends
+     // that many inches lower a mph of gap beyond 8.1, before the surprise's share), surprise 0.15 -> 0.22 and gradeStep 1.174 -> 1.06
+@@ -1300,7 +1300,7 @@
+       // whiff past MLB's.
+       // R2.4b (Claude's default): sweepers on their own, so SL 1.6 -> 1.1 and ST 1.06, with FF 2.5 -> 2.38, FC 1.8 -> 1.7, CU 0.8 -> 0.84,
+       // CH 0.95 -> 1.01, fitted on 45 salted seasons to MLB 2025's mix (sliders 14.4 %, sweepers 7.7; tools/lib/audit/r24b2).
+-      use: { FF: 2.67, SI: 1.56, FC: 1.31, SL: 1.25, ST: 1.17, CU: 1.12, CH: 1.18, FS: 1.38 },
++      use: { FF: 3.129, SI: 1.92, FC: 1.551, SL: 1.062, ST: 1.056, CU: 0.996, CH: 1.023, FS: 1.394 }, // refitted with the mix (R2.4 step 4)
+       // Better pitches get thrown more: weight x e^(moveUse x u), u = Mastery steps of inches on the quality line (B3.ratings.usePull;
+       // R2.1c, was gradeUse on the grade's steps, the same number at Spin 50). Session 34 (step 2.1e
+       // item 5, owner's choice: the double payoff checked against MLB): [below an average grade, above it], was 0.3 both ways. MLB's
+@@ -1309,16 +1309,35 @@
+       // 0.038 and 51.0%, now 0.018 and 47.6%. A pitch below average stays pulled down (MLB's pitchers keep poor pitches out of their
+       // arsenals or rarely throw them; at 0.12 both ways the league's change-up whiff low tail fell 3.4 points below MLB's).
+       // A reliever's factor on `use` (R2.4 step 3, Claude's default): relievers throw more sliders and sweepers than starters who own them.
+-      relief: { FF: 0.754, SI: 1.01, FC: 1.18, SL: 1.15, ST: 1.38, CU: 0.938, CH: 0.751, FS: 1 },
++      relief: { FF: 0.675, SI: 0.929, FC: 1.05, SL: 1.277, ST: 1.561, CU: 1.045, CH: 0.812, FS: 1 },
+       moveUse: [0.3, 0],
+       // A pitcher's own liking for a pitch, so arsenals have MLB's order of use (R2.4 step 3, Claude's default): weight x e^(liking[0] x z),
+       // z a hidden normal from the id (B3.ratings.residOf's u), at most liking[1]: a pitch can be shunned further than favored, so the first
+       // two stay close, as MLB's relievers'. Fitted on seasons 104-109 (tools/lib/audit/r24-03).
+       liking: [0.6, 1],
+-      behind: 1.8,         // fastballs (FF, SI, FC) x this when 2 balls ahead of the strikes (2-0, 3-0, 3-1)
+-      putAway: 1.8,        // the put-away pitch x this with two strikes (Session 12, was 2.5: MLB 2024 throws 40.9% off-speed
+-                           // pitches before two strikes and 50.7% with two). Session 34 (step 2.1e item 5): was 1.6; average teams'
+-                           // two-strike off-speed share 48.2 -> 49.6% [50.7], before two strikes 40.0 -> 39.5 [40.9]
++      // The choice by the batter's side and the count (R2.4 step 4, Claude's default): each type's weight x mix[type][side: 0 the same as the
++      // pitcher's, 1 the other][balls x 3 + strikes]. Fitted until the realized use in each cell over the pitcher's own season use is MLB's
++      // (tools/lib/audit/r24-04; the table: state.md 454). It replaces `behind` (fastballs x 1.8 two balls behind).
++      mix: {
++        FF: [[0.896, 0.69, 0.901, 0.819, 0.684, 0.833, 1.119, 0.819, 0.813, 4.642, 1.425, 1.041], [1.091, 1.022, 1.176, 1.009, 0.963, 1.041, 1.199, 1.001, 1.002, 4.763, 1.53, 1.179]],
++        SI: [[1.739, 1.282, 0.402, 1.835, 1.378, 0.578, 2.176, 1.652, 0.891, 3.604, 2.402, 1.512], [0.67, 0.428, 0.301, 0.704, 0.454, 0.355, 1.073, 0.67, 0.441, 2.153, 1.203, 0.69]],
++        FC: [[1.143, 0.819, 0.452, 1.257, 0.812, 0.443, 1.625, 1.15, 0.521, 1.244, 1.592, 0.842], [1.148, 1.151, 0.459, 1.383, 1.187, 0.546, 1.636, 1.394, 0.718, 1.448, 1.634, 1.104]],
++        SL: [[1.292, 1.443, 1.701, 1.288, 1.319, 1.47, 0.991, 1.162, 1.209, 0.34, 0.783, 1.021], [0.626, 0.622, 0.86, 0.616, 0.672, 0.884, 0.647, 0.741, 0.847, 0.289, 0.593, 0.753]],
++        ST: [[1.244, 1.818, 2.633, 1.066, 1.535, 2.075, 0.61, 0.974, 1.494, 0.196, 0.515, 0.842], [0.618, 0.489, 0.587, 0.474, 0.528, 0.646, 0.349, 0.479, 0.664, 0.08, 0.303, 0.533]],
++        CU: [[0.693, 0.77, 1.322, 0.48, 0.742, 1.187, 0.288, 0.481, 0.938, 0.049, 0.207, 0.486], [1.452, 1.219, 1.854, 0.915, 1.175, 1.737, 0.482, 0.813, 1.43, 0.088, 0.34, 0.812]],
++        CH: [[0.214, 0.437, 0.588, 0.33, 0.518, 0.679, 0.294, 0.468, 0.726, 0.113, 0.258, 0.449], [0.973, 2.373, 1.961, 1.653, 2.291, 1.867, 1.053, 1.531, 1.64, 0.302, 0.745, 1.009]],
++        FS: [[0.269, 0.657, 1.229, 0.37, 0.733, 1.292, 0.272, 0.494, 1.01, 0.136, 0.248, 0.44], [0.697, 2.019, 2.649, 0.925, 1.796, 2.44, 0.527, 0.94, 1.74, 0.17, 0.419, 0.786]]
++      },
++      putAway: [1, 1.8],   // the pitcher's best pitch (pit.putAway) x this before two strikes and with two, on top of the mix
++      runners: 0.828,      // fastballs (FF, SI, FC) x this with a runner on second or third (spec.md 52)
++      times: [1, 0.745, 0.699], // a game's first pitcher: fastballs x this the 1st, the 2nd, the 3rd or later time a batter comes up
++      // The league's own moments, for a pitcher's usual mix (B3.ratings.usualMix: the Overall and the pitch card): the share of pitches by
++      // side and count, the share with a runner on second or third, and a starter's shares by time through the order.
++      moments: {
++        counts: [[0.129, 0.0652, 0.036, 0.0489, 0.0497, 0.049, 0.0171, 0.026, 0.0414, 0.0057, 0.0112, 0.0257],
++          [0.1276, 0.0633, 0.0338, 0.049, 0.0489, 0.0468, 0.0174, 0.0259, 0.0401, 0.0058, 0.0114, 0.0252]],
++        runners: 0.253, times: [0.399, 0.384, 0.217]
++      },
+       // Chance the target is in the zone, by balls (rows) and strikes (columns), for a Balanced pitcher.
+       // Session 16: fitted so average pitchers' zone % by count is MLB's (2024-2025 Statcast, every pitch: 0-0 54.4, 0-1 45.5,
+       // 0-2 32.4, 1-0 55.7, 1-1 50.5, 1-2 38.2, 2-0 59.5, 2-1 56.8, 2-2 47.1, 3-0 63.2, 3-1 62.2, 3-2 58.9; the engine had the

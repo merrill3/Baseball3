@@ -1,0 +1,163 @@
+{
+ "schema": "b3-rule/1",
+ "step": "r24-04",
+ "title": "Pitch choice by the batter's side, the count and the moment, as MLB's",
+ "note": "fork.md is the plan it was written from. $HEAD is a kept copy of today's engine, commit 98ab2e0. The script guards aren't in chance.",
+ "levers": {
+  "CPU.pitch.mix": {
+   "new": true,
+   "for": "the choice by side and count"
+  },
+  "CPU.pitch.putAway": "the best pitch with two strikes",
+  "CPU.pitch.runners": {
+   "new": true,
+   "for": "fastballs with a runner on second or third"
+  },
+  "CPU.pitch.times": {
+   "new": true,
+   "for": "starters' fastballs by time through the order"
+  },
+  "TYPE.ST.reach": "sweepers' whiffs",
+  "CPU.pitch.use.FF": "use of FF",
+  "CPU.pitch.relief.FF": "a reliever's factor on use of FF",
+  "CPU.pitch.use.SI": "use of SI",
+  "CPU.pitch.relief.SI": "a reliever's factor on use of SI",
+  "CPU.pitch.use.FC": "use of FC",
+  "CPU.pitch.relief.FC": "a reliever's factor on use of FC",
+  "CPU.pitch.use.SL": "use of SL",
+  "CPU.pitch.relief.SL": "a reliever's factor on use of SL",
+  "CPU.pitch.use.ST": "use of ST",
+  "CPU.pitch.relief.ST": "a reliever's factor on use of ST",
+  "CPU.pitch.use.CU": "use of CU",
+  "CPU.pitch.relief.CU": "a reliever's factor on use of CU",
+  "CPU.pitch.use.CH": "use of CH",
+  "CPU.pitch.relief.CH": "a reliever's factor on use of CH",
+  "CPU.pitch.use.FS": "use of FS",
+  "CPU.pitch.relief.FS": "a reliever's factor on use of FS"
+ },
+ "seeds": {
+  "fit": "110-121",
+  "judge": "185-208",
+  "reserved": "79-90, 97-99"
+ },
+ "seasons": {
+  "dir": "tools/lib/audit/r24-04/out/seasons",
+  "fit": {
+   "head": "head",
+   "build": "build"
+  },
+  "judge": {
+   "head": "jhead",
+   "build": "jbuild"
+  }
+ },
+ "reader": "python3 tools/lib/audit/r24-04/reader.py",
+ "sums": [
+  {
+   "of": [
+    "types/FF|SP/usage",
+    "types/SI|SP/usage",
+    "types/FC|SP/usage",
+    "types/SL|SP/usage",
+    "types/ST|SP/usage",
+    "types/CU|SP/usage",
+    "types/CH|SP/usage",
+    "types/FS|SP/usage"
+   ],
+   "is": 100
+  },
+  {
+   "of": [
+    "types/FF|RP/usage",
+    "types/SI|RP/usage",
+    "types/FC|RP/usage",
+    "types/SL|RP/usage",
+    "types/ST|RP/usage",
+    "types/CU|RP/usage",
+    "types/CH|RP/usage",
+    "types/FS|RP/usage"
+   ],
+   "is": 100
+  }
+ ],
+ "lines": [
+  {"id":"1 table","kind":"gate","what":"share of pitches off MLB's use by type, side and count, %, on the pooled pitches, each side counted as often as MLB's right- and left-handers face it","read":"reader","seasons":"judge","band":[0,3],"lever":"CPU.pitch.mix","mlb":{"value":0,"seasons":"2021-2026","interval":[0,0.7]},"off":6},
+  {"id":"2 CH same","kind":"gate","what":"changeups to a batter of the pitcher's own side, % of pitches","read":"types/CH|same/usage","seasons":"judge","band":[2.86,5.86],"lever":"CPU.pitch.mix","mlb":{"value":4.36,"seasons":[2024,2025,2026],"interval":[4.25,4.42]},"off":3},
+  {"id":"2 CH opp","kind":"gate","what":"changeups to a batter of the other side, % of pitches","read":"types/CH|opp/usage","seasons":"judge","band":[13.89,16.89],"lever":"CPU.pitch.mix","mlb":{"value":15.39,"seasons":[2024,2025,2026],"interval":[15.11,15.91]},"off":3},
+  {"id":"2 SI same","kind":"gate","what":"sinkers to a batter of the pitcher's own side, % of pitches","read":"types/SI|same/usage","seasons":"judge","band":[20.24,23.24],"lever":"CPU.pitch.mix","mlb":{"value":21.74,"seasons":[2024,2025,2026],"interval":[20.63,23.29]},"off":3},
+  {"id":"2 SI opp","kind":"gate","what":"sinkers to a batter of the other side, % of pitches","read":"types/SI|opp/usage","seasons":"judge","band":[10.02,13.02],"lever":"CPU.pitch.mix","mlb":{"value":11.52,"seasons":[2024,2025,2026],"interval":[10.81,11.98]},"off":3},
+  {"id":"2 ST same","kind":"gate","what":"sweepers to a batter of the pitcher's own side, % of pitches","read":"types/ST|same/usage","seasons":"judge","band":[9.75,12.75],"lever":"CPU.pitch.mix","mlb":{"value":11.25,"seasons":[2024,2025,2026],"interval":[10.58,12.09]},"off":3},
+  {"id":"2 ST opp","kind":"gate","what":"sweepers to a batter of the other side, % of pitches","read":"types/ST|opp/usage","seasons":"judge","band":[3.67,6.67],"lever":"CPU.pitch.mix","mlb":{"value":5.17,"seasons":[2024,2025,2026],"interval":[4.79,5.72]},"off":3},
+  {"id":"3 best, two","kind":"gate","what":"a pitcher's best pitch by last season's whiffs (the head's season of the same league) with two strikes, its use over what type, side and count say","read":"choice/put/last/two","seasons":"judge","band":[1.07,1.19],"lever":"CPU.pitch.putAway","mlb":{"value":1.13,"seasons":[2024,2025,2026],"interval":[1.11,1.16]},"off":0.12,"digits":3},
+  {"id":"3 best, before","kind":"gate","what":"the same before two strikes","read":"choice/put/last/before","seasons":"judge","band":[0.88,1],"lever":"CPU.pitch.putAway","mlb":{"value":0.94,"seasons":[2024,2025,2026],"interval":[0.93,0.96]},"off":0.12,"digits":3},
+  {"id":"4 runners","kind":"gate","what":"fastballs with a runner on second or third less bases empty, same side and count, points","read":"choice/risp","seasons":"judge","band":[-5.4,-3.4],"lever":"CPU.pitch.runners","mlb":{"value":-4.4,"seasons":[2024,2025,2026],"interval":[-4.85,-3.89]},"off":2},
+  {"id":"5 second time","kind":"gate","what":"starters' fastballs the 2nd time through less the 1st, same side and count, points","read":"choice/tto2","seasons":"judge","band":[-7.7,-4.7],"lever":"CPU.pitch.times","mlb":{"value":-6.2,"seasons":[2024,2025,2026]},"off":3},
+  {"id":"5 third time","kind":"gate","what":"the 3rd or later time","read":"choice/tto3","seasons":"judge","band":[-8.9,-5.9],"lever":"CPU.pitch.times","mlb":{"value":-7.4,"seasons":"2021-2026"},"off":3},
+  {"id":"g runs","kind":"guard","read":"line/league.runs","seasons":"judge","band":[4.285,4.615]},
+  {"id":"g HR","kind":"guard","read":"line/league.hr","seasons":"judge","band":[1.0399,1.2401],"digits":3},
+  {"id":"g K%","kind":"guard","read":"line/league.k_pct","seasons":"judge","band":[21.785,23.215]},
+  {"id":"g BB%","kind":"guard","read":"line/league.bb_pct","seasons":"judge","band":{"mlb":8.49,"no_farther":0.3701}},
+  {"id":"g whiff","kind":"guard","read":"line/whiff","seasons":"judge","band":{"head":0.9848}},
+  {"id":"g BABIP","kind":"guard","read":"line/babip","seasons":"judge","band":{"head":0.00572},"digits":4},
+  {"id":"g whiff FF","kind":"guard","read":"types/FF/whiff","seasons":"judge","band":{"head":0.9099}},
+  {"id":"g whiff SI","kind":"guard","read":"types/SI/whiff","seasons":"judge","band":{"head":0.7199}},
+  {"id":"g whiff FC","kind":"guard","read":"types/FC/whiff","seasons":"judge","band":{"head":0.9464}},
+  {"id":"g whiff SL","kind":"guard","read":"types/SL/whiff","seasons":"judge","band":[32.05,34.12]},
+  {"id":"g whiff ST","kind":"guard","read":"types/ST/whiff","seasons":"judge","band":[30.46,32.86],"lever":"TYPE.ST.reach"},
+  {"id":"g whiff CU","kind":"guard","read":"types/CU/whiff","seasons":"judge","band":{"head":1.219}},
+  {"id":"g whiff CH","kind":"guard","read":"types/CH/whiff","seasons":"judge","band":{"head":1.07}},
+  {"id":"g whiff FS","kind":"guard","read":"types/FS/whiff","seasons":"judge","band":{"head":1.556}},
+  {"id":"g SP whiff FF","kind":"guard","read":"types/FF|SP/whiff","seasons":"judge","band":{"mlb":20.93,"no_farther":0.9428}},
+  {"id":"g SP whiff SI","kind":"guard","read":"types/SI|SP/whiff","seasons":"judge","band":{"mlb":12.7,"no_farther":0.7441}},
+  {"id":"g SP whiff FC","kind":"guard","read":"types/FC|SP/whiff","seasons":"judge","band":{"mlb":22.02,"no_farther":1.245}},
+  {"id":"g SP whiff SL","kind":"guard","read":"types/SL|SP/whiff","seasons":"judge","band":{"mlb":32.1,"no_farther":1.496}},
+  {"id":"g SP whiff ST","kind":"guard","read":"types/ST|SP/whiff","seasons":"judge","band":{"mlb":31.02,"no_farther":2.14}},
+  {"id":"g SP whiff CU","kind":"guard","read":"types/CU|SP/whiff","seasons":"judge","band":{"mlb":31.58,"no_farther":1.246}},
+  {"id":"g SP whiff CH","kind":"guard","read":"types/CH|SP/whiff","seasons":"judge","band":{"mlb":30.63,"no_farther":1.142}},
+  {"id":"g SP whiff FS","kind":"guard","read":"types/FS|SP/whiff","seasons":"judge","band":{"mlb":33.02,"no_farther":2.175}},
+  {"id":"g RP whiff FF","kind":"guard","read":"types/FF|RP/whiff","seasons":"judge","band":{"mlb":23.18,"no_farther":1.138}},
+  {"id":"g RP whiff SI","kind":"guard","read":"types/SI|RP/whiff","seasons":"judge","band":{"mlb":14.83,"no_farther":0.8533}},
+  {"id":"g RP whiff FC","kind":"guard","read":"types/FC|RP/whiff","seasons":"judge","band":{"mlb":24.24,"no_farther":1.322}},
+  {"id":"g RP whiff SL","kind":"guard","read":"types/SL|RP/whiff","seasons":"judge","band":{"mlb":34.93,"no_farther":1.433}},
+  {"id":"g RP whiff ST","kind":"guard","read":"types/ST|RP/whiff","seasons":"judge","band":{"mlb":31.92,"no_farther":1.689}},
+  {"id":"g RP whiff CU","kind":"guard","read":"types/CU|RP/whiff","seasons":"judge","band":{"mlb":31.98,"no_farther":1.753}},
+  {"id":"g RP whiff CH","kind":"guard","read":"types/CH|RP/whiff","seasons":"judge","band":{"mlb":31.99,"no_farther":1.687}},
+  {"id":"g RP whiff FS","kind":"guard","read":"types/FS|RP/whiff","seasons":"judge","band":{"mlb":36.76,"no_farther":2.417}},
+  {"id":"g use SP FF","kind":"guard","read":"types/FF|SP/usage","seasons":"judge","band":{"mlb":32.07,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.use.FF"},
+  {"id":"g use SP SI","kind":"guard","read":"types/SI|SP/usage","seasons":"judge","band":{"mlb":14.94,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.use.SI"},
+  {"id":"g use SP FC","kind":"guard","read":"types/FC|SP/usage","seasons":"judge","band":{"mlb":8.04,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.use.FC"},
+  {"id":"g use SP SL","kind":"guard","read":"types/SL|SP/usage","seasons":"judge","band":{"mlb":12.19,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.use.SL"},
+  {"id":"g use SP ST","kind":"guard","read":"types/ST|SP/usage","seasons":"judge","band":{"mlb":6.77,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.use.ST"},
+  {"id":"g use SP CU","kind":"guard","read":"types/CU|SP/usage","seasons":"judge","band":{"mlb":10.47,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.use.CU"},
+  {"id":"g use SP CH","kind":"guard","read":"types/CH|SP/usage","seasons":"judge","band":{"mlb":12.01,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.use.CH"},
+  {"id":"g use SP FS","kind":"guard","read":"types/FS|SP/usage","seasons":"judge","band":{"mlb":3.37,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.use.FS"},
+  {"id":"g use RP FF","kind":"guard","read":"types/FF|RP/usage","seasons":"judge","band":{"mlb":30.67,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.relief.FF"},
+  {"id":"g use RP SI","kind":"guard","read":"types/SI|RP/usage","seasons":"judge","band":{"mlb":17.38,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.relief.SI"},
+  {"id":"g use RP FC","kind":"guard","read":"types/FC|RP/usage","seasons":"judge","band":{"mlb":7.65,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.relief.FC"},
+  {"id":"g use RP SL","kind":"guard","read":"types/SL|RP/usage","seasons":"judge","band":{"mlb":16.61,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.relief.SL"},
+  {"id":"g use RP ST","kind":"guard","read":"types/ST|RP/usage","seasons":"judge","band":{"mlb":9.26,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.relief.ST"},
+  {"id":"g use RP CU","kind":"guard","read":"types/CU|RP/usage","seasons":"judge","band":{"mlb":6.07,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.relief.CU"},
+  {"id":"g use RP CH","kind":"guard","read":"types/CH|RP/usage","seasons":"judge","band":{"mlb":8.6,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.relief.CH"},
+  {"id":"g use RP FS","kind":"guard","read":"types/FS|RP/usage","seasons":"judge","band":{"mlb":3.11,"no_farther":0.5,"or_within":1},"lever":"CPU.pitch.relief.FS"},
+  {"id":"g SP #1","kind":"guard","read":"arsenal/SP/rank/0","seasons":"judge","band":[36.4,41.4]},
+  {"id":"g SP #2","kind":"guard","read":"arsenal/SP/rank/1","seasons":"judge","band":[22.8,27.8]},
+  {"id":"g SP #3","kind":"guard","read":"arsenal/SP/rank/2","seasons":"judge","band":[14.6,19.6]},
+  {"id":"g RP #1","kind":"guard","read":"arsenal/RP/rank/0","seasons":"judge","band":[43.5,48.5]},
+  {"id":"g RP #2","kind":"guard","read":"arsenal/RP/rank/1","seasons":"judge","band":[26.9,31.9]},
+  {"id":"g RP #3","kind":"guard","read":"arsenal/RP/rank/2","seasons":"judge","band":[12.6,17.6]},
+  {"id":"g K% spread","kind":"guard","read":"arsenal/k_sd","seasons":"judge","band":{"head":0.3817}},
+  {"id":"g SP innings","kind":"guard","read":"line/league.starter_ip_per_start","seasons":"judge","band":{"head":0.1}},
+  {"id":"g RP busiest","kind":"guard","read":"arsenal/busiest","seasons":"judge","band":{"head":8.279},"digits":1},
+  {"id":"r K% SP","kind":"read","what":"starters' K %, printed only","read":"arsenal/SP/k_pct","seasons":"judge","band":[null,null]},
+  {"id":"r K% RP","kind":"read","what":"relievers' K %, printed only","read":"arsenal/RP/k_pct","seasons":"judge","band":[null,null]},
+  {"id":"g arsenals","kind":"guard","what":"step 3's gates 1 to 5 on 30 generated leagues (101-130, no games): 43 numbers in their bands","script":"node tools/lib/audit/r24-04/gates.js .","smoke":"node tools/lib/audit/r24-04/gates.js . --quiet --smoke","smoke_seconds":240},
+  {"id":"g worth","kind":"guard","what":"Mastery's and Velocity's worth, build / head: not wholly outside 0.80 to 1.20","script":"node tools/lib/audit/r24-03/staffs.js $HEAD . (leagues 104-115, 60 games, then python3 tools/lib/audit/r24-03/worth.py)","smoke":"node tools/lib/audit/r24-03/staffs.js . . 104 2 $TMP_OUT/w.json"},
+  {"id":"g ladders","kind":"guard","what":"both ladders on seed 58 against base-r24c.json, the base remade on $HEAD, --skip-time: at most 1 % of the values outside","script":"tools/lib/audit/r24-04/ladders.sh","smoke":"node tools/driftcheck.js tools/lib/audit/r24-04/base-r24c.json --bat=tools/lib/audit/r24-04/kit/bat-s58.json --pitch=tools/lib/audit/r24-04/kit/pitch-s58.json --skip-time --partial"},
+  {"id":"g time","kind":"guard","what":"a season's time, the fastest of five a side, in turn with the head, nothing else running: at most +5 %","script":"node tools/lib/audit/r24-03/cost.js $HEAD . 5","smoke":"node tools/lib/audit/r24-03/cost.js . . 0"},
+  {"id":"g save","kind":"guard","what":"an old save opens, its pitchers unchanged, and plays on; the save's size is printed, not gated (map 2b)","script":"node tools/lib/audit/r24-04/oldsave.js $HEAD .","smoke":"node tools/lib/audit/r24-04/oldsave.js . . quick"},
+  {"id":"g tests","kind":"guard","what":"all pass","script":"node tools/test.js --jobs=4","smoke":"node tools/test.js pitch"},
+  {"id":"g gametest","kind":"guard","what":"all checks pass","script":"node tools/gametest.js 1000 7","smoke":"node tools/gametest.js 20 7"},
+  {"id":"g seasontest","kind":"guard","what":"seeds 1 to 3 pass (without the 90 s cap when several run at once)","script":"node tools/seasontest.js","smoke":"node tools/seasontest.js --seed=1","smoke_seconds":300},
+  {"id":"g boot-check","kind":"guard","what":"the page loads with no error","script":"node tools/e2e/boot-check.js"}
+ ]
+}

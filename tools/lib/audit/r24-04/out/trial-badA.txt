@@ -1,0 +1,74 @@
+A TRIAL on badA against head, seasons 110-115: not a verdict
+
+1 table | 10.73 | head 26.21 | [0.00, 3.00] | MISS
+2 CH same | 7.08 | head 10.23 | [2.86, 5.86] | MISS
+2 CH opp | 11.02 | head 11.03 | [13.89, 16.89] | MISS
+2 SI same | 19.42 | head 15.86 | [20.24, 23.24] | MISS
+2 SI opp | 15.47 | head 16.09 | [10.02, 13.02] | MISS
+2 ST same | 9.99 | head 7.94 | [9.75, 12.75] | pass
+2 ST opp | 6.76 | head 7.55 | [3.67, 6.67] | MISS
+3 best, two | 1.141 | head 1.151 | [1.070, 1.190] | pass
+3 best, before | 0.951 | head 0.940 | [0.880, 1.000] | pass
+4 runners | -4.29 | head -0.13 | [-5.40, -3.40] | pass
+5 second time | -6.21 | head -0.09 | [-7.70, -4.70] | pass
+5 third time | -7.43 | head -0.02 | [-8.90, -5.90] | pass
+g runs | 4.35 | head 4.48 | [4.29, 4.62] | pass
+g HR | 1.123 | head 1.133 | [1.040, 1.240] | pass
+g K% | 22.98 | head 22.44 | [21.79, 23.21] | pass
+g BB% | 8.29 | head 8.78 | [8.41, 9.16] | MISS
+g whiff | 25.07 | head 25.08 | [24.10, 26.07] | pass
+g BABIP | 0.2945 | head 0.2952 | [0.2895, 0.3009] | pass
+g whiff FF | 21.91 | head 22.07 | [21.16, 22.98] | pass
+g whiff SI | 13.24 | head 13.28 | [12.56, 14.00] | pass
+g whiff FC | 23.31 | head 23.10 | [22.16, 24.05] | pass
+g whiff SL | 33.57 | head 33.18 | [32.05, 34.12] | pass
+g whiff ST | 31.32 | head 32.20 | [30.46, 32.86] | pass
+g whiff CU | 32.99 | head 32.47 | [31.25, 33.69] | pass
+g whiff CH | 31.92 | head 31.44 | [30.37, 32.51] | pass
+g whiff FS | 35.88 | head 35.77 | [34.22, 37.33] | pass
+g SP whiff FF | 21.30 | head 21.45 | [19.47, 22.39] | pass
+g SP whiff SI | 12.83 | head 12.88 | [11.78, 13.62] | pass
+g SP whiff FC | 22.86 | head 22.48 | [20.31, 23.73] | pass
+g SP whiff SL | 32.49 | head 32.33 | [30.37, 33.83] | pass
+g SP whiff ST | 30.52 | head 31.53 | [28.37, 33.67] | pass
+g SP whiff CU | 32.45 | head 31.97 | [29.94, 33.22] | pass
+g SP whiff CH | 31.15 | head 30.84 | [29.28, 31.98] | pass
+g SP whiff FS | 34.91 | head 34.93 | [28.93, 37.11] | pass
+g RP whiff FF | 22.79 | head 22.96 | [21.82, 24.54] | pass
+g RP whiff SI | 13.79 | head 13.77 | [12.92, 16.74] | pass
+g RP whiff FC | 23.97 | head 24.04 | [22.72, 25.76] | pass
+g RP whiff SL | 34.76 | head 34.09 | [32.66, 37.20] | pass
+g RP whiff ST | 32.14 | head 32.83 | [29.32, 34.52] | pass
+g RP whiff CU | 34.51 | head 33.72 | [28.49, 35.47] | pass
+g RP whiff CH | 33.63 | head 32.73 | [29.56, 34.42] | pass
+g RP whiff FS | 37.42 | head 36.99 | [34.11, 39.41] | pass
+g use SP FF | 31.08 | head 31.71 | [31.07, 33.07] | pass
+g use SP SI | 16.68 | head 15.08 | [13.94, 15.94] | MISS
+g use SP FC | 8.08 | head 8.12 | [7.04, 9.04] | pass
+g use SP SL | 12.84 | head 12.32 | [11.19, 13.19] | pass
+g use SP ST | 7.19 | head 6.47 | [5.77, 7.77] | pass
+g use SP CU | 10.62 | head 10.95 | [9.47, 11.47] | pass
+g use SP CH | 10.40 | head 12.23 | [11.01, 13.01] | MISS
+g use SP FS | 3.11 | head 3.12 | [2.37, 4.37] | pass
+g use RP FF | 31.14 | head 31.89 | [28.95, 32.39] | pass
+g use RP SI | 18.68 | head 17.23 | [16.38, 18.38] | MISS
+g use RP FC | 7.57 | head 7.59 | [6.65, 8.65] | pass
+g use RP SL | 17.19 | head 16.47 | [15.61, 17.61] | pass
+g use RP ST | 10.20 | head 9.56 | [8.26, 10.26] | pass
+g use RP CU | 5.60 | head 6.08 | [5.07, 7.07] | pass
+g use RP CH | 6.95 | head 8.33 | [7.60, 9.60] | MISS
+g use RP FS | 2.67 | head 2.85 | [2.11, 4.11] | pass
+g SP #1 | 39.26 | head 39.58 | [36.40, 41.40] | pass
+g SP #2 | 24.59 | head 24.49 | [22.80, 27.80] | pass
+g SP #3 | 17.24 | head 17.22 | [14.60, 19.60] | pass
+g RP #1 | 45.41 | head 45.81 | [43.50, 48.50] | pass
+g RP #2 | 28.20 | head 27.77 | [26.90, 31.90] | pass
+g RP #3 | 16.25 | head 16.19 | [12.60, 17.60] | pass
+g K% spread | 5.51 | head 5.45 | [5.07, 5.83] | pass
+g SP innings | 5.35 | head 5.27 | [5.17, 5.37] | pass
+g RP busiest | 92.2 | head 89.2 | [80.9, 97.5] | pass
+r K% SP | 22.47 | head 22.02 | [, ] | pass (read only)
+r K% RP | 23.80 | head 23.09 | [, ] | pass (read only)
+
+6 seasons 110-115, 69 lines. MISSED: 1 table; 2 CH same; 2 CH opp; 2 SI same; 2 SI opp; 2 ST opp; g BB%; g use SP SI; g use SP CH; g use RP SI; g use RP CH
+Still to run, not read from seasons: g arsenals (`node tools/lib/audit/r24-04/gates.js .`); g worth (`node tools/lib/audit/r24-03/staffs.js $HEAD . (leagues 104-115, 60 games, then python3 tools/lib/audit/r24-03/worth.py)`); g ladders (`tools/lib/audit/r24-04/ladders.sh`); g time (`node tools/lib/audit/r24-03/cost.js $HEAD . 5`); g save (`node tools/lib/audit/r24-04/oldsave.js $HEAD .`); g tests (`node tools/test.js --jobs=4`); g gametest (`node tools/gametest.js 1000 7`); g seasontest (`node tools/seasontest.js`); g boot-check (`node tools/e2e/boot-check.js`)

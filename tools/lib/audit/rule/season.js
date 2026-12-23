@@ -1,7 +1,8 @@
 // One season of a copy of the repo, as the judge and the by-pitch card read it (R2.4 step 1b; r24b2/season.js made general): the
-// league line, every pitch type's rates by batter's side and role (the card's rows, map rule 9b), each type's median movement, and the arsenals (arsenal.js).
+// league line, every pitch type's rates by batter's side and role (the card's rows, map rule 9b), each type's median movement, the arsenals (arsenal.js) and the choice by side, count and moment (choice.js).
 //   node tools/lib/audit/rule/season.js prepare COPY [FROM]      a salted copy (js, tools, index.html) of this repo, or of FROM, to play from
 //   node tools/lib/audit/rule/season.js SEED OUT.json --root=COPY [--levers='{"TYPE.ST.reach":1.085,"CPU.pitch.use.SL":1.1}'] [--rule=RULE.json] [--unsalted]
+//        [--dump=DIR] every pitch's place and pitcher, and whiffs by pitch (ARM-SEED.best.json), for a fit; [--last=X.best.json] another season's whiffs pick the best pitch
 // Salted: every pitcher's own movement draws hang on the seed ("SEED-" before the id), as every fit and judge since R2.4a. OUT is
 // named ARM-SEED.json. A lever is a path in B3.tune. A seed that isn't spent (seeds.json) is played only for a rule that lists it;
 // a judge seed only once the rule is committed, and the season then carries the rule's stamp, which the judge checks.
@@ -24,7 +25,7 @@ if (process.env.B3_RULE_TWEAK) { // loaded into the engine's sandbox by tools/li
       o[last] = lev[k];
     }
     if (B3.tune.moveClear) B3.tune.moveClear();
-    const G = globalThis.__b3rule = { B3, w: require('../../leagueline.js').watch(B3) }, cr = B3.season.create;
+    const G = globalThis.__b3rule = { B3, w: require('../../leagueline.js').watch(B3), choice: require(process.env.B3_RULE_CHOICE).watch(B3) }, cr = B3.season.create;
     B3.season.create = function (Lg) { const S = cr.apply(this, arguments); G.L = Lg; G.S = S; return S; };
   };
 } else if (pos[0] === 'prepare') prepare(path.resolve(pos[1]), path.resolve(pos[2] || HERE)); else play();
@@ -64,7 +65,7 @@ function play() {
   if (salted && !fs.readFileSync(path.join(root, 'js/core/ratings.js'), 'utf8').includes('B3.SALT')) stop(root + ' is not a salted copy: season.js prepare COPY, then --root=COPY (or --unsalted)');
   const stamp = stampFor(+seed);
   if (salted) process.env.SALT = seed + '-';
-  process.env.LEVERS = opt.levers || '{}'; process.env.B3_TWEAK = __filename; process.env.B3_RULE_TWEAK = salted ? 'salted' : 'unsalted';
+  process.env.LEVERS = opt.levers || '{}'; process.env.B3_TWEAK = __filename; process.env.B3_RULE_TWEAK = salted ? 'salted' : 'unsalted'; process.env.B3_RULE_CHOICE = path.join(__dirname, 'choice.js');
   delete require.cache[__filename];
   const P = require(path.join(root, 'tools/pitchladder.js')), LL = require(path.join(root, 'tools/lib/leagueline.js'));
   const RV = JSON.parse(fs.readFileSync(path.join(root, 'tools/lib/audit/r21f-targets.json'), 'utf8')).rv['2025'], WT = JSON.parse(fs.readFileSync(path.join(__dirname, 'mlb-card.json'), 'utf8')).woba;
@@ -74,8 +75,10 @@ function play() {
   line.babip = (b.H - b.HR) / (b.AB - b.K - b.HR + (b.SF || 0)); line.whiff = types.all.whiff;
   const starter = {}; for (const r of rows) if (r.start) starter[r.g + '|' + r.pid] = 1;
   const arsenal = require('./arsenal').read(rows, starter, B3, S);
+  const last = opt.last ? JSON.parse(fs.readFileSync(opt.last, 'utf8')) : null, ch = require('./choice').read(rows, globalThis.__b3rule.choice, WT, last), choice = ch.out;
+  if (opt.dump) { const d = ch.dump(); fs.mkdirSync(opt.dump, { recursive: true }); const f = path.join(opt.dump, path.basename(out, '.json')); fs.writeFileSync(f + '.bin', d.bytes); fs.writeFileSync(f + '.units.json', JSON.stringify(d.units)); fs.writeFileSync(f + '.best.json', JSON.stringify(ch.best)); }
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
-  fs.writeFileSync(out, JSON.stringify({ seed, align: bad.align, engine: engineOf(root), salted, levers: opt.levers || null, rule: stamp, line, types, move, arsenal }));
+  fs.writeFileSync(out, JSON.stringify({ seed, align: bad.align, engine: engineOf(root), salted, levers: opt.levers || null, rule: stamp, line, types, move, arsenal, choice }));
   console.log(out, 'align', bad.align, 'runs', line['league.runs'].toFixed(3));
 }
 

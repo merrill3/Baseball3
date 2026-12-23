@@ -1,0 +1,2 @@
+desktop 1280x800: title "Diamond Dash", 0 console errors
+phone 390x844: title "Diamond Dash", 0 console errors
