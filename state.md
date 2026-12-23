@@ -8133,3 +8133,8 @@ Mean place and spread in inches and zone height, and heart / shadow / chase / wa
 - **Today** (read in `pitch.js` 175-191 and `tune.js` 463-468): a break is a fitted sum of speed, arm angle and extension, then Spin's nudge, Mastery's inches and a hidden draw. The rpm shown moves no ball; rpm and break are drawn side by side.
 - **MLB** (412): spin explains most of the movement along its own push (R2 0.93 on 2026 with one factor a type); what is left there still repeats (r 0.72 to 0.81, SD 0.95 to 1.84 in); the seam part repeats too.
 - **Claude's default:** compare it with the saved build in scratch before step 7 is sent. Not a new step; no `js/` change now.
+
+### 457b. A check of the plan, asked by the owner (Dec 23, 2026)
+- **Found and fixed:** 1b's brief named three things that don't exist (movement try 2's stored seasons, a `drift/README`, and where to get MLB's raw pitches); corrected by a message to that session while it was still reading. The ready-to-send gate now checks that every named input exists, for every step, tools included. The merge 6fd4f53 was pushed with conflict markers in `outcomes.md` for two minutes (fixed in the next commit).
+- **Missing from the map, now on it:** step 4b as its own row; step 7's question with the spin-first trial; the owner's direction that heavy reliever use must cost something (it was only in the backlog).
+- **Checked and fine:** the last six merges lost no content (the lines missing are ones reworded on purpose); `js/` is untouched by both running steps; `main` is untouched since Dec 14.

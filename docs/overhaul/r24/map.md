@@ -14,10 +14,11 @@
 | 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | MLB's half done (454); the engine's half sent (`02b-mix-engine.md`) |
 | 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | 0 of 2 |
 | 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | 0 of 2 |
+| 4b | Aim | Do pitches end up where MLB's do, by type, side and count? | ship, only if 2b's fork says it is off | 351, 361 | waits on 2b |
 | | **C. How a pitch plays** | | | | |
 | 5 | Hanging pitches, measured | How much of "flat means over the middle" is only the ball dropping less? What does each type's row read once pitches are chosen right? | measure | R2.4h, 3.10 | to write |
 | 6 | Hanging pitches | Does a flat pitch end up where MLB's does, and cost what MLB's does, for all eight types? | ship | R2.4h | 0 of 2 |
-| 7 | Movement, the last try | Does the saved build pass now? | reach, then ship | R2.4a, 3.9 | 2 of 3 used |
+| 7 | Movement, the last try | Which lands on MLB's movement, the saved build or spin first with seams on top (457a)? The better one is built | reach, then ship | R2.4a, 3.9 | 2 of 3 used |
 | 7b | Spin efficiency, a shown rating | Is each pitch's efficiency saved, shown (with the spin split bar) and worth what MLB's is? | ship | roadmap row R2.4a | 0 of 2 |
 | 7c | Whole-league check | After A to C, does the league still read like MLB's on fresh seeds? Nothing is built | measure | new | |
 | | **D. Adjusting** | | | | |
@@ -52,7 +53,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 1. **A trial was played:** a scratch build on six old seasons, with every gate and guard read. All of them pass together at one point.
 2. **The rule was tested both ways** on those seasons: a good build passes at least 85 % of the time, and today's engine fails it (or the gap it is meant to close is shown to be caught). A rule that fails good builds or passes bad ones is rewritten first.
 3. **Every gated number has a lever,** or a measured reason why it stays put. The per-type tables searched are listed.
-4. **Every guard names its script,** and the script has been run on today's engine.
+4. **Every guard names its script,** and the script has been run on today's engine. **Every file, stored season, patch and data set the brief names is checked to exist on the branch it starts from** (added Dec 23: 1b's brief named three that didn't).
 5. **Targets come from all the seasons that hold still,** with their intervals.
 6. **A second reader has replayed 1 and 2,** not only read the text.
 
@@ -102,6 +103,8 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | The Overall, `PIT.soft`, liners and doubles | 407, 409 | R2.5 |
 | Rows fitted on 2025 alone | 447 | R2.5m |
 | One shared judge script (T1) | routine | 1b |
+| **Heavy reliever use must cost something** (owner's direction, Dec 19; not built) | `plan.md` backlog, 343 | after R, with the bullpen; R's hand-off names it |
+| The judge's seasons are committed by every ship step (try 2 of movement's weren't) | 457b | every ship step from 3 |
 
 ## 4. Done
 The exporter fix (393) · the contact pass, goals A and B closed (407, 409) · the seam effect measured (412) · movement, two tries (428, 434) and its cause (436, 438, 446) · a season never stops for want of a hitter (440) · the sweeper measured (441)
