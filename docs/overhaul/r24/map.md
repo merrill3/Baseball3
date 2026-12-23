@@ -123,6 +123,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | Rows fitted on 2025 alone | 447 | R2.5m |
 | One shared judge script (T1) | routine | 1b |
 | **28 of the 30 parks are the same on both sides within 6 ft** (measured, 457c); fences move home runs and doubles, so they are settled before R2.5b sets the levels | the owner, Dec 23 | 12c |
+| **The 30 park shapes are drawn and approved by the owner** (Dec 23: "Yup, redraw those two and keep the rest", "Yup, yes to both"; "Run increase are fine, part of the game. Big walls too"): `docs/design/graphics/parks/shapes.json` on `claude/graphics-architect` (c3ffe4d0), by team id. To watch in 12c: a 45 ft wall in Montreal, Pennsylvania's center-field slope (drawn, not in the data), and rough first effects of one seed: New Mexico +14 to +18 % runs (the owner's earlier target +10), the LA4 park -24 % home runs, Toronto +22 % | the graphics architect, Dec 23; not re-run here | 12c |
 | **Heavy reliever use must cost something** (owner's direction, Dec 19; not built) | `plan.md` backlog, 343 | after R, with the bullpen; R's hand-off names it |
 | The judge's seasons are committed by every ship step (try 2 of movement's weren't) | 457b | every ship step from 3 |
 
