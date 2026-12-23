@@ -62,3 +62,9 @@ Run: Mastery's and Velocity's worth; ladders on seed 58 against step 4's base; a
 - **The architect's:** the reader's table needs only small changes; walks 8.7 to 8.9; runs up about 0.05; K % down 0.1 to 0.3; the tight guard is relievers' four-seamers.
 - **Mine:** 0-1, 0-2, 1-1 and 1-2 go up by 0.04 to 0.05 and 3-0 down by about 0.05; walks fall a little, to 8.2 to 8.4; K % up 0 to 0.3; runs down 0 to 0.05; the tight guard is starters' innings (today 5.32, ceiling about 0.1 more) or K %.
 - **The owner's:** asked for by the architect; not in the brief I have.
+
+## 9. The point, frozen before any season of 110-121 on the build (one round of four used)
+- Gate 1's band came out at **0.35** (`bands.json`: on MLB's numbers a build stays under 0.30 99 % of the time at 12 seasons; at most 0.57 was allowed). Today's engine: 1.42 on 104-121.
+- **Round 1's table is the point** (`out/t1.json`, `trial.patch`): 0.07 points of mean miss on 104-109. A second round would only follow those seasons' noise.
+- **Section 0.1's match, settled:** the replayed 110-121 agree with step 4's stored seasons in every number but the reads that need each pitcher's hand (`Os`, `Es`, the side shares). Step 4 read those from dumps with pitchers signed in mid-season taken as right-handers (472); the replay knows the hand.
+- **The bad build:** every cell of today's table + 0.0154 (0.88 points at a gain of 57).
