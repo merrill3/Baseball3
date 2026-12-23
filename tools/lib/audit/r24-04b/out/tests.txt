@@ -1,0 +1,4 @@
+ok    war: war: 20 days: hitters 570 and pitchers 430 wins a 2,430 games, each league centered, fielding centered by position
+
+1 of 353 tests failed
+exit 1
