@@ -48,7 +48,7 @@ async function serial() {
 }
 
 // The slow files first, so none starts last (seconds alone don't matter, only the order; a file not here goes after them).
-const SLOW = ['season', 'manage', 'manager', 'injury', 'game', 'decisions', 'exporter', 'save'];
+const SLOW = ['manager', 'ball', 'home', 'staff', 'game', 'manage', 'injury', 'pitch']; // as timed in R2.4 step 1b
 
 async function parallel() {
   const { fork } = require('child_process');
