@@ -82,14 +82,21 @@
 **The owner said:** "Thx! Your work here is done." and, to the architect, "Oh 60 pictures a second BTW".
 
 # Card 3, the body: the log
-## Look 1 (Dec 23, 2026), shape only, plain grey: `body1.jpg` (six poses, old above new), `body1-hips.jpg` (the hips close up)
+## Look 1 (Dec 23, 2026), shape only, plain grey: `body1.jpg` (six poses, old above new), `body1-hips.jpg` (the hips close up), `body1-four.jpg` (all four players standing)
 **The owner asked for:** "The render still looks kinda inhuman, especially at the hips. Push back when needed"
 **Files:** `body.py` makes `body-data.js` out of MakeHuman's sculpted body (CC0, the same folder as the head; its close-fitting clothes layer, so no bare-skin detail); `body.js` lets the motion's joints carry it. The page still shows the old body; the new one is behind `LIVE.S.body='new'` (`'old'` is the old one in the same grey).
 **How it moves (Claude's defaults):** each point follows up to five of 28 bones, blended as turns, which keeps hips and knees thick. The pelvis tips about the line between the hips. Nine steps up the back share bend and twist. Part of a tilt of the shoulders is the shoulders' own (45%, at most 14 degrees). Where the motion's chest and pelvis do not fit one smooth back, the rest is shared along it as a sideways shift: up to 4 in for the worst player and moment.
 **Pelvis tip:** swing: the study's pelvTilt, now written into `motion-data.js` by `export.py` (the joints there did not change). Minus is forward: it goes with the trunk leaning forward in the stance, and plus with the trunk leaning back after contact. Pitch: not measured, our estimate: .6 of the trunk's lean, less .2 of a degree for each degree the higher thigh lifts past 35.
-**Sizes, in inches, ours against the survey (`log.md` above):** waist wide 12.2, 12.9; seat wide 14.5, 14.0; thigh 24.6, 25.5; above the knee 17.4, 16.7; calf 16.7, 16.0; upper arm 15.4, 14.9 bent; ankle 10.9, 9.5 (in cloth).
-**Measured:** hips, knees, ankles, shoulders, elbows and wrists sit within .03 in of the motion, all four players, both motions, every 10 ms. Placing the body: .3 ms on the cloud computer (not a phone). `body-data.js` 85 KB, 44 KB zipped, once for everybody; 2,288 points.
+**Widths** (the owner, through the architect: "arent some of the prototypes too wide, around shoulder and hips?"). Inches at each player's own size, standing with the arms down; real is the card's middle value, clothes off; ours is set to it plus .3 for the thin cloth. "Before" is the card's, taken in the stance. `node body-widths.js`:
+| Player | Hips before | Hips new | Hips real | Shoulders before | Shoulders new | Shoulders real |
+|---|---|---|---|---|---|---|
+| Plain | 16.7 | 14.1 | 13.8 | 21 | 20.7 | 20.4 |
+| Slugger | 18.6 | 15.2 | 14.9 | 24.3 | 22.2 | 21.9 |
+| Sparkplug | 15.6 | 13.6 | 13.3 | 19.4 | 20.1 | 19.8 |
+| Kicker | 16.7 | 13.8 | 13.5 | 21 | 20.1 | 19.8 |
+The thighs are kept .3 in narrower than the hips. Each player's build is a few dials in `view.js` (BUILD).
+**Measured:** hips, knees, ankles, shoulders, elbows and wrists sit within .03 in of the motion, all four players, both motions, every 10 ms. `node body-joints.js`. Shaping a whole figure in the same grey, side by side on the cloud computer (not a phone): old 4.0 ms, new .6 ms; the uniform will add to that. `body-data.js` 100 KB, 46 KB zipped, once for everybody; 2,288 points.
 **Checked by eye:** hips, seat, waist and lower back from four sides, the leg kick too; nothing tears.
-**Still wrong:** the crease under the seat is faint on a straight leg; at contact the back arm melts into the ribs (the arms there are the old motion); the front of the hip folds softly; all four players have the same build for now (the dials are in the data, not connected).
+**Still wrong:** the crease under the seat is faint on a straight leg; at contact the back arm melts into the ribs (the arms there are the old motion); the front of the hip folds softly; at contact the seat stands out a little on the slugger.
 **The owner said:** (waiting)
 **For the architect:** the owner's photos show longer strides and more lean than our motion; the skeleton's shoulders sit about 2 in lower than the body survey's; the owner has sent pitcher and hitter photos in this chat (not in the repository), useful for the pitch card.
