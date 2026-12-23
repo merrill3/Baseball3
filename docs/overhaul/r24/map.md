@@ -70,6 +70,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | Fastballs fall 6 to 7 points the 2nd and 3rd time through the order; the same pitch again is a little likelier | 454 | 4 |
 | MLB's 2026 zone is recorded lower at the top (3.21 ft against 3.43): every height or zone row fitted across it | 454 | 5, R2.5m |
 | Arsenals still grow each year (starters 4.31 in 2021, 5.14 in 2026): the target is 2024-26's mean, 4.91 and 3.83 | 454 | 3; the trend itself is backlog 23 |
+| **Movement from spin first, seams on top** (the owner's question, Dec 23): tried in a scratch copy beside the saved build before step 7 is sent; whichever lands on MLB's movement and leaves whiffs and runs in place is the one built. Same means and spreads by type, spin's inches from 412's per-type slopes, the seam draw, and the repeating leftover (0.95 to 1.84 in) kept | 457a | 7 |
 | Batters' familiarity when pitchers own more pitches; Mastery over more pitches; the Arsenal number | 443 | 3 |
 | The sweeper is about 1 mph slow (81.6 against 82.5) | 445 | 3 |
 | Relievers' roles go by the Overall, which likes a sweeper (+1.8) | 445 | 3 (watched), R2.5c |

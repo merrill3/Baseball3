@@ -8128,3 +8128,8 @@ Mean place and spread in inches and zone height, and heart / shadow / chase / wa
 - **Rulings (Claude's defaults):** arsenal sizes target 2024-26's mean (4.91 and 3.83), as every other moving number does, not 2026 alone: one season alone is what 447 warned about. The two amendments made during the run touch no fork line and are accepted. Steps 4 and 4b use tables, not an added rule.
 - **For the owner:** "a flat four-seamer leans to a cutter or sinker" holds in MLB for the sinker (odds about 2.2 times higher for 1.7 in less ride) and isn't seen for the cutter.
 - **Sent together:** 1b (`r24/01b-shared-judge.md`, Opus medium, tools only) and 2b (`r24/02b-mix-engine.md`, Sonnet, measures an engine nothing is changing). Neither touches `js/`.
+
+### 457a. The owner's question: movement rebuilt from spin, seams added on their own (Dec 23, 2026)
+- **Today** (read in `pitch.js` 175-191 and `tune.js` 463-468): a break is a fitted sum of speed, arm angle and extension, then Spin's nudge, Mastery's inches and a hidden draw. The rpm shown moves no ball; rpm and break are drawn side by side.
+- **MLB** (412): spin explains most of the movement along its own push (R2 0.93 on 2026 with one factor a type); what is left there still repeats (r 0.72 to 0.81, SD 0.95 to 1.84 in); the seam part repeats too.
+- **Claude's default:** compare it with the saved build in scratch before step 7 is sent. Not a new step; no `js/` change now.
