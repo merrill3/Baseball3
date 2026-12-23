@@ -351,3 +351,4 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 22 | S | Movement gets one measuring pass after its second miss; without a cause and a way forward it closes (door C) | measuring until a cause is found | state 435 | Claude's default |
 | Dec 22 | — | The Overall's re-pricing moves from R2.4d into R2.5c; R's final review runs at extra high effort: **owner's choice** | priced in R2.4 and again after R2.5's levels; high | phase2-r25 | owner's choice |
 | Dec 22 | C | The R2.4 review runs at high effort | medium; extra high | phase2-r25 | Claude's default |
+| Dec 23 | S | In the changeup's measuring pass, levers already under 85 % with gate 3b left out were not played with zeroed draws; arm A3 read on 44 seasons (an engine error stops the 45th) | play every lever's zeroed seasons; swap in another season | state 436; `tools/lib/audit/r24a3/fork.md` | Claude's default (nothing shipped) |
