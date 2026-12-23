@@ -40,4 +40,4 @@ Runs, HR, K %, BB %, whiffs by type and role, BABIP, use by type and role, arsen
 5. **Run every test file on the scratch build past its first failure** (a failure hid another in step 3), and list each with its cause and the form it needs.
 6. **Stop and report,** which passes together and which doesn't. If no point passes within about three hours of runs, that is the report.
 
-**Predictions (the architect):** gate 1 lands near 2 %; runs fall 0.05 to 0.10; the sweeper needs its refit; the hard guard is BB %, because MLB throws more fastballs when behind than our x 1.8 does; fewer fastballs the third time through make starters a little better there. *The owner's prediction:* asked for on Dec 23.
+**Predictions (the architect):** gate 1 lands near 2 %; runs fall 0.05 to 0.10; the sweeper needs its refit; the hard guard is BB %, because MLB throws more fastballs when behind than our x 1.8 does; fewer fastballs the third time through make starters a little better there. *The owner's prediction (Dec 23, before any result of this trial):* "Walks go down".
