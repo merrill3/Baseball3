@@ -51,3 +51,5 @@ League runs, HR, K %, BB %; whiffs by type; use by type and role; the spread of 
 The patch goes into `js/` with its tests; the rule file is frozen; the judge plays once on **seeds 161 to 172**; the usual tests; the by-pitch card; the seasons are committed.
 
 **Predictions (the architect):** gates 1 to 5 land easily, being draws; 6 needs item 5; runs move less than 0.05; the save grows by 3 to 5 %; the hard guard is relievers' whiffs by type, since a reliever's added third and fourth pitches come with a full Mastery while MLB's are the lesser ones. If so, a Mastery step down by a pitch's rank at birth is the honest lever, fitted on MLB's whiffs by rank.
+
+- **The owner's prediction (before the trial, Dec 23):** relievers' strikeouts about the same: "the extra pitches are worse but they surprise batters".

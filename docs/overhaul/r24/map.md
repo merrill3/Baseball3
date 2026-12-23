@@ -80,6 +80,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | Splitters 2.6 mph slow; four-seamers, sinkers, cutters and curves about 1 | 459 | 3 (watched), 7 |
 | MLB's side x count table takes 0.09 off runs | 459 | 4 (its level guard), R2.5b |
 | Curves' popups 17.6 % of balls in play against 6 to 7 (one season, seed 104) | 458 | 7c |
+| **Does owning more pitches make the others harder to hit?** (the owner's idea, Dec 23: "they surprise batters"). The engine has no such effect: an unread pitch fools by its difference from a fastball, whatever else the pitcher owns. To be measured on MLB alone: the same pitcher before and after adding a pitch, movement and speed held | the owner | an MLB-only study beside step 3 or 4; if it is there, a step for it |
 | Batters' familiarity when pitchers own more pitches; Mastery over more pitches; the Arsenal number | 443 | 3 |
 | The sweeper is about 1 mph slow (81.6 against 82.5) | 445 | 3 |
 | Relievers' roles go by the Overall, which likes a sweeper (+1.8) | 445 | 3 (watched), R2.5c |
