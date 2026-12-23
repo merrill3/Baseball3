@@ -7562,3 +7562,68 @@ The replay passed its own test (same sign, within 2 standard errors of +0.146), 
 - **Why this isn't the same wall:** the cause was in the build's own choice of pitches, not in the hang, and the fix comes from MLB's usage, not from the hanger.
 - **Pre-set (3.4i):** one reach check, at most two points, 45 seasons, the same bar. 85 % or more opens door A; under it door C, final. Report 438.
 - **A bug found on the way (436):** a season can stop with "nobody to play 1B" when a team runs out of healthy hitters (`staff.js` 340). Seen once in about 400 seasons, in a test arm; not checked on the head. It gets its own small fix step before R2.4b, because a player's season must never stop.
+
+## 438. The reach check: P 22.0 %, Q 77.7 %, both under 85 % (Dec 23, 2026; a cloud session on `claude/r24a-spin2`)
+
+**Both points are under the bar.** By 3.4i movement closes here (door C) and `js/` stays the head's. No build was saved, no judge seed was played, no try was used. The rule was committed before any number (`tools/lib/audit/r24a4/fork.md`).
+
+**Scope defaults first (Claude's defaults)**
+- P is read on 44 seasons: its season 123 stops on the staffing error below, so 123 is left out for the head too. The rule says so. Q has all 45.
+- **Two readings of the chance.** The rule's number resamples the seasons first, then draws 24. The other draws 24 directly. **For Q they fall on opposite sides of the bar: 77.7 % and 90.5 %.** The rule named the first, stricter one before the numbers, so Q is under.
+- "Refit `playC` by the replay" means: whiffs a swing equal the *head's*, with each side's own pitchers. The other readings are printed below.
+
+| Point | The chance (decides) | Sets drawn once | Without the changeup's hanger | Outside its band on all its seasons |
+|---|---|---|---|---|
+| Build (45), for comparison | 59.9 % | 66.9 % | 89.7 % | none |
+| **P**, every type blind (44) | **22.0 %** | 25.3 % | 29.6 % | the four-seamer's share |
+| **Q**, the changeup alone (45) | **77.7 %** | 90.5 % | 81.9 % | none |
+
+**What holds P down:** the four-seamer's share falls 0.54 points against a band of ± 0.5, and passes alone 35.6 % of the time (the build: -0.10). The slider gains 0.26 and the sinker 0.15. Next are the changeup's hanger (2.424 against 2.51, 82.7 % alone) and the SD of the slider's ride (87.6 %).
+
+**What holds Q down:** no single line. The four-seamer's hanger passes alone 93.5 % (1.282 against a floor of 1.182), the changeup's hanger 94.5 % (2.357), 3b on the splitter's ride 95.8 %, 8b 96.7 %, 3a on the splitter's ride 98.2 %. Q is the same idea as 436's A4 (75.2 %) and lands beside it.
+
+**The changeup's hanger, runs per 100** (head 2.330; on P's 44 seasons 2.323)
+
+| | Less the head | Build less the point |
+|---|---|---|
+| Build | +0.146 ± 0.066 | |
+| P | +0.101 ± 0.062 | +0.059 ± 0.085 |
+| Q | +0.027 ± 0.080 | +0.119 ± 0.080 |
+
+**Pitch share per inch of seam movement** (45 seasons; P on 44; MLB from 437)
+
+| Type | MLB, between pitchers | MLB, year to year | Head | Build | P | Q |
+|---|---|---|---|---|---|---|
+| Changeup | -0.24 [-0.57, +0.08] | -0.49 [-0.78, -0.17] | +0.04 | -0.85 | +0.03 | +0.02 |
+| Sinker | +1.03 [-0.11, +1.96] | -0.75 [-1.61, +0.14] | -0.04 | -1.74 | -0.05 | -1.74 |
+| Cutter | +0.37 [-0.49, +1.40] | +0.70 [-0.02, +1.50] | -0.04 | +1.58 | -0.06 | +1.55 |
+| Slider | -0.80 [-1.19, -0.42] | +0.23 [-0.30, +0.70] | 0.00 | +1.16 | -0.01 | +1.18 |
+| Curveball | -0.41 [-0.72, -0.09] | +0.18 [-0.20, +0.64] | -0.03 | +0.06 | -0.04 | +0.04 |
+| Splitter | -1.32 [-2.23, -0.39] | -0.33 [-1.44, +1.07] | +0.08 | -1.53 | +0.12 | -1.48 |
+| Four-seamer | +0.30 [-0.51, +1.14] | +0.64 [-0.10, +1.33] | 0.00 | -0.10 | -0.10 | -0.08 |
+
+The blind mix does what it was meant to: the slope is nil wherever it is on. For the changeup, nil sits inside MLB's range between pitchers and outside it year to year. In Q the slider keeps a slope the wrong side of MLB's between pitchers.
+
+**The refits, each done once**
+- `mMid`, on the head's pitches: FF -.098, SI -.056, FC -.120, SL -.047, CU -.233, CH -.079, FS -.095 (Q: the changeup only). *Second reading*, on the first pass's own pitches: P -.093, -.049, -.123, -.048, -.236, -.076, -.097; Q's changeup -.077.
+- `playC`, from `build2.patch` to the point:
+
+| | FF | SI | FC | SL | CU | CH | FS |
+|---|---|---|---|---|---|---|---|
+| `build2.patch` | -.028 | .009 | -.002 | .011 | -.028 | .026 | .002 |
+| **P** | -.031 | .001 | -.006 | .002 | -.018 | .005 | .005 |
+| *P, the head's pitchers on both sides* | -.033 | .001 | -.006 | .003 | -.020 | .005 | .001 |
+| *P, to the build's level* | -.029 | .004 | -.004 | -.001 | -.027 | .006 | -.003 |
+
+  Q's changeup: **.005**; the other two readings .005 and .006.
+- Read again at the new values, every type's whiffs a swing in the replay are within 0.013 points of the head's. In the seasons the changeup's are -0.04 ± 0.09 (P) and -0.10 ± 0.08 (Q) from the head's.
+
+**A limit:** both refits are fitted on the seasons the chance is read on, so 3a, 3b and the whiff lines are somewhat flattered. The true chances are, if anything, lower.
+
+**The staffing error (read only, not fixed).** Yes, the head's `staff.js` can stop a season: the build doesn't touch that file. I have only seen it stop on test arms, though: seed 123, Oklahoma City, day 182, in 436's A3 ("1B") and now in P ("DH"); the head finishes that season. In A3's case, 5 hitters were day-to-day and 3 on the injured list, so 8 were fit to play, while 4 healthy hitters sat in reserve.
+- `gameTeam` won't play a day-to-day hitter, but the call-up rules (`topUp`, `healthyOf` through `hurt`) count that hitter as healthy, so nobody is called up.
+- The missing rule is a game-day emergency recall for hitters. Pitchers have one (`pickStarter`'s `recall`).
+
+**Files** (`tools/lib/audit/r24a4/`): `fork.md`, `season4.js`, `replay4.js`, `refit4.py`, `slopes.py`; in `out/`: `mmid.txt`, and `refit-`, `reach-`, `lines-`, `slopes-` and `tenths-` for P and for Q.
+**Checked:** `slopes.py` gives 437's eight-season numbers. The game's own tests were not run: nothing in `js/` changed.
+**Seeds:** 104-148 only, all spent before. **Not touched:** `js/`, the tests, DESIGN.md, ARCHITECTURE.md, `docs/plan.md`.

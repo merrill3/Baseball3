@@ -1,0 +1,24 @@
+== H, 45 seasons
+H CH: n 11883, share points per inch of seam +0.04 [-0.03, +0.10], share SD 8.9
+H SI: n 12327, share points per inch of seam -0.04 [-0.21, +0.12], share SD 15.3
+H FC: n 6792, share points per inch of seam -0.04 [-0.22, +0.10], share SD 9.3
+H SL: n 18214, share points per inch of seam -0.00 [-0.07, +0.07], share SD 12.4
+H CU: n 10107, share points per inch of seam -0.03 [-0.10, +0.04], share SD 8.1
+H FS: n 2262, share points per inch of seam +0.08 [-0.24, +0.34], share SD 12.7
+H FF: n 18173, share points per inch of seam -0.00 [-0.23, +0.23], share SD 15.8
+== B, 45 seasons
+B CH: n 11900, share points per inch of seam -0.85 [-0.92, -0.79], share SD 9.2
+B SI: n 12378, share points per inch of seam -1.74 [-1.91, -1.58], share SD 15.6
+B FC: n 6838, share points per inch of seam +1.58 [+1.41, +1.75], share SD 9.6
+B SL: n 18270, share points per inch of seam +1.16 [+1.09, +1.24], share SD 12.8
+B CU: n 10146, share points per inch of seam +0.06 [-0.02, +0.13], share SD 8.3
+B FS: n 2267, share points per inch of seam -1.53 [-1.80, -1.29], share SD 13.1
+B FF: n 18263, share points per inch of seam -0.10 [-0.33, +0.12], share SD 16.2
+== Q, 45 seasons
+Q CH: n 11882, share points per inch of seam +0.02 [-0.06, +0.09], share SD 9.2
+Q SI: n 12337, share points per inch of seam -1.74 [-1.90, -1.57], share SD 15.6
+Q FC: n 6817, share points per inch of seam +1.55 [+1.38, +1.72], share SD 9.6
+Q SL: n 18254, share points per inch of seam +1.18 [+1.11, +1.25], share SD 12.8
+Q CU: n 10154, share points per inch of seam +0.04 [-0.04, +0.11], share SD 8.4
+Q FS: n 2274, share points per inch of seam -1.48 [-1.76, -1.21], share SD 13.0
+Q FF: n 18257, share points per inch of seam -0.08 [-0.28, +0.17], share SD 16.1
