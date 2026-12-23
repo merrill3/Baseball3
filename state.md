@@ -7474,3 +7474,72 @@ Spin's worth is kept or a little higher. Efficiency's falls by about 40 %, but t
 - **The doors, as things stand:** A's first half is met (one named part still misses). Its second half (a measured cause, a named fix, the reach shown) isn't, so **no door is open and no build starts.** The measuring pass is `phase2-r24.md` 3.4h, same session, report 436.
 - **Lesson, for the charter at R's review:** a line without a lever that sits near its limit is a stop before the judge.
 - **Not an option:** moving the 2.51 line (5.12), though 2.564 is within one standard error of it.
+
+## 436. R2.4a's measuring pass: the changeup's rise comes through the computer's pitch mix; three levers undo most of it, none reaches an 85 % chance (Dec 23, 2026; a cloud session on `claude/r24a-spin2`)
+**Result.** *Cause: found (measured).* *Lever: yes for the hang itself, measured.* *Reach: not shown.* The best lever has an **83.3 %** chance to pass a judge of 24, against the bar of 85 %; the build as it is has 59.9 %. Measuring only: `js/` and the tests are the head's, no band moved, no try used. The rules were pushed before any number (`tools/lib/audit/r24a3/fork.md`).
+
+**Scope defaults**
+1. **A lever whose chance is already under 85 % with gate 3b left out was not played with zeroed draws** (A1, A3, A6). 3b can only lower the chance. `fork.md` asked for it on every lever that counts.
+2. **A3 stands on 44 seasons.** Season 123 stops with an engine error in that arm (below).
+3. No lever beyond the six arms was tried.
+4. After the rule was read I made one diagnosis of the reach. It is marked as such and decides nothing.
+
+**The control, first.** With everything of the changeup's put back (A5) the hanger is at the head's level: 2.293, less head -0.037 ± 0.072 in the seasons and +0.006 ± 0.007 in the replay. So the cause is in the changeup's own parts.
+
+**The arms** (runs per 100 pitches; the replay throws the same changeup hung and sharp, 1,000 times a pitcher in each of the 45 leagues)
+| | Hanger, seasons | Build less arm, seasons | Rise over the head, replay | Build less arm, replay | Share of the rise undone |
+|---|---|---|---|---|---|
+| Head | 2.330 ± 0.056 | +0.146 ± 0.066 | – | +0.084 ± 0.009 | – |
+| **Build** | 2.476 ± 0.055 | – | **+0.084 ± 0.009** | – | – |
+| A1 no seam part | 2.391 | +0.085 ± 0.073 | +0.057 ± 0.009 | +0.027 ± 0.010 | 32 % |
+| **A2 no seam part, Mastery's inches as the head's** | 2.347 | +0.129 ± 0.081 | +0.017 ± 0.007 | **+0.067 ± 0.007** | **80 %** |
+| A3 no unseen quality (44 seasons) | 2.338 | +0.144 ± 0.078 | +0.069 ± 0.009 | +0.015 ± 0.007 | 18 % |
+| **A4 the mix doesn't see the changeup's seam inches** | 2.223 | **+0.253 ± 0.075** | +0.014 ± 0.008 | **+0.070 ± 0.007** | **83 %** |
+| A5 the control | 2.293 | +0.183 ± 0.078 | +0.006 ± 0.007 | +0.078 ± 0.008 | 93 % |
+| **A6 the level alone** (`playC.CH` .026 to -.002) | 2.305 | +0.170 ± 0.072 | +0.032 ± 0.010 | **+0.052 ± 0.007** | **62 %** |
+
+The replay passed its own test (same sign, within 2 standard errors of +0.146), so it counts as proof.
+
+**The cause (measured)**
+1. The computer throws a changeup less when it moves less than average, and in the build it also sees the seam part. So the changeups that get thrown move more: the mean seam part is 0.24 in lower than the head's (lower is sharper on a changeup).
+2. That would raise the league's whiffs on changeups. `playC.CH` .026 takes them back by making **every** changeup a little easier to hit. Blind to the seam inches, the mix needs -.003 instead (A4); without the seam part, .002 (A1).
+3. The hanging ones pay for it. Same pitchers, build less head: 0.35 points fewer whiffs, 0.30 more in play, +0.09 runs per 100. The sharp ones cost +0.03.
+- **How much is which:** with the pitchers held the same, the rise is +0.059; A4 brings that to +0.005, A6 to +0.013. The other 0.025 is who throws them.
+- **Mastery's inches add some.** Without the seam part but with the build's Mastery size (A1), +0.031 is left on the same pitchers; with the head's size (A2), +0.008. *Hypothesis:* the held spread puts more of the ball's difference between pitchers elsewhere. The arms overlap, so their shares don't add up.
+- **The unseen quality isn't the cause** (A3).
+
+**The two tenths apart** (seasons, build less head): hung +0.099 ± 0.060 runs, nearly all on balls in play (+0.091 ± 0.054); sharp -0.047 ± 0.051, with +0.32 ± 0.12 points of whiffs. By seasons alone neither side is settled.
+**Who throws them:** 3.4 ± 0.9 fewer pitchers with 200+ changeups (156 on the head), share -0.10 ± 0.04 points, their Mastery unchanged (-0.003 ± 0.004). They are not worse pitchers; they are those whose seams move the ball more.
+
+**A correction to 434 and 435: the rise is about 0.08, not 0.15.** The replay reads +0.084 ± 0.009; the other 0.06 fits luck in those 45 seasons (they are 0.9 standard errors apart). So the build's true level is nearer 2.41 than 2.48. *This rests on the replay's simplifications:* average hitters, fresh pitchers, balls in play at their mean value.
+**Seasons alone:** 45 can't tell a rise this size. It takes about 110 paired seasons to expect 2 standard errors, and about 215 to see them four times in five.
+
+**The reach** (10,000 trials, each resampling the 45 and then drawing 24; all 104 lines; bands as they are)
+| | Chance to pass | Without the changeup's hanger | What holds it down |
+|---|---|---|---|
+| Build | **59.9 %** | 89.7 % | CH hanger 2.476 passes alone 65.4 % |
+| **A2** | **83.3 %** | 86.4 % | FS 3b ride 95.4 %, CH hanger 96.6 %, ride slope 97.1 % |
+| A4 | **75.2 %** | 75.2 % | FF hanger 87.4 % (1.239 against 1.182) |
+| A6 | under 83.4 % | 83.9 % | FF seam slope 95.9 % |
+| A1 | under 76.8 % | 83.9 % | FF seam slope 90.3 %, CH hanger 90.4 % |
+| A3 (44) | under 71.3 % | 73.3 % | FF hanger 89.4 % |
+
+**No arm puts a line outside its band on all its seasons.** With A2, A4 and A6 the changeup's hanger stops being the problem (it passes alone 96.6 %, 100 % and 99.3 %).
+
+**Diagnosis only, after the rule.** What holds the arms down are four-seamer and splitter lines, which a changeup lever shouldn't move; *hypothesis:* their differences between arms are the luck of replayed seasons (each arm's four-seamer hanger is ± 0.045 from the head's). With those lines taken from the build's own seasons and the changeup's hanger set to the head's plus the replay's rise: A2 88.6 % (its seasons' own hanger, already at that level), A4 87.9 %, A6 85.7 %, A1 82.3 %, the build 77.6 %. **This isn't the rule's number:** I chose it after seeing the results.
+
+**What each lever would cost, that no line reads**
+- **A2** takes the seam part off the changeup altogether, one of the parts the packet gave it.
+- **A4** makes the computer blind to one part of one pitch: a pitcher whose seams kill the changeup's ride wouldn't throw it more. It widens the changeup's whiff spread to 7.29 (build 6.84, MLB 7.05) and lifts its whiffs a swing 0.32 points over the build's.
+- **A6** leaves the changeup's whiffs 0.64 ± 0.09 points a swing over the head's. The gate on the league's whiffs doesn't notice.
+
+**What I'd still want to know**
+1. Whether the four-seamer's lines really move with a changeup lever, or whether that is luck. One more set of paired seasons for one lever would tell. It decides which of the two chances above to believe.
+2. Whether MLB's pitchers throw a changeup more when its seams move it more. That says whether the mix *should* see those inches.
+3. What the same mix effect does to the other types that carry a seam part.
+
+**An engine error, found on the way (not fixed: measuring only).** A3's season 123 stops on day 182 with "OKC has nobody to play 1B" (`js/core/staff.js:340`), every time it is played. Nothing in the build touches that code, so I expect the head can do it too (*hypothesis:* I haven't seen it there). One season in about 400 played in this pass. A player's season could stop the same way, so it deserves its own fix.
+
+**Files** (`tools/lib/audit/r24a3/`): `fork.md`, `season3.js`, `tweak3.js`, `replay.js`, `refit.py`, `tenths.py`, `hung.py`, `reach.py`; `out/control.txt`, `out/tenths.txt`, `out/replay.txt`, `out/reach.txt`, `out/reach-diagnosis.txt` (`out/replay-1.txt`: the first read, on fewer arms).
+**Checked:** the new season runner gives the old seasons' numbers exactly on seed 104; the control reads exactly zero on the same pitchers.
+**Seeds:** 104-148 only, all spent before. **Not touched:** `js/`, the tests, DESIGN.md, ARCHITECTURE.md, `docs/plan.md`.
