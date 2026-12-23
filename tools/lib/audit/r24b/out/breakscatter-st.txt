@@ -1,0 +1,12 @@
+2024 hanger ST {"units":102,"pitches":7606,"dre":0.237,"dreCi":[-0.671,1.176],"rv":0.283,"rvCi":[-0.805,1.301],"dreHeld":0.415,"dreHeldCi":[-0.549,1.327],"rvHeld":0.474,"rvHeldCi":[-0.397,1.428]} 
+ 2024 hanger SL {"units":195,"pitches":15526,"dre":0.544,"dreCi":[-0.177,1.198],"rv":0.447,"rvCi":[-0.112,1.019],"dreHeld":0.476,"dreHeldCi":[-0.148,1.171],"rvHeld":0.38,"rvHeldCi":[-0.24,0.98]} 
+ 2024 link ST {"n":160,"vPerPoint":-0.144,"hPerPoint":-0.137,"vPerRpm":0.002,"hPerRpm":-0.0037,"shareV":0.235,"shareH":0.368,"residSdV":3.285,"residSdH":2.495,"physicsV":0.02,"physicsH":-0.269,"rEffRpm":0.275} 
+ 2024 halves ST {"n":102,"r":0.716,"rel":0.834,"rPartial":0.654,"relPartial":0.791,"sdLog":0.13} SL {"n":195,"r":0.916,"rel":0.956,"rPartial":0.892,"relPartial":0.943,"sdLog":0.212}
+2025 hanger ST {"units":100,"pitches":7456,"dre":0.794,"dreCi":[-0.26,1.738],"rv":0.572,"rvCi":[-0.431,1.462],"dreHeld":0.962,"dreHeldCi":[-0.003,1.995],"rvHeld":0.764,"rvHeldCi":[-0.165,1.673]} 
+ 2025 hanger SL {"units":191,"pitches":15196,"dre":0.396,"dreCi":[-0.225,1.062],"rv":0.51,"rvCi":[-0.106,1.128],"dreHeld":0.234,"dreHeldCi":[-0.461,0.978],"rvHeld":0.327,"rvHeldCi":[-0.24,0.966]} 
+ 2025 link ST {"n":174,"vPerPoint":-0.132,"hPerPoint":-0.147,"vPerRpm":0.0021,"hPerRpm":-0.0039,"shareV":0.222,"shareH":0.376,"residSdV":2.899,"residSdH":2.482,"physicsV":0.019,"physicsH":-0.272,"rEffRpm":0.324} 
+ 2025 halves ST {"n":100,"r":0.811,"rel":0.895,"rPartial":0.779,"relPartial":0.876,"sdLog":0.126} SL {"n":191,"r":0.912,"rel":0.954,"rPartial":0.888,"relPartial":0.941,"sdLog":0.216}
+2026 hanger ST {"units":112,"pitches":8242,"dre":0.537,"dreCi":[-0.403,1.552],"rv":0.625,"rvCi":[-0.35,1.485],"dreHeld":0.687,"dreHeldCi":[-0.298,1.581],"rvHeld":0.792,"rvHeldCi":[-0.196,1.865]} 
+ 2026 hanger SL {"units":162,"pitches":12833,"dre":-0.464,"dreCi":[-1.22,0.318],"rv":-0.467,"rvCi":[-1.202,0.248],"dreHeld":-0.316,"dreHeldCi":[-1.076,0.443],"rvHeld":-0.354,"rvHeldCi":[-1.16,0.336]} 
+ 2026 link ST {"n":188,"vPerPoint":-0.119,"hPerPoint":-0.177,"vPerRpm":0.0015,"hPerRpm":-0.0038,"shareV":0.155,"shareH":0.428,"residSdV":3.23,"residSdH":2.894,"physicsV":0.019,"physicsH":-0.269,"rEffRpm":0.313} 
+ 2026 halves ST {"n":112,"r":0.837,"rel":0.911,"rPartial":0.808,"relPartial":0.894,"sdLog":0.124} SL {"n":162,"r":0.863,"rel":0.926,"rPartial":0.841,"relPartial":0.914,"sdLog":0.212}
