@@ -1,0 +1,18 @@
+season 2027 (seed 58): 2432 games, 721583 pitches, 140.7 s
+season 2028 (seed 59): 2430 games, 723819 pitches, 109.8 s
+pass 1: 2239 player-seasons
+pass 2: 1445402 pitches -> /tmp/batladder-qQ4ehN/tables/players.json.gz
+batladder: 8395 pitches unmatched, 43 without a run value
+season 2027 (seed 58): 2433 games, 718711 pitches, 113.6 s
+season 2028 (seed 59): 2431 games, 723829 pitches, 105.7 s
+pass 1: 2237 player-seasons
+pass 2: 1442540 pitches -> /tmp/batladder-cv28Gt/tables/players.json.gz
+batladder: 7742 pitches unmatched, 67 without a run value
+batladder: 821 s
+Drift check against the base (R2.4 step 1b (state.md 458): the engine 265673ac (the sweeper in), seeds 58-63; base-r24's rule, unchanged)
+  bat ladder: before 74 / 28 / 5, after 76 / 26 / 5 (pass / miss / not built)
+  pitch ladder: before 119 / 26 / 0, after 122 / 23 / 0 (pass / miss / not built)
+  run ledger on seasons 58, 59, 60, 61, 62, 63 (one a seed): band = 7 x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds 58, 59, 60 compared; a value the same on every season: max(4% of the base, 0.001); any part moving more than 0.05 runs a team-game is flagged unless named
+  pitch|P5.ev_D.sd_true: miss -> pass
+
+2 unnamed move(s): explain each in the report or report it as a miss

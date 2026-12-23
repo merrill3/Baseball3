@@ -1,0 +1,15 @@
+runs  g worth (6 s)
+runs  g ladders (0 s)
+runs  g time (10 s)
+runs  g save (4 s)
+runs  1-5 arsenals (22 s)
+runs  g gametest (1 s)
+runs  g tests (33 s)
+runs  g boot-check (1 s)
+runs  g seasontest (71 s)
+
+tools/lib/audit/r24-03/rule.json: 7 gates, 55 guards, 0 read
+note: 1-5 arsenals states no "off": chance can't test that a bad build is caught there
+
+no fault found
+exit 0

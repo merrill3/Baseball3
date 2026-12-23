@@ -77,7 +77,7 @@ Mastery's and Velocity's worth (`staffs.js`'s way, leagues 104-115: fails only w
 ## 8. Read, not gated
 Relievers' and starters' K % before and after; whiffs by a pitch's rank, engine and MLB; the by-pitch card; splitter and sweeper speed; relievers' role changes; the Arsenal number and Overall by role; the other pairs; an old league played on under the new `use`.
 
-## 8. Written after round 3 on 104-109 and before any season of 110-115 (three rounds of five used)
+## 9. Written after round 3 on 104-109 and before any season of 110-115 (three rounds of five used)
 - **Two points are fixed, both played once on 110-115.** `named`: only the packet's levers (`point-named.json`, round 2). `byrole`: the same with one **new lever**, `CPU.pitch.relief`, a reliever's factor on `use` (`point-byrole.json`, round 3).
 - **Why a new lever (measured, 104-109):** with one number a type, sliders need at most 13.28 % for starters and at least 15.55 % for relievers; the engine gives 13.26 and 14.95. Moving `use` moves both the same way. With the factor all 16 lines are in.
 - **The point the rule is written for is `byrole`;** `named` is reported beside it.

@@ -1,0 +1,62 @@
+1 | size SP | 4.43 | [4.81, 5.01] | MLB 4.91 | OUT
+1 | size RP | 2.85 | [3.73, 3.93] | MLB 3.83 | OUT
+2 | SP with 2 | 0.0 | [-3.7, 4.3] | MLB 0.3 | in
+2 | SP with 3 | 13.7 | [1.4, 9.4] | MLB 5.4 | OUT
+2 | SP with 4 | 41.3 | [25.7, 33.7] | MLB 29.7 | OUT
+2 | SP with 5 | 33.5 | [33.3, 41.3] | MLB 37.3 | in
+2 | SP with 6 | 11.5 | [18.7, 26.7] | MLB 22.7 | OUT
+2 | SP with 7 | 0.0 | [0.0, 8.0] | MLB 4.0 | OUT
+2 | RP with 2 | 35.1 | [5.0, 13.0] | MLB 9.0 | OUT
+2 | RP with 3 | 45.3 | [24.9, 32.9] | MLB 28.9 | OUT
+2 | RP with 4 | 19.5 | [33.0, 41.0] | MLB 37.0 | OUT
+2 | RP with 5 | 0.1 | [16.1, 24.1] | MLB 20.1 | OUT
+2 | RP with 6 | 0.0 | [0.8, 8.8] | MLB 4.8 | OUT
+2 | RP with 7 | 0.0 | [-3.8, 4.2] | MLB 0.2 | in
+3 | SP FF | 79.5 | [89.4, 99.4] | MLB 94.4 | OUT
+3 | SP SI | 60.2 | [65.7, 75.7] | MLB 70.7 | OUT
+3 | SP FC | 46.3 | [42.7, 52.7] | MLB 47.7 | in
+3 | SP SL | 70.0 | [63.0, 73.0] | MLB 68.0 | in
+3 | SP ST | 42.9 | [37.7, 47.7] | MLB 42.7 | in
+3 | SP CU | 60.1 | [67.3, 77.3] | MLB 72.3 | OUT
+3 | SP CH | 73.8 | [71.4, 81.4] | MLB 76.4 | in
+3 | SP FS | 10.2 | [12.3, 22.3] | MLB 17.3 | OUT
+3 | RP FF | 68.4 | [81.6, 91.6] | MLB 86.6 | OUT
+3 | RP SI | 41.5 | [59.8, 69.8] | MLB 64.8 | OUT
+3 | RP FC | 12.4 | [28.5, 38.5] | MLB 33.5 | OUT
+3 | RP SL | 63.2 | [60.1, 70.1] | MLB 65.1 | in
+3 | RP ST | 36.9 | [34.0, 44.0] | MLB 39.0 | in
+3 | RP CU | 26.8 | [29.0, 39.0] | MLB 34.0 | OUT
+3 | RP CH | 27.5 | [44.9, 54.9] | MLB 49.9 | OUT
+3 | RP FS | 7.9 | [9.3, 19.3] | MLB 14.3 | OUT
+4 | SP CH+FS | 0.88 | [0.05, 0.25] | MLB 0.15 | OUT
+4 | SP SL+ST | 0.70 | [0.61, 0.81] | MLB 0.71 | in
+4 | SP FC+SL | 0.98 | [0.61, 0.81] | MLB 0.71 | OUT
+4 | SP SI+ST | 1.01 | [1.06, 1.26] | MLB 1.16 | OUT
+4 | SP FC+ST | 0.99 | [1.15, 1.42] | MLB 1.29 | OUT
+4 | RP CH+FS | 0.46 | [-0.01, 0.19] | MLB 0.09 | OUT
+4 | RP SL+ST | 0.54 | [0.43, 0.63] | MLB 0.53 | in
+4 | RP FC+SL | 1.01 | [0.47, 0.67] | MLB 0.57 | OUT
+4 | RP SI+ST | 0.98 | [1.12, 1.32] | MLB 1.22 | OUT
+4 | RP FC+ST | 0.93 | [1.23, 1.52] | MLB 1.38 | OUT
+5 | SI on arm | -0.02 | [-1.50, -0.50] | MLB -1.00 | OUT
+5 | SI on ride | -0.05 | [-1.16, -0.39] | MLB -0.77 | OUT
+5 | ST on arm | -0.53 | [-0.80, -0.27] | MLB -0.53 | in
+read | SP n 7189, in the arsenal 4.43; expected shares 38.8 25.0 18.4 12.0 4.8 1.0; Mastery by rank 48.7 47.3 44.5 40.4 38.1; Overall 50.5, Arsenal 48.1
+read |   3 pitches: 50.5 29.5 20.0
+read |   4 pitches: 40.8 26.0 19.1 14.1
+read |   5 pitches: 34.6 23.3 17.5 13.9 10.7
+read |   6 pitches: 30.4 21.0 16.2 13.2 10.7 8.5
+read | RP n 10811, in the arsenal 2.85; expected shares 53.6 30.5 13.1 2.8 0.0 0.0; Mastery by rank 51.7 49.1 45.0 42.3 38.9; Overall 50.4, Arsenal 51.4
+read |   3 pitches: 49.9 29.4 20.6
+read |   4 pitches: 40.5 26.0 19.1 14.4
+read | other pairs SP FF+SI 0.83 (MLB 0.98), SI+FC 0.92 (MLB 1.09), SI+SL 0.98 (MLB 0.93), ST+CU 1.00 (MLB 0.84), SI+CH 0.98 (MLB 1.01), SL+CU 0.95 (MLB 0.99), FF+FC 0.97 (MLB 0.98)
+read | other pairs RP FF+SI 0.35 (MLB 0.94), SI+FC 0.95 (MLB 1.06), SI+SL 1.00 (MLB 0.96), ST+CU 1.26 (MLB 0.9), SI+CH 0.96 (MLB 1.08), SL+CU 0.62 (MLB 0.88), FF+FC 0.97 (MLB 0.92)
+read | slopes SI: speed, arm, spin, ride 0.01 -0.02 -0.00 -0.05
+read | slopes SL: speed, arm, spin, ride 0.01 0.12 -0.02 0.03
+read | slopes ST: speed, arm, spin, ride 0.03 -0.53 0.02 0.04
+read | slopes FS: speed, arm, spin, ride 0.05 0.02 -0.03 -0.01
+read | SP right-handed own: FF 80 (95) SI 60 (73) FC 47 (49) SL 69 (70) ST 46 (46) CU 60 (74) CH 72 (70) FS 10 (21)
+read | RP right-handed own: FF 69 (88) SI 41 (61) FC 13 (35) SL 64 (67) ST 37 (39) CU 27 (31) CH 26 (48) FS 8 (17)
+read | SP left-handed own: FF 78 (92) SI 61 (60) FC 43 (40) SL 73 (64) ST 35 (33) CU 59 (69) CH 79 (90) FS 10 (4)
+read | RP left-handed own: FF 68 (82) SI 43 (74) FC 12 (27) SL 61 (62) ST 37 (40) CU 26 (34) CH 31 (55) FS 8 (6)
+gates 1 to 5: 43 numbers, MISSED 31: size SP; size RP; SP with 3; SP with 4; SP with 6; SP with 7; RP with 2; RP with 3; RP with 4; RP with 5; RP with 6; SP FF; SP SI; SP CU; SP FS; RP FF; RP SI; RP FC; RP CU; RP CH; RP FS; SP CH+FS; SP FC+SL; SP SI+ST; SP FC+ST; RP CH+FS; RP FC+SL; RP SI+ST; RP FC+ST; SI on arm; SI on ride

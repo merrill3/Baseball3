@@ -1,0 +1,35 @@
+Drift check against the base (R2.4 step 1b (state.md 458): the engine 265673ac (the sweeper in), seeds 58-63; base-r24's rule, unchanged)
+  bat ladder: before 74 / 28 / 5, after 76 / 26 / 5 (pass / miss / not built)
+  pitch ladder: before 119 / 26 / 0, after 122 / 23 / 0 (pass / miss / not built)
+  run ledger on seasons 58, 59, 60, 61, 62, 63 (one a seed): band = 7 x the SD across them x sqrt(2 / the run seeds), the pooled ledger of seeds 58, 59, 60 compared; a value the same on every season: max(4% of the base, 0.001); any part moving more than 0.05 runs a team-game is flagged unless named
+  NOT COMPARED: season seed 58 not in the run
+  NOT COMPARED: season seed 59 not in the run
+  NOT COMPARED: season seed 60 not in the run
+  NOT COMPARED: the run ledger not in the run
+
+2 value(s) moved past their noise band, largest first (x = the move over its band):
+  UNNAMED    2.1x  bat L1.swing_path.attack_angle.tiers t10: 6.420 -> 5.890 (-0.530, band 0.257)
+  UNNAMED    1.2x  pitch L1.air.pitch_break_ratio n: 819.0 -> 1084.0 (+265.0, band 225.6)
+
+Verdicts that changed (19; each pass -> miss needs a line in the report):
+  bat|L1.raw_power.maxev: pass -> miss
+  bat|R2.2d2 ev.la 25-50: pass -> miss
+  bat|L1.raw_power.speedCost.la_sd: miss -> pass
+  bat|L1.raw_power.twoStrike.whiff: miss -> pass
+  bat|L1.contact.zone_contact_x_bat_speed (links off): miss -> pass
+  bat|L1.raw_power.speedCost.la_sd (links off): miss -> pass
+  pitch|P6.across.whiff.2025: pass -> miss
+  pitch|L1.movement.haa_ST: pass -> miss
+  pitch|L1.movement.haa_CH: pass -> miss
+  pitch|L1.mastery.FS_v_sd: miss -> pass
+  pitch|X3 FF_popup_steep: miss -> pass
+  pitch|X3 FF_popup_gap: miss -> pass
+  pitch|X3 SI_popup_gap: miss -> pass
+  pitch|R21f.eff_link.FS_v: miss -> pass
+  pitch|R21f.eff_link.FS_h: pass -> miss
+  pitch|R21f.halves.CU: miss -> pass
+  pitch|R21f.hanger.CH: pass -> miss
+  pitch|P5.ev_D.sb: miss -> pass
+  pitch|P5.ev_D.sd_true: miss -> pass
+
+2 unnamed move(s): explain each in the report or report it as a miss
