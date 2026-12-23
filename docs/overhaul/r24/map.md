@@ -65,6 +65,8 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 
 **Counted at every hand-off:** packets sent, and how many ended without shipping because of the plan (`outcomes.md`, "spec error").
 
+**A step that adds or changes a player trait** (7b, 8 to 11) follows `docs/overhaul/player-model.md`, the page shared with the art.
+
 ## 3. Loose ends, each with a home (nothing is dropped by silence; the review checks this table)
 | Loose end | From | Home |
 |---|---|---|
