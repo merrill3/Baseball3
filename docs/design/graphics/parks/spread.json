@@ -118,5 +118,65 @@
    3
   ],
   "parks with a sharp corner (45+ degrees)": 2
+ },
+ "ours new": {
+  "parks": 30,
+  "left line": [
+   316,
+   335,
+   353,
+   9
+  ],
+  "left gap": [
+   358,
+   381,
+   400,
+   10
+  ],
+  "center": [
+   383,
+   402,
+   440,
+   11
+  ],
+  "right gap": [
+   364,
+   381,
+   407,
+   11
+  ],
+  "right line": [
+   304,
+   327,
+   350,
+   11
+  ],
+  "lines, left vs right (typical, most)": [
+   10,
+   48
+  ],
+  "gaps, left vs right (typical, most)": [
+   12,
+   36
+  ],
+  "most uneven spot in a park (typical, most)": [
+   21,
+   48
+  ],
+  "parks even within 6 ft all round": 8,
+  "parks 20+ ft uneven somewhere": 17,
+  "wall height at the 5 points (low, typical, high)": [
+   5,
+   8,
+   45
+  ],
+  "parks with one wall height (within 2 ft)": 11,
+  "parks with a wall 12+ ft somewhere": 16,
+  "parks with a wall 20+ ft somewhere": 9,
+  "bends of 20+ degrees a park (typical, most)": [
+   2,
+   5
+  ],
+  "parks with a sharp corner (45+ degrees)": 11
  }
 }

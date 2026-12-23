@@ -31,11 +31,24 @@ const AROUND = {
     return `<polygon points="${P([at(-50, 8), at(L + 70, 8), at(L + 70, 42), at(-50, 42)])}" fill="#cdbfa6"/><polygon points="${P([at(-50, 18), at(L + 70, 18), at(L + 70, 32), at(-50, 32)])}" fill="#7fb2c9"/>`;
   }
 };
+// The other parks: a band that follows the fence. bands: [what, from, to].
+const LOOK = { street: ['#b9b9b9', '#fff'], rail: ['#d9cfbf', '#5b4a3a'], water: ['#7fb2c9', '#a9d0e0'], block: ['#a3633f', '#7c472b'], seats: ['#8c93a8', '#6b7186'], bank: ['#b59a6c', '#977d52'], bridge: ['#9b8f80', '#5e5548'], screen: ['#4b4b4b', '#777'], trees: [null, '#4f8a4a'] };
+function bands(p, f) {
+  return (p.around || []).map(([k, a1, a2]) => {
+    const v = (o) => { const q = []; for (let a = a1; a <= a2 + 0.01; a += 1) q.push(pt(a, lerp(f, a) + o)); return q; }, [bg, fg] = LOOK[k], wide = k === 'screen' ? 16 : 34;
+    let s = bg ? `<polygon points="${P(v(8).concat(v(wide).reverse()))}" fill="${bg}"/>` : '';
+    if (k === 'street') s += `<polyline points="${P(v(21))}" fill="none" stroke="${fg}" stroke-width="2.5" stroke-dasharray="9 8"/>`;
+    else if (k === 'water') s += `<polyline points="${P(v(21))}" fill="none" stroke="${fg}" stroke-width="4" stroke-dasharray="14 10"/>`;
+    else if (k === 'trees') for (let a = a1 + 1.5; a < a2; a += 3.6) { const c = pt(a, lerp(f, a) + 22); s += `<circle cx="${c[0]}" cy="${c[1]}" r="9" fill="${fg}"/>`; }
+    else for (let a = a1 + 1; a < a2; a += k === 'rail' ? 1.4 : 2.6) { const x = pt(a, lerp(f, a) + 12), y = pt(a, lerp(f, a) + wide - 4); s += `<line x1="${x[0]}" y1="${x[1]}" x2="${y[0]}" y2="${y[1]}" stroke="${fg}" stroke-width="2.5"/>`; }
+    return s;
+  }).join('');
+}
 const clip = 'viewBox="-285 -468 570 512"';
 function plan(id, after, w) {
   const p = PARKS[id], f = after ? sample(p.fence) : sample(p.draft), o = outline(f), z = 570 / w;
   let s = `<svg width="${w}" height="${w * 512 / 570}" ${clip}>`;
-  if (after) s += AROUND[id]();
+  if (after) s += AROUND[id] ? AROUND[id]() : bands(p, f);
   s += `<path d="M0,34 L-22,26 L${P([pt(-45, lerp(f, -45))[0] - 14 + ',' + (pt(-45, lerp(f, -45))[1] + 14)].map((q) => q.split(',').map(Number)))} L${P(o)} L${pt(45, lerp(f, 45))[0] + 14},${pt(45, lerp(f, 45))[1] + 14} L22,26 Z" fill="#a9c98f"/>`;
   s += `<polygon points="0,0 ${P(o)}" fill="#8fba72"/>`;
   s += '<path d="M0,8 L-92,-84 A95,95 0 1 1 92,-84 Z" fill="#d3a26c"/><rect x="-42" y="-42" width="84" height="84" transform="translate(0,-63.6) rotate(45)" fill="#8fba72"/><circle cx="0" cy="-60.5" r="9" fill="#d3a26c"/>';
@@ -45,31 +58,31 @@ function plan(id, after, w) {
   for (let i = 1; i < o.length; i++) { const a = -45 + i * 0.5 - 0.25, h = after ? p.wall.find((q) => a <= q[1])[2] : p.draftWall; s += `<line x1="${o[i - 1][0]}" y1="${o[i - 1][1]}" x2="${o[i][0]}" y2="${o[i][1]}" stroke="${color(h)}" stroke-width="${h >= 30 ? 11 : h >= 12 ? 8 : 5}" stroke-linecap="round"/>`; }
   const fs = 14.5 * z * (after ? 1 : 0.8);
   for (const a of [-41, -18, 0, 18, 41]) {
-    const e = a < -40 ? -45 : a > 40 ? 45 : a, q = pt(a, lerp(f, e) - (Math.abs(a) > 40 ? 52 : 36) * (after ? 1 : 1.5));
+    const e = a < -40 ? -45 : a > 40 ? 45 : a, near = Math.min(lerp(f, e), lerp(f, e - 4), lerp(f, e + 4)), q = pt(a, near - (Math.abs(a) > 40 ? 52 : 36) * (after ? 1 : 1.5));
     s += `<text x="${q[0]}" y="${q[1] + fs * 0.35}" font-size="${fs}" font-weight="700" text-anchor="middle" fill="#14261a">${Math.round(lerp(f, e))}</text>`;
   }
   return s + '</svg>';
 }
 // The wall unrolled, left pole to right pole, heights and lengths to the same scale but heights doubled.
-function strip(id) {
+function strip(id, w = W - 44) {
   const p = PARKS[id], f = sample(p.fence), o = outline(f);
   let d = 0; const x = [0]; for (let i = 1; i < o.length; i++) x.push(d += Math.hypot(o[i][0] - o[i - 1][0], o[i][1] - o[i - 1][1]));
-  const w = W - 44, k = w / d, v = k * 2, top = Math.max(...p.wall.map((q) => q[2])), H = top * v + 20, b = H - 1;
+  const k = w / d, v = k * 2, top = Math.max(...p.wall.map((q) => q[2])), H = top * v + 20, b = H - 1;
   let s = `<svg width="${w}" height="${H}">`;
   for (const [a1, a2, h] of p.wall) {
     const x1 = x[Math.round((a1 + 45) * 2)] * k, x2 = x[Math.round((a2 + 45) * 2)] * k;
-    s += `<rect x="${x1}" y="${b - h * v}" width="${x2 - x1 - 1}" height="${h * v}" fill="${color(h)}"/><text x="${(x1 + x2) / 2}" y="${b - h * v - 4}" font-size="13" font-weight="700" text-anchor="middle" fill="#222">${h} ft</text>`;
+    s += `<rect x="${x1}" y="${b - h * v}" width="${x2 - x1 - 1}" height="${h * v}" fill="${color(h)}"/><text x="${(x1 + x2) / 2}" y="${b - h * v - 4}" font-size="13" font-weight="700" text-anchor="middle" fill="#222">${x2 - x1 < 34 ? h : h + ' ft'}</text>`;
   }
   return s + '</svg>';
 }
 (async () => {
-  const out = process.argv[2], ids = process.argv[3].split(',');
+  const out = process.argv[2], ids = process.argv[3].split(','), small = process.argv[4] === 'rows';
   const html = `<style>*{box-sizing:border-box}body{margin:0;width:${W}px;background:#f6f3ec;font:15px/1.35 "Helvetica Neue",Arial,sans-serif;color:#1c1c1c;padding:12px}
   .c{background:#fff;border-radius:12px;padding:10px 4px 12px;margin-bottom:12px}h2{margin:0 8px;font-size:20px}p{margin:2px 8px 6px;color:#444}
   .r{display:flex;align-items:flex-start}.l{font-size:13px;font-weight:700;color:#555;text-align:center}ol{margin:6px 8px 8px;padding-left:20px}li{margin:2px 0}.s{margin:0 8px}.t{font-size:13px;color:#555;margin:4px 0 0}
   .k{font-size:13px;color:#444;margin:0 4px 10px}.k b{display:inline-block;width:18px;height:6px;margin:0 4px 2px 8px;border-radius:3px}</style>
   <div class="k">Distances in feet. Wall:<b style="background:#20404f"></b>low<b style="background:#e07b1a"></b>12 ft or more<b style="background:#b3261e"></b>giant. Dashed white line: the draft.</div>` +
-    ids.map((id) => { const p = PARKS[id]; return `<div class="c"><h2>${p.city}</h2><p>${p.reason[0].toUpperCase() + p.reason.slice(1)}.</p><div class="r"><div><div class="l">Plain draft</div>${plan(id, false, 142)}</div><div><div class="l">After its fixes</div>${plan(id, true, 254)}</div></div><ol>${p.story.map((t) => '<li>' + t + '</li>').join('')}</ol><div class="s">${strip(id)}<div class="t">The wall laid flat, left pole to right pole (height drawn double)</div></div></div>`; }).join('');
+    ids.map((id) => { const p = PARKS[id]; if (small) return `<div class="c" style="display:flex;margin-bottom:8px;padding:8px 6px"><div>${plan(id, true, 212)}</div><div style="font-size:13px;line-height:1.3;margin-left:6px"><b style="font-size:16px">${p.city}</b><div>${p.reason[0].toUpperCase() + p.reason.slice(1)}.</div><div style="color:#555;margin:4px 0">${p.story.join(' ')}</div>${strip(id, 176)}</div></div>`; return `<div class="c"><h2>${p.city}</h2><p>${p.reason[0].toUpperCase() + p.reason.slice(1)}.</p><div class="r"><div><div class="l">Plain draft</div>${plan(id, false, 142)}</div><div><div class="l">After its fixes</div>${plan(id, true, 254)}</div></div><ol>${p.story.map((t) => '<li>' + t + '</li>').join('')}</ol><div class="s">${strip(id)}<div class="t">The wall laid flat, left pole to right pole (height drawn double)</div></div></div>`; }).join('');
   const br = await chromium.launch(), pg = await br.newPage({ viewport: { width: W, height: 600 }, deviceScaleFactor: 2 });
   await pg.setContent(html); await pg.screenshot({ path: path.resolve(out), fullPage: true, type: 'jpeg', quality: 88 }); await br.close();
 })();

@@ -44,4 +44,4 @@
 
 New Mexico's first version (420 ft, 18 ft wall) gave 21 % fewer home runs, wrong for the thin-air park, so it was made less deep. It still sits above the owner's target of about +10 % runs: for the engine's step 12c.
 **Least sure:** whether 45 ft is too tall (MLB's tallest is 37), and how balls off it play: the engine has never had a wall that high.
-**Owner's verdict:** open.
+**Owner's verdict (Dec 23, 2026):** yes to all three: "Yup, draw the rest".
