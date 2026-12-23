@@ -17,8 +17,15 @@
 **Still wrong:** the glove is lumpy and too orange; the shirt's creases are a little too even; the hat is a plain dome; the face is only good from a distance; no name or number.
 **The owner said:** "The uniform is still a bit awkward, and the characters still kinda have that figurine  feel, which i want to avoid. Sorry for being abstract, ask for clarification if needed."
 
-## Look 1, third version (Dec 23, 2026): `look1c.jpg`, same command
+## Look 1, third version (Dec 23, 2026), not shown on its own: the owner's next note came first
 **Why it read as a figurine (by eye):** seen from above like a toy on a table; an empty dark room behind; soft glossy light; nothing darker where body parts meet; clothes fitted like a shell.
 **Changed (Claude's defaults):** the camera at chest height with a normal lens; a blurred wall and crowd behind, late-afternoon sun; body parts now shade each other and the ground; the shirt hangs over a real belt, sleeves are wide and loose, trousers gather on the shoe; creases uneven, some places taut and some gathered; muscle in the forearm and calf; skin that lets a little light through; a cap with an upright front and seams, a duller helmet with an ear hole; dirtier, thinner soles.
 **Still wrong:** the glove; the ears stand out; the crowd is only soft blotches; hands are simple; a few thin dark specks where cloth parts meet; no number or lettering.
+## Look 1, fourth version (Dec 23, 2026): `look1d.jpg`, same command; a close-up of the face, `look1d-close.jpg`
+**The owner said, before seeing the third:** "Another thing: they look too rigid. Cloth physics feel a bit off, but the body and face look too much like clay, not skin, which is important. Body proportions and width, angles feel a bit off too, and there seems to be no muscle or fat"
+**Body sizes, measured:** the US Army's 2012 survey (ANSUR II, public file of 4,082 men, tools.openlab.psu.edu), the 57 who are 72.5 to 75.5 in tall, 195 to 225 lb and under 38.5 in at the waist, scaled to 74 in. Real against ours, inches: chest width 11.7 against 16.6 (far too wide, now 12.6 without cloth); waist width 12.9, 13.0; hips 14.0, 14.0; neck around 15.8, now 15.6; upper arm bent 14.9, 14.5; wrist 7.2, 7.0; foot 11.4, ours was 11.3 with the shoe on, now 11.7. These are soldiers, not ballplayers; no table of ballplayers' girths was found.
+**Changed (Claude's defaults):** chest, shoulder and back muscle, a little belly; upper arm and forearm muscle that tightens as the elbow bends; thigh, knee and calf under the cloth; a new face (brow, cheekbones, jaw, nostrils, lips, eyes in sockets); skin with pores, a thin shine, redder spots, faint veins; sleeves and trousers sag, and loose cloth trails 45 ms behind the body (a simple trick, not a cloth simulation).
+**Cost on this computer (not a phone):** shaping one figure 8 to 9 ms, up from about 4; 12,700 to 14,500 points. Code 50.5 KB (21.6 KB zipped); motion data unchanged. Speeding it up comes with look 2.
+**Not changed:** the skeleton and its angles, which come from the motion files. Its shoulders sit about 2 in lower than the survey's: for the architect.
+**Still wrong:** the glove; the ear is a flat disc; shade on the face is blotchy up close; the shoulder nearest the camera is still a bit round; the crowd is soft blotches; hands simple; no number or lettering.
 **The owner said:** (waiting)
