@@ -8129,7 +8129,7 @@ Mean place and spread in inches and zone height, and heart / shadow / chase / wa
 - **For the owner:** "a flat four-seamer leans to a cutter or sinker" holds in MLB for the sinker (odds about 2.2 times higher for 1.7 in less ride) and isn't seen for the cutter.
 - **Sent together:** 1b (`r24/01b-shared-judge.md`, Opus medium, tools only) and 2b (`r24/02b-mix-engine.md`, Sonnet, measures an engine nothing is changing). Neither touches `js/`.
 
-## 458. Step 1b, one shared judge: DRAFT, the kit and the last test run still going (Dec 23, 2026; a cloud session on `claude/r24-01b-judge`)
+## 458. Step 1b, one shared judge: all five gates pass (Dec 23, 2026; a cloud session on `claude/r24-01b-judge`)
 
 **Result: built, tools only.** `git diff` on `js/` is empty; checksum **265673ac**. All five gates pass; gate 2 on 76 of its 104 lines, because its seasons had never been stored (below). Nothing is merged.
 
@@ -8157,16 +8157,16 @@ Mean place and spread in inches and zone height, and heart / shadow / chase / wa
 | 2. Movement's second try | **pass on what can be re-read**: 76 of 104 lines, all 76 with the old number and verdict; the only miss is the changeup's hanger, **2.564** against 2.51 |
 | 3. 3.7 as first written | **pass**: 30.0 / 34.4 / 32.5 % at 6 / 12 / 24 seasons, two-stage; `lint` names the bands that narrow with length: six whiff guards and both run-value guards |
 | 4. The unchanged head on the sweeper's rule | **pass, it fails**: 8 lines missed over seeds 104-148 (speed, ride, side, whiffs, use of ST and SL, platoon, run value); 0.0 % chance |
-| 5. Tests | **pass**: `test.js` (still running when this draft was saved); `gametest.js 1000 7` all checks passed, 265673ac; `boot-check.js` no console errors; `tools/tests/rule.test.js` (15) and `jobs.test.js` (2) are new |
+| 5. Tests | **pass**: `test.js` all 349 passed (332 before, 17 new); `gametest.js 1000 7` all checks passed, 265673ac; `boot-check.js` no console errors; `tools/tests/rule.test.js` (15) and `jobs.test.js` (2) are new |
 
 - **Gate 2, not re-read: the 28 lines of 3b** ("3b" and "3b rest", 14 each). They need seasons with every pitcher's own draws set to zero, which the architect's correction said not to play. All 28 passed in the old verdict, so they couldn't have added a miss there.
 - **How gate 2's seasons were made:** head and build of seeds 125-148 (spent) on the old engine (709832db, commit `3e6370e`) with the committed build patch. They are stored cut down to the sums the lines read (868 KB, `past/movement-2/`), so this doesn't have to be done again.
 - **Gate 3's draw:** the direct draw reads 55 / 73 / 85 %. Only the two-stage one agrees with the reader, as the architect predicted.
 
 **Beside it**
-- **The base kit:** (still running when this draft was saved)
+- **The base kit:** made again on 265673ac with the old kit's seeds and rule: `drift/kit-265673ac/` and **`base-r24b.json`**; the old kit and base are kept. The self-check reads 0 moves; two reshuffles on other seeds call 0.17 % of values moved (the old base: 0.42 %). Now two commands: `kit.sh` plays it, `pin.sh` writes the base (on the old kit it gives `base-r24.json` back byte for byte). **Compare with `--skip-time`:** this machine is about 1.6 times slower than the old kit's (seed 58 alone takes 79 s on the old engine and 83 s on this one; the old kit says 50). Five of the twelve seasons broke the 90-second cap while four ran at once, and nothing else; seed 58 played alone passes with the same numbers.
 - **`save-check.js`:** the check was stale, the export was right. The only wrong part was a hard-coded version 2 (now 4). It reads `B3.save.VERSION`, and a failure says which part differs. The whole check passes, with a full season at both sizes.
-- **`test.js --jobs=N`:** (still running when this draft was saved)
+- **`test.js --jobs=N`:** the files in N processes, the same text, order and exit code (`jobs.test.js`); the default is unchanged. Four at a time takes **3 min 41 s**; one at a time took 12 min 14 s here, on a busy machine. `manager.test.js` alone takes 3 min 27 s of it, so more processes won't help until that file is split.
 
 **Decided without the owner (all Claude's defaults)**
 - **The two-stage draw decides; a good build needs 85 %, a bad one at most 15 %.** 85 is the charter's; the 15 is mine: the same strictness the other way.
