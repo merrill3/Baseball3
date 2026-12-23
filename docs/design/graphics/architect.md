@@ -13,7 +13,7 @@ Plan the pieces with the owner, write each card, start each piece's session, rev
 
 ## Where things stand
 - **The ball:** in gold.
-- **The first player session** (session_01TDepacoNUuSB2ccuvxNcia, on `claude/graphics`): swing clip shown or about to be; it waits for the owner's verdict, makes small fixes, then finishes its hand-over in `log.md`. It has been told not to start the stick-figure line-up.
+- **The first player session** (session_01TDepacoNUuSB2ccuvxNcia, on `claude/graphics`): its hand-over is written in `log.md`; the owner's notes on the second clip are fixed, and the third clip is rendering for the verdict. Look at anything after commit b6bb002, then merge. It has been told not to start the stick-figure line-up.
 - **Next, in order:** the body (card 3), deliveries (card 5, before swings by the owner's wish), swings (card 4), the link to the engine, looks, 30 park sketches, one stadium, the other 29.
 - **The owner is collecting clips of six pitchers** for card 5: Gore, Yamamoto, Sale, Verlander, Tyler Rogers, Glasnow. Photos and clips are given in a session by the owner and never stored in the repository.
 

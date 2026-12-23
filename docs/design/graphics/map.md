@@ -18,8 +18,8 @@
 | # | Piece | Status |
 |---|---|---|
 | 1 | The ball | **in gold** (owner, Dec 23: "keep this ball ... Looking beyond my expectations so far!") |
-| 2 | The player, first session: one swing, one windup, the body | the owner is judging the swing; then it hands over |
-| 3 | **The body and its joints** (`cards/03-body.md`) | next |
+| 2 | The player, first session: one swing, one windup, the body | notes are in; the third swing clip is rendering, for the owner's verdict; then it hands over |
+| 3 | **The body and its joints** (`cards/03-body.md`) | next: waits for that verdict |
 | 4 | **Swings:** the one great one, then the different types (`cards/04-swings.md`) | after 5 |
 | 5 | **Deliveries:** the same (`cards/05-deliveries.md`) | **before 4** (the owner, Dec 23: "We need more focus on pitchers tbh"); waits on 3 and on references |
 | 6 | Linked to the engine's numbers | outline below |
@@ -40,3 +40,11 @@
 | Deliveries, inches | 1.6 at the leg lift | **0.0** at -400 ms | 6.8 | 2.9 |
 So batters differ in stance and finish and share one swing between; pitchers share everything but the arm's height.
 - **To fix, by card:** wrists bend up to 85 degrees just after contact (3); the pitcher's back foot slides 1.5 in, the leg stays up without moving for about half a second or more, the chest peaks 52 ms after the hips against about 13 in one study, and everything before the front foot lands is by eye (5).
+
+## The second look (Dec 23, the graphics architect, at commit b6bb002)
+*Before the hand-over, so not merged yet: whatever comes after this commit still gets a look. `motion.py check`, `audit.py` on all four batters and `distinct.py` rerun; stick figures looked at from the side and front (swing) and the side (pitch). No Blender render was made or judged here.*
+- **The swing holds up.** Every number sits on the measured professionals but one (the bat's peak, 4 ms late). By eye the load, stride, turn and finish run on without a dead moment.
+- **Fixed since the first review:** the wrist after contact (85 degrees then, 75 at most now).
+- **Better, not solved:** batters sharing one swing (4.0 in apart at -100 ms and 3.9 at contact, from 1.9 and 1.7; mostly posture).
+- **Not touched, all in card 5:** the pitcher's sliding back foot, the hanging leg, the late chest, the identical deliveries before landing.
+- **New, in card 3:** the pitcher's neck turns 120 degrees from the chest at the end of the leg lift, and the front knee folds to 152; the low croucher's front elbow jolts just after contact. `audit.py` doesn't cover the pitch, so nobody had seen the first two.
