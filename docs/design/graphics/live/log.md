@@ -79,4 +79,6 @@
 60 pictures a second leaves 16.7 ms each. Shaping one figure: 2.8 ms, was 5.7. This leaves out the graphics chip's own time: this computer has none, so its pictures a second mean nothing.
 **Data:** motion for one player 52 KB (about 24 KB zipped); 1,000 players about 50 MB if stored; worked out in the page from dials instead, an estimated 100 KB or less for everybody (not built). Drawing code 59 KB and the head 220 KB, once for everybody.
 **Checked:** from disk at 390x844 and 1280x800, both the page here and the one file: no errors, nothing loaded from outside, every button, step, drag, nothing off the screen. Not checked: any real phone; the page opened at its link.
-**The owner said:** (waiting)
+**The owner said:** "Thx! Your work here is done."
+**Not said:** how many pictures a second the phone showed, or in so many words that the look is good enough. The card is closed on the owner's word; the smoothness on a real phone is still an open number.
+**For the architect:** the owner's photos show longer strides and more lean than our motion; the skeleton's shoulders sit about 2 in lower than the body survey's; the owner has sent pitcher and hitter photos in this chat (not in the repository), useful for the pitch card.
