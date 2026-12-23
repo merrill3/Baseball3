@@ -8341,3 +8341,6 @@ MLB's 2024-26 side x count ratio for all eight types replaces `behind` and `putA
 - **Owner's choice:** one piece at a time in a fresh session from a one-page card, three looks (sketch, draft, final) with the owner's yes between, no pass chances or second readers; real packets only for repeat work once a look is settled. Order, cards and the review of the first session: `docs/design/graphics/map.md`.
 - **Reviewed:** the first graphics session stays inside its folder, remakes everything from scripts and matches the published measurements on nearly every number. **Its players hardly differ in motion:** 1.7 in apart at contact, 0.0 in before the front foot lands for pitchers.
 - Step 3's ship report takes **464**.
+
+### 463a. Graphics gets its own architect session (Dec 23, 2026; owner's choice)
+- The graphics architect owns `docs/design/graphics/` from here, on `claude/graphics-architect`; hand-off in `architect.md` there. This session keeps R. The one tie: the park shapes the owner picks come back as a data file before step 12c.
