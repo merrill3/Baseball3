@@ -29,6 +29,7 @@ def audit(n):
         for s in 'FB':                         # can the forearm and wrist hold the bat like this?
             if t<0 or (s=='B' and J['letgo']>.05): continue
             high(f'{s} grip past what an arm can do',M.strain(J,s),8,t); fl=M.anatomy(J,s)[2]; high(f'{s} palm bent',abs(fl),50,t)
+        t>-.21 and J['letgo']<.9 and high('back arm in the ribs',M.overlap(J,M.pace(t,st.get('batspeed',71.8)),st.get('girth',0)),1.4,t)      # inches, skin to skin, against the live body's trunk
         low('forearms cross',ss(J['elbF'],J['wrF'],J['elbB'],J['wrB']),2.6,t); low('knees together',np.linalg.norm(J['kneeF']-J['kneeB']),5.5,t)
         tw=A(J['sl']-J['up']*(J['sl']@J['up']),J['hl']-J['up']*(J['hl']@J['up'])); high('chest twisted from hips',tw,56,t)      # Morishita's measured hitter reaches 53
         nk=A(J['look']-M.Z*J['look'][2],J['sf']-M.Z*J['sf'][2]); high('neck turned from chest',nk,85,t)
