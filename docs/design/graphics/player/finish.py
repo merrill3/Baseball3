@@ -7,14 +7,14 @@ unit=M.unit; T=np.arange(0,.801,.02); N=len(T); S0=M.fitted_raw(); hinge=lambda 
 def ang(a,b): return math.degrees(math.acos(np.clip(unit(a)@unit(b),-1,1)))
 def seg(p,a,b): t=np.clip((p-a)@(b-a)/((b-a)@(b-a)),0,1); return np.linalg.norm(p-a-t*(b-a))
 def bdir(v): th,el=v*M.D; return np.array([math.cos(th)*math.cos(el),math.sin(th)*math.cos(el),math.sin(el)])
-B0=[M.body(S0['pelvis'](t),S0['py'](t),S0['ty'](t),*S0['lean'](t),S0['roll'](t),S0['obl'](t)) for t in T]; HD=[]
+BB=[[M.body(S0['pelvis'](t),S0['py'](t),S0['ty'](t)-k*M.TWO(t),*S0['lean'](t),S0['roll'](t),S0['obl'](t)) for t in T] for k in(0,1)]; B0=BB[0]; HD=[]
 for J,t in zip(B0,T): HD.append(J['sc']+unit(J['up']*.75+M.Z*.45+J['sf']*.12)*M.NECK)
 P0=[np.concatenate([unit(S0['elbF'](t)),unit(S0['elbB'](t))]) for t in T]; H0=np.array([S0['hand'](t) for t in T]); D0=np.array([bdir(S0['bat'](t)) for t in T]); K=lambda t,a,b,x,y:x+(y-x)*M.step(t,a,b)
 def solve(two,base=None):
     def res(x):
         X=x.reshape(N,12); out=[]; el={'F':[],'B':[]}
         for i,t in enumerate(T):
-            J=dict(B0[i]); J['miss']=[]; h,b=X[i,:3],unit(X[i,3:6]); r=[]; sh=J['shF'].copy(); l,f,u=J['sl'],J['sf'],J['up']
+            J=dict(BB[int(two)][i]); J['miss']=[]; h,b=X[i,:3],unit(X[i,3:6]); r=[]; sh=J['shF'].copy(); l,f,u=J['sl'],J['sf'],J['up']
             wh=K(t,.06,.22,.5,14); wb=K(t,.06,.22,.03,.9)
             if base is not None: hb,bb=base[i,:3],unit(base[i,3:6]); wh=K(t,.12,.3,.2,14); wb=K(t,.12,.3,.02,.9)
             else: hb,bb=H0[i],D0[i]
@@ -24,13 +24,15 @@ def solve(two,base=None):
                 r.append((np.linalg.norm(p)-1)*1.)
                 if s=='B' and not two and t>.2: el[s].append(J['shB']*0); r+=[0]*10; continue
                 M.armik(J,s,g,unit(p),b); e,w,a=J['elb'+s],J['wr'+s],J['sh'+s]; ua=unit(e-a); el[s].append(e)
-                lim=(128,62,-.35,.0) if s=='F' else (125,62,-.70,.42)
-                r+=[hinge(M.ELB(J,s)-lim[0])/5,hinge(ang(w-e,g-w)-lim[1])/7,hinge(lim[2]-sg*ua@l)/.06,hinge(lim[3]-ua@f)/.06,J['miss'][-1]*3]
+                ot=K(t,.04,.2,-.35,.5); lim=(K(t,.0,.1,128,112),60,ot,.0) if s=='F' else (118,60,-.72,.42)
+                r+=[hinge(M.ELB(J,s)-lim[0])/5,hinge(ang(w-e,g-w)-lim[1])/7,hinge(lim[2]-sg*ua@l)/.06,hinge(lim[3]-ua@f)/.06+hinge(ua@u-(.22 if s=='B' and t>.24 else 1))/.12,J['miss'][-1]*3]
                 r+=[hinge(8-seg(e,J['pc'],J['sc'])),hinge(7.5-seg(w,J['pc'],J['sc'])),hinge(7.8-np.linalg.norm(w-HD[i])),hinge(8-np.linalg.norm(g-HD[i])),hinge(5.5-seg(.5*(e+w),J['shF'] if s=='B' else J['shB'],J['sc']))]
+            r+=[hinge(K(t,.14,.3,-20,3.5)-(.5*(J['elbF']+J['wrF'])-.5*(J['elbB']+J['wrB']))@l)/1.5,hinge(K(t,.14,.3,-20,-.5)-(J['handF']-J['handB'])@l)/1.] if two else [0,0]       # side by side, not crossed
+            r.append(hinge(5.5-np.linalg.norm(.5*(J['elbF']+J['wrF'])-.5*(J['elbB']+J['wrB']))) if two or t<=.2 else 0)
             k=h-b*5
             for q in(10,18,26,33): p=k+b*q; r+=[hinge(7.5-np.linalg.norm(p-HD[i]))/1.5,hinge(8.5-seg(p,J['pc'],J['sc']))/1.5,hinge(5-np.linalg.norm(p-sh))/1.5]
             w=M.step(t,.2,.36)                                            # where the stills finish: hands beside and above the front shoulder, the bat lying back, near level
-            goal=sh+(l*1.5+f*7.5+u*5.5 if two else l*17+f*3-u*-1.5); r+=list(w*(h-goal)/(4 if two else 3)); r+=list(w*(b-unit(np.array([.25,-1,-.05 if t<.45 else -.4]) if two else np.array([.15,-1,-.12 if t<.45 else -.5])))/.45)
+            goal=sh+(l*3+f*9+u*6.5 if two else l*17+f*3-u*-1.5); r+=list(w*(h-goal)/(4 if two else 3)); r+=list(w*(b-unit(-f*.85+l*.1+u*(.5 if t<.4 else .25) if two else np.array([.15,-1,-.12 if t<.45 else -.5])))/.45)
             r.append(0 if two else w*(M.ELB(J,'F')-28)/15); out.append(r)
         out=np.array(out); P=np.hstack([X[:,:3],X[:,3:6]*18,np.array(el['F'])]+([np.array(el['B'])] if two else [])); q=np.maximum(.04,0)
         a=(P[2:]-2*P[1:-1]+P[:-2])*np.array([.8 if t<.12 else 1.3 for t in T[1:-1]])[:,None]; pp=(X[1:,6:]-X[:-1,6:])*2.
@@ -41,7 +43,7 @@ def solve(two,base=None):
     for i in range(N): sp[i*m:(i+1)*m,i*12:(i+1)*12]=1
     for i in range(N-2): sp[N*m+i*c:N*m+(i+1)*c,i*12:(i+3)*12]=1
     for i in range(N-1): sp[N*m+(N-2)*c+i*6:N*m+(N-2)*c+(i+1)*6,i*12:(i+2)*12]=1
-    s=least_squares(res,x0,jac_sparsity=sp,max_nfev=120); print('two' if two else 'one','cost',round(s.cost,1),'steps',s.nfev); return s.x.reshape(N,12)
+    s=least_squares(res,x0,jac_sparsity=sp,max_nfev=45,ftol=1e-4); print('two' if two else 'one','cost',round(s.cost,1),'steps',s.nfev); return s.x.reshape(N,12)
 def pack(X):
     b=np.array([unit(v) for v in X[:,3:6]]); th=np.degrees(np.unwrap(np.arctan2(b[:,1],b[:,0]))); th+=360*round((S0['bat'](0)[0]-th[0])/360); el=np.degrees(np.arcsin(b[:,2]))
     return dict(hand=X[:,:3].round(2).tolist(),bat=np.stack([th,el],1).round(2).tolist(),elbF=[unit(v).round(3).tolist() for v in X[:,6:9]],elbB=[unit(v).round(3).tolist() for v in X[:,9:12]])
