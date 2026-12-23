@@ -9046,3 +9046,6 @@ No old test changed. Four new ones in `manager.test.js`: the choice by side (a s
   - 🚩 **A build of 4b2 needs the owner's OK,** asked with the reach check's numbers. If nothing reaches, it closes again with its limit named, and Game Calling and the tunnel stay waiting.
 - **What waits on it:** hanging pitches (5, 6) read where pitches end up. If 4b2 closes, they are read on today's aim.
 - **The team names job** (`docs/overhaul/r24/team-names.md`, Sonnet, report 475b) runs beside 4b's trial: it changes no play (its checksum must not move), so two engine builds never run at once.
+
+## 476. DRAFT Step 4b's trial, strikes by count (Dec 23, 2026; a cloud session on `claude/r24-04b-strikes`)
+Being written; the runs so far are in `tools/lib/audit/r24-04b/out/`.
