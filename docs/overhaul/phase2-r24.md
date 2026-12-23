@@ -635,3 +635,6 @@ Not changed: who counts as healthy each morning, the signings, the 13-of-a-kind 
 - **The changeup's hang goes in too:** `MOVE.scType.CH` from 1 to about 0.8, fitted to MLB 2021-26's 1.95 [1.60, 2.29] (`state.md` 446).
 - **Every type by side x count (8 x 2 x 12 cells) is read,** six seasons making the thin ones (3-0, 0-2 splitters) usable.
 **Goal "mix", 0 of 2 tries. Order: b → f → e → c.**
+
+### 3.9 R2.4a again: movement, the third and last try (owner's choice, Dec 23; `state.md` 446; written in full after R2.4f)
+`r24a2/build2.patch` rebased on the engine with the sweeper and the mix, with the changeup's hang on MLB's by `MOVE.scType.CH`. First a reach check on spent seasons (at least 85 % to pass, resampled first), its plan through the second reader, then one build and one judge on fresh seeds. The first try's gates stay; none is loosened. Under 85 %: movement closes for good. **Order now: b → f → a (third try) → e → c.**

@@ -7827,3 +7827,4 @@ The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread 
 - **Setting the dial in the shipped game** is ordinary calibration and goes into R2.4f either way (Claude's default), because that step changes who sees changeups.
 - **Lesson:** "no lever" is a claim and needs a search of the engine's per-type tables, listed, before it decides anything.
 - **The owner agreed to R2.4f's defaults** (443 and the data split), and gave two ideas, now backlog items 23 and 24.
+- **Owner's choice (Dec 23): movement reopens after the pitch-mix step,** as its third and last try, with the chance check at 85 % first (door A's third condition; charter 5.11 R2).
