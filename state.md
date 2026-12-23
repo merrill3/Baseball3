@@ -8128,3 +8128,24 @@ Mean place and spread in inches and zone height, and heart / shadow / chase / wa
 - **Rulings (Claude's defaults):** arsenal sizes target 2024-26's mean (4.91 and 3.83), as every other moving number does, not 2026 alone: one season alone is what 447 warned about. The two amendments made during the run touch no fork line and are accepted. Steps 4 and 4b use tables, not an added rule.
 - **For the owner:** "a flat four-seamer leans to a cutter or sinker" holds in MLB for the sinker (odds about 2.2 times higher for 1.7 in less ride) and isn't seen for the cutter.
 - **Sent together:** 1b (`r24/01b-shared-judge.md`, Opus medium, tools only) and 2b (`r24/02b-mix-engine.md`, Sonnet, measures an engine nothing is changing). Neither touches `js/`.
+
+### 457a. The owner's question: movement rebuilt from spin, seams added on their own (Dec 23, 2026)
+- **Today** (read in `pitch.js` 175-191 and `tune.js` 463-468): a break is a fitted sum of speed, arm angle and extension, then Spin's nudge, Mastery's inches and a hidden draw. The rpm shown moves no ball; rpm and break are drawn side by side.
+- **MLB** (412): spin explains most of the movement along its own push (R2 0.93 on 2026 with one factor a type); what is left there still repeats (r 0.72 to 0.81, SD 0.95 to 1.84 in); the seam part repeats too.
+- **Claude's default:** compare it with the saved build in scratch before step 7 is sent. Not a new step; no `js/` change now.
+
+### 457b. A check of the plan, asked by the owner (Dec 23, 2026)
+- **Found and fixed:** 1b's brief named three things that don't exist (movement try 2's stored seasons, a `drift/README`, and where to get MLB's raw pitches); corrected by a message to that session while it was still reading. The ready-to-send gate now checks that every named input exists, for every step, tools included. The merge 6fd4f53 was pushed with conflict markers in `outcomes.md` for two minutes (fixed in the next commit).
+- **Missing from the map, now on it:** step 4b as its own row; step 7's question with the spin-first trial; the owner's direction that heavy reliever use must cost something (it was only in the backlog).
+- **Checked and fine:** the last six merges lost no content (the lines missing are ones reworded on purpose); `js/` is untouched by both running steps; `main` is untouched since Dec 14.
+
+### 457c. The parks are too alike (Dec 23, 2026; raised by the owner)
+- **The owner:** "too many of them are uniform and symmetrical compared to actual mlb", where nearly every park is uneven by design or by later building work, often with the club's own players in mind.
+- **Measured** from `js/core/teams.js`, distance to the left against the right every 5 degrees: **28 of 30 parks are within 6 ft everywhere, 22 of them exactly even or nearly so (mean gap under 0.5 ft).** Only The Corner Lot and Loop Field are truly uneven (up to 35 and 39 ft). Most of the 30 are one shape: about 330 / 374 / 400 / 374 / 330, wall 8 to 10 ft.
+- **It loosens an earlier owner's choice** ("mild variety", Session 25) toward more variety; how much is for the owner to see and pick.
+- **Claude's defaults:** its own step, 12c, after the players and before R2.5b, because fences move home runs and doubles; the shapes are drawn beforehand from MLB's range of distances, wall heights and unevenness, invented and not copies.
+- **Clubs rebuilding their fences to suit their players** is a franchise feature: logged for the Front Office talks, not in R.
+
+### 457d. A graphics session beside R (Dec 23, 2026)
+- **Owner's choice:** a separate graphics session now, in this order: the ball, one player (a swing and a windup), sketches of 30 new park shapes, one finished stadium; the toys are to be used. This loosens "finish R first" for art only; nothing goes into the game until R ends.
+- Brief: `docs/design/graphics/brief.md`; branch `claude/graphics`; it changes nothing outside that folder and keeps its own log, so it can't touch R's results. Opus medium (Claude's default, by the owner's rule for packets).

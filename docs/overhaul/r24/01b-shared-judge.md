@@ -15,13 +15,13 @@
 5. `seeds.json`: which seeds are spent, by which step, and which are reserved.
 
 ## Beside it (small, each its own commit)
-- **The base kit re-pinned** to the engine with the sweeper (checksum 265673ac), as `drift/README` or R2.4t's report (state 393) did it; the old kit kept.
+- **The base kit re-pinned** to the engine with the sweeper (checksum 265673ac), as R2.4t's report (state 393) and `drift/drift.js` did it; the old kit kept.
 - `tools/e2e/save-check.js`: made to expect today's save version by reading `B3.save.VERSION`, and its "export: wrong contents" failure explained. If the export itself is wrong, stop and report; don't change the check to pass.
 - `tools/test.js --jobs=N`: runs the test files in N processes with the same output and the same exit code; the default stays as it is.
 
 ## It must reproduce the past (the gates)
 1. The sweeper's rule as a file: the same 28 verdicts as `r24b2/out/judge.txt`, and the chance to pass 95.0 % at 12 seasons (within 1 point: the resampling is random).
-2. Movement's second try: the same single miss (the changeup's hanger, 2.564 against 2.51) from its stored seasons.
+2. Movement's second try: the same single miss (the changeup's hanger, 2.564 against 2.51). *Corrected Dec 23, after sending: its seasons were never stored, so the head and the build are remade on the old engine for the spent seeds 125 to 148; lines that need the no-Mastery arms are listed as not re-read.*
 3. **The rule of `phase2-r24.md` 3.7 as first written,** before its reader: `chance` puts it far under 85 % (the reader read 28 to 38), and `lint` names the band that narrows with the judge's length.
 4. The unchanged head fails the sweeper's rule.
 5. `node tools/test.js`, `gametest.js 1000 7` and `boot-check.js` pass; checksum 265673ac; a test file for `rule/` in `tools/tests/`.
