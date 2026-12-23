@@ -31,7 +31,7 @@
 | 2 | The player, first session: one swing, one windup, the body | hips-then-chest and weight shift: "Looking good" (owner, sticks). Now fixing three faults: front shoulder too high, front elbow dropping too fast, and the check that missed them; then it hands over |
 | 2b | **Players drawn live, a small test** (`cards/02b-live.md`) | **done** and merged (owner, Dec 23: "done well"). **60 pictures a second on the owner's phone** ("Oh 60 pictures a second BTW"). It carries on as card 3 |
 | 2c | **The stance after MLB's data** (`cards/02c-stance.md`) | after 2 is handed over (the owner, Dec 23: "Address the oddities first, then model stance after mlb data"); can run beside 3, with the owner's yes |
-| 3 | **The body, hips first** (`cards/03-body.md`) | **running**, moved up: the owner asked for a new session because the render is "kinda inhuman, especially at the hips" |
+| 3 | **The body, hips first** (`cards/03-body.md`) | **running**: look 1 (the shape) has the owner's yes, "Yes, add the uniform"; look 2, the uniform, is being made, moved up: the owner asked for a new session because the render is "kinda inhuman, especially at the hips" |
 | 4 | **Swings:** the one great one, then the different types (`cards/04-swings.md`) | after 5 |
 | 5 | **Deliveries:** the same (`cards/05-deliveries.md`) | **before 4** (the owner, Dec 23: "We need more focus on pitchers tbh"); waits on 3 and on references |
 | 6 | Linked to the engine's numbers | outline below |

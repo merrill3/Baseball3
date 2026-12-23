@@ -28,3 +28,5 @@
 **Joint limits to bring inside here** (moved from card 3, Dec 23; the architect's count): pitcher's neck at the end of the leg lift 120 degrees (limit 85); front knee in the leg lift 152 to 154 and back knee after release 132 (limit 125). `audit.py` does not cover the pitch yet: make it, first.
 
 **From the live test (Dec 23):** the owner sent 17 pitcher and hitter photos in that session's chat (session "2b: players drawn live"; not in the repository). It read longer strides and more lean in them than our motion has. The swing session's and this card's measurements decide, not the photos alone.
+
+**The owner on the pitcher (Dec 23, on the body's look 1):** "Although pitchers neck angle looks a bit unnatural, and the pitching motions look rigid". So this card has two named faults: the neck (120 degrees, above) and the stiffness. The swing session also found the pitcher's shoulder line drawn at the wrong tilt, the same double-counted lean as in the swing: 16 degrees glove side down at release where its key says 6 (`log.md` on `claude/graphics`). Fix that first.
