@@ -12,6 +12,19 @@
 **What to ask for:** for each pitcher, from the side (the open side, facing the throwing arm's front) and if possible from behind: set, top of the leg lift, hands apart, front foot landing, arm laid back, release, finish. Side video beats all of it, because it gives the timing: ask for the frame rate, or whether it is slowed down.
 **The six the owner is collecting** (measured arm angle, extension, 2024-26): Gore 46, 6.9 ft (high leg kick); Yamamoto 43, 6.5 (hardly any); Sale 10, 6.5 (low, long arm); Verlander 55, 6.0 (upright, very high release); T. Rogers -62, 6.1 (submarine, released 1.2 ft up); Glasnow 57, 7.4 (long reach). To learn motion from, never to copy, and never stored in the repository.
 
+**Pitching is its own thing** (the owner, Dec 23: "Its high time we admitted pitching and batting mechanics differs wildly though"). What follows from it (the architect's defaults):
+- The pitch gets its own motion file, its own checks and its own studies. It shares only the skeleton's bone lengths, the joint limits and the drawing with the swing. A fix made for the batter never carries over by itself (on Dec 23 the batter's new head place briefly moved the pitcher's head too).
+- Pitchers differ more from each other than one average with dials can show. So build whole deliveries first, each solved from its own reference and the studies, and let dials vary a pitcher only around one of them.
+
+**The first three clips** (screen recordings the owner sent the architect, Dec 23; not in the repository; the owner attaches them again in this card's session). Seen by the architect as one frame every quarter to third of a second:
+| | Clip | Good for | Watch out |
+|---|---|---|---|
+| Sale | left-hander, square from the open side, slowed down | everything from leg lift to finish | how much it is slowed is not known |
+| Yamamoto | right-hander, square from the open side, slowed down | everything; the foot is barely lifted | the same; the camera follows a little |
+| Gore | left-hander, seen at an angle from the plate's side, slowed down | the high kick, the hands going up over the head with it, the rhythm | too much of an angle to measure lengths and most joint angles; an amateur clip, class of 2017, so not today's delivery |
+Find the slow-down before using any timing: from front foot landing to release takes about 0.15 s in published studies (look the figure up and name the source), so count the frames between them. By eye that part is about 2 s of the Sale clip and 1.3 s of the Yamamoto clip.
+What all three show and ours lacks, by eye, to be measured: the hips are already moving toward the plate while the front leg is still coming down; the body sinks onto the back leg on the way; the front foot swings out and around, not straight down and out; the chest stays turned and back until the front foot is down; the back leg flies up high behind after release and the body keeps going. Something is always moving.
+
 **Good already:** at landing, lay-back and release the pitch sits on published averages of elite pitchers. **All of the first review's pitching problems are still there** (that session worked on the swing):
 - the back foot slides 1.5 in while it should be planted;
 - the leg hangs: the front foot stays within an inch of its top for about 0.3 s, and within about 3 in for half a second;
