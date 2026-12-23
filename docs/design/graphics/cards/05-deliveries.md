@@ -24,3 +24,5 @@
 
 **Tested on the first session's model** (Dec 23): asked for arm angles from -60 to 66 degrees, the hand comes out within 7 degrees and at a sensible height (1.9 to 6.1 ft), so sidearm to over the top is within reach of one skeleton. It gets there by tipping the trunk and the arm around release only; the rest stays the same for all, which is what the base motions are for.
 **Submarine: a kind of its own, for fun** (the owner, Dec 23), made last and not needed for done. The engine can't make one today: its lowest arm angle is -18 degrees.
+
+**Joint limits to bring inside here** (moved from card 3, Dec 23; the architect's count): pitcher's neck at the end of the leg lift 120 degrees (limit 85); front knee in the leg lift 152 to 154 and back knee after release 132 (limit 125). `audit.py` does not cover the pitch yet: make it, first.
