@@ -9,10 +9,10 @@
 |---|---|---|---|---|---|
 | | **A. The missing pitch** | | | | |
 | 1 | The sweeper | Does it fly, miss bats and split by side like MLB's? | ship | R2.4b, 3.7 | **done, shipped on try 1** (445, 456) |
-| 1b | One shared judge | Can one tool test any step's rule before the step is sent? (tools only) | tooling | the routine's T1 | sent (`01b-shared-judge.md`) |
+| 1b | One shared judge | Can one tool test any step's rule before the step is sent? (tools only) | tooling | the routine's T1 | **done** (458, 462): `tools/lib/audit/rule/` |
 | | **B. What gets thrown** | | | | |
 | 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | **done** (454, 459, 460) |
-| 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | 0 of 2 |
+| 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | the trial sent (`03-arsenals.md`); 0 of 2 used |
 | 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | 0 of 2 |
 | 4b | Aim | Do pitches end up where MLB's do, by type, side and count? | ship; **in** (459: place 2.5 in and height 2.8 in off, limit 1) | 351, 361 | 0 of 2 |
 | 4c | The platoon edge | Is facing the opposite hand worth to a hitter what it is in MLB? (ours is about half) | measure first, then ship | new, 460 | 0 of 2 |
@@ -46,7 +46,7 @@
 
 7b. **When a question comes up, the answer is to match MLB** (owner's rule, Dec 23: "my response for most of these questions will just be to match mlb"). Claude decides it so and reports it. 🚩 **Big decisions MLB's data can't answer go to the owner, to be discussed together** (owner's rule, Dec 23): how something should look, feel or play, or which of two good things to give up. Claude brings the options and a pick, and doesn't build on it until they've talked. Small ones stay Claude's (labelled). **Also still asked:** merging to `main`; a try beyond the rules; dropping or changing an owner's choice.
 8. **Step numbers never change.** A new step takes a letter (7b), so older notes stay right.
-9. **Every ship step also guards** the season's time (90 s), the save's size (about 3.6 MB) and old saves. It matters most in 1, 3, 7b and 8, which add saved data.
+9. **Every ship step also guards** the season's time (90 s), the save's size (3.96 MB with the sweeper) and old saves. It matters most in 1, 3, 7b and 8, which add saved data.
 9b. **The by-pitch card** (the owner's question, Dec 23: "why are we using whiffs as our only realism measure"): every ship step prints, for all eight types beside MLB's seasons: whiffs, chase, ground balls / liners / fly balls / popups, exit speed, hard-hit %, batting average against, wOBA against and run value. Read and reported; what a step gates is its own business. 7c and R2.5m judge the whole card.
 10. **After 7, steps 4's and 6's rows are read again** (movement changes both); after 12, 3's and 4's.
 
@@ -85,8 +85,8 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | The sweeper is about 1 mph slow (81.6 against 82.5) | 445 | 3 |
 | Relievers' roles go by the Overall, which likes a sweeper (+1.8) | 445 | 3 (watched), R2.5c |
 | The pitch ladder makes no sweeper, so its hanger can't be read | 445 | 5 |
-| `e2e/save-check.js` expects save version 2 | 445 | 1b (small fix beside it) |
-| The base kit is pinned to the old engine | 445 | 1b, before step 3 |
+| `e2e/save-check.js` expects save version 2 | 445 | done (458) |
+| The base kit is pinned to the old engine | 445 | done (458: `base-r24b.json`; compare with `--skip-time`) |
 | Mastery worth more on a sweeper than a slider | 441 | 6 |
 | The sweeper's whiffs rise about 1 point once it goes mostly to same-side batters: refit `TYPE.ST.reach` | 444 | 4 |
 | Pitchers given a sweeper gain Overall (relievers +1.8) | 444 | R2.5c |

@@ -1,0 +1,23 @@
+                               s62   pooled
+runs a team-game             4.381    4.381
+HR                           1.110    1.110
+doubles                      1.530    1.530
+triples                      0.131    0.131
+mean LA                      13.30    13.30
+K %                          22.95    22.95
+GIDP                         0.615    0.615
+pop-ups                      2.650    2.650
+95+ fly balls                2.232    2.232
+opposite FB HR %              6.99     6.99
+opposite FB 100+ %            8.39     8.39
+95+ FB pull %                 45.0     45.0
+whiff FF                      22.2     22.2
+whiff SI                      13.8     13.8
+whiff FC                      23.1     23.1
+whiff SL                      33.4     33.4
+whiff CU                      33.0     33.0
+whiff CH                      32.0     32.0
+whiff FS                      35.8     35.8
+hitter-seasons 294 (low tercile 92): in-play slope -1.77, whole -1.03, low in-play -2.92
+low tercile bloops hit: s62 0.627, all 0.627
+low tercile weak FB hit: s62 0.253, all 0.253

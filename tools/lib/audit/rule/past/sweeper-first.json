@@ -1,0 +1,81 @@
+{
+ "schema": "b3-rule/1",
+ "step": "r24b",
+ "note": "phase2-r24.md 3.7 as first written, before its reader (r24b-reader.md): gate 5 'no farther than the head, or within 0.5', the whiff and run-value guards in standard errors at the judge's length, no lever for the curve's whiffs. Fitting seasons: round 1's, the reader's own point (the curve's reach unmoved), on the reader's six seeds.",
+ "title": "The sweeper ships, first draft",
+ "levers": {
+  "TYPE.ST.reach": "sweeper whiffs",
+  "TYPE.SL.reach": "slider whiffs",
+  "TYPE.ST.side": "the sweeper's platoon gap",
+  "GEN.sweeper": "who throws one",
+  "CPU.pitch.use.FF": "use of FF",
+  "CPU.pitch.use.SI": "use of SI",
+  "CPU.pitch.use.FC": "use of FC",
+  "CPU.pitch.use.SL": "use of SL",
+  "CPU.pitch.use.ST": "use of ST",
+  "CPU.pitch.use.CU": "use of CU",
+  "CPU.pitch.use.CH": "use of CH",
+  "CPU.pitch.use.FS": "use of FS"
+ },
+ "seeds": {
+  "fit": "104-109",
+  "judge": "149-160",
+  "reserved": "79-90, 97-99"
+ },
+ "seasons": {
+  "dir": "tools/lib/audit/r24b2/out/seasons",
+  "fit": {
+   "head": "head",
+   "build": "b1"
+  },
+  "judge": {
+   "head": "jhead",
+   "build": "jbuild"
+  }
+ },
+ "sums": [
+  {
+   "of": [
+    "types/FF/usage",
+    "types/SI/usage",
+    "types/FC/usage",
+    "types/SL/usage",
+    "types/ST/usage",
+    "types/CU/usage",
+    "types/CH/usage",
+    "types/FS/usage"
+   ],
+   "is": 100
+  }
+ ],
+ "lines": [
+  {"id":"1 ST speed","kind":"gate","read":"move/ST/v","seasons":"judge","band":[81.49,83.55],"reason":"the type's own table, set to MLB's before the rule (441); nothing in this step moves it","mlb":{"value":82.52,"seasons":[2025],"interval":[81.49,83.55]},"off":2},
+  {"id":"1 ST ride","kind":"gate","read":"move/ST/ivb","seasons":"judge","band":[0.15,1.6],"reason":"the type's own table, set to MLB's before the rule (441); nothing in this step moves it","mlb":{"value":0.74,"seasons":[2025],"interval":[0.15,1.6]},"off":2},
+  {"id":"1 ST side","kind":"gate","read":"move/ST/hb","seasons":"judge","band":[-16.32,-11.3],"reason":"the type's own table, set to MLB's before the rule (441); nothing in this step moves it","mlb":{"value":-13.81,"seasons":[2025],"interval":[-16.32,-11.3]},"off":4},
+  {"id":"2 ST whiff","kind":"gate","read":"types/ST/whiff","seasons":"judge","band":[30.46,32.86],"lever":"TYPE.ST.reach","mlb":{"value":31.66,"seasons":[2025],"interval":[30.46,32.86]},"off":2},
+  {"id":"3 SL whiff","kind":"gate","read":"types/SL/whiff","seasons":"judge","band":[32.05,34.12],"lever":"TYPE.SL.reach","mlb":{"value":33.13,"seasons":[2025],"interval":[32.05,34.12]},"off":2},
+  {"id":"4 use ST","kind":"gate","read":"types/ST/usage","seasons":"judge","band":[6.8,8.7],"lever":"CPU.pitch.use.ST","mlb":{"value":7.7,"seasons":[2025],"interval":[6.8,8.7]},"off":2},
+  {"id":"4 use SL","kind":"gate","read":"types/SL/usage","seasons":"judge","band":[13.3,15.6],"lever":"CPU.pitch.use.SL","mlb":{"value":14.4,"seasons":[2025],"interval":[13.3,15.6]},"off":2},
+  {"id":"6 ST platoon","kind":"gate","read":"types/ST|same/whiff - types/ST|opp/whiff","seasons":"judge","band":[4.61,8.35],"lever":"TYPE.ST.side","mlb":{"value":6.5,"seasons":[2025],"interval":[4.61,8.35]},"off":4},
+  {"id":"g runs","kind":"guard","read":"line/league.runs","seasons":"judge","band":[4.285,4.615]},
+  {"id":"g HR","kind":"guard","read":"line/league.hr","seasons":"judge","digits":3,"band":[1.0399,1.2401]},
+  {"id":"g K%","kind":"guard","read":"line/league.k_pct","seasons":"judge","band":[21.785,23.215]},
+  {"id":"g BB%","kind":"guard","read":"line/league.bb_pct","seasons":"judge","band":{"head":0.3025}},
+  {"id":"g whiff","kind":"guard","read":"line/whiff","seasons":"judge","band":{"head":0.98483}},
+  {"id":"g BABIP","kind":"guard","read":"line/babip","seasons":"judge","digits":4,"band":{"head":0.00572}},
+  {"id":"g whiff FF","kind":"guard","read":"types/FF/whiff","seasons":"judge","band":{"head":{"se":2,"at":"judge","min":0.5}}},
+  {"id":"g whiff SI","kind":"guard","read":"types/SI/whiff","seasons":"judge","band":{"head":{"se":2,"at":"judge","min":0.5}}},
+  {"id":"g whiff FC","kind":"guard","read":"types/FC/whiff","seasons":"judge","band":{"head":{"se":2,"at":"judge","min":0.5}}},
+  {"id":"g whiff CU","kind":"guard","read":"types/CU/whiff","seasons":"judge","band":{"head":{"se":2,"at":"judge","min":0.5}}},
+  {"id":"g whiff CH","kind":"guard","read":"types/CH/whiff","seasons":"judge","band":{"head":{"se":2,"at":"judge","min":0.5}}},
+  {"id":"g whiff FS","kind":"guard","read":"types/FS/whiff","seasons":"judge","band":{"head":{"se":2,"at":"judge","min":0.5}}},
+  {"id":"5 use FF","kind":"gate","read":"types/FF/usage","seasons":"judge","band":{"mlb":32,"no_farther":0,"or_within":0.5},"lever":"CPU.pitch.use.FF","mlb":{"value":32,"seasons":[2025]},"off":4},
+  {"id":"5 use SI","kind":"gate","read":"types/SI/usage","seasons":"judge","band":{"mlb":15.6,"no_farther":0,"or_within":0.5},"lever":"CPU.pitch.use.SI","mlb":{"value":15.6,"seasons":[2025]},"off":4},
+  {"id":"5 use FC","kind":"gate","read":"types/FC/usage","seasons":"judge","band":{"mlb":7.5,"no_farther":0,"or_within":0.5},"lever":"CPU.pitch.use.FC","mlb":{"value":7.5,"seasons":[2025]},"off":4},
+  {"id":"5 use CU","kind":"gate","read":"types/CU/usage","seasons":"judge","band":{"mlb":9,"no_farther":0,"or_within":0.5},"lever":"CPU.pitch.use.CU","mlb":{"value":9,"seasons":[2025]},"off":4},
+  {"id":"5 use CH","kind":"gate","read":"types/CH/usage","seasons":"judge","band":{"mlb":10.4,"no_farther":0,"or_within":0.5},"lever":"CPU.pitch.use.CH","mlb":{"value":10.4,"seasons":[2025]},"off":4},
+  {"id":"5 use FS","kind":"gate","read":"types/FS/usage","seasons":"judge","band":{"mlb":3.4,"no_farther":0,"or_within":0.5},"lever":"CPU.pitch.use.FS","mlb":{"value":3.4,"seasons":[2025]},"off":2},
+  {"id":"g rv SL","kind":"guard","read":"types/SL/rv100","seasons":"judge","digits":3,"band":{"mlb":[-0.27,0.04],"no_farther":{"se":2,"at":"judge"},"head_read":"types/SL/rv100","head_mlb":[-0.27,0.04]}},
+  {"id":"g rv ST","kind":"guard","read":"types/ST/rv100","seasons":"judge","digits":3,"band":{"mlb":[-0.28,0.15],"no_farther":{"se":2,"at":"judge"},"head_read":"types/SL/rv100","head_mlb":[-0.27,0.04]}}
+ ]
+}

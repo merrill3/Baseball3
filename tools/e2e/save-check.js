@@ -81,7 +81,8 @@ const URL = pathToFileURL(path.join(ROOT, 'index.html')).href;
     const raw = fs.readFileSync(file);
     if (!(raw[0] === 0x1f && raw[1] === 0x8b)) bad('export is not gzip (' + dl.suggestedFilename() + ')');
     const save = JSON.parse(zlib.gunzipSync(raw).toString('utf8'));
-    if (save.app !== 'baseball3' || save.saveVersion !== 2 || save.season.day !== 7) bad('export: wrong contents');
+    const version = await page.evaluate(() => B3.save.VERSION); // today's, so a new save version doesn't fail this check
+    if (save.app !== 'baseball3' || save.saveVersion !== version || save.season.day !== 7) bad('export: wrong contents (app ' + save.app + ', version ' + save.saveVersion + ' of ' + version + ', day ' + save.season.day + ')');
 
     // Sim today, then Delete (the welcome page) and Restore backup bring it back.
     await page.click('[data-act="sim-today"]');

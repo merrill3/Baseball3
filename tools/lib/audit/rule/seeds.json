@@ -1,0 +1,21 @@
+{
+ "schema": "b3-seeds/1",
+ "note": "Season seeds and who read them. Spent: played and read, so no judge may use them (fitting and tests may). Reserved: never read, kept out on purpose. A seed in neither list is free: no use was found in state.md or tools/lib/audit on Dec 23, 2026 (76-78, 94-96, 100, 161 and up). After a judge, add its seeds here in the same commit as its verdict. League seeds with no games (gate 7's 101-130) don't count.",
+ "spent": [
+  { "seeds": "1-9", "by": "the old base (base-r23) and every R2.3 packet's fit and judge", "log": "300 and on" },
+  { "seeds": "10-36", "by": "the league line's reshuffle test (201); then r5 10-12, r6 13-18, j3b3 19-30, j3s2 31-36", "log": "201, 319, 335, 346, 375, 377" },
+  { "seeds": "37-42", "by": "planned with 31-36 for the run level (item 1r)", "log": "347" },
+  { "seeds": "43-57", "by": "r6's check 43-44, k4o 45, k2r 46-52, j3s 53-54, j3m 55-57", "log": "364 to 372" },
+  { "seeds": "58-63", "by": "the pinned base kits (709832db, then 265673ac)", "log": "379, 384, 458" },
+  { "seeds": "64-69", "by": "the noise seeds of the drift base", "log": "381, 384" },
+  { "seeds": "70-75", "by": "R2.3's final review 70-72; the contact pass 73-75", "log": "381, 392 to 409" },
+  { "seeds": "91-93", "by": "the contact pass, second reads", "log": "392 to 409" },
+  { "seeds": "101-103", "by": "R2.4a's plan and reader (diagnosis)", "log": "415, 417" },
+  { "seeds": "104-148", "by": "R2.4a: movement's fits and both judges (113-124, 125-148); then the sweeper's fit", "log": "418 to 438, 445" },
+  { "seeds": "149-160", "by": "R2.4b, the sweeper's judge", "log": "445" }
+ ],
+ "reserved": [
+  { "seeds": "79-90", "by": "never read (kept back by the contact pass)", "log": "407" },
+  { "seeds": "97-99", "by": "never read (kept back by the contact pass)", "log": "407" }
+ ]
+}
