@@ -60,6 +60,8 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 5. **Targets come from all the seasons that hold still,** with their intervals.
 6. **A second reader has replayed 1 and 2,** not only read the text.
 
+6b. **Accuracy over speed** (owner's, Dec 24: "accuracy over speed here, so routine reviews by independent reviewers an making sure we model mlb would be fine. Ofc the workflow is yours"). Claude's defaults on it: every trial gets a second reader in **its own session**, small steps too (the architect doesn't stand in), and the reader also **re-derives the step's main MLB targets from the raw data** without the step's own scripts. A measure step whose answer opens or closes a build gets one as well. The architect still replays each ship's seasons before a merge.
+
 7. **If the step redraws players or the league,** head and build of one seed are two different leagues: guards are sized on unpaired noise (465; steps 11 and 12 too).
 
 **When a run stops because of the plan** (not because of the engine): the whole plan is rehearsed to the end on old seasons, judge included, before it goes out again. Movement's stops were found one at a time, a run each. **A second such stop on the same step: the owner is told, with what it cost, before anything more is sent on it.**

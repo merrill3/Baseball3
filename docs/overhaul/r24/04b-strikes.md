@@ -32,7 +32,7 @@
 4. Run the tests on the scratch build past the first failure.
 5. **Stop and report (476).** If no table passes within about two hours of runs, that is the report.
 
-The second half (the build, tests, the judge once, 477) comes after the architect's check. Because the change is 12 numbers, the architect replays the trial as the second reader instead of a separate session (Claude's default).
+The second half (the build, tests, the judge once, 477) comes after the second reader and the architect's ruling. **A second reader in its own session comes first** (map 2b, 6b; it replaces the architect standing in): report 476b.
 
 **Predictions (the architect):** the reader's table needs only small changes; walks 8.7 to 8.9; runs up about 0.05; K % down 0.1 to 0.3; the tight guard is relievers' four-seamers (31.45 against a ceiling of 31.80). *The owner's prediction:* asked for, before the trial's result.
 
