@@ -1,0 +1,29 @@
+FAIL  library: SIERA (Session 61): in the pitching diagnostics, the league's by batters faced equals its ERA, a plausible spread
+      p199 12.226021524460569
+FAIL  manager: the pitch: poorer Mastery gets thrown less (Session 34: a better one about as often as its type usually is), the put-away pitch with two strikes, fastballs when behind
+      fastballs when behind 0.7969999999999677 -> 0.876499999999959
+FAIL  players: sweepers (R2.4 step 3): one draw decides the whole arsenal; who owns a sweeper by role; with a Mastery of its own
+      p2: the arsenal moves nothing else, and no later player
++ actual - expected
+... Skipped lines
+
+  {
+    age: 23,
+    bats: 'L',
+    country: 'ITA',
+    first: 'Federico',
+...
+    ratings: {
++     command: 31,
+-     command: 30,
+      extension: 64,
+      spin: 44,
+      stamina: 15,
+      velocity: 68
+    },
+
+FAIL  staff: staff: a starter back in the rotation as the staff's cover can trade jobs again (each man once; the games play on)
+      the staff's cover
+
+4 of 349 tests failed
+exit 1

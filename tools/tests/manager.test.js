@@ -167,7 +167,9 @@ module.exports = function (t) {
     const chGood = setup({ arsenal: { CH: { mastery: 70, shape: 0 } } });
     assert.strictEqual(chGood.g.teams[1].inp['HOM-SP'].pit.putAway, 'CH');
     // (Session 12: a smaller boost, as MLB's off-speed share rises from 41% to 51% with two strikes.)
-    assert.ok(picks(chGood, 0, 2).types.CH > picks(chGood, 0, 0).types.CH + 0.04, 'the put-away pitch with two strikes'); // Session 34: was + 0.06 (with a better pitch thrown more)
+    // Session 34: was + 0.06 (with a better pitch thrown more), then + 0.04 on a use of 0.16. R2.4 step 3: the same demand as a share of
+    // the change-up's own use (0.063 now: this pitcher's hidden liking for it is 1.6 sd under the middle), as the slider's line above.
+    assert.ok(picks(chGood, 0, 2, 20000).types.CH > 1.25 * picks(chGood, 0, 0, 20000).types.CH, 'the put-away pitch with two strikes');
     const behind = picks(setup(), 3, 1), even = picks(setup(), 1, 1);
     const fb = (x) => (x.types.FF || 0) + (x.types.SI || 0) + (x.types.FC || 0); // Session 12: the test starter has a sinker too
     assert.ok(fb(behind) > fb(even) + 0.1, 'fastballs when behind ' + fb(even) + ' -> ' + fb(behind));
@@ -238,7 +240,9 @@ module.exports = function (t) {
 
   t.test('Command (Session 14): a sharp pitcher aims nearer the edges, in the zone and off it; a wild one deeper in the zone, but no farther off the plate', () => {
     const wild = picks(setup({ pit: { command: 25 } }), 1, 1), avg = picks(setup(), 1, 1), sharp = picks(setup({ pit: { command: 85 } }), 1, 1);
-    assert.ok(wild.inset > avg.inset + 0.03 && avg.inset > sharp.inset + 0.03, 'inset ' + [wild.inset, avg.inset, sharp.inset]);
+    // R2.4 step 3: the wild pitcher's mark 0.03 -> 0.02; the true gap is 0.030, so the old mark failed on 7 of 10 other samples
+    // (tools/lib/audit/r24-03/testsamples.js). The sharp pitcher's gap is 0.098.
+    assert.ok(wild.inset > avg.inset + 0.02 && avg.inset > sharp.inset + 0.03, 'inset ' + [wild.inset, avg.inset, sharp.inset]);
     assert.ok(sharp.off < avg.off - 0.02, 'off the plate, sharp ' + sharp.off + ' against ' + avg.off);
     near(wild.off, avg.off, 0.015, 'off the plate, wild against average');
     near(wild.zone, avg.zone, 0.03, 'Command does not move how often he aims in the zone');

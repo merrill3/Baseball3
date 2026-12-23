@@ -1,0 +1,23 @@
+# fastballs-behind.js
+head manager test fastballs 0.595 -> 0.726 diff 0.131 odds x 1.80
+head a fastballs 0.592 -> 0.727 diff 0.135 odds x 1.83
+head b fastballs 0.599 -> 0.733 diff 0.134 odds x 1.84
+head c fastballs 0.597 -> 0.727 diff 0.130 odds x 1.80
+head e fastballs 0.591 -> 0.723 diff 0.132 odds x 1.81
+build manager test fastballs 0.797 -> 0.875 diff 0.078 odds x 1.78
+build a fastballs 0.800 -> 0.875 diff 0.075 odds x 1.75
+build b fastballs 0.798 -> 0.879 diff 0.081 odds x 1.85
+build c fastballs 0.798 -> 0.874 diff 0.077 odds x 1.77
+build e fastballs 0.796 -> 0.876 diff 0.080 odds x 1.81
+# siera-high.js, leagues 3, 10, 6
+head league 3 pitchers 415 over 12: 0 highest 8.43 (BF 28, BB 6, K 2), 8.33 (BF 35, BB 10, K 4)
+head league 10 pitchers 398 over 12: 0 highest 11.68 (BF 16, BB 3, K 0), 8.17 (BF 22, BB 7, K 3)
+head league 6 pitchers 391 over 12: 0 highest 9.12 (BF 18, BB 3, K 0), 8.83 (BF 31, BB 6, K 0)
+build league 3 pitchers 417 over 12: 1 highest 12.23 (BF 18, BB 6, K 1), 10.15 (BF 11, BB 1, K 0)
+build league 10 pitchers 405 over 12: 0 highest 8.27 (BF 12, BB 0, K 0), 7.42 (BF 17, BB 1, K 1)
+build league 6 pitchers 409 over 12: 0 highest 11.61 (BF 16, BB 6, K 0), 8.92 (BF 26, BB 7, K 1)
+# cover.js, 20 leagues
+head dup2: A back true
+build dup2: A back false
+head A back 18 another 2 case not reached 0 listed twice 0 | 2 p34 SP 48 A SP 45 up false; 12 p34 SP 46 A SP 43 up false
+build A back 19 another 1 case not reached 0 listed twice 0 | 0 p34 SP 43 A SP 41 up false

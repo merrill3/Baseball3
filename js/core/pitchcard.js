@@ -77,7 +77,7 @@
     }
     // His usual mix (R2.1g, Claude's default): the CPU's weights at an even count (B3.manager's pitch choice before the count terms).
     const CP = T.CPU && T.CPU.pitch ? T.CPU.pitch : { use: {} };
-    const wt = pitches.map((x) => (CP.use[x.code] || 1) * B3.ratings.usePull(x.code, T.moveExpect(x.code, pit.q[x.code] || 0, pit.spin, pit.resid[x.code])));
+    const wt = pitches.map((x) => (CP.use[x.code] || 1) * (pit.relief ? CP.relief[x.code] || 1 : 1) * B3.ratings.usePull(x.code, T.moveExpect(x.code, pit.q[x.code] || 0, pit.spin, pit.resid[x.code]), pit.resid[x.code] && pit.resid[x.code].u));
     const wsum = wt.reduce((a, b) => a + b, 0) || 1;
     pitches.forEach((x, i) => { x.use = round(100 * wt[i] / wsum, 1); x.lgSpeed = T.MOVE.at.speed[x.code] === undefined ? null : round(T.MOVE.at.speed[x.code], 1); });
     const angle = Math.round(pit.armAngle);

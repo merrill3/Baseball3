@@ -158,16 +158,19 @@
 
   function fmix(h) { h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return h >>> 0; }
 
-  // His own draws for one pitch type (R2.1c, Claude's default, as rubberZ: from his id, never saved): { v, h, s, spd, e } normal z's
-  // for the break's look (ivb, hb), the pitch's own rpm, its own speed and (R2.1f) its own spin efficiency (B3.tune.MOVE.effP).
+  // The pitcher's own draws for one pitch type (R2.1c, Claude's default, as rubberZ: from the id, never saved): { v, h, s, spd, e } normal
+  // z's for the break's look (ivb, hb), the pitch's own rpm, its own speed and (R2.1f) its own spin efficiency (B3.tune.MOVE.effP), and
+  // (R2.4 step 3) u, the liking for the pitch (CPU.pitch.liking); likingOf gives u alone (the overall needs no more).
   // All 0 without an id (e too: the type's median efficiency).
+  function typeZ(id, type, k) { return rubberZ({ id: String(id) + '|' + type + '|' + k }, true); }
   function residOf(player, type) {
     const id = player.id;
-    if (id === undefined || id === null) return { v: 0, h: 0, s: 0, spd: 0, e: 0 };
+    if (id === undefined || id === null) return { v: 0, h: 0, s: 0, spd: 0, e: 0, u: 0 };
     const out = {};
-    for (const k of ['v', 'h', 's', 'spd', 'e']) out[k] = rubberZ({ id: String(id) + '|' + type + '|' + k }, true);
+    for (const k of ['v', 'h', 's', 'spd', 'e', 'u']) out[k] = typeZ(id, type, k);
     return out;
   }
+  function likingOf(player, type) { return player.id === undefined || player.id === null ? 0 : typeZ(player.id, type, 'u'); }
 
   // His hidden timing (R2.2c, spec 6.1, owner's choice; Claude's default, as residOf: from his id, never saved, not in the overall,
   // not shown): { l, c } independent normal z's for his early / late lean and his timing consistency (B3.tune.TIMING.lean, cons).
@@ -324,6 +327,7 @@
           pit.gaps[type] = gap;
         }
       }
+      pit.relief = !!player.role && player.role !== 'SP';
       pit.putAway = e.putAway; // chosen from the Mastery as rated (before the curve and the cap)
     }
     return { bat: bat, pit: pit, fld: fld, run: run };
@@ -340,9 +344,11 @@
   }
   // How much more (or less) often a pitch q inches off its type's norm is thrown than its type's usual share (B3.tune.CPU.pitch.moveUse,
   // a Mastery step's worth of inches; Session 34: [below an average pitch, above it]; R2.1c: the same numbers as the grade's at Spin 50).
-  function usePull(type, q) {
+  // z (R2.4 step 3): the pitcher's own liking for the pitch, a hidden normal from the id (residOf's u), CPU.pitch.liking.
+  function usePull(type, q, z) {
+    const L = B3.tune.CPU.pitch.liking;
     const u = masterySteps(type, q), gu = B3.tune.CPU.pitch.moveUse;
-    return Math.exp((Array.isArray(gu) ? gu[u < 0 ? 0 : 1] : gu) * u);
+    return Math.exp((Array.isArray(gu) ? gu[u < 0 ? 0 : 1] : gu) * u + L[0] * Math.min(L[1], z || 0));
   }
 
   // The put-away pitch: his best type by Mastery. On a tie, the type that misses the most bats in MLB (B3.tune.TYPE's miss;
@@ -384,7 +390,7 @@
     residOf: residOf,
     timingOf: timingOf,
     idZ: idZ,
-    usePull: usePull,
+    usePull: usePull, likingOf: likingOf,
     putAway: putAway
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

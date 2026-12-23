@@ -14,14 +14,13 @@ const D2R = Math.PI / 180;
 
 // Real batted balls: the contacts of 120 simulated games (both sides, every batter), made once.
 let CONTACTS = null;
-function contacts() {
-  if (CONTACTS) return CONTACTS;
+const contacts = () => CONTACTS || (CONTACTS = contactsOf(120, 'ball contacts '));
+function contactsOf(games, seed) {
   const B3 = loadCore();
   const out = [];
   const inPlay = B3.ball.inPlay;
   B3.ball.inPlay = function (g, c, steal) { out.push({ ev: c.ev, la: c.la, sp: c.sp, pull: c.pull }); return inPlay(g, c, steal); }; // Session 24: with pull (the hook and slice)
-  for (let n = 0; n < 120; n++) B3.game.sim(Object.assign(pair(), { type: 'regular', rng: B3.rng.create('ball contacts ' + n) }));
-  CONTACTS = out;
+  for (let n = 0; n < games; n++) B3.game.sim(Object.assign(pair(), { type: 'regular', rng: B3.rng.create(seed + n) }));
   return out;
 }
 const fair = () => contacts().filter((c) => Math.abs(c.sp) <= 45);
@@ -173,7 +172,9 @@ module.exports = function (t) {
   });
 
   t.test('Hands: fewer errors; a quick release turns more double plays', () => {
-    const list = fair();
+    // R2.4 step 3: a sample of its own, 480 games (it was the 120 every test here shares: about 60 errors, so a sound engine could miss
+    // the limits by luck; tools/lib/audit/r24-03/testsamples.js). The limits are the same.
+    const list = contactsOf(480, 'hands contacts ').filter((c) => Math.abs(c.sp) <= 45);
     const errors = (h) => rate(plays(setup({ fld: { all: { hands: h } } }), list), (x) => x.p.code === 'E');
     const sure = errors(0.4), avg = errors(1), stone = errors(2.5);
     assert.ok(sure < avg * 0.6 && stone > avg * 1.8, 'errors scale with Hands: ' + [sure, avg, stone].map((x) => x.toFixed(4)).join(', '));

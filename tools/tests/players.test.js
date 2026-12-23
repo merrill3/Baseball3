@@ -179,20 +179,19 @@ module.exports = function (t) {
     for (const p of all) assert.ok(Math.abs(p.potential.shown - p.potential.hidden) < 16, p.id + ' potential');
   });
 
-  t.test('arsenals: sizes by role, a fastball first, then a breaking or off-speed pitch; shapes; the pitchers\' tendencies', () => {
+  t.test('arsenals: MLB\'s sizes by role, always a four-seamer or a sinker, first; shapes; the pitchers\' tendencies', () => {
     const { starters, relievers, pitchers } = league();
-    const sizes = (list) => { const c = {}; for (const p of list) c[p.pitches.length] = (c[p.pitches.length] || 0) + 1; return c; };
-    const s = sizes(starters), r = sizes(relievers);
-    assert.deepStrictEqual(Object.keys(s).map(Number).sort(), [3, 4, 5, 6], 'starters 3-6');
-    assert.deepStrictEqual(Object.keys(r).map(Number).sort(), [2, 3, 4], 'relievers 2-4');
-    // R2.4b (owner's choice, Dec 23: arsenal sizes follow MLB's): a sweeper comes on top, so the drawn sizes (Session 2's) are read in
-    // the next test, with no sweepers.
-    assert.ok(s[4] > s[3] && s[4] > s[5] && s[5] > s[6], 'starters mostly 4, then 5');
-    assert.ok(r[4] < r[2] && r[4] < r[3], 'relievers 2 or 3, 4 less often');
+    // R2.4 step 3 (owner's choice, Dec 23: arsenal sizes follow MLB's): the shares of MLB 2024-26's pitchers with 2, 3 ... 7 pitches
+    // at 3 % or more of their own (state.md 454). Limits: about 4 standard errors of 600 starters and 960 relievers.
+    const MLB = { SP: [0.3, 5.4, 29.7, 37.3, 22.7, 4], RP: [9, 28.9, 37, 20.1, 4.8, 0.2] };
+    for (const [k, list, m] of [['SP', starters, 4.91], ['RP', relievers, 3.83]]) {
+      assert.ok(list.every((p) => p.pitches.length >= 2 && p.pitches.length <= 7), k + ' 2 to 7');
+      near(mean(list.map((p) => p.pitches.length)), m, 0.16, k + ' mean size');
+      MLB[k].forEach((v, i) => near(100 * share(list, (p) => p.pitches.length === i + 2), v, 1.5 + 13 * Math.sqrt(v * (100 - v)) / 100, k + ' with ' + (i + 2)));
+    }
     for (const p of pitchers) {
       assert.strictEqual(new Set(p.pitches).size, p.pitches.length, p.id + ' no repeats');
       assert.ok(['FF', 'SI'].indexOf(p.pitches[0]) >= 0, p.id + ' a fastball first');
-      assert.ok(['SL', 'ST', 'CU', 'CH', 'FS'].indexOf(p.pitches[1]) >= 0, p.id + ' then a breaking or off-speed pitch');
       assert.deepStrictEqual(Object.keys(p.arsenal).sort(), Array.from(p.pitches).sort());
       for (const ty of p.pitches) assert.ok(Math.abs(p.arsenal[ty].shape * 10 - Math.round(p.arsenal[ty].shape * 10)) < 1e-9 && Math.abs(p.arsenal[ty].shape) <= 1);
     }
@@ -205,40 +204,33 @@ module.exports = function (t) {
     assert.ok(pitchers.every((p) => p.tendencies.aim === undefined), 'no Aim');
   });
 
-  t.test('sweepers (R2.4b): drawn from the id, so no other draw moves; on top of the arsenal within its limit, with a Mastery of its own', () => {
-    const make = (off) => {
+  t.test('sweepers (R2.4 step 3): one draw decides the whole arsenal; who owns a sweeper by role; with a Mastery of its own', () => {
+    const make = (size) => {
       const B3 = loadCore();
-      if (off) B3.players.GEN.sweeper = null;
+      if (size) B3.players.GEN.arsenal.size = { SP: { [size]: 1 }, RP: { [size]: 1 } };
       const rng = B3.rng.create('sweepers'), ctx = B3.players.context(), out = [];
       for (let i = 0; i < 1500; i++) out.push(B3.players.pitcher(rng, ctx, { role: i % 2 ? 'MR' : 'SP' }));
       return out;
     };
-    const A = make(true), B = make(false), n = { swap: 0, add: 0, replace: 0 }, own = [], other = [];
+    const A = make(0), B = make(3), own = [], other = [], first = [];
+    // (Command leans against the arsenal's Mastery, GEN.stuffCommand, so it may move with the pitches owned.)
+    const rest = (p) => { const q = JSON.parse(JSON.stringify(p)); delete q.pitches; delete q.arsenal; delete q.ratings.command; if (q.potential) delete q.potential.command; return q; };
     A.forEach((a, i) => {
-      const b = B[i], kind = a.role === 'SP' ? 'SP' : 'RP', max = kind === 'SP' ? 6 : 4;
-      const rest = (p) => { const q = JSON.parse(JSON.stringify(p)); delete q.pitches; delete q.arsenal; return q; };
-      assert.deepStrictEqual(rest(b), rest(a), a.id + ': everything but the arsenal is the same');
-      assert.ok(!a.pitches.includes('ST'), 'none without GEN.sweeper');
-      assert.deepStrictEqual(Object.keys(b.arsenal).sort(), Array.from(b.pitches).sort());
-      for (const t of b.pitches) if (t !== 'ST') assert.deepStrictEqual({ ...b.arsenal[t] }, { ...a.arsenal[t] }, a.id + ' ' + t);
-      if (!b.pitches.includes('ST')) return assert.deepStrictEqual(Array.from(b.pitches), Array.from(a.pitches));
-      assert.strictEqual(b.pitches[0], a.pitches[0], 'the first fastball stays');
-      const lost = a.pitches.filter((t) => !b.pitches.includes(t));
-      if (lost[0] === 'SL') { n.swap++; assert.deepStrictEqual({ ...b.arsenal.ST }, { ...a.arsenal.SL }, 'a swapped sweeper is the slider\'s draw'); return; }
-      if (lost.length) { n.replace++; assert.strictEqual(a.pitches.length, max, 'a pitch goes only at the limit'); } else { n.add++; assert.strictEqual(b.pitches.length, a.pitches.length + 1); }
-      assert.ok(b.pitches.length <= max);
-      own.push(b.arsenal.ST.mastery); other.push(b.arsenal[b.pitches[0]].mastery);
+      assert.strictEqual(B[i].pitches.length, 3);
+      assert.deepStrictEqual(rest(B[i]), rest(a), a.id + ': the arsenal moves nothing else, and no later player');
+      assert.deepStrictEqual(Object.keys(a.arsenal).sort(), Array.from(a.pitches).sort());
+      if (!a.pitches.includes('ST')) return;
+      own.push(a.arsenal.ST.mastery); first.push(a.arsenal[a.pitches[0]].mastery);
+      if (a.pitches.includes('SL')) other.push([a.arsenal.ST.mastery, a.arsenal.SL.mastery]);
     });
-    assert.ok(n.swap > 20 && n.add > 300 && n.replace > 5, JSON.stringify(n));
+    assert.ok(own.length > 400 && other.length > 60, own.length + ' sweepers, ' + other.length + ' with a slider');
     near(mean(own), 49, 2.5, 'its own Mastery, as any pitch\'s');
     near(sd(own), 12.2, 1.5, 'and its spread');
-    assert.ok(Math.abs(corr(own, other)) < 0.2, 'not a copy of another pitch\'s');
-    const of = (r) => A.filter((p) => (p.role === 'SP') === (r === 'SP')), at = (r, k) => share(of(r), (p) => p.pitches.length === k);
-    assert.ok(at('SP', 4) > at('SP', 3) && at('SP', 4) > at('SP', 5) && at('SP', 6) < 0.08, 'without sweepers, starters mostly 4, 6 very rarely (Session 2)');
-    assert.ok(at('RP', 2) > at('RP', 3) && at('RP', 4) < 0.12, 'relievers mostly 2, 4 very rarely');
-    const has = (r, t) => share(B.filter((p) => (p.role === 'SP') === (r === 'SP')), (p) => p.pitches.includes(t));
-    near(has('SP', 'ST'), 0.422, 0.06, 'starters with a sweeper (MLB 2025)');
-    near(has('RP', 'ST'), 0.373, 0.055, 'relievers with a sweeper (MLB 2025)');
+    assert.ok(Math.abs(corr(own, first)) < 0.2, 'not a copy of the first fastball\'s');
+    assert.ok(other.some(([x, y]) => x !== y) && Math.abs(corr(other.map((x) => x[0]), other.map((x) => x[1]))) < 0.4, 'nor of the slider\'s');
+    const has = (r) => share(A.filter((p) => (p.role === 'SP') === (r === 'SP')), (p) => p.pitches.includes('ST'));
+    near(has('SP'), 0.427, 0.06, 'starters with a sweeper (MLB 2024-26)');
+    near(has('RP'), 0.39, 0.055, 'relievers with a sweeper (MLB 2024-26)');
   });
 
   t.test('names: varied lists, unique in a league, never a real MLB player\'s', () => {
