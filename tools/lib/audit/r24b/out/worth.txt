@@ -1,0 +1,5 @@
+# Mastery's and Spin's worth: six samples r24a-104..109, 800 games, rating 50 +- 12.2 for every pitcher; a z above 0 is better for the pitcher
+mastery  runs   SL staffs (head) 0.453 (sd 0.034)   same staffs with ST for SL (build) 0.542 (sd 0.034)   diff +0.089 (sd 0.063)
+mastery  whiff  SL staffs (head) 2.981 (sd 0.051)   same staffs with ST for SL (build) 3.504 (sd 0.065)   diff +0.522 (sd 0.087)
+spin     runs   SL staffs (head) 0.096 (sd 0.020)   same staffs with ST for SL (build) 0.152 (sd 0.009)   diff +0.056 (sd 0.026)
+spin     whiff  SL staffs (head) 0.477 (sd 0.044)   same staffs with ST for SL (build) 0.879 (sd 0.025)   diff +0.402 (sd 0.050)

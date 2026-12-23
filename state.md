@@ -7692,3 +7692,92 @@ The tests cover: the recall by position and from the rest, past the option clock
 **How to test**
 - `node tools/test.js staff`, `node tools/gametest.js 1000 7`, `node tools/seasontest.js`, `node tools/e2e/boot-check.js`.
 - The stopped season: copy `js/`, `tools/` and `index.html` to a scratch folder; apply `tools/lib/audit/r24a2/build2.patch` there; in its `js/core/tune.js`, have `moveExpect` pass `own && Object.assign({}, own, { m: 0 })` to `moveOwn`; run `tools/lib/audit/r24a2/salted.sh` on the copy; then run its `tools/lib/audit/r24a4/season4.js COPY 123 out.json` with `SALT=123-` and `LEVERS` set to the last line of `r24a4/out/refit-P.txt`.
+
+## 441. R2.4bm: the sweeper measured; it can go in as a table split (Dec 23, 2026; a cloud session on `claude/r24b-measure`)
+
+**The answer (3.6's fork): yes, a table split.** In the scratch build ST's movement lands on MLB's with no tuning, and whiff and usage, which don't, each have one existing number that moves them. `js/` is unchanged (checksum 709832db, `test.js` 330 passed). Nothing was tuned.
+
+**Read these before 3.7 is written**
+
+1. **The sweeper takes other pitches' places.** The engine's arsenals are smaller than MLB's (2025: starters 4.13 against 4.90 pitches, relievers 2.53 against 3.87), so giving 43 % of starters and 37 % of relievers a sweeper in MLB's shares means fewer curves, change-ups and cutters. League usage falls: CU 7.2 to 5.5 %, CH 9.6 to 7.1, FC 9.0 to 7.7. Relievers with a curve fall from 27 to 16 % of them, with a change-up from 28 to 16. My build does it that way (**Claude's default**); bigger arsenals would be the other way and weren't tried.
+2. **Two lines miss MLB and have no lever for one type.** ST's platoon gap (whiff, same side less opposite) is 3.4 points against MLB's 6.50 [4.61, 8.35]: `PLATOON` is one flat number for every type, and the break's side doesn't widen it. ST's exit speed is 88.2 mph against 85.92 [85.52, 86.32] (hard-hit 35.2 % against 32.12 [31.02, 33.28]): I found no per-type number for exit speed. Neither is one of the fork's three lines. Whether 3.7 ships with them is for the architect.
+
+**The fork's lines** (build: six salted seasons 104-109; MLB 2025 with 95 % intervals over pitchers)
+
+| Line | Build | MLB 2025 | Lever, and its size |
+|---|---|---|---|
+| ST speed, ride, side (median pitcher-season) | 81.8, 1.00, -13.2 | 82.52 [82.17, 82.84], 0.74 [0.15, 1.60], -13.81 [-14.17, -13.09] | none needed. Speed is just under the interval and inside the fork's allowance (a quarter of the SL-ST gap, 1.0 mph) |
+| SL speed, ride, side | 85.6, 2.07, -3.95 | 86.63 [86.10, 86.99], 2.02 [1.35, 2.42], -3.78 [-4.07, -3.47] | not the split's: the head reads 85.6 too |
+| ST whiff / swing | 34.5 | 31.66 [30.46, 32.86] | `TYPE.ST.reach`: 1.01 to 1.05 takes 1.34 points off. Straight line: about 1.06 for the interval, 1.09 for the point |
+| SL whiff / swing | 32.5 | 33.13 [32.05, 34.12] | none needed |
+| ST usage, % of all pitches | 10.4 | 7.7 [6.8, 8.7] | `CPU.pitch.use.ST` and `.SL`, probed together: 1.33 to 1.0 and 1.6 to 1.1 give ST 8.8, |
+| SL usage | 19.8 | 14.4 [13.3, 15.6] | SL 15.5. The other types get some of it back (FF 32.0 to 34.9) |
+
+The probes are in `out/seasons/reach-*.json` and `use-*.json`.
+
+**1. The list** (`r24b/list.md`, with file:line).
+- **SL alone:** `MOVE.model.SL` (P2.js gives it back), `at.speed`, spin efficiency and its link, scatter, the hanger's tightening, `bridge.type`, speed spread, `data.js`'s speed, and `TYPE.SL.miss` (33.8 is the 2024 slider-only mean, though the comment says "with sweepers").
+- **With ST and SV:** `TYPE.SL.reach` and `CPU.pitch.use.SL`.
+- **Made by the engine, not MLB:** `devMean`, `stepsSd`, `ARSENAL.types.SL`.
+- **Not known:** `TYPE`'s bite, surprise, lift, chase and moveSd, `zoneType`, `low`, GEN's second and rest weights, `data.js`'s hx and vz.
+- With no ST entry, some code stops (`TYPE`, `data.PITCH`) and some falls back without a word (devMean 0, use 1, no movement model). Saves need no conversion (**Claude's default**).
+
+**2. MLB's numbers** (`r24b/mlb.py`, `eff.py`, `out/`; 2024 and 2026 beside). 2025, SL alone against ST alone:
+
+| | SL | ST |
+|---|---|---|
+| whiff / swing | 33.13 [32.05, 34.12] | 31.66 [30.46, 32.86] |
+| chase | 31.93 [31.26, 32.62] | 29.92 [28.98, 30.99] |
+| zone | 46.73 [46.03, 47.48] | 45.30 [44.41, 46.22] |
+| called strike of takes | 28.11 [27.40, 28.88] | 29.74 [28.52, 30.85] |
+| exit speed, mph | 87.82 [87.51, 88.11] | 85.92 [85.52, 86.32] |
+| launch angle | 13.55 [12.91, 14.23] | 18.34 [17.48, 19.24] |
+| ground balls | 43.33 [42.33, 44.43] | 36.08 [34.68, 37.34] |
+| run value / 100 (batting side) | -0.12 [-0.27, 0.04] | -0.07 [-0.28, 0.15] |
+| speed under own four-seamer | 8.4 mph | 11.60 [11.26, 11.94] |
+| active spin, median | 31.3 % | 50.2 % [48.7, 52.1] |
+| Mastery's scatter tightening | .204 [.184, .222] | .112 [.091, .130] |
+
+`breakscatter.js` and P2.js give back SL's engine numbers. `eff.py`'s own refit of SL's link does not (.046 / -.115 against .051 / -.111), so the link's point values are breakscatter's and only the intervals are `eff.py`'s.
+
+**3. Who throws one** (2025, pitcher-seasons of 300+ pitches, "has" is 3 %+; `out/who.txt`).
+- ST: starters 42.2 % [36.5, 48.7], relievers 37.3 [32.1, 42.9]. SL: 70.0 and 63.6.
+- By arm angle (2024-26): under 25 degrees 62 %, 25-35 53, 35-45 35, 45 and over 26.
+- With ST: 40.5 % also have SL, 42.3 CU, 35.2 neither. They separate them: 4.05 mph [3.79, 4.32] and 9.5 inches of side [9.2, 9.9].
+- Usage for a pitcher with both: starters SL 15.8, ST 12.9 %; relievers 21.3 and 18.0.
+
+**4. The slurve** joins the curve: its distance to CU is 1.53 type SDs [1.31, 1.78], to ST 1.94 [1.65, 2.27], to SL 3.70. It is about 0.5 % of pitches.
+
+**5. Batter side.**
+
+| Same side less opposite, 2025 | MLB whiff | engine whiff | MLB run value | engine run value |
+|---|---|---|---|---|
+| SL | 3.28 [2.21, 4.33] | 3.28 | -0.33 [-0.60, -0.04] | -0.31 |
+| ST | 6.50 [4.61, 8.35] | 3.40 | -0.74 [-1.15, -0.35] | -0.37 |
+
+The engine's rule is `pitch.js` `readOf`: recognition ±0.03 and contact spread ±3 % by handedness alone.
+
+**6. The build** (`r24b/build.patch`; tables `out/seasons.txt`, `out/worth.txt`).
+- **Generation** (30 leagues): starters SL 70 %, ST 43, both 21 (MLB 70, 42, 20); relievers 63, 37, 13 (MLB 63.6, 37.3, 12.8).
+- **League, build less head** (mean of six paired differences, their SD): runs -0.02 (.08), AVG -.003 (.002), OBP -.001 (.002), SLG -.001 (.005), HR +.02 (.03), K% +0.19 (0.21), BB% +0.20 (0.07), SB +.008 (.023). Only walks and average move clearly.
+- **Whiff, run value per 100:** all pitches 25.16 (head 24.83), 0.02 (0.04). SL 32.5, +0.11 [MLB -0.12]. ST 34.5, -0.09 [MLB -0.07]. CU 32.0, -0.02. CH 30.8, +0.17. FF 21.9, +0.07.
+- **ST's contact:** launch angle 18.0 (inside), ground balls 38.7 (MLB 36.1), exit speed 88.2 (outside). Chase 28.6 (MLB 29.9), called strikes of takes 26.0 (29.7); SL misses these two by as much in the head.
+- **Mastery's and Spin's worth** (test staffs with every slider made a sweeper against the same staffs with sliders; a z is 12.2 points): Mastery 0.45 to 0.54 runs a team-game (difference +.09, SD .06) and 3.0 to 3.5 whiff points; Spin 0.10 to 0.15 runs (+.056, SD .026) and 0.5 to 0.9 whiff points. Both are worth more on a sweeper.
+
+**7. Noise** (SD between the six seasons, build; every line is in `out/seasons.txt`): runs .061, AVG .002, OBP .001, SLG .004, HR .031, K% 0.37, BB% 0.27, SB .037. ST: usage 0.7, whiff 0.43, run value .08, exit speed .05, launch angle 0.48, speed 0.29, ride 0.22, side 0.19; platoon whiff gap 0.68. SL whiff 0.48. An SD from six seasons is itself only known to within about a third.
+
+**What isn't verified**
+- ST's `TYPE` row is SL's with the whiff target changed: bite, surprise, lift, chase, moveSd and reach are copied, as are zoneType, low, stepsSd, the Mastery hook's size and the group rating's weight.
+- The lever sizes are one probe each, not a fit. The usage probe moved both numbers at once.
+- The engine's zone is the rulebook's; MLB's here is Savant's heart and inner shadow. Zone and chase don't compare exactly.
+- MLB's usage of CU, CH and FC wasn't re-measured, so their fall is read against the head only.
+- `gametest.js` passes in the build with the same checksum, but its teams hold no sweeper. `test.js` there fails 2 of 330: one for docs not copied, one arsenal test whose pitch lists lack ST (3.7 updates it).
+- No full season with saves, no page, no names or colors looked at in a browser.
+
+**Claude's defaults**
+- The fork's reading (movement inside the interval or a quarter of the SL-ST gap; whiff and usage inside the interval), in `r24b/fork.md`.
+- The build: speed .874 of the fastball; hx 16; devMean 3.61; speed spread 1.75; use 1.33; `TYPE.ST` and the rest as above. SL's two pooled numbers were not refitted: that is tuning, and the probes above show their direction.
+- Who gets a sweeper: shares by role and arm angle, left-handed starters at 0.75, drawn from the id so every other draw is the head's. The relievers' "both" share needed 0.39 as its input to come out at MLB's.
+- SV joins CU. Color `#d1569f` for ST.
+
+**How to test:** copy `js/ tools/ css/ index.html` to two scratch folders, apply `r24b/build.patch` in one (`patch -p1`), run `r24a2/salted.sh` on both, then `SALT=104- node tools/lib/audit/r24b/season.js COPY 104 head-104.json` for each arm and seed, and `node tools/lib/audit/r24b/report.js DIR`. Worth: `[SWAP=ST] node tools/lib/audit/r24b/worth.js COPY 104 800 out.json mastery`.
