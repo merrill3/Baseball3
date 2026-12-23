@@ -82,3 +82,10 @@ Gate 1 between 1 and 3 %; the put-away lever near 1.25 to give 1.13 on whiffs-pi
 - **Two guards look like coin tosses, said before the unseen seasons:** BB % reads -0.41 +- 0.08 against a limit of 0.370; K % +0.68 +- 0.28, which on today's 24-season level (22.42) is about 23.1 against a ceiling of 23.215. Neither has a lever in this step, and the packet says the level is reported, not tuned away. **The bands stay as written.**
 - **Beside it, not the point (D):** the packet's own put-away numbers (1.13 and 0.94, so 1 and 1.20) played on 104-109, to see what gate 3 reads there and how much of the strikeouts is the put-away pitch.
 - **The two bad builds, played on 110-115:** A: the side read from left-handers the wrong way round. B: the put-away number squared (3.23 where the fit says 1.8), as if the old rule had been left in beside the new one. *Changed from section 7:* there B was "1.8 on top of the table", but 1.8 is what the fit asks for.
+
+## 11. After 110-121 were read, by the architect's messages (sent before the build played, read after it)
+- **Gate 1's sides are weighted by each hand** (MLB 51.3 % to the other side for right-handers, 69.3 for left-handers; `mlbread.py`), not one 56.3 for all. The build reads 1.16 % so, 1.01 before; the band is the same. At MLB's matchups MLB's ratios average to 0.98 to 1.01 for every type (`matchups.py`); each hand apart can't be checked, since the table isn't split by hand.
+- **Gate 3 picks the best pitch by last season's whiffs** (the other arm's season of the same league), as MLB's was. Both picks give 1.15 and 0.95.
+- The stored seasons were read again from their dumps (`rescore.js`); nothing was replayed, no band or lever moved.
+- *Dated note to section 8 (Dec 23):* the lever is 1.80, not the 1.25 expected there. Today's engine already read as MLB's.
+- **Bad build B** had been changed in section 10 before it played: the put-away boost counted twice (3.23).
