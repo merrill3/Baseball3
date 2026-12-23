@@ -68,3 +68,6 @@ Run: Mastery's and Velocity's worth; ladders on seed 58 against step 4's base; a
 - **Round 1's table is the point** (`out/t1.json`, `trial.patch`): 0.07 points of mean miss on 104-109. A second round would only follow those seasons' noise.
 - **Section 0.1's match, settled:** the replayed 110-121 agree with step 4's stored seasons in every number but the reads that need each pitcher's hand (`Os`, `Es`, the side shares). Step 4 read those from dumps with pitchers signed in mid-season taken as right-handers (472); the replay knows the hand.
 - **The bad build:** every cell of today's table + 0.0154 (0.88 points at a gain of 57).
+
+## 10. After 110-121 were read
+- **One line misses: first-pitch strikes,** 61.98 against a floor of 61.99. **The band stays as written; the miss is reported.** Beside it, for the architect: `variants.js` reads the same guard against MLB's 62.06 (2024-25, `out/mlb.txt`, measured before any season), "no farther than today's engine plus the same width", as 472a did for walks; and relievers' four-seamers in step 4's own form.
