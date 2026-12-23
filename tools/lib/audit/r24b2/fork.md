@@ -63,3 +63,8 @@ Each line is the plain mean over seasons of the season's value; movement is the 
 
 ## 9. Stops, with no try used
 The chance under 85 %; runs or walks out of band at the last round; a worth fail; the ladder guard over 1 % unnamed; a no-lever line near its limit; gates 2 to 6 never together.
+
+## Settled after round 2, before the judge (no judge seed read)
+- **The point:** `use` as round 1's; reach ST 1.093, CU 1.044, SL 1.01; ST side 2.05. Two rounds used.
+- **The judge's length: 12 seasons, 149-160.** Chance 95.0 % two-stage (80.6 at six, 99.2 at 24). Every line without a lever passes alone at 98 % or more.
+- `bands.json` is from the 45 seasons 104-148. The judge script was tried on 104-115 (`out/judge-trial.txt`).
