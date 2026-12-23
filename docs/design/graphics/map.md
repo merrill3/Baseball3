@@ -20,8 +20,8 @@
 | 1 | The ball | **in gold** (owner, Dec 23: "keep this ball ... Looking beyond my expectations so far!") |
 | 2 | The player, first session: one swing, one windup, the body | the owner is judging the swing; then it hands over |
 | 3 | **The body and its joints** (`cards/03-body.md`) | next |
-| 4 | **Swings:** the one great one, then the different types (`cards/04-swings.md`) | waits on 3 |
-| 5 | **Deliveries:** the same (`cards/05-deliveries.md`) | waits on 3 |
+| 4 | **Swings:** the one great one, then the different types (`cards/04-swings.md`) | after 5 |
+| 5 | **Deliveries:** the same (`cards/05-deliveries.md`) | **before 4** (the owner, Dec 23: "We need more focus on pitchers tbh"); waits on 3 and on references |
 | 6 | Linked to the engine's numbers | outline below |
 | 7 | Uniforms and looks | outline below |
 | 8 | Sketches of 30 park shapes, to pick from | `brief.md`, piece 3; can run beside 4 to 7 |
