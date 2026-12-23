@@ -1,0 +1,51 @@
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -1299,7 +1299,7 @@
+       // whiff past MLB's.
+       // R2.4b (Claude's default): sweepers on their own, so SL 1.6 -> 1.1 and ST 1.06, with FF 2.5 -> 2.38, FC 1.8 -> 1.7, CU 0.8 -> 0.84,
+       // CH 0.95 -> 1.01, fitted on 45 salted seasons to MLB 2025's mix (sliders 14.4 %, sweepers 7.7; tools/lib/audit/r24b2).
+-      use: { FF: 2.38, SI: 1.45, FC: 1.7, SL: 1.1, ST: 1.06, CU: 0.84, CH: 1.01, FS: 2.5 },
++      use: { FF: 2.3841, SI: 1.4341, FC: 1.7468, SL: 1.024, ST: 1.0156, CU: 0.8386, CH: 1.1125, FS: 2.8093 }, // TRIAL: refitted so each type's league use is the head's
+       // Better pitches get thrown more: weight x e^(moveUse x u), u = Mastery steps of inches on the quality line (B3.ratings.usePull;
+       // R2.1c, was gradeUse on the grade's steps, the same number at Spin 50). Session 34 (step 2.1e
+       // item 5, owner's choice: the double payoff checked against MLB): [below an average grade, above it], was 0.3 both ways. MLB's
+@@ -1308,6 +1308,19 @@
+       // 0.038 and 51.0%, now 0.018 and 47.6%. A pitch below average stays pulled down (MLB's pitchers keep poor pitches out of their
+       // arsenals or rarely throw them; at 0.12 both ways the league's change-up whiff low tail fell 3.4 points below MLB's).
+       moveUse: [0.3, 0],
++      // TRIAL (R2.4 step 2b; not shipped): MLB 2024-26's use in a count over the pitcher's own season use, by batter side [same, opposite] and
++      // count (0-0, 0-1, 0-2, 1-0 ... 3-2). null = the head's behind and putAway rules.
++      mix: {
++        FF: [[0.908, 0.751, 0.898, 0.859, 0.759, 0.876, 1.075, 0.884, 0.899, 1.966, 1.262, 1.088], [1.131, 1.007, 1.085, 1.044, 0.962, 1.01, 1.201, 1.041, 1.01, 2.1, 1.408, 1.195]],
++        SI: [[1.598, 1.306, 0.486, 1.687, 1.405, 0.693, 1.846, 1.608, 1.021, 1.752, 1.919, 1.516], [0.856, 0.541, 0.402, 0.877, 0.571, 0.472, 1.218, 0.845, 0.585, 1.399, 1.298, 0.876]],
++        FC: [[1.096, 0.855, 0.513, 1.184, 0.862, 0.526, 1.366, 1.146, 0.625, 0.68, 1.276, 0.908], [1.156, 1.1, 0.525, 1.33, 1.155, 0.623, 1.483, 1.357, 0.801, 0.766, 1.411, 1.162]],
++        SL: [[1.256, 1.416, 1.55, 1.274, 1.332, 1.43, 0.972, 1.203, 1.26, 0.189, 0.751, 1.084], [0.729, 0.655, 0.857, 0.713, 0.725, 0.914, 0.738, 0.847, 0.94, 0.187, 0.649, 0.903]],
++        ST: [[1.151, 1.664, 2.151, 1.039, 1.493, 1.895, 0.618, 1.016, 1.522, 0.125, 0.467, 0.929], [0.776, 0.614, 0.722, 0.611, 0.668, 0.795, 0.446, 0.634, 0.839, 0.073, 0.372, 0.701]],
++        CU: [[0.721, 0.831, 1.181, 0.532, 0.8, 1.14, 0.318, 0.556, 0.985, 0.028, 0.195, 0.516], [1.402, 1.094, 1.511, 0.937, 1.1, 1.455, 0.525, 0.856, 1.298, 0.053, 0.363, 0.849]],
++        CH: [[0.205, 0.46, 0.604, 0.343, 0.555, 0.706, 0.29, 0.498, 0.773, 0.054, 0.244, 0.5], [0.933, 1.914, 1.598, 1.477, 1.887, 1.589, 0.984, 1.404, 1.484, 0.151, 0.685, 1.004]],
++        FS: [[0.316, 0.725, 1.102, 0.419, 0.786, 1.194, 0.308, 0.526, 1.088, 0.084, 0.274, 0.542], [0.829, 1.822, 1.948, 1.083, 1.689, 1.883, 0.67, 1.069, 1.576, 0.106, 0.47, 0.888]]
++      },
++      rispFb: 1,           // TRIAL: fastballs' weight x this with a runner on second or third (1 = off)
+       behind: 1.8,         // fastballs (FF, SI, FC) x this when 2 balls ahead of the strikes (2-0, 3-0, 3-1)
+       putAway: 1.8,        // the put-away pitch x this with two strikes (Session 12, was 2.5: MLB 2024 throws 40.9% off-speed
+                            // pitches before two strikes and 50.7% with two). Session 34 (step 2.1e item 5): was 1.6; average teams'
+--- a/js/core/manager.js
++++ b/js/core/manager.js
+@@ -97,10 +97,15 @@
+     pitch: function (d, g) {
+       const P = C().pitch, r = g.rng, Z = B3.data.ZONE;
+       const pit = g.teams[d.side].inp[d.pitcher].pit;
++      const who = B3.pitch.who(g), side = who.bats !== who.throws ? 1 : 0;
+       const w = d.pitches.map((t) => {
+         let x = (P.use[t] || 1) * B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t])); // by its movement (Session 30: per type; Session 34: below and above average; R2.1c: q, was the grade; R2.1d: as the hooks read it at the norm's release and the mean park, his own draws in)
+-        if (fast(t) && d.balls - d.strikes >= 2) x *= P.behind;
+-        if (d.strikes === 2 && t === pit.putAway) x *= P.putAway;
++        if (P.mix) x *= P.mix[t][side][d.balls * 3 + d.strikes]; // TRIAL (R2.4 step 2b): the table covers every count
++        else {
++          if (fast(t) && d.balls - d.strikes >= 2) x *= P.behind;
++          if (d.strikes === 2 && t === pit.putAway) x *= P.putAway;
++        }
++        if (P.rispFb !== 1 && fast(t) && (g.bases[1] || g.bases[2])) x *= P.rispFb;
+         return x;
+       });
+       const type = d.pitches[r.weighted(w)];
