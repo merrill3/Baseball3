@@ -25,3 +25,7 @@ chase %: head, build, MLB; and MLB's hitters at the build's places, the build le
   CU  29.6  26.3  30.3   30.4  -4.1
   CH  29.6  27.9  33.9   33.3  -5.4
   FS  31.4  27.5  36.1   34.9  -7.4
+
+hit batters %, by the pitcher's Command, thirds of pitches (sharp, middle, wild); MLB's slope on walks is half of ours
+  jhead   6 seasons  0.88 / 0.96 / 1.21
+  jbuild  6 seasons  0.70 / 1.20 / 1.82
