@@ -10240,7 +10240,7 @@ A and B miss the same lines under 4b2's old rule, and nothing else. A's first pi
 | Step | What | Price (by the chain unless said) | Judge it with | Likely tight |
 |---|---|---|---|---|
 | **1. Join 4b5, 4b6 and 4b7** | From B, 4b2's 97 aim numbers frozen: corners, umpire by count, swings by count, zone % by count re-aimed at 2025 | On B: walks +0.06, strikeouts +0.57, first-pitch strikes +0.50, wOBA -1.3. That gives about **8.40 / 22.37 / 61.57**; MLB 2025-26 is 8.40 / 22.33 / 61.73 | Every line at once | Average on balls in play, hit batters, first-pitch strikes, sweeper whiffs, starters' innings |
-| **2. Whiffs by place** (new) | The inside edge first, then corners; fouls with it | Whiffs -0.2 to -0.4 strikeouts today, -0.1 to -0.2 on B; fouls -0.7 and -0.25 more | `reach` by type; whiffs by type and role; fouls | Strikeouts, whiffs of single types |
+| **2. Whiffs by place** (new) | The inside edge first, then corners; fouls with it | Whiffs -0.2 to -0.4 strikeouts today, -0.1 to -0.2 on B; fouls -0.7 and -0.25 more | `reach` by type; whiffs by type and role; fouls | **Runs** (4.30 on B with all five parts), strikeouts, whiffs of single types |
 | **3. Bigger swings early** (new, or in R2.5b) | Hitters swing harder when ahead: more misses at 0-0 and 1-0, better contact | wOBA +3 to +5, so runs up | Exit speed, home runs, runs | Runs, home runs |
 
 **Why join them.** Each one alone breaks a line the others mend:
@@ -10279,10 +10279,12 @@ A and B miss the same lines under 4b2's old rule, and nothing else. A's first pi
 | Today, fouls | -0.21, -0.32 ± 0.04 | -0.71, -0.76 ± 0.07 | 0, +0.05 | +0.09 |
 | **Today, all five** | -0.21, -0.18 ± 0.07 | -0.40, -0.32 ± 0.06 | +0.15, -0.02 ± 0.12 | -0.04 |
 | B, umpire and swings | +0.48, +0.36 ± 0.06 | +0.47, +0.37 ± 0.07 | -0.16, -0.02 ± 0.13 | +0.05 |
-| B, all five | *still playing* | | | |
+| B, places | -0.61, -0.56 ± 0.04 | +0.23, +0.27 ± 0.07 | +0.97, +0.90 ± 0.08 | -0.10 |
+| **B, all five** | -0.15, -0.06 ± 0.03 | +0.61, +0.70 ± 0.12 | +0.86, +0.58 ± 0.09 | -0.14 |
 
 - **No sign disagrees** where the size is over 0.2.
-- **All five on today's engine land at 8.21 / 22.49 / 61.74;** MLB 2025 is 8.14 / 22.43 / 61.90.
+- **All five on today's engine land at 8.21 / 22.49 / 61.74, on B at 8.28 / 22.51 / 61.65;** MLB 2025 is 8.14 / 22.43 / 61.90.
+- **Runs go down with all five:** 4.36 on today's engine, **4.30 on B, just over the 4.285 floor** (MLB 4.45). Contact isn't in them: by count it is worth +3 to +5 of wOBA, which is step 3. So runs are step 2's tight line, and step 3 mustn't be left out.
 - 🚩 **My first all-five run did disagree** (strikeouts +0.63 played, -0.40 by the chain). The fault was in my swap, not in the chain: an air ball outside the lines leaves `pitch.js` as in play and is called foul later, so MLB's fouls never landed (still 1.2 points over after the swap). I mended that and also read the engine's own rates from the places-only seasons. Every part now lands within about 0.2 points. The first run's seasons aren't used.
 - **479b's swings** (chain and seasons apart in sign) fit B's 2024-25 chain: -0.09 here, -0.19 then. Likely the years and the engine, not the chain.
 
@@ -10313,7 +10315,7 @@ A and B miss the same lines under 4b2's old rule, and nothing else. A's first pi
 
 ### 7. The drift list
 `docs/overhaul/r24/drift.md`. Since R2.4 began: runs -0.08, walks -0.55, strikeouts +0.25, home runs +0.02, balls in play 0.
-🚩 **Starters' innings rose at every merge we can read** (+0.09 in all; 5.34 against MLB's 5.1), away from MLB. That is the map's flag. MLB's five parts bring it to 5.25 when played, so under half of the gap may mend itself.
+🚩 **Starters' innings rose at every merge we can read** (+0.09 in all; 5.34 against MLB's 5.1), away from MLB. That is the map's flag. MLB's five parts bring it to about 5.25 on both engines when played, so under half of the gap may mend itself.
 
 ### 8. Predictions
 | Guess | Came | |
