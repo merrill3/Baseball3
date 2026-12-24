@@ -138,9 +138,9 @@ The list and its order are the ratings architect's, not the owner's. Same branch
 `audit.py`: plain, leadoff type and kicker clean. Slugger: back arm 1.5 in into the ribs (1.4 let be), forearms 2.5 in apart (2.6), 20 ms each.
 
 **2. The finish.** The hips come 9 in forward and up, the back toe drags after them, the front toe is down by 0.5 s (was 0.76). **By eye:** MLB's feet stop at contact and the study at 0.2 s. Three new dials: `settle` (how far the body rises), `hold` (how much later), `high` (hands). The hands' range follows the owner's stills; the other two have no source.
-Mean distance between the same joints of three made-to-type batters, inches (approved version, then now): stance 7.6, 7.6; load 6.8, 6.5; 0.1 s before contact 4.6, 5.1; contact 3.7, 3.4; finish 7.6, **9.1**. **The load still hardly differs.**
+Mean distance between the same joints of three made-to-type batters, inches (approved version, then now): stance 7.6, 7.6; load 6.8, 6.5; 0.1 s before contact 4.6, 5.1; contact 3.7, 3.7; finish 7.6, **9.1**. **The load still hardly differs.**
 
-**3. The guard's price:** 7 of 130 random hitters are trimmed (51 of 130 just before this step, counted the same way). What did it: the body goes to a ball met near or far (MLB's back feet slide .2 in further for each inch, r .39; how far the hips go is by judgement); hands keep off the face; dials linked as MLB's are (`LINK` in `params.py`: width with depth -.23, openness with depth .15, stride with depth .19, tilt with attack .32, each loose); and the guard leaves the grip to `hold.py`.
+**3. The guard's price:** 5 of 130 random hitters are trimmed (51 of 130 just before this step, counted the same way). What did it: the body goes to a ball met near or far (MLB's back feet slide .2 in further for each inch, r .39; how far the hips go is by judgement); hands keep off the face; dials linked as MLB's are (`LINK` in `params.py`: width with depth -.23, openness with depth .15, stride with depth .19, tilt with attack .32, each loose); and the guard leaves the grip to `hold.py`.
 
 **4. Ways of striding** (`tools/strides.py`; card 4's set types as far as measured data goes). Each is the average of a tenth of MLB's 231 batter-sides, 23 of them:
 | | Feet apart | Open | Front foot forward as the pitch leaves, MLB / ours | At contact, MLB / ours |
@@ -154,7 +154,7 @@ A new dial, `out`, sets where the front foot is as the pitch leaves. 250 random 
 **Leg kick, toe tap, no stride: left out, no source.** CMU's motion library was down all session (error 503, several tries), so its terms could not be read and nothing was taken. Another library that lists CMU's swing is outside this session's network. No study was found that times a kick against a tap.
 **Clips that would open them:** one hitter each with (a) a high leg kick, (b) a toe tap, (c) no stride; filmed from the side, level with the belt, camera still; from a second before the pitch leaves until the finish has stopped; 120 frames a second or more, or slow motion with its rate known; whole body and both feet in view. A second one from behind the plate helps.
 
-**`extremes.py`, every new dial in, guard on:** (a run is on; numbers follow)
+**`extremes.py`, every new dial in, guard on:** 0 of 50 with one dial at an end, 0 of 120 pairs (by lot), 0 of 60 with every dial at an end, 0 of 60 random hitters. The guard changed 0, 2, 35 and **2** of them (1, 14, 53 and 31 before). Random hitters, 1/50/99%: bat speed 65/71/78, attack 3/11/18, direction -7/2/11, tilt 24/32/40, length 6.7/7.4/8.5 ft, feet 18/29/43, open 44/10/-4, met 24/32/39. It looks every 40 ms, as before.
 
 **Claude's defaults:** everything above marked by eye or by judgement; the spread of the finish dials; `early` cut to .03 s because `out` now carries the measured part; the page's "before" is the version the owner said yes to (9d62914).
 **Still wrong:** the load differs little; no leg kick, toe tap or no stride with a source; the raised barrel after contact; two-handed finishes with the hands highest pass the grip limit by 2 degrees for 80 ms.
