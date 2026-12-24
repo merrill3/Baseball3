@@ -129,7 +129,12 @@
   - the chance of a new manager the next year, by this year's wins: under 70, 35 %; 70 to 80, 31 %; 81 to 89, 18 %; 90 or more, 13 %
 - **How much they matter:** 95 % of managers are worth between 2 wins below and 2 above average a season ([FiveThirtyEight](https://fivethirtyeight.com/features/most-managers-are-headed-to-the-hall-of-mediocrity), read in a search summary, page not opened).
 - **So** (suggested): a manager is mostly **style** (quick or slow hook, steals, platoons, trust in veterans), with a small effect on wins. Clubs should feel different in the dugout while the front office decides who is good.
-- **The same is true for the player:** managing every game well should beat the average staff by a win or two a season, not ten. How to handle that is the open question: keep MLB's size, or make the dugout worth more.
+- **The dugout keeps MLB's size, for rivals and for the player** (owner's choice, Dec 24): managing every game well beats the average staff by a win or two a season, not ten.
+- **The pushback on it** (asked for by the owner; suggested changes, not decided):
+  - The 2 wins measure how far apart MLB's managers are, and they are all professionals who mostly do the same things. They don't measure how much a bad decision costs. So copy MLB's **causes** (tired pitchers, times through the order, platoons, rest) and let the size come out; never tune the engine toward "2 wins".
+  - That makes it lopsided: good managing gains little, careless managing can lose a lot. That fits real baseball.
+  - The player sees exact ratings and can beat a real manager's guesswork. Check in C1: the best dugout brain against the average staff in a league of equals. 1 to 3 wins is healthy; more than 4 means a rule or a cause is exaggerated, and that gets fixed, not the brain.
+  - The charter puts fun before realism (section 2). If playtesters say managing feels pointless, the first fix is showing what a call did (the game pivot, the win table), not a bigger effect.
 - Computer clubs change managers by the table above, in season too (suggested). The player's club has no manager to fire: the player is the manager.
 
 ## Open questions
