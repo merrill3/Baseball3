@@ -47,6 +47,9 @@ for t,J in zip(TT,JJ):
         k=.5*(J['knee'+s]*2-J['hip'+s]-J['ank'+s])
         if M.BEND(J,s)>25 and q[2]<30: hi(n+' knee points off its toe',A(k*[1,1,0],M.face(q[1])),60,t)
         lo(n+' forearm into the body',ss(J['elb'+s],J['wr'+s],J['pc'],J['sc']-u*3),5.6,t); lo(n+' forearm into the head',ss(J['elb'+s],J['wr'+s],J['head'],J['head']-Z),5.2,t)
+    if t<-.2:                                  # the lifted leg against both arms and the glove, middle line to middle line: thigh or shin about 2.8 thick, forearm 1.6, glove 2.4
+        kn=J['hipF']*.55+J['kneeF']*.45; gl=J['handF']+U(J['handF']-J['wrF'])*3
+        lo('front leg into a forearm',min(ss(a,b,J['elb'+s],J['wr'+s]) for s in 'FB' for a,b in((kn,J['kneeF']),(J['kneeF'],J['ankF']))),4.4,t); lo('front leg into the glove',min(ss(a,b,J['wrF'],gl) for a,b in((kn,J['kneeF']),(J['kneeF'],J['ankF']))),5.2,t)
     lo('legs through each other',min(ss(J['kneeF'],J['ankF'],J['kneeB'],J['ankB']),ss(J['hipF']*.3+J['kneeF']*.7,J['kneeF'],J['hipB']*.3+J['kneeB']*.7,J['kneeB'])),4.2,t); hi('leg out of reach, in',max(J['miss'][:2]),.3,t); lo('hands lower than the ground',min(J['handF'][2],J['handB'][2])-M.ground(J['pc'][1]),3,t)
 print('\n3. WHAT A BODY CANNOT DO'+('' if S else ': nothing found')); [print(f'  {k:34}{v[0]:7.1f} (limit {v[1]:g}) at {v[2]*1000:5.0f} ms, for {C[k]} ms') for k,v in S.items()]
 if 'neck turned from the chest' not in S: print('  (neck turn stays inside its limit)')
