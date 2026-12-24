@@ -37,3 +37,8 @@ Name the line or lines that stop it, and why no allowed lever moves them. Then *
 - One point meets all nine: 40 %.
 
 **Never played here:** 79 to 90, 97 to 99, and any seed from 122 up.
+
+## Amendment 1, after rounds 1 and 2
+- **Round 1 passed targets 1 to 5 and 7 to 9.** Round 2 brought every whiff line inside with `reach`. **Walks, runs and starters' innings miss in both** (walks 7.65 and 7.45, floor 7.79).
+- **`far` is fitted now, to MLB's waste share by type** (one number a type). Our breaking and off-speed pitches are far off the plate less often than MLB's (6.8 % of all pitches, MLB 8.1), and such pitches are seldom chased. It is an aim number and moves toward MLB; no target moves.
+- The round with `far` at 1 (section 3) is played only if a point with fitted `far` passes, since dropping it can only take walks away.

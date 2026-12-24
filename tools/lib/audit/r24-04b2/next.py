@@ -1,4 +1,4 @@
-# The next round's levers (fork2.md 3).   python3 next.py LAST_LEVERS.json LAST_ARM NEXT_LEVERS.json START_LEVERS.json [--far1] [--keep-reach]
+# The next round's levers (fork2.md 3).   python3 next.py LAST_LEVERS.json LAST_ARM NEXT_LEVERS.json START_LEVERS.json [--far1] [--keep-reach] [--fitfar]
 # What the seasons of LAST_ARM read above the arithmetic (reader/sim.js, at LAST_LEVERS) is taken off MLB's numbers cell by cell, count by count and type by type; then the
 # arithmetic is fitted to that: zone, zoneType, inside, the aim odds (target 8 inside), and reach from the seasons' whiffs. LAST_LEVERS {} = today's engine.
 import sys, os, json, subprocess, numpy as np
@@ -11,16 +11,17 @@ def sims(sets):                                                          # [(roo
     jobs, res = [(i, lg) for i in range(len(sets)) for lg in LG], []; fs = []
     for i, (root, lev) in enumerate(sets): json.dump(lev, open(f'{S9}/lv{i}.json', 'w'))
     for a in range(0, len(jobs), 4):
-        ps = [subprocess.Popen(['node', H + '/reader/sim.js', f'{S9}/{sets[i][0]}', f'{S9}/lv{i}.json', lg, EACH, f'{S9}/sm{i}-{lg}.json']) for i, lg in jobs[a:a + 4]]; assert all(p.wait() == 0 for p in ps)
+        ps = [subprocess.Popen(['node', H + '/sim2.js', f'{S9}/{sets[i][0]}', f'{S9}/lv{i}.json', lg, EACH, f'{S9}/sm{i}-{lg}.json']) for i, lg in jobs[a:a + 4]]; assert all(p.wait() == 0 for p in ps)
     for i in range(len(sets)):
         q = [json.load(open(f'{S9}/sm{i}-{lg}.json')) for lg in LG]; g = lambda key, f: sum(np.array([[c[f] for c in r] for r in x[key]]).sum(0) for x in q)
-        res.append(dict(x=g('cells','x')/g('cells','n'), h=U*g('cells','h')/g('cells','n'), cnt=100*g('cnt','zone')/g('cnt','n'), beh=100*g('beh','zone')/g('beh','n'), nb=g('beh','n'), hbp=1000*g('cells','hbp').sum()/g('cells','n').sum(), cw=100*g('cells','cw')/g('cells','n')))
+        res.append(dict(x=g('cells','x')/g('cells','n'), h=U*g('cells','h')/g('cells','n'), cnt=100*g('cnt','zone')/g('cnt','n'), beh=100*g('beh','zone')/g('beh','n'), nb=g('beh','n'), hbp=1000*g('cells','hbp').sum()/g('cells','n').sum(), cw=100*g('cells','cw')/g('cells','n'), ws=100*g('cells','ws')/g('cells','n')))
     for r in res:
         for f in ('x', 'h'): r[f] = np.where(np.isfinite(r[f]), r[f], TG[f])                  # a cell no throw fell in: nothing to say
     return res
 one = np.ones((1, 6)); (jb, cb), (ja, ca) = load(d, arm, SEEDS), load(d, 'today', SEEDS); se = lambda C, key: {k: v[0] for k, v in cellpool(C, one, key).items()}
 B, A, Bc, Bb = se(cb, 'cells'), se(ca, 'cells'), se(cb, 'cnt'), se(cb, 'beh'); hb = np.mean([j['line']['league.hbp_pct'] for j in jb]); C4 = np.array(list(J['4 zone % by count']['target'].values())); B5 = np.array([T5[t]['target'] for t in T])
 z = sims([('aim2' if SP in L0 else 'today2', L0)])[0]; off = {'x': B['x'] - z['x'], 'h': B['h'] - z['h']}; oc, ob, oh = Bc['zone'] - z['cnt'], Bb['zone'] - z['beh'], hb / z['hbp']; print('seasons less arithmetic: count', oc.round(2).tolist(), 'behind', ob.round(2).tolist(), '; hit batters', round(hb, 3), 'x', round(oh, 3), 'a thousand taken; cells, mean plain', round((w * abs(off['x'])).sum(), 2), round((w * abs(off['h'])).sum(), 2))
+MW = np.array([json.load(open(H + '/out/mlb.json'))['cells'][k]['waste']['value'] for k in K]); sw = lambda C: 100 * sum(np.array([c['waste'] for c in q['cells']]) for q in C) / sum(np.array([c['n'] for c in q['cells']]) for q in C); offw = np.nan_to_num(sw(cb) - z['ws']); by = lambda v: np.array([np.average(np.nan_to_num(v[i*10:i*10+10]), weights=w[i*10:i*10+10]) for i in range(8)])
 ty = np.repeat(np.arange(8), 10); sd = np.tile(np.repeat([0, 1], 5), 8); gr = np.tile(np.arange(5), 16); FI = np.array([Fm.index(FAM[t]) for t in ty])
 X = np.zeros((80, 16 + 2 * len(Fm))); X[np.arange(80), 2 * ty + sd] = 1
 for c in range(80):
@@ -37,13 +38,16 @@ def fit(lo, hi, y, t0, be0):                                             # least
 pack = lambda a, by: np.array([a[t][s] for t in T for s in (0, 1)] + [by[f][k] for f in Fm for k in (0, 1)], float); r2 = lambda v: round(float(v), 2)
 def unpack(b): return {t: [r2(b[2*i]), r2(b[2*i+1])] for i, t in enumerate(T)}, {f: [r2(b[16+2*i]), r2(b[17+2*i])] for i, f in enumerate(Fm)}
 Q = json.loads(json.dumps(P)); Q[SP]['family'] = dict(zip(T, FAM)); INT = 1.12
-for it in range(3):
+NIT = 4 if '--fitfar' in opt else 3
+for it in range(NIT):
     s = Q[SP]; hiL, loL, in2 = (json.loads(json.dumps(Q)) for _ in range(3)); in2[IN] = Q[IN] + .03
     for q, k in ((hiL, 20), (loL, -20)): q[SP].update(arm={t: [k, k] for t in T}, low={t: [k, k] for t in T}, armBy={f: [0, 0] for f in Fm}, lowBy={f: [0, 0] for f in Fm})
     a, b = sims([('aim2', hiL), ('aim2', loL)]); bx = fit(b['x'], a['x'], TG['x'] - off['x'], abs(A['x'] - TG['x']), pack(s['arm'], s['armBy'])); bh = fit(b['h'], a['h'], TG['h'] - off['h'], abs(A['h'] - TG['h']), pack(s['low'], s['lowBy'])); s['arm'], s['armBy'] = unpack(bx); s['low'], s['lowBy'] = unpack(bh); in2[SP] = s
     c, c2 = sims([('aim2', Q), ('aim2', in2)]); dc = c['cnt'] + oc - C4; db = c['beh'] + ob - B5; db = db - (c['nb'] * db).sum() / c['nb'].sum(); h1, h2 = c['hbp'] * oh, c2['hbp'] * oh
     m = lambda f: round(float((w * abs(c[f] + off[f] - TG[f])).sum()), 2); worst = max(float((abs(c[f] + off[f] - TG[f]) - abs(A[f] - TG[f]))[BIG].max()) for f in ('x', 'h')); print(it, 'expected in seasons: place', m('x'), 'height', m('h'), 'worst cell', round(worst, 2), '; count off', dc.round(2).tolist(), 'behind off', (c['beh'] + ob - B5).round(2).tolist(), '; hit batters', round(h1, 2), 'at inside', Q[IN])
-    if it < 2: Q[Z] = np.minimum(np.array(Q[Z]) - dc.reshape(4, 3) / 57, .95).round(4).tolist(); Q[ZT] = {t: round(Q[ZT][t] - float(db[i]) / 57, 4) for i, t in enumerate(T)}; Q[IN] = round(float(np.clip(Q[IN] + .03 * (INT - h1) / (h2 - h1), 0, .15)), 4)
+    dw = by(c['ws'] + offw - MW); print('   waste off by type', dw.round(2).tolist(), 'far', list(s['far'].values()), '; chase + waste mean miss', round(float((w * abs(np.nan_to_num(c['cw'] + se(cb,'cells')['cw'] - z['cw'] - TG['cw']))).sum()), 2))
+    if it < NIT - 1 and '--fitfar' in opt: s['far'] = {t: round(float(np.clip(s['far'][t] - dw[i] * float(os.environ.get('FARGAIN', '.12')), .5, 2.5)), 2) for i, t in enumerate(T)}
+    if it < NIT - 1: Q[Z] = np.minimum(np.array(Q[Z]) - dc.reshape(4, 3) / 57, .95).round(4).tolist(); Q[ZT] = {t: round(Q[ZT][t] - float(db[i]) / 57, 4) for i, t in enumerate(T)}; Q[IN] = round(float(np.clip(Q[IN] + .03 * (INT - h1) / (h2 - h1), 0, .15)), 4)
 now = json.loads(subprocess.run(['node', '-e', f"const B=require('{S9}/today2/tools/lib/load.js').loadCore(),o={{}};for(const t of {T})o[t]=B.tune.TYPE[t].reach;console.log(JSON.stringify(o))"], capture_output=True, text=True, check=True).stdout); cur = {t: L0.get(f'TYPE.{t}.reach', now[t]) for t in T}
 if '--keep-reach' not in opt:                                            # whiffs: the shift of a type's three lines that leaves the most room, in standard errors, over -37 points per unit of ln(reach), less for a type missed less
     V, _ = read(d, arm, 'today', SEEDS, 1000); rl = {v['id']: v for v in V}; tr = np.linspace(-6, 6, 1201); print('whiffs, now -> aimed at:', end=' ')
