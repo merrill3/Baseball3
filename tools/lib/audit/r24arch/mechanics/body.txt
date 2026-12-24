@@ -1,0 +1,25 @@
+zone top inside a hitter SD (median) 0.0 bottom/top 0.5047 height in:  [68.1, 70.3, 71.8, 73.6, 75.8]
+check: Judge 79, Altuve 66, Soto 74, Arraez 70 -> [79.0, 65.6, 73.1, 70.1]
+height against, between hitters 490
+{'attack': 0.07, 'tilt': 0.3, 'length': 0.29, 'pull': 0.01, 'front': -0.05, 'batspeed': 0.45, 'whiff': 0.36, 'ev': 0.4, 'la': 0.01, 'xwoba': 0.25, 'k': 0.34, 'height': 1.0}
+under 5-11 154 {'attack': -0.49, 'tilt': -1.2, 'length': -0.18, 'pull': -0.17, 'front': 0.04, 'batspeed': -1.4, 'whiff': -2.37, 'ev': 86.9, 'la': 12.75, 'xwoba': 303.95, 'k': 20.53, 'height': 69.59}
+6-3 and up 56 {'attack': -0.34, 'tilt': 1.79, 'length': 0.13, 'pull': -0.31, 'front': -0.32, 'batspeed': 1.65, 'whiff': 2.74, 'ev': 90.22, 'la': 12.9, 'xwoba': 327.27, 'k': 25.37, 'height': 76.1}
+attack -> whiff: height +0.05 (+0.5) | SIZE -0.04 (-0.2)
+attack -> ev: height -0.08 (-1.1) | SIZE +0.02 (+0.2)
+attack -> xwoba: height -1.22 (-1.2) | SIZE -1.50 (-0.8)
+length -> whiff: height +0.02 (+0.2) | SIZE -0.39 (-1.9)
+length -> ev: height -0.10 (-1.5) | SIZE +0.25 (+2.2)
+length -> xwoba: height -1.66 (-1.5) | SIZE +3.28 (+1.8)
+AGE
+  arm slot, degrees age 20-25: pairs 243, real change 3.42 se 0.22
+  arm slot, degrees age 26-28: pairs 511, real change 3.56 se 0.16
+  arm slot, degrees age 29-31: pairs 392, real change 2.83 se 0.19
+  arm slot, degrees age 32-45: pairs 408, real change 2.94 se 0.43
+  attack angle, degrees age 20-25: pairs 162, real change 2.00 se 0.13
+  attack angle, degrees age 26-28: pairs 194, real change 1.72 se 0.12
+  attack angle, degrees age 29-31: pairs 150, real change 1.66 se 0.14
+  attack angle, degrees age 32-45: pairs 115, real change 1.40 se 0.13
+  swing length, ft age 20-25: pairs 162, real change 0.16 se 0.01
+  swing length, ft age 26-28: pairs 194, real change 0.11 se 0.01
+  swing length, ft age 29-31: pairs 150, real change 0.12 se 0.01
+  swing length, ft age 32-45: pairs 115, real change 0.10 se 0.01

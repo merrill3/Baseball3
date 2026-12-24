@@ -33,5 +33,24 @@
 
 11. **The game says nothing about fit before you choose** (owner's choice, Dec 24: "A"): you read the clues yourself. *Claude's reading:* the likely range of choice 1 stays, because it says how close the player will land to the aim, not whether the aim is a good idea.
 
+12. **Six layers of fit, and about half of it hidden** (owner's choice, Dec 24: "B I guess. Lets work on specifying the plans for the six layers"). This makes height and build real traits (`docs/overhaul/player-model.md`, open question 3). The plan is below.
+
+## The plan of the six layers (suggested; the shares and sizes are Claude's defaults to tune in a trial)
+**One idea under all six:** for each thing that can change (arm slot, swing path, swing length, stance, timing step) a player has a **natural spot**. Move nearer to it and the player gets a little better; move off it and a little worse. The spot = where the clues point + a hidden offset. Nothing on screen names the spot. Nobody gains from a type by itself, so the league's average stays put.
+
+| Layer | Share of the fit | What it holds | What you see | From MLB or ours |
+|---|---|---|---|---|
+| **1. Body** | 10 % | height; build (slim, average, strong) | on the player's page and in the look | **Height from MLB** (hitters 5-8 to 6-4 for nine in ten; read exactly from the 2026 strike zone). Taller goes with a faster bat (r 0.45), a longer swing (0.29), a steeper bat (0.30) and more misses (0.36). *Not found:* that height tells whom a change helps, so its share is small and ours. Build: ours |
+| **2. How they move now** | 20 % | movement type, slot, swing; how far the change is from them | the animation, slot and swing numbers | ours, the biggest visible share: a short step is safer than a rebuild |
+| **3. Tools** | 10 % | speed or bat speed; the pitches thrown | ratings, the pitch card | what a slot does to each pitch: **MLB**; the pull on the spot: ours |
+| **4. Weakness** | 10 % | what goes wrong: strikeouts, late on speed, a flat fastball | stats | **partly MLB:** a longer swing suits low-strikeout, flat swingers (4.0 and 3.1 SE) |
+| **5. Age and experience** | none: it sets **how much there is to find** | prospects start farther from their spot, established big leaguers near it | age, seasons played | **MLB for hitters:** real change in a year, attack angle 2.0 degrees at 20-25 to 1.4 at 32+, swing length 1.9 to 1.2 in. Pitchers' slots: no clear change with age (3.4 to 2.9 degrees). "Farther from their spot" is ours |
+| **6. The hidden part** | 50 % | the player's own offset for each thing | never | ours; Muncy's surprise |
+
+- **Size of a good or bad fit:** a typical change is worth about 0.4 mph of bat speed and 1 point of whiffs for a hitter (MLB's stance changes). A Muncy-sized jump must be rare. For pitchers no effect on results was seen beyond the new shapes, so a slot's fit must stay smaller than luck in a season; its form (location, speed) is chosen after the measuring before step 9.
+- **Learning is fair:** the hidden offsets are drawn once and don't reroll, so undoing and retrying teaches you something real.
+- **Before building:** pitchers' heights and weights need a source (the 2026 zone covers hitters only); the whole thing goes through a scratch trial that leaves the league as MLB's.
+- Tests: `tools/lib/audit/r24arch/mechanics/` (`body.py`, `fit.py`).
+
 ## Open
-- **The layers of fit** (the owner, Dec 24: "Lets work on what layers to add"). *Suggested:* (1) body: height, build; (2) how they move now: type, slot or swing, how far the change is from it; (3) tools: speed or bat speed, the pitches they throw; (4) weaknesses the change would mend or worsen; (5) age and time in the big leagues; (6) a hidden personal part. Layers 1 to 5 must be visible on the player's page, or A is a blind guess. *Asked:* how much of the fit is hidden: about a quarter, about half (the architect's pick), or most.
+- **Does the natural spot stay put for a career?** *Asked:* fixed (A), drifts slowly with age (B, the architect's pick), or moves only after a big injury (C).
