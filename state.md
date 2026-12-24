@@ -11485,3 +11485,8 @@ Read on round 3, the brief's best.
 **How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b8/trial4/rule.json` prints the 252 lines. `python3 tools/lib/audit/r24-04b8/trial4/fc.py 305-328 jhead jbuild` prints the cutters. `python3 tools/lib/audit/r24-04b8/trial4/mkpoint4.py tools/lib/audit/r24-04b8/trial4/point.json NEW_FOLDER` makes a copy of the game with the point in it. `plan.md` there has each step as it was written.
 **Seasons played:** 104 to 107 (the slope), 104 to 127 (round 1; today on 104 to 115 again), 305 to 328 once, both engines (now spent). **281 to 304 are unplayed.**
 **Next:** the architect rules on the flags, then the build.
+
+### 487a. The architect's check (Dec 24, 2026)
+- **Merged** (no `js/`). I re-ran the judge: none of 252 lines missed. Against the third trial's point only `zoneType.FC` differs; the rule and the point were pushed before the read. My own copy of the game with the point plays `gametest.js 1000 7` clean, checksum `2f46565d`, as reported.
+- **The three test mends are right:** each switches off something that isn't what the test is about; none loosens what it asks.
+- **To an independent reader before the build** (488): the two places where methods disagree (misses with two strikes; sinkers with two strikes), and the 17 ladder values. The build waits for it. Seeds 281 to 304 stay unplayed.
