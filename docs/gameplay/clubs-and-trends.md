@@ -22,19 +22,27 @@
 ## Brains and money
 - **The smartest front office at a small-market club makes a contender, not a giant** (owner's choice, Dec 24): about 90 wins year after year. The giant appears when a great front office has a rich club's money.
 
-## How brains change (being discussed)
+## How front offices change (being discussed)
 - MLB's pace: 146 people ran the other 29 clubs' baseball operations since Brian Cashman took over the Yankees before 1998 (MLB.com, [longest-tenured GMs](https://www.mlb.com/news/longest-tenured-mlb-general-managers); read in a search summary, page not opened, its date to check). *Claude's arithmetic:* about five years each, so roughly 4 or 5 changes a year across the league. A few stay for decades.
 - **What was wrong with the first idea** (executives who move freely between clubs):
   - Rich clubs would collect the best brains. In Claude's rough math (a throwaway model outside the game, 40 runs of 400 years) free hiring-away took 2 to 3 heads a year and doubled the link between money and brains (0.11 to 0.24). Real, though milder than feared.
   - It put the whole brain in one person. The Rays disagree: their head left for the Dodgers in October 2014, and after 80, 68 and 80 wins they won 90, 96, 100, 86, 99, and 98 in 2026, with 77 to 80 in 2024 and 2025 ([Baseball-Reference](https://www.baseball-reference.com/teams/TBD/)). One club, not proof.
-- **Suggested: half club, half head.** The brain's settings are two parts added together: the **club's** (its staff and systems, drifting slowly over decades) and the **head's** (changes with the person).
+- **Half club, half head** (owner's choice, Dec 24). How it works (suggested): the brain's settings are two parts added together: the **club's** (its staff and systems, drifting slowly over decades) and the **head's** (changes with the person).
 - **Suggested: one check per club each autumn:**
   1. *How did they do?* The last three years' wins against what the club's money usually buys. Only results the owner could see, never the hidden skill.
   2. *Do they stay?* Safe for the first three seasons except for a small chance of leaving anyway (about 4 % a year). After that, the yearly chance of a change: about 6 % when well ahead, 16 % about even, 38 % well behind.
-  3. *Who comes?* Mostly somebody new, drawn from the same bag for every club, rich or poor. Now and then (about one opening in seven) a richer club hires a smaller club's successful head.
+  3. *Who comes?* See "A head's career" below (it replaces "one bag for everyone"). Now and then (about one opening in seven) a richer club hires a smaller club's successful head.
   4. *What changes?* The head's half only, felt over about three years, because the roster and contracts are inherited.
   - In the rough model: 4 to 5 changes a year and about six years a head (MLB about five, above). A top head leaves in about 12 % of years and a poor one in about 16 %, so luck keeps many poor ones and loses some good ones.
-- **Fair** (suggested): the same rules and the same bag for all 29 clubs, no help for losers and no brake on winners. The player is never let go or hired away.
+- **"Half" is a guess, not a finding** (suggested check): from the MLB list below, measure how much a club changes in the years after its head changes; that sets the split.
+- **A head's career** (the owner's point, Dec 24: a person can improve, get worse, be let go and hired again, or join the industry; the ways below are suggested):
+  - **Joining:** a new head usually comes up from another club's staff and brings part of that club's half along. Former Rays people have run the Dodgers (Friedman), Red Sox (Bloom), Astros (Click), Brewers (Arnold) and Marlins (Bendix) (names from a search summary of MLB.com and MLB Trade Rumors pages, not opened). Good methods spread through people, which is also a road for C3's trends.
+  - **Let go, then hired again:** a head without a club stays on a short list for some years and can be hired, judged by the visible record only. MLB's case: Dave Dombrowski, let go by Boston in September 2019, hired by Philadelphia in December 2020 ([MLB.com](https://www.mlb.com/phillies/press-release/press-release-phillies-hire-dombrowski-as-president-of-baseball-operations)).
+  - **Better or worse,** two ways, not decided: (a) *the league moves on:* knowledge grows league-wide, each head has a learning speed, and one who stops learning falls behind; (b) *a dice roll:* skill drifts a little up or down each year. Claude's pick: (a).
+  - **The danger:** good clubs' staff spread good methods until all clubs are alike, or one family of clubs stays on top. Check: the spread of skill holds steady over 100 seasons.
+  - **The cost:** a short list of people in the save (a name, an age, a record, a few settings each); no new screen.
+- **Managers and coaches are a separate question** (owner's choice, Dec 24): they may bring different problems. See the open questions.
+- **Fair** (suggested): the same rules for all 29 clubs, no help for losers and no brake on winners. The player is never let go or hired away.
 - **How we match MLB** (suggested): list who ran each club since about 2000, with dates and records; fit how long they last, how much losing raises the chance of a change, and how often one club hires another's head.
 - **Exploit:** trading with a club that has a new or weak head. The trade-proof front office is the floor for every head.
 - Cost: no new screen; one news line per change, never the habits.
@@ -43,3 +51,4 @@
 ## Open questions
 - How far above 102 wins is acceptable.
 - What "the same fog" means: in today's design ratings are exact and computer clubs see true ones (DESIGN.md section 5; `docs/gameplay/charter.md` section 3).
+- **Managers and coaches** (to talk through next): who hires them (the head of the front office?), how often they change, and how much they matter. Computer clubs' coaches must fit the owner's earlier choice that coaches for player development come after the release (DESIGN.md section 11, Session 53).
