@@ -9300,3 +9300,93 @@ In a throwaway clone with 122 and 123 as judge seeds: build committed, rule comm
 - **The pooled test's draws are fixed now, before any build runs it:** `deep test`, `d1`, `d2`, `d3`; the bar stays 8 pitches. The draws should run side by side.
 - **Printed too:** the paired change in relievers' four-seamers; Command's worth is the reader's (0.97 [0.94, 1.01]).
 - **To watch:** sliders' spin link (0.065 to 0.071 on three seeds, MLB 0.051): to step 7b.
+
+## 478. DRAFT Step 4b2, first half: aim can reach MLB's places without losing the strikes, by arithmetic; ground balls by type need a ruling (Dec 24, 2026; a cloud session on `claude/r24-04b2-aim`)
+**In short:** this isn't the fifth run of R2.3's failure. With MLB's places put in, 77 % of the pitches aimed in the zone still land there, the same as today; R2.3's builds kept 54 %. Place goes from 2.55 to 0.79 in, height from 2.61 to 0.57 in, and the zone % behind stays at MLB's. **But one target as written probably can't be passed: ground balls by type (target 7).** All of it is arithmetic on the engine's own aim code. **No season was played, and `js/` is unchanged.**
+
+### For the architect first
+1. **Target 7 needs a ruling before any season.** "No farther from MLB than today's", type by type, asks cutters to stay within 0.23 points and splitters within 0.27. One type's noise from season to season is 0.44 and 1.18 points. My estimate has cutters, sweepers and splitters a little farther off, and nothing the step may move acts on ground balls.
+   - **As written it stays in force** in `targets.json`.
+   - **A second reading, not in force:** the mean miss over the eight types, weighted by use, no farther than today's, and no type more than 1.5 points farther than today's. *I wrote it after seeing the estimate, so it isn't a blind limit.* On the estimate the mean goes from 2.85 to 1.66.
+2. **The patch has 64 new numbers:** 48 fitted, 8 measured from MLB's maps, 8 for how far off the plate. A free table needs 160.
+3. **2026 is left out of heights, zone %, chase and waste** (it doesn't agree), and kept for place (it does).
+
+### Why this isn't the fifth run, in ten lines
+1. The four builds stopped at 51.7 to 54.3 % in the zone behind in the count (MLB 57.28).
+2. They *added* offsets and extra spread to each target. 94 % of the targets were in the zone, and 54 % landed there (*measured*, 358, 364).
+3. A target pushed toward an edge, and then scattered, is a ball. More aims in the zone couldn't make it up: they were already at 94 %.
+4. This patch adds nothing to a target. It only picks, by chance, which side and which height; an in-zone target keeps today's distance from the edge.
+5. So the share that survives the scatter shouldn't move. It doesn't: 77 % today, 77 % aimed.
+6. There is room left: 65 % of pitches behind are aimed in the zone (R2.3: 94 %), and the highest chance in any cell is 0.69 against a cap of 0.98.
+7. The test was written down before the result (`fork.md` section 5): within 3 points of today's share, and under the cap. Both hold.
+8. MLB's own maps allow it: at MLB's mean place and height, a cell can still have at least 18.7 points more or less zone % than MLB's.
+9. What it gives up: the links and MLB's exact shapes, which R2.3 wanted too. Some cells stay 4 in off.
+10. It could still fail for another reason: ground balls, home runs or whiffs. Arithmetic on aim can't see those.
+
+### MLB's targets (*measured*)
+- 4.26 million pitches, 2021 to 2026, fresh code. **Against 454, the largest gap in any of the 80 cells** is 0.0005 in of place, 0.011 in of height and 0.0005 points of chase or waste.
+- **2026 against 2024-25,** signed: place -0.14 in, height +0.14 in (but 0.82 in cell by cell), zone % -2.5, chase and waste +2.9. With each batter's own 2021-25 zone the zone % gap shrinks to +0.2, so *the smaller recorded zone is the cause of that one* (19.1 in tall, against 21.2 to 22.0 before).
+- **Zone % behind by type** (more balls than strikes, 3-0 and 3-2 with them), the limit from MLB's season-to-season wobble and the engine's noise, never under 1.0:
+
+| | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| MLB, % | 62.4 | 61.2 | 59.7 | 54.2 | 53.8 | 51.0 | 47.3 | 46.0 |
+| Limit, points | 1.1 | 1.0 | 1.0 | 1.1 | 1.0 | 1.4 | 1.1 | 2.5 |
+
+### Aim from landing, and what can't be reached
+- The scatter is centred, so **the mean aim is the mean landing**; only the spread of aims has to be worked out. MLB's narrowest cell spreads 7.5 in, our scatter about 5.7, so there is room everywhere.
+- With free aims, **78 of the 80 cells can have MLB's place, height, zone % and chase and waste together.** The other two are sweepers and splitters to the other side on 3-0: 56 and 61 pitches in five years, 0.01 % of all. A third (changeups, same side, 3-0) misses by 0.07.
+- **The stand-in was checked first** against 459's played cells: 0.08 in of place, 0.10 in of height, 0.87 points of chase and waste (limits 0.3, 0.3, 1). It reads zone % 0.7 to 0.9 points high against 476's seasons, so the second half has to refit the zone table.
+
+### The patch, by arithmetic (`aim.patch`, off by default)
+| Mean miss | Today, with step 4b's table | With the patch | Limit |
+|---|---|---|---|
+| Place, in | 2.55 | **0.79** | 1.0 |
+| Height, in | 2.61 | **0.57** | 1.0 |
+| Chase and waste, points | 1.91 | **1.51** | 2.0 |
+| Zone % behind, all types (MLB 57.3) | 58.8 | 58.0 | |
+| Zone % behind, largest miss by type | 4.5 (splitters) | 1.2 (curves) | by type |
+| Zone aims that land in the zone, behind | 77 % | 77 % | |
+
+- **Both columns are two leagues the fit never saw** (108, 109). On these, cutters behind miss by 1.1 points against a limit of 1.0, and by count the mean miss is 0.40 against 0.35. On the four fit leagues both were inside. So these two are not settled; they are close.
+- **How it works:** each type has its own chance of the arm side and of the low half, by batter's side. With two strikes or on 0-1 the whole family shifts together.
+- **Rule or table?** The rule does nearly all the work. A free chance for every cell gives 0.44 and 0.22 in, for 160 numbers. One further rule, one shift for every type of a family of three, was tried first and read 0.91 in; giving sinkers a family of their own gave 0.78. I saw that result before choosing, which is why the unseen leagues were read.
+- **`far` could be dropped:** without its 8 numbers place and height are the same, and chase and waste read 1.96, right at the limit.
+- **Switched off it plays as today:** 1,000 games, the same checksum (0f63df97) and the same lines as the unpatched copy. TESTLINE
+
+**Where it is weakest:**
+- **Some chances sit at their end stops:** cutters and sliders to the same side almost always go to the glove side, changeups and splitters to the other side almost always to the arm side. Aims in the zone reach only about 3 in from the middle of the plate, so the side has to do all the work.
+- **Still 4 in off in place:** to the same side, sliders and sweepers on 0-1 and with two strikes, and cutters on 0-1 (3.8 to 4.5 in too far to the arm side). Cutters with two strikes land 5 to 6 in too high. The mean passes; these don't look like MLB.
+- **Place and the count lines have little room:** 0.2 in on place, and step 4b's 0.35 by count is as tight as the noise here.
+
+### Ground balls (under 10 degrees)
+| % | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 34.2 | 57.0 | 40.2 | 43.5 | 35.6 | 47.5 | 51.2 | 54.8 |
+| Today (step 4b's build, 110 to 121) | 37.3 | 59.5 | 40.5 | 41.8 | 39.3 | 40.0 | 48.7 | 54.6 |
+| With the patch, **estimate** | 34.6 | 58.2 | 39.1 | 42.9 | 39.7 | 40.1 | 49.5 | 55.2 |
+
+The estimate moves only the height of the pitch, at the engine's own rate. Curves are 7 points short with or without the patch; *hypothesis:* the cause is how curves are hit, not where they are aimed.
+
+### Not looked at (*hypotheses*)
+- Four-seamers aimed higher should give more fly balls and home runs, and more whiffs.
+- Changeups and splitters kept low with two strikes should get more whiffs; that is why `reach` may move. All of this needs seasons.
+
+### My predictions for the second half
+- Place, height, and chase and waste all pass at one point: 80 %. Zone % behind by type with them: 65 %.
+- Everything, with target 7 as written: under 10 %. With the second reading: 45 %.
+
+### Told plainly
+- **The arithmetic was fitted, not only checked.** `out/point.json` is a starting point for the second half, not a frozen build.
+- **My first ground-ball table was wrong** (another definition, up to 2.1 points off). It was fixed before anything used it.
+- **One rule on thin cells was added after seeing output** (12 cells on 3-0 use every season). It didn't fix the two cells that prompted it.
+
+### Not verified
+- Anything that needs a season: runs, home runs, walks, strikeouts, whiffs, the platoon edge.
+- Batter swings. The arithmetic stops where the pitch crosses the plate.
+- "Today" is step 4b's build as 476 left it; if 477 changes it, target 7's "today" has to be read again.
+
+**My defaults, one line each:** 80 cells as 454 cut them, so the two can be compared. "Behind" for target 5 is the group where R2.3 hit its wall. Sweepers borrow the largest engine noise of the other types, since no stored season has them; the 1.0 floor decides their limit anyway. The `zone` numbers were refitted in the arithmetic only.
+
+**How to test:** `python3 -I tools/lib/audit/r24-04b2/targets.py` writes `targets.json` again. The rest is in `tools/lib/audit/r24-04b2/`: `fork.md` (the plan and its amendments), `targets.json`, `aim.patch`, `out/`. Each script says on its first lines how to run it; `mlb.py` needs the pitch cache.
+**Next:** an independent reader checks 478, the architect rules on target 7, and the second half waits for 477 and the architect's word.
