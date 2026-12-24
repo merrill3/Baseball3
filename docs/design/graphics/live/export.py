@@ -1,5 +1,5 @@
 # Writes motion-data.js: every joint of the four players, swinging and throwing, for index.html. One command takes a newer version of the motion:
-#   python export.py [commit or branch] [an older one: also writes pitch-before.js, its plain pitch, for pitch.html]          for example: python export.py origin/claude/graphics     (needs numpy and scipy; git fetch first)
+#   python export.py [commit or branch] [an older one: also writes pitch-before.js, its plain pitch, and pitch-switches.js, the new one with things switched off, for pitch.html]          for example: python export.py origin/claude/graphics     (needs numpy and scipy; git fetch first)
 # It reads docs/design/graphics/player/ from that commit into a temporary folder; that branch is never changed.
 # Each player and motion is a table: one row per moment, 16-bit whole numbers, kept as base64 text. The page draws a smooth curve between rows.
 # Places in 1/100 inch, directions in 1/10000, angles in 1/50 degree. All as right-handed on a 74-inch body: the page mirrors and scales.
@@ -43,6 +43,12 @@ js='// Made by export.py from the motion at commit '+commit+'. Do not edit by ha
 print('motion at',commit,'| file',len(js),'bytes, zipped',len(gzip.compress(js.encode())),'| rows',{m:len(T) for m,T in out['moves'].items()},'of',{m:len(row(m,0,{})) for m in out['moves']},'numbers')
 for n in WHO: print(f'{n:10} {size[n]} bytes of numbers, {size[n,"gz"]} zipped; the curve is off by at most',', '.join(f'{worst[n,m][0]:.2f} in at {worst[n,m][1]*1000:.0f} ms ({m})' for m in out['moves']))
 if len(sys.argv)>2:                            # the older pitch, on the same moments, to stand beside the new one
+    # the plain pitch with each new thing switched off, in every mix, for the page's switches: a 1 is on, in the order of OFF
+    OFF=dict(load=-.08,fold=-22,sep=-9); T=out['moves']['pitch']; js='// Made by export.py: the plain pitch at commit '+commit+' with things switched off (0): '+', '.join(OFF)+'. Do not edit by hand.\n'
+    for i in range(7):
+        bits=format(i,'03b'); st={k:v for k,v,c in zip(OFF,OFF.values(),bits) if c=='0'}; q=np.round(np.array([row('pitch',t,st) for t in T])).astype('<i2'); J=M.pitch(0,**st)
+        js+='window.LIVE.players.d'+bits+'='+json.dumps(dict(of='plain',look={},bats='R',throws='R',pitch=base64.b64encode(q.tobytes()).decode(),release=[round(float(x),2) for x in J['handB']+unit(J['handB']-J['wrB'])*2.2]),separators=(',',':'))+';\n'
+    open(os.path.join(HERE,'pitch-switches.js'),'w').write(js)
     tmp=tempfile.mkdtemp(); old=git('-C',top,'rev-parse','--short=8',sys.argv[2]).decode().strip()
     for f in git('-C',top,'ls-tree','--name-only',old,SRC).decode().split():
         if f.endswith(('.py','.json')): open(os.path.join(tmp,os.path.basename(f)),'wb').write(git('show',f'{old}:{f}'))
