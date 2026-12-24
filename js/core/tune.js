@@ -1350,7 +1350,11 @@
       // pitches of the attack days; the engine 53.4).
       // Session 37 (step 2.1h item 1): every count +0.008 (was [[0.601, 0.425, 0.254], [0.622, 0.517, 0.343], [0.668, 0.649, 0.492], [0.718, 0.678, 0.676]]), taking back the walks the pitches
       // inside added (league BB 8.5 -> 8.2-8.3% on generated teams).
-      zone: [[0.609, 0.433, 0.262], [0.630, 0.525, 0.351], [0.676, 0.657, 0.500], [0.726, 0.686, 0.684]],
+      // R2.4 step 4b (Claude's default): all twelve refitted with MLB's pitch choice in (step 4's mix had moved pitches in the zone a second time: 0-1 2.9
+      // points under MLB, 3-0 2.8 over), to MLB's zone % by count, measured again: 2024-2025 for ten counts, 2021-2025 for 0-2 and 1-2, which
+      // hold still (tools/lib/audit/r24-04b). Pitches in the zone, not strikes: those also hang on swings and calls. Was [[0.609, 0.433, 0.262],
+      // [0.630, 0.525, 0.351], [0.676, 0.657, 0.500], [0.726, 0.686, 0.684]].
+      zone: [[0.5967, 0.4829, 0.2982], [0.6390, 0.5577, 0.3934], [0.6891, 0.6651, 0.5186], [0.6732, 0.6931, 0.6683]],
       // Targets in the zone added by Aim, by balls and strikes, per step (Attacker +1, Nibbler -1; none with three balls).
       // Session 16 (was one number per style, all 0): fitted so Attacker and Nibbler sit as far from Balanced, count by count, as
       // MLB's top and bottom thirds of pitchers by the zone % their walks don't explain (2024-2025, 566 pitcher-seasons with 250+

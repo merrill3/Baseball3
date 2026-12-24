@@ -110,6 +110,15 @@ function runAll(games, stam, seed, jobs, set) {
   });
 }
 
+// Several draws (seeds) side by side, one process each: play()'s data for each, in the order given (R2.4 step 4b; the pooled test in manager.test.js).
+function runDraws(games, stam, seeds) {
+  return Promise.all(seeds.map((seed) => new Promise((resolve, reject) => {
+    const c = fork(__filename, ['--worker', '0', String(games), String(stam), seed, '-'], { execArgv: [] }); let m = null;
+    c.on('message', (x) => { m = x; });
+    c.on('exit', (code) => { if (code !== 0 || !m) reject(new Error('draw "' + seed + '" failed (exit ' + code + ')')); else resolve(m); });
+  })));
+}
+
 // ---- Summaries (the same cuts as tools/realstarters.js) ----
 const q = (xs, p) => { const v = xs.slice().sort((a, b) => a - b); return v[Math.min(v.length - 1, Math.floor(p * v.length))]; };
 const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -217,4 +226,4 @@ if (process.argv[2] === '--worker') {
   }).catch((e) => { console.error(e.message); process.exit(1); });
 }
 
-module.exports = { play, summarize, runAll, REAL };
+module.exports = { play, summarize, runAll, runDraws, REAL };

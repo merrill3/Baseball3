@@ -396,15 +396,17 @@ module.exports = function (t) {
     near(vetHit, hit, 1e-9, 'a veteran hit hard goes as soon as anyone');
   });
 
-  t.test('starters deeper in games (Session 17): the fade and the hook against MLB 2024, measured as tools/realstarters.js does', () => {
+  t.test('starters deeper in games (Session 17): the fade and the hook against MLB 2024, measured as tools/realstarters.js does', async () => {
     // 2,400 starts of the pitchers' population (Stamina about 60 +- 12.2; tools/starters.js). Loose bands around MLB's numbers
     // (DESIGN.md section 10): the full check is node tools/starters.js 12000 pop. R2.1f: 2,400 (was 600), so the fourth time
     // through (the engine about 5%, SE about 0.45 points here) can't cross its bar on one seed's luck (600 starts drew 8.0% at
     // some settings); the bars are the same. R2.2d2: 4,800 (was 2,400; Claude's default): the 5+ runs group is about 300 starts in
     // 2,400, so its gap to the 0 runs group swung -6.2 to -9.0 pitches across seeds on the same code (bar -8; base and R2.2d2 both
-    // about -7.1 over four other seeds), so one seed's luck crossed the bar.
-    const B3 = loadCore(), S = require('../starters');
-    const o = S.summarize(S.play(B3, 0, 4800, 'pop', 'deep test'));
+    // about -7.1 over four other seeds), so one seed's luck crossed the bar. R2.4 step 4b (Claude's default; state.md 476a, 476c): that line reads
+    // four draws pooled, named before the build ran them, the same bar: one draw's gap has an SD of about 0.7 around -7.2 on either
+    // engine, and a hook that is too quick still fails (-10 to -14). The other lines read the first draw, as before.
+    const S = require('../starters'), draws = (await S.runDraws(4800, 'pop', ['deep test', 'd1', 'd2', 'd3'])).map(S.summarize);
+    const o = draws[0], pool = (r) => draws.reduce((a, d) => a + d.byRuns[r].n * d.byRuns[r].p, 0) / draws.reduce((a, d) => a + d.byRuns[r].n, 0), hit = pool(5), none = pool(0);
     assert.ok(o.exit[2] >= 82 && o.exit[2] <= 93, 'exit pitches median ' + o.exit[2] + ' [90]');
     assert.ok(o.exit[4] - o.exit[0] >= 18 && o.exit[4] - o.exit[0] <= 36, 'p10 to p90 ' + o.exit[0] + '-' + o.exit[4] + ' [70-101]');
     assert.ok(o.mid >= 28 && o.mid <= 52, 'pulled mid-inning ' + o.mid.toFixed(1) + '% [41]');
@@ -413,7 +415,7 @@ module.exports = function (t) {
     const v = o.velo[3].d;
     assert.ok(v <= -0.25 && v >= -0.65, 'fastball at 76-90 pitches against his first 25: ' + v.toFixed(2) + ' [-0.39]');
     assert.ok(o.velo[1].d > o.velo[2].d && o.velo[2].d > o.velo[3].d, 'the fade grows: ' + o.velo.slice(1, 4).map((x) => x.d.toFixed(2)));
-    assert.ok(o.byRuns[5].p > o.byRuns[0].p - 8, 'five runs or more don\'t cut his start short: ' + o.byRuns[5].p.toFixed(1) + ' against ' + o.byRuns[0].p.toFixed(1) + ' [82.5, 86.6]');
+    assert.ok(hit > none - 8, 'five runs or more don\'t cut his start short: ' + hit.toFixed(1) + ' against ' + none.toFixed(1) + ' [82.5, 86.6]');
   });
 
   t.test('Stamina in games: a starter\'s pitches per start follow real starters\' (5th, 50th, 95th percentiles 76, 87, 95)', () => {
