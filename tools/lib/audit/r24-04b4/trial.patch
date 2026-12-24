@@ -1,0 +1,63 @@
+--- a/js/core/manager.js
++++ b/js/core/manager.js
+@@ -155,7 +155,7 @@
+       const k = Math.min(d.strikes, 2), agg = bat.aggressiveness || 0;
+       // Early in the count he sometimes takes whatever comes (to see a pitch, or sitting on one); an
+       // aggressive hitter less often, a patient one more.
+-      if (g.rng.chance(S.take[d.balls][k] * (1 - S.aggTake * agg))) return { swing: false };
++      if (g.rng.chance(S.take[d.balls][k] * S.takeAll * (1 - S.aggTake * agg))) return { swing: false };
+       // Aggressiveness moves his line out (Patient: in) in step with his lean toward seeing balls as
+       // strikes (Discipline): an undisciplined aggressive hitter chases a lot more, a disciplined one
+       // mostly skips the blind takes. So Aggressive pays off with good Discipline, and Patient is the
+--- a/js/core/pitch.js
++++ b/js/core/pitch.js
+@@ -194,11 +194,18 @@
+     };
+   }
+ 
++  // Feet from the zone with its corners rounded to radius r (R2.4 step 4b4; r 0: the box, B3.data.zoneEdge). Off or just inside two
++  // edges at once a pitch is farther out than off one of them, as MLB's umpires and hitters treat it.
++  function roundEdge(x, z, r) {
++    const Z = B3.data.ZONE, a = Math.abs(x) - Z.halfWidth, b = Math.max(Z.bottom - z, z - Z.top);
++    return r > 0 && a > -r && b > -r ? Math.hypot(a + r, b + r) - r : B3.data.zoneEdge(x, z);
++  }
++
+   // The umpire's call on a taken pitch. Borderline pitches go either way; Framing moves the edge.
+   function call(g, pitch) {
+     const P = T().PITCH, w = who(g);
+     const frame = clamp(w.c.fld.framing, -P.framingCap, P.framingCap);
+-    const d = B3.data.zoneEdge(pitch.x, pitch.z) - frame;
++    const d = roundEdge(pitch.x, pitch.z, P.callRound) - P.callOut - frame;
+     const pStrike = 1 / (1 + Math.exp(d / P.callWidth));
+     return g.rng.chance(pStrike) ? 'C' : 'B';
+   }
+@@ -544,7 +551,7 @@
+     // / 30 inside, 44 / 32 / 22 away; the engine had them alike, 49 / 36 / 24 and 48 / 36 / 23).
+     let side = 0;
+     if (C.side && Math.abs(pitch.x) > B3.data.ZONE.halfWidth) side = ((w.bats === 'R' ? -pitch.x : pitch.x) > 0 ? C.side.inside : -C.side.away);
+-    return { x: x, z: z, edge: B3.data.zoneEdge(x, z) + lay - w.b.bat.judgeLean - rush - side + g.rng.normal(0, sd) };
++    return { x: x, z: z, edge: roundEdge(x, z, C.eyeRound) + lay - w.b.bat.judgeLean - rush - side - C.eyeOut + g.rng.normal(0, sd) };
+   }
+ 
+   B3.pitch = {
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -405,6 +405,8 @@
+     // the table's 50-70 rows), his *when* spread x timingSd and the exit speed he loses to a mishit x square (Timing's 0.85
+     // and 0.9 over its 50-70 rows; Session 24: recomputed for Session 23's Timing table, were 0.9881 and 0.9923).
+     familiar: { points: 1, unread: 0.9577, timingSd: 0.9925, square: 0.9951 },
++    callRound: 0,      // umpire: the radius of the called zone's corners, feet (R2.4 step 4b4; 0: square)
++    callOut: 0,        // umpire: feet the called edge sits outside the zone's, everywhere alike (R2.4 step 4b4)
+     callWidth: 0.085,  // umpire: feet over which a borderline call goes from likely strike to likely ball (the logistic's
+                        // scale; Session 15, was 0.055: MLB 2024's called strikes by feet from the zone padded by the ball,
+                        // 97.6 / 93.1 / 85.7 / 66.6 / 33.9 / 15.9 / 5.3% from 0.4 ft inside to 0.3 ft off, 109,184 pitches)
+@@ -1287,6 +1289,9 @@
+       // -0.09); walks +0.02 [-0.27] (were +0.24: the engine's at-bats still lengthen +0.048 pitches a mph [MLB +0.007]).
+       rush: { sd: 0.021, lean: 0.0077 },
+       side: { inside: 0.1, away: 0.06 }, // Session 37: feet nearer a strike off the inside edge, farther off the outside one (B3.pitch.look)
++      eyeRound: 0,         // the radius of the corners of the zone he swings at, feet (R2.4 step 4b4; 0: square)
++      eyeOut: 0,           // feet nearer a strike every pitch looks (R2.4 step 4b4)
++      takeAll: 1,          // x every chance he takes all the way (R2.4 step 4b4)
+       lookShare: 1,        // share of the movement he doesn't read that misleads where he thinks it crosses
+       lookCloser: true     // a misread draws his eye toward the zone, never away from it, on each axis (step 1.5 task 4)
+     },
