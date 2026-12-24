@@ -11498,7 +11498,7 @@ Read on round 3, the brief's best.
 
 🚩 **To rule:**
 1. **The guards' changes** (part 3): the 17 named, 0 others where it was 12, and the ladder rows equal to the rehearsal's.
-2. **Eight ladder checks turn from pass to miss, not one.** 487 names one and mentions a second (the link between swings in the zone and chases). Two are the step's, and one of those is tiny; I call the other six luck.
+2. **Eight ladder checks turn from pass to miss, not one.** 487 names one and mentions a second (the link between swings in the zone and chases). One is the step's (part 1), one may be a small loss, and I call the other six luck.
 3. **Two things for 4b9's brief** (parts 1 and 4): misses by strikes are right only on average, and four-seamers are worth too much to hitters **in** the zone.
 
 ### 1. Misses with two strikes: the gate should decide
@@ -11506,7 +11506,7 @@ Read on round 3, the brief's best.
 
 - **My copy of the ladder's sum:** today -5.87, the point **-6.80**, MLB -5.86 to -6.56 over 2021 to 2026. (The ladder prints -5.65, -6.70 and -5.92.) So the miss is real and stands outside every MLB year, by 0.24.
 - **It isn't where our hitters swing:** MLB's hitters at our own swings would read -6.17 in the same sum.
-- **It is mostly the wide zones.** With the same hitter in places of half a foot or less, type by type, the point is within 0.15 of MLB (-7.12 to MLB's -7.15; -7.39 to -7.23).
+- **It is mostly the wide zones.** With the same hitter in places of half a foot or less, type by type, the point is within 0.2 of MLB (-7.12 to MLB's -7.15; -7.39 to -7.23).
 
 | Two strikes less fewer, ours less MLB, points | Today | The point |
 |---|---|---|
@@ -11549,7 +11549,7 @@ The two small harms are one old fault: hitters differ too little in the zone wit
 | Check | On more seasons |
 |---|---|
 | The two-strike gain | **real** (part 1) |
-| Misses on steep high four-seamers | **a small loss:** 18.1 to 17.7 over six seeds (MLB 23.1) |
+| Misses on steep high four-seamers | **perhaps a small loss:** 18.1 to 17.7 over six seeds, 1.6 standard errors (MLB 23.1) |
 | Runs on the least-moving pitches: sinkers | luck: 1.36 to 1.10 over six seeds (MLB 1.27); seed 58 alone showed 2.08 |
 | The same, all types; curves | luck: 1.33 to 1.39; 1.39 to 1.63, inside MLB's range |
 | Pop-ups on low sinkers | luck: passes 3 of 6 seeds in both engines |
