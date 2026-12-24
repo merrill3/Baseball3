@@ -1,0 +1,5 @@
+# One season's misses by strikes (.rec) beside MLB's at the same places, types and counts (surfw.npz): swings, misses, MLB's misses; by strikes, by strikes and type, by count.   python3 sumw.py DIR/NAME.rec OUT_DIR -> NAME.w8.json
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/..'); from lib8 import *; import json
+f, out = sys.argv[1:3]; n = os.path.basename(f)[:-4]; arm, seed = n.rsplit('-', 1); d = rec(os.path.dirname(f), arm, [int(seed)]); q = d['sw']; S = np.load(os.path.dirname(os.path.abspath(__file__)) + '/surfw.npz')['p'] / 1000.
+i, j = np.clip(np.round((d['u'] + 3.5) / .05), 0, 140).astype(int), np.clip(np.round((d['z'] - 2.55 + 3) / .05), 0, 120).astype(int); w = S[d['c'], d['t'], i, j][q]; wh, c, t, s = d['wh'][q] * 1., d['c'][q], d['t'][q].astype(int), d['s'][q].astype(int)
+b = lambda k, m: np.array([np.bincount(k, minlength=m), np.bincount(k, wh, m), np.bincount(k, w, m)]).T.round(3).tolist(); json.dump(dict(strikes=b(s, 3), types=b(s * 8 + t, 24), counts=b(c, 12)), open(f'{out}/{n}.w8.json', 'w'))

@@ -1,0 +1,69 @@
+# R2.4 step 4b8, the second trial: the plan, written before any fitting season
+
+*Dec 24, 2026. The brief is `docs/overhaul/r24/04b8-types.md`, its last part. `js/` stays unchanged. Today = this branch's engine in a salted copy (41a7cf741c53); build = the same with `trial.patch` and a set of levers. Everything here is Claude's default unless it says otherwise. What isn't named stands as in the first trial's `../plan.md`.*
+
+*Seasons used before this was pushed: today's engine only, on 104 to 115 (the baseline) and on 122 to 127 and 269 to 280 (the noise check). They are the stored seasons to the last value where stored ones exist. **No season of any build.***
+
+## 1. The mechanism (`trial.patch`)
+The first trial's patch, and one line in `pitch.js`: the share of a hitter's *where* spread is `SWING.twoStrike[0]` with two strikes, **`SWING.oneStrike` with one** (new; 1 is today), 1 with none. At 1 and 0.80 the patch changes nothing.
+
+**Levers:** the first trial's 24 count numbers and 17 type numbers, `reach` by type, and these two shares.
+
+## 2. The target, read from the raw pitches again
+MLB 2024-25, misses a swing at like places, types and counts (`surfw.py`: the first trial's trees, on swings).
+
+| Misses, points | No strikes | One | Two |
+|---|---|---|---|
+| Today's engine less MLB, 104 to 115 | @T0 | @T1 | @T2 |
+| 484b, by the reader's model, 6 seasons | -1.7 | +1.3 | +1.0 |
+
+- **MLB holds still:** each season 2021 to 2026, less its own average, is within 0.2 points of the 2024-25 pattern. (2026's level is 2.6 points lower everywhere: its zone is another zone.) So 2024-25, as the swings.
+- The pitcher's hand makes no difference to it (0.01 points).
+
+**The reach check** (`fit2.py`): every swing now leaves its own mean, spread and reach, so its chance of a miss under other numbers is exact arithmetic, not an elasticity. With the first trial's swings, **all eight types' whiffs and all three strike counts land on MLB's at once:** `oneStrike` about 0.91, `twoStrike` about 0.72, `reach` 1 to 8 % lower than today. The brief's 0.77 mends only the two-strike part.
+
+## 3. Where the brief needed a reading
+| The brief | What I found | Reading |
+|---|---|---|
+| "MLB's lowest season less two standard errors" gives 1.75 for walks | MLB's lowest is 1.83 and one season's standard error 0.12, so that would be 1.60. 1.75 is 0.09 under | 1.75 as written. **For strikeouts the same step, 0.09, not 2 x 0.20: 4.53 less 0.09 is 4.44.** The tighter of the two |
+| Strikeouts looking against 2025's 5.15 | the charter says never one season alone; the architect ruled this one | 5.15. The rule file gives no "MLB value" field for it, since the shared tool stops on one season |
+| "85 % or more at 24 seasons on 104 to 115" | the tool prints a two-stage and a direct chance. From 12 seasons the two-stage one also counts their own luck; 484b's 85 % came from 24 seasons, and from 12 the same point read 62 % | **two-stage, the one the tool calls "decides".** It is the harder one |
+| "Today's engine passes 90 % on every line" | each line alone; the charter asks it of the whole rule | each line alone judges; the whole is printed |
+| The two-strike number moves | R2.2b set 0.80 so that whiffs fall 6.0 points with two strikes, MLB's number by another reading | the brief wins; the ladder's own line for it is read in the guards |
+
+## 4. The rule: @N lines (`rule.json`, written by `mkrule2.py` from the first trial's)
+| Line | Was | Now | Why |
+|---|---|---|---|
+| `m mean` (new gate) | | at most 50 % of today's | the brief, change 1 |
+| `m 0`, `m 1`, `m 2` (new gates) | | no farther than today by more than @M0, @M1, @M2 points | two standard errors at 12 seasons a side with MLB's own, as the types' |
+| `g walk spread` | today's ± 0.21 | 1.75 to 2.76 | change 2 |
+| `g K% spread` | today's ± 0.38 | 4.44 to @KH | change 3: MLB's six seasons 5.00, 5.07, 4.89, 4.74, 4.53, 4.65; the top is today's @KT and its old room |
+| `6 ground mean six` | no farther than today by 0.10 | by 0.12 | change 4 |
+| `k looking` | MLB 5.24, no farther than today by 0.10 | MLB 5.15, the same room | change 5 |
+
+**Nothing else moved:** `diff` of the two rule files shows these lines, the seeds, the folder and the printed lines (misses by strikes in points, and at 0-2, 1-2, 2-2, 3-2). Printed beside the judge, by script: called strikes by side of the plate, sinkers by the reader's method, whiffs by place.
+
+## 5. The rule tested both ways (`check2.js`, `out/check-*.txt`)
+@CHECK
+
+## 6. Fitting: seeds 104 to 115, at most five rounds
+1. **Round 1:** the first trial's swing numbers as they are; `reach` and the two shares by `fit2.py` on today's own swings, aimed at MLB's whiffs by type and by strikes.
+2. **Each next round:** `fit2.py` on the seasons just played: swings by count and type as in the first trial (0-2 at MLB's, 1-2, 2-2 and 3-2 in the zone 0.2 to 0.3 points under it), then the ten whiff numbers. Rounds that hardly differ are pooled.
+3. If a season line misses, or holds the chance down, the aims for whiffs move, inside their own lines. No other lever.
+
+## 7. How a point is chosen
+1. Only a point with **no line missed** and **85 % or more, two-stage, at 24 seasons** on 104 to 115.
+2. The first round that has both is frozen, unless the same round shows a gate past 80 % of its limit. Between two that have both: the higher chance; within 3 points, the earlier.
+3. If none has both after five rounds: no read. I say what holds it down.
+4. `point.json` is pushed before the read. 305 to 328 once, both engines. No refit after.
+
+## 8. Predictions, before any fitting season
+- Misses by strikes: the average miss falls to under 30 % of today's: 85 %.
+- `oneStrike` ends 0.88 to 0.93, `twoStrike` 0.70 to 0.75: 80 %.
+- Strikeouts swinging 17.0 to 17.5 % of batters: 75 %. Looking 4.8 to 5.0: 80 %. **Together 21.95 to 22.4: 75 %.**
+- Runs up 0 to 0.08: 70 %. Walks within 0.15 of today's: 80 %.
+- Walk spread 2.35 to 2.5, strikeout spread 5.2 to 5.6: 80 % each.
+- Swings by type stay as the first trial left them, t1 to t3 under a quarter of today's: 85 %.
+- The tightest lines: whiffs on splitters, whiffs on sinkers, zone % behind for cutters, swings at 1-2 in the zone.
+- Some round reaches 85 %: **55 %.** If frozen, the read passes: **80 %.**
+- In the guards, the ladder's two-strike whiff line moves out of its band: 70 %.
