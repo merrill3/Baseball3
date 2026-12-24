@@ -61,3 +61,6 @@ On the fitting seasons and again on 257 to 268: a build like the point passes at
 - **Round 3** (from round 2): zone % behind aimed 0.65 under 2025's, everything else centred again.
 - **Round 3 has every line inside too;** chance 56 %. It adds nothing by the number, but the whole difference is the ten busiest relievers (70 %). Without that line rounds 2 and 3 are alike.
 - **Round 4:** the middle of rounds 2 and 3. If it adds under 3 points, that is two in a row and the fit stops.
+- **Round 4 has every line inside;** chance 64 %, 0.1 over round 2. That is two rounds in a row under 3 points, so the fit stops after four of six.
+- **The choice:** rounds 2 and 4 miss nothing and stand within 3 points (64.0 and 64.1), so the smaller sum of squared gate misses decides: round 4's 1.53 against 1.79 (round 3's is 1.54, but its chance is 8 points lower). The fallback isn't needed.
+- **Frozen: `point.json`, round 4,** committed before any season on 257 to 268.
