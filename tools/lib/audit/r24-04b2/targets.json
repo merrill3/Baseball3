@@ -1126,7 +1126,7 @@
   "rule": "478a: no cell with a weight of 0.1 or more ends more than 1.0 in farther from MLB, in place or in height, than today's engine on the same seeds",
   "cells": 68
  },
- "proposed by the reader (478b), not in force until the architect rules": {
+ "from the reader (478b), IN FORCE by the architect's ruling 478c": {
   "9 hit batters": "% of plate appearances from 0.97 to 1.27 (MLB 1.05 to 1.16 a season, 2021-26; today 1.01); lever CPU.pitch.inside",
   "7, the mean": "0.1 point of room for noise (an untouched engine fails the line as written half the time), and the same mean over the six types that aren't four-seamers or sinkers",
   "8, starting point": "cutters a family of their own: 478's point fails target 8 in four cells"

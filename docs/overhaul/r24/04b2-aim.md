@@ -28,6 +28,9 @@
 | 6 | Runs, HR, BABIP, walks, K %, whiffs by type, use, the spreads and every other season line of step 4b's rule | unchanged |
 | 7 | The by-pitch card's ground balls by type (478a) | each type no farther from MLB than today's plus target 5's kind of allowance (at least 1.0 point); the mean by use no farther than today's |
 | 8 | No cell gets worse (478a) | no cell with 0.1 % or more of MLB's pitches more than 1.0 in farther off in place or height than today's |
+| 9 | Hit batters, % of plate appearances (478c) | 0.97 to 1.27 |
+
+**Rulings 478a and 478c win over anything here.** They add: `CPU.pitch.inside` may move; cutters are a family of their own; target 7's mean has 0.1 point of room and is read a second time without four-seamers and sinkers; start from `r24-04b2/reader/point-reader.json`.
 
 1 to 3 are 459's limits, set before any engine number then. **A near miss isn't a pass.** The owner OK'd one build only if one point meets every target (475a).
 

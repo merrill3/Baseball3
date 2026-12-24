@@ -9510,3 +9510,12 @@ It is a starting point, not a frozen build: its hit batters still read a little 
 
 **Files:** `tools/lib/audit/r24-04b2/reader/`; each script says on its first lines how to run it.
 **Next:** the architect rules on the four changes. The second half still waits for 477.
+
+### 478c. The architect's rulings on 478b (Dec 24, 2026; Claude's defaults): all four changes taken, before any season
+- **Hit batters are a target now (9):** 0.97 to 1.27 % of plate appearances, MLB 1.05 to 1.16. `CPU.pitch.inside` may move for it. The brief had missed it: as sent, a passing build would have hit about half again as many batters as MLB's pitchers.
+- **Cutters are a family of their own** (52 fitted numbers); target 8 is held inside the fit. The start is `reader/point-reader.json`.
+- **Target 7's mean gets 0.1 point of room,** and the same line is read over the six types that aren't four-seamers or sinkers.
+- **The zone table is refitted in seasons.**
+- **Whiffs by type are the weak spot** (some 25 lines, eight levers). Starters and relievers can't be moved apart; if that alone stops it, the report says so and no lever is added.
+- **Printed besides:** the reader's list in its part 5.
+- **The second half waits for 477 to be merged.** At most eight rounds of fitting, then one reading on 110 to 121. The reader's chance: 40 %.
