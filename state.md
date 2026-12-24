@@ -9914,3 +9914,8 @@ And for (c): walks 7.85 to 8.15 (70 %); runs inside the line (85 %); hit batters
 - **Owner's OK** ("Okee", to: round the strike zone's corners to match MLB, then give the aim one more measured try, built only if it passes everything). 4b4 and 4b5 are in the map.
 - **479c corrected:** it said "true distance". That alone leaves called strikes off two edges at 10 % (MLB 2) and swings at 40 % (MLB 29). MLB's zone is rounder, so the brief allows a corner radius for each, with the hitters' swing level refitted (`04b4-corners.md`).
 - Sent: MLB's targets and the trial, one session, report 480. Then a second reader (480b), then the build.
+
+## 479e. The owner's OK for step 4b3 (Dec 24, 2026)
+- **Owner's choice:** "Yup, match mlb on umpires and swings by count." It replaces two Session 18 choices: one umpire zone in every count, and the two-strike swings kept as built.
+- **The owner's suggestion, taken: every count is measured,** all 12 (0-0 to 3-2), for umpires and for swings in and off the zone; the brief may not fit only 3-0, 0-2 and two strikes.
+- 4b3 comes after 4b5. The rules for 4b4 (the same in every count) don't change.
