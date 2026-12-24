@@ -19,6 +19,7 @@ def faults(st):                                # every limit, how far it is pass
             e,w,h,sh=J['elb'+s],J['wr'+s],J['hand'+s],J['sh'+s]; hi('knee '+s,M.BEND(J,s),LIM['knee'],SLACK['knee'],10); hi('ankle '+s,M.ankle(J,s),LIM['ankle'],SLACK['ankle'],10)
             hi('forearm head '+s,5.2-gap(e,w,hd,hd-M.Z*2),0,SLACK['near'],1.); hi('forearm back '+s,6.2-gap(e,w,pc,sc-J['up']*2),0,SLACK['near'],1.); hi('arm head '+s,5.3-gap(sh+(e-sh)*.5,e,hd,hd-M.Z*2),0,SLACK['near'],1.)
             if s=='F' or J['letgo']<.1: hi('wrist '+s,an(w-e,h-w),LIM['wrist'],SLACK['wrist'],10); hi('elbow '+s,M.ELB(J,s),LIM['elbow'],SLACK['elbow'],10); t>=0 and hi('grip '+s,M.strain(J,s),LIM['grip'],SLACK['grip'],10)
+        hi('knees',5.5-float(np.linalg.norm(J['kneeF']-J['kneeB'])),0,SLACK['near'],1.)
         J['letgo']<.1 and hi('forearms',2.6-gap(J['elbF'],J['wrF'],J['elbB'],J['wrB']),0,SLACK['near'],1.); u=J['up']; hi('twist',an(J['sl']-u*(J['sl']@u),J['hl']-u*(J['hl']@u)),LIM['twist'],SLACK['twist'],10)
     return sum(W.values()),W
 _H={}

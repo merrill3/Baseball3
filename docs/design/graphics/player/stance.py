@@ -21,7 +21,7 @@ def geometry(q):                               # where the feet, the hips and th
     far=(39.83+q['stride']-.859*s0)/.873; land=mf[1]+far; bslide=np.array([-4.2,2.+.127*far+.2*(q['depth']-30.8),0]); lyaw=42.8-.17*x0
     F1=np.array([mb[0]+5.7+.174*x0,mf[1]+13.4-.437*s0+q['out'],0]); F2=np.array([mb[0]-.8+1.58+.116*x0,land,0])
     h0=np.array([.5*(mb[0]+mf[0])-1.3,mb[1]+7.73+.189*s0]); f2=F2+MID*face(lyaw); b2=B0+bslide; d=q['depth']-30.8
-    hc=b2[1]+SHARE*(f2[1]-b2[1])+q['shift']+.35*d; e=h0[1]+q['depth']-hc-AHEAD; hc+=3.2*math.tanh(max(0,abs(e)-1)*.75/3.2)*(1 if e>0 else -1); return dict(fy=fy,lyaw=lyaw,F0=mf,F1=F1,F2=F2,b2=b2,h0=h0,hc=hc,ball=np.array([31.9,h0[1]+q['depth'],0]),far=far)
+    hc=b2[1]+SHARE*(f2[1]-b2[1])+q['shift']+.35*d; e=h0[1]+q['depth']-hc-AHEAD; hc+=3.2*math.tanh(max(0,abs(e)-1)*.75/3.2)*(1 if e>0 else -1); return dict(f2=f2,fy=fy,lyaw=lyaw,F0=mf,F1=F1,F2=F2,b2=b2,h0=h0,hc=hc,ball=np.array([31.9,h0[1]+q['depth'],0]),far=far)
 _C={}
 def key(q,ks=('feet','angle','depth','stride','shift','crouch','kick','back','sink','settle','hold','out')): return tuple(q[k] for k in ks)
 def base(q):                                   # tracks over the study's own clock
@@ -32,12 +32,13 @@ def base(q):                                   # tracks over the study's own clo
     lo=F1[1]-.6; K=[(-1.05,F0[0],F0[1]),(-.78,F0[0],F0[1]),(-.6,F0[0]+.6*(F1-F0)[0],lo+.35*(F0[1]-lo)),(-.49,F1[0],lo),(-.40,.55*F1[0]+.45*F2[0],lo+.28*(F2[1]-lo)),(-.30,.15*F1[0]+.85*F2[0],lo+.76*(F2[1]-lo)),(-.235,F2[0],F2[1]),(.8,F2[0],F2[1])]
     ff=Pch([a[0] for a in K],np.array([a[1:] for a in K]),axis=0); yw=Pch([-1.05,-.78,-.42,-.17,0,.06,.2,.34,.8],[g['fy'],g['fy'],.7*g['fy']+4,.25*g['fy']+.75*g['lyaw']-4,g['lyaw'],g['lyaw']+9,g['lyaw']+14,g['lyaw']+18,g['lyaw']+22])
     def front(t): t=min(.8,max(-1.05,t)); y=float(yw(t)); m=ff(t); return np.array([m[0],m[1],S['ff'](t)[2]])+MID*face(y),y
+    x=(DRAG*q['settle']-(g['f2'][1]-g['b2'][1]-23))/2; drag=DRAG*q['settle']-2*math.log1p(math.exp(min(30,x)))      # the back foot stops well short of the front one
     late=lambda t,d=0:step(t,.13+q['hold']+d,.56+q['hold']+d)      # the finish: the body rises over the front leg, and the back toe drags along behind it
-    back=lambda t:np.array([*(B0+(g['b2']-B0)*step(t,-.14,.03))[:2],0.])+[-.4*step(t,.02,.2),2*step(t,.02,.2)+DRAG*q['settle']*late(t,.04),0]
+    back=lambda t:np.array([*(B0+(g['b2']-B0)*step(t,-.14,.03))[:2],0.])+[-.4*step(t,.02,.2),2*step(t,.02,.2)+drag*late(t,.04),0]
     # the back foot: heel about 59 degrees up at contact (its length seen from above halves); it turns less than the earlier swing's (MLB's reads about 0 +-15 toward the plate; 24 keeps the foot inside its limit from the hips)
     by=lambda t:float(np.interp(t,[-1.05,-.2],[BYAW,BYAW]) if t<-.2 else BYAW+29*step(t,-.2,.02)+56*step(t,.0,.22)); bp=lambda t:S['bp'](t)+9*step(t,-.12,0)*(1-step(t,.02,.16))
     p=lambda t:S['pelvis'](t); p0,pl,pc=p(-1.05)[1],p(-.47)[1],p(0)[1]; h0,hc=g['h0'],g['hc']; ld=h0[1]+(pl-p0)*.75
-    hy=lambda t:h0[1]+(p(t)[1]-p0)*.75 if t<-.47 else ld+(hc-ld)*(p(t)[1]-pl)/(pc-pl) if t<0 else hc+p(t)[1]-pc+OVER*q['settle']*late(t)
+    hy=lambda t:h0[1]+(p(t)[1]-p0)*.75 if t<-.47 else ld+(hc-ld)*(p(t)[1]-pl)/(pc-pl) if t<0 else hc+p(t)[1]-pc+OVER/DRAG*drag*late(t)
     hx=lambda t:p(t)[0]+(h0[0]-p(-1.05)[0])*(1-step(t,-.65,-.25))
     T=np.arange(-1.05,.8001,.025); zs=np.arange(20,38.1,.4); z=[]; zm=[]
     for t in T:                                # how high the hips ride: both knees as near the study's bends as this base lets them, never further than the legs reach
