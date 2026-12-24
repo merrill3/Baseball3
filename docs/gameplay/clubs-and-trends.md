@@ -24,11 +24,20 @@
 
 ## How brains change (being discussed)
 - MLB's pace: 146 people ran the other 29 clubs' baseball operations since Brian Cashman took over the Yankees before 1998 (MLB.com, [longest-tenured GMs](https://www.mlb.com/news/longest-tenured-mlb-general-managers); read in a search summary, page not opened, its date to check). *Claude's arithmetic:* about five years each, so roughly 4 or 5 changes a year across the league. A few stay for decades.
-- **Suggested: front offices are people who move.** A small pool of invented executives, each carrying the same few settings (what they believe, how sharp, how patient) from club to club.
-  - Let go after several years of winning less than the club's money should buy; hired away by a richer club after winning more; now and then retiring.
-  - Five years is short enough for luck to mislead: a good one is sometimes let go, a poor one sometimes kept.
-  - A new one inherits the roster and contracts, so the club changes over a few years, not overnight.
-  - Cost: no new screen; one news line when it happens. The news names who came and went, never their habits.
+- **What was wrong with the first idea** (executives who move freely between clubs):
+  - Rich clubs would collect the best brains. In Claude's rough math (a throwaway model outside the game, 40 runs of 400 years) free hiring-away took 2 to 3 heads a year and doubled the link between money and brains (0.11 to 0.24). Real, though milder than feared.
+  - It put the whole brain in one person. The Rays disagree: their head left for the Dodgers in October 2014, and after 80, 68 and 80 wins they won 90, 96, 100, 86, 99, and 98 in 2026, with 77 to 80 in 2024 and 2025 ([Baseball-Reference](https://www.baseball-reference.com/teams/TBD/)). One club, not proof.
+- **Suggested: half club, half head.** The brain's settings are two parts added together: the **club's** (its staff and systems, drifting slowly over decades) and the **head's** (changes with the person).
+- **Suggested: one check per club each autumn:**
+  1. *How did they do?* The last three years' wins against what the club's money usually buys. Only results the owner could see, never the hidden skill.
+  2. *Do they stay?* Safe for the first three seasons except for a small chance of leaving anyway (about 4 % a year). After that, the yearly chance of a change: about 6 % when well ahead, 16 % about even, 38 % well behind.
+  3. *Who comes?* Mostly somebody new, drawn from the same bag for every club, rich or poor. Now and then (about one opening in seven) a richer club hires a smaller club's successful head.
+  4. *What changes?* The head's half only, felt over about three years, because the roster and contracts are inherited.
+  - In the rough model: 4 to 5 changes a year and about six years a head (MLB about five, above). A top head leaves in about 12 % of years and a poor one in about 16 %, so luck keeps many poor ones and loses some good ones.
+- **Fair** (suggested): the same rules and the same bag for all 29 clubs, no help for losers and no brake on winners. The player is never let go or hired away.
+- **How we match MLB** (suggested): list who ran each club since about 2000, with dates and records; fit how long they last, how much losing raises the chance of a change, and how often one club hires another's head.
+- **Exploit:** trading with a club that has a new or weak head. The trade-proof front office is the floor for every head.
+- Cost: no new screen; one news line per change, never the habits.
 - Other ways offered: a clock (each brain lasts some years, then a random new one); no people at all, the club's own settings drift.
 
 ## Open questions
