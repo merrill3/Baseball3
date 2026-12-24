@@ -43,7 +43,7 @@ Light, colors, grass, dirt, wear, crowd, city, how the players stand.
 - **The story:** a grain elevator stood first and became the giant wall; the old steel grandstand grew beside it; the rail yard left a pocket that holds the bullpens; the concrete upper deck, the right-field seats and the board came later.
 - "GRAINS" on the elevator, one letter to a silo; the club's banner; an iron stair on the wall; a clock tower.
 - **Second round:** the old freight shed is now a market hall on a paved square; east of it a street with shops, awnings, iron balconies, a tram, cars and crossings. The tram's colors are invented.
-- **The crowd:** 42 people, 17 ways of sitting. About 1 in 60 has both arms up. 1 in 10 is a child.
+- **The crowd:** 42 people, 17 ways of sitting. About 1 in 70 has both arms up. 1 in 10 is a child.
 - French signs for invented shops. The Boston Harpoons are the visitors.
 - Where the sun and the three cameras are; a purple-blue dusk for night, after the night picture the owner liked.
 - The mowing pattern, the seat colors, the wear in the grass and dirt.
