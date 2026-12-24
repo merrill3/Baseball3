@@ -31,5 +31,7 @@
 10. **Some mechanics are better for a given player** (owner's choice, the same message: "Some mechanics ARE prolly better, just that that differs player to player based on their build, height, previous mechanics and pitches, weaknesses, etc."). So a good fit is a real gain for that player, not only a trade; a bad fit is a real loss. It widens the trade-offs-only idea for big leaguers, for mechanics.
    - *Suggested:* fit = clues you can reason from (build, height, how they move now, pitches, weaknesses) + a hidden personal part. Established big leaguers sit near their best already, so big gains are rare; prospects have more to find. The league's average stays put. What MLB can and can't size: `mechanics.md`, "Who does a change suit?".
 
+11. **The game says nothing about fit before you choose** (owner's choice, Dec 24: "A"): you read the clues yourself. *Claude's reading:* the likely range of choice 1 stays, because it says how close the player will land to the aim, not whether the aim is a good idea.
+
 ## Open
-- **How much of the fit you see before you choose.** *Asked:* nothing (A), a rough word such as natural, a stretch or a long shot, sometimes wrong (B, the architect's pick), or an exact score (C).
+- **The layers of fit** (the owner, Dec 24: "Lets work on what layers to add"). *Suggested:* (1) body: height, build; (2) how they move now: type, slot or swing, how far the change is from it; (3) tools: speed or bat speed, the pitches they throw; (4) weaknesses the change would mend or worsen; (5) age and time in the big leagues; (6) a hidden personal part. Layers 1 to 5 must be visible on the player's page, or A is a blind guess. *Asked:* how much of the fit is hidden: about a quarter, about half (the architect's pick), or most.
