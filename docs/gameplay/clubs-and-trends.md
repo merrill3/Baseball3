@@ -10,6 +10,14 @@
 
 ## Skill and luck in the front office
 - **The owner wants to know how much of a front office's results is luck and how much is skill** (owner's request, Dec 24), and expects it to be hard: front offices come and go, careers are long, and our own data covers about six years.
+- **What MLB research says** (both read at the source, Dec 24):
+  - Pete Palmer: over a season, luck moves a club's record by about 6.4 wins (one standard deviation) and real differences between clubs by about 9 ([SABR](https://sabr.org/journal/article/calculating-skill-and-luck-in-major-league-baseball/)). The 9 holds everything: money, players already there, and the front office.
+  - Lewis Pollis's 2014 thesis: one standard deviation of a general manager's skill at trades and free agency is worth up to 7.6 wins a year, 4.2 by the most conservative count; it says it can't fully separate skill from luck ([PDF](https://sabr.org/sites/default/files/Pollis-Lewis-If_You_Build_It-2014-04.pdf)).
+  - *Claude's reading:* 7.6 is too high (it adds the two skills as if they always came together, and leaves almost no room for money or young players inside Palmer's 9). About **3 to 5 wins** is a sensible starting range. A judgment, not a finding.
+- **How we measure it** (suggested), in two halves:
+  - **In the game, exactly:** give one club a sharper front office, replay the same league many times with different luck, and compare. MLB can't rerun its winters; we can.
+  - **Against MLB, by fingerprint:** from decades of standings, measure how wins spread and how long good clubs stay good (next year, after 3, 5 and 10 years). Measure the same in our league, and set the size of front-office skill where the two match. Front offices changing and long careers don't spoil it, because our league has both too.
+  - **Its limit:** money, skill and young talent can leave a similar fingerprint. Money is pinned first from payrolls; what is left for skill is a range, not one number.
 
 ## Open questions
 - How far above 102 wins is acceptable.
