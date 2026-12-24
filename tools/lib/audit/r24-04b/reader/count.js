@@ -17,7 +17,7 @@ else {
       if (e.e !== 'pitch') return; const c = cur[j++]; if (c.p !== e.p) { odd++; return; }
       const box = Math.abs(c.x) <= 0.83 && c.z >= 1.6 && c.z <= 3.5 ? 1 : 0; if (!!box !== !!c.zone) unlike++;
       const p = pit[e.p] || (pit[e.p] = { cmd: c.me.ratings.command, sd: c.inp.commandSd, aim: c.inp.aim || 0, sp: c.me.role === 'SP' ? 1 : 0, n: 0, z: 0, f: 0, fs: 0, bf: 0, bb: 0, k: 0, w: 0, hr: 0 });
-      const side = c.bh === 'S' || c.bh !== c.me.throws ? 'opp' : 'same', r = 'BCSFXH'.indexOf(e.r); if (r < 0) throw new Error('result ' + e.r);
+      const side = c.bh === 'S' || c.bh !== c.me.throws ? 'opp' : 'same', r = 'BCSFXH'.indexOf(e.r === 'I' ? 'X' : e.r); if (r < 0) throw new Error('result ' + e.r);
       const sd = p.sd / B3.tune.PIT.commandSd, tc = sd < 0.9 ? 'sharp' : sd > 1.1 ? 'wild' : 'mid', ta = p.aim < -0.4 ? 'nibbler' : p.aim > 0.4 ? 'attacker' : 'balanced';
       for (const k of [e.c, e.c + '|' + e.t, e.c + '|' + side, e.c + '|' + tc, e.c + '|' + ta]) { const a = cells[k] || (cells[k] = [0, 0, 0, 0, 0, 0, 0, 0, 0]); a[0]++; a[1] += box; a[2 + r]++; if (box && r >= 2 && r <= 4) a[8]++; }
       const q = (c.z / 0.05 | 0), qx = (Math.abs(c.x) / 0.05 | 0); hz[q] = (hz[q] || 0) + 1; hx[qx] = (hx[qx] || 0) + 1;

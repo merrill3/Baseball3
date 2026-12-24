@@ -1,0 +1,89 @@
+A TRIAL on build against head, seasons 122-127: not a verdict
+
+1 counts | 0.14 | head 1.49 | [0.00, 0.35] | pass
+2 0-0 | 54.49 | head 55.16 | [53.02, 56.02] | pass
+2 0-1 | 45.41 | head 42.61 | [44.08, 47.08] | pass
+2 0-2 | 32.44 | head 30.43 | [31.13, 34.13] | pass
+2 1-0 | 55.80 | head 55.22 | [54.30, 57.30] | pass
+2 1-1 | 50.15 | head 48.34 | [49.08, 52.08] | pass
+2 1-2 | 37.98 | head 35.42 | [36.60, 39.60] | pass
+2 2-0 | 59.75 | head 59.11 | [58.09, 61.09] | pass
+2 2-1 | 56.99 | head 56.41 | [55.44, 58.44] | pass
+2 2-2 | 46.90 | head 45.91 | [45.73, 48.73] | pass
+2 3-0 | 63.14 | head 65.99 | [60.85, 65.85] | pass
+2 3-1 | 62.27 | head 61.79 | [60.79, 63.79] | pass
+2 3-2 | 59.06 | head 60.06 | [57.53, 60.53] | pass
+g4 1 table | 1.04 | head 1.02 | [0.00, 3.00] | pass
+g4 2 CH same | 4.72 | head 4.73 | [2.86, 5.86] | pass
+g4 2 CH opp | 16.15 | head 16.27 | [13.89, 16.89] | pass
+g4 2 SI same | 21.42 | head 21.51 | [20.24, 23.24] | pass
+g4 2 SI opp | 11.22 | head 11.24 | [10.02, 13.02] | pass
+g4 2 ST same | 10.56 | head 10.51 | [9.75, 12.75] | pass
+g4 2 ST opp | 4.98 | head 4.98 | [3.67, 6.67] | pass
+g4 3 best, two | 1.140 | head 1.138 | [1.070, 1.190] | pass
+g4 3 best, before | 0.953 | head 0.954 | [0.880, 1.000] | pass
+g4 4 runners | -4.24 | head -4.34 | [-5.40, -3.40] | pass
+g4 5 second time | -6.11 | head -6.18 | [-7.70, -4.70] | pass
+g4 5 third time | -7.38 | head -7.41 | [-8.90, -5.90] | pass
+g runs | 4.35 | head 4.40 | [4.29, 4.62] | pass
+g HR | 1.146 | head 1.134 | [1.040, 1.240] | pass
+g K% | 22.87 | head 22.94 | [21.79, 23.21] | pass
+g BB% | 8.29 | head 8.48 | [7.79, 9.19] | pass
+g whiff | 24.82 | head 25.01 | [24.03, 26.00] | pass
+g BABIP | 0.2933 | head 0.2941 | [0.2883, 0.2998] | pass
+g whiff FF | 21.70 | head 21.72 | [20.81, 22.63] | pass
+g whiff SI | 13.46 | head 13.58 | [12.86, 14.30] | pass
+g whiff FC | 22.92 | head 23.30 | [22.36, 24.25] | pass
+g whiff SL | 33.06 | head 33.43 | [32.05, 34.12] | pass
+g whiff ST | 30.63 | head 30.95 | [30.46, 32.86] | pass
+g whiff CU | 32.28 | head 32.85 | [31.63, 34.07] | pass
+g whiff CH | 30.55 | head 30.69 | [29.62, 31.76] | pass
+g whiff FS | 34.79 | head 35.67 | [34.11, 37.23] | pass
+g SP whiff FF | 21.02 | head 21.11 | [19.81, 22.05] | pass
+g SP whiff SI | 12.95 | head 13.14 | [11.52, 13.88] | pass
+g SP whiff FC | 22.23 | head 22.84 | [19.95, 24.09] | pass
+g SP whiff SL | 31.99 | head 32.32 | [30.38, 33.82] | pass
+g SP whiff ST | 29.70 | head 29.97 | [27.83, 34.21] | pass
+g SP whiff CU | 31.78 | head 32.36 | [29.55, 33.61] | pass
+g SP whiff CH | 29.89 | head 30.09 | [28.95, 32.31] | pass
+g SP whiff FS | 33.77 | head 34.75 | [29.12, 36.92] | pass
+g RP whiff FF | 22.67 | head 22.59 | [21.45, 24.91] | pass
+g RP whiff SI | 14.09 | head 14.11 | [13.26, 16.40] | pass
+g RP whiff FC | 24.02 | head 24.02 | [22.70, 25.78] | pass
+g RP whiff SL | 34.31 | head 34.65 | [33.22, 36.64] | pass
+g RP whiff ST | 31.60 | head 31.99 | [30.16, 33.68] | pass
+g RP whiff CU | 33.65 | head 34.14 | [28.07, 35.89] | pass
+g RP whiff CH | 32.06 | head 32.06 | [30.23, 33.75] | pass
+g RP whiff FS | 36.47 | head 36.98 | [34.13, 39.39] | pass
+g use SP FF | 31.42 | head 31.50 | [31.00, 33.14] | pass
+g use SP SI | 15.15 | head 15.37 | [13.94, 15.94] | pass
+g use SP FC | 8.11 | head 7.97 | [7.04, 9.04] | pass
+g use SP SL | 12.80 | head 12.60 | [11.19, 13.19] | pass
+g use SP ST | 6.55 | head 6.60 | [5.77, 7.77] | pass
+g use SP CU | 10.67 | head 10.60 | [9.47, 11.47] | pass
+g use SP CH | 12.12 | head 12.18 | [11.01, 13.01] | pass
+g use SP FS | 3.19 | head 3.17 | [2.37, 4.37] | pass
+g use RP FF | 31.87 | head 32.00 | [28.84, 32.50] | pass
+g use RP SI | 18.21 | head 17.98 | [16.28, 18.48] | pass
+g use RP FC | 7.53 | head 7.56 | [6.65, 8.65] | pass
+g use RP SL | 16.20 | head 16.40 | [15.61, 17.61] | pass
+g use RP ST | 9.65 | head 9.47 | [8.26, 10.26] | pass
+g use RP CU | 5.84 | head 5.71 | [5.07, 7.07] | pass
+g use RP CH | 7.78 | head 7.91 | [7.41, 9.79] | pass
+g use RP FS | 2.92 | head 2.97 | [2.11, 4.11] | pass
+g SP #1 | 39.45 | head 39.52 | [36.40, 41.40] | pass
+g SP #2 | 24.14 | head 24.06 | [22.80, 27.80] | pass
+g SP #3 | 17.21 | head 17.18 | [14.60, 19.60] | pass
+g RP #1 | 45.43 | head 45.55 | [43.50, 48.50] | pass
+g RP #2 | 28.11 | head 28.03 | [26.90, 31.90] | pass
+g RP #3 | 16.50 | head 16.49 | [12.60, 17.60] | pass
+g K% spread | 5.38 | head 5.36 | [4.97, 5.74] | pass
+g SP innings | 5.36 | head 5.31 | [5.21, 5.41] | pass
+g RP busiest | 87.9 | head 89.8 | [81.6, 98.1] | pass
+r K% SP | 22.43 | head 22.53 | [, ] | pass (read only)
+r K% RP | 23.56 | head 23.56 | [, ] | pass (read only)
+g first pitch | 61.83 | head 62.39 | [61.23, 62.89] | pass
+g walk spread | 2.47 | head 2.41 | [2.20, 2.62] | pass
+
+6 seasons 122-127, 84 lines. MISSED: none
+Still to run, not read from seasons: g worth (`tools/lib/audit/r24-04/worthrun.sh $HS $BS build OUT; tools/lib/audit/r24-04/worthrun.sh $HS $HS head OUT; python3 tools/lib/audit/r24-03/worth.py OUT head build 104-115 ($HS, $BS: salted copies of $HEAD and the build)`); g ladders (`tools/lib/audit/r24-04/ladders.sh . OUT`); g time (`node tools/lib/audit/r24-03/cost.js $HEAD . 5`); g save (`node tools/lib/audit/r24-04/oldsave.js $HEAD .`); g tests (`node tools/test.js --jobs=4`); g gametest (`node tools/gametest.js 1000 7`); g seasontest (`node tools/seasontest.js`); g boot-check (`node tools/e2e/boot-check.js`)
