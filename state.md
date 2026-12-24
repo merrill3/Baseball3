@@ -9783,3 +9783,117 @@ It stopped at six by the rule written before the first season (two rounds that a
 **How to test:** `python3 tools/lib/audit/r24-04b2/nine.py 110-121 point --all` prints every line; `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b/rule.json --trial=110-121 --dir=tools/lib/audit/r24-04b2/out/seasons --head=today --build=point` reads the season lines with the shared tool, and agrees. The map: `nine.py 104-109 p3 h80 h50 h00`.
 **Files:** `tools/lib/audit/r24-04b2/`: `fork2.md` (the plan, its amendments, the freeze), `point.json` (the frozen point), `out/` (84 seasons and what was printed). No seed outside 104 to 121 was played.
 **Next:** the second reader (479b), then the architect's ruling. **My pick: don't ship this point under today's line.** First rule which count of MLB's walks the line should use. If it stays, the walks have to come from how hitters chase at every count, not only with two strikes, and this aim is ready to go with that step.
+
+## 479b. The second reader on step 4b2: the result is true, the aim is right, and walks need more than hitters' chases (Dec 24, 2026; a cloud session on `claude/r24-04b2-reader2`)
+
+**Verdict: 479 stands. The point misses the walk line and may not ship. My pick: close 4b2 with its limit named, then take pitches off a corner of the zone as the next small step, judged on seeds never read, if the owner says yes.** Nothing in `js/` changed. Walks are % of batters; "the point" is `point.json`; ± is one standard error. Engine seasons are 104 to 109 (six) unless said.
+
+### 1. Is the result true? Yes
+- **Replays:** seasons 113 and 120, both sides: 0 of about 8,090 values a season differ (`same.txt`).
+- **Targets:** my own code, from MLB's raw pitches, gives every number in `targets.json` within 0.005. My own reading of 110 to 121 gives 479's numbers, and `rule.js` agrees: walks are the only miss, 7.76 against 7.79. The point walks less in all 12 pairs (−0.46 ± 0.06).
+- **No line was moved.** The freeze commit has no season of 110 to 121 in it, and the lines, the point and the reader's tool have not changed since. The four amendments and the flattered 57 % were told openly.
+
+Two things in 479 are not exact:
+- **"No aim" is not today's aim.** It uses the new code with its aims at zero, so its hit batters are 0.82 %, not today's 1.02.
+- **"A looser walk line would let it pass" depends on the count chosen.** With 472a's own form (no farther from MLB than today, plus 0.37) and today's 8.23, the floor is 7.86 at 8.49, 7.80 at 8.20, 7.66 at 8.13, 7.46 at 8.03. The point (7.76) misses the first two and passes the last two.
+
+### 2. Why walks fall: the extra chase is right
+MLB's years here: 2024-25. Chase at like pitches is steady from 2021 to 2024 (28.7 to 29.5 %), 27.8 in 2025, and 30.9 in 2026, whose zone was smaller, so 2026 is out. 2021-25 says the same.
+
+| Swings at like places, count and type, % | Today's aim | The point | Change |
+|---|---|---|---|
+| Off the plate, our hitters | 28.4 | 29.2 | +0.8 |
+| Off the plate, MLB's hitters | 26.5 | 28.7 | **+2.2 ± 0.1** (+1.2 on a coarser grid) |
+| In the zone, our hitters | 68.5 | 68.7 | +0.2 |
+| In the zone, MLB's hitters | 65.2 | 67.4 | +2.2 |
+
+- **Measured:** MLB's hitters would chase the new pitches more too, and by more than ours do. At the point ours chase 0.5 over MLB. Today's walks sit near MLB because two faults cancel: a wrong aim, and hitters who swing too much at it.
+- **Where:** the rise is largest at 0-1, 0-2, 1-2, 2-2 and 3-2. At the point we chase too much at 0-2 (+4.4) and too little at 3-2 (−3.1). By type, too much at sinkers (+5.9) and four-seamers (+5.1), too little at splitters (−6.9), changeups (−4.9) and curves (−3.6).
+- **479's chain is right** that extra chases cost 0.30 of a walk point. It missed swings inside the zone and at the corners (part 5).
+
+### 3. The first step: about half each
+
+| Against today (walks 8.38, runs 4.39) | Walks | Runs |
+|---|---|---|
+| The old `inside` rule off, alone | −0.23 ± 0.15 | −0.09 |
+| Zone % by type put right, alone | −0.24 ± 0.11 | −0.05 |
+| Both | −0.36 ± 0.16 | −0.12 |
+| 479's "no aim" | −0.29 ± 0.19 | −0.08 |
+| The point | −0.52 ± 0.11 | −0.08 |
+
+- Measured: neither part is the whole step. Hypothesis: the lost runs are mostly `inside`; six seasons can't settle that.
+- **Told for the owner:** `inside` was built for an owner's pick (C-b, Session 37: pitching inside is part of Command; the sizes were Claude's). The point turns it almost off (0.11 → 0.002).
+
+### 4. Which walk count is right
+
+| MLB's walks, % | 2024-25 | 2024-26 | 2021-25 |
+|---|---|---|---|
+| All walks (the line's 8.49) | 8.30 | 8.49 | 8.41 |
+| Without intentional walks, top and bottom | 8.03 | 8.22 | **8.13** |
+
+- **My count: no intentional walks, 2021-25: 8.13.** The engine has none, and 8.49 counts them. 2026 (8.62) is out for the reason the zone targets left it out: its zone was smaller. A season's error is 0.11, so five years beat two. I knew the point's number when I chose, so weigh that.
+- **By that count today's engine is nearer MLB:** 0.10 over, against 0.37 under. By 2024-25's 8.03 it is almost level: 0.20 and 0.27.
+- **A corrected line may be used** for a new build, written down before its seasons, on seeds never read, with the owner's yes. **It may not reopen this verdict.** The answer for this point flips with the years chosen, which is the best reason not to.
+
+### 5. What everyone missed: the corners
+MLB's zone is round at the corners; ours is a square box. A pitch just off two edges is farther away than one just off one edge, but our hitters and umpire see them alike.
+
+| Within 0.3 ft of the zone, % | MLB | The point |
+|---|---|---|
+| Swings, off one edge | 45 | 45 |
+| Swings, off two edges | **29** | **41** |
+| Takes called strikes, off one edge | 18 | 19 |
+| Takes called strikes, off two edges | **2** | **12** |
+
+MLB also throws more there: 32 to 37 % of its breaking balls off the plate with two strikes are off two edges, ours 18. No target in 478a sees this.
+
+| Trial copies on the point | Walks | Strikeouts | Runs | Lines missed of 106 |
+|---|---|---|---|---|
+| The point | 7.86 | 22.3 | 4.31 | 0 |
+| (b) every swing matched to MLB | 7.68 | 23.2 | 4.22 | 9 |
+| (b) and the umpire's round corners | 7.67 | 23.1 | 4.22 | 10 |
+| Umpire's round corners alone | 7.79 | 22.4 | 4.29 | 1 |
+| More breaking balls aimed at the corners, alone | 7.90 | 22.2 | 4.36 | 0 |
+| **Round distance for hitters and umpire** | **8.02** | 22.2 | 4.37 | **0** |
+| Round distance, and corner aims (not refitted) | 8.28 | 22.1 | 4.42 | 3, all small |
+
+- **Matching hitters' swings to MLB does not bring walks back.** The pitch-by-pitch chain promised +0.23; seasons gave −0.19 ± 0.18. Matched hitters also take more strikes in the zone, and that costs walks. Four-seam and curve whiffs then break too.
+- **The corners are a true fault, and the fix is one distance with no fitted number.** But its gain is only +0.16 ± 0.14, and on today's aim it is 0.00. It is a lead, not a result, and it is the best of about ten copies I tried, so its number is flattered.
+- **It is not a full match either.** Hitters' and umpires' own corner sizes, fitted from MLB (0.75 and 0.5 ft) without refitting how often hitters swing, overshoot: walks 10.3, runs 4.8.
+- **Hit batters rise on wild pitchers because the misses land too far inside:** pitches 1.6 ft or more inside, sharp to wild, are 1.5, 1.8, 2.1 % at the point and 1.3, 1.4, 1.5 in MLB. It needs its own small fix; `inside` is not the cause.
+- **Strikes % at 0-2** (59.4, MLB 53.7) has two sources: we chase 4.4 too much, and MLB's umpires shrink the zone 1.2 in there. The owner chose one umpire zone for every count (Session 18), so that part stays.
+- **High breaking balls with two strikes** (6 to 8 %, MLB 9 to 11): real, small, and no walk line hangs on it.
+
+### 6. What next
+
+| Way on | Chance it meets every line at once | Cost | Rule it bends |
+|---|---|---|---|
+| (a) Close 4b2, limit named | sure to close; ships nothing | none | none |
+| (b) Aim and swings matched to MLB | 5 % alone; 20 to 25 % with corners and whiffs refitted | two or three sessions | replaces a Session 18 owner's choice (two-strike swings); needs the owner |
+| **(c) Aim and round corners** | **40 %** | one session | a second try after 475a's one build; hitters and umpire weren't on 4b2's list. Needs the owner |
+| (d) The point again with a corrected walk line | about 50 % | small | **a line changed after a verdict to pass the point that missed it. Don't.** |
+
+The chances are my judgment, not measured.
+
+**My pick: (a) now, then (c).** The aim is right and shouldn't be thrown away: keep `point.json` as the start. Step (c) in order: write the walk count and the lines down first; give hitters and umpire the round distance, the same in every count; add a target for pitches off two edges; refit; judge once on seeds from 122 up. If it misses, stop, and (b) becomes the real question for the owner.
+
+**The one question for the owner:** may 4b2's aim have one more try, together with round corners of the zone?
+
+### 7. My predictions if (b) alone were tried
+- Walks 7.5 to 7.8, still under the line: 85 %.
+- Strikeouts up 0.6 to 1.1 against the point: 80 %. Runs under 4.285: 80 %.
+- Four-seam whiffs too low and curve whiffs too high: 90 %.
+- Every line met without a whiff refit: 5 %.
+
+And for (c): walks 7.85 to 8.15 (70 %); runs inside the line (85 %); hit batters the tight one if corner aims go in (60 %).
+
+### Not verified
+- Any real build: `worth`, the ladders, old saves, the test suite. I didn't run the tests, since `js/` is unchanged.
+- Whether the corners' gain holds past six seasons.
+- The matched hitters are a trial, not a design: they swing right as a league, but I didn't check the spread between hitters.
+- Hitters' corner size with the rest of their eye refitted.
+- Why matched aim, swings and calls still end near 7.7, 0.4 under MLB. Hypothesis: whiffs and fouls by place, which nothing here matches.
+
+**How to test:** `cat tools/lib/audit/r24-04b2/reader2/corners-trial.txt` (the trials), `same.txt` (the replays), `walkcount.txt`, `gap.txt`, `first.txt`. No model seasons outside 104 to 109 were played, except replays of 113 and 120.
+**Files:** `tools/lib/audit/r24-04b2/reader2/` (scripts and what they printed). **Claude's defaults:** the years 2024-25 for swings and 2021-25 for walks; the trial copies; the chances above.
+**Next:** the architect's ruling, then the owner's question in part 6.

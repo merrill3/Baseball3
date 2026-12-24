@@ -1,0 +1,2 @@
+where half are called strikes, inches off the recorded edge (+ = wider), by count: 0-0 +0.1 0-1 -0.6 0-2 -1.2 1-0 +0.2 1-1 -0.4 1-2 -0.9 2-0 +0.4 2-1 -0.1 2-2 -0.6 3-0 +0.5 3-1 +0.0 3-2 -0.3 | all -0.18 | width 0.083
+the shift put in, feet: [0.021, -0.039, -0.081, 0.029, -0.017, -0.057, 0.044, 0.005, -0.038, 0.055, 0.016, -0.013]

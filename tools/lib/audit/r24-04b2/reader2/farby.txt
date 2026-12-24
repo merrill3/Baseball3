@@ -1,0 +1,25 @@
+                                   point             farby            farby2
+walks %                             7.86   8.05 +0.18±0.11   7.73 -0.14±0.15
+K %                                22.32  22.08 -0.24±0.14  22.37 +0.04±0.10
+runs                                4.31   4.40 +0.09±0.08   4.30 -0.02±0.12
+HR                                  1.16   1.16 +0.01±0.01   1.16 +0.01±0.02
+hit batters %                       1.20   1.36 +0.16±0.04   1.19 -0.01±0.06
+BABIP x1000                       287.71 287.80 +0.08±1.94 287.39 -0.32±3.51
+whiffs a swing %                   24.59  24.50 -0.09±0.13  24.53 -0.06±0.16
+zone %                             50.10  49.62 -0.48±0.02  50.06 -0.04±0.11
+chase %                            29.19  28.39 -0.80±0.09  29.16 -0.03±0.13
+zone swing %                       68.71  68.67 -0.04±0.12  68.69 -0.03±0.09
+waste, % of pitches                 8.06   9.02 +0.95±0.07   8.12 +0.06±0.10
+zone % at three balls              60.43  61.02 +0.59±0.28  60.58 +0.15±0.36
+
+== farby2, seasons 104-109: 106 lines, 1 missed; chance that all pass at 12 seasons 3 %
+   by target: 1: pass, 2: pass, 3: pass, 4: pass, 5: pass, 6: MISS 1, 7: pass, 8: pass, 9: pass
+   6 g BB%                                     7.727 (today   8.383)  [7.790, 9.190] MISS  room -0.063 = -0.7 se, alone 27 %
+   6 g runs                                    4.296 (today   4.392)  [4.285, 4.615] pass  room +0.011 = +0.2 se, alone 55 %
+   6 g BABIP                                   0.287 (today   0.293)  [0.287, 0.298] pass  room +0.000 = +0.4 se, alone 68 %
+   5 zone % behind, FC                        60.463 (today  62.287)  [58.650, 60.650] pass  room +0.187 = +0.6 se, alone 72 %
+   6 g RP whiff ST                            33.069 (today  31.841)  [30.152, 33.688] pass  room +0.619 = +1.0 se, alone 100 %
+   6 g RP busiest                             86.761 (today  92.756)  [84.477, 101.035] pass  room +2.285 = +1.0 se, alone 84 %
+   6 g whiff FS                               33.308 (today  34.362)  [32.806, 35.918] pass  room +0.502 = +1.2 se, alone 88 %
+   5 zone % behind, ST                        53.185 (today  49.781)  [52.810, 54.810] pass  room +0.375 = +1.3 se, alone 90 %
+   6 g SP innings                              5.430 (today   5.357)  [5.257, 5.457] pass  room +0.027 = +1.7 se, alone 94 %

@@ -1,0 +1,11 @@
+# What everyone may have missed, on 104 to 109 beside MLB 2024-25: hit batters by how wild the pitcher is, high breaking balls, strikes by count, walks by pitcher.   python3 -I missed.py PIT_DIR MLB.pkl ARM ...
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from com import *
+D, P = sys.argv[1:3]; X = {a: engine(D, a, range(104, 110)) for a in sys.argv[3:]}; X['MLB'] = mlb(P, (2024, 2025))
+for a, d in X.items():
+    un = d['pid'].astype(np.int64) + 10_000_000 * (d['seed'] if a != 'MLB' else d['y']).astype(np.int64); p, i = np.unique(un, return_inverse=True); n = np.bincount(i); hb, bb = np.bincount(i, d['hb']), np.bincount(i, d['bb']); pa = np.bincount(i, d['pa']) if a != 'MLB' else np.bincount(i, d['ip'] | d['bb'] | d['k'] | d['hb'])
+    q = pa >= 100; r = np.where(q, bb / np.maximum(pa, 1), np.nan); o = np.argsort(r[q]); ids = np.where(q)[0][o]; k = np.minimum(2, (3 * (np.cumsum(n[ids]) - n[ids] / 2) / n[ids].sum()).astype(int)); th = [ids[k == j] for j in range(3)]; ins = d['u'] > 1.6; ni = np.bincount(i, ins)
+    print(f"\n{a}: hit batters per 1,000 pitches, thirds of walk rate {[round(1000 * hb[t].sum() / n[t].sum(), 1) for t in th]}; pitches 1.6 ft or more inside, % {[round(100 * ni[t].sum() / n[t].sum(), 2) for t in th]}; walk % {[round(100 * bb[t].sum() / pa[t].sum(), 1) for t in th]}; link of hit-batter and walk rates between pitchers {np.corrcoef(hb[q] / pa[q], r[q])[0, 1]:.2f}")
+    two = d['s'] == 2
+    print('  hit batters by type, same / other side:', ' '.join(f"{T[t]} {1000*d['hb'][(d['t']==t)&d['same']].mean():.1f}/{1000*d['hb'][(d['t']==t)&~d['same']].mean():.1f}" for t in range(8)), '| ahead 0-1,0-2,1-2:', round(1000 * d['hb'][np.isin(d['c'], (1, 2, 5))].mean(), 1), 'others', round(1000 * d['hb'][~np.isin(d['c'], (1, 2, 5))].mean(), 1))
+    print('  two strikes, % in the top third or above: ' + ' '.join(f"{T[t]} {100*(d['v'][two&(d['t']==t)]>1/3).mean():.1f}" for t in range(3, 8)), '| of those, in the zone', round(100 * d['zone'][two & (d['g'] > 0) & (d['v'] > 1 / 3)].mean(), 1), '| swings and misses on low ones below the zone, a pitch', round(100 * d['wh'][two & (d['g'] > 0) & (d['v'] < -1)].mean(), 1))
+    st = 100 * np.bincount(d['c'], d['sw'] | d['cs']) / np.bincount(d['c']); print('  strikes % by count:', ' '.join(f'{CNT[j]} {st[j]:.1f}' for j in range(12)))
