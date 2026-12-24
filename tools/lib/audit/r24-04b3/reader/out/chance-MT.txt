@@ -1,0 +1,4 @@
+MJ      every line   0 %; the tight ones: K% 9, whiff CU 54, BABIP 82, SP whiff CU 86, whiff FS 90, whiff SL 90, whiff ST 91, use SP SI 92, SP whiff CH 92, whiff CH 95, whiff FC 97
+MT      every line   0 %; the tight ones: whiff FF 0, RP whiff FF 5, whiff FC 18, RP busiest 49, SP whiff FF 74, K% 83, BABIP 94, SP whiff FC 96, HBP% 96
+MJr     every line  80 %; the tight ones: use SP FF 92, use SP SI 95, K% 96
+MJrh    every line   0 %; the tight ones: SP innings 0, RP whiff ST 79, whiff SI 91, use SP SI 95
