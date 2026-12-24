@@ -11729,3 +11729,10 @@ No. `gametest.js 1000 7` on my copy of the point passes, checksum 2f46565d. The 
 **How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b8/build/rule.json` prints the 252 lines. Everything is in `tools/lib/audit/r24-04b8/build/`: `predictions.md`, `mkrule.py`, `play.sh`, `ladders.js`, and `out/` (`judge.txt`, `print.txt`, `fc.txt`, `card.txt`, `guards/`, with the cap in `guards/cap.txt`).
 **Seasons played:** 281 to 304 once, both engines (now spent); 305 and 306 again.
 **Next:** the architect rules on the cap. If it doesn't count, revert 5bedff7, run the season test on a faster machine, and merge; then 4b9.
+
+### 489a. The architect's ruling: the cap doesn't count, 4b8 is in (Dec 25, 2026, Korean time)
+- **The rule, set before the runs:** under 90 s on seeds 1 to 3 on the architect's machine, and at most 5 % over the head.
+- **Measured, one at a time, head then build:** 69.3 and 63.2 s; 63.6 and 62.3; 62.5 and 62.2. Every check passes in all six. So the cap was the slow machine, whose head broke it too.
+- **Merged** into the work branch with 5bedff7 undone; `js/` and the tests equal the build's tree (3873d3c), checksum 2f46565d.
+- **From now on** the 90 s cap counts only on a machine where today's engine meets it.
+- **Next:** 4b9, misses and fouls by place (`docs/overhaul/r24/04b9-place.md`, report 490).
