@@ -101,6 +101,7 @@ def tuck(st):                                  # how far this hitter's back elbo
         for i,t in enumerate(T):
             J=swing(t,**st,raw=1); ax=ribs(J,J['t'])
             if J['letgo']>.9: continue
+            if overlap(J,t,g,None,ax)<=OK and (t<=-.03 or strain(J,'B')<=10): continue      # nothing to cure here
             c=np.array([5*max(0,overlap(J,t,g,swivel(J,p),ax)-OK)**2+(p/TURN)**2+(max(0,strain({**J,'elbB':swivel(J,p)},'B')-10)/HOLD)**2*(t>-.03) for p in P]); j=int(c.argmin()); d=0.
             if 0<j<len(P)-1: a,b,e=c[j-1:j+2]; d=.5*(a-e)/max(1e-6,a-2*b+e)
             W[i]=P[j]-5*d

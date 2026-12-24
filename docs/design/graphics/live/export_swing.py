@@ -21,6 +21,9 @@ if __name__=='__main__':
     sys.path[0]=P; import motion as M,guard
     for n,st in dict(narrow=dict(feet=17.3),wide=dict(feet=43),open=dict(angle=49.6),closed=dict(angle=-5.3),deep=dict(depth=21.6),front=dict(depth=38.8),flat=dict(tilt=23.7),steep=dict(tilt=40)).items(): q,c,_=guard.hold(st); add(out,n,M,q); print(n,c or 'as asked')
     WHO={}; exec(open(os.path.join(P,'players.py')).read()); r=random.Random(11)
-    for i in range(1,7):
-        w=from_engine(dict(id=f'show{i}',bats='L' if i%3==0 else 'R',batSpeed=r.gauss(71.7,2.6),swingPath=r.gauss(0,1))); q=w['swing']; add(out,f'h{i}',M,q,w['look'],w['bats'],says=f"feet {q['feet']:.0f} in, {abs(q['angle']):.0f}° {'open' if q['angle']>0 else 'closed'}, met {q['depth']:.0f} in out front, {q['batspeed']:.0f} mph, kick +{q['kick']:.0f} in, {'one hand' if q['onehand'] else 'two hands'}"); print(i,out[f'h{i}']['says'])
+    C=[from_engine(dict(id=f'show{i}',bats='L' if i%3==0 else 'R',batSpeed=r.gauss(71.7,2.6),swingPath=r.gauss(0,1))) for i in range(30)]; import params as PR      # six of thirty, picked to differ from each other, not a fair sample
+    F=lambda w:np.array([(w['swing'][k]-PR.PARAMS[k][3])/(PR.PARAMS[k][4] or .5) for k in('feet','angle','depth','tilt','kick','crouch','hands','early','onehand','bat')]); sel=[0]
+    while len(sel)<6: sel.append(max((i for i in range(30) if i not in sel),key=lambda i:min(np.linalg.norm(np.clip(F(C[i])-F(C[j]),-2,2)) for j in sel)))
+    for i,j in enumerate(sel,1):
+        w=C[j]; q=w['swing']; print(w['gave']); add(out,f'h{i}',M,q,w['look'],w['bats'],says=f"feet {q['feet']:.0f} in, {abs(q['angle']):.0f}° {'open' if q['angle']>0 else 'closed'}, met {q['depth']:.0f} in out front, {q['batspeed']:.0f} mph, kick +{q['kick']:.0f} in, {'one hand' if q['onehand'] else 'two hands'}"); print(i,out[f'h{i}']['says'])
     js='// Made by export_swing.py; before is the plain batter at commit '+OLD+'. Do not edit by hand.\nObject.assign(window.LIVE.players,'+json.dumps(out,separators=(',',':'))+');\n'; open(os.path.join(HERE,'swing-more.js'),'w').write(js); print(len(js),'bytes')
