@@ -1,0 +1,16 @@
+B, MLB [2024, 2025]: the change in walks, strikeouts, first-pitch strikes, wOBA x1000
+  P: zone % by count only                                          -0.12 ±0.01   +0.03 ±0.01   +0.22 ±0.09   -0.50 ±0.08
+  P: and by type group                                             -0.12 ±0.02   +0.04 ±0.02   +0.24 ±0.09   -0.51 ±0.07
+  P: and how far from the edge                                     -0.34 ±0.02   +0.12 ±0.04   +0.42 ±0.07   -1.66 ±0.18
+  P: everything (corners, height, side too)                        -0.20 ±0.02   +0.10 ±0.02   +0.43 ±0.07   -3.02 ±0.18
+  U: one zone for all counts, size alone                           +0.18 ±0.02   -0.21 ±0.03   -0.37 ±0.04   +1.40 ±0.16
+  U: one zone for all counts, MLB's shape (size and corners)       +0.19 ±0.02   -0.19 ±0.02   -0.42 ±0.05   +1.37 ±0.16
+  U: by count too                                                  +0.04 ±0.03   -0.61 ±0.03   +0.36 ±0.06   +2.36 ±0.19
+     so by count alone adds                                        -0.15 ±0.01   -0.42 ±0.01   +0.78 ±0.02   +0.99 ±0.09
+  S: how often in and off the zone, all counts alike               +0.26 ±0.05   +0.42 ±0.02   -0.20 ±0.04   -0.64 ±0.17
+  S: how often in and off the zone, by count                       +0.00 ±0.04   +0.81 ±0.02   +0.14 ±0.07   -2.80 ±0.17
+  S: everything (corners, types, heights too)                      -0.09 ±0.04   +1.40 ±0.04   +0.14 ±0.07   -5.09 ±0.12
+  S: MLB's, with two strikes only                                  -0.29 ±0.01   +1.04 ±0.02   +0.00 ±0.00   -4.49 ±0.11
+  S: MLB's, before two strikes only                                +0.20 ±0.03   +0.35 ±0.02   +0.14 ±0.07   -0.50 ±0.04
+  U by count + S by count (4b6 and 4b7 together)                   -0.09 ±0.06   +0.79 ±0.04   +0.56 ±0.12   -2.86 ±0.29
+  zone % by count + U + S                                          -0.21 ±0.05   +0.82 ±0.04   +0.78 ±0.17   -3.33 ±0.27
