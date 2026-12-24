@@ -9300,3 +9300,6 @@ In a throwaway clone with 122 and 123 as judge seeds: build committed, rule comm
 - **The pooled test's draws are fixed now, before any build runs it:** `deep test`, `d1`, `d2`, `d3`; the bar stays 8 pitches. The draws should run side by side.
 - **Printed too:** the paired change in relievers' four-seamers; Command's worth is the reader's (0.97 [0.94, 1.01]).
 - **To watch:** sliders' spin link (0.065 to 0.071 on three seeds, MLB 0.051): to step 7b.
+
+## 477. DRAFT Step 4b's build and judge, zone % by count (Dec 24, 2026; the builder, `claude/r24-04b-strikes`)
+The build is in `js/` (12 numbers); the guards are running (`tools/lib/audit/r24-04b/out/ship/`), and no judge season has been played.
