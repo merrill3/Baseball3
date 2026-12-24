@@ -1,0 +1,7 @@
+velocity  runs: today -0.309 (0.061), build -0.181 (0.075); strikeouts +2.62, +2.09; homers -0.028, -0.014
+rawPower  runs: today +0.201 (0.106), build +0.426 (0.081); strikeouts +1.47, +0.84; homers +0.199, +0.278
+barrel    runs: today +0.154 (0.086), build +0.194 (0.021); strikeouts -0.18, -0.15; homers +0.069, +0.084
+contact   runs: today +0.271 (0.071), build +0.320 (0.079); strikeouts -3.02, -2.60; homers +0.113, +0.079
+contact, j1 (Contact's reach at 1): runs +0.268 (0.031)
+contact, j1 (Contact's reach at 1): K -1.978 (0.089)
+contact, j1 (Contact's reach at 1): HR +0.053 (0.012)

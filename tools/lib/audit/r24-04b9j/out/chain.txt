@@ -1,0 +1,6 @@
+j2: chain 21.94, played 21.92
+j1.json: strikeouts +0.09
+j3.json: strikeouts +0.30
+j1: chain 22.18, played 22.17
+j2.json: strikeouts -0.11
+j3.json: strikeouts +0.19

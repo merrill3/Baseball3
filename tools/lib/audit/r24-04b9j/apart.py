@@ -1,0 +1,7 @@
+# Where arithmetic and play part: the change from one arm to another by strikes, as the fit works it out on the first arm's swings and as played (both beside today on the same seeds).   SCR=.. ARM=j1 SEEDS=104,105,106,107 THIN=2 python3 apart.py OTHER.json DIR OTHER SEEDS
+import sys, json, os; H0 = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H0); from fitj import *
+q = read(json.load(open(sys.argv[1]))); dr, o, so = sys.argv[2], sys.argv[3], [int(x) for x in sys.argv[4].split(',')]
+m0, m1 = model(q0), model(q); A, B = cells(m0), cells(m1); Z = lambda a, ss: sums([json.load(open(f'{dr}/{a}-{s}.s9.json')) for s in ss])
+pl = {k: (Z(o, so)[k] - Z('today', so)[k]) - (Z(ARM, SD)[k] - Z('today', SD)[k]) for k in ('strikes', 'place', 'type')}
+for k, j, n in (('strikes', 0, 'misses by strikes'), ('strikes', 1, 'fouls by strikes'), ('type', 0, 'misses by type, in the zone then off'), ('type', 1, 'fouls by type'), ('place', 0, 'misses by place')): print('%-38s arithmetic %s\n%-38s played     %s' % (n, (B[1][k] - A[1][k])[j].round(2), '', pl[k][j].round(2)))
+print('model on its own swings, misses by strikes %s, played %s' % ([round(100 * float(m0[0][d['s'] == s].mean()), 2) for s in range(3)], [round(100 * float(d['wh'][d['s'] == s].mean()), 2) for s in range(3)])); mm = np.log(d['mm']); print('hitter\'s own Contact (log of the scatter), mean by strikes', [round(float(mm[d['s'] == s].mean()), 4) for s in range(3)])
