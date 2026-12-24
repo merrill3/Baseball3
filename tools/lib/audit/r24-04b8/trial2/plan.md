@@ -14,7 +14,7 @@ MLB 2024-25, misses a swing at like places, types and counts (`surfw.py`: the fi
 
 | Misses, points | No strikes | One | Two |
 |---|---|---|---|
-| Today's engine less MLB, 104 to 115 | @T0 | @T1 | @T2 |
+| Today's engine less MLB, 104 to 115 | -2.42 | +0.97 | +0.83 |
 | 484b, by the reader's model, 6 seasons | -1.7 | +1.3 | +1.0 |
 
 - **MLB holds still:** each season 2021 to 2026, less its own average, is within 0.2 points of the 2024-25 pattern. (2026's level is 2.6 points lower everywhere: its zone is another zone.) So 2024-25, as the swings.
@@ -31,20 +31,53 @@ MLB 2024-25, misses a swing at like places, types and counts (`surfw.py`: the fi
 | "Today's engine passes 90 % on every line" | each line alone; the charter asks it of the whole rule | each line alone judges; the whole is printed |
 | The two-strike number moves | R2.2b set 0.80 so that whiffs fall 6.0 points with two strikes, MLB's number by another reading | the brief wins; the ladder's own line for it is read in the guards |
 
-## 4. The rule: @N lines (`rule.json`, written by `mkrule2.py` from the first trial's)
+## 4. The rule: 260 lines (`rule.json`, written by `mkrule2.py` from the first trial's)
 | Line | Was | Now | Why |
 |---|---|---|---|
 | `m mean` (new gate) | | at most 50 % of today's | the brief, change 1 |
-| `m 0`, `m 1`, `m 2` (new gates) | | no farther than today by more than @M0, @M1, @M2 points | two standard errors at 12 seasons a side with MLB's own, as the types' |
+| `m 0`, `m 1`, `m 2` (new gates) | | no farther than today by more than 0.36, 0.38, 0.39 points | two standard errors at 12 seasons a side with MLB's own, as the types' |
 | `g walk spread` | today's ± 0.21 | 1.75 to 2.76 | change 2 |
-| `g K% spread` | today's ± 0.38 | 4.44 to @KH | change 3: MLB's six seasons 5.00, 5.07, 4.89, 4.74, 4.53, 4.65; the top is today's @KT and its old room |
+| `g K% spread` | today's ± 0.38 | 4.44 to 5.88 | change 3: MLB's six seasons 5.00, 5.07, 4.89, 4.74, 4.53, 4.65; the top is today's 5.50 and its old room |
 | `6 ground mean six` | no farther than today by 0.10 | by 0.12 | change 4 |
 | `k looking` | MLB 5.24, no farther than today by 0.10 | MLB 5.15, the same room | change 5 |
 
 **Nothing else moved:** `diff` of the two rule files shows these lines, the seeds, the folder and the printed lines (misses by strikes in points, and at 0-2, 1-2, 2-2, 3-2). Printed beside the judge, by script: called strikes by side of the plate, sinkers by the reader's method, whiffs by place.
 
 ## 5. The rule tested both ways (`check2.js`, `out/check-*.txt`)
-@CHECK
+**The noise check,** today's engine against itself on other seeds; none of this step's seasons are a build's:
+
+| Line by line | 24 against 24 (66 seasons, 4b5's lines) | 12 against 12 (30 seasons, every line) |
+|---|---|---|
+| Changeups' run value | 50 % | 51 % |
+| Splitters' run value | 82 % | 79 % |
+| Ground balls, six types | **92 %** | 85 % |
+| Relievers' four-seamers | 93 % | 90 % |
+| Ground balls, eight types | 98 % | 87 % |
+| Whiffs on sweepers | 98 % | 91 % |
+| Every other line, the four new ones too | 99 % or more | 95 % or more |
+
+- **At the judge's 24 seasons every line passes 90 % but two, and those are left out:** the run values of changeups and splitters. Both have next to no room on purpose (the first trial's brief: changeups must come back toward MLB), and this step moves both the right way by four times the noise or more.
+- **Left out as well:** the five gates today's engine is meant to miss (`t1 mean`, `t2 mean`, `t3 mean`, `t3 sinkers`, `m mean`).
+- This is the hard version: other seeds on each side. The judge plays the same seeds on both sides, which is quieter for some lines.
+- All lines at once: 31 % at 24. Two lines make most of that.
+
+**A bad build fails** (a stand-in for a good build: today's seasons with this step's own lines put where the first trial had them; the chance at 24 seasons):
+
+| | Passes |
+|---|---|
+| A good build | 99 % |
+| Today's engine | 0 % |
+| Swings mended, misses by strikes not | 0 % |
+| Misses by strikes a third mended | 0 % |
+| Misses by strikes mended, swings by type not | 0 % |
+| Overdone: two-strike misses 2.5 points under MLB; no-strike ones 3.3 over | 0 %, 0 % |
+| Pitchers nearly alike in walks (1.6); 0.3 wider | 0 %, 0 % |
+| The same in strikeouts (4.2); 0.5 wider | 1 %, 8 % |
+| Ground balls worse, six types by 0.3; eight by 0.25 | 0 %, 0 % |
+| Strikeouts looking 0.2 fewer; swinging 0.6 more; swinging 1 fewer | 0 %, 0 %, 0 % |
+| Whiffs on sliders 1 point fewer; runs 0.25 more | 0 %, 0 % |
+
+The shared tool's `lint` stops only on 4b5's old lines that rest on 2025's umpires alone, as it did for the first trial's rule.
 
 ## 6. Fitting: seeds 104 to 115, at most five rounds
 1. **Round 1:** the first trial's swing numbers as they are; `reach` and the two shares by `fit2.py` on today's own swings, aimed at MLB's whiffs by type and by strikes.

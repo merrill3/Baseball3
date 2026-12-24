@@ -1,0 +1,9 @@
+66 seasons of today's engine, 400 draws of 24 against 24 others; 160 lines read. All of them at once: 31.3 %. Lines under 99 %, and the new ones:
+  v CH               passes  49.5 %  level   0.388  one standard error 0.028  room 0
+  v FS               passes  81.8 %  level   0.266  one standard error 0.054  room 0.05
+  6 ground mean six  passes  92.3 %  level   2.558  one standard error 0.087  room 0.12
+  g use RP FF        passes  93.3 %  level  31.580  one standard error 0.338  room 0.5
+  g whiff ST         passes  97.5 %  level  31.839  one standard error 0.275  room 0.52
+  6 ground mean      passes  97.8 %  level   1.562  one standard error 0.050  room 0.1
+  g K% spread        passes 100.0 %  level   5.499  one standard error 0.059  room 0
+  g walk spread      passes 100.0 %  level   2.552  one standard error 0.038  room 0

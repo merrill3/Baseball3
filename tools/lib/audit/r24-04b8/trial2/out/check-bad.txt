@@ -1,0 +1,19 @@
+chance of passing 24 seasons, and the lines under 90 %
+  today's engine                                                       0.0 % m mean 0, t1 mean 0, t2 mean 0
+  a good build (the stand-in)                                         99.3 % 
+  swings mended, misses by strikes not                                 0.0 % m mean 0
+  misses by strikes only a third mended                                0.0 % m mean 0
+  misses by strikes mended, swings by type not                         0.0 % t1 mean 0, t2 mean 0, t3 mean 0
+  two-strike misses overdone: 2.5 points under MLB                     0.0 % m 2 0
+  no-strike misses overdone: 3.3 over                                  0.0 % m 0 0
+  pitchers nearly alike in walks (1.6)                                 0.0 % g walk spread 0
+  walk spread 0.3 wider                                                0.2 % g walk spread 0
+  pitchers nearly alike in strikeouts (4.2)                            1.2 % g K% spread 1
+  strikeout spread 0.5 wider                                           8.3 % g K% spread 9
+  ground balls 0.3 worse, six types                                    0.0 % 6 ground mean six 0
+  ground balls 0.25 worse, eight types                                 0.0 % 6 ground mean 0
+  strikeouts looking 0.2 fewer                                         0.0 % k looking 0
+  strikeouts swinging 0.6 more                                         0.0 % k swinging 0
+  strikeouts swinging 1 fewer                                          0.3 % g K% 0, k together 1, k swinging 51
+  whiffs on sliders 1 point fewer                                      0.0 % g whiff SL 0
+  runs 0.25 more                                                       0.0 % g runs 0
