@@ -8,7 +8,7 @@ unit=lambda v:np.asarray(v,float)/max(1e-9,np.linalg.norm(v)); Z=np.array([0,0,1
 def lead(a): return np.array([-math.sin(a*D),math.cos(a*D),0.])
 def face(a): return np.array([math.cos(a*D),math.sin(a*D),0.])
 def tr(*k,f=Aki):                              # a track through keys (t, value...), smooth, held at both ends
-    t=np.array([x[0] for x in k]); v=np.array([x[1:] for x in k],float); g=f(t,v,axis=0); return lambda s:(lambda y:y if len(y)>1 else float(y[0]))(np.asarray(g(np.clip(s,t[0],t[-1]))))
+    t=np.array([x[0] for x in k]); v=np.array([x[1:] for x in k],float); g=f(t,v,axis=0); h=lambda s:(lambda y:y if len(y)>1 else float(y[0]))(np.asarray(g(np.clip(s,t[0],t[-1])))); h.x=t; return h
 def ik(a,b,l1,l2,pole):                        # the joint between a and b, bending toward pole; also how far out of reach b was
     d=b-a; L=np.linalg.norm(d); n=d/L; m=np.clip(L,abs(l1-l2)+3,l1+l2-.05); x=(l1*l1-l2*l2+m*m)/(2*m); h=math.sqrt(max(0,l1*l1-x*x)); p=pole-n*(pole@n); return a+n*x+unit(p)*h,L-m
 def foot(ball,yaw,pitch):                      # ankle from the ball of the foot, where it points and how far the heel is up (degrees)
