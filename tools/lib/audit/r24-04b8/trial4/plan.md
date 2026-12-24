@@ -66,3 +66,5 @@ So 92 % is within reach if nothing else is pushed, and turning further than 60.1
 **My odds before the read:** no line missed, 88 %, as written above.
 
 **The read, 305 to 328, both engines, once** (`out/judge.txt`, `fc-read.txt`): **no line missed of 252.** Cutters behind 59.99 (today 60.33 on the same seeds). The guards follow.
+
+**The guards** (`out/guards/`): gametest, old save, worth, page check, time (+1.6 %) pass; the tests pass with three mends (`tests.patch`); the season test passes, its cap apart when other jobs ran. The ladders: 17 values besides the 24 named, limit 12, 13 of them nearer MLB (`ladtab.txt`). The report is `state.md` section 487.

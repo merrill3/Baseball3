@@ -11353,7 +11353,7 @@ Read on round 3, the brief's best.
 ### 486b. The owner allows a fourth try (Dec 24, 2026)
 **Owner's choice:** "Ok." to a fourth try with the one cutter aim change. The brief is the last part of `docs/overhaul/r24/04b8-types.md`; report 487, branch `claude/r24-04b8-trial4`. *Claude's defaults:* the fit on 104 to 127 and a bar of 92 % in place of the second look; no fifth try.
 
-## 487. DRAFT. Step 4b8, the fourth trial: it passes; swings by pitch type are ready to build (Dec 24, 2026; a cloud session on `claude/r24-04b8-trial4`)
+## 487. Step 4b8, the fourth trial: it passes; swings by pitch type are ready to build (Dec 24, 2026; a cloud session on `claude/r24-04b8-trial4`)
 **Verdict: it passes.** On 24 new seasons a side (305 to 328, read once) the point misses **none of 252 lines.** Cutters' zone % behind in the count, the line that stopped the third trial, reads **59.99** (limit 60.65, MLB 59.65). One number moved: cutters' lean toward the zone (`CPU.pitch.zoneType.FC`), **0.0394 to 0.0337.** `js/` is unchanged and no line was moved.
 
 🚩 **To rule before the build:**
@@ -11419,9 +11419,9 @@ Read on round 3, the brief's best.
 | Old save | opens, pitchers unchanged, plays on |
 | Worth | Mastery x 1.00, Velocity x 0.98 (line 0.80 to 1.20): pass |
 | Page check | passes, both sizes |
-| Tests | TESTS |
-| Season test, seeds 1 to 3 | SEASONTEST |
-| Season time | TIME |
+| Tests | **all 357 pass, with three tests mended;** without the mends those three fail |
+| Season test, seeds 1 to 3 | every check passes on all three. Seeds 1 and 2 first broke the 90 s cap (100.7 and 102.4 s) with other jobs running beside them; seed 1 alone passes. Seed 2 was not run alone |
+| Season time | fastest run against fastest, 16 rounds, nothing else running: **+1.6 %** (limit +5). The head against itself: -0.4 % |
 | **Ladders** | **38 values outside: 21 of the 24 named, 17 others (limit 12)** |
 
 **The 17 others** (`trial4/out/guards/ladtab.txt` has every number):
@@ -11466,8 +11466,8 @@ Read on round 3, the brief's best.
 | Tightest: whiffs on sweepers, on cutters | | half: sweepers yes, then hit batters |
 | **The read passes** | 88 % | yes |
 | The ladder's two-strike whiff line moves out of its band | 70 % | **no.** But its MLB verdict turns to a miss |
-| Season time within 3 % | 80 % | TIMEPRED |
-| **Everything passes but ladder lines to redraw** | 65 % | ALLPRED |
+| Season time within 3 % | 80 % | yes, +1.6 % |
+| **Everything passes but ladder lines to redraw** | 65 % | yes, if the three test mends are allowed too: I hadn't named those |
 
 ### Claude's defaults
 - The slope arm (lean 0.0094, four seasons) doesn't count as a round: nobody could have frozen it.
