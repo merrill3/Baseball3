@@ -62,6 +62,15 @@
   - Rules if (b): a decision only when a chair is empty; candidates shown by their visible record, never a skill rating (charter section 3: what a club has to judge carries fog); rivals can hire yours away; staff can do the hiring for a player who doesn't want it.
   - Exploit: hiring and firing every year to fish for a star. Stop: a new director's effect takes years, and a contract is paid out.
   - Check: 20 seasons with and without the chairs; if clubs' ups and downs look the same and playtesters can't name a director they cared about, drop them.
+- **The architect's opinion** (asked for by the owner, Dec 24; an opinion, not a decision; it says it leans toward its own "one brain, thirty settings"):
+  - **Its pick, (d):** rivals keep a head plus one "club" setting, no four chairs; no chairs in the player's club for now. After the release, try **one** chair there as a small mock-up first.
+  - **Why not (b):** hiring by record is an obvious pick or a coin flip; a director's work takes years to show and luck hides it; with exact ratings a scouting director has little to be better at outside the draft; the farm director is blocked; the player already does the club's three jobs.
+  - **The best argument against its pick:** it shows the owner almost none of the fun of simulating front offices, and people make stories.
+  - **Which one chair:** the one whose work shows soonest, probably a coach, or a manager for simmed games. So managers and coaches come before closing this question.
+  - **A rule it would add:** a brain changes what a club *decides*, never what its players *become* (no growth or rating bonus for a smart club, unless all 30 clubs get it by the same rules).
+  - **Visible for free:** a head's name and record on the club's page, and the news line; never the habits.
+  - Saves from the release need a fair default for whatever is added; nothing here goes into M7 beyond the trade-proof front office. The final reviewer should get this question fresh, without being told its pick.
+- **Claude's pick after that:** (d), with the one-chair mock-up after the release (suggested; it was (b)).
 - **The study** (suggested): the same MLB list as for heads, widened to scouting, farm and research directors at about 6 clubs (long-steady, rich, poor, often changing) from clubs' directories since about 2009. It answers who reports to whom, how long each lasts, and whether they leave with the head.
 
 ## Open questions
