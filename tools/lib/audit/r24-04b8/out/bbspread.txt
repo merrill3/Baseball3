@@ -1,0 +1,26 @@
+r4 as played: walks 8.43 %, spread between 3501 pitcher seasons 1.661
+  r5.json                                      walks +0.00  spread +0.000  a point of walks +0.00
+  FF back to no lean and no take               walks -0.34  spread -0.033  a point of walks +0.10
+  SI back to no lean and no take               walks -0.52  spread -0.050  a point of walks +0.10
+  FC back to no lean and no take               walks -0.03  spread -0.002  a point of walks +0.07
+  SL back to no lean and no take               walks +0.21  spread +0.037  a point of walks +0.18
+  ST back to no lean and no take               walks +0.03  spread +0.003  a point of walks +0.13
+  CU back to no lean and no take               walks +0.10  spread +0.017  a point of walks +0.18
+  CH back to no lean and no take               walks +0.30  spread +0.064  a point of walks +0.21
+  FS back to no lean and no take               walks +0.13  spread +0.037  a point of walks +0.29
+  sinkers without the two-strike step          walks -0.18  spread -0.020  a point of walks +0.11
+  line at 0-0 + 0.05 ft                        walks -0.10  spread -0.012  a point of walks +0.13
+  line at 0-1 + 0.05 ft                        walks -0.06  spread -0.005  a point of walks +0.09
+  line at 0-2 + 0.05 ft                        walks -0.03  spread -0.001  a point of walks +0.05
+  line at 1-0 + 0.05 ft                        walks -0.10  spread -0.015  a point of walks +0.15
+  line at 1-1 + 0.05 ft                        walks -0.09  spread -0.011  a point of walks +0.12
+  line at 1-2 + 0.05 ft                        walks -0.07  spread -0.005  a point of walks +0.07
+  line at 2-0 + 0.05 ft                        walks -0.06  spread -0.011  a point of walks +0.18
+  line at 2-1 + 0.05 ft                        walks -0.10  spread -0.016  a point of walks +0.16
+  line at 2-2 + 0.05 ft                        walks -0.14  spread -0.016  a point of walks +0.11
+  line at 3-0 + 0.05 ft                        walks -0.01  spread -0.001  a point of walks +0.20
+  line at 3-1 + 0.05 ft                        walks -0.09  spread -0.016  a point of walks +0.18
+  line at 3-2 + 0.05 ft                        walks -0.23  spread -0.034  a point of walks +0.15
+  take x 1.2, no strikes                       walks +0.47  spread +0.068  a point of walks +0.15
+  take x 1.2, one strike                       walks +0.15  spread +0.022  a point of walks +0.15
+  take x 1.2, two strikes                      walks +0.05  spread +0.005  a point of walks +0.11
