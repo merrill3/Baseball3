@@ -340,3 +340,7 @@ So every time below rests on that 0.145 s and on those three being ordinary in i
 **The page's pitchers** (Claude's default, spread over MLB): 46 degrees and 6.6 ft; 38, 6.2; 12, 6.4; 56, 6.3; 42, 7.0.
 **Still off:** legs .3 to .5 in out of reach for moments on three kinds; with a runner on, low arm's calves graze for 50 ms; over the top and long and low still end most alike; chest leans 34 to 41 degrees to the glove side on high arms (study 23 +-10). Nothing more is to be done on the submarine.
 **The owner said:** (waiting)
+
+## 2c and 5 merged (Dec 24, 2026)
+5's pitch (`pitching.py`, `skeleton.py`), 2c's swing (`motion.py` and its new files), both logs. `motion-data.js` made again from the merged code: every player's swing equals 2c's and every pitch equals 5's, to the last digit. `motion.py check` (its swing part), `audit.py`, `distinct_pitch.py` and `engine_check.py` print the same as on their own branches. `audit_pitch.py`: plain, low arm and submarine clean; a leg .3 to .5 in out of reach for moments on the other four, as already noted under "Still off".
+**One page:** `live/all.html` (`python live/pack.py OUT.html all.html`): batters and pitchers on the body, the six as stick figures, bases empty or a runner on, and what still waits for the owner's verdict.
