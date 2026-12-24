@@ -69,3 +69,10 @@ As 4b5's: 1. fewest lines missed; 2. the highest two-stage chance at 12 seasons;
 - One point has every line inside on 104 to 109: 80 %. The frozen point has every line inside on 269 to 280: **55 %.**
 
 ## Rounds (written as they were played)
+**Before the rounds.** The rebuilt copy of today's engine replays 4b5's stored seasons exactly. With the patch in and every type's numbers off, season 104 has 8,379 values and none differs from today's.
+
+**Round 1** (whiffs aimed halfway to MLB's). Gates against today's miss: off the zone 7.9 %, in the zone 10.6 %, off the zone with two strikes 16.6 %; sinkers 0.26 points. **Five lines missed:** swinging strikeouts 18.01 (limit 17.72), off-zone swings at 3-0 1.11 (1.00), whiffs on curves 32.59 (32.50), walk spread 2.37 (floor 2.38), curves' run value -0.205 (floor -0.191). Chance 0 %.
+
+**Round 2** (two-strike chases and 3-0 weighted more in the fit; whiffs aimed at 21.35, 13.4, 22.55, 32.7, 31.0, 31.0, 30.3, 33.7). Gates 14.0 %, 10.2 %, 9.3 %; sinkers 0.18. **One line missed, on the edge:** swinging strikeouts 17.72 (limit 17.72). Two-stage chance 20 % at 6 seasons, 25.5 % at 12, 29.1 % at 24; held down by swinging strikeouts (50) and strikeouts looking (81; 4.76 against a floor of 4.73).
+What it says: with swings and whiffs by type at MLB's or under, swinging strikeouts still sit above MLB's. So round 3 raises `reach` about 1 % a type (whiffs aimed at 21.3, 13.35, 22.5, 32.4, 31.0, 31.0, 30.1, 33.8, all inside their bands) and aims in-zone swings with two strikes 0.2 points under MLB's, for a few more strikeouts looking. Expected: 17.4 swinging, 4.85 looking, 22.3 together. (`reach` goes up here, never down; the brief forbids lowering it.)
+
