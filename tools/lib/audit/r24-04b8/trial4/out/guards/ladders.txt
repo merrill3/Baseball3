@@ -1,0 +1,21 @@
+38 values outside: 21 of the 24 named, 17 others (limit 12)
+  other  3.7x  bat R2.3b vision.chase.fb p50: 27.790 -> 24.340 (-3.450, band 0.940)
+  other  3.5x  bat L1.vision.gap p50: 0.510 -> 7.320 (+6.810, band 1.927)
+  other  2.2x  bat L1.vision.gap p75: 4.540 -> 11.140 (+6.600, band 3.055)
+  other  2.0x  bat L1.vision.gap p5: -7.670 -> -0.750 (+6.920, band 3.525)
+  other  1.9x  bat R2.3b vision.chase.off p75: 33.170 -> 39.580 (+6.410, band 3.290)
+  other  1.8x  bat L1.vision.gap p25: -2.840 -> 3.920 (+6.760, band 3.713)
+  other  1.8x  bat R2.3b vision.chase.off p50: 28.280 -> 34.160 (+5.880, band 3.243)
+  other  1.4x  bat R2.3b vision.chase.fb p25: 24.480 -> 21.050 (-3.430, band 2.397)
+  other  1.4x  bat R2.3b discipline.zone_swing.same p25: 64.510 -> 61.630 (-2.880, band 2.115)
+  other  1.3x  bat R2.3b vision.chase.off p25: 23.290 -> 29.380 (+6.090, band 4.841)
+  other  1.2x  bat R2.3b vision.chase.fb p75: 31.500 -> 28.570 (-2.930, band 2.491)
+  other  1.1x  bat R2.3b vision.chase.off p5: 16.320 -> 22.400 (+6.080, band 5.452)
+  other  1.1x  bat L1.vision.gap p95: 9.790 -> 16.900 (+7.110, band 6.439)
+  other  1.1x  bat L1.aggressiveness.zone_swing p5: 59.520 -> 56.290 (-3.230, band 2.961)
+  other  1.0x  bat R2.3b discipline.zone_swing.behind p95: 89.140 -> 86.970 (-2.170, band 2.115)
+  other  1.0x  pitch X3 SI_whiff_middle n: 9715.0 -> 6423.0 (-3292.0, band 3271.2)
+  other  1.0x  bat R2.3b discipline.zone_swing.two p75: 92.070 -> 90.230 (-1.840, band 1.833)
+  named, but inside now: bat R2.3b discipline.zone_swing.behind width
+  named, but inside now: pitch X3 FF_whiff_steep n
+  named, but inside now: pitch X3 FF_popup_gap n
