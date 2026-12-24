@@ -10617,5 +10617,111 @@ Merged; `js/` unchanged. **The build was rehearsed here on a scratch copy** (`tr
 
 **With the reader (481b's place, now 482b).** Open for the ruling after it: chases by pitch type getting worse until 4b8 (splitters, sinkers, curves), strikeouts looking (23.2 to 21.5 %, MLB 23 to 24), the judge's length (24 seasons, 233 to 256, look right: 92 % against 86), the time guard's noise.
 
-## 482b. DRAFT: The second reader on step 4b5's trial (Dec 24, 2026; a cloud session on `claude/r24-04b5-reader`)
-**Draft verdict: build it as it is, judge on 24 seasons.** Still to come: the time guard, a rerun of what Command and Discipline are worth. Numbers so far are in `tools/lib/audit/r24-04b5/reader/out/`.
+## 482b. DRAFT: The second reader on step 4b5's trial: true, build it as it is, but hit batters go to the wrong side (Dec 24, 2026; a cloud session on `claude/r24-04b5-reader`)
+**Verdict: build it as it is, with 24 judge seasons.** The trial is true, and it holds on a third set of seeds. It also brings one new fault that no line reads: **hit batters go to the wrong side.** That needs its own small step before 4c, not a place in this build.
+
+*Measured* unless marked *hypothesis* or *judgment*.
+
+🚩 **To rule:**
+1. **Hit batters by side** get a home in the map, before 4c (part 3).
+2. **4b8 needs more than three numbers:** sinkers need their own (part 3).
+3. **The judge:** 24 seasons, and the time guard changed (part 5).
+
+### 1. Is it true? Yes
+- **Replays:** seeds 257 and 258, both engines, on my own copies: 32,364 values, all the same but the engine's stamp (the trial's copy also wrote down each pitch).
+- **Seeds 122 to 127, which the trial never played:** all 163 lines inside.
+- **MLB, my own code** (48 files, hashes right):
+
+| | Mine | The rule |
+|---|---|---|
+| Wild pitches and passed balls a team-game, 2024, 2025, 2026 (Baseball-Reference) | 0.345, 0.342, 0.343 | 0.34 |
+| First-pitch swings, 2024, 2025 | 31.8, 31.7 | 31.8 |
+| Strikeouts looking, 2024, 2025 | 23.7, 23.1 | 23.7, 23.1 |
+| Average miss by count, the point as % of today: calls | 18 and 21 | 16 |
+| The same, swings | 31 and 35 | 11 |
+| Swings off two edges, ours less MLB | -0.7 and -2.4 | -0.7 |
+
+- **Two methods for like places:** my grid, and a model that learns from the exact place. I trust the model more: tested on MLB's own unseen games it is off by -1.2 off two edges, and the -0.7 above has that taken out. My grid smooths thin corners, so its -2.4 is weak evidence.
+- **So swings by count are mended, but by about two thirds, not nine tenths,** if my methods are right. Still inside the limit of 50.
+- **No limit moved.** `rule.json`, MLB's tables, the noise and the reading code have one commit each, 08:06, before the first season. The point was committed at 08:31:19 and the first fresh season began at 08:31:21.
+
+### 2. Could the rule pass a bad build? Mostly no
+**I played one:** the point with its counts set 40 % of the way back to today's (seeds 104 to 109). Both average-miss gates pass it (42 and 41, limit 50). Two of 163 lines stop it: calls at 1-0 (0.98, limit 0.79) and first-pitch strikes. So the strict lines are the ones where today happens to be right.
+
+**Too wide to catch anything alone:**
+- **Swings by count:** 0-2 in the zone ±7.8 and off it ±7.1, 2-1 in the zone ±5.7, 0-1 in the zone ±5.0. Today misses by 7.4, 6.5, 5.2 and 4.6.
+- **Calls by count:** 0-1 ±4.3, 2-2 ±3.5, 0-2 ±3.4. At 0-2 MLB calls only 6.8 % of takes.
+- **The lint's own test of the two average gates** moves them by 100, so it proves nothing about 50.
+- **Drawn around today's engine, with no MLB number:** whiffs overall and on six types, average on balls in play, the spreads of strikeouts and walks, the ten busiest relievers.
+
+**Important, with no line:** hit batters by side and by Command; chases by pitch type; strikeouts looking (printed); what Command and Discipline are worth (the worth guard reads Mastery and Velocity only).
+
+### 3. What got worse?
+Fourteen seasons a side; MLB 2024-26, hit batters 2021-26.
+
+| | Today | The point | MLB | Seen in play? | Mended by |
+|---|---|---|---|---|---|
+| **Hit batters, same side / other side, %** | 1.01 / 1.00 | **0.89 / 1.56** | 1.33 / 0.94 | only in season lines | **nothing planned** |
+| Hit batters, sharp / wild third of pitchers | 0.88 / 1.21 | 0.67 / 1.80 | slope half of ours | no | nothing planned |
+| Relievers' hit batters | 1.10 | 1.51 | 1.23 | no | the same |
+| Chase, splitters | 31.3 | 27.6 | 35.7 | hardly | 4b8 |
+| Chase, sinkers | 27.5 | 30.1 | 24.9 | hardly | 4b8 |
+| Chase, curves | 29.6 | 26.4 | 30.0 | hardly | 4b8 |
+| Chase, changeups | 29.4 | 27.7 | 34.2 | hardly | 4b8 |
+| Strikeouts looking | 23.3 | 21.8 | 23.4 | no | 4b8, if sinkers get their own number |
+| Runs a 100 changeups (the trial's card) | 0.16 | 0.43 | 0.03 to 0.26 | no | 4b8 |
+
+**Hit batters are the new one.**
+- MLB hits the same side more in all six seasons (1.34 to 1.52 times as often). The point hits the other side 1.75 times as often. Today is level.
+- **The cause is where pitches go, not the chance that one hits.** Our chance put on MLB's pitches gives 1.32 and 0.94, MLB's own numbers.
+- **The aim draws side and height apart.** Of pitches 1.2 ft or more inside, MLB throws 48 % high (3 ft or more) to the same side and 6 % to the other; the point 21 and 21. It also throws too many of them to the other side (21.7 a 1,000, MLB 17.0).
+- By single type and side the point is still nearer MLB than today (average miss 1.4 against 1.9 a 1,000 pitches). The misses now lean one way.
+- **It hides a gap that 4c must close.** The platoon edge reads 16.1 thousandths of wOBA, MLB 16.4. Take hit batters out, and it is 11.4 against 19.1.
+- 478 saw the wild pitchers and the types, 479b asked for a small fix, 479c handed it to 4b5, and the brief dropped it.
+- **Don't mend it through the hit chance.** Two numbers there would bring the sides right and pay for a wrong aim.
+
+**Strikeouts looking are a sinker fault.** A 1,000 two-strike pitches: sinkers 5.4, MLB 10.6; every other type together 36.2, MLB 34.4. With two strikes our hitters swing 14 points too often at sinkers off the zone, at like places.
+
+**For 4b8, swings off the zone at like places, ours less MLB:** four-seamers +3.6, sinkers +6.4, cutters +1.0, sliders -3.6, sweepers -1.5, curves -3.8, changeups -5.8, splitters -6.6. One number for all fastballs would leave sinkers high and push cutters low.
+
+**Ratings' worth moved** (one standard deviation, wOBA in thousandths): Command 7.5 to 9.3 (± 0.4), nearly all of it hit batters; Discipline 7.9 to 6.2 (± 0.7). The ladders should show both; read them before the merge.
+
+**Ship before 4b8, not with it.** 4b8 is a new fit, and joining them voids this trial. What gets worse is small and hard to see. *Judgment:* hold the next merge to `main` until 4b8 is in, so friends never play the gap.
+
+### 4. The two failing tests
+Both fail on my copy too, and both pass with `reader/tests.patch`.
+- **The movement bridge** protects that a pitch at its type's norm plays exactly as before R2.1c. The new corners change what the hitter sees and what is called, not the movement. **Set the six corner and count numbers to 0 in the test,** as it does for earlier refits.
+- **Put-aways** protect that the CPU buries some two-strike pitches, more with fewer balls. The burying itself is unchanged; the new aim scales its distance by type, so a buried fastball can sit under a foot. **Measure the distance by type in the test; keep 15 ± 2.** Don't lower the number to 12.5.
+- **MLB at 0-2,** pitches landing a foot or more off the plate: 16.5 % of all pitches. **Ours go from 13.5 to 14.4, so the build moves toward MLB.** The test reads targets, which MLB's data doesn't have.
+
+### 5. The judge
+**24 seasons** (233 to 256, about 20 minutes). On the 18 seasons the fit never saw:
+
+| Seasons a side | Every line passes |
+|---|---|
+| 12 | 85 % |
+| **24** | **91 %** |
+
+The weakest line is swings in the zone at 3-0 (93 % at 24): 0.96 off on 257 to 268, 0.32 on 122 to 127. So most of that 0.96 was luck.
+
+**The time guard:** still being measured.
+
+**My chance that the build passes its judge: about 85 %** (*judgment*): 91 for the season lines, the rest for the ladders and the worth guard, which I didn't run on the point.
+
+### 6. What everyone missed
+1. Hit batters by side, and what they hide in the platoon edge.
+2. The sinker behind the strikeouts looking.
+3. Command and Discipline change worth, and no season line reads them.
+4. The time guard compares a copy with the repo's own folder (part 5).
+
+### Not verified
+- The ladders, the worth guard, old saves and the full test suite on the point. I ran the bridge and manager tests only.
+- No trial of a mend for hit batters. That side and height drawn together would do it is a *hypothesis*.
+- Swings by count: two of three methods say 31 to 35 % of today's miss, the trial 11.
+- Chases at like places by type rest on two seasons a side, 122 and 257.
+- Baseball-Reference's wild pitches come from its saved page, not from the pitches.
+
+**How to test:** `tools/lib/audit/r24-04b5/reader/out/`: `same.txt`, `truth.txt`, `like-*.txt`, `split.txt`, `hit.txt`, `hitmend.txt`, `bytype.txt`, `looktype.txt`, `look2k.txt`, `worth.txt`, `judge-122.txt`, `judge-bad40.txt`, `chance-fresh18.txt`, `time.txt`, `time-copies.txt`.
+**Claude's defaults:** the methods, the bad build, the tests' mends, the chances, the order of steps.
+**Seasons played:** 104 to 109, 122 to 127, and 257 and 258 again. Nothing in `js/` changed.
+**Next:** the architect's ruling on the three flags, then the build.
