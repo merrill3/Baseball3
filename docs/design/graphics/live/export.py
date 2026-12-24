@@ -16,11 +16,19 @@ STEP,FINE,WIN=1/30,1/240,(-.2,.2)              # rows: 30 a second, 240 a second
 def times(a,b): t=np.concatenate([np.arange(a,WIN[0]-1e-9,STEP),np.arange(WIN[0],WIN[1]+1e-9,FINE),np.arange(WIN[1]+STEP,b,STEP),[b]]); return np.round(t,5)
 PTS=['pc','sc','hipF','hipB','kneeF','kneeB','ankF','ankB','shF','shB','elbF','elbB','wrF','wrB','handF','handB','head']
 ss=lambda t,a,b:(lambda x:x*x*(3-2*x))(min(1,max(0,(t-a)/(b-a))))
+def settle(t,st,H=.01,c={}):                   # later the hand only follows the arm, and eases round until it hangs facing back and in: never a quick spin of its own
+    k=repr(sorted(st.items()))
+    if k not in c:
+        J=M.pitch(.15,**st); b=palms(J,.15,st)[0]; c[k]=[b]
+        for q in np.arange(.15+H,1.13,H):
+            J=M.pitch(q,**st); d=unit(J['handB']-J['wrB']); b=unit(b-d*(b@d)); r=J['sl']*.7-J['sf']*.7; r=r-d*(r@d); n=np.linalg.norm(r); g=math.atan2(np.cross(b,r)@d,b@r); g=g+2*math.pi if g<-math.pi/2 else g; g=np.clip(g*.06,-.05,.05)*ss(q,.2,.35)*ss(n,.3,.7); b=b*math.cos(g)+np.cross(d,b)*math.sin(g); c[k].append(b)
+    x=min((t-.15)/H,len(c[k])-1.001); j=int(x); return c[k][j]*(1-x+j)+c[k][j+1]*(x-j)
 def palms(J,t,st):                             # which way the throwing palm and the glove's pocket face, blended where player.py jumps
     f=J['sf'];u=J['up'];l=J['sl']; k=ss(t,-.45,-.3); w=ss(t,-.15,-.09)*(1-ss(t,.02,.12)); v=unit(M.speed(lambda q:M.pitch(q,**st)['handB'],min(t,-.01)))
     b=unit(unit((f*.4-u)*(1-k)+f*k)*(1-w)+v*w); d=unit(J['handB']-J['wrB']); g1=unit(-f-l*.6); g2=unit(f*.2-u); g3=unit(f*.6-u*.7); a=ss(t,-.64,-.42); c=ss(t,-.12,0); g=unit((g1*(1-a)+g2*a)*(1-c)+g3*c); e=unit(J['handF']-J['wrF'])
     if t>0:                                    # after release the forearm turns over: from facing where the hand goes, the palm turns out, thumb down, then hangs loose facing back and in. That it turns: clips; how far: by eye
-        v=unit(M.speed(lambda q:M.pitch(q,**st)['handB'],min(t-.01,.09))); v=unit(v-d*(v@d)); th=math.radians(80*ss(t,0,.05)+20*ss(t,.05,.11)); b=v*math.cos(th)-np.cross(d,v)*math.sin(th); r=-f*.7+l*.7; r=unit(r-d*(r@d)); a2=ss(t,.14,.42); b=b*(1-a2)+r*a2
+        v=unit(M.speed(lambda q:M.pitch(q,**st)['handB'],min(t-.01,.09))); v=unit(v-d*(v@d)); th=math.radians(80*ss(t,0,.05)+20*ss(t,.05,.11)); b=v*math.cos(th)-np.cross(d,v)*math.sin(th); 
+        if t>.15: b=settle(t,st)
     return unit(b-d*(b@d)),unit(g-e*(g@e))
 def row(move,t,st):
     J=M.MOVES[move][0](t,**st); r=[*np.concatenate([J[k] for k in PTS])*100]
@@ -51,6 +59,11 @@ if len(sys.argv)>2:                            # the older pitch, on the same mo
         bits=format(i,'03b'); st={k:v for k,v,c in zip(OFF,OFF.values(),bits) if c=='0'}; q=np.round(np.array([row('pitch',t,st) for t in T])).astype('<i2'); J=M.pitch(0,**st)
         js+='window.LIVE.players.d'+bits+'='+json.dumps(dict(of='plain',look={},bats='R',throws='R',pitch=base64.b64encode(q.tobytes()).decode(),release=[round(float(x),2) for x in J['handB']+unit(J['handB']-J['wrB'])*2.2]),separators=(',',':'))+';\n'
     open(os.path.join(HERE,'pitch-switches.js'),'w').write(js)
+    js='// Made by export.py: the six kinds of delivery (player/deliveries.py) at commit '+commit+', on the plain body. Do not edit by hand.\n'
+    for i in [k for k in M.pitch.__globals__['KINDS'] if k!='plain']:
+        st=dict(kind=i); q=np.round(np.array([row('pitch',t,st) for t in T])).astype('<i2'); J=M.pitch(0,**st)
+        js+='window.LIVE.players.'+i+'='+json.dumps(dict(of='plain',look={},bats='R',throws='R',pitch=base64.b64encode(q.tobytes()).decode(),release=[round(float(x),2) for x in J['handB']+unit(J['handB']-J['wrB'])*2.2]),separators=(',',':'))+';\n'
+    open(os.path.join(HERE,'pitch-kinds.js'),'w').write(js)
     tmp=tempfile.mkdtemp(); old=git('-C',top,'rev-parse','--short=8',sys.argv[2]).decode().strip()
     for f in git('-C',top,'ls-tree','--name-only',old,SRC).decode().split():
         if f.endswith(('.py','.json')): open(os.path.join(tmp,os.path.basename(f)),'wb').write(git('show',f'{old}:{f}'))

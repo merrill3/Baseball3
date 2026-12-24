@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Six deliveries</title>
+<meta name="claude:search" content="Six baseball pitching deliveries side by side as moving stick figures: high kick, quick, low arm, over the top, long and low, submarine. Tap one to see it on the full body.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--ground:#13261f;--panel:#0e1c17;--key:#1f3a30;--ink:#f3efe3;--soft:#a9bdb0;--hot:#e8683a}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--panel);color:var(--ink);font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;min-height:100dvh;overflow-x:clip}
+#stage{position:relative;flex:1 1 0;min-height:320px;background:var(--ground)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#read{position:absolute;left:14px;top:10px;margin:0;pointer-events:none;color:var(--soft);font-size:13px}#read b{color:var(--ink);font-size:26px;font-weight:650;line-height:1;font-variant-numeric:tabular-nums}
+#labels{position:absolute;inset:0;display:grid;pointer-events:none}#labels span{align-self:end;justify-self:center;margin-bottom:8px;padding:2px 9px;border-radius:9px;background:#0e1c17cc;font-size:13px;text-transform:capitalize}
+#sorry{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}#sorry[hidden]{display:none}
+#pad{flex:none;display:grid;gap:8px 20px;padding:10px 14px 14px}
+.time{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px;align-items:center}#when{grid-column:1/-1;color:var(--soft);font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:4px}.row button{flex:1 1 0;padding:0 4px}
+button{height:42px;border:0;border-radius:9px;background:var(--key);color:var(--ink);font:inherit;font-weight:550;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--ink);color:#14231d}button:disabled{opacity:.38;cursor:default}#play{background:var(--hot);color:#1d0d06;min-width:76px}.time button{padding:0 14px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}input[type=range]{width:100%;height:42px;margin:0;accent-color:var(--hot)}
+@media(min-width:900px){#pad{grid-template-columns:repeat(2,1fr);padding:12px 20px 18px}.time{grid-column:1/-1;grid-template-columns:auto auto 1fr auto 210px}#when{grid-column:auto;text-align:right}}
+#read{display:none}
+#six{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;background:var(--ground)}#six[hidden]{display:none}
+#who{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#who button{padding:0 4px;font-size:14px}@media(min-width:900px){#who{grid-column:1/-1;grid-template-columns:repeat(8,1fr)}}
+</style></head><body>
+<div id="stage"><canvas id="cv" aria-label="The deliveries, drawn live. Drag to turn the camera, tap one to see it on the body."></canvas><div id="labels"></div><canvas id="six" aria-hidden="true"></canvas>
+<p id="read"><b id="fps">–</b><span id="ms">–</span><span id="gap">–</span><span id="sharp"></span></p>
+<p id="sorry" hidden>This browser can't draw 3D pictures (it has no WebGL 2). The stick figures still work.</p></div>
+<div id="pad">
+<div class="time"><button id="play">Pause</button><button id="prev" aria-label="One frame back">−1</button><input id="bar" type="range" min="0" max="1000" value="0" aria-label="Moment in the pitch"><button id="next" aria-label="One frame on">+1</button><span id="when"></span></div>
+<div id="who" role="group" aria-label="Which delivery"></div>
+<div class="row"><button data-k="speed" data-v="1">True speed</button><button data-k="speed" data-v="0.25">1/4</button><button data-k="speed" data-v="0.1">1/10</button></div>
+<div class="row"><button data-k="view" data-v="side">Side</button><button data-k="view" data-v="front">Plate</button><button data-k="view" data-v="behind">Behind</button></div>
+</div>
+<script src="motion-data.js"></script><script src="pitch-kinds.js"></script><script src="face-data.js"></script><script src="body-data.js"></script><script src="body.js"></script><script src="figure.js"></script><script src="view.js"></script>
+<script>
+(()=>{const S=LIVE.S,M=LIVE.make,T=LIVE.moves.pitch,cv=document.getElementById('six'),g=cv.getContext('2d'),who=document.getElementById('who'),stage=document.getElementById('stage');
+const KINDS=[['highkick','High kick'],['quick','Quick'],['lowarm','Low arm'],['overtop','Over the top'],['longlow','Long and low'],['submarine','Submarine']],at={};for(const[k]of KINDS)at[k]=M.track(LIVE.players[k].pitch,T);
+S.move='pitch';S.show='one';S.t=T[0];
+const pick=k=>{const six=k==='six';S.hide=six;cv.hidden=!six;if(!six)S.who=k;for(const b of who.children)b.setAttribute('aria-pressed',String(b.dataset.w===k))};
+for(const[k,n]of[['six','All six'],...KINDS,['plain','Plain']]){const b=document.createElement('button');b.textContent=n;b.dataset.w=k;b.onclick=()=>pick(k);who.append(b)}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),INK=css('--ink'),SOFT=css('--soft'),HOT=css('--hot'),grid=()=>cv.clientWidth>cv.clientHeight*1.1?3:2;
+function sticks(){if(!cv.hidden){const r=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
+  const cols=grid(),rows=6/cols,w=W/cols,h=H/rows,ya=S.yaw*Math.PI/180,ti=S.tilt*Math.PI/180,side=Math.abs(Math.cos(ya)),k=Math.min(w/(60+75*side),(h-24)/92),R=[-Math.sin(ya),Math.cos(ya),0],U=[-Math.cos(ya)*Math.sin(ti),-Math.sin(ya)*Math.sin(ti),Math.cos(ti)],F=[Math.cos(ya)*Math.cos(ti),Math.sin(ya)*Math.cos(ti),Math.sin(ti)],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  KINDS.forEach(([id,name],i)=>{const J=M.joints(at[id](S.t),LIVE.points,'pitch'),x0=(i%cols)*w+w/2,y0=Math.floor(i/cols)*h+h-30,o=[0,38,0],P=p=>{const q=[p[0]-o[0],p[1]-o[1],p[2]];return[x0+dot(q,R)*k,y0-dot(q,U)*k]},gr=y=>[0,y,-Math.max(0,y-6)/12];
+    g.save();g.beginPath();g.rect((i%cols)*w,Math.floor(i/cols)*h,w,h);g.clip();g.lineCap=g.lineJoin='round';
+    const line=(pts,c,t)=>{g.strokeStyle=c;g.lineWidth=t*k;g.beginPath();pts.map(P).forEach((p,j)=>j?g.lineTo(...p):g.moveTo(...p));g.stroke()},dotAt=(p,c,t)=>{g.fillStyle=c;g.beginPath();g.arc(...P(p),t*k,0,7);g.fill()};
+    line([[0,-30,0],gr(6),gr(112)],'#6d5a41',1);line([[-9,0,.6],[9,0,.6]],INK,1.4);
+    const toe=s=>{const f=J['foot'+s];return f&&f[0]||J['ank'+s]},leg=s=>[J['hip'+s],J['knee'+s],J['ank'+s],toe(s)],arm=s=>[J['sh'+s],J['elb'+s],J['wr'+s],J['hand'+s]];
+    const parts=[[J.kneeB,()=>line(leg('B'),SOFT,3)],[J.kneeF,()=>line(leg('F'),INK,3)],[J.elbB,()=>line(arm('B'),HOT,2.6)],[J.elbF,()=>{line(arm('F'),INK,2.6);dotAt(J.handF,'#8a5a34',3.6)}],[M.mix(J.pc,J.sc,.5),()=>{line([J.pc,J.sc],INK,3.4);line([J.hipF,J.hipB],INK,3);line([J.shF,J.shB],INK,3)}],[J.head,()=>{line([J.sc,J.head],INK,2.4);dotAt(J.head,INK,4.6);line([J.head,M.add(J.head,J.look,7)],INK,1.6)}]];
+    parts.sort((a,b)=>dot(a[0],F)-dot(b[0],F)).forEach(p=>p[1]());
+    const d=M.unit(M.sub(J.handB,J.wrB));if(S.t<=0)dotAt(M.add(J.handB,d,2.2),'#fff',1.9);else{const p=LIVE.players[id].release;dotAt([p[0],p[1]+S.t*1580,p[2]-S.t*60],'#fff',1.9)}
+    g.restore();g.fillStyle=SOFT;g.font='13px system-ui,sans-serif';g.textAlign='center';g.fillText(name,x0,Math.floor(i/cols)*h+h-8)})}
+  requestAnimationFrame(sticks)}
+let down=null;stage.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);stage.addEventListener('pointerup',e=>{if(down&&S.hide&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const r=stage.getBoundingClientRect(),c=grid();pick(KINDS[Math.min(5,Math.floor((e.clientX-r.left)/r.width*c)+c*Math.floor((e.clientY-r.top)/r.height*6/c))][0])}down=null});
+document.querySelector('[data-k=speed][data-v="1"]').onclick();pick('six');requestAnimationFrame(sticks);LIVE.pick=pick})();
+</script>
+</body></html>
