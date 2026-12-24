@@ -9398,3 +9398,6 @@ The estimate moves only the height of the pitch, at the engine's own rate. Curve
 - **The 64 numbers are accepted** as the design, if the reader agrees. `far` (8 of them) stays only if the seasons show it is needed.
 - **The second half reads the cells still 4 in off by name,** and says what play they distort (sliders and sweepers to the same side with two strikes are a pitcher's main put-away).
 - **Second reader: report 478b,** `docs/overhaul/r24/04b2-reader.md`. No season is played before it.
+
+## 478b. DRAFT Step 4b2's second reader: the targets, before any season (Dec 24, 2026; a cloud session on `claude/r24-04b2-reader`)
+*Verdict not written yet. Part 1 done: MLB's 80 cells, zone % behind by type and ground balls by type come out the same in my own code (`tools/lib/audit/r24-04b2/reader/mlb2.txt`).*
