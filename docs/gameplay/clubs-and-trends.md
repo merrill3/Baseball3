@@ -109,7 +109,20 @@
 - *Claude's additions* (suggested): 3 to 5 closer looks a year, no more, so it isn't a click-fest; a look's result comes from the seed, so reloading a save can't fish for a better one.
 - **Open now:** "half club, half head" (owner's choice) has to be fitted to the four jobs. Suggested: the head runs the front office; the manager, coaches and scouts are the club's half, and a new head slowly brings in their own people.
 
+## What the player sees: clearer the closer to MLB
+- **The closer a player gets to MLB, the clearer they get** (owner's choice, Dec 24, made in the architect's chat and passed on by the architect; the owner's words there: "Yup, that split works, pass it to the talk session"):
+  - **Draftee:** the scouts' words and a rough range, no exact number.
+  - **Minor leaguer:** their playing record plus the scouts' range, which narrows with time.
+  - **MLB player:** exact ratings, stats beside them.
+- It replaces "current ratings stay exact, only potential is foggy" above for draftees and minor leaguers, and Session 54's "ratings true". The words and ranges are each club's own read.
+- **Open:**
+  1. Minor leaguers play no games today, so they have no record to show (minor leagues are after the release). The architect's lean: only the range at first, records when minor leagues come.
+  2. When a player turns exact. The architect's lean: the first call-up, not joining the 40, or the 40 becomes a cheap way to reveal players.
+  3. Whether exact stays exact after being sent down. The architect's lean: yes.
+  4. Rivals' prospects in trades: each side judges by its own read, never the truth (suggested).
+  5. Session 54's scouting report ("each tool now and at his peak") becomes ranges or words when M6 and M7 build it.
+
 ## Open questions
 - How far above 102 wins is acceptable.
-- What "the same fog" means: in today's design ratings are exact and computer clubs see true ones (DESIGN.md section 5; `docs/gameplay/charter.md` section 3).
+- What "the same fog" means: answered for prospects (each club its own read, computer clubs included). For MLB players ratings are exact for everyone.
 - **Managers and coaches** (to talk through next): who hires them (the head of the front office?), how often they change, and how much they matter. Computer clubs' coaches must fit the owner's earlier choice that coaches for player development come after the release (DESIGN.md section 11, Session 53).

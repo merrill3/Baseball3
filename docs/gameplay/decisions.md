@@ -27,7 +27,7 @@
 - **The Lab's pass rule** (Dec 20, set before playing): **the story test**: "After three winters I can tell the story of one player's career, and it turned on a choice I made." Open for later sessions: a pitch's summary number (show one or not), the shared-league line, and the three proposals above.
 - **The order from here** (Dec 20): finishing milestone R is the current priority; then design and gameplay (the Player Development planning resumes there).
 
-- **Computer clubs and trends** (Dec 24; the talk is still open, the plan and the reasons are in `clubs-and-trends.md`): if the best computer club is too strong, fix the game's rules, not the brain; the smartest small-market club is a contender, not a giant; a club's brain is half club, half head; it is split by job (manager, coaches, front office, scouts); decisions the player skips run at the league's average; draft fog before the release; overseas signings after it.
+- **Computer clubs and trends** (Dec 24; the talk is still open, the plan and the reasons are in `clubs-and-trends.md`): if the best computer club is too strong, fix the game's rules, not the brain; the smartest small-market club is a contender, not a giant; a club's brain is half club, half head; it is split by job (manager, coaches, front office, scouts); decisions the player skips run at the league's average; draft fog before the release; overseas signings after it; the closer a player gets to MLB, the clearer they get (draftee: words and a rough range; minor leaguer: record and a narrowing range; MLB: exact ratings).
 
 ## Parked
 - **A scorebook style** (Dec 20): pencil on graph paper with box-score marks, as a later fourth Home style.
