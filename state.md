@@ -11349,3 +11349,6 @@ Read on round 3, the brief's best.
 - **4b8 is closed by the third-try rule.** What it was for is mended on seasons it never saw (swings by pitch type at 17 % of today's miss); one line of another kind has too little room. That line was as tight on 4b5's build.
 - **MLB's own number moves a lot** (my check, all pitches, a rulebook zone with the ball's edge, so its level isn't the gate's): cutters in the zone when behind were 56.3, 57.3, 58.0, 58.8, 60.5 and 57.2 % in 2021 to 2026. The line stays where it is: gates are never loosened.
 - 🚩 **For the owner:** a fourth try, with one thing added: how often pitchers aim cutters in the zone when behind, about 0.3 points less. Same lines, fresh seeds. Asked Dec 24. Until the answer, nothing on 4b8 starts, and the next steps wait too, because they are measured on swings.
+
+### 486b. The owner allows a fourth try (Dec 24, 2026)
+**Owner's choice:** "Ok." to a fourth try with the one cutter aim change. The brief is the last part of `docs/overhaul/r24/04b8-types.md`; report 487, branch `claude/r24-04b8-trial4`. *Claude's defaults:* the fit on 104 to 127 and a bar of 92 % in place of the second look; no fifth try.

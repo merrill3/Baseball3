@@ -75,3 +75,18 @@ The first trial's, unchanged: a lean and a take by type, a third number for two-
 **The rule is the second trial's, line for line** (`trial2/rule.json`). Nothing is loosened, no line added or dropped. Everything else stands as above, the rehearsal of the build's guards too.
 
 **If it misses:** step 4b8 closes with its limit named. A fourth trial needs the owner.
+
+# The fourth trial (Dec 24, 2026; report 487)
+
+**Why there is one:** the owner's OK (Dec 24: "Ok." to "a fourth try at swings by pitch type, with that one cutter aim change added"). The third trial's point missed none of 252 lines twice, but cutters' zone % behind in the count left too little room (60.61, limit 60.65). `state.md` 486, 486a.
+
+## What changes from the third trial
+1. **One thing more may move: `CPU.pitch.zoneType.FC`,** cutters' lean toward the zone (0.0394 today). Aim cutters' zone % behind at **about 60.1 to 60.2** over 24 seasons (MLB 59.65), not just inside the limit. It acts in every count, so print cutters' zone % ahead and even against MLB too, and their use, run value, whiffs and hit batters.
+2. **Start from the third trial's `point.json`.** Everything in it stays, except cutters' own `lean`, `take` and `reach`, and those only if the new aim pushes a cutter line out of the middle. No other type and no share moves: this try adds one repair, it doesn't refit the step.
+3. **Fit on all 24 spent seasons, 104 to 127** (the point and today are already played there). At most three rounds. First measure the slope on a few of those seasons, then set it once.
+4. **There is no second look.** It guarded against choosing a lucky point on 12 seasons; here the fit rests on 24, and almost nothing is chosen. Instead the bar before the read is higher: **no line missed and 92 % or more** at 24 seasons on 104 to 127. If three rounds don't get there: stop.
+5. **The read: 305 to 328, once,** both engines. Then the guards, with the rehearsal of the build's ladders. The build's judge keeps 281 to 304.
+
+**The rule is the second trial's, line for line.** Nothing is loosened, added or dropped.
+
+**If it misses:** the step closes and keeps today's swings; the architect goes on to 4b9. No fifth.
