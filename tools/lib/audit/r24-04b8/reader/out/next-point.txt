@@ -1,0 +1,12 @@
+point, the changed rule (walk spread: floor), from 24 seasons a side: every line passes 24 judge seasons 69.3 % (two-stage), 78.1 % (direct)
+  g whiff SL             32.592  today 33.059  [32.539, 34.457]  76.5 80.1
+  6 ground mean           1.601  today 1.599  [-1.699, 1.699]  94.5 98.0
+  6 ground mean six       2.603  today 2.624  [-2.744, 2.744]  96.3 99.1
+  6 behind FC            60.324  today 60.291  [58.650, 60.650]  98.7 99.8
+  g walk spread           2.393  today 2.600  [1.750, 2.760]  100.0 100.0
+  bad build: pitchers nearly alike in walks (spread 1.6)    every line 0.0 %
+  bad build: walk spread wider than today by 0.3            every line 0.0 %
+  bad build: ground balls 0.25 worse, eight types           every line 0.8 %
+  bad build: ground balls 0.3 worse, six types              every line 2.1 %
+  bad build: swinging strikeouts 0.4 more                   every line 0.0 %
+  bad build: swings by type half mended                     every line 0.0 %

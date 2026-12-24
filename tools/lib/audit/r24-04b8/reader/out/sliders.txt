@@ -1,0 +1,9 @@
+sliders: thrown / swung / whiff a swing; share of all swings, ours | MLB 24-25
+  heart                   18.8 /  75.1 /  16.1 ;  28.0 |  17.6 /  75.2 /  13.3 ;  27.1
+  in the zone             28.0 /  67.2 /  23.7 ;  37.3 |  28.4 /  64.8 /  23.8 ;  37.6
+  low, to 0.8             18.0 /  40.3 /  53.4 ;  14.4 |  17.7 /  45.5 /  63.6 ;  16.4
+  side or high, to 0.8    22.4 /  38.3 /  52.3 ;  17.0 |  23.3 /  34.3 /  48.9 ;  16.3
+  low, past 0.8            6.0 /  14.2 /  81.3 ;   1.7 |   6.9 /  12.8 /  96.9 ;   1.8
+  else, past 0.8           6.8 /  11.5 /  80.1 ;   1.5 |   6.1 /   7.1 /  92.2 ;   0.9
+ours whiffs a swing 32.53 by strikes 31.4 33.7 32.3
+MLB whiffs a swing 33.52 by strikes 38.8 33.6 30.0

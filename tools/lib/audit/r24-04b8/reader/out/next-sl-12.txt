@@ -1,0 +1,9 @@
+sl less the point, 12 seasons: g whiff SL +0.297, k swinging +0.070, k looking –, k together +0.072, g walk spread –, g BB% –, g runs –, g BABIP –, g whiff –, 6 ground mean –, 6 ground mean six –
+sl, the changed rule (walk spread: floor), from 24 seasons a side: every line passes 12 judge seasons 68.5 % (two-stage), 79.9 % (direct)
+  k swinging             17.710  today 17.447  [16.543, 17.769]  83.7 88.7
+  6 ground mean           1.601  today 1.599  [-1.699, 1.699]  91.0 94.3
+  6 ground mean six       2.603  today 2.624  [-2.744, 2.744]  93.1 95.5
+  6 behind FC            60.324  today 60.291  [58.650, 60.650]  97.0 98.5
+  k together             22.554  today 22.260  [21.898, 22.898]  98.5 99.7
+  5 mean                  0.178  today 0.163  [-Infinity, 0.350]  98.5 99.7
+  g walk spread           2.393  today 2.600  [1.750, 2.760]  100.0 100.0

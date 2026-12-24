@@ -1,0 +1,13 @@
+when, the changed rule (walk spread: floor), from 12 seasons a side: every line passes 24 judge seasons 61.5 % (two-stage), 90.3 % (direct)
+  g whiff FS             33.883  today 34.450  [33.670, 35.312]  87.2 94.2
+  4 in 1-2                0.919  today 0.604  [-1.000, 1.000]  90.5 98.0
+  6 behind FC            60.447  today 60.315  [58.650, 60.650]  91.4 99.1
+  g K%                   22.123  today 22.254  [21.785, 23.215]  95.3 99.8
+  w Discipline            0.157  today 0.000  [-1.480, Infinity]  96.0 99.9
+  g whiff ST             31.336  today 31.832  [30.576, 32.352]  96.1 99.3
+  4 in 2-2                0.883  today 0.554  [-1.000, 1.000]  97.3 100.0
+  g whiff CH             30.001  today 30.227  [29.687, 32.515]  98.6 100.0
+  g use RP FF            31.804  today 31.708  [29.132, 32.208]  98.8 100.0
+  6 ground mean           1.428  today 1.622  [-1.722, 1.722]  100.0 100.0
+  6 ground mean six       2.471  today 2.732  [-2.852, 2.852]  100.0 100.0
+  g walk spread           2.414  today 2.577  [1.750, 2.760]  100.0 100.0

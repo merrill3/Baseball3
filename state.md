@@ -10982,5 +10982,142 @@ Swings, ours less MLB's hitters at the same places and counts, in points:
 4. **Swinging strikeouts stay a gate as they are.** Point 3 pushes them up a little (17.71 to about 17.74, limit 17.80, MLB 17.16). If that leaves the whole rule under 85 %, whiffs by place (4b9) may have to come in with this step, as aim did with corners in 4b5. **Open: alone or joined.**
 - **483a corrected:** the missing strikeouts looking are only partly the sinkers'. Swings now match MLB's by type and looking strikeouts still stand at 4.8 (MLB 5.2). The reader looks for the rest.
 
-## 484b. DRAFT: the second reader on step 4b8's trial (Dec 24, 2026; a cloud session on `claude/r24-04b8-reader`)
-**Not final: seasons are still playing.** First signs, on few seasons: 484's swings by type hold under a method of my own; swinging strikeouts run high because of *when* the whiffs come (too many with two strikes, too few with none), hardly because of *where*; the ground-ball limits are mostly fine at 24 seasons.
+## 484b. The second reader on step 4b8's trial: 484 is true; try again with one more number, for two-strike whiffs; 4b9 stays its own step (Dec 24, 2026; a cloud session on `claude/r24-04b8-reader`)
+**Verdict: 484 stands, and a second try is worth it.** Swinging strikeouts run high because of **when** hitters miss, not where: too often with two strikes, too seldom with none. One number that is already in the engine mends it. Whiffs by place (4b9) would not.
+
+*Measured* unless marked *hypothesis* or *judgment*. `js/` is unchanged.
+
+🚩 **To rule first:**
+1. **Let `SWING.twoStrike` move in the next trial** (now 0.80; about 0.77), with every `reach` about 1 % lower to hold the whiffs. It is contact, which the brief keeps out, so it needs your word before any season.
+2. **The walk spread: a fixed band, 1.75 to 2.76.** The form you proposed (within today's distance of 2.05) lets a spread of 1.3 through.
+3. **Ground balls: leave the eight-type limit at 0.10; the six-type goes from 0.10 to 0.12.**
+4. **The umpire doesn't know which side of the plate the batter stands on** (part 4). It needs a home in the map.
+
+### 1. Is 484 true? Yes, but its cause is only half right
+- **Replays:** seeds 104 to 109, both engines, my own copies: 100,328 values, none differs. (Its read, 269 to 280, was closed to me.)
+- **MLB, my own way:** each of our pitches set beside MLB's 40 nearest of the same type, count and side. No model, no grid. Seeds 122 to 127, which the trial never played:
+
+| Average miss, points | Today | The point | 484 says of the point |
+|---|---|---|---|
+| Swings off the zone | 4.0 | **1.0** | 0.7 |
+| In it | 3.5 | **0.9** | 0.4 |
+| Off it, two strikes | 4.6 | **1.0** | 0.5 |
+
+  So about three quarters is mended, not six sevenths. Still well inside the limit of half. Sinkers off the zone with two strikes may now be 3.4 too low (484: 0.3 too high).
+- **The cause isn't "sitting on fastballs".** MLB's hitters swing at changeups and splitters down the middle as often as at four-seamers (64, 66, 64 % at 0-0, 1-0 and 2-0). They let slow, bending pitches go: curves 38, sweepers 45. How many fastballs a pitcher throws on the first pitch makes no steady difference.
+- **Speed and break explain nearly all of it.** A model that knows both, but not the type, is within about 2 points at every type but splitters (6.8).
+- **So a number a type covers the cause.** It is right on average and blind inside a type: down the middle MLB swings 15 points less at the slowest quarter of sliders than at the hardest. Good enough for this step. *Judgment:* read it again after step 7.
+
+### 2. The rule for a next trial
+**The walk spread against MLB is honest, but your form is too loose.**
+- MLB's spread, my own code: 2.25, 2.06, 2.06, 2.06, 1.84, 2.02 (2021 to 2026). Today's engine 2.60, the point 2.39 (24 seasons).
+- It is a loosening on the low side, and MLB is on that side. A band with a floor keeps it honest: 1.75 is MLB's lowest season less two standard errors, 2.76 is as much room above today as now.
+
+**The two ground-ball averages: your reason holds for one of them, and only just.** 60 seasons of today's engine, 24 against 24 others:
+
+| | Standard error, other seeds | Same seeds, as the judge plays | Today passes itself | Limit |
+|---|---|---|---|---|
+| Eight types | 0.050 | 0.045 | 97 % | **0.10, as it is** |
+| Six types | 0.090 | 0.060 | 87 % | **0.12** |
+
+- The limits are two standard errors on the same seeds.
+- **The point doesn't raise either.** Over 24 seasons: +0.003 and -0.020. The +0.06 on 269 to 280 was luck.
+
+**Other lines:**
+- **Inside their own noise:** changeups' run value has no room at all (today against itself: a coin toss) and splitters' 81 %. Both are meant to improve here, so they do no harm. Relievers' four-seamers 93 %. In all, today's engine passes its own rule only 35 % of the time at 24 seasons, 17 % at 12. The charter's check asks for 90.
+- **Punishing a move toward MLB:** none now but the walk spread. The spread of strikeouts between pitchers is drawn the same way (ours 5.4, MLB 4.5 to 5.1), and could do it later.
+- **Important, with no line:** whiffs by strikes; called strikes by side of the plate; hit batters by side (4b10); what Command is worth.
+
+**A bad build still fails the changed rule** (chance of passing 24 seasons, from the slider-mended point):
+
+| | Passes |
+|---|---|
+| Today's engine; swings by type only half mended | 0 % |
+| The trial's round 1, a played point | misses 4 lines on 104 to 109 |
+| Pitchers nearly alike in walks (1.6) | 0 % (**your form: about the same as a good build**) |
+| Walk spread 0.3 wider | 0 % |
+| Ground balls 0.25 worse (eight), 0.3 worse (six) | 1 %, 3 % |
+| Swinging strikeouts 0.4 higher | 0 % |
+
+### 3. Alone or joined with 4b9? Neither: 4b8 with one more number, then 4b9
+**The chance of passing 24 judge seasons,** from 24 seasons a side:
+
+| | Today's rule | The changed rule |
+|---|---|---|
+| The point | 35 % | 69 % |
+| **4b8 alone, sliders' `reach` 1.0085** | 43 % | **82 %** |
+| **The same, with `twoStrike` 0.77** | 78 % | **85 %** |
+
+I played both mends on 104 to 109 and 122 to 127. They are arithmetic, not fits. On only 12 seasons, as a trial's read would have, the changed rule passes 69 and 72 %. **So the next read should be 24 seasons too.**
+
+**When, not where.** The point's whiffs a swing against MLB's at the same places and types:
+
+| | No strikes | One | Two |
+|---|---|---|---|
+| Ours less MLB, points | **-1.9** | +1.1 | **+0.9** (0-2 +2.2, 3-2 -0.6) |
+
+| The point's swinging strikeouts, by arithmetic | % of batters |
+|---|---|
+| As played | 17.64 |
+| **Whiffs by strikes at MLB's, places left alone** | **17.09** (MLB 17.18) |
+| Whiffs by place at MLB's, total held: this is 4b9 | 17.67 |
+| Fouls at MLB's share | 17.31 |
+
+- **MLB's hitters shorten up more than ours.** They miss 4.5 points less than their own average with two strikes, and 4.2 more with none, at the same places.
+- **Fouls are a second part.** Before two strikes ours foul off 52 % of contact, MLB 50 to 51, so we reach two strikes a little too often.
+- **By place the gaps are big** (inside edge 30 %, MLB 18; low pitches 39, MLB 44), but they cancel in strikeouts. 4b9 is needed for its own sake.
+- **From whom:** the quarter of hitters who strike out most (24.6 %, MLB 21.8), the hardest quarter of pitchers to hit (23.0, MLB 22.0), and batters facing their own side (18.4, MLB 17.6). The other side is level (16.7, MLB 16.9).
+
+**Played, `twoStrike` 0.77 does it:** swinging strikeouts 17.64 to **17.21**, two-strike whiffs +0.9 to +0.1, slider whiffs kept.
+
+**The case against my answer:**
+- Passing is hardly likelier: 82 against 85 % is inside the doubt.
+- Strikeouts in all go to 22.1 % (today 22.25, MLB 22.4), a third step away from MLB. The swinging half is then right and the looking half still short.
+- Runs rise 0.05 (± 0.02), to 4.48.
+- It adds a second mechanism to a step that had one question.
+- *Judgment:* still worth it. Otherwise 4b9 inherits a two-strike fault its own lever can't reach. If you want the step pure, 4b8 alone is fair too, and `twoStrike` then belongs in 4b9 with whiffs by strikes as a gate.
+
+**Why not 4b9 with it:** it moves every `reach` again and doesn't help the line in danger. *Judgment.*
+
+### 4. Strikeouts looking: the umpire and the edges
+Ours 4.85 % of batters; MLB 5.37, 5.15, 5.21 (2024 to 2026). **Our umpire was set to 2025's, so the fair target is 5.15, not 5.24.** That leaves 0.3.
+
+| Against 2025 | % of batters |
+|---|---|
+| Too few two-strike pitches near the edge (324 a 1,000, MLB 341) | about +0.15 |
+| The umpire's calls at our places | 0 to +0.1 (two methods) |
+| Hitters' takes at our places | about -0.2: ours already take a shade more |
+| All three together | +0.3 (they feed each other) |
+
+Against 2024 the umpire alone is worth +0.5.
+
+**The umpire's total hides two wrong halves.** MLB calls more off the outside edge than the inside, and fewer up high. Ours treats every edge alike. Called strikes a 100 takes with two strikes, from the edge to 0.1 ft off it:
+
+| | Ours | MLB 2024 | MLB 2025 |
+|---|---|---|---|
+| **Outside** | **21** | 44 | 33 |
+| Inside | 22 | 33 | 27 |
+| **High** | **21** | 20 | 11 |
+| Low | 20 | 22 | 19 |
+
+It holds in every count, not only with two strikes. *Judgment:* its own small step beside 4b10. Don't fold it into this one, and don't lower anything to buy the strikeouts back.
+
+### 5. What everyone missed
+1. **Whiffs by strikes.** The rule reads whiffs by type and in all, never by count.
+2. **The umpire and the side of the plate.** 481 to 484 judged calls by distance and count only.
+3. **Our batters face their own side too often:** 50 % of the time, MLB 46 (42 in 2026). It feeds same-side strikeouts and the platoon edge, so 4c should know. *Hypothesis:* too few left-handed and switch hitters, or managers who don't platoon.
+4. **Sliders' whiffs are low because of where they are swung at.** At the same places ours miss them 1.4 points *more* than MLB's. Low sliders just off the zone get 54 % whiffs, MLB 64. So lower `reach` passes the line but covers a fault of place. Put it back in 4b9.
+5. **MLB's 2026 zone is another zone:** far more strikes just inside every edge and fewer off the sides. The ruling for 2025's umpire should be looked at again some day.
+
+### Claude's defaults
+The methods; both mends; the limits in part 2; leaving t1 to t3 out of the noise check; judging the mends partly on seeds the point was fitted on (104 to 109); the order of steps.
+
+### Not verified
+- Tests, ladders, the worth guard, old saves and season time, on any point.
+- 1.0085 and 0.77 aren't fitted. A fit should start there.
+- The chances use the trial's own 12 read seasons, moved by what the mends measured. From the mends' own 12 seasons alone they are 54 and 62 % (77 and 90 % without the doubt of so few seasons).
+- The two ways of reading the umpire differ by 0.1 to 0.3 of a point.
+
+**How to test:** `tools/lib/audit/r24-04b8/reader/`: the head of each script says how to run it. Results in its `out/`: `same`, `match`, `sit`, `ground`, `self-24`, `self-12-all`, `next-*`, `whiff`, `whiff-when`, `who`, `looking`, `edges`, `umpside`, `sliders`.
+**Seasons played:** 104 to 109 and 122 to 127, four arms (today, the point, the slider mend, the two-strike mend). No others.
+**Next:** the architect rules on the four flags.

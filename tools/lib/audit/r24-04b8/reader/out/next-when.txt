@@ -1,0 +1,15 @@
+when less the point, 12 seasons: g whiff SL +0.315, k swinging -0.363, k looking +0.063, k together -0.299, g walk spread +0.046, g BB% +0.026, g runs +0.037, g BABIP +0.0009, g whiff +0.000, 6 ground mean -0.137, 6 ground mean six -0.203
+when, the changed rule (walk spread: floor), from 24 seasons a side: every line passes 24 judge seasons 85.0 % (two-stage), 97.4 % (direct)
+  4 in 1-2                0.924  today 0.576  [-1.000, 1.000]  95.5 99.2
+  g whiff SI             13.949  today 13.688  [13.302, 14.048]  96.5 99.0
+  6 behind FC            60.374  today 60.291  [58.650, 60.650]  97.0 99.6
+  g whiff FS             33.867  today 34.222  [33.442, 35.540]  97.7 99.7
+  6 ground mean           1.464  today 1.599  [-1.699, 1.699]  100.0 100.0
+  6 ground mean six       2.400  today 2.624  [-2.744, 2.744]  100.0 100.0
+  g walk spread           2.439  today 2.600  [1.750, 2.760]  100.0 100.0
+  bad build: pitchers nearly alike in walks (spread 1.6)    every line 0.3 %
+  bad build: walk spread wider than today by 0.3            every line 0.0 %
+  bad build: ground balls 0.25 worse, eight types           every line 31.4 %
+  bad build: ground balls 0.3 worse, six types              every line 58.5 %
+  bad build: swinging strikeouts 0.4 more                   every line 83.2 %
+  bad build: swings by type half mended                     every line 0.0 %
