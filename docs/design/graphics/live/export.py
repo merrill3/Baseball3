@@ -59,9 +59,9 @@ if len(sys.argv)>2:                            # the older pitch, on the same mo
         bits=format(i,'03b'); st={k:v for k,v,c in zip(OFF,OFF.values(),bits) if c=='0'}; q=np.round(np.array([row('pitch',t,st) for t in T])).astype('<i2'); J=M.pitch(0,**st)
         js+='window.LIVE.players.d'+bits+'='+json.dumps(dict(of='plain',look={},bats='R',throws='R',pitch=base64.b64encode(q.tobytes()).decode(),release=[round(float(x),2) for x in J['handB']+unit(J['handB']-J['wrB'])*2.2]),separators=(',',':'))+';\n'
     open(os.path.join(HERE,'pitch-switches.js'),'w').write(js)
-    js='// Made by export.py: the six kinds of delivery (player/deliveries.py) at commit '+commit+', on the plain body. Do not edit by hand.\n'
-    for i in [k for k in M.pitch.__globals__['KINDS'] if k!='plain']:
-        st=dict(kind=i); q=np.round(np.array([row('pitch',t,st) for t in T])).astype('<i2'); J=M.pitch(0,**st)
+    js='// Made by export.py: the six kinds of delivery (player/deliveries.py) at commit '+commit+', nobody on and (_on) with a runner on, on the plain body. Do not edit by hand.\n'
+    for i,st in [(k+x,dict(kind=k,**({'clock':1.05} if x else {}))) for k in M.pitch.__globals__['KINDS'] for x in('','_on') if k+x!='plain']:      # _on: with a runner on, on the engine's clock (B3.tune.STEAL.delivery)
+        q=np.round(np.array([row('pitch',t,st) for t in T])).astype('<i2'); J=M.pitch(0,**st)
         js+='window.LIVE.players.'+i+'='+json.dumps(dict(of='plain',look={},bats='R',throws='R',pitch=base64.b64encode(q.tobytes()).decode(),release=[round(float(x),2) for x in J['handB']+unit(J['handB']-J['wrB'])*2.2]),separators=(',',':'))+';\n'
     open(os.path.join(HERE,'pitch-kinds.js'),'w').write(js)
     tmp=tempfile.mkdtemp(); old=git('-C',top,'rev-parse','--short=8',sys.argv[2]).decode().strip()
