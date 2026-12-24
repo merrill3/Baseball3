@@ -1,0 +1,24 @@
+test on MLB: unseen games less the match, points. off: FF  -0.2 SI  -0.4 FC  -2.3 SL  -0.5 ST  -1.7 CU  -1.2 CH  -1.5 FS  -1.8
+                                                  in: FF  +0.3 SI  -0.2 FC  +0.2 SL  -0.1 ST  -0.1 CU  +0.3 CH  -0.2 FS  +0.1
+today, seeds 122,123,124,125,126,127: ours less the matched MLB pitches, points (the 40th neighbour is 0.09 ft away in the middle case)
+  off                FF  +4.0 SI  +4.5 FC  -0.3 SL  -4.5 ST  -3.3 CU  -5.2 CH  -5.6 FS -10.6   average miss 4.40
+  in                 FF  -2.1 SI  +4.2 FC  -3.9 SL  -2.3 ST  +3.8 CU  +6.0 CH  -4.5 FS  -5.6   average miss 3.36
+  off, two strikes   FF  +3.6 SI  +9.7 FC  -0.4 SL  -3.8 ST  -4.5 CU  -7.0 CH  -6.0 FS -10.1   average miss 5.26
+  in, two strikes    FF  -0.8 SI  +6.4 FC  -1.1 SL  -3.0 ST  -2.3 CU  -2.8 CH  -3.0 FS  -3.9   average miss 2.46
+the same with the method's own error on MLB taken out (by type, in or off, before or with two strikes)
+  off                FF  +4.2 SI  +4.9 FC  +2.0 SL  -3.9 ST  -1.5 CU  -4.0 CH  -4.2 FS  -8.8   average miss 4.04
+  in                 FF  -2.4 SI  +4.4 FC  -4.0 SL  -2.2 ST  +3.9 CU  +5.8 CH  -4.3 FS  -5.7   average miss 3.47
+  off, two strikes   FF  +3.9 SI +10.0 FC  +5.5 SL  -2.7 ST  -1.7 CU  -6.4 CH  -4.0 FS  -7.1   average miss 4.62
+  in, two strikes    FF  -0.7 SI  +6.5 FC  -1.5 SL  -2.3 ST  -1.6 CU  -3.8 CH  -3.3 FS  -4.3   average miss 2.42
+test on MLB: unseen games less the match, points. off: FF  -0.2 SI  -0.4 FC  -2.3 SL  -0.5 ST  -1.7 CU  -1.2 CH  -1.5 FS  -1.8
+                                                  in: FF  +0.3 SI  -0.2 FC  +0.2 SL  -0.1 ST  -0.1 CU  +0.3 CH  -0.2 FS  +0.1
+point, seeds 122,123,124,125,126,127: ours less the matched MLB pitches, points (the 40th neighbour is 0.09 ft away in the middle case)
+  off                FF  +0.8 SI  -2.0 FC  -1.5 SL  -0.9 ST  -2.9 CU  -2.4 CH  -0.7 FS  -3.8   average miss 1.47
+  in                 FF  -1.5 SI  -0.3 FC  -0.2 SL  +0.2 ST  -1.0 CU  -0.0 CH  +0.9 FS  +0.4   average miss 0.77
+  off, two strikes   FF  -0.4 SI  -3.6 FC  -3.8 SL  +0.7 ST  -2.8 CU  -1.3 CH  -0.5 FS  -2.9   average miss 1.41
+  in, two strikes    FF  -1.6 SI  -0.7 FC  -0.8 SL  -0.6 ST  -0.9 CU  -1.2 CH  +1.2 FS  +1.4   average miss 1.15
+the same with the method's own error on MLB taken out (by type, in or off, before or with two strikes)
+  off                FF  +1.0 SI  -1.6 FC  +0.8 SL  -0.4 ST  -1.1 CU  -1.2 CH  +0.8 FS  -2.0   average miss 1.02
+  in                 FF  -1.8 SI  -0.1 FC  -0.4 SL  +0.3 ST  -0.9 CU  -0.3 CH  +1.1 FS  +0.3   average miss 0.91
+  off, two strikes   FF  -0.2 SI  -3.4 FC  +2.1 SL  +1.7 ST  +0.0 CU  -0.6 CH  +1.4 FS  +0.1   average miss 1.04
+  in, two strikes    FF  -1.5 SI  -0.7 FC  -1.1 SL  +0.1 ST  -0.2 CU  -2.2 CH  +0.8 FS  +0.9   average miss 1.04

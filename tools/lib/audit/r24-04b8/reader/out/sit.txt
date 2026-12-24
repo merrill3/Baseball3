@@ -1,0 +1,13 @@
+swings down the middle at 0-0, 1-0, 2-0: FF  63.9 SI  55.6 FC  64.3 SL  55.5 ST  44.5 CU  38.0 CH  64.4 FS  65.5
+  MLB less a model without the type, place and count only               FF   5.5 SI  -2.0 FC   6.3 SL  -1.7 ST -11.6 CU -18.1 CH   5.2 FS  11.1
+  MLB less a model without the type, + speed under his fastball         FF   2.0 SI  -4.3 FC   3.3 SL  -0.1 ST  -2.7 CU  -3.0 CH   6.3 FS  10.8
+  MLB less a model without the type, + drop and side break against it   FF   0.8 SI  -1.8 FC   2.1 SL  -0.4 ST   0.6 CU   0.0 CH   1.5 FS   6.8
+within a type at the same places, points a swing rate moves from the softest-breaking quarter to the sharpest:
+  FF drop +2.8 (0.7); speed gap -2.4 (0.7); the pitcher's first-pitch fastball share -0.1 (0.7)
+  SI drop -1.5 (0.9); speed gap +1.9 (0.9); the pitcher's first-pitch fastball share +0.6 (0.9)
+  FC drop -0.5 (1.4); speed gap -6.0 (1.4); the pitcher's first-pitch fastball share -2.0 (1.4)
+  SL drop -6.4 (1.1); speed gap -15.1 (1.1); the pitcher's first-pitch fastball share -5.5 (1.1)
+  ST drop +0.2 (1.6); speed gap -4.8 (1.6); the pitcher's first-pitch fastball share +6.1 (1.6)
+  CU drop -11.6 (1.5); speed gap -8.8 (1.5); the pitcher's first-pitch fastball share +3.7 (1.5)
+  CH drop -4.7 (1.7); speed gap -6.6 (1.7); the pitcher's first-pitch fastball share +6.2 (1.7)
+  FS drop -11.4 (3.4); speed gap -7.8 (3.4); the pitcher's first-pitch fastball share -0.3 (3.4)

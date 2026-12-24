@@ -1,0 +1,63 @@
+test on unseen games, MLB less the model, points: by strikes +0.15 +0.29 +0.03  off / in +0.06 +0.19
+MLB alone: whiffs with s strikes less its own average at the same places and types +4.24 +1.48 -4.53
+the chain on MLB itself: looking 5.34 swinging 17.40 walks 8.31
+
+== today, 6 seasons. Whiffs a swing, ours / MLB at the same places, types and counts
+  strikes 0                  share  29.2 %  23.07 / 24.76 (-1.69)   two strikes ( +nan)
+  strikes 1                  share  33.1 %  26.09 / 24.77 (+1.31)   two strikes ( +nan)
+  strikes 2                  share  37.7 %  24.75 / 23.74 (+1.01)   two strikes (+1.01)
+  place   heart (0.4 ft in)  share  31.0 %  11.79 / 13.14 (-1.35)   two strikes (-2.20)
+  place   in, 0.4 to 0       share  39.7 %  19.24 / 19.85 (-0.62)   two strikes (-1.35)
+  place   off, 0 to 0.3      share  17.4 %  35.99 / 32.58 (+3.41)   two strikes (+4.60)
+  place   off, 0.3 to 0.8    share  10.0 %  57.11 / 52.69 (+4.42)   two strikes (+8.49)
+  place   off, over 0.8      share   1.9 %  76.46 / 79.16 (-2.69)   two strikes (-0.02)
+  side    inside edge        share  12.8 %  29.64 / 18.06 (+11.58)   two strikes (+10.17)
+  side    outside edge       share  18.9 %  31.96 / 29.62 (+2.34)   two strikes (+5.00)
+  side    low                share  20.6 %  38.56 / 42.20 (-3.64)   two strikes (-0.52)
+  side    high               share  12.4 %  29.85 / 34.19 (-4.34)   two strikes (-3.75)
+  type    FF                 share  32.7 %  21.39 / 22.12 (-0.73)   two strikes (-1.79)
+  type    SI                 share  17.1 %  13.82 / 16.55 (-2.73)   two strikes (-4.56)
+  type    FC                 share   8.1 %  23.08 / 22.99 (+0.09)   two strikes (-1.50)
+  type    SL                 share  14.0 %  32.92 / 30.36 (+2.56)   two strikes (+5.28)
+  type    ST                 share   7.7 %  31.93 / 29.17 (+2.76)   two strikes (+5.67)
+  type    CU                 share   7.9 %  31.82 / 27.12 (+4.70)   two strikes (+5.34)
+  type    CH                 share   9.7 %  30.18 / 29.72 (+0.46)   two strikes (+3.59)
+  type    FS                 share   2.8 %  34.78 / 33.57 (+1.22)   two strikes (+2.75)
+  two strikes by count 0-2 +2.27 1-2 +1.71 2-2 +0.73 3-2 -0.80
+  chain: as played     looking 4.85 swinging 17.45 walks 8.34
+  chain: whiffs by strikes at MLB's, places as ours        looking 4.87 swinging 16.82 walks 8.39
+  chain: whiffs by place and type at MLB's, count-blind      looking 4.84 swinging 17.16 walks 8.34
+  chain: the same, the total whiff rate held at ours        looking 4.85 swinging 17.45 walks 8.34
+  chain: whiffs by place, type and count at MLB's           looking 4.87 swinging 16.85 walks 8.35
+  fouls a contact by count, ours / MLB: 0-0 51.8/50.5 0-1 52.7/50.9 0-2 51.9/52.1 1-0 51.7/50.2 1-1 52.1/50.7 1-2 51.5/51.7 2-0 51.6/50.2 2-1 52.1/50.2 2-2 50.6/51.0 3-0 52.4/48.0 3-1 51.7/49.3 3-2 49.8/50.0 
+  chain: fouls at MLB's share    looking 4.75 swinging 17.11 walks 8.23
+
+== point, 6 seasons. Whiffs a swing, ours / MLB at the same places, types and counts
+  strikes 0                  share  29.1 %  23.30 / 25.20 (-1.90)   two strikes ( +nan)
+  strikes 1                  share  33.2 %  26.23 / 25.11 (+1.12)   two strikes ( +nan)
+  strikes 2                  share  37.7 %  25.04 / 24.12 (+0.92)   two strikes (+0.92)
+  place   heart (0.4 ft in)  share  31.3 %  11.74 / 13.23 (-1.50)   two strikes (-2.37)
+  place   in, 0.4 to 0       share  39.5 %  19.30 / 20.03 (-0.73)   two strikes (-1.48)
+  place   off, 0 to 0.3      share  17.2 %  36.30 / 33.14 (+3.16)   two strikes (+4.66)
+  place   off, 0.3 to 0.8    share  10.1 %  58.24 / 53.95 (+4.29)   two strikes (+8.52)
+  place   off, over 0.8      share   1.9 %  77.40 / 80.35 (-2.95)   two strikes (-0.54)
+  side    inside edge        share  12.4 %  30.04 / 18.32 (+11.71)   two strikes (+10.39)
+  side    outside edge       share  18.9 %  32.27 / 29.90 (+2.37)   two strikes (+5.29)
+  side    low                share  21.4 %  39.01 / 43.54 (-4.52)   two strikes (-1.24)
+  side    high               share  11.7 %  30.18 / 33.75 (-3.58)   two strikes (-3.26)
+  type    FF                 share  32.3 %  21.29 / 21.51 (-0.22)   two strikes (-1.52)
+  type    SI                 share  15.3 %  13.89 / 15.53 (-1.64)   two strikes (-3.42)
+  type    FC                 share   8.2 %  22.67 / 22.54 (+0.13)   two strikes (-1.13)
+  type    SL                 share  14.8 %  32.56 / 31.16 (+1.40)   two strikes (+4.31)
+  type    ST                 share   7.5 %  31.60 / 29.66 (+1.93)   two strikes (+4.75)
+  type    CU                 share   7.6 %  31.96 / 29.13 (+2.83)   two strikes (+3.71)
+  type    CH                 share  11.0 %  30.21 / 30.89 (-0.68)   two strikes (+2.62)
+  type    FS                 share   3.2 %  34.60 / 35.14 (-0.53)   two strikes (+0.87)
+  two strikes by count 0-2 +2.19 1-2 +1.50 2-2 +0.57 3-2 -0.64
+  chain: as played     looking 4.88 swinging 17.64 walks 8.41
+  chain: whiffs by strikes at MLB's, places as ours        looking 4.91 swinging 17.09 walks 8.46
+  chain: whiffs by place and type at MLB's, count-blind      looking 4.88 swinging 17.50 walks 8.40
+  chain: the same, the total whiff rate held at ours        looking 4.88 swinging 17.67 walks 8.40
+  chain: whiffs by place, type and count at MLB's           looking 4.91 swinging 17.12 walks 8.42
+  fouls a contact by count, ours / MLB: 0-0 51.9/50.5 0-1 52.6/50.9 0-2 51.7/52.1 1-0 51.9/50.2 1-1 52.2/50.7 1-2 51.1/51.7 2-0 52.2/50.2 2-1 51.8/50.2 2-2 50.5/51.0 3-0 53.1/48.0 3-1 52.1/49.3 3-2 49.8/50.0 
+  chain: fouls at MLB's share    looking 4.79 swinging 17.31 walks 8.30

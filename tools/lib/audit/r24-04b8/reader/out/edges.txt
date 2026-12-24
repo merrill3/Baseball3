@@ -1,0 +1,21 @@
+two-strike pitches from 0.2 ft inside the edge to 0.3 off it, a 1,000: ours | MLB 2024-25
+  edge      323.6 thrown 18.7 looking | 340.6 thrown 23.0 looking
+  low        72.0 thrown  4.2 looking |  74.9 thrown  5.0 looking
+  high       49.5 thrown  3.5 looking |  56.0 thrown  1.9 looking
+  inside     51.2 thrown  3.3 looking |  51.4 thrown  4.5 looking
+  outside    89.4 thrown  6.1 looking |  91.4 thrown  9.5 looking
+  corners    61.4 thrown  1.6 looking |  66.8 thrown  2.2 looking
+  by type, thrown there a 100 of the type, ours / MLB: FF 34.9/36.4 SI 35.5/37.2 FC 33.8/35.3 SL 30.5/31.8 ST 29.5/30.5 CU 27.7/29.9 CH 31.4/34.3 FS 30.1/32.6
+  by balls: 0-2 30.8/31.3 1-2 31.8/33.7 2-2 33.6/35.5 3-2 33.4/36.1
+  called a 100 takes there: 19.2 / 22.9
+
+the same edge pitches: % taken, % of takes called, ours | MLB; then what is owed to each, looking a 1,000 two-strike pitches
+  low        23.6  24.4 |  25.7  25.7   thrown +0.2, takes +0.4, calls +0.2
+  high       28.5  25.1 |  20.5  16.2   thrown +0.5, takes -0.9, calls -1.2
+  inside     23.2  27.8 |  26.1  33.4   thrown +0.0, takes +0.5, calls +0.7
+  outside    28.8  23.6 |  28.1  37.0   thrown +0.1, takes -0.2, calls +3.5
+  corners    46.5   5.7 |  45.5   7.3   thrown +0.1, takes -0.0, calls +0.5
+  MLB 2024: called a 100 edge takes low 26.4 high 18.4 inside 35.8 outside 40.4 corners 8.0
+  MLB 2025: called a 100 edge takes low 25.1 high 14.3 inside 31.0 outside 33.5 corners 6.6
+  ours: outside edge by batter and pitcher side, % taken / called: LHB v RHP 27.5/23.1 LHB v LHP 30.1/23.6 RHB v RHP 29.8/23.9 RHB v LHP 27.5/23.2
+  MLB: outside edge by batter and pitcher side, % taken / called: LHB v RHP 26.5/33.0 LHB v LHP 38.5/26.5 RHB v RHP 29.8/41.3 RHB v LHP 21.6/41.0

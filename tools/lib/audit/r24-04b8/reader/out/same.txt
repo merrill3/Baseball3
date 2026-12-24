@@ -1,0 +1,2 @@
+today against today, seeds 104,105,106,107,108,109: 50162 values, 0 differ
+point against r4, seeds 104,105,106,107,108,109: 50166 values, 0 differ

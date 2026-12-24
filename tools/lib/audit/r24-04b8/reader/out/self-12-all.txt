@@ -1,0 +1,31 @@
+24 seasons of today's engine, 500 draws of 12 against 12 others; 190 lines read. Every line passes 17.0 %
+v CH                 passes  50.4  its level   0.364  one standard error of the difference 0.035  95 % within 0.064  room now 0
+6 ground mean six    passes  77.8  its level   2.624  one standard error of the difference 0.125  95 % within 0.242  room now 0.1
+v FS                 passes  82.6  its level   0.243  one standard error of the difference 0.056  95 % within 0.107  room now 0.05
+g use RP FF          passes  86.6  its level  31.743  one standard error of the difference 0.433  95 % within 0.859  room now 0.5
+6 ground mean        passes  87.2  its level   1.599  one standard error of the difference 0.088  95 % within 0.182  room now 0.1
+g whiff ST           passes  93.6  its level  31.810  one standard error of the difference 0.333  95 % within 0.630  room now 0.52
+k swinging           passes  95.0  its level  17.447  one standard error of the difference 0.190  95 % within 0.383  room now 0.322
+t2 SL                passes  95.4  its level   1.364  one standard error of the difference 0.202  95 % within 0.406  room now 0.37
+g whiff SL           passes  95.4  its level  33.059  one standard error of the difference 0.301  95 % within 0.613  room now 0.52
+s chase              passes  96.2  its level   5.723  one standard error of the difference 0.135  95 % within 0.266  room now 0.25
+s K                  passes  96.2  its level   6.184  one standard error of the difference 0.132  95 % within 0.258  room now 0.236
+w Discipline         passes  96.4  its level   5.949  one standard error of the difference 0.809  95 % within 1.521  room now 0
+v FC                 passes  97.4  its level  -0.214  one standard error of the difference 0.037  95 % within 0.073  room now 0.073
+g whiff FF           passes  97.6  its level  21.554  one standard error of the difference 0.229  95 % within 0.440  room now 0.45
+t1 FF                passes  98.0  its level   4.357  one standard error of the difference 0.126  95 % within 0.265  room now 0.28
+t2 FF                passes  98.0  its level   1.121  one standard error of the difference 0.164  95 % within 0.315  room now 0.32
+t2 FC                passes  98.4  its level   2.491  one standard error of the difference 0.211  95 % within 0.414  room now 0.44
+g whiff CH           passes  98.4  its level  30.285  one standard error of the difference 0.258  95 % within 0.500  room now 0.54
+t2 SI                passes  99.0  its level   5.036  one standard error of the difference 0.201  95 % within 0.403  room now 0.45
+g use SP FF          passes  99.4  its level  31.703  one standard error of the difference 0.478  95 % within 0.971  room now 0.5
+t1 SL                passes  99.8  its level   4.219  one standard error of the difference 0.169  95 % within 0.338  room now 0.39
+t3 SL                passes 100.0  its level   3.620  one standard error of the difference 0.174  95 % within 0.344  room now 0.57
+6 behind SL          passes 100.0  its level  54.572  one standard error of the difference 0.138  95 % within 0.266  room now 0
+6 ground SL          passes 100.0  its level  42.809  one standard error of the difference 0.167  95 % within 0.319  room now 1
+g SP whiff SL        passes 100.0  its level  31.925  one standard error of the difference 0.384  95 % within 0.742  room now 1.496
+g RP whiff SL        passes 100.0  its level  34.260  one standard error of the difference 0.332  95 % within 0.675  room now 1.433
+g use SP SL          passes 100.0  its level  12.256  one standard error of the difference 0.365  95 % within 0.697  room now 0.5
+g use RP SL          passes 100.0  its level  16.573  one standard error of the difference 0.368  95 % within 0.731  room now 0.5
+g walk spread        passes 100.0  its level   2.600  one standard error of the difference 0.055  95 % within 0.106  room now 0.2099
+v SL                 passes 100.0  its level  -0.170  one standard error of the difference 0.035  95 % within 0.065  room now 0.057

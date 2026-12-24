@@ -1,0 +1,17 @@
+60 seasons of today's engine, 1000 draws of 24 against 24 others; 160 lines read. Every line passes 34.9 %
+v CH                 passes  51.7  its level   0.388  one standard error of the difference 0.028  95 % within 0.052  room now 0
+v FS                 passes  80.8  its level   0.275  one standard error of the difference 0.059  95 % within 0.116  room now 0.05
+6 ground mean six    passes  86.6  its level   2.560  one standard error of the difference 0.090  95 % within 0.179  room now 0.1
+g use RP FF          passes  92.5  its level  31.542  one standard error of the difference 0.344  95 % within 0.658  room now 0.5
+6 ground mean        passes  97.0  its level   1.557  one standard error of the difference 0.050  95 % within 0.101  room now 0.1
+g whiff ST           passes  98.7  its level  31.745  one standard error of the difference 0.246  95 % within 0.501  room now 0.52
+g whiff FS           passes  99.3  its level  33.974  one standard error of the difference 0.328  95 % within 0.635  room now 0.78
+g whiff SL           passes  99.5  its level  32.906  one standard error of the difference 0.217  95 % within 0.418  room now 0.52
+6 behind SL          passes 100.0  its level  54.520  one standard error of the difference 0.097  95 % within 0.190  room now 0
+6 ground SL          passes 100.0  its level  42.885  one standard error of the difference 0.137  95 % within 0.271  room now 1
+g SP whiff SL        passes 100.0  its level  31.664  one standard error of the difference 0.278  95 % within 0.564  room now 1.496
+g RP whiff SL        passes 100.0  its level  34.232  one standard error of the difference 0.239  95 % within 0.459  room now 1.433
+g use SP SL          passes 100.0  its level  12.258  one standard error of the difference 0.282  95 % within 0.544  room now 0.5
+g use RP SL          passes 100.0  its level  16.537  one standard error of the difference 0.248  95 % within 0.476  room now 0.5
+g walk spread        passes 100.0  its level   2.548  one standard error of the difference 0.039  95 % within 0.076  room now 0.2099
+v SL                 passes 100.0  its level  -0.155  one standard error of the difference 0.026  95 % within 0.051  room now 0.057

@@ -1,0 +1,31 @@
+point: strikeouts looking 4.88 % of batters; two-strike pitches a batter 1.1655
+
+MLB (2024, 2025): 5.26; two-strike pitches a batter 1.1718. One part of ours swapped for MLB's, looking a batter, %
+  as played                                  4.88 (+0.00)
+  the calls, at our places                   5.07 (+0.20)
+  the takes, at our places                   4.50 (-0.38)
+  both                                       4.84 (-0.04)
+  the places (takes and calls ours)          5.02 (+0.14)
+  how many two-strike pitches                4.89 (+0.02)
+  all three rates and places                 5.28 (+0.40)
+  everything (the method on MLB itself)      5.29 (+0.42)
+  MLB: called strikes on takes less the model's 0.00 points
+  ours                       a 1,000 two-strike pitches by feet from the edge: 0.2 or more in: 299 thrown, 8.1 % taken, 22.9 looking | to the edge: 134 thrown, 20.0 % taken, 13.7 looking | to 0.3 off: 189 thrown, 37.2 % taken, 5.0 looking | past it: 378 thrown, 72.6 % taken, 0.2 looking
+  MLB                        a 1,000 two-strike pitches by feet from the edge: 0.2 or more in: 289 thrown, 8.0 % taken, 21.7 looking | to the edge: 142 thrown, 19.7 % taken, 16.1 looking | to 0.3 off: 198 thrown, 36.5 % taken, 6.9 looking | past it: 371 thrown, 75.0 % taken, 0.1 looking
+  MLB's rates at our places  a 1,000 two-strike pitches by feet from the edge: 0.2 or more in: 299 thrown, 7.4 % taken, 20.8 looking | to the edge: 134 thrown, 18.6 % taken, 14.3 looking | to 0.3 off: 189 thrown, 35.6 % taken, 6.4 looking | past it: 378 thrown, 74.6 % taken, 0.1 looking
+  by type, looking a 1,000 two-strike pitches, ours / MLB: FF 15.5/16.4 SI 9.2/10.6 FC 2.3/2.3 SL 4.8/5.2 ST 3.3/3.3 CU 3.5/3.7 CH 2.6/2.6 FS 0.8/0.9
+
+MLB (2025,): 5.15; two-strike pitches a batter 1.1666. One part of ours swapped for MLB's, looking a batter, %
+  as played                                  4.88 (+0.00)
+  the calls, at our places                   4.87 (-0.01)
+  the takes, at our places                   4.64 (-0.24)
+  both                                       4.78 (-0.10)
+  the places (takes and calls ours)          5.03 (+0.15)
+  how many two-strike pitches                4.87 (-0.00)
+  all three rates and places                 5.19 (+0.31)
+  everything (the method on MLB itself)      5.19 (+0.31)
+  MLB: called strikes on takes less the model's 0.00 points
+  ours                       a 1,000 two-strike pitches by feet from the edge: 0.2 or more in: 299 thrown, 8.1 % taken, 22.9 looking | to the edge: 134 thrown, 20.0 % taken, 13.7 looking | to 0.3 off: 189 thrown, 37.2 % taken, 5.0 looking | past it: 378 thrown, 72.6 % taken, 0.2 looking
+  MLB                        a 1,000 two-strike pitches by feet from the edge: 0.2 or more in: 292 thrown, 8.2 % taken, 22.5 looking | to the edge: 143 thrown, 19.9 % taken, 15.7 looking | to 0.3 off: 199 thrown, 37.1 % taken, 5.9 looking | past it: 367 thrown, 75.3 % taken, 0.1 looking
+  MLB's rates at our places  a 1,000 two-strike pitches by feet from the edge: 0.2 or more in: 299 thrown, 7.7 % taken, 21.5 looking | to the edge: 134 thrown, 19.0 % taken, 14.1 looking | to 0.3 off: 189 thrown, 36.3 % taken, 5.4 looking | past it: 378 thrown, 75.1 % taken, 0.1 looking
+  by type, looking a 1,000 two-strike pitches, ours / MLB: FF 15.5/16.3 SI 9.2/10.4 FC 2.3/2.1 SL 4.8/4.8 ST 3.3/3.3 CU 3.5/3.9 CH 2.6/2.5 FS 0.8/0.9

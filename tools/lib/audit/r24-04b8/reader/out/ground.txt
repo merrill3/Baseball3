@@ -1,0 +1,10 @@
+104-109 r4 6 seasons: build less head FF -0.15 SI -0.08 FC +0.31 SL +0.15 ST -0.25 CU +0.50 CH -0.28 FS +0.27
+269-280 12 seasons: build less head FF +0.07 SI +0.19 FC -0.17 SL +0.13 ST +0.04 CU +0.19 CH -0.11 FS -0.47
+122-127 6 seasons: build less head FF -0.03 SI +0.10 FC -0.04 SL +0.16 ST +0.10 CU +0.38 CH -0.67 FS -0.21
+MLB         FF 34.21 SI 57.03 FC 40.24 SL 43.49 ST 35.60 CU 47.47 CH 51.18 FS 54.85
+ours less MLB, today FF +0.35 SI +0.74 FC -0.43 SL -0.68 ST +4.01 CU -7.76 CH -1.89 FS -0.58
+ours less MLB, point FF +0.35 SI +0.84 FC -0.45 SL -0.54 ST +3.99 CU -7.44 CH -2.18 FS -0.80
+point less today     FF -0.01(0.07) SI +0.10(0.11) FC -0.02(0.16) SL +0.14(0.10) ST -0.02(0.14) CU +0.31(0.17) CH -0.29(0.14) FS -0.22(0.24)
+eight: today 1.569, point 1.573, rise +0.003; its standard error over 24 seasons paired 0.045 (redrawn 0.044), unpaired 0.052
+six: today 2.568, point 2.549, rise -0.020; its standard error over 24 seasons paired 0.060 (redrawn 0.058), unpaired 0.084
+correlation of today and the point, season by season: FF +0.68 SI +0.55 FC +0.44 SL +0.32 ST +0.34 CU -0.09 CH +0.26 FS +0.38
