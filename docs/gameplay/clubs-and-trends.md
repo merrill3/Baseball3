@@ -86,6 +86,9 @@
   - Handing over the jobs one is bad at is a small exploit, capped at average; accept it.
   - Order: C1 becomes manager plus coaches, C2 the front office.
   - Measure first: what each job is worth in wins, one sharp job at a time in a league of equals. If the manager is worth about a win, build few settings.
+- **The owner's answer on scouts** (Dec 24): **some fog in the draft** (owner's choice; its size and look are open), and the argument that scouts cover the draft **and overseas**, so they are a job of their own (not decided; sent back to the architect).
+  - What this touches: "no fog yet, only potential carries the scouts' range" (Claude's default, Session 54) changes for the draft. The charter allows it: anything a club has to judge carries fog (section 3).
+  - Overseas has no place in the plan yet: Session 54's draft takes players from every country through one draft (Claude's default), and Korea and Japan are parked (owner's choice, DESIGN.md section 11).
 - **If the owner says yes,** no hiring in the player's club: the four chairs go, and "half club, half head" needs redoing around the three jobs (suggested: the head runs the front office and slowly shapes the other two).
 
 ## Open questions
