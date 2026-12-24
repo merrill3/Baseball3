@@ -11106,7 +11106,7 @@ It holds in every count, not only with two strikes. *Judgment:* its own small st
 1. **Whiffs by strikes.** The rule reads whiffs by type and in all, never by count.
 2. **The umpire and the side of the plate.** 481 to 484 judged calls by distance and count only.
 3. **Our batters face their own side too often:** 50 % of the time, MLB 46 (42 in 2026). It feeds same-side strikeouts and the platoon edge, so 4c should know. *Hypothesis:* too few left-handed and switch hitters, or managers who don't platoon.
-4. **Sliders' whiffs are low because of where they are swung at.** At the same places ours miss them 1.4 points *more* than MLB's. Low sliders just off the zone get 54 % whiffs, MLB 64. So lower `reach` passes the line but covers a fault of place. Put it back in 4b9.
+4. **Sliders' whiffs are low because of where they are swung at.** At the same places ours miss them 1.4 points *more* than MLB's. Low sliders just off the zone get 53 % whiffs, MLB 64, and fewer swings (40 %, MLB 46). So lower `reach` passes the line but covers a fault of place. Put it back in 4b9.
 5. **MLB's 2026 zone is another zone:** far more strikes just inside every edge and fewer off the sides. The ruling for 2025's umpire should be looked at again some day.
 
 ### Claude's defaults
