@@ -2,7 +2,7 @@
 # Limits: a pair; {head: d} today's own average and d either way; {mlb: v, no_farther: d} no farther from v than today's average plus d (or_within: at least that).
 # "years" prints how far walks, strikeouts and first-pitch strikes sit from MLB 2025 and from 2025-26.
 import sys, json; from lib5 import *; from concurrent.futures import ProcessPoolExecutor
-md, pd, arms = sys.argv[1], sys.argv[2], sys.argv[3:]; SE = range(104, 110); RU = json.load(open('../../r24-04b4/rule.json'))['lines']
+md, pd, arms = sys.argv[1], sys.argv[2], [a for a in sys.argv[3:] if a[0] != '-']; SE = range(104, 110); RU = json.load(open('../../r24-04b4/rule.json'))['lines']
 def get(j, p):
     for k in p.split('/'): j = j[int(k)] if isinstance(j, list) else j[k]
     return float(j)
