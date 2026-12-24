@@ -55,3 +55,6 @@ So 92 % is within reach if nothing else is pushed, and turning further than 60.1
 - **Everything passes, save ladder lines the build must redraw: 65 %.**
 
 ## Rounds (written as they are played)
+**The slope** (seeds 104 to 107, lean 0.0094): cutters behind 58.95 against the third point's 60.79 on the same seeds, -1.84 (standard error 0.28). So 0.01 of lean is 0.61 points, standard error 0.09. The run value of cutters rose 0.11 for that big turn, so about 0.02 for the one needed.
+
+**Round 1** (`f1`): the lean 0.0394 to **0.0337** (-0.35 / 61). Nothing else. Expected: cutters behind 60.15, no line missed, about 96 %.
