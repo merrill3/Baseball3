@@ -1,0 +1,55 @@
+arm2:104
+balls in play, tracked and competitive           FF      SI      FC      SL      ST      CU      CH      FS
+exit speed, every ball in play, 104            85.6    85.4    87.1    87.3    86.3    88.0    87.1    86.9
+exit speed                                     86.4    86.2    87.9    88.1    87.2    88.9    87.9    87.9
+bat speed                                      71.8    71.8    71.8    71.7    71.7    71.6    71.7    71.6
+pitch speed                                    93.3    92.9    88.4    85.8    81.4    78.9    85.3    84.3
+the most the swing could give                 109.7   109.7   108.6   107.9   107.0   106.2   107.8   107.4
+exit speed over it (efficiency)               0.788   0.786   0.810   0.817   0.816   0.838   0.816   0.819
+squared up (80 %+), %                          53.5    54.1    59.3    62.9    64.0    69.0    62.4    63.2
+efficiency 0.95 or more, %                      6.8     7.8    11.9    13.8    16.0    20.0    13.9    15.4
+efficiency under 0.6, %                         8.6     9.6     7.0     7.2     8.9     6.7     7.7     7.2
+launch angle                                   22.5     6.8    16.6    16.6    21.2    16.3    12.8     9.9
+launch angle spread                            24.9    25.4    26.1    26.0    32.1    36.0    28.7    26.8
+95+ mph, %                                     30.0    31.5    35.1    36.6    35.7    39.0    35.8    36.1
+110+ mph, %                                    2.19    2.56    2.99    3.30    2.79    3.28    3.14    3.49
+depth in front, in                             26.9    27.1    30.7    32.2    33.7    33.6    32.2    32.8
+depth spread, in                                7.1     7.0     6.4     6.2     6.2     5.6     6.2     5.9
+attack angle                                    nan     nan     nan     nan     nan     nan     nan     nan
+ball's approach angle                          -4.5    -5.8    -6.4    -7.8    -8.1   -10.4    -7.2    -7.7
+attack less approach                            nan     nan     nan     nan     nan     nan     nan     nan
+swing tilt                                      nan     nan     nan     nan     nan     nan     nan     nan
+all contact, fouls in: efficiency             0.669   0.696   0.738   0.766   0.782   0.812   0.764   0.773
+   squared up, %                               30.4    36.7    42.6    49.4    53.3    60.0    49.1    49.5
+squared up a swing, %                          23.4    31.0    32.1    32.8    36.2    40.9    33.8    31.8
+squared up and fair a swing, %                 17.0    22.6    21.8    21.3    22.5    25.0    22.8    19.3
+fair of squared up, %                          72.4    72.9    67.9    65.0    62.3    61.1    67.3    60.6
+fair of poorly met (under 0.7), %              18.6    25.8    24.3    27.5    34.4    36.2    29.2    28.1
+fair of contact, %                             41.2    49.5    48.8    51.0    51.8    53.1    53.0    47.5
+middle of the zone: exit speed                 90.3    90.9    92.2    93.2    94.0    95.1    93.5    93.5
+   efficiency                                 0.824   0.830   0.849   0.865   0.880   0.896   0.869   0.869
+efficiency, 2 strikes                         0.778   0.786   0.802   0.808   0.805   0.834   0.808   0.812
+efficiency, 0 or 1 strike                     0.793   0.786   0.813   0.823   0.825   0.841   0.821   0.824
+efficiency, hitter ahead                      0.792   0.794   0.816   0.824   0.834   0.849   0.826   0.822
+efficiency, height -1.30 to -0.70 ft          0.802   0.800   0.821   0.832   0.845   0.852   0.838   0.843
+efficiency, height -0.70 to -0.25 ft          0.807   0.806   0.831   0.843   0.851   0.864   0.844   0.842
+efficiency, height -0.25 to +0.25 ft          0.805   0.805   0.828   0.842   0.853   0.869   0.845   0.844
+efficiency, height +0.25 to +0.70 ft          0.794   0.799   0.820   0.832   0.837   0.862   0.821   0.827
+efficiency, height +0.70 to +1.30 ft          0.784   0.788   0.824   0.824   0.829   0.848   0.813   0.832
+
+INSIDE ONE TYPE: mph of exit speed (and points of efficiency x 100, bat speed mph) for a mph more of pitch (standard error)
+balls in play hitter-season held        ev  -0.180 (0.035) -0.128 (0.051) +0.077 (0.067) -0.003 (0.049) +0.132 (0.062) +0.107 (0.042) +0.094 (0.044) -0.068 (0.117)  all, type held: -0.009 (0.018)  type free: -0.127 (0.008)
+balls in play hitter-season held        ef  -0.326 (0.031) -0.284 (0.046) -0.092 (0.062) -0.168 (0.045) -0.047 (0.058) -0.091 (0.038) -0.083 (0.041) -0.206 (0.107)  all, type held: -0.177 (0.016)  type free: -0.296 (0.007)
+balls in play hitter-season held        bs  -0.002 (0.008) +0.005 (0.011) -0.011 (0.016) -0.013 (0.011) -0.008 (0.013) +0.009 (0.009) -0.007 (0.010) -0.028 (0.027)  all, type held: -0.004 (0.004)  type free: +0.008 (0.002)
+balls in play and place, count, side    ev  -0.124 (0.031) -0.116 (0.042) +0.068 (0.059) +0.076 (0.041) +0.192 (0.050) +0.129 (0.035) +0.089 (0.037) +0.123 (0.103)  all, type held: +0.022 (0.015)  type free: -0.178 (0.007)
+balls in play and place, count, side    ef  -0.276 (0.027) -0.277 (0.038) -0.106 (0.054) -0.096 (0.038) +0.009 (0.046) -0.071 (0.032) -0.088 (0.034) -0.032 (0.094)  all, type held: -0.150 (0.014)  type free: -0.340 (0.006)
+balls in play and place, count, side    bs  -0.001 (0.008) +0.009 (0.011) -0.005 (0.016) -0.012 (0.011) -0.008 (0.013) +0.010 (0.009) -0.007 (0.010) -0.025 (0.027)  all, type held: -0.002 (0.004)  type free: +0.003 (0.002)
+balls in play and the pitcher-season    ev  -0.315 (0.069) -0.218 (0.095) +0.123 (0.127) -0.103 (0.101) +0.049 (0.126) +0.199 (0.131) -0.051 (0.110) -0.059 (0.236)  all, type held: -0.015 (0.024)  type free: -0.215 (0.008)
+balls in play and the pitcher-season    ef  -0.448 (0.062) -0.367 (0.085) -0.049 (0.114) -0.260 (0.092) -0.103 (0.119) -0.005 (0.121) -0.241 (0.101) -0.159 (0.216)  all, type held: -0.190 (0.022)  type free: -0.374 (0.007)
+balls in play and the pitcher-season    bs  -0.004 (0.018) -0.001 (0.024) -0.017 (0.034) -0.028 (0.028) -0.026 (0.032) +0.007 (0.037) +0.018 (0.029) -0.068 (0.059)  all, type held: -0.000 (0.006)  type free: +0.003 (0.002)
+all contact   hitter-season held        ev  -0.370 (0.034) -0.350 (0.050) -0.050 (0.063) -0.012 (0.045) +0.075 (0.052) +0.132 (0.035) +0.027 (0.042) -0.130 (0.099)  all, type held: -0.124 (0.016)  type free: -0.727 (0.008)
+all contact   hitter-season held        ef  -0.481 (0.031) -0.469 (0.045) -0.193 (0.059) -0.159 (0.041) -0.086 (0.049) -0.053 (0.033) -0.143 (0.038) -0.278 (0.091)  all, type held: -0.268 (0.015)  type free: -0.835 (0.007)
+all contact   and place, count, side    ev  -0.306 (0.032) -0.355 (0.046) -0.027 (0.058) +0.018 (0.038) +0.125 (0.041) +0.142 (0.029) +0.016 (0.035) -0.062 (0.085)  all, type held: -0.093 (0.015)  type free: -0.755 (0.007)
+all contact   and place, count, side    ef  -0.423 (0.029) -0.476 (0.041) -0.176 (0.053) -0.132 (0.035) -0.039 (0.038) -0.045 (0.027) -0.154 (0.032) -0.222 (0.078)  all, type held: -0.241 (0.013)  type free: -0.858 (0.006)
+all contact   and the pitcher-season    ev  -0.545 (0.074) -0.452 (0.101) +0.065 (0.122) -0.008 (0.096) -0.006 (0.105) +0.087 (0.110) -0.169 (0.105) +0.105 (0.193)  all, type held: -0.060 (0.023)  type free: -0.863 (0.008)
+all contact   and the pitcher-season    ef  -0.640 (0.067) -0.580 (0.092) -0.079 (0.113) -0.161 (0.089) -0.142 (0.099) -0.110 (0.103) -0.334 (0.097) -0.020 (0.178)  all, type held: -0.219 (0.022)  type free: -0.960 (0.007)

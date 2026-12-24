@@ -1,0 +1,7 @@
+MLB exit speed (depth) by direction, opposite field to pull
+ground balls      four-seamers  91.8 (16.9)  93.8 (20.0)  94.7 (23.4)  92.9 (26.5)  91.1 (30.1)
+ground balls      changeups     69.7 (31.6)  82.2 (27.6)  86.1 (28.8)  86.3 (31.5)  85.3 (35.2)
+10 to 25 degrees  four-seamers  92.2 (20.3)  94.7 (23.9)  95.6 (26.9)  96.9 (29.8)  98.0 (33.2)
+10 to 25 degrees  changeups     87.2 (24.9)  90.8 (27.4)  92.5 (30.9)  93.4 (34.2)  93.9 (38.4)
+25 to 50          four-seamers  88.2 (24.4)  91.1 (27.1)  93.0 (29.6)  94.5 (32.2)  96.0 (34.6)
+25 to 50          changeups     85.3 (28.1)  87.9 (31.0)  90.1 (34.2)  91.5 (37.4)  91.9 (40.1)
