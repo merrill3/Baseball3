@@ -11490,3 +11490,131 @@ Read on round 3, the brief's best.
 - **Merged** (no `js/`). I re-ran the judge: none of 252 lines missed. Against the third trial's point only `zoneType.FC` differs; the rule and the point were pushed before the read. My own copy of the game with the point plays `gametest.js 1000 7` clean, checksum `2f46565d`, as reported.
 - **The three test mends are right:** each switches off something that isn't what the test is about; none loosens what it asks.
 - **To an independent reader before the build** (488): the two places where methods disagree (misses with two strikes; sinkers with two strikes), and the 17 ladder values. The build waits for it. Seeds 281 to 304 stay unplayed.
+
+## 488. The second reader before 4b8's build: yes, build the fourth trial's point as it is, with changes to the build's guards only (Dec 24, 2026; a cloud session on `claude/r24-04b8-reader2`)
+**Answer: yes, with named changes to the guards.** No number of the point should change. The result is true, it isn't luck, and I found no harm big enough to stop it. The ladder guard as written would fail this good build.
+
+*Measured* unless marked *hypothesis*, *judgment* or *not verified*. My method was pushed before I looked at any number of mine (`tools/lib/audit/r24-04b8/reader2/method.md`). `js/` is unchanged and no line was moved.
+
+🚩 **To rule:**
+1. **The guards' changes** (part 3): the 17 named, 0 others where it was 12, and the ladder rows equal to the rehearsal's.
+2. **Eight ladder checks turn from pass to miss, not one.** 487 names one and mentions a second (the link between swings in the zone and chases). Two are the step's, and one of those is tiny; I call the other six luck.
+3. **Two things for 4b9's brief** (parts 1 and 4): misses by strikes are right only on average, and four-seamers are worth too much to hitters **in** the zone.
+
+### 1. Misses with two strikes: the gate should decide
+**Both are right; they ask different things.** The gate asks whether the league misses as often as MLB's hitters would at the same pitches. The ladder asks how much the *same hitter* gains with two strikes, inside five wide zones. Strikeouts come from the first.
+
+- **My copy of the ladder's sum:** today -5.87, the point **-6.80**, MLB -5.86 to -6.56 over 2021 to 2026. (The ladder prints -5.65, -6.70 and -5.92.) So the miss is real and stands outside every MLB year, by 0.24.
+- **It isn't where our hitters swing:** MLB's hitters at our own swings would read -6.17 in the same sum.
+- **It is mostly the wide zones.** With the same hitter in places of half a foot or less, type by type, the point is within 0.15 of MLB (-7.12 to MLB's -7.15; -7.39 to -7.23).
+
+| Two strikes less fewer, ours less MLB, points | Today | The point |
+|---|---|---|
+| **The gate's question, in all** | +1.40 | **+0.63** |
+| The same hitter, same zone and class | -0.07 | **-0.73** |
+| Where swings go: more off the zone, where ours miss too often | +0.82 | +0.74 |
+| Who swings: our worst contact hitters take too many of them | +0.65 | +0.62 |
+
+So the point's bigger two-strike gain **covers two older faults:** misses by place (4b9), and who gets the two-strike swings. Of the swings by the worst fifth for contact, 40 % come with two strikes; MLB 37. *Judgment:* right for this step, since strikeouts swinging land at 17.41 (MLB 17.16). **When 4b9 mends the places, read all three rows again,** or two-strike misses may end too low.
+
+### 2. Sinkers off the zone with two strikes: about 1.6 too few, and it doesn't matter
+**Neither number was right.** I tested nine ways on MLB's unseen games, weighted to look like our sinkers, and took each one's own error off. All nine then agree: **1.5 to 2.0 points too few swings** (today about 13 too many).
+- **The gate says +0.2** because it can't see which hand the batter and pitcher use. Ours throw 62 % of these sinkers to the same side, MLB 56, and MLB swings more there. That hides about 1 point.
+- **484b's method said 3.8 too few** because 40 neighbours reach over the edge into the zone. That alone is worth 2.4 to 4.4 points here; its own correction took off only 0.3.
+- **In the game:** 1.6 points is 0.003 of 100 batters in strikeouts looking, 0.03 swinging and 0.006 runs a team-game. Even 3.8 would be 0.014 runs. *By arithmetic.*
+
+### 3. The 17 ladder values, and the guard
+I worked the hitters' rows out again on 12 seasons a side; the ladder has two.
+
+| Values | Verdict | Today to the point, median (MLB 2024-26) |
+|---|---|---|
+| Chases at fastballs, 3 | **meant** | 28.0 to 24.0 (25.1) |
+| Chases at changeups and splitters, 4 | **meant** | 27.6 to 33.3 (33.9) |
+| Off-speed chases less fastball ones, 5 | **meant** | -0.4 to 7.2 (6.8) |
+| Swings in the zone, same hand, low quarter, 1 | **meant** | 62.6 to 62.1 (61.5) |
+| Swings in the zone, the lowest hitters, 1 | **luck:** no move on 12 seasons | 56.2 to 56.2 (57.6) |
+| Swings in the zone behind, the highest hitters, 1 | **harm, small** | 88.0 to 87.5 (89.4) |
+| The same with two strikes, the high quarter, 1 | **harm, small** | 90.4 to 90.2 (91.6) |
+| How many low sinkers are swung at, 1 | a count, not a rate | |
+
+The two small harms are one old fault: hitters differ too little in the zone with two strikes (from low to high 8.3 points, today 9.0, MLB 14.3).
+
+**The guard I propose, stricter than today's:**
+- **Name all 17,** beside the 24 of 482c.
+- **Run the ladders on seed 58, as the rehearsal did.** The same engine must give the same rows, so any difference is a building mistake. I played the point's pitch ladder again: 145 rows, none different.
+- **Others outside: 0, not 12.** The rehearsal had none beyond the named, so a true copy has none.
+
+**The eight checks that turn to a miss** (two seeds of one engine differ in about 5 checks on the hitters' ladder and 10 on the pitchers'):
+
+| Check | On more seasons |
+|---|---|
+| The two-strike gain | **real** (part 1) |
+| Misses on steep high four-seamers | **a small loss:** 18.1 to 17.7 over six seeds (MLB 23.1) |
+| Runs on the least-moving pitches: sinkers | luck: 1.36 to 1.10 over six seeds (MLB 1.27); seed 58 alone showed 2.08 |
+| The same, all types; curves | luck: 1.33 to 1.39; 1.39 to 1.63, inside MLB's range |
+| Pop-ups on low sinkers | luck: passes 3 of 6 seeds in both engines |
+| Mean exit speed; the link of swings in the zone with chases | luck: 86.8 to 86.9 mph; 0.630 to 0.625 |
+
+### 4. Did the fault only move? No, it is mended; but it uncovered another
+**Swings, my own model that knows the hands, 12 seasons:**
+
+| Average miss, points | Today | The point |
+|---|---|---|
+| Off the zone; in it; off it with two strikes | 4.3; 3.1; 5.2 | **0.7; 0.5; 0.7** |
+| Off the zone: hitters who strike out least, middle, most | 4.9; 4.6; 4.0 | **1.1; 1.3; 0.9** |
+| Off the zone: weak hitters, middle, good (wOBA) | 3.7; 4.5; 5.3 | **1.0; 1.0; 1.7** |
+| Off the zone: starters; relievers | 4.7; 3.8 | **0.9; 0.8** |
+| In the zone: starters; relievers | 3.3; 2.9 | **0.6; 1.0** |
+
+- **Every group improves,** and no group of 10 % of pitches got worse by my test.
+- **One group fails my second test** (a third better): swings in the zone with three balls, 2.3 to 1.8. Ours now swing 3 to 5 points too often there at sliders, changeups and splitters.
+- **Changeups to the same hand** go from 2 too few to 3 or 4 too many. A number a type can't see hands. Small.
+
+**Run values.** The average miss from MLB does get worse, 0.09 to 0.18 runs a 100 pitches. Split by zone, the reason shows:
+
+| Average miss, runs a 100 pitches | Today | The point |
+|---|---|---|
+| Off the zone | 0.20 | **0.08** |
+| In the zone | 0.16 | 0.17 |
+| Four-seamers less MLB: off; in | -0.19; +0.26 | **-0.02;** +0.33 |
+
+- **Today two faults cancel.** Too many chases at four-seamers hid that hitters do too well on them in the zone. This step mends the first, so the second shows.
+- **That second fault is contact, not swings:** in the zone 40 % of swings at four-seamers are put in play, MLB 36.5 (today 41). *Hypothesis:* too few fouls there.
+- MLB's own four-seamers read -0.10 to +0.27 over six years by the same sum, so 0.26 is at the top.
+
+**Misses a swing are mended on average, not type by type.** With no strikes four-seamers are now missed 2.4 points too often (today 0.8 too seldom), while changeups stay far too low. By type the average miss only falls from 2.7 to 2.2 with no strikes and 3.6 to 3.0 with two. The gate's "23 % of today's" is true of the sum of all types. It is 4b9's to mend.
+
+### 5. The method: sound
+- **Replays:** seeds 305 to 316 and a few after, both engines, my own copies: 251,208 values, none different. The judge run again gives the same 252 lines.
+- **The order holds:** the rule was committed at 14:57 and the point at 15:14:14; the first read season started at 15:14:18. The levers are the frozen point's.
+- **The rule's lines are the second trial's.** Of the changes made since the first trial, none rescues this point: it also passes the first trial's four older limits (walk and strikeout spreads, six-type ground balls, strikeouts looking).
+- **Four tries, but only two reads,** and the pass isn't luck: over all 48 seasons the point has, the judge's tool gives **99.2 %** for 24 new ones. The lowest line alone is 99.3 (whiffs on sweepers). Half of those 48 chose the point.
+- **What flatters a little:** swings are judged with the model they were fitted to. Mine says 17, 16 and 13 % of today's miss where 487 says 16, 8 and 9. Still far inside 50.
+
+### 6. Anything else that says no?
+No. `gametest.js 1000 7` on my copy of the point passes, checksum 2f46565d. The three test mends, read line by line, switch off only what each test isn't about.
+
+### My guesses, written first
+| | Odds | Right? |
+|---|---|---|
+| The ladder's gap is place, not accuracy | 75 % | half: not where they swing, but the wide zones |
+| The hands explain half of the sinkers' 4 points | 60 % | **no,** about 1; most is the neighbours' reach |
+| The sinkers matter | 80 % | **no** |
+| All thirds of hitters improve | 85 % | yes |
+| Yes, with changes to the guards | 80 % | yes |
+
+### Claude's defaults
+- The tests and their limits in `method.md`; seeds 305 to 316 for most sums; hitters in thirds by odd games, read on even ones.
+- 0 others in the ladder guard, and seed 58.
+- Calling the two in-zone harms small enough to name.
+- Stopping my replays after about 15 seeds, since the errors were already small.
+
+### Not verified
+- Tests, old save, page check, worth and season time: I read their results and didn't run them again. The hitters' ladder too: I worked its rows out by my own code.
+- What 4b9 does to the three parts of the two-strike gain: arithmetic only.
+- Why our weakest contact hitters take so many two-strike swings.
+- More than one season in a row, and how it looks or plays to a person.
+
+**How to test:** `tools/lib/audit/r24-04b8/reader2/`: the head of each script says how to run it; results in `out/` (`p1`, `p1c`: misses; `p2`: sinkers; `p3`, `flips`, `hang`: ladders; `p4-*`, `halves`: the fault moved; `chance48`).
+**Seasons played:** 305 to 320 (both engines, the last only in part) and the pitch ladder on 58 to 63, all spent already. **281 to 304 are unplayed.**
+**Next:** the architect rules on the flags, then the build.
