@@ -1,7 +1,7 @@
 {
  "id": "MTL", "city": "Montreal", "club": "Owls", "park": "Parc du Vieux-Port", "colors": ["#1B2F6E", "#F3F1E6"],
  "visitors": {"id": "BOS", "club": "Harpoons", "city": "Boston", "colors": ["#1F5F5B", "#EFE6D2"]},
- "seed": 9,
+ "seed": 9, "cheer": "ALLEZ OWLS", "pad": "#101a3e", "marks": [-19.6, -8, 13.7, 25, 43], "signs_at": [[-14.5, 34], [17.3, 26], [20.8, 30], [30, 34], [35.5, 32], [39.8, 24]],
  "front": {"note": "the seats' front line: [feet along the foul line from home, feet outside the line]; left side, then behind home as [x, y], then right side",
   "left": [[288, 20], [225, 31], [150, 47], [95, 54], [52, 55]], "back": [[-24, -56], [0, -59], [26, -57]], "right": [[50, 56], [90, 58], [140, 52], [205, 36], [265, 21], [316, 13]]},
  "decks": [
@@ -23,7 +23,7 @@
  "clock": {"spray": -8.2, "back": 46},
  "lights": [{"on": "elevator", "s": 0.72, "z": 126, "w": 9, "h": 4}, {"on": "ground", "p": [-20, 545], "z": 128, "w": 8, "h": 5}, {"on": "ground", "p": [268, 402], "z": 138, "w": 9, "h": 5}, {"on": "ground", "p": [352, 176], "z": 142, "w": 8, "h": 6}, {"on": "roof", "t": 0.505, "z": 97, "w": 14, "h": 2}, {"on": "roof", "t": 0.33, "z": 97, "w": 12, "h": 2}, {"on": "ground", "p": [-303, 96], "z": 132, "w": 7, "h": 6}],
  "signs": ["PAIN BON MATIN", "MATELAS MOUETTE", "PEINTURES COQUEREL", "SAVON DU QUAI", "CIRQUE LANTERNE", "HORLOGERIE PETIT", "SIROP DU RANG 9", "BICYCLETTES PONEY"],
- "around": {"harbor": "left", "hill": {"at": [900, 5200], "w": 5200, "h": 720}, "towers": {"at": 700, "spread": 1100, "h": 640}, "rail": true},
+ "around": {"kind": "harbor", "hill": {"at": [900, 5200], "w": 5200, "h": 720}, "towers": {"at": 700, "spread": 1100, "h": 640}, "rail": true},
  "sun": {"az": 184, "el": 47}, "mow": {"angle": 14, "width": 21},
  "views": {
   "high": {"loc": [60, -156, 156], "at": [-18, 200, 30], "lens": 19.5, "phone": {"loc": [62, -178, 172], "at": [-34, 190, 34], "lens": 30}},

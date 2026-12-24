@@ -60,7 +60,7 @@ def field(pl, x0, y0, w, h, px, out, holes=()):
         C = np.hypot(xx - sx * 37, yy + 14) ; mixc(im, (64, 92, 48), soft(C - 3.2) * .0); mixc(im, np.array(rgb(cl)) * 255, soft(C - 2.5, .06) * .9)
     al = np.ones(xx.shape, 'f4'); al[(sd > 1.2) & ~fair] = 0
     for poly in holes: al[np.asarray(inside(poly, xx, yy))] = 0
-    al[fair & (r > fd + .3)] = 0; A, B = pl.fence_xy([-45.0, -30.0]) if pl.W[:, 1].max() < 20 else pl.giant(); n = np.array([-(B - A)[1], (B - A)[0]]); al[~fair & (xx < 0) & ((xx - A[0]) * n[0] + (yy - A[1]) * n[1] > 0)] = 0; al[~fair & (xx > 0) & (u > pl.F[-1, 1] + .3)] = 0
+    al[fair & (r > fd + .3)] = 0; A, B = pl.fence_xy([-45.0, -30.0]) if not pl.c.get('elevator') else pl.giant(); n = np.array([-(B - A)[1], (B - A)[0]]); al[~fair & (xx < 0) & ((xx - A[0]) * n[0] + (yy - A[1]) * n[1] > 0)] = 0; al[~fair & (xx > 0) & (u > pl.F[-1, 1] + .3)] = 0
     Image.fromarray(np.dstack([np.clip(im, 0, 255), al * 255]).astype('u1')).save(out); return out
 def inside(poly, x, y):
     m = np.ones(x.shape, bool); P = np.asarray(poly, float); s = np.sign(np.cross(np.r_[P[1] - P[0], 0], np.r_[P[2] - P[1], 0])[2])

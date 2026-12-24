@@ -3,6 +3,8 @@
 import math, numpy as np
 from plan import *
 def around(pl, parts, X):
+    return (harbor if pl.c['around']['kind'] == 'harbor' else rail)(pl, parts, X)
+def harbor(pl, parts, X):
     c = pl.c; H, bld, E, D, EL, ang, mat, mesh, N, g, night = (X[k] for k in ('H', 'bld', 'E', 'D', 'EL', 'ang', 'mat', 'mesh', 'N', 'g', 'night')); STEEL, RUST, GALV, CONC, OLD, WOOD, BRICK, CORN = (X[k] for k in ('STEEL', 'RUST', 'GALV', 'CONC', 'OLD', 'WOOD', 'BRICK', 'CORN')); f = X['front']; m_haze = dict(haze=True)
     q0, q1 = D + 62, D + 560; a1 = 830                                                               # the basin: from the quay to the far bank, ending in the east
     WAT = mat('water', (.012, .035, .045) if not night else (.006, .011, .018), .10, spec=.5, bump=.55, bcell=5, haze=True); quad = lambda n, P, z, m: mesh(n, [(*p, z) for p in P], [tuple(range(len(P)))], m)
@@ -108,4 +110,29 @@ def around(pl, parts, X):
             for j in range(ny):
                 if g.random() < .82: car(x0 + i * 25 + (4 if i % 2 else 0), y0 + j * 9.2, g.choice([0, math.pi]) + g.normal(0, .02))
     for a in np.arange(-1300, a1, 32): (car(*E(a, q1 + 26), ang + (math.pi if g.random() < .5 else 0), True) if g.random() < .6 else None)
+    H.flush('city')
+def rail(pl, parts, X):
+    """the plain kind: a railroad close behind the fence between two spray angles, then blocks of brick, towers and low hills"""
+    c = pl.c; H, bld, mat, mesh, g, night, N = (X[k] for k in ('H', 'bld', 'mat', 'mesh', 'g', 'night', 'N')); STEEL, RUST, WOOD, GALV = (X[k] for k in ('STEEL', 'RUST', 'WOOD', 'GALV')); a = c['around']; mesh('land', [(-9000, 0, -.62), (9000, 0, -.62), (9000, 16000, -.62), (-9000, 16000, -.62)], [(0, 1, 2, 3)], mat('paving', (.15, .14, .128), .92, var=.35, cell=26, bump=.15, haze=True))
+    p, q = pl.fence_xy(np.array(a['rail'], float)); d = (q - p) / np.hypot(*(q - p)); n = np.array([-d[1], d[0]]); r = math.atan2(d[1], d[0]); T = lambda s, o: p + d * s + n * o; P = [T(-2600, 8), T(2600, 8), T(2600, 74), T(-2600, 74)]; mesh('ballast', [(*x, -.45) for x in P], [(0, 1, 2, 3)], mat('ballast', (.17, .15, .13), .95, var=.4, cell=5, bump=.6, haze=True))
+    for o in (18, 33, 50):
+        for s in (-2.35, 2.35): H.beam(RUST, (*T(-2600, o + s), .1), (*T(2600, o + s), .1), .25, .5)
+        for s in np.arange(-900, 1100, 2.6): H.box(WOOD, *T(s, o), -.45, .8, 8.6, .35, r)
+    for i, s in enumerate(np.arange(-330, 420, 47)):                                                  # a freight train going by
+        C = mat('wag%d' % (i % 5), ((.23, .075, .05), (.09, .13, .17), (.28, .20, .09), (.12, .14, .10), (.32, .31, .29))[i % 5], .7, var=.35, cell=5, streak=.3); H.box(C, *T(s, 33), 3.6, 43, 9.4, 11, r); H.box(STEEL, *T(s, 33), 14.6, 43.6, 9.8, .5, r); [H.box(C, *T(s + e, 33), 3.6, .3, 9.9, 11, r) for e in np.arange(-21, 22, 4.2)]; [H.box(STEEL, *T(s + e, 33), .3, 8, 7, 3.2, r) for e in (-15, 15)]
+    t = a['towers']
+    for row in range(17):
+        y = 620 + row * 150 + row * row * 9; x = -1500 - row * 160
+        while x < 1500 + row * 160:
+            w = g.uniform(60, 125); pk = math.exp(-((x - t['at']) / t['spread'])**2); h = (g.uniform(30, 80) + t['h'] * .55 * pk * g.random()**2.2 * min(1, row / 4)); s = g.choice(['brick', 'brown', 'brick', 'conc', 'stone'] if h < 120 else ['conc', 'glass', 'dark', 'white', 'green']); X0 = np.array((x + w / 2, y)); o = (X0 - p) @ n
+            if o > 120: bld(*X0, -.7, w, g.uniform(60, 110), h, g.normal(0, .02), s, 10, 12)
+            x += w + g.uniform(6, 60)
+    for x in (430, 560, 690, -520, -650, -790):
+        for y in np.arange(-460, 420, 116):
+            if ((np.array((x, y)) - p) @ n) < -90 or ((np.array((x, y)) - p) @ n) > 130: bld(x, y, -.7, 92, 90, g.uniform(30, 80), 0, g.choice(['brick', 'brown', 'stone', 'brick', 'conc']), 10, 12)
+    for s, (V, U) in X['BV'].items(): mesh('bld_' + s, np.array(V), np.arange(len(V) * 4).reshape(-1, 4), X['RF'] if s == '_roof' else X['front'](s), uv=np.array(U))
+    from paint import fbm; hl = a['hill']; nx = 200; u = np.linspace(-1, 1, nx); z = hl['h'] * (.5 + fbm(u * 60 + 90, u * 0 + 4, 14, 6)); mesh('hills', [(hl['at'][0] + v * hl['w'] * 2, hl['at'][1], q_) for v, zz in zip(u, z) for q_ in (0, zz)], [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(nx - 1)], mat('wood_hill', (.035, .062, .022), .95, var=.6, cell=75, haze=True), smooth_=True)
+    LEAF = [mat('leaf%d' % i, col, .75, var=.35, cell=3, spec=.2, haze=True) for i, col in enumerate(((.055, .115, .022), (.075, .125, .025), (.04, .09, .025)))]; BK = mat('bark', (.09, .065, .045), .95); TR = [parts.tree(f't{i}', 30 + i, LEAF[i % 3], BK, 34 + 4 * i, 12 + 1.6 * i, 2000) for i in range(5)]; TP = np.array([(*T(s + g.uniform(-8, 8), 92 + g.uniform(-8, 14)), -.6) for s in np.arange(-900, 1000, 24)] + [(g.uniform(-1600, 1800), g.uniform(700, 3000), -.6) for _ in range(260)]); X['copies']('trees', TR, TP, g.uniform(0, 6.28, len(TP)), g.uniform(.75, 1.25, len(TP)), g.integers(0, 5, len(TP)))
+    GLOW = mat('streetlamp', (1, .75, .45), .4, em=N(.02, 26), emc=(1, .62, .28))
+    for s in np.arange(-900, 1000, 60): x, y = T(s, 80); H.beam(STEEL, (x, y, -.6), (x, y, 22), .45); H.box(GLOW, x, y, 22, 1.7, 1.7, 1.2)
     H.flush('city')

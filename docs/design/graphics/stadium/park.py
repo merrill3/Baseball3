@@ -13,16 +13,17 @@ def dug_t(pl, side, s):
     P = pl.front.P; k = np.arange(len(P)); m = P[:, 0] < 0 if side == 'left' else P[:, 0] > 0; q = np.where(m, np.abs((np.abs(P[:, 0]) + P[:, 1]) * R2 - s), 1e9); return k[np.argmin(q)] / (len(P) - 1)
 def paint_all(pl, T, fine):
     from concurrent.futures import ProcessPoolExecutor; os.makedirs(T, exist_ok=True); J = []; H = holes(pl); q = 9 if fine else 5
+    c_ = pl.c
     def need(f): return not os.path.exists(T + '/' + f)
     F = f'field{q}.png'
     if need(F): J.append((paint.field, (pl, -350, -90, 700, 560, q, f'{T}/{F}', H)))
     if need(f'near{q}.png'): J.append((paint.field, (pl, -34, -28, 68, 104, 26 if fine else 14, f'{T}/near{q}.png', H)))
-    if need('giant.png'): J.append((paint.giant, (pl, T + '/giant.png', 14)))
+    if pl.c.get('elevator') and need('giant.png'): J.append((paint.giant, (pl, T + '/giant.png', 14)))
     if need('board.png'): J.append((paint.board, (pl, T + '/board.png'))); J.append((paint.board, (pl, T + '/boardday.png', '14:41   22°C')))
     if need('conc.png'): J.append((paint.plainconc, (T + '/conc.png',)))
     for i, s in enumerate(paint.STY):
         if need(s + '_d.png'): J.append((paint.facade, (s, T + '/' + s, i)))
-    if need('pad.png'): L, it = pads(pl); J.append((paint.padwall, (T + '/pad.png', L, 9, '#101a3e', it)))
+    if need('pad.png'): L, it = pads(pl); J.append((paint.padwall, (T + '/pad.png', L, padh(pl), pl.c.get('pad', '#101a3e'), it)))
     cw = pl.c['colors']
     for i, s in enumerate(pl.c['signs']):
         if need(f'sign{i}.png'): b, f = [('#7c2a22', '#f2e7cf'), ('#e8dcc0', '#26324a'), ('#1f4a43', '#f0e4c4'), ('#c79a3a', '#2a2018'), ('#2b2a30', '#e9d9b0'), ('#d9d2c2', '#7a2a24'), ('#5a2f45', '#f1e3cd'), ('#27506e', '#f2ead6')][i % 8]; J.append((paint.sign, (s, 40, 9, b, f, f'{T}/sign{i}.png', 22, ['black', 'serif'][i % 2], None, .5, i)))
@@ -30,21 +31,23 @@ def paint_all(pl, T, fine):
         if need(n + '.png'): J.append((paint.sign, (t, 60, 9, cw[0], cw[1], f'{T}/{n}.png', 20, 'black', None, .3, 3)))
     if need('park.png'): J.append((paint.sign, (pl.c['park'].upper(), 88, 6.5, '#10183a', cw[1], T + '/park.png', 20, 'serif', None, .2, 8)))
     if need('banner.png'): J.append((paint.banner, (pl, T + '/banner.png')))
-    if need('ribbon.png'): J.append((paint.sign, ('ALLEZ OWLS        ' + pl.c['signs'][0] + '        ' + pl.c['signs'][5] + '        ' + pl.c['signs'][3], 160, 2.6, '#0a1130', '#ffd27a', T + '/ribbon.png', 24, 'black', None, 0, 8)))
+    if need('ribbon.png'): J.append((paint.sign, (c_['cheer'] + '        ' + pl.c['signs'][0] + '        ' + pl.c['signs'][5] + '        ' + pl.c['signs'][3], 160, 2.6, '#0a1130', '#ffd27a', T + '/ribbon.png', 24, 'black', None, 0, 8)))
     if J:
         with ProcessPoolExecutor(4) as x: [f.result() for f in [x.submit(a, *b) for a, b in J]]
 def fline(pl):
     """the low fence: corners of the data from the giant wall's corner to the right pole, with feet along"""
+    if not pl.c.get('elevator'): s = np.array(sorted(set(pl.F[:, 0]) | set(pl.W[:, 0]))); P = pl.fence_xy(s); return s, P, np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
     A, B = pl.giant(); s = [math.degrees(math.atan2(B[0], B[1]))] + [a for a in pl.F[:, 0] if a > math.degrees(math.atan2(B[0], B[1])) + .01]; s = np.array(sorted(set(s) | {7.5, 8.5})); P = pl.fence_xy(s); P[0] = B; return s, P, np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+def padh(pl): s, P, L = fline(pl); return 9 if pl.c.get('elevator') else float(np.interp(s, pl.W[:, 0], pl.W[:, 1]).max())
 def pads(pl):
-    s, P, L = fline(pl); at = lambda q: float(np.interp(q, s, L)); g = '#F3F1E6'; it = [(at(q) + (6 if q < -21 else 0), 'mark', str(int(round(float(pl.fence(q))))), None, '#F2C230', 0) for q in (-19.6, -8, 13.7, 25, 43)]
+    s, P, L = fline(pl); at = lambda q: float(np.interp(q, s, L)); g = '#F3F1E6'; it = [(at(q) + (6 if q < -21 else 0), 'mark', str(int(round(float(pl.fence(q))))), None, '#F2C230', 0) for q in pl.c.get('marks', (-43, -24, 0, 24, 43))]
     S = pl.c['signs']; k = 0
-    for q, w in ((-14.5, 34), (17.3, 26), (20.8, 30), (30, 34), (35.5, 32), (39.8, 24)): b, f = [('#7c2a22', '#f2e7cf'), ('#e8dcc0', '#26324a'), ('#1f4a43', '#f0e4c4'), ('#c79a3a', '#2a2018'), ('#2b2a30', '#e9d9b0'), ('#d9d2c2', '#7a2a24')][k]; it.append((at(q), 'sign', S[k], b, f, w)); k += 1
+    for q, w in pl.c.get('signs_at', ()): b, f = [('#7c2a22', '#f2e7cf'), ('#e8dcc0', '#26324a'), ('#1f4a43', '#f0e4c4'), ('#c79a3a', '#2a2018'), ('#2b2a30', '#e9d9b0'), ('#d9d2c2', '#7a2a24')][k]; it.append((at(q), 'sign', S[k], b, f, w)); k += 1
     return float(L[-1]), it
 def build(pl, T, night, fine=False, view='high'):
     import bpy, parts; from parts import mat, mesh, sweep, copies, Heap, pathbox, spot, area
     c = pl.c; g = RNG(c['seed']); q = 9 if fine else 5; HZ = dict(far=11000, col=(.52, .64, .80), k=.62) if not night else dict(far=8200, col=(.115, .062, .105), k=.55)
-    sc = parts.start(HZ); H = Heap(); pr, cr = lin(c['colors'][0]), lin(c['colors'][1]); e_ = c['elevator']; FR = pl.front
+    sc = parts.start(HZ); H = Heap(); pr, cr = lin(c['colors'][0]), lin(c['colors'][1]); e_ = c.get('elevator'); FR = pl.front
     N = lambda d, n: n if night else d
     CONC = mat('concrete', (.40, .385, .355), .9, var=.22, cell=9, streak=.22, bump=.25); OLD = mat('oldconc', (.33, .31, .275), .92, var=.28, cell=7, streak=.32, bump=.35); STEEL = mat('steel', (.055, .085, .11), .5, metal=.4, var=.25, cell=3); GALV = mat('galv', (.42, .44, .46), .42, metal=.75, var=.15, cell=4)
     ROOF = mat('roof', (.27, .30, .31), .5, metal=.45, var=.25, cell=14, streak=.0); BRICK = mat('brickw', (.30, .125, .08), .9, var=.3, cell=5, streak=.25); DARK = mat('dark', (.02, .022, .028), .9); PRIM = mat('prim', pr, .6, var=.18, cell=6); CREAM = mat('cream', cr, .7, var=.12, cell=5); YEL = mat('yellow', (.85, .55, .03), .55, var=.15, cell=4)
@@ -66,23 +69,10 @@ def build(pl, T, night, fine=False, view='high'):
     for bx, by in ((90 - .75, .75), (.75, 90 - .75), (90.0, 90.0)): x, y = dig(bx, by); H.box(WHITE, x, y, 0.0, 1.5, 1.5, .26, math.pi / 4)
     mesh('plate', [(0, 0, .03), (8.5 / 12, 8.5 / 12, .03), (8.5 / 12, 17 / 12, .03), (-8.5 / 12, 17 / 12, .03), (-8.5 / 12, 8.5 / 12, .03)], [(0, 1, 2, 3, 4)], WHITE); H.box(WHITE, 0, M['rubber'] + .25, M['mound_h'] - .05, 2, .5, .09)
     mesh('base', [(-9000, -3000, -.55), (9000, -3000, -.55), (9000, 0, -.55), (-9000, 0, -.55)], [(0, 1, 2, 3)], ASPH)
-    # --- the giant wall and the elevator
-    A, B = pl.giant(); ex = (B - A) / np.hypot(*(B - A)); en = np.array([-ex[1], ex[0]]); ang = math.atan2(ex[1], ex[0]); A0 = A - ex * e_['past']; EL = float(np.hypot(*(B - A0))); wh = float(pl.W[:, 1].max()); E = lambda a, n: A0 + ex * a + en * n   # E(a, n): a feet along the elevator from its far end, n feet behind the wall
-    GI = mat('giant', (1, 1, 1), .93, img=T + '/giant.png', spec=.15, bump=.25, bcell=1.2); PC = mat('silo', (1, 1, 1), .93, img=T + '/conc.png', spec=.15); top = e_['top']
-    quad = lambda n, p, q_, z0, z1, m, uv: mesh(n, [(*p, z0), (*q_, z0), (*q_, z1), (*p, z1)], [(0, 1, 2, 3)], m, uv=uv)
-    quad('giantwall', E(0, .35), E(EL, .35), 0, wh, GI, [(0, 0), (1, 0), (1, wh / top), (0, wh / top)]); D = e_['depth']
-    for n, p, q_, L in (('ga', E(EL, .35), E(EL, D), D), ('gb', E(EL, D), E(0, D), EL), ('gc', E(0, D), E(0, .35), D)): quad(n, p, q_, 0, wh, PC, [(0, 0), (L / 96, 0), (L / 96, wh / 48), (0, wh / 48)])
-    mesh('ledge', [(*E(0, 0), wh), (*E(EL, 0), wh), (*E(EL, D), wh), (*E(0, D), wh)], [(0, 1, 2, 3)], OLD); H.box(YEL, *E(EL / 2, .25), wh - .45, EL, .5, .45, ang)
-    k = int(EL / 8); 
-    for i in range(k): w = EL / k; H.box(mat('padblue', tuple(np.array(pr) * .5), .7, var=.2, cell=5) if (i % 7) else mat('prim2', tuple(np.array(pr) * .72 + .004), .7, var=.2), *E((i + .5) * w, .16), 0.0, w - .08, .32, 8.0, ang)
-    H.box(YEL, *E(EL / 2, .16), 8.0, EL, .34, .16, ang)
-    ns = int(round(EL / e_['silo'])); R = EL / ns / 2; rows = int((D - 4) // (2 * R))
-    for r in range(rows):
-        for i in range(ns):
-            th = np.linspace(-math.pi, math.pi, 41); a = (2 * i + 1) * R + R * .995 * np.sin(th); n = 4 + R * (2 * r + 1) - R * .995 * np.cos(th); P = np.array([E(x, y) for x, y in zip(a, n)]); V = [(*p, z) for p in P for z in (wh, top)]; F = np.array([(2 * j, 2 * j + 2, 2 * j + 3, 2 * j + 1) for j in range(40)])
-            u = a / EL if r == 0 else (th / (2 * math.pi) * 80 + i * 31 + r * 17) / 96; vz = (wh / top, 1.0) if r == 0 else (0, (top - wh) / 48); fr = (np.abs(th) < math.pi / 2 + .2); uv = [((u[j], vz[0]), (u[j + 1], vz[0]), (u[j + 1], vz[1]), (u[j], vz[1])) for j in range(40)]; mesh(f'silo{r}{i}', V, F, GI if r == 0 else PC, uv=uv, smooth_=True)
-    H.box(OLD, *E(EL / 2, D / 2), wh, EL - R * 2, D - R * 2 - 6, top - wh - 1, ang); H.box(OLD, *E(EL / 2, D / 2 + 1.5), top, EL + 2, D - 3, 3, ang)
-    BM = {}
+    # --- buildings by the box, and the ground grid of whatever stands behind left field
+    if e_: A, B = pl.giant(); past = e_['past']
+    else: A, B = pl.fence_xy(-45.0), pl.fence_xy(c['around'].get('grid', -20.0)); past = 0                             # no giant wall: the grid just follows the left side of the fence
+    ex = (B - A) / np.hypot(*(B - A)); en = np.array([-ex[1], ex[0]]); ang = math.atan2(ex[1], ex[0]); A0 = A - ex * past; EL = float(np.hypot(*(B - A0))); wh = float(pl.W[:, 1].max()) if e_ else 0; D = e_['depth'] if e_ else 0; E = lambda a, n: A0 + ex * a + en * n   # E(a, n): a feet along it from its far end, n feet behind the wall
     def front(s, em=1.0): return mat('f_' + s, (1, 1, 1), .75 if paint.STY[s][7] != 'glass' else .22, img=f'{T}/{s}_d.png', emimg=f'{T}/{s}_n.png', em=N(0, 2.5 * em) or .0001, haze=True, spec=.35)
     RF_ = mat('rooftop', (.17, .165, .16), .95, var=.4, cell=20, haze=True); CORN = mat('cornice', (.42, .39, .33), .85, var=.2, haze=True); BV = {}
     def bld(x, y, z, a, b, h, r, s, cw=10.0, ch=11.5, off=None):
@@ -90,29 +80,44 @@ def build(pl, T, night, fine=False, view='high'):
         o = off or (int(g.integers(48)) / 48, int(g.integers(48)) / 48); co, si = math.cos(r), math.sin(r); P = [(x + dx * a / 2 * co - dy * b / 2 * si, y + dx * a / 2 * si + dy * b / 2 * co) for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; L = BV.setdefault(s, ([], [])); T_ = BV.setdefault('_roof', ([], []))
         for i in range(4): p, q_ = P[i], P[(i + 1) % 4]; U = max(1, round((a, b)[i % 2] / cw)) / 48; W = max(1, round(h / ch)) / 48; L[0].append([(*p, z), (*q_, z), (*q_, z + h), (*p, z + h)]); L[1].append([(o[0], o[1]), (o[0] + U, o[1]), (o[0] + U, o[1] + W), (o[0], o[1] + W)])
         T_[0].append([(*p, z + h) for p in P]); T_[1].append([(0, 0), (1, 0), (1, 1), (0, 1)])
-    hz, tz = e_['house'], e_['tower']; bld(*E(EL * .56, D * .40), top + 3, EL * .88, 42, hz - top - 3, ang, 'mill', 6.5, 10.5); H.box(OLD, *E(EL * .56, D * .40), hz, EL * .88 + 2, 44, 1.6, ang)
-    bld(*E(26, D * .5), top + 3, 46, 58, tz - top - 3, ang, 'mill', 9, 13); H.box(OLD, *E(26, D * .5), tz, 48, 60, 2.2, ang); H.box(OLD, *E(26, D * .62), tz + 2, 18, 16, 14, ang); H.box(RUST, *E(EL * .80, D * .42), hz + 1.6, 14, 10, 9, ang); H.box(GALV, *E(EL * .62, D * .42), hz + 1.6, 9, 9, 6, ang)
-    for i in range(14): a = EL * .14 + i * EL * .062; H.box(RUST, *E(a, D * .40 - 21.3), top + 9 + 0 * i, 1.0, .5, 14, ang)
-    H.beam(STEEL, (*E(26, D * .5), tz), (*E(26, D * .5), tz + 46), .7); st = E(EL * .985, 2.4)                                               # flagpole
-    for i in range(int((top - wh) / 1.2)): H.box(RUST, *E(EL - 3, 3.2), wh + i * 1.2, 1.5, .12, .10, ang)                                       # ladder with its two rails
-    for s in (-.75, .75): H.beam(RUST, (*E(EL - 3 + s, 3.2), wh), (*E(EL - 3 + s, 3.2), top + 6), .12)
-    for a in np.arange(3, EL, 7.0): H.beam(GALV, (*E(a, 1.2), wh), (*E(a, 1.2), wh + 3.6), .14)
-    for z in (1.8, 3.5): H.beam(GALV, (*E(0, 1.2), wh + z), (*E(EL, 1.2), wh + z), .10)
-    for i, a in enumerate((EL * .30, EL * .47, EL * .83)): H.beam(RUST, (*E(a, 3.6 + (0 if i else 1)), wh), (*E(a, 3.6 + (0 if i else 1)), top), .7); H.box(GALV, *E(a + 5, 2.2), wh, 3.2, 2.2, 3.5, ang)     # downpipes, vents
-    n0 = 4 + R * 3; b0, b1 = E(EL + .9, n0 - 8.5), E(EL + .9, n0 + 8.5); mesh('banner', [(*b0, wh + 14), (*b1, wh + 14), (*b1, top - 8), (*b0, top - 8)], [(0, 1, 2, 3)], mat('bannerm', (1, 1, 1), .85, img=T + '/banner.png', bump=.4, bcell=6), uv=[(0, 0), (1, 0), (1, 1), (0, 1)]); H.beam(STEEL, (*b0, top - 7.8), (*b1, top - 7.8), .5); H.beam(STEEL, (*b0, wh + 13.8), (*b1, wh + 13.8), .5)
-    n0, z, k = D - 19, 0.0, 0                                                                                                                   # the iron stair up the end wall
-    while z < top - 12: w0, w1 = (n0, n0 + 15) if k % 2 == 0 else (n0 + 15, n0); [H.beam(RUST, (*E(EL + o_, w0), z), (*E(EL + o_, w1), z + 11), .22, .9) for o_ in (1.0, 3.6)]; [H.beam(RUST, (*E(EL + o_, w0), z + 3.2), (*E(EL + o_, w1), z + 14.2), .12) for o_ in (1.0, 3.6)]; H.box(RUST, *E(EL + 2.3, w1 + (2 if k % 2 == 0 else -2)), z + 10.8, 3.4, 4.4, .25, ang); [H.box(RUST, *E(EL + 2.3, w0 + (w1 - w0) * q_ / 12), z + 11 * q_ / 12, 2.6, .8, .1, ang) for q_ in range(12)]; z += 11; k += 1
-    for o_, w_ in ((3.9, n0 - 4), (3.9, n0 + 19), (.6, n0 - 4), (.6, n0 + 19)): H.beam(RUST, (*E(EL + o_, w_), 0), (*E(EL + o_, w_), top - 2), .4)
-    p0, p1 = E(26, D * .8), E(-30, D + 95); H.beam(RUST, (*p0, tz - 22), (*p1, 60), 9, 10); H.beam(STEEL, (*p1, 0), (*p1, 62), 3); H.beam(STEEL, (*E(-34, D + 70), 0), (*p1, 60), 1.5)                       # the leg that fed the ships
+    if e_:                                                                                                                                      # --- the giant wall and the elevator
+        GI = mat('giant', (1, 1, 1), .93, img=T + '/giant.png', spec=.15, bump=.25, bcell=1.2); PC = mat('silo', (1, 1, 1), .93, img=T + '/conc.png', spec=.15); top = e_['top']
+        quad = lambda n, p, q_, z0, z1, m, uv: mesh(n, [(*p, z0), (*q_, z0), (*q_, z1), (*p, z1)], [(0, 1, 2, 3)], m, uv=uv)
+        quad('giantwall', E(0, .35), E(EL, .35), 0, wh, GI, [(0, 0), (1, 0), (1, wh / top), (0, wh / top)]); D = e_['depth']
+        for n, p, q_, L in (('ga', E(EL, .35), E(EL, D), D), ('gb', E(EL, D), E(0, D), EL), ('gc', E(0, D), E(0, .35), D)): quad(n, p, q_, 0, wh, PC, [(0, 0), (L / 96, 0), (L / 96, wh / 48), (0, wh / 48)])
+        mesh('ledge', [(*E(0, 0), wh), (*E(EL, 0), wh), (*E(EL, D), wh), (*E(0, D), wh)], [(0, 1, 2, 3)], OLD); H.box(YEL, *E(EL / 2, .25), wh - .45, EL, .5, .45, ang)
+        k = int(EL / 8); 
+        for i in range(k): w = EL / k; H.box(mat('padblue', tuple(np.array(pr) * .5), .7, var=.2, cell=5) if (i % 7) else mat('prim2', tuple(np.array(pr) * .72 + .004), .7, var=.2), *E((i + .5) * w, .16), 0.0, w - .08, .32, 8.0, ang)
+        H.box(YEL, *E(EL / 2, .16), 8.0, EL, .34, .16, ang)
+        ns = int(round(EL / e_['silo'])); R = EL / ns / 2; rows = int((D - 4) // (2 * R))
+        for r in range(rows):
+            for i in range(ns):
+                th = np.linspace(-math.pi, math.pi, 41); a = (2 * i + 1) * R + R * .995 * np.sin(th); n = 4 + R * (2 * r + 1) - R * .995 * np.cos(th); P = np.array([E(x, y) for x, y in zip(a, n)]); V = [(*p, z) for p in P for z in (wh, top)]; F = np.array([(2 * j, 2 * j + 2, 2 * j + 3, 2 * j + 1) for j in range(40)])
+                u = a / EL if r == 0 else (th / (2 * math.pi) * 80 + i * 31 + r * 17) / 96; vz = (wh / top, 1.0) if r == 0 else (0, (top - wh) / 48); fr = (np.abs(th) < math.pi / 2 + .2); uv = [((u[j], vz[0]), (u[j + 1], vz[0]), (u[j + 1], vz[1]), (u[j], vz[1])) for j in range(40)]; mesh(f'silo{r}{i}', V, F, GI if r == 0 else PC, uv=uv, smooth_=True)
+        H.box(OLD, *E(EL / 2, D / 2), wh, EL - R * 2, D - R * 2 - 6, top - wh - 1, ang); H.box(OLD, *E(EL / 2, D / 2 + 1.5), top, EL + 2, D - 3, 3, ang)
+        hz, tz = e_['house'], e_['tower']; bld(*E(EL * .56, D * .40), top + 3, EL * .88, 42, hz - top - 3, ang, 'mill', 6.5, 10.5); H.box(OLD, *E(EL * .56, D * .40), hz, EL * .88 + 2, 44, 1.6, ang)
+        bld(*E(26, D * .5), top + 3, 46, 58, tz - top - 3, ang, 'mill', 9, 13); H.box(OLD, *E(26, D * .5), tz, 48, 60, 2.2, ang); H.box(OLD, *E(26, D * .62), tz + 2, 18, 16, 14, ang); H.box(RUST, *E(EL * .80, D * .42), hz + 1.6, 14, 10, 9, ang); H.box(GALV, *E(EL * .62, D * .42), hz + 1.6, 9, 9, 6, ang)
+        for i in range(14): a = EL * .14 + i * EL * .062; H.box(RUST, *E(a, D * .40 - 21.3), top + 9 + 0 * i, 1.0, .5, 14, ang)
+        H.beam(STEEL, (*E(26, D * .5), tz), (*E(26, D * .5), tz + 46), .7); st = E(EL * .985, 2.4)                                               # flagpole
+        for i in range(int((top - wh) / 1.2)): H.box(RUST, *E(EL - 3, 3.2), wh + i * 1.2, 1.5, .12, .10, ang)                                       # ladder with its two rails
+        for s in (-.75, .75): H.beam(RUST, (*E(EL - 3 + s, 3.2), wh), (*E(EL - 3 + s, 3.2), top + 6), .12)
+        for a in np.arange(3, EL, 7.0): H.beam(GALV, (*E(a, 1.2), wh), (*E(a, 1.2), wh + 3.6), .14)
+        for z in (1.8, 3.5): H.beam(GALV, (*E(0, 1.2), wh + z), (*E(EL, 1.2), wh + z), .10)
+        for i, a in enumerate((EL * .30, EL * .47, EL * .83)): H.beam(RUST, (*E(a, 3.6 + (0 if i else 1)), wh), (*E(a, 3.6 + (0 if i else 1)), top), .7); H.box(GALV, *E(a + 5, 2.2), wh, 3.2, 2.2, 3.5, ang)     # downpipes, vents
+        n0 = 4 + R * 3; b0, b1 = E(EL + .9, n0 - 8.5), E(EL + .9, n0 + 8.5); mesh('banner', [(*b0, wh + 14), (*b1, wh + 14), (*b1, top - 8), (*b0, top - 8)], [(0, 1, 2, 3)], mat('bannerm', (1, 1, 1), .85, img=T + '/banner.png', bump=.4, bcell=6), uv=[(0, 0), (1, 0), (1, 1), (0, 1)]); H.beam(STEEL, (*b0, top - 7.8), (*b1, top - 7.8), .5); H.beam(STEEL, (*b0, wh + 13.8), (*b1, wh + 13.8), .5)
+        n0, z, k = D - 19, 0.0, 0                                                                                                                   # the iron stair up the end wall
+        while z < top - 12: w0, w1 = (n0, n0 + 15) if k % 2 == 0 else (n0 + 15, n0); [H.beam(RUST, (*E(EL + o_, w0), z), (*E(EL + o_, w1), z + 11), .22, .9) for o_ in (1.0, 3.6)]; [H.beam(RUST, (*E(EL + o_, w0), z + 3.2), (*E(EL + o_, w1), z + 14.2), .12) for o_ in (1.0, 3.6)]; H.box(RUST, *E(EL + 2.3, w1 + (2 if k % 2 == 0 else -2)), z + 10.8, 3.4, 4.4, .25, ang); [H.box(RUST, *E(EL + 2.3, w0 + (w1 - w0) * q_ / 12), z + 11 * q_ / 12, 2.6, .8, .1, ang) for q_ in range(12)]; z += 11; k += 1
+        for o_, w_ in ((3.9, n0 - 4), (3.9, n0 + 19), (.6, n0 - 4), (.6, n0 + 19)): H.beam(RUST, (*E(EL + o_, w_), 0), (*E(EL + o_, w_), top - 2), .4)
+        p0, p1 = E(26, D * .8), E(-30, D + 95); H.beam(RUST, (*p0, tz - 22), (*p1, 60), 9, 10); H.beam(STEEL, (*p1, 0), (*p1, 62), 3); H.beam(STEEL, (*E(-34, D + 70), 0), (*p1, 60), 1.5)                       # the leg that fed the ships
     # --- the low fence
-    s, P, L = fline(pl); h = np.interp(s, pl.W[:, 0], pl.W[:, 1]); h[0] = h[s > -23.6][0] if len(h) else 9; h[s < -23.4] = 9; tot = L[-1]; V = []; F = []; uv = []; PAD = mat('padwall', (1, 1, 1), .65, img=T + '/pad.png', spec=.25)
+    s, P, L = fline(pl); h = np.interp(s, pl.W[:, 0], pl.W[:, 1]); ph_ = padh(pl); (h.__setitem__(slice(None), np.where(s < -23.4, 9, h)) if e_ else None); tot = L[-1]; V = []; F = []; uv = []; PAD = mat('padwall', (1, 1, 1), .65, img=T + '/pad.png', spec=.25)
     for i in range(len(s)): V += [(*P[i], 0), (*P[i], h[i])]
-    for i in range(len(s) - 1): F.append((2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1)); uv.append([(L[i] / tot, 0), (L[i + 1] / tot, 0), (L[i + 1] / tot, h[i + 1] / 9), (L[i] / tot, h[i] / 9)])
+    for i in range(len(s) - 1): F.append((2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1)); uv.append([(L[i] / tot, 0), (L[i + 1] / tot, 0), (L[i + 1] / tot, h[i + 1] / ph_), (L[i] / tot, h[i] / ph_)])
     mesh('fence', V, F, PAD, uv=uv); Np = []
     for i in range(len(s) - 1): a, b = P[i], P[i + 1]; o = np.array([-(b - a)[1], (b - a)[0]]); o /= np.hypot(*o); H.beam(YEL, (*(a + o * .18), h[i] - .13), (*(b + o * .18), h[i + 1] - .13), .36, .26); H.beam(CONC, (*(a + o * .55), h[i] / 2 - .3), (*(b + o * .55), h[i + 1] / 2 - .3), .6, (h[i] + h[i + 1]) / 2 - .5)
     PO = mat('pole', (.95, .62, .04), .45, em=N(0, .25) or .0001, emc=(1, .65, .05))
-    for sx, ph in ((-45, wh + 38), (45, 58)):                                                                                                    # foul poles with their screens
-        x, y = pol(sx, float(pl.fence(sx))); r = math.radians(sx); H.beam(PO, (x, y, 0), (x, y, ph), .55); u = np.array([-math.copysign(R2, sx), R2]) * 0 + np.array([-math.sin(r) * 0, 0]); f = np.array([math.copysign(1, -sx) * R2, R2]) * 2.2; z0 = 10 if sx > 0 else wh + 1
+    for sx, ph in ((-45, wh + 38 if e_ else 58), (45, 58)):                                                                                                    # foul poles with their screens
+        x, y = pol(sx, float(pl.fence(sx))); r = math.radians(sx); H.beam(PO, (x, y, 0), (x, y, ph), .55); u = np.array([-math.copysign(R2, sx), R2]) * 0 + np.array([-math.sin(r) * 0, 0]); f = np.array([math.copysign(1, -sx) * R2, R2]) * 2.2; z0 = 10 if sx > 0 or not e_ else wh + 1
         H.beam(PO, (x + f[0], y + f[1], z0), (x + f[0], y + f[1], ph - 1), .16); [H.beam(PO, (x, y, z), (x + f[0], y + f[1], z), .10) for z in np.arange(z0, ph, 1.6)]
     # --- seats
     SHOW = []; SEATS = []; RAIL = GALV; NOSE = mat('nose', (.62, .60, .55), .8, var=.1); SLAB = {}
@@ -225,11 +230,12 @@ def build(pl, T, night, fine=False, view='high'):
     ey = c['eye']; a, b = ey['spray']; s_ = np.linspace(a, b, 6); P0, P1 = pl.fence_xy(s_), pl.fence_xy(s_) + np.array([0, ey['back']]); H.strip(GRN, [(*p, ey['h'] / 2) for p in P1], 1.2, ey['h'])
     mesh('eyelawn', [(*p, 0 + 3) for p in P0 + (0, 1.2)] + [(*p, 9) for p in P1], [(i, i + 1, 6 + i + 1, 6 + i) for i in range(5)], mat('ivy', (.018, .05, .018), .9, var=.5, cell=1.5, bump=1.0, bcell=.8)); [H.beam(GRN, (*p0, 4), (*p1, 6), .8, 9) for p0, p1 in ((P0[0], P1[0]), (P0[-1], P1[-1]))]
     for p in P1[::1]: H.beam(STEEL, (*(p + (0, 12)), 0), (*(p + (0, 1)), ey['h'] - 4), .8)
-    bp = c['bullpens']; s_ = np.array(bp['spray'], float); Q0, Q1 = pl.fence_xy(s_); o = np.array([-(Q1 - Q0)[1], (Q1 - Q0)[0]]); LB = np.hypot(*o); o /= LB; be = (Q1 - Q0) / LB; Bp = lambda a, n: Q0 + be * a + o * n; dp = bp['depth']; ba = math.atan2(be[1], be[0]); H.box(mat('penturf', (.045, .10, .025), .95, var=.35, cell=5, bump=.4), *Bp(LB / 2, dp / 2 + 1), -.5, LB, dp, .5, ba); PD = mat('pendirt', (.30, .155, .085), .95, var=.25, cell=3, bump=.4)
-    for i, n in enumerate((8, 15, 24, 31)): H.box(PD, *Bp(LB / 2, n), 0, 74, 4.6, .05, ba); H.box(PD, *Bp(LB / 2 - 32, n), 0, 9, 5, .5, ba); H.box(WHITE, *Bp(LB / 2 + 28.5, n), .02, 1.4, 1.4, .06, ba)
-    for n in (19.5, dp + 1): H.beam(GALV, (*Bp(0, n), 8), (*Bp(LB, n), 8), .14); mesh('penfence', [(*Bp(0, n), 0), (*Bp(LB, n), 0), (*Bp(LB, n), 8), (*Bp(0, n), 8)], [(0, 1, 2, 3)], mat('mesh', (.25, .27, .28), .6, alpha=.3)); [H.beam(GALV, (*Bp(a, n), 0), (*Bp(a, n), 8), .16) for a in np.arange(0, LB, 10)]
-    for i, n in enumerate((3.5, dp - 2)): H.box(WOOD, *Bp(LB * .3, n), 1.3, 40, 1.4, .2, ba); H.box(PRIM if not i else GRN, *Bp(LB * .3, n + (0 if i else 0)), 7.6, 44, 6, .3, ba); [PL.append((*Bp(LB * .3 + a, n), -.1, ba + (0 if not i else math.pi), 'sit', not i)) for a in np.arange(-16, 17, 4.5) if g.random() < .8]
-    PL += [(*Bp(LB / 2 - 32, 8), .5, ba - math.pi / 2, 'pitch', True), (*Bp(LB / 2 + 31, 8), 0, ba + math.pi / 2, 'catch', True), (*Bp(LB / 2 - 36, 12), 0, ba - 1.2, 'stand', True)]
+    if c.get('bullpens'):
+        bp = c['bullpens']; s_ = np.array(bp['spray'], float); Q0, Q1 = pl.fence_xy(s_); o = np.array([-(Q1 - Q0)[1], (Q1 - Q0)[0]]); LB = np.hypot(*o); o /= LB; be = (Q1 - Q0) / LB; Bp = lambda a, n: Q0 + be * a + o * n; dp = bp['depth']; ba = math.atan2(be[1], be[0]); H.box(mat('penturf', (.045, .10, .025), .95, var=.35, cell=5, bump=.4), *Bp(LB / 2, dp / 2 + 1), -.5, LB, dp, .5, ba); PD = mat('pendirt', (.30, .155, .085), .95, var=.25, cell=3, bump=.4)
+        for i, n in enumerate((8, 15, 24, 31)): H.box(PD, *Bp(LB / 2, n), 0, 74, 4.6, .05, ba); H.box(PD, *Bp(LB / 2 - 32, n), 0, 9, 5, .5, ba); H.box(WHITE, *Bp(LB / 2 + 28.5, n), .02, 1.4, 1.4, .06, ba)
+        for n in (19.5, dp + 1): H.beam(GALV, (*Bp(0, n), 8), (*Bp(LB, n), 8), .14); mesh('penfence', [(*Bp(0, n), 0), (*Bp(LB, n), 0), (*Bp(LB, n), 8), (*Bp(0, n), 8)], [(0, 1, 2, 3)], mat('mesh', (.25, .27, .28), .6, alpha=.3)); [H.beam(GALV, (*Bp(a, n), 0), (*Bp(a, n), 8), .16) for a in np.arange(0, LB, 10)]
+        for i, n in enumerate((3.5, dp - 2)): H.box(WOOD, *Bp(LB * .3, n), 1.3, 40, 1.4, .2, ba); H.box(PRIM if not i else GRN, *Bp(LB * .3, n + (0 if i else 0)), 7.6, 44, 6, .3, ba); [PL.append((*Bp(LB * .3 + a, n), -.1, ba + (0 if not i else math.pi), 'sit', not i)) for a in np.arange(-16, 17, 4.5) if g.random() < .8]
+        PL += [(*Bp(LB / 2 - 32, 8), .5, ba - math.pi / 2, 'pitch', True), (*Bp(LB / 2 + 31, 8), 0, ba + math.pi / 2, 'catch', True), (*Bp(LB / 2 - 36, 12), 0, ba - 1.2, 'stand', True)]
     bo = c['board']; bc = pl.fence_xy(float(bo['spray'])) * (1 + bo['back'] / float(pl.fence(bo['spray']))); f = -bc / np.hypot(*bc) + np.array([-.05, 0]); f /= np.hypot(*f); r = np.array([-f[1], f[0]]); ra = math.atan2(r[1], r[0]); w, hh, z = bo['w'], bo['h'], bo['z']; p, q_ = bc - r * w / 2, bc + r * w / 2
     mesh('board', [(*(p + f * 2.6), z), (*(q_ + f * 2.6), z), (*(q_ + f * 2.6), z + hh), (*(p + f * 2.6), z + hh)], [(0, 1, 2, 3)], mat('boardm', (0, 0, 0), .4, img=T + ('/board.png' if night else '/boardday.png'), em=N(1.5, 2.2)), uv=[(0, 0), (1, 0), (1, 1), (0, 1)]); H.box(STEEL, *bc, z - 1.5, w + 3, 5, hh + 3, ra)
     q8 = lambda k_: bc + r * w * k_; mesh('parksign', [(*(q8(-.42) + f * 2.7), z + hh + 2.4), (*(q8(.42) + f * 2.7), z + hh + 2.4), (*(q8(.42) + f * 2.7), z + hh + 8.9), (*(q8(-.42) + f * 2.7), z + hh + 8.9)], [(0, 1, 2, 3)], mat('parkm', (1, 1, 1), .6, img=T + '/park.png', em=N(.02, 1.6)), uv=[(0, 0), (1, 0), (1, 1), (0, 1)]); [H.beam(STEEL, (*(q8(k_) + f * 2), z + hh), (*(q8(k_) + f * 2), z + hh + 9), .4) for k_ in np.linspace(-.42, .42, 7)]
@@ -238,8 +244,9 @@ def build(pl, T, night, fine=False, view='high'):
         for d in (0, -14): H.beam(STEEL, (*(q8(k_) + f * d), 0), (*(q8(k_) + f * d), z + (hh if d == 0 else 8)), 1.5)
         for zz in np.arange(4, z - 6, 14): H.beam(STEEL, (*q8(k_), zz), (*(q8(k_) - f * 14), zz + 14), .6)
     for zz in np.arange(6, z - 12, 14): H.beam(STEEL, (*q8(-.44), zz), (*q8(.44), zz), .8); [H.beam(STEEL, (*q8(-.44 + i * .22), zz), (*q8(-.22 + i * .22), zz + 14), .4) for i in range(4)]
-    ck = c['clock']; p = pl.fence_xy(float(ck['spray'])) * (1 + ck['back'] / 400); f2 = -p / np.hypot(*p); H.box(BRICK, *p, 0, 11, 11, 46, 0); H.box(CORN, *p, 46, 13, 13, 1.6, 0); H.box(BRICK, *p, 47, 10, 10, 13, 0); H.box(CORN, *p, 60, 12.5, 12.5, 1.4, 0); mesh('spire', [(p[0] - 6, p[1] - 6, 61), (p[0] + 6, p[1] - 6, 61), (p[0] + 6, p[1] + 6, 61), (p[0] - 6, p[1] + 6, 61), (*p, 76)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], mat('copper', (.13, .28, .23), .7, var=.3, cell=3))   # the old customs clock
-    th = np.linspace(0, 2 * math.pi, 41)[:-1]; mesh('dial', [(p[0] + 4 * math.cos(t), p[1] - 5.08, 53.5 + 4 * math.sin(t)) for t in th], [tuple(range(40))], mat('dial', (.85, .82, .7), .5, em=N(.05, 1.8), emc=(1, .86, .6))); [H.beam(DARK, (p[0], p[1] - 5.2, 53.5), (p[0] + l * math.sin(a), p[1] - 5.2, 53.5 + l * math.cos(a)), .28) for l, a in ((2.3, 4.55), (3.4, 4.3))]
+    if c.get('clock'):
+        ck = c['clock']; p = pl.fence_xy(float(ck['spray'])) * (1 + ck['back'] / 400); f2 = -p / np.hypot(*p); H.box(BRICK, *p, 0, 11, 11, 46, 0); H.box(CORN, *p, 46, 13, 13, 1.6, 0); H.box(BRICK, *p, 47, 10, 10, 13, 0); H.box(CORN, *p, 60, 12.5, 12.5, 1.4, 0); mesh('spire', [(p[0] - 6, p[1] - 6, 61), (p[0] + 6, p[1] - 6, 61), (p[0] + 6, p[1] + 6, 61), (p[0] - 6, p[1] + 6, 61), (*p, 76)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], mat('copper', (.13, .28, .23), .7, var=.3, cell=3))   # the old customs clock
+        th = np.linspace(0, 2 * math.pi, 41)[:-1]; mesh('dial', [(p[0] + 4 * math.cos(t), p[1] - 5.08, 53.5 + 4 * math.sin(t)) for t in th], [tuple(range(40))], mat('dial', (.85, .82, .7), .5, em=N(.05, 1.8), emc=(1, .86, .6))); [H.beam(DARK, (p[0], p[1] - 5.2, 53.5), (p[0] + l * math.sin(a), p[1] - 5.2, 53.5 + l * math.cos(a)), .28) for l, a in ((2.3, 4.55), (3.4, 4.3))]
     # --- lights
     LAMP = mat('lamp', (.42, .45, .48) if not night else (.9, .92, .95), .2, em=N(.0001, 60), emc=(1, .96, .88)); CAN = mat('can', (.32, .33, .35), .5, metal=.5); LP = []
     for l in c['lights']:
