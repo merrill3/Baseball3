@@ -1,0 +1,2 @@
+a season, s of processor time: head 78.2 79.16 82.25 75.44 70.55 | build 69.28 69.48 73.13 78.9 66.75 | fastest 70.55 66.75 -5.4 %
+exit 0, 707 s

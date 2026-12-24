@@ -1,0 +1,27 @@
+runs  g ladders (0 s)
+runs  g worth (4 s)
+runs  g save (3 s)
+runs  g time (8 s)
+runs  g gametest (1 s)
+runs  g tests (23 s)
+runs  g boot-check (1 s)
+runs  g seasontest (54 s)
+
+tools/lib/audit/r24-04b5/rule.json: 12 gates, 148 guards, 11 read   (note: more than about eight gates, map rule 1)
+note: 1 gives no interval for MLB's value
+note: 2 gives no interval for MLB's value
+note: 3 gives no interval for MLB's value
+note: 4 gives no interval for MLB's value
+note: 5 gives no interval for MLB's value
+note: 6 gives no interval for MLB's value
+note: 3 mean gives no interval for MLB's value
+note: 4 mean gives no interval for MLB's value
+note: 5 mean gives no interval for MLB's value
+note: 6 place gives no interval for MLB's value
+note: 6 height gives no interval for MLB's value
+note: 6 chase+waste gives no interval for MLB's value
+STOP  seeds: judge seed 257-268 is spent: R2.4 step 4b5's trial, the one read of its frozen point
+
+28 faults: not ready to send
+ruled, 2025 alone: 27; other faults: 1
+exit 1, 63 s

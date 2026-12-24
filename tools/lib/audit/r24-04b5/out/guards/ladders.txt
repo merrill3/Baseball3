@@ -1,57 +1,19 @@
-node:internal/modules/cjs/loader:1433
-  throw err;
-  ^
+season 2027 (seed 58): 2430 games, 713154 pitches, 87.2 s
+season 2028 (seed 59): 2430 games, 711120 pitches, 86.2 s
+pass 1: 2227 player-seasons
+pass 2: 1424274 pitches -> /tmp/batladder-7LY46D/tables/players.json.gz
+batladder: 8278 pitches unmatched, 63 without a run value
+season 2027 (seed 58): 2430 games, 707607 pitches, 87.8 s
+season 2028 (seed 59): 2430 games, 709213 pitches, 81.5 s
+pass 1: 2246 player-seasons
+pass 2: 1416820 pitches -> /tmp/batladder-UE2CLA/tables/players.json.gz
+batladder: 8272 pitches unmatched, 61 without a run value
+batladder: 592 s
+Drift check against the base (R2.4 step 4: ladders on commit 98ab2e0 (step 3's arsenals))
+  bat ladder: before 73 / 29 / 5, after 74 / 28 / 5 (pass / miss / not built)
+  pitch ladder: before 120 / 25 / 0, after 115 / 30 / 0 (pass / miss / not built)
 
-Error: Cannot find module '/tmp/claude-0/s/018700553603/scratchpad/plain/tools/pitchladder.js'
-    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
-    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
-    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
-    at Function._load (node:internal/modules/cjs/loader:1216:25)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
-    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
-    at node:internal/main/run_main_module:36:49 {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: []
-}
+  pitch|R21f.hanger.SL: pass -> miss
 
-Node.js v22.24.0
-node:internal/modules/cjs/loader:1433
-  throw err;
-  ^
-
-Error: Cannot find module '/tmp/claude-0/s/018700553603/scratchpad/plain/tools/batladder.js'
-    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
-    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
-    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
-    at Function._load (node:internal/modules/cjs/loader:1216:25)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
-    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
-    at node:internal/main/run_main_module:36:49 {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: []
-}
-
-Node.js v22.24.0
-node:fs:440
-    return binding.readFileUtf8(path, stringToFlags(options.flag));
-                   ^
-
-Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/018700553603/scratchpad/lad/bat.json'
-    at Object.readFileSync (node:fs:440:20)
-    at read (/home/user/Baseball3/tools/driftcheck.js:58:37)
-    at Array.map (<anonymous>)
-    at list (/home/user/Baseball3/tools/driftcheck.js:59:94)
-    at fromFlags (/home/user/Baseball3/tools/driftcheck.js:108:17)
-    at main (/home/user/Baseball3/tools/driftcheck.js:156:39)
-    at Object.<anonymous> (/home/user/Baseball3/tools/driftcheck.js:171:1)
-    at Module._compile (node:internal/modules/cjs/loader:1781:14)
-    at Object..js (node:internal/modules/cjs/loader:1913:10)
-    at Module.load (node:internal/modules/cjs/loader:1505:32) {
-  errno: -2,
-  code: 'ENOENT',
-  syscall: 'open',
-  path: '/tmp/claude-0/s/018700553603/scratchpad/lad/bat.json'
-}
-
-Node.js v22.24.0
-exit 0, 0 s
+1 unnamed move(s): explain each in the report or report it as a miss
+exit 0, 592 s

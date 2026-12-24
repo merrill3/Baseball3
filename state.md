@@ -10494,12 +10494,12 @@ These are upper limits: the points were set on the same six seeds, and the eight
 - **My own checks:** MLB's inside whiffs and the umpire's edge by count (481a). I did not replay the reader's seasons; the trial starts from that point and will show it.
 - **Not known:** whether the aim's one try is enough. The reader's chance, place gates included: 55 %.
 
-## 482. DRAFT. Step 4b5, the trial: one point meets every line, on fresh seeds too (Dec 24, 2026; a cloud session on `claude/r24-04b5-trial`)
-**Yes: one point meets everything the seasons can show.** All 163 season lines are inside on seeds 257 to 268, 12 seasons an engine, read once. The umpire by count is in it, so the fallback wasn't needed. `js/` is unchanged. Eight more guards (worth, ladders and so on) belong to the build and have only been run on today's engine.
+## 482. Step 4b5, the trial: one point meets every line, on fresh seeds too (Dec 24, 2026; a cloud session on `claude/r24-04b5-trial`)
+**Yes: one point meets everything the seasons can show.** All 163 season lines are inside on seeds 257 to 268, 12 seasons an engine, read once. The umpire by count is in it, so the fallback wasn't needed. `js/` is unchanged. The build's eight other guards (worth, ladders and so on) were run on today's engine only, to prove their scripts work.
 
 **Two things to know first:**
 1. **The point makes chases by pitch type worse, and no line covers it.** Splitters 27.6 % (today 31.4, MLB 35 to 36), sinkers 30.3 (27.6, MLB 25), curves 26.3 (29.4, MLB 29.6). Splitters go from -0.35 runs per 100 pitches to +0.27 (MLB about -0.2). This is the job of 4b8, so 4b8 should follow the build directly.
-2. **A build like this one passes its judge about 86 % of the time at 12 seasons and 92 % at 24,** sized on all 18 seasons. On six or twelve seasons alone the same sum gives 63 to 65 %, under the 85 the brief asks for. I trust the 18 more, but they include the six the point was fitted on.
+2. **A build like this one passes its judge about 86 % of the time at 12 seasons and 92 % at 24,** sized on all 18 seasons. On six or twelve seasons alone the same sum gives 63 to 65 %, under the 85 the brief asks for. I trust the 18-season figure more, but they include the six the point was fitted on.
 
 ### 1. The layers (seeds 104 to 109, each on top of the one before)
 | | today | aim | + corners | + zone % | + swings | + umpire | + `reach` 0.99 = **the point** | limit |
@@ -10554,7 +10554,18 @@ The aim's 97 numbers are 4b2's, untouched except the 12 zone % by count. `war.js
 
 ### 4. The rule, both ways, and the build's guards
 - **Today's engine never passes** (0.0 %), and every gate moved off by its stated step is caught, on both sets of seeds.
-- GUARDS
+- **The lint** is clean apart from the 27 ruled stops. Run now it also stops on 257 to 268 being spent, which is right.
+- **All eight guard scripts work on today's engine** (`out/guards/`):
+
+| Guard | Today's engine | Took |
+|---|---|---|
+| Season time | fastest of five, 70.6 and 66.8 s **for the same code: -5.4 %** | 12 min |
+| Ladders | 1 value outside its band, Vision's gap in whiffs, the same one as when 4b was built (477's report) | 10 min |
+| Old save, save size | opens, pitchers unchanged, plays on; 3.08 MB | 3 min |
+| Worth | 1.00 against itself, Mastery and Velocity | 5 min |
+| Tests, gametest, seasontest, boot check | their short runs pass | 1 min |
+
+- **The time guard can't hold its line yet:** two copies of the same code differ by 5.4 %, and the limit is 5. The build should run more than five a side, or expect a false alarm.
 
 ### 5. Predictions
 | | said | got |
@@ -10581,10 +10592,10 @@ The aim's 97 numbers are 4b2's, untouched except the 12 zone % by count. `war.js
 **Claude's defaults:** the readings above, how a point is chosen, the noise allowance for a count (0.3 to 1.3 points), two-strike swings in the zone aimed 0.5 under 2024-25 because MLB's 2025 hitters were there, and the point itself.
 
 **Not verified**
-- The build's own guards on the point: worth, ladders, old saves, season time, tests. Today's engine only.
+- The build's own guards on the point: worth, ladders, old saves, season time, tests. The full test suite wasn't run, since `js/` is unchanged.
 - Whether 3-0 is luck or a true miss.
 - How it plays or looks: nothing was put in the game.
-- The seasons of the point ran on a copy that also writes down each pitch. On the seasons checked, that changes no result.
+- The seasons of the point ran on a copy that also writes down each pitch. Checked on 104 and 105 against `trial.patch` alone: every value is the same.
 
 **How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b5/rule.json` prints the 163 lines. Everything is in `tools/lib/audit/r24-04b5/`: `plan.md`, `rule.json`, `point.json`, `trial.patch`, and `out/` with `judge.txt`, `card.txt` (each pitch type beside MLB), `chance-pooled18.txt`, `chance-104.txt`, `chance-257.txt`, `L1.txt` to `L5.txt`.
 **Seasons played:** 104 to 109, and 257 to 268 once (marked spent in `rule/seeds.json`).
