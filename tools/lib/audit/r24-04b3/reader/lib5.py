@@ -20,10 +20,12 @@ def engine(folder, arm, seeds=range(104, 110)):
     return shape({k: np.concatenate([x[k] for x in out]) for k in out[0]}, BOT, TOP)
 def rate(y, m): return 100 * float(np.mean(y[m]))
 def totals(d): l = d['last']; f = d['c'] == 0; return dict(bb=rate(d['end'] == 1, l), k=rate(d['end'] == 2, l), fps=100 - rate(np.isin(d['o'], (0, 6)), f), woba=1000 * d['w'][l].mean())
-# like places: MLB's plain rate in the cell of each of the engine's pitches; a cell thinner than 25 takes the rate without the count, moved by the count's own average. No curve is fitted.
+# like places: MLB's rate in the cell of each of the engine's pitches
 XE = np.r_[-9, np.arange(-1.73, 1.75, .1), 9]; VE = np.r_[-9, -.45, -.3, -.2, -.14, -.09, -.045, 0, .045, .09, .14, .25, .5, .75, .86, .91, .955, 1, 1.045, 1.09, 1.14, 1.2, 1.3, 1.45, 9]
 def cell(d): return (np.searchsorted(XE, d['u']) * 40 + np.searchsorted(VE, d['v'])) * 3 + d['g']
-def like(M, E, y, mm, em):                                             # y(d): the outcome; mm, em: which pitches count; gives MLB's rate at each of the engine's pitches
-    N = 40 * 40 * 3; cm, ce = cell(M)[mm], cell(E)[em]; ym = y(M)[mm].astype(float); xm, xe = M['c'][mm], E['c'][em]
-    n = np.bincount(xm * N + cm, minlength=12 * N); k = np.bincount(xm * N + cm, ym, 12 * N); n0, k0 = np.bincount(cm, minlength=N), np.bincount(cm, ym, N); p0 = (k0 + ym.mean() * .5) / (n0 + .5); lift = np.bincount(xm, ym - p0[cm], 12) / np.bincount(xm, minlength=12)
-    i = xe * N + ce; return np.where(n[i] >= 25, k[i] / np.maximum(1, n[i]), np.clip(p0[ce] + lift[xe], 0, None))
+def like(M, E, y, mm, em, prior=12):                                  # y(d): the outcome; mm, em: which pitches count; gives MLB's rate at each of the engine's pitches
+    # Each cell x count: MLB's plain rate there, held by `prior` pitches of a guess: the cell's rate in all counts, moved on the log odds by its count's own amount in that band of distance.
+    N = 40 * 40 * 3; cm, ce = cell(M)[mm], cell(E)[em]; ym = y(M)[mm].astype(float); xm, xe = M['c'][mm], E['c'][em]; band = lambda d, m: np.searchsorted([-.4, -.15, 0, .2, .5, .9], d['e'][m]); bm, be = xm * 7 + band(M, mm), xe * 7 + band(E, em)
+    n = np.bincount(xm * N + cm, minlength=12 * N); k = np.bincount(xm * N + cm, ym, 12 * N); n0, k0 = np.bincount(cm, minlength=N), np.bincount(cm, ym, N); p0 = np.clip((k0 + ym.mean()) / (n0 + 1), 1e-4, 1 - 1e-4); lo = np.log(p0 / (1 - p0)); A = np.zeros(84); sg = lambda x: 1 / (1 + np.exp(-x)); kb = np.bincount(bm, ym, 84)
+    for _ in range(12): p = sg(lo[cm] + A[bm]); A += np.clip((kb - np.bincount(bm, p, 84)) / (np.bincount(bm, p * (1 - p), 84) + 1), -2, 2)
+    i = xe * N + ce; return (k[i] + prior * sg(lo[ce] + A[be])) / (n[i] + prior)

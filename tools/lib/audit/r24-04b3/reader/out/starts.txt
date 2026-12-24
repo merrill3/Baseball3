@@ -1,0 +1,7 @@
+MLB 2022: pitches a start 84.9, batters a start 21.94 (4860 starts), pitches a batter all pitchers 3.893
+MLB 2023: pitches a start 85.2, batters a start 21.90 (4860 starts), pitches a batter all pitchers 3.907
+MLB 2024: pitches a start 85.5, batters a start 22.05 (4858 starts), pitches a batter all pitchers 3.893
+MLB 2025: pitches a start 85.1, batters a start 21.95 (4860 starts), pitches a batter all pitchers 3.886
+MLB 2026: pitches a start 83.2, batters a start 21.45 (4858 starts), pitches a batter all pitchers 3.890
+today starter_pitches_per_start 87.341 pitches_per_pa 3.864 starter_ip_per_start 5.357 runs 4.392 obp 0.314 errors 0.444
+B starter_pitches_per_start 87.352 pitches_per_pa 3.853 starter_ip_per_start 5.355 runs 4.434 obp 0.315 errors 0.443
