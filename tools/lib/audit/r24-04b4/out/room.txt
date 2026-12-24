@@ -1,0 +1,54 @@
+== probe season 104
+surface error (rms): [0.12, 0.05, 0.4, 0.03, 0.06, 0.1, 0.04, 0.05, 0.04, 0.05, 0.02] limits [2.0, 2.62, 3.37, 2.0, 2.0, 2.0, 0.72, 3.02]
+every gate inside 0.7 of its limit: no point
+every gate inside 0.85 of its limit: the least walks: 1 +0.10 2 +1.33 3 +0.05 4 -1.53 5 +1.69 6 +1.61 7a -0.31 7b -0.06 walks +0.97 K -0.18 first -2.23 at [0.423, 0.004, 0.879, 0.11, 1.248]; first pitch at best -2.23
+every gate inside 1.0 of its limit: the least walks: 1 +0.34 2 +2.59 3 +2.02 4 -1.50 5 +1.90 6 +1.62 7a -0.14 7b +0.03 walks +0.66 K +0.09 first -1.74 at [0.422, 0.012, 0.9, 0.118, 1.247]; first pitch at best -1.25
+walks +0.37, worst gate     [0.407, 0.014, 1.04, 0.162, 1.219] | 1:+0.49 2:+3.12 3:+3.89 4:-1.98 5:+2.45 6:+1.14 7a:+0.31 7b:+0.40 | walks +0.38 K +0.26 first -1.33 | worst 1.23, squares 5.83
+walks +0.37, sum of squares [0.446, 0.018, 1.057, 0.173, 1.25] | 1:+0.21 2:+3.20 3:+1.45 4:-1.89 5:+2.55 6:+1.07 7a:+0.44 7b:+0.05 | walks +0.35 K +0.37 first -1.44 | worst 1.27, squares 4.88
+walks +0.50, worst gate     [0.468, 0.019, 0.951, 0.114, 1.059] | 1:+0.04 2:+3.01 3:-0.29 4:-2.07 5:+2.30 6:+1.93 7a:-0.09 7b:+2.39 | walks +0.50 K -0.47 first -0.73 | worst 1.15, squares 5.29
+walks +0.50, sum of squares [0.426, 0.009, 0.982, 0.148, 1.226] | 1:+0.20 2:+2.15 3:+1.21 4:-1.50 5:+2.63 6:+1.72 7a:+0.42 7b:+0.47 | walks +0.50 K +0.03 first -1.65 | worst 1.31, squares 4.20
+walks +0.70, worst gate     [0.422, 0.012, 0.9, 0.118, 1.247] | 1:+0.30 2:+2.61 3:+2.21 4:-1.47 5:+1.94 6:+1.69 7a:-0.11 7b:-0.00 | walks +0.65 K +0.11 first -1.73 | worst 0.99, squares 3.66
+walks +0.70, sum of squares [0.418, 0.004, 1.021, 0.157, 1.242] | 1:+0.16 2:+1.52 3:+0.73 4:-1.95 5:+2.29 6:+1.07 7a:+0.21 7b:+0.07 | walks +0.71 K -0.00 first -2.00 | worst 1.14, squares 3.02
+surface error (rms): [0.12, 0.05, 0.4, 0.03, 0.06, 0.1, 0.04, 0.05, 0.04, 0.05, 0.02] limits [2.0, 2.62, 3.37, 2.0, 2.0, 2.0, 0.72, 3.02]
+every gate inside 0.7 of its limit: no point
+every gate inside 0.85 of its limit: the least walks: 1 +0.10 2 +1.33 3 +0.05 4 -1.53 5 +1.69 6 +1.61 7a -0.31 7b -0.06 walks +0.97 K -0.18 first -2.23 at [0.423, 0.004, 0.879, 0.11, 1.248]; first pitch at best -2.23
+every gate inside 1.0 of its limit: the least walks: 1 +0.34 2 +2.59 3 +2.02 4 -1.50 5 +1.90 6 +1.62 7a -0.14 7b +0.03 walks +0.66 K +0.09 first -1.74 at [0.422, 0.012, 0.9, 0.118, 1.247]; first pitch at best -1.25
+walks +0.30, worst gate     [0.438, 0.019, 1.038, 0.138, 1.005] | 1:+0.30 2:+3.40 3:+2.29 4:-2.45 5:+2.64 6:+1.66 7a:+0.14 7b:+3.09 | walks +0.30 K -0.47 first -0.28 | worst 1.32, squares 7.19
+walks +0.30, sum of squares [0.479, 0.027, 1.032, 0.138, 1.055] | 1:+0.12 2:+4.08 3:+0.61 4:-2.49 5:+2.38 6:+1.36 7a:+0.01 7b:+2.36 | walks +0.31 K -0.21 first -0.37 | worst 1.56, squares 6.50
+walks +0.37, worst gate     [0.438, 0.019, 1.038, 0.138, 1.005] | 1:+0.30 2:+3.40 3:+2.29 4:-2.45 5:+2.64 6:+1.66 7a:+0.14 7b:+3.09 | walks +0.30 K -0.47 first -0.28 | worst 1.32, squares 7.19
+walks +0.37, sum of squares [0.478, 0.024, 0.938, 0.109, 1.034] | 1:+0.07 2:+3.67 3:+0.06 4:-1.98 5:+2.40 6:+2.18 7a:-0.06 7b:+2.77 | walks +0.37 K -0.45 first -0.40 | worst 1.40, squares 6.43
+== probe season 105
+surface error (rms): [0.12, 0.05, 0.4, 0.03, 0.06, 0.11, 0.04, 0.06, 0.04, 0.05, 0.02] limits [2.0, 2.62, 3.37, 2.0, 2.0, 2.0, 0.61, 2.82]
+every gate inside 0.7 of its limit: no point
+every gate inside 0.85 of its limit: no point
+every gate inside 1.0 of its limit: the least walks: 1 +0.35 2 +2.51 3 +2.15 4 -1.88 5 +1.74 6 +1.18 7a -0.24 7b -0.24 walks +0.67 K +0.13 first -1.73 at [0.422, 0.012, 0.9, 0.118, 1.247]; first pitch at best -1.30
+walks +0.37, worst gate     [0.446, 0.018, 1.057, 0.173, 1.25] | 1:+0.22 2:+3.12 3:+1.57 4:-2.26 5:+2.39 6:+0.64 7a:+0.34 7b:-0.22 | walks +0.37 K +0.40 first -1.43 | worst 1.20, squares 4.78
+walks +0.37, sum of squares [0.46, 0.02, 0.986, 0.145, 1.197] | 1:+0.13 2:+3.16 3:+0.69 4:-2.04 5:+2.42 6:+1.25 7a:+0.23 7b:+0.54 | walks +0.38 K +0.13 first -1.17 | worst 1.21, squares 4.57
+walks +0.50, worst gate     [0.484, 0.021, 0.956, 0.136, 1.214] | 1:-0.04 2:+2.96 3:-1.22 4:-1.98 5:+2.21 6:+1.24 7a:+0.08 7b:+0.26 | walks +0.49 K +0.10 first -1.38 | worst 1.13, squares 4.02
+walks +0.50, sum of squares [0.484, 0.021, 0.956, 0.136, 1.214] | 1:-0.04 2:+2.96 3:-1.22 4:-1.98 5:+2.21 6:+1.24 7a:+0.08 7b:+0.26 | walks +0.49 K +0.10 first -1.38 | worst 1.13, squares 4.02
+walks +0.70, worst gate     [0.422, 0.012, 0.9, 0.118, 1.247] | 1:+0.31 2:+2.52 3:+2.33 4:-1.85 5:+1.78 6:+1.25 7a:-0.21 7b:-0.27 | walks +0.67 K +0.15 first -1.71 | worst 0.96, squares 3.60
+walks +0.70, sum of squares [0.455, 0.013, 0.857, 0.112, 1.246] | 1:+0.04 2:+2.21 3:-0.37 4:-1.30 5:+2.05 6:+1.94 7a:-0.03 7b:-0.08 | walks +0.65 K +0.03 first -1.78 | worst 1.03, squares 3.14
+surface error (rms): [0.12, 0.05, 0.4, 0.03, 0.06, 0.11, 0.04, 0.06, 0.04, 0.05, 0.02] limits [2.0, 2.62, 3.37, 2.0, 2.0, 2.0, 0.61, 2.82]
+every gate inside 0.7 of its limit: no point
+every gate inside 0.85 of its limit: no point
+every gate inside 1.0 of its limit: the least walks: 1 +0.35 2 +2.51 3 +2.15 4 -1.88 5 +1.74 6 +1.18 7a -0.24 7b -0.24 walks +0.67 K +0.13 first -1.73 at [0.422, 0.012, 0.9, 0.118, 1.247]; first pitch at best -1.30
+walks +0.30, worst gate     [0.477, 0.023, 1.011, 0.134, 1.027] | 1:+0.07 2:+3.43 3:-0.01 4:-2.55 5:+2.63 6:+1.51 7a:+0.15 7b:+2.71 | walks +0.28 K -0.42 first -0.30 | worst 1.32, squares 6.63
+walks +0.30, sum of squares [0.488, 0.028, 0.857, 0.095, 1.082] | 1:+0.08 2:+4.06 3:+0.22 4:-1.61 5:+2.32 6:+2.52 7a:-0.08 7b:+2.09 | walks +0.30 K -0.25 first -0.42 | worst 1.55, squares 6.56
+walks +0.37, worst gate     [0.485, 0.023, 0.952, 0.11, 0.973] | 1:-0.00 2:+3.26 3:-0.80 4:-2.43 5:+2.55 6:+2.00 7a:-0.02 7b:+3.43 | walks +0.34 K -0.70 first -0.15 | worst 1.28, squares 7.20
+walks +0.37, sum of squares [0.478, 0.024, 0.938, 0.109, 1.034] | 1:+0.08 2:+3.59 3:+0.17 4:-2.39 5:+2.27 6:+1.74 7a:-0.15 7b:+2.55 | walks +0.38 K -0.43 first -0.36 | worst 1.37, squares 6.23
+
+today by arithmetic: walks 8.54, strikeouts 23.22, first-pitch strikes 61.85
+change with:  walks, strikeouts, first-pitch strikes
+  MLB's swings at every place and count       -0.04 +2.48 -0.90
+  MLB's calls                                 +0.39 -0.52 -0.83
+  both                                        +0.51 +1.68 -1.86
+  0.394,-0.008,0.924,0.125,1.24               +1.06 -0.38 -2.56
+     its umpire alone                         +0.58 -0.73 -1.14
+     its hitters alone                        +0.34 +0.53 -1.27
+      gates 1:+0.11 2:+0.06 3:-0.06 4:-1.59 5:+2.02 6:+1.57 7a:-0.05 7b:+0.09
+      by count, swings less MLB's at the same places (today, the point): 0-0 +0.4 -5.1; 0-1 +2.5 +1.7; 0-2 +5.8 +5.7; 1-0 +2.5 +0.3; 1-1 +1.0 +0.3; 1-2 +3.1 +3.1; 2-0 +2.5 -0.2; 2-1 +2.2 +3.0; 2-2 +1.0 +1.4; 3-0 +0.1 -3.8; 3-1 +2.2 +2.0; 3-2 +1.0 +1.7;
+  0.394,-0.008,0.924,0.125,1                  +0.37 -1.18 -0.98
+     its umpire alone                         +0.58 -0.73 -1.14
+     its hitters alone                        -0.28 -0.31 +0.22
+      gates 1:+0.11 2:+0.04 3:-0.13 4:-0.65 5:+4.05 6:+4.05 7a:+1.09 7b:+4.03
+      by count, swings less MLB's at the same places (today, the point): 0-0 +0.4 +1.2; 0-1 +2.5 +3.1; 0-2 +5.8 +5.8; 1-0 +2.5 +3.6; 1-1 +1.0 +1.8; 1-2 +3.1 +3.2; 2-0 +2.5 +3.7; 2-1 +2.2 +3.4; 2-2 +1.0 +1.6; 3-0 +0.1 +0.6; 3-1 +2.2 +3.7; 3-2 +1.0 +1.8;
