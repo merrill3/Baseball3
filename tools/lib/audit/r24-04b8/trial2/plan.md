@@ -109,3 +109,14 @@ The shared tool's `lint` stops only on 4b5's old lines that rest on 2025's umpir
 **What the brief's levers can reach** (`search2.py`, all ten whiff numbers at once): 57 % on the lines it knows, held between whiffs on four-seamers (floor), the run values of four-seamers and cutters (ceiling) and misses by strikes (43 % of today's, limit 50). **With a share for no strikes too (about 1.06) it finds 87 %,** and misses by strikes at MLB's. The brief says that number stays at 1, so **I don't take it: no point with it can be frozen.** It goes to the architect.
 
 **Round 2:** the best point of the brief's own levers. The one trade they still have: four-seamers' and cutters' chases mended by about two thirds, not all (their lean 0.035 and 0.025 ft less), which gives their run value back; t1 stays far inside its gate. Expected: misses by strikes 42 %, BABIP +0.004, four-seamers' run value 0.25 to 0.30, chance 40 to 65 %.
+
+**Round 2.** The arithmetic held: misses by strikes 42.2 % of today's (expected 42.3), BABIP +0.0040, four-seamers' run value 0.29. **Three lines missed:** strikeouts looking 4.60 (floor 4.69), swings off the zone at 3-2 1.41 (limit 1.00), whiffs on splitters 35.95 (35.31). Chance 0 %. The first two come from my own trade: leaving four-seamers' and cutters' chases partly unmended took called strikes away, and gave back almost no run value (what `slopes.py` has for no change of reach stays +0.146). **The trade is dropped.** The splitters came from working on two seasons only.
+
+**The brief's levers again,** on all 12 seasons, chases fully mended (`out/search-brief.txt`): **39 % at best** on the lines the search knows. It has to pay for every line with another:
+- four-seamers' run value (ceiling 0.33) wants a longer reach;
+- four-seamers' whiffs (floor 21.17) want a shorter one, or larger shares with one and two strikes;
+- misses by strikes (half of today's) want smaller shares and a shorter reach.
+
+**Round 3** plays that point. I expect it to miss 0 to 2 lines and to read 20 to 50 %.
+
+**Round 4 is a diagnostic, not a candidate** (`diagnostic.patch`, arm `d4`): the same with a share for no strikes, 1.05. The brief fixes that number at 1, so **this point can't be frozen or read on 305 to 328, whatever it says.** It counts as one of the five rounds. It is there so that "the lever that would move it" is played and not only worked out. I expect no line missed, and 70 to 90 %.

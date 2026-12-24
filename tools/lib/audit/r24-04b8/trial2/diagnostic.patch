@@ -1,0 +1,21 @@
+--- a/js/core/pitch.js
++++ b/js/core/pitch.js
+@@ -351,7 +351,7 @@
+     const e = expect(g, pitch);
+     // With two strikes he shortens up (step 1.4): a smaller *where* error, less exit speed.
+     const two = g.strikes >= 2;
+-    const short = two ? S.twoStrike[0] : g.strikes === 1 ? S.oneStrike : 1; // with one strike he starts to (R2.4 step 4b8)
++    const short = two ? S.twoStrike[0] : g.strikes === 1 ? S.oneStrike : S.noStrike; // with one strike he starts to (R2.4 step 4b8)
+     // This swing's bat speed (step 1.5, Savant's units): his average, varying swing to swing, slower with two strikes.
+     // A swing harder than his usual is a little less accurate (step 1.5: effort), a softer one a little more.
+     const z = Math.min(S.batCap, r.normal(0, 1)); // he can't swing faster than his ceiling
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -901,6 +901,7 @@
+                        // 99: a pop-up drifts the other way no further than a high fly ball, so fewer slice foul)
+     sprayAng: 0,       // degrees toward the opposite field per degree of launch angle above sprayMid (toward the pull side below it,
+     sprayMid: 15,      // within 30 degrees either way; Session 21 hook, at no effect: the Session 22 fit found 0.04)
++    noStrike: 1,       // the same with none (a diagnostic, not the trial's)
+     oneStrike: 1,      // the share of his *where* spread with one strike (R2.4 step 4b8): 1, as with none
+     twoStrike: [0.80, 1], // R2.2b (Claude's default, B3): the mph 1, was 2 (adjusted two-strike bat speed -2.00 against MLB's -1.03
+                        // [-1.13, -0.92], now about -1.00); the spread share stays (whiffs -6.0 points [-5.92]). With two strikes a hitter shortens up (step 1.4; Session 12, was 0.64: MLB 2024 whiffs 25.9% of
