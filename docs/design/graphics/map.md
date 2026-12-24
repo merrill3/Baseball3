@@ -25,7 +25,7 @@
 5. "It looks weird" is enough. Finding out why is our job.
 
 ## The pieces
-**After piece 5, graphics halts** (the owner, Dec 23, 2026: "After pitching is done, let's halt graphics", then "Lets stop at step1"): **piece 5 ends at look 0, one plain pitcher that moves right on the live body.** The delivery types wait too. Start nothing after it (2c, 4, the last page of 8, or anything else) until the owner says so.
+**After piece 5, graphics halts** (the owner, Dec 23, 2026: "After pitching is done, let's halt graphics", then "Lets stop at step1"). On Dec 24, asked in the pitching session "Next would be the six different deliveries ... Should I start them?", the owner said "Yup! Thx bud", so piece 5 goes on to the delivery types. Start nothing after it (2c, 4, the last page of 8, or anything else) until the owner says so.
 
 | # | Piece | Status |
 |---|---|---|
@@ -35,7 +35,7 @@
 | 2c | **The stance after MLB's data** (`cards/02c-stance.md`) | after 5 (the owner, Dec 23: "Yup, do the pitchers before the batting stances") |
 | 3 | **The body, hips first** (`cards/03-body.md`) | **done**: look 1 (the shape) has the owner's yes, "Yes, add the uniform"; "Neck looks right"; the uniform and the new swing are on the live page, the owner on look 3: "For batters, back arm glitches into body a bit, otherwise fine", moved up: the owner asked for a new session because the render is "kinda inhuman, especially at the hips". **Done** Dec 23, merged at 90e7d9a: "Back arm looks fixed", then "Wrists look fixed, start pitching again". Left for later: a small step behind a sharply bent knee, a faint crease at the slugger's wrist, sleeves that don't flatten |
 | 4 | **Swings:** the one great one, then the different types (`cards/04-swings.md`) | after 5 |
-| 5 | **Deliveries: pitching, on its own** (`cards/05-deliveries.md`) | **started** Dec 23, before 2c and 4 (the owner: "Yup, do the pitchers before the batting stances"); three clips measured (`log.md` on `claude/graphics-05-pitching`); **running again** Dec 23: "Wrists look fixed, start pitching again" |
+| 5 | **Deliveries: pitching, on its own** (`cards/05-deliveries.md`) | **started** Dec 23, before 2c and 4 (the owner: "Yup, do the pitchers before the batting stances"); three clips measured (`log.md` on `claude/graphics-05-pitching`); **running again** Dec 23: "Wrists look fixed, start pitching again". **Look 0, one plain pitcher, approved and merged** (5b05f8d, Dec 24: "Yes, better. Lets fix the other issues", then "Yup! Thx bud"); look 1, the six types as stick figures, is running. Still short: release 5.8 ft out (MLB median 6.5) |
 | 6 | Linked to the engine's numbers | outline below |
 | 7 | Uniforms and looks | outline below. The owner, Dec 23 (through the ratings architect): "Teams also have different uniforms for home and away. Flag it for a later graphics session". Team names are settled, 16 of them new (`docs/gameplay/decisions.md` on `claude/optimistic-rubin-5osy34`); colors are not approved yet (`docs/look/teams/` there). No old nicknames or colors in new pictures |
 | 8 | **30 park shapes** (`cards/08-parks.md`, `parks/log.md`, data in `parks/shapes.json`) | **all 30 approved** Dec 23 ("Yup, redraw those two and keep the rest", then "Yup, yes to both"; "Run increase are fine, part of the game. Big walls too."). Ready for the engine's step 12c. Left, small: one page of all 30 and a rerun of the rough effects; **paused** to save usage |
