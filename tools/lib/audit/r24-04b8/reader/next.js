@@ -1,0 +1,26 @@
+// The rule for a next trial, tried out: 4b8's rule with the walk spread judged against MLB and the ground-ball averages re-sized; the chance that a point passes 24 judge seasons, line by line, and what bad builds do under it. Nothing is written into rule.json.
+//   node next.js PIT_DIR WORK_DIR ARM [--as-is] [--trials=2000] [--mlbwalk=architect|floor]     from the repo's root
+// ARM point: the frozen point on 104-109 (r4), 122-127 (mine) and 269-280 (the trial's read). ARM sl: the same seasons moved by what sl less point measured on 104-109 and 122-127 (sliders' reach 1.0085). ARM when: the same with when.json.
+'use strict';
+const fs = require('fs'), { spawnSync } = require('child_process'), L = require('../../rule/lib.js'), rule = require('../../rule/rule.js').load('tools/lib/audit/r24-04b8/rule.json');
+const [PIT, W, ARM] = process.argv.slice(2), opt = (k, d) => { const x = process.argv.find((a) => a.startsWith('--' + k)); return x ? (x.split('=')[1] || true) : d; }, D = 'tools/lib/audit/r24-04b8/out/seasons', T = +opt('trials', 2000), line = (i) => rule.lines.find((l) => l.id === i);
+if (!opt('as-is')) {
+  line('g walk spread').band = opt('mlbwalk', 'floor') === 'floor' ? [1.75, 2.76] : { mlb: 2.05, no_farther: 0.21 };
+  line('6 ground mean six').band.no_farther = 0.17;
+}
+fs.rmSync(W, { recursive: true, force: true }); fs.mkdirSync(W, { recursive: true });
+const put = (d, a, s, name, k) => { const j = JSON.parse(fs.readFileSync(`${d}/${a}-${s}.json`)); j.seed = k; fs.writeFileSync(`${W}/${name}-${k}.json`, JSON.stringify(j)); for (const e of ['sum', 'cells', 's8']) fs.copyFileSync(`${d}/${a}-${s}.${e}.json`, `${W}/${name}-${k}.${e}.json`); };
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i), mine = range(104, 109).concat(range(122, 127)).filter((s) => fs.existsSync(`${PIT}/today-${s}.s8.json`) && fs.existsSync(`${PIT}/point-${s}.s8.json`)); let k = 0;
+for (const s of mine) { k++; put(PIT, 'today', s, 'H', k); put(PIT, 'point', s, 'B', k); } for (const s of range(269, 280)) { k++; put(D, 'jhead', s, 'H', k); put(D, 'jbuild', s, 'B', k); }
+const list = range(1, k), ext = (dir, head, build, seeds, sets) => { const r = spawnSync(rule.reader, { shell: true, encoding: 'utf8', maxBuffer: 1 << 30, input: JSON.stringify({ dir, head, build, seeds, sets: sets.map((w) => Array.from(w)) }) }); if (r.status) throw new Error(r.stderr); return JSON.parse(r.stdout); };
+const H = L.loadSeasons(W, 'H', list), B = L.loadSeasons(W, 'B', list), C = L.columns(rule, H, B), one = [new Uint8Array(k).fill(1)], shift = {};
+if (ARM !== 'point') { // what the mend moved, on its own seasons
+  const S = mine.filter((s) => fs.existsSync(`${PIT}/${ARM}-${s}.s8.json`)), A = L.loadSeasons(PIT, ARM, S), P = L.loadSeasons(PIT, 'point', S), x = ext(PIT, 'today', ARM, S, [new Uint8Array(S.length).fill(1)]), y = ext(PIT, 'today', 'point', S, [new Uint8Array(S.length).fill(1)]);
+  const seen = ARM === 'sl' ? /^(g whiff SL|k swinging|k together|g K%)$/ : null; // sl moves one lever: only the lines it is meant to move (the rest of its difference is chance)
+  for (const l of L.seasonLines(rule)) { if (seen && !seen.test(l.id)) continue; shift[l.id] = l.read === 'reader' ? x[l.id].build[0] - y[l.id].build[0] : L.mean(A.map((j) => L.value(j, l.read))) - L.mean(P.map((j) => L.value(j, l.read))); }
+  console.log(`${ARM} less the point, ${S.length} seasons: ` + ['g whiff SL', 'k swinging', 'k looking', 'k together', 'g walk spread', 'g BB%', 'g runs', 'g BABIP', 'g whiff', '6 ground mean', '6 ground mean six'].map((i) => i + ' ' + (shift[i] === undefined ? '–' : (shift[i] >= 0 ? '+' : '') + shift[i].toFixed(i === 'g BABIP' ? 4 : 3))).join(', '));
+}
+const rand = L.rng(3), Ws = L.draw(k, 24, T, true, rand), Wd = L.draw(k, 24, T, false, rand), X = ext(W, 'H', 'B', list, Ws), Xd = ext(W, 'H', 'B', list, Wd), r = L.chance(rule, C, Ws, 24, X, shift), rd = L.chance(rule, C, Wd, 24, Xd, shift), V = L.verdict(rule, H, B, ext(W, 'H', 'B', list, one));
+console.log(`${ARM}, ${opt('as-is') ? 'the rule as it is' : 'the changed rule (walk spread: ' + opt('mlbwalk', 'floor') + ')'}, from ${k} seasons a side: every line passes 24 judge seasons ${r.all.toFixed(1)} % (two-stage), ${rd.all.toFixed(1)} % (direct)`);
+for (const v of V.slice().sort((a, b) => r.alone[a.id] - r.alone[b.id]).filter((v) => r.alone[v.id] < 99 || /walk spread|ground mean/.test(v.id))) console.log('  ' + v.id.padEnd(20), (v.b + (shift[v.id] || 0)).toFixed(3).padStart(8), ' today', v.h.toFixed(3), ` [${v.lo.toFixed(3)}, ${v.hi.toFixed(3)}] `, r.alone[v.id].toFixed(1), rd.alone[v.id].toFixed(1));
+if (opt('bad')) for (const [n, s] of [['pitchers nearly alike in walks (spread 1.6)', { 'g walk spread': 1.6 - V.find((v) => v.id === 'g walk spread').b }], ['walk spread wider than today by 0.3', { 'g walk spread': .5 }], ['ground balls 0.25 worse, eight types', { '6 ground mean': .25 }], ['ground balls 0.3 worse, six types', { '6 ground mean six': .3 }], ['swinging strikeouts 0.4 more', { 'k swinging': .4 }], ['swings by type half mended', { 't1 mean': 45, 't2 mean': 45 }]]) console.log('  bad build:', n.padEnd(46), 'every line', L.chance(rule, C, Ws, 24, X, Object.assign({}, shift, Object.fromEntries(Object.entries(s).map(([a, b]) => [a, b + (shift[a] || 0)])))).all.toFixed(1), '%');

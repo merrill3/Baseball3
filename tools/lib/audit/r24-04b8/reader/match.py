@@ -1,0 +1,17 @@
+# Swings by type at like places, my own way: no model and no grid. Each of our pitches is paired with MLB's 40 nearest of the same type, count and batter-side match (feet toward the batter; height scaled to the batter-season's own usual zone), 2024-25.
+#   python3 match.py SITE_PACKAGES MINE.npz PIT_DIR SEEDS ARM [PITCHES]
+import sys, os, numpy as np; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/..'); sys.path.append(sys.argv[1]); from lib8 import rec, T; from scipy.spatial import cKDTree
+RB = 1.45 / 12; z = np.load(sys.argv[2]); m = np.isin(z['y'], (2024, 2025)) & z['ok'] & (z['t'] < 9) & np.isfinite(z['px'] + z['z'] + z['top']); M = {k: z[k][m] for k in ('px', 'z', 'bot', 'top', 't', 'c', 'sl', 'tl', 'sw', 'gm')}; b, t = M['bot'] - RB, M['top'] + RB; mz = 1.6 + 1.9 * (M['z'] - b) / (t - b); mu = np.where(M['sl'], M['px'], -M['px'])
+E = rec(sys.argv[3], sys.argv[5], [int(s) for s in sys.argv[4].split(',')]); N = int((sys.argv + ['400000'])[6]); i = np.random.default_rng(1).choice(len(E['c']), min(N, len(E['c'])), False); E = {k: E[k][i] for k in ('u', 'z', 't', 'c', 'sl', 'tl', 'sw', 'off', 's')}; p = np.full(len(i), np.nan); far = np.zeros(len(i)); tr = M['gm'] % 2 == 0; q0 = np.random.default_rng(2).choice(np.flatnonzero(~tr), 150000, False); chk = np.full(len(q0), np.nan)
+for c in range(12):
+    for k in range(8):
+        for s in (0, 1):
+            a = (M['c'] == c) & (M['t'] == k) & ((M['sl'] == M['tl']) == bool(s)); e = (E['c'] == c) & (E['t'] == k) & ((E['sl'] == E['tl']) == bool(s))
+            if e.any(): n = min(40, a.sum()); d, j = cKDTree(np.c_[mu[a], mz[a]]).query(np.c_[E['u'][e], E['z'][e]], n); p[e] = M['sw'][a][j].mean(1); far[e] = d[:, -1]
+            a2 = a & tr; e = np.flatnonzero(a[q0])
+            if len(e) and a2.sum() > 20: d, j = cKDTree(np.c_[mu[a2], mz[a2]]).query(np.c_[mu[q0[e]], mz[q0[e]]], min(20, a2.sum())); chk[e] = M['sw'][a2][j].mean(1)
+eo = np.maximum(abs(mu[q0]) - .83, np.maximum(1.6 - mz[q0], mz[q0] - 3.5)) > 0; g = np.isfinite(chk); show = lambda y, m: ' '.join('%s %+5.1f' % (T[k], 100 * y[m & (K == k)].mean()) for k in range(8)); K = M['t'][q0]; y = M['sw'][q0] - chk
+print('test on MLB: unseen games less the match, points. off:', show(y, g & eo)); print('                                                  in:', show(y, g & ~eo)); K = E['t']; y = E['sw'] - p; two = E['s'] == 2; print(f'{sys.argv[5]}, seeds {sys.argv[4]}: ours less the matched MLB pitches, points (the 40th neighbour is {np.median(far):.2f} ft away in the middle case)')
+for n_, m in (('off', E['off']), ('in', ~E['off']), ('off, two strikes', E['off'] & two), ('in, two strikes', ~E['off'] & two)): v = np.array([100 * y[m & (K == k)].mean() for k in range(8)]); w = np.bincount(K[m], minlength=8); print(f'  {n_:18s}', show(y, m), f'  average miss {(abs(v) * w).sum() / w.sum():.2f}')
+print('the same with the method\'s own error on MLB taken out (by type, in or off, before or with two strikes)'); K0 = M['t'][q0]; t0 = M['c'][q0] % 3 == 2; y0 = np.where(g, M['sw'][q0] - chk, np.nan)
+for n_, m, m0 in (('off', E['off'], eo), ('in', ~E['off'], ~eo), ('off, two strikes', E['off'] & two, eo & t0), ('in, two strikes', ~E['off'] & two, ~eo & t0)): v = np.array([100 * (y[m & (K == k)].mean() - np.nanmean(y0[m0 & (K0 == k)])) for k in range(8)]); w = np.bincount(K[m], minlength=8); print(f'  {n_:18s}', ' '.join('%s %+5.1f' % x for x in zip(T, v)), f'  average miss {(abs(v) * w).sum() / w.sum():.2f}')

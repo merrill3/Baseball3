@@ -1,0 +1,13 @@
+# Do MLB's hitters sit on fastballs early, or let bend go by? Swings down the middle (0.4 ft or more inside, the batter-season's own zone), MLB 2024-25, before two strikes.   python3 sit.py SITE_PACKAGES MINE.npz
+import sys, numpy as np; sys.path.append(sys.argv[1]); from sklearn.ensemble import HistGradientBoostingClassifier as G
+z = np.load(sys.argv[2]); T = ['FF','SI','FC','SL','ST','CU','CH','FS']; m = np.isin(z['y'], (2024, 2025)) & z['ok'] & (z['t'] < 9) & np.isfinite(z['px'] + z['z'] + z['top'] + z['v'] + z['hx'] + z['iz']); d = {k: z[k][m] for k in z.files}; RB = 1.45 / 12; b, t = d['bot'] - RB, d['top'] + RB; d['z'] = 1.6 + 1.9 * (d['z'] - b) / (t - b); d['u'] = np.where(d['sl'], d['px'], -d['px'])
+u, i = np.unique(d['pid'].astype('i8') * 10 + d['y'] % 10, return_inverse=True); f = d['t'] <= 1; f = np.where(np.bincount(i, d['t'] == 0)[i] > 30, d['t'] == 0, f); n = np.bincount(i, f); av = lambda x: np.where(n > 20, np.bincount(i, np.where(f, x, 0)) / np.maximum(n, 1), np.nan)[i]; ax = np.where(d['tl'], -d['hx'], d['hx']); d['gap'] = av(d['v']) - d['v']; d['dz'] = 12 * (av(d['iz']) - d['iz']); d['dx'] = 12 * (ax - av(ax)); d['fs'] = (np.bincount(i, (d['t'] < 3) & (d['c'] == 0)) / np.maximum(1, np.bincount(i, d['c'] == 0)))[i]
+h = (np.maximum(abs(d['px']) - .83, np.maximum(1.6 - d['z'], d['z'] - 3.5)) < -.4) & np.isfinite(d['gap']); same = d['sl'] == d['tl']; q = h & np.isin(d['c'], (0, 3, 6)); row = lambda y, k: ' '.join('%s %5.1f' % (T[j], 100 * y[k & (d['t'] == j)].mean()) for j in range(8))
+print('swings down the middle at 0-0, 1-0, 2-0:', row(d['sw'], q)); g = d['gm'] % 2 == 0
+for nm, X in (('place and count only', [d['u'], d['z'], d['c'], same]), ('+ speed under his fastball', [d['u'], d['z'], d['c'], same, d['gap']]), ('+ drop and side break against it', [d['u'], d['z'], d['c'], same, d['gap'], d['dz'], d['dx']])):
+    X = np.column_stack(X); a = G(max_iter=100, max_leaf_nodes=24, min_samples_leaf=200, l2_regularization=1, early_stopping=False, random_state=0).fit(X[q & g], d['sw'][q & g]); p = np.zeros(len(g)); p[q] = a.predict_proba(X[q])[:, 1]; print(f'  MLB less a model without the type, {nm:34s}', row(d['sw'] - p, q & ~g))
+print('within a type at the same places, points a swing rate moves from the softest-breaking quarter to the sharpest:')
+for j in range(8):
+    k = q & (d['t'] == j); o = []
+    for nm, v in (('drop', d['dz']), ('speed gap', d['gap']), ("the pitcher's first-pitch fastball share", d['fs'])): c = np.quantile(v[k], (.25, .75)); lo, hi = k & (v <= c[0]), k & (v >= c[1]); o.append('%s %+.1f (%.1f)' % (nm, 100 * (d['sw'][hi].mean() - d['sw'][lo].mean()), 100 * (.25 / lo.sum() + .25 / hi.sum()) ** .5))
+    print('  ' + T[j], '; '.join(o))

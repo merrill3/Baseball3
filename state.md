@@ -10981,3 +10981,6 @@ Swings, ours less MLB's hitters at the same places and counts, in points:
 3. **Sliders' whiffs are a true miss.** Their line stays. `reach` for sliders goes from 1.014 to about 1.0085.
 4. **Swinging strikeouts stay a gate as they are.** Point 3 pushes them up a little (17.71 to about 17.74, limit 17.80, MLB 17.16). If that leaves the whole rule under 85 %, whiffs by place (4b9) may have to come in with this step, as aim did with corners in 4b5. **Open: alone or joined.**
 - **483a corrected:** the missing strikeouts looking are only partly the sinkers'. Swings now match MLB's by type and looking strikeouts still stand at 4.8 (MLB 5.2). The reader looks for the rest.
+
+## 484b. DRAFT: the second reader on step 4b8's trial (Dec 24, 2026; a cloud session on `claude/r24-04b8-reader`)
+**Not final: seasons are still playing.** First signs, on few seasons: 484's swings by type hold under a method of my own; swinging strikeouts run high because of *when* the whiffs come (too many with two strikes, too few with none), hardly because of *where*; the ground-ball limits are mostly fine at 24 seasons.
