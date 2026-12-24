@@ -147,7 +147,7 @@
   "dir": "tools/lib/audit/r24-04b9j/out/seasons",
   "fit": {
    "head": "today",
-   "build": "point"
+   "build": "j2"
   },
   "judge": {
    "head": "jhead",
@@ -207,8 +207,6 @@
   {"id": "j value CU", "kind": "guard", "what": "run value a 100 pitches, CU, less the mean, less MLB (494a: no type more than 0.35 off)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [-0.35, 0.35], "lever": ["TYPE.FF.lift", "TYPE.SI.lift", "TYPE.FC.lift", "TYPE.SL.lift", "TYPE.ST.lift", "TYPE.CU.lift", "TYPE.CH.lift", "TYPE.FS.lift", "SWING.depthBat", "SWING.depthLA", "SWING.collision"], "mlb": {"value": 0, "seasons": [2024, 2025, 2026]}, "off": 0.5},
   {"id": "j value CH", "kind": "guard", "what": "run value a 100 pitches, CH, less the mean, less MLB (494a: no type more than 0.35 off)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [-0.35, 0.35], "lever": ["TYPE.FF.lift", "TYPE.SI.lift", "TYPE.FC.lift", "TYPE.SL.lift", "TYPE.ST.lift", "TYPE.CU.lift", "TYPE.CH.lift", "TYPE.FS.lift", "SWING.depthBat", "SWING.depthLA", "SWING.collision"], "mlb": {"value": 0, "seasons": [2024, 2025, 2026]}, "off": 0.5},
   {"id": "j value FS", "kind": "guard", "what": "run value a 100 pitches, FS, less the mean, less MLB (494a: no type more than 0.35 off)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [-0.35, 0.35], "lever": ["TYPE.FF.lift", "TYPE.SI.lift", "TYPE.FC.lift", "TYPE.SL.lift", "TYPE.ST.lift", "TYPE.CU.lift", "TYPE.CH.lift", "TYPE.FS.lift", "SWING.depthBat", "SWING.depthLA", "SWING.collision"], "mlb": {"value": 0, "seasons": [2024, 2025, 2026]}, "off": 0.5},
-  {"id": "j value FF, today", "kind": "read", "what": "493's guard, printed: FF's run value no farther than today's +0.21; the limits above take its place", "read": "reader", "seasons": "judge", "judged": "printed", "band": [null, null]},
-  {"id": "j value CH, today", "kind": "read", "what": "493's guard, printed: CH's run value no farther than today's +0.07; the limits above take its place", "read": "reader", "seasons": "judge", "judged": "printed", "band": [null, null]},
   {"id": "j 110+", "kind": "guard", "what": "balls at 110+ mph, % (494; MLB 1.5, today 2.6)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [null, 2.6], "lever": ["SWING.depthBat", "SWING.depthLA", "SWING.collision"], "mlb": {"value": 1.46, "seasons": [2024, 2025, 2026]}, "off": 1.6},
   {"id": "j launch FF", "kind": "guard", "what": "launch angle, FF, degrees: no farther from MLB than today beyond noise", "read": "reader", "seasons": "judge", "judged": "MLB", "band": {"mlb": 20.259, "no_farther": 0.181, "or_within": 1}, "mlb": {"value": 20.259, "seasons": [2024, 2025, 2026]}, "off": 2.5},
   {"id": "j launch SI", "kind": "guard", "what": "launch angle, SI, degrees: no farther from MLB than today beyond noise", "read": "reader", "seasons": "judge", "judged": "MLB", "band": {"mlb": 5.173, "no_farther": 0.252, "or_within": 1}, "mlb": {"value": 5.173, "seasons": [2024, 2025, 2026]}, "off": 2.5},

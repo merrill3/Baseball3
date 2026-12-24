@@ -1,0 +1,96 @@
+{
+ "SWING.missAt": {
+  "inside": -0.9562,
+  "outside": -0.4754,
+  "up": -0.6072,
+  "low": -0.2539,
+  "lowFast": 0.0,
+  "round": 2.0368
+ },
+ "TYPE.FF.reach": 1.1954,
+ "TYPE.SI.reach": 1.2469,
+ "TYPE.FC.reach": 1.1205,
+ "TYPE.SL.reach": 0.9013,
+ "TYPE.ST.reach": 0.9877,
+ "TYPE.CU.reach": 1.0008,
+ "TYPE.CH.reach": 0.9796,
+ "TYPE.FS.reach": 0.926,
+ "TYPE.SI.chase": 3.957,
+ "TYPE.FC.chase": 3.399,
+ "SWING.noStrike": 1.0166,
+ "SWING.oneStrike": 0.8978,
+ "SWING.twoStrike": [
+  0.6822,
+  1
+ ],
+ "SWING.fairShare": {
+  "FF": 1.1215,
+  "SI": 1.0997,
+  "FC": 1.0997,
+  "SL": 1.2246,
+  "ST": 1.0997,
+  "CU": 1.0997,
+  "CH": 1.2246,
+  "FS": 1.0997,
+  "two": 1.0,
+  "one": 1.0,
+  "off": 0.1677
+ },
+ "TYPE.FC.lift": -8.04,
+ "TYPE.SL.lift": -9.16,
+ "TYPE.ST.lift": -7.37,
+ "TYPE.CU.lift": -12.96,
+ "TYPE.CH.lift": -15.54,
+ "TYPE.FS.lift": -15.77,
+ "SWING.meet": {
+  "at": -0.9772,
+  "height": 1.2552,
+  "rise": 0.0459
+ },
+ "TYPE.FF.lift": -5.92,
+ "TYPE.SI.lift": -14.67,
+ "SWING.heightLA": 3.04,
+ "SWING.attack": 14.85,
+ "SWING.depthLA": {
+  "at": [
+   10.0,
+   18.0,
+   24.0,
+   30.0,
+   36.0,
+   42.0,
+   52.0
+  ],
+  "deg": [
+   -19.13,
+   -5.99,
+   2.32,
+   8.81,
+   9.6,
+   7.83,
+   -3.43
+  ]
+ },
+ "SWING.depthLoss": null,
+ "SWING.collision": 0.2263,
+ "SWING.depthBat": {
+  "per": 0.003,
+  "usual": {
+   "FF": 26.7,
+   "SI": 26.9,
+   "FC": 30.5,
+   "SL": 32.2,
+   "ST": 33.6,
+   "CU": 33.5,
+   "CH": 32.2,
+   "FS": 32.9
+  },
+  "back": 14,
+  "front": 8
+ },
+ "SWING.offInches": {
+  "share": 0.15,
+  "ref": 1.65
+ },
+ "SWING.contactAll": 1.9
+}
