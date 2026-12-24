@@ -18,7 +18,7 @@
 | 4b2 | Aim by pitch type | Can pitches end up where MLB's do by type and side **without losing the zone % behind in the count**, which stopped four builds in R2.3 (475)? | `04b2-aim.md`; **measure only:** a reach check, targets done and read (478 to 478c); **the engine half is in: no** (479, walks miss by 0.03; read in 479b, ruled in 479c). **Not built.** Goes on in 4b5 | 351, 361, 329; in by 459 (2.5 in and 2.8 in off, limit 1) | after 4b; **R2.3 used 4 tries** |
 | 4b4 | The zone's round corners | Do hitters and the umpire treat a pitch just off a corner as MLB's do? | ship; `04b4-corners.md` | 479b, 479c | **the trial is out** (480); 0 of 2 |
 | 4b5 | The aim, once more | 4b2's question, on top of 4b4, with pitches off two edges as a target | measure, then **one build, only if one point meets every target at once** (owner's OK, Dec 24); if it misses, aim closes for R | 479c | after 4b4 |
-| 4b3 | The counts, measured | In **each of the 12 counts**, how far is the game from MLB in: the called zone, swings in and off the zone, whiffs, contact quality, and wOBA after the count (479f's chain, run on both)? What is worth fixing, in what order? | **measure and plan; nothing is built**; a second reader | 476b, 476c, 479f; split Dec 24 on the owner's question | after 4b5 |
+| 4b3 | The counts, measured | In **each of the 12 counts**, how far is the game from MLB in: the called zone, swings in and off the zone, whiffs, contact quality, and wOBA after the count (479f's chain, run on both)? What is worth fixing, in what order? | **measure and plan; nothing is built**; a second reader | 476b, 476c, 479f; split Dec 24 on the owner's question | **next, once 480 is in, before 4b5** (479h): it also shows which faults cancel each other |
 | 4b6 | Umpires by count | Is the called zone as big as MLB's in each count? | ship (**the owner's OK**, Dec 24: "Yup, match mlb on umpires and swings by count"; it replaces two Session 18 choices, with 4b7) | 4b3 | 0 of 2; after 4b3 |
 | 4b7 | Hitters' swings by count | Do hitters swing in and off the zone as often as MLB's in each count? | ship (the same OK) | 4b3 | 0 of 2; after 4b6 |
 | 4c | The platoon edge | Is facing the opposite hand worth to a hitter what it is in MLB? (ours is about half) | measure first, then ship | new, 460 | 0 of 2 |
@@ -70,6 +70,10 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 7. **If the step redraws players or the league,** head and build of one seed are two different leagues: guards are sized on unpaired noise (465; steps 11 and 12 too).
 
 **When a run stops because of the plan** (not because of the engine): the whole plan is rehearsed to the end on old seasons, judge included, before it goes out again. Movement's stops were found one at a time, a run each. **A second such stop on the same step: the owner is told, with what it cost, before anything more is sent on it.**
+
+**Against drift and cancelling faults** (Claude's defaults, Dec 24, on the owner's question what can be done ahead; 479h):
+- **The drift list:** every merge adds a line to `docs/overhaul/r24/drift.md`: runs, walks, strikeouts, home runs, BABIP and starters' innings beside MLB, and the sum of the changes since R2.4 began. Two merges in a row the same way, away from MLB, are looked at before the next build.
+- **The swap test:** before a brief that touches pitches, swings, calls or whiffs, the count chain (479f) puts MLB's version of each part into the game, alone and together, and reads walks, strikeouts and wOBA. Parts whose effects cancel are planned and judged together. It is arithmetic: seasons still decide (it was right in 480's first round and wrong for swings in 479b).
 
 **Counted at every hand-off:** packets sent, and how many ended without shipping because of the plan (`outcomes.md`, "spec error").
 

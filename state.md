@@ -9936,3 +9936,8 @@ The owner asked whether umpires and swings by count need planning or a step of t
 - **4b6 umpires, then 4b7 hitters' swings,** each with its own judge.
 - **479f's target is taken back as a gate.** wOBA after each count is measured in 4b3 and printed in 4b6 and 4b7. If contact quality by count is off, it gets its own step or goes to R2.5b; 4b3 says which.
 - The split is Claude's default. It costs about one more session than the old plan, plus a reader.
+
+## 479h. Ahead of the calibration: a drift list, a swap test, and 4b3 earlier (Dec 24, 2026)
+The owner asked what can be done in advance about calibration. Claude's defaults, in `map.md` 2b: **the drift list** (one line a merge, with the running sum) and **the swap test** (MLB's version of each part put into the count chain, alone and together, before a brief).
+- **4b3 moves before the aim's last try:** today's walks sit near MLB partly because faults cancel (479b), so all of them are priced before another build is planned. It waits for report 480, whose chain it can use.
+- The list itself (`drift.md`) starts with 4b3's session, from the merged judges' seasons.
