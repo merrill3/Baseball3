@@ -10969,3 +10969,15 @@ Swings, ours less MLB's hitters at the same places and counts, in points:
 **How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b8/rule.json --trial=269-280 --head=jhead --build=jbuild` prints the 240 lines; the chance is the same with `chance`, `--seeds=269-280` and no `--trial`. `python3 tools/lib/audit/r24-04b8/mkpoint.py tools/lib/audit/r24-04b8/point.json NEW_FOLDER` makes a copy of the game with the point in it. Everything is in `tools/lib/audit/r24-04b8/`: `plan.md` (the cause, the rule, each round), `trial.patch`, `point.json`, `out/`.
 **Seasons played:** 104 to 109 (today and six rounds), 269 to 280 once, both engines (now spent in `rule/seeds.json`). 281 to 304 are unplayed.
 **Next:** the architect rules on the three flags.
+
+## 484a. The architect on 484: not built; what the second reader settles (Dec 24, 2026)
+- **484 stands: no build.** No limit is moved for that point and its seasons aren't judged again.
+- **Checked here from the raw pitches, my own code:** MLB's spread of walks between pitchers of 100 or more batters, chance taken out, no intentional walks: 2.24, 2.06, 2.06, 2.06, 1.83 (2021 to 2025). The same as 484's. Today's engine 2.62, the point 2.42.
+- **What held the point down, line by line, at 24 seasons:** slider whiffs 48 %, walk spread 57 %, ground balls 74 and 82 %, swinging strikeouts 89 %.
+
+**Proposed for the next trial, all written before a season is played; the reader tests each:**
+1. **The walk spread is judged against MLB** (about 2.05, 2021-25), no farther than today plus the same room (0.21). It was drawn around our own engine only for want of an MLB number (its own text says so). It did not miss in 484, so nothing is rescued by this.
+2. **The two ground-ball averages** have room of 0.1, less than their own noise, and no lever here moves them. The charter's noise check (part1-charter.md 5.6) says how to size such a line: from today's engine against itself. The size is the reader's to work out, not mine to pick.
+3. **Sliders' whiffs are a true miss.** Their line stays. `reach` for sliders goes from 1.014 to about 1.0085.
+4. **Swinging strikeouts stay a gate as they are.** Point 3 pushes them up a little (17.71 to about 17.74, limit 17.80, MLB 17.16). If that leaves the whole rule under 85 %, whiffs by place (4b9) may have to come in with this step, as aim did with corners in 4b5. **Open: alone or joined.**
+- **483a corrected:** the missing strikeouts looking are only partly the sinkers'. Swings now match MLB's by type and looking strikeouts still stand at 4.8 (MLB 5.2). The reader looks for the rest.
