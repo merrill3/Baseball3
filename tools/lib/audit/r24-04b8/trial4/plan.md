@@ -58,3 +58,9 @@ So 92 % is within reach if nothing else is pushed, and turning further than 60.1
 **The slope** (seeds 104 to 107, lean 0.0094): cutters behind 58.95 against the third point's 60.79 on the same seeds, -1.84 (standard error 0.28). So 0.01 of lean is 0.61 points, standard error 0.09. The run value of cutters rose 0.11 for that big turn, so about 0.02 for the one needed.
 
 **Round 1** (`f1`): the lean 0.0394 to **0.0337** (-0.35 / 61). Nothing else. Expected: cutters behind 60.15, no line missed, about 96 %.
+
+**Round 1** (`out/f1.txt`, `f1-chance.txt`, `fc-fit.txt`): **no line missed, 95.1 %.** Cutters behind 60.22 (third point 60.50 on the same seeds, -0.28, standard error 0.09), ahead 46.21, even 55.90; their whiffs 22.73, run value -0.060. The lowest lines alone: whiffs on sweepers 97.1 %, hit batters 98.7 %.
+
+**Frozen: round 1** (`point.json`), by the way of choosing written first. 60.22 is a hair over the 60.1 to 60.2 aimed at; another round would only draw new luck. No other cutter number moved.
+
+**My odds before the read:** no line missed, 88 %, as written above.
