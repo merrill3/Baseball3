@@ -5,7 +5,7 @@ from plan import *
 SC = None; HAZE = None; MATS = {}
 def start(haze):
     global SC, HAZE; bpy.ops.wm.read_factory_settings(use_empty=True); SC = bpy.context.scene; HAZE = haze; MATS.clear(); return SC
-def mat(n, col=(.5, .5, .5), rough=.8, em=0, emc=None, metal=0, img=None, emimg=None, spec=.3, var=0, cell=6, streak=0, bump=0, bcell=.6, attr=None, haze=False, alpha=None, trans=0):
+def mat(n, col=(.5, .5, .5), rough=.8, em=0, emc=None, metal=0, img=None, emimg=None, spec=.3, var=0, cell=6, streak=0, bump=0, bcell=.6, attr=None, bsc=(1, 1, 1), haze=False, alpha=None, trans=0):
     """var: how blotchy, cell: size of the blotches in feet, streak: dark runs down a wall, attr: take the color from each copy"""
     if n in MATS: return MATS[n]
     m = bpy.data.materials.new(n); MATS[n] = m; m.use_nodes = True; t = m.node_tree; N = t.nodes; K = t.links.new; b = N['Principled BSDF']; I = b.inputs
@@ -26,7 +26,7 @@ def mat(n, col=(.5, .5, .5), rough=.8, em=0, emc=None, metal=0, img=None, emimg=
         p = N.new('ShaderNodeMapping'); p.inputs['Scale'].default_value = sc; K(g.outputs['Position'], p.inputs[0]); z = N.new('ShaderNodeTexNoise'); z.inputs['Scale'].default_value = scale; z.inputs['Detail'].default_value = det; K(p.outputs[0], z.inputs['Vector']); return z.outputs[0]
     if var: c = mul(c, ns(1 / cell), 1 - var, 1 + var * .6)
     if streak: c = mul(c, ns(.55, 3, (1, 1, .05)), 1 - streak, 1.05)
-    if bump: u = N.new('ShaderNodeBump'); u.inputs['Strength'].default_value = bump; u.inputs['Distance'].default_value = .15; K(ns(1 / bcell, 3), u.inputs['Height']); K(u.outputs[0], I['Normal'])
+    if bump: u = N.new('ShaderNodeBump'); u.inputs['Strength'].default_value = bump; u.inputs['Distance'].default_value = .15; K(ns(1 / bcell, 3, bsc), u.inputs['Height']); K(u.outputs[0], I['Normal'])
     if c: K(c, I['Base Color'])
     if alpha == 'img': K(al, I['Alpha'])
     elif alpha is not None: I['Alpha'].default_value = alpha
@@ -110,18 +110,23 @@ class Clay:
         for k in sorted(set(s.K)):
             F = [f for f, a in zip(s.F, s.K) if a == k]; u = np.unique(np.concatenate([np.array(f) for f in F])); m_ = {a: i for i, a in enumerate(u)}; v = V[u]; f = [tuple(m_[a] for a in x) for x in F]
             if k in (0, 1, 2) or (k == 3 and not cap):
-                o = mesh('tmp', v, f, []); r = o.modifiers.new('r', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = voxel; w = o.modifiers.new('s', 'SMOOTH'); w.iterations = 5 if k else 3; w.factor = .5; dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg).to_mesh(); v = np.empty(len(e.vertices) * 3, 'f4'); e.vertices.foreach_get('co', v); v = v.reshape(-1, 3); nn = np.empty(len(v) * 3, 'f4'); e.vertices.foreach_get('normal', nn); nn = nn.reshape(-1, 3); f = [tuple(p.vertices) for p in e.polygons]; bpy.data.objects.remove(o)
-                if k in (1, 2): a = 1 - np.abs(L2(v * (1, 1, 1.9), .30) * 2 - 1); b = 1 - np.abs(L2(v * (1.5, 1, 1) + 3, .14) * 2 - 1); v = v + nn * ((a**3 * .055 + b**3 * .022) - .02)[:, None]
+                o = mesh('tmp', v, f, []); r = o.modifiers.new('r', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = voxel if k else .026; w = o.modifiers.new('s', 'SMOOTH'); w.iterations = 5 if k else 2; w.factor = .5; dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg).to_mesh(); v = np.empty(len(e.vertices) * 3, 'f4'); e.vertices.foreach_get('co', v); v = v.reshape(-1, 3); nn = np.empty(len(v) * 3, 'f4'); e.vertices.foreach_get('normal', nn); nn = nn.reshape(-1, 3); f = [tuple(p.vertices) for p in e.polygons]; bpy.data.objects.remove(o)
+                if k in (1, 2): a = 1 - np.abs(L2(v * (1, 1, 1.7), .42) * 2 - 1); b = 1 - np.abs(L2(v * (1.4, 1, 1) + 3, .21) * 2 - 1); v = v + nn * ((a**2 * .050 + b**2 * .014) - .02)[:, None]
                 if k == 3: v = v + nn * ((L2(v * (1, 1, .35), .055) - .4) * .032)[:, None]
             OV.append(v); OF += [tuple(np.array(x) + q) for x in f]; OK_ += [k] * len(f); q += len(v)
         return mesh(n, np.concatenate(OV), OF, mats, mi=OK_, smooth_=True, link=False)
     def done(s, n, mats): return mesh(n, np.concatenate(s.V), s.F, mats, mi=s.K, smooth_=True, link=False)
+def hand(c, el, ha, i):
+    """a wrist, a flat palm, four fingers and a thumb, open or half closed"""
+    a = ha - el; a /= np.linalg.norm(a); r = np.cross(a, (0, 1, 0)) if abs(a[1]) < .9 else np.array((1., 0, 0)); r /= np.linalg.norm(r); f = np.cross(r, a); p = ha + a * .02; c.lathe(p, p + a * .30, [(0, .075), (.3, .13), (.8, .15), (1, .12)], 0, 10, .38, r); g = p + a * .27; bend = .12 + .3 * ((ha[0] * 37 + ha[2] * 11) % 1)
+    for k, L in zip((-.105, -.035, .035, .105), (.21, .26, .25, .19)): q = g + r * k; m = q + a * L * .5 + f * bend * .05; c.limb(q, m, .038, .034, 0, 6); c.limb(m, m + a * L * .5 * (1 - bend * .6) + f * L * bend, .034, .027, 0, 6)
+    s = 1 if i == 0 else -1; q = p + a * .08 + r * .11 * s; c.limb(q, q + a * .14 + r * .10 * s + f * .03, .042, .032, 0, 6)
 def person(name, mats, hip, neck, head, sh, el, ha, kn, an, toe, cap=True, hair=0, build=1.0, prop=None, belt=False, sock=False, glove=None, mask=False, n=8, fine=0):
     """mats: skin, shirt, pants, hair-or-cap, shoes, other. Joints in feet, facing +y; two-sided ones are [left, right]"""
     c = Clay(); hip, neck, head = map(np.asarray, (hip, neck, head)); sh = np.asarray(sh); sx = sh[1] - sh[0]; w = np.linalg.norm(sx) / 2; sd = sx / np.linalg.norm(sx); b = build
     c.lathe(hip - (neck - hip) * .06, neck, [(0, .30 * b), (.06, .50 * b), (.25, .53 * b), (.5, .54 * b), (.72, w * .98), (.88, w * .92), (.96, w * .55), (1.02, .2)], 1, n + 2, .62, sd)
     for i in (0, 1):
-        c.ball(sh[i], .235 * b, 1, n, 5); c.limb(sh[i], el[i], .21 * b, .165 * b, 1, n); c.limb(np.asarray(sh[i]) * .2 + np.asarray(el[i]) * .8, ha[i], .135, .10, 0, n); c.ball(np.asarray(ha[i]) + (np.asarray(ha[i]) - np.asarray(el[i])) * .08, (.15, .15, .17), 0, 7, 5)
+        c.ball(sh[i], .235 * b, 1, n, 5); c.limb(sh[i], el[i], .21 * b, .165 * b, 1, n); c.limb(np.asarray(sh[i]) * .2 + np.asarray(el[i]) * .8, ha[i], .135, .10, 0, n); (hand(c, np.asarray(el[i], float), np.asarray(ha[i], float), i) if fine else c.ball(np.asarray(ha[i]) + (np.asarray(ha[i]) - np.asarray(el[i])) * .08, (.15, .15, .17), 0, 7, 5))
         h = hip + sd * (.27 if i else -.27) * b; c.limb(h, kn[i], .34 * b, .235 * b, 2, n); c.limb(kn[i], np.asarray(kn[i]) * (.45 if sock else 0) + np.asarray(an[i]) * (.55 if sock else 1), .225 * b, .16, 2, n); (c.limb(np.asarray(kn[i]) * .5 + np.asarray(an[i]) * .5, an[i], .17, .13, 3, n) if sock else None)
         t = np.asarray(toe[i]); a = np.asarray(an[i]); d = t - a; d[2] = 0; d /= np.linalg.norm(d) + 1e-9; c.limb(a - d * .22 + (0, 0, -.16), a + d * .62 + (0, 0, -.18), .16, .13, 4, n)
     if belt: c.lathe(hip + (neck - hip) * .015, hip + (neck - hip) * .075, [(0, .53 * b), (1, .53 * b)], 4, n + 2, .64, sd)
