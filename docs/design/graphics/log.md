@@ -81,6 +81,84 @@
 **Keep:** hips before chest, and the weight shift (the owner: "Looking good", on the stick clip). Those were approved with the shoulder fault in the picture, so show them again after the fix.
 **Next:** 1. Done: the fixes. 2. Shown, waiting for the verdict: a side and a three-quarter still at contact, old beside new, plus the stick clip. 3. No full render before their yes. 4. Tell the graphics architect the commit and the owner's words, then render, small fixes, log, stop. Different whole swings and deliveries are cards 4 and 5, in fresh sessions; deliveries need side-view photos of a few very different pitchers.
 
+## Card 2c, look 1 and 2: the batter's stance after MLB's data (Dec 24, 2026; the owner: yes)
+**The owner on the page (Dec 24, 2026, typed to the ratings architect, who passed it on):** "Looks fine tbh. Add the additional changes you want, though". The changes that follow are the architect's, in the part after this one.
+On branch `claude/graphics-02c-stance`. Nothing is in `gold/`. The pitch was not touched. New code: `player/limits.py` (joint limits), `player/guard.py` (the body wins over the dials), `player/stance.py` (feet, hips and what the bat does at the ball), `tools/feet.py` (MLB's feet), `live/swing.html` (the page, old beside new). Changed: `motion.py`, `params.py`, `players.py`, `audit.py`, `tools/extremes.py`.
+
+**Run it** (from `player/`): `python limits.py` · `python guard.py feet=43 crouch=6 kick=8` (asked and given) · `python motion.py check` · `python audit.py plain` · `python ../tools/extremes.py` (one word after it: `raw` = guard off, `every` = all pairs; several minutes on one processor) · `python compare.py OUT.mp4 motion_before motion plain` (the clip; `motion_before.py` is `motion.py` at bfbe7a0). From `live/`: `python export.py HEAD`, `python export_swing.py bfbe7a0`, `python pack.py OUT.html swing.html`.
+
+**The card's question, answered: Savant places the hips in the stance, one second before the pitch leaves the hand.** Its page also holds the toes and heels of each of the 231 batter-sides at three moments (a second before release, release, contact). Its "contact ahead of the batter" equals the hips' depth in the box plus the contact point ahead of the plate, exactly, for every batter.
+**What those feet say** (`tools/feet.py`, only sums printed): the middles of the feet are 42 in apart at contact, give or take 3, **almost whatever the stance** (one inch wider at the start is .14 in at contact). So the card's "the width shapes the landing" is hardly true in MLB: the width goes into how far the front foot steps. The front foot comes 5 in toward the plate and 16 in forward; the back foot is dragged 4 in forward and stands up on its toe. Met further out front means pulled more (.7 degrees an inch).
+
+**Against the card** (plain batter):
+| | Was | Now | MLB's middle |
+|---|---|---|---|
+| Feet apart, in | 24 | **30** | 30.1 |
+| Open, degrees | 1 | **10** | 9.6 |
+| Met ahead of the hips, in | 18 (stance) | **30.8** | 30.8 |
+| Direction, to the pull side | 6 to 8 | **2.1** | 2 |
+| Bat speed, mph; attack; tilt | 73; 10; 35 | 71.8; 10.2; 33.1 | 72; 10; 32.6 |
+
+The bat meets the ball exactly. Random hitters, 1% / middle / 99% (guard on): bat speed 65 / 72 / 77, attack 2 / 10 / 16, direction -6 / 3 / 12, tilt 25 / 32 / 38, length 6.8 / 7.5 / 8.3 ft, feet 17 / 30 / 41, open 39 / 10 / 5 closed, met 22 / 32 / 39.
+
+**The limits** (sources and numbers in `limits.py`, read from abstracts and search summaries, not whole papers): wrist 81, forearm 80, elbow 140, knee 140 (was 125), neck 81 (was 85), chest against hips 56. **No source found** for the ankle (50), the foot against the hips and the knee against its toe: kept from the first session. One clinical table's page (the CDC's) is blocked by this machine's network and was left alone.
+
+**The guard** gives way in this order: bat wrap and bat angle; hands and elbows; kick; load; tilt; crouch; openness and stride; feet last. Then, if a body still can't do it, all looks together. Bat speed, attack angle, contact depth and direction never give way.
+| `extremes.py`, broken | Card's day | Now, guard off | Now, guard on |
+|---|---|---|---|
+| One dial at an end | 2 of 30 | 1 of 40 | **0** of 42 |
+| Two dials (120 by lot) | 51 of 420 | 5 of 120 | **0** of 120 |
+| Every dial at an end | 155 of 250 | 46 of 60 | **0** of 60 |
+| Random hitters | 13 of 250 | 14 of 60 | **0** of 60 |
+
+The price: the guard changed something in 1, 14, 53 and 31 of them. Half the random hitters give up a little of a look, most often openness, crouch, tilt or stride (at most 27 degrees, 5.6, 6.9 degrees and 3.9 in); the ranges above are what is left and still fill nearly all of MLB's. The test looks every 40 ms, so something wrong for less than that can slip by, and "broken" means 10 degrees or an inch past a limit, as on the card's day.
+
+**What meeting the ball further out front did to the study's angles at contact** (degrees, ours / study): front elbow 34 / 57, back elbow 62 / 82 (36 straighter at 20 ms after), back arm from the ribs 57 / 37, back knee 37 / 59 (34 straighter at 80 ms before), front knee 22 / 19, chest 77 / 73, hips 77 / 76. The hips' and chest's top speeds and the hips' lead are as the owner approved. The barrel is at 40, 70 and 72 mph 40, 20 and 0 ms before contact (was 48, 63, 73). Feet at contact: 60% of height by the toes, the study 42%, MLB's own feet between.
+**Still wrong:** the plain batter's grip is a little past what an arm can do for 10 to 20 ms after contact (12 degrees, 8 let be); some made-to-type batters more (the leadoff type 16, its ankles 54 and 56 against 50); the kicker's front knee jolts once 170 ms before contact. The plain finish stays in a deep lunge; its front toe points up late, as before. Only `extremes.py`'s sample was tried, not every pair.
+**Do hitters differ more?** Three made-to-type batters, mean distance between the same joints: 7.6 in in the stance (was 6.5), 6.8 in the load (6.6), 4.6 before contact (4.8), 3.7 at contact (3.1), 7.6 in the finish (7.5). So the stance and contact, yes; the load and finish hardly. That is card 4's job.
+
+**Card 4, its first two parts:** tilt is a real dial (24 to 40 degrees) and turns the bat's path round the ball, speed and attack kept. A width that lasts past landing: MLB's feet say it doesn't, so what lasts is a `stride` dial (3 in for a usual hitter). The clock: only `early` (the stride 0.12 s early or late), **worked out from where MLB's front feet are at release, not timed**. When the load starts has no source, so it is left out. The set types (toe tap, no stride and the rest) are not started: each needs its own measured video first.
+
+**Claude's defaults:** the hips stand 53% of the way to the front foot at contact; the body is a little more upright (lean 9 degrees less, chest turned 2 more, both set by eye against the measured numbers) to reach the ball further out; a limit is the group's mean plus one spread; the guard's order and what it lets be (`SLACK`); scatter of direction 3.8 degrees, stride 3.1 in, `early` .06 s; knee and reach also save themselves inside each pose; on the page, the plate moved to where the new feet put it, and six of 30 generated hitters picked to differ; `live/view.js` and `live/pack.py` taken from the pitching branch so the two merge.
+**To merge with `claude/graphics-05-pitching`:** that branch moved the pitch out of `motion.py`; keep its pitch, and this branch's swing. Both add to this log in different places.
+
+## After the owner's yes: grip, finish, the guard's price, ways of striding (Dec 24, 2026; shown on the same page, waiting for the owner)
+The list and its order are the ratings architect's, not the owner's. Same branch. New code: `player/hold.py`, `tools/strides.py`. The pitch was not touched. `gold/` was not touched.
+
+**1. The grip.** `hold.py` swings both elbows and turns the bat a little after the ball is gone, so both forearms can hold it. Nothing moves the bat before 8 ms after contact: bat speed 71.8, attack 10.2, direction 2.1, tilt 33.1, as before.
+| Most degrees past what an arm can do (8 let be) | Before, back / front | Now |
+|---|---|---|
+| Plain | 7.2 / 14.8 | 5.8 / 6.4 |
+| Slugger | 30.2 / 12.8 | 7.9 / 6.7 |
+| Leadoff type | 8.9 / 15.3 | 8.4 / 5.5 |
+| Kicker | 31.4 / 13.2 | 6.4 / 6.6 |
+
+("Before" is this version without `hold.py`, looked at every 2.5 ms; the 30s are at the end, as a slugger's top hand is about to let go.) **Price:** the barrel stands up to 21 degrees higher than the study's 60 ms after contact, for about 60 ms.
+**Ankles:** the heel comes up a little before the shin leans past the limit; the leadoff type is clean (was 54 and 56 of 50). **Knee jolt:** the kicker's front leg no longer straightens fully as it lands; 24 g (was 58).
+`audit.py`: plain, leadoff type and kicker clean. Slugger: back arm 1.5 in into the ribs (1.4 let be), forearms 2.5 in apart (2.6), 20 ms each.
+
+**2. The finish.** The hips come 9 in forward and up, the back toe drags after them, the front toe is down by 0.5 s (was 0.76). **By eye:** MLB's feet stop at contact and the study at 0.2 s. Three new dials: `settle` (how far the body rises), `hold` (how much later), `high` (hands). The hands' range follows the owner's stills; the other two have no source.
+Mean distance between the same joints of three made-to-type batters, inches (approved version, then now): stance 7.6, 7.6; load 6.8, 6.5; 0.1 s before contact 4.6, 5.1; contact 3.7, 3.7; finish 7.6, **9.1**. **The load still hardly differs.**
+
+**3. The guard's price:** 5 of 130 random hitters are trimmed (51 of 130 just before this step, counted the same way). What did it: the body goes to a ball met near or far (MLB's back feet slide .2 in further for each inch, r .39; how far the hips go is by judgement); hands keep off the face; dials linked as MLB's are (`LINK` in `params.py`: width with depth -.23, openness with depth .15, stride with depth .19, tilt with attack .32, each loose); and the guard leaves the grip to `hold.py`.
+
+**4. Ways of striding** (`tools/strides.py`; card 4's set types as far as measured data goes). Each is the average of a tenth of MLB's 231 batter-sides, 23 of them:
+| | Feet apart | Open | Front foot forward as the pitch leaves, MLB / ours | At contact, MLB / ours |
+|---|---|---|---|---|
+| Short step | 38 in | 7 | -2.1 / -2.1 | 4.6 / 4.6 |
+| Long step | 22 in | 23 | 5.3 / 5.3 | 28.0 / 28.0 |
+| Drawn back | 32 in | 9 | -9.1 / -9.1 | 13.3 / 13.4 |
+| Out early | 25 in | 27 | 10.1 / 10.1 | 23.4 / 23.4 |
+
+A new dial, `out`, sets where the front foot is as the pitch leaves. 250 random hitters against MLB, 1/50/99%: by release -11/0/12 (MLB -13/0/13), stride 0/17/35 (2/16/32). Hitters keep free dials; the types are only names for corners. **How high the foot goes is not in the data**, so all types lift it alike.
+**Leg kick, toe tap, no stride: left out, no source.** CMU's motion library was down all session (error 503, several tries), so its terms could not be read and nothing was taken. Another library that lists CMU's swing is outside this session's network. No study was found that times a kick against a tap.
+**Clips that would open them:** one hitter each with (a) a high leg kick, (b) a toe tap, (c) no stride; filmed from the side, level with the belt, camera still; from a second before the pitch leaves until the finish has stopped; 120 frames a second or more, or slow motion with its rate known; whole body and both feet in view. A second one from behind the plate helps.
+
+**`extremes.py`, every new dial in, guard on:** 0 of 50 with one dial at an end, 0 of 120 pairs (by lot), 0 of 60 with every dial at an end, 0 of 60 random hitters. The guard changed 0, 2, 35 and **2** of them (1, 14, 53 and 31 before). Random hitters, 1/50/99%: bat speed 65/71/78, attack 3/11/18, direction -7/2/11, tilt 24/32/40, length 6.7/7.4/8.5 ft, feet 18/29/43, open 44/10/-4, met 24/32/39. It looks every 40 ms, as before.
+
+**Claude's defaults:** everything above marked by eye or by judgement; the spread of the finish dials; `early` cut to .03 s because `out` now carries the measured part; the page's "before" is the version the owner said yes to (9d62914).
+**Still wrong:** the load differs little; no leg kick, toe tap or no stride with a source; the raised barrel after contact; two-handed finishes with the hands highest pass the grip limit by 2 degrees for 80 ms.
+
 ## Hand-over from the first player session (Dec 23, 2026), for cards 3, 4 and 5
 **The owner's words, in order:** "swings and stance vary wildly player to player, as well as how the player himself looks"; "We need to facilitate that"; "Im opposed to just going off your general memory"; "there's no 'load' step ... There's an unnatural wait after the foot touches the ground, when the motions should be fluid. The lower body is separated from the upper, until that is translated to torso torque"; "The joints are a bit weird in the swings finish btw"; "Ideally these models would be compatible with the engine, like toggling stance and lift angle".
 **Blender:** no program to install: `python3.13 -m venv v; v/bin/pip install bpy==5.3.1 numpy scipy pillow scikit-image` in a scratch folder. It runs on the processor; set `OMP_NUM_THREADS=1` and run four at once (`--part=0/4` to `3/4` with `--threads=1`): about 16 draft frames a minute.
