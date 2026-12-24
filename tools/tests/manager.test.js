@@ -108,6 +108,33 @@ module.exports = function (t) {
     assert.ok(withTakes > 0.9, 'he still swings at nearly every two-strike pitch down the middle');
   });
 
+  // R2.4 step 4b8: hitters treat each pitch type its own way.
+  t.test('a pitch type\'s lean, take and two-strike number (4b8) move only that type\'s swings', () => {
+    const types = Object.keys(loadCore().tune.TYPE), spot = { x: 0.95, z: 2.4 }; // about an inch off the plate
+    // The swings at each type there, from the same seed every time, with one number of one type changed.
+    const env = setup({ pit: { command: 89 } }), W = env.B3.tune.CPU.swing.type;
+    for (const k of types) assert.ok(W[k] && ['lean', 'two', 'take'].every((n) => Number.isFinite(W[k][n])), k + ' has its three numbers');
+    const all = (strikes, type, key, value) => {
+      const out = {}, was = type && W[type][key];
+      if (type) W[type][key] = value(was);
+      for (const t of types) { env.g.rng = env.B3.rng.create('types'); out[t] = swings(env, Object.assign({ type: t }, spot), 1, strikes, 1000); }
+      if (type) W[type][key] = was;
+      return out;
+    };
+    const only = (a, b, type, msg) => { for (const t of types) if (t !== type) assert.strictEqual(b[t], a[t], msg + ': ' + t + ' stays'); };
+    const one = all(1), two = all(2);
+    for (const type of ['FF', 'SL']) {
+      const lean = all(1, type, 'lean', (v) => v + 0.3), take = all(1, type, 'take', (v) => v * 6);
+      only(one, lean, type, 'lean'); only(one, take, type, 'take');
+      assert.ok(lean[type] > one[type] + 0.05, type + ' lean: more swings, ' + one[type] + ' to ' + lean[type]);
+      assert.ok(take[type] < one[type] - 0.05, type + ' take: fewer swings, ' + one[type] + ' to ' + take[type]);
+      const later = all(2, type, 'two', (v) => v - 0.3);
+      only(two, later, type, 'two');
+      assert.ok(later[type] < two[type] - 0.05, type + ' two: fewer swings with two strikes, ' + two[type] + ' to ' + later[type]);
+      assert.strictEqual(all(1, type, 'two', (v) => v - 0.3)[type], one[type], type + ' two: nothing before two strikes');
+    }
+  });
+
   t.test('Vision: unread break makes a pitch off the plate look like a strike', () => {
     const low = { type: 'CU', x: 0.2, z: 1.05 }; // a curve in the dirt
     const chase = (o) => swings(setup(o), low, 1, 2);

@@ -268,6 +268,22 @@ module.exports = function (t) {
     assert.ok(whiff(chase) > whiff(trial(setup(), MID, 0)) + 0.15, 'chasing a low ball misses more');
   });
 
+  t.test('misses by strikes (4b8): the shares for no and one strike at 1 change nothing; each moves only its own strikes', () => {
+    // The same seed every time: what each swing gave, with these shares and this many strikes.
+    const run = (strikes, shares) => {
+      const env = setup({}, 'shares'); Object.assign(env.B3.tune.SWING, shares); env.g.strikes = strikes;
+      return JSON.stringify(trial(env, MID, 0).map((x) => x.r)); // (as text: each run has its own sandbox)
+    };
+    const whiff = (text) => rate(JSON.parse(text), (r) => r.r === 'S'), one = { noStrike: 1, oneStrike: 1 };
+    const plain = run(0, one);
+    // At 1 a swing's *where* error is the hitter's own: the same with none and one, and as with two when that share is 1 too.
+    assert.strictEqual(run(1, one), plain, 'at 1: one strike as none');
+    assert.strictEqual(run(2, { noStrike: 1.5, oneStrike: 1.5, twoStrike: [1, 0] }), plain, 'two strikes read neither share');
+    assert.strictEqual(run(1, { noStrike: 1.5, oneStrike: 1 }), plain, 'one strike does not read none\'s');
+    assert.strictEqual(run(0, { noStrike: 1, oneStrike: 1.5 }), plain, 'none does not read one\'s');
+    assert.ok(whiff(run(0, { noStrike: 1.5 })) > whiff(plain) + 0.05 && whiff(run(1, { oneStrike: 1.5 })) > whiff(plain) + 0.05, 'a bigger share misses more');
+  });
+
   t.test('the *when* error: early pulls, late goes the other way, perfect timing hits hardest, far off misses', () => {
     for (const bats of ['R', 'L']) {
       const pullSign = bats === 'R' ? -1 : 1;
