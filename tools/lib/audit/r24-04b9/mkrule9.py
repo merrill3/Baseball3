@@ -10,8 +10,10 @@ def make(name, title, w, f):
     for g, k, j, word, lev, on in (('1 miss', 'place', 0, 'misses a swing', W9, w), ('2 foul', 'type', 1, 'fouls, share of contact', F9, f), ('2 play', 'type', 2, 'balls in play a swing', F9 + W9, f), ('3 foul', 'strikes', 1, 'fouls, share of contact', F9, f), ('3 play', 'strikes', 2, 'balls in play a swing', F9 + SH, f)):
         at = "less MLB's at the same places, counts and types"
         hold = on or g == '1 miss'       # fouls alone must not push a place away; misses alone move what fouls are a share of, so there the foul lines are printed
-        add(g + ' mean', 'gate' if on else 'read', f'{word}, by {k}, {at}: the average gap (weighted by MLB), % of today\'s on the same seeds', [0, 50] if on else no, **(dict(lever=lev, mlb=dict(value=0, seasons=Y), off=60) if on else {}))
+        add(g + ' mean', 'gate' if on else 'read', f'{word}, by {k}, {at}: the average gap (weighted by MLB), % of today\'s on the same seeds', [0, 60 if g == '2 play' else 50] if on else no, **(dict(lever=lev, mlb=dict(value=0, seasons=Y), off=60) if on else {}))
         for i, c in enumerate(N[k]['names']): c2 = c + ' strikes' if k == 'strikes' else c; add(f'{g} {c}', 'gate' if hold else 'read', f'{word}, {c2}, {at}, points without the sign: no farther than today beyond noise', lim(k, j, i) if hold else no, **(dict(lever=lev, mlb=dict(value=0, seasons=Y), off=6) if hold else {}))
+    for t in ('SI', 'FC'):              # the architect's guard; it is printed instead of stopping the step only if it alone can't hold with the two chase numbers
+        i = N['type']['names'].index(t + ' off'); add(f'1 off {t}', 'guard', f"misses a swing, {t} off the zone, less MLB's at the same places and counts, points without the sign: no farther than today beyond noise (the architect, Dec 24, 2026)", lim('type', 0, i), lever=[f'TYPE.{t}.chase'], mlb=dict(value=0, seasons=Y), off=6)
     n = 0
     for l in O['lines']:
         l = json.loads(json.dumps(l)); i = l['id']

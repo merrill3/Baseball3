@@ -1,34 +1,36 @@
 {
  "SWING.missAt": {
-  "inside": -0.51,
-  "outside": -0.235,
-  "up": -0.064,
-  "low": -0.072,
+  "inside": -0.4833,
+  "outside": -0.2426,
+  "up": -0.0787,
+  "low": -0.0788,
   "round": 1.2
  },
  "SWING.fairShare": {
-  "FF": 0.938,
-  "SI": 1.0263,
+  "FF": 0.9468,
+  "SI": 1.0387,
   "FC": 1.0,
-  "SL": 1.17,
+  "SL": 1.1596,
   "ST": 1.0,
   "CU": 1.0,
-  "CH": 1.17,
+  "CH": 1.1596,
   "FS": 1.0,
-  "two": 0.9531
+  "two": 0.9508
  },
- "TYPE.FF.reach": 1.006,
- "TYPE.SI.reach": 1.272,
- "TYPE.FC.reach": 1.125,
- "TYPE.SL.reach": 0.992,
- "TYPE.ST.reach": 1.145,
- "TYPE.CU.reach": 1.11,
- "TYPE.CH.reach": 1.067,
- "TYPE.FS.reach": 1.049,
- "SWING.noStrike": 1.13,
- "SWING.oneStrike": 1.005,
+ "TYPE.FF.reach": 1.0189,
+ "TYPE.SI.reach": 1.2775,
+ "TYPE.FC.reach": 1.1268,
+ "TYPE.SL.reach": 0.9847,
+ "TYPE.ST.reach": 1.1303,
+ "TYPE.CU.reach": 1.104,
+ "TYPE.CH.reach": 1.073,
+ "TYPE.FS.reach": 1.0276,
+ "TYPE.SI.chase": 1.12,
+ "TYPE.FC.chase": 1.065,
+ "SWING.noStrike": 1.135,
+ "SWING.oneStrike": 1.021,
  "SWING.twoStrike": [
-  0.812,
+  0.8155,
   1
  ]
 }
