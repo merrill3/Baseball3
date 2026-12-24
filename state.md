@@ -10864,3 +10864,108 @@ The weakest line is swings in the zone at 3-0 (93 % at 24): 0.96 off on 257 to 2
 
   0.46 of the 0.57 is strikeouts looking. It is the reader's sinker fault: with two strikes our hitters swing at sinkers off the zone 14 points too often. **So it is 4b8's, and `reach` must not be lowered to win strikeouts back,** which would hide it.
 - **4b8 is out** (`docs/overhaul/r24/04b8-types.md`, report 484): the trial, on copies. Only the build changes `js/`.
+
+## 484. Step 4b8, the trial: hitters' swings by type match MLB's, but the point misses one line by a hair and a second is a coin toss (Dec 24, 2026; a cloud session on `claude/r24-04b8-trial`)
+**Verdict: no pass. Don't build this point.** On the 12 fresh seasons it misses 1 line of 240: **whiffs on sliders, 32.658 % against a floor of 32.669.** All 19 gates pass, and the swings this step is about go to MLB's. But the chance of passing 24 judge seasons is **13 %**, and mending the sliders only lifts it to about 30 %. The next line in the way is **how much pitchers differ in walks**, and there the step moves *toward* MLB while the line is drawn around our own engine.
+
+`js/` is unchanged. No line was moved, and nothing was refitted after the read.
+
+🚩 **To rule:**
+1. **The walk spread's line** (part 3). It has no MLB number. Drawn around MLB, this step is a gain.
+2. **A second try** with sliders' `reach` at about 1.0085 (was 1.014 in the point). It needs new seasons for its read: 269 to 280 are spent.
+3. **Strikeouts looking stay at 4.8 %.** 483a's reason is half right (part 1).
+
+### 1. What causes the gap
+- **Hitters sit on fastballs early, and ours don't.** Down the middle on the first pitch MLB swings at 58 % of four-seamers and 36 % of curves. Ours: 51 to 52 at every type.
+- **Each type has its own lean.** MLB's hitters lean toward swinging at off-speed and breaking pitches and away from sinkers and four-seamers. With two strikes they give up on sinkers even more.
+- **Misread movement isn't the cause.** Without it, sinkers off the zone go from +6.7 to only +5.4, and off-speed gets worse.
+- So the build is two numbers a type: a lean, and how often hitters take all the way. Sinkers get a third, for two strikes. A lean alone fails the gate for swings in the zone.
+- **Strikeouts looking are only partly the sinkers.** They give back about 3 of their 5 missing per 1,000 two-strike pitches. Changeups, sliders and curves lose about as many, because hitters now swing at them as MLB's do. What is left is the umpire: at the same places ours calls MLB 2025's strikes (as ruled in 481c), and fewer than 2024's.
+
+### 2. The numbers that matter (269 to 280, 12 seasons a side)
+Swings, ours less MLB's hitters at the same places and counts, in points:
+
+| | FF | SI | FC | SL | ST | CU | CH | FS | Average miss |
+|---|---|---|---|---|---|---|---|---|---|
+| Off the zone, today | +4.5 | +7.0 | +2.1 | -4.1 | -1.6 | -4.2 | -5.4 | -7.4 | 4.5 |
+| **Off the zone, the point** | +1.1 | +0.3 | +0.6 | -0.8 | -0.4 | -1.1 | 0.0 | 0.0 | **0.7** |
+| In it, today | -1.0 | +5.2 | -2.2 | -1.3 | +4.8 | +7.5 | -5.0 | -6.6 | 3.1 |
+| **In it, the point** | -0.1 | +0.6 | +0.2 | +0.8 | +0.6 | +0.9 | +0.5 | +0.8 | **0.4** |
+| Off it, two strikes, today | +4.6 | +14.8 | +3.4 | -3.7 | -2.7 | -5.8 | -5.3 | -7.1 | 5.4 |
+| **Off it, two strikes, the point** | -0.5 | +0.3 | 0.0 | +0.5 | +0.7 | +0.6 | +0.3 | -0.1 | **0.5** |
+
+| | Today | The point | MLB 2024-25 |
+|---|---|---|---|
+| Strikeouts looking, % of batters | 4.79 | 4.83 | 5.24 |
+| Strikeouts swinging | 17.48 | 17.71 | 17.16 |
+| Strikeouts | 22.27 | 22.54 | 22.40 |
+| Runs a team-game | 4.42 | 4.42 | 4.29 to 4.62 (the line) |
+| Walks, % | 8.22 | 8.29 | 7.67 to 8.59 (the line) |
+| How far apart hitters are in chase | 5.78 | 5.78 | 5.54 |
+| How far apart hitters are in strikeouts | 6.21 | 6.24 | 5.59 |
+| How far apart pitchers are in walks | 2.62 | 2.42 | 2.06, 1.83 |
+| Worth of a standard deviation: Discipline | 5.5 | 6.7 | not measured |
+| The same: Command | 8.9 | 10.0 | not measured |
+
+| Runs a 100 pitches, for the hitters | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| Today | -0.01 | -0.28 | -0.22 | -0.17 | -0.15 | +0.25 | +0.35 | +0.22 |
+| **The point** | +0.18 | -0.12 | -0.01 | -0.30 | -0.27 | -0.08 | **+0.12** | **-0.16** |
+| MLB 2024-26 | -0.04 | -0.23 | -0.05 | -0.14 | -0.08 | +0.21 | +0.11 | -0.17 |
+
+**Changeups and splitters land on MLB's,** and cutters come nearer. Four-seamers, sinkers, sliders, sweepers and curves move away from its 2024-26 average. Every type is inside its own line, which spans MLB's seasons 2021 to 2026.
+
+### 3. The tightest lines, and what would move them
+| Line | The point | Its limit | Chance alone, 24 seasons | What moves it |
+|---|---|---|---|---|
+| **Whiffs on sliders** | 32.658 | 32.669 | 49 % | sliders' `reach`, 1.014 to about 1.0085. By arithmetic that gives 33.0 and costs about 0.03 points of swinging strikeouts |
+| **Walk spread, less today's** | -0.204 | -0.210 | 58 % | **nothing this step may touch** |
+| Ground balls, average over types | 1.64 | 1.68 | 71 % | not this step's: today sits at 1.58 |
+| The same, six types | 2.53 | 2.62 | 80 % | the same: today 2.52 |
+| Strikeouts swinging | 17.71 | 17.80 | 88 % | `reach`, or whiffs by place (4b9) |
+
+- **I drew the slider line myself** (MLB's 33.5, and no farther from it than today by more than 0.52). It is a fair line, and the point is on the wrong side of it.
+- **The walk spread falls with MLB's swings themselves.** Rounds 1 to 6 read -0.22, -0.12, -0.15, -0.19, -0.21 and -0.23. By arithmetic on each pitcher's own pitches rounds 1 to 5 all take the same off it, so the differences are chance. Mostly it is the changeups, sliders and splitters. *Hypothesis:* wild pitchers get swings on pitches that used to be ball four.
+- **MLB's own spread, worked out the same way, was 2.24, 2.06, 2.06, 2.06, 1.83 and 2.01 in 2021 to 2026.** Today's engine is at 2.5 to 2.6. So the line punishes a move toward MLB.
+- **If the lines were ruled away,** on these same seasons at 24: without the slider line 30 %; without the walk spread too, 54 %. The rest is mostly ground balls. These two are what-ifs, not proposals to drop the slider line. The tool's chances also carry the doubt of having only 12 seasons.
+
+### 4. What got worse
+- **Strikeouts swinging: 17.48 to 17.71, MLB 17.16.** Swings by type are within about a point of MLB's and whiffs mostly at or under them (sinkers 0.3 over), and the total is still over. So it is likely *where* and *when* the whiffs come, which is 4b9's. *Hypothesis.*
+- **Whiffs on sliders and sweepers fall:** 33.2 to 32.7 (MLB 33.5), 31.8 to 31.4 (31.5).
+- **Run values** of four-seamers, sinkers, sliders, sweepers and curves (part 2).
+- `reach` ends lower than today for four-seamers, sinkers and cutters. That isn't to win strikeouts back: hitters chase those less, so each swing got easier, and it holds their whiffs where they were.
+
+### 5. Predictions
+| | Odds I gave | Right? |
+|---|---|---|
+| Swings off and in the zone under a third of today's miss | 85 % | yes: 15 % and 14 % |
+| Sinkers with two strikes under 1.5 | 80 % | yes, 0.3 |
+| Looking 4.7 to 4.95, not 5.24 | 80 % | yes, 4.83 |
+| Swinging 17.3 to 18.0, together 22.1 to 22.8 | 75 % | yes |
+| Walks within 0.15, runs within 0.06 | 75 % each | yes, both |
+| Changeups' run value down 0.1 or more; splitters' too | 65 %, 70 % | yes, both |
+| Hitters' spreads move under 0.3 | 75 % | yes |
+| Discipline worth the same within noise | 75 % | **no:** up 1.2 (standard error 0.4). The brief wanted no further fall |
+| The tightest lines | | **mostly no:** I named one type's whiffs, and missed the walk spread |
+| `reach` lower for four-seamers and sinkers, higher for curves | | yes |
+| One point with every line inside on 104 to 109 | 80 % | yes, two of six rounds |
+| **The frozen point inside on 269 to 280** | 55 %, then 40 % before the read | **no** |
+
+### Claude's defaults
+- **Two numbers a type, not the brief's one,** and a third for sinkers: one number can't meet the gate in the zone, and the second is the cause itself.
+- **My own trees judge the swings by type, not the reader's.** The reader's model also read the printed height of the zone, which is measured on the pitch and gives away whether the hitter swung. Mine leaves it out.
+- MLB 2024-25 for swings by type: sinkers aren't steady over 2021-25.
+- 4b5's two "half of today's miss" gates keep their size in points, and its 36 counts get at least a point of room, since today is now mended.
+- In-zone swings with two strikes were aimed 0.4 to 0.7 points under MLB's at 1-2, 2-2 and 3-2, inside the gates, to hold strikeouts looking up.
+- **Frozen: round 4,** by the way of choosing written first: the fewest lines missed, then the best chance. No round reached the 85 % I had set as ready.
+
+### Not verified
+- **The build's guards on this point:** tests, ladders, worth, the old save, season time. The brief asks for them only after a pass, so none was run. The patch with its numbers off plays season 104 exactly as today.
+- The slider mend: arithmetic, not played.
+- Why swinging strikeouts run over MLB's.
+- How it looks or plays to a person.
+- No independent reader has checked this.
+
+**How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b8/rule.json --trial=269-280 --head=jhead --build=jbuild` prints the 240 lines; the chance is the same with `chance`, `--seeds=269-280` and no `--trial`. `python3 tools/lib/audit/r24-04b8/mkpoint.py tools/lib/audit/r24-04b8/point.json NEW_FOLDER` makes a copy of the game with the point in it. Everything is in `tools/lib/audit/r24-04b8/`: `plan.md` (the cause, the rule, each round), `trial.patch`, `point.json`, `out/`.
+**Seasons played:** 104 to 109 (today and six rounds), 269 to 280 once, both engines (now spent in `rule/seeds.json`). 281 to 304 are unplayed.
+**Next:** the architect rules on the three flags.

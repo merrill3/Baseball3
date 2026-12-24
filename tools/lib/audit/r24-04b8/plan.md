@@ -105,3 +105,4 @@ Round 6, the last: round 4's swings; `reach` from rounds 2 to 5 pooled, with whi
 
 **Before the one read, my odds:** the walk spread is inside on 269 to 280: 60 % (its true move is about -0.19, the floor -0.21, and chance over 12 seasons about 0.045). Every line inside: **40 %,** down from the 55 % of section 6.
 
+**The one read, 269 to 280, both engines, 12 seasons a side** (`out/read.txt`, `read-print.txt`, `read-chance.txt`). **One line missed of 240: whiffs on sliders,** 32.658 against a floor of 32.669. Gates 15.1 %, 13.5 %, 8.5 %; sinkers 0.31. The walk spread is inside by 0.006 (-0.204, floor -0.210). Two-stage chance at 24 seasons 12.7 %. So nothing passes, nothing is refitted, and the guards of the build are not rehearsed. The report is `state.md` section 484.

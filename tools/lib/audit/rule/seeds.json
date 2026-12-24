@@ -17,7 +17,8 @@
   { "seeds": "185-208", "by": "R2.4 step 4, pitch choice's judge", "log": "474" },
   { "seeds": "209-232", "by": "R2.4 step 4b, zone % by count's judge", "log": "477" },
   { "seeds": "257-268", "by": "R2.4 step 4b5's trial, the one read of its frozen point", "log": "482" },
-  { "seeds": "233-256", "by": "R2.4 step 4b5, the build's judge", "log": "483" }
+  { "seeds": "233-256", "by": "R2.4 step 4b5, the build's judge", "log": "483" },
+  { "seeds": "269-280", "by": "R2.4 step 4b8's trial, the one read of its frozen point", "log": "484" }
  ],
  "reserved": [
   { "seeds": "79-90", "by": "never read (kept back by the contact pass)", "log": "407" },
