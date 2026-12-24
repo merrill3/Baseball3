@@ -1,0 +1,4 @@
+desktop 1280x800: title "Diamond Dash", 0 console errors
+phone 390x844: title "Diamond Dash", 0 console errors
+boot check passed (screenshots in /tmp/claude-0/s/057002506574/scratchpad/ship/tools/e2e/out)
+exit 0
