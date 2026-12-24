@@ -1,0 +1,38 @@
+all counts: called a 100 takes by feet past the edge (the other axis 0.25 ft or more inside) -0.3 -0.2 -0.1 +0.0 +0.1 +0.2 +0.3
+  outside ours   93.6  82.9  61.0  33.2  13.8   4.6   1.5
+  outside 2024   97.4  93.4  83.1  59.9  31.7  11.4   3.0
+  outside 2025   95.9  89.7  73.7  47.1  21.2   5.9   0.9
+  outside 2026   99.1  95.6  79.0  37.0  13.3   2.7   0.3
+  inside  ours   93.8  83.2  61.8  34.7  14.6   4.9   1.6
+  inside  2024   96.6  88.7  70.8  41.8  15.2   3.1   0.7
+  inside  2025   95.8  87.4  66.0  34.8  10.3   1.8   0.3
+  inside  2026   99.3  94.9  76.8  27.9   7.9   1.0   0.2
+  high    ours   93.3  83.2  61.7  33.4  14.2   5.0   1.5
+  high    2024   89.8  75.3  54.8  34.1  17.0   6.5   1.9
+  high    2025   87.3  70.7  47.1  25.7  10.3   3.8   0.9
+  high    2026   98.2  92.7  79.6  46.3  21.0   7.2   1.5
+  low     ours   93.8  82.6  60.4  33.0  13.8   4.7   1.5
+  low     2024   92.9  80.1  57.5  31.9  10.8   2.5   0.3
+  low     2025   92.4  79.2  55.5  28.0   9.9   2.0   0.1
+  low     2026   98.8  93.7  77.5  32.0  12.4   2.8   0.4
+two strikes: called a 100 takes by feet past the edge (the other axis 0.25 ft or more inside) -0.3 -0.2 -0.1 +0.0 +0.1 +0.2 +0.3
+  outside ours   87.5  71.6  44.8  21.3   8.5   2.5   0.9
+  outside 2024   92.3  85.2  72.5  44.3  19.8   8.2   2.6
+  outside 2025   90.8  80.1  64.6  33.0  13.7   3.8   0.3
+  outside 2026   98.6  94.0  76.3  21.1   6.8   1.6   0.3
+  inside  ours   88.4  71.4  45.4  21.7   7.6   2.5   1.1
+  inside  2024   92.5  84.4  59.2  33.4  12.0   3.7   0.7
+  inside  2025   91.8  80.0  57.4  26.6   8.4   0.9   0.4
+  inside  2026   99.2  93.3  72.6  16.0   4.1   0.6   0.0
+  high    ours   88.4  73.1  47.4  20.8   8.9   2.8   0.9
+  high    2024   80.9  55.2  34.8  20.2   6.7   3.0   0.3
+  high    2025   77.9  53.8  25.5  10.9   5.4   1.5   0.3
+  high    2026   96.8  88.5  72.1  22.6   7.9   2.6   0.0
+  low     ours   88.9  73.3  44.1  19.9   7.5   2.8   0.8
+  low     2024   86.8  67.2  46.6  21.9   8.1   1.2   0.1
+  low     2025   87.0  67.3  47.6  18.9   4.9   1.0   0.1
+  low     2026   98.7  92.1  79.5  18.1   4.6   1.0   0.0
+two strikes, at our own takes: strikes MLB 2024 calls less ours, a 1,000 takes, squares  outside +9.6 inside +2.5 high -1.9 low -0.1 corners +1.7 middle +0.0 far -0.0  all +11.8  = +0.54 of 100 batters
+two strikes, at our own takes: strikes MLB 2024 calls less ours, a 1,000 takes, trees    outside +9.9 inside +2.4 high -1.9 low -0.6 corners +1.7 middle -0.3 far -0.1  all +11.1  = +0.51 of 100 batters
+two strikes, at our own takes: strikes MLB 2025 calls less ours, a 1,000 takes, squares  outside +5.2 inside +1.0 high -3.2 low -0.6 corners +0.5 middle -0.1 far -0.1  all +2.8  = +0.13 of 100 batters
+two strikes, at our own takes: strikes MLB 2025 calls less ours, a 1,000 takes, trees    outside +5.4 inside +1.1 high -3.2 low -1.0 corners +0.4 middle -0.4 far -0.1  all +2.1  = +0.09 of 100 batters

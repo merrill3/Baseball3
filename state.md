@@ -11352,3 +11352,136 @@ Read on round 3, the brief's best.
 
 ### 486b. The owner allows a fourth try (Dec 24, 2026)
 **Owner's choice:** "Ok." to a fourth try with the one cutter aim change. The brief is the last part of `docs/overhaul/r24/04b8-types.md`; report 487, branch `claude/r24-04b8-trial4`. *Claude's defaults:* the fit on 104 to 127 and a bar of 92 % in place of the second look; no fifth try.
+
+## 487. Step 4b8, the fourth trial: it passes; swings by pitch type are ready to build (Dec 24, 2026; a cloud session on `claude/r24-04b8-trial4`)
+**Verdict: it passes.** On 24 new seasons a side (305 to 328, read once) the point misses **none of 252 lines.** Cutters' zone % behind in the count, the line that stopped the third trial, reads **59.99** (limit 60.65, MLB 59.65). One number moved: cutters' lean toward the zone (`CPU.pitch.zoneType.FC`), **0.0394 to 0.0337.** `js/` is unchanged and no line was moved.
+
+🚩 **To rule before the build:**
+1. **The ladder guard would fail this point as it is written.** 17 values besides the 24 already named leave their band; it allows 12. 13 of the 17 land nearer MLB than today's engine, 3 farther, 1 is only a count of pitches (part 4). They need naming before the build's judge, as 482c did.
+2. **One MLB check on the ladder turns from pass to miss:** how much less hitters miss with two strikes, 6.7 points (today 5.7, MLB 5.9, range 5.5 to 6.3). This step's own gate, at like places, says two-strike misses are right within 0.3. The two methods disagree; the brief's gate decided here.
+3. **Three tests need a small mend** (part 4, `trial4/tests.patch`). The game's rules are right in all three.
+
+### 1. The numbers that matter (305 to 328, 24 seasons a side)
+| | Today | **The point** | MLB, or the line |
+|---|---|---|---|
+| Swings off the zone, miss as % of today's | 100 | **16** | at most 50 |
+| In the zone; off it with two strikes | 100 | **8; 9** | at most 50 |
+| Sinkers off the zone, two strikes, points of miss | 14.4 | **0.2** | at most 3 |
+| Misses by strikes, % of today's | 100 | **23** | at most 50 |
+| Misses less MLB: no strikes, one, two | -2.51, +0.88, +0.75 | **-0.48, -0.13, +0.29** | 0 |
+| Strikeouts looking, % of batters | 4.80 | **4.81** | 5.15 |
+| Strikeouts swinging | 17.39 | **17.41** | 17.16 |
+| Strikeouts | 22.20 | **22.22** | 22.40 |
+| Runs a team-game | 4.43 | **4.47** | 4.29 to 4.62 |
+| Home runs | 1.150 | **1.152** | 1.04 to 1.24 |
+| BABIP | .2905 | **.2917** | .2848 to .2962 |
+| Walks, % | 8.32 | **8.46** | 7.57 to 8.69 |
+| How far apart pitchers are: walks; strikeouts | 2.55; 5.52 | **2.39; 5.41** | 1.75 to 2.76; 4.44 to 5.88 |
+| Worth of a standard deviation: Discipline; Command | 6.3; 8.2 | **6.8; 8.9** | not measured |
+
+| Runs a 100 pitches, for the hitters | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| Today | 0.01 | -0.28 | -0.19 | -0.16 | -0.15 | 0.24 | 0.40 | 0.22 |
+| **The point** | 0.26 | -0.08 | **-0.06** | -0.29 | -0.27 | -0.08 | **0.18** | **-0.15** |
+| MLB 2024-26 | -0.04 | -0.23 | -0.05 | -0.14 | -0.08 | 0.21 | 0.11 | -0.17 |
+
+### 2. Cutters
+| | Today | **The point** | MLB 2024-25 |
+|---|---|---|---|
+| Zone %, behind in the count | 60.33 | **59.99** | 59.65 |
+| Even | 56.23 | **55.94** | 53.15 |
+| Ahead | 46.05 | **45.98** | 42.29 |
+| Whiffs a swing | 23.06 | **22.78** | 22.92 |
+| Hit batters, a 1,000 pitches | 3.76 | **3.78** | 2.42 |
+| Use: starters; relievers | 8.04; 7.71 | **7.93; 7.65** | 8.04; 7.65 |
+
+- **Even and ahead stay too high, by about 3 and 4 points.** Today's engine has the same fault. One number for all counts can't mend it: behind would fall under MLB's. No line reads it.
+- **The slope:** 0.01 of lean is 0.61 points behind in the count (standard error 0.09).
+
+### 3. The fit
+- **One round of three was needed.** On 104 to 127 it missed no line and read **95.1 %** (the bar was 92; the third trial's point 86.9 there). Cutters behind 60.22, against 60.50 for the third point on the same seeds.
+- 60.22 is a hair over the 60.1 to 60.2 you asked for. By the plan the first round over the bar is frozen, so I didn't play another.
+- **Cutters' own lean, take and `reach` didn't move.** Nothing pushed them.
+- **On the read's seasons the same tool gives 98.4 %** (information only). The tightest lines there:
+
+| | Value | Limit |
+|---|---|---|
+| Ground balls, average miss over six types | 2.42 (today 2.52) | 2.64 |
+| Over eight types | 1.48 (today 1.58) | 1.68 |
+| Strikeouts looking | 4.81 | 4.70 |
+| Hit batters, % | 1.23 | 1.27 |
+| Run value of four-seamers | 0.258 | 0.331 |
+
+### 4. The build's guards, rehearsed on the point
+| Guard | Result |
+|---|---|
+| `gametest.js 1000 7` | passes (checksum 2f46565d) |
+| Old save | opens, pitchers unchanged, plays on |
+| Worth | Mastery x 1.00, Velocity x 0.98 (line 0.80 to 1.20): pass |
+| Page check | passes, both sizes |
+| Tests | **all 357 pass, with three tests mended;** without the mends those three fail |
+| Season test, seeds 1 to 3 | every check passes on all three. Seeds 1 and 2 first broke the 90 s cap (100.7 and 102.4 s) with other jobs running beside them; seed 1 alone passes. Seed 2 was not run alone |
+| Season time | fastest run against fastest, 16 rounds, nothing else running: **+1.6 %** (limit +5). The head against itself: -0.4 % |
+| **Ladders** | **38 values outside: 21 of the 24 named, 17 others (limit 12)** |
+
+**The 17 others** (`trial4/out/guards/ladtab.txt` has every number):
+
+| Values | Today to the point | MLB | |
+|---|---|---|---|
+| Chases at off-speed, 4 | median 28.2 to 34.2 % | 34.3 | **now right** |
+| Off-speed chases less fastball ones, 5 | median 0.0 to 7.3 points | 6.9 | **now right** |
+| Chases at fastballs, 3 | median 28.3 to 24.3 % | 25.5 | nearer, now a little low |
+| Swings in the zone against the same hand, the low quarter, 1 | 62.8 to 61.6 % | 61.7 | **now right** |
+| Swings in the zone, the lowest hitters, 1 | 57.0 to 56.3 % | 57.9 | farther |
+| Swings in the zone behind and with two strikes, the highest hitters, 2 | 88.0 to 87.0; 90.6 to 90.2 | 89.6; 91.6 | farther |
+| How many low sinkers are swung at, 1 | 9,715 to 6,423 (from step 4's engine) | not a rate | hitters leave them, as meant |
+
+**The tests to mend:**
+- *The movement bridge:* set this step's shares for no and one strike back to 1, as it does with every later step's numbers.
+- *Frozen takes at 0-2:* it plants a share of 0.2; four-seamers now have their own take, which turns it into 0.146. Switch the types off there.
+- *The bases-loaded walk:* other random numbers now bring a wild pitch just before the walk, so the run is already in. Switch wild pitches off there.
+
+### 5. The three extras (305 to 310, 6 seasons)
+- **Sinkers off the zone with two strikes, by the reader's own method: 3.8 points too few swings** (today 11.0 too many). The gate's method says 0.2 too many. So the reader's warning in 484b (3.4 too low) stands. The average over all types there: 5.0 today, 1.2 now.
+- **Called strikes by side, two strikes, just off the edge** (a 100 takes; ours / MLB 2025): outside 21 / 33, inside 21 / 27, high 21 / 11, low 22 / 19. Unchanged, as planned: that is 4b11.
+- **Whiffs by place, ours less MLB:** inside edge +12, outside +3, low -4, high -3. Unchanged, as planned: that is 4b9.
+
+### 6. What got worse
+- **Run values of four-seamers, sinkers, sliders, sweepers and curves** move away from MLB's 2024-26 average. All are inside their lines. Four-seamers moved most: 0.01 to 0.26, at the top of MLB's seasons (-0.11 to 0.26).
+- **Walks** up 0.14 and **runs** up 0.04.
+- **Strikeouts looking don't move** (4.81, MLB 5.15): the umpire's step, 4b11.
+- **On the ladders:** the two-strike number of flag 2, and hitters who swing in the zone also chase too much: link 0.63, MLB 0.53 (range 0.45 to 0.61), today 0.60.
+
+### 7. Predictions (written before any season)
+| | Odds I gave | Right? |
+|---|---|---|
+| Slope 45 to 70; the lean ends at 0.031 to 0.035 | 80 %, 75 % | yes, 61 and 0.0337 |
+| Round 1: cutters behind 60.0 to 60.3 | 80 % | yes, 60.22 |
+| **Round 1 reaches the bar** | 80 % | yes, 95.1 |
+| Cutters ahead and even fall 0.2 to 0.5 | 80 % | **not measured:** the third point's weren't kept. The slope arm says about 0.5 and 0.3 |
+| They stay above MLB's | 75 % | yes |
+| Cutters' run value rises 0 to 0.03 | 75 % | **no,** it fell 0.04 (chance, most likely) |
+| Whiffs within 0.3; no second cutter number needed | 85 % each | yes, both |
+| Runs, walks, strikeouts within 0.03, 0.05, 0.05 of the third point | 75 % each | yes, all |
+| Tightest: whiffs on sweepers, on cutters | | half: sweepers yes, then hit batters |
+| **The read passes** | 88 % | yes |
+| The ladder's two-strike whiff line moves out of its band | 70 % | **no.** But its MLB verdict turns to a miss |
+| Season time within 3 % | 80 % | yes, +1.6 % |
+| **Everything passes but ladder lines to redraw** | 65 % | yes, if the three test mends are allowed too: I hadn't named those |
+
+### Claude's defaults
+- The slope arm (lean 0.0094, four seasons) doesn't count as a round: nobody could have frozen it.
+- Freezing round 1 at 60.22 and leaving two rounds unplayed.
+- Today's engine played again on 104 to 115, because the judge won't mix two stamps of one engine: 101,732 values, none different.
+- The extras on 6 of the 24 seasons, as the earlier readers did.
+- The three test mends, as a patch on my copy only.
+- 305 to 328 marked as spent in `rule/seeds.json`.
+
+### Not verified
+- That the ladder's 17 values are fine to name: the architect's call.
+- Which method is right about sinkers with two strikes, and about two-strike misses.
+- How it looks or plays to a person. No independent reader has checked this.
+
+**How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b8/trial4/rule.json` prints the 252 lines. `python3 tools/lib/audit/r24-04b8/trial4/fc.py 305-328 jhead jbuild` prints the cutters. `python3 tools/lib/audit/r24-04b8/trial4/mkpoint4.py tools/lib/audit/r24-04b8/trial4/point.json NEW_FOLDER` makes a copy of the game with the point in it. `plan.md` there has each step as it was written.
+**Seasons played:** 104 to 107 (the slope), 104 to 127 (round 1; today on 104 to 115 again), 305 to 328 once, both engines (now spent). **281 to 304 are unplayed.**
+**Next:** the architect rules on the flags, then the build.

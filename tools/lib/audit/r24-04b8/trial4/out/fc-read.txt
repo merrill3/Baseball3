@@ -1,0 +1,4 @@
+MLB 2024-25  ahead 42.29 even 53.15 behind 59.65 | hit a 1,000 2.42 | whiffs 22.92, use SP 8.04 RP 7.65, run value -0.085
+jhead        ahead 46.05 even 56.23 behind 60.33 | hit a 1,000 3.76 | whiffs 23.06, use SP 8.04 RP 7.71, run value -0.185, zone % in all 55.36, league walks 8.322
+jbuild       ahead 45.98 even 55.94 behind 59.99 | hit a 1,000 3.78 | whiffs 22.78, use SP 7.93 RP 7.65, run value -0.058, zone % in all 55.13, league walks 8.465
+               behind, less jhead, same seeds: -0.34 (standard error 0.08)

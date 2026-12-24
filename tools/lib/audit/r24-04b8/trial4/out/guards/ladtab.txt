@@ -1,0 +1,116 @@
+3.7x bat R2.3b vision.chase.fb p50: base 27.790, today 28.33, point 24.340, MLB 25.49 | nearer MLB than today | nearer than the base
+3.5x bat L1.vision.gap p50: base 0.510, today 0.0, point 7.320, MLB 6.94 | nearer MLB than today | nearer than the base
+2.4x bat R2.3b discipline.zone_swing.two p95: base 94.210, today 92.8, point 92.630, MLB 95.26 | farther than today | farther than the base
+2.2x bat L1.vision.gap p75: base 4.540, today 3.98, point 11.140, MLB 11.13 | nearer MLB than today | nearer than the base
+2.0x pitch L1.movement.vaa_FF p50: base -4.660, today -4.28, point -4.290, MLB -4.72 | nearer MLB than today | farther than the base
+2.0x bat L1.vision.gap p5: base -7.670, today -8.63, point -0.750, MLB -3.19 | nearer MLB than today | nearer than the base
+1.9x bat R2.3b vision.chase.off p75: base 33.170, today 33.69, point 39.580, MLB 40.2 | nearer MLB than today | nearer than the base
+1.8x bat L1.aggressiveness.zone_swing.tiers t10: base 61.170, today None, point 58.490, MLB None |  | 
+1.8x bat L1.vision.gap p25: base -2.840, today -3.93, point 3.920, MLB 2.58 | nearer MLB than today | nearer than the base
+1.8x bat R2.3b vision.chase.off p50: base 28.280, today 28.17, point 34.160, MLB 34.29 | nearer MLB than today | nearer than the base
+1.8x bat R2.3b discipline.zone_swing.behind p50: base 83.810, today 81.38, point 80.700, MLB 81.57 | farther than today | nearer than the base
+1.8x bat R2.3b discipline.zone_swing.behind p25: base 81.450, today 78.28, point 77.670, MLB 77.47 | nearer MLB than today | nearer than the base
+1.7x bat R2.3b discipline.zone_swing.behind p5: base 77.500, today 73.13, point 73.720, MLB 71.43 | farther than today | nearer than the base
+1.6x pitch L1.movement.vaa_FF p75: base -4.390, today -3.99, point -4.010, MLB -4.43 | nearer MLB than today | farther than the base
+1.6x pitch X3 FF_popup_flat n: base 4409.0, today None, point 5748.0, MLB None |  | 
+1.6x pitch L1.movement.vaa_FF p25: base -4.930, today -4.58, point -4.560, MLB -5.0 | farther than today | farther than the base
+1.5x bat R2.3b discipline.zone_swing.two p5: base 86.110, today 83.51, point 83.730, MLB 80.88 | farther than today | nearer than the base
+1.5x bat R2.3b discipline.zone_swing.two p25: base 88.990, today 86.8, point 86.420, MLB 85.98 | nearer MLB than today | nearer than the base
+1.5x pitch X3 FF_whiff_flat n: base 15065.0, today None, point 19128.0, MLB None |  | 
+1.5x bat R2.3b discipline.zone_swing.two p50: base 90.550, today 88.76, point 88.560, MLB 89.03 | farther than today | nearer than the base
+1.4x bat R2.3b vision.chase.fb p25: base 24.480, today 24.52, point 21.050, MLB 21.3 | nearer MLB than today | nearer than the base
+1.4x bat R2.3b discipline.zone_swing.same p25: base 64.510, today 62.75, point 61.630, MLB 61.66 | nearer MLB than today | nearer than the base
+1.3x bat R2.3b discipline.zone_swing.behind p75: base 86.120, today 84.07, point 83.550, MLB 85.28 | farther than today | farther than the base
+1.3x pitch X3 FF_popup_middle n: base 4762.0, today None, point 5991.0, MLB None |  | 
+1.3x pitch X3 FF_whiff_gap n: base 27793.0, today None, point 34834.0, MLB None |  | 
+1.3x bat R2.3b vision.chase.off p25: base 23.290, today 23.26, point 29.380, MLB 29.47 | nearer MLB than today | nearer than the base
+1.2x pitch X3 FF_whiff_middle n: base 13627.0, today None, point 17077.0, MLB None |  | 
+1.2x bat R2.3b vision.chase.fb p75: base 31.500, today 32.57, point 28.570, MLB 29.69 | nearer MLB than today | nearer than the base
+1.1x bat R2.3b discipline.zone_swing.ahead width: base 0.790, today None, point 0.950, MLB None |  | 
+1.1x bat R2.3b discipline.zone_swing.ahead p5: base 61.220, today 56.6, point 56.980, MLB 55.42 | farther than today | nearer than the base
+1.1x pitch L1.movement.vaa_FF p95: base -4.030, today -3.62, point -3.660, MLB -3.99 | nearer MLB than today | farther than the base
+1.1x bat R2.3b vision.chase.off p5: base 16.320, today 16.91, point 22.400, MLB 22.47 | nearer MLB than today | nearer than the base
+1.1x bat L1.vision.gap p95: base 9.790, today 10.34, point 16.900, MLB 16.82 | nearer MLB than today | nearer than the base
+1.1x bat L1.aggressiveness.zone_swing p5: base 59.520, today 57.02, point 56.290, MLB 57.86 | farther than today | nearer than the base
+1.1x pitch L1.movement.haa_FC p50: base 2.630, today 3.05, point 3.030, MLB 2.56 | nearer MLB than today | farther than the base
+1.0x bat R2.3b discipline.zone_swing.behind p95: base 89.140, today 88.01, point 86.970, MLB 89.57 | farther than today | farther than the base
+1.0x pitch X3 SI_whiff_middle n: base 9715.0, today None, point 6423.0, MLB None |  | 
+1.0x bat R2.3b discipline.zone_swing.two p75: base 92.070, today 90.63, point 90.230, MLB 91.55 | farther than today | farther than the base
+
+verdicts, today -> the point
+ bat L1.raw_power.ev [mean exit speed, balls in play, mph]: pass -> miss
+    today 82.55 / 85.25 / 86.78 / 88.09 / 90.05  (width 0.83x)
+    point 83.05 / 85.32 / 86.7 / 88.21 / 90.55  (width 0.83x)
+    MLB   83.62 / 86.75 / 88.59 / 90.28 / 92.63
+ bat L1.vision.gap [off-speed chase less fastball chase, pts]: miss -> pass
+    today -8.63 / -3.93 / 0 / 3.98 / 10.34  (width 0.95x)
+    point -0.75 / 3.92 / 7.32 / 11.14 / 16.9  (width 0.88x)
+    MLB   -3.19 / 2.58 / 6.94 / 11.13 / 16.82
+ bat L1.raw_power.speedCost.la_sd [speedCost: across hitters, LA spread, attack angle held [engine plane: SWING.attack + pathLA x Swing Path, one per hitter] (per mph)]: miss -> pass
+    today -0.009 [-0.12, 0.097]
+    point 0.013 [-0.081, 0.105]
+    MLB   0.089 [0.007, 0.165]
+ bat L1.raw_power.twoStrike.whiff [twoStrike: whiff points, adjusted (per two strikes)]: pass -> miss
+    today -5.653 [-5.872, -5.428]
+    point -6.702 [-6.935, -6.475]
+    MLB   -5.921 [-6.346, -5.524]
+ bat G-AGG [r of zone swing with chase, batter-seasons (GEN.aggLean's target)]: pass -> miss
+    today 0.601 [0.553, 0.642]
+    point 0.627 [0.583, 0.67]
+    MLB   0.532 [0.451, 0.606]
+ bat L1.raw_power.speedCost.la_sd (links off) [speedCost, links off: LA spread, attack angle held (per mph)]: miss -> pass
+    today -0.031 [-0.118, 0.062]
+    point 0.007 [-0.09, 0.107]
+    MLB   0.089 [0.007, 0.165]
+ bat R2.3b vision.chase.off [chase (swings per out-of-zone pitch) at off-speed, %]: miss -> pass
+    today 16.91 / 23.26 / 28.17 / 33.69 / 42.13  (width 0.94x)
+    point 22.4 / 29.38 / 34.16 / 39.58 / 46.99  (width 0.92x)
+    MLB   22.47 / 29.47 / 34.29 / 40.2 / 49.2
+ pitch L1.movement.vaa_SL [mean vertical approach angle of SL, deg]: miss -> pass
+    today -9.45 / -8.67 / -8.16 / -7.52 / -6.6  (width 1.21x)
+    point -9.45 / -8.63 / -8.09 / -7.47 / -6.59  (width 1.21x)
+    MLB   -8.76 / -8.13 / -7.64 / -7.24 / -6.4
+ pitch X3 FF_whiff_steep [four-seamers up, steep VAA (height-controlled): whiff per swing, % (docs/overhaul/briefs/X3.md; not in the ledger)]: pass -> miss
+    today 17.694
+    point 16.853
+    MLB   23.1
+ pitch X3 FF_popup_middle [four-seamers up, middle VAA (height-controlled): pop-ups per ball in play, % (docs/overhaul/briefs/X3.md; not in the ledger)]: miss -> pass
+    today 16.203
+    point 15.34
+    MLB   12.9
+ pitch X3 SI_whiff_gap [sinkers down: flat minus steep, points]: miss -> pass
+    today -2.846
+    point -5.237
+    MLB   -4.9
+ pitch X3 SI_popup_gap [sinkers down: flat minus steep, points]: pass -> miss
+    today 1.581
+    point -0.102
+    MLB   1.3
+ pitch R21f.eff_link.CU_h [CU arm-side break per point of efficiency (rpm held), in, across pitcher-seasons]: miss -> pass
+    today -0.043
+    point -0.046
+    MLB   -0.058
+ pitch R21f.eff_link.FS_v [FS induced vertical break per point of efficiency (rpm held), in, across pitcher-seasons]: miss -> pass
+    today 0.07
+    point 0.136
+    MLB   0.111
+ pitch R21f.hanger.all [every type: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 1.096)]: pass -> miss
+    today 1.4 [1.171, 1.661]
+    point 1.566 [1.319, 1.798]
+    MLB   1.225 [0.953, 1.503]
+ pitch R21f.hanger.SI [SI: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 0.942)]: pass -> miss
+    today 1.361 [0.767, 1.914]
+    point 2.079 [1.61, 2.69]
+    MLB   1.269 [0.656, 1.81]
+ pitch R21f.hanger.FC [FC: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw -0.122)]: miss -> pass
+    today 1.583 [0.493, 2.724]
+    point 0.892 [0.026, 1.686]
+    MLB   0.177 [-0.766, 1.221]
+ pitch R21f.hanger.CU [CU: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 0.848)]: pass -> miss
+    today 1.616 [0.968, 2.413]
+    point 2.037 [1.233, 2.924]
+    MLB   0.991 [0.099, 1.95]
+ pitch R21f.hanger.CH [CH: runs per 100 pitches, least-breaking tenth less most-breaking tenth within the pitcher (MLB held at location and count; raw 0.795)]: miss -> pass
+    today 3.102 [2.382, 3.802]
+    point 2.104 [1.455, 2.729]
+    MLB   1.43 [0.526, 2.359]
