@@ -1,0 +1,14 @@
+type   raw chase, today / point / MLB   |  at like places, ours less MLB: today, point (MLB on itself)  |  MLB hitters at the point's places
+FF    26.5 / 27.6 / 23.8    |  +7.1  +3.6  (-0.0)  |  24.0
+SI    27.7 / 30.1 / 24.7    |  +8.7  +6.4  (-0.1)  |  23.7
+FC    27.1 / 27.8 / 27.1    |  +0.3  +1.0  (-0.1)  |  26.9
+SL    30.0 / 30.3 / 32.5    |  -3.0  -3.6  (+0.0)  |  33.9
+ST    30.1 / 30.0 / 30.8    |  +0.1  -1.5  (+0.1)  |  31.5
+CU    29.8 / 26.7 / 30.3    |  -2.9  -3.8  (+0.1)  |  30.4
+CH    29.2 / 27.5 / 33.9    |  -4.1  -5.8  (+0.0)  |  33.3
+FS    32.0 / 28.4 / 36.1    |  -5.4  -6.6  (+0.1)  |  34.9
+two strikes only, point at like places: FF +4.0  SI +14.1  FC +1.8  SL -2.6  ST -2.1  CU -5.0  CH -5.4  FS -5.8
+
+pitches 1.2 ft or more past the inside edge: how many a 1,000, and the share crossing at 3.0 ft or higher, %
+  same today 15.7, 29  point 13.6, 21  MLB 13.4, 48
+  other today 15.0, 29  point 21.7, 21  MLB 17.0, 6
