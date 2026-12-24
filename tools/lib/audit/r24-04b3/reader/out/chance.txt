@@ -1,0 +1,12 @@
+MLB's walks 8.13
+B       every line   0 %; the tight ones: first pitch 3, K% 39, BABIP 73, RP busiest 76, HBP% 92, use SP FF 97, whiff FS 97
+MZ      every line  13 %; the tight ones: BB% 59, K% 67, RP busiest 72, whiff ST 84, walk spread 86, whiff FS 87, BABIP 87, whiff CU 88, whiff SL 93, use SP FF 94
+MZS     every line  25 %; the tight ones: whiff CU 63, whiff FF 72, BB% 72, SP whiff CH 86, whiff CH 87, whiff ST 88, SP whiff CU 93, RP busiest 93, RP whiff FF 95
+MJ      every line   1 %; the tight ones: K% 10, whiff CU 54, BABIP 82, SP whiff CU 86, whiff SL 90, whiff FS 90, whiff ST 92, SP whiff CH 92, use SP SI 93, whiff FC 96, whiff CH 97
+MUS     every line   0 %; the tight ones: K% 0, first pitch 0, whiff CU 72, BB% 80, runs 88, whiff ST 94, SP innings 95, walk spread 96
+MLB's walks 8.40
+B       every line   0 %; the tight ones: first pitch 3, K% 39, BABIP 73, RP busiest 76, HBP% 92, use SP FF 97, whiff FS 97
+MZ      every line   0 %; the tight ones: BB% 0, K% 67, RP busiest 72, whiff ST 84, walk spread 86, whiff FS 87, BABIP 87, whiff CU 88, whiff SL 93, use SP FF 94
+MZS     every line   0 %; the tight ones: BB% 0, whiff CU 63, whiff FF 72, SP whiff CH 86, whiff CH 87, whiff ST 88, SP whiff CU 93, RP busiest 93, RP whiff FF 95
+MJ      every line   1 %; the tight ones: K% 10, whiff CU 54, BABIP 82, SP whiff CU 86, whiff SL 90, whiff FS 90, whiff ST 92, SP whiff CH 92, use SP SI 93, whiff FC 96, whiff CH 97
+MUS     every line   0 %; the tight ones: K% 0, first pitch 0, whiff CU 72, runs 88, whiff ST 94, SP innings 95, walk spread 96
