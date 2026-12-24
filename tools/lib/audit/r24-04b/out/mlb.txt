@@ -1,0 +1,30 @@
+count           0-0    0-1    0-2    1-0    1-1    1-2    2-0    2-1    2-2    3-0    3-1    3-2
+2021  51.94  44.94  33.46  53.59  49.50  38.36  57.09  55.11  46.71  60.61  60.52  57.51  all 48.88  sz_top, sz_bot [3.39 1.57]
+2022  52.62  44.27  32.14  53.88  49.00  37.63  57.49  54.95  46.39  62.11  60.87  56.72  all 48.68  sz_top, sz_bot [3.38 1.6 ]
+2023  53.23  44.81  32.53  54.55  48.98  37.87  58.36  55.40  45.97  61.54  60.29  57.07  all 49.05  sz_top, sz_bot [3.36 1.59]
+2024  53.95  45.06  32.57  55.28  49.93  38.10  59.03  55.96  46.83  63.76  61.84  58.17  all 49.62  sz_top, sz_bot [3.41 1.6 ]
+2025  55.09  46.11  32.46  56.31  51.24  38.52  60.14  57.92  47.64  62.96  62.74  59.89  all 50.67  sz_top, sz_bot [3.43 1.6 ]
+2026  52.09  42.87  30.03  53.52  47.84  35.16  57.49  54.83  44.02  61.53  59.33  56.29  all 47.6  sz_top, sz_bot [3.21 1.62]
+se of a season    0.19   0.24   0.37   0.23   0.24   0.30   0.37   0.28   0.29   0.62   0.45   0.31
+2026 less 24-25  -2.43  -2.71  -2.49  -2.28  -2.74  -3.15  -2.10  -2.11  -3.21  -1.82  -2.96  -2.74  signed -2.62, without signs 2.62: agrees False
+2026, own zone   55.15  46.01  33.11  56.46  50.85  38.14  60.43  57.72  46.98  64.97  62.25  59.10
+24-25            54.52  45.58  32.52  55.80  50.58  38.31  59.59  56.94  47.23  63.35  62.29  59.03
+tune.js's note   54.40  45.50  32.40  55.70  50.50  38.20  59.50  56.80  47.10  63.20  62.20  58.90  largest gap 0.15
+0-0 54.52 [54.20, 54.86] MOVING seasons 2024-2025; early 52.60, late 54.52, less +1.93 (se 0.18), climb +3.06 (t 12.1); share of pitches 25.71 %
+0-1 45.58 [45.15, 45.99] MOVING seasons 2024-2025; early 44.67, late 45.58, less +0.91 (se 0.22), climb +1.25 (t 4.0); share of pitches 13.04 %
+0-2 32.63 [32.15, 33.09] steady seasons 2021-2025; early 32.71, late 32.52, less -0.19 (se 0.30), climb -0.63 (t -1.5); share of pitches 6.81 %
+1-0 55.80 [55.43, 56.20] MOVING seasons 2024-2025; early 54.01, late 55.80, less +1.79 (se 0.22), climb +2.74 (t 9.1); share of pitches 9.65 %
+1-1 50.58 [50.14, 50.99] MOVING seasons 2024-2025; early 49.16, late 50.58, less +1.42 (se 0.22), climb +1.76 (t 5.6); share of pitches 10.07 %
+1-2 38.10 [37.71, 38.45] steady seasons 2021-2025; early 37.95, late 38.31, less +0.36 (se 0.24), climb +0.32 (t 0.9); share of pitches 9.85 %
+2-0 59.59 [59.03, 60.15] MOVING seasons 2024-2025; early 57.64, late 59.59, less +1.95 (se 0.34), climb +3.06 (t 6.7); share of pitches 3.23 %
+2-1 56.94 [56.48, 57.44] MOVING seasons 2024-2025; early 55.15, late 56.94, less +1.79 (se 0.27), climb +2.65 (t 6.8); share of pitches 5.15 %
+2-2 47.23 [46.74, 47.71] MOVING seasons 2024-2025; early 46.35, late 47.23, less +0.88 (se 0.25), climb +0.92 (t 2.6); share of pitches 8.37 %
+3-0 63.35 [62.51, 64.20] MOVING seasons 2024-2025; early 61.41, late 63.35, less +1.94 (se 0.55), climb +2.53 (t 3.3); share of pitches 0.98 %
+3-1 62.29 [61.57, 62.94] MOVING seasons 2024-2025; early 60.56, late 62.29, less +1.73 (se 0.38), climb +2.16 (t 4.0); share of pitches 2.11 %
+3-2 59.03 [58.52, 59.49] MOVING seasons 2024-2025; early 57.10, late 59.03, less +1.93 (se 0.29), climb +2.48 (t 6.1); share of pitches 5.05 %
+2021 {'bb': np.float64(8.69), 'k': np.float64(23.18), 'fps': np.float64(60.48), 'bb_sd': 2.24}
+2022 {'bb': np.float64(8.16), 'k': np.float64(22.42), 'fps': np.float64(61.28), 'bb_sd': 2.09}
+2023 {'bb': np.float64(8.59), 'k': np.float64(22.73), 'fps': np.float64(61.39), 'bb_sd': 2.06}
+2024 {'bb': np.float64(8.18), 'k': np.float64(22.58), 'fps': np.float64(62.27), 'bb_sd': 2.06}
+2025 {'bb': np.float64(8.41), 'k': np.float64(22.22), 'fps': np.float64(61.85), 'bb_sd': 1.89}
+2026 {'bb': np.float64(8.89), 'k': np.float64(22.14), 'fps': np.float64(61.34), 'bb_sd': 2.07}

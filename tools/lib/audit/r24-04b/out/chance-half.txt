@@ -1,0 +1,9 @@
+== half-way
+judge of  6: every line 0.0 % two-stage (decides), 0.0 % direct
+judge of 12: every line 0.0 % two-stage (decides), 0.0 % direct
+judge of 24: every line 0.0 % two-stage (decides), 0.0 % direct
+NOT READY: no length reaches 85 %. The lines that hold it down: 1 counts 0, 2 0-1 66, g K% 99, 2 1-2 99, g4 2 CH opp 100
+== the bad build, 110-115
+judge of  6: every line 0.0 % two-stage (decides), 0.0 % direct
+judge of 12: every line 0.0 % two-stage (decides), 0.0 % direct
+judge of 24: every line 0.0 % two-stage (decides), 0.0 % direct

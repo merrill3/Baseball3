@@ -1,5 +1,5 @@
 // One season of a copy of the repo, as the judge and the by-pitch card read it (R2.4 step 1b; r24b2/season.js made general): the
-// league line, every pitch type's rates by batter's side and role (the card's rows, map rule 9b), each type's median movement, the arsenals (arsenal.js) and the choice by side, count and moment (choice.js).
+// league line, every pitch type's rates by batter's side and role (the card's rows, map rule 9b), each type's median movement, the arsenals (arsenal.js) the choice by side, count and moment (choice.js) and strikes by count (count.js).
 //   node tools/lib/audit/rule/season.js prepare COPY [FROM]      a salted copy (js, tools, index.html) of this repo, or of FROM, to play from
 //   node tools/lib/audit/rule/season.js SEED OUT.json --root=COPY [--levers='{"TYPE.ST.reach":1.085,"CPU.pitch.use.SL":1.1}'] [--rule=RULE.json] [--unsalted]
 //        [--dump=DIR] every pitch's place and pitcher, and whiffs by pitch (ARM-SEED.best.json), for a fit; [--last=X.best.json] another season's whiffs pick the best pitch
@@ -78,7 +78,7 @@ function play() {
   const last = opt.last ? JSON.parse(fs.readFileSync(opt.last, 'utf8')) : null, ch = require('./choice').read(rows, globalThis.__b3rule.choice, WT, last), choice = ch.out;
   if (opt.dump) { const d = ch.dump(); fs.mkdirSync(opt.dump, { recursive: true }); const f = path.join(opt.dump, path.basename(out, '.json')); fs.writeFileSync(f + '.bin', d.bytes); fs.writeFileSync(f + '.units.json', JSON.stringify(d.units)); fs.writeFileSync(f + '.best.json', JSON.stringify(ch.best)); }
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
-  fs.writeFileSync(out, JSON.stringify({ seed, align: bad.align, engine: engineOf(root), salted, levers: opt.levers || null, rule: stamp, line, types, move, arsenal, choice }));
+  fs.writeFileSync(out, JSON.stringify({ seed, align: bad.align, engine: engineOf(root), salted, levers: opt.levers || null, rule: stamp, line, types, move, arsenal, choice, count: require('./count').read(rows) }));
   console.log(out, 'align', bad.align, 'runs', line['league.runs'].toFixed(3));
 }
 

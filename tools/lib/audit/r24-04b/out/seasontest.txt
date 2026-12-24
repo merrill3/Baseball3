@@ -1,0 +1,23 @@
+==> /tmp/claude-0/s/057002506574/scratchpad/st1.txt <==
+  DL WAR:
+    Best hitter's WAR                                 7.5  [MVP about 8-10, nobody much past 11 (section 8)]  near
+    Best pitcher's WAR                                6.3  [MLB about 6-8 (Claude's rough reading)]
+    Regulars (400+ PA) at 5+ WAR (%)                  8.8  [MLB about 9 (section 10)]
+    Best reliever's WAR (no leverage yet)             1.7  [MLB about 2-3 with leverage]
+all checks passed
+
+==> /tmp/claude-0/s/057002506574/scratchpad/st2.txt <==
+  DL WAR:
+    Best hitter's WAR                                 7.5  [MVP about 8-10, nobody much past 11 (section 8)]  near
+    Best pitcher's WAR                                5.6  [MLB about 6-8 (Claude's rough reading)]
+    Regulars (400+ PA) at 5+ WAR (%)                 11.0  [MLB about 9 (section 10)]
+    Best reliever's WAR (no leverage yet)             1.7  [MLB about 2-3 with leverage]
+all checks passed
+
+==> /tmp/claude-0/s/057002506574/scratchpad/st3.txt <==
+  DL WAR:
+    Best hitter's WAR                                 8.0  [MVP about 8-10, nobody much past 11 (section 8)]
+    Best pitcher's WAR                                7.2  [MLB about 6-8 (Claude's rough reading)]
+    Regulars (400+ PA) at 5+ WAR (%)                  8.5  [MLB about 9 (section 10)]
+    Best reliever's WAR (no leverage yet)             1.5  [MLB about 2-3 with leverage]
+all checks passed
