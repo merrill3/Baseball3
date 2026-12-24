@@ -25,5 +25,7 @@
 ## Decided, the last question
 7. **A player may change how they move: arm slot and stance both count** (owner's choice, Dec 24: "I prefer C", then "Yes!" to C with small stance effects). Each hitter has a stance that suits them; a change moves them nearer to it or farther off, so the league's average stays put. Stance effects stay at MLB's measured size (about 0.4 mph of bat speed and 1 point of whiffs for a typical change; `docs/overhaul/player-model.md` section 4, second test: some support, short of that page's bar, built by the owner's choice). Bat speed is shown while it settles; the game never says "this is the right stance". Arm slot is measured on MLB's own changers first.
 
+8. **Swing length becomes a thing a hitter can change** (owner's choice, Dec 24: "B for now"): short and quick or long and powerful, sized on MLB (`mechanics.md`). New to the engine; its work goes with R's step 10.
+
 ## Open
-- **Pitching and hitting mechanics** (the owner, Dec 24: look them up, what types exist, pros and cons, how they fit MLB's data and the game). Researched: `mechanics.md`; what is adjustable is being asked.
+- **Types of mechanics** (the owner, Dec 24, debating: Muncy's step for timing; Yamamoto, sidearmers, Chapman, Lincecum, Pedro Martinez; Hernandez and Machado). Evidence: `mechanics.md`, "Types of movement". *Asked:* whether a type is looks only (A), decides which changes suit the player, with a timing step as a personal gamble (B, the architect's pick), or gives bonuses (C).

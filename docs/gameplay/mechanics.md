@@ -47,9 +47,35 @@
 - **Results: none seen,** neither on average nor either way: whiffs -0.4 points (2.3 SE), expected wOBA 0.1 ± 1.4, run value 0. So a new slot reshapes every pitch, and whether that is worth it depends on the pitches. *This corrects the talk:* a lower slot adds run, not sweep on the sweeper, and it isn't by itself a career-saver.
 - 2021 is left out: its angles read 4 degrees higher across the league.
 
+## Types of movement (second round, Dec 24; the owner's examples)
+**Muncy's step** (*read:* a small step back with the back foot, from a trip to Colorado in 2022, for timing; dropped over the winter, brought back in April 2023: [Dodger Blue](https://dodgerblue.com/dodgers-news-max-muncy-step-back-immediate-solution-struggles/2023/04/12). No report of a toe tap found). *Measured,* 2022 split at July 28 (the date is ours, from the first game in Colorado): wOBA .287 to .371, expected .326 to .371 (1.4 SE), exit speed 88.4 to 91.9 mph (2.2 SE), whiffs a swing 26.6 to 25.7. It fits the story; it can't prove it: one hitter, picked because it worked, who was also coming back from an elbow injury.
+
+**Is timing a trait?** (*measured*, `timing.py`: how far each swing meets the ball from the hitter's usual place, the pitch taken out; 2024-26, 620 pairs of seasons.) Yes: the spread is 7.7 in, steady inside a season (0.83) and from one to the next (0.78), so real changes are small. When it widens by a usual change, whiffs rise 0.5 points (4.1 SE), but that goes away on contact swings alone (-0.1), and a miss itself bends the reading. **Open, not proven.** The engine already holds a hidden timing consistency and an early or late lean for each hitter (`timingCons`, `timingLean`).
+
+**Pitchers** (slot, shoulder height at release and extension are Savant's, 2025-26, 376 pitchers with 600+ pitches; percentiles in brackets):
+| Type | Example | What is known |
+|---|---|---|
+| **Glider** (low kick, hips swing forward) | Yamamoto: slot 42 degrees (64), shoulder 4.1 ft (17), extension 6.5 ft (62) | *Read:* a low kick, not a slide step, with more hip swing and pelvis turn than most; the gain is unproven ([Under the Knife](https://undertheknife.substack.com/p/utk-special-1824)) |
+| **Low-slot hip turner** | Webb 21 degrees (9), Sale 10 (2) | *Read, professionals, 30 overhand, 156 three-quarter, 21 sidearm:* sidearmers turned the pelvis fastest and leaned least ([study](https://scholars.csus.edu/esploro/outputs/journalArticle/Differences-Among-Overhand-3-Quarter-and-Sidearm/99257880232301671)). The owner was right |
+| **Twister** (full turn, huge stride) | Lincecum | *Read:* stride 129 % of height, outstanding hip-to-shoulder separation, hard to repeat ([Baseball Prospectus](https://www.baseballprospectus.com/?p=16678), [Bleacher Report](https://bleacherreport.com/articles/1364048-how-tim-lincecum-can-regain-his-former-self-in-time-for-2013-part-2)) |
+| **Loose whip arm** | Pedro Martinez | *Read:* a low slot, the arm in line with the turning shoulders ([Tread](https://treadathletics.com/plane-of-rotation/)) |
+| **Leg driver** | Chapman (the owner's) | no measured source found |
+
+Lower shoulders go with longer extension (r -0.27): "drop and drive" can be half seen in public data. *Read:* 60 college pitchers sorted by how their joints work together fell into three groups with no difference in pitching results ([Auburn](https://etd.auburn.edu/handle/10415/10183)): **many ways to get there, none best.**
+
+**Hitters** (swing tracking 2025-26, percentiles in brackets; the type names are Claude's):
+| Type | Example |
+|---|---|
+| **Long and powerful** | Machado: length 7.8 ft (93), bat speed 73.8 (87); T. Hernandez: 7.8 (90), 71.9 (64); Judge: 8.1 (98), 75.8 (97) |
+| **Out front and up** | Muncy: contact farthest front (99), attack angle 16.8 degrees (98) |
+| **Deep and waiting** | Soto: contact depth (3); Freeman: (8), the steepest tilt (100) |
+| **Short and quick** | Arraez: 5.8 ft (0), 62.2 mph (0) |
+
+Hip turn itself isn't in public MLB data, so "Machado is hip-driven" can't be checked; the long, fast swing can.
+
 ## What fits the game (suggested)
 1. **Real, sized on MLB:** arm slot (winter); Swing Path; swing length, new to the engine; stance, small.
-2. **For show, from the player's own look:** leg kick or toe tap, tall or drop, arm path. They can't be seen in public MLB data (`player-model.md` section 4, the bar).
+2. **For show, from the player's own look** (*being debated, see the types above*)**:** leg kick or toe tap, tall or drop, arm path. They can't be seen in public MLB data (`player-model.md` section 4, the bar).
 3. **For the injury pass, after R:** arm path and tall or drop, to be read at the source first.
 4. **Not a dial:** contact point. By the numbers it only helps, so there's no price to pay; more likely it follows good timing (*hypothesis*).
 5. **Coaches' names on real numbers:** "stay short", "get it in the air", "drop down" are the words; the dial moves what is measured.

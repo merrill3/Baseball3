@@ -1,0 +1,5 @@
+hitter-seasons 1249, pairs 620; spread 7.69 in, between hitters 0.65; half to half r 0.72 (whole 0.83); season to season r 0.78; usual change 0.43
+between hitters r with {'spread': 1.0, 'whiff': 0.31, 'ev': 0.14, 'xwoba': 0.03}
+spread wider by a usual change: whiff +0.51 se 0.12 (+4.1)
+spread wider by a usual change: ev -0.08 se 0.07 (-1.0)
+spread wider by a usual change: xwoba -1.74 se 1.14 (-1.5)
