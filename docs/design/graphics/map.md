@@ -39,7 +39,7 @@
 | 6 | Linked to the engine's numbers | outline below |
 | 7 | Uniforms and looks | outline below. The owner, Dec 23 (through the ratings architect): "Teams also have different uniforms for home and away. Flag it for a later graphics session". Team names are settled, 16 of them new (`docs/gameplay/decisions.md` on `claude/optimistic-rubin-5osy34`); colors are not approved yet (`docs/look/teams/` there). No old nicknames or colors in new pictures |
 | 8 | **30 park shapes** (`cards/08-parks.md`, `parks/log.md`, data in `parks/shapes.json`) | **all 30 approved** Dec 23 ("Yup, redraw those two and keep the rest", then "Yup, yes to both"; "Run increase are fine, part of the game. Big walls too."). Ready for the engine's step 12c. Left, small: one page of all 30 and a rerun of the rough effects; **paused** to save usage |
-| 9 | One finished stadium, day and night | after 8 |
+| 9 | One finished stadium, day and night | **built, waiting for the owner's eye** (Montreal, `stadium/log.md`); nothing in `gold/` yet |
 | 10 | The other 29 parks | packets, after 9 is in gold |
 
 **6, the link:** `players.py` `from_engine` exists already (batting side, bat speed, Swing Path as attack angle, arm angle). Missing: Extension, release height and side (all from `B3.tune.releaseOf`), each ball's contact depth and direction (the engine has both, ball by ball), Velocity as tempo, where the pitch is (every swing meets one spot today). Done: 20 engine players drawn from their own numbers, each releasing within an inch and meeting pitches in nine places.
