@@ -27,7 +27,7 @@ def tracks(st,quick=False):              # quick: only the ribs, for the guard, 
         return W
     Js={}; ts=np.concatenate([T[:8],N[::4] if quick else N,T[8:]]); w=np.interp(R,ts,ribs(ts)); q=np.exp(-.5*(np.arange(-12,13)*.005/.018)**2); q/=q.sum(); a=np.array([w[max(0,i-4):i+5].min() for i in range(len(w))]); F=np.zeros((len(R),4)); F[:,0]=np.convolve(np.pad(a,12,'edge'),q,'valid')
     # around contact: elbows and bat together, moment by moment but tied to their neighbours (a small least-squares fit; Gauss-Newton)
-    n=len(N); base=F[m0:m0+n,0].copy(); X=np.zeros((n,4)); X[:,0]=base; free=np.ones((n,4)); free[N<.002,2:]=0; free[[0,1,-1,-2]]=0; free[:4,1]=0
+    n=len(N); base=F[m0:m0+n,0].copy(); X=np.zeros((n,4)); X[:,0]=base; free=np.ones((n,4)); free[N<.008,2:]=0; free[[0,1,-1,-2]]=0; free[:4,1]=0
     def res(i,x):
         J,ax=Js[round(N[i],3)]; Q=dict(J,elbB=swivel(J,'B',x[0]),elbF=swivel(J,'F',x[1])); b=J['bat'][1]; b=turned(b,axes(J,b),x[2:]) if x[2] or x[3] else b; o=[0.,0.]
         if N[i]>-.03: o=[max(0,M.strain(Q,'B',b)-FROM)/M.HOLD*4*(J['letgo']<.02),max(0,M.strain(Q,'F',b)-FROM)/M.HOLD*4]

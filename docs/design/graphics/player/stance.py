@@ -45,7 +45,7 @@ def base(q):                                   # tracks over the study's own clo
         def bend(A,s): r=np.linalg.norm((c+h*M.HIPW*s)[None,:]+zs[:,None]*np.array([0,0,1])-A,axis=1); return np.degrees(np.arccos(np.clip((r**2-M.THIGH**2-M.SHIN**2)/(2*M.THIGH*M.SHIN),-1,1))),r
         kf,rf=bend(af,1); kb,rb=bend(ab,-1); air=step(t,-.82,-.7)*(1-step(t,-.3,-.2)); s=step(t,.1,.5); reach=M.THIGH+M.SHIN-.25
         cost=(1-air)*((kf-np.interp(t,KT,_m["kneeF"]))/6)**2+((kb-np.interp(t,KT,_m["kneeB"]))/12)**2+((zs-z0)/(3-1.5*s))**2; i=int(cost.argmin()); z.append(zs[i])
-        ok=(rb<reach)&((rf<(reach if t<-.26 or t>.1 else reach-1.4))|(f[2]>3)); zm.append(zs[ok].max() if ok.any() else zs[0])
+        ok=(rb<reach)&((rf<reach-1.4*(t>-.26)*(1-step(t,-.15,-.05)))|(f[2]>3)); zm.append(zs[ok].max() if ok.any() else zs[0])
     n=np.exp(-.5*(np.arange(-4,5)*.025/.035)**2); n/=n.sum(); sm=lambda v:np.convolve(np.pad(v,4,'edge'),n,'valid'); z=sm(np.array(z)); w=1-step(T,-.3,-.08); z=z-q['crouch']*(.9+.1*w)
     zm=np.array(zm); lim=sm(np.array([zm[max(0,i-2):i+3].min() for i in range(len(zm))])); z=np.minimum(z,lim)-.12*np.log1p(np.exp(-np.abs(z-lim)/.12))       # a soft lower-of-the-two: no kink where the legs run out
     hz=M.Aki(T,z); g['ball'][2]=37.6-.9*q['crouch']+.8*min(0,float(np.interp(0,T,z))+.9*q['crouch']-p(0)[2])      # lower hips meet a lower ball, or the hands would ride up beside the shoulders
