@@ -11343,3 +11343,9 @@ Read on round 3, the brief's best.
 **How to test:** `sh tools/lib/audit/r24-04b8/trial3/show.sh point-116` prints the second look; `s1`, `s2`, `s3` the rounds. `plan.md` there has each step as it was written, `point.json` the frozen point.
 **Seasons played:** 104 to 115 (three rounds, and the replay); 116 to 127 (the point and today). All were spent already, so `rule/seeds.json` doesn't change. **305 to 328 are still free.**
 **Next:** the architect rules on the flags; a fourth trial is the owner's to allow.
+
+### 486a. The architect's reading (Dec 24, 2026)
+- **Merged** (records only, no `js/`). I re-read the second look: no line of 252 missed, 50.9 % at 24 seasons, cutters' zone % behind in the count alone 63 %. The lines are the second trial's.
+- **4b8 is closed by the third-try rule.** What it was for is mended on seasons it never saw (swings by pitch type at 17 % of today's miss); one line of another kind has too little room. That line was as tight on 4b5's build.
+- **MLB's own number moves a lot** (my check, all pitches, a rulebook zone with the ball's edge, so its level isn't the gate's): cutters in the zone when behind were 56.3, 57.3, 58.0, 58.8, 60.5 and 57.2 % in 2021 to 2026. The line stays where it is: gates are never loosened.
+- 🚩 **For the owner:** a fourth try, with one thing added: how often pitchers aim cutters in the zone when behind, about 0.3 points less. Same lines, fresh seeds. Asked Dec 24. Until the answer, nothing on 4b8 starts, and the next steps wait too, because they are measured on swings.
