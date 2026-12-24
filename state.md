@@ -10210,3 +10210,149 @@ A and B miss the same lines under 4b2's old rule, and nothing else. A's first pi
 - **Whiffs around the edges are a true fault** (off two edges MLB 56 %, ours 40). Not in 4b5; 4b3 sizes them and gives them a home.
 - **4b3 goes out now,** on today's engine and on point B (`docs/overhaul/r24/04b3-counts.md`, report 481). It also lists which years each league line uses, since they differ. **4b5's rule is written only after it.**
 - I re-ran no season; the reader's two replays match in every number.
+
+## 481. Step 4b3: the 12 counts, measured against MLB (Dec 24, 2026)
+
+*Brief: `docs/overhaul/r24/04b3-counts.md`. Measured and planned only: `js/` is unchanged. Two engines: **today's**, and **B** (corners on 4b2's aim, `r24-04b4/reader/join2.json`). Files: `tools/lib/audit/r24-04b3/`. Walks, strikeouts and first-pitch strikes are % points; wOBA is in thousandths.*
+
+### 1. The answer
+**The league's walks and strikeouts look right because four faults cancel.** With MLB's version of one part put in, and nothing else, the game moves this much:
+
+| MLB's version of | Today: walks | strikeouts | first-pitch strikes | wOBA | B: walks | strikeouts | first-pitch strikes | wOBA |
+|---|---|---|---|---|---|---|---|---|
+| Where pitches go | **-0.82** | +0.14 | +0.66 | -6.1 | **-0.61** | +0.23 | +0.97 | -4.7 |
+| The umpire | **+0.51** | **-1.24** | -0.58 | +6.3 | **+0.35** | **-0.97** | -0.31 | +4.8 |
+| Hitters' swings | **+0.57** | **+2.08** | -0.13 | -4.6 | +0.14 | **+1.49** | +0.11 | -4.5 |
+| Whiffs | +0.05 | -0.25 | 0 | +0.8 | +0.04 | -0.07 | 0 | -0.6 |
+| Fouls | -0.21 | **-0.71** | 0 | +2.4 | -0.07 | -0.25 | 0 | +1.1 |
+| Contact quality | 0 | 0 | 0 | +2.7 | 0 | 0 | 0 | +5.2 |
+| **All, hit batters too** | -0.23 | -0.42 | +0.15 | +0.8 | -0.18 | +0.58 | +0.86 | -0.2 |
+
+*MLB 2025, by the count chain. Errors: about 0.05 walks, 0.02 to 0.13 strikeouts, 0.1 first-pitch strikes; contact ± 1.7. With 2024-25 the signs that matter hold, but for B's swings on walks (-0.09).*
+
+- **Walks:** where pitches go hides the umpire and the hitters.
+- **Strikeouts:** the hitters hide the umpire (and, today, the fouls).
+- **wOBA:** places and swings hide the umpire and the contact.
+- **Nothing is missing.** All of MLB's parts give MLB's own totals within 0.02 by the chain, and nearly so when played (section 3).
+
+**The order I propose (Claude's default):**
+
+| Step | What | Price (by the chain unless said) | Judge it with | Likely tight |
+|---|---|---|---|---|
+| **1. Join 4b5, 4b6 and 4b7** | From B, 4b2's 97 aim numbers frozen: corners, umpire by count, swings by count, zone % by count re-aimed at 2025 | On B: walks +0.06, strikeouts +0.57, first-pitch strikes +0.50, wOBA -1.3. That gives about **8.40 / 22.37 / 61.57**; MLB 2025-26 is 8.40 / 22.33 / 61.73 | Every line at once | Average on balls in play, hit batters, first-pitch strikes, sweeper whiffs, starters' innings |
+| **2. Whiffs by place** (new) | The inside edge first, then corners; fouls with it | Whiffs -0.2 to -0.4 strikeouts today, -0.1 to -0.2 on B; fouls -0.7 and -0.25 more | `reach` by type; whiffs by type and role; fouls | Strikeouts, whiffs of single types |
+| **3. Bigger swings early** (new, or in R2.5b) | Hitters swing harder when ahead: more misses at 0-0 and 1-0, better contact | wOBA +3 to +5, so runs up | Exit speed, home runs, runs | Runs, home runs |
+
+**Why join them.** Each one alone breaks a line the others mend:
+- **B alone** misses first-pitch strikes (61.06, floor 61.25), with strikeouts on the floor.
+- **The umpire and the swings without the zone %** were played on B: walks go to **8.69** and first-pitch strikes stay at **61.06**. So 4b6 and 4b7 can't follow B by themselves. On today's engine they'd add about 1.3 walks.
+- **The umpire by count alone** gives first-pitch strikes +0.74 but takes 0.40 strikeouts. The swings give 0.8 to 1.5 back.
+- **480b's two extra levers (`reach`, and aim at 0-0) are probably not needed then.** They would push the totals from outside; these are the real faults.
+- **Against it:** four mechanisms in one step, against the map's size rule. If it misses, the half-by-half swaps here tell which part did it.
+- **I'd cut nothing.** 4b6 and 4b7 end as steps of their own.
+
+### 2. The biggest faults by count (at like places, ours less MLB)
+| | 0-0 | 0-1 | 0-2 | 1-0 | 1-1 | 1-2 | 2-0 | 2-1 | 2-2 | 3-0 | 3-1 | 3-2 | All |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Swings in the zone, today | 0.5 | 4.5 | **7.3** | 4.0 | 2.3 | 4.7 | 3.5 | 5.1 | 3.1 | -0.2 | 3.6 | 2.1 | 2.9 |
+| the same, B | -1.3 | 2.8 | 4.4 | 3.6 | 1.8 | 2.6 | 2.7 | 5.5 | 1.3 | -1.5 | 3.7 | 1.1 | 1.6 |
+| Swings off it, today | 0.3 | 2.0 | **6.6** | 0.6 | 0.9 | 3.6 | 0.8 | -0.6 | 0.2 | -0.2 | 0.9 | -0.1 | 1.6 |
+| the same, B | -0.2 | 0.6 | 4.0 | 0.5 | 0.9 | 0.5 | 0.6 | -0.3 | -1.9 | -0.4 | 0.3 | -2.7 | 0.3 |
+| Called strikes on takes, today | 0.8 | 3.9 | 3.0 | 0.3 | 2.9 | 2.7 | -1.4 | 1.9 | 3.0 | -1.7 | 0.9 | 2.1 | 1.7 |
+| Whiffs a swing, today | **-3.2** | 1.1 | 2.1 | -2.6 | 1.0 | 1.5 | -0.7 | 1.4 | 0.6 | 0.6 | 1.2 | -0.3 | 0.0 |
+| Fouls a contact, today | 1.4 | 1.9 | 0.6 | 1.7 | 2.0 | 0.1 | 1.1 | 2.2 | 0.6 | 5.0 | 3.1 | 0.5 | 1.3 |
+| wOBA on balls in play, today | -14 | 4 | 10 | -19 | 10 | 3 | **-31** | -5 | 11 | **-145** | **-33** | -13 | -4 |
+
+*Errors about 0.1 to 0.5; wOBA 2 to 8, but 40 at 3-0. Umpires 2025, the rest 2024-25. Plain rates, B's other rows and every error: `out/counts12.txt`.*
+
+- **The umpire's edge, inches outside the zone's side, MLB 2025:** 0-0 +0.18, 0-1 -0.53, **0-2 -1.08**, 1-0 +0.29, 1-1 -0.25, 1-2 -0.70, 2-0 +0.52, 2-1 +0.04, 2-2 -0.52, **3-0 +0.58**, 3-1 +0.05, 3-2 -0.17. Ours is one edge in every count.
+- **Zone % by count is on its target** (2024-25, within about a point). MLB's 2025 is about a point higher (0-0: 55.2, ours 54.5).
+- **wOBA on balls in play hardly follows the count in ours:** .345 to .379, but for 3-0. MLB's goes .328 (0-2) to .409 (3-1).
+- **wOBA after each count is within .008 of MLB in every count today** (B: .010), because of the cancelling.
+
+### 3. The swaps, played (six seasons a side, 104 to 109; MLB 2025)
+| | Walks: chain, seasons | Strikeouts: chain, seasons | First-pitch strikes: chain, seasons | Runs |
+|---|---|---|---|---|
+| Today, umpire | +0.51, +0.45 ± 0.06 | -1.24, -1.21 ± 0.07 | -0.58, -0.63 | +0.20 |
+| Today, swings | +0.57, +0.40 ± 0.06 | +2.08, +1.94 | -0.13, -0.09 | -0.14 |
+| Today, places | -0.82, -0.97 ± 0.04 | +0.14, +0.49 ± 0.09 | +0.66, +0.72 | -0.23 |
+| Today, fouls | -0.21, -0.32 ± 0.04 | -0.71, -0.76 ± 0.07 | 0, +0.05 | +0.09 |
+| **Today, all five** | -0.21, -0.18 ± 0.07 | -0.40, -0.32 ± 0.06 | +0.15, -0.02 ± 0.12 | -0.04 |
+| B, umpire and swings | +0.48, +0.36 ± 0.06 | +0.47, +0.37 ± 0.07 | -0.16, -0.02 ± 0.13 | +0.05 |
+| B, all five | *still playing* | | | |
+
+- **No sign disagrees** where the size is over 0.2.
+- **All five on today's engine land at 8.21 / 22.49 / 61.74;** MLB 2025 is 8.14 / 22.43 / 61.90.
+- 🚩 **My first all-five run did disagree** (strikeouts +0.63 played, -0.40 by the chain). The fault was in my swap, not in the chain: an air ball outside the lines leaves `pitch.js` as in play and is called foul later, so MLB's fouls never landed (still 1.2 points over after the swap). I mended that and also read the engine's own rates from the places-only seasons. Every part now lands within about 0.2 points. The first run's seasons aren't used.
+- **479b's swings** (chain and seasons apart in sign) fit B's 2024-25 chain: -0.09 here, -0.19 then. Likely the years and the engine, not the chain.
+
+### 4. 479f on both engines
+- **Arithmetic is steeper than the real change in both:** slope 1.127 in MLB (2024-25), 1.146 in today's and in B.
+- **Two pieces of behavior are missing in ours:** the umpire (MLB -.008 at 3-0, +.006 at 0-2; ours 0) and contact (+.020 at 3-0, +.013 at 2-0, -.008 at 0-2; ours about 0).
+- **Hitters' swings at 3-0** do twice as much in ours (+.031 against +.015).
+
+### 5. Whiffs around the edges
+| Whiffs a swing, % | Middle | Just inside a corner | Just off one edge | **of which inside** | of which away | Just off two | Far off two |
+|---|---|---|---|---|---|---|---|
+| MLB | 14.4 | 31.0 | 32.7 | **17.6** | 30.8 | 55.6 | 82.7 |
+| Today | 12.8 | 22.3 | 36.1 | **34.8** | 35.4 | 39.7 | 61.0 |
+| B | 12.4 | 22.2 | 35.4 | **32.9** | 36.1 | 40.6 | 63.5 |
+
+- 🚩 **The bigger fault is new: just off the inside edge we miss twice as often as MLB,** in every type (four-seamers 12 % against 34) and in 2021-23 too. MLB's hitters miss least 0.2 to 0.8 ft toward themselves; ours over the middle of the plate.
+- **Price in strikeouts, today and B:** inside -0.80 / -0.71; middle +0.21 / +0.52; corners and off two edges about +0.4 / +0.35.
+- **By count** the corner gap is widest before two strikes (off two edges at 0-0: 72 against 42).
+- **No existing number moves it.** `SWING.edgeSd`, `edgeFrom`, `chaseSd` and `TYPE.*.reach` all act on one distance (`pitch.js`, about line 264) that knows neither side nor corner. By arithmetic a round corner of 0.6 to 0.7 ft fits both corner numbers, and the inside needs the whole shape moved about 0.35 ft toward the batter (*hypotheses, not played*).
+- **Why early counts miss more:** the same batter at the same place swings 0.6 mph harder at 0-0 than on average, 1.6 at 2-0, 2.6 at 3-0, and 1.6 softer at 0-2. Ours only shorten with two strikes. One mechanism probably explains the early whiffs and the contact (*hypothesis*).
+
+### 6. Years
+**Full table: `tools/lib/audit/r24-04b3/years.md`.** Nothing is moved. The main points:
+- **Pitchers threw more strikes once the umpires tightened in 2025.** Zone % 49.7 to 50.7; by the plate's sides alone, which no batter's height touches, 68.3 to 69.2, then 69.7 in 2026.
+- 🚩 **So the umpires and zone % must come from the same years.** Today's rules mix 2025's umpires with 2024-25's zone %, which invents about 0.3 walks that MLB never had. My own plan did the same; I changed that before reading any result as final.
+- **Proposed:** whatever hangs on the umpire from 2025 on (walks 8.40, strikeouts 22.33, first-pitch strikes 61.73, zone % by count from 2025); what a trend moves from 2024-26; what holds still from every year.
+- **Four lines have no years written down** (runs, home runs, strikeouts, hit batters). Twelve more only compare with today's engine, so they can't see drift.
+
+### 7. The drift list
+`docs/overhaul/r24/drift.md`. Since R2.4 began: runs -0.08, walks -0.55, strikeouts +0.25, home runs +0.02, balls in play 0.
+🚩 **Starters' innings rose at every merge we can read** (+0.09 in all; 5.34 against MLB's 5.1), away from MLB. That is the map's flag. MLB's five parts bring it to 5.25 when played, so under half of the gap may mend itself.
+
+### 8. Predictions
+| Guess | Came | |
+|---|---|---|
+| Umpire alone: walks +0.4 to +0.9, strikeouts -0.6 to -0.1 | +0.51, **-1.24** | half right |
+| Swings alone: walks -0.2 to +0.4 | +0.57 (2025), +0.35 | just over |
+| Places alone: walks -0.9 to -0.4 | -0.82, -0.42 | right |
+| Whiffs alone: strikeouts +0.1 to +0.6 | **-0.25** | **wrong sign:** I hadn't seen the inside edge |
+| Fouls alone: strikeouts within 0.4 | **-0.71** | wrong |
+| Largest pair that cancels on walks: places and umpire | swings are as large, today | half right |
+| All parts within 0.15 of MLB's walks | 0.00 | right, once the years match |
+| B: smaller for walks, larger for strikeouts | yes, all parts together | right |
+| Swings: too many at 0-2 and 1-2, too few at 3-2 off the zone | 0-2, 1-2 yes; 3-2 only on B | mostly right |
+| Umpire: too tight at 3-0, too wide at 0-2, about 0.1 ft each | 0.05 and 0.09 ft | right way; 3-0 half the size |
+| Contact by count: under half of MLB's spread | about .034 of .081, without 3-0 | right |
+| 479f steeper than real, less behavior in ours | yes | right |
+| Seasons agree in sign | yes | right |
+| No single number for whiffs off two edges | yes, by the code | right |
+| 4b6 and 4b7 as one step | yes, and 4b5 with them | right |
+
+### 9. Claude's defaults
+- **The order and the join above.** For the architect to rule on.
+- **All parts from the same years, shown twice** (2025, and 2024-25), in place of the plan's mix.
+- **Tables by place in 0.05 ft (umpire) and 0.1 ft steps near the edges,** with a level by distance per count and type group, added when the first version failed its own test.
+- **"Just off" is 0.3 ft.** wOBA uses one set of weights on both sides.
+- **2026 left out of tables by place,** or put on 2025's terms with two average shifts.
+- **Drift is summed from paired changes,** not from levels.
+
+### 10. Not verified
+- **The joined point.** Nobody has fitted or played it with zone % by count; 8.40 / 22.37 / 61.57 is arithmetic. Seasons were 0.1 lower than the chain on walks and strikeouts for the umpire and swings.
+- **Any fix for the whiffs, or for swing size.** Their prices are the chain's.
+- **Contact quality:** its error is a third to two thirds of its size.
+- **The ball-strike challenge system's part in 2026's walks.** From memory, not looked up.
+- **Seeds 104 to 109 are much used;** errors rest on six seasons.
+- **The test suite wasn't run:** `js/` is unchanged. No second reader yet.
+
+### 11. How to test
+- `cat tools/lib/audit/r24-04b3/out/test.txt` (the tools' own tests), `swap-today-2025.txt`, `swap-B-2025.txt`, `pieces-B-2025.txt`, `counts12.txt`, `whiffs.txt`, `inside.txt`, `seasons-*.txt`, all in `out/`.
+- To rebuild: `pack.py` on the two pitch caches (hashes checked), `play.sh` for seasons, then `test.py`, `swap.py`, `seasons.py`. A swap copy: `mkswap.py`; its first lines say how.
+- `node tools/docs-index.js docs/overhaul/r24/drift.md`; `python3 tools/lib/audit/r24-04b3/drift.py` from the repo's root.
+
+**Seasons played:** 104 to 109 only. **Next:** a second reader, then the architect's ruling on the join and the years, before 4b5's rule is written.
