@@ -12233,3 +12233,211 @@ Followers: `reach` by type, the spread by strikes. `out/fit-c.txt` has every var
 - **Flag 2: yes.** `heightLA` and `lift` are free in that step.
 - **Flag 3: noted.** 4b9's second try runs on by its written rule. If it stops at its check, or its read fails, 4b9 isn't tried a third time by itself: its numbers join the path step, which is a different approach in the sense of charter 5.11 R2.
 - **What we learned:** three steps in a row (4b5, 4b8, 4b9) tuned misses by type and place around a bat that didn't know height. The cause sat one layer below.
+
+## 494. DRAFT. Step 4b12, the measuring: partly, and close to yes. Our engine weakens balls met deep, MLB's hitters don't lose there; mending that puts four-seamers back on top, but only together with the bat's path (Dec 24, 2026; a cloud session on `claude/r24-04b12-measure`)
+**Verdict: partly.** There is a true cause, and it can go in the engine. **Ours takes speed off every ball met deep, close to the plate. MLB's don't lose it there.** Fast pitches are the ones met deep, so our four-seamers pay the most.
+
+With that mended on top of 493's path, four seasons give:
+- **The order:** four-seamers on top, the eight types' order at 0.83 (1 is MLB's; today -0.50).
+- **The size:** 60 % of the average gap closed (2.32 mph to 0.90). Four-seamers over changeups: today -1.1, now **+1.8**, MLB +5.1. That is 47 % of the way.
+- **The league:** runs, BABIP, strikeouts and walks inside their lines. Homers 1.042, just over the bottom line (1.04).
+- **Velocity** keeps its worth.
+
+**What keeps it from a yes:** run value by type gets worse, not better (0.25 a 100 pitches off MLB on average, today 0.16). Sweepers and curves get too good for the pitcher. And homers have no room.
+
+**Chance that one step with 4b9b passes the gates in part 6:** 50 % (*judgment*).
+**Do I trust 493? Yes.** My own code finds the same path (part 1).
+
+*Measured* unless marked *arithmetic*, *hypothesis* or *judgment*. `js/` is unchanged.
+
+🚩 **To rule:**
+1. **One step with 4b9b, not two** (my pick). Each half alone breaks run value on four-seamers, in opposite directions. Part 5.
+2. **Run value by type as a guard:** P3 fails "no farther than today" (0.25 against 0.16). Let it pass at 0.30 with a named follow-up, or hold it at today's? I'd allow 0.30: the path alone is already at 0.23.
+3. **The brief's slope is between types, not inside one.** At one type, a faster fastball is *not* hit harder in MLB. Don't gate on "+0.21". Part 2.
+
+### 1. 493, checked by my own code
+Inches the bat's middle slides for each foot of height, and the height it meets squarely (feet from the zone's middle):
+
+| | Slide | Straight line's r | Met squarely at |
+|---|---|---|---|
+| Four-seamers, MLB | -0.91 | -0.99 | 1.3 below |
+| Changeups, MLB | -1.54 | -0.98 | the middle |
+| Four-seamers, ours | -0.10 | no line | everywhere |
+| Changeups, ours | -0.14 | no line | everywhere |
+
+Other bins (a quarter foot), two types only.
+
+### 2. MLB: where the order comes from (2024 to 2026, tracked competitive swings, balls in play)
+| | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| Exit speed | 91.9 | 90.3 | 88.9 | 88.6 | 87.0 | 88.6 | 86.9 | 87.5 |
+| Bat speed | 71.7 | 72.0 | 72.4 | 71.8 | 71.4 | 71.5 | 71.9 | 71.8 |
+| Share of the most the swing could give, % | 83.5 | 81.7 | 80.9 | 81.6 | 81.2 | 83.0 | 80.1 | 80.7 |
+| Squared up, % | 68 | 62 | 59 | 61 | 58 | 65 | 56 | 58 |
+| Met, inches in front | 27.5 | 26.5 | 30.3 | 33.2 | 34.8 | 34.3 | 33.7 | 33.3 |
+| Launch angle, the best-hit tenth | 14 | 7 | 13 | 14 | 17 | 14 | 12 | 10 |
+
+The order is steady in all three years. (Slow half-swings are left out, so these run about 1 mph over the brief's.)
+
+- **It isn't bat speed.** The types are within a mph.
+- **It is two things:** a faster ball gives more back, and four-seamers in play are met more cleanly (83.5 % against 80.1).
+- **About a third of the cleaner contact is who stays fair.** Poorly met four-seamers stay fair 20 % of the time, poorly met changeups 37 %. Counting fouls too, the gap shrinks from 3.3 points to 2.3.
+
+**At one type, is a faster pitch hit harder?** Same hitter, same place, mph of exit speed for a mph of pitch:
+
+| FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|
+| **-0.05** (error 0.01) | -0.08 | -0.01 | +0.04 | +0.17 | +0.23 | +0.16 | +0.25 |
+
+**No for fastballs, yes for slow pitches.** The faster fastball does give more back, but it's met less cleanly, and the two cancel. The same pitcher a year later: -0.12 (error 0.10).
+
+**Depth is what matters.** Exit speed by inches in front, the hitter held:
+
+| | under 18 | 18 to 26 | 26 to 34 | 34 to 42 | 42 to 46 | over 46 |
+|---|---|---|---|---|---|---|
+| MLB | 89 | 89 | 91 | 90 | 84 | 73 |
+| **Ours** | **75 to 80** | **83** | 89 | 92 | 86 | 77 |
+
+- MLB's bat is slower deep (68 mph against 73 out front), but contact is cleaner, so nothing is lost. **Balls met too far in front are the weak ones.**
+- A deep ball comes off low (-8 degrees at the deepest, 21 out front), because the bat is still going down.
+- Against its own type's usual depth, the bat gains about 0.3 mph an inch, for every type.
+
+### 3. Ours: the losses, one by one
+Share of the swing's most that each loss leaves, %, today (493's path changes these by under 1 point):
+
+| | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| Off centre | 91.4 | 91.8 | 90.9 | 91.1 | 91.4 | 91.5 | 91.2 | 90.9 |
+| Along the bat | 90.9 | 89.3 | 91.0 | 90.4 | 88.7 | 90.7 | 90.4 | 90.6 |
+| Timing | 98.8 | 98.9 | 99.3 | 99.3 | 99.2 | 99.2 | 99.3 | 99.2 |
+| **Depth** | **97.1** | **97.2** | 99.0 | 100.2 | 101.0 | 101.3 | 100.1 | 100.8 |
+
+- **Depth takes 3 points more from four-seamers than from changeups. Nothing else comes near.** At the same depth, our four-seamers are already 2 mph over changeups.
+- **Why it's wrong:** the depth table was fitted on fly balls (section 263 says so), where a deep ball *is* weak. Its level was later centred, but its shape is still charged to every ball.
+- **Off centre, every type loses the same.** Four-seamers are met closer to the centre (0.61 inches against 0.78), but the loss is counted against a fair core that is narrower for fast pitches, so they get nothing for it.
+
+### 4. The levers
+| | What | Kind | Worth |
+|---|---|---|---|
+| **A. Depth** (`SWING.depthBat`; `depthLoss` off) | No loss for being deep. The bat is 0.3 % faster for each inch farther in front than that type is usually met | **The cause** | Most of it |
+| **B. Launch by depth** (`depthLA`, `heightLA`, `lift`) | Deep balls come off lower, fitted to MLB's launch angles | Same cause | Takes best-hit four-seamers from 21 degrees to 17 |
+| **C. Off centre in inches** (`SWING.offInches`) | 15 % of the loss counted in inches, not in shares of the core | True, but small | About +0.7 between four-seamers and changeups |
+
+**A has a number for each type,** and it matters: where that type is usually met (27 to 34 inches, from MLB). It says a hitter who waits for a changeup still swings at full speed, which MLB's bat speeds show. With one usual depth for all types, four-seamers over changeups would be about +0.4, not +1.8 (*arithmetic*). No type has its own exit speed.
+
+**Tried by arithmetic and dropped:** the whole off-centre loss in inches (curves and sweepers 5 to 7 mph too soft); the loss counted from the bat's angle to the ball (110+ mph falls to 0.7 %, homers to 0.75); taking out the timing loss too (raises everyone alike).
+
+### 5. Played on copies
+T1 is A and B without the path. P1 is the path with A and B. P2 adds 30 % of C. **P3** has 15 % of C, and every launch 1.5 degrees up. P3 is four seasons (104 to 107); today and 493's arm 2 are two; the rest are in `out/score-2.txt`.
+
+| | Today | Path only (493) | T1 | P1 | P2 | **P3** | MLB, or the line |
+|---|---|---|---|---|---|---|---|
+| Order by type (1 is MLB's) | -0.50 | -0.45 | 0.86 | 0.90 | 0.83 | **0.83** | 1 |
+| Average gap by type, mph | 2.32 | 2.49 | 0.91 | 1.07 | 0.81 | **0.90** | 0 |
+| Four-seamers over changeups | -1.1 | -1.4 | +1.7 | +1.5 | +2.5 | **+1.8** | +5.1 |
+| Slope on pitch speed, all types together | -0.11 | -0.13 | +0.11 | +0.10 | +0.20 | **+0.14** | +0.26 |
+| Best-hit four-seamers' launch | 25.0 | 21.5 | 23.5 | 16.4 | 16.4 | **17.4** | 13.6 |
+| Homers a team-game | 1.171 | 1.072 | 1.181 | 1.062 | 1.087 | **1.042** | 1.04 to 1.24 |
+| Runs | 4.47 | 4.36 | 4.41 | 4.57 | 4.61 | **4.46** | 4.29 to 4.62 |
+| BABIP | .288 | .292 | **.285** | **.303** | **.302** | **.295** | .2863 to .2977 |
+| Walks % | 8.63 | 8.85 | 8.64 | **8.96** | 8.85 | **8.86** | 7.37 to 8.89 |
+| Strikeouts % | 22.23 | 22.56 | 22.41 | 22.59 | 22.74 | **22.40** | 21.80 to 23.00 |
+| 95+ mph, % | 31.5 | 31.4 | 33.5 | 36.1 | 36.2 | **34.6** | 38.9 |
+| 110+ mph, % | 2.58 | 2.67 | 2.08 | 2.86 | 2.98 | **2.29** | 1.46 |
+| Ground balls % | 42.6 | 40.5 | 43.1 | 43.5 | 43.4 | **41.2** | 43.3 |
+| Run value by type, off MLB | 0.16 | 0.23 | 0.53 | 0.26 | 0.30 | **0.25** | 0 |
+
+**By type, P3:**
+
+| | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| Exit speed less the mean, MLB | +2.3 | +0.7 | -0.7 | -1.0 | -2.6 | -1.0 | -2.7 | -2.1 |
+| today | -0.5 | -1.0 | +0.6 | +0.7 | 0.0 | +1.3 | +0.6 | +0.9 |
+| **P3** | +1.0 | +0.4 | +0.4 | -0.3 | -2.5 | -1.2 | **-0.8** | -1.1 |
+| Homers a ball, %, MLB | 5.4 | 3.1 | 4.9 | 4.8 | 4.8 | 4.5 | 3.6 | 3.5 |
+| **P3** | 5.7 | 2.9 | 4.8 | 3.9 | 3.8 | **2.9** | **2.4** | **2.1** |
+| Run value a 100 pitches, MLB | -0.01 | -0.21 | -0.02 | -0.12 | -0.08 | +0.22 | +0.08 | -0.16 |
+| today | +0.19 | -0.10 | -0.12 | -0.25 | -0.17 | -0.12 | +0.18 | +0.05 |
+| **P3** | +0.16 | **+0.32** | -0.02 | -0.25 | **-0.59** | **-0.39** | +0.02 | -0.26 |
+
+- **Why one step:** four-seamers' run value is -0.34 with the path alone and +0.59 with the depth change alone. Together +0.16. They cancel, so neither can ship by itself.
+- **The path's gains stay.** 493's own score on P3: misses 2.6, fouls 3.0, in play 2.7, side of the ball 10.1, the same as arm 2. Exit speed by type and height goes from 3.6 to **2.3** (one MLB year against another: 0.5).
+- **Homers are held for the right reason:** four-seamers are 2.0 mph harder than today and 2.6 harder than with the path alone (every ball together: 0.5 and 0.7), and leave 8 degrees lower when hit best. But their count is at the line, because slow pitches' homers fall too far.
+- **Inside a type** the slopes are near MLB's for fastballs (-0.09, -0.11, +0.04) and too flat for slow pitches (about +0.08; MLB +0.15 to +0.22).
+
+**What ten points of a rating are worth, runs a game** (2,700 paired games each, error in brackets; Timing is now part of Barrel):
+
+| | Today | Path only | **P3** |
+|---|---|---|---|
+| Velocity | -0.29 (0.08) | -0.17 (0.03) | **-0.27** (0.06) |
+| Raw Power | +0.22 (0.11) | +0.31 (0.04) | **+0.38** (0.05) |
+| Barrel | +0.14 (0.09) | +0.10 (0.01) | **+0.14** (0.01) |
+
+Velocity and Barrel hold. **Raw Power may be worth more;** the errors are too wide to say.
+
+### 6. The plan
+**One step with 4b9b, on 4b9's final numbers, in 493's two parts.**
+1. **The swing:** 493's lever A and B, as 493 says.
+2. **The ball:** depth loss off, `depthBat` in, launch by depth and height and `lift` fitted straight to MLB's cells, then C, then the level (`collision`, `attack`). By arithmetic first; seasons only to check.
+
+**Look at first in part 2:** fly balls met far in front. Ours are 86 and 79 mph where MLB's are 93 and 87. That is the likely reason slow pitches lose homers and run value (*hypothesis*). Mending it should lift homers off the line too.
+
+**Gates** (24 seasons a side; one season moves the average gap by 0.04 and four-seamers over changeups by 0.2):
+
+| | Today | P3 | **Gate** |
+|---|---|---|---|
+| Average gap by type | 2.32 | 0.90 | **at most 1.2** |
+| Order by type | -0.50 | 0.83 | **at least 0.75, four-seamers on top** |
+| Four-seamers over changeups | -1.1 | +1.8 | **at least +1.3** |
+| Best-hit four-seamers' launch | 25.0 | 17.4 | **at most 18.5** (493 asked for 18) |
+| 493's gates for part 1 | | hold where scored | **as 493 wrote them** |
+
+**Guards:** every league line, above all homers, BABIP and walks (all three near an edge); 110+ mph at most 2.6 %; run value by type at most 0.30 (flag 2); ground balls and homers by type; velocity's worth at least three quarters of today's; Raw Power's and Barrel's no more than a third off, on enough games to tell.
+
+**Starting numbers:** `arms/P3.json` with `meet.patch` and `lever.py`. They sit on 4b9's *first* point, so refit on the final one.
+
+### 7. The case against
+- **Half the order is still missing.** Changeups are 2 mph too hard, and I don't know why MLB's four-seamers are met so much more cleanly (3.4 points over changeups; in P3 only 0.2).
+- **Run value by type gets worse.** A player looking at sweepers and curves would find them too strong, sinkers too weak. That may be felt more than exit speed.
+- **Homers at 1.042 against a line of 1.04 is luck as much as fit.** One of the four seasons was under the line.
+- **The usual depth by type is a table of eight numbers.** It is measured and it isn't exit speed, but a lot of the order rests on it.
+- **Four-seamers' 110+ mph balls** go from 2.3 to 3.3 % (MLB 1.8), though the league's total falls.
+- **Launch by cell stays worse than today** (3.0 against 2.0), and ground balls (4.0 against 2.8): the path's cost, not mended here.
+- Balls met under 18 inches are still too soft (77, MLB 88): the timing and along-the-bat losses do it.
+
+### 8. Predictions
+| | Odds I gave | Right? |
+|---|---|---|
+| 493 comes out again | 90 % | yes |
+| MLB inside one type: +0.1 to +0.25 a mph | 75 % | **no** for fastballs, yes for slow pitches |
+| Mostly the ball's own speed, contact flat or a little less clean | 65 % | yes |
+| With fouls in, four-seamers aren't squared up more | 45 % | half: squared up the same, but still cleaner on average |
+| MLB meets fast pitches deeper by 2 to 4 inches | 80 % | yes, by 6 |
+| The best depth moves with the type | 60 % | yes |
+| Inches alone close 25 to 50 % | 60 % | **no:** more, but it wrecks curves and sweepers |
+| With timing made fair too, 60 % or more | 55 % | **no:** 47 % (P3), 58 % (P2) |
+| Sinkers stay too soft | 60 % | mostly no |
+| Homers inside the line with the path | 50 % | yes, barely |
+| 110+ mph gets worse | 65 % | no in P3; yes in P1 and P2 |
+| Velocity stays worth having | 85 % | yes |
+| "Partly" or better | 65 % | yes |
+
+**By the rule I wrote before looking, P3 is a "yes":** it meets every line (order 0.8 or more, average gap under 1.2, slope over 0, homers, runs and BABIP inside, 110+ mph no worse than today). **I call it "partly" all the same,** and that is a judgment made after seeing the numbers: the rule forgot run value by type, which gets worse; homers pass by a hair; and four-seamers over changeups is 47 % closed, not half.
+
+### Claude's defaults
+- 2024 to 2026 together; the competitive swings only (a hitter's fastest 90 %, or 60+ mph with 90+ off the bat).
+- 0.3 % an inch; 15 % in inches; 1.5 degrees of launch up. The last two by eye, for homers and BABIP.
+- Launch fitted on season 104. 105 to 107 were in no fit.
+- 14 of 16 seasons played; two left.
+- The gates' sizes, and one step rather than two.
+
+### Not verified
+- **Today and arm 2 have two seasons, P1, P2 and T1 at most two, P3 four.** No run on 24.
+- Not played on 4b9's final point: it doesn't exist yet.
+- No ladders, no old save, no season test, no look on the screen. Doubles rise from 1.51 to 1.68 a team-game; I didn't judge it.
+- *Hypotheses:* why a bat waits for slow pitches at full speed; that front fly balls explain the slow pitches' run value.
+- No independent reader.
+
+**Checks:** the cache's hashes match (2,141,219 pitches). The probe rebuilds every recorded exit speed within 0.06 mph. A copy with the levers unset plays as today's engine does, to the last value (60 games). TESTLINE
+**How to test:** `tools/lib/audit/r24-04b12/`: `plan.md` (written first), `check493.py`, `table1.py`, `what12.py`, `depth2.py` for MLB; `losses.py` for ours; `lever.py`, `arith3.py`, `arith4.py` for the levers; `score12.py`, `worthsum.py` for the arms. Outputs in `out/`.
+**Next:** the architect rules on the three flags.
