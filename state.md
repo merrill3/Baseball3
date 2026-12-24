@@ -12234,7 +12234,7 @@ Followers: `reach` by type, the spread by strikes. `out/fit-c.txt` has every var
 - **Flag 3: noted.** 4b9's second try runs on by its written rule. If it stops at its check, or its read fails, 4b9 isn't tried a third time by itself: its numbers join the path step, which is a different approach in the sense of charter 5.11 R2.
 - **What we learned:** three steps in a row (4b5, 4b8, 4b9) tuned misses by type and place around a bat that didn't know height. The cause sat one layer below.
 
-## 494. DRAFT. Step 4b12, the measuring: partly, and close to yes. Our engine weakens balls met deep, MLB's hitters don't lose there; mending that puts four-seamers back on top, but only together with the bat's path (Dec 24, 2026; a cloud session on `claude/r24-04b12-measure`)
+## 494. Step 4b12, the measuring: partly, and close to yes. Our engine weakens balls met deep, MLB's hitters don't lose there; mending that puts four-seamers back on top, but only together with the bat's path (Dec 24, 2026; a cloud session on `claude/r24-04b12-measure`)
 **Verdict: partly.** There is a true cause, and it can go in the engine. **Ours takes speed off every ball met deep, close to the plate. MLB's don't lose it there.** Fast pitches are the ones met deep, so our four-seamers pay the most.
 
 With that mended on top of 493's path, four seasons give:
@@ -12438,6 +12438,6 @@ Velocity and Barrel hold. **Raw Power may be worth more;** the errors are too wi
 - *Hypotheses:* why a bat waits for slow pitches at full speed; that front fly balls explain the slow pitches' run value.
 - No independent reader.
 
-**Checks:** the cache's hashes match (2,141,219 pitches). The probe rebuilds every recorded exit speed within 0.06 mph. A copy with the levers unset plays as today's engine does, to the last value (60 games). TESTLINE
+**Checks:** the cache's hashes match (2,141,219 pitches). The probe rebuilds every recorded exit speed within 0.06 mph. A copy with the levers unset plays as today's engine does, to the last value (60 games). `test.js` passes (359). `gametest`, `boot-check` and `calibrate` were not run: `js/` has no change.
 **How to test:** `tools/lib/audit/r24-04b12/`: `plan.md` (written first), `check493.py`, `table1.py`, `what12.py`, `depth2.py` for MLB; `losses.py` for ours; `lever.py`, `arith3.py`, `arith4.py` for the levers; `score12.py`, `worthsum.py` for the arms. Outputs in `out/`.
 **Next:** the architect rules on the three flags.
