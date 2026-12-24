@@ -10493,3 +10493,10 @@ These are upper limits: the points were set on the same six seeds, and the eight
 - **Challenges** (the reader's third flag): the owner has already placed them after R.
 - **My own checks:** MLB's inside whiffs and the umpire's edge by count (481a). I did not replay the reader's seasons; the trial starts from that point and will show it.
 - **Not known:** whether the aim's one try is enough. The reader's chance, place gates included: 55 %.
+
+## 481d. If 4b5 misses, aim stays in R (owner's rule, Dec 24, 2026)
+The owner: "I wanna keep it in R. Push back lol", then, to the rule below, "Yup, make that the new rule." It replaces "if it misses, aim closes for R" in 475a, 479c and 4b5's brief (the brief is out, so it isn't edited; the trial itself doesn't change).
+1. Say exactly why 4b5 missed.
+2. Build the other parts that pass without the aim, and 4b8 (swings by pitch type) and 4b9 (whiffs by place), which move the tight lines.
+3. Aim then gets **one more try, before step 5** (hanging pitches), and only if a test shows that the cause of the miss is mended.
+4. If that misses too, stop: the owner and the architect decide together.
