@@ -1,0 +1,33 @@
+--- a/js/core/pitch.js
++++ b/js/core/pitch.js
+@@ -207,7 +207,7 @@
+     const M = T().SWING.missAt, Z = B3.data.ZONE, x = pitch.x, z = pitch.z;
+     if (!M) return B3.data.zoneEdge(x, z);
+     const a = Math.abs(x) - Z.halfWidth + ((w.bats === 'R' ? -x : x) > 0 ? M.inside : M.outside), up = z > (Z.bottom + Z.top) / 2;
+-    const b = Math.max(Z.bottom - z, z - Z.top) + (up ? M.up : M.low), r = M.round;
++    const b = Math.max(Z.bottom - z, z - Z.top) + (up ? M.up : M.low + (M.lowFast || 0) * (T().TYPE[pitch.type].breaking ? 0 : 1)), r = M.round;
+     return r > 0 && a > -r && b > -r ? Math.hypot(a + r, b + r) - r : Math.max(a, b);
+   }
+ 
+@@ -280,7 +280,10 @@
+     const surprise = unread(w, pitch) * (ff.vz - type.vz + gd); // above 0: the ball ends lower than he thought, so the bat is over it
+     // The approach angle (R2.1d, SWING.vaa): a fastball flatter than its norm's ends above his bat (additive, X3).
+     const V = S.vaa, va = V && V.types[pitch.type] && pitch.dvaa ? -V.in * pitch.dvaa : 0;
+-    const mean = kind.surprise * surprise * fool(pitch.move) + va;
++    // Where the bat meets the ball (R2.4 step 4b9b, SWING.meet): a bat comes through on one path, so it passes under a high ball and over a
++    // low one, and under a pitch that rises more (its own rise, inches). Without it, every swing aims at the ball's true height.
++    const B = S.meet, me = B ? B.at - B.height * (pitch.z - 2.55) - B.rise * (pitch.vz - 8) : 0;
++    const mean = kind.surprise * surprise * fool(pitch.move) + va + me;
+     // Spread: Contact, the type's bite (move makes it bigger), and distance from the middle of the zone.
+     const edge = missEdge(w, pitch);
+     // Off the plate an off-speed pitch keeps breaking away from the bat (TYPE.chase); from Session 13 the move (the grade until R2.1c) scales
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -906,6 +906,7 @@
+     // R2.4 step 4b8 (Claude's default): misses by strikes. Ours missed 2.5 points of swings too seldom with no strikes and 0.9 and 0.75 too often
+     // with one and two [MLB 2024-2025, at like places]; now -0.5, -0.1 and +0.3.
+     missAt: null,      // feet each edge moves for a miss, and the corners' radius: { inside, outside, up, low, round } (R2.4 step 4b9; null: the box)
++    meet: null,        // inches the bat passes over the ball's middle: at - height x feet above 2.55 - rise x inches of rise above 8 (R2.4 step 4b9b; null: 0)
+     fairShare: null,   // x the fair core: { FF .. FS, two } (R2.4 step 4b9; null: 1)
+     noStrike: 1.062,   // x his *where* spread with no strikes (was 1): he swings freely
+     oneStrike: 0.971,  // the same with one strike (was 1)
