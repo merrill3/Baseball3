@@ -11736,3 +11736,9 @@ No. `gametest.js 1000 7` on my copy of the point passes, checksum 2f46565d. The 
 - **Merged** into the work branch with 5bedff7 undone; `js/` and the tests equal the build's tree (3873d3c), checksum 2f46565d.
 - **From now on** the 90 s cap counts only on a machine where today's engine meets it.
 - **Next:** 4b9, misses and fouls by place (`docs/overhaul/r24/04b9-place.md`, report 490).
+
+### 489b. Three rulings for 4b9 before its first season (Dec 25, 2026, Korean time)
+The trial's first part (claude/r24-04b9-trial, `part1.md`): the engine can reach MLB's places and fouls by arithmetic, but the brief held numbers that must move.
+1. The miss spread moves for no, one and two strikes by one common factor; `reach`'s average is held.
+2. `TYPE.chase` is freed for sinkers and cutters, one number each, if the code confirms it is the miss spread off the plate; a guard on their misses off the zone goes with it, printed if it can't hold.
+3. Swings in play by type: at most 60 % of today's average gap (reach 1.1 to 1.2 against a half of 1.19 is a coin toss). Misses by place and fouls by type stay at half.
