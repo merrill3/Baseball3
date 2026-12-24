@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>The new batting stance</title>
-<meta name="claude:search" content="Baseball batters drawn live side by side, the old plain swing beside the new one built on MLB stance data, plus wide, narrow, open and closed stances and six generated hitters. Play at true speed or slowed, jump to a moment and turn the camera.">
+<meta name="claude:search" content="Baseball batters drawn live side by side, the earlier swing beside the new one, with five ways of striding measured from MLB feet, four finishes and six generated hitters. Play at true speed or slowed, jump to a moment and turn the camera.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark;--ground:#13261f;--panel:#0e1c17;--key:#1f3a30;--ink:#f3efe3;--soft:#a9bdb0;--hot:#e8683a}
@@ -27,17 +27,18 @@ button[aria-pressed=true]{background:var(--ink);color:#14231d}button:disabled{op
 <p id="sorry" hidden>This browser can't draw 3D pictures (it has no WebGL 2), so the test can't run here.</p></div>
 <div id="pad">
 <div class="time"><button id="play">Pause</button><button id="prev" aria-label="One frame back">−1</button><input id="bar" type="range" min="0" max="1000" value="0" aria-label="Moment in the swing"><button id="next" aria-label="One frame on">+1</button><span id="when"></span></div>
-<div class="row" id="stops"><button data-t="-1">Stance</button><button data-t="-.45">Leg up</button><button data-t="-.16">Foot down</button><button data-t="0">Contact</button><button data-t=".35">Finish</button></div>
+<div class="row" id="stops"><button data-t="-1">Stance</button><button data-t="-.4">Pitch leaves</button><button data-t="-.16">Foot down</button><button data-t="0">Contact</button><button data-t=".25">Finish</button><button data-t=".7">End</button></div>
 <div class="row"><button data-k="speed" data-v="1">True speed</button><button data-k="speed" data-v="0.25">1/4</button><button data-k="speed" data-v="0.1">1/10</button><button data-k="show" data-v="pair">Both</button><button data-k="show" data-v="one">One</button></div>
 <div class="row"><button data-k="view" data-v="side">Side</button><button data-k="view" data-v="front">Pitcher</button><button data-k="view" data-v="behind">Behind</button><button data-k="view" data-v="top">Above</button></div>
-<div class="row wrap"><button data-k="who" data-v="plain">Plain</button><button data-k="who" data-v="narrow">Narrow</button><button data-k="who" data-v="wide">Wide</button><button data-k="who" data-v="open">Open</button><button data-k="who" data-v="closed">Closed</button><button data-k="who" data-v="deep">Met deep</button><button data-k="who" data-v="front">Out front</button><button data-k="who" data-v="flat">Flat</button><button data-k="who" data-v="steep">Steep</button></div>
+<div class="row wrap"><button data-k="who" data-v="plain">Plain</button><button data-k="who" data-v="short">Short step</button><button data-k="who" data-v="long">Long step</button><button data-k="who" data-v="drawn">Drawn back</button><button data-k="who" data-v="ready">Out early</button></div>
+<div class="row wrap"><button data-k="who" data-v="high">Hands high</button><button data-k="who" data-v="low">Hands low</button><button data-k="who" data-v="tall">Stands tall</button><button data-k="who" data-v="deep">Stays deep</button></div>
 <div class="row"><button data-k="who" data-v="h1">1</button><button data-k="who" data-v="h2">2</button><button data-k="who" data-v="h3">3</button><button data-k="who" data-v="h4">4</button><button data-k="who" data-v="h5">5</button><button data-k="who" data-v="h6">6</button></div>
 <p id="say"></p>
 </div>
 <script src="motion-data.js"></script><script src="swing-more.js"></script><script src="face-data.js"></script><script src="body-data.js"></script><script src="body.js"></script><script src="figure.js"></script><script src="view.js"></script>
 <script>
 (()=>{const S=LIVE.S,$=q=>document.querySelector(q),at=t=>{S.play=false;S.t=t;const a=LIVE.moves.swing[0],b=LIVE.moves.swing.at(-1),r=$('#bar');r.value=(t-a)/(b-a)*1000;r.oninput({target:r})};
-const TELL={plain:'The plain batter, now on MLB\'s middle: feet 30 in apart, 10° open, ball met 31 in out front',narrow:'Feet 17 in apart, the narrowest 1% of MLB',wide:'Feet 43 in apart, the widest 1%',open:'50° open, the most open 1%',closed:'5° closed',deep:'Ball met late: 22 in ahead of the hips',front:'Ball met early: 39 in ahead of the hips',flat:'A flat swing, 24°',steep:'A steep swing, 40°'};
+const TELL={plain:'The plain batter: the body now rises over the front leg, and both hands can hold the bat',short:'Shortest tenth of MLB: feet 38 in apart, steps 5 in',long:'Longest tenth: feet 22 in apart, steps 28 in',drawn:'Foot drawn back 9 in as the pitch leaves',ready:'Foot already 10 in out as the pitch leaves',high:'Finish: hands 5 in higher',low:'Finish: hands 5 in lower, top hand let go',tall:'Finish: stands right up over the front leg',deep:'Finish: stays down longer'};
 const say=()=>$('#say').textContent=TELL[S.who]||('Generated hitter: '+LIVE.players[S.who].says);
 S.move='swing';$('[data-k=show][data-v=pair]').onclick();document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>at(+b.dataset.t));document.querySelectorAll('[data-k=who]').forEach(b=>b.addEventListener('click',say));say()})();
 </script>
