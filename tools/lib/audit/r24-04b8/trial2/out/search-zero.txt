@@ -1,0 +1,7 @@
+with a share for no strikes too | reach, % from today FF -2.7 SI -3.2 FC -0.8 SL +0.9 ST +1.2 CU +5.6 CH +0.7 FS -1.2 | shares 1.060 0.958 0.773 | misses by strikes less MLB -0.06 -0.02 +0.15
+  whiff FS                          34.5031 [33.6724, 35.3096]  alone 89 %
+  all of these together 87 % (as if separate)
+
+real	1m17.048s
+user	1m16.711s
+sys	0m0.292s

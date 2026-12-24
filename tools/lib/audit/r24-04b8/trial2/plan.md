@@ -100,3 +100,12 @@ The shared tool's `lint` stops only on 4b5's old lines that rest on 2025's umpir
 - The tightest lines: whiffs on splitters, whiffs on sinkers, zone % behind for cutters, swings at 1-2 in the zone.
 - Some round reaches 85 %: **55 %.** If frozen, the read passes: **80 %.**
 - In the guards, the ladder's two-strike whiff line moves out of its band: 70 %.
+
+## Rounds (written as they were played)
+**Round 1** (`out/r1.txt`). **Misses by strikes are at MLB's:** -0.2, 0.0 and +0.2 points, 11 % of today's miss. Swings by type 14, 12 and 11 %. Strikeouts 4.86 looking, 17.34 swinging, 22.20 together. **But five lines missed,** and all but one are contact: runs 4.63 (limit 4.62), BABIP 0.2988 (0.2960), run value of four-seamers 0.43 (0.33) and cutters 0.10 (0.07); whiffs on splitters 35.35 (35.31).
+
+🚩 **Why: the brief's two rules pull against each other.** "No strikes stays at 1; `reach` holds the level" and "nothing else may move: not contact" can't both hold for a full mend. A miss depends on a hitter's spread *over* the bat's reach, so the same misses can be had with a longer or a shorter reach. With no strikes fixed at 1, only a shorter one is left (6 % on average), and **a shorter reach makes every mishit smaller:** pop-ups 11.2 to 9.5 % of balls in play, liners 21.1 to 22.3, BABIP up at every strike count alike, with no strikes too (`out/contact.txt`; MLB 0.291, 0.291, 0.287, today 0.292, 0.290, 0.289). Over seven rounds, both trials (`slopes.py`): **1 % less reach is +0.0012 of BABIP, +0.026 runs, and +0.03 of four-seamers' run value.**
+
+**What the brief's levers can reach** (`search2.py`, all ten whiff numbers at once): 57 % on the lines it knows, held between whiffs on four-seamers (floor), the run values of four-seamers and cutters (ceiling) and misses by strikes (43 % of today's, limit 50). **With a share for no strikes too (about 1.06) it finds 87 %,** and misses by strikes at MLB's. The brief says that number stays at 1, so **I don't take it: no point with it can be frozen.** It goes to the architect.
+
+**Round 2:** the best point of the brief's own levers. The one trade they still have: four-seamers' and cutters' chases mended by about two thirds, not all (their lean 0.035 and 0.025 ft less), which gives their run value back; t1 stays far inside its gate. Expected: misses by strikes 42 %, BABIP +0.004, four-seamers' run value 0.25 to 0.30, chance 40 to 65 %.

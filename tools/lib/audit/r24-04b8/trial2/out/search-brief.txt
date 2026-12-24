@@ -1,0 +1,11 @@
+the brief's levers | reach, % from today FF -4.4 SI -5.9 FC -3.2 SL -0.2 ST +0.5 CU +4.2 CH -0.2 FS -3.1 | shares 1.000 0.955 0.755 | misses by strikes less MLB -1.40 +0.50 +0.00
+  whiff FS                          34.5023 [33.6724, 35.3096]  alone 89 %
+  whiff FF                          21.3912 [21.1734, 22.5346]  alone 89 %
+  v FC                               0.0283 [-0.2441, 0.0741]  alone 89 %
+  v FF                               0.3080 [-0.1770, 0.3310]  alone 90 %
+  misses by strikes, % of today     42.6924 [-99.0000, 50.0000]  alone 94 %
+  all of these together 57 % (as if separate)
+
+real	0m54.507s
+user	0m54.140s
+sys	0m0.373s

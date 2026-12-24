@@ -1,6 +1,6 @@
 # One round's arithmetic for the second trial. The swing numbers come from the first trial's fit8.py (run as it is, on an arm's own pitches); then `reach` by type and the share of a hitter's spread with one and with two strikes, all ten at once:
 # each swing left its own mean, spread and reach (probe2.py's .swg), so its chance of a miss under other numbers is worked out exactly, with swings weighted by how much likelier the new swing numbers make them.
-#   python3 fit2.py PIT_DIR ARM LEVERS.json SEEDS OUT.json [--types=eight whiff rates to land on, plain] [--strikes=a,b,c: misses by strikes less MLB's to land on, points] [--ws=weight on strikes] [--keep: the swing numbers stay] [--swing=OTHER.json: take that file's swing numbers] [fit8.py's own options]
+#   python3 fit2.py PIT_DIR ARM LEVERS.json SEEDS OUT.json [--types=eight whiff rates to land on, plain] [--strikes=a,b,c: misses by strikes less MLB's to land on, points] [--ws=weight on strikes] [--reach=eight changes from today, %, to pull toward, --wr=the pull] [--keep: the swing numbers stay] [--swing=OTHER.json: take that file's swing numbers] [fit8.py's own options]
 import sys, os, io, json, runpy, contextlib, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); a = sys.argv[1:]; mine = {k: v for k, v in ((x[2:].split('=', 1) + ['1'])[:2] for x in a if x[:2] == '--')}; pos = [x for x in a if x[:2] != '--']; PD, ARM, LV, SD, OUT = pos
 sys.argv = ['fit8.py', PD, ARM, LV, SD, OUT] + [x for x in a if x[:2] == '--' and x[2:].split('=')[0] in ('in2', 'by2', 'w02', 'w2', 'w30', 'two', 'free')]; sys.path.insert(0, H + '/..'); g = runpy.run_path(H + '/../fit8.py'); d, T, Phi, c, t = g['d'], g['T'], g['Phi'], g['c'], g['t']
@@ -13,7 +13,8 @@ def miss(x):                                                           # x: log 
 rate = lambda v, k, n, W=wt: np.bincount(k, v * W, n) / np.bincount(k, W, n); row = lambda v, f='%+6.2f': ' '.join(f % x for x in v); o1 = np.ones(len(st)); y = d['wh'][q] * 1.; m0 = miss(np.zeros(10))
 print('misses: played by type', row(100 * rate(y, ty, 8, o1), '%6.2f'), '| worked out', row(100 * rate(m0, ty, 8, o1), '%6.2f')); print('  by strikes less MLB, played', row(100 * rate(y - M, st, 3, o1)), '| worked out', row(100 * rate(m0 - M, st, 3, o1)))
 aim = np.array([float(v) for v in mine['types'].split(',')]) if 'types' in mine else np.array([json.load(open(H + '/../targets.json'))['whiff'][k] for k in T]); by = np.array([float(v) for v in mine.get('strikes', '0,0,0').split(',')]); ws = float(mine.get('ws', 1)) ** .5
-gap = lambda x: (lambda m: np.r_[100 * rate(m, ty, 8) - aim, ws * (100 * rate(m - M, st, 3) - by)])(miss(x)); x = np.zeros(10)
+rt = np.log(1 + np.array([float(v) for v in mine['reach'].split(',')]) / 100) + np.log([g['REACH'][k] for k in T]) - np.log(R0) if 'reach' in mine else np.zeros(8); wr = float(mine.get('wr', 0)) ** .5  # a pull of each reach toward so many % from today's
+gap = lambda x: (lambda m: np.r_[100 * rate(m, ty, 8) - aim, ws * (100 * rate(m - M, st, 3) - by), wr * 100 * (x[:8] - rt)])(miss(x)); x = np.zeros(10)
 for _ in range(12):
     r = gap(x); J = np.array([(gap(x + .01 * e) - r) / .01 for e in np.eye(10)]).T; dx = np.linalg.lstsq(np.r_[J, 1e-3 * np.eye(10)], np.r_[-r, -1e-3 * x], rcond=None)[0]; x += np.clip(dx, -.1, .1)
     if abs(dx).max() < 1e-5: break
@@ -26,4 +27,4 @@ def chain(p, W, m):                                                    # the cou
             if s < 2: f[b, s + 1] += z * (C[k] + Wh[k] + F[k])
     return 100 * o
 k3 = d['pa'] & (d['evt'] == 3); real = 100 * np.array([(d['pa'] & (d['evt'] == 1)).sum(), (k3 & d['cs']).sum(), (k3 & ~d['cs']).sum()]) / d['pa'].sum(); e = real + chain(p1, wt, m1) - chain(p0, o1, m0); print('  walks, looking, swinging: played', row(real, '%.2f'), '| new', row(e, '%.2f'), '| together %.2f' % e[1:].sum())
-N = json.load(open(OUT)) if 'keep' not in mine else dict(L); [N.__setitem__(f'TYPE.{k}.reach', round(float(R0[n] * np.exp(x[n])), 4)) for n, k in enumerate(T)]; N['SWING.oneStrike'] = round(float(one0 * np.exp(x[8])), 4); N['SWING.twoStrike'] = [round(float(two0[0] * np.exp(x[9])), 4), two0[1]]; json.dump(N, open(OUT, 'w')); print(json.dumps(N))
+N = json.load(open(OUT)) if 'keep' not in mine else dict(L); [N.__setitem__(f'TYPE.{k}.reach', round(float(R0[n] * np.exp(x[n])), 4)) for n, k in enumerate(T)]; print('  reach, % from today', row([100 * np.log(N[f'TYPE.{k}.reach'] / g['REACH'][k]) for k in T], '%+5.1f')); N['SWING.oneStrike'] = round(float(one0 * np.exp(x[8])), 4); N['SWING.twoStrike'] = [round(float(two0[0] * np.exp(x[9])), 4), two0[1]]; json.dump(N, open(OUT, 'w')); print(json.dumps(N))
