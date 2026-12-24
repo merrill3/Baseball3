@@ -12050,3 +12050,179 @@ So the tool gives mend c 74 % on all 20 seasons, but only 26 % from the 12 new o
 3. **The bar.** 85 % on seasons a point was chosen on turned out to be 42 % on new ones, so that number told us little. The try is checked first on 329 to 352 (spent, never fitted on): no line missed, strikeouts at 21.95 or more, looking at most 0.08 under today, and at least **75 %** by the tool from those 24 alone. If the check fails, one mend is allowed and one check on new seeds, 401 to 424. Then the read or a stop. No limit of the rule moves.
 4. **4b11 isn't counted on for strikeouts.** Against 2025 the umpire is worth -0.05 (484b said 0 to 0.1; 490's pick is dropped). It mends where strikes are called, by side and height.
 5. **New step 4b9b, misses by height and pitch type,** after 4b9 and before 4b12. MLB's hitters miss a four-seamer just inside the low edge 9 % of the time, ours 26; slow pitches go the other way. It is the largest gap found here and no line reads it. Measured first, beside the second try (`docs/overhaul/r24/04b9b-height.md`, report 493).
+
+## 493. Step 4b9b, the measuring: our bats aim at every ball's true height, MLB's don't; one straight line in height mends most of it, but homers won't hold without 4b12 (Dec 24, 2026; a cloud session on `claude/r24-04b9b-measure`)
+**Verdict: the cause is found, and it is worth a step.** MLB's bats come through on one path. They pass **under** a high ball and **over** a low one, and under a ball that rises more. **Ours aim at the middle of every ball,** whatever its height or type; only their scatter grows toward the edges, the same up and down.
+
+**The smallest true change:** the bat passes the ball by an amount that hangs on the pitch's height and its own rise (three numbers), with the scatter's top and bottom edges moved to go with it (three more). Played on two seasons, misses by height and type go from 4.4 points off MLB to **2.6**, and the high edge 4b9 can't reach comes to about 1.
+
+**It isn't ready alone.** Our homers rest on four-seamers leaving the bat too steeply, which covers for their being hit too softly. Mend the first and homers fall to 0.91.
+
+*Measured* unless marked *arithmetic*, *hypothesis* or *judgment*. `js/` is unchanged.
+
+🚩 **To rule:**
+1. **One trial for 4b9b and 4b12 together** (my pick), or 4b9b first with a stopgap in the launch angle. Part 6.
+2. **`heightLA` and `lift` by type must be free in that trial.** They partly cover for this fault.
+3. **If 4b9's second try misses on strikeouts, look here before a third.** All three arms brought strikeouts back over today's (22.5 to 22.7). Two seasons each, so a hint, not a proof.
+
+### 1. MLB's table (2024 and 2025, 674,000 swings)
+Over the plate; bands of 0.3 ft at the edges of each hitter's own zone. Errors are 0.1 to 0.6 for the large cells, 1 to 3 for slow pitches up. The two years differ by 0.8 a cell on average. All eight bands, eight types, both sides of the plate's edge: `out/mlb.txt`.
+
+| % of swings missed | Over the top | Top, inside | Upper middle | Lower middle | Bottom, inside | Under it |
+|---|---|---|---|---|---|---|
+| **Four-seamers: MLB** | 40.2 | 29.0 | 19.3 | 11.8 | **9.5** | **15.9** |
+| 4b9's point | 36.2 | 25.0 | 15.4 | 15.7 | 27.1 | 36.4 |
+| **With the change (arm 2)** | 41.0 | 29.7 | 17.4 | 10.8 | **15.6** | **24.8** |
+| **Sinkers: MLB** | 33.9 | 23.8 | 11.0 | 7.4 | 14.8 | 26.8 |
+| 4b9's point | 25.0 | 14.4 | 7.0 | 7.7 | 15.7 | 28.9 |
+| **With the change** | 30.2 | 20.3 | 10.9 | 7.7 | 15.1 | 27.5 |
+| **Changeups: MLB** | 26.8 | 16.7 | 13.9 | 20.2 | 31.4 | 44.8 |
+| 4b9's point | 32.8 | 24.4 | 15.3 | 16.2 | 24.3 | 39.4 |
+| **With the change** | 33.2 | 21.5 | 13.0 | 14.6 | 26.0 | 44.7 |
+
+Fouls go the same way. Four-seamers, share of contact fouled, top to bottom: MLB 70, 65, 57, 49, 43, 44; the point 61, 57, 53, 53, 58, 63; with the change 75, 70, 59, 50, 54, 60.
+
+**Is it the type, or something behind it?** Trees that know place and count, scored on games they never saw. Share of what the type's name tells:
+
+| | Misses | Fouls | Which side of the ball is fouled |
+|---|---|---|---|
+| Rise alone | 47 % | 79 | 95 |
+| Speed alone | 59 | 77 | 57 |
+| Approach angle alone | 66 | 85 | 78 |
+| **Rise and speed** | **112** | **116** | **108** |
+
+So **rise and speed replace the type's name fully,** and a little more.
+
+**Within one type:** yes, once it is the same pitcher. An inch more rise than that pitcher's own usual, points of misses:
+
+| | Top, inside | Upper middle | Lower middle | Bottom, inside |
+|---|---|---|---|---|
+| Four-seamers | +2.1 | +2.6 | +1.7 | +0.3 (error 0.25) |
+| Sinkers | +1.6 | +1.3 | 0.0 | **-1.7** |
+| Changeups | +1.1 | +0.6 | +0.3 | -0.4 |
+
+Across pitchers, four-seamers with more rise don't get more misses at the very top (29, 28, 30 % by thirds), only in the middle of the zone.
+
+### 2. The proof that it is the bat's path
+MLB measures the launch angle of fouls too, so it shows which side of the ball was met. **Fouls hit from under, %:**
+
+| | Top, inside | Upper middle | Lower middle | Bottom, inside | Under it |
+|---|---|---|---|---|---|
+| Four-seamers, MLB | 97 | 95 | 87 | 66 | 47 |
+| Curves, MLB | 78 | 64 | 30 | 15 | 12 |
+| **Ours, four-seamers** | **50** | **49** | **49** | **49** | **48** |
+
+I turned MLB's misses and these shares back into our engine's own two numbers, cell by cell. **For all eight types the bat's middle slides on a straight line with height** (r -0.99 or better):
+- About 1.7 to 2.0 inches a foot; four-seamers 0.9.
+- The height a bat meets squarely: changeups and curves at the middle of the zone, sinkers, cutters and sweepers 0.4 ft below it, **four-seamers 1.3 ft below,** under the zone.
+- The scatter hardly grows from the middle to the top edge, where ours grows by half.
+- Fouls weren't used for this, and it tells them within about 3 to 6 points, with the right shape.
+
+### 3. The cause in the engine
+- **Measured:** `expect()` in `js/core/pitch.js` gives each swing a mean (how far the bat passes over the ball) and a spread. The mean has no height in it. Four-seamers: 0.0 inches at every height. Slow pitches: +0.4 to +0.5 at every height in the zone, by type, only when not read.
+- **Measured:** `zoneEdge` (and 4b9's `missAt`) makes the spread grow alike above and below, for every type.
+- **Measured:** the pitch's own rise acts only as quality (`move`). So within one pitcher an inch more gives about +1.4 at every height on four-seamers and -0.3 to -0.5 everywhere on sinkers. MLB's tilts.
+- **Measured:** `heightLA` (10 degrees a foot) is mostly a cover. With the change in, the best fit to MLB's launch angle takes it to 2.5. **Not wholly:** MLB's best-hit balls still leave about 8 degrees higher for each foot, so some of it is the swing's own plane.
+- **`lift` by type** is moved by the change, but not explained by it.
+- **Hypothesis:** why the bat behaves so (one swing plane, and a hitter who expects a usual drop). The data show what it does, not why.
+
+### 4. Levers
+| | What | Worth |
+|---|---|---|
+| **A. Where the bat meets the ball** (`SWING.meet`, new; the cause) | mean of the miss = -0.72 - 1.43 x (feet over the zone's middle) - 0.026 x (inches of rise over 8) | Most of it: the sides fouled 27 points off to 8; misses, fouls and the high edge |
+| **B. The spread's own edges** (`missAt.up`, `.low`, and `.lowFast` for fastballs; part cover) | top moved in to -0.69, bottom to -0.07, 0.21 ft less for fastballs | Alone almost nothing (4.1 to 3.8). With A it finishes the high edge |
+| **C. Speed in A** | 0.04 to 0.06 inches a mph | Under 0.1 of a point. Left out |
+
+Followers: `reach` by type, the spread by strikes. `out/fit-c.txt` has every variant; the fit on season 104 scored as well on 105 and 106.
+
+**Launch angle and exit speed: one half shares this fault, one half doesn't.**
+- *Launch angle by height:* the same fault, covered today by `heightLA`.
+- *Exit speed at the top edge:* partly. MLB's four-seamers fall from 94 mph low to 87 over the top; ours stay at 88. The change takes off 1.5 there (*arithmetic*).
+- *Exit speed by type* (four-seamers 5 mph too soft, sinkers 4): **not this fault.** It hardly moves (average gap 3.6 before and after). It stays 4b12's.
+
+### 5. Played: two seasons an arm (104, 105)
+| | Today | 4b9's point | Arm 1: the change, launch by height and type refitted | **Arm 2: and every launch 3 degrees up** | Arm 3: 1.5 up, exit speed by type at MLB's | MLB, or the line |
+|---|---|---|---|---|---|---|
+| Misses by height and type, average gap | 5.9 | 4.4 | **2.6** | **2.6** | 2.7 | 0.8 (one MLB year against the other) |
+| Fouls of contact | 5.1 | 4.2 | 3.1 | **3.0** | 3.0 | 1.1 |
+| Swings put in play | 5.7 | 4.5 | 2.8 | **2.7** | 2.8 | 1.0 |
+| Side of the ball fouled | 29 | 29 | 10 | **10** | 10 | 1.4 |
+| Homers a team-game | 1.17 | 1.19 | **0.91** | 1.07 | **1.03** | 1.04 to 1.24 |
+| BABIP | .288 | .290 | **.305** | .292 | .298 | .2863 to .2977 |
+| Runs | 4.47 | 4.52 | 4.41 | 4.36 | 4.37 | 4.29 to 4.62 |
+| Strikeouts % | 22.23 | 22.02 | 22.51 | 22.56 | 22.70 | 21.80 to 23.00 |
+| Walks % | 8.63 | 8.60 | **8.93** | 8.85 | 8.85 | 7.37 to 8.89 |
+| Ground balls % | 42.6 | 42.8 | 44.7 | **40.5** | 42.6 | 44.0 |
+
+- **No arm meets every line.** Arm 2 holds the league's line and loses ground balls by type (3 to 6 points on slow pitches). Arm 1 has the ground balls and loses homers.
+- **Why:** our best-hit four-seamers leave at 25 degrees, MLB's at 13. The change brings them to 19. That steepness was holding up homers on fastballs hit 5 mph too softly. With exit speed by type at MLB's, arm 1 would have 1.27 homers (*arithmetic*).
+- **Arm 3 is only a picture.** It scales exit speed by type, and run value then runs away: four-seamers +0.46 a 100 pitches (MLB -0.04), sweepers -0.73 (MLB -0.08). 4b12 needs a cause, not that.
+- **High-rise fastballs:** within a pitcher an inch more now gives four-seamers +2.5 at the top and +0.7 to +1.5 low; sinkers +1.8 and -1.2. MLB +2.1 and +0.3; +1.6 and -1.7. Four-seamers' run value goes from +0.10 to -0.24 and -0.34 (MLB -0.04): **too good for the pitcher,** until 4b12.
+- **Chase** doesn't move. **Homers by height and type** get worse (0.5 to 0.8 or more a cell).
+
+**What the change doesn't mend:** four-seamers at the bottom are still 6 to 9 points over MLB (from 18 to 21); changeups up still 5 over; cutters off the zone 10 or more under. Changeups' own rise still works backwards inside a pitcher. Curves still pop up 16 to 18 % (MLB 6).
+
+### 6. The plan
+**My pick: one step, 4b9b with 4b12, in two parts, after 4b9.**
+1. **The swing** (A and B, on 4b9's final point): fit misses, fouls and the side fouled by arithmetic. Minutes, no seasons.
+2. **The ball** (4b12's lever, `heightLA`, `lift`, `attack`): fit launch angle, exit speed, ground balls and homers with part 1 held. First ask 4b12's own question: can our engine hit fast pitches harder?
+
+**Gates** (24 seasons a side; seeds move these averages by about 0.1):
+
+| | The point | Played | **Gate** |
+|---|---|---|---|
+| Misses by height and type, average gap | 4.4 | 2.5 to 2.7 | **at most 3.0** |
+| Fouls of contact, the same | 4.2 | 3.0 to 3.1 | **at most 3.4** |
+| Side of the ball fouled | 29 | 10 | **at most 13** |
+| Four-seamers just inside the bottom, misses % | 27 | 15 to 16 | **at most 18** (MLB 9.5) |
+| High edge, just in and just off, every type together, gap | -5, -5 | -1, -1 | **within 2** |
+| Sinkers inside a pitcher, an inch of rise | tilts not at all | +1.8 top, -1.2 bottom | **up at the top, down at the bottom, 3 errors each** |
+| Best-hit four-seamers' launch angle | 25 | 19 | **at most 18** (part 2) |
+
+**Guards:** every line of 4b9's rule; walks (8.85, near the 8.89 line); ground balls and homers by type; four-seamers' and changeups' run value no farther than today; Contact's and Barrel's worth; velocity's and movement's ladders (`move` and `SWING.vaa` already pay for rise, so A may pay twice: both must be free to shrink).
+
+**Starting numbers:** `arm-2.json` with `meet.patch`, on top of 4b9's `trial.patch`. They were fitted on 4b9's *first* point, so refit on the final one.
+
+**Chance** (*judgment*): the two together 50 %, mostly 4b12's risk; 4b9b alone with the launch stopgap 35 %; part 1's own gates 85 %.
+**If 4b12's reach check fails,** 4b9b alone is still worth one try, with ground balls by type as the line to fear.
+
+### 7. The case against
+- It is six numbers and about 15 followers, for something a player can't see on any screen but may feel as "high heat".
+- It moves the league's launch angles, which took many steps to settle.
+- The bottom edge for fastballs has its own number (`lowFast`): that is a cover. I don't know its cause.
+- 4b9's place numbers would be refitted soon after they ship. If 4b9 still has a trial to run, doing A first might have been cheaper.
+- The side of the ball is read from fouls with a launch angle over 30 or under 0. A quarter of MLB's lie between, and 12 % have none (more of them low, which hides fouls hit from over the ball, so the true tilt is, if anything, larger).
+
+### 8. Predictions
+| | Odds I gave | Right? |
+|---|---|---|
+| The reader's bands come out again within 1 point | 90 % | yes |
+| Four-seamers low are missed less than down the middle, both years | 90 % | yes |
+| More rise, more misses up; no more down | 85; 70 % | **half:** only inside a pitcher; no more down, yes |
+| The same inside one pitcher | 70 % | yes |
+| Rise and speed replace three quarters of the type | 65 % | yes, all of it |
+| Our mean doesn't move with height for any type; the spread is alike | 90 % | yes in the zone; slow pitches under it do move (+0.5 to +1.0 in) |
+| One moving middle, the same sign for every type | 65 % | yes, straighter than I expected |
+| The mean alone mends four-seamers low to within 4 points | 25 % | no |
+| Two or three numbers halve the point's average gap | 60 % | **no:** six bring it to 59 % |
+| The high edge within 2 points | 65 % | yes |
+| Launch angle by height is wrong by type in the same places | 60 % | **mostly no:** `heightLA` covers it |
+| Worth its own step | 75 % | yes, but not by itself |
+
+### Claude's defaults
+- 2024 and 2025 only, chosen before any count. Bands of 0.3 ft on each hitter's own zone.
+- Weights of the fit: misses 1, fouls 0.7, the side fouled 0.1. Speed left out of lever A.
+- Launch refitted to MLB's mean angle by cell; then +3 (arm 2) and +1.5 (arm 3) by eye, for homers.
+- Curves' `reach` 3 % down in arms 2 and 3.
+- The gates' sizes.
+
+### Not verified
+- **4b9's rule wasn't judged on any arm.** I compared only the league's line and types. By eye, ground balls by type would fail in arm 2.
+- Two seasons an arm: strikeouts' rise (+0.2 to +0.5 on today, both seeds, all arms) isn't proven.
+- No ladders, no worth of Contact or Barrel, no old save, no look on the screen.
+- Off the plate was fitted and scored with the rest, but not studied apart.
+- What the launch fit does to doubles and to fielding. No independent reader has checked this.
+
+**Checks:** three replays equal the stored seasons in all 1,849 values. Twelve seasons played, 104 to 106 only (today and the point three each, three arms two each). **None left.**
+**How to test:** `tools/lib/audit/r24-04b9b/`: `plan.md` (written first), `read.py` then `table.py`, `side.py`, `within.py`, `what.py` for MLB; `invert.py`, `fit.py`, `launch.py`, `plane.py`, `homers.py` for the cause and the lever; `score.py` for the arms. Every output is in `out/`.
+**Next:** the architect rules on flag 1.
