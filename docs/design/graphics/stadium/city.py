@@ -117,6 +117,9 @@ def harbor(pl, parts, X):
     H.box(mat('hallglass', (.22, .30, .33), .2, em=N(.0001, 1.6), emc=(1, .75, .42), haze=True), mx, my, R1 - 3, 10, ml - 24, 6.5); H.box(RED, mx, my, R1 + 3.5, 12, ml - 20, .5); [H.box(STEEL, mx, y, R1 - 3, 10.3, .4, 6.6) for y in np.arange(my - ml / 2 + 12, my + ml / 2 - 11, 8)]
     for y in np.arange(my - ml / 2 + 12, my + ml / 2 - 8, 19): wedge(AW[int(vr.integers(6))], mx - mw / 2 - .3, y, 11, 15, 7.5, 2.6, -math.pi / 2); H.box(SGN[int(vr.integers(6))], mx - mw / 2 - .5, y, 14.4, .5, 13, 2)
     for _ in range(46): x, y = vr.uniform(222, 338), vr.uniform(262, 470); (H.box(WOOD, x, y, .9, 6.5, 1.5, .25, r := vr.choice([0, 1.57])), H.box(STEEL, x, y, -.5, 4.5, 1.1, 1.4, r)) if math.hypot(x, y) > 392 else None                # benches
+    for _ in range(900):                                                                              # whatever ground is still open past the basin's end gets a building
+        a, n = vr.uniform(a1 + 60, a1 + 1900), vr.uniform(q0 - 420, q1 + 130); x, y = E(a, n); w, d = vr.uniform(56, 110), vr.uniform(56, 96)
+        if x > 470 and all(math.hypot(x - q[0], y - q[1]) > max(q[2], q[3]) + max(w, d) / 2 + 16 for q in FOOT): block(a, n, w, d, vr.uniform(36, 104), str(vr.choice(['brick', 'stone', 'brown', 'conc'])), 0, 10, 12, 1)
     for x in (-560, -700): 
         for y in np.arange(-460, -60, 120): bld(x, y, -.7, 90, 90, g.uniform(26, 48), 0, g.choice(['brick', 'conc']), 12, 13)
     for row in range(16):                                                                             # the low town behind home and down the left side
@@ -149,14 +152,14 @@ def harbor(pl, parts, X):
     LEAF = [mat('leaf%d' % i, col, .75, var=.35, cell=3, spec=.2, haze=True) for i, col in enumerate(((.055, .115, .022), (.075, .125, .025), (.04, .09, .025)))]; BK = mat('bark', (.09, .065, .045), .95); T = [parts.tree(f't{i}', 30 + i, LEAF[i % 3], BK, 30 + 4 * i, 10 + 1.6 * i, 2000) for i in range(5)]; TP = []
     for a in np.arange(-1300, 1300, 34): TP += [(*E(a + g.uniform(-5, 5), q1 + 18), -.7)] if g.random() < .8 else []
     for a in np.arange(EL + 40, a1, 27): TP += [(*E(a + g.uniform(-7, 7), D + 48 + g.uniform(-3, 3)), -.6)] if g.random() < .62 else []
-    for y in np.arange(-400, 780, 29): TP += [(x, y + g.uniform(-3, 3), -.6) for x in (345.5, 402.5) if g.random() < .7 and min(abs(y - q) for q in cross) > 30]
-    TP += [(x + g.uniform(-2, 2), y + g.uniform(-2, 2), -.6) for x in (324, 298, 272) for y in np.arange(300, 470, 30) if math.hypot(x, y) > 408 and g.random() < .8]
+    for y in np.arange(-400, 780, 29): TP += [(x, y + g.uniform(-3, 3), -.6) for x in (345.5, 402.5) if g.random() < (.7 if y < 160 or y > 480 or x > 400 else .25) and min(abs(y - q) for q in cross) > 30]
+    TP += [(x + g.uniform(-2, 2), y + g.uniform(-2, 2), -.6) for x in (322, 288) for y in np.arange(330, 470, 44) if math.hypot(x, y) > 418 and g.random() < .8]
     for _ in range(170):
         x, y = g.uniform(330, 1100), g.uniform(-300, 700); TP.append((x, y, -.6))
     for _ in range(220): x, y = g.uniform(-.8, .8), g.uniform(330, 3200); TP.append((*E(x * 3000 + 700, q1 + y), -.7))
     TP = np.array(TP); ok = np.ones(len(TP), bool)
     for x, y, a, b, r in FOOT: u, v = TP[:, 0] - x, TP[:, 1] - y; ok &= ~((np.abs(u * math.cos(r) + v * math.sin(r)) < a) & (np.abs(-u * math.sin(r) + v * math.cos(r)) < b))
-    ok &= ~((TP[:, 0] > 351) & (TP[:, 0] < 398)); TP = TP[ok]; X['copies']('trees', T, TP, g.uniform(0, 6.28, len(TP)), g.uniform(.75, 1.25, len(TP)), g.integers(0, 5, len(TP)))
+    ok &= ~((TP[:, 0] > 351) & (TP[:, 0] < 398)); TP = TP[ok]; X['copies']('trees', T, TP, g.uniform(0, 6.28, len(TP)), g.uniform(.75, 1.25, len(TP)) * np.where((np.abs(TP[:, 0] - 335) < 75) & (TP[:, 1] < 800), .62, 1), g.integers(0, 5, len(TP)))
     GLOW = mat('streetlamp', (1, .75, .45), .4, em=N(.02, 26), emc=(1, .62, .28)); LMP = [(*E(a, q0 - 16), 22) for a in np.arange(-560, a1, 62)] + [(*E(a, q1 + 9), 20) for a in np.arange(-1480, a1 + 500, 58)] + [(x, y + o, 22) for y in np.arange(-380, 760, 78) for x, o in ((348.6, 0), (399.6, 39))] + [(*E(a1 + 24, n), 22) for n in np.arange(q0, q1, 60)]
     for x, y, z in LMP: H.beam(STEEL, (x, y, -.6), (x, y, z), .45); H.box(GLOW, x, y, z, 1.7, 1.7, 1.2)
     if night: [X['spot']((x, y, z - .2), (x, y, 0), 9000, 140, .8, (1, .62, .3)) for x, y, z in LMP[2:22:2]]
