@@ -11130,3 +11130,110 @@ The methods; both mends; the limits in part 2; leaving t1 to t3 out of the noise
 - **Nothing is judged again:** 484 stays a miss. The second trial reads 24 new seasons (305 to 328), and it goes on only from a point with 85 % or more.
 - **If this trial misses too,** 4b8 isn't simply tried again: the third-try rule's doors are read first (`part1-charter.md` 5.11 R2).
 - **My prediction:** passes, 65 %. The main risk: runs (4.48 in the reader's play) or strikeouts in all drifting low while whiffs by strikes are put right.
+
+## 485. Step 4b8, the second trial: stopped before the read; the brief's levers can't pass, one more number nearly does (Dec 24, 2026; a cloud session on `claude/r24-04b8-trial2`)
+**Verdict: no pass, and no point frozen.** The best point the brief allows misses 2 lines of 252 and has a **9 % chance** at 24 judge seasons (the bar was 85). So the new seasons 305 to 328 are **unplayed**, and no guard was run. `js/` is unchanged. No line was moved.
+
+**What holds it down:** the run values of four-seamers and cutters. **The lever that moves them:** a share for *no* strikes, about 1.05, which the brief fixed at 1. I played that once as a diagnostic: **no line missed, 84 %.**
+
+🚩 **To rule:**
+1. **May the number for no strikes move** (`SWING.noStrike`, 1 today, about 1.05)? The brief said no, so round 4 can't count as a pass, whatever it shows.
+2. **84 % isn't 85, and it flatters itself:** it was chosen and judged on the same 12 seasons. It would need its own fit and a read.
+3. This was the second miss, so by 484c the third-try rule comes first (`part1-charter.md` 5.11 R2).
+
+### 1. Why the brief's levers can't do it
+- **Two of its rules pull against each other:** "no strikes stays at 1, `reach` holds the level" and "nothing else moves, not contact".
+- Our hitters miss too little with no strikes and too much after. If no strikes can't move, a shorter `reach` has to bring those misses up.
+- **A shorter `reach` also makes every mishit smaller.** Fewer pop-ups, more liners, more hits, at every strike count. Each 1 % off `reach` adds about 0.0012 to BABIP and 0.026 runs a team-game.
+- So mending misses fully (round 1) lets hits and runs out of their lines. Holding those in (round 3) leaves half the miss.
+- **MLB's hitters do miss more with no strikes:** at the same places and types, 4.2 points above their own average, against 1.5 with one and -4.5 with two. A share above 1 says the same thing: they swing bigger early.
+
+### 2. The numbers that matter (104 to 115, 12 seasons a side)
+Round 3 is the best point the brief allows. Round 4 is the diagnostic.
+
+| | Today | Round 1 | **Round 3** | *Round 4* | MLB 2024-25, or the line |
+|---|---|---|---|---|---|
+| Misses a swing less MLB, no strikes | -2.42 | -0.2 | **-1.65** | *-0.75* | 0 |
+| One strike | +0.97 | 0.0 | **+0.45** | *+0.04* | 0 |
+| Two strikes | +0.83 | +0.2 | **-0.03** | *+0.42* | 0 |
+| The average miss, % of today's | 100 | 11 | **48** | *29* | at most 50 |
+| Swings off the zone, miss as % of today's | 100 | 14 | **13** | *12* | at most 50 |
+| In the zone; off it with two strikes | 100 | 12; 11 | **10; 11** | *9; 10* | at most 50 |
+| Strikeouts looking, % of batters | 4.79 | 4.86 | **4.81** | *4.85* | 5.24 |
+| Strikeouts swinging | 17.50 | 17.34 | **17.21** | *17.54* | 17.16 |
+| Strikeouts | 22.29 | 22.20 | **22.01** | *22.39* | 22.40 |
+| Runs a team-game | 4.43 | 4.63 ✗ | **4.57** | *4.46* | 4.29 to 4.62 |
+| BABIP | .2903 | .2988 ✗ | **.2946** | *.2921* | .2846 to .2960 |
+| Walks, % | 8.32 | 8.41 | **8.44** | *8.42* | 7.57 to 8.69 |
+| How far apart pitchers are in walks | 2.59 | 2.38 | **2.48** | *2.48* | 1.75 to 2.76 |
+| The same in strikeouts | 5.49 | 5.43 | **5.39** | *5.43* | 4.44 to 5.88 |
+| Run value of four-seamers, a 100 pitches | 0.02 | 0.43 ✗ | **0.35 ✗** | *0.26* | up to 0.331 |
+| Run value of cutters | -0.17 | 0.10 ✗ | **0.09 ✗** | *-0.01* | up to 0.074 |
+| Worth of a standard deviation: Discipline | 5.4 | 7.0 | **5.9** | *7.2* | not measured |
+| The same: Command | 9.1 | 9.1 | **9.1** | *8.9* | not measured |
+
+- Chance at 24 seasons: 0, 0, **9** and *84* % for rounds 1 to 4. Round 2 missed 3 lines; its extra trade (four-seamers' and cutters' chases mended only in part) didn't help and was dropped.
+- **Swings by type stay mended,** by the second reader's own method too: sinkers off the zone with two strikes go from +13.9 to -0.9 points.
+- **Is it the umpire?** Round 3 has strikeouts near 22.0, swinging right and looking no worse, as the brief described. So what is left of looking belongs to 4b11.
+
+### 3. The tightest lines
+| Round 3 | Value | Limit | Alone, 24 seasons |
+|---|---|---|---|
+| **Run value of four-seamers** | 0.350 | 0.331 | 25 % |
+| **Run value of cutters** | 0.087 | 0.074 | 47 % |
+| Misses by strikes, % of today's | 47.8 | 50 | 62 % |
+| Whiffs on four-seamers | 21.24 | 21.17 | 82 % |
+| Whiffs on sweepers | 30.90 | 30.18 | 84 % |
+
+- **Longer `reach` mends the first two and breaks the next two.** By arithmetic over all ten whiff numbers at once, the brief's levers top out at 35 % (26 to 62 with the doubt in it). That is why I left the fifth round unplayed.
+- **Round 4 has one line under 97 %:** run value of sliders, -0.337 against a floor of -0.369 (86 % alone). Today it is -0.16. A slightly shorter `reach` for sliders may help; not tested.
+
+### 4. What got worse
+- **Round 3:** runs +0.14 and BABIP +.004; four-seamers' and cutters' run values; whiffs on sweepers 32.2 to 30.9 (MLB 31.5).
+- **Round 4:** Discipline is worth 1.8 more than today (round 1 the same, 1.6; round 3 only 0.6). Sliders' run value falls away from MLB's (-0.14).
+- **Whiffs by place aren't touched, as planned** (4b9): on the inside edge ours still miss 11 to 12 points more than MLB's, low and high 4 to 5 fewer.
+- **The umpire's sides are as 484b found them** (4b11): with two strikes, just past the outside edge, ours calls 21 of 100, MLB 2025 33.
+
+### 5. The checks
+- **Noise:** our own engine against itself passes all lines 31 % of the time at 24 seasons. A made-up good build passes 99 %, today's engine 0 %, and every planted fault 0 to 8 %.
+- **Two lines are weak alone** (changeups' run value 50 %, splitters' 82 %): today's engine sits at their edge. The noise check leaves out the lines today's engine fails by design.
+- **Replay:** today's engine gives the stored seasons 104 to 109 and 269 to 280 again, no value different.
+- **The guards** (tests, ladders, worth, old save, season time): not run, since nothing was frozen.
+
+### 6. Predictions
+Read on round 3, the brief's best.
+
+| | Odds I gave | Right? |
+|---|---|---|
+| Misses by strikes under 30 % of today's | 85 % | **no,** 48 (11 in round 1, at the cost of runs) |
+| One strike 0.88 to 0.93, two 0.70 to 0.75 | 80 % | **no,** 0.96 and 0.753 |
+| Swinging 17.0 to 17.5 | 75 % | yes, 17.21 |
+| Looking 4.8 to 5.0 | 80 % | yes, 4.81 |
+| Together 21.95 to 22.4 | 75 % | yes, 22.01 |
+| Runs up 0 to 0.08 | 70 % | **no,** 0.14 |
+| Walks within 0.15 | 80 % | yes, 0.12 |
+| Walk spread 2.35 to 2.5, strikeout spread 5.2 to 5.6 | 80 % each | yes, both |
+| Swings by type under a quarter of today's miss | 85 % | yes |
+| The tightest lines | | **no:** I named whiffs, and missed the run values |
+| **Some round reaches 85 %** | 55 % | **no** |
+| If frozen, the read passes; the ladder's whiff line moves | 80 %, 70 % | not tested |
+| Before round 3: 20 to 50 % | | **no,** 9 |
+| Before round 4: no line missed, 70 to 90 % | | yes, 84 |
+
+### Claude's defaults
+- **Spending round 4 on a lever the brief shut,** marked as a diagnostic before it was played, so the next lever is measured and not guessed.
+- **Not playing round 5.**
+- The rule's three changes (misses by strikes, the two spread bands from MLB) and their sizes, line by line in `trial2/plan.md`.
+- Misses by strikes judged against MLB 2024-25; each year from 2021 to 2026 is within about 0.2 points of it.
+- The search's way of guessing contact: straight lines through the rounds played.
+
+### Not verified
+- A point with a no-strike share on seasons it wasn't chosen on.
+- Any guard, on any point.
+- Whether Discipline's rise in round 4 is real or partly chance.
+- That no point of the brief's levers can pass: it is arithmetic plus three rounds, not a proof.
+- How it looks or plays to a person. No independent reader has checked this.
+
+**How to test:** `tools/lib/audit/r24-04b8/trial2/show.sh r3` prints round 3's lines and chances; `r1`, `r2` and `d4` (round 4) work too. `plan.md` there has the rule and each round, `trial.patch` the levers, `diagnostic.patch` the extra one, `out/` every result.
+**Seasons played:** 104 to 115 (today and four rounds); 122 to 127 and 269 to 280 (today only, for the noise). All were spent already, so `rule/seeds.json` doesn't change. **305 to 328 are still free.**
+**Next:** the architect rules on the three flags.

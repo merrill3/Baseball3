@@ -120,3 +120,11 @@ The shared tool's `lint` stops only on 4b5's old lines that rest on 2025's umpir
 **Round 3** plays that point. I expect it to miss 0 to 2 lines and to read 20 to 50 %.
 
 **Round 4 is a diagnostic, not a candidate** (`diagnostic.patch`, arm `d4`): the same with a share for no strikes, 1.05. The brief fixes that number at 1, so **this point can't be frozen or read on 305 to 328, whatever it says.** It counts as one of the five rounds. It is there so that "the lever that would move it" is played and not only worked out. I expect no line missed, and 70 to 90 %.
+
+**Round 3** (`out/r3.txt`): **two lines missed,** four-seamers' run value 0.350 (0.331) and cutters' 0.087 (0.074). Misses by strikes 47.8 % of today's, 2 points inside the gate. Chance at 24 seasons **9 %**. I expected 20 to 50 %.
+
+**The search from round 3's own seasons** (`out/search-brief-r3.txt`): 35 % at best on the lines it knows. With the contact lines' starting points moved either way inside what the rounds showed, 26 and 62 %. The real chance is lower, since the other lines count too. **So no point of the brief's levers gets to 85 %, and the fifth round isn't played.**
+
+**Round 4, the diagnostic** (`out/d4.txt`): **no line missed,** misses by strikes 28.9 % of today's, BABIP 0.2921, runs 4.46. Chance at 24 seasons **83.6 %**, held by the run value of sliders (86 % alone). Not frozen, not read.
+
+**Stopped here, as the brief says: no frozen point, no read, no guards. Seeds 305 to 328 are unplayed.**
