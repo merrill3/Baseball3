@@ -13,10 +13,14 @@
 
 5. **When depends on the size** (owner's choice, Dec 24: "C"): small tweaks start any time and settle over a few weeks; big changes (a new pitch, a rebuilt swing) are for the winter. This widens the Lab's "one change each winter" (`decisions.md`, Dec 18).
 
+6. **A real cost, not a ban, is what limits tweaking** (owner's choice, Dec 24: "a real cost like feel, time to practice, or checking if it worked would be nice", and "B for now"): the pitch is less steady while it settles, and a new change starts that over. The player getting annoyed (option C) may come later.
+   - *Suggested:* **feel** is the unsteadiness; **practice** is what ends it, counted in throws or swings and not in days; **checking** needs no rule, because luck hides the answer for months.
+   - *To measure on MLB before step 9:* are pitches located worse for a while after a pitcher changes them, by how much, and for how many throws (*hypothesis*)?
+
 ## Suggested, not decided
-- **What stops weekly tweaking** (the owner asked what stops it in real life): a price in place of a ban. While a change settles the pitch is less steady, and a new change starts that over. The size is to be measured on MLB if it can be (*hypothesis* that a changed pitch is located worse for a while). It replaces Claude's first idea, a flat rule of one change at a time. *Being asked.*
+- **How far a change can go** is MLB's to answer (Claude's default, by the owner's rule to match MLB): the spread of what the same pitcher or hitter changes from one season to the next, by pitch type. To measure before step 9.
 - **Run value by pitch type** (the owner asked, Dec 24: "don't we show pitch run value in the game though?"): **not shown today;** it is on the idea list (`docs/plan.md`, backlog, "Pitch types") and the engine's tools already work it out. It is a result, so it fits choice 3, and it's the best single one. It is still luck to a large part: over a season's 500 sliders, roughly 1 run a 100 pitches either way (*Claude's rough arithmetic,* 0.25 runs a pitch), more than most changes are worth. Shown before and after a change, never with a verdict.
 - **A grade or Overall that reads a pitch's shape would give the answer away,** so it catches up slowly, perhaps once a year.
 
 ## Still to ask
-How much at once · whether a player may change how they move (stance, arm slot).
+Whether a player may change how they move (stance, arm slot). *Being asked.*
