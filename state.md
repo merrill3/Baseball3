@@ -11631,3 +11631,9 @@ No. `gametest.js 1000 7` on my copy of the point passes, checksum 2f46565d. The 
 - **MLB, read again on every ball in play in cache v2 (2024 to 2026), mph:** four-seamers 90.6, sinkers 89.1, cutters 87.8, curves 87.5, sliders 87.3, splitters 86.6, changeups 85.9, sweepers 85.7. Squared up (80 % of the most the swing can give, on tracked swings): four-seamers 71 %, changeups 58. In the middle of the zone alone the order holds (95.1 to 92.2), so it isn't only place.
 - **What is known:** the depth, bar and timing losses grow with pitch speed (403); taking that out alone closes 28 % of the gap (405). Moving each type to MLB's efficiency, with a cap, gave +3.0 of MLB's +5.3 between four-seamers and changeups, up from -2.3: about 70 % of the gap, on transforms only.
 - **Place:** step 4b12 in the map, after 4b9. Its MLB half may run earlier as the one measure step.
+
+### 488c. The six deliveries reviewed for the art (Dec 25, 2026, Korean time; the owner asked for a third-party review)
+- **Verdict sent to the pitching session:** five kinds believable with changes, the submarine for show only; the endings are one motion; the release is not yet the engine's.
+- **MLB, 1,700 pitcher-seasons of 300+ pitches, 2024 to 2026** (`tools/lib/audit/r24arch/gfx/release.py`): arm angle and Extension are unrelated (r 0.04). At the same angle and reach, release height still differs by 0.29 ft (one SD) and side by 0.60. Only 3 of 887 pitchers throw from under -18 degrees.
+- **For the engine, open:** `releaseOf` gives every pitcher one shoulder height, so MLB's 0.29 ft is missing. It goes with the open question whether height and build become real traits (`docs/overhaul/player-model.md`, section 3).
+- **The split, as a rule for the art:** a kind holds leg lift, tempo, arm path, posture and finish; the engine holds angle, Extension, height, side, and the time from first move to release with a runner on (`delivery`, 1.05 s).
