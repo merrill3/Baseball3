@@ -1,0 +1,8 @@
+today-113.json 1853 values, 0 differ [] levers the same
+today-113.cells.json 6238 values, 0 differ [] 
+today-120.json 1853 values, 0 differ [] levers the same
+today-120.cells.json 6242 values, 0 differ [] 
+point-113.json 1853 values, 0 differ [] levers the same
+point-113.cells.json 6218 values, 0 differ [] 
+point-120.json 1853 values, 0 differ [] levers the same
+point-120.cells.json 6234 values, 0 differ [] 

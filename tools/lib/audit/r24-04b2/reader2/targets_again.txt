@@ -1,0 +1,15 @@
+MLB's cells, mine less targets.json, largest (place in, height in, chase and waste points):
+   place 0.005 weighted 0.002
+   height 0.001 weighted 0.001
+   chase_waste 0.005 weighted 0.002
+   zone % behind by type [-0.  0. -0. -0.  0. -0. -0. -0.]
+today {'place': 2.56, 'height': 2.65, 'chase_waste': 2.047} | zone by count, largest miss 0.38 | behind by type less MLB [-0.03  0.77  2.46 -4.28 -3.84 -0.81  2.8   4.33] | hit batters 1.014 walks 8.227 runs 4.42 BABIP 0.295
+   ground balls by type {'FF': 37.26, 'SI': 59.49, 'FC': 40.47, 'SL': 41.78, 'ST': 39.25, 'CU': 40.04, 'CH': 48.71, 'FS': 54.58}
+point {'place': 0.295, 'height': 0.271, 'chase_waste': 1.562} | zone by count, largest miss 0.33 | behind by type less MLB [ 0.09 -0.25  0.45 -0.16 -0.35 -0.16 -0.03 -1.2 ] | hit batters 1.178 walks 7.764 runs 4.301 BABIP 0.2897
+   ground balls by type {'FF': 34.7, 'SI': 57.6, 'FC': 40.1, 'SL': 43.09, 'ST': 40.38, 'CU': 40.22, 'CH': 49.54, 'FS': 54.44}
+target 8, worst cell, place 0.58 FF|same|3-0
+target 8, worst cell, height 0.44 FC|same|ahead
+walks by season, today: [8.41 8.21 8.24 7.88 8.31 8.07 8.36 8.38 8.34 8.15 8.18 8.21] 
+  the point: [7.9  7.87 7.7  7.46 8.07 7.56 7.86 7.83 7.94 7.73 7.57 7.7 ] 
+  se of 12: [0.043 0.051] paired change -0.463 +- 0.057
+rule lines not read by nine.py: [('r K% SP', 'read'), ('r K% RP', 'read'), ('g worth', 'guard'), ('g ladders', 'guard'), ('g time', 'guard'), ('g save', 'guard'), ('g tests', 'guard'), ('g gametest', 'guard'), ('g seasontest', 'guard'), ('g boot-check', 'guard')]
