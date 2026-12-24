@@ -52,5 +52,7 @@
 - **Before building:** pitchers' heights and weights need a source (the 2026 zone covers hitters only); the whole thing goes through a scratch trial that leaves the league as MLB's.
 - Tests: `tools/lib/audit/r24arch/mechanics/` (`body.py`, `fit.py`).
 
+- **Height and injury** (the owner asked, Dec 24): *read, from search summaries:* no clear link found. An informal look saw no strong tie between height and missed games ([Pitcher List](https://pitcherlist.com/injury-prone-or-bad-luck-part-i/)); speed is the steadier risk. One 2016 study of 104 elbow surgeries listed smaller stature as a risk (*from memory, not confirmed*; [record](https://pubmed.ncbi.nlm.nih.gov/27159303/)). *Suggested:* height gives no injury bonus; speed and workload carry the risk, in the injury pass after R.
+
 ## Open
 - **Does the natural spot stay put for a career?** *Asked:* fixed (A), drifts slowly with age (B, the architect's pick), or moves only after a big injury (C).
