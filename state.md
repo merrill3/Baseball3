@@ -10358,3 +10358,11 @@ A and B miss the same lines under 4b2's old rule, and nothing else. A's first pi
 - `node tools/docs-index.js docs/overhaul/r24/drift.md`; `python3 tools/lib/audit/r24-04b3/drift.py` from the repo's root.
 
 **Seasons played:** 104 to 109 only. **Next:** a second reader, then the architect's ruling on the join and the years, before 4b5's rule is written.
+
+## 481a. The architect on 481, before the reader (Dec 24, 2026)
+Merged; `js/` unchanged. **Checked with my own code on the raw pitches:**
+- **Whiffs just off the inside edge, MLB:** 18.0, 17.3, 17.7 % in 2021, 24, 25 (four-seamers 11.4, 11.8, 12.5); just off the outside edge 28.9, 30.2, 31.2. 481's 17.6 and 30.8 stand. Ours, 34.8, is not re-checked by me.
+- **The umpire's side edge (half called strikes), MLB 2025, inches:** 0-0 +0.24, 0-2 -1.23, 3-0 +0.83, 3-2 -0.28. The same signs and nearly the same sizes as 481's (+0.18, -1.08, +0.58, -0.17), by a cruder method. In 2024 every one sat 0.2 to 0.8 farther out.
+
+**Not ruled yet; the reader (481b) comes first:** the join of 4b5, 4b6 and 4b7, the years, the new steps (whiffs by place, bigger swings when ahead), starters' innings.
+**What worries me about the join, for the reader to test:** (1) the swaps used MLB's own tables, and an engine step needs a mechanism, so the arithmetic is a best case; (2) four mechanisms against a size rule written to stop overloaded steps; (3) runs at 4.30, close to the floor, before contact is fixed; (4) 2026 has ball-strike challenges and the game hasn't, so 2026's walks may not be a fair target.
