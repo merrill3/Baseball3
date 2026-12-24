@@ -35,12 +35,18 @@ PARAMS=dict(
  onehand=('Lets the top hand go in the finish','share of hitters',0,.7,0,0,1,'the owner\'s choice; 12 of 17 professionals in a 2019 study (from a search summary)'),
  attack=('Barrel rises through the ball','degrees',10.2,10.2,3.3,None,None,'from the engine\'s Swing Path; Baseball Savant 2025, 209 regulars'),
  batspeed=('Bat speed','mph',71.8,71.7,2.6,None,None,'from the engine; Statcast 2025'))
-def draw(r):                                   # one hitter's own settings; r: a random.Random of the player's id
-    o={}
+LINK=dict(depth=(('feet',-.21),('angle',.12)),stride=(('depth',.2),),tilt=(('path',.32),))      # what goes together among MLB's own hitters (tools/feet.py's 231 batter-sides; tilt with attack angle: 209): narrow or open stances meet the ball a little further out front, and so do longer strides
+def draw(r,path=0.):                           # one hitter's own settings; r: a random.Random of the player's id; path: the engine's Swing Path, in spreads from the average
+    import math,stance; o={}; z={'path':path}
     for k,(_,_,_,m,sd,a,b,_) in PARAMS.items():
-        if k in SPREAD: u=min(.99,max(.01,r.random())); o[k]=float(np.interp(u,Q,SPREAD[k]))
-        elif a is not None: o[k]=int(r.random()<m) if k=='onehand' else min(b,max(a,r.gauss(m,sd)))
-    import stance; o['pull']+=stance.pulled(o['depth']); return o
+        if a is None: continue
+        if k=='onehand': o[k]=int(r.random()<m); continue
+        z[k]=r.gauss(0,1)
+    for k,L in LINK.items(): z[k]=sum(c*z[n] for n,c in L)+math.sqrt(1-sum(c*c for _,c in L))*z[k]
+    for k,(_,_,_,m,sd,a,b,_) in PARAMS.items():
+        if k in o or a is None: continue
+        o[k]=float(np.interp(min(.99,max(.01,.5+.5*math.erf(z[k]/math.sqrt(2)))),Q,SPREAD[k])) if k in SPREAD else min(b,max(a,m+sd*z[k]))
+    o['pull']+=stance.pulled(o['depth']); return o
 if __name__=='__main__':
     f=lambda x:'engine' if x is None else f'{x:g}'
     print('# Swing settings\nMade by `python params.py > params.md`; change the numbers in `params.py`. "Usual" covers about two players in three.\n\n| Setting | What it does | Unit | Plain hitter | Usual | Limits | Basis |\n|---|---|---|---|---|---|---|')

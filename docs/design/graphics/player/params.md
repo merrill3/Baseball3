@@ -24,6 +24,9 @@ Made by `python params.py > params.md`; change the numbers in `params.py`. "Usua
 | `waggle` | Bat waggle while waiting | times | 1 | 0.6 to 1.4 | 0.2 to 2 | by eye |
 | `toe` | Front toe lifts after contact | degrees | 20 | 14 to 26 | 5 to 35 | the owner's stills |
 | `sink` | Hips drop through contact (a deep finish) | inches | 0 | 0 to 1.6 | 0 to 3 | by eye |
+| `settle` | How far the body rises over the front leg in the finish (1 = hips 9 inches forward, the back toe dragging 14 behind them) | times | 1 | 0.6 to 1.4 | 0.1 to 1.7 | by eye: MLB's feet stop at contact and the study at .2 s; the owner's stills hold both a deep and a tall finish |
+| `hold` | How much later (+) or sooner (-) the body comes up out of the finish | seconds | 0 | -0.04 to 0.1 | -0.08 to 0.18 | by eye, no source |
+| `high` | Hands higher (+) or lower (-) in the finish | inches | 0 | -2.6 to 2.6 | -5 to 5 | the owner's stills of five hitters run from beside the front shoulder to above the helmet |
 | `early` | Load and stride start sooner (+) or later (-); the swing itself keeps its time | seconds | 0 | -0.06 to 0.06 | -0.12 to 0.12 | worked out, not timed: Baseball Savant 2026 has where the front foot is as the pitch is let go (what the stance width leaves over: 4.6 inches either way), and the foot strides about 65 inches a second |
 | `onehand` | Lets the top hand go in the finish | share of hitters | 0 | 70% of hitters | 0 to 1 | the owner's choice; 12 of 17 professionals in a 2019 study (from a search summary) |
 | `attack` | Barrel rises through the ball | degrees | 10.2 | 6.9 to 13.5 | set by the engine | from the engine's Swing Path; Baseball Savant 2025, 209 regulars |

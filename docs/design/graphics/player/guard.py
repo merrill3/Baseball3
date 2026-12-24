@@ -8,7 +8,7 @@ PLAIN={**{k:M.SWING_STYLE[k] for g in ORDER for k in g},'tilt':32.6}; T=np.conca
 def gap(a,b,c,d):                              # shortest distance between two segments
     p=a+(b-a)*_s; e=d-c; k=np.clip((p-c)@e/(e@e),0,1)[:,None]; return math.sqrt((((p-c)-k*e)**2).sum(1).min())
 def an(a,b): return math.degrees(math.acos(max(-1.,min(1.,float(a@b)/math.sqrt(float(a@a)*float(b@b))))))
-SLACK=dict(reach=.3,wrist=2,elbow=3,knee=3,ankle=6,twist=3,grip=12,near=.5)     # how far past a limit is let be; grip: looked at before hold.py cures it, which it does up to about here
+SLACK=dict(reach=.3,wrist=2,elbow=3,knee=3,ankle=6,twist=3,grip=20,near=.5)     # how far past a limit is let be; grip: looked at before hold.py cures it, which it does up to about here
 def faults(st):                                # every limit, how far it is passed (1 = by 10 degrees or an inch), summed; and the worst of each kind
     W={}
     def hi(k,v,lim,s,u): x=(v-lim-s)/u; x>W.get(k,0) and W.__setitem__(k,x)

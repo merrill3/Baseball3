@@ -10,6 +10,6 @@ def from_engine(p):                            # any player of the game's own en
     h=p.get('height') or round(g(73.5,2.2,67,79)); skin=r.choice([(.55,.33,.23),(.48,.27,.18),(.40,.205,.125),(.27,.125,.070),(.17,.075,.045),(.115,.052,.030)])
     o=dict(bats=p.get('bats','R'),throws=p.get('throws','R'),
      look=dict(height=h,build=g(.15,.6,-.8,1.6),belly=max(0,g(-.3,.7,-2,1.3)),legs=g(.1,.4,-.5,1),skin=skin,hair=r.choice([(.012,.009,.008),(.012,.009,.008),(.05,.025,.012),(.16,.08,.03)]),hairlen=g(.4,.35,.1,1.1),beard=r.choice([0,0,.25,.5,.8]),highsocks=int(u()<.25),sleeves=int(u()<.3),number=str(r.randint(1,59)),bat=r.choice([(.62,.38,.17),(.035,.03,.03),(.60,.12,.05),(.30,.15,.06)])),
-     swing={**PR.draw(r),**{k:p[k] for k in('depth','pull') if k in p},'attack':10.2+3.3*p.get('swingPath',0),'batspeed':p.get('batSpeed',71.7)},
+     swing={**PR.draw(r,p.get('swingPath',0)),**{k:p[k] for k in('depth','pull') if k in p},'attack':10.2+3.3*p.get('swingPath',0),'batspeed':p.get('batSpeed',71.7)},
      pitch=dict(slot=p.get('armAngle',38.8)-38.8,kick=g(0,4,-4,7)))
     o['swing']['girth']=max(0,.8*o['look']['build']+.5*max(0,o['look']['belly'])); import guard; o['asked']=o['swing']; o['swing'],o['gave'],_=guard.hold(o['swing']); return o            # inches of extra trunk, so the back elbow stays clear of a bigger chest

@@ -1,7 +1,7 @@
 # The hands' hold on the bat just after contact: motion.py swing() asks this file how far to swing the two elbows and to turn the bat so that both forearms can really hold it (limits.py grip; motion.py strain).
 # Nothing moves before contact but the elbows, so the bat's speed and its way through the ball stay as asked: the bat's own turn starts 4 ms after the ball is gone.
 import math,numpy as np
-T=np.concatenate([np.arange(-.2,-.05,.02),np.arange(.14,.8001,.02)]); N=np.arange(-.05,.1301,.005); FROM=5.       # degrees of strain let be
+T=np.concatenate([np.arange(-.2,-.05,.02),np.arange(.22,.8001,.02)]); N=np.arange(-.05,.2051,.005); FROM=5.       # degrees of strain let be
 WS=np.array([3.,3.,2.,2.]); W0=np.array([55.,45.,60.,60.])      # what a jerk (degrees, second difference over 5 ms) and a turn away from the plain way cost
 _C={}
 def swivel(J,s,ph):                            # an elbow swung round the line from its shoulder to its wrist: the hand and the bat stay where they are

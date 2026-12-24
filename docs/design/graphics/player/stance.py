@@ -11,16 +11,17 @@ MID=3.8                                        # from the ball of the foot back 
 B0=np.array([3,-13.5,0.]); BYAW=-5.
 SHARE=.53                                      # hips between the feet at contact, back foot 0, front foot 1: .52 in the Miami study, .58 in the weight shift the owner liked
 _m=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'measured_swing.json'))); KT=np.array(_m['t'])/1000
+AHEAD=17.0                                     # inches the ball is ahead of the hips at contact for the plain hitter; the body goes to a ball met much nearer or further than that, because the arms are only so long (MLB's back feet slide .2 in further for each inch further out front, r .39)
 OVER,DRAG=9.,14.                               # inches the hips come forward, and the back toe after them, in a plain finish: by eye (MLB's feet stop at contact, the study at .2 s)
 def pulled(depth): return 2+.708*(depth-30.8)  # MLB 2026, 209 batter-sides: .7 of a degree more to the pull side for each inch further out front (r .56)
 def geometry(q):                               # where the feet, the hips and the ball are at the stance, at release and at contact
     w,a=q['feet'],q['angle']*D; ub=np.array([math.sin(BYAW*D),-math.cos(BYAW*D),0]); big=B0+.5*face(BYAW)-1.4*ub      # the big toe is on the inner edge of the shoe
     toe=big+w*np.array([-math.sin(a),math.cos(a),0]); x0=(toe-big)[0]*1.0; fy=1.8-.98*x0; fy=float(np.clip(fy,-15,45)); F0=toe-.5*face(fy)+1.4*np.array([-math.sin(fy*D),math.cos(fy*D),0])
     mb=B0-MID*face(BYAW); mf=F0-MID*face(fy); x0,s0=(mf-mb)[:2]
-    far=(39.83+q['stride']-.859*s0)/.873; land=mf[1]+far; bslide=np.array([-4.2,2.+.127*far,0]); lyaw=42.8-.17*x0
+    far=(39.83+q['stride']-.859*s0)/.873; land=mf[1]+far; bslide=np.array([-4.2,2.+.127*far+.2*(q['depth']-30.8),0]); lyaw=42.8-.17*x0
     F1=np.array([mb[0]+5.7+.174*x0,mf[1]+13.4-.437*s0,0]); F2=np.array([mb[0]-.8+1.58+.116*x0,land,0])
     h0=np.array([.5*(mb[0]+mf[0])-1.3,mb[1]+7.73+.189*s0]); f2=F2+MID*face(lyaw); b2=B0+bslide; d=q['depth']-30.8
-    hc=b2[1]+SHARE*(f2[1]-b2[1])+q['shift']+.35*d; return dict(fy=fy,lyaw=lyaw,F0=mf,F1=F1,F2=F2,b2=b2,h0=h0,hc=hc,ball=np.array([31.9,h0[1]+q['depth'],0]),far=far)
+    hc=b2[1]+SHARE*(f2[1]-b2[1])+q['shift']+.35*d; e=h0[1]+q['depth']-hc-AHEAD; hc+=3.2*math.tanh(max(0,abs(e)-1)*.75/3.2)*(1 if e>0 else -1); return dict(fy=fy,lyaw=lyaw,F0=mf,F1=F1,F2=F2,b2=b2,h0=h0,hc=hc,ball=np.array([31.9,h0[1]+q['depth'],0]),far=far)
 _C={}
 def key(q,ks=('feet','angle','depth','stride','shift','crouch','kick','back','sink','settle','hold')): return tuple(q[k] for k in ks)
 def base(q):                                   # tracks over the study's own clock

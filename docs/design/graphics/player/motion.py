@@ -121,6 +121,9 @@ def swing(t,raw=0,**st):
             G=dict(J,miss=[]); E=[]
             for s,sg,want in(('F',-1,ELBOW['F'](t)-q['bar']*(1-step(t,-.16,-.04))),('B',1,ELBOW['B'](t)+q['fold'])): armik(G,s,h+b*1.75*sg,J['sf'],b); r=G['wr'+s]-G['sh'+s]; d=np.linalg.norm(r); E.append((r/d,math.sqrt(UARM**2+FARM**2+2*UARM*FARM*math.cos(np.clip(want,8,135)*D))-d))
             (n1,e1),(n2,e2)=E; c=n1@n2; m=1-c*c+.02; h=h+k*(n1*(e1-c*e2)+n2*(e2-c*e1))/m*.9
+        hd=J['sc']+nape(J)*NECK
+        for s in('F','B') if k>0 else ():      # the wrists keep off the face: high hands go a little out in front of it
+            a_=G['wr'+s]-hd; z_=a_[2]; a_=a_*[1,1,0]; d=np.linalg.norm(a_); x=(6.4-math.sqrt(d*d+max(0,-2-z_)**2))/.5; h=h+a_/max(d,1e-6)*.5*(math.log1p(math.exp(x)) if x<30 else x)*k
         b=clear(J,h,b)
     tr_=fix['roll']*step(t,-.2,-.045)*(1-step(t,.04,.2))
     if tr_:                                    # tilt: the whole path turned round the line the barrel travels on, through the ball, so the hands ride higher or lower and the meeting point stays
