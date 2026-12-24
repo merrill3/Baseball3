@@ -11745,3 +11745,7 @@ The trial's first part (claude/r24-04b9-trial, `part1.md`): the engine can reach
 
 ### 489c. 4b9 gets a fifth foul number (Dec 25, 2026, Korean time; before its read)
 After round 1 on fitting seasons 104 to 115 each layer alone can hold every line by arithmetic, both together can't: fouls off the zone fall too low. **Allowed:** the fair core narrows as a pitch leaves the plate, one number for all types. MLB's fouls of contact rise 9 to 15 points from in the zone to off it, ours 7 to 12, so it is a cause. **No sixth;** six rounds in all; if both layers still miss, the better one goes on alone.
+
+### 489d. 4b9: launch angle by type may follow (Dec 25, 2026, Korean time; before its read)
+After round 2 both layers hold all 58 lines of the step; three older lines miss: strikeouts by 0.01 and the two average gaps in ground balls by type. **The cause:** misses now sit low, as in MLB, so fewer low pitches are put in play and six types lose 0.2 to 0.6 points of ground balls. **Allowed:** one number in degrees on `lift` for cutters, sliders, sweepers, curves, changeups and splitters together, only to hold today's share, at most 1 degree. The limits stay. It is the last number freed; six rounds in all.
+**A lesson for briefs:** a step that moves where misses fall moves ground balls too; list what follows it beforehand.
