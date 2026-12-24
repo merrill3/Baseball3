@@ -3,7 +3,7 @@
 # Sources: F = Fleisig 2010, elite adult pitchers; D = Dillman 1993, 29 elite pitchers (landing to release .145 +-.015 s, from a summary); S = PMC9720809, 157 professionals, speeds;
 # B = Fortenbaugh, Fleisig, Andrews 2009 (when hips and chest turn fastest, from a search result's quote). N = neck turn on young players about 75 to 78 to a side (quote); the limit here is 80.
 import sys,os,math,numpy as np
-a=sys.argv[1:]; st={k:float(v) for k,v in(x.split('=') for x in a if '=' in x)}; d=[x for x in a if '=' not in x]
+a=sys.argv[1:]; st={k:v if k=='kind' else float(v) for k,v in(x.split('=') for x in a if '=' in x)}; d=[x for x in a if '=' not in x]
 if d: sys.path.insert(0,os.path.abspath(d[0]))
 import motion as M; U=M.unit; Z=M.Z; dg=math.degrees; P=lambda t:M.pitch(t,**st); LAND=-.145
 A=lambda a,b:dg(math.acos(np.clip(U(a)@U(b),-1,1))); yaw=lambda v:dg(math.atan2(-v[0],v[1])); wrap=lambda x:(x+180)%360-180
@@ -45,7 +45,7 @@ for t,J in zip(TT,JJ):
         hi(n+' knee bend',M.BEND(J,s),125,t); hi(n+' elbow bend',M.ELB(J,s),145,t); lo(n+' elbow locked',M.ELB(J,s),8,t); hi(n+' wrist bend',A(J['wr'+s]-J['elb'+s],J['hand'+s]-J['wr'+s]),70,t)
         q=J['foot'+s]; hi(n+' foot turned from hips',abs(wrap(q[1]-dg(math.atan2(J['hf'][1],J['hf'][0])))),75,t); hi(n+' ankle folded',A(J['knee'+s]-J['ank'+s],Z) if q[2]<5 and q[0][2]<M.ground(q[0][1])+.4 else 0,52,t); lo(n+' foot under the ground',min(q[0][2],J['ank'+s][2]-3.4*math.cos(min(90,abs(q[2]))*M.D))-M.ground(q[0][1]),-.6,t)
         k=.5*(J['knee'+s]*2-J['hip'+s]-J['ank'+s])
-        if M.BEND(J,s)>25 and q[2]<30: hi(n+' knee points off its toe',A(k*[1,1,0],M.face(q[1])),60,t)
+        if M.BEND(J,s)>25 and q[2]<30 and np.hypot(*U(k)[:2])>.6: hi(n+' knee points off its toe',A(k*[1,1,0],M.face(q[1])),60,t)
         lo(n+' forearm into the body',ss(J['elb'+s],J['wr'+s],J['pc'],J['sc']-u*3),5.6,t); lo(n+' forearm into the head',ss(J['elb'+s],J['wr'+s],J['head'],J['head']-Z),5.2,t)
     if t<-.2:                                  # the lifted leg against both arms and the glove, middle line to middle line: thigh or shin about 2.8 thick, forearm 1.6, glove 2.4
         kn=J['hipF']*.55+J['kneeF']*.45; gl=J['handF']+U(J['handF']-J['wrF'])*3

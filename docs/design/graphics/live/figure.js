@@ -61,7 +61,9 @@ function hatMesh(L,C){ const g=.12+.5*L.hairlen;
 }
 const cap=(a,b,r,c)=>star(bar(a,b,r,1)[1],mix(a,b,.5),8,10,unit(sub(b,a)),c), chain=(P,R,c)=>P.slice(1).map((p,i)=>cap(P[i],p,[R[i],R[i+1]],c));
 const fist=c=>star(all([ball([-.05,.1,0],[.8,.8,1.5],.3),bar([-.1,-3.2,0],[-.25,-.7,0],[1.02,1.3],.6),...[-1.38,-.48,.42,1.28].map((z,i)=>[.12,p=>Math.hypot(Math.hypot(p[0]*.97,p[1]-.12)-1.02,p[2]-z*(p[1]<-.4?.92:1))-[.45,.49,.49,.44][i]]),bar([.45,-2.2,.9],[1.15,-.7,1.45],[.6,.52],.25),bar([1.15,-.7,1.45],[.75,.35,1.75],[.48,.42],.12)]),[0,0,0],30,30,[0,1,0],c);
-const throwHand=c=>join(cap([-.1,-3,0],[-.2,.3,0],[1.0,1.35],c),...[[-1.25,0],[-.42,1],[.42,1],[1.2,0]].flatMap(([z,l])=>chain(l?[[-.3,.4,z],[-.2,1.7,z*.9],[.1,2.9,z*.85],[.95,3.8,z*.8]]:[[-.3,.4,z],[.1,1.5,z*1.1],[.9,2.3,z*1.05],[1.7,2.1,z]],l?[.5,.46,.42,.36]:[.48,.45,.41,.35],c)),...chain([[.2,-2,1],[1.1,-.7,1.6],[1.9,.4,1.4],[2.3,1.2,.8]],[.64,.52,.46,.38],c));
+// the throwing hand, a right one: x where the palm faces, y along the fingers, the thumb at minus z. First round the ball: first and middle finger over it, thumb under; then empty and loose
+const throwHand=c=>join(cap([-.1,-3,0],[-.2,.3,0],[1.0,1.35],c),...[[-1.2,-.65,1],[-.4,.3,1],[.42,1.1,0],[1.25,1.5,0]].flatMap(([z,e,l])=>chain(l?[[-.3,.4,z],[-.2,1.7,z*.6+e*.4],[.1,2.9,z*.2+e*.8],[.95,3.8,e]]:[[-.3,.4,z],[.1,1.5,z*.5+e*.5],[.9,2.3,e],[1.7,2.1,e*.95]],l?[.5,.46,.42,.36]:[.48,.45,.41,.35],c)),...chain([[.2,-2,-1],[1.1,-.7,-1.6],[1.9,.4,-1.4],[2.3,1.2,-.8]],[.64,.52,.46,.38],c));
+const looseHand=c=>join(cap([-.1,-3,0],[-.2,.3,0],[1.0,1.35],c),...[[-1.2,.95],[-.4,1.05],[.42,1],[1.2,.8]].flatMap(([z,k])=>chain([[-.3,.4,z],[-.12,.4+1.35*k,z*1.06],[.28,.4+2.45*k,z*1.06],[.95,.4+3.25*k,z]],[.5,.46,.42,.35],c)),...chain([[.2,-2,-1],[.7,-.9,-1.75],[1.0,.2,-2.05],[1.2,1.15,-1.95]],[.64,.52,.46,.38],c));
 const mitt=(c,lace)=>{const o=[star(ball([-.15,1.3,.4],[1.25,3.1,4.0],1)[1],[-.15,1.3,.4],14,18,[0,1,0],c),cap([-.1,-1.7,-1.9],[-.1,-1.6,2.3],[1.0,1.05],c),cap([.2,-.3,-2.9],[.3,1.2,-3.6],[1.1,1.0],c)];
  for(const z of[-3.15,-1.5,.12,1.7])o.push(...chain([[-.2,1.4,z*.82],[-.25,4.2,z],[.35,6.9,z*1.12],[1.55,8.8,z*1.08]],[.98,.95,.85,.62],c));
  o.push(...chain([[.1,.1,3.0],[.45,2.6,4.9],[1.2,5.2,5.4],[2.0,6.9,5.1]],[1.15,1.08,.95,.62],c)); for(const y of[3.6,4.6,5.6,6.6])o.push(cap([.25+.12*y,y,2.3],[.35+.16*y,y-.3,4.8],[.26,.26],c)); for(const z of[3.1,4.0])o.push(cap([.7,3.2,z],[1.35,7.0,z],[.24,.24],c));
@@ -75,7 +77,7 @@ const swell=(B,u,o)=>{if(B.keep){const m=B.keep.get(u);if(m)return m;B.keep.set(
 const side=(B,m)=>m>0?B:B.map(b=>[b[0],b[1],(540-b[2])%360,b[3],b[4]]);
 function Figure(L,C,move){
   L=Object.assign({height:74,build:0,belly:0,legs:0,hairlen:.3,beard:0,highsocks:0,sleeves:0},L);
-  const S=L.sculpt?window.LIVE.sculpt.make(L.sculpt,{socks:L.highsocks}):null,b=L.build,g=L.legs+.5*b,head=hatMesh(L,C),skull=faceMesh(L),ballM=star(ball([0,0,0],[1.45,1.45,1.45],1)[1],[0,0,0],8,12,[0,0,1],C.ball), stiff=move==='swing'?{bat:batMesh(C.bat,C.grip),h1:fist(C.glove),h2:fist(C.glove)}:{h1:throwHand(C.skin),h2:mitt(C.mitt,C.lace)};
+  const S=L.sculpt?window.LIVE.sculpt.make(L.sculpt,{socks:L.highsocks}):null,b=L.build,g=L.legs+.5*b,head=hatMesh(L,C),skull=faceMesh(L),ballM=star(ball([0,0,0],[1.45,1.45,1.45],1)[1],[0,0,0],8,12,[0,0,1],C.ball), stiff=move==='swing'?{bat:batMesh(C.bat,C.grip),h1:fist(C.glove),h2:fist(C.glove)}:{h1:throwHand(C.skin),h3:looseHand(C.skin),h2:mitt(C.mitt,C.lace)};
   let P=null,N=null,n=0,first=true; const col=[],idx=[],rest=[],sewn=[]; const pts=[],nrm=[];
   const put=(x,y,z)=>{if(first)pts.push(x,y,z);else{P[n*3]=x;P[n*3+1]=y;P[n*3+2]=z}}, putN=(k,x,y,z)=>{if(first){nrm[k*3]=x;nrm[k*3+1]=y;nrm[k*3+2]=z}else{N[k*3]=x;N[k*3+1]=y;N[k*3+2]=z}};
   // a tube through rings {c, x, y, f}: middle, the two half-axes, and how much deeper its front half is
@@ -164,7 +166,7 @@ function Figure(L,C,move){
       const B=J.bat,k=unit(cross(B,[.2,.3,.9])); place(stiff.bat,k,cross(B,k),B,J.knob,1,11);
       for(const[s,m]of[['F',stiff.h1],['B',stiff.h2]]){const r=sub(J['hand'+s],J['wr'+s]); let yy=flatTo(r,B),zz=B; if(s==='B'&&J.letgo>0){const y2=unit(r),z2=unit(cross(y2,sl)),k=ss(J.letgo,0,.5);yy=unit(mix(yy,y2,k));zz=flatTo(mix(B,z2,k),yy)} place(m,cross(yy,zz),yy,zz,J['hand'+s],1,14)}
     }else{
-      const d=unit(sub(J.handB,J.wrB)),p=flatTo(J.palmB,d); place(stiff.h1,p,d,cross(p,d),J.handB,1,7); const e=unit(sub(J.handF,J.wrF)),pf=flatTo(J.palmF,e); place(stiff.h2,pf,e,cross(pf,e),add(J.handF,e,.6),1,10); if(!ballAt)ballAt=add(add(J.handB,d,2.2),p,1.5);
+      const d=unit(sub(J.handB,J.wrB)),p=flatTo(J.palmB,d); const gone=!!ballAt,away=[0,0,-900]; place(stiff.h1,p,d,cross(p,d),gone?away:J.handB,1,7); place(stiff.h3,p,d,cross(p,d),gone?J.handB:away,1,7); const e=unit(sub(J.handF,J.wrF)),pf=flatTo(J.palmF,e); place(stiff.h2,pf,e,cross(pf,e),add(J.handF,e,.6),1,10); if(!ballAt)ballAt=add(add(J.handB,d,2.2),p,1.5);
     }
     place(ballM,[1,0,0],[0,1,0],[0,0,1],ballAt||[0,0,-900]);
     if(first){P=new Float32Array(pts);N=new Float32Array(nrm);first=false;build(J,ballAt,was,fwd)}

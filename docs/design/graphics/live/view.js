@@ -149,7 +149,7 @@ function tick(now){
   if(S.play){if(S.t>=b){hold+=dt;if(hold>.7){S.t=a;hold=0}}else S.t=Math.min(b,S.t+dt*S.speed);stamp()}
   // paused and nothing changed: leave the picture as it is, to spare the battery
   const key=[S.show,S.move,S.who,S.t,S.yaw,S.tilt,S.zoom,cv.clientWidth,cv.clientHeight,sharp].join();if(!S.play&&key===seen){acc.t0=0;requestAnimationFrame(tick);return}seen=key;
-  const t0=performance.now();draw();const ms=performance.now()-t0;acc.n++;acc.ms+=ms;acc.gap=Math.max(acc.gap,gap); if(!acc.t0||now-acc.t0>2500){acc={n:0,ms:0,gap:0,t0:now}}
+  const t0=performance.now();if(!S.hide)draw();const ms=performance.now()-t0;acc.n++;acc.ms+=ms;acc.gap=Math.max(acc.gap,gap); if(!acc.t0||now-acc.t0>2500){acc={n:0,ms:0,gap:0,t0:now}}
   else if(now-acc.t0>1000){S.stat={fps:acc.n*1000/(now-acc.t0),ms:acc.ms/acc.n,gap:acc.gap};$('fps').textContent=Math.round(S.stat.fps);$('ms').textContent=S.stat.ms.toFixed(1);$('gap').textContent=Math.round(S.stat.gap);if(!S.dpr){tune(S.stat.fps)}$('sharp').textContent=W+' x '+H+' dots'+(sharp<1?', made less sharp to keep up':'');acc={n:0,ms:0,gap:0,t0:now}}
   requestAnimationFrame(tick);
 }
