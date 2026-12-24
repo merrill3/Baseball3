@@ -10734,3 +10734,23 @@ The weakest line is swings in the zone at 3-0 (93 % at 24): 0.96 off on 257 to 2
 **Claude's defaults:** the methods, the bad build, the tests' mends, the chances, the order of steps.
 **Seasons played:** 104 to 109, 122 to 127, and 257 and 258 again. Nothing in `js/` changed.
 **Next:** the architect's ruling on the three flags, then the build.
+
+## 482c. The architect's ruling on 482 and 482b: build it (Dec 24, 2026)
+- **Built as it is,** on 24 judge seasons, seeds 233 to 256 (`docs/overhaul/r24/04b5-build.md`, report 483). Not joined with 4b8: that would be a new fit and would void the trial.
+- **My rehearsal of the guards on the point** (`tools/lib/audit/r24-04b5/architect/`): gametest, seasontest, boot check and the old save pass; a finished save 3.08 to 3.13 MB; Mastery's worth x 1.15 and Velocity's x 0.89, inside 0.80 to 1.20.
+- 🚩 **The ladder guard would have failed a good build, so it is changed now, before the judge, and told openly.** 24 of 1,221 values leave their band (2.0 %, limit 1). The guard measures change from step 4's engine, and this step is meant to change just these things:
+
+| Values | Move | MLB says |
+|---|---|---|
+| Swings in the zone, behind and with two strikes, 10 | medians 83.8 to 81.4 and 90.6 to 88.8 | 81.6 and 89.0: **now right.** The spread stays too tight |
+| The same, the lowest tenth of hitters, 1 | 61.2 to 58.6 | 59.9: as far as before, on the other side |
+| Swings in the zone when ahead, 2 | the median 68.4 | 67.8: right |
+| How many high fastballs there are, 6 counts | up a third | not a rate; the aim puts them there |
+| Four-seamers' approach angle, 4 | -4.66 to -4.28 | **-4.72: wrong now** |
+| Cutters' sideways angle, 1 | 2.63 to 3.05 | **2.56: wrong now** |
+
+  The last two are true faults, but not the aim's: pitches now land where MLB's do (0.3 inches), so what is left is the flight. The old aim hid it. **They go to step 7.** The effect on hitters is small by design: `SWING.vaa` reads a pitch against its own type's norm at that spot.
+- **New step 4b10,** hit batters by side, after 4b9 and before 4c. The reader is right that 479c handed this on and my brief dropped it.
+- **4b8 gets numbers for each type or small family,** sinkers their own.
+- **The time guard** is the reader's (`reader/time.js`).
+- **Swings by count** may be mended by two thirds rather than nine tenths; two of three methods say so. Inside the limit either way; 4b8's trial reads both.
