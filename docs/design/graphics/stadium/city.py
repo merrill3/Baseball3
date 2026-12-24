@@ -46,8 +46,37 @@ def harbor(pl, parts, X):
     YC = mat('cranep', (.10, .19, .26), .6, metal=.2, var=.3, cell=6, streak=.2, haze=True); crane(EL + 330, q0 - 14, 92, 1.9); crane(EL + 560, q0 - 14, 92, 2.5); crane(-150, q0 - 14, 104, 2.2); crane(-330, q0 - 14, 104, 1.2)
     # sheds on the near quay, then the old stone fronts across the water, street behind street
     ex = X['ex']; brow = []
+    vr = np.random.default_rng(c['seed'] + 500); KIN = dict(brick=['brick', 'brick2', 'brick3'], stone=['stone', 'stone2', 'stone3', 'cream'], brown=['brown', 'brown2', 'brick3'], conc=['conc', 'conc2', 'conc3'], white=['white', 'white2', 'cream'], glass=['glass', 'glass2'], dark=['dark', 'glass2'], green=['green'], mill=['mill'])
+    vary = lambda s: str(vr.choice(KIN.get(str(s), [str(s)]))); FOOT = []; loc = lambda x, y, r, u, v: (x + u * math.cos(r) - v * math.sin(r), y + u * math.sin(r) + v * math.cos(r))
+    AW = [mat('awning%d' % i, k, .85, var=.2, cell=5, haze=True) for i, k in enumerate(((.42, .05, .04), (.05, .17, .11), (.05, .10, .28), (.62, .56, .44), (.62, .36, .06), (.10, .10, .11)))]; SGN = [mat('fascia%d' % i, k, .6, var=.1, haze=True) for i, k in enumerate(((.04, .10, .08), (.24, .03, .03), (.03, .05, .13), (.55, .42, .16), (.05, .05, .05), (.45, .42, .36)))]; PIPE = mat('soot', (.10, .06, .045), .9, var=.4, cell=3, haze=True)
+    def wedge(m, x, y, z, w, out, h, r):                                                              # an awning: high at the wall, low at its edge
+        P = np.array([loc(x, y, r, u * w / 2, v * out) + (z + dz,) for dz0 in (-.25, 0) for (u, v, dz) in ((-1, 0, dz0 + h), (1, 0, dz0 + h), (1, -1, dz0), (-1, -1, dz0))]); H.m[m.name] = m; H.b.setdefault(m.name, []).append(P)
+    def dress(x, y, z, w, d, h, r, s, near=1):
+        """what flat boxes lack: shops at the street, ledges, piers, balconies, stairs, chimneys, tanks and patched roofs. The front is the side at -d/2"""
+        FOOT.append((x, y, w / 2 + 3, d / 2 + 3, r)); old = s[:5] in ('brick', 'stone', 'brown', 'cream'); f0 = -d / 2; fr_ = lambda u, v=0: loc(x, y, r, u, f0 - v)
+        bld(x, y, z, w + .8, d + .8, 13.2, r, 'shop', 11, 13); H.box(CORN, x, y, z + 13.2, w + 1.8, d + 1.8, .9, r); k = max(1, int(w // 22)); sw = w / k
+        for i in range(k):
+            u = -w / 2 + (i + .5) * sw; H.box(SGN[vr.integers(6)], *fr_(u, .55), z + 10.8, sw * .84, .5, 1.9, r)
+            if vr.random() < .62: wedge(AW[vr.integers(6)], *fr_(u, .4), z + 8.4, sw * .82, 5, 2.3, r)
+        if old:
+            H.box(CORN, x, y, z + h - 1.6, w + 3, d + 3, 1.6, r); [H.box(CORN, *fr_(u, 1.2), z + h - 3.2, .8, 1.6, 1.7, r) for u in np.arange(-w / 2 + 2, w / 2 - 1, 4.5)] if near else None
+            for _ in range(int(vr.integers(1, 5))): u, v = vr.uniform(-.42, .42) * w, vr.uniform(-.4, .4) * d; H.box(PIPE, *loc(x, y, r, u, v), z + h, 3.2, 5.5, vr.uniform(5, 9), r)
+        q = vr.random(); fl = np.arange(z + 14.2 + 11, z + h - 9, 12)
+        if near and old and q < .5:                                                                   # iron balconies
+            for u in np.arange(-w / 2 + 8, w / 2 - 6, vr.choice([12, 18, 24])):
+                for t in fl:
+                    if vr.random() < .8: H.box(OLD, *fr_(u, 2), t, 8.6, 4, .4, r); H.box(STEEL, *fr_(u, 3.9), t + 3, 8.6, .16, .2, r); [H.box(STEEL, *fr_(u + e, 3.9), t, .13, .13, 3.1, r) for e in np.arange(-4.2, 4.3, 1.05)]; [H.box(STEEL, *fr_(u + e, 2), t + 3, .16, 4, .2, r) for e in (-4.2, 4.2)]
+        elif near and old and q < .75:                                                                # fire stairs down the front
+            u = vr.uniform(-.25, .25) * w
+            for i, t in enumerate(fl): H.box(STEEL, *fr_(u, 2), t, 15, 3.8, .3, r); H.box(STEEL, *fr_(u, 3.8), t + 3, 15, .16, .2, r); e = 1 if i % 2 else -1; [H.beam(STEEL, (*fr_(u - e * 5.5, 1.2 + o), t - 11.8), (*fr_(u + e * 5.5, 1.2 + o), t), .28) for o in (0, 2)]
+        elif not old: [H.box(CORN, *fr_(u, .5), z + 14, 1.1, 1.0, h - 14, r) for u in np.linspace(-w / 2 + .6, w / 2 - .6, max(2, int(w // 20)))]; H.box(CORN, x, y, z + h, w * .55, d * .5, 9, r)
+        if vr.random() < .22 and h < 130:                                                             # a wooden water tank
+            tx, ty = loc(x, y, r, vr.uniform(-.25, .25) * w, vr.uniform(-.1, .3) * d); [H.beam(STEEL, (tx + a * 4, ty + b * 4, z + h), (tx + a * 3.5, ty + b * 3.5, z + h + 11), .6) for a in (-1, 1) for b in (-1, 1)]; TK.lathe((tx, ty, z + h + 11), (tx, ty, z + h + 28), [(0, 5.6), (.72, 5.3), (.721, 5.8), (1, .4)], 0, 14)
+        for _ in range(int(vr.integers(2, 6))): u, v = vr.uniform(-.38, .38) * w, vr.uniform(-.36, .36) * d; H.box([GALV, CORN, X['RF'], OLD][vr.integers(4)], *loc(x, y, r, u, v), z + h, vr.uniform(3, 10), vr.uniform(3, 9), vr.uniform(2, 6), r)
+    TK = parts.Clay()
     def block(a, n, w, d, h, s, r=0, cw=10, ch=12, style=0):
-        x, y = E(a, n); bld(x, y, -.7, w, d, h, ang + r, s, cw, ch)
+        x, y = E(a, n); s = vary(s); bld(x, y, -.7, w, d, h, ang + r, s, cw, ch); (dress(x, y, -.7, w, d, h, ang + r, s, n < q1 + 130) if n < q1 + 380 and (h > 34) else FOOT.append((x, y, w / 2 + 3, d / 2 + 3, ang + r)))
+        if h > 70 and n >= q1 + 380 and vr.random() < .55: k_ = vr.uniform(.45, .75); bld(x, y, h - .7, w * k_, d * k_, vr.uniform(10, 34), ang + r, s, cw, ch)
         if style: H.box(CORN, x, y, h - .7, w + 2.4, d + 2.4, 2.2, ang + r)
         if style == 2: P = [(x + (dx * (w / 2 - k) * math.cos(ang + r) - dy * (d / 2 - k) * math.sin(ang + r)), y + dx * (w / 2 - k) * math.sin(ang + r) + dy * (d / 2 - k) * math.cos(ang + r), z) for k, z in ((0, h + 1.5), (7, h + 15)) for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; mesh('mansard', P, [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], mat('slate%d' % g.integers(3), [(.085, .09, .10), (.12, .22, .19), (.10, .075, .07)][g.integers(3)], .7, var=.3, cell=4, haze=True)); h += 14
         for _ in range(int(g.integers(1, 5))): u, v = g.uniform(-.35, .35) * w, g.uniform(-.35, .35) * d; z = g.uniform(3, 10); H.box([X['RF'], CORN, X['RF']][g.integers(3)], x + u * math.cos(ang) - v * math.sin(ang), y + u * math.sin(ang) + v * math.cos(ang), h - .7, g.uniform(5, 16), g.uniform(5, 14), z, ang)
@@ -62,8 +91,32 @@ def harbor(pl, parts, X):
             a += w + g.uniform(4, 40)
     for a, n, w, h, s in ((300, 900, 118, 560, 'dark'), (520, 1120, 126, 640, 'glass'), (760, 860, 104, 480, 'white'), (980, 1180, 130, 590, 'conc'), (1230, 900, 112, 520, 'green'), (1480, 1250, 124, 560, 'glass'), (120, 1300, 120, 430, 'brown'), (1790, 1050, 116, 440, 'dark')): h *= .80; block(a, q1 + n, w, w * .8, h * .82, s, .05, 10.5, 12.5); block(a, q1 + n, w * .74, w * .6, h * .95, s, .05, 10.5, 12.5); block(a, q1 + n, w * .42, w * .36, h, s, .05)
     for i in range(7): w = g.uniform(70, 120); block(a1 + 90 + g.uniform(-10, 10), q0 - 40 - i * 118 + 200, 84, 96, g.uniform(44, 100), g.choice(['brick', 'brown', 'stone', 'brick']), 0, 10, 12, 1)
-    for x in (430, 560, 690, 850, 1030): 
-        for y in np.arange(-420, 520, 112): bld(x + g.uniform(-8, 8), y, -.7, g.uniform(74, 100), g.uniform(78, 98), g.uniform(38, 84 + (x - 430) * .12), 0, g.choice(['brick', 'brown', 'stone', 'brick', 'conc']), 10, 12)
+    # --- the street east of the park: shops, a tram, cars; then blocks behind it
+    SX = 410; SLAB = mat('sidewalk', (.27, .26, .24), .93, var=.3, cell=7, bump=.12, haze=True); ROAD = mat('road', (.052, .052, .056), .93, var=.4, cell=22, bump=.1, haze=True); LINE = mat('roadpaint', (.55, .55, .52), .9, var=.4, cell=2); cross = (-330, -70, 190, 452, 690)
+    H.box(ROAD, 374, 180, -.8, 50, 1240, .3); [H.box(SLAB, x, y, -.8, w, l, .75) for x, w in ((345.5, 7), (404.5, 11)) for y, l in ((a + 20 + (b - a - 40) / 2, b - a - 40) for a, b in zip((-440,) + cross, cross + (800,)))]
+    for y in cross: H.box(ROAD, 640, y, -.79, 500, 36, .3); [H.box(LINE, x, y + e * 24, -.485, 2, 9, .02) for x in np.arange(352, 398, 4.4) for e in (-1, 1)]
+    for y in np.arange(-420, 780, 20): (H.box(LINE, 364.5, y, -.485, .45, 9, .02), H.box(LINE, 387, y, -.485, .45, 9, .02)) if min(abs(y - q) for q in cross) > 32 else None
+    for x in (369.2, 374, 378.2, 383): H.box(STEEL, x, 180, -.5, .35, 1240, .06)
+    for a, b in zip((-440,) + cross, cross + (800,)):                                                 # one long row of joined houses a block, no two alike
+        y = a + 22
+        while y < b - 48: w = min(vr.uniform(26, 58), b - 22 - y); h = vr.uniform(34, 66); s = str(vr.choice(['brick', 'brick2', 'brick3', 'stone2', 'stone3', 'cream', 'brown2'])); d = vr.uniform(52, 66); sb = vr.choice([0, 0, 1.5, 4]); cx = SX + sb + d / 2; bld(cx, y + w / 2, -.7, d, w, h, 0, s, vr.uniform(8.5, 11), 12); dress(cx, y + w / 2, -.7, w, d, h, -math.pi / 2, s); y += w
+    for x, h0 in ((540, 50), (680, 66), (850, 90), (1030, 110)):
+        for a, b in zip((-440,) + cross, cross + (800,)):
+            y = a + 22
+            while y < b - 60 and not (x > 560 and y > 430): w = min(vr.uniform(60, 110), b - 22 - y); h = vr.uniform(.6, 1.5) * h0; s = vary(str(vr.choice(['brick', 'brown', 'stone', 'brick', 'conc']))); bld(x, y + w / 2, -.7, 84, w - 2, h, 0, s, 10, 12); dress(x, y + w / 2, -.7, w - 2, 84, h, -math.pi / 2, s, x < 600); y += w
+    def tram(x, y, d_):                                                                               # two joined cars, invented colors
+        BODY, CRM = mat('tramlow', (.30, .055, .035), .4, spec=.5), mat('tramhigh', (.68, .62, .48), .45); TW = mat('tramwin', (.05, .06, .07), .15, em=N(.02, 3.2), emc=(1, .82, .55))
+        for k in (0, 1): q = y + k * 49; H.box(BODY, x, q, .5, 8.2, 46, 3.7); H.box(TW, x, q, 4.2, 8.0, 45.6, 3.3); [H.box(CRM, x, q + e, 4.2, 8.24, .7, 3.3) for e in np.arange(-22.6, 22.7, 5.02)]; H.box(CRM, x, q, 7.5, 8.3, 46, 1.6); H.box(OLD, x, q, 9.1, 5, 38, .9); [H.box(STEEL, x, q + e, -.4, 6.5, 8, 1.2) for e in (-14, 14)]
+        H.box(STEEL, x, y + 24.5, 1, 6, 4, 7); H.beam(STEEL, (x, y - 4, 10), (x, y + 3, 16), .25); H.beam(STEEL, (x - 3, y + 3, 16), (x + 3, y + 3, 16), .3)
+    tram(371.6, 262, 1); tram(380.6, 60, -1); [H.beam(STEEL, (x, -440, 16.4), (x, 800, 16.4), .09) for x in (371.6, 380.6)]
+    for y in np.arange(-420, 790, 88): [H.beam(STEEL, (x, y, -.6), (x, y, 19), .5) for x in (347.5, 400.5)]; H.beam(STEEL, (347.5, y, 18.4), (400.5, y, 18.4), .1)
+    # --- the old freight shed, now the market hall, on a paved square; the yard's rails still run up to it
+    quad('square', [(214, 262), (342, 236), (342, 790), (120, 790), (80, 500), (190, 470)], -.52, mat('setts', (.21, .20, .185), .92, var=.45, cell=9, bump=.3, bcell=2.2, haze=True)); mx, my, mw, ml, mh = 303, 590, 62, 214, 26; RED = mat('hallroof', (.13, .17, .165), .7, var=.35, cell=9, streak=.2, haze=True)
+    bld(mx, my, -.6, mw, ml, mh, 0, 'brick3', 13, 25); H.box(CORN, mx, my, mh - 1.4, mw + 2, ml + 2, 1.1); FOOT.append((mx, my, mw / 2 + 6, ml / 2 + 6, 0)); R0, R1 = mh - .5, mh + 17
+    mesh('hall', [(mx + a, my + b * (ml / 2 + 4), z) for b in (-1, 1) for a, z in ((-mw / 2 - 5, R0 - 1), (0, R1), (mw / 2 + 5, R0 - 1))], [(0, 1, 4, 3), (1, 2, 5, 4)], RED); mesh('gable', [(mx + a, my + b * ml / 2, z) for b in (-1, 1) for a, z in ((-mw / 2, R0), (0, R1 - 1.6), (mw / 2, R0))], [(0, 1, 2), (3, 5, 4)], X['BRICK'])
+    H.box(mat('hallglass', (.22, .30, .33), .2, em=N(.0001, 1.6), emc=(1, .75, .42), haze=True), mx, my, R1 - 3, 10, ml - 24, 6.5); H.box(RED, mx, my, R1 + 3.5, 12, ml - 20, .5); [H.box(STEEL, mx, y, R1 - 3, 10.3, .4, 6.6) for y in np.arange(my - ml / 2 + 12, my + ml / 2 - 11, 8)]
+    for y in np.arange(my - ml / 2 + 12, my + ml / 2 - 8, 19): wedge(AW[int(vr.integers(6))], mx - mw / 2 - .3, y, 11, 15, 7.5, 2.6, -math.pi / 2); H.box(SGN[int(vr.integers(6))], mx - mw / 2 - .5, y, 14.4, .5, 13, 2)
+    for _ in range(46): x, y = vr.uniform(222, 338), vr.uniform(262, 470); (H.box(WOOD, x, y, .9, 6.5, 1.5, .25, r := vr.choice([0, 1.57])), H.box(STEEL, x, y, -.5, 4.5, 1.1, 1.4, r)) if math.hypot(x, y) > 392 else None                # benches
     for x in (-560, -700): 
         for y in np.arange(-460, -60, 120): bld(x, y, -.7, 90, 90, g.uniform(26, 48), 0, g.choice(['brick', 'conc']), 12, 13)
     for row in range(16):                                                                             # the low town behind home and down the left side
@@ -75,9 +128,11 @@ def harbor(pl, parts, X):
         if g.random() < .85: z = 9; mesh('tent', [(x - 6, y - 6, z), (x + 6, y - 6, z), (x + 6, y + 6, z), (x - 6, y + 6, z), (x, y, z + 5)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], TN[int(g.integers(4))]); [H.beam(GALV, (x + a * 5.7, y + b * 5.7, -.5), (x + a * 5.7, y + b * 5.7, z), .2) for a in (-1, 1) for b in (-1, 1)]; H.box(WOOD, x, y - 3, 1.8, 8, 2.4, .25)
         if night: X['spot']((x, y, 8.6), (x, y, 0), 2500, 150, .5, (1, .74, .42))
     for _ in range(420): W_.append((g.uniform(40, 345), g.uniform(478, 640) if g.random() < .7 else g.uniform(330, 480)))
-    W_ = np.array([p for p in W_ if np.hypot(*p) > float(pl.fence(min(44.9, math.degrees(math.atan2(p[0], p[1]))))) + 62]); k = len(W_); col = np.array([lin('#1B2F6E'), (.6, .6, .57), (.05, .05, .06), (.35, .05, .04), (.12, .2, .32), (.5, .42, .3)]); st = X['fans'][23:]; import bpy
+    W_ += [(g.choice([345.5, 404.5]) + g.uniform(-3, 3), g.uniform(-400, 760)) for _ in range(330)] + [(g.uniform(240, 340), g.uniform(300, 480)) for _ in range(90)]
+    W_ = np.array([p for p in W_ if not (abs(p[0] - 303) < 33 and abs(p[1] - 590) < 109) and np.hypot(*p) > float(pl.fence(min(44.9, math.degrees(math.atan2(p[0], p[1]))))) + 62]); k = len(W_); col = np.array([lin('#1B2F6E'), (.6, .6, .57), (.05, .05, .06), (.35, .05, .04), (.12, .2, .32), (.5, .42, .3)]); st = X['fans'][23:]; import bpy
     cp = [bpy.data.objects.new(f'walk{i}', o.data) for i, o in enumerate(st[:1] + st[2:3])]; X['copies']('walkers', cp, np.c_[W_, np.full(k, -.55)], g.uniform(0, 6.28, k), 1, g.integers(0, 2, k), skin=np.tile((.5, .32, .22), (k, 1)) * g.uniform(.4, 1.3, (k, 1)), shirt=col[g.integers(0, 6, k)], pants=col[g.integers(0, 6, k)] * .5, hair=np.tile((.05, .035, .025), (k, 1)))
     gl = parts.Clay(); gl.lathe((0, -.5, 0), (0, .6, .05), [(0, .04), (.5, .2), (1, .05)], 0, 6); gl.add([(0, .3, .05), (0, -.15, .05), (1.1, .15, .5), (2.4, -.35, .25), (-1.1, .15, .5), (-2.4, -.35, .25)], [(0, 2, 1), (2, 3, 1), (0, 1, 4), (4, 1, 5)], 1); gu = gl.done('gull', [mat('gullb', (.8, .8, .8), .8), mat('gullw', (.55, .57, .6), .8)]); G = np.array([(*E(g.uniform(-60, 420), g.uniform(20, 260)), g.uniform(60, 230)) for _ in range(26)]); X['copies']('gulls', [gu], G, g.uniform(0, 6.28, 26), 1.3)
+    parts.SC.collection.objects.link(TK.done('tanks', [mat('tankwood', (.13, .085, .055), .9, var=.4, cell=4, streak=.3, haze=True)])) if TK.V else None
     for s, (V, U) in X['BV'].items(): mesh('bld_' + s, np.array(V), np.arange(len(V) * 4).reshape(-1, 4), X['RF'] if s == '_roof' else f(s), uv=np.array(U))
     # the wooded hill behind the towers, and the far bank
     hl = c['around']['hill']; (hx, hy), hw, hh = hl['at'], hl['w'], hl['h']; nx, ny = 240, 60; u, v = np.meshgrid(np.linspace(-1, 1, nx), np.linspace(-1, 1, ny)); from paint import fbm; q = fbm(u * 60 + 100, v * 26 + 50, 15, 5, 5); z = hh * np.exp(-(u * 1.7)**2) * np.exp(-(v * 1.5)**2) * (.72 + .55 * q) * (1 + .16 * np.sin(u * 5 + 1)) + 14 * (fbm(u * 900, v * 260, 7, 3, 2) - .5) - 30
@@ -94,12 +149,15 @@ def harbor(pl, parts, X):
     LEAF = [mat('leaf%d' % i, col, .75, var=.35, cell=3, spec=.2, haze=True) for i, col in enumerate(((.055, .115, .022), (.075, .125, .025), (.04, .09, .025)))]; BK = mat('bark', (.09, .065, .045), .95); T = [parts.tree(f't{i}', 30 + i, LEAF[i % 3], BK, 30 + 4 * i, 10 + 1.6 * i, 2000) for i in range(5)]; TP = []
     for a in np.arange(-1300, 1300, 34): TP += [(*E(a + g.uniform(-5, 5), q1 + 18), -.7)] if g.random() < .8 else []
     for a in np.arange(EL + 40, a1, 27): TP += [(*E(a + g.uniform(-7, 7), D + 48 + g.uniform(-3, 3)), -.6)] if g.random() < .62 else []
-    for y in np.arange(-350, 560, 31): TP += [(382 + g.uniform(-5, 5), y, -.6)] if g.random() < .75 else []
+    for y in np.arange(-400, 780, 29): TP += [(x, y + g.uniform(-3, 3), -.6) for x in (345.5, 402.5) if g.random() < .7 and min(abs(y - q) for q in cross) > 30]
+    TP += [(x + g.uniform(-2, 2), y + g.uniform(-2, 2), -.6) for x in (324, 298, 272) for y in np.arange(300, 470, 30) if math.hypot(x, y) > 408 and g.random() < .8]
     for _ in range(170):
         x, y = g.uniform(330, 1100), g.uniform(-300, 700); TP.append((x, y, -.6))
     for _ in range(220): x, y = g.uniform(-.8, .8), g.uniform(330, 3200); TP.append((*E(x * 3000 + 700, q1 + y), -.7))
-    TP = np.array(TP); X['copies']('trees', T, TP, g.uniform(0, 6.28, len(TP)), g.uniform(.75, 1.25, len(TP)), g.integers(0, 5, len(TP)))
-    GLOW = mat('streetlamp', (1, .75, .45), .4, em=N(.02, 26), emc=(1, .62, .28)); LMP = [(*E(a, q0 - 16), 22) for a in np.arange(-560, a1, 62)] + [(*E(a, q1 + 9), 20) for a in np.arange(-1480, a1 + 500, 58)] + [(368, y, 24) for y in np.arange(-380, 560, 70)] + [(*E(a1 + 24, n), 22) for n in np.arange(q0, q1, 60)]
+    TP = np.array(TP); ok = np.ones(len(TP), bool)
+    for x, y, a, b, r in FOOT: u, v = TP[:, 0] - x, TP[:, 1] - y; ok &= ~((np.abs(u * math.cos(r) + v * math.sin(r)) < a) & (np.abs(-u * math.sin(r) + v * math.cos(r)) < b))
+    ok &= ~((TP[:, 0] > 351) & (TP[:, 0] < 398)); TP = TP[ok]; X['copies']('trees', T, TP, g.uniform(0, 6.28, len(TP)), g.uniform(.75, 1.25, len(TP)), g.integers(0, 5, len(TP)))
+    GLOW = mat('streetlamp', (1, .75, .45), .4, em=N(.02, 26), emc=(1, .62, .28)); LMP = [(*E(a, q0 - 16), 22) for a in np.arange(-560, a1, 62)] + [(*E(a, q1 + 9), 20) for a in np.arange(-1480, a1 + 500, 58)] + [(x, y + o, 22) for y in np.arange(-380, 760, 78) for x, o in ((348.6, 0), (399.6, 39))] + [(*E(a1 + 24, n), 22) for n in np.arange(q0, q1, 60)]
     for x, y, z in LMP: H.beam(STEEL, (x, y, -.6), (x, y, z), .45); H.box(GLOW, x, y, z, 1.7, 1.7, 1.2)
     if night: [X['spot']((x, y, z - .2), (x, y, 0), 9000, 140, .8, (1, .62, .3)) for x, y, z in LMP[2:22:2]]
     CR = [mat('auto%d' % i, col, .3, spec=.6) for i, col in enumerate(((.5, .5, .5), (.03, .03, .035), (.3, .03, .03), (.05, .09, .2), (.62, .62, .6), (.10, .11, .12)))]; GLS = mat('autoglass', (.02, .025, .03), .1, spec=.8); HL = mat('headl', (1, .95, .85), .3, em=N(.3, 14), emc=(1, .92, .78)); TL = mat('taill', (.5, .02, .01), .4, em=N(.1, 6), emc=(1, .05, .02))
@@ -108,9 +166,13 @@ def harbor(pl, parts, X):
         if on: [H.box(HL if k > 0 else TL, x + k * 7.6 * c_ - e * 2.2 * s_, y + k * 7.6 * s_ + e * 2.2 * c_, 1.3, .3, 1.0, .6, r) for k in (-1, 1) for e in (-1, 1)]
     for a in np.arange(EL + 60, a1 - 40, 9.5):
         if g.random() < .7: car(*E(a, q0 - 30), ang + math.pi / 2)
-    for y in np.arange(-400, 560, 26):
-        if g.random() < .7: car(395, y, math.pi / 2)
-        if g.random() < .4: car(352 + 60, y + 9, -math.pi / 2, True)
+    for y in np.arange(-410, 780, 19):
+        far_ = min(abs(y - q) for q in cross) > 32
+        if far_ and g.random() < .8: car(395, y, math.pi / 2)
+        if far_ and g.random() < .7: car(353.6, y, -math.pi / 2)
+        if g.random() < .28: car(361, y + 7, -math.pi / 2, True)
+        if g.random() < .28: car(388.6, y + 4, math.pi / 2, True)
+    for q in cross: [car(x, q + e * 9, 0 if e < 0 else math.pi, True) for x in np.arange(430, 840, 30) for e in (-1, 1) if g.random() < .35]
     for i, x in enumerate(np.arange(330, 356, 24)): pass
     for x0, y0, nx, ny in ((300, -330, 4, 26), (-420, -330, 5, 28), (420, 560, 14, 9)):                  # parking lots
         for i in range(nx):
