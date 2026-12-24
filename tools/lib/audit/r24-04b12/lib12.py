@@ -1,6 +1,6 @@
 # Shared by 4b12: MLB's swings (s12.npz) and ours (.rec, .s9, .x9b, .s12) as the same columns; helpers.   SCR=SCRATCH
 import os, sys, numpy as np
-S = os.environ['SCR']; PIT = S + '/pit'; T = ['FF', 'SI', 'FC', 'SL', 'ST', 'CU', 'CH', 'FS']; NAME = ['four-seamers', 'sinkers', 'cutters', 'sliders', 'sweepers', 'curves', 'changeups', 'splitters']
+S = os.environ['SCR']; sys.path.append(S + '/site'); PIT = S + '/pit'; T = ['FF', 'SI', 'FC', 'SL', 'ST', 'CU', 'CH', 'FS']; NAME = ['four-seamers', 'sinkers', 'cutters', 'sliders', 'sweepers', 'curves', 'changeups', 'splitters']
 def sub(d, m): return {k: x[m] for k, x in d.items()}
 def finish(d):                                                         # the ceiling (Savant's), efficiency, competitive swings (the fastest 90 % of a hitter-season's, or 60+ with 90+ off the bat), feet off the zone
     d['c'] = 1.23 * d['bs'] + .23 * d['spd'] * d.get('pl', 1); d['ef'] = d['ev'] / d['c']; none = d['wh'] & ~np.isfinite(d['bs']) & ('offq' in d); k = np.where(np.isfinite(d['bs']), d['hs'], -1); o = np.lexsort((np.nan_to_num(d['bs'], nan=-1), k)); _, s, n = np.unique(k[o], return_index=True, return_counts=True); r = np.empty(len(o)); r[o] = (np.arange(len(o)) - np.repeat(s, n)) / np.repeat(n, n)

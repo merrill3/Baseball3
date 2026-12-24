@@ -1,0 +1,40 @@
+MLB: exit speed by type less the mean +2.3 +0.7 -0.7 -1.0 -2.6 -1.0 -2.7 -2.1 ; launch by depth -8 3 10 16 19 21 21 15 ; homers a ball 5.6 3.2 5.1 5.2 5.2 4.8 3.8 3.7 ; worth (xwOBA/1.25 x 100) less the mean +1.9 -0.6 +0.2 -0.2 -1.8 -0.0 -2.1 -2.1
+
+launch angle by type, height and depth, off MLB: 3.00 degrees as played, 1.72 with the numbers fitted: by depth (at [10 18 24 30 36 42 52]) [-22.8  -5.8   4.5  10.5  10.4   8.5  -5.4]; height 12.0 a foot; by type (less today's lift) -3.7 -1.2 -3.3 -2.6 -1.0 -7.0 -3.0 -1.4
+fly balls (25 to 50) hit 100+, % by depth (to 24, 28, 32, 38, more): MLB 8.8 13.5 21.1 30.8 26.6 ; as played 3.5 8.6 25.1 31.1 22.6
+
+no depth loss, off centre as today
+  exit speed by type less the mean: +0.9 +0.3 +0.3 -0.5 -2.1 -1.1 -0.5 -0.8 | four-seamers less changeups +1.4 | off MLB 0.97
+  mean 87.8; 95+ 36.0, 110+ 2.19 %; slope inside a type: four-seamers -0.09, changeups +0.04, across all +0.12; depth x angle off 3.68; launch 14.6, by depth -6 5 10 16 18 21 23 18; ground balls 43.1 %, over 50 11.5 %
+  homers a team-game 1.201, by type a ball 6.7 3.4 4.9 4.1 4.2 2.8 2.8 2.8; BABIP 0.2907; runs +0.13 a team-game on this arm; worth of a ball by type less the mean, runs x 100: +3.2 -0.1 -0.9 -0.8 -3.6 -3.7 -1.5 -1.8
+  flies 100+ by depth 15.8 26.5 27.6 22.5 8.6
+
+no depth loss, 30 % in inches
+  exit speed by type less the mean: +1.9 +0.1 +0.2 -0.4 -3.4 -2.6 -0.9 -1.1 | four-seamers less changeups +2.9 | off MLB 0.77
+  mean 87.8; 95+ 36.2, 110+ 2.19 %; slope inside a type: four-seamers -0.08, changeups +0.04, across all +0.23; depth x angle off 3.71; launch 14.6, by depth -6 5 10 16 18 21 23 18; ground balls 43.1 %, over 50 11.5 %
+  homers a team-game 1.209, by type a ball 7.0 3.4 4.9 4.2 4.0 2.5 2.7 2.8; BABIP 0.2900; runs +0.13 a team-game on this arm; worth of a ball by type less the mean, runs x 100: +3.7 -0.2 -1.0 -0.7 -4.2 -4.6 -1.7 -2.0
+  flies 100+ by depth 16.9 26.7 27.9 22.3 8.6
+
+no depth loss, faster out front (0.4 % an inch), 30 % in inches
+  exit speed by type less the mean: +1.1 -0.6 +0.4 +0.3 -2.4 -1.5 -0.2 -0.2 | four-seamers less changeups +1.3 | off MLB 1.27
+  mean 87.6; 95+ 35.3, 110+ 2.22 %; slope inside a type: four-seamers -0.17, changeups +0.01, across all +0.10; depth x angle off 3.70; launch 14.6, by depth -6 5 10 16 18 21 23 18; ground balls 43.1 %, over 50 11.5 %
+  homers a team-game 1.247, by type a ball 6.5 3.4 5.2 4.8 4.7 3.2 3.2 3.3; BABIP 0.2877; runs +0.14 a team-game on this arm; worth of a ball by type less the mean, runs x 100: +2.5 -0.8 -0.6 +0.3 -3.0 -3.3 -1.0 -0.8
+  flies 100+ by depth 9.6 21.2 28.0 28.2 14.5
+
+the same, no timing loss
+  exit speed by type less the mean: +1.3 -0.5 +0.2 +0.1 -2.5 -1.6 -0.4 -0.3 | four-seamers less changeups +1.7 | off MLB 1.12
+  mean 88.4; 95+ 37.6, 110+ 2.67 %; slope inside a type: four-seamers -0.10, changeups +0.03, across all +0.14; depth x angle off 3.31; launch 14.6, by depth -6 5 10 16 18 21 23 18; ground balls 43.1 %, over 50 11.5 %
+  homers a team-game 1.357, by type a ball 7.0 3.7 5.7 5.3 5.1 3.6 3.6 3.7; BABIP 0.2920; runs +0.40 a team-game on this arm; worth of a ball by type less the mean, runs x 100: +2.8 -0.8 -0.7 +0.1 -3.1 -3.4 -1.1 -0.9
+  flies 100+ by depth 12.5 22.3 28.2 29.9 19.3
+
+no depth loss, 30 % in inches, level +1.5 %
+  exit speed by type less the mean: +2.0 +0.1 +0.2 -0.4 -3.4 -2.6 -0.9 -1.1 | four-seamers less changeups +2.9 | off MLB 0.77
+  mean 89.1; 95+ 40.6, 110+ 3.54 %; slope inside a type: four-seamers -0.08, changeups +0.04, across all +0.24; depth x angle off 3.76; launch 14.6, by depth -6 5 10 16 18 21 23 18; ground balls 43.1 %, over 50 11.5 %
+  homers a team-game 1.500, by type a ball 8.5 4.2 6.0 5.2 5.0 3.3 3.5 3.4; BABIP 0.2960; runs +0.69 a team-game on this arm; worth of a ball by type less the mean, runs x 100: +4.2 -0.4 -0.9 -0.9 -4.4 -5.0 -2.1 -2.4
+  flies 100+ by depth 20.7 32.5 33.8 27.0 11.5
+
+the same, launch 1 up
+  exit speed by type less the mean: +2.0 +0.1 +0.2 -0.4 -3.4 -2.6 -0.9 -1.1 | four-seamers less changeups +2.9 | off MLB 0.77
+  mean 89.1; 95+ 40.6, 110+ 3.54 %; slope inside a type: four-seamers -0.08, changeups +0.04, across all +0.24; depth x angle off 3.74; launch 15.6, by depth -5 6 11 17 19 22 24 19; ground balls 41.8 %, over 50 12.2 %
+  homers a team-game 1.568, by type a ball 8.8 4.5 6.3 5.6 5.2 3.5 3.8 3.6; BABIP 0.2914; runs +0.70 a team-game on this arm; worth of a ball by type less the mean, runs x 100: +4.1 -0.2 -1.0 -0.8 -4.5 -5.0 -2.0 -2.5
+  flies 100+ by depth 21.5 33.5 34.8 27.8 12.1
