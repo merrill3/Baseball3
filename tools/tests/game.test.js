@@ -111,7 +111,8 @@ module.exports = function (t) {
   });
 
   t.test('a bases-loaded walk forces in a run with an RBI; home ahead after the top of the 9th does not bat', () => {
-    const g = playGame(scripted({ '1.1': ['BB', 'BB', 'BB', 'BB'] }), { type: 'regular' });
+    const B3 = scripted({ '1.1': ['BB', 'BB', 'BB', 'BB'] }); B3.tune.WP.scale = 0; // no wild pitch may bring the run in first
+    const g = playGame(B3, { type: 'regular' });
     const walk = pas(g, 1, 1)[3];
     assert.strictEqual(walk.res, 'BB');
     assert.strictEqual(walk.sc.length, 1);

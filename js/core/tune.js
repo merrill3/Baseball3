@@ -688,20 +688,22 @@
     // 26 in, so an unread curve was nearly always missed; MLB's curve whiff at an average grade, 32.8%).
     // R2.4 step 4b5: every reach again (4b2's, x 0.99), since where each type lands changes how often it is missed: whiffs by type and the league's
     // strikeouts at MLB's (were FF 1.039, SI 1.303, FC 1.083, SL 1.01, ST 1.165, CU 1.044, CH 1.022, FS 0.951).
-    FF: { bite: 0.65, surprise: 0.12, lift: 6, miss: 21.9, chase: 0.7, moveSd: [0.3, 0.8], reach: 1.0504 },
-    SI: { bite: 0.15, surprise: 0.12, lift: -6, miss: 13.5, chase: 0.7, moveSd: [0.15, 0.3], reach: 1.3196 },
-    FC: { bite: 1.05, surprise: 0.12, lift: 1, miss: 23.7, chase: 0.7, reach: 1.1059 },
-    SL: { bite: 0.64, surprise: 0.15, lift: 0, miss: 33.8, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 0.9861 },
+    // R2.4 step 4b8: every reach again (4b5's, x 0.97 to 1.05), since hitters now swing at each type where MLB's do. Was FF 1.0504, SI 1.3196,
+    // FC 1.1059, SL 0.9861, ST 1.1009, CU 1.0395, CH 1.0593, FS 0.9949.
+    FF: { bite: 0.65, surprise: 0.12, lift: 6, miss: 21.9, chase: 0.7, moveSd: [0.3, 0.8], reach: 1.0264 },
+    SI: { bite: 0.15, surprise: 0.12, lift: -6, miss: 13.5, chase: 0.7, moveSd: [0.15, 0.3], reach: 1.2846 },
+    FC: { bite: 1.05, surprise: 0.12, lift: 1, miss: 23.7, chase: 0.7, reach: 1.109 },
+    SL: { bite: 0.64, surprise: 0.15, lift: 0, miss: 33.8, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 0.9891 },
     // R2.4b: the sweeper is the slider's row with its own whiffs (reach) and platoon edge (side: x both PLATOON numbers, 1 for a type
     // without one; MLB 2025's whiffs a swing, same side less opposite: sweepers 6.5 points, sliders 3.3).
-    ST: { bite: 0.64, surprise: 0.15, lift: 0, miss: 31.9, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.1009, side: 2.05 },
-    CU: { bite: 0.52, surprise: 0.085, lift: -1, miss: 33.0, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.0395 },
+    ST: { bite: 0.64, surprise: 0.15, lift: 0, miss: 31.9, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.137, side: 2.05 },
+    CU: { bite: 0.52, surprise: 0.085, lift: -1, miss: 33.0, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.0917 },
     // Session 34 (step 2.1e item 8, owner's choice: the change-up's speed gap as a new job): gapDrop 1.16 (an unread change-up ends
     // that many inches lower a mph of gap beyond 8.1, before the surprise's share), surprise 0.15 -> 0.22 and gradeStep 1.174 -> 1.06
     // (its level and ladder with the smaller, MLB-sized gap: 10.9 mph under an average fastball before, 8.1 now). Whiff +1.17 a mph
     // of gap at the same fastball [MLB +1.16] (was +0.20); the league's change-up whiff 17.2-48.8, median 30.4 [18.1-46.4, 31.4].
-    CH: { bite: 0.6, surprise: 0.22, lift: -4, miss: 31.9, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], gapDrop: 1.16, reach: 1.0593 },
-    FS: { bite: 0.6, surprise: 0.15, lift: -8, miss: 35.1, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], reach: 0.9949 }
+    CH: { bite: 0.6, surprise: 0.22, lift: -4, miss: 31.9, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], gapDrop: 1.16, reach: 1.0756 },
+    FS: { bite: 0.6, surprise: 0.15, lift: -8, miss: 35.1, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], reach: 1.0198 }
   };
 
   const SWING = {
@@ -901,7 +903,11 @@
                        // 99: a pop-up drifts the other way no further than a high fly ball, so fewer slice foul)
     sprayAng: 0,       // degrees toward the opposite field per degree of launch angle above sprayMid (toward the pull side below it,
     sprayMid: 15,      // within 30 degrees either way; Session 21 hook, at no effect: the Session 22 fit found 0.04)
-    twoStrike: [0.80, 1], // R2.2b (Claude's default, B3): the mph 1, was 2 (adjusted two-strike bat speed -2.00 against MLB's -1.03
+    // R2.4 step 4b8 (Claude's default): misses by strikes. Ours missed 2.5 points of swings too seldom with no strikes and 0.9 and 0.75 too often
+    // with one and two [MLB 2024-2025, at like places]; now -0.5, -0.1 and +0.3.
+    noStrike: 1.062,   // x his *where* spread with no strikes (was 1): he swings freely
+    oneStrike: 0.971,  // the same with one strike (was 1)
+    twoStrike: [0.7825, 1], // R2.4 step 4b8: the share 0.7825, was 0.80 (above). R2.2b (Claude's default, B3): the mph 1, was 2 (adjusted two-strike bat speed -2.00 against MLB's -1.03
                        // [-1.13, -0.92], now about -1.00); the spread share stays (whiffs -6.0 points [-5.92]). With two strikes a hitter shortens up (step 1.4; Session 12, was 0.64: MLB 2024 whiffs 25.9% of
                        // swings before two strikes and 24.5% with two): [share of his *where* spread, mph of bat
                        // speed he gives up (step 1.5; it was 4% of exit speed)]. Session 65 (Claude's default): 0.80, was 0.75,
@@ -1271,7 +1277,9 @@
       // R2.4 step 4b5 (Claude's default under the owner's OK of Dec 24, 2026): line and take fitted together, count by count, to MLB 2024-2025's swings
       // in the zone and off it at like places, with the round corners (eyeRound) in: the 24 rates' average miss is 11% of what it was (about a third by two other measures, 482b). Was
       // [[-0.07, 0.01, 0.19], [-0.07, 0.04, 0.19], [-0.08, -0.02, 0.17], [-0.3, -0.05, 0.14]].
-      line: [[-0.0904, 0.0113, 0.1343], [-0.0578, 0.0252, 0.1936], [-0.082, 0.0228, 0.215], [-0.2967, -0.0465, 0.1977]],
+      // R2.4 step 4b8: again, with the types' own numbers (type, below) in. Was [[-0.0904, 0.0113, 0.1343], [-0.0578, 0.0252, 0.1936],
+      // [-0.082, 0.0228, 0.215], [-0.2967, -0.0465, 0.1977]].
+      line: [[-0.0818, -0.0064, 0.1097], [-0.0575, 0.0056, 0.176], [-0.0672, 0.0207, 0.2078], [-0.2941, -0.0248, 0.2316]],
       agg: [0.05 / THIRDS, 0.04 / THIRDS, 0.015 / THIRDS], // feet the line moves out per step of Aggressiveness, by strikes, for an average
                            // lean (judgeLean); in proportion to his own lean (Session 15: x 0.5, so the tendency stays about
                            // value-neutral with the fitted takes: each chase costs more than a first-pitch take)
@@ -1285,7 +1293,24 @@
       // teams, now 23.6 [MLB 2024 23.7].
       // R2.4 step 4b5: with line, above (two strikes back up: MLB's hitters let more strikes go by than ours did). Was [[0.44, 0.1, 0.009],
       // [0.22, 0.1, 0.009], [0.25, 0.03, 0.009], [0.8, 0.1, 0.009]].
-      take: [[0.4429, 0.1441, 0.0476], [0.2817, 0.1236, 0.0456], [0.2954, 0.1145, 0.0442], [0.7951, 0.1493, 0.043]],
+      // R2.4 step 4b8: with line again; each is now the chance before the type's own share of its odds. Was [[0.4429, 0.1441, 0.0476],
+      // [0.2817, 0.1236, 0.0456], [0.2954, 0.1145, 0.0442], [0.7951, 0.1493, 0.043]].
+      take: [[0.457, 0.1366, 0.0306], [0.2913, 0.1163, 0.0326], [0.3142, 0.113, 0.0312], [0.8272, 0.1555, 0.0357]],
+      // R2.4 step 4b8 (Claude's default): hitters treat each pitch type its own way (B3.manager's swing), as MLB's do: they let more fastballs
+      // off the zone go by, chase more slow stuff, and take a curve or a sweeper all the way more often. lean: feet his line moves out for
+      // the type; two: feet more with two strikes (only sinkers needed it: ours swung at 14 points too many of them off the zone); take: x the odds
+      // that he takes it all the way. Fitted to MLB 2024-2025's swings at like places: the average miss by type is 16% of what it was off the
+      // zone, 8% in it. Was none (every type alike: chases 28% at fastballs and at off-speed [MLB 25, 34], now 24 and 34).
+      type: {
+        FF: { lean: -0.0836, two: 0, take: 0.684 },
+        SI: { lean: -0.091, two: -0.152, take: 1.025 },
+        FC: { lean: -0.05, two: 0, take: 0.656 },
+        SL: { lean: 0.074, two: 0, take: 1.045 },
+        ST: { lean: 0.0762, two: 0, take: 1.694 },
+        CU: { lean: 0.1662, two: 0, take: 2.269 },
+        CH: { lean: 0.0919, two: 0, take: 0.763 },
+        FS: { lean: 0.1304, two: 0, take: 0.71 }
+      },
       aggTake: 0.45 / THIRDS,       // share of those takes an Aggressive hitter skips (a Patient one adds): he judges
                            // more pitches himself, which pays off with good Discipline (owner's choice). Session 15:
                            // was 0.6 (Aggressive moved zone swing 2x as much as chase; MLB's overall swing moves both alike)
@@ -1394,7 +1419,8 @@
       // Targets in the zone added by pitch type (step 1.5 task 4: MLB 2024 zone % 55.0 for fastballs, 42.5 for off-speed).
       // R2.4 step 4b5 (fitted in 4b2, state.md 479): a number a type, with spots: how often each is in the zone, MLB 2024-2025 (was 0.08 for the
       // fastballs, -0.135 for the rest).
-      zoneType: { FF: 0.0656, SI: 0.0345, FC: 0.0394, SL: -0.034, ST: -0.033, CU: -0.065, CH: -0.1675, FS: -0.1912 },
+      // R2.4 step 4b8: FC 0.0337, was 0.0394 (cutters in the zone behind in the count: 60.0%, was 60.3 [MLB 59.65]).
+      zoneType: { FF: 0.0656, SI: 0.0345, FC: 0.0337, SL: -0.034, ST: -0.033, CU: -0.065, CH: -0.1675, FS: -0.1912 },
       // Targets in the zone: feet inside the nearest side and top or bottom, by Aim (Nibbler, Balanced,
       // Attacker). A nibbler works the corners; an attacker comes in toward the middle.
       // Session 14: +0.04 (MLB's attack zones). Session 16: the styles half as far from Balanced (was [0.28, 0.76] and

@@ -98,11 +98,12 @@ module.exports = function (t) {
     const withTakes = swings(env, mid, 0, 2, 20000);
     // Session 24 (the review): the tuned share (about 0.009 of swings) is smaller than this test's noise, so the mechanism is
     // checked with a share of 0.2 (it takes that share of the swings he would make)
+    const byType = S.type; S.type = null; // (R2.4 step 4b8: without the pitch type's own share, which turns 0.2 into 0.15 for a four-seamer)
     S.take[0][2] = 0.2;
     const big = swings(env, mid, 0, 2, 20000);
     S.take[0][2] = 0;
     const without = swings(env, mid, 0, 2, 20000);
-    S.take[0][2] = frozen;
+    S.take[0][2] = frozen; S.type = byType;
     near(without - big, 0.2 * without, 0.012, 'frozen takes at 0-2 (a share of 0.2)');
     assert.ok(withTakes > 0.9, 'he still swings at nearly every two-strike pitch down the middle');
   });
