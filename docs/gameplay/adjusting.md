@@ -22,6 +22,8 @@
 - **Run value by pitch type** (the owner asked, Dec 24: "don't we show pitch run value in the game though?"): **not shown today;** it is on the idea list (`docs/plan.md`, backlog, "Pitch types") and the engine's tools already work it out. It is a result, so it fits choice 3, and it's the best single one. It is still luck to a large part: over a season's 500 sliders, roughly 1 run a 100 pitches either way (*Claude's rough arithmetic,* 0.25 runs a pitch), more than most changes are worth. Shown before and after a change, never with a verdict.
 - **A grade or Overall that reads a pitch's shape would give the answer away,** so it catches up slowly, perhaps once a year.
 
-## Being asked
-- **May a player change how they move?** The owner prefers C, stance and arm slot both real (Dec 24: "I prefer C. Stance changes may help or worsen the player, although that'll prolly even out across the entire mlb"). Tested on that question (`docs/overhaul/player-model.md` section 4, second test): some support, short of the bar the page sets, and small (about 0.4 mph of bat speed, 1 point of whiffs for a typical change).
-- *Suggested:* build it at MLB's measured size. Each hitter has a stance that suits them; a change moves them nearer to it or farther off, so the league's average stays put. Bat speed is shown while it settles, as a pitch's inches are; never "this is the right stance". Arm slot is measured on MLB's own changers first.
+## Decided, the last question
+7. **A player may change how they move: arm slot and stance both count** (owner's choice, Dec 24: "I prefer C", then "Yes!" to C with small stance effects). Each hitter has a stance that suits them; a change moves them nearer to it or farther off, so the league's average stays put. Stance effects stay at MLB's measured size (about 0.4 mph of bat speed and 1 point of whiffs for a typical change; `docs/overhaul/player-model.md` section 4, second test: some support, short of that page's bar, built by the owner's choice). Bat speed is shown while it settles; the game never says "this is the right stance". Arm slot is measured on MLB's own changers first.
+
+## Open
+- **Pitching and hitting mechanics** (the owner, Dec 24: look them up, what types exist, pros and cons, how they fit MLB's data and the game). Being researched.
