@@ -194,11 +194,22 @@
     };
   }
 
+  // Feet from the zone with its corners rounded to radius r (R2.4 step 4b4; r 0: the box, B3.data.zoneEdge). Off or just inside two
+  // edges at once a pitch is farther out than off one of them, as MLB's umpires and hitters treat it.
+  function roundEdge(x, z, r) {
+    const Z = B3.data.ZONE, a = Math.abs(x) - Z.halfWidth, b = Math.max(Z.bottom - z, z - Z.top);
+    return r > 0 && a > -r && b > -r ? Math.hypot(a + r, b + r) - r : B3.data.zoneEdge(x, z);
+  }
+
+  // Feet from the edge the umpire calls in this count: round corners, and an edge that moves out a step a ball and a step a strike
+  // (R2.4 step 4b5). WAR's framing sorts takes by it too, so that a catcher isn't credited for the count or the corner.
+  function callEdge(x, z, balls, strikes) { const P = T().PITCH; return roundEdge(x, z, P.callRound) - P.callOut - P.callBall * balls - P.callStrike * strikes; }
+
   // The umpire's call on a taken pitch. Borderline pitches go either way; Framing moves the edge.
   function call(g, pitch) {
     const P = T().PITCH, w = who(g);
     const frame = clamp(w.c.fld.framing, -P.framingCap, P.framingCap);
-    const d = B3.data.zoneEdge(pitch.x, pitch.z) - frame;
+    const d = callEdge(pitch.x, pitch.z, g.balls, g.strikes) - frame;
     const pStrike = 1 / (1 + Math.exp(d / P.callWidth));
     return g.rng.chance(pStrike) ? 'C' : 'B';
   }
@@ -544,13 +555,14 @@
     // / 30 inside, 44 / 32 / 22 away; the engine had them alike, 49 / 36 / 24 and 48 / 36 / 23).
     let side = 0;
     if (C.side && Math.abs(pitch.x) > B3.data.ZONE.halfWidth) side = ((w.bats === 'R' ? -pitch.x : pitch.x) > 0 ? C.side.inside : -C.side.away);
-    return { x: x, z: z, edge: B3.data.zoneEdge(x, z) + lay - w.b.bat.judgeLean - rush - side + g.rng.normal(0, sd) };
+    return { x: x, z: z, edge: roundEdge(x, z, C.eyeRound) + lay - w.b.bat.judgeLean - rush - side - C.eyeOut + g.rng.normal(0, sd) };
   }
 
   B3.pitch = {
     look: look,
     throw: throwPitch,
     call: call,
+    callEdge: callEdge,
     resolve: resolve,
     quality: quality,
     cpuTiming: cpuTiming,

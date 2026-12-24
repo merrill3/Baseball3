@@ -134,11 +134,11 @@
         }
       }
     }
-    // Framing: taken pitches near the zone's edge, by their distance from it (inside is plus).
-    const Z = B3.data.ZONE, n = K.frameSteps, half = (n - 1) / 2;
+    // Framing: taken pitches near the called edge, by their distance from it (inside is plus): the umpire's own, by corner and count.
+    const n = K.frameSteps, half = (n - 1) / 2;
     for (const e of g.log) {
       if (e.e !== 'pitch' || (e.r !== 'C' && e.r !== 'B')) continue;
-      const d = Math.min(Z.halfWidth - Math.abs(e.x), e.z - Z.bottom, Z.top - e.z);
+      const d = -B3.pitch.callEdge(e.x, e.z, +e.c[0], +e.c[2]);
       const k = Math.round(d / K.frameStep + half);
       if (k < 0 || k >= n) continue;
       const c = g.teams[1 - e.h].byPos.C;

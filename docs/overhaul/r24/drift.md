@@ -14,15 +14,18 @@
 | **4, pitch choice** | | -0.123 ± 0.015 | -0.43 ± 0.02 | +0.49 ± 0.03 | -0.012 ± 0.004 | +0.0002 ± 0.0004 | +0.05 ± 0.01 |
 | before 4b, zone % by count | 24 | 4.420 | 8.49 | 22.82 | 1.145 | 0.2935 | 5.31 |
 | **4b, zone % by count** | | -0.003 ± 0.012 | -0.20 ± 0.03 | -0.16 ± 0.04 | +0.010 ± 0.004 | +0.0003 ± 0.0004 | +0.03 ± 0.01 |
-| after 4b | | 4.417 | 8.29 | 22.66 | 1.155 | 0.2938 | 5.34 |
-| **Sum of the changes** | | -0.082 ± 0.037 | -0.55 ± 0.08 | +0.25 ± 0.16 | +0.017 ± 0.011 | +0.0001 ± 0.0010 | +0.09 ± 0.02 |
+| before 4b5, aim, corners and counts | 24 | 4.415 | 8.23 | 22.54 | 1.146 | 0.2945 | 5.35 |
+| **4b5, aim, corners and counts** | | +0.018 ± 0.011 | +0.04 ± 0.02 | -0.57 ± 0.04 | +0.002 ± 0.004 | -0.0038 ± 0.0003 | -0.04 ± 0.00 |
+| after 4b5 | | 4.433 | 8.28 | 21.97 | 1.148 | 0.2906 | 5.31 |
+| **Sum of the changes** | | -0.064 ± 0.039 | -0.50 ± 0.08 | -0.31 ± 0.16 | +0.019 ± 0.012 | -0.0037 ± 0.0011 | +0.05 ± 0.02 |
 | MLB, the longer years | | 4.444 | 8.16 | 22.77 | 1.142 | 0.2919 | 5.14 |
 | MLB 2025-26 | | 4.465 | 8.40 | 22.33 | 1.155 | 0.2901 | 5.10 |
 
-**What the sums say (Dec 24, 2026):**
-- **Starters' innings went up at each merge we can read** (+0.01, +0.05, +0.03), away from MLB: 5.34 against 5.1. Two merges in a row is the map's flag. Nothing guards the sum; each step's own guard (within 0.1 of its head) let it through.
-- **Walks fell two merges in a row** (-0.43, -0.20), toward MLB: 8.29 against 8.16 (2021-25) or 8.40 (2025-26). On the newer years they are already past MLB.
-- **Runs** are down 0.08, about 0.03 to 0.05 under MLB. **Strikeouts, home runs and average on balls in play** end where they began, within the error.
+**What the sums say (Dec 24, 2026, with 4b5):**
+- 🚩 **Strikeouts fell two merges in a row** (-0.16, -0.57), away from MLB: 21.97 against 22.33 (2025-26) or 22.77 (2021-25). That is the map's flag: look at it before the next build. 4b8 turns `reach`, the lever for it.
+- **Average on balls in play fell for the first time** (-0.0038): 0.2906, between MLB's two lines (0.2901 and 0.2919). It was 0.003 to 0.004 over them.
+- **Starters' innings came down for the first time** (-0.04), toward MLB: 5.31 against 5.1. The sum is still +0.05, and nothing guards it (R2.5).
+- **Walks** hold at 8.28, between MLB's 8.16 and 8.40. **Runs** 4.43 against 4.44 to 4.47. **Home runs** 1.15, MLB's.
 
 **MLB's lines:** walks without intentional ones, strikeouts and average on balls in play from the pitch data, 2021-25; runs, home runs and innings a start from `tools/lib/realera.js`, 2022-26. The last line is 2025-26 for all six.
 

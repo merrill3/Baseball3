@@ -224,6 +224,32 @@ module.exports = function (t) {
     assert.ok(takes.every((r) => r === 'B' || r === 'C' || r === 'H')); // H: far inside it can hit the batter (Session 37)
   });
 
+  // R2.4 step 4b5 (the owner's OK, Dec 24, 2026: umpires and swings by count match MLB).
+  t.test('the called zone shrinks with strikes and grows with balls', () => {
+    const env = setup({ fld: { framing: 0 } }), { B3, g } = env, x = B3.data.ZONE.halfWidth;
+    const at = (balls, strikes) => { let c = 0; g.balls = balls; g.strikes = strikes; for (let i = 0; i < 6000; i++) if (B3.pitch.call(g, { type: 'FF', x, z: 2.55 }) === 'C') c++; g.balls = g.strikes = 0; return c / 6000; };
+    const even = at(0, 0), ahead = at(0, 2), behind = at(3, 0);
+    assert.ok(ahead < even - 0.15, 'on the edge, 0-2 against 0-0: ' + ahead + ' / ' + even);
+    assert.ok(behind > even + 0.07, 'on the edge, 3-0 against 0-0: ' + behind + ' / ' + even);
+    for (let b = 0; b < 4; b++) for (let s = 0; s < 3; s++) {
+      if (b) assert.ok(B3.pitch.callEdge(x, 2.55, b, s) < B3.pitch.callEdge(x, 2.55, b - 1, s), 'a ball more, a bigger zone');
+      if (s) assert.ok(B3.pitch.callEdge(x, 2.55, b, s) > B3.pitch.callEdge(x, 2.55, b, s - 1), 'a strike more, a smaller zone');
+    }
+  });
+
+  t.test('round corners: just off two edges a pitch is called and swung at less than just off one, at the same distance', () => {
+    const env = setup({ fld: { framing: 0 } }), { B3, g } = env, Z = B3.data.ZONE, off = 0.06;
+    const side = { type: 'FF', x: Z.halfWidth + off, z: 2.55 }, corner = { type: 'FF', x: Z.halfWidth + off, z: Z.top + off };
+    near(B3.data.zoneEdge(side.x, side.z), B3.data.zoneEdge(corner.x, corner.z), 1e-9, 'the same distance from the box');
+    const called = (p) => { let c = 0; for (let i = 0; i < 6000; i++) if (B3.pitch.call(g, p) === 'C') c++; return c / 6000; };
+    assert.ok(called(corner) < called(side) - 0.12, 'called: corner ' + called(corner) + ', side ' + called(side));
+    g.balls = g.strikes = 1;
+    const swung = (p) => { let c = 0; g.pitch = Object.assign({ throws: 'R', move: 1, grade: 1 }, p); for (let i = 0; i < 6000; i++) if (B3.manager.cpu.swing({ kind: 'swing', side: 0, batter: 'AWY-CF', balls: 1, strikes: 1, pitch: g.pitch }, g).swing) c++; g.pitch = null; return c / 6000; };
+    const c = swung(corner), s = swung(side);
+    g.balls = g.strikes = 0;
+    assert.ok(c < s - 0.1, 'swung at: corner ' + c + ', side ' + s);
+  });
+
   t.test('the *where* error: Contact sets whiffs; over the ball is a ground ball, under it a fly ball', () => {
     const good = trial(setup({ bat: { contactSd: 1.0 } }), MID, 0);
     const poor = trial(setup({ bat: { contactSd: 2.6 } }), MID, 0);

@@ -10754,3 +10754,100 @@ The weakest line is swings in the zone at 3-0 (93 % at 24): 0.96 off on 257 to 2
 - **4b8 gets numbers for each type or small family,** sinkers their own.
 - **The time guard** is the reader's (`reader/time.js`).
 - **Swings by count** may be mended by two thirds rather than nine tenths; two of three methods say so. Inside the limit either way; 4b8's trial reads both.
+
+## 483. Step 4b5, the build: every line passes; ready for the architect (Dec 24, 2026; a cloud session on `claude/r24-04b5-build`)
+**Verdict: it passes.** All 163 season lines are inside on seeds 233 to 256, 24 seasons a side, read once. All eight guards pass. `js/` keeps the build.
+
+**Two things to know first:**
+1. 🚩 **Strikeouts have now fallen two merges in a row, away from MLB** (4b: -0.16, this step: -0.57). They stand at 21.97 %; MLB is 22.33 (2025-26) to 22.77 (2021-25), and our floor is 21.79. The map asks for a look before the next build. 4b8 turns `reach`, the lever for it.
+2. **One line passed by a hair:** zone % behind in the count for cutters, 60.61 with a limit of 60.65 (today 61.93, MLB 59.65).
+
+### 1. The lines that matter (seeds 233 to 256)
+| | Today | The build | MLB or the target | Line |
+|---|---|---|---|---|
+| Called strikes off two edges / off one / in a corner, points from MLB | 10.4 / 4.3 / 19.2 | **0.2 / 0.3 / -0.1** | 0 | 2 / 2.6 / 3.4 |
+| Swings, the same places | 13.9 / 2.5 / 12.0 | **-1.0 / 0.8 / 0.8** | 0 | 2 / 2 / 2 |
+| Calls / swings by count, average miss (today = 100) | 100 / 100 | **15 / 9** | 0 | 50 |
+| Zone % by count, average miss | 0.63 | **0.14** | 0 | 0.35 |
+| Where pitches end up: across / up and down, inches from MLB | 2.6 / 2.7 | **0.3 / 0.3** | 0 | 1 / 1 |
+| Runs | 4.41 | **4.43** | 4.44 to 4.47 | 4.29 to 4.62 |
+| Home runs | 1.146 | **1.148** | 1.14 to 1.16 | 1.04 to 1.24 |
+| Walks % | 8.23 | **8.28** | 8.16 to 8.40 | 7.66 to 8.60 |
+| Strikeouts % | 22.54 | **21.97** | 22.33 to 22.77 | 21.79 to 23.21 |
+| Average on balls in play | .2945 | **.2906** | .2901 to .2919 | .2887 to .3002 |
+| Starters' innings | 5.35 | **5.31** | 5.10 | 4.75 to 5.45 |
+
+- **Swings by count may be mended by two thirds, not nine tenths:** two of the reader's three measures say so (482b).
+- **The tightest lines** (room left, as a share of half the band): zone % behind for cutters 4 %; ground balls over six types 16 % (2.54, limit 3.02); ground balls on curves 23 %; strikeouts 25 %.
+- **Swings in the zone at 3-0,** the trial's nearest line, reads 0.42 with a limit of 1.20. So its 0.96 was mostly luck.
+
+### 2. The guards
+| Guard | Result |
+|---|---|
+| It is the trial's engine | seasons 257 and 258: 16,516 stored values, none different |
+| Tests | all 357 pass (two mended, two new: part 5) |
+| `gametest.js 1000 7`, `seasontest.js` seeds 1 to 3, boot check | pass |
+| Ladders | exactly the 24 named values, 0 others (limit 12) |
+| Worth | Mastery x 1.15, Velocity x 0.89 (line 0.80 to 1.20): pass |
+| Old save | opens, pitchers unchanged, plays on; a finished save 3.08 to 3.13 MB |
+| Time | fastest run against fastest, 16 rounds: **-1.9 %** (limit +5). The head against itself: -0.4 % |
+
+### 3. Printed, not judged
+| | Today | The build | MLB |
+|---|---|---|---|
+| Hit batters %, same side / other side | 1.02 / 1.00 | **0.88 / 1.56** | 1.33 / 0.94 |
+| Hit batters %, sharp / middle / wild third by Command (6 seasons) | 0.88 / 0.96 / 1.21 | **0.70 / 1.20 / 1.82** | flatter than ours |
+| Platoon edge, thousandths of wOBA | 12.4 | **17.7** | 16.4 |
+| The same without hit batters | 12.6 | **13.0** | 19.1 |
+| Strikeouts looking % | 23.2 | **21.7** | 23.1 to 23.7 |
+
+| Chase % | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| Today | 26.9 | 27.4 | 27.2 | 29.8 | 30.4 | 29.6 | 29.6 | 31.4 |
+| The build | 28.0 | 30.0 | 28.1 | 29.8 | 29.6 | 26.3 | 27.9 | 27.5 |
+| MLB | 23.8 | 24.7 | 27.1 | 32.5 | 30.8 | 30.3 | 33.9 | 36.1 |
+| The build less MLB's hitters at the same places | +4.0 | +6.3 | +1.2 | -4.1 | -1.9 | -4.1 | -5.4 | -7.4 |
+
+- **As 482b found, nothing new:** hit batters go to the wrong side (4b10), chases by type are worse for every type but sliders (4b8), and the platoon edge looks right only because of those hit batters (4c).
+- **The by-pitch card** is `build/out/card.txt`. Worst for the pitcher: splitters go from -0.28 to +0.31 runs a 100 pitches (MLB -0.1 to -0.65) and change-ups from 0.16 to 0.39 (MLB 0.03 to 0.26).
+- **The drift list** has this merge (`docs/overhaul/r24/drift.md`). Average on balls in play and starters' innings moved toward MLB, strikeouts away.
+
+### 4. Predictions (written before the first judge season)
+| | Said | Got |
+|---|---|---|
+| Every season line inside | 90 % | yes |
+| The nearest line is 3-0 swings, zone % behind for cutters, ground balls on cutters or the busiest relievers | 60 % | yes, zone % behind for cutters |
+| Walks 8.2 to 8.45, strikeouts 22.0 to 22.4 | 80 % | walks yes; **strikeouts no,** 21.97 |
+| Runs 4.38 to 4.48, home runs 1.13 to 1.17 | 80 % | yes |
+| Starters' innings down 0.02 to 0.06 | 80 % | yes, 0.04 |
+| Calls 12 to 22 % of today's miss, swings 5 to 14 | 80 % each | yes, 15 and 9 |
+| Strikeouts looking 21.3 to 22.2 | 80 % | yes |
+| Hit batters up 0.05 to 0.2 points | 75 % | **just over,** 0.21 |
+| Ladders and worth as rehearsed | 95 % each | yes |
+| Time -2 to +3 % | 80 % | yes, -1.9 % |
+| The old save opens | 98 % | yes |
+| **Everything passes** | **85 %** | **yes** |
+
+### 5. What changed
+- **`js/core/`:** `tune.js` (the point's numbers, each with what it was and MLB's), `pitch.js` (the umpire's edge and the hitter's eye), `manager.js` (the aim), `war.js` (framing reads the umpire's own edge).
+- **Tests:** the two mends of 482b, and two new ones: the called zone shrinks with strikes and grows with balls; a corner is called and swung at less than one edge at the same distance.
+- **`DESIGN.md`** (a new entry, "The count, the corners and the aim", and Session 18's two choices marked as replaced) and **`ARCHITECTURE.md`**.
+- **In the game: no sentence is wrong now, so none changed.** I searched the Library's Reference, How to play and the player pages. Nothing there mentions the umpire's zone by count, corners or where pitches are aimed.
+- **The rule:** its judge seeds are 233 to 256, and the ladder and time guards are changed as the brief says. Committed before the first judge season. No limit moved.
+
+### Claude's defaults
+- **`docs/plan.md` is untouched, as asked,** so the Docs version is not raised though `DESIGN.md` and `ARCHITECTURE.md` changed. The architect's to do.
+- `takeAll` stays in the code at 1, and the old aim still runs if `CPU.pitch.spots` is null: both are in the trial's patch.
+- The time guard times the head a second time, to show the noise.
+- Hit batters by Command come from 233 to 238 played again with the reader's recorder, since the judge's files don't hold Command.
+- "At the same places" for chases uses the reader's MLB numbers for this same engine (seeds 122 and 257).
+
+### Not verified
+- **Time to better than a few points.** The build's fastest run was quicker, but all its runs added up are 1.2 % slower, and the same code against itself is 2.1 % slower that way. A few short jobs of mine (editing this report, one commit) ran during the first rounds.
+- How it plays or looks to a person.
+- The Library's ladder for Command ("First-pitch strike %", 52.9 to 73.6) dates from Session 34. I didn't measure it again; it was old before this step.
+- No independent reader has checked this report.
+
+**How to test:** `node tools/test.js --jobs=4`; `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b5/rule.json` prints the 163 lines. Everything is in `tools/lib/audit/r24-04b5/build/`: `predictions.md`, `judge.sh`, `time.sh`, `ladders.js`, `print.py`, and `out/`. In the game: sim a season and open a pitcher's page, "Where the pitches went".
+**Seasons played:** 233 to 256 once, both engines (now spent in `rule/seeds.json`); 257 and 258 again on the build.
+**Next:** the architect replays and merges, then 4b8.
