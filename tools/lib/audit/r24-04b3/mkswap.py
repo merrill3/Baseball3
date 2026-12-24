@@ -1,5 +1,5 @@
 # A scratch copy whose pitches, calls, swings, whiffs or fouls are moved to MLB's rate at the same place, type and count.   python3 mkswap.py PACK.npz PIT_DIR ARM COPY OUT_COPY PARTS [YEARS]
-# The engine decides as it does; then its choice is flipped just often enough (its own rate at that cell and MLB's are both known). P: the pitch lands where a random MLB pitch of that count, type and batter's side and arm did.
+# The engine decides as it does; then its choice is flipped just often enough (its own rate at that cell and MLB's are both known; with P among the parts give the places-only seasons, BASE+P, as ARM: the engine's own rates move a little when places are random). P: the pitch lands where a random MLB pitch of that count, type and batter's side and arm did.
 from lib3 import *; import shutil, json
 pk, pit, arm, copy, out, parts = sys.argv[1:7]; Y = [int(x) for x in (sys.argv[7] if len(sys.argv) > 7 else '2025').split(',')]
 M = mlb(pk, Y); E = engine([f'{pit}/{arm}-{s}.pit' for s in range(104, 110)]); q = [p for p in parts if p != 'P']; tm, te = tables(M, q), tables(E, q); r = lambda a: [round(float(x), 3) for x in a]
@@ -18,6 +18,8 @@ JS = r'''
   }
   // yes: what the engine chose; true if it should be the other way for MLB's rate
   function flip9(g, p, part, yes) { const r = rate9(g, p, part), e = r[0], m = r[1]; return yes ? m < e && g.rng.chance(1 - m / e) : m > e && g.rng.chance((m - e) / (1 - e)); }
+  // an air ball outside the lines leaves here as 'X' and is called foul later (B3.ball), so it counts as a foul here; the few that are caught are the error
+  const foul9 = (o) => o.r === 'F' || (o.r === 'X' && Math.abs(o.contact.sp) > T().SWING.foulLine);
   const throw0 = throwPitch, call0 = call, resolve0 = resolve;
   function throw9(g, a) {
     const p = throw0(g, a); if (!SW.P) return p;
@@ -29,7 +31,7 @@ JS = r'''
     if (!a.swing) { const o = resolve0(g, p, a); if (SW.U && (o.r === 'C' || o.r === 'B') && flip9(g, p, 'U', o.r === 'C')) o.r = o.r === 'C' ? 'B' : 'C'; return o; }
     let o = resolve0(g, p, a); const again = (ok) => { for (let i = 0; i < 200 && !ok(o); i++) o = resolve0(g, p, { swing: true, timing: cpuTiming(g, p) }); };
     if (SW.W && flip9(g, p, 'W', o.r === 'S')) { const s = o.r === 'S'; if (s) again((x) => x.r !== 'S'); else { o = { r: 'S', off: o.off, bat: o.bat }; } }
-    if (SW.F && o.r !== 'S' && flip9(g, p, 'F', o.r === 'F')) { const f = o.r === 'F'; again((x) => x.r === (f ? 'X' : 'F')); }
+    if (SW.F && o.r !== 'S' && flip9(g, p, 'F', foul9(o))) { const f = foul9(o); again((x) => x.r !== 'S' && foul9(x) === !f); }
     return o;
   }
   B3.pitch = {
