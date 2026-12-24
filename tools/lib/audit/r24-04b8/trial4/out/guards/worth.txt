@@ -1,0 +1,4 @@
+mastery        head 0.604 (SE 0.012)  build 0.605  ratio 1.00 [0.97, 1.03]  pass
+velocity       head 0.360 (SE 0.012)  build 0.354  ratio 0.98 [0.94, 1.03]  pass
+mastery_whiff  head 3.798 (SE 0.034)  build 3.818  ratio 1.01 [1.00, 1.01]
+velocity_whiff head 2.808 (SE 0.021)  build 2.818  ratio 1.00 [1.00, 1.01]
