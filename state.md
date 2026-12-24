@@ -11431,7 +11431,7 @@ Read on round 3, the brief's best.
 | Chases at off-speed, 4 | median 28.2 to 34.2 % | 34.3 | **now right** |
 | Off-speed chases less fastball ones, 5 | median 0.0 to 7.3 points | 6.9 | **now right** |
 | Chases at fastballs, 3 | median 28.3 to 24.3 % | 25.5 | nearer, now a little low |
-| Swings in the zone at even counts, low quarter, 1 | 62.8 to 61.6 % | 61.7 | **now right** |
+| Swings in the zone against the same hand, the low quarter, 1 | 62.8 to 61.6 % | 61.7 | **now right** |
 | Swings in the zone, the lowest hitters, 1 | 57.0 to 56.3 % | 57.9 | farther |
 | Swings in the zone behind and with two strikes, the highest hitters, 2 | 88.0 to 87.0; 90.6 to 90.2 | 89.6; 91.6 | farther |
 | How many low sinkers are swung at, 1 | 9,715 to 6,423 (from step 4's engine) | not a rate | hitters leave them, as meant |
