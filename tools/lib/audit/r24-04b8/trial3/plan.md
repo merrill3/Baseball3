@@ -69,3 +69,9 @@ The second trial's, plus `SWING.noStrike` (the diagnostic's line, now allowed). 
 
 **Round 3** (`s3`): the last real room I see. Sliders' lean 0.070 to 0.074, now that their run value allows it (more swings at inside sliders, fewer hit batters: 278 a season with round 1's lean, 265 with round 4's of the second trial, though that is also near the noise). The lines at 1-2 and 2-2 0.004 and 0.003 ft farther out (swings in the zone at 1-2 are 0.71 off, limit 1). Expected: no line missed; 75 to 95 %.
 
+**Round 3** (`out/s3.txt`): **no line missed, 87.7 %.** Swings by type 15, 9 and 10 % of today's miss, misses by strikes 17 %. Sliders' run value -0.308, cutters' -0.015, four-seamers' 0.246. Strikeouts 4.78 looking, 17.49 swinging, 22.28 together; runs 4.45; walks 8.45. The lowest lines alone: zone % behind for cutters 95 %, whiffs on sweepers 97, sinkers' use by starters 97.
+
+**Frozen: round 3** (`point.json`). It is the first round with both. I may play on up to 92 %, and don't: rounds 1 to 3 are nearly one point, and another round would mostly draw new luck. Strikeouts looking (4.78, floor 4.69) are 0.06 under rounds 1 and 2, the price of the two-strike lines.
+
+**My odds before the second look:** no line missed 93 %; 85 % or more as well: 60 %.
+
