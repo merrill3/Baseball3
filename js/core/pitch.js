@@ -350,14 +350,12 @@
     const tm = swing.timing;
     const e = expect(g, pitch);
     // With two strikes he shortens up (step 1.4): a smaller *where* error, less exit speed.
-    // R2.4 step 4b8: he starts to with one strike, and with none he is a little less accurate than his Contact says (SWING.noStrike).
     const two = g.strikes >= 2;
-    const short = two ? S.twoStrike[0] : g.strikes === 1 ? S.oneStrike : S.noStrike;
     // This swing's bat speed (step 1.5, Savant's units): his average, varying swing to swing, slower with two strikes.
     // A swing harder than his usual is a little less accurate (step 1.5: effort), a softer one a little more.
     const z = Math.min(S.batCap, r.normal(0, 1)); // he can't swing faster than his ceiling
     const bat = w.b.bat.batSpeed + S.batSd * z - (two ? S.twoStrike[1] : 0);
-    const off = r.normal(e.mean, e.sd * short * Math.max(0.5, 1 + S.effort * z));
+    const off = r.normal(e.mean, e.sd * (two ? S.twoStrike[0] : 1) * Math.max(0.5, 1 + S.effort * z));
     const out = { r: 'S', off: Math.round(off * 100) / 100, bat: Math.round(bat * 10) / 10 };
     // A mistimed swing meets the ball with less of the bat in its path (the arc is off), so it misses more.
     const v = tm / S.missMs;
@@ -379,7 +377,7 @@
     // SWING.qualityBand 'band' (the plan's, built): off decides foul or fair, then maps inside its band. 'contact' (the variant, off by
     // default; for the architect's review): off maps inside the whole reach [-radius, radius] first and that decides foul or fair too,
     // so Contact moves whiffs only and the foul share of a hitter's contact is Contact 50's.
-    const ef = short * Math.max(0.5, 1 + S.effort * z);
+    const ef = (two ? S.twoStrike[0] : 1) * Math.max(0.5, 1 + S.effort * z);
     const whole = S.qualityBand === 'contact' && e.sd50 !== e.sd;
     const offC = whole ? quality(off, e.mean, e.sd * ef, e.sd50 * ef, -radius, radius) : off;
     const foul = Math.abs(offC) > core;

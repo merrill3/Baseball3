@@ -169,17 +169,12 @@
       const k = Math.min(d.strikes, 2), agg = bat.aggressiveness || 0;
       // Early in the count he sometimes takes whatever comes (to see a pitch, or sitting on one); an
       // aggressive hitter less often, a patient one more.
-      // R2.4 step 4b8 (CPU.swing.type): hitters sit on some types and let others go by, so the odds of that take are x the type's own.
-      const W = S.type && S.type[g.pitch.type];
-      let take = S.take[d.balls][k] * S.takeAll * (1 - S.aggTake * agg);
-      if (W) take = take * W.take / (1 - take + take * W.take);
-      if (g.rng.chance(take)) return { swing: false };
+      if (g.rng.chance(S.take[d.balls][k] * S.takeAll * (1 - S.aggTake * agg))) return { swing: false };
       // Aggressiveness moves his line out (Patient: in) in step with his lean toward seeing balls as
       // strikes (Discipline): an undisciplined aggressive hitter chases a lot more, a disciplined one
       // mostly skips the blind takes. So Aggressive pays off with good Discipline, and Patient is the
       // safer style for poor Discipline (owner's choice).
-      // The type moves it too (4b8): feet out for every count, and with two strikes another step (only a sinker's isn't 0).
-      const line = S.line[d.balls][k] + agg * S.agg[k] * bat.judgeLean / B3.tune.BAT.judgeLean + (W ? W.lean + (k === 2 ? W.two : 0) : 0);
+      const line = S.line[d.balls][k] + agg * S.agg[k] * bat.judgeLean / B3.tune.BAT.judgeLean;
       if (B3.pitch.look(g, g.pitch).edge >= line) return { swing: false };
       return { swing: true, timing: B3.pitch.cpuTiming(g, g.pitch) };
     },
