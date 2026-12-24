@@ -9919,3 +9919,13 @@ And for (c): walks 7.85 to 8.15 (70 %); runs inside the line (85 %); hit batters
 - **Owner's choice:** "Yup, match mlb on umpires and swings by count." It replaces two Session 18 choices: one umpire zone in every count, and the two-strike swings kept as built.
 - **The owner's suggestion, taken: every count is measured,** all 12 (0-0 to 3-2), for umpires and for swings in and off the zone; the brief may not fit only 3-0, 0-2 and two strikes.
 - 4b3 comes after 4b5. The rules for 4b4 (the same in every count) don't change.
+
+## 479f. Why wOBA follows the count (the owner's question; MLB alone, 2021 to 2025, 905,571 plate appearances; Dec 24, 2026)
+`tools/lib/audit/r24-04b2/architect/count.py CACHE_DIR` (hashes checked): a chain through the 12 counts, once as MLB plays it and once with every pitch played like the league's average pitch, so only the count's own arithmetic is left. It gives MLB's wOBA after each count within .003.
+- **The arithmetic alone makes the whole gap, and about 14 % more** (slope 1.14 on the real change from 0-0). After 0-2: real -.117, arithmetic -.144. After 3-1: +.158 against +.187.
+- **So behavior, added up, pulls the counts back together.** After 0-2: pitcher +.010, hitters' swings +.011, whiffs +.007, umpire +.006, contact -.007. After 3-1: pitcher -.026, swings -.011, umpire -.003, contact +.007.
+- **Quality of contact is the one that widens it:** wOBA on balls in play .345 at 0-2, .397 at 0-0, .422 at 3-1.
+- **Who gets there hardly matters:** at most .004.
+- Chase % 15.6 at 0-0, 33.7 at 0-2, 45.0 at 3-2.
+- **For 4b3 (Claude's default):** wOBA after each of the 12 counts joins its targets.
+- *Not verified:* no second reader; the shares depend on "average pitch" as the starting point, and on place cells about a third of a zone wide.
