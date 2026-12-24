@@ -1,0 +1,39 @@
+jbuild beside jhead, seasons 281 to 304; all numbers are means over seasons
+                                           FF     SI     FC     SL     ST     CU     CH     FS
+swings off the zone    jhead  swings     28.0   30.3   28.0   29.8   29.8   26.4   28.1   27.6
+                              less MLB   +4.4   +7.0   +2.0   -4.1   -1.5   -4.3   -5.3   -7.4
+swings off the zone    jbuild swings     24.5   23.6   27.1   32.7   30.9   29.6   33.2   34.7
+                              less MLB   +0.9   +0.2   +1.1   -1.2   -0.5   -1.1   -0.2   -0.2
+swings in it           jhead  swings     66.9   65.0   65.5   68.7   69.2   67.3   71.2   72.2
+                              less MLB   -1.0   +5.2   -2.4   -1.1   +4.8   +7.5   -5.0   -6.5
+swings in it           jbuild swings     67.8   60.4   68.4   70.2   65.0   60.7   76.7   79.5
+                              less MLB   -0.1   +0.4   +0.5   +0.4   +0.5   +0.7   +0.5   +0.7
+swings off it, two strikes jhead  swings     40.4   44.8   41.5   39.5   39.4   35.9   36.8   34.6
+                              less MLB   +4.5  +14.7   +3.0   -3.5   -2.3   -5.8   -5.2   -7.3
+swings off it, two strikes jbuild swings     35.4   30.3   39.2   43.4   42.4   42.6   42.1   41.8
+                              less MLB   -0.5   -0.0   +0.7   +0.3   +0.6   +0.9   +0.1   +0.1
+swings in it, two strikes jhead  swings     88.7   89.0   88.8   88.1   88.1   87.7   88.2   87.2
+                              less MLB   -0.0   +8.4   -1.6   -2.8   -1.4   -1.3   -3.2   -4.2
+swings in it, two strikes jbuild swings     88.3   81.5   89.7   90.9   89.0   88.9   92.2   92.4
+                              less MLB   -0.5   +0.8   -0.7   -0.0   -0.5   -0.2   +0.8   +0.9
+whiffs a swing, %      jhead            21.5   13.7   23.0   33.0   31.9   31.5   30.5   34.2
+whiffs a swing, %      jbuild           21.7   13.8   22.8   33.3   31.4   31.7   30.7   34.5
+                       MLB 2024-26      21.9   13.7   22.9   33.5   31.5   31.7   31.1   34.5
+chase, plain, %        jhead            28.0   30.3   28.0   29.8   29.8   26.4   28.1   27.6
+chase, plain, %        jbuild           24.5   23.6   27.1   32.7   30.8   29.6   33.2   34.7
+                       MLB 2024-26      25.0   24.9   27.6   32.6   30.8   30.0   34.1   35.7
+run value a 100        jhead           +0.03  -0.25  -0.20  -0.17  -0.13  +0.21  +0.37  +0.26
+run value a 100        jbuild          +0.23  -0.07  -0.06  -0.30  -0.27  -0.05  +0.14  -0.08
+                       MLB 2024-26     -0.04  -0.23  -0.05  -0.14  -0.08  +0.21  +0.11  -0.17
+                       MLB 2021-26    -0.11..+0.26 -0.29..+0.10 -0.17..-0.00 -0.31..-0.05 -0.57..-0.03 -0.10..+0.26 +0.03..+0.26 -0.65..-0.10
+wOBA in play           jhead           0.337  0.348  0.343  0.286  0.269  0.272  0.288  0.259
+wOBA in play           jbuild          0.345  0.355  0.348  0.283  0.262  0.262  0.285  0.255
+                       MLB 2024-26     0.343  0.358  0.355  0.300  0.281  0.290  0.290  0.263
+                                          jhead   jbuild   MLB 2024-25
+strikeouts looking, % of batters           4.79     4.80   5.24   change +0.01 (se 0.02)
+strikeouts swinging                       17.43    17.49   17.16   change +0.06 (se 0.03)
+strikeouts                                22.22    22.30   22.40   change +0.07 (se 0.04)
+spread of hitters: chase                   5.78     5.73   5.54   change -0.06 (se 0.04)
+spread of hitters: strikeouts              6.14     6.09   5.59   change -0.05 (se 0.04)
+a SD of Discipline, wOBA x 1,000           6.48     7.03   nan   change +0.54 (se 0.45)
+a SD of Command                            8.43     8.66   nan   change +0.23 (se 0.41)
