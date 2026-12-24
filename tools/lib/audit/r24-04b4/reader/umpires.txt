@@ -34,4 +34,4 @@
   2025: swings 44.74, whiffs 21.62; pitches off the side 7.29 %; hit batters 226; mean height of pitches 27.87 in, spread of place across 9.88 in
   2026: swings 45.30, whiffs 19.25; pitches off the side 6.16 %; hit batters 239; mean height of pitches 27.04 in, spread of place across 9.83 in
 5. Every home park: side edge 2025 less 2024, inches
-  1 parks: mean -0.46, spread nan, moved in 1 of 1
+  30 parks: mean -0.46, spread 0.11, moved in 30 of 30

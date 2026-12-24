@@ -22,7 +22,7 @@ def one(j):
     for n, t in (('f', tf), ('m', tc)): o['z' + n] = (o['rz'] + z(t) - z(tr)).astype('f4'); o['x' + n] = (o['rx'] + x(t) - x(tr)).astype('f4')
     o['sw'] = ds.isin(SW).values; o['cs'] = (ds == 'called_strike').values; o['hb'] = (ds == 'hit_by_pitch').values; o['wh'] = ds.isin({'swinging_strike','swinging_strike_blocked','foul_tip'}).values; o['ip'] = (ds == 'hit_into_play').values; o['ok'] = (ds.isin(SW | TK)).values
     o['auto'] = ds.isin({'automatic_ball'}).values; o['ev'] = ev.map({'walk': 1, 'intent_walk': 2, 'strikeout': 3, 'strikeout_double_play': 3, 'hit_by_pitch': 4, 'home_run': 5}).fillna(ev.ne('').astype(int) * 6).values.astype('i1'); o['trunc'] = (ev == 'truncated_pa').values
-    o['park'] = d.home_team.astype(str).values.astype('U3'); return {k: (np.asarray(v_).astype(bool) if np.asarray(v_).dtype == object else np.asarray(v_)) for k, v_ in o.items()}
+    o['park'] = np.array(d.home_team.astype(str).tolist(), 'U3'); return {k: (np.asarray(v_).astype(bool) if np.asarray(v_).dtype == object and k != 'park' else np.asarray(v_)) for k, v_ in o.items()}
 if __name__ == '__main__':
     J = [(f'{C}/{m["file"]}', m['sha256'], int(k[:4])) for f in sorted(glob.glob(C + '/manifest-sc*.json')) for k, m in json.load(open(f))['months'].items()]
     with ProcessPoolExecutor(2) as p: P = [x for x in p.map(one, J) if x]
