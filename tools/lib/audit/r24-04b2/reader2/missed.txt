@@ -1,0 +1,15 @@
+
+today: hit batters per 1,000 pitches, thirds of walk rate [np.float64(2.4), np.float64(2.6), np.float64(3.0)]; pitches 1.6 ft or more inside, % [np.float64(1.48), np.float64(1.51), np.float64(1.62)]; walk % [np.float64(5.4), np.float64(8.1), np.float64(11.8)]; link of hit-batter and walk rates between pitchers 0.23
+  hit batters by type, same / other side: FF 2.3/2.4 SI 1.6/1.8 FC 2.0/1.9 SL 3.3/2.9 ST 3.7/2.7 CU 3.4/2.7 CH 3.3/3.5 FS 3.6/4.3 | ahead 0-1,0-2,1-2: 5.7 others 1.3
+  two strikes, % in the top third or above: SL 21.8 ST 22.1 CU 16.5 CH 16.5 FS 14.2 | of those, in the zone 34.4 | swings and misses on low ones below the zone, a pitch 21.0
+  strikes % by count: 0-0 61.7 0-1 61.5 0-2 58.6 1-0 65.5 1-1 66.1 1-2 62.8 2-0 67.8 2-1 70.2 2-2 69.1 3-0 62.8 3-1 71.9 3-2 76.2
+
+point: hit batters per 1,000 pitches, thirds of walk rate [np.float64(2.4), np.float64(3.0), np.float64(4.0)]; pitches 1.6 ft or more inside, % [np.float64(1.5), np.float64(1.77), np.float64(2.11)]; walk % [np.float64(5.0), np.float64(7.7), np.float64(11.1)]; link of hit-batter and walk rates between pitchers 0.31
+  hit batters by type, same / other side: FF 2.4/3.6 SI 4.0/2.8 FC 0.2/7.1 SL 0.4/6.6 ST 1.6/10.4 CU 1.4/4.6 CH 4.9/1.0 FS 4.5/1.3 | ahead 0-1,0-2,1-2: 4.8 others 2.4
+  two strikes, % in the top third or above: SL 6.8 ST 8.3 CU 6.1 CH 8.6 FS 8.1 | of those, in the zone 45.2 | swings and misses on low ones below the zone, a pitch 20.7
+  strikes % by count: 0-0 61.9 0-1 62.5 0-2 59.4 1-0 65.7 1-1 66.6 1-2 63.5 2-0 67.9 2-1 70.4 2-2 69.9 3-0 63.3 3-1 72.7 3-2 76.7
+
+MLB: hit batters per 1,000 pitches, thirds of walk rate [np.float64(2.4), np.float64(2.8), np.float64(2.9)]; pitches 1.6 ft or more inside, % [np.float64(1.34), np.float64(1.39), np.float64(1.5)]; walk % [np.float64(5.4), np.float64(7.7), np.float64(10.5)]; link of hit-batter and walk rates between pitchers 0.12
+  hit batters by type, same / other side: FF 3.2/1.7 SI 7.2/1.3 FC 0.9/3.5 SL 0.9/4.0 ST 1.7/7.9 CU 2.2/3.8 CH 4.7/0.3 FS 5.5/0.6 | ahead 0-1,0-2,1-2: 3.5 others 2.5
+  two strikes, % in the top third or above: SL 10.6 ST 11.0 CU 9.3 CH 8.8 FS 9.4 | of those, in the zone 46.0 | swings and misses on low ones below the zone, a pitch 20.9
+  strikes % by count: 0-0 62.1 0-1 59.7 0-2 53.7 1-0 66.3 1-1 65.5 1-2 61.2 2-0 69.1 2-1 70.8 2-2 69.0 3-0 66.6 3-1 72.5 3-2 77.0

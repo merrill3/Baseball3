@@ -9,12 +9,12 @@ def finish(d, bot, top):                                            # u: feet to
 def engine(D, arm, seeds):
     a = np.concatenate([np.fromfile(f'{D}/{arm}-{s}.pit', DT) for s in seeds]); d = {k: a[k] for k in DT.names if k not in ('f', 'o')}; f = a['f']
     for k, m in (('sw',1),('wh',2),('ip',4),('pa',8),('bb',16),('k',32),('hb',64)): d[k] = (f & m) > 0
-    d['seed'] = np.concatenate([np.full(os.path.getsize(f'{D}/{arm}-{s}.pit') // 24, s) for s in seeds]); return finish(d, 1.6, 3.5)
+    d['seed'] = np.concatenate([np.full(os.path.getsize(f'{D}/{arm}-{s}.pit') // 24, s) for s in seeds]); d['cs'] = d['cs'] == 1; return finish(d, 1.6, 3.5)
 def mlb(f, years, extra=()):                                         # regular pitches with a place; bunts, pitchouts and automatic calls out
     q = pd.read_pickle(f); q = q[q.y.isin(years) & q.pitch_type.isin(list(NAME)) & (q.balls < 4) & (q.strikes < 3) & (q.bunt != 1) & ~q.description.isin(['pitchout','automatic_ball','automatic_strike','swinging_pitchout','foul_pitchout'])].dropna(subset=['plate_x','plate_z','sz_top','sz_bot'])
     ds, ev = q.description.astype(str).values, q.events.astype(str).values; n = lambda c: q[c].values
     d = dict(px=n('plate_x').astype('f4'), z=n('plate_z').astype('f4'), pid=n('pitcher'), bid=n('batter'), t=q.pitch_type.astype(str).map(NAME).values.astype('u1'), b=n('balls').astype('u1'), s=n('strikes').astype('u1'), sl=(q.stand.astype(str).values == 'L').astype('u1'), tl=(q.p_throws.astype(str).values == 'L').astype('u1'),
-        sw=n('swing') == 1, wh=n('whiff') == 1, ip=n('inplay') == 1, cs=ds == 'called_strike', hb=ds == 'hit_by_pitch', bb=ev == 'walk', k=np.char.startswith(ev, 'strikeout'), y=n('y'))
+        sw=n('swing') == 1, wh=n('whiff') == 1, ip=n('inplay') == 1, cs=ds == 'called_strike', hb=ds == 'hit_by_pitch', bb=ev == 'walk', k=np.isin(ev, ['strikeout', 'strikeout_double_play']), y=n('y'))
     for c in extra: d[c] = n(c)
     return finish(d, n('sz_bot') - R, n('sz_top') + R)
 def cell(d):                                                          # count x type group x 2-D place
@@ -23,3 +23,10 @@ NC = 12 * 3 * 2 * 21 * 28
 def surface(d, w=None):                                               # swing chance by cell, thin cells leaning on the same place over both sides, then all counts with the same strikes
     c = cell(d); n = np.bincount(c, w, NC).reshape(4, 3, 3, 2, 21, 28); s = np.bincount(c, d['sw'] * (1. if w is None else w), NC).reshape(n.shape)
     p0 = (s.sum((0, 1, 2, 3)) + 1) / (n.sum((0, 1, 2, 3)) + 2); f = lambda a, ax: a.sum(ax, keepdims=True); p1 = (f(s, (0, 3)) + 20 * p0) / (f(n, (0, 3)) + 20); p2 = (f(s, 3) + 20 * p1) / (f(n, 3) + 20); return ((s + 20 * p2) / (n + 20)).ravel()
+# A finer one: all eight types, bins that start at the zone's edges, thin cells leaning on type by strikes, then type group.
+OUT = [.15, .3, .45, .65, .9, 1.3]; IN = [.13, .38, .62]; UE = np.array(sorted([W + o for o in [0] + OUT] + [-W - o for o in [0] + OUT] + IN + [-i for i in IN])); VE = np.array(sorted([1 + o for o in [0] + OUT] + [-1 - o for o in [0] + OUT] + [.2, .5, .8, -.2, -.5, -.8])); NU, NV = len(UE) + 1, len(VE) + 1; N2 = 12 * 8 * 2 * NU * NV
+def cell2(d): return (((d['c'] * 8 + d['t']) * 2 + d['same']) * NU + np.searchsorted(UE, d['u'])) * NV + np.searchsorted(VE, d['v'])
+def surface2(d, k=15, what='sw', on=None):
+    c = cell2(d); w = None if on is None else d[on] * 1.; n = np.bincount(c, w, N2).reshape(4, 3, 8, 2, NU, NV); s = np.bincount(c, d[what] * (1. if w is None else w), N2).reshape(n.shape); fast = np.array([[1 if TG[a] == TG[b] else 0 for b in range(8)] for a in range(8)], float)
+    g = lambda a: np.einsum('bstduv,qt->bsqduv', a, fast); f = lambda a, ax: a.sum(ax, keepdims=True); p0 = (f(s, (0, 1, 2, 3)) + 1) / (f(n, (0, 1, 2, 3)) + 2)
+    p = (f(g(s), (0, 3)) + k * p0) / (f(g(n), (0, 3)) + k); p = (f(s, (0, 3)) + k * p) / (f(n, (0, 3)) + k); p = (f(s, 3) + k * p) / (f(n, 3) + k); return ((s + k * p) / (n + k)).ravel()

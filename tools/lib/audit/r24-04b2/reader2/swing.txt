@@ -1,0 +1,55 @@
+MLB by year: swings off the plate and in the zone, %, as they were; then with every year's swing rates on the six years' own pitches (place, type group, count, side)
+  2021: chase 27.57, zone swing 67.97 | like for like: chase 28.98, zone swing 67.82, chase with two strikes 40.19
+  2022: chase 29.08, zone swing 67.51 | like for like: chase 29.52, zone swing 67.55, chase with two strikes 40.45
+  2023: chase 28.52, zone swing 67.09 | like for like: chase 28.77, zone swing 66.94, chase with two strikes 39.25
+  2024: chase 28.43, zone swing 67.63 | like for like: chase 28.69, zone swing 67.46, chase with two strikes 38.80
+  2025: chase 28.08, zone swing 66.72 | like for like: chase 27.83, zone swing 66.33, chase with two strikes 37.40
+  2026: chase 30.31, zone swing 66.54 | like for like: chase 30.87, zone swing 66.74, chase with two strikes 41.43
+
+MLB 2024-25. Chase %: today's pitches -> the point's pitches
+  our hitters, as played      28.42 -> 29.19   (+0.77)
+  our hitters (today's rates) 28.65 -> 28.87   (+0.22)
+  MLB's hitters at the places 27.65 -> 28.87   (+1.21);   on MLB's own pitches 28.26
+  zone swing: ours as played 68.52 -> 68.71; MLB's hitters 65.68 -> 67.15; MLB's own 67.17
+  by count: pitches off the plate per 100 pitches | our chase today, point | MLB's hitters at the point's places | ours less MLB's at today's, the point's | zone swings, ours less MLB's at the point
+    0-0   12.0 | 16.0 16.4 | 16.5 | -0.1 -0.1 | -0.3
+    0-1    7.1 | 28.3 29.8 | 29.5 | +1.3 +0.3 | +2.6
+    0-2    4.9 | 37.8 38.8 | 34.9 | +5.3 +3.9 | +4.1
+    1-0    4.4 | 21.7 22.3 | 22.1 | -0.2 +0.2 | +3.2
+    1-1    4.8 | 30.6 31.2 | 30.6 | +0.1 +0.7 | +1.4
+    1-2    6.0 | 39.0 40.0 | 39.1 | +2.8 +0.9 | +2.4
+    2-0    1.4 | 20.2 21.0 | 20.6 | -0.3 +0.4 | +2.8
+    2-1    2.1 | 29.9 30.5 | 31.7 | -2.0 -1.2 | +4.4
+    2-2    4.1 | 40.5 41.8 | 43.2 | -0.5 -1.4 | +1.0
+    3-0    0.4 | 2.9 3.2 | 7.3 | -4.5 -4.1 | -3.6
+    3-1    0.8 | 25.8 27.2 | 27.4 | -1.5 -0.2 | +2.0
+    3-2    1.9 | 41.3 42.1 | 44.6 | -0.9 -2.5 | +0.7
+  by where it misses (share of pitches off the plate: today, point, MLB) | our chase at the point, MLB's hitters there, ours less MLB's | by type group
+    low    0.00-0.25 ft:  13.3   9.4   9.1 | 46.5 45.5 +1.0 | fast +17.0 (n 11k), breaking -6.3 (n 13k), off-speed -9.5 (n 7k)
+    low    0.25-0.50 ft:  12.2   7.9   7.3 | 32.5 37.5 -5.0 | fast +10.0 (n 7k), breaking -10.9 (n 12k), off-speed -10.4 (n 7k)
+    low    0.50-1.00 ft:  15.3   9.7   9.3 | 19.5 25.8 -6.3 | fast +3.2 (n 6k), breaking -9.7 (n 17k), off-speed -6.9 (n 10k)
+    low    1.00-9.00 ft:   6.0   4.4   6.0 | 8.6 10.6 -2.0 | fast -2.7 (n 1k), breaking -2.5 (n 9k), off-speed -0.9 (n 4k)
+    high   0.00-0.25 ft:   5.8   6.0   5.9 | 46.9 43.5 +3.5 | fast +1.3 (n 18k), breaking +18.1 (n 1k), off-speed +16.4 (n 0k)
+    high   0.25-0.50 ft:   4.3   4.4   4.4 | 30.6 26.1 +4.5 | fast +3.7 (n 13k), breaking +9.9 (n 1k), off-speed +7.4 (n 0k)
+    high   0.50-1.00 ft:   4.6   4.4   4.6 | 13.9 10.5 +3.5 | fast +3.7 (n 12k), breaking +2.5 (n 1k), off-speed +1.9 (n 1k)
+    high   1.00-9.00 ft:   1.7   1.4   2.1 | 2.5 1.2 +1.3 | fast +1.8 (n 3k), breaking -0.2 (n 0k), off-speed +0.2 (n 0k)
+    inside 0.00-0.25 ft:   5.5   6.4   6.8 | 52.9 51.5 +1.3 | fast +1.0 (n 15k), breaking +0.5 (n 5k), off-speed +6.3 (n 1k)
+    inside 0.25-0.50 ft:   3.6   4.8   4.6 | 37.3 35.3 +2.0 | fast +2.4 (n 11k), breaking -0.3 (n 4k), off-speed +5.2 (n 1k)
+    inside 0.50-1.00 ft:   4.0   5.1   4.2 | 20.2 17.3 +2.9 | fast +3.5 (n 11k), breaking +2.0 (n 5k), off-speed +1.6 (n 1k)
+    inside 1.00-9.00 ft:   1.6   1.8   1.2 | 6.5 3.9 +2.6 | fast +2.0 (n 3k), breaking +3.7 (n 2k), off-speed +1.1 (n 0k)
+    away   0.00-0.25 ft:   8.6  11.0  11.8 | 41.9 41.3 +0.6 | fast +6.5 (n 20k), breaking -2.6 (n 12k), off-speed -13.9 (n 5k)
+    away   0.25-0.50 ft:   6.1   8.9   9.0 | 27.5 26.6 +0.9 | fast +6.8 (n 15k), breaking -2.5 (n 10k), off-speed -9.8 (n 5k)
+    away   0.50-1.00 ft:   5.7  10.3   9.5 | 14.8 13.6 +1.2 | fast +4.2 (n 15k), breaking +0.6 (n 14k), off-speed -4.4 (n 6k)
+    away   1.00-9.00 ft:   1.8   4.1   4.1 | 6.4 4.3 +2.1 | fast +1.1 (n 4k), breaking +3.5 (n 7k), off-speed -0.1 (n 2k)
+
+MLB 2021-25. Chase %: today's pitches -> the point's pitches
+  our hitters, as played      28.42 -> 29.19   (+0.77)
+  our hitters (today's rates) 28.65 -> 28.87   (+0.22)
+  MLB's hitters at the places 27.83 -> 29.24   (+1.41);   on MLB's own pitches 28.34
+  zone swing: ours as played 68.52 -> 68.71; MLB's hitters 65.93 -> 67.41; MLB's own 67.38
+
+MLB 2024-26. Chase %: today's pitches -> the point's pitches
+  our hitters, as played      28.42 -> 29.19   (+0.77)
+  our hitters (today's rates) 28.65 -> 28.87   (+0.22)
+  MLB's hitters at the places 28.46 -> 29.75   (+1.29);   on MLB's own pitches 28.97
+  zone swing: ours as played 68.52 -> 68.71; MLB's hitters 65.59 -> 67.10; MLB's own 66.96

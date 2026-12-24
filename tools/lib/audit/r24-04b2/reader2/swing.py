@@ -1,6 +1,6 @@
 # Question 2: how often hitters swing off the plate at like places, MLB and the engine; and what each set of hitters would do with each engine's pitches.   python3 -I swing.py PIT_DIR MLB.pkl
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from com import *
-D, P = sys.argv[1:3]; SE = range(104, 110); E = {a: engine(D, a, SE) for a in ('today', 'point')}; M6 = mlb(P, range(2021, 2027)); sub = lambda d, m: {k: v[m] for k, v in d.items()}
+D, P = sys.argv[1:3]; SE = [s for s in range(104, 110) if os.path.exists(f"{D}/point-{s}.pit")]; E = {a: engine(D, a, SE) for a in ('today', 'point')}; M6 = mlb(P, range(2021, 2027)); sub = lambda d, m: {k: v[m] for k, v in d.items()}
 pc = lambda d, m: 100 * d['sw'][m].mean()
 print('MLB by year: swings off the plate and in the zone, %, as they were; then with every year\'s swing rates on the six years\' own pitches (place, type group, count, side)')
 allc = cell(M6); S6 = surface(M6)
