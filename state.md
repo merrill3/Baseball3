@@ -11893,3 +11893,153 @@ Neither layer alone was ready to be sent, and neither has been read on new seaso
 - **Flag 1: I don't take the session's pick yet.** It leans on called third strikes being 0.5 short. That is against MLB 2024-25; our umpire is set to 2025, and 484b put the umpire's own share at 0 to 0.1 there.
 - **Where the 0.61 to MLB is, by the report's own table:** too few batters reach two strikes (52.4 %, MLB 53.1), about 0.29; of those, too few strike out (41.6 %, MLB 42.2), about 0.32. **The first half is early counts:** 43.1 % put the ball in play before two strikes, MLB 42.4. That may be this step's own business, and nobody has looked at why.
 - **Next:** an independent reader (`docs/overhaul/r24/04b9-reader.md`, report 491), then the second and last try before the third-try rule.
+
+## 491. The second reader on step 4b9: 490 is true, but the umpire isn't the cause; try again with one strike mended (Dec 24, 2026; a cloud session on `claude/r24-04b9-reader`)
+**Verdict: 490's result stands. Its pick doesn't.** Against 2025, the year our umpire is set to, his calls are worth **-0.05** of strikeouts at our places. Mending him first would not bring the line back.
+
+**The second try I recommend: the same point with one strike mended** (one new foul number, one spread number), and four-seamers' `lift` following. I played the first part: no line missed on 20 seasons. **My chance that the full try passes on 24 new seasons: about 70 %.** With the played numbers alone, about 60 %.
+
+*Measured* unless marked *judgment* or *arithmetic*. `js/` is unchanged.
+
+🚩 **To rule:**
+1. **One more foul number,** `SWING.fairShare.one`. You had ruled "no sixth".
+2. **Four-seamers' `lift` may follow** (+0.2 degrees, not played), only to hold today's ground balls.
+3. **The bar for freezing.** The lines are so near that the tool may never say 85 %. Decide before the try what happens at 75.
+4. **The umpire's step (4b11) shouldn't be counted on for strikeouts.** It mends where he calls, not how many.
+
+### 1. Is 490 right? Yes
+- **The judge again:** the same one miss, to the last digit. A replay of seed 329, both engines, equals the stored season in every value but the rule's stamp.
+- **The two-strike table by my own code:** MLB within 0.03, ours (12 of its 24 seasons) within 0.12, on every row but two. Swings with two strikes and looks a take come out 0.2 to 0.4 higher for both sides, because I leave hit batters out of the takes. The gaps are the same.
+- **Populations hardly matter.** MLB's strikeouts are 22.40 % with everybody in, 22.46 without intentional walks, 22.40 without bunts too, 22.45 without position players pitching as well. Foul tips count as misses in MLB's data and in the target our misses were fitted to.
+- **Two rulers in one rule.** All strikeouts are held to 2024 and 2025 (22.40), strikeouts looking and the umpire to 2025 alone. 2025's own total is 22.29, so 0.11 of the 0.61 is 2024. The floor stays all the same.
+- **No choice after a result that changes the verdict.** The limits on single cells were set after the arithmetic, and `plan.md` says so. Freezing with two rounds unused was a mistake of judgment, not of honesty.
+
+### 2. Where the 0.61 is
+A chain of the 12 counts: each part switched from ours to MLB's, averaged over every order, so the parts add up. Seeds 332 to 337, where the gaps are a little larger than on the read. Strikeouts, % of batters:
+
+| What is switched to MLB's | Against 2024-25 | 2025 | 2024 |
+|---|---|---|---|
+| Early: places thrown | -0.14 | -0.08 | -0.19 |
+| **Early: swings** | **+0.16** | **+0.24** | +0.06 |
+| Early: the umpire's calls | +0.21 | **-0.04** | +0.45 |
+| **Early: misses** | **+0.09** | **+0.11** | +0.07 |
+| **Early: fouls** | **+0.11** | **+0.06** | +0.18 |
+| Two strikes: places | +0.19 | +0.16 | +0.12 |
+| Two strikes: swings | +0.02 | +0.01 | +0.02 |
+| Two strikes: the umpire's calls | +0.16 | **-0.01** | +0.33 |
+| Two strikes: misses | -0.08 | +0.09 | -0.18 |
+| Two strikes: fouls | +0.05 | +0.05 | +0.06 |
+| **All** | **+0.76** | **+0.60** | +0.93 |
+
+- **Why strikeouts fell:** today's hitters foul off too much early, and that is worth +0.48 of strikeouts. The point rightly takes it away, then goes a little past: fouls with one strike are now 0.6 to 0.8 points too few.
+- **Early counts are three small things, not one:** swings, misses and fouls, all inside their lines. The places thrown pull the other way.
+- **Early swings are too many** by 0 to 0.7 of a point by count against both years, 0.4 to 1.9 against 2025. MLB's own two seasons are a whole point apart there, so I wouldn't build on it. *Judgment.*
+
+**Called third strikes: 484b is right, 490 isn't.** The umpire gives +0.78 against 2024, +0.37 against both years, **-0.05 against 2025** (+0.01 on three other seeds). At like places MLB's umpires called about 2 points fewer strikes early in the count in 2025 than in 2024, and 0.8 fewer with two strikes. What is short in strikeouts looking comes from places and swings with two strikes.
+- **What 4b11 can honestly bring: 0, give or take 0.1.** His faults by side are real and cancel: against 2025 ours calls 4 to 6 points too few just off the outside edge, 5 to 7 too few just inside the sides, and 6 to 13 too many just inside the top and bottom.
+
+### 3. The second try
+**The numbers to start from: `reader/mend-c.json` and one more.** `reader/one.patch` goes on top of `trial.patch`.
+
+| | The point | **The try** |
+|---|---|---|
+| `SWING.fairShare.one`, x the fair part with one strike | none (1) | **0.989** |
+| `SWING.oneStrike`, the spread | 1.0534 | **1.0581** |
+| `TYPE.FF.lift`, degrees (not played) | 6 | **6.2** |
+
+Everything else stays. **Why one strike only:** it is the one place where the point's balls in play are too many while its fouls and misses are too few.
+
+| Mend c, 20 seasons (104 to 111, 116 to 127) | Today | **Mend c** | Line |
+|---|---|---|---|
+| One strike, less MLB: fouls; misses; in play | +1.12; -0.20; -1.05 | **-0.18; -0.22; -0.15** | |
+| All strikeouts | 22.19 | **21.99** | 21.83 to 22.97 |
+| Looking | 4.82 | **4.76** | at least 4.72 |
+| Ground balls by type, average miss | 1.45 | **1.51** | at most 1.55 |
+| Misses by place; fouls by type; in play by type | | **46; 42; 55 % of today's** | 50; 50; 60 |
+| Runs; walks; BABIP | 4.46; 8.45; .2912 | **4.52; 8.44; .2931** | all inside |
+
+**Seeds 104 to 115 flatter every arm,** as 487 and 490 saw:
+
+| Less today, same seeds | Strikeouts | Looking |
+|---|---|---|
+| The point: seeds it was chosen on; the read | -0.19; **-0.37** | -0.02; **-0.08** |
+| Mend c: 104 to 111; seeds the point never saw | -0.13; **-0.24** | 0.00; **-0.10** |
+
+So the tool gives mend c 74 % on all 20 seasons, but only 26 % from the 12 new ones, and 12 are few. My 60 and 70 % are *judgment*, between the two.
+
+**The other ways:**
+
+| | Chance (*judgment*) | |
+|---|---|---|
+| **a.** Early contact mended | **70 %** | The try above. A stronger form (mend a, 16 seasons) took strikeouts to 22.18, but put too little in play (50.4 % against 50): 28 % by the tool |
+| **b.** The two-strike spread alone | 55 % | *Arithmetic,* not played: +0.19 of strikeouts, but two-strike misses, already 0.3 to 0.45 too many, go to 0.55 to 0.75 (line 0.68). It passes for a false reason |
+| **c.** The umpire first or with it | no better than the point (25 %) | He adds nothing against 2025, and brings his own lines |
+| **d.** Misses alone; fouls alone | 50 %; 30 % | Misses alone need `lift` too, and keep today's early fouls, the cover. Fouls alone sit at the limit on balls in play |
+| **e.** Early swings by count | not judged | A later spare, if the strikeouts still miss; not this step's |
+
+**How to play it:** refit nothing first. Play the try on **329 to 352** (spent, never fitted on; today's side is stored), look, then freeze or stop. Read on **377 to 400**, and keep 353 to 376 for the build.
+
+**Lines too near for a fair chance:**
+- **Strikeouts looking.** It may fall 0.10; on new seeds the point fell 0.08 and mend c 0.10, with an error of 0.02. It is wider than its noise, but it punishes taking a cover away. This is the line I fear most.
+- **Ground balls by type, the average.** Its limit is about two errors of noise and nothing more. Four-seamers' ground balls rose in every arm (+0.2 to +0.5; mostly under 0.3): that is why I want their `lift` to follow.
+- **All strikeouts.** 24 seasons have an error of 0.09 on this total. A fair try must truly sit at 21.95 or more. The same total is also judged a second time as `g K%`.
+- No limit is narrower than its noise.
+
+### 4. What everyone missed
+**1. Height and pitch type together: the largest gap I found, and no line reads it.** Plain counts, no model, pitches over the plate, % of swings missed:
+
+| | High, just off | High, just in | Low, just in | Low, just off |
+|---|---|---|---|---|
+| Four-seamers: MLB 2025 | 41 | 29 | **9** | **16** |
+| Ours, the point | 35 | 24 | **26** | **38** |
+| Changeups, splitters: MLB 2025 | 26 | 19 | 32 | 46 |
+| Ours, the point | 38 | 25 | 25 | 41 |
+
+- MLB's fastballs are hard to hit high and easy low; slow pitches the other way round. Ours are nearly the same at both ends.
+- **That is why the high edge won't move:** the five place numbers serve every type at once, so they settle between two opposite faults. It is as old as today's engine, not this step's doing.
+- **One number points the right way, but isn't enough** (*arithmetic, one season*): the high and low edges moved by 0.1 ft, by how much each type rises, take the high edge from -4.1 and -6.4 to -0.7 and -4.4. Four-seamers just inside the low edge only go from +15 to +12, and the average gap by place and type from 3.5 to 3.3. The spread wasn't refitted with it. So it is its own step after this one, measured first. Fouls have the same fault.
+
+**2. Low sliders** are nearly right now (-1.3 just off, -1.0 just in). What is left is the middle (+3.5), the far low ones (-5.5) and off two edges (-8.2).
+
+**3. Changeups' run value is the foul layer's doing.** Fouls alone take it from 0.17 to 0.36; misses alone leave it at 0.15. `trial.patch` divides by the share (`offB / fs`), so every ball added in play is hit as well as the old ones. Sliders and changeups got the biggest share and both rose 0.16. Fine for this step, but 4b12 must know it starts higher.
+
+**4. Hit batters** don't move (3.17 a 1,000 pitches; MLB 2.77) and don't touch strikeouts. They stay with 4b10.
+
+### 5. The case against my try
+- It moves strikeouts by only 0.12. On new seeds it still loses 0.24 to today.
+- It needs a number you had ruled out, and a `lift` nobody has played.
+- Its numbers come from 104 to 115, the flattering seeds. The gaps on the read were larger, so they are, if anything, too small.
+- If looking misses, that is the third try, for a line this step can't mend.
+- **What would change my mind:** strikeouts under 21.95 or looking more than 0.08 under today on 329 to 352. Then stop, and send misses alone.
+
+### 6. What I expected
+| | Odds | Right? |
+|---|---|---|
+| The same one miss | 98 % | yes |
+| My table within 0.1 on every row | 80 % | **no:** two rows are 0.2 to 0.4 off, by definition |
+| No choice after a result that changes the verdict | 90 % | yes |
+| Early balls in play are more places and swings than fouls and misses | 60 % | yes against 2025, about even against both years |
+| Called strikes are part of the missing two-strike counts | 65 % | only against 2024 |
+| The umpire under 0.3 against 2025; 0.3 or more against both | 75; 60 % | yes, both |
+| With two strikes, places and calls are short, not misses or fouls | 60 % | mostly: places are, calls only against 2024 |
+| The two-strike spread alone passes, falsely | 60 % | not played |
+| Some honest try gets 80 % | 55 % | **no,** I say 70 |
+| Mend a misses no line; mend c misses none | 65; 75 % | **no;** yes |
+
+### Claude's defaults
+- The chain, my own trees for each chance, and Shapley's mean over orders.
+- Replaying only 329 to 340, both engines, for the pitches (24 replays, not counted as mends).
+- Stopping mend a at 16 seasons and dropping mend b, to have 20 for mend c.
+- The mends' numbers from 104 to 115 only.
+- A position player pitching: hardest pitch in a game under 82 mph.
+
+### Not verified
+- **Four-seamers' `lift` at 6.2:** an estimate, no season.
+- Mend b, and misses alone with `lift`: arithmetic or the trial's own seasons only.
+- The split treats all batters in a count alike, and uses six seasons. Another three gave the same picture, each part within 0.09.
+- The build's guards on any point: tests, ladders, worth, old save, season time.
+- No test suite was run: only reading tools and this report were added.
+
+**How to test:** `tools/lib/audit/r24-04b9/reader/`: the head of each script says how to run it. Results in `out/`: `twostrike`, `split-*`, `gaps-point`, `gaps-point-25`, `years`, `slope`, `mend-a`, `mend-c`, `mends-k`, `tight`, `typeplace`, `high`, `tilt`.
+**Seasons played:** mends 36 of 36: a on 104 to 119, c on 104 to 111 and 116 to 127. Replays: 329 to 340. **353 to 376 are unplayed.**
+**Next:** the architect rules on the four flags.

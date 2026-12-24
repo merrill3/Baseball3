@@ -1,0 +1,8 @@
+# Can one number carry the height x type gap? A fastball's edges for a miss moved: high nearer, low farther by t x (the type's rise, four-seamers 1, changeups and curves below 0). Arithmetic on the point's swings; an illustration for a later step, not a fit.   SCR=.. python3 tilt.py PIT_DIR SEED
+import sys, os; H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H + '/..', H]
+import arith9 as A; import numpy as np
+d = A.eng(sys.argv[1], 'jbuild', [int(sys.argv[2])]); A.REACH = np.ones(8); A.SHARE = np.ones(3); o = A.Swings(d, 3); d = o.d; w = np.array([1, .1, .35, -.25, -.35, -.6, -.7, -.5])[d['t']]; v0 = d['v'].copy(); P = A.places(d)
+C = [(k, t) for k in P for t in range(8)]; cells = [P[k] & (d['t'] == t) for k, t in C]; n = np.array([c.sum() for c in cells])
+for t in (0, .1, .2, .3, .4, .5):
+    d['v'] = v0 + t * w * np.where(d['up'], 1, -1); m, f = o.run(side=(-.4967, -.2648), height=(-.1524, -.1322), round=1.2689, share=np.ones(3)); d['v'] = v0; g = np.array([100 * (m - o.pm)[c].mean() if c.sum() > 50 else 0 for c in cells]); q = lambda k, ty: '%+.1f' % (100 * (m - o.pm)[P[k] & np.isin(d['t'], ty)].mean())
+    print('t %.1f ft: average gap by place and type %.2f; by place alone %.2f | four-seamers high in %s, low in %s, low off %s | changeups high off %s, low in %s | high edge, all types: off %s, in %s | all misses %.2f' % (t, abs(g) @ n / n.sum(), sum(abs(100 * (m - o.pm)[z].sum()) for z in P.values()) / len(m), q('high, just in', [0]), q('low, just in', [0]), q('low, just off', [0]), q('high, just off', [6]), q('low, just in', [6]), q('high, just off', range(8)), q('high, just in', range(8)), 100 * m.mean()))

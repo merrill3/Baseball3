@@ -1,0 +1,7 @@
+check: misses 25.38 worked out 25.37; fouls 51.00, 51.12
+no +0.02                   misses +0.70 +0.00 +0.00 | fouls of contact +0.24 +0.00 +0.00 | reach two +0.19, K +0.08 (looking +0.02), walks +0.02, all in play -0.11
+one +0.02                  misses +0.00 +0.65 +0.00 | fouls of contact +0.00 +0.24 +0.00 | reach two +0.31, K +0.13 (looking +0.03), walks +0.03, all in play -0.16
+two +0.02                  misses +0.00 +0.00 +0.57 | fouls of contact +0.00 +0.00 +0.25 | reach two +0.00, K +0.37 (looking -0.01), walks -0.01, all in play -0.36
+f1 -0.02                   misses +0.00 +0.00 +0.00 | fouls of contact +0.00 +0.72 +0.00 | reach two +0.33, K +0.14 (looking +0.03), walks +0.03, all in play -0.17
+f2 -0.02                   misses +0.00 +0.00 +0.00 | fouls of contact +0.00 +0.00 +0.67 | reach two +0.00, K +0.14 (looking +0.03), walks +0.05, all in play -0.19
+fall -0.02                 misses +0.00 +0.00 +0.00 | fouls of contact +0.74 +0.72 +0.67 | reach two +0.54, K +0.36 (looking +0.08), walks +0.10, all in play -0.48

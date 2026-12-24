@@ -1,0 +1,6 @@
+t 0.0 ft: average gap by place and type 3.54; by place alone 1.83 | four-seamers high in -6.0, low in +15.3, low off +18.3 | changeups high off +10.4, low in -8.1 | high edge, all types: off -4.1, in -6.4 | all misses 25.37
+t 0.1 ft: average gap by place and type 3.26; by place alone 1.81 | four-seamers high in -2.8, low in +12.3, low off +13.8 | changeups high off +6.1, low in -6.1 | high edge, all types: off -0.7, in -4.4 | all misses 26.07
+t 0.2 ft: average gap by place and type 3.45; by place alone 2.04 | four-seamers high in +0.9, low in +9.6, low off +9.9 | changeups high off +2.4, low in -3.6 | high edge, all types: off +2.8, in -2.1 | all misses 26.92
+t 0.3 ft: average gap by place and type 4.04; by place alone 2.77 | four-seamers high in +5.4, low in +7.5, low off +6.4 | changeups high off -0.6, low in +0.1 | high edge, all types: off +6.1, in +0.8 | all misses 27.92
+t 0.4 ft: average gap by place and type 5.11; by place alone 3.90 | four-seamers high in +10.6, low in +5.9, low off +3.4 | changeups high off -2.8, low in +4.7 | high edge, all types: off +9.0, in +4.1 | all misses 29.05
+t 0.5 ft: average gap by place and type 6.29; by place alone 5.13 | four-seamers high in +15.9, low in +4.9, low off +0.8 | changeups high off -4.6, low in +10.2 | high edge, all types: off +11.5, in +7.6 | all misses 30.28

@@ -1,0 +1,5 @@
+mc      b4      104-111  22.05 and 21.93  difference +0.116 (se 0.064)  one season sd 0.40
+mc      today   104-111  22.05 and 22.18  difference -0.131 (se 0.034)  one season sd 0.40
+mc      today   116-127  21.96 and 22.20  difference -0.243 (se 0.045)  one season sd 0.51
+ma      today   116-119  22.00 and 22.11  difference -0.105 (se 0.017)  one season sd 0.31
+ma      today   104-119  22.18 and 22.23  difference -0.048 (se 0.041)  one season sd 0.45
