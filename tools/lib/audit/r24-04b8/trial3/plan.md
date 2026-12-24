@@ -61,3 +61,11 @@ The second trial's, plus `SWING.noStrike` (the diagnostic's line, now allowed). 
 
 **Round 2** (`s2`): round 1 with cutters' lean -0.064 to -0.050 (their chases about 1 point over MLB's hitters, today 2.0) and their `reach` 1.105 to 1.109; the line at 0-2 0.003 ft farther out (swings in the zone at 0-2 were 0.67 off, limit 1). Expected: cutters' run value about -0.03, no line missed, 80 to 93 %, most of the spread being hit batters.
 
+**Round 2** (`out/s2.txt`): **no line missed, 82.7 %.** Cutters' run value -0.071 and sliders' -0.267, both now well inside. What holds it down: zone % behind in the count for cutters, 60.45 (limit 60.65; 90 %), and hit batters 1.248 (95 %).
+
+**Both are luck more than the point.** Nothing in this step moves where pitches are aimed. Over the last six arms, 12 seasons each, zone % behind for cutters reads 60.08 to 60.45 (mean 60.28; one arm's standard error 0.11), hit batters 1.23 to 1.26. Against the means, both limits are three standard errors or more away at 24 seasons.
+
+🚩 **So from here a round's chance swings by more than my changes do,** and stopping at the first round over 85 % partly picks a lucky draw. The second look is there for that.
+
+**Round 3** (`s3`): the last real room I see. Sliders' lean 0.070 to 0.074, now that their run value allows it (more swings at inside sliders, fewer hit batters: 278 a season with round 1's lean, 265 with round 4's of the second trial, though that is also near the noise). The lines at 1-2 and 2-2 0.004 and 0.003 ft farther out (swings in the zone at 1-2 are 0.71 off, limit 1). Expected: no line missed; 75 to 95 %.
+
