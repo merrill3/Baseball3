@@ -9929,3 +9929,10 @@ And for (c): walks 7.85 to 8.15 (70 %); runs inside the line (85 %); hit batters
 - Chase % 15.6 at 0-0, 33.7 at 0-2, 45.0 at 3-2.
 - **For 4b3 (Claude's default):** wOBA after each of the 12 counts joins its targets.
 - *Not verified:* no second reader; the shares depend on "average pitch" as the starting point, and on place cells about a third of a zone wide.
+
+## 479g. Step 4b3 split in three (Dec 24, 2026)
+The owner asked whether umpires and swings by count need planning or a step of their own. **They do:** as written, 4b3 held two mechanisms (umpire, hitters), against the map's own size rule, and 479f had just added a target (wOBA after the count) that also hangs on whiffs and contact quality, which that step couldn't move.
+- **4b3 now measures and plans** (nothing built): the game beside MLB in all 12 counts, 479f's chain on both, a second reader.
+- **4b6 umpires, then 4b7 hitters' swings,** each with its own judge.
+- **479f's target is taken back as a gate.** wOBA after each count is measured in 4b3 and printed in 4b6 and 4b7. If contact quality by count is off, it gets its own step or goes to R2.5b; 4b3 says which.
+- The split is Claude's default. It costs about one more session than the old plan, plus a reader.
