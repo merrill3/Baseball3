@@ -10097,7 +10097,7 @@ Only chase moves, down 0.5 to 1.4. Liners, flies, popups, exit speed, hard-hit %
 ## 480b. The second reader on step 4b4: 480 is true, one joined step is right, and 2024's umpires should leave the target (Dec 24, 2026; a cloud session on `claude/r24-04b4-reader`)
 **Verdict: 480 stands; don't build 4b4. Fold it into 4b5 (480a is right).** Played together with nothing fitted, corners and aim pass all eight corner gates and all of 4b2's aim targets, and **walks are inside their line**. What misses then is small and has levers.
 
-🚩 **One thing to rule first: the years.** MLB's umpires really did change in 2025, for good. The target averages the old umpires with the new. **With 2025's umpires alone, both 480's point and the joined ones miss gates 2 and 3.**
+🚩 **One thing to rule first: the years.** MLB's umpires really did change in 2025, for good. The target averages the old umpires with the new. **With 2025's umpires alone, both 480's point and the better joined one (B, part 4) miss gates 2 and 3** (three seasons each).
 
 "±" is one standard error. *Measured* unless marked *hypothesis*.
 
@@ -10179,7 +10179,7 @@ A and B miss the same lines under 4b2's old rule, and nothing else. A's first pi
 2. **Fit seven:** the five corner numbers, one common factor on `reach`, one number for aim at 0-0. Start from B.
 3. **Hold `takeAll` at 1.05 or under,** and add a guard on first-pitch swings.
 4. **Risk to accept knowingly:** three mechanisms in one step (aim, umpire, hitters' eye), against the map's rule of one, and about 115 lines. If the judge misses, the half-by-half seasons here tell which one did it.
-- **A shape with no radius** (each edge judged on its own) does worse: 2.5 times over a limit. Keep the radii.
+- **A shape with no radius** (each edge judged on its own) does worse by arithmetic: 2.5 times over a limit on today's pitches; for the hitters alone, on the aim, 1.4. Keep the radii.
 
 **Chance that a point meets every line on fresh seasons: 45 % with 2024-25's umpires, 35 % with 2025's.** Judgment, not measured. I'd still take 2025's: it is the match to MLB, and the lower chance is the honest one.
 
