@@ -19,6 +19,8 @@
 
 4. **The fifth foul number** (Dec 24, 20:21 UTC, on fitting seasons, before any read): the fair core narrows as a pitch leaves the plate, one number for every type. The reason: MLB's fouls of contact rise 9 to 15 points from in the zone to off it, ours 7 to 12. The conditions: no sixth (if both layers still miss, the better layer that stands alone is sent and the other gets its own step); six rounds in all stay six; contact off the zone is printed, today beside the point (`contact9.py`); both layers are preferred only with 85 % or more by the tool on seasons that were played.
 
+5. **`lift` follows** (Dec 24, 20:45 UTC, on fitting seasons, before any read): one number in degrees for cutters, sliders, sweepers, curves, changeups and splitters together, so their ground balls together come back to today's share, not past it. The reason: fewer low pitches are put in play, and the brief held still a number its own change moves; widening the limit would hide the loss. At most 1 degree, or stop. Four-seamers, sinkers and every ground-ball limit stay; curves' missing ground balls aren't this step's. Printed: ground balls by type against MLB, pop-ups, home runs, hits a ball in play, mean launch angle. It is the last number freed; all strikeouts should aim for today's 22.3, not the floor of 21.91.
+
 *Said plainly: I read this message only at 19:59, after round 1 had begun (19:57). Four seasons with new numbers were finished and four half played. I had read none of them; I stopped the queue, threw them away, and changed the rule and the two arms that hold misses. The arm for fouls alone keeps its numbers but is played again from the start, because the probe now also writes down Barrel and a season carries its copy's stamp.*
 
 ## 2. The rule
@@ -80,3 +82,10 @@ Every line together, those five aside: 80 % drawn straight, 43 % with that luck 
 - `f2` alone: average fouls 41 %, in play 52 %, by strikes 39 and 48 %. One line missed: curves fouled off the zone, 4.41 against 3.98 (the arithmetic had said 3.64). What was missing is the fifth number's work.
 - `w2` alone: average misses 43 %, every place and both guards inside. Two lines missed, both ground balls by type (average 1.67 against 1.62, the six types 2.76 against 2.67). Fouls alone take the same two lines the other way (1.42, 2.26), so the two layers mend each other there.
 - **`b2`, both layers with the fifth number**, joined round 2 after those two were read. Its numbers start from the mean of `b1`, `w2` and `f2`; the arithmetic gives every line of this step 2.7 standard errors of room or more. (`points/b2-asked.json`, the numbers sent with the question, was never played.)
+- **Read (`out/b2.txt`): all 58 of this step's lines hold** (averages 43, 34, 50, 29 and 46 %). Three old lines miss: all strikeouts 21.90 (floor 21.91), ground balls by type 1.66 (1.62) and, six types, 2.79 (2.67).
+
+**Round 3.** `b3`: two-strike misses taken back up for the strikeouts, and the best trade for ground balls inside the brief.
+- Read (`out/b3.txt`): one line missed, ground balls by type (1.62 against 1.62), strikeouts 22.02. But every line together gets only 11.5 % at 24 seasons: too many lines sit near their limits.
+- So from here the numbers are chosen on the thing the rule asks for, **the chance that every line holds together** (`next9.py` with `OBJ=p`), not on how far the averages fall. By the same arithmetic that chance was 10 % for `b3` on this step's lines and is 74 % for the next arm.
+
+**Round 4.** `b4`: those numbers, two-strike misses aimed at today's, and `lift` for the six types (`lift9.py`).

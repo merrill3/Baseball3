@@ -60,6 +60,30 @@
   "SWING.fairShare": {
    "new": true,
    "for": "the fair core by type, with two strikes, and narrowing off the plate for every type (the fifth number: the architect, Dec 24, 2026, because fouls of contact rise 9 to 15 points off the zone in MLB and 7 to 12 in ours)"
+  },
+  "TYPE.FC.lift": {
+   "new": true,
+   "for": "ground balls: one number in degrees for the six types together, only back to today (the architect, Dec 24, 2026: fewer low pitches are put in play, and the brief held still a number its own change moves)"
+  },
+  "TYPE.SL.lift": {
+   "new": true,
+   "for": "ground balls: one number in degrees for the six types together, only back to today (the architect, Dec 24, 2026: fewer low pitches are put in play, and the brief held still a number its own change moves)"
+  },
+  "TYPE.ST.lift": {
+   "new": true,
+   "for": "ground balls: one number in degrees for the six types together, only back to today (the architect, Dec 24, 2026: fewer low pitches are put in play, and the brief held still a number its own change moves)"
+  },
+  "TYPE.CU.lift": {
+   "new": true,
+   "for": "ground balls: one number in degrees for the six types together, only back to today (the architect, Dec 24, 2026: fewer low pitches are put in play, and the brief held still a number its own change moves)"
+  },
+  "TYPE.CH.lift": {
+   "new": true,
+   "for": "ground balls: one number in degrees for the six types together, only back to today (the architect, Dec 24, 2026: fewer low pitches are put in play, and the brief held still a number its own change moves)"
+  },
+  "TYPE.FS.lift": {
+   "new": true,
+   "for": "ground balls: one number in degrees for the six types together, only back to today (the architect, Dec 24, 2026: fewer low pitches are put in play, and the brief held still a number its own change moves)"
   }
  },
  "seeds": {
