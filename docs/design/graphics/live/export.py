@@ -19,6 +19,8 @@ ss=lambda t,a,b:(lambda x:x*x*(3-2*x))(min(1,max(0,(t-a)/(b-a))))
 def palms(J,t,st):                             # which way the throwing palm and the glove's pocket face, blended where player.py jumps
     f=J['sf'];u=J['up'];l=J['sl']; k=ss(t,-.45,-.3); w=ss(t,-.15,-.09)*(1-ss(t,.02,.12)); v=unit(M.speed(lambda q:M.pitch(q,**st)['handB'],min(t,-.01)))
     b=unit(unit((f*.4-u)*(1-k)+f*k)*(1-w)+v*w); d=unit(J['handB']-J['wrB']); g1=unit(-f-l*.6); g2=unit(f*.2-u); g3=unit(f*.6-u*.7); a=ss(t,-.64,-.42); c=ss(t,-.12,0); g=unit((g1*(1-a)+g2*a)*(1-c)+g3*c); e=unit(J['handF']-J['wrF'])
+    if t>0:                                    # after release the forearm turns over: from facing where the hand goes, the palm turns out, thumb down, then hangs loose facing back and in. That it turns: clips; how far: by eye
+        v=unit(M.speed(lambda q:M.pitch(q,**st)['handB'],min(t-.01,.09))); v=unit(v-d*(v@d)); th=math.radians(80*ss(t,0,.05)+20*ss(t,.05,.11)); b=v*math.cos(th)-np.cross(d,v)*math.sin(th); r=-f*.7+l*.7; r=unit(r-d*(r@d)); a2=ss(t,.14,.42); b=b*(1-a2)+r*a2
     return unit(b-d*(b@d)),unit(g-e*(g@e))
 def row(move,t,st):
     J=M.MOVES[move][0](t,**st); r=[*np.concatenate([J[k] for k in PTS])*100]

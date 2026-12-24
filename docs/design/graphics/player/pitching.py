@@ -3,7 +3,7 @@
 # Where it comes from: landing (-.145) to release from the studies audit_pitch.py lists; before and after, the middle of what three real deliveries share, measured from side-view clips
 # (spans in ../log.md, card 5), so nobody's own. By eye, because a side view cannot show it: how far the leg and foot swing out to the side, how far hips and chest turn away in the leg lift, the last steps after +.5 s.
 from skeleton import *
-PITCH_STYLE=dict(slot=0,kick=0,load=0,fold=0,sep=0)      # slot: degrees above (+) or below (-) three-quarters; kick: extra leg kick, inches; load: seconds later (+) or sooner (-) that the hands part and the hips sink; fold: degrees more (+) or less (-) bent over at the waist in the load; sep: degrees more (+) or less (-) between hips and chest at landing
+PITCH_STYLE=dict(kind='plain',slot=0,reach=0,kick=0,load=0,fold=0,sep=0)      # slot: degrees above (+) or below (-) three-quarters; kick: extra leg kick, inches; load: seconds later (+) or sooner (-) that the hands part and the hips sink; fold: degrees more (+) or less (-) bent over at the waist in the load; sep: degrees more (+) or less (-) between hips and chest at landing; reach: inches longer stride, and release that much further out; kind: a whole delivery out of KINDS, deliveries.py
 def ground(y): return -max(0.,y-6)/12
 SQ=1.2                                         # the back foot's ball on the rubber, y
 def ball_(ax,ay,az,yaw,p):                     # where the ball of the foot is when the ankle is there (az: inches above where a flat foot has it)
@@ -36,16 +36,21 @@ def head(J,t):
     x=(TURN-abs(a))/SOFT; b=math.copysign(TURN-SOFT*math.log1p(math.exp(np.clip(x,-40,40))),a) if x<40 else a; d=(b-a)*D; J['look']=unit(to*math.cos(d)+np.cross(u,to)*math.sin(d)+u*(u@to)*(1-math.cos(d))-Z*.3*k)      # and the face tips down some 15 degrees, the eyes stay on the plate
 def over(J,p,t):                               # how far up a hand at p must go to ride over the lifted knee and thigh, inches, coming and going smoothly
     a,b=J['hipF']*.4+J['kneeF']*.6,J['kneeF']; k=np.clip((p-a)@(b-a)/((b-a)@(b-a)),0,1); q=a+(b-a)*k; near=1-step(math.hypot(*(p-q)[:2]),5,11); x=q[2]+5.6-p[2]; return near*.7*math.log1p(math.exp(np.clip(x/.7,-40,40)))*(1-step(t,-.36,-.26)) if t<-.26 else 0.
+KINDS={'plain':{}}                              # deliveries.py fills this: what a kind has of its own. Tracks named as in PI stand in for the plain ones; those named +... are added to them; dials are added to the ones asked for
 def pitch(t,**st):
-    S=PI; q={**PITCH_STYLE,**st}; tl=t-q['load']*step(t,-.78,-.5)*(1-step(t,-.42,-.2)); wf=step(t,-1.1,-.6)*(1-step(t,-.33,-.14)); ws=step(t,-.55,-.2)*(1-step(t,-.14,-.03)); sw=step(t,-.2,-.03)*(1-step(t,.15,.5)); kk=step(t,-1.,-.68)*(1-step(t,-.62,-.44)); sl=q['slot']
-    pl=S['pelvis'](t).copy(); pl[2]=S['pelvis'](tl)[2]; pl[0]-=.12*q['fold']*wf; py=S['py'](t)+.3*q['sep']*ws
-    J=body(pl,py,S['ty'](t)-.7*q['sep']*ws,*(S['lean'](t)+np.array([-.75*sl,-.1*abs(sl)])*sw+np.array([q['fold']*wf,0])),S['roll'](t)); ff=S['ff'](t)+np.array([.75,.1,.9])*q['kick']*kk; up=np.clip((ff[2]-3)/14,0,1)
-    legs(J,(ff,S['fy'](t),S['fp'](t)),(S['bf'](t).copy(),S['by'](t),S['bp'](t)),unit(face(S['fy'](t)*.5+py*.5)+Z*1.6*up),unit(face(S['by'](t)*.6+py*.4)))
-    u,l,f=J['up'],J['sl'],J['sf']; k=S['split'](tl); a=S['set'](min(tl,-.35)); c=J['sc']+f*a[0]+u*a[1]+l*a[2]; c=c+Z*over(J,c,t)
+    q={**PITCH_STYLE,**st}; K=KINDS[q['kind']]; S={**PI,**K.get('own',{})}; add=lambda n:K['add'][n](t) if n in K.get('add',{}) else 0.
+    for k,v in K.get('dials',{}).items(): q[k]=q[k]+v
+    tl=t-q['load']*step(t,-.78,-.5)*(1-step(t,-.42,-.2)); wf=step(t,-1.1,-.6)*(1-step(t,-.33,-.14)); ws=step(t,-.55,-.2)*(1-step(t,-.14,-.03)); sw=step(t,-.2,-.03)*(1-step(t,.15,.5)); kk=step(t,-1.,-.68)*(1-step(t,-.62,-.44)); sl=q['slot']; far=q['reach']
+    pl=S['pelvis'](t).copy(); pl[2]=S['pelvis'](tl)[2]; pl[0]-=.12*q['fold']*wf; pl[1]+=far*step(t,-.45,-.1); pl=pl+add('pelvis'); py=S['py'](t)+.3*q['sep']*ws+add('py')
+    J=body(pl,py,S['ty'](t)-.7*q['sep']*ws+add('ty'),*(S['lean'](t)+np.array([-.75*sl,-.1*abs(sl)])*sw+np.array([q['fold']*wf,0])+add('lean')),S['roll'](t)+add('roll'))
+    ff=S['ff'](t)+np.array([.75,.1,.9])*q['kick']*kk+np.array([0,1,-1/12])*far*step(t,-.45,-.145); up=np.clip((ff[2]-3)/14,0,1); bf=S['bf'](t)+np.array([0,1,-step(t,.4,.54)/12])*far*step(t,-.1,.35)
+    legs(J,(ff,S['fy'](t),S['fp'](t)),(bf,S['by'](t),S['bp'](t)),unit(face(S['fy'](t)*.5+py*.5)+Z*1.6*up),unit(face(S['by'](t)*.6+py*.4)))
+    u,l,f=J['up'],J['sl'],J['sf']; k=S['split'](tl); a=S['set'](min(tl,-.35)); part=S.get('part',-.54); c=J['sc']+f*a[0]+u*a[1]+l*a[2]; c=c+Z*over(J,c,t)
     for s,sg,key in(('B',-1,'thr'),('F',1,'glv')):
-        A=J['sh'+s]; hand=c+(l*1.2+f*1.6 if s=='F' else -l*2-f*.9); w=hand+unit(A-hand+sg*l*4-u*3)*PALM; el,_=ik(A,w,UARM,FARM,unit(-.8*u+sg*.75*l-.2*f)); u1,v1=unit(el-A),unit(w-el); u2,v2=arm(J,s,S[key](max(tl,-.54))+(np.array([.3*sl*sw,0,0,0]) if s=='B' else 0)); U=unit(u1*(1-k)+u2*k); V=unit(v1*(1-k)+v2*k); h1=unit(hand-w)
-        J['elb'+s]=A+U*UARM; J['wr'+s]=J['elb'+s]+V*FARM; flick=0 if s=='F' else -.55*step(t,-.16,-.06)*(1-step(t,-.04,.005))+.5*step(t,-.01,.03)*(1-step(t,.06,.4))      # the hand lies back, then snaps over
+        A=J['sh'+s]; hand=c+(l*1.2+f*1.6 if s=='F' else -l*2-f*.9); w=hand+unit(A-hand+sg*l*4-u*3)*PALM; el,_=ik(A,w,UARM,FARM,unit(-.8*u+sg*.75*l-.2*f)); u1,v1=unit(el-A),unit(w-el); u2,v2=arm(J,s,S[key](max(tl,part))+(np.array([.3*sl*sw,0,0,0]) if s=='B' else 0)); U=unit(u1*(1-k)+u2*k); V=unit(v1*(1-k)+v2*k); h1=unit(hand-w)
+        J['elb'+s]=A+U*UARM; J['wr'+s]=J['elb'+s]+V*FARM; flick=0 if s=='F' else -.55*step(t,-.16,-.06)*(1-step(t,-.04,.005))+.5*step(t,-.01,.03)*(1-step(t,.02,.09))      # the hand lies back, then snaps over
         J['hand'+s]=J['wr'+s]+unit(h1*(1-k)+k*unit(V+flick*f))*PALM
     up=over(J,J['handF'],t)*step(k,0,.25)                  # the glove, once it is on its own
     if up>.01: A,e=J['shF'],J['elbF']; J['handF']=J['handF']+Z*up; J['elbF'],m=ik(A,J['wrF']+Z*up,UARM,FARM,e-A); J['wrF']=J['elbF']+unit(J['wrF']+Z*up-J['elbF'])*FARM
     J['miss']+=[0,0]; head(J,t); J['ball']=J['handB']+unit(J['handB']-J['wrB'])*2.2 if t<=0 else None; return J
+import deliveries                               # the kinds; last, because it is built from the parts above

@@ -3,7 +3,7 @@
 # Sources: F = Fleisig 2010, elite adult pitchers; D = Dillman 1993, 29 elite pitchers (landing to release .145 +-.015 s, from a summary); S = PMC9720809, 157 professionals, speeds;
 # B = Fortenbaugh, Fleisig, Andrews 2009 (when hips and chest turn fastest, from a search result's quote). N = neck turn on young players about 75 to 78 to a side (quote); the limit here is 80.
 import sys,os,math,numpy as np
-a=sys.argv[1:]; st={k:float(v) for k,v in(x.split('=') for x in a if '=' in x)}; d=[x for x in a if '=' not in x]
+a=sys.argv[1:]; st={k:v if k=='kind' else float(v) for k,v in(x.split('=') for x in a if '=' in x)}; d=[x for x in a if '=' not in x]
 if d: sys.path.insert(0,os.path.abspath(d[0]))
 import motion as M; U=M.unit; Z=M.Z; dg=math.degrees; P=lambda t:M.pitch(t,**st); LAND=-.145
 A=lambda a,b:dg(math.acos(np.clip(U(a)@U(b),-1,1))); yaw=lambda v:dg(math.atan2(-v[0],v[1])); wrap=lambda x:(x+180)%360-180
