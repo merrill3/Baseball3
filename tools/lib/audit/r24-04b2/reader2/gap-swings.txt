@@ -1,0 +1,46 @@
+point                                                      walks 7.89 (+0.00), strikeouts 22.34 (+0.00), pitches 3.823
+opoint                                                     walks 7.67 (-0.22), strikeouts 23.12 (+0.78), pitches 3.845
+MLB 2024,2025                                              walks 8.05 (+0.38), strikeouts 22.47 (-0.65), pitches 3.896
+point with the parts of opoint
+  zone %                                                   walks 7.86 (-0.02), strikeouts 22.35 (+0.02), pitches 3.825
+  chases                                                   walks 7.69 (-0.20), strikeouts 22.29 (-0.04), pitches 3.839
+  swings in the zone                                       walks 7.99 (+0.11), strikeouts 22.91 (+0.57), pitches 3.836
+  both kinds of swing                                      walks 7.79 (-0.09), strikeouts 22.87 (+0.53), pitches 3.851
+  the umpire's calls                                       walks 7.83 (-0.06), strikeouts 22.46 (+0.12), pitches 3.821
+    only outside the zone                                  walks 7.86 (-0.02), strikeouts 22.42 (+0.08), pitches 3.820
+    only inside it                                         walks 7.85 (-0.04), strikeouts 22.40 (+0.06), pitches 3.822
+  whiffs, fouls and balls in play                          walks 7.86 (-0.03), strikeouts 22.45 (+0.11), pitches 3.820
+  hit batters                                              walks 7.88 (-0.01), strikeouts 22.33 (-0.01), pitches 3.822
+  swings and calls                                         walks 7.73 (-0.16), strikeouts 23.01 (+0.67), pitches 3.848
+  swings and what they give                                walks 7.76 (-0.12), strikeouts 22.99 (+0.65), pitches 3.848
+opoint with the parts of MLB
+  zone %                                                   walks 7.64 (-0.03), strikeouts 23.14 (+0.02), pitches 3.843
+  chases                                                   walks 7.91 (+0.24), strikeouts 22.90 (-0.23), pitches 3.858
+  swings in the zone                                       walks 7.74 (+0.07), strikeouts 23.55 (+0.43), pitches 3.851
+  both kinds of swing                                      walks 7.98 (+0.31), strikeouts 23.33 (+0.21), pitches 3.864
+  the umpire's calls                                       walks 7.74 (+0.08), strikeouts 22.32 (-0.80), pitches 3.870
+    only outside the zone                                  walks 7.75 (+0.08), strikeouts 22.33 (-0.79), pitches 3.863
+    only inside it                                         walks 7.66 (-0.01), strikeouts 22.82 (-0.30), pitches 3.855
+  whiffs, fouls and balls in play                          walks 7.64 (-0.02), strikeouts 22.99 (-0.13), pitches 3.849
+  hit batters                                              walks 7.70 (+0.03), strikeouts 23.21 (+0.09), pitches 3.849
+  swings and calls                                         walks 8.07 (+0.40), strikeouts 22.49 (-0.63), pitches 3.890
+  swings and what they give                                walks 7.96 (+0.29), strikeouts 23.21 (+0.09), pitches 3.867
+  swings, two strikes only                                 walks 7.81 (+0.14), strikeouts 23.28 (+0.15), pitches 3.850
+  swings, before two strikes only                          walks 7.84 (+0.18), strikeouts 23.17 (+0.05), pitches 3.859
+  calls, two strikes only                                  walks 7.88 (+0.21), strikeouts 22.41 (-0.71), pitches 3.864
+  calls, 3-0 only                                          walks 7.60 (-0.07), strikeouts 23.14 (+0.02), pitches 3.847
+  swings, 3-2 only                                         walks 7.72 (+0.05), strikeouts 23.20 (+0.08), pitches 3.844
+  swings, 0-2 only                                         walks 7.68 (+0.02), strikeouts 23.09 (-0.03), pitches 3.850
+by count, opoint less MLB, points: zone, hb, swz, csz, whz, ipz, swo, cso, who, ipo
+   0-0   -0.1   +0.0   +0.7   -1.0   -3.0   +0.3   +0.7   -0.3   -3.8   +2.1
+   0-1   -0.1   -0.0   +1.0   +6.1   -0.5   -1.1   +1.5   +2.2   +1.7   -0.9
+   0-2   +0.1   +0.9   +0.5  +13.9   -1.8   +2.1   +2.0   +1.9   +3.4   -1.8
+   1-0   -0.2   +0.0   +0.5   -1.8   -2.8   +0.2   -0.2   -0.8   -3.9   +2.2
+   1-1   +0.0   -0.2   -0.5   +3.4   -0.3   -1.1   -0.6   +1.5   +2.6   -1.1
+   1-2   -0.1   +0.7   +0.9   +9.8   -2.3   +1.9   +0.9   +1.6   +4.6   -1.7
+   2-0   -0.3   +0.1   +1.2   -2.9   -1.3   -0.7   +0.7   -2.3   -0.5   +1.2
+   2-1   -0.2   -0.1   +0.1   +0.3   +0.3   -2.2   -0.1   +0.6   +2.2   -0.4
+   2-2   +0.2   +0.2   +1.4   +7.3   -2.1   +1.4   +1.1   +1.5   +4.2   -1.1
+   3-0   -0.3   +0.3   +4.1   -3.2   -0.6   -3.4   +3.9   -3.5   +4.9   -4.1
+   3-1   -0.2   +0.1   +1.5   -0.9   +0.0   -2.0   +1.1   -0.0   +4.3   -0.2
+   3-2   +0.2   +0.1   +1.5   +3.0   -2.3   +1.4   +0.9   +0.9   +3.9   -0.9

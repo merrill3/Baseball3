@@ -30,3 +30,18 @@ def surface2(d, k=15, what='sw', on=None):
     c = cell2(d); w = None if on is None else d[on] * 1.; n = np.bincount(c, w, N2).reshape(4, 3, 8, 2, NU, NV); s = np.bincount(c, d[what] * (1. if w is None else w), N2).reshape(n.shape); fast = np.array([[1 if TG[a] == TG[b] else 0 for b in range(8)] for a in range(8)], float)
     g = lambda a: np.einsum('bstduv,qt->bsqduv', a, fast); f = lambda a, ax: a.sum(ax, keepdims=True); p0 = (f(s, (0, 1, 2, 3)) + 1) / (f(n, (0, 1, 2, 3)) + 2)
     p = (f(g(s), (0, 3)) + k * p0) / (f(g(n), (0, 3)) + k); p = (f(s, (0, 3)) + k * p) / (f(n, (0, 3)) + k); p = (f(s, 3) + k * p) / (f(n, 3) + k); return ((s + k * p) / (n + k)).ravel()
+# The one used: as surface2, but the place's own rate (type by strikes) is first moved to each count's level (count x type group x in or out of the zone), so thin cells at 3-0 or 2-0 don't borrow the swings of 0-0.
+def surface3(d, k=15, on=None):
+    c = cell2(d); w = np.ones(len(c)) if on is None else d[on] * 1.; sh = (4, 3, 8, 2, NU, NV); n = np.bincount(c, w, N2).reshape(sh); s = np.bincount(c, d['sw'] * w, N2).reshape(sh); fast = np.array([[1. if TG[a] == TG[b] else 0 for b in range(8)] for a in range(8)]); f = lambda a, ax: a.sum(ax, keepdims=True); g = lambda a: np.einsum('bstduv,qt->bsqduv', a, fast)
+    p = (f(s, (0, 1, 2, 3)) + 1) / (f(n, (0, 1, 2, 3)) + 2); p = (f(g(s), (0, 3)) + k * p) / (f(g(n), (0, 3)) + k); p = (f(s, (0, 3)) + k * p) / (f(n, (0, 3)) + k); p = np.broadcast_to(np.clip(p, 1e-4, 1 - 1e-4), sh); L = np.log(p / (1 - p)); inz = np.zeros((NU, NV), bool); iu, iv = np.searchsorted(UE, 0.), np.searchsorted(VE, 0.); uo = np.concatenate([[-9], UE, [9]]); vo = np.concatenate([[-9], VE, [9]]); inz[:] = ((uo[:-1] >= -W) & (uo[1:] <= W))[:, None] & ((vo[:-1] >= -1) & (vo[1:] <= 1))[None, :]
+    q = p.copy()
+    for b in range(4):
+        for st in range(3):
+            for tg in range(3):
+                for z in (True, False):
+                    ix = np.ix_([b], [st], np.where(TG == tg)[0], [0, 1]); N, T0, l = n[ix][0, 0][..., inz == z], s[ix][0, 0][..., inz == z].sum(), L[ix][0, 0][..., inz == z]; lo, hi = -6., 6.
+                    for _ in range(40):
+                        m = (lo + hi) / 2; lo, hi = (m, hi) if (N / (1 + np.exp(-(l + m)))).sum() < T0 else (lo, m)
+                    for t in np.where(TG == tg)[0]:
+                        for sd in (0, 1): q[b, st, t, sd][inz == z] = 1 / (1 + np.exp(-(L[b, st, t, sd][inz == z] + m)))
+    q = (f(s, 3) + k * q) / (f(n, 3) + k); return ((s + k * q) / (n + k)).ravel()
