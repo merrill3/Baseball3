@@ -1,0 +1,6 @@
+pairs 491 hitters 224 | size of change, least / middle / most third: 0.47 0.79 1.47
+batspeed  spread of the change, least/middle/most changed: 0.84 0.89 1.05 | slope +0.20 se 0.08 (+2.4) -> a typical change helps or hurts by 0.44, could hide up to 0.60; between hitters 2.7
+attack    spread of the change, least/middle/most changed: 1.58 1.66 1.68 | slope +0.40 se 0.18 (+2.3) -> a typical change helps or hurts by 0.63, could hide up to 0.87; between hitters 3.5
+whiff     spread of the change, least/middle/most changed: 2.54 3.13 3.08 | slope +1.04 se 0.40 (+2.6) -> a typical change helps or hurts by 1.02, could hide up to 1.36; between hitters 5.8
+ev        spread of the change, least/middle/most changed: 1.24 1.60 1.56 | slope +0.16 se 0.10 (+1.7) -> a typical change helps or hurts by 0.40, could hide up to 0.60; between hitters 2.7
+xwoba     spread of the change, least/middle/most changed: 24.21 30.23 25.70 | slope -12.63 se 26.45 (-0.5) -> a typical change helps or hurts by -3.55, could hide up to 6.34; between hitters 34.3

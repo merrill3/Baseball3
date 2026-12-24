@@ -59,3 +59,14 @@ All of these, in order; until then it is for show:
 | 1.1 in, distance off the plate | +0.01 +- 0.09 | -0.05 +- 0.27 | +0.13 +- 0.14 | +1.8 +- 2.3 |
 
 **Nothing clears the bar, so the stance is for show.** The nearest is width (2.8 and 2.6 standard errors): a wider stance goes with a little less bat speed and a few fewer whiffs, a trade that makes baseball sense and has a price. Worth asking again when 2027 is in. Results as a whole (expected wOBA) don't move. *Limits:* hitters change for reasons, often after a bad year; the site lists about 240 hitter-sides a season.
+
+**Second test: does it help some hitters and hurt others?** (Dec 24; the owner's question: "Stance changes may help or worsen the player, although that'll prolly even out across the entire mlb". The first test read the average only, within each hitter, so it couldn't see this.) The same 491 pairs; `stance/spread.py`, rules written before the result. If a stance matters player by player, results must jump about more for those who changed more:
+| | A typical change helps or hurts one hitter by about | Standard errors | Could be as large as |
+|---|---|---|---|
+| Bat speed, mph | 0.44 | 2.4 | 0.60 |
+| Whiffs, points | 1.0 | 2.6 | 1.4 |
+| Attack angle, degrees | 0.6 | 2.3 | 0.9 |
+| Exit speed, mph | 0.4 | 1.7 | 0.6 |
+| Expected wOBA, points | nothing seen | -0.5 | 6 |
+
+**So the owner's idea has some support, short of the bar** (3 standard errors, and shown again in other seasons): four of five lean the same way, at a small size. *Limits:* those who move their feet may be changing other things too, or be hurt, which would look the same.
