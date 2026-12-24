@@ -9197,3 +9197,97 @@ The owner's prediction isn't in the brief, so it can't be set beside the result 
 - **The judge plays all 24 seasons,** 209 to 232.
 - **Walks:** I told the owner they would go back to about 8.8. Wrong: aimed at MLB's own counts they read 8.23 here, against 8.30 in MLB 2024-25 on the report's count. The 8.8 came from the reader's table (473), which put back the strikes the engine had before step 4, and those were already off.
 - **Second reader: report 476b,** in its own session; `docs/overhaul/r24/04b-reader.md`.
+
+## 476b. Step 4b's second reader (Dec 24, 2026; a cloud session on `claude/r24-04b-reader`)
+
+**READY WITH CHANGES.** The twelve numbers do what the step asks: each count sees MLB's share of pitches in the zone. MLB's targets are right, all 84 season lines pass on seeds 122 to 127, and the three rulings hold. **But the step's name promises more than it does: strikes by count end up farther from MLB, not nearer** (point 1). The build can go to the judge as it is; the changes are to papers, one test and what is handed on.
+
+*`js/` on this branch is unchanged. Files: `tools/lib/audit/r24-04b/reader/`. None of 209-232, 79-90 or 97-99 was played.*
+
+### Changes
+1. **Say what the step matches, and hand on what it uncovers.** A pitch in the zone isn't a strike until someone swings or the umpire calls it. *Measured*, 18 seasons (110-127), strikes % less MLB's 2024-25:
+
+| | 0-0 | 0-1 | 0-2 | 1-0 | 1-1 | 1-2 | 2-0 | 2-1 | 2-2 | 3-0 | 3-1 | 3-2 | Mean miss |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Today | +0.2 | -0.6 | +3.5 | -1.1 | -0.8 | -0.3 | -1.7 | -0.8 | -0.6 | -0.4 | -0.6 | 0.0 | **0.74** |
+| Build | -0.3 | +1.7 | **+4.9** | -0.6 | +0.5 | +1.6 | -1.1 | -0.3 | +0.2 | **-3.3** | -0.4 | -0.7 | **1.05** |
+
+   - The build is 0.32 points farther off [0.26, 0.37]. The old table was hiding two other faults.
+   - **0-2: hitters swing too much** (54.8 % against MLB's 50.2; chase 37.8 against 32.7). That is 4.3 of the 4.9 points.
+   - **3-0: the umpire.** MLB's umpires call a wider zone at 3-0 and a narrower one with two strikes; ours calls the same one in every count. That is all of the 3.3 points.
+   - **Don't bend the table to hide this again.** Zone % is the right thing to match here. Give both a row in the map, print strikes % by count in 477, and don't tell the owner "strikes by count now match MLB". The same umpire in every count, and the two-strike swings, are the owner's choices (Session 18, DESIGN.md section 10), so changing either goes to the owner.
+2. **Walks: compare with 8.00, not 8.30.** The game has no intentional walks. The build's 8.23 (110-121) and 8.29 (122-127) are a little above MLB 2024-25, not below it. The guard's limits still hold either way.
+3. **Fix the pooled test's draws by name before the build runs it:** `deep test`, `d1`, `d2`, `d3`. On them the build reads -7.4 and today's engine -7.1. My other three draws with `deep test` give -7.8, close to the bar of -8, so the choice must not be made after a look. A draw takes about 88 seconds here, so three more add over four minutes to `test.js` unless they run side by side.
+4. **Two wordings.** The comment in `trial.patch` says "MLB 2024-2025's", but 0-2 and 1-2 use 2021-25. And 476's "the change is the zone's, not the pitchers'" is only half the story for 2026 (below).
+
+### 1. MLB's numbers, from the raw pitches in my own code
+- **Targets: the same** in every count and season (4,284,433 pitches, file hashes match, no doubles).
+- **2024-25 for ten counts, 2021-25 for 0-2 and 1-2: right by rule 7.** For those two the choice moves the target by 0.1 to 0.2.
+- **Leaving 2026 out: right, but it isn't only bookkeeping.** Pitchers threw to the same places: on one fixed box 2025 reads 48.1 and 2026 47.9. But umpires really called a smaller zone in 2026: the height where half are called fell from 3.48 to 3.37 ft, each side from 0.87 to 0.85, about half of the recorded change at the top. So 2026's walks (8.89) belong to a smaller zone, and the walk guard's 8.49 includes them while the zone targets don't. *For R2.5b, which sets the walk level: choose one set of seasons for both.*
+
+| MLB | 2024-25 | 2024-26 |
+|---|---|---|
+| Walks with intentional | **8.30** | **8.49** |
+| Walks without: the like-for-like one | 8.00 | **8.20** |
+| Strikeouts | 22.40 | 22.31 |
+| First-pitch strikes; without automatic balls and strikes, which we don't have | 62.06; 62.25 | 61.82; 62.01 |
+
+**Is the zone like for like? Yes, in use.**
+- The engine's box is the zone the ball's *centre* must cross, as MLB's padded one is: nothing else adds the ball, and our umpire calls half the pitches at its edge. The code's comment claims the ball only for the width.
+- **It is a little short:** 1.90 ft tall, against 2.06 recorded in MLB with the ball and 1.97 as umpires call it. The width matches the record (0.83; umpires 0.89).
+
+| What a wrong definition would cost, all pitches (MLB 50.15) | Zone % | Off |
+|---|---|---|
+| The box umpires really call | 51.5 | +1.4 |
+| Our fixed box laid on MLB's pitches | 47.7 | -2.5 (1.9 to 2.7 by count) |
+| The ball counted for the width only | 46.1 | -4.1 |
+| The ball not counted at all | 41.1 | -9.0 |
+
+- Each would move all counts nearly alike, so the *shape* by count is safe; the level is good to about 1 to 2 points. I'd keep the targets: pitchers aim at the zone they have, and ours have the shorter one.
+
+### 2. The trial again
+- **Replays:** head 113 and build 118 match the stored seasons in all 1,850 numbers. The six new head seasons match step 4's stored build seasons (122-127) in all 1,774. The new team names change nothing in play.
+- **122 to 127, never seen by this build:** gate 1 0.14 (today 1.49), every count within 0.5, **no line missed**. My own count of the pitches gives the same.
+
+| 122-127 | Today | Build | Limits |
+|---|---|---|---|
+| Runs; HR | 4.40; 1.134 | 4.35; 1.146 | 4.29-4.62; 1.040-1.240 |
+| K %; BB % | 22.94; 8.48 | 22.87; 8.29 | 21.79-23.21; 7.79-9.19 |
+| Sweepers' whiffs, nearest its edge | 30.95 | 30.63 | 30.46-32.86 |
+
+- **Runs** fell 0.04 ± 0.05 here and rose 0.02 ± 0.02 in 476: no clear change.
+- **Chance on all 18 seasons:** 76 / 87 / **92 %** at 6 / 12 / 24. Today's engine and the half-way build: 0 %. Sweepers' whiffs is the one weak line (93 % at 24).
+- **`trial.patch` changes the 12 numbers and a comment,** nothing else.
+
+### 3. The three rulings
+| Ruling | True? | Does a bad build get in? | My view |
+|---|---|---|---|
+| First-pitch strikes against MLB | **Yes.** As first written it misses again on 122-127 (61.83 against 61.89), because the step moves it on purpose | No: today's and half-way 0 % here; the level-right build read 63.30, outside the new limits too | Keep. Wide (61.2 to 63.0), but the 0-0 gate does the work |
+| Relievers' four-seamers, step 4's form | **Yes.** On 122-127 today's own engine reads 32.00 and fails the old 31.80 | No; the table doesn't move it | Keep, and print the paired change, so two steps' drift can't add up unseen |
+| "Starters deeper": four draws, same bar | **Yes, noise.** Eleven draws of the build: mean -7.3, spread 0.7; two fail alone | **No** (next line) | Keep, with the draws named first |
+
+- **A hook that is too quick still fails,** four draws pooled: runs allowed counting 1.5 times as much -10.1, twice as much -12.3, trouble in the inning 1.5 times -14.1. The bar is -8.
+- With the first two readings put back as first written, the chance on 18 seasons is 14 to 15 %, so the rulings decide the outcome. They still aren't favours: both old lines fail for reasons outside the build's quality.
+
+### 4. What the step may break
+- **Command keeps its worth:** 0.97 of today's [0.94, 1.01] in runs (90 pairs of staffs); Zone Intent 0.93 [0.84, 1.03]. The rule's worth guard reads only Mastery and Velocity, though Command is what this table feeds; this fills the gap.
+- **Whose zone % rises:** every type, splitters +1.3 and changeups +1.1 most, sinkers +0.5 least; sharp pitchers +1.0, wild +0.7; attackers +0.9, nibblers +0.7. Nothing lopsided.
+- **Walks, count by count** (*measured* by giving one count at a time the build's results): 0-1 -0.09, 1-1 -0.08, 1-2 -0.07, 1-0, 2-0 and 2-2 -0.05 each; against them 3-2 **+0.14**, 0-0 +0.07, 3-0 +0.06. Sum -0.19. The builder's reason is mostly right, but 0-2 does little and 3-2 is the largest single one.
+- **The nine ladder checks are mostly one seed's noise.** On seed 58 today's engine already misses two of the nine. On seeds 64 and 65 the build misses four of eighteen, today four. **One to watch:** sliders' spin link is missed on all three seeds (0.071, 0.065, 0.069; today 0.063, 0.067, 0.061; MLB 0.051). Three seeds don't settle it, and why the table would move it isn't known.
+
+### 5. The judge rehearsed
+In a throwaway clone with 122 and 123 as judge seeds: build committed, rule committed, four seasons played with the rule's stamp, **the judge gave its verdict** (no line missed; not a real verdict). It refuses a rule with uncommitted changes. `lint` ran every script guard's short form: no fault. Today's engine was taken from commit 025d8d2, as the rule says; it plays the same as this branch.
+
+### Told plainly
+- I started `calibrate.js` by mistake (it has no `--help`) and stopped it. It printed no result and I used nothing from it.
+- My count first stopped on catcher's interference; fixed, and all twelve seasons played whole.
+
+### Not verified
+- Full `test.js`, `gametest.js 1000 7`, `seasontest.js` 1 to 3, the time guard, the full old-save run, and Mastery's and Velocity's worth on the build: only their short forms ran, on the patched clone. 476's results stand.
+- The pooled test itself isn't written yet; I pooled the draws by hand.
+- Command's worth is on leagues 104 to 109, not the rule's twelve.
+- Why hitters chase too much at 0-2.
+- `season.js` refusing 209 to 232 without the rule: read in the code, not tried.
+
+**How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b/rule.json --trial=122-127 --dir=tools/lib/audit/r24-04b/reader/seasons`; the other results are in `reader/out/`.
+**Next:** the architect rules on points 1 to 4, then the build and the judge (477).

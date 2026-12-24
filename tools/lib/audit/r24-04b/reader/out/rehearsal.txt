@@ -1,0 +1,105 @@
+refuse before rule lists the seed:
+STOPPED: /tmp/claude-0/s/408461846339/scratchpad/h025 is not a salted copy: season.js prepare COPY, then --root=COPY (or --unsalted)
+ tools/lib/audit/r24-04b/rule.json | 2 +-
+ tools/lib/audit/rule/seeds.json   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+a salted copy in /tmp/claude-0/s/408461846339/scratchpad/rhs, engine 0dbab6d9328d
+a salted copy in /tmp/claude-0/s/408461846339/scratchpad/rbs, engine 527473f246f9
+tools/lib/audit/r24-04b/out/seasons/jbuild-122.json align 0 runs 4.379
+tools/lib/audit/r24-04b/out/seasons/jhead-122.json align 0 runs 4.379
+tools/lib/audit/r24-04b/out/seasons/jbuild-123.json align 0 runs 4.429
+tools/lib/audit/r24-04b/out/seasons/jhead-123.json align 0 runs 4.446
+1 counts | 0.32 | head 1.47 | [0.00, 0.35] | pass
+2 0-0 | 54.29 | head 54.88 | [53.02, 56.02] | pass
+2 0-1 | 45.47 | head 42.60 | [44.08, 47.08] | pass
+2 0-2 | 32.39 | head 30.26 | [31.13, 34.13] | pass
+2 1-0 | 55.56 | head 55.17 | [54.30, 57.30] | pass
+2 1-1 | 49.73 | head 48.12 | [49.08, 52.08] | pass
+2 1-2 | 37.80 | head 35.30 | [36.60, 39.60] | pass
+2 2-0 | 59.61 | head 59.09 | [58.09, 61.09] | pass
+2 2-1 | 56.57 | head 56.31 | [55.44, 58.44] | pass
+2 2-2 | 46.69 | head 45.77 | [45.73, 48.73] | pass
+2 3-0 | 62.87 | head 66.22 | [60.85, 65.85] | pass
+2 3-1 | 61.76 | head 62.47 | [60.79, 63.79] | pass
+2 3-2 | 58.84 | head 59.82 | [57.53, 60.53] | pass
+g4 1 table | 1.51 | head 1.31 | [0.00, 3.00] | pass
+g4 2 CH same | 4.90 | head 4.76 | [2.86, 5.86] | pass
+g4 2 CH opp | 16.49 | head 16.37 | [13.89, 16.89] | pass
+g4 2 SI same | 21.60 | head 21.93 | [20.24, 23.24] | pass
+g4 2 SI opp | 11.22 | head 11.34 | [10.02, 13.02] | pass
+g4 2 ST same | 10.18 | head 10.20 | [9.75, 12.75] | pass
+g4 2 ST opp | 4.87 | head 4.86 | [3.67, 6.67] | pass
+g4 3 best, two | 1.151 | head 1.130 | [1.070, 1.190] | pass
+g4 3 best, before | 0.948 | head 0.957 | [0.880, 1.000] | pass
+g4 4 runners | -4.17 | head -4.15 | [-5.40, -3.40] | pass
+g4 5 second time | -5.95 | head -6.27 | [-7.70, -4.70] | pass
+g4 5 third time | -7.31 | head -7.60 | [-8.90, -5.90] | pass
+g runs | 4.40 | head 4.41 | [4.29, 4.62] | pass
+g HR | 1.139 | head 1.140 | [1.040, 1.240] | pass
+g K% | 23.17 | head 23.25 | [21.79, 23.21] | pass
+g BB% | 8.48 | head 8.62 | [7.79, 9.19] | pass
+g whiff | 25.04 | head 25.24 | [24.25, 26.22] | pass
+g BABIP | 0.2955 | head 0.2945 | [0.2888, 0.3002] | pass
+g whiff FF | 21.54 | head 21.79 | [20.88, 22.70] | pass
+g whiff SI | 13.74 | head 13.83 | [13.11, 14.55] | pass
+g whiff FC | 22.64 | head 23.15 | [22.20, 24.10] | pass
+g whiff SL | 33.85 | head 34.05 | [32.05, 34.12] | pass
+g whiff ST | 31.20 | head 31.64 | [30.46, 32.86] | pass
+g whiff CU | 32.60 | head 33.02 | [31.80, 34.24] | pass
+g whiff CH | 30.22 | head 30.41 | [29.34, 31.48] | pass
+g whiff FS | 35.86 | head 36.91 | [35.36, 38.47] | pass
+g SP whiff FF | 20.48 | head 20.86 | [19.91, 21.95] | pass
+g SP whiff SI | 13.09 | head 13.36 | [11.29, 14.11] | pass
+g SP whiff FC | 22.23 | head 23.02 | [19.77, 24.27] | pass
+g SP whiff SL | 32.96 | head 33.07 | [29.63, 34.57] | pass
+g SP whiff ST | 30.78 | head 31.12 | [28.78, 33.26] | pass
+g SP whiff CU | 32.04 | head 32.55 | [29.37, 33.79] | pass
+g SP whiff CH | 29.39 | head 29.62 | [28.48, 32.78] | pass
+g SP whiff FS | 34.67 | head 35.42 | [28.45, 37.59] | pass
+g RP whiff FF | 22.94 | head 23.01 | [21.87, 24.49] | pass
+g RP whiff SI | 14.56 | head 14.41 | [13.56, 16.10] | pass
+g RP whiff FC | 23.30 | head 23.35 | [22.03, 26.45] | pass
+g RP whiff SL | 34.90 | head 35.22 | [33.21, 36.65] | pass
+g RP whiff ST | 31.61 | head 32.16 | [29.99, 33.85] | pass
+g RP whiff CU | 34.29 | head 34.49 | [27.72, 36.24] | pass
+g RP whiff CH | 32.21 | head 32.28 | [30.01, 33.97] | pass
+g RP whiff FS | 37.91 | head 39.01 | [32.09, 41.43] | pass
+g use SP FF | 29.91 | head 29.96 | [29.46, 34.68] | pass
+g use SP SI | 15.46 | head 15.77 | [13.61, 16.27] | pass
+g use SP FC | 7.98 | head 8.09 | [7.04, 9.04] | pass
+g use SP SL | 13.38 | head 13.18 | [10.70, 13.68] | pass
+g use SP ST | 6.30 | head 6.30 | [5.77, 7.77] | pass
+g use SP CU | 11.25 | head 11.24 | [9.20, 11.74] | pass
+g use SP CH | 12.55 | head 12.43 | [11.01, 13.01] | pass
+g use SP FS | 3.17 | head 3.02 | [2.37, 4.37] | pass
+g use RP FF | 32.24 | head 32.17 | [28.67, 32.67] | pass
+g use RP SI | 18.14 | head 18.21 | [16.05, 18.71] | pass
+g use RP FC | 7.61 | head 8.00 | [6.65, 8.65] | pass
+g use RP SL | 16.40 | head 16.23 | [15.61, 17.61] | pass
+g use RP ST | 9.45 | head 9.43 | [8.26, 10.26] | pass
+g use RP CU | 5.52 | head 5.26 | [4.76, 7.38] | pass
+g use RP CH | 7.61 | head 7.53 | [7.03, 10.17] | pass
+g use RP FS | 3.02 | head 3.17 | [2.11, 4.11] | pass
+g SP #1 | 38.30 | head 38.46 | [36.40, 41.40] | pass
+g SP #2 | 24.52 | head 24.36 | [22.80, 27.80] | pass
+g SP #3 | 17.36 | head 17.48 | [14.60, 19.60] | pass
+g RP #1 | 45.27 | head 45.27 | [43.50, 48.50] | pass
+g RP #2 | 28.36 | head 28.23 | [26.90, 31.90] | pass
+g RP #3 | 16.59 | head 16.62 | [12.60, 17.60] | pass
+g K% spread | 5.43 | head 5.52 | [5.14, 5.90] | pass
+g SP innings | 5.32 | head 5.28 | [5.18, 5.38] | pass
+g RP busiest | 84.4 | head 88.0 | [79.8, 96.3] | pass
+r K% SP | 22.62 | head 22.68 | [, ] | pass (read only)
+r K% RP | 24.02 | head 24.14 | [, ] | pass (read only)
+g first pitch | 61.49 | head 61.92 | [61.42, 62.70] | pass
+g walk spread | 2.53 | head 2.45 | [2.24, 2.66] | pass
+
+2 seasons 122-123, 84 lines. MISSED: none
+Still to run, not read from seasons: g worth (`tools/lib/audit/r24-04/worthrun.sh $HS $BS build OUT; tools/lib/audit/r24-04/worthrun.sh $HS $HS head OUT; python3 tools/lib/audit/r24-03/worth.py OUT head build 104-115 ($HS, $BS: salted copies of $HEAD and the build)`); g ladders (`tools/lib/audit/r24-04/ladders.sh . OUT`); g time (`node tools/lib/audit/r24-03/cost.js $HEAD . 5`); g save (`node tools/lib/audit/r24-04/oldsave.js $HEAD .`); g tests (`node tools/test.js --jobs=4`); g gametest (`node tools/gametest.js 1000 7`); g seasontest (`node tools/seasontest.js`); g boot-check (`node tools/e2e/boot-check.js`)
+Now add 122-123 to seeds.json as spent.
+exit 0
+
+tools/lib/audit/r24-04b/rule.json: 13 gates, 77 guards, 2 read   (note: more than about eight gates, map rule 1)
+NOT CHECKED: 8 script guards (--skip-scripts)
+lint exit 1
+DONE

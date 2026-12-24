@@ -1,0 +1,16 @@
+build | deep test | -8.74 | 90 | 42.8
+build | r1 | -7.28 | 90 | 44.4
+build | r2 | -7.27 | 90 | 42.9
+build | r3 | -7.85 | 90 | 42.6
+cruise-x1.5 | deep test | -11.20 | 90 | 43.8
+cruise-x1.5 | r1 | -9.39 | 90 | 45.3
+cruise-x1.5 | r2 | -9.55 | 90 | 43.4
+cruise-x1.5 | r3 | -10.19 | 90 | 43.3
+cruise-x2 | deep test | -13.14 | 90 | 44.2
+cruise-x2 | r1 | -11.37 | 90 | 45.7
+cruise-x2 | r2 | -11.71 | 90 | 43.5
+cruise-x2 | r3 | -12.92 | 90 | 44.2
+trouble-x1.5 | deep test | -14.79 | 88 | 52.0
+trouble-x1.5 | r1 | -12.95 | 88 | 52.4
+trouble-x1.5 | r2 | -14.38 | 88 | 52.1
+trouble-x1.5 | r3 | -14.21 | 88 | 52.0
