@@ -1,5 +1,6 @@
 # One round's arithmetic: from an arm's own seasons (.rec, .probe) and its levers, the line and take by count, the lean and take by type and the sinker's two-strike lean that bring swings to MLB's by count (4b5's table) and by type (surface8.npz) at once; then walks, strikeouts and whiffs through the counts.
 #   python3 fit8.py PIT_DIR ARM LEVERS_IN.json SEEDS [OUT.json] [--R=radius of the hitters' corners] [--free=lean,take,two] [--two=SI | all] [--whiffs=0.5: turn reach so that whiffs land that share of the way from today's to MLB's] [--reach=x: every reach x this]
+#   --in2=points: swings in the zone with two strikes aimed that much off MLB's
 #   --aim=eight whiff rates to land on instead; --w2, --w30: more weight on swings off the zone with two strikes, and on 3-0
 #   The probe's line and take are the count's, before the type's part. Elasticity of whiffs to reach: -1.9 (480b), or --el=
 from lib8 import *; import json; sys.path[:0] = [H + '/../r24-04b5']; import join; from join import surfaces, want, keys, regions
@@ -13,7 +14,7 @@ def P(l, tk, le, o, tw, b=base, der=False):                            # o: log 
     return (p, (1 - q) * phi(v) / sd, -q * (1 - q) * F) if der else p
 v0 = (l0, t0, np.array([W0[k]['lean'] for k in T]), np.log([W0[k]['take'] for k in T]), np.array([W0[k]['two'] for k in T])); p0 = P(*v0, b=base0); print('check, swings that happened less worked out: %.3f points' % (100 * (d['sw'].mean() - p0.mean())))
 bc = lambda x: np.bincount(cell, x, 192); SC, S8 = bc(wS), bc(w8); CI, TI, ZI = np.arange(192) // 16, np.arange(192) // 2 % 8, np.arange(192) % 2; TW = CI % 3 == 2
-rows = [(CI == k) & (ZI == q) for k in range(12) for q in (1, 0)]; rowt = [(TI == k) & (ZI == q) & (TW == h) for k in range(8) for q in (0, 1) for h in (False, True)]; A = np.array(rows + rowt, float); n = A @ N; tgt = np.r_[A[:24] @ SC, A[24:] @ S8]; wt = np.sqrt(n / n.sum()); wt[24:] *= np.where(np.arange(32) % 4 == 1, float(opt.get('w2', 1)) ** .5, 1); wt[18:20] *= float(opt.get('w30', 1)) ** .5; fr = opt.get('free', 'lean,take,two').split(','); ts = range(8) if opt.get('two') == 'all' else [1]
+rows = [(CI == k) & (ZI == q) for k in range(12) for q in (1, 0)]; rowt = [(TI == k) & (ZI == q) & (TW == h) for k in range(8) for q in (0, 1) for h in (False, True)]; A = np.array(rows + rowt, float); n = A @ N; tgt = np.r_[A[:24] @ SC, A[24:] @ S8]; in2 = float(opt.get('in2', 0)); tgt[[4, 10, 16, 22]] += in2 / 100 * n[[4, 10, 16, 22]]; tgt[27::4] += in2 / 100 * n[27::4]; wt = np.sqrt(n / n.sum()); wt[24:] *= np.where(np.arange(32) % 4 == 1, float(opt.get('w2', 1)) ** .5, 1); wt[18:20] *= float(opt.get('w30', 1)) ** .5; fr = opt.get('free', 'lean,take,two').split(','); ts = range(8) if opt.get('two') == 'all' else [1]
 def solve():
     l, tk, le, o, tw = [np.array(x, float) for x in v0]
     for _ in range(14):

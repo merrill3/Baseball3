@@ -1,0 +1,6 @@
+2021 547 pitchers, plain sd 2.96, chance out 2.24
+2022 520 pitchers, plain sd 2.75, chance out 2.06
+2023 527 pitchers, plain sd 2.75, chance out 2.06
+2024 514 pitchers, plain sd 2.72, chance out 2.06
+2025 523 pitchers, plain sd 2.59, chance out 1.83
+2026 517 pitchers, plain sd 2.75, chance out 2.01
