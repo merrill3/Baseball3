@@ -4,11 +4,11 @@
 import os,sys,math,numpy as np,motion as M
 from limits import L as LIM
 ORDER=(('wrap','bat'),('hands','dip','fold','bar'),('kick',),('back','gather','sep','sink','early'),('tilt',),('crouch',),('angle','stride'),('feet',))      # looks give way first, the stance last (card 2c)
-PLAIN={**{k:M.SWING_STYLE[k] for g in ORDER for k in g},'tilt':32.6}; T=np.concatenate([np.arange(-1.05,-.2,.06),np.arange(-.2,.121,.02),np.arange(.16,.8,.08)]); _s=np.linspace(0,1,9)[:,None]
+PLAIN={**{k:M.SWING_STYLE[k] for g in ORDER for k in g},'tilt':32.6}; T=np.concatenate([np.arange(-1.05,-.2,.06),np.arange(-.2,-.005,.03),np.arange(0,.075,.015),np.arange(.08,.121,.04),np.arange(.16,.8,.08)]); _s=np.linspace(0,1,9)[:,None]
 def gap(a,b,c,d):                              # shortest distance between two segments
     p=a+(b-a)*_s; e=d-c; k=np.clip((p-c)@e/(e@e),0,1)[:,None]; return math.sqrt((((p-c)-k*e)**2).sum(1).min())
 def an(a,b): return math.degrees(math.acos(max(-1.,min(1.,float(a@b)/math.sqrt(float(a@a)*float(b@b))))))
-SLACK=dict(reach=.3,wrist=2,elbow=3,knee=3,ankle=6,twist=3,grip=11,near=.5)     # how far past a limit is let be; grip: the plain hitter is 13 past the tolerance for a hundredth of a second
+SLACK=dict(reach=.3,wrist=2,elbow=3,knee=3,ankle=6,twist=3,grip=8,near=.5)     # how far past a limit is let be; grip: the plain hitter is 4 past the tolerance for a hundredth of a second
 def faults(st):                                # every limit, how far it is passed (1 = by 10 degrees or an inch), summed; and the worst of each kind
     W={}
     def hi(k,v,lim,s,u): x=(v-lim-s)/u; x>W.get(k,0) and W.__setitem__(k,x)
@@ -40,6 +40,15 @@ def hold(st,say=False):                        # -> (given settings, {dial: (ask
                     else: b=m
                 q=at(best[0]); f,W=best[1:]
             if f<=0: break
+        if f>0:                                # still something wrong: every look gives way together, as far as it takes
+            ks=[x for g in ORDER for x in g if q.get(x,PLAIN[x]) is not None]; r=dict(q); a,b=0.,1.
+            at=lambda s:{**r,**{x:PLAIN[x]+(r.get(x,PLAIN[x])-PLAIN[x])*s for x in ks}}; f0,W0=faults(at(0.))
+            if f0<f*.93:
+                goal=f0+.02*f; q,f,W=at(0.),f0,W0
+                for _ in range(4):
+                    m=.5*(a+b); fm,Wm=faults(at(m))
+                    if fm<=goal: a=m; q,f,W=at(m),fm,Wm
+                    else: b=m
         _H[k]=(q,{x:(round(float(st[x]),1),round(float(q[x]),1)) for x in st if x in PLAIN and st[x] is not None and abs(q[x]-st[x])>.05},{a:round(float(b),2) for a,b in W.items()})
     return _H[k]
 if __name__=='__main__':
