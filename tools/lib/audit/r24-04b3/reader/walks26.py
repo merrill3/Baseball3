@@ -13,3 +13,5 @@ def chain(p):
     return np.array([100 * bb, 100 * k])
 P = {y: parts(mlb(sys.argv[1], (y,))) for y in range(2021, 2027)}; print('walks and strikeouts by the chain:', {y: np.round(chain(p), 2).tolist() for y, p in P.items()})
 for a, b in ((2024, 2025), (2025, 2026)): print(f'{a} -> {b}: ' + '; '.join(f'{k} {x[0]:+.2f} walks {x[1]:+.2f} strikeouts' for k in P[a] for x in [chain({**P[a], k: P[b][k]}) - chain(P[a])]) + '   all ' + str(np.round(chain(P[b]) - chain(P[a]), 2)))
+# The challenge system's own flips in 2026 (Baseball-Reference, friv/abs-challenges: 2,328 strikes turned to balls, 3,357 balls to strikes): undone, spread evenly over the takes.
+d = mlb(sys.argv[1], (2026,)); t = (~d['sw']).sum(); p = P[2026]; q = dict(p); q['calls'] = p['calls'] - (3357 - 2328) / t; print(f'2026 without the flips: {np.round(chain(q) - chain(p), 2)} (walks, strikeouts); takes {t}')
