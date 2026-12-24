@@ -73,6 +73,21 @@
 - **Claude's pick after that:** (d), with the one-chair mock-up after the release (suggested; it was (b)).
 - **The study** (suggested): the same MLB list as for heads, widened to scouting, farm and research directors at about 6 clubs (long-steady, rich, poor, often changing) from clubs' directories since about 2009. It answers who reports to whom, how long each lasts, and whether they leave with the head.
 
+## The brain split by job (being discussed)
+- **The owner's idea** (Dec 24): "cpu teams work split as we do: manager, coaches, front office, and scouts. When we skip decisions our club runs as an average."
+- **The architect's opinion** (asked for by the owner; not a decision): yes, better than chairs and better than a head plus one club setting. One brain in the code, its settings grouped by job.
+  - **Scouts** belong inside the front office: the draft is there, and with exact ratings the draft class is all they could judge better or worse.
+  - **Coaches:** how to attack each hitter, which pitches to lean on, where fielders stand (C1); from M6, what each player works on. How much a player then grows is the same for every club.
+  - **Average** is the middle of the league's clubs, per job, worked out again each winter, so the player's staff keeps pace if clubs get smarter.
+  - **When C1 ships, average must be at least as good as today's staff,** or simmed seasons get worse overnight. Today one staff logic runs every club (`js/core/staff.js`).
+  - **The best argument against it:** separate parts average out, so most clubs feel alike. Its answers: the front office counts for most, and a new head slowly pulls the other jobs its way. Check the spread of wins against MLB's.
+  - **A clear line for "skipped":** a job is the player's or the staff's, as Auto-manage works now; one missed day doesn't hand it back.
+  - **The staff never trades the player's players without a yes** (or an opt-in). It may re-sign, draft and fill holes.
+  - Handing over the jobs one is bad at is a small exploit, capped at average; accept it.
+  - Order: C1 becomes manager plus coaches, C2 the front office.
+  - Measure first: what each job is worth in wins, one sharp job at a time in a league of equals. If the manager is worth about a win, build few settings.
+- **If the owner says yes,** no hiring in the player's club: the four chairs go, and "half club, half head" needs redoing around the three jobs (suggested: the head runs the front office and slowly shapes the other two).
+
 ## Open questions
 - How far above 102 wins is acceptable.
 - What "the same fog" means: in today's design ratings are exact and computer clubs see true ones (DESIGN.md section 5; `docs/gameplay/charter.md` section 3).
