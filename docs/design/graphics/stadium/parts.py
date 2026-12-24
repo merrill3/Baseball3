@@ -112,7 +112,7 @@ class Clay:
             F = [f for f, a in zip(s.F, s.K) if a == k]; u = np.unique(np.concatenate([np.array(f) for f in F])); m_ = {a: i for i, a in enumerate(u)}; v = V[u]; f = [tuple(m_[a] for a in x) for x in F]
             if k in (0, 1, 2) or (k == 3 and not cap):
                 o = mesh('tmp', v, f, []); r = o.modifiers.new('r', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = voxel if k else .026; w = o.modifiers.new('s', 'SMOOTH'); w.iterations = 5 if k else 2; w.factor = .5; dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg).to_mesh(); v = np.empty(len(e.vertices) * 3, 'f4'); e.vertices.foreach_get('co', v); v = v.reshape(-1, 3); nn = np.empty(len(v) * 3, 'f4'); e.vertices.foreach_get('normal', nn); nn = nn.reshape(-1, 3); f = [tuple(p.vertices) for p in e.polygons]; bpy.data.objects.remove(o)
-                if k in (1, 2): a = 1 - np.abs(L2(v * (1, 1, 1.7), .42) * 2 - 1); b = 1 - np.abs(L2(v * (1.4, 1, 1) + 3, .21) * 2 - 1); v = v + nn * ((a**2 * .050 + b**2 * .007) - .02)[:, None]
+                if k in (1, 2): a = 1 - np.abs(L2(v * (1, 1, 1.7), .42) * 2 - 1); b = 1 - np.abs(L2(v * (1.4, 1, 1) + 3, .21) * 2 - 1); v = v + nn * ((a**3 * .085 + b**2 * .009) - .022)[:, None]
                 if k == 3: v = v + nn * ((L2(v * (1, 1, .35), .055) - .4) * .032)[:, None]
             OV.append(v); OF += [tuple(np.array(x) + q) for x in f]; OK_ += [k] * len(f); q += len(v)
         return mesh(n, np.concatenate(OV), OF, mats, mi=OK_, smooth_=True, link=False)
@@ -122,46 +122,77 @@ def hand(c, el, ha, i):
     a = ha - el; a /= np.linalg.norm(a); r = np.cross(a, (0, 1, 0)) if abs(a[1]) < .9 else np.array((1., 0, 0)); r /= np.linalg.norm(r); f = np.cross(r, a); p = ha + a * .02; c.lathe(p, p + a * .30, [(0, .075), (.3, .13), (.8, .15), (1, .12)], 0, 10, .38, r); g = p + a * .27; bend = .12 + .3 * ((ha[0] * 37 + ha[2] * 11) % 1)
     for k, L in zip((-.105, -.035, .035, .105), (.21, .26, .25, .19)): q = g + r * k; m = q + a * L * .5 + f * bend * .05; c.limb(q, m, .038, .034, 0, 6); c.limb(m, m + a * L * .5 * (1 - bend * .6) + f * L * bend, .034, .027, 0, 6)
     s = 1 if i == 0 else -1; q = p + a * .08 + r * .11 * s; c.limb(q, q + a * .14 + r * .10 * s + f * .03, .042, .032, 0, 6)
-def person(name, mats, hip, neck, head, sh, el, ha, kn, an, toe, cap=True, hair=0, build=1.0, prop=None, belt=False, sock=False, glove=None, mask=False, n=8, fine=0):
+def person(name, mats, hip, neck, head, sh, el, ha, kn, an, toe, cap=True, hair=0, build=1.0, prop=None, belt=False, sock=False, glove=None, mask=False, n=8, fine=0, look=0, nod=0, sleeve=False, style='', hood=False):
     """mats: skin, shirt, pants, hair-or-cap, shoes, other. Joints in feet, facing +y; two-sided ones are [left, right]"""
     c = Clay(); hip, neck, head = map(np.asarray, (hip, neck, head)); sh = np.asarray(sh); sx = sh[1] - sh[0]; w = np.linalg.norm(sx) / 2; sd = sx / np.linalg.norm(sx); b = build
     c.lathe(hip - (neck - hip) * .06, neck, [(0, .30 * b), (.06, .50 * b), (.25, .53 * b), (.5, .54 * b), (.72, w * .98), (.88, w * .92), (.96, w * .55), (1.02, .2)], 1, n + 2, .62, sd)
     for i in (0, 1):
         if fine: c.limb(neck - (0, 0, .10), sh[i] + (0, 0, .03), .17 * b, .185 * b, 1, n)                      # from the neck to the shoulder, so shoulders slope
-        c.ball(sh[i], (.20 if fine else .235) * b, 1, n, 5); c.limb(sh[i], el[i], .21 * b, .165 * b, 1, n); c.limb(np.asarray(sh[i]) * .2 + np.asarray(el[i]) * .8, ha[i], .135, .10, 0, n); (hand(c, np.asarray(el[i], float), np.asarray(ha[i], float), i) if fine else c.ball(np.asarray(ha[i]) + (np.asarray(ha[i]) - np.asarray(el[i])) * .08, (.15, .15, .17), 0, 7, 5))
+        c.ball(sh[i], (.20 if fine else .235) * b, 1, n, 5); c.limb(sh[i], el[i], .21 * b, .165 * b, 1, n); c.limb(np.asarray(sh[i]) * .2 + np.asarray(el[i]) * .8, np.asarray(el[i]) + (np.asarray(ha[i]) - np.asarray(el[i])) * (.93 if sleeve else 1), .17 if sleeve else .135, .125 if sleeve else .10, 1 if sleeve else 0, n); (hand(c, np.asarray(el[i], float), np.asarray(ha[i], float), i) if fine else c.ball(np.asarray(ha[i]) + (np.asarray(ha[i]) - np.asarray(el[i])) * .08, (.15, .15, .17), 0, 7, 5))
         h = hip + sd * (.27 if i else -.27) * b; c.limb(h, kn[i], .34 * b, .235 * b, 2, n); c.limb(kn[i], np.asarray(kn[i]) * (.45 if sock else 0) + np.asarray(an[i]) * (.55 if sock else 1), .225 * b, .16, 2, n); (c.limb(np.asarray(kn[i]) * .5 + np.asarray(an[i]) * .5, an[i], .17, .13, 3, n) if sock else None)
         t = np.asarray(toe[i]); a = np.asarray(an[i]); d = t - a; d[2] = 0; d /= np.linalg.norm(d) + 1e-9; c.limb(a - d * .22 + (0, 0, -.16), a + d * .62 + (0, 0, -.18), .16, .13, 4, n)
     if belt: c.lathe(hip + (neck - hip) * .015, hip + (neck - hip) * .075, [(0, .53 * b), (1, .53 * b)], 4, n + 2, .64, sd)
-    c.limb(neck - (0, 0, .1), head - (0, 0, .2), .16, .15, 0, n); c.ball(head, (.255, .31, .37), 0, 10, 8); f = np.array((0, 1., 0)); c.ball(head + (0, .33, -.05), (.045, .07, .07), 0, 5, 4)
+    if fine: c.lathe(neck - (0, .0, .10), neck + (0, .03, .03), [(0, .27 * min(b, 1.1)), (.6, .235), (1, .205)], 1, 12)                       # a collar
+    if hood: c.ball(neck + (0, -.24, -.02), (.33, .20, .24), 1, 12, 7)
+    c.limb(neck - (0, 0, .1), head - (0, 0, .2), .16, .15, 0, n); hv = len(c.V); c.ball(head, (.255, .31, .37), 0, 10, 8); f = np.array((0, 1., 0)); c.ball(head + (0, .33, -.05), (.045, .07, .07), 0, 5, 4)
     if fine:                                                                       # ears, nose, jaw; a cap with a bent brim, a button and seams
         [c.ball(head + (e * .255, -.02, -.02), (.035, .07, .10), 0, 7, 5) for e in (-1, 1)]; c.ball(head + (0, .10, -.20), (.19, .20, .17), 0, 10, 6)
+        [(c.ball(head + (e * .105, .262, .035), (.030, .030, .024), 4, 8, 5), c.limb(head + (e * .055, .285, .10), head + (e * .155, .262, .105), .013, .010, 6 if len(mats) > 6 else 3, 6)) for e in (-1, 1)]; c.limb(head + (-.06, .285, -.185), head + (.06, .285, -.185), .012, .012, 4, 6)   # eyes, brows, a mouth
     if cap and fine:
         kc = 7 if len(mats) > 7 else 3; o_ = head + (0, -.02, .13)
         for q in (0, 1, 2): t_ = q * math.pi / 3 + math.pi / 2; A_ = [o_ + np.array((math.cos(t_) * math.cos(a) * .287, math.sin(t_) * math.cos(a) * .345, math.sin(a) * .285)) for a in np.linspace(.1, math.pi - .1, 13)]; [c.limb(p, r_, .009, .009, kc, 5) for p, r_ in zip(A_[:-1], A_[1:])]
         c.ball(o_, (.287, .345, .285), kc, 22, 14); c.ball(head + (0, -.02, .415), (.03, .03, .02), kc, 6, 4); g_ = [(x * .235, .30 + r * .36 * (1 - .28 * x * x) - .10 * x * x, .13 - .055 * x * x - r * .06) for r in (0, .5, 1) for x in np.linspace(-1, 1, 9)]; F_ = [(i * 9 + j, i * 9 + j + 1, i * 9 + j + 10, i * 9 + j + 9) for i in (0, 1) for j in range(8)]; c.add([head + p for p in g_], F_, kc); c.add([head + p - (0, 0, .022) for p in g_], [f_[::-1] for f_ in F_], kc); c.ball(head + (0, -.10, -.10), (.262, .27, .20), 6, 12, 7) if len(mats) > 6 else None
+    elif style and not cap and fine:                                                                # other heads of hair
+        if style != 'bald': c.ball(head + (0, -.07, .10), {'curly': (.37, .40, .42), 'crop': (.272, .315, .315)}.get(style, (.285, .33, .335)), 3, 18, 10)
+        else: c.ball(head + (0, -.10, -.06), (.275, .28, .17), 3, 16, 8)
+        if style == 'bun': c.ball(head + (0, -.30, .34), (.17, .17, .16), 3, 12, 7)
+        if style == 'pony': c.lathe(head + (0, -.36, .20), head + (.03, -.50, -.62), [(0, .07), (.12, .13), (.6, .11), (1, .04)], 3, 9)
+        if style == 'bob': c.lathe(head + (0, -.10, .10), head + (0, -.10, -.36), [(0, .29), (.7, .33), (1, .28)], 3, 16, .95)
+        if style == 'long': c.lathe(head + (0, -.16, .06), head + (0, -.25, -.95), [(0, .28), (.5, .30), (.85, .26), (1, .16)], 3, 14, .55)
+        if style == 'toque': c.lathe(head + (0, -.03, .07), head + (0, -.03, .20), [(0, .33), (.5, .35), (1, .33)], 3, 18, 1.05); c.ball(head + (0, -.06, .53), (.11, .11, .11), 3, 10, 6)
     elif cap: c.ball(head + (0, -.03, .12), (.285, .345, .31), 3, 10, 6); c.box(head + (0, .38, .10), (.42, .40, .05), 3)
     else: c.ball(head + (0, -.07, .10), (.29, .33, .34), 3, 10, 6); (c.lathe(head + (0, -.18, .05), head + (0, -.24, -.75 * hair), [(0, .27), (.6, .27), (1, .18)], 3, 8, .55) if hair else None)
+    if look or nod:
+        cl, sl, cn, sn = math.cos(look), math.sin(look), math.cos(nod), math.sin(nod)
+        for i_ in range(hv, len(c.V)): q = c.V[i_] - head; q = np.c_[q[:, 0], q[:, 1] * cn + q[:, 2] * sn, -q[:, 1] * sn + q[:, 2] * cn]; c.V[i_] = np.c_[q[:, 0] * cl - q[:, 1] * sl, q[:, 0] * sl + q[:, 1] * cl, q[:, 2]] + head
     if mask: c.ball(head + (0, .12, 0), (.33, .33, .4), 5, 10, 7)
     if glove is not None: g = np.asarray(ha[glove]); c.ball(g + (0, .1, .05), (.36, .2, .42), 5, 8, 6)
     if prop: prop(c)
     return c.fine(name, mats, fine, cap) if fine else c.done(name, mats)
 CAPS = {}                                                                          # which of the fans wear a cap
+SIT, NFAN = 34, 42                                                                 # fans 0..33 sit, 34..41 stand
+POSE = ['lap', 'lean', 'clap', 'phone', 'drink', 'eat', 'talk', 'fold', 'back', 'chin', 'knees', 'tub', 'talk2', 'lap2', 'point', 'up', 'low']
+def fanpick(g, k):
+    """who sits where: mostly quiet people, few raised arms"""
+    w = np.array([dict(lap=10, lean=11, clap=5, phone=6, drink=8, eat=6, talk=8, fold=9, back=6, chin=6, knees=8, tub=6, talk2=7, lap2=9, point=1.6, up=1.0, low=7)[POSE[i % 17]] for i in range(SIT)], float)
+    return np.where(g.random(k) < .045, g.integers(SIT, NFAN, k), g.choice(SIT, k, p=w / w.sum()))
 def crowdset(mats, seed, fine=False):
-    """seated and standing fans, each built and posed a little differently"""
-    g = np.random.default_rng(seed); S = []; j = lambda s=.06: g.normal(0, s)
-    for i in range(30):
-        stand = i >= 23; b = g.uniform(.88, 1.22); H = 3.0 if stand else 1.62; ln = g.uniform(-.12, .42) if not stand else g.uniform(-.05, .15); hip = np.array((j(.03), -.12, H)); tl = g.uniform(1.55, 1.8); nk = hip + (j(.08), ln, tl); hd = nk + (j(.06), .10 + j(.05), .50); w = .60 * b
-        sh = [nk + (-w, 0, -.18), nk + (w, 0, -.18)]; wide = g.uniform(.24, .5); kn = [(-wide, 1.25, 1.75), (wide, 1.25 + j(.08), 1.75)]; an = [(-wide + j(), 1.2 + j(.15), .28), (wide + j(), 1.2 + j(.15), .28)]
+    """seated and standing fans, each built, dressed and posed differently"""
+    g = np.random.default_rng(seed); S = []; j = lambda s=.06: g.normal(0, s); A = lambda *v: np.array(v, float)
+    for i in range(NFAN):
+        stand = i >= SIT; b = [.86, 1.0, 1.24, .94, 1.36, 1.08, .9, 1.16][(i * 3 + i // 8) % 8] * g.uniform(.96, 1.04); p = POSE[i % 17] if not stand else ['clap', 'fold', 'drink', 'talk', 'phone', 'up', 'hips', 'point'][i - SIT]; look, nod = j(.22), g.uniform(-.05, .15)
+        H = 3.0 if stand else 1.62; ln = {'lean': .95, 'chin': .80, 'low': .62, 'back': -.30, 'phone': .28, 'knees': .30, 'eat': .30}.get(p, g.uniform(-.1, .25)) if not stand else g.uniform(-.05, .12); hip = A(j(.03), -.12, H); tl = g.uniform(1.55, 1.8); sway = {'talk': -.16, 'talk2': .18, 'back': .10}.get(p, j(.06)); up = math.sqrt(max(tl**2 - ln**2, 1)); nk = hip + (sway, ln, up); hd = nk + (sway * .3 + j(.03), .10 + max(ln, 0) * .12, .50); w = .60 * b**.7
+        sh = [nk + (-w, 0, -.18), nk + (w, 0, -.18)]; wide = g.uniform(.24, .55); kn = [(-wide, 1.25, 1.75), (wide, 1.25 + j(.08), 1.75)]; an = [(-wide + j(), 1.2 + j(.2), .28), (wide + j(), 1.2 + j(.2), .28)]
         if stand: kn = [(-.26, .02, 1.62), (.26, .05, 1.62)]; an = [(-.32, -.08, .25), (.32, -.05, .25)]
-        toe = [np.asarray(a) + (0, .5, 0) for a in an]; pr = None; k = i % 8; F = 1.0
-        if k in (0, 1): el = [sh[0] + (-.12, .15, -.85), sh[1] + (.12, .15, -.85)]; ha = [el[0] + (.2, .75, -.12), el[1] + (-.2, .75, -.12)]                             # hands on the lap
-        elif k == 2: el = [sh[0] + (-.18, .5, -.6), sh[1] + (.18, .5, -.6)]; ha = [np.array((-.07, el[0][1] + .55, el[0][2] + .55)), np.array((.09, el[0][1] + .55, el[0][2] + .55))]   # clapping
-        elif k == 3: el = [sh[0] + (-.35, .1, .62), sh[1] + (.35, .1, .62)]; ha = [el[0] + (.02, .1, .85), el[1] + (-.02, .1, .85)]                                    # both arms up
-        elif k == 4: el = [sh[0] + (-.1, .3, -.8), sh[1] + (.1, .5, -.55)]; ha = [el[0] + (.25, .6, -.1), el[1] + (-.25, .35, .55)]; h1 = ha[1]; pr = lambda c, h1=h1: c.lathe(h1 + (0, .12, -.1), h1 + (0, .12, .3), [(0, .11), (1, .15)], 5, 7)      # a drink
-        elif k == 5: el = [sh[0] + (-.05, .35, -.8), sh[1] + (.05, .35, -.8)]; ha = [np.array((-.12, 1.0, 2.45 if not stand else 3.9)), np.array((.12, 1.0, 2.45 if not stand else 3.9))]; h1 = ha[1]; pr = lambda c, h1=h1: c.box(h1 + (-.12, .1, .0), (.26, .05, .5), 5)   # a phone
-        elif k == 6: el = [sh[0] + (-.2, .2, -.75), sh[1] + (.4, .25, .3)]; ha = [el[0] + (.3, .6, 0), el[1] + (.1, .35, .75)]                                          # one arm up, pointing
-        else: el = [sh[0] + (-.15, .45, -.65), sh[1] + (.15, .45, -.65)]; ha = [el[0] + (.45, .35, .1), el[1] + (-.45, .4, .0)]                                       # arms folded
-        cp = bool(g.random() < .58); CAPS[i] = cp; S.append(person(f'fan{i}', mats, hip, nk, hd, sh, el, ha, kn, an, toe, cap=cp, hair=g.uniform(0, 1.0) if g.random() < .55 else 0, build=b, prop=pr, n=14 if fine else 7, fine=seed + i + 1 if fine else 0))
+        toe = [np.asarray(a) + (0, .5, 0) for a in an]; pr = None; F = hip + (0, 1.0, .35)
+        el = [sh[0] + (-.14, .2, -.84), sh[1] + (.14, .2, -.84)]; ha = [A(-.22, .72, H + .42), A(.22, .72, H + .42)] if not stand else [el[0] + (.1, .55, -.55), el[1] + (-.1, .55, -.55)]                        # hands resting on the legs
+        if p == 'lap2': ha = [A(-.10, .62, H + .40), A(.08, .70, H + .46)]; look = g.choice([-.45, .4])
+        elif p in ('lean', 'low'): el = [A(-.42, 1.0, 2.12), A(.42, 1.0, 2.12)]; ha = [A(-.10, 1.55, 2.32), A(.10, 1.58, 2.28)]; nod = -.18                                                                          # elbows on the knees
+        elif p == 'chin': el = [A(-.42, 1.02, 2.10), A(.40, .98, 2.10)]; ha = [hd + (-.12, .26, -.46), A(-.10, 1.35, 2.15)]; nod = -.08; look = .2
+        elif p == 'knees': ha = [A(-wide, 1.18, 2.0), A(wide, 1.18, 2.0)]
+        elif p == 'clap': el = [sh[0] + (-.18, .5, -.6), sh[1] + (.18, .5, -.6)]; ha = [A(-.07, el[0][1] + .55, el[0][2] + .55), A(.09, el[0][1] + .55, el[0][2] + .55)]
+        elif p == 'phone': el = [sh[0] + (-.08, .3, -.82), sh[1] + (.08, .3, -.82)]; ha = [A(-.12, sh[0][1] + .95, el[0][2] + .1), A(.12, sh[0][1] + .95, el[0][2] + .1)]; h1 = ha[1]; pr = lambda c, h1=h1: c.box(h1 + (-.12, .08, .02), (.24, .05, .44), 5); nod = .55; look = j(.05)
+        elif p == 'drink': el = [el[0], sh[1] + (.12, .5, -.58)]; ha = [ha[0], el[1] + (-.25, .42, .42)]; h1 = ha[1]; pr = lambda c, h1=h1: c.lathe(h1 + (0, .12, -.1), h1 + (0, .12, .32), [(0, .11), (1, .15)], 5, 10)
+        elif p == 'eat': el = [sh[0] + (-.1, .45, -.62), el[1]]; ha = [hd + (-.05, .42, -.24), ha[1]]; h1 = ha[0]; pr = lambda c, h1=h1: c.limb(h1 + (-.05, .06, .10), h1 + (.30, .08, .12), .075, .075, 5, 8)
+        elif p == 'tub': ha = [A(-.27, .85, H + .55), A(.12, .82, H + 1.0)]; pr = lambda c: c.lathe((0, .98, H + .32), (0, .98, H + .95), [(0, .24), (1, .33)], 5, 12)
+        elif p in ('talk', 'talk2'): s_ = -1 if p == 'talk' else 1; look = -1.05 * s_; q = 0 if s_ < 0 else 1; el[q] = sh[q] + (s_ * .25, .4, -.6); ha[q] = el[q] + (s_ * .1, .55, .42)                                   # turned to the next seat, a hand out
+        elif p == 'fold': el = [sh[0] + (-.15, .45, -.65), sh[1] + (.15, .45, -.65)]; ha = [el[0] + (.45, .35, .1), el[1] + (-.45, .4, .0)]
+        elif p == 'back': el = [el[0], sh[1] + (.72, -.05, -.18)]; ha = [ha[0], el[1] + (.62, .12, -.38)]                                                                                                              # an arm over the next chair
+        elif p == 'hips': el = [sh[0] + (-.42, -.18, -.78), sh[1] + (.42, -.18, -.78)]; ha = [A(-.42, .0, H + .22), A(.42, .0, H + .22)]
+        elif p == 'point': el = [el[0], sh[1] + (.15, .55, .05)]; ha = [ha[0], el[1] + (.05, .75, .25)]
+        elif p == 'up': el = [sh[0] + (-.35, .1, .62), sh[1] + (.35, .25, .50)]; ha = [el[0] + (.02, .1, .85), el[1] + (-.12, .3, .78)]
+        st = ['', 'short', '', 'bun', '', 'long', 'crop', '', 'pony', '', 'bob', '', 'curly', 'bald', '', 'toque'][(i * 5 + 2) % 16]; cp = st == ''; CAPS[i] = cp or st == 'toque'; slv = (i * 7) % 5 < 2
+        S.append(person(f'fan{i}', mats, hip, nk, hd, sh, el, ha, kn, an, toe, cap=cp, hair=(.95 if st == 'long' else .4 if st in ('bob', 'pony') else 0), build=b, prop=pr, n=14 if fine else 7, fine=seed + i + 1 if fine else 0, look=float(look), nod=float(nod), sleeve=slv, style=st, hood=fine and slv and i % 3 == 0))
     return S
 def tree(name, seed, leaf, bark, h=34, r=13, n=2600):
     g = np.random.default_rng(seed); c = Clay(); c.lathe((0, 0, 0), (g.normal(0, .8), g.normal(0, .8), h * .55), [(0, h * .032), (.3, h * .022), (1, h * .01)], 0, 7); B = [(g.normal(0, r * .4), g.normal(0, r * .4), h * g.uniform(.45, .84), r * g.uniform(.36, .62)) for _ in range(11)] + [(0, 0, h * .7, r * .65)]
