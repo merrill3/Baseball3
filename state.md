@@ -11742,3 +11742,6 @@ The trial's first part (claude/r24-04b9-trial, `part1.md`): the engine can reach
 1. The miss spread moves for no, one and two strikes by one common factor; `reach`'s average is held.
 2. `TYPE.chase` is freed for sinkers and cutters, one number each, if the code confirms it is the miss spread off the plate; a guard on their misses off the zone goes with it, printed if it can't hold.
 3. Swings in play by type: at most 60 % of today's average gap (reach 1.1 to 1.2 against a half of 1.19 is a coin toss). Misses by place and fouls by type stay at half.
+
+### 489c. 4b9 gets a fifth foul number (Dec 25, 2026, Korean time; before its read)
+After round 1 on fitting seasons 104 to 115 each layer alone can hold every line by arithmetic, both together can't: fouls off the zone fall too low. **Allowed:** the fair core narrows as a pitch leaves the plate, one number for all types. MLB's fouls of contact rise 9 to 15 points from in the zone to off it, ours 7 to 12, so it is a cause. **No sixth;** six rounds in all; if both layers still miss, the better one goes on alone.
