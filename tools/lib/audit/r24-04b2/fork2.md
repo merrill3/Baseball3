@@ -49,3 +49,17 @@ Name the line or lines that stop it, and why no allowed lever moves them. Then *
 
 ## Amendment 3, after round 4
 Round 4 passed every line too (chance 42 %); it differs from round 3 by about the noise of six seasons. **From round 5 on, what the seasons read above the arithmetic, and the whiffs, are averaged over the rounds that share this design (3 on).** The choice between points (section 4) doesn't change.
+
+## The freeze (before any season of 110 to 121)
+| Round | What changed | Lines missed, of 106 | Chance at twelve seasons |
+|---|---|---|---|
+| 1 | the reader's start, zone table refitted | 9 | 0 % |
+| 2 | `reach` refitted | 4 | 0 % |
+| **3** | `far` fitted to MLB's waste share | **0** | **57 %** |
+| 4 | `reach` to MLB's whiffs | 0 | 42 % |
+| 5 | corrections averaged over rounds 3 and 4 | 1 (runs) | 20 % |
+| 6 | round 5 with `far` at 1 | 4 | 0 % |
+
+- **Rounds 4 and 5 added nothing, so fitting stops at six rounds (section 4, rule 3). Round 3 has the highest chance and is frozen: `point.json`.** `far` is needed.
+- **Its 57 % is flattered:** rounds 3 to 5 are nearly the same point, and the best of three was picked. Pooled, they read runs 4.297 against a floor of 4.285.
+- Next: 110 to 121 once for today and once for the point. No change after that.
