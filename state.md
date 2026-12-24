@@ -11624,3 +11624,10 @@ No. `gametest.js 1000 7` on my copy of the point passes, checksum 2f46565d. The 
 2. **The eight ladder checks** are accepted: one real (the two-strike gain, which covers two older faults), one a small loss, six luck. None is a line of the step.
 3. **For 4b9:** misses by strikes are right only on average (by type 2.2 and 3.0 points off); four-seamers in the zone are worth too much to hitters because too many swings are put in play (40 %, MLB 36.5); the worst contact hitters take too many two-strike swings. After 4b9 the two-strike rows are read again.
 4. The build's brief: `docs/overhaul/r24/04b8-build.md`; report 489.
+
+### 488b. The owner reopens contact by pitch type (Dec 25, 2026, Korean time)
+**The owner:** "A", to: its own small step before adjusting, measured first and built only if the numbers say it can work (over leaving it to R2.5, or leaving it).
+- **Why again:** goal A was closed (407) as one big goal: the 95 to 105 mph share, the tails and the order together. Only the order and the slope on pitch speed come back. Adjusting needs them: today a pitcher who gains velocity would also get softer contact, and MLB's contact gets harder.
+- **MLB, read again on every ball in play in cache v2 (2024 to 2026), mph:** four-seamers 90.6, sinkers 89.1, cutters 87.8, curves 87.5, sliders 87.3, splitters 86.6, changeups 85.9, sweepers 85.7. Squared up (80 % of the most the swing can give, on tracked swings): four-seamers 71 %, changeups 58. In the middle of the zone alone the order holds (95.1 to 92.2), so it isn't only place.
+- **What is known:** the depth, bar and timing losses grow with pitch speed (403); taking that out alone closes 28 % of the gap (405). Moving each type to MLB's efficiency, with a cap, gave +3.0 of MLB's +5.3 between four-seamers and changeups, up from -2.3: about 70 % of the gap, on transforms only.
+- **Place:** step 4b12 in the map, after 4b9. Its MLB half may run earlier as the one measure step.
