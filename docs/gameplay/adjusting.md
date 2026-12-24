@@ -37,6 +37,8 @@
 
 13. **The natural spot drifts slowly with age** (owner's choice, Dec 24: "Ok, got it." to B with three limits): it hardly moves for years and matters from about the early 30s; a player who never adjusts just ages normally, and a tune-up wins a little back without stopping aging; the drift follows what you can see, such as lost speed. A major injury may move it once: left for the injury pass after R.
 
+14. **Run value by pitch type is shown on the pitch card, by fixed periods** (owner's choice, Dec 24: "A, but fixed time periods, like per month stretched to 162G"): each month's value at a full season's pace, no verdict. *Noise (Claude's rough arithmetic, 0.25 runs a pitch):* 100 sliders in a month are off by about 2.5 runs either way, about 15 once stretched to six months. *Claude's default:* the number of pitches stands beside it, and the season to date.
+
 ## The plan of the six layers (suggested; the shares and sizes are Claude's defaults to tune in a trial)
 **One idea under all six:** for each thing that can change (arm slot, swing path, swing length, stance, timing step) a player has a **natural spot**. Move nearer to it and the player gets a little better; move off it and a little worse. The spot = where the clues point + a hidden offset. Nothing on screen names the spot. Nobody gains from a type by itself, so the league's average stays put.
 
@@ -59,4 +61,4 @@
 - **One change at a time for each player, and no cap for the club** (Claude's default): the unsteadiness of choice 6 is the limit.
 
 ## Open
-- **Run value by pitch type on the pitch card:** the last question of this talk, asked Dec 24 (the architect's pick: yes, as a result, never with a verdict).
+Nothing blocks step 8: the talk is done (Dec 24). Still to measure before step 9: see "To measure" above and in `mechanics.md`.
