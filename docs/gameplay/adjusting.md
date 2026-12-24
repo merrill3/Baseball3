@@ -35,6 +35,8 @@
 
 12. **Six layers of fit, and about half of it hidden** (owner's choice, Dec 24: "B I guess. Lets work on specifying the plans for the six layers"). This makes height and build real traits (`docs/overhaul/player-model.md`, open question 3). The plan is below.
 
+13. **The natural spot drifts slowly with age** (owner's choice, Dec 24: "Ok, got it." to B with three limits): it hardly moves for years and matters from about the early 30s; a player who never adjusts just ages normally, and a tune-up wins a little back without stopping aging; the drift follows what you can see, such as lost speed. A major injury may move it once: left for the injury pass after R.
+
 ## The plan of the six layers (suggested; the shares and sizes are Claude's defaults to tune in a trial)
 **One idea under all six:** for each thing that can change (arm slot, swing path, swing length, stance, timing step) a player has a **natural spot**. Move nearer to it and the player gets a little better; move off it and a little worse. The spot = where the clues point + a hidden offset. Nothing on screen names the spot. Nobody gains from a type by itself, so the league's average stays put.
 
@@ -54,5 +56,7 @@
 
 - **Height and injury** (the owner asked, Dec 24): *read, from search summaries:* no clear link found. An informal look saw no strong tie between height and missed games ([Pitcher List](https://pitcherlist.com/injury-prone-or-bad-luck-part-i/)); speed is the steadier risk. One 2016 study of 104 elbow surgeries listed smaller stature as a risk (*from memory, not confirmed*; [record](https://pubmed.ncbi.nlm.nih.gov/27159303/)). *Suggested:* height gives no injury bonus; speed and workload carry the risk, in the injury pass after R.
 
+- **One change at a time for each player, and no cap for the club** (Claude's default): the unsteadiness of choice 6 is the limit.
+
 ## Open
-- **Does the natural spot stay put for a career?** *Asked:* fixed (A), drifts slowly with age (B, the architect's pick), or moves only after a big injury (C).
+- **Run value by pitch type on the pitch card:** the last question of this talk, asked Dec 24 (the architect's pick: yes, as a result, never with a verdict).
