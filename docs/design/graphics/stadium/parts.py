@@ -31,6 +31,7 @@ def mat(n, col=(.5, .5, .5), rough=.8, em=0, emc=None, metal=0, img=None, emimg=
     if alpha == 'img': K(al, I['Alpha'])
     elif alpha is not None: I['Alpha'].default_value = alpha
     if em:
+        m.cycles.emission_sampling = 'AUTO' if n in ('warm', 'cool', 'boardm', 'suitewall', 'hatch') else 'NONE'                                 # the city's windows glow but aren't aimed at as lamps: that took most of a night picture's time
         I['Emission Strength'].default_value = em; I['Emission Color'].default_value = (*(emc or col), 1)
         if emimg: q = N.new('ShaderNodeTexImage'); q.image = bpy.data.images.load(emimg, check_existing=True); K(q.outputs['Color'], I['Emission Color'])
         elif img: K(c, I['Emission Color'])

@@ -73,7 +73,7 @@ def build(pl, T, night, fine=False, view='high'):
     if e_: A, B = pl.giant(); past = e_['past']
     else: A, B = pl.fence_xy(-45.0), pl.fence_xy(c['around'].get('grid', -20.0)); past = 0                             # no giant wall: the grid just follows the left side of the fence
     ex = (B - A) / np.hypot(*(B - A)); en = np.array([-ex[1], ex[0]]); ang = math.atan2(ex[1], ex[0]); A0 = A - ex * past; EL = float(np.hypot(*(B - A0))); wh = float(pl.W[:, 1].max()) if e_ else 0; D = e_['depth'] if e_ else 0; E = lambda a, n: A0 + ex * a + en * n   # E(a, n): a feet along it from its far end, n feet behind the wall
-    def front(s, em=1.0): return mat('f_' + s, (1, 1, 1), .75 if paint.STY[s][7] != 'glass' else .22, img=f'{T}/{s}_d.png', emimg=f'{T}/{s}_n.png', em=N(0, 2.5 * em) or .0001, haze=True, spec=.35)
+    def front(s, em=1.0): return mat('f_' + s, (1, 1, 1), .75 if paint.STY[s][7] != 'glass' else .22, img=f'{T}/{s}_d.png', emimg=f'{T}/{s}_n.png', em=N(0, 3.2 * em) or .0001, haze=True, spec=.35)
     RF_ = mat('rooftop', (.17, .165, .16), .95, var=.4, cell=20, haze=True); CORN = mat('cornice', (.42, .39, .33), .85, var=.2, haze=True); BV = {}
     def bld(x, y, z, a, b, h, r, s, cw=10.0, ch=11.5, off=None):
         """a building; its fronts take a different piece of the picture each time"""
@@ -328,7 +328,7 @@ def sky(pl, bpy, sc, night):
 def camera(pl, sc, view, tall=False):
     import bpy; from mathutils import Vector; v = dict(pl.c['views'][view]); v.update(v.get('phone', {}) if tall else {}); c = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', c); sc.collection.objects.link(o); sc.camera = o; c.clip_end = 60000; c.clip_start = .3; o.location = v['loc']; o.rotation_euler = (Vector(v['at']) - Vector(v['loc'])).to_track_quat('-Z', 'Y').to_euler(); c.lens = v['lens']; c.sensor_fit = 'HORIZONTAL'; return v
 def render(sc, out, w, h, spp, night, thr=4, grey=False):
-    import bpy; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = spp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .02; cy.use_denoising = True; cy.max_bounces = 5; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transparent_max_bounces = 12; cy.sample_clamp_indirect = 5; cy.caustics_reflective = cy.caustics_refractive = False; sc.render.threads_mode = 'FIXED'; sc.render.threads = thr
+    import bpy; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = spp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .02 if not night else .035; cy.use_denoising = True; cy.max_bounces = 5; cy.diffuse_bounces = 3 if not night else 2; cy.glossy_bounces = 3; cy.transparent_max_bounces = 12; cy.sample_clamp_indirect = 5; cy.caustics_reflective = cy.caustics_refractive = False; sc.render.threads_mode = 'FIXED'; sc.render.threads = thr
     if grey: m = bpy.data.materials.new('clay'); m.use_nodes = True; m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.5, .5, .5, 1); sc.view_layers[0].material_override = m
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, h, 100; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .15 if night else .45; sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = out; bpy.ops.render.render(write_still=True)
 def finish(out, night):
