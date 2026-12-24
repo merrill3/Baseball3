@@ -1,0 +1,4 @@
+2024-25 radius 0: edge -0.009, blur 0.082; radius 0.4: edge +0.010, blur 0.082; radius 0.5: edge +0.022, blur 0.083; radius 0.6: edge +0.037, blur 0.084;
+2021-23 radius 0: edge +0.009, blur 0.086; radius 0.4: edge +0.029, blur 0.087; radius 0.5: edge +0.041, blur 0.087; radius 0.6: edge +0.056, blur 0.088;
+2021-25 radius 0: edge +0.001, blur 0.084; radius 0.4: edge +0.021, blur 0.085; radius 0.5: edge +0.033, blur 0.086; radius 0.6: edge +0.048, blur 0.087;
+2026 radius 0: edge +0.006, blur 0.059; radius 0.4: edge +0.026, blur 0.060; radius 0.5: edge +0.038, blur 0.061; radius 0.6: edge +0.054, blur 0.063;
