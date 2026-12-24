@@ -22,3 +22,9 @@
 | Two-strike misses at like places are not short; fouls neither; what is short is places and calls | 60 % |
 | Mending the two-strike spread alone passes, but by missing more than MLB does | 60 % |
 | Some honest try gets 80 % or more on new seasons | 55 % |
+
+## The two mends, written before they are played (Dec 24, 2026)
+Numbers from the point's own fitting seasons (104 to 115, `out/b4.txt`), never from 329 to 352. Slopes by arithmetic (`slope.py`).
+- **Mend a, early contact (24 seasons, 104 to 127):** at like places the point's hitters foul off too little with one strike (-0.60 points of contact) and with two (-0.29), and miss too little with none and one (-0.33, -0.20). One new number, `fairShare.one` 0.985; `two` 0.9455 to 0.938; `noStrike` 1.1592 to 1.1702; `oneStrike` 1.0534 to 1.0602. Two-strike misses, `reach`, places and `lift` stay. *Expected:* strikeouts +0.26 against the point on the same seeds (22.07 to 22.33), all four gaps within 0.3 of 0, runs down 0.01 to 0.03. No line missed: 65 %.
+- **Mend b, the two-strike spread alone (12 seasons, 104 to 115):** x 1.0101. *Expected:* strikeouts +0.19, two-strike misses +0.75, over their line (0.68).
+- 116 to 127 were never seen by the point: they say how much 104 to 115 flatter it.
