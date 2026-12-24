@@ -19,6 +19,18 @@
   - **Against MLB, by fingerprint:** from decades of standings, measure how wins spread and how long good clubs stay good (next year, after 3, 5 and 10 years). Measure the same in our league, and set the size of front-office skill where the two match. Front offices changing and long careers don't spoil it, because our league has both too.
   - **Its limit:** money, skill and young talent can leave a similar fingerprint. Money is pinned first from payrolls; what is left for skill is a range, not one number.
 
+## Brains and money
+- **The smartest front office at a small-market club makes a contender, not a giant** (owner's choice, Dec 24): about 90 wins year after year. The giant appears when a great front office has a rich club's money.
+
+## How brains change (being discussed)
+- MLB's pace: 146 people ran the other 29 clubs' baseball operations since Brian Cashman took over the Yankees before 1998 (MLB.com, [longest-tenured GMs](https://www.mlb.com/news/longest-tenured-mlb-general-managers); read in a search summary, page not opened, its date to check). *Claude's arithmetic:* about five years each, so roughly 4 or 5 changes a year across the league. A few stay for decades.
+- **Suggested: front offices are people who move.** A small pool of invented executives, each carrying the same few settings (what they believe, how sharp, how patient) from club to club.
+  - Let go after several years of winning less than the club's money should buy; hired away by a richer club after winning more; now and then retiring.
+  - Five years is short enough for luck to mislead: a good one is sometimes let go, a poor one sometimes kept.
+  - A new one inherits the roster and contracts, so the club changes over a few years, not overnight.
+  - Cost: no new screen; one news line when it happens. The news names who came and went, never their habits.
+- Other ways offered: a clock (each brain lasts some years, then a random new one); no people at all, the club's own settings drift.
+
 ## Open questions
 - How far above 102 wins is acceptable.
 - What "the same fog" means: in today's design ratings are exact and computer clubs see true ones (DESIGN.md section 5; `docs/gameplay/charter.md` section 3).
