@@ -5,17 +5,17 @@ E_ = os.environ.get; ARM = E_('ARM', 'b1'); SHAPE = E_('SHAPE', 'rest'); LAY = E
 d = eng(S + '/pit', 'today', list(SD)); o = Swings(d, float(E_('THIN', 60))); d = o.d; off = d['e'] > 0; ty = [d['t'] == t for t in range(8)]; CL = {'place': list(places(d).values()), 'type': [z & t for z in (~off, off) for t in ty], 'strikes': [d['s'] == s for s in range(3)]}
 def played(a): J = [json.load(open(f'{H}/out/seasons/{a}-{s}.s9.json')) for s in SD]; return {k: (lambda v: np.array([100 * (v[:, 1] - v[:, 2]) / v[:, 0], 100 * (v[:, 4] - v[:, 5]) / v[:, 3], 100 * (v[:, 6] - v[:, 7]) / v[:, 0]]))(np.sum([j[k] for j in J], 0)) for k in CL}
 def line(a, *p): r = []; [r.append(__import__('functools').reduce(lambda v, k: v[k], p, json.load(open(f'{H}/out/seasons/{a}-{s}.json')))) for s in SD]; return float(np.mean(r))
-T0, A0 = played('today'), played(ARM); W0, WA = [np.array([line(a, 'types', t, 'whiff') for t in T]) for a in ('today', ARM)]; P0 = json.load(open(f'{H}/points/{ARM}.json'))
+ARMS = ARM.split(','); ARM = ARMS[0]; mean = lambda L: {k: np.mean([l[k] for l in L], 0) for k in CL}; T0, A0 = played('today'), mean([played(a) for a in ARMS]); WL = lambda a: np.array([line(a, 'types', t, 'whiff') for t in T]); W0, WA = WL('today'), np.mean([WL(a) for a in ARMS], 0); PA = [json.load(open(f'{H}/points/{a}.json')) for a in ARMS]; P0 = PA[0]
 def cells(m, f): c = 1 - m; return {k: np.array([(lambda q: (100 * (m[z] - o.pm[z]).mean(), 100 * (q * (f[z] - o.pf[z])).sum() / q.sum(), 100 * (q * (1 - f[z]) - (1 - o.pm[z]) * (1 - o.pf[z])).mean()))(c[z]) for z in L]).T for k, L in CL.items()}
 def run(L):
     M = L.get('SWING.missAt'); F = L.get('SWING.fairShare'); core = None if F is None else np.array([F[t] for t in T])[d['t']] * np.where(d['s'] == 2, F['two'], 1) * np.exp(-F.get('off', 0) * np.clip((d['e'] + .3) / .6, 0, 1))
     return o.run(side=(M['inside'], M['outside']) if M else (0, 0), height=(M['up'], M['low']) if M else (0, 0), round=M['round'] if M else 0., chase={1: L.get('TYPE.SI.chase', .7), 2: L.get('TYPE.FC.chase', .7)}, reach=[L.get(f'TYPE.{t}.reach', r) for t, r in zip(T, REACH)], share=[L.get('SWING.noStrike', SHARE[0]), L.get('SWING.oneStrike', SHARE[1]), L.get('SWING.twoStrike', [SHARE[2]])[0]], core=core)
-m, f = run(P0); C0 = cells(m, f); w0 = np.array([100 * m[t].mean() for t in ty])
+RA = [run(p) for p in PA]; C0 = mean([cells(m, f) for m, f in RA]); w0 = np.mean([[100 * m[t].mean() for t in ty] for m, f in RA], 0)   # several arms (ARM=b1,w2,f2): their mean is the anchor
 NM = (['inside', 'outside', 'up', 'low', 'round', 'xSI', 'xFC'] if 'w' in LAY else []) + (['FF', 'SC', 'two'] + ({'off': ['off'], 'five': ['X', 'off']}.get(SHAPE, ['X'])) if 'f' in LAY else []) + (['r' + t for t in T] + ['s0', 's1', 's2'] if 'w' in LAY else [])
 def start():
     M, F = P0.get('SWING.missAt'), P0.get('SWING.fairShare'); x = {}
     if 'w' in LAY: x.update({**M, 'xSI': P0['TYPE.SI.chase'], 'xFC': P0['TYPE.FC.chase']}); x.update({'r' + t: np.log(P0[f'TYPE.{t}.reach']) for t in T}); x.update(s0=np.log(P0['SWING.noStrike']), s1=np.log(P0['SWING.oneStrike']), s2=np.log(P0['SWING.twoStrike'][0]))
-    if 'f' in LAY: x.update(off=.03, FF=np.log(F['FF']), SC=np.log(F['SL']), X=np.log(F['SI']) if SHAPE not in ('rest', 'five') else np.log(F['FC']) or .02, two=np.log(F['two']))
+    if 'f' in LAY: x.update(off=F.get('off', .03), FF=np.log(F['FF']), SC=np.log(F['SL']), X=np.log(F['SI']) if SHAPE not in ('rest', 'five') else np.log(F['FC']) or .02, two=np.log(F['two']))
     return np.array([x[n] for n in NM])
 def lev(x, nd=9):
     round = lambda v, n: __import__('builtins').round(float(v), min(n, nd) if nd < 9 else 12)

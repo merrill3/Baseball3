@@ -17,6 +17,8 @@
 2. `TYPE.chase` free for sinkers and cutters, because it is the cause there. One guard with it, `1 off SI` and `1 off FC`: misses off the zone no farther from MLB than today beyond noise. If that guard alone can't hold with the two numbers, it is printed and doesn't stop the step.
 3. Balls in play by type: the average gap at most **60 %** of today's, not 50, still with no type farther. The reason: balls in play are what misses and fouls leave over, and the reach check put them on the 50 % limit, so half would be a coin toss by design. Misses by place and fouls by type stay at half.
 
+4. **The fifth foul number** (Dec 24, 20:21 UTC, on fitting seasons, before any read): the fair core narrows as a pitch leaves the plate, one number for every type. The reason: MLB's fouls of contact rise 9 to 15 points from in the zone to off it, ours 7 to 12. The conditions: no sixth (if both layers still miss, the better layer that stands alone is sent and the other gets its own step); six rounds in all stay six; contact off the zone is printed, today beside the point (`contact9.py`); both layers are preferred only with 85 % or more by the tool on seasons that were played.
+
 *Said plainly: I read this message only at 19:59, after round 1 had begun (19:57). Four seasons with new numbers were finished and four half played. I had read none of them; I stopped the queue, threw them away, and changed the rule and the two arms that hold misses. The arm for fouls alone keeps its numbers but is played again from the start, because the probe now also writes down Barrel and a season carries its copy's stamp.*
 
 ## 2. The rule
@@ -74,3 +76,7 @@ Every line together, those five aside: 80 % drawn straight, 43 % with that luck 
 - Hitters' spread and worth, today and the arms: misses 5.85, 5.90 to 5.96; strikeouts 5.91, 5.95 to 5.99; Contact's worth 11.5, 12.1 to 12.4 (standard error 0.4 to 0.6). Nothing stretched.
 
 **Round 2:** `w2` and `f2`, each layer alone.
+
+- `f2` alone: average fouls 41 %, in play 52 %, by strikes 39 and 48 %. One line missed: curves fouled off the zone, 4.41 against 3.98 (the arithmetic had said 3.64). What was missing is the fifth number's work.
+- `w2` alone: average misses 43 %, every place and both guards inside. Two lines missed, both ground balls by type (average 1.67 against 1.62, the six types 2.76 against 2.67). Fouls alone take the same two lines the other way (1.42, 2.26), so the two layers mend each other there.
+- **`b2`, both layers with the fifth number**, joined round 2 after those two were read. Its numbers start from the mean of `b1`, `w2` and `f2`; the arithmetic gives every line of this step 2.7 standard errors of room or more. (`points/b2-asked.json`, the numbers sent with the question, was never played.)
