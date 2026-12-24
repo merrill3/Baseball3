@@ -1,0 +1,51 @@
+# R2.4 step 4b9, the trial: the plan, written before any season with the new numbers
+
+*Dec 25, 2026 (Korean time). The brief is `docs/overhaul/r24/04b9-place.md`; part 1 is `part1.md`. `js/` stays unchanged. Today = this branch's engine in a salted copy; build = the same with `trial.patch` and a set of levers. Everything here is Claude's default unless it says otherwise.*
+
+*Seasons played before this was pushed: today's engine only, 104 to 127 and 281, all spent seeds. No season with a new number. What follows rests on arithmetic over today's stored swings (`fit9.py`).*
+
+## 1. What moves
+**W, five numbers:** `SWING.missAt` {inside, outside, up, low}: feet each edge moves when the engine asks how hard a ball is to reach; `round`: the corners' radius for the same. Misses only: swings, calls, exit speed and hit batters keep the box.
+**They follow:** `reach` by type; the spread with none, one **and** two strikes. The brief frees only two strikes; the other two must go with it, or `reach` falls 8 % and every ball is hit differently (told the architect before the fit).
+**F, four numbers:** `SWING.fairShare`: the fair core x a share for four-seamers, for sinkers, for sliders and changeups together, and for two strikes. The rest stay at 1.
+**One thing held still on purpose:** the share changes only what is fair. A ball in play is hit as well as one at the same share of the old core, so this layer can't quietly change launch angles.
+
+## 2. The rule
+`mkrule9.py` writes three files: `rule.json` (both layers), `rule-w.json` (misses alone: fouls and balls in play are printed), `rule-f.json` (fouls alone: the average miss by place is printed).
+
+**This step's gates (58 lines)**, ours less MLB's at the same places, counts and types:
+1. Misses by place, 15 places that hold every swing: the average at most 50 % of today's; each no farther.
+2. Fouls of contact, and balls in play a swing, by type in the zone and off it: the same two limits, each.
+3. The same two by strikes.
+4. Misses by type and by strikes: 4b8's lines as they stand.
+
+**"No farther than today beyond noise":** the larger of three standard errors at 24 seasons a side and what the same cell wobbles from year to year in MLB itself (2022 to 2025, `noise9.json`); or within 1 point of MLB, as 4b8's rule has it. *Said plainly: I set this after the arithmetic had shown cutters off the zone to be the tight one (limit 4.3 for balls in play, arithmetic 4.4). With three standard errors alone, both layers together could not pass, whatever the numbers; the layers alone could.*
+
+**4b8's 260 lines, changed in two ways only:**
+- Its four averages were a % of the engine before 4b8. They become points, half of that engine's: swings by type 2.25, 1.54 and 2.63, misses by strikes 0.67.
+- Run values by type and hit batters are printed, as the brief says. (Hit batters sit at 1.27 % on these seeds, the very edge of their old limit; today's engine passes 73 % of the time.)
+
+**Lines this step means to move:** the 58 above; and by its nature misses and fouls with two strikes, so strikeouts swinging and pitches a batter a little. None of 4b8's lines is meant to move otherwise.
+
+**Two lines that pull against each other, named before the fit:** misses by place against balls in play for cutters and sinkers off the zone. Cutters' misses off the zone are 2.7 too low today, and mended places take away more. The lever that would free them is movement in the miss (how far a pitch runs from the bat), which isn't in this packet.
+
+## 3. The noise check
+Today's engine as its own build, two draws of 24 from 104 to 127 (`selfcheck.py`), this step's five averages aside (today can't be half of itself): the lowest line alone passes 89 % when the stored seasons' own luck is counted in twice over, and every other line 90 % or more.
+Every line together, those five aside: 80 % drawn straight, 43 % with that luck twice over. It is low because today sits by definition at its own "no farther" limits, 53 of them; a build that moves nearer leaves them behind.
+
+## 4. The fit, on 104 to 115, six rounds in all
+1. **Round 1:** both layers (`b1`) from the arithmetic, and beside it W alone (`w1`) and F alone (`f1`). Three arms, one round.
+2. **Later rounds:** the same arithmetic run again on the arm's own swings; only what a line asks for.
+3. **A point is frozen** only with no line missed and 85 % or more at 24 seasons (two-stage). Both layers first; if not, the layer alone with the better chance.
+4. `point.json` is committed before the read; `play.sh` refuses 329 to 352 before that. No refit after.
+
+## 5. Predictions
+- The arithmetic holds in play: every place's miss within 0.7 of a point of what it says: 75 %. (Hitters meet other counts and other pitches when misses move.)
+- Misses by place at 40 to 50 % of today's: 75 %. Fouls by type under 45 %: 80 %. Balls in play by type 42 to 52 %: 75 %; it is the tightest average.
+- Runs, BABIP and home runs inside in round 1: 70 %. If not, it is ground balls or BABIP.
+- **Round 1 needs mending:** 85 %. **A joint point reaches 85 %:** 45 %. **F alone does:** 65 %. **W alone does:** 60 %. Some point: 80 %.
+- What stops both layers together: cutters or sinkers off the zone, 65 %.
+- **If frozen, the read passes: 82 %.**
+- In the guards: 10 to 30 ladder values move out of their bands, most of them the two-strike and place rows: 65 %.
+
+## Rounds (written as they are played)

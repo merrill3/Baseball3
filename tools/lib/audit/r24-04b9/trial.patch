@@ -1,0 +1,62 @@
+--- a/js/core/pitch.js
++++ b/js/core/pitch.js
+@@ -201,6 +201,16 @@
+     return r > 0 && a > -r && b > -r ? Math.hypot(a + r, b + r) - r : B3.data.zoneEdge(x, z);
+   }
+ 
++  // Feet off the edge as a miss counts them (R2.4 step 4b9, SWING.missAt): each edge moved by its own feet (below 0: a bat reaches that
++  // side better), the corners rounded to its radius. Without it, the box.
++  function missEdge(w, pitch) {
++    const M = T().SWING.missAt, Z = B3.data.ZONE, x = pitch.x, z = pitch.z;
++    if (!M) return B3.data.zoneEdge(x, z);
++    const a = Math.abs(x) - Z.halfWidth + ((w.bats === 'R' ? -x : x) > 0 ? M.inside : M.outside), up = z > (Z.bottom + Z.top) / 2;
++    const b = Math.max(Z.bottom - z, z - Z.top) + (up ? M.up : M.low), r = M.round;
++    return r > 0 && a > -r && b > -r ? Math.hypot(a + r, b + r) - r : Math.max(a, b);
++  }
++
+   // Feet from the edge the umpire calls in this count: round corners, and an edge that moves out a step a ball and a step a strike
+   // (R2.4 step 4b5). WAR's framing sorts takes by it too, so that a catcher isn't credited for the count or the corner.
+   function callEdge(x, z, balls, strikes) { const P = T().PITCH; return roundEdge(x, z, P.callRound) - P.callOut - P.callBall * balls - P.callStrike * strikes; }
+@@ -272,7 +282,7 @@
+     const V = S.vaa, va = V && V.types[pitch.type] && pitch.dvaa ? -V.in * pitch.dvaa : 0;
+     const mean = kind.surprise * surprise * fool(pitch.move) + va;
+     // Spread: Contact, the type's bite (move makes it bigger), and distance from the middle of the zone.
+-    const edge = B3.data.zoneEdge(pitch.x, pitch.z);
++    const edge = missEdge(w, pitch);
+     // Off the plate an off-speed pitch keeps breaking away from the bat (TYPE.chase); from Session 13 the move (the grade until R2.1c) scales
+     // that extra (fool: a better pitch breaks away more, a flat one hangs) when S.chaseMove is on.
+     const ch = kind.chase === undefined ? 1 : kind.chase;
+@@ -374,7 +384,10 @@
+     // A mistimed swing that still reaches the ball meets it at an angle, so more of it is fouled away (Session 25, owner's choice: fix
+     // Velocity's exit-speed miss): the fair core narrows by timeFoul x the square of the *when* error's share of missMs. A harder
+     // thrower's late swings end as fouls and strikeouts more than as weak balls in play, as in MLB.
+-    const core = fair * Math.max(0, 1 - S.timeFoul * v * v);
++    // By type, and with two strikes (R2.4 step 4b9, SWING.fairShare): the fair core x this share. Only what is fair moves: a ball met
++    // inside it is as well hit as one met at the same share of the old core (offQ below).
++    const F = S.fairShare, fs = F ? F[pitch.type] * (two ? F.two : 1) : 1;
++    const core = Math.min(radius, fair * fs * Math.max(0, 1 - S.timeFoul * v * v));
+     // R2.2s: the quality offset (quality, above) inside the band the ball landed in; it, not off, sets the contact's quality below.
+     // SWING.qualityBand 'band' (the plan's, built): off decides foul or fair, then maps inside its band. 'contact' (the variant, off by
+     // default; for the architect's review): off maps inside the whole reach [-radius, radius] first and that decides foul or fair too,
+@@ -383,8 +396,9 @@
+     const whole = S.qualityBand === 'contact' && e.sd50 !== e.sd;
+     const offC = whole ? quality(off, e.mean, e.sd * ef, e.sd50 * ef, -radius, radius) : off;
+     const foul = Math.abs(offC) > core;
+-    const offQ = e.sd50 === e.sd ? off : whole ? offC : quality(off, e.mean, e.sd * ef, e.sd50 * ef,
++    const offB = e.sd50 === e.sd ? off : whole ? offC : quality(off, e.mean, e.sd * ef, e.sd50 * ef,
+       foul ? (off > 0 ? core : -radius) : -core, foul ? (off > 0 ? radius : -core) : core);
++    const offQ = foul ? offB : offB / fs;
+     // Exit speed: bat speed and pitch speed (Savant's most a swing can give), less for an off-center hit and for bad timing.
+     const u = offQ / fair;
+     // A faster bat also meets the ball a little off the barrel's sweet spot more often (step 1.5, owner's choice, Session 10:
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -905,6 +905,8 @@
+     sprayMid: 15,      // within 30 degrees either way; Session 21 hook, at no effect: the Session 22 fit found 0.04)
+     // R2.4 step 4b8 (Claude's default): misses by strikes. Ours missed 2.5 points of swings too seldom with no strikes and 0.9 and 0.75 too often
+     // with one and two [MLB 2024-2025, at like places]; now -0.5, -0.1 and +0.3.
++    missAt: null,      // feet each edge moves for a miss, and the corners' radius: { inside, outside, up, low, round } (R2.4 step 4b9; null: the box)
++    fairShare: null,   // x the fair core: { FF .. FS, two } (R2.4 step 4b9; null: 1)
+     noStrike: 1.062,   // x his *where* spread with no strikes (was 1): he swings freely
+     oneStrike: 0.971,  // the same with one strike (was 1)
+     twoStrike: [0.7825, 1], // R2.4 step 4b8: the share 0.7825, was 0.80 (above). R2.2b (Claude's default, B3): the mph 1, was 2 (adjusted two-strike bat speed -2.00 against MLB's -1.03

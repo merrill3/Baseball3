@@ -1,0 +1,23 @@
+{
+ "SWING.missAt": {
+  "inside": -0.588,
+  "outside": -0.306,
+  "up": -0.081,
+  "low": -0.073,
+  "round": 1.2
+ },
+ "TYPE.FF.reach": 1.0325,
+ "TYPE.SI.reach": 1.2678,
+ "TYPE.FC.reach": 1.1168,
+ "TYPE.SL.reach": 0.9872,
+ "TYPE.ST.reach": 1.1262,
+ "TYPE.CU.reach": 1.0898,
+ "TYPE.CH.reach": 1.0779,
+ "TYPE.FS.reach": 1.0267,
+ "SWING.noStrike": 1.1717,
+ "SWING.oneStrike": 1.0616,
+ "SWING.twoStrike": [
+  0.8539,
+  1
+ ]
+}
