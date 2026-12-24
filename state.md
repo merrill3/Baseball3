@@ -12576,3 +12576,6 @@ Packet 1's look (`tools/lib/audit/r24-04b9j/out/look.txt` on `claude/r24-04b9j-1
 - **The limit: 0.20 a 100 pitches on average, 0.35 for any one type,** sinkers too (today 0.16 on average, P3 0.25).
 - **Pop-ups by type join the joint rule:** none farther than today, curves and sweepers at least halfway to MLB.
 - **Packet 2 may also use:** launch counted in shares of the core, and early swings' own losses with front grounders apart. Hypotheses until played.
+
+### 492c. The joined step: Contact's reach may follow the path (Dec 25, 2026, Korean time)
+With a true bat path a miss hangs less on the hitter's own scatter, so hitters sit too close together in strikeouts (4.50 to 4.77 points; MLB 5.59, today 5.89, floor 5.07). **`SWING.contactAll` is freed** (1 today, about 1.9 by arithmetic), only to bring the spread back to between MLB's and today's; Contact's worth stays within a third of today's; the best and worst hitters' misses are checked against MLB's. Packet 1 may play 12 seasons instead of 8.
