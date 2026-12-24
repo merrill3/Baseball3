@@ -1,0 +1,65 @@
+--- a/js/core/manager.js
++++ b/js/core/manager.js
+@@ -169,12 +169,17 @@
+       const k = Math.min(d.strikes, 2), agg = bat.aggressiveness || 0;
+       // Early in the count he sometimes takes whatever comes (to see a pitch, or sitting on one); an
+       // aggressive hitter less often, a patient one more.
+-      if (g.rng.chance(S.take[d.balls][k] * S.takeAll * (1 - S.aggTake * agg))) return { swing: false };
++      // Hitters sit on fastballs early (R2.4 step 4b8, CPU.swing.type): the chance he takes all the way, its odds x the type's take.
++      const W = S.type && S.type[g.pitch.type];
++      let take = S.take[d.balls][k] * S.takeAll * (1 - S.aggTake * agg);
++      if (W) take = take * W.take / (1 - take + take * W.take);
++      if (g.rng.chance(take)) return { swing: false };
+       // Aggressiveness moves his line out (Patient: in) in step with his lean toward seeing balls as
+       // strikes (Discipline): an undisciplined aggressive hitter chases a lot more, a disciplined one
+       // mostly skips the blind takes. So Aggressive pays off with good Discipline, and Patient is the
+       // safer style for poor Discipline (owner's choice).
+-      const line = S.line[d.balls][k] + agg * S.agg[k] * bat.judgeLean / B3.tune.BAT.judgeLean;
++      // The type's own lean (4b8): feet his line moves out for it, and with two strikes another step (a sinker's: he gives up on it).
++      const line = S.line[d.balls][k] + agg * S.agg[k] * bat.judgeLean / B3.tune.BAT.judgeLean + (W ? W.lean + (k === 2 ? W.two : 0) : 0);
+       if (B3.pitch.look(g, g.pitch).edge >= line) return { swing: false };
+       return { swing: true, timing: B3.pitch.cpuTiming(g, g.pitch) };
+     },
+--- a/js/core/pitch.js
++++ b/js/core/pitch.js
+@@ -351,11 +351,12 @@
+     const e = expect(g, pitch);
+     // With two strikes he shortens up (step 1.4): a smaller *where* error, less exit speed.
+     const two = g.strikes >= 2;
++    const short = two ? S.twoStrike[0] : g.strikes === 1 ? S.oneStrike : 1; // with one strike he starts to (R2.4 step 4b8)
+     // This swing's bat speed (step 1.5, Savant's units): his average, varying swing to swing, slower with two strikes.
+     // A swing harder than his usual is a little less accurate (step 1.5: effort), a softer one a little more.
+     const z = Math.min(S.batCap, r.normal(0, 1)); // he can't swing faster than his ceiling
+     const bat = w.b.bat.batSpeed + S.batSd * z - (two ? S.twoStrike[1] : 0);
+-    const off = r.normal(e.mean, e.sd * (two ? S.twoStrike[0] : 1) * Math.max(0.5, 1 + S.effort * z));
++    const off = r.normal(e.mean, e.sd * short * Math.max(0.5, 1 + S.effort * z));
+     const out = { r: 'S', off: Math.round(off * 100) / 100, bat: Math.round(bat * 10) / 10 };
+     // A mistimed swing meets the ball with less of the bat in its path (the arc is off), so it misses more.
+     const v = tm / S.missMs;
+@@ -377,7 +378,7 @@
+     // SWING.qualityBand 'band' (the plan's, built): off decides foul or fair, then maps inside its band. 'contact' (the variant, off by
+     // default; for the architect's review): off maps inside the whole reach [-radius, radius] first and that decides foul or fair too,
+     // so Contact moves whiffs only and the foul share of a hitter's contact is Contact 50's.
+-    const ef = (two ? S.twoStrike[0] : 1) * Math.max(0.5, 1 + S.effort * z);
++    const ef = short * Math.max(0.5, 1 + S.effort * z);
+     const whole = S.qualityBand === 'contact' && e.sd50 !== e.sd;
+     const offC = whole ? quality(off, e.mean, e.sd * ef, e.sd50 * ef, -radius, radius) : off;
+     const foul = Math.abs(offC) > core;
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -901,6 +901,7 @@
+                        // 99: a pop-up drifts the other way no further than a high fly ball, so fewer slice foul)
+     sprayAng: 0,       // degrees toward the opposite field per degree of launch angle above sprayMid (toward the pull side below it,
+     sprayMid: 15,      // within 30 degrees either way; Session 21 hook, at no effect: the Session 22 fit found 0.04)
++    oneStrike: 1,      // the share of his *where* spread with one strike (R2.4 step 4b8): 1, as with none
+     twoStrike: [0.80, 1], // R2.2b (Claude's default, B3): the mph 1, was 2 (adjusted two-strike bat speed -2.00 against MLB's -1.03
+                        // [-1.13, -0.92], now about -1.00); the spread share stays (whiffs -6.0 points [-5.92]). With two strikes a hitter shortens up (step 1.4; Session 12, was 0.64: MLB 2024 whiffs 25.9% of
+                        // swings before two strikes and 24.5% with two): [share of his *where* spread, mph of bat
+@@ -1306,6 +1307,7 @@
+       eyeRound: 0.82,      // the radius of the corners of the zone a hitter swings at, feet (was 0: square)
+       eyeOut: 0.097,       // feet nearer a strike every pitch looks (was 0), which gives back the swings the corners take away
+       takeAll: 1,          // x every chance of taking all the way: a lever for fits (it does the same as the 12 take numbers)
++      type: null,          // by pitch type: { lean, two, take } (R2.4 step 4b8; B3.manager's swing): null, every type alike
+       lookShare: 1,        // share of the movement he doesn't read that misleads where he thinks it crosses
+       lookCloser: true     // a misread draws his eye toward the zone, never away from it, on each axis (step 1.5 task 4)
+     },

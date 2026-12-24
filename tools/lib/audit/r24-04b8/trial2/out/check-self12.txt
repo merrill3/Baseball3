@@ -1,0 +1,25 @@
+30 seasons of today's engine, 400 draws of 12 against 12 others; 193 lines read. All of them at once: 17.5 %. Lines under 99 %, and the new ones:
+  v CH               passes  51.0 %  level   0.368  one standard error 0.033  room 0
+  v FS               passes  78.5 %  level   0.232  one standard error 0.063  room 0.05
+  6 ground mean six  passes  85.0 %  level   2.606  one standard error 0.111  room 0.12
+  6 ground mean      passes  86.5 %  level   1.601  one standard error 0.086  room 0.1
+  g use RP FF        passes  89.5 %  level  31.787  one standard error 0.403  room 0.5
+  g whiff ST         passes  90.5 %  level  32.003  one standard error 0.394  room 0.52
+  s K                passes  95.0 %  level   6.138  one standard error 0.138  room 0.236
+  k swinging         passes  95.3 %  level  17.480  one standard error 0.203  room 0.322
+  t2 FF              passes  95.8 %  level   1.047  one standard error 0.177  room 0.32
+  g whiff SL         passes  96.5 %  level  33.087  one standard error 0.287  room 0.52
+  s chase            passes  96.5 %  level   5.766  one standard error 0.147  room 0.25
+  m 1                passes  97.3 %  level   0.958  one standard error 0.202  room 0.38
+  v FC               passes  97.3 %  level  -0.201  one standard error 0.041  room 0.073
+  t2 SL              passes  97.5 %  level   1.336  one standard error 0.184  room 0.37
+  g whiff CH         passes  97.8 %  level  30.361  one standard error 0.273  room 0.54
+  t1 FF              passes  98.0 %  level   4.368  one standard error 0.144  room 0.28
+  m 0                passes  98.3 %  level   2.402  one standard error 0.187  room 0.36
+  t2 FC              passes  98.3 %  level   2.420  one standard error 0.197  room 0.44
+  m 2                passes  98.8 %  level   0.796  one standard error 0.183  room 0.39
+  t2 SI              passes  98.8 %  level   5.065  one standard error 0.216  room 0.45
+  g whiff FF         passes  98.8 %  level  21.576  one standard error 0.224  room 0.45
+  k looking          passes  99.8 %  level   4.803  one standard error 0.039  room 0.1
+  g K% spread        passes 100.0 %  level   5.466  one standard error 0.100  room 0
+  g walk spread      passes 100.0 %  level   2.597  one standard error 0.059  room 0

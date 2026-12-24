@@ -1,0 +1,105 @@
+test on unseen games, MLB less the model, points: by strikes +0.15 +0.29 +0.03  off / in +0.10 +0.17
+MLB alone: whiffs with s strikes less its own average at the same places and types +4.24 +1.47 -4.53
+the chain on MLB itself: looking 5.34 swinging 17.40 walks 8.31
+
+== today, 6 seasons. Whiffs a swing, ours / MLB at the same places, types and counts
+/home/user/Baseball3/tools/lib/audit/r24-04b8/reader/whiff.py:28: RuntimeWarning: Mean of empty slice
+  for k, x in qs: print(f'  {n_:8s}{k:18s} share {100 * x.mean():5.1f} %  {100 * w[x].mean():5.2f} / {100 * pB[x].mean():5.2f} ({100 * (w - pB)[x].mean():+5.2f})   two strikes ({100 * (w - pB)[x & (W["st"] == 2)].mean():+5.2f})')
+/tmp/claude-0/s/657440920040/scratchpad/site/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+  strikes 0                  share  29.2 %  23.05 / 24.82 (-1.77)   two strikes ( +nan)
+  strikes 1                  share  33.1 %  26.16 / 24.74 (+1.42)   two strikes ( +nan)
+  strikes 2                  share  37.7 %  24.75 / 23.78 (+0.97)   two strikes (+0.97)
+  place   heart (0.4 ft in)  share  31.1 %  11.76 / 13.16 (-1.40)   two strikes (-2.19)
+  place   in, 0.4 to 0       share  39.7 %  19.32 / 19.87 (-0.55)   two strikes (-1.43)
+  place   off, 0 to 0.3      share  17.4 %  35.92 / 32.76 (+3.17)   two strikes (+4.44)
+  place   off, 0.3 to 0.8    share  10.0 %  57.44 / 52.66 (+4.78)   two strikes (+8.74)
+  place   off, over 0.8      share   1.9 %  76.46 / 79.29 (-2.83)   two strikes (-0.53)
+  side    inside edge        share  12.8 %  29.56 / 18.02 (+11.54)   two strikes (+10.16)
+  side    outside edge       share  18.9 %  32.06 / 29.56 (+2.50)   two strikes (+5.00)
+  side    low                share  20.7 %  38.51 / 42.22 (-3.71)   two strikes (-0.78)
+  side    high               share  12.5 %  30.13 / 34.27 (-4.14)   two strikes (-3.50)
+  type    FF                 share  32.9 %  21.57 / 22.11 (-0.53)   two strikes (-1.60)
+  type    SI                 share  16.7 %  13.55 / 16.52 (-2.98)   two strikes (-4.76)
+  type    FC                 share   8.0 %  22.89 / 23.00 (-0.11)   two strikes (-1.42)
+  type    SL                 share  13.7 %  32.94 / 30.41 (+2.53)   two strikes (+5.08)
+  type    ST                 share   7.7 %  31.74 / 28.96 (+2.78)   two strikes (+5.64)
+  type    CU                 share   8.0 %  31.48 / 27.13 (+4.35)   two strikes (+4.69)
+  type    CH                 share   9.8 %  30.28 / 29.68 (+0.60)   two strikes (+3.69)
+  type    FS                 share   3.1 %  34.14 / 33.09 (+1.05)   two strikes (+2.15)
+  two strikes by count 0-2 +2.01 1-2 +1.73 2-2 +0.67 3-2 -0.73
+  chain: as played     looking 4.84 swinging 17.41 walks 8.44
+  chain: whiffs by strikes at MLB's, places as ours        looking 4.86 swinging 16.79 walks 8.49
+  chain: whiffs by place and type at MLB's, count-blind      looking 4.83 swinging 17.08 walks 8.44
+  chain: the same, the total whiff rate held at ours        looking 4.84 swinging 17.39 walks 8.44
+  chain: whiffs by place, type and count at MLB's           looking 4.86 swinging 16.82 walks 8.45
+  fouls a contact by count, ours / MLB: 0-0 51.6/50.5 0-1 52.7/50.9 0-2 51.9/52.1 1-0 51.7/50.2 1-1 52.1/50.7 1-2 51.4/51.7 2-0 51.7/50.2 2-1 52.0/50.2 2-2 50.5/51.0 3-0 50.5/48.0 3-1 52.0/49.3 3-2 49.6/50.0 
+  chain: fouls at MLB's share    looking 4.75 swinging 17.08 walks 8.34
+
+== r3, 6 seasons. Whiffs a swing, ours / MLB at the same places, types and counts
+/home/user/Baseball3/tools/lib/audit/r24-04b8/reader/whiff.py:28: RuntimeWarning: Mean of empty slice
+  for k, x in qs: print(f'  {n_:8s}{k:18s} share {100 * x.mean():5.1f} %  {100 * w[x].mean():5.2f} / {100 * pB[x].mean():5.2f} ({100 * (w - pB)[x].mean():+5.2f})   two strikes ({100 * (w - pB)[x & (W["st"] == 2)].mean():+5.2f})')
+/tmp/claude-0/s/657440920040/scratchpad/site/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+  strikes 0                  share  28.9 %  24.28 / 25.15 (-0.86)   two strikes ( +nan)
+  strikes 1                  share  33.3 %  25.92 / 25.08 (+0.83)   two strikes ( +nan)
+  strikes 2                  share  37.8 %  24.31 / 24.17 (+0.14)   two strikes (+0.14)
+  place   heart (0.4 ft in)  share  31.4 %  11.87 / 13.25 (-1.39)   two strikes (-2.77)
+  place   in, 0.4 to 0       share  39.4 %  19.23 / 20.04 (-0.81)   two strikes (-2.30)
+  place   off, 0 to 0.3      share  17.1 %  36.02 / 33.25 (+2.77)   two strikes (+3.40)
+  place   off, 0.3 to 0.8    share  10.1 %  58.12 / 53.93 (+4.19)   two strikes (+7.76)
+  place   off, over 0.8      share   1.9 %  76.57 / 80.12 (-3.54)   two strikes (-1.23)
+  side    inside edge        share  12.4 %  29.78 / 18.35 (+11.43)   two strikes (+9.15)
+  side    outside edge       share  18.8 %  32.12 / 29.77 (+2.34)   two strikes (+4.56)
+  side    low                share  21.5 %  38.72 / 43.50 (-4.77)   two strikes (-2.17)
+  side    high               share  11.7 %  29.98 / 33.84 (-3.85)   two strikes (-4.26)
+  type    FF                 share  32.6 %  21.22 / 21.54 (-0.32)   two strikes (-2.43)
+  type    SI                 share  15.0 %  13.51 / 15.48 (-1.97)   two strikes (-4.53)
+  type    FC                 share   8.0 %  22.54 / 22.38 (+0.15)   two strikes (-2.23)
+  type    SL                 share  14.6 %  33.05 / 31.24 (+1.81)   two strikes (+4.04)
+  type    ST                 share   7.4 %  30.43 / 29.39 (+1.04)   two strikes (+3.37)
+  type    CU                 share   7.8 %  31.20 / 28.93 (+2.27)   two strikes (+2.50)
+  type    CH                 share  11.1 %  30.36 / 30.69 (-0.33)   two strikes (+2.44)
+  type    FS                 share   3.5 %  34.22 / 34.72 (-0.50)   two strikes (+0.85)
+  two strikes by count 0-2 +1.27 1-2 +0.76 2-2 -0.15 3-2 -1.44
+  chain: as played     looking 4.83 swinging 17.16 walks 8.48
+  chain: whiffs by strikes at MLB's, places as ours        looking 4.82 swinging 17.05 walks 8.48
+  chain: whiffs by place and type at MLB's, count-blind      looking 4.82 swinging 17.12 walks 8.47
+  chain: the same, the total whiff rate held at ours        looking 4.82 swinging 17.22 walks 8.47
+  chain: whiffs by place, type and count at MLB's           looking 4.82 swinging 17.07 walks 8.44
+  fouls a contact by count, ours / MLB: 0-0 52.2/50.5 0-1 52.3/50.9 0-2 51.3/52.1 1-0 52.2/50.2 1-1 51.8/50.7 1-2 50.6/51.7 2-0 52.1/50.2 2-1 52.0/50.2 2-2 49.8/51.0 3-0 50.3/48.0 3-1 51.4/49.3 3-2 49.1/50.0 
+  chain: fouls at MLB's share    looking 4.77 swinging 16.94 walks 8.42
+
+== d4, 6 seasons. Whiffs a swing, ours / MLB at the same places, types and counts
+/home/user/Baseball3/tools/lib/audit/r24-04b8/reader/whiff.py:28: RuntimeWarning: Mean of empty slice
+  for k, x in qs: print(f'  {n_:8s}{k:18s} share {100 * x.mean():5.1f} %  {100 * w[x].mean():5.2f} / {100 * pB[x].mean():5.2f} ({100 * (w - pB)[x].mean():+5.2f})   two strikes ({100 * (w - pB)[x & (W["st"] == 2)].mean():+5.2f})')
+/tmp/claude-0/s/657440920040/scratchpad/site/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+  strikes 0                  share  28.8 %  25.07 / 25.19 (-0.12)   two strikes ( +nan)
+  strikes 1                  share  33.4 %  25.58 / 25.10 (+0.48)   two strikes ( +nan)
+  strikes 2                  share  37.7 %  24.71 / 24.14 (+0.57)   two strikes (+0.57)
+  place   heart (0.4 ft in)  share  31.4 %  11.95 / 13.24 (-1.28)   two strikes (-2.58)
+  place   in, 0.4 to 0       share  39.4 %  19.60 / 20.03 (-0.43)   two strikes (-1.77)
+  place   off, 0 to 0.3      share  17.1 %  36.39 / 33.30 (+3.09)   two strikes (+4.09)
+  place   off, 0.3 to 0.8    share  10.1 %  58.33 / 53.91 (+4.42)   two strikes (+8.17)
+  place   off, over 0.8      share   1.9 %  77.18 / 80.43 (-3.26)   two strikes (-1.01)
+  side    inside edge        share  12.4 %  30.16 / 18.24 (+11.92)   two strikes (+10.14)
+  side    outside edge       share  18.8 %  32.49 / 29.85 (+2.64)   two strikes (+4.94)
+  side    low                share  21.5 %  39.18 / 43.58 (-4.41)   two strikes (-1.73)
+  side    high               share  11.7 %  30.27 / 33.80 (-3.53)   two strikes (-3.85)
+  type    FF                 share  32.4 %  21.43 / 21.50 (-0.07)   two strikes (-1.96)
+  type    SI                 share  15.0 %  13.68 / 15.51 (-1.83)   two strikes (-4.25)
+  type    FC                 share   8.2 %  22.70 / 22.43 (+0.27)   two strikes (-1.68)
+  type    SL                 share  14.6 %  33.31 / 31.25 (+2.06)   two strikes (+4.47)
+  type    ST                 share   7.5 %  31.27 / 29.44 (+1.83)   two strikes (+4.25)
+  type    CU                 share   7.8 %  31.71 / 29.03 (+2.69)   two strikes (+3.00)
+  type    CH                 share  10.9 %  30.78 / 30.80 (-0.02)   two strikes (+2.78)
+  type    FS                 share   3.6 %  33.84 / 34.69 (-0.85)   two strikes (+0.45)
+  two strikes by count 0-2 +1.72 1-2 +1.29 2-2 +0.25 3-2 -1.12
+  chain: as played     looking 4.87 swinging 17.44 walks 8.53
+  chain: whiffs by strikes at MLB's, places as ours        looking 4.88 swinging 17.06 walks 8.54
+  chain: whiffs by place and type at MLB's, count-blind      looking 4.86 swinging 17.19 walks 8.51
+  chain: the same, the total whiff rate held at ours        looking 4.87 swinging 17.50 walks 8.52
+  chain: whiffs by place, type and count at MLB's           looking 4.88 swinging 17.08 walks 8.49
+  fouls a contact by count, ours / MLB: 0-0 52.6/50.5 0-1 52.2/50.9 0-2 51.1/52.1 1-0 52.3/50.2 1-1 51.9/50.7 1-2 50.7/51.7 2-0 52.4/50.2 2-1 51.6/50.2 2-2 50.2/51.0 3-0 51.0/48.0 3-1 51.4/49.3 3-2 49.3/50.0 
+  chain: fouls at MLB's share    looking 4.80 swinging 17.18 walks 8.44

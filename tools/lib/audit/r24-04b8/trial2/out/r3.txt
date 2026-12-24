@@ -1,0 +1,257 @@
+A TRIAL on r3 against today, seasons 104-115: not a verdict
+
+m mean | 47.82 | head 100.00 | [0.00, 50.00] | pass
+m 0 | 1.65 | head 2.42 | [-2.78, 2.78] | pass
+m 1 | 0.45 | head 0.97 | [-1.35, 1.35] | pass
+m 2 | 0.03 | head 0.83 | [-1.22, 1.22] | pass
+t1 mean | 12.66 | head 100.00 | [0.00, 50.00] | pass
+t2 mean | 9.78 | head 100.00 | [0.00, 50.00] | pass
+t3 mean | 10.89 | head 100.00 | [0.00, 50.00] | pass
+t3 sinkers | 0.06 | head 14.40 | [0.00, 3.00] | pass
+t1 FF | 0.94 | head 4.37 | [-4.65, 4.65] | pass
+t1 SI | 0.10 | head 6.80 | [-7.37, 7.37] | pass
+t1 FC | 0.22 | head 2.03 | [-2.54, 2.54] | pass
+t1 SL | 0.63 | head 4.13 | [-4.52, 4.52] | pass
+t1 ST | 0.46 | head 1.31 | [-1.98, 1.98] | pass
+t1 CU | 1.05 | head 4.17 | [-4.74, 4.74] | pass
+t1 CH | 0.13 | head 5.25 | [-5.75, 5.75] | pass
+t1 FS | 0.11 | head 7.12 | [-7.99, 7.99] | pass
+t2 FF | 0.15 | head 0.98 | [-1.30, 1.30] | pass
+t2 SI | 0.18 | head 5.00 | [-5.45, 5.45] | pass
+t2 FC | 0.22 | head 2.51 | [-2.95, 2.95] | pass
+t2 SL | 0.58 | head 1.31 | [-1.68, 1.68] | pass
+t2 ST | 0.31 | head 4.70 | [-5.26, 5.26] | pass
+t2 CU | 0.64 | head 7.61 | [-8.20, 8.20] | pass
+t2 CH | 0.42 | head 4.94 | [-5.38, 5.38] | pass
+t2 FS | 0.69 | head 6.33 | [-7.10, 7.10] | pass
+t3 FF | 0.55 | head 4.54 | [-5.01, 5.01] | pass
+t3 SI | 0.06 | head 14.40 | [-15.28, 15.28] | pass
+t3 FC | 0.30 | head 3.25 | [-4.14, 4.14] | pass
+t3 SL | 0.96 | head 3.46 | [-4.03, 4.03] | pass
+t3 ST | 0.62 | head 2.20 | [-3.08, 3.08] | pass
+t3 CU | 1.12 | head 5.56 | [-6.44, 6.44] | pass
+t3 CH | 0.14 | head 5.12 | [-5.82, 5.82] | pass
+t3 FS | 0.19 | head 6.95 | [-8.14, 8.14] | pass
+k looking | 4.81 | head 4.79 | [4.69, 5.61] | pass
+k swinging | 17.21 | head 17.50 | [16.49, 17.82] | pass
+k together | 22.01 | head 22.29 | [21.93, 22.86] | pass
+1 | 0.27 | head 0.25 | [-2.00, 2.00] | pass
+2 | 0.22 | head 0.27 | [-2.62, 2.62] | pass
+3 | 0.44 | head -0.05 | [-3.37, 3.37] | pass
+4 | -1.19 | head -0.77 | [-2.00, 2.00] | pass
+5 | -0.01 | head 0.81 | [-2.00, 2.00] | pass
+6 | -0.06 | head 0.79 | [-2.00, 2.00] | pass
+3 mean | 0.28 | head 0.27 | [0.00, 0.94] | pass
+4 mean | 0.20 | head 0.26 | [0.00, 1.16] | pass
+5 mean | 0.22 | head 0.21 | [0.00, 0.35] | pass
+3 0-0 | 0.28 | head 0.27 | [-1.00, 1.00] | pass
+4 in 0-0 | 0.12 | head 0.48 | [-1.13, 1.13] | pass
+4 off 0-0 | 0.20 | head 0.21 | [-1.00, 1.00] | pass
+5 0-0 | 55.11 | head 55.11 | [53.65, 56.65] | pass
+3 0-1 | 0.45 | head 0.37 | [-1.00, 1.00] | pass
+4 in 0-1 | 0.06 | head 0.14 | [-1.00, 1.00] | pass
+4 off 0-1 | 0.02 | head 0.10 | [-1.00, 1.00] | pass
+5 0-1 | 45.97 | head 46.05 | [44.65, 47.65] | pass
+3 0-2 | 0.12 | head 0.15 | [-1.00, 1.00] | pass
+4 in 0-2 | 0.64 | head 0.47 | [-1.00, 1.00] | pass
+4 off 0-2 | 0.06 | head 0.19 | [-1.00, 1.00] | pass
+5 0-2 | 32.31 | head 32.50 | [31.02, 34.02] | pass
+3 1-0 | 0.11 | head 0.09 | [-1.00, 1.00] | pass
+4 in 1-0 | 0.40 | head 0.31 | [-1.00, 1.00] | pass
+4 off 1-0 | 0.09 | head 0.20 | [-1.00, 1.00] | pass
+5 1-0 | 55.80 | head 55.85 | [54.94, 57.94] | pass
+3 1-1 | 0.11 | head 0.09 | [-1.00, 1.00] | pass
+4 in 1-1 | 0.24 | head 0.22 | [-1.00, 1.00] | pass
+4 off 1-1 | 0.03 | head 0.19 | [-1.00, 1.00] | pass
+5 1-1 | 51.27 | head 51.19 | [49.77, 52.77] | pass
+3 1-2 | 0.25 | head 0.26 | [-1.00, 1.00] | pass
+4 in 1-2 | 0.70 | head 0.57 | [-1.00, 1.00] | pass
+4 off 1-2 | 0.03 | head 0.12 | [-1.00, 1.00] | pass
+5 1-2 | 38.36 | head 38.36 | [37.06, 40.06] | pass
+3 2-0 | 0.16 | head 0.31 | [-1.25, 1.25] | pass
+4 in 2-0 | 0.32 | head 0.05 | [-1.00, 1.00] | pass
+4 off 2-0 | 0.25 | head 0.03 | [-1.00, 1.00] | pass
+5 2-0 | 59.71 | head 59.77 | [58.78, 61.78] | pass
+3 2-1 | 0.27 | head 0.33 | [-1.12, 1.12] | pass
+4 in 2-1 | 0.10 | head 0.25 | [-1.00, 1.00] | pass
+4 off 2-1 | 0.03 | head 0.12 | [-1.00, 1.00] | pass
+5 2-1 | 57.38 | head 57.49 | [56.50, 59.50] | pass
+3 2-2 | 0.38 | head 0.33 | [-1.00, 1.00] | pass
+4 in 2-2 | 0.49 | head 0.44 | [-1.00, 1.00] | pass
+4 off 2-2 | 0.06 | head 0.06 | [-1.00, 1.00] | pass
+5 2-2 | 47.63 | head 47.50 | [46.17, 49.17] | pass
+3 3-0 | 0.72 | head 0.46 | [-1.77, 1.77] | pass
+4 in 3-0 | 0.16 | head 0.44 | [-1.43, 1.43] | pass
+4 off 3-0 | 0.39 | head 0.00 | [-1.00, 1.00] | pass
+5 3-0 | 62.25 | head 62.62 | [60.54, 65.54] | pass
+3 3-1 | 0.23 | head 0.11 | [-1.38, 1.38] | pass
+4 in 3-1 | 0.01 | head 0.03 | [-1.00, 1.00] | pass
+4 off 3-1 | 0.56 | head 0.09 | [-1.15, 1.15] | pass
+5 3-1 | 62.42 | head 62.55 | [61.39, 64.39] | pass
+3 3-2 | 1.03 | head 0.99 | [-1.88, 1.88] | pass
+4 in 3-2 | 0.55 | head 0.51 | [-1.00, 1.00] | pass
+4 off 3-2 | 0.46 | head 0.13 | [-1.00, 1.00] | pass
+5 3-2 | 59.48 | head 59.37 | [58.43, 61.43] | pass
+6 place | 0.30 | head 0.30 | [0.00, 1.00] | pass
+6 height | 0.28 | head 0.28 | [0.00, 1.00] | pass
+6 chase+waste | 1.42 | head 1.37 | [0.00, 2.00] | pass
+6 behind FF | 62.50 | head 62.64 | [61.33, 63.49] | pass
+6 behind SI | 61.25 | head 61.27 | [60.20, 62.20] | pass
+6 behind FC | 60.08 | head 60.27 | [58.65, 60.65] | pass
+6 behind SL | 54.26 | head 54.37 | [53.07, 55.31] | pass
+6 behind ST | 53.78 | head 53.91 | [52.81, 54.81] | pass
+6 behind CU | 51.53 | head 51.43 | [49.59, 52.47] | pass
+6 behind CH | 47.51 | head 47.48 | [46.20, 48.44] | pass
+6 behind FS | 44.93 | head 45.27 | [43.54, 48.44] | pass
+6 ground FF | 34.19 | head 34.63 | [32.79, 35.63] | pass
+6 ground SI | 58.00 | head 57.71 | [55.35, 58.71] | pass
+6 ground FC | 39.71 | head 39.63 | [38.63, 41.85] | pass
+6 ground SL | 43.12 | head 42.72 | [41.72, 45.26] | pass
+6 ground ST | 39.91 | head 39.68 | [29.15, 42.05] | pass
+6 ground CU | 40.23 | head 39.56 | [37.41, 57.53] | pass
+6 ground CH | 49.42 | head 49.37 | [48.11, 54.25] | pass
+6 ground FS | 54.88 | head 53.87 | [50.76, 58.94] | pass
+6 ground mean | 1.45 | head 1.66 | [-1.76, 1.76] | pass
+6 ground mean six | 2.46 | head 2.72 | [-2.84, 2.84] | pass
+6 cells place | 0.09 | head 0.00 | [-99.00, 1.00] | pass
+6 cells height | 0.13 | head 0.00 | [-99.00, 1.00] | pass
+g4 1 table | 1.10 | head 1.16 | [0.00, 3.00] | pass
+g4 2 CH same | 4.81 | head 4.82 | [2.86, 5.86] | pass
+g4 2 CH opp | 16.08 | head 16.12 | [13.89, 16.89] | pass
+g4 2 SI same | 21.22 | head 21.02 | [20.24, 23.24] | pass
+g4 2 SI opp | 11.25 | head 11.17 | [10.02, 13.02] | pass
+g4 2 ST same | 10.58 | head 10.72 | [9.75, 12.75] | pass
+g4 2 ST opp | 5.00 | head 5.04 | [3.67, 6.67] | pass
+g4 3 best, two | 1.149 | head 1.145 | [1.070, 1.190] | pass
+g4 3 best, before | 0.952 | head 0.953 | [0.880, 1.000] | pass
+g4 4 runners | -4.39 | head -4.38 | [-5.40, -3.40] | pass
+g4 5 second time | -6.16 | head -6.24 | [-7.70, -4.70] | pass
+g4 5 third time | -7.35 | head -7.46 | [-8.90, -5.90] | pass
+g runs | 4.57 | head 4.43 | [4.29, 4.62] | pass
+g HR | 1.174 | head 1.156 | [1.040, 1.240] | pass
+g K% | 22.01 | head 22.29 | [21.79, 23.21] | pass
+g BB% | 8.44 | head 8.32 | [7.57, 8.69] | pass
+g HBP% | 1.25 | head 1.23 | [0.97, 1.27] | pass
+g whiff | 24.92 | head 24.84 | [23.86, 25.83] | pass
+g BABIP | 0.2946 | head 0.2903 | [0.2846, 0.2960] | pass
+g whiff FF | 21.24 | head 21.62 | [21.17, 22.53] | pass
+g whiff SI | 13.52 | head 13.58 | [13.22, 14.13] | pass
+g whiff FC | 22.69 | head 22.91 | [22.44, 23.40] | pass
+g whiff SL | 33.08 | head 33.07 | [32.55, 34.44] | pass
+g whiff ST | 30.90 | head 32.23 | [30.18, 32.75] | pass
+g whiff CU | 31.38 | head 31.60 | [30.99, 32.39] | pass
+g whiff CH | 30.47 | head 30.48 | [29.94, 32.27] | pass
+g whiff FS | 34.62 | head 34.45 | [33.67, 35.31] | pass
+g SP whiff FF | 20.67 | head 21.08 | [19.83, 22.03] | pass
+g SP whiff SI | 12.94 | head 13.08 | [11.58, 13.82] | pass
+g SP whiff FC | 22.08 | head 22.39 | [20.40, 23.64] | pass
+g SP whiff SL | 31.97 | head 32.00 | [30.50, 33.70] | pass
+g SP whiff ST | 29.55 | head 31.18 | [28.72, 33.32] | pass
+g SP whiff CU | 30.78 | head 30.97 | [29.72, 33.44] | pass
+g SP whiff CH | 29.69 | head 29.63 | [28.49, 32.77] | pass
+g SP whiff FS | 33.59 | head 33.58 | [30.28, 35.76] | pass
+g RP whiff FF | 22.04 | head 22.41 | [21.28, 25.08] | pass
+g RP whiff SI | 14.23 | head 14.21 | [13.36, 16.30] | pass
+g RP whiff FC | 23.57 | head 23.74 | [22.42, 26.06] | pass
+g RP whiff SL | 34.21 | head 34.23 | [32.79, 37.07] | pass
+g RP whiff ST | 32.25 | head 33.34 | [28.81, 35.03] | pass
+g RP whiff CU | 32.90 | head 33.22 | [28.99, 34.97] | pass
+g RP whiff CH | 32.07 | head 32.24 | [30.05, 33.93] | pass
+g RP whiff FS | 36.21 | head 35.88 | [33.46, 40.06] | pass
+g use SP FF | 31.76 | head 31.79 | [31.07, 33.07] | pass
+g use SP SI | 15.37 | head 15.25 | [13.94, 15.94] | pass
+g use SP FC | 8.17 | head 8.06 | [7.04, 9.04] | pass
+g use SP SL | 12.08 | head 12.16 | [11.19, 13.19] | pass
+g use SP ST | 6.64 | head 6.78 | [5.77, 7.77] | pass
+g use SP CU | 10.76 | head 10.71 | [9.47, 11.47] | pass
+g use SP CH | 11.89 | head 11.88 | [11.01, 13.01] | pass
+g use SP FS | 3.33 | head 3.37 | [2.37, 4.37] | pass
+g use RP FF | 31.77 | head 31.80 | [29.04, 32.30] | pass
+g use RP SI | 17.57 | head 17.39 | [16.38, 18.38] | pass
+g use RP FC | 7.57 | head 7.61 | [6.65, 8.65] | pass
+g use RP SL | 16.41 | head 16.31 | [15.61, 17.61] | pass
+g use RP ST | 9.46 | head 9.54 | [8.26, 10.26] | pass
+g use RP CU | 6.02 | head 6.12 | [5.07, 7.07] | pass
+g use RP CH | 8.29 | head 8.31 | [7.60, 9.60] | pass
+g use RP FS | 2.91 | head 2.92 | [2.11, 4.11] | pass
+g SP #1 | 39.23 | head 39.29 | [36.40, 41.40] | pass
+g SP #2 | 24.31 | head 24.28 | [22.80, 27.80] | pass
+g SP #3 | 17.33 | head 17.36 | [14.60, 19.60] | pass
+g RP #1 | 45.07 | head 45.05 | [43.50, 48.50] | pass
+g RP #2 | 27.96 | head 27.96 | [26.90, 31.90] | pass
+g RP #3 | 16.54 | head 16.50 | [12.60, 17.60] | pass
+g K% spread | 5.39 | head 5.49 | [4.44, 5.88] | pass
+g SP innings | 5.26 | head 5.32 | [4.78, 5.42] | pass
+g RP busiest | 88.8 | head 89.4 | [81.1, 97.6] | pass
+r K% SP | 21.46 | head 21.76 | [, ] | pass (read only)
+r K% RP | 22.85 | head 23.13 | [, ] | pass (read only)
+g first pitch | 61.39 | head 61.59 | [61.09, 63.03] | pass
+g walk spread | 2.48 | head 2.59 | [1.75, 2.76] | pass
+r chase | 28.36 | head 28.57 | [, ] | pass (read only)
+r zone swing | 66.92 | head 67.25 | [, ] | pass (read only)
+r called | 30.64 | head 30.52 | [, ] | pass (read only)
+g wild | 0.356 | head 0.347 | [0.303, 0.377] | pass
+g first swings | 31.97 | head 32.49 | [30.11, 33.49] | pass
+7a | -0.17 | head 0.03 | [, ] | pass (read only)
+7b | -0.16 | head 0.21 | [, ] | pass (read only)
+r looking | 21.83 | head 21.50 | [, ] | pass (read only)
+r off two | 16.50 | head 16.49 | [, ] | pass (read only)
+v FF | 0.350 | head 0.021 | [-0.177, 0.331] | MISS
+v SI | -0.042 | head -0.279 | [-0.350, 0.161] | pass
+v FC | 0.087 | head -0.171 | [-0.244, 0.074] | MISS
+v SL | -0.261 | head -0.160 | [-0.369, 0.005] | pass
+v ST | -0.201 | head -0.162 | [-0.704, 0.104] | pass
+v CU | -0.026 | head 0.249 | [-0.182, 0.348] | pass
+v CH | 0.228 | head 0.384 | [-0.093, 0.384] | pass
+v FS | -0.130 | head 0.214 | [-1.016, 0.264] | pass
+s chase | 5.81 | head 5.83 | [5.00, 6.08] | pass
+s K | 5.94 | head 6.07 | [4.88, 6.31] | pass
+w Discipline | 0.55 | head 0.00 | [-1.48, ] | pass
+r t1 mean, points | 0.56 | head 4.43 | [, ] | pass (read only)
+r t1 FF, signed | 0.94 | head 4.37 | [, ] | pass (read only)
+r t1 SI, signed | 0.10 | head 6.80 | [, ] | pass (read only)
+r t1 FC, signed | 0.22 | head 2.03 | [, ] | pass (read only)
+r t1 SL, signed | -0.63 | head -4.13 | [, ] | pass (read only)
+r t1 ST, signed | -0.46 | head -1.31 | [, ] | pass (read only)
+r t1 CU, signed | -1.05 | head -4.17 | [, ] | pass (read only)
+r t1 CH, signed | -0.13 | head -5.25 | [, ] | pass (read only)
+r t1 FS, signed | -0.11 | head -7.12 | [, ] | pass (read only)
+r t2 mean, points | 0.30 | head 3.07 | [, ] | pass (read only)
+r t2 FF, signed | -0.15 | head -0.98 | [, ] | pass (read only)
+r t2 SI, signed | 0.18 | head 5.00 | [, ] | pass (read only)
+r t2 FC, signed | -0.22 | head -2.51 | [, ] | pass (read only)
+r t2 SL, signed | 0.58 | head -1.31 | [, ] | pass (read only)
+r t2 ST, signed | 0.31 | head 4.70 | [, ] | pass (read only)
+r t2 CU, signed | 0.64 | head 7.61 | [, ] | pass (read only)
+r t2 CH, signed | 0.42 | head -4.94 | [, ] | pass (read only)
+r t2 FS, signed | 0.69 | head -6.33 | [, ] | pass (read only)
+r t3 mean, points | 0.57 | head 5.20 | [, ] | pass (read only)
+r t3 FF, signed | -0.55 | head 4.54 | [, ] | pass (read only)
+r t3 SI, signed | 0.06 | head 14.40 | [, ] | pass (read only)
+r t3 FC, signed | -0.30 | head 3.25 | [, ] | pass (read only)
+r t3 SL, signed | 0.96 | head -3.46 | [, ] | pass (read only)
+r t3 ST, signed | 0.62 | head -2.20 | [, ] | pass (read only)
+r t3 CU, signed | 1.12 | head -5.56 | [, ] | pass (read only)
+r t3 CH, signed | 0.14 | head -5.12 | [, ] | pass (read only)
+r t3 FS, signed | 0.19 | head -6.95 | [, ] | pass (read only)
+r in two FF | -0.55 | head -0.08 | [, ] | pass (read only)
+r in two SI | 0.56 | head 8.40 | [, ] | pass (read only)
+r in two FC | -1.13 | head -1.56 | [, ] | pass (read only)
+r in two SL | 0.07 | head -2.81 | [, ] | pass (read only)
+r in two ST | -0.56 | head -1.32 | [, ] | pass (read only)
+r in two CU | -0.31 | head -1.15 | [, ] | pass (read only)
+r in two CH | 0.84 | head -3.23 | [, ] | pass (read only)
+r in two FS | 1.04 | head -3.91 | [, ] | pass (read only)
+r Discipline | 5.92 | head 5.37 | [, ] | pass (read only)
+r Command | 9.07 | head 9.05 | [, ] | pass (read only)
+r m mean, points | 0.64 | head 1.33 | [, ] | pass (read only)
+r m 0, signed | -1.65 | head -2.42 | [, ] | pass (read only)
+r m 1, signed | 0.45 | head 0.97 | [, ] | pass (read only)
+r m 2, signed | -0.03 | head 0.83 | [, ] | pass (read only)
+r m 0-2, signed | 1.15 | head 1.98 | [, ] | pass (read only)
+r m 1-2, signed | 0.64 | head 1.60 | [, ] | pass (read only)
+r m 2-2, signed | -0.30 | head 0.55 | [, ] | pass (read only)
+r m 3-2, signed | -1.75 | head -1.02 | [, ] | pass (read only)
+
+12 seasons 104-115, 252 lines. MISSED: v FF; v FC
+Still to run, not read from seasons: g worth (`tools/lib/audit/r24-04/worthrun.sh $HS $BS build OUT; tools/lib/audit/r24-04/worthrun.sh $HS $HS head OUT; python3 tools/lib/audit/r24-03/worth.py OUT head build 104-115 ($HS, $BS: salted copies of $HEAD and the build)`); g ladders (`tools/lib/audit/r24-04/ladders.sh . OUT; node tools/lib/audit/r24-04b5/build/ladders.js OUT/drift.txt`); g time (`sh tools/lib/audit/r24-04b5/build/time.sh $HEAD . FOLDER 16 12`); g save (`node tools/lib/audit/r24-04/oldsave.js $HEAD .`); g tests (`node tools/test.js --jobs=4`); g gametest (`node tools/gametest.js 1000 7`); g seasontest (`node tools/seasontest.js`); g boot-check (`node tools/e2e/boot-check.js`)

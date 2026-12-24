@@ -1,0 +1,3 @@
+today [-2.42  0.97  0.83] average 1.33 season sd [0.38 0.41 0.42] MLB se [0.094, 0.088, 0.091] noise [0.36 0.38 0.39]
+K spread, today 5.498 over 66 seasons
+{'misses': [0.36, 0.38, 0.39], 'K spread': [4.44, 5.88]}
