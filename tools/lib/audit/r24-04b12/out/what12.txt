@@ -1,0 +1,11 @@
+balls 199753 error with place, count and hitter 114.795; with the type too 113.383 (gain 1.412)
+one more thing                               gain alone of the type's own gain, taken over
+speed                                             0.554                               17 %
+rise and run                                      1.043                               37 %
+speed, rise and run                               1.554                               57 %
+approach angle                                    0.560                               38 %
+depth                                            16.230                               38 %
+depth and which way the bat points               19.642                               41 %
+depth, bat's angles                              20.669                               57 %
+ball's angle less the bat's                      37.538                               14 %
+that and depth                                   53.432                               50 %

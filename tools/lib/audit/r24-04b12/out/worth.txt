@@ -1,0 +1,12 @@
+today
+  barrel    LW +0.138 (se 0.088)  runs +0.154 (se 0.086)  K -0.180 (se 0.073)  HR +0.069 (se 0.033)  EV +0.886 (se 0.053)  hard +1.652 (se 0.148)  whiff -0.169 (se 0.073)
+  rawPower  LW +0.220 (se 0.111)  runs +0.201 (se 0.106)  K +1.474 (se 0.145)  HR +0.199 (se 0.065)  EV +1.215 (se 0.032)  hard +3.981 (se 0.069)  whiff +1.559 (se 0.020)
+  velocity  LW -0.287 (se 0.078)  runs -0.309 (se 0.061)  K +2.622 (se 0.055)  HR -0.028 (se 0.034)  EV -0.129 (se 0.080)  hard +0.006 (se 0.052)  whiff +1.739 (se 0.041)
+arm2
+  barrel    LW +0.101 (se 0.009)  runs +0.077 (se 0.046)  K +0.065 (se 0.061)  HR +0.057 (se 0.008)  EV +0.875 (se 0.030)  hard +1.613 (se 0.084)  whiff +0.094 (se 0.047)
+  rawPower  LW +0.309 (se 0.038)  runs +0.306 (se 0.015)  K +1.103 (se 0.150)  HR +0.181 (se 0.013)  EV +1.196 (se 0.057)  hard +4.059 (se 0.151)  whiff +1.421 (se 0.079)
+  velocity  LW -0.173 (se 0.026)  runs -0.156 (se 0.020)  K +2.257 (se 0.085)  HR -0.023 (se 0.016)  EV -0.086 (se 0.025)  hard +0.211 (se 0.064)  whiff +1.732 (se 0.041)
+P3
+  barrel    LW +0.136 (se 0.001)  runs +0.125 (se 0.028)  K -0.145 (se 0.066)  HR +0.069 (se 0.019)  EV +0.860 (se 0.025)  hard +1.643 (se 0.157)  whiff -0.130 (se 0.107)
+  rawPower  LW +0.380 (se 0.050)  runs +0.345 (se 0.070)  K +1.064 (se 0.053)  HR +0.235 (se 0.024)  EV +1.302 (se 0.071)  hard +4.184 (se 0.235)  whiff +1.294 (se 0.127)
+  velocity  LW -0.266 (se 0.058)  runs -0.304 (se 0.063)  K +2.123 (se 0.054)  HR -0.041 (se 0.010)  EV -0.157 (se 0.053)  hard -0.177 (se 0.099)  whiff +1.687 (se 0.145)

@@ -1,0 +1,10 @@
+# MLB: what replaces the type's name for efficiency? Trees that know place, count, side, the hitter's own usual bat speed and efficiency, and this swing's bat speed, plus one more thing; scored on games they never saw. Balls in play.
+from lib12 import *; from sklearn.ensemble import HistGradientBoostingRegressor as R
+A = mlb(); A = sub(A, A['ip'] & A['comp'] & np.isfinite(A['ev'] + A['dep'] + A['la'] + A['aa'] + A['ad'] + A['tilt'] + A['ivb'] + A['hb'] + A['vaa'])); r = np.random.default_rng(1).random(len(A['t'])) < .6; A = sub(A, r); te = (A['gm'] * 7919 % 10) < 4; _, i = np.unique(A['hs'], return_inverse=True); f = lambda v: (np.bincount(i, np.where(te, 0, v)) + 20 * v.mean()) / (np.bincount(i, ~te) + 20.); hb = np.where(A['tl'], -A['hb'], A['hb']); g = (A['L'] == A['tl']) * 1.
+base = [A['in_'], A['h'], A['b'], A['s'], g, f(A['ef'])[i], f(A['bs'])[i], A['bs']]; F = {'the type': [A['t']], 'speed': [A['spd']], 'rise and run': [A['ivb'], hb], 'speed, rise and run': [A['spd'], A['ivb'], hb], 'approach angle': [A['vaa']], 'depth': [A['dep']], 'depth and which way the bat points': [A['dep'], A['ad']], 'depth, bat\'s angles': [A['dep'], A['ad'], A['aa'], A['tilt']], 'ball\'s angle less the bat\'s': [A['la'] - A['aa']], 'that and depth': [A['la'] - A['aa'], A['dep'], A['aa'], A['ad']]}
+y = 100 * A['ef']
+def fit(x, cat=None): m = R(max_iter=120, learning_rate=.08, min_samples_leaf=200, early_stopping=False, random_state=0, categorical_features=cat).fit(np.column_stack(x)[~te], y[~te]); return ((y[te] - m.predict(np.column_stack(x)[te])) ** 2).mean()
+e0 = fit(base); n = len(base); et = fit(base + [A['t']], [n]); print('balls', len(y), 'error with place, count and hitter %.3f; with the type too %.3f (gain %.3f)' % (e0, et, e0 - et)); print('%-40s %14s %34s' % ('one more thing', 'gain alone', 'of the type\'s own gain, taken over'))
+for k, x in F.items():
+    if k == 'the type': continue
+    a = fit(base + x); b = fit(base + x + [A['t']], [n + len(x)]); print('%-40s %14.3f %32.0f %%' % (k, e0 - a, 100 * (1 - (a - b) / (e0 - et))))
