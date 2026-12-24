@@ -1,0 +1,20 @@
+305-328 judged again: 252 lines, not pass 0, lines that differ from the stored judge 0
+f1.json the frozen point
+slope.json another
+lines the same as the second trial: true
+  new since the first trial: m mean [0,50]
+  new since the first trial: m 0 {"mlb":0,"no_farther":0.36}
+  new since the first trial: m 1 {"mlb":0,"no_farther":0.38}
+  new since the first trial: m 2 {"mlb":0,"no_farther":0.39}
+  band changed since the first trial: k looking {"mlb":5.243,"no_farther":0.1} -> {"mlb":5.15,"no_farther":0.1}
+  band changed since the first trial: 6 ground mean six {"mlb":0,"no_farther":0.1} -> {"mlb":0,"no_farther":0.12}
+  band changed since the first trial: g K% spread {"head":0.3817} -> [4.44,5.88]
+  band changed since the first trial: g walk spread {"head":0.2099} -> [1.75,2.76]
+  new since the first trial: r m mean, points [null,null]
+  new since the first trial: r m 0, signed [null,null]
+  new since the first trial: r m 1, signed [null,null]
+  new since the first trial: r m 2, signed [null,null]
+  new since the first trial: r m 0-2, signed [null,null]
+  new since the first trial: r m 1-2, signed [null,null]
+  new since the first trial: r m 2-2, signed [null,null]
+  new since the first trial: r m 3-2, signed [null,null]

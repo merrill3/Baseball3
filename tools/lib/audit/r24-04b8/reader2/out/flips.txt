@@ -1,0 +1,28 @@
+bat: one engine, 6 seeds: 5.0 verdicts turn between two seeds, on average
+  today to the point: pass to miss 3, miss to pass 4
+   pass to miss  L1.raw_power.ev
+      today 82.55 / 85.25 / 86.78 / 88.09 / 90.05  (width 0.83x) | point 83.05 / 85.32 / 86.7 / 88.21 / 90.55  (width 0.83x) | MLB 83.62 / 86.75 / 88.59 / 90.28 / 92.63
+      the seeds of the old base: 83.69 / 85.62 / 87.11 / 88.48 / 91 pass ; 83.54 / 85.63 / 87.1 / 88.52 / 90. pass ; 83.49 / 85.63 / 87.21 / 88.64 / 90 pass ; 83.5 / 85.76 / 87.24 / 88.71 / 90. pass ; 83.46 / 85.6 / 86.98 / 88.58 / 90. pass ; 83.47 / 85.51 / 87.01 / 88.65 / 90 pass
+   pass to miss  L1.raw_power.twoStrike.whiff
+      today -5.653 [-5.872, -5.428] | point -6.702 [-6.935, -6.475] | MLB -5.921 [-6.346, -5.524]
+      the seeds of the old base: -6.394 [-6.614, -6.174] miss ; -6.288 [-6.499, -6.058] pass ; -6.218 [-6.435, -5.979] pass ; -6.232 [-6.455, -6.018] pass ; -6.281 [-6.49, -6.064] pass ; -6.373 [-6.577, -6.175] miss
+   pass to miss  G-AGG
+      today 0.601 [0.553, 0.642] | point 0.627 [0.583, 0.67] | MLB 0.532 [0.451, 0.606]
+      the seeds of the old base: 0.58 [0.523, 0.64] pass ; 0.535 [0.469, 0.592] pass ; 0.548 [0.485, 0.61] pass ; 0.553 [0.493, 0.608] pass ; 0.537 [0.474, 0.59] pass ; 0.55 [0.493, 0.603] pass
+pitch: one engine, 6 seeds: 9.9 verdicts turn between two seeds, on average
+  today to the point: pass to miss 5, miss to pass 7
+   pass to miss  X3 FF_whiff_steep
+      today 17.694 | point 16.853 | MLB 23.1
+      the seeds of the old base: 18.499 pass ; 19.309 pass ; 18.279 pass ; 18.626 pass ; 18.365 pass ; 17.333 pass
+   pass to miss  X3 SI_popup_gap
+      today 1.581 | point -0.102 | MLB 1.3
+      the seeds of the old base: 0.36 miss ; 0.438 miss ; 2.381 miss ; 1.091 pass ; 0.667 miss ; 2.127 miss
+   pass to miss  R21f.hanger.all
+      today 1.4 [1.171, 1.661] | point 1.566 [1.319, 1.798] | MLB 1.225 [0.953, 1.503]
+      the seeds of the old base: 1.221 [0.895, 1.459] pass ; 0.992 [0.791, 1.215] pass ; 1.418 [1.205, 1.669] pass ; 1.272 [1.038, 1.488] pass ; 1.386 [1.156, 1.647] pass ; 1.314 [1.075, 1.527] pass
+   pass to miss  R21f.hanger.SI
+      today 1.361 [0.767, 1.914] | point 2.079 [1.61, 2.69] | MLB 1.269 [0.656, 1.81]
+      the seeds of the old base: 1.449 [0.904, 1.887] pass ; 1.236 [0.717, 1.687] pass ; 1.145 [0.553, 1.809] pass ; 1.196 [0.637, 1.625] pass ; 1.041 [0.596, 1.551] pass ; 1.511 [0.957, 2.006] pass
+   pass to miss  R21f.hanger.CU
+      today 1.616 [0.968, 2.413] | point 2.037 [1.233, 2.924] | MLB 0.991 [0.099, 1.95]
+      the seeds of the old base: 1.151 [0.318, 2.053] pass ; -0.039 [-1.006, 0.723] miss ; 1.011 [0.165, 1.938] pass ; 1.252 [0.323, 2.366] pass ; 1.361 [0.405, 2.382] pass ; 1.381 [0.318, 2.366] pass

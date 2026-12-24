@@ -1,0 +1,22 @@
+1. the ladder's own sum, my code (ladder prints: today -5.65, point -6.70, MLB 2025 -5.92)
+  MLB 2021 -5.86 2022 -6.26 2023 -6.13 2024 -6.18 2025 -5.98 2026 -6.56
+  head  -5.87  (season to season se 0.04)
+  point -6.80  (season to season se 0.05)
+2. the swap: our swings, MLB's chance of a miss at each one's place, type and count, in the ladder's sum. MLB's own swings the same way first (should equal its own number)
+  hands unknown: MLB 24-25 played -6.08, its chances -6.08 | head: played -5.87, MLB hitters at our swings -5.88 | point: played -6.80, MLB hitters at our swings -6.17
+    head: ours less MLB, points, by strikes -2.12 +1.27 +1.19  two less fewer +1.51
+    point: ours less MLB, points, by strikes -0.10 +0.35 +0.88  two less fewer +0.74
+  hands known: MLB 24-25 played -6.08, its chances -6.10 | head: played -5.87, MLB hitters at our swings -5.80 | point: played -6.80, MLB hitters at our swings -6.08
+    head: ours less MLB, points, by strikes -2.00 +1.36 +1.25  two less fewer +1.47
+    point: ours less MLB, points, by strikes +0.02 +0.44 +0.94  two less fewer +0.69
+3. finer cells in the ladder's sum: MLB 24-25, today, the point, point less MLB
+  5 zones x 3 classes (the ladder)   -6.08 -5.87 -6.80  -0.72 | hitters pooled -6.21 -5.33 -6.29  -0.08
+  5 zones x 8 types                  -6.53 -6.32 -7.25  -0.72 | hitters pooled -6.62 -5.78 -6.72  -0.10
+  places 0.5 ft x 3 classes          -7.23 -5.90 -6.82  +0.41 | hitters pooled -7.34 -5.40 -6.33  +1.01
+  places 0.5 ft x 8 types            -7.15 -6.12 -7.12  +0.03 | hitters pooled -7.36 -5.67 -6.59  +0.77
+  places 0.25 ft x 8 types           -7.23 -6.28 -7.39  -0.15 | hitters pooled -7.69 -5.96 -6.88  +0.82
+   the same cells for both, weighted alike (MLB's weight for each cell of place and type), hitters pooled
+   0.5 ft, weights MLB: MLB -7.36 head -5.73 point -6.66
+   0.5 ft, weights point: MLB -7.12 head -5.66 point -6.60
+   0.25 ft, weights MLB: MLB -7.67 head -6.04 point -6.98
+   0.25 ft, weights point: MLB -7.36 head -5.95 point -6.89

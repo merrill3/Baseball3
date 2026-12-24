@@ -1,0 +1,5 @@
+such pitches: 1.62 % of all, 6.3 a 100 batters; swung 30.2 %; taken: called 2.8 %; swung at: missed 25.1 %, fouled 43.1 %, in play 31.7 %
+a swing is worth -0.056 runs, a take +0.094
+  1.6 points more swings: strikeouts looking -0.003, swinging +0.025 (this pitch only), walks -0.020 of 100 batters; runs a team-game -0.0058
+  3.8 points more swings: strikeouts looking -0.007, swinging +0.060 (this pitch only), walks -0.048 of 100 batters; runs a team-game -0.0139
+  13 points more swings: strikeouts looking -0.023, swinging +0.207 (this pitch only), walks -0.164 of 100 batters; runs a team-game -0.0474
