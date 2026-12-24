@@ -1,0 +1,9 @@
+of the pitches off the plate, % off two edges: cornaim, MLB
+  before two strikes FF  14.8  15.1 | SI  14.6  13.5 | FC  16.9  18.4 | SL  22.9  27.5 | ST  23.4  26.7 | CU  23.7  25.7 | CH  17.8  16.5 | FS  18.1  17.8 | all  18.1  19.0
+  two strikes FF  16.6  18.4 | SI  16.0  15.1 | FC  21.4  23.8 | SL  31.5  36.3 | ST  32.8  36.7 | CU  31.9  32.0 | CH  18.9  19.6 | FS  19.2  20.3 | all  23.2  25.3
+swings at them, %: off two edges, then off one, by how far off the farther edge
+  0-0.3 ft:   41.7  28.8  |   45.0  44.8
+  0.3-0.6 ft:   26.7  19.0  |   27.7  29.9
+  0.6-1 ft:   14.8  11.0  |   15.1  16.2
+  1-9 ft:    6.9   4.5  |    6.5   6.1
+called strikes on takes within 0.3 ft, %: two edges  11.5   1.6 | one  19.2  18.0
