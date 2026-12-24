@@ -38,7 +38,8 @@ Light, colors, grass, dirt, wear, crowd, city, how the players stand.
 4. The ground past right field is bare, and the city's streets are nearly empty.
 5. Upper-deck details (rails, small lamps, seats) are simple. It shows when you zoom in.
 6. In the high view the on-deck batter is cut by the bottom edge. In the seat view the clock tower's top is cut.
-7. From the outfield, one sign is half hidden by the porch.
+7. The BICYCLETTES sign under the board is half hidden by the right-field seats.
+8. The tower clock always says about 8:41; by day the board says 14:41.
 - One cheat: the lamps and flags on the roof throw no shadow by day, because they left black blobs on the grass.
 
 ## Claude's defaults (keep or change)
