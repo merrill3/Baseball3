@@ -48,7 +48,7 @@
 - Cost: no new screen; one news line per change, never the habits.
 - Other ways offered: a clock (each brain lasts some years, then a random new one); no people at all, the club's own settings drift.
 
-## The front office as people (being discussed)
+## The front office as people (replaced by the split by job; kept for its reasons)
 - **The owner's idea** (Dec 24): study real MLB front-office hierarchies and model them; "simulating front offices as well sounds fun".
 - **What a real one looks like** (from search summaries, pages not opened; to study properly): a president of baseball operations with the final say, a general manager under them at many clubs, assistant GMs, then directors. The Rays' page lists, among others, a president, an assistant GM, a director of amateur scouting, a director of baseball development and a research group ([Rays](https://www.mlb.com/rays/team/front-office)). A 2016 count from clubs' directories found only the Yankees, Dodgers and Rays with ten or more research staff ([FiveThirtyEight](https://fivethirtyeight.com/features/statheads-are-the-best-free-agent-bargains-in-baseball)).
 - **Claude's pushback:** don't copy the org chart. A person belongs in the game only if a decision of theirs shows on the field. Assistant GMs, analysts and layers of titles don't pass.
@@ -73,7 +73,16 @@
 - **Claude's pick after that:** (d), with the one-chair mock-up after the release (suggested; it was (b)).
 - **The study** (suggested): the same MLB list as for heads, widened to scouting, farm and research directors at about 6 clubs (long-steady, rich, poor, often changing) from clubs' directories since about 2009. It answers who reports to whom, how long each lasts, and whether they leave with the head.
 
-## The brain split by job (being discussed)
+## The brain split by job
+**Decided (owner's choices, Dec 24):**
+- **Computer clubs are split by job, as the player's club is: manager, coaches, front office and scouts.** Scouts are a job of their own.
+- **Decisions the player skips run at the league's average.**
+- **Draft fog comes before the release** (with the draft, M7.5).
+- **Overseas signings come after the release.**
+
+**Follows from it (Claude's defaults):** the four front-office chairs are dropped; nobody is hired in the player's club for now; scouts differing in skill come with C2, after the release, and until then every club's scouts are equally good; the player's side of scouting is a page in the Front Office, not a fourth tab.
+
+**Still suggested:** closer looks, what "average" means exactly, no trades of the player's players without a yes, and everything else below. How the talk got there:
 - **The owner's idea** (Dec 24): "cpu teams work split as we do: manager, coaches, front office, and scouts. When we skip decisions our club runs as an average."
 - **The architect's opinion** (asked for by the owner; not a decision): yes, better than chairs and better than a head plus one club setting. One brain in the code, its settings grouped by job.
   - **Scouts** belong inside the front office: the draft is there, and with exact ratings the draft class is all they could judge better or worse.
@@ -98,7 +107,7 @@
   - **The best argument against a fourth job:** four parts average out more, and drafts take years to show who was right. Its answers: weigh jobs by measured worth; look back at old drafts ("taken 41st, now the best shortstop in the league"); fold scouts back if the measure says they are worth almost nothing.
   - Not verified: the calibration cost, and what happens to a read once a prospect is signed or traded.
 - *Claude's additions* (suggested): 3 to 5 closer looks a year, no more, so it isn't a click-fest; a look's result comes from the seed, so reloading a save can't fish for a better one.
-- **If the owner says yes,** no hiring in the player's club: the four chairs go, and "half club, half head" needs redoing around the three jobs (suggested: the head runs the front office and slowly shapes the other two).
+- **Open now:** "half club, half head" (owner's choice) has to be fitted to the four jobs. Suggested: the head runs the front office; the manager, coaches and scouts are the club's half, and a new head slowly brings in their own people.
 
 ## Open questions
 - How far above 102 wins is acceptable.
