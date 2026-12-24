@@ -1,0 +1,28 @@
+trust 0.5 | reach, % from today FF -2.3 SI -2.3 FC -0.3 SL +0.1 ST +2.4 CU +5.2 CH +1.4 FS +1.6 | shares 1.075 0.973 0.783 | misses by strikes less MLB -0.07 +0.00 +0.29
+  whiff FS                          34.4748 [33.6724, 35.3096]  alone 92.3 %
+  whiff FC                          22.9260 [22.4405, 23.3995]  alone 98.2 %
+  v FF                               0.2528 [-0.1770, 0.3310]  alone 99.8 %
+  v FC                              -0.0203 [-0.2441, 0.0741]  alone 99.9 %
+  v CU                              -0.0792 [-0.1820, 0.3480]  alone 99.9 %
+  v SL                              -0.2650 [-0.3690, 0.0050]  alone 100.0 %
+  v ST                              -0.2944 [-0.7040, 0.1040]  alone 100.0 %
+  v FS                              -0.1564 [-1.0155, 0.2635]  alone 100.0 %
+  v SI                              -0.0908 [-0.3500, 0.1610]  alone 100.0 %
+  v CH                               0.1548 [-0.0928, 0.3838]  alone 100.0 %
+  all of these together 90 % (as if separate)
+
+real	0m47.419s
+user	0m44.995s
+sys	0m2.323s
+trust 0.5 | reach, % from today FF -2.3 SI -3.1 FC +0.1 SL +0.5 ST +4.1 CU +4.6 CH +1.6 FS +3.3 | shares 1.055 0.970 0.782 | misses by strikes less MLB -0.59 -0.00 +0.41
+  whiff FS                          34.5080 [33.6724, 35.3096]  alone 92.3 %
+  whiff FC                          22.9401 [22.4405, 23.3995]  alone 98.1 %
+  v FF                               0.2528 [-0.1770, 0.3310]  alone 99.8 %
+  v CU                              -0.0754 [-0.1820, 0.3480]  alone 99.9 %
+  v FC                              -0.0273 [-0.2441, 0.0741]  alone 99.9 %
+  v SL                              -0.2478 [-0.3690, 0.0050]  alone 100.0 %
+  v ST                              -0.2995 [-0.7040, 0.1040]  alone 100.0 %
+  v FS                              -0.1522 [-1.0155, 0.2635]  alone 100.0 %
+  v SI                              -0.0818 [-0.3500, 0.1610]  alone 100.0 %
+  v CH                               0.1523 [-0.0928, 0.3838]  alone 100.0 %
+  all of these together 90 % (as if separate)

@@ -53,3 +53,7 @@ The second trial's, plus `SWING.noStrike` (the diagnostic's line, now allowed). 
 - **Everything passes: 45 %.**
 
 ## Rounds (written as they are played)
+**Round 4 again** (12 seasons): 101,752 values, none different from the stored ones.
+
+**Round 1** (`s1`, `out/search-s1.txt`): sliders' lean 0.088 to 0.070, `take` as it was. By arithmetic sliders off the zone go from 0.9 to 1.7 points under MLB's hitters (today 4.1 under). Shares 1.062, 0.971, 0.7825; reach the mean of two searches on six seasons each. Expected: sliders' run value about -0.27, no line missed, 90 % or more.
+
