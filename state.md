@@ -12570,3 +12570,9 @@ Most cells near MLB. Low four-seamers go 1 to 2 points farther away, and changeu
 - **One step, "the swing and the ball":** 4b9 (place), 4b9b (the bat's path) and 4b12 (how hard each type is hit). They cover for each other: the path alone loses homers, the depth change alone breaks four-seamers' run value, place alone serves two opposite faults with one number (491).
 - **It counts as 4b9's second try.** A failed read brings the third-try rule.
 - **In three packets, so none is overloaded:** 1, the swing, with a look at balls met far in front and the joint rule (report 495); 2, the ball (496); 3, the check and the read (497). Each stops at its own gates. Brief: `docs/overhaul/r24/04b9j-swing-ball.md`.
+
+### 492b. The joined step: the limit on run value by type, set before packet 2's fit (Dec 25, 2026, Korean time)
+Packet 1's look (`tools/lib/audit/r24-04b9j/out/look.txt` on `claude/r24-04b9j-1`): balls met far in front are **not** why sweepers and curves get too good (18 % of it); **pop-ups are the larger part** (64 %, by arithmetic): curves 16.4 % of balls in play over 50 degrees (MLB 6.6), sweepers 19.5 (13.5). Today's engine has them too. My hypothesis in 494a was wrong.
+- **The limit: 0.20 a 100 pitches on average, 0.35 for any one type,** sinkers too (today 0.16 on average, P3 0.25).
+- **Pop-ups by type join the joint rule:** none farther than today, curves and sweepers at least halfway to MLB.
+- **Packet 2 may also use:** launch counted in shares of the core, and early swings' own losses with front grounders apart. Hypotheses until played.
