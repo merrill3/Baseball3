@@ -7,7 +7,7 @@
 **Where it stands** (482b, off the zone, like places, ours less MLB): four-seamers +3.6, sinkers +6.4, cutters +1.0, sliders -3.6, sweepers -1.5, curves -3.8, changeups -5.8, splitters -6.6. **With two strikes sinkers are +14.1:** the whole shortfall in strikeouts looking (21.8 %, MLB 23.4).
 
 ## What may move
-1. **The hitters' lean by type,** one number a type where the noise allows, else a small family. **Sinkers stand alone.** First find out what in the engine makes the gap (the movement hitters read, `TYPE.chase`, the drop they expect) and say which lever is the cause and which only covers it. Prefer the cause.
+1. **The hitters' lean by type,** one number a type where the noise allows, else a small family. **Sinkers stand alone.** First find out what in the engine makes the gap (the movement hitters read, the drop they expect, the noise in their eye; `TYPE.chase` is about missing the ball off the plate, not about swinging) and say which lever is the cause and which only covers it. Prefer the cause.
 2. **Two strikes:** a second number only if one a type leaves the sinker's two-strike gap past its limit.
 3. **`reach` by type,** so each type's whiffs stay where they are.
 4. The levels by count (`CPU.swing.line`, `.take`) may move together, to hold 4b5's gates.
