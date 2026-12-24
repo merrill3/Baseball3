@@ -18,11 +18,11 @@ def paint_all(pl, T, fine):
     if need(F): J.append((paint.field, (pl, -350, -90, 700, 560, q, f'{T}/{F}', H)))
     if need(f'near{q}.png'): J.append((paint.field, (pl, -34, -28, 68, 104, 26 if fine else 14, f'{T}/near{q}.png', H)))
     if need('giant.png'): J.append((paint.giant, (pl, T + '/giant.png', 14)))
-    if need('board.png'): J.append((paint.board, (pl, T + '/board.png')))
+    if need('board.png'): J.append((paint.board, (pl, T + '/board.png'))); J.append((paint.board, (pl, T + '/boardday.png', '14:41   22°C')))
     if need('conc.png'): J.append((paint.plainconc, (T + '/conc.png',)))
     for i, s in enumerate(paint.STY):
         if need(s + '_d.png'): J.append((paint.facade, (s, T + '/' + s, i)))
-    if need('pad.png'): L, it = pads(pl); J.append((paint.padwall, (T + '/pad.png', L, 9, '#142254', it)))
+    if need('pad.png'): L, it = pads(pl); J.append((paint.padwall, (T + '/pad.png', L, 9, '#101a3e', it)))
     cw = pl.c['colors']
     for i, s in enumerate(pl.c['signs']):
         if need(f'sign{i}.png'): b, f = [('#7c2a22', '#f2e7cf'), ('#e8dcc0', '#26324a'), ('#1f4a43', '#f0e4c4'), ('#c79a3a', '#2a2018'), ('#2b2a30', '#e9d9b0'), ('#d9d2c2', '#7a2a24'), ('#5a2f45', '#f1e3cd'), ('#27506e', '#f2ead6')][i % 8]; J.append((paint.sign, (s, 40, 9, b, f, f'{T}/sign{i}.png', 22, ['black', 'serif'][i % 2], None, .5, i)))
@@ -73,7 +73,7 @@ def build(pl, T, night, fine=False, view='high'):
     for n, p, q_, L in (('ga', E(EL, .35), E(EL, D), D), ('gb', E(EL, D), E(0, D), EL), ('gc', E(0, D), E(0, .35), D)): quad(n, p, q_, 0, wh, PC, [(0, 0), (L / 96, 0), (L / 96, wh / 48), (0, wh / 48)])
     mesh('ledge', [(*E(0, 0), wh), (*E(EL, 0), wh), (*E(EL, D), wh), (*E(0, D), wh)], [(0, 1, 2, 3)], OLD); H.box(YEL, *E(EL / 2, .25), wh - .45, EL, .5, .45, ang)
     k = int(EL / 8); 
-    for i in range(k): w = EL / k; H.box(PRIM if (i % 7) else mat('prim2', tuple(np.array(pr) * 1.5 + .01), .6, var=.2), *E((i + .5) * w, .16), 0.0, w - .08, .32, 8.0, ang)
+    for i in range(k): w = EL / k; H.box(mat('padblue', tuple(np.array(pr) * .5), .7, var=.2, cell=5) if (i % 7) else mat('prim2', tuple(np.array(pr) * .72 + .004), .7, var=.2), *E((i + .5) * w, .16), 0.0, w - .08, .32, 8.0, ang)
     H.box(YEL, *E(EL / 2, .16), 8.0, EL, .34, .16, ang)
     ns = int(round(EL / e_['silo'])); R = EL / ns / 2; rows = int((D - 4) // (2 * R))
     for r in range(rows):
@@ -82,7 +82,7 @@ def build(pl, T, night, fine=False, view='high'):
             u = a / EL if r == 0 else (th / (2 * math.pi) * 80 + i * 31 + r * 17) / 96; vz = (wh / top, 1.0) if r == 0 else (0, (top - wh) / 48); fr = (np.abs(th) < math.pi / 2 + .2); uv = [((u[j], vz[0]), (u[j + 1], vz[0]), (u[j + 1], vz[1]), (u[j], vz[1])) for j in range(40)]; mesh(f'silo{r}{i}', V, F, GI if r == 0 else PC, uv=uv, smooth_=True)
     H.box(OLD, *E(EL / 2, D / 2), wh, EL - R * 2, D - R * 2 - 6, top - wh - 1, ang); H.box(OLD, *E(EL / 2, D / 2 + 1.5), top, EL + 2, D - 3, 3, ang)
     BM = {}
-    def front(s, em=1.0): return mat('f_' + s, (1, 1, 1), .75 if paint.STY[s][7] != 'glass' else .22, img=f'{T}/{s}_d.png', emimg=f'{T}/{s}_n.png', em=N(0, 1.9 * em) or .0001, haze=True, spec=.35)
+    def front(s, em=1.0): return mat('f_' + s, (1, 1, 1), .75 if paint.STY[s][7] != 'glass' else .22, img=f'{T}/{s}_d.png', emimg=f'{T}/{s}_n.png', em=N(0, 2.5 * em) or .0001, haze=True, spec=.35)
     RF_ = mat('rooftop', (.17, .165, .16), .95, var=.4, cell=20, haze=True); CORN = mat('cornice', (.42, .39, .33), .85, var=.2, haze=True); BV = {}
     def bld(x, y, z, a, b, h, r, s, cw=10.0, ch=11.5, off=None):
         """a building; its fronts take a different piece of the picture each time"""
@@ -178,7 +178,7 @@ def build(pl, T, night, fine=False, view='high'):
     fa = [cf for cf in c['decks'] if cf['z0'] > 12]
     for cf in fa: I = info[cf['name']]; sweep('facade_' + cf['name'], FR, np.linspace(cf['from'], cf['to'], 60), [(I['d'] + 2.2, I['z'] + 4), (I['d'] + 2.2, -1)], BRICK if cf.get('steel') else CONC)
     RB = mat('ribbon', (.01, .012, .03), .5, img=T + '/ribbon.png', em=N(.9, 2.4)); 
-    for cf in fa: tt = np.linspace(cf['from'] + .004, cf['to'] - .004, 80); o = sweep('rib', FR, tt, [(cf['d0'] - 1.06, cf['z0'] - 2.6), (cf['d0'] - 1.06, cf['z0'])], RB); uv = o.data.uv_layers[0].data; a = np.empty(len(uv) * 2, 'f4'); uv.foreach_get('uv', a); a = a.reshape(-1, 2) / (160, 2.6); uv.foreach_set('uv', a.ravel())
+    for cf in fa: tt = np.linspace(cf['from'] + .004, cf['to'] - .004, 80); o = sweep('rib', FR, tt, [(cf['d0'] - 1.06, cf['z0'] - 2.6), (cf['d0'] - 1.06, cf['z0'])], RB); uv = o.data.uv_layers[0].data; a = np.empty(len(uv) * 2, 'f4'); uv.foreach_get('uv', a); a = a.reshape(-1, 2) / (-160, 2.6); uv.foreach_set('uv', a.ravel())
     # the old roof
     for cf in c['decks']:
         ro = cf.get('roof')
@@ -214,7 +214,7 @@ def build(pl, T, night, fine=False, view='high'):
         p0, p1 = [FR.at(dug_t(pl, side, s0), -7) for s0 in (118, 137)]; H.strip(PRIM, [(*p0, 1.7), (*p1, 1.7)], .3, 3.4)
     # --- the net behind home: posts, cables and a faint veil
     a, b = dug_t(pl, 'left', 120), dug_t(pl, 'right', 122); NT = mat('net', (.03, .03, .035), .9, alpha=.075); tt = np.linspace(a, b, 70); sweep('net', FR, tt, [(-.3, 3.5), (-.3, 30)], NT)
-    for t in np.r_[np.linspace(a, .43, 4), np.linspace(.515, b, 4)]: H.beam(STEEL, (*FR.at(t, -.2), 0), (*FR.at(t, .8), 31), .3)
+    for t in np.r_[np.linspace(a, .385, 3), np.linspace(.565, b, 3)]: H.beam(STEEL, (*FR.at(t, -.2), 0), (*FR.at(t, .8), 31), .3)
     for z in (30.2,): H.strip(STEEL, [(*FR.at(t, -.3), z) for t in tt], .06)
     # --- batter's eye, bullpens, scoreboard, clock
     ey = c['eye']; a, b = ey['spray']; s_ = np.linspace(a, b, 6); P0, P1 = pl.fence_xy(s_), pl.fence_xy(s_) + np.array([0, ey['back']]); H.strip(GRN, [(*p, ey['h'] / 2) for p in P1], 1.2, ey['h'])
@@ -226,7 +226,7 @@ def build(pl, T, night, fine=False, view='high'):
     for i, n in enumerate((3.5, dp - 2)): H.box(WOOD, *Bp(LB * .3, n), 1.3, 40, 1.4, .2, ba); H.box(PRIM if not i else GRN, *Bp(LB * .3, n + (0 if i else 0)), 7.6, 44, 6, .3, ba); [PL.append((*Bp(LB * .3 + a, n), -.1, ba + (0 if not i else math.pi), 'sit', not i)) for a in np.arange(-16, 17, 4.5) if g.random() < .8]
     PL += [(*Bp(LB / 2 - 32, 8), .5, ba - math.pi / 2, 'pitch', True), (*Bp(LB / 2 + 31, 8), 0, ba + math.pi / 2, 'catch', True), (*Bp(LB / 2 - 36, 12), 0, ba - 1.2, 'stand', True)]
     bo = c['board']; bc = pl.fence_xy(float(bo['spray'])) * (1 + bo['back'] / float(pl.fence(bo['spray']))); f = -bc / np.hypot(*bc) + np.array([-.05, 0]); f /= np.hypot(*f); r = np.array([-f[1], f[0]]); ra = math.atan2(r[1], r[0]); w, hh, z = bo['w'], bo['h'], bo['z']; p, q_ = bc - r * w / 2, bc + r * w / 2
-    mesh('board', [(*(p + f * 2.6), z), (*(q_ + f * 2.6), z), (*(q_ + f * 2.6), z + hh), (*(p + f * 2.6), z + hh)], [(0, 1, 2, 3)], mat('boardm', (0, 0, 0), .4, img=T + '/board.png', em=N(1.5, 2.2)), uv=[(0, 0), (1, 0), (1, 1), (0, 1)]); H.box(STEEL, *bc, z - 1.5, w + 3, 5, hh + 3, ra)
+    mesh('board', [(*(p + f * 2.6), z), (*(q_ + f * 2.6), z), (*(q_ + f * 2.6), z + hh), (*(p + f * 2.6), z + hh)], [(0, 1, 2, 3)], mat('boardm', (0, 0, 0), .4, img=T + ('/board.png' if night else '/boardday.png'), em=N(1.5, 2.2)), uv=[(0, 0), (1, 0), (1, 1), (0, 1)]); H.box(STEEL, *bc, z - 1.5, w + 3, 5, hh + 3, ra)
     q8 = lambda k_: bc + r * w * k_; mesh('parksign', [(*(q8(-.42) + f * 2.7), z + hh + 2.4), (*(q8(.42) + f * 2.7), z + hh + 2.4), (*(q8(.42) + f * 2.7), z + hh + 8.9), (*(q8(-.42) + f * 2.7), z + hh + 8.9)], [(0, 1, 2, 3)], mat('parkm', (1, 1, 1), .6, img=T + '/park.png', em=N(.02, 1.6)), uv=[(0, 0), (1, 0), (1, 1), (0, 1)]); [H.beam(STEEL, (*(q8(k_) + f * 2), z + hh), (*(q8(k_) + f * 2), z + hh + 9), .4) for k_ in np.linspace(-.42, .42, 7)]
     for j in range(3): k_ = -.33 + j * .33; m = mat(f'signm{j}', (1, 1, 1), .6, img=f'{T}/sign{5 + j}.png', em=N(.02, .9)); a_, b_ = q8(k_ - .155), q8(k_ + .155); mesh('ad', [(*(a_ + f * 2.5), z - 10.5), (*(b_ + f * 2.5), z - 10.5), (*(b_ + f * 2.5), z - 3), (*(a_ + f * 2.5), z - 3)], [(0, 1, 2, 3)], m, uv=[(0, 0), (1, 0), (1, 1), (0, 1)]); H.beam(STEEL, (*(a_ + f * 2), z - 6.7), (*(b_ + f * 2), z - 6.7), .6, 8.2)
     for k_ in np.linspace(-.44, .44, 5):
@@ -236,7 +236,7 @@ def build(pl, T, night, fine=False, view='high'):
     ck = c['clock']; p = pl.fence_xy(float(ck['spray'])) * (1 + ck['back'] / 400); f2 = -p / np.hypot(*p); H.box(BRICK, *p, 0, 11, 11, 46, 0); H.box(CORN, *p, 46, 13, 13, 1.6, 0); H.box(BRICK, *p, 47, 10, 10, 13, 0); H.box(CORN, *p, 60, 12.5, 12.5, 1.4, 0); mesh('spire', [(p[0] - 6, p[1] - 6, 61), (p[0] + 6, p[1] - 6, 61), (p[0] + 6, p[1] + 6, 61), (p[0] - 6, p[1] + 6, 61), (*p, 76)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], mat('copper', (.13, .28, .23), .7, var=.3, cell=3))   # the old customs clock
     th = np.linspace(0, 2 * math.pi, 41)[:-1]; mesh('dial', [(p[0] + 4 * math.cos(t), p[1] - 5.08, 53.5 + 4 * math.sin(t)) for t in th], [tuple(range(40))], mat('dial', (.85, .82, .7), .5, em=N(.05, 1.8), emc=(1, .86, .6))); [H.beam(DARK, (p[0], p[1] - 5.2, 53.5), (p[0] + l * math.sin(a), p[1] - 5.2, 53.5 + l * math.cos(a)), .28) for l, a in ((2.3, 4.55), (3.4, 4.3))]
     # --- lights
-    LAMP = mat('lamp', (.9, .92, .95), .25, em=N(.35, 60), emc=(1, .96, .88)); CAN = mat('can', (.32, .33, .35), .5, metal=.5); LP = []
+    LAMP = mat('lamp', (.42, .45, .48) if not night else (.9, .92, .95), .2, em=N(.0001, 60), emc=(1, .96, .88)); CAN = mat('can', (.32, .33, .35), .5, metal=.5); LP = []
     for l in c['lights']:
         if l['on'] == 'elevator': p = E(EL * l['s'], 6)
         elif l['on'] == 'roof': p = FR.at(l['t'], c['decks'][1]['d0'] + 17.0)
@@ -256,13 +256,16 @@ def build(pl, T, night, fine=False, view='high'):
             for k_, tg in ((-.25, (-70, 170, 0)), (.25, (60, 60, 0))): spot((*(p + r * W * px * k_ + n * 5), z + K * pz / 2 + 1), tg, 8.5e5 * W * K / 40, 92, 4, (1, .955, .87))
     cl = parts.Clay(); cl.lathe((-.7, 0, 0), (.55, 0, -.42), [(0, .5), (.15, 1.0), (1, 1.75)], 0, 14); q_ = np.array((.56, 0, -.425)); cl.lathe(q_, q_ + (.06, 0, -.02), [(0, 1.62), (1, 1.62)], 1, 14); lo = cl.done('lampcan', [CAN, LAMP]); copies('lamps', [lo], np.array(LP)[:, :3], np.array(LP)[:, 3]); H.flush('steel')
     # --- fans and seats
-    S = np.concatenate(SEATS); n = len(S); warm = S[:, 4] - .10 * (S[:, 8] > .8); grp = np.sin(S[:, 9] * 900 + S[:, 8] * 31) * .5 + .5; there = g.random(n) < warm * (.90 + .13 * grp); ad = g.random(n)
+    S = np.concatenate(SEATS); n = len(S); warm = S[:, 4] - .10 * (S[:, 8] > .8); grp = np.sin(S[:, 9] * 900 + S[:, 8] * 31) * .5 + .5; cam = np.array(c['views'][view]['loc']); far = np.linalg.norm(S[:, :3] + (0, 0, 3) - cam, axis=1); ahead = np.array(c['views'][view]['at']) - cam; ahead /= np.linalg.norm(ahead); there = (g.random(n) < warm * (.90 + .13 * grp)) & ((far > 9.5) | ((S[:, :3] - cam) @ ahead < -2)); ad = g.random(n)
     seat = parts.Clay(); seat.box((0, -.42, .95), (1.55, .16, 1.75), 0); seat.box((0, .22, 1.35), (1.5, 1.35, .16), 0); [seat.box((x, .1, .1), (.1, 1.1, 1.8), 1) for x in (-.83,)]; so = seat.done('seat', [mat('seatc', (1, 1, 1), .5, attr='tint'), STEEL]); fade = np.clip(1 + g.normal(0, .08, (n, 1)) + .10 * grp[:, None], .7, 1.4); copies('seats', [so], S[:, :3], S[:, 3], tint=np.clip(S[:, 5:8] * fade + .012, 0, 1))
     MT = [mat('skin', (1, 1, 1), .6, attr='skin'), mat('shirt', (1, 1, 1), .85, attr='shirt'), mat('pants', (1, 1, 1), .85, attr='pants'), mat('hair', (1, 1, 1), .75, attr='hair'), mat('shoes', (.06, .055, .055), .7), mat('prop', (.72, .66, .56), .4)]
     fans = parts.crowdset(MT, c['seed']); Z = S[there]; k = len(Z); sk = np.array([(.62, .40, .29), (.70, .47, .35), (.48, .29, .19), (.30, .165, .10), (.13, .07, .045), (.56, .36, .24), (.66, .45, .36)]); hr = np.array([(.02, .015, .012), (.05, .03, .018), (.12, .065, .03), (.32, .20, .09), (.35, .33, .31), (.015, .015, .02)])
     pal = np.array([pr, pr, np.array(pr) * 1.7 + .01, cr, cr, (.78, .78, .77), (.60, .60, .60), (.028, .03, .035), (.09, .095, .11), (.22, .23, .25), (.38, .045, .04), (.055, .12, .30), (.10, .22, .13), (.55, .38, .10), (.30, .16, .09), (.20, .34, .50), (.45, .18, .20), (.62, .55, .42)]); pw = np.array([15, 9, 6, 5, 3, 5, 5, 9, 7, 6, 4, 6, 4, 3, 4, 5, 3, 4.]); pw /= pw.sum()
     pan = np.array([(.03, .045, .09), (.05, .07, .14), (.02, .02, .024), (.30, .25, .17), (.12, .12, .13), (.08, .10, .06)]); cap_ = g.random(k) < .55; hair = np.where(cap_[:, None], np.array([pr, pr, pr, cr, (.03, .03, .035), (.3, .04, .04), (.2, .2, .2)])[g.integers(0, 7, k)], hr[g.integers(0, 6, k)]); sz = g.normal(1, .055, k) * np.where(g.random(k) < .07, .74, 1); jit = g.normal(0, .07, (k, 2)); hx = np.arctan2(-(Z[:, 0]), (90 - Z[:, 1])) ; turn = (hx - Z[:, 3] + math.pi) % (2 * math.pi) - math.pi
-    shade = np.clip(g.normal(1, .16, (k, 1)), .5, 1.5); idx = np.where(g.random(k) < .055, g.integers(23, 30, k), np.array([0, 1, 7, 8, 9, 15, 16, 17, 4, 12, 20, 5, 13, 2, 10, 18, 21, 6, 3, 0, 1, 7, 9, 15, 16, 17, 4, 12])[g.integers(0, 28, k)]); P = Z[:, :3].copy(); P[:, :2] += jit; copies('fans', fans, P, Z[:, 3] + np.clip(turn, -.7, .7) * .55 + g.normal(0, .22, k), sz, idx, skin=np.clip(sk[g.integers(0, 7, k)] * g.normal(1, .12, (k, 1)), .02, .9), shirt=np.clip(pal[g.choice(len(pal), k, p=pw)] * shade, 0, .9), pants=pan[g.integers(0, 6, k)] * shade, hair=hair)
+    shade = np.clip(g.normal(1, .16, (k, 1)), .5, 1.5); idx = np.where(g.random(k) < .055, g.integers(23, 30, k), np.array([0, 1, 7, 8, 9, 15, 16, 17, 4, 12, 20, 5, 13, 2, 10, 18, 21, 6, 3, 0, 1, 7, 9, 15, 16, 17, 4, 12])[g.integers(0, 28, k)]); P = Z[:, :3].copy(); P[:, :2] += jit; RT = Z[:, 3] + np.clip(turn, -.7, .7) * .55 + g.normal(0, .22, k); CL = dict(skin=np.clip(sk[g.integers(0, 7, k)] * g.normal(1, .12, (k, 1)), .02, .9), shirt=np.clip(pal[g.choice(len(pal), k, p=pw)] * shade, 0, .9), pants=pan[g.integers(0, 6, k)] * shade, hair=hair)
+    cl_ = far[there] < 75; copies('fans', fans, P[~cl_], RT[~cl_], sz[~cl_], idx[~cl_], **{q: v[~cl_] for q, v in CL.items()})
+    if cl_.any():                                                                                                                               # the ones near the camera get creases, ears and hair
+        MF = [mat('skinf', (1, 1, 1), .5, attr='skin', spec=.35), mat('shirtf', (1, 1, 1), .9, attr='shirt', var=.18, cell=.5, bump=.5, bcell=.05), mat('pantsf', (1, 1, 1), .9, attr='pants', var=.15, cell=.5, bump=.4, bcell=.05), mat('hairf', (1, 1, 1), .8, attr='hair', bump=.5, bcell=.05), MT[4], MT[5], mat('napehair', (.035, .022, .014), .8, bump=.8, bcell=.04)]; copies('closefans', parts.crowdset(MF, c['seed'], True), P[cl_], RT[cl_], sz[cl_], idx[cl_], **{q: v[cl_] for q, v in CL.items()})
     if night: ph = Z[g.random(k) < .010]; d_ = np.c_[-np.sin(ph[:, 3]), np.cos(ph[:, 3])]; HP = Heap(); GL = mat('phoneglow', (.8, .9, 1), .4, em=5, emc=(.75, .87, 1)); [HP.box(GL, x + a * 1.0, y + b * 1.0, z + 2.75, .24, .06, .42, r_) for (x, y, z, r_), (a, b) in zip(ph[:, :4], d_)]; HP.flush('ph')
     print('seats', n, 'fans', k, flush=True)
     # vendors and people on the stairs
@@ -278,7 +281,7 @@ def players(pl, parts, mat, copies, PL, pr, cr):
     def shapes(k, col):
         g_ = lambda n, c_, r=.8: mat(f'{k}_{n}', c_, r); M = [g_('skin', (.45, .27, .18) if k != 'ump' else (.6, .4, .3), .6), g_('shirt', col['shirt']), g_('pants', col['pants']), g_('cap', col['hair'], .7), g_('shoe', (.02, .02, .025) if k != 'home' else tuple(np.array(pr) * .5), .5), g_('glove', LE, .6), g_('bat', (.42, .24, .10), .4)]; A = np.array; S = {}
         def P(n, hip, nk, hd, el, ha, kn, an, **o):
-            sh = o.pop('sh', None) or [A(nk) + (-.62, 0, -.2), A(nk) + (.62, 0, -.2)]; S[n] = parts.person(f'{k}_{n}', M, hip, nk, hd, sh, [A(e) for e in el], [A(e) for e in ha], kn, an, [A(a) + (d, .5, 0) for a, d in zip(an, (-.15, .15))], belt=True, sock=k != 'ump', n=12, **o)
+            sh = o.pop('sh', None) or [A(nk) + (-.62, 0, -.2), A(nk) + (.62, 0, -.2)]; S[n] = parts.person(f'{k}_{n}', M, hip, nk, hd, sh, [A(e) for e in el], [A(e) for e in ha], kn, an, [A(a) + (d, .5, 0) for a, d in zip(an, (-.15, .15))], belt=True, sock=k != 'ump', n=14, fine=7 + len(S), **o)
         P('stand', (0, 0, 3.1), (0, .05, 4.95), (0, .13, 5.45), [(-.85, -.1, 3.95), (.85, -.1, 3.95)], [(-.72, .3, 3.25), (.72, .3, 3.25)], [(-.3, .06, 1.65), (.3, .06, 1.65)], [(-.42, -.05, .28), (.42, -.05, .28)], glove=0)
         P('ready', (0, -.55, 2.25), (0, .65, 3.55), (0, 1.0, 3.95), [(-.75, .85, 2.7), (.75, .85, 2.7)], [(-.45, 1.5, 2.1), (.45, 1.5, 2.1)], [(-.75, .35, 1.6), (.75, .35, 1.6)], [(-1.0, -.1, .28), (1.0, -.1, .28)], glove=0)
         P('sit', (0, -.05, 1.85), (0, .35, 3.6), (0, .5, 4.1), [(-.75, .5, 2.8), (.75, .5, 2.8)], [(-.35, 1.2, 2.3), (.35, 1.2, 2.3)], [(-.45, 1.3, 1.85), (.45, 1.3, 1.85)], [(-.45, 1.3, .28), (.45, 1.3, .28)])
@@ -318,7 +321,7 @@ def finish(out, night):
     """what a lens adds: glow round the lamps, a little darkening at the corners, fine grain"""
     from PIL import Image; from scipy.ndimage import gaussian_filter as gf; im = np.asarray(Image.open(out).convert('RGB')).astype('f4') / 255; H, W = im.shape[:2]; k = W / 1920
     if night: b = np.clip(im.min(-1, keepdims=True) - .93, 0, .07) / .07 * im; hot = sum(np.stack([gf(b[..., i], s * k) for i in range(3)], -1) * a for s, a in ((3, .12), (14, .26), (55, .34))); im = 1 - (1 - im) * (1 - np.clip(hot, 0, 1) * .8)
-    y, x = np.mgrid[0:H, 0:W]; r = ((x / W - .5)**2 + (y / H - .5)**2); im *= (1 - .28 * r)[..., None]; im += RNG(1).normal(0, .008, (H, W, 1)); Image.fromarray((np.clip(im, 0, 1) * 255).astype('u1')).save(out)
+    y, x = np.mgrid[0:H, 0:W]; r = ((x / W - .5)**2 + (y / H - .5)**2); im *= (1 - .28 * r)[..., None]; g_ = im.mean(-1, keepdims=True); im = g_ + (im - g_) * (1.10 if night else 1.14); im = im * (1.02, 1.0, .975) if not night else im; im += RNG(1).normal(0, .006, (H, W, 1)); Image.fromarray((np.clip(im, 0, 1) * 255).astype('u1')).save(out)
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]; o = dict((x[2:].split('=') + ['1'])[:2] for x in sys.argv[1:] if x.startswith('--')); pid, view, when, out = a[:4]; W, H, spp = int(o.get('w', 960)), int(o.get('h', 540)), int(o.get('spp', 24)); T = o.get('work', os.path.dirname(os.path.abspath(out)) + '/work_' + pid); fine = 'fine' in o; pl = Plan(pid); t = time.time(); night = when == 'night'
     paint_all(pl, T, fine); print('paint %.0f s' % (time.time() - t), flush=True); t = time.time(); sc = build(pl, T, night, fine, view); camera(pl, sc, view, H > W); print('build %.0f s' % (time.time() - t), flush=True); t = time.time(); render(sc, os.path.abspath(out), W, H, spp, night, int(o.get('threads', 4)), 'grey' in o); finish(out, night) if 'grey' not in o else None; print('render %.0f s' % (time.time() - t), flush=True)

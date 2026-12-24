@@ -121,10 +121,10 @@ def padwall(out, L, h, bg, items, px=16):
     a = np.asarray(im).astype('f4'); x, y = np.meshgrid(np.arange(W, dtype='f4') / px, h - np.arange(H, dtype='f4') / px); a *= (.88 + .2 * fbm(x, y, 7, 13))[..., None]
     a *= (1 - .38 * np.exp(-((x % 8) / .07)**2))[..., None]; a *= (1 + .10 * np.sin((x % 8) / 8 * math.pi))[..., None]; mixc(a, (120, 82, 58), .55 * np.exp(-y / .9) * (.4 + fbm(x, y, 2, 19))); mixc(a, (30, 28, 28), .5 * np.clip(fbm(x, y / 5, 1.2, 23) - .6, 0, 1) * 2)
     Image.fromarray(np.clip(a, 0, 255).astype('u1')).save(out)
-def board(pl, out):
+def board(pl, out, clock='20:41   14°C'):
     c = pl.c; W, H = 2080, 1000; v = c['visitors']; pr = tuple(int(q * 255) for q in rgb(c['colors'][0])); cr = tuple(int(q * 255) for q in rgb(c['colors'][1])); vc = tuple(int(q * 255) for q in rgb(v['colors'][0]))
     im = Image.new('RGB', (W, H), (7, 10, 24)); d = ImageDraw.Draw(im); T = lambda x, y, t, s, f=(255, 255, 255), n='bold', a='mm': d.text((x, y), t, font=font(n, s), fill=f, anchor=a); gy = (128, 142, 178); am = (255, 198, 84)
-    d.rectangle((0, 0, W, 128), fill=pr); T(44, 66, c['park'].upper(), 62, cr, 'black', 'lm'); T(W - 44, 66, '20:41   14°C', 48, cr, 'semi', 'rm')
+    d.rectangle((0, 0, W, 128), fill=pr); T(44, 66, c['park'].upper(), 62, cr, 'black', 'lm'); T(W - 44, 66, clock, 48, cr, 'semi', 'rm')
     X0 = 520; dx = 82
     for i in range(9): T(X0 + i * dx, 178, str(i + 1), 40, gy)
     for i, t in enumerate('RHE'): T(1312 + i * 92, 178, t, 40, am)

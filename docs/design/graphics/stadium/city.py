@@ -31,7 +31,7 @@ def around(pl, parts, X):
         x = -L * .39
         for k, (l, b, h) in enumerate(((52, .8, 11), (44, .72, 10), (32, .85, 9))): bld(*E(a + x, n), 9 + sum((11, 10, 9)[:k]), l, B * b, h, ang, 'white', 7, 10)
         H.box(mat('funnel', lin(c['visitors']['colors'][0]) if house else (.35, .05, .04), .6), *E(a + x - 12, n), 39, 10, 12, 16, ang); H.beam(STEEL, (*E(a + x + 8, n), 39), (*E(a + x + 8, n), 66), .8); H.beam(STEEL, (*E(a + L * .38, n), 9), (*E(a + L * .38, n), 44), .8)
-    ship(EL * .5 + 210, q0 + 36, 430, 56, (.16, .035, .028), False); ship(-420, q0 + 330, 300, 46, (.02, .045, .08), True); ship(EL + 470, q0 + 24, 76, 24, (.05, .10, .07), True)
+    ship(EL * .5 + 210, q0 + 36, 430, 56, (.16, .035, .028), False); ship(-420, q0 + 330, 300, 46, (.02, .045, .08), True); ship(-560, q0 + 34, 380, 52, (.03, .05, .035), False); ship(EL + 470, q0 + 24, 76, 24, (.05, .10, .07), True)
     def crane(a, n, h, turn):
         for sa in (-13, 13):
             for sn in (-11, 11): H.beam(YC, (*E(a + sa, n + sn), 0), (*E(a + sa * .6, n + sn * .6), h * .55), 2.2)
@@ -41,7 +41,7 @@ def around(pl, parts, X):
         for k in (-3, 3): H.beam(YC, (*(b + s * k), h * .62), (*(tip + s * k * .3), T), .9); H.beam(YC, (*(b + s * k), h * .62 + 7), (*(tip + s * k * .3), T + 1), .7)
         for i in range(14): p, q = b + (tip - b) * i / 14, b + (tip - b) * (i + 1) / 14; z0, z1 = h * .62 + (T - h * .62) * i / 14, h * .62 + (T - h * .62) * (i + 1) / 14; H.beam(YC, (*(p + s * 2), z0 + (7 if i % 2 else 0) * (1 - i / 14)), (*(q + s * 2), z1 + (0 if i % 2 else 7) * (1 - i / 14)), .5)
         H.beam(STEEL, (*(b - d * 6), h * .55 + 30), (*tip, T), .3); H.beam(YC, (*(b - d * 6), h * .55 + 12), (*(b - d * 6), h * .55 + 32), 1.5); H.beam(STEEL, (*tip, T), (*tip, h * .4), .22)
-    YC = mat('cranep', (.10, .19, .26), .6, metal=.2, var=.3, cell=6, streak=.2, haze=True); crane(EL + 330, q0 - 14, 92, 1.9); crane(EL + 560, q0 - 14, 92, 2.5)
+    YC = mat('cranep', (.10, .19, .26), .6, metal=.2, var=.3, cell=6, streak=.2, haze=True); crane(EL + 330, q0 - 14, 92, 1.9); crane(EL + 560, q0 - 14, 92, 2.5); crane(-150, q0 - 14, 104, 2.2); crane(-330, q0 - 14, 104, 1.2)
     # sheds on the near quay, then the old stone fronts across the water, street behind street
     ex = X['ex']; brow = []
     def block(a, n, w, d, h, s, r=0, cw=10, ch=12, style=0):
@@ -79,14 +79,16 @@ def around(pl, parts, X):
     for s, (V, U) in X['BV'].items(): mesh('bld_' + s, np.array(V), np.arange(len(V) * 4).reshape(-1, 4), X['RF'] if s == '_roof' else f(s), uv=np.array(U))
     # the wooded hill behind the towers, and the far bank
     hl = c['around']['hill']; (hx, hy), hw, hh = hl['at'], hl['w'], hl['h']; nx, ny = 240, 60; u, v = np.meshgrid(np.linspace(-1, 1, nx), np.linspace(-1, 1, ny)); from paint import fbm; q = fbm(u * 60 + 100, v * 26 + 50, 15, 5, 5); z = hh * np.exp(-(u * 1.7)**2) * np.exp(-(v * 1.5)**2) * (.72 + .55 * q) * (1 + .16 * np.sin(u * 5 + 1)) + 14 * (fbm(u * 900, v * 260, 7, 3, 2) - .5) - 30
-    P = np.stack([hx + u * hw, hy + v * hw * .32, z], -1).reshape(-1, 3); i, j = np.meshgrid(np.arange(ny - 1), np.arange(nx - 1), indexing='ij'); i, j = i.ravel(), j.ravel(); mesh('hill', P, np.c_[i * nx + j, i * nx + j + 1, (i + 1) * nx + j + 1, (i + 1) * nx + j], mat('wood_hill', (.035, .065, .022), .95, var=.55, cell=42, bump=1.0, bcell=34, haze=True), smooth_=True)
+    P = np.stack([hx + u * hw, hy + v * hw * .32, z], -1).reshape(-1, 3); i, j = np.meshgrid(np.arange(ny - 1), np.arange(nx - 1), indexing='ij'); i, j = i.ravel(), j.ravel(); mesh('hill', P, np.c_[i * nx + j, i * nx + j + 1, (i + 1) * nx + j + 1, (i + 1) * nx + j], mat('wood_hill', (.035, .062, .022), .95, var=.6, cell=75, bump=1.0, bcell=16, haze=True), smooth_=True)
     mesh('farhills', [(x, 13000 + 900 * math.sin(x / 5000), 0 if k == 0 else 330 + 260 * float(fbm(np.array([x / 100.]), np.array([3.]), 40, 8)[0])) for x in np.arange(-26000, 26001, 400) for k in (0, 1)], [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(130)], mat('far', (.05, .08, .06), .95, haze=True), smooth_=True)
     # trees, lamp posts, cars, people outside
     LEAF = [mat('leaf%d' % i, col, .75, var=.35, cell=3, spec=.2, haze=True) for i, col in enumerate(((.055, .115, .022), (.075, .125, .025), (.04, .09, .025)))]; BK = mat('bark', (.09, .065, .045), .95); T = [parts.tree(f't{i}', 30 + i, LEAF[i % 3], BK, 30 + 4 * i, 10 + 1.6 * i, 2000) for i in range(5)]; TP = []
     for a in np.arange(-1300, 1300, 34): TP += [(*E(a + g.uniform(-5, 5), q1 + 18), -.7)] if g.random() < .8 else []
     for a in np.arange(EL + 40, a1, 27): TP += [(*E(a + g.uniform(-7, 7), D + 48 + g.uniform(-3, 3)), -.6)] if g.random() < .62 else []
     for y in np.arange(-350, 560, 31): TP += [(382 + g.uniform(-5, 5), y, -.6)] if g.random() < .75 else []
-    for _ in range(160): x, y = g.uniform(-.8, .8), g.uniform(330, 3200); TP.append((*E(x * 3000 + 700, q1 + y), -.7))
+    for _ in range(170):
+        x, y = g.uniform(330, 1100), g.uniform(-300, 700); TP.append((x, y, -.6))
+    for _ in range(220): x, y = g.uniform(-.8, .8), g.uniform(330, 3200); TP.append((*E(x * 3000 + 700, q1 + y), -.7))
     TP = np.array(TP); X['copies']('trees', T, TP, g.uniform(0, 6.28, len(TP)), g.uniform(.75, 1.25, len(TP)), g.integers(0, 5, len(TP)))
     GLOW = mat('streetlamp', (1, .75, .45), .4, em=N(.02, 26), emc=(1, .62, .28)); LMP = [(*E(a, q0 - 16), 22) for a in np.arange(-560, a1, 62)] + [(*E(a, q1 + 9), 20) for a in np.arange(-1480, a1 + 500, 58)] + [(368, y, 24) for y in np.arange(-380, 560, 70)] + [(*E(a1 + 24, n), 22) for n in np.arange(q0, q1, 60)]
     for x, y, z in LMP: H.beam(STEEL, (x, y, -.6), (x, y, z), .45); H.box(GLOW, x, y, z, 1.7, 1.7, 1.2)

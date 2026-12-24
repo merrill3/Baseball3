@@ -14,7 +14,7 @@ def mat(n, col=(.5, .5, .5), rough=.8, em=0, emc=None, metal=0, img=None, emimg=
     if trans: I['Transmission Weight'].default_value = trans
     c = None
     if img: q = N.new('ShaderNodeTexImage'); q.image = bpy.data.images.load(img, check_existing=True); c = q.outputs['Color']; I['Alpha'].default_value = 1; al = q.outputs['Alpha']
-    if attr: q = N.new('ShaderNodeAttribute'); q.attribute_type = 'INSTANCER'; q.attribute_name = attr; c = q.outputs['Color']
+    if attr and len(attr): q = N.new('ShaderNodeAttribute'); q.attribute_type = 'INSTANCER'; q.attribute_name = attr; c = q.outputs['Color']
     g = None
     if var or streak or bump: g = N.new('ShaderNodeNewGeometry')
     def mul(c, f, lo, hi):
@@ -104,8 +104,19 @@ class Clay:
         r = np.broadcast_to(r, 3); a = np.linspace(-math.pi / 2, math.pi / 2, m + 1)[1:-1]; t = np.arange(n) * 2 * math.pi / n; V = [np.c_[np.cos(x) * np.cos(t) * r[0], np.cos(x) * np.sin(t) * r[1], np.full(n, np.sin(x) * r[2])] + c for x in a]; V = np.concatenate(V + [np.array([[c[0], c[1], c[2] - r[2]], [c[0], c[1], c[2] + r[2]]])]); q = len(a)
         F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(q - 1) for j in range(n)] + [(q * n, (j + 1) % n, j) for j in range(n)] + [(q * n + 1, (q - 1) * n + j, (q - 1) * n + (j + 1) % n) for j in range(n)]; s.add(V, F, k)
     def box(s, c, d, k, r=0): x = CUBE * d; s.add(np.c_[x[:, 0] * math.cos(r) - x[:, 1] * math.sin(r), x[:, 0] * math.sin(r) + x[:, 1] * math.cos(r), x[:, 2]] + c, CF, k)
+    def fine(s, n, mats, seed, cap, voxel=.042):
+        """the same figure as cloth and skin: each part is fused into one skin, smoothed, then creased (clothes) or tufted (hair)"""
+        V, K = np.concatenate(s.V), np.array(s.K); OV, OF, OK_ = [], [], []; q = 0; from scipy.ndimage import map_coordinates; L = np.random.default_rng(seed).random((32, 32, 32)); L2 = lambda P, c: map_coordinates(L, (np.mod(P / c + 7.3, 31)).T, order=1)
+        for k in sorted(set(s.K)):
+            F = [f for f, a in zip(s.F, s.K) if a == k]; u = np.unique(np.concatenate([np.array(f) for f in F])); m_ = {a: i for i, a in enumerate(u)}; v = V[u]; f = [tuple(m_[a] for a in x) for x in F]
+            if k in (0, 1, 2) or (k == 3 and not cap):
+                o = mesh('tmp', v, f, []); r = o.modifiers.new('r', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = voxel; w = o.modifiers.new('s', 'SMOOTH'); w.iterations = 5 if k else 3; w.factor = .5; dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg).to_mesh(); v = np.empty(len(e.vertices) * 3, 'f4'); e.vertices.foreach_get('co', v); v = v.reshape(-1, 3); nn = np.empty(len(v) * 3, 'f4'); e.vertices.foreach_get('normal', nn); nn = nn.reshape(-1, 3); f = [tuple(p.vertices) for p in e.polygons]; bpy.data.objects.remove(o)
+                if k in (1, 2): a = 1 - np.abs(L2(v * (1, 1, 1.9), .30) * 2 - 1); b = 1 - np.abs(L2(v * (1.5, 1, 1) + 3, .14) * 2 - 1); v = v + nn * ((a**3 * .055 + b**3 * .022) - .02)[:, None]
+                if k == 3: v = v + nn * ((L2(v * (1, 1, .5), .07) - .4) * .07)[:, None]
+            OV.append(v); OF += [tuple(np.array(x) + q) for x in f]; OK_ += [k] * len(f); q += len(v)
+        return mesh(n, np.concatenate(OV), OF, mats, mi=OK_, smooth_=True, link=False)
     def done(s, n, mats): return mesh(n, np.concatenate(s.V), s.F, mats, mi=s.K, smooth_=True, link=False)
-def person(name, mats, hip, neck, head, sh, el, ha, kn, an, toe, cap=True, hair=0, build=1.0, prop=None, belt=False, sock=False, glove=None, mask=False, n=8):
+def person(name, mats, hip, neck, head, sh, el, ha, kn, an, toe, cap=True, hair=0, build=1.0, prop=None, belt=False, sock=False, glove=None, mask=False, n=8, fine=0):
     """mats: skin, shirt, pants, hair-or-cap, shoes, other. Joints in feet, facing +y; two-sided ones are [left, right]"""
     c = Clay(); hip, neck, head = map(np.asarray, (hip, neck, head)); sh = np.asarray(sh); sx = sh[1] - sh[0]; w = np.linalg.norm(sx) / 2; sd = sx / np.linalg.norm(sx); b = build
     c.lathe(hip - (neck - hip) * .06, neck, [(0, .30 * b), (.06, .50 * b), (.25, .53 * b), (.5, .54 * b), (.72, w * .98), (.88, w * .92), (.96, w * .55), (1.02, .2)], 1, n + 2, .62, sd)
@@ -115,13 +126,17 @@ def person(name, mats, hip, neck, head, sh, el, ha, kn, an, toe, cap=True, hair=
         t = np.asarray(toe[i]); a = np.asarray(an[i]); d = t - a; d[2] = 0; d /= np.linalg.norm(d) + 1e-9; c.limb(a - d * .22 + (0, 0, -.16), a + d * .62 + (0, 0, -.18), .16, .13, 4, n)
     if belt: c.lathe(hip + (neck - hip) * .015, hip + (neck - hip) * .075, [(0, .53 * b), (1, .53 * b)], 4, n + 2, .64, sd)
     c.limb(neck - (0, 0, .1), head - (0, 0, .2), .16, .15, 0, n); c.ball(head, (.255, .31, .37), 0, 10, 8); f = np.array((0, 1., 0)); c.ball(head + (0, .33, -.05), (.045, .07, .07), 0, 5, 4)
-    if cap: c.ball(head + (0, -.03, .12), (.285, .345, .31), 3, 10, 6); c.box(head + (0, .38, .10), (.42, .40, .05), 3)
+    if fine:                                                                       # ears, nose, jaw; a cap with a bent brim, a button and seams
+        [c.ball(head + (e * .255, -.02, -.02), (.035, .07, .10), 0, 7, 5) for e in (-1, 1)]; c.ball(head + (0, .10, -.20), (.19, .20, .17), 0, 10, 6)
+    if cap and fine:
+        c.ball(head + (0, -.02, .13), (.287, .345, .285), 3, 22, 14); c.ball(head + (0, -.02, .415), (.03, .03, .02), 3, 6, 4); g_ = [(x * .235, .30 + r * .36 * (1 - .28 * x * x) - .10 * x * x, .13 - .055 * x * x - r * .06) for r in (0, .5, 1) for x in np.linspace(-1, 1, 9)]; F_ = [(i * 9 + j, i * 9 + j + 1, i * 9 + j + 10, i * 9 + j + 9) for i in (0, 1) for j in range(8)]; c.add([head + p for p in g_], F_, 3); c.add([head + p - (0, 0, .022) for p in g_], [f_[::-1] for f_ in F_], 3); c.ball(head + (0, -.10, -.10), (.262, .27, .20), 3 if False else 6, 12, 7) if len(mats) > 6 else None
+    elif cap: c.ball(head + (0, -.03, .12), (.285, .345, .31), 3, 10, 6); c.box(head + (0, .38, .10), (.42, .40, .05), 3)
     else: c.ball(head + (0, -.07, .10), (.29, .33, .34), 3, 10, 6); (c.lathe(head + (0, -.18, .05), head + (0, -.24, -.75 * hair), [(0, .27), (.6, .27), (1, .18)], 3, 8, .55) if hair else None)
     if mask: c.ball(head + (0, .12, 0), (.33, .33, .4), 5, 10, 7)
     if glove is not None: g = np.asarray(ha[glove]); c.ball(g + (0, .1, .05), (.36, .2, .42), 5, 8, 6)
     if prop: prop(c)
-    return c.done(name, mats)
-def crowdset(mats, seed):
+    return c.fine(name, mats, fine, cap) if fine else c.done(name, mats)
+def crowdset(mats, seed, fine=False):
     """seated and standing fans, each built and posed a little differently"""
     g = np.random.default_rng(seed); S = []; j = lambda s=.06: g.normal(0, s)
     for i in range(30):
@@ -136,7 +151,7 @@ def crowdset(mats, seed):
         elif k == 5: el = [sh[0] + (-.05, .35, -.8), sh[1] + (.05, .35, -.8)]; ha = [np.array((-.12, 1.0, 2.45 if not stand else 3.9)), np.array((.12, 1.0, 2.45 if not stand else 3.9))]; h1 = ha[1]; pr = lambda c, h1=h1: c.box(h1 + (-.12, .1, .0), (.26, .05, .5), 5)   # a phone
         elif k == 6: el = [sh[0] + (-.2, .2, -.75), sh[1] + (.4, .25, .3)]; ha = [el[0] + (.3, .6, 0), el[1] + (.1, .35, .75)]                                          # one arm up, pointing
         else: el = [sh[0] + (-.15, .45, -.65), sh[1] + (.15, .45, -.65)]; ha = [el[0] + (.45, .35, .1), el[1] + (-.45, .4, .0)]                                       # arms folded
-        S.append(person(f'fan{i}', mats, hip, nk, hd, sh, el, ha, kn, an, toe, cap=bool(g.random() < .5), hair=g.uniform(0, 1.0) if g.random() < .55 else 0, build=b, prop=pr, n=7))
+        S.append(person(f'fan{i}', mats, hip, nk, hd, sh, el, ha, kn, an, toe, cap=bool(g.random() < .5), hair=g.uniform(0, 1.0) if g.random() < .55 else 0, build=b, prop=pr, n=14 if fine else 7, fine=seed + i + 1 if fine else 0))
     return S
 def tree(name, seed, leaf, bark, h=34, r=13, n=2600):
     g = np.random.default_rng(seed); c = Clay(); c.lathe((0, 0, 0), (g.normal(0, .8), g.normal(0, .8), h * .55), [(0, h * .032), (.3, h * .022), (1, h * .01)], 0, 7); B = [(g.normal(0, r * .4), g.normal(0, r * .4), h * g.uniform(.45, .84), r * g.uniform(.36, .62)) for _ in range(11)] + [(0, 0, h * .7, r * .65)]
