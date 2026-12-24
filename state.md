@@ -9399,5 +9399,114 @@ The estimate moves only the height of the pitch, at the engine's own rate. Curve
 - **The second half reads the cells still 4 in off by name,** and says what play they distort (sliders and sweepers to the same side with two strikes are a pitcher's main put-away).
 - **Second reader: report 478b,** `docs/overhaul/r24/04b2-reader.md`. No season is played before it.
 
-## 478b. DRAFT Step 4b2's second reader: the targets, before any season (Dec 24, 2026; a cloud session on `claude/r24-04b2-reader`)
-*Verdict not written yet. Part 1 done: MLB's 80 cells, zone % behind by type and ground balls by type come out the same in my own code (`tools/lib/audit/r24-04b2/reader/mlb2.txt`).*
+## 478b. Step 4b2's second reader: the targets, before any season (Dec 24, 2026; a cloud session on `claude/r24-04b2-reader`)
+**READY WITH CHANGES.** The MLB targets are right, and this isn't R2.3's failure again. **But a build could pass all eight targets and hit about half again as many batters as MLB's pitchers do**, and 478's starting point fails target 8. Both can be fixed: by arithmetic, one point meets targets 1 to 5 and 8 together. No season was played; `js/` is unchanged.
+
+### Four changes before the first season
+1. **Gate hit batters, and let `CPU.pitch.inside` move.** Suggested line: 0.97 to 1.27 % of plate appearances (MLB 1.05 to 1.16 a season; today 1.01).
+2. **Give cutters a family of their own** (4 more numbers, 52 fitted instead of 48). Fit with target 8 inside the fit, not checked afterwards.
+3. **Target 7's mean line needs 0.1 point of room.** As written, an engine nobody touched fails it half the time. Add the same mean over the six types that aren't four-seamers or sinkers.
+4. **Refit the zone table in seasons, not by arithmetic.** 478 found that its arithmetic reads zone % 0.7 to 0.9 points high, and cutters behind have only 1.0 point of room.
+
+Changes 1 to 3 are in `targets.json` as "proposed", not in force. Items 7 (478a's eight numbers) and 8 are in force there, and `targets.py` writes them.
+
+### 1. MLB's targets: right (*measured*, my own code, 4.28 million raw pitches)
+- **All 80 cells agree** on place, height, zone %, chase and waste, and weight. The largest gap is 0.005 (inches or points), which is rounding. Zone % behind and ground balls by type agree to 0.01.
+- **The definitions hold.** The arm side is flipped correctly for left-handers, on both sides.
+- **Leaving 2026 out of heights and keeping it for place is right.** Its cells move 0.82 in in height, against 0.18 to 0.24 in an ordinary year; in place 0.31, against 0.25 to 0.34. The recorded zone is 19.1 in tall, against 21.2 to 22.0 before.
+- **Pooling hides one thing:** to other-side batters, left-handers throw four-seamers and sliders about 1.8 in farther to the glove side than right-handers do. One mirrored rule can't have both. Print it; don't gate it.
+- **MLB itself is moving:** zone % behind rose 1.5 points for four-seamers from 2024 to 2025, more than target 5's limit. The target is the mean of the two years.
+
+### 2. Is it the fifth run? No
+**The case that it is:** the same goal, the same wall, and again arithmetic that says it can be done. **Why it fails:** R2.3 added spread to its targets, and this patch adds none. An in-zone target keeps its distance from the edge, so the share that survives the scatter can't change. My own calculation, on leagues 108 and 109:
+
+| Behind in the count | Scatter, in | Zone aims that land in: today, patch | Zone %: today, patch |
+|---|---|---|---|
+| Sharp third | 4.9 | 80.9, 80.9 | 61.3, 60.5 |
+| Middle third | 5.6 | 77.1, 77.1 | 58.7, 58.1 |
+| Wild third | 6.2 | 73.5, 73.5 | 56.4, 55.9 |
+| All | | 77.1, 77.2 | 58.8, 58.2 |
+
+**A wild pitcher doesn't lose more strikes** than a sharp one (0.5 against 0.8 points). What's left could fail for new reasons: hit batters, ground balls, whiffs.
+
+### 3. The patch
+- **Switched off it plays the same:** `gametest.js 1000 7` gives the same output and checksum (0f63df97) with and without it.
+- **Switched on, every branch is reached and right:** left-handers mirror right-handers, three balls and the nibbler keep today's share in the zone and distance off the plate, and buried pitches are as common as today. 800 short games ran with no broken rule.
+- **One side effect is wrong.** The old "inside" rule still adds its pitches, and the patch now aims many others inside too: sinkers and changeups to the same side, sliders and cutters to the other. On 0-2, sinkers aimed inside off the plate go from 12 to 31 %.
+
+| Hit batters, % of plate appearances | |
+|---|---|
+| Today, 800 short games | 0.86 |
+| **Patch, 478's point** | **1.54** |
+| Patch, `inside` at 0.05 (today 0.11) | 1.10 |
+| My point below, `inside` at 0.05 | 1.25 |
+
+- Short games read lower than seasons (today's seasons: 1.01), so **expect about 1.6 to 1.8 in a season, against MLB's 1.1**. No line of step 4b's rule reads it. It is worth roughly 0.1 runs a game, which the runs guard would let through (4.42 today, limit 4.615).
+- **It falls on wild pitchers:** the wild third hits 1.55 times as many as the sharp third (today 1.29; 1.80 at my point). MLB's thirds by walk rate: 1.21. Print it.
+
+**Are 64 numbers needed?** No, but the table earns most of its size. Fitted with target 8 held, on four leagues:
+
+| Rule | Numbers fitted | Place, in | Height, in |
+|---|---|---|---|
+| A formula in the type's break | 10 | 1.23 | 1.03 |
+| Type by side, no counts | 32 | 0.78 | 1.22 |
+| Place by type and side; height by type and count | 34 | 0.78 | 0.51 |
+| Two strikes alone moves, five families | 42 | 0.50 | 0.56 |
+| 478's | 48 | 0.50 | 0.52 |
+| **478's, cutters apart** | **52** | **0.49** | **0.32** |
+
+**The smallest that meets 1 and 2 is 34 numbers.** I'd still take the 52: the 18 extra numbers take 0.3 in off place and 0.2 in off height. `far` and `across` (16 more) weren't tested apart. The 10-number formula fails.
+
+### 4. The rulings of 478a
+- **Target 7's per-type line is right.** The allowances are 1.0 for four-seamers, sinkers, cutters and sliders, 2.4 sweepers, 2.2 curves, 1.3 changeups and 3.1 splitters. 478's estimate passes all eight; cutters are the tight one (39.1, lowest allowed 39.0).
+- **It catches** a build with every type 1 point worse, and one with only cutters 1.3 worse. **It misses** a build whose fastballs come right while the other six types each get 0.95 worse. That is why I ask for the second mean (change 3).
+- **The mean line as written has no room for noise.** Two sets of 12 seasons of one engine differ by 0.04 (one standard deviation), so 0.1 is enough.
+- **Target 8 is a fair line, and 478's point fails it** in four cells, 2.3 % of pitches:
+
+| Cell | Miss today, in | Miss at 478's point, in |
+|---|---|---|
+| Cutters, same side, two strikes (height) | -0.1 | +6.3 |
+| Cutters, other side, two strikes (height) | -2.8 | +4.8 |
+| Cutters, same side, 0-1 (height) | +1.1 | +3.5 |
+| Four-seamers, same side, 3-0 (place) | -0.1 | -1.7 |
+
+- *Measured:* cutters share four-seamers' shift upward with two strikes; MLB's cutters don't go up like that.
+- **A build can meet it.** My point (`reader/point-reader.json`, cutters apart, `inside` 0.05), read on four leagues the fit never saw:
+
+| Mean miss, unseen leagues | Today | My point | Limit |
+|---|---|---|---|
+| Place, in | 2.57 | 0.50 | 1.0 |
+| Height, in | 2.63 | 0.34 | 1.0 |
+| Chase and waste, points | 1.97 | 1.50 | 2.0 |
+| Zone % by count, largest miss | 1.1 | 0.3 | 1.5 |
+| Zone % behind by type, types over their limit | 6 | 0 | 0 |
+| Target 8, cells caught | | 0 (worst 0.79) | 0 (1.0) |
+
+It is a starting point, not a frozen build: its hit batters still read a little high, so `inside` should go below 0.05.
+
+### 5. What the eight targets don't see
+- **Hit batters:** above, the one real hole.
+- **Hanging pitches: fine.** Sliders and sweepers in the top third or above go from 21 to 12 or 13 % (MLB 15), and the share down the middle comes closer to MLB's for every type but curves.
+- **Sliders and sweepers to the same side, two strikes:** still too seldom off the glove side at 478's point (30 and 39 % of them, MLB 45 and 54; today 17). At my point they are 2.6 and 3.4 in off in place, instead of 3.9 and 4.3. Better than today, not yet MLB.
+- **A mean can hide shape.** The share of pitches landing in the wrong part of a 25-box map falls from 22.5 to 14.0 %. It gets worse in eight cells, mostly changeups and splitters to the same side: the patch throws them off both edges, MLB's off neither as often.
+- **The platoon edge:** *hypothesis,* it barely moves; the engine has no term that ties a type's place to the batter's side beyond how far inside it is.
+- **Also print:** hit batters by type, side and Command; breaking balls high with two strikes; the 25-box map; left- and right-handers apart; home runs and pulled balls by type; wild pitches.
+
+### 6. The chance that one point meets everything: 40 %
+- **With the changes:** targets 1 to 5 and 8 together about 80 %, since they already meet by arithmetic. Ground balls about 80 %. Whiffs by type, home runs and the spreads together about 60 to 65 %: some 25 whiff lines, eight levers, and starters and relievers can't be moved apart.
+- **As sent:** about 25 %, and that pass would still hit too many batters.
+- These are judgments, not measurements.
+
+### Not verified
+- Runs, home runs, walks, strikeouts, whiffs, ground balls and the platoon edge with the patch on. All need seasons.
+- The ground-ball estimate itself. I checked 478's numbers against the limits, not how it moves launch angle.
+- 478's comparison with the stored seasons of 459 and 476, and its "78 of 80 cells can be reached". I didn't replay either.
+- Step 4b as shipped (477). "Today" here is 476's table.
+
+### Told plainly
+- **I saw 478's results before my own.** The MLB numbers and the scatter are my own code; the pitch choice and the targets come from the engine's own `cpu.pitch`.
+- **The 800 short games a side use test teams, not a league.** I printed hit batters, wild pitches and dropped third strikes only, so no gated number was seen early.
+- **My first point with cutters apart failed target 8** in four cells and splitters behind on unseen leagues: I had changed `inside` after fitting. The second fit, on four leagues, passed. The unseen set shares leagues 108 to 111 with earlier looks.
+
+**Files:** `tools/lib/audit/r24-04b2/reader/`; each script says on its first lines how to run it.
+**Next:** the architect rules on the four changes. The second half still waits for 477.
