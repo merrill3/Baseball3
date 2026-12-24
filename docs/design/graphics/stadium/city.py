@@ -55,15 +55,27 @@ def around(pl, parts, X):
     for row, (n, hl, hh, wd) in enumerate(((190, 60, 130, 90), (330, 70, 170, 100), (480, 80, 230, 105), (680, 90, 300, 115), (930, 100, 380, 125), (1250, 110, 430, 130), (1650, 90, 380, 140), (2150, 70, 260, 150), (2800, 50, 180, 170))):
         a = -1500 - row * 100; t = c['around']['towers']
         while a < 3200 + row * 320:
-            w = g.uniform(.6, 1.2) * wd; d = g.uniform(.6, 1.1) * wd; pk = math.exp(-((a - t['at']) / t['spread'])**2); h = (hl + (hh - hl) * g.random()**1.8 * (1.1 * pk + .12)) * (.8 + .35 * pk); s = g.choice(['brick', 'stone', 'brown', 'conc', 'white'] if h < 130 else ['conc', 'glass', 'dark', 'white', 'green', 'brown', 'glass', 'conc']); block(a + w / 2, q1 + n + g.uniform(-14, 14), w, d, h, s, g.normal(0, .02), g.uniform(9, 12), 12, int(g.random() < .4) if h < 120 else 0)
+            w = g.uniform(.6, 1.2) * wd; d = g.uniform(.6, 1.1) * wd; pk = math.exp(-((a - t['at']) / t['spread'])**2); h = (hl + (hh - hl) * g.random()**1.8 * (1.1 * pk + .12)) * (.66 + .24 * pk); s = g.choice(['brick', 'stone', 'brown', 'conc', 'white'] if h < 130 else ['conc', 'glass', 'dark', 'white', 'green', 'brown', 'glass', 'conc']); block(a + w / 2, q1 + n + g.uniform(-14, 14), w, d, h, s, g.normal(0, .02), g.uniform(9, 12), 12, int(g.random() < .4) if h < 120 else 0)
             if h > 200 and g.random() < .6: block(a + w / 2, q1 + n, w * .7, d * .7, h * g.uniform(1.1, 1.22), s, 0, 10, 12); (H.beam(STEEL, (*E(a + w / 2, q1 + n), h * 1.2), (*E(a + w / 2, q1 + n), h * 1.2 + g.uniform(40, 110)), 2.5) if g.random() < .5 else None)
             a += w + g.uniform(4, 40)
-    for a, n, w, h, s in ((300, 900, 118, 560, 'dark'), (520, 1120, 126, 640, 'glass'), (760, 860, 104, 480, 'white'), (980, 1180, 130, 590, 'conc'), (1230, 900, 112, 520, 'green'), (1480, 1250, 124, 560, 'glass'), (120, 1300, 120, 430, 'brown'), (1790, 1050, 116, 440, 'dark')): block(a, q1 + n, w, w * .8, h * .82, s, .05, 10.5, 12.5); block(a, q1 + n, w * .74, w * .6, h * .95, s, .05, 10.5, 12.5); block(a, q1 + n, w * .42, w * .36, h, s, .05)
+    for a, n, w, h, s in ((300, 900, 118, 560, 'dark'), (520, 1120, 126, 640, 'glass'), (760, 860, 104, 480, 'white'), (980, 1180, 130, 590, 'conc'), (1230, 900, 112, 520, 'green'), (1480, 1250, 124, 560, 'glass'), (120, 1300, 120, 430, 'brown'), (1790, 1050, 116, 440, 'dark')): h *= .80; block(a, q1 + n, w, w * .8, h * .82, s, .05, 10.5, 12.5); block(a, q1 + n, w * .74, w * .6, h * .95, s, .05, 10.5, 12.5); block(a, q1 + n, w * .42, w * .36, h, s, .05)
     for i in range(7): w = g.uniform(70, 120); block(a1 + 90 + g.uniform(-10, 10), q0 - 40 - i * 118 + 200, 84, 96, g.uniform(44, 100), g.choice(['brick', 'brown', 'stone', 'brick']), 0, 10, 12, 1)
     for x in (430, 560, 690, 850, 1030): 
         for y in np.arange(-420, 520, 112): bld(x + g.uniform(-8, 8), y, -.7, g.uniform(74, 100), g.uniform(78, 98), g.uniform(38, 84 + (x - 430) * .12), 0, g.choice(['brick', 'brown', 'stone', 'brick', 'conc']), 10, 12)
     for x in (-560, -700): 
         for y in np.arange(-460, -60, 120): bld(x, y, -.7, 90, 90, g.uniform(26, 48), 0, g.choice(['brick', 'conc']), 12, 13)
+    for row in range(16):                                                                             # the low town behind home and down the left side
+        y = -430 - row * 170 - row * row * 6; x = -900 - row * 160 
+        while x < 900 + row * 160: w = g.uniform(60, 130); bld(x, y + g.uniform(-15, 15), -.7, w, g.uniform(60, 100), g.uniform(24, 62) * (1 + (g.random() < .06) * 1.6), 0, g.choice(['brick', 'brown', 'stone', 'conc', 'brick', 'white']), 10, 12); x += w + g.uniform(8, 60)
+    # outside the gates: tents, tables, people coming and going
+    TN = [mat('tent%d' % i, col, .8, var=.1, haze=True) for i, col in enumerate((lin('#F3F1E6'), lin('#1B2F6E'), (.45, .06, .05), (.75, .5, .12)))]; W_ = []
+    for x, y, k in [(300 + g.uniform(-14, 18), y, i) for i, y in enumerate(np.arange(330, 470, 19))] + [(x, 520 + g.uniform(-9, 9), i) for i, x in enumerate(np.arange(60, 250, 21))]:
+        if g.random() < .85: z = 9; mesh('tent', [(x - 6, y - 6, z), (x + 6, y - 6, z), (x + 6, y + 6, z), (x - 6, y + 6, z), (x, y, z + 5)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], TN[int(g.integers(4))]); [H.beam(GALV, (x + a * 5.7, y + b * 5.7, -.5), (x + a * 5.7, y + b * 5.7, z), .2) for a in (-1, 1) for b in (-1, 1)]; H.box(WOOD, x, y - 3, 1.8, 8, 2.4, .25)
+        if night: X['spot']((x, y, 8.6), (x, y, 0), 2500, 150, .5, (1, .74, .42))
+    for _ in range(420): W_.append((g.uniform(40, 345), g.uniform(478, 640) if g.random() < .7 else g.uniform(330, 480)))
+    W_ = np.array([p for p in W_ if np.hypot(*p) > float(pl.fence(min(44.9, math.degrees(math.atan2(p[0], p[1]))))) + 62]); k = len(W_); col = np.array([lin('#1B2F6E'), (.6, .6, .57), (.05, .05, .06), (.35, .05, .04), (.12, .2, .32), (.5, .42, .3)]); st = X['fans'][23:]; import bpy
+    cp = [bpy.data.objects.new(f'walk{i}', o.data) for i, o in enumerate(st[:1] + st[2:3])]; X['copies']('walkers', cp, np.c_[W_, np.full(k, -.55)], g.uniform(0, 6.28, k), 1, g.integers(0, 2, k), skin=np.tile((.5, .32, .22), (k, 1)) * g.uniform(.4, 1.3, (k, 1)), shirt=col[g.integers(0, 6, k)], pants=col[g.integers(0, 6, k)] * .5, hair=np.tile((.05, .035, .025), (k, 1)))
+    gl = parts.Clay(); gl.lathe((0, -.5, 0), (0, .6, .05), [(0, .04), (.5, .2), (1, .05)], 0, 6); gl.add([(0, .3, .05), (0, -.15, .05), (1.1, .15, .5), (2.4, -.35, .25), (-1.1, .15, .5), (-2.4, -.35, .25)], [(0, 2, 1), (2, 3, 1), (0, 1, 4), (4, 1, 5)], 1); gu = gl.done('gull', [mat('gullb', (.8, .8, .8), .8), mat('gullw', (.55, .57, .6), .8)]); G = np.array([(*E(g.uniform(-60, 420), g.uniform(20, 260)), g.uniform(60, 230)) for _ in range(26)]); X['copies']('gulls', [gu], G, g.uniform(0, 6.28, 26), 1.3)
     for s, (V, U) in X['BV'].items(): mesh('bld_' + s, np.array(V), np.arange(len(V) * 4).reshape(-1, 4), X['RF'] if s == '_roof' else f(s), uv=np.array(U))
     # the wooded hill behind the towers, and the far bank
     hl = c['around']['hill']; (hx, hy), hw, hh = hl['at'], hl['w'], hl['h']; nx, ny = 240, 60; u, v = np.meshgrid(np.linspace(-1, 1, nx), np.linspace(-1, 1, ny)); from paint import fbm; q = fbm(u * 60 + 100, v * 26 + 50, 15, 5, 5); z = hh * np.exp(-(u * 1.7)**2) * np.exp(-(v * 1.5)**2) * (.72 + .55 * q) * (1 + .16 * np.sin(u * 5 + 1)) + 14 * (fbm(u * 900, v * 260, 7, 3, 2) - .5) - 30
@@ -88,5 +100,10 @@ def around(pl, parts, X):
     for y in np.arange(-400, 560, 26):
         if g.random() < .7: car(395, y, math.pi / 2)
         if g.random() < .4: car(352 + 60, y + 9, -math.pi / 2, True)
+    for i, x in enumerate(np.arange(330, 356, 24)): pass
+    for x0, y0, nx, ny in ((300, -330, 4, 26), (-420, -330, 5, 28), (420, 560, 14, 9)):                  # parking lots
+        for i in range(nx):
+            for j in range(ny):
+                if g.random() < .82: car(x0 + i * 25 + (4 if i % 2 else 0), y0 + j * 9.2, g.choice([0, math.pi]) + g.normal(0, .02))
     for a in np.arange(-1300, a1, 32): (car(*E(a, q1 + 26), ang + (math.pi if g.random() < .5 else 0), True) if g.random() < .6 else None)
     H.flush('city')

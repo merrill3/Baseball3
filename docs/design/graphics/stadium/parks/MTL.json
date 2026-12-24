@@ -16,18 +16,18 @@
   {"name": "rightporch", "spray": [41, 24], "d0": 40, "z0": 33, "rows": 7, "tread": 2.9, "rise": [1.5, 1.6], "seat": "#8d2f2b", "fill": 0.9, "vom": null, "aisle": 30, "steel": true}
  ],
  "dugouts": {"left": [48, 112], "right": [50, 116]},
- "elevator": {"note": "the giant wall's reason; corner spray and how far it runs past the pole", "past": 44, "depth": 92, "silo": 25.5, "top": 126, "house": 150, "tower": 206, "paint": "GRAINS DU HAVRE"},
+ "elevator": {"note": "the giant wall's reason; corner spray and how far it runs past the pole", "past": 44, "depth": 92, "silo": 25.5, "top": 126, "house": 150, "tower": 206, "paint": "GRAINS", "line2": "ÉLÉVATEUR  Nº 9  ·  VIEUX-PORT", "doors": [0.40, 0.62, 0.84]},
  "bullpens": {"spray": [-21, -9], "depth": 34},
  "eye": {"spray": [-6.5, 6.5], "back": 30, "h": 38},
  "board": {"spray": 21, "back": 88, "w": 104, "h": 50, "z": 46},
  "clock": {"spray": -8.2, "back": 46},
- "lights": [{"on": "elevator", "s": 0.72, "z": 126, "w": 9, "h": 4}, {"on": "ground", "p": [-20, 545], "z": 128, "w": 8, "h": 5}, {"on": "ground", "p": [268, 402], "z": 138, "w": 9, "h": 5}, {"on": "ground", "p": [352, 176], "z": 142, "w": 8, "h": 6}, {"on": "roof", "t": 0.62, "z": 97, "w": 14, "h": 2}, {"on": "roof", "t": 0.40, "z": 97, "w": 12, "h": 2}, {"on": "ground", "p": [-303, 96], "z": 132, "w": 7, "h": 6}],
+ "lights": [{"on": "elevator", "s": 0.72, "z": 126, "w": 9, "h": 4}, {"on": "ground", "p": [-20, 545], "z": 128, "w": 8, "h": 5}, {"on": "ground", "p": [268, 402], "z": 138, "w": 9, "h": 5}, {"on": "ground", "p": [352, 176], "z": 142, "w": 8, "h": 6}, {"on": "roof", "t": 0.655, "z": 97, "w": 14, "h": 2}, {"on": "roof", "t": 0.33, "z": 97, "w": 12, "h": 2}, {"on": "ground", "p": [-303, 96], "z": 132, "w": 7, "h": 6}],
  "signs": ["PAIN BON MATIN", "MATELAS MOUETTE", "PEINTURES COQUEREL", "SAVON DU QUAI", "CIRQUE LANTERNE", "HORLOGERIE PETIT", "SIROP DU RANG 9", "BICYCLETTES PONEY"],
  "around": {"harbor": "left", "hill": {"at": [900, 5200], "w": 5200, "h": 720}, "towers": {"at": 700, "spread": 1100, "h": 640}, "rail": true},
- "sun": {"az": 172, "el": 41}, "mow": {"angle": 14, "width": 21},
+ "sun": {"az": 197, "el": 49}, "mow": {"angle": 14, "width": 21},
  "views": {
-  "high": {"loc": [104, -128, 158], "at": [-30, 214, 14], "lens": 20.5},
-  "home": {"loc": [15, -84, 15.5], "at": [-24, 190, 20], "lens": 23},
-  "outfield": {"loc": [196, 338, 30], "at": [-138, 214, 33], "lens": 21}
+  "high": {"loc": [58, -140, 150], "at": [-18, 200, 38], "lens": 20},
+  "home": {"loc": [12, -84, 15.5], "at": [-22, 190, 25], "lens": 23},
+  "outfield": {"loc": [221, 284, 20.5], "at": [-150, 176, 44], "lens": 22}
  }
 }

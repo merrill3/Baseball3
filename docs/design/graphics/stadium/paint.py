@@ -21,7 +21,7 @@ def field(pl, x0, y0, w, h, px, out, holes=()):
     wv = (noise(xx, yy, 60, 5) - .5) * 1.2; tri = lambda t, s=.03: np.clip((np.abs(((t / W) % 2) - 1) - .5) / s, -1, 1)
     b1, b2 = tri(p + wv), tri(q + wv); band = .62 * b1 + .38 * b2; dep = np.hypot(xx, yy - R['rubber']); inn = (dep < 96) & (u > -4) & (v > -4)
     band = np.where(inn, .85 * np.clip(np.sin((u - v) * math.pi / 9) * 6, -1, 1) * .8, band)
-    im = np.empty((*xx.shape, 3), 'f4'); im[:] = (58, 97, 38); im *= (1 + .16 * band)[..., None]
+    im = np.empty((*xx.shape, 3), 'f4'); im[:] = (64, 95, 42); im *= (1 + .16 * band)[..., None]
     pat = fbm(xx, yy, 38, 11); fine = fbm(xx, yy, 1.7, 15, 3); im *= (.86 + .26 * pat + .30 * (fine - .5))[..., None]
     mixc(im, (104, 112, 54), np.clip((fbm(xx, yy, 17, 31, 5) - .64) * 2.6, 0, .34))                                         # dry patches
     for cx, cy, rr, k in ((pol(-26, 285) + (8, .34)), (pol(1, 322) + (7, .32)), (pol(24, 290) + (8, .34))): mixc(im, (126, 112, 62), k * np.exp(-((xx - cx)**2 + (yy - cy)**2) / rr**2) * (.5 + fbm(xx, yy, 3, 77)))   # where the outfielders stand
@@ -88,9 +88,12 @@ def giant(pl, out, px=14):
     """the elevator's field side, one sheet: the wall below, the silo skins above"""
     e = pl.c['elevator']; A, B = pl.giant(); L = np.hypot(*(B - A)) + e['past']; H = e['top']; wh = pl.W[:, 1].max(); im, x, y = concrete(L, H, px, pl.c['seed'] + 100)
     up = y > wh; im[up] *= np.array((1.03, 1.0, .95), 'f4'); im[~up] *= np.array((.93, .94, .95), 'f4')
-    S = (im.shape[1], im.shape[0]); fz = int(17.5 * px); a = ghost(S, [(e['paint'], S[0] * .5, S[1] - (wh + 53) * px, fz, 'serif', (232, 226, 208)), ('ÉLÉVATEUR  Nº 9  ·  VIEUX-PORT', S[0] * .5, S[1] - (wh + 34) * px, int(6.2 * px), 'serif', (232, 226, 208))], 3)
-    bb = (np.abs(y - (wh + 46)) < 24) & (x > 6) & (x < L - 6); mixc(im, (92, 60, 48), .42 * bb * np.clip(1.25 - 1.5 * fbm(x, y, 7, 88, 5), 0, 1))   # the old painted field behind the letters
-    fl = np.clip(1.9 - 2.3 * fbm(x, y / 3, 4, 91, 5), .12, .95); mixc(im, (0, 0, 0), 0 * fl); m = a[..., 3] / 255 * fl; im += (a[..., :3] - im) * (m * .85)[..., None]
+    S = (im.shape[1], im.shape[0]); ns = int(round(L / e['silo'])); w = e['paint']; n0 = (ns - len(w)) / 2; mid = (wh + H) / 2 + 2
+    for d in e.get('doors', []):                                                                                        # loading doors, bricked up long ago
+        q = (np.abs(x - d * L) < 6.2) & (y < 23) & (y - 17 < np.sqrt(np.maximum(0, 1 - ((x - d * L) / 6.2)**2)) * 6); br = (np.mod(y, .62) < .1) | (np.mod(x + (np.floor(y / .62) % 2) * .7, 1.4) < .1); im[q] = im[q] * .35 + np.where(br[q][:, None], (150, 142, 128), (122, 76, 60)) * np.float32(.65) * (.8 + .4 * fbm(x, y, 3, 55)[q])[:, None]; ri = (np.abs(x - d * L) < 7.2) & (y < 24.5) & ~q & (y - 18 < np.sqrt(np.maximum(0, 1 - ((x - d * L) / 7.2)**2)) * 6.5); im[ri] *= .84
+    a = ghost(S, [(ch, S[0] * (i + n0 + .5) / ns, S[1] - mid * px, int(27 * px), 'serif', (236, 230, 212)) for i, ch in enumerate(w)] + [(e['line2'], S[0] * .56, S[1] - (wh - 9) * px, int(6.6 * px), 'serif', (232, 226, 208)), (str(int(pl.F[0, 1])), (e['past'] + 9) * px, S[1] - 13 * px, int(6.5 * px), 'black', (242, 200, 60))], 3)
+    bb = (np.abs(y - mid) < 19); mixc(im, (88, 52, 42), .55 * bb * np.clip(1.3 - 1.5 * fbm(x, y / 2, 7, 88, 5), 0, 1))   # the old painted band behind the letters
+    fl = np.clip(2.1 - 2.3 * fbm(x, y / 3, 4, 91, 5), .3, .95); mixc(im, (0, 0, 0), 0 * fl); m = a[..., 3] / 255 * fl; im += (a[..., :3] - im) * (m * .85)[..., None]
     # ball marks and scuffs low on the wall; a repaired strip; the climb of the damp
     g = np.random.default_rng(5); 
     for i in range(420):
@@ -98,7 +101,7 @@ def giant(pl, out, px=14):
         if cy < wh: i0, j0 = int((H - cy) * px), int(cx * px); sl = np.s_[max(0, i0 - 5):i0 + 6, max(0, j0 - 5):j0 + 6]; mixc(im[sl], (70, 64, 58) if i % 3 else (214, 206, 190), np.exp(-((x[sl] - cx)**2 + (y[sl] - cy)**2) / rr**2) * .8)
     mixc(im, (70, 74, 60), .35 * np.exp(-np.maximum(y - 8, 0) / 4) * (y < 30) * (.4 + fbm(x, y, 5, 97)))
     Image.fromarray(np.clip(im, 0, 255).astype('u1')).save(out); return L, H
-def plainconc(out, w=96, h=48, px=16, seed=1, base=(150, 146, 138)):
+def plainconc(out, w=96, h=48, px=16, seed=1, base=(172, 164, 148)):
     im, _, _ = concrete(w, h, px, seed, base); Image.fromarray(np.clip(im, 0, 255).astype('u1')).save(out)
 def sign(text, w, h, bg, fg, out, px=22, f='black', sub=None, worn=.5, seed=0):
     im = Image.new('RGB', (int(w * px), int(h * px)), tuple(int(c * 255) for c in rgb(bg))); d = ImageDraw.Draw(im); s = h * px * (.62 if not sub else .5)
@@ -140,7 +143,7 @@ def board(pl, out):
     a = np.asarray(im).astype('f4'); a[::5] *= .8; a[:, ::5] *= .8; Image.fromarray(a.astype('u1')).save(out)
 STY = {  # wall, trim, window (day), share of the cell that is window (w, h), lit share at night, warm share, kind
  'brick': ((132, 74, 56), (168, 150, 126), (52, 62, 72), .42, .56, .26, .9, 'punched'), 'stone': ((150, 143, 130), (176, 168, 152), (48, 58, 68), .40, .58, .30, .92, 'punched'), 'brown': ((112, 84, 66), (146, 122, 98), (50, 58, 66), .44, .52, .24, .9, 'punched'),
- 'conc': ((168, 164, 154), (150, 146, 138), (66, 82, 96), .66, .50, .30, .6, 'band'), 'white': ((196, 192, 184), (176, 172, 166), (78, 98, 116), .60, .56, .30, .65, 'punched'), 'glass': ((86, 108, 126), (120, 138, 150), (98, 128, 152), .90, .84, .34, .5, 'glass'), 'dark': ((58, 64, 72), (76, 82, 90), (60, 78, 94), .88, .80, .30, .5, 'glass'), 'green': ((104, 124, 120), (130, 148, 142), (92, 124, 126), .88, .74, .3, .6, 'glass')}
+ 'conc': ((168, 164, 154), (150, 146, 138), (66, 82, 96), .66, .50, .30, .6, 'band'), 'white': ((196, 192, 184), (176, 172, 166), (78, 98, 116), .60, .56, .30, .65, 'punched'), 'mill': ((150, 143, 128), (120, 114, 102), (44, 50, 54), .30, .34, .16, .95, 'punched'), 'glass': ((86, 108, 126), (120, 138, 150), (98, 128, 152), .90, .84, .34, .5, 'glass'), 'dark': ((58, 64, 72), (76, 82, 90), (60, 78, 94), .88, .80, .30, .5, 'glass'), 'green': ((104, 124, 120), (130, 148, 142), (92, 124, 126), .88, .74, .3, .6, 'glass')}
 def facade(style, out, seed, cell=22, n=48):
     """a building front n windows wide and n floors high: day color and night light, as two pictures"""
     w0, tr, wi, fw, fh, lit, warm, kind = STY[style]; g = np.random.default_rng(seed); S = n * cell; y, x = np.mgrid[0:S, 0:S].astype('f4'); cx, cy = (x % cell) / cell, (y % cell) / cell; i, j = (x // cell).astype(int), (y // cell).astype(int)
@@ -151,7 +154,8 @@ def facade(style, out, seed, cell=22, n=48):
     b = g.uniform(.55, 1.5, (n, n)) if kind != 'glass' else g.uniform(.82, 1.18, (n, n)); sky = np.array((150, 182, 210), 'f4'); k = np.clip(.25 + .5 * fbm(x, y * .6, cell * 9, seed + 7, 3) - .1, 0, 1) if kind == 'glass' else (g.random((n, n)) < .25)[j, i] * .35
     wc = np.array(wi, 'f4') * b[j, i][..., None]; wc = wc + (sky - wc) * (k * .7)[..., None]; bl = (g.random((n, n)) < .3)[j, i] & (cy < .5) & (kind == 'punched'); wc[bl] = wc[bl] * .4 + np.array((190, 180, 160), 'f4') * .6; im[win] = wc[win]
     mul = (np.abs(cx - .5) < .025) & win; im[mul] *= .55; im[win & (cy < .5 - fh / 2 + .07)] *= .6
-    em = np.zeros_like(im); fl = g.random(n) < .10; on = g.random((n, n)) < np.where(fl[:, None], .8, lit * g.uniform(.5, 1.5, (1, n))); hue = np.where(g.random((n, n, 1)) < warm, np.array((255, 178, 92)), np.array((214, 226, 240))) * g.uniform(.18, 1, (n, n, 1))**1.4 * on[..., None]
+    em = np.zeros_like(im); fl = g.random(n) < (.10 if kind != 'punched' else .02); sg = np.cumsum(g.random((n, n)) < (.62 if kind == 'punched' else .28), axis=1); lv = g.random((n, n + 1)); pick = lambda A: np.take_along_axis(A, sg, 1)   # rooms of a few windows share one lamp
+    on = pick(lv) < np.where(fl[:, None], .9, lit * .62 * g.uniform(.4, 1.6, (n, 1))); hue = np.where(pick(g.random((n, n + 1)))[..., None] < warm, np.array((255, 176, 96)), np.array((206, 222, 240))) * (pick(g.uniform(.12, 1, (n, n + 1)))[..., None]**1.8) * g.uniform(.8, 1, (n, n, 1)) * on[..., None]
     em[win] = (hue[j, i] * (1.08 - .5 * cy[..., None]))[win]; em[mul] *= .4; Image.fromarray(np.clip(im, 0, 255).astype('u1')).save(out + '_d.png'); Image.fromarray(np.clip(em, 0, 255).astype('u1')).save(out + '_n.png')
 if __name__ == '__main__':
     import sys, time; T = sys.argv[2]; os.makedirs(T, exist_ok=True); p = Plan(sys.argv[1]); t = time.time()
