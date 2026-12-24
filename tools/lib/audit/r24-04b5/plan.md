@@ -52,3 +52,10 @@ On the fitting seasons and again on 257 to 268: a build like the point passes at
 - `reach` ends at 0.97 to 0.985. Walks 8.1 to 8.4, runs 4.40 to 4.50, starters' innings 5.27 to 5.33.
 - Wild pitches and passed balls rise by 0.01 to 0.03, since aim goes lower: 60 %; past the line: 15 %.
 - One point has every line inside on 104 to 109: 65 %. The frozen point has every line inside on 257 to 268: **45 %.** The fallback is needed: 20 %.
+
+## Rounds (written as they were played)
+- **Rebuild.** Today's 1,853 values on 104 are 4b4's to the last number, and `trial.patch` switched off changes none. MJr gives 481b's 8.24 / 22.26 / 61.52. On the full rule it misses 4 of 163: gate 4 (-2.08), swings off the zone at 3-2, and zone % behind for cutters and changeups (the clash of years named in section 1).
+- **Round 1** (from MJr): hitters' radius 0.82, all 24 cells set to MLB, zone % behind in the count aimed 0.65 under 2025's. Misses 2: sinker whiffs (13.95, limit 13.93), and starters' (13.51, limit 13.49).
+- **Round 2** (from round 1): `reach` 0.99 of 4b2's in place of 0.98; swings in the zone with two strikes aimed 0.5 under 2024-25's, where MLB's 2025 hitters were (0.4 to 1.0 under 2024's); zone % behind 0.5 under.
+- **Round 2 has every one of the 163 lines inside.** Chance at 12 seasons 64 % (two-stage; 94 % drawn directly), under the 85 % that stops the fit. Held down by the ten busiest relievers' innings (83 %; no lever, it swings by 4.6 innings a season by itself, and the three points read -2.1, -0.4 and -4.7) and zone % behind for cutters (90 %).
+- **Round 3** (from round 2): zone % behind aimed 0.65 under 2025's, everything else centred again.
