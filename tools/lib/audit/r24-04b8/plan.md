@@ -1,0 +1,71 @@
+# R2.4 step 4b8, the trial: the plan, written before any fitting season
+
+*Dec 24, 2026. The brief is `docs/overhaul/r24/04b8-types.md`. `js/` stays unchanged. Today = this branch's engine in a salted copy (41a7cf741c53); build = the same copy with `trial.patch` and a set of levers. All lines are in `rule.json` (19 gates, 183 guards, 46 printed), written by `mkrule8.py`. What follows is Claude's default unless it says otherwise.*
+
+*Seasons used so far: today's engine on 104 to 109 only, played again to get every pitch (they are 4b5's stored seasons to the last value). Everything below about a build is arithmetic on those pitches.*
+
+## 1. The cause (`out/cause.txt`, `cause2.txt`, `heart.txt`)
+Our hitters have one line and one take for every type. The type enters only through movement they misread, and that is too weak and can only make a pitch look better.
+
+| Tested, no season played | What it says |
+|---|---|
+| **Swings down the middle at 0-0** (0.4 ft or more inside) | MLB: four-seamers 58 %, changeups 59, sliders 52, sinkers 50, sweepers 41, **curves 36**. Ours: 51 to 52 at every type. With two strikes MLB's types are alike (92 to 97), and so are ours |
+| Misread movement taken out | sinkers off the zone +6.7 becomes +5.4; off-speed gets worse. So it helps, and it isn't the sinker's fault |
+| Misreads allowed both ways (`lookCloser` off) | far worse: swings in the zone at curves -23 |
+| Judgment sharper or rougher for all | moves every type alike |
+| Inside and away alike | sinkers -1.0 points, the rest nearly nothing |
+
+**Two causes, then:**
+1. **Hitters sit on fastballs early, and ours don't.** It is the chance to take all the way, by type.
+2. **Each type has its own lean:** out for changeups, splitters, curves, sliders and sweepers, in for sinkers and four-seamers. **Sinkers have another with two strikes** (MLB's hitters give up on them).
+
+| The best by arithmetic, average miss, points | Off the zone | In it |
+|---|---|---|
+| Today | 4.5 | 3.1 |
+| A lean a type | 1.7 | **2.3: fails gate 2** (curves +10.7 in the zone before two strikes, four-seamers -3.1) |
+| A lean and a blur | 1.0 | 1.8: fails |
+| **A lean and a take** | **1.3** | **0.6** |
+| The same, and the sinker's two-strike lean | **about 0.4, with the counts re-solved** | **0.3** |
+
+So the build is `CPU.swing.type`: for each type `lean` (feet) and `take` (its odds of being taken all the way, times this), and `two` for sinkers only. 17 numbers. A blur by type covers part of the same gap but gives the wrong two-strike swings (curves -9 in the zone).
+
+## 2. Where the brief needed a reading
+| The brief | What I found | Reading |
+|---|---|---|
+| "The hitters' lean by type, one number a type" | one number can't meet gate 2, and the cause is mostly another mechanism | two numbers a type, the second being the cause itself. "Prefer the cause" |
+| "Two strikes: only if one a type leaves the sinker's gap past its limit" | it leaves +2.5 to +5.3 | sinkers only |
+| 🚩 "Nearly all of the strikeout gap is strikes hitters should take, mostly sinkers" | **half right.** With every type's swings at MLB's, sinkers give back about 3 of their 5 missing (a 1,000 two-strike pitches), but changeups, sliders and curves lose about as many, since our hitters let too many of those go by. **The total stays near 4.8 % of batters.** What is left is the umpire: with two strikes ours calls MLB **2025's** strikes at the same places (-0.1 points), as ruled in 481c, and fewer than 2024's (-1.0) | the umpire doesn't move. Looking is held "no farther than today beyond noise", with this as the reason |
+| Strikeouts "about 5.3 and 17.3" | without bunts and intentional walks 2024-25: **5.24 and 17.16, together 22.40** (2025 alone 5.14, 17.08, 22.22) | those |
+| The reader's model beside 4b4's grid: which judges? | 4b4's grid has no single types. I tested 4b3's table (types in cells) and trees on MLB's unseen games: both within 0.5 points a type off the zone and in it; the trees fit better (log loss 0.4768 against 0.4841). **The reader's own trees read the height of the zone, and that leaks:** MLB's printed zone is measured on the pitch, and hitters "swing" 7 to 12 points less where it is very tall or short | **trees judge this step's gates,** with the type and without the zone's height, stored as a table (`surface8.npz`, `like8.py`). 4b5's gates keep 4b5's tables |
+| MLB 2024-25, or 2021-25 if steady | not steady: sinkers off the zone +2.9 in 2022, -0.3 in 2025 | 2024-25 |
+| "4b5's gates, all of them, as they stand" | two are "half of today's miss", and today is now mended | the same limits in points: half of the engine before 4b5 (calls 0.94, swings 1.16). The 36 counts: no farther than today beyond noise, **or within a point** (else the limit would shrink to noise around zero) |
+| "Whiffs by type (MLB, not our own number)" | six types' lines were drawn around our own engine | all eight are drawn around MLB 2024-26, no farther than today by half the old width |
+| "`reach` by type, so each type's whiffs stay where they are" | today's whiffs are 0.1 to 1.3 under MLB's | aimed between today's and MLB's |
+
+## 3. The rule's own lines
+- **t1, t2, t3** (off the zone; in it; off it with two strikes): the average miss at most half of today's; no type farther than today beyond noise (0.3 to 1.2 points, `noise8.py`: two standard errors at 12 seasons a side, with MLB's). **Sinkers with two strikes: 3 points at most** (today 14.4).
+- **Strikeouts looking, swinging, together:** no farther from MLB than today beyond noise (0.10, 0.32, 0.36).
+- **Guards:** 4b5's season lines; whiffs by type; run value by type inside MLB's seasons or no farther than today (**changeups: no farther at all**); how far apart hitters are in chase (MLB 5.54, today 5.72) and strikeouts (5.59, 6.18); Discipline worth no less than today beyond noise (1.5, wide: it swings by 1.7 a season).
+- **Both ways:** today's engine misses t1, t2, t3 and sinkers on 104 to 109, and nothing else (`out/today.txt`).
+
+## 4. Fitting: seeds 104 to 109, at most six rounds
+1. `fit8.py`: from the arm's own pitches, line and take by count, lean and take by type and the sinker's two-strike lean, all at once by least squares on the 24 cells by count (4b5's table) and the 32 by type (the trees'). Then `reach` by type for whiffs.
+2. Next round: the same on the new seasons. If a season line misses, the lever is `reach`, all eight together.
+3. The hitters' corner radius moves only if 4b5's gates 4 to 6 pass 70 % of a limit.
+
+## 5. How I choose between points
+As 4b5's: 1. fewest lines missed; 2. the highest two-stage chance at 12 seasons; 3. within 3 points, the smaller sum of squared gate misses over limits, then the earlier round. **Stop** at no line missed and 85 %, or after two rounds in a row that add under 3 points, or at six. Then **freeze** (`point.json`, pushed) and play 269 to 280 once, both engines. One read, no refit. **If nothing passes:** name the line and the lever, stop, move no line.
+
+**Never played:** 79 to 90, 97 to 99, 122 to 127, 281 to 304.
+
+## 6. Predictions, before any fitting season
+- t1 falls from 4.5 to 0.3 to 0.9 points, t2 from 3.1 to 0.3 to 0.9, both under a third of today's: 85 %. Sinkers with two strikes under 1.5: 80 %.
+- **Strikeouts looking 4.7 to 4.95 %, not 5.24:** 80 %. Swinging 17.3 to 18.0; together 22.1 to 22.8: 75 %.
+- Walks within 0.15 of today's: 75 %. Runs within 0.06: 75 %.
+- Changeups' run value falls by 0.1 or more: 65 %; splitters' too: 70 %. Curves': no idea.
+- Hitters' spread in chase and strikeouts moves under 0.3: 75 %. Discipline is worth the same within noise: 75 %.
+- The tightest lines: zone % behind for cutters (4b5's), strikeouts looking, ground balls on curves, whiffs for one type.
+- `reach` ends lower for four-seamers and sinkers (fewer chases, easier swings), higher for curves.
+- One point has every line inside on 104 to 109: 80 %. The frozen point has every line inside on 269 to 280: **55 %.**
+
+## Rounds (written as they were played)

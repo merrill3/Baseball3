@@ -1,0 +1,58 @@
+{
+ "2021": {
+  "batters": 179495,
+  "looking": 5.334,
+  "swinging": 17.806,
+  "together": 23.14,
+  "chase sd": 5.732,
+  "K sd": 5.537
+ },
+ "2022": {
+  "batters": 180310,
+  "looking": 5.031,
+  "swinging": 17.357,
+  "together": 22.389,
+  "chase sd": 6.041,
+  "K sd": 5.8
+ },
+ "2023": {
+  "batters": 182509,
+  "looking": 5.226,
+  "swinging": 17.501,
+  "together": 22.727,
+  "chase sd": 5.994,
+  "K sd": 5.681
+ },
+ "2024": {
+  "batters": 180584,
+  "looking": 5.348,
+  "swinging": 17.231,
+  "together": 22.579,
+  "chase sd": 5.543,
+  "K sd": 5.582
+ },
+ "2025": {
+  "batters": 181000,
+  "looking": 5.138,
+  "swinging": 17.08,
+  "together": 22.218,
+  "chase sd": 5.535,
+  "K sd": 5.606
+ },
+ "2026": {
+  "batters": 181630,
+  "looking": 5.197,
+  "swinging": 16.921,
+  "together": 22.119,
+  "chase sd": 5.801,
+  "K sd": 5.692
+ },
+ "2024-25": {
+  "batters": 180792.0,
+  "looking": 5.243,
+  "swinging": 17.156,
+  "together": 22.398,
+  "chase sd": 5.539,
+  "K sd": 5.594
+ }
+}

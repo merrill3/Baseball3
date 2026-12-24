@@ -1,0 +1,9 @@
+776602 bytes; the table less the trees, and MLB less the table, points, by type
+  off all counts   FF -0.09 -0.01 SI -0.08 +0.12 FC +0.04 +0.09 SL +0.04 -0.12 ST +0.14 -0.25 CU +0.03 -0.06 CH +0.12 -0.17 FS -0.00 -0.04
+  off two strikes  FF -0.12 +0.04 SI -0.09 -0.18 FC +0.15 +0.25 SL +0.01 -0.24 ST +0.18 -0.33 CU +0.04 +0.03 CH +0.16 -0.20 FS -0.00 -0.23
+  in  all counts   FF -0.26 +0.36 SI -0.03 -0.07 FC -0.10 -0.03 SL +0.10 +0.01 ST +0.09 +0.03 CU +0.15 -0.10 CH +0.10 +0.00 FS +0.01 +0.11
+  in  two strikes  FF -0.26 +0.39 SI -0.09 -0.08 FC -0.02 -0.57 SL -0.02 +0.35 ST -0.02 +0.33 CU +0.01 +0.50 CH +0.00 +0.42 FS -0.03 +0.36
+
+real	0m19.779s
+user	0m35.856s
+sys	0m0.372s

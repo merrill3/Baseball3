@@ -1,0 +1,20 @@
+two-strike pitches: ours as played, (with the new levers) / MLB 2024-25
+-9.0 to -0.4 share %  16.8 /  16.5   taken %   6.4   5.4 /   5.5   called % of takes  99.5 /  99.1   looking a 1,000:  10.7   9.0 /   8.9
+-0.4 to -0.2 share %  13.0 /  12.8   taken %  10.8  10.6 /  11.4   called % of takes  91.4 /  90.1   looking a 1,000:  12.8  12.6 /  13.2
+-0.2 to -0.1 share %   6.7 /   6.8   taken %  16.1  16.7 /  16.8   called % of takes  67.7 /  74.0   looking a 1,000:   7.3   7.6 /   8.5
+-0.1 to +0.0 share %   6.7 /   6.9   taken %  21.4  22.3 /  22.0   called % of takes  38.7 /  50.3   looking a 1,000:   5.6   5.8 /   7.6
++0.0 to +0.1 share %   6.5 /   6.8   taken %  28.9  29.4 /  30.1   called % of takes  15.5 /  19.9   looking a 1,000:   2.9   3.0 /   4.1
++0.1 to +0.2 share %   6.3 /   6.4   taken %  36.3  37.1 /  36.4   called % of takes   5.6 /   7.8   looking a 1,000:   1.3   1.3 /   1.8
++0.2 to +0.4 share %  11.7 /  11.5   taken %  48.0  48.3 /  47.2   called % of takes   1.1 /   1.4   looking a 1,000:   0.6   0.6 /   0.8
++0.4 to +9.0 share %  32.2 /  32.3   taken %  75.4  76.3 /  77.3   called % of takes   0.0 /   0.0   looking a 1,000:   0.1   0.1 /   0.0
+FF           share %  32.3 /  32.1   taken %  34.9  38.3 /  37.5   called % of takes  13.4 /  13.6   looking a 1,000:  15.1  15.3 /  16.4
+SI           share %  10.9 /  10.8   taken %  32.4  43.8 /  39.4   called % of takes  14.7 /  24.8   looking a 1,000:   5.2   8.4 /  10.6
+FC           share %   5.6 /   5.5   taken %  34.5  36.4 /  36.8   called % of takes  13.7 /  11.2   looking a 1,000:   2.6   2.4 /   2.3
+SL           share %  15.1 /  16.2   taken %  40.6  36.7 /  40.5   called % of takes   9.8 /   7.9   looking a 1,000:   6.0   4.2 /   5.2
+ST           share %   9.5 /   9.2   taken %  41.6  39.5 /  42.1   called % of takes   8.8 /   8.6   looking a 1,000:   3.5   3.2 /   3.3
+CU           share %  10.2 /  10.3   taken %  44.9  40.4 /  43.1   called % of takes   7.8 /   8.2   looking a 1,000:   3.6   3.2 /   3.7
+CH           share %  12.2 /  11.5   taken %  46.3  41.3 /  41.4   called % of takes   7.2 /   5.5   looking a 1,000:   4.1   2.6 /   2.6
+FS           share %   4.3 /   4.5   taken %  48.7  42.3 /  41.3   called % of takes   6.5 /   4.9   looking a 1,000:   1.3   0.8 /   0.9
+all          share % 100.0 / 100.0   taken %  39.1  39.4 /  39.8   called % of takes  10.6 /  11.3   looking a 1,000:  41.4  40.0 /  44.9
+2024 MLB looking a 1,000 two-strike pitches 45.6; called % of takes in the zone 77.1
+2025 MLB looking a 1,000 two-strike pitches 44.2; called % of takes in the zone 75.0

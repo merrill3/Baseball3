@@ -1,0 +1,4 @@
+#!/bin/sh
+# An arm on 104 to 109 beside today: the lines that matter, what misses, the chance.   read.sh ARM [TRIALS]     from the repo's root
+H=tools/lib/audit/r24-04b8; R=tools/lib/audit/rule/rule.js; node $R judge $H/rule.json --trial=104-109 --head=today --build=$1 > $H/out/$1.txt & node $R chance $H/rule.json --head=today --build=$1 --trials=${2:-2000} > $H/out/$1-chance.txt; wait
+grep -E "^(g runs|g HR|g K%|g BB%|g BABIP|g first|g SP innings|g whiff|r looking|r t[123] mean|r Disc|r Comm|t[123] mean|t3 sink|k |s |v |w |[1-6] |3 mean|4 mean|5 mean)" $H/out/$1.txt; grep -o "MISSED.*\|[0-9]* lines.*" $H/out/$1.txt; awk '/two-stage, at/{f=1;next} f&&/ (in|OUT) /{n=split($0,a," "); if (a[n-1]+0<97 && a[n]+0<97) print}' $H/out/$1-chance.txt; grep "judge of\|good build\|NOT READY" $H/out/$1-chance.txt
