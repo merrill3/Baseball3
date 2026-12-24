@@ -57,6 +57,14 @@
   }
 
 
+  // Where each type is aimed (R2.4 step 4b5, fitted in 4b2; CPU.pitch.spots): { arm, low, across, far } for this type, batter's side
+  // and count: the chance of the pitcher's arm side of the plate, the chance low, the share of targets off the plate that miss past its side (the rest
+  // over or under it), and the feet off it x far. A sum on the log odds: the type's own number by side, plus its family's with two strikes or on 0-1.
+  function spotOf(W, type, side, d) {
+    const f = W.family[type], k = d.strikes === 2 ? 0 : d.strikes > d.balls ? 1 : -1, p = (at, by) => 1 / (1 + Math.exp(-(at[type][side] + (k < 0 ? 0 : by[f][k]))));
+    return { arm: p(W.arm, W.armBy), low: p(W.low, W.lowBy), across: W.across[type], far: W.far[type] };
+  }
+
   const cpu = {
     // Changes only between batters: the starter by the hook, a reliever when tired, hit hard or done with his role, and
     // the closer for a save spot.
@@ -91,8 +99,8 @@
 
     // The type: B3.ratings.pitchWeight (its usual share, its movement, the batter's side, the count, runners, the time through
     // the order). The target: in the zone by a chance set by the count and Aim (a nibbler throws fewer strikes when ahead or
-    // even and works the corners, an attacker more and toward the middle), else off the plate (low for pitches that sink or break;
-    // with two strikes sometimes buried well off it).
+    // even and works the corners, an attacker more and toward the middle), else off the plate; which side and how high by the type, the
+    // batter's side and the count (spotOf; R2.4 step 4b5), and with two strikes sometimes buried well off it.
     pitch: function (d, g) {
       const P = C().pitch, r = g.rng, Z = B3.data.ZONE;
       const pit = g.teams[d.side].inp[d.pitcher].pit;
@@ -116,14 +124,15 @@
       // R2.3m: the payoff scales with how far he nibbles, the power x -aim (aim -1 is the old Nibbler's).
       const cm = aimBy(P.commandAim), co = aimBy(P.commandOff || P.commandAim) * (aim < 0 && P.nibble ? Math.pow(sdr, -aim * P.nibble) : 1);
       const away = B3.pitch.who(g).bats === 'L' ? -1 : 1; // the side of the plate away from the batter
-      const low = r.chance(P.low[type]);
+      const W = P.spots ? spotOf(P.spots, type, side, d) : null, arm = who.throws === 'L' ? 1 : -1;
+      const low = r.chance(W ? W.low : P.low[type]);
       // First-pitch strikes (Session 34, step 2.1e item 3, owner's choice: Command's new job): on 0-0 a sharp pitcher aims in the
       // zone more often (he trusts himself to hit a spot there), a wild one less, by P.first x (1 - his scatter / the average's).
       const first = d.balls === 0 && d.strikes === 0 ? (P.first || 0) * (1 - sdr) : 0;
       if (r.chance(P.zone[d.balls][d.strikes] + aim * P.aimSide[aim < 0 ? 0 : 2] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
         // His targets follow his Command (step 1.4): sharper command aims nearer the edges, inside and out.
         const inset = [lean(P.inset, 0) * cm, lean(P.inset, 1) * cm], gr = d.balls === 3 ? P.groove : 0;
-        const side = r.chance(0.55) ? away : -away;
+        const side = W ? (r.chance(W.arm) ? arm : -arm) : r.chance(0.55) ? away : -away;
         const x = side * (Z.halfWidth - r.range(inset[0], inset[1]) - gr);
         const dz = r.range(inset[0], inset[1]) + gr;
         return { type: type, x: x, z: low ? Z.bottom + dz : Z.top - dz };
@@ -141,6 +150,11 @@
       // 0] (he comes inside mostly when ahead, where a ball seldom becomes a walk).
       const inside = P.inside ? P.inside * Math.pow(sdr, -(P.insideCommand || 0)) * (P.insideCount ? P.insideCount[d.strikes > d.balls ? 1 : 0] : 1) : 0;
       if (!buried && inside > 0 && r.chance(inside)) return { type: type, x: -away * (Z.halfWidth + r.range(P.insideOff[0], P.insideOff[1])), z: r.range(P.insideZ[0], P.insideZ[1]) };
+      if (W) {
+        const s = r.chance(W.arm) ? arm : -arm, o = off * W.far, mid = (Z.bottom + Z.top) / 2;
+        if (r.chance(W.across)) return { type: type, x: s * (Z.halfWidth + o), z: low ? r.range(Z.bottom, mid) : r.range(mid, Z.top) };
+        return { type: type, x: s * r.range(0, Z.halfWidth), z: low ? Z.bottom - o : Z.top + o };
+      }
       if (low) return { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off };
       if (r.chance(0.5)) return { type: type, x: r.range(-0.5, 0.5), z: Z.top + off };
       return { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) };
@@ -155,7 +169,7 @@
       const k = Math.min(d.strikes, 2), agg = bat.aggressiveness || 0;
       // Early in the count he sometimes takes whatever comes (to see a pitch, or sitting on one); an
       // aggressive hitter less often, a patient one more.
-      if (g.rng.chance(S.take[d.balls][k] * (1 - S.aggTake * agg))) return { swing: false };
+      if (g.rng.chance(S.take[d.balls][k] * S.takeAll * (1 - S.aggTake * agg))) return { swing: false };
       // Aggressiveness moves his line out (Patient: in) in step with his lean toward seeing balls as
       // strikes (Discipline): an undisciplined aggressive hitter chases a lot more, a disciplined one
       // mostly skips the blind takes. So Aggressive pays off with good Discipline, and Patient is the

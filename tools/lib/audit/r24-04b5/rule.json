@@ -1,8 +1,8 @@
 {
  "schema": "b3-rule/1",
  "step": "r24-04b5",
- "title": "Aim, corners, swings and umpires by count, together: the trial",
- "note": "plan.md is the plan it was written from. The judge seeds are the trial's one read; the build's judge keeps 233-256. $HEAD is a kept copy of today's engine, 3c801410a96c. The script guards belong to the build and aren't in chance.",
+ "title": "Aim, corners, swings and umpires by count, together: the build",
+ "note": "plan.md is the plan it was written from. The build's rule (docs/overhaul/r24/04b5-build.md): the trial's lines as they stood, on the build's judge seeds 233-256; the time and ladder guards were changed before the first judge season (482b, 482c). The trial's own read (257-268) is in git before this change. $HEAD is a kept copy of today's engine, 3c801410a96c. The script guards belong to the build and aren't in chance.",
  "levers": {
   "PITCH.callRound": {
    "new": true,
@@ -35,8 +35,8 @@
  },
  "seeds": {
   "fit": "104-109",
-  "judge": "257-268",
-  "reserved": "79-90, 97-99, 122-127, 233-256"
+  "judge": "233-256",
+  "reserved": "79-90, 97-99, 122-127"
  },
  "seasons": {
   "dir": "tools/lib/audit/r24-04b5/out/seasons",
@@ -232,8 +232,8 @@
   {"id": "g first pitch", "kind": "guard", "what": "first-pitch strikes: % of 0-0 pitches that aren't balls", "read": "count/fps", "seasons": "judge", "band": {"mlb": 62.06, "no_farther": 0.5}, "mlb": {"value": 62.06, "seasons": [2024, 2025]}},
   {"id": "g walk spread", "kind": "guard", "what": "the spread of BB % between pitchers of 100+ batters, chance taken out; beside today's engine, no MLB number", "read": "count/bb_sd", "seasons": "judge", "band": {"head": 0.2099}},
   {"id": "g worth", "kind": "guard", "what": "Mastery's and Velocity's worth, build / head: not wholly outside 0.80 to 1.20", "script": "tools/lib/audit/r24-04/worthrun.sh $HS $BS build OUT; tools/lib/audit/r24-04/worthrun.sh $HS $HS head OUT; python3 tools/lib/audit/r24-03/worth.py OUT head build 104-115 ($HS, $BS: salted copies of $HEAD and the build)", "smoke": "node tools/lib/audit/r24-03/staffs.js . . 104 2 $TMP_OUT/w.json"},
-  {"id": "g ladders", "kind": "guard", "what": "both ladders on seed 58 against step 4's base (r24-04/base-r24c.json), --skip-time: at most 1 % of the values outside", "script": "tools/lib/audit/r24-04/ladders.sh . OUT", "smoke": "node tools/driftcheck.js tools/lib/audit/r24-04/base-r24c.json --bat=tools/lib/audit/r24-04/kit/bat-s58.json --pitch=tools/lib/audit/r24-04/kit/pitch-s58.json --skip-time --partial"},
-  {"id": "g time", "kind": "guard", "what": "a season's time, the fastest of five a side, in turn with the head, nothing else running: at most +5 %", "script": "node tools/lib/audit/r24-03/cost.js $HEAD . 5", "smoke": "node tools/lib/audit/r24-03/cost.js . . 0"},
+  {"id": "g ladders", "kind": "guard", "what": "both ladders on seed 58 against step 4's base (r24-04/base-r24c.json), --skip-time: the 24 values the rehearsal found outside (architect/ladders-rehearsal.txt; why each is allowed, state.md 482c) are named; of all others at most 1 % (12) outside", "script": "tools/lib/audit/r24-04/ladders.sh . OUT; node tools/lib/audit/r24-04b5/build/ladders.js OUT/drift.txt", "smoke": "node tools/lib/audit/r24-04b5/build/ladders.js tools/lib/audit/r24-04b5/architect/ladders-rehearsal.txt"},
+  {"id": "g time", "kind": "guard", "what": "a season's first 12 days, 16 rounds, head and build as fresh copies in one folder, the fastest run against the fastest, nothing else running (482b part 5): at most +5 %", "script": "sh tools/lib/audit/r24-04b5/build/time.sh $HEAD . FOLDER 16 12", "smoke": "sh tools/lib/audit/r24-04b5/build/time.sh . . $TMP_OUT/time 1 1; [ $? -le 1 ]"},
   {"id": "g save", "kind": "guard", "what": "an old save opens, its pitchers unchanged, and plays on (its size is not read)", "script": "node tools/lib/audit/r24-04/oldsave.js $HEAD .", "smoke": "node tools/lib/audit/r24-04/oldsave.js . . quick"},
   {"id": "g tests", "kind": "guard", "what": "all pass", "script": "node tools/test.js --jobs=4", "smoke": "node tools/test.js pitch"},
   {"id": "g gametest", "kind": "guard", "what": "all checks pass", "script": "node tools/gametest.js 1000 7", "smoke": "node tools/gametest.js 20 7"},

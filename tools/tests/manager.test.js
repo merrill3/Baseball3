@@ -52,7 +52,7 @@ function picks(env, balls, strikes, n) {
   for (let i = 0; i < (n || N); i++) {
     const a = B3.manager.cpu.pitch(d, g);
     types[a.type] = (types[a.type] || 0) + 1 / (n || N);
-    if (B3.data.inZone(a.x, a.z)) { zone++; edge += -B3.data.zoneEdge(a.x, a.z); } else { off += B3.data.zoneEdge(a.x, a.z); if (B3.data.zoneEdge(a.x, a.z) >= 1) far++; }
+    if (B3.data.inZone(a.x, a.z)) { zone++; edge += -B3.data.zoneEdge(a.x, a.z); } else { const e = B3.data.zoneEdge(a.x, a.z), W = B3.tune.CPU.pitch.spots; off += e; if (e / (W ? W.far[a.type] : 1) >= 1) far++; }
   }
   // far: the share of targets off the plate that are a foot or more off it (Session 18: buried put-aways)
   return { types, zone: zone / (n || N), inset: edge / zone, off: off / ((n || N) - zone), far: far / ((n || N) - zone) };

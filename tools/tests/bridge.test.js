@@ -37,6 +37,8 @@ module.exports = function (t) {
     Object.assign(B3.tune.SWING, { depthMap: undefined, depthPull: undefined, depthLoss: undefined, depthDeep: undefined, depthLA: undefined, pathDepth: 0, lateLoss: 0.47, sprayLA: 2.25, pathPull: 5 / 1.29 });
     B3.tune.PITCH.devRead = undefined;
     for (const type in B3.tune.TYPE) B3.tune.TYPE[type].reach = 1;
+    // R2.4 step 4b5's round corners and called edge by count set back too (they judge the place, not the movement).
+    Object.assign(B3.tune.PITCH, { callRound: 0, callOut: 0, callBall: 0, callStrike: 0 }); Object.assign(B3.tune.CPU.swing, { eyeRound: 0, eyeOut: 0 });
     // (Through JSON, as the fixture was saved: a missing contact's numbers read null.)
     const res = JSON.parse(JSON.stringify(bridge.run(B3, { norm: true, soft: 0.95, move: (B, type, L) => B.ratings.masteryQ(type, B.ratings.curve(L)) })));
     assert.strictEqual(res.pitches.length, fixture.pitches.length, 'the same pitches');
