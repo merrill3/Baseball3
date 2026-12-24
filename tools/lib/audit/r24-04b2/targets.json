@@ -1061,55 +1061,74 @@
  "6 everything else": "every other season line of step 4b's rule as step 4b was judged with it (477): rule.json with 476c's readings; no band moved",
  "7 ground balls by type": {
   "definition": "balls in play under 10 degrees, no bunts (the by-pitch card)",
-  "limit": "each type no farther from MLB than today's engine (step 4b's twelve numbers) on the same seeds",
+  "limit": "478a: each type no farther from MLB than today's engine on the same seeds plus its allowance; and the mean plain miss over the eight types, weighted by use, no farther than today's",
+  "allowance": "as target 5: 2 x the sd of MLB's season wobble and the mean of 12 engine seasons together, never under 1.0 point; today's side is read again on step 4b as shipped (477)",
   "FF": {
    "MLB": 34.21,
    "today, 110-121": 37.26,
-   "largest miss allowed": 3.05,
+   "allowance": 1.0,
+   "largest miss allowed": 4.05,
    "seasons": "2024-26"
   },
   "SI": {
    "MLB": 57.03,
    "today, 110-121": 59.49,
-   "largest miss allowed": 2.46,
+   "allowance": 1.0,
+   "largest miss allowed": 3.46,
    "seasons": "2021-26"
   },
   "FC": {
    "MLB": 40.24,
    "today, 110-121": 40.47,
-   "largest miss allowed": 0.23,
+   "allowance": 1.0,
+   "largest miss allowed": 1.23,
    "seasons": "2024-26"
   },
   "SL": {
    "MLB": 43.49,
    "today, 110-121": 41.78,
-   "largest miss allowed": 1.71,
+   "allowance": 1.0,
+   "largest miss allowed": 2.71,
    "seasons": "2021-26"
   },
   "ST": {
    "MLB": 35.6,
    "today, 110-121": 39.25,
-   "largest miss allowed": 3.66,
+   "allowance": 2.37,
+   "largest miss allowed": 6.03,
    "seasons": "2021-26"
   },
   "CU": {
    "MLB": 47.47,
    "today, 110-121": 40.04,
-   "largest miss allowed": 7.42,
+   "allowance": 2.15,
+   "largest miss allowed": 9.57,
    "seasons": "2021-26"
   },
   "CH": {
    "MLB": 51.18,
    "today, 110-121": 48.71,
-   "largest miss allowed": 2.47,
+   "allowance": 1.26,
+   "largest miss allowed": 3.73,
    "seasons": "2021-26"
   },
   "FS": {
    "MLB": 54.85,
    "today, 110-121": 54.58,
-   "largest miss allowed": 0.27,
+   "allowance": 3.11,
+   "largest miss allowed": 3.38,
    "seasons": "2021-26"
   },
-  "for the architect, not in force": "mean plain miss over the eight types, weighted by use, no farther than today's; and no type more than 1.5 points farther than today's"
+  "mean by use, today": 2.85
+ },
+ "8 no cell gets worse": {
+  "limit, in": 1.0,
+  "rule": "478a: no cell with a weight of 0.1 or more ends more than 1.0 in farther from MLB, in place or in height, than today's engine on the same seeds",
+  "cells": 68
+ },
+ "proposed by the reader (478b), not in force until the architect rules": {
+  "9 hit batters": "% of plate appearances from 0.97 to 1.27 (MLB 1.05 to 1.16 a season, 2021-26; today 1.01); lever CPU.pitch.inside",
+  "7, the mean": "0.1 point of room for noise (an untouched engine fails the line as written half the time), and the same mean over the six types that aren't four-seamers or sinkers",
+  "8, starting point": "cutters a family of their own: 478's point fails target 8 in four cells"
  }
 }

@@ -1,0 +1,18 @@
+12 seasons
+FF: MLB 34.21, today 37.26, miss 3.05, MLB wobble 0.28, engine season sd 0.33, allowance 1.00, largest miss allowed 4.05 (30.2 to 38.3); 478's estimate 34.6 passes
+SI: MLB 57.03, today 59.49, miss 2.46, MLB wobble 0.43, engine season sd 0.37, allowance 1.00, largest miss allowed 3.46 (53.6 to 60.5); 478's estimate 58.2 passes
+FC: MLB 40.24, today 40.47, miss 0.23, MLB wobble 0.42, engine season sd 0.44, allowance 1.00, largest miss allowed 1.23 (39.0 to 41.5); 478's estimate 39.1 passes
+SL: MLB 43.49, today 41.78, miss 1.71, MLB wobble 0.18, engine season sd 0.56, allowance 1.00, largest miss allowed 2.71 (40.8 to 46.2); 478's estimate 42.9 passes
+ST: MLB 35.60, today 39.25, miss 3.66, MLB wobble 1.17, engine season sd 0.65, allowance 2.37, largest miss allowed 6.03 (29.6 to 41.6); 478's estimate 39.7 passes
+CU: MLB 47.47, today 40.04, miss 7.42, MLB wobble 1.06, engine season sd 0.62, allowance 2.15, largest miss allowed 9.57 (37.9 to 57.0); 478's estimate 40.1 passes
+CH: MLB 51.18, today 48.71, miss 2.47, MLB wobble 0.60, engine season sd 0.61, allowance 1.26, largest miss allowed 3.73 (47.5 to 54.9); 478's estimate 49.5 passes
+FS: MLB 54.85, today 54.58, miss 0.27, MLB wobble 1.52, engine season sd 1.18, allowance 3.11, largest miss allowed 3.38 (51.5 to 58.2); 478's estimate 55.2 passes
+mean line: today 2.85 ; two sets of 12 seasons of the same engine differ by sd 0.04 -> an untouched engine fails "no farther than today" half the time; 2 sd = 0.08
+bad builds: {'every type 1 point farther': False, 'cutters 1.3 farther, the rest as today': False, 'fastballs right, every other type 0.95 farther': True, 'the 478 estimate': True, 'all types down 1.5': False, 'all types down 3': False}
+g runs today 4.42 season sd 0.066 band [4.285, 4.615]
+g HR today 1.151 season sd 0.029 band [1.0399, 1.2401]
+g K% today 22.651 season sd 0.522 band [21.785, 23.215]
+g BB% today 8.227 season sd 0.15 band [7.79, 9.19]
+hit batters, % of plate appearances, today 1.014
+whiffs, today by type {'FF': 21.6, 'SI': 13.3, 'FC': 23.0, 'SL': 33.1, 'ST': 30.8, 'CU': 32.0, 'CH': 30.7, 'FS': 34.4}
+is hbp in the rule? False

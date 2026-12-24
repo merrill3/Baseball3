@@ -1,0 +1,2 @@
+MLB hit batters, % of plate appearances {2021: 1.16, 2022: 1.12, 2023: 1.15, 2024: 1.11, 2025: 1.05, 2026: 1.15}
+MLB hit batters per 1,000 pitches by thirds of walk rate, low to high: [2.41, 2.78, 2.92]

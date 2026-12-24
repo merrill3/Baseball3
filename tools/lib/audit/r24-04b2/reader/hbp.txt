@@ -1,0 +1,5 @@
+today {'pitches': 234912, 'pa': 61408, 'hbp': 529, 'wp': 455, 'pb': 68, 'k3': 8, 'broken': 0} HBP % of PA 0.86 WP+PB per 1000 pitches 2.23
+point {'pitches': 231673, 'pa': 61079, 'hbp': 938, 'wp': 400, 'pb': 67, 'k3': 10, 'broken': 0} HBP % of PA 1.54 WP+PB per 1000 pitches 2.02
+patch, CPU.pitch.inside in5 {'pitches': 228446, 'pa': 60374, 'hbp': 666, 'wp': 384, 'pb': 68, 'k3': 16, 'broken': 0} HBP % of PA 1.10
+patch, CPU.pitch.inside in0 {'pitches': 228609, 'pa': 60571, 'hbp': 415, 'wp': 338, 'pb': 62, 'k3': 12, 'broken': 0} HBP % of PA 0.69
+reader point (inside .05, cutters apart) {'pitches': 228362, 'pa': 60494, 'hbp': 758, 'wp': 369, 'pb': 49, 'k3': 15, 'broken': 0} HBP % of PA 1.25

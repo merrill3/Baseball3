@@ -1,0 +1,28 @@
+== today
+  mean miss: place 2.57, height 2.63, chase + waste 1.97
+  zone % by count, off: [0.4, -0.1, -0.7, 0.6, 0.1, -0.2, 0.8, 0.9, 0.4, 0.9, 1.1, 0.4]
+  behind by type, off: {'FF': 0.7, 'SI': 1.4, 'FC': 2.9, 'SL': -3.6, 'ST': -3.7, 'CU': -0.5, 'CH': 3.1, 'FS': 4.1} over the limit: ['SI', 'FC', 'SL', 'ST', 'CH', 'FS']
+  sharp  scatter 4.91 in: behind zone 61.1, zone aims that land in 80.7, aimed in 66.6; all counts zone 52.9, land in 80.3
+  middle scatter 5.65 in: behind zone 58.5, zone aims that land in 76.9, aimed in 66.6; all counts zone 50.2, land in 76.5
+  wild   scatter 6.16 in: behind zone 56.5, zone aims that land in 73.5, aimed in 67.0; all counts zone 48.4, land in 73.2
+  behind, all: zone 58.7, land in 77.0
+  hit batters per 1,000 pitches if every one is taken: 2.86 | by third [2.53, 2.77, 3.27]
+    by type (ours, MLB): {'FF|same': (np.float64(2.5), 3.2), 'FF|opp': (np.float64(2.5), 1.7), 'SI|same': (np.float64(2.0), 7.2), 'SI|opp': (np.float64(2.0), 1.3), 'FC|same': (np.float64(2.1), 0.9), 'FC|opp': (np.float64(2.2), 3.5), 'SL|same': (np.float64(3.6), 0.9), 'SL|opp': (np.float64(3.3), 4.0), 'ST|same': (np.float64(3.9), 1.7), 'ST|opp': (np.float64(3.2), 7.8), 'CU|same': (np.float64(3.8), 2.2), 'CU|opp': (np.float64(3.4), 3.8), 'CH|same': (np.float64(3.6), 4.7), 'CH|opp': (np.float64(3.6), 0.3), 'FS|same': (np.float64(4.1), 5.5), 'FS|opp': (np.float64(3.9), 0.6)}
+  25-box map, share of pitches in the wrong box, weighted: 22.6 %
+  middle (heart) by type, ours | MLB in the map middle box: {'FF': (9.4, 8.9), 'SI': (9.7, 9.3), 'FC': (9.6, 8.2), 'SL': (6.3, 7.0), 'ST': (6.0, 7.0), 'CU': (6.1, 6.3), 'CH': (6.1, 4.6), 'FS': (5.8, 4.3)}
+  top third or above, breaking and off-speed, ours | MLB: {'FF': (36.8, 49.8), 'SI': (19.2, 26.1), 'FC': (29.1, 33.2), 'SL': (21.4, 14.7), 'ST': (21.4, 14.9), 'CU': (16.0, 14.9), 'CH': (16.2, 11.5), 'FS': (13.4, 11.4)}
+== reader point
+  mean miss: place 0.50, height 0.34, chase + waste 1.50
+  zone % by count, off: [-0.1, -0.1, 0.1, -0.2, -0.3, -0.0, -0.2, 0.3, -0.2, -0.2, 0.3, -0.2]
+  behind by type, off: {'FF': -0.1, 'SI': -0.2, 'FC': -0.6, 'SL': -0.3, 'ST': -0.2, 'CU': -0.4, 'CH': -0.4, 'FS': -1.4} over the limit: []
+  sharp  scatter 4.91 in: behind zone 60.3, zone aims that land in 80.7, aimed in 64.4; all counts zone 52.5, land in 80.3
+  middle scatter 5.65 in: behind zone 57.7, zone aims that land in 76.9, aimed in 64.2; all counts zone 49.8, land in 76.5
+  wild   scatter 6.16 in: behind zone 55.7, zone aims that land in 73.5, aimed in 64.5; all counts zone 48.1, land in 73.2
+  behind, all: zone 57.9, land in 77.1
+  hit batters per 1,000 pitches if every one is taken: 3.63 | by third [2.63, 3.54, 4.74]
+    by type (ours, MLB): {'FF|same': (np.float64(3.5), 3.2), 'FF|opp': (np.float64(4.1), 1.7), 'SI|same': (np.float64(5.2), 7.2), 'SI|opp': (np.float64(3.4), 1.3), 'FC|same': (np.float64(1.1), 0.9), 'FC|opp': (np.float64(6.8), 3.5), 'SL|same': (np.float64(1.4), 0.9), 'SL|opp': (np.float64(5.4), 4.0), 'ST|same': (np.float64(2.2), 1.7), 'ST|opp': (np.float64(6.8), 7.8), 'CU|same': (np.float64(2.2), 2.2), 'CU|opp': (np.float64(3.8), 3.8), 'CH|same': (np.float64(4.0), 4.7), 'CH|opp': (np.float64(2.2), 0.3), 'FS|same': (np.float64(4.3), 5.5), 'FS|opp': (np.float64(2.5), 0.6)}
+  25-box map, share of pitches in the wrong box, weighted: 13.1 %
+  middle (heart) by type, ours | MLB in the map middle box: {'FF': (9.1, 8.9), 'SI': (9.2, 9.3), 'FC': (8.6, 8.2), 'SL': (7.2, 7.0), 'ST': (7.1, 7.0), 'CU': (6.3, 6.3), 'CH': (5.1, 4.6), 'FS': (4.6, 4.3)}
+  top third or above, breaking and off-speed, ours | MLB: {'FF': (51.5, 49.8), 'SI': (25.9, 26.1), 'FC': (32.6, 33.2), 'SL': (11.4, 14.7), 'ST': (12.2, 14.9), 'CU': (12.4, 14.9), 'CH': (10.2, 11.5), 'FS': (9.2, 11.4)}
+target 8, place caught: none ; nearest: [('CH|same|behind', 0.79), ('FS|same|ahead', 0.62), ('FF|same|3-0', 0.52)] ; over 2.5 in off: [('SL|same|ahead', 2.8), ('SL|same|two strikes', 2.6), ('ST|same|ahead', 2.9), ('ST|same|two strikes', 3.4), ('CH|same|even', -3.1), ('CH|same|behind', -3.5), ('FS|same|even', -2.9)]
+target 8, height caught: none ; nearest: [('FC|same|ahead', 0.31), ('FC|same|two strikes', 0.14), ('CH|same|behind', 0.08)] ; over 2.5 in off: []

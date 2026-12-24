@@ -1,0 +1,19 @@
+two strikes, share landing in the top third or above, % : today | patch | MLB
+  FF same 36.6 | 60.0 | 57.5     off the arm side 10.0 | 11.3 | 7.6     off the glove side 16.0 | 20.2 | 18.9
+  FF opp  36.7 | 60.3 | 61.0     off the arm side 16.2 | 18.8 | 17.9     off the glove side 9.9 | 12.6 | 9.0
+  SI same 19.3 | 28.9 | 26.4     off the arm side 8.8 | 18.8 | 17.1     off the glove side 12.2 | 16.9 | 14.7
+  SI opp  19.3 | 31.8 | 37.5     off the arm side 12.1 | 17.3 | 15.2     off the glove side 9.0 | 20.2 | 16.0
+  FC same 29.9 | 50.5 | 28.5     off the arm side 9.3 | 6.9 | 3.2     off the glove side 14.6 | 31.6 | 38.4
+  FC opp  29.3 | 56.4 | 37.6     off the arm side 14.2 | 14.8 | 13.0     off the glove side 9.2 | 22.9 | 19.1
+  SL same 21.6 | 8.4 | 10.5     off the arm side 12.1 | 8.8 | 2.4     off the glove side 16.5 | 29.6 | 45.0
+  SL opp  21.5 | 8.5 | 10.7     off the arm side 16.1 | 11.5 | 8.2     off the glove side 11.3 | 25.9 | 23.4
+  ST same 21.5 | 9.7 | 10.8     off the arm side 12.4 | 9.6 | 2.6     off the glove side 16.7 | 38.8 | 54.2
+  ST opp  21.6 | 9.5 | 11.3     off the arm side 16.0 | 17.6 | 13.4     off the glove side 11.8 | 29.1 | 23.7
+  CU same 16.6 | 7.4 | 9.0     off the arm side 12.9 | 10.8 | 4.8     off the glove side 14.6 | 24.4 | 35.3
+  CU opp  16.6 | 7.4 | 9.4     off the arm side 14.7 | 14.1 | 13.4     off the glove side 12.4 | 21.2 | 17.1
+  CH same 16.0 | 7.8 | 7.7     off the arm side 12.0 | 22.1 | 14.6     off the glove side 14.7 | 18.4 | 13.8
+  CH opp  16.3 | 8.0 | 9.2     off the arm side 14.7 | 30.2 | 35.7     off the glove side 12.0 | 10.6 | 3.7
+  FS same 13.8 | 7.4 | 8.5     off the arm side 12.6 | 20.2 | 14.4     off the glove side 13.8 | 17.2 | 13.4
+  FS opp  14.1 | 7.3 | 9.9     off the arm side 13.9 | 26.6 | 28.5     off the glove side 12.3 | 11.1 | 5.6
+worst maps, share in the wrong box (over 0.3 % of pitches): [('FC|same|two strikes', np.float64(28.8), np.float64(27.5)), ('FC|same|ahead', np.float64(35.5), np.float64(25.8)), ('CU|opp|ahead', np.float64(23.5), np.float64(23.0)), ('FC|opp|two strikes', np.float64(20.9), np.float64(22.9)), ('ST|opp|two strikes', np.float64(29.4), np.float64(22.7)), ('ST|same|two strikes', np.float64(44.0), np.float64(21.9)), ('SL|same|two strikes', np.float64(35.6), np.float64(21.7)), ('CU|opp|two strikes', np.float64(23.8), np.float64(21.5)), ('FS|opp|ahead', np.float64(24.9), np.float64(20.5)), ('SL|opp|two strikes', np.float64(29.1), np.float64(20.4))]
+cells whose map gets worse, over 0.1 %: [('FF|same|behind', np.float64(11.9), np.float64(13.4)), ('FF|same|3-0', np.float64(11.7), np.float64(15.6)), ('FC|opp|two strikes', np.float64(20.9), np.float64(22.9)), ('CH|same|ahead', np.float64(13.8), np.float64(18.1)), ('CH|same|two strikes', np.float64(14.5), np.float64(18.4)), ('FS|same|ahead', np.float64(15.5), np.float64(18.6)), ('FS|same|behind', np.float64(16.1), np.float64(17.8)), ('FS|same|two strikes', np.float64(12.4), np.float64(16.8))]
