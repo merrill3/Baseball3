@@ -46,3 +46,6 @@ Name the line or lines that stop it, and why no allowed lever moves them. Then *
 ## Amendment 2, after round 3
 - **Round 3 passed every line, with a 57 % chance of doing it again at twelve seasons.** Walks, runs and BABIP are close to their edges.
 - **`reach` now aims at MLB's whiffs by type** (starters' and relievers' misses balanced), as far as the type's lines leave 3 standard errors of room, instead of the middle of the allowed band. Reason seen in rounds 1 to 3: fewer whiffs mean shorter plate appearances, so fewer walks and runs. It moves toward MLB; no line moves.
+
+## Amendment 3, after round 4
+Round 4 passed every line too (chance 42 %); it differs from round 3 by about the noise of six seasons. **From round 5 on, what the seasons read above the arithmetic, and the whiffs, are averaged over the rounds that share this design (3 on).** The choice between points (section 4) doesn't change.
