@@ -7,13 +7,13 @@ import numpy as np, math
 src=open('audit.py').read(); i=src.index("    X={k:np.array"); src=src[:i].replace(",.01); W={}",",.03); W={}")+"    W['_reach']=(max(max(J['miss']) for J in Js),0,0); return W\n"
 assert ",.03); W={}" in src
 exec(src); WHO.clear()
-R=dict(crouch=(-1.2,6),wide=(-5,4),open=(0,10),hands=(-1,5),bat=(-20,13),wrap=(-4,11),kick=(0,8),onehand=(0,1),back=(2,8.5),gather=(.9,2.3),sep=(.55,1),stride=(-4,1),sink=(0,3),attack=(3.6,16.8),batspeed=(65,78))
+R=dict(crouch=(-1.2,6),feet=(17.3,43),angle=(-5.3,49.6),depth=(21.6,38.8),tilt=(23.7,40),hands=(-1,5),bat=(-20,13),wrap=(-4,11),kick=(0,8),onehand=(0,1),back=(0,6),gather=(.3,2),sep=(.05,.9),stride=(-7,7),sink=(0,3),bar=(-12,35),fold=(-15,5),dip=(0,1.2),attack=(1.7,18),batspeed=(65,78))      # player/params.py's own ends; attack and bat speed MLB's 1% and 99%
 def job(a):
     n,st=a; WHO[n]=dict(swing=st); return n,st,audit(n)
 def out(st):
-    f=lambda t:M.swing(t,**st); sw=lambda t:(lambda j:j['bat'][0]+j['bat'][1]*28)(f(t)); v=(sw(.001)-sw(-.001))/.002; P=np.array([sw(t) for t in np.arange(-.04,.0001,.005)]); n=np.linalg.svd(P-P.mean(0))[2][2]; s=f(-1.05); d=(s['ankF']-s['ankB'])[:2]
+    f=lambda t:M.swing(t,**st); sw=lambda t:(lambda j:j['bat'][0]+j['bat'][1]*28)(f(t)); v=(sw(.001)-sw(-.001))/.002; P=np.array([sw(t) for t in np.arange(-.04,.0001,.005)]); n=np.linalg.svd(P-P.mean(0))[2][2]; s=f(-1.05); g=lambda k,q:s['foot'+k][0]+.5*M.face(s['foot'+k][1])-1.4*q*np.array([-math.sin(s['foot'+k][1]*M.D),math.cos(s['foot'+k][1]*M.D),0]); toe=(g('F',1)-g('B',-1))[:2]
     X=np.array([(lambda j:j['bat'][0]+j['bat'][1]*33.5)(f(t)) for t in np.arange(-.15,.0005,.003)])
-    return [np.linalg.norm(v)/17.6,math.degrees(math.atan2(v[2],math.hypot(v[0],v[1]))),math.degrees(math.atan2(-v[0],v[1])),math.degrees(math.acos(min(1,abs(n[2])))),np.linalg.norm(np.diff(X,axis=0),axis=1).sum()/12,np.linalg.norm(d),-math.degrees(math.atan2(d[0],d[1])),sw(0)[1]-f(-.45)['pc'][1],s['handF'][2],math.degrees(math.asin(s['bat'][1][2]))]
+    return [np.linalg.norm(v)/17.6,math.degrees(math.atan2(v[2],math.hypot(v[0],v[1]))),math.degrees(math.atan2(-v[0],v[1])),math.degrees(math.acos(min(1,abs(n[2])))),np.linalg.norm(np.diff(X,axis=0),axis=1).sum()/12,np.linalg.norm(toe),-math.degrees(math.atan2(-toe[0],toe[1])),sw(0)[1]-M.stance.geometry({**M.SWING_STYLE,**st})['h0'][1],s['handF'][2],math.degrees(math.asin(s['bat'][1][2]))]
 if __name__=='__main__':
     from concurrent.futures import ProcessPoolExecutor
     t0=time.time(); rr=random.Random(4); J=[('plain',{})]
@@ -41,4 +41,4 @@ if __name__=='__main__':
     one={n[2:] for n in B if n[0]=='1' and B[n]}; print('singles broken:',{n:B['1 '+n] for n in one})
     pr=[n for n in B if n[0]=='2' and B[n] and not any(x in one for x in n[2:].split())]; print('pairs broken where each alone is fine:',len(pr)); [print('   ',n[2:],B[n]) for n in pr[:40]]
     C=[n for n in B if n[0]=='c']; ks=list(S[C[0]]); print('all-ends: share broken by dial value'); [print('   ',k,{x:round(float(np.mean([bool(B[n]) for n in C if S[n][k]==x])),2) for x in sorted({S[n][k] for n in C})}) for k in ks]
-    print('random hitters, 1/10/50/90/99%'); [print('   %-22s'%n,np.percentile(O[:,i],[1,10,50,90,99]).round(1)) for i,n in enumerate(['bat speed','attack angle','direction, + pull','tilt','length from -150 ms','feet apart','stance, - is open','contact ahead (lift)','hands height','bat up in stance'])]
+    print('random hitters, 1/10/50/90/99%'); [print('   %-22s'%n,np.percentile(O[:,i],[1,10,50,90,99]).round(1)) for i,n in enumerate(['bat speed','attack angle','direction, + pull','tilt','length from -150 ms','feet apart','stance, - is open','contact ahead (stance)','hands height','bat up in stance'])]

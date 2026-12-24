@@ -1,7 +1,11 @@
 # Every swing setting in one place: what it does, the plain hitter's value, how much players differ, its limits, and where the numbers come from.
 # players.py from_engine() draws from this list, so changing a number here changes every generated hitter.   python params.py > params.md
 # (what it does, unit, plain, average, spread, lowest, highest, basis). plain: the plain hitter in motion.py; average and spread: a normal draw, cut at the limits.
+import numpy as np
 MIAMI='Miami 2011, professional hitters'
+MLB='Baseball Savant 2026, 231 batter-sides'
+Q=[.01,.1,.5,.9,.99]                          # these five are drawn from MLB's own spread: its 1st, 10th, 50th, 90th and 99th percentile
+SPREAD=dict(feet=[17.3,22.9,30.1,37.3,43.],angle=[-5.3,-1.3,9.9,29.7,49.6],depth=[21.6,26.4,30.8,35.8,38.8],tilt=[23.7,28.1,32.6,37.8,40.])
 PARAMS=dict(
  bar=('Front elbow in the load: how much straighter than the study\'s 72 degrees of bend','degrees',0,0,12,-12,35,f'average {MIAMI}; its spread is 9 at contact, widened here by judgement'),
  fold=('Back elbow in the load: more (+) or less (-) bent than the study\'s 128','degrees',0,-2,4,-15,5,f'average {MIAMI}; spread by judgement (8 at contact)'),
@@ -9,11 +13,14 @@ PARAMS=dict(
  sep=('Hips ahead of the chest at most (.05 = 25 degrees, .4 = 34, .9 = 49)','setting',.4,.4,.2,.05,.9,'Miami 18, Welch\'s professionals 33, Morishita\'s college hitter 54'),
  back=('Extra lean onto the back leg before the stride','inches',0,1,1.5,0,6,'the study\'s own drift back is always in; the extra is from the owner\'s stills'),
  shift=('Extra drive onto the front leg','inches',0,0,.8,-1.5,3,f'0 = {MIAMI}; spread by judgement'),
- stride=('Stride longer or shorter','inches',0,.5,1.4,-2.5,3.5,f'plain 40% of height, measured 42%, {MIAMI}; spread by judgement'),
+ stride=('Feet further apart at contact, or closer, than MLB\'s middle for this stance (42 inches between their middles for a 30-inch stance)','inches',0,0,3.1,-7,7,f'{MLB}: what the stance does not explain'),
  kick=('Leg kick higher than plain','inches',0,1,4,0,8,'by eye, from the owner\'s stills'),
  crouch=('Lower stance','inches',0,1,2,-1.2,6,'by eye'),
- wide=('Wider stance','inches',0,0,3,-5,4,'by eye'),
- open=('Front foot pulled away from the plate','inches',0,1,4,0,10,'by eye'),
+ feet=('Feet apart in the stance, big toe to big toe','inches',30,30,5.7,17,43,MLB),
+ angle=('Stance open (+) or closed (-)','degrees',10,11.9,12.4,-5.3,50,MLB),
+ depth=('How far ahead of the hips\' place in the stance the ball is met: an input, ball by ball, once the engine is linked','inches',30.8,30.8,3.7,21.6,38.8,MLB),
+ pull=('The bat\'s direction at contact, to the pull side, away from MLB\'s line with depth (2 degrees at 30.8 inches, .7 more for each inch): an input too','degrees',0,0,3.8,-9,9,'Baseball Savant 2026, 209 batter-sides'),
+ tilt=('Steepness of the swing\'s plane over the last 40 ms','degrees',32.6,32.6,3.8,23.7,40,'Baseball Savant 2026, 209 batter-sides; tied to attack angle at r .32'),
  hands=('Hands held higher','inches',0,.6,1.9,-1,5,'by eye'),
  dip=('Hands drop and come back up as the leg lifts (1 = about 5 inches in all)','times',0,.3,.4,0,1.2,'the owner\'s stills; the study\'s average has 1.4 inches'),
  bat=('Bat held flatter (+) or more upright (-)','degrees',0,0,8,-20,13,'by eye'),
@@ -27,8 +34,9 @@ PARAMS=dict(
 def draw(r):                                   # one hitter's own settings; r: a random.Random of the player's id
     o={}
     for k,(_,_,_,m,sd,a,b,_) in PARAMS.items():
-        if a is not None: o[k]=int(r.random()<m) if k=='onehand' else min(b,max(a,r.gauss(m,sd)))
-    return o
+        if k in SPREAD: u=min(.99,max(.01,r.random())); o[k]=float(np.interp(u,Q,SPREAD[k]))
+        elif a is not None: o[k]=int(r.random()<m) if k=='onehand' else min(b,max(a,r.gauss(m,sd)))
+    import stance; o['pull']+=stance.pulled(o['depth']); return o
 if __name__=='__main__':
     f=lambda x:'engine' if x is None else f'{x:g}'
     print('# Swing settings\nMade by `python params.py > params.md`; change the numbers in `params.py`. "Usual" covers about two players in three.\n\n| Setting | What it does | Unit | Plain hitter | Usual | Limits | Basis |\n|---|---|---|---|---|---|---|')
