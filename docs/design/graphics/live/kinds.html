@@ -45,7 +45,7 @@ function sticks(){if(!cv.hidden){const r=Math.min(2,devicePixelRatio||1),W=cv.cl
     g.save();g.beginPath();g.rect((i%cols)*w,Math.floor(i/cols)*h,w,h);g.clip();g.lineCap=g.lineJoin='round';
     const line=(pts,c,t)=>{g.strokeStyle=c;g.lineWidth=t*k;g.beginPath();pts.map(P).forEach((p,j)=>j?g.lineTo(...p):g.moveTo(...p));g.stroke()},dotAt=(p,c,t)=>{g.fillStyle=c;g.beginPath();g.arc(...P(p),t*k,0,7);g.fill()};
     line([[0,-30,0],gr(6),gr(112)],'#6d5a41',1);line([[-9,0,.6],[9,0,.6]],INK,1.4);
-    const toe=s=>{const f=J['foot'+s];return f&&f[0]||J['ank'+s]},leg=s=>[J['hip'+s],J['knee'+s],J['ank'+s],toe(s)],arm=s=>[J['sh'+s],J['elb'+s],J['wr'+s],J['hand'+s]];
+    const toe=s=>J['foot'+s],leg=s=>[J['hip'+s],J['knee'+s],J['ank'+s],toe(s)],arm=s=>[J['sh'+s],J['elb'+s],J['wr'+s],J['hand'+s]];
     const parts=[[J.kneeB,()=>line(leg('B'),SOFT,3)],[J.kneeF,()=>line(leg('F'),INK,3)],[J.elbB,()=>line(arm('B'),HOT,2.6)],[J.elbF,()=>{line(arm('F'),INK,2.6);dotAt(J.handF,'#8a5a34',3.6)}],[M.mix(J.pc,J.sc,.5),()=>{line([J.pc,J.sc],INK,3.4);line([J.hipF,J.hipB],INK,3);line([J.shF,J.shB],INK,3)}],[J.head,()=>{line([J.sc,J.head],INK,2.4);dotAt(J.head,INK,4.6);line([J.head,M.add(J.head,J.look,7)],INK,1.6)}]];
     parts.sort((a,b)=>dot(a[0],F)-dot(b[0],F)).forEach(p=>p[1]());
     const d=M.unit(M.sub(J.handB,J.wrB));if(S.t<=0)dotAt(M.add(J.handB,d,2.2),'#fff',1.9);else{const p=LIVE.players[id].release;dotAt([p[0],p[1]+S.t*1580,p[2]-S.t*60],'#fff',1.9)}

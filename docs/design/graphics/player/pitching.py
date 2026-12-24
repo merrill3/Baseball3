@@ -43,7 +43,7 @@ def pitch(t,**st):
     tl=t-q['load']*step(t,-.78,-.5)*(1-step(t,-.42,-.2)); wf=step(t,-1.1,-.6)*(1-step(t,-.33,-.14)); ws=step(t,-.55,-.2)*(1-step(t,-.14,-.03)); sw=step(t,-.2,-.03)*(1-step(t,.15,.5)); kk=step(t,-1.,-.68)*(1-step(t,-.62,-.44)); sl=q['slot']; far=q['reach']
     pl=S['pelvis'](t).copy(); pl[2]=S['pelvis'](tl)[2]; pl[0]-=.12*q['fold']*wf; pl[1]+=far*step(t,-.45,-.1); pl[2]-=(.36*max(far,0)+.5*min(1,max(far,0)))*step(t,-.36,-.19)*(1-step(t,-.12,.04)); pl=pl+add('pelvis'); py=S['py'](t)+.3*q['sep']*ws+add('py')
     J=body(pl,py,S['ty'](t)-.7*q['sep']*ws+add('ty'),*(S['lean'](t)+np.array([-.75*sl,-.1*abs(sl)])*sw+np.array([q['fold']*wf,0])+add('lean')),S['roll'](t)+add('roll'))
-    ff=S['ff'](t)+np.array([.75,.1,.9])*q['kick']*kk+np.array([0,1,-1/12])*far*step(t,-.45,-.145); up=np.clip((ff[2]-3)/14,0,1); bf=S['bf'](t)+np.array([0,1,-step(t,.4,.54)/12])*far*step(t,-.235,-.1)
+    ff=S['ff'](t)+np.array([.75,.1,.9])*q['kick']*kk+np.array([0,1,-1/12])*far*step(t,-.45,-.145); up=np.clip((ff[2]-3)/14,0,1); bf=S['bf'](t)+np.array([0,1,-step(t,.4,.54)/12])*far*step(t,-.235,-.1)+add('bf')
     legs(J,(ff,S['fy'](t),S['fp'](t)),(bf,S['by'](t),S['bp'](t)),unit(face(S['fy'](t)*.5+py*.5)+Z*1.6*up),unit(face(S['by'](t)*.6+py*.4)))
     u,l,f=J['up'],J['sl'],J['sf']; k=S['split'](tl); a=S['set'](min(tl,-.35)); part=S.get('part',-.54); c=J['sc']+f*a[0]+u*a[1]+l*a[2]; c=c+Z*over(J,c,t)
     for s,sg,key in(('B',-1,'thr'),('F',1,'glv')):
