@@ -10009,7 +10009,7 @@ At one fixed set of places, so a change is the umpires' or hitters' own. These a
 | 5. Targets from seasons that hold still | yes | part 2; two seasons only, because the others moved |
 | 6. A second reader | theirs | |
 
-**Also for the ruling:** the sweepers' whiff floor (30.46) lies on today's own value (30.5 on 104 to 109, 30.8 on 110 to 121). An untouched engine passes it about 6 times in 10 on the first set. I moved nothing.
+**Also for the ruling:** the sweepers' whiff floor (30.46) lies on today's own value (30.5 on 104 to 109, 30.8 on 110 to 121). Rounds 1 to 3, whose sweeper whiffs sit level with today's, pass it 5 to 6 times in 10 on the first set. I moved nothing.
 
 ### 6. By-pitch card (`out/card.txt`; the point, today in brackets, MLB 2021 to 2026 lowest to highest)
 
