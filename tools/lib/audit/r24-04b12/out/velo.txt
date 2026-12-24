@@ -1,0 +1,21 @@
+mph of exit speed for a mph more on the four-seamer (standard error, pitchers)
+MLB, the same pitcher a year later, four-seamers  -0.140 (0.162) 391
+MLB, the same pitcher a year later, fastballs     -0.220 (0.130) 433
+MLB, the same pitcher a year later, off-speed     +0.005 (0.153) 382
+MLB, the same pitcher a year later, every pitch   -0.123 (0.097) 455
+MLB, across pitchers, four-seamers  -0.022 (0.032) 923
+MLB, across pitchers, fastballs     -0.042 (0.033) 998
+MLB, across pitchers, off-speed     +0.044 (0.034) 902
+MLB, across pitchers, every pitch   +0.029 (0.024) 1043
+today:104, across pitchers, four-seamers  -0.222 (0.028) 373
+today:104, across pitchers, fastballs     -0.193 (0.027) 395
+today:104, across pitchers, off-speed     +0.035 (0.037) 315
+today:104, across pitchers, every pitch   -0.084 (0.024) 404
+arm2:104, across pitchers, four-seamers  -0.167 (0.038) 340
+arm2:104, across pitchers, fastballs     -0.159 (0.034) 371
+arm2:104, across pitchers, off-speed     +0.066 (0.045) 323
+arm2:104, across pitchers, every pitch   -0.059 (0.031) 395
+T1:104, across pitchers, four-seamers  -0.211 (0.034) 362
+T1:104, across pitchers, fastballs     -0.213 (0.034) 387
+T1:104, across pitchers, off-speed     +0.022 (0.047) 311
+T1:104, across pitchers, every pitch   -0.100 (0.030) 405
