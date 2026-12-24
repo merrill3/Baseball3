@@ -1,0 +1,66 @@
+B: MLB [2024, 2025], umpires [2024, 2025]
+                                                         walks      strikeouts1st-pitch strikes      wOBA x1000
+  seasons, really                                         8.34           21.80           61.07          314.80
+  by its tables                                           8.32           21.85           61.05          314.48
+  all of MLB's parts                                      8.03           22.57           62.11          312.92
+  MLB [2024, 2025], really                                8.04           22.58           62.11          312.90
+MLB's version of one part, the change:
+  where pitches go                                -0.20 ± 0.02    +0.10 ± 0.02    +0.43 ± 0.07    -3.02 ± 0.18
+  the umpire                                      +0.04 ± 0.03    -0.61 ± 0.03    +0.36 ± 0.06    +2.36 ± 0.19
+  swings                                          -0.09 ± 0.04    +1.40 ± 0.04    +0.14 ± 0.07    -5.09 ± 0.12
+  whiffs a swing                                  +0.05 ± 0.00    -0.22 ± 0.12    +0.00 ± 0.00    -0.22 ± 0.44
+  fouls                                           -0.04 ± 0.04    -0.20 ± 0.12    +0.00 ± 0.00    +0.89 ± 0.28
+  contact quality                                 +0.00 ± 0.00    +0.00 ± 0.00    +0.00 ± 0.00    +5.30 ± 0.86
+  hit batters                                     -0.02 ± 0.01    -0.01 ± 0.00    +0.00 ± 0.00    +0.25 ± 0.07
+  added up                                        -0.28 ± 0.04    +0.47 ± 0.28    +0.94 ± 0.15    +0.47 ± 1.43
+  all together                                    -0.29 ± 0.05    +0.73 ± 0.28    +1.06 ± 0.16    -1.57 ± 1.44
+each part's fair share of the whole change (its effect averaged over every order):
+  where pitches go                                -0.19 ± 0.03    +0.24 ± 0.02    +0.47 ± 0.08    -3.47 ± 0.21
+  the umpire                                      -0.00 ± 0.03    -0.60 ± 0.03    +0.48 ± 0.06    +2.16 ± 0.19
+  swings                                          -0.02 ± 0.04    +1.55 ± 0.03    +0.11 ± 0.07    -5.58 ± 0.18
+  whiffs a swing                                  +0.02 ± 0.00    -0.17 ± 0.12    +0.00 ± 0.00    -0.37 ± 0.43
+  fouls                                           -0.06 ± 0.03    -0.27 ± 0.12    +0.00 ± 0.00    +0.43 ± 0.30
+  contact quality                                 +0.00 ± 0.00    +0.00 ± 0.00    +0.00 ± 0.00    +4.91 ± 0.80
+  hit batters                                     -0.03 ± 0.00    -0.02 ± 0.00    +0.00 ± 0.00    +0.35 ± 0.06
+all but one (what is left wrong if only this one stays ours: ours less MLB):
+  where pitches go still ours                     +0.18 ± 0.03    -0.37 ± 0.03    -0.50 ± 0.08    +3.86 ± 0.26
+  the umpire still ours                           +0.04 ± 0.03    +0.59 ± 0.03    -0.60 ± 0.06    -1.96 ± 0.20
+  swings still ours                               -0.05 ± 0.04    -1.69 ± 0.02    -0.09 ± 0.07    +6.01 ± 0.26
+  whiffs a swing still ours                       +0.01 ± 0.00    +0.14 ± 0.12    +0.00 ± 0.00    +0.45 ± 0.43
+  fouls still ours                                +0.09 ± 0.03    +0.35 ± 0.13    +0.00 ± 0.00    -0.07 ± 0.34
+  contact quality still ours                      +0.00 ± 0.00    +0.00 ± 0.00    +0.00 ± 0.00    -4.58 ± 0.75
+  hit batters still ours                          +0.03 ± 0.00    +0.03 ± 0.00    -0.00 ± 0.00    -0.45 ± 0.05
+pairs, the change:
+  where pitches go + the umpire                   -0.21 ± 0.03    -0.48 ± 0.04    +0.97 ± 0.11    -0.94 ± 0.28
+  where pitches go + swings                       -0.18 ± 0.04    +1.60 ± 0.03    +0.46 ± 0.11    -8.06 ± 0.25
+  where pitches go + whiffs a swing               -0.17 ± 0.02    +0.08 ± 0.14    +0.43 ± 0.07    -4.04 ± 0.50
+  where pitches go + fouls                        -0.26 ± 0.05    -0.08 ± 0.13    +0.43 ± 0.07    -2.38 ± 0.31
+  where pitches go + contact quality              -0.20 ± 0.02    +0.10 ± 0.02    +0.43 ± 0.07    +2.36 ± 0.93
+  the umpire + swings                             -0.09 ± 0.06    +0.79 ± 0.04    +0.56 ± 0.12    -2.86 ± 0.29
+  the umpire + whiffs a swing                     +0.08 ± 0.03    -0.84 ± 0.15    +0.36 ± 0.06    +2.15 ± 0.62
+  the umpire + fouls                              -0.01 ± 0.02    -0.80 ± 0.15    +0.36 ± 0.06    +3.24 ± 0.44
+  the umpire + contact quality                    +0.04 ± 0.03    -0.61 ± 0.03    +0.36 ± 0.06    +7.67 ± 0.88
+  swings + whiffs a swing                         -0.03 ± 0.04    +1.34 ± 0.12    +0.14 ± 0.07    -5.79 ± 0.49
+  swings + fouls                                  -0.10 ± 0.04    +1.28 ± 0.14    +0.14 ± 0.07    -4.56 ± 0.41
+  swings + contact quality                        -0.09 ± 0.04    +1.40 ± 0.04    +0.14 ± 0.07    -0.01 ± 0.86
+  whiffs a swing + fouls                          -0.05 ± 0.03    -0.65 ± 0.24    +0.00 ± 0.00    +1.21 ± 0.70
+  whiffs a swing + contact quality                +0.05 ± 0.00    -0.22 ± 0.12    +0.00 ± 0.00    +5.34 ± 1.09
+  fouls + contact quality                         -0.04 ± 0.04    -0.20 ± 0.12    +0.00 ± 0.00    +5.16 ± 0.90
+triples and fours that matter:
+  places + umpire + swings                        -0.22 ± 0.06    +1.01 ± 0.04    +1.06 ± 0.16    -6.06 ± 0.41
+  places + umpire + whiffs                        -0.18 ± 0.03    -0.51 ± 0.17    +0.97 ± 0.11    -1.95 ± 0.68
+  places + swings + whiffs                        -0.13 ± 0.04    +1.71 ± 0.14    +0.46 ± 0.11    -9.50 ± 0.57
+  umpire + swings + whiffs                        -0.03 ± 0.06    +0.72 ± 0.15    +0.56 ± 0.12    -3.53 ± 0.67
+  places + umpire + swings + whiffs               -0.17 ± 0.06    +1.11 ± 0.16    +1.06 ± 0.16    -7.48 ± 0.76
+  swings + whiffs + fouls                         -0.09 ± 0.04    +0.99 ± 0.24    +0.14 ± 0.07    -4.70 ± 0.79
+  places + umpire + swings + whiffs + fouls       -0.26 ± 0.06    +0.76 ± 0.29    +1.06 ± 0.16    -6.61 ± 1.03
+wOBA after each count x1000:    0-0    0-1    0-2    1-0    1-1    1-2    2-0    2-1    2-2    3-0    3-1    3-2
+  ours                          314    269    204    354    299    230    423    355    276    551    468    380
+  all MLB                       313    265    198    353    295    222    422    352    266    550    472    375
+  change, where pitches go     -3.0   -2.6   -2.9   -3.7   -3.1   -2.8   -4.7   -3.6   -2.5   -4.6   -4.2   -4.5
+  change, the umpire           +2.4   +5.1   +5.5   +0.3   +4.1   +5.0   -2.8   +2.9   +4.6   -5.3   +1.3   +3.4
+  change, swings               -5.1   -6.2   -6.0   -5.7   -7.2   -9.1   -5.3   -8.7  -11.4   -4.3   -5.6  -12.2
+  change, whiffs a swing       -0.2   +1.2   +3.0   -0.9   +0.0   +1.0   -1.3   -1.3   -1.4   -1.4   -2.3   -4.3
+  change, fouls                +0.9   +0.7   -0.8   +0.8   +0.8   -0.5   +0.5   +0.8   -0.2   -0.3   +0.1   +0.3
+  change, contact quality      +5.3   +0.1   -1.1   +9.4   +3.5   +1.2  +12.3   +6.5   +0.9  +13.3  +12.8   +8.0
+  change, hit batters          +0.2   +0.2   -0.1   +0.2   +0.2   +0.0   +0.1   +0.1   +0.1   -0.0   -0.0   -0.0
