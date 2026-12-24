@@ -48,6 +48,22 @@
 - Cost: no new screen; one news line per change, never the habits.
 - Other ways offered: a clock (each brain lasts some years, then a random new one); no people at all, the club's own settings drift.
 
+## The front office as people (being discussed)
+- **The owner's idea** (Dec 24): study real MLB front-office hierarchies and model them; "simulating front offices as well sounds fun".
+- **What a real one looks like** (from search summaries, pages not opened; to study properly): a president of baseball operations with the final say, a general manager under them at many clubs, assistant GMs, then directors. The Rays' page lists, among others, a president, an assistant GM, a director of amateur scouting, a director of baseball development and a research group ([Rays](https://www.mlb.com/rays/team/front-office)). A 2016 count from clubs' directories found only the Yankees, Dodgers and Rays with ten or more research staff ([FiveThirtyEight](https://fivethirtyeight.com/features/statheads-are-the-best-free-agent-bargains-in-baseball)).
+- **Claude's pushback:** don't copy the org chart. A person belongs in the game only if a decision of theirs shows on the field. Assistant GMs, analysts and layers of titles don't pass.
+- **Suggested: four chairs a club,** each tied to one thing the game already plans:
+  - **the head:** trades, free agency, contracts
+  - **the scouting director:** the draft
+  - **the farm director:** how prospects grow. *Clash:* coaches for player development come after the release (owner's choice, Session 53), so this chair waits with them.
+  - **the research chief:** how fast the club learns and picks up new ideas (C3)
+  - The last three are "the club's half", now made of people who change one at a time. This replaces the slow random drift with a cause.
+- **Who it is for** (open): (a) rivals only, behind the scenes; (b) the player's club too: the player is the head and hires the other three, after the release with C2; (c) the full org chart. Claude's pick: (b).
+  - Rules if (b): a decision only when a chair is empty; candidates shown by their visible record, never a skill rating (charter section 3: what a club has to judge carries fog); rivals can hire yours away; staff can do the hiring for a player who doesn't want it.
+  - Exploit: hiring and firing every year to fish for a star. Stop: a new director's effect takes years, and a contract is paid out.
+  - Check: 20 seasons with and without the chairs; if clubs' ups and downs look the same and playtesters can't name a director they cared about, drop them.
+- **The study** (suggested): the same MLB list as for heads, widened to scouting, farm and research directors at about 6 clubs (long-steady, rich, poor, often changing) from clubs' directories since about 2009. It answers who reports to whom, how long each lasts, and whether they leave with the head.
+
 ## Open questions
 - How far above 102 wins is acceptable.
 - What "the same fog" means: in today's design ratings are exact and computer clubs see true ones (DESIGN.md section 5; `docs/gameplay/charter.md` section 3).
