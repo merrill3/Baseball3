@@ -1,0 +1,3 @@
+#!/bin/sh
+# What ten points of Velocity, Raw Power, Barrel and Contact are worth, a build beside today's engine (worth12.js, paired games).   worthj.sh HEAD_COPY BUILD_COPY LEVERS.json|none OUT GAMES SEED,SEED     from the repo's root; 4 runs at a time; exit 1 if a limit is crossed by more than its error
+D=tools/lib/audit; mkdir -p "$4"; for s in $(echo "$6" | tr , ' '); do echo "$1 none head $s"; echo "$2 $3 build $s"; done | xargs -P 4 -L1 sh -c 'o='"$4"'/w-$2-$3.json; [ -s $o ] || node '$D'/r24-04b12/worth12.js $0 $1 '"$5"' $3 velocity,rawPower,barrel,contact > $o.t && mv $o.t $o' && python3 $D/r24-04b9j/worthj.py "$4" "$6"
