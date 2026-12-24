@@ -1,0 +1,23 @@
+check, swings that happened less worked out: -0.035 points
+as played
+   by count, in    -0.3  -0.1  -0.9  -0.3  -0.2  -0.8  -0.3  -0.2  -0.6  +0.1  -0.1  -0.5
+   by count, off   -0.2  -0.0  -0.1  -0.2  +0.0  -0.1  -0.4  -0.1  -0.0  -0.1  -0.3  +0.2
+   by type, off        +1.0  +0.1  +0.4  -0.8  -0.7  -1.2  -0.2  -0.1   average 0.65
+   by type, in         -0.2  +0.2  -0.2  +0.6  +0.2  +0.5  +0.3  +0.5   average 0.29
+   by type, off, two   -0.5  -0.2  -0.1  +0.7  +0.4  +0.8  +0.0  +0.2   average 0.42
+   by type, in, two    -0.6  +0.6  -1.3  +0.0  -0.9  -0.6  +0.6  +0.9   average 0.59
+   places (4b5 gates 4, 5, 6): -1.14 +0.01 -0.21
+new levers, the same pitches
+   by count, in    -0.2  -0.1  -0.1  -0.2  -0.2  -0.8  -0.1  -0.2  -0.8  +0.0  -0.1  -0.8
+   by count, off   -0.2  -0.0  -0.0  -0.1  +0.1  -0.1  -0.4  -0.1  -0.0  -0.2  -0.5  +0.2
+   by type, off        +1.0  +0.1  +0.4  -0.9  -0.6  -1.2  -0.1  -0.2   average 0.65
+   by type, in         -0.2  +0.2  -0.1  +0.6  +0.3  +0.7  +0.4  +0.5   average 0.32
+   by type, off, two   -0.5  -0.1  -0.1  +0.6  +0.5  +0.8  +0.1  +0.1   average 0.41
+   by type, in, two    -0.6  +0.6  -1.3  +0.0  -0.7  -0.4  +0.6  +0.9   average 0.57
+   places (4b5 gates 4, 5, 6): -1.13 +0.04 -0.18
+   whiffs: played  21.2  13.2  22.6  32.7  31.1  31.0  30.2  34.0 
+   new levers      21.2  13.2  22.6  32.7  31.1  30.9  30.2  34.0 
+   and new reach   21.5  13.5  22.8  32.8  31.4  31.3  30.2  34.1 
+   aimed at        21.5  13.5  22.8  32.8  31.4  31.3  30.2  34.1
+   walks, strikeouts looking, swinging: played [ 8.46  4.82 17.42] | new levers [ 8.45  4.81 17.42] | and reach [ 8.45  4.81 17.57] together 22.38
+{"CPU.swing.line": [[-0.0791, -0.0041, 0.1024], [-0.0542, 0.0084, 0.1732], [-0.0658, 0.021, 0.2073], [-0.2701, -0.0235, 0.2337]], "CPU.swing.take": [[0.4537, 0.1365, 0.0225], [0.2898, 0.1164, 0.0342], [0.3115, 0.112, 0.0343], [0.8308, 0.1561, 0.0394]], "CPU.swing.type": {"FF": {"lean": -0.0818, "two": -0.0, "take": 0.694}, "SI": {"lean": -0.0914, "two": -0.1495, "take": 1.023}, "FC": {"lean": -0.061, "two": -0.0, "take": 0.658}, "SL": {"lean": 0.0821, "two": -0.0, "take": 1.035}, "ST": {"lean": 0.0796, "two": 0.0, "take": 1.696}, "CU": {"lean": 0.1598, "two": -0.0, "take": 2.224}, "CH": {"lean": 0.0957, "two": 0.0, "take": 0.768}, "FS": {"lean": 0.1337, "two": 0.0, "take": 0.714}}, "TYPE.FF.reach": 1.0323, "TYPE.SI.reach": 1.2761, "TYPE.FC.reach": 1.1015, "TYPE.SL.reach": 1.014, "TYPE.ST.reach": 1.1377, "TYPE.CU.reach": 1.1038, "TYPE.CH.reach": 1.0937, "TYPE.FS.reach": 1.0393}
