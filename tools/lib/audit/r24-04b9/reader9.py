@@ -9,4 +9,5 @@ for a in ('head', 'build'):
     for g, k, x, y, n, w in G:
         v = np.tensordot(W, np.array([j[k] for j in J], float), 1); d = 100 * (v[..., x] - v[..., y]) / v[..., n]; w = np.array(N[k][w], float); A[g, a] = abs(d) @ w / w.sum(); put(g + ' mean', a, 100 * A[g, a] / A[g, 'head']); put('r ' + g + ' mean, points', a, A[g, a])
         for i, c in enumerate(N[k]['names']): put(f'{g} {c}', a, abs(d[:, i])); put(f'r {g} {c}, signed', a, d[:, i])
+for t in ('SI', 'FC'): r['1 off ' + t] = r[f'r9 miss {t} off']   # the architect's guard
 print(json.dumps(r))

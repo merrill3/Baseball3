@@ -58,3 +58,19 @@ Every line together, those five aside: 80 % drawn straight, 43 % with that luck 
 - In the guards: 10 to 30 ladder values move out of their bands, most of them the two-strike and place rows: 65 %.
 
 ## Rounds (written as they are played)
+
+**Round 1** (`out/b1.txt`, `w1.txt`, `f1.txt`; 12 seasons an arm, seeds 104 to 115). Nothing passes yet.
+
+| | Misses by place, % of today | Fouls by type | In play by type | By strikes: fouls, in play | Lines missed |
+|---|---|---|---|---|---|
+| both (`b1`) | 47 | 48 | 57 | 44, 55 | 10 |
+| misses alone (`w1`) | 36 | | | | 5 |
+| fouls alone (`f1`) | | 37 | 50 | 46, 62 | 10 |
+
+- The arithmetic held to a few tenths of a point on most cells. Two things it couldn't see: a thin sample's own luck in the first numbers, and **ground balls** (average miss 1.62 to 1.66, limit 1.62): a wider spread in all counts makes fewer curves and sliders ground balls. So the common factor must be smaller.
+- From now on (`next9.py`) the arithmetic gives only the change from a played round.
+- **Fouls: the group changes, not the count.** Sinkers' own number becomes one for every type but four-seamers, sliders and changeups: the two-strike number took all of them too low.
+- **Both layers can't hold with four foul numbers** (fouls off the zone: sliders 3.5 points off, limit 2.8; sinkers 1.7, limit 1.0). With a fifth, the fair core narrowing off the plate, every line holds by 1.8 standard errors or more. Asked of the architect; `points/b2-asked.json` waits for the answer.
+- Hitters' spread and worth, today and the arms: misses 5.85, 5.90 to 5.96; strikeouts 5.91, 5.95 to 5.99; Contact's worth 11.5, 12.1 to 12.4 (standard error 0.4 to 0.6). Nothing stretched.
+
+**Round 2:** `w2` and `f2`, each layer alone.

@@ -33,7 +33,7 @@
 -    const core = fair * Math.max(0, 1 - S.timeFoul * v * v);
 +    // By type, and with two strikes (R2.4 step 4b9, SWING.fairShare): the fair core x this share. Only what is fair moves: a ball met
 +    // inside it is as well hit as one met at the same share of the old core (offQ below).
-+    const F = S.fairShare, fs = F ? F[pitch.type] * (two ? F.two : 1) : 1;
++    const F = S.fairShare, fs = F ? F[pitch.type] * (two ? F.two : 1) * (F.off ? Math.exp(-F.off * clamp((B3.data.zoneEdge(pitch.x, pitch.z) + 0.3) / 0.6, 0, 1)) : 1) : 1;
 +    const core = Math.min(radius, fair * fs * Math.max(0, 1 - S.timeFoul * v * v));
      // R2.2s: the quality offset (quality, above) inside the band the ball landed in; it, not off, sets the contact's quality below.
      // SWING.qualityBand 'band' (the plan's, built): off decides foul or fair, then maps inside its band. 'contact' (the variant, off by
