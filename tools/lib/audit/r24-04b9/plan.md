@@ -17,7 +17,7 @@
 2. `TYPE.chase` free for sinkers and cutters, because it is the cause there. One guard with it, `1 off SI` and `1 off FC`: misses off the zone no farther from MLB than today beyond noise. If that guard alone can't hold with the two numbers, it is printed and doesn't stop the step.
 3. Balls in play by type: the average gap at most **60 %** of today's, not 50, still with no type farther. The reason: balls in play are what misses and fouls leave over, and the reach check put them on the 50 % limit, so half would be a coin toss by design. Misses by place and fouls by type stay at half.
 
-*Said plainly: I read this message only at 19:59, after round 1 had begun (19:57). Seven seasons of the old numbers for both layers and for misses alone were finished or half played. I had read none of them; I stopped the queue, threw them away and changed the rule and the two arms. The arm for fouls alone doesn't change and its seasons stand.*
+*Said plainly: I read this message only at 19:59, after round 1 had begun (19:57). Four seasons with new numbers were finished and four half played. I had read none of them; I stopped the queue, threw them away, and changed the rule and the two arms that hold misses. The arm for fouls alone keeps its numbers but is played again from the start, because the probe now also writes down Barrel and a season carries its copy's stamp.*
 
 ## 2. The rule
 `mkrule9.py` writes three files: `rule.json` (both layers), `rule-w.json` (misses alone: fouls and balls in play are printed), `rule-f.json` (fouls alone: the average miss by place is printed).
