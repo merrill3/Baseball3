@@ -11279,7 +11279,7 @@ Read on round 3, the brief's best.
 **What this step was for is mended,** on fresh seasons too: swings by type, sinkers with two strikes (14.9 points of miss to 0.05), and misses by strikes.
 
 ### 2. Sliders' run value, the line the brief worried about
-- **Mended:** from 86 % alone in the second trial's round 4 to 99 % or more.
+- **Mended:** from 86 % alone in the second trial's round 4 to 98 % or more.
 - **The lever was their lean, not `reach`:** each chase more is worth more to the pitcher. Their lean went from 0.088 to 0.074 ft.
 - **What it cost:** sliders are chased a little less than MLB's hitters chase them (about 1 point; today 4). Whiffs didn't suffer: 33.3, MLB 33.5.
 
