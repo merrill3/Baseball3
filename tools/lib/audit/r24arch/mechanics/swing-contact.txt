@@ -1,0 +1,15 @@
+hitter-seasons 1096 pairs 540 hitters 330
+usual change {'attack': np.float64(1.83), 'tilt': np.float64(1.49), 'length': np.float64(0.14), 'pull': np.float64(2.1), 'front': np.float64(1.61)} | between hitters {'attack': 3.49, 'tilt': 3.9, 'length': 0.39, 'pull': 4.03, 'front': 3.27} | season to season r {'attack': np.float64(0.86), 'tilt': np.float64(0.93), 'length': np.float64(0.94), 'pull': np.float64(0.86), 'front': np.float64(0.88)}
+between hitters, r:
+        batspeed  whiff    ev    la  xwoba     k
+attack      0.08   0.42  0.14  0.57   0.10  0.40
+tilt       -0.08   0.18  0.05  0.16   0.19  0.23
+length      0.56   0.36  0.30  0.26   0.13  0.28
+pull       -0.02   0.01 -0.03  0.00   0.03  0.04
+front       0.07   0.03  0.03  0.37  -0.05  0.06
+batspeed  attack -0.07 (-1.4) | tilt -0.10 (-2.3) | length +0.42 (+9.2) | pull +0.01 (+0.4) | front +0.22 (+4.7) | either way 0.36 (+2.7)
+whiff     attack +1.35 (+8.6) | tilt +0.05 (+0.4) | length +0.27 (+2.1) | pull +0.08 (+0.6) | front -0.32 (-2.3) | either way -0.61 (-1.0)
+ev        attack +0.26 (+2.7) | tilt +0.02 (+0.2) | length +0.04 (+0.5) | pull -0.04 (-0.5) | front +0.02 (+0.3) | either way 0.72 (+3.1)
+la        attack +0.58 (+3.6) | tilt +0.10 (+0.7) | length +0.21 (+1.6) | pull +0.01 (+0.1) | front +0.86 (+5.6) | either way 0.58 (+0.9)
+xwoba     attack +1.99 (+1.4) | tilt +2.32 (+1.9) | length -2.35 (-1.7) | pull -0.15 (-0.1) | front +0.53 (+0.4) | either way 0.48 (+0.0)
+k         attack +1.24 (+6.2) | tilt +0.29 (+1.6) | length +0.27 (+1.5) | pull -0.11 (-0.8) | front -0.27 (-1.6) | either way 0.37 (+0.1)
