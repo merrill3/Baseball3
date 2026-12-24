@@ -1,6 +1,6 @@
 {
  "schema": "b3-seeds/1",
- "note": "Season seeds and who read them. Spent: played and read, so no judge may use them (fitting and tests may). Reserved: never read, kept out on purpose. A seed in neither list is free: no use was found in state.md or tools/lib/audit on Dec 23, 2026 (76-78, 94-96, 100, 209 and up). After a judge, add its seeds here in the same commit as its verdict. League seeds with no games (gate 7's 101-130) don't count.",
+ "note": "Season seeds and who read them. Spent: played and read, so no judge may use them (fitting and tests may). Reserved: never read, kept out on purpose. A seed in neither list is free: no use was found in state.md or tools/lib/audit on Dec 23, 2026 (76-78, 94-96, 100, 233 and up). After a judge, add its seeds here in the same commit as its verdict. League seeds with no games (gate 7's 101-130) don't count.",
  "spent": [
   { "seeds": "1-9", "by": "the old base (base-r23) and every R2.3 packet's fit and judge", "log": "300 and on" },
   { "seeds": "10-36", "by": "the league line's reshuffle test (201); then r5 10-12, r6 13-18, j3b3 19-30, j3s2 31-36", "log": "201, 319, 335, 346, 375, 377" },
@@ -14,7 +14,8 @@
   { "seeds": "104-148", "by": "R2.4a: movement's fits and both judges (113-124, 125-148); then the sweeper's fit; R2.4 step 3's trial (104-121) and its reader (122-127)", "log": "418 to 438, 445, 461, 467" },
   { "seeds": "149-160", "by": "R2.4b, the sweeper's judge", "log": "445" },
   { "seeds": "161-184", "by": "R2.4 step 3, the arsenals' judge", "log": "470" },
-  { "seeds": "185-208", "by": "R2.4 step 4, pitch choice's judge", "log": "474" }
+  { "seeds": "185-208", "by": "R2.4 step 4, pitch choice's judge", "log": "474" },
+  { "seeds": "209-232", "by": "R2.4 step 4b, zone % by count's judge", "log": "477" }
  ],
  "reserved": [
   { "seeds": "79-90", "by": "never read (kept back by the contact pass)", "log": "407" },
