@@ -10616,3 +10616,6 @@ Merged; `js/` unchanged. **The build was rehearsed here on a scratch copy** (`tr
 - The other guards are running; their results go into the build's brief.
 
 **With the reader (481b's place, now 482b).** Open for the ruling after it: chases by pitch type getting worse until 4b8 (splitters, sinkers, curves), strikeouts looking (23.2 to 21.5 %, MLB 23 to 24), the judge's length (24 seasons, 233 to 256, look right: 92 % against 86), the time guard's noise.
+
+## 482b. DRAFT: The second reader on step 4b5's trial (Dec 24, 2026; a cloud session on `claude/r24-04b5-reader`)
+**Draft verdict: build it as it is, judge on 24 seasons.** Still to come: the time guard, a rerun of what Command and Discipline are worth. Numbers so far are in `tools/lib/audit/r24-04b5/reader/out/`.
