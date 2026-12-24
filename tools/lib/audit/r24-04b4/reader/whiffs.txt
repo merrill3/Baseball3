@@ -1,0 +1,3 @@
+MLB's whiffs off two edges                                      whiffs +0.31 points; walks -0.00, strikeouts +0.20
+MLB's whiffs off two edges and just inside or beside a corner   whiffs +0.91 points; walks +0.01, strikeouts +0.54
+MLB's whiffs everywhere                                         whiffs +0.55 points; walks +0.04, strikeouts +0.15

@@ -1,0 +1,4 @@
+today-114 1852 values, 0 differ [] | gate sums the same
+today-117 1852 values, 0 differ [] | gate sums the same
+point-114 1852 values, 0 differ [] | gate sums the same
+point-117 1852 values, 0 differ [] | gate sums the same

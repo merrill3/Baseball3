@@ -16,9 +16,9 @@
 | 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | **done, shipped on try 1** (474, 474a) |
 | 4b | Pitches in the zone by count | With the new mix, does each count see as many pitches in the zone as MLB's? | ship; `04b-strikes.md` | 473 | **done, shipped on try 1** (477, 477a) |
 | 4b2 | Aim by pitch type | Can pitches end up where MLB's do by type and side **without losing the zone % behind in the count**, which stopped four builds in R2.3 (475)? | `04b2-aim.md`; **measure only:** a reach check, targets done and read (478 to 478c); **the engine half is in: no** (479, walks miss by 0.03; read in 479b, ruled in 479c). **Not built.** Goes on in 4b5 | 351, 361, 329; in by 459 (2.5 in and 2.8 in off, limit 1) | after 4b; **R2.3 used 4 tries** |
-| 4b4 | The zone's round corners | Do hitters and the umpire treat a pitch just off a corner as MLB's do? | ship; `04b4-corners.md` | 479b, 479c | **the trial says no** (480: corners fit, walks go over); its reader is out (480b); folds into 4b5 (480a); 0 of 2 |
+| 4b4 | The zone's round corners | Do hitters and the umpire treat a pitch just off a corner as MLB's do? | ship; `04b4-corners.md` | 479b, 479c | **the trial says no** (480: corners fit, walks go over); its reader agrees (480b); **folded into 4b5** (480a, 480c); 0 of 2 |
 | 4b5 | The aim and the corners, together | 4b2's and 4b4's questions as one, with pitches off two edges as a target | measure, then **one build, only if one point meets every target at once** (owner's OK, Dec 24); if it misses, aim closes for R | 479c, 480a | after 4b3 |
-| 4b3 | The counts, measured | In **each of the 12 counts**, how far is the game from MLB in: the called zone, swings in and off the zone, whiffs, contact quality, and wOBA after the count (479f's chain, run on both)? What is worth fixing, in what order? | **measure and plan; nothing is built**; a second reader | 476b, 476c, 479f; split Dec 24 on the owner's question | **next, once 480 is in, before 4b5** (479h): it also shows which faults cancel each other |
+| 4b3 | The counts, measured | In **each of the 12 counts**, how far is the game from MLB in: the called zone, swings in and off the zone, whiffs, contact quality, and wOBA after the count (479f's chain, run on both)? What is worth fixing, in what order? | **measure and plan; nothing is built**; a second reader | 476b, 476c, 479f; split Dec 24 on the owner's question | **out** (`04b3-counts.md`, report 481), before 4b5: it also shows which faults cancel each other |
 | 4b6 | Umpires by count | Is the called zone as big as MLB's in each count? | ship (**the owner's OK**, Dec 24: "Yup, match mlb on umpires and swings by count"; it replaces two Session 18 choices, with 4b7) | 4b3 | 0 of 2; after 4b3 |
 | 4b7 | Hitters' swings by count | Do hitters swing in and off the zone as often as MLB's in each count? | ship (the same OK) | 4b3 | 0 of 2; after 4b6 |
 | 4c | The platoon edge | Is facing the opposite hand worth to a hitter what it is in MLB? (ours is about half) | measure first, then ship | new, 460 | 0 of 2 |
@@ -86,6 +86,8 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 ## 3. Loose ends, each with a home (nothing is dropped by silence; the review checks this table)
 | Loose end | From | Home |
 |---|---|---|
+| **Whiffs around the zone's edges:** off two edges MLB 56 % of swings, ours 40; just inside a corner 31 against 22 | 480b | 4b3 sizes it and gives it a step |
+| League lines use different years for MLB (walks 2021-25, first-pitch strikes 2024-25, umpires 2025-26) | 480b | 4b3 lists them; ruled before 4b5 |
 | Use by type fitted once by the sweeper, again after arsenals and after choice | 443 | 1, 3, 4 |
 | Fastballs down 4.3 points with runners in scoring position (`spec.md` 52, signed off, never built) | X3 | 2, 4 |
 | The sinker's platoon factor (X3's other pass) | 442 | 2, 4 |

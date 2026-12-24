@@ -1,0 +1,5 @@
+base (walks, strikeouts, first-pitch strikes) [8.535369635464587, 23.218369311296524, 61.84687141100807]
+limits [2.   2.62 3.37 2.   2.   2.   0.72 3.02] | today [ 9.97  1.64 16.91 13.87  1.1   9.97  0.99  2.26 -0.41 -0.65 -0.04] | today with each edge on its own [ 2.26  0.92  9.81  1.32 -2.27  0.75 -1.96 -0.3   1.16 -0.73 -1.58]
+best of four starts each, read on the whole season:  gates 1..7b | walks, strikeouts, first-pitch strikes against today | worst gate over its limit
+round both   [0.48, 0.026, 1.014, 0.143, 1.078] | +0.17 +2.60 +1.40 -1.86 +1.54 +0.16 +0.54 +1.63 | -0.10 -0.89 -0.55 | 0.99
+mix   both   [0.505, 0.03, 0.9, 0.013, 0.93] | +0.04 +2.79 +0.15 +2.08 -0.70 +2.60 -0.98 +1.43 | +0.44 -0.76 -0.48 | 1.36
