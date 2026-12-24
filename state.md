@@ -12571,48 +12571,44 @@ Most cells near MLB. Low four-seamers go 1 to 2 points farther away, and changeu
 - **It counts as 4b9's second try.** A failed read brings the third-try rule.
 - **In three packets, so none is overloaded:** 1, the swing, with a look at balls met far in front and the joint rule (report 495); 2, the ball (496); 3, the check and the read (497). Each stops at its own gates. Brief: `docs/overhaul/r24/04b9j-swing-ball.md`.
 
-## 495. The swing and the ball, packet 1: the swing nearly holds. Every gate on height, place and fouls is met, but strikeouts land at 21.9, under the floor of 22.0 (Dec 24, 2026; a cloud session on `claude/r24-04b9j-1`)
-**Verdict: stopped at the gates, as the brief says.** The second setting (`j2`, four seasons) meets every *average* the packet asks for. It misses on **strikeouts, 21.92 against 22.0**, and four single lines miss narrowly. A third setting (`j3`) mends all of these *by arithmetic*. **It has not been played:** the 8 seasons are used up.
+## 495. The swing and the ball, packet 1: the swing is found. Misses, fouls and strikeouts sit where MLB's do on the third setting; one average lands on its line, 50.4 against 50, inside its noise (Dec 24, 2026; a cloud session on `claude/r24-04b9j-1`)
+**Verdict: ready for packet 2, with one line open.** The third setting (`j3`, four seasons) meets every gate of the packet but one: **balls in play by strikes, 50.4 % of today's gap against 50.** That line's own error over four seasons is 12 points, so four seasons can't settle it. **Strikeouts are 22.42 %** (22.45 today, same seeds).
 
 **Are balls met far in front the reason sweepers and curves get too good? No.** They are 18 % of it. **Pop-ups are the larger reason** (64 %), and today's engine has them too.
 
 *Measured* unless marked *arithmetic*, *hypothesis* or *judgment*. `js/` is unchanged.
 
+**Already ruled by the architect today:** run value by type at most 0.20 on average and 0.35 for any one type, sinkers too; pop-ups join the rule; packet 2 may use the two ball levers (part 4); `SWING.contactAll` is free, on conditions (part 3); four more seasons, 112 to 115.
+
 🚩 **To rule:**
-1. **Does packet 2 start from `j3` unplayed** (my pick: its first seasons show strikeouts anyway), or do you grant four more seasons to play it first?
-2. **`SWING.contactAll` is freed, from 1 to 1.9.** The brief didn't name it. Without it the path breaks the guard on how far apart hitters are in strikeouts (part 3). I wrote to you before the fit.
-3. **The limit on run value by type.** My pick: 0.20 on average, 0.35 for one type. `rulej.json` holds 0.20 as a placeholder.
-4. **Homers by type can't be held "no farther than today"** (part 6). I wrote 0.7 a type and 0.45 on average; the size is a judgment.
+1. **Sinkers against the 0.35.** About 0.15 of their gap is extra balls that hitters take, which no lever of this step touches. Packet 2 has to do all of its work on the other 0.3 to 0.4 (part 4).
+2. **`contactAll` can't bring both spreads back at once.** At 1.9 hitters are as far apart in misses as MLB's, but still 0.4 short in strikeouts. My pick: leave it near 2 and go by misses.
+3. **Homers by type can't be held "no farther than today"** (part 6). I wrote 0.7 a type and 0.45 on average; the size is a judgment.
+4. **Pop-ups for sliders:** "no farther than today" leaves them 0.3 points each way, because today's happen to sit on MLB's. My pick: allow 1 point. The rule has your wording for now.
 5. **I left out one of 493's guards:** four-seamers' and changeups' run value no farther than today. The new limits cover both types, but more loosely.
 
 ### 1. The gates
-Today and `j1` are seasons 104 to 107, `j2` is 108 to 111. `j3` is worked out on `j2`'s swings.
+Four seasons each: today and `j1` on 104 to 107, `j2` on 108 to 111, **`j3` on 112 to 115**. 12 seasons in all, the most allowed.
 
-| | Today | `j1` | **`j2`** | `j3` (*arithmetic*) | Gate |
+| | Today | `j1` | `j2` | **`j3`** | Gate |
 |---|---|---|---|---|---|
-| Misses by height and type | 5.89 | **3.03** | 2.69 | 2.7 | at most 3.0 |
-| Fouls of contact | 5.09 | 2.03 | 2.24 | 2.0 | 3.4 |
-| Side of the ball fouled | 29.0 | 8.9 | 8.5 | 8.3 | 13 |
-| Four-seamers just inside the bottom, % | 23.6 | 16.1 | 16.8 | 16.8 | 18 |
-| High edge, just off and just in | -4.3, -6.7 | **+2.3**, +1.4 | +0.8, 0.0 | +1.0, +0.4 | within 2 |
-| Sinkers, an inch more rise: top, bottom | -0.9, -0.8 | +2.5, -1.3 | +2.0, -1.1 | not worked out | up, down, 3 errors (they have 8 or more) |
-| 4b9: misses by place, % of today's | 100 | 31 | 27 | 23 | 50 |
-| 4b9: fouls and balls in play by type | 100, 100 | 32, 47 | 46, 50 | 39, 46 | 50, 60 |
-| 4b9: fouls and balls in play by strikes | 100, 100 | 26, **58** | 33, 24 | 21, 39 | 50, 50 |
-| **Strikeouts, %** | 22.03 (22.32 on `j2`'s seeds) | 22.17 | **21.92** | about 22.1 to 22.5 | 22.0 to 22.8 |
-| Hitters apart in strikeouts, points | 5.89 | **4.50** | 5.31 | about the same | 5.07 or more on 104 to 107 |
+| Misses by height and type | 5.89 | **3.03** | 2.69 | 2.83 | at most 3.0 |
+| Fouls of contact | 5.09 | 2.03 | 2.24 | 1.97 | 3.4 |
+| Side of the ball fouled | 29.0 | 8.9 | 8.5 | 8.2 | 13 |
+| Four-seamers just inside the bottom, % | 23.6 | 16.1 | 16.8 | 17.1 | 18 |
+| High edge, just off and just in | -4.3, -6.7 | **+2.3**, +1.4 | +0.8, 0.0 | +1.7, +0.9 | within 2 |
+| Sinkers, an inch more rise: top, bottom | -0.9, -0.8 | +2.5, -1.3 | +2.0, -1.1 | +2.0, -0.8 | up, down, 3 errors (`j3`: 11 and 6) |
+| 4b9: misses by place, % of today's | 100 | 31 | 27 | 24 | 50 |
+| 4b9: fouls and balls in play by type | 100, 100 | 32, 47 | 46, 50 | 34, 47 | 50, 60 |
+| 4b9: fouls and balls in play by strikes | 100, 100 | 26, **58** | 33, 24 | 15, **50.4** | 50, 50 |
+| **Strikeouts, %** | 22.03 | 22.17 | **21.92** | 22.42 | 22.0 to 22.8 |
+| Strikeouts less today's, same seeds | | +0.13 | **-0.41** | -0.03 | |
 
-**Single lines missed:**
-- **`j1`:** curves in play off the zone, 1.042 against 1.029.
-- **`j2`:** misses just under the zone (2.03 against 1.97), sinkers off the zone (1.42 against 1.29), whiffs on cutters (+0.2 over) and curves (0.2 under), and strikeouts together (0.04 past). `j3` puts each back at 2.8 errors of room or more, except whiffs, which come inside by 0.2 to 0.4.
-- Ground balls, launch, homers and run value by type miss in both. They are packet 2's.
-
-**Strikeouts at 21.92 are the setting, not luck.** Against today on the same seeds, `j2` was lower by 0.41, 0.44, 0.46 and 0.31. Over many seasons it would sit near 21.8, since today's 24-season mean is 22.23.
-
-**Where arithmetic and play agree, and where they don't:**
-- They agree on misses by height (2.74 worked out, 2.69 played), fouls (2.17, 2.24) and the side of the ball (8.6, 8.5).
-- **They don't agree at two strikes.** From `j1` to `j2` the sums gave +0.1 points of misses and -0.1 of fouls; play gave -0.3 and -0.7. **I don't know why.** The hitters who reach two strikes hardly changed.
-- So `j3` aims at what was *played*. Run count by count, it gives 0.30 more strikeouts than `j2`. The same sum missed 0.4 of the way from `j1` to `j2`, so **treat 22.1 to 22.5 as rough**.
+- **Every single line of 4b9's places, fouls and strikes holds in `j3`.**
+- **Balls in play by strikes** ran 52, 54, 13 and 76 by season; in the three settings together 58, 24 and 50. At 24 seasons its error would still be about 5 points. **Watch it.**
+- **Other lines `j3` misses that aren't the ball's:** whiffs on sweepers, 0.2 over (one season scatters 0.8), and changeups' line t2 by 0.01.
+- **`j2` failed on strikeouts, and it wasn't luck:** 0.31 to 0.46 under today in all four seasons. The arithmetic hadn't seen it: at two strikes it gave +0.1 points of misses where play gave -0.3. **I don't know why.** `j3` was aimed at what was *played*.
+- Ground balls, launch, homers, pop-ups, run value and runs (4.27 against 4.29) miss in `j3`. They are packet 2's.
 
 ### 2. Which of 4b9's numbers the path makes needless
 Same fit with and without each number (`out/fits.txt`; *arithmetic*).
@@ -12631,11 +12627,31 @@ Same fit with and without each number (`out/fits.txt`; *arithmetic*).
 **28 numbers became 25,** and `contactAll` makes 26.
 **Watch:** sinkers' `chase` goes from 0.7 to 4.0 and cutters' to 3.4. The edges move inward to match, so the two mostly cancel. It fits, but such large numbers could behave oddly on extreme pitches. I didn't look.
 
-### 3. The clash I found: the path against how far apart hitters are
-- Today the bat aims at the ball, so a miss depends on the hitter's own scatter. With the path, the bat's middle often passes off the ball, and then the hitter's own scatter matters less.
-- **Hitters apart in strikeouts:** MLB 5.59, today 5.89, 494's P3 4.77, `j1` 4.50.
-- **What ten points of Contact are worth in strikeouts** (2,700 paired games): -3.0 today, -2.0 in `j1`, **-2.6 in `j2`**. In runs +0.27, +0.27 and +0.32 (errors 0.03 to 0.08).
-- **The cure:** Contact reaches further into the part of the scatter that grows with place.
+### 3. The clash: the path against how far apart hitters are
+Today the bat aims at the ball, so a miss depends on the hitter's own scatter. With the path, the bat's middle often passes off the ball, and the hitter's scatter matters less. Contact now reaches further into the part of the scatter that grows with place (`contactAll`, 1 to 1.9).
+
+| | MLB | Today | P3 | `j1` (at 1) | `j2` (1.9) | **`j3`** (1.9) |
+|---|---|---|---|---|---|---|
+| Hitters apart in strikeouts, points | 5.59 | 5.89 | 4.77 | 4.50 | 5.31 | **5.19** |
+| **Apart in misses a swing, luck out** | **5.87** | 5.86 | 4.82 | 4.71 | 5.90 | **5.66** |
+| Best and worst third, misses in the zone, % | 12.4, 21.9 | 11.1, 21.8 | 12.6, 21.3 | 13.5, 21.8 | 12.8, 22.9 | **13.0, 23.1** |
+| Best and worst third, off the zone | 34.8, 52.0 | 39.7, 52.9 | 38.5, 48.8 | 38.7, 48.8 | 36.9, 50.6 | **37.3, 50.7** |
+
+- **The worst hitters aren't hopeless off the plate:** they miss 50.7 % there, MLB's worst third 52.0. Over half a foot off, 70.6 against 78.6.
+- MLB here is 784 hitter-seasons of 300 swings or more. Half of a hitter's swings choose the third, the other half are measured, so luck doesn't widen the gap.
+- **In strikeouts it stays 0.4 under your aim** (5.59 to 5.89), though inside 4b8's guard. Going higher would push misses past MLB's.
+
+**What ten points of a rating are worth** (6,000 paired games each):
+
+| | Runs a game: today | `j3` | Strikeouts, points: today | `j3` |
+|---|---|---|---|---|
+| **Contact** | +0.26 (0.03) | +0.30 (0.06) | -3.0 | -2.6 (`j1`: -2.0) |
+| Barrel | +0.16 (0.04) | +0.12 (0.04) | -0.1 | 0.0 |
+| Raw Power | +0.20 (0.06) | +0.32 (0.07) | +1.7 | +1.0 |
+| Velocity | -0.32 (0.03) | -0.19 (0.08) | +2.6 | +2.2 |
+
+- **Contact is inside your third** (16 % more in runs, 15 % less in strikeouts).
+- **Raw Power (60 % up) and Velocity (39 % down) lean past their limits.** The errors still reach back inside, and the ball isn't fitted yet. Packet 2 should look first at Velocity: at least three quarters is asked.
 
 ### 4. The look: balls met far in front
 **Run value a 100 pitches, ours less MLB, each less its mean** (P3, four seasons; every row under the first is *arithmetic*):
@@ -12653,10 +12669,24 @@ Same fit with and without each number (`out/fits.txt`; *arithmetic*).
 - **Front fly balls:** 78 mph, MLB's 88. The loss is "along the bat", through the swing's timing, and then the timing loss itself. Not depth; off centre only 2 points. Mending both adds **0.18 homers a team-game** (P3 stands at 1.04).
 - **The catch:** front *grounders* are already too hard (77 mph, MLB 69) and would go to 91.
 - **Pop-ups:** 16 % of curves in play and 20 % of sweepers (MLB 7 and 13). Launch angle counts the miss in inches, and our curves stay fair over a wider core (2.25 inches, four-seamers 1.44), so their launch spreads 37 degrees (MLB 27). *Hypothesis:* that this is the cause; nothing was played.
+- **Sinkers, what is left** (`parts.py`, + good for the hitter; MLB's worth of each event at each count):
+
+| | Balls taken | Called strikes | Misses | Fouls | Hit batters | **In play** | Together |
+|---|---|---|---|---|---|---|---|
+| P3 | **+0.16** | +0.01 | +0.06 | -0.02 | -0.05 | **+0.38** | +0.54 |
+| `j3` | **+0.15** | +0.02 | +0.12 | -0.04 | -0.05 | **+0.36** | +0.56 |
+
+  - **Balls in play are packet 2's.** Balls taken belong to neither packet: 33.5 to 33.9 % of our sinkers are taken for balls, 31.8 % of MLB's. Today's engine has it too (+0.15). It lies in where sinkers are thrown and who swings at them.
+  - So the mends' +0.29 is about half balls taken. *Judgment:* 0.35 can be met, with little to spare.
+
+**The two ball levers, against MLB where nothing suggested them** (`levers.py`):
+- **Launch in shares of the core: MLB agrees, clearly.** At the same cleanness of contact, MLB's curves spread their launch as four-seamers do: 1.07, 1.01, 0.99, 1.00 and 0.96 times, from the worst fifth to the cleanest. Ours: 1.72, 1.48, 1.35, 1.26 and 1.15. MLB has no measured offset, so I used the share of the swing's most speed.
+- **Early swings lose nothing on flies: mostly.** MLB's flies met at 38 to 42 inches leave at 93 mph, ours at 86; at 42 to 46, 90 and 82; over 46, 83 and 72. It holds for all six types I looked at. **But MLB's do fall off past 42 inches,** by 4 and then 10 mph, so the loss should shrink and start later, not vanish.
+- **Front grounders are their own thing, as you said.** MLB's fall from 88 mph at 34 to 38 inches to 75 at 42 to 46 and 63 beyond; ours only to 81 and 73. Our four-seamers don't fall at all (83 beyond 46 inches, MLB 64). They need *more* loss.
 - **Homers on slow pitches** are lost out front, but run value isn't: 494's guess was half right.
 
 ### 5. The numbers packet 2 starts from
-**`tools/lib/audit/r24-04b9j/arms/j3.json`:** the swing below, with P3's ball. On the copy that `copy.sh` makes.
+**`tools/lib/audit/r24-04b9j/arms/j3.json`:** the swing below, with P3's ball, on the copy that `copy.sh` makes.
 
 | | |
 |---|---|
@@ -12668,42 +12698,44 @@ Same fit with and without each number (`out/fits.txt`; *arithmetic*).
 | Fouls (`fairShare`) | FF 1.122, SL and CH 1.225, the rest 1.100; off the plate 0.168; `two` and `one` 1 |
 | `contactAll` | 1.9 |
 
-**What packet 2 has to win back,** `j2` as played (its ball is P3's, fitted for another swing):
+**What packet 2 has to win back** (`j3` as played; its ball is P3's, fitted for another swing):
 
-| | `j2` | Line |
+| | `j3` | Line |
 |---|---|---|
-| Exit speed by type, average gap | 1.21 | 1.2 |
-| Four-seamers over changeups, mph | **+1.0** (P3 +1.8) | +1.3 |
+| Launch, every type together, degrees | **17.9** | MLB 13.6, today 14.7 |
+| Ground balls, four-seamers and sinkers, % | 28, 49 | MLB 34, 57 |
+| Pop-ups, four-seamers, sweepers, curves, % | 17.8, 17.4, 12.2 | MLB 13.9, 13.2, 6.6 |
 | Best-hit four-seamers' launch | 18.5 | 18 |
-| Ground balls, four-seamers and sinkers, % | 28, 50 | MLB 34, 57 |
-| Homers a team-game | 1.08 | 1.10 to 1.18 |
-| Run value by type: average, worst | 0.17, curves -0.50 | 0.20, 0.35 |
-| BABIP, walks | .290, 8.37 | inside |
-| Raw Power, ten points, runs | **+0.43** (0.08); today +0.20 (0.11) | no more than a third off |
-| Velocity, ten points, runs | -0.18 (0.08); today -0.31 (0.06) | at least three quarters |
+| Homers a team-game | 1.07 | 1.10 to 1.18 |
+| Run value by type: average, worst | 0.22, curves -0.61 | 0.20, 0.35 |
+| Four-seamers over changeups, mph | +1.35 | +1.3, just held |
+| Exit speed by type, average gap | 1.07 | 1.2, held |
+| BABIP, walks | .289, 8.25 | held |
 
-The errors on the last two are too wide to call either a miss, but **both lean the wrong way**.
+Launch is some 4 degrees too high for every fastball, so `lift` moves first; ground balls, pop-ups and best-hit launch should follow (*hypothesis*).
 
 ### 6. The joint rule
-**`rulej.json`** (written by `mkrulej.py`, read by `readerj.py` from `sumj.py`'s sums): **308 judged lines.** Each says what it is judged against.
+**`rulej.json`** (written by `mkrulej.py`, read by `readerj.py` from `sumj.py`'s sums): **315 judged lines.** Each says what it is judged against.
 
 | Judged against | Lines | Which |
 |---|---|---|
-| MLB | 295 | 4b9's gates; 493's; 494's; run value, launch, exit speed, ground balls and homers by type; strikeouts, walks, whiffs, pitch choice and the rest of 4b8's league lines |
+| MLB | 302 | 4b9's gates; 493's; 494's; run value, launch, exit speed, ground balls, pop-ups and homers by type; strikeouts, walks, whiffs, pitch choice and the rest of 4b8's league lines |
 | Today | 5 | whiffs, BABIP, the busiest reliever, Discipline's worth, and the worth of Velocity, Raw Power, Barrel and Contact |
 | A script | 8 | ladders, tests, old save, season time and the like |
 
-**Noise:** from 12 seasons (today, P3 and `j1`, four each). At 24 seasons a side, one standard error is 0.02 for misses by height, 0.01 for the exit speed gap, 0.06 for four-seamers over changeups, 0.03 to 0.10 for homers by type and 0.01 for the average run value (`noisej.json`). "No farther than today" allows three of these, or 1 degree for launch. **Noise isn't the danger; the fit is.**
+**Noise:** from 12 seasons (today, P3 and `j1`, four each). At 24 seasons a side, one standard error is 0.02 for misses by height, 0.01 for the exit speed gap, 0.06 for four-seamers over changeups, 0.03 to 0.10 for homers by type and 0.01 for the average run value (`noisej.json`). "No farther than today" allows three of these, or 1 degree for launch. **Run value by type, one type's own noise at 24 seasons: 0.01 to 0.03** (splitters most), far under your 0.08, so 0.35 really asks for 0.35.
+
+**Pop-ups (over 50 degrees), the lines as you ruled:** curves 0.7 to 12.4 %, sweepers 10.8 to 15.6 (halfway); the others no farther than today.
 
 **Lines that pull against each other:**
 
 | Pair | Why | What frees it |
 |---|---|---|
 | The path / hitters apart in strikeouts | Part 3 | `contactAll` (done) |
-| Fouls by strikes / strikeouts | *Partly hypothesis:* fewer fouls early means fewer strikes. `j2` got its fouls nearer MLB's and lost 0.4 points of strikeouts | The scatter with two strikes |
+| Fouls by strikes / strikeouts | *Partly hypothesis:* fewer fouls early means fewer strikes. `j2` got its fouls nearer MLB's and lost 0.4 points of strikeouts | The scatter with two strikes (done: `j3` holds both) |
 | Launch / ground balls / pop-ups, by type | One `lift` a type can meet only one of the three while the spread of launch is wrong | Mend *a* |
-| **Homers in all (1.10 to 1.18) / homers by type** | Today's gap is only 0.15 points a type; P3's is 0.59. *Arithmetic:* with *a* and *b* and the level reset, about 0.4, with curves, changeups and splitters still 0.7 to 1.0 short. **"No farther than today" can't hold.** The 0.7 I wrote may not either | Mend *b*; then nothing I know |
-| **Sinkers hit as hard as MLB's / sinkers' run value** | +0.29 to +0.50 in every row but the last | Sinkers' `lift`: they leave at 7.6 to 10 degrees, MLB's at 5 (*hypothesis*) |
+| **Homers in all (1.10 to 1.18) / homers by type** | Today's gap is only 0.15 points a type; P3's is 0.59, `j3`'s 0.72. *Arithmetic:* with *a* and *b* and the level reset, about 0.4, with curves, changeups and splitters still 0.7 to 1.0 short. **"No farther than today" can't hold.** The 0.7 I wrote may not either | Mend *b*; then nothing I know |
+| **Sinkers hit as hard as MLB's / sinkers' run value** | +0.29 to +0.50 in every row but the last | Sinkers' `lift`: they leave at 7.6 to 10.7 degrees, MLB's at 5 (*hypothesis*). Then the balls hitters take, outside this step |
 | Front flies / front grounders | Mend *b* takes grounders to 91 mph (MLB 69) | A loss out front only when the bat is over the ball |
 | Four-seamers over changeups / Raw Power's worth | Both come from harder contact (*hypothesis*) | Not known |
 
@@ -12723,24 +12755,24 @@ The errors on the last two are too wide to call either a miss, but **both lean t
 | `lowFast` needless | 35 % | yes |
 | One fit holds both sets of averages by arithmetic | 85 % | yes |
 | Every single 4b9 line holds on the first setting | 40 % | no: two missed |
-| Strikeouts inside 22.0 to 22.8 | 80 % | **`j1` yes, `j2` no** |
+| Strikeouts inside 22.0 to 22.8 | 80 % | `j1` and `j3` yes, **`j2` no** |
 | Packet 1's gates all hold after two settings | 65 % | **no** |
 | The rule has a pair that can't both hold | 60 % | yes |
 
 ### Claude's defaults
 - **Ten replays not counted in the 8 seasons:** today and P3 on 104 to 107, the mend on 104 and 105. All had been played before; I needed their pitch recordings.
-- P3's ball under the swing in all seasons; `contactAll` at 1.9; `rise` kept though it is nearly needless.
+- P3's ball under the swing in all seasons; `contactAll` at 1.9, and not raised after `j3`; `rise` kept though it is nearly needless.
 - Homers priced at 1.67 runs and other hits at 0.82 in the look, 494's prices, not the finer ones my plan named.
 - The rule's limits on homers by type, pop-ups and launch; the tighter of 493's and 494's lines (18) for best-hit four-seamers.
 
 ### Not verified
-- **`j3` was never played.** `j1` and `j2` have four seasons each, on different seeds.
+- **Each setting has four seasons, on different seeds.** No run on 24. Today's launch, homers and exit speed come from 104 to 107 only.
 - **A slip of mine:** for about 3 minutes 7 jobs ran where 4 are allowed (a queue I thought had stopped). The replays that came out match the stored seasons.
 - Why arithmetic and play part at two strikes.
 - No mend of the ball was played; part 4 is arithmetic on P3's balls.
-- "Today" in the launch, homers and exit speed lines has four seasons (104 to 107). **Packet 2 needs `sumj.py`'s sums for today on its other fitting seeds,** which means replaying them.
+- **Packet 2 needs `sumj.py`'s sums for today on its other fitting seeds:** the stored seasons don't hold them, so today must be replayed there.
 - No ladders, old save, season test or boot check. No independent reader.
 
 **Checks:** the cache's hashes match (24 of 24). The copy with its levers unset plays as today's engine and gives back the mend, value for value (seeds 104 and 105). The new reader gives 493's and 494's numbers again. `test.js`, `gametest` and `boot-check` were not run: `js/` has no change.
-**How to test:** in `tools/lib/audit/r24-04b9j/`: `plan.md` (written first); `look.py`, `look2.py`; `fitj.py`; `play.sh`; `sumj.py` then `see.py` for an arm beside today; `spread.py` for hitters; `chain.py` for strikeouts; `apart.py`; `worthj.sh`. Outputs in `out/`.
-**Next:** the architect rules on the five flags, then packet 2 (report 496).
+**How to test:** in `tools/lib/audit/r24-04b9j/`: `plan.md` (written first); `look.py`, `look2.py`; `fitj.py`; `play.sh`; `sumj.py` then `see.py` for an arm beside today; `hitters.py` and `spread.py` for hitters; `levers.py`; `parts.py`; `luck.py`; `chain.py` for strikeouts; `apart.py`; `worthj.sh`. Outputs in `out/`.
+**Next:** the architect rules on the flags, then packet 2 (report 496).

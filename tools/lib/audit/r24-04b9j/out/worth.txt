@@ -5,3 +5,9 @@ contact   runs: today +0.271 (0.071), build +0.320 (0.079); strikeouts -3.02, -2
 contact, j1 (Contact's reach at 1): runs +0.268 (0.031)
 contact, j1 (Contact's reach at 1): K -1.978 (0.089)
 contact, j1 (Contact's reach at 1): HR +0.053 (0.012)
+
+# j3, four seeds of 1500 paired games
+velocity  runs: today -0.316 (0.031), build -0.193 (0.083); strikeouts +2.59, +2.18; homers -0.046, -0.024
+rawPower  runs: today +0.202 (0.057), build +0.323 (0.066); strikeouts +1.65, +0.99; homers +0.197, +0.222
+barrel    runs: today +0.163 (0.043), build +0.115 (0.038); strikeouts -0.13, -0.03; homers +0.066, +0.062
+contact   runs: today +0.261 (0.034), build +0.302 (0.056); strikeouts -3.00, -2.55; homers +0.088, +0.051

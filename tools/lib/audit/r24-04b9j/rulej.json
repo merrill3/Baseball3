@@ -2,7 +2,7 @@
  "schema": "b3-rule/1",
  "step": "r24-04b9j",
  "title": "The swing and the ball together: the joint rule",
- "note": "tools/lib/audit/r24-04b9j/mkrulej.py writes it; state.md 495 says why. DRAFT: the limit on run value by type (0.2) is the architect's to set before packet 2's fit. Freeze it before packet 3's check.",
+ "note": "tools/lib/audit/r24-04b9j/mkrulej.py writes it; state.md 495 says why. Its bands are frozen before packet 3's check.",
  "levers": {
   "PITCH.callRound": {
    "new": true,
@@ -121,6 +121,10 @@
    "new": true,
    "for": "the level of exit speed"
   },
+  "SWING.offCore": {
+   "new": true,
+   "for": "launch from the offset counted in shares of the fair core (packet 2 builds and may rename it)"
+  },
   "TYPE.FF.lift": {
    "new": true,
    "for": "launch by type"
@@ -198,7 +202,7 @@
   {"id": "j FF on top", "kind": "gate", "what": "four-seamers less the next hardest-hit type, mph (494)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [0, null], "lever": ["SWING.depthBat", "SWING.depthLA", "SWING.collision"], "mlb": {"value": 1.7, "seasons": [2024, 2025, 2026]}, "off": 2},
   {"id": "j FF over CH", "kind": "gate", "what": "exit speed, four-seamers less changeups, mph (494; MLB 5.1)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [1.3, null], "lever": ["SWING.depthBat", "SWING.depthLA", "SWING.collision"], "mlb": {"value": 5.1, "seasons": [2024, 2025, 2026]}, "off": 4.4},
   {"id": "j best FF launch", "kind": "gate", "what": "launch angle of the hitters' best-hit tenth, four-seamers (493 asks 18, 494 18.5: the tighter; MLB 13.6)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [null, 18], "lever": ["SWING.meet", "SWING.depthLA", "TYPE.FF.lift"], "mlb": {"value": 13.6, "seasons": [2024, 2025, 2026]}, "off": 6},
-  {"id": "j value mean", "kind": "gate", "what": "run value a 100 pitches by type, each less the mean: the average gap to MLB (the architect sets the limit)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [0, 0.2], "lever": ["TYPE.FF.lift", "TYPE.SI.lift", "TYPE.FC.lift", "TYPE.SL.lift", "TYPE.ST.lift", "TYPE.CU.lift", "TYPE.CH.lift", "TYPE.FS.lift", "SWING.depthBat", "SWING.depthLA", "SWING.collision"], "mlb": {"value": 0, "seasons": [2024, 2025, 2026]}, "off": 0.3},
+  {"id": "j value mean", "kind": "gate", "what": "run value a 100 pitches by type, each less the mean: the average gap to MLB (the architect, Dec 24, 2026)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [0, 0.2], "lever": ["TYPE.FF.lift", "TYPE.SI.lift", "TYPE.FC.lift", "TYPE.SL.lift", "TYPE.ST.lift", "TYPE.CU.lift", "TYPE.CH.lift", "TYPE.FS.lift", "SWING.depthBat", "SWING.depthLA", "SWING.collision"], "mlb": {"value": 0, "seasons": [2024, 2025, 2026]}, "off": 0.3},
   {"id": "j value FF", "kind": "guard", "what": "run value a 100 pitches, FF, less the mean, less MLB (494a: no type more than 0.35 off)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [-0.35, 0.35], "lever": ["TYPE.FF.lift", "TYPE.SI.lift", "TYPE.FC.lift", "TYPE.SL.lift", "TYPE.ST.lift", "TYPE.CU.lift", "TYPE.CH.lift", "TYPE.FS.lift", "SWING.depthBat", "SWING.depthLA", "SWING.collision"], "mlb": {"value": 0, "seasons": [2024, 2025, 2026]}, "off": 0.5},
   {"id": "j value SI", "kind": "guard", "what": "run value a 100 pitches, SI, less the mean, less MLB (494a: no type more than 0.35 off)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [-0.35, 0.35], "lever": ["TYPE.FF.lift", "TYPE.SI.lift", "TYPE.FC.lift", "TYPE.SL.lift", "TYPE.ST.lift", "TYPE.CU.lift", "TYPE.CH.lift", "TYPE.FS.lift", "SWING.depthBat", "SWING.depthLA", "SWING.collision"], "mlb": {"value": 0, "seasons": [2024, 2025, 2026]}, "off": 0.5},
   {"id": "j value FC", "kind": "guard", "what": "run value a 100 pitches, FC, less the mean, less MLB (494a: no type more than 0.35 off)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [-0.35, 0.35], "lever": ["TYPE.FF.lift", "TYPE.SI.lift", "TYPE.FC.lift", "TYPE.SL.lift", "TYPE.ST.lift", "TYPE.CU.lift", "TYPE.CH.lift", "TYPE.FS.lift", "SWING.depthBat", "SWING.depthLA", "SWING.collision"], "mlb": {"value": 0, "seasons": [2024, 2025, 2026]}, "off": 0.5},
@@ -233,7 +237,14 @@
   {"id": "j homers CH", "kind": "guard", "what": "homers a ball in play, CH, %: at most 0.7 off MLB, or no farther than today. Today's is too close to MLB's to be the line for every type (see 495's hard spots)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": {"mlb": 3.559, "no_farther": 0.149, "or_within": 0.7}, "mlb": {"value": 3.559, "seasons": [2024, 2025, 2026]}, "off": 1.4},
   {"id": "j homers FS", "kind": "guard", "what": "homers a ball in play, FS, %: at most 0.7 off MLB, or no farther than today. Today's is too close to MLB's to be the line for every type (see 495's hard spots)", "read": "reader", "seasons": "judge", "judged": "MLB", "band": {"mlb": 3.518, "no_farther": 0.297, "or_within": 0.7}, "mlb": {"value": 3.518, "seasons": [2024, 2025, 2026]}, "off": 1.4},
   {"id": "j homers mean gap", "kind": "guard", "what": "the same, the average gap", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [0, 0.45], "mlb": {"value": 0, "seasons": [2024, 2025, 2026]}, "off": 0.9},
-  {"id": "j pop-ups mean gap", "kind": "guard", "what": "balls over 50 degrees by type, %: the average gap no farther than today", "read": "reader", "seasons": "judge", "judged": "MLB", "band": {"mlb": 0, "no_farther": 0.075}, "mlb": {"value": 0, "seasons": [2024, 2025, 2026]}, "off": 4},
+  {"id": "j pop-ups FF", "kind": "guard", "what": "balls over 50 degrees, FF, % of balls in play: no farther from MLB than today beyond noise", "read": "reader", "seasons": "judge", "judged": "MLB", "band": {"mlb": 13.896, "no_farther": 0.218}, "mlb": {"value": 13.896, "seasons": [2024, 2025, 2026]}, "off": 4},
+  {"id": "j pop-ups SI", "kind": "guard", "what": "balls over 50 degrees, SI, % of balls in play: no farther from MLB than today beyond noise", "read": "reader", "seasons": "judge", "judged": "MLB", "band": {"mlb": 5.535, "no_farther": 0.234}, "mlb": {"value": 5.535, "seasons": [2024, 2025, 2026]}, "off": 4},
+  {"id": "j pop-ups FC", "kind": "guard", "what": "balls over 50 degrees, FC, % of balls in play: no farther from MLB than today beyond noise", "read": "reader", "seasons": "judge", "judged": "MLB", "band": {"mlb": 11.652, "no_farther": 0.381}, "mlb": {"value": 11.652, "seasons": [2024, 2025, 2026]}, "off": 4},
+  {"id": "j pop-ups SL", "kind": "guard", "what": "balls over 50 degrees, SL, % of balls in play: no farther from MLB than today beyond noise", "read": "reader", "seasons": "judge", "judged": "MLB", "band": {"mlb": 10.072, "no_farther": 0.254}, "mlb": {"value": 10.072, "seasons": [2024, 2025, 2026]}, "off": 4},
+  {"id": "j pop-ups ST", "kind": "gate", "what": "balls over 50 degrees, ST, % of balls in play: at least halfway from today's to MLB's", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [10.82, 15.56], "lever": ["TYPE.FF.lift", "TYPE.SI.lift", "TYPE.FC.lift", "TYPE.SL.lift", "TYPE.ST.lift", "TYPE.CU.lift", "TYPE.CH.lift", "TYPE.FS.lift", "SWING.offCore"], "mlb": {"value": 13.186, "seasons": [2024, 2025, 2026]}, "off": 6},
+  {"id": "j pop-ups CU", "kind": "gate", "what": "balls over 50 degrees, CU, % of balls in play: at least halfway from today's to MLB's", "read": "reader", "seasons": "judge", "judged": "MLB", "band": [0.74, 12.36], "lever": ["TYPE.FF.lift", "TYPE.SI.lift", "TYPE.FC.lift", "TYPE.SL.lift", "TYPE.ST.lift", "TYPE.CU.lift", "TYPE.CH.lift", "TYPE.FS.lift", "SWING.offCore"], "mlb": {"value": 6.553, "seasons": [2024, 2025, 2026]}, "off": 12},
+  {"id": "j pop-ups CH", "kind": "guard", "what": "balls over 50 degrees, CH, % of balls in play: no farther from MLB than today beyond noise", "read": "reader", "seasons": "judge", "judged": "MLB", "band": {"mlb": 7.965, "no_farther": 0.235}, "mlb": {"value": 7.965, "seasons": [2024, 2025, 2026]}, "off": 4},
+  {"id": "j pop-ups FS", "kind": "guard", "what": "balls over 50 degrees, FS, % of balls in play: no farther from MLB than today beyond noise", "read": "reader", "seasons": "judge", "judged": "MLB", "band": {"mlb": 6.553, "no_farther": 0.361}, "mlb": {"value": 6.553, "seasons": [2024, 2025, 2026]}, "off": 4},
   {"id": "j in play", "kind": "read", "what": "printed only", "read": "reader", "seasons": "judge", "band": [null, null]},
   {"id": "j rise top", "kind": "read", "what": "printed only", "read": "reader", "seasons": "judge", "band": [null, null]},
   {"id": "j rise bottom", "kind": "read", "what": "printed only", "read": "reader", "seasons": "judge", "band": [null, null]},
@@ -247,14 +258,6 @@
   {"id": "j ground mean gap", "kind": "read", "what": "printed only", "read": "reader", "seasons": "judge", "band": [null, null]},
   {"id": "j spread mean gap", "kind": "read", "what": "printed only", "read": "reader", "seasons": "judge", "band": [null, null]},
   {"id": "j best launch mean gap", "kind": "read", "what": "printed only", "read": "reader", "seasons": "judge", "band": [null, null]},
-  {"id": "j pop-ups FF", "kind": "read", "what": "printed only; MLB 13.896", "read": "reader", "seasons": "judge", "band": [null, null]},
-  {"id": "j pop-ups SI", "kind": "read", "what": "printed only; MLB 5.535", "read": "reader", "seasons": "judge", "band": [null, null]},
-  {"id": "j pop-ups FC", "kind": "read", "what": "printed only; MLB 11.652", "read": "reader", "seasons": "judge", "band": [null, null]},
-  {"id": "j pop-ups SL", "kind": "read", "what": "printed only; MLB 10.072", "read": "reader", "seasons": "judge", "band": [null, null]},
-  {"id": "j pop-ups ST", "kind": "read", "what": "printed only; MLB 13.186", "read": "reader", "seasons": "judge", "band": [null, null]},
-  {"id": "j pop-ups CU", "kind": "read", "what": "printed only; MLB 6.553", "read": "reader", "seasons": "judge", "band": [null, null]},
-  {"id": "j pop-ups CH", "kind": "read", "what": "printed only; MLB 7.965", "read": "reader", "seasons": "judge", "band": [null, null]},
-  {"id": "j pop-ups FS", "kind": "read", "what": "printed only; MLB 6.553", "read": "reader", "seasons": "judge", "band": [null, null]},
   {"id": "j spread FF", "kind": "read", "what": "printed only; MLB 27.183", "read": "reader", "seasons": "judge", "band": [null, null]},
   {"id": "j spread SI", "kind": "read", "what": "printed only; MLB 27.897", "read": "reader", "seasons": "judge", "band": [null, null]},
   {"id": "j spread FC", "kind": "read", "what": "printed only; MLB 28.295", "read": "reader", "seasons": "judge", "band": [null, null]},
@@ -271,6 +274,7 @@
   {"id": "j best launch CU", "kind": "read", "what": "printed only; MLB 14.154", "read": "reader", "seasons": "judge", "band": [null, null]},
   {"id": "j best launch CH", "kind": "read", "what": "printed only; MLB 11.808", "read": "reader", "seasons": "judge", "band": [null, null]},
   {"id": "j best launch FS", "kind": "read", "what": "printed only; MLB 10.391", "read": "reader", "seasons": "judge", "band": [null, null]},
+  {"id": "j pop-ups mean gap", "kind": "read", "what": "printed only", "read": "reader", "seasons": "judge", "band": [null, null]},
   {"id": "j worth", "kind": "guard", "judged": "today", "what": "what ten points of a rating are worth, runs a game, build over today's: Velocity at least three quarters; Raw Power, Barrel and Contact no more than a third off, unless the errors reach that far", "script": "sh tools/lib/audit/r24-04b9j/worthj.sh $HEAD . POINT.json OUT 900 11,12,13", "smoke": "sh tools/lib/audit/r24-04b9j/worthj.sh . . none $TMP_OUT/worth 4 11; [ $? -le 1 ]"},
   {"id": "1 miss mean", "kind": "gate", "what": "misses a swing, by place, less MLB's at the same places, counts and types: the average gap (weighted by MLB), % of today's on the same seeds", "read": "reader", "seasons": "judge", "band": [0, 50], "lever": ["SWING.missAt"], "mlb": {"value": 0, "seasons": [2024, 2025]}, "off": 60, "judged": "MLB"},
   {"id": "1 miss inside, just off", "kind": "gate", "what": "misses a swing, inside, just off, less MLB's at the same places, counts and types, points without the sign: no farther than today beyond noise", "read": "reader", "seasons": "judge", "band": {"mlb": 0, "no_farther": 0.62, "or_within": 1}, "lever": ["SWING.missAt"], "mlb": {"value": 0, "seasons": [2024, 2025]}, "off": 6, "judged": "MLB"},
