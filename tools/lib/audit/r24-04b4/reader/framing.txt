@@ -1,0 +1,1 @@
+step 0.05 ft, 21 bins. A pitcher's own lean: 0.00 runs in 5,000 pitches (one standard deviation, .125 runs a strike); a catcher who catches a staff of 13 and 17,000 pitches: about 0.00 from the staff and 0.60 from chance

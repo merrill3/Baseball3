@@ -1,0 +1,9 @@
+# Question 5: war.js sorts takes by the box's distance. What does that cost with a round umpire? Per pitcher (the file has no catcher): called strikes the box's bins expect, less what the round umpire's own rule gives, in runs a 5,000-pitch share.   python3 framing.py PIT_DIR ARM callRound callOut
+import sys, os, numpy as np; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/..'); from lib import *
+r, o = map(float, sys.argv[3:5]); step, tot = [], []
+import re; src = open(H + '/../../../../../js/core/war.js').read(); FS, N = float(re.search(r'frameStep: ([\d.]+)', src)[1]), int(re.search(r'frameSteps: (\d+)', src)[1]); X, n = [], []
+for s in range(104, 110):
+    x = np.fromfile(f'{sys.argv[1]}/{sys.argv[2]}-{s}.pit', DT); d = pit([f'{sys.argv[1]}/{sys.argv[2]}-{s}.pit']); e = np.maximum(d['a'], d['bb_']); k = np.round(-e / FS + (N - 1) / 2).astype(int); m = d['take'] & (k >= 0) & (k < N); p = 1 / (1 + np.exp(np.clip((rnd(d, r) - o) / .085, -30, 30)))
+    lg = np.bincount(k[m], p[m], N) / np.maximum(1, np.bincount(k[m], minlength=N)); g = (p[m] - lg[k[m]]); i = x['pid'][m]; X.append(np.bincount(i, g, 2000)); n.append(np.bincount(x['pid'], minlength=2000)); V = np.bincount(i, g ** 2, 2000); step.append(V)
+X, n, V = map(np.concatenate, (X, n, step)); q = n > 1200; rate = X[q] / n[q]; w = n[q]; mu = np.average(rate, weights=w); real = max(0, np.average((rate - mu) ** 2, weights=w) - (V[q] / n[q] ** 2).mean()) ** .5; noise = V[q].sum() / n[q].sum()
+print(f'step {FS} ft, {N} bins. A pitcher\'s own lean: {5000 * real * .125:.2f} runs in 5,000 pitches (one standard deviation, .125 runs a strike); a catcher who catches a staff of 13 and 17,000 pitches: about {17000 * real / 13 ** .5 * .125:.2f} from the staff and {(17000 * noise) ** .5 * .125:.2f} from chance')

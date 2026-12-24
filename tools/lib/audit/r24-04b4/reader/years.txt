@@ -1,0 +1,9 @@
+2021       walks 8.33  strikeouts 23.27  hit batters 1.17  first-pitch strikes 60.45
+2022       walks 7.92  strikeouts 22.48  hit batters 1.13  first-pitch strikes 61.24
+2023       walks 8.36  strikeouts 22.79  hit batters 1.15  first-pitch strikes 61.45
+2024       walks 7.93  strikeouts 22.64  hit batters 1.11  first-pitch strikes 62.27
+2025       walks 8.13  strikeouts 22.29  hit batters 1.06  first-pitch strikes 61.86
+2026       walks 8.62  strikeouts 22.20  hit batters 1.16  first-pitch strikes 61.28
+2024-2025  walks 8.03  strikeouts 22.46  hit batters 1.08  first-pitch strikes 62.07
+2025-2026  walks 8.37  strikeouts 22.25  hit batters 1.11  first-pitch strikes 61.57
+2021-2025  walks 8.13  strikeouts 22.69  hit batters 1.12  first-pitch strikes 61.46
