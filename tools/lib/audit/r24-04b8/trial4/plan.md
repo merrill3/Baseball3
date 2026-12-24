@@ -64,3 +64,5 @@ So 92 % is within reach if nothing else is pushed, and turning further than 60.1
 **Frozen: round 1** (`point.json`), by the way of choosing written first. 60.22 is a hair over the 60.1 to 60.2 aimed at; another round would only draw new luck. No other cutter number moved.
 
 **My odds before the read:** no line missed, 88 %, as written above.
+
+**The read, 305 to 328, both engines, once** (`out/judge.txt`, `fc-read.txt`): **no line missed of 252.** Cutters behind 59.99 (today 60.33 on the same seeds). The guards follow.
