@@ -1,0 +1,149 @@
+# Blender helpers for the park kit: materials with wear, merged boxes and beams, swept strips, copies with their own colors, people, trees.
+import bpy, numpy as np, math
+from mathutils import Vector
+from plan import *
+SC = None; HAZE = None; MATS = {}
+def start(haze):
+    global SC, HAZE; bpy.ops.wm.read_factory_settings(use_empty=True); SC = bpy.context.scene; HAZE = haze; MATS.clear(); return SC
+def mat(n, col=(.5, .5, .5), rough=.8, em=0, emc=None, metal=0, img=None, emimg=None, spec=.3, var=0, cell=6, streak=0, bump=0, bcell=.6, attr=None, haze=False, alpha=None, trans=0):
+    """var: how blotchy, cell: size of the blotches in feet, streak: dark runs down a wall, attr: take the color from each copy"""
+    if n in MATS: return MATS[n]
+    m = bpy.data.materials.new(n); MATS[n] = m; m.use_nodes = True; t = m.node_tree; N = t.nodes; K = t.links.new; b = N['Principled BSDF']; I = b.inputs
+    if isinstance(col, str): col = lin(col)
+    I['Base Color'].default_value = (*col, 1); I['Roughness'].default_value = rough; I['Metallic'].default_value = metal; I['Specular IOR Level'].default_value = spec
+    if trans: I['Transmission Weight'].default_value = trans
+    c = None
+    if img: q = N.new('ShaderNodeTexImage'); q.image = bpy.data.images.load(img, check_existing=True); c = q.outputs['Color']; I['Alpha'].default_value = 1; al = q.outputs['Alpha']
+    if attr: q = N.new('ShaderNodeAttribute'); q.attribute_type = 'INSTANCER'; q.attribute_name = attr; c = q.outputs['Color']
+    g = None
+    if var or streak or bump: g = N.new('ShaderNodeNewGeometry')
+    def mul(c, f, lo, hi):
+        r = N.new('ShaderNodeMapRange'); r.inputs[3].default_value = lo; r.inputs[4].default_value = hi; K(f, r.inputs[0]); r.inputs[1].default_value = .3; r.inputs[2].default_value = .7
+        x = N.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1; (K(c, x.inputs[6]) if c else None)
+        if c is None: x.inputs[6].default_value = (*col, 1)
+        K(r.outputs[0], x.inputs[7]); return x.outputs[2]
+    def ns(scale, det=4, sc=(1, 1, 1)):
+        p = N.new('ShaderNodeMapping'); p.inputs['Scale'].default_value = sc; K(g.outputs['Position'], p.inputs[0]); z = N.new('ShaderNodeTexNoise'); z.inputs['Scale'].default_value = scale; z.inputs['Detail'].default_value = det; K(p.outputs[0], z.inputs['Vector']); return z.outputs[0]
+    if var: c = mul(c, ns(1 / cell), 1 - var, 1 + var * .6)
+    if streak: c = mul(c, ns(.55, 3, (1, 1, .05)), 1 - streak, 1.05)
+    if bump: u = N.new('ShaderNodeBump'); u.inputs['Strength'].default_value = bump; u.inputs['Distance'].default_value = .15; K(ns(1 / bcell, 3), u.inputs['Height']); K(u.outputs[0], I['Normal'])
+    if c: K(c, I['Base Color'])
+    if alpha == 'img': K(al, I['Alpha'])
+    elif alpha is not None: I['Alpha'].default_value = alpha
+    if em:
+        I['Emission Strength'].default_value = em; I['Emission Color'].default_value = (*(emc or col), 1)
+        if emimg: q = N.new('ShaderNodeTexImage'); q.image = bpy.data.images.load(emimg, check_existing=True); K(q.outputs['Color'], I['Emission Color'])
+        elif img: K(c, I['Emission Color'])
+    if haze and HAZE:
+        o = N['Material Output']; d = N.new('ShaderNodeCameraData'); r = N.new('ShaderNodeMath'); r.operation = 'MULTIPLY'; r.inputs[1].default_value = -1 / HAZE['far']; K(d.outputs['View Distance'], r.inputs[0]); e = N.new('ShaderNodeMath'); e.operation = 'EXPONENT'; K(r.outputs[0], e.inputs[0])
+        h = N.new('ShaderNodeEmission'); h.inputs[0].default_value = (*HAZE['col'], 1); h.inputs[1].default_value = HAZE.get('k', 1); x = N.new('ShaderNodeMixShader'); K(e.outputs[0], x.inputs[0]); K(h.outputs[0], x.inputs[1]); K(b.outputs[0], x.inputs[2]); K(x.outputs[0], o.inputs['Surface'])
+    return m
+def mesh(n, V, F, m, uv=None, mi=None, smooth_=False, link=True):
+    me = bpy.data.meshes.new(n); V = np.asarray(V, 'f4').reshape(-1, 3); arr = isinstance(F, np.ndarray)
+    if arr:
+        k = F.shape[1]; me.vertices.add(len(V)); me.vertices.foreach_set('co', V.ravel()); me.loops.add(F.size); me.loops.foreach_set('vertex_index', F.ravel().astype('i4')); me.polygons.add(len(F)); me.polygons.foreach_set('loop_start', np.arange(len(F), dtype='i4') * k)
+    else: me.from_pydata(V.tolist(), [], F)
+    for x in (m if isinstance(m, list) else [m]): me.materials.append(x)
+    me.update(calc_edges=True)
+    if uv is not None: me.uv_layers.new().data.foreach_set('uv', np.asarray(uv, 'f4').ravel())
+    if mi is not None: me.polygons.foreach_set('material_index', np.asarray(mi, 'i4'))
+    me.polygons.foreach_set('use_smooth', np.full(len(me.polygons), smooth_)); o = bpy.data.objects.new(n, me)
+    if link: SC.collection.objects.link(o)
+    return o
+CUBE = np.array([[x, y, z] for z in (0, 1) for x, y in ((-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5))]); CF = np.array([(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+class Heap:
+    """boxes and beams, piled up by material and made into one object each at the end"""
+    def __init__(s): s.b = {}; s.m = {}
+    def box(s, m, x, y, z, a, b, h, r=0): c, d = math.cos(r), math.sin(r); s.m[m.name] = m; P = CUBE * (a, b, h); s.b.setdefault(m.name, []).append(np.c_[P[:, 0] * c - P[:, 1] * d + x, P[:, 0] * d + P[:, 1] * c + y, P[:, 2] + z])
+    def beam(s, m, p, q, w=.5, h=None):
+        p, q = np.asarray(p, float), np.asarray(q, float); a = q - p; L = np.linalg.norm(a)
+        if L < 1e-6: return
+        a /= L; up = np.array((0, 0, 1.)) if abs(a[2]) < .98 else np.array((1., 0, 0)); u = np.cross(a, up); u /= np.linalg.norm(u); v = np.cross(u, a); h = h or w; s.m[m.name] = m
+        s.b.setdefault(m.name, []).append(np.array([p + a * L * z + u * w * x + v * h * y for x, y, z in CUBE]))
+    def strip(s, m, P, w=.3, h=None):
+        for a, b in zip(P[:-1], P[1:]): s.beam(m, a, b, w, h)
+    def flush(s, tag='heap'):
+        for k, L in s.b.items(): V = np.concatenate(L); n = len(L); mesh(tag + '.' + k, V, (CF[None] + 8 * np.arange(n)[:, None, None]).reshape(-1, 4), s.m[k])
+        s.b = {}
+def sweep(n, line, ts, prof, m, mi=None, hide=None, uvk=1.0, smooth_=False):
+    """a cross-section (feet behind the line, height) carried along the line; hide(i, j) leaves faces out"""
+    ts = np.asarray(ts); prof = np.asarray(prof, float); P, N = line.pn(ts); T, K = len(ts), len(prof)
+    V = np.concatenate([P[:, None] + N[:, None] * prof[None, :, :1], np.broadcast_to(prof[None, :, 1:], (T, K, 1))], -1).reshape(-1, 3); i, j = np.meshgrid(np.arange(T - 1), np.arange(K - 1), indexing='ij'); i, j = i.ravel(), j.ravel()
+    if hide is not None: k = ~np.array([hide(a, b) for a, b in zip(i, j)]); i, j = i[k], j[k]
+    F = np.c_[i * K + j, (i + 1) * K + j, (i + 1) * K + j + 1, i * K + j + 1]; s = ts * line.L; w = np.r_[0, np.cumsum(np.hypot(*np.diff(prof, axis=0).T))]
+    uv = np.stack([np.stack([s[i], w[j]], -1), np.stack([s[i + 1], w[j]], -1), np.stack([s[i + 1], w[j + 1]], -1), np.stack([s[i], w[j + 1]], -1)], 1) * uvk
+    return mesh(n, V, F, m, uv=uv, mi=None if mi is None else np.asarray(mi)[j], smooth_=smooth_)
+def pathbox(H, m, line, t0, t1, d, z, w, h, step=8):
+    n = max(1, int((t1 - t0) * line.L / step)); P = line.at(np.linspace(t0, t1, n + 1), np.full(n + 1, float(d)))
+    for a, b in zip(P[:-1], P[1:]): e = b - a; L = np.hypot(*e); H.box(m, *(a + b) / 2, z, L + .02, w, h, math.atan2(e[1], e[0]))
+# --- copies: a cloud of points, each showing one of a set of shapes with its own turn, size and colors
+def copies(n, shapes, P, rot, scale=None, idx=None, **cols):
+    P = np.asarray(P, 'f4').reshape(-1, 3); k = len(P)
+    if not k: return
+    me = bpy.data.meshes.new(n); me.vertices.add(k); me.vertices.foreach_set('co', P.ravel()); A = me.attributes; a = A.new('rot', 'FLOAT_VECTOR', 'POINT'); R = np.zeros((k, 3), 'f4'); R[:, 2] = rot; a.data.foreach_set('vector', R.ravel())
+    a = A.new('siz', 'FLOAT_VECTOR', 'POINT'); s = np.ones((k, 3), 'f4') if scale is None else np.broadcast_to(np.asarray(scale, 'f4').reshape(k, -1), (k, 3)).copy(); a.data.foreach_set('vector', s.ravel()); a = A.new('idx', 'INT', 'POINT'); a.data.foreach_set('value', (np.zeros(k) if idx is None else idx).astype('i4'))
+    for c, v in cols.items(): a = A.new(c, 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.c_[v, np.ones(k)].astype('f4').ravel())
+    co = bpy.data.collections.new(n + '_set')
+    for i, o in enumerate(shapes): o.name = f'{n}_{i:03d}'; co.objects.link(o)
+    g = bpy.data.node_groups.new(n, 'GeometryNodeTree'); g.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry'); g.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry'); N = g.nodes; K = g.links.new
+    gi, go, ip, ci = N.new('NodeGroupInput'), N.new('NodeGroupOutput'), N.new('GeometryNodeInstanceOnPoints'), N.new('GeometryNodeCollectionInfo'); ci.inputs['Collection'].default_value = co; ci.inputs['Separate Children'].default_value = True; ci.inputs['Reset Children'].default_value = True; ip.inputs['Pick Instance'].default_value = True
+    def at(name, ty): q = N.new('GeometryNodeInputNamedAttribute'); q.data_type = ty; q.inputs[0].default_value = name; return q.outputs[0]
+    K(gi.outputs[0], ip.inputs['Points']); K(ci.outputs[0], ip.inputs['Instance']); K(at('idx', 'INT'), ip.inputs['Instance Index']); K(at('rot', 'FLOAT_VECTOR'), ip.inputs['Rotation']); K(at('siz', 'FLOAT_VECTOR'), ip.inputs['Scale']); K(ip.outputs[0], go.inputs[0])
+    o = bpy.data.objects.new(n, me); SC.collection.objects.link(o); o.modifiers.new('g', 'NODES').node_group = g; return o
+# --- shapes with rounded parts
+class Clay:
+    def __init__(s): s.V = []; s.F = []; s.K = []; s.n = 0
+    def add(s, V, F, k): s.V.append(np.asarray(V, float)); s.F += [tuple(np.asarray(f) + s.n) for f in F]; s.K += [k] * len(F); s.n += len(V)
+    def lathe(s, p, q, R, k, n=8, flat=1.0, side=None):
+        """a limb from p to q whose half-widths are R = [(0..1, r), ...]"""
+        p, q = np.asarray(p, float), np.asarray(q, float); a = q - p; a /= np.linalg.norm(a) + 1e-9; ref = np.asarray(side, float) if side is not None else (np.array((1., 0, 0)) if abs(a[0]) < .8 else np.array((0, 1., 0))); v = np.cross(a, ref); v /= np.linalg.norm(v); u = np.cross(v, a); V = []; t = np.arange(n) * 2 * math.pi / n
+        for f, r in R: V.append(p + (q - p) * f + r * (np.cos(t)[:, None] * u + flat * np.sin(t)[:, None] * v))
+        m = len(R); F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(m - 1) for j in range(n)] + [tuple(range(n))[::-1], tuple(range((m - 1) * n, m * n))]; s.add(np.concatenate(V), F, k)
+    def limb(s, p, q, r0, r1, k, n=8): s.lathe(p, q, [(-.04 , r0 * .45), (.0, r0 * .85), (.15, r0), (.85, r1), (1., r1 * .85), (1.04, r1 * .45)], k, n)
+    def ball(s, c, r, k, n=10, m=6):
+        r = np.broadcast_to(r, 3); a = np.linspace(-math.pi / 2, math.pi / 2, m + 1)[1:-1]; t = np.arange(n) * 2 * math.pi / n; V = [np.c_[np.cos(x) * np.cos(t) * r[0], np.cos(x) * np.sin(t) * r[1], np.full(n, np.sin(x) * r[2])] + c for x in a]; V = np.concatenate(V + [np.array([[c[0], c[1], c[2] - r[2]], [c[0], c[1], c[2] + r[2]]])]); q = len(a)
+        F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(q - 1) for j in range(n)] + [(q * n, (j + 1) % n, j) for j in range(n)] + [(q * n + 1, (q - 1) * n + j, (q - 1) * n + (j + 1) % n) for j in range(n)]; s.add(V, F, k)
+    def box(s, c, d, k, r=0): x = CUBE * d; s.add(np.c_[x[:, 0] * math.cos(r) - x[:, 1] * math.sin(r), x[:, 0] * math.sin(r) + x[:, 1] * math.cos(r), x[:, 2]] + c, CF, k)
+    def done(s, n, mats): return mesh(n, np.concatenate(s.V), s.F, mats, mi=s.K, smooth_=True, link=False)
+def person(name, mats, hip, neck, head, sh, el, ha, kn, an, toe, cap=True, hair=0, build=1.0, prop=None, belt=False, sock=False, glove=None, mask=False, n=8):
+    """mats: skin, shirt, pants, hair-or-cap, shoes, other. Joints in feet, facing +y; two-sided ones are [left, right]"""
+    c = Clay(); hip, neck, head = map(np.asarray, (hip, neck, head)); sh = np.asarray(sh); sx = sh[1] - sh[0]; w = np.linalg.norm(sx) / 2; sd = sx / np.linalg.norm(sx); b = build
+    c.lathe(hip - (neck - hip) * .06, neck, [(0, .30 * b), (.06, .50 * b), (.25, .53 * b), (.5, .54 * b), (.72, w * .98), (.88, w * .92), (.96, w * .55), (1.02, .2)], 1, n + 2, .62, sd)
+    for i in (0, 1):
+        c.ball(sh[i], .235 * b, 1, n, 5); c.limb(sh[i], el[i], .21 * b, .165 * b, 1, n); c.limb(np.asarray(sh[i]) * .2 + np.asarray(el[i]) * .8, ha[i], .135, .10, 0, n); c.ball(np.asarray(ha[i]) + (np.asarray(ha[i]) - np.asarray(el[i])) * .08, (.15, .15, .17), 0, 7, 5)
+        h = hip + sd * (.27 if i else -.27) * b; c.limb(h, kn[i], .34 * b, .235 * b, 2, n); c.limb(kn[i], np.asarray(kn[i]) * (.45 if sock else 0) + np.asarray(an[i]) * (.55 if sock else 1), .225 * b, .16, 2, n); (c.limb(np.asarray(kn[i]) * .5 + np.asarray(an[i]) * .5, an[i], .17, .13, 3, n) if sock else None)
+        t = np.asarray(toe[i]); a = np.asarray(an[i]); d = t - a; d[2] = 0; d /= np.linalg.norm(d) + 1e-9; c.limb(a - d * .22 + (0, 0, -.16), a + d * .62 + (0, 0, -.18), .16, .13, 4, n)
+    if belt: c.lathe(hip + (neck - hip) * .015, hip + (neck - hip) * .075, [(0, .53 * b), (1, .53 * b)], 4, n + 2, .64, sd)
+    c.limb(neck - (0, 0, .1), head - (0, 0, .2), .16, .15, 0, n); c.ball(head, (.29, .34, .39), 0, 10, 8); f = np.array((0, 1., 0)); c.ball(head + (0, .33, -.05), (.05, .08, .08), 0, 5, 4)
+    if cap: c.ball(head + (0, -.03, .12), (.325, .375, .33), 3, 10, 6); c.box(head + (0, .42, .10), (.46, .42, .05), 3)
+    else: c.ball(head + (0, -.07, .10), (.33, .36, .36), 3, 10, 6); (c.lathe(head + (0, -.18, .05), head + (0, -.24, -.75 * hair), [(0, .3), (.6, .3), (1, .2)], 3, 8, .55) if hair else None)
+    if mask: c.ball(head + (0, .12, 0), (.33, .33, .4), 5, 10, 7)
+    if glove is not None: g = np.asarray(ha[glove]); c.ball(g + (0, .1, .05), (.36, .2, .42), 5, 8, 6)
+    if prop: prop(c)
+    return c.done(name, mats)
+def crowdset(mats, seed):
+    """seated and standing fans, each built and posed a little differently"""
+    g = np.random.default_rng(seed); S = []; j = lambda s=.06: g.normal(0, s)
+    for i in range(30):
+        stand = i >= 23; b = g.uniform(.88, 1.22); H = 3.0 if stand else 1.62; ln = g.uniform(-.12, .42) if not stand else g.uniform(-.05, .15); hip = np.array((j(.03), -.12, H)); tl = g.uniform(1.55, 1.8); nk = hip + (j(.08), ln, tl); hd = nk + (j(.06), .10 + j(.05), .50); w = .60 * b
+        sh = [nk + (-w, 0, -.18), nk + (w, 0, -.18)]; wide = g.uniform(.24, .5); kn = [(-wide, 1.25, 1.75), (wide, 1.25 + j(.08), 1.75)]; an = [(-wide + j(), 1.2 + j(.15), .28), (wide + j(), 1.2 + j(.15), .28)]
+        if stand: kn = [(-.26, .02, 1.62), (.26, .05, 1.62)]; an = [(-.32, -.08, .25), (.32, -.05, .25)]
+        toe = [np.asarray(a) + (0, .5, 0) for a in an]; pr = None; k = i % 8; F = 1.0
+        if k in (0, 1): el = [sh[0] + (-.12, .15, -.85), sh[1] + (.12, .15, -.85)]; ha = [el[0] + (.2, .75, -.12), el[1] + (-.2, .75, -.12)]                             # hands on the lap
+        elif k == 2: el = [sh[0] + (-.18, .5, -.6), sh[1] + (.18, .5, -.6)]; ha = [np.array((-.07, el[0][1] + .55, el[0][2] + .55)), np.array((.09, el[0][1] + .55, el[0][2] + .55))]   # clapping
+        elif k == 3: el = [sh[0] + (-.35, .1, .62), sh[1] + (.35, .1, .62)]; ha = [el[0] + (.02, .1, .85), el[1] + (-.02, .1, .85)]                                    # both arms up
+        elif k == 4: el = [sh[0] + (-.1, .3, -.8), sh[1] + (.1, .5, -.55)]; ha = [el[0] + (.25, .6, -.1), el[1] + (-.25, .35, .55)]; h1 = ha[1]; pr = lambda c, h1=h1: c.lathe(h1 + (0, .12, -.1), h1 + (0, .12, .3), [(0, .11), (1, .15)], 5, 7)      # a drink
+        elif k == 5: el = [sh[0] + (-.05, .35, -.8), sh[1] + (.05, .35, -.8)]; ha = [np.array((-.12, 1.0, 2.45 if not stand else 3.9)), np.array((.12, 1.0, 2.45 if not stand else 3.9))]; h1 = ha[1]; pr = lambda c, h1=h1: c.box(h1 + (-.12, .1, .0), (.26, .05, .5), 5)   # a phone
+        elif k == 6: el = [sh[0] + (-.2, .2, -.75), sh[1] + (.4, .25, .3)]; ha = [el[0] + (.3, .6, 0), el[1] + (.1, .35, .75)]                                          # one arm up, pointing
+        else: el = [sh[0] + (-.15, .45, -.65), sh[1] + (.15, .45, -.65)]; ha = [el[0] + (.45, .35, .1), el[1] + (-.45, .4, .0)]                                       # arms folded
+        S.append(person(f'fan{i}', mats, hip, nk, hd, sh, el, ha, kn, an, toe, cap=bool(g.random() < .5), hair=g.uniform(0, 1.0) if g.random() < .55 else 0, build=b, prop=pr, n=7))
+    return S
+def tree(name, seed, leaf, bark, h=34, r=13, n=2600):
+    g = np.random.default_rng(seed); c = Clay(); c.lathe((0, 0, 0), (g.normal(0, .8), g.normal(0, .8), h * .55), [(0, h * .032), (.3, h * .022), (1, h * .01)], 0, 7); B = [(g.normal(0, r * .4), g.normal(0, r * .4), h * g.uniform(.45, .84), r * g.uniform(.36, .62)) for _ in range(11)] + [(0, 0, h * .7, r * .65)]
+    for x, y, z, q in B[:7]: c.lathe((0, 0, h * .32), (x, y, z), [(0, h * .013), (1, h * .004)], 0, 5)
+    V, F = np.concatenate(c.V), c.F; k = g.integers(0, len(B), n); B = np.array(B); d = g.normal(size=(n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]; P = B[k, :3] + d * (B[k, 3] * g.uniform(.72, 1.05, n))[:, None] * (1, 1, .78); u = g.normal(size=(n, 3)) + d * .1; u /= np.linalg.norm(u, axis=1)[:, None]; w = np.cross(u, d + g.normal(0, .5, (n, 3))); w /= np.linalg.norm(w, axis=1)[:, None]; s = g.uniform(.6, 1.25, n)[:, None] * r / 13
+    Q = np.stack([P - u * s, P + w * s * .7, P + u * s, P - w * s * .7], 1).reshape(-1, 3); m = len(V); return mesh(name, np.concatenate([V, Q]), F + [tuple(range(m + 4 * i, m + 4 * i + 4)) for i in range(n)], [bark, leaf], mi=[0] * len(F) + [1] * n, link=False)
+def spot(p, at, power, size=100, soft=3, col=(1, .95, .87), blend=.6):
+    l = bpy.data.lights.new('spot', 'SPOT'); l.energy = power; l.spot_size = math.radians(size); l.spot_blend = blend; l.shadow_soft_size = soft; l.color = col; o = bpy.data.objects.new('spot', l); o.location = p; o.rotation_euler = (Vector(at) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); SC.collection.objects.link(o); return o
+def area(p, at, power, sx, sy, col=(1, .8, .55)):
+    l = bpy.data.lights.new('area', 'AREA'); l.energy = power; l.shape = 'RECTANGLE'; l.size = sx; l.size_y = sy; l.color = col; o = bpy.data.objects.new('area', l); o.location = p; o.rotation_euler = (Vector(at) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); SC.collection.objects.link(o); return o

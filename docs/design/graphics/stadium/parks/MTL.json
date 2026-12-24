@@ -1,0 +1,33 @@
+{
+ "id": "MTL", "city": "Montreal", "club": "Owls", "park": "Parc du Vieux-Port", "colors": ["#1B2F6E", "#F3F1E6"],
+ "visitors": {"id": "BOS", "club": "Harpoons", "city": "Boston", "colors": ["#1F5F5B", "#EFE6D2"]},
+ "seed": 9,
+ "front": {"note": "the seats' front line: [feet along the foul line from home, feet outside the line]; left side, then behind home as [x, y], then right side",
+  "left": [[288, 20], [225, 31], [150, 47], [95, 54], [52, 55]], "back": [[-24, -56], [0, -59], [26, -57]], "right": [[50, 56], [90, 58], [140, 52], [205, 36], [265, 21], [316, 13]]},
+ "decks": [
+  {"name": "lower", "from": 0, "to": 1, "d0": 0, "z0": 3.2, "rows": 27, "tread": 2.75, "rise": [0.72, 1.25], "seat": "#1B2F6E", "fill": 0.93, "vom": [13, 17], "aisle": 34},
+  {"name": "oldupper", "from": 0.235, "to": 0.685, "d0": 50, "z0": 43, "rows": 17, "tread": 2.7, "rise": [1.45, 1.8], "seat": "#2c5a43", "fill": 0.88, "vom": [6, 9], "aisle": 31, "steel": true, "roof": {"front": 14, "back": 50, "z": 88, "drop": 7, "posts": 24}},
+  {"name": "newupper", "from": 0.705, "to": 0.97, "d0": 58, "z0": 40, "rows": 22, "tread": 2.8, "rise": [1.3, 1.75], "seat": "#27448f", "fill": 0.82, "vom": [7, 10], "aisle": 36, "steel": false}
+ ],
+ "suites": {"from": 0.25, "to": 0.66, "d": 60, "z": [31, 41]},
+ "press": {"from": 0.40, "to": 0.53, "d": 96, "z": [78, 87]},
+ "outfield": [
+  {"name": "rightseats", "spray": [44, 13.5], "d0": 3, "z0": 7.2, "rows": 17, "tread": 2.7, "rise": [0.8, 1.1], "seat": "#1B2F6E", "fill": 0.94, "vom": [8, 11], "aisle": 32},
+  {"name": "rightporch", "spray": [41, 24], "d0": 40, "z0": 33, "rows": 7, "tread": 2.9, "rise": [1.5, 1.6], "seat": "#8d2f2b", "fill": 0.9, "vom": null, "aisle": 30, "steel": true}
+ ],
+ "dugouts": {"left": [48, 112], "right": [50, 116]},
+ "elevator": {"note": "the giant wall's reason; corner spray and how far it runs past the pole", "past": 44, "depth": 92, "silo": 25.5, "top": 126, "house": 150, "tower": 206, "paint": "GRAINS DU HAVRE"},
+ "bullpens": {"spray": [-21, -9], "depth": 34},
+ "eye": {"spray": [-6.5, 6.5], "back": 30, "h": 38},
+ "board": {"spray": 21, "back": 88, "w": 104, "h": 50, "z": 46},
+ "clock": {"spray": -8.2, "back": 46},
+ "lights": [{"on": "elevator", "s": 0.72, "z": 126, "w": 9, "h": 4}, {"on": "ground", "p": [-20, 545], "z": 128, "w": 8, "h": 5}, {"on": "ground", "p": [268, 402], "z": 138, "w": 9, "h": 5}, {"on": "ground", "p": [352, 176], "z": 142, "w": 8, "h": 6}, {"on": "roof", "t": 0.62, "z": 97, "w": 14, "h": 2}, {"on": "roof", "t": 0.40, "z": 97, "w": 12, "h": 2}, {"on": "ground", "p": [-303, 96], "z": 132, "w": 7, "h": 6}],
+ "signs": ["PAIN BON MATIN", "MATELAS MOUETTE", "PEINTURES COQUEREL", "SAVON DU QUAI", "CIRQUE LANTERNE", "HORLOGERIE PETIT", "SIROP DU RANG 9", "BICYCLETTES PONEY"],
+ "around": {"harbor": "left", "hill": {"at": [900, 5200], "w": 5200, "h": 720}, "towers": {"at": 700, "spread": 1100, "h": 640}, "rail": true},
+ "sun": {"az": 172, "el": 41}, "mow": {"angle": 14, "width": 21},
+ "views": {
+  "high": {"loc": [104, -128, 158], "at": [-30, 214, 14], "lens": 20.5},
+  "home": {"loc": [15, -84, 15.5], "at": [-24, 190, 20], "lens": 23},
+  "outfield": {"loc": [196, 338, 30], "at": [-138, 214, 33], "lens": 21}
+ }
+}
