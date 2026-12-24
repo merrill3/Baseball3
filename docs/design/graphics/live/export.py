@@ -1,11 +1,11 @@
 # Writes motion-data.js: every joint of the four players, swinging and throwing, for index.html. One command takes a newer version of the motion:
-#   python export.py [commit or branch]          for example: python export.py origin/claude/graphics     (needs numpy and scipy; git fetch first)
+#   python export.py [commit or branch] [an older one: also writes pitch-before.js, its plain pitch, and pitch-switches.js, the new one with things switched off, for pitch.html]          for example: python export.py origin/claude/graphics     (needs numpy and scipy; git fetch first)
 # It reads docs/design/graphics/player/ from that commit into a temporary folder; that branch is never changed.
 # Each player and motion is a table: one row per moment, 16-bit whole numbers, kept as base64 text. The page draws a smooth curve between rows.
 # Places in 1/100 inch, directions in 1/10000, angles in 1/50 degree. All as right-handed on a 74-inch body: the page mirrors and scales.
 import sys,os,subprocess,tempfile,base64,json,math,gzip,importlib,numpy as np
 from scipy.interpolate import CubicHermiteSpline
-REF=sys.argv[1] if len(sys.argv)>1 else '77987be'; HERE=os.path.dirname(os.path.abspath(__file__)); SRC='docs/design/graphics/player/'
+REF=sys.argv[1] if len(sys.argv)>1 else 'HEAD'; HERE=os.path.dirname(os.path.abspath(__file__)); SRC='docs/design/graphics/player/'
 git=lambda *a:subprocess.run(['git','-C',HERE,*a],check=True,capture_output=True).stdout
 tmp=tempfile.mkdtemp(); top=git('rev-parse','--show-toplevel').decode().strip(); commit=git('-C',top,'rev-parse','--short=8',REF).decode().strip()
 for f in git('-C',top,'ls-tree','--name-only',REF,SRC).decode().split():
@@ -18,7 +18,7 @@ PTS=['pc','sc','hipF','hipB','kneeF','kneeB','ankF','ankB','shF','shB','elbF','e
 ss=lambda t,a,b:(lambda x:x*x*(3-2*x))(min(1,max(0,(t-a)/(b-a))))
 def palms(J,t,st):                             # which way the throwing palm and the glove's pocket face, blended where player.py jumps
     f=J['sf'];u=J['up'];l=J['sl']; k=ss(t,-.45,-.3); w=ss(t,-.15,-.09)*(1-ss(t,.02,.12)); v=unit(M.speed(lambda q:M.pitch(q,**st)['handB'],min(t,-.01)))
-    b=unit(unit((f*.4-u)*(1-k)+f*k)*(1-w)+v*w); d=unit(J['handB']-J['wrB']); g1=unit(-l); g2=unit(f*.2-u); g3=unit(f*.6-u*.7); a=ss(t,-.72,-.5); c=ss(t,-.12,0); g=unit((g1*(1-a)+g2*a)*(1-c)+g3*c); e=unit(J['handF']-J['wrF'])
+    b=unit(unit((f*.4-u)*(1-k)+f*k)*(1-w)+v*w); d=unit(J['handB']-J['wrB']); g1=unit(-f-l*.6); g2=unit(f*.2-u); g3=unit(f*.6-u*.7); a=ss(t,-.64,-.42); c=ss(t,-.12,0); g=unit((g1*(1-a)+g2*a)*(1-c)+g3*c); e=unit(J['handF']-J['wrF'])
     return unit(b-d*(b@d)),unit(g-e*(g@e))
 def row(move,t,st):
     J=M.MOVES[move][0](t,**st); r=[*np.concatenate([J[k] for k in PTS])*100]
@@ -42,3 +42,17 @@ m=json.load(open(os.path.join(tmp,'measured_swing.json'))); out['tilt']=[[m['t']
 js='// Made by export.py from the motion at commit '+commit+'. Do not edit by hand.\nwindow.LIVE='+json.dumps(out,separators=(',',':'))+';\n'; open(os.path.join(HERE,'motion-data.js'),'w').write(js)
 print('motion at',commit,'| file',len(js),'bytes, zipped',len(gzip.compress(js.encode())),'| rows',{m:len(T) for m,T in out['moves'].items()},'of',{m:len(row(m,0,{})) for m in out['moves']},'numbers')
 for n in WHO: print(f'{n:10} {size[n]} bytes of numbers, {size[n,"gz"]} zipped; the curve is off by at most',', '.join(f'{worst[n,m][0]:.2f} in at {worst[n,m][1]*1000:.0f} ms ({m})' for m in out['moves']))
+if len(sys.argv)>2:                            # the older pitch, on the same moments, to stand beside the new one
+    # the plain pitch with each new thing switched off, in every mix, for the page's switches: a 1 is on, in the order of OFF
+    OFF=dict(load=-.08,fold=-22,sep=-9); T=out['moves']['pitch']; js='// Made by export.py: the plain pitch at commit '+commit+' with things switched off (0): '+', '.join(OFF)+'. Do not edit by hand.\n'
+    for i in range(7):
+        bits=format(i,'03b'); st={k:v for k,v,c in zip(OFF,OFF.values(),bits) if c=='0'}; q=np.round(np.array([row('pitch',t,st) for t in T])).astype('<i2'); J=M.pitch(0,**st)
+        js+='window.LIVE.players.d'+bits+'='+json.dumps(dict(of='plain',look={},bats='R',throws='R',pitch=base64.b64encode(q.tobytes()).decode(),release=[round(float(x),2) for x in J['handB']+unit(J['handB']-J['wrB'])*2.2]),separators=(',',':'))+';\n'
+    open(os.path.join(HERE,'pitch-switches.js'),'w').write(js)
+    tmp=tempfile.mkdtemp(); old=git('-C',top,'rev-parse','--short=8',sys.argv[2]).decode().strip()
+    for f in git('-C',top,'ls-tree','--name-only',old,SRC).decode().split():
+        if f.endswith(('.py','.json')): open(os.path.join(tmp,os.path.basename(f)),'wb').write(git('show',f'{old}:{f}'))
+    for k in('motion','skeleton','pitching'): sys.modules.pop(k,None)
+    sys.path[0]=tmp; importlib.invalidate_caches(); M=importlib.import_module('motion'); T=out['moves']['pitch']; q=np.round(np.array([row('pitch',t,{}) for t in T])).astype('<i2'); J=M.pitch(0)
+    b=dict(of='plain',look={},bats='R',throws='R',pitch=base64.b64encode(q.tobytes()).decode(),release=[round(float(x),2) for x in J['handB']+unit(J['handB']-J['wrB'])*2.2])
+    open(os.path.join(HERE,'pitch-before.js'),'w').write('// Made by export.py: the plain pitch as it was at commit '+old+'. Do not edit by hand.\nwindow.LIVE.players.before='+json.dumps(b,separators=(',',':'))+';\n'); print('before: motion at',old)

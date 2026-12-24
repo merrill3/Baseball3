@@ -5,29 +5,12 @@
 # Turn angles: 0 faces +x, 90 faces +y (counter-clockwise from above). Right-handed; mirror x for a left-hander.
 # Swing times count from contact, pitch times from release.
 # The swing: measured curves of professional hitters, fitted by fit.py (its header names the study), from 1 s before contact to 0.2 s after.
-# The pitch: keys set to the published averages of elite adult pitchers that check() lists; between those moments, and before the leg comes down, by eye.
+# The pitch: its own file, pitching.py, with its own check, audit_pitch.py. What check() prints of it here reads the keys; audit_pitch.py reads the drawn body, so trust that one.
 # By eye too: the swing's last part (after 0.2 s), the bodies' lean, and how far each style dial goes. See ../log.md.
 import numpy as np, sys, math, json, os
 from scipy.interpolate import PchipInterpolator as Pch, Akima1DInterpolator as Aki, RectBivariateSpline
-D=math.pi/180
-SHIN,THIGH,HIPW,SPINE,NECK,SHW,UARM,FARM,PALM=17.,17.5,3.7,19.5,8.4,7.4,12.,10.5,3.1
-ANK=3.4; BALL=5.6                              # ankle height, and how far the ball of the foot is ahead of it
-unit=lambda v:np.asarray(v,float)/max(1e-9,np.linalg.norm(v)); Z=np.array([0,0,1.])
-def lead(a): return np.array([-math.sin(a*D),math.cos(a*D),0.])
-def face(a): return np.array([math.cos(a*D),math.sin(a*D),0.])
-def tr(*k,f=Aki):                              # a track through keys (t, value...), smooth, held at both ends
-    t=np.array([x[0] for x in k]); v=np.array([x[1:] for x in k],float); g=f(t,v,axis=0); return lambda s:(lambda y:y if len(y)>1 else float(y[0]))(np.asarray(g(np.clip(s,t[0],t[-1]))))
-def ik(a,b,l1,l2,pole):                        # the joint between a and b, bending toward pole; also how far out of reach b was
-    d=b-a; L=np.linalg.norm(d); n=d/L; m=np.clip(L,abs(l1-l2)+3,l1+l2-.05); x=(l1*l1-l2*l2+m*m)/(2*m); h=math.sqrt(max(0,l1*l1-x*x)); p=pole-n*(pole@n); return a+n*x+unit(p)*h,L-m
-def foot(ball,yaw,pitch):                      # ankle from the ball of the foot, where it points and how far the heel is up (degrees)
-    f=face(yaw); c,s=math.cos(pitch*D),math.sin(pitch*D); return ball-f*(BALL*c-ANK*s)+Z*(ANK*c+BALL*s)
-def body(pc,py,ty,lx,ly,roll,obl=0,true=0):    # pelvis place and turn, chest turn, lean toward +x and +y, front shoulder up, front hip up. true=1: roll is the shoulder line's angle to the ground, whatever the lean (the swing); 0: roll comes on top of the tilt the lean gives it (the pitch, until card 5)
-    u=unit([math.tan(lx*D),math.tan(ly*D),1]); sc=pc+u*SPINE; l=lead(ty); l=unit(l-u*(l@u)); f=np.cross(l,u); r=roll*D if not true else math.asin(np.clip(math.sin(roll*D)/math.hypot(l[2],u[2]),-1,1))-math.atan2(l[2],u[2]); l=l*math.cos(r)+u*math.sin(r); h=lead(py)*math.cos(obl*D)+Z*math.sin(obl*D)
-    return dict(pc=pc,sc=sc,up=u,sl=l,sf=unit(np.cross(l,np.cross(f,l))),hl=h,hf=face(py),hipF=pc+h*HIPW,hipB=pc-h*HIPW,shF=sc+l*SHW,shB=sc-l*SHW)
+from skeleton import *
 def nape(J): return unit(J['up']*.70+Z*.30+J['sf']*.36)      # which way the neck leans: the head sits low and well forward, the chin about level with the top of the shoulders (the owner's stills of five hitters)
-def legs(J,F,B,kF,kB):                         # F, B: (ball of foot, yaw, pitch)
-    J['footF'],J['footB']=F,B; J['ankF'],J['ankB']=foot(*F),foot(*B); J['miss']=[]
-    for s,k in(('F',kF),('B',kB)): J['knee'+s],e=ik(J['hip'+s],J['ank'+s],THIGH,SHIN,k); J['miss'].append(max(0,e))
 def anatomy(J,s,b=None):                       # what the forearm and wrist must do to hold the bat (right-handed batter): twist of the forearm from neutral (thumb up the bat, toward the bent elbow's inside),
     e,w,h=J['elb'+s],J['wr'+s],J['hand'+s]; b=J['bat'][1] if b is None else b; f=unit(w-e); sh=J['sh'+s]-e; n=sh-f*(sh@f); th=b-f*(b@f); g=1 if s=='F' else -1     # tilt toward (+, ulnar) or away from the barrel, and palm bend; degrees
     pal=unit(np.cross(unit(h-w),b)); return g*math.degrees(math.atan2(np.cross(n,th)@f,n@th)),math.degrees(math.asin(np.clip(f@b,-1,1))),g*math.degrees(math.asin(np.clip(f@pal,-1,1)))
@@ -59,8 +42,6 @@ HEAD=tr((-1.05,29),(-.34,28),(-.17,33),(-.093,41),(-.033,49),(0,47),(.05,39),(.1
 # Every player's own way of doing it: dials added to the plain motion. They fade out as the swing starts, so every swing still meets the ball (a crouched hitter meets it lower, by about half the crouch: at the plain height the hands would ride up beside the shoulders).
 SWING_STYLE=dict(bar=0,fold=0,dip=0,crouch=0,wide=0,open=0,hands=0,bat=0,wrap=0,kick=0,onehand=0,load=1,gather=1,sep=.4,back=0,stride=0,shift=0,sink=0,toe=20,waggle=1,attack=10.2,batspeed=71.8,girth=0)   # inches lower, wider, front foot away from the plate; hands up; bat flatter (deg), wrapped (deg); extra leg kick (inches); 1 lets the top hand go; load: 0 the Miami study's small average coil, 1 the bigger one measured on pros by Welch 1995 sink: how far the hips drop through contact (a deep finish); waggle: how much the bat and hands move while waiting; toe: degrees the front toe lifts after contact; attack: degrees the barrel rises through the ball (MLB 2025, 209 regulars, Baseball Savant: 10.2 on average, 90% of them 4.7 to 15.7); (as Miami quotes it: hips 28 degrees back; its chest is 52, ours 44); gather: how far the hips, chest and hands wind up before the swing; sep: how far the hips run ahead of the chest (1: about 41 degrees as the front foot lands and 54 at most, as in Morishita's measured college hitter; Welch's professionals 33 at most); back: how far the weight shifts back first, inches (2 to 11 in the owner's stills); stride: inches longer or shorter; shift: inches the body drives onto the front leg through the swing (the study's hitters carry about four fifths of their weight there at contact); the sweet spot's speed at contact, mph (plain: the MLB average in 2025, Statcast; most hitters 67 to 76)
 TWO=lambda t:18*step(t,.1,.34)                 # with both hands on, the chest stops this many degrees sooner than when the top hand lets go
-PITCH_STYLE=dict(slot=0,kick=0)                                                      # slot: degrees above (+) or below (-) three-quarters; extra leg kick, inches
-step=lambda t,a,b:(lambda x:x*x*(3-2*x))(np.clip((t-a)/(b-a),0,1))
 LAB=52.3                                       # mph: the sweet spot's speed at the study's own pace (its hitters faced 56 mph pitching)
 _g=np.linspace(-1.2,.8,2001); _w=step(_g,-.34,-.17)*(1-step(_g,.12,.3)); _W=np.concatenate([[0],np.cumsum((_w[1:]+_w[:-1])/2*.001)]); _W-=np.interp(0,_g,_W)
 SWEET=SW['hand'](0)+(lambda a,e:np.array([math.cos(a)*math.cos(e),math.sin(a)*math.cos(e),math.sin(e)]))(*(SW['bat'](0)*D))*23
@@ -149,35 +130,8 @@ def swing(t,raw=0,**st):
     hr=HEAD(t); dn=np.interp(t,[-.35,-.06,.03,.25],[4,34,34,-8]); cy=math.degrees(math.atan2(J['sf'][1],J['sf'][0])); look=face(min(90-hr,cy+84) if t<.05 else 90-hr)*math.cos(dn*D)-Z*math.sin(dn*D)
     neck=nape(J); J['head']=J['sc']+neck*NECK; J['look']=unit(look); J['neck']=neck; return J
 
-# ---------------------------------------------------------------- the windup and pitch. The rubber's front edge is y=0; the mound falls an inch a foot
-def ground(y): return -max(0.,y-6)/12
-PI=dict(t0=-2.9,t1=1.0,
- pelvis=tr((-2.9,0,-3,37),(-2.6,0,-3.5,37),(-2.3,-.5,-4.5,36.6),(-1.9,-.5,-1.5,36.8),(-1.45,-.8,-1.5,36.9),(-1.05,-1,-1,36.9),(-.8,-1.4,2,35.8),(-.55,-2,12.5,32),(-.35,-2,25.5,27.6),(-.145,-1.5,38.5,23.5),(-.07,-1.5,42.2,24.6),(0,-1.5,44.5,26.2),(.12,-1,48.5,29.2),(.35,-.5,51,30.6),(.65,0,52.5,31),(1,0,53,31.4)),
- py=tr((-2.9,90),(-2.6,89),(-2.3,66),(-1.9,8),(-1.45,-10),(-1.05,-22),(-.8,-22),(-.55,-14),(-.35,-6),(-.2,7),(-.145,33),(-.105,59),(-.05,79),(0,88),(.1,96),(.35,104),(.65,98),(1,92)),
- ty=tr((-2.9,90),(-2.6,89),(-2.3,66),(-1.9,8),(-1.45,-12),(-1.05,-28),(-.8,-30),(-.55,-28),(-.35,-24),(-.2,-17),(-.145,-15),(-.1,16),(-.05,62),(0,99),(.07,130),(.2,150),(.4,152),(.65,128),(1,98)),
- lean=tr((-2.9,0,3),(-2.3,3,2),(-1.9,3,-1),(-1.05,5,-4),(-.7,6,-5),(-.35,5,-6),(-.145,-1,-1),(-.05,-15,16),(0,-22,34),(.1,-23,52),(.25,-14,56),(.45,-6,54),(.7,0,40),(1,0,30)),
- roll=tr((-2.9,0),(-1.2,0),(-.8,8),(-.45,12),(-.145,4),(-.05,-4),(0,-6),(.2,-14),(.6,-4),(1,0)),
- ff=tr((-2.9,-5.5,3,0),(-2.68,-5.5,3,0),(-2.5,-9,-5,2),(-2.36,-10,-8,0),(-2.28,-10,-8,0),(-2.05,-5,1,7),(-1.7,6,6,20),(-1.4,10,5,28.5),(-1.05,11,3.5,30.5),(-.8,11,8,24),(-.6,9,23,12),(-.42,6,42,3.5),(-.25,2.5,61.5,-2.2),(-.15,1.5,66.5,-5.04),(1,1.5,66.5,-5.04),f=Pch), fy=tr((-2.9,92),(-2.7,92),(-2.4,115),(-2.0,50),(-1.6,5),(-1.05,-20),(-.7,-5),(-.42,32),(-.2,70),(-.13,80),(1,84)), fp=tr((-2.9,0),(-2.68,0),(-2.5,18),(-2.33,8),(-2.1,20),(-1.6,30),(-1.05,34),(-.7,22),(-.42,-2),(-.22,-14),(-.145,-10),(-.1,0),(1,0),f=Pch),
- bf=tr((-2.9,3.5,3,0),(-2.42,3.5,3,0),(-2.3,4.5,1.5,1.2),(-2.16,5.2,1.2,0),(-.3,5.2,1.2,0),(-.145,5,8,.3),(-.06,4.6,14,.6),(0,4,20,1),(.1,3.5,26,6),(.22,5,40,12),(.36,10,51,9),(.52,14,58,-4.33),(1,14,58,-4.33),f=Pch), by=tr((-2.9,84),(-2.4,84),(-2.16,0),(-.6,0),(-.3,14),(-.145,34),(0,66),(.2,96),(.5,92),(1,90),f=Pch), bp=tr((-2.9,0),(-2.42,0),(-2.3,5),(-2.16,0),(-.5,0),(-.3,20),(-.145,46),(0,72),(.12,88),(.25,78),(.42,24),(.53,0),(1,0),f=Pch),
- # hands together: place from the shoulders' middle, along (front, up, front side)
- set=tr((-2.9,9.5,-9,0),(-2.3,9.5,-8,0),(-1.7,9.5,-8.5,0),(-1.05,9.5,-7,0),(-.8,9.5,-10,-1),(-.6,9,-15,-2)), split=tr((-2.9,0),(-.74,0),(-.5,1),(1,1),f=Pch),
- # throwing arm: raised from the side, forward, turned out (90 hand up, 180 laid back), elbow bend
- thr=tr((-.75,24,0,-40,60),(-.6,18,-14,-50,28),(-.45,42,-26,-40,28),(-.3,72,-26,8,60),(-.2,86,-22,40,86),(-.145,93,-17,57,92),(-.09,94,-9,122,98),(-.05,94.3,-1.9,167.4,94.3),(-.03,93.3,1,173.4,76.9),(-.015,92.3,7.2,182.9,63.9),(0,95.3,5.4,139,33.4),(.012,92.5,22.8,58.6,17.7),(.03,92.6,38.8,-3.4,16.1),(.08,84,58,2,24),(.16,68,92,0,36),(.3,46,108,-8,52),(.55,24,60,-10,72),(1,14,22,-14,86)),
- glv=tr((-.75,24,10,0,70),(-.6,46,22,-10,56),(-.4,80,24,-18,34),(-.25,88,22,-10,34),(-.145,82,20,10,56),(-.06,60,4,30,104),(0,42,-14,38,122),(.1,30,-26,40,124),(.35,28,-22,30,112),(.65,24,6,14,96),(1,18,22,0,92)))
-def arm(J,s,a):                                # an arm from its angles, in the chest's own frame
-    e,h,x,b=np.asarray(a)*D; u,f=J['up'],J['sf']; o=J['sl']*(1 if s=='F' else -1); o1=o*math.cos(h)+f*math.sin(h); f1=f*math.cos(h)-o*math.sin(h); ua=o1*math.sin(e)-u*math.cos(e); w=o1*math.cos(e)+u*math.sin(e); p=f1*math.cos(x)+w*math.sin(x); return ua,ua*math.cos(b)+p*math.sin(b)
-def pitch(t,**st):
-    S=PI; q={**PITCH_STYLE,**st}; sw=step(t,-.2,-.03)*(1-step(t,.15,.5)); kk=step(t,-1.9,-1.25)*(1-step(t,-.95,-.55)); sl=q['slot']
-    J=body(S['pelvis'](t),S['py'](t),S['ty'](t),*(S['lean'](t)+np.array([-.75*sl,-.1*abs(sl)])*sw),S['roll'](t)); py=S['py'](t); ff=S['ff'](t)+np.array([.1,.15,1])*q['kick']*kk; bf=S['bf'](t).copy(); up=np.clip((ff[2]-8)/14,0,1)
-    legs(J,(ff,S['fy'](t),S['fp'](t)),(bf,S['by'](t),S['bp'](t)),unit(face(S['fy'](t)*.5+py*.5)+Z*1.6*up),unit(face(S['by'](t)*.6+py*.4)))
-    u,l,f=J['up'],J['sl'],J['sf']; k=S['split'](t); a=S['set'](min(t,-.6)); c=J['sc']+f*a[0]+u*a[1]+l*a[2]
-    for s,sg,key in(('B',-1,'thr'),('F',1,'glv')):
-        A=J['sh'+s]; hand=c+l*sg*1.3; w=hand+unit(A-hand+sg*l*4-u*3)*PALM; el,_=ik(A,w,UARM,FARM,unit(-.8*u+sg*.75*l-.2*f)); u1,v1=unit(el-A),unit(w-el); u2,v2=arm(J,s,S[key](max(t,-.75))+(np.array([.3*sl*sw,0,0,0]) if s=='B' else 0)); U=unit(u1*(1-k)+u2*k); V=unit(v1*(1-k)+v2*k)
-        J['elb'+s]=A+U*UARM; J['wr'+s]=J['elb'+s]+V*FARM; flick=0
-        J['hand'+s]=J['wr'+s]+unit(V*(1-k)+k*(V+(.0 if s=='F' else 1)*(-.55*f*np.clip((t+.12)/.08,0,1)*np.clip(1-(t+.02)/.03,0,1)+.5*f*np.clip((t+.0)/.04,0,1)*np.clip(1-(t-.1)/.2,0,1)))+(1-k)*0*V)*PALM if k>.02 else hand
-    J['miss']+= [0,0]; neck=unit(u*.7+Z*.5+f*.1); J['head']=J['sc']+neck*9.;     # the pitcher keeps the earlier, upright neck (card 5 redoes it); nape() is a batter's
-    J['look']=unit(np.array([0,700,-0.])-J['head']); J['neck']=neck
-    J['ball']=J['handB']+unit(J['handB']-J['wrB'])*2.2 if t<=0 else None; return J
+# ---------------------------------------------------------------- the pitch has its own file, checks and studies
+from pitching import pitch,PI,PITCH_STYLE,arm,ground
 MOVES={'swing':(swing,SW),'pitch':(pitch,PI)}
 
 def speed(fn,t,h=.002): return (fn(t+h)-fn(t-h))/(2*h)
