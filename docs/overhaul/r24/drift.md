@@ -22,7 +22,7 @@
 | MLB 2025-26 | | 4.465 | 8.40 | 22.33 | 1.155 | 0.2901 | 5.10 |
 
 **What the sums say (Dec 24, 2026, with 4b5):**
-- 🚩 **Strikeouts fell two merges in a row** (-0.16, -0.57), away from MLB: 21.97 against 22.33 (2025-26) or 22.77 (2021-25). That is the map's flag: look at it before the next build. 4b8 turns `reach`, the lever for it.
+- 🚩 **Strikeouts fell two merges in a row** (-0.16, -0.57), away from MLB: 21.97 against 22.33 (2025-26) or 22.77 (2021-25). That is the map's flag. **Looked at (483a):** 0.46 of 4b5's 0.57 is strikeouts looking, from sinkers with two strikes; swinging strikeouts are at MLB's rate. 4b8 mends it, not with `reach`.
 - **Average on balls in play fell for the first time** (-0.0038): 0.2906, between MLB's two lines (0.2901 and 0.2919). It was 0.003 to 0.004 over them.
 - **Starters' innings came down for the first time** (-0.04), toward MLB: 5.31 against 5.1. The sum is still +0.05, and nothing guards it (R2.5).
 - **Walks** hold at 8.28, between MLB's 8.16 and 8.40. **Runs** 4.43 against 4.44 to 4.47. **Home runs** 1.15, MLB's.

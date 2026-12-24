@@ -10851,3 +10851,16 @@ The weakest line is swings in the zone at 3-0 (93 % at 24): 0.96 off on 257 to 2
 **How to test:** `node tools/test.js --jobs=4`; `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b5/rule.json` prints the 163 lines. Everything is in `tools/lib/audit/r24-04b5/build/`: `predictions.md`, `judge.sh`, `time.sh`, `ladders.js`, `print.py`, and `out/`. In the game: sim a season and open a pitcher's page, "Where the pitches went".
 **Seasons played:** 233 to 256 once, both engines (now spent in `rule/seeds.json`); 257 and 258 again on the build.
 **Next:** the architect replays and merges, then 4b8.
+
+## 483a. Step 4b5 is merged; the look at strikeouts (Dec 24, 2026; the architect)
+- **Checked here:** seasons 238 and 251 on fresh copies of both engines give the stored files exactly, stamps aside; the engine is the one I rehearsed (checksum 40dc179d); 357 tests and `gametest.js 1000 7` pass; the judge read again: 163 lines, none missed. Code read: only the four files the trial named, and no limit in the rule moved. **Not run again here:** the other 44 seasons, ladders, worth and time (I ran the first two on the point before the build, 482c).
+- **Strikeouts fell two merges in a row, so they were looked at before the next build** (the map's rule):
+
+| A share of batters, % | Today | 4b5 | MLB 2024-25 |
+|---|---|---|---|
+| Looking | 5.22 | **4.77** | 5.3 |
+| Swinging | 17.32 | **17.20** | 17.3 |
+| Together | 22.54 | 21.97 | 22.5 |
+
+  0.46 of the 0.57 is strikeouts looking. It is the reader's sinker fault: with two strikes our hitters swing at sinkers off the zone 14 points too often. **So it is 4b8's, and `reach` must not be lowered to win strikeouts back,** which would hide it.
+- **4b8 is out** (`docs/overhaul/r24/04b8-types.md`, report 484): the trial, on copies. Only the build changes `js/`.
