@@ -232,4 +232,22 @@ So every time below rests on that 0.145 s and on those three being ordinary in i
 | chest fastest | 1,020 deg/s at -56 ms | 985 at -68 | 911 +-97 at -72 +-8 |
 | glove wrist against the shoulders at +100 ms | 8 in behind | 12 | clips 14 to 15 |
 **Checked:** every study row inside its spread, nothing a body cannot do, no foot slides, the swing unchanged. **Still off:** hips at release 4 in past the clips' furthest, back foot 4 in at +100 ms (both came with the stride). Release is 0.7 ft short of the MLB median: a taller or longer delivery is what gets there, so that belongs to the types. With `load` switched off the leg and glove come within a quarter inch of the limit and the elbow 1 degree past it (comparison only); `kick=6` and more still brings the leg within 3.3 in of a forearm (limit 4.4): to solve in the high kick type.
+**The owner said:** "Yup! Thx bud" (to starting the six on this base), then "Oh wait I missed smth, the hand is at a weird angle at and after release." and "Do this later lol unless.you deem otherwise". Done first, because all six share it.
+**The hand:** the palm's direction had stuck at the moment of release, so it rolled up; the throwing hand was modelled as a left one (thumb on the wrong side); the fingers stayed round a ball that was gone. Now the forearm turns over after release (palm out, thumb down), then the hand hangs loose; two shapes, holding and empty (`live/figure.js`, `live/export.py`). That it turns over is from the clips; how far (100 degrees) is by eye: two papers disagree on the moment of release itself, and no number for after it was found.
+
+## Card 5, looks 1 and 2: six kinds of delivery (Dec 24, 2026; shown, waiting for the owner)
+**Given:** a private page (link in the owner's chat; `python live/pack.py OUT.html kinds.html`): all six as moving stick figures, and each on the live body.
+**Files:** `player/deliveries.py` (the six), `pitch(t, kind='quick', ...)`, a new dial `reach` (inches longer stride and further release), `player/distinct_pitch.py` (how far apart they are), `live/kinds.html`, `live/pitch-kinds.js`.
+**Clips timed since:** Glasnow lands 10.0 s, releases 12.25 (slowed 15.5x); Rogers 7.75, 9.45 (11.7x); Gore about 16.8, 17.95 (about 8x), read off frames for rhythm and shape only. All three by eye, so rougher than the first three.
+| Kind | What it has of its own | arm angle | out, up (ft) | learned mostly from |
+|---|---|---|---|---|
+| High kick | leg swings up long and folds in, hands go over the head with it | 47 | 6.1, 5.9 | Gore |
+| Quick | foot hardly up, hands part early, both arms wide | 35 | 5.65, 5.6 | Yamamoto |
+| Low arm | early knee, foot skims out, body tips back, arm low | 10 | 5.8, 4.6 | Sale |
+| Over the top | big late knee, hands wait at the chin, glove high, folds right over | 58 | 6.0, 6.1 | Verlander |
+| Long and low | from the stretch, body already going, long stride, low hips | 46 | 6.7, 5.5 | Glasnow |
+| Submarine | folds over before landing, arm up behind, sweeps under | -50 | 5.2, 1.9 | Rogers |
+**Checked:** `audit_pitch.py kind=...`: nothing a body cannot do on any, but for legs .5 in out of reach for a moment on the quick one. Apart, mean over joints: 6.7 in at -400 ms, 7.7 at landing; closest pair 3.5 and 2.5 in. The plain pitch and the swing are unchanged.
+**Claude's defaults:** no "turned away from the plate" kind (the card suggested it): none of the six clips shows it from an angle that measures it. The stretch is inside Long and low. The arm angles and distances asked for are rounded and moved off the real pitchers'. Everything toward the camera is by eye.
+**Past the studies on purpose:** Long and low strides 91% of height (83 +-4); the submarine's trunk and shoulder line, for which no study was found. **Still off:** release distances run under MLB's middle (6.5) but for Long and low.
 **The owner said:** (waiting)
