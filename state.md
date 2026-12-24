@@ -9647,3 +9647,139 @@ It is a starting point, not a frozen build: its hit batters still read a little 
 - **Whiffs by type are the weak spot** (some 25 lines, eight levers). Starters and relievers can't be moved apart; if that alone stops it, the report says so and no lever is added.
 - **Printed besides:** the reader's list in its part 5.
 - **The second half waits for 477 to be merged.** At most eight rounds of fitting, then one reading on 110 to 121. The reader's chance: 40 %.
+
+## 479. Step 4b2, second half: no point meets everything; the aim works, and walks miss by 0.03 (Dec 24, 2026; a cloud session on `claude/r24-04b2-aim`)
+**The answer is no.** The frozen point passes 105 of 106 lines on seasons 110 to 121. **It misses on walks: 7.76 % of plate appearances against a floor of 7.79.** A near miss isn't a pass. Its chance of passing everything on twelve other seasons is 23 %.
+
+- **The aim itself works.** Targets 1 to 5 and 7 to 9 all pass: pitches land where MLB's do, with the strikes kept.
+- **Aiming less doesn't buy the walks back.** Over half of them go before any pitch moves in or out.
+- **The architect rules next, after the second reader.** `js/` is unchanged; nothing ships.
+
+### 1. The verdict: seasons 110 to 121, played once a side, after the freeze
+
+| Target | Today | The point | Limit | |
+|---|---|---|---|---|
+| 1. Place, mean miss, in | 2.56 | **0.29** | 1.0 | pass |
+| 2. Height, mean miss, in | 2.65 | **0.27** | 1.0 | pass |
+| 3. Chase and waste share, mean miss, points | 2.05 | 1.56 | 2.0 | pass |
+| 4. Zone % by count, mean miss, points | 0.10 | 0.13 | 0.35 | pass, and all 12 counts |
+| 5. Zone % behind, by type | 5 of 8 miss | all 8 pass | | pass |
+| 6. The other season lines | | **1 missed: walks** | | **MISS** |
+| 7. Ground balls by type, mean miss, points | 2.85 | 1.54 | 2.95 | pass, and all 8 types |
+| 8. Worst cell against today, in: place, height | | +0.58, +0.44 | 1.0 | pass |
+| 9. Hit batters, % of plate appearances | 1.01 | 1.18 | 0.97 to 1.27 | pass |
+
+| Season lines | Today | The point | Change | Limits |
+|---|---|---|---|---|
+| **Walks, %** | 8.23 | **7.76** | -0.46 ± 0.06 | 7.79 to 9.19 |
+| Runs a team-game | 4.42 | 4.30 | -0.12 ± 0.04 | 4.285 to 4.615 |
+| BABIP | .2950 | .2897 | -.0053 ± .0011 | .289 to .301 |
+| Strikeouts, % | 22.65 | 22.31 | -0.34 ± 0.19 | 21.79 to 23.21 |
+| Home runs a team-game | 1.151 | 1.141 | -0.010 ± 0.010 | 1.04 to 1.24 |
+| Starters' innings | 5.37 | 5.45 | +0.08 ± 0.02 | up to 5.468 |
+| Sweepers' whiffs, % | 30.8 | 31.9 | | from 30.46 |
+
+**Runs and BABIP pass by almost nothing** (chance alone at twelve seasons: about 70 % each; walks 35 %). Sweepers' whiffs, 0.05 points over their floor before, now have a full point of room.
+
+### 2. The limit's name: walks
+**Where they go** (*measured* with a chain through the counts, `walks.py`; it gives both sides' walks to 0.03 points):
+- **Hitters chase more,** 28.7 → 29.4 % of pitches off the plate. Put alone into today's game, that takes 0.30 of the 0.46 points. The rest is spread over hit batters, swing results and zone %, each under 0.1.
+- **The zone isn't the cause:** 50.05 → 50.04 % of pitches in it.
+- **Step 4b3 (chases with two strikes) isn't enough on its own.** By the chain, the point with MLB's chases at 0-2 walks 0.05 more; at every two-strike count, 0.02 fewer, since at 3-2 our hitters chase less than MLB's; at every count, 0.09 more. The last would clear the floor by about 0.06. *Hypothesis:* these are arithmetic, not seasons.
+
+**Why no allowed lever fixes it:** zone % by count and by type are held by targets 4 and 5, place and height by 1 and 2, and `reach` by the whiff lines. Pitches far off the plate (`far`) helped, and are at MLB's share now. What is left is how hitters react, which wasn't allowed to move.
+
+**For the ruling, the walk line itself.** It is built on MLB's 8.49 %, **which counts intentional walks; the engine has none** (472a chose the tighter count knowingly, and noted a lower limit of 7.21 against 8.20). I moved nothing.
+
+| MLB's walks | % | Today is off by | The point is off by |
+|---|---|---|---|
+| With intentional, 2024 to 2026 | 8.49 | 0.26 | 0.73 |
+| Without, 2024 to 2026 | 8.20 | 0.03 | 0.44 |
+| Without, 2024 and 2025 (the years of the aim targets) | 8.00 | 0.23 | 0.24 |
+
+**By the first two counts the point moves away from MLB; by the third it is level.** So a looser line would let it pass, but not because walks got better.
+
+### 3. The trade map (seasons 104 to 109; for the map only)
+"No aim" is today's aim with the point's other two changes: zone % by type put right (target 5) and the old "inside" rule off.
+
+| | Place, in | Height, in | Walks, % | Runs | Strikeouts, % | Lines missed |
+|---|---|---|---|---|---|---|
+| Today | 2.55 | 2.65 | 8.38 | 4.39 | 22.8 | |
+| No aim | 2.76 | 2.23 | 8.10 | 4.31 | 23.1 | 12 |
+| Half way | 1.58 | 0.74 | 7.94 | 4.30 | 22.7 | 2 |
+| 80 % of the way | 0.75 | 0.35 | 7.92 | 4.34 | 22.5 | 0 |
+| The point | 0.29 | 0.28 | 7.86 | 4.32 | 22.3 | 0 |
+
+- **The first step costs most: 0.29 ± 0.07 points of walks and 0.09 ± 0.01 runs, before the aim moves.** Which of its two changes costs it wasn't separated.
+- **All the aim after that costs 0.23 points of walks,** about 0.09 an inch of place, and no runs that can be seen. Most of it is in the first half of the way.
+- **Zone % behind costs nothing an inch** once the zone table is refitted: all eight types pass at every point.
+- **So 80 % of the way isn't the way out.** It passes everything here, but so did the point, and these leagues walk 0.15 more than 110 to 121. Taking its loss from today's 8.23 there gives about 7.77: a miss again (*hypothesis*, ± 0.14).
+
+### 4. The fitting: six rounds of eight (seasons 104 to 109)
+
+| Round | What changed | Lines missed | Chance at twelve seasons |
+|---|---|---|---|
+| 1 | the reader's start, zone table refitted | 9 | 0 % |
+| 2 | `reach` refitted | 4 | 0 % |
+| **3, frozen** | `far` fitted to MLB's share of pitches far off the plate, by type | **0** | **57 %** |
+| 4 | `reach` to MLB's whiffs | 0 | 42 % |
+| 5 | corrections averaged over 3 and 4 | 1 (runs) | 20 % |
+| 6 | round 5 with `far` at 1 | 4 | 0 % |
+
+It stopped at six by the rule written before the first season (two rounds that add nothing).
+
+### 5. Printed, not judged (110 to 121 unless said)
+- **Platoon edge, wOBA:** .0124 → .0173 (+.0050 ± .0018).
+- **Mismatched pairs,** `formH3`, second pitches off the plate (leagues 104 and 105): 36.6 → **29.6 %** (MLB 28.8). Matched 12.9 → 17.0 (MLB 20.2).
+- **Season's time:** +2.0 %, the fastest of five runs a side (guard: 5 %).
+- **Hit batters fall on wild pitchers.** Per 1,000 pitches, by thirds of walk rate, sharp to wild: today 2.4, 2.6, 3.0; the point 2.3, 3.1, **3.9**; MLB 2.4, 2.8, 2.9. By type, too many from cutters and sliders to the other side (6.9 and 6.7 a 1,000 pitches, MLB 3.5 and 4.0), too few from sinkers to the same side (3.9, MLB 7.2).
+- **Strikes % by count gets a little worse:** mean miss 1.06 → 1.34 points. 0-2 is the worst, 4.9 → 5.6 over MLB.
+
+| | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|
+| High with two strikes, %: today | 21.7 | 21.9 | 16.8 | 16.4 | 14.0 |
+| the point | 6.8 | 8.0 | 6.3 | 8.5 | 8.1 |
+| MLB | 10.6 | 11.0 | 9.3 | 8.8 | 9.4 |
+| Hanging (middle box and over), %: today | 23.8 | 23.2 | 21.3 | 21.3 | 19.6 |
+| the point | 23.9 | 24.0 | 22.1 | 18.9 | 16.6 |
+| MLB | 25.7 | 26.0 | 22.6 | 17.3 | 16.5 |
+
+- **25-box map, share in the wrong box:** 22.5 → 12.7 %. Six cells get worse, all splitters and changeups to the same side (the worst: splitters with two strikes, 13 → 18).
+- **Home runs a 1,000 pitches:** four-seamers 9.3 → 9.8, changeups 6.3 → 5.7, splitters 4.2 → 3.7; the rest within 0.4. **Pulled balls** move by 1.4 points at most, **wild pitches** 0.574 → 0.577 a game.
+- **Left- and right-handers** aim as mirrors here (0.05 in apart); MLB's left-handers sit about 1.8 in farther to the glove side with four-seamers and sliders to the other side (478b).
+- **Still over 1.5 in off:** sweepers same side with two strikes (place 9.8 → 1.9), changeups and splitters same side when even or behind (1.7 to 2.5), sinkers other side with two strikes (height 6.9 → 1.9).
+
+### 6. Claude's defaults
+- **The rule for choosing between points,** in `fork2.md` before the first season: the best chance that every line passes, by redraws.
+- **`far` fitted by type (8 numbers), an amendment after round 2.** Walks missed in both rounds, and our breaking and off-speed pitches went far off the plate less often than MLB's.
+- **`reach` aimed at MLB's whiffs from round 4,** and corrections averaged from round 5. Neither round was chosen.
+- **`inside` ends at 0.002 (today 0.11):** the new aim hits enough batters without the old rule.
+- **Two map points besides the planned half way:** 80 %, and "no aim" as a control. Both written down before they were played.
+
+### 7. Predictions
+
+| Said before | Result |
+|---|---|
+| One point meets everything (architect 45 %, mine 40 %, the reader 40 %) | no |
+| Targets 1 to 5 and 8 pass, 80 % | right |
+| Ground balls pass, 75 % | right |
+| It is stopped by whiffs of one type or by home runs (mine); whiffs the weak spot (reader) | wrong: walks |
+| Place and height within an inch; zone % not the tight one (architect) | right |
+| Ground balls or whiffs by type the tight one (architect) | wrong: walks |
+| Walks fall a little; runs within 0.05 (mine) | walks fell 0.46; runs wrong, -0.12 |
+
+### 8. Told plainly
+- **The 57 % was flattered.** Rounds 3 to 5 are nearly the same point, and I took the best of three; pooled, they stood 0.01 runs over the floor.
+- **`far` was my amendment after seeing two rounds miss walks.** It moves toward MLB, but it was a response to a miss.
+- **I first thought hitters' chases with two strikes were the whole cause.** The chain says no (part 2).
+- **The chain approximates:** a swing added has the results of an average swing at that count.
+- The map's points differ from each other by about the noise of six seasons, except the first step.
+
+### Not verified
+- Anything on a real build: `worth`, the ladders, old saves, the test suite with this point's numbers in `js/`.
+- What `inside` and zone % by type cost apart. Walks with MLB's chases, in seasons.
+- Whether this point passes with a different walk line on new seasons. **110 to 121 have been read; a new judge needs new seeds.**
+
+**How to test:** `python3 tools/lib/audit/r24-04b2/nine.py 110-121 point --all` prints every line; `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b/rule.json --trial=110-121 --dir=tools/lib/audit/r24-04b2/out/seasons --head=today --build=point` reads the season lines with the shared tool, and agrees. The map: `nine.py 104-109 p3 h80 h50 h00`.
+**Files:** `tools/lib/audit/r24-04b2/`: `fork2.md` (the plan, its amendments, the freeze), `point.json` (the frozen point), `out/` (84 seasons and what was printed). No seed outside 104 to 121 was played.
+**Next:** the second reader (479b), then the architect's ruling. **My pick: don't ship this point under today's line.** First rule which count of MLB's walks the line should use. If it stays, the walks have to come from how hitters chase at every count, not only with two strikes, and this aim is ready to go with that step.

@@ -34,24 +34,111 @@
    6 g walk spread                             2.447 (today   2.573)  [2.363, 2.782] pass  room +0.084 = +1.9 se, alone 98 %
    7 ground balls, FC                         39.731 (today  40.083)  [39.083, 41.389] pass  room +0.647 = +2.0 se, alone 99 %
    6 g whiff SL                               32.374 (today  33.233)  [32.050, 34.120] pass  room +0.324 = +2.0 se, alone 98 %
+
+== h00, seasons 104-109: 106 lines, 12 missed; chance that all pass at 12 seasons 0 %
+   by target: 1: MISS 1, 2: MISS 1, 3: pass, 4: pass, 5: pass, 6: MISS 5, 7: MISS 2, 8: MISS 2, 9: MISS 1
+   1 place, mean miss, in                      2.757 (today   2.551)  [-inf, 1.000] MISS  room -1.757 = -613.6 se, alone 0 %
+   2 height, mean miss, in                     2.228 (today   2.650)  [-inf, 1.000] MISS  room -1.228 = -233.2 se, alone 0 %
+   8 no cell worse, height, in                 1.967 (today   0.000)  [-inf, 1.000] MISS  room -0.967 = -28.0 se, alone 0 %
+   8 no cell worse, place, in                  1.561 (today   0.000)  [-inf, 1.000] MISS  room -0.561 = -18.8 se, alone 0 %
+   9 hit batters, % of plate appearances       0.822 (today   1.016)  [0.970, 1.270] MISS  room -0.148 = -11.8 se, alone 0 %
+   6 g whiff ST                               28.726 (today  30.510)  [30.460, 32.860] MISS  room -1.734 = -4.0 se, alone 0 %
+   6 g whiff SL                               31.712 (today  33.233)  [32.050, 34.120] MISS  room -0.338 = -1.4 se, alone 9 %
+   7 ground balls, mean miss, six types        3.398 (today   3.124)  [-inf, 3.224] MISS  room -0.174 = -1.0 se, alone 21 %
+   6 g whiff FS                               36.111 (today  34.362)  [32.806, 35.918] MISS  room -0.192 = -0.7 se, alone 25 %
 p3
 league.runs                            4.39     4.31  -0.08 +- 0.05
 league.hr                             1.160    1.157  -0.003 +- 0.010
 league.k_pct                          22.79    22.32  -0.47 +- 0.19
 league.bb_pct                          8.38     7.86  -0.52 +- 0.11
+league.obp                           0.3140   0.3098  -0.0042 +- 0.0020
+whiff                                 24.84    24.59  -0.25 +- 0.22
 babip                                0.2927   0.2877  -0.0050 +- 0.0017
+league.pitches_per_pa                 3.864    3.823  -0.041 +- 0.005
+league.starter_ip_per_start            5.36     5.43  +0.08 +- 0.04
+K % SP                                22.27    21.67  -0.59 +- 0.29
+K % RP                                23.63    23.40  -0.24 +- 0.17
+relievers' four-seamers               31.74    31.68  -0.06 +- 0.25
+fps                                   61.75    61.88  +0.13 +- 0.23
+bb_sd                                  2.57     2.50  -0.08 +- 0.08
+fps_sd                                 4.24     4.27  +0.04 +- 0.28
+zone_sd                                3.78     3.79  +0.01 +- 0.10
+all: zone                             50.09    50.10  +0.01 +- 0.09
+all: swing                            48.51    48.99  +0.48 +- 0.08
+all: chase                            28.42    29.19  +0.76 +- 0.08
+all: zswing                           68.52    68.71  +0.19 +- 0.12
+all: cstake                           31.13    31.30  +0.17 +- 0.18
+zone %, FF                            55.77    55.98  +0.21 +- 0.11
 zone %, SI                            57.13    56.47  -0.67 +- 0.13
 h80
 league.runs                            4.39     4.34  -0.05 +- 0.05
 league.hr                             1.160    1.173  +0.013 +- 0.015
 league.k_pct                          22.79    22.47  -0.32 +- 0.14
 league.bb_pct                          8.38     7.92  -0.46 +- 0.14
+league.obp                           0.3140   0.3100  -0.0040 +- 0.0010
+whiff                                 24.84    24.60  -0.25 +- 0.18
 babip                                0.2927   0.2882  -0.0045 +- 0.0022
+league.pitches_per_pa                 3.864    3.834  -0.030 +- 0.007
+league.starter_ip_per_start            5.36     5.41  +0.05 +- 0.04
+K % SP                                22.27    21.88  -0.39 +- 0.10
+K % RP                                23.63    23.44  -0.19 +- 0.27
+relievers' four-seamers               31.74    31.57  -0.17 +- 0.31
+fps                                   61.75    61.92  +0.17 +- 0.15
+bb_sd                                  2.57     2.49  -0.08 +- 0.06
+fps_sd                                 4.24     4.21  -0.03 +- 0.08
+zone_sd                                3.78     3.79  +0.01 +- 0.12
+all: zone                             50.09    50.15  +0.06 +- 0.11
+all: swing                            48.51    48.90  +0.40 +- 0.19
+all: chase                            28.42    29.15  +0.73 +- 0.17
+all: zswing                           68.52    68.54  +0.02 +- 0.26
+all: cstake                           31.13    31.35  +0.22 +- 0.08
+zone %, FF                            55.77    55.91  +0.14 +- 0.20
 zone %, SI                            57.13    56.40  -0.73 +- 0.13
 h50
 league.runs                            4.39     4.30  -0.09 +- 0.04
 league.hr                             1.160    1.155  -0.005 +- 0.030
 league.k_pct                          22.79    22.74  -0.06 +- 0.27
 league.bb_pct                          8.38     7.94  -0.45 +- 0.13
+league.obp                           0.3140   0.3090  -0.0050 +- 0.0013
+whiff                                 24.84    24.71  -0.13 +- 0.18
 babip                                0.2927   0.2896  -0.0031 +- 0.0013
+league.pitches_per_pa                 3.864    3.842  -0.022 +- 0.007
+league.starter_ip_per_start            5.36     5.42  +0.06 +- 0.03
+K % SP                                22.27    22.19  -0.07 +- 0.37
+K % RP                                23.63    23.62  -0.01 +- 0.28
+relievers' four-seamers               31.74    31.76  +0.02 +- 0.33
+fps                                   61.75    61.90  +0.15 +- 0.18
+bb_sd                                  2.57     2.45  -0.13 +- 0.11
+fps_sd                                 4.24     4.22  -0.01 +- 0.21
+zone_sd                                3.78     3.75  -0.03 +- 0.08
+all: zone                             50.09    50.17  +0.08 +- 0.10
+all: swing                            48.51    48.87  +0.36 +- 0.13
+all: chase                            28.42    29.11  +0.69 +- 0.19
+all: zswing                           68.52    68.50  -0.02 +- 0.16
+all: cstake                           31.13    31.41  +0.28 +- 0.16
+zone %, FF                            55.77    55.83  +0.05 +- 0.19
 zone %, SI                            57.13    56.49  -0.65 +- 0.14
+h00
+league.runs                            4.39     4.31  -0.08 +- 0.04
+league.hr                             1.160    1.172  +0.012 +- 0.006
+league.k_pct                          22.79    23.06  +0.27 +- 0.15
+league.bb_pct                          8.38     8.10  -0.29 +- 0.19
+league.obp                           0.3140   0.3086  -0.0054 +- 0.0017
+whiff                                 24.84    24.79  -0.05 +- 0.18
+babip                                0.2927   0.2902  -0.0025 +- 0.0018
+league.pitches_per_pa                 3.864    3.863  -0.001 +- 0.004
+league.starter_ip_per_start            5.36     5.40  +0.04 +- 0.02
+K % SP                                22.27    22.51  +0.24 +- 0.10
+K % RP                                23.63    23.97  +0.34 +- 0.33
+relievers' four-seamers               31.74    31.87  +0.13 +- 0.05
+fps                                   61.75    61.94  +0.19 +- 0.13
+bb_sd                                  2.57     2.40  -0.17 +- 0.10
+fps_sd                                 4.24     4.20  -0.03 +- 0.24
+zone_sd                                3.78     3.63  -0.15 +- 0.10
+all: zone                             50.09    50.08  -0.01 +- 0.07
+all: swing                            48.51    48.82  +0.31 +- 0.20
+all: chase                            28.42    29.03  +0.61 +- 0.20
+all: zswing                           68.52    68.54  +0.02 +- 0.23
+all: cstake                           31.13    31.38  +0.25 +- 0.08
+zone %, FF                            55.77    55.56  -0.21 +- 0.21
+zone %, SI                            57.13    55.93  -1.21 +- 0.14

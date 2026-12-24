@@ -1,0 +1,4 @@
+build2 105 chase and waste {"n":172982,"same":31.9,"matched":17,"middle":21.5,"unmatched":29.6,"matched_of_diff":24.9} all {"n":525737,"same":33,"matched":21.6,"middle":22.4,"unmatched":23,"matched_of_diff":32.2}
+today2 105 chase and waste {"n":172856,"same":32.2,"matched":12.8,"middle":18.3,"unmatched":36.7,"matched_of_diff":18.9} all {"n":534395,"same":33.2,"matched":17,"middle":20.4,"unmatched":29.4,"matched_of_diff":25.5}
+build2 104 chase and waste {"n":169913,"same":31.9,"matched":17,"middle":21.6,"unmatched":29.5,"matched_of_diff":25} all {"n":521139,"same":33.1,"matched":21.6,"middle":22.4,"unmatched":22.9,"matched_of_diff":32.3}
+today2 104 chase and waste {"n":169406,"same":32.5,"matched":12.9,"middle":18.2,"unmatched":36.4,"matched_of_diff":19.1} all {"n":526551,"same":33.3,"matched":17.3,"middle":20.5,"unmatched":28.9,"matched_of_diff":25.9}

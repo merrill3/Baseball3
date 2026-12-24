@@ -67,3 +67,7 @@ Round 4 passed every line too (chance 42 %); it differs from round 3 by about th
 ## Amendment 4, after the verdict (110 to 121: 105 of 106 lines pass; walks 7.76 % against a floor of 7.79)
 **No point meets everything.** The trade map (section 5) gets a second point, three quarters of the way, because place and height would still be inside their limits there and half way they wouldn't. Both on 104 to 109. They are for the map: they were chosen after the verdict and can't replace the frozen point.
 - **Changed before either was played:** 80 % of the way instead of 75 (the arithmetic reads place 1.03 in there, over the limit), and `inside` at 0 in both (a mixed `inside` hits 1.34 to 1.47 % of batters).
+
+## Amendment 5, after the two map points: one control
+Half way already loses 0.45 points of walks, nearly all that the frozen point loses (0.52). But both map points have `inside` at 0 where today has 0.11, so the map mixes two changes. **The control `h00`: today's aim, `far` and `reach`, with `inside` at 0 and the zone table refitted the same way, on 104 to 109.** If it loses about as much, `inside` is the cost and not place; if it loses little, the first half of the move is. For the map only; it can't become the point.
+- **Result:** the control loses 0.29 of walks and 0.09 runs, over half of what the frozen point loses. So the first step (zone % by type and `inside`) costs more than all the aim after it.
