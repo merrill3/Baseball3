@@ -142,8 +142,8 @@ def board(pl, out, clock='20:41   14°C'):
         for i in range(n): d.ellipse((x + 64 + i * 72, 462, x + 120 + i * 72, 518), fill=co if i < on else (34, 40, 62))
     T(1200, 490, '94', 92, (255, 255, 255), 'black'); T(1310, 500, 'MPH  SLIDER', 36, gy, 'semi', 'lm')
     d.rectangle((30, 560, 1540, 900), fill=(16, 21, 42)); T(64, 610, 'AT BAT', 34, am, 'bold', 'lm'); T(64, 690, '27   CENTER FIELD', 74, n='black', a='lm'); T(64, 780, '.284 AVG    19 HR    61 RBI', 54, (208, 214, 232), 'semi', 'lm'); T(64, 850, 'TODAY  1 FOR 2   ·   DOUBLE, 2ND INNING', 38, gy, 'semi', 'lm')
-    d.rectangle((1570, 148, W - 30, 900), fill=(16, 21, 42)); T(1600, 190, c['club'].upper(), 40, am, 'black', 'lm')
-    for i, (n, p) in enumerate((('8', 'SS'), ('27', 'CF'), ('44', '1B'), ('19', 'DH'), ('5', 'RF'), ('31', 'C'), ('12', '3B'), ('3', 'LF'), ('16', '2B'))): y = 256 + i * 70; (d.rectangle((1584, y - 33, W - 44, y + 33), fill=pr) if i == 1 else None); T(1624, y, str(i + 1), 40, gy, 'semi'); T(1770, y, n, 50, n='black'); T(1950, y, p, 44, am if i == 1 else (200, 208, 228), 'semi')
+    d.rectangle((1570, 148, W - 30, 900), fill=(16, 21, 42)); T(1600, 190, v['club'].upper(), 40, am, 'black', 'lm')
+    for i, (n, p) in enumerate((('8', 'SS'), ('27', 'CF'), ('44', '1B'), ('19', 'DH'), ('5', 'RF'), ('31', 'C'), ('12', '3B'), ('3', 'LF'), ('16', '2B'))): y = 256 + i * 70; (d.rectangle((1584, y - 33, W - 44, y + 33), fill=vc) if i == 1 else None); T(1624, y, str(i + 1), 40, gy, 'semi'); T(1770, y, n, 50, n='black'); T(1950, y, p, 44, am if i == 1 else (200, 208, 228), 'semi')
     d.rectangle((0, 920, W, H), fill=pr); T(W / 2, 962, 'PROCHAIN MATCH  ·  DEMAIN  19 H 05', 44, cr, 'black')
     a = np.asarray(im).astype('f4'); a[::5] *= .8; a[:, ::5] *= .8; Image.fromarray(a.astype('u1')).save(out)
 STY = {  # wall, trim, window (day), share of the cell that is window (w, h), lit share at night, warm share, kind
