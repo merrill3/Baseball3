@@ -1,0 +1,220 @@
+== e1
+{'in': -1.0773, 'out': -0.7259, 'up': -0.208, 'low': -0.2189, 'round': 2.2119, 'level': 0.0, 'high': 0.0, 'ride': 0.0, 'run': 0.0, 'two': 0.0, 'pow': 0.0, 'brk': 0.0, 'one': 0.0, 'cFF': 0.0, 'cSI': 0.0, 'cFC': 0.0, 'cSL': 0.0, 'cST': 0.0, 'cCU': 0.0, 'cCH': 0.0, 'cFS': 0.0, 'cOS': 0.0} 
+reach {'FF': 1.0487, 'SI': 1.2496, 'FC': 1.1272, 'SL': 0.9822, 'ST': 1.1009, 'CU': 1.083, 'CH': 1.072, 'FS': 1.0228} share [1.1895, 1.082, 0.8698]
+misses gap to MLB, today > new
+  inside, just off +14.7 > +1.8 | inside, just in +8.2 > +3.2 | outside, just off +5.7 > +1.6 | outside, just in -0.3 > -0.6
+  low, just off -1.4 > +0.8 | low, just in -0.6 > +1.8 | high, just off -4.3 > -1.8 | high, just in -7.6 > -5.4
+  off two edges -12.1 > -1.3 | just inside a corner -7.4 > +1.5 | middle -1.7 > -0.2
+  far inside +19.6 > -2.2 | far outside +10.3 > +1.6 | far low -4.1 > -3.5 | far high +0.1 > +1.3
+  FF in -1.8 > -1.0 | SI in -2.5 > -1.3 | FC in -0.7 > +0.5 | SL in +1.5 > +3.3 | ST in -1.2 > +1.1 | CU in +1.6 > +3.2 | CH in -3.8 > -2.2 | FS in -2.5 > -1.0
+  FF off +5.8 > +3.1 | SI off +0.4 > -4.0 | FC off -2.5 > -6.1 | SL off +1.4 > -2.1 | ST off +1.6 > -2.5 | CU off +4.3 > +2.0 | CH off +5.8 > +3.3 | FS off +1.8 > -0.2
+  strikes 0 -0.5 > -0.0 | strikes 1 -0.1 > -0.0 | strikes 2 +0.3 > -0.1
+  average: places 4.08 > 1.26, types by zone 2.38 > 1.99, strikes 0.29 > 0.04
+fouls gap to MLB, today > new
+  inside, just off -0.9 > -4.2 | inside, just in +2.9 > +0.5 | outside, just off +2.9 > +1.6 | outside, just in +1.7 > +1.4
+  low, just off +4.5 > +4.3 | low, just in +6.0 > +6.7 | high, just off -10.6 > -10.3 | high, just in -9.4 > -8.6
+  off two edges -5.4 > -4.8 | just inside a corner -2.8 > -0.8 | middle +1.2 > +2.1
+  far inside -5.7 > -9.2 | far outside +0.3 > -1.0 | far low +2.7 > +2.4 | far high -12.6 > -12.6
+  FF in -3.2 > -2.7 | SI in +3.5 > +4.5 | FC in +2.4 > +2.9 | SL in +5.6 > +6.2 | ST in -0.1 > +0.6 | CU in +0.8 > +1.3 | CH in +4.4 > +5.0 | FS in +2.1 > +2.6
+  FF off -5.3 > -5.9 | SI off +0.3 > -1.4 | FC off -4.0 > -5.0 | SL off +3.1 > +1.5 | ST off -1.1 > -3.4 | CU off -2.8 > -3.6 | CH off +4.8 > +3.2 | FS off +2.2 > +1.4
+  strikes 0 +2.0 > +2.4 | strikes 1 +1.1 > +1.3 | strikes 2 -1.1 > -1.1
+  average: places 2.95 > 3.18, types by zone 3.25 > 3.46, strikes 1.42 > 1.60
+in play a swing, ours less MLB, today > new
+  FF in +3.0 > +2.4 | SI in -2.0 > -3.5 | FC in -1.9 > -2.9 | SL in -5.3 > -6.7 | ST in +0.7 > -1.2 | CU in -1.7 > -3.0 | CH in -1.5 > -3.0 | FS in -0.4 > -1.7
+  FF off +0.6 > +2.3 | SI off -1.0 > +2.1 | FC off +3.6 > +5.4 | SL off -2.1 > -0.5 | ST off -0.2 > +2.1 | CU off -1.2 > -0.2 | CH off -5.4 > -4.0 | FS off -2.1 > -1.4
+  average: types by zone 2.41 > 2.87
+  strikes -1.5 > -2.1 -1.0 > -1.4 +0.6 > +0.6
+in all: miss 24.99 > 24.98, foul/contact 51.51 > 51.90
+
+== e2
+{'in': -0.6532, 'out': -0.3435, 'up': -0.0863, 'low': -0.0839, 'round': 1.2, 'level': 0.0, 'high': 0.0, 'ride': 0.0, 'run': 0.0, 'two': 0.0, 'pow': 0.0, 'brk': 0.0, 'one': 0.0, 'cFF': 0.0, 'cSI': 0.0, 'cFC': 0.0, 'cSL': 0.0, 'cST': 0.0, 'cCU': 0.0, 'cCH': 0.0, 'cFS': 0.0, 'cOS': 0.0} 
+reach {'FF': 1.0464, 'SI': 1.2507, 'FC': 1.13, 'SL': 0.983, 'ST': 1.1047, 'CU': 1.0848, 'CH': 1.0704, 'FS': 1.0245} share [1.2048, 1.0949, 0.8788]
+misses gap to MLB, today > new
+  inside, just off +14.7 > +1.4 | inside, just in +8.2 > +2.9 | outside, just off +5.7 > +1.1 | outside, just in -0.3 > -1.2
+  low, just off -1.4 > +1.1 | low, just in -0.6 > +2.2 | high, just off -4.3 > -1.9 | high, just in -7.6 > -5.1
+  off two edges -12.1 > -2.8 | just inside a corner -7.4 > -1.0 | middle -1.7 > -0.2
+  far inside +19.6 > -0.4 | far outside +10.3 > +4.2 | far low -4.1 > -2.2 | far high +0.1 > +2.2
+  FF in -1.8 > -1.1 | SI in -2.5 > -1.4 | FC in -0.7 > +0.4 | SL in +1.5 > +3.1 | ST in -1.2 > +0.8 | CU in +1.6 > +2.9 | CH in -3.8 > -2.5 | FS in -2.5 > -1.3
+  FF off +5.8 > +3.4 | SI off +0.4 > -3.6 | FC off -2.5 > -5.8 | SL off +1.4 > -1.6 | ST off +1.6 > -1.9 | CU off +4.3 > +2.4 | CH off +5.8 > +3.7 | FS off +1.8 > +0.2
+  strikes 0 -0.5 > -0.0 | strikes 1 -0.1 > -0.0 | strikes 2 +0.3 > -0.1
+  average: places 4.08 > 1.29, types by zone 2.38 > 1.97, strikes 0.29 > 0.04
+fouls gap to MLB, today > new
+  inside, just off -0.9 > -4.2 | inside, just in +2.9 > +0.3 | outside, just off +2.9 > +1.7 | outside, just in +1.7 > +1.2
+  low, just off +4.5 > +4.7 | low, just in +6.0 > +7.0 | high, just off -10.6 > -10.1 | high, just in -9.4 > -8.5
+  off two edges -5.4 > -4.9 | just inside a corner -2.8 > -1.2 | middle +1.2 > +2.1
+  far inside -5.7 > -8.8 | far outside +0.3 > -0.5 | far low +2.7 > +2.7 | far high -12.6 > -12.4
+  FF in -3.2 > -2.7 | SI in +3.5 > +4.5 | FC in +2.4 > +2.8 | SL in +5.6 > +6.2 | ST in -0.1 > +0.6 | CU in +0.8 > +1.3 | CH in +4.4 > +5.0 | FS in +2.1 > +2.5
+  FF off -5.3 > -5.8 | SI off +0.3 > -1.2 | FC off -4.0 > -4.9 | SL off +3.1 > +1.8 | ST off -1.1 > -3.1 | CU off -2.8 > -3.4 | CH off +4.8 > +3.5 | FS off +2.2 > +1.6
+  strikes 0 +2.0 > +2.4 | strikes 1 +1.1 > +1.3 | strikes 2 -1.1 > -1.1
+  average: places 2.95 > 3.20, types by zone 3.25 > 3.45, strikes 1.42 > 1.62
+in play a swing, ours less MLB, today > new
+  FF in +3.0 > +2.4 | SI in -2.0 > -3.5 | FC in -1.9 > -2.8 | SL in -5.3 > -6.5 | ST in +0.7 > -1.0 | CU in -1.7 > -2.9 | CH in -1.5 > -2.8 | FS in -0.4 > -1.5
+  FF off +0.6 > +2.1 | SI off -1.0 > +1.8 | FC off +3.6 > +5.2 | SL off -2.1 > -0.7 | ST off -0.2 > +1.8 | CU off -1.2 > -0.4 | CH off -5.4 > -4.2 | FS off -2.1 > -1.6
+  average: types by zone 2.41 > 2.80
+  strikes -1.5 > -2.1 -1.0 > -1.4 +0.6 > +0.6
+in all: miss 24.99 > 24.98, foul/contact 51.51 > 51.91
+
+== e4
+{'in': -0.4114, 'out': -0.1954, 'up': -0.0394, 'low': -0.0374, 'level': 0.0, 'high': 0.0, 'ride': 0.0, 'run': 0.0, 'two': 0.0, 'pow': 0.0, 'brk': 0.0, 'one': 0.0, 'cFF': 0.0, 'cSI': 0.0, 'cFC': 0.0, 'cSL': 0.0, 'cST': 0.0, 'cCU': 0.0, 'cCH': 0.0, 'cFS': 0.0, 'cOS': 0.0} 
+reach {'FF': 1.0466, 'SI': 1.2562, 'FC': 1.1202, 'SL': 0.9836, 'ST': 1.0992, 'CU': 1.0864, 'CH': 1.0714, 'FS': 1.0272} share [1.1363, 1.0335, 0.8354]
+misses gap to MLB, today > new
+  inside, just off +14.7 > +3.2 | inside, just in +8.2 > +4.9 | outside, just off +5.7 > +1.2 | outside, just in -0.3 > -0.3
+  low, just off -1.4 > +2.1 | low, just in -0.6 > +2.0 | high, just off -4.3 > -1.7 | high, just in -7.6 > -5.4
+  off two edges -12.1 > -5.1 | just inside a corner -7.4 > -1.4 | middle -1.7 > -0.4
+  far inside +19.6 > -2.8 | far outside +10.3 > +3.3 | far low -4.1 > -2.7 | far high +0.1 > +1.3
+  FF in -1.8 > -1.1 | SI in -2.5 > -1.2 | FC in -0.7 > +0.4 | SL in +1.5 > +3.1 | ST in -1.2 > +1.0 | CU in +1.6 > +3.0 | CH in -3.8 > -2.4 | FS in -2.5 > -1.3
+  FF off +5.8 > +3.2 | SI off +0.4 > -3.9 | FC off -2.5 > -6.1 | SL off +1.4 > -1.6 | ST off +1.6 > -2.1 | CU off +4.3 > +2.3 | CH off +5.8 > +3.6 | FS off +1.8 > +0.1
+  strikes 0 -0.5 > -0.0 | strikes 1 -0.1 > -0.0 | strikes 2 +0.3 > -0.1
+  average: places 4.08 > 1.68, types by zone 2.38 > 1.96, strikes 0.29 > 0.05
+fouls gap to MLB, today > new
+  inside, just off -0.9 > -3.5 | inside, just in +2.9 > +1.5 | outside, just off +2.9 > +1.9 | outside, just in +1.7 > +1.7
+  low, just off +4.5 > +5.1 | low, just in +6.0 > +6.9 | high, just off -10.6 > -10.1 | high, just in -9.4 > -8.5
+  off two edges -5.4 > -4.9 | just inside a corner -2.8 > -1.1 | middle +1.2 > +2.0
+  far inside -5.7 > -9.1 | far outside +0.3 > -0.5 | far low +2.7 > +2.8 | far high -12.6 > -12.5
+  FF in -3.2 > -2.7 | SI in +3.5 > +4.6 | FC in +2.4 > +2.9 | SL in +5.6 > +6.2 | ST in -0.1 > +0.7 | CU in +0.8 > +1.3 | CH in +4.4 > +5.1 | FS in +2.1 > +2.6
+  FF off -5.3 > -5.7 | SI off +0.3 > -0.9 | FC off -4.0 > -4.8 | SL off +3.1 > +2.0 | ST off -1.1 > -2.8 | CU off -2.8 > -3.2 | CH off +4.8 > +3.7 | FS off +2.2 > +1.8
+  strikes 0 +2.0 > +2.4 | strikes 1 +1.1 > +1.4 | strikes 2 -1.1 > -0.9
+  average: places 2.95 > 3.26, types by zone 3.25 > 3.47, strikes 1.42 > 1.58
+in play a swing, ours less MLB, today > new
+  FF in +3.0 > +2.3 | SI in -2.0 > -3.7 | FC in -1.9 > -2.8 | SL in -5.3 > -6.5 | ST in +0.7 > -1.1 | CU in -1.7 > -2.9 | CH in -1.5 > -2.9 | FS in -0.4 > -1.5
+  FF off +0.6 > +2.1 | SI off -1.0 > +1.6 | FC off +3.6 > +5.2 | SL off -2.1 > -0.8 | ST off -0.2 > +1.7 | CU off -1.2 > -0.4 | CH off -5.4 > -4.3 | FS off -2.1 > -1.6
+  average: types by zone 2.41 > 2.84
+  strikes -1.5 > -2.1 -1.0 > -1.4 +0.6 > +0.4
+in all: miss 24.99 > 24.97, foul/contact 51.51 > 52.01
+
+== b1
+{'in': -0.5, 'out': -0.193, 'up': 0.19, 'low': 0.035, 'round': 0.82, 'level': 0.0, 'high': 0.0, 'ride': 0.0, 'run': 0.0, 'two': -0.0784, 'pow': 0.0, 'brk': 0.0, 'one': 0.0, 'cFF': -0.0482, 'cSI': 0.0857, 'cFC': 0.0, 'cSL': 0.0, 'cST': 0.0, 'cCU': 0.0, 'cCH': 0.0, 'cFS': 0.0, 'cOS': 0.1457} 
+reach {'FF': 1.0264, 'SI': 1.2846, 'FC': 1.109, 'SL': 0.9891, 'ST': 1.137, 'CU': 1.0917, 'CH': 1.0756, 'FS': 1.0198} share [1.062, 0.971, 0.7825]
+misses gap to MLB, today > new
+  inside, just off +14.7 > +0.4 | inside, just in +8.2 > +1.6 | outside, just off +5.7 > +1.1 | outside, just in -0.3 > -2.5
+  low, just off -1.4 > +3.0 | low, just in -0.6 > +0.7 | high, just off -4.3 > +7.4 | high, just in -7.6 > +0.4
+  off two edges -12.1 > -3.9 | just inside a corner -7.4 > -0.6 | middle -1.7 > -1.2
+  far inside +19.6 > -0.2 | far outside +10.3 > +5.2 | far low -4.1 > -2.3 | far high +0.1 > +7.2
+  FF in -1.8 > -0.6 | SI in -2.5 > -2.6 | FC in -0.7 > -0.4 | SL in +1.5 > +1.5 | ST in -1.2 > -1.2 | CU in +1.6 > +1.8 | CH in -3.8 > -3.6 | FS in -2.5 > -2.2
+  FF off +5.8 > +7.0 | SI off +0.4 > -4.5 | FC off -2.5 > -5.0 | SL off +1.4 > -0.9 | ST off +1.6 > -2.0 | CU off +4.3 > +3.4 | CH off +5.8 > +4.8 | FS off +1.8 > +1.8
+  strikes 0 -0.5 > -0.6 | strikes 1 -0.1 > -0.2 | strikes 2 +0.3 > +0.4
+  average: places 4.08 > 1.79, types by zone 2.38 > 2.23, strikes 0.29 > 0.41
+fouls gap to MLB, today > new
+  inside, just off -0.9 > -5.1 | inside, just in +2.9 > -0.7 | outside, just off +2.9 > +1.1 | outside, just in +1.7 > +0.3
+  low, just off +4.5 > +3.6 | low, just in +6.0 > +5.0 | high, just off -10.6 > -6.8 | high, just in -9.4 > -5.5
+  off two edges -5.4 > -5.2 | just inside a corner -2.8 > -1.4 | middle +1.2 > +1.3
+  far inside -5.7 > -9.1 | far outside +0.3 > -1.0 | far low +2.7 > +1.4 | far high -12.6 > -9.4
+  FF in -3.2 > +0.2 | SI in +3.5 > +0.9 | FC in +2.4 > +3.2 | SL in +5.6 > +1.4 | ST in -0.1 > +0.5 | CU in +0.8 > +1.5 | CH in +4.4 > +0.3 | FS in +2.1 > -1.8
+  FF off -5.3 > -1.7 | SI off +0.3 > -3.8 | FC off -4.0 > -3.6 | SL off +3.1 > -2.1 | ST off -1.1 > -1.4 | CU off -2.8 > -1.7 | CH off +4.8 > -0.4 | FS off +2.2 > -1.9
+  strikes 0 +2.0 > +0.7 | strikes 1 +1.1 > -0.5 | strikes 2 -1.1 > +0.3
+  average: places 2.95 > 2.33, types by zone 3.25 > 1.20, strikes 1.42 > 0.52
+in play a swing, ours less MLB, types in the zone, off +3.0>-0.1 -2.0>+0.5 -1.9>-2.6 -5.3>-1.9 +0.7>+0.2 -1.7>-2.5 -1.5>+1.7 -0.4>+2.6 +0.6>-1.6 -1.0>+4.1 +3.6>+4.1 -2.1>+0.7 -0.2>+0.9 -1.2>-1.6 -5.4>-2.7 -2.1>-0.6
+in all: miss 24.99 > 24.91, foul/contact 51.51 > 51.16
+
+== c1
+{'in': -0.4506, 'out': -0.1851, 'up': 0.1735, 'low': 0.0338, 'round': 0.82, 'level': 0.0, 'high': 0.0, 'ride': 0.0, 'run': 0.0, 'two': -0.073, 'pow': 0.0, 'brk': 0.0, 'one': 0.0, 'cFF': -0.0671, 'cSI': 0.1002, 'cFC': 0.0, 'cSL': 0.0, 'cST': 0.0, 'cCU': 0.0, 'cCH': 0.0, 'cFS': 0.0, 'cOS': 0.1544} 
+reach {'FF': 1.0572, 'SI': 1.2352, 'FC': 1.1035, 'SL': 0.9735, 'ST': 1.0989, 'CU': 1.0914, 'CH': 1.0705, 'FS': 1.0239} share [1.0718, 0.9736, 0.7764]
+misses gap to MLB, today > new
+  inside, just off +14.7 > +1.6 | inside, just in +8.2 > +2.0 | outside, just off +5.7 > +1.4 | outside, just in -0.3 > -2.4
+  low, just off -1.4 > +3.4 | low, just in -0.6 > +1.1 | high, just off -4.3 > +6.0 | high, just in -7.6 > -0.9
+  off two edges -12.1 > -3.5 | just inside a corner -7.4 > -0.6 | middle -1.7 > -1.3
+  far inside +19.6 > +2.3 | far outside +10.3 > +5.7 | far low -4.1 > -2.1 | far high +0.1 > +6.0
+  FF in -1.8 > -1.8 | SI in -2.5 > -1.6 | FC in -0.7 > -0.2 | SL in +1.5 > +2.1 | ST in -1.2 > -0.1 | CU in +1.6 > +1.8 | CH in -3.8 > -3.5 | FS in -2.5 > -2.4
+  FF off +5.8 > +5.8 | SI off +0.4 > -2.3 | FC off -2.5 > -4.5 | SL off +1.4 > +0.0 | ST off +1.6 > -0.4 | CU off +4.3 > +3.6 | CH off +5.8 > +5.2 | FS off +1.8 > +1.9
+  strikes 0 -0.5 > -0.3 | strikes 1 -0.1 > -0.1 | strikes 2 +0.3 > +0.2
+  average: places 4.08 > 1.95, types by zone 2.38 > 2.16, strikes 0.29 > 0.19
+fouls gap to MLB, today > new
+  inside, just off -0.9 > -4.6 | inside, just in +2.9 > -0.4 | outside, just off +2.9 > +1.0 | outside, just in +1.7 > +0.3
+  low, just off +4.5 > +3.4 | low, just in +6.0 > +5.0 | high, just off -10.6 > -6.7 | high, just in -9.4 > -5.6
+  off two edges -5.4 > -5.3 | just inside a corner -2.8 > -1.4 | middle +1.2 > +1.2
+  far inside -5.7 > -8.7 | far outside +0.3 > -1.2 | far low +2.7 > +1.1 | far high -12.6 > -9.3
+  FF in -3.2 > +0.2 | SI in +3.5 > +1.1 | FC in +2.4 > +3.2 | SL in +5.6 > +1.1 | ST in -0.1 > +0.8 | CU in +0.8 > +1.5 | CH in +4.4 > +0.0 | FS in +2.1 > -2.2
+  FF off -5.3 > -1.4 | SI off +0.3 > -3.6 | FC off -4.0 > -3.5 | SL off +3.1 > -2.3 | ST off -1.1 > -1.2 | CU off -2.8 > -1.7 | CH off +4.8 > -0.7 | FS off +2.2 > -2.3
+  strikes 0 +2.0 > +1.0 | strikes 1 +1.1 > -0.4 | strikes 2 -1.1 > +0.1
+  average: places 2.95 > 2.26, types by zone 3.25 > 1.20, strikes 1.42 > 0.48
+in play a swing, ours less MLB, today > new
+  FF in +3.0 > +0.4 | SI in -2.0 > -0.3 | FC in -1.9 > -2.7 | SL in -5.3 > -2.1 | ST in +0.7 > -0.6 | CU in -1.7 > -2.4 | CH in -1.5 > +1.8 | FS in -0.4 > +3.0
+  FF off +0.6 > -1.3 | SI off -1.0 > +3.0 | FC off +3.6 > +3.8 | SL off -2.1 > +0.5 | ST off -0.2 > +0.2 | CU off -1.2 > -1.7 | CH off -5.4 > -2.7 | FS off -2.1 > -0.4
+  average: types by zone 2.41 > 1.30
+  strikes -1.5 > -0.8 -1.0 > +0.1 +0.6 > -0.3
+in all: miss 24.99 > 24.98, foul/contact 51.51 > 51.20
+
+== g1
+{'in': -0.5451, 'out': -0.3008, 'up': -0.086, 'low': -0.0598, 'round': 1.2, 'level': 0.0, 'high': 0.0, 'ride': 0.0, 'run': 0.0, 'two': -0.0705, 'pow': 0.0, 'brk': 0.0, 'one': 0.0, 'cFF': -0.0554, 'cSI': 0.0716, 'cFC': 0.0, 'cSL': 0.0, 'cST': 0.0, 'cCU': 0.0, 'cCH': 0.0, 'cFS': 0.0, 'cOS': 0.0, 'cSC': 0.1748} 
+reach {'FF': 1.0277, 'SI': 1.2597, 'FC': 1.1296, 'SL': 0.9908, 'ST': 1.1229, 'CU': 1.1043, 'CH': 1.0745, 'FS': 1.0429} share [1.1666, 1.0587, 0.8419]
+misses gap to MLB, today > new
+  inside, just off +14.8 > +3.1 | inside, just in +8.1 > +3.1 | outside, just off +5.8 > +1.9 | outside, just in -0.3 > -1.2
+  low, just off -1.2 > +2.2 | low, just in -0.7 > +1.7 | high, just off -4.6 > -2.4 | high, just in -7.6 > -5.8
+  off two edges -12.2 > -2.2 | just inside a corner -7.6 > -0.6 | middle -1.7 > -0.7
+  far inside +19.2 > +2.6 | far outside +10.4 > +5.2 | far low -4.0 > -2.3 | far high +0.0 > +1.4
+  FF in -1.9 > -1.1 | SI in -2.5 > -1.9 | FC in -0.6 > -0.1 | SL in +1.4 > +2.3 | ST in -1.0 > +0.2 | CU in +1.5 > +2.0 | CH in -3.8 > -2.8 | FS in -2.6 > -2.3
+  FF off +5.7 > +4.2 | SI off +0.4 > -2.9 | FC off -2.6 > -5.5 | SL off +1.4 > -0.6 | ST off +1.9 > -1.0 | CU off +4.4 > +2.9 | CH off +5.8 > +4.8 | FS off +2.2 > +0.9
+  strikes 0 -0.5 > -0.1 | strikes 1 -0.1 > -0.1 | strikes 2 +0.3 > -0.1
+  average: places 4.08 > 1.75, types by zone 2.38 > 1.95, strikes 0.30 > 0.09
+fouls gap to MLB, today > new
+  inside, just off -0.6 > -3.6 | inside, just in +2.9 > +0.5 | outside, just off +2.8 > +0.9 | outside, just in +1.9 > +0.8
+  low, just off +4.8 > +3.4 | low, just in +5.8 > +5.1 | high, just off -10.3 > -8.0 | high, just in -9.6 > -7.4
+  off two edges -5.6 > -5.4 | just inside a corner -3.1 > -1.8 | middle +1.0 > +1.5
+  far inside -6.0 > -8.6 | far outside +0.4 > -1.4 | far low +2.1 > +0.6 | far high -13.0 > -10.3
+  FF in -3.3 > +0.1 | SI in +3.1 > +1.6 | FC in +2.2 > +3.0 | SL in +5.9 > +1.0 | ST in +0.2 > +1.3 | CU in +0.3 > +1.2 | CH in +4.5 > -0.2 | FS in +1.9 > +2.9
+  FF off -5.3 > -2.3 | SI off +0.3 > -2.7 | FC off -4.6 > -4.4 | SL off +3.2 > -3.1 | ST off -0.6 > -1.0 | CU off -3.0 > -1.9 | CH off +5.0 > -1.3 | FS off +1.8 > +2.7
+  strikes 0 +2.0 > +1.1 | strikes 1 +1.0 > -0.2 | strikes 2 -1.2 > +0.1
+  average: places 2.91 > 2.53, types by zone 3.24 > 1.37, strikes 1.38 > 0.48
+in play a swing, ours less MLB, today > new
+  FF in +3.1 > +0.0 | SI in -1.7 > -0.7 | FC in -1.8 > -2.7 | SL in -5.4 > -2.1 | ST in +0.3 > -1.3 | CU in -1.2 > -2.3 | CH in -1.6 > +1.6 | FS in -0.3 > -1.3
+  FF off +0.6 > -0.4 | SI off -0.9 > +2.6 | FC off +3.9 > +4.8 | SL off -2.2 > +1.2 | ST off -0.5 > +0.4 | CU off -1.1 > -1.2 | CH off -5.5 > -2.2 | FS off -2.1 > -2.3
+  average: types by zone 2.38 > 1.20
+  strikes -1.5 > -1.1 -1.0 > -0.2 +0.6 > -0.2
+in all: miss 25.01 > 24.96, foul/contact 51.46 > 51.43
+
+== g2
+{'in': -0.5456, 'out': -0.3031, 'up': -0.093, 'low': -0.0606, 'round': 1.2, 'level': 0.0, 'high': 0.0994, 'ride': 0.0, 'run': 0.0, 'two': -0.1059, 'pow': 0.0, 'brk': 0.0, 'one': 0.0, 'cFF': 0.0, 'cSI': 0.0616, 'cFC': 0.0, 'cSL': 0.0, 'cST': 0.0, 'cCU': 0.0, 'cCH': 0.0, 'cFS': 0.0, 'cOS': 0.0, 'cSC': 0.1491} 
+reach {'FF': 1.0217, 'SI': 1.2665, 'FC': 1.1342, 'SL': 0.9951, 'ST': 1.1226, 'CU': 1.1023, 'CH': 1.0782, 'FS': 1.0415} share [1.1704, 1.0628, 0.8442]
+misses gap to MLB, today > new
+  inside, just off +14.8 > +3.1 | inside, just in +8.1 > +3.2 | outside, just off +5.8 > +1.8 | outside, just in -0.3 > -1.2
+  low, just off -1.2 > +2.2 | low, just in -0.7 > +1.7 | high, just off -4.6 > -2.6 | high, just in -7.6 > -5.8
+  off two edges -12.2 > -2.2 | just inside a corner -7.6 > -0.6 | middle -1.7 > -0.7
+  far inside +19.2 > +2.6 | far outside +10.4 > +5.1 | far low -4.0 > -2.3 | far high +0.0 > +1.4
+  FF in -1.9 > -0.9 | SI in -2.5 > -2.0 | FC in -0.6 > -0.2 | SL in +1.4 > +2.2 | ST in -1.0 > +0.2 | CU in +1.5 > +2.1 | CH in -3.8 > -2.9 | FS in -2.6 > -2.2
+  FF off +5.7 > +4.3 | SI off +0.4 > -3.2 | FC off -2.6 > -5.6 | SL off +1.4 > -0.8 | ST off +1.9 > -1.1 | CU off +4.4 > +3.0 | CH off +5.8 > +4.7 | FS off +2.2 > +1.0
+  strikes 0 -0.5 > -0.0 | strikes 1 -0.1 > -0.0 | strikes 2 +0.3 > -0.1
+  average: places 4.08 > 1.73, types by zone 2.38 > 1.93, strikes 0.30 > 0.06
+fouls gap to MLB, today > new
+  inside, just off -0.6 > -3.6 | inside, just in +2.9 > +0.4 | outside, just off +2.8 > +1.1 | outside, just in +1.9 > +0.8
+  low, just off +4.8 > +0.6 | low, just in +5.8 > +2.7 | high, just off -10.3 > -5.3 | high, just in -9.6 > -5.2
+  off two edges -5.6 > -6.4 | just inside a corner -3.1 > -2.3 | middle +1.0 > +1.4
+  far inside -6.0 > -8.3 | far outside +0.4 > -1.0 | far low +2.1 > -1.8 | far high -13.0 > -7.6
+  FF in -3.3 > -0.7 | SI in +3.1 > +2.0 | FC in +2.2 > +3.2 | SL in +5.9 > +1.5 | ST in +0.2 > +1.1 | CU in +0.3 > +0.9 | CH in +4.5 > +0.2 | FS in +1.9 > +2.5
+  FF off -5.3 > -2.2 | SI off +0.3 > -2.6 | FC off -4.6 > -4.2 | SL off +3.2 > -3.4 | ST off -0.6 > -1.6 | CU off -3.0 > -3.2 | CH off +5.0 > -1.6 | FS off +1.8 > +1.5
+  strikes 0 +2.0 > +0.5 | strikes 1 +1.0 > -0.9 | strikes 2 -1.2 > +0.6
+  average: places 2.91 > 2.06, types by zone 3.24 > 1.65, strikes 1.38 > 0.65
+in play a swing, ours less MLB, today > new
+  FF in +3.1 > +0.6 | SI in -1.7 > -0.9 | FC in -1.8 > -2.8 | SL in -5.4 > -2.4 | ST in +0.3 > -1.1 | CU in -1.2 > -2.1 | CH in -1.6 > +1.4 | FS in -0.3 > -1.0
+  FF off +0.6 > -0.5 | SI off -0.9 > +2.6 | FC off +3.9 > +4.8 | SL off -2.2 > +1.4 | ST off -0.5 > +0.8 | CU off -1.1 > -0.7 | CH off -5.5 > -2.0 | FS off -2.1 > -1.7
+  average: types by zone 2.38 > 1.39
+  strikes -1.5 > -0.6 -1.0 > +0.3 +0.6 > -0.6
+in all: miss 25.01 > 24.98, foul/contact 51.46 > 51.23
+
+== g4
+{'in': 0.0, 'out': 0.0, 'up': 0.0, 'low': 0.0, 'round': 0.0, 'level': 0.0, 'high': 0.0, 'ride': 0.0, 'run': 0.0, 'two': -0.0537, 'pow': 0.0, 'brk': 0.0, 'one': 0.0, 'cFF': -0.0708, 'cSI': 0.0741, 'cFC': 0.0, 'cSL': 0.0, 'cST': 0.0, 'cCU': 0.0, 'cCH': 0.0, 'cFS': 0.0, 'cOS': 0.0, 'cSC': 0.1667} 
+reach {'FF': 1.0264, 'SI': 1.2846, 'FC': 1.109, 'SL': 0.9891, 'ST': 1.137, 'CU': 1.0917, 'CH': 1.0756, 'FS': 1.0198} share [1.062, 0.971, 0.7825]
+misses gap to MLB, today > new
+  inside, just off +14.8 > +14.8 | inside, just in +8.1 > +8.1 | outside, just off +5.8 > +5.8 | outside, just in -0.3 > -0.3
+  low, just off -1.2 > -1.2 | low, just in -0.7 > -0.7 | high, just off -4.6 > -4.6 | high, just in -7.6 > -7.6
+  off two edges -12.2 > -12.2 | just inside a corner -7.6 > -7.6 | middle -1.7 > -1.7
+  far inside +19.2 > +19.2 | far outside +10.4 > +10.4 | far low -4.0 > -4.0 | far high +0.0 > +0.0
+  FF in -1.9 > -1.9 | SI in -2.5 > -2.5 | FC in -0.6 > -0.6 | SL in +1.4 > +1.4 | ST in -1.0 > -1.0 | CU in +1.5 > +1.5 | CH in -3.8 > -3.8 | FS in -2.6 > -2.6
+  FF off +5.7 > +5.7 | SI off +0.4 > +0.4 | FC off -2.6 > -2.6 | SL off +1.4 > +1.4 | ST off +1.9 > +1.9 | CU off +4.4 > +4.4 | CH off +5.8 > +5.8 | FS off +2.2 > +2.2
+  strikes 0 -0.5 > -0.5 | strikes 1 -0.1 > -0.1 | strikes 2 +0.3 > +0.3
+  average: places 4.08 > 4.08, types by zone 2.38 > 2.38, strikes 0.30 > 0.30
+fouls gap to MLB, today > new
+  inside, just off -0.6 > -0.9 | inside, just in +2.9 > +2.8 | outside, just off +2.8 > +1.9 | outside, just in +1.9 > +1.4
+  low, just off +4.8 > +2.9 | low, just in +5.8 > +4.2 | high, just off -10.3 > -8.3 | high, just in -9.6 > -7.9
+  off two edges -5.6 > -6.4 | just inside a corner -3.1 > -3.5 | middle +1.0 > +1.0
+  far inside -6.0 > -6.3 | far outside +0.4 > -0.9 | far low +2.1 > +0.4 | far high -13.0 > -10.4
+  FF in -3.3 > +0.1 | SI in +3.1 > +0.9 | FC in +2.2 > +2.7 | SL in +5.9 > +0.8 | ST in +0.2 > +0.8 | CU in +0.3 > +0.9 | CH in +4.5 > -0.4 | FS in +1.9 > +2.6
+  FF off -5.3 > -1.8 | SI off +0.3 > -1.9 | FC off -4.6 > -3.8 | SL off +3.2 > -2.2 | ST off -0.6 > +0.6 | CU off -3.0 > -1.8 | CH off +5.0 > -0.5 | FS off +1.8 > +3.0
+  strikes 0 +2.0 > +1.1 | strikes 1 +1.0 > -0.2 | strikes 2 -1.2 > -0.1
+  average: places 2.91 > 2.46, types by zone 3.24 > 1.05, strikes 1.38 > 0.46
+in play a swing, ours less MLB, today > new
+  FF in +3.1 > +0.3 | SI in -1.7 > +0.3 | FC in -1.8 > -2.2 | SL in -5.4 > -1.4 | ST in +0.3 > -0.2 | CU in -1.2 > -1.7 | CH in -1.6 > +2.5 | FS in -0.3 > -0.8
+  FF off +0.6 > -1.5 | SI off -0.9 > +0.5 | FC off +3.9 > +3.5 | SL off -2.2 > +0.2 | ST off -0.5 > -1.0 | CU off -1.1 > -1.6 | CH off -5.5 > -2.8 | FS off -2.1 > -2.7
+  average: types by zone 2.38 > 1.10
+  strikes -1.5 > -0.8 -1.0 > -0.1 +0.6 > -0.2
+in all: miss 25.01 > 25.01, foul/contact 51.46 > 51.25
+
