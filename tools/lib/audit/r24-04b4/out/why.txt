@@ -1,0 +1,24 @@
+Our pitches:
+  today                                                          walks  8.54  strikeouts 23.22  first-pitch strikes 61.85
+  MLB's calls                                                    walks  8.93  strikeouts 22.70  first-pitch strikes 61.02
+  MLB's swings and calls                                         walks  9.05  strikeouts 24.90  first-pitch strikes 59.99
+  MLB's swings, calls and what comes of a swing at that place    walks  8.94  strikeouts 23.85  first-pitch strikes 59.99
+MLB's pitches:
+  MLB's swings, calls and results (MLB: 8.0, 22.3, 62.1)         walks  8.32  strikeouts 23.47  first-pitch strikes 60.28
+With MLB's umpires as they call by count (feet the edge moves out, at a blur of 0.085): 0-0 +0.018 0-1 -0.044 0-2 -0.086 1-0 +0.026 1-1 -0.020 1-2 -0.059 2-0 +0.044 2-1 +0.004 2-2 -0.039 3-0 +0.056 3-1 +0.016 3-2 -0.013
+  MLB's pitches, all of MLB's                                    walks  8.15  strikeouts 23.04  first-pitch strikes 61.08
+  our pitches, MLB's calls by count                              walks  8.78  strikeouts 22.29  first-pitch strikes 61.78
+  our pitches, MLB's swings, calls by count and results          walks  8.80  strikeouts 23.35  first-pitch strikes 60.79
+  our pitches, today's umpire moved by count as MLB's            walks  8.40  strikeouts 22.72  first-pitch strikes 62.71
+  0.422,0.012,0.9,0.118,1.247                                    walks  9.20  strikeouts 23.33  first-pitch strikes 60.12
+     its umpire moved by count as MLB's                          walks  9.02  strikeouts 22.88  first-pitch strikes 61.01
+  0.438,0.019,1.038,0.138,1.005                                  walks  8.82  strikeouts 22.76  first-pitch strikes 61.59
+     its umpire moved by count as MLB's                          walks  8.70  strikeouts 22.28  first-pitch strikes 62.41
+  0.45,0.015,0.9,0.1,1.1                                         walks  9.21  strikeouts 22.80  first-pitch strikes 60.77
+     its umpire moved by count as MLB's                          walks  9.06  strikeouts 22.33  first-pitch strikes 61.62
+Where they are: pitches in the zone at 0-0, ours and MLB 54.5 54.5
+  off two edges, within 0.3 ft: % of pitches, ours 1.58, MLB 1.67
+  off one edge, within 0.3 ft: % of pitches, ours 17.90, MLB 17.95
+  just inside a corner: % of pitches, ours 3.47, MLB 3.31
+  of pitches off the plate, off two edges: ours 15.6, MLB 21.2
+  0.4 ft or more inside: ours 19.8, MLB 20.2
