@@ -98,19 +98,19 @@ On branch `claude/graphics-02c-stance`. Nothing is in `gold/`. The pitch was not
 | Direction, to the pull side | 6 to 8 | **2.1** | 2 |
 | Bat speed, mph; attack; tilt | 73; 10; 35 | 71.8; 10.2; 33.1 | 72; 10; 32.6 |
 
-The bat meets the ball exactly. Random hitters, 1% / middle / 99% (guard on): bat speed 65 / 72 / 77, attack 2 / 10 / 16, direction -6 / 3 / 12, tilt 25 / 33 / 39, length 6.8 / 7.5 / 8.7 ft, feet 17 / 30 / 41, open 40 / 11 / 5 closed, met 22 / 32 / 39.
+The bat meets the ball exactly. Random hitters, 1% / middle / 99% (guard on): bat speed 65 / 72 / 77, attack 2 / 10 / 16, direction -6 / 3 / 12, tilt 25 / 32 / 38, length 6.8 / 7.5 / 8.3 ft, feet 17 / 30 / 41, open 39 / 10 / 5 closed, met 22 / 32 / 39.
 
 **The limits** (sources and numbers in `limits.py`, read from abstracts and search summaries, not whole papers): wrist 81, forearm 80, elbow 140, knee 140 (was 125), neck 81 (was 85), chest against hips 56. **No source found** for the ankle (50), the foot against the hips and the knee against its toe: kept from the first session. One clinical table's page (the CDC's) is blocked by this machine's network and was left alone.
 
 **The guard** gives way in this order: bat wrap and bat angle; hands and elbows; kick; load; tilt; crouch; openness and stride; feet last. Then, if a body still can't do it, all looks together. Bat speed, attack angle, contact depth and direction never give way.
 | `extremes.py`, broken | Card's day | Now, guard off | Now, guard on |
 |---|---|---|---|
-| One dial at an end | 2 of 30 | 1 of 40 | 0 of 42 |
-| Two dials (120 by lot) | 51 of 420 | 5 of 120 | 0 of 120 |
-| Every dial at an end | 155 of 250 | 46 of 60 | 1 of 60 |
-| Random hitters | 13 of 250 | 14 of 60 | 4 of 60 |
+| One dial at an end | 2 of 30 | 1 of 40 | **0** of 42 |
+| Two dials (120 by lot) | 51 of 420 | 5 of 120 | **0** of 120 |
+| Every dial at an end | 155 of 250 | 46 of 60 | **0** of 60 |
+| Random hitters | 13 of 250 | 14 of 60 | **0** of 60 |
 
-(Numbers of the run before the last fix to the guard; a new run is on.)
+The price: the guard changed something in 1, 14, 53 and 31 of them. Half the random hitters give up a little of a look, most often openness, crouch, tilt or stride (at most 27 degrees, 5.6, 6.9 degrees and 3.9 in); the ranges above are what is left and still fill nearly all of MLB's. The test looks every 40 ms, so something wrong for less than that can slip by, and "broken" means 10 degrees or an inch past a limit, as on the card's day.
 
 **What meeting the ball further out front did to the study's angles at contact** (degrees, ours / study): front elbow 34 / 57, back elbow 62 / 82 (36 straighter at 20 ms after), back arm from the ribs 57 / 37, back knee 37 / 59 (34 straighter at 80 ms before), front knee 22 / 19, chest 77 / 73, hips 77 / 76. The hips' and chest's top speeds and the hips' lead are as the owner approved. The barrel is at 40, 70 and 72 mph 40, 20 and 0 ms before contact (was 48, 63, 73). Feet at contact: 60% of height by the toes, the study 42%, MLB's own feet between.
 **Still wrong:** the plain batter's grip is a little past what an arm can do for 10 to 20 ms after contact (12 degrees, 8 let be); some made-to-type batters more (the leadoff type 16, its ankles 54 and 56 against 50); the kicker's front knee jolts once 170 ms before contact. The plain finish stays in a deep lunge; its front toe points up late, as before. Only `extremes.py`'s sample was tried, not every pair.
