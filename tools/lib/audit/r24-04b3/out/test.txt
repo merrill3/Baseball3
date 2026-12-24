@@ -1,0 +1,15 @@
+MLB 2021-25  3545560 pitches. Walks %, strikeouts %, first-pitch strikes %, wOBA x 1000: real [  8.16  22.77  61.60 315.20]
+    a. its own counts through the chain: [ 0.00 -0.01  0.00  0.05]   largest miss on wOBA after a count 2.4 (thousandths)
+    c. without bunts, pitchouts, automatic calls, unknown places: [ 0.00 -0.03 -0.11 -0.09]
+    b. its tables on its own pitches, less its own counts: [-0.01  0.05 -0.01 -0.25]   cells 128410
+MLB 2024-25  1415532 pitches. Walks %, strikeouts %, first-pitch strikes %, wOBA x 1000: real [  8.05  22.54  62.21 313.32]
+    a. its own counts through the chain: [ 0.00 -0.00  0.00  0.02]   largest miss on wOBA after a count 3.0 (thousandths)
+    c. without bunts, pitchouts, automatic calls, unknown places: [-0.01 -0.02 -0.10 -0.16]
+    b. its tables on its own pitches, less its own counts: [-0.01  0.06 -0.00 -0.26]   cells 102385
+MLB 2025     707891 pitches. Walks %, strikeouts %, first-pitch strikes %, wOBA x 1000: real [  8.16  22.37  62.01 314.85]
+    a. its own counts through the chain: [ 0.00 -0.00 -0.00  0.02]   largest miss on wOBA after a count 4.7 (thousandths)
+    c. without bunts, pitchouts, automatic calls, unknown places: [-0.00 -0.00 -0.11 -0.33]
+    b. its tables on its own pitches, less its own counts: [-0.02  0.06  0.01 -0.27]   cells 81073
+today        4284972 pitches. Walks %, strikeouts %, first-pitch strikes %, wOBA x 1000: real [  8.39  22.80  61.76 313.80]
+    a. its own counts through the chain: [ 0.00  0.00  0.00 -0.00]   largest miss on wOBA after a count 1.1 (thousandths)
+    b. its tables on its own pitches, less its own counts: [-0.02  0.04 -0.00 -0.31]   cells 134163
