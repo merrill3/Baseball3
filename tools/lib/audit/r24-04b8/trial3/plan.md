@@ -57,3 +57,7 @@ The second trial's, plus `SWING.noStrike` (the diagnostic's line, now allowed). 
 
 **Round 1** (`s1`, `out/search-s1.txt`): sliders' lean 0.088 to 0.070, `take` as it was. By arithmetic sliders off the zone go from 0.9 to 1.7 points under MLB's hitters (today 4.1 under). Shares 1.062, 0.971, 0.7825; reach the mean of two searches on six seasons each. Expected: sliders' run value about -0.27, no line missed, 90 % or more.
 
+**Round 1** (`out/s1.txt`): **no line missed.** Misses by strikes 22.5 % of today's, sliders' run value -0.301, strikeouts 22.35, runs 4.46. **Chance 80.6 %,** held by two lines I hadn't named: hit batters 1.256 % (limit 1.27; 89 %) and the run value of cutters 0.020 (0.074; 94 %). Hit batters have no lever here and are mostly luck: today's engine reads 1.233 on these seeds and 1.216 over 30 seasons; every arm of all three trials is 1.23 to 1.26.
+
+**Round 2** (`s2`): round 1 with cutters' lean -0.064 to -0.050 (their chases about 1 point over MLB's hitters, today 2.0) and their `reach` 1.105 to 1.109; the line at 0-2 0.003 ft farther out (swings in the zone at 0-2 were 0.67 off, limit 1). Expected: cutters' run value about -0.03, no line missed, 80 to 93 %, most of the spread being hit batters.
+
