@@ -1,0 +1,6 @@
+#!/bin/sh
+# Seasons side by side (JOBS=4), those already read skipped. Big files (.pit, .probe) stay in PIT_DIR; the season, its cells and its sums go to out/seasons.   r24-04b5/play.sh PIT_DIR ARM COPY LEVERS.json|{} SEED ...     from the repo's root
+# Only seeds 104 to 109 may be played freely; 257 to 268 go through season.js's own check of the committed rule (RULE=rule.json). A failed season ends the run with an error.
+P=$1; A=$2; C=$3; L=$4; shift 4; [ -f "$L" ] && L=$(cat "$L"); D=tools/lib/audit; H=$D/r24-04b5; O=$H/out/seasons; mkdir -p $O $P; export P A C L D H O RULE
+for s in "$@"; do case $s in 104|105|106|107|108|109) ;; 25[7-9]|26[0-8]) [ -n "$RULE" ] || { echo "seed $s only with RULE" >&2; exit 2; };; *) echo "seed $s isn't allowed" >&2; exit 2;; esac; [ -s $O/$A-$s.sum.json ] || echo $s; done | xargs -r -P ${JOBS:-4} -I{} sh -c 'if [ "$L" = "{}" ]; then set --; else set -- "--levers=$L"; fi; [ -n "$RULE" ] && set -- "$@" "--rule=$RULE"
+ node -r ./$D/r24-04b2/hook.js -r ./$D/r24-04b2/reader2/dump.js -r ./$D/r24-04b4/hook.js $D/rule/season.js {} $P/$A-{}.json --root=$C "$@" && [ -s $P/$A-{}.pit ] && cp $P/$A-{}.json $P/$A-{}.cells.json $O/ && python3 $H/sum.py $P/$A-{}.pit $O || { echo "FAILED $A {}"; exit 255; }'

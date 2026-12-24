@@ -1,0 +1,3 @@
+#!/bin/sh
+# The shared lint. MLB's numbers from 2025 alone are ruled (480c, 481c), so those stops are counted, not hidden; any other fault fails.   lint.sh [HEAD_COPY]     from the repo's root
+export HEAD=${1:-.}; node tools/lib/audit/rule/rule.js lint tools/lib/audit/r24-04b5/rule.json --sample=tools/lib/audit/r24-04b4/out/seasons/today-104.json $2 > ${TMPDIR:-/tmp}/b5lint.$$; grep -v "one season alone (2025)" ${TMPDIR:-/tmp}/b5lint.$$; n=$(grep -c "STOP.*one season alone (2025)" ${TMPDIR:-/tmp}/b5lint.$$); m=$(grep "^STOP" ${TMPDIR:-/tmp}/b5lint.$$ | grep -vc "one season alone (2025)"); rm ${TMPDIR:-/tmp}/b5lint.$$; echo "ruled, 2025 alone: $n; other faults: $m"; [ "$m" = 0 ]
