@@ -122,6 +122,43 @@ The price: the guard changed something in 1, 14, 53 and 31 of them. Half the ran
 **Claude's defaults:** the hips stand 53% of the way to the front foot at contact; the body is a little more upright (lean 9 degrees less, chest turned 2 more, both set by eye against the measured numbers) to reach the ball further out; a limit is the group's mean plus one spread; the guard's order and what it lets be (`SLACK`); scatter of direction 3.8 degrees, stride 3.1 in, `early` .06 s; knee and reach also save themselves inside each pose; on the page, the plate moved to where the new feet put it, and six of 30 generated hitters picked to differ; `live/view.js` and `live/pack.py` taken from the pitching branch so the two merge.
 **To merge with `claude/graphics-05-pitching`:** that branch moved the pitch out of `motion.py`; keep its pitch, and this branch's swing. Both add to this log in different places.
 
+## After the owner's yes: grip, finish, the guard's price, ways of striding (Dec 24, 2026; shown on the same page, waiting for the owner)
+The list and its order are the ratings architect's, not the owner's. Same branch. New code: `player/hold.py`, `tools/strides.py`. The pitch was not touched. `gold/` was not touched.
+
+**1. The grip.** `hold.py` swings both elbows and turns the bat a little after the ball is gone, so both forearms can hold it. Nothing moves the bat before 8 ms after contact: bat speed 71.8, attack 10.2, direction 2.1, tilt 33.1, as before.
+| Most degrees past what an arm can do (8 let be) | Before, back / front | Now |
+|---|---|---|
+| Plain | 7.2 / 14.8 | 5.8 / 6.4 |
+| Slugger | 30.2 / 12.8 | 7.9 / 6.7 |
+| Leadoff type | 8.9 / 15.3 | 8.4 / 5.5 |
+| Kicker | 31.4 / 13.2 | 6.4 / 6.6 |
+
+("Before" is this version without `hold.py`, looked at every 2.5 ms; the 30s are at the end, as a slugger's top hand is about to let go.) **Price:** the barrel stands up to 21 degrees higher than the study's 60 ms after contact, for about 60 ms.
+**Ankles:** the heel comes up a little before the shin leans past the limit; the leadoff type is clean (was 54 and 56 of 50). **Knee jolt:** the kicker's front leg no longer straightens fully as it lands; 24 g (was 58).
+`audit.py`: plain, leadoff type and kicker clean. Slugger: back arm 1.5 in into the ribs (1.4 let be), forearms 2.5 in apart (2.6), 20 ms each.
+
+**2. The finish.** The hips come 9 in forward and up, the back toe drags after them, the front toe is down by 0.5 s (was 0.76). **By eye:** MLB's feet stop at contact and the study at 0.2 s. Three new dials: `settle` (how far the body rises), `hold` (how much later), `high` (hands). The hands' range follows the owner's stills; the other two have no source.
+Mean distance between the same joints of three made-to-type batters, inches (approved version, then now): stance 7.6, 7.6; load 6.8, 6.5; 0.1 s before contact 4.6, 5.1; contact 3.7, 3.4; finish 7.6, **9.1**. **The load still hardly differs.**
+
+**3. The guard's price:** 7 of 130 random hitters are trimmed (51 of 130 just before this step, counted the same way). What did it: the body goes to a ball met near or far (MLB's back feet slide .2 in further for each inch, r .39; how far the hips go is by judgement); hands keep off the face; dials linked as MLB's are (`LINK` in `params.py`: width with depth -.23, openness with depth .15, stride with depth .19, tilt with attack .32, each loose); and the guard leaves the grip to `hold.py`.
+
+**4. Ways of striding** (`tools/strides.py`; card 4's set types as far as measured data goes). Each is the average of a tenth of MLB's 231 batter-sides, 23 of them:
+| | Feet apart | Open | Front foot forward as the pitch leaves, MLB / ours | At contact, MLB / ours |
+|---|---|---|---|---|
+| Short step | 38 in | 7 | -2.1 / -2.1 | 4.6 / 4.6 |
+| Long step | 22 in | 23 | 5.3 / 5.3 | 28.0 / 28.0 |
+| Drawn back | 32 in | 9 | -9.1 / -9.1 | 13.3 / 13.4 |
+| Out early | 25 in | 27 | 10.1 / 10.1 | 23.4 / 23.4 |
+
+A new dial, `out`, sets where the front foot is as the pitch leaves. 250 random hitters against MLB, 1/50/99%: by release -11/0/12 (MLB -13/0/13), stride 0/17/35 (2/16/32). Hitters keep free dials; the types are only names for corners. **How high the foot goes is not in the data**, so all types lift it alike.
+**Leg kick, toe tap, no stride: left out, no source.** CMU's motion library was down all session (error 503, several tries), so its terms could not be read and nothing was taken. Another library that lists CMU's swing is outside this session's network. No study was found that times a kick against a tap.
+**Clips that would open them:** one hitter each with (a) a high leg kick, (b) a toe tap, (c) no stride; filmed from the side, level with the belt, camera still; from a second before the pitch leaves until the finish has stopped; 120 frames a second or more, or slow motion with its rate known; whole body and both feet in view. A second one from behind the plate helps.
+
+**`extremes.py`, every new dial in, guard on:** (a run is on; numbers follow)
+
+**Claude's defaults:** everything above marked by eye or by judgement; the spread of the finish dials; `early` cut to .03 s because `out` now carries the measured part; the page's "before" is the version the owner said yes to (9d62914).
+**Still wrong:** the load differs little; no leg kick, toe tap or no stride with a source; the raised barrel after contact; two-handed finishes with the hands highest pass the grip limit by 2 degrees for 80 ms.
+
 ## Hand-over from the first player session (Dec 23, 2026), for cards 3, 4 and 5
 **The owner's words, in order:** "swings and stance vary wildly player to player, as well as how the player himself looks"; "We need to facilitate that"; "Im opposed to just going off your general memory"; "there's no 'load' step ... There's an unnatural wait after the foot touches the ground, when the motions should be fluid. The lower body is separated from the upper, until that is translated to torso torque"; "The joints are a bit weird in the swings finish btw"; "Ideally these models would be compatible with the engine, like toggling stance and lift angle".
 **Blender:** no program to install: `python3.13 -m venv v; v/bin/pip install bpy==5.3.1 numpy scipy pillow scikit-image` in a scratch folder. It runs on the processor; set `OMP_NUM_THREADS=1` and run four at once (`--part=0/4` to `3/4` with `--threads=1`): about 16 draft frames a minute.
