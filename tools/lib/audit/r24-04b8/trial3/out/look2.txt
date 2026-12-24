@@ -1,0 +1,3 @@
+sliders' run value 0: no line missed 15 of 16; 85 % or more 3; both 3; the chance read, quarter / middle / three quarters 57 / 75.5 / 84.5; missed: v SL x1
+sliders' run value 0.05: no line missed 16 of 16; 85 % or more 9; both 9; the chance read, quarter / middle / three quarters 82 / 88 / 92.5; missed: none
+sliders' run value 0.08: no line missed 16 of 16; 85 % or more 12; both 12; the chance read, quarter / middle / three quarters 85 / 88 / 95.5; missed: none

@@ -1,0 +1,55 @@
+# R2.4 step 4b8, the third trial and the last: the plan, written before any fitting season
+
+*Dec 24, 2026. The brief is `docs/overhaul/r24/04b8-types.md`, its last part. `js/` stays unchanged. Today = this branch's engine in a salted copy (41a7cf741c53); build = the same with `trial2/trial.patch`, `trial2/diagnostic.patch` and a set of levers. Everything here is Claude's default unless it says otherwise. What isn't named stands as in `../trial2/plan.md`.*
+
+*Seasons played before this was pushed: none. What follows rests on stored seasons.*
+
+## 1. The mechanism
+The second trial's, plus `SWING.noStrike` (the diagnostic's line, now allowed). At 1, 1 and 0.80 the patch changes nothing.
+
+## 2. The rule
+`rule.json`, written by `mkrule3.py`: **all 260 lines are the second trial's, byte for byte** (the script stops if one differs). Only the title, the note, the folder of seasons and the new lever's name differ. The seeds are the same too: fit 104 to 115, read 305 to 328.
+
+## 3. Can the brief work? Checked first
+**Sliders' run value has a lever, but it is the lean, not `reach`.** From the ten rounds of both trials (`trial2/slopes.py`): 1 % of sliders' `reach` moves it by about 0.01, inside the noise. Mending their chases (29.7 to 33.2 %) moved it by about -0.11: more chases are worth more to the pitcher. Round 4's -0.337 is also partly luck: rounds with the same swings averaged about -0.25, and one arm's 12 seasons carry a standard error of 0.02.
+
+**The second look** (`look2.js`): round 4's own seasons drawn again, 12 from 12, 16 times each, with sliders' run value moved.
+
+| Sliders' run value | No line missed | 85 % or more | Both | The chance it reads, middle draw |
+|---|---|---|---|---|
+| As played, -0.337 | 15 of 16 | 3 | **3 of 16** | 76 % |
+| -0.287 | 16 | 9 | **9** | 88 % |
+| -0.257 | 16 | 12 | **12** | 88 % |
+
+- **So the brief can work, and the second look is a hard door:** even a point whose own seasons read 99 % (round 4 with 0.08 more there) gets through about three times in four. Twelve seasons can't tell 85 % from 95 %.
+- It never let a line be missed. So what the second look tests is mostly the margin. **I aim for the widest margin, not for 85.**
+- I change nothing in the brief for this. If the second look stops the trial, the report says how far that speaks against the point.
+
+## 4. Fitting: seeds 104 to 115, at most five rounds (`s1` to `s5`)
+1. **First, round 4 again on some of its seeds,** for its pitches. They must equal the stored seasons to the last value. It isn't a round.
+2. **Round 1:** round 4 with **sliders' lean cut from 0.088 to about 0.070 ft** (about four fifths of their chase gap still mended), then `reach` for all eight types and the three shares by `search3.py`: the second trial's arithmetic, starting from this arm. Aim: sliders' run value -0.27 or higher.
+3. **Each next round** moves only what the last one showed to be tight, by the same arithmetic. Rounds that hardly differ may be pooled to guess levels, never to judge.
+4. What it takes from sliders' whiffs or swings is said in the report.
+
+## 5. How a point is chosen
+1. Only a point with **no line missed** and **85 % or more, two-stage, at 24 seasons** on 104 to 115, as before.
+2. **The first round with 92 % or more is frozen.** From 85 to 92 I may play on, since the second look needs 85 on seasons nobody chose. Between rounds that qualify: the higher chance; within 3 points, the earlier.
+3. If none qualifies after five rounds: stop, and say what holds it down.
+4. `point.json` is committed and pushed. `play.sh` refuses 116 to 127 before that.
+5. **The second look,** 116 to 127, both engines: `rule.js judge --trial=116-127` and `rule.js chance --seeds=116-127`, 10,000 trials. **No line missed and 85.0 % or more, or I stop.** No refit after.
+6. **The read,** 305 to 328, both engines, once: `rule.js judge`.
+7. If it passes, the guards: `test.js`, `gametest.js`, both ladders, worth, the old save, season time.
+
+## 6. Predictions, before any fitting season
+- Some round reaches 85 % on 104 to 115: **85 %.** 92 %: 65 %.
+- The point's sliders' run value there: -0.31 to -0.22: 80 %. Sliders' whiffs 32.8 to 33.6: 80 %.
+- The shares: none 1.04 to 1.07, one 0.96 to 0.98, two 0.77 to 0.79: 75 %.
+- Strikeouts together 22.2 to 22.5; runs 4.42 to 4.52; walks 8.35 to 8.52: 80 % each.
+- Swings off the zone end at 12 to 20 % of today's miss: 80 %.
+- **If frozen, the second look passes: 65 %.** (Section 3 gives about 75 for a point as good as it looks; mine will look a little better than it is.) After that, **the read passes: 85 %.**
+- The tightest lines: run value of sliders, of four-seamers, whiffs on splitters.
+- Discipline is worth 0.5 to 2 more than today: 75 %.
+- In the guards, the ladder's two-strike whiff line moves out of its band: 70 %. Season time within 3 %: 80 %.
+- **Everything passes: 45 %.**
+
+## Rounds (written as they are played)
