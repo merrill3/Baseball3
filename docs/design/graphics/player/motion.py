@@ -8,7 +8,7 @@
 # The pitch: keys set to the published averages of elite adult pitchers that check() lists; between those moments, and before the leg comes down, by eye.
 # By eye too: the swing's last part (after 0.2 s), the bodies' lean, and how far each style dial goes. See ../log.md.
 import numpy as np, sys, math, json, os
-from limits import L as LIM; import stance
+from limits import L as LIM; import stance,hold
 from scipy.interpolate import PchipInterpolator as Pch, Akima1DInterpolator as Aki, RectBivariateSpline
 D=math.pi/180
 SHIN,THIGH,HIPW,SPINE,NECK,SHW,UARM,FARM,PALM=17.,17.5,3.7,19.5,8.4,7.4,12.,10.5,3.1
@@ -29,6 +29,7 @@ def nape(J): return unit(J['up']*.70+Z*.30+J['sf']*.36)      # which way the nec
 def legs(J,F,B,kF,kB):                         # F, B: (ball of foot, yaw, pitch)
     J['footF'],J['footB']=F,B; J['ankF'],J['ankB']=foot(*F),foot(*B); J['miss']=[]
     for s,k in(('F',kF),('B',kB)): J['knee'+s],e=ik(J['hip'+s],J['ank'+s],THIGH,SHIN,k); J['miss'].append(max(0,e))
+def ankle(J,s): v=unit(J['knee'+s]-J['ank'+s]); return math.degrees(math.acos(min(1,max(-1,v[2]))))-J['foot'+s][2]      # how far the shin leans over the foot, degrees from square
 def anatomy(J,s,b=None):                       # what the forearm and wrist must do to hold the bat (right-handed batter): twist of the forearm from neutral (thumb up the bat, toward the bent elbow's inside),
     e,w,h=J['elb'+s],J['wr'+s],J['hand'+s]; b=J['bat'][1] if b is None else b; f=unit(w-e); sh=J['sh'+s]-e; n=sh-f*(sh@f); th=b-f*(b@f); g=1 if s=='F' else -1     # tilt toward (+, ulnar) or away from the barrel, and palm bend; degrees
     pal=unit(np.cross(unit(h-w),b)); return g*math.degrees(math.atan2(np.cross(n,th)@f,n@th)),math.degrees(math.asin(np.clip(f@b,-1,1))),g*math.degrees(math.asin(np.clip(f@pal,-1,1)))
@@ -91,22 +92,6 @@ def overlap(J,t,girth=0.,elb=None,ax=None):    # how deep the outer half of the 
         if z>4: m=max(m,-1.*max(0,z-17)+float(_KR(min(z,17),np.clip(math.degrees(math.atan2(y,x)),-90,90))[0,0]+girth*_KB(min(z,17),np.clip(math.degrees(math.atan2(y,x)),-90,90))[0,0])-math.hypot(x,y)+3.0-1.1*k+.4*girth/1.8-OFF)
     return m
 OFF=.4
-def swivel(J,ph):                              # the back elbow swung round the line from shoulder to wrist: the hand and the bat stay where they are
-    a,w,e=J['shB'],J['wrB'],J['elbB']; n=unit(w-a); c=a+n*((e-a)@n); p=e-c; return c+p*math.cos(ph*D)+np.cross(n,p)*math.sin(ph*D)
-_TK={}
-def tuck(st):                                  # how far this hitter's back elbow swings out to stay clear of the ribs, over the whole swing: at each moment the turn that costs least (overlap past .6 in against degrees of turn), then smoothed so it comes and goes gently
-    k=tuple(sorted(st.items()))
-    if k not in _TK:
-        g=st.get('girth',0.); T=np.arange(-.2,.8001,.02); P=np.arange(30,-76,-5.); W=np.zeros(len(T))
-        for i,t in enumerate(T):
-            J=swing(t,**st,raw=1); ax=ribs(J,J['t'])
-            if J['letgo']>.9: continue
-            if overlap(J,t,g,None,ax)<=OK and (t<=-.03 or strain(J,'B')<=10): continue      # nothing to cure here
-            c=np.array([5*max(0,overlap(J,t,g,swivel(J,p),ax)-OK)**2+(p/TURN)**2+(max(0,strain({**J,'elbB':swivel(J,p)},'B')-10)/HOLD)**2*(t>-.03) for p in P]); j=int(c.argmin()); d=0.
-            if 0<j<len(P)-1: a,b,e=c[j-1:j+2]; d=.5*(a-e)/max(1e-6,a-2*b+e)
-            W[i]=P[j]-5*d
-        R=np.arange(-.3,.9001,.005); w=np.interp(R,T,W); n=int(.02/.005); m=np.array([w[max(0,i-n):i+n+1].min() for i in range(len(w))]); q=np.exp(-.5*(np.arange(-12,13)*.005/.018)**2); m=np.convolve(np.pad(m,12,'edge'),q/q.sum(),'valid'); _TK[k]=Aki(R,m)
-    return _TK[k]
 HOLD=9                                        # degrees of grip past its limit that weigh as much as 55 of turn: the elbow goes where the hand can still hold the bat, as well as clear of the ribs
 BLADE,B1,TURN,OK=1.2,.5,55,.6                  # inches the shoulder blade slides, the share of it done by contact, what the elbow's turn costs, the overlap let be (cloth and flesh give)
 def swing(t,raw=0,**st):
@@ -121,7 +106,9 @@ def swing(t,raw=0,**st):
     if t>.03: ff=heel+fw*7.6*math.cos(toe*D)+Z*7.6*math.sin(toe*D)     # after contact the front leg is a post: the toe comes up over the heel
     fp=S['fp'](t)-toe; early=.03*sp*bump(-.3,-.12,-.01); by,bp=G['by'](t+early),G['bp'](t+early)
     if t<-.2: ff=stance.lift(J['hipF'],foot(ff,fy,fp),ff)
-    legs(J,(ff,fy,fp),(G['back'](t),by,bp),unit(face(.5*(fy+py))+(.05+1.5*kup)*Z),unit(face(.5*(by+py))))
+    pf,pb=unit(face(.5*(fy+py))+(.05+1.5*kup)*Z),unit(face(.5*(by+py))); bk=G['back'](t); legs(J,(ff,fy,fp),(bk,by,bp),pf,pb)
+    xs=[ankle(J,s) for s in'FB']                # a deep crouch folds the ankle only so far: then the heel comes up a little
+    if max(xs)>LIM['ankle']-7: fp,bp=(p+1.25*1.5*math.log1p(math.exp(min(30,(x-LIM['ankle']+2.5)/1.5))) for p,x in zip((fp,bp),xs)); legs(J,(ff,fy,fp),(bk,by,bp),pf,pb)
     go1=q['onehand']*(t>0); S={**S,**({k:(lambda t,k=k:SW[k](t)*(1-go1)+SW[k+'1'](t)*go1) for k in('hand','bat')} if go1 else {})}
     wg=q['waggle']*(1-step(t,-.85,-.55)); tt=t+.7
     th,el=(S['bat'](t)+np.array([9*math.sin(6.8*tt),-6*math.cos(6.8*tt)])*wg+np.array([-q['wrap']-9*cc/max(w,1e-6)*(w>1e-6),-q['bat']+22*(q['load']>0)*(1-step(t,-.9,-.45))])*w)*D; b=np.array([math.cos(th)*math.cos(el),math.sin(th)*math.cos(el),math.sin(el)]); h=S['hand'](t)+np.array([0,.5*wg*math.sin(3.4*tt),.5*wg*math.sin(6.8*tt)])+[0,0,0]+np.array([0,0,q['hands']-.75*q['crouch']])*w+np.array([.45*q['crouch'],0,0])*w; a=-22*cc*.75*D; o=J['sc']; az=(BATAZ+.45*far)*hit*D; b=turn(b,az/D); a0,e0=S['bat'](0)*D; a0+=(BATAZ+.45*far)*D; ball=G['ball']; sh_=G['pelvis'](0)-S['pelvis'](0); ex=ball-23*np.array([math.cos(a0)*math.cos(e0),math.sin(a0)*math.cos(e0),math.sin(e0)])-S['hand'](0)-sh_; h=h+(G['pelvis'](t)-S['pelvis'](t)+ex*step(t,-.15,.06)/step(0,-.15,.06))*(1-step(t,.02,.2))+(pc-S['pelvis'](t))*step(t,.02,.2); h=h+np.array([0,-q['back']*back,0]); h=o+np.array([(h-o)[0]*math.cos(a)-(h-o)[1]*math.sin(a),(h-o)[0]*math.sin(a)+(h-o)[1]*math.cos(a),(h-o)[2]]); win=1-step(abs(t),.05,.12)
@@ -155,8 +142,10 @@ def swing(t,raw=0,**st):
     def sty(s):                                # before the swing: the study's upper arm, from its two angles in the chest's own frame
         az,el=(np.interp(t,ARMS['t'],ARMS[x+s])*D for x in('az','el')); u_=np.cross(f,l); return (f*math.cos(az)+l*math.sin(az))*math.sin(el)-u_*math.cos(el)
     e_=step(t,-.12,-.03); PF,PB=(unit(sty(s)*(1-e_)+unit(v)*e_) if t<-.03 else v for s,v in(('F',pole('elbF','F',-1,unit(turn(mix('elbF'),-22*cc)))),('B',pole('elbB','B',1,unit(turn(S['elbB'](t),-22*cc))))))
+    hd=hold.tracks(st,raw==3)(t0) if raw in(0,3) and t0>-.3 else None
+    if hd is not None and t0>0: b=hold.turned(b,hold.axes(J,b),hd[2:]); J['bat']=(h-b*5.0,b)      # both hands stay able to hold the bat (hold.py)
     armik(J,'F',h-b*1.75,PF,b); g=h+b*1.75; g=g*(1-go)+(J['shB']+f*12-u*11-l*3)*go; armik(J,'B',g,unit(PB*(1-go)+unit(-.7*u-.7*l-.2*f)*go),b if go<.5 else None); J['letgo']=go
-    if not raw and t0>-.3: J['elbB']=swivel(J,float(tuck(st)(np.clip(t0,-.3,.9))))      # and the elbow stays out of the ribs
+    if hd is not None: J['elbB']=hold.swivel(J,'B',hd[0]); J['elbF']=hold.swivel(J,'F',hd[1])      # and the back elbow stays out of the ribs
     hr=HEAD(t); dn=np.interp(t,[-.35,-.06,.03,.25],[4,34,34,-8]); cy=math.degrees(math.atan2(J['sf'][1],J['sf'][0])); nk=90-hr-cy; look=face(cy+(nk if t>=.05 else NK-.8*math.log1p(math.exp((NK-nk)/.8)) if NK-nk<30 else nk))*math.cos(dn*D)-Z*math.sin(dn*D)
     neck=nape(J); J['head']=J['sc']+neck*NECK; J['look']=unit(look); J['neck']=neck; J['t']=t; return J
 

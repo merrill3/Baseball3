@@ -25,7 +25,7 @@ def audit(n):
             high(f'{s} wrist bend',A(w-e,J['hand'+s]-w),LIM['wrist'],t); high(f'{s} elbow bend',M.ELB(J,s),LIM['elbow'],t); high(f'{s} knee bend',M.BEND(J,s),LIM['knee'],t); low(f'{s} elbow locked',M.ELB(J,s),8,t)
             kn=J['knee'+s]-J['hip'+s]; f=J['foot'+s]; toe=M.face(f[1]); kd=J['knee'+s]-.5*(J['hip'+s]+J['ank'+s])
             if M.BEND(J,s)>20: high(f'{s} knee points away from its toe',A(np.array([kd[0],kd[1],0]),toe),LIM['kneetoe'],t)
-            shin=J['knee'+s]-J['ank'+s]; high(f'{s} ankle folded',A(shin,M.Z) if f[2]<5 else 0,LIM['ankle'],t)
+            shin=J['knee'+s]-J['ank'+s]; high(f'{s} ankle folded',M.ankle(J,s),LIM['ankle'],t)
             hipyaw=math.degrees(math.atan2(J['hf'][1],J['hf'][0])); d=(f[1]-hipyaw+180)%360-180; high(f'{s} foot turned from hips',abs(d),LIM['footturn'],t)
         for s in 'FB':                         # can the forearm and wrist hold the bat like this?
             if t<0 or (s=='B' and J['letgo']>.05): continue

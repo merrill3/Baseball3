@@ -8,15 +8,15 @@ PLAIN={**{k:M.SWING_STYLE[k] for g in ORDER for k in g},'tilt':32.6}; T=np.conca
 def gap(a,b,c,d):                              # shortest distance between two segments
     p=a+(b-a)*_s; e=d-c; k=np.clip((p-c)@e/(e@e),0,1)[:,None]; return math.sqrt((((p-c)-k*e)**2).sum(1).min())
 def an(a,b): return math.degrees(math.acos(max(-1.,min(1.,float(a@b)/math.sqrt(float(a@a)*float(b@b))))))
-SLACK=dict(reach=.3,wrist=2,elbow=3,knee=3,ankle=6,twist=3,grip=8,near=.5)     # how far past a limit is let be; grip: the plain hitter is 4 past the tolerance for a hundredth of a second
+SLACK=dict(reach=.3,wrist=2,elbow=3,knee=3,ankle=6,twist=3,grip=12,near=.5)     # how far past a limit is let be; grip: looked at before hold.py cures it, which it does up to about here
 def faults(st):                                # every limit, how far it is passed (1 = by 10 degrees or an inch), summed; and the worst of each kind
     W={}
     def hi(k,v,lim,s,u): x=(v-lim-s)/u; x>W.get(k,0) and W.__setitem__(k,x)
     for t in T:
-        J=M.swing(t,**st); hd,pc,sc=J['head'],J['pc'],J['sc']; k,b=J['bat']; tip=k+b*33; hi('reach',max(J['miss']),0,SLACK['reach'],1.)
+        J=M.swing(t,raw=3,**st); hd,pc,sc=J['head'],J['pc'],J['sc']; k,b=J['bat']; tip=k+b*33; hi('reach',max(J['miss']),0,SLACK['reach'],1.)
         hi('bat head',5.6-gap(k,tip,hd,hd+M.Z*.1),0,SLACK['near'],1.); hi('bat back',6.5-gap(k+b*10,tip,pc,sc),0,SLACK['near'],1.)
         for s in'FB':
-            e,w,h,sh=J['elb'+s],J['wr'+s],J['hand'+s],J['sh'+s]; hi('knee '+s,M.BEND(J,s),LIM['knee'],SLACK['knee'],10); J['foot'+s][2]<5 and hi('ankle '+s,an(J['knee'+s]-J['ank'+s],M.Z),LIM['ankle'],SLACK['ankle'],10)
+            e,w,h,sh=J['elb'+s],J['wr'+s],J['hand'+s],J['sh'+s]; hi('knee '+s,M.BEND(J,s),LIM['knee'],SLACK['knee'],10); hi('ankle '+s,M.ankle(J,s),LIM['ankle'],SLACK['ankle'],10)
             hi('forearm head '+s,5.2-gap(e,w,hd,hd-M.Z*2),0,SLACK['near'],1.); hi('forearm back '+s,6.2-gap(e,w,pc,sc-J['up']*2),0,SLACK['near'],1.); hi('arm head '+s,5.3-gap(sh+(e-sh)*.5,e,hd,hd-M.Z*2),0,SLACK['near'],1.)
             if s=='F' or J['letgo']<.1: hi('wrist '+s,an(w-e,h-w),LIM['wrist'],SLACK['wrist'],10); hi('elbow '+s,M.ELB(J,s),LIM['elbow'],SLACK['elbow'],10); t>=0 and hi('grip '+s,M.strain(J,s),LIM['grip'],SLACK['grip'],10)
         J['letgo']<.1 and hi('forearms',2.6-gap(J['elbF'],J['wrF'],J['elbB'],J['wrB']),0,SLACK['near'],1.); u=J['up']; hi('twist',an(J['sl']-u*(J['sl']@u),J['hl']-u*(J['hl']@u)),LIM['twist'],SLACK['twist'],10)
