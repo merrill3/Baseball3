@@ -30,3 +30,38 @@ Painted pictures are kept in `OUT/work_MTL`: delete the one you changed in `pain
 
 ## Judged by eye only
 Light, colors, grass, dirt, wear, crowd, city, how the players stand.
+
+## What still looks wrong (worst first)
+1. **People close to the camera look like dolls**: smooth clothes, plain hair, many arms raised the same way.
+2. **Fielders are simple**: no numbers, no real faces, soft folds. They are stand-ins until piece 7 is done.
+3. **City fronts are too regular**: flat boxes with the same windows in rows.
+4. The hill behind the city is smooth, and the ground past right field is bare.
+5. Upper-deck details (rails, small lamps, seats) are simple. It shows when you zoom in.
+6. In the high view the on-deck batter is cut by the bottom edge. In the seat view the clock tower's top is cut.
+7. From the outfield, one sign is half hidden by the porch.
+- One cheat: the lamps on the roof throw no shadow by day, because they left black blobs on the grass.
+
+## Claude's defaults (keep or change)
+- **The story:** a grain elevator stood first and became the giant wall; the old steel grandstand grew beside it; the rail yard left a pocket that holds the bullpens; the concrete upper deck, the right-field seats and the board came later.
+- "GRAINS" on the elevator, one letter to a silo; the club's banner; an iron stair on the wall; a clock tower.
+- French signs for invented shops. The Boston Harpoons are the visitors.
+- Where the sun and the three cameras are; a purple-blue dusk for night, after the night picture the owner liked.
+- The mowing pattern, the seat colors, the wear in the grass and dirt.
+
+## How long it takes (4 processors, no graphics card)
+- Painting the surfaces: about 2 minutes, once per park. Building: about 10 seconds. A draft: under a minute.
+- A finished picture: 4 to 5 minutes. All 12 (three places, day and night, large and phone): **about an hour a park**, so about 30 hours of computer time for all 30.
+
+## What the other 29 need
+- The owner's yes to this one first.
+- One choices file each (`parks/ID.json`): colors, story, decks, signs, seat plan, cameras. The fence and wall come from `shapes.json` by themselves.
+- More surroundings than the two there are (`harbor`, `rail`): hills, desert, river, downtown, suburb.
+- One landmark each. Only the grain elevator is built.
+- Pieces not made yet: a roof that covers the field, sloped ground in the outfield, water beside the fence.
+- Atlanta was run through the same scripts as a trial: it builds, and its measurements pass. It is **not a design**; it has had no judging.
+
+## Looks
+`looks/look1-grey.jpg` grey shapes; `looks/look2-draft.jpg` the draft; `looks/kit-trial-atlanta.jpg` the second park's trial; `pictures/` the finished ones.
+
+## The owner's verdict
+None yet.
