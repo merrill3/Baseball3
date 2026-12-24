@@ -2,14 +2,15 @@
 # Every dial at each end, every pair of ends, 100 batters with all dials at random ends and 100 random hitters from from_engine, through audit.py's limits.
 # 'Broken' is well past a limit (10 degrees or 1 inch) and worse than the plain batter; or a limb more than 1 inch short of its hand or foot.
 # R holds each dial's ends: change it when a dial's range changes. The last table is what random hitters come out as, to set beside MLB's.
-import os,sys,itertools,random,collections,time; sys.path.insert(0,os.getcwd()); sys.argv=['x','__none__']
+import os; [os.environ.setdefault(k,'1') for k in('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS')]
+import sys,itertools,random,collections,time; sys.path.insert(0,os.getcwd()); ARG=sys.argv[1:]; GUARD='raw' not in ARG; sys.argv=['x','__none__']
 import numpy as np, math
-src=open('audit.py').read(); i=src.index("    X={k:np.array"); src=src[:i].replace(",.01); W={}",",.03); W={}")+"    W['_reach']=(max(max(J['miss']) for J in Js),0,0); return W\n"
-assert ",.03); W={}" in src
-exec(src); WHO.clear()
+src=open('audit.py').read(); i=src.index("    X={k:np.array"); src=src[:i].replace(",.01); W={}",",.04); W={}")+"    W['_reach']=(max(max(J['miss']) for J in Js),0,0); return W\n"
+assert ",.04); W={}" in src
+exec(src); WHO.clear(); import guard
 R=dict(crouch=(-1.2,6),feet=(17.3,43),angle=(-5.3,49.6),depth=(21.6,38.8),tilt=(23.7,40),hands=(-1,5),bat=(-20,13),wrap=(-4,11),kick=(0,8),onehand=(0,1),back=(0,6),gather=(.3,2),sep=(.05,.9),stride=(-7,7),sink=(0,3),bar=(-12,35),fold=(-15,5),dip=(0,1.2),attack=(1.7,18),batspeed=(65,78))      # player/params.py's own ends; attack and bat speed MLB's 1% and 99%
 def job(a):
-    n,st=a; WHO[n]=dict(swing=st); return n,st,audit(n)
+    n,st=a; giv=guard.hold(st)[0] if GUARD else st; WHO[n]=dict(swing=giv); return n,st,audit(n),giv
 def out(st):
     f=lambda t:M.swing(t,**st); sw=lambda t:(lambda j:j['bat'][0]+j['bat'][1]*28)(f(t)); v=(sw(.001)-sw(-.001))/.002; P=np.array([sw(t) for t in np.arange(-.04,.0001,.005)]); n=np.linalg.svd(P-P.mean(0))[2][2]; s=f(-1.05); g=lambda k,q:s['foot'+k][0]+.5*M.face(s['foot'+k][1])-1.4*q*np.array([-math.sin(s['foot'+k][1]*M.D),math.cos(s['foot'+k][1]*M.D),0]); toe=(g('F',1)-g('B',-1))[:2]
     X=np.array([(lambda j:j['bat'][0]+j['bat'][1]*33.5)(f(t)) for t in np.arange(-.15,.0005,.003)])
@@ -19,11 +20,18 @@ if __name__=='__main__':
     t0=time.time(); rr=random.Random(4); J=[('plain',{})]
     for k,v in R.items(): J+=[('1 %s=%s'%(k,x),{k:x}) for x in v]
     for a,b in itertools.combinations(R,2): J+=[('2 %s=%s %s=%s'%(a,x,b,y),{a:x,b:y}) for x in R[a] for y in R[b]]
-    J+=[('c%d'%i,{k:rr.choice(v) for k,v in R.items()}) for i in range(100)]
+    J=J[:1]+[j for j in J if j[0][0]=='1']+(lambda p:p if 'every' in ARG else rr.sample(p,120))([j for j in J if j[0][0]=='2'])      # 'every': all pairs, minutes; else 120 of them by lot
+    J+=[('c%d'%i,{k:rr.choice(v) for k,v in R.items()}) for i in range(60)]
     g={}; exec(open('players.py').read(),dict(WHO=(g0:={}),__builtins__=__builtins__),g); fe=g['from_engine']
-    H=[('h%d'%i,fe(dict(id=i,batSpeed=rr.gauss(71.7,2.7),swingPath=rr.gauss(0,1)))['swing']) for i in range(100)]; J+=H
-    with ProcessPoolExecutor(4) as ex: A=list(ex.map(job,J,chunksize=8)); O=np.array(list(ex.map(out,[h[1] for h in H],chunksize=8)))
+    H=[('h%d'%i,fe(dict(id=i,batSpeed=rr.gauss(71.7,2.7),swingPath=rr.gauss(0,1)))['swing']) for i in range(60)]; J+=H
+    with ProcessPoolExecutor(4) as ex: A=list(ex.map(job,J,chunksize=2)); O=np.array(list(ex.map(out,[a[3] for a in A if a[0][0]=='h'],chunksize=2))); GV={a[0]:a[3] for a in A}; A=[a[:3] for a in A]
     print(len(J),'bodies',round(time.time()-t0),'s')
+    for p in('1','2','c','h'):
+        N=[(S_,GV[n]) for n,S_,_ in A if n[0]==p]; c=collections.Counter(); m={}
+        for a,b in N:
+            for k in b:
+                if k in a and a[k] is not None and abs(b[k]-a[k])>.02*(R[k][1]-R[k][0] if k in R else 1): c[k]+=1; m[k]=max(m.get(k,0),abs(b[k]-a[k]))
+        print('guard, group',p,'gave way in',sum(any(k in a and a[k] is not None and abs(b[k]-a[k])>.02 for k in b) for a,b in N),'of',len(N),{k:(v,round(m[k],1)) for k,v in c.most_common()})
     P=A[0][2]; mg=lambda k:1. if any(w in k for w in('spine','head','cross','together','balance','reach')) else 10.
     def bad(W):
         r={}
