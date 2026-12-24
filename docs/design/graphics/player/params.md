@@ -24,6 +24,7 @@ Made by `python params.py > params.md`; change the numbers in `params.py`. "Usua
 | `waggle` | Bat waggle while waiting | times | 1 | 0.6 to 1.4 | 0.2 to 2 | by eye |
 | `toe` | Front toe lifts after contact | degrees | 20 | 14 to 26 | 5 to 35 | the owner's stills |
 | `sink` | Hips drop through contact (a deep finish) | inches | 0 | 0 to 1.6 | 0 to 3 | by eye |
+| `early` | Load and stride start sooner (+) or later (-); the swing itself keeps its time | seconds | 0 | -0.06 to 0.06 | -0.12 to 0.12 | worked out, not timed: Baseball Savant 2026 has where the front foot is as the pitch is let go (what the stance width leaves over: 4.6 inches either way), and the foot strides about 65 inches a second |
 | `onehand` | Lets the top hand go in the finish | share of hitters | 0 | 70% of hitters | 0 to 1 | the owner's choice; 12 of 17 professionals in a 2019 study (from a search summary) |
 | `attack` | Barrel rises through the ball | degrees | 10.2 | 6.9 to 13.5 | set by the engine | from the engine's Swing Path; Baseball Savant 2025, 209 regulars |
 | `batspeed` | Bat speed | mph | 71.8 | 69.1 to 74.3 | set by the engine | from the engine; Statcast 2025 |
