@@ -16,16 +16,18 @@
 | **4b, zone % by count** | | -0.003 ± 0.012 | -0.20 ± 0.03 | -0.16 ± 0.04 | +0.010 ± 0.004 | +0.0003 ± 0.0004 | +0.03 ± 0.01 |
 | before 4b5, aim, corners and counts | 24 | 4.415 | 8.23 | 22.54 | 1.146 | 0.2945 | 5.35 |
 | **4b5, aim, corners and counts** | | +0.018 ± 0.011 | +0.04 ± 0.02 | -0.57 ± 0.04 | +0.002 ± 0.004 | -0.0038 ± 0.0003 | -0.04 ± 0.00 |
-| after 4b5 | | 4.433 | 8.28 | 21.97 | 1.148 | 0.2906 | 5.31 |
-| **Sum of the changes** | | -0.064 ± 0.039 | -0.50 ± 0.08 | -0.31 ± 0.16 | +0.019 ± 0.012 | -0.0037 ± 0.0011 | +0.05 ± 0.02 |
+| before 4b8, swings by type | 24 | 4.430 | 8.23 | 22.22 | 1.158 | 0.2911 | 5.32 |
+| **4b8, swings by type** | | +0.019 ± 0.011 | +0.18 ± 0.02 | +0.07 ± 0.04 | -0.004 ± 0.004 | +0.0006 ± 0.0003 | -0.05 ± 0.01 |
+| after 4b8 | | 4.449 | 8.41 | 22.30 | 1.154 | 0.2917 | 5.27 |
+| **Sum of the changes** | | -0.045 ± 0.040 | -0.32 ± 0.09 | -0.24 ± 0.17 | +0.015 ± 0.012 | -0.0032 ± 0.0011 | -0.00 ± 0.02 |
 | MLB, the longer years | | 4.444 | 8.16 | 22.77 | 1.142 | 0.2919 | 5.14 |
 | MLB 2025-26 | | 4.465 | 8.40 | 22.33 | 1.155 | 0.2901 | 5.10 |
 
-**What the sums say (Dec 24, 2026, with 4b5):**
-- 🚩 **Strikeouts fell two merges in a row** (-0.16, -0.57), away from MLB: 21.97 against 22.33 (2025-26) or 22.77 (2021-25). That is the map's flag. **Looked at (483a):** 0.46 of 4b5's 0.57 is strikeouts looking, from sinkers with two strikes; swinging strikeouts are at MLB's rate. 4b8 mends it, not with `reach`.
-- **Average on balls in play fell for the first time** (-0.0038): 0.2906, between MLB's two lines (0.2901 and 0.2919). It was 0.003 to 0.004 over them.
-- **Starters' innings came down for the first time** (-0.04), toward MLB: 5.31 against 5.1. The sum is still +0.05, and nothing guards it (R2.5).
-- **Walks** hold at 8.28, between MLB's 8.16 and 8.40. **Runs** 4.43 against 4.44 to 4.47. **Home runs** 1.15, MLB's.
+**What the sums say (Dec 24, 2026, with 4b8):**
+- **Strikeouts stopped falling** (+0.07): 22.30 against MLB's 22.33 (2025-26) or 22.77 (2021-25). The two falls before (-0.16, -0.57) are looked at in 483a. What is left is strikeouts looking, 4.80 % of batters against 5.24: 4b11's.
+- **Walks rose** (+0.18): 8.41, at MLB's 8.40 (2025-26), over its 8.16 (2021-25). The sum is still -0.32.
+- **Starters' innings came down a second time** (-0.05): 5.27 against 5.1. The sum is 0 now; nothing guards it (R2.5).
+- **Runs** 4.45 against 4.44 to 4.47. **Average on balls in play** 0.2917, between MLB's two lines. **Home runs** 1.15, MLB's.
 
 **MLB's lines:** walks without intentional ones, strikeouts and average on balls in play from the pitch data, 2021-25; runs, home runs and innings a start from `tools/lib/realera.js`, 2022-26. The last line is 2025-26 for all six.
 
