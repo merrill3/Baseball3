@@ -12233,3 +12233,6 @@ Followers: `reach` by type, the spread by strikes. `out/fit-c.txt` has every var
 - **Flag 2: yes.** `heightLA` and `lift` are free in that step.
 - **Flag 3: noted.** 4b9's second try runs on by its written rule. If it stops at its check, or its read fails, 4b9 isn't tried a third time by itself: its numbers join the path step, which is a different approach in the sense of charter 5.11 R2.
 - **What we learned:** three steps in a row (4b5, 4b8, 4b9) tuned misses by type and place around a bat that didn't know height. The cause sat one layer below.
+
+### 493b. A correction to 488b: MLB doesn't hit a harder fastball harder (Dec 25, 2026, Korean time)
+Measured by 4b12's session on 2024 to 2026 (its report is 494): the +0.21 mph of exit speed for each mph of pitch speed is the difference **between** types. **Within** four-seamers, same hitter, place and count, it is -0.05 (error 0.014); with the pitcher held too, -0.29 (0.03). Changeups and curves: +0.16 and +0.23. So 488b's reason about a pitcher who gains velocity was wrong, and it was the architect's. **The order by type is real and stays the step's question;** the slope's target is about 0 on four-seamers.
