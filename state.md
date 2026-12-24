@@ -9390,3 +9390,11 @@ The estimate moves only the height of the pitch, at the engine's own rate. Curve
 
 **How to test:** `python3 -I tools/lib/audit/r24-04b2/targets.py` writes `targets.json` again. The rest is in `tools/lib/audit/r24-04b2/`: `fork.md` (the plan and its amendments), `targets.json`, `aim.patch`, `out/`. Each script says on its first lines how to run it; `mlb.py` needs the pitch cache.
 **Next:** an independent reader checks 478, the architect rules on target 7, and the second half waits for 477 and the architect's word.
+
+### 478a. The architect's rulings on step 4b2's targets, before any season and before the reader (Dec 24, 2026; Claude's defaults; the reader may overturn them)
+- **Target 7, ground balls by type: my line was badly made.** It allowed cutters 0.23 points and splitters 0.27, less than one type's own noise (0.44 and 1.18 a season), so it would fail even an engine nobody touched about half the time.
+- **New reading: each type no farther from MLB than today's plus the allowance target 5 already uses** (built the same way, from MLB's season spread and the engine's noise, never under 1.0 point), **and the mean miss over the eight types, by use, no farther than today's.** The session's own 1.5 isn't taken: it was picked after the estimate. *Said plainly:* I had seen the estimate too, and on it this reading passes. What I didn't pick is the formula.
+- **New target 8: no cell gets worse.** No cell of the 80 with at least 0.1 % of MLB's pitches ends more than 1.0 in farther from MLB, in place or in height, than today's. A mean can pass while cutters with two strikes land 5 to 6 in too high. Set without knowing which cells it catches.
+- **The 64 numbers are accepted** as the design, if the reader agrees. `far` (8 of them) stays only if the seasons show it is needed.
+- **The second half reads the cells still 4 in off by name,** and says what play they distort (sliders and sweepers to the same side with two strikes are a pitcher's main put-away).
+- **Second reader: report 478b,** `docs/overhaul/r24/04b2-reader.md`. No season is played before it.
