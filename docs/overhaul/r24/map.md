@@ -56,7 +56,7 @@
 8. **Step numbers never change.** A new step takes a letter (7b), so older notes stay right.
 9. **Every ship step also guards** the season's time (90 s), the save's size (3.96 MB with the sweeper) and old saves. It matters most in 1, 3, 7b and 8, which add saved data.
 9b. **The by-pitch card** (the owner's question, Dec 23: "why are we using whiffs as our only realism measure"): every ship step prints, for all eight types beside MLB's seasons: whiffs, chase, ground balls / liners / fly balls / popups, exit speed, hard-hit %, batting average against, wOBA against and run value. Read and reported; what a step gates is its own business. 7c and R2.5m judge the whole card.
-10. **After 7, steps 4's and 6's rows are read again** (movement changes both); after 12, 3's and 4's.
+10. **After 7, steps 4's and 6's rows are read again** (movement changes both); after 12, 3's and 4's. **After 4b8, 4b9 and 6, 4b5's gates are read again** (the first two turn `reach` too; 6 moves where hung pitches land). A pitch's landing spot is drawn from its target and Command, not from its break (`pitch.js`, `throwPitch`), so 7 leaves the aim alone.
 
 ## 2b. Ready to send? (every ship step, from step 3 on; the owner's worry, Dec 23: "needlessly wasting packets because of bad planning")
 A step isn't sent until each line has a yes with its evidence in the brief. **One no: it isn't sent.**

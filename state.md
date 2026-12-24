@@ -10500,3 +10500,4 @@ The owner: "I wanna keep it in R. Push back lol", then, to the rule below, "Yup,
 2. Build the other parts that pass without the aim, and 4b8 (swings by pitch type) and 4b9 (whiffs by place), which move the tight lines.
 3. Aim then gets **one more try, before step 5** (hanging pitches), and only if a test shows that the cause of the miss is mended.
 4. If that misses too, stop: the owner and the architect decide together.
+**The plan reviewed at the owner's ask, two gaps closed:** (a) nobody has played corners, swings and umpires **without** the new aim (481b's layers all sit on it), so point 2 starts with a trial and a reader of its own, not a build; the later try for the aim gets fresh seeds. (b) 4b8, 4b9 and step 6 touch what 4b5 sets, so its gates are read again after each (map rule 10).
