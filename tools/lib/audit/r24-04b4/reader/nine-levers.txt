@@ -1,0 +1,14 @@
+
+== lev-reach, seasons 104-109: 106 lines, 16 missed; chance that all pass at 12 seasons 0 %
+   by target: 1: pass, 2: pass, 3: pass, 4: pass, 5: pass, 6: MISS 16, 7: pass, 8: pass, 9: pass
+   6 g whiff FF                               20.148 (today  21.767)  [20.857, 22.677] MISS  room -0.709 = -7.6 se, alone 0 %
+   6 g whiff FC                               21.305 (today  22.997)  [22.050, 23.943] MISS  room -0.745 = -6.1 se, alone 0 %
+   6 g K%                                     20.904 (today  22.793)  [21.785, 23.215] MISS  room -0.881 = -4.8 se, alone 0 %
+   6 g whiff                                  23.424 (today  24.844)  [23.859, 25.828] MISS  room -0.434 = -4.5 se, alone 0 %
+
+== lev-zone, seasons 104-109: 106 lines, 1 missed; chance that all pass at 12 seasons 0 %
+   by target: 1: pass, 2: pass, 3: pass, 4: MISS 1, 5: pass, 6: pass, 7: pass, 8: pass, 9: pass
+   4 1 counts                                  0.485 (today   0.073)  [-inf, 0.350] MISS  room -0.136 = -3.2 se, alone 0 %
+   4 2 0-0                                    56.015 (today  54.527)  [53.020, 56.020] pass  room +0.005 = +0.1 se, alone 53 %
+   6 g K%                                     21.846 (today  22.793)  [21.785, 23.215] pass  room +0.061 = +0.3 se, alone 66 %
+   6 g first pitch                            62.660 (today  61.748)  [61.248, 62.872] pass  room +0.211 = +0.7 se, alone 75 %

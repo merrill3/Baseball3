@@ -10093,3 +10093,112 @@ Only chase moves, down 0.5 to 1.4. Liners, flies, popups, exit speed, hard-hit %
 - **Ruled, unless the reader (480b) shows otherwise: 4b4 folds into 4b5,** one step with both, measured first, built once only if one point meets everything (inside the owner's OK of Dec 24: the corners, and one more measured try of the aim). No line moves.
 - **4b3 (the counts, measured) still comes first,** after 480b.
 - To settle there: first-pitch swings held (`takeAll`'s shape); strikeouts as the next tight line; `war.js`'s framing sum; which years' umpires are the target, since they changed between 2024 and 2025.
+
+## 480b. The second reader on step 4b4: 480 is true, one joined step is right, and 2024's umpires should leave the target (Dec 24, 2026; a cloud session on `claude/r24-04b4-reader`)
+**Verdict: 480 stands; don't build 4b4. Fold it into 4b5 (480a is right).** Played together with nothing fitted, corners and aim pass all eight corner gates and all of 4b2's aim targets, and **walks are inside their line**. What misses then is small and has levers.
+
+🚩 **One thing to rule first: the years.** MLB's umpires really did change in 2025, for good. The target averages the old umpires with the new. **With 2025's umpires alone, both 480's point and the joined ones miss gates 2 and 3.**
+
+"±" is one standard error. *Measured* unless marked *hypothesis*.
+
+### 1. Is 480 true? Yes
+- **Replays:** seasons 114 and 117, both sides: 0 of 1,852 values a season differ, and the gate sums are the same (`same.txt`).
+- **Targets, my own code from 4.28 million raw pitches, 48 hashes right:** within 0.5 of 480 on every number (`targets.txt`).
+
+| Called strikes, % | 2023 | 2024 | 2025 | 2026 | 480, 2024-25 | Mine |
+|---|---|---|---|---|---|---|
+| Just off two edges | 1.8 | 1.8 | 1.3 | 0.9 | 1.6 | 1.6 |
+| Just off one | 19.8 | 20.4 | 15.2 | 15.3 | 18.0 | 17.8 |
+| Just inside a corner | 62.2 | 60.0 | 53.2 | 71.0 | 56.3 | 56.6 |
+
+| Swings, % | 2023 | 2024 | 2025 | 2026 | 480, 2024-25 | Mine |
+|---|---|---|---|---|---|---|
+| Just off two edges | 28.9 | 28.9 | 27.6 | 31.1 | 28.8 | 28.3 |
+| Just off one | 45.2 | 45.1 | 43.7 | 47.6 | 44.8 | 44.4 |
+| Just inside a corner | 52.4 | 51.6 | 50.0 | 53.3 | 51.3 | 50.8 |
+
+- **No line moved.** `rule.json`, MLB's rates and the reader's tool were committed before the first season and never changed. The freeze commit holds no season of 110 to 121. One choice did follow a result: rounds 2 and 3 left the plan's 70 % cap after round 1. It was written down first and told openly.
+
+### 2. Which umpires?
+**The 2025 step is real. 2026's jump is mostly recording.**
+
+| | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|
+| Umpire's side edge, inches outside the rule book's | +0.6 | +0.8 | **+0.3** | **+0.3** |
+| Recorded height less the pitch's own path at the plate's front, in | 0.0 | 0.0 | 0.0 | **-0.94** |
+| Recorded top of the zone, the same batters, change in inches | -0.2 | +0.6 | +0.3 | **-2.5** |
+
+- **It isn't recording:** the side edge uses no batter's height, the recorded place still matches the pitch's path in 2025, and all 30 parks moved in (-0.46 in, spread 0.11). It came over one winter: +0.7 in September 2024, +0.4 in April 2025.
+- **It has a cause:** MLB cut the margin umpires are graded with, from about 2 inches to 0.75, for 2025 ([CBS Sports](https://www.cbssports.com/mlb/news/mlb-changed-its-evaluation-of-umpires-leading-to-fewer-called-strikes-on-edges-of-zone-per-report)). MLB says it didn't tell umpires to call another zone.
+- **2026 is recorded at the middle of the plate,** with one zone a batter by body height ([Savant's changelog](https://baseballsavant.mlb.com/changelog)). Breaking the "smaller zone" of 480 into its parts: the place reads 0.9 in lower, and the zone's top 2.5 in lower. Put back on 2025's terms, 2026's chase is 27.2 %, not 30.3. So hitters didn't start chasing.
+- **My pick: umpires 2025 and 2026 for gates 1 and 2** (1.1 and 15.3; the two years agree). This is map rule 7's "changed by a rule". **Gate 3: 2025 alone** (53), because 2026's zone isn't the same thing. **Swings: 2024-25 as they are.**
+- **What it costs:** today's umpire is 5.1 points too kind off one edge, not 2.9. *By arithmetic* on the aim, the fewest walks with every gate inside go from about -0.2 to **+0.2**, still under the +0.37 allowed. First-pitch strikes and strikeouts fall further (-1.2, -1.5).
+- **The other lines use three different sets of years:** walks 2021-25 (8.13), first-pitch strikes 2024-25 (62.06, the two highest years; 2021-25 is 61.46, 2025-26 is 61.57), umpires 2024-25. Rule on this before the next season, not after. I'd move none of them: the levers in part 4 may do it without.
+
+### 3. Is "no point holds both" right? Yes
+- **My own search, with wider bounds:** walks +0.65 at the least with every gate inside (480: +0.66). The best compromise is still 1.26 times over a limit.
+- **The chain is sound.** Given the seasons' own counts it returns their walks, strikeouts and first pitches within 0.02. I also played each half of the point alone:
+
+| Change in walks | Chain, 104 and 105 | Six seasons |
+|---|---|---|
+| Umpire alone | +0.16 | +0.10 |
+| **Hitters alone** | **+0.38** | **+0.35** |
+| Both | +0.67 | +0.64 |
+
+- **So it holds where swings change.** 479b's wrong sign most likely came from what was fed in, not from the chain (*hypothesis*; I didn't replay 479b).
+
+### 4. One step? Yes: corners on 4b2's aim, played (seeds 104 to 109)
+**A** is both frozen points put together, nothing fitted. **B** is the same aim with the corner numbers 480's arithmetic had already named (`out/aimed.txt`), never played before.
+
+| | Today | A | B | Limits |
+|---|---|---|---|---|
+| Walks, % | 8.38 | 8.66 | **8.33** | 7.51 to 8.75 |
+| Strikeouts, % | 22.79 | 22.37 | 21.795 | 21.785 to 23.215 |
+| **First-pitch strikes, %** | 61.75 | **59.89 MISS** | **61.06 MISS** | 61.25 to 62.87 |
+| Hit batters, % | 1.02 | **1.279 MISS** | 1.246 | 0.97 to 1.27 |
+| Spread of walks | 2.57 | **2.786 MISS** | 2.62 | to 2.782 |
+| Average on balls in play | .293 | .288 | .287 | .287 to .298 |
+| Runs | 4.39 | 4.41 | 4.43 | 4.285 to 4.615 |
+| The eight gates | 6 miss | pass | pass | |
+| 4b2's 106 lines | | 3 miss | 1 miss | |
+
+A and B miss the same lines under 4b2's old rule, and nothing else. A's first pitches fall because of `takeAll` 1.25; B has 1.05.
+
+**Do the tight lines have levers? Two tests on B, neither a point:**
+
+| Lever | Strikeouts | Walks | First-pitch strikes | Also |
+|---|---|---|---|---|
+| `reach` up 3 % on all types | **-0.89** | -0.13 | +0.1 | whiffs -1.06 |
+| Aim in the zone at 0-0 up 0.03 | +0.05 | -0.17 | **+1.60** | zone by count goes over its line |
+
+- **Strikeouts have a lever:** `reach` **down** 1.5 % gives about +0.45, with whiffs still inside. Half of the 0-0 lever puts first pitches inside. *Hypothesis until played together.*
+- **Next tight: average on balls in play (no lever; alone it passes 73 %), relievers' busiest (76 %), hit batters (92 %).**
+
+**The cleaner way, and my pick:**
+1. **Freeze 4b2's 97 aim numbers.** They pass. Refitting them with the corners would be about 102 numbers at once.
+2. **Fit seven:** the five corner numbers, one common factor on `reach`, one number for aim at 0-0. Start from B.
+3. **Hold `takeAll` at 1.05 or under,** and add a guard on first-pitch swings.
+4. **Risk to accept knowingly:** three mechanisms in one step (aim, umpire, hitters' eye), against the map's rule of one, and about 115 lines. If the judge misses, the half-by-half seasons here tell which one did it.
+- **A shape with no radius** (each edge judged on its own) does worse: 2.5 times over a limit. Keep the radii.
+
+**Chance that a point meets every line on fresh seasons: 45 % with 2024-25's umpires, 35 % with 2025's.** Judgment, not measured. I'd still take 2025's: it is the match to MLB, and the lower chance is the honest one.
+
+### 5. What everyone missed
+- **Whiffs at the corners, bigger than 480 says.** Off two edges MLB 55.6 % of swings, ours 40; off one 32.7 and 35. **Just inside a corner MLB 31.0, ours 22.** *By arithmetic,* MLB's whiffs around the corners add 0.5 to strikeouts and nothing to walks. That is a true fault that pushes the tight line the right way. It is a fourth mechanism, so **its own step**, not this one.
+- **First-pitch swings:** today 31.5 %, MLB 31.8. 480's point drops them to about 26, B holds 31.0. No line sees it.
+- **By count (for 4b3):** at 0-2 we swing at 55 %, MLB 50; at 3-0 8 %, MLB 9.
+- **Pitches off two edges are still too few,** and 4b2's aim hardly helps: of pitches off the plate, ours 16.6 %, MLB 21.2; breaking balls with two strikes, 18 against 35. 479c's tenth target (pitches off two edges) will miss on the frozen aim. **Print it; don't gate it** in this step, or the 97 numbers open again.
+- **`war.js`'s framing sum matters little:** about 0.6 runs a catcher's season of chance, and no lasting lean toward any pitcher. Sort by the round distance in the build, with no gate.
+- **480's arithmetic for first pitches was too kind:** it said -0.3 to -0.4 on the aim, and seasons gave -0.69.
+
+### Not verified
+- The seven-number point: `reach`, 0-0 and corners together. I didn't play it, since fitting isn't the reader's job.
+- 2025's umpires in seasons. Everything on them is arithmetic, from one season's pitches (104).
+- Any build: `worth`, the ladders, old saves, time, the test suite. I didn't run the tests; `js/` is unchanged.
+- Seeds 104 to 109 have been used many times, so their numbers are flattered.
+- The 2025 grading change is from news reports, not from MLB's own paper.
+
+**How to test:** `cat tools/lib/audit/r24-04b4/reader/lines-joined.txt` (A is `join`, B is `join2`), `nine-joined.txt`, `umpires.txt`, `chain2.txt`, `lines-levers.txt`, `gates-year.txt`. To play again: `reader/play.sh` with `join.json` or `join2.json`, on a copy with both patches.
+**Claude's defaults:** the pick of years, points A and B, the two lever tests, the chances.
+**Seasons played:** 104 to 109, and the replays of 114 and 117. Nothing else.
+**Next:** the architect's ruling on the years and the seven numbers, then 4b3.
