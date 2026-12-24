@@ -11245,3 +11245,101 @@ Read on round 3, the brief's best.
 - **Not loosened:** the same rule, line for line. **Harder than before:** the frozen point is first shown on twelve seasons it was never chosen on (116 to 127).
 - **It is the last.** A miss closes 4b8 with its limit named; a fourth needs the owner.
 - **My prediction:** passes, 65 %. The risk: sliders' run value, and that 84 % was read on the seasons it was chosen on.
+
+## 486. Step 4b8, the third trial: stopped at the second look; no line missed, but cutters' zone % leaves too little room (Dec 24, 2026; a cloud session on `claude/r24-04b8-trial3`)
+**Verdict: no pass.** I froze a point that missed none of 252 lines and read 87.7 %. On 116 to 127, seasons it was never chosen on, it again **missed no line, but its chance at 24 seasons was 50.9 %, and the bar was 85.** So by the brief I stopped. Seeds 305 to 328 are **unplayed** and no guard was run. `js/` is unchanged. No line was moved.
+
+**The line:** zone % behind in the count for **cutters**, 60.61 with a limit of 60.65 (MLB 59.65). Alone it passes 63 % of the time.
+
+**What it would take:** pitchers aiming cutters in the zone a little less when behind, about 0.3 points of zone %. The lever is the aim (`CPU.pitch.zoneType`, cutters, now 0.0394). The brief keeps the aim out of this step, so I didn't touch it or measure how far to turn it.
+
+🚩 **To rule:**
+1. **4b8 closes here, by its own brief.** A fourth trial needs the owner.
+2. **The line was tight before this step.** 4b5's build passed it at the same 60.61 (483). Today's engine averages **60.43 over 60 seasons;** the point 60.50 over 24. Whether the point adds anything can't be told: +0.16 on the same seeds, standard error about 0.12.
+3. **The second look is a hard door.** I tested it before any fitting season: a point as good as its own seasons say gets through about three times in four. So the stop says "not enough room", not "a bad point".
+
+### 1. The numbers that matter
+| | Today, 116-127 | **The point, 116-127** | *The point, 104-115* | MLB, or the line |
+|---|---|---|---|---|
+| Swings off the zone, miss as % of today's | 100 | **17** | *16* | at most 50 |
+| In the zone; off it with two strikes | 100 | **10; 8** | *9; 10* | at most 50 |
+| Misses by strikes, % of today's | 100 | **24** | *17* | at most 50 |
+| Misses less MLB: no strikes, one, two | -2.45, +0.83, +0.74 | **-0.51, -0.17, +0.26** | | 0 |
+| Strikeouts looking, % of batters | 4.80 | **4.83** | *4.78* | 5.15 |
+| Strikeouts swinging | 17.36 | **17.39** | *17.49* | 17.16 |
+| Strikeouts | 22.17 | **22.22** | *22.28* | 22.40 |
+| Runs a team-game | 4.42 | **4.48** | *4.45* | 4.29 to 4.62 |
+| BABIP | .2900 | **.2921** | | .2842 to .2957 |
+| Walks, % | 8.28 | **8.44** | *8.45* | 7.61 to 8.65 |
+| How far apart pitchers are: walks; strikeouts | 2.55; 5.41 | **2.40; 5.39** | | 1.75 to 2.76; 4.44 to 5.88 |
+| Run value of sliders, a 100 pitches | -0.17 | **-0.28** | *-0.31* | down to -0.369 |
+| Of four-seamers | 0.04 | **0.24** | *0.25* | up to 0.331 |
+| Of cutters | -0.21 | **-0.02** | *-0.02* | up to 0.109 |
+
+**What this step was for is mended,** on fresh seasons too: swings by type, sinkers with two strikes (14.9 points of miss to 0.05), and misses by strikes.
+
+### 2. Sliders' run value, the line the brief worried about
+- **Mended:** from 86 % alone in the second trial's round 4 to 98 % or more.
+- **The lever was their lean, not `reach`:** each chase more is worth more to the pitcher. Their lean went from 0.088 to 0.074 ft.
+- **What it cost:** sliders are chased a little less than MLB's hitters chase them (about 1 point; today 4). Whiffs didn't suffer: 33.3, MLB 33.5.
+
+### 3. The three rounds
+| | Lines missed | Chance at 24 seasons | Held by |
+|---|---|---|---|
+| 1 | 0 | 80.6 % | hit batters, cutters' run value |
+| 2 | 0 | 82.7 % | cutters' zone % behind, hit batters |
+| **3, frozen** | 0 | **87.7 %** | cutters' zone % behind |
+| **The second look** | 0 | **50.9 %** | cutters' zone % behind |
+
+- The three are nearly one point. Their chances differ mostly by luck, so I didn't play the last two rounds: they would have been more draws, not a better point.
+- **My mistake:** after round 2 I called the cutters' line luck, three standard errors inside. I had averaged arms that share the same 12 seeds, and those run low for today's engine too (60.27 against 60.43 over 60 seasons).
+- **All 24 seasons together read 86.5 %.** That is not a pass: half of them chose the point.
+
+### 4. The tightest lines
+| On 116 to 127 | Value | Limit | Alone, 24 seasons |
+|---|---|---|---|
+| **Zone % behind, cutters** | 60.61 | 60.65 | **63 %** |
+| Whiffs on cutters | 22.66 | 22.29 | 92 % |
+| Whiffs on sweepers | 31.19 | 30.55 | 96 % |
+| Discipline's worth | -0.30 | -1.48 | 98 % |
+
+### 5. What got worse
+- **Four-seamers' run value** goes from 0.04 to 0.24 (MLB's seasons -0.11 to 0.26). It is the biggest move away from the middle of MLB's range.
+- **Walks** up 0.16 and **runs** up 0.06.
+- **Whiffs on cutters and sweepers** down 0.4 and 0.7 on 116 to 127 (MLB 22.9 and 31.5).
+- **Strikeouts looking** hardly move (4.80 to 4.83, MLB 5.15): that stays the umpire's step, 4b11.
+
+### 6. The checks
+- **Replays:** the second trial's round 4 on 104 to 115, 101,752 values, and today's engine on 122 to 127, 50,828 values: none different.
+- **The rule:** all 260 lines are the second trial's, byte for byte; `mkrule3.py` stops if one isn't.
+- **The guards** (tests, ladders, worth, old save, season time): not run, since nothing passed.
+
+### 7. Predictions (written before any fitting season)
+| | Odds I gave | Right? |
+|---|---|---|
+| Some round reaches 85 %; 92 % | 85 %; 65 % | yes, 87.7; **no** |
+| Sliders' run value -0.31 to -0.22; whiffs 32.8 to 33.6 | 80 % each | yes, both |
+| Shares: none 1.04 to 1.07, one 0.96 to 0.98, two 0.77 to 0.79 | 75 % | yes: 1.062, 0.971, 0.7825 |
+| Strikeouts 22.2 to 22.5; runs 4.42 to 4.52; walks 8.35 to 8.52 | 80 % each | yes, all |
+| Swings off the zone 12 to 20 % of today's miss | 80 % | yes, 16 |
+| Discipline worth 0.5 to 2 more than today | 75 % | yes on all 24 seasons (+0.6); -0.3 on 116 to 127 alone |
+| The tightest lines: sliders' and four-seamers' run value, whiffs on splitters | | **no:** cutters' zone % |
+| **The second look passes** | 65 %, then 60 % | **no** |
+| The read; the guards | 85 %; 70 to 80 % | not tested |
+| **Everything passes** | 45 % | **no** |
+
+### Claude's defaults
+- Freezing round 3 at 87.7 % and leaving two rounds unplayed.
+- Cutting sliders' lean, and giving cutters 0.014 ft of theirs back.
+- Testing the second look's own odds before the start (`look2.js`).
+- Playing today's 122 to 127 again, because the judge won't mix two stamps of one engine.
+
+### Not verified
+- Any guard, on any point.
+- What turning the aim for cutters does to anything else.
+- The three extras the brief wants printed: called strikes by side of the plate, sinkers by the reader's own method, whiffs by place. They need MLB's raw pitches, which I didn't fetch once the trial had stopped.
+- How it looks or plays to a person. No independent reader has checked this.
+
+**How to test:** `sh tools/lib/audit/r24-04b8/trial3/show.sh point-116` prints the second look; `s1`, `s2`, `s3` the rounds. `plan.md` there has each step as it was written, `point.json` the frozen point.
+**Seasons played:** 104 to 115 (three rounds, and the replay); 116 to 127 (the point and today). All were spent already, so `rule/seeds.json` doesn't change. **305 to 328 are still free.**
+**Next:** the architect rules on the flags; a fourth trial is the owner's to allow.
