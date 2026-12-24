@@ -36,3 +36,10 @@ Reading `resolve()` shows two things that pull against fast pitches for no true 
 | The share at 110+ gets worse, and needs a guard | 65 % |
 | Velocity stays worth having | 85 % |
 | The answer is "partly" or better | 65 % |
+
+## The arms, and what arithmetic said before each was played (added as I went)
+All on salted copies with `lever.py`; launch numbers fitted straight to MLB's cells on season 104 (`arith3.py`), no exit-speed number by type anywhere.
+- **T1:** today's engine, no loss by depth, 0.4 % faster an inch out front. Said: homers 1.19, runs 4.48, four-seamers less changeups +1.5.
+- **P1:** 493's arm 2 with the same. Said: homers 1.06, runs 4.52, +1.1.
+- **P2:** P1 and 30 % of the off-centre loss counted in inches. Said: homers 1.06, +2.2.
+- **P3** (after P1, P2 and T1 on 104): 0.3 % an inch, 15 % in inches, level down 0.2 %, every launch 1.5 degrees up. Said: homers 1.02 to 1.05, runs 4.35 to 4.45, BABIP .292 to .297, 110+ 2.4 %, +1.6. Seeds 104 to 107; 105 to 107 weren't in any fit.
