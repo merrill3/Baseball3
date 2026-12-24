@@ -9301,7 +9301,7 @@ In a throwaway clone with 122 and 123 as judge seeds: build committed, rule comm
 - **Printed too:** the paired change in relievers' four-seamers; Command's worth is the reader's (0.97 [0.94, 1.01]).
 - **To watch:** sliders' spin link (0.065 to 0.071 on three seeds, MLB 0.051): to step 7b.
 
-## 478. DRAFT Step 4b2, first half: aim can reach MLB's places without losing the strikes, by arithmetic; ground balls by type need a ruling (Dec 24, 2026; a cloud session on `claude/r24-04b2-aim`)
+## 478. Step 4b2, first half: aim can reach MLB's places without losing the strikes, by arithmetic; ground balls by type need a ruling (Dec 24, 2026; a cloud session on `claude/r24-04b2-aim`)
 **In short:** this isn't the fifth run of R2.3's failure. With MLB's places put in, 77 % of the pitches aimed in the zone still land there, the same as today; R2.3's builds kept 54 %. Place goes from 2.55 to 0.79 in, height from 2.61 to 0.57 in, and the zone % behind stays at MLB's. **But one target as written probably can't be passed: ground balls by type (target 7).** All of it is arithmetic on the engine's own aim code. **No season was played, and `js/` is unchanged.**
 
 ### For the architect first
@@ -9352,7 +9352,7 @@ In a throwaway clone with 122 and 123 as judge seeds: build committed, rule comm
 - **How it works:** each type has its own chance of the arm side and of the low half, by batter's side. With two strikes or on 0-1 the whole family shifts together.
 - **Rule or table?** The rule does nearly all the work. A free chance for every cell gives 0.44 and 0.22 in, for 160 numbers. One further rule, one shift for every type of a family of three, was tried first and read 0.91 in; giving sinkers a family of their own gave 0.78. I saw that result before choosing, which is why the unseen leagues were read.
 - **`far` could be dropped:** without its 8 numbers place and height are the same, and chase and waste read 1.96, right at the limit.
-- **Switched off it plays as today:** 1,000 games, the same checksum (0f63df97) and the same lines as the unpatched copy. TESTLINE
+- **Switched off it plays as today:** 1,000 games, the same checksum (0f63df97) and the same lines as the unpatched copy. `test.js` on the patched copy: all 355 tests pass (the first run failed two, in both copies alike, because my scratch copies had no `css/` and `docs/`).
 
 **Where it is weakest:**
 - **Some chances sit at their end stops:** cutters and sliders to the same side almost always go to the glove side, changeups and splitters to the other side almost always to the arm side. Aims in the zone reach only about 3 in from the middle of the plate, so the side has to do all the work.
