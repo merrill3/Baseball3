@@ -1,0 +1,24 @@
+Drift check against the base (R2.4 step 4: ladders on commit 98ab2e0 (step 3's arsenals))
+  bat ladder: before 73 / 29 / 5, after 74 / 28 / 5 (pass / miss / not built)
+  pitch ladder: before 120 / 25 / 0, after 115 / 30 / 0 (pass / miss / not built)
+
+1 value(s) moved past their noise band, largest first (x = the move over its band):
+  UNNAMED    1.3x  bat L1.vision.gap p50: 0.510 -> 3.040 (+2.530, band 1.927)
+
+Verdicts that changed (14; each pass -> miss needs a line in the report):
+  bat|L1.raw_power.maxev: pass -> miss
+  bat|L1.launch.la_sd: pass -> miss
+  bat|L1.vision.gap: miss -> pass
+  bat|R2.2d2 ev.la under 10: miss -> pass
+  bat|G-SQ residual: pass -> miss
+  bat|L1.raw_power.twoStrike.whiff: miss -> pass
+  bat|R2.3b vision.chase.off: miss -> pass
+  pitch|P6.sep.fe.whiff.2025: pass -> miss
+  pitch|X3 FF_whiff_steep: pass -> miss
+  pitch|X3 SI_popup_gap: pass -> miss
+  pitch|R21f.eff_link.SL_v: pass -> miss
+  pitch|R21f.eff_link.FS_v: miss -> pass
+  pitch|R21f.eff_link.FS_h: pass -> miss
+  pitch|R21f.hanger.SL: pass -> miss
+
+1 unnamed move(s): explain each in the report or report it as a miss

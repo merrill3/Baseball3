@@ -1,0 +1,13 @@
+runs  g ladders (0 s)
+runs  g worth (6 s)
+runs  g save (4 s)
+runs  g time (11 s)
+runs  g gametest (1 s)
+runs  g tests (28 s)
+runs  g boot-check (1 s)
+runs  g seasontest (72 s)
+
+tools/lib/audit/r24-04b/rule.json: 13 gates, 77 guards, 2 read   (note: more than about eight gates, map rule 1)
+
+no fault found
+exit 0

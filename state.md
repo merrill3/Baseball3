@@ -9301,6 +9301,134 @@ In a throwaway clone with 122 and 123 as judge seeds: build committed, rule comm
 - **Printed too:** the paired change in relievers' four-seamers; Command's worth is the reader's (0.97 [0.94, 1.01]).
 - **To watch:** sliders' spin link (0.065 to 0.071 on three seeds, MLB 0.051): to step 7b.
 
+## 477. Step 4b ships: zone % by count, every gate and guard passes (Dec 24, 2026; the builder, `claude/r24-04b-strikes`)
+**No line missed: all 84 judged season lines on seasons 209 to 232 (24 a side, played once, read once when all 48 were in), and every script guard.** The build is `trial.patch`'s 12 numbers, unchanged; no band was changed after a result. Not merged; the architect reviews. Head is 025d8d2.
+
+**What it does and doesn't fix:** pitches *in the zone* by count now match MLB's (0.12 points off, from 1.41). **Strikes by count do not: they got farther from MLB's, from 0.72 to 1.04 points off,** as 476b and 476c said they would. That is step 4b3's.
+
+**Closest to its edge:** sweepers' whiffs, 30.51 % against a floor of 30.46 (today 31.01). It passes by 0.05, so the next step that lowers whiffs will probably break it.
+
+### What changed in the game
+- `CPU.pitch.zone` in `js/core/tune.js`: 12 numbers and their comment (MLB 2024-25 for ten counts, 2021-25 for 0-2 and 1-2). Nothing else in `js/`.
+- DESIGN.md 10.8, one line. Docs version 391.
+
+### The gates, seasons 209-232 (`out/judge.txt`)
+**Gate 1, the average miss over the 12 counts:** 1.41 -> **0.12** (at most 0.35), pass.
+
+**Gate 2, zone % count by count** (band: MLB ± 1.5; ± 2.5 at 3-0), all 12 pass:
+| | Today | Build | MLB | | Today | Build | MLB |
+|---|---|---|---|---|---|---|---|
+| 0-0 | 55.15 | 54.57 | 54.52 | 2-0 | 59.01 | 59.85 | 59.59 |
+| 0-1 | 42.75 | 45.50 | 45.58 | 2-1 | 56.48 | 56.87 | 56.94 |
+| 0-2 | 30.43 | 32.43 | 32.63 | 2-2 | 46.00 | 46.98 | 47.23 |
+| 1-0 | 55.30 | 55.75 | 55.80 | 3-0 | 65.93 | 63.12 | 63.35 |
+| 1-1 | 48.48 | 50.20 | 50.58 | 3-1 | 61.84 | 62.31 | 62.29 |
+| 1-2 | 35.57 | 38.01 | 38.10 | 3-2 | 59.87 | 59.03 | 59.03 |
+
+**Step 4's five gates, kept as guards, all pass:** off MLB's pitch table 1.28 % (at most 3); best pitch 1.137 with two strikes and 0.955 before; fastballs -4.34 points with a runner on second or third, -6.24 and -7.41 the 2nd and 3rd time through.
+
+### Strikes % by count, beside MLB 2024-25 (`out/strikes-209-232.txt`; a swing or a called strike; printed, not a gate)
+| | Today | Build | MLB | Build less MLB | | Today | Build | MLB | Build less MLB |
+|---|---|---|---|---|---|---|---|---|---|
+| 0-0 | 62.3 | 61.9 | 62.2 | -0.4 | 2-0 | 67.4 | 68.1 | 69.1 | -1.0 |
+| 0-1 | 59.3 | 61.5 | 59.8 | +1.6 | 2-1 | 70.0 | 70.3 | 70.8 | -0.5 |
+| **0-2** | 57.0 | 58.5 | 53.7 | **+4.8** | 2-2 | 68.4 | 69.1 | 69.0 | +0.1 |
+| 1-0 | 65.2 | 65.6 | 66.3 | -0.7 | **3-0** | 66.0 | 63.3 | 66.5 | **-3.2** |
+| 1-1 | 64.6 | 66.0 | 65.5 | +0.5 | 3-1 | 71.8 | 72.1 | 72.5 | -0.4 |
+| 1-2 | 60.9 | 62.6 | 61.2 | +1.4 | 3-2 | 76.9 | 76.3 | 77.0 | -0.7 |
+
+- **Average miss 0.72 -> 1.04, worse by 0.32 [0.27, 0.37].** The reader had 0.74 -> 1.05 on 18 other seasons. Six counts got closer to MLB (1-0, 1-1, 2-0, 2-1, 2-2, 3-1) and six farther.
+- The causes are the reader's (476b), not measured again here: hitters chase too much at 0-2 (37.8 % here, MLB 32.7), and MLB's umpires call a wider zone at 3-0 and a narrower one with two strikes.
+
+### Guards from the same seasons (paired difference, build less today, 95 %)
+| | Today | Build | Difference | Limits |
+|---|---|---|---|---|
+| Runs a team-game | 4.42 | 4.42 | -0.00 ± 0.02 | 4.29-4.62 |
+| HR a team-game | 1.145 | 1.155 | +0.010 ± 0.008 | 1.040-1.240 |
+| K % | 22.82 | 22.66 | -0.16 ± 0.08 | 21.79-23.21 |
+| *Printed:* starters' / relievers' K % | 22.29 / 23.64 | 22.09 / 23.54 | -0.19 ± 0.09 / -0.09 ± 0.10 | |
+| **BB %** | 8.49 | **8.29** | **-0.20 ± 0.05** | 7.79-9.19 (**MLB 8.00**) |
+| First-pitch strikes % | 62.36 | 61.89 | -0.47 ± 0.09 | 61.26-62.86 (MLB 62.06) |
+| Whiffs a swing % | 25.02 | 24.76 | -0.26 ± 0.08 | 24.03-26.00 |
+| BABIP | .2935 | .2938 | +.0003 ± .0008 | .2878-.2992 |
+| **Relievers' four-seamers %** | 31.92 | **31.78** | **-0.14 ± 0.15** | 28.92-32.42 |
+| Walk % between pitchers, spread | 2.49 | 2.46 | -0.02 ± 0.07 | 2.28-2.70 |
+| K % between pitchers, spread | 5.53 | 5.53 | | 5.15-5.91 |
+| Starters' innings a start | 5.31 | 5.34 | +0.03 ± 0.01 | 5.21-5.41 |
+| Ten busiest relievers' innings | 88.8 | 89.5 | | 80.6-97.1 |
+
+- **Walks move toward MLB's:** 0.49 above 8.00 becomes 0.29 above. MLB's number is 2024-25 without intentional walks, which the game doesn't have.
+- **Whiffs fall for all eight types.** Likely cause, not measured: more pitches in the zone (49.26 -> 50.04 %), which are missed less.
+- Also near an edge: same-side sinkers 20.82 % (floor 20.24), relievers' changeups 7.97 % (floor 7.48).
+
+### Script guards, all run before the judge (`out/ship/`)
+| Guard | Result | Limit | |
+|---|---|---|---|
+| Mastery's worth, build / head | 1.00 [0.99, 1.02] | not wholly outside 0.80-1.20 | pass |
+| Velocity's worth | 1.02 [1.00, 1.04] | the same | pass |
+| *Printed:* Command's worth (the reader's) | 0.97 [0.94, 1.01] | | |
+| Ladders, seed 58 | 1 of 1,221 values past its band | 1 % | pass |
+| A season's time, fastest of five | 75.64 -> 78.22 s, +3.4 % | +5 % | pass |
+| An old save | opens, pitchers unchanged, plays to the season's end | | pass |
+| *Printed:* the save; export | 3.080 -> 3.078 MB; 567 -> 566 KB | | |
+| `test.js` | 355 of 355 | all | pass |
+| `gametest.js 1000 7` | checksum **8930ffec**, the trial's | all | pass |
+| `seasontest.js`, seeds 1 to 3; `boot-check.js` | pass | | pass |
+| `lint` | no fault; notes 13 gates, more than about eight | | pass |
+
+- **Ladders, named:** the value is Vision's gap between hitters' whiffs (0.51 -> 3.04, 1.3 times its band), the same one as step 4's. Fourteen checks change verdict. Nine go pass to miss: `raw_power.maxev`, `launch.la_sd`, the `G-SQ` residual, `P6.sep.fe.whiff.2025`, `X3 FF_whiff_steep`, `X3 SI_popup_gap`, `eff_link.SL_v`, `eff_link.FS_h`, `hanger.SL`. Five go miss to pass. The same as the trial's; one seed, causes not looked into.
+
+### The by-pitch card, all eight types (`out/card-209-232.txt`; build, today in brackets, MLB 2021-26 lowest to highest)
+| | Use % | Whiffs % | Chase % | wOBA |
+|---|---|---|---|---|
+| Four-seamer | 32.1 (32.2) 30.7-35.5 | 21.6 (21.8) 21.7-22.2 | 26.8 (26.7) 22.6-27.5 | .340 (.339) .339-.358 |
+| Sinker | 16.0 (15.9) 15.2-16.6 | 13.2 (13.4) 13.6-15.8 | 27.5 (27.5) 24.6-26.9 | .351 (.351) .356-.364 |
+| Cutter | 8.0 (8.0) 7.2-8.2 | 22.9 (23.0) 22.4-24.4 | 27.0 (27.0) 26.7-29.6 | .344 (.345) .334-.362 |
+| Slider | 13.8 (13.8) 13.1-16.6 | 33.3 (33.7) 33.1-35.4 | 29.8 (29.8) 31.8-33.7 | .286 (.285) .286-.304 |
+| Sweeper | 7.8 (7.8) 2.4-8.3 | 30.5 (31.0) 31.2-36.8 | 30.5 (30.5) 29.9-32.5 | .269 (.269) .262-.283 |
+| Curve | 8.8 (8.8) 8.4-10.1 | 31.8 (32.4) 30.7-32.3 | 29.5 (29.5) 27.0-31.0 | .264 (.263) .278-.293 |
+| Changeup | 10.4 (10.3) 10.2-11.3 | 30.5 (31.0) 30.1-31.4 | 29.6 (29.5) 33.4-35.2 | .288 (.287) .284-.308 |
+| Splitter | 3.2 (3.2) 1.6-3.4 | 34.6 (35.1) 34.3-37.3 | 31.4 (31.2) 35.0-38.5 | .248 (.247) .246-.266 |
+
+- **This step barely moves the card:** wOBA by .001 at most, whiffs down 0.1 to 0.6. Four-seamers' whiffs drop just under MLB's lowest season. Sinkers' and sweepers' were already under; curves' come back inside.
+- Popups and exit speed stay off for most types, as before (not this step's).
+- Printed for 4c: the platoon edge, wOBA, .0121 -> .0128 (+.0007 ± .0017).
+
+### Tests and expected numbers changed
+1. **"Starters deeper in games"** (`manager.test.js`): the 5+ runs line now pools the four draws fixed in 476c, same bar of 8 pitches. They read -8.74, -6.32, -7.13 and -7.34; pooled **-7.36**, pass. The first draw alone would still fail. The other lines read the first draw as before. `tools/starters.js` has a new `runDraws`, one process a draw.
+2. **`gametest.js` checksum:** 0f63df97 -> 8930ffec.
+
+No other test or expected number needed a change.
+
+### Told plainly
+- **The new test is slow on this machine:** 3 min 35 s with its four draws side by side. This container is slower than the one step 4 used, so season times here don't compare with 474's.
+- **Single timing runs spread from 75.6 to 87.2 s,** wider than the 5 % limit. +3.4 % says "inside the limit", not that the game got slower.
+- `seeds.json` was marked after the verdict: 209 to 232 are spent. `test.js rule` passes after it (21); the whole suite wasn't run again.
+- The strikes table comes from `strikes.py`, written after the verdict. It reads the stored seasons and judges nothing.
+
+### Predictions
+| | Predicted | Result |
+|---|---|---|
+| Walks, the architect | 8.7-8.9 | 8.29, wrong |
+| Walks, mine | 8.2-8.4 | 8.29, right |
+| Runs, the architect / mine | +0.05 / -0.05 to 0 | -0.00, wrong / right |
+| K %, the architect / mine | -0.1 to -0.3 / up 0 to 0.3 | -0.16, right / wrong |
+| The tight guard, the architect | relievers' four-seamers | sweepers' whiffs, wrong (that ceiling was redrawn in 476a) |
+
+The owner's prediction isn't written in the brief, so it can't be scored here.
+
+**Not verified:** the owner's own saves; screens beyond the load check; why whiffs fell; the 14 ladder checks that changed.
+**Decided here (Claude's defaults):** the pooled test weights its draws by starts and runs one process a draw; the wording in DESIGN.md and the comment in `tune.js`; `strikes.py`'s form.
+**How to test:** open `index.html` and play an Exhibition game; the change is too small to see in one game. `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b/rule.json` prints the verdict again.
+**Next:** the architect's review and the merge. Then step 4b3's two faults (chases at 0-2, the umpire's zone by count), which go to the owner first.
+
+### 477a. The architect's review of step 4b (Dec 24, 2026): merged
+- **Checked here:** the only change in `js/` is the 12 numbers and their comment; the rule is the one ruled in, byte for byte; the judge gives the same verdict (84 lines, none missed). **Seasons 214 and 232, played again on both engines, match the stored ones in every number.** On the merged tree: all 355 tests, `gametest.js` (8930ffec), `seasontest.js` seed 4 and the page load pass.
+- **Told plainly:** the season test first broke its 90 s cap (176 s) while the whole test suite ran beside it; alone it takes 74 s and passes.
+- **Not run again here:** the other 44 seasons, the worth runs, the ladders, the time guard.
+- **What it cost to know:** the step does what it was asked and makes the next stage's faults show. Strikes % by count went from 0.72 to 1.04 points off. Step 4b3 waits for the owner.
+- **Warning for the next step:** sweepers' whiffs passed by 0.05 points. In 4b2 `reach` may move, so it can be put right there; no other step may lower whiffs before that.
+
 ## 478. Step 4b2, first half: aim can reach MLB's places without losing the strikes, by arithmetic; ground balls by type need a ruling (Dec 24, 2026; a cloud session on `claude/r24-04b2-aim`)
 **In short:** this isn't the fifth run of R2.3's failure. With MLB's places put in, 77 % of the pitches aimed in the zone still land there, the same as today; R2.3's builds kept 54 %. Place goes from 2.55 to 0.79 in, height from 2.61 to 0.57 in, and the zone % behind stays at MLB's. **But one target as written probably can't be passed: ground balls by type (target 7).** All of it is arithmetic on the engine's own aim code. **No season was played, and `js/` is unchanged.**
 
