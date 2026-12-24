@@ -1,17 +1,18 @@
 # The swing by arithmetic, both steps' gates in one fit: 4b9's (misses by place, fouls and balls in play by type and by strikes, at like places) and 4b9b's (misses, fouls, balls in play and the side fouled by height and type, beside MLB's own table). Swing by swing on an arm's recorded swings; the arithmetic gives the change, the arm's own seasons say where it stands.
 #   SCR=.. ARM=mend SEEDS=104,105 [THIN=8] python3 fitj.py OUT.json VARIANT ..        a variant: full, or full less some numbers: full-side-lowFast-round-chase-types-off-one-rise  (types: one foul number for every type; types2: four-seamers and the rest)
+#   CALL=1.75: Contact's reach (SWING.contactAll) held there. WM, WF: weights on misses and fouls by height. ROOM: points wanted under each of 4b9's averages.
 #   INIT=POINT.json: start there. HOLD=k:v,..: the gap wanted in misses by strikes. levers in: arms/ARM.json or the known points. Writes the point as levers and prints every gate.
 import sys, os, json, time; HJ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HJ + '/../r24-04b9b', HJ + '/../r24-04b9']
 os.environ.setdefault('PIT', os.environ['SCR'] + '/pit'); from lib9b import *; import lib9; from lib9 import want9, places; from scipy.optimize import least_squares; from scipy.special import ndtr
 E_ = os.environ.get; ARM = E_('ARM', 'mend'); SD = [int(x) for x in E_('SEEDS', '104,105').split(',')]; KN = dict(mend=HJ + '/../r24-04b9/second/mend.json', P3=HJ + '/../r24-04b12/arms/P3.json'); P0 = json.load(open(KN.get(ARM, f'{HJ}/arms/{ARM}.json'))); REACH = dict(zip(T, [1.0264, 1.2846, 1.109, .9891, 1.137, 1.0917, 1.0756, 1.0198])); NZ = json.load(open(HJ + '/../r24-04b9/noise9.json')); R9 = {l['id']: l for l in json.load(open(HJ + '/../r24-04b9/second/rule2.json'))['lines']}
-PN = 'inside outside up low lowFast round xSI xFC at height rise'.split() + ['r' + t for t in T] + ['s0', 's1', 's2', 'FF', 'SC', 'X', 'two', 'one', 'off']
+PN = 'inside outside up low lowFast round xSI xFC at height rise'.split() + ['r' + t for t in T] + ['s0', 's1', 's2', 'FF', 'SC', 'X', 'two', 'one', 'off', 'call']
 def read(L):                                                           # levers -> numbers
     M = L.get('SWING.missAt') or dict.fromkeys(('inside', 'outside', 'up', 'low', 'round'), 0.); B = L.get('SWING.meet') or dict(at=0., height=0., rise=0.); F = L['SWING.fairShare']; ln = lambda v: float(np.log(v))
-    return {**{k: M.get(k, 0.) for k in PN[:6]}, 'xSI': L.get('TYPE.SI.chase', .7), 'xFC': L.get('TYPE.FC.chase', .7), **B, **{'r' + t: ln(L.get(f'TYPE.{t}.reach', REACH[t])) for t in T}, 's0': ln(L['SWING.noStrike']), 's1': ln(L['SWING.oneStrike']), 's2': ln(L['SWING.twoStrike'][0]), 'FF': ln(F['FF']), 'SC': ln(F['SL']), 'X': ln(F['SI']), 'two': ln(F['two']), 'one': ln(F.get('one', 1)), 'off': F.get('off', 0.)}
+    return {**{k: M.get(k, 0.) for k in PN[:6]}, 'xSI': L.get('TYPE.SI.chase', .7), 'xFC': L.get('TYPE.FC.chase', .7), **B, **{'r' + t: ln(L.get(f'TYPE.{t}.reach', REACH[t])) for t in T}, 's0': ln(L['SWING.noStrike']), 's1': ln(L['SWING.oneStrike']), 's2': ln(L['SWING.twoStrike'][0]), 'FF': ln(F['FF']), 'SC': ln(F['SL']), 'X': ln(F['SI']), 'two': ln(F['two']), 'one': ln(F.get('one', 1)), 'off': F.get('off', 0.), 'call': L.get('SWING.contactAll', 1.)}
 def write(p, base):                                                    # numbers -> levers, everything else from base
-    L = dict(base); r = lambda v, n=4: round(float(v), n); x = lambda k: r(np.exp(p[k])); L['SWING.missAt'] = {k: r(p[k]) for k in PN[:6]}; L['SWING.meet'] = {k: r(p[k]) for k in ('at', 'height', 'rise')}; L.update({f'TYPE.{t}.reach': x('r' + t) for t in T}); L.update({'TYPE.SI.chase': r(p['xSI'], 3), 'TYPE.FC.chase': r(p['xFC'], 3), 'SWING.noStrike': x('s0'), 'SWING.oneStrike': x('s1'), 'SWING.twoStrike': [x('s2'), 1]})
+    L = dict(base); r = lambda v, n=4: round(float(v), n); x = lambda k: r(np.exp(p[k])); L['SWING.missAt'] = {k: r(p[k]) for k in PN[:6]}; L['SWING.meet'] = {k: r(p[k]) for k in ('at', 'height', 'rise')}; L.update({f'TYPE.{t}.reach': x('r' + t) for t in T}); L['SWING.contactAll'] = r(p['call'], 3); L.update({'TYPE.SI.chase': r(p['xSI'], 3), 'TYPE.FC.chase': r(p['xFC'], 3), 'SWING.noStrike': x('s0'), 'SWING.oneStrike': x('s1'), 'SWING.twoStrike': [x('s2'), 1]})
     L['SWING.fairShare'] = {**{t: x('FF' if t == 'FF' else 'SC' if t in ('SL', 'CH') else 'X') for t in T}, 'two': x('two'), 'one': x('one'), 'off': r(p['off'])}; return L
-d = ours(ARM, SD); d['ff'] = d['t'] < 3; q0 = read(P0); n_all = len(d['t'])
+d = ours(ARM, SD); d['ff'] = d['t'] < 3; _, d['who'] = np.unique(d['bid'].astype(np.int64) * 1000 + d['grp'], return_inverse=True); q0 = read(P0); n_all = len(d['t'])
 SEE = {}                                                               # where the arm stands, from all its swings
 def C1(d): return np.where(d['over'], 0, 64) + d['t'] * 8 + d['k']
 def raw(d, side=True): c = C1(d); b = lambda m, y: np.bincount(c[m], y[m] * 100., minlength=128) / np.maximum(1, np.bincount(c[m], minlength=128)); a = np.ones(len(c), bool); u = d['foul'] & (d['uf'] | d['of']); return dict(miss=b(a, d['wh']), foul=b(~d['wh'], d['foul']), play=b(a, d['ip']), side=b(u, d['uf'])), np.bincount(c, minlength=128), np.bincount(c[~d['wh']], minlength=128), np.bincount(c[u], minlength=128)
@@ -30,11 +31,14 @@ d['line'] = gl[d['t'], d['k']]; CC = C1(d); ZZ = CL(d); c0 = np.array([REACH[t] 
 FK = np.array([['FF', 'X', 'X', 'SC', 'X', 'X', 'SC', 'X'].index]) if 0 else None
 def foul_ln(p): f = np.array([p[k] for k in ('FF', 'X', 'X', 'SC', 'X', 'X', 'SC', 'X')]); return f[d['t']] + np.array([0, p['one'], p['two']])[d['s']] - p['off'] * SIO
 L0 = foul_ln(q0); R0 = np.array([q0['r' + t] for t in T]); S0 = np.array([q0[k] for k in ('s0', 's1', 's2')])
+FCF = 1   # Contact reaches the bite of the types that don't break: four-seamers, sinkers, cutters
+NW = np.bincount(d['who']); BIGW = NW >= 300 / float(E_('THIN', 8))
+def apart(m): v = (np.bincount(d['who'], 100 * m) / np.maximum(NW, 1))[BIGW]; n = NW[BIGW]; a = v @ n / n.sum(); return ((v - a) ** 2 @ n / n.sum()) ** .5   # hitters apart in misses, points (chance the engine gave, no luck in it)
 def dist(a, v, r): return np.where((r > 0) & (a > -r) & (v > -r), np.hypot(np.maximum(a + r, 0), np.maximum(v + r, 0)) - r, np.maximum(a, v))
 CH = np.where(d['t'] == 1, d['ch'] / q0['xSI'], np.where(d['t'] == 2, d['ch'] / q0['xFC'], 1.))
 def model(p):
     e = dist(d['a'] + np.where(d['u'] > 0, p['inside'], p['outside']), d['v'] + np.where(d['up'], p['up'], p['low'] + p['lowFast'] * d['ff']), p['round']); ch = np.where(d['t'] == 1, p['xSI'] * CH, np.where(d['t'] == 2, p['xFC'] * CH, d['ch'])); loc = 2.4 * np.maximum(0, e + .8) + 3. * ch * np.maximum(0, e)
-    sd = d['kk'] * d['eff'] * d['short'] * np.exp(np.array([p['s0'], p['s1'], p['s2']]) - S0)[d['s']] * np.sqrt(d['csd'] ** 2 + (d['mm'] * loc) ** 2 + d['bb'] ** 2); h, i = d['z'] - 2.55, d['ivb'] - 8; mu = d['mean'] + (p['at'] - q0['at']) - (p['height'] - q0['height']) * h - (p['rise'] - q0['rise']) * i
+    CM = d['mm'] ** (p['call'] / q0['call'] - 1); CB = np.where(d['t'] < 2 + FCF, CM, 1.); sd = d['kk'] * d['eff'] * d['short'] * np.exp(np.array([p['s0'], p['s1'], p['s2']]) - S0)[d['s']] * np.sqrt(d['csd'] ** 2 + (d['mm'] * CM * loc) ** 2 + (d['bb'] * CB) ** 2); h, i = d['z'] - 2.55, d['ivb'] - 8; mu = d['mean'] + (p['at'] - q0['at']) - (p['height'] - q0['height']) * h - (p['rise'] - q0['rise']) * i
     f = np.exp(np.array([p['r' + t] for t in T]) - R0)[d['t']]; r = d['r0'] * f; c = np.minimum(d['core'] * f * np.exp(foul_ln(p) - L0), r); P = lambda v: ndtr((v - mu) / sd); lo, l, hh, hi = P(-r), P(-c), P(c), P(r); dead = r <= 0; u, o, x = [np.where(dead, 0, q) for q in (l - lo, hi - hh, hh - l)]; return 1 - (u + o + x), u + o + x * d['line'], u, o
 def cells(q):                                                          # both sets of cells, plain
     m, f, u, o = q; hit = 1 - m; b = lambda v: np.bincount(CC, v, minlength=128); n = np.maximum(np.bincount(CC, minlength=128), 1); h = np.maximum(b(hit), 1e-9); A = dict(miss=100 * b(m) / n, foul=100 * b(f) / h, play=100 * b(hit - f) / n, side=100 * b(u) / np.maximum(b(u) + b(o), 1e-9)); B = {k: np.array([(100 * (m[z] - d['pm'][z]).mean(), 100 * (f[z] - hit[z] * d['pf'][z]).sum() / hit[z].sum(), 100 * ((hit - f)[z] - ((1 - d['pm']) * (1 - d['pf']))[z]).mean()) for z in L]).T for k, L in ZZ.items()}; return A, B, np.array([100 * m[d['t'] == t].mean() for t in range(8)])
@@ -45,12 +49,12 @@ LL = [(f'{g} {c}', k, j, i, max(abs(T9[k][j][i]) + R9[f'{g} {c}']['band']['no_fa
 MW = np.array([R9[f'g whiff {t}']['band']['mlb'] for t in T]); RW = np.array([R9[f'g whiff {t}']['band']['no_farther'] for t in T]) + abs(WT - MW); share = lambda B: [100 * (abs(B[k][j]) @ wt(k, j)) / (abs(T9[k][j]) @ wt(k, j)) for _, k, j, _ in GO]; gap4 = lambda A: {k: abs(A[k] - TM[k]) @ W4[k] for k in A}
 HO = [float(x) for x in E_('HOLD', '0,0,0.2').split(',')]; LIM4 = dict(miss=3., foul=3.4, side=13.); MT = np.array(NZ['type']['swings'], float).reshape(2, 8).sum(0); MT /= MT.sum(); ST9 = lambda B: B['strikes'][0]
 def res(p):
-    A, B, w = state(p); r = [np.sqrt(W4[k]) * (A[k] - TM[k]) * c for k, c in (('miss', 1.), ('foul', .8), ('play', .5), ('side', .12))]
-    r += [np.array([2.5 * max(0, (abs(B[k][j][i]) - l) / s + 3) ** 1 * .3 for _, k, j, i, l, s in LL]), np.array([.12 * max(0, a - g[3] + 8) for a, g in zip(share(B), GO)]), 1.5 * np.maximum(0, abs(w - MW) - RW + .3), 2.5 * (ST9(B) - HO), [1.5 * max(0, A['miss'][5] - 16.5)], [100 * (np.array([p['r' + t] for t in T]) - R00) @ MT * .5]]
+    A, B, w = state(p); r = [np.sqrt(W4[k]) * (A[k] - TM[k]) * c for k, c in (('miss', float(E_('WM', 1.))), ('foul', float(E_('WF', .8))), ('play', .5), ('side', .12))]
+    r += [np.array([2.5 * max(0, (abs(B[k][j][i]) - l) / s + 3) ** 1 * .3 for _, k, j, i, l, s in LL]), np.array([.12 * max(0, a - g[3] + float(E_('ROOM', 8))) for a, g in zip(share(B), GO)]), 1.5 * np.maximum(0, abs(w - MW) - RW + .3), 2.5 * (ST9(B) - HO), [3 * max(0, abs(x) - 1) for x in HI(A)], [1.5 * max(0, A['miss'][5] - 16.5)], [100 * (np.array([p['r' + t] for t in T]) - R00) @ MT * .5]]
     g = [B[k][j] * np.sqrt(wt(k, j) / wt(k, j).sum()) * .5 for _, k, j, _ in GO]; return np.concatenate([np.atleast_1d(np.asarray(x, float)).ravel() for x in r + g])
 R00 = np.log(c0)
 def fit(var, x0):
-    out = var.split('-')[1:]; p0 = dict(x0); same = {}
+    out = var.split('-')[1:]; p0 = dict(x0); same = {'call': float(E_('CALL', x0['call']))}
     for o in out:
         if o == 'side': same['outside'] = 'inside'
         elif o == 'lowFast': same['lowFast'] = 0.
@@ -67,11 +71,12 @@ def fit(var, x0):
     free = [k for k in PN if k not in same]
     def full(x): p = dict(zip(free, x)); p.update({k: v for k, v in same.items() if not isinstance(v, str)}); p.update({k: p[v] for k, v in same.items() if isinstance(v, str)}); return p
     sc = np.array([{'round': .5, 'xSI': .4, 'xFC': .4, 'rise': .03, 'height': .5, 'at': .3}.get(k, .1) for k in free]); r = least_squares(lambda x: res(full(x)), [p0[k] for k in free], x_scale=sc, diff_step=1e-3, max_nfev=int(E_('NF', 14))); return full(r.x), len(free), 2 * r.cost
+NC = np.bincount(CC, minlength=128); HI = lambda A: [((A['miss'] - TM['miss'])[i] @ NC[i]) / NC[i].sum() for i in (np.arange(8) * 8 + 1, np.arange(8) * 8 + 2)]   # the high edge at our mix of types
 def tell(p, n=''):
     A, B, w = state(p); g = gap4(A); s = share(B); near = sorted(((l - abs(B[k][j][i])) / e, nm, abs(B[k][j][i]), l) for nm, k, j, i, l, e in LL); hi = [B['place'][0][NZ['place']['names'].index(k)] for k in ('high, just off', 'high, just in', 'low, just in', 'low, just off')]
-    print('%-34s cells: misses %.2f fouls %.2f in play %.2f side %.1f | FF low in %.1f | of today: places %.0f, fouls %.0f, play %.0f, by strikes %.0f %.0f %% | edges high %+.1f %+.1f low %+.1f %+.1f' % (n, g['miss'], g['foul'], g['play'], g['side'], A['miss'][5], *s, *hi)); print('      misses by strikes %s; whiffs by type less limit %s; nearest (standard errors of room): %s' % (B['strikes'][0].round(2), (abs(w - MW) - RW).round(2), '; '.join('%s %.2f of %.2f (%.1f)' % (b, c, e, a) for a, b, c, e in near[:6]))); return near
+    print('%-34s cells: misses %.2f fouls %.2f in play %.2f side %.1f | FF low in %.1f | of today: places %.0f, fouls %.0f, play %.0f, by strikes %.0f %.0f %% | edges high %+.1f %+.1f low %+.1f %+.1f' % (n, g['miss'], g['foul'], g['play'], g['side'], A['miss'][5], *s, *hi)); print('      hitters apart %.2f; high edge, 493\'s count %+.1f %+.1f; misses by strikes %s; whiffs by type less limit %s; nearest (standard errors of room): %s' % (apart(model(p)[0]), *HI(A), B['strikes'][0].round(2), (abs(w - MW) - RW).round(2), '; '.join('%s %.2f of %.2f (%.1f)' % (b, c, e, a) for a, b, c, e in near[:6]))); return near
 if __name__ == '__main__':
-    print(ARM, SD, n_all, 'swings,', len(d['t']), 'used'); tell(q0, 'as played'); x0 = read(json.load(open(E_('INIT')))) if E_('INIT') else {**q0, 'at': -.72, 'height': 1.43, 'rise': .026, 'up': -.69, 'low': -.07, 'lowFast': -.2} if ARM == 'mend' else q0; tell(x0, 'the start'); O = {}
+    print(ARM, SD, n_all, 'swings,', len(d['t']), 'used'); tell(q0, 'as played'); x0 = read(json.load(open(E_('INIT')))) if E_('INIT') else {**q0, 'at': -.72, 'height': 1.43, 'rise': .026, 'up': -.69, 'low': -.07, 'lowFast': -.2} if ARM == 'mend' else dict(q0); x0['call'] = float(E_('CALL', x0['call'])); tell(x0, 'the start'); O = {}
     for v in sys.argv[2:]:
-        t0 = time.time(); p, n, c = fit(v, x0); O[v] = write(p, P0); near = tell(p, f'{v} ({n} numbers, {time.time() - t0:.0f} s, cost {c:.1f})'); print('     ', ' '.join('%s %.3g' % (k, p[k] if k in PN[:11] or k == 'off' else np.exp(p[k])) for k in PN), flush=True)
+        t0 = time.time(); p, n, c = fit(v, x0); O[v] = write(p, P0); near = tell(p, f'{v} ({n} numbers, {time.time() - t0:.0f} s, cost {c:.1f})'); print('     ', ' '.join('%s %.3g' % (k, p[k] if k in PN[:11] or k in ('off', 'call') else np.exp(p[k])) for k in PN), flush=True)
         json.dump(O, open(sys.argv[1], 'w'), indent=1)
