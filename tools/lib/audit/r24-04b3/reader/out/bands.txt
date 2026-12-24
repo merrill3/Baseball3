@@ -1,0 +1,13 @@
+                             deep   -0.6   -0.4   -0.2   -0.1   +0.0   +0.1   +0.2   +0.4   +0.7   (feet past the edge, each column from there)
+B     swings 0-0                  -3.5   -2.6   -0.9   -0.3   +0.1   +0.9   +0.3   -0.2   -0.3   -0.3
+B     swings one strike or none   +2.2   +2.5   +3.1   +2.8   +2.0   +2.0   +0.9   +0.3   +0.3   +0.8
+B     swings two strikes          +2.3   +2.4   +2.6   +2.0   +1.3   +2.2   +0.6   +0.3   +1.0   +1.4
+B     calls fewer than two strikes   -0.0   +0.2   +0.6   -0.1   +0.2   +5.7   +1.5   +1.0   +0.1   -0.0
+B     calls two strikes           +0.3   +1.0   +6.5  +12.2  +13.1  +14.3   +6.0   +1.9   +0.2   -0.0
+B     swings by type, zone / off: fastballs +1.4 / +5.0; breaking +3.5 / -2.6; off-speed -4.4 / -5.3; two strikes: fastballs +4.1 / +7.3; breaking +0.2 / -2.7; off-speed -1.6 / -4.7
+MJ    swings 0-0                  -0.8   -0.1   +0.4   +0.4   +0.8   +0.9   +0.3   -0.7   -0.5   -0.3
+MJ    swings one strike or none   -1.3   -0.7   +0.5   +0.7   +0.4   +0.7   +0.1   -0.3   -0.4   +0.4
+MJ    swings two strikes          +0.0   +0.1   +0.5   -0.2   -0.6   +0.5   -1.2   -1.2   +0.1   +0.6
+MJ    calls fewer than two strikes   +0.0   +0.2   +0.2   -1.8   -2.8   +3.3   +0.1   +0.7   +0.1   -0.0
+MJ    calls two strikes           +0.2   +0.7   +1.8   -2.7   -6.1   -0.0   -0.4   +0.3   +0.1   -0.0
+MJ    swings by type, zone / off: fastballs +0.1 / +4.4; breaking +2.2 / -3.6; off-speed -6.1 / -5.9; two strikes: fastballs +2.0 / +6.2; breaking -2.0 / -4.2; off-speed -3.8 / -5.6

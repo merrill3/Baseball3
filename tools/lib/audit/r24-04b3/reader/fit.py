@@ -23,6 +23,19 @@ if 'S' in parts:
             if best is None or er < best[0]: best = (er, dx, mu, 100 * (mu * vi - wi) / iz.sum(), 100 * (mu * vo - wo) / (~iz).sum())
         ln[i // 3, i % 3] += best[1]; tk[i // 3, i % 3] = max(0, 1 - best[2] * (1 - T)); print(f'{CNT[i]} line {best[1]:+.3f} -> {ln[i // 3, i % 3]:+.3f}, takes {T:.3f} -> {tk[i // 3, i % 3]:.3f}; left in the zone {best[3]:+.1f}, off it {best[4]:+.1f} points')
     L['CPU.swing.line'] = np.round(ln, 4).tolist(); L['CPU.swing.take'] = np.round(tk, 4).tolist()
+if 'T' in parts:                                                       # the 3 numbers of CPU.swing.lineType: each family's swings, all counts together, moved until zone and off are both as near as one shift allows; then S again
+    M = mlb(md, YS); q = like(M, E, lambda d: d['sw'], M['o'] < 9, c < 99); e = rnd(L.get('CPU.swing.eyeRound', 0)); g = np.arange(-1.2, 1.6, .04); lt = np.array(L.get('CPU.swing.lineType', [0, 0, 0]), float)
+    for f in range(3):
+        best = None; mm = (E['g'] == f) & (E['o'] != 6); fs = []
+        for i in range(12): m = mm & (c == i); n = np.bincount(np.searchsorted(g, e[m]), minlength=len(g) + 1); k = np.bincount(np.searchsorted(g, e[m]), E['sw'][m], len(g) + 1); p = (k + .3) / (n + 1); fs.append((m, np.convolve(np.r_[p[1], p[1:-1], p[-2]], [.25, .5, .25], 'valid')))
+        iz = E['e'] <= 0
+        for dx in np.arange(-.25, .25, .01):
+            v = np.zeros(len(c)); 
+            for m, h in fs: v[m] = np.interp(e[m] - dx, g[:-1] + .02, h) - np.interp(e[m], g[:-1] + .02, h) + E['sw'][m]
+            a, b = 100 * (v - q)[mm & iz].mean(), 100 * (v - q)[mm & ~iz].mean(); er = a * a + b * b
+            if best is None or er < best[0]: best = (er, dx, a, b)
+        lt[f] += best[1]; print(['fastballs', 'breaking', 'off-speed'][f], f'line {best[1]:+.2f} -> {lt[f]:+.2f}; left in the zone {best[2]:+.1f}, off it {best[3]:+.1f}')
+    L['CPU.swing.lineType'] = np.round(lt, 3).tolist()
 if 'Z' in parts:
     U = mlb(md, YU); r = lambda d: 100 * np.bincount(d['c'], d['e'] <= 0, 12) / np.bincount(d['c'], minlength=12); g = r(U) - r(E); z = np.array(L['CPU.pitch.zone']); L['CPU.pitch.zone'] = np.round(z + g.reshape(4, 3) / 100 / .5, 4).tolist(); pr('zone %, MLB', r(U)); pr('ours less MLB', -g)
 json.dump(L, open(fo, 'w')); print('->', fo)
