@@ -96,3 +96,6 @@ Every line together, those five aside: 80 % drawn straight, 43 % with that luck 
 Four of six rounds used. Read once on 329 to 352, today's engine (`jhead`) beside it (`jbuild`). Nothing is refitted after.
 - Free numbers: misses 5 (`SWING.missAt`), sinkers' and cutters' `TYPE.chase` 2, fouls 5 (`SWING.fairShare`: four-seamers; sliders with changeups; every other type; two strikes; off the plate). What follows: `reach` by type 8, the spread by strikes 3 (one factor of about 1.09 for all three), `lift` 1 (-0.24 degrees).
 - **Prediction: the read passes, 75 %**, under the tool's 87, because a point chosen on its own seasons flatters itself (487). If it misses: ground balls by type, fouls of curves off the zone, all strikeouts or a run-value or usage line, one line by little. Averages on the read: misses 44 to 50 %, fouls 38 to 45, in play 50 to 56.
+
+## 7. The read (329 to 352, once): no pass
+One of 249 lines missed: all strikeouts 21.789, floor 21.798 (today 22.160). All 58 lines of this step hold. The cause is in `out/read-strikeouts.txt`; the report is `state.md` 490. The guards were not rehearsed (the brief rehearses them on a pass).

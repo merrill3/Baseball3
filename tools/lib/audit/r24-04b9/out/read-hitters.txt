@@ -1,0 +1,3 @@
+         spread of misses        spread of strikeouts    worth of Contact        worth of Barrel       
+jhead      5.94 (se 0.08)           6.06 (se 0.08)          11.79 (se 0.37)           1.45 (se 0.40)       
+jbuild     5.97 (se 0.08)           5.99 (se 0.08)          12.27 (se 0.40)           1.62 (se 0.43)       

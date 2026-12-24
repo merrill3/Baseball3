@@ -1,0 +1,30 @@
+                                        FF      SI      FC      SL      ST      CU      CH      FS
+ground balls %, MLB                  34.21   57.03   40.24   43.49   35.60   47.47   51.18   54.85
+  jhead                              34.46   57.76   40.09   43.12   39.94   40.37   49.27   54.59
+  jbuild                             34.64   57.85   40.13   43.23   39.89   40.14   49.66   54.35
+mean launch angle
+  jhead                              20.01    4.79   17.03   14.32   17.25   17.07   10.16    6.44
+  jbuild                             19.95    4.83   17.04   14.16   17.16   17.07    9.88    6.59
+pop-ups %
+  jhead                              10.96    6.98   13.33   10.02   17.52   18.05    9.48    7.25
+  jbuild                             11.00    6.51   13.89    9.48   16.80   17.58    8.97    7.14
+exit speed, MLB                      90.88   89.27   87.99   87.39   85.60   87.53   86.10   86.76
+  jhead                              86.30   85.88   87.21   87.42   86.79   87.95   87.27   87.25
+  jbuild                             86.09   85.80   87.44   87.51   86.86   88.16   87.40   87.32
+home runs % of balls in play, MLB     5.40    3.08    4.86    4.73    4.75    4.52    3.70    3.48
+  jhead                               5.32    2.77    5.20    4.64    4.86    4.77    3.50    2.60
+  jbuild                              5.30    2.82    5.28    4.65    4.76    4.96    3.54    2.79
+hits % of balls in play, MLB         32.72   32.92   32.21   31.63   30.63   32.91   30.13   30.58
+  jhead                              32.90   32.82   31.24   32.77   30.55   30.61   32.52   32.59
+  jbuild                             32.71   32.87   31.03   33.12   30.53   31.06   32.98   33.04
+runs a 100 pitches, for the hitters
+  jhead                               0.25   -0.06   -0.02   -0.28   -0.19   -0.08    0.16   -0.16
+  jbuild                              0.16    0.00    0.01   -0.12   -0.19    0.01    0.32   -0.07
+
+hit batters, a 1,000 pitches: jhead 3.17, jbuild 3.17 | MLB 2.77
+sliders missed a swing, less MLB's at like places and counts, points:
+  jhead   all +1.39 | inside, just off +16.8, inside, just in +9.6, outside, just off +5.7, outside, just in +1.9, low, just off -1.9, low, just in -2.4, high, just off -2.7, high, just in -5.1, off two edges -17.0, just inside a corner -10.1, middle +2.6, far inside +22.3, far outside +6.9, far low -5.6, far high +7.8
+  jbuild  all +1.22 | inside, just off +3.0, inside, just in +5.6, outside, just off +2.1, outside, just in +2.1, low, just off -1.3, low, just in -1.0, high, just off -3.8, high, just in -4.6, off two edges -8.2, just inside a corner -2.1, middle +3.5, far inside +6.2, far outside +3.1, far low -5.5, far high +7.8
+swings with two strikes off the zone, %, by thirds of hitters (fewest chases before two strikes first):
+  jhead   35.3, 39.2, 43.2
+  jbuild  35.3, 39.2, 43.3
