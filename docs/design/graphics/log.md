@@ -205,4 +205,19 @@ So every time below rests on that 0.145 s and on those three being ordinary in i
 **Against the three clips:** the hips, feet, lean, nose and glove rows are inside the spans or within 3 in and 6 degrees of them, but for the glove at +100 ms (7 in too far forward).
 **Claude's defaults:** the sideways start; hips and chest turn 20 to 28 degrees away in the leg lift, the foot's path to the side and the steps after +.5 s are by eye (a side view cannot show them); the head turns 74 degrees at most and the eyes do the rest; after release the head reaches forward less than the clips' numbers ask, because on the body it looked like a turtle.
 **Still off:** stride 79% of height (83 +-4, about one spread short); release 5.3 ft out, a foot short of the MLB median; the chest's fastest turn about 12 ms late; the old pitch on the page starts in mid leg lift, because its clock was longer; the slugger's sock jerks about 1 in for a moment as the leg lifts (not looked at); the kicker's front knee touches 125.6. Not tried on a phone.
+**The owner said:** "Feels like the timing is a bit off for load, and upper body- lower body separation is a bit weak. Lets check the source material again, and review for general errors and issues. Is this is all toggleable?"
+
+## Card 5, look 0, second go: load and separation (Dec 24, 2026; shown, waiting for the owner)
+**What the clips showed next to ours, same moments:** the hands parted and the hips sank about 80 ms too soon; all three real ones fold over at the waist by some 25 to 35 degrees through the load (read from how much shorter the trunk looks from the side, so rough), ours 5; the chest began to open too early in the stride, so the twist did not show, though its peak was near the studies'.
+| As drawn | first go | now | aim |
+|---|---|---|---|
+| hands part | from -620 ms, done -420 | -540, -350 | clips: about -650 to -350 |
+| fold at the waist in the load | 5 deg | 28 | clips 25 to 35 |
+| hips against chest at landing | 48 deg | 54 | professionals 50 +-12 at foot contact (from a search result's quote, paper not read) |
+| most twist | 50 | 55 | limit 60 |
+| hips, chest fastest, ms | -106, -60 | -102, -56 | -99 +-8, -72 +-8 |
+| chest fastest, deg/s, round the spine | not noted | 1,020 | 911 +-97 |
+**New dials** in `PITCH_STYLE`: `load` (seconds later or sooner), `fold` (degrees), `sep` (degrees), beside `slot` and `kick`. The page has a switch for each of the three; off puts that one back to about the first go. `live/export.py` writes the mixes to `live/pitch-switches.js`. "Before" on the page is now the first go (7c4dc64).
+**Checked:** nothing a body cannot do on the new plain pitch; back foot still; the swing's lines of `motion.py check` unchanged. With load and fold both switched off the shins pass 3.7 in apart for 40 ms (limit 4.2): only in that comparison.
+**Still off:** stride 79% of height (83 +-4), release 5.3 ft out (MLB median 6.5), chest's fastest turn 16 ms late, glove at +100 ms 6 in too far forward. The twist's shape before landing is by eye: a side view cannot measure it.
 **The owner said:** (waiting)
