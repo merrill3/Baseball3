@@ -1,0 +1,7 @@
+                             deep   -0.6   -0.4   -0.2   -0.1   +0.0   +0.1   +0.2   +0.4   +0.7   (feet past the edge, each column from there)
+MT    swings 0-0                  -1.2   -1.1   -0.1   -0.4   +0.2   +0.1   -0.0   -0.4   -0.5   -0.2
+MT    swings one strike or none   -1.3   -1.1   +0.1   -0.0   +0.0   +0.4   +0.1   +0.2   +0.4   +1.2
+MT    swings two strikes          -0.1   -0.1   +0.5   -0.3   -0.5   +0.6   -0.1   -0.2   +1.4   +1.7
+MT    calls fewer than two strikes   +0.0   +0.1   +0.2   -1.5   -2.6   +3.0   +0.2   +0.8   +0.1   -0.0
+MT    calls two strikes           +0.2   +0.6   +1.8   -2.4   -5.8   +0.5   -0.5   +0.4   +0.0   -0.0
+MT    swings by type, zone / off: fastballs -2.0 / +1.2; breaking +4.3 / -0.4; off-speed -2.6 / -0.1; two strikes: fastballs +0.2 / +2.3; breaking -0.2 / -0.6; off-speed -0.7 / +0.8
