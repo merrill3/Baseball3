@@ -12054,7 +12054,7 @@ So the tool gives mend c 74 % on all 20 seasons, but only 26 % from the 12 new o
 ## 493. Step 4b9b, the measuring: our bats aim at every ball's true height, MLB's don't; one straight line in height mends most of it, but homers won't hold without 4b12 (Dec 24, 2026; a cloud session on `claude/r24-04b9b-measure`)
 **Verdict: the cause is found, and it is worth a step.** MLB's bats come through on one path. They pass **under** a high ball and **over** a low one, and under a ball that rises more. **Ours aim at the middle of every ball,** whatever its height or type; only their scatter grows toward the edges, the same up and down.
 
-**The smallest true change:** the bat passes the ball by an amount that hangs on the pitch's height and its own rise (three numbers), with the scatter's top and bottom edges moved to go with it (three more). Played on two seasons, misses by height and type go from 4.4 points off MLB to **2.6**, and the high edge 4b9 can't reach comes to about 1.
+**The smallest true change:** the bat passes the ball by an amount that hangs on the pitch's height and its own rise (three numbers), with the scatter's top and bottom edges moved to go with it (three more). Played on two seasons, misses by height and type go from 4.4 points off MLB to **2.6**, and the high edge 4b9 can't reach goes from 3 to 4 points off to under half a point.
 
 **It isn't ready alone.** Our homers rest on four-seamers leaving the bat too steeply, which covers for their being hit too softly. Mend the first and homers fall to 0.91.
 
@@ -12115,8 +12115,8 @@ MLB measures the launch angle of fouls too, so it shows which side of the ball w
 I turned MLB's misses and these shares back into our engine's own two numbers, cell by cell. **For all eight types the bat's middle slides on a straight line with height** (r -0.99 or better):
 - About 1.7 to 2.0 inches a foot; four-seamers 0.9.
 - The height a bat meets squarely: changeups and curves at the middle of the zone, sinkers, cutters and sweepers 0.4 ft below it, **four-seamers 1.3 ft below,** under the zone.
-- The scatter hardly grows from the middle to the top edge, where ours grows by half.
-- Fouls weren't used for this, and it tells them within about 3 to 6 points, with the right shape.
+- Four-seamers' scatter hardly grows upward: 3 % from the middle to just inside the top, 17 % to just over it. Ours grows 23 and 68 %.
+- Fouls weren't used for this, and it tells their shape by height right, but 3 to 9 points too many.
 
 ### 3. The cause in the engine
 - **Measured:** `expect()` in `js/core/pitch.js` gives each swing a mean (how far the bat passes over the ball) and a spread. The mean has no height in it. Four-seamers: 0.0 inches at every height. Slow pitches: +0.4 to +0.5 at every height in the zone, by type, only when not read.
@@ -12175,7 +12175,7 @@ Followers: `reach` by type, the spread by strikes. `out/fit-c.txt` has every var
 | Fouls of contact, the same | 4.2 | 3.0 to 3.1 | **at most 3.4** |
 | Side of the ball fouled | 29 | 10 | **at most 13** |
 | Four-seamers just inside the bottom, misses % | 27 | 15 to 16 | **at most 18** (MLB 9.5) |
-| High edge, just in and just off, every type together, gap | -5, -5 | -1, -1 | **within 2** |
+| High edge, just in and just off, every type together, less MLB at our mix of types | -4.1, -3.1 | -0.3, +0.1 | **within 2** |
 | Sinkers inside a pitcher, an inch of rise | tilts not at all | +1.8 top, -1.2 bottom | **up at the top, down at the bottom, 3 errors each** |
 | Best-hit four-seamers' launch angle | 25 | 19 | **at most 18** (part 2) |
 
