@@ -63,3 +63,7 @@ Round 4 passed every line too (chance 42 %); it differs from round 3 by about th
 - **Rounds 4 and 5 added nothing, so fitting stops at six rounds (section 4, rule 3). Round 3 has the highest chance and is frozen: `point.json`.** `far` is needed.
 - **Its 57 % is flattered:** rounds 3 to 5 are nearly the same point, and the best of three was picked. Pooled, they read runs 4.297 against a floor of 4.285.
 - Next: 110 to 121 once for today and once for the point. No change after that.
+
+## Amendment 4, after the verdict (110 to 121: 105 of 106 lines pass; walks 7.76 % against a floor of 7.79)
+**No point meets everything.** The trade map (section 5) gets a second point, three quarters of the way, because place and height would still be inside their limits there and half way they wouldn't. Both on 104 to 109. They are for the map: they were chosen after the verdict and can't replace the frozen point.
+- **Changed before either was played:** 80 % of the way instead of 75 (the arithmetic reads place 1.03 in there, over the limit), and `inside` at 0 in both (a mixed `inside` hits 1.34 to 1.47 % of batters).

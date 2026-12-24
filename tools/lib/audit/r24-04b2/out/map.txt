@@ -1,0 +1,57 @@
+
+== p3, seasons 104-109: 106 lines, 0 missed; chance that all pass at 12 seasons 57 %
+   by target: 1: pass, 2: pass, 3: pass, 4: pass, 5: pass, 6: pass, 7: pass, 8: pass, 9: pass
+   6 g BB%                                     7.864 (today   8.383)  [7.790, 9.190] pass  room +0.074 = +0.8 se, alone 79 %
+   6 g RP whiff ST                            33.145 (today  31.841)  [30.152, 33.688] pass  room +0.543 = +1.0 se, alone 97 %
+   6 g BABIP                                   0.288 (today   0.293)  [0.287, 0.298] pass  room +0.001 = +1.1 se, alone 85 %
+   6 g RP busiest                             88.317 (today  92.756)  [84.477, 101.035] pass  room +3.840 = +1.2 se, alone 83 %
+   6 g runs                                    4.315 (today   4.392)  [4.285, 4.615] pass  room +0.030 = +1.4 se, alone 91 %
+   6 g use SP FF                              31.587 (today  32.026)  [31.070, 33.070] pass  room +0.517 = +1.5 se, alone 90 %
+   6 g SP innings                              5.433 (today   5.357)  [5.257, 5.457] pass  room +0.025 = +1.6 se, alone 94 %
+   6 g use SP SI                              15.384 (today  15.238)  [13.940, 15.940] pass  room +0.556 = +1.9 se, alone 96 %
+   7 ground balls, FC                         39.795 (today  40.083)  [39.083, 41.389] pass  room +0.711 = +2.3 se, alone 100 %
+
+== h80, seasons 104-109: 106 lines, 0 missed; chance that all pass at 12 seasons 46 %
+   by target: 1: pass, 2: pass, 3: pass, 4: pass, 5: pass, 6: pass, 7: pass, 8: pass, 9: pass
+   6 g whiff ST                               30.873 (today  30.510)  [30.460, 32.860] pass  room +0.413 = +0.9 se, alone 81 %
+   6 g runs                                    4.338 (today   4.392)  [4.285, 4.615] pass  room +0.053 = +1.0 se, alone 82 %
+   6 g RP busiest                             88.128 (today  92.756)  [84.477, 101.035] pass  room +3.651 = +1.3 se, alone 88 %
+   6 g BABIP                                   0.288 (today   0.293)  [0.287, 0.298] pass  room +0.001 = +1.3 se, alone 91 %
+   7 ground balls, FC                         39.474 (today  40.083)  [39.083, 41.389] pass  room +0.391 = +1.4 se, alone 98 %
+   6 g use SP FF                              31.557 (today  32.026)  [31.070, 33.070] pass  room +0.487 = +1.4 se, alone 90 %
+   6 g BB%                                     7.924 (today   8.383)  [7.790, 9.190] pass  room +0.134 = +1.5 se, alone 92 %
+   6 g SP whiff CU                            30.711 (today  31.416)  [30.170, 32.990] pass  room +0.541 = +2.1 se, alone 100 %
+   6 g whiff SL                               32.676 (today  33.233)  [32.050, 34.120] pass  room +0.626 = +2.3 se, alone 98 %
+
+== h50, seasons 104-109: 106 lines, 2 missed; chance that all pass at 12 seasons 0 %
+   by target: 1: MISS 1, 2: pass, 3: pass, 4: pass, 5: pass, 6: MISS 1, 7: pass, 8: pass, 9: pass
+   1 place, mean miss, in                      1.576 (today   2.551)  [-inf, 1.000] MISS  room -0.576 = -95.9 se, alone 0 %
+   6 g whiff ST                               30.253 (today  30.510)  [30.460, 32.860] MISS  room -0.207 = -0.4 se, alone 38 %
+   6 g runs                                    4.299 (today   4.392)  [4.285, 4.615] pass  room +0.014 = +0.3 se, alone 53 %
+   6 g RP busiest                             86.961 (today  92.756)  [84.477, 101.035] pass  room +2.485 = +1.4 se, alone 91 %
+   6 g BB%                                     7.938 (today   8.383)  [7.790, 9.190] pass  room +0.148 = +1.5 se, alone 91 %
+   6 g SP whiff FS                            34.170 (today  33.279)  [30.586, 35.454] pass  room +1.284 = +1.8 se, alone 100 %
+   6 g walk spread                             2.447 (today   2.573)  [2.363, 2.782] pass  room +0.084 = +1.9 se, alone 98 %
+   7 ground balls, FC                         39.731 (today  40.083)  [39.083, 41.389] pass  room +0.647 = +2.0 se, alone 99 %
+   6 g whiff SL                               32.374 (today  33.233)  [32.050, 34.120] pass  room +0.324 = +2.0 se, alone 98 %
+p3
+league.runs                            4.39     4.31  -0.08 +- 0.05
+league.hr                             1.160    1.157  -0.003 +- 0.010
+league.k_pct                          22.79    22.32  -0.47 +- 0.19
+league.bb_pct                          8.38     7.86  -0.52 +- 0.11
+babip                                0.2927   0.2877  -0.0050 +- 0.0017
+zone %, SI                            57.13    56.47  -0.67 +- 0.13
+h80
+league.runs                            4.39     4.34  -0.05 +- 0.05
+league.hr                             1.160    1.173  +0.013 +- 0.015
+league.k_pct                          22.79    22.47  -0.32 +- 0.14
+league.bb_pct                          8.38     7.92  -0.46 +- 0.14
+babip                                0.2927   0.2882  -0.0045 +- 0.0022
+zone %, SI                            57.13    56.40  -0.73 +- 0.13
+h50
+league.runs                            4.39     4.30  -0.09 +- 0.04
+league.hr                             1.160    1.155  -0.005 +- 0.030
+league.k_pct                          22.79    22.74  -0.06 +- 0.27
+league.bb_pct                          8.38     7.94  -0.45 +- 0.13
+babip                                0.2927   0.2896  -0.0031 +- 0.0013
+zone %, SI                            57.13    56.49  -0.65 +- 0.14

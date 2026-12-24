@@ -1,0 +1,59 @@
+today, the point, MLB. Seasons 110-121
+hit batters a 1,000 pitches, FF same           2.3 2.4 3.2
+hit batters a 1,000 pitches, SI same           1.7 3.9 7.2
+hit batters a 1,000 pitches, FC same           2.1 0.2 0.9
+hit batters a 1,000 pitches, SL same           3.4 0.4 0.9
+hit batters a 1,000 pitches, ST same           3.8 1.4 1.7
+hit batters a 1,000 pitches, CU same           3.5 1.4 2.2
+hit batters a 1,000 pitches, CH same           3.3 4.9 4.7
+hit batters a 1,000 pitches, FS same           3.9 4.6 5.5
+hit batters a 1,000 pitches, FF opp            2.4 3.5 1.7
+hit batters a 1,000 pitches, SI opp            1.8 2.7 1.3
+hit batters a 1,000 pitches, FC opp            1.8 6.9 3.5
+hit batters a 1,000 pitches, SL opp            3.0 6.7 4.0
+hit batters a 1,000 pitches, ST opp            2.8 9.8 7.8
+hit batters a 1,000 pitches, CU opp            2.8 4.9 3.8
+hit batters a 1,000 pitches, CH opp            3.3 1.0 0.3
+hit batters a 1,000 pitches, FS opp            3.6 1.6 0.6
+hit batters a 1,000, thirds of walk rate, low to high [np.float64(2.39), np.float64(2.56), np.float64(2.96)] [np.float64(2.3), np.float64(3.09), np.float64(3.85)] [2.41, 2.78, 2.92]
+SL in the top third or above, two strikes, %   21.7 6.8 10.6
+SL hanging: middle box and over, any count, %  23.8 23.9 25.7
+ST in the top third or above, two strikes, %   21.9 8.0 11.0
+ST hanging: middle box and over, any count, %  23.2 24.0 26.0
+CU in the top third or above, two strikes, %   16.8 6.3 9.3
+CU hanging: middle box and over, any count, %  21.3 22.1 22.6
+CH in the top third or above, two strikes, %   16.4 8.5 8.8
+CH hanging: middle box and over, any count, %  21.3 18.9 17.3
+FS in the top third or above, two strikes, %   14.0 8.1 9.4
+FS hanging: middle box and over, any count, %  19.6 16.6 16.5
+25-box map: share in the wrong box, %          22.5 12.7
+  cells of 0.1 % or more whose map gets worse  FS|same|two strikes 13->18, FS|same|ahead 14->17, CH|same|two strikes 15->17, FS|same|even 17->19, CH|same|ahead 14->15, FS|same|behind 16->17
+home runs a 1,000 pitches, FF                  9.28 9.83
+home runs a 1,000 pitches, SI                  5.82 6.01
+home runs a 1,000 pitches, FC                  9.75 9.53
+home runs a 1,000 pitches, SL                  7.40 7.33
+home runs a 1,000 pitches, ST                  8.42 8.02
+home runs a 1,000 pitches, CU                  8.11 7.94
+home runs a 1,000 pitches, CH                  6.25 5.66
+home runs a 1,000 pitches, FS                  4.18 3.68
+pulled over 15 degrees, % of balls in play, FF 25.99 25.79
+pulled over 15 degrees, % of balls in play, SI 27.69 28.47
+pulled over 15 degrees, % of balls in play, FC 38.74 38.74
+pulled over 15 degrees, % of balls in play, SL 44.54 43.94
+pulled over 15 degrees, % of balls in play, ST 48.89 47.77
+pulled over 15 degrees, % of balls in play, CU 50.45 50.11
+pulled over 15 degrees, % of balls in play, CH 43.92 42.49
+pulled over 15 degrees, % of balls in play, FS 47.08 46.14
+wild pitches; passed balls, a game             0.574; 0.101 0.577; 0.102
+left- less right-handers, place, in (the point), mean plain 0.05
+platoon edge, wOBA                             0.0124 0.0173
+zone %, waste %, all                           50.05, 7.14 50.04, 8.05
+wOBA against FF                                0.339 0.334
+wOBA against SI                                0.351 0.344
+wOBA against FC                                0.345 0.342
+wOBA against SL                                0.287 0.283
+wOBA against ST                                0.271 0.263
+wOBA against CU                                0.266 0.270
+wOBA against CH                                0.286 0.283
+wOBA against FS                                0.250 0.253
+cells still over 1.5 in off (today, the point): place then height [('ST|same|two strikes', 9.8, 1.9), ('CH|same|even', -2.8, -2.0), ('CH|same|behind', -2.6, -1.8), ('FS|same|even', -2.9, -2.5), ('FS|same|behind', -2.3, -1.7), ('SI|opp|two strikes', -6.9, -1.9)]

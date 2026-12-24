@@ -1,4 +1,4 @@
-# The next round's levers (fork2.md 3).   python3 next.py LAST_LEVERS.json LAST_ARM NEXT_LEVERS.json START_LEVERS.json [--far1] [--keep-reach] [--fitfar] [--mlbwhiff]
+# The next round's levers (fork2.md 3).   python3 next.py LAST_LEVERS.json LAST_ARM NEXT_LEVERS.json START_LEVERS.json [--far1] [--keep-reach] [--fitfar] [--mlbwhiff] [--fixaim: only the zone table moves, for the map]
 # What the seasons of LAST_ARM read above the arithmetic (reader/sim.js, at LAST_LEVERS) is taken off MLB's numbers cell by cell, count by count and type by type; then the
 # arithmetic is fitted to that: zone, zoneType, inside, the aim odds (target 8 inside), and reach from the seasons' whiffs. LAST_LEVERS {} = today's engine. LAST_LEVERS and LAST_ARM can be lists with commas: the rounds are averaged.
 import sys, os, json, subprocess, numpy as np
@@ -44,14 +44,17 @@ NIT = 4 if '--fitfar' in opt else 3
 for it in range(NIT):
     s = Q[SP]; hiL, loL, in2 = (json.loads(json.dumps(Q)) for _ in range(3)); in2[IN] = Q[IN] + .03
     for q, k in ((hiL, 20), (loL, -20)): q[SP].update(arm={t: [k, k] for t in T}, low={t: [k, k] for t in T}, armBy={f: [0, 0] for f in Fm}, lowBy={f: [0, 0] for f in Fm})
-    a, b = sims([('aim2', hiL), ('aim2', loL)]); bx = fit(b['x'], a['x'], TG['x'] - off['x'], abs(A['x'] - TG['x']), pack(s['arm'], s['armBy'])); bh = fit(b['h'], a['h'], TG['h'] - off['h'], abs(A['h'] - TG['h']), pack(s['low'], s['lowBy'])); s['arm'], s['armBy'] = unpack(bx); s['low'], s['lowBy'] = unpack(bh); in2[SP] = s
+    a, b = sims([('aim2', hiL), ('aim2', loL)]) if '--fixaim' not in opt else (None, None)
+    if a is not None: bx = fit(b['x'], a['x'], TG['x'] - off['x'], abs(A['x'] - TG['x']), pack(s['arm'], s['armBy'])); bh = fit(b['h'], a['h'], TG['h'] - off['h'], abs(A['h'] - TG['h']), pack(s['low'], s['lowBy'])); s['arm'], s['armBy'] = unpack(bx); s['low'], s['lowBy'] = unpack(bh)
+    in2[SP] = s
     c, c2 = sims([('aim2', Q), ('aim2', in2)]); dc = c['cnt'] + oc - C4; db = c['beh'] + ob - B5; db = db - (c['nb'] * db).sum() / c['nb'].sum(); h1, h2 = c['hbp'] * oh, c2['hbp'] * oh
     m = lambda f: round(float((w * abs(c[f] + off[f] - TG[f])).sum()), 2); worst = max(float((abs(c[f] + off[f] - TG[f]) - abs(A[f] - TG[f]))[BIG].max()) for f in ('x', 'h')); print(it, 'expected in seasons: place', m('x'), 'height', m('h'), 'worst cell', round(worst, 2), '; count off', dc.round(2).tolist(), 'behind off', (c['beh'] + ob - B5).round(2).tolist(), '; hit batters', round(h1, 2), 'at inside', Q[IN])
     dw = by(c['ws'] + offw - MW); print('   waste off by type', dw.round(2).tolist(), 'far', list(s['far'].values()), '; chase + waste mean miss', round(float((w * abs(np.nan_to_num(c['cw'] + ocw - TG['cw']))).sum()), 2))
     if it < NIT - 1 and '--fitfar' in opt: s['far'] = {t: round(float(np.clip(s['far'][t] - dw[i] * float(os.environ.get('FARGAIN', '.12')), .5, 2.5)), 2) for i, t in enumerate(T)}
-    if it < NIT - 1: Q[Z] = np.minimum(np.array(Q[Z]) - dc.reshape(4, 3) / 57, .95).round(4).tolist(); Q[ZT] = {t: round(Q[ZT][t] - float(db[i]) / 57, 4) for i, t in enumerate(T)}; Q[IN] = round(float(np.clip(Q[IN] + .03 * (INT - h1) / (h2 - h1), 0, .15)), 4)
+    if it < NIT - 1: Q[Z] = np.minimum(np.array(Q[Z]) - dc.reshape(4, 3) / 57, .95).round(4).tolist(); Q[ZT] = {t: round(Q[ZT][t] - float(db[i]) / 57, 4) for i, t in enumerate(T)}; Q[IN] = Q[IN] if '--fixaim' in opt else round(float(np.clip(Q[IN] + .03 * (INT - h1) / (h2 - h1), 0, .15)), 4)
 now = json.loads(subprocess.run(['node', '-e', f"const B=require('{S9}/today2/tools/lib/load.js').loadCore(),o={{}};for(const t of {T})o[t]=B.tune.TYPE[t].reach;console.log(JSON.stringify(o))"], capture_output=True, text=True, check=True).stdout); cur = {t: L0.get(f'TYPE.{t}.reach', now[t]) for t in T}
-if '--keep-reach' not in opt:                                            # whiffs: the shift of a type's three lines that leaves the most room, in standard errors, over -37 points per unit of ln(reach), less for a type missed less
+if '--fixaim' in opt: cur = {t: P[f'TYPE.{t}.reach'] for t in T}
+elif '--keep-reach' not in opt:                                            # whiffs: the shift of a type's three lines that leaves the most room, in standard errors, over -37 points per unit of ln(reach), less for a type missed less
     BM = {l['id']: l['band']['mlb'] for l in R['lines'] if isinstance(l.get('band'), dict) and 'mlb' in l['band']}; V, _ = read(d, arm.split(',')[-1], 'today', SEEDS, 1000); rl = {v['id']: v for v in V}; old = [({v['id']: v['point'] for v in read(d, ar, 'today', SEEDS, 50)[0]}, json.load(open(lf))) for lf, ar in zip(last.split(','), arm.split(','))]; tr = np.linspace(-6, 6, 1201); print('whiffs, now -> aimed at:', end=' ')
     for t in T:
         q = [rl[k] for k in (f'g whiff {t}', f'g SP whiff {t}', f'g RP whiff {t}')]; sl = 37 * min(1, q[0]['point'] / 28 + .1); q = [dict(v, point=float(np.mean([o[v['id']] - sl * np.log(cur[t] / l.get(f'TYPE.{t}.reach', now[t])) for o, l in old]))) for v in q]; room = np.min([np.minimum(v['point'] + tr - v['lo'], v['hi'] - v['point'] - tr) / v['se'] for v in q], axis=0); sh = tr[int(room.argmax())]
