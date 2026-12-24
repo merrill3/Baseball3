@@ -9291,3 +9291,12 @@ In a throwaway clone with 122 and 123 as judge seeds: build committed, rule comm
 
 **How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b/rule.json --trial=122-127 --dir=tools/lib/audit/r24-04b/reader/seasons`; the other results are in `reader/out/`.
 **Next:** the architect rules on points 1 to 4, then the build and the judge (477).
+
+### 476c. The architect's rulings on the second reader's report (Dec 24, 2026; Claude's defaults): build it
+- **All four changes taken.** The three readings of 476a stand: the reader attacked them and no bad build gets in.
+- **What this step may claim:** pitches *in the zone* by count match MLB's. **Strikes by count don't:** they go from 0.74 to 1.05 points off, because the old table was hiding two other faults. 477 prints strikes % by count beside MLB's.
+- **Those two faults get their own rows in the map, step 4b3, and go to the owner first,** since each touches a choice made in Session 18 ("keep the two-strike swings as built", "the umpire stays the same in every count"): hitters chase too much at 0-2 (37.8 % against 32.7), and MLB's umpires call a wider zone at 3-0 and a narrower one with two strikes.
+- **Walks are compared with 8.00** (MLB 2024-25 without intentional walks, which the game doesn't have). The guard's limits (7.79 to 9.19) stay.
+- **The pooled test's draws are fixed now, before any build runs it:** `deep test`, `d1`, `d2`, `d3`; the bar stays 8 pitches. The draws should run side by side.
+- **Printed too:** the paired change in relievers' four-seamers; Command's worth is the reader's (0.97 [0.94, 1.01]).
+- **To watch:** sliders' spin link (0.065 to 0.071 on three seeds, MLB 0.051): to step 7b.

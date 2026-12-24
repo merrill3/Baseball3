@@ -14,8 +14,9 @@
 | 2 | The mix, measured | How do MLB's pitchers choose, by side, count, role, rank and their own pitch shapes? Where do they aim by batter's side? What would it do to the platoon edge? | measure | R2.4f, 3.8 | **done** (454, 459, 460) |
 | 3 | Arsenals | Do pitchers own as many pitches as MLB's, and the ones that suit their shapes, by role? | ship | R2.4f | **done, shipped on try 1** (470, 471) |
 | 4 | Pitch choice | Does the computer choose by batter's side and count like MLB's? | ship | R2.4f | **done, shipped on try 1** (474, 474a) |
-| 4b | Strikes by count | With the new mix, does each count see as many pitches in the zone as MLB's? | ship; `04b-strikes.md` | 473 | trial done (476, 476a); **the second reader is out** (476b); 0 of 2 |
+| 4b | Strikes by count | With the new mix, does each count see as many pitches in the zone as MLB's? | ship; `04b-strikes.md` | 473 | trial done (476, 476a); second reader: ready with changes (476b); **the build is out** (477, rulings in 476c) |
 | 4b2 | Aim by pitch type | Can pitches end up where MLB's do by type and side **without losing the zone % behind in the count**, which stopped four builds in R2.3 (475)? | **measure only:** a reach check. then **one build, only if one point meets every target at once** (owner's OK, Dec 23: "Yup, build the aim step once if the measuring passes") | 351, 361, 329; in by 459 (2.5 in and 2.8 in off, limit 1) | after 4b; **R2.3 used 4 tries** |
+| 4b3 | Umpires and swings by count | Do umpires widen the zone at 3-0 and shrink it with two strikes, and do hitters chase at 0-2, as in MLB? | 🚩 **the owner first** (both touch Session 18 choices), then measure and ship | 476b, 476c | 0 of 2 |
 | 4c | The platoon edge | Is facing the opposite hand worth to a hitter what it is in MLB? (ours is about half) | measure first, then ship | new, 460 | 0 of 2 |
 | | **C. How a pitch plays** | | | | |
 | 5 | Hanging pitches, measured | How much of "flat means over the middle" is only the ball dropping less? What does each type's row read once pitches are chosen right? | measure | R2.4h, 3.10 | to write |
@@ -127,6 +128,8 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | Four ladder checks go pass to miss with step 4 (popups on sinkers, spin efficiency on curves and splitters, changeups' hangers) and Vision's whiff gap leaves its band; one seed, causes not looked into | 474 | 6 and 7 (hangers, efficiency); 11 (Vision); 7c (popups) |
 | Starters who gave up 5+ runs leave about 7 pitches sooner than those who gave up none; MLB's about 4 | 476a | the bullpen pass after R |
 | The spread of walks between pitchers is 2.5 points; MLB's 1.9 to 2.2 | 476 | 12 (stars), R2.5b |
+| Sliders' spin link reads 0.065 to 0.071 on three seeds after step 4b; MLB 0.051 | 476b | 7b |
+| MLB's walk level and zone targets use different seasons (2026's called zone was smaller) | 476b | R2.5b: one set of seasons for both |
 | 🚩 **The talk on adjusting, before step 8** (rule 7b: MLB's data can't settle it): the risk when a change goes wrong, how much a player can change at once, whether a player may change how they move. Until the compact check of Dec 23 only `player-model.md`'s second open question named it, not this map | the owner, Dec 23; 419, `player-model.md` | 8 isn't sent before it |
 | The Overall, `PIT.soft`, liners and doubles | 407, 409 | R2.5 |
 | Rows fitted on 2025 alone | 447 | R2.5m |

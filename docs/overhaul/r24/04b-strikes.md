@@ -36,5 +36,13 @@ The second half (the build, tests, the judge once, 477) comes after the second r
 
 **Predictions (the architect):** the reader's table needs only small changes; walks 8.7 to 8.9; runs up about 0.05; K % down 0.1 to 0.3; the tight guard is relievers' four-seamers (31.45 against a ceiling of 31.80). *The owner's prediction:* asked for, before the trial's result.
 
+## The second half: build and judge (477)
+*Rulings: `state.md` 476a and 476c, which win over anything above.*
+1. Merge the work branch in. Put the 12 numbers of `trial.patch` in `js/`; its comment says 2024-25 for ten counts, 2021-25 for 0-2 and 1-2. Nothing else in `js/`.
+2. "Starters deeper in games": draws `deep test`, `d1`, `d2`, `d3` pooled for the 5+ runs line, the same bar of 8, run side by side so `test.js` doesn't grow by minutes. Move expected numbers and the checksum where the build really changes them, and list each.
+3. Commit the build, then the rule (already as ruled; change no band). Every test and script guard before the judge.
+4. **The judge once, on all of 209 to 232:** head seasons first, then the build. No look at a part of it. A miss is a miss: stop and report.
+5. 477 prints strikes % by count, the paired change in relievers' four-seamers, walks beside 8.00, and the by-pitch card. Don't write that strikes by count match MLB: zone % does.
+
 ## Not here
 **Aim by pitch type and side** (4b2). It isn't a new goal: R2.3's "location by type" (k4c to k4f) tried to ship it four times and was closed (329). See `state.md` 475. Nothing about it is built in this step.
