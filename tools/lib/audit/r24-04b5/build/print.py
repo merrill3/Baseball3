@@ -11,17 +11,17 @@ for arm in ('jhead', 'jbuild'):
         d = np.fromfile(f'{P}/{arm}-{s}.pit', DT); f = d['f']; pa, hb, k, sw, wh = [(f & i) > 0 for i in (8, 64, 32, 1, 2)]; same = d['sl'] == d['tl']; off = (f & 128) == 0; two = d['s'] == 2; look = k & (d['cs'] == 1); r = {}
         for n, m in (('same', same), ('other', ~same), ('all', same | ~same)): r['hbp ' + n] = 100 * (hb & m).sum() / (pa & m).sum()
         c = json.load(open(f'{H}/out/seasons/{arm}-{s}.json'))['types']; w = {}
-        for n, q in (('same', 'all|same'), ('other', 'all|opp')): h = r['hbp ' + n] / 100; w[n] = c[q]['woba']; w[n + ' without'] = (c[q]['woba'] - h * W['hit_by_pitch']) / (1 - h)
+        for n, q in (('same', 'all|same'), ('other', 'all|opp')): h = r['hbp ' + n] / 100; w[n] = c[q]['woba']; w[n + ' without'] = c[q]['woba'] - h * W['hit_by_pitch']  # as the reader's: a hit batter counts as nothing
         r['edge'] = 1000 * (w['other'] - w['same']); r['edge without'] = 1000 * (w['other without'] - w['same without'])
         for i, t in enumerate(T):
-            m = d['t'] == i; r['chase ' + t] = 100 * (m & off & sw).sum() / (m & off).sum(); r['look ' + t] = 1000 * (m & look).sum() / (m & two).sum()
+            m = d['t'] == i; r['chase ' + t] = 100 * (m & off & sw).sum() / (m & off).sum(); r['look ' + t] = 1000 * (m & look).sum() / two.sum()
             for n, q in (('same', same), ('other', ~same)): r[f'hb {t} {n}'] = 1000 * (m & q & hb).sum() / (m & q).sum()
-        r['looking'] = 100 * look.sum() / k.sum(); m = (d['t'] != 1) & two; r['look SI'], r['look others'] = r['look SI'], 1000 * (m & look).sum() / m.sum(); R.append(r)
+        r['looking'] = 100 * look.sum() / k.sum(); m = (d['t'] != 1) & two; r['look SI'], r['look others'] = r['look SI'], 1000 * (m & look).sum() / two.sum(); R.append(r)
     O[arm] = {k: np.array([r[k] for r in R]) for k in R[0]}
 def line(n, k, mlb, d=2):
     h, x = O['jhead'][k], O['jbuild'][k]; e = (x - h).std(ddof=1) / len(h) ** .5; print(f'{n:44s} {h.mean():8.{d}f} {x.mean():8.{d}f}   {(x - h).mean():+.{d}f} ± {e:.{d}f}   MLB {mlb}')
 print(f'{len(list(SEEDS))} seasons a side: head, build, build less head (± one standard error)'); line('hit batters %, same side', 'hbp same', '1.33'); line('hit batters %, other side', 'hbp other', '0.94'); line('hit batters %, all', 'hbp all', '1.12')
-line('platoon edge, wOBA x 1000 (card weights)', 'edge', '16.4', 1); line('the same without hit batters', 'edge without', '19.1', 1); line('strikeouts looking %', 'looking', '23.1 to 23.7'); line('looking a 1,000 two-strike pitches, sinkers', 'look SI', '10.6', 1); line('the same, every other type', 'look others', '34.3 (all others)', 1)
+line('platoon edge, wOBA x 1000 (card weights)', 'edge', '16.4', 1); line('the same without hit batters', 'edge without', '19.1', 1); line('strikeouts looking %', 'looking', '23.1 to 23.7'); line('of 1,000 two-strike pitches, looking on sinkers', 'look SI', '10.6', 1); line('the same, every other type', 'look others', '34.3', 1)
 HB = dict(FF='3.3 / 1.7', SI='7.3 / 1.3', FC='1.1 / 3.5', SL='1.1 / 4.8', ST='1.8 / 8.6', CU='2.8 / 3.9', CH='5.3 / 0.3', FS='5.8 / 0.6')
 for t in T: print(f'  hit batters a 1,000 {t}, same / other: head ' + ' / '.join('%.1f' % O['jhead'][f'hb {t} {n}'].mean() for n in ('same', 'other')) + '   build ' + ' / '.join('%.1f' % O['jbuild'][f'hb {t} {n}'].mean() for n in ('same', 'other')) + '   MLB ' + HB[t])
 RAW = dict(FF=23.8, SI=24.7, FC=27.1, SL=32.5, ST=30.8, CU=30.3, CH=33.9, FS=36.1); AT = dict(FF=24.0, SI=23.7, FC=26.9, SL=33.9, ST=31.5, CU=30.4, CH=33.3, FS=34.9)
