@@ -18,7 +18,7 @@ PTS=['pc','sc','hipF','hipB','kneeF','kneeB','ankF','ankB','shF','shB','elbF','e
 ss=lambda t,a,b:(lambda x:x*x*(3-2*x))(min(1,max(0,(t-a)/(b-a))))
 def palms(J,t,st):                             # which way the throwing palm and the glove's pocket face, blended where player.py jumps
     f=J['sf'];u=J['up'];l=J['sl']; k=ss(t,-.45,-.3); w=ss(t,-.15,-.09)*(1-ss(t,.02,.12)); v=unit(M.speed(lambda q:M.pitch(q,**st)['handB'],min(t,-.01)))
-    b=unit(unit((f*.4-u)*(1-k)+f*k)*(1-w)+v*w); d=unit(J['handB']-J['wrB']); g1=unit(-l); g2=unit(f*.2-u); g3=unit(f*.6-u*.7); a=ss(t,-.64,-.42); c=ss(t,-.12,0); g=unit((g1*(1-a)+g2*a)*(1-c)+g3*c); e=unit(J['handF']-J['wrF'])
+    b=unit(unit((f*.4-u)*(1-k)+f*k)*(1-w)+v*w); d=unit(J['handB']-J['wrB']); g1=unit(-f-l*.6); g2=unit(f*.2-u); g3=unit(f*.6-u*.7); a=ss(t,-.64,-.42); c=ss(t,-.12,0); g=unit((g1*(1-a)+g2*a)*(1-c)+g3*c); e=unit(J['handF']-J['wrF'])
     return unit(b-d*(b@d)),unit(g-e*(g@e))
 def row(move,t,st):
     J=M.MOVES[move][0](t,**st); r=[*np.concatenate([J[k] for k in PTS])*100]
