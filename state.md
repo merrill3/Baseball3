@@ -12226,3 +12226,10 @@ Followers: `reach` by type, the spread by strikes. `out/fit-c.txt` has every var
 **Checks:** three replays equal the stored seasons in all 1,849 values. Twelve seasons played, 104 to 106 only (today and the point three each, three arms two each). **None left.**
 **How to test:** `tools/lib/audit/r24-04b9b/`: `plan.md` (written first), `read.py` then `table.py`, `side.py`, `within.py`, `what.py` for MLB; `invert.py`, `fit.py`, `launch.py`, `plane.py`, `homers.py` for the cause and the lever; `score.py` for the arms. Every output is in `out/`.
 **Next:** the architect rules on flag 1.
+
+### 493a. The architect's ruling: the bat's path is the cause; 4b12 is measured now (Dec 25, 2026, Korean time)
+- **Checked in the code:** `expect()` gives the miss a mean with no height in it; only the flatness term (`vaa`) and the slow pitches' surprise move it. 491 and 493 agree on MLB's numbers.
+- **Flag 1, one step or two:** not decided yet. Mending the path alone drops homers to 0.91, because fastballs hit too steeply cover for fastballs hit too softly. So 4b12's question comes first: can the engine hit fast pitches harder for a true reason? **It is measured now** (`docs/overhaul/r24/04b12-contact.md`, report 494). If yes, the two ship as one step in two parts; if no, 4b9b gets its own try and the owner hears why.
+- **Flag 2: yes.** `heightLA` and `lift` are free in that step.
+- **Flag 3: noted.** 4b9's second try runs on by its written rule. If it stops at its check, or its read fails, 4b9 isn't tried a third time by itself: its numbers join the path step, which is a different approach in the sense of charter 5.11 R2.
+- **What we learned:** three steps in a row (4b5, 4b8, 4b9) tuned misses by type and place around a bat that didn't know height. The cause sat one layer below.
