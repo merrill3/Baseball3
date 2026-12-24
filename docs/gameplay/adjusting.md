@@ -27,5 +27,9 @@
 
 8. **Swing length becomes a thing a hitter can change** (owner's choice, Dec 24: "B for now"): short and quick or long and powerful, sized on MLB (`mechanics.md`). New to the engine; its work goes with R's step 10.
 
+9. **A player's type of movement decides which changes suit them** (owner's choice, Dec 24: "B"); types give no flat bonus. A timing step is a personal gamble.
+10. **Some mechanics are better for a given player** (owner's choice, the same message: "Some mechanics ARE prolly better, just that that differs player to player based on their build, height, previous mechanics and pitches, weaknesses, etc."). So a good fit is a real gain for that player, not only a trade; a bad fit is a real loss. It widens the trade-offs-only idea for big leaguers, for mechanics.
+   - *Suggested:* fit = clues you can reason from (build, height, how they move now, pitches, weaknesses) + a hidden personal part. Established big leaguers sit near their best already, so big gains are rare; prospects have more to find. The league's average stays put. What MLB can and can't size: `mechanics.md`, "Who does a change suit?".
+
 ## Open
-- **Types of mechanics** (the owner, Dec 24, debating: Muncy's step for timing; Yamamoto, sidearmers, Chapman, Lincecum, Pedro Martinez; Hernandez and Machado). Evidence: `mechanics.md`, "Types of movement". *Asked:* whether a type is looks only (A), decides which changes suit the player, with a timing step as a personal gamble (B, the architect's pick), or gives bonuses (C).
+- **How much of the fit you see before you choose.** *Asked:* nothing (A), a rough word such as natural, a stretch or a long shot, sometimes wrong (B, the architect's pick), or an exact score (C).

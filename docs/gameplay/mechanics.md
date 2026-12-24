@@ -73,6 +73,13 @@ Lower shoulders go with longer extension (r -0.27): "drop and drive" can be half
 
 Hip turn itself isn't in public MLB data, so "Machado is hip-driven" can't be checked; the long, fast swing can.
 
+## Who does a change suit? (third round, Dec 24)
+*Measured* (`fit.py`, the same pairs of seasons): does a trait known beforehand tell whom a change helps? 54 reads of change x trait, so one or two past 2 SE is luck; the bar is 3.
+- **Hitters, a longer swing: yes, a little.** Exit speed gains less, or falls, for hitters who strike out a lot (-0.24 mph for each SD of change and of trait, 4.0 SE) and who swing steeply up (-0.19, 3.1 SE); steep tilt just short (2.9). Expected wOBA leans the same way (2.2 SE for strikeouts), short of the bar. So a longer swing suits flat, low-strikeout hitters best.
+- **Hitters, a steeper swing:** nothing past the bar.
+- **Pitchers, a new arm slot:** nothing. Slot, release height (a stand-in for height), extension, speed, sinker share and breaking share don't tell who gains. Bigger changes either way went with a lower expected wOBA (2.8 SE), short of the bar, and pitchers choose who changes.
+- Build, height itself and weaknesses against a pitch weren't tested. How strongly they count would be the game's design.
+
 ## What fits the game (suggested)
 1. **Real, sized on MLB:** arm slot (winter); Swing Path; swing length, new to the engine; stance, small.
 2. **For show, from the player's own look** (*being debated, see the types above*)**:** leg kick or toe tap, tall or drop, arm path. They can't be seen in public MLB data (`player-model.md` section 4, the bar).
