@@ -32,19 +32,18 @@ Painted pictures are kept in `OUT/work_MTL`: delete the one you changed in `pain
 Light, colors, grass, dirt, wear, crowd, city, how the players stand.
 
 ## What still looks wrong (worst first)
-1. **People close to the camera look like dolls**: smooth clothes, plain faces, many arms raised the same way.
+1. **People close to the camera are still simple**: plain faces, smooth skin, no prints on the shirts.
 2. **Fielders are simple**: no numbers, no real faces, soft folds. They are stand-ins until piece 7 is done.
-3. **City fronts are too regular**: flat boxes with the same windows in rows.
-4. The ground past right field is bare, and the city's streets are nearly empty.
+3. **By day the nearest seats are in deep shade**, so the crowd there is hard to see.
+4. City fronts are painted, not carved: windows look flat from close by.
 5. Upper-deck details (rails, small lamps, seats) are simple. It shows when you zoom in.
-6. In the high view the on-deck batter is cut by the bottom edge. In the seat view the clock tower's top is cut.
-7. The BICYCLETTES sign under the board is half hidden by the right-field seats.
-8. The tower clock always says about 8:41; by day the board says 14:41.
 - One cheat: the lamps and flags on the roof throw no shadow by day, because they left black blobs on the grass.
 
 ## Claude's defaults (keep or change)
 - **The story:** a grain elevator stood first and became the giant wall; the old steel grandstand grew beside it; the rail yard left a pocket that holds the bullpens; the concrete upper deck, the right-field seats and the board came later.
 - "GRAINS" on the elevator, one letter to a silo; the club's banner; an iron stair on the wall; a clock tower.
+- **Second round:** the old freight shed is now a market hall on a paved square; east of it a street with shops, awnings, iron balconies, a tram, cars and crossings. The tram's colors are invented.
+- **The crowd:** 42 people, 17 ways of sitting. About 1 in 60 has both arms up. 1 in 10 is a child.
 - French signs for invented shops. The Boston Harpoons are the visitors.
 - Where the sun and the three cameras are; a purple-blue dusk for night, after the night picture the owner liked.
 - The mowing pattern, the seat colors, the wear in the grass and dirt.
@@ -62,7 +61,7 @@ Light, colors, grass, dirt, wear, crowd, city, how the players stand.
 - Atlanta was run through the same scripts as a trial: it builds, and its measurements pass. It is **not a design**; it has had no judging.
 
 ## Looks
-`looks/look1-grey.jpg` grey shapes; `looks/look2-draft.jpg` the draft; `looks/kit-trial-atlanta.jpg` the second park's trial; `pictures/` the finished ones.
+`looks/look1-grey.jpg` grey shapes; `looks/look2-draft.jpg` the draft; `looks/kit-trial-atlanta.jpg` the second park's trial; `pictures/` the finished ones; `pictures/before/` the first finished set, kept to compare with.
 
 ## The owner's verdict
 None yet.
