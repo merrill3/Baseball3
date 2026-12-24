@@ -89,3 +89,10 @@ Every line together, those five aside: 80 % drawn straight, 43 % with that luck 
 - So from here the numbers are chosen on the thing the rule asks for, **the chance that every line holds together** (`next9.py` with `OBJ=p`), not on how far the averages fall. By the same arithmetic that chance was 10 % for `b3` on this step's lines and is 74 % for the next arm.
 
 **Round 4.** `b4`: those numbers, two-strike misses aimed at today's, and `lift` for the six types (`lift9.py`).
+
+- Read (`out/b4.txt`, `b4-chance.txt`): **no line missed; every line together 86.9 % at 24 seasons** (two-stage, 30,000 draws; 99 % drawn straight). Averages: misses by place 46 % of today's, fouls by type 41, in play by type 53, by strikes 32 and 32. Ground balls of the six types together +0.07 against today (standard error 0.10). Strikeouts 22.07: two-strike misses are back at today's level against MLB's at the same places (+0.57, today +0.52), so I raise them no further; the rest would be missing more than MLB does there.
+
+## 6. Frozen before the read: `point.json` is `b4`, both layers, judged by `rule.json`
+Four of six rounds used. Read once on 329 to 352, today's engine (`jhead`) beside it (`jbuild`). Nothing is refitted after.
+- Free numbers: misses 5 (`SWING.missAt`), sinkers' and cutters' `TYPE.chase` 2, fouls 5 (`SWING.fairShare`: four-seamers; sliders with changeups; every other type; two strikes; off the plate). What follows: `reach` by type 8, the spread by strikes 3 (one factor of about 1.09 for all three), `lift` 1 (-0.24 degrees).
+- **Prediction: the read passes, 75 %**, under the tool's 87, because a point chosen on its own seasons flatters itself (487). If it misses: ground balls by type, fouls of curves off the zone, all strikeouts or a run-value or usage line, one line by little. Averages on the read: misses 44 to 50 %, fouls 38 to 45, in play 50 to 56.
