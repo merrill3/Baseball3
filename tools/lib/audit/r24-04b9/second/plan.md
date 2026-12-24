@@ -35,3 +35,13 @@ I wrote this reading down because 0.01 decided the first read.
 | **The read is reached; it passes if reached** | **45 %; 75 %** |
 
 *Why so low:* the reader set its bar on new seeds at 21.95 where its own try had 21.96 on twelve of them, and these 24 seeds were 0.05 lower for today's engine already (22.16 against 22.20).
+
+# Rounds (written as they are played)
+
+**The check, 329 to 352 (`check1*.txt`): fails.** No line missed. Strikeouts 21.910 (needs 21.95): fails. Looking 0.030 under today: holds. The tool 70.2 % (needs 75): fails; `g K%` 86 and `6 ground mean six` 87 hold it down. Strikeouts are not stopped by looking alone, so the brief allows one mend.
+
+**The mend, written before it is played.** Where the try still sits off MLB at like places, 329 to 352, points (misses a swing; fouls of contact; in play a swing): no strikes -0.30, +0.38, -0.41; one strike -0.04, -0.34, -0.04; **two strikes +0.41, -0.41, -0.14**. So with one and two strikes the try's hitters still foul off too little. That is worth strikeouts and moves toward MLB. Misses with two strikes are already too many, so the two-strike spread (the reader's way b) isn't touched.
+- `fairShare.two` 0.9455 to **0.9324**, `fairShare.one` 0.989 to **0.9831**. Nothing else moves. Both numbers were already named.
+- *By the reader's slopes:* fouls with two strikes +0.47, with one +0.22; swings put in play -0.35 and -0.15; strikeouts +0.14 on the try, so 22.05 on 329 to 352; looking up 0.03.
+- *How it is fitted:* played on 104 to 127 and 329 to 352 (`m1`, 48 seasons). If one of the four conditions fails there, the same two numbers (and `lift`, which may only bring back today's ground balls) are set once more and played again; then `mend.json` is committed and checked once on 401 to 424, whatever it says.
+- *Expected:* no line missed on the 48: 85 %; swings put in play by strikes at 30 to 42 % of today's (18 in the check); the tool on 329 to 352 alone 76 to 84 %. **The check on 401 to 424 passes: 50 %.**
