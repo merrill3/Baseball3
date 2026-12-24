@@ -375,3 +375,4 @@ The rules: `part1-charter.md` section 5 (owner's choice, Dec 18, 2026). Tiers: *
 | Dec 23 | S | The sweeper's ladder guard counts values outside their noise band, as in R2.4a (0 of 1,172) | counting pass / miss verdicts (16 of 262 rows change; the unchanged head changes 8 to 19 between seeds) | state 445; r24b2/fork.md | Claude's default |
 | Dec 23 | S | The sweeper is priced as a slider in the Overall until R2.5c | adding it to the pricing tool now | state 445 | Claude's default |
 | Dec 23 | S | The sweeper's fit stopped after two rounds; cutters' and curves' use left for the arsenal and pitch-choice steps | more rounds toward MLB's use | state 445 | Claude's default |
+| Dec 24 | — | R2.5: a number inside MLB's own range over recent seasons is done and isn't touched again; only for R2.5, and spreads count too: **owner's choice** | chasing MLB's average | phase2-r25 2b | owner's choice |

@@ -21,6 +21,17 @@
 ## 2. The stops (`spec.md` section 9, signed off by the owner, Dec 11)
 Runs 4.3 to 4.6 a team-game; each rating's worth inside MLB's interval or at the floor; run value by pitch type and by batted-ball type; Stuff and Location r about -0.1; the strikeout mix by time through the order; Velocity's whiff and K slopes; the batter ladders. All other rows are read and reported. **Dropping a stop is the owner's call.**
 
+## 2b. When a number is done (owner's rule, Dec 24: "Yup, make that the rule for R2.5")
+**A number inside MLB's own range over recent seasons is done, and we stop touching it.** Chasing MLB's exact average inside that range isn't worth a build. As told to the owner with it:
+- **Only for R2.5's final tuning.** Steps before it keep the pass marks they were written with; the rule can't rescue one that missed.
+- **Spreads count too, not only averages** (walk rates between pitchers, aces, stars, clubs): each has its own range.
+
+How it is read (Claude's defaults):
+- The range is MLB's lowest to highest season, over the years `r24/map.md` rule 7 picks (steady: 2021 to 2026; moving: 2024 to 2026), counted as the game counts (walks without intentional ones: 7.90, 8.10, 8.59 in 2024 to 2026).
+- **Step m writes every range into a file before it reads the game.** No range is widened afterwards.
+- The game's number is its average over the read's seasons. One inside the range by less than its noise is marked "on the edge" and read once more on new seasons, not refitted.
+- Section 2's stops stay as they are; where a stop is narrower than MLB's range, the stop wins.
+
 ## 3. Rules carried from R2.4a
 1. **Bands are numbers in a file,** with the judge script tried on old seasons, before a judge seed is played.
 2. **The chance that a good build passes is worked out first,** and the number of judge seasons set from it (80 % or more).
