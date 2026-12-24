@@ -1,0 +1,9 @@
+41758 swings; gaps a cell (height x type, over the plate and off it), points
+base         misses 4.13 fouls 4.29 side 27.3 | 4b9 places 2.04 | high off, high in, low in, low off [np.float64(-3.3), np.float64(-6.3), np.float64(0.2), np.float64(-0.7)] | all misses 25.05 (MLB 25.14)
+    {'K': 0.0, 'R': 0.0, 'V': 0.0, 'M0': 0.0, 'U': -0.1524, 'L': -0.1322, 'reach': [1.1589, 1.0969, 1.1196, 1.1699, 1.1492, 1.2287, 1.1236, 1.1107], 'strikes': [1.1419, 1.1539, 1.1961]}
+flat         misses 3.83 fouls 4.04 side 27.4 | 4b9 places 2.20 | high off, high in, low in, low off [np.float64(1.9), np.float64(-4.3), np.float64(-0.3), np.float64(0.5)] | all misses 25.02 (MLB 25.14)
+    {'K': 0.0, 'R': 0.0, 'V': 0.0, 'M0': 0.0, 'U': -0.0017, 'L': -0.0748, 'reach': [1.0383, 0.9905, 1.0014, 1.0532, 1.0368, 1.1181, 1.0162, 0.9981], 'strikes': [0.9713, 0.9651, 0.9728]}
+line         misses 2.94 fouls 2.86 side 10.2 | 4b9 places 1.52 | high off, high in, low in, low off [np.float64(2.6), np.float64(0.6), np.float64(0.4), np.float64(0.3)] | all misses 24.82 (MLB 25.14)
+    {'K': 1.4247, 'R': 0.0252, 'V': 0.0587, 'M0': -0.7632, 'U': -0.1524, 'L': -0.1322, 'reach': [1.2473, 1.0343, 1.0151, 1.035, 1.0461, 1.2008, 1.0001, 0.9869], 'strikes': [1.0041, 0.9629, 0.861]}
+height       misses 2.71 fouls 3.02 side 9.6 | 4b9 places 1.39 | high off, high in, low in, low off [np.float64(-0.1), np.float64(-1.2), np.float64(0.3), np.float64(1.5)] | all misses 24.79 (MLB 25.14)
+    {'K': 1.4564, 'R': 0.0, 'V': 0.0, 'M0': -0.7645, 'U': -0.7578, 'L': -0.0956, 'reach': [1.0214, 0.8967, 0.9074, 0.9488, 0.9239, 1.0035, 0.9266, 0.9136], 'strikes': [0.8686, 0.8596, 0.8429]}
