@@ -1,0 +1,14 @@
+share of the type's gain, %                         misses       fouls of contact   fouls: under or over
+type                                                   100                    100                    100
+rise                                                    47                     79                     95
+speed                                                   59                     77                     57
+approach angle                                          66                     85                     78
+rise, speed                                            112                    116                    108
+approach angle, speed                                   95                    104                     87
+rise, speed, run                                       134                    129                    124
+rise, speed less his own fastball                      121                    119                     93
+type, rise, speed                                      144                    132                    124
+
+real	1m37.306s
+user	4m39.984s
+sys	0m0.898s
