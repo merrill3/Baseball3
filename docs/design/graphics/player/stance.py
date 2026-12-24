@@ -19,17 +19,17 @@ def geometry(q):                               # where the feet, the hips and th
     toe=big+w*np.array([-math.sin(a),math.cos(a),0]); x0=(toe-big)[0]*1.0; fy=1.8-.98*x0; fy=float(np.clip(fy,-15,45)); F0=toe-.5*face(fy)+1.4*np.array([-math.sin(fy*D),math.cos(fy*D),0])
     mb=B0-MID*face(BYAW); mf=F0-MID*face(fy); x0,s0=(mf-mb)[:2]
     far=(39.83+q['stride']-.859*s0)/.873; land=mf[1]+far; bslide=np.array([-4.2,2.+.127*far+.2*(q['depth']-30.8),0]); lyaw=42.8-.17*x0
-    F1=np.array([mb[0]+5.7+.174*x0,mf[1]+13.4-.437*s0,0]); F2=np.array([mb[0]-.8+1.58+.116*x0,land,0])
+    F1=np.array([mb[0]+5.7+.174*x0,mf[1]+13.4-.437*s0+q['out'],0]); F2=np.array([mb[0]-.8+1.58+.116*x0,land,0])
     h0=np.array([.5*(mb[0]+mf[0])-1.3,mb[1]+7.73+.189*s0]); f2=F2+MID*face(lyaw); b2=B0+bslide; d=q['depth']-30.8
     hc=b2[1]+SHARE*(f2[1]-b2[1])+q['shift']+.35*d; e=h0[1]+q['depth']-hc-AHEAD; hc+=3.2*math.tanh(max(0,abs(e)-1)*.75/3.2)*(1 if e>0 else -1); return dict(fy=fy,lyaw=lyaw,F0=mf,F1=F1,F2=F2,b2=b2,h0=h0,hc=hc,ball=np.array([31.9,h0[1]+q['depth'],0]),far=far)
 _C={}
-def key(q,ks=('feet','angle','depth','stride','shift','crouch','kick','back','sink','settle','hold')): return tuple(q[k] for k in ks)
+def key(q,ks=('feet','angle','depth','stride','shift','crouch','kick','back','sink','settle','hold','out')): return tuple(q[k] for k in ks)
 def base(q):                                   # tracks over the study's own clock
     k=key(q)
     if k in _C: return _C[k]
     import motion as M; S=M.SW; g=geometry(q); F0,F1,F2=g['F0'],g['F1'],g['F2']; far=F2[1]-F0[1]
     # the front foot: up and in toward the plate first, back about where it was as the pitch is let go, then out to where MLB's land. Its height and its moments are the earlier swing's (the owner's stills, the study's force plates)
-    lo=min(F0[1],F1[1])-1.8; K=[(-1.05,F0[0],F0[1]),(-.78,F0[0],F0[1]),(-.6,F0[0]+.6*(F1-F0)[0],lo+.35*(F0[1]-lo)),(-.49,F1[0],lo),(-.40,.55*F1[0]+.45*F2[0],lo+.28*(F2[1]-lo)),(-.30,.15*F1[0]+.85*F2[0],lo+.76*(F2[1]-lo)),(-.235,F2[0],F2[1]),(.8,F2[0],F2[1])]
+    lo=F1[1]-.6; K=[(-1.05,F0[0],F0[1]),(-.78,F0[0],F0[1]),(-.6,F0[0]+.6*(F1-F0)[0],lo+.35*(F0[1]-lo)),(-.49,F1[0],lo),(-.40,.55*F1[0]+.45*F2[0],lo+.28*(F2[1]-lo)),(-.30,.15*F1[0]+.85*F2[0],lo+.76*(F2[1]-lo)),(-.235,F2[0],F2[1]),(.8,F2[0],F2[1])]
     ff=Pch([a[0] for a in K],np.array([a[1:] for a in K]),axis=0); yw=Pch([-1.05,-.78,-.42,-.17,0,.06,.2,.34,.8],[g['fy'],g['fy'],.7*g['fy']+4,.25*g['fy']+.75*g['lyaw']-4,g['lyaw'],g['lyaw']+9,g['lyaw']+14,g['lyaw']+18,g['lyaw']+22])
     def front(t): t=min(.8,max(-1.05,t)); y=float(yw(t)); m=ff(t); return np.array([m[0],m[1],S['ff'](t)[2]])+MID*face(y),y
     late=lambda t,d=0:step(t,.13+q['hold']+d,.56+q['hold']+d)      # the finish: the body rises over the front leg, and the back toe drags along behind it

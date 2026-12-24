@@ -8,7 +8,7 @@ import numpy as np, math
 src=open('audit.py').read(); i=src.index("    X={k:np.array"); src=src[:i].replace(",.01); W={}",",.04); W={}")+"    W['_reach']=(max(max(J['miss']) for J in Js),0,0); return W\n"
 assert ",.04); W={}" in src
 exec(src); WHO.clear(); import guard
-R=dict(crouch=(-1.2,6),feet=(17.3,43),angle=(-5.3,49.6),depth=(21.6,38.8),tilt=(23.7,40),hands=(-1,5),bat=(-20,13),wrap=(-4,11),kick=(0,8),onehand=(0,1),back=(0,6),gather=(.3,2),sep=(.05,.9),stride=(-7,7),sink=(0,3),bar=(-12,35),fold=(-15,5),dip=(0,1.2),early=(-.12,.12),settle=(.1,1.7),hold=(-.08,.18),high=(-5,5),attack=(1.7,18),batspeed=(65,78))      # player/params.py's own ends; attack and bat speed MLB's 1% and 99%
+R=dict(crouch=(-1.2,6),feet=(17.3,43),angle=(-5.3,49.6),depth=(21.6,38.8),tilt=(23.7,40),hands=(-1,5),bat=(-20,13),wrap=(-4,11),kick=(0,8),onehand=(0,1),back=(0,6),gather=(.3,2),sep=(.05,.9),stride=(-7,7),sink=(0,3),bar=(-12,35),fold=(-15,5),dip=(0,1.2),early=(-.12,.12),out=(-9,9),settle=(.1,1.7),hold=(-.08,.18),high=(-5,5),attack=(1.7,18),batspeed=(65,78))      # player/params.py's own ends; attack and bat speed MLB's 1% and 99%
 def job(a):
     n,st=a; giv=guard.hold(st)[0] if GUARD else st; WHO[n]=dict(swing=giv); return n,st,audit(n),giv
 def out(st):

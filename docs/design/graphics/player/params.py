@@ -31,11 +31,16 @@ PARAMS=dict(
  settle=('How far the body rises over the front leg in the finish (1 = hips 9 inches forward, the back toe dragging 14 behind them)','times',1,1,.4,.1,1.7,'by eye: MLB\'s feet stop at contact and the study at .2 s; the owner\'s stills hold both a deep and a tall finish'),
  hold=('How much later (+) or sooner (-) the body comes up out of the finish','seconds',0,.03,.07,-.08,.18,'by eye, no source'),
  high=('Hands higher (+) or lower (-) in the finish','inches',0,0,2.6,-5,5,'the owner\'s stills of five hitters run from beside the front shoulder to above the helmet'),
- early=('Load and stride start sooner (+) or later (-); the swing itself keeps its time','seconds',0,0,.06,-.12,.12,'worked out, not timed: Baseball Savant 2026 has where the front foot is as the pitch is let go (what the stance width leaves over: 4.6 inches either way), and the foot strides about 65 inches a second'),
+ early=('Load and stride start sooner (+) or later (-); the swing itself keeps its time','seconds',0,0,.03,-.12,.12,'judgement, held small: no source times it, and where the foot is as the pitch is let go is the next dial'),
+ out=('Front foot further out (+) or drawn further back (-) as the pitch is let go than MLB\'s middle for this stance width','inches',0,0,4.2,-9,9,f'{MLB}: what the width leaves over, 4.6 inches either way, a little of it left to the clock'),
  onehand=('Lets the top hand go in the finish','share of hitters',0,.7,0,0,1,'the owner\'s choice; 12 of 17 professionals in a 2019 study (from a search summary)'),
  attack=('Barrel rises through the ball','degrees',10.2,10.2,3.3,None,None,'from the engine\'s Swing Path; Baseball Savant 2025, 209 regulars'),
  batspeed=('Bat speed','mph',71.8,71.7,2.6,None,None,'from the engine; Statcast 2025'))
 LINK=dict(depth=(('feet',-.21),('angle',.12)),stride=(('depth',.2),),tilt=(('path',.32),))      # what goes together among MLB's own hitters (tools/feet.py's 231 batter-sides; tilt with attack angle: 209): narrow or open stances meet the ball a little further out front, and so do longer strides
+TYPES=dict(                                    # whole ways of striding, each the average of a tenth of MLB's hitters (23 of the 231 batter-sides; the middle: 46), found by tools/strides.py
+ middle=dict(),
+ short=dict(feet=38.3,angle=6.8,depth=28.2,out=2.6,stride=-1.5),long=dict(feet=22.3,angle=22.6,depth=33.3,out=2.4,stride=3.7),drawn=dict(feet=31.6,angle=8.8,depth=30.8,out=-7.4,stride=.3),ready=dict(feet=24.6,angle=26.9,depth=32.5,out=7.7,stride=.7))
+WANT=dict(short=(-2.1,4.6),long=(5.3,28.0),drawn=(-9.1,13.3),ready=(10.1,23.4))      # inches the front foot is further forward than in the stance: as the pitch is let go, and at contact
 def draw(r,path=0.):                           # one hitter's own settings; r: a random.Random of the player's id; path: the engine's Swing Path, in spreads from the average
     import math,stance; o={}; z={'path':path}
     for k,(_,_,_,m,sd,a,b,_) in PARAMS.items():
