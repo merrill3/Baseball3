@@ -42,3 +42,7 @@ Name the line or lines that stop it, and why no allowed lever moves them. Then *
 - **Round 1 passed targets 1 to 5 and 7 to 9.** Round 2 brought every whiff line inside with `reach`. **Walks, runs and starters' innings miss in both** (walks 7.65 and 7.45, floor 7.79).
 - **`far` is fitted now, to MLB's waste share by type** (one number a type). Our breaking and off-speed pitches are far off the plate less often than MLB's (6.8 % of all pitches, MLB 8.1), and such pitches are seldom chased. It is an aim number and moves toward MLB; no target moves.
 - The round with `far` at 1 (section 3) is played only if a point with fitted `far` passes, since dropping it can only take walks away.
+
+## Amendment 2, after round 3
+- **Round 3 passed every line, with a 57 % chance of doing it again at twelve seasons.** Walks, runs and BABIP are close to their edges.
+- **`reach` now aims at MLB's whiffs by type** (starters' and relievers' misses balanced), as far as the type's lines leave 3 standard errors of room, instead of the middle of the allowed band. Reason seen in rounds 1 to 3: fewer whiffs mean shorter plate appearances, so fewer walks and runs. It moves toward MLB; no line moves.

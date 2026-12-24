@@ -1,4 +1,4 @@
-# The next round's levers (fork2.md 3).   python3 next.py LAST_LEVERS.json LAST_ARM NEXT_LEVERS.json START_LEVERS.json [--far1] [--keep-reach] [--fitfar]
+# The next round's levers (fork2.md 3).   python3 next.py LAST_LEVERS.json LAST_ARM NEXT_LEVERS.json START_LEVERS.json [--far1] [--keep-reach] [--fitfar] [--mlbwhiff]
 # What the seasons of LAST_ARM read above the arithmetic (reader/sim.js, at LAST_LEVERS) is taken off MLB's numbers cell by cell, count by count and type by type; then the
 # arithmetic is fitted to that: zone, zoneType, inside, the aim odds (target 8 inside), and reach from the seasons' whiffs. LAST_LEVERS {} = today's engine.
 import sys, os, json, subprocess, numpy as np
@@ -50,9 +50,12 @@ for it in range(NIT):
     if it < NIT - 1: Q[Z] = np.minimum(np.array(Q[Z]) - dc.reshape(4, 3) / 57, .95).round(4).tolist(); Q[ZT] = {t: round(Q[ZT][t] - float(db[i]) / 57, 4) for i, t in enumerate(T)}; Q[IN] = round(float(np.clip(Q[IN] + .03 * (INT - h1) / (h2 - h1), 0, .15)), 4)
 now = json.loads(subprocess.run(['node', '-e', f"const B=require('{S9}/today2/tools/lib/load.js').loadCore(),o={{}};for(const t of {T})o[t]=B.tune.TYPE[t].reach;console.log(JSON.stringify(o))"], capture_output=True, text=True, check=True).stdout); cur = {t: L0.get(f'TYPE.{t}.reach', now[t]) for t in T}
 if '--keep-reach' not in opt:                                            # whiffs: the shift of a type's three lines that leaves the most room, in standard errors, over -37 points per unit of ln(reach), less for a type missed less
-    V, _ = read(d, arm, 'today', SEEDS, 1000); rl = {v['id']: v for v in V}; tr = np.linspace(-6, 6, 1201); print('whiffs, now -> aimed at:', end=' ')
+    BM = {l['id']: l['band']['mlb'] for l in R['lines'] if isinstance(l.get('band'), dict) and 'mlb' in l['band']}; V, _ = read(d, arm, 'today', SEEDS, 1000); rl = {v['id']: v for v in V}; tr = np.linspace(-6, 6, 1201); print('whiffs, now -> aimed at:', end=' ')
     for t in T:
-        q = [rl[k] for k in (f'g whiff {t}', f'g SP whiff {t}', f'g RP whiff {t}')]; room = np.min([np.minimum(v['point'] + tr - v['lo'], v['hi'] - v['point'] - tr) / v['se'] for v in q], axis=0); sh = tr[int(room.argmax())]; sl = 37 * min(1, q[0]['point'] / 28 + .1); cur[t] = round(cur[t] * float(np.exp(-sh / sl)), 3); print(f"{t} {q[0]['point']:.2f}{sh:+.2f} (best room {room.max():.1f} se)", end='; ')
+        q = [rl[k] for k in (f'g whiff {t}', f'g SP whiff {t}', f'g RP whiff {t}')]; room = np.min([np.minimum(v['point'] + tr - v['lo'], v['hi'] - v['point'] - tr) / v['se'] for v in q], axis=0); sh = tr[int(room.argmax())]
+        if '--mlbwhiff' in opt:                                               # MLB's level (starters' and relievers' misses balanced), as far as 3 standard errors of room allow (or most of the best room)
+            m = -np.mean([v['point'] - BM[v['id']] for v in q[1:]]); okk = tr[room >= min(3., .8 * room.max())]; sh = float(np.clip(m, okk.min(), okk.max()))
+        sl = 37 * min(1, q[0]['point'] / 28 + .1); cur[t] = round(cur[t] * float(np.exp(-sh / sl)), 3); print(f"{t} {q[0]['point']:.2f}{sh:+.2f} (best room {room.max():.1f} se)", end='; ')
     print()
 for t in T: Q[f'TYPE.{t}.reach'] = cur[t]
 json.dump(Q, open(out, 'w'), indent=1); print(json.dumps({k: v for k, v in Q.items() if k != SP}))
