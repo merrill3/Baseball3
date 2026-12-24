@@ -10493,3 +10493,99 @@ These are upper limits: the points were set on the same six seeds, and the eight
 - **Challenges** (the reader's third flag): the owner has already placed them after R.
 - **My own checks:** MLB's inside whiffs and the umpire's edge by count (481a). I did not replay the reader's seasons; the trial starts from that point and will show it.
 - **Not known:** whether the aim's one try is enough. The reader's chance, place gates included: 55 %.
+
+## 482. DRAFT. Step 4b5, the trial: one point meets every line, on fresh seeds too (Dec 24, 2026; a cloud session on `claude/r24-04b5-trial`)
+**Yes: one point meets everything the seasons can show.** All 163 season lines are inside on seeds 257 to 268, 12 seasons an engine, read once. The umpire by count is in it, so the fallback wasn't needed. `js/` is unchanged. Eight more guards (worth, ladders and so on) belong to the build and have only been run on today's engine.
+
+**Two things to know first:**
+1. **The point makes chases by pitch type worse, and no line covers it.** Splitters 27.6 % (today 31.4, MLB 35 to 36), sinkers 30.3 (27.6, MLB 25), curves 26.3 (29.4, MLB 29.6). Splitters go from -0.35 runs per 100 pitches to +0.27 (MLB about -0.2). This is the job of 4b8, so 4b8 should follow the build directly.
+2. **A build like this one passes its judge about 86 % of the time at 12 seasons and 92 % at 24,** sized on all 18 seasons. On six or twelve seasons alone the same sum gives 63 to 65 %, under the 85 the brief asks for. I trust the 18 more, but they include the six the point was fitted on.
+
+### 1. The layers (seeds 104 to 109, each on top of the one before)
+| | today | aim | + corners | + zone % | + swings | + umpire | + `reach` 0.99 = **the point** | limit |
+|---|---|---|---|---|---|---|---|---|
+| Called strikes off two edges, points from MLB | 10.4 | 10.9 | 0.7 | 0.5 | 0.6 | 0.3 | **0.2** | 2 |
+| Off one edge | 4.2 | 3.9 | 2.0 | 2.1 | 2.1 | 0.3 | **0.3** | 2.6 |
+| Just inside a corner | 18.7 | 20.2 | 3.3 | 3.2 | 3.4 | 0.0 | **-0.3** | 3.4 |
+| Swings off two edges | 13.5 | 13.0 | 0.2 | 0.0 | -0.7 | -1.1 | **-0.9** | 2 |
+| Off one edge | 2.4 | 1.0 | 2.5 | 2.5 | 0.7 | 0.7 | **0.6** | 2 |
+| Just inside a corner | 11.7 | 9.5 | 2.8 | 2.9 | 0.6 | 0.7 | **0.6** | 2 |
+| Calls by count, average miss (today = 100) | 100 | 95 | 70 | 69 | 73 | 14 | **15** | 50 |
+| Swings by count, average miss (today = 100) | 100 | 70 | 95 | 95 | 5 | 6 | **6** | 50 |
+| Zone % by count, average miss | 0.62 | 0.59 | 0.67 | 0.19 | 0.17 | 0.23 | **0.21** | 0.35 |
+| Walks % | 8.38 | 7.86 | 8.18 | 7.92 | 8.17 | 8.38 | **8.42** | 7.51 to 8.75 |
+| Strikeouts % | 22.79 | 22.32 | **21.23** | **21.35** | 22.75 | 21.90 | **22.23** | 21.79 to 23.21 |
+| Runs | 4.39 | 4.31 | 4.49 | 4.45 | 4.32 | 4.43 | **4.42** | 4.29 to 4.62 |
+| Starters' innings | 5.36 | 5.43 | 5.39 | 5.42 | 5.38 | 5.31 | **5.31** | |
+| Lines missed, of 163 | | 11 | 19 | 17 | 3 | 0 | **0** | |
+
+- **No smaller set of layers passes.** Without the umpire by count, three lines miss: calls by count, on average and at 1-0 and 2-0.
+- **`reach` isn't needed to be inside,** but without it strikeouts stand 0.1 above their floor.
+- The numbers were fitted together, so an early layer's misses are not the best that layer could do.
+
+### 2. The read: seeds 257 to 268, once
+| | today | the point | line |
+|---|---|---|---|
+| Called strikes off two edges / off one / in a corner, points from MLB | 10.4 / 4.3 / 19.0 | **0.3 / 0.2 / -0.2** | 2 / 2.6 / 3.4 |
+| Swings, the same places | 13.9 / 2.5 / 11.9 | **-0.7 / 0.9 / 1.1** | 2 / 2 / 2 |
+| Calls / swings by count, average miss | 100 / 100 | **16 / 11** | 50 |
+| Zone % by count, average miss | 0.66 | **0.16** | 0.35 |
+| Walks % / strikeouts % | 8.29 / 22.72 | **8.27 / 22.19** | 7.60 to 8.66 / 21.79 to 23.21 |
+| Runs / home runs | 4.38 / 1.14 | **4.41 / 1.15** | 4.29 to 4.62 / 1.04 to 1.24 |
+| Starters' innings (MLB 5.10) | 5.34 | **5.31** | 4.76 to 5.44 |
+| Wild pitches and passed balls (MLB 0.34) | 0.334 | **0.346** | 0.304 to 0.376 |
+| Strikeouts looking, % (MLB 23.1 to 23.7; printed) | 23.2 | 21.5 | |
+
+- **Nothing misses.** The nearest: **swings in the zone at 3-0**, 0.96 off with a limit of 1.19 (today 0.20). Its levers are 3-0's own numbers in `CPU.swing.line` and `.take`. It was 0.09 on the fitting seeds, so it may be luck; I did not refit it.
+- **The strikeouts looking slip** from 23.2 to 21.5 %, away from MLB. Printed only, as the brief asks. The step that does it is the umpire by count (25.4 to 21.8 % in the layers).
+- **The other weak lines** are ground balls on cutters and the ten busiest relievers' innings. Neither has a lever in this step; they look like noise.
+
+### 3. How the point was found
+Four rounds of six allowed. Rounds 2, 3 and 4 each had every line inside; the last two added under 3 points of chance, so the fit stopped by its own rule. Rounds 2 and 4 stood level (64.0 and 64.1 %), and round 4 had the smaller gate misses. **`point.json` was committed before the first season on 257 to 268.**
+
+| Number | today | the point |
+|---|---|---|
+| Umpire's corner radius, added distance (`callRound`, `callOut`), ft | off | 0.4375, 0.0054 |
+| Umpire, a step a ball and a step a strike | off | +0.0155, -0.0447 |
+| Hitters' corner radius, added distance (`eyeRound`, `eyeOut`), ft | off | 0.82, 0.097 |
+| `reach`, times 4b2's | | 0.99 |
+
+The aim's 97 numbers are 4b2's, untouched except the 12 zone % by count. `war.js` now frames catchers with the count and the round distance (in `trial.patch`).
+
+### 4. The rule, both ways, and the build's guards
+- **Today's engine never passes** (0.0 %), and every gate moved off by its stated step is caught, on both sets of seeds.
+- GUARDS
+
+### 5. Predictions
+| | said | got |
+|---|---|---|
+| The rebuild gives 481b's numbers | 95 % | yes |
+| The reader's point is -1.5 to -2.8 on swings off two edges | 80 % | yes, -2.08 |
+| Hitters' radius 0.7 to 0.8 mends it | 75 % | mended, but at 0.82 |
+| The reader's point misses zone % by count's average | 60 % | **no,** 0.10 |
+| Calls and swings by count under half of today's | 85 % each | yes, 15 and 6 % |
+| Weakest count: 0-0 or 3-1 | | **no:** 3-0 |
+| `reach` 0.97 to 0.985 | | **no,** 0.99 |
+| Walks 8.1 to 8.4, runs 4.40 to 4.50, innings 5.27 to 5.33 | | yes on fresh seeds: 8.27, 4.41, 5.31 |
+| Wild pitches up 0.01 to 0.03 | 60 % | yes, 0.012 |
+| One point inside on 104 to 109 | 65 % | yes |
+| **The frozen point inside on 257 to 268** | **45 %** | **yes** |
+| The fallback is needed | 20 % | no |
+
+### 6. Where the brief needed a reading
+- **Zone % when behind had two targets,** the brief's by count (2025) and 4b2's by type (2024-25), 0.5 to 1 point apart. Both kept; I aimed 0.6 under 2025, inside both.
+- **The brief asks for `takeAll`,** which does the same as the 12 `take` numbers. Held at 1.
+- **The shared lint stops on numbers from 2025 alone.** The rulings allow them; `lint.sh` counts those 27 apart and finds no other fault.
+- The full table is in `plan.md`, section 1.
+
+**Claude's defaults:** the readings above, how a point is chosen, the noise allowance for a count (0.3 to 1.3 points), two-strike swings in the zone aimed 0.5 under 2024-25 because MLB's 2025 hitters were there, and the point itself.
+
+**Not verified**
+- The build's own guards on the point: worth, ladders, old saves, season time, tests. Today's engine only.
+- Whether 3-0 is luck or a true miss.
+- How it plays or looks: nothing was put in the game.
+- The seasons of the point ran on a copy that also writes down each pitch. On the seasons checked, that changes no result.
+
+**How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b5/rule.json` prints the 163 lines. Everything is in `tools/lib/audit/r24-04b5/`: `plan.md`, `rule.json`, `point.json`, `trial.patch`, and `out/` with `judge.txt`, `card.txt` (each pitch type beside MLB), `chance-pooled18.txt`, `chance-104.txt`, `chance-257.txt`, `L1.txt` to `L5.txt`.
+**Seasons played:** 104 to 109, and 257 to 268 once (marked spent in `rule/seeds.json`).
+**Next:** the second reader, then the build with this point. The architect's to order.
