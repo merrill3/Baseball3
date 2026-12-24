@@ -39,7 +39,7 @@ Light, colors, grass, dirt, wear, crowd, city, how the players stand.
 5. Upper-deck details (rails, small lamps, seats) are simple. It shows when you zoom in.
 6. In the high view the on-deck batter is cut by the bottom edge. In the seat view the clock tower's top is cut.
 7. From the outfield, one sign is half hidden by the porch.
-- One cheat: the lamps on the roof throw no shadow by day, because they left black blobs on the grass.
+- One cheat: the lamps and flags on the roof throw no shadow by day, because they left black blobs on the grass.
 
 ## Claude's defaults (keep or change)
 - **The story:** a grain elevator stood first and became the giant wall; the old steel grandstand grew beside it; the rail yard left a pocket that holds the bullpens; the concrete upper deck, the right-field seats and the board came later.

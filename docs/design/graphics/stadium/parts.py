@@ -127,7 +127,8 @@ def person(name, mats, hip, neck, head, sh, el, ha, kn, an, toe, cap=True, hair=
     c = Clay(); hip, neck, head = map(np.asarray, (hip, neck, head)); sh = np.asarray(sh); sx = sh[1] - sh[0]; w = np.linalg.norm(sx) / 2; sd = sx / np.linalg.norm(sx); b = build
     c.lathe(hip - (neck - hip) * .06, neck, [(0, .30 * b), (.06, .50 * b), (.25, .53 * b), (.5, .54 * b), (.72, w * .98), (.88, w * .92), (.96, w * .55), (1.02, .2)], 1, n + 2, .62, sd)
     for i in (0, 1):
-        c.ball(sh[i], .235 * b, 1, n, 5); c.limb(sh[i], el[i], .21 * b, .165 * b, 1, n); c.limb(np.asarray(sh[i]) * .2 + np.asarray(el[i]) * .8, ha[i], .135, .10, 0, n); (hand(c, np.asarray(el[i], float), np.asarray(ha[i], float), i) if fine else c.ball(np.asarray(ha[i]) + (np.asarray(ha[i]) - np.asarray(el[i])) * .08, (.15, .15, .17), 0, 7, 5))
+        if fine: c.limb(neck - (0, 0, .10), sh[i] + (0, 0, .03), .17 * b, .185 * b, 1, n)                      # from the neck to the shoulder, so shoulders slope
+        c.ball(sh[i], (.20 if fine else .235) * b, 1, n, 5); c.limb(sh[i], el[i], .21 * b, .165 * b, 1, n); c.limb(np.asarray(sh[i]) * .2 + np.asarray(el[i]) * .8, ha[i], .135, .10, 0, n); (hand(c, np.asarray(el[i], float), np.asarray(ha[i], float), i) if fine else c.ball(np.asarray(ha[i]) + (np.asarray(ha[i]) - np.asarray(el[i])) * .08, (.15, .15, .17), 0, 7, 5))
         h = hip + sd * (.27 if i else -.27) * b; c.limb(h, kn[i], .34 * b, .235 * b, 2, n); c.limb(kn[i], np.asarray(kn[i]) * (.45 if sock else 0) + np.asarray(an[i]) * (.55 if sock else 1), .225 * b, .16, 2, n); (c.limb(np.asarray(kn[i]) * .5 + np.asarray(an[i]) * .5, an[i], .17, .13, 3, n) if sock else None)
         t = np.asarray(toe[i]); a = np.asarray(an[i]); d = t - a; d[2] = 0; d /= np.linalg.norm(d) + 1e-9; c.limb(a - d * .22 + (0, 0, -.16), a + d * .62 + (0, 0, -.18), .16, .13, 4, n)
     if belt: c.lathe(hip + (neck - hip) * .015, hip + (neck - hip) * .075, [(0, .53 * b), (1, .53 * b)], 4, n + 2, .64, sd)

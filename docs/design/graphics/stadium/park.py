@@ -206,7 +206,7 @@ def build(pl, T, night, fine=False, view='high'):
     # flags on the roof edge
     fc = [pr, cr, lin(c['visitors']['colors'][0]), (.35, .05, .05), pr, (.6, .4, .06)]
     for i, (x, y, z, k_) in enumerate(SHOW):
-        n = 9; w = np.linspace(0, 5.2, n); a = .5 + .25 * math.sin(i * 2.1); V = [(x + t_ * math.cos(a) + .28 * math.sin(t_ * 1.7 + i) * math.sin(a), y + t_ * math.sin(a) - .28 * math.sin(t_ * 1.7 + i) * math.cos(a), z - (0 if e else 3) - t_ * .13) for t_ in w for e in (0, 1)]; mesh('flag', V, [(2 * j, 2 * j + 2, 2 * j + 3, 2 * j + 1) for j in range(n - 1)], mat('flag%d' % (i % 6), fc[i % 6], .8), smooth_=True)
+        n = 9; w = np.linspace(0, 5.2, n); a = .5 + .25 * math.sin(i * 2.1); V = [(x + t_ * math.cos(a) + .28 * math.sin(t_ * 1.7 + i) * math.sin(a), y + t_ * math.sin(a) - .28 * math.sin(t_ * 1.7 + i) * math.cos(a), z - (0 if e else 3) - t_ * .13) for t_ in w for e in (0, 1)]; fl_ = mesh('flag', V, [(2 * j, 2 * j + 2, 2 * j + 3, 2 * j + 1) for j in range(n - 1)], mat('flag%d' % (i % 6), fc[i % 6], .8), smooth_=True); fl_.visible_shadow = night   # by day a flag's shadow looks like a stain on the grass
     # --- dugouts
     PL = []                                                                                                                                     # people in uniform: x, y, z, turn, shape, home?
     for side, (a, b) in c['dugouts'].items():
