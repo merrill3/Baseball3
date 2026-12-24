@@ -11749,3 +11749,147 @@ After round 1 on fitting seasons 104 to 115 each layer alone can hold every line
 ### 489d. 4b9: launch angle by type may follow (Dec 25, 2026, Korean time; before its read)
 After round 2 both layers hold all 58 lines of the step; three older lines miss: strikeouts by 0.01 and the two average gaps in ground balls by type. **The cause:** misses now sit low, as in MLB, so fewer low pitches are put in play and six types lose 0.2 to 0.6 points of ground balls. **Allowed:** one number in degrees on `lift` for cutters, sliders, sweepers, curves, changeups and splitters together, only to hold today's share, at most 1 degree. The limits stay. It is the last number freed; six rounds in all.
 **A lesson for briefs:** a step that moves where misses fall moves ground balls too; list what follows it beforehand.
+
+## 490. Step 4b9, the first trial: misses and fouls now sit where MLB's do, but strikeouts fall 0.01 under their floor, so it doesn't pass (Dec 24, 2026; a cloud session on `claude/r24-04b9-trial`)
+**Verdict: no pass.** On 24 new seasons a side (329 to 352, read once) the frozen point misses **1 of 249 lines: all strikeouts, 21.79 % of batters against a floor of 21.80** (today 22.16, MLB 22.40). **All 58 lines this step was made for hold.** Nothing was refitted after the read. `js/` is unchanged.
+
+The miss is tiny, but the fall behind it is real: 0.37 lower than today's engine on the same seeds, with a standard error of 0.04.
+
+🚩 **To rule:**
+1. **What next for this point?** My pick: mend called third strikes first (4b11, the umpire), then judge this point again with them. Part 2 says why.
+   - The other way is one more trial with only the two-strike miss spread moved. It could bring back about 0.2, by making hitters miss more with two strikes than MLB's do.
+2. **I chose to freeze with strikeouts at 22.07.** The architect had asked me to aim for 22.3. I stopped because two-strike misses were already back at today's level, and said so before the read. Strikeouts are the line that then missed.
+
+### 1. The numbers that matter (329 to 352)
+| | Today | **The point** | MLB, or the line |
+|---|---|---|---|
+| Misses by place, average gap | 4.02 points | **1.87 (46 % of today's)** | at most 50 % |
+| Fouls by type, in the zone and off it | 3.34 | **1.35 (40 %)** | at most 50 % |
+| Swings put in play by type | 2.46 | **1.30 (53 %)** | at most 60 % |
+| By strikes: fouls; in play | 1.38; 1.00 | **0.55 (40 %); 0.30 (30 %)** | at most 50 % |
+| **Strikeouts, % of batters** | 22.16 | **21.79** | **21.80 to 23.00** |
+| Swinging; looking | 17.40; 4.76 | **17.10; 4.69** | 16.59 to 17.72; 4.66 to 5.64 |
+| Runs a team-game | 4.48 | **4.53** | 4.29 to 4.62 |
+| Home runs | 1.153 | **1.163** | 1.04 to 1.24 |
+| Walks, % | 8.52 | **8.44** | 7.37 to 8.89 |
+| BABIP | .2920 | **.2927** | .2863 to .2977 |
+| Whiffs a swing | 25.13 | **25.08** | 24.15 to 26.12 |
+| Ground balls by type, average miss; six types | 1.46; 2.42 | **1.49; 2.35** | at most 1.56; 2.54 |
+
+| Misses a swing, ours less MLB at like places | Today | **The point** |
+|---|---|---|
+| Inside: just off; just in; far | +15.1; +8.2; +19.9 | **+4.5; +3.4; +6.5** |
+| Outside: just off; just in; far | +5.7; 0.0; +10.0 | **+3.4; -0.2; +7.6** |
+| Low: just off; just in; far | -1.5; -0.8; -4.1 | **-0.3; +0.3; -3.3** |
+| High: just off; just in; far | -4.5; -7.1; +0.9 | **-4.0; -6.5; +1.3** |
+| Off two edges; just inside a corner | -12.2; -7.4 | **-1.2; -0.2** |
+| Middle | -1.5 | **-0.8** |
+
+The high edge hardly moves: five numbers can't reach it as well.
+
+### 2. Why strikeouts fall, and what covered what
+| | Today | **The point** | MLB 2024-25 |
+|---|---|---|---|
+| Batters who put the ball in play before two strikes, % | 41.7 | **43.1** | 42.4 |
+| **Batters who reach two strikes, %** | 53.7 | **52.4** | 53.1 |
+| Of those, strike out, % | 41.3 | **41.6** | 42.2 |
+| Misses a swing with two strikes, % | 24.70 | **24.67** | 24.50 |
+| Fouls a swing with two strikes, % | 37.9 | **38.6** | 38.6 |
+| Strikeouts looking, % of batters | 4.76 | **4.69** | 5.27 |
+
+- **Hitters don't miss less with two strikes. Fewer of them get there.** Today's hitters put too few early swings in play. The point mends that, and by the count of batters goes a little past MLB.
+- **So today's strikeout total is right partly by a fault.** Too many batters reach two strikes, and that covers called third strikes, which are 0.5 short. Mend the first and the second shows.
+- **What would free the line:**
+  - *Called third strikes* (4b11): MLB's rate would add up to 0.6. It is the real gap.
+  - *The two-strike miss spread* (`SWING.twoStrike`), a number of this step: one more point of misses with two strikes is worth about 0.7 of strikeouts (arithmetic, not played). The old line on two-strike misses leaves room for about 0.4 points, so 0.2 to 0.3 of strikeouts at most.
+
+**The other covers:**
+- **`reach` by type stays as it was,** within 3 % for every type. Sliders' `reach` is 0.983 (0.989 before). At like places they are still missed 1.2 points too often (today 1.4), so that cover stays. By place they are much nearer: inside, just off +17 to +3.
+- **Fouls by type groups cover for speed, rise and run** (part 1). The groups work; they aren't the cause.
+
+### 3. The point
+| Part | Numbers |
+|---|---|
+| Misses, 5 (`SWING.missAt`), feet each edge moves | inside -0.497, outside -0.265, high -0.152, low -0.132; corners' radius 1.269 |
+| Sinkers' and cutters' misses off the plate, 2 (`TYPE.chase`, was 0.7) | 1.404 and 1.605 |
+| Fouls, 5 (`SWING.fairShare`), x the fair part of the bat | four-seamers 0.999; sliders and changeups 1.158; every other type 1.100; two strikes 0.946; narrowing off the plate 0.112 |
+| Follow: spread by strikes | 1.159, 1.053, 0.856 (were 1.062, 0.971, 0.7825) |
+| Follow: `reach` by type | within 3 % of today's |
+| Follow: `lift`, six types | -0.24 degrees |
+
+**Six numbers move that the brief held still, all by the architect's rulings before the read:** the spread with none and one strike, `TYPE.chase` for two types, the fifth foul number and `lift`. The limit on swings in play became 60 % instead of 50.
+
+### 4. Which layer stands alone (12 fitting seasons)
+| | Its own lines | What it missed | Strikeouts (today 22.27) |
+|---|---|---|---|
+| Misses alone (`w2`) | all hold, 43 % | ground balls by type, two lines (`lift` didn't follow yet) | 22.14 |
+| Fouls alone, four numbers (`f2`) | 41, 52, 39 and 48 % | curves fouled off the zone, 4.41 against 3.98 | 22.18 |
+| **Both (`b4`), sent to the read** | all hold | nothing; every line together 86.9 % | 22.07 |
+
+Neither layer alone was ready to be sent, and neither has been read on new seasons. Each costs about a tenth of strikeouts.
+
+### 5. The fit: four rounds of six
+- **Rounds 1 and 2:** both layers' averages were right at once; single lines weren't. Two needed a ruling: fouls off the zone, and ground balls.
+- **Round 3** missed one line but got 11.5 %: too many lines near their limits. From then on I chose the numbers by the chance that every line holds together.
+- **Round 4** missed none, 86.9 %. Two rounds are unused. One of them could have gone to strikeouts.
+- **The tool gave all strikeouts over 99 % on the fitting seasons.** On the read's own seasons it gives 42 %. The fall was 0.19 on the fitting seeds and 0.37 here. 487 saw the same thing: a point flatters itself on the seasons it was chosen on. There was no second look in this brief; one would likely have shown it.
+
+### 6. Printed, not judged
+| | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| Runs a 100 pitches for the hitters, today | 0.25 | -0.06 | -0.02 | -0.28 | -0.19 | -0.08 | 0.16 | -0.16 |
+| **The point** | 0.16 | 0.00 | 0.01 | -0.12 | -0.19 | 0.01 | 0.32 | -0.07 |
+| MLB 2024-26 | -0.04 | -0.23 | -0.05 | -0.14 | -0.08 | 0.21 | 0.11 | -0.17 |
+| Exit speed, today | 86.3 | 85.9 | 87.2 | 87.4 | 86.8 | 88.0 | 87.3 | 87.3 |
+| **The point** | 86.1 | 85.8 | 87.4 | 87.5 | 86.9 | 88.2 | 87.4 | 87.3 |
+| MLB 2024-25 | 90.9 | 89.3 | 88.0 | 87.4 | 85.6 | 87.5 | 86.1 | 86.8 |
+| Ground balls %, today | 34.5 | 57.8 | 40.1 | 43.1 | 39.9 | 40.4 | 49.3 | 54.6 |
+| **The point** | 34.6 | 57.9 | 40.1 | 43.2 | 39.9 | 40.1 | 49.7 | 54.4 |
+| MLB | 34.2 | 57.0 | 40.2 | 43.5 | 35.6 | 47.5 | 51.2 | 54.9 |
+
+- **Contact off the zone** (the architect's condition for the fifth foul number), today to the point: exit speed 76.3 to 76.0 (MLB 79.7), hard-hit 16.8 to 16.7 % (18.9), launch angle 13.7 to 13.6, pop-ups 13.0 to 12.7 %, hits 27.8 to 27.7 % (27.7), home runs 1.91 to 1.89 % (1.71). It hardly moves. 4b12 can start from that.
+- **Hitters aren't stretched apart:** spread in misses 5.94 to 5.97, in strikeouts 6.06 to 5.99. A standard deviation of Contact is worth 11.8 to 12.3 points of wOBA, of Barrel 1.5 to 1.6 (standard errors 0.4): no change I can tell from luck.
+- **Hit batters:** 3.17 a 1,000 pitches, both (MLB 2.77). **Who swings with two strikes off the zone:** the same in every third of hitters.
+- Pop-ups, home runs, hits and launch angle by type: `out/read-extras.txt`.
+
+### 7. What got worse
+- **Strikeouts,** 0.37 farther from MLB. **Runs** up 0.05.
+- **Changeups' run value,** 0.16 to 0.32 (MLB 0.11); hits a ball in play on them 32.5 to 33.0 % (MLB 30.1). **Sinkers'** goes from -0.06 to 0.00 (MLB -0.23).
+- Four-seamers put in play off the zone: 0.4 to 1.0 point off MLB, inside its line. Cutters' fouls off the zone 3.3 to 3.6.
+
+### 8. Predictions
+| | Odds I gave | Right? |
+|---|---|---|
+| Round 1 needs mending | 85 % | yes |
+| Runs, BABIP and home runs inside in round 1 | 70 % | yes |
+| A joint point reaches 85 % | 65 % | yes, in round 4, with two more numbers freed |
+| Fouls alone reach 85 %; misses alone | 65; 60 % | **no,** not within the rounds each got |
+| What stops both layers: cutters or sinkers off the zone | 65 % | **no:** sliders' and curves' fouls off the zone, then ground balls |
+| Averages on the read: misses 44 to 50, fouls 38 to 45, in play 50 to 56 | | yes, all three |
+| **The read passes** | 75 % (the tool 87) | **no.** I had named strikeouts among the likely misses |
+
+### Claude's defaults
+- MLB 2024-25 as the ruler; 2026 left out (another strike zone).
+- "No farther than today beyond noise": three standard errors or MLB's own yearly wobble, whichever is larger, and never under 1 point.
+- 4b8's four "% of the engine before" averages turned into points.
+- Sinkers' own foul number became one for every type but four-seamers, sliders and changeups.
+- Round 1's first eight seasons thrown away unread, because the architect's rulings came as they began.
+- Choosing round 4 by every line's chance together. Freezing it at 86.9 % with two rounds unused.
+- 353 to 376 listed as reserved in `rule/seeds.json`; 329 to 352 as spent.
+
+### Not verified
+- **The build's guards were not rehearsed:** no tests, ladders, worth, old save or season time on this point. The brief asks for them only on a pass.
+- That called third strikes would bring the line back: it follows from the table, but no season was played with both.
+- The 0.7 of strikeouts a point of two-strike misses: arithmetic only.
+- How it looks or plays to a person. No independent reader has checked this.
+
+**How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b9/rule.json` prints the 249 lines from the stored seasons (it ends with the one miss). `python3 tools/lib/audit/r24-04b9/mkpoint9.py tools/lib/audit/r24-04b9/point.json NEW_FOLDER` makes a copy of the game with the point in it. `plan.md` there has the rule, the rulings and every round as it was written; `part1.md` has MLB's table.
+**Seasons played:** 104 to 115 (seven arms), 104 to 127 (today), 329 to 352 once, both engines (now spent). **353 to 376 are unplayed.**
+**Next:** the architect rules on flag 1.
+
+### 490a. The architect's ruling: the miss stands, and a second reader goes first (Dec 25, 2026, Korean time)
+- **No pass is no pass.** The floor isn't moved by 0.01, and the point isn't refitted on its read. Strikeouts fell 0.37 with a standard error of 0.04; that is a real loss, away from MLB.
+- **My part in it:** I asked for 22.3, the point was frozen at 22.07, and I let the read start. The brief had no second look before the read, though 487 had shown that a point flatters itself on its own seasons. **From now on a frozen point is checked on seasons it wasn't chosen on before the read is spent.**
+- **Flag 1: I don't take the session's pick yet.** It leans on called third strikes being 0.5 short. That is against MLB 2024-25; our umpire is set to 2025, and 484b put the umpire's own share at 0 to 0.1 there.
+- **Where the 0.61 to MLB is, by the report's own table:** too few batters reach two strikes (52.4 %, MLB 53.1), about 0.29; of those, too few strike out (41.6 %, MLB 42.2), about 0.32. **The first half is early counts:** 43.1 % put the ball in play before two strikes, MLB 42.4. That may be this step's own business, and nobody has looked at why.
+- **Next:** an independent reader (`docs/overhaul/r24/04b9-reader.md`, report 491), then the second and last try before the third-try rule.

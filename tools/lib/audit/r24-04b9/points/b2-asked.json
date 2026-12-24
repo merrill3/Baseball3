@@ -1,0 +1,37 @@
+{
+ "SWING.missAt": {
+  "inside": -0.6069,
+  "outside": -0.2489,
+  "up": -0.0988,
+  "low": -0.081,
+  "round": 1.2736
+ },
+ "TYPE.FF.reach": 1.0131,
+ "TYPE.SI.reach": 1.2533,
+ "TYPE.FC.reach": 1.1037,
+ "TYPE.SL.reach": 0.9818,
+ "TYPE.ST.reach": 1.1183,
+ "TYPE.CU.reach": 1.0844,
+ "TYPE.CH.reach": 1.0839,
+ "TYPE.FS.reach": 1.0415,
+ "TYPE.SI.chase": 1.406,
+ "TYPE.FC.chase": 1.154,
+ "SWING.noStrike": 1.1243,
+ "SWING.oneStrike": 1.02,
+ "SWING.twoStrike": [
+  0.8099,
+  1
+ ],
+ "SWING.fairShare": {
+  "FF": 0.9623,
+  "SI": 1.0644,
+  "FC": 1.0644,
+  "SL": 1.1709,
+  "ST": 1.0644,
+  "CU": 1.0644,
+  "CH": 1.1709,
+  "FS": 1.0644,
+  "two": 0.9374,
+  "off": 0.0645
+ }
+}
