@@ -1,0 +1,7 @@
+                             deep   -0.6   -0.4   -0.2   -0.1   +0.0   +0.1   +0.2   +0.4   +0.7   (feet past the edge, each column from there)
+MJr   swings 0-0                  -0.8   -0.5   +0.2   +0.2   +0.7   +1.1   +0.2   -0.6   -0.6   -0.3
+MJr   swings one strike or none   -1.2   -0.7   +0.5   +0.5   +0.1   +0.6   +0.0   -0.4   -0.4   +0.6
+MJr   swings two strikes          -0.1   +0.1   +0.5   -0.1   -0.6   +0.4   -1.0   -1.2   -0.1   +0.6
+MJr   calls fewer than two strikes   +0.0   +0.1   +0.2   -1.7   -2.8   +3.1   +0.2   +0.7   +0.1   -0.0
+MJr   calls two strikes           +0.2   +0.5   +1.5   -2.1   -5.6   +0.1   -0.6   +0.4   +0.0   -0.0
+MJr   swings by type, zone / off: fastballs +0.0 / +4.4; breaking +2.2 / -3.5; off-speed -6.1 / -6.1; two strikes: fastballs +2.1 / +6.3; breaking -2.0 / -4.1; off-speed -3.9 / -6.1

@@ -1,0 +1,3 @@
+MLB 2025  right-handed batters: away  41.5 inside  24.8 | left-handed: away  27.1 inside  21.5 | over the top  18.7 under  13.4
+MLB 2024  right-handed batters: away  54.3 inside  30.6 | left-handed: away  37.5 inside  28.3 | over the top  24.1 under  16.7
+ours      right-handed batters: away  28.7 inside  28.6 | left-handed: away  28.8 inside  29.0 | over the top  29.3 under  29.1

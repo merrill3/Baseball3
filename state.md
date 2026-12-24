@@ -10366,3 +10366,120 @@ Merged; `js/` unchanged. **Checked with my own code on the raw pitches:**
 
 **Not ruled yet; the reader (481b) comes first:** the join of 4b5, 4b6 and 4b7, the years, the new steps (whiffs by place, bigger swings when ahead), starters' innings.
 **What worries me about the join, for the reader to test:** (1) the swaps used MLB's own tables, and an engine step needs a mechanism, so the arithmetic is a best case; (2) four mechanisms against a size rule written to stop overloaded steps; (3) runs at 4.30, close to the floor, before contact is fixed; (4) 2026 has ball-strike challenges and the game hasn't, so 2026's walks may not be a fair target.
+
+
+## 481b. The second reader on step 4b3: 481 is true, the join is right, but it needs one more number (Dec 24, 2026; a cloud session on `claude/r24-04b3-reader`)
+**Verdict: 481's measurements stand, and joining 4b5, 4b6 and 4b7 is right. Its strikeout forecast isn't.** With real mechanisms all three parts miss the strikeout line (21.70, line 21.79; 481 said 22.37). **With every pitch's `reach` down 2 % as well, all 81 season lines pass on six seasons:** walks 8.24, strikeouts 22.26, first-pitch strikes 61.5, runs 4.44.
+
+🚩 **Three things to rule:**
+1. **The joined step takes `reach` with it,** and is built and measured in layers (part 3).
+2. **Don't move the walks line to 8.40.** Keep 8.13 (part 4).
+3. **For the owner, some day:** should the game have ball-strike challenges, as MLB does since 2026? MLB's data can't answer that. Nothing here waits for it.
+
+*Measured* unless marked *hypothesis* or *arithmetic*. Walks and strikeouts are % of batters.
+
+### 1. Is it true? Yes
+My own code from the raw pitches (48 season files, hashes right).
+
+| | MLB, mine | 481 | Ours today |
+|---|---|---|---|
+| Walks 2025, 2026 | 8.16, 8.65 | same | 8.39 |
+| Swings at like places, ours less MLB 2024-25: in the zone, off it | +2.4, +1.5 | close | |
+| The same at 0-2 | +6.3, +6.5 | close | |
+| Called strikes at like places, ours less MLB 2025: all, 0-1 | +1.6, +3.7 | close | |
+| wOBA in play, 0-0, 2-0, 3-0, thousandths | 381, 407, 527 | close | 367, 377, 385 |
+| Whiffs just off the inside edge, off the outside, % | 17.6, 30.8 | same | 34.8, 35.4 |
+
+- **The inside whiffs are our hitters, not the counting.** I tried foul tips out (15.8), the zone without the ball's radius (16.2), 2026 alone (16.4), full swings only (16.7) and ours' exact places, counts and types (19.0). None comes near 35. **The cause:** `js/core/pitch.js` near line 264 uses one distance for whiffs, and it doesn't know which side the pitch is on.
+- **Also true in MLB, and flat in ours:** inside whiffs are 14.4 % against a same-side pitcher and 20.9 against the other side.
+- **The swaps replay.** The mended fouls swap gives the report's six seasons to the last digit. B with MLB's umpire and swings, two seasons: walks +0.48 and +0.25, strikeouts +0.16 and +0.39 (the report's average: +0.36, +0.37).
+- **Choices after a result:** three, all told in 481 (the year mix, a level by distance in its tables, the fouls swap). The plan was committed before the first result. I found no hidden one.
+
+### 2. Do the faults cancel, and is the arithmetic fair? Yes, and no
+**They cancel. But a swap puts in MLB's whole table, and a mechanism can't.**
+
+| Part | Smallest honest mechanism | Numbers | Forecast on B: walks, strikeouts | Really, six seasons |
+|---|---|---|---|---|
+| Umpire by count | The called edge moves with balls and strikes | 3 new | +0.35, -0.97 | **+0.33, -0.94** |
+| Swings by count | The hitter's line and patience by count, already in the engine | 24, there now | +0.14, **+1.49** | +0.09, **+0.73** |
+| Zone % by count | The aim by count, already in the engine | 12, there now | | every count within 0.7 points |
+| Umpire and swings | | | +0.48, +0.47 | +0.39, **-0.30** |
+
+- **What's out of reach: half of the swings' strikeouts.** MLB's tables go by pitch type, so the swap also mended a fault 481 doesn't name. After my fit by count, ours still swing too often at fastballs off the zone (+4.4 points) and too seldom at breaking balls (-3.6) and off-speed (-5.9).
+- **Three more numbers, one a pitch family, bring back 0.43 of the lost 0.67 strikeouts** (played, six seasons). Swings off the zone then sit within 1.2 points in each family. They cost something too: whiffs on four-seamers fall to 20.5 % (limit 20.9) and on cutters to 21.9 (22.05), so `reach` for those two has to come down with them. That raises strikeouts a little more.
+- **Also left:** just inside the edge with two strikes we swing 3 to 6 points too little. Strikeouts looking are 21.2 %, MLB 23.4.
+
+### 3. One step or several? One, in layers
+**Layers on B, six seasons (104 to 109), crude fits.** Bold misses.
+
+| Added to B | Walks | Strikeouts | First-pitch strikes | Runs | Starters' innings | Lines missed, of 81 |
+|---|---|---|---|---|---|---|
+| Limits | 7.51-8.75 | 21.79-23.22 | 61.25-62.87 | 4.285-4.615 | 5.257-5.457 | |
+| Today's engine | 8.38 | 22.79 | 61.75 | 4.39 | 5.36 | 0 |
+| B itself | 8.33 | 21.80 | **61.06** | 4.43 | 5.36 | 1 |
+| Umpire | 8.67 | **20.85** | **60.86** | 4.60 | 5.29 | 2 |
+| Swings | 8.43 | 22.52 | **61.09** | 4.38 | 5.33 | 1 |
+| Umpire, swings | 8.72 | **21.50** | **60.74** | 4.54 | 5.26 | 2 |
+| Zone % | 7.71 | 21.98 | 61.98 | 4.37 | 5.41 | 1 (zone % at 2-1) |
+| Zone %, umpire | 8.09 | **20.94** | 61.69 | 4.53 | 5.33 | 1 |
+| **Zone %, swings** | 7.78 | 22.73 | 62.00 | 4.33 | 5.40 | **0** |
+| **All three** (481's step) | 8.12 | **21.70** | 61.62 | 4.45 | 5.33 | 1 |
+| *481's arithmetic for all three* | *8.40* | *22.37* | *61.57* | *4.30* | | |
+| **All three, `reach` down 2 %** | 8.24 | 22.26 | 61.52 | 4.44 | 5.30 | **0** |
+| All three, swings by pitch type | 8.10 | 22.14 | 61.51 | 4.42 | 5.34 | 4 (whiffs on two types, relievers' busiest) |
+
+**Is there an order of smaller steps that each pass?** Only one that I found: zone % and swings by count first (0 misses), the umpire after. **At these fits the umpire can't come before the swings** (every such layer misses strikeouts by 0.3 to 0.9). But that first step is weak:
+
+| On 12 fresh seasons | Every line passes | Tightest |
+|---|---|---|
+| Zone %, swings | 25 % | Curveball whiffs 63 %, four-seam whiffs and walks 72 each |
+| All three | under 1 % | Strikeouts 9 % |
+| **All three, `reach` down 2 %** | **80 %** | Four-seam share of starters 92 %, sinker share 95, strikeouts 96 |
+
+These are upper limits: the points were set on the same six seeds, and the eight place gates aren't in them.
+
+**My pick (Claude's default), the order of the next steps:**
+1. **One joined step:** 4b2's 97 aim numbers frozen; corners, zone % by count (2025), swings by count, umpire by count, one factor on `reach`. Fit and play it in that order, writing down each layer, so a miss has a name. Judge once.
+2. **Swings by pitch type** (new, three numbers), `reach` by type with it.
+3. **Whiffs by place,** inside edge first, fouls with it.
+4. The hook (part 5) beside any of these. Bigger swings when ahead wait for R2.5b.
+
+- **My chance for the joined step, place gates included: about 55 %** (*judgment, not measured*). As 481 has it, without `reach`: about 15 %.
+- **Most likely to fail: a place gate, swings just off two edges** (mine -2.3 points, limit 2). Of the season lines: strikeouts.
+- **If it fails:** on a place gate, refit the corners only. On strikeouts, take the umpire out and judge zone % and swings alone; that point passes all 81 lines here, at the old `reach`.
+- **Strongest argument against:** it's four mechanisms and a `reach` factor in one step, against the map's rule of one, so a hidden fault is easy to miss. And one is known: part of `reach`'s job is to pay for the swings by pitch type (part 2), so step 2 will open it again. I'd accept that, because `reach` also mends a true fault: whiffs go from 24.2 to 24.9 % of swings, and MLB is about 25.2.
+- **Told openly:** I picked the 2 % after seeing the joined point miss, from 480b's lever, and before playing it. My draft of this report picked two steps; this arm's seasons changed my mind.
+
+### 4. Which years? Tables from 2025; the walks line stays
+- **The challenge system's own flips are small.** [Baseball-Reference](https://www.baseball-reference.com/friv/abs-challenges.shtml) counts 10,557 challenges in 2026: 2,328 strikes became balls, about 3,357 balls became strikes. *By arithmetic* that took 0.11 off walks and added 0.16 strikeouts. So it doesn't explain why walks rose.
+- **But 2026's called zone is another zone.** Top to bottom, as called: 22.6 inches, against 23.4 in 2025. The side edge is where it was, and much sharper (0.1 to 0.2 ft outside: 12.3 % called, 18.8 in 2025). This needs no recorded batter height, so it corrects 480b's "mostly recording" in part.
+- **2025 to 2026, walks +0.51 by the chain:** swings +0.28, calls +0.21.
+- **Did pitchers throw more strikes because of the umpires?** Not proven. The share over the plate has climbed since 2021 (67.4, 67.6, 68.4, 68.3, 69.2, 69.7) with no jump.
+- **Umpire and zone % must still share years:** the 0.9 points of zone % between the sets are worth 0.6 walks.
+
+**My pick: 2025 for both tables, 8.13 for walks.** 8.13 is already 2025's own value (8.16) and that of 2021-25 (8.16), so rule 447 holds: the line rests on five seasons, and only the tables rest on one, as map rule 7 allows after a rule change. 8.40 mixes in challenges the game doesn't have, and asks the build to miss its own tables by 0.26. The joined point (8.24) would pass either way, so nothing is lost by leaving it. **Against it:** one season's tables carry that season's luck, and the game will look a year old when 2027 comes.
+
+### 5. Runs and starters' innings: neither blocks
+- **Runs don't fall to the floor.** 4.44 on the joined point (481's swap: 4.30). The umpire adds about 0.16; swings and zone % take 0.05 to 0.07 each.
+- **Putting off contact by count is safe.** The danger is the other way: it adds about 0.15 runs (*arithmetic*), toward the 4.615 ceiling. Build it with its average held.
+- **Innings are mostly the hook.** Ours throw 87.3 pitches a start, MLB 85.1 in 2025 and 83.2 in 2026; pitches a batter are nearly the same (3.86, MLB 3.89). One number, `CPU.pull.hook.at`.
+- **Fix it after the join, as its own small step, and rule its line first.** At 1.0 instead of 1.04, innings go from 5.30 to 5.20 and runs hold (4.42). That is nearer MLB's 5.1, and yet it **misses today's line** (5.257 at the least), because that line is drawn around our own value. So the line must move to MLB before the hook can.
+
+### 6. What everyone missed
+1. **Swings by pitch type.** No step has it, and it's worth about 0.4 strikeouts.
+2. **The umpire leans to one side.** Called strikes just off the edge, 2025: right-handed batters 41.5 % away and 24.8 inside; left-handed 27.1 and 21.5; over the top 18.7, under 13.4. Ours are about 29 everywhere. It probably matters for the platoon edge, 4c (*hypothesis*).
+3. **`war.js`'s framing** compares catchers by distance without the count. Small, but an umpire by count makes it wrong; mend it in the joined step.
+4. **Whiffs by place: keep in R2.4,** after swings by pitch type, before hanging pitches (which read whiffs over the middle) and before 4c. Its parts nearly cancel in strikeouts, so it isn't urgent.
+5. **Bigger swings when ahead: wait for R2.5b.** It's contact, and it pushes runs up.
+
+### Not verified
+- No properly fitted point. Mine are crude, and 104 to 109 have been used many times, so their numbers are flattered.
+- 4b4's eight place gates, only by my own method. The joined point: called strikes off two edges 0.0, off one +1.3, just inside a corner -1.7 against 2025; **swings off two edges -2.3, over 4b4's limit of 2.** The build must check this first.
+- Challenge flips by direction are inferred from who asked. mlb.com couldn't be reached, so the rule's exact zone isn't confirmed.
+- Where the other 0.24 lost strikeouts went. Two-strike calls just inside the edge are my first suspect (*hypothesis*).
+- The test suite: not run, since `js/` is unchanged.
+
+**How to test:** `tools/lib/audit/r24-04b3/reader/out/`: `truth.txt`, `whiffmech.txt`, `arms.txt`, `arms-layers.txt`, `arms-MT.txt` (MJr is my joined point), `chance.txt`, `chance-MT.txt`, `years5.txt`, `walks26.txt`. The points are in `reader/points/`, the mechanisms in `reader/mech.py`.
+**Claude's defaults:** the order of steps, the years, the mechanisms and their numbers, the chances.
+**Seasons played:** 104 to 109 only.
+**Next:** the architect's ruling on the three flags, then the joined step's rule, written before any season.

@@ -1,0 +1,3 @@
+B      whiffs 24.48, MLB at the same places 24.71; less MLB by count -3.0 +0.3 +1.8 -2.5 +1.0 +1.2 -1.0 +1.4 +0.5 -0.5 +0.7 -1.0 | swings a batter 1.871, with two strikes: swings 61.6 %, whiffs 24.55; strikeouts looking 21.1 %, MLB 23.4
+MUS    whiffs 24.32, MLB at the same places 24.56; less MLB by count -3.0 +0.4 +1.9 -2.5 +1.0 +1.4 -1.0 +1.2 +0.4 +0.9 +1.0 -0.9 | swings a batter 1.861, with two strikes: swings 60.3 %, whiffs 24.22; strikeouts looking 21.4 %, MLB 23.4
+MJ     whiffs 24.20, MLB at the same places 24.45; less MLB by count -3.0 +0.3 +1.9 -2.4 +1.0 +1.3 -1.0 +1.3 +0.5 -0.7 +0.7 -1.0 | swings a batter 1.871, with two strikes: swings 60.5 %, whiffs 24.24; strikeouts looking 21.2 %, MLB 23.4

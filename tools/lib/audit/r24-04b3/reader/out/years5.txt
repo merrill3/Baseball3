@@ -1,0 +1,20 @@
+                                                         2021     2022     2023     2024     2025     2026
+walks                                                    8.37     7.94     8.38     7.95     8.16     8.65
+walks in plate appearances with an automatic ball        0.00     0.00     0.12     0.07     0.05     0.04
+strikeouts                                              23.38    22.53    22.85    22.71    22.37    22.30
+first-pitch strikes                                     60.66    61.42    61.72    62.53    62.10    61.54
+side edge, in past the zone                              1.11     0.91     0.73     0.85     0.39     0.31
+top edge as called, ft                                   3.45     3.47     3.45     3.49     3.48     3.37
+bottom edge as called, ft                                1.49     1.50     1.50     1.51     1.53     1.49
+over the plate by the sides alone                       67.36    67.60    68.43    68.27    69.22    69.71
+   its first half                                       67.20    67.35    68.42    68.06    69.37    69.63
+   its second half                                      67.52    67.86    68.44    68.48    69.06    69.79
+swings                                                  47.33    47.82    47.46    47.91    47.69    47.57
+takes just off a side called strikes                    37.83    33.73    30.22    31.92    23.74    17.48
+called strikes, side, ft 0.3-0.2 in                     97.57    97.90    97.87    98.20    97.65    99.45
+called strikes, side, ft 0.2-0.1 in                     93.72    93.50    92.61    93.70    91.27    96.35
+called strikes, side, ft 0.1-0 in                       83.84    81.94    80.26    81.97    73.91    79.93
+called strikes, side, ft 0-0.1 off                      62.15    58.71    54.03    56.24    45.26    35.77
+called strikes, side, ft 0.1-0.2 off                    35.72    30.29    25.51    28.15    18.78    12.27
+called strikes, side, ft 0.2-0.3 off                    14.06    10.41     8.33     9.40     4.93     2.31
+called height, top to bottom, in (free of where the ball is recorded)  23.51   23.63   23.48   23.73   23.39   22.61

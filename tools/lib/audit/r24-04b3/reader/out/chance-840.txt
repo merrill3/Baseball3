@@ -1,0 +1,2 @@
+MJr     every line  79 %; the tight ones: use SP FF 92, use SP SI 95, K% 96
+MZS     every line   0 %; the tight ones: BB% 0, whiff CU 63, whiff FF 72, whiff CH 86, SP whiff CH 86, whiff ST 89, RP busiest 93, SP whiff CU 94, RP whiff FF 95

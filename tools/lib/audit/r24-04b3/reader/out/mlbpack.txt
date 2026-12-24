@@ -1,0 +1,6 @@
+2021 8 files, hashes right 712320 pitches 180288 batters: walks 8.37 strikeouts 23.38 hit 1.17; automatic calls 2468
+2022 8 files, hashes right 710210 pitches 181112 batters: walks 7.94 strikeouts 22.53 hit 1.13; automatic calls 1670
+2023 8 files, hashes right 720684 pitches 183105 batters: walks 8.38 strikeouts 22.85 hit 1.15; automatic calls 2739
+2024 8 files, hashes right 711899 pitches 181388 batters: walks 7.95 strikeouts 22.71 hit 1.11; automatic calls 2387
+2025 8 files, hashes right 712528 pitches 181724 batters: walks 8.16 strikeouts 22.37 hit 1.06; automatic calls 2444
+2026 8 files, hashes right 716792 pitches 182539 batters: walks 8.65 strikeouts 22.30 hit 1.16; automatic calls 2309
