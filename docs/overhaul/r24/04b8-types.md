@@ -29,3 +29,32 @@ For 1 and 2 the average miss is at most half of today's, and no type ends farthe
 
 ## The trial
 As 4b5's: plan, rule and predictions pushed before the first season; the way of choosing a point first; fit on 104 to 109, at most six rounds; one frozen point, read once on **269 to 280**; the judge's seeds are **281 to 304**. If nothing passes, name the line and the lever, and stop.
+
+---
+
+# The second trial (Dec 24, 2026; report 485)
+
+**What changes from the first trial, all of it written here before a season is played** (`state.md` 484c). Everything not named here stands as above and as in `tools/lib/audit/r24-04b8/plan.md`.
+
+## The mechanism
+The first trial's, unchanged: a lean and a take by type, a third number for two-strike sinkers. **One addition: hitters' accuracy by strikes.** At like places ours miss 1.9 points too seldom with no strikes, 1.1 too often with one, 0.9 too often with two (484b; the same pattern by a second method, `architect/strk.py`). `SWING.twoStrike[0]` (0.80) may move, and one number for one strike comes in beside it (today that is 1). No strikes stays at 1; `reach` by type holds the level.
+
+**Start from** the first trial's point with sliders' `reach` 1.0085 and `twoStrike` 0.77 (484b played it). Fit on **104 to 115**, at most five rounds.
+
+## The rule: five changes
+1. **New gates: whiffs a swing with no, one and two strikes,** at like places and types, MLB 2024-25: the average miss at most half of today's, none farther than today beyond noise.
+2. **The walk spread: 1.75 to 2.76** (MLB's lowest season less two standard errors; today's room above).
+3. **The spread of strikeouts between pitchers,** drawn around our own engine the same way: the same form, worked out from MLB's seasons before the fit.
+4. **The six-type ground-ball average: 0.12.** The eight-type one stays 0.10.
+5. **Strikeouts looking against MLB 2025's 5.15,** the year the umpire is set to.
+
+**Every other line stands, sliders' whiffs too.** Printed, not judged: called strikes by side of the plate; sinkers off the zone with two strikes by the reader's own method (they may be 3.4 low); whiffs by place.
+
+**The noise check** (charter 5.6): today's engine against itself passes at least 90 % on every line this step isn't meant to move. Name the lines left out and why.
+
+**Known before the start:** strikeouts in all may land near 22.1 (MLB 22.4). If the swinging half is right (17.16) and the looking half is no worse than today, that is the umpire's step (4b11), not this one's.
+
+## The read
+**24 seasons a side, seeds 305 to 328, once.** The build's judge keeps 281 to 304. Freeze a point only if the tool gives it 85 % or more at 24 seasons on 104 to 115; if none does, say what holds it down and stop without the read.
+
+**If it passes:** rehearse the build's guards on the point (tests, both ladders, worth, old save, season time), naming each moved value and whether it moved toward MLB.

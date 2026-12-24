@@ -11121,3 +11121,12 @@ The methods; both mends; the limits in part 2; leaving t1 to t3 out of the noise
 **How to test:** `tools/lib/audit/r24-04b8/reader/`: the head of each script says how to run it. Results in its `out/`: `same`, `match`, `sit`, `ground`, `self-24`, `self-12-all`, `next-*`, `whiff`, `whiff-when`, `who`, `looking`, `edges`, `umpside`, `sliders`.
 **Seasons played:** 104 to 109 and 122 to 127, four arms (today, the point, the slider mend, the two-strike mend). No others.
 **Next:** the architect rules on the four flags.
+
+## 484c. The architect's ruling on 484b: one more trial, with misses by strikes in it (Dec 24, 2026)
+- **Checked here, a third method** (MLB's 2024-25 swings on a grid of type and place, 4b5's engine on seeds 238 and 251, `architect/strk.py`): ours less MLB with no, one and two strikes, against their own average, -2.1, +1.3 and +0.8 points. The reader is right: it is *when*. **One strike is as far off as two,** so `twoStrike` alone would mend half of it; a number for one strike comes in with it.
+- **Why in this step:** swinging strikeouts are one of its own gates, `reach` is refitted here anyway, and 4b9's lever can't reach this fault. 4b9 stays its own step.
+- **The four flags:** `twoStrike` may move: yes. The walk spread: 1.75 to 2.76, the reader's band; mine had no floor worth the name, and that was my mistake. Ground balls: 0.10 stays, 0.12 for six types. The umpire's side of the plate: **new step 4b11.**
+- **One line changed before it could bite:** the spread of strikeouts between pitchers is drawn around our own engine as the walk spread was, so it gets MLB's band now.
+- **Nothing is judged again:** 484 stays a miss. The second trial reads 24 new seasons (305 to 328), and it goes on only from a point with 85 % or more.
+- **If this trial misses too,** 4b8 isn't simply tried again: the third-try rule's doors are read first (`part1-charter.md` 5.11 R2).
+- **My prediction:** passes, 65 %. The main risk: runs (4.48 in the reader's play) or strikeouts in all drifting low while whiffs by strikes are put right.
