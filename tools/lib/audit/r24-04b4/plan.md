@@ -69,3 +69,15 @@ Never played: 79 to 90, 97 to 99, 122 and up. The build's judge: 233 to 256.
 - **Round 1 puts all eight gates inside, and misses walks (9.40, ceiling 8.75), first-pitch strikes (59.2, floor 61.25), starters' innings and the spread of walks.**
 - **The arithmetic was right about it** (walks +1.06 against +1.02 played), so it now has a chain through the counts (`chain.py`) and a search of the room inside the gates (`room.py`, `out/room.txt`). It says **no point holds both**: with every gate inside its limit walks rise at least 0.66 (allowed 0.37) and first-pitch strikes fall at least 1.25 (allowed about 0.5).
 - **Rounds 2 and 3 are therefore the two ends, to check that with seasons.** Round 2: every gate inside, the fewest walks. Round 3: walks and first-pitch strikes inside, the smallest worst gate. This goes past the 70 % of section 5 on purpose: at 70 % the arithmetic finds no point at all. Round 4 is what the seasons of 2 and 3 say is best by section 6.
+
+## The freeze (before any season of 110 to 121)
+| Round | `callRound`, `callOut`, `eyeRound`, `eyeOut`, `takeAll` | Lines missed on 104 to 109 | Chance at twelve seasons |
+|---|---|---|---|
+| 1 | 0.394, -0.008, 0.924, 0.125, 1.24 | 4: walks 9.40, first-pitch strikes 59.2, starters' innings, spread of walks | 0 % |
+| **2, frozen** | 0.422, 0.012, 0.9, 0.118, 1.247 | 3: walks 9.02, first-pitch strikes 59.9, starters' innings | 0 % |
+| 3 | 0.438, 0.019, 1.038, 0.138, 1.005 | 5: gates 2, 4, 5, 7b; sweepers' whiffs | 0 % |
+
+- **Two rounds in a row added nothing, so fitting stops at three (section 6, rule 3); round 4 isn't played.** Between the two ends the arithmetic misses both sides, and it has been within 0.05 on walks and 0.4 on every gate but 3 (0.6).
+- **Round 2 is frozen by section 6, rule 2 (fewest lines missed): `point.json`. It is expected to fail** on walks, first-pitch strikes and starters' innings.
+- Next: 110 to 121 once for today and once for the point.
+- **After the verdict, one diagnosis on spent seasons, not a round and not a point:** the arithmetic on pitches thrown with step 4b2's frozen aim (a probe of its `point.json`, seeds 104 and 105), to name the lever that is missing. The aim may not move in this step and can't rescue this verdict.

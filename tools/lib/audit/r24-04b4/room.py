@@ -1,9 +1,9 @@
 # The room inside the gates against walks. A quadratic surface in the five numbers is fitted to 160 points of the arithmetic (chain.py), then searched: for each ceiling on the rise in walks, the point whose worst gate is smallest against its limit
-# (7a, 7b: today's own miss), and the point with the smallest sum of squares.   python3 room.py PIT_DIR SEED FP RISE ... [--add={...}] [--walks=0]      FP: how far first-pitch strikes may fall; walks: seasons less arithmetic
+# (7a, 7b: today's own miss), and the point with the smallest sum of squares.   python3 room.py PIT_DIR SEED FP RISE ... [--add={...}] [--walks=0]  --base=WALKS,K,FIRST --lim7=A,B: today's, for another arm's pitches (PROBE=, PIT=).      FP: how far first-pitch strikes may fall; walks: seasons less arithmetic
 import sys; args = sys.argv[1:]; B_ = [a for a in args if not a.startswith('--')]; O_ = dict(a[2:].split('=', 1) for a in args if a.startswith('--')); sys.argv = ['x', B_[0], B_[1]]; import chain as ch; from chain import *; from concurrent.futures import ProcessPoolExecutor
 LO, HI = np.array([.2, -.04, .4, 0, .7]), np.array([.65, .07, 1.3, .18, 1.25]); t0 = np.array([0, 0, 0, 0, 1.]); ADD = np.array([json.loads(O_.get('add', '{}')).get(g, 0.) for g in GI] + [float(O_.get('walks', 0)), 0, 0])
 def ev(v): return np.concatenate([gates(v), np.subtract(chain(*rates(v)), b0)])
-b0 = chain(*rates(t0)); L2 = LIM.copy(); L2[6:] = abs(gates(t0))[6:] if 'lim7' not in O_ else [float(x) for x in O_['lim7'].split(',')]
+b0 = chain(*rates(t0)) if 'base' not in O_ else tuple(float(x) for x in O_['base'].split(',')); L2 = LIM.copy(); L2[6:] = abs(gates(t0))[6:] if 'lim7' not in O_ else [float(x) for x in O_['lim7'].split(',')]
 def ph(V): x = (V - LO) / (HI - LO) * 2 - 1; return np.concatenate([np.ones((len(x), 1)), x] + [x[:, [i]] * x[:, [j]] for i in range(5) for j in range(i, 5)], 1)
 if __name__ == '__main__':
     r = np.random.default_rng(3); V = LO + (HI - LO) * r.random((160, 5))
