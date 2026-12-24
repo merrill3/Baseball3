@@ -9909,3 +9909,8 @@ And for (c): walks 7.85 to 8.15 (70 %); runs inside the line (85 %); hit batters
 - **The walk count for any new judge is ruled now, before its seasons: MLB without intentional walks, 2021 to 2025, 8.13 %** (the engine has none; 2026's zone was smaller). **Said openly: this is an easier line at the low end** (the floor falls from 7.79 to about 7.66), and the missed point would have cleared it. So it doesn't reopen 479, and the owner is told.
 - **Chance that 4b5 passes:** the reader 40 %, mine 45 %. Judgment, not measured. The corners' walks (+0.16 ± 0.14) are a lead only.
 - **Also for 4b5:** `inside` came from an owner's pick (C-b, Session 37) and the point nearly turns it off; hit batters on wild pitchers read 3.9 per 1,000 pitches (MLB 2.9).
+
+## 479d. The owner's OK, and step 4b4 sent (Dec 24, 2026)
+- **Owner's OK** ("Okee", to: round the strike zone's corners to match MLB, then give the aim one more measured try, built only if it passes everything). 4b4 and 4b5 are in the map.
+- **479c corrected:** it said "true distance". That alone leaves called strikes off two edges at 10 % (MLB 2) and swings at 40 % (MLB 29). MLB's zone is rounder, so the brief allows a corner radius for each, with the hitters' swing level refitted (`04b4-corners.md`).
+- Sent: MLB's targets and the trial, one session, report 480. Then a second reader (480b), then the build.
