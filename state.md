@@ -12050,3 +12050,114 @@ So the tool gives mend c 74 % on all 20 seasons, but only 26 % from the 12 new o
 3. **The bar.** 85 % on seasons a point was chosen on turned out to be 42 % on new ones, so that number told us little. The try is checked first on 329 to 352 (spent, never fitted on): no line missed, strikeouts at 21.95 or more, looking at most 0.08 under today, and at least **75 %** by the tool from those 24 alone. If the check fails, one mend is allowed and one check on new seeds, 401 to 424. Then the read or a stop. No limit of the rule moves.
 4. **4b11 isn't counted on for strikeouts.** Against 2025 the umpire is worth -0.05 (484b said 0 to 0.1; 490's pick is dropped). It mends where strikes are called, by side and height.
 5. **New step 4b9b, misses by height and pitch type,** after 4b9 and before 4b12. MLB's hitters miss a four-seamer just inside the low edge 9 % of the time, ours 26; slow pitches go the other way. It is the largest gap found here and no line reads it. Measured first, beside the second try (`docs/overhaul/r24/04b9b-height.md`, report 493).
+
+## 492. Step 4b9, the second trial: no line missed on any season, but the mend's check stops at 72 % where 75 was needed, so the read wasn't played (Dec 24, 2026; a cloud session on `claude/r24-04b9-trial2`)
+**Verdict: stopped at the check, as the brief says. It isn't a pass, and it isn't a failed read.** The try failed its check on strikeouts (21.91, 21.95 needed) and on the tool (70 %). The one mend put strikeouts right. On fresh seeds it then held three of the four conditions; **the fourth, the tool from those 24 seasons alone, gave 72.4 % against 75.** 377 to 400 are unplayed, nothing is frozen, `js/` is unchanged.
+
+🚩 **To rule:**
+1. **What next for this point (`second/mend.json`)?** My pick: let it be read once on 377 to 400 as it stands, no number moved. That needs your ruling, because by the brief this trial ends here.
+   - *For:* on the check's fresh seeds it missed no line and every strikeout condition held. On all 72 seasons together the tool gives it 96 %.
+   - *Against:* 48 of those 72 were used to fit it, and a point flatters itself there. The condition was written before the seasons, and I'm asking only after it failed.
+2. **The 75 % condition is itself close to a draw.** I ran the same tool on 24 random picks of 24 out of the mend's 72 seasons: it gave 52 to 95 %, and under 75 in 7 of 24. So it stops a point like this about 3 times in 10. I didn't loosen it. For later steps I'd keep the bar but give it 48 seasons.
+
+### 1. The four conditions
+| | Needed | The try, 329 to 352 | The mend, 329 to 352 (fitted on) | The mend, 104 to 127 (fitted on) | **The mend's check, 401 to 424** |
+|---|---|---|---|---|---|
+| Lines missed | none | none | none | none | **none** |
+| Strikeouts, % (today) | 21.95 | **21.914** (22.159) | 21.952 (22.159) | 22.087 (22.234) | **22.098** (22.230) |
+| Looking, less today | -0.08 | -0.027 | -0.010 | -0.019 | **-0.027** |
+| The tool | 75 % | **70.2** | 77.9 | 90.2 | **72.4: fails** |
+| Verdict | | fails | | | **fails** |
+
+**The read: not played,** so there is no read to set beside the check, and the build's guards were not rehearsed.
+
+**What holds the tool down on 401 to 424:** swings put in play off the zone, too few for two types. Four-seamers miss by 1.28 points (limit 1.49), curves by 0.85 (limit 1.00). Each line alone gets 87 to 88 %. Both limits hang on today's own gap, and on these seeds today's sat lower than before (curves 0.56; 0.71 on 329 to 352), so the limits came down with it. Strikeouts no longer hold anything back.
+
+### 2. The mend
+| | First trial | The try | **The mend** |
+|---|---|---|---|
+| `SWING.fairShare.one`, x the fair part with one strike | none (1) | 0.989 | **0.989** |
+| `SWING.fairShare.two`, the same with two | 0.9455 | 0.9455 | **0.9356** |
+| `SWING.oneStrike`, the spread | 1.0534 | 1.0581 | **1.0581** |
+| `TYPE.FF.lift`, degrees | 6 | 6.2 | **6.2** |
+
+- **One number moves from the try.** With two strikes the try's hitters fouled off 0.41 points too few of the balls they met. The mend leaves at most 0.1. It moves strikeouts toward MLB for a true reason. I left two-strike misses alone; they are already 0.3 to 0.5 too many.
+- **It took two settings.** The first (`two` 0.9324, `one` 0.9831) gave strikeouts of 22.08 and 22.19 but put too few swings in play (49 % of today's gap on 104 to 127, limit 50). I took about half back. Both were written down before they were played.
+- **Four-seamers' `lift` did its job:** their ground balls are at or under today's to 0.1 on every block (-0.2, +0.1, -0.2; the first trial's point +0.18).
+
+### 3. Against MLB, on the check's fresh seeds (401 to 424)
+| | Today | **The mend** | MLB, or the line |
+|---|---|---|---|
+| Misses by place, average gap | 100 | **46 % of today's** | at most 50 |
+| Fouls by type; in play by type | 100 | **41; 54 %** | at most 50; 60 |
+| By strikes: fouls; in play | 100 | **15; 35 %** | at most 50 |
+| Strikeouts, % of batters | 22.23 | **22.10** | 22.40 (line 21.87 to 22.93) |
+| Swinging; looking | 17.40; 4.83 | **17.30; 4.80** | looking 5.15 in 2025 (line from 4.73) |
+| Runs a team-game | 4.47 | **4.49** | 4.29 to 4.62 |
+| Home runs; walks, % | 1.150; 8.51 | **1.155; 8.46** | 1.04 to 1.24; 7.38 to 8.88 |
+| BABIP; whiffs a swing | .2916; 25.15 | **.2924; 25.17** | .2859 to .2973; 24.16 to 26.13 |
+| Ground balls by type, average miss; six types | 1.46; 2.38 | **1.38; 2.32** | at most 1.56; 2.50 |
+
+By strikes, ours less MLB at like places, points (none, one, two):
+
+| | Today | **The mend** |
+|---|---|---|
+| Fouls of contact | +2.20, +1.15, -1.04 | **+0.44, -0.23, +0.02** |
+| In play a swing | -1.70, -1.13, +0.48 | **-0.49, -0.14, -0.47** |
+
+### 4. Printed, not judged
+**Misses by height and type** (for 4b9b), % of swings over the plate, today to the mend (MLB 2025):
+
+| | High, just off | High, just in | Low, just in | Low, just off |
+|---|---|---|---|---|
+| Four-seamers | 34.7 to 35.4 (41) | 22.0 to 24.1 (29) | 23.5 to **25.8** (9) | 35.9 to **37.2** (16) |
+| Sinkers | 23.7 to 26.5 (35) | 12.5 to 14.5 (25) | 13.3 to 15.7 (15) | 24.8 to 28.7 (28) |
+| Sliders, sweepers | 41.2 to 41.0 (35) | 25.2 to 27.6 (31) | 25.0 to 28.5 (31) | 42.6 to 43.7 (47) |
+| Changeups, splitters | 38.9 to 38.0 (26) | 21.9 to 24.3 (19) | 22.0 to 25.3 (32) | 40.2 to 40.8 (46) |
+
+Most cells near MLB. Low four-seamers go 1 to 2 points farther away, and changeups and splitters just inside the high edge 2. 4b9b starts from there.
+
+| By type | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| Runs a 100 pitches for the hitters, today | 0.24 | -0.08 | -0.02 | -0.28 | -0.21 | -0.07 | 0.14 | -0.15 |
+| **The mend** | 0.11 | -0.03 | 0.00 | -0.11 | -0.20 | -0.02 | 0.31 | -0.14 |
+| MLB 2024-26 | -0.04 | -0.23 | -0.05 | -0.14 | -0.08 | 0.21 | 0.11 | -0.17 |
+| Hits a ball in play, %, today | 32.9 | 32.7 | 31.1 | 32.7 | 30.4 | 30.7 | 32.4 | 32.9 |
+| **The mend** | 32.6 | 32.9 | 31.1 | 33.2 | 30.6 | 31.0 | 32.9 | 33.1 |
+| MLB 2024-25 | 32.7 | 32.9 | 32.2 | 31.6 | 30.6 | 32.9 | 30.1 | 30.6 |
+| Exit speed, today | 86.3 | 85.9 | 87.2 | 87.4 | 86.8 | 88.0 | 87.3 | 87.2 |
+| **The mend** | 86.1 | 85.7 | 87.4 | 87.5 | 86.8 | 88.1 | 87.4 | 87.4 |
+| MLB 2024-25 | 90.9 | 89.3 | 88.0 | 87.4 | 85.6 | 87.5 | 86.1 | 86.8 |
+
+**What gets worse:** changeups' run value (0.14 to 0.31; MLB 0.11), as the reader said it would; strikeouts, 0.13 farther from MLB than today's; swings put in play off the zone for four-seamers (0.30 to 1.28 points off) and curves (0.56 to 0.85).
+
+### 5. Predictions
+| | Said | Got |
+|---|---|---|
+| The try's strikeouts on 329 to 352 | 21.91 | 21.914 |
+| No line missed; looking holds | 75; 60 % | yes; yes |
+| The tool at 75 or more; all four conditions | 30; 20 % | no; no |
+| The mend's first setting: tool 76 to 84 % on 329 to 352 | | **no,** 66 |
+| Its second: strikeouts 22.00 and 22.11; tool 77 % | | 21.95 and 22.09; 77.9 |
+| The mend's check passes | 50 % | **no** |
+| On it: strikeouts; the tool; looking; no line missed | 75; 60; 95; 85 % | yes; **no;** yes; yes |
+
+### Claude's defaults
+- How the four conditions are read: unrounded, 30,000 draws, seed 1; written before the first season.
+- **`four.py` first read strikeouts from a print with two decimals.** I found it when the mend sat at 21.95 on 329 to 352, and made it read the exact number: 21.9516, so it held, by 0.0016. No verdict changed.
+- One mend allowed two settings of its numbers on the fitting seasons, and one check. If you read "one mend" as one setting, the second is one too many. The check on 401 to 424 was played once.
+- The mend leaves two-strike misses alone, though more of them would bring strikeouts more cheaply.
+- `rule2.json` is the first trial's rule with only the title and the seeds changed.
+- Flag 2's draws were run after the verdict, on stored seasons.
+- `docs/plan.md` untouched; it is the architect's at the merge.
+
+### Not verified
+- **The read and every guard:** ladders, worth, old save, season time, `gametest`, on this point.
+- The 96 % leans on 48 fitting seasons. The only fresh ones are 401 to 424.
+- MLB's rows in part 4 are copied from 490 and 491's tables; I counted none again.
+- Contact off the zone against MLB (`contact9.py`) and the spread between hitters weren't printed: the first needs MLB's pitch files, which aren't in the repo.
+- No independent reader has checked this; how it plays or looks to a person.
+
+**How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b9/second/rule2.json --trial=401-424 --head=chead --build=cbuild` prints the lines; the same with `chance`, `--seeds=401-424`, `--trials=30000 --quick` gives the 72.4 %. `second/plan.md` has every round as it was written. `second/mkpoint2.py` makes a copy of the game with the point in it.
+**Seasons played:** the try on 329 to 352; two settings of the mend on 104 to 127 and 329 to 352; both engines on 401 to 424 (now spent). **353 to 400 are unplayed.**
+**Next:** the architect rules on flag 1.

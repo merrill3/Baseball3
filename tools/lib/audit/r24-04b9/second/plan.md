@@ -55,3 +55,7 @@ I wrote this reading down because 0.01 decided the first read.
 **`m2`, played on the 48 fitting seasons: all four conditions hold on both blocks.** 329 to 352: strikeouts 21.9516 (today 22.1594), looking -0.010, the tool 77.9 %. 104 to 127: 22.087 (22.234), looking -0.019, 90.2 %. No line missed. Swings in play by strikes at 28 and 38 % of today's.
 - *Said plainly:* on 329 to 352 strikeouts hold by 0.0016. `four.py` first read them from the judge's print, which has two decimals; I promised not to round, so it now reads them unrounded (`exact.py`). The first check fails either way (21.914).
 - **`mend.json` is `m2`.** It is checked once on 401 to 424, today's engine beside it (`chead`, `cbuild`), by the same four conditions. *My chance that it passes: 50 %.* Strikeouts over 21.95: 75 %; the tool at 75 or more: 60 %; looking: 95 %; no line missed: 85 %. No third setting.
+
+**The mend's check, 401 to 424 (`check2*.txt`): fails, on the tool alone.** No line missed; strikeouts 22.098 (today 22.230); looking -0.027; **the tool 72.4 %, 75 needed.** Two lines hold it down: swings put in play off the zone, four-seamers 1.28 (limit 1.49) and curves 0.85 (limit 1.00). By the brief I stop: 377 to 400 are not played, no point is frozen, the guards are not rehearsed.
+
+**After the verdict, from stored seasons only (information, not a condition):** all 72 seasons of the mend together (`all72*.txt`): no line missed, the tool 96 %. The same tool on 24 random subsets of 24 of those 72 (`swing75.txt`): 52 to 95 %, 7 of 24 under 75.
