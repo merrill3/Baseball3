@@ -3,7 +3,7 @@
 # What is left is taken from the dials, a group at a time and each by as little as it takes. The engine's (bat speed, attack angle, where and in which direction the ball is met) never give way.
 import os,sys,math,numpy as np,motion as M
 from limits import L as LIM
-ORDER=(('wrap','bat'),('hands','dip','fold','bar'),('kick',),('back','gather','sep','sink','early'),('tilt',),('crouch',),('angle','stride'),('feet',))      # looks give way first, the stance last (card 2c)
+ORDER=(('wrap','bat'),('high','settle','hold'),('hands','dip','fold','bar'),('kick',),('back','gather','sep','sink','early'),('tilt',),('crouch',),('angle','stride'),('feet',))      # looks give way first, the stance last (card 2c)
 PLAIN={**{k:M.SWING_STYLE[k] for g in ORDER for k in g},'tilt':32.6}; T=np.concatenate([np.arange(-1.05,-.2,.06),np.arange(-.2,-.005,.03),np.arange(0,.075,.015),np.arange(.08,.121,.04),np.arange(.16,.8,.08)]); _s=np.linspace(0,1,9)[:,None]
 def gap(a,b,c,d):                              # shortest distance between two segments
     p=a+(b-a)*_s; e=d-c; k=np.clip((p-c)@e/(e@e),0,1)[:,None]; return math.sqrt((((p-c)-k*e)**2).sum(1).min())

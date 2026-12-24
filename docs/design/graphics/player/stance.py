@@ -11,6 +11,7 @@ MID=3.8                                        # from the ball of the foot back 
 B0=np.array([3,-13.5,0.]); BYAW=-5.
 SHARE=.53                                      # hips between the feet at contact, back foot 0, front foot 1: .52 in the Miami study, .58 in the weight shift the owner liked
 _m=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'measured_swing.json'))); KT=np.array(_m['t'])/1000
+OVER,DRAG=9.,14.                               # inches the hips come forward, and the back toe after them, in a plain finish: by eye (MLB's feet stop at contact, the study at .2 s)
 def pulled(depth): return 2+.708*(depth-30.8)  # MLB 2026, 209 batter-sides: .7 of a degree more to the pull side for each inch further out front (r .56)
 def geometry(q):                               # where the feet, the hips and the ball are at the stance, at release and at contact
     w,a=q['feet'],q['angle']*D; ub=np.array([math.sin(BYAW*D),-math.cos(BYAW*D),0]); big=B0+.5*face(BYAW)-1.4*ub      # the big toe is on the inner edge of the shoe
@@ -21,7 +22,7 @@ def geometry(q):                               # where the feet, the hips and th
     h0=np.array([.5*(mb[0]+mf[0])-1.3,mb[1]+7.73+.189*s0]); f2=F2+MID*face(lyaw); b2=B0+bslide; d=q['depth']-30.8
     hc=b2[1]+SHARE*(f2[1]-b2[1])+q['shift']+.35*d; return dict(fy=fy,lyaw=lyaw,F0=mf,F1=F1,F2=F2,b2=b2,h0=h0,hc=hc,ball=np.array([31.9,h0[1]+q['depth'],0]),far=far)
 _C={}
-def key(q,ks=('feet','angle','depth','stride','shift','crouch','kick','back','sink')): return tuple(q[k] for k in ks)
+def key(q,ks=('feet','angle','depth','stride','shift','crouch','kick','back','sink','settle','hold')): return tuple(q[k] for k in ks)
 def base(q):                                   # tracks over the study's own clock
     k=key(q)
     if k in _C: return _C[k]
@@ -30,15 +31,16 @@ def base(q):                                   # tracks over the study's own clo
     lo=min(F0[1],F1[1])-1.8; K=[(-1.05,F0[0],F0[1]),(-.78,F0[0],F0[1]),(-.6,F0[0]+.6*(F1-F0)[0],lo+.35*(F0[1]-lo)),(-.49,F1[0],lo),(-.40,.55*F1[0]+.45*F2[0],lo+.28*(F2[1]-lo)),(-.30,.15*F1[0]+.85*F2[0],lo+.76*(F2[1]-lo)),(-.235,F2[0],F2[1]),(.8,F2[0],F2[1])]
     ff=Pch([a[0] for a in K],np.array([a[1:] for a in K]),axis=0); yw=Pch([-1.05,-.78,-.42,-.17,0,.06,.2,.34,.8],[g['fy'],g['fy'],.7*g['fy']+4,.25*g['fy']+.75*g['lyaw']-4,g['lyaw'],g['lyaw']+9,g['lyaw']+14,g['lyaw']+18,g['lyaw']+22])
     def front(t): t=min(.8,max(-1.05,t)); y=float(yw(t)); m=ff(t); return np.array([m[0],m[1],S['ff'](t)[2]])+MID*face(y),y
-    back=lambda t:np.array([*(B0+(g['b2']-B0)*step(t,-.14,.03))[:2],0.])+[-.4*step(t,.02,.2),2*step(t,.02,.2),0]
+    late=lambda t,d=0:step(t,.13+q['hold']+d,.56+q['hold']+d)      # the finish: the body rises over the front leg, and the back toe drags along behind it
+    back=lambda t:np.array([*(B0+(g['b2']-B0)*step(t,-.14,.03))[:2],0.])+[-.4*step(t,.02,.2),2*step(t,.02,.2)+DRAG*q['settle']*late(t,.04),0]
     # the back foot: heel about 59 degrees up at contact (its length seen from above halves); it turns less than the earlier swing's (MLB's reads about 0 +-15 toward the plate; 24 keeps the foot inside its limit from the hips)
     by=lambda t:float(np.interp(t,[-1.05,-.2],[BYAW,BYAW]) if t<-.2 else BYAW+29*step(t,-.2,.02)+56*step(t,.0,.22)); bp=lambda t:S['bp'](t)+9*step(t,-.12,0)*(1-step(t,.02,.16))
     p=lambda t:S['pelvis'](t); p0,pl,pc=p(-1.05)[1],p(-.47)[1],p(0)[1]; h0,hc=g['h0'],g['hc']; ld=h0[1]+(pl-p0)*.75
-    hy=lambda t:h0[1]+(p(t)[1]-p0)*.75 if t<-.47 else ld+(hc-ld)*(p(t)[1]-pl)/(pc-pl) if t<0 else hc+p(t)[1]-pc
+    hy=lambda t:h0[1]+(p(t)[1]-p0)*.75 if t<-.47 else ld+(hc-ld)*(p(t)[1]-pl)/(pc-pl) if t<0 else hc+p(t)[1]-pc+OVER*q['settle']*late(t)
     hx=lambda t:p(t)[0]+(h0[0]-p(-1.05)[0])*(1-step(t,-.65,-.25))
     T=np.arange(-1.05,.8001,.025); zs=np.arange(20,38.1,.4); z=[]; zm=[]
     for t in T:                                # how high the hips ride: both knees as near the study's bends as this base lets them, never further than the legs reach
-        a,o=S['py'](t),S['obl'](t); h=np.array([-math.sin(a*D),math.cos(a*D),0])*math.cos(o*D)+np.array([0,0,math.sin(o*D)]); c=np.array([hx(t),hy(t),0]); f,y=front(t); af=M.foot(f,y,S['fp'](t)); ab=M.foot(back(t),by(t),bp(t)); z0=p(t)[2]
+        a,o=S['py'](t),S['obl'](t); h=np.array([-math.sin(a*D),math.cos(a*D),0])*math.cos(o*D)+np.array([0,0,math.sin(o*D)]); c=np.array([hx(t),hy(t),0]); f,y=front(t); af=M.foot(f,y,S['fp'](t)); ab=M.foot(back(t),by(t),bp(t)); z0=p(t)[2]+2.2*q['settle']*late(t)
         def bend(A,s): r=np.linalg.norm((c+h*M.HIPW*s)[None,:]+zs[:,None]*np.array([0,0,1])-A,axis=1); return np.degrees(np.arccos(np.clip((r**2-M.THIGH**2-M.SHIN**2)/(2*M.THIGH*M.SHIN),-1,1))),r
         kf,rf=bend(af,1); kb,rb=bend(ab,-1); air=step(t,-.82,-.7)*(1-step(t,-.3,-.2)); s=step(t,.1,.5); reach=M.THIGH+M.SHIN-.25
         cost=(1-air)*((kf-np.interp(t,KT,_m["kneeF"]))/6)**2+((kb-np.interp(t,KT,_m["kneeB"]))/12)**2+((zs-z0)/(3-1.5*s))**2; i=int(cost.argmin()); z.append(zs[i])
