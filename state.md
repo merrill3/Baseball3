@@ -9897,3 +9897,15 @@ And for (c): walks 7.85 to 8.15 (70 %); runs inside the line (85 %); hit batters
 **How to test:** `cat tools/lib/audit/r24-04b2/reader2/corners-trial.txt` (the trials), `same.txt` (the replays), `walkcount.txt`, `gap.txt`, `first.txt`. No model seasons outside 104 to 109 were played, except replays of 113 and 120.
 **Files:** `tools/lib/audit/r24-04b2/reader2/` (scripts and what they printed). **Claude's defaults:** the years 2024-25 for swings and 2021-25 for walks; the trial copies; the chances above.
 **Next:** the architect's ruling, then the owner's question in part 6.
+
+## 479c. The architect's ruling on 479 and 479b: this aim point isn't built; the corners are a true fault; the owner is asked (Dec 24, 2026)
+- **The point isn't built.** It missed a line written before its seasons. The owner's one build (475a) was tied to a pass, so it is unspent, and the condition stands.
+- **479b's main finding holds in my own code** (`r24-04b2/architect/corners.py`, MLB 2025, 709,909 pitches). Within 0.3 ft of the zone, off one edge against off two: swings 44.4 against 28.5 %, called strikes on takes 15.7 against 1.4 %. Of breaking balls off the plate with two strikes, 34.6 % are off two edges. A fixed zone says the same (46.8 / 30.8, 21.9 / 2.4, 36.3).
+- **I re-ran the scoring on the saved seasons (105 of 106); I replayed no season.** The reader's two replays match.
+- **Matching hitters' swings by count isn't the cure for walks** (479b: -0.19 ± 0.18 in seasons). Step 4b3 is worth doing for its own sake, not to rescue the aim. What I told the owner before 479b, that the aim may only work together with it, is taken back.
+- **The proposal (*suggested*, waits for the owner), two steps instead of the reader's one,** so that a fault of its own is judged on its own:
+  1. **4b4, round corners:** hitters and the umpire see a pitch off two edges at its true distance, the same in every count. Own targets: swings and called strikes off one and two edges, against MLB.
+  2. **4b5, the aim once more, on top of it,** from `point.json`, with a tenth target for pitches off two edges. Measured first; built once only if one point meets every target; judged on seeds never read. If it misses, aim closes for R with its limit named.
+- **The walk count for any new judge is ruled now, before its seasons: MLB without intentional walks, 2021 to 2025, 8.13 %** (the engine has none; 2026's zone was smaller). **Said openly: this is an easier line at the low end** (the floor falls from 7.79 to about 7.66), and the missed point would have cleared it. So it doesn't reopen 479, and the owner is told.
+- **Chance that 4b5 passes:** the reader 40 %, mine 45 %. Judgment, not measured. The corners' walks (+0.16 ± 0.14) are a lead only.
+- **Also for 4b5:** `inside` came from an owner's pick (C-b, Session 37) and the point nearly turns it off; hit batters on wild pitchers read 3.9 per 1,000 pitches (MLB 2.9).
