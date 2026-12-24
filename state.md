@@ -12043,3 +12043,10 @@ So the tool gives mend c 74 % on all 20 seasons, but only 26 % from the 12 new o
 **How to test:** `tools/lib/audit/r24-04b9/reader/`: the head of each script says how to run it. Results in `out/`: `twostrike`, `split-*`, `gaps-point`, `gaps-point-25`, `years`, `slope`, `mend-a`, `mend-c`, `mends-k`, `tight`, `typeplace`, `high`, `tilt`.
 **Seasons played:** mends 36 of 36: a on 104 to 119, c on 104 to 111 and 116 to 127. Replays: 329 to 340. **353 to 376 are unplayed.**
 **Next:** the architect rules on the four flags.
+
+### 491a. The architect's ruling: the second try, and a new step for height by type (Dec 25, 2026, Korean time)
+1. **`SWING.fairShare.one`: yes.** The "no sixth" was the first trial's, to stop it growing before its read. This is a new try with a measured reason: with one strike the point puts too much in play and fouls too little.
+2. **Four-seamers' `lift` may follow,** up to 0.3 degrees, only to hold today's ground balls.
+3. **The bar.** 85 % on seasons a point was chosen on turned out to be 42 % on new ones, so that number told us little. The try is checked first on 329 to 352 (spent, never fitted on): no line missed, strikeouts at 21.95 or more, looking at most 0.08 under today, and at least **75 %** by the tool from those 24 alone. If the check fails, one mend is allowed and one check on new seeds, 401 to 424. Then the read or a stop. No limit of the rule moves.
+4. **4b11 isn't counted on for strikeouts.** Against 2025 the umpire is worth -0.05 (484b said 0 to 0.1; 490's pick is dropped). It mends where strikes are called, by side and height.
+5. **New step 4b9b, misses by height and pitch type,** after 4b9 and before 4b12. MLB's hitters miss a four-seamer just inside the low edge 9 % of the time, ours 26; slow pitches go the other way. It is the largest gap found here and no line reads it. Measured first, beside the second try (`docs/overhaul/r24/04b9b-height.md`, report 493).

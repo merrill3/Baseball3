@@ -41,3 +41,25 @@ Fit on **104 to 115**, at most six rounds in all. Freeze a point only if the too
 **If it passes:** rehearse the build's guards on the point: all tests, both ladders (seed 58), worth, old save, season time on seeds 1 to 3 beside today's engine on the same machine (the 90 s cap counts only where today's engine meets it). Name each moved ladder value and whether it moved toward MLB.
 
 **If nothing passes:** say which line, by how much, and which lever would free it. Refit nothing after the read.
+
+---
+
+# The second trial (Dec 25, 2026, Korean time; branch `claude/r24-04b9-trial2`, report 492)
+
+**What changes from the first, all of it written before a season is played** (`state.md` 490a, 491, 491a). Everything not named stands: the gates, every limit, the guards.
+
+## Start from
+The first trial's point, with the reader's mend c (`tools/lib/audit/r24-04b9/reader/mend-c.json`, `one.patch` on top of `trial.patch`): `SWING.fairShare.one` 0.989, `SWING.oneStrike` 1.0581; and `TYPE.FF.lift` 6.2 (at most 6.3; it only holds today's ground balls).
+
+## The order
+1. **Refit nothing.** Write and push your predictions.
+2. **The check:** the try on **329 to 352** (spent, never fitted on; today's side is stored). It goes on if all four hold: no line missed; strikeouts 21.95 or more; looking at most 0.08 under today; at least **75 %** by the tool from these 24 seasons alone.
+3. **If the check fails:** one mend, with the numbers already named here or in the first trial, nothing new. Fit it on 104 to 127 and 329 to 352; then check it once on **401 to 424**, both engines, same four conditions. If only strikeouts looking stops it, or that check fails too, stop and report.
+4. **The read,** once, on **377 to 400**, both engines, 24 seasons a side. Nothing is refitted after it.
+5. **If it passes:** rehearse the build's guards (all tests, both ladders on seed 58, worth, old save, season time on seeds 1 to 3 beside today's engine). Name each moved value and whether it moved toward MLB.
+
+**353 to 376 stay unplayed** for the build's judge. Mark the seeds used in `rule/seeds.json`.
+
+**Print, don't judge:** misses by height and type (4b9b starts from it), run value and hits a ball in play for changeups, contact by type (4b12).
+
+**A failed check is not a failed try;** a failed read is, and then the third-try rule decides (charter 5.11 R2).
