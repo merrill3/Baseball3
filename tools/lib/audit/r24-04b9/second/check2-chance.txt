@@ -1,0 +1,408 @@
+24 seasons 401-424, cbuild against chead; 30000 trials. The chance of each line alone, two-stage, at 6 / 12 / 24 seasons
+1 miss mean         45.72  head   100.00  [0.00, 50.00]  in   100.0 100.0 100.0
+1 miss inside, just off     4.79  head    15.24  [-15.86, 15.86]  in   100.0 100.0 100.0
+1 miss inside, just in     3.40  head     8.07  [-8.48, 8.48]  in   100.0 100.0 100.0
+1 miss outside, just off     3.56  head     5.82  [-6.69, 6.69]  in   100.0 100.0 100.0
+1 miss outside, just in     0.17  head     0.05  [-1.00, 1.00]  in   100.0 100.0 100.0
+1 miss low, just off     0.03  head     1.27  [-1.81, 1.81]  in   100.0 100.0 100.0
+1 miss low, just in     0.46  head     0.84  [-1.33, 1.33]  in    98.8  99.8 100.0
+1 miss high, just off     3.97  head     4.72  [-5.46, 5.46]  in   100.0 100.0 100.0
+1 miss high, just in     6.42  head     7.07  [-7.46, 7.46]  in   100.0 100.0 100.0
+1 miss off two edges     0.90  head    12.29  [-13.26, 13.26]  in   100.0 100.0 100.0
+1 miss just inside a corner     0.07  head     7.36  [-7.63, 7.63]  in   100.0 100.0 100.0
+1 miss middle        0.72  head     1.48  [-1.93, 1.93]  in   100.0 100.0 100.0
+1 miss far inside     6.54  head    19.60  [-21.49, 21.49]  in   100.0 100.0 100.0
+1 miss far outside     7.78  head    10.10  [-11.09, 11.09]  in   100.0 100.0 100.0
+1 miss far low       3.08  head     4.05  [-5.87, 5.87]  in   100.0 100.0 100.0
+1 miss far high      1.66  head     0.69  [-2.57, 2.57]  in    99.5  99.9 100.0
+2 foul mean         40.82  head   100.00  [0.00, 50.00]  in   100.0 100.0 100.0
+2 foul FF in         1.67  head     3.37  [-3.65, 3.65]  in   100.0 100.0 100.0
+2 foul SI in         1.42  head     3.59  [-3.88, 3.88]  in   100.0 100.0 100.0
+2 foul FC in         0.45  head     3.05  [-3.51, 3.51]  in   100.0 100.0 100.0
+2 foul SL in         1.89  head     5.26  [-5.63, 5.63]  in   100.0 100.0 100.0
+2 foul ST in         0.66  head     1.67  [-2.54, 2.54]  in   100.0 100.0 100.0
+2 foul CU in         0.46  head     0.61  [-1.09, 1.09]  in    98.1  99.6  99.9
+2 foul CH in         1.03  head     4.19  [-4.60, 4.60]  in   100.0 100.0 100.0
+2 foul FS in         2.63  head     3.86  [-5.67, 5.67]  in   100.0 100.0 100.0
+2 foul FF off        0.83  head     4.85  [-6.04, 6.04]  in   100.0 100.0 100.0
+2 foul SI off        0.30  head     0.49  [-1.22, 1.22]  in   100.0 100.0 100.0
+2 foul FC off        3.16  head     3.56  [-5.03, 5.03]  in   100.0 100.0 100.0
+2 foul SL off        0.28  head     1.91  [-2.97, 2.97]  in   100.0 100.0 100.0
+2 foul ST off        0.32  head     0.37  [-1.51, 1.51]  in    99.9 100.0 100.0
+2 foul CU off        2.55  head     3.75  [-4.37, 4.37]  in   100.0 100.0 100.0
+2 foul CH off        2.67  head     4.38  [-5.12, 5.12]  in   100.0 100.0 100.0
+2 foul FS off        2.80  head     2.35  [-4.24, 4.24]  in    99.2  99.9 100.0
+2 play mean         54.25  head   100.00  [0.00, 60.00]  in    99.4  99.9 100.0
+2 play FF in         1.55  head     3.17  [-3.53, 3.53]  in   100.0 100.0 100.0
+2 play SI in         0.27  head     2.15  [-2.45, 2.45]  in   100.0 100.0 100.0
+2 play FC in         0.60  head     2.66  [-2.98, 2.98]  in   100.0 100.0 100.0
+2 play SL in         2.81  head     4.91  [-5.43, 5.43]  in   100.0 100.0 100.0
+2 play ST in         1.17  head     1.30  [-2.50, 2.50]  in   100.0 100.0 100.0
+2 play CU in         1.17  head     1.49  [-2.02, 2.02]  in   100.0 100.0 100.0
+2 play CH in         0.64  head     1.44  [-1.95, 1.95]  in    98.9  99.8 100.0
+2 play FS in         1.79  head     2.17  [-3.34, 3.34]  in   100.0 100.0 100.0
+2 play FF off        1.28  head     0.30  [-1.49, 1.49]  in    77.4  82.8  87.2
+2 play SI off        0.51  head     1.13  [-2.12, 2.12]  in   100.0 100.0 100.0
+2 play FC off        2.43  head     3.17  [-4.31, 4.31]  in   100.0 100.0 100.0
+2 play SL off        0.29  head     1.55  [-2.29, 2.29]  in   100.0 100.0 100.0
+2 play ST off        0.31  head     0.75  [-1.35, 1.35]  in   100.0 100.0 100.0
+2 play CU off        0.85  head     0.56  [-1.00, 1.00]  in    80.6  84.7  87.9
+2 play CH off        3.92  head     5.08  [-6.01, 6.01]  in   100.0 100.0 100.0
+2 play FS off        2.58  head     2.70  [-3.57, 3.57]  in   100.0 100.0 100.0
+3 foul mean         14.98  head   100.00  [0.00, 50.00]  in   100.0 100.0 100.0
+3 foul 0             0.44  head     2.20  [-2.42, 2.42]  in   100.0 100.0 100.0
+3 foul 1             0.23  head     1.15  [-1.46, 1.46]  in   100.0 100.0 100.0
+3 foul 2             0.02  head     1.04  [-1.58, 1.58]  in   100.0 100.0 100.0
+3 play mean         34.75  head   100.00  [0.00, 50.00]  in    86.9  92.5  96.0
+3 play 0             0.49  head     1.70  [-1.96, 1.96]  in   100.0 100.0 100.0
+3 play 1             0.14  head     1.13  [-1.48, 1.48]  in   100.0 100.0 100.0
+3 play 2             0.47  head     0.48  [-1.00, 1.00]  in   100.0 100.0 100.0
+1 off SI             0.10  head     0.42  [-1.53, 1.53]  in   100.0 100.0 100.0
+1 off FC             1.54  head     2.43  [-3.26, 3.26]  in   100.0 100.0 100.0
+m mean               0.30  head     0.26  [0.00, 0.67]  in   100.0 100.0 100.0
+m 0                  0.43  head     0.49  [-0.85, 0.85]  in   100.0 100.0 100.0
+m 1                  0.15  head     0.09  [-0.47, 0.47]  in   100.0 100.0 100.0
+m 2                  0.32  head     0.25  [-0.64, 0.64]  in   100.0 100.0 100.0
+t1 mean              0.76  head     0.72  [0.00, 2.25]  in   100.0 100.0 100.0
+t2 mean              0.25  head     0.28  [0.00, 1.54]  in   100.0 100.0 100.0
+t3 mean              0.39  head     0.42  [0.00, 2.63]  in   100.0 100.0 100.0
+t3 sinkers           0.02  head     0.01  [0.00, 3.00]  in   100.0 100.0 100.0
+t1 FF                0.85  head     0.81  [-1.09, 1.09]  in   100.0 100.0 100.0
+t1 SI                0.08  head     0.05  [-0.62, 0.62]  in   100.0 100.0 100.0
+t1 FC                0.93  head     0.93  [-1.44, 1.44]  in    99.7 100.0 100.0
+t1 SL                1.47  head     1.42  [-1.81, 1.81]  in    99.3  99.9 100.0
+t1 ST                0.66  head     0.66  [-1.33, 1.33]  in   100.0 100.0 100.0
+t1 CU                1.15  head     1.07  [-1.64, 1.64]  in    99.8 100.0 100.0
+t1 CH                0.25  head     0.15  [-0.65, 0.65]  in   100.0 100.0 100.0
+t1 FS                0.17  head     0.27  [-1.14, 1.14]  in   100.0 100.0 100.0
+t2 FF                0.28  head     0.30  [-0.62, 0.62]  in   100.0 100.0 100.0
+t2 SI                0.09  head     0.12  [-0.57, 0.57]  in   100.0 100.0 100.0
+t2 FC                0.28  head     0.20  [-0.64, 0.64]  in    99.9 100.0 100.0
+t2 SL                0.10  head     0.23  [-0.60, 0.60]  in   100.0 100.0 100.0
+t2 ST                0.17  head     0.17  [-0.73, 0.73]  in    99.8 100.0 100.0
+t2 CU                0.63  head     0.62  [-1.21, 1.21]  in   100.0 100.0 100.0
+t2 CH                0.32  head     0.37  [-0.81, 0.81]  in   100.0 100.0 100.0
+t2 FS                0.46  head     0.54  [-1.31, 1.31]  in   100.0 100.0 100.0
+t3 FF                0.54  head     0.54  [-1.01, 1.01]  in   100.0 100.0 100.0
+t3 SI                0.02  head     0.01  [-0.89, 0.89]  in    99.7 100.0 100.0
+t3 FC                0.51  head     0.55  [-1.44, 1.44]  in    99.9 100.0 100.0
+t3 SL                0.12  head     0.14  [-0.71, 0.71]  in    99.6  99.9 100.0
+t3 ST                0.47  head     0.49  [-1.37, 1.37]  in    99.9 100.0 100.0
+t3 CU                0.98  head     1.07  [-1.95, 1.95]  in   100.0 100.0 100.0
+t3 CH                0.14  head     0.23  [-0.93, 0.93]  in   100.0 100.0 100.0
+t3 FS                0.13  head     0.11  [-1.30, 1.30]  in   100.0 100.0 100.0
+k looking            4.80  head     4.83  [4.73, 5.57]  in    99.6 100.0 100.0
+k swinging          17.30  head    17.40  [16.59, 17.73]  in   100.0 100.0 100.0
+k together          22.10  head    22.23  [21.87, 22.93]  in   100.0 100.0 100.0
+1                    0.30  head     0.22  [-2.00, 2.00]  in   100.0 100.0 100.0
+2                    0.30  head     0.33  [-2.62, 2.62]  in   100.0 100.0 100.0
+3                    0.48  head     0.17  [-3.37, 3.37]  in   100.0 100.0 100.0
+4                   -1.27  head    -1.26  [-2.00, 2.00]  in   100.0 100.0 100.0
+5                   -0.12  head    -0.12  [-2.00, 2.00]  in   100.0 100.0 100.0
+6                   -0.33  head    -0.39  [-2.00, 2.00]  in   100.0 100.0 100.0
+3 mean               0.29  head     0.28  [0.00, 0.94]  in   100.0 100.0 100.0
+4 mean               0.29  head     0.28  [0.00, 1.16]  in   100.0 100.0 100.0
+5 mean               0.24  head     0.23  [0.00, 0.35]  in    88.3  93.4  96.8
+3 0-0                0.27  head     0.28  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 in 0-0             0.33  head     0.31  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 off 0-0            0.30  head     0.29  [-1.00, 1.00]  in   100.0 100.0 100.0
+5 0-0               55.06  head    55.05  [53.65, 56.65]  in   100.0 100.0 100.0
+3 0-1                0.47  head     0.44  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 in 0-1             0.26  head     0.25  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 off 0-1            0.25  head     0.19  [-1.00, 1.00]  in   100.0 100.0 100.0
+5 0-1               45.95  head    46.07  [44.65, 47.65]  in   100.0 100.0 100.0
+3 0-2                0.14  head     0.10  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 in 0-2             0.75  head     0.66  [-1.08, 1.08]  in    99.5  99.9 100.0
+4 off 0-2            0.12  head     0.11  [-1.00, 1.00]  in   100.0 100.0 100.0
+5 0-2               32.28  head    32.31  [31.02, 34.02]  in   100.0 100.0 100.0
+3 1-0                0.15  head     0.15  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 in 1-0             0.31  head     0.32  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 off 1-0            0.24  head     0.30  [-1.00, 1.00]  in   100.0 100.0 100.0
+5 1-0               55.84  head    55.83  [54.94, 57.94]  in   100.0 100.0 100.0
+3 1-1                0.09  head     0.13  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 in 1-1             0.27  head     0.34  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 off 1-1            0.07  head     0.17  [-1.00, 1.00]  in   100.0 100.0 100.0
+5 1-1               51.12  head    51.13  [49.77, 52.77]  in   100.0 100.0 100.0
+3 1-2                0.25  head     0.23  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 in 1-2             0.71  head     0.65  [-1.00, 1.00]  in    99.9 100.0 100.0
+4 off 1-2            0.04  head     0.02  [-1.00, 1.00]  in   100.0 100.0 100.0
+5 1-2               38.28  head    38.29  [37.06, 40.06]  in   100.0 100.0 100.0
+3 2-0                0.21  head     0.14  [-1.08, 1.08]  in   100.0 100.0 100.0
+4 in 2-0             0.39  head     0.25  [-1.10, 1.10]  in   100.0 100.0 100.0
+4 off 2-0            0.37  head     0.46  [-1.15, 1.15]  in   100.0 100.0 100.0
+5 2-0               59.90  head    59.83  [58.78, 61.78]  in   100.0 100.0 100.0
+3 2-1                0.23  head     0.18  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 in 2-1             0.32  head     0.30  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 off 2-1            0.32  head     0.14  [-1.00, 1.00]  in   100.0 100.0 100.0
+5 2-1               57.47  head    57.54  [56.50, 59.50]  in   100.0 100.0 100.0
+3 2-2                0.31  head     0.36  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 in 2-2             0.52  head     0.51  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 off 2-2            0.06  head     0.00  [-1.00, 1.00]  in   100.0 100.0 100.0
+5 2-2               47.58  head    47.60  [46.17, 49.17]  in   100.0 100.0 100.0
+3 3-0                0.70  head     0.61  [-1.92, 1.92]  in   100.0 100.0 100.0
+4 in 3-0             0.03  head     0.14  [-1.13, 1.13]  in   100.0 100.0 100.0
+4 off 3-0            0.43  head     0.47  [-1.05, 1.05]  in   100.0 100.0 100.0
+5 3-0               62.61  head    62.54  [60.54, 65.54]  in   100.0 100.0 100.0
+3 3-1                0.28  head     0.30  [-1.57, 1.57]  in   100.0 100.0 100.0
+4 in 3-1             0.15  head     0.18  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 off 3-1            0.79  head     0.78  [-1.84, 1.84]  in   100.0 100.0 100.0
+5 3-1               62.79  head    62.63  [61.39, 64.39]  in   100.0 100.0 100.0
+3 3-2                1.05  head     1.01  [-1.90, 1.90]  in   100.0 100.0 100.0
+4 in 3-2             0.58  head     0.55  [-1.00, 1.00]  in   100.0 100.0 100.0
+4 off 3-2            0.25  head     0.23  [-1.00, 1.00]  in   100.0 100.0 100.0
+5 3-2               59.51  head    59.49  [58.43, 61.43]  in   100.0 100.0 100.0
+6 place              0.29  head     0.29  [0.00, 1.00]  in   100.0 100.0 100.0
+6 height             0.28  head     0.28  [0.00, 1.00]  in   100.0 100.0 100.0
+6 chase+waste        1.38  head     1.38  [0.00, 2.00]  in   100.0 100.0 100.0
+6 behind FF         62.68  head    62.69  [61.33, 63.49]  in   100.0 100.0 100.0
+6 behind SI         61.29  head    61.27  [60.20, 62.20]  in   100.0 100.0 100.0
+6 behind FC         60.09  head    59.93  [58.65, 60.65]  in   100.0 100.0 100.0
+6 behind SL         54.39  head    54.39  [53.07, 55.31]  in   100.0 100.0 100.0
+6 behind ST         53.97  head    53.64  [52.81, 54.81]  in   100.0 100.0 100.0
+6 behind CU         51.58  head    51.47  [49.59, 52.47]  in   100.0 100.0 100.0
+6 behind CH         47.38  head    47.60  [46.20, 48.44]  in   100.0 100.0 100.0
+6 behind FS         45.70  head    45.61  [43.54, 48.44]  in   100.0 100.0 100.0
+6 ground FF         34.39  head    34.59  [32.83, 35.59]  in   100.0 100.0 100.0
+6 ground SI         57.78  head    57.68  [55.38, 58.68]  in   100.0 100.0 100.0
+6 ground FC         40.41  head    40.04  [39.04, 41.44]  in   100.0 100.0 100.0
+6 ground SL         43.25  head    43.15  [42.15, 44.83]  in   100.0 100.0 100.0
+6 ground ST         40.00  head    39.83  [29.00, 42.20]  in   100.0 100.0 100.0
+6 ground CU         40.27  head    40.17  [38.02, 56.92]  in   100.0 100.0 100.0
+6 ground CH         49.81  head    49.62  [48.36, 54.00]  in   100.0 100.0 100.0
+6 ground FS         54.42  head    54.39  [51.28, 58.42]  in   100.0 100.0 100.0
+6 ground mean        1.38  head     1.46  [-1.56, 1.56]  in    97.1  99.3  99.8
+6 ground mean six     2.32  head     2.38  [-2.50, 2.50]  in    93.6  97.5  99.2
+6 cells place        0.08  head     0.00  [-99.00, 1.00]  in   100.0 100.0 100.0
+6 cells height       0.12  head     0.00  [-99.00, 1.00]  in   100.0 100.0 100.0
+g4 1 table           1.10  head     1.08  [0.00, 3.00]  in   100.0 100.0 100.0
+g4 2 CH same         4.77  head     4.78  [2.86, 5.86]  in   100.0 100.0 100.0
+g4 2 CH opp         15.98  head    15.95  [13.89, 16.89]  in    99.8 100.0 100.0
+g4 2 SI same        21.52  head    21.47  [20.24, 23.24]  in   100.0 100.0 100.0
+g4 2 SI opp         11.33  head    11.35  [10.02, 13.02]  in   100.0 100.0 100.0
+g4 2 ST same        10.53  head    10.54  [9.75, 12.75]  in   100.0 100.0 100.0
+g4 2 ST opp          5.01  head     5.04  [3.67, 6.67]  in   100.0 100.0 100.0
+g4 3 best, two      1.148  head    1.141  [1.070, 1.190]  in   100.0 100.0 100.0
+g4 3 best, before    0.954  head    0.953  [0.880, 1.000]  in   100.0 100.0 100.0
+g4 4 runners        -4.28  head    -4.33  [-5.40, -3.40]  in   100.0 100.0 100.0
+g4 5 second time    -6.19  head    -6.15  [-7.70, -4.70]  in   100.0 100.0 100.0
+g4 5 third time     -7.34  head    -7.37  [-8.90, -5.90]  in   100.0 100.0 100.0
+g runs               4.49  head     4.47  [4.29, 4.62]  in    99.8 100.0 100.0
+g HR                1.155  head    1.150  [1.040, 1.240]  in   100.0 100.0 100.0
+g K%                22.10  head    22.23  [21.79, 23.21]  in    97.8  99.6  99.9
+g BB%                8.46  head     8.51  [7.38, 8.88]  in   100.0 100.0 100.0
+g HBP%               1.23  head     1.25  [, ]  in   100.0 100.0 100.0
+g whiff             25.17  head    25.15  [24.16, 26.13]  in   100.0 100.0 100.0
+g BABIP            0.2924  head   0.2916  [0.2859, 0.2973]  in   100.0 100.0 100.0
+g whiff FF          21.66  head    21.61  [21.16, 22.55]  in   100.0 100.0 100.0
+g whiff SI          13.72  head    13.63  [13.27, 14.08]  in   100.0 100.0 100.0
+g whiff FC          23.00  head    22.70  [22.23, 23.61]  in    99.0  99.7  99.9
+g whiff SL          33.26  head    33.34  [32.82, 34.17]  in   100.0 100.0 100.0
+g whiff ST          31.22  head    31.30  [30.78, 32.15]  in    99.9 100.0 100.0
+g whiff CU          31.60  head    31.56  [30.95, 32.44]  in    99.3  99.9 100.0
+g whiff CH          30.63  head    30.70  [30.16, 32.04]  in    99.9 100.0 100.0
+g whiff FS          34.54  head    34.52  [33.68, 35.30]  in    98.5  99.8 100.0
+g SP whiff FF       20.97  head    20.86  [19.92, 21.94]  in   100.0 100.0 100.0
+g SP whiff SI       13.24  head    13.21  [11.45, 13.95]  in   100.0 100.0 100.0
+g SP whiff FC       22.60  head    22.32  [20.48, 23.56]  in   100.0 100.0 100.0
+g SP whiff SL       32.04  head    32.00  [30.50, 33.70]  in   100.0 100.0 100.0
+g SP whiff ST       30.22  head    30.21  [28.07, 33.97]  in   100.0 100.0 100.0
+g SP whiff CU       30.95  head    30.83  [29.58, 33.58]  in   100.0 100.0 100.0
+g SP whiff CH       29.99  head    30.04  [28.90, 32.36]  in   100.0 100.0 100.0
+g SP whiff FS       33.52  head    33.57  [30.29, 35.75]  in   100.0 100.0 100.0
+g RP whiff FF       22.68  head    22.69  [21.55, 24.81]  in   100.0 100.0 100.0
+g RP whiff SI       14.30  head    14.14  [13.28, 16.38]  in   100.0 100.0 100.0
+g RP whiff FC       23.60  head    23.28  [21.96, 26.52]  in   100.0 100.0 100.0
+g RP whiff SL       34.51  head    34.71  [33.28, 36.58]  in   100.0 100.0 100.0
+g RP whiff ST       32.18  head    32.36  [29.80, 34.04]  in   100.0 100.0 100.0
+g RP whiff CU       33.27  head    33.36  [28.84, 35.12]  in   100.0 100.0 100.0
+g RP whiff CH       31.94  head    32.04  [30.26, 33.72]  in   100.0 100.0 100.0
+g RP whiff FS       35.97  head    35.86  [33.44, 40.08]  in   100.0 100.0 100.0
+g use SP FF         31.90  head    31.88  [31.07, 33.07]  in    99.9 100.0 100.0
+g use SP SI         15.46  head    15.37  [13.94, 15.94]  in    99.9 100.0 100.0
+g use SP FC          8.14  head     8.26  [7.04, 9.04]  in   100.0 100.0 100.0
+g use SP SL         12.08  head    12.17  [11.19, 13.19]  in   100.0 100.0 100.0
+g use SP ST          6.59  head     6.63  [5.77, 7.77]  in   100.0 100.0 100.0
+g use SP CU         10.58  head    10.52  [9.47, 11.47]  in   100.0 100.0 100.0
+g use SP CH         11.89  head    11.84  [11.01, 13.01]  in   100.0 100.0 100.0
+g use SP FS          3.35  head     3.34  [2.37, 4.37]  in   100.0 100.0 100.0
+g use RP FF         31.25  head    31.17  [29.67, 31.67]  in   100.0 100.0 100.0
+g use RP SI         17.91  head    18.00  [16.26, 18.50]  in   100.0 100.0 100.0
+g use RP FC          7.49  head     7.41  [6.65, 8.65]  in   100.0 100.0 100.0
+g use RP SL         16.67  head    16.69  [15.61, 17.61]  in   100.0 100.0 100.0
+g use RP ST          9.50  head     9.49  [8.26, 10.26]  in   100.0 100.0 100.0
+g use RP CU          5.95  head     5.94  [5.07, 7.07]  in   100.0 100.0 100.0
+g use RP CH          8.11  head     8.17  [7.60, 9.60]  in   100.0 100.0 100.0
+g use RP FS          3.12  head     3.13  [2.11, 4.11]  in   100.0 100.0 100.0
+g SP #1             39.61  head    39.57  [36.40, 41.40]  in   100.0 100.0 100.0
+g SP #2             24.18  head    24.24  [22.80, 27.80]  in   100.0 100.0 100.0
+g SP #3             17.12  head    17.16  [14.60, 19.60]  in   100.0 100.0 100.0
+g RP #1             44.79  head    44.78  [43.50, 48.50]  in   100.0 100.0 100.0
+g RP #2             27.99  head    27.99  [26.90, 31.90]  in   100.0 100.0 100.0
+g RP #3             16.63  head    16.59  [12.60, 17.60]  in   100.0 100.0 100.0
+g K% spread          5.39  head     5.42  [4.44, 5.88]  in   100.0 100.0 100.0
+g SP innings         5.27  head     5.25  [4.85, 5.35]  in   100.0 100.0 100.0
+g RP busiest         90.1  head     89.7  [81.4, 98.0]  in    99.0  99.8 100.0
+r K% SP             21.51  head    21.60  [, ]  in   100.0 100.0 100.0
+r K% RP             23.00  head    23.18  [, ]  in   100.0 100.0 100.0
+g first pitch       61.33  head    61.29  [60.79, 63.33]  in   100.0 100.0 100.0
+g walk spread        2.35  head     2.41  [1.75, 2.76]  in   100.0 100.0 100.0
+r chase             28.27  head    28.26  [, ]  in   100.0 100.0 100.0
+r zone swing        66.77  head    66.85  [, ]  in   100.0 100.0 100.0
+r called            30.73  head    30.66  [, ]  in   100.0 100.0 100.0
+g wild              0.349  head    0.352  [0.298, 0.382]  in   100.0 100.0 100.0
+g first swings      31.83  head    31.83  [30.77, 32.83]  in   100.0 100.0 100.0
+7a                  -0.30  head    -0.29  [, ]  in   100.0 100.0 100.0
+7b                  -0.26  head    -0.24  [, ]  in   100.0 100.0 100.0
+r looking           21.72  head    21.71  [, ]  in   100.0 100.0 100.0
+r off two           16.47  head    16.48  [, ]  in   100.0 100.0 100.0
+v FF                0.109  head    0.237  [, ]  in   100.0 100.0 100.0
+v SI               -0.027  head   -0.075  [, ]  in   100.0 100.0 100.0
+v FC                0.000  head   -0.025  [, ]  in   100.0 100.0 100.0
+v SL               -0.113  head   -0.284  [, ]  in   100.0 100.0 100.0
+v ST               -0.201  head   -0.214  [, ]  in   100.0 100.0 100.0
+v CU               -0.024  head   -0.072  [, ]  in   100.0 100.0 100.0
+v CH                0.310  head    0.142  [, ]  in   100.0 100.0 100.0
+v FS               -0.143  head   -0.148  [, ]  in   100.0 100.0 100.0
+s chase              5.69  head     5.73  [5.10, 5.98]  in   100.0 100.0 100.0
+s K                  6.08  head     6.06  [4.89, 6.29]  in    99.9 100.0 100.0
+w Discipline         0.70  head     0.00  [-1.48, ]  in    99.6 100.0 100.0
+r t1 mean, points     0.76  head     0.72  [, ]  in   100.0 100.0 100.0
+r t1 FF, signed      0.85  head     0.81  [, ]  in   100.0 100.0 100.0
+r t1 SI, signed      0.08  head     0.05  [, ]  in   100.0 100.0 100.0
+r t1 FC, signed      0.93  head     0.93  [, ]  in   100.0 100.0 100.0
+r t1 SL, signed     -1.47  head    -1.42  [, ]  in   100.0 100.0 100.0
+r t1 ST, signed     -0.66  head    -0.66  [, ]  in   100.0 100.0 100.0
+r t1 CU, signed     -1.15  head    -1.07  [, ]  in   100.0 100.0 100.0
+r t1 CH, signed     -0.25  head    -0.15  [, ]  in   100.0 100.0 100.0
+r t1 FS, signed     -0.17  head    -0.27  [, ]  in   100.0 100.0 100.0
+r t2 mean, points     0.25  head     0.28  [, ]  in   100.0 100.0 100.0
+r t2 FF, signed     -0.28  head    -0.30  [, ]  in   100.0 100.0 100.0
+r t2 SI, signed      0.09  head     0.12  [, ]  in   100.0 100.0 100.0
+r t2 FC, signed      0.28  head     0.20  [, ]  in   100.0 100.0 100.0
+r t2 SL, signed      0.10  head     0.23  [, ]  in   100.0 100.0 100.0
+r t2 ST, signed      0.17  head     0.17  [, ]  in   100.0 100.0 100.0
+r t2 CU, signed      0.63  head     0.62  [, ]  in   100.0 100.0 100.0
+r t2 CH, signed      0.32  head     0.37  [, ]  in   100.0 100.0 100.0
+r t2 FS, signed      0.46  head     0.54  [, ]  in   100.0 100.0 100.0
+r t3 mean, points     0.39  head     0.42  [, ]  in   100.0 100.0 100.0
+r t3 FF, signed     -0.54  head    -0.54  [, ]  in   100.0 100.0 100.0
+r t3 SI, signed     -0.02  head    -0.01  [, ]  in   100.0 100.0 100.0
+r t3 FC, signed      0.51  head     0.55  [, ]  in   100.0 100.0 100.0
+r t3 SL, signed      0.12  head     0.14  [, ]  in   100.0 100.0 100.0
+r t3 ST, signed      0.47  head     0.49  [, ]  in   100.0 100.0 100.0
+r t3 CU, signed      0.98  head     1.07  [, ]  in   100.0 100.0 100.0
+r t3 CH, signed      0.14  head     0.23  [, ]  in   100.0 100.0 100.0
+r t3 FS, signed      0.13  head     0.11  [, ]  in   100.0 100.0 100.0
+r in two FF         -0.57  head    -0.56  [, ]  in   100.0 100.0 100.0
+r in two SI          0.64  head     0.67  [, ]  in   100.0 100.0 100.0
+r in two FC         -0.94  head    -0.91  [, ]  in   100.0 100.0 100.0
+r in two SL         -0.20  head     0.01  [, ]  in   100.0 100.0 100.0
+r in two ST         -0.63  head    -0.60  [, ]  in   100.0 100.0 100.0
+r in two CU         -0.25  head    -0.28  [, ]  in   100.0 100.0 100.0
+r in two CH          0.77  head     0.79  [, ]  in   100.0 100.0 100.0
+r in two FS          1.00  head     0.85  [, ]  in   100.0 100.0 100.0
+r Discipline         7.15  head     6.45  [, ]  in   100.0 100.0 100.0
+r Command            9.17  head     8.88  [, ]  in   100.0 100.0 100.0
+r m mean, points     0.30  head     0.26  [, ]  in   100.0 100.0 100.0
+r m 0, signed       -0.43  head    -0.49  [, ]  in   100.0 100.0 100.0
+r m 1, signed       -0.15  head    -0.09  [, ]  in   100.0 100.0 100.0
+r m 2, signed        0.32  head     0.25  [, ]  in   100.0 100.0 100.0
+r m 0-2, signed      1.50  head     1.41  [, ]  in   100.0 100.0 100.0
+r m 1-2, signed      1.01  head     0.90  [, ]  in   100.0 100.0 100.0
+r m 2-2, signed      0.10  head     0.03  [, ]  in   100.0 100.0 100.0
+r m 3-2, signed     -1.44  head    -1.49  [, ]  in   100.0 100.0 100.0
+r 1 miss mean, points     1.83  head     4.00  [, ]  in   100.0 100.0 100.0
+r 1 miss inside, just off, signed     4.79  head    15.24  [, ]  in   100.0 100.0 100.0
+r 1 miss inside, just in, signed     3.40  head     8.07  [, ]  in   100.0 100.0 100.0
+r 1 miss outside, just off, signed     3.56  head     5.82  [, ]  in   100.0 100.0 100.0
+r 1 miss outside, just in, signed    -0.17  head     0.05  [, ]  in   100.0 100.0 100.0
+r 1 miss low, just off, signed    -0.03  head    -1.27  [, ]  in   100.0 100.0 100.0
+r 1 miss low, just in, signed     0.46  head    -0.84  [, ]  in   100.0 100.0 100.0
+r 1 miss high, just off, signed    -3.97  head    -4.72  [, ]  in   100.0 100.0 100.0
+r 1 miss high, just in, signed    -6.42  head    -7.07  [, ]  in   100.0 100.0 100.0
+r 1 miss off two edges, signed    -0.90  head   -12.29  [, ]  in   100.0 100.0 100.0
+r 1 miss just inside a corner, signed    -0.07  head    -7.36  [, ]  in   100.0 100.0 100.0
+r 1 miss middle, signed    -0.72  head    -1.48  [, ]  in   100.0 100.0 100.0
+r 1 miss far inside, signed     6.54  head    19.60  [, ]  in   100.0 100.0 100.0
+r 1 miss far outside, signed     7.78  head    10.10  [, ]  in   100.0 100.0 100.0
+r 1 miss far low, signed    -3.08  head    -4.05  [, ]  in   100.0 100.0 100.0
+r 1 miss far high, signed     1.66  head     0.69  [, ]  in   100.0 100.0 100.0
+r 2 foul mean, points     1.37  head     3.35  [, ]  in   100.0 100.0 100.0
+r 2 foul FF in, signed    -1.67  head    -3.37  [, ]  in   100.0 100.0 100.0
+r 2 foul SI in, signed     1.42  head     3.59  [, ]  in   100.0 100.0 100.0
+r 2 foul FC in, signed     0.45  head     3.05  [, ]  in   100.0 100.0 100.0
+r 2 foul SL in, signed     1.89  head     5.26  [, ]  in   100.0 100.0 100.0
+r 2 foul ST in, signed     0.66  head     1.67  [, ]  in   100.0 100.0 100.0
+r 2 foul CU in, signed    -0.46  head     0.61  [, ]  in   100.0 100.0 100.0
+r 2 foul CH in, signed     1.03  head     4.19  [, ]  in   100.0 100.0 100.0
+r 2 foul FS in, signed     2.63  head     3.86  [, ]  in   100.0 100.0 100.0
+r 2 foul FF off, signed    -0.83  head    -4.85  [, ]  in   100.0 100.0 100.0
+r 2 foul SI off, signed     0.30  head     0.49  [, ]  in   100.0 100.0 100.0
+r 2 foul FC off, signed    -3.16  head    -3.56  [, ]  in   100.0 100.0 100.0
+r 2 foul SL off, signed     0.28  head     1.91  [, ]  in   100.0 100.0 100.0
+r 2 foul ST off, signed    -0.32  head    -0.37  [, ]  in   100.0 100.0 100.0
+r 2 foul CU off, signed    -2.55  head    -3.75  [, ]  in   100.0 100.0 100.0
+r 2 foul CH off, signed     2.67  head     4.38  [, ]  in   100.0 100.0 100.0
+r 2 foul FS off, signed     2.80  head     2.35  [, ]  in   100.0 100.0 100.0
+r 2 play mean, points     1.34  head     2.47  [, ]  in   100.0 100.0 100.0
+r 2 play FF in, signed     1.55  head     3.17  [, ]  in   100.0 100.0 100.0
+r 2 play SI in, signed    -0.27  head    -2.15  [, ]  in   100.0 100.0 100.0
+r 2 play FC in, signed    -0.60  head    -2.66  [, ]  in   100.0 100.0 100.0
+r 2 play SL in, signed    -2.81  head    -4.91  [, ]  in   100.0 100.0 100.0
+r 2 play ST in, signed    -1.17  head    -1.30  [, ]  in   100.0 100.0 100.0
+r 2 play CU in, signed    -1.17  head    -1.49  [, ]  in   100.0 100.0 100.0
+r 2 play CH in, signed     0.64  head    -1.44  [, ]  in   100.0 100.0 100.0
+r 2 play FS in, signed    -1.79  head    -2.17  [, ]  in   100.0 100.0 100.0
+r 2 play FF off, signed    -1.28  head     0.30  [, ]  in   100.0 100.0 100.0
+r 2 play SI off, signed    -0.51  head    -1.13  [, ]  in   100.0 100.0 100.0
+r 2 play FC off, signed     2.43  head     3.17  [, ]  in   100.0 100.0 100.0
+r 2 play SL off, signed    -0.29  head    -1.55  [, ]  in   100.0 100.0 100.0
+r 2 play ST off, signed    -0.31  head    -0.75  [, ]  in   100.0 100.0 100.0
+r 2 play CU off, signed    -0.85  head    -0.56  [, ]  in   100.0 100.0 100.0
+r 2 play CH off, signed    -3.92  head    -5.08  [, ]  in   100.0 100.0 100.0
+r 2 play FS off, signed    -2.58  head    -2.70  [, ]  in   100.0 100.0 100.0
+r 3 foul mean, points     0.21  head     1.41  [, ]  in   100.0 100.0 100.0
+r 3 foul 0, signed     0.44  head     2.20  [, ]  in   100.0 100.0 100.0
+r 3 foul 1, signed    -0.23  head     1.15  [, ]  in   100.0 100.0 100.0
+r 3 foul 2, signed     0.02  head    -1.04  [, ]  in   100.0 100.0 100.0
+r 3 play mean, points     0.36  head     1.05  [, ]  in   100.0 100.0 100.0
+r 3 play 0, signed    -0.49  head    -1.70  [, ]  in   100.0 100.0 100.0
+r 3 play 1, signed    -0.14  head    -1.13  [, ]  in   100.0 100.0 100.0
+r 3 play 2, signed    -0.47  head     0.48  [, ]  in   100.0 100.0 100.0
+r r9 foul mean, points     1.86  head     2.80  [, ]  in   100.0 100.0 100.0
+r r9 foul inside, just off, signed    -2.73  head    -1.47  [, ]  in   100.0 100.0 100.0
+r r9 foul inside, just in, signed     0.20  head     2.91  [, ]  in   100.0 100.0 100.0
+r r9 foul outside, just off, signed     3.81  head     3.65  [, ]  in   100.0 100.0 100.0
+r r9 foul outside, just in, signed     0.74  head     1.90  [, ]  in   100.0 100.0 100.0
+r r9 foul low, just off, signed     4.24  head     4.29  [, ]  in   100.0 100.0 100.0
+r r9 foul low, just in, signed     5.15  head     6.39  [, ]  in   100.0 100.0 100.0
+r r9 foul high, just off, signed    -7.88  head   -10.51  [, ]  in   100.0 100.0 100.0
+r r9 foul high, just in, signed    -8.07  head    -9.08  [, ]  in   100.0 100.0 100.0
+r r9 foul off two edges, signed    -3.28  head    -5.91  [, ]  in   100.0 100.0 100.0
+r r9 foul just inside a corner, signed    -1.65  head    -2.85  [, ]  in   100.0 100.0 100.0
+r r9 foul middle, signed     0.25  head     1.21  [, ]  in   100.0 100.0 100.0
+r r9 foul far inside, signed    -6.16  head    -6.58  [, ]  in   100.0 100.0 100.0
+r r9 foul far outside, signed     2.98  head     0.90  [, ]  in   100.0 100.0 100.0
+r r9 foul far low, signed     3.49  head     1.67  [, ]  in   100.0 100.0 100.0
+r r9 foul far high, signed    -7.70  head   -12.16  [, ]  in   100.0 100.0 100.0
+r r9 miss mean, points     1.80  head     2.26  [, ]  in   100.0 100.0 100.0
+r r9 miss FF in, signed    -1.24  head    -1.79  [, ]  in   100.0 100.0 100.0
+r r9 miss SI in, signed    -2.24  head    -2.48  [, ]  in   100.0 100.0 100.0
+r r9 miss FC in, signed    -0.11  head    -0.22  [, ]  in   100.0 100.0 100.0
+r r9 miss SL in, signed     2.26  head     1.34  [, ]  in   100.0 100.0 100.0
+r r9 miss ST in, signed     1.04  head    -0.14  [, ]  in   100.0 100.0 100.0
+r r9 miss CU in, signed     2.39  head     1.51  [, ]  in   100.0 100.0 100.0
+r r9 miss CH in, signed    -2.83  head    -3.64  [, ]  in   100.0 100.0 100.0
+r r9 miss FS in, signed    -0.82  head    -1.86  [, ]  in   100.0 100.0 100.0
+r r9 miss FF off, signed     4.01  head     5.79  [, ]  in   100.0 100.0 100.0
+r r9 miss SI off, signed    -0.10  head     0.42  [, ]  in   100.0 100.0 100.0
+r r9 miss FC off, signed    -1.54  head    -2.43  [, ]  in   100.0 100.0 100.0
+r r9 miss SL off, signed    -0.66  head     1.38  [, ]  in   100.0 100.0 100.0
+r r9 miss ST off, signed     0.01  head     2.10  [, ]  in   100.0 100.0 100.0
+r r9 miss CU off, signed     2.79  head     4.05  [, ]  in   100.0 100.0 100.0
+r r9 miss CH off, signed     4.21  head     5.68  [, ]  in   100.0 100.0 100.0
+r r9 miss FS off, signed     1.41  head     2.96  [, ]  in   100.0 100.0 100.0
+judge of  6: every line 43.2 % two-stage (decides), 49.9 % direct
+judge of 12: every line 61.4 % two-stage (decides), 71.7 % direct
+judge of 24: every line 72.4 % two-stage (decides), 87.0 % direct
+NOT READY: no length reaches 85 %. The lines that hold it down: 2 play FF off 87, 2 play CU off 88, 3 play mean 96, 5 mean 97, 6 ground mean six 99

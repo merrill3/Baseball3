@@ -1,0 +1,28 @@
+seasons 329-352 try
+
+misses a swing, %, pitches over the plate (0.3 ft bands)
+                      high, just off high, just in    middle low, just in low, just off
+four-seamers            35.3      24.1      15.1      26.0      37.4   
+sinkers                 26.0      14.4       7.4      15.6      28.6   
+cutters                 34.3      23.1      16.0      24.5      36.6   
+sliders, sweepers       41.7      27.9      19.6      28.3      43.7   
+curves                  39.0      24.3      16.1      23.5      38.7   
+changeups, splitters    38.0      24.2      16.2      25.1      40.7   
+
+fouls of contact, %, pitches over the plate (0.3 ft bands)
+                      high, just off high, just in    middle low, just in low, just off
+four-seamers            61.6      56.8      52.4      57.8      62.8   
+sinkers                 55.5      49.5      44.0      50.7      57.3   
+cutters                 56.0      50.9      47.8      52.5      57.4   
+sliders, sweepers       52.6      48.8      46.3      50.5      56.8   
+curves                  51.5      47.2      43.8      47.1      51.7   
+changeups, splitters    52.7      47.5      44.2      49.2      55.4   
+
+                                      FF     SI     FC     SL     ST     CU     CH     FS
+misses a swing, %  try              21.6   13.7   23.0   33.3   30.9   31.5   30.6   34.3
+fouls of contact, %  try            55.1   47.6   50.5   49.9   48.7   47.5   47.4   52.5
+put in play a swing, %  try         35.2   45.3   38.2   33.4   35.4   35.9   36.5   31.2
+hits a ball in play, %  try         32.7   32.9   31.0   33.3   30.5   31.0   33.0   33.1
+runs a 100 pitches, for hitters  try  0.15   0.00  -0.01  -0.08  -0.18  -0.00   0.32  -0.07
+exit speed  try                     86.1   85.8   87.4   87.6   86.8   88.1   87.5   87.4
+ground balls, %  try                34.3   57.8   40.1   43.0   39.9   40.2   49.5   54.4

@@ -1,0 +1,4 @@
+no line missed                     none                               holds
+strikeouts 21.95 or more           22.0870 (today 22.2335)            holds
+looking at most 0.08 under today   -0.0194 (4.7876, today 4.8070)     holds
+the tool 75 % or more              90.2 %                             holds
