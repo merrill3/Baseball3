@@ -59,3 +59,5 @@ On the fitting seasons and again on 257 to 268: a build like the point passes at
 - **Round 2** (from round 1): `reach` 0.99 of 4b2's in place of 0.98; swings in the zone with two strikes aimed 0.5 under 2024-25's, where MLB's 2025 hitters were (0.4 to 1.0 under 2024's); zone % behind 0.5 under.
 - **Round 2 has every one of the 163 lines inside.** Chance at 12 seasons 64 % (two-stage; 94 % drawn directly), under the 85 % that stops the fit. Held down by the ten busiest relievers' innings (83 %; no lever, it swings by 4.6 innings a season by itself, and the three points read -2.1, -0.4 and -4.7) and zone % behind for cutters (90 %).
 - **Round 3** (from round 2): zone % behind aimed 0.65 under 2025's, everything else centred again.
+- **Round 3 has every line inside too;** chance 56 %. It adds nothing by the number, but the whole difference is the ten busiest relievers (70 %). Without that line rounds 2 and 3 are alike.
+- **Round 4:** the middle of rounds 2 and 3. If it adds under 3 points, that is two in a row and the fit stops.
