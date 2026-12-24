@@ -58,3 +58,20 @@ The first trial's, unchanged: a lean and a take by type, a third number for two-
 **24 seasons a side, seeds 305 to 328, once.** The build's judge keeps 281 to 304. Freeze a point only if the tool gives it 85 % or more at 24 seasons on 104 to 115; if none does, say what holds it down and stop without the read.
 
 **If it passes:** rehearse the build's guards on the point (tests, both ladders, worth, old save, season time), naming each moved value and whether it moved toward MLB.
+
+---
+
+# The third trial, the last (Dec 24, 2026; report 486)
+
+**Why there is one, and which door** (`part1-charter.md` 5.11 R2; `state.md` 485a): Door A, *keep going, it's attainable*. The second trial stopped because this brief held one number still. With that number free, a played point missed no line of 252 (84 %).
+
+## What changes from the second trial
+1. **`SWING.noStrike` may move** (1 today, about 1.05): hitters' inaccuracy with no strikes, beside the ones for one and two. MLB's hitters miss more early at like places (+4.2 points against their own average, +1.5 with one strike, -4.5 with two).
+2. **Start from round 4** (`trial2/out`, arm d4). At most five rounds on **104 to 115**.
+3. **Sliders' run value is the weak line** (86 % alone; today -0.16, round 4 -0.34, MLB -0.14). Aim it well inside, with sliders' own lean, take and `reach`; if that takes something from their whiffs or swings, say what.
+4. **A second look before the read,** since a point chosen on its own seasons flatters itself: play the frozen point and today's engine on **116 to 127**, which no point of this step was ever chosen on. Go on to the read only if no line misses there **and** the chance at 24 seasons is 85 % or more on those twelve. **If it isn't, stop:** no refit after 116 to 127 are seen.
+5. **The read: 305 to 328, once.** The build's judge keeps 281 to 304.
+
+**The rule is the second trial's, line for line** (`trial2/rule.json`). Nothing is loosened, no line added or dropped. Everything else stands as above, the rehearsal of the build's guards too.
+
+**If it misses:** step 4b8 closes with its limit named. A fourth trial needs the owner.

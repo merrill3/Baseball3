@@ -11237,3 +11237,11 @@ Read on round 3, the brief's best.
 **How to test:** `tools/lib/audit/r24-04b8/trial2/show.sh r3` prints round 3's lines and chances; `r1`, `r2` and `d4` (round 4) work too. `plan.md` there has the rule and each round, `trial.patch` the levers, `diagnostic.patch` the extra one, `out/` every result.
 **Seasons played:** 104 to 115 (today and four rounds); 122 to 127 and 269 to 280 (today only, for the noise). All were spent already, so `rule/seeds.json` doesn't change. **305 to 328 are still free.**
 **Next:** the architect rules on the three flags.
+
+## 485a. The architect's ruling on 485: Door A, one last trial (Dec 24, 2026)
+- **Read again here:** the judge on the stored seasons gives round 3 two lines missed and 9 %, round 4 none missed and 83.6 % at 24 seasons. As reported.
+- **The stop was my brief's fault.** 484c asked for misses by strikes to be mended and held "no strikes" at 1; the only lever left, `reach`, makes mishits smaller and hits more frequent. The session was right to stop and to play the shut lever only as a marked diagnostic.
+- **The third-try rule, read out** (5.11 R2). What missed and why: trial 1, sliders' whiffs by 0.01 of a point, with swinging strikeouts high because hitters miss at the wrong time (484, 484b); trial 2, the run values of four-seamers and cutters, by 0.02 and 0.01, because no strikes couldn't move (485, *measured*). **Door A's three conditions:** the main miss is closed (swings by type at 12 % of today's) and one named part is left; the cause is measured and the fix named (`noStrike`); a played point meets every line at once. All three hold.
+- **Not loosened:** the same rule, line for line. **Harder than before:** the frozen point is first shown on twelve seasons it was never chosen on (116 to 127).
+- **It is the last.** A miss closes 4b8 with its limit named; a fourth needs the owner.
+- **My prediction:** passes, 65 %. The risk: sliders' run value, and that 84 % was read on the seasons it was chosen on.
