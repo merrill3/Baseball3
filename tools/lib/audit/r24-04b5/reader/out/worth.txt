@@ -1,8 +1,8 @@
-a pitcher one SD wilder (scatter), walks %                             today 1.67   point 1.63   change -0.04 (SE 0.04)   x0.97
-a pitcher one SD wilder (scatter), strikeouts %                        today -0.42   point -0.53   change -0.10 (SE 0.07)   x1.25
-a pitcher one SD wilder (scatter), hit batters %                       today 0.13   point 0.47   change +0.34 (SE 0.01)   x3.51
-a pitcher one SD wilder (scatter), wOBA x1000                          today 7.33   point 9.13   change +1.79 (SE 0.57)   x1.24
-a hitter one SD more prone to see strikes (lean), walks %              today -1.59   point -1.44   change +0.15 (SE 0.04)   x0.90
-a hitter one SD more prone to see strikes (lean), strikeouts %         today -0.58   point -0.91   change -0.33 (SE 0.06)   x1.56
-a hitter one SD more prone to see strikes (lean), hit batters %        today -0.04   point -0.07   change -0.03 (SE 0.01)   x1.75
-a hitter one SD more prone to see strikes (lean), wOBA x1000           today -8.02   point -6.08   change +1.93 (SE 0.97)   x0.76
+a pitcher one SD wilder (scatter), walks %                             today 1.66   point 1.62   change -0.04 (SE 0.03)   x0.98
+a pitcher one SD wilder (scatter), strikeouts %                        today -0.45   point -0.57   change -0.12 (SE 0.06)   x1.26
+a pitcher one SD wilder (scatter), hit batters %                       today 0.13   point 0.46   change +0.34 (SE 0.01)   x3.68
+a pitcher one SD wilder (scatter), wOBA x1000                          today 7.48   point 9.34   change +1.86 (SE 0.41)   x1.25
+a hitter one SD more prone to see strikes (lean), walks %              today -1.57   point -1.43   change +0.14 (SE 0.03)   x0.91
+a hitter one SD more prone to see strikes (lean), strikeouts %         today -0.51   point -0.85   change -0.33 (SE 0.04)   x1.65
+a hitter one SD more prone to see strikes (lean), hit batters %        today -0.04   point -0.06   change -0.03 (SE 0.01)   x1.68
+a hitter one SD more prone to see strikes (lean), wOBA x1000           today -7.93   point -6.21   change +1.72 (SE 0.73)   x0.78
