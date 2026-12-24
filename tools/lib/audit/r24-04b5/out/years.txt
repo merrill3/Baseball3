@@ -1,0 +1,24 @@
+2021
+   as counted             180288  K 23.38  BB 8.37  HBP 1.17  HR a batter 3.297 %  BABIP 0.2917  first-pitch strikes 60.45  first-pitch swings 30.05  strikeouts looking 23.0 %
+   no bunts               180114  K 23.30  BB 8.38  HBP 1.17  HR a batter 3.300 %  BABIP 0.2917  first-pitch strikes 60.45  first-pitch swings 30.05  strikeouts looking 23.1 %
+   no substitutes either  170636  K 23.01  BB 8.35  HBP 1.16  HR a batter 3.335 %  BABIP 0.2921  first-pitch strikes 60.51  first-pitch swings 30.12  strikeouts looking 23.1 %
+2022
+   as counted             181112  K 22.53  BB 7.94  HBP 1.13  HR a batter 2.879 %  BABIP 0.2904  first-pitch strikes 61.24  first-pitch swings 30.68  strikeouts looking 22.5 %
+   no bunts               181077  K 22.52  BB 7.94  HBP 1.13  HR a batter 2.880 %  BABIP 0.2904  first-pitch strikes 61.24  first-pitch swings 30.68  strikeouts looking 22.5 %
+   no substitutes either  174975  K 22.32  BB 7.88  HBP 1.12  HR a batter 2.903 %  BABIP 0.2906  first-pitch strikes 61.31  first-pitch swings 30.75  strikeouts looking 22.5 %
+2023
+   as counted             183105  K 22.85  BB 8.38  HBP 1.15  HR a batter 3.205 %  BABIP 0.2965  first-pitch strikes 61.45  first-pitch swings 30.78  strikeouts looking 22.9 %
+   no bunts               183086  K 22.84  BB 8.38  HBP 1.15  HR a batter 3.205 %  BABIP 0.2965  first-pitch strikes 61.45  first-pitch swings 30.78  strikeouts looking 23.0 %
+   no substitutes either  176339  K 22.68  BB 8.33  HBP 1.15  HR a batter 3.234 %  BABIP 0.2967  first-pitch strikes 61.50  first-pitch swings 30.82  strikeouts looking 23.0 %
+2024
+   as counted             181388  K 22.71  BB 7.95  HBP 1.11  HR a batter 3.006 %  BABIP 0.2905  first-pitch strikes 62.27  first-pitch swings 31.77  strikeouts looking 23.7 %
+   no bunts               181375  K 22.71  BB 7.95  HBP 1.11  HR a batter 3.006 %  BABIP 0.2905  first-pitch strikes 62.27  first-pitch swings 31.77  strikeouts looking 23.7 %
+   no substitutes either  174644  K 22.51  BB 7.91  HBP 1.10  HR a batter 3.036 %  BABIP 0.2905  first-pitch strikes 62.31  first-pitch swings 31.80  strikeouts looking 23.8 %
+2025
+   as counted             181724  K 22.37  BB 8.16  HBP 1.06  HR a batter 3.109 %  BABIP 0.2906  first-pitch strikes 61.86  first-pitch swings 31.74  strikeouts looking 23.1 %
+   no bunts               181703  K 22.36  BB 8.16  HBP 1.06  HR a batter 3.109 %  BABIP 0.2906  first-pitch strikes 61.86  first-pitch swings 31.74  strikeouts looking 23.1 %
+   no substitutes either  174940  K 22.22  BB 8.13  HBP 1.05  HR a batter 3.149 %  BABIP 0.2906  first-pitch strikes 61.86  first-pitch swings 31.72  strikeouts looking 23.1 %
+2026
+   as counted             182539  K 22.30  BB 8.65  HBP 1.16  HR a batter 3.054 %  BABIP 0.2896  first-pitch strikes 61.28  first-pitch swings 31.81  strikeouts looking 23.5 %
+   no bunts               182517  K 22.29  BB 8.65  HBP 1.16  HR a batter 3.055 %  BABIP 0.2896  first-pitch strikes 61.28  first-pitch swings 31.81  strikeouts looking 23.5 %
+   no substitutes either  174359  K 22.07  BB 8.62  HBP 1.15  HR a batter 3.069 %  BABIP 0.2898  first-pitch strikes 61.26  first-pitch swings 31.76  strikeouts looking 23.6 %

@@ -1,0 +1,31 @@
+head 104 runs a z: mastery 0.478 velocity 0.396 whiff 3.73 2.89
+head 105 runs a z: mastery 0.486 velocity 0.412 whiff 3.38 2.92
+head 106 runs a z: mastery 0.492 velocity 0.358 whiff 3.42 2.73
+head 107 runs a z: mastery 0.513 velocity 0.407 whiff 3.68 2.91
+head 108 runs a z: mastery 0.486 velocity 0.392 whiff 3.55 2.84
+head 110 runs a z: mastery 0.484 velocity 0.464 whiff 3.67 2.95
+head 109 runs a z: mastery 0.545 velocity 0.433 whiff 3.64 2.91
+head 111 runs a z: mastery 0.496 velocity 0.474 whiff 3.61 2.90
+head 112 runs a z: mastery 0.491 velocity 0.409 whiff 3.51 2.88
+head 113 runs a z: mastery 0.589 velocity 0.412 whiff 3.69 2.87
+head 114 runs a z: mastery 0.549 velocity 0.452 whiff 3.66 2.87
+head 115 runs a z: mastery 0.543 velocity 0.493 whiff 3.81 2.95
+exit 0, 307 s
+head 104 runs a z: mastery 0.478 velocity 0.396 whiff 3.73 2.89
+head 107 runs a z: mastery 0.513 velocity 0.407 whiff 3.68 2.91
+head 105 runs a z: mastery 0.486 velocity 0.412 whiff 3.38 2.92
+head 106 runs a z: mastery 0.492 velocity 0.358 whiff 3.42 2.73
+head 108 runs a z: mastery 0.486 velocity 0.392 whiff 3.55 2.84
+head 109 runs a z: mastery 0.545 velocity 0.433 whiff 3.64 2.91
+head 111 runs a z: mastery 0.496 velocity 0.474 whiff 3.61 2.90
+head 110 runs a z: mastery 0.484 velocity 0.464 whiff 3.67 2.95
+head 112 runs a z: mastery 0.491 velocity 0.409 whiff 3.51 2.88
+head 113 runs a z: mastery 0.589 velocity 0.412 whiff 3.69 2.87
+head 114 runs a z: mastery 0.549 velocity 0.452 whiff 3.66 2.87
+head 115 runs a z: mastery 0.543 velocity 0.493 whiff 3.81 2.95
+exit 0, 269 s
+mastery        head 0.513 (SE 0.011)  build 0.513  ratio 1.00 [1.00, 1.00]  pass
+velocity       head 0.425 (SE 0.012)  build 0.425  ratio 1.00 [1.00, 1.00]  pass
+mastery_whiff  head 3.613 (SE 0.032)  build 3.613  ratio 1.00 [1.00, 1.00]
+velocity_whiff head 2.885 (SE 0.020)  build 2.885  ratio 1.00 [1.00, 1.00]
+exit 0, 0 s

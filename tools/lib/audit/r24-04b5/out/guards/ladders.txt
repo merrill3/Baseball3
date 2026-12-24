@@ -1,0 +1,19 @@
+season 2027 (seed 58): 2430 games, 713154 pitches, 87.2 s
+season 2028 (seed 59): 2430 games, 711120 pitches, 86.2 s
+pass 1: 2227 player-seasons
+pass 2: 1424274 pitches -> /tmp/batladder-7LY46D/tables/players.json.gz
+batladder: 8278 pitches unmatched, 63 without a run value
+season 2027 (seed 58): 2430 games, 707607 pitches, 87.8 s
+season 2028 (seed 59): 2430 games, 709213 pitches, 81.5 s
+pass 1: 2246 player-seasons
+pass 2: 1416820 pitches -> /tmp/batladder-UE2CLA/tables/players.json.gz
+batladder: 8272 pitches unmatched, 61 without a run value
+batladder: 592 s
+Drift check against the base (R2.4 step 4: ladders on commit 98ab2e0 (step 3's arsenals))
+  bat ladder: before 73 / 29 / 5, after 74 / 28 / 5 (pass / miss / not built)
+  pitch ladder: before 120 / 25 / 0, after 115 / 30 / 0 (pass / miss / not built)
+
+  pitch|R21f.hanger.SL: pass -> miss
+
+1 unnamed move(s): explain each in the report or report it as a miss
+exit 0, 592 s

@@ -1,0 +1,18 @@
+as played
+  gates 1-6 +0.3 +0.3 -0.1 -1.1 +0.6 +0.8 (limits 2 2.6 3.4 2 2 2)
+  calls by count -0.3 +0.4 +0.1 +0.2 +0.1 -0.3 -0.2 -0.3 -0.3 +0.7 +0.2 -0.9  mean 0.28
+  swings in -0.1 +0.0 +0.1 -0.1 +0.0 +0.1 -0.2 -0.1 +0.0 -0.2 +0.0 -0.0
+  swings off -0.0 +0.0 -0.0 -0.1 +0.0 -0.1 -0.0 +0.1 +0.1 +0.2 -0.3 -0.0  mean 0.06
+  chain: walks 8.63 strikeouts 22.52 first-pitch strikes 61.44
+  R 0.82: gates 4-6 -1.01 +0.61 +0.73, squares 0.48
+  zone %, ours less MLB 2025: [0.1, 0.1, 0.0, -0.5, 0.2, 0.2, -0.9, -0.7, -0.0, -1.0, -0.3, -0.6]
+  reach x 1.0102
+the new levers, on these pitches
+  gates 1-6 +0.3 +0.3 -0.0 -1.0 +0.6 +0.7 (limits 2 2.6 3.4 2 2 2)
+  calls by count -0.3 +0.4 +0.1 +0.2 +0.1 -0.3 -0.2 -0.3 -0.3 +0.7 +0.2 -1.0  mean 0.28
+  swings in +0.0 +0.0 -0.5 -0.0 +0.0 -0.5 +0.0 -0.0 -0.5 +0.0 +0.0 -0.5
+  swings off +0.0 +0.0 +0.0 +0.0 +0.0 +0.0 +0.0 -0.0 -0.0 +0.0 +0.0 +0.0  mean 0.07
+  chain: walks 8.61 strikeouts 22.70 first-pitch strikes 61.46
+  change by the chain (without zone % and reach): [-0.02, 0.18, 0.03]
+{'PITCH.callRound': 0.4381, 'PITCH.callOut': 0.0056, 'CPU.swing.eyeRound': 0.82, 'CPU.swing.eyeOut': 0.097, 'CPU.swing.takeAll': 1, 'PITCH.callBall': 0.0156, 'PITCH.callStrike': -0.0448, 'CPU.swing.line': [[-0.0906, 0.0112, 0.135], [-0.0567, 0.0238, 0.194], [-0.0824, 0.0215, 0.2143], [-0.3089, -0.0445, 0.1977]], 'CPU.swing.take': [[0.4422, 0.1439, 0.048], [0.2816, 0.123, 0.0458], [0.2948, 0.1136, 0.044], [0.7927, 0.1502, 0.0431]]}
+-> tools/lib/audit/r24-04b5/out/points/r2.json

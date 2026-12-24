@@ -1,0 +1,147 @@
+--- a/js/core/manager.js	2026-12-24 08:05:51.063588546 +0000
++++ b/js/core/manager.js	2026-12-24 08:05:51.067227574 +0000
+@@ -57,6 +57,14 @@
+   }
+ 
+ 
++  // Where each type is aimed (R2.4 step 4b2; off while CPU.pitch.spots is null): { arm, low, across, far } for this type, batter's side
++  // and count: the chance his arm side of the plate, the chance low, the share of targets off the plate that miss past its side (the rest
++  // over or under it), and the feet off it x far. A sum on the log odds: the type's own number by side, plus its family's with two strikes or on 0-1.
++  function spotOf(W, type, side, d) {
++    const f = W.family[type], k = d.strikes === 2 ? 0 : d.strikes > d.balls ? 1 : -1, p = (at, by) => 1 / (1 + Math.exp(-(at[type][side] + (k < 0 ? 0 : by[f][k]))));
++    return { arm: p(W.arm, W.armBy), low: p(W.low, W.lowBy), across: W.across[type], far: W.far[type] };
++  }
++
+   const cpu = {
+     // Changes only between batters: the starter by the hook, a reliever when tired, hit hard or done with his role, and
+     // the closer for a save spot.
+@@ -116,14 +124,15 @@
+       // R2.3m: the payoff scales with how far he nibbles, the power x -aim (aim -1 is the old Nibbler's).
+       const cm = aimBy(P.commandAim), co = aimBy(P.commandOff || P.commandAim) * (aim < 0 && P.nibble ? Math.pow(sdr, -aim * P.nibble) : 1);
+       const away = B3.pitch.who(g).bats === 'L' ? -1 : 1; // the side of the plate away from the batter
+-      const low = r.chance(P.low[type]);
++      const W = P.spots ? spotOf(P.spots, type, side, d) : null, arm = who.throws === 'L' ? 1 : -1;
++      const low = r.chance(W ? W.low : P.low[type]);
+       // First-pitch strikes (Session 34, step 2.1e item 3, owner's choice: Command's new job): on 0-0 a sharp pitcher aims in the
+       // zone more often (he trusts himself to hit a spot there), a wild one less, by P.first x (1 - his scatter / the average's).
+       const first = d.balls === 0 && d.strikes === 0 ? (P.first || 0) * (1 - sdr) : 0;
+       if (r.chance(P.zone[d.balls][d.strikes] + aim * P.aimSide[aim < 0 ? 0 : 2] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
+         // His targets follow his Command (step 1.4): sharper command aims nearer the edges, inside and out.
+         const inset = [lean(P.inset, 0) * cm, lean(P.inset, 1) * cm], gr = d.balls === 3 ? P.groove : 0;
+-        const side = r.chance(0.55) ? away : -away;
++        const side = W ? (r.chance(W.arm) ? arm : -arm) : r.chance(0.55) ? away : -away;
+         const x = side * (Z.halfWidth - r.range(inset[0], inset[1]) - gr);
+         const dz = r.range(inset[0], inset[1]) + gr;
+         return { type: type, x: x, z: low ? Z.bottom + dz : Z.top - dz };
+@@ -141,6 +150,11 @@
+       // 0] (he comes inside mostly when ahead, where a ball seldom becomes a walk).
+       const inside = P.inside ? P.inside * Math.pow(sdr, -(P.insideCommand || 0)) * (P.insideCount ? P.insideCount[d.strikes > d.balls ? 1 : 0] : 1) : 0;
+       if (!buried && inside > 0 && r.chance(inside)) return { type: type, x: -away * (Z.halfWidth + r.range(P.insideOff[0], P.insideOff[1])), z: r.range(P.insideZ[0], P.insideZ[1]) };
++      if (W) {
++        const s = r.chance(W.arm) ? arm : -arm, o = off * W.far, mid = (Z.bottom + Z.top) / 2;
++        if (r.chance(W.across)) return { type: type, x: s * (Z.halfWidth + o), z: low ? r.range(Z.bottom, mid) : r.range(mid, Z.top) };
++        return { type: type, x: s * r.range(0, Z.halfWidth), z: low ? Z.bottom - o : Z.top + o };
++      }
+       if (low) return { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off };
+       if (r.chance(0.5)) return { type: type, x: r.range(-0.5, 0.5), z: Z.top + off };
+       return { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) };
+@@ -155,7 +169,7 @@
+       const k = Math.min(d.strikes, 2), agg = bat.aggressiveness || 0;
+       // Early in the count he sometimes takes whatever comes (to see a pitch, or sitting on one); an
+       // aggressive hitter less often, a patient one more.
+-      if (g.rng.chance(S.take[d.balls][k] * (1 - S.aggTake * agg))) return { swing: false };
++      if (g.rng.chance(S.take[d.balls][k] * S.takeAll * (1 - S.aggTake * agg))) return { swing: false };
+       // Aggressiveness moves his line out (Patient: in) in step with his lean toward seeing balls as
+       // strikes (Discipline): an undisciplined aggressive hitter chases a lot more, a disciplined one
+       // mostly skips the blind takes. So Aggressive pays off with good Discipline, and Patient is the
+--- a/js/core/pitch.js	2026-12-24 08:05:51.063466025 +0000
++++ b/js/core/pitch.js	2026-12-24 08:05:51.067456139 +0000
+@@ -194,11 +194,22 @@
+     };
+   }
+ 
++  // Feet from the zone with its corners rounded to radius r (R2.4 step 4b4; r 0: the box, B3.data.zoneEdge). Off or just inside two
++  // edges at once a pitch is farther out than off one of them, as MLB's umpires and hitters treat it.
++  function roundEdge(x, z, r) {
++    const Z = B3.data.ZONE, a = Math.abs(x) - Z.halfWidth, b = Math.max(Z.bottom - z, z - Z.top);
++    return r > 0 && a > -r && b > -r ? Math.hypot(a + r, b + r) - r : B3.data.zoneEdge(x, z);
++  }
++
++  // Feet from the edge the umpire calls in this count: round corners, and an edge that moves out a step a ball and a step a strike
++  // (R2.4 step 4b5). WAR's framing sorts takes by it too, so that a catcher isn't credited for the count or the corner.
++  function callEdge(x, z, balls, strikes) { const P = T().PITCH; return roundEdge(x, z, P.callRound) - P.callOut - P.callBall * balls - P.callStrike * strikes; }
++
+   // The umpire's call on a taken pitch. Borderline pitches go either way; Framing moves the edge.
+   function call(g, pitch) {
+     const P = T().PITCH, w = who(g);
+     const frame = clamp(w.c.fld.framing, -P.framingCap, P.framingCap);
+-    const d = B3.data.zoneEdge(pitch.x, pitch.z) - frame;
++    const d = callEdge(pitch.x, pitch.z, g.balls, g.strikes) - frame;
+     const pStrike = 1 / (1 + Math.exp(d / P.callWidth));
+     return g.rng.chance(pStrike) ? 'C' : 'B';
+   }
+@@ -544,13 +555,14 @@
+     // / 30 inside, 44 / 32 / 22 away; the engine had them alike, 49 / 36 / 24 and 48 / 36 / 23).
+     let side = 0;
+     if (C.side && Math.abs(pitch.x) > B3.data.ZONE.halfWidth) side = ((w.bats === 'R' ? -pitch.x : pitch.x) > 0 ? C.side.inside : -C.side.away);
+-    return { x: x, z: z, edge: B3.data.zoneEdge(x, z) + lay - w.b.bat.judgeLean - rush - side + g.rng.normal(0, sd) };
++    return { x: x, z: z, edge: roundEdge(x, z, C.eyeRound) + lay - w.b.bat.judgeLean - rush - side - C.eyeOut + g.rng.normal(0, sd) };
+   }
+ 
+   B3.pitch = {
+     look: look,
+     throw: throwPitch,
+     call: call,
++    callEdge: callEdge,
+     resolve: resolve,
+     quality: quality,
+     cpuTiming: cpuTiming,
+--- a/js/core/tune.js	2026-12-24 08:05:51.063355199 +0000
++++ b/js/core/tune.js	2026-12-24 08:05:51.067132288 +0000
+@@ -405,6 +405,9 @@
+     // the table's 50-70 rows), his *when* spread x timingSd and the exit speed he loses to a mishit x square (Timing's 0.85
+     // and 0.9 over its 50-70 rows; Session 24: recomputed for Session 23's Timing table, were 0.9881 and 0.9923).
+     familiar: { points: 1, unread: 0.9577, timingSd: 0.9925, square: 0.9951 },
++    callRound: 0,      // umpire: the radius of the called zone's corners, feet (R2.4 step 4b4; 0: square)
++    callBall: 0, callStrike: 0, // feet the called edge moves out a ball, a strike (a trial)
++    callOut: 0,        // umpire: feet the called edge sits outside the zone's, everywhere alike (R2.4 step 4b4)
+     callWidth: 0.085,  // umpire: feet over which a borderline call goes from likely strike to likely ball (the logistic's
+                        // scale; Session 15, was 0.055: MLB 2024's called strikes by feet from the zone padded by the ball,
+                        // 97.6 / 93.1 / 85.7 / 66.6 / 33.9 / 15.9 / 5.3% from 0.4 ft inside to 0.3 ft off, 109,184 pitches)
+@@ -1287,6 +1290,9 @@
+       // -0.09); walks +0.02 [-0.27] (were +0.24: the engine's at-bats still lengthen +0.048 pitches a mph [MLB +0.007]).
+       rush: { sd: 0.021, lean: 0.0077 },
+       side: { inside: 0.1, away: 0.06 }, // Session 37: feet nearer a strike off the inside edge, farther off the outside one (B3.pitch.look)
++      eyeRound: 0,         // the radius of the corners of the zone he swings at, feet (R2.4 step 4b4; 0: square)
++      eyeOut: 0,           // feet nearer a strike every pitch looks (R2.4 step 4b4)
++      takeAll: 1,          // x every chance he takes all the way (R2.4 step 4b4)
+       lookShare: 1,        // share of the movement he doesn't read that misleads where he thinks it crosses
+       lookCloser: true     // a misread draws his eye toward the zone, never away from it, on each axis (step 1.5 task 4)
+     },
+@@ -1418,7 +1424,8 @@
+       // every level, inside pitches being farther off than the other targets) a level shift the zone table takes back, not a change
+       // in Command's walk ladder.
+       inside: 0.11, insideCommand: 1, insideCount: [0.4, 2.0], insideOff: [0.1, 0.8], insideZ: [1.0, 3.8],
+-      low: { FF: 0.4, SI: 0.75, FC: 0.55, SL: 0.7, ST: 0.7, CU: 0.8, CH: 0.8, FS: 0.85 } // share of targets kept low, by type
++      low: { FF: 0.4, SI: 0.75, FC: 0.55, SL: 0.7, ST: 0.7, CU: 0.8, CH: 0.8, FS: 0.85 }, // share of targets kept low, by type
++      spots: null          // where each type is aimed by side and count (R2.4 step 4b2; B3.manager's spotOf): null, off, aims as before
+     },
+     pull: {
+       // The starter's hook (Session 17, the owner's Session 16 choice: MLB-like; replaces Session 16's rules, out at 11 pitches
+--- a/js/core/war.js	2026-12-24 08:05:51.063835805 +0000
++++ b/js/core/war.js	2026-12-24 08:05:51.067397775 +0000
+@@ -134,11 +134,11 @@
+         }
+       }
+     }
+-    // Framing: taken pitches near the zone's edge, by their distance from it (inside is plus).
+-    const Z = B3.data.ZONE, n = K.frameSteps, half = (n - 1) / 2;
++    // Framing: taken pitches near the called edge, by their distance from it (inside is plus): the umpire's own, by corner and count.
++    const n = K.frameSteps, half = (n - 1) / 2;
+     for (const e of g.log) {
+       if (e.e !== 'pitch' || (e.r !== 'C' && e.r !== 'B')) continue;
+-      const d = Math.min(Z.halfWidth - Math.abs(e.x), e.z - Z.bottom, Z.top - e.z);
++      const d = -B3.pitch.callEdge(e.x, e.z, +e.c[0], +e.c[2]);
+       const k = Math.round(d / K.frameStep + half);
+       if (k < 0 || k >= n) continue;
+       const c = g.teams[1 - e.h].byPos.C;
