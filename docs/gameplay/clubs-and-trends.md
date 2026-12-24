@@ -107,7 +107,7 @@
   - **The best argument against a fourth job:** four parts average out more, and drafts take years to show who was right. Its answers: weigh jobs by measured worth; look back at old drafts ("taken 41st, now the best shortstop in the league"); fold scouts back if the measure says they are worth almost nothing.
   - Not verified: the calibration cost, and what happens to a read once a prospect is signed or traded.
 - *Claude's additions* (suggested): 3 to 5 closer looks a year, no more, so it isn't a click-fest; a look's result comes from the seed, so reloading a save can't fish for a better one.
-- **Open now:** "half club, half head" (owner's choice) has to be fitted to the four jobs. Suggested: the head runs the front office; the manager, coaches and scouts are the club's half, and a new head slowly brings in their own people.
+- **How it fits "half club, half head":** the head runs the front office; the manager, coaches and scouts are the club's half (suggested). **A new head replaces them slowly, the manager first** (owner's choice, Dec 24). How many years that takes comes from the MLB list.
 
 ## What the player sees: clearer the closer to MLB
 - **The closer a player gets to MLB, the clearer they get** (owner's choice, Dec 24, made in the architect's chat and passed on by the architect; the owner's words there: "Yup, that split works, pass it to the talk session"):
@@ -122,7 +122,18 @@
   4. Rivals' prospects in trades: each side judges by its own read, never the truth (suggested).
   5. Session 54's scouting report ("each tool now and at his peak") becomes ranges or words when M6 and M7 build it.
 
+## Managers
+- **How often they change, measured** (Claude, Dec 24, from [Baseball-Reference](https://www.baseball-reference.com/leagues/majors/2026-managers.shtml)'s manager pages, 2006 to 2026, counting each club's main manager of the season):
+  - about **7 clubs a year** have a new main manager, so about 4.3 years each
+  - about 3 clubs a season (2020 left out) use more than one manager; this can include short fill-ins, not only firings
+  - the chance of a new manager the next year, by this year's wins: under 70, 35 %; 70 to 80, 31 %; 81 to 89, 18 %; 90 or more, 13 %
+- **How much they matter:** 95 % of managers are worth between 2 wins below and 2 above average a season ([FiveThirtyEight](https://fivethirtyeight.com/features/most-managers-are-headed-to-the-hall-of-mediocrity), read in a search summary, page not opened).
+- **So** (suggested): a manager is mostly **style** (quick or slow hook, steals, platoons, trust in veterans), with a small effect on wins. Clubs should feel different in the dugout while the front office decides who is good.
+- **The same is true for the player:** managing every game well should beat the average staff by a win or two a season, not ten. How to handle that is the open question: keep MLB's size, or make the dugout worth more.
+- Computer clubs change managers by the table above, in season too (suggested). The player's club has no manager to fire: the player is the manager.
+
 ## Open questions
 - How far above 102 wins is acceptable.
 - What "the same fog" means: answered for prospects (each club its own read, computer clubs included). For MLB players ratings are exact for everyone.
-- **Managers and coaches** (to talk through next): who hires them (the head of the front office?), how often they change, and how much they matter. Computer clubs' coaches must fit the owner's earlier choice that coaches for player development come after the release (DESIGN.md section 11, Session 53).
+- **Coaches** (to talk through): what they decide, and how often they change. They must fit the owner's earlier choice that coaches for player development come after the release (DESIGN.md section 11, Session 53).
+- **What makes a head better or worse:** the league moves on, or a small random drift ("A head's career" above).
