@@ -88,3 +88,20 @@ Round 5: `reach` only, the swing numbers stay round 4's. Rounds 2 to 4 pooled gi
 
 Round 6, the last: round 4's swings; `reach` from rounds 2 to 5 pooled, with whiffs a shade under round 5's for swinging strikeouts (21.45, 13.5, 22.75, 32.8, 31.35, 31.35, 30.3, 34.15). Nothing in it is meant to move the walk spread.
 
+**Round 6.** Gates 14.5 %, 10.3 %, 8.9 %; sinkers 0.19. **One line missed, the walk spread again,** 2.36 against 2.38. Looking 4.84, swinging 17.58, together 22.43; runs 4.43; every whiff inside. Two-stage chance 20.9 % at 12, 23.0 % at 24.
+
+**The six rounds**
+
+| Round | Lines missed, of 240 | Two-stage chance at 12 seasons | Walk spread less today's (floor -0.21) |
+|---|---|---|---|
+| 1 | 5 | 0 % | -0.22 |
+| 2 | 1 (swinging strikeouts) | 25.5 % | -0.12 |
+| 3 | **0** | 13.5 % | -0.15 |
+| **4** | **0** | **24.6 %** | -0.19 |
+| 5 | 1 (walk spread) | 21.6 % | -0.21 |
+| 6 | 1 (walk spread) | 20.9 % | -0.23 |
+
+**Frozen: round 4** (`point.json`), by section 5's order: fewest lines missed, then the chance. No round came near 85 %. Rounds 2 to 6 are close to one point played five times, and on the walk spread they are the same point.
+
+**Before the one read, my odds:** the walk spread is inside on 269 to 280: 60 % (its true move is about -0.19, the floor -0.21, and chance over 12 seasons about 0.045). Every line inside: **40 %,** down from the 55 % of section 6.
+
