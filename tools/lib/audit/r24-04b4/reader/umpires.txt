@@ -1,0 +1,37 @@
+1. Where the recorded place sits against the pitch's own path (median, inches): recorded less the path at the plate's front | at its middle
+  2021: height -0.00 | +0.95   side, mean absolute gap 0.03 | 0.24
+  2022: height -0.00 | +0.95   side, mean absolute gap 0.03 | 0.25
+  2023: height -0.00 | +0.95   side, mean absolute gap 0.03 | 0.25
+  2024: height -0.00 | +0.95   side, mean absolute gap 0.03 | 0.25
+  2025: height -0.00 | +0.94   side, mean absolute gap 0.03 | 0.25
+  2026: height -0.94 | -0.00   side, mean absolute gap 0.24 | 0.03
+2. The recorded zone, feet: top, bottom, height; the same batters from the year before (paired); spread of one batter's top within a season
+  2021:  top 3.390 (within a batter 0.095)  bot 1.574 (within a batter 0.058)
+  2022:  top 3.384 (within a batter 0.082) same batters -0.10 in ± 0.05  bot 1.599 (within a batter 0.058) same batters +0.29 in ± 0.03
+  2023:  top 3.361 (within a batter 0.084) same batters -0.20 in ± 0.04  bot 1.595 (within a batter 0.056) same batters -0.01 in ± 0.02
+  2024:  top 3.409 (within a batter 0.076) same batters +0.55 in ± 0.04  bot 1.601 (within a batter 0.061) same batters +0.07 in ± 0.02
+  2025:  top 3.436 (within a batter 0.073) same batters +0.31 in ± 0.04  bot 1.605 (within a batter 0.060) same batters +0.08 in ± 0.02
+  2026:  top 3.215 (within a batter 0.000) same batters -2.54 in ± 0.08  bot 1.623 (within a batter 0.000) same batters +0.29 in ± 0.04
+3. The umpire's edge, inches outside the rule book's (ball touching), and the blur. The side edges use no recorded zone height; "fixed" top and bottom use one zone for every batter and year
+  side, inside to a batter  2021 +0.41 (1.00)  2022 +0.38 (0.94)  2023 +0.23 (0.90)  2024 +0.25 (0.88)  2025 +0.02 (0.84)  2026 +0.17 (0.59)
+  side, away                2021 +1.33 (1.04)  2022 +1.08 (1.00)  2023 +0.88 (0.99)  2024 +1.03 (0.98)  2025 +0.47 (0.94)  2026 +0.37 (0.69)
+  top, recorded             2021 -0.22 (1.28)  2022 -0.14 (1.24)  2023 -0.18 (1.22)  2024 -0.28 (1.25)  2025 -0.68 (1.17)  2026 +0.58 (0.84)
+  bottom, recorded          2021 -0.18 (1.00)  2022 -0.17 (1.01)  2023 -0.19 (1.03)  2024 -0.25 (1.00)  2025 -0.37 (0.96)  2026 +0.22 (0.69)
+  top, fixed 3.5            2021 -0.62 (1.10)  2022 -0.36 (1.08)  2023 -0.55 (1.06)  2024 -0.16 (1.08)  2025 -0.27 (1.07)  2026 -1.57 (0.96)
+  bottom, fixed 1.6         2021 +1.35 (1.01)  2022 +1.21 (1.01)  2023 +1.26 (1.00)  2024 +1.10 (0.97)  2025 +0.88 (0.98)  2026 +1.38 (0.74)
+   side edge, both, by month (April, May ... September)
+   2021: +1.05 +1.02 +1.02 +1.04 +1.04 +1.00
+   2022: +0.95 +0.80 +0.83 +0.83 +0.85 +0.85
+   2023: +0.74 +0.65 +0.67 +0.61 +0.67 +0.65
+   2024: +0.76 +0.83 +0.78 +0.80 +0.81 +0.72
+   2025: +0.41 +0.38 +0.31 +0.30 +0.27 +0.26
+   2026: +0.26 +0.23 +0.30 +0.30 +0.39 +0.36
+4. Placebo: do hitters' swings shift with it? Swings % just off the side (0 to 0.3 ft), middle heights; whiffs there; hit batters per 1,000 pitches 1.0 ft or more inside
+  2021: swings 47.48, whiffs 20.23; pitches off the side 7.43 %; hit batters 212; mean height of pitches 27.29 in, spread of place across 10.16 in
+  2022: swings 47.25, whiffs 19.89; pitches off the side 7.37 %; hit batters 218; mean height of pitches 27.45 in, spread of place across 10.09 in
+  2023: swings 45.62, whiffs 20.02; pitches off the side 7.12 %; hit batters 231; mean height of pitches 27.36 in, spread of place across 9.99 in
+  2024: swings 45.71, whiffs 20.92; pitches off the side 7.27 %; hit batters 231; mean height of pitches 27.63 in, spread of place across 10.05 in
+  2025: swings 44.74, whiffs 21.62; pitches off the side 7.29 %; hit batters 226; mean height of pitches 27.87 in, spread of place across 9.88 in
+  2026: swings 45.30, whiffs 19.25; pitches off the side 6.16 %; hit batters 239; mean height of pitches 27.04 in, spread of place across 9.83 in
+5. Every home park: side edge 2025 less 2024, inches
+  1 parks: mean -0.46, spread nan, moved in 1 of 1
