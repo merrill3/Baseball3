@@ -10755,8 +10755,8 @@ The weakest line is swings in the zone at 3-0 (93 % at 24): 0.96 off on 257 to 2
 - **The time guard** is the reader's (`reader/time.js`).
 - **Swings by count** may be mended by two thirds rather than nine tenths; two of three methods say so. Inside the limit either way; 4b8's trial reads both.
 
-## 483. Step 4b5, the build: every line passes; ready for the architect (DRAFT: the time guard is still running) (Dec 24, 2026; a cloud session on `claude/r24-04b5-build`)
-**Verdict: it passes.** All 163 season lines are inside on seeds 233 to 256, 24 seasons a side, read once. All eight guards pass: @@TIME_VERDICT@@.
+## 483. Step 4b5, the build: every line passes; ready for the architect (Dec 24, 2026; a cloud session on `claude/r24-04b5-build`)
+**Verdict: it passes.** All 163 season lines are inside on seeds 233 to 256, 24 seasons a side, read once. All eight guards pass. `js/` keeps the build.
 
 **Two things to know first:**
 1. 🚩 **Strikeouts have now fallen two merges in a row, away from MLB** (4b: -0.16, this step: -0.57). They stand at 21.97 %; MLB is 22.33 (2025-26) to 22.77 (2021-25), and our floor is 21.79. The map asks for a look before the next build. 4b8 turns `reach`, the lever for it.
@@ -10790,7 +10790,7 @@ The weakest line is swings in the zone at 3-0 (93 % at 24): 0.96 off on 257 to 2
 | Ladders | exactly the 24 named values, 0 others (limit 12) |
 | Worth | Mastery x 1.15, Velocity x 0.89 (line 0.80 to 1.20): pass |
 | Old save | opens, pitchers unchanged, plays on; a finished save 3.08 to 3.13 MB |
-| Time | @@TIME@@ |
+| Time | fastest run against fastest, 16 rounds: **-1.9 %** (limit +5). The head against itself: -0.4 % |
 
 ### 3. Printed, not judged
 | | Today | The build | MLB |
@@ -10824,7 +10824,7 @@ The weakest line is swings in the zone at 3-0 (93 % at 24): 0.96 off on 257 to 2
 | Strikeouts looking 21.3 to 22.2 | 80 % | yes |
 | Hit batters up 0.05 to 0.2 points | 75 % | **just over,** 0.21 |
 | Ladders and worth as rehearsed | 95 % each | yes |
-| Time -2 to +3 % | 80 % | @@TIME_PRED@@ |
+| Time -2 to +3 % | 80 % | yes, -1.9 % |
 | The old save opens | 98 % | yes |
 | **Everything passes** | **85 %** | **yes** |
 
@@ -10843,6 +10843,7 @@ The weakest line is swings in the zone at 3-0 (93 % at 24): 0.96 off on 257 to 2
 - "At the same places" for chases uses the reader's MLB numbers for this same engine (seeds 122 and 257).
 
 ### Not verified
+- **Time to better than a few points.** The build's fastest run was quicker, but all its runs added up are 1.2 % slower, and the same code against itself is 2.1 % slower that way. A few short jobs of mine (editing this report, one commit) ran during the first rounds.
 - How it plays or looks to a person.
 - The Library's ladder for Command ("First-pitch strike %", 52.9 to 73.6) dates from Session 34. I didn't measure it again; it was old before this step.
 - No independent reader has checked this report.
