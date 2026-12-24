@@ -1,0 +1,67 @@
+Drift check against the base (R2.4 step 4: ladders on commit 98ab2e0 (step 3's arsenals))
+  bat ladder: before 73 / 29 / 5, after 74 / 28 / 5 (pass / miss / not built)
+  pitch ladder: before 120 / 25 / 0, after 115 / 30 / 0 (pass / miss / not built)
+
+38 value(s) moved past their noise band, largest first (x = the move over its band):
+  UNNAMED    3.7x  bat R2.3b vision.chase.fb p50: 27.790 -> 24.340 (-3.450, band 0.940)
+  UNNAMED    3.5x  bat L1.vision.gap p50: 0.510 -> 7.320 (+6.810, band 1.927)
+  UNNAMED    2.4x  bat R2.3b discipline.zone_swing.two p95: 94.210 -> 92.630 (-1.580, band 0.658)
+  UNNAMED    2.2x  bat L1.vision.gap p75: 4.540 -> 11.140 (+6.600, band 3.055)
+  UNNAMED    2.0x  pitch L1.movement.vaa_FF p50: -4.660 -> -4.290 (+0.370, band 0.188)
+  UNNAMED    2.0x  bat L1.vision.gap p5: -7.670 -> -0.750 (+6.920, band 3.525)
+  UNNAMED    1.9x  bat R2.3b vision.chase.off p75: 33.170 -> 39.580 (+6.410, band 3.290)
+  UNNAMED    1.8x  bat L1.aggressiveness.zone_swing.tiers t10: 61.170 -> 58.490 (-2.680, band 1.457)
+  UNNAMED    1.8x  bat L1.vision.gap p25: -2.840 -> 3.920 (+6.760, band 3.713)
+  UNNAMED    1.8x  bat R2.3b vision.chase.off p50: 28.280 -> 34.160 (+5.880, band 3.243)
+  UNNAMED    1.8x  bat R2.3b discipline.zone_swing.behind p50: 83.810 -> 80.700 (-3.110, band 1.739)
+  UNNAMED    1.8x  bat R2.3b discipline.zone_swing.behind p25: 81.450 -> 77.670 (-3.780, band 2.115)
+  UNNAMED    1.7x  bat R2.3b discipline.zone_swing.behind p5: 77.500 -> 73.720 (-3.780, band 2.162)
+  UNNAMED    1.6x  pitch L1.movement.vaa_FF p75: -4.390 -> -4.010 (+0.380, band 0.235)
+  UNNAMED    1.6x  pitch X3 FF_popup_flat n: 4409.0 -> 5748.0 (+1339.0, band 836.6)
+  UNNAMED    1.6x  pitch L1.movement.vaa_FF p25: -4.930 -> -4.560 (+0.370, band 0.235)
+  UNNAMED    1.5x  bat R2.3b discipline.zone_swing.two p5: 86.110 -> 83.730 (-2.380, band 1.598)
+  UNNAMED    1.5x  bat R2.3b discipline.zone_swing.two p25: 88.990 -> 86.420 (-2.570, band 1.739)
+  UNNAMED    1.5x  pitch X3 FF_whiff_flat n: 15065.0 -> 19128.0 (+4063.0, band 2763.6)
+  UNNAMED    1.5x  bat R2.3b discipline.zone_swing.two p50: 90.550 -> 88.560 (-1.990, band 1.363)
+  UNNAMED    1.4x  bat R2.3b vision.chase.fb p25: 24.480 -> 21.050 (-3.430, band 2.397)
+  UNNAMED    1.4x  bat R2.3b discipline.zone_swing.same p25: 64.510 -> 61.630 (-2.880, band 2.115)
+  UNNAMED    1.3x  bat R2.3b discipline.zone_swing.behind p75: 86.120 -> 83.550 (-2.570, band 1.927)
+  UNNAMED    1.3x  pitch X3 FF_popup_middle n: 4762.0 -> 5991.0 (+1229.0, band 949.4)
+  UNNAMED    1.3x  pitch X3 FF_whiff_gap n: 27793.0 -> 34834.0 (+7041.0, band 5574.2)
+  UNNAMED    1.3x  bat R2.3b vision.chase.off p25: 23.290 -> 29.380 (+6.090, band 4.841)
+  UNNAMED    1.2x  pitch X3 FF_whiff_middle n: 13627.0 -> 17077.0 (+3450.0, band 2777.7)
+  UNNAMED    1.2x  bat R2.3b vision.chase.fb p75: 31.500 -> 28.570 (-2.930, band 2.491)
+  UNNAMED    1.1x  bat R2.3b discipline.zone_swing.ahead width: 0.790 -> 0.950 (+0.160, band 0.141)
+  UNNAMED    1.1x  bat R2.3b discipline.zone_swing.ahead p5: 61.220 -> 56.980 (-4.240, band 3.760)
+  UNNAMED    1.1x  pitch L1.movement.vaa_FF p95: -4.030 -> -3.660 (+0.370, band 0.329)
+  UNNAMED    1.1x  bat R2.3b vision.chase.off p5: 16.320 -> 22.400 (+6.080, band 5.452)
+  UNNAMED    1.1x  bat L1.vision.gap p95: 9.790 -> 16.900 (+7.110, band 6.439)
+  UNNAMED    1.1x  bat L1.aggressiveness.zone_swing p5: 59.520 -> 56.290 (-3.230, band 2.961)
+  UNNAMED    1.1x  pitch L1.movement.haa_FC p50: 2.630 -> 3.030 (+0.400, band 0.376)
+  UNNAMED    1.0x  bat R2.3b discipline.zone_swing.behind p95: 89.140 -> 86.970 (-2.170, band 2.115)
+  UNNAMED    1.0x  pitch X3 SI_whiff_middle n: 9715.0 -> 6423.0 (-3292.0, band 3271.2)
+  UNNAMED    1.0x  bat R2.3b discipline.zone_swing.two p75: 92.070 -> 90.230 (-1.840, band 1.833)
+
+Verdicts that changed (20; each pass -> miss needs a line in the report):
+  bat|L1.raw_power.ev: pass -> miss
+  bat|L1.raw_power.maxev: pass -> miss
+  bat|L1.vision.gap: miss -> pass
+  bat|L1.raw_power.speedCost.la_sd: miss -> pass
+  bat|G-AGG: pass -> miss
+  bat|L1.raw_power.speedCost.la_sd (links off): miss -> pass
+  bat|R2.3b vision.chase.off: miss -> pass
+  pitch|L1.movement.vaa_FF: pass -> miss
+  pitch|L1.movement.vaa_SI: miss -> pass
+  pitch|L1.movement.haa_FC: pass -> miss
+  pitch|X3 FF_whiff_steep: pass -> miss
+  pitch|X3 SI_whiff_gap: miss -> pass
+  pitch|X3 SI_popup_gap: pass -> miss
+  pitch|R21f.eff_link.SL_v: pass -> miss
+  pitch|R21f.eff_link.FS_v: miss -> pass
+  pitch|R21f.eff_link.FS_h: pass -> miss
+  pitch|R21f.hanger.all: pass -> miss
+  pitch|R21f.hanger.SI: pass -> miss
+  pitch|R21f.hanger.FC: miss -> pass
+  pitch|R21f.hanger.CU: pass -> miss
+
+38 unnamed move(s): explain each in the report or report it as a miss

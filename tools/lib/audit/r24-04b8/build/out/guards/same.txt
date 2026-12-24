@@ -1,0 +1,2 @@
+jhead against jhead, seeds 305-306: 17132 values, 0 differ
+jbuild against jbuild, seeds 305-306: 17152 values, 0 differ
