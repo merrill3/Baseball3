@@ -2,7 +2,7 @@
 // Writes OUT.cells.json too. It only reads: gsoft.extra (called once a pitch by pitchladder.js) gets the spray angle and the game's wild pitches, count.js's read gets the rows.
 'use strict';
 const M = require('module'), fs = require('fs'), T = ['FF', 'SI', 'FC', 'SL', 'ST', 'CU', 'CH', 'FS'], load = M._load, seen = new WeakSet(), log = { wp: 0, pb: 0, games: 0 }, t0 = Date.now();
-const W = 8.5 / 12 + 1.45 / 12, BOT = 1.6 + 1.45 / 12, TOP = 3.5 - 1.45 / 12, MID = 2.55, HALF = .95, cut = (u) => (u < -1 ? 0 : u < -1 / 3 ? 1 : u < 1 / 3 ? 2 : u < 1 ? 3 : 4);
+const W = .83, BOT = 1.6 + 1.45 / 12, TOP = 3.5 - 1.45 / 12, MID = 2.55, HALF = .95, cut = (u) => (u < -1 ? 0 : u < -1 / 3 ? 1 : u < 1 / 3 ? 2 : u < 1 ? 3 : 4);
 const group = (b, s) => (s === 2 ? 3 : b === 3 && s === 0 ? 4 : s > b ? 0 : s === b ? 1 : 2);
 const F = ['n', 'x', 'h', 'zone', 'heart', 'cw', 'waste', 'hbp', 'sw', 'wh', 'bip', 'gb', 'hr', 'pull', 'nL', 'xL', 'hL', 'up'], mk = (k) => Array.from({ length: k }, () => Object.fromEntries(F.map((f) => [f, 0])));
 function read(rows) {
