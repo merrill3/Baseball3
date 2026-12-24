@@ -1,0 +1,13 @@
+# The tables of the report, from stored seasons (no pitches needed): swings by type beside MLB's hitters at the same places, strikeouts, run value and whiffs by type, spreads, worth.   python3 print8.py BUILD_ARM HEAD_ARM SEEDS [DIR]
+from lib8 import *; import json
+b, h, ss = sys.argv[1:4]; ss = [int(x) for x in ss.split(',')] if ',' in ss else list(range(int(ss.split('-')[0]), int(ss.split('-')[-1]) + 1)); D = sys.argv[4] if len(sys.argv) > 4 else H + '/out/seasons'; G = json.load(open(H + '/targets.json')); M = json.load(open(H + '/mlb8.json')); C = json.load(open(H + '/../rule/mlb-card.json'))['seasons']
+A = {a: ([json.load(open(f'{D}/{a}-{s}.s8.json')) for s in ss], [json.load(open(f'{D}/{a}-{s}.json')) for s in ss]) for a in (h, b)}; print(f'{b} beside {h}, seasons {ss[0]} to {ss[-1]}; all numbers are means over seasons'); print(f'{"":38s}', ' '.join(f'{t:>6s}' for t in T))
+for k, n in (('off', 'off the zone'), ('in', 'in it'), ('off2', 'off it, two strikes'), ('in2', 'in it, two strikes')):
+    X = {}
+    for a in (h, b): v = np.sum([j[k] for j in A[a][0]], 0); X[a] = 100 * v[:, 1] / v[:, 0]; W = 100 * v[:, 2] / v[:, 0]; X[a, 'm'] = X[a] - W; print(f'{"swings " + n:22s} {a:6s} swings  ', row(X[a], '%6.1f')); print(f'{"":22s} {"":6s} less MLB', row(X[a, 'm'], '%+6.1f'))
+for k, n, f in (('whiff', 'whiffs a swing, %', '%6.1f'), ('chase', 'chase, plain, %', '%6.1f'), ('rv100', 'run value a 100', '%+6.2f'), ('woba', 'wOBA in play', '%6.3f')):
+    for a in (h, b): print(f'{n:22s} {a:14s}', row([np.mean([j['types'][t][k] for j in A[a][1]]) for t in T], f))
+    c = 'rvt100' if k == 'rv100' else k; print(f'{"":22s} {"MLB 2024-26":14s}', row([np.mean([C[str(y)][t][c] for y in (2024, 2025, 2026)]) for t in T], f)); k == 'rv100' and print(f'{"":22s} {"MLB 2021-26":14s}', ' '.join('%+.2f..%+.2f' % tuple(G['run value'][t]) for t in T))
+m = M['2024-25']; print(f'{"":38s} {h:>8s} {b:>8s}   MLB 2024-25')
+for n, f, r in (('strikeouts looking, % of batters', lambda j: 100 * j['k'][1] / j['k'][0], m['looking']), ('strikeouts swinging', lambda j: 100 * j['k'][2] / j['k'][0], m['swinging']), ('strikeouts', lambda j: 100 * (j['k'][1] + j['k'][2]) / j['k'][0], m['together']), ('spread of hitters: chase', lambda j: j['spread']['chase sd'], m['chase sd']), ('spread of hitters: strikeouts', lambda j: j['spread']['K sd'], m['K sd']), ('a SD of Discipline, wOBA x 1,000', lambda j: -j['worth']['Discipline'], float('nan')), ('a SD of Command', lambda j: j['worth']['Command'], float('nan'))):
+    x, y = [np.array([f(j) for j in A[a][0]]) for a in (h, b)]; print(f'{n:38s} {x.mean():8.2f} {y.mean():8.2f}   {r:.2f}   change {(y - x).mean():+.2f} (se {(y - x).std(ddof=1) / len(x) ** .5:.2f})')
