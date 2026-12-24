@@ -1,0 +1,8 @@
+place: share of them, %: today, the point, MLB | MLB's hitters chase there, %: today's, the point's, MLB's | our hitters at the point
+  above the zone            14.3   1.8   4.3 |  20.2  19.1  21.3 | 35.0
+  below, over the plate     45.8  38.3  32.3 |  49.8  49.6  51.6 | 41.6
+  below and glove side       7.5  14.3  32.1 |  31.8  29.7  22.2 | 34.8
+  below and arm side         6.7   3.5   1.4 |  29.4  27.8  33.0 | 25.9
+  glove side only           13.0  34.4  22.1 |  46.7  44.2  51.9 | 43.0
+  arm side only             12.7   7.8   7.9 |  39.0  36.7  40.4 | 32.5
+the point less MLB, chase by MLB's hitters: from the shares of the six places 5.65 , from where inside each -2.85
