@@ -89,6 +89,15 @@
 - **The owner's answer on scouts** (Dec 24): **some fog in the draft** (owner's choice; its size and look are open), and the argument that scouts cover the draft **and overseas**, so they are a job of their own (not decided; sent back to the architect).
   - What this touches: "no fog yet, only potential carries the scouts' range" (Claude's default, Session 54) changes for the draft. The charter allows it: anything a club has to judge carries fog (section 3).
   - Overseas has no place in the plan yet: Session 54's draft takes players from every country through one draft (Claude's default), and Korea and Japan are parked (owner's choice, DESIGN.md section 11).
+- **The architect's second opinion** (Dec 24, changed by the owner's argument; not a decision):
+  - **Scouts become a fourth job: yes,** built with C2 after the release. For rivals a job, for the player a page in the Front Office, not a fourth tab.
+  - **Draft fog, the smallest honest version:** each club gets its **own** read of a prospect's potential, with its range (today's plan gives all 30 the same read). Current ratings stay exact. Fits M7.5, before the release; every club's scouts are equally good until C2.
+  - **Closer looks:** a few each draft year, each narrowing the range on one prospect the player picks; the staff spends them if the player doesn't. A decision instead of a hire, so the player can beat sharper rivals.
+  - **Computer clubs draft from their own foggy read, never the truth:** a written test.
+  - **Overseas: after the release, with C2,** starting with amateur signings and a bonus pool per club; established pros from Japan and Korea stay parked unless the owner reopens them. Size it together with the draft class, or the league's talent drifts. Check MLB's rules at the source first.
+  - **The best argument against a fourth job:** four parts average out more, and drafts take years to show who was right. Its answers: weigh jobs by measured worth; look back at old drafts ("taken 41st, now the best shortstop in the league"); fold scouts back if the measure says they are worth almost nothing.
+  - Not verified: the calibration cost, and what happens to a read once a prospect is signed or traded.
+- *Claude's additions* (suggested): 3 to 5 closer looks a year, no more, so it isn't a click-fest; a look's result comes from the seed, so reloading a save can't fish for a better one.
 - **If the owner says yes,** no hiring in the player's club: the four chairs go, and "half club, half head" needs redoing around the three jobs (suggested: the head runs the front office and slowly shapes the other two).
 
 ## Open questions
