@@ -75,3 +75,10 @@ The second trial's, plus `SWING.noStrike` (the diagnostic's line, now allowed). 
 
 **My odds before the second look:** no line missed 93 %; 85 % or more as well: 60 %.
 
+**The second look, 116 to 127, both engines** (`out/point-116.txt`, `point-116-chance.txt`): **no line missed, chance 50.9 % at 24 seasons. The bar is 85, so the trial stops here.** One line does it: zone % behind in the count for cutters, 60.61 with a limit of 60.65 (63 % alone). Whiffs on cutters 92 %, on sweepers 96.
+
+**What I got wrong after round 2:** I wrote that this line was three standard errors inside. I had averaged arms that share the same 12 seeds, and those seeds run low: today's engine reads 60.27 on them and 60.43 over 60 seasons.
+
+*A repair on the way:* today's stored 122 to 127 carried another stamp than my 116 to 121, and the judge refuses a mix. I played them again with my copy: 50,828 values, none different. The verdict is the judge's on one engine a side.
+
+**No refit, no read, no guards. Seeds 305 to 328 are unplayed.** The report is `state.md` section 486.
