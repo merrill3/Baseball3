@@ -112,7 +112,7 @@ class Clay:
             F = [f for f, a in zip(s.F, s.K) if a == k]; u = np.unique(np.concatenate([np.array(f) for f in F])); m_ = {a: i for i, a in enumerate(u)}; v = V[u]; f = [tuple(m_[a] for a in x) for x in F]
             if k in (0, 1, 2) or (k == 3 and not cap):
                 o = mesh('tmp', v, f, []); r = o.modifiers.new('r', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = voxel if k else .026; w = o.modifiers.new('s', 'SMOOTH'); w.iterations = 5 if k else 2; w.factor = .5; dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg).to_mesh(); v = np.empty(len(e.vertices) * 3, 'f4'); e.vertices.foreach_get('co', v); v = v.reshape(-1, 3); nn = np.empty(len(v) * 3, 'f4'); e.vertices.foreach_get('normal', nn); nn = nn.reshape(-1, 3); f = [tuple(p.vertices) for p in e.polygons]; bpy.data.objects.remove(o)
-                if k in (1, 2): a = 1 - np.abs(L2(v * (1, 1, 1.7), .42) * 2 - 1); b = 1 - np.abs(L2(v * (1.4, 1, 1) + 3, .21) * 2 - 1); v = v + nn * ((a**2 * .050 + b**2 * .014) - .02)[:, None]
+                if k in (1, 2): a = 1 - np.abs(L2(v * (1, 1, 1.7), .42) * 2 - 1); b = 1 - np.abs(L2(v * (1.4, 1, 1) + 3, .21) * 2 - 1); v = v + nn * ((a**2 * .050 + b**2 * .007) - .02)[:, None]
                 if k == 3: v = v + nn * ((L2(v * (1, 1, .35), .055) - .4) * .032)[:, None]
             OV.append(v); OF += [tuple(np.array(x) + q) for x in f]; OK_ += [k] * len(f); q += len(v)
         return mesh(n, np.concatenate(OV), OF, mats, mi=OK_, smooth_=True, link=False)
@@ -135,7 +135,9 @@ def person(name, mats, hip, neck, head, sh, el, ha, kn, an, toe, cap=True, hair=
     if fine:                                                                       # ears, nose, jaw; a cap with a bent brim, a button and seams
         [c.ball(head + (e * .255, -.02, -.02), (.035, .07, .10), 0, 7, 5) for e in (-1, 1)]; c.ball(head + (0, .10, -.20), (.19, .20, .17), 0, 10, 6)
     if cap and fine:
-        c.ball(head + (0, -.02, .13), (.287, .345, .285), 3, 22, 14); c.ball(head + (0, -.02, .415), (.03, .03, .02), 3, 6, 4); g_ = [(x * .235, .30 + r * .36 * (1 - .28 * x * x) - .10 * x * x, .13 - .055 * x * x - r * .06) for r in (0, .5, 1) for x in np.linspace(-1, 1, 9)]; F_ = [(i * 9 + j, i * 9 + j + 1, i * 9 + j + 10, i * 9 + j + 9) for i in (0, 1) for j in range(8)]; c.add([head + p for p in g_], F_, 3); c.add([head + p - (0, 0, .022) for p in g_], [f_[::-1] for f_ in F_], 3); c.ball(head + (0, -.10, -.10), (.262, .27, .20), 3 if False else 6, 12, 7) if len(mats) > 6 else None
+        kc = 7 if len(mats) > 7 else 3; o_ = head + (0, -.02, .13)
+        for q in (0, 1, 2): t_ = q * math.pi / 3 + math.pi / 2; A_ = [o_ + np.array((math.cos(t_) * math.cos(a) * .287, math.sin(t_) * math.cos(a) * .345, math.sin(a) * .285)) for a in np.linspace(.1, math.pi - .1, 13)]; [c.limb(p, r_, .009, .009, kc, 5) for p, r_ in zip(A_[:-1], A_[1:])]
+        c.ball(o_, (.287, .345, .285), kc, 22, 14); c.ball(head + (0, -.02, .415), (.03, .03, .02), kc, 6, 4); g_ = [(x * .235, .30 + r * .36 * (1 - .28 * x * x) - .10 * x * x, .13 - .055 * x * x - r * .06) for r in (0, .5, 1) for x in np.linspace(-1, 1, 9)]; F_ = [(i * 9 + j, i * 9 + j + 1, i * 9 + j + 10, i * 9 + j + 9) for i in (0, 1) for j in range(8)]; c.add([head + p for p in g_], F_, kc); c.add([head + p - (0, 0, .022) for p in g_], [f_[::-1] for f_ in F_], kc); c.ball(head + (0, -.10, -.10), (.262, .27, .20), 6, 12, 7) if len(mats) > 6 else None
     elif cap: c.ball(head + (0, -.03, .12), (.285, .345, .31), 3, 10, 6); c.box(head + (0, .38, .10), (.42, .40, .05), 3)
     else: c.ball(head + (0, -.07, .10), (.29, .33, .34), 3, 10, 6); (c.lathe(head + (0, -.18, .05), head + (0, -.24, -.75 * hair), [(0, .27), (.6, .27), (1, .18)], 3, 8, .55) if hair else None)
     if mask: c.ball(head + (0, .12, 0), (.33, .33, .4), 5, 10, 7)
