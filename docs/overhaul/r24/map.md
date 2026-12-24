@@ -17,10 +17,12 @@
 | 4b | Pitches in the zone by count | With the new mix, does each count see as many pitches in the zone as MLB's? | ship; `04b-strikes.md` | 473 | **done, shipped on try 1** (477, 477a) |
 | 4b2 | Aim by pitch type | Can pitches end up where MLB's do by type and side **without losing the zone % behind in the count**, which stopped four builds in R2.3 (475)? | `04b2-aim.md`; **measure only:** a reach check, targets done and read (478 to 478c); **the engine half is in: no** (479, walks miss by 0.03; read in 479b, ruled in 479c). **Not built.** Goes on in 4b5 | 351, 361, 329; in by 459 (2.5 in and 2.8 in off, limit 1) | after 4b; **R2.3 used 4 tries** |
 | 4b4 | The zone's round corners | Do hitters and the umpire treat a pitch just off a corner as MLB's do? | ship; `04b4-corners.md` | 479b, 479c | **the trial says no** (480: corners fit, walks go over); its reader agrees (480b); **folded into 4b5** (480a, 480c); 0 of 2 |
-| 4b5 | The aim and the corners, together | 4b2's and 4b4's questions as one, with pitches off two edges as a target | measure, then **one build, only if one point meets every target at once** (owner's OK, Dec 24); if it misses, aim closes for R | 479c, 480a | after 4b3 |
-| 4b3 | The counts, measured | In **each of the 12 counts**, how far is the game from MLB in: the called zone, swings in and off the zone, whiffs, contact quality, and wOBA after the count (479f's chain, run on both)? What is worth fixing, in what order? | **measure and plan; nothing is built**; a second reader | 476b, 476c, 479f; split Dec 24 on the owner's question | **measured** (481, 481a): faults cancel, so one fix alone breaks the totals; it proposes joining 4b5, 4b6 and 4b7. With its second reader (481b); not ruled yet |
-| 4b6 | Umpires by count | Is the called zone as big as MLB's in each count? | ship (**the owner's OK**, Dec 24: "Yup, match mlb on umpires and swings by count"; it replaces two Session 18 choices, with 4b7) | 4b3 | 0 of 2; after 4b3 |
-| 4b7 | Hitters' swings by count | Do hitters swing in and off the zone as often as MLB's in each count? | ship (the same OK) | 4b3 | 0 of 2; after 4b6 |
+| 4b5 | Aim, corners, swings and umpires by count, together | In each of the 12 counts, do pitches land, and do hitters and the umpire treat them, as MLB's do, **with the league's totals still right?** | trial in layers, then **one build, only if one point meets every target at once** (owner's OK, Dec 24); if it misses, aim closes for R | 479c, 480a, 481c; it takes in 4b6 and 4b7 | **out: the trial** (`04b5-join.md`, report 482) |
+| 4b3 | The counts, measured | In **each of the 12 counts**, how far is the game from MLB, and what is worth fixing, in what order? | measure and plan | 476b, 476c, 479f | **done** (481, 481a, 481b, ruled in 481c): faults cancel, so 4b5, 4b6 and 4b7 go together |
+| 4b6 | Umpires by count | (the owner's OK, Dec 24: "Yup, match mlb on umpires and swings by count"; it replaces two Session 18 choices, with 4b7) | ship | 4b3 | **folded into 4b5** (481c) |
+| 4b7 | Hitters' swings by count | (the same OK) | ship | 4b3 | **folded into 4b5** (481c) |
+| 4b8 | Swings by pitch type | Do hitters chase fastballs, breaking balls and off-speed as often as MLB's? (ours +4.4, -3.6, -5.9 points off the zone) | ship; three numbers, `reach` by type with them | 481b | 0 of 2; after 4b5 |
+| 4b9 | Whiffs by place | Do hitters miss a pitch as often as MLB's **by where it is**? (just off the inside edge MLB 18 %, ours 35: the engine doesn't know the side) | ship; fouls with it | 480b, 481, 481b | 0 of 2; after 4b8, before 4c and 5 |
 | 4c | The platoon edge | Is facing the opposite hand worth to a hitter what it is in MLB? (ours is about half) | measure first, then ship | new, 460 | 0 of 2 |
 | | **C. How a pitch plays** | | | | |
 | 5 | Hanging pitches, measured | How much of "flat means over the middle" is only the ball dropping less? What does each type's row read once pitches are chosen right? | measure | R2.4h, 3.10 | to write |
@@ -86,8 +88,8 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 ## 3. Loose ends, each with a home (nothing is dropped by silence; the review checks this table)
 | Loose end | From | Home |
 |---|---|---|
-| **Whiffs around the zone's edges:** off two edges MLB 56 % of swings, ours 40; just inside a corner 31 against 22 | 480b | 4b3 sizes it and gives it a step |
-| League lines use different years for MLB (walks 2021-25, first-pitch strikes 2024-25, umpires 2025-26) | 480b | 4b3 lists them; ruled before 4b5 |
+| **Whiffs around the zone's edges:** off two edges MLB 56 % of swings, ours 40; just inside a corner 31 against 22 | 480b | **4b9** (481c) |
+| League lines use different years for MLB (walks 2021-25, first-pitch strikes 2024-25, umpires 2025-26) | 480b | **ruled in 481c**; every line in 4b5's rule carries its years |
 | Use by type fitted once by the sweeper, again after arsenals and after choice | 443 | 1, 3, 4 |
 | Fastballs down 4.3 points with runners in scoring position (`spec.md` 52, signed off, never built) | X3 | 2, 4 |
 | The sinker's platoon factor (X3's other pass) | 442 | 2, 4 |
@@ -149,6 +151,9 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | **The 30 park shapes are drawn and approved by the owner** (Dec 23: "Yup, redraw those two and keep the rest", "Yup, yes to both"; "Run increase are fine, part of the game. Big walls too"): `docs/design/graphics/parks/shapes.json` on `claude/graphics-architect` (c3ffe4d0), by team id. To watch in 12c: a 45 ft wall in Montreal, Pennsylvania's center-field slope (drawn, not in the data), and rough first effects of one seed: New Mexico +14 to +18 % runs (the owner's earlier target +10), the LA4 park -24 % home runs, Toronto +22 % | the graphics architect, Dec 23; not re-run here | 12c |
 | **Heavy reliever use must cost something** (owner's direction, Dec 19; not built) | `plan.md` backlog, 343 | after R, with the bullpen; R's hand-off names it |
 | The judge's seasons are committed by every ship step (try 2 of movement's weren't) | 457b | every ship step from 3 |
+| **Starters throw too long:** 5.34 innings against MLB's 5.1; 87 pitches a start against 85 and 83. It rose at every merge (`drift.md`). One number, `CPU.pull.hook.at` (1.0 for 1.04 gives 5.20) | 481, 481b | R2.5, beside the bullpen's lines; 4b5 only guards it, against MLB |
+| Bigger swings when ahead in the count (contact by count: about +0.15 runs) | 481, 481b | R2.5b, with its average held |
+| **The umpire leans to one side** in MLB (just off the plate away from right-handers 42 % called, inside 25; ours about 29 everywhere) | 481b | 4c reads it first |
 | **Plays the game doesn't have** (owner, Dec 24: "Dont add em now, but consider them when setting your parameters"): no intentional walks, bunts or pinch hitters. Every MLB target leaves out what the game lacks: walks without intentional ones; say so in the rule. When intentional walks come, total walks rise by MLB's share and no walk number is re-fitted for it | owner, 481a | every rule from 4b5 on; R2.5; the review |
 | **Wild pitches, passed balls and balks are in the game (R2.3r3) but no R2.4 rule reads them.** Wild pitches hang on where pitches land, which the aim and corners move: a guard on wild pitches and passed balls a team-game (MLB 0.34), and on hit batters | owner's question, Dec 24 | 4b5's rule, and every step that moves places |
 

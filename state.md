@@ -10483,3 +10483,13 @@ These are upper limits: the points were set on the same six seeds, and the eight
 **Claude's defaults:** the order of steps, the years, the mechanisms and their numbers, the chances.
 **Seasons played:** 104 to 109 only.
 **Next:** the architect's ruling on the three flags, then the joined step's rule, written before any season.
+
+## 481c. The architect's ruling on 481 and 481b (Dec 24, 2026)
+- **4b5, 4b6 and 4b7 are one step, 4b5** (`docs/overhaul/r24/04b5-join.md`), with one factor on `reach`, tried in layers. Every smaller order but one was played and fails (481b part 3); that one (zone % and swings, no umpire) is the step's named fallback, since it leaves walks at 7.8.
+- **I take the reader's change of mind knowingly:** the draft of 481b picked two steps; the last arm (`reach` down 2 %) moved it to one. That point was chosen after the joined one missed, and on much-used seeds, so its 80 % is flattered. **So the trial reads its frozen point once on seeds never played (257 to 268),** not on 110 to 121.
+- **Years:** 2025 for the tables of zone % and calls by count, which must share years; 2025-26 for calls off the edges (480c); swings 2024-25; **walks stay at 8.13** (2021-25, and 2025 alone 8.16). 8.40 would bring in a system the game hasn't got. The other lines keep their values and get their years written down.
+- **Starters' innings are now judged against MLB,** not against our own number, from 4b5 on. The hook itself waits for R2.5.
+- **New steps:** 4b8 swings by pitch type, 4b9 whiffs by place. Bigger swings when ahead: R2.5b.
+- **Challenges** (the reader's third flag): the owner has already placed them after R.
+- **My own checks:** MLB's inside whiffs and the umpire's edge by count (481a). I did not replay the reader's seasons; the trial starts from that point and will show it.
+- **Not known:** whether the aim's one try is enough. The reader's chance, place gates included: 55 %.
