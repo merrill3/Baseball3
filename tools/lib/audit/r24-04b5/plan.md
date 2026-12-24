@@ -64,3 +64,4 @@ On the fitting seasons and again on 257 to 268: a build like the point passes at
 - **Round 4 has every line inside;** chance 64 %, 0.1 over round 2. That is two rounds in a row under 3 points, so the fit stops after four of six.
 - **The choice:** rounds 2 and 4 miss nothing and stand within 3 points (64.0 and 64.1), so the smaller sum of squared gate misses decides: round 4's 1.53 against 1.79 (round 3's is 1.54, but its chance is 8 points lower). The fallback isn't needed.
 - **Frozen: `point.json`, round 4,** committed before any season on 257 to 268.
+- **The read, 257 to 268, both engines, once:** all 163 lines inside (`out/judge.txt`). Nothing is refitted.
