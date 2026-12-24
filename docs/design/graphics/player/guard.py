@@ -3,7 +3,7 @@
 # What is left is taken from the dials, a group at a time and each by as little as it takes. The engine's (bat speed, attack angle, where and in which direction the ball is met) never give way.
 import os,sys,math,numpy as np,motion as M
 from limits import L as LIM
-ORDER=(('wrap','bat'),('hands','dip','fold','bar'),('kick',),('back','gather','sep','sink'),('tilt',),('crouch',),('angle','stride'),('feet',))      # looks give way first, the stance last (card 2c)
+ORDER=(('wrap','bat'),('hands','dip','fold','bar'),('kick',),('back','gather','sep','sink','early'),('tilt',),('crouch',),('angle','stride'),('feet',))      # looks give way first, the stance last (card 2c)
 PLAIN={**{k:M.SWING_STYLE[k] for g in ORDER for k in g},'tilt':32.6}; T=np.concatenate([np.arange(-1.05,-.2,.06),np.arange(-.2,.121,.02),np.arange(.16,.8,.08)]); _s=np.linspace(0,1,9)[:,None]
 def gap(a,b,c,d):                              # shortest distance between two segments
     p=a+(b-a)*_s; e=d-c; k=np.clip((p-c)@e/(e@e),0,1)[:,None]; return math.sqrt((((p-c)-k*e)**2).sum(1).min())
@@ -13,7 +13,7 @@ def faults(st):                                # every limit, how far it is pass
     W={}
     def hi(k,v,lim,s,u): x=(v-lim-s)/u; x>W.get(k,0) and W.__setitem__(k,x)
     for t in T:
-        J=M.swing(t,raw=1,**st); hd,pc,sc=J['head'],J['pc'],J['sc']; k,b=J['bat']; tip=k+b*33; hi('reach',max(J['miss']),0,SLACK['reach'],1.)
+        J=M.swing(t,**st); hd,pc,sc=J['head'],J['pc'],J['sc']; k,b=J['bat']; tip=k+b*33; hi('reach',max(J['miss']),0,SLACK['reach'],1.)
         hi('bat head',5.6-gap(k,tip,hd,hd+M.Z*.1),0,SLACK['near'],1.); hi('bat back',6.5-gap(k+b*10,tip,pc,sc),0,SLACK['near'],1.)
         for s in'FB':
             e,w,h,sh=J['elb'+s],J['wr'+s],J['hand'+s],J['sh'+s]; hi('knee '+s,M.BEND(J,s),LIM['knee'],SLACK['knee'],10); J['foot'+s][2]<5 and hi('ankle '+s,an(J['knee'+s]-J['ank'+s],M.Z),LIM['ankle'],SLACK['ankle'],10)

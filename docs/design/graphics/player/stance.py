@@ -1,5 +1,6 @@
 # The batter's base after MLB's own feet (../tools/feet.py: Baseball Savant 2026, 231 batter-sides, toes and heels 1 s before the pitch, at release and at contact, and where the ball is met).
 # motion.py swing() asks this file for the feet, the hips' path and the ball; the turn of hips and chest, the knees' bends and the bat stay the Miami study's.
+# early (seconds) is motion.py's: the load and stride run ahead of the swing by that much (+: foot down sooner) and the two meet again as the bat starts.
 # Dials: feet (inches between the big toes), angle (degrees open; minus is closed), depth (inches the ball is met ahead of the hips' place in the stance: Savant's own way, its two columns add up to exactly that),
 # pull (degrees the bat travels to the pull side at contact; None: MLB's own line with depth), tilt (degrees, the plane of the last 40 ms; None: leave it), stride (inches longer or shorter than MLB's middle for this width).
 import numpy as np, math, json, os
@@ -28,7 +29,7 @@ def base(q):                                   # tracks over the study's own clo
     # the front foot: up and in toward the plate first, back about where it was as the pitch is let go, then out to where MLB's land. Its height and its moments are the earlier swing's (the owner's stills, the study's force plates)
     lo=min(F0[1],F1[1])-1.8; K=[(-1.05,F0[0],F0[1]),(-.78,F0[0],F0[1]),(-.6,F0[0]+.6*(F1-F0)[0],lo+.35*(F0[1]-lo)),(-.49,F1[0],lo),(-.40,.55*F1[0]+.45*F2[0],lo+.28*(F2[1]-lo)),(-.30,.15*F1[0]+.85*F2[0],lo+.76*(F2[1]-lo)),(-.235,F2[0],F2[1]),(.8,F2[0],F2[1])]
     ff=Pch([a[0] for a in K],np.array([a[1:] for a in K]),axis=0); yw=Pch([-1.05,-.78,-.42,-.17,0,.06,.2,.34,.8],[g['fy'],g['fy'],.7*g['fy']+4,.25*g['fy']+.75*g['lyaw']-4,g['lyaw'],g['lyaw']+9,g['lyaw']+14,g['lyaw']+18,g['lyaw']+22])
-    def front(t): y=float(yw(t)); m=ff(t); return np.array([m[0],m[1],S['ff'](t)[2]])+MID*face(y),y
+    def front(t): t=min(.8,max(-1.05,t)); y=float(yw(t)); m=ff(t); return np.array([m[0],m[1],S['ff'](t)[2]])+MID*face(y),y
     back=lambda t:np.array([*(B0+(g['b2']-B0)*step(t,-.14,.03))[:2],0.])+[-.4*step(t,.02,.2),2*step(t,.02,.2),0]
     # the back foot: heel about 59 degrees up at contact (its length seen from above halves); it turns less than the earlier swing's (MLB's reads about 0 +-15 toward the plate; 24 keeps the foot inside its limit from the hips)
     by=lambda t:float(np.interp(t,[-1.05,-.2],[BYAW,BYAW]) if t<-.2 else BYAW+29*step(t,-.2,.02)+56*step(t,.0,.22)); bp=lambda t:S['bp'](t)+9*step(t,-.12,0)*(1-step(t,.02,.16))

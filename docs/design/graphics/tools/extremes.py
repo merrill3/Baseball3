@@ -8,7 +8,7 @@ import numpy as np, math
 src=open('audit.py').read(); i=src.index("    X={k:np.array"); src=src[:i].replace(",.01); W={}",",.04); W={}")+"    W['_reach']=(max(max(J['miss']) for J in Js),0,0); return W\n"
 assert ",.04); W={}" in src
 exec(src); WHO.clear(); import guard
-R=dict(crouch=(-1.2,6),feet=(17.3,43),angle=(-5.3,49.6),depth=(21.6,38.8),tilt=(23.7,40),hands=(-1,5),bat=(-20,13),wrap=(-4,11),kick=(0,8),onehand=(0,1),back=(0,6),gather=(.3,2),sep=(.05,.9),stride=(-7,7),sink=(0,3),bar=(-12,35),fold=(-15,5),dip=(0,1.2),attack=(1.7,18),batspeed=(65,78))      # player/params.py's own ends; attack and bat speed MLB's 1% and 99%
+R=dict(crouch=(-1.2,6),feet=(17.3,43),angle=(-5.3,49.6),depth=(21.6,38.8),tilt=(23.7,40),hands=(-1,5),bat=(-20,13),wrap=(-4,11),kick=(0,8),onehand=(0,1),back=(0,6),gather=(.3,2),sep=(.05,.9),stride=(-7,7),sink=(0,3),bar=(-12,35),fold=(-15,5),dip=(0,1.2),early=(-.12,.12),attack=(1.7,18),batspeed=(65,78))      # player/params.py's own ends; attack and bat speed MLB's 1% and 99%
 def job(a):
     n,st=a; giv=guard.hold(st)[0] if GUARD else st; WHO[n]=dict(swing=giv); return n,st,audit(n),giv
 def out(st):
@@ -23,7 +23,7 @@ if __name__=='__main__':
     J=J[:1]+[j for j in J if j[0][0]=='1']+(lambda p:p if 'every' in ARG else rr.sample(p,120))([j for j in J if j[0][0]=='2'])      # 'every': all pairs, minutes; else 120 of them by lot
     J+=[('c%d'%i,{k:rr.choice(v) for k,v in R.items()}) for i in range(60)]
     g={}; exec(open('players.py').read(),dict(WHO=(g0:={}),__builtins__=__builtins__),g); fe=g['from_engine']
-    H=[('h%d'%i,fe(dict(id=i,batSpeed=rr.gauss(71.7,2.7),swingPath=rr.gauss(0,1)))['swing']) for i in range(60)]; J+=H
+    H=[('h%d'%i,fe(dict(id=i,batSpeed=rr.gauss(71.7,2.7),swingPath=rr.gauss(0,1)))['asked']) for i in range(60)]; J+=H
     with ProcessPoolExecutor(4) as ex: A=list(ex.map(job,J,chunksize=2)); O=np.array(list(ex.map(out,[a[3] for a in A if a[0][0]=='h'],chunksize=2))); GV={a[0]:a[3] for a in A}; A=[a[:3] for a in A]
     print(len(J),'bodies',round(time.time()-t0),'s')
     for p in('1','2','c','h'):

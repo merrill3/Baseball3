@@ -28,6 +28,7 @@ PARAMS=dict(
  waggle=('Bat waggle while waiting','times',1,1,.4,.2,2,'by eye'),
  toe=('Front toe lifts after contact','degrees',20,20,6,5,35,'the owner\'s stills'),
  sink=('Hips drop through contact (a deep finish)','inches',0,.3,1.3,0,3,'by eye'),
+ early=('Load and stride start sooner (+) or later (-); the swing itself keeps its time','seconds',0,0,.06,-.12,.12,'worked out, not timed: Baseball Savant 2026 has where the front foot is as the pitch is let go (what the stance width leaves over: 4.6 inches either way), and the foot strides about 65 inches a second'),
  onehand=('Lets the top hand go in the finish','share of hitters',0,.7,0,0,1,'the owner\'s choice; 12 of 17 professionals in a 2019 study (from a search summary)'),
  attack=('Barrel rises through the ball','degrees',10.2,10.2,3.3,None,None,'from the engine\'s Swing Path; Baseball Savant 2025, 209 regulars'),
  batspeed=('Bat speed','mph',71.8,71.7,2.6,None,None,'from the engine; Statcast 2025'))
