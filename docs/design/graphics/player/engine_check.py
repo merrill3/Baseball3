@@ -7,7 +7,8 @@ const r=B3.tune.releaseOf,near=(f,v)=>{let b=[9e9];for(let x=1;x<=99;x+=.1){cons
 console.log(JSON.stringify(JSON.parse(process.argv[2]).map(([a,e])=>{const x=near(v=>r(v,50,0).ext,e),s=near(v=>r(50,v,0).armAngle,a);return{...r(x,s,0),rate:x,slot:s}})))'''
 def ours(k):
     J=M.pitch(0,kind=k); w=J['wrB']; h=w+M.unit(J['handB']-w)*5.3; s=J['shB']; return np.degrees(np.arctan2(h[2]-s[2],h[0]-s[0])),h[1]/12,(h[2]+10)/12,h[0]/12
+def engine(L): return json.loads(subprocess.run(['node','-e',JS,ROOT,json.dumps([[float(a),float(e)] for a,e in L])],capture_output=True,text=True,check=True).stdout)      # [arm angle, Extension] of each pitcher -> what the engine makes of them
 if __name__=='__main__':
-    K=list(Q.KINDS) if 'plain' in Q.KINDS else ['plain',*Q.KINDS]; O=[ours(k) for k in K]; E=json.loads(subprocess.run(['node','-e',JS,ROOT,json.dumps([[float(o[0]),float(o[1])] for o in O])],capture_output=True,text=True,check=True).stdout)
+    K=list(Q.KINDS) if 'plain' in Q.KINDS else ['plain',*Q.KINDS]; O=[ours(k) for k in K]; E=engine([o[:2] for o in O])
     print('kind        angle        out          up           side         (ours/engine)  Extension rating, Arm Slot')
     for k,o,e in zip(K,O,E): print(f"{k:10} {o[0]:4.0f}/{e['armAngle']:4.0f}   {o[1]:5.2f}/{e['ext']:5.2f}  {o[2]:5.2f}/{e['relZ']:5.2f}  {o[3]:5.2f}/{e['relX']:5.2f}   {e['rate']:14.0f}, {e['slot']:.0f}")
