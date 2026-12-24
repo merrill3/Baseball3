@@ -1,0 +1,5 @@
+today, MLB [2025]; seasons 104 to 109, paired; ± one standard error
+                           walks            strikeouts     1st-pitch strikes            wOBA x1000     runs          BABIP x1000   whiffs %
+F     chain                 -0.21                 -0.71                 +0.00                 +2.44
+   seasons          -0.32 ± 0.04          -0.76 ± 0.07          +0.05 ± 0.05          +2.61 ± 0.36   +0.089 ±0.022  +3.0 ±0.7   -0.06 ±0.08
+   level now 8.07 22.05 61.81 316.40; at like places, less MLB: S +2.63 (worst count +7.3) U +1.69 (worst count +4.0) W -0.33 (worst count -3.5) F -0.17 (worst count -0.6)

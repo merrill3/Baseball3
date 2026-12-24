@@ -1,0 +1,7 @@
+48 files, hashes right; 4257634 pitches kept, 1090156 plate appearances; not plain 0.59 %; unknown results 0
+2021 batters 180288  walks 8.37  strikeouts 23.38  hit 1.17  wOBA (fixed weights) 0.3180
+2022 batters 181112  walks 7.94  strikeouts 22.53  hit 1.13  wOBA (fixed weights) 0.3101
+2023 batters 183105  walks 8.38  strikeouts 22.85  hit 1.15  wOBA (fixed weights) 0.3212
+2024 batters 181388  walks 7.95  strikeouts 22.71  hit 1.11  wOBA (fixed weights) 0.3118
+2025 batters 181724  walks 8.16  strikeouts 22.37  hit 1.06  wOBA (fixed weights) 0.3148
+2026 batters 182539  walks 8.65  strikeouts 22.30  hit 1.16  wOBA (fixed weights) 0.3157
