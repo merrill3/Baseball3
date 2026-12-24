@@ -1,5 +1,6 @@
 # One round's arithmetic: from an arm's own seasons (.rec, .probe) and its levers, the line and take by count, the lean and take by type and the sinker's two-strike lean that bring swings to MLB's by count (4b5's table) and by type (surface8.npz) at once; then walks, strikeouts and whiffs through the counts.
 #   python3 fit8.py PIT_DIR ARM LEVERS_IN.json SEEDS [OUT.json] [--R=radius of the hitters' corners] [--free=lean,take,two] [--two=SI | all] [--whiffs=0.5: turn reach so that whiffs land that share of the way from today's to MLB's] [--reach=x: every reach x this]
+#   --aim=eight whiff rates to land on instead; --w2, --w30: more weight on swings off the zone with two strikes, and on 3-0
 #   The probe's line and take are the count's, before the type's part. Elasticity of whiffs to reach: -1.9 (480b), or --el=
 from lib8 import *; import json; sys.path[:0] = [H + '/../r24-04b5']; import join; from join import surfaces, want, keys, regions
 LINE = [[-0.0904, 0.0113, 0.1343], [-0.0578, 0.0252, 0.1936], [-0.082, 0.0228, 0.215], [-0.2967, -0.0465, 0.1977]]; TAKE = [[0.4429, 0.1441, 0.0476], [0.2817, 0.1236, 0.0456], [0.2954, 0.1145, 0.0442], [0.7951, 0.1493, 0.043]]; REACH = dict(FF=1.0504, SI=1.3196, FC=1.1059, SL=.9861, ST=1.1009, CU=1.0395, CH=1.0593, FS=.9949); WH = json.load(open(H + '/targets.json'))['whiff']
@@ -12,7 +13,7 @@ def P(l, tk, le, o, tw, b=base, der=False):                            # o: log 
     return (p, (1 - q) * phi(v) / sd, -q * (1 - q) * F) if der else p
 v0 = (l0, t0, np.array([W0[k]['lean'] for k in T]), np.log([W0[k]['take'] for k in T]), np.array([W0[k]['two'] for k in T])); p0 = P(*v0, b=base0); print('check, swings that happened less worked out: %.3f points' % (100 * (d['sw'].mean() - p0.mean())))
 bc = lambda x: np.bincount(cell, x, 192); SC, S8 = bc(wS), bc(w8); CI, TI, ZI = np.arange(192) // 16, np.arange(192) // 2 % 8, np.arange(192) % 2; TW = CI % 3 == 2
-rows = [(CI == k) & (ZI == q) for k in range(12) for q in (1, 0)]; rowt = [(TI == k) & (ZI == q) & (TW == h) for k in range(8) for q in (0, 1) for h in (False, True)]; A = np.array(rows + rowt, float); n = A @ N; tgt = np.r_[A[:24] @ SC, A[24:] @ S8]; wt = np.sqrt(n / n.sum()); fr = opt.get('free', 'lean,take,two').split(','); ts = range(8) if opt.get('two') == 'all' else [1]
+rows = [(CI == k) & (ZI == q) for k in range(12) for q in (1, 0)]; rowt = [(TI == k) & (ZI == q) & (TW == h) for k in range(8) for q in (0, 1) for h in (False, True)]; A = np.array(rows + rowt, float); n = A @ N; tgt = np.r_[A[:24] @ SC, A[24:] @ S8]; wt = np.sqrt(n / n.sum()); wt[24:] *= np.where(np.arange(32) % 4 == 1, float(opt.get('w2', 1)) ** .5, 1); wt[18:20] *= float(opt.get('w30', 1)) ** .5; fr = opt.get('free', 'lean,take,two').split(','); ts = range(8) if opt.get('two') == 'all' else [1]
 def solve():
     l, tk, le, o, tw = [np.array(x, float) for x in v0]
     for _ in range(14):
@@ -42,6 +43,7 @@ def show(nm, p):
     print('   places (4b5 gates 4, 5, 6):', ' '.join('%+.2f' % (100 * (p - w4)[REG[k] & ~np.isnan(w4)].mean()) for k in ('off2', 'off1', 'inc')))
 show('as played', p0); v = solve(); p1 = P(*v); show('new levers, the same pitches', p1); wa, wb = [np.array([(p * wh)[t == k].sum() / p[t == k].sum() * 100 for k in range(8)]) for p in (p0, p1)]; got = np.array([100 * d['wh'][sw & (t == k)].mean() for k in range(8)]); wn = got * wb / wa
 tg = got + float(opt.get('whiffs', 1)) * (np.array([WH[k] for k in T]) - got); el = float(opt.get('el', 1.9)); x = np.ones(8) * float(opt.get('reach', 1))
+if 'aim' in opt: tg = np.array([float(v) for v in opt['aim'].split(',')]); x = x * (tg / wn) ** (-1 / el)
 if 'whiffs' in opt: x = x * (tg / wn) ** (-1 / el)
 wx = x ** -el; print('   whiffs: played', row(got, '%5.1f'), '\n   new levers    ', row(wn, '%5.1f'), '\n   and new reach ', row(wn * wx, '%5.1f'), '\n   aimed at      ', row(tg, '%5.1f')); a, b, e = chain(p0), chain(p1), chain(p1, wx); pa = d['pa'].sum(); k3 = d['pa'] & (d['evt'] == 3); real = 100 * np.array([(d['pa'] & (d['evt'] == 1)).sum(), (k3 & d['cs']).sum(), (k3 & ~d['cs']).sum()]) / pa
 print('   walks, strikeouts looking, swinging: played', real.round(2), '| new levers', (real + b - a).round(2), '| and reach', (real + e - a).round(2), 'together %.2f' % (real + e - a)[1:].sum())

@@ -1,0 +1,39 @@
+r1 beside today, seasons 104 to 109; all numbers are means over seasons
+                                           FF     SI     FC     SL     ST     CU     CH     FS
+swings off the zone    today  swings     27.9   29.9   27.8   29.5   29.5   26.5   27.8   27.6
+                              less MLB   +4.3   +6.6   +1.8   -4.3   -1.7   -4.2   -5.4   -7.5
+swings off the zone    r1     swings     24.2   23.3   26.4   33.7   30.7   30.3   32.9   35.0
+                              less MLB   +0.6   +0.1   +0.3   -0.2   -0.5   -0.4   -0.2   -0.1
+swings in it           today  swings     66.7   64.5   65.2   68.4   69.0   67.2   71.0   72.3
+                              less MLB   -1.2   +4.8   -2.9   -1.4   +4.5   +7.4   -5.1   -6.3
+swings in it           r1     swings     67.7   60.1   68.0   70.4   64.9   60.7   76.3   79.3
+                              less MLB   -0.2   +0.2   -0.1   +0.6   +0.3   +0.9   +0.3   +0.7
+swings off it, two strikes today  swings     40.4   44.7   41.6   39.5   39.0   36.1   36.4   34.9
+                              less MLB   +4.5  +14.4   +3.2   -3.5   -2.5   -5.6   -5.3   -7.2
+swings off it, two strikes r1     swings     34.7   30.0   38.2   44.3   42.1   43.4   41.7   42.3
+                              less MLB   -1.1   -0.3   -0.3   +1.4   +0.5   +1.8   +0.0   +0.2
+swings in it, two strikes today  swings     88.6   88.9   88.7   88.2   88.2   87.8   87.8   87.6
+                              less MLB   -0.1   +8.4   -1.7   -2.7   -1.4   -1.2   -3.6   -3.9
+swings in it, two strikes r1     swings     88.1   81.2   89.3   91.4   88.9   89.0   92.2   92.3
+                              less MLB   -0.7   +0.6   -1.2   +0.5   -0.7   +0.0   +0.8   +0.8
+whiffs a swing, %      today            21.6   13.5   22.9   32.9   31.7   31.5   30.3   34.1
+whiffs a swing, %      r1               21.6   13.7   22.8   33.6   31.8   32.6   31.0   34.5
+                       MLB 2024-26      21.9   13.7   22.9   33.5   31.5   31.7   31.1   34.5
+chase, plain, %        today            27.9   29.9   27.8   29.5   29.5   26.5   27.7   27.6
+chase, plain, %        r1               24.2   23.3   26.4   33.7   30.7   30.3   32.9   34.9
+                       MLB 2024-26      25.0   24.9   27.6   32.6   30.8   30.0   34.1   35.7
+run value a 100        today           -0.01  -0.28  -0.19  -0.17  -0.10  +0.27  +0.38  +0.24
+run value a 100        r1              +0.20  -0.09  -0.07  -0.36  -0.23  -0.21  +0.12  -0.25
+                       MLB 2024-26     -0.04  -0.23  -0.05  -0.14  -0.08  +0.21  +0.11  -0.17
+                       MLB 2021-26    -0.11..+0.26 -0.29..+0.10 -0.17..-0.00 -0.31..-0.05 -0.57..-0.03 -0.10..+0.26 +0.03..+0.26 -0.65..-0.10
+wOBA in play           today           0.336  0.348  0.342  0.286  0.269  0.275  0.288  0.259
+wOBA in play           r1              0.343  0.354  0.347  0.281  0.263  0.256  0.284  0.251
+                       MLB 2024-26     0.343  0.358  0.355  0.300  0.281  0.290  0.290  0.263
+                                          today       r1   MLB 2024-25
+strikeouts looking, % of batters           4.83     4.81   5.24   change -0.02 (se 0.02)
+strikeouts swinging                       17.39    18.02   17.16   change +0.62 (se 0.07)
+strikeouts                                22.23    22.83   22.40   change +0.60 (se 0.06)
+spread of hitters: chase                   5.72     5.74   5.54   change +0.02 (se 0.04)
+spread of hitters: strikeouts              6.18     6.10   5.59   change -0.09 (se 0.08)
+a SD of Discipline, wOBA x 1,000           4.95     5.75   nan   change +0.80 (se 0.85)
+a SD of Command                            9.47     9.02   nan   change -0.45 (se 0.57)
