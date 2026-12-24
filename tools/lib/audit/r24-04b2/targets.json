@@ -1,0 +1,1115 @@
+{
+ "schema": "b3-aim-targets/1",
+ "written": "before any season of step 4b2 was played",
+ "read on": "seeds 110-121 pooled, today and build on the same seeds; all targets at one point; a near miss is not a pass",
+ "definitions": {
+  "place": "plate_x in inches toward the pitcher's arm side",
+  "height": "(plate_z - bottom) / (top - bottom) of the rule zone: each batter's own in MLB, 1.7208 to 3.3792 ft in the engine; x 21.615 for inches",
+  "zone": "rule zone padded by the ball: heart + shadow in",
+  "chase + waste": "attack zone beyond 1.33",
+  "groups": "ahead 0-1; even 0-0 1-1; behind 1-0 2-0 2-1 3-1; two strikes; 3-0",
+  "mean miss": "plain misses weighted by MLB's pitches in the cell, 2024-26 (weight, % of pitches)"
+ },
+ "1 place": {
+  "limit, in": 1.0
+ },
+ "2 height": {
+  "limit, in": 1.0
+ },
+ "3 chase + waste": {
+  "limit, points": 2.0
+ },
+ "cells": {
+  "FF|same|ahead": {
+   "weight": 1.368,
+   "place": -2.01,
+   "height": 0.7055,
+   "chase_waste": 25.79,
+   "zone": 54.01,
+   "seasons": [
+    "2021-2026",
+    "2024-2025",
+    "2024-2025"
+   ]
+  },
+  "FF|same|even": {
+   "weight": 4.257,
+   "place": -2.09,
+   "height": 0.6208,
+   "chase_waste": 21.75,
+   "zone": 58.78,
+   "seasons": [
+    "2021-2026",
+    "2024-2025",
+    "2024-2025"
+   ]
+  },
+  "FF|same|behind": {
+   "weight": 2.51,
+   "place": -1.82,
+   "height": 0.5788,
+   "chase_waste": 18.61,
+   "zone": 62.66,
+   "seasons": [
+    "2021-2026",
+    "2024-2025",
+    "2024-2025"
+   ]
+  },
+  "FF|same|two strikes": {
+   "weight": 3.859,
+   "place": -2.55,
+   "height": 0.7852,
+   "chase_waste": 29.3,
+   "zone": 50.66,
+   "seasons": [
+    "2021-2026",
+    "2024-2025",
+    "2024-2025"
+   ]
+  },
+  "FF|same|3-0": {
+   "weight": 0.249,
+   "place": -1.15,
+   "height": 0.5569,
+   "chase_waste": 17.63,
+   "zone": 65.46,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "FF|opp|ahead": {
+   "weight": 2.266,
+   "place": 0.49,
+   "height": 0.7658,
+   "chase_waste": 27.33,
+   "zone": 51.77,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "FF|opp|even": {
+   "weight": 6.816,
+   "place": 1.14,
+   "height": 0.6464,
+   "chase_waste": 22.51,
+   "zone": 57.5,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "FF|opp|behind": {
+   "weight": 4.118,
+   "place": 1.0,
+   "height": 0.6049,
+   "chase_waste": 19.7,
+   "zone": 61.36,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "FF|opp|two strikes": {
+   "weight": 5.739,
+   "place": 1.64,
+   "height": 0.8215,
+   "chase_waste": 29.84,
+   "zone": 49.94,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "FF|opp|3-0": {
+   "weight": 0.406,
+   "place": 1.63,
+   "height": 0.5844,
+   "chase_waste": 18.8,
+   "zone": 63.24,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "SI|same|ahead": {
+   "weight": 1.267,
+   "place": 3.38,
+   "height": 0.383,
+   "chase_waste": 26.33,
+   "zone": 52.36,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SI|same|even": {
+   "weight": 3.989,
+   "place": 2.32,
+   "height": 0.4154,
+   "chase_waste": 22.96,
+   "zone": 57.71,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SI|same|behind": {
+   "weight": 2.34,
+   "place": 2.26,
+   "height": 0.3928,
+   "chase_waste": 20.58,
+   "zone": 60.73,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SI|same|two strikes": {
+   "weight": 1.818,
+   "place": 0.33,
+   "height": 0.4267,
+   "chase_waste": 23.99,
+   "zone": 56.37,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SI|same|3-0": {
+   "weight": 0.109,
+   "place": 1.48,
+   "height": 0.4454,
+   "chase_waste": 16.8,
+   "zone": 64.44,
+   "seasons": [
+    "2024-2026",
+    "2024-2025",
+    "2024-2025"
+   ]
+  },
+  "SI|opp|ahead": {
+   "weight": 0.615,
+   "place": 2.69,
+   "height": 0.4449,
+   "chase_waste": 27.37,
+   "zone": 52.13,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SI|opp|even": {
+   "weight": 2.482,
+   "place": 2.72,
+   "height": 0.4265,
+   "chase_waste": 22.78,
+   "zone": 57.04,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SI|opp|behind": {
+   "weight": 1.827,
+   "place": 2.67,
+   "height": 0.4067,
+   "chase_waste": 20.22,
+   "zone": 60.46,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SI|opp|two strikes": {
+   "weight": 1.448,
+   "place": -0.36,
+   "height": 0.5598,
+   "chase_waste": 25.15,
+   "zone": 54.99,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SI|opp|3-0": {
+   "weight": 0.137,
+   "place": 2.85,
+   "height": 0.4455,
+   "chase_waste": 20.08,
+   "zone": 62.85,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "FC|same|ahead": {
+   "weight": 0.406,
+   "place": -7.86,
+   "height": 0.3581,
+   "chase_waste": 34.43,
+   "zone": 44.83,
+   "seasons": [
+    "2021-2026",
+    "2024-2025",
+    "2024-2025"
+   ]
+  },
+  "FC|same|even": {
+   "weight": 1.308,
+   "place": -5.74,
+   "height": 0.3941,
+   "chase_waste": 26.37,
+   "zone": 53.94,
+   "seasons": [
+    "2021-2026",
+    "2024-2025",
+    "2024-2025"
+   ]
+  },
+  "FC|same|behind": {
+   "weight": 0.815,
+   "place": -4.69,
+   "height": 0.4031,
+   "chase_waste": 22.69,
+   "zone": 58.07,
+   "seasons": [
+    "2024-2026",
+    "2024-2025",
+    "2024-2025"
+   ]
+  },
+  "FC|same|two strikes": {
+   "weight": 0.646,
+   "place": -7.49,
+   "height": 0.3883,
+   "chase_waste": 36.83,
+   "zone": 43.94,
+   "seasons": [
+    "2021-2026",
+    "2024-2025",
+    "2024-2025"
+   ]
+  },
+  "FC|same|3-0": {
+   "weight": 0.02,
+   "place": -3.53,
+   "height": 0.4299,
+   "chase_waste": 22.27,
+   "zone": 59.49,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "FC|opp|ahead": {
+   "weight": 0.614,
+   "place": -3.82,
+   "height": 0.5966,
+   "chase_waste": 32.01,
+   "zone": 46.72,
+   "seasons": [
+    "2024-2026",
+    "2024-2025",
+    "2021-2025"
+   ]
+  },
+  "FC|opp|even": {
+   "weight": 1.816,
+   "place": -2.28,
+   "height": 0.5481,
+   "chase_waste": 25.57,
+   "zone": 53.49,
+   "seasons": [
+    "2024-2026",
+    "2024-2025",
+    "2024-2025"
+   ]
+  },
+  "FC|opp|behind": {
+   "weight": 1.265,
+   "place": -1.89,
+   "height": 0.5263,
+   "chase_waste": 21.15,
+   "zone": 59.49,
+   "seasons": [
+    "2024-2026",
+    "2024-2025",
+    "2024-2025"
+   ]
+  },
+  "FC|opp|two strikes": {
+   "weight": 0.977,
+   "place": -1.39,
+   "height": 0.5152,
+   "chase_waste": 30.71,
+   "zone": 49.67,
+   "seasons": [
+    "2021-2026",
+    "2024-2025",
+    "2024-2025"
+   ]
+  },
+  "FC|opp|3-0": {
+   "weight": 0.036,
+   "place": -0.79,
+   "height": 0.5158,
+   "chase_waste": 20.86,
+   "zone": 60.43,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "SL|same|ahead": {
+   "weight": 1.196,
+   "place": -7.67,
+   "height": 0.1116,
+   "chase_waste": 39.42,
+   "zone": 41.58,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SL|same|even": {
+   "weight": 2.902,
+   "place": -5.41,
+   "height": 0.2347,
+   "chase_waste": 31.14,
+   "zone": 49.62,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SL|same|behind": {
+   "weight": 1.425,
+   "place": -4.63,
+   "height": 0.238,
+   "chase_waste": 27.31,
+   "zone": 53.37,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SL|same|two strikes": {
+   "weight": 2.586,
+   "place": -8.74,
+   "height": 0.063,
+   "chase_waste": 45.46,
+   "zone": 35.96,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SL|same|3-0": {
+   "weight": 0.011,
+   "place": -3.85,
+   "height": 0.3154,
+   "chase_waste": 24.63,
+   "zone": 56.96,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "SL|opp|ahead": {
+   "weight": 0.643,
+   "place": -2.32,
+   "height": 0.12,
+   "chase_waste": 37.21,
+   "zone": 43.61,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "SL|opp|even": {
+   "weight": 2.0,
+   "place": -0.63,
+   "height": 0.2562,
+   "chase_waste": 28.36,
+   "zone": 51.65,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SL|opp|behind": {
+   "weight": 1.206,
+   "place": -0.78,
+   "height": 0.2741,
+   "chase_waste": 25.29,
+   "zone": 54.91,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SL|opp|two strikes": {
+   "weight": 2.111,
+   "place": -3.17,
+   "height": 0.0429,
+   "chase_waste": 40.15,
+   "zone": 40.26,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "SL|opp|3-0": {
+   "weight": 0.016,
+   "place": -0.44,
+   "height": 0.3324,
+   "chase_waste": 21.37,
+   "zone": 59.96,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "ST|same|ahead": {
+   "weight": 0.811,
+   "place": -8.23,
+   "height": 0.1824,
+   "chase_waste": 40.51,
+   "zone": 41.27,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "ST|same|even": {
+   "weight": 1.612,
+   "place": -5.55,
+   "height": 0.287,
+   "chase_waste": 32.92,
+   "zone": 48.45,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "ST|same|behind": {
+   "weight": 0.631,
+   "place": -4.98,
+   "height": 0.2911,
+   "chase_waste": 29.42,
+   "zone": 51.63,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "ST|same|two strikes": {
+   "weight": 1.868,
+   "place": -10.91,
+   "height": 0.1193,
+   "chase_waste": 50.01,
+   "zone": 33.98,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "ST|same|3-0": {
+   "weight": 0.004,
+   "place": -3.89,
+   "height": 0.3348,
+   "chase_waste": 20.19,
+   "zone": 56.73,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "ST|opp|ahead": {
+   "weight": 0.329,
+   "place": -0.42,
+   "height": 0.1826,
+   "chase_waste": 34.79,
+   "zone": 45.6,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "ST|opp|even": {
+   "weight": 1.118,
+   "place": 0.44,
+   "height": 0.3147,
+   "chase_waste": 28.55,
+   "zone": 53.01,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "ST|opp|behind": {
+   "weight": 0.493,
+   "place": -0.08,
+   "height": 0.3168,
+   "chase_waste": 24.6,
+   "zone": 54.77,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "ST|opp|two strikes": {
+   "weight": 0.985,
+   "place": -2.33,
+   "height": 0.1169,
+   "chase_waste": 38.23,
+   "zone": 42.37,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "ST|opp|3-0": {
+   "weight": 0.003,
+   "place": -1.29,
+   "height": 0.215,
+   "chase_waste": 26.79,
+   "zone": 35.71,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CU|same|ahead": {
+   "weight": 0.404,
+   "place": -5.2,
+   "height": 0.0921,
+   "chase_waste": 40.07,
+   "zone": 40.96,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CU|same|even": {
+   "weight": 0.976,
+   "place": -3.37,
+   "height": 0.2348,
+   "chase_waste": 32.99,
+   "zone": 48.34,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CU|same|behind": {
+   "weight": 0.333,
+   "place": -3.29,
+   "height": 0.2176,
+   "chase_waste": 30.37,
+   "zone": 51.91,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CU|same|two strikes": {
+   "weight": 1.099,
+   "place": -6.58,
+   "height": -0.0478,
+   "chase_waste": 48.5,
+   "zone": 34.47,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CU|same|3-0": {
+   "weight": 0.001,
+   "place": -0.62,
+   "height": 0.2338,
+   "chase_waste": 35.71,
+   "zone": 44.64,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CU|opp|ahead": {
+   "weight": 0.695,
+   "place": 0.67,
+   "height": 0.0955,
+   "chase_waste": 39.34,
+   "zone": 40.1,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CU|opp|even": {
+   "weight": 2.359,
+   "place": 0.81,
+   "height": 0.2519,
+   "chase_waste": 30.84,
+   "zone": 48.93,
+   "seasons": [
+    "2021-2026",
+    "2024-2025",
+    "2024-2025"
+   ]
+  },
+  "CU|opp|behind": {
+   "weight": 0.826,
+   "place": 0.65,
+   "height": 0.2495,
+   "chase_waste": 28.72,
+   "zone": 51.84,
+   "seasons": [
+    "2021-2026",
+    "2024-2025",
+    "2021-2025"
+   ]
+  },
+  "CU|opp|two strikes": {
+   "weight": 1.95,
+   "place": -0.92,
+   "height": -0.0393,
+   "chase_waste": 46.02,
+   "zone": 34.52,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CU|opp|3-0": {
+   "weight": 0.003,
+   "place": 1.02,
+   "height": 0.3283,
+   "chase_waste": 28.7,
+   "zone": 54.63,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CH|same|ahead": {
+   "weight": 0.268,
+   "place": 0.95,
+   "height": 0.0626,
+   "chase_waste": 38.25,
+   "zone": 40.63,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CH|same|even": {
+   "weight": 0.468,
+   "place": 1.02,
+   "height": 0.1597,
+   "chase_waste": 31.08,
+   "zone": 48.34,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "CH|same|behind": {
+   "weight": 0.3,
+   "place": 1.08,
+   "height": 0.1919,
+   "chase_waste": 28.43,
+   "zone": 50.9,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CH|same|two strikes": {
+   "weight": 0.874,
+   "place": 0.42,
+   "height": 0.0087,
+   "chase_waste": 41.97,
+   "zone": 37.03,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CH|same|3-0": {
+   "weight": 0.002,
+   "place": 2.56,
+   "height": 0.3241,
+   "chase_waste": 21.98,
+   "zone": 50.55,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CH|opp|ahead": {
+   "weight": 1.551,
+   "place": 6.1,
+   "height": 0.0949,
+   "chase_waste": 43.91,
+   "zone": 34.02,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CH|opp|even": {
+   "weight": 2.715,
+   "place": 4.57,
+   "height": 0.1911,
+   "chase_waste": 35.83,
+   "zone": 42.28,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CH|opp|behind": {
+   "weight": 1.7,
+   "place": 4.27,
+   "height": 0.2123,
+   "chase_waste": 31.78,
+   "zone": 46.25,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "CH|opp|two strikes": {
+   "weight": 2.721,
+   "place": 6.46,
+   "height": 0.049,
+   "chase_waste": 47.93,
+   "zone": 30.69,
+   "seasons": [
+    "2024-2026",
+    "2024-2025",
+    "2021-2025"
+   ]
+  },
+  "CH|opp|3-0": {
+   "weight": 0.01,
+   "place": 3.93,
+   "height": 0.2646,
+   "chase_waste": 29.67,
+   "zone": 47.61,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "FS|same|ahead": {
+   "weight": 0.146,
+   "place": 0.14,
+   "height": 0.0081,
+   "chase_waste": 41.17,
+   "zone": 37.85,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "FS|same|even": {
+   "weight": 0.239,
+   "place": 1.16,
+   "height": 0.1111,
+   "chase_waste": 34.89,
+   "zone": 43.72,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "FS|same|behind": {
+   "weight": 0.119,
+   "place": 0.61,
+   "height": 0.1329,
+   "chase_waste": 33.43,
+   "zone": 47.19,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "FS|same|two strikes": {
+   "weight": 0.486,
+   "place": 0.12,
+   "height": -0.047,
+   "chase_waste": 47.1,
+   "zone": 34.29,
+   "seasons": [
+    "2024-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "FS|same|3-0": {
+   "weight": 0.001,
+   "place": 0.51,
+   "height": 0.3015,
+   "chase_waste": 25.81,
+   "zone": 64.52,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "FS|opp|ahead": {
+   "weight": 0.408,
+   "place": 4.48,
+   "height": 0.0593,
+   "chase_waste": 44.56,
+   "zone": 34.29,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "FS|opp|even": {
+   "weight": 0.665,
+   "place": 3.9,
+   "height": 0.163,
+   "chase_waste": 35.29,
+   "zone": 42.79,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2024-2025"
+   ]
+  },
+  "FS|opp|behind": {
+   "weight": 0.345,
+   "place": 3.31,
+   "height": 0.1711,
+   "chase_waste": 33.27,
+   "zone": 44.87,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "FS|opp|two strikes": {
+   "weight": 0.859,
+   "place": 4.83,
+   "height": 0.0122,
+   "chase_waste": 48.93,
+   "zone": 30.36,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  },
+  "FS|opp|3-0": {
+   "weight": 0.002,
+   "place": 2.18,
+   "height": 0.2149,
+   "chase_waste": 22.95,
+   "zone": 37.7,
+   "seasons": [
+    "2021-2026",
+    "2021-2025",
+    "2021-2025"
+   ]
+  }
+ },
+ "4 zone % by count": {
+  "target": {
+   "0-0": 54.52,
+   "0-1": 45.58,
+   "0-2": 32.63,
+   "1-0": 55.8,
+   "1-1": 50.58,
+   "1-2": 38.1,
+   "2-0": 59.59,
+   "2-1": 56.94,
+   "2-2": 47.23,
+   "3-0": 63.35,
+   "3-1": 62.29,
+   "3-2": 59.03
+  },
+  "limits": "step 4b's gates: mean miss 0.35, each count 1.5, 3-0 2.5",
+  "from": "tools/lib/audit/r24-04b/rule.json and out/mlb.json, as 476c left them"
+ },
+ "5 zone % behind by type": {
+  "behind": "more balls than strikes, 3-0 and 3-2 with them",
+  "FF": {
+   "target": 62.41,
+   "limit, points": 1.08,
+   "seasons": "2024-2025",
+   "wobble": 0.53,
+   "engine season sd": 0.21
+  },
+  "SI": {
+   "target": 61.2,
+   "limit, points": 1.0,
+   "seasons": "2024-2025",
+   "wobble": 0.26,
+   "engine season sd": 0.34
+  },
+  "FC": {
+   "target": 59.65,
+   "limit, points": 1.0,
+   "seasons": "2024-2025",
+   "wobble": 0.36,
+   "engine season sd": 0.33
+  },
+  "SL": {
+   "target": 54.19,
+   "limit, points": 1.12,
+   "seasons": "2024-2025",
+   "wobble": 0.55,
+   "engine season sd": 0.23
+  },
+  "ST": {
+   "target": 53.81,
+   "limit, points": 1.0,
+   "seasons": "2024-2025",
+   "wobble": 0.43,
+   "engine season sd": 0.83
+  },
+  "CU": {
+   "target": 51.03,
+   "limit, points": 1.44,
+   "seasons": "2021-2025",
+   "wobble": 0.68,
+   "engine season sd": 0.83
+  },
+  "CH": {
+   "target": 47.32,
+   "limit, points": 1.12,
+   "seasons": "2021-2025",
+   "wobble": 0.55,
+   "engine season sd": 0.36
+  },
+  "FS": {
+   "target": 45.99,
+   "limit, points": 2.45,
+   "seasons": "2024-2025",
+   "wobble": 1.21,
+   "engine season sd": 0.53
+  }
+ },
+ "6 everything else": "every other season line of step 4b's rule as step 4b was judged with it (477): rule.json with 476c's readings; no band moved",
+ "7 ground balls by type": {
+  "definition": "balls in play under 10 degrees, no bunts (the by-pitch card)",
+  "limit": "each type no farther from MLB than today's engine (step 4b's twelve numbers) on the same seeds",
+  "FF": {
+   "MLB": 34.21,
+   "today, 110-121": 37.26,
+   "largest miss allowed": 3.05,
+   "seasons": "2024-26"
+  },
+  "SI": {
+   "MLB": 57.03,
+   "today, 110-121": 59.49,
+   "largest miss allowed": 2.46,
+   "seasons": "2021-26"
+  },
+  "FC": {
+   "MLB": 40.24,
+   "today, 110-121": 40.47,
+   "largest miss allowed": 0.23,
+   "seasons": "2024-26"
+  },
+  "SL": {
+   "MLB": 43.49,
+   "today, 110-121": 41.78,
+   "largest miss allowed": 1.71,
+   "seasons": "2021-26"
+  },
+  "ST": {
+   "MLB": 35.6,
+   "today, 110-121": 39.25,
+   "largest miss allowed": 3.66,
+   "seasons": "2021-26"
+  },
+  "CU": {
+   "MLB": 47.47,
+   "today, 110-121": 40.04,
+   "largest miss allowed": 7.42,
+   "seasons": "2021-26"
+  },
+  "CH": {
+   "MLB": 51.18,
+   "today, 110-121": 48.71,
+   "largest miss allowed": 2.47,
+   "seasons": "2021-26"
+  },
+  "FS": {
+   "MLB": 54.85,
+   "today, 110-121": 54.58,
+   "largest miss allowed": 0.27,
+   "seasons": "2021-26"
+  },
+  "for the architect, not in force": "mean plain miss over the eight types, weighted by use, no farther than today's; and no type more than 1.5 points farther than today's"
+ }
+}

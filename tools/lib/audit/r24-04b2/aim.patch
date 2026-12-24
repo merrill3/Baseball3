@@ -1,0 +1,61 @@
+diff --git a/js/core/manager.js b/js/core/manager.js
+--- a/js/core/manager.js
++++ b/js/core/manager.js
+@@ -57,6 +57,14 @@
+   }
+ 
+ 
++  // Where each type is aimed (R2.4 step 4b2; off while CPU.pitch.spots is null): { arm, low, across, far } for this type, batter's side
++  // and count: the chance his arm side of the plate, the chance low, the share of targets off the plate that miss past its side (the rest
++  // over or under it), and the feet off it x far. A sum on the log odds: the type's own number by side, plus its family's with two strikes or on 0-1.
++  function spotOf(W, type, side, d) {
++    const f = W.family[type], k = d.strikes === 2 ? 0 : d.strikes > d.balls ? 1 : -1, p = (at, by) => 1 / (1 + Math.exp(-(at[type][side] + (k < 0 ? 0 : by[f][k]))));
++    return { arm: p(W.arm, W.armBy), low: p(W.low, W.lowBy), across: W.across[type], far: W.far[type] };
++  }
++
+   const cpu = {
+     // Changes only between batters: the starter by the hook, a reliever when tired, hit hard or done with his role, and
+     // the closer for a save spot.
+@@ -116,14 +124,15 @@
+       // R2.3m: the payoff scales with how far he nibbles, the power x -aim (aim -1 is the old Nibbler's).
+       const cm = aimBy(P.commandAim), co = aimBy(P.commandOff || P.commandAim) * (aim < 0 && P.nibble ? Math.pow(sdr, -aim * P.nibble) : 1);
+       const away = B3.pitch.who(g).bats === 'L' ? -1 : 1; // the side of the plate away from the batter
+-      const low = r.chance(P.low[type]);
++      const W = P.spots ? spotOf(P.spots, type, side, d) : null, arm = who.throws === 'L' ? 1 : -1;
++      const low = r.chance(W ? W.low : P.low[type]);
+       // First-pitch strikes (Session 34, step 2.1e item 3, owner's choice: Command's new job): on 0-0 a sharp pitcher aims in the
+       // zone more often (he trusts himself to hit a spot there), a wild one less, by P.first x (1 - his scatter / the average's).
+       const first = d.balls === 0 && d.strikes === 0 ? (P.first || 0) * (1 - sdr) : 0;
+       if (r.chance(P.zone[d.balls][d.strikes] + aim * P.aimSide[aim < 0 ? 0 : 2] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
+         // His targets follow his Command (step 1.4): sharper command aims nearer the edges, inside and out.
+         const inset = [lean(P.inset, 0) * cm, lean(P.inset, 1) * cm], gr = d.balls === 3 ? P.groove : 0;
+-        const side = r.chance(0.55) ? away : -away;
++        const side = W ? (r.chance(W.arm) ? arm : -arm) : r.chance(0.55) ? away : -away;
+         const x = side * (Z.halfWidth - r.range(inset[0], inset[1]) - gr);
+         const dz = r.range(inset[0], inset[1]) + gr;
+         return { type: type, x: x, z: low ? Z.bottom + dz : Z.top - dz };
+@@ -141,6 +150,11 @@
+       // 0] (he comes inside mostly when ahead, where a ball seldom becomes a walk).
+       const inside = P.inside ? P.inside * Math.pow(sdr, -(P.insideCommand || 0)) * (P.insideCount ? P.insideCount[d.strikes > d.balls ? 1 : 0] : 1) : 0;
+       if (!buried && inside > 0 && r.chance(inside)) return { type: type, x: -away * (Z.halfWidth + r.range(P.insideOff[0], P.insideOff[1])), z: r.range(P.insideZ[0], P.insideZ[1]) };
++      if (W) {
++        const s = r.chance(W.arm) ? arm : -arm, o = off * W.far, mid = (Z.bottom + Z.top) / 2;
++        if (r.chance(W.across)) return { type: type, x: s * (Z.halfWidth + o), z: low ? r.range(Z.bottom, mid) : r.range(mid, Z.top) };
++        return { type: type, x: s * r.range(0, Z.halfWidth), z: low ? Z.bottom - o : Z.top + o };
++      }
+       if (low) return { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off };
+       if (r.chance(0.5)) return { type: type, x: r.range(-0.5, 0.5), z: Z.top + off };
+       return { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) };
+diff --git a/js/core/tune.js b/js/core/tune.js
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -1414,7 +1414,8 @@
+       // every level, inside pitches being farther off than the other targets) a level shift the zone table takes back, not a change
+       // in Command's walk ladder.
+       inside: 0.11, insideCommand: 1, insideCount: [0.4, 2.0], insideOff: [0.1, 0.8], insideZ: [1.0, 3.8],
+-      low: { FF: 0.4, SI: 0.75, FC: 0.55, SL: 0.7, ST: 0.7, CU: 0.8, CH: 0.8, FS: 0.85 } // share of targets kept low, by type
++      low: { FF: 0.4, SI: 0.75, FC: 0.55, SL: 0.7, ST: 0.7, CU: 0.8, CH: 0.8, FS: 0.85 }, // share of targets kept low, by type
++      spots: null          // where each type is aimed by side and count (R2.4 step 4b2; B3.manager's spotOf): null, off, aims as before
+     },
+     pull: {
+       // The starter's hook (Session 17, the owner's Session 16 choice: MLB-like; replaces Session 16's rules, out at 11 pitches

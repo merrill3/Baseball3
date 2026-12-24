@@ -37,3 +37,11 @@ R2.3's builds landed 54 % of the pitches they aimed in the zone, today's engine 
 - Every cell can be reached with free aims. With the allowed shapes, the hardest are sweepers and cutters to the same side behind in the count: they need a mean of 5 inches to the glove side while most pitches are aimed in the zone.
 - The share of zone aims that land in the zone stays within 2 points of today's.
 - Cutters' ground balls are the tight line of target 7: today's are 0.3 points from MLB's, and cutters have to be aimed higher.
+
+## Amendment 1, after `mlb.py`'s and the free program's first output
+**Thin cells** (under 500 pitches in the late seasons; 12 of the 80, all on 3-0) use every season not left out, whatever the test says. No cell with pitches to speak of moves. **It didn't clear what prompted it:** two cells (sweepers and splitters to the other side on 3-0) still can't be met, because 56 and 61 pitches in five years give shares no spread of throws would (39 % just off the edge). They are 0.01 % of pitches.
+
+## Amendment 2, after the first fits and `ground.py`'s first run
+- **A fourth family.** The rule began with three families of types (fastballs, breaking, off-speed). It read 0.91 in on place, near the limit, with sinkers the worst. Sinkers got a family of their own: 0.78 in. That is a choice made after seeing a result, so it was read again on two leagues the fit never saw (108, 109): 0.79 in.
+- **Ground balls:** the first run took them from the recorded batted-ball type, up to 2.1 points off the by-pitch card. It now uses the card's own definition (under 10 degrees, no bunts) and equals the card. Only that output counts.
+- **Target 5's noise for sweepers:** the stored seasons have none, so sweepers take the largest of the other types' spreads. It doesn't matter: the 1.0 floor sets their band.
