@@ -1,0 +1,10 @@
+43341 swings; gaps a cell (height x type, over the plate and off it), points
+base         misses 4.13 fouls 4.25 side 27.3 | 4b9 places 2.10 | high off, high in, low in, low off [np.float64(-3.4), np.float64(-6.4), np.float64(0.2), np.float64(-0.5)] | all misses 25.10 (MLB 25.20)
+    on seasons not fitted: {'miss': 4.23, 'foul': 4.26, 'under': 27.45, 'places': 2.12, 'edges': [-4.5, -7.1, -0.3, -0.9], 'all': 24.59, 'mlb': 25.01}
+    {'K': 0.0, 'R': 0.0, 'V': 0.0, 'M0': 0.0, 'U': -0.1524, 'L': -0.1322, 'reach': [1.0733, 1.0186, 1.0304, 1.0852, 1.0749, 1.15, 1.0729, 1.0297], 'strikes': [1.0383, 1.0656, 1.0942], 'Lf': 0.0}
+rise only    misses 2.58 fouls 3.14 side 8.2 | 4b9 places 1.39 | high off, high in, low in, low off [np.float64(-0.4), np.float64(-1.4), np.float64(0.9), np.float64(1.0)] | all misses 24.88 (MLB 25.20)
+    on seasons not fitted: {'miss': 2.54, 'foul': 3.06, 'under': 7.98, 'places': 1.31, 'edges': [-0.2, -1.6, 0.4, 1.0], 'all': 24.57, 'mlb': 25.01}
+    {'K': 1.5573, 'R': 0.0417, 'V': 0.0, 'M0': -0.7914, 'U': -0.6197, 'L': -0.1402, 'reach': [1.2077, 0.989, 1.0011, 1.0209, 0.9997, 1.1225, 1.0203, 0.9745], 'strikes': [0.9771, 0.9659, 0.9205], 'Lf': 0.0}
+rise+Lf      misses 2.43 fouls 2.99 side 8.6 | 4b9 places 1.32 | high off, high in, low in, low off [np.float64(-0.7), np.float64(-1.3), np.float64(0.3), np.float64(1.6)] | all misses 24.90 (MLB 25.20)
+    on seasons not fitted: {'miss': 2.34, 'foul': 2.91, 'under': 8.42, 'places': 1.29, 'edges': [-0.5, -1.7, -0.3, 1.5], 'all': 24.56, 'mlb': 25.01}
+    {'K': 1.4279, 'R': 0.0257, 'V': 0.0, 'M0': -0.722, 'U': -0.6872, 'L': -0.0654, 'reach': [1.0694, 0.8836, 0.906, 0.9824, 0.9585, 1.0619, 0.988, 0.9448], 'strikes': [0.9147, 0.9022, 0.8349], 'Lf': -0.2056}

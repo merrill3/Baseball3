@@ -11,12 +11,12 @@ def load(arg, thin, seed=1):
         for k in range(8): z = con & (X['t'] == t) & (X['k'] == k); ln[t, k] = (X['foul'][z].sum() + 20 * X['foul'][con & (X['t'] == t)].mean()) / (z.sum() + 20)
     X['line'] = ln[X['t'], X['k']]; d = sub(X, np.random.default_rng(seed).random(len(X['t'])) < 1 / thin); d['pm'], d['pf'] = lib9.want9(d); return d
 def chance(d, p):                                                      # p: K, R, V, M0, U, L, reach (8), strikes (3), M (8, by type)
-    e = A.dist(d['a'] + np.where(d['u'] > 0, MA['inside'], MA['outside']), d['v'] + np.where(d['up'], p['U'], p['L']), p.get('round', MA['round'])); loc = 2.4 * np.maximum(0, e + .8) + 3. * d['ch'] * np.maximum(0, e)
+    e = A.dist(d['a'] + np.where(d['u'] > 0, MA['inside'], MA['outside']), d['v'] + np.where(d['up'], p['U'], p['L'] + p.get('Lf', 0) * (d['t'] < 3)), p.get('round', MA['round'])); loc = 2.4 * np.maximum(0, e + .8) + 3. * d['ch'] * np.maximum(0, e)
     sd = d['kk'] * d['eff'] * d['short'] * np.asarray(p['strikes'])[d['s']] * np.sqrt(d['csd'] ** 2 + (d['mm'] * loc) ** 2 + d['bb'] ** 2); mu = d['mean'] * p.get('surprise', 1) + p['M0'] - p['K'] * (d['z'] - 2.55) - p['R'] * (d['ivb'] - 8) - p['V'] * (d['spd'] - 90) + np.asarray(p['M'])[d['t']]
     f = np.asarray(p['reach'])[d['t']]; r = d['r0'] * f; c = np.minimum(d['core'] * f * np.asarray(p.get('fair', np.ones(8)))[d['t']], r); P = lambda v: ndtr((v - mu) / sd); lo, l, h, hi = P(-r), P(-c), P(c), P(r); dead = r <= 0
     u, o, x = [np.where(dead, 0, q) for q in (l - lo, hi - h, h - l)]; hit = u + o + x; return 1 - hit, u + o + x * d['line'], u, o, mu, sd, c
-Z0 = dict(K=0., R=0., V=0., M0=0., U=MA['up'], L=MA['low'], reach=np.ones(8), strikes=np.ones(3), M=np.zeros(8), fair=np.ones(8))
-FREE = {'base': [], 'flat': ['U', 'L'], 'line': ['K', 'R', 'V', 'M0'], 'line+edge': ['K', 'R', 'V', 'M0', 'U', 'L'], 'types': ['K', 'M', 'U', 'L'], 'height': ['K', 'M0', 'U', 'L'], 'rise only': ['K', 'R', 'M0', 'U', 'L']}
+Z0 = dict(K=0., R=0., V=0., M0=0., U=MA['up'], L=MA['low'], reach=np.ones(8), strikes=np.ones(3), M=np.zeros(8), fair=np.ones(8), Lf=0.)
+FREE = {'base': [], 'flat': ['U', 'L'], 'line': ['K', 'R', 'V', 'M0'], 'line+edge': ['K', 'R', 'V', 'M0', 'U', 'L'], 'types': ['K', 'M', 'U', 'L'], 'height': ['K', 'M0', 'U', 'L'], 'rise only': ['K', 'R', 'M0', 'U', 'L'], 'rise+Lf': ['K', 'R', 'M0', 'U', 'L', 'Lf'], 'both+Lf': ['K', 'R', 'V', 'M0', 'U', 'L', 'Lf']}
 def cells(d): o = np.where(d['over'], 0, 1); return o * 64 + d['t'] * 8 + d['k']
 def gaps(d, p, M=None):
     m, f, u, o, mu, sd, c = chance(d, p); q = cells(d); n = np.bincount(q, minlength=128); s = lambda v: np.bincount(q, v, minlength=128); hit = 1 - m; N = np.maximum(n, 1); g1 = 100 * (s(m) - s(d['pm'])) / N; h = np.maximum(s(hit), 1e-9); g2 = 100 * (s(f) / h - s(hit * d['pf']) / h); g3 = 100 * s(u) / np.maximum(s(u) + s(o), 1e-9); return n, g1, g2, g3, m, f
@@ -38,7 +38,7 @@ def score(d, p, UN):
     n, g1, g2, g3, m, f = gaps(d, p); w = n / n.sum(); P = lib9.places(d); pl = sum(abs(100 * (m - d['pm'])[z].sum()) for z in P.values()) / len(m); ok = (UN[0] > 100) & (n > 30); hi = [100 * (m - d['pm'])[P[k]].mean() for k in ('high, just off', 'high, just in', 'low, just in', 'low, just off')]
     return dict(miss=abs(g1) @ w, foul=abs(g2) @ w, under=(abs(g3 - UN[1]) * ok) @ w / (ok @ w), places=pl, edges=[round(v, 1) for v in hi], all=100 * m.mean(), mlb=100 * d['pm'].mean())
 if __name__ == '__main__':
-    d = load(sys.argv[1], float(sys.argv[2])); UN = under(); print(len(d['t']), 'swings; gaps a cell (height x type, over the plate and off it), points'); O = {}
+    d = load(sys.argv[1], float(sys.argv[2])); N_ = load(sys.argv[5], 20) if len(sys.argv) > 5 else None; UN = under(); print(len(d['t']), 'swings; gaps a cell (height x type, over the plate and off it), points'); O = {}
     for var in sys.argv[4].split(','):
-        fr = var.endswith('*'); p = run(d, var.rstrip('*'), UN, fr); O[var] = {k: (np.round(v, 4).tolist() if isinstance(v, np.ndarray) else round(float(v), 4)) for k, v in p.items()}; s = score(d, p, UN); print('%-12s misses %.2f fouls %.2f side %.1f | 4b9 places %.2f | high off, high in, low in, low off %s | all misses %.2f (MLB %.2f)' % (var, s['miss'], s['foul'], s['under'], s['places'], s['edges'], s['all'], s['mlb'])); print('   ', {k: v for k, v in O[var].items() if k not in ('M', 'fair') or np.any(np.array(v) != Z0[k])}, flush=True)
+        fr = var.endswith('*'); p = run(d, var.rstrip('*'), UN, fr); O[var] = {k: (np.round(v, 4).tolist() if isinstance(v, np.ndarray) else round(float(v), 4)) for k, v in p.items()}; s = score(d, p, UN); print('%-12s misses %.2f fouls %.2f side %.1f | 4b9 places %.2f | high off, high in, low in, low off %s | all misses %.2f (MLB %.2f)' % (var, s['miss'], s['foul'], s['under'], s['places'], s['edges'], s['all'], s['mlb'])); print('' if N_ is None else '    on seasons not fitted: ' + str({k: np.round(v, 2).tolist() for k, v in score(N_, p, UN).items()})); print('   ', {k: v for k, v in O[var].items() if k not in ('M', 'fair') or np.any(np.array(v) != Z0[k])}, flush=True)
     json.dump(O, open(sys.argv[3], 'w'), indent=1)
