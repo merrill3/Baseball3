@@ -11624,3 +11624,95 @@ No. `gametest.js 1000 7` on my copy of the point passes, checksum 2f46565d. The 
 2. **The eight ladder checks** are accepted: one real (the two-strike gain, which covers two older faults), one a small loss, six luck. None is a line of the step.
 3. **For 4b9:** misses by strikes are right only on average (by type 2.2 and 3.0 points off); four-seamers in the zone are worth too much to hitters because too many swings are put in play (40 %, MLB 36.5); the worst contact hitters take too many two-strike swings. After 4b9 the two-strike rows are read again.
 4. The build's brief: `docs/overhaul/r24/04b8-build.md`; report 489.
+
+## 489. Step 4b8, the build: no line missed on 24 fresh seasons, but one guard broke, the season test's 90 s cap; the build is put back (Dec 24, 2026; a cloud session on `claude/r24-04b8-build`)
+**Verdict: not in the game yet.** All 252 season lines pass on seeds 281 to 304, 24 seasons a side, read once. Seven of the eight guards pass. **The season test took 109 to 116 s on seeds 1 to 3, run one at a time; its cap is 90 s.** The brief says to put `js/` and the tests back on any miss, so I did.
+
+🚩 **To rule: does that miss count?** I think it is this machine and not the build, but a guard isn't mine to excuse.
+- **Today's engine breaks the cap here too.** In turn, nothing else running, seeds 1, 2, 3: today 129, 139, 143 s; the build 142, 138, 142 s. In all +2.6 %.
+- **The time guard passes:** the build's fastest run is 8.2 % *quicker* than today's. The same code against itself differed by 2.3 %, and single runs by up to 40 %, so read it only as "not slower by much".
+- **This machine is about half as fast as the trial's:** the same 12 days took 9.9 s at best here, 5.1 there. There, seed 1 alone took 59 s.
+- Everything else in the season test passes, and its output is the rehearsal's to the last number, the clock aside.
+
+**To bring the build back:** `git revert 5bedff7`. It restores `js/`, the tests, both docs and the drift line in one go. I tried it: checksum 2f46565d. Then run `node tools/seasontest.js --seed=1` (2, 3) on a faster machine. No season needs playing again.
+
+### 1. The numbers that matter (281 to 304)
+| | Today | **The build** | MLB, or the line |
+|---|---|---|---|
+| Swings off the zone, miss as % of today's | 100 | **16** | at most 50 |
+| In the zone; off it with two strikes | 100 | **11; 8** | at most 50 |
+| Sinkers off the zone, two strikes, points of miss | 14.7 | **0.0** | at most 3 |
+| Misses by strikes, % of today's | 100 | **21** | at most 50 |
+| Strikeouts looking, % of batters | 4.79 | **4.80** | 5.24 (line 4.69 to 5.61) |
+| Strikeouts swinging | 17.43 | **17.49** | 17.16 |
+| Strikeouts | 22.22 | **22.30** | 22.40 |
+| Runs a team-game | 4.43 | **4.45** | 4.44 to 4.47 |
+| Home runs | 1.158 | **1.154** | 1.14 to 1.16 |
+| Walks, % | 8.23 | **8.41** | 8.16 to 8.40 (line 7.66 to 8.60) |
+| BABIP | .2911 | **.2917** | .2901 to .2919 |
+| Starters' innings | 5.32 | **5.27** | 5.10 to 5.14 |
+
+**The tightest lines** (room left, as a share of the limit or half the band): ground balls, average miss over six types 8 % (2.40, limit 2.62; today 2.50); over eight types 11 % (1.49, limit 1.68; today 1.58); strikeouts looking 24 %; hit batters 27 % (1.23, limit 1.27).
+
+### 2. The guards
+| Guard | Result |
+|---|---|
+| It is the trial's engine | checksum 2f46565d; all 1,821 settings the same; seasons 305 and 306, both engines: 34,284 stored values, none different |
+| Tests | all 359 pass (three mended as in the trial, two new) |
+| `gametest.js 1000 7`; page check, both sizes | pass |
+| Ladders, seed 58 | all 276 rows equal the rehearsal's; 38 values outside, all named, **0 others** |
+| Worth | Mastery x 1.00, Velocity x 0.98 (line 0.80 to 1.20): pass |
+| Old save | opens, pitchers unchanged, plays on |
+| Time | -8.2 % (limit +5): pass |
+| **Season test, seeds 1 to 3** | **every check but the 90 s cap, broken on all three** |
+
+### 3. Printed, not judged
+| | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| Chase %, today | 28.0 | 30.3 | 28.0 | 29.8 | 29.8 | 26.4 | 28.1 | 27.6 |
+| **The build** | 24.5 | 23.6 | 27.1 | 32.7 | 30.8 | 29.6 | 33.2 | 34.7 |
+| MLB 2024-26 | 25.0 | 24.9 | 27.6 | 32.6 | 30.8 | 30.0 | 34.1 | 35.7 |
+| Runs a 100 pitches for the hitters, today | 0.03 | -0.25 | -0.20 | -0.17 | -0.13 | 0.21 | 0.37 | 0.26 |
+| **The build** | 0.23 | -0.07 | -0.06 | -0.30 | -0.27 | -0.05 | 0.14 | -0.08 |
+| MLB 2024-26 | -0.04 | -0.23 | -0.05 | -0.14 | -0.08 | 0.21 | 0.11 | -0.17 |
+
+- **Misses by strikes,** ours less MLB, points: none -0.39 (today -2.46), one -0.03 (+0.90), two +0.42 (+0.85).
+- **Cutters in the zone:** ahead 46.06 (today 46.11, MLB 42.29), even 55.97 (56.33, 53.15), behind 60.14 (60.52, 59.65).
+- **Got worse, as in the trial:** run values of four-seamers, sinkers, sliders, sweepers and curves move away from MLB's; walks up 0.18.
+- **The drift line:** runs +0.019, walks +0.18, strikeouts +0.07, home runs -0.004, BABIP +0.0006, starters' innings -0.05. The table is `build/out/drift.txt`; it comes back into `drift.md` with the build, since nothing is merged yet.
+
+### 4. Predictions (written before the first judge season)
+| | Said | Got |
+|---|---|---|
+| Every season line inside | 95 % | yes |
+| Tightest: sweepers' whiffs, ground balls, cutters behind or strikeouts looking | 65 % | yes, ground balls |
+| Swings off the zone 13 to 20; misses by strikes 17 to 30 | 80 % each | yes, 16 and 21 |
+| Runs, walks, strikeouts, strikeouts looking, cutters behind in my ranges | 80 % each | yes, all five |
+| Ladders, worth, old save as rehearsed | 95 to 98 % | yes |
+| Time -2 to +4 % | 80 % | **no,** -8.2 % (a noisy machine) |
+| Season test inside 90 s | 85 % | **no** |
+| **Everything passes** | 82 % | **no** |
+
+### 5. What the build changes (all in the commit to restore)
+- **`js/core/`:** `tune.js` (the point's numbers as plain values, each with what it was), `manager.js` (a type's own line and takes), `pitch.js` (accuracy by strikes).
+- **Tests:** the trial's three mends; two new: a type's lean, take and two-strike number move only that type's swings; the shares for no and one strike at 1 change nothing.
+- **`DESIGN.md`:** a new entry, "Swings by pitch type"; the swing paragraph; 4b5's "known and accepted" no longer lists chases by type. **`ARCHITECTURE.md`:** one row and one sentence.
+- **In the game: no text changed.** I searched the Library's Reference and the screens' texts; no sentence is wrong with the build.
+
+### Claude's defaults
+- Counting the cap as a miss and putting the build back, though today's engine breaks it here too.
+- Putting back the docs and the drift line with it, in one commit that can be undone in one step.
+- Playing the season test a second time beside today's engine, to find the cause. The first run is the guard's result.
+- `docs/plan.md` untouched, as asked, so the Docs version isn't raised; the architect's to do if the build comes back.
+- The rule's season test line now reads "the 90 s cap read one at a time", from the brief, before the judge.
+- 281 to 304 marked as spent in `rule/seeds.json`.
+
+### Not verified
+- **That the build stays under 90 s on a normal machine.** The trial's rehearsal ran it alone on seed 1 only (59 s).
+- The page beyond loading; how it plays or looks to a person.
+- No independent reader has checked this.
+- After putting things back I ran `gametest.js 1000 7` (checksum 40dc179d, the head's) and the bridge test, not the whole suite; the files equal the head's.
+
+**How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b8/build/rule.json` prints the 252 lines. Everything is in `tools/lib/audit/r24-04b8/build/`: `predictions.md`, `mkrule.py`, `play.sh`, `ladders.js`, and `out/` (`judge.txt`, `print.txt`, `fc.txt`, `card.txt`, `guards/`, with the cap in `guards/cap.txt`).
+**Seasons played:** 281 to 304 once, both engines (now spent); 305 and 306 again.
+**Next:** the architect rules on the cap. If it doesn't count, revert 5bedff7, run the season test on a faster machine, and merge; then 4b9.
