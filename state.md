@@ -9914,3 +9914,148 @@ And for (c): walks 7.85 to 8.15 (70 %); runs inside the line (85 %); hit batters
 - **Owner's OK** ("Okee", to: round the strike zone's corners to match MLB, then give the aim one more measured try, built only if it passes everything). 4b4 and 4b5 are in the map.
 - **479c corrected:** it said "true distance". That alone leaves called strikes off two edges at 10 % (MLB 2) and swings at 40 % (MLB 29). MLB's zone is rounder, so the brief allows a corner radius for each, with the hitters' swing level refitted (`04b4-corners.md`).
 - Sent: MLB's targets and the trial, one session, report 480. Then a second reader (480b), then the build.
+
+## 480. Step 4b4, first half: round corners match MLB, but walks go over their line; the corners need the aim with them (Dec 24, 2026; a cloud session on `claude/r24-04b4-corners`)
+**The answer: round corners work, but they can't ship alone.** No point passes every line. The frozen point brings the corners close to MLB on seasons 110 to 121 and misses four lines. **Walks are the big one: 8.86 % against a ceiling of 8.60.**
+
+- **Don't send the build.** `js/` is unchanged; nothing ships.
+- **What is missing is where our pitches go, which is step 4b5.** By arithmetic, the same corners on step 4b2's aim meet all eight gates with walks about where they are today.
+- **My pick: fit the corners and the aim together, as one point, in 4b5.** Corners add 0.64 to walks; that aim took 0.46 to 0.52 off.
+
+### 1. The verdict: seasons 110 to 121, played once a side, after the freeze
+Each gate gives our pitches MLB's rate at the same place, and compares. "Just" is within 0.3 ft.
+
+| Gate, % | Today | The point | MLB there | Miss: today, the point | Limit | |
+|---|---|---|---|---|---|---|
+| 1. Called strikes on takes, just off two edges | 11.6 | **2.0** | 1.8 | +9.9, +0.3 | 2 | pass |
+| 2. ... just off one edge | 19.0 | 18.2 | 15.8 | +2.9, +2.5 | 2.62 | pass |
+| 3. ... just inside a corner | 73.6 | **59.9** | 57.7 | +15.7, +2.3 | 3.37 | pass |
+| 4. Swings, just off two edges | 40.6 | **25.4** | 26.8 | +13.9, -1.4 | 2 | pass |
+| 5. ... just off one edge | 44.7 | 44.4 | 42.3 | +2.6, +2.1 | 2 | **MISS** |
+| 6. ... just inside a corner | 60.0 | **49.6** | 48.0 | +12.1, +1.7 | 2 | pass |
+| 7a. Swings off the plate | 28.7 | 27.9 | 27.8 | +0.9, +0.1 | 0.93 | pass |
+| 7b. Swings in the zone | 68.8 | 65.9 | 65.8 | +3.1, +0.1 | 3.07 | pass |
+
+| Season lines | Today | The point | Change | Limits | |
+|---|---|---|---|---|---|
+| **Walks, %** | 8.23 | **8.86** | +0.64 ± 0.04 | 7.66 to 8.60 | **MISS** |
+| **First-pitch strikes, %** | 61.98 | **60.29** | -1.69 ± 0.04 | 61.48 to 62.64 | **MISS** |
+| **Starters' innings** | 5.37 | **5.24** | -0.12 ± 0.01 | 5.27 to 5.47 | **MISS** |
+| Runs a team-game | 4.42 | 4.48 | +0.06 ± 0.02 | 4.285 to 4.615 | pass |
+| Home runs a team-game | 1.151 | 1.148 | -0.004 ± 0.006 | 1.04 to 1.24 | pass |
+| Strikeouts, % | 22.65 | 22.80 | +0.15 ± 0.06 | 21.79 to 23.21 | pass |
+| Hit batters, % | 1.01 | 1.05 | +0.03 ± 0.01 | 0.97 to 1.27 | pass |
+
+All other season lines pass. Whiffs don't move (24.78 → 24.80).
+
+### 2. MLB's targets (*measured*, 4.25 million raw pitches, 2021 to 2026, hashes checked)
+At one fixed set of places, so a change is the umpires' or hitters' own. These are on MLB's pitches; the table above is on ours.
+
+| % | 2021-23 | 2024 | 2025 | 2026 | Target ± 95 % |
+|---|---|---|---|---|---|
+| Called strikes, just off two edges | 2.3 | 1.8 | 1.4 | 0.9 | 1.6 ± 0.2 |
+| ... off one edge | 21.8 | 20.4 | **15.2** | 15.3 | 18.0 ± 0.3 |
+| ... inside a corner | 61.7 | 60.0 | **53.3** | 70.9 | 56.3 ± 0.7 |
+| Swings, just off two edges | 29.2 | 29.1 | 27.8 | 31.1 | 28.8 ± 0.8 |
+| ... off one edge | 45.6 | 44.9 | 43.5 | 47.3 | 44.8 ± 0.5 |
+| ... inside a corner | 51.6 | 51.2 | 49.7 | 52.9 | 51.3 ± 0.7 |
+
+- **Years: 2024 and 2025.** Seven of the eight numbers moved from 2021-23 by more than chance. 2026 is out: its recorded zone is smaller.
+- 🚩 **Umpires changed between 2024 and 2025:** off one edge, 20.4 → 15.2. The target sits in the middle of a step, so gates 2 and 3 got wider limits (half the step). If 2025 is the new normal, today's umpire is about 4 points too kind there, not 3.
+- **How round:** umpires 0.55 ft (0.39 in 2026), hitters about 0.8 (0.6 to 1.0 fit almost as well).
+
+### 3. Why no point works
+**Three rounds of the six were played (104 to 109).** Rounds 2 and 3 are the two ends the arithmetic names:
+
+| Round | Walks, % (ceiling 8.75) | First-pitch strikes (floor 61.25) | Gates missed |
+|---|---|---|---|
+| Today | 8.38 | 61.7 | 1 to 6 |
+| 1. Nearest to MLB | 9.40 | 59.2 | none |
+| **2, frozen. All gates inside, fewest walks** | 9.02 | 59.9 | none |
+| 3. Walks and first pitches inside | 8.65 | 61.5 | 2, 4, 5, 7b |
+
+- **The arithmetic** (a chain through the counts, within 0.05 of the walk change in all three rounds) says that with every gate inside, walks rise at least 0.66. The line allows 0.37.
+- **MLB's own hitters and umpires would walk more on our pitches too.** *By arithmetic:*
+
+| Who swings and calls | On our pitches | On MLB's pitches |
+|---|---|---|
+| Today's engine | 8.5 | |
+| MLB's swings, calls by count and swing results | **8.8** | **8.15** (really 8.0) |
+
+- **So the largest part, about 0.65, is where the pitches go.** That is 4b5's lever.
+- **The same corners on 4b2's aim** (its round 3, the frozen point; two probe seasons; `out/aimed.txt`): all gates inside at 0.65 to 0.89 of their limits, walks -0.05 to -0.09 against today, first-pitch strikes -0.3 to -0.4. *Hypothesis until seasons are played.* **The next tight line would be strikeouts:** about 1.2 under today, floor 0.9 under. `reach` can move them there; it couldn't here.
+- **A second, smaller lever: the umpire by count.** MLB's edge sits 0.06 ft farther out at 3-0 and 0.09 ft farther in at 0-2. Ours moved the same way: walks -0.14, first-pitch strikes +0.9. That is step 4b3 and an owner's choice (Session 18).
+- **`takeAll` has the wrong shape.** It fixes in-zone swings on average, but takes them mostly from 0-0: swings there fall from 32.3 to 26.7 % (MLB 31.8). No gate sees this. **4b5 should hold it near 1 and guard first-pitch swings.**
+
+### 4. Every other place that reads the zone's edge
+
+| Where | Verdict |
+|---|---|
+| `pitch.js` 264, how hard a pitch is to hit | stays a box here (whiffs may not move). **For 4b5:** MLB's hitters whiff 15 to 22 points more off two edges than off one; ours 4 |
+| `pitch.js` 382, exit speed by place | box; its size is 0, so it does nothing |
+| `pitch.js` 392, exit speed off the plate | box; how a ball is hit, not judged |
+| `pitch.js` 528, laying off breaking balls | box; it only asks "off the plate, yes or no" |
+| **`war.js` 138 to 148, framing runs** | **missed by the brief** (it does its own sum). No game changes, but a build should sort takes by the umpire's round distance |
+| `inZone`, heat maps, the drawn zone | box, the rule book's zone |
+
+### 5. Ready to send? (map 2b): no
+
+| Line | | Evidence |
+|---|---|---|
+| 1. All gates and guards pass at one point | **no** | parts 1 and 3 |
+| 2. The rule tested both ways | half | Today's engine passes 0 %; each gate a step off passes 0 %. **No good build exists to test.** With the four missed lines put right on paper, the point passes 78 % at 12 seasons, 85.4 % at 24 |
+| 3. Every gated number has a lever | gates yes, **walks no** | walks, first-pitch strikes and starters' innings have none here |
+| 4. Every guard's script runs today | yes | `lint`: no fault, all eight run on today's engine (`out/lint.txt`) |
+| 5. Targets from seasons that hold still | yes | part 2; two seasons only, because the others moved |
+| 6. A second reader | theirs | |
+
+**Also for the ruling:** the sweepers' whiff floor (30.46) lies on today's own value (30.5 on 104 to 109, 30.8 on 110 to 121). An untouched engine passes it about 6 times in 10 on the first set. I moved nothing.
+
+### 6. By-pitch card (`out/card.txt`; the point, today in brackets, MLB 2021 to 2026 lowest to highest)
+
+| | Whiffs % | Chase % | Ground balls % | wOBA |
+|---|---|---|---|---|
+| Four-seamer | 21.7 (21.6) 21.7-22.2 | 26.4 (26.9) 22.6-27.5 | 37.2 (37.3) 33.9-36.2 | .342 (.339) .339-.358 |
+| Sinker | 13.3 (13.3) 13.6-15.8 | 26.8 (27.8) 24.6-26.9 | 59.4 (59.5) 55.7-57.9 | .353 (.351) .356-.364 |
+| Cutter | 23.0 (23.0) 22.4-24.4 | 26.5 (27.1) 26.7-29.6 | 40.5 (40.5) 39.2-44.5 | .345 (.345) .334-.362 |
+| Slider | 33.0 (33.1) 33.1-35.4 | 28.8 (29.9) 31.8-33.7 | 42.0 (41.8) 42.6-44.0 | .287 (.287) .286-.304 |
+| Sweeper | 30.9 (30.8) 31.2-36.8 | 29.9 (30.7) 29.9-32.5 | 38.9 (39.3) 34.4-37.6 | .271 (.271) .262-.283 |
+| Curve | 31.8 (32.0) 30.7-32.3 | 28.4 (29.8) 27.0-31.0 | 40.1 (40.0) 46.1-48.7 | .266 (.266) .278-.293 |
+| Changeup | 30.8 (30.7) 30.1-31.4 | 29.3 (29.8) 33.4-35.2 | 48.7 (48.7) 50.1-52.3 | .288 (.286) .284-.308 |
+| Splitter | 34.7 (34.4) 34.3-37.3 | 30.9 (31.4) 35.0-38.5 | 53.9 (54.6) 52.3-58.5 | .250 (.250) .246-.266 |
+
+Only chase moves, down 0.5 to 1.4. Liners, flies, popups, exit speed, hard-hit % and average barely change (in the file).
+
+### 7. Predictions
+
+| Said before the seasons | Result |
+|---|---|
+| Today fails gates 1, 3 and 4 (90 %) | right |
+| Today passes gates 2 and 5 | wrong: just outside both |
+| One point brings all eight gates inside (80 %) | on 104 to 109 yes; on 110 to 121 gate 5 misses by 0.13 |
+| Umpire near 0.5 ft; hitters 0.7 to 0.9 | 0.42; 0.90 |
+| Walks +0.1 to +0.4 | **wrong: +0.64** |
+| Runs +0.03 to +0.12; strikeouts within 0.4; hit batters level | right |
+| Tight lines: walks, and whiffs of one type | walks right, whiffs wrong; first-pitch strikes and starters' innings not foreseen |
+| A point passes everything on 104 to 109 (55 %); the frozen one on 110 to 121 (45 %) | no; no |
+
+### 8. Claude's defaults
+- **Gates:** compared at our pitches' places; limits of 2 points, or half the 2024 to 2025 step; 7a and 7b also pass within 0.5.
+- **Years 2024-25** for all eight, one yardstick with 4b's zone %.
+- **Rounds 2 and 3 went past the 70 % of a limit my plan allowed,** written down first (plan.md, amendment 1): at 70 % no point exists.
+- **Stopped at three rounds** by the plan's rule. The frozen point was expected to fail, and was read anyway for a clean verdict.
+- **The look at 4b2's aim is outside the trial:** two replays of spent seasons and arithmetic. It can't rescue this verdict.
+
+### 9. Told plainly
+- **The point sits near the gates' edges on purpose,** to save walks. Gate 5 alone would pass about a quarter of the time.
+- **The chain isn't exact with MLB's hitters in it:** on MLB's own pitches it gives 8.15 % walks (really 8.0) and 61.1 % first-pitch strikes (62.1). The engine's own numbers are closer.
+- **This doesn't fit 479c's plan of two separate steps.** Judged alone, each fails on walks, in opposite directions.
+
+### Not verified
+- Corners and aim together in seasons, with runs and strikeouts. No season of that has been played.
+- Any real build: `worth`, the ladders, old saves and the season's time. Their scripts were only smoke-run on today's engine.
+- The spread between hitters or catchers with round corners.
+
+**How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b4/rule.json --trial=110-121` prints every line. `python3 tools/lib/audit/r24-04b4/gates.py 110-121 today point` prints the gates. `trial.patch` applies to `js/` and changes nothing while switched off (seed 104: all 1,850 numbers the same).
+**Files:** `tools/lib/audit/r24-04b4/`: `plan.md` (plan, amendment, freeze), `rule.json`, `point.json`, `trial.patch`, `surface.json` (MLB's rates by place), `out/`. Played: 104 to 121 only. The map and `docs/plan.md` are left to the architect.
+**Next:** the second reader (480b), then the architect's ruling. 233 to 256 are unread and stay so.
