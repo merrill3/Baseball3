@@ -10617,7 +10617,7 @@ Merged; `js/` unchanged. **The build was rehearsed here on a scratch copy** (`tr
 
 **With the reader (481b's place, now 482b).** Open for the ruling after it: chases by pitch type getting worse until 4b8 (splitters, sinkers, curves), strikeouts looking (23.2 to 21.5 %, MLB 23 to 24), the judge's length (24 seasons, 233 to 256, look right: 92 % against 86), the time guard's noise.
 
-## 482b. DRAFT: The second reader on step 4b5's trial: true, build it as it is, but hit batters go to the wrong side (Dec 24, 2026; a cloud session on `claude/r24-04b5-reader`)
+## 482b. The second reader on step 4b5's trial: true, build it as it is, but hit batters go to the wrong side (Dec 24, 2026; a cloud session on `claude/r24-04b5-reader`)
 **Verdict: build it as it is, with 24 judge seasons.** The trial is true, and it holds on a third set of seeds. It also brings one new fault that no line reads: **hit batters go to the wrong side.** That needs its own small step before 4c, not a place in this build.
 
 *Measured* unless marked *hypothesis* or *judgment*.
@@ -10628,7 +10628,7 @@ Merged; `js/` unchanged. **The build was rehearsed here on a scratch copy** (`tr
 3. **The judge:** 24 seasons, and the time guard changed (part 5).
 
 ### 1. Is it true? Yes
-- **Replays:** seeds 257 and 258, both engines, on my own copies: 32,364 values, all the same but the engine's stamp (the trial's copy also wrote down each pitch).
+- **Replays:** seeds 257 and 258, both engines, on my own copies: 32,380 values, all the same but the engine's stamp (the trial's copy also wrote down each pitch).
 - **Seeds 122 to 127, which the trial never played:** all 163 lines inside.
 - **MLB, my own code** (48 files, hashes right):
 
@@ -10680,7 +10680,7 @@ Fourteen seasons a side; MLB 2024-26, hit batters 2021-26.
 - 478 saw the wild pitchers and the types, 479b asked for a small fix, 479c handed it to 4b5, and the brief dropped it.
 - **Don't mend it through the hit chance.** Two numbers there would bring the sides right and pay for a wrong aim.
 
-**Strikeouts looking are a sinker fault.** A 1,000 two-strike pitches: sinkers 5.4, MLB 10.6; every other type together 36.2, MLB 34.4. With two strikes our hitters swing 14 points too often at sinkers off the zone, at like places.
+**Strikeouts looking are a sinker fault.** A 1,000 two-strike pitches: sinkers 5.4, MLB 10.6; every other type together 36.2, MLB 34.3. With two strikes our hitters swing 14 points too often at sinkers off the zone, at like places.
 
 **For 4b8, swings off the zone at like places, ours less MLB:** four-seamers +3.6, sinkers +6.4, cutters +1.0, sliders -3.6, sweepers -1.5, curves -3.8, changeups -5.8, splitters -6.6. One number for all fastballs would leave sinkers high and push cutters low.
 
@@ -10704,7 +10704,16 @@ Both fail on my copy too, and both pass with `reader/tests.patch`.
 
 The weakest line is swings in the zone at 3-0 (93 % at 24): 0.96 off on 257 to 268, 0.32 on 122 to 127. So most of that 0.96 was luck.
 
-**The time guard:** still being measured.
+**The time guard can hold 5 %, once it compares like with like.** It already takes turns and reads processor time, so more runs alone aren't the cure.
+
+| 16 rounds of a season's first 12 days, fastest run against fastest run | Same code | The point |
+|---|---|---|
+| A copy against the repo's own folder, as `cost.js $HEAD .` does | **+2.3 %** (sum of runs +4.2) | +5.7 % |
+| Copies side by side in one folder | -1.0 % (-0.9) | **-0.6 %** (+1.3) |
+
+- **The repo's folder ran faster than a copy of the same code.** The trial's -5.4 % points the same way. Why, I don't know. In the build's guard it would flatter the build.
+- **Change it so:** head and build both as fresh copies in one folder, the order turned each round, 16 rounds of 12 days, fastest against fastest, limit 5 %, nothing else running. Redrawing my rounds, the same code then never went over 5 %. About 4 minutes. `reader/time.js` does it.
+- **The point costs about nothing:** between -1 and +1.5 %. (A few small jobs of mine ran beside these rounds.)
 
 **My chance that the build passes its judge: about 85 %** (*judgment*): 91 for the season lines, the rest for the ladders and the worth guard, which I didn't run on the point.
 
