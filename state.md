@@ -10608,3 +10608,11 @@ The aim's 97 numbers are 4b2's, untouched except the 12 zone % by count. `war.js
 **How to test:** `node tools/lib/audit/rule/rule.js judge tools/lib/audit/r24-04b5/rule.json` prints the 163 lines. Everything is in `tools/lib/audit/r24-04b5/`: `plan.md`, `rule.json`, `point.json`, `trial.patch`, and `out/` with `judge.txt`, `card.txt` (each pitch type beside MLB), `chance-pooled18.txt`, `chance-104.txt`, `chance-257.txt`, `L1.txt` to `L5.txt`.
 **Seasons played:** 104 to 109, and 257 to 268 once (marked spent in `rule/seeds.json`).
 **Next:** the second reader, then the build with this point. The architect's to order.
+
+## 482a. The architect on 482, before the reader (Dec 24, 2026)
+Merged; `js/` unchanged. **The build was rehearsed here on a scratch copy** (`trial.patch` with `point.json` baked in), since no one had run the build's guards on the point:
+- `gametest.js 1000 7`: all checks passed.
+- `test.js`: **2 of 355 fail,** and the build's packet must name both: the movement bridge (`bridge.test.js`, a fixture that sets later refits back; this step's must be set back too), and Session 18's put-aways (`manager.test.js`: at 0-2 12.5 % buried well off the plate, the test wants 15 ± 2). The second says something about play: is 12.5 nearer MLB or farther?
+- The other guards are running; their results go into the build's brief.
+
+**With the reader (481b's place, now 482b).** Open for the ruling after it: chases by pitch type getting worse until 4b8 (splitters, sinkers, curves), strikeouts looking (23.2 to 21.5 %, MLB 23 to 24), the judge's length (24 seasons, 233 to 256, look right: 92 % against 86), the time guard's noise.
