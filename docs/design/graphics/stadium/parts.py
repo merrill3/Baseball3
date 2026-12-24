@@ -112,7 +112,7 @@ class Clay:
             if k in (0, 1, 2) or (k == 3 and not cap):
                 o = mesh('tmp', v, f, []); r = o.modifiers.new('r', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = voxel; w = o.modifiers.new('s', 'SMOOTH'); w.iterations = 5 if k else 3; w.factor = .5; dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg).to_mesh(); v = np.empty(len(e.vertices) * 3, 'f4'); e.vertices.foreach_get('co', v); v = v.reshape(-1, 3); nn = np.empty(len(v) * 3, 'f4'); e.vertices.foreach_get('normal', nn); nn = nn.reshape(-1, 3); f = [tuple(p.vertices) for p in e.polygons]; bpy.data.objects.remove(o)
                 if k in (1, 2): a = 1 - np.abs(L2(v * (1, 1, 1.9), .30) * 2 - 1); b = 1 - np.abs(L2(v * (1.5, 1, 1) + 3, .14) * 2 - 1); v = v + nn * ((a**3 * .055 + b**3 * .022) - .02)[:, None]
-                if k == 3: v = v + nn * ((L2(v * (1, 1, .5), .07) - .4) * .07)[:, None]
+                if k == 3: v = v + nn * ((L2(v * (1, 1, .35), .055) - .4) * .032)[:, None]
             OV.append(v); OF += [tuple(np.array(x) + q) for x in f]; OK_ += [k] * len(f); q += len(v)
         return mesh(n, np.concatenate(OV), OF, mats, mi=OK_, smooth_=True, link=False)
     def done(s, n, mats): return mesh(n, np.concatenate(s.V), s.F, mats, mi=s.K, smooth_=True, link=False)
@@ -136,6 +136,7 @@ def person(name, mats, hip, neck, head, sh, el, ha, kn, an, toe, cap=True, hair=
     if glove is not None: g = np.asarray(ha[glove]); c.ball(g + (0, .1, .05), (.36, .2, .42), 5, 8, 6)
     if prop: prop(c)
     return c.fine(name, mats, fine, cap) if fine else c.done(name, mats)
+CAPS = {}                                                                          # which of the fans wear a cap
 def crowdset(mats, seed, fine=False):
     """seated and standing fans, each built and posed a little differently"""
     g = np.random.default_rng(seed); S = []; j = lambda s=.06: g.normal(0, s)
@@ -151,7 +152,7 @@ def crowdset(mats, seed, fine=False):
         elif k == 5: el = [sh[0] + (-.05, .35, -.8), sh[1] + (.05, .35, -.8)]; ha = [np.array((-.12, 1.0, 2.45 if not stand else 3.9)), np.array((.12, 1.0, 2.45 if not stand else 3.9))]; h1 = ha[1]; pr = lambda c, h1=h1: c.box(h1 + (-.12, .1, .0), (.26, .05, .5), 5)   # a phone
         elif k == 6: el = [sh[0] + (-.2, .2, -.75), sh[1] + (.4, .25, .3)]; ha = [el[0] + (.3, .6, 0), el[1] + (.1, .35, .75)]                                          # one arm up, pointing
         else: el = [sh[0] + (-.15, .45, -.65), sh[1] + (.15, .45, -.65)]; ha = [el[0] + (.45, .35, .1), el[1] + (-.45, .4, .0)]                                       # arms folded
-        S.append(person(f'fan{i}', mats, hip, nk, hd, sh, el, ha, kn, an, toe, cap=bool(g.random() < .5), hair=g.uniform(0, 1.0) if g.random() < .55 else 0, build=b, prop=pr, n=14 if fine else 7, fine=seed + i + 1 if fine else 0))
+        cp = bool(g.random() < .58); CAPS[i] = cp; S.append(person(f'fan{i}', mats, hip, nk, hd, sh, el, ha, kn, an, toe, cap=cp, hair=g.uniform(0, 1.0) if g.random() < .55 else 0, build=b, prop=pr, n=14 if fine else 7, fine=seed + i + 1 if fine else 0))
     return S
 def tree(name, seed, leaf, bark, h=34, r=13, n=2600):
     g = np.random.default_rng(seed); c = Clay(); c.lathe((0, 0, 0), (g.normal(0, .8), g.normal(0, .8), h * .55), [(0, h * .032), (.3, h * .022), (1, h * .01)], 0, 7); B = [(g.normal(0, r * .4), g.normal(0, r * .4), h * g.uniform(.45, .84), r * g.uniform(.36, .62)) for _ in range(11)] + [(0, 0, h * .7, r * .65)]

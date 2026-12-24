@@ -109,6 +109,11 @@ def sign(text, w, h, bg, fg, out, px=22, f='black', sub=None, worn=.5, seed=0):
     c = tuple(int(q * 255) for q in rgb(fg)); d.text((w * px / 2, h * px * (.5 if not sub else .42)), text, font=font(f, s), fill=c, anchor='mm')
     if sub: d.text((w * px / 2, h * px * .8), sub, font=font('semi', h * px * .16), fill=c, anchor='mm')
     a = np.asarray(im).astype('f4'); x, y = np.meshgrid(np.arange(a.shape[1]) / px, np.arange(a.shape[0]) / px); a *= (.9 + .2 * fbm(x + seed * 31, y, 6, 5 + seed))[..., None]; mixc(a, (60, 56, 50), worn * np.clip(fbm(x + seed * 17, y / 7, 1.8, 9 + seed) - .52, 0, 1) * 1.8); Image.fromarray(np.clip(a, 0, 255).astype('u1')).save(out)
+def banner(pl, out, px=16):
+    """a long cloth banner: the club's name reading down it"""
+    c = pl.c['colors']; W, H = 17 * px, 60 * px; im = Image.new('RGB', (W, H), tuple(int(q * 255) for q in rgb(c[0]))); d = ImageDraw.Draw(im); f = tuple(int(q * 255) for q in rgb(c[1])); d.rectangle((W * .06, H * .015, W * .94, H * .985), outline=f, width=5); t = pl.c['club'].upper()
+    for i, q in enumerate(t): d.text((W / 2, H * (.5 + (i - (len(t) - 1) / 2) * .19)), q, font=font('serif', W * .78), fill=f, anchor='mm')
+    a = np.asarray(im).astype('f4'); y, x = np.mgrid[0:H, 0:W].astype('f4') / px; a *= (.86 + .24 * fbm(x, y / 3, 5, 77))[..., None]; Image.fromarray(np.clip(a, 0, 255).astype('u1')).save(out)
 def padwall(out, L, h, bg, items, px=16):
     """the low padded fence laid flat: panels with seams, scuffs, distance marks and signs. items: (feet along, 'mark'|'sign', text, bg, fg, width)"""
     W, H = int(L * px), int(h * px); im = Image.new('RGB', (W, H), tuple(int(c * 255) for c in rgb(bg))); d = ImageDraw.Draw(im)
@@ -143,7 +148,7 @@ def board(pl, out, clock='20:41   14°C'):
     a = np.asarray(im).astype('f4'); a[::5] *= .8; a[:, ::5] *= .8; Image.fromarray(a.astype('u1')).save(out)
 STY = {  # wall, trim, window (day), share of the cell that is window (w, h), lit share at night, warm share, kind
  'brick': ((132, 74, 56), (168, 150, 126), (52, 62, 72), .42, .56, .26, .9, 'punched'), 'stone': ((150, 143, 130), (176, 168, 152), (48, 58, 68), .40, .58, .30, .92, 'punched'), 'brown': ((112, 84, 66), (146, 122, 98), (50, 58, 66), .44, .52, .24, .9, 'punched'),
- 'conc': ((168, 164, 154), (150, 146, 138), (66, 82, 96), .66, .50, .30, .6, 'band'), 'white': ((196, 192, 184), (176, 172, 166), (78, 98, 116), .60, .56, .30, .65, 'punched'), 'mill': ((150, 143, 128), (120, 114, 102), (44, 50, 54), .30, .34, .16, .95, 'punched'), 'glass': ((86, 108, 126), (120, 138, 150), (98, 128, 152), .90, .84, .34, .5, 'glass'), 'dark': ((58, 64, 72), (76, 82, 90), (60, 78, 94), .88, .80, .30, .5, 'glass'), 'green': ((104, 124, 120), (130, 148, 142), (92, 124, 126), .88, .74, .3, .6, 'glass')}
+ 'conc': ((168, 164, 154), (150, 146, 138), (66, 82, 96), .66, .50, .30, .6, 'band'), 'white': ((196, 192, 184), (176, 172, 166), (78, 98, 116), .60, .56, .30, .65, 'punched'), 'mill': ((150, 143, 128), (120, 114, 102), (44, 50, 54), .30, .34, .42, .95, 'punched'), 'glass': ((86, 108, 126), (120, 138, 150), (98, 128, 152), .90, .84, .34, .5, 'glass'), 'dark': ((58, 64, 72), (76, 82, 90), (60, 78, 94), .88, .80, .30, .5, 'glass'), 'green': ((104, 124, 120), (130, 148, 142), (92, 124, 126), .88, .74, .3, .6, 'glass')}
 def facade(style, out, seed, cell=22, n=48):
     """a building front n windows wide and n floors high: day color and night light, as two pictures"""
     w0, tr, wi, fw, fh, lit, warm, kind = STY[style]; g = np.random.default_rng(seed); S = n * cell; y, x = np.mgrid[0:S, 0:S].astype('f4'); cx, cy = (x % cell) / cell, (y % cell) / cell; i, j = (x // cell).astype(int), (y // cell).astype(int)
@@ -155,7 +160,7 @@ def facade(style, out, seed, cell=22, n=48):
     wc = np.array(wi, 'f4') * b[j, i][..., None]; wc = wc + (sky - wc) * (k * .7)[..., None]; bl = (g.random((n, n)) < .3)[j, i] & (cy < .5) & (kind == 'punched'); wc[bl] = wc[bl] * .4 + np.array((190, 180, 160), 'f4') * .6; im[win] = wc[win]
     mul = (np.abs(cx - .5) < .025) & win; im[mul] *= .55; im[win & (cy < .5 - fh / 2 + .07)] *= .6
     em = np.zeros_like(im); fl = g.random(n) < (.10 if kind != 'punched' else .02); sg = np.cumsum(g.random((n, n)) < (.62 if kind == 'punched' else .28), axis=1); lv = g.random((n, n + 1)); pick = lambda A: np.take_along_axis(A, sg, 1)   # rooms of a few windows share one lamp
-    on = pick(lv) < np.where(fl[:, None], .9, lit * .62 * g.uniform(.4, 1.6, (n, 1))); hue = np.where(pick(g.random((n, n + 1)))[..., None] < warm, np.array((255, 176, 96)), np.array((206, 222, 240))) * (pick(g.uniform(.12, 1, (n, n + 1)))[..., None]**1.8) * g.uniform(.8, 1, (n, n, 1)) * on[..., None]
+    on = pick(lv) < np.where(fl[:, None], .9, lit * .80 * g.uniform(.4, 1.6, (n, 1))); hue = np.where(pick(g.random((n, n + 1)))[..., None] < warm, np.array((255, 176, 96)), np.array((206, 222, 240))) * (pick(g.uniform(.12, 1, (n, n + 1)))[..., None]**1.8) * g.uniform(.8, 1, (n, n, 1)) * on[..., None]
     em[win] = (hue[j, i] * (1.08 - .5 * cy[..., None]))[win]; em[mul] *= .4; Image.fromarray(np.clip(im, 0, 255).astype('u1')).save(out + '_d.png'); Image.fromarray(np.clip(em, 0, 255).astype('u1')).save(out + '_n.png')
 if __name__ == '__main__':
     import sys, time; T = sys.argv[2]; os.makedirs(T, exist_ok=True); p = Plan(sys.argv[1]); t = time.time()

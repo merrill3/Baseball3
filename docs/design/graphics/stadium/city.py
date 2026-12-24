@@ -30,7 +30,7 @@ def around(pl, parts, X):
         for i in range(int(L * .55 / 22)): H.box(RUST, *E(a - L * .16 + i * 22, n), 9, 16, B * .62, 2.2, ang)
         x = -L * .39
         for k, (l, b, h) in enumerate(((52, .8, 11), (44, .72, 10), (32, .85, 9))): bld(*E(a + x, n), 9 + sum((11, 10, 9)[:k]), l, B * b, h, ang, 'white', 7, 10)
-        H.box(mat('funnel', lin(c['visitors']['colors'][0]) if house else (.35, .05, .04), .6), *E(a + x - 12, n), 39, 10, 12, 16, ang); H.beam(STEEL, (*E(a + x + 8, n), 39), (*E(a + x + 8, n), 66), .8); H.beam(STEEL, (*E(a + L * .38, n), 9), (*E(a + L * .38, n), 44), .8)
+        fu = parts.Clay(); p = E(a + x - 12, n); fu.lathe((*p, 38), (*p, 58), [(0, 6), (.55, 5.7), (.551, 5.9), (.75, 5.8), (.751, 5.5), (1, 5.2)], 0, 20); fu.lathe((*p, 49.2), (*p, 53), [(0, 5.95), (1, 5.85)], 1, 20); fo = fu.done('funnel', [mat('funnel%d' % house, lin(c['visitors']['colors'][0]) if house else (.25, .045, .035), .6, var=.2), W]); parts.SC.collection.objects.link(fo); H.beam(STEEL, (*E(a + x + 8, n), 39), (*E(a + x + 8, n), 66), .8); H.beam(STEEL, (*E(a + L * .38, n), 9), (*E(a + L * .38, n), 44), .8)
     ship(EL * .5 + 210, q0 + 36, 430, 56, (.16, .035, .028), False); ship(-420, q0 + 330, 300, 46, (.02, .045, .08), True); ship(-560, q0 + 34, 380, 52, (.03, .05, .035), False); ship(EL + 470, q0 + 24, 76, 24, (.05, .10, .07), True)
     def crane(a, n, h, turn):
         for sa in (-13, 13):
