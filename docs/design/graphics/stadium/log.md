@@ -32,10 +32,10 @@ Painted pictures are kept in `OUT/work_MTL`: delete the one you changed in `pain
 Light, colors, grass, dirt, wear, crowd, city, how the players stand.
 
 ## What still looks wrong (worst first)
-1. **People close to the camera look like dolls**: smooth clothes, plain hair, many arms raised the same way.
+1. **People close to the camera look like dolls**: smooth clothes, plain faces, many arms raised the same way.
 2. **Fielders are simple**: no numbers, no real faces, soft folds. They are stand-ins until piece 7 is done.
 3. **City fronts are too regular**: flat boxes with the same windows in rows.
-4. The hill behind the city is smooth, and the ground past right field is bare.
+4. The ground past right field is bare, and the city's streets are nearly empty.
 5. Upper-deck details (rails, small lamps, seats) are simple. It shows when you zoom in.
 6. In the high view the on-deck batter is cut by the bottom edge. In the seat view the clock tower's top is cut.
 7. From the outfield, one sign is half hidden by the porch.
@@ -50,7 +50,7 @@ Light, colors, grass, dirt, wear, crowd, city, how the players stand.
 
 ## How long it takes (4 processors, no graphics card)
 - Painting the surfaces: about 2 minutes, once per park. Building: about 10 seconds. A draft: under a minute.
-- A finished picture: 4 to 5 minutes. All 12 (three places, day and night, large and phone): **about an hour a park**, so about 30 hours of computer time for all 30.
+- A finished picture: 3 to 5 minutes. All 12 (three places, day and night, large and phone): **up to an hour a park**, so at most about 30 hours of computer time for all 30.
 
 ## What the other 29 need
 - The owner's yes to this one first.
