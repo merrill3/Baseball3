@@ -220,4 +220,16 @@ So every time below rests on that 0.145 s and on those three being ordinary in i
 **New dials** in `PITCH_STYLE`: `load` (seconds later or sooner), `fold` (degrees), `sep` (degrees), beside `slot` and `kick`. The page has a switch for each of the three; off puts that one back to about the first go. `live/export.py` writes the mixes to `live/pitch-switches.js`. "Before" on the page is now the first go (7c4dc64).
 **Checked:** nothing a body cannot do on the new plain pitch; back foot still; the swing's lines of `motion.py check` unchanged. With load and fold both switched off the shins pass 3.7 in apart for 40 ms (limit 4.2): only in that comparison.
 **Still off:** stride 79% of height (83 +-4), release 5.3 ft out (MLB median 6.5), chest's fastest turn 16 ms late, glove at +100 ms 6 in too far forward. The twist's shape before landing is by eye: a side view cannot measure it.
+**The owner said:** "Yes, better. Lets fix the other issues, using our source material. Leg glitches into glove arm rn btw"
+
+## Card 5, look 0, third go: the leftovers (Dec 24, 2026; shown, waiting for the owner)
+**The leg in the glove arm:** the fold had carried the hands down, so thigh and glove ran through each other from -720 to -550 ms, and the glove met the knee at -430. In the clips the hands ride 4 to 6 in under the shoulders at the top of the lift; ours rode 9 to 10. They now ride there, the glove goes forward over the knee, and `over` in `pitching.py` lifts the hands off a higher knee by itself. `audit_pitch.py` has two new lines for it (front leg against forearms, against the glove). Also found: the glove's pocket faced away from the chest with the ball poking through; it now faces the chest with the hand in it (`live/export.py`, `palms`).
+| As drawn | second go | now | aim |
+|---|---|---|---|
+| stride, % of height | 79 | 83 | 83 +-4 (Fleisig) |
+| release out, up; arm angle | 5.3, 5.8 ft; 39 | 5.8, 5.6; 37 | MLB median 6.5, 5.7; 39. The over-the-top reference reads 6.0 |
+| front knee bend at landing | 37 | 48 | 45 +-9 |
+| chest fastest | 1,020 deg/s at -56 ms | 985 at -68 | 911 +-97 at -72 +-8 |
+| glove wrist against the shoulders at +100 ms | 8 in behind | 12 | clips 14 to 15 |
+**Checked:** every study row inside its spread, nothing a body cannot do, no foot slides, the swing unchanged. **Still off:** hips at release 4 in past the clips' furthest, back foot 4 in at +100 ms (both came with the stride). Release is 0.7 ft short of the MLB median: a taller or longer delivery is what gets there, so that belongs to the types. With `load` switched off the leg and glove come within a quarter inch of the limit and the elbow 1 degree past it (comparison only); `kick=6` and more still brings the leg within 3.3 in of a forearm (limit 4.4): to solve in the high kick type.
 **The owner said:** (waiting)
