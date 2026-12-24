@@ -11618,3 +11618,9 @@ No. `gametest.js 1000 7` on my copy of the point passes, checksum 2f46565d. The 
 **How to test:** `tools/lib/audit/r24-04b8/reader2/`: the head of each script says how to run it; results in `out/` (`p1`, `p1c`: misses; `p2`: sinkers; `p3`, `flips`, `hang`: ladders; `p4-*`, `halves`: the fault moved; `chance48`).
 **Seasons played:** 305 to 320 (both engines, the last only in part) and the pitch ladder on 58 to 63, all spent already. **281 to 304 are unplayed.**
 **Next:** the architect rules on the flags, then the build.
+
+### 488a. The architect's ruling: build it (Dec 24, 2026)
+1. **The guards change as 488 asks,** before the judge: the 17 values are named beside 482c's 24, the ladders run on seed 58 and must equal the rehearsal's rows, 0 others outside.
+2. **The eight ladder checks** are accepted: one real (the two-strike gain, which covers two older faults), one a small loss, six luck. None is a line of the step.
+3. **For 4b9:** misses by strikes are right only on average (by type 2.2 and 3.0 points off); four-seamers in the zone are worth too much to hitters because too many swings are put in play (40 %, MLB 36.5); the worst contact hitters take too many two-strike swings. After 4b9 the two-strike rows are read again.
+4. The build's brief: `docs/overhaul/r24/04b8-build.md`; report 489.
