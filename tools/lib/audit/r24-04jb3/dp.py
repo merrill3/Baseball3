@@ -7,8 +7,8 @@ def mlb():
 def ours(a):
     n,s=a.split(':'); o=[]; s=s.split(',')
     for i in s: o.append(np.fromfile(f'{S}/pit/{n}-{i}.bip','<f4').reshape(-1,17))
-    x=np.concatenate(o); c=x[:,5].astype(int); d=pd.DataFrame(dict(ev=x[:,0],la=x[:,1],spray=x[:,2],pull=x[:,3],L=x[:,4].astype(int),on=x[:,9].astype(int),outs=x[:,10].astype(int),who=x[:,6]+1,tp=x[:,11],t1=x[:,12],tb=x[:,13],r=x[:,15],hang=x[:,8])); d['k']=np.array(['x','out','out','out','out','DP','FC','E','1B','XB','XB','HR'])[c]
-    return d,4860*len(s)
+    x=np.concatenate(o); c=x[:,5].astype(int); d=pd.DataFrame(dict(ev=x[:,0],la=x[:,1],spray=x[:,2],pull=x[:,3],L=x[:,4].astype(int),on=x[:,9].astype(int),outs=x[:,10].astype(int),who=x[:,6]+1,dv=x[:,14],tp=x[:,11],t1=x[:,12],tb=x[:,13],r=x[:,15],hang=x[:,8])); d['k']=np.array(['x','out','out','out','out','DP','FC','E','1B','XB','XB','HR'])[c]
+    d.loc[(d.dv==3)&(d.k=='out'),'k']='xDP'; return d,4860*len(s)
 if __name__=='__main__':
     A={'MLB':mlb()}; [A.__setitem__(a.split('=')[0],ours(a.split('=')[1])) for a in sys.argv[1:]]; K=['DP','FC','out','1B','XB','E']
     for n,(d,G) in A.items():
