@@ -1,0 +1,10 @@
+# MLB's own air balls (10 degrees and up, kept in the park) by the seconds to spare our best fielder has on them: how often MLB caught them, how often we do.   SCR=.. python3 catch13.py TOSS.bip[,..]
+from lib13 import *
+M = pd.read_pickle(S + '/mlb.pkl'); d = pd.concat([toss(x) for x in sys.argv[1].split(',')]); m = M.iloc[d.i]; d['mk'] = m.events.map(EV).fillna(0).astype(int).values; d['dist'] = m.hit_distance_sc.values
+d = d[(d.la >= 10) & (d.k != 4) & (d.mk != 4)]; Q = [-99, -8, -.4, -.3, -.2, -.1, 0, .1, .2, .3, .5, .75, 1, 1.5, 2, 3, 9]; print('seconds to spare ' + ' '.join('%5s' % x for x in ['none'] + Q[2:-1]))
+IF = d.fd < 6
+for n, z in [('all', d.la > 0)] + [(CN[i], cuts(d.la, CL) == i) for i in (1, 2, 3)] + [('lands under 150 ft', d.land < 150), (' 150 to 230', (d.land >= 150) & (d.land < 230)), (' 230 to 300', (d.land >= 230) & (d.land < 300)), (' past 300', d.land >= 300), ('liners under 150', (d.la < 25) & (d.land < 150)), ('liners past 150', (d.la < 25) & (d.land >= 150))]:
+    c = cuts(d.am[z], Q); N = np.bincount(c, minlength=16); out = lambda k: 100 * np.bincount(c, ~k.between(1, 3), 16) / np.maximum(1, N); f = lambda v, k: ' '.join(('%' + k) % (x if y >= 25 else np.nan) for x, y in zip(v, N)); print('%-20s' % n + '\n  share %%        %s\n  MLB caught     %s\n  ours           %s' % (f(100 * N / N.sum(), '5.1f'), f(out(d.mk[z]), '5.0f'), f(out(d.k[z]), '5.0f')))
+print('\nMLB hits that our fielders had a second or more to spare on: '); q = d[(d.am >= 1) & (d.mk > 0) & (d.mk < 4)]
+for i in (1, 2, 3): z = cuts(q.la, CL) == i; w = cuts(d.la, CL) == i; print('%-9s %4.1f of the 1,000 balls of the kind; MLB distance less ours, ft: 10/50/90 %% %s; lands (ours) %s' % (CN[i], 1000 * z.sum() / w.sum(), np.round(np.nanpercentile((q.dist - q.land)[z], (10, 50, 90))), np.round(np.nanpercentile(q.land[z], (10, 50, 90)))))
+for i in (1, 2, 3): z = (cuts(d.la, CL) == i); e = (d.dist - d.land)[z]; print(CN[i], 'all: MLB distance less ours, mean %.1f sd %.1f' % (np.nanmean(e), np.nanstd(e)), 'median', np.nanmedian(e))
