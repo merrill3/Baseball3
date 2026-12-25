@@ -37,3 +37,10 @@ Depth gates out 11 of 90 (I expect 10 to 13); homers 1.155 (from a1's played, by
 
 ## Arm a3 (fit n0, started 63 % of the way from a1's to a2's side), told before playing
 Homers 1.165, doubles 1.53, triples .145, hits on grounders .265, MLB's hitters on our balls 32.0 to 32.1 (the edge of the gate), depth gates out 10 to 12 of 90, launch bands 1.0 off (out), fouls 54.2 %, strikeouts 22.6. **It is the last one:** if it is in on the totals it goes to the whole curves as it is.
+
+**a3 played:** homers 1.165, doubles 1.537, triples .142, hits on grounders .2645, MLB's hitters on our balls 32.15: all in, as told. 13 of 90 out, launch bands .9 off. On to the whole curves (104 to 106) as it is. I expect: typical 2.1 to 2.3 x, 8 to 12 over 4 x, hitters' averages 3.5 to 5 x.
+
+**a3's whole curves (104 to 106):** typical 2.1 x, 12 over 4 x, hitters' averages 3.4 x, hits on balls in play 1.9 x (pitchers' 1.2): all in.
+
+## The one look: a3 on 329 to 332, told before playing
+Full engine seasons, not loose leagues: the same totals within .02 homers, .02 doubles, .005 triples, .003 hits on grounders. So homers 1.165, doubles 1.54, triples .142, hits on grounders .2645, MLB's hitters on our balls 32.1 to 32.2, depth gates out 12 to 15 of 90, launch bands .9 off. Whatever it reads goes in the report; nothing is fitted after it.

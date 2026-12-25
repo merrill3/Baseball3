@@ -1,0 +1,39 @@
+launch shares, %: under -10, to 0, 10, 20, 30, 40, 50, up
+MLB  all      18.5 11.1 13.8 14.7 14.1 10.7  6.6 10.6 | fast 17.6 10.8 13.6 14.9 14.4 10.6  6.7 11.3 | breaking 17.7 10.7 13.6 14.4 14.2 11.7  7.3 10.5 | slow 23.6 12.9 14.5 14.2 12.8  9.0  5.0  8.0
+a3   all      18.4 11.9 14.3 14.6 13.4 10.9  7.5  9.0 | fast 16.9 11.0 13.6 14.4 13.8 11.4  8.2 10.6 | breaking 18.4 12.4 15.0 14.9 13.5 10.9  7.4  7.7 | slow 24.8 14.5 15.7 14.5 11.9  8.5  5.2  4.9
+fast     MLB  fifth 1 | launch 33.9 14.6 16.9 15.6 10.5  4.9  2.1  1.6 | median   0 | exit speed 10 50 90:  63  90 103 | at 10 to 30 deg:  92 | pulled past 15: 11 %
+fast     MLB  fifth 2 | launch 19.1 11.6 14.1 16.5 15.6 10.6  6.1  6.3 | median  13 | exit speed 10 50 90:  67  91 104 | at 10 to 30 deg:  94 | pulled past 15: 23 %
+fast     MLB  fifth 3 | launch 14.5 10.3 12.9 14.8 15.9 12.3  7.9 11.4 | median  18 | exit speed 10 50 90:  71  92 105 | at 10 to 30 deg:  97 | pulled past 15: 34 %
+fast     MLB  fifth 4 | launch 11.4  9.0 12.5 14.1 15.4 12.7  8.7 16.2 | median  21 | exit speed 10 50 90:  75  94 106 | at 10 to 30 deg:  99 | pulled past 15: 47 %
+fast     MLB  tenth 9 | launch  9.5  8.8 11.9 13.8 15.2 12.8  8.6 19.4 | median  24 | exit speed 10 50 90:  78  96 107 | at 10 to 30 deg: 101 | pulled past 15: 60 %
+fast     MLB  tenth 10 | launch  9.0  8.0 11.6 13.2 14.4 12.5  8.7 22.6 | median  25 | exit speed 10 50 90:  74  94 107 | at 10 to 30 deg: 100 | pulled past 15: 71 %
+fast     a3   fifth 1 | launch 26.9 14.3 15.5 14.0 10.7  7.4  4.5  6.7 | median   6 | exit speed 10 50 90:  51  84 102 | at 10 to 30 deg:  86 | pulled past 15: 12 %
+fast     a3   fifth 2 | launch 19.0 12.1 14.7 15.4 13.7 10.3  6.5  8.3 | median  13 | exit speed 10 50 90:  68  92 105 | at 10 to 30 deg:  94 | pulled past 15: 22 %
+fast     a3   fifth 3 | launch 15.4 10.9 13.6 15.3 14.8 12.0  8.1  9.9 | median  17 | exit speed 10 50 90:  74  94 106 | at 10 to 30 deg:  97 | pulled past 15: 32 %
+fast     a3   fifth 4 | launch 12.4  9.5 13.0 14.8 15.3 13.4  9.8 11.8 | median  20 | exit speed 10 50 90:  77  95 107 | at 10 to 30 deg:  99 | pulled past 15: 44 %
+fast     a3   tenth 9 | launch 10.4  8.5 11.7 13.7 15.3 14.2 11.8 14.3 | median  24 | exit speed 10 50 90:  77  96 108 | at 10 to 30 deg: 100 | pulled past 15: 57 %
+fast     a3   tenth 10 | launch 10.6  8.2 11.2 12.4 13.6 13.8 11.9 18.2 | median  26 | exit speed 10 50 90:  70  90 106 | at 10 to 30 deg:  96 | pulled past 15: 67 %
+breaking MLB  fifth 1 | launch 27.5 12.7 14.6 15.2 13.6  8.8  4.3  3.3 | median   6 | exit speed 10 50 90:  64  88 102 | at 10 to 30 deg:  92 | pulled past 15: 21 %
+breaking MLB  fifth 2 | launch 17.4 11.1 13.6 14.7 15.1 12.2  7.4  8.5 | median  15 | exit speed 10 50 90:  70  91 104 | at 10 to 30 deg:  96 | pulled past 15: 40 %
+breaking MLB  fifth 3 | launch 14.1 10.6 13.2 14.9 14.7 12.4  8.2 11.8 | median  18 | exit speed 10 50 90:  72  92 104 | at 10 to 30 deg:  97 | pulled past 15: 54 %
+breaking MLB  fifth 4 | launch 12.1  9.8 13.9 14.3 14.7 12.9  8.4 13.9 | median  19 | exit speed 10 50 90:  71  91 105 | at 10 to 30 deg:  97 | pulled past 15: 66 %
+breaking MLB  tenth 9 | launch 12.5  8.8 12.8 13.8 14.5 13.5  9.3 14.8 | median  21 | exit speed 10 50 90:  68  88 104 | at 10 to 30 deg:  94 | pulled past 15: 74 %
+breaking MLB  tenth 10 | launch 21.7  9.4 11.9 11.9 11.7 10.8  7.5 15.0 | median  15 | exit speed 10 50 90:  56  77  99 | at 10 to 30 deg:  82 | pulled past 15: 69 %
+breaking a3   fifth 1 | launch 24.3 14.5 16.2 15.6 11.9  8.1  4.9  4.5 | median   7 | exit speed 10 50 90:  68  89 102 | at 10 to 30 deg:  91 | pulled past 15: 28 %
+breaking a3   fifth 2 | launch 18.7 13.2 15.6 15.2 14.2 10.2  6.5  6.3 | median  12 | exit speed 10 50 90:  72  91 104 | at 10 to 30 deg:  95 | pulled past 15: 44 %
+breaking a3   fifth 3 | launch 15.4 11.9 14.7 15.3 14.9 12.2  7.7  7.9 | median  15 | exit speed 10 50 90:  72  92 104 | at 10 to 30 deg:  96 | pulled past 15: 55 %
+breaking a3   fifth 4 | launch 13.8 10.8 14.2 14.7 14.3 13.0  9.5  9.9 | median  18 | exit speed 10 50 90:  70  91 104 | at 10 to 30 deg:  96 | pulled past 15: 64 %
+breaking a3   tenth 9 | launch 14.0 10.1 13.9 14.6 13.5 12.4  9.8 11.7 | median  18 | exit speed 10 50 90:  66  86 103 | at 10 to 30 deg:  91 | pulled past 15: 71 %
+breaking a3   tenth 10 | launch 23.9 12.6 14.3 13.1 11.1  9.6  7.1  8.2 | median  10 | exit speed 10 50 90:  52  74  96 | at 10 to 30 deg:  79 | pulled past 15: 68 %
+slow     MLB  fifth 1 | launch 34.7 14.0 15.1 14.6 11.2  5.9  2.7  1.8 | median   0 | exit speed 10 50 90:  65  89 103 | at 10 to 30 deg:  93 | pulled past 15: 24 %
+slow     MLB  fifth 2 | launch 23.8 13.8 14.7 14.8 13.6  8.9  4.9  5.4 | median   8 | exit speed 10 50 90:  70  91 104 | at 10 to 30 deg:  96 | pulled past 15: 44 %
+slow     MLB  fifth 3 | launch 20.2 13.9 14.8 14.1 13.8  9.4  5.3  8.5 | median  10 | exit speed 10 50 90:  70  91 104 | at 10 to 30 deg:  97 | pulled past 15: 58 %
+slow     MLB  fifth 4 | launch 17.0 11.9 15.0 14.7 13.4 10.6  6.2 11.2 | median  14 | exit speed 10 50 90:  69  89 104 | at 10 to 30 deg:  95 | pulled past 15: 69 %
+slow     MLB  tenth 9 | launch 18.1 10.9 12.9 13.8 13.5 11.1  6.6 13.0 | median  15 | exit speed 10 50 90:  65  84 102 | at 10 to 30 deg:  90 | pulled past 15: 73 %
+slow     MLB  tenth 10 | launch 26.0 11.3 13.2 11.8 10.1  8.9  5.4 13.3 | median   9 | exit speed 10 50 90:  55  76  97 | at 10 to 30 deg:  81 | pulled past 15: 66 %
+slow     a3   fifth 1 | launch 33.8 16.1 16.0 13.1  9.6  5.5  3.1  2.7 | median   0 | exit speed 10 50 90:  67  89 102 | at 10 to 30 deg:  90 | pulled past 15: 26 %
+slow     a3   fifth 2 | launch 25.5 15.2 15.8 15.6 11.8  8.1  4.3  3.8 | median   6 | exit speed 10 50 90:  72  92 104 | at 10 to 30 deg:  94 | pulled past 15: 40 %
+slow     a3   fifth 3 | launch 21.7 14.2 16.1 15.6 12.7  9.2  5.7  4.8 | median   9 | exit speed 10 50 90:  72  92 104 | at 10 to 30 deg:  96 | pulled past 15: 52 %
+slow     a3   fifth 4 | launch 19.6 13.5 15.6 14.8 13.3 10.2  6.8  6.2 | median  11 | exit speed 10 50 90:  70  90 104 | at 10 to 30 deg:  96 | pulled past 15: 63 %
+slow     a3   tenth 9 | launch 18.9 12.8 14.8 14.1 13.4 11.2  6.9  7.8 | median  12 | exit speed 10 50 90:  66  86 104 | at 10 to 30 deg:  93 | pulled past 15: 69 %
+slow     a3   tenth 10 | launch 25.6 13.6 14.8 13.4 11.6  8.8  5.5  6.7 | median   7 | exit speed 10 50 90:  56  75  98 | at 10 to 30 deg:  81 | pulled past 15: 68 %
