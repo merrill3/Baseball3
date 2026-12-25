@@ -36,3 +36,29 @@ Homers told by our own field: MLB's balls 4.56 in 100 balls in play, the fit wit
 | 95+ at 20 to 40 pulled 15+ | 35 to 38 % | 65 % |
 | Homers told | 4.1 to 4.4 in 100 | 55 % |
 | Launch by depth within 3 degrees of MLB at all eight depths (deep: 13 off now) | yes | 60 % |
+
+## Before arm `e0` is played (fit j0, 901 to 904), from the arithmetic
+| | Expected | Odds |
+|---|---|---|
+| Lever off (`d0` on the new copy): 901 the same, ball for ball | yes | 97 % |
+| Homers a team a game (gate 1.104) | .98 to 1.06: **fails** | 85 % |
+| 95+ at 20 to 40 pulled 15+ (gate 35 to 39) | 32.5 to 35 % | 75 % |
+| Direction by launch, average gap (gate 2.5) | 2.5 to 3.1 | 70 % |
+| Fouls by type within 2.5 points on average; side fouled under 8 | yes | 85 % |
+| 50+ degrees 9.8 to 10.8 %; under 60 mph under 5 % | yes | 70 % |
+| Hits on grounders (gate .2633) | .245 to .258: fails | 75 % |
+| Doubles (gate 1.516) | 1.30 to 1.45: fails | 70 % |
+
+## Arm `e1` (before it is played): `e0` with the bat's direction's constant at 28.8 inches, not 30
+The fits read 30 from an older saved file, so the bats pointed about 1.4 degrees less to the pull side than MLB's do at the same depth. Expected against `e0`: hard flies pulled +2.4 points (inside the gate), direction gap under 2.5, homers within .02 of `e0`'s.
+
+## What `e0` showed (901 to 903), and two errors in the arithmetic (before the refit)
+`e0` gave .860 homers, under my .98 to 1.06. `match15d.py` puts the played season beside the arithmetic, factor by factor: place, launch, attack, depth and the loss off centre match; the loss along the bat doesn't.
+1. The engine takes 1.35 times the loss on a jammed ball (`bar.jam`); the arithmetic (509's too) left that out: exit speed 1.4 mph too high.
+2. The arithmetic counts fair balls; MLB's launch shares counted caught fouls with them. Fair balls alone are at 50+ degrees 8.4 % of the time, not 10.4: the fit made two pop-ups in a hundred too many, out of the flies. Now caught fouls are fouls on both sides (`fairset.py`).
+| Refit with both right, the bat's constant at 28.8 | Expected | Odds |
+|---|---|---|
+| Homers told, for 100 fair balls (MLB 4.56, the gate about 4.4) | 4.1 to 4.4 | 60 % |
+| Balls at 20 to 40 degrees | 24.5 to 26 % (MLB 26.7) | 65 % |
+| Direction gates | both in | 80 % |
+| Played homers within .04 a team-game of what is told | yes | 65 % |
