@@ -13506,3 +13506,9 @@ Places out: 39 (`p1` 36); soft flies, soft liners and soft grounders much nearer
 **Outfield depth** (the chat's own correction): `p2` brings the outfield in 4 ft from today's engine (`BALL.ofDeep` 15 to 11); `p1` had left it alone.
 
 **The architect's rulings, before any fresh season:** (1) `p2` is trimmed first, to an expected 1.14 to 1.165 homers and 4.40 to 4.50 runs; it is still the second setting, since nothing was played on fresh seeds. (2) **Flies pass here from .239** if MLB's directions by arithmetic bring them to .244 or more; the last gate goes to 4b15, as grounders' did (the chat's arithmetic: +.006). (3) If homers and flies can't both be met, homers and runs win. (4) The trimmed point is played on 104 to 106 first. **Kept as a habit:** the last setting of any step is tried on used seeds before fresh ones are spent.
+
+### 496n. The trimmed point, and Contact's worth to be watched (Dec 25, 2026, Korean time)
+4b13's chat trimmed `p2` and played it on 104 to 106 (`p2b`): homers 1.159, runs 4.43, flies .239, pop-ups .006, BABIP .2894 inside; **doubles 1.523 and triples .114 just under their gates.** A small correction (`p2c`) is ready, unplayed.
+- **Ruled:** `p2c` on 104 to 106 first; if every gate holds there with room, straight on to 108 to 115; if not, one more trim on those seasons and no more.
+- **Contact's worth:** ten points read +.40 runs at `p2` (error .05), today +.23, `k4` +.29, MLB about +.19 to +.28. Measured again, bigger, before the point is final; at +.35 or more it comes to the architect with its cause. Not mended by tying Contact to power (495j).
+- **35 to 50 degrees stays at 12.2 %** (MLB 11.2) for now: a new break by the checkpoints' rule, allowed because it came with the soft flies; 4b14 and 4b15 read it.
