@@ -13311,7 +13311,7 @@ Step 4b13's chat checked 496f's hypothesis by arithmetic: a hitter's own slow sw
 *Measured* unless marked *arithmetic*, *hypothesis* or *judgment*. `js/` is unchanged. No fitting. Seeds 353 to 400 and 425 to 472 weren't played.
 
 🚩 **To rule:**
-1. **Build it, and where?** My pick: a small step of its own **after packet 3's check**, on the frozen point. It moves the league's misses by about 0.1 point, so nothing fitted has to wait for it.
+1. **Build it, and where?** My pick: a small step of its own **after packet 3's check**, on the frozen point. It moves the league's misses by 0.1 to 0.2 points (*arithmetic*), so nothing fitted has to wait for it.
 2. **The size must be set on that point, not today's engine.** `k4` needs about 0.28 a foot where today's needs 0.19 (*arithmetic*).
 3. **`k4`'s hitters are too far apart in general skill:** 6.63 points, MLB 5.38, today 5.86. Not this step's question. I'd look at it with Contact's worth (R2.5c) or step 11.
 4. **Pitchers:** build nothing yet; read them again after step 7 (movement). Part 5.
