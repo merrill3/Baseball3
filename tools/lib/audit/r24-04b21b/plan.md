@@ -66,3 +66,8 @@ Levels are `w2`'s own on those eight seasons (stored) plus the paired change on 
 
 All of the gates on the first go: 25 %. With one more setting: 45 %. Then again on 497 to 504, if they held: 45 %.
 Measured before: Barrel, ten points, `n10` +.228 (.024) against `w2` +.093 (.024), same 24 x 600 games (band .17 to .25). MLB 2021-23, never fitted: misses by height `n10` 1.46 off, `w2` 3.19; exit speed .27 and .62.
+
+## 6. After `n10`, before `n11` plays any season
+`n10` on 489 to 496: 3 pitch lines out, misses by height 1.21 pooled, all strikeouts -.22 from `w2`, every gate of the ruling holds. **But one of 4b22's own gates fails, found in paired games before freezing:** one SD of Swing Path adds 1.71 points of misses (gate 2.1 to 2.9, `w2` 2.19 on the same games). High less low, 8.3 (gate 8 to 11), also shrank. Cause: the refit mended the average miss, and both answers act as multipliers on it.
+**`n11`, the second and last setting:** `n10` with `SWING.pathMiss` 1.10 (fast) and 1.21 to 1.32 (slow) times, `SWING.highLow.sd` .2859 to .334. Only how far hitters differ moves. A first try (`pathMiss` 1.15 and 1.28 to 1.45) gave +2.36 misses but -.033 runs (.019), so it was cut to 70 % before any season; paired games then read misses +2.20, homers +.202, runs +.035 (.014).
+**Expected on 489 to 496:** as `n10` within chance (pitch lines 3 to 8, 85 % to hold; misses by height 1.21, .06 either way, 90 %; strikeouts 21.98, .1; the rest within one error); high less low about 9.5. All gates: 75 %. **On 497 to 504:** pitch lines 7, 4 to 11, 65 %; misses by height 1.25, 1.1 to 1.45, 65 %; all 50 %.
