@@ -1,0 +1,4 @@
+# Which of the curve's numbers changes what a better curve is worth in misses: each switched off for curves alone, the same pitches (sets up_X, dn_X).   python3 curvecause.py TAG
+import sys, os, json, glob, numpy as np; S = os.environ['SCR']; r = {}; J = [json.load(open(f)) for f in sorted(glob.glob(f'{S}/g/{sys.argv[1]}-?.json'))]; X = [np.fromfile(f, '<f4').reshape(-1, J[0]['width']) for f in sorted(glob.glob(f'{S}/g/{sys.argv[1]}-?.f32'))]; X = np.concatenate(X); n = J[0]['names']; w = X.shape[1]; c = X[:, 0] == 5; at = lambda k: X[c, w - 5 * (len(n) - n.index(k))] == 0
+for k in n:
+    if k[:2] == 'up': d = 50. * (at(k) * 1. - at('dn' + k[2:])); print('%-9s one spread of grade %+.2f (%.2f) points of misses; misses %.1f' % (k[3:] or 'n11', d.mean(), d.std() / len(d) ** .5, 50 * (at(k) + at('dn' + k[2:]) * 1.).mean()))

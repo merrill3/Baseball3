@@ -1,0 +1,7 @@
+n11       one spread of grade +2.55 (0.14) points of misses; misses 31.1
+mid       one spread of grade +2.50 (0.14) points of misses; misses 31.9
+slope     one spread of grade +2.97 (0.16) points of misses; misses 26.9
+off       one spread of grade +2.56 (0.15) points of misses; misses 29.9
+reach     one spread of grade +2.74 (0.15) points of misses; misses 33.5
+edges     one spread of grade +2.48 (0.14) points of misses; misses 35.8
+all       one spread of grade +3.44 (0.17) points of misses; misses 31.4
