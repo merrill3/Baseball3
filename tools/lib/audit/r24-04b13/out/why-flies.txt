@@ -1,0 +1,8 @@
+hits in 1,000 (homers in)                     ground liners  flies pop-up
+MLB, real                                      269    643    254     15 | flies without homers  108, homers  146
+ours, on its own list                          283    632    231      1 | flies without homers   86, homers  145 | BABIP 0.2883
+MLB's speeds and launches                      275    638    245      1 | flies without homers  105, homers  140 | BABIP 0.2898
+our speeds (by place), MLB's launches          272    633    242      1 | flies without homers   92, homers  149 | BABIP 0.2845
+MLB's speeds at each launch, our launches      287    637    234      2 | flies without homers   97, homers  136 | BABIP 0.2935
+  only the speeds under 88 made MLB's          282    636    242      2 | flies without homers   97, homers  145 | BABIP 0.2916
+  only the speeds of 88 or more made MLB's     288    633    223      1 | flies without homers   86, homers  136 | BABIP 0.2902
