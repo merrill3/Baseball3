@@ -12938,3 +12938,22 @@ Packet 2's table (report 496 will hold it). Runs a team-game for ten points: **C
   1. The trade for damage is never put in by tying Contact harder against power. The links are loosened (owner's choice, `spec.md` 82).
   2. **The order:** links first, Contact's worth second. Cutting its worth toward MLB's price with today's links in place would push its r with results further below zero.
   3. **A guard in both:** a hitter's Contact against wOBA, raw and with the other ratings held, beside MLB's own zone contact and misses against wOBA. Held, it must be positive. Raw, it must match MLB's, whatever its sign (MLB's strikeouts with wOBA: −0.08, so the raw link may be small in MLB too).
+
+### 495k. How MLB's batting skills hang together, and what each goes with (asked by the owner, Dec 25, 2026, Korean time)
+MLB 2024 to 2026, 718 hitter-seasons of 350 plate appearances or more, season averages taken out (`tools/lib/audit/r24arch/skills.py`). r with wOBA alone, then the standard slope with the other seven held (in SDs):
+
+| Skill (our rating) | Shared with the other seven (R²) | wOBA alone | wOBA, others held | Hard-hit % alone |
+|---|---|---|---|---|
+| Bat speed (Raw Power) | 0.64 | +0.33 | **+0.80** | +0.78 |
+| Squared up a contact (Barrel) | 0.61 | +0.01 | **+0.41** | −0.34 |
+| Misses a swing (Contact) | 0.51 | +0.04 | **−0.26** | +0.56 |
+| Launch spread (Launch) | 0.11 | −0.34 | **−0.28** | −0.21 |
+| Chases (Discipline) | 0.37 | −0.22 | **−0.16** | −0.11 |
+| Swings in the zone (Aggressiveness) | 0.44 | −0.02 | +0.11 | +0.11 |
+| Mean launch (Swing Path) | 0.05 | +0.11 | +0.07 | +0.05 |
+| Whiffs on spin less on fastballs (Vision) | 0.10 | +0.01 | −0.03 | +0.10 |
+
+- **Not independent:** bat speed with squared up −0.74, with misses +0.64; squared up with misses −0.58; chases with swings in the zone +0.57. The rest are 0.36 or less.
+- **So in MLB, too, Contact alone says nothing about wOBA** (misses +0.04). The −0.09 of `spec.md` 33 was nearly MLB's own raw link. The guard of 495j stands: positive with the others held, MLB's own number raw.
+- *Limits:* the eight explain 39 % of wOBA (63 % of xwOBA). Speed isn't in. wRC+ wasn't measured apart (it is wOBA with park and league taken out). The Vision row is a rough stand-in.
+- **For step 11:** these correlations and slopes are its targets, read the same way on our hitters.
