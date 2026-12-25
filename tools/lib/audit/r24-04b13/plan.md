@@ -62,7 +62,7 @@ The order: 4 seasons first (104 to 107); if nothing is badly off, 8 more (108 to
 | homers | 1.12 | 1.10 to 1.18 | holds |
 | runs | 4.40 | 4.35 to 4.55 | holds |
 | Range, Hands, Arm, Speed's worth | -11, -9, -7, -5 % of today's | a third | holds (measured on 26,000 balls) |
-| time of a game | about today's | 5 % | holds with speedlever.py (same games, ball for ball) |
+| time of a game | about today's | 5 % | ~~holds~~ 15 to 25 % slower when timed again; not met (498) |
 
 ## Point 2 (`arms/p2.json`), the last setting, frozen before any season
 
