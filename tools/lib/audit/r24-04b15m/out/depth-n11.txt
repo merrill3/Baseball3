@@ -1,0 +1,20 @@
+grounders
+  MLB depth                          one +27.84 v9 -0.57 inn +1.23 z0 -2.59 e -0.38   explains 22 %, left 7.5, n 148291
+     depth by exit speed  30.9  28.5  27.7  28.0  28.4 | by pitch speed  36.0  33.0  29.6  25.2  23.5 | fastballs, by speed under 92, 92-95, 95-97, 97+:  26.3  25.2  24.2  23.2
+  ours depth                         one +26.64 v9 -0.47 inn -2.76 z0 -0.49 e -0.75   explains 24 %, left 6.7, n 109715
+     depth by exit speed  31.0  27.7  26.7  26.5  26.6 | by pitch speed  32.3  31.5  28.2  24.3  22.5 | fastballs, by speed under 92, 92-95, 95-97, 97+:  25.8  24.4  23.2  22.2
+liners
+  MLB depth                          one +29.02 v9 -0.45 inn +1.64 z0 -3.10 e +0.50   explains 24 %, left 6.4, n 76858
+     depth by exit speed  29.7  30.1  28.7  30.8  31.8 | by pitch speed  35.9  33.6  30.5  27.1  25.8 | fastballs, by speed under 92, 92-95, 95-97, 97+:  28.2  27.1  26.5  25.5
+  ours depth                         one +29.55 v9 -0.33 inn -2.48 z0 -1.04 e +0.22   explains 16 %, left 6.0, n 55029
+     depth by exit speed  30.4  30.3  30.5  31.0  31.1 | by pitch speed  33.2  33.0  30.8  28.0  26.4 | fastballs, by speed under 92, 92-95, 95-97, 97+:  29.0  28.0  27.0  26.1
+flies
+  MLB depth                          one +30.71 v9 -0.38 inn +1.48 z0 -3.46 e +1.00   explains 28 %, left 5.7, n 84484
+     depth by exit speed  30.1  30.9  31.1  33.3  34.4 | by pitch speed  36.9  34.6  31.7  28.8  27.8 | fastballs, by speed under 92, 92-95, 95-97, 97+:  29.8  28.8  28.2  27.5
+  ours depth                         one +31.10 v9 -0.27 inn -1.90 z0 -0.61 e +0.35   explains 12 %, left 5.6, n 58278
+     depth by exit speed  30.8  31.1  32.0  32.5  32.6 | by pitch speed  33.7  33.7  31.8  29.6  28.7 | fastballs, by speed under 92, 92-95, 95-97, 97+:  30.4  29.7  29.0  28.3
+pop-ups
+  MLB depth                          one +34.21 v9 -0.35 inn +0.70 z0 -4.20 e +1.42   explains 36 %, left 4.9, n 30221
+     depth by exit speed  32.2  33.5  34.2  36.8  37.0 | by pitch speed  38.8  36.6  33.9  31.2  30.1 | fastballs, by speed under 92, 92-95, 95-97, 97+:  32.2  31.3  30.6  30.0
+  ours depth                         one +32.16 v9 -0.21 inn -1.28 z0 -0.33 e +0.30   explains 9 %, left 4.9, n 25458
+     depth by exit speed  31.7  32.0  32.9  33.5  33.9 | by pitch speed  33.9  33.9  32.2  30.9  30.5 | fastballs, by speed under 92, 92-95, 95-97, 97+:  31.3  30.9  30.6  30.4

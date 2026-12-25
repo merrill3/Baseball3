@@ -1,0 +1,6 @@
+16 runs of 500 games, the same for both
+runs        a SD: n11 +0.021 (0.014), r9 +0.084 (0.018), difference +0.063 (0.021) | Lift, Ground-ball less level in r9: -0.021 (0.042), -0.189 (0.042) | level, r9 less n11: -0.057 (0.019)
+homers      a SD: n11 +0.200 (0.004), r9 +0.219 (0.007), difference +0.019 (0.008) | Lift, Ground-ball less level in r9: +0.210 (0.014), -0.228 (0.015) | level, r9 less n11: -0.037 (0.008)
+doubles     a SD: n11 -0.037 (0.005), r9 -0.030 (0.011), difference +0.008 (0.010) | Lift, Ground-ball less level in r9: -0.060 (0.017), -0.000 (0.016) | level, r9 less n11: +0.026 (0.007)
+misses      a SD: n11 +2.203 (0.028), r9 +2.173 (0.024), difference -0.030 (0.034) | Lift, Ground-ball less level in r9: +2.274 (0.048), -2.072 (0.045) | level, r9 less n11: -0.017 (0.022)
+strikeouts  a SD: n11 +2.027 (0.025), r9 +2.081 (0.027), difference +0.054 (0.034) | Lift, Ground-ball less level in r9: +2.253 (0.083), -1.910 (0.075) | level, r9 less n11: +0.181 (0.029)

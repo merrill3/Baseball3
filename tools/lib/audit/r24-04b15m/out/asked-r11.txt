@@ -1,0 +1,9 @@
+grounders pulled past 20 degrees, %              MLB 52.3  n11 28.7  r11 48.3
+grounders pushed past 15, %                      MLB 16.6  n11 29.4  r11 10.9
+grounders within 5 degrees of the pull line, %   MLB 14.5  n11 5.5  r11 9.7
+flies pulled past 15, %                          MLB 28.7  n11 34.0  r11 25.7
+flies at 105+ pulled past 15, %                  MLB 59.9  n11 45.1  r11 48.4
+flies at 95 to 105 pulled past 15, %             MLB 32.9  n11 37.9  r11 30.7
+flies under 85 pulled past 15, %                 MLB 23.8  n11 29.6  r11 19.8
+liners within 5 degrees of a line, %             MLB 12.9  n11 9.0  r11 8.1
+pop-ups past 20 to a side, %                     MLB 66.9  n11 52.3  r11 54.8

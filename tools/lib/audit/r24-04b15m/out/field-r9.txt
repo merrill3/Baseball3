@@ -1,0 +1,30 @@
+each miss of MLB split in two: the balls (ours fall in other cells) and the field (the same ball ends otherwise)
+hits: all                      MLB   327.7  | n11   322.6  balls   -4.8 field   -0.3  | r9   318.3  balls   -6.0 field   -3.3
+grounders                      MLB   266.5  | n11   285.3  balls  +21.6 field   -2.8  | r9   263.8  balls   +9.3 field  -12.0
+  choppers                     MLB   128.2  | n11   160.7  balls  +18.8 field  +13.7  | r9   141.3  balls  +12.9 field   +0.3
+  grounders 0-75               MLB   139.4  | n11   144.7  balls   +1.6 field   +3.7  | r9   148.1  balls   +8.4 field   +0.3
+  grounders 75-90              MLB   163.0  | n11   193.1  balls  +29.1 field   +1.0  | r9   175.0  balls  +19.2 field   -7.2
+  grounders 90-100             MLB   303.0  | n11   330.3  balls  +36.2 field   -9.0  | r9   303.8  balls  +18.7 field  -18.0
+  grounders 100+               MLB   454.7  | n11   469.2  balls  +19.7 field   -5.2  | r9   416.9  balls  -16.0 field  -21.8
+liners                         MLB   642.3  | n11   642.5  balls  -11.2 field  +11.5  | r9   646.3  balls   -9.9 field  +14.0
+flies                          MLB   257.9  | n11   242.9  balls  -13.2 field   -1.8  | r9   243.3  balls  -14.8 field   +0.2
+  flies 0-75                   MLB   468.9  | n11   355.9  balls  -67.5 field  -45.6  | r9   366.1  balls  -59.6 field  -43.2
+  flies 75-90                  MLB    63.4  | n11    85.4  balls   -5.4 field  +27.5  | r9    89.3  balls   -4.9 field  +30.8
+  flies 90-100                 MLB   134.4  | n11   142.5  balls   +6.6 field   +1.5  | r9   130.0  balls  -10.1 field   +5.7
+  flies 100+                   MLB   635.6  | n11   583.5  balls  -26.2 field  -26.0  | r9   564.5  balls  -42.0 field  -29.2
+pop-ups                        MLB    18.7  | n11     5.2  balls   -0.8 field  -12.7  | r9     5.8  balls   +0.6 field  -13.6
+doubles: all                   MLB    63.3  | n11    61.3  balls   -5.5 field   +3.5  | r9    62.2  balls   -4.9 field   +3.8
+grounders                      MLB    25.6  | n11    34.0  balls   -2.2 field  +10.7  | r9    31.7  balls   -3.3 field   +9.4
+liners                         MLB   182.4  | n11   173.5  balls  -10.2 field   +1.3  | r9   175.4  balls  -10.5 field   +3.4
+flies                          MLB    42.0  | n11    35.4  balls   -2.7 field   -3.9  | r9    37.0  balls   -2.8 field   -2.2
+homers: all                    MLB    45.6  | n11    44.4  balls   -3.2 field   +2.0  | r9    45.0  balls   -2.0 field   +1.4
+triples: all                   MLB     5.5  | n11     5.4  balls   -0.4 field   +0.3  | r9     5.5  balls   -0.4 field   +0.4
+doubles a 1,000 balls in play of all, by third of the field: pull line (30+), middle, other line
+  all        MLB  26.3  26.6  10.4  | n11  12.9  42.9   5.5  | r9  15.5  43.8   2.9
+  grounders  MLB   7.4   1.6   2.3  | n11   3.9   8.4   2.5  | r9   6.2   6.7   0.7
+  liners     MLB  16.7  19.6   4.9  | n11   8.0  27.7   2.4  | r9   8.6  29.5   1.6
+  flies      MLB   2.2   5.2   2.8  | n11   1.0   6.8   0.6  | r9   0.7   7.5   0.6
+hits on grounders by pull direction (cells of 10 degrees, pull side last)
+  MLB    442  402  319  167  445  375  144  251  213   share  4.4  5.6  6.6  6.4  7.0 10.1 16.5 19.9 23.4
+  n11    666  288  329   99  397  251  123  258  288   share  7.9 10.1 11.6 12.2 11.9 11.8 11.7 11.5 11.3
+  r9     716  347  378  105  447  238  121  258  276   share  2.3  3.5  5.2  7.7 10.8 14.4 17.0 19.3 19.9

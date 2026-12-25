@@ -1,0 +1,11 @@
+mean gap to MLB, degrees, weighted by MLB's balls: direction's mean, its 10th, 50th and 90th
+                       launch          grounders spee  grounders plac  grounders pitc  liners speed    liners place    liners pitch s  flies speed     flies place     flies pitch sp  all
+n11-901      2021-23   7.7 6 11 3      12.3 11 17 6    11.6 9 17 4     12.4 8 18 7     3.2 3 4 3       4.8 3 6 4       2.0 1 2 3       5.9 5 8 3       5.5 4 7 4       4.5 5 6 2       7.00
+n11-901      2024-26   7.7 6 12 3      12.9 11 19 6    12.3 9 18 4     13.8 9 20 7     3.5 3 4 3       4.6 3 6 4       3.5 3 4 3       5.4 5 7 3       4.6 3 6 4       3.2 4 4 1       7.14
+r11-489      2021-23   1.9 6 3 2       3.2 8 3 1       2.0 8 2 1       1.1 8 1 1       2.6 3 4 3       1.5 2 3 3       0.9 1 2 2       1.8 3 2 3       1.2 3 2 4       1.8 2 2 3       1.82
+r11-489      2024-26   1.8 6 3 3       3.2 8 4 1       1.6 8 1 1       0.9 7 3 2       2.3 3 3 3       1.4 2 2 3       1.6 0 2 3       1.9 3 2 4       1.2 3 1 5       2.2 2 3 3       1.81
+one MLB period against the other:  0.75
+hitters' own centre of pull, one SD of true spread (halves of the balls), 300 balls or more
+  MLB 4.72 (401 hitters)
+  n11-901 2.37 (216 hitters)
+  r11-489 2.76 (335 hitters)

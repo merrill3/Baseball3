@@ -1,0 +1,102 @@
+j launch SI | 6.48 | head 5.03 | [4.17, 6.17] | MISS
+j pop-ups SL | 8.59 | head 10.21 | [9.07, 11.07] | MISS
+j pop-ups CH | 5.82 | head 9.66 | [6.03, 9.90] | MISS
+1 miss low, just off | 1.68 | head 1.07 | [-1.61, 1.61] | MISS
+2 play CU off | 1.74 | head 0.90 | [-1.28, 1.28] | MISS
+3 play mean | 67.99 | head 100.00 | [0.00, 50.00] | MISS
+g BABIP | 0.2853 | head 0.2912 | [0.2854, 0.2969] | MISS
+FAILS | gates out 4 of 24, guards out 35 of 261 (allowed 13), the widest 5.2 allowances (allowed 1.6)
+                                                        n11               r10
+runs                                           4.398            4.317 -0.081(0.024)
+strikeouts %                                  22.107           22.456 +0.348(0.049)
+walks %                                        8.416            8.508 +0.092(0.060)
+misses, % of swings                           25.327           25.322 -0.005(0.040)
+fouls, % of pitches                           17.983           18.291 +0.308(0.007)
+fouls, % of contact                           50.589           51.369 +0.780(0.078)
+fouls of contact, 0 strikes                   50.378           51.254 +0.876(0.104)
+fouls of contact, 1 strikes                   50.022           50.673 +0.651(0.115)
+fouls of contact, 2 strikes                   51.254           52.065 +0.811(0.107)
+fouls of contact, FF                          55.292           56.893 +1.601(0.097)
+fouls of contact, SI                          48.259           48.034 -0.225(0.224)
+fouls of contact, FC                          51.331           51.693 +0.362(0.079)
+fouls of contact, SL                          48.832           49.233 +0.401(0.273)
+fouls of contact, ST                          48.132           49.059 +0.928(0.225)
+fouls of contact, CU                          47.248           48.990 +1.742(0.383)
+fouls of contact, CH                          44.949           45.025 +0.076(0.228)
+fouls of contact, FS                          48.444           48.211 -0.233(0.143)
+fouls of contact, inside half less outside    -3.250           -6.120 -2.870(0.135)
+balls in play a team-game                     25.964           25.710 -0.254(0.032)
+doubles                                        1.605            1.584 -0.021(0.008)
+triples                                        0.131            0.138 +0.007(0.006)
+homers                                         1.150            1.142 -0.008(0.006)
+BABIP                                        290.126          285.292 -4.833(1.376)
+hits, grounders                              282.194          262.740 -19.454(2.398)
+share, grounders                              43.125           43.118 -0.008(0.215)
+hits, liners                                 644.065          643.108 -0.957(2.794)
+share, liners                                 21.888           22.584 +0.696(0.128)
+hits, flies                                  244.012          241.875 -2.137(1.053)
+share, flies                                  23.893           23.925 +0.032(0.028)
+hits, pop-ups                                  5.340            6.216 +0.876(0.482)
+share, pop-ups                                11.093           10.373 -0.720(0.077)
+hits, choppers                               160.206          143.240 -16.966(2.359)
+hits, grounders 75-90                        194.062          177.152 -16.909(3.718)
+hits, grounders 90-100                       328.678          301.959 -26.719(3.605)
+hits, flies under 75                         358.292          374.799 +16.507(3.749)
+hits, flies 75-90                             90.374           85.247 -5.128(2.097)
+mean exit speed                               88.183           88.064 -0.119(0.035)
+95+ %                                         38.554           40.399 +1.845(0.118)
+mean launch                                   13.982           14.124 +0.142(0.084)
+ground balls 0-75 %                            9.193           10.137 +0.945(0.073)
+ground balls 75-90 %                          11.738           10.375 -1.363(0.174)
+ground balls 90-100 %                         12.677           12.481 -0.196(0.096)
+ground balls 100+ %                            9.517           10.124 +0.606(0.054)
+type | mean pull of fair balls | spread | balls 90+ mph at -10 to 35 degrees fouled % | their depth | depth of fair | exit speed fair ; MLB then ours
+FF   -1.8    0.1 |   32.0   23.8 |   12.5   16.5 |   27.1   26.9 |   27.4   27.3 |   90.6   91.0 |   45.2   46.1 |   -2.4   -2.0
+SI    2.9    5.8 |   30.0   23.6 |   11.4   16.7 |   27.1   28.9 |   26.3   27.4 |   89.1   89.2 |   43.5   43.8 |   -3.2   -1.3
+FC    6.2    7.8 |   32.3   23.8 |   19.2   19.0 |   31.4   32.0 |   30.2   31.7 |   87.8   87.9 |   37.9   41.0 |   -0.1   -0.6
+SL    9.6   11.3 |   31.7   23.0 |   17.8   21.4 |   33.8   33.7 |   33.1   33.4 |   87.3   86.8 |   36.3   37.5 |   -0.6   -0.0
+ST    8.7   10.0 |   33.0   23.4 |   20.8   21.3 |   35.2   34.8 |   34.6   35.0 |   85.6   85.2 |   30.6   33.8 |   -0.3    0.3
+CU   13.0   14.9 |   30.5   22.1 |   19.9   21.9 |   35.3   35.0 |   34.6   35.2 |   87.3   86.4 |   36.1   39.3 |   -1.3    0.1
+CH   11.8   10.1 |   31.1   23.2 |   13.7   17.6 |   33.4   33.4 |   33.6   33.2 |   85.9   85.2 |   32.6   33.6 |   -1.0    0.1
+FS   14.3   11.6 |   29.7   22.8 |   16.5   17.4 |   33.5   34.3 |   33.2   34.3 |   86.6   85.7 |   34.5   34.8 |   -0.8    0.1
+r10 901-904 
+EXIT SPEED BY TYPE (rule 2.1's bands; 1 out at most)
+  FF                                 MLB    2.33  ours    2.58 (0.03)  [2.0872, 2.5724]   OUT   change +0.38
+  SI                                 MLB    0.69  ours    0.98 (0.05)  [0.3709, 1.0081]   holds   change +0.20
+  FC                                 MLB   -0.67  ours   -0.77 (0.03)  [-1.1658, -0.1834] holds   change -0.05
+  SL                                 MLB   -0.98  ours   -1.39 (0.09)  [-1.4979, -0.4697] holds   change -0.52
+  ST                                 MLB   -2.63  ours   -2.88 (0.07)  [-3.071, -2.1932]  holds   change -0.37
+  CU                                 MLB   -1.03  ours   -1.64 (0.06)  [-1.5172, -0.55]   OUT   change -0.71
+  CH                                 MLB   -2.73  ours   -2.76 (0.06)  [-3.1306, -2.3322] holds   change +0.05
+  FS                                 MLB   -2.06  ours   -2.27 (0.14)  [-2.7673, -1.3561] holds   change -0.21
+  -> 2 out: OUT
+THE STEP'S GATES
+  misses by height and type          MLB       0  ours    1.47 (0.10)  [, 1.3]            OUT   change -0.08
+  four-seamers at the bottom         MLB    9.76  ours   11.71 (0.33)  [, 12]             holds   change -0.36
+  homers CH                          MLB    3.57  ours    3.51 (0.07)  [3.2258, 3.906]    holds   change +0.10
+  homers FS                          MLB    3.51  ours    3.31 (0.16)  [2.8216, 4.1934]   holds   change +0.15
+  homers CU                          MLB    4.48  ours    4.97 (0.14)  [3.9254, 5.035]    holds   change +0.28
+  homers SI                          MLB    3.06  ours    2.67 (0.12)  [2.7423, 3.3727]   OUT   change -0.16
+  homers FF                          MLB    5.39  ours    5.54 (0.06)  recorded           holds   change +0.03
+  homers FC                          MLB    4.93  ours    4.97 (0.16)  recorded           holds   change +0.13
+  homers SL                          MLB    4.83  ours    4.62 (0.11)  recorded           holds   change -0.09
+  homers ST                          MLB    4.76  ours    4.87 (0.11)  recorded           holds   change +0.31
+  run value by type: FF -0.03 SI +0.05 FC +0.08 SL -0.12 ST -0.14 CU -0.16 CH +0.29 FS +0.16; worst 0.29 (.25) OUT
+THE LEAGUE
+  homers                             MLB    1.14  ours   1.142 (0.020)  [1.1, 1.18]        holds   change -0.009
+  runs                               MLB    4.45  ours   4.317 (0.030)  [4.35, 4.55]       OUT   change -0.133
+  BABIP (stop)                       MLB  0.2907  ours  0.2853 (0.0007)  [0.287, 0.3]       OUT   change -0.0058
+  doubles (stop)                     MLB   1.578  ours   1.584 (0.007)  [1.538, 1.65]      holds   change -0.002
+  triples                            MLB   0.137  ours   0.138 (0.002)  [0.117, 0.157]     holds   change -0.001
+  strikeouts %                       MLB   22.36  ours  22.456 (0.257)  [22.0, 22.8]       holds   change +0.170
+  walks %                            MLB    8.11  ours   8.508 (0.085)  recorded           holds   change +0.008
+  grounders' hits                    MLB   0.269  ours  0.2627 (0.0013)  [, 0.285]          holds   change -0.0195
+  liners'                            MLB   0.643  ours  0.6431 (0.0018)  [0.633, 0.653]     holds   change -0.0010
+  flies'                             MLB   0.254  ours  0.2419 (0.0027)  [0.239, ]          holds   change -0.0021
+  pop-ups'                           MLB   0.015  ours  0.0062 (0.0005)  [0.004, ]          holds   change +0.0009
+  choppers'                          MLB   0.136  ours  0.1432 (0.0012)  [, 0.17]           holds   change -0.0170
+  95+ mph %                          MLB    39.6  ours   40.40 (0.25)  recorded           holds   change +1.85
+  110+ mph %                         MLB    1.55  ours    2.03 (0.05)  recorded           holds   change +0.05
+  mean exit speed                    MLB   88.38  ours   88.06 (0.07)  recorded           holds   change -0.12
+PITCH LINES OUT: 7 (8) holds: j launch SI; j pop-ups SL; j pop-ups CH; 1 miss low, just off; 2 play CU off; 3 play mean; g BABIP
+gates read here: 20, out 6
