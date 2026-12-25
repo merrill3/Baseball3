@@ -5,5 +5,7 @@ F=a['SWING.fairShare']
 for t in 'FF SI FC SL ST CU CH FS'.split(): F[t]=round(F[t]*g('core',1)*g(t,1),4)
 for t in ('one','two','off'): F[t]=round(g(t,F[t]),4)
 a.update({'SWING.pullAt0':-g('c'),'SWING.depthLine':{'per':g('D'),'at':30},'SWING.insidePull':g('I'),'SWING.sprayLA':g('S'),'SWING.sprayTop':g('St',g('S')),'SWING.sprayCap':g('C'),'SWING.sprayBase':g('B'),'BAT.sprayNoise':g('N'),'SWING.evPull':g('E'),'SWING.evPullAt':88})
+if 'W' in q: a['SWING.topLoose']=g('W')
+if 'at' in q: a['SWING.attack']=round(a['SWING.attack']+g('at'),3)
 if 'L' in q: a['SWING.sprayAng']=g('L')
 json.dump(a,open(sys.argv[2],'w'),indent=1)
