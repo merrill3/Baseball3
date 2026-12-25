@@ -68,7 +68,7 @@ The order: 4 seasons first (104 to 107); if nothing is badly off, 8 more (108 to
 
 **What changed from point 1.**
 - Balls: more launch per inch with a stronger bend (launchK 19.66, launchCurve .272, launchPow 3.44), less loss for a small miss (offLoss .394, offPow 3.11), more discount under the ball (.666), the barrel's spread (bar.sd 3.95) and timing loss (.151) free. It gives more soft flies and fewer soft grounders.
-- Field: infielders going back lose .015 s a foot (`BALL.inBack`); outfielders stand 11 ft deeper than today, not 15; their random spot is 17 ft, not 21; their reads are .015 to .03 s later than point 1's.
+- Field: infielders going back lose .015 s a foot (`BALL.inBack`); outfielders stand 11 ft deeper than today, not 15; their random spot is 17 ft, not 21; their reads are .035 s later than point 1's (.035 s sooner than today's).
 
 **How the numbers below were made.** 3,500 loose games of each point on the same teams and seeds, plus point 1's own step from loose games to seasons.
 
