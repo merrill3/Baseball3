@@ -220,7 +220,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | **Hitters take every unread pitch for a fastball:** first-pitch curves hit for .362 on contact (MLB .415), missed 29.8 % (34.1) | 506c, the owner | 10b, as a target |
 | Rare curves are too good (.271, MLB .324): in MLB a poor pitch is thrown rarely | 506c | 6 |
 | Wind | 506c, the owner | after R; the day's air density is in |
-| **Soft grounders drift to the middle** from both sides in MLB (table by depth); ours don't. Grounders up the middle fall .244 (MLB .339) | 506i | 4b15c; the joint build (infield) |
+| **Soft topped balls scatter widely and go foul more than half the time** in MLB (table by depth and speed; not a drift to the middle); fit fouls and spread together. Grounders 9 to 15 degrees off the middle fall .11 to .13 (MLB .21 to .31) | 506k (506i corrected) | 4b15c; the joint build (infield) |
 | **The pitcher never covers first** unless two others are busy; the second baseman gets there late 89 % of the time: whoever arrives first should cover | 506g | the joint build |
 | **Exit speed, launch and spin from one collision** in place of a percentage; curves' patch hides offsets that are too wide | 506g | 4b15c opens with it |
 | **Raw Power's three hidden parts** (owner's choice A): strength, snap, mechanics decide how it grows and fades, never a game's result | 506j, `adjusting.md` | 10 (swing length), 11 and 12 (who starts with what, aging) |

@@ -15150,8 +15150,26 @@ MLB 2025, all 124,899 balls in play by their written descriptions (Savant's `des
 MLB 2024 to 2026 (`r24arch/weakgb.py`); sides are past 15 degrees.
 - **Right:** 3.5 pulled grounders for one the other way (3.5 measured; under 75 mph 2.3); hits .205 on pulled ones in 2026 (.205 measured), and far more the other way (its .415; .382 here); a ball met deep goes the other way (-10 degrees for the deepest fifth).
 - **Not right:** "late contact kills exit speed" is not where most soft grounders come from. **34 % of grounders under 75 mph are met farthest out front (too early), 21 % deepest;** the softest fifth is the one out front (81 mph, others 87 to 90). A jam alone doesn't turn the ball: at the same depth, badly hit inside pitches are pulled as much or more. Spin kicking a grounder sideways can't be checked here.
-- **The clue:** a soft grounder follows the bat less, at both ends. Degrees to the pull side by depth, deepest fifth to farthest out front: firm ones -12, 9, 21, 30, 36; **soft ones 1, 19, 23, 20, 12.** So mishits drift toward the middle from either side. This table is 4b15c's target for weak grounders, in place of "slides off to the other side", which is why 506's one-way number came out wrong (*judgment*).
+- **(Corrected in 506k: mostly the foul lines, not a drift. Don't build this.) The clue:** a soft grounder follows the bat less, at both ends. Degrees to the pull side by depth, deepest fifth to farthest out front: firm ones -12, 9, 21, 30, 36; **soft ones 1, 19, 23, 20, 12.** So mishits drift toward the middle from either side. This table is 4b15c's target for weak grounders, in place of "slides off to the other side", which is why 506's one-way number came out wrong (*judgment*).
 - **Also seen:** grounders up the middle (within 15 degrees) are hits .339 in MLB, .244 in `n11`. The infielders' spots and reach (507).
 
 ### 506j. What Raw Power is made of (the owner opened it, Dec 25, 2026, Korean time)
 Logged in `docs/gameplay/adjusting.md`, last part, with swing length measured (`r24arch/swinglen.py`). **Owner's choice: A** ("Lets go with A"): one rating on screen, three hidden parts (strength, snap, mechanics) that decide how it grows and fades. Work only at steps 10 to 12.
+
+### 506k. Correction: soft grounders don't drift to the middle, the foul lines cut them off (the owner brought Gemini's challenge, Dec 25, 2026, Korean time)
+**506i's "clue" was mostly wrong: I read fair balls only.** Gemini said the foul lines cut off the pulled ones and that a pure shift would fail. Tested with MLB's tracked fouls, 2024 to 2026 (`r24arch/trunc.py`; 88 % of fouls have exit speed and launch; balls under 10 degrees of launch).
+
+| Met | Exit speed | Foul | Fair balls' mean | True mean, spread (*fitted*) |
+|---|---|---|---|---|
+| Farthest out front | 90 and up | 53 % | +34 | +46, 14 |
+| | 60 to 75 | 64 % | +18 | **+60, 44** |
+| Middle fifth | 90 and up | 6 % | +19 | +21, 17 |
+| | 60 to 75 | 53 % | +20 | +47, 34 |
+| Deepest | 90 and up | 10 % | -14 | -18, 22 |
+| | 60 to 75 | 34 % | -2 | -6, 47 |
+
+- **A mishit topped ball goes more to the pull side and scatters two to three times as widely;** the lines then take more than half, except off the deepest contact. Only the late side moves toward the middle for real. The softest balls far out front (under 60 mph) don't fit one bell curve (they hit the search's edges).
+- *Limits:* fouls have no direction, so the true mean and spread are fitted (a bell curve cut at 45 degrees, matching the fair shape and the foul share). The foul shares are measured.
+- **It fits our own fault:** `r11` narrowed the scatter, mishits stayed fair, and weak contact rose from 5.7 to 7.1 % (506).
+- **4b15c's target (replaces 506i's):** by depth and exit speed, the foul share AND the fair balls' mean and spread. Never a shift of the mean alone.
+**Up the middle** (`mid.py`, `n11`): dead centre is right (within 3 degrees .413, MLB .456; hit 95+ .626 and .634). **The lack is 9 to 15 degrees either side:** .108 and .128 (MLB .309 and .207). MLB's hits dip farther out, at 15 to 27 degrees. So our middle infielders stand too near second base on average, which MLB's spots (506b) move. By speed: 95 to 105 mph fall .28 to .36 (MLB .42 to .50), but **60 to 75 mph fall too often, .174 (.097).** That speaks against "throws are too easy" as the cause (Gemini's first idea: it would show on slow balls) and for spots and reach on hard ones (its second).
