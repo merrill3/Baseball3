@@ -15387,3 +15387,26 @@ Tossed cells: `balls18.py`, `toss.sh` with `cells.txt`, `cells2.txt`, `cells3.tx
 - **The slow half has its cause: our infielders pay too much for throwing on the run.** The ground isn't the cause of the hard half: any drag moves it by .01.
 - **The last line fits every speed within .04 with two numbers, but 507's table 6c says a later start is the wrong shape** (MLB is higher near a fielder and lower far from one). So the hard half stays open: spots that vary more do fit by distance.
 **Gemini's second round** (the owner brought it): **right** that 506k's 60 degrees is too high. Without choppers (launch -20 to 10) early soft balls go foul 38 %, true mean +36, spread 33; firm ones 46 %, +44, 14. So both hold: wider scatter and a little less pull. Choppers under -20 degrees go foul about 80 % of the time. **4b15c fits what is measured** (foul share by launch, depth and speed; the fair balls' mean and spread), never the fitted mean. **Half right** on the infield: a slower ground does explain slow balls (with `rollDecel`), not hard ones; "react later and charge better" is the nearer half.
+
+### 507b. Home plate was in the wrong place in our MLB directions, and the second baseman's spot is off (the architect, Dec 25, 2026)
+Found while testing Gemini's idea (brought by the owner) that MLB's average spot hides shading. MLB 2025, `r24arch/`: `homeplate.py`, `shadecheck.py`, `liners.py`, `infield.py`, outputs in `out/`.
+1. **Home plate is at (125.96, 204.0) in Savant's `hc_x`, `hc_y`, 2.391 ft a unit**, not our (125.42, 198.27), 2.495. Caught flies' tracked distances fit within .5 ft (median), and all 30 parks give the same point within .3. Savant's own feet use (125.20, 203.40), 2.41. (*The script's third check, where fair hits stop, was set up badly and shows nothing.*)
+   - **What it bends:** grounders most. Their spread is 23 degrees, not 29; pulled by 15+ 57 %, not 60. Liners and flies move by about a point; distances by a few ft. Our engine's own directions are exact, so every grounder comparison by direction was skewed.
+   - **Mended:** the scripts in `r24arch/`. **Not mended or rerun:** `pick18.py`, `prep15.py`, `left22.py`, `side22.py`, `balls.py`, `spray.py` and older ones; the MLB numbers by direction in 497 to 507, `checkpoints.py`'s among them. `tables.js` had its own fitted point (128, 215) for pull share.
+2. **507a's weak grounders hold:** early soft balls, launch -20 to 10: true mean +36, spread 31; firm +43, 14.
+3. **Gemini's shading idea, by Savant's label:** no. 100+ mph grounders within 2 degrees of a spot are hits .276 in standard alignment and .264 when shaded. Movement *inside* "standard" can't be seen.
+4. **The second baseman against right-handers stands near 11 degrees, not the page's 6.7.** Hard liners caught by them, nobody on: 10.8 +- 1.0 (81), and most grounder outs at 9 to 15. The shortstop and third baseman agree with the page within .5; the first baseman against right-handers is 32.8 +- .7 (43) against 29.7. Why the page differs: unknown.
+5. **Tossed on `f3`'s field, nobody on** (hits on grounders; the last column is the mean gap to MLB by 5 degrees of direction at 85+ mph, right-handers):
+
+| | 60-75 mph | 85-95 | 95-100 | 100+ | 100+ within 2 degrees | 100+ past 10 degrees | Gap |
+|---|---|---|---|---|---|---|---|
+| MLB | .118 | .216 | .309 | .435 | .243 | .783 | |
+| page's spots | .220 | .220 | .306 | .396 | .172 | .685 | .119 |
+| second baseman at 11 | .215 | .226 | .304 | .406 | .154 | .798 | .065 |
+| and first baseman 32.5, `onRun` .014 | .113 | .212 | .294 | .394 | .146 | .782 | .074 |
+| and infielders' spots vary 12 ft | .161 | .244 | .327 | .426 | .275 | .723 | .061 |
+
+- **"Too sure" shrinks to one place:** hard balls near a fielder (.15 for hits, MLB .24). Far from one we now match. Moving the first baseman didn't help (.065 to .066), so that spot isn't settled.
+- Left-handers' gap stays .10 in every row: we give up too few hits up the middle and in the first-base hole. Open.
+
+**Ruled** (Claude's defaults): the new home plate everywhere from here on; the second baseman at 11 degrees against right-handers, to be checked on 2024 and 2026; 4b18b refits on both. The joint build and the big test reread every MLB number by direction first.

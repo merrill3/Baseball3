@@ -11,7 +11,7 @@ M._load = function (q) {
     B3.pitch.resolve = function (g, p) { const s = g.teams[g.half]; buf.push([s.lineup[s.spot], p.hx, p.vz]); return res.apply(this, arguments); };
     B3.gotLog = (q) => { buf[buf.length - 1].q = q; }; B3.game.sim = function () { buf = []; at = 0; return sim.apply(this, arguments); };
     process.on('exit', () => { if (bad) console.log('move.js: ' + bad + ' pitches unmatched'); });
-    return (e) => { const r = buf[at++]; if (!r || r[0] !== e.b) { bad++; return {}; } const q = r.q; return Object.assign({ pfx_x: r[1] / 12, pfx_z: r[2] / 12 }, q ? { hc_x: 125.42 + q.x / 2.495, hc_y: 198.27 - q.y / 2.495, hit_distance_sc: q.land, attack_direction: q.t - q.tl, swing_length: q.wall } : {}); };
+    return (e) => { const r = buf[at++]; if (!r || r[0] !== e.b) { bad++; return {}; } const q = r.q; return Object.assign({ pfx_x: r[1] / 12, pfx_z: r[2] / 12 }, q ? { hc_x: 125.96 + q.x / 2.391, hc_y: 204.0 - q.y / 2.391, hit_distance_sc: q.land, attack_direction: q.t - q.tl, swing_length: q.wall } : {}); };
   } }));
   return m;
 };

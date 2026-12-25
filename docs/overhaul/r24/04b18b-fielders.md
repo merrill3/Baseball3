@@ -12,6 +12,8 @@
 - `cover()` takes the first name on a list; the ruling is that whoever gets there first covers (506g). MLB: the pitcher takes 38 % of the first baseman's putouts at first, the second baseman .1 %.
 - Outfield pickups: MLB 242 to 262 ft, ours 254 to 331. Slower grass helps now that spots are right, but makes dribblers hits. Outfielders' random spot of 17 ft makes most of our triples.
 
+**Changed on Dec 25 (507b), read it first:** MLB's directions were measured from the wrong home plate; use (125.96, 204.0), 2.391 ft a unit. The second baseman stands near 11 degrees against right-handers, not 6.7. Together they explain much of "too sure"; what's left is hard balls near a fielder (.15 for hits, MLB .24). Tool: `r24arch/infield.py`.
+
 ## Do (branch `claude/r24-04b18b-1`, report **508**)
 1. **Put the settled things in first:** who covers first; the first baseman holding a runner (Savant's spots with a runner on first, 507 part 10); shading by hitter, .2 degrees a degree (`BALL.own`). Read 6b, 6c and `hardsoft.py` again. How much is left?
 2. **Slow balls:** fit `onRun` (and only that) on hits by exit speed under 85 mph. Beside it: infield hits a team-game, bunts out, and throwing errors.

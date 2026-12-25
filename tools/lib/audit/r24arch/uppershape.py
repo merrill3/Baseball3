@@ -14,7 +14,7 @@ def fit(T,y,X):
 if __name__=='__main__':
     with Pool(4) as P: d=pd.concat(P.map(load,[f for x in sys.argv[1:] for f in glob.glob(x+'/pitches-*.tsv.gz')] or [f for y in (2024,2025,2026) for f in glob.glob(f'/root/b3-audit/ruled/pitches-{y}-*.tsv.gz')]),ignore_index=True)
     b=d.bat_speed.where(d.bat_speed>=50); p=(d.inplay==1)&d.launch_angle.notna()&d.launch_speed.notna(); la,e=d.launch_angle.where(p),d.launch_speed.where(p); sh=lambda x:(100.*x).where(p)
-    sp=np.degrees(np.arctan2(d.hc_x-125.42,198.27-d.hc_y))*np.where(d.stand=='R',-1,1); q=e/(1.23*b+.2116*d.release_speed)
+    sp=np.degrees(np.arctan2(d.hc_x-125.96,204.0-d.hc_y))*np.where(d.stand=='R',-1,1); q=e/(1.23*b+.2116*d.release_speed)
     t=pd.DataFrame(dict(id=d.batter,y=d.y,aa=d.attack_angle.where(b.notna()),bat=b,batip=b.where(p),lm=la,neg=sh(la<0),l010=sh(la.between(0,10,'left')),l1025=sh(la.between(10,25,'left')),l2535=sh(la.between(25,35,'left')),l3550=sh(la.between(35,50,'left')),pop=sh(la>=50),ev=e,h95=sh(e>=95),h95air=sh(e>=95).where(la.between(8,40)),evair=e.where(la.between(20,40)),evlow=e.where(la<0),evpop=e.where(la>=50),eff=100*q,sq=(100.*(q>=.8)).where(q.notna()),bestla=la.where(q>=.92),pull=sh(sp>15),pullair=sh(sp>15).where(la.between(20,40)),hr=100.*d.events.eq('home_run').where(p)))
     g=t.groupby(['id','y']); a=g.mean(); a['lsd']=g.lm.std().astype(float); a['n']=g.lm.count()
     for k in (10,25,50,75,90): a[f'launch {k}th']=g.lm.quantile(k/100)

@@ -3,7 +3,7 @@ import pandas as pd,numpy as np,glob,sys; from multiprocessing import Pool
 W='events stand launch_speed launch_angle hc_x hc_y spray inplay bunt plate_x plate_z release_speed bat_speed intercept_ball_minus_batter_pos_y_inches'.split(); H=['single','double','triple','home_run']
 def load(p):
     d=pd.concat([pd.read_csv(f,sep='\t',usecols=lambda c:c in W,low_memory=False) for f in sorted(glob.glob(p))],ignore_index=True)
-    if 'spray' not in d: d['spray']=np.degrees(np.arctan2(pd.to_numeric(d.hc_x,errors='coerce')-125.42,198.27-pd.to_numeric(d.hc_y,errors='coerce')))
+    if 'spray' not in d: d['spray']=np.degrees(np.arctan2(pd.to_numeric(d.hc_x,errors='coerce')-125.96,204.0-pd.to_numeric(d.hc_y,errors='coerce')))
     for c in d.columns:
         if c not in('events','stand'): d[c]=pd.to_numeric(d[c],errors='coerce').astype(float)
     s=np.where(d.stand=='R',1.,-1.); d['pull']=-d.spray*s; d['inn']=-d.plate_x*s; d['hit']=d.events.isin(H)*1.; d['sq']=d.launch_speed/(1.2277*d.bat_speed+.2277*.9*d.release_speed)

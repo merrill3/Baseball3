@@ -5,7 +5,7 @@ def load(p):
     d=pd.concat([pd.read_csv(f,sep='\t',usecols=lambda c:c in W,low_memory=False) for f in sorted(glob.glob(p))],ignore_index=True)
     for c in W:
         if c not in('stand','events'): d[c]=pd.to_numeric(d[c],errors='coerce').astype(float)
-    d=d[(d.inplay==1)&(d.bunt!=1)&d.events.isin(['single','double','triple'])].dropna(subset=['hc_x','launch_angle','launch_speed']); x=d.hc_x-125.42; y=198.27-d.hc_y; d['far']=np.hypot(x,y)*2.495; d['dir']=np.degrees(np.arctan2(x,y))*np.where(d.stand=='R',-1,1); d['on']=d.far-d.hit_distance_sc; return d
+    d=d[(d.inplay==1)&(d.bunt!=1)&d.events.isin(['single','double','triple'])].dropna(subset=['hc_x','launch_angle','launch_speed']); x=d.hc_x-125.96; y=204.0-d.hc_y; d['far']=np.hypot(x,y)*2.391; d['dir']=np.degrees(np.arctan2(x,y))*np.where(d.stand=='R',-1,1); d['on']=d.far-d.hit_distance_sc; return d
 if __name__=='__main__':
     with Pool(4) as p: A=p.map(load,['/root/b3-audit/ruled/pitches-%d-*'%y for y in(2024,2025,2026)]+[a+'/pitches-*' for a in sys.argv[1:]])
     M,O=pd.concat(A[:3]),pd.concat(A[3:]); f=lambda v:'%6d %6.0f %6.0f %6.0f'%(len(v),*np.percentile(v,[20,50,80])) if len(v)>30 else '%6d      -      -      -'%len(v)

@@ -3,7 +3,7 @@ import pandas as pd,numpy as np,glob,sys; from multiprocessing import Pool
 W='pitch_type stand launch_speed launch_angle hc_x hc_y spray inplay bunt release_speed bat_speed attack_angle attack_direction'.split()
 def load(p):
     d=pd.concat([pd.read_csv(f,sep='\t',usecols=lambda c:c in W,low_memory=False) for f in sorted(glob.glob(p))],ignore_index=True)
-    if 'spray' not in d: d['spray']=np.degrees(np.arctan2(pd.to_numeric(d.hc_x,errors='coerce')-125.42,198.27-pd.to_numeric(d.hc_y,errors='coerce')))
+    if 'spray' not in d: d['spray']=np.degrees(np.arctan2(pd.to_numeric(d.hc_x,errors='coerce')-125.96,204.0-pd.to_numeric(d.hc_y,errors='coerce')))
     for c in W:
         if c not in('pitch_type','stand'): d[c]=pd.to_numeric(d[c],errors='coerce').astype(float)
     d['pitch_type']=d.pitch_type.replace({'KC':'CU'}); return d[(d.inplay==1)&(d.bunt!=1)].dropna(subset=['launch_speed','launch_angle','spray'])

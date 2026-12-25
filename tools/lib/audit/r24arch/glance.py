@@ -9,7 +9,7 @@ def load(p):
     d['pitch_type']=d.pitch_type.replace({'KC':'CU'}); return d[(d.inplay==1)&(d.bunt!=1)]
 with Pool(3) as p: d=pd.concat(p.map(load,['/root/b3-audit/ruled/pitches-%d-*'%y for y in(2024,2025,2026)]))
 print('columns',W); d=d[(d.bat_speed>=50)&(d.attack_direction.abs()<60)].dropna(subset=['launch_speed','launch_angle','attack_angle','hc_x'])
-d['attack_direction']*=-1; d['sq']=d.launch_speed/(1.2277*d.bat_speed+.2277*.9*d.release_speed); d['off']=d.launch_angle-d.attack_angle; d['pull']=np.degrees(np.arctan2(d.hc_x-125.42,198.27-d.hc_y))*np.where(d.stand=='R',-1,1)
+d['attack_direction']*=-1; d['sq']=d.launch_speed/(1.2277*d.bat_speed+.2277*.9*d.release_speed); d['off']=d.launch_angle-d.attack_angle; d['pull']=np.degrees(np.arctan2(d.hc_x-125.96,204.0-d.hc_y))*np.where(d.stand=='R',-1,1)
 T=['FF','SI','SL','CU','CH']; b=[-90,-60,-45,-30,-20,-10,0,10,20,30,45,60,90]
 print('share of the most exit speed the swing could give (median | 90th percentile), by launch less the bat\'s own angle; then how often balls land there')
 for lo,hi in zip(b,b[1:]):

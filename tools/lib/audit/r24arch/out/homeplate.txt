@@ -1,0 +1,12 @@
+caught flies, all free: home x 125.96 y 204.00 scale 2.3911 miss 0.48
+by park (30): x 125.85 to 126.04, y 203.72 to 204.24
+edges of fair hits meet at x 126.0 y 282.2; slopes 0.46 -0.44 (45 degrees = 1)
+grounders            old/new: mean 14.5/13.0 spread 28.8/23.3 pulled 15+ 0.595/0.567 oppo 15+ 0.173/0.159
+soft -20..10 60-75   old/new: mean 12.3/10.9 spread 27.1/23.6 pulled 15+ 0.554/0.525 oppo 15+ 0.196/0.182
+firm -20..10 95+     old/new: mean 13.2/12.1 spread 24.5/22.3 pulled 15+ 0.555/0.534 oppo 15+ 0.165/0.154
+liners               old/new: mean 5.3/5.1 spread 25.8/24.5 pulled 15+ 0.405/0.396 oppo 15+ 0.254/0.247
+flies                old/new: mean -2.5/-2.4 spread 25.8/24.6 pulled 15+ 0.284/0.277 oppo 15+ 0.351/0.344
+homers               old/new: mean 18.8/18.2 spread 22.6/21.9 pulled 15+ 0.684/0.678 oppo 15+ 0.118/0.116
+doubles              old/new: mean 11.2/10.8 spread 33.3/31.8 pulled 15+ 0.529/0.521 oppo 15+ 0.275/0.269
+doubles within 10 of the lines, share of doubles old L line 0.315 R line 0.227
+doubles within 10 of the lines, share of doubles new L line 0.306 R line 0.222
