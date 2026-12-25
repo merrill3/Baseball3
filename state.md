@@ -13254,3 +13254,15 @@ Merged. I checked MLB's choppers on the cache (13.3 % hits under -20 degrees; 13
 - **Why ours is missing:** the cost was in, and R2.2e took nearly all of it out (`SWING.pathSd`), because with it a Lift swing was worth too little. Our flies drop in too rarely (.204, MLB .259). So the cost comes back **after** the flies are mended, or uppercut hitters pay twice.
 - **Step 4b14** (Claude's default): right after 4b13, on its frozen point, so that packet 3's check covers both. Around the average swing, so the league's misses don't move; a flatter swing misses less. Gates: MLB's cost a degree, and Swing Path's worth in runs as MLB's.
 - **The gap scan:** `docs/overhaul/r24/gap-scan.md`.
+
+### 496d. Averages hide trade-offs: a test that sees only the ties (the owner's point, Dec 25, 2026, Korean time)
+- **The owner:** "we look only at averages, which tend to even out over the course of the league, hiding the pros and cons, good fits and bad fits. We need a better way to look for tradeoffs".
+- **Built and tried on today's engine** (`spotfake.py`; seeds 104 to 106, MLB 2024 to 2026; 350 plate appearances or more). Telling ours from MLB's with averages and spreads taken out: **hitters 0.73, pitchers 0.74.** Telling MLB 2024 from 2026: 0.49 and 0.53, so the test is sound. (Its first version leaked averages between the halves and read 0.18 there; mended.)
+- **What gives us away most** (r, MLB / ours):
+  - **A hitter's misses are one skill in ours:** down the middle with low slow pitches +0.43 / +0.74; pitchers' the same +0.24 / +0.59. MLB's players have holes of their own.
+  - **Hitting it hard doesn't help liners fall in:** exit speed with hits on liners +0.34 / 0.00.
+  - Hitters who miss also foul off more in ours (+0.47 / +0.72), and hit grounders harder (+0.16 / +0.47).
+  - Hitters who square it up have a steadier launch in MLB (−0.36 / −0.06).
+  - Pitchers: sinkers and four-seamers' kinds aren't as sharp: grounders with pop-ups −0.82 / −0.62.
+- 45 of 276 pairs for hitters and 23 of 300 for pitchers are past five errors. *This is today's engine; `k4` and 4b13 may move some.* The liners' line went to 4b13's chat.
+- **Where they go:** the full scan on 4b13's point sorts them. The owner's rule for big things MLB can't answer stands.

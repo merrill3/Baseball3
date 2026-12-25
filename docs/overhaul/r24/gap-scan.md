@@ -10,3 +10,14 @@
 - **Each gap gets a line in `map.md`** with a step, or a reason it is left. Nothing is fixed inside a scan.
 
 **When:** a full one on step 4b13's frozen point; again at 7c and in R's final review. A short one (only the traits a step touches) in every shipping step's last report.
+
+## Spot the fake (added Dec 25, 2026, after the owner: "we look only at averages, which tend to even out ... hiding the pros and cons, good fits and bad fits. We need a better way to look for tradeoffs")
+`tools/lib/audit/r24arch/spotfake.py`: each trait is turned into a player's rank inside the season, so **averages, spreads and shapes are gone and only the ties between traits are left.** A program then tries to tell our player-seasons from MLB's. 0.5: it can't. Whatever gives us away is a missing or extra trade-off, also one nobody thought to look for.
+
+**The scan has four layers:**
+1. **Spot the fake,** hitters and pitchers: the score, and the pairs of traits farthest from MLB's.
+2. **Prices:** what a trait goes with, the others held (the table above).
+3. **Fits:** the same player split by pitch, place, count and runners; and pitchers against hitters by kind. Is a weakness as narrow as MLB's?
+4. **Twins:** a handful of MLB kinds of player (the slap hitter, the all-or-nothing slugger, the sinkerballer), built by their traits in ours: do they win and lose the way MLB's do?
+
+A scan needs 3 or more seasons a side and takes about 2 minutes to play and half a minute to read.
