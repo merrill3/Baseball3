@@ -2,7 +2,7 @@
 import pandas as pd,numpy as np,glob,sys
 C=['game_pk','at_bat_number','events','des','stand','launch_speed','launch_angle','hc_x','hc_y','if_fielding_alignment','on_1b','on_2b','on_3b','outs_when_up','hit_location']
 d=pd.concat([pd.read_csv(f,usecols=C) for f in sorted(glob.glob(sys.argv[1]))]).drop_duplicates(['game_pk','at_bat_number']); d=d[~d.des.fillna('').str.contains('bunt')].dropna(subset=['launch_speed','launch_angle','hc_x'])
-d['sp']=np.degrees(np.arctan2(d.hc_x-125.96,204.0-d.hc_y)); d['hit']=d.events.isin(['single','double','triple']); d['err']=d.events.eq('field_error'); g=d[(d.launch_angle<10)].copy()
+d['sp']=np.degrees(np.arctan2(d.hc_x-126.0,205.0-d.hc_y)); d['hit']=d.events.isin(['single','double','triple']); d['err']=d.events.eq('field_error'); g=d[(d.launch_angle<10)].copy()
 A={'L':[38.45,19.55,-25.67,-4.71],'R':[31.84,6.24,-36.65,-18.21]}; g['far']=[min(abs(s-a) for a in A[b]) for s,b in zip(g.sp,g.stand)]; E=[0,2,4,6,8,10,60]
 print('alignment share:',g.groupby('stand').if_fielding_alignment.value_counts(normalize=True).round(3).to_dict())
 def row(n,x): h=x[x.launch_speed>=100]; print('%-44s'%n,' '.join('%.3f'%h[(h.far>=a)&(h.far<b)].hit.mean() for a,b in zip(E,E[1:])),' %.3f (%d) | errors near %.3f'%(h.hit.mean(),len(h),h[h.far<4].err.mean()))

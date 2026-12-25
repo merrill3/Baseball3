@@ -5,7 +5,7 @@ def load(p):
     d=pd.concat([pd.read_csv(f,sep='\t',usecols=W,low_memory=False) for f in sorted(glob.glob(p))],ignore_index=True)
     for c in W:
         if c not in('pitch_type','stand','events','home_team'): d[c]=pd.to_numeric(d[c],errors='coerce').astype(float)
-    d['pitch_type']=d.pitch_type.replace({'KC':'CU'}); d=d[(d.inplay==1)&(d.bunt!=1)&(d.home_team!='COL')].dropna(subset=['hc_x','launch_speed','launch_angle','hit_distance_sc']); d['pull']=np.degrees(np.arctan2(d.hc_x-125.96,204.0-d.hc_y))*np.where(d.stand=='R',-1,1); return d
+    d['pitch_type']=d.pitch_type.replace({'KC':'CU'}); d=d[(d.inplay==1)&(d.bunt!=1)&(d.home_team!='COL')].dropna(subset=['hc_x','launch_speed','launch_angle','hit_distance_sc']); d['pull']=np.degrees(np.arctan2(d.hc_x-126.0,205.0-d.hc_y))*np.where(d.stand=='R',-1,1); return d
 with Pool(3) as p: d=pd.concat(p.map(load,['/root/b3-audit/ruled/pitches-%d-*'%y for y in(2024,2025,2026)]))
 d['c']=np.floor(d.launch_speed/2)*1e6+np.floor(d.launch_angle/2)*1e3+np.floor(d.pull/15); T=['FF','SI','FC','SL','ST','CU','CH','FS']
 for n,a,b,v in(('liners 10 to 20 deg, 85+',10,20,85),('liners and flies 20 to 35 deg, 90+',20,35,90),('homers and near, 24 to 34 deg, 100+',24,34,100),('low liners 3 to 10 deg, 85+',3,10,85)):

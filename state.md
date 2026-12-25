@@ -15410,3 +15410,9 @@ Found while testing Gemini's idea (brought by the owner) that MLB's average spot
 - Left-handers' gap stays .10 in every row: we give up too few hits up the middle and in the first-base hole. Open.
 
 **Ruled** (Claude's defaults): the new home plate everywhere from here on; the second baseman at 11 degrees against right-handers, to be checked on 2024 and 2026; 4b18b refits on both. The joint build and the big test reread every MLB number by direction first.
+
+### 507c. One home plate for every tool: (126.0, 205.0), 2.375 ft a unit (the architect, Dec 25, 2026)
+The 4b18b session found the same mistake on its own, before 507b reached it, from about 46,000 caught balls (*its count; its `out/hc.txt`*): (126.0, 205.7), 2.366. As read before, 36 % of the first baseman's grounder outs lay in foul ground; with home moved, 1.0 %.
+- **Why two answers:** Savant's plot isn't quite to scale. Steep flies to 300 ft give y 203.8, long ones 206 (`r24arch/homeplate3.py`). The gap moves a grounder by a degree at most, at the lines.
+- **Ruled** (Claude's default): **(126.0, 205.0), 2.375**, both seasons' own fit in that session. It replaces 507b's point. `r24arch/` is mended and 507b's four scripts rerun: every finding holds (second baseman 10.7 +- 1.0; gap for right-handers .120 to .066; early soft and firm grounders +35 and +43). First baseman against right-handers 32.1 +- .6.
+- **Doubles by line** are gated on the corrected MLB numbers, same 15 % width; the old ones were misreadings. **505's and 506's** directions are reread by the joint build before any target is set.

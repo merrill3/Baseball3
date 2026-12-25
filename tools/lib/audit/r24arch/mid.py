@@ -4,7 +4,7 @@ import pandas as pd,numpy as np,glob,sys; from multiprocessing import Pool
 W='events stand launch_speed launch_angle hc_x hc_y spray inplay bunt on_1b outs_when_up'.split(); H=['single','double','triple']
 def load(p):
     d=pd.concat([pd.read_csv(f,sep='\t',usecols=lambda c:c in W,low_memory=False) for f in sorted(glob.glob(p))],ignore_index=True)
-    if 'spray' not in d: d['spray']=np.degrees(np.arctan2(pd.to_numeric(d.hc_x,errors='coerce')-125.96,204.0-pd.to_numeric(d.hc_y,errors='coerce')))
+    if 'spray' not in d: d['spray']=np.degrees(np.arctan2(pd.to_numeric(d.hc_x,errors='coerce')-126.0,205.0-pd.to_numeric(d.hc_y,errors='coerce')))
     for c in('launch_speed','launch_angle','spray','inplay','bunt'): d[c]=pd.to_numeric(d[c],errors='coerce').astype(float)
     d['hit']=d.events.isin(H)*1.; return d[(d.inplay==1)&(d.bunt!=1)&(d.launch_angle<10)]
 with Pool(4) as p: A=p.map(load,['/root/b3-audit/ruled/pitches-%d-*'%y for y in(2024,2025,2026)]+[a+'/pitches-*' for a in sys.argv[1:]])

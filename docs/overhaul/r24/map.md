@@ -224,7 +224,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | **The pitcher never covers first** unless two others are busy; the second baseman gets there late 89 % of the time: whoever arrives first should cover | 506g | the joint build |
 | **Exit speed, launch and spin from one collision** in place of a percentage; curves' patch hides offsets that are too wide | 506g | 4b15c opens with it |
 | **Outfielders pick grounders up 20 to 75 ft too deep** (doubles 1.78, triples .101 on `f3`); infielders too sure on hard grounders, and pay too much for throwing on the run on slow ones | 507, 507a | **4b18b**, now |
-| **MLB's directions were read from the wrong home plate** (grounders 23 degrees of spread, not 29); every MLB number by direction in 497 to 507 needs rereading, `checkpoints.py` too | 507b | **the joint build, before it sets a target; again at the big test** |
+| **MLB's directions were read from the wrong home plate** (grounders 23 degrees of spread, not 29); every MLB number by direction in 497 to 507 needs rereading, `checkpoints.py` too | 507b, 507c | **the joint build, before it sets a target; again at the big test** |
 | **Hard flies too alike in carry:** at 95 to 98 mph 5 % leave the park (MLB 8.7), at 107+ 91 (81.6) | 507 | the joint build's random carry; wind after R |
 | **Raw Power's three hidden parts** (owner's choice A): strength, snap, mechanics decide how it grows and fades, never a game's result | 506j, `adjusting.md` | 10 (swing length), 11 and 12 (who starts with what, aging) |
 | **Rundowns, backing up throws** | 506g | after R |

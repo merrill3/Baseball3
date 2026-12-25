@@ -8,7 +8,7 @@ def load(p):
     want=num+['events','inning_topbot','pitch_type','stand','zone','count','spray']; d=pd.concat([pd.read_csv(f,sep='\t',usecols=lambda c:c in want,low_memory=False) for f in sorted(glob.glob(p))],ignore_index=True)
     for c in num: d[c]=pd.to_numeric(d[c],errors='coerce').astype(float)
     if 'spray' in d: d['dir']=pd.to_numeric(d.spray,errors='coerce')
-    else: d['dir']=np.degrees(np.arctan2(d.hc_x-125.96,204.0-d.hc_y))
+    else: d['dir']=np.degrees(np.arctan2(d.hc_x-126.0,205.0-d.hc_y))
     d['pull']=np.where(d.stand=='R',-d['dir'],d['dir']); d=d.sort_values(['game_pk','at_bat_number','pitch_number'],kind='stable'); d['ev']=d.events.fillna('').astype(str); d['on']=d[['on_1b','on_2b','on_3b']].notna().sum(axis=1)
     a=d.groupby(['game_pk','at_bat_number'],sort=False).agg(b=('batter','last'),p=('pitcher','last'),inn=('inning','first'),tb=('inning_topbot','first'),o=('outs_when_up','first'),on=('on','first'),ev=('ev','last')).reset_index()
     x=a.shift(-1); same=(x.game_pk==a.game_pk)&(x.inn==a.inn)&(x.tb==a.tb); a['h']=a.ev.isin(HIT); a['r']=np.where(same,(1+a.on-(x.o-a.o)-x.on).clip(0,4),np.where((x.game_pk!=a.game_pk)&a.h,1,0)); a['hr']=a.ev=='home_run'; a['k']=a.ev.str.startswith('strikeout'); a['bb']=a.ev=='walk'
