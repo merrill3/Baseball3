@@ -14404,3 +14404,10 @@ python3 tools/lib/audit/r24-04b21/score21.py v1
 
 **4b22's plan changes before it starts** (`r24arch/uppershape.py`, *measured*). One SD of a hitter's swing angle, launch by how well the ball is met, worst to best fifth: **MLB +0.7, 1.8, 2.7, 3.3, 3.5 degrees; ours +4.7, 4.3, 4.0, 3.9, 3.7.** A square ball follows the bat's path; a mishit doesn't. Ours tilts them all, so steep hitters turn mishits into pop-ups. 500a's plan (2.5 degrees for every ball) had the average right and both ends wrong; it is the fault the owner keeps warning of. The brief is `04b22-steep-ball.md`, report 504, fresh seeds 489 to 496.
 
+### 502b. 4b22 stopped at its check: the cause holds, the lever I named doesn't (Dec 25, 2026, Korean time)
+**What was wrong:** the brief faded a steep swing's tilt by how far off centre the ball is met. The session's arithmetic on 347,000 balls: 5 of 9 lines stay out, and balls in the air come off softer. Ours are met badly *along* the bat, not off its centre. Nothing was played and no try is used; it is this step's first stop caused by planning.
+
+*Measured by the session, on MLB:* the pattern holds in all six places, each season and for the same hitter a year apart. 53 to 78 % of the extra exit speed in the air is *which* balls go there; about 1.0 of the 2.6 points of 95+ is the side of the field (steep hitters pull their flies).
+
+**Ruled (Claude's defaults):** (1) fade by the share of exit speed lost: yes, below zero only if MLB's is; (2) a small exit-speed gain for steep swings, cause unknown: **no.** 4b15's pulled flies should bring that part, and paying it twice would push homers and runs to their ceilings. So 95+ in the air moves from 4b22's gates to 4b15's, before any play; (3) a hidden launch trait of the hitter's own: yes. Without it hitters' mean launch would spread 3.2 degrees (MLB 4.25).
+

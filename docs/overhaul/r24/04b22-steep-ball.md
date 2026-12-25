@@ -45,3 +45,8 @@
 **Recorded, not gates:** the fifths of `steep.py`, all of them (steepest less flattest, wOBA: MLB +17, `v2` -5); worths with their parts; soft grounders' share (502's new break); soft flies' hits.
 
 **Report also:** all 114 checkpoints before and after on the older ruler, and spot the fake. If a gate can only be met without a cause, or two can't both hold, stop and write to the architect.
+
+## Ruled after the first check (502b; these win over the text above)
+1. **The tilt fades with the share of exit speed lost,** not with how far off centre the ball is met. It goes below zero only if MLB's worst-met tenth does; else it stops at zero. The result is also held to launch at the 10th, 50th and 90th in 100, which the lever isn't built on.
+2. **No extra exit speed for steep swings.** 95+ mph in the air is recorded (about +1.3 expected); the rest comes with pulled flies, in 4b15, whose gate it is (+1.9 to +3.5). Exit speed at 20 to 40 degrees stays a gate here.
+3. **A hidden launch trait,** from the player's id, growing with the exit speed lost; checked in the worst and best fifths.
