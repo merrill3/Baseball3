@@ -1,0 +1,2 @@
+# Where the doubles (and homers) are short: this step's told balls reweighted to MLB's, one thing at a time, through our own field (short15d.py with sim15e.py's play).   SCR=.. RULE=.. python3 short15e.py FIT.json ..
+import sim15e as E,sys,os; src=open(E.H+'/../r24-04b15d/short15d.py').read().replace('from sim15d import *','from sim15e import *').replace('p=d0p(dict(P0))','p=dict(E0)'); sys.path.insert(0,E.H); exec(compile(src,'short15d','exec'))

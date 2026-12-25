@@ -48,3 +48,16 @@ The place on the bat becomes: middle by type less c1 x what the swing says (`mea
 | 50+ fair; all in play | 8.0 to 8.7; 9.7 to 10.6 | 70 % |
 | Launch by height, all types within 3 | yes | 70 % |
 | Doubles, grounders | 1.34 to 1.42, .245 to .252: out | 80 % |
+
+**Read (`p1`, 901 to 903 so far; 904 at the end):** launch by height mended, all types within 3; fair balls at 50+ 8.5, in. But fouls came out 49.6 % of contact (told 52.1; `p0` told 51.6, played 51.0), so strikeouts fell to -.91: **out**. Balls under 60 mph 5.7 %: out. All balls at 50+ 11.0: just out, from caught fouls (4.4 %, MLB 3.5). Homers 1.106 in, triples in, direction gap 2.1 in.
+
+## Step 5, refit 1: the level of fouls. Before arm `p2` is played (fit q0: c1 held at .80; chance and exit losses refitted with fouls told 53.3 %, which `p1`'s offset makes 50.8 played)
+| 901 to 904 | Expected | Odds |
+|---|---|---|
+| Fouls, % of contact (MLB 50.8) | 50.3 to 51.3 | 70 % |
+| Strikeouts against `r11` | -.5 to .0: in | 65 % |
+| Homers | 1.07 to 1.13; in (1.104 or more) | 45 % |
+| 50+ fair; all in play | 8.0 to 8.6; 10.3 to 11.0 | 65 % |
+| Balls under 60 mph | 4.6 to 5.4 % | 60 % |
+| Launch by height, all types within 3 | yes | 70 % |
+| Doubles, grounders | 1.34 to 1.42, .246 to .254: out | 85 % |
