@@ -63,3 +63,35 @@ The order: 4 seasons first (104 to 107); if nothing is badly off, 8 more (108 to
 | runs | 4.40 | 4.35 to 4.55 | holds |
 | Range, Hands, Arm, Speed's worth | -11, -9, -7, -5 % of today's | a third | holds (measured on 26,000 balls) |
 | time of a game | about today's | 5 % | holds with speedlever.py (same games, ball for ball) |
+
+## Point 2 (`arms/p2.json`), the last setting, frozen before any season
+
+**What changed from point 1.**
+- Balls: more launch per inch with a stronger bend (launchK 19.66, launchCurve .272, launchPow 3.44), less loss for a small miss (offLoss .394, offPow 3.11), more discount under the ball (.666), the barrel's spread (bar.sd 3.95) and timing loss (.151) free. It gives more soft flies and fewer soft grounders.
+- Field: infielders going back lose .015 s a foot (`BALL.inBack`); outfielders stand 11 ft deeper than today, not 15; their random spot is 17 ft, not 21; their reads are .015 to .03 s later than point 1's.
+
+**How the numbers below were made.** 3,500 loose games of each point on the same teams and seeds, plus point 1's own step from loose games to seasons.
+
+| | MLB | gate | p1 played | p2 loose | p2 expected in play |
+|---|---|---|---|---|---|
+| grounders' hits | .269 | up to .285 | .281 | .278 | .282 |
+| liners | .643 | .633-.653 | .637 | .643 | .640 |
+| flies | .254 | .244-.264 | .235 | .241 | .242 (thin) |
+| pop-ups | .015 | .004 on | .001 | .006 | .005 |
+| choppers | .136 | up to .170 | .155 | .151 | .149 |
+| BABIP | .2907 | .287-.295 | .2887 | .2917 | .2915 |
+| doubles a team-game | 1.578 | 1.538-1.618 | 1.607 | 1.628 | 1.595 |
+| triples | .137 | .117-.157 | .133 | .106 | .128 |
+| homers | 1.14 | 1.10-1.18 | 1.159 | 1.150 | 1.165 (.02 either way) |
+| runs | 4.45 | 4.35-4.55 | 4.45 | 4.44 | 4.53 (thin) |
+| place: balls at 50+ deg, % | 10.4 | | 10.8 | 10.1 | 10.4 |
+| place: balls at 35-50, % | 11.2 | | 11.1 | 12.0 | 12.2 |
+| place: launch, 90th | 50.0 | | 51.5 | 50.2 | 50.8 |
+| place: grounders under 75 mph, % of balls | 9.6 | | 10.9 | 9.8 | 9.6 |
+| place: liners under 75, hits % | 51.5 | | 42.2 | 47.1 | 47.5 |
+| place: flies 75-90, hits % | 6.2 | | 9.9 | 8.7 | 8.6 |
+| flies under 75, hits % | 46.0 | | 25.4 | 36.7 | 37 |
+| flies under 75, % of balls | 2.9 | | 2.2 | 2.8 | 2.8 |
+
+Pitch lines I expect to be thin: ground balls by type (four-seamers, sinkers), order, splitters' homers. No plate-side lever but the lifts moved, so chases, misses and fouls should stay as in point 1.
+Seasons: seeds 108 to 115, once each.
