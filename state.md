@@ -13564,3 +13564,10 @@ On 104 to 106 `p2c` has every gate in: grounders .281, liners .639, flies .241, 
 - **So "Lift slightly better, sized to MLB" (the owner, Dec 11) stands, but its size was too big:** about +.05 runs an SD, not the +.19 that R2.2e fitted from an older table (+3.8 runs in 600 plate appearances). No sure bend: steep and flat are about as far from the middle.
 - **Ruled for 4b14 (Claude's default):** one SD of Swing Path stands for one SD of attack angle, as the spec names it: +2.5 points of misses. At Contact's price (.27 to .29 runs for 3.2 points) that costs about .22 runs an SD, which is just what `p2c` has too much. *Expected after it:* 0 to +.05.
 - *A mismatch to watch:* in MLB the angle explains only about 2.4 of a hitter's 4.4 degrees of launch (r .55). In ours Swing Path carries about 4.3 by itself. The rest in MLB is another trait. If homers for an SD go past +.27, that is the reason; it goes to step 11.
+
+### 496t. Ratings' worth is calibrated once, after the changes (the owner, Dec 25, 2026, Korean time)
+- **The owner,** on mending Velocity and Raw Power before 4b14: "Do we need to? We could calibrate it after the other changes are applied. I feel like calibratin too much at once is kinda canceling each other out?"
+- **So, from here to packet 3's big test:** a step puts in what is missing (a cost, a direction, a slice) at MLB's size and mends what it broke itself. What ten points of a rating are worth is **measured and written down after each step, not tuned.** One calibration of all of them follows at R2.5c, on the finished engine. This replaces 495d's and 498's worth limits as gates, Contact's stop line too.
+- *Claude's default, an alarm only:* a worth with the wrong sign, or under half or over twice MLB's, comes to the architect, since that means something is broken, not mis-sized.
+- Swing Path in 4b14 isn't an exception: the misses are a missing piece. Its size comes from MLB's misses; its runs are recorded.
+- Velocity (-.19) and Raw Power (+.45) on `p2c` stand as readings, whatever the added runs say.

@@ -27,10 +27,10 @@
 |---|---|
 | Misses for one SD of Swing Path, all pitches | +2.5, from +2.1 to +2.9 |
 | By place | the order of MLB's six, high fastballs and low slow pitches the most; none off by more than half |
-| Swing Path's worth in runs, one SD | +.05, from -.03 to +.13 (halfway between Lift's gain and Ground-ball's loss); homers +.19 to +.27 |
+| Swing Path's homers, one SD | +.19 to +.27. **Its runs are recorded, not a gate** (496t); expected 0 to +.05, MLB +.05 (.04) |
 | Every gate of 4b13's point | still in; flies .239 or more and no lower than `p2c` by more than noise |
 | The league's strikeouts, walks, homers, runs | inside 498's limits |
-| Contact's worth | not above `p2c`'s by more than noise |
+| Ten points of Contact, Velocity, Raw Power and Barrel | recorded, not a gate (496t); wrong sign, under half or over twice MLB's: message the architect |
 
 **If the cost makes a steep swing a bad deal** (flies still fall too seldom, 496p), don't shrink MLB's cost to hide it: report the size, what flies would have to do, and stop.
 
