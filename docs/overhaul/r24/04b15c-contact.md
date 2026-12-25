@@ -25,3 +25,22 @@
 **Not in this step:** which way weak grounders go (4b15d), the direction refit, game time, ratings' worth.
 **Seasons:** loose leagues 901 up only. 353 to 400, 425 to 472 and everything from 505 up stay unplayed. Never Montreal's park.
 **The report:** the verdict first, what failed next, defaults, what isn't verified, the next session's prompt. No model names. Commit and push after every part. Write to the architect early if two targets can't both hold.
+
+## Added while it ran (Dec 25, 2026; the architect; Claude's default): `sprayTop` may move here
+The session found that the side fouled and the level of fouls can't both hold while topped balls leave so far to the pull side. **Checked by the architect on other data** (fair balls, MLB 2025 against `g7` on 901 and 905, degrees to the pull side, average and 10/25/50/75/90th):
+
+| Launch | MLB 2025 | `g7` |
+|---|---|---|
+| under -40 | 12.3 (-22 -3 18 30 37) | 19.4 (-8 8 23 35 41) |
+| -40 to -20 | 15.7 (-19 5 21 31 38) | 20.5 (-4 10 24 35 41) |
+| -20 to -10 | 14.9 (-18 4 20 30 37) | 17.5 (-9 5 20 33 40) |
+| -10 to 0 | 13.2 (-21 -1 19 30 37) | 14.1 (-16 1 17 31 39) |
+| 0 to 10 | 10.6 (-24 -6 16 29 37) | 11.4 (-22 -4 15 30 38) |
+
+So the ruling:
+1. `SWING.sprayTop` may change in the copy, apart from `sprayLA` (balls hit under the centre fit MLB as they are: -.3 and -1.6 at 25 to 40 degrees).
+2. **Set it on this table** (launch under 0, all five percentiles), not on strikeouts, fouls or the side fouled. Those stay tests. If the table's best value isn't near 1.28, use the table's and say so.
+3. One number, one refit; no new shape or cap. Then 901 to 904, then 905 to 908 unseen.
+4. The gates don't move. Launch by height for cutters and four-seamers, high curves' pop-ups and grounders at 100 to 105 mph: report them as open misses if the refit doesn't bring them in; no extra number by type for them.
+5. Show beside the gates: balls at 95+ mph (42 to 43 %, MLB 39.6), curves' average launch (14.7, MLB 10.0) and doubles by line (the opposite side +12 to +21 %).
+6. Weak grounders by exit speed stay with 4b15d, which starts from this step's arm.
