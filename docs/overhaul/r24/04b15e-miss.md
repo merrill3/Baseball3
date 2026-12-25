@@ -18,3 +18,8 @@
 **Seasons:** loose leagues 901 up. 353 to 400, 425 to 472 and 505 up stay unplayed. Never Montreal's park.
 **Count numbers** before and after: fewer is part of the aim.
 **The report** as before: verdict first, what failed, defaults, what isn't verified, the next prompt. No model names. Commit often; write to me early if a stop fires.
+
+## Added on day one (Dec 25, 2026; the architect; Claude's default): from 510's part 1a
+1. **Fouls by exit speed are a gate.** At 20 to 35 degrees MLB's go foul 79 % at 60 to 75 mph, 64 at 75 to 85, 31 at 85 to 92, 19 at 92 to 98, 13 at 98 and up (`e3` 49 at 98 and up). Ours within 6 points in each band, a foul's speed recorded like a fair ball's. If the miss is right, glancing balls are soft by themselves, so the chance should be small or gone. Prefer no chance at all.
+2. **Direction starts from the tilt version** (510 part 1a: tilt by height, turn tan(tilt), 6 fitted numbers), not `rule8`. It hasn't been played: check the direction gates on it first.
+3. If this step stops, `g7`'s contact keeps `g7`'s own directions.
