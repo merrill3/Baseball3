@@ -62,3 +62,22 @@ The fits read 30 from an older saved file, so the bats pointed about 1.4 degrees
 | Balls at 20 to 40 degrees | 24.5 to 26 % (MLB 26.7) | 65 % |
 | Direction gates | both in | 80 % |
 | Played homers within .04 a team-game of what is told | yes | 65 % |
+
+## Before arm `e2` is played (fit m0)
+The fits stop at 4.0 to 4.13 homers told, with both direction gates in. `short15d.py`: with launch on MLB's shares the same balls give 4.45 to 4.5; exit speed and direction cost nothing. Short: balls at 20 to 40 degrees (23.7 %, MLB 25.2), too many from -20 to 0.
+| 901 to 904, no level refitted | Expected | Odds |
+|---|---|---|
+| Homers | 1.00 to 1.07: fails | 70 % |
+| Doubles | 1.33 to 1.43: fails | 70 % |
+| Hits on grounders | .243 to .255: fails (infield next) | 80 % |
+| Strikeouts against `r11` | -1.0 to +.3 | 60 % |
+| Direction gap, hard flies pulled | in, in | 75 % |
+
+## After `e2` and `roll15d.py` (before the refit): the arc is one-sided
+Every ball hit, not fair ones only: MLB's are topped more the farther out front they are met (launch less the bat's angle +22 at under 16 in, -16 past 44; -.70 to -1.17 an inch in every type). `bow` topped the deep ones too: it was fitted on fair balls, where the lines hide the rest. Same two numbers, from one side: `bow` x (inches out front past `bowat`) squared.
+| | Expected | Odds |
+|---|---|---|
+| Launch less the bat's angle by depth within 3 degrees at all eight depths | yes | 70 % |
+| Topped balls at -40 to -20 in play 45 % or less (53 now, MLB 39) | yes | 65 % |
+| Balls at 20 to 40 up by 1 point or more; homers told 4.25 or more | yes | 50 % |
+| Hard flies pulled falls (balls met deep are the ones under) | by 1 to 4 points | 60 % |
