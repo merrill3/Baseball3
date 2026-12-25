@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/user/Baseball3/tools/lib/audit/r24-04b15e/sim15e.py", line 58, in <module>
+    solve(v,p,R,n=5); y,b=C.nm(f,[p[k] for k in F],[ST[k]*(1 if r==0 else .4) for k in F],[90,60,60][r]); p.update({k:round(float(a),4) for k,a in zip(F,y)})
+                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Baseball3/tools/lib/audit/r24-04b15d/../r24-04b15c/sim15c.py", line 60, in nm
+    n=len(x0); X=[np.array(x0,float)]+[np.array(x0,float)+np.eye(n)[i]*st[i] for i in range(n)]; F=[f(x) for x in X]
+                                                                                                    ~^^^
+  File "/home/user/Baseball3/tools/lib/audit/r24-04b15e/sim15e.py", line 56, in f
+    return cost(play(v,q,R),M)
+  File "/home/user/Baseball3/tools/lib/audit/r24-04b15e/sim15e.py", line 41, in cost
+    c=D15.C.score({**o,'la':np.where(o['fair']>0,o['la'],o['el'])},M)['cost']; a,b=ocurves(o),curves(); return c+HW*((a[0]-b[0])**2).sum()*1e4+EW*((a[2]-b[2])**2*b[0]).sum()+EW*((a[3]-b[3])**2*b[0]).sum()*1e4*.1+QW*(D15.C.score(o,M)['eq'][5:]**2).sum()+PC*1e4*pcurve(o)
+                                                                                              ~~~~~~^^
+  File "/home/user/Baseball3/tools/lib/audit/r24-04b15e/../r24-04b15d/sim15d.py", line 32, in curves
+    if os.path.exists(f): return pd.read_pickle(f)
+                                 ~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/pickle.py", line 233, in read_pickle
+    return pickle.load(handles.handle)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+EOFError: Ran out of input
