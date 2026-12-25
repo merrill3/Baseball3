@@ -12978,3 +12978,22 @@ MLB 2024 to 2026, 718 hitter-seasons of 350 plate appearances or more, season av
 3. No "shorten up" dugout call: MLB shows no gain from it, and the pillars allow no per-pitch nudges.
 4. *Improved, kept for later:* clubs price Contact right, and the bargain is fit to a lineup or how it ages (12b looks at that); for prospects, "will the bat hold up against better pitching?" as a scouts' question, once minor-league data shows it.
 **Pinch hitters move up into M4b** (owner's choice, the same day: "Yup, move pinch hitting up to M4b"); they were parked until after the release. For M4b's plan check: computer clubs must pinch-hit too, and a hitter who comes off the bench does worse in MLB (to measure).
+
+### 495n. MLB's floor for Contact, and what to measure it by (the owner's questions, Dec 25, 2026, Korean time)
+*Measured, MLB 2024 to 2026* (`tools/lib/audit/r24arch/contact_floor.py`). Hitter-seasons of 50 plate appearances or more, by misses a swing:
+
+| Misses | Hitters | Share who bat 350+ times | wOBA |
+|---|---|---|---|
+| under 15 % | 92 | 65 % | .329 |
+| 15 to 20 | 233 | 52 % | .325 |
+| 20 to 25 | 434 | 53 % | .323 |
+| 25 to 30 | 437 | 45 % | .325 |
+| 30 to 35 | 284 | 34 % | .323 |
+| **35 to 40** | 81 | **12 %** | **.300** |
+| 40 and up | 33 | 9 % | .290 |
+
+- **There is a floor near 35 %.** Only 13 of 718 regular seasons are past it, and even fast bats there hit .326 against .346 to .361 below it. (Part-timers' misses are noisy.)
+- **It asks more of slow bats:** at 30 to 35 % slow swingers hit .300 and 14 % are regulars; fast ones .346 and 63 %.
+- **Measures, year to year for the same hitter:** misses a swing 0.88, misses for the pitches seen (type, place, speed, two strikes) 0.86, strikeouts 0.84, contact in the zone 0.82, that with bat speed taken out too 0.76, how far a miss misses by 0.75. Strikeouts go with misses at 0.90. How far a miss misses by is nearly its own thing (0.33 with misses).
+- *Claude's default:* Contact keeps being judged by misses a swing, for the pitches seen, with bat speed held. Strikeouts are a result, not the measure.
+- **For step 11:** the floor is a check on our hitters: regulars past 35 % misses about 2 %, and their results falling there as MLB's do.
