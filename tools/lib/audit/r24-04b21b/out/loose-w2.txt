@@ -1,0 +1,20 @@
+306 lines, same verdict 294 (96.1 %); out 10 and 12, both 5
+line                            first   second   band              
+j FF bottom in                  17.28    18.26   [None, 18.0] in > OUT
+j value CU                      -0.39    -0.39   [-0.35, 0.35] OUT both
+j homers CH                      2.83     2.89   [2.86, 4.26] out > in
+2 foul CU in                     1.30     0.88   [-1.27, 1.27] out > in
+2 foul SI off                    1.02     0.98   [-1.0, 1.0] out > in
+2 play FF off                    1.51     1.73   [-1.69, 1.69] in > OUT
+1 off SI                         1.70     1.00   [-1.55, 1.55] out > in
+m 2                              0.62     0.94   [-0.62, 0.62] OUT both
+t1 SL                            0.91     1.67   [-1.44, 1.44] in > OUT
+t2 FF                            0.17     0.50   [-0.39, 0.39] in > OUT
+6 ground FF                     35.36    35.38   [33.19, 35.23] OUT both
+g whiff SI                      14.03    14.28   [13.29, 14.06] in > OUT
+g whiff ST                      32.09    31.96   [30.85, 32.08] out > in
+g whiff CU                      32.45    32.50   [31.01, 32.37] OUT both
+g SP whiff SI                   13.52    13.94   [11.58, 13.82] in > OUT
+g use RP FF                     31.37    32.15   [29.44, 31.9] in > OUT
+s K                              6.29     6.39   [4.96, 6.23] OUT both
+inside but within .15 of half a band, second: 6 cells height (0.01), 6 cells place (0.02), j homers FS (0.02), 2 foul SI off (0.02), j pop-ups SL (0.03), j homers CH (0.04), g use SP FF (0.05), 2 play CU off (0.05), 4 in 0-0 (0.07), j misses (0.09), j launch FS (0.09), t1 CU (0.10), j order (0.11), j best FF launch (0.12), g whiff FC (0.12)
