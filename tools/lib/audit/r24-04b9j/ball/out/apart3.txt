@@ -1,0 +1,32 @@
+velocity +10 (1.50 mph); runs and LW a mph in the last two
+                   runs              LW               K              BB              HR           BABIP              EV            hard              GB              PU           whiff   runs/mph  LW/mph
+today     -0.316 (0.031)   -0.314 (0.039)   +2.591 (0.053)   +0.103 (0.009)   -0.046 (0.019)  -0.0007(0.0006)   -0.168 (0.040)   -0.008 (0.061)   +0.114 (0.152)   -0.101 (0.054)   +1.851 (0.062)   -0.210  -0.209  (4 seeds; base runs 4.69 K 20.9 HR 1.21 BABIP 0.286 EV 87.5)
+k2        -0.223 (0.014)   -0.216 (0.016)   +2.495 (0.045)   +0.094 (0.048)   -0.040 (0.007)  +0.0031(0.0010)   -0.082 (0.044)   +0.180 (0.101)   +0.724 (0.206)   -0.384 (0.066)   +2.017 (0.042)   -0.148  -0.144  (4 seeds; base runs 4.64 K 20.8 HR 1.13 BABIP 0.286 EV 88.9)
+b8        -0.238 (0.024)   -0.211 (0.016)   +2.549 (0.028)   +0.126 (0.021)   -0.037 (0.011)  +0.0025(0.0006)   -0.126 (0.015)   +0.060 (0.073)   +0.728 (0.094)   -0.458 (0.082)   +2.120 (0.051)   -0.158  -0.141  (4 seeds; base runs 4.61 K 20.8 HR 1.10 BABIP 0.286 EV 88.8)
+c0        -0.225 (0.047)   -0.257 (0.037)   +2.619 (0.065)   +0.019 (0.039)   -0.040 (0.020)  +0.0027(0.0015)   -0.085 (0.010)   +0.283 (0.072)   +0.805 (0.141)   -0.440 (0.036)   +2.185 (0.094)   -0.150  -0.171  (4 seeds; base runs 4.73 K 20.6 HR 1.16 BABIP 0.286 EV 89.4)
+c1        -0.280 (0.056)   -0.284 (0.016)   +2.726 (0.043)   -0.033 (0.039)   -0.035 (0.010)  +0.0012(0.0008)   -0.114 (0.011)   +0.133 (0.034)   +0.609 (0.163)   -0.341 (0.030)   +2.197 (0.017)   -0.187  -0.189  (4 seeds; base runs 4.69 K 20.6 HR 1.14 BABIP 0.285 EV 89.2)
+c2        -0.346 (0.053)   -0.350 (0.042)   +3.114 (0.060)   +0.183 (0.031)   -0.085 (0.005)  +0.0021(0.0021)   -0.201 (0.015)   -0.096 (0.057)   +0.721 (0.071)   -0.433 (0.059)   +2.232 (0.056)   -0.231  -0.233  (4 seeds; base runs 4.61 K 21.8 HR 1.13 BABIP 0.288 EV 89.2)
+rawPower +10 (1.72 mph); runs and LW a mph in the last two
+                   runs              LW               K              BB              HR           BABIP              EV            hard              GB              PU           whiff   runs/mph  LW/mph
+today     +0.202 (0.057)   +0.200 (0.059)   +1.653 (0.101)   +0.231 (0.066)   +0.197 (0.032)  +0.0013(0.0006)   +1.183 (0.037)   +3.980 (0.082)   -0.020 (0.081)   +0.051 (0.063)   +1.774 (0.089)   +0.117  +0.116  (4 seeds; base runs 4.69 K 20.9 HR 1.21 BABIP 0.286 EV 87.5)
+k2        +0.438 (0.023)   +0.430 (0.015)   +1.074 (0.062)   +0.175 (0.078)   +0.253 (0.015)  +0.0063(0.0007)   +1.266 (0.022)   +4.886 (0.073)   +0.704 (0.122)   -0.313 (0.025)   +1.477 (0.022)   +0.254  +0.249  (4 seeds; base runs 4.64 K 20.8 HR 1.13 BABIP 0.286 EV 88.9)
+b8        +0.417 (0.034)   +0.446 (0.036)   +1.117 (0.064)   +0.106 (0.022)   +0.261 (0.017)  +0.0073(0.0006)   +1.281 (0.043)   +4.836 (0.103)   +0.675 (0.083)   -0.414 (0.092)   +1.429 (0.005)   +0.242  +0.259  (4 seeds; base runs 4.61 K 20.8 HR 1.10 BABIP 0.286 EV 88.8)
+c0        +0.419 (0.043)   +0.426 (0.024)   +1.168 (0.042)   -0.025 (0.115)   +0.275 (0.012)  +0.0072(0.0006)   +1.256 (0.023)   +5.085 (0.058)   +0.831 (0.062)   -0.547 (0.046)   +1.455 (0.027)   +0.243  +0.247  (4 seeds; base runs 4.73 K 20.6 HR 1.16 BABIP 0.286 EV 89.4)
+c1        +0.326 (0.024)   +0.340 (0.011)   +1.456 (0.082)   -0.015 (0.066)   +0.243 (0.009)  +0.0065(0.0016)   +1.236 (0.037)   +4.894 (0.047)   +0.859 (0.155)   -0.534 (0.047)   +1.760 (0.058)   +0.189  +0.197  (4 seeds; base runs 4.69 K 20.6 HR 1.14 BABIP 0.285 EV 89.2)
+c2        +0.377 (0.023)   +0.350 (0.029)   +1.310 (0.087)   +0.206 (0.038)   +0.245 (0.013)  +0.0045(0.0009)   +1.186 (0.023)   +4.640 (0.109)   +0.776 (0.138)   -0.392 (0.047)   +1.682 (0.063)   +0.218  +0.203  (4 seeds; base runs 4.61 K 21.8 HR 1.13 BABIP 0.288 EV 89.2)
+velocity, runs a team-game for a mph
+  MLB        total -0.138 = homers -0.077, strikeouts -0.084, walks +0.014, the rest +0.009   (homers a game -0.056, strikeouts +0.95 points)
+  today      total -0.210 = homers -0.042, strikeouts -0.153, walks +0.008, the rest -0.024   (homers a game -0.030, strikeouts +1.73 points)
+  j4         total -0.116 = homers -0.019, strikeouts -0.130, walks -0.002, the rest +0.035   (homers a game -0.014, strikeouts +1.47 points)
+  k2         total -0.146 = homers -0.037, strikeouts -0.147, walks +0.008, the rest +0.030   (homers a game -0.027, strikeouts +1.66 points)
+  c0         total -0.161 = homers -0.036, strikeouts -0.154, walks +0.002, the rest +0.028   (homers a game -0.026, strikeouts +1.75 points)
+  c1         total -0.188 = homers -0.032, strikeouts -0.161, walks -0.003, the rest +0.007   (homers a game -0.023, strikeouts +1.82 points)
+  c2         total -0.232 = homers -0.078, strikeouts -0.183, walks +0.015, the rest +0.015   (homers a game -0.057, strikeouts +2.08 points)
+rawPower, runs a team-game for a mph
+  MLB        total +0.168 = homers +0.163, strikeouts -0.099, walks +0.018, the rest +0.087   (homers a game +0.118, strikeouts +1.12 points)
+  today      total +0.117 = homers +0.157, strikeouts -0.085, walks +0.017, the rest +0.028   (homers a game +0.114, strikeouts +0.96 points)
+  j4         total +0.241 = homers +0.204, strikeouts -0.051, walks -0.000, the rest +0.088   (homers a game +0.148, strikeouts +0.58 points)
+  k2         total +0.252 = homers +0.202, strikeouts -0.055, walks +0.013, the rest +0.092   (homers a game +0.147, strikeouts +0.62 points)
+  c0         total +0.245 = homers +0.219, strikeouts -0.060, walks -0.002, the rest +0.087   (homers a game +0.159, strikeouts +0.68 points)
+  c1         total +0.193 = homers +0.194, strikeouts -0.075, walks -0.001, the rest +0.075   (homers a game +0.141, strikeouts +0.84 points)
+  c2         total +0.211 = homers +0.196, strikeouts -0.067, walks +0.015, the rest +0.067   (homers a game +0.142, strikeouts +0.76 points)
