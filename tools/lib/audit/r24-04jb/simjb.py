@@ -10,7 +10,8 @@ def oev(o): return np.array([wq(o['ev'][m],o['fair'][m]+1e-9,EQ) for a,b in zip(
 import inspect; src=inspect.getsource(E.play).replace("keep=1-np.minimum(.95,v['sq']*p['lk']*np.exp(np.array(p['ls'])[t])*(1-np.minimum(1,e/e0))*np.where(b<0,1+p['over'],1))","keep=(1-np.minimum(.95,v['sq']*p['lk']*(1-np.minimum(1,e/e0))**p['lp']))*np.where(b<0,1-np.minimum(p['em'],v['sq']*p['eo']*np.maximum(-b,0)**p['ep']),1)"); assert "p['eo']" in src
 if __name__=='__main__' or 1: exec(src,E.__dict__); play=E.play
 E0.update(eo=.11,ep=1.2,em=.17,lp=1.)
-def costjb(o,M): q,w=oev(o); Q_,W=mev(); g=(q-Q_)**2; return E.cost(o,M)+EU*(np.sqrt(W/W.sum())[:,None]*np.minimum(g,150)*np.array([.6,1,1.4,1,.6])).sum()
+OFF=float(os.environ.get('OFF',0)); WQ=np.array([float(x) for x in os.environ.get('WQ','.6 1 1.4 1 .6').split()])   # OFF: how much softer a ball is played than told (mph)
+def costjb(o,M): o={**o,'ev':o['ev']-OFF}; q,w=oev(o); Q_,W=mev(); g=(q-Q_)**2; return E.cost(o,M)+EU*(np.sqrt(W/W.sum())[:,None]*np.minimum(g,150)*WQ).sum()
 def evshow(o):
     q,w=oev(o); Q_,W=mev(); print('exit speed by launch less bat, 5 25 50 75 95th, MLB | ours | share MLB ours')
     for a,b,x,y,u,z in zip(EB,EB[1:],Q_,q,W,w): print('%4d %4d'%(a,b),' '.join('%5.1f'%k for k in x),'|',' '.join('%5.1f'%k for k in y),'| %4.1f %4.1f'%(100*u,100*z))

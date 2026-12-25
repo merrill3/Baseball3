@@ -45,3 +45,18 @@
 | Fair balls under 60 mph under 5 % | 4.6 to 5.5 | 45 % in |
 | Direction gap under 2.5 | 1.9 to 2.4 | 75 % |
 | Homers by side against MLB's own balls (5.9 12.2 31.3 41.8), 15 % | other side out (8.5), three in | 60 % |
+
+**Read (`q1`, 901 to 904):** in: the miss (.9), doubles 1.559, direction gap 1.94, hard flies pulled 36.0, balls under 60 mph 4.2 %, pop-ups' exit speed (70 and up: 79 mph, MLB 82; `p3` 60). Out by a little: homers 1.067, triples .1135, grounders .260, 50+ fair 7.77 and all 9.58. Runs 4.10 (I told 4.40 to 4.65: wrong; `p4` has it too). Why: fouls 51.9 % (MLB 50.8, told would play lower), and balls at 0 to 30 degrees leave 1 mph softer in the upper half than MLB's (100+ mph: 32 %, MLB 38). Played balls are .5 mph softer than told ones.
+
+## The contact's one refit, and the infield's: arm `q2` (fit `v0`)
+Aimed past what `q1` measured: fouls told 1.1 points fewer, fair 50+ .5 more, exit speed told .5 mph softer than MLB's is matched. Nothing is aimed at homers. `hot` .27 to .285, `onRun` .0155 to .0165, `dareBat3` .08 to -.05.
+| 901 to 904 | Expected | Odds |
+|---|---|---|
+| Homers | 1.09 to 1.15 | 65 % in |
+| Doubles | 1.54 to 1.62 | 80 % in |
+| Triples | .122 to .145 | 65 % in |
+| Hits on grounders | .264 to .273 | 75 % in |
+| 50+ fair; all | 7.9 to 8.4; 9.8 to 10.3 | 70 % in |
+| Direction gap | 1.9 to 2.2 | 85 % in |
+| Under 60 mph | 4.0 to 4.6 % | 85 % in |
+| Runs (4.35 to 4.54) | 4.18 to 4.35: out | 65 % |
