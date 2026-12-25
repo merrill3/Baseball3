@@ -13272,3 +13272,13 @@ Step 4b13's chat split each gap between MLB's hits and ours into the balls and t
 - **Hits by class** within .010. **Pop-ups** 4 in 1,000 or more (aim 7.5). **Doubles** 1.578 ± .04 and **triples** .137 ± .02 a team-game, on MLB (my "no farther than today" loosened: today was the wrong ruler). **BABIP** .287 to .295 (MLB .2907).
 - **Free to move:** the glove's height, the bounce, the grass, the path's sampling, the fielders' read, glove and spots (by who bats first), and last the launch per inch, with every line of the swing held.
 - 🚩 **Grounders' pull** (past 20 degrees to the pull side 31 %, MLB 51 %; +18 hits in 1,000 grounders): not here. The owner closed that goal on Dec 20 (goal B, 409), so reopening is theirs.
+
+### 496f. Pulled grounders reopened; whole shapes read (the owner, Dec 25, 2026, Korean time)
+- **The owner:** "Yup, reopen pulled grounders, keep going ... Keep being vigilant for what we've missed because we just look at averages and not the full story(distribution)". **Goal B (409) is open again as step 4b15,** after 4b14, measured first. *Claude's default:* a fresh count of two tries (no try was ever used on it).
+- **Shapes** (`shapes.py`; today's engine, seeds 104 to 106, MLB 2024 to 2026):
+  - **Right:** runs, hits, homers, strikeouts, walks and pitches in a team-game, runs in a half-inning, hits and strikeouts in a player's game. Spreads and both tails are MLB's.
+  - **A hitter's own swings are too alike:** bat speed less their own usual spreads 3.8 mph, MLB 4.9; the slowest 1 % are 9 mph under, MLB's 15. Ours have almost no emergency hacks. *Hypothesis:* those soft swings are also where MLB's soft flies and bloops come from (4b13's "too few soft flies").
+  - **The hardest balls are too hard:** 99th percentile 113.5 mph, MLB 110.8; liners 115.4 and 112.3. Known, better in `k4`.
+  - **Homer hitters are too alike:** spread 1.13 points, MLB 1.40; the best 1 % at 6.0 %, MLB 7.3. Step 12 (stars).
+  - **Pitchers' walks too far apart:** spread 2.60 points, MLB 1.89; the worst at 15.3 %, MLB 11.9 (350 batters or more; clubs may also keep a wild pitcher longer than MLB's do).
+  - **Fastballs too slow, a plain average:** four-seamers 93.4 mph, MLB 94.3 in 2024 and 94.8 in 2026. Missed until now.

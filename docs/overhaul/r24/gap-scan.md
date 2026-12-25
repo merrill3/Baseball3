@@ -21,3 +21,5 @@
 4. **Twins:** a handful of MLB kinds of player (the slap hitter, the all-or-nothing slugger, the sinkerballer), built by their traits in ours: do they win and lose the way MLB's do?
 
 A scan needs 3 or more seasons a side and takes about 2 minutes to play and half a minute to read.
+
+**Fifth layer: whole shapes** (Dec 25, 2026, the owner: "the full story(distribution)"). `shapes.py`: the full curve, ours beside MLB's, for a ball, a swing, a pitch, a plate appearance, a half-inning, a team-game and a player-season: mean, spread, both tails, and the gap in shape beside how much MLB's own seasons differ. About 15 seconds. **Every shipping step's report prints it before and after.**
