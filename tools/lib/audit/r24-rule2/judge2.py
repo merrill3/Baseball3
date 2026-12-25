@@ -22,4 +22,4 @@ if __name__ == '__main__':
     print('PASSES' if ok else 'FAILS', '| gates out %d of %d, guards out %d of %d (allowed %d), the widest %.1f allowances (allowed %.1f)' % (len(g), sum(q[1] == 'gate' for q in o), len(u), sum(q[1] == 'guard' for q in o), R['guards_out'], w, R['guard_size'])); print('not read:', n)
     sh = lambda q: '%-38s ours %8.4g (+-%.2g)  MLB %8.4g  allowed %7.3g  x %5.1f' % (q[2], q[3], se.get(by[q[2]]['keys'][0], np.nan) if by[q[2]]['op'] in ('level', 'one') else np.nan, q[4], q[5], q[0])
     print('\nGATES'); [print('OUT ' if abs(q[0]) > 1 else '    ', sh(q)) for q in o if q[1] == 'gate']; print('\nGUARDS OUT'); [print('    ', sh(q)) for q in sorted(u, key=lambda q: -abs(q[0]))]
-    print('\nRECORDED'); [print('     %-38s ours %8.4g  MLB %s  %s' % (x['id'], m.get(x['keys'][0], np.nan), x.get('number'), x['later'])) for x in R['lines'] if x['kind'] == 'recorded']
+    print('\nRECORDED'); [print('     %-38s ours %8.4g  MLB %s  %s' % (x['id'], m.get(x['keys'][0], np.nan) if x.get('op') != 'worst' else max(abs(m.get(k, np.nan) - x['center'][k]) for k in x['keys']), x.get('number'), x['later'])) for x in R['lines'] if x['kind'] == 'recorded']

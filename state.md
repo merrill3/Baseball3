@@ -13937,3 +13937,46 @@ Levers whose note (or the report behind it) says they were set off MLB's or the 
 | Four-seamers at 98+ less under 92, misses, points | 10.6 | 11.7 |
 
 - **So two of the reader's three faults aren't in our engine. The third is, for left-handed hitters only:** they lose too little against left-handed pitchers. Right-handed hitters are right. That goes to 4c, whose question becomes *why left on left isn't hard enough*.
+
+## 501c. Rule 2.1: the trials hold, `p2c` still fails, and one of the reader's three faults still gets through (Dec 25, 2026; a cloud session on `claude/r24-rule-1`)
+**Verdict: `p2c` fails version 2.1 too:** 5 of 24 gates out, 39 of 261 guards (13 allowed), the widest 6.1 allowances (1.6 allowed). The file is `tools/lib/audit/r24-rule2/rule2-1.json`; `rule2.json` is unchanged. Limits and trials were committed (`dd46d20`) before `p2c` was read by them. No game was played.
+
+**What failed first**
+- **The reader's "third time through at a lower price" still passes 85 % of the time** (trial A). MLB's own six seasons run from 13 to 27 points, so the guard sees only a loss of about 45 % or more; this fault takes about 40 %. I didn't narrow it to catch the fault.
+- **"The hand stops mattering" passes until 7c,** as planned: its lines are only recorded. The wOBA platoon lines can't catch it even then (left 24, MLB 27). A line I added does: misses, same hand less opposite hand (-.1, MLB 1.3 ± .4).
+- "A fastball's speed stops mattering" is caught every time (1.5 points, MLB 10.6 ± 2.6).
+
+| Trial | MLB's numbers | Drifting as a season does |
+|---|---|---|
+| No fault, passes | 100 % | 81 % (2.0: 84) |
+| The five planted faults; walks +1 point; runs +5 % | 0 % | 0 % |
+| Reader: hand / third time / speed | 100 / 85 / 0 % | 81 / 65 / 0 % |
+| The same with the platoon lines as gates (7c) | 0 / 2 / 0 % | 0 / 23 / 0 % |
+
+*At 7c the third-time fault falls mostly on the platoon line, a side effect of the shuffle, so that isn't a real catch.*
+
+**What changed, and what it does to `p2c`.** `p2c` had been seen once by 2.0, so every change came after that. Each has its own reason:
+
+| Change | Why | `p2c` |
+|---|---|---|
+| Walks 8.31 ± .74 → **8.11 ± .43** (2024-25) | no challenges in our game | tighter; in both times (8.40) |
+| Misses low, just off 1.35 ± 4.08 → **.21 ± 1.47**; just in .67 ± 2.23 → **.07 ± 1.17**; the called zone (17 lines) | the same | tighter; in both times |
+| Four-seamers at the bottom ± 1.70 → **± 1.28** | counted chance | tighter; out both times (17.4, MLB 9.8) |
+| Fouls by type weighted by contact, ± 1.29 → **± .77**, a guard | rare types counted as much as four-seamers | still out (.96) |
+| Pop-ups' hits, a guard | 5 against 14.6 per 1,000 is few hits | still out |
+| **Worst type's run value, recorded for step 6** | hanging curves come there | **the only one that takes a failure away** (.33, limit .25); the average stays a gate and holds |
+
+- **Do the numbers support .4 for walks? Yes, .43:** twice the spread of 2021 to 2025. From 2024 and 2025 alone it would be .30, but two seasons are too few to size a spread.
+- **Today's engine on misses low:** just off fails (-1.4, limit from -1.3), barely; just in holds (-.8, limit -1.1). It is a little off, not badly.
+- **`p2c` on the new lines** (501b's figures): second time +8, third less first +16, speed 11.7, all in. Left platoon 12 (MLB 27 ± 13) would fail as a gate at 7c.
+- **New guards, MLB:** double plays .725 ± .024 a team-game, reached on errors .217 ± .027, the home side's edge 7.8 ± 5.0 wOBA points.
+
+**Not read:** steals (the caches have no such event); for `p2c`, double plays, errors, the home edge and misses by hand (its pitch folders aren't here; `dug2.py` reads them from any season folder).
+
+**Claude's defaults:** six seasons for the two starter lines, three for the rest; third less first instead of third less second (steadier); the new lines at 2.5 spreads; 13 guards allowed by the same formula as before, the widest now 1.6 (was 1.7).
+
+**Not verified:** the faults are my own shuffle of 2025, not the reader's code; each is one draw. `test.js`, `gametest` and the boot check weren't run (`js/` is untouched).
+
+**How to test** (seconds, in `tools/lib/audit/r24-rule2/`): `python3 judge2.py out/val/p2c.json out/hits-p2c.json out/dugout-p2c.json --rule rule2-1.json`; the trials: `python3 trial2.py rule2-1.json out/val ../r24-04b13/out/noise.txt 500` (add `7c` for the platoon gates).
+
+**Next:** the architect accepts 2.1 or not, and says whether the third-time fault may stay open. My pick: leave it open and record it at 7c, since MLB's own seasons can't settle it. Prompt: *"Read CLAUDE.md and `state.md` 501c, then run `dug2.py` on the next arm's season folders and judge it by `rule2-1.json`. Play no season; change nothing in `js/`."*

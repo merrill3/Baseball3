@@ -68,7 +68,7 @@ GUARDS OUT
      j best launch FC                       ours    15.41 (+-0.18)  MLB     13.4  allowed    1.99  x   1.0
 
 RECORDED
-     run value by type, worst               ours -0.09532  MLB 0  step 6 (hanging pitches): curves
+     run value by type, worst               ours   0.4006  MLB 0  step 6 (hanging pitches): curves
      j worth                                ours      nan  MLB None  R2.5c (prices); the alarm of plan-review.md rings till then
      k looking                              ours    4.746  MLB 5.2852  4b11, inside 4c (called third strikes off the outside edge)
      g HBP%                                 ours     1.22  MLB 1.1196  4b10 (inside pitches)

@@ -102,7 +102,7 @@ GUARDS OUT
      j homers SI                            ours    2.741 (+-0.028)  MLB    3.058  allowed   0.315  x  -1.0
 
 RECORDED
-     run value by type, worst               ours   0.0152  MLB 0  step 6 (hanging pitches): curves
+     run value by type, worst               ours   0.3816  MLB 0  step 6 (hanging pitches): curves
      j worth                                ours      nan  MLB None  R2.5c (prices); the alarm of plan-review.md rings till then
      k looking                              ours    4.799  MLB 5.2852  4b11, inside 4c (called third strikes off the outside edge)
      g HBP%                                 ours    1.218  MLB 1.1196  4b10 (inside pitches)
