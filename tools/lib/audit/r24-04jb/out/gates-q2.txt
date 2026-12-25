@@ -1,0 +1,28 @@
+q2 901-904 | K in pairs +0.02 (0.06) | hr 1.1394 doubles 1.5587 triples 0.1388 | hits on grounders 0.2681 | runs 4.23 avg 0.2304 walks 8.64 | K 22.37
+   50+: all in play 9.8877, fair 7.9863, caught fouls 3.97 % (MLB 3.5) | balls in play a season 123860 | fair at 20 to 35 19.7 % (21.0)
+   homers for 100 at 20 to 35, other side, center, pull 15 to 25, past 25 (MLB 7.5 10.8 31.2 42.5): 9.1 11.7 29.9 41.5 | all 4.65 for 100 fair
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/pickle.py", line 220, in read_pickle
+    with get_handle(
+q2:901-904 blur 0.5
+  all hit                0.1   1.7   7.4  14.6  21.8  25.6  21.8   6.8   0.2
+     less MLB           -0.0   0.4  -0.4   0.2  -0.9   0.7   0.7  -0.7  -0.0
+  in play                3.7   8.3  27.1  60.3  78.9  58.7  22.5   6.1   1.5
+  most off, one inch: 0.9 (gate 2)
+  middle, spread by type, MLB / ours: FF 1.31 1.18 / 1.27 1.17 | SI 0.36 1.41 / 0.42 1.41 | FC 0.56 1.39 / 0.54 1.39 | SL 0.14 1.40 / 0.13 1.42 | ST 0.35 1.39 / 0.31 1.42 | CU -0.35 1.36 / -0.22 1.41 | CH -0.04 1.37 / -0.09 1.38 | FS -0.21 1.38 / -0.21 1.38
+MLB    10.41 |  4.79 |  0.00 | 88.39 | 39.6 | 1.56 | 43.9 | 25.28, 0.00 | 50.83, 0.00; 50.5 50.6 51.3
+q2      9.89 |  4.02 |  4.87 | 89.40 | 40.5 | 1.89 | 43.2 | 25.09, 1.25 | 51.62, 2.66; 50.6 50.8 53.1
+launch a foot (within 3)    MLB     9.8   12.5   10.4   11.6    9.1    6.8    9.4    8.7
+                            q2     11.1   13.0   11.9    8.3    5.7    5.4    5.9    6.1
+exit less the average       MLB   +2.24  +0.70  -0.63  -1.10  -2.80  -0.85  -2.44  -1.80
+                            q2    +1.08  +0.78  +1.11  -0.35  -1.81  -2.25  -1.51  -1.63
+  SL MLB    6.9   10.4   15.2   18.7   21.6   21.5 
+  SL q2     6.5    8.3   11.3   12.7*  15.4*  16.3*
+  CU MLB    5.5    7.1    9.2   12.0   10.3   15.9 
+  CU q2     6.8    7.4    9.4   10.9   10.6   17.2 
+  CH MLB    6.7    9.1   12.9   15.3   16.5   16.2 
+  CH q2     4.4    5.9    6.6*   8.5*   8.4*  11.5 
+launch at the 10 25 50 75 90th by type and height, average gap in degrees (weighted by MLB's balls):
+  q2     2.2   1.7   1.8   2.4   3.1  worst cell of 1,500+ MLB balls: CH 2.9 ft, -11 at the 90th
+q2 901-904 | gap 1.90 (gate 2.5), weighed by balls 1.78 | 95+ at 20 to 40 pulled 15+ 35.8 (35 to 39), other 23.7 (21.2)
+   gap of each band [1.9 2.1 2.1 1.9 2.1 1.5 1.1 2.6]
+   under 60, launch under 10 -24/-6/15/31/39 (2.3%) | 10 to 40 -33/-18/3/23/35 (0.9%) | 40+ -37/-25/-5/17/33 (0.6%)
