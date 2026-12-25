@@ -13813,3 +13813,10 @@ The review: `docs/overhaul/r24/plan-review.md`. *Checked by the architect:* the 
 - *Two of the faults it found were the architect's own of the same day:* the lever and the seeds in 4b14's brief.
 
 **The order now:** 4b14 with 4b17 · 4b19 · 4b20 · 4b15 with 4b18 · the big test, read by the new rule · an independent reader · the build.
+
+### 496w. Balls curve, and the real fair and foul rules (the owner, Dec 25, 2026, Korean time)
+- **The owner's choice:** "Yup, add the curve and real foul rules, keep going." It joins 4b15 with 4b18.
+- **Today** (`ball.js`, `flight`): a ball flies and rolls straight (`Math.abs(c.sp) <= 45` at the bat decides fair), so nothing crosses a line.
+- **To build:** sideways curve in the air (sidespin) and, if it can be sized, on the ground. Fair or foul by the rules: a grounder by where it is as it passes first or third, or where it is touched or stops before the base; a fly by where it first lands or is touched past the bases; a homer by the side of the pole. The game view draws the curved path. `p[1], p[2]` and all code that assumes one direction (fielders' reads, walls, `ux`, `uy`) must follow the ball's own place.
+- **The owner's hypothesis:** "Im pretty sure no ball curving is the reason we lack double and triples down the line." **To test, not assumed.** Doubles a team-game (498, part 5): pull line MLB .67, ours .34, ours with MLB's directions .58; other line .26, .13, .12. So where balls are hit covers about .24 of the pull line's .33, and nothing of the other line's .13. *Two cautions:* MLB's directions are read from where a ball was fielded, so they already hold some curve; and curve also takes balls foul. Triples in all are right (.140, MLB .137); by line they are unread.
+- **The test:** the same balls with curve off and on, directions fixed at the bat, doubles and triples by line, before anything is fitted. The foul share is a guard. Split the step in two if it is too much for one packet (rules and curve first, then direction and spots).
