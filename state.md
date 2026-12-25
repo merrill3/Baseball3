@@ -15125,3 +15125,6 @@ From Savant's positioning page, 2024 to 2026, about 540,000 plate appearances (`
 5. **Weak grounders are pulled too much** (`r11`: 20 degrees under 75 mph, MLB 11). "A mishit slides off" was fitted and came out with the wrong sign (506).
 6. **Hitters chase changeups too little** (31.2 %, MLB 33.7), not because of where they land (505c).
 **Where they go:** 1, 2, 3, 4 and 5 are read together at the start of 4b15c (how slow pitches are mishit, *a guess that they share a cause*); 6 stays with 4b20.
+
+### 506f. The pitch's own spin on the batted ball: real, too small to build (the owner's idea, Dec 25, 2026, Korean time)
+MLB 2024 to 2026 (`r24arch/pitchspin.py`): balls of the same exit speed, launch and direction, by pitch type. Off curves, hard flies near homer distance go 1.5 ft farther than average and off four-seamers .8 shorter: the direction physics gives (a curve already turns the way backspin does), 2 ft in all. Liners off curves fall 3 to 4 ft short, the other way. **The pitch's type explains .2 to .4 % of the 15 to 24 ft by which like balls differ;** inside a type, its spin rate moves carry by less than 1 ft an SD. **Not built** (Claude's default). It reads carry only; what the pitch does to launch and exit speed is already fitted by type. For 4b15c.
