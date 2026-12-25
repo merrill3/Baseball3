@@ -1,0 +1,19 @@
+mean and spread, inches, 2025 | 2026                         share of balls hit that stay in play at -2 -1 0 1 2 3, 2025 / 2026
+all fair  0.28 0.94 foul  0.83 1.77 hit  0.56 1.45 all swings  0.42 2.16 | fair  0.29 0.92 foul  0.81 1.75 hit  0.56 1.44 all swings  0.42 2.15
+      in play 13 60 83 66 18  2 / 11 58 82 66 17  2
+FF  fair  0.61 0.88 foul  1.82 1.13 hit  1.31 1.19 all swings  1.77 1.52 | fair  0.62 0.85 foul  1.80 1.12 hit  1.30 1.17 all swings  1.77 1.52
+      in play 18 68 88 65 16  2 / 14 65 87 65 16  2
+SI  fair  0.13 0.93 foul  0.60 1.79 hit  0.35 1.42 all swings  0.37 1.84 | fair  0.14 0.91 foul  0.64 1.77 hit  0.37 1.40 all swings  0.42 1.81
+      in play 15 68 88 63 16  3 / 14 68 87 63 16  2
+FC  fair  0.33 0.92 foul  0.78 1.71 hit  0.57 1.41 all swings  0.62 2.04 | fair  0.35 0.87 foul  0.73 1.69 hit  0.55 1.38 all swings  0.59 2.02
+      in play  9 53 78 66 18  2 /  7 50 80 65 17  2
+SL  fair  0.15 0.92 foul  0.15 1.78 hit  0.15 1.41 all swings -0.48 2.25 | fair  0.16 0.91 foul  0.11 1.76 hit  0.14 1.40 all swings -0.53 2.28
+      in play 11 55 80 67 19  3 / 10 53 79 67 19  3
+ST  fair  0.26 0.93 foul  0.45 1.75 hit  0.36 1.40 all swings -0.08 2.12 | fair  0.28 0.90 foul  0.42 1.74 hit  0.35 1.39 all swings -0.09 2.11
+      in play 11 54 78 69 21  4 /  9 50 75 68 20  2
+CU  fair -0.05 0.91 foul -0.68 1.65 hit -0.36 1.36 all swings -1.11 2.06 | fair -0.03 0.92 foul -0.65 1.63 hit -0.34 1.36 all swings -1.05 2.04
+      in play 12 54 81 72 21  6 / 10 53 77 70 22  5
+CH  fair  0.07 0.95 foul -0.20 1.77 hit -0.05 1.39 all swings -0.63 1.94 | fair  0.09 0.91 foul -0.18 1.75 hit -0.03 1.37 all swings -0.61 1.94
+      in play 13 58 81 72 25  3 / 12 57 81 71 23  4
+FS  fair  0.01 0.91 foul -0.50 1.70 hit -0.24 1.37 all swings -1.00 2.05 | fair  0.03 0.92 foul -0.43 1.73 hit -0.19 1.39 all swings -0.97 2.06
+      in play 10 56 80 70 24  2 / 12 56 80 71 22  5

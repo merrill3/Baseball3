@@ -1,0 +1,7 @@
+# All balls hit, fair and foul, by launch less the bat's angle: bat direction (mean, spread), share of speed kept, share the lines keep by the rule, MLB's beside a fit's.   SCR=.. RULE=.. python3 hit15d.py FIT.json
+import sys; from sim15d import *; import warnings; warnings.filterwarnings('ignore'); import unbend as U, shape15d as Z
+d=pd.read_pickle(S+'/m/dirk.pkl'); d=d[(d.k>.3)&(d.k<1.4)].iloc[::4]; c=C.rows(); v=prep(c); R=json.load(open(os.environ['RULE'])); p=d0p(dict(P0)); p.update(json.load(open(sys.argv[1]))); o=play(v,p,R); D=U.arr(d); kp=Z.keep(R,D); q=(d.launch_speed/(.915*d.release_speed)).values; cl=(d.u.values<-10)|(q>1.02)|(q<.72); a=o['bd']+p['bsd']*np.random.default_rng(4).standard_normal(len(o['bd'])); wt=o['ch']*(abs(o['rel'])<200)*~o['back']
+print('u | n % of clean balls | bat direction mean, spread | kept | lines keep, told on MLB\'s, seen, ours | place, feet inside | launch       (MLB / ours)')
+E=[-75,-50,-40,-30,-20,-10,0,10,20,30,40,55]; N=cl.sum(); W=wt.sum()
+for x,y in zip(E,E[1:]):
+    m=cl&(d.u.values>=x)&(d.u.values<y); n=(o['rel']>=x)&(o['rel']<y); av=lambda z:np.average(z[n],weights=wt[n]); s=lambda z:np.sqrt(np.cov(z[n],aweights=wt[n])); print('%4d %3d | %4.1f %4.1f | %5.1f %4.1f / %5.1f %4.1f | %.3f / %.3f | %.2f %.2f / %.2f | %+.2f / %+.2f | %.0f / %.0f'%(x,y,100*m.sum()/N,100*wt[n].sum()/W,d.a.values[m].mean(),d.a.values[m].std(),av(a),s(a),d.k.values[m].mean(),av(o['kept']),kp[m].mean(),d.fair.values[m].mean(),av(1-o['line']),d.inn.values[m].mean(),av(v['ins']),d.launch_angle.values[m].mean(),av(o['la'])))

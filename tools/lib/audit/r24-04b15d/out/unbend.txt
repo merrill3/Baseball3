@@ -1,0 +1,4 @@
+nine          misfit +0 A 14.79 gl -0.6026 gh -0.7214 B0 1.278 B1 0.006424 s0 6.294 s2 4.673 kk 11.17 cap 60 Bm 2.6 inn 7.658 ev 0
+eight         misfit +1500 A 14.55 gl -0.5935 gh -0.7342 B0 1.382 B1 0.006358 s0 6.482 s2 4.611 kk 14.51 cap 60 Bm 2.6 inn 0 ev 0
+nine less B1  misfit +295 A 14.72 gl -0.6242 gh -0.7177 B0 1.264 B1 0.0137 s0 6.451 s2 4.696 kk 10.52 cap 60 Bm 2.6 inn 7.672 ev 0
++ caps        misfit -183 A 14.83 gl -0.5981 gh -0.7238 B0 1.281 B1 0.006081 s0 6.342 s2 4.264 kk 11.4 cap 109.6 Bm 2.261 inn 7.662 ev 0

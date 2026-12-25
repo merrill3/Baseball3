@@ -8,7 +8,7 @@
 ## The rest of R on one page (Dec 25, 2026; the rows below have the details)
 | Part | Steps, in order | In plain words |
 |---|---|---|
-| **1. Contact** (now) | 4b22, 4b21 (done) · 4b15 measured (506) · 4b18 measured (507) · 4b18b fielders measured (508) · 4b15c balls met off the centre measured (509) · **4b15d** direction from MLB's own bats, weak grounders with it (510, now) · 4b15 and 4b18 built together · 4b20 · the big test · the build | steep swings, pitch types, which way the ball goes, Velocity; then all of it into the game at once |
+| **1. Contact** (now) | 4b22, 4b21 (done) · 4b15 measured (506) · 4b18 measured (507) · 4b18b fielders measured (508) · 4b15c balls met off the centre measured (509) · 4b15d direction from MLB's own bats measured (510) · **4b15e** the miss over and under the ball, from MLB's own measure (511, now) · 4b15 and 4b18 built together · 4b20 · the big test · the build | steep swings, pitch types, which way the ball goes, Velocity; then all of it into the game at once |
 | **2. Places and home** | 4b10 · 4c · 4d | inside pitches, left against right, the home edge |
 | **3. Pitches** | 5 and 6 · 7 · 7b · 7c | hanging pitches, movement's last try, spin efficiency, a whole-league check |
 | **4. Adjusting and mind games** | 8 · 9 · 10 · **10b · 10c** | players change; hitters guess; pitchers throw to weak spots |
@@ -224,7 +224,9 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | **The pitcher never covers first** unless two others are busy; the second baseman gets there late 89 % of the time: whoever arrives first should cover | 506g | the joint build |
 | **Exit speed, launch and spin from one collision** in place of a percentage; curves' patch hides offsets that are too wide | 506g | 4b15c opens with it |
 | **Outfielders pick grounders up 20 to 75 ft too deep** (doubles 1.78, triples .101 on `f3`); infielders too sure on hard grounders, and pay too much for throwing on the run on slow ones | 507, 507a, 508 | mended on `g7` (doubles 1.61, triples .142); pick-ups still 0 to 24 ft deep; 17 ft spots and `dareBat3` part patches: **the joint build** |
-| **Balls met out front are topped more:** one arc for all eight types, .026 degrees x (inches past 13) squared; ours is flat to 34 in, then too steep | 509e | 4b15d's last arm (510), then the joint build |
+| **How far balls carry:** ours too much alike (9 to 13 ft apart, MLB 12 to 17), 5.2 to 5.5 ft a mph (4.7), 8 ft too far down the other line; `g7`'s homers right in number, wrong in side | 510a | the joint build, before drag; gate: homers at 20 to 35 degrees by side within 15 % |
+| **Bounce and roll by surface,** air drag on a rolling ball | 510a point 8 | after R, with dirt, grass and turf |
+| **Balls met out front are topped more:** one arc for all eight types, .026 degrees x (inches past 13) squared; ours is flat to 34 in, then too steep | 509e; tried in 510 the wrong way first, out | 4b15e if depth needs it |
 | **Cutters weaker, curves harder than their place tells** (-1.2 and +1.3 to +1.6 mph); break toward the hands explains sinkers and four-seamers only | 509e | 4b20 |
 | **Swings by height:** slow pitches swung at too often up, too rarely down (6.4 points off; high curves 46 %, MLB 20) | 509 part 6, 509a, 509b, **509e** | **4b20b**, a step of its own beside 4b20: one curve of the pitch's own late drop (two numbers, no type names: 1.06 x (1 - exp(-f / .60)) ft), and curves let go early |
 | **The bat's tilt** decides how far a ball turns off it (1.15 x tan(tilt)); it falls 7 degrees a foot of height. Ours has no tilt; hitters' own differ | 509c | 4b15d or the joint build; hitters' own tilt with Swing Path, steps 10 to 12 |

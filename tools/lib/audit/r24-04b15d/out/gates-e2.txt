@@ -1,0 +1,10 @@
+e2
+  strikeouts, % change in pairs      -1.637 OUT (-0.3 to 0.3)
+     its error 0.087
+  homers a team-game                 1.0249 OUT (1.104 to 1.185)
+  doubles                            1.4156 OUT (1.516 to 1.642)
+  triples                            0.1297 in  (0.1225 to 0.1513)
+  hits on grounders                  0.2460 OUT (0.2633 to 0.2741)
+   by speed (MLB) 0.114(0.168) OUT 0.122(0.115) 0.101(0.143) OUT 0.197(0.231) 0.314(0.329) 0.393(0.422) 0.487(0.494)
+   doubles by line (MLB, home at the point 507c ruled; the gate): 19.9(25.5) -22% OUT 27.3(27.8) -2% 6.8(10.4) -34% OUT | against the brief, 24.8 27.4 9.0: -20% -1% -24%
+   shown: runs 4.159, average 0.2388, walks 8.13, errors 0.458 | BABIP by kind (grounders, liners, flies, pop-ups): 246(267) 629(624) 103(128) 4(18)

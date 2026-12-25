@@ -1,0 +1,9 @@
+# Why MLB's exit speed peaks at a higher launch than ours: bat speed, the share of the collision's speed kept, and the bat's angle, by launch less the bat's angle and by depth, for balls in play.   SCR=.. RULE=.. python3 evwhy15d.py FIT.json
+import sys; from sim15d import *; import warnings; warnings.filterwarnings('ignore')
+d=pd.read_pickle(S+'/m/dirk.pkl'); d=d[d.fair&(d.k<1.3)]; c=C.rows(); v=prep(c); R=json.load(open(os.environ['RULE'])); p=d0p(dict(P0)); p.update(json.load(open(sys.argv[1]))); o=play(v,p,R); w=o['fair']; e=o['ev']/o['kept']; sp=v['va']; 
+def t(n,mx,ox,E,F):
+    print(n,' '.join('%6g'%x for x in E[:-1]))
+    for q,my,oy,fm in F: print('  %-24s MLB '%q,' '.join(fm%my[(mx>=a)&(mx<b)].mean() for a,b in zip(E,E[1:]))); print('  %-24s ours'%'',' '.join(fm%np.average(oy[m],weights=w[m]) for a,b in zip(E,E[1:]) for m in[(ox>=a)&(ox<b)]))
+F=lambda:[('exit speed',d.launch_speed.values,o['ev'],'%6.1f'),('bat speed',d.bat_speed.values,sp,'%6.1f'),('share kept',d.k.values,o['kept'],'%6.3f'),('collision gives',d.launch_speed.values/d.k.values,e,'%6.1f'),('bat angle',d.attack_angle.values,o['at'],'%6.1f'),('depth',d.front.values,o['dep'],'%6.1f'),('launch',d.launch_angle.values,o['la'],'%6.1f')]
+t('launch less bat',d.u.values,o['rel'],[-90,-45,-30,-15,-5,5,15,25,35,50,90],F()); t('depth',d.front.values,o['dep'],[0,18,22,26,30,34,38,42,60],F()); t('bat angle',d.attack_angle.values,o['at'],[-20,-4,0,4,8,12,16,20,40],F()[:5])
+X=np.c_[np.ones(len(d)),d.front-30,d.attack_angle-9,abs(d.u)/10]; print('bat speed on depth, attack:',np.linalg.lstsq(X[:,:3],d.bat_speed,rcond=None)[0].round(3),'| within hitters',(lambda q:np.polyfit(q.front-q.groupby('batter').front.transform('mean'),q.bat_speed-q.groupby('batter').bat_speed.transform('mean'),1)[0].round(3))(d),'| ours',np.linalg.lstsq(np.c_[np.ones(len(w)),o['dep']-30,o['at']-9]*np.sqrt(w)[:,None],sp*np.sqrt(w),rcond=None)[0].round(3))
