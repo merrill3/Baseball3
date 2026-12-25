@@ -14447,3 +14447,5 @@ python3 tools/lib/audit/r24-04b21/score21.py v1
 
 **So (Claude's defaults):** sized to MLB, and measured properly before it's built, with the adjusting steps; not in the contact work now. **Open, the owner's:** what happens when somebody calls one pitch far more than any MLB club would. *Suggested:* a guard of our own that starts only past MLB's range.
 
+**Decided** (owner's choice, Dec 25: "A."): inside what MLB's pitchers do, MLB's small effects; past it, hitters catch on to a pitch called over and over. *Claude's defaults:* where MLB's range ends is measured first (how often the same pitch comes 3, 4, 5 and more times in a row, by type and by hitter over a game), and the guard starts there and grows bit by bit, so there's no sudden jump. It holds for computer clubs too.
+

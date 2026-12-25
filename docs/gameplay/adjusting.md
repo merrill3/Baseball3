@@ -65,4 +65,4 @@ Nothing blocks step 8: the talk is done (Dec 24). Still to measure before step 9
 
 **Trading Contact** (owner's choice, Dec 25, 2026; `state.md` 495m): a hitter can give up some Contact for damage, or the other way. *Claude's default for how:* through the swing itself (length, aim), with the cost and the fit above, not by moving rating points.
 
-**What hitters expect** (owner's choice, Dec 25, 2026; `state.md` 503b): hitters guess from the pitcher's usual mix, the count, and what they've just seen. Sized to MLB, where the first look finds small effects, and a repeated pitch is missed a little *more*. *Open:* a guard against calling one pitch far more than any MLB club does.
+**What hitters expect** (owner's choice, Dec 25, 2026; `state.md` 503b): hitters guess from the pitcher's usual mix, the count, and what they've just seen. Sized to MLB, where the first look finds small effects, and a repeated pitch is missed a little *more*. **A guard past MLB's range** (owner's choice, the same day: "A."): hitters catch on to a pitch called far more than any MLB club would. *Claude's default:* it starts where MLB's range ends, measured first, and grows bit by bit.
