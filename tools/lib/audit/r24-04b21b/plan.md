@@ -39,3 +39,12 @@
 
 ## 3. Changed on the way (before any trial season)
 - *Dec 25, 10:14 UTC, the architect:* the trial settings (two at most) are played on **489 to 496**, not 104 to 106: `w2`, `v2` and today's engine are stored there, and 104 to 106 read .002 to .003 low on BABIP. Tools that only know 104 to 106 are read only beside `w2` on the same three. If misses by height, strikeouts and sinkers' homers can't all hold: send the trade, don't keep refitting.
+
+## 4. The architect's ruling (Dec 25, 10:51 UTC), before any trial season
+Asked because misses by height and strikeouts can't both hold here (called third strikes are .43 short of MLB in `w2`: umpire .11, places .16, takes .13, pitches seen .04; no lever of this step reaches them).
+- **The point:** halfway between `n8` and `n9` (`arms/n10.json`).
+- **Misses by height** stays 1.3 (the big test wants 1.15, and 11.04 for four-seamers at the bottom).
+- **Strikeouts swinging** gated on its own band. **All strikeouts** recorded, owned by 4b20; level = `w2`'s mean over 20 stored seasons (22.22) + the paired change; expected about 21.9; the big test's floor is 21.90. **Stop if the paired change is worse than -.45.**
+- **Pitch lines** 8 or fewer, with `j strikeouts`, `k together` and `g K%` counted as one; the plain count beside it.
+- **Between two types:** no jump added by this step's numbers; say how steep the slide is. **A better pitch:** .75 to 1.25 times `w2`.
+- **Then** 489 to 496 in pairs with `w2`; if it holds, once on 497 to 504. If misses by height or the pitch lines miss, one more setting; after that, write to the architect.
