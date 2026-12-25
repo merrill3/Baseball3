@@ -36,3 +36,16 @@ Expected: fouls 50.7 % (80 %); strikeouts -.25 (inside .3: 60 %); doubles 1.615,
 
 ## `g6` (written before playing): `g5` with `dareBat3` -.28, aimed at the middle of the triples' range (.137), not its edge. Leagues 901 to 904, then 905 to 908, never looked at before, beside `r11`
 Expected: triples .133 (inside on both fours: 75 %), doubles 1.605, the rest as `g5`; all gates on 901 to 904: 70 %, on 905 to 908: 60 %.
+**Read, `g6` on 901 to 904:** every gate holds: strikeouts -.13, homers 1.149, doubles 1.598, triples .137, grounders .266 and every band within .02, lines -2, +5, -1 %.
+
+## `g6` on 489 to 496, once (written before playing them; only if 905 to 908 hold too). `r11` there in brackets
+| | Expected | Odds the gate holds |
+|---|---|---|
+| Strikeouts, change from `r11` | -.15 | 85 % |
+| Homers; doubles; triples a team-game | 1.145; 1.60; .137 (1.14; 1.60; .13) | 90; 90; 85 % |
+| Hits on grounders; worst band | .265; .02 off (.264) | 80; 95 % |
+| Doubles by line | -2, +6, 0 % | 85 % |
+| Checkpoints out of 114 | 29 (32) | *none set* |
+| The big test: gates of 24; guards of 261 | 2; 34 (2; 36) | fails, 95 % |
+| Pitch lines out | 7 (7) | 70 % |
+| All the step's gates together | | 55 % |
