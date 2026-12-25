@@ -1,0 +1,7 @@
+# How much MLB's hitters differ in their own direction, ground and air apart (the same hitter's odd and even balls), by side and by exit speed: what a club could know before the ball is hit.   SCR=.. python3 own13.py     -> SCR/own.f32: each toss ball's hitter's own pull on the ground and in the air less his side's, from his other balls, shrunk
+from lib13 import *
+M = pd.read_pickle(S + '/mlb.pkl'); M['pull'] = np.where(M.L > 0, M.sp, -M.sp); M['g'] = M.la < 10; M['h'] = M.batter.astype(str) + M.L.astype(str); O = np.zeros((len(M), 2))
+for j, (n, z) in enumerate((('on the ground', M.g), ('in the air', ~M.g))):
+    q = M[z & (M.la < 50)]; mu = q.groupby('L').pull.mean(); r = q.pull - q.L.map(mu); a = pd.DataFrame(dict(h=q.h, r=r, o=np.arange(len(q)) % 2)); t = a.groupby(['h', 'o']).r.agg(['mean', 'size']).unstack(); t = t[(t['size'][0] >= 40) & (t['size'][1] >= 40)]; c = np.cov(t['mean'][0], t['mean'][1])[0, 1]; w = r.var(); print('%-14s mean pull L %.1f R %.1f; between hitters sd %.1f degrees; ball to ball %.1f' % (n, mu[1.0], mu[0.0], c ** .5, w ** .5))
+    s = a.groupby('h').r.agg(['sum', 'size']); k = w / c; i = M.h.map(s['sum']).fillna(0).values; m = M.h.map(s['size']).fillna(0).values; own = np.zeros(len(M)); own[np.where(z & (M.la < 50))[0]] = r.values; me = (z & (M.la < 50)).values * 1.; O[:, j] = (i - own) / (m - me + k)
+print('sd of what is known', O.std(0)); O.astype('<f4').tofile(S + '/own.f32')

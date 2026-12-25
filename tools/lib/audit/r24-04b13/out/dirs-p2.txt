@@ -1,0 +1,7 @@
+                                                    groun liner flies pop-u
+our balls, our directions                             285   644   244     5  flies:  95 + homers 149   BABIP 0.2967
+our balls, MLB's directions                           277   655   249    12  flies: 103 + homers 146   BABIP 0.2977
+MLB's balls, our directions                           277   650   258     5  flies: 118 + homers 141   BABIP 0.2971
+MLB's balls, MLB's directions                         265   662   265    13  flies: 127 + homers 138   BABIP 0.2970
+the setting asked for, our directions                 285   640   240     7  flies: 100 + homers 140   BABIP 0.2929
+the setting asked for, MLB's directions               276   651   246    16  flies: 110 + homers 137   BABIP 0.2950

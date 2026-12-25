@@ -1,0 +1,4 @@
+# The architect's ask: liners' hits by exit speed, and the same between hitters.   SCR=.. python3 liners13.py NAME=mlb NAME=FILE.bip[,..]|toss:FILE|pkl:NAME ..
+from lib13 import *; EE = [0, 70, 75, 80, 85, 90, 95, 100, 105, 110, 130]; print('%-8s' % 'liners' + ' '.join('%9s' % ('%d-%d' % x) for x in zip(EE, EE[1:])) + '   (hits, homers in 1,000; share %)')
+for q in sys.argv[1:]:
+    n, f = q.split('='); d = mlb() if f == 'mlb' else pd.read_pickle(f'{S}/{f[4:]}.pkl') if f.startswith('pkl:') else pd.concat([toss(x) for x in f[5:].split(',')]) if f.startswith('toss:') else pd.concat([bip(x) for x in f.split(',')]); d = d[(d.la >= 10) & (d.la < 25)]; c = cuts(d.ev, EE); print('%-8s' % n + ' '.join('%4.0f %4.1f' % (1000 * d.k[c == i].between(1, 4).mean(), 100 * (c == i).mean()) for i in range(10)))

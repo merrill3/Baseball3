@@ -1,0 +1,10 @@
+k4 6 runs of 500 games
+  Lift  runs -0.079 (0.032)  linear runs -0.030 (0.040)  homers +0.216 (0.018)  strikeouts +0.141 (0.072)  BABIP -0.016 (0.001)
+         balls by launch, points: <-20 -2.12  -20-10 -2.49  10-25 +0.44  25-35 +0.84  35-50 +1.12  50+ +2.21
+  Groundruns -0.059 (0.044)  linear runs -0.072 (0.028)  homers -0.228 (0.012)  strikeouts -0.131 (0.046)  BABIP +0.014 (0.001)
+         balls by launch, points: <-20 +2.47  -20-10 +2.42  10-25 -0.75  25-35 -0.86  35-50 -1.47  50+ -1.81
+p2c 6 runs of 500 games
+  Lift  runs +0.125 (0.047)  linear runs +0.148 (0.058)  homers +0.270 (0.009)  strikeouts +0.167 (0.040)  BABIP -0.015 (0.002)
+         balls by launch, points: <-20 -1.83  -20-10 -3.55  10-25 +0.76  25-35 +1.21  35-50 +1.37  50+ +2.05
+  Groundruns -0.297 (0.052)  linear runs -0.291 (0.059)  homers -0.249 (0.020)  strikeouts -0.186 (0.031)  BABIP +0.007 (0.001)
+         balls by launch, points: <-20 +2.34  -20-10 +3.26  10-25 -1.50  25-35 -1.12  35-50 -1.40  50+ -1.59

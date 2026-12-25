@@ -1,0 +1,6 @@
+# Each gate season by season: the spread between our seasons (one SD) and MLB's own three years.   SCR=.. python3 noise13.py FILE.bip ..
+from lib13 import *
+def one(d, g):
+    c = cuts(d.la, CL); N, r = rates(d, c, 4); h = 1000 * r[1:5].sum(0); q = lambda z: d.k[z]; f = lambda z: 1000 * q(z).between(1, 4).mean(); return dict(zip(['hits ' + x for x in CN], h)) | {'share ' + x: 100 * N[i] / N.sum() for i, x in enumerate(CN)} | {'choppers under -20': f(d.la < -20), 'BABIP, 1000': 1000 * d.k.between(1, 3).sum() / (d.k != 4).sum(), 'doubles': (d.k == 2).sum() / g, 'triples': (d.k == 3).sum() / g, 'homers': (d.k == 4).sum() / g, 'errors, reached on': (d.k == 5).sum() / g, 'singles': (d.k == 1).sum() / g, 'balls in play': len(d) / g}
+M = mlb(); G = M.groupby('y').game_pk.nunique(); Y = pd.DataFrame([one(M[M.y == y], 2 * G[y]) for y in G.index], index=G.index); print('MLB'); print(Y.T.round(3).to_string())
+D = {f.split('/')[-1][:-4]: one(bip(f), 4860) for f in sys.argv[1:]}; print(pd.DataFrame(D).round(3).to_string()); a = pd.DataFrame(D).filter(like='k4'); print('\nk4, one season SD; error of 12 seasons'); print(pd.DataFrame({'mean': a.mean(1), 'sd': a.std(axis=1), 'of 12': a.std(axis=1) / 12 ** .5}).round(3).to_string())

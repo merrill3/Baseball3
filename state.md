@@ -13576,3 +13576,226 @@ On 104 to 106 `p2c` has every gate in: grounders .281, liners .639, flies .241, 
 - **The owner:** "You sure you're just not being nice? If my input is genuinely fixing coding errors, that's an issue we need to address."
 - *The architect's answer:* not code bugs, but errors of direction, and the owner caught four of them (equal worth 495g, averages 496d, the uppercut 496b, calibrating each step 496t). The proof for 496t was in our own notes: R2.2e removed the uppercut's misses to fix Lift's worth, and so hid the gap (496c). The architect wrote that note and still leaned toward tuning again.
 - **Done (Claude's default, under the owner's go-ahead for independent reviews):** a fresh reviewer reads the rest of R2.4's plan for the same kind of mistake, 496t included. 4b14 waits for it.
+
+
+## 498. Where balls land, packet A: grounders, liners, pop-ups and choppers now fall in close to MLB's rates and every ruled gate holds on eight fresh seasons; flies are still 13 hits in 1,000 short (Dec 25, 2026; a cloud session on `claude/r24-04b13-1`)
+**Verdict: one joint point of swing, ball and field is frozen: `tools/lib/audit/r24-04b13/arms/p2c.json`.** On seasons 108 to 115, which nothing was fitted on, every ruled gate holds. The architect accepted it (496r).
+
+🚩 **Not mended, or worse than it looks:**
+1. **Flies' hits, .241 against MLB's .254: not met.** The gate was .244 and was loosened to .239 (496o) after the setting was seen. The gap is in which balls we hit, not in what the field makes of them (part 3).
+2. **The whole rule isn't met: 5 of 490 pitch lines are out,** each by .3 or less, and the tool gives all lines together **0 %** at 6, 12 or 24 seasons (part 4). Three are the swing's misses, one its balls in play off the plate, one the launch.
+3. **A trap for 4b15: doubles.** With MLB's directions our doubles would go from 1.59 to about 1.75 a team-game. Our outfield leaves the middle too open (part 5).
+4. **The bounce is lower than the published figures.** `BALL.bounceUp` .33 was fitted to MLB's choppers, with the glove at 5 ft. Studies of baseball fields put natural grass at about .38 to .48 and bare dirt at about .56 to .60 (search summaries; I didn't read the papers). So .33 likely also carries something else, such as infielders charging better than ours (*hypothesis*).
+5. **Swing Path is no longer an even trade:** an SD toward Lift is worth about .2 runs a team-game (part 6). 4b14 owns it.
+6. **A game takes about 15 to 25 % longer than today's; the brief allows 5 %. Not met.** My earlier "about the same" was wrong. Four timings (`out/time-p2c.txt` holds the last): 0.20 ms a pitch against 0.17. Most of it is the ball looked at every .025 s (`sample`): at .1 s the rest costs about 6 to 13 %. The machine's own noise is about 10 %. A sharper pass-over rule played the same games and was no faster, so I dropped it. **For the architect to rule:** allow it, or have the build's own code made faster.
+7. **Balls at 35 to 50 degrees are 12.0 % again (MLB 11.2),** allowed (496n) because it came with the soft flies.
+
+*Measured* unless marked *arithmetic*, *hypothesis* or *judgment*. `js/` is unchanged. Seeds 353 to 400 and 425 to 472 weren't played.
+
+### 1. The gates
+Hits in 1,000 have homers in. "Fresh" is 108 to 115; the error is from season to season.
+
+| | MLB | `k4` (4 seasons) | `p2c`, fresh (error) | `p2c`, all 11 | Gate |
+|---|---|---|---|---|---|
+| Grounders' hits | 269 | 313 | **280** (0.8) | 280 | to 285 |
+| Liners | 643 | 665 | **640** (1.2) | 640 | 633-653 |
+| Flies | 254 | 205 | **241** (0.8) | 241 | 239 on, loosened; not met against MLB |
+| Pop-ups | 15 | 1 | **5** (0.1) | 5 | 4 on (aim 7.5) |
+| Choppers under -20 degrees | 136 | 283 | **157** (1.0) | 158 | to 170 |
+| BABIP | .2907 | .2916 | **.2924** (.0009) | .2919 | .287-.295 |
+| Doubles a team-game | 1.578 | 1.592 | **1.586** (.008) | 1.586 | 1.538-1.618 |
+| Triples | .137 | .161 | **.140** (.003) | .140 | .117-.157 |
+| Homers | 1.14 | 1.148 | **1.146** (.009) | 1.153 | 1.10-1.18 |
+| Runs | 4.45 | 4.52 | **4.41** (.03) | 4.43 | 4.35-4.55 |
+| Errors | | .436 | **.433** (.003) | .434 | as today's |
+| Sinkers' run value | 0 | +.41 (12 seasons) | | **+.09** | .35 |
+| Curves' run value | 0 | -.31 (12 seasons) | | **-.33** | .35 |
+
+**The nearest limits:** curves' run value (.02 inside), flies (.002 above the loosened gate), pop-ups (.001), grounders (.005), liners (.007).
+
+### 2. The causes, and what mended them
+Each lever is a thing on the field or in the swing. No hit chance is set by class.
+
+| Gap | Cause | What moves | Today to `p2c` |
+|---|---|---|---|
+| Choppers and grounders fall in too often | A hop could be gloved only at 3.5 ft or lower | `fieldHeight` | 3.5 to 5 ft |
+| | A bounce came up too high (see flag 4) | `bounceUp` | .42 to .33 |
+| | The ball's place was looked at 10 times a second, so it slipped past gloves | `sample` | .1 to .025 s |
+| | Infielders' first steps, spots and throws, refitted on MLB's own balls | `POS`, `onRun` | reads about .04 s sooner at short and third; `onRun` .036 to .0265 |
+| Liners fall in too often | The same slips past gloves; infielders couldn't leap | `sample`, `jumpReach` | 10 ft reach from 60 ft out |
+| Doubles too many once liners fell right | Low balls into the gaps kept all their speed on the grass | `grassOn` | 1.0 to .68 |
+| A catch was all or nothing | Every fielder began every ball on the same spot | `spot` | 17 ft (outfield) and 7.5 ft (infield), one SD |
+| Soft flies and pop-ups always caught | **Infielders ran back under a ball as fast as they run in** | `inBack` | 0 to .015 s a foot |
+| Flies at 75-90 mph fall in, hard liners are caught | The outfield stood too deep | `ofDeep` | 15 to 9 ft |
+| Too few liners, too many at both ends | The launch spread too wide: too many degrees for each inch off centre | `launchK`, `launchCurve`, `launchPow`, `offLoss`, `offPow`, `bar` | all in the arm |
+
+- **I was wrong first about pop-ups.** I blamed their direction; most of it was the infielders' running back.
+- **`inBack` where it wasn't fitted** (hits in 1,000 of MLB's own balls: MLB / without it, in `p1` / with it, near `p2c`): 20-30 degrees at 65-75 mph 906 / 705 / 814; 10-20 at 75-85 mph 752 / 715 / 753; 20-30 at 55-65 398 / 297 / 370. It goes wrong at 50-60 degrees and 60-75 mph (48 / 27 / 115, few balls) and at 10-20 degrees and 60-75 mph (467 / 483 / 521).
+- **`launchPow`, in a line:** how sharply a ball's launch climbs as the bat meets it farther off centre; 2 bends like a square, 3.4 stays straight longer and then turns fast. **Without it** (*arithmetic*, all else refitted) the swing's lines hold about as well, but splitters' lift goes to -14.4 (the ruling allows -13.7), choppers' hits rise from 156 to 165 and grounders' from 284 to 287. So it is worth a little, not essential.
+- **The hitters' slow swings** (496f) aren't the cause: they explain 27 % of the missing soft flies.
+
+### 3. Flies: what is left (all 11 seasons, hits in 1,000 flies)
+| Which flies | Gap | Lever it would take |
+|---|---|---|
+| **Too few at 100-105 mph, 25-35 degrees** (7.8 % of flies, MLB 9.3) | -6.0 | the swing: the launch of the best contact (4b14; which way is a *hypothesis* to test) |
+| **Too few soft ones, under 75 mph** (11.7 %, MLB 11.8, but too few at 60-75 and 25-35 degrees) | -5.4 | the swing: loss off centre against launch |
+| Too many at 75-90 mph, 35-50 degrees | -3.3 | the launch |
+| 105 mph and up, too high: more of them, but they leave less often (457 in 1,000, MLB 610) | about 0 in all | launch and direction (4b15) |
+| Soft ones fall in too seldom | -6.9 | the field, but its other side is next |
+| 75-100 mph fall in or leave too often | +11.5 | outfield's spots; the slice (4b18) |
+| **All: which balls -9.9, falling in -0.3, homers -2.9** | **-13** | |
+
+So the field's errors cancel, and more fly hits from the field would cost doubles and runs.
+
+### 4. The rule's lines, and the tool's chance
+All 11 seasons beside today's engine on the same seeds, by `rulej.json`. No limit was changed.
+
+| Line out | `p2c` | Limit | Chance alone, 24 seasons |
+|---|---|---|---|
+| Curves off the plate, balls in play a swing | 1.33 | 1.14 | 22 % |
+| Sinkers off the plate, misses a swing (the `1 off SI` line) | 1.42 | 1.26 | 31 % |
+| Sliders' ground balls | 41.61 % | 41.70 on | 33 % |
+| Curves' misses a swing | 32.48 % | 32.33 | 47 % |
+| Sinkers' misses a swing | 14.131 % | 14.13 | 48 % |
+
+- On the fresh eight alone four are out (not curves' misses). `k4` had 7 out on its 12.
+- **Every line together: 0 % at 6, 12 and 24 seasons.** The five above hold it down.
+- The swing's miss levers are untouched since `k4`; sliders' ground balls are my lift's doing.
+
+### 5. MLB's directions put into our balls (*arithmetic*, for 4b15)
+Each of our balls takes the direction of one of MLB's of like speed, launch and batter's side; all 378,000 balls of `p2b` are then tossed through `p2c`'s field (`dirs2.py`).
+
+| Grounders | Liners | Flies | Pop-ups | BABIP | Doubles | Triples | Homers | Runs |
+|---|---|---|---|---|---|---|---|---|
+| -11 | +10 | +2 | +8 | -.001 | **+.16** | 0 | -.03 | about 0 |
+
+- **BABIP has no trap:** it stays near .291. Homers would be about 1.12, inside.
+- **Doubles have one.** Where they land, a team-game:
+
+| | Pull line (30 degrees on) | Middle | Other line |
+|---|---|---|---|
+| MLB | .67 | .66 | .26 |
+| Ours | .34 | **1.11** | .13 |
+| Ours, MLB's directions | .58 | **1.03** | .12 |
+
+  Direction mends the pull line; the middle stays too open. By kind (middle, ours against MLB): liners .72 and .49, grounders .21 and .04, flies .19 and .13. So 4b15 needs the outfielders' sideways spots together with the direction.
+- An earlier figure of mine, +6 for flies, came from a blurred price list and was wrong; the architect was told before the fresh seasons.
+
+### 6. The ratings' worth
+Ten points, runs a team-game (error); Swing Path is one SD, 12.2 points. The fielding and running rows are tossed balls with men on (`worthb.js`), the rest paired games.
+
+| | Today | `k4` | `p2c` | Limit |
+|---|---|---|---|---|
+| Range | .200 | | .190 (.013) | a third |
+| Hands | .085 | | .082 (.008) | a third |
+| Arm | .086 | | .071 (.008) | a third (-17 %) |
+| Speed | .210 | | .205 (.013) | a third |
+| Baserunning | .058 | | .071 (.010) | a third (+23 %) |
+| Contact, 24 runs | +.327 (.022) | +.325 (.034) | **+.293** (.027) | under +.35 (496n) |
+| Barrel, 6 runs | +.136 (.032) | | +.187 (.034) | a third, or MLB's +.17 to +.25 |
+| Velocity, 22 runs | -.338 (.029) | -.228 (.024) | **-.282** (.024) | was -.24 to -.35 |
+| Raw Power, 22 runs | +.209 (.034) | +.393 (.028) | **+.304** (.031) | was +.29 to +.42 |
+
+- **These are readings, not gates** (496t, the owner's point: ratings' worth is calibrated once, at R2.5c). The last column is what the limits were.
+- **Velocity and Raw Power on my first 6 runs read -.188 and +.445,** outside the old limits; the 16 added runs, played before 496t came, bring both inside. The 22 hold the first 6, and are the result.
+
+🚩 **Swing Path is worth more than twice MLB's +.05** (about .21 an SD, the mean of both ways), so it trips 496t's alarm. A named gap for 4b14 (496s). Everyone in both lineups moved one SD, 6 runs of 500 games:
+
+| | Runs, `k4` | Runs, `p2c` | Homers, `p2c` | BABIP, `p2c` | Strikeouts, `p2c` |
+|---|---|---|---|---|---|
+| Lift | -.079 (.032) | **+.125** (.047) | +.27 | -.015 | +.17 |
+| Ground-ball | -.059 (.044) | **-.297** (.052) | -.25 | +.007 | -.19 |
+
+The mended field takes a ground-ball hitter's hits. MLB's steep swings pay for their homers in misses (+2.2 to 2.5 points an SD); ours hardly do. **Lift hitters' balls,** in points against a level swing: 10-25 degrees +0.8, 25-35 +1.2, 35-50 +1.4, 50 on +2.1, under 10 -5.4.
+
+### 7. Liners by exit speed (496d), and the places
+| mph | under 70 | 70-75 | 75-80 | 80-85 | 85-90 | 90-95 | 95-100 | 100-105 | 105-110 | 110 on |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MLB, hits in 1,000 | 377 | 690 | 764 | 721 | 638 | 557 | 560 | 656 | 769 | 844 |
+| `k4` | 360 | 696 | 800 | 790 | 715 | 648 | 619 | 652 | 718 | 799 |
+| `p2c` | 357 | 686 | 743 | 715 | 663 | 615 | 605 | 644 | 723 | 803 |
+
+Still too many at 85 to 100 mph, too few from 105.
+
+| Place | MLB | `k4` | `p1` | `p2c` |
+|---|---|---|---|---|
+| Balls at 50 degrees on, % | 10.4 | 11.2 | 10.8 | 10.3 |
+| Balls at 35-50, % | 11.2 | 13.2 | 11.1 | 12.0 |
+| Grounders under 75 mph, % of balls | 9.6 | 9.2 | 10.9 | 9.8 |
+| Liners under 75 mph, hits % | 51.5 | 47.3 | 42.2 | 46.2 |
+| Flies at 75-90 mph, hits % | 6.2 | 7.2 | 9.9 | 8.5 |
+| Flies under 75 mph, hits % | 46.0 | 28.0 | 25.4 | 35.7 |
+
+**The architect's 114 checkpoints** (104 to 106, `out/checkpoints-*.txt`, whole shapes in `out/shapes-*.txt`): **out: today 59, `k4` 50, `p2c` 36;** an MLB season has 2 to 9. By the rule for new breaks (in or under 2 allowances today, 2 or more now) there are four:
+
+| Place | MLB | Today | `k4` | `p2c` |
+|---|---|---|---|---|
+| Hits at -20 to 0 degrees, % | 19.5 | 19.3 | 21.6 | **22.5** |
+| Liners at 90-100 mph, % of balls | 6.8 | 7.6 | 7.7 | **8.1** |
+| Balls at -20 to 0 degrees, % | 18.8 | 18.1 | 18.0 | **17.6** |
+| Breaking balls high, misses % | 26.9 | 32.0 | 33.1 | 32.9 (`k4`'s) |
+
+The first is mostly direction (*hypothesis*: MLB's directions take 11 in 1,000 off all grounders). **For the architect to rule:** whether they may stay. Farthest from MLB and not this step's: a hitter's own slow swings, and which way grounders go.
+
+### 8. How it was found, and seasons spent
+- **`p1`** (the first joint point), 104 to 107: all in but flies .235 and pop-ups .0014.
+- **`p2`** wasn't played by me. The architect played it on 104 to 106: homers and runs too high.
+- **`p2b`** (trimmed), 104 to 106: doubles and triples too low. **`p2c`**, 104 to 106: all in.
+- **Then `p2c` on 108 to 115, once.**
+- 🚩 **More than the brief's two settings and 12 seasons:** 18 season runs on 12 seeds. The architect allowed the tries on 104 to 106 (496m, 496n). So 104 to 106 are fitted on, and only 108 to 115 are a fair test.
+
+### 9. Predictions
+| | Odds I gave | |
+|---|---|---|
+| MLB's own choppers through our field are hits 24 % or more | 85 % | right |
+| Flies' missing hits are more the field's than the balls' (outside homers) | 70 % | **wrong** at the end: the balls' |
+| Lever e (jumps) gives flies half their missing hits | 50 % | **no**; random spots took its place and the back-run did more |
+| Pop-ups: a spread of jumps gives less than half | 65 % | right; it took the back-run |
+| Narrowing launch brings a point of liners with every launch line in | 50 % | launch lines in; sliders' ground balls just out |
+| Sinkers inside .35 once choppers are at 17 % or less | 70 % | right, +.09 |
+| Doubles no farther from MLB than today | 45 % | right |
+| One joint point meets every gate by arithmetic | 40 % | no, flies |
+| It holds in play | 25 % | the ruled gates yes, after one was loosened; the whole rule no |
+
+The other three (levers a and d alone) are in `plan.md` with the lever tables in `out/`.
+
+### 10. My defaults, to keep or change
+- **Outfielders 6 ft nearer than today's** (`ofDeep` 9): MLB's own 75-90 mph flies ask for it.
+- **`inBack` for infielders only,** and not the catcher: that is where MLB's balls show it.
+- **Homers' room spent on neither side:** the point sits mid-gate at 1.15.
+- **`dareBat3` .18** (a batter's try for third): it trades triples for doubles.
+- **Splitters' lift -13.6,** inside the ruling's -13.7.
+- **The extra Velocity and Raw Power runs were finished,** as they were already playing.
+- **No fifth trim for curves' value or flies:** another would have fitted noise.
+
+### 11. Not verified
+- `test.js`, `gametest.js` and the page: not run, as `js/` is unchanged. They must be when it is built in.
+- Double plays, steals and extra bases beside today's, beyond what the rule holds.
+- The seasons play the engine's usual parks and players; my tosses use average fielders with nobody on.
+- Whether `inBack` is .015 for real fielders: it is fitted to hits, not timed.
+- The rule tool's "other way" (a bad build passing) was left out (`--quick`).
+- How it plays or looks to a person.
+
+### 12. How to play `p2c` (4b14 starts here)
+From the repo's root; the copy needs nothing outside the repo.
+```
+sh tools/lib/audit/r24-04b13/copy.sh COPY          # today's engine with every lever, off until set
+SEED=104; D=./tools/lib/audit
+node --max-old-space-size=3500 -r $D/r24-04b2/hook.js -r $D/r24-04b5/reader/rec.js -r $D/r24-04b9/hook9.js \
+  -r $D/r24-04b9b/ext.js -r $D/r24-04b12/ext12.js $D/rule/season.js $SEED OUT.json --root=COPY "--levers=$(cat $D/r24-04b13/arms/p2c.json)"
+```
+- **With sums for the rule:** `echo "p2c tools/lib/audit/r24-04b13/arms/p2c.json 104" | sh tools/lib/audit/r24-04b13/play.sh PIT COPY`, then `SCR=.. sh tools/lib/audit/r24-04b13/judge.sh DIR p2c 104-106`. `play.sh` allows only arms named p* on 104 to 127.
+- **For the full gap scan,** inside COPY: `LEVERS="$(cat .../arms/p2c.json)" B3_TWEAK=.../r24arch/tweak.js node -r .../r24-04b9/hook9.js -r .../r24-04b9b/ext.js -r .../r24-04b12/ext12.js tools/audit.js engine-cache --seasons=1 --seed=104 --out=DIR`. My folders die with this machine.
+- **An unknown lever is ignored without a word** by `season.js`: use a copy made by this commit's `copy.sh`.
+- **Loose games:** `BIP=X.bip node tools/lib/audit/r24-04b13/games13.js COPY LEVERS.json 700 1000`, then `sum13.py`.
+
+**How to test:** read the gates again with `read13.py p2c 108,...,115`, the flies with `gap13.py`, the doubles with `dbl13.py`. The seasons' sums are in `out/seasons/`.
+**Next:** the architect checks and merges; then step 4b14, from `p2c`.
+
+### 498a. The architect accepts 498, and rules on its two questions (Dec 25, 2026, Korean time)
+*Checked:* `js/` unchanged; the checkpoints are the architect's own scan's (36 of 114). Raw Power and Velocity came back inside the old limits with 22 runs, so the first readings were partly noise (496t's point: 6 runs were too few to tune on).
+1. **Game time:** allowed while measuring. When it is built, the code has to win it back: at most 10 % over today's on 10 timings side by side. If it can't, `sample` is refitted at a coarser step. Joins the build's row.
+2. **The four new breaks may stay, each with an owner:** hits at -20 to 0 degrees and the share of balls there, 4b15 (direction first, then read again); liners at 90 to 100 mph with too few flies at 100 to 105 mph and 25 to 35 degrees, **4b19** (both are how hard and how high the best and worst contact goes); misses on high breaking balls, 4b17.
+3. **Doubles up the middle:** the outfielders' sideways spots are in 4b15's scope.
+4. **The bounce (flag 4)** is a fitted number that may be carrying infielders' charging. Loose end for R2.5; no step of its own.
+5. **Merged as one commit, not as a merge:** the branch's first commit held two downloaded Python packages by accident (`numpy`, `scipy`, 51 MB). They stay out of the work branch and its history; `claude/r24-04b13-1` keeps the chat's own commits (its last: `20a1943`). Don't merge that branch again.

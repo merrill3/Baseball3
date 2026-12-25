@@ -1,0 +1,49 @@
+seconds to spare  none  -0.4  -0.3  -0.2  -0.1     0   0.1   0.2   0.3   0.5  0.75     1   1.5     2     3
+all                 
+  share %         29.0   0.3   0.0   0.1   1.2   1.9   1.8   1.8   1.8   3.5   4.4   4.3   9.2  10.8  16.2  13.6
+  MLB caught        23    64    67    63    49    53    57    61    64    69    78    85    93    97    98    99
+  ours               2    50    25    19    12    27    52    74    91    99   100   100   100   100   100   100
+liners              
+  share %         62.1   0.3   nan   0.1   2.2   3.1   2.8   2.6   2.6   4.4   4.8   3.9   5.8   3.2   1.9   0.1
+  MLB caught        19    59   nan    60    46    48    52    57    57    61    68    76    85    88    94    90
+  ours               1    59   nan    14    11    28    53    74    91    99   100   100   100   100   100   100
+flies               
+  share %          8.6   0.4   nan   nan   0.8   1.6   1.6   1.8   1.9   4.0   5.6   6.0  13.5  14.3  22.6  17.2
+  MLB caught        45    67   nan   nan    56    62    64    66    73    77    85    89    95    97    98    99
+  ours               0    46   nan   nan    10    24    51    74    91    99   100   100   100   100   100   100
+pop-ups             
+  share %          1.2   nan   nan   nan   nan   0.2   0.2   0.2   0.2   0.6   1.0   1.7   7.7  19.7  33.0  34.1
+  MLB caught        99   nan   nan   nan   nan    84    71    77    86    84    85    94    97    99    99   100
+  ours              97   nan   nan   nan   nan    45    55    80    97    97   100   100   100   100   100   100
+lands under 150 ft  
+  share %         12.4   2.5   0.3   0.4   1.5   2.4   1.9   1.6   1.6   2.5   2.5   1.9   3.2   9.8  18.4  36.9
+  MLB caught        76    64    69    71    72    64    68    73    66    72    74    81    97   100   100   100
+  ours              32    50    26    22    21    34    54    71    90    98   100   100   100   100   100   100
+ 150 to 230         
+  share %         46.3   nan   nan   nan   1.5   2.0   2.0   1.8   1.8   3.0   3.3   3.1   7.3  10.2  13.2   4.5
+  MLB caught         9   nan   nan   nan    26    29    28    33    43    45    60    78    92    98    99    99
+  ours               0   nan   nan   nan    10    26    56    76    91    99   100   100   100   100   100   100
+ 230 to 300         
+  share %         40.0   nan   nan   nan   1.1   1.8   1.7   1.7   1.8   3.4   4.2   4.2   8.5   8.7  13.4   9.5
+  MLB caught        26   nan   nan   nan    55    66    67    71    75    76    84    88    96    98    99   100
+  ours               0   nan   nan   nan     9    25    49    71    92    99   100   100   100   100   100   100
+ past 300           
+  share %         12.6   nan   nan   nan   1.1   1.8   1.8   1.9   2.0   4.3   6.0   6.3  13.6  13.6  20.1  14.8
+  MLB caught        33   nan   nan   nan    54    55    66    67    69    75    81    86    91    94    98    99
+  ours               0   nan   nan   nan    11    26    52    77    91   100   100   100   100   100   100   100
+liners under 150    
+  share %         42.9   4.5   nan   1.4   5.5   7.9   6.5   5.4   5.4   7.3   6.9   3.8   1.7   nan   nan   nan
+  MLB caught        71    59   nan    68    71    60    68    73    63    67    65    71    84   nan   nan   nan
+  ours              21    59   nan    17    17    33    52    71    90    99   100   100   100   nan   nan   nan
+liners past 150     
+  share %         63.7   nan   nan   nan   1.9   2.7   2.5   2.4   2.3   4.1   4.6   3.9   6.2   3.5   2.0   0.1
+  MLB caught        16   nan   nan   nan    39    45    49    54    56    60    69    77    85    88    94    90
+  ours               0   nan   nan   nan    10    27    53    75    91    99   100   100   100   100   100   100
+
+MLB hits that our fielders had a second or more to spare on: 
+liners    14.2 of the 1,000 balls of the kind; MLB distance less ours, ft: 10/50/90 % [-39.  11.  40.]; lands (ours) [178. 329. 382.]
+flies     15.7 of the 1,000 balls of the kind; MLB distance less ours, ft: 10/50/90 % [-20.   6.  27.]; lands (ours) [212. 339. 385.]
+pop-ups    8.3 of the 1,000 balls of the kind; MLB distance less ours, ft: 10/50/90 % [-30.   3.  31.]; lands (ours) [123. 198. 248.]
+liners all: MLB distance less ours, mean 0.9 sd 22.8 median 0.750579833984375
+flies all: MLB distance less ours, mean -0.7 sd 17.5 median -0.5125732421875
+pop-ups all: MLB distance less ours, mean -0.7 sd 24.9 median -1.9001045227050781

@@ -1,0 +1,15 @@
+hits in 1,000: grounders liners flies pop-ups choppers   BABIP   | a team-game: runs doubles triples homers errors strikeouts walks
+MLB          269   643   254    15    136   0.2907
+p3           277   639   234     2    158   0.2889   4.35 1.642 0.111 1.130 0.217   8.28  3.12   0.088 s a game
+n1           279   636   236     5    155   0.2895   4.40 1.627 0.115 1.160 0.222   8.21  3.09   0.090 s a game
+n3           278   643   241     6    151   0.2917   4.44 1.628 0.106 1.150 0.224   8.25  3.12   0.080 s a game
+                              MLB      p1      n1      n3
+balls at 50+ deg, %          10.4    10.5    10.1    10.1
+balls at 35-50 deg, %        11.2    10.8    12.0    12.0
+launch, 90th place           50.0    50.8    50.1    50.2
+grounders under 75, %         9.6    11.2     9.9     9.8
+liners under 75, hits %      51.5    41.6    47.0    47.1
+flies 75-90, hits %           6.2    10.0     7.7     8.7
+flies under 75, hits %       46.0    25.1    34.9    36.7
+flies under 75, %             2.9     2.1     2.7     2.8
+95-105 at 10-35, %           13.3    12.9    12.8    12.8

@@ -1,0 +1,3 @@
+velocity  runs: today -0.369 (0.032), build -0.188 (0.035); strikeouts +2.59, +2.52; homers -0.047, -0.029   OUTSIDE
+rawPower  runs: today +0.162 (0.052), build +0.445 (0.042); strikeouts +1.72, +1.38; homers +0.168, +0.246   OUTSIDE
+barrel    runs: today +0.136 (0.032), build +0.187 (0.034); strikeouts -0.02, +0.16; homers +0.057, +0.087
