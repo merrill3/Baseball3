@@ -81,7 +81,7 @@
 | 11 | Hitters' ties | Are Contact, power, Vision and Discipline tied as weakly as MLB's? | ship | R2.4c | 0 of 2 |
 | 12 | Stars and clubs | Are there enough stars, hitters and pitchers, and are clubs as far apart as MLB's? | ship | R2.4c | 0 of 2 |
 | 12b | The aging table | How does each rating change with age in MLB? (a table for M6; nothing in the game changes) | measure | roadmap row R2.4 | |
-| 12c | The parks' shapes | Are the 30 parks as uneven as MLB's, with park effects like MLB's? (the shapes drawn beforehand, with the owner; **Montreal's giant wall stays out of the engine's tests, the owner, Dec 25**: they play it with today's plain fence, and the wall's own effect is measured apart) | ship | the owner, Dec 23 | 0 of 2 |
+| 12c | The parks' shapes | Are the 30 parks as uneven as MLB's, with park effects like MLB's? (targets by direction: 511c; the average gap moves earlier, in the joint build) (the shapes drawn beforehand, with the owner; **Montreal's giant wall stays out of the engine's tests, the owner, Dec 25**: they play it with today's plain fence, and the wall's own effect is measured apart) | ship | the owner, Dec 23 | 0 of 2 |
 | 13 | **The R2.4 review** | Independent, high effort | review | | |
 
 **Why this order:** what is thrown changes how pitches are read (B before C); every hanger is right before movement is judged on them (6 before 7); the ball's physics is settled before anyone adjusts it (7 before D); players are generated last, on a finished engine (E). A measure step may run beside a ship step **only while it reads MLB alone** or an engine that won't change under it; one such step at a time, so each gets a full check; two ship steps never run at once.

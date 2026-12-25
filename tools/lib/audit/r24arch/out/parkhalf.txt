@@ -1,0 +1,18 @@
+ -45..-38 MLB parks 29 cut mean 351 sd 8.0 min 331 max 367
+ -38..-30 MLB parks 29 cut mean 362 sd 9.3 min 342 max 381
+ -30..-20 MLB parks 29 cut mean 375 sd 9.5 min 344 max 392
+ -20.. -8 MLB parks 29 cut mean 396 sd 8.6 min 376 max 410
+  -8..  8 MLB parks 29 cut mean 408 sd 6.3 min 399 max 424
+   8.. 20 MLB parks 29 cut mean 396 sd 8.6 min 384 max 416
+  20.. 30 MLB parks 29 cut mean 375 sd 8.5 min 358 max 406
+  30.. 38 MLB parks 29 cut mean 359 sd 8.8 min 340 max 378
+  38.. 45 MLB parks 29 cut mean 346 sd 8.0 min 332 max 366
+-45 -38 ours 29 mean 346 sd 2.1 min 343 max 351
+-38 -30 ours 29 mean 363 sd 2.6 min 353 max 369
+-30 -20 ours 29 mean 381 sd 4.0 min 363 max 388
+-20 -8 ours 29 mean 395 sd 2.6 min 389 max 402
+-8 8 ours 29 mean 406 sd 5.3 min 402 max 430
+8 20 ours 29 mean 396 sd 5.0 min 389 max 418
+20 30 ours 29 mean 382 sd 6.9 min 363 max 412
+30 38 ours 29 mean 362 sd 3.4 min 349 max 366
+38 45 ours 29 mean 345 sd 2.8 min 337 max 351

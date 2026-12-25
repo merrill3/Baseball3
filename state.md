@@ -16069,3 +16069,19 @@ Told from our own field for 100 fair balls: MLB's balls give 4.56, `e3`'s 4.03 (
 2. **Not `g7`'s contact, against 511's pick.** Its reason is the whole curves (16 over 4 x against 12), and the largest is the fault the joint build mends first (511a). `g7` stays the fallback, judged after that mend and not before it.
 3. **Part 3's finding widens the first task:** glancing balls lose too much speed *and* turn too far. MLB's soft fouls at 10 to 50 degrees leave at .70 to .86 of the pitch's speed; ours under .70 and mostly at 50 to 90. One mend should help pop-ups' speed, soft fouls and the chance together. *Still inferred.* That is its arithmetic check, done inside the build.
 4. **Foul gate by exit speed:** read, not a gate, in the joint build.
+
+### 511c. The parks' gaps are 6 to 7 ft too deep, and the parks too alike (the architect, Dec 25, 2026)
+*From the joint build's session: MLB's own balls through our flight and field give 4.25 homers for 100 (MLB 4.53), though they land where MLB's do. I checked it my own way (`r24arch/parkhalf.py`, `parkours.js`): the distance a fly must reach to leave, 29 parks each, without Coors, Denver and Montreal. Ours is counted as fence plus wall, for a ball falling at about 45 degrees.*
+
+| Degrees from left field to right | -45 to -38 | -38 to -30 | -30 to -20 | -20 to -8 | center | 8 to 20 | 20 to 30 | 30 to 38 | 38 to 45 |
+|---|---|---|---|---|---|---|---|---|---|
+| MLB, mean | 351 | 362 | **375** | 396 | 408 | 396 | **375** | 359 | 346 |
+| Ours, mean | 346 | 363 | **381** | 395 | 406 | 396 | **382** | 362 | 345 |
+| MLB, spread between parks | 8.0 | 9.3 | 9.5 | 8.6 | 6.3 | 8.6 | 8.5 | 8.8 | 8.0 |
+| Ours, spread | 2.1 | 2.6 | 4.0 | 2.6 | 5.3 | 5.0 | 6.9 | 3.4 | 2.8 |
+
+*MLB's spread holds a few feet of measuring noise, not taken out.* **Ruled** (Claude's defaults):
+1. **The average moves now, in the joint build:** the gaps come in about 7 ft at 26 degrees, easing to nothing by 12 and 38; the center about 2 ft out. Each park keeps its own shape around that. Otherwise contact would be bent to pay for fences. *It is inside the owner's limits (320 to 345 down the lines, 395 to 410 to center).* It reaches the game with packet 2, and the owner can say no before then.
+2. **The spread between parks stays with 12c,** with the owner; the table above is its target. MLB's short porches also give homers that even parks can't.
+3. **Homers by side are judged against MLB's own balls through the same field,** within 15 %, with MLB's own numbers shown beside them. *That changes 510c's gate: a side that even MLB's balls can't reach in our parks is the parks' and not the contact's.* The season's homers and the whole curves don't move.
+4. **Doubles:** the same balls give 4.7 of MLB's 5.9, so the outfielders are the place to look, after the fences.
