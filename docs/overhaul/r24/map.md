@@ -20,7 +20,7 @@
 
 **From the wide look (504b), for every step from 4b21 on** (Claude's defaults): the ruling opens with `r24arch/wide.py`'s table and a rehearsal of the big test; trial settings play 489 to 496 in pairs with `w2` (104 to 106 read low on doubles and BABIP); a step that adds numbers tests them on MLB years it wasn't fitted to. If checkpoints and guards out aren't both under 25 after direction, we stop and look again before Velocity.
 
-**The season review** (504c; the owner: reviews come from simmed seasons, not games by hand): at the contact build, at 7c and at R's end, 32 fresh seasons in the real game are read as a fan reads them, beside MLB's: leaders and last places, spreads, no-hitters, blowouts, streaks, best and worst games.
+**The season review** (504c; the owner: reviews come from simmed seasons, not games by hand): at the contact build, at 7c and at R's end, 32 fresh seasons in the real game are read as a fan reads them, beside MLB's: leaders and last places, spreads, no-hitters, blowouts, streaks, best and worst games. **With seven checks of its own (504d, the owner's yes):** silly clubs and tactics, skill or luck, situations, matchups, luck in the standings, real or fake; the 20-year run only at R's end.
 
 ## 1. The steps, in order
 | # | Step | The one question | Kind | Old name | Status |

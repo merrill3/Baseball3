@@ -14599,3 +14599,15 @@ The owner: "I want you to take a wide-view look and check for anything we've don
 The owner, on the proposed stop to play a few games: "No, I dont think it'll help much. Reviews should come in swimming seasons, which are faster and larger samples" (read as "simming"). **No play stop is added.** For realism the owner is right: a few games can't show a gap of a few percent. Fun belongs to the gameplay overhaul, which starts from prototypes.
 
 **One weakness of sims, and what covers it** (Claude's default): they show only what we ask them. So the contact build gets a **season review**: 32 fresh seasons in the real game (`js/`, no trial tools; seeds from 505 up), read as a fan reads a season and set beside MLB's, 2021 to 2026: league leaders and the last places, how far apart players and clubs are, no-hitters, blowouts and one-run games, streaks, the best and worst single games. Whole lists, not averages. Anything MLB hasn't seen gets a cause before part 2 starts. The same review runs at 7c and at R's end.
+
+### 504d. What the season review reads (owner's choice, "Ok go with that", Dec 25, 2026, Korean time)
+Beside 504c's list (leaders and last places, spreads, no-hitters, blowouts, streaks, best and worst games), seven checks:
+1. **Break the game on purpose:** silly clubs (all power, all contact, nine speedsters) and silly tactics (steal every chance, pull the starter after two innings). Something silly that wins 110 games is a hole.
+2. **Skill or luck:** does a player repeat last year's numbers as much as MLB's do?
+3. **Situations:** runners on, two outs, late and close, the third time through.
+4. **Matchups:** does an ace shut down stars and weak hitters by the right amounts?
+5. **Luck in the standings:** wins above and below what a club's runs say.
+6. **The long haul:** 20 years: drift, records, career totals.
+7. **Real or fake:** nameless stat lines, half MLB's and half ours; the owner picks the fakes.
+
+**When:** 1 to 5 and 7 at the contact build, at 7c and at R's end; 6 only at R's end, since aging and clubs aren't finished before. MLB can't answer 1: whatever it finds goes to the owner if the fix isn't plain (rule 7b).
