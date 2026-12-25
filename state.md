@@ -15712,23 +15712,66 @@ Off high curves we make 4.1 times MLB's 50+ balls: swings x2.4 (61 % of it), lau
 
 **Weak grounders are right now:** the middle one under 60 mph goes 12.7 degrees to the pull side (MLB 11.8, `d0` 14.9, `g7` 24.7), and by exit speed 12.7 20.8 20.1 17.7 15.4 (MLB 11.8 19.7 23.0 20.9 17.8).
 
+### 1a. The architect's questions (asked while it ran; arithmetic on arms already played, no new games)
+**All arms on every gate.** `g7`: 905 to 908, from 509 (direction: 901 and 902); the rest 901 to 904.
+
+| | `g7` | `d0` | `e2` | `e3` |
+|---|---|---|---|---|
+| Direction gap; hard flies pulled, % | 2.05; 37.3 | 3.44; 27.7 | 2.47; 35.2 | 2.19; 36.1 |
+| Side fouled; under 60 mph, % | 7.5; 6.6 | 5.1; 5.1 | 2.7; 4.7 | 4.8; 4.6 |
+| 50+ degrees, all balls in play, % | 10.3 | 10.6 | 7.9 | 7.5 |
+| Launch by height, types over 3 off | 8 | 3 | 3 | 0 |
+| Exit speed; triples | 88.1; .142 | 89.1; .129 | 89.3; .130 | 89.3; .131 |
+| Homers; doubles | 1.141; 1.599 | .975; 1.448 | 1.025; 1.416 | 1.014; 1.429 |
+| Hits on grounders; strikeouts | .269; -.16 | .254; -.90 | .246; -1.64 | .246; -1.76 |
+| Homers for 100 balls: told of fair balls; played of all in play | not told; 4.33 (901, 902) | not told; 3.77 | 4.11; 3.91 | 4.03; 3.85 |
+
+**What is short, in points of fair balls** (`ask15d.py`; `e3` less MLB):
+
+| Launch from | -91 | -40 | -20 | -10 | 0 | 10 | 20 | 30 | 40 | 50 | 60 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| All | -1.5 | +1.5 | +1.7 | +1.9 | +.3 | 0 | -.8 | -.5 | -.2 | -.9 | -1.6 |
+| From how often it is hit there | -.3 | -1.8 | +.9 | +2.9 | +2.3 | 0 | -.2 | -.7 | -1.1 | -1.3 | -.7 |
+| From how often it is kept fair | -1.1 | +3.3 | +.8 | -1.0 | -2.0 | 0 | -.6 | +.2 | +1.0 | +.4 | -.9 |
+
+At 20 to 40: 1.3 points short, .9 from where balls are hit and .4 from what is kept (`d0` 3.0: 1.9 and 1.2).
+
+**The ties.** `e3` has no arc: I took it out. Launch less the bat's angle falls with depth through timing alone: +28 21 16 10 6 1 -5 -18 over eight depths, MLB +23 21 18 14 9 2 -6 -16. Four-seamers -.45 an inch (MLB -.70, `e2` +.06); the rest .8 to 1.0 (MLB .84 to 1.17), sinkers -.60 (.85). *Your arc held at 13 in*, with the rest refitted: 3.87 homers told at full size (which overshoots, as timing's slope stays), 4.07 at half; both spoil the side fouled (over 10) and the direction gap (over 2.7). It doesn't bring homers.
+
+**Fair balls at 20 to 35 degrees** (pull past 15, centre, other):
+
+| | Share | Mean mph | 90th | Homers for 100 | Rise | Bat's direction |
+|---|---|---|---|---|---|---|
+| MLB 2024 to 2026 | 32.0 39.7 28.4 | 94.7 92.5 89.4 | 107.6 105.3 101.5 | 37.7 11.0 7.4 | 14.7 9.3 3.9 | 10.1 -.2 -10.1 |
+| `g7` | 32.0 38.1 29.9 | 94.2 91.9 89.6 | 107.6 105.4 103.0 | 34.2 12.9 12.5 | 14.9 10.5 5.6 | none |
+| `d0` | 24.1 35.9 40.0 | 92.3 90.6 89.9 | 107.0 105.5 103.9 | 31.3 12.4 15.2 | 14.3 9.2 5.1 | none |
+| `e3` | 30.7 39.8 29.5 | 93.9 92.3 89.5 | 106.5 105.0 102.0 | 31.7 12.1 9.9 | 14.3 8.6 2.9 | 9.1 .2 -8.2 |
+
+**The outside idea is refuted:** rise, direction and exit speed do move together in `e3`. Pulled flies lack about 1 mph at the 90th, and give 6 homers in 100 fewer.
+
+🚩 **But the last line of that table found a real fault. Of balls hit 98+ mph at 20 to 35 degrees, 13.4 % go foul in MLB, 49 % in `e3`, 50 % in `d0`.** Part of it is how our fouls' speed is recorded (no loss along the bat); like for like, *the chance alone* still takes 31 % in `e3`. MLB's fouls there are the soft ones: 78 % foul at 60 to 75 mph, 65 % at 75 to 85, 21 % at 90 to 98. They are balls that glanced straight back and only read as 30 degrees. Ours are true flies taken away by a coin toss that doesn't look at exit speed. So the chance stands in for glancing balls the place on the bat never makes.
+
+**The rule on `g7`'s contact** (`ong7.py`; it reads `g7`'s own homers a little low, 4.20, so read the change only): homers -.23 for 100 fair balls, doubles -.48, hits on grounders -.006; doubles in 1,000: pull 19.9 to 14.8, middle 29.6 to 32.4, other 7.2 to 4.7 (MLB 25.5 27.8 10.4); hard flies pulled 36.8 to 38.0, direction gap 2.26 to 2.74. **It makes `g7` worse: keep `g7`'s own directions if its contact is taken.**
+
+**The turn from the bat's tilt (509c): take it.** On 120,000 balls neither saw: `rule8` 8 fitted numbers, gap 1.81 by launch and 2.26 by launch and height. Each swing's own tilt, tan alone: **6 fitted**, 1.74 and 1.55, each ball told better (-.018). Tilt from height alone, spread 5.5, as the game could do it: **6 fitted**, 1.74 and 1.63, each ball told as well (+.001). MLB's own, not fitted: three (33.2 degrees at 2.25 ft, 7 a foot, 5.5). A free size came to 1.05, not 1.15. Not played. For hitters' own tilt the Swing Path rating would need a spread of tilt between hitters; not measured.
+
 ### 2. Why homers stay short
 Told from our own field for 100 fair balls: MLB's balls give 4.56, `e3`'s 4.03 (the gate needs about 4.4). Moving one thing at a time onto MLB's (`short15d.py`): launch alone 4.36, launch and exit speed 4.47, launch and direction 4.49, exit speed alone 3.90. **Launch is most of it.** At 20 to 40 degrees we have 23.9 % of fair balls, MLB 26.0.
-- **Eleven contact fits, with and without four extra shape numbers, stop between 3.85 and 4.13.** The ball's place on the bat is the wrong shape: of all balls hit we have 20.4 % at -20 to 0 (MLB 13.3) and 14.9 % at 40 to 60 (MLB 18.4). *Inferred:* one bell for the place can't give MLB's flat top.
+- **Thirteen contact fits, with and without four extra shape numbers, stop between 3.85 and 4.13.** (The last two are part 1a's arc.) The ball's place on the bat is the wrong shape: of all balls hit we have 16.4 % at -20 to 0 (MLB 13.3) and 14.9 % at 40 to 60 (MLB 18.4). *Inferred, and the 98+ line in 1a points the same way:* one bell for the place can't give both MLB's flat top and its glancing balls.
 - **I would not use drag.** MLB's own balls, through our field as it is, already give MLB's homers. Less drag would hide a launch fault.
 
 ### 3. Part 1 to 3 of the brief
 - **Your table holds** (2024 to 2026, 622,077 balls; my own download gives your 2025 numbers to the last digit). The years agree within 1 to 2 degrees between -40 and 40. Left-handers go 2 to 4 degrees more to the pull side, 6 when topped. Exit speed moves the centre little; it moves the **spread**: 10 at 85+ mph, 17 to 20 at 60 to 85, 25 or more under 60.
 - **The free test failed from fair balls alone** (told .91, .89 kept at 5 to 25 degrees under; MLB .75, .70) **and explained why:** the extra fouls glance straight back. They leave at .86 to .91 of the pitch's speed; our collision gave .46 to .65, as it gripped without limit. A friction limit of .3, one number, gives .85 to .92.
 - **509's chance counted topped fouls twice.** With the lines in, every topped ball and every ball at 85+ mph stays fair by them alone. The chance is now only for balls met under the centre.
-- **The rule, eight numbers** (degrees to the pull side; u = launch less the bat's angle, 70 at most): 13.84 - .449 u - 7.373 u|u|/1000 + 1.278 x the bat's direction + 7.70 a foot inside, + `pathPull` (the owner's, 298, kept as it is). Spread (6.19 + 4.99 u²/1000) x (1 + 10.95 x (share of the collision's speed lost)²). Fitted on half of MLB's balls, told on the other half: gaps 1.5 to 2.2 by launch, exit speed, type and side.
+- **The rule, eight numbers** (degrees to the pull side; u = launch less the bat's angle, 70 at most): 13.84 - .449 u - 7.373 u|u|/1000 + 1.278 x the bat's direction (the way the sweet spot travels, not the way the barrel faces) + 7.70 a foot inside, + `pathPull` (the owner's, 298, kept as it is). Spread (6.19 + 4.99 u²/1000) x (1 + 10.95 x (share of the collision's speed lost)²). Fitted on half of MLB's balls, told on the other half: gaps 1.5 to 2.2 by launch, exit speed, type and side.
 - **The bat's direction:** 1.15 degrees an inch, 3.1 a foot inside, spread 6.0. MLB's is 1.31 an inch, 3.0 and 6.75; ours is less an inch because our contact's depth spreads wider (four-seamers 8.9 in, MLB 7.1).
 - **Numbers:** contact 47 before and after. Direction 9 working numbers before, 12 after (8 in the rule, 4 for where the bat points): **not fewer.** They are measured from MLB, where the nine were fitted to our own results.
 
 ### 4. For you to rule on
-1. **The 50+ gate counts caught fouls.** MLB: 10.4 % of all balls in play, but 8.1 % of fair ones. Earlier fits, 509's too, aimed our *fair* balls at the 10 % and took the extra from the flies. `e3` is under on both (7.5, and 5.8 of fair balls), so it fails either way. *My pick:* two gates, fair balls at 50+ and caught fouls.
+1. **The 50+ gate** is ruled: it counts all balls in play (caught fouls in), and fair balls are shown and fitted on their own number. MLB: 10.4 and 8.1 %; `e3` 7.5 and 5.8, under on both. Earlier fits, 509's too, aimed our *fair* balls at the 10 % and took the extra from the flies.
 2. **The joint build:** by 509a's rule 1 it takes `g7`'s contact. *My pick:* yes. `g7`'s directions are inside both gates too (2.05, 37.3), except its weakest grounders (24.7).
-3. **Whether contact gets another step.** *My pick:* one, on the shape of the place on the bat only, starting from `e3`, with a stop if homers told don't pass 4.35 before anything is played.
+3. **Whether contact gets another step.** *My pick:* one, by arithmetic: a place on the bat that makes the glancing balls itself, so the chance can go (three to four numbers), starting from `e3` with the tilt's turn. Stop if homers told don't pass 4.35 before anything is played.
 
 ### 5. What I got wrong, and mended
 - **The arithmetic left out `bar.jam`** (a jammed ball loses 1.35 times as much); so did 509's. `e0` came out at .86 homers where I expected .98 to 1.06, and that is how it was found. `match15d.py` now puts a played season beside the arithmetic. Left over: played launch is 1.2 degrees lower than told (worth about .05 homers in 100 balls).
@@ -15749,6 +15792,6 @@ Told from our own field for 100 fair balls: MLB's balls give 4.56, `e3`'s 4.03 (
 **Checks:** with the lever off, 901 is `d0`'s season ball for ball. `node tools/test.js --jobs=4`: all tests passed (359). `gametest.js 1000 7`: all checks passed. The page check passed. The owner has nothing new to try: the game is unchanged.
 
 ### 8. Tools (`tools/lib/audit/r24-04b15d/`) and the next prompt
-`lever15d.py` (on 4b15c's copy, after `lever15c.py`), `mk15d.py` (arm from a fit), `sim15d.py` (needs `fairset.py`'s tables: SCR=../fo), `gate15d.py` (direction gates), `match15d.py`, `short15d.py`, `keep15d.py`, `roll15d.py`, `dir15d.py`, `rule15d.py`, `slide15d.py`. The rule is `arms/rule8.json`, the arms `arms/e0` to `e3.json`, expected numbers `plan.md`, results `out/`.
+`lever15d.py` (on 4b15c's copy, after `lever15c.py`), `mk15d.py` (arm from a fit), `sim15d.py` (needs `fairset.py`'s tables: SCR=../fo), `gate15d.py` (direction gates), `match15d.py`, `short15d.py`, `keep15d.py`, `roll15d.py`, `ask15d.py`, `hard98.py`, `ong7.py`, `tilt15d.py` (1a), `dir15d.py`, `rule15d.py`, `slide15d.py`. The rule is `arms/rule8.json`, the arms `arms/e0` to `e3.json`, expected numbers `plan.md`, results `out/`.
 
-**Prompt for the next session (once you have ruled):** "Read `state.md` 510 and the architect's ruling under it. Work out by arithmetic, playing nothing yet, whether another shape for where the ball meets the bat gives MLB's launch of every ball hit (fair and foul), above all 20.4 % at -20 to 0 (MLB 13.3) and 14.9 % at 40 to 60 (18.4). Start from `tools/lib/audit/r24-04b15d/arms/e3.json` and `sim15d.py`; the direction rule stays as it is. Stop and say so if homers told don't pass 4.35 for 100 fair balls. Loose leagues 901 and up; nothing in `js/`."
+**Prompt for the next session (once you have ruled):** "Read `state.md` 510 and the architect's ruling under it. Work out by arithmetic, playing nothing yet, whether another shape for where the ball meets the bat gives MLB's launch of every ball hit (fair and foul), so that glancing balls go straight back by themselves and the chance of fair (`mu`, `fu`, `w`, `hv`) can go. Test it on balls hit 98+ mph at 20 to 35 degrees: 13 % go foul in MLB, 49 % in ours. Put the turn from the bat's tilt in the direction rule (510, part 1a). Start from `tools/lib/audit/r24-04b15d/arms/e3.json` and `sim15d.py`. Stop and say so if homers told don't pass 4.35 for 100 fair balls. Loose leagues 901 and up; nothing in `js/`."
