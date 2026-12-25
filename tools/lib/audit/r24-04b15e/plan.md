@@ -61,3 +61,18 @@ The place on the bat becomes: middle by type less c1 x what the swing says (`mea
 | Balls under 60 mph | 4.6 to 5.4 % | 60 % |
 | Launch by height, all types within 3 | yes | 70 % |
 | Doubles, grounders | 1.34 to 1.42, .246 to .254: out | 85 % |
+
+**Read (`p2`, 901 to 904; `p1` on four seasons reads the same):** fouls 50.65 %, launch by height, fair 50+ (8.37), miss, direction, exit: in. **Out: strikeouts -.54** (told in), homers 1.083 (just), all balls at 50+ 10.89 (just; caught fouls 4.4 %, MLB 3.5), doubles 1.388, grounders .253, balls under 60 mph 5.7 %.
+**What trades:** `p0` has homers and strikeouts and lacks fair balls at 50+; `p2` the reverse. Told at c1 .77 with fouls and fair 50+ held: homers 4.36 to 4.40 (`p0` 4.54, `p2` 4.39 on the same tables). No fit has all three.
+
+## The last arm, `p3` (fit s0: c1 .775, fouls told 53.8, fair 50+ told 8.0), with refit 2, the infield: `onRun` .0125 to .0145, `hot` .20 to .24
+MLB's own balls through our field give .241 on grounders (MLB .267 to .269), so this part is the field's, not the contact's. A later first step fits too, but 507's table 6c says it is the wrong shape.
+| 901 to 904 | Expected | Odds |
+|---|---|---|
+| Strikeouts against `r11` | -.40 to -.15: in | 65 % |
+| Homers | 1.06 to 1.10: **out** | 75 % |
+| Fair 50+; all | 7.8 to 8.3; 9.9 to 10.7: in | 65 % |
+| Launch by height within 3, all types | yes, thinly | 55 % |
+| Hits on grounders (.2633 to .2741) | .262 to .272 | 60 % |
+| Doubles | 1.36 to 1.43: out | 85 % |
+No drag refit follows: MLB's balls already give MLB's homers in our air (510), so it would hide a launch fault.

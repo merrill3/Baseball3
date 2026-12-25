@@ -38,8 +38,8 @@ def tellhr(o): h,d,g=lines(o); w=o['fair']; la=o['la']; return h,d,100*(w*((la>=
 def short(o):
     a,b,m,q,r=bands(o); P=lambda n,x:print('  %-20s'%n,' '.join('%5.1f'%(100*y) for y in x)); print('launch from           ',' '.join('%5d'%x for x in LE[:-1]),'| hit balls with no launch, MLB %.1f %%'%(100*m)); P('all hit, MLB',a); P('all hit, ours',q); P('fair, MLB',b); P('fair, ours',r); h,d,s=tellhr(o); print('fouls, %% of hit: ours %.1f, MLB %.1f'%(100*(1-o['fair'].mean()),100*SO.sum()/(SF+SO).sum())); print('HOMERS TOLD %.2f (4.35), doubles %.2f, balls at 20 to 40 %.1f (25), 50+ of fair %.2f'%(h,d,s,100*(o['fair']*(o['la']>=50)).sum()/o['fair'].sum()))
 def cost(o,M):
-    c=D15.C.score({**o,'la':np.where(o['fair']>0,o['la'],o['el'])},M)['cost']; a,b=ocurves(o),curves(); return c+HW*((a[0]-b[0])**2).sum()*1e4+EW*((a[2]-b[2])**2*b[0]).sum()+EW*((a[3]-b[3])**2*b[0]).sum()*1e4*.1+QW*(D15.C.score(o,M)['eq'][5:]**2).sum()+PC*1e4*pcurve(o)+LW*(100*(1-o['fair'].mean())-FL)**2+PW2*(100*(o['fair']*(o['la']>=50)).sum()/o['fair'].sum()-8.25)**2
-LW=float(os.environ.get('LW',0)); FL=float(os.environ.get('FL',53.3)); PW2=float(os.environ.get('PW2',0))   # step 5: the level of fouls (all balls not fair, caught ones too), and fair balls at 50+
+    c=D15.C.score({**o,'la':np.where(o['fair']>0,o['la'],o['el'])},M)['cost']; a,b=ocurves(o),curves(); return c+HW*((a[0]-b[0])**2).sum()*1e4+EW*((a[2]-b[2])**2*b[0]).sum()+EW*((a[3]-b[3])**2*b[0]).sum()*1e4*.1+QW*(D15.C.score(o,M)['eq'][5:]**2).sum()+PC*1e4*pcurve(o)+LW*(100*(1-o['fair'].mean())-FL)**2+PW2*(100*(o['fair']*(o['la']>=50)).sum()/o['fair'].sum()-F5)**2
+LW=float(os.environ.get('LW',0)); FL=float(os.environ.get('FL',53.3)); PW2=float(os.environ.get("PW2",0)); F5=float(os.environ.get("F5",8.25))   # step 5: the level of fouls (all balls not fair, caught ones too), and fair balls at 50+
 PC=float(os.environ.get('PC',.6))
 def pcurve(o): q,f=bh(o),bh(o,o['fair']); w=(SF+SO).sum(0); w=w/w.sum(); return (w*(f/np.maximum(q,1)-SI_)**2)[1:8].sum()
 if __name__=='__main__':
