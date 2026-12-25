@@ -12910,3 +12910,8 @@ Packet 2 priced both on MLB, 2024 to 2026 (`tools/lib/audit/r24-04b9j/ball/` on 
 ### 495e. The architect's ruling: homers by type, and balls hit from under (Dec 25, 2026, Korean time; after packet 2's first setting, before its second)
 - **Homers by type, final: at most 0.7 a 100 balls in play from MLB for one type, 0.45 on average.** The first setting is at 0.26 on average; splitters alone miss (2.16, MLB 3.52).
 - **`SWING.offUnder` is freed,** one number for all types: balls hit at 45 degrees and higher left 3 to 5 mph softer than MLB's.
+
+### 495f. The owner on Montreal's park (Dec 25, 2026, Korean time)
+"Montreal looks good, although we shouldn't use it for engine tests bc its weird shape", to: is this the look for all 30 parks?
+- **The look is approved** (the stadium's second round, `claude/graphics-09-stadium`). Graphics stays paused; nothing starts from this by itself.
+- **No engine test uses the giant wall.** Today none does: in `js/core/teams.js` Montreal is still a plain 330/375/400/375/330 park with an 8 ft wall. *Claude's default for how:* when the new shapes come in (step 12c), tuning seasons keep Montreal plain, and the wall is measured by itself.
