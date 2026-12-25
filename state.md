@@ -16019,3 +16019,28 @@ Told from our own field for 100 fair balls: MLB's balls give 4.56, `e3`'s 4.03 (
 `lever15e.py` (on 4b15d's copy, after `lever15d.py`), `sim15e.py` (fits; needs `bend15e.py`'s table), `mk15e.py` (arm from a fit), `gates.sh ARM 901-904` (every gate in one go), `miss15e.py` (the new gate), `field15e.py` (MLB's own balls through our field), `ruler15e.py`, `inv15e.py` and `bell15e.py` (part 3). Arms `arms/p0.json` to `p3.json`, expected numbers `plan.md`, results `out/`.
 
 **Prompt for the next session (once you have ruled):** "Read `state.md` 511 and the architect's ruling under it. Do the joint build's first part on a copy: `tools/lib/audit/r24-04b15e/arms/p3.json` with the ball's flight mended as 510a point 4 says (like-hit balls land 12 to 17 ft apart, a mile an hour worth 4.6 to 4.8 ft to center and pull, the other line 8 ft shorter), drag untouched. Write expected numbers first. Does it bring homers to 1.104 or more, with homers for 100 balls at 20 to 35 degrees within 15 % of MLB on all four sides? Loose leagues 901 to 904 to fit, 905 to 908 once; nothing in `js/`."
+
+### 511a. The architect on 511: the right cause, with one fault the averages hid; the joint build starts from `p3` (Dec 25, 2026)
+*Checked: no `js/` change, no stray files. I played `p0` and `p3` on 104 to 106 and read them with `whole.py` (`out/whole-p3.txt`) and the new `evbylaunch.py` (`out/evbylaunch.txt`).*
+**Accepted and merged.** The miss is MLB's by inch and type, and grounders, strikeouts, triples and both 50+ gates hold. The report left out the whole-curve table; here it is:
+
+| 104 to 106 | Today's game | `g7` | `e3` | `p0` | `p3` |
+|---|---|---|---|---|---|
+| Typical x; curves over 2, over 4 (of 66) | 3.1; 44, 27 | **2.1; 35, 12** | 2.7; 45, 18 | 2.5; 43, 14 | 2.5; 40, 16 |
+| Pop-ups' exit speed | 7.3 | 4.0 | 9.5 | 9.1 | **13.6** |
+| Homers' direction; flies'; pop-ups' | 4.3; 5.1; 11.0 | 4.6; 2.0; 6.4 | 4.5; 3.2; 2.9 | 3.1; 1.6; 3.1 | **2.7; 1.7; 3.4** |
+
+🚩 **On whole curves `g7` still beats `p3`,** and one fault explains most of it. **Exit speed by launch** (median; 5th to 95th):
+
+| Launch | MLB | `g7` | `p3` |
+|---|---|---|---|
+| 50 to 60 | 87 (62 to 99) | 85 | 83 (56 to 102) |
+| 60 to 70 | 84 (62 to 97) | 82 | 75 (44 to 98) |
+| 70 and up | 80 (59 to 93) | 78 | **60 (32 to 87)** |
+
+**Balls met near the edge lose far too much speed.** It was in 509 part 5 ("past 50 to 60 degrees MLB keeps more") and let go; the wider miss sends more balls there. It should also explain fair balls under 60 mph (5.9 %). *Chopped balls under -50 have the opposite shape: ours spread wider than MLB's.*
+**Ruled** (Claude's defaults):
+1. **The joint build takes `p3`,** with this one curve mended as its first task. `g7` (own directions) is the fallback, if the mended point is worse than `g7` on whole curves.
+2. **Then the ball's flight** (510a point 4, 510b). Drag's *level* moves only as part of the new law fitted on MLB's own flies, never to buy homers.
+3. **Balls under 60 mph and hard flies pulled:** read again there, as its pick says.
+4. **Grounders' direction** (x 13 to 14 in every arm): MLB's have a second hump on the other side (16 to 32 degrees: 10.9 %, ours 6.7) and a dip through the middle (0 to 8: 7.7, ours 11.6). Savant marks where a ball was picked up, not where it left the bat, so part may be the marking; hitters who differ more in how they pull (steps 11 and 12) are the other part. *Not separated; no lever now.*
