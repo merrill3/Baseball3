@@ -1,0 +1,16 @@
+k together                           21.968 today   22.105 difference -0.138; by season [-0.07 -0.08 -0.04 -0.36]; a season scatters 0.452, so 4 a side: 0.320
+k swinging                           17.252 today   17.313 difference -0.061; by season [-0.09 -0.01  0.09 -0.22]; a season scatters 0.435, so 4 a side: 0.308
+k looking                             4.715 today    4.793 difference -0.077; by season [ 0.02 -0.06 -0.13 -0.14]; a season scatters 0.098, so 4 a side: 0.069
+r m 0, signed                        -0.631 today   -0.631 difference +0.000; by season [-0.22  0.17  0.27 -0.21]; a season scatters 0.415, so 4 a side: 0.293
+r m 1, signed                        -0.373 today   -0.162 difference -0.211; by season [-0.22  0.06 -0.29 -0.4 ]; a season scatters 0.438, so 4 a side: 0.310
+r m 2, signed                         0.604 today    0.281 difference +0.323; by season [0.31 0.34 0.49 0.15]; a season scatters 0.409, so 4 a side: 0.289
+r 3 foul 0, signed                    0.480 today    2.129 difference -1.649; by season [-1.25 -1.98 -1.72 -1.65]; a season scatters 0.276, so 4 a side: 0.195
+r 3 foul 1, signed                   -0.414 today    1.089 difference -1.502; by season [-1.58 -1.66 -1.54 -1.23]; a season scatters 0.343, so 4 a side: 0.242
+r 3 foul 2, signed                   -0.371 today   -1.131 difference +0.760; by season [0.89 0.47 1.03 0.65]; a season scatters 0.221, so 4 a side: 0.156
+r 1 miss low, just off, signed        1.479 today   -1.405 difference +2.884; by season [2.65 2.93 2.84 3.12]; a season scatters 0.575, so 4 a side: 0.406
+r r9 miss SI off, signed             -1.120 today    0.270 difference -1.390; by season [-1.02 -1.47 -1.39 -1.63]; a season scatters 0.693, so 4 a side: 0.490
+r r9 miss FC off, signed             -2.892 today   -2.457 difference -0.434; by season [-0.49  0.48 -0.21 -1.48]; a season scatters 0.907, so 4 a side: 0.641
+s K                                   5.694 today    6.162 difference -0.468; by season [-0.51 -0.63 -0.11 -0.61]; a season scatters 0.309, so 4 a side: 0.219
+whiffs FC build 23.42 today 22.72; a season scatters 0.62
+whiffs CU build 32.05 today 31.51; a season scatters 0.61
+strikeouts, today, 24 seasons: 22.23 (a season scatters 0.45)

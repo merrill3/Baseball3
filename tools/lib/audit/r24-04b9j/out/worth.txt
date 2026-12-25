@@ -11,3 +11,9 @@ velocity  runs: today -0.316 (0.031), build -0.193 (0.083); strikeouts +2.59, +2
 rawPower  runs: today +0.202 (0.057), build +0.323 (0.066); strikeouts +1.65, +0.99; homers +0.197, +0.222
 barrel    runs: today +0.163 (0.043), build +0.115 (0.038); strikeouts -0.13, -0.03; homers +0.066, +0.062
 contact   runs: today +0.261 (0.034), build +0.302 (0.056); strikeouts -3.00, -2.55; homers +0.088, +0.051
+
+# j4, the same four seeds
+velocity  runs: today -0.316 (0.031), build -0.166 (0.036); strikeouts +2.59, +2.20; homers -0.046, -0.021
+rawPower  runs: today +0.202 (0.057), build +0.413 (0.030); strikeouts +1.65, +0.99; homers +0.197, +0.255
+barrel    runs: today +0.163 (0.043), build +0.125 (0.035); strikeouts -0.13, -0.13; homers +0.066, +0.063
+contact   runs: today +0.261 (0.034), build +0.295 (0.017); strikeouts -3.00, -2.81; homers +0.088, +0.053
