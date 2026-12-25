@@ -95,3 +95,12 @@ The order: 4 seasons first (104 to 107); if nothing is badly off, 8 more (108 to
 
 Pitch lines I expect to be thin: ground balls by type (four-seamers, sinkers), order, splitters' homers. No plate-side lever but the lifts moved, so chases, misses and fouls should stay as in point 1.
 Seasons: seeds 108 to 115, once each.
+
+## Point 2, trimmed (`arms/p2b.json`): written before it is played
+
+The architect played p2 beside p1 on 104 to 106 (used seeds): homers +.031, runs +.12, flies +.010. My loose games had shown homers +.006, too few games to see it. So p2 would land over both upper limits, and it is trimmed before any fresh season (ruling 496m). It is still the second setting.
+- The bat a hair less lively (collision .2249 to .2242); curves, sliders and changeups .6 to .8 degrees lower, cutters and sweepers .2 (their ground balls were short of MLB's). Four-seamers, sinkers and splitters stay: their ground-ball or homer lines are at an edge.
+- Outfielders' reads .015 s sooner, to take back a few runs.
+- Expected beside p2: homers -.035, runs -.08, flies -.004, BABIP -.001. **In play: homers 1.155, runs 4.49, flies .241, pop-ups .005, grounders .282, liners .638, BABIP .2905, doubles 1.58, triples .13.**
+- Ruled at the same time: flies pass here at .239 or more if MLB's directions, put in by arithmetic, bring them to .244 or more.
+- First on 104 to 106, paired with point 1. Those seeds are used, so nothing fresh is spent.
