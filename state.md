@@ -13290,3 +13290,9 @@ Step 4b13's chat checked 496f's hypothesis by arithmetic: a hitter's own slow sw
 - **The owner:** "don't trim anything, keep going. Anything we can run simultaneously with little to no deterioration? Be honest."
 - **Yes for steps that only measure MLB, no for anything that changes the engine:** those all move the same hits. Out now beside 4b13: **4b16, holes of one's own** (499). Next in line, one at a time: MLB's side of pulled grounders (4b15), the aging table (12b), and how a changed pitch is located for a while (before step 9). **Held by the owner** ("let's not start those yet", the same day): these three don't start early as side studies; 4b16, already out, goes on. **Each starts when its turn comes in the plan, without asking** (the owner: "Start them when they come in the sequential plan, you dont have to ask me for permission when it comes").
 - **The one big test** (425 to 472, then 377 to 400; report 497) moves to after 4b14 and 4b15, since all of them move the same hits (Claude's default).
+
+### 496i. The architect's ruling: the first joint point is played (Dec 25, 2026, Korean time; before any season was read)
+Step 4b13 froze a point for swing, ball and field by arithmetic. It expects liners .637, choppers 16 %, BABIP .289, homers 1.12, runs 4.40 and every swing line inside; outside: grounders .284, flies .234, pop-ups .002.
+- **Grounders** pass here up to .285, if in play the rest is still direction (MLB's own speeds and launches with our directions give the same +14 in 1,000). **Pop-ups** have no gate here: ours go up the middle, MLB's to the sides. Both last gates move to **4b15, now the whole sideways direction of a ball**.
+- **Flies** keep .244: too many leave at 35 to 50 degrees, which is this step's own.
+- **To watch:** pulled grounders take hits away. The report gives BABIP with MLB's directions by arithmetic.
