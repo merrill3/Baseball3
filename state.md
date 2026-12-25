@@ -13523,3 +13523,10 @@ On 104 to 106 `p2c` has every gate in: grounders .281, liners .639, flies .241, 
 - **Flies: a loosening by the architect.** 496m's condition is dropped because direction can't meet it. From .239 the step goes on, but flies are **not met** (MLB .254 to .261), a named gap: too few soft flies, and hard high flies that leave too seldom. More fly hits now would push doubles and runs over.
 - Curves' value is judged on all of `p2c`'s seasons, its limit unchanged.
 - **4b15 has a trap: doubles.** Pulling the balls as MLB does has to come with the outfield's spots.
+
+### 496p. Why fly balls fall too seldom (the owner's question, Dec 25, 2026, Korean time)
+"Is it an issue with fielders range, or the physics, like air resistance and not accounting ball spin which confuses fielder?" Read on `p2`'s three seasons (104 to 106; `p2c` differs little) with `r24arch/flies.py`: flies at 25 to 50 degrees .243, MLB .259.
+- **Which balls are hit: -19 in 1,000. What becomes of the same ball: +3.5.** So neither range nor air is the cause on the whole.
+- **The balls:** ours has more flies at 85 to 95 mph (33.4 %, MLB 31.2), where 3 to 7 % fall in, and fewer at 65 to 75 (6.2, MLB 7.8), where about half do, and at 100 to 105 (12.8, MLB 14.3).
+- **Under the total, errors that cancel:** flies at 105 mph and up leave too seldom (76 %, MLB 85) and at 100 to 105 (41, 45): the flight, or how high they are hit inside a band; at 75 to 85 too many fall in (20 and 8 %, MLB 15 and 5): the outfield; at 60 to 70 too few (33 and 57, MLB 47 and 68).
+- **Spin is in the flight** (backspin's lift, drawn ball by ball, and slice), and the outfielders' misreads are a random spread of spots, not tied to the ball's spin. Tying them is an idea, not a cause found here.

@@ -175,7 +175,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | Chases up or down go with a hitter's hole (r -0.68), and pitchers throw 3 % more there | 499 | after 4b17: 12, or left with a reason |
 | **Balls at 35 to 50 degrees** 12.2 % (MLB 11.2) on 4b13's trimmed point | 496n | 4b14 and 4b15 (they move launch and direction) |
 | 🚩 **Contact's worth may climb with 4b13's point** (+.40 at `p2`, error .05; MLB +.19 to +.28) | 496n | 4b13 measures it bigger before the point is final |
-| 🚩 **Fly balls fall too seldom** (.241, MLB .254 to .261): too few soft flies, hard high flies leave too seldom; a gate loosened in 4b13, not met | 496o | sized in 498; 4b14 and 4b15 read it, R2.5b closes it or names it |
+| 🚩 **Fly balls fall too seldom** (.241, MLB .254 to .261): too few soft flies, hard high flies leave too seldom; a gate loosened in 4b13, not met. By 496p the balls hit are the cause (-19 in 1,000), not the field or the flight (+3.5) | 496o, 496p | sized in 498; 4b14 and 4b15 read it, R2.5b closes it or names it |
 | **Four-seamers a mph too slow** (93.4, MLB 94.3 to 94.8) | 496f | 7 (movement), with the speeds of every type |
 | **Pitchers' walks too far apart** (2.60 points, MLB 1.89), **homer hitters too alike** (1.13, 1.40) | 496f | 12 |
 | 🚩 **Players' weaknesses are too general:** misses down the middle go with misses on low slow pitches at +0.74, MLB +0.43 (pitchers +0.59, +0.24). Holes of one's own by pitch and place are what make fits | 496d | 4b17 builds hitters' (499a); pitchers' are read again after 7 |
