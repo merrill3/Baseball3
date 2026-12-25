@@ -1,0 +1,38 @@
+# Each pitch type at the bat, the build: method and predictions, written before any count or game of mine
+
+*Dec 25, 2026 (UTC). Brief: `docs/overhaul/r24/04b21-build.md`. Known to me when I wrote this: 502 to 504a, the stored tables of `r24-04b21/out` (`played.txt`, `rule-u1.txt`), the stored verdicts of `w2`, and the code of `expect()` and `resolve()`. No MLB pitch counted, no game read by me. (`w2`'s seasons 104 to 106 were being replayed in the background as the starting point; the first half's numbers for `v1` on `u1` are known.)*
+
+## 1. Method
+1. **Rehearse first.** Loose games (made-up leagues, no season's seed) are recorded in the form the rule reads, so all 490 pitch lines, the brief's gates and the league's lines can be read before a season is played. `w2`'s loose games against its own stored seasons say how far to trust the level; after that only the CHANGE from `w2` on the same leagues is used, added to `w2`'s seasons (504: 489 to 496 and 104 to 106).
+2. **Refit on `w2` in 503's order,** by arithmetic on `w2`'s own swings: middle, slope, edges, chase, reach and fair core by type; then launch, then loss in loose games; then `squareOff`.
+3. **`TYPE.*.lift` and `SWING.evSd`:** `lift` is refitted to MLB's launch by type. `evSd` (a die on exit speed): MLB's spread of exit speed among balls of the same swing, place and depth can't be split into a die and a cause, so it is read against the spread of the best-met balls.
+4. **Not a trick, before any season:**
+   a. *Between two types:* one pitch slid in steps from one type's usual speed and movement to another's, under both names. Read: misses, exit speed, launch. A jump is the gap between the two names at the same pitch. MLB's own jump at matched speed and movement beside it. If the table jumps, the numbers are read off the pitch's own speed and movement (a blend of the eight types by how near it is) and not off its name.
+   b. *A better pitch:* one pitch's grade up by one spread, `w2` and the new point on the same swings, by type. If chase makes it grow, the new part of chase is taken out of the grade's reach.
+   c. *MLB 2021 to 2023,* read once at the end: exit speed and misses by type. Bat speed isn't known there.
+5. **Every gate that can't be met, every pair that can't both hold, and every gate that can't be read: one message to the architect** before building on.
+6. Expected numbers here, then 104 to 106 (two settings at most), then 497 to 504 once.
+
+## 2. Predictions
+| | Odds |
+|---|---|
+| `w2`'s loose games give its stored seasons' pitch lines the same verdict on 95 % or more of the 490 | 60 % |
+| Of `w2`'s ten lines out on 489 to 496, the refit mends six or more in loose games | 55 % |
+| The refit breaks four or more lines that `w2` holds | 65 % |
+| Pitch lines, 8 or fewer, can be met at all by a refit aimed at MLB's types only | 35 % |
+| They can be met if the fit also aims at those lines | 65 % |
+| `v1`'s table played on `w2` as it is keeps misses by height under 1.3 | 60 % |
+| `v1`'s table played on `w2` leaves exit speed by type more than .4 off (slow swings already soften slow pitches) | 70 % |
+| Changeups' loss comes out smaller than `v1`'s 1.44 | 75 % |
+| Four-seamers at the bottom 12.0 or less in loose games | 75 % |
+| Homers: changeups, splitters, curves and sinkers all in the rule's bands | 40 % |
+| Run value by type, worst .25 or less | 45 % |
+| Barrel +.17 to +.25 with `squareOff` near .22 | 60 % |
+| Doubles under the stop of 1.65 | 60 %; BABIP under .300: 75 % |
+| The table by name jumps between types by more than MLB does | 85 % |
+| Reading the numbers off speed and movement mends it without losing a gate | 50 % |
+| `v1`'s sinker and sweeper chase makes a better pitch worth more than 1.3 times what it was | 65 % |
+| On 2021 to 2023 misses by type hold as well as on 2024 to 2026 (within .3 points) | 65 %; exit speed (within .2 mph) 60 % |
+| At least one gate of the brief can't be met or read as written | 65 % |
+| Every gate on 104 to 106, first setting | 15 %; second 30 % |
+| Every gate on 497 to 504 | 20 % |
