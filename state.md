@@ -15129,6 +15129,51 @@ From Savant's positioning page, 2024 to 2026, about 540,000 plate appearances (`
 ### 506f. The pitch's own spin on the batted ball: real, too small to build (the owner's idea, Dec 25, 2026, Korean time)
 MLB 2024 to 2026 (`r24arch/pitchspin.py`): balls of the same exit speed, launch and direction, by pitch type. Off curves, hard flies near homer distance go 1.5 ft farther than average and off four-seamers .8 shorter: the direction physics gives (a curve already turns the way backspin does), 2 ft in all. Liners off curves fall 3 to 4 ft short, the other way. **The pitch's type explains .2 to .4 % of the 15 to 24 ft by which like balls differ;** inside a type, its spin rate moves carry by less than 1 ft an SD. **Not built** (Claude's default). It reads carry only; what the pitch does to launch and exit speed is already fitted by type. For 4b15c.
 
+### 506g. Hits off the centre are a real collision, and our curves break the rule; who covers first (the owner's questions, Dec 25, 2026, Korean time)
+**1. Exit speed off the centre** (`r24arch/glance.py`, `glance2.py`; MLB 2024 to 2026, about 350,000 balls in play with bat tracking). Ours today is a percentage (`offLoss` x distance to a power), fitted to MLB, not a collision; launch, exit speed and spin come from three separate rules.
+- **A plain collision with nothing fitted** (push along the line between the centres, plus a grip of 2/7 of the sliding, a textbook value) gives MLB's best hits within .02 of the share kept, from 45 degrees under the bat's path to 45 over, for four-seamers, curves and changeups alike. Past 45 to 60 degrees MLB keeps more than it says (.79 to .83 against .65 to .71).
+- **In MLB the loss is the same for every pitch type.** Ours fits for four-seamers, sliders and changeups. **Curves break it:** popped up at 65 degrees or more ours keep .84 of the speed (MLB .74), chopped at -50 or less .70 (.57), and ours land at those two ends 14 % of the time counting from 50 degrees up (MLB 9). So `near.loss` on curves hides that our bats miss a curve's centre by too much. This is 506e's guess, now measured.
+- **For 4b15c (Claude's default):** try one collision in place of the percentage: the offset gives launch, exit speed and spin together (507 finds spin from the same offset). It could retire `offLoss`, `offPow`, `offUnder`, `launchK`, the launch curves and curves' `near.loss`. The far ends need one more term. Then narrow curves' offsets.
+**2. Weak grounders** (owner: "grounders are weak because they arent hit by the center of the bat, and thus go the opposite direction"). Partly right. MLB, degrees to the pull side by exit speed: under 60 mph 6, 60 to 75 16, 75 to 85 20, 85 to 95 17, 95 and up 14. So the very softest go least to the pull side, and with the bat's direction, height and place held, 10 % less speed goes with 4 degrees less pull. But 60 to 85 mph are the most pulled (rolled over). In `n11` it runs the other way: 17, 10, 4, 0, -4. Where on the barrel the ball is met costs speed in our engine but never turns the ball. 4b15c tries that on grounders alone; 506's try ("a mishit slides off") was on all balls.
+**3. Covering first** (`cov.js`, 600 games of today's engine). The pitcher fields 8 % of infield grounder plays, without diving. When the first baseman fields it and doesn't run to the bag himself (62 % of those going to first), **the second baseman always covers and arrives after the throw could 89 % of the time, 1.2 s late on average.** `cover()` takes the first free name on a list (1B, 2B, P), not who gets there first; the pitcher only covers if both are busy. In MLB the pitcher usually covers. **Ruled (Claude's default):** whoever gets there first covers, at every base; goes into the joint build with the fielders' spots, as it changes grounders' hits.
+**4. Rundowns don't exist:** a runner caught between bases is out or safe on one throw. Backing up a wild throw isn't modelled either. After R.
+
+### 506h. How much covering, pitchers' fielding and rundowns matter in MLB (the owner asked, Dec 25, 2026, Korean time)
+MLB 2025, all 124,899 balls in play by their written descriptions (Savant's `des`; `r24arch/plays-get.sh`, `plays.py`), ours on 900 games of today's engine (`cov2.js`).
+- **Who covers first:** when the first baseman fields it and the batter is out at first, MLB: himself 61 %, **the pitcher 38 %, the second baseman .1 %.** Ours: himself 38 %, the second baseman 62 %, the pitcher never. MLB has .40 such throws a team-game, ours .98 (our first baseman fields 20 % of infield grounders, MLB 15; the spots should mend that).
+- **Worth:** whoever is first covering turns .081 more balls a team-game into outs at our volume, about .06 runs (*arithmetic*, .75 runs an out for a hit); .033 outs and .025 runs at MLB's volume. **Small in runs, wrong to look at every other game. Stays in the joint build.**
+- **Pitchers field** 8.3 % of infield grounders in MLB and in ours. Right.
+- **Rundowns on balls in play:** at most 63 in the season, one in 77 team-games. Those off pickoffs and steals aren't in this download. **After R stands.** Backups can't be read from the text.
+- **Shortstops field 27 % of infield grounders (ours 24), first basemen 15 (20).**
+
+### 506i. Weak grounders: an outside explanation checked (the owner brought Gemini's, Dec 25, 2026, Korean time)
+MLB 2024 to 2026 (`r24arch/weakgb.py`); sides are past 15 degrees.
+- **Right:** 3.5 pulled grounders for one the other way (3.5 measured; under 75 mph 2.3); hits .205 on pulled ones in 2026 (.205 measured), and far more the other way (its .415; .382 here); a ball met deep goes the other way (-10 degrees for the deepest fifth).
+- **Not right:** "late contact kills exit speed" is not where most soft grounders come from. **34 % of grounders under 75 mph are met farthest out front (too early), 21 % deepest;** the softest fifth is the one out front (81 mph, others 87 to 90). A jam alone doesn't turn the ball: at the same depth, badly hit inside pitches are pulled as much or more. Spin kicking a grounder sideways can't be checked here.
+- **(Corrected in 506k: mostly the foul lines, not a drift. Don't build this.) The clue:** a soft grounder follows the bat less, at both ends. Degrees to the pull side by depth, deepest fifth to farthest out front: firm ones -12, 9, 21, 30, 36; **soft ones 1, 19, 23, 20, 12.** So mishits drift toward the middle from either side. This table is 4b15c's target for weak grounders, in place of "slides off to the other side", which is why 506's one-way number came out wrong (*judgment*).
+- **Also seen:** grounders up the middle (within 15 degrees) are hits .339 in MLB, .244 in `n11`. The infielders' spots and reach (507).
+
+### 506j. What Raw Power is made of (the owner opened it, Dec 25, 2026, Korean time)
+Logged in `docs/gameplay/adjusting.md`, last part, with swing length measured (`r24arch/swinglen.py`). **Owner's choice: A** ("Lets go with A"): one rating on screen, three hidden parts (strength, snap, mechanics) that decide how it grows and fades. Work only at steps 10 to 12.
+
+### 506k. Correction: soft grounders don't drift to the middle, the foul lines cut them off (the owner brought Gemini's challenge, Dec 25, 2026, Korean time)
+**506i's "clue" was mostly wrong: I read fair balls only.** Gemini said the foul lines cut off the pulled ones and that a pure shift would fail. Tested with MLB's tracked fouls, 2024 to 2026 (`r24arch/trunc.py`; 88 % of fouls have exit speed and launch; balls under 10 degrees of launch).
+
+| Met | Exit speed | Foul | Fair balls' mean | True mean, spread (*fitted*) |
+|---|---|---|---|---|
+| Farthest out front | 90 and up | 53 % | +34 | +46, 14 |
+| | 60 to 75 | 64 % | +18 | **+60, 44** |
+| Middle fifth | 90 and up | 6 % | +19 | +21, 17 |
+| | 60 to 75 | 53 % | +20 | +47, 34 |
+| Deepest | 90 and up | 10 % | -14 | -18, 22 |
+| | 60 to 75 | 34 % | -2 | -6, 47 |
+
+- **A mishit topped ball goes more to the pull side and scatters two to three times as widely;** the lines then take more than half, except off the deepest contact. Only the late side moves toward the middle for real. The softest balls far out front (under 60 mph) don't fit one bell curve (they hit the search's edges).
+- *Limits:* fouls have no direction, so the true mean and spread are fitted (a bell curve cut at 45 degrees, matching the fair shape and the foul share). The foul shares are measured.
+- **It fits our own fault:** `r11` narrowed the scatter, mishits stayed fair, and weak contact rose from 5.7 to 7.1 % (506).
+- **4b15c's target (replaces 506i's):** by depth and exit speed, the foul share AND the fair balls' mean and spread. Never a shift of the mean alone.
+**Up the middle** (`mid.py`, `n11`): dead centre is right (within 3 degrees .413, MLB .456; hit 95+ .626 and .634). **The lack is 9 to 15 degrees either side:** .108 and .128 (MLB .309 and .207). MLB's hits dip farther out, at 15 to 27 degrees. So our middle infielders stand too near second base on average, which MLB's spots (506b) move. By speed: 95 to 105 mph fall .28 to .36 (MLB .42 to .50), but **60 to 75 mph fall too often, .174 (.097).** That speaks against "throws are too easy" as the cause (Gemini's first idea: it would show on slow balls) and for spots and reach on hard ones (its second).
+
 ## 507. How the ball bends, the real lines and where fielders stand: the spots do more than the bend, and one cause gives bend, slice and hook
 *4b18, first half (measuring), Dec 25, 2026; branch `claude/r24-04b18m-1`; for the architect. Nothing in `js/` changed. No setting was played on 489 to 496, so there is no `wide.py` table, big-test rehearsal or `bypitch.py` count: the best point here still misses doubles and triples (part 7), so I kept the seeds. Every number is measured unless marked.*
 
@@ -15216,6 +15261,20 @@ Hits on grounders of 85+ mph, median feet from home where the outfield picks the
 - **Grass that slows a rolling ball more helps once the spots are right:** 14 ft/s each second in place of 9.2 (and outfielders' random spot at 8 ft) tosses 24.3, 24.1, 10.7. 505d found it did little, but on the old spots. It also makes dribblers hits (.283 to .366 under 60 mph), so it needs the infield's mend beside it.
 - **Outfielders' random spot of 17 ft makes most of our triples.** At 8 ft they all but vanish. Don't lower it alone.
 
+### 6b. Do MLB's spots mend the middle? (506k's question; merged after my arms were played)
+**On the pull side yes, elsewhere no.** Hits on 1,000 grounders by direction (`mid18.py`, `out/mid.txt`; minus is the other side):
+
+| | -21 to -15 | -15 to -9 | -9 to -3 | dead centre | 3 to 9 | 9 to 15 | 15 to 21 | 21 to 27 | 60 to 75 mph, all |
+|---|---|---|---|---|---|---|---|---|---|
+| MLB | 280 | 172 | 184 | 456 | 535 | 297 | 131 | 181 | 112 |
+| `r11` | 340 | 87 | 172 | 463 | 443 | 147 | 68 | 238 | 117 |
+| `f3` | 528 | 221 | 81 | **210** | 443 | 267 | 103 | 189 | **210** |
+
+- 9 to 15 degrees to the pull side comes right (267 against 297). Dead centre, right before, now falls for a hit half as often as it should.
+- **Our holes and walls are both too sharp:** too few hits where a fielder stands, too many between. MLB's infielders don't stand at one average spot; they move by hitter and by runners. That would smooth it (*hypothesis, not run*), so shading by hitter and the runners' table may be part of the infield's mend, not an extra on top.
+- Slow ones (60 to 75 mph) go wrong with the deeper third baseman and the slower grass together; I didn't split the two.
+- 506h's rule for who covers first isn't in `f3`. It should bring some of the slow ones back.
+
 ### 7. The arms (901 to 904, in pairs with `r11`)
 `f2` = `r11` + the contact's spin, the lines, the seven spots, directions refitted on where balls are *fielded*. `f3` = `f2` with `rollDecel` 13 and `drag` .00130.
 
@@ -15268,6 +15327,7 @@ None is looser than `rule2-1.json`. **All together: about 5 to 10 %** as things 
 - `f3` on any league it wasn't tuned beside; anything on 489 to 496; pitch lines; checkpoints; ratings' worth.
 - The .78 ratio's source. `baseball.physics.illinois.edu` and `statsapi.mlb.com` are closed to this session.
 - Shading by hitter; the first hop; wind; the first baseman holding runners.
+- 506g's plain collision (one offset for launch, exit speed and spin) beside this spin rule; they share the same offset.
 - Homers through `r11`'s flight on MLB's own balls, so "better on homers" is said only of the new one.
 - `gametest.js` at its full 1,000 games, the page and a timed season: not run, as `js/` is unchanged.
 **Checked:** 12 edge cases of the foul rules pass (a ball crossing the line both ways, before and after the base; touched over foul ground; homers at the pole). With the levers off, 15,000 balls come out the same as in the copy. `node tools/test.js` on the repo: `all tests passed (359)`.
@@ -15280,4 +15340,4 @@ echo "f3 tools/lib/audit/r24-04b18m/arms/f3.json 901" | sh tools/lib/audit/r24-0
 ```
 Tossed cells: `balls18.py`, `toss.sh` with `cells.txt`, `cells2.txt`, `cells3.txt`, `cells5.txt`, then `read18.py`. The spin: `contact18.py`, `spin18.py`, `spread18.py`, `fly18.py`. The field: `ground18.py`, `pick18.js` with `pick18.py`. Arms: `homer18.py`, `types18.py`, and 4b15m's readers. Plan, expected numbers and which were wrong: `plan.md`. All in `tools/lib/audit/r24-04b18m/`.
 
-**Prompt for the next session:** "Read `state.md` 507 and the architect's ruling under it. Before the joint build, find two causes on `f3` (`tools/lib/audit/r24-04b18m/arms/f3.json`; part 12 has the commands): (1) why our infielders at MLB's spots turn hard grounders into outs too often (100+ mph .38 for hits, MLB .455) and soft ones too rarely (under 75 mph .24, MLB .14); (2) why our outfielders pick grounders up 20 to 75 ft deeper than MLB's. Mend each with one number that has a cause, then refit directions once. Doubles must come to 1.516 to 1.642 and triples to .1225 or more, with strikeouts within .3 of `r11` in pairs, homers 1.104 to 1.185 and hits on grounders .2633 to .2741. Loose leagues only until all of them hold."
+**Prompt for the next session:** "Read `state.md` 507 and the architect's ruling under it. Before the joint build, find two causes on `f3` (`tools/lib/audit/r24-04b18m/arms/f3.json`; part 12 has the commands): (1) why our infielders at MLB's spots turn hard grounders into outs too often (100+ mph .38 for hits, MLB .455; dead centre .21, MLB .46) and soft ones too rarely (under 75 mph .24, MLB .14): try MLB's spots by runners and shading by hitter first, and 506h's rule for covering first; (2) why our outfielders pick grounders up 20 to 75 ft deeper than MLB's. Mend each with one number that has a cause, then refit directions once. Doubles must come to 1.516 to 1.642 and triples to .1225 or more, with strikeouts within .3 of `r11` in pairs, homers 1.104 to 1.185 and hits on grounders .2633 to .2741. Loose leagues only until all of them hold."

@@ -220,6 +220,11 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | **Hitters take every unread pitch for a fastball:** first-pitch curves hit for .362 on contact (MLB .415), missed 29.8 % (34.1) | 506c, the owner | 10b, as a target |
 | Rare curves are too good (.271, MLB .324): in MLB a poor pitch is thrown rarely | 506c | 6 |
 | Wind | 506c, the owner | after R; the day's air density is in |
+| **Soft topped balls scatter widely and go foul more than half the time** in MLB (table by depth and speed; not a drift to the middle); fit fouls and spread together. Grounders 9 to 15 degrees off the middle fall .11 to .13 (MLB .21 to .31) | 506k (506i corrected) | 4b15c; the joint build (infield) |
+| **The pitcher never covers first** unless two others are busy; the second baseman gets there late 89 % of the time: whoever arrives first should cover | 506g | the joint build |
+| **Exit speed, launch and spin from one collision** in place of a percentage; curves' patch hides offsets that are too wide | 506g | 4b15c opens with it |
+| **Raw Power's three hidden parts** (owner's choice A): strength, snap, mechanics decide how it grows and fades, never a game's result | 506j, `adjusting.md` | 10 (swing length), 11 and 12 (who starts with what, aging) |
+| **Rundowns, backing up throws** | 506g | after R |
 | **No cause yet:** high curves popped up 28 to 36 % (MLB 10 to 12); slow pitches hit at 85 to 95 mph do too much damage (changeups .300, MLB .236); weak grounders pulled too much | 506e | 4b15c opens with them, as one question: how are slow pitches mishit? |
 | **Sinkers' homers** 2.68 (gate 2.74, MLB 3.06): too few hard ones in the air, 7.4 of 100 balls at 95+ mph and 20 to 40 degrees (8.9); not direction | 506d | 4b20 |
 | **Slow pitches in the dirt are missing:** the lowest twentieth of sliders, sweepers, curves, changeups and splitters sits .24 to .32 ft too high; the wildest twentieth of changeup pitchers throws 35 % in the zone (MLB 26) | 505b | 5 (measured with where flat pitches land), 6 |
