@@ -81,3 +81,14 @@ Every ball hit, not fair ones only: MLB's are topped more the farther out front 
 | Topped balls at -40 to -20 in play 45 % or less (53 now, MLB 39) | yes | 65 % |
 | Balls at 20 to 40 up by 1 point or more; homers told 4.25 or more | yes | 50 % |
 | Hard flies pulled falls (balls met deep are the ones under) | by 1 to 4 points | 60 % |
+
+**Read:** the arc fits to nothing (.011, -.003): with it gone our swings already give MLB's slope through timing (+28 to -18 by depth, MLB +23 to -16). `bow` and `bowat` go: two numbers fewer. Homers told stay at 4.03 to 4.10 in every shape tried, so I was wrong on homers.
+
+## Before arm `e3` is played (fit r0: no arc)
+| 901 to 904 | Expected | Odds |
+|---|---|---|
+| Homers | .97 to 1.04: fails | 75 % |
+| Doubles | 1.38 to 1.48: fails | 70 % |
+| Hits on grounders | .240 to .252: fails | 80 % |
+| Strikeouts against `r11` | -1.4 to -.4 | 60 % |
+| Direction gates | both in | 80 % |
