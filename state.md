@@ -13512,3 +13512,14 @@ Places out: 39 (`p1` 36); soft flies, soft liners and soft grounders much nearer
 - **Ruled:** `p2c` on 104 to 106 first; if every gate holds there with room, straight on to 108 to 115; if not, one more trim on those seasons and no more.
 - **Contact's worth:** ten points read +.40 runs at `p2` (error .05), today +.23, `k4` +.29, MLB about +.19 to +.28. Measured again, bigger, before the point is final; at +.35 or more it comes to the architect with its cause. Not mended by tying Contact to power (495j).
 - **35 to 50 degrees stays at 12.2 %** (MLB 11.2) for now: a new break by the checkpoints' rule, allowed because it came with the soft flies; 4b14 and 4b15 read it.
+
+### 496o. `p2c` is the point; flies stay short, as a named gap (Dec 25, 2026, Korean time)
+On 104 to 106 `p2c` has every gate in: grounders .281, liners .639, flies .241, pop-ups .005, BABIP .2903, doubles 1.587, triples .140, homers 1.171, runs 4.49. Six of 490 pitch lines are out, the real one curves' run value (-.41, limit .35).
+
+**A correction from its chat:** MLB's directions would give flies +2.3 hits in 1,000, not the +6 that 496m relied on. They would also give **doubles +.16 a team-game** (about 1.75, MLB 1.58), homers -.03, BABIP -.001.
+
+**Ruled:**
+- No more trimming. **Contact's worth is read first;** under +.35 the fresh seasons (108 to 115) start, at +.35 or more they wait.
+- **Flies: a loosening by the architect.** 496m's condition is dropped because direction can't meet it. From .239 the step goes on, but flies are **not met** (MLB .254 to .261), a named gap: too few soft flies, and hard high flies that leave too seldom. More fly hits now would push doubles and runs over.
+- Curves' value is judged on all of `p2c`'s seasons, its limit unchanged.
+- **4b15 has a trap: doubles.** Pulling the balls as MLB does has to come with the outfield's spots.
